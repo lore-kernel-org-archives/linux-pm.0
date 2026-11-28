@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.147.23.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795894304;
-	b=FPO/NWn2e7NiBTMQ/+DoXpUGNT2j+FXqBYMkCDl3fQvegP+Rzm/OlFKjSlUZs6gkN8mf
-	 sjDtW+LJAJh2E35TtIFqLbhO/snLhRRERfKkNvLvMY6ek6jHAHEknhW30TcKnJGXi2Tb4
-	 sLnpTMBGRHoOb08ybIeEmZdJirggpf0K/tgK10la1YuniyF1IIrGlm7RLiUVaLDqY0+GJ
-	 TB1b576GRPT6VSEFBzjuY2Wp60qVSnXYRnILZ8kxogQ6ptdPiDzi9f7VBmR4GNgQadFWe
-	 MAtMBi5++hbjv9j0ZgrdkpRl2Sj5jNAjeW+724q8lzgk89JREmrywv06t69hiQo9+HA==
+	t=1795903017;
+	b=ZM17Qy3Er0DLh7aTThOxrco1X38uTGI+zAeE8TWEO/7Bj95/BjBl9pYBoUubIoyWQ/nD
+	 hiK2KZgWaYwPTVMt/a8kCMy5vkazzFWFPiUEZNbDWtitAfuN87sKSyNhT5pAQlW7hnyEL
+	 W5rG0gWGGUCD23qODBlAYuSG4PWREOXSNPBz1vG9sJ4YZmd/r1WDhV+DTpCbpN9drpx4D
+	 ISIWPr6C1KUMH/ihncYjEp8uT8xFfwWYgine5+vpASdc6872DWdFbMyRsEcL7IwXp8K2n
+	 E3ciQEN9/Vg2Qr/pKleSL+LrBKfxGrykOqZir9NXS/4q693M7w7zJuXyDyYKl6KdQzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795894304;
-	h=DMARC-Filter:Received:X-Original-SENDERIP:X-Original-MAILFROM:
-	 Received:X-Original-SENDERIP:X-Original-MAILFROM:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=85uGjitz/G6eT1r3uQEmpOPrT3CIX3nFNFXgKAhJFKA=;
-	b=aJhdjst71QArzY0iICc+gqAgdr8HPY/xmzpfR9+R5KFVWKk8YffAzAp/eE5VcQjzWt1g
-	 n+JQqBLqI497WqoyBRQ7Yv35u41KhXs2egQmpQwqe9QSq5DuJnITiTLRiFUF7yJRT9Vzi
-	 4HYCKAGgrz846dnFPPhDJHAriYpPac17IR2h3TjCa4HTs5yXunj2vPMFjeTbIFebtklH8
-	 obTWuJlkCziSy1E5A4TmF1IjUT4zELki/2cZ57WOQVGmRL0wKAXnZ+Whi4Tzw166uFchA
-	 AaM1U+1HwRzWUPWqCfRnk9CHr9db5xVv+eE7nMLfqUX5+1nqXvdBiUr7Y6gi/SItP9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795903017;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=LxHom6lURsuYIYMuOMNAt66ry7f5BovRrQbeohPj8zc=;
+	b=IOnKVjGNbpGJrBhOuk0JWukogulUSfyWDwFu443tdOCJflu61MKVwKpHybjwfDWHYecA
+	 kWNIxD61F42GZZ1eamcN++SPW5Q5X4w5kIH0ZnWnkvx8junv/Qubp2xlsSaoc7Jrz1/+3
+	 dgNTOfjUx5R+TMm5GCRykPk5TBzRCBp8sk+X9NM7lBAI/qQcRFTnyUlZ1DCvGGnhRTzd2
+	 YaOJ0br42XYnoHTOcp3DPc2kWmlfRhq5S9FqXiFrqpU8W/Ta1mVfqdjPL8caAexm4+xH+
+	 mKR8Lj/QMPbcdb41dT2Nye8N/764ouHB67z61sLQoIRdlYpprU8vCbE4X/TZNCPC61Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lge.com;
-	spf=pass smtp.mailfrom=lge.com;
-	arc=none smtp.remote-ip=156.147.23.52
-Received: from lgeamrelo12.lge.com (lgeamrelo12.lge.com [156.147.23.52])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FbJ2OT05;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D0B0606A698
-	for <linux-pm@vger.kernel.org>; Sat, 28 Nov 2026 19:31:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D0B0606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lge.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lge.com
-Received: from unknown (HELO lgeamrelo02.lge.com) (156.147.1.126)
-	by 156.147.23.52 with ESMTP; 29 Nov 2026 04:31:35 +0900
-X-Original-SENDERIP: 156.147.1.126
-X-Original-MAILFROM: trieu2.huynh@lge.com
-Received: from unknown (HELO trieu2-huynh-trieuhpn-ubuntu24.bee-live.svc.cluster.local) (10.159.39.62)
-	by 156.147.1.126 with ESMTP; 29 Nov 2026 04:31:35 +0900
-X-Original-SENDERIP: 10.159.39.62
-X-Original-MAILFROM: trieu2.huynh@lge.com
-From: Nhat-Trieu Huynh-Pham <trieu2.huynh@lge.com>
-To: "Rafael J . Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>,
-	Pavel Machek <pavel@kernel.org>
-Cc: linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	Nhat-Trieu Huynh-Pham <trieu2.huynh@lge.com>
-Subject: [RFC PATCH 5/6] PM: hibernate: add compress_on_copy sysfs policy
-Date: Sun, 29 Nov 2026 04:31:26 +0900
-Message-ID: <20261128193127.16638-6-trieu2.huynh@lge.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261128193127.16638-1-trieu2.huynh@lge.com>
-References: <20261128193127.16638-1-trieu2.huynh@lge.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B775606A337;
+	Sat, 28 Nov 2026 21:56:56 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FbJ2OT05
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79C721F00926;
+	Sat, 28 Nov 2026 21:56:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795903016;
+	bh=LxHom6lURsuYIYMuOMNAt66ry7f5BovRrQbeohPj8zc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FbJ2OT05pcFZxonVtMqIPyDJpgwgQwaRpj2K6RiY5lbe8ww/gJhEsW0hzOKCowoAH
+	 WBluBc4deFHhc2sS5YK7VHFId3X4ZsgUGV2hs+2RFBL2728dk0rhnyArnALny+9axL
+	 LuZjdZ2AaR8/IX82gsYQbkvO2aBdmgIhduCFBSvq+ZMGEc5+Wliymzkr7LgyS1bIf4
+	 NyFtNIOw6I+wbhVYl8LXpCyhlLYbwQxr3MApEzh6hCo7LK9oS7xXASzivkTUkqXiok
+	 6vwC2qDWZkeWKTlJAP6IpQbR/Uq2JJzDwUbc6CbXlUEIta9Xf1+Nk28QjeQfzMWXxJ
+	 YS1PXjJGSUFdw==
+Received: by venus (Postfix, from userid 1000)
+	id EC34818004A; Sat, 28 Nov 2026 22:56:54 +0100 (CET)
+Date: Sat, 28 Nov 2026 22:56:54 +0100
+From: Sebastian Reichel <sre@kernel.org>
+To: Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-pm@vger.kernel.org, 
+	"Rob Herring (Arm)" <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>
+Subject: Re: [PATCH v1 1/1] dt-bindings: power: supply: maxim,max8903:
+ Document MAX8922L and RT9524
+Message-ID: <awtODF0eJU2Ri7ge@venus>
+References: <20260930072450.61836-1-clamor95@gmail.com>
+ <20260930072450.61836-2-clamor95@gmail.com>
+ <179305276926.4032096.5720095014424223708.robh@kernel.org>
+ <CAPVz0n3-63X8fQbohNERGJMdytfpqRGSOPOMoNRpWxgmMaMrUw@mail.gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -61,140 +64,36 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAPVz0n3-63X8fQbohNERGJMdytfpqRGSOPOMoNRpWxgmMaMrUw@mail.gmail.com>
 
-Expose compress-on-copy runtime control through /sys/power/compress_on_copy
-under CONFIG_HIBERNATION_COMPRESS_ON_COPY, in addition to the
-hibernate=compress_on_copy boot parameter.  Writes are parsed with
-kstrtobool() and serialized with system sleep transitions via
-lock_system_sleep().
+Hi,
 
-Document the new sysfs attribute in Documentation/ABI/testing/sysfs-power,
-Documentation/power/swsusp.rst and the Kconfig help text.
+On Sun, Nov 22, 2026 at 09:33:36AM +0200, Svyatoslav Ryhel wrote:
+> вт, 27 жовт. 2026 р. о 00:12 Rob Herring (Arm) <robh@kernel.org> пише:
+> >
+> >
+> > On Wed, 30 Sep 2026 10:24:50 +0300, Svyatoslav Ryhel wrote:
+> > > Document MAX8922L and RT9524, which use a similar charging control pattern
+> > > to the MAX8903. The MAX8903 is set as a fallback for both chips. No driver
+> > > changes are required.
+> > >
+> > > Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+> > > ---
+> > >  .../bindings/power/supply/maxim,max8903.yaml           | 10 +++++++++-
+> > >  1 file changed, 9 insertions(+), 1 deletion(-)
+> > >
+> >
+> > Acked-by: Rob Herring (Arm) <robh@kernel.org>
+> >
+> 
+> Hello Sebastian! May you please pick this change, it is schema
+> adjustment only and Rob Acked it. Thank you.
 
-Signed-off-by: Nhat-Trieu Huynh-Pham <trieu2.huynh@lge.com>
----
- Documentation/ABI/testing/sysfs-power | 29 +++++++++++++++++++++++
- Documentation/power/swsusp.rst        |  3 ++-
- kernel/power/Kconfig                  |  3 ++-
- kernel/power/hibernate.c              | 33 +++++++++++++++++++++++++++
- 4 files changed, 66 insertions(+), 2 deletions(-)
+https://lore.kernel.org/linux-pm/179418737983.1255445.14225085624677725079.b4-ty@b4/
 
-diff --git a/Documentation/ABI/testing/sysfs-power b/Documentation/ABI/testing/sysfs-power
-index d38da077905a..a6287d5615d8 100644
---- a/Documentation/ABI/testing/sysfs-power
-+++ b/Documentation/ABI/testing/sysfs-power
-@@ -470,3 +470,32 @@ Description:
- 
-                 Minimum value: 1
-                 Default value: 3
-+
-+What:		/sys/power/compress_on_copy
-+Date:		November 2026
-+Contact:	Nhat-Trieu Huynh-Pham <trieu2.huynh@lge.com>
-+Description:
-+		Controls the compress-on-copy fallback for hibernation.
-+
-+		"off"
-+			Use the stock 1:1 copy-page preallocation.  This is
-+			the default.
-+
-+		"on"
-+			Run the stock 1:1 copy-page allocation first.  If it
-+			comes up short, keep the pages it did allocate and
-+			fill a pool of compressed image pages up to the
-+			usable free budget before activating it.  If no pool
-+			page can be obtained, hibernation fails.  The whole
-+			compressed image must fit in the pool, otherwise
-+			hibernation fails with -ENOMEM before anything is
-+			written.
-+
-+		The setting applies to the next hibernation and is
-+		serialized with system sleep transitions.  Available when
-+		CONFIG_HIBERNATION_COMPRESS_ON_COPY is enabled.  The same
-+		policy can be selected at boot with
-+		hibernate=compress_on_copy.
-+
-+		See Documentation/power/swsusp.rst for the pool layout,
-+		the codec and the atomic-copy timing constraints.
-diff --git a/Documentation/power/swsusp.rst b/Documentation/power/swsusp.rst
-index 0ab7bc6173de..a17d0d3c1489 100644
---- a/Documentation/power/swsusp.rst
-+++ b/Documentation/power/swsusp.rst
-@@ -84,7 +84,8 @@ in the existing length-prefixed format; only the metadata pages are
- compressed while writing.  The on-disk image, the resume path and the CRC
- layout are unchanged.
- 
--Enable it with ``hibernate=compress_on_copy``.  With ``on``, the stock
-+Enable it with ``hibernate=compress_on_copy`` or by writing ``on`` to
-+``/sys/power/compress_on_copy``.  With ``on``, the stock
- copy-page allocation is tried first.  If it completes, the stock image is
- used.  If it fails, the pages it allocated are kept and the fallback fills
- the pool up to the usable free budget before activating it.  That budget
-diff --git a/kernel/power/Kconfig b/kernel/power/Kconfig
-index aa42b0ffd23b..3f6e2605bd4f 100644
---- a/kernel/power/Kconfig
-+++ b/kernel/power/Kconfig
-@@ -107,7 +107,8 @@ config HIBERNATION_COMPRESS_ON_COPY
- 	  uncompressed copy.  The on-disk image format and resume path are
- 	  unchanged.
- 
--	  Enable at runtime via hibernate=compress_on_copy.
-+	  Enable at runtime via hibernate=compress_on_copy or
-+	  /sys/power/compress_on_copy.
- 
- 	  If unsure, say N.
- 
-diff --git a/kernel/power/hibernate.c b/kernel/power/hibernate.c
-index bf0e93016477..b0efdddf8870 100644
---- a/kernel/power/hibernate.c
-+++ b/kernel/power/hibernate.c
-@@ -1386,12 +1386,45 @@ static ssize_t reserved_size_store(struct kobject *kobj,
- 
- power_attr(reserved_size);
- 
-+#ifdef CONFIG_HIBERNATION_COMPRESS_ON_COPY
-+static ssize_t compress_on_copy_show(struct kobject *kobj,
-+				     struct kobj_attribute *attr, char *buf)
-+{
-+	return sysfs_emit(buf, "%s\n",
-+			  snapshot_cocopy_enabled() ? "on" : "off");
-+}
-+
-+static ssize_t compress_on_copy_store(struct kobject *kobj,
-+				      struct kobj_attribute *attr,
-+				      const char *buf, size_t n)
-+{
-+	unsigned int sleep_flags;
-+	bool enable;
-+	int ret;
-+
-+	ret = kstrtobool(buf, &enable);
-+	if (ret)
-+		return ret;
-+
-+	sleep_flags = lock_system_sleep();
-+	ret = snapshot_cocopy_set_enabled(enable);
-+	unlock_system_sleep(sleep_flags);
-+
-+	return ret ? ret : n;
-+}
-+
-+power_attr(compress_on_copy);
-+#endif
-+
- static struct attribute *g[] = {
- 	&disk_attr.attr,
- 	&resume_offset_attr.attr,
- 	&resume_attr.attr,
- 	&image_size_attr.attr,
- 	&reserved_size_attr.attr,
-+#ifdef CONFIG_HIBERNATION_COMPRESS_ON_COPY
-+	&compress_on_copy_attr.attr,
-+#endif
- 	NULL,
- };
- 
--- 
-2.43.0
+Greetings,
 
+-- Sebastian
