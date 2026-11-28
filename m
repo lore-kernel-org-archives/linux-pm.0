@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.147.23.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795894302;
-	b=YPauSnwOr8aNmDUQ5jzeJI40canxcXxqXuQgTDTrjobLrUIqHjBcOOMBuYw56Z+WWZqo
-	 OUT01xyDrcicD6tArzupqUtoZtjywUbHS7sbFyZ+PNlHwTXpewuLANn0o5IoFov/Edv3F
-	 5WfdsNJBmlzzg3q5BSXBNyZMhaHG9OZdZy7He7s/95ZC5WXn7M2BEMPvxIBUrsXf2PruF
-	 XiUdbxX+oJ0GWeQGPd4s7yE67HPL4djBQHS0SdXCwJ1CIKM9rNR1tMOAfpiYpT6qTFrVj
-	 y4EWHfHDwbJQe9m0gMn2z2e8mlcsOzoJoNYycVBZ0+VkJWazKmgBdz/0tFF/lqLBU+Q==
+	t=1795894303;
+	b=AccyCm3Y8CqxNebJmtiLb2NAGxU88Fj4pF82K93LqHm6SUb+sQDoCb813/Kp9f15r26W
+	 WJQWBacZwajfSFHFSSUXB7cDp+qPW3RCYY5p0B0YXACPvYrM1meu7eQfbnCrfG6AaBo6l
+	 YWfFkNfUEYr7YkPfO7ga8D1tm2YCU/KPK0s+1zomXkWvsBrpIDgbFFJjbTd2A/rg1W7rm
+	 eM0E2Lf7Oe+goVbeOqQsF+cTnNVfgD8qjLa1v1heZZDlnXe9t863eTChZY/kwOl1N7RHb
+	 tZ+p5ls637paETjQYB2a7yr+Pe4okJWnDOPsOZdCuUdFw/S2kGwerrlOmSIxXdzaVmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795894302;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795894303;
 	h=DMARC-Filter:Received:X-Original-SENDERIP:X-Original-MAILFROM:
 	 Received:X-Original-SENDERIP:X-Original-MAILFROM:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=OcfgPos7iqeEpnZPnNPWYsk2G8nHlCG1vsI3FbVSKEI=;
-	b=Yh54M+BvKiq/heGiLppk4cqpvgb+bB12n6TQQUQz+hWG1xa0GRuKIZj6uC1dN2QSlTPb
-	 1E8D4iSeicSPkqpvb16E0llP6WWFG6N2F3+xHCfh1PJJxSU5/8IHM77edI4wytiFF/9e/
-	 0qZGtMtdzYlT9TekzKet2Ctl9A0ILkCIgv5tJ2P3r9il5iJ8rOMHChse16DSzOev2ngPa
-	 MCSZZj/HPzG3vF3xvDYRZBngvYjcFJi5JkVvCSWbC6JVgITF1y6V8oa6NRXvh9UJdKvw6
-	 083LkQRsaV32Fs1kqHQzSVUzInwIPBzRDEccJqqPznfTIwFHPCVJ70gTpwAFmyp2L8A==
+	bh=GJy42bEaKi2dVSjkTkjufjxQiwY/7ywzyz6gA5eaUpc=;
+	b=j/cw0GBnJlEWQnVcFBFXqvreQbIi/goxxJZrAaiO5mCQwOpWBDkiZ2Ss9D751JJZsdkM
+	 u7+cYqdmIAK/rbFV32DVCzKAYR3+zMgH4bK4mN0IjTsTyR7reNsvJP5b+FoVoUr/qZT1d
+	 LLWzVvVkumLFLqKMBQUk7M4F6dG94cph1Dwr61i/4PWLhDxwdka+7fcvWib2D9IfcRq+F
+	 BK+wqF8LSHHsU5XoY9bms7t8E1ac1mhUXmjKm6rir4cxGcNTiW/oi1OWgA9KylFQy/bZi
+	 h7jZQgkClrhjq7JF4bJ+h+sWrt7Edf0aKxjd3otuNWMw/XT1x9xmSsTf/vKzRi4uDzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lge.com;
 	spf=pass smtp.mailfrom=lge.com;
@@ -25,17 +25,17 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from lgeamrelo11.lge.com (lgeamrelo11.lge.com [156.147.23.51])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE8DE606A327
-	for <linux-pm@vger.kernel.org>; Sat, 28 Nov 2026 19:31:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE8DE606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68171606A68F
+	for <linux-pm@vger.kernel.org>; Sat, 28 Nov 2026 19:31:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68171606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lge.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lge.com
 Received: from unknown (HELO lgeamrelo02.lge.com) (156.147.1.126)
-	by 156.147.23.51 with ESMTP; 29 Nov 2026 04:31:33 +0900
+	by 156.147.23.51 with ESMTP; 29 Nov 2026 04:31:35 +0900
 X-Original-SENDERIP: 156.147.1.126
 X-Original-MAILFROM: trieu2.huynh@lge.com
 Received: from unknown (HELO trieu2-huynh-trieuhpn-ubuntu24.bee-live.svc.cluster.local) (10.159.39.62)
-	by 156.147.1.126 with ESMTP; 29 Nov 2026 04:31:32 +0900
+	by 156.147.1.126 with ESMTP; 29 Nov 2026 04:31:35 +0900
 X-Original-SENDERIP: 10.159.39.62
 X-Original-MAILFROM: trieu2.huynh@lge.com
 From: Nhat-Trieu Huynh-Pham <trieu2.huynh@lge.com>
@@ -46,9 +46,9 @@ Cc: linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	Nhat-Trieu Huynh-Pham <trieu2.huynh@lge.com>
-Subject: [RFC PATCH 2/6] PM: hibernate: share compression record helpers
-Date: Sun, 29 Nov 2026 04:31:23 +0900
-Message-ID: <20261128193127.16638-3-trieu2.huynh@lge.com>
+Subject: [RFC PATCH 6/6] PM: hibernate: predict image preallocation failure for compress-on-copy
+Date: Sun, 29 Nov 2026 04:31:27 +0900
+Message-ID: <20261128193127.16638-7-trieu2.huynh@lge.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261128193127.16638-1-trieu2.huynh@lge.com>
 References: <20261128193127.16638-1-trieu2.huynh@lge.com>
@@ -63,151 +63,207 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Move the hibernation compression algorithm names (COMPRESSION_ALGO_LZO,
-COMPRESSION_ALGO_LZ4) and compressed record sizing macros (UNC_*, CMP_*,
-bytes_worst_compress()) into kernel/power/power.h so snapshot.c and
-swap.c can share them.  Also factor out write_compressed_record() from
-save_compressed_image() in kernel/power/swap.c so an upcoming direct
-compressed writer can reuse the same bounce-page write loop.
+Compress-on-copy runs the stock 1:1 copy-page allocation first and only
+uses the pool after that allocation comes up short.  On a system where the
+allocation is certain to fail, that attempt spends time in direct reclaim
+and in swap-out before the fallback starts.
 
-No functional change.
+After shrink_all_memory(), the stock allocation target is known
+(alloc = count - max_size) and so is the amount of usable free memory.
+Bound reclaimable anonymous pages by free swap (get_nr_swap_pages()) and,
+if alloc exceeds usable free pages plus remaining reclaimable pages, skip
+the 1:1 attempt and preallocate the pool directly with __GFP_NORETRY from
+the pages that are actually available, capped at saveable.
+
+If the prediction is inconclusive, keep the stock path unchanged: a
+successful allocation is used as before and a short one still enters the
+fallback path.  The prediction is a heuristic; fragmentation and the
+reclaim path are not modelled.  A false negative still falls back cleanly,
+and any pool that does not fit fails with -ENOMEM before anything is
+written.
 
 Signed-off-by: Nhat-Trieu Huynh-Pham <trieu2.huynh@lge.com>
 ---
- kernel/power/hibernate.c |  3 ---
- kernel/power/power.h     | 20 ++++++++++++++++
- kernel/power/swap.c      | 52 +++++++++++++++++++---------------------
- 3 files changed, 45 insertions(+), 30 deletions(-)
+ Documentation/ABI/testing/sysfs-power         | 17 +++---
+ .../admin-guide/kernel-parameters.txt         | 12 ++--
+ Documentation/power/swsusp.rst                | 23 ++++----
+ kernel/power/snapshot.c                       | 56 +++++++++++++++++++
+ 4 files changed, 86 insertions(+), 22 deletions(-)
 
-diff --git a/kernel/power/hibernate.c b/kernel/power/hibernate.c
-index 2bbfd7ffafe5..535509804f57 100644
---- a/kernel/power/hibernate.c
-+++ b/kernel/power/hibernate.c
-@@ -769,9 +769,6 @@ static int load_image_and_restore(void)
- 	return error;
+diff --git a/Documentation/ABI/testing/sysfs-power b/Documentation/ABI/testing/sysfs-power
+index a6287d5615d8..a4dab5eba22d 100644
+--- a/Documentation/ABI/testing/sysfs-power
++++ b/Documentation/ABI/testing/sysfs-power
+@@ -482,14 +482,17 @@ Description:
+ 			the default.
+ 
+ 		"on"
+-			Run the stock 1:1 copy-page allocation first.  If it
++			Predict whether the stock 1:1 copy-page allocation
++			can fit after the hibernation shrink.  If it cannot,
++			skip that allocation and use a pool of compressed
++			image pages instead.  If the prediction is
++			inconclusive, run the stock allocation.  If it
+ 			comes up short, keep the pages it did allocate and
+-			fill a pool of compressed image pages up to the
+-			usable free budget before activating it.  If no pool
+-			page can be obtained, hibernation fails.  The whole
+-			compressed image must fit in the pool, otherwise
+-			hibernation fails with -ENOMEM before anything is
+-			written.
++			fill the pool up to the usable free budget before
++			activating it.  If no pool page can be obtained,
++			hibernation fails.  The whole compressed image must
++			fit in the pool, otherwise hibernation fails with
++			-ENOMEM before anything is written.
+ 
+ 		The setting applies to the next hibernation and is
+ 		serialized with system sleep transitions.  Available when
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index d06449d593c4..0809318c93b5 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -1994,11 +1994,13 @@ Kernel parameters
+ 		nocompress	Don't compress/decompress hibernation images.
+ 		compress_on_copy
+ 				[CONFIG_HIBERNATION_COMPRESS_ON_COPY]
+-				Use a pool of compressed image pages when the
+-				stock 1:1 copy-page allocation fails.  The pool
+-				keeps the pages already allocated for the stock
+-				copy and fills up to the usable free budget; the
+-				whole compressed image must fit in it.
++				Predict whether the stock 1:1 copy-page
++				allocation can fit.  If it cannot, skip it and
++				use a pool of compressed image pages; otherwise
++				keep the stock path.  If the stock copy comes up
++				short, keep the pages it did allocate and fill
++				the pool up to the usable free budget.  The whole
++				compressed image must fit in the pool.
+ 		no		Disable hibernation and resume.
+ 		protect_image	Turn on image protection during restoration
+ 				(that will set all pages holding image data
+diff --git a/Documentation/power/swsusp.rst b/Documentation/power/swsusp.rst
+index a17d0d3c1489..0c36cef98414 100644
+--- a/Documentation/power/swsusp.rst
++++ b/Documentation/power/swsusp.rst
+@@ -85,16 +85,19 @@ compressed while writing.  The on-disk image, the resume path and the CRC
+ layout are unchanged.
+ 
+ Enable it with ``hibernate=compress_on_copy`` or by writing ``on`` to
+-``/sys/power/compress_on_copy``.  With ``on``, the stock
+-copy-page allocation is tried first.  If it completes, the stock image is
+-used.  If it fails, the pages it allocated are kept and the fallback fills
+-the pool up to the usable free budget before activating it.  That budget
+-includes the pages already allocated in the pool; any pool pages above it are
+-returned to the allocator before tasks are frozen.  The I/O reserve,
+-reserved_size and the zone watermarks therefore stay free for the freeze
+-callbacks.  If no pool page can be obtained, hibernation fails.  The whole
+-compressed image must fit in the pool; otherwise it fails with ``-ENOMEM``
+-before anything is written.  The pool is not a streaming writer.
++``/sys/power/compress_on_copy``.  After the hibernation shrink, the kernel
++compares the stock allocation size with the usable free pages plus what is
++still reclaimable.  If the stock allocation cannot fit, it is skipped and a
++pool is allocated from the pages that are actually available.  If the
++prediction is inconclusive, the stock allocation runs unchanged; when it
++comes up short, the pages it allocated are kept and the fallback fills the
++pool up to the usable free budget before activating it.  That budget includes
++the pages already allocated in the pool; any pool pages above it are returned
++to the allocator before tasks are frozen.  The I/O reserve, reserved_size and
++the zone watermarks therefore stay free for the freeze callbacks.  If no pool
++page can be obtained, hibernation fails.  The whole compressed image must fit
++in the pool; otherwise it fails with ``-ENOMEM`` before anything is written.
++The pool is not a streaming writer.
+ 
+ The staging area (about 332 KiB) is reserved before the stock allocation so
+ the fallback does not have to vmalloc it after the stock allocation has
+diff --git a/kernel/power/snapshot.c b/kernel/power/snapshot.c
+index 45be309065f9..c162cd2620f2 100644
+--- a/kernel/power/snapshot.c
++++ b/kernel/power/snapshot.c
+@@ -34,6 +34,7 @@
+ #ifdef CONFIG_HIBERNATION_COMPRESS_ON_COPY
+ #include <linux/lzo.h>
+ #include <linux/lz4.h>
++#include <linux/swap.h>
+ #include <linux/vmalloc.h>
+ #endif
+ 
+@@ -2377,6 +2378,32 @@ static unsigned long cocopy_usable_free(void)
+ 	return free;
  }
  
--#define COMPRESSION_ALGO_LZO "lzo"
--#define COMPRESSION_ALGO_LZ4 "lz4"
--
- /**
-  * hibernate - Carry out system hibernation, including saving the image.
-  */
-diff --git a/kernel/power/power.h b/kernel/power/power.h
-index 75b63843886e..67b3a982950b 100644
---- a/kernel/power/power.h
-+++ b/kernel/power/power.h
-@@ -61,6 +61,8 @@ asmlinkage int swsusp_save(void);
- /* kernel/power/hibernate.c */
- extern bool freezer_test_done;
- extern char hib_comp_algo[CRYPTO_MAX_ALG_NAME];
-+#define COMPRESSION_ALGO_LZO "lzo"
-+#define COMPRESSION_ALGO_LZ4 "lz4"
- 
- /* kernel/power/swap.c */
- extern unsigned int swsusp_header_flags;
-@@ -105,6 +107,24 @@ static struct kobj_attribute _name##_attr = {	\
- 	.show	= _name##_show,			\
- }
- 
-+/*
-+ * Bytes we need for compressed data in worst case. We assume(limitation)
-+ * this is the worst of all the compression algorithms.
-+ */
-+#define bytes_worst_compress(x) ((x) + ((x) / 16) + 64 + 3 + 2)
-+
-+/* We need to remember how much compressed data we need to read. */
-+#define CMP_HEADER	sizeof(size_t)
-+
-+/* Number of pages/bytes we'll compress at one time. */
-+#define UNC_PAGES	32
-+#define UNC_SIZE	(UNC_PAGES * PAGE_SIZE)
-+
-+/* Number of pages we need for compressed data (worst case). */
-+#define CMP_PAGES	DIV_ROUND_UP(bytes_worst_compress(UNC_SIZE) + \
-+				CMP_HEADER, PAGE_SIZE)
-+#define CMP_SIZE	(CMP_PAGES * PAGE_SIZE)
-+
- /* Preferred image size in bytes (default 500 MB) */
- extern unsigned long image_size;
- /* Size of memory reserved for drivers (default SPARE_PAGES x PAGE_SIZE) */
-diff --git a/kernel/power/swap.c b/kernel/power/swap.c
-index 7e43731414e1..09eb3843dffe 100644
---- a/kernel/power/swap.c
-+++ b/kernel/power/swap.c
-@@ -530,24 +530,6 @@ static int swap_writer_finish(struct swap_map_handle *handle,
- 	return error;
- }
- 
--/*
-- * Bytes we need for compressed data in worst case. We assume(limitation)
-- * this is the worst of all the compression algorithms.
-- */
--#define bytes_worst_compress(x) ((x) + ((x) / 16) + 64 + 3 + 2)
--
--/* We need to remember how much compressed data we need to read. */
--#define CMP_HEADER	sizeof(size_t)
--
--/* Number of pages/bytes we'll compress at one time. */
--#define UNC_PAGES	32
--#define UNC_SIZE	(UNC_PAGES * PAGE_SIZE)
--
--/* Number of pages we need for compressed data (worst case). */
--#define CMP_PAGES	DIV_ROUND_UP(bytes_worst_compress(UNC_SIZE) + \
--				CMP_HEADER, PAGE_SIZE)
--#define CMP_SIZE	(CMP_PAGES * PAGE_SIZE)
--
- /* Default number of threads for compression/decompression. */
- #define CMP_THREADS    3
- static unsigned int hibernate_compression_threads = CMP_THREADS;
-@@ -723,6 +705,26 @@ static int compress_threadfn(void *data)
- 	return 0;
- }
- 
-+/*
-+ * @record must be backed by a PAGE_SIZE-padded buffer (CMP_SIZE); trailing
-+ * bytes on the last page are ignored by the reader, which uses @len.
-+ */
-+static int write_compressed_record(struct swap_map_handle *handle,
-+				   void *bounce, const void *record, u32 len,
-+				   struct hib_bio_batch *hb)
++static unsigned long cocopy_reclaimable_pages(void)
 +{
-+	unsigned int off;
-+	int ret;
++	unsigned long anon;
 +
-+	for (off = 0; off < CMP_HEADER + len; off += PAGE_SIZE) {
-+		memcpy(bounce, record + off, PAGE_SIZE);
-+		ret = swap_write_page(handle, bounce, hb);
-+		if (ret)
-+			return ret;
-+	}
-+	return 0;
++	anon = global_node_page_state(NR_ACTIVE_ANON) +
++	       global_node_page_state(NR_INACTIVE_ANON);
++	anon = min_t(unsigned long, anon,
++		     (unsigned long)max(0L, get_nr_swap_pages()));
++
++	return global_node_page_state_pages(NR_SLAB_RECLAIMABLE_B) +
++	       global_node_page_state(NR_ACTIVE_FILE) +
++	       global_node_page_state(NR_INACTIVE_FILE) +
++	       anon;
 +}
 +
- static int save_compressed_image(struct swap_map_handle *handle,
- 				 struct snapshot_handle *snapshot,
- 				 unsigned int nr_to_write)
-@@ -903,15 +905,11 @@ static int save_compressed_image(struct swap_map_handle *handle,
- 			 * any garbage at the end will be discarded when we
- 			 * read it.
- 			 */
--			for (off = 0;
--			     off < CMP_HEADER + data[thr].cmp_len;
--			     off += PAGE_SIZE) {
--				memcpy(page, data[thr].cmp + off, PAGE_SIZE);
--
--				ret = swap_write_page(handle, page, &hb);
--				if (ret)
--					goto out_finish;
--			}
-+			ret = write_compressed_record(handle, page,
-+						      data[thr].cmp,
-+						      data[thr].cmp_len, &hb);
-+			if (ret)
-+				goto out_finish;
- 		}
++/*
++ * The stock allocation is certain to fail if even the reclaimable pages that
++ * are left cannot cover alloc.  This is only a prediction: fragmentation and
++ * the reclaim path are not modelled, so a false negative just runs the stock
++ * allocation and can still fall back later.
++ */
++static bool cocopy_prealloc_fails(unsigned long alloc)
++{
++	return alloc > cocopy_usable_free() + cocopy_reclaimable_pages();
++}
++
+ /*
+  * The pool can reuse the image pages already allocated in copy_bm, so the
+  * target is computed from the current free pages plus alloc_normal.  The
+@@ -2427,6 +2454,11 @@ static unsigned int cocopy_pool_size_pages(void)
+ #else /* !CONFIG_HIBERNATION_COMPRESS_ON_COPY */
+ static inline unsigned long cocopy_usable_free(void) { return 0; }
  
- 		wait_event(crc->done, atomic_read_acquire(&crc->stop));
++static inline bool cocopy_prealloc_fails(unsigned long alloc)
++{
++	return false;
++}
++
+ static inline unsigned long cocopy_pool_target(unsigned long saveable)
+ {
+ 	return 0;
+@@ -2570,6 +2602,30 @@ int hibernate_preallocate_memory(void)
+ 			cocopy_usable_free(), count - max_size, saveable,
+ 			max_size);
+ 
++	/*
++	 * If the stock 1:1 allocation cannot possibly fit, do not spend time in
++	 * its reclaim path.  Allocate a pool of the pages that are actually
++	 * available and let copy_data_pages() fill it.  The prediction is
++	 * conservative: any doubt keeps the stock path unchanged.
++	 */
++	if (snapshot_cocopy_enabled() && !cocopy_init_codec() &&
++	    cocopy_prealloc_fails(count - max_size)) {
++		unsigned long target = cocopy_pool_target(saveable);
++
++		pages = (target && !cocopy_alloc_buffers()) ?
++			preallocate_image_pages(target,
++						GFP_IMAGE | __GFP_NORETRY) : 0;
++		if (pages && !cocopy_activate()) {
++			pr_info("Compress-on-copy: predicted short allocation, %lu-page pool\n",
++				pages);
++			goto out;
++		}
++		if (alloc_normal) {
++			cocopy_trim_pool(0);
++			pages = 0;
++		}
++	}
++
+ 	/*
+ 	 * The number of saveable pages in memory was too high, so apply some
+ 	 * pressure to decrease it.  First, make room for the largest possible
 -- 
 2.43.0
 
