@@ -1,40 +1,40 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795945671;
-	b=4753fxHYOxueyjYWcyZ32ooYmkRvP7lJ6iz6lNlsZEGx5QMWCm2toTEHTI8lgQPE0xAA
-	 DB3kHnV4XRHe2n1eiEexgr5lMHfHH8iMCiVxvta0XvaHLxi0HFy09CLMtjl+5ItvirZN4
-	 bPOIa8GrWokYoZPt45uEpedKtLr9F9Wkp9ukn2coZXKaR3FDJqjJZviR1H1KUrOnEvRRU
-	 fR8C8OQ1vD/YfPVhZyPNavNzjiKB8xfy5hGQd123EMu1bNiC19F1qYWIUYrQRfsxL9NhU
-	 yfcGFvKXM/Xd38zJDfM+Dh2q+qvfAhs2dnNh4YmqnIbdNUUz2UzwO6YePiCQypBqBmw==
+	t=1795945672;
+	b=kjV4MgBcYWejiTGZryTZIJpLwDJ3bXFPTdSPaJ9uwAyAXbMq9CIhisN6cSFdWIQzUcDK
+	 Sl/saUAm++0y6/iy6PyRYEm+vRll4N1JFkXZmpsxCbE2/q8KHm240kJ9oeIL83MiCX8BN
+	 hlhyeB4d/4ZD0zjv1xs02MwN2cF2gy6kLX9SkJBd2Zk1sJlj7IUEf82Ytvo2HWYAS8Pyl
+	 8O14QSkOD41lQ+S0wo+/KQUy0EapzS0oHGLrsQS5JJiMddE3N/X2DF4u8WUM6q9/33BtR
+	 H2uBXp5EjsF6lOWa8FgXf4Gq1LQsqb0bkxzDorEodAQwruHnjPRrz9bNVrhqBluttUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795945671;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795945672;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=1muObGX6lMv08F68rLBFcfSoOx7eATgXwPxV49hUeqI=;
-	b=m2dAfTZNo+jOenrbL0huLYyrCG6BeKvo4Y2bu/CeWPZmLQi3taA+q/u/e1EjBF+5tmi2
-	 hyfpFjI3ibaaqcEhX6WxM+NB0AKwextUubQ8zDnpMmkk3biI+UzgYubw5sgeeuXRiZiSK
-	 UD7CsLJS/WZJxlw9RNn/BtGFx+AyUZhZXm3lAA26SYYxAGtFh8D9PmsZRAtAwqZuH9utC
-	 nZlBxnE1gKL6XdqSfz/WgnJDMbzEFfs9weOdYzPodUrQqvipmkhzoImn3fW/8DaHpEz51
-	 OeOTG0kZ9aGf4x8P5YUnBY4JyE9Ghu0YMNhkecnT3YsUBaoWhxTQfGK/fFCfKVL6/Tg==
+	bh=3Btwt76imO99WvWta34x8PnyG2obppFVj7/4wjCcm04=;
+	b=Fd2QtBqJLFUTzCZu8cgWkTPArW21yq0YjDJvQLT5R5RiQTXKIiE2DgRpx+FNcUzJa+PU
+	 +3cVoGFGnVgsF5n8G3d65A4nNmomv9rTMdtnF1/fg+jR+gyyRmdN9oJmCNXPlCLOTMoO6
+	 pBa5lWRy3tOQQhBpCHY1K4m/tRmokPnPTNXPwilEdGGzbydyU8Exb+EkD0wrDMX1GGnPI
+	 D2qLaDUJUIS/Bu9NhxQ5/E07BUdop1Ib7P6o4x98XE700tBTXywY7M7LLnh7TJtXdEbGr
+	 Q/FjUIuPP7u4gfzWUQzWTVcbyfISg5AWkVqiiTfToBuC+xvfPBl29mLvGLozgv91jGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.sdu.edu.cn;
 	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=Z8q59qtY;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=M2M7HE6v;
 	arc=none smtp.remote-ip=101.71.155.101
 Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E045606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2410D606A337
 	for <linux-pm@vger.kernel.org>; Sun, 29 Nov 2026 09:47:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E045606A325
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2410D606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=Z8q59qtY
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=M2M7HE6v
 Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 566121f9b;
+	by smtp.qiye.163.com (Hmail) with ESMTP id 566121f9c;
 	Sun, 29 Nov 2026 17:47:47 +0800 (GMT+08:00)
 From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 To: sre@kernel.org,
@@ -46,9 +46,9 @@ To: sre@kernel.org,
 	fkan@apm.com
 Cc: linux-pm@vger.kernel.org,
 	liguangshuo@mail.sdu.edu.cn
-Subject: [PATCH 2/4] power: reset: hisi: Unregister the restart handler on unbind
-Date: Sun, 29 Nov 2026 17:47:42 +0800
-Message-Id: <20261129094744.1691778-3-202300460064@mail.sdu.edu.cn>
+Subject: [PATCH 3/4] power: reset: ocelot: Unregister the restart handler on removal
+Date: Sun, 29 Nov 2026 17:47:43 +0800
+Message-Id: <20261129094744.1691778-4-202300460064@mail.sdu.edu.cn>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261129094744.1691778-1-202300460064@mail.sdu.edu.cn>
 References: <20261129094744.1691778-1-202300460064@mail.sdu.edu.cn>
@@ -62,130 +62,65 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa226b419bf03a2kunm4cd5e46d3ff280
+X-HM-Tid: 0aa226b41d8703a2kunm4cd5e46d3ff283
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTkJLVkMeTR4aHx0fTUNLGlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTUhOVh5KTU4dSEhKHkpNSlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
 	NDTFVKS0tVS1kG
 DKIM-Signature: a=rsa-sha256;
-	b=Z8q59qtY8O5MJyp86qosE/ktqX5PZrIMUI4tRRTTK5HmP/ayN8f829N6/u58oDHdMduMypjpJ9qe4xzAFFELwfvc+8KxOaFh59vgNn1tHVobc80JPz6P3AZQbnxZM699kV8UfClgTu+5lApa0OYD5h+6n2pFYjcHIQ/+9E3I/jI=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=1muObGX6lMv08F68rLBFcfSoOx7eATgXwPxV49hUeqI=;
+	b=M2M7HE6v/XTgsfE6BGtXJGTpSW52xoMmIiHCKtZ6Zm6PNGfXR0l3r/3NVqiT/7vOiuT1SfBuoG3f9Smt0via3tBMNGww9B7xAZbpj8OOeQg1Nw/k+/YrWFLZTqc8c4E7iNfRxt7lz7hcd5yibcTeFFDRU7FqDNoXyfE126Gx85M=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=3Btwt76imO99WvWta34x8PnyG2obppFVj7/4wjCcm04=;
 	h=date:mime-version:subject:message-id:from;
 
 From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 
-Removing the driver leaves its restart handler registered and the
-register mapping in use. Keep both in per-device data, unregister the
-handler on removal, then unmap its registers.
+The restart handler is embedded in the device-managed reset context.
+Unregister it on removal so the restart notifier chain no longer
+references the context when devres frees it.
 
 This issue was found by our static analysis tool under development.
 
-Fixes: 6724534c79ea ("power/reset: hisi: Register with kernel restart handler")
+Fixes: 6ab739bc1d00 ("power: reset: Add a driver for the Microsemi Ocelot reset")
 Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 ---
- drivers/power/reset/hisi-reboot.c | 46 +++++++++++++++++++++----------
- 1 file changed, 32 insertions(+), 14 deletions(-)
+ drivers/power/reset/ocelot-reset.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/power/reset/hisi-reboot.c b/drivers/power/reset/hisi-reboot.c
-index 34409340528f..e106e9f0acaf 100644
---- a/drivers/power/reset/hisi-reboot.c
-+++ b/drivers/power/reset/hisi-reboot.c
-@@ -15,16 +15,22 @@
- #include <linux/of_address.h>
- #include <linux/platform_device.h>
- #include <linux/reboot.h>
-+#include <linux/slab.h>
- 
- #include <asm/proc-fns.h>
- 
--static void __iomem *base;
--static u32 reboot_offset;
-+struct hisi_reboot {
-+	struct notifier_block nb;
-+	void __iomem *base;
-+	u32 offset;
-+};
- 
- static int hisi_restart_handler(struct notifier_block *this,
- 				unsigned long mode, void *cmd)
- {
--	writel_relaxed(0xdeadbeef, base + reboot_offset);
-+	struct hisi_reboot *reboot = container_of(this, struct hisi_reboot, nb);
-+
-+	writel_relaxed(0xdeadbeef, reboot->base + reboot->offset);
- 
- 	while (1)
- 		cpu_do_idle();
-@@ -32,38 +38,49 @@ static int hisi_restart_handler(struct notifier_block *this,
- 	return NOTIFY_DONE;
- }
- 
--static struct notifier_block hisi_restart_nb = {
--	.notifier_call = hisi_restart_handler,
--	.priority = 128,
--};
--
- static int hisi_reboot_probe(struct platform_device *pdev)
- {
- 	struct device_node *np = pdev->dev.of_node;
-+	struct hisi_reboot *reboot;
- 	int err;
- 
--	base = of_iomap(np, 0);
--	if (!base) {
-+	reboot = devm_kzalloc(&pdev->dev, sizeof(*reboot), GFP_KERNEL);
-+	if (!reboot)
-+		return -ENOMEM;
-+
-+	reboot->base = of_iomap(np, 0);
-+	if (!reboot->base) {
- 		WARN(1, "failed to map base address");
- 		return -ENODEV;
+diff --git a/drivers/power/reset/ocelot-reset.c b/drivers/power/reset/ocelot-reset.c
+index 0acfa63b6b5d..4f0010994940 100644
+--- a/drivers/power/reset/ocelot-reset.c
++++ b/drivers/power/reset/ocelot-reset.c
+@@ -87,6 +87,7 @@ static int ocelot_reset_probe(struct platform_device *pdev)
+ 		return PTR_ERR(ctx->cpu_ctrl);
  	}
  
--	if (of_property_read_u32(np, "reboot-offset", &reboot_offset) < 0) {
-+	if (of_property_read_u32(np, "reboot-offset", &reboot->offset) < 0) {
- 		pr_err("failed to find reboot-offset property\n");
--		iounmap(base);
-+		iounmap(reboot->base);
- 		return -EINVAL;
- 	}
- 
--	err = register_restart_handler(&hisi_restart_nb);
-+	platform_set_drvdata(pdev, reboot);
-+	reboot->nb.notifier_call = hisi_restart_handler;
-+	reboot->nb.priority = 128;
-+	err = register_restart_handler(&reboot->nb);
- 	if (err) {
- 		dev_err(&pdev->dev, "cannot register restart handler (err=%d)\n",
- 			err);
--		iounmap(base);
-+		iounmap(reboot->base);
- 	}
- 
++	platform_set_drvdata(pdev, ctx);
+ 	ctx->restart_handler.notifier_call = ocelot_restart_handle;
+ 	ctx->restart_handler.priority = 192;
+ 	err = register_restart_handler(&ctx->restart_handler);
+@@ -96,6 +97,13 @@ static int ocelot_reset_probe(struct platform_device *pdev)
  	return err;
  }
  
-+static void hisi_reboot_remove(struct platform_device *pdev)
++static void ocelot_reset_remove(struct platform_device *pdev)
 +{
-+	struct hisi_reboot *reboot = platform_get_drvdata(pdev);
++	struct ocelot_reset_context *ctx = platform_get_drvdata(pdev);
 +
-+	unregister_restart_handler(&reboot->nb);
-+	iounmap(reboot->base);
++	unregister_restart_handler(&ctx->restart_handler);
 +}
 +
- static const struct of_device_id hisi_reboot_of_match[] = {
- 	{ .compatible = "hisilicon,sysctrl" },
- 	{}
-@@ -72,6 +89,7 @@ MODULE_DEVICE_TABLE(of, hisi_reboot_of_match);
+ static const struct reset_props reset_props_jaguar2 = {
+ 	.syscon		 = "mscc,ocelot-cpu-syscon",
+ 	.protect_reg     = 0x20,
+@@ -143,6 +151,7 @@ static const struct of_device_id ocelot_reset_of_match[] = {
  
- static struct platform_driver hisi_reboot_driver = {
- 	.probe = hisi_reboot_probe,
-+	.remove = hisi_reboot_remove,
+ static struct platform_driver ocelot_reset_driver = {
+ 	.probe = ocelot_reset_probe,
++	.remove = ocelot_reset_remove,
  	.driver = {
- 		.name = "hisi-reboot",
- 		.of_match_table = hisi_reboot_of_match,
+ 		.name = "ocelot-chip-reset",
+ 		.of_match_table = ocelot_reset_of_match,
 
 -- 
 2.43.0
