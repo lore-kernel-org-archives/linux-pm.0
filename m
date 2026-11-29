@@ -1,99 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795962331;
-	b=Li4CywPuHKjRBpW6YC1Ekmre3K9iolURBCEM6wxSYk5/lLSdtMdL2VLh+vyR0Ch/698S
-	 6GRkkF3PuEhiIcf2JBcWCvS+Eh3zVsej37QIdRs15djejWt/woiQPi5XXKm3Bkx7n5duj
-	 UqrbDo4fVP2LiIut0xQ0sdt9ob7hiyuykN3VXw2z+2RMaM69acBBbRvdat74rtCgQoEIf
-	 OVcUU4DWt3XY1C85XjhvjntBu2VJjVBDoLU/gFexTS4oTYyyv51EOHvU8AUDSlZGMdmBu
-	 PsoRNZqlOS4USfqRgewzl86pACEPPVglVgKj7C+z9aseDw6EpD0vEVq/y5+9j9L4xMw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795962331;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=E4FN0ujGT9rzj8WF8h82AuyGjX5OFQVheZ1TtiFkGhM=;
-	b=bFIUeCNu5r3tXP51CT23afrD7rmHfUNrgHN0XuhEglDgUpddyc8qLiAKkBczQ5cokvjm
-	 cVFidx1aaXKqyjFbaw0gDE4WJ5speLfhrTxTVfJobcGthMsdiFadDW4m9FPLYUgKVrJ7d
-	 FFVhskJrN3xAwksDgxge+xu1eyHvBeSWPcGcVnoPCYjP/5XCrWxBQEYVtbmDm4qgnbDO/
-	 UMbidFZf3oxOz4fhDRgKVzaTB260UV9ytKeh6z/byhizl0eHhdb1IE3FB9j8gjAQ1UfNG
-	 FXwK14Rr26FFRZrVyJi/HxpEmgkTs1wiMotTRINxmNMtKJ68tZ83cqBBf7dtgPyo/9A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n3Zhp3QL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.210
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795962428;
+	b=sZ66LslbzBxFBAnLT9eH5vIBFY8xUsK2tr1O8tz8JUzxrVvLDLtNmVKgAFlGxZUtZYJ8
+	 GSMs1KQuVVvRmLgyffm0Ty6MHF4SNzfv0LXaXNCp2bVQyHvkEM7wbHuFCdm4m9sDB59qV
+	 wVtgMClhsDrQtQ24KB4IsgndWxYKD6dyU4JJeOtFtTHngR4iIclgEGlYFnM+50Hgmwfur
+	 9gGHBX/Lnmj6uQTUkh/Br/Oh6rzzRk7F51LoCIJa13T/4bY+lTKJHPu+2Wp0VrvYO21Mi
+	 lAuJqStNuctg24Jb9f8mc9jNNUuowIbej1FOVWDxu719ncaN/nXEwfAkjgFSAKzDymQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795962428;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:Date:Subject:To:Cc:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-OQ-MSGID;
+	bh=43tyGHAK6bA2o+6dVlNfY/LeRZneuwusuU8XYRvV1wQ=;
+	b=DA0LU9LXPnUwuro0Z5Ey3jYrLSEViRHPrRqdm6YmGd8uK3e/aTynexoVM4z5nYBd08wt
+	 EDZv3cL0YSM/+8R7tCZAOIf/2nci4A859eaitkbj9ieVoOJ2X4M1h6WdFVFlQav71YjzP
+	 mKjPcqx10XcDdR/aickU1+GWkecwWBmf4fCHzyVeDU58degrLxW8uDR5POx1L4ZLXGFg4
+	 +LEkcPtWm3Hm2DcNgqbrCnIAJ5BRzxRRBeB4zNgG5akqmvMcvwkiBNacs3mCn2R5e9Td1
+	 lW3wv3MBG2N5Spe44mH3rHVof9n7y3xgRZrVgm2c610KCMatDXAiX8IR+KFc3r6s2OA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=mZAunU5y;
+	arc=none smtp.remote-ip=162.62.57.210
+Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com [162.62.57.210])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFDB4606A31C
-	for <linux-pm@vger.kernel.org>; Sun, 29 Nov 2026 14:25:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFDB4606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D97606A31C;
+	Sun, 29 Nov 2026 14:27:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7D97606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n3Zhp3QL
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-9495d543b91so576844185a.0
-        for <linux-pm@vger.kernel.org>; Sun, 29 Nov 2026 06:25:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795962330; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BOiy7UQV2aLlqbepykOfG/gq32weMlH5TRYjChkN48qmi/rLWMiW5sKuDNQgBmQBFr
-         NNMAsBjGJO+eIGlC2yG4FW2vUgb6vPCiWzIrPIB6E13XMl6TKy97MPv81wnEMQoHGoWC
-         Le0B2CPP3PfZvNkKFbzyVFrsUUPTHJy/vfrBUTPH4NhRdqyRuQcSbXqCCB9ynYfE3Vza
-         kqJ67fW7BD+Di+u1gmDT58UNExGeiwt4Z1qpQx608/pf7caRmz0sCtIW2HnLoMbk/VOT
-         jtQy2FaWOohCk/H7WqzFXkzbtL6IjzXRskkLc6AUm08lRQ+Lyhn+CW098U+2jQwsAsAT
-         fvng==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=E4FN0ujGT9rzj8WF8h82AuyGjX5OFQVheZ1TtiFkGhM=;
-        fh=PHIJHMXGOxIc5UkdXR8C/8dA7VMyfmBf5NYNXHTrvF4=;
-        b=qTuCiZpKad3ToCbzKA5P0POv5QdaZolhPoYKzu7p4HRUnON9OmVmV6bkx7qUFgtZ23
-         a6wE52SytL27Ybp4KhpTWJRDXq/CyTp094hDorxkbIinX3S1fqHgZjFcew4ppMj3Gv2j
-         lUewxcpCmqzrwEw5VwhZM1qrFqPCD5w2ukzSFEH7INglV1XhWNbmmsR2BeuxONVSao4+
-         ADOpq6rQN0veR/K5l+W+OJpT+I2ojlXrxJP1GS6AO3T9OzJK0EAZu9BT3vkIQOKUd1BH
-         olZ3GxzyxU3zo1DEpM+RLMYDqJLJ2TrGWvq3uXqkkIui21m2S8NEiQ6yPwhjQNmLS6NR
-         N7VQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795962330; x=1796567130; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=E4FN0ujGT9rzj8WF8h82AuyGjX5OFQVheZ1TtiFkGhM=;
-        b=n3Zhp3QLQVk6l9lAAAO1IefdGJ5Krigz4mIPZrDC+R5kH08G9BCffV6Pg9jXdGKwrX
-         oUVPyl+bWwX9rResQdlGsQpYpZ8s+gtk6/4uowjixxS4pdd/Eanv6fZYHkziSJ8p1uy3
-         EmkNS3lHiYma9aW5p2EnjMH7H4ZrkJyqLYFUzdv88aZ9O0QrglzR5pQvchgQd8NpfJMd
-         G4HkQnwXBnRCJYUgQ2eOXCoCgkny02zT54QF+oeVw0/z3hAydhgGqaNURINs8LKWtpvm
-         2xPqMow9hs67RfMRnz2Me0cQEEpF8VwoyDP5ucC+UhfSTbSJPo8Vmt6gGCj/w2H9AHOk
-         QbUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795962330; x=1796567130;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=E4FN0ujGT9rzj8WF8h82AuyGjX5OFQVheZ1TtiFkGhM=;
-        b=ZjFI08+MksFnspvjkCevLzENoax3iSQz9UovDbdcXcFCUrNB20cZyeid8c7QVANFqJ
-         6EU9WCateJzk+ahLjHMeilSg+darwp+IWuIeAtPxPUyRTf3jXj92n7y3iq6dfDcBEhVN
-         lKiUHfljY6ZWBxmBZebE+4mIfNQpc+KKffAOIFW7HR0MMB9dHpUxmLclbehTRrfuzlvd
-         EQiQL7umCDH3gT92Lugpm7twoOsru+eZstVkplaDyAjEF8a5kOE+WUrf2NXoRsC1390b
-         W2iKm8on10Px+b86J7Z0s8w+TRcYHP30UQDdMyufOqS4e8BDp9/KWdvh+yby2ur7krnG
-         Rqiw==
-X-Forwarded-Encrypted: i=1; AL+hErEEo5TJDjAbHG8pRPXwGqJOZMg7MW9wCk7Rs7MTG3cIWSFboDZKPYXBetONVmhC1NKYLqQi/gCd2A==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9m7iN+q73NorCHbZYEEPH9Qpkg5dBbZfS7wA0RSodORv+lzwcn
-	pBUSnXrA69VSGcrTk/JPSwObMIs18xMJmkhRzKXijP2KEpY4RCCnq0PVLHbW4RtnQeB3j7Mir7H
-	XoR1WuKJ0/u6O6crLZnSOrTWDUzWNdws=
-X-Gm-Gg: AZFdTZdkyti6zzibinaUAAf9MMUPy/JSc87Q+aLBSqhqT7w5jvGqllvW7C5w+HK8zFY
-	sMk96FaKqBfEpyzQzp/cES/fpclzrWdnysxxskmxW68o19HFr/AgqfzzQFf5gkOpVNBYHBHs6pN
-	EFLMpn1qJVQRCk5HHn2Ng2JNvFYP8TW7QBdP6WPDH1nK/56NE9iK+mPuvZ1+c4E0moQLbUX1iYC
-	y2sfamLTRHxkXBRv5QFnu6+llIVD71ZijH6L+GPqWOX73VnDZvdKfJji/GRROm/yXzxFUouv00C
-	WhOGbkaTrpgzL5wRiNHcafRRjCeXxIpaQH79QWULX+Cz72K6voehNZSQs30RpZH03zIZgba4jyV
-	QntayR7vMKfDtYo4CkAcvTDWcsFHn3ZiB0yWmeKUfbZH3qi0gY+0Grjvg5pBsoLm1KtXK
-X-Received: by 2002:a05:620a:1a16:b0:94a:934:6e8a with SMTP id
- af79cd13be357-94a09347012mr2576918985a.32.1795962329601; Sun, 29 Nov 2026
- 06:25:29 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=mZAunU5y
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1795962422; bh=43tyGHAK6bA2o+6dVlNfY/LeRZneuwusuU8XYRvV1wQ=;
+	h=From:Date:Subject:To:Cc;
+	b=mZAunU5yniLuHthzsChYIbzthox5hnqypIhj5mD1DPLX7On/r7L+GPWBB4iz2Vyqa
+	 gWgAXzayO4vvp+mVYJD4+MErCWgxWr+WHtbybbih7etHse3r+XT8WZKBkfsuvK9x/J
+	 Z4dANabrrVxL+3VU3kv/C2lSyNOHTB4Pywc5T79Q=
+Received: from [127.0.1.1] ([5.195.0.150])
+	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+	id 25D96625; Sun, 29 Nov 2026 22:09:29 +0800
+X-QQ-mid: xmsmtpt1795962358t12pi4idf
+Message-ID: <tencent_1232B47EAD6812F24557C6090AF0E457A805@qq.com>
+X-QQ-XMAILINFO: NbgegmlEc3Jua13au3AC8/iiqwpjOfJQEIoaEvP9kxv0qbSu0UednZa0AcSFGv
+	 pXSJ4q47lBJtbzfK50X5zk182Jcc4c5V8MpwRsH6fBHN1tR64g8p4SLqp6Wy1ey1MdJ69rZC/hSV
+	 nlr0PNS4dQRFyYOFlbo9hq9jiiXeY8AEPqj0XRBM8YSyrXqjMNxCMJNWl8j+pTpEeGGO56x+kifv
+	 IppNxQPmTtTgxgSFzvb21iq0Q8YHxzyy0mAFzgngoyiGceSXOphEXfWKIyl1LaCJfub+BS7LZM6W
+	 5ysaNycuLkIBZMVlgCnXi4W6vrBMDWJ7lecrc7ZDSCSOkXenSeOBjKdGqcnzWXHr0JD5VmwTYMDL
+	 b5g2taoDNeyfk/Z5dbg7FT4d9RYeyJtcbUie6Zb7f7rPVb35ziK1d9rxHZjsmm3GDMqysP3gt7zN
+	 Wi+1tFXH5nl2n8INldyU1mI8azKb0fZKeV4lIWlwhuhdUdlMoFj8LPHNzkAMAMr9udzVKtC4Itj/
+	 j/sbv/sLYgHVYCkCNyBlSXHG3CfMme3pCOn8Bv8YOuce8XEAIot2ZEYb3J5tgmUymwB76AuAPUS6
+	 p+b+nlInyMKNGpivMP0eKa8I4SgDg/SXJ6H2/W3718QIVXWWUh9TAs1GH4Fj/emN6BJv3p3hW3qn
+	 wqwIsVuWU67yJ40AnVYiOekR//9G1a4riGP6KZYHaFMUiq/qpYuc+nxO49PB700AKUwrdVYULyq1
+	 4nSKwoyQoB3JSk/V5gavMyz95QW0PQz9FZ0+uz8vELbKRfSIGrSpk7CGpsjw4W3ToVsyrhE2tt0S
+	 tL3Rn60+8TamuSullUP2SLOjtmjNEzzuhVqHiSiLOw7loz+2a2N1GtTmAfyU4xL64ga4EqifvXX7
+	 DYToSkfiKtbX0wL43SNT+z5AjcXYIZhEvY+qEgJp0zwleGKv7IekdSd8eXWJ/mZOf32N7TS3p4kl
+	 aQubhn59vU8UJiu8nTjBzJ6NHyipWdsxmY8iCTYaVj0KIz9jGpR7z2PZyqYhJXdlGQGLIiTGoUnv
+	 OuRQydyGQNR4g3+cXIKvwJ/uc7hA1hTPWIYUyhXd2UOljDv06fXzqiEvZ/7cSh1FHRX3X0n75z3o
+	 kaHfze
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+From: Jiawen Liu <1298662399@qq.com>
+Date: Sun, 29 Nov 2026 17:02:36 +0400
+Subject: [PATCH] thermal: rcar: handle runtime resume failures during probe
+To: Niklas =?utf-8?q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ Magnus Damm <magnus.damm@gmail.com>
+Cc: Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+ linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -103,70 +80,41 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126201959.28743-1-prachodaysutar7@gmail.com> <314807f4-dedf-496a-b4e0-d034ac97ade3@ti.com>
-In-Reply-To: <314807f4-dedf-496a-b4e0-d034ac97ade3@ti.com>
-From: Prachoday Sutar <prachodaysutar7@gmail.com>
-Date: Sun, 29 Nov 2026 19:55:18 +0530
-X-Gm-Features: Aa3M54pHeqQUbWfVf8l2ID9PhuvjiTUP82RYOdmXkDg5OFuXJcFtfSxAM7fQz9M
-Message-ID: <CAPE1b8XVOmBtyocoyXAnLQZY62xunSJEFvVtj=2SJsauG+jhEw@mail.gmail.com>
-Subject: Re: [PATCH v2 0/2] Add TI BQ27Z558 fuel gauge support
-To: Andrew Davis <afd@ti.com>
-Cc: sre@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	pali@kernel.org, linux-pm@vger.kernel.org, devicetree@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-OQ-MSGID: <8372d095231a1a122af6.1.20261129142558938441@1298662399.qq.com>
 
-Hi Andrew,
+rcar_thermal_probe() ignores the synchronous runtime resume result and
+continues to sensor MMIO and thermal-zone registration after the PM core
+reports failure.
 
-Thanks for the review.
+Use pm_runtime_resume_and_get(), which retains a usage reference only
+after a successful resume. On failure, disable runtime PM and return the
+original error before hardware initialization.
 
-On Fri, Nov 27, 2026, Andrew Davis wrote:
-> I thought you said you tested this with the fallback? And Sashiko
-> says fallback will cause a NULL dereference, one of these must not
-> be true then..
+Fixes: 51d45d25948b ("thermal: rcar: add pm_runtime_xxx() support")
+Signed-off-by: Jiawen Liu <1298662399@qq.com>
+---
+ drivers/thermal/renesas/rcar_thermal.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-You're right, the test note was wrong, sorry about that. The testing
-was done on a vendor 4.9 kernel with a local backport of BQ27Z561
-support, and the board DT used only "ti,bq27z558", not the fallback.
-In that tree "bq27z558" was in both the I2C ID table and the OF match
-table, so the I2C ID lookup succeeded and the fallback-only path that
-Sashiko flagged was never exercised. So that test only shows that the
-BQ27Z558 works with the BQ27Z561 register map and status bits; it did
-not run the mainline driver. I'll describe the testing accurately in
-v3.
+diff --git a/drivers/thermal/renesas/rcar_thermal.c b/drivers/thermal/renesas/rcar_thermal.c
+index af6d09a75bb61..c6535b9cdd0fe 100644
+--- a/drivers/thermal/renesas/rcar_thermal.c
++++ b/drivers/thermal/renesas/rcar_thermal.c
+@@ -414,7 +414,11 @@ static int rcar_thermal_probe(struct platform_device *pdev)
+ 	common->dev = dev;
+ 
+ 	pm_runtime_enable(dev);
+-	pm_runtime_get_sync(dev);
++	ret = pm_runtime_resume_and_get(dev);
++	if (ret) {
++		pm_runtime_disable(dev);
++		return ret;
++	}
+ 
+ 	for (i = 0; i < chip->nirqs; i++) {
+ 		int irq;
+-- 
+2.34.1
 
-> First, the `bq27xxx_battery_i2c_of_match_table` and the
-> `bq27xxx_i2c_id_table` are out of sync, so we match with OF
-> compatible, but use the I2C ID table to get the mach data.
-> The OF match data is currently empty, that needs updated.
-
-Agreed. In v3 I'll add the chip type as .data to every entry in the
-OF match table, so the two tables no longer need to be kept in sync
-by hand.
-
-> Second, `i2c_client_get_device_id()` is only used as we need to
-> fetch the name, but we only use the name in `request_threaded_irq()`,
-> and we could use `client->name` instead. Then for getting the match
-> data use `i2c_get_match_data()`.
-
-Will do. For all existing compatibles client->name is the same as the
-matched I2C ID name, so the battery names seen by userspace don't
-change.
-
-> Third, I'd just skip the fallback stuff. If you have to modify the
-> driver anyway, just add a normal compatible and use it in your DT.
-
-OK, I'll drop the fallback and add "ti,bq27z558" as a plain
-compatible, which also matches how it was set up in the tree I tested.
-One question first: once the OF match data is in place, the fallback
-would work without any BQ27Z558-specific driver change. If the DT
-binding maintainers would prefer to keep the fallback for that reason,
-I'm happy to do that instead. Otherwise I'll go with the plain
-compatible.
-
-Planned v3:
-  1/3 dt-bindings: power: supply: bq27xxx: Add BQ27Z558
-  2/3 power: supply: bq27xxx: Use i2c_get_match_data()
-  3/3 power: supply: bq27xxx: Add BQ27Z558 support
-
-Thanks,
-Prachoday
