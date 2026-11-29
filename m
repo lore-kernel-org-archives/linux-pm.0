@@ -1,61 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795912755;
-	b=TUt4wtLykTw7X60ArqMZWkNx8bGqoEFBamMbAQjUynK16oOFdlYdzDXPHmID5Ok3WMeE
-	 3Nm+EC7xXT1OkMbcfXDXqFFCMNHqSZjwiKDcxUR/UEYEBppSLLnfyodJNbTer1oqLKIM6
-	 yRK796u2h619FbWThUxeeAmF9hdSYIcoI6tEuumOqrAEq0RDW4UZmu0RWZFzeYrD16MAg
-	 bAzvPjpzXoS25MylCD+xRzX+X3yAKyyKvABKlw2jlYJp0+jzZpO9r23mhW96q7Lw6kCEJ
-	 gM2Z1JB3xbuXIA6I+/O7DLb9axnG8s6v9WnF3F5pUaiPTbygGbVbNg2JGHmnxn+nuew==
+	t=1795915501;
+	b=4tV2Jpt5t3XTwvB30Y8sE02GN0TmB0R11ANJwv3GEsG41yvO0JExA186IXtsLVaGwFYq
+	 n2DCMn01LEW6N1PAkxbD2uM67QRp/P1DgykJqKiopfT4+y5n7Z5wj5QeGfLlVnf6aywue
+	 KF71TQU593BaWRVjiMg/REhlS/YiJ2qlhlhTnd6nzEX5610O9EN46ECJvZkf4c0frSoRL
+	 z9RVezh0uIQxOSpXfLt+D6N+mKceeGqN99BhrCr+50fHEvBGTO6tCm4BXjlEUPiqr2Ogz
+	 ffqHMl7HzOQmgLjKHfHwQBX4oU3H/GgVa4yOrRLy/UVbGZQx3rOXHGmKPr3J4++6jdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795912755;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=OXbi3fCLRKeZkARZM/pNv28Nuwom7TogslR5xvgOaM0=;
-	b=Gc3qB0SID0i0UJKB7BAHMXZYmHdgY04RNBhoRHXxKXB3Fn7O8YDY1pb9BoOXqzwBGBjl
-	 k2hNdgJKAK/nql6VS0mIJ6QbL4Nfq5y2LCOcaLXtemY1y/lijyuzLxbz/kl0lWsg5XEIh
-	 8Nfp9kVqL7euQPMIG441V2gKGp30qbJ653ckz7ZPBSZgA2Yw6zZvjT0G9bytMWbWeYcGu
-	 NwW4mZlN9D6i32JTItRNlEHQFaU50G2t8fNaVaULkbBhu1yYWVFIWS7tlukYaKh/xROBB
-	 Jx2FiAeBy3lV7Afg7f958t93X1xQzeG8M7x5bcghuSyjGY1TKPCT91hwCDzVe4ZkpJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795915501;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=HdrGvd78M4fG8yfF3BHlifj6muXqJSAVUt9SwrKNb2k=;
+	b=SCWB/5bMUfQ8i2yRHatIXzJaR6ir3LfGnJ47iZYmr0TCy1O+1TI041dNvpefFq81/yNy
+	 F0PADB3AAmns060kR4QDW04pvDT7kvyA1S7P0tIAINqoj+mCeuoVUcYUjtnNUXvnm4h1l
+	 jU/Y7/kGF/+eJJWw+vGP+rz2iiHvWn10UrsB4O52TYlIrd1qxo+TfgrDeV2KgtI1dzIB0
+	 Yc0MllKHtT2BYYeFNGjTD8KKXYIuDlxAJeOauhC4a/ELzAjdb/nYY0xS3joLdPoXoIM8Y
+	 0Cj+ytiBPwXts93f7Ch5Tp0Bz2AtiD0UdbBYAJvIo2uHGqTPHtRxjuKrHp3ym0m03WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b="plziR/Wi";
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 60365606A31C;
-	Sun, 29 Nov 2026 00:39:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60365606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMIAyrO6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ACF6606A31C;
+	Sun, 29 Nov 2026 01:25:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=plziR/Wi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=OXbi3fCLRKeZkARZM/pNv
-	28Nuwom7TogslR5xvgOaM0=; b=plziR/WivoDQ1p4GgEbqqPdHBdkJhujm9mxNS
-	JFinpg0TunXO4QV10oIf1JCjgazRe+VCBw8wY+N77N9tk5iwRp2q68HQO+73/t9y
-	3br4d6zTi7NObMfAoQX7HbGhSIM/9r+I0w9vFwmuB736sKV9xvLt8WmRXcADpB0g
-	hq+Cd0=
-Received: from [127.0.1.1] (unknown [114.214.184.233])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgBX1DgudAtrji4KAQ--.1334S2;
-	Sun, 29 Nov 2026 08:39:10 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: linux-pm@vger.kernel.org
-Cc: Sebastian Reichel <sre@kernel.org>,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH] power: supply: qcom_battmgr: do not report power_now on SM8750
-Date: Sun, 29 Nov 2026 08:39:10 +0800
-Message-ID: <179591275081.1950356.3705166610865085128@mail.ustc.edu.cn>
-In-Reply-To: <20261027132949.242685-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261013002124.332111-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261027132949.242685-1-xiaqinghuan@mail.ustc.edu.cn>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMIAyrO6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C83F1F00896;
+	Sun, 29 Nov 2026 01:25:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795915501;
+	bh=HdrGvd78M4fG8yfF3BHlifj6muXqJSAVUt9SwrKNb2k=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=hMIAyrO6ny6hTEnD9oRFpqOBeGvTW7Fr+vUv1ViBz2GxwDGkQvWc3xmSmzMP+Y7O+
+	 JiJbQ5IC9+7U3hitmC7QtuQ0QaMKSxSRVVhvR1oZwJiZNsCAGACRTIVEft/CL1a2w2
+	 YdO4wlfabkuc6NLD01JjD0+5BMpB84cgi1H73L2aeuqdlCsNFSQ2BCftqUvhBeVYlj
+	 cEuXd6C0lgwY1DqtteioM6YN9qtoFxox2gSi55bQBYHB5yuc+OO8cJC6o7Ou6+2sWV
+	 aduYiInCAMXwKh3RKnqDlaaqTQ0UIIqS9gDAudFLZXz9eNOsDjtLU+rA7DBbXpl3FF
+	 26PewLGibwAbQ==
+Date: Sun, 29 Nov 2026 01:24:56 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: "Luca Weiss" <luca.weiss@fairphone.com>
+Cc: "David Lechner" <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, "Andy Shevchenko" <andy@kernel.org>, "Rafael J.
+ Wysocki" <rafael@kernel.org>, "Zhang Rui" <rui.zhang@intel.com>, "Lukasz
+ Luba" <lukasz.luba@arm.com>, "Rob Herring" <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
+ "Laxman Dewangan" <ldewangan@nvidia.com>, "Bjorn Andersson"
+ <andersson@kernel.org>, "Konrad Dybcio" <konradybcio@kernel.org>, "Hans de
+ Goede" <hansg@kernel.org>, "Jens Reidel" <adrian@mainlining.org>, "Casey
+ Connolly" <casey.connolly@linaro.org>, "Val Packett" <val@packett.cool>,
+ "Daniel Lezcano" <daniel.lezcano@kernel.org>,
+ <~postmarketos/upstreaming@lists.sr.ht>, <phone-devel@vger.kernel.org>,
+ <linux-arm-msm@vger.kernel.org>, <linux-iio@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-pm@vger.kernel.org>,
+ <devicetree@vger.kernel.org>
+Subject: Re: [PATCH v4 1/5] iio: adc: qcom-spmi-adc5: Add battery thermal
+ channels
+Message-ID: <20261129012456.526c5670@jic23-hlaptop>
+In-Reply-To: <DN2H797ASILD.3P89IOZH1IU1H@fairphone.com>
+References: <20261117-bat-temp-adc-v4-0-14d5d309ebfa@fairphone.com>
+	<20261117-bat-temp-adc-v4-1-14d5d309ebfa@fairphone.com>
+	<20261122031305.0fdc69cd@jic23-hlaptop>
+	<DN2H797ASILD.3P89IOZH1IU1H@fairphone.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -65,37 +75,139 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:3pYKCgBX1DgudAtrji4KAQ--.1334S2
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYr7k0a2IF6FyUM7kC6x804xWl14x267AK
-	xVWUJVW8JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
-	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r1I
-	6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Gr
-	1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAS0I0E0xvYzxvE52x082IY
-	62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUXVWUAwAv7V
-	C2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxAIw28I
-	cxkI7VAKI48JMxAqzxv26xkF7I0En4kS14v26r126r1DMxC20s026xCaFVCjc4AY6r1j6r
-	4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF
-	67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2I
-	x0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2
-	z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIevJa73Uj
-	IFyTuYvjxUcvtCUUUUU
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREGB2sLZCEC1wAFsk
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-A gentle ping on this one -- it has been quiet for about a month.
+On Mon, 23 Nov 2026 10:17:21 +0100
+"Luca Weiss" <luca.weiss@fairphone.com> wrote:
 
-The problem is unchanged on current master (7.4-rc4): qcom_battmgr still
-publishes POWER_SUPPLY_PROP_POWER_NOW unconditionally, and on SM8750 the
-reported rate is not meaningful for the charger manager, so userspace sees a
-bogus power_now.  The change is a one-liner gating the property to the
-platforms where it is valid.
+> Hi Jonathan,
+> 
+> On Sun Nov 22, 2026 at 4:13 AM CET, Jonathan Cameron wrote:
+> > On Tue, 17 Nov 2026 09:23:11 +0100
+> > Luca Weiss <luca.weiss@fairphone.com> wrote:
+> >  
+> >> Add the BAT_THERM channels with millivolt as output, which can then be
+> >> used along with information regarding the NTC in the battery, to get the
+> >> actual battery temperature.
+> >> 
+> >> A static lookup table in the ADC driver won't work since different
+> >> devices have different Ohm and Beta values in their battery NTCs, for
+> >> example a NTC can be 10kOhm & B=3435K.
+> >> 
+> >> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>  
+> > Given this is independent of the following elements other than
+> > the dtsi changes, do you want me to pick it up now?
+> >
+> > You may need to use numeric values in dtsi until the header
+> > catches up then chase with a patch flipping to the defines next cycle.
+> > That's how we normally avoid that dependency slowing things down.  
+> 
+> Sounds good from my side. Thank you!
+> 
+> I think realistically, there's no other option than what's implemented
+> in this patch, even if PATCH 2/5 (dt-bindings change for generic-adc) is
+> not reviewed yet. But I hope the dt maintainers will be okay with that
+> as well.
+> 
+I'm going to hold off on this until patch 2 discussion resolves.
 
-If the base has drifted too far I'm happy to rebase and resend; otherwise any
-pointer on the preferred shape would help.
-
-(AI-assisted; I reviewed the patch and it was built and tested on the
-hardware.)
-
-Thanks,
-Qianhui
+J
+> Regards
+> Luca
+> 
+> >
+> > Thanks,
+> >
+> > Jonathan
+> >  
+> >> ---
+> >>  drivers/iio/adc/qcom-spmi-adc5.c         |  6 ++++++
+> >>  drivers/iio/adc/qcom-vadc-common.c       | 16 ++++++++++++++++
+> >>  include/linux/iio/adc/qcom-vadc-common.h |  3 +++
+> >>  3 files changed, 25 insertions(+)
+> >> 
+> >> diff --git a/drivers/iio/adc/qcom-spmi-adc5.c b/drivers/iio/adc/qcom-spmi-adc5.c
+> >> index d57ba8526e0c..24ac84580570 100644
+> >> --- a/drivers/iio/adc/qcom-spmi-adc5.c
+> >> +++ b/drivers/iio/adc/qcom-spmi-adc5.c
+> >> @@ -542,6 +542,12 @@ static const struct adc5_channels adc5_chans_pmic[ADC5_MAX_CHANNEL] = {
+> >>  					SCALE_HW_CALIB_DEFAULT)
+> >>  	[ADC5_XO_THERM_100K_PU]	= ADC5_CHAN_TEMP("xo_therm", 0,
+> >>  					SCALE_HW_CALIB_XOTHERM)
+> >> +	[ADC5_BAT_THERM_30K_PU]	= ADC5_CHAN_VOLT("bat_therm_30k_pu", 0,
+> >> +					SCALE_HW_CALIB_THERM_VOLT)
+> >> +	[ADC5_BAT_THERM_100K_PU] = ADC5_CHAN_VOLT("bat_therm_100k_pu", 0,
+> >> +					SCALE_HW_CALIB_THERM_VOLT)
+> >> +	[ADC5_BAT_THERM_400K_PU] = ADC5_CHAN_VOLT("bat_therm_400k_pu", 0,
+> >> +					SCALE_HW_CALIB_THERM_VOLT)
+> >>  	[ADC5_BAT_ID_100K_PU]	= ADC5_CHAN_TEMP("bat_id", 0,
+> >>  					SCALE_HW_CALIB_DEFAULT)
+> >>  	[ADC5_AMUX_THM1_100K_PU] = ADC5_CHAN_TEMP("amux_thm1_100k_pu", 0,
+> >> diff --git a/drivers/iio/adc/qcom-vadc-common.c b/drivers/iio/adc/qcom-vadc-common.c
+> >> index b03cf584b165..101b3c724f8d 100644
+> >> --- a/drivers/iio/adc/qcom-vadc-common.c
+> >> +++ b/drivers/iio/adc/qcom-vadc-common.c
+> >> @@ -309,6 +309,10 @@ static int qcom_vadc_scale_hw_calib_therm(
+> >>  				const struct u32_fract *prescale,
+> >>  				const struct adc5_data *data,
+> >>  				u16 adc_code, int *result_mdec);
+> >> +static int qcom_vadc_scale_hw_calib_therm_volt(
+> >> +				const struct u32_fract *prescale,
+> >> +				const struct adc5_data *data,
+> >> +				u16 adc_code, int *result_mV);
+> >>  static int qcom_vadc7_scale_hw_calib_therm(
+> >>  				const struct u32_fract *prescale,
+> >>  				const struct adc5_data *data,
+> >> @@ -333,6 +337,7 @@ static int qcom_vadc7_scale_hw_calib_die_temp(
+> >>  static const struct qcom_adc5_scale_type scale_adc5_fn[] = {
+> >>  	[SCALE_HW_CALIB_DEFAULT] = {qcom_vadc_scale_hw_calib_volt},
+> >>  	[SCALE_HW_CALIB_THERM_100K_PULLUP] = {qcom_vadc_scale_hw_calib_therm},
+> >> +	[SCALE_HW_CALIB_THERM_VOLT] = {qcom_vadc_scale_hw_calib_therm_volt},
+> >>  	[SCALE_HW_CALIB_XOTHERM] = {qcom_vadc_scale_hw_calib_therm},
+> >>  	[SCALE_HW_CALIB_THERM_100K_PU_PM7] = {
+> >>  					qcom_vadc7_scale_hw_calib_therm},
+> >> @@ -583,6 +588,17 @@ static int qcom_vadc_scale_hw_calib_therm(
+> >>  				 voltage, result_mdec);
+> >>  }
+> >>  
+> >> +static int qcom_vadc_scale_hw_calib_therm_volt(
+> >> +				const struct u32_fract *prescale,
+> >> +				const struct adc5_data *data,
+> >> +				u16 adc_code, int *result_mV)
+> >> +{
+> >> +	*result_mV = qcom_vadc_scale_code_voltage_factor(adc_code,
+> >> +				prescale, data, MICRO / MILLI);
+> >> +
+> >> +	return 0;
+> >> +}
+> >> +
+> >>  static int qcom_vadc_scale_hw_calib_die_temp(
+> >>  				const struct u32_fract *prescale,
+> >>  				const struct adc5_data *data,
+> >> diff --git a/include/linux/iio/adc/qcom-vadc-common.h b/include/linux/iio/adc/qcom-vadc-common.h
+> >> index 3bf4c49726a7..7586016ff14d 100644
+> >> --- a/include/linux/iio/adc/qcom-vadc-common.h
+> >> +++ b/include/linux/iio/adc/qcom-vadc-common.h
+> >> @@ -93,6 +93,8 @@ struct vadc_linear_graph {
+> >>   *	voltage (uV) with hardware applied offset/slope values to adc code.
+> >>   * @SCALE_HW_CALIB_THERM_100K_PULLUP: Returns temperature in millidegC using
+> >>   *	lookup table. The hardware applies offset/slope to adc code.
+> >> + * @SCALE_HW_CALIB_THERM_VOLT: Returns voltage in mV of a temperature channel.
+> >> + *	The hardware applies offset/slope to adc code.
+> >>   * @SCALE_HW_CALIB_XOTHERM: Returns XO thermistor voltage in millidegC using
+> >>   *	100k pullup. The hardware applies offset/slope to adc code.
+> >>   * @SCALE_HW_CALIB_THERM_100K_PU_PM7: Returns temperature in millidegC using
+> >> @@ -114,6 +116,7 @@ enum vadc_scale_fn_type {
+> >>  	SCALE_PMI_CHG_TEMP,
+> >>  	SCALE_HW_CALIB_DEFAULT,
+> >>  	SCALE_HW_CALIB_THERM_100K_PULLUP,
+> >> +	SCALE_HW_CALIB_THERM_VOLT,
+> >>  	SCALE_HW_CALIB_XOTHERM,
+> >>  	SCALE_HW_CALIB_THERM_100K_PU_PM7,
+> >>  	SCALE_HW_CALIB_PMIC_THERM,
+> >>   
+> 
+> 
+> 
 
