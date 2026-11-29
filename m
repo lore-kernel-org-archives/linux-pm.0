@@ -1,48 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795923376;
-	b=JZlN7rUSS1uTd231UB0bNsjMIxj9Xl0+fBoY20c5E7c7I6Q4CddAX1AN4q/B8RbwudJ5
-	 +0JaFtM3fxgr3zvj4wN8kERZ4bCxy8aBbI0/FXYZJbs2iW+Rj2co3eICM+qvUbQeLfUbq
-	 hurCAxWb//xVsDcBYxOO1FfJTh1jFHQagE7myXwuBPEGtNSA7hGJ7JIstpxNeFzTqJMJv
-	 95mX6uv1ZgQjOIVTcRlDOBJj4NunyaQAY4wZ/ZaNOSOLRCGX8EqPJg0koI2L43ieIaWEj
-	 1asvlCNxw722Ov86EKWR2hIuuHQXMkyLkFJM2DM3Z8Z9jboYEqjOOwJFQkZ57sOGK+A==
+	t=1795924365;
+	b=eGkj4sINpBQM2pyh2fIwLHXQ90czbY1Nz1mcFIibhmknYl4NSUZCmg0fqqFqgG1RU34p
+	 IzwCNlMiINWDSTngu6Lxj4iAgCfd0R2h/6ZwDOaK6VZCWRckO9VIzy58a2O6oQPdc49ki
+	 IAAhRLEpb51Ttfd9t5xjKXMrQjjWT0f4jxHcccFxTZjtxOz4VmZvbp9wNFJZOaxMGBe02
+	 ARu9f6qQjXzxettBk9Rjr1+9jmd09Nf2nWdxPM3Klu2PrdI0sf2kzEyYHO+wLFR5yyA7P
+	 C8S2c8ctHoRuuK7ScUXSMG4DjsDq1RoKDMSXfOfYUMsux3gFCDJoTNhjzHYkqljS2eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795923376;
-	h=Received:Received:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=7JqYwyeqo0FaS/uphXlwBWCWSPTkXQx5A7rZ+r9cMWc=;
-	b=t6wK5eJN6m8FXVviq35n4dCfbE24b2g8JwvrwGVh1PgyZLdba/c0fK5jWSdRapOtdW6d
-	 fK7A/ubsVpPsFZvLTRSMP+RtVBJmN8nvYm9WEQzMFC5Z5ZW3KgKRgEpZeEB1Y0FdYKGUj
-	 WNnk1eZXWtru19Fu4k0wcS4PwER9wPIo/7Y45awcfBZcinwrV0J4xaR+wuBTTnrAujoi7
-	 +StTMLHRQFP5Pp9Y05qq/ISLmunNF95pyOw083YUFJuH9hVoNXdmEuJ0QOLcjjqlV9omz
-	 3bQXozynuZ/WKHuyXJNJM19bIqtexRas1Uk4eRSnv8hu7oAnx33iAxOUtWM7a6KCoKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795924365;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=vytcBBUSVhgqCEr/6b+mzoZBIQNPHtjUzqwdyqGx6dw=;
+	b=Hjk7Vf0uvx0kvUu/H0bNRP5Xo8UCdQcAPj3R4Di4dsUNr+ZofrRD6zCJXEFmOOx2TcH3
+	 PhmybnxfOO/WGe3isZGqE6ysQfH69ebH84fGirnlL/l1iyw3d6T+eazpZAum2fBJeHDFR
+	 rTEKCpRAIfVGosO0B9LnZI5+Ecj7RVVWl9/mmwvPK8JZpzCghmzTbyAl1nz302PTlTz0U
+	 2zk8SSFxFPkNXX9IjZZPRjfVyttAF7efqLTIc1hDltHeH4irEIu78PtV8LJxTGGsKSmFz
+	 XvTqhZLyCZUXuwoWfC+XFXobrvhuQH63JiF9TGkaRUWVVbonbzMyEAUJ33Q2nu2TRNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="CpPMP/YE";
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED6F606A31C;
-	Sun, 29 Nov 2026 03:36:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 187351F00897;
-	Sun, 29 Nov 2026 03:36:16 +0000 (UTC)
-Received: by venus (Postfix, from userid 1000)
-	id 8941E1804B1; Sun, 29 Nov 2026 04:36:14 +0100 (CET)
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Sebastian Reichel <sre@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Rui Cao <i@udp0.com>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261107-mt6360-charger-mivr-v1-1-ae6fcfb21bb9@udp0.com>
-References: <20261107-mt6360-charger-mivr-v1-1-ae6fcfb21bb9@udp0.com>
-Subject: Re: [PATCH] power: supply: mt6360_charger: Set the input voltage
- limit in CHG_CTRL6
-Message-Id: <179592337454.342280.3187420619574184001.b4-ty@b4>
-Date: Sun, 29 Nov 2026 04:36:14 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7056606A31C
+	for <linux-pm@vger.kernel.org>; Sun, 29 Nov 2026 03:52:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7056606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CpPMP/YE
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38355b03cb8so8521994eec.0
+        for <linux-pm@vger.kernel.org>; Sat, 28 Nov 2026 19:52:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1795924364; x=1796529164; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vytcBBUSVhgqCEr/6b+mzoZBIQNPHtjUzqwdyqGx6dw=;
+        b=CpPMP/YEe8VyXIfLEX9Yr/MB/SSTE9FYlVCB7y4oIxPA0hNdP+Pwz/OUUWgIEoDL32
+         A2ig3wfzWgRJmB+NbvSBNdiePG/yy7DCxbQUsS6UejzuP12vbPOnwB3Y638rh4dtTfYe
+         YFD4+B+NkoId3rptKfyFhNF4OQCAzx3m9bSgandG9McFXGWJLDNlff+23I27oSodnPb1
+         a4dNa4FT/BQ8p9JL+rO0bUZn3tUfYbXP1P5W5rUUJ9oSn2HlGHhIGibgFHV9kyGyOK5E
+         qYy60zRraWvAOTYgovutrKl/bLDrPuKD3Dz9FT/3N+LgFoiMAF49zB2gH1VOS9NpP0Tq
+         jMCg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795924364; x=1796529164;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vytcBBUSVhgqCEr/6b+mzoZBIQNPHtjUzqwdyqGx6dw=;
+        b=f4pXMvnJ1PTyTKRGVG3qodDX8wePbVQLwoWko2NL6JSBQn9pRbSedGUM98rvgHdn3g
+         hWM/eWvaHx8FIS4KkP4gkwQmVdUcOf+uMSUdam+IZzM4xqE+a6ret2q9yas+lv+Y/v4i
+         Mv7oGMKf3sDDqebRI5lPNeQg93QsZB+qzZvsKuyb8jYy4UzEE9uHZ3fR7Z+ZMOoEbfxr
+         /4FAvKjBcjc57/ETO19JfMjfOuMi+n9y5hJ/CwI+/4gxVaPeynAe4N3h5gQgwcZo1bj9
+         3ZZ/46JV/6ey7XJ2N20Li0ox6qvWmScJ74cKq6CWzJNtd5lQSkH2TDoTAGLtgbj7LQA7
+         si5Q==
+X-Forwarded-Encrypted: i=1; AL+hErFunQMR9W68I2P9J2xG7thOeeXbAJ4RzceAXwD2CV9WqLSzJJh8oSRjDO2u4qhMBG6QDcJoJKK9uA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+S6lsRfobFPXQTjEzADsnEg1YUBCQJriZysGsn+o0b0538A9SS
+	WRaURdviEC6K0ELSsOKw8pr+lNQS9o2OgMJswvx6An/2Eg8oO/2ZYmpdAXyX1nIlif2f/MuQMwa
+	fnL8HAF1xbLPUWA==
+X-Received: from dyp12.prod.google.com ([2002:a05:693c:65cc:b0:381:fb4c:34e1])
+ (user=wusamuel job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:7301:f02:b0:378:7434:a526 with SMTP id 5a478bee46e88-3856f8519d9mr28586509eec.14.1795924363585;
+ Sat, 28 Nov 2026 19:52:43 -0800 (PST)
+Date: Sat, 28 Nov 2026 19:52:20 -0800
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -51,30 +75,44 @@ List-Subscribe: <mailto:linux-pm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261129035220.1079109-2-wusamuel@google.com>
+Subject: [PATCH] PM: suspend: Clear events_check_enabled on early error
+From: Samuel Wu <wusamuel@google.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>, Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, 
+	Rajat Jain <rajatja@google.com>
+Cc: Samuel Wu <wusamuel@google.com>, kernel-team@android.com, 
+	Pavel Machek <pavel@ucw.cz>, "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, linux-pm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+On an early error in enter_state(), such as during filesystem sync,
+prepare notifiers, or freezer, events_check_enabled is not cleared and
+is left on outside a suspend window. This means wakeup sources' wakeup
+counts are erroneously incremented outside a suspend window.
 
-On Sat, 07 Nov 2026 19:09:36 +0800, Rui Cao wrote:
-> mt6360_charger_set_mivr() updates the MIVR field (bits 7:1) of
-> CHG_CTRL3, but MIVR lives in CHG_CTRL6, where mt6360_charger_get_mivr()
-> reads it and MediaTek's own MT6360 charger driver writes it. CHG_CTRL3
-> holds the input current limit (AICR, bits 7:2) instead.
-> 
-> Writing input_voltage_limit therefore never changed the voltage limit
-> and replaced the input current limit with the MIVR selector: 4.5 V, for
-> example, set AICR to 250 mA.
-> 
-> [...]
+Clear events_check_enabled at the Unlock label to handle early errors.
+Keep clearing events_check_enabled at the Finish label so that
+wakeup_count is not incremented during a normal resume path.
 
-Applied, thanks!
+Fixes: 95b982b45122 ("PM / s2idle: Clear the events_check_enabled flag")
+Signed-off-by: Samuel Wu <wusamuel@google.com>
+---
+ kernel/power/suspend.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-[1/1] power: supply: mt6360_charger: Set the input voltage limit in CHG_CTRL6
-      commit: 0f281bc667fd465440be7fa67a448f62d717b3f4
-
-Best regards,
+diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
+index 32c055df02da..d91593f9a3cf 100644
+--- a/kernel/power/suspend.c
++++ b/kernel/power/suspend.c
+@@ -626,6 +626,7 @@ static int enter_state(suspend_state_t state)
+ 	pm_pr_dbg("Finishing wakeup.\n");
+ 	suspend_finish();
+  Unlock:
++	events_check_enabled = false;
+ 	mutex_unlock(&system_transition_mutex);
+ 	return error;
+ }
 -- 
-Sebastian Reichel <sebastian.reichel@collabora.com>
+2.56.1.839.g22a8290db9-goog
 
