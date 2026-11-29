@@ -1,79 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795937487;
-	b=rPeiGkWbNGFHGw0FLaDngdCTevWIzhxyLEG1fq7f2IVRwYlxXZjakdWBiOo7r6sXxRK3
-	 vRZK3Eyr2q0KAkdmbhaYJJ28RF1EEFzxO18Nfnapjg/QieofFrbGkCaBEUCR7ivW9t78z
-	 d6yHPIHtpolt9/DBWZ2h06LfyZ0yWJp/yNf70O39oO2h/l53YvG8PSj4T4vdaMzhxT1W5
-	 IKOxv3VP9z9WgUNRF4aPRYkAu0BWdokaV/0AsTsE9L5zPoohMV8tMhpyjH1z7Hr5n39b5
-	 6dJ9RRYbofJozc6oQZEnNysN/lqJ/c0TsxwPbxX/w7Fl6qOkFhbBrRR5+Pi4oqZonxg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795937487;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=so+qyFWPUr/4V9TZpRSwQnIoT4Dg1ePRQUYO26Yly+g=;
-	b=xSNrvwqv1McKduwCNbh6UASyzDzgZcbECP86Z04xz5hOGmWOTS82RsoXHLtmpcA+02X0
-	 jxKjKibGbqf9fOWBE6JX5EZm0HZRoRZ6xoQ8VxyYAAnbpvBQflVt/Hrfh2oSDjpdXJnn5
-	 B39cki9mIWBrD4k6zRt+275UlHmWV08cesBRXkw3hUIgkX9afWC+nwN6DY9v13IlzXOzF
-	 +2HEXJK3fHHl964XLiA+gWQkLhD8C7bTk8kcwjNXsF7DMExJEUpNusOMJFrlGIsuNqiYm
-	 QZrvQt24pVJgkjVRVtgeePVAhWYvjn/4UN6+TDHg9V8sbcfimSpOAhHYRTtl8KWzgqw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gn1a7uIm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEC75606A31C
-	for <linux-pm@vger.kernel.org>; Sun, 29 Nov 2026 07:31:27 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gn1a7uIm
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795937487;
-	b=Qpp8sPFSE2I/bV48P49+NtEe/1aRoDfScvGZ9hGq9XaY7YyndWswG0arIcoxndzPwl9V
-	 iqJwK/lh8MST2deWBU36PSxJpIb3aLAHE1/Eotk2U25IDkDEBYXJdFxMylKtY85PRRlZl
-	 SdMEgMMKNJNeAHkNWK6ZZgFeySldIVV8X1gJQfRIyV2rTAf5Y+Zj/+G8x2JOLL24v6ouC
-	 2wTd53HWZN2Kruntz8aTH7J9F5Cy2zKbxUCR9m0qBM/46IDmyp7IDHa1RM/4o5fEf1n/I
-	 4XKxADUVptCi2ZsFgLThqWa6YlFQGsSOqwodrgyxOkpTqnsroBJ8ILa4vIqLl07MtRg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795937487;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=so+qyFWPUr/4V9TZpRSwQnIoT4Dg1ePRQUYO26Yly+g=;
-	b=VUfkpJwt8MUwtSx9UsOfG6F7947Rvq5yF7Xhgr+WSuULtKb94rnncH9G/xyyxKkawYTz
-	 8GmQ+L+lbWdHmIr3QkcmjvL/GUJfvTh8A6pW8YSI1wz7lgiiYLu+2cEYWw0vfu4t3uBci
-	 ogM1qqaKsuE7NO88l/mRvwBiZZNDSSuXqt8kFmLpDXkCf1i02AU15er2d2AbEwX6hFbGS
-	 gTZHVmJ4gt14Thw5rfMLrl1hnIbQNXeQwLhv7ftTUXg3t9U++v8Ws4TWycpn0CyyyUbkN
-	 Pem0+OTv1C1D0IIniYtAR7YiHryI9PcLZJqMMwZfw/FTlShJEHc5ZxZIqqSkVwvLB2A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795940074;
+	b=VYm73xCq4nf2DNbWH/x/tNgRQK+oRMmi+Z2yKAXLeXKF+JqByVWkSQ42PfbjqoV4G1cJ
+	 jPRqBhqOuPfclriEiiUb62fBAdBaRUdusdStXoem1S+vBccXW4eNRwVO6IWPexgyAF9A0
+	 xOA+nEuJ7sM4tflGqdUpGosgeaf9rc8Lx0sdtiUPr62p5/Dcy2XJC/uQ6Qt+PMzvQVGZU
+	 WUMfOiH1LOJ1popG9s8/+gS5PjUhIXIUPqGIF2A4ErgF7XnxAYNnuTshKvyv9dZsyRVLn
+	 NxJ0vPoNEskbvkk/9s4szaVCQMSl+Co2qdsAiqBS0xp6qi9X/IX1XCMelkK/Pe9FFLA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795940074;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/QvUUHq5MHgPDerkjfLFLDmIMtMc1CwI71GA0Np0Gx8=;
+	b=eDXwHh36qrfRWBaR8kdQW5wWYO4JHb+A4zPuaFU88vYblguwAmsJo+OS8HSsr9Iawsj9
+	 1nxtU07NWFGBbcN8TJF6eIeYnEnxrdeorpgZl+xEFPyO/aF+CUJQxPMzg3loIpiLqR3Y6
+	 RsGpQnAyL4zGF1T3xU44vGur60QW3NpooUkXBMljL+osm1+SLFJD2xy5nRS2q3gy+tLW1
+	 tiXZZDOUAkmCROZZQuEzAagJ4UxxN8UEuAYEv6zBMgbK032IWRDEh5aUBKIV+qp/iXuZg
+	 noAsnJJ5izM39iLK2grfHYUKoNow1uJarqYUH8Z2772qQQ+ntRU0O+VjKlkbk1vliSw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IOBXOLOF;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2CDE11F00925;
-	Sun, 29 Nov 2026 07:31:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795937487;
-	bh=so+qyFWPUr/4V9TZpRSwQnIoT4Dg1ePRQUYO26Yly+g=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Gn1a7uImeGruU0jd6r6iKo0ciZY/aHIqTxqeibqk2rJH+0mGopZLaRBO6heSYoTCl
-	 jYq5VPKUH/AqlfbnhmsykhSq1fW2gGULfi7ZeuJj4UjowHen+AfDJnLd9AjT1WOTy2
-	 1Lbh61EHDAnD4AopGOKyM7eAfg6DwVHc2dc7Y+hM4M4lLjE2jfX56WVRDcSo2CYHtX
-	 zXr2IG60RHQL7U3McZ5WH8ZInmAV7rRSvOeoZR4QR4YfQoZwCZRuJZyw7HGBuJWVzt
-	 YWWVRmdnc3VPrX8DLCQhzN9D7tL4ls5myfklkpZ8AX0qRfQ93cgdFqLM/DEt46mA1f
-	 TFu6SvIOC3umA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AECAB4E388;
-	Sun, 29 Nov 2026 07:31:20 +0000 (UTC)
-From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Sun, 29 Nov 2026 11:31:18 +0400
-Subject: [PATCH] thermal/drivers/rzg2l: Release the TSU after the thermal
- zone is gone
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73927606A31C
+	for <linux-pm@vger.kernel.org>; Sun, 29 Nov 2026 08:14:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73927606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IOBXOLOF
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b59dfe466bso1920150c88.1
+        for <linux-pm@vger.kernel.org>; Sun, 29 Nov 2026 00:14:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795940073; x=1796544873; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/QvUUHq5MHgPDerkjfLFLDmIMtMc1CwI71GA0Np0Gx8=;
+        b=IOBXOLOFBCb5FhZ09B8l4nKyU7D362ho+nCHGMmuP8bcqD73vHFtCcPKegU/76XBmo
+         qt83vjVp2OJiTZS+bValIbUuSWN9wwKJfaPAAKeniALDlFoDZHuIP7y0eS25Qk7YUSjg
+         cPWi8D87XbOcP2YmItxVnDNoM5uEB309bOPl9h/dM4J7o0T0tu5BMjrHEvrofFdAbvFL
+         ZJZn1zW4xE1726dl5mWfYrSIOMBso6O9ZJNDbVQQFT0HJBDuF7y0Oq+nKSsFGS27xSrC
+         emNrezrnMYgosWvR06prBx1hfaoxrknrVgmL4EtZDTkDmeViFTYx0AY19XtSboahnIol
+         Vk/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795940073; x=1796544873;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/QvUUHq5MHgPDerkjfLFLDmIMtMc1CwI71GA0Np0Gx8=;
+        b=HFrKrEUJNtWbabZyxAUwLk8Z0/H6yTqjN3zx1fJgU8WVR0nRmN0J4R6YgLfwmLRBOk
+         tm9aBeTyadHNxY0/+x/2pxqsJXahmRGYSA4tcW85dTt0mjit95Fsc0RpBWJJV2r+a96S
+         anrhqXUXs7Qe2l8YKFP2dXUvwaF2J7R1et1wJLpfH2mDlQsdAC7vIIRLM6dXqrumC3d/
+         otE3d86jGIfaCxCATjsxUtgu+nrCdKQgkybDQZq+wSTlZVa9t7hGaST0Q6Ka2Fn3ikIU
+         fyoVABcu5WZ9ws9VH5xzMJZxaTDnEO4brojRB2W0So+EXrbIISJIk3IKq9zfZ+VBmqNV
+         R/Ag==
+X-Forwarded-Encrypted: i=1; AL+hErF3OMzEZuApcjEocUKIEX04/yVpIskJP37HFYYj+0JLCQzLW6qG+ltrAyaG7EMu47uQXbWw2RQWxA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+IUckDJTSb/ueaNZYc5UPPVB3KBVvBEDFns1tyO5LWwAoMrYEa
+	jQ07vMg5EXZN1bpqQbGE1V3aMq13BWhjqR0sYHmmsOA80msHTBGd6XTS/rTV8g==
+X-Gm-Gg: AZFdTZdTgMokPUl543pRXuQkOKS8TSzvZYRx7mJNmNVim8DsMrMkyvuBxGNuL3fEbZx
+	oJAE8ohCIJjvmSiWLX3G2xcwGWqDzZXKIICizbkqWDy6dYwnDF0yhpfWVIiVxGYPdwzfgfPHd+t
+	k/Ae0U+VKRiXL8UI2OJIwHrp7Rs95sZJA5JzfR6aOQ1+4q5AI0bToe4aZoTpVPtQbqjWQyWr4Tv
+	0qxz/SsGeOeOIqodpCwXwsSepbMZ5ppvWWKJyvbR93BzUMr8v9HVGIf4akIhJF+cOBiB4dJfwuJ
+	rpvU/y4BNxdzSFZNfcs6TVpRpm2m79AoEiSreebCnx2q/8MGdO0/dNeki/H5v7wh7hVZfjZhKt+
+	rIXyzttrqa/fa3o1KccZN1C9lg+85g4EZOuDEvnbu8JeFZC0XytMAU9Vqnf7BrrK+zQzGrCSPlz
+	O7S9/LqaOLrUMcBoT8qAXeCo8rI4p1sZfjbnZ/nUvnTDzwlxfuaOKVWYjwJHwTdmne9UJs7BPQ9
+	Mr3SdCg2lLq/xAUzaiTDyTM2u7y7xdMjkLaAHsqFO0Ufs4hbw8VcFmeu1TQYSUpQRRadRqSztQx
+	w2C75yPa1us//hcgWL3+QwEwlQ0NwmnSDBrzC9sGM2VJB4c=
+X-Received: by 2002:a05:7022:906:b0:1a4:c892:b14f with SMTP id a92af1059eb24-1b556904c50mr38228179c88.29.1795940073377;
+        Sun, 29 Nov 2026 00:14:33 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5cc3:11a:1ac0:4dff:fe8b:4a69])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b59d8c0cafsm15513968c88.7.2026.11.29.00.14.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 00:14:33 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: "Rafael J . Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>
+Cc: Zhang Rui <rui.zhang@intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] thermal/drivers/airoha: put the chip-scu node on syscon lookup failure
+Date: Sun, 29 Nov 2026 15:14:27 +0700
+Message-Id: <20261129081427.3141090-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,139 +97,36 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-s2p-d98-v1-1-bc490653a604@mbzuai.ac.ae>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrDUxFaKuIhbaDsYC6SAScXfF8
- kv+9y4QCkwCdXJBoIOFlzkC0wTc2M0DKfbRoDNdImqjRK/Km0oheY+5LQrTO4j1Gqjn83tq2t+
- y24nc9s7hvh/IrMRTawAAAA==
-X-Change-ID: 20261129-s2p-d98-1edd13b559fc
-To: "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Biju Das <biju.das.jz@bp.renesas.com>, 
- Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Cc: linux-pm@vger.kernel.org, 
- Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795937479; l=3638;
- i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=/RPBL1sInF/YK7mHsxWop5bac84oaZraBjPsAAr6RUg=;
- b=7iHqBZyns869JVnGA/Vdr1i7vNb1mMnjLrMTFSwI+Udu1Y3rqinwF15vvdq9DvwoygV1yu/UK
- FHfeH7tB1U9Awg+dxEtjxVrtIqTv/y69U/r8TdgE7jmlhn33sYY4Djm
-X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
- pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
-X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
- with auth_id=1625
-X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Reply-To: arina.kharlamova@mbzuai.ac.ae
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+en7581_thermal_probe() takes a reference on the "airoha,chip-scu" node.
+The other exits drop it with of_node_put(), but the
+syscon_node_to_regmap() failure path returns without dropping it.
 
-The thermal zone is registered with devm_thermal_of_zone_register(),
-but remove() asserts the TSU reset, drops the runtime PM reference and
-disables runtime PM by hand. devres unregisters the zone only after
-remove() has returned, so in that window the polling work or a sysfs
-read can still call rzg2l_thermal_get_temp() and read TSU_SAD from a
-block held in reset. The probe error path does the same after the zone
-is registered.
+Drop the reference on that path as well.
 
-Register the reset and runtime PM teardown as a devres action right
-after they are set up, so it runs after the zone is unregistered, and
-drop the manual calls from remove() and the error path.
-
-Fixes: 673c68bd4839 ("thermal/drivers: Add TSU driver for RZ/G2L")
-Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Fixes: 42de37f40e1b ("thermal/drivers: Add support for Airoha EN7581 thermal sensor")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 ---
-Found by checks derived from the spec2patch kernel API specifications,
-with the help of an AI coding assistant (Claude); I reviewed the
-analysis and the fix.
----
- drivers/thermal/renesas/rzg2l_thermal.c | 26 +++++++++++++-------------
- 1 file changed, 13 insertions(+), 13 deletions(-)
+ drivers/thermal/airoha_thermal.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/thermal/renesas/rzg2l_thermal.c b/drivers/thermal/renesas/rzg2l_thermal.c
-index 90e2ba378a4b..08441ec4b68e 100644
---- a/drivers/thermal/renesas/rzg2l_thermal.c
-+++ b/drivers/thermal/renesas/rzg2l_thermal.c
-@@ -140,12 +140,12 @@ static int rzg2l_thermal_init(struct rzg2l_thermal_priv *priv)
- 				  RZG2L_TSU_SS_TIMEOUT_US);
- }
+diff --git a/drivers/thermal/airoha_thermal.c b/drivers/thermal/airoha_thermal.c
+index e328b6a0cf53..f41a29d560a4 100644
+--- a/drivers/thermal/airoha_thermal.c
++++ b/drivers/thermal/airoha_thermal.c
+@@ -572,8 +572,10 @@ static int en7581_thermal_probe(struct platform_device *pdev,
+ 		return -EINVAL;
  
--static void rzg2l_thermal_reset_assert_pm_disable_put(struct platform_device *pdev)
-+static void rzg2l_thermal_reset_assert_pm_disable_put(void *data)
- {
--	struct rzg2l_thermal_priv *priv = dev_get_drvdata(&pdev->dev);
-+	struct rzg2l_thermal_priv *priv = data;
+ 	priv->chip_scu = syscon_node_to_regmap(chip_scu_np);
+-	if (IS_ERR(priv->chip_scu))
++	if (IS_ERR(priv->chip_scu)) {
++		of_node_put(chip_scu_np);
+ 		return PTR_ERR(priv->chip_scu);
++	}
  
--	pm_runtime_put(&pdev->dev);
--	pm_runtime_disable(&pdev->dev);
-+	pm_runtime_put(priv->dev);
-+	pm_runtime_disable(priv->dev);
- 	reset_control_assert(priv->rstc);
- }
- 
-@@ -154,7 +154,6 @@ static void rzg2l_thermal_remove(struct platform_device *pdev)
- 	struct rzg2l_thermal_priv *priv = dev_get_drvdata(&pdev->dev);
- 
- 	thermal_remove_hwmon_sysfs(priv->zone);
--	rzg2l_thermal_reset_assert_pm_disable_put(pdev);
- }
- 
- static int rzg2l_thermal_probe(struct platform_device *pdev)
-@@ -185,6 +184,12 @@ static int rzg2l_thermal_probe(struct platform_device *pdev)
- 	pm_runtime_enable(dev);
- 	pm_runtime_get_sync(dev);
- 
-+	ret = devm_add_action_or_reset(dev,
-+				       rzg2l_thermal_reset_assert_pm_disable_put,
-+				       priv);
-+	if (ret)
-+		return ret;
-+
- 	priv->calib0 = rzg2l_thermal_read(priv, OTPTSUTRIM_REG(0));
- 	if (priv->calib0 & OTPTSUTRIM_EN_MASK)
- 		priv->calib0 &= OTPTSUTRIM_MASK;
-@@ -201,30 +206,25 @@ static int rzg2l_thermal_probe(struct platform_device *pdev)
- 	ret = rzg2l_thermal_init(priv);
- 	if (ret) {
- 		dev_err(dev, "Failed to start TSU");
--		goto err;
-+		return ret;
- 	}
- 
- 	zone = devm_thermal_of_zone_register(dev, 0, priv,
- 					     &rzg2l_tz_of_ops);
- 	if (IS_ERR(zone)) {
- 		dev_err(dev, "Can't register thermal zone");
--		ret = PTR_ERR(zone);
--		goto err;
-+		return PTR_ERR(zone);
- 	}
- 
- 	priv->zone = zone;
- 	ret = thermal_add_hwmon_sysfs(priv->zone);
- 	if (ret)
--		goto err;
-+		return ret;
- 
- 	dev_dbg(dev, "TSU probed with %s calibration values",
- 		rzg2l_thermal_read(priv, OTPTSUTRIM_REG(0)) ?  "hw" : "sw");
- 
- 	return 0;
--
--err:
--	rzg2l_thermal_reset_assert_pm_disable_put(pdev);
--	return ret;
- }
- 
- static const struct of_device_id rzg2l_thermal_dt_ids[] = {
-
----
-base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
-change-id: 20261129-s2p-d98-1edd13b559fc
-
-Best regards,
---  
-Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-
+ 	for (i = 0; i < AIROHA_THERMAL_FIELD_MAX; i++) {
+ 		struct regmap_field *field;
+-- 
+2.25.1
 
