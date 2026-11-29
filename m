@@ -1,71 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795979656;
-	b=0CgL8UhZCsvUz+Fh0h6xnHGnzRaMjAe9EAJgRi/AipJ5/wxvjS5Y833j6ubVnyF3kZ1k
-	 dBRz6Nf4Mg1/eKPOsoc8IiR2t2tRQ4gx55ymrNM9Tll4HJIZ3fiLdH7VJwbnsPDRjkpYQ
-	 e7qzeL7RCevAK/kk5xF4CTXuc7/M8myo5qnbjfWUh1j+Wt1O5hHAfqoxA4QBVPNoFxv0e
-	 IPL+t3IIlAUzw4FZ15aB7hN4PGUk7poomyid8GRm4myKFnL+t7OXFVfcLsA+Jzp2Cmou0
-	 WDVG/M5VL0/FrFRk/1qNfq3Q3ERR6RN4DnV0aXS9JbhTuEN3JO48Vk45kPMX52OC6rg==
+	t=1795980769;
+	b=GqMvv93An4LsccaS9NycucF3TPLGINy0zuxsG1/Xn5ZiHGqn+CZqfuWgf5zv4E9yhJJj
+	 sd89WHXMz0rmvUTEjEgg7GyxWdWFwe6WxIsATsAkUHO5iylZw8cx1aHVnIwpRrC8A6rg4
+	 Uw12pf+Bph7I/VtZRtn0qM1uHSqshmmzax87JKMSPkkbbJIDToFE62fXHrs0qD1e/F6Re
+	 fyjXpVQJ4LXk5wLB+79nCwaKUdPOib7bSf6c4NXN1iTybU+2v83L7Np0zCadZaLiC1rYz
+	 JUDmWVod5s0ssAdETKGM8de1cw7wsmujdkpfIs2m6Zs50Y2sS06Z1bl/Fo+QwgRzlwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795979656;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7wlKEYYNOIZcGKxu9lEIvy9WuRfgybqfUjZIMj3kPI8=;
-	b=ESy0HqAbvGeI/RTHskvgKg1xfHU5UXlC9+DnUfrl9brWOEdxgC7cFFSj0ni/wueoKMTg
-	 bCQNJQdIEP8rLlRjFDk/M0rHd/VUM2ah40ua59NwYjuoxTIHarFPpRgrYdziTvLwKuXzh
-	 My1aXQTVsKgolqwUhjsM9dKPv3dpxuZqS3fay1szVHJh6BSbYJQr1iLFmzsKcVySCr28p
-	 Ig9dHqjuv+EpS8rn0fZaA1QJcL/wiaW6xepaZRrFfc24yE/zwdYe8vPLA6+aLbycAfbO1
-	 ts1ZYFYVttkxGvjnSi/4+bqoWl3LAWKCQrsA+RiXaUPXLNXjHtz0T9ZVr4Rku8zctpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795980769;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=brYaekldFT3x6ZLTMGXvb4OA1dPMlRmSbktkEcUZSEw=;
+	b=TeyMdPo2Ae0v1uuxwyg+n64+uVbI1UXVzgmjDBx/St0ZJqMRAbwouMqkRRNqZ2jlvFwF
+	 KpSzs2GjzuPCepm19MTRe5gJsD+q7c/t1OIMrUjfru1cE3n1YixGGq+fsJ5lDocfaN6xu
+	 PLvyFEJZWjLB0/hP9Isqmg1Q6eBr2r4MzbpNP51hUTpRjd4DNo1WTWmxGyp6vYWs3lFpT
+	 bGJeZEpOSkSwpGne0DiUY31SaNdOJ+mx2KVCnfqHKaGXdZejHmn9iebty3tCuAjsVRM1t
+	 ZevvrXAMJhWcfuAyKafYpplmrU5fF22UKkSoqMdLAHMOvUwaLGtM2z+6osA7XU//lPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZZ+JQmoa;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MSRNuzzH;
+	arc=none smtp.remote-ip=209.85.208.181
+Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B8BB606A31C;
-	Sun, 29 Nov 2026 19:14:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E839A606A325
+	for <linux-pm@vger.kernel.org>; Sun, 29 Nov 2026 19:32:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E839A606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZZ+JQmoa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48D021F00896;
-	Sun, 29 Nov 2026 19:14:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795979656;
-	bh=7wlKEYYNOIZcGKxu9lEIvy9WuRfgybqfUjZIMj3kPI8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ZZ+JQmoaNmJtQ4nJh9xoXSSv7JoBa2X9jsYO7MGmb9HnzPDvqlN4QjfvrX2srT8M4
-	 rR3Ok0rmsy8yw8yTmskeLVTPXgN82BY8/oOPcSsPx8QsgCikSD8WctGlG3AiG5eSRP
-	 6UbE4POZsGJh2iC0WfRDt2miGUDFU6snD7i5I+GxLly6jQlmuuRU+QjjhdRVHOqeMG
-	 a7klrFC9dCoNe7sPjbCJfFd37bsTQ6E9tfcgfu2PRZsRt5Mda0ogFlSGUMm0Hp3CYu
-	 9euVK+DwFIOo0lsD1VgnPpYlj2b4LRdvhzZY8TBT1pGGCbl+WNJYbP3gPOuZwrcRJh
-	 VtOOH1M9O7vnQ==
-Date: Sun, 29 Nov 2026 19:14:07 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Amit
- Kucheria <amitk@kernel.org>, Thara Gopinath <thara.gopinath@gmail.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano
- <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
- <lukasz.luba@arm.com>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, Kamal Wadhwa
- <kamal.wadhwa@oss.qualcomm.com>, Anjelique Melendez
- <anjelique.melendez@oss.qualcomm.com>, Manaf Meethalavalappu Pallikunhi
- <manaf.pallikunhi@oss.qualcomm.com>, Priyansh Jain
- <priyansh.jain@oss.qualcomm.com>
-Subject: Re: [PATCH v2 3/7] iio: adc: qcom-spmi-adc5-gen3: Add support for
- QCOM PMIC5 Gen4 ADC
-Message-ID: <20261129191407.0597e44e@jic23-hlaptop>
-In-Reply-To: <df8d0062-4ced-4fbb-a945-c130ca3fee7a@oss.qualcomm.com>
-References: <20261120-pmic5_gen4_adc-v2-0-94d0e1fd6847@oss.qualcomm.com>
-	<20261120-pmic5_gen4_adc-v2-3-94d0e1fd6847@oss.qualcomm.com>
-	<awAdgHggEZtBnyYK@ashevche-desk.local>
-	<df8d0062-4ced-4fbb-a945-c130ca3fee7a@oss.qualcomm.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MSRNuzzH
+Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3acd239776cso83339661fa.0
+        for <linux-pm@vger.kernel.org>; Sun, 29 Nov 2026 11:32:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795980767; x=1796585567; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=brYaekldFT3x6ZLTMGXvb4OA1dPMlRmSbktkEcUZSEw=;
+        b=MSRNuzzH5Z12uzwBVCmGHmj0ao/X4I66rDrbWK6EY9lZL0WmrSWB5YUIrjZquvcTHB
+         ZOgDuPI75VayvUn0rgwp5Dbk+Plo7I6Fi9BIj+VqEs2I4Dc3qnQF/3O/i+k6JxZUgMpt
+         jwNrGltBf21Xt8Wx0WELtCK6afvILPn0sgbkszMUQwr86sfxrPNDI6kbmWVLgKTxaJ1R
+         DRM3nZEPJQPv5ENh5j4s+mSL8ZCmH+yycadzpkWR7Ft6TjMTivRTcMDZCWpRW6GMgXAC
+         qSXG6c4j3ktlDTAp6I6qxAZ6IhBxxulNltg5ke5nIRT9Kc+2E4Kc7vaFMPYwREHE1fxi
+         0CKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795980767; x=1796585567;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=brYaekldFT3x6ZLTMGXvb4OA1dPMlRmSbktkEcUZSEw=;
+        b=LqS4+H7ciYsMrf5d7cMiR1Pnrkf0yG5XBm9D4eyq3ahldw39aUEiwH+gOboNdFjaOE
+         La1kPNsFPBrbeH5XUFj05w0LSKDDBO8dEEF960MPfwUYFr7ndQPJ5reVvXquCwdSC4EY
+         1AGTK4pM/PcpKMxhK1h/PN1P7Bqm0dyjKyqHB0/tXniH90WmnNw+5n7XFILgB5EOxhlR
+         60QolXzFV5bE7VsaJlhjYAtlwy4jmX2ZdIgN+KcT03uhcynZAiCjicta4SvCkSY6NCyN
+         dWkc0r/Qb6gosDrL8Af2F/ttnbEs3+J4t2cwkawMJY/7zuWJ3eXh0EU1I70wdB0C9Lme
+         gnQA==
+X-Gm-Message-State: APuU4Z/3/CnP9gww2wplaoF7NZIbtdacd1iyxsOvdV8Bi1dL+udYYrkk
+	zt8ZojHolNwujEByTIOVlu2HGbcbnOm9X95GLhVc5O0dlfrjNtfnpFHULI+6/Zwn
+X-Gm-Gg: AZFdTZe6nM58gg9wdU0Wttf2JbXj1n4qTfa4c4+ai8s6149Z+Ud1gPLU01OQAnEFj87
+	NezXy6RqAO4jkbVtiKzxrY3aww14nvIMKdcygy+emFfbJ8q81oeudQi3o/011HnMDuJns+8toA5
+	47XWxEJ4s6pxzEZCw+6wB+SF4hDWmV920QaE+XONUHDZB6sIAGt07CUvVp18b4ccx+uRqoFwcbI
+	HgERh//n/7bAbio6sR88IrKbsT8Iho4o/zdXXK+B2l8ijBihKkZRCu0kMDR2guI/UDj/KJ/W+tC
+	ATH0Mo6i0NplUOnppKzE5+/LXnErrA7NT6rsGaDsc2g8Ynt3Qq0vLTIAbfhw3ds43ng7GfE1Zso
+	28n2G2TMJ3PZT+R6pVUhgKdHzWuC5flP8z/4f6cegi81fUumpoj+C9zk8brBQS/07QVrjTd+r3s
+	kzETcMvEqU3BJV3PTYUhYUmBIK4mIimmg5oF4tMaoZ/bmi82dx1Qp/EDN9fW8N4wRjnusfC3UPj
+	S4YVkhCkyqrkIMJGWV77qCMic58Lu3N0hQ4jF9devVw8wVYl8bo40oMHvccDRZOj/itHdawRuFR
+	Fd5EJ0dGTU6/dHWxLcXd/MeSt7GDuA==
+X-Received: by 2002:a05:6512:3983:b0:5c1:5704:e088 with SMTP id 2adb3069b0e04-5c1bc80e60dmr9769204e87.47.1795980766927;
+        Sun, 29 Nov 2026 11:32:46 -0800 (PST)
+Received: from [127.0.1.1] ([5.195.0.150])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd043420sm7561895e87.57.2026.11.29.11.32.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 11:32:46 -0800 (PST)
+From: Jiawen Liu <liu1298662399@gmail.com>
+To: Ulf Hansson <ulfh@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+Subject: [PATCH] pmdomain: mediatek: mfg: Handle MT8196 EB clock enable errors
+Date: Sun, 29 Nov 2026 19:25:33 +0000
+Message-ID: <179598033854.2.10041105705350334400.pattern-ext-091.12@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -75,76 +95,52 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Sun, 29 Nov 2026 19:42:14 +0530
-Jishnu Prakash <jishnu.prakash@oss.qualcomm.com> wrote:
+The MT8196 variant can fail to prepare the EB clock if its provider is
+removed after lookup and no managed device link serializes removal
+with probe. mtk_mfg_mt8196_init() ignores the error and reads the
+revision register without acquiring a clock reference. If the read
+returns, the unmatched release can trigger the clock framework's
+already-disabled and already-unprepared warnings when the respective
+counts are zero. Variant initialization then reports success.
 
-> Hi Andy,
-> 
-> On 11/20/2026 3:44 PM, Andy Shevchenko wrote:
-> > On Fri, Nov 20, 2026 at 02:49:43PM +0530, Jishnu Prakash wrote:  
-> >> PMIC5 Gen4 ADC is similar to PMIC5 Gen3 ADC, with several changes made
-> >> for improved performance, mostly at the hardware level.
-> >>
-> >> One significant software change is that ratiometric conversion resolution
-> >> has been increased from 14 bits to 16 bits, so the maximum value of
-> >> these measurements needs to be updated for Gen4. Add a new scaling
-> >> function for thermistor channels which use this type of conversion.
-> >>
-> >> It is possible that the master PMIC has ADC of one generation and it needs
-> >> to communicate with another PMIC with ADC of a different generation. For
-> >> example, on SM8750, PMK8550 is the master PMIC with Gen3 ADC and it
-> >> communicates with PMIH0108, which has Gen4 ADC. Add a new DT property
-> >> "qcom,adc5-gen4" to distinguish Gen4 channels under a Gen3 master, to
-> >> ensure that their conversions are handled correctly.
-> >>
-> >> In the latest PMIC arbiter version (v8), there can be up to 4 buses
-> >> under the PMIC arbiter and 32 PMICs under each bus. In order to
-> >> support communication between ADC on the master PMIC and ADCs on any
-> >> of the other PMICs, a field of width 2 bits is added for bus index
-> >> and the bits for SID are extended from 4 to 5 bits, in the SID
-> >> register. Add support for this.  
-> > 
-> > ...
-> >   
-> >> -	/* Write SID */
-> >> -	buf[0] = FIELD_PREP(ADC5_GEN3_SID_MASK, prop->sid);
-> >> +	/* Write SID and bus_id*/  
-> > 
-> > Missed space.
-> >   
-> >> +	buf[0] = FIELD_PREP(ADC5_GEN4_BUS_INDEX_MASK, prop->bus_index) |
-> >> +		 FIELD_PREP(ADC5_GEN4_SID_MASK, prop->sid);  
-> > 
-> > ...
-> >   
-> >> -static const struct adc5_data adc5_gen3_data_pmic = {
-> >> -	.full_scale_code_volt = 0x70e4,
-> >> -	.adc_chans = adc5_gen3_chans_pmic,
-> >> -	.info = &adc5_gen3_info,
-> >> -	.decimation = (unsigned int [ADC5_DECIMATION_SAMPLES_MAX])
-> >> -			   { 85, 340, 1360 },
-> >> -	.hw_settle_1 = (unsigned int [VADC_HW_SETTLE_SAMPLES_MAX])
-> >> -			   { 15, 100, 200, 300,
-> >> -			     400, 500, 600, 700,
-> >> -			     1000, 2000, 4000, 8000,
-> >> -			     16000, 32000, 64000, 128000 },
-> >> -};  
-> > 
-> > Seems like this is existing piece and you moved it up. Please, split that part
-> > to a separate prerequisite patch.  
-> 
-> I think I moved it upwards because it was referenced in adc5_gen3_get_fw_channel_data(),
-> which came before this point, but that was not really needed, as I could use a
-> forward declaration instead. I'll move it back here and keep a forward declaration
-> for it in the next patch version.
+Return the clock error before reading the revision register. The
+existing dev_err_probe() path reports and propagates the error. After
+a successful clock enable, release the temporary clock reference after the
+read.
 
-Moving it is better, but simple code moves can be separate patches so that
-reviewers can immediately see that you are just moving code. Otherwise
-they are looking closely to spot what changed!
+Static review verified the error
+and success paths, and the driver object built with arm64 defconfig.
+git diff --check and checkpatch.pl passed. Runtime and hardware
+reproduction were not performed.
 
+Fixes: f08e7a4e8d6a ("pmdomain: mediatek: Add support for MFlexGraphics")
+Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
+---
+ drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-> 
-
+diff --git a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+index 093f8fac2a2cd..a52e71b3912af 100644
+--- a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
++++ b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+@@ -597,13 +597,16 @@ static const char *const mtk_mfg_mt8196_regulators[] = {
+ static int mtk_mfg_mt8196_init(struct mtk_mfg *mfg)
+ {
+ 	void __iomem *e2_base;
++	int ret;
+ 
+ 	e2_base = devm_platform_ioremap_resource_byname(mfg->pdev, "hw-revision");
+ 	if (IS_ERR(e2_base))
+ 		return dev_err_probe(&mfg->pdev->dev, PTR_ERR(e2_base),
+ 				     "Couldn't get hw-revision register\n");
+ 
+-	clk_prepare_enable(mfg->clk_eb);
++	ret = clk_prepare_enable(mfg->clk_eb);
++	if (ret)
++		return ret;
+ 
+ 	if (readl(e2_base) == MFG_MT8196_E2_ID)
+ 		mfg->ghpm_en_reg = RPC_DUMMY_REG_2;
+-- 
+2.34.1
