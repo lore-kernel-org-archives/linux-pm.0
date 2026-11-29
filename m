@@ -1,71 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795915501;
-	b=4tV2Jpt5t3XTwvB30Y8sE02GN0TmB0R11ANJwv3GEsG41yvO0JExA186IXtsLVaGwFYq
-	 n2DCMn01LEW6N1PAkxbD2uM67QRp/P1DgykJqKiopfT4+y5n7Z5wj5QeGfLlVnf6aywue
-	 KF71TQU593BaWRVjiMg/REhlS/YiJ2qlhlhTnd6nzEX5610O9EN46ECJvZkf4c0frSoRL
-	 z9RVezh0uIQxOSpXfLt+D6N+mKceeGqN99BhrCr+50fHEvBGTO6tCm4BXjlEUPiqr2Ogz
-	 ffqHMl7HzOQmgLjKHfHwQBX4oU3H/GgVa4yOrRLy/UVbGZQx3rOXHGmKPr3J4++6jdg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795915501;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=HdrGvd78M4fG8yfF3BHlifj6muXqJSAVUt9SwrKNb2k=;
-	b=SCWB/5bMUfQ8i2yRHatIXzJaR6ir3LfGnJ47iZYmr0TCy1O+1TI041dNvpefFq81/yNy
-	 F0PADB3AAmns060kR4QDW04pvDT7kvyA1S7P0tIAINqoj+mCeuoVUcYUjtnNUXvnm4h1l
-	 jU/Y7/kGF/+eJJWw+vGP+rz2iiHvWn10UrsB4O52TYlIrd1qxo+TfgrDeV2KgtI1dzIB0
-	 Yc0MllKHtT2BYYeFNGjTD8KKXYIuDlxAJeOauhC4a/ELzAjdb/nYY0xS3joLdPoXoIM8Y
-	 0Cj+ytiBPwXts93f7Ch5Tp0Bz2AtiD0UdbBYAJvIo2uHGqTPHtRxjuKrHp3ym0m03WA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMIAyrO6;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795922272;
+	b=VK7tC6/r9s5yr5e57Dz2yKrCQ2JP1g+c+R0kvvVuLHq73SmVFXiCEVfbvb/gjULqgBkb
+	 9LEP5baS65b/QptbfCs17d7I7K2YKnQRdz4Uj11IAi5OvVDCapElJelxrkfc5AKmv8Aaa
+	 oSAahZySRTiN4/XyrYOHZfWoIgfo2PSrgbesBxEDaU5nfKPNzTRkZo7zB/UC+k2o/lgLy
+	 pWloduEWx2o8WxWr3A+ve7F+PFqVlfBs1eisCqt3scjT1FrRD+KgGkecBqf8zi7wKUJfp
+	 jAcDM6cNPIsGZQk+vhTWSJ+c9AnnQ+5CUgPH78BfCWlo2szOg1DxQ1XjNmwheDyrhxw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795922272;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nLcYTVIAAFp10DfNCjZduJiS7PhXhbQlQ9V8ANYiAcM=;
+	b=yRyUsKGI6voSy+vYktpcDyhaXPmQrz3HX3RaTMGWoJE0NcOVQwofS3D7h/dsziv3UO6Y
+	 R1Muh6TBPWhLpTe8r9jP/p1SzL2sbDv82FZb/NDS5hE1K6kKNVXxUoyUHWPcxszrt3dHE
+	 GRJomTm/k1zmPHCZD5E+JlqJp7u+gQB25GMvoEf7i1XdTr90NESl1CuX4ZMowIu+3GWcI
+	 yFj4gmWkhalGNY8nhnOZJK3hsnH6JHJLajQBCkiXvvGD3Dd9GNUCdDK34Li8h7pKgkAsm
+	 TsYWbXZfPpY8W9iQ4RLr+KQ8oI8cET19UcD8z+Gk5VJ13AtZ3UjJvHdX95tGO+08TlQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TC6j81N+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ACF6606A31C;
-	Sun, 29 Nov 2026 01:25:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88A44606A31C;
+	Sun, 29 Nov 2026 03:17:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMIAyrO6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C83F1F00896;
-	Sun, 29 Nov 2026 01:25:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TC6j81N+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795922272;
+	b=AR1MLn3XHTwd4Ztqf8RBdhJl2Pfc6koARY1v1Y5/X13uGmBFp/iwIr4WcZ4XSLtYHwDo
+	 44Jao91bH4kfw19isFxFUYXhnjKNiemHhMpCyqvCQgQq75e68f4/jZYFvWBamoQqCELmR
+	 txkEqqLWV1meqn+6GEsrVgl4JKUEmQCQirb6bNsYsqJPMNRi3wKiqgBSoR42npnPXUhdp
+	 s+Gev5Vty2UrPxxa/Nvb44LJczSg2sM+jTaufmPUMvs7PwEKjtd2nHduH2Vqbm9j1mJY0
+	 Yc3zrsq1j7cEBCwzM6f+ffo5XVWSTI9n19tAnJY1C089yG8frnu6a9u1rKF6XQp1UZg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795922272;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nLcYTVIAAFp10DfNCjZduJiS7PhXhbQlQ9V8ANYiAcM=;
+	b=oSRRxjm1uQDQVk83pf0S2Ngqd1u1QzQDnRXbQTkP+RPrgNLc7VcqhYLc9x7IbebWBJxl
+	 lwWLXZDstsJi4jVFlxVJZm2vbLcd78GjKyfLlJ/CtiE8DgULz/bzHfnCKGRIKkMp/88d6
+	 1udTZoSnV1MrUowNQti1Wtv0K0jMeE14Oq8lNAPgiE1Mw+8iPyuKl1M9bdDhFe+WOshN4
+	 Tm1cd5Lr6YW9zXG7DklMSl6IwiMre3YU6+/V4ebXBKfsPqqmFUDepPlvks3X9z1rKUCzh
+	 /CYBbjocM63Cb5V9SvGd5XgjJvjkc5v1xaWRrqJiwqrZBVz4SXAjPNUAIsUtQVVxtLg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E21FD1F00898;
+	Sun, 29 Nov 2026 03:17:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795915501;
-	bh=HdrGvd78M4fG8yfF3BHlifj6muXqJSAVUt9SwrKNb2k=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=hMIAyrO6ny6hTEnD9oRFpqOBeGvTW7Fr+vUv1ViBz2GxwDGkQvWc3xmSmzMP+Y7O+
-	 JiJbQ5IC9+7U3hitmC7QtuQ0QaMKSxSRVVhvR1oZwJiZNsCAGACRTIVEft/CL1a2w2
-	 YdO4wlfabkuc6NLD01JjD0+5BMpB84cgi1H73L2aeuqdlCsNFSQ2BCftqUvhBeVYlj
-	 cEuXd6C0lgwY1DqtteioM6YN9qtoFxox2gSi55bQBYHB5yuc+OO8cJC6o7Ou6+2sWV
-	 aduYiInCAMXwKh3RKnqDlaaqTQ0UIIqS9gDAudFLZXz9eNOsDjtLU+rA7DBbXpl3FF
-	 26PewLGibwAbQ==
-Date: Sun, 29 Nov 2026 01:24:56 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: "Luca Weiss" <luca.weiss@fairphone.com>
-Cc: "David Lechner" <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, "Andy Shevchenko" <andy@kernel.org>, "Rafael J.
- Wysocki" <rafael@kernel.org>, "Zhang Rui" <rui.zhang@intel.com>, "Lukasz
- Luba" <lukasz.luba@arm.com>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
- "Laxman Dewangan" <ldewangan@nvidia.com>, "Bjorn Andersson"
- <andersson@kernel.org>, "Konrad Dybcio" <konradybcio@kernel.org>, "Hans de
- Goede" <hansg@kernel.org>, "Jens Reidel" <adrian@mainlining.org>, "Casey
- Connolly" <casey.connolly@linaro.org>, "Val Packett" <val@packett.cool>,
- "Daniel Lezcano" <daniel.lezcano@kernel.org>,
- <~postmarketos/upstreaming@lists.sr.ht>, <phone-devel@vger.kernel.org>,
- <linux-arm-msm@vger.kernel.org>, <linux-iio@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-pm@vger.kernel.org>,
- <devicetree@vger.kernel.org>
-Subject: Re: [PATCH v4 1/5] iio: adc: qcom-spmi-adc5: Add battery thermal
- channels
-Message-ID: <20261129012456.526c5670@jic23-hlaptop>
-In-Reply-To: <DN2H797ASILD.3P89IOZH1IU1H@fairphone.com>
-References: <20261117-bat-temp-adc-v4-0-14d5d309ebfa@fairphone.com>
-	<20261117-bat-temp-adc-v4-1-14d5d309ebfa@fairphone.com>
-	<20261122031305.0fdc69cd@jic23-hlaptop>
-	<DN2H797ASILD.3P89IOZH1IU1H@fairphone.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1795922272;
+	bh=nLcYTVIAAFp10DfNCjZduJiS7PhXhbQlQ9V8ANYiAcM=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=TC6j81N+HVN7RJW0AxD8/v2aDtRyMLqFVTErNU4MxE6u4MNBlMq8bNygf1CLD4JYY
+	 wgfAL2rIXF5lyrxSkBxuZmYU79YkClvwUAbzaE5OBkhGS2TeytEMhUYmbrrhzxJx4x
+	 lBaSZPeXryxXkx3wvctlZkduMi3S+52cNujs60cwpQbrBUDqox6bxIXCHxJJh/tA7k
+	 hjC8QnO3ILkoZmzktkC8Mg3V5rXLGg4OS5xwLoPlLPToM8/rMuyKuUeTbAEVZOio0z
+	 iIh8AVEHoXo3B06K7zfnxifNV2Jo83i0+AATGQXLXgEbor2FfhuEZtpaYoqI2QOKWF
+	 4TdtaNw6XgChg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 786FC4E305;
+	Sun, 29 Nov 2026 03:17:51 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Date: Sat, 28 Nov 2026 21:17:49 -0600
+Subject: [PATCH] power: supply: hwmon: reject writes that do not fit in an
+ int
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -75,139 +83,95 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261128-kbug-l100-v1-1-a175549834af@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIAFyZC2sC/yXM0QpAMBSA4VfRubbaxoRXkQvmjIPQZlLy7obLr
+ /7+CxxaQgdldIHFgxytS4CII9BDs/TIqAsGyWUmhMzZ1PqezYJzxovUmETlSqsMQr9ZNHR+r6r
+ +7Xw7ot7fAdz3A1vSHJdtAAAA
+X-Change-ID: 20261128-kbug-l100-094ff3585c56
+To: Sebastian Reichel <sre@kernel.org>
+Cc: Andrey Smirnov <andrew.smirnov@gmail.com>, 
+ Guenter Roeck <linux@roeck-us.net>, linux-pm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795922271; l=2518;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=2IG9qfrBHVY5zndSoWUsPmZPFy3E1SqQ/V8fB6MNPJk=;
+ b=caJmUE7GYtR4qXuToBhNiF9BxVFtI9MP3Ds3Shb3p0Tz+hYwRvycABgeVz/wq0yXAQn7+55sc
+ 3KL1P3G/6SEBrF7/WDNeS7aJB+7LfwLz75sh8CmO962ady980Efac+U
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
 Content-Transfer-Encoding: 7bit
 
-On Mon, 23 Nov 2026 10:17:21 +0100
-"Luca Weiss" <luca.weiss@fairphone.com> wrote:
+From: Weidong Wang <weidongw@illinois.edu>
 
-> Hi Jonathan,
-> 
-> On Sun Nov 22, 2026 at 4:13 AM CET, Jonathan Cameron wrote:
-> > On Tue, 17 Nov 2026 09:23:11 +0100
-> > Luca Weiss <luca.weiss@fairphone.com> wrote:
-> >  
-> >> Add the BAT_THERM channels with millivolt as output, which can then be
-> >> used along with information regarding the NTC in the battery, to get the
-> >> actual battery temperature.
-> >> 
-> >> A static lookup table in the ADC driver won't work since different
-> >> devices have different Ohm and Beta values in their battery NTCs, for
-> >> example a NTC can be 10kOhm & B=3435K.
-> >> 
-> >> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>  
-> > Given this is independent of the following elements other than
-> > the dtsi changes, do you want me to pick it up now?
-> >
-> > You may need to use numeric values in dtsi until the header
-> > catches up then chase with a patch flipping to the defines next cycle.
-> > That's how we normally avoid that dependency slowing things down.  
-> 
-> Sounds good from my side. Thank you!
-> 
-> I think realistically, there's no other option than what's implemented
-> in this patch, even if PATCH 2/5 (dt-bindings change for generic-adc) is
-> not reviewed yet. But I hope the dt maintainers will be okay with that
-> as well.
-> 
-I'm going to hold off on this until patch 2 discussion resolves.
+hwmon_attr_store() parses the user buffer with kstrtol() and passes the
+resulting long to power_supply_hwmon_write(), which stores it in the int
+member of union power_supply_propval before converting the unit:
 
-J
-> Regards
-> Luca
-> 
-> >
-> > Thanks,
-> >
-> > Jonathan
-> >  
-> >> ---
-> >>  drivers/iio/adc/qcom-spmi-adc5.c         |  6 ++++++
-> >>  drivers/iio/adc/qcom-vadc-common.c       | 16 ++++++++++++++++
-> >>  include/linux/iio/adc/qcom-vadc-common.h |  3 +++
-> >>  3 files changed, 25 insertions(+)
-> >> 
-> >> diff --git a/drivers/iio/adc/qcom-spmi-adc5.c b/drivers/iio/adc/qcom-spmi-adc5.c
-> >> index d57ba8526e0c..24ac84580570 100644
-> >> --- a/drivers/iio/adc/qcom-spmi-adc5.c
-> >> +++ b/drivers/iio/adc/qcom-spmi-adc5.c
-> >> @@ -542,6 +542,12 @@ static const struct adc5_channels adc5_chans_pmic[ADC5_MAX_CHANNEL] = {
-> >>  					SCALE_HW_CALIB_DEFAULT)
-> >>  	[ADC5_XO_THERM_100K_PU]	= ADC5_CHAN_TEMP("xo_therm", 0,
-> >>  					SCALE_HW_CALIB_XOTHERM)
-> >> +	[ADC5_BAT_THERM_30K_PU]	= ADC5_CHAN_VOLT("bat_therm_30k_pu", 0,
-> >> +					SCALE_HW_CALIB_THERM_VOLT)
-> >> +	[ADC5_BAT_THERM_100K_PU] = ADC5_CHAN_VOLT("bat_therm_100k_pu", 0,
-> >> +					SCALE_HW_CALIB_THERM_VOLT)
-> >> +	[ADC5_BAT_THERM_400K_PU] = ADC5_CHAN_VOLT("bat_therm_400k_pu", 0,
-> >> +					SCALE_HW_CALIB_THERM_VOLT)
-> >>  	[ADC5_BAT_ID_100K_PU]	= ADC5_CHAN_TEMP("bat_id", 0,
-> >>  					SCALE_HW_CALIB_DEFAULT)
-> >>  	[ADC5_AMUX_THM1_100K_PU] = ADC5_CHAN_TEMP("amux_thm1_100k_pu", 0,
-> >> diff --git a/drivers/iio/adc/qcom-vadc-common.c b/drivers/iio/adc/qcom-vadc-common.c
-> >> index b03cf584b165..101b3c724f8d 100644
-> >> --- a/drivers/iio/adc/qcom-vadc-common.c
-> >> +++ b/drivers/iio/adc/qcom-vadc-common.c
-> >> @@ -309,6 +309,10 @@ static int qcom_vadc_scale_hw_calib_therm(
-> >>  				const struct u32_fract *prescale,
-> >>  				const struct adc5_data *data,
-> >>  				u16 adc_code, int *result_mdec);
-> >> +static int qcom_vadc_scale_hw_calib_therm_volt(
-> >> +				const struct u32_fract *prescale,
-> >> +				const struct adc5_data *data,
-> >> +				u16 adc_code, int *result_mV);
-> >>  static int qcom_vadc7_scale_hw_calib_therm(
-> >>  				const struct u32_fract *prescale,
-> >>  				const struct adc5_data *data,
-> >> @@ -333,6 +337,7 @@ static int qcom_vadc7_scale_hw_calib_die_temp(
-> >>  static const struct qcom_adc5_scale_type scale_adc5_fn[] = {
-> >>  	[SCALE_HW_CALIB_DEFAULT] = {qcom_vadc_scale_hw_calib_volt},
-> >>  	[SCALE_HW_CALIB_THERM_100K_PULLUP] = {qcom_vadc_scale_hw_calib_therm},
-> >> +	[SCALE_HW_CALIB_THERM_VOLT] = {qcom_vadc_scale_hw_calib_therm_volt},
-> >>  	[SCALE_HW_CALIB_XOTHERM] = {qcom_vadc_scale_hw_calib_therm},
-> >>  	[SCALE_HW_CALIB_THERM_100K_PU_PM7] = {
-> >>  					qcom_vadc7_scale_hw_calib_therm},
-> >> @@ -583,6 +588,17 @@ static int qcom_vadc_scale_hw_calib_therm(
-> >>  				 voltage, result_mdec);
-> >>  }
-> >>  
-> >> +static int qcom_vadc_scale_hw_calib_therm_volt(
-> >> +				const struct u32_fract *prescale,
-> >> +				const struct adc5_data *data,
-> >> +				u16 adc_code, int *result_mV)
-> >> +{
-> >> +	*result_mV = qcom_vadc_scale_code_voltage_factor(adc_code,
-> >> +				prescale, data, MICRO / MILLI);
-> >> +
-> >> +	return 0;
-> >> +}
-> >> +
-> >>  static int qcom_vadc_scale_hw_calib_die_temp(
-> >>  				const struct u32_fract *prescale,
-> >>  				const struct adc5_data *data,
-> >> diff --git a/include/linux/iio/adc/qcom-vadc-common.h b/include/linux/iio/adc/qcom-vadc-common.h
-> >> index 3bf4c49726a7..7586016ff14d 100644
-> >> --- a/include/linux/iio/adc/qcom-vadc-common.h
-> >> +++ b/include/linux/iio/adc/qcom-vadc-common.h
-> >> @@ -93,6 +93,8 @@ struct vadc_linear_graph {
-> >>   *	voltage (uV) with hardware applied offset/slope values to adc code.
-> >>   * @SCALE_HW_CALIB_THERM_100K_PULLUP: Returns temperature in millidegC using
-> >>   *	lookup table. The hardware applies offset/slope to adc code.
-> >> + * @SCALE_HW_CALIB_THERM_VOLT: Returns voltage in mV of a temperature channel.
-> >> + *	The hardware applies offset/slope to adc code.
-> >>   * @SCALE_HW_CALIB_XOTHERM: Returns XO thermistor voltage in millidegC using
-> >>   *	100k pullup. The hardware applies offset/slope to adc code.
-> >>   * @SCALE_HW_CALIB_THERM_100K_PU_PM7: Returns temperature in millidegC using
-> >> @@ -114,6 +116,7 @@ enum vadc_scale_fn_type {
-> >>  	SCALE_PMI_CHG_TEMP,
-> >>  	SCALE_HW_CALIB_DEFAULT,
-> >>  	SCALE_HW_CALIB_THERM_100K_PULLUP,
-> >> +	SCALE_HW_CALIB_THERM_VOLT,
-> >>  	SCALE_HW_CALIB_XOTHERM,
-> >>  	SCALE_HW_CALIB_THERM_100K_PU_PM7,
-> >>  	SCALE_HW_CALIB_PMIC_THERM,
-> >>   
-> 
-> 
-> 
+	pspval.intval = val;
+
+On 64-bit kernels a value outside the int range is silently truncated by
+this assignment. For current and voltage attributes the following
+check_mul_overflow() only sees the truncated value, and for temperature
+attributes there is no check at all. Writing 4294967297 to in0_max, for
+example, is accepted and sets VOLTAGE_MAX to 1000 uV instead of failing.
+
+Return -EOVERFLOW, as the scaling overflow check already does, when the
+value does not fit in an int.
+
+The affected attributes are only writable by root and only exist for
+supplies that mark the property writable.
+
+Found by an automated code scan and confirmed by code inspection.
+
+The fix and this changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
+
+Fixes: e67d4dfc9ff1 ("power: supply: Add HWMON compatibility layer")
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+---
+The range check is placed before the narrowing assignment so that it
+covers all three sensor types. -EOVERFLOW was chosen to match the error
+the existing check_mul_overflow() path already returns. Clamping to the
+int range, as many hwmon drivers do for limits, would be an alternative;
+I kept rejecting because this function already rejects on overflow.
+
+On 32-bit long and int have the same width, so nothing changes there.
+
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/power/supply/power_supply_hwmon.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/power/supply/power_supply_hwmon.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/power/supply/power_supply_hwmon.c b/drivers/power/supply/power_supply_hwmon.c
+index 95245e6a6baa..f76cbd7a6da1 100644
+--- a/drivers/power/supply/power_supply_hwmon.c
++++ b/drivers/power/supply/power_supply_hwmon.c
+@@ -279,6 +279,9 @@ power_supply_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
+ 	if (prop < 0)
+ 		return prop;
+ 
++	if (val < INT_MIN || val > INT_MAX)
++		return -EOVERFLOW;
++
+ 	pspval.intval = val;
+ 
+ 	switch (type) {
+
+---
+base-commit: f49a9afecd6d55842dab3f9b0ccb702d49db6654
+change-id: 20261128-kbug-l100-094ff3585c56
+
+Best regards,
+--  
+Weidong Wang <weidongw@illinois.edu>
+
 
