@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795937350;
-	b=41JC00Axx9QZiafOAhHKWkjw9b7trEgFlECAHben5r44ZPlpShoH36DD0hrBghhm5j2W
-	 +gJgETXEY9UPNEtnsi+JxO0eONB4gqI1aUdQzvGG98rQU8RcEhYSVKRpYp4K1XcfPJFac
-	 5c4R5nWPu6ZdWZNX0VtFIgS2zcI8AD8gGCcs9g/mc8UI8fnOivFQai5fEwikUEhy+30Iv
-	 N0KUzkrHfwzjubNeTEZD3CYqk8pSDh7uUgV34hYH1hOP64LdiBAAszZuHF79chS/apan/
-	 FOe6zKQGHMCsUFGtOfCUE7/gZPXy2xuf5Bmb40KynRt3+UiZkkDZBcAPQbXcXoeU5zg==
+	t=1795937475;
+	b=CCYtBAAOpn7PWFqC0+0AGDKbQp+NHkEMQQll6Z56t0Ytx4dkJZV/H2TjmGbrtqnHr5Kq
+	 zwLlQePfibHzrVp9g+9/Pye+rZbMlMQ1BZKlswb87eEhr/Pi683ej5SJ11tnQt+dI+dGI
+	 k/0hYYsTBdw53b3EYYR7ykU2EkY7GlNAz/sjK0KNhALOJK7cmbNFewnaNV4WF6KphFFZv
+	 QJA79WTASQSinPOjkekb8/UPPR0cStKZjEdQuaD70ayrKxPqMGIu+oJukPBZvHGdnb/dt
+	 w/hmEoqSleSPspit+axGMrkuu5Y7yOHkVd2nkaqA9ijjm+w/4phkv3g9W0ekDlKU1VA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795937350;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795937475;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6x8tbKMBNSALg+OWyaViGbHL5N08tv42OW/1fUjqVGw=;
-	b=wYhFQDR3FIDeLs+ylnEGM1WK+L4H8O6R/RTjD/+u9fMvTGwWkLNQZxRJf7rYR9tBOWa+
-	 llAb9mDmlXqBXN2GRoBByAPK2B52zSWQyi8trczvM3MrYWXzc5zs/icNJBERF9aZxl3P9
-	 A0/IdDi1aEUThfpezOP51Lv5xE5K+X+e8zi3/wVVuwO5Ly9kmK2SLMq+vAh+B6DKpgdsA
-	 HCyxlDKlxoOvC2qhCHuozjPmoNd8XJn+1x8wSZvTKBudaO4DkoGRtt67eXEkWroaIMZ6F
-	 78Y4+ODVAatMmI55iTniyvRZyKNrJyGLOTzaOES2qsku1DHbad5iblQD9wBrtrV7CtQ==
+	bh=1EwG0xfUr0pj/ZjxXTbZP1AhMyVLHcP7ztavaQTk6Zs=;
+	b=HmzgwZl81bfpzE3Ajez3wM9A/z+5gBXIICOUKFR7DMHFQIIHgo+ctbrYO6hYLCUXqDVb
+	 BQBhDhmTdF5uUj3Q36dP/eoddkf50NisIBJrp18xZzCnketbQeP9G2iKnrs7xBbYX1T+P
+	 93Xs/cgnsA76NkhgwNkYkopzr/loxyI7LD70VwJNdGmRaC4ZA58ArIpg2Cg0nuJn3gw+0
+	 9V+cLs5FKJATlDP4GCbrxZHr2kZj4acWIM2oFHuvm5WxUXesNyHan2LamAZodfgSwgCIT
+	 6zjzWeJcIHqexU72UiUBnX3N58LnciWVnvvt2SRSQR67z5GrgOXvcXIgDWdq7bMm4Ug==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HuoqScgC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0x8JZhj;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CCC6606A31C
-	for <linux-pm@vger.kernel.org>; Sun, 29 Nov 2026 07:29:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B33E606A31C
+	for <linux-pm@vger.kernel.org>; Sun, 29 Nov 2026 07:31:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HuoqScgC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0x8JZhj
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795937350;
-	b=LRgTs+TXN+r7wD+188YVXxdhmF9bGecAUBPF+ayVRCLjYNGlgKRgX9QnaegJ5xIkHM/w
-	 c3qZetBCs9ncSSRLP5tnWhf0Zq8cOhwsKTIC0nLMmUWBKkyKAQ/zwbFhN8hlyEBBzytTO
-	 cQ1j3N9DoXSkK7Se3vEXQ+UfLb8J5lIhEmXsuGDgeoqx8ievkP9/LmLopySg54gRNyPPd
-	 cKtO0wVymfxTPuG4h31HrfxjdeA4ScriJoVmFeU1/N1vVDkxkSY0SaTHHizp7PzJU6GmE
-	 HKQod69NFPhi/pv4CIctOSwH7z3V/KjpBcQjbmGOy0UgmbNv+VvYhi0Bw61UJSRW5cg==
+	t=1795937475;
+	b=K0yGJUe32FMS3/febkIHdxqnxFr+BrVyqLSxVzy3hLk+7hiFH3huIcpbnYkWqpE0bcVT
+	 Cc3kiMeLCYDst9M8VPqLMvy+wTenuIYGQCyruwQj1heBSC3y9u4ZSp92YzQSfUldZJwQU
+	 y8BqiduRuOeus7BZKjVyJLleL/D+WcxRQTMq2igssTjkQxbdNrZHMv2nQNh5w0P3iL78A
+	 S/y0C/6Ayg95/8PKHoTdWOI2twP+h+1KErqHpVKZNv7yVTz8V0ZPPb+O7cl8ajxBQypOx
+	 LUCz+uL/nyGmc0B6HjYb4i71uBCpBZdhAsxstDjWemWvtmLFlxzJCNlELAsU7PggWJQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795937350;
+	c=relaxed/relaxed; t=1795937475;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6x8tbKMBNSALg+OWyaViGbHL5N08tv42OW/1fUjqVGw=;
-	b=hoJXyFTeBb3m+Ah2j1WVYjO223bAHlDNSalnF/Fy9L4vL+Fgx1o5R1P/F+beVjZfXHtA
-	 TLZ+D2BDEUbS95LdfVILypmILDTLgSc/ioy4+TzlsQoVxEJwhxjppXiXsp+4XPwZVm0an
-	 vqWCO8b9XX8YGVxJdr4s0ocGffIsjYv07jA9lS4upZnu0NagHY5QIB6poqd77+e0SUzjl
-	 E0eOLlE99/MPyiCLbHzSPJ25bIk5DId7G3SnvirsC8PXi4aqXdcE+2fAvS52ODNJXFzxV
-	 YyCZGVkmoerTvN3iCQFJZA6BjadzOi4JyO8jIVdbhocDZErSF9cy7jwgQh1U+GxLbTw==
+	bh=1EwG0xfUr0pj/ZjxXTbZP1AhMyVLHcP7ztavaQTk6Zs=;
+	b=b9khFDyIZ5RI4nrZuy1o3Tx1CaqPm6uKiDZI1iFGYJKpEQ4lJYuiOC/Y2KeLkaAHiBUq
+	 NzVgHTfqPpHqjLcsA/aXlTIe67UYu150kGOAIZ6Rz2ge0qgt8qsncCTWZKWF0K31Ixrrf
+	 +ToWsZilWF4hw+BuSr1AdBgiT9WsHZjXjO0SRCUYvIoU8CdKq1rK+KAVGpDfrxUGhr8e2
+	 /O1obL+oifBeMMB6dO5ccf71QFpUKi2EBZRE2JoYgqGxPU5r5Q/48mFVuOpkqYEx9/Own
+	 Y23L0xu5xOaBtUFGfG/VGi4mP8lzQOvrzxKxsb62cRtREJfaM/SS6nW2vwhkt7xbmhg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E23C81F00899;
-	Sun, 29 Nov 2026 07:29:02 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D737A1F0089A;
+	Sun, 29 Nov 2026 07:31:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795937350;
-	bh=6x8tbKMBNSALg+OWyaViGbHL5N08tv42OW/1fUjqVGw=;
+	s=k20260515; t=1795937475;
+	bh=1EwG0xfUr0pj/ZjxXTbZP1AhMyVLHcP7ztavaQTk6Zs=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=HuoqScgCitKV20yQ19Xm/0m4ivk1OUM4X0+r90+T9eUZZemjyIB4s6oFAUBGjoq5P
-	 BVmQaZGeQ9pRUJZHaY+yDzRVhl0Nl6KqSWU5u5VAkRphuyAIayMhPs5NFC/yU7fiHG
-	 wvELg8Wkrkq4O/wpxcZSv34eDG0lYhxsfGcHYchVGNI0m9yUmBNvi/61WUap1G8gvl
-	 7f1EWfOkju6GOJhasbh0LdJoupvtZzLQP2g9YS3JpmTqgaQ4kIHL2BczTHD2tc+28J
-	 GOJtnB7oDEjR5ij7E+zeRHnuyRTQ2FqLEbXhcbHx8yIZ2Hl08IxnOUOA7TpVRm+Tks
-	 KItIMaYZPm0og==
+	b=V0x8JZhj1vvslsW+Rc9pfSsC1dKuQ5ZNhxCP6fo35W7fSyB5GgOleRIa3H+OoHtdJ
+	 f8hHKMlpeZuLZJNn+PdUSZGjzxoxFAnVVbQyYGJkTH/Tr+46dY9zvkuZ7YMFm6fKbp
+	 py0KXJ6E84o3FSKzb6Xn3rkYh3eN0ZvQ8LKZfnV4h45Hw2xgij7Mci63ecHz0rQZ9s
+	 zdHeViJB8Pscvg12HIuC+/J71fllSeCrMRYZP9PdIkYsQUcCEBOTvJ6K1AmitMpF4Y
+	 OpbVLQ/lD0K1DqoMIACBgtyo5lpJZkqsucPKn7aW42jFn1TC2a4ZJPDSHnzSl6hG11
+	 qW2pjqwhekD1Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 708F14E390;
-	Sun, 29 Nov 2026 07:29:02 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 633E54E390;
+	Sun, 29 Nov 2026 07:31:10 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Sun, 29 Nov 2026 11:28:58 +0400
-Subject: [PATCH] power: reset: ocelot: Use
- devm_register_sys_off_handler(RESTART)
+Date: Sun, 29 Nov 2026 11:31:09 +0400
+Subject: [PATCH] thermal/drivers/amlogic: Disable the sensor after the zone
+ is gone
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,21 +84,23 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-s2p-d73-v1-1-310b3713d28e@mbzuai.ac.ae>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrDXRkjZ1FbFQHYwF0kEkjbsrl
- l/yvxeBMRAy1FmEgCcxrUuCzDPop24ZUZBPBlUoLaWygtUmvCmFs8ZZ7SurTQWp3gIOdH1PTfu
- bDzdjv79zuO8HzhyI2WsAAAA=
-X-Change-ID: 20261129-s2p-d73-b97b96d49674
-To: Sebastian Reichel <sre@kernel.org>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: linux-pm@vger.kernel.org, 
+Message-Id: <20261129-s2p-d95-v1-1-3618c6d48854@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrDXRSqV1FbEoHYwF0kEk0rsrl
+ l/yv3cDYyBkqLMbAp7EtC4JMs+gn9wyoiCfDKpQlZTKClab8FYLaQc0pTFeuwpSvQUc6PqemvY
+ 3H92M/f7OIcYH1xYDhGsAAAA=
+X-Change-ID: 20261129-s2p-d95-19fe8388d5a6
+To: Guillaume La Roque <glaroque@baylibre.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Amit Kucheria <amit.kucheria@linaro.org>
+Cc: linux-pm@vger.kernel.org, linux-amlogic@lists.infradead.org, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795937339; l=2659;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795937469; l=2821;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=Y+TOvPu991OAVpfzHokWVN51AyRh03sPrto/pOB1xLk=;
- b=mtHI1JsEdfSl//XNbpibeF8WqsvFySGQihk4LwsNllUrb3zEpHTKvKLkf/GSZXeDgXLOwxWn0
- /J70soQaf77Dveq+PJFMTNlXMM17qoLY9pMLoy3hm7q2AulkBow10FI
+ bh=ilu4f67cwd67PEIeQR4BuPXRB7qhgkfhzQEYZFGdePg=;
+ b=ey6wm5E4NvGwrt17e9KTvvlYxKYN6aEIIrNzrhqMmETp1wP5xqlsVRJZqGUmdjqluP+jInTYt
+ k2IBgqC/hSkDoNK6btSjMTAUmusmWxJZ+sJi3GUYCLwUsFMrbUMAJo1
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
@@ -109,71 +111,87 @@ Content-Transfer-Encoding: 7bit
 
 From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-The driver registers its restart handler with register_restart_handler()
-but never unregisters it: there is no remove callback and the notifier
-block lives in the devm-allocated context. The driver does not set
-suppress_bind_attrs, so after an unbind through sysfs the freed notifier
-stays on the restart chain and the next reboot calls into freed memory.
+The thermal zone is registered with devm_thermal_of_zone_register(),
+so it is unregistered only after amlogic_thermal_remove() has run. The
+remove callback disables the sensor and its clocks, and until the
+devres release a polling or sysfs temperature read accesses the sensor
+registers with the clocks off.
 
-Use the device-managed registration, which drops the handler when the
-driver is unbound. The priority of 192 is kept.
+Enable the sensor before the zone is registered and disable it from a
+devm action, so that the zone is unregistered first. This also means
+the first temperature read at registration sees an enabled sensor.
 
-Fixes: 6ab739bc1d00 ("power: reset: Add a driver for the Microsemi Ocelot reset")
+Fixes: 421eda108e6c ("thermal: amlogic: Add thermal driver to support G12 SoCs")
 Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
 Found by checks derived from the spec2patch kernel API specifications,
 with the help of an AI coding assistant (Claude); I reviewed the
 analysis and the fix.
 ---
- drivers/power/reset/ocelot-reset.c | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+ drivers/thermal/amlogic_thermal.c | 25 ++++++++++++++-----------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/power/reset/ocelot-reset.c b/drivers/power/reset/ocelot-reset.c
-index 0acfa63b6b5d..f930651b6f35 100644
---- a/drivers/power/reset/ocelot-reset.c
-+++ b/drivers/power/reset/ocelot-reset.c
-@@ -25,7 +25,6 @@ struct ocelot_reset_context {
- 	void __iomem *base;
- 	struct regmap *cpu_ctrl;
- 	const struct reset_props *props;
--	struct notifier_block restart_handler;
+diff --git a/drivers/thermal/amlogic_thermal.c b/drivers/thermal/amlogic_thermal.c
+index 5f2565d02829..8971c5304e5d 100644
+--- a/drivers/thermal/amlogic_thermal.c
++++ b/drivers/thermal/amlogic_thermal.c
+@@ -160,6 +160,11 @@ static void amlogic_thermal_disable(struct amlogic_thermal *data)
+ 	clk_bulk_disable_unprepare(data->num_clks, data->clks);
+ }
+ 
++static void amlogic_thermal_disable_action(void *data)
++{
++	amlogic_thermal_disable(data);
++}
++
+ static int amlogic_thermal_get_temp(struct thermal_zone_device *tz, int *temp)
+ {
+ 	unsigned int tval;
+@@ -336,6 +341,14 @@ static int amlogic_thermal_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return ret;
+ 
++	ret = amlogic_thermal_enable(pdata);
++	if (ret)
++		return ret;
++
++	ret = devm_add_action_or_reset(dev, amlogic_thermal_disable_action, pdata);
++	if (ret)
++		return ret;
++
+ 	pdata->tzd = devm_thermal_of_zone_register(&pdev->dev,
+ 						   0,
+ 						   pdata,
+@@ -348,16 +361,7 @@ static int amlogic_thermal_probe(struct platform_device *pdev)
+ 
+ 	devm_thermal_add_hwmon_sysfs(&pdev->dev, pdata->tzd);
+ 
+-	ret = amlogic_thermal_enable(pdata);
+-
+-	return ret;
+-}
+-
+-static void amlogic_thermal_remove(struct platform_device *pdev)
+-{
+-	struct amlogic_thermal *data = platform_get_drvdata(pdev);
+-
+-	amlogic_thermal_disable(data);
++	return 0;
+ }
+ 
+ static int amlogic_thermal_suspend(struct device *dev)
+@@ -387,7 +391,6 @@ static struct platform_driver amlogic_thermal_driver = {
+ 		.of_match_table = of_amlogic_thermal_match,
+ 	},
+ 	.probe = amlogic_thermal_probe,
+-	.remove = amlogic_thermal_remove,
  };
  
- #define BIT_OFF_INVALID				32
-@@ -38,12 +37,9 @@ struct ocelot_reset_context {
- #define IF_SI_OWNER_SIBM			1
- #define IF_SI_OWNER_SIMC			2
- 
--static int ocelot_restart_handle(struct notifier_block *this,
--				 unsigned long mode, void *cmd)
-+static int ocelot_restart_handle(struct sys_off_data *data)
- {
--	struct ocelot_reset_context *ctx = container_of(this, struct
--							ocelot_reset_context,
--							restart_handler);
-+	struct ocelot_reset_context *ctx = data->cb_data;
- 	u32 if_si_owner_bit = ctx->props->if_si_owner_bit;
- 
- 	/* Make sure the core is not protected from reset */
-@@ -87,11 +83,10 @@ static int ocelot_reset_probe(struct platform_device *pdev)
- 		return PTR_ERR(ctx->cpu_ctrl);
- 	}
- 
--	ctx->restart_handler.notifier_call = ocelot_restart_handle;
--	ctx->restart_handler.priority = 192;
--	err = register_restart_handler(&ctx->restart_handler);
-+	err = devm_register_sys_off_handler(dev, SYS_OFF_MODE_RESTART, 192,
-+					    ocelot_restart_handle, ctx);
- 	if (err)
--		dev_err(dev, "can't register restart notifier (err=%d)\n", err);
-+		dev_err(dev, "can't register restart handler (err=%d)\n", err);
- 
- 	return err;
- }
+ module_platform_driver(amlogic_thermal_driver);
 
 ---
 base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
-change-id: 20261129-s2p-d73-b97b96d49674
+change-id: 20261129-s2p-d95-19fe8388d5a6
 
 Best regards,
 --  
