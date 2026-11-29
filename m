@@ -1,155 +1,152 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.14
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795948672;
-	b=sP7hZ5zPIgdjd3+n0slcMihZjhK4wjhZjYe/BHqI7PgIjW+RQdgI1T1owlAAZA88vcqR
-	 BPvZi4hzHBaCc3nCfqxquXRqtRxaPOLDb1XcmGJBn63CMU0gIh1r4FTr7+X2q3Qc3d8Hj
-	 xHUWYPcDD3/rlY6r3ivPQf+TIYRZIMdXBrm6gP6twtNv7U23mb5ZlMMQyJ/bCJ1TB0DYC
-	 QBp/HLR00TxqqtC+Ysk2YLm4qCxbWqYKNBGtXH2P22603GpeEUZoP4nhB1rRvaNZlZEMe
-	 B7Q+lGi3YWSf/qSEwAM4KO+6MYteQJoislXDIdunbwLYwez0PYvifGYMlxT80RtP89g==
+	t=1795951038;
+	b=cCdS7eQtlDcpThhEuXIZmKVSU77cSdHLS8pkDFSCQsvd3S8NksPx9RApvgBObX5o0v0Q
+	 Qzf6f2dVxl1HQnK/Dk2+R+5KeKlOpLbe8FPCYgKkTezEafiKDRapwNsqHyDsVZNA2w6v7
+	 kASyjIdhV/FDIFsRdGHXSJDTlqc4Dr3zpFFEt9CJhJ5B2ejdqSemV6QClPOl+86EsM9c0
+	 zDt3IFap68cBGWxr6YzUTw/s0o9u/vfOp8jPMIvpJUswMVw87Fspo2Etl3UntrZmJnREL
+	 6TV5YcOhQJQdSjvN0mt7HUJsBRbOMEE2pSmgs/Lk+xcfnY6G9oa2EFSO7OWKv62UeDw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795948672;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:From:Subject:To:
-	 CC:References:Content-Language:Organization:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	a=rsa-sha256; c=relaxed/relaxed; t=1795951038;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=EumhD85rPVKf/RzmF8ezBLdrLRIz74nI+NQb3hmvqag=;
-	b=07vZ50ZvEcE6WfaU0gsu1U9813X7rZrLEQP8wxJ9XY8aVEXPklsHVpAO2U7XsgBQydWE
-	 TZUDZLvAlNecjaBvxe0EJ863hQ8d6wQ61/vTZdAkYkrCtcX38I3JOqdKtcv8bFp0w+SmN
-	 4U3X4z9lrNQh6vJUCrwHeftcDriCV17wvcuT685LPEN01c9bmbQVlcu2cEjRYBabKPYom
-	 61dwhfnP6JB3ICMgGTZjVmm/lZxCYrGiY99Gu9FvDVgN2VDqbvGe5d5AjwCpqhlx+/YDm
-	 6cGF9//isAew27ENhx+EjHQokpSPRDgHlEjzBv3dugjBfl6GlsKfxHcGWF8ww9o6clA==
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=6bccOGzXorQ4Fnxg+x+l86sr4sw88dyx1P+F03i+Efg=;
+	b=kLzXgOcmatmJzkFk7iqszlTmhQ1KkO383nKa+79XBzsPj8Z64GPZQzf0x9ppPGdUtRKK
+	 Qjl3QxTCOO+tF7IAr+uLWJ/Az0fj8tO22Qi2Gf/PWSV6E/Ilwx9sL3GCyLzATpkgyq97R
+	 dXEfTGLBtNGIqjAvx56DKfk2sjjxBAp93p4bUTcW1LPnzOuQy3RlFmzhwjylwwvS7LJtv
+	 SsawD66z48IY14btuS1cQvPnk+/J6MC/pKaFmzHZ3vXpVEMdsFi5nRJcsChwI1PStmyMc
+	 ohujkF1GwxdJGFKDgxe9uQfTl6ySnEYzJ6QI2/KrJdCsOWvzZTOT7KbY6z3rq/Ren2g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bsRwdPxh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bp.renesas.com;
+	spf=pass smtp.mailfrom=bp.renesas.com;
+	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=EFiQADzs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.14
+Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazon11011014.outbound.protection.outlook.com [40.107.74.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3028606A31C;
-	Sun, 29 Nov 2026 10:37:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3028606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D19606A31C
+	for <linux-pm@vger.kernel.org>; Sun, 29 Nov 2026 11:17:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04D19606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bsRwdPxh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795948671; x=1827484671;
-  h=message-id:date:from:subject:to:cc:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=U92pCpDxHsJMK+ZqncN72GRZoAve43Bj5NB6yI6rz/E=;
-  b=bsRwdPxhgip6RtjmrYz1HdC6455PGuAxweGDlmMwobNa6cLV8sqPtHJs
-   fs5oFB1RQAWxZL/km7sdfxU+8aHm5Our8Gz63P3D3HDZoKqyeR+x4AI6U
-   NYSZW3fh14OTb25oEIP4b9mfgwDmk1TUWHWpXw/K00S/qj07Z3wcx/cYE
-   OzGh+YtNXChxpeSZGd8I4WkZOa3/R1XS4CAxEh36tu18IvzvNIUDkVZ44
-   PE2SFg2umUJKGjlVALSK3RJPYXhv+PGtLfwZTq0jp9ML9ET/XdDrsnLXM
-   bPrZSlKSdwA9qJdGaAt61GRE8Vz3Lb4Mcrm8k5HpTBYv5o+GMjsQsTaHK
-   g==;
-X-CSE-ConnectionGUID: r7TG4gdNQKeiPTKToJbRrA==
-X-CSE-MsgGUID: tfW5zV24QPyaZagJUc+mDA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11980"; a="4699768"
-X-IronPort-AV: E=Sophos;i="6.27,240,1787036400"; 
-   d="scan'208";a="4699768"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 02:37:50 -0800
-X-CSE-ConnectionGUID: Dz1dsaoeQsqFRU4svBl2nw==
-X-CSE-MsgGUID: 1Yn8EzljRdOeDdtgvJ/SnQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,240,1787036400"; 
-   d="scan'208";a="12954475"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
-  by fmviesa003.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 02:37:49 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Sun, 29 Nov 2026 02:37:47 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Sun, 29 Nov 2026 02:37:46 -0800
-Received: from PH8PR06CU001.outbound.protection.outlook.com (40.107.209.18) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Sun, 29 Nov 2026 02:37:46 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=EFiQADzs
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sumnsoV/579zgpJvE0QlioQb4HMT3zp7WcAjMquU0RMZ7X3UQUy/aJikwegYc54rAGN1SGpbGRx650jm8d4RHcuGw3pNZXJVab7TtVk1Wk88FBjA4jlbQK5ekLe/MrAfJjel+j+ggD109cUBO8G7WCWDFAmKG0/jHDRBoNvjavggunAMH3JqUsjbi8E9n6edfz4xpTJDDKUVRdlP8I50FsNLC/XiD4g22iPkYzTuetBZrSoa5T9DJTkcuLK60Ak63Cw1fEgHGKxh+B9liuJ/T7xEOO8U81MN+p3dz7VQu9Xi9ef46099REp0iyxvXhS4Wazn4oCwXKZUKM1QZTzmeg==
+ b=lNdE5j5bXLfm/3MEnfGkaiLs5MDFqQ+aEqZpBssK91HMC/pY1aQHFo9w9jGapNXXMG0lAWnUAtokS8GetrHvXwl0vbNLODSW/4FPAmOCHA8M4U+A7NMVzi61gVOuiz65eBvGhl4Xecs9paaqvCZY8/OrajbSL2x3mv1hkTWHzbvpoHi5MiVeLCXMb0bw5EoXVm5je5qDirZBqNAVSxOWrMPP6lqGB7uqQDv0GCn0Es7Y5RUi2H76tnbgDqMWDBC/K358ry4E6v/GB//E8vKeKrObt1W8Prdfmf69bHk7NmYWq0gg6heze7WT0JTuunXLheapc6EyY5LT/JrD6qyxiA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=EumhD85rPVKf/RzmF8ezBLdrLRIz74nI+NQb3hmvqag=;
- b=YTOlIPGto2a76ak8CHaDdJwNrfY4O/W1SfOG+z4QfQq11Eh6aagFxo9YziTH4E7mjcOs/Q+DjTajzCI4Hs0ZW9u7HhROJVkFs+laD58NSXGrEf38l4DZo28pSAIc7CRF8VUYhME6BZYxOiwsppT8OYFLpLlZ1Sf6RORcnutRMyHIFkhDRRUPwI/PNywg8CqkG0aJqC6lgTSojJFsnqH4kGPWI5GKKicNJI4pyKgLOf0RP2j8/VD+YUfSvipFhyOWLSikuTexOGXHe8djOxX10VDxR0oSxF3RbrI355PrnAqfc1b0EtRN4q6/1KfW4034kXLkgKezLXX8QFHGfCPYaQ==
+ bh=6bccOGzXorQ4Fnxg+x+l86sr4sw88dyx1P+F03i+Efg=;
+ b=pQ0KFC1lM90qN7DoCfJA1cWlAaOmtLKafar5D1XojiW/KwKEJDa8P0uNOcBIczC98tZjF//F01vkuyP8HcT2RmN4Lb4UPpXepQYjgrkvwusLTPfD4aeWoFHdwVY4yn79rdERElwJsv9pygb6fLg7LzZ3WZoM2xMvIetZbk8RT23nEOY0hDgPTxCD9jMdMYOH1ayhCUnmQDQy/Lcbgsw0IzL6HjxBv+GBho7voKHD6RdG2z5K0VuKRfXz10GjKG+79yzyd4wCtEWPbiC97G8Wse0SQca5H+OLjET0WGL3rVNlpx+i4jGrzVVoltwm0V62CEQFEMWe9q8SSg4tkb9iWw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from IA1PR11MB7198.namprd11.prod.outlook.com (2603:10b6:208:419::15)
- by MW5PR11MB5786.namprd11.prod.outlook.com (2603:10b6:303:191::19) with
+ smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
+ header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=6bccOGzXorQ4Fnxg+x+l86sr4sw88dyx1P+F03i+Efg=;
+ b=EFiQADzsfKzUwiXR2xRbmYjtXMw9V4t51M+b4gOlESoPCG/fbQULBhtR9YdX3kV22c8LGx8Ltz9/X0YBuGLm3YwmuLXgHCvRk0Tpd9OSeWKWLxhQS62zmEKnSqrhGLhv6zIyKzjXuGQ3MOxm8TFEclk+z6G8FcCBg4PgN6JFyXc=
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
+ by OS9PR01MB130180.jpnprd01.prod.outlook.com (2603:1096:604:545::11) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Sun, 29 Nov
- 2026 10:37:43 +0000
-Received: from IA1PR11MB7198.namprd11.prod.outlook.com
- ([fe80::2c4e:e92a:4fa:a456]) by IA1PR11MB7198.namprd11.prod.outlook.com
- ([fe80::2c4e:e92a:4fa:a456%3]) with mapi id 15.21.0662.007; Sun, 29 Nov 2026
- 10:37:43 +0000
-Message-ID: <f1972993-78f2-4bdf-a5eb-9cf288887eb8@intel.com>
-Date: Sun, 29 Nov 2026 12:37:33 +0200
-User-Agent: Mozilla Thunderbird
-From: Adrian Hunter <adrian.hunter@intel.com>
-Subject: Re: [PATCH 20/25] mmc: sdhci-of-dwcmshc: add MT2824 support
-To: =?UTF-8?Q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, Rob Herring
-	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>, Jun Chang <jun.chang@metanoia-comm.com>, Paul Walmsley
-	<pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
-	<aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Philipp Zabel
-	<p.zabel@pengutronix.de>, Sebastian Reichel <sre@kernel.org>, Vinod Koul
-	<vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, "Manivannan
- Sadhasivam" <mani@kernel.org>, Conor Dooley <conor@kernel.org>, "Jonathan
- Cameron" <jic23@kernel.org>, Lad Prabhakar
-	<prabhakar.mahadev-lad.rj@bp.renesas.com>, Thomas Gleixner <tglx@kernel.org>,
-	Radu Rendec <radu@rendec.net>, Samuel Holland <samuel.holland@sifive.com>,
-	Ben Zong-You Xie <ben717@andestech.com>, Daniel Lezcano
-	<daniel.lezcano@kernel.org>, Ulf Hansson <ulfh@kernel.org>, Jisheng Zhang
-	<jszhang@kernel.org>, CL Wang <cl634@andestech.com>, Mark Brown
-	<broonie@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Wim
- Van Sebroeck" <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>,
-	Minas Harutyunyan <hminas@synopsys.com>
-CC: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	=?UTF-8?B?UmFuZG9scGggU2hlbmctS2FpIExpbijmnpfogZblh7Ep?=
-	<randolph@andestech.com>, <devicetree@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
-	<linux-pm@vger.kernel.org>, <linux-phy@lists.infradead.org>, Paul Walmsley
-	<paul.walmsley@sifive.com>, <linux-mmc@vger.kernel.org>,
-	<linux-spi@vger.kernel.org>, <linux-usb@vger.kernel.org>,
-	<linux-watchdog@vger.kernel.org>
-References: <20261106-mt2824-v1-0-86087eaf5af4@bootlin.com>
- <20261106-mt2824-v1-20-86087eaf5af4@bootlin.com>
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.6; Sun, 29 Nov
+ 2026 11:17:13 +0000
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f%5]) with mapi id 15.21.0662.007; Sun, 29 Nov 2026
+ 11:17:13 +0000
+From: Biju Das <biju.das.jz@bp.renesas.com>
+To: "arina.kharlamova@mbzuai.ac.ae" <arina.kharlamova@mbzuai.ac.ae>, "Rafael
+ J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, Prabhakar
+ Mahadev Lad <prabhakar.mahadev-lad.rj@bp.renesas.com>
+CC: "linux-pm@vger.kernel.org" <linux-pm@vger.kernel.org>
+Subject: RE: [PATCH] thermal/drivers/rzg2l: Release the TSU after the thermal
+ zone is gone
+Thread-Topic: [PATCH] thermal/drivers/rzg2l: Release the TSU after the thermal
+ zone is gone
+Thread-Index: AQHdf9OokwIBWVEFQEGnGLnnzhSc4bdE5c8g
+Date: Sun, 29 Nov 2026 11:17:13 +0000
+Message-ID:
+ <TYYPR01MB66038EECDF6678EDED3CE86E864F2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+References: <20261129-s2p-d98-v1-1-bc490653a604@mbzuai.ac.ae>
+In-Reply-To: <20261129-s2p-d98-v1-1-bc490653a604@mbzuai.ac.ae>
+Accept-Language: en-GB, en-US
 Content-Language: en-US
-Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park,
- 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606-4,
- Domiciled in Helsinki
-In-Reply-To: <20261106-mt2824-v1-20-86087eaf5af4@bootlin.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: DU7P195CA0025.EURP195.PROD.OUTLOOK.COM
- (2603:10a6:10:54d::30) To IA1PR11MB7198.namprd11.prod.outlook.com
- (2603:10b6:208:419::15)
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|OS9PR01MB130180:EE_
+x-ms-office365-filtering-correlation-id: c74d18c4-22cc-407f-25dc-08df4e0a517d
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|261026140227099003|261022105027099003|10067099003|261021123027099003|261102123227099003|261026121527099003|261028144727099003|261021121427099003|261009223027099003|6133799003|38070700021|22082099003|18002099003|56012099006|11063799006|5023799004;
+x-microsoft-antispam-message-info:
+ pqtCYviujLF0pnZEPKxfdKW7P2vaoC4e2+NWpaKgv8J7+VvYFDouL8YlwGglLcEtXaG1G45+ALX3zmKi0BF4hNB1VNWf49h1oDpoMrO2hwrJsoEs6pQYh2LKR26/HmCu3ZJzys7+UOTRmz5lJRAbWybBYtUTMt4ZubJ4eCokAXcDv0GuULJdNo8ZWOo3fi42Imcs6B/zhMsIos3HBKBlsgS88l10MEg+HMPQ2zkcBQMr+HzQINQOcsXQXeh4evseuOlLFnw2GhvsBfn+TYyFwWtq0V1LXgQXe2oKjvzcWRcArKhcKG2F98xJDCmkbiBwILVstYvCiaUBzVT1cNgziFtzVwa4BMQiyOvDKpDSzTyVkUOUNRfwPrcVgtKHGEHx6BkyyCH/qCFe7yiPC7hifACi6U/0zmdEOdqnzmij3JOdwYOHXpkwD8z76I9G7a/qUN/SfIaSqqCQvpsMi5QKsOsvNw2n0iNRSJjIUAy6O7+OMH+C0NwtBGvHCtg1kNC/aihT0nuBwWhuv14v90afERYpsUeRVy20bT9IG8cN85tSxBsCWYgOeN5piylraXOiSfeUqMWXby7Lh+B5u8sN63f4ONuaoQfJvB0XX+oHy1WC50e2KeOLDN4+gAfqs/zNn+xJqhJvFTjIG0uTd7zucW64PJZqFYgaFs/5J8PlI14LZNZQpBZTX7LGYQgTMVrP1lNE82qZmf0PKeFzkf4UXJgO92YpNuFb3QL52ki1Uko=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(261026140227099003)(261022105027099003)(10067099003)(261021123027099003)(261102123227099003)(261026121527099003)(261028144727099003)(261021121427099003)(261009223027099003)(6133799003)(38070700021)(22082099003)(18002099003)(56012099006)(11063799006)(5023799004);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?RVBudS9NbzFNVE9oeXRiMTBJMVRUMnZTRUpVWFpSOUE2VXl0cUs0ZUU4b3pD?=
+ =?utf-8?B?Tng5Q2RDY0Q1azdtWUVGSVZZaWtXNU9mS0kzb0RPTmt0dnJFcnV4RTZCWmVH?=
+ =?utf-8?B?R1lNTzMxRVc1cFRyNXFTd2F0OFEzWEVGV3NWQnVZMXpKdFdUcXlQRjZQR1Fn?=
+ =?utf-8?B?aG9qV3dDUHlLMHU3S1FwSThRd1BBczRpb2tocjJuM1BpeDZpZmg2TkgwQUEz?=
+ =?utf-8?B?TU1ISGtVUUxtNXRsVlM0NFRuY283QjJxclJLVisvQWRmOHJXUlRBZjBqU01x?=
+ =?utf-8?B?TkdyOHlVNjdNSDZSY2hpNDlNTHZoaUtxWGRpdzdCQnM5VVlhV25MYytVOVZT?=
+ =?utf-8?B?SDFZZkNjdHY2Vk83Y3E1a0NHWDlxazdjMExqSzNlVGR5TjFlY0d0WkVxNzFZ?=
+ =?utf-8?B?OW0rTk1SejVTR3BQSlBNaW9wVU9KWHNPK0JicGhSd1lxbnBmUnRIa1pzU29F?=
+ =?utf-8?B?S3RIYjZrUWVNVkZmMmRwS1lUd3ZvOXg2OXBNMDU1WWt6Mzd6YVVQblUzVk9s?=
+ =?utf-8?B?ajVwbVBuQlpZSVdZQ1c5b3V5MU1Db3dJdHcyS1d3OUJkcFF6RUsreEFpY2ZP?=
+ =?utf-8?B?TStnOE9sSzByT0ZpeCsxNkh5ZDV2TC9QVXJ5K2ZJMDJOSUtvbEtlaGdOc09R?=
+ =?utf-8?B?QnlET2RPTi9kTGxwbjlNUXU2VU1OcElBT2R4NW54bmF0OTViQ3MrbzF6V0FN?=
+ =?utf-8?B?ZGRPNVo3NjNjVkhVdHJxMDA4WEJSQ0k1azNxQ1V1WlllekRod0xad1NVTUtr?=
+ =?utf-8?B?RGVteUxTbDhFbXFSVm04MHJzYnVDNmNVUWxPNUprVERua1JodkRseENZb2Nm?=
+ =?utf-8?B?VGQ5M3EyUUJMWWRpaWZTei94eEZ3QWVIbFllZjkrOWlCdkVRQVJVTzNXKytx?=
+ =?utf-8?B?UHRVTERJRzVZdVAreWVISmNqK29KSlRodGx1Q3pvTjg5MW85RGR6MElxbHJs?=
+ =?utf-8?B?WkQxZ2pBT2x0YnQzK3FhenRKMlhTeWpSWkxBN1BPekJDbWswNjVZTmY0RDg0?=
+ =?utf-8?B?ekFjcHJsNXFnaUwrQlNRYjkxMDk3aE1ieG5ndW9GS1NjWGRPZjhkdVhlM240?=
+ =?utf-8?B?OUtqYVNxTnZVcXlCcFNtWVFhbm1Sakd5eXFUVUhVQUpwSCtWLzBLbEQvVzdM?=
+ =?utf-8?B?cEROeERsQnpPUzMzb1lxMWdKeXUwdmZsWkZodWNzUlMzbHJNWVgxY2daeTJT?=
+ =?utf-8?B?dS94Q05lQUNCeEFBVFZOTDdGeE9sOEFJbEcxekRMWDNTSTZzYmhxWk9uQ3Aw?=
+ =?utf-8?B?QlFJbjBXdjVvVmZLdS9IS2F4L0daMEltMG11NWVXd3VNczhZOGxBTkhoU0Jr?=
+ =?utf-8?B?cmRObjlGeWdmSE8rdVZTREtHUFBTL0tsMEJ5TU5wcWJTNzlYRkxnVldSVkI5?=
+ =?utf-8?B?d1FoVWxEZmV1bHZEckVxMnYyTVJwRjRsc2hvZGhRc1dVVFVDSjQrN1NkdFFU?=
+ =?utf-8?B?NGwrQS9uQWFjRXRvMXkzSlFoOGw3K3VtNXJUODNjK2NRbE8zL1daeEkxVTlt?=
+ =?utf-8?B?TTNHRzVQazVFVmRVeEh0WkkweEdkMnlsc2VSaytrMStLVnloWndoK3M0c1N1?=
+ =?utf-8?B?WFc5VnFab0hVL0NuQ2hkNTljeldpYVVVbTZ2am5tdWt5TFdNMWNmMDAyWHhI?=
+ =?utf-8?B?LzRlbGtEeDJhcWxJR3dHSk1ZdlM2VEFkVE05YUtQZTZmcFdCOGhZYTljdERZ?=
+ =?utf-8?B?V1UzenR6eVZHOEtXQzFLeitTakxiV3plcVkxSmU0R2hiUTVVd3ZZbE9VY21U?=
+ =?utf-8?B?bXdQSGhqNEtSejFab1Y1ZGl0ckduU0ZjdmpCVXdQalRCK3FhVGpBOTBiUHVt?=
+ =?utf-8?B?cGVleEJJUGpGN3UwWnVzV0t4RGJqSkZWbVFKMmMwM3h4UXBKRElibDdtYi9S?=
+ =?utf-8?B?RUlUa282U0Y0WUxkRXY0dGF1L05sbVVJemE0c2hEcDE1RmQwVXRzUm9FSjVr?=
+ =?utf-8?B?WWZ2bk45TndEVkVsQU92aythdXpleG5hK3ZBNGo4VEhXeG9Pak81QzBoQ1lE?=
+ =?utf-8?B?QmJzZHpBK3ZzbGVZMHJhY1dLTzZzWmdDS200UUUyZFcrWEhXV3lXZXVuSFVr?=
+ =?utf-8?B?WWlzM3Njb2tpQUhabFdkZS9kUXhUQ3RVUGltNXJacyt1Z2xVbDE1d3RGOVIr?=
+ =?utf-8?B?Y0xBUnRucVR2Sk5Qd012MGtRR0wxWFlZdUxSd1ZCWFZMcDQ3aUJXUG5BS3lT?=
+ =?utf-8?B?SEZ4ZWJaU2puVkdrTzJqem51SVVxUStheVplSFhsUk0yYVFlUjF1d2NzSXNt?=
+ =?utf-8?B?OThhNG4rbXBFblVIMWNab3NHQzR4cHRqYk0zS2hkWk1SekU0UE02M0VSWUdj?=
+ =?utf-8?B?MFpnSER2Y0xXalRhZGlrWDdhRzlmRXBkTFR6MUhsWEZoS1NzMDFLUT09?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -159,701 +156,100 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA1PR11MB7198:EE_|MW5PR11MB5786:EE_
-X-MS-Office365-Filtering-Correlation-Id: 38934182-3f42-4156-25d6-08df4e04ccaf
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|376014|1800799024|7416014|366016|921020|56012099006|11063799006|261102123227099003|261022105027099003|261021121427099003|261026140227099003|261026121527099003|261028144727099003|261022075727099003|261021123027099003|10067099003|261009220027099003|261009221227099003|261009223327099003|18002099003|261009221727099003|22082099003|6133799003|4143699003|261009223027099003|3023799007;
-X-Microsoft-Antispam-Message-Info: 7kkdWkCDGHTy0VV2MuWsjEZhtpEohdZiQU8hmWLxoAsqsgPYlcBKQKOQ0//mbBHodY6tbKJPQyaCn1OFcCQkmY6bOcUgdCKLAY6nQFh+6RZ+M2AV4VL9Pb/OaK58+ks5mwI6r533v4q3dgkUlXeNITuzG16YKJifwhWoHvjCR5CJn1KqPWtKRBNYUEQ3TgD4FBxo5wUiEcha3W4P0OjRwFxfolUS4jLPTqHakFTxUJ8PH76biLJSmYoZFO7qIxCxX5aq9XYyFZ+DG48yZKiqdFOx5gmteicCfWQmamiK51R+mGz7JBur59WW+e+y0Ybqc/FmMJqeCcdBeApKKiN0LXAFtTB8xFv5ebNzHHqnrpmrAtJQviVmgCIqIHC8+dUCrCiQVb4GUE9kFbYcwCf6cV/w7k14HH45rFuTe1Sagj5Ey80KnwQ19VKryeJcvDD0gxIC1VDhu1wr2gx5vuFGhux013peKCPV9FCPX0PLmvwByMwfnJddhvYFMDU0o9raHMLHogBPHOEAezS5u7GxgTFw3QYMW7hp5JuvEa2otw1dE36Wn2luET0tCQKVpb2pDq5vj0FW/mTcnDmBB/5CJKc9PKh0k/wQbG/8AbPEiOgeF8Huxx501oTrVezRSBIdUikMBJs/HRMNNdgCjQcaQwG4/ov+K2LP6azT/x6IrxyIBdvhMqWRTEQJesUncgNNvPMW5aT7XHttlG5ZMgqN/g==
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR11MB7198.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(1800799024)(7416014)(366016)(921020)(56012099006)(11063799006)(261102123227099003)(261022105027099003)(261021121427099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022075727099003)(261021123027099003)(10067099003)(261009220027099003)(261009221227099003)(261009223327099003)(18002099003)(261009221727099003)(22082099003)(6133799003)(4143699003)(261009223027099003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WUpNQnUxZWl0QzZoL0Q5ZWZpM2syMk9iWlNTTVpEbDZYeWVwejBPRXZrMUtC?=
- =?utf-8?B?Y1BKKzgxMGhiakkxT3hvdGtWRUZ0d2xtQ0Vqd1FkT0M2ak81dVAxdU5GN3Bn?=
- =?utf-8?B?U0E4SnA4aHR5bzUzR053M0VoSmZXK3Z4WXlNM3BWYTZCcmZ1R014K0FrUHRx?=
- =?utf-8?B?SHdCMkpFeVdrclVncjh4dTFXdUNJaFdORitDTzc4eDhQMkV3T0NNdUIzYzVy?=
- =?utf-8?B?dTY5NGFlTy9Qdm9HL080K3JFbkZnQlVPRE01cDZoa3VtYTA3MmJYbzd5cGVD?=
- =?utf-8?B?bVVOVHdXelEwUVd4MWNWeSt5THh0RDNPSkZqbVlkbW9wWElFUVBxbWZhdVpt?=
- =?utf-8?B?eGdvU1M1OUM0UCthR3dLZ1NRejN4MUk2NCszQTVXWFpUdXhhbDlZVHVrQTR1?=
- =?utf-8?B?SWU4WW5ydkVDYVNFWlZoalZVUWExbUpKRVh6Qzk5VERBWC9iallMTnFiL1p3?=
- =?utf-8?B?VDF6S2FQc2xZTS9Qd0lHSmpQdlVyeU5IRVNoUnBJQzVCRkJDc0haZnRoaFhU?=
- =?utf-8?B?QWhXSDRLdEdSeXFSMDJCZ3RTR0hDZjk1SUpnTzErTDdadlZYbUJ3SVg1cUtK?=
- =?utf-8?B?Y3A3MTB0blFRRFBpUUQzMUhjUkNxTUVBbitRekNkVmxHcW51ZzFFZC9QTWl1?=
- =?utf-8?B?WVBVejJQUW05YlduRi9wUlU4aDBSaGp1SC9CenVwb2pxMEZ6cEtRZWdQVE91?=
- =?utf-8?B?QzFuN01WN3dVV0N2c3dpRzUyU0EvbXlJZFd5QXpBelhTZWU3eWgxeUgyMnRr?=
- =?utf-8?B?T085akg4TkRCbDVjRTh5aW5XSjlGSGV4ZXZQdXZncEtUcEpWZnY5YkY1R0t6?=
- =?utf-8?B?dlI0Y2hIZXdRM1greXBWZ1RFK3JqdFZPWEZORDZZbjRoeUQ1RnpWMmZUdjhk?=
- =?utf-8?B?Mm83RTBHYnYxdzlQQ3VEbjJWbXRJbHkwajA3b1ZUZm10WnRqUzVseDUrVVV0?=
- =?utf-8?B?Wno2d3hvRjJwbXQ4NUxOOCsyYTdJVDBBbFpJa2s0ZHNXWHdjZ0NYeUZjR0d0?=
- =?utf-8?B?azF0WlZ1am1kTmNzcW12dWNmVVVZaFM3eUthb0h4U0x2ZkFESmFULytPamVy?=
- =?utf-8?B?MlVRdjF2VWpTZW5MNk1icWV0K3IrN3JRZkNDVVNwNTlzUkdDSTZJa2kxY3g1?=
- =?utf-8?B?UEo3amxJWkkzWlpEZGFSb3FSQThyN0U4SFdBb3dUcjhiM05GTnJaVCsxUEE5?=
- =?utf-8?B?b0Nkb0Q0ZjBVZWhKQ1FWeGM3amZiRnByT3lBNTlZTSswZVVFeUMwVHFiZkFU?=
- =?utf-8?B?Q3hOTXVRd1VMOGxOcWxFeU5YMDU3Z0xDVGpXcmYyblFsdFBYd0lGWkttZW51?=
- =?utf-8?B?U2ZTV1VaaldpUlVlUDVpT1ZaVHMwSDJmRTlKZmtmYnorMm5INnVra2NWOXhM?=
- =?utf-8?B?d2lIaW8rVVgrbGxkblY0d1BhQ3ZhTG1zTGMvZ1pibEJrdFhzK2F3UTFXSVZR?=
- =?utf-8?B?dFlwa2dlRlIvWmZyaVJuRzJzdXpnRWkxaDBhRHhvcWYrNHoyejJhZVorbU9G?=
- =?utf-8?B?bVJsVURBZ2kvNHh4clVmL0s2SE5MRUMvNmhqTzV4cS8wUEtLRXNDT2hJVWtE?=
- =?utf-8?B?RzE0d2t0MTg0ais4Z3RDSjM0TC8yc05LVEZ4NFJCOHVFanBzSWN3amx3UVRQ?=
- =?utf-8?B?ZzB0cnJvd0xZTGVSQjJhTmxaNnNLTkR4c1BuUVpiRDdaM2NiWDgrRTdjVGxs?=
- =?utf-8?B?Z3BZM3hNTlhBd0xFT0xiMXJNV0p1ZG0yRGhGeFhJNndiOWo0N0ZZeHpXRG9h?=
- =?utf-8?B?OWU0aFUxK0gvVHlaenJhMDMyN2JPLy9mcWRiY0VMa1JuZktTT25XeTVOY1dZ?=
- =?utf-8?B?a3psL1BIVkhjY1FScHBwYmkyb3BzOEhiUkhvRzUxa3NVbTNndUlZWWM1SGZB?=
- =?utf-8?B?UUtmTmx0RXNlbWt1eEZ6NkxjMFp3K0JMRFpNNVFkcm8rQ2x4MzZYV2M0clVz?=
- =?utf-8?B?c1l5bEt4eWVnbmhyT0g5NVUxSGdIRkp4eklMU2FYMTBTa1JWM3kwWUxmQnJ2?=
- =?utf-8?B?b2EwVm5PU0xnQi83NnJCKzJEK0ZCa0l5TTEwVmdNWmphQXlZUEdOWHBFQ1NU?=
- =?utf-8?B?YXlHQzBmME1oUGxrSStSbFpnUVpNbkp5bUQ0U1ZrcHZsakpkVVF1TzR0Mkhv?=
- =?utf-8?B?MWFXZTZBSExWdzNIUFdydXZsamt4bWt5R2RvNzkySlQrd0kxdmxQL0IrUHZo?=
- =?utf-8?B?c1FyRHBVUWdXL3dlcVd2K0hwQWo2bnFDU3J3bU1JUWc5TlVlb01xNE53ZGhw?=
- =?utf-8?B?cUg3TkN4TTZ4b2RGR1dZUlVZN09MOWR0ZTFNZytXbStCYUcwUXJ5czJqczcr?=
- =?utf-8?B?NlFqaEp0UEowN1VYTHErbllFT3dhVlRTa0hlN1NxVGxIK3ZYQjJZRXJ5dTFt?=
- =?utf-8?Q?AFt13nTBflGXBH+M=3D?=
-X-Exchange-RoutingPolicyChecked: l8DYXgHXT4pkS149KHsl9/oPJEbz9cInGi3XjZcHg03sBKEh/hrffSEsuQrlLu3vwWC6ga8bniFFcSsGpg9J2tscvoihXYMeFG87LWFLThUXluQ3lpp9ws3Ui9h9G/Z9cutC0kwpGTVboanHKa8xN//rqlhFocestF2hTRX1joYz0OKNK4qN8UcgBEg3c8UU4JZuGk1OVOZMDHUYiQ8vGoXIPzt0HDZExDlJeA4SLcUw3RAi00QZNEj0VmnlngGJ7jHS02+SBJBUmjBkymRaVC2CyXoiRExVdXP0+6uo4LqnV6ZU9Tp2roAxgRBhz13eb38wDWMD4GVKZ5q6ve7IvA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 38934182-3f42-4156-25d6-08df4e04ccaf
-X-MS-Exchange-CrossTenant-AuthSource: IA1PR11MB7198.namprd11.prod.outlook.com
+X-OriginatorOrg: bp.renesas.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 10:37:43.2606
+X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c74d18c4-22cc-407f-25dc-08df4e0a517d
+X-MS-Exchange-CrossTenant-originalarrivaltime: 29 Nov 2026 11:17:13.3610
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: LsPed9q+rWEyzCGLruJJhnbVu8MX7j3DIdBGjsl5FwnASa+2/t77y7dGgHF37pOJ7oFaQiZmyiQtgYAmC5Erhw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW5PR11MB5786
-X-OriginatorOrg: intel.com
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: aXz967BlVlb2TsazNjTE1RVnghFdZEQtYJDLgBun632vOgTe42HL5FQMvotiBSoKJh6Ab2MLnW6luzXFIsNPAJ2dd0dw1Pvwgo1VviZUAFk=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS9PR01MB130180
 
-On 06/11/2026 11:30, Benoît Monin wrote:
-> The Metanoia MT2824 has a DWC MSHC 2.00a controller with the DWC eMMC/SD
-> PHY. The evaluation board has a switch that allows connecting the
-> controller to either an SD card slot or an eMMC; the switch is only
-> changed between boots.
-> 
-> Add the "metanoia,mt2824-dwcmshc" compatible string and the special
-> handling needed by the controller and PHY.
-> 
-> Writing to the low byte of the HOST_CONTROL2 register breaks the response
-> of the next command, even if the value is unchanged. Add a .write_w()
-> callback to skip the HOST_CONTROL2 register write if its value is
-> unchanged, and reset the CMD and DATA lines after every change to the
-> register.
-> 
-> The transmit clock is not stable when CLOCK_CONTROL reports Internal
-> Clock Stable. Add a 1 ms delay before SD Clock Enable, and clear the
-> HOST_CTRL3 command conflict check, which breaks tuning at 200 MHz.
-> 
-> The card type on the evaluation board cannot be determined because the
-> DIP switch that selects it cannot be read by the SoC. Implement card
-> probing by starting with the eMMC at 1.8 V. Fall back to the SD slot at
-> 3.3 V after a few attempts.
-
-Seems a bit messy.  Let's have a different DT for different configurations
-i.e. driver assumes DT correctly identifies SD vs eMMC.
-
-You also need to separate out anything board-specific and use DT for
-that.  Please be clear about which is which in the commit message.
-
-> 
-> The SD Bus Voltage Select of POWER_CONTROL also drives the EMMC_VSEL
-> pull-up rail. Ask for 1.8 V whenever the pads run at 1.8 V: for an eMMC,
-> and for a UHS SD card at 1.8 V signaling. On the evaluation board the SD
-
-Board-specific behaviour must depend on DT, not be hard coded.
-
-> VDD rail remains at 3.3 V, so only the pull-up rail changes. Ignore
-> ios.signal_voltage until the card is powered on because the core powers
-> up with the value left over from the previous session. Program the rail
-> before the core enables the new signaling, reconfigure the PHY pads after
-> each switch, and set the 1.8 V Signal Enable bit on a reset of all when
-> the pads are at 1.8 V.
-> 
-> Originally-by: Jun Chang <jun.chang@metanoia-comm.com>
-
-Either use "Co-developed-by" or just acknowledge Jun Chang in the
-commit message.
-
-> Signed-off-by: Benoît Monin <benoit.monin@bootlin.com>
-> ---
->  drivers/mmc/host/Kconfig            |   1 +
->  drivers/mmc/host/sdhci-of-dwcmshc.c | 505 ++++++++++++++++++++++++++++++++++++
->  2 files changed, 506 insertions(+)
-> 
-> diff --git a/drivers/mmc/host/Kconfig b/drivers/mmc/host/Kconfig
-> index 79bfc425e7c7..6237d8c352cd 100644
-> --- a/drivers/mmc/host/Kconfig
-> +++ b/drivers/mmc/host/Kconfig
-> @@ -244,6 +244,7 @@ config MMC_SDHCI_OF_DWCMSHC
->  	depends on OF
->  	depends on COMMON_CLK
->  	select MMC_CQHCI
-> +	select MMC_SDHCI_IO_ACCESSORS
->  	help
->  	  This selects Synopsys DesignWare Cores Mobile Storage Controller
->  	  support.
-> diff --git a/drivers/mmc/host/sdhci-of-dwcmshc.c b/drivers/mmc/host/sdhci-of-dwcmshc.c
-> index 09702022e708..cb248fc572e2 100644
-> --- a/drivers/mmc/host/sdhci-of-dwcmshc.c
-> +++ b/drivers/mmc/host/sdhci-of-dwcmshc.c
-> @@ -45,6 +45,7 @@
->  /* HPE GSC SoC MSHCCS register */
->  #define HPE_GSC_MSHCCS_SCGSYNCDIS	BIT(18)
->  #define DWCMSHC_CARD_IS_EMMC		BIT(0)
-> +#define DWCMSHC_EMMC_RST_N		BIT(2)
->  #define DWCMSHC_ENHANCED_STROBE		BIT(8)
->  #define DWCMSHC_EMMC_ATCTRL		0x40
->  #define DWCMSHC_AT_STAT			0x44
-> @@ -85,6 +86,19 @@
->  #define CV18XX_TUNE_STEP			1
->  #define CV18XX_RETRY_TUNING_MAX			50
->  
-> +/* Metanoia MT2824: HOST_CTRL3 sampling edge and PHY pad settings */
-> +#define MT2824_HOST_CTRL3_NEGEDGE_DATAOUT	BIT(1)
-> +/* 1.8 V eMMC probe attempts before falling back to the SD slot */
-> +#define MT2824_PROBE_ATTEMPTS			2
-> +/* PHY pad settings of the MT2824 pad ring */
-> +#define MT2824_PHY_PAD_SP_3V3			0x9
-> +#define MT2824_PHY_PAD_SP_1V8			0x8
-> +#define MT2824_PHY_PAD_SN			0x8
-> +#define MT2824_PHY_TXSLEW			0x1
-> +#define MT2824_PHY_TXSLEW_P_STROBE		0x3
-> +#define MT2824_PHY_SMPLDL_CNFG			0x0c
-> +#define MT2824_PHY_ATDL_CNFG			0x0c
-> +
->  /* Rockchip specific Registers */
->  #define DWCMSHC_EMMC_DLL_CTRL		0x800
->  #define DWCMSHC_EMMC_DLL_RXCLK		0x804
-> @@ -2108,6 +2122,470 @@ static const struct sdhci_ops sdhci_dwcmshc_k230_ops = {
->  	.adma_write_desc = dwcmshc_adma_write_desc,
->  };
->  
-> +/* Metanoia MT2824 */
-> +
-> +enum mt2824_card_type {
-> +	MT2824_CARD_UNKNOWN,	/* eMMC-first probe in progress */
-> +	MT2824_CARD_EMMC,
-> +	MT2824_CARD_SD,
-> +};
-> +
-> +struct mt2824_priv {
-> +	enum mt2824_card_type card_type;
-> +	unsigned int probe_attempts;
-> +};
-> +
-> +static struct mt2824_priv *mt2824_get_priv(struct sdhci_host *host)
-> +{
-> +	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
-> +	struct dwcmshc_priv *dwc_priv = sdhci_pltfm_priv(pltfm_host);
-> +
-> +	return dwc_priv->priv;
-> +}
-> +
-> +/*
-> + * The board jumper selects the SD slot or the eMMC and is only changed
-> + * between boots. Until the type is known, probe the eMMC at 1.8 V first.
-> + */
-> +static bool mt2824_card_is_emmc(struct sdhci_host *host)
-> +{
-> +	struct mt2824_priv *priv = mt2824_get_priv(host);
-> +
-> +	if (priv) {
-
-priv cannot be NULL
-
-> +		if (priv->card_type == MT2824_CARD_EMMC)
-> +			return true;
-> +		if (priv->card_type == MT2824_CARD_SD)
-> +			return false;
-> +
-> +		/* eMMC-first probe; an SD card does not answer CMD1 */
-> +		return true;
-> +	}
-> +
-> +	return (host->mmc->caps2 & MMC_CAP2_NO_SD) ||
-> +	       (host->mmc->card && mmc_card_mmc(host->mmc->card));
-> +}
-> +
-> +/* The pads follow the signal voltage, and an eMMC is always at 1.8 V */
-> +static bool mt2824_pads_1v8(struct sdhci_host *host)
-> +{
-> +	return mt2824_card_is_emmc(host) ||
-> +	       (host->mmc->ios.power_mode == MMC_POWER_ON &&
-> +		host->mmc->ios.signal_voltage == MMC_SIGNAL_VOLTAGE_180);
-> +}
-> +
-> +/*
-> + * On this controller, a write of the HOST_CONTROL2 low byte breaks the
-> + * response of the command that follows, even when the value does not
-> + * change. Drop the writes that do not change the register.
-> + */
-> +static void mt2824_write_w(struct sdhci_host *host, u16 val, int reg)
-> +{
-> +	if (reg == SDHCI_HOST_CONTROL2 && sdhci_readw(host, reg) == val)
-> +		return;
-> +
-> +	writew(val, host->ioaddr + reg);
-> +}
-> +
-> +/*
-> + * A timing change must write the new bus speed mode to HOST_CONTROL2.
-> + * Reset the CMD and DATA lines after the write, while the card clock is
-> + * off, so that the next command gets a good response.
-> + */
-> +static void mt2824_set_uhs_signaling(struct sdhci_host *host,
-> +				     unsigned int timing)
-> +{
-> +	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
-> +	struct dwcmshc_priv *dwc_priv = sdhci_pltfm_priv(pltfm_host);
-> +	u32 reg = dwc_priv->vendor_specific_area1 + DWCMSHC_HOST_CTRL3;
-> +	u16 ctrl2 = sdhci_readw(host, SDHCI_HOST_CONTROL2);
-> +	u8 ctrl;
-> +
-> +	ctrl = sdhci_readb(host, reg);
-> +	ctrl &= ~MT2824_HOST_CTRL3_NEGEDGE_DATAOUT;
-> +	if (timing == MMC_TIMING_MMC_DDR52 ||
-> +	    timing == MMC_TIMING_UHS_DDR50)
-> +		ctrl |= MT2824_HOST_CTRL3_NEGEDGE_DATAOUT;
-> +	sdhci_writeb(host, ctrl, reg);
-> +
-> +	dwcmshc_set_uhs_signaling(host, timing);
-> +	if (sdhci_readw(host, SDHCI_HOST_CONTROL2) != ctrl2)
-> +		dwcmshc_reset(host, SDHCI_RESET_CMD | SDHCI_RESET_DATA);
-> +}
-> +
-> +/* PHY pads and delay lines of the MT2824 pad ring, then release the PHY */
-> +static int mt2824_phy_init(struct sdhci_host *host, bool v1v8)
-> +{
-> +	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
-> +	struct dwcmshc_priv *dwc_priv = sdhci_pltfm_priv(pltfm_host);
-> +	u32 rxsel = v1v8 ? PHY_PAD_RXSEL_1V8 : PHY_PAD_RXSEL_3V3;
-> +	u32 val;
-> +	int ret;
-> +
-> +	val = rxsel;
-> +	val |= FIELD_PREP(PHY_PAD_WEAKPULL_MASK, PHY_PAD_WEAKPULL_PULLUP);
-> +	val |= FIELD_PREP(PHY_PAD_TXSLEW_CTRL_P_MASK, MT2824_PHY_TXSLEW);
-> +	val |= FIELD_PREP(PHY_PAD_TXSLEW_CTRL_N_MASK, MT2824_PHY_TXSLEW);
-> +	sdhci_writew(host, val, PHY_CMDPAD_CNFG_R);
-> +	sdhci_writew(host, val, PHY_DATAPAD_CNFG_R);
-> +	sdhci_writew(host, val, PHY_RSTNPAD_CNFG_R);
-> +
-> +	val = FIELD_PREP(PHY_PAD_TXSLEW_CTRL_P_MASK, MT2824_PHY_TXSLEW);
-> +	val |= FIELD_PREP(PHY_PAD_TXSLEW_CTRL_N_MASK, MT2824_PHY_TXSLEW);
-> +	sdhci_writew(host, val, PHY_CLKPAD_CNFG_R);
-> +
-> +	val = PHY_PAD_RXSEL_1V8;
-> +	val |= FIELD_PREP(PHY_PAD_WEAKPULL_MASK, PHY_PAD_WEAKPULL_PULLDOWN);
-> +	val |= FIELD_PREP(PHY_PAD_TXSLEW_CTRL_P_MASK, MT2824_PHY_TXSLEW_P_STROBE);
-> +	val |= FIELD_PREP(PHY_PAD_TXSLEW_CTRL_N_MASK, MT2824_PHY_TXSLEW);
-> +	sdhci_writew(host, val, PHY_STBPAD_CNFG_R);
-> +
-> +	sdhci_writeb(host, MT2824_PHY_SMPLDL_CNFG, PHY_SMPLDL_CNFG_R);
-> +	sdhci_writeb(host, MT2824_PHY_ATDL_CNFG, PHY_ATDL_CNFG_R);
-> +
-> +	val = sdhci_readl(host, PHY_CNFG_R);
-> +	val &= ~(PHY_CNFG_PAD_SP_MASK | PHY_CNFG_PAD_SN_MASK);
-> +	val |= FIELD_PREP(PHY_CNFG_PAD_SP_MASK,
-> +			  v1v8 ? MT2824_PHY_PAD_SP_1V8 : MT2824_PHY_PAD_SP_3V3);
-> +	val |= FIELD_PREP(PHY_CNFG_PAD_SN_MASK, MT2824_PHY_PAD_SN);
-> +	sdhci_writel(host, val, PHY_CNFG_R);
-> +
-> +	ret = read_poll_timeout(sdhci_readl, val, val & PHY_CNFG_PHY_PWRGOOD_MASK,
-> +				1000, 20000, false, host, PHY_CNFG_R);
-> +	if (ret) {
-> +		dev_err(mmc_dev(host->mmc), "PHY power never became good\n");
-> +		return ret;
-> +	}
-> +
-> +	sdhci_writel(host, val | PHY_CNFG_RSTN_DEASSERT, PHY_CNFG_R);
-> +
-> +	/*
-> +	 * Stop the clocks while a tuning phase changes, avoids a glitch. Only
-> +	 * a reset clears the bit, and AT_CTRL_R must not be written while
-> +	 * SAMPLE_CLK_SEL is set, so write it only when it is missing.
-> +	 */
-> +	val = sdhci_readl(host, dwc_priv->vendor_specific_area1 + DWCMSHC_EMMC_ATCTRL);
-> +	if (!(val & AT_CTRL_TUNE_CLK_STOP_EN))
-> +		sdhci_writel(host, val | AT_CTRL_TUNE_CLK_STOP_EN,
-> +			     dwc_priv->vendor_specific_area1 + DWCMSHC_EMMC_ATCTRL);
-> +
-> +	return 0;
-> +}
-> +
-> +static bool mt2824_wait_clk_stable(struct sdhci_host *host, u16 *clk,
-> +				   const char *what)
-> +{
-> +	u16 val;
-> +
-> +	if (read_poll_timeout_atomic(sdhci_readw, val,
-> +				     val & SDHCI_CLOCK_INT_STABLE, 10, 150000,
-> +				     false, host, SDHCI_CLOCK_CONTROL)) {
-> +		dev_err(mmc_dev(host->mmc), "%s never stabilised\n", what);
-> +		sdhci_err_stats_inc(host, CTRL_TIMEOUT);
-> +		sdhci_dumpregs(host);
-> +		return false;
-> +	}
-> +
-> +	*clk = val;
-> +	return true;
-> +}
-> +
-> +/*
-> + * sdhci_enable_clk() with a settle time: the transmit clock is not stable
-> + * yet when CLOCK_CONTROL reports the internal clock stable, and the first
-> + * command after the SD Clock Enable then gets a bad response.
-> + */
-> +static void mt2824_enable_clk(struct sdhci_host *host, u16 clk)
-> +{
-> +	clk |= SDHCI_CLOCK_INT_EN;
-> +	sdhci_writew(host, clk, SDHCI_CLOCK_CONTROL);
-> +	if (!mt2824_wait_clk_stable(host, &clk, "internal clock"))
-> +		return;
-> +
-> +	if (host->version >= SDHCI_SPEC_410 && host->v4_mode) {
-> +		clk |= SDHCI_CLOCK_PLL_EN;
-> +		clk &= ~SDHCI_CLOCK_INT_STABLE;
-> +		sdhci_writew(host, clk, SDHCI_CLOCK_CONTROL);
-> +		if (!mt2824_wait_clk_stable(host, &clk, "PLL clock"))
-> +			return;
-> +	}
-> +
-> +	mdelay(1);
-> +	sdhci_writew(host, clk | SDHCI_CLOCK_CARD_EN, SDHCI_CLOCK_CONTROL);
-> +}
-> +
-> +static void mt2824_set_clock(struct sdhci_host *host, unsigned int clock)
-> +{
-> +	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
-> +	struct dwcmshc_priv *dwc_priv = sdhci_pltfm_priv(pltfm_host);
-> +	struct mmc_host *mmc = host->mmc;
-> +	u32 reg = dwc_priv->vendor_specific_area1 + DWCMSHC_HOST_CTRL3;
-> +	u8 ctrl;
-> +
-> +	/* The conflict check breaks tuning at 200 MHz */
-> +	ctrl = sdhci_readb(host, reg);
-> +	ctrl &= ~DWCMSHC_HOST_CTRL3_CMD_CONFLICT;
-> +	sdhci_writeb(host, ctrl, reg);
-> +
-> +	/* sdhci_set_clock() with mt2824_enable_clk() */
-> +	mmc->actual_clock = 0;
-> +	sdhci_writew(host, 0, SDHCI_CLOCK_CONTROL);
-> +	if (clock)
-> +		mt2824_enable_clk(host, sdhci_calc_clk(host, clock,
-> +						       &mmc->actual_clock));
-> +}
-> +
-> +/* The controller must know that the card is an eMMC (EMMC_CTRL_R, 16 bit) */
-> +static void mt2824_update_card_is_emmc(struct sdhci_host *host, bool is_emmc)
-> +{
-> +	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
-> +	struct dwcmshc_priv *dwc_priv = sdhci_pltfm_priv(pltfm_host);
-> +	u32 reg = dwc_priv->vendor_specific_area1 + DWCMSHC_EMMC_CONTROL;
-> +	u16 ctrl = sdhci_readw(host, reg);
-> +
-> +	if (is_emmc)
-> +		ctrl |= DWCMSHC_CARD_IS_EMMC;
-> +	else
-> +		ctrl &= ~DWCMSHC_CARD_IS_EMMC;
-> +	sdhci_writew(host, ctrl, reg);
-> +}
-> +
-> +/*
-> + * The SD Bus Voltage Select of POWER_CONTROL also sets the EMMC_VSEL output,
-> + * which picks the board rail of the card signal pull-ups: 3.3 V for an SD
-> + * card, 1.8 V for an eMMC or a UHS SD card. The core asks for the VDD voltage
-> + * (3.3 V), so ask for 1.8 V when the pads use 1.8 V. On an SD card this only
-> + * moves the pull-ups: the SD VDD rail stays at 3.3 V on this board.
-
-The driver drives the IP.  The board must be represented by DT, so this
-kind of thing cannot be hard coded.
-
-> + */
-> +static void mt2824_set_power(struct sdhci_host *host, unsigned char mode,
-> +			     unsigned short vdd)
-> +{
-> +	if (mode != MMC_POWER_OFF && mt2824_pads_1v8(host))
-> +		vdd = ilog2(MMC_VDD_165_195);
-> +
-> +	sdhci_set_power(host, mode, vdd);
-> +}
-> +
-> +/*
-> + * The PHY pads follow every signal voltage change, in both directions:
-> + * the core switches back to 3.3 V on each power up.
-> + */
-> +static int mt2824_start_signal_voltage_switch(struct mmc_host *mmc,
-> +					      struct mmc_ios *ios)
-> +{
-> +	struct sdhci_host *host = mmc_priv(mmc);
-> +	u16 ctrl2 = sdhci_readw(host, SDHCI_HOST_CONTROL2);
-> +	int ret;
-> +
-> +	/*
-> +	 * The pull-up rail must change before the generic switch enables the
-> +	 * new signaling otherwise the lines see an invalid voltage.
-> +	 */
-> +	mt2824_set_power(host, ios->power_mode, ios->vdd);
-> +
-> +	ret = sdhci_start_signal_voltage_switch(mmc, ios);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* a changed 1.8V Signal Enable breaks the next response */
-> +	if (sdhci_readw(host, SDHCI_HOST_CONTROL2) != ctrl2)
-> +		dwcmshc_reset(host, SDHCI_RESET_CMD | SDHCI_RESET_DATA);
-> +
-> +	ret = mt2824_phy_init(host, mt2824_pads_1v8(host));
-> +	if (!ret)
-> +		mt2824_update_card_is_emmc(host, mt2824_card_is_emmc(host));
-> +
-> +	return ret;
-> +}
-> +
-> +static void mt2824_reset(struct sdhci_host *host, u8 mask)
-> +{
-> +	dwcmshc_reset(host, mask);
-> +
-> +	if (mask & SDHCI_RESET_ALL) {
-> +		u16 old = sdhci_readw(host, SDHCI_HOST_CONTROL2);
-> +		u16 ctrl2 = old;
-> +
-> +		mt2824_phy_init(host, mt2824_pads_1v8(host));
-> +
-> +		/*
-> +		 * A reset clears HOST_CONTROL2. Write the bits that the core
-> +		 * would set later now, in one write followed by a reset of the
-> +		 * CMD and DATA lines: the core writes them in the request path,
-> +		 * right before a command. The core sets Host Version 4 Enable
-> +		 * after each reset of all, and 64-bit Addressing before the
-> +		 * first DMA request. CMD23 Enable has no effect until a request
-> +		 * uses CMD23. 1.8 V pads need 1.8V Signal Enable.
-> +		 */
-> +		if (host->v4_mode)
-> +			ctrl2 |= SDHCI_CTRL_V4_MODE;
-> +		if (host->flags & SDHCI_USE_64_BIT_DMA)
-> +			ctrl2 |= SDHCI_CTRL_64BIT_ADDR;
-> +		ctrl2 |= SDHCI_CMD23_ENABLE;
-> +		if (mt2824_pads_1v8(host))
-> +			ctrl2 |= SDHCI_CTRL_VDD_180;
-> +		if (ctrl2 != old) {
-> +			sdhci_writew(host, ctrl2, SDHCI_HOST_CONTROL2);
-> +			dwcmshc_reset(host, SDHCI_RESET_CMD | SDHCI_RESET_DATA);
-> +		}
-
-Looks fragile.  I'd suggest setting a flag in mt2824_write_w()
-and then doing the CMD/DATA reset in dwcmshc_request() if the flag is set.
-
-> +
-> +		/* the reset also cleared CARD_IS_EMMC */
-> +		mt2824_update_card_is_emmc(host, mt2824_card_is_emmc(host));
-> +	}
-> +}
-> +
-> +static void mt2824_hw_reset(struct sdhci_host *host)
-> +{
-> +	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
-> +	struct dwcmshc_priv *dwc_priv = sdhci_pltfm_priv(pltfm_host);
-> +	u32 reg = dwc_priv->vendor_specific_area1 + DWCMSHC_EMMC_CONTROL;
-> +	u16 ctrl, clk;
-> +
-> +	/* only an eMMC has RST_n: known from the DT, or from the card */
-> +	if (!(host->mmc->caps2 & MMC_CAP2_NO_SD) &&
-> +	    (!host->mmc->card || !mmc_card_mmc(host->mmc->card)))
-> +		return;
-
-Not necessary.  We assume "cap-mmc-hw-reset" in DT is correct.
-
-> +
-> +	clk = sdhci_readw(host, SDHCI_CLOCK_CONTROL);
-> +	clk &= ~SDHCI_CLOCK_CARD_EN;
-> +	sdhci_writew(host, clk, SDHCI_CLOCK_CONTROL);
-> +
-> +	/* EMMC_CTRL_R is a 16 bit register */
-> +	ctrl = sdhci_readw(host, reg);
-> +	sdhci_writew(host, ctrl & ~DWCMSHC_EMMC_RST_N, reg);
-> +	usleep_range(10000, 11000);
-
-Consider using fsleep()
-
-> +	sdhci_writew(host, ctrl | DWCMSHC_EMMC_RST_N, reg);
-> +	/* tRSCA: the device needs 200 us after RST_n before a command */
-> +	usleep_range(300, 1000);
-
-Consider using fsleep()
-
-> +
-> +	sdhci_enable_clk(host, clk);
-> +}
-> +
-> +/*
-> + * With no card type from the DT, look for an eMMC only, at 1.8 V: an eMMC
-> + * answers CMD1, an SD card does not, so no 3.3 V signal reaches an eMMC.
-> + * The board jumper is only changed between boots. After a few power cycles
-> + * without a card, switch to the SD slot at 3.3 V and latch that type for the
-> + * rest of the boot. An empty slot goes to the SD search at once.
-> + */
-> +static void mt2824_set_ios(struct mmc_host *mmc, struct mmc_ios *ios)
-> +{
-> +	struct sdhci_host *host = mmc_priv(mmc);
-> +	struct mt2824_priv *priv = mt2824_get_priv(host);
-> +	bool no_card;
-> +
-> +	if (ios->power_mode != MMC_POWER_OFF || mmc->card ||
-> +	    priv->card_type != MT2824_CARD_UNKNOWN) {
-> +		sdhci_set_ios(mmc, ios);
-> +		return;
-> +	}
-> +
-> +	no_card = mmc->ops->get_cd && !mmc->ops->get_cd(mmc);
-> +	if (no_card || ++priv->probe_attempts >= MT2824_PROBE_ATTEMPTS) {
-> +		priv->card_type = MT2824_CARD_SD;
-> +		host->mmc_host_ops.set_ios = sdhci_set_ios;
-> +		mmc->caps2 &= ~MMC_CAP2_NO_SD;
-> +		mmc->caps2 |= MMC_CAP2_NO_MMC;
-> +		host->flags |= SDHCI_SIGNALING_330;
-> +		dev_dbg(mmc_dev(mmc), "no eMMC at 1.8 V, looking for an SD card\n");
-> +	}
-> +
-> +	sdhci_set_ios(mmc, ios);
-> +}
-> +
-> +/*
-> + * The device tree did not name the card, and the core identified one
-> + * (mmc.c and sd.c call init_card after CMD2). Latch the type for the rest of
-> + * the boot and set the pads and CARD_IS_EMMC for it.
-> + */
-> +static void mt2824_init_card(struct mmc_host *mmc, struct mmc_card *card)
-> +{
-> +	struct sdhci_host *host = mmc_priv(mmc);
-> +	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
-> +	struct dwcmshc_priv *dwc_priv = sdhci_pltfm_priv(pltfm_host);
-> +	struct mt2824_priv *priv = dwc_priv->priv;
-> +	bool is_emmc = mmc_card_mmc(card);
-> +
-> +	/* mmc->card is still NULL on the first init of this card */
-> +	if (!mmc->card)
-> +		dev_info(mmc_dev(mmc), "%s found\n", is_emmc ? "eMMC" : "SD card");
-> +
-> +	priv->card_type = is_emmc ? MT2824_CARD_EMMC : MT2824_CARD_SD;
-> +	priv->probe_attempts = 0;
-> +	host->mmc_host_ops.set_ios = sdhci_set_ios;
-> +
-> +	if (is_emmc) {
-> +		dwc_priv->flags |= FLAG_IO_FIXED_1V8;
-> +		mmc->caps |= MMC_CAP_NONREMOVABLE;
-> +		mmc->caps2 |= MMC_CAP2_NO_SD;
-> +		mmc->caps2 &= ~MMC_CAP2_NO_MMC;
-> +		host->flags &= ~SDHCI_SIGNALING_330;
-> +		host->flags |= SDHCI_SIGNALING_180;
-> +		mt2824_phy_init(host, true);
-> +	} else {
-> +		dwc_priv->flags &= ~FLAG_IO_FIXED_1V8;
-> +		mmc->caps &= ~MMC_CAP_NONREMOVABLE;
-> +		mmc->caps2 &= ~MMC_CAP2_NO_SD;
-> +		mmc->caps2 |= MMC_CAP2_NO_MMC;
-> +		host->flags |= SDHCI_SIGNALING_330;
-> +		mt2824_phy_init(host, mt2824_pads_1v8(host));
-> +	}
-> +
-> +	mt2824_update_card_is_emmc(host, is_emmc);
-> +}
-> +
-> +/*
-> + * The controller can drive an SD card slot or an eMMC. A board jumper
-> + * selects one; it is only changed between boots. "no-sd" (eMMC) or
-> + * "no-mmc" (SD card) in the device tree fixes the card type. Without them,
-> + * probe the eMMC at 1.8 V first, then fall back to the SD slot at 3.3 V.
-> + */
-> +static int mt2824_init(struct device *dev, struct sdhci_host *host,
-> +		       struct dwcmshc_priv *dwc_priv)
-> +{
-> +	struct mmc_host *mmc = host->mmc;
-> +	struct mt2824_priv *priv;
-> +	bool is_emmc;
-> +
-> +	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
-> +	if (!priv)
-> +		return -ENOMEM;
-> +	dwc_priv->priv = priv;
-> +
-> +	mmc->caps2 |= MMC_CAP2_NO_SDIO;
-> +	host->mmc_host_ops.start_signal_voltage_switch =
-> +		mt2824_start_signal_voltage_switch;
-> +
-> +	if (mmc->caps2 & MMC_CAP2_NO_SD) {
-> +		priv->card_type = MT2824_CARD_EMMC;
-> +		is_emmc = true;
-> +	} else if (mmc->caps2 & MMC_CAP2_NO_MMC) {
-> +		priv->card_type = MT2824_CARD_SD;
-> +		is_emmc = false;
-> +	} else {
-> +		/* look for an eMMC first, with no 3.3 V signaling */
-> +		dev_info(dev, "card type detection, eMMC first at 1.8 V\n");
-> +		priv->card_type = MT2824_CARD_UNKNOWN;
-> +		mmc->caps2 |= MMC_CAP2_NO_SD;
-> +		host->flags &= ~SDHCI_SIGNALING_330;
-> +		host->mmc_host_ops.init_card = mt2824_init_card;
-> +		host->mmc_host_ops.set_ios = mt2824_set_ios;
-> +		return 0;
-> +	}
-> +
-> +	dev_info(dev, "%s interface from the device tree\n",
-> +		 is_emmc ? "eMMC" : "SD");
-> +	if (is_emmc) {
-> +		/* an eMMC is soldered to a fixed 1.8 V rail */
-> +		dwc_priv->flags |= FLAG_IO_FIXED_1V8;
-> +		mmc->caps |= MMC_CAP_NONREMOVABLE;
-> +		mmc->caps2 &= ~MMC_CAP2_NO_MMC;
-> +		host->flags &= ~SDHCI_SIGNALING_330;
-> +		host->flags |= SDHCI_SIGNALING_180;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
->  static const struct dwcmshc_pltfm_data sdhci_dwcmshc_pdata = {
->  	.pdata = {
->  		.ops = &sdhci_dwcmshc_ops,
-> @@ -2184,6 +2662,29 @@ static const struct rockchip_pltfm_data sdhci_dwcmshc_rk3588_pdata = {
->  	.revision = 1,
->  };
->  
-> +static const struct sdhci_ops sdhci_dwcmshc_mt2824_ops = {
-> +	.write_w		= mt2824_write_w,
-> +	.set_clock		= mt2824_set_clock,
-> +	.set_power		= mt2824_set_power,
-> +	.set_bus_width		= sdhci_set_bus_width,
-> +	.set_uhs_signaling	= mt2824_set_uhs_signaling,
-> +	.get_max_clock		= dwcmshc_get_max_clock,
-> +	.reset			= mt2824_reset,
-> +	.hw_reset		= mt2824_hw_reset,
-> +	.adma_write_desc	= dwcmshc_adma_write_desc,
-
-adma_write_desc will never be used because of SDHCI_QUIRK_BROKEN_ADMA
-
-> +};
-> +
-> +static const struct dwcmshc_pltfm_data sdhci_dwcmshc_mt2824_pdata = {
-> +	.pdata = {
-> +		.ops = &sdhci_dwcmshc_mt2824_ops,
-> +		.quirks = SDHCI_QUIRK_CAP_CLOCK_BASE_BROKEN |
-> +			  SDHCI_QUIRK_BROKEN_DMA |
-> +			  SDHCI_QUIRK_BROKEN_ADMA,
-> +		.quirks2 = SDHCI_QUIRK2_PRESET_VALUE_BROKEN,
-> +	},
-> +	.init = mt2824_init,
-> +};
-> +
->  static const struct dwcmshc_pltfm_data sdhci_dwcmshc_th1520_pdata = {
->  	.pdata = {
->  		.ops = &sdhci_dwcmshc_th1520_ops,
-> @@ -2350,6 +2851,10 @@ static const struct of_device_id sdhci_dwcmshc_dt_ids[] = {
->  		.compatible = "canaan,k230-sdio",
->  		.data = &k230_sdio_data.dwcmshc_pdata,
->  	},
-> +	{
-> +		.compatible = "metanoia,mt2824-dwcmshc",
-> +		.data = &sdhci_dwcmshc_mt2824_pdata,
-> +	},
->  	{
->  		.compatible = "rockchip,rk3588-dwcmshc",
->  		.data = &sdhci_dwcmshc_rk3588_pdata,
-> 
-
+SGkgQXJpbmEsDQoNClRoYW5rcyBmb3IgdGhlIHBhdGNoLg0KDQo+IC0tLS0tT3JpZ2luYWwgTWVz
+c2FnZS0tLS0tDQo+IEZyb206IEFyaW5hIEtoYXJsYW1vdmEgdmlhIEI0IFJlbGF5IDxkZXZudWxs
+K2FyaW5hLmtoYXJsYW1vdmEubWJ6dWFpLmFjLmFlQGtlcm5lbC5vcmc+DQo+IFNlbnQ6IDI5IE5v
+dmVtYmVyIDIwMjYgMDc6MzENCj4gU3ViamVjdDogW1BBVENIXSB0aGVybWFsL2RyaXZlcnMvcnpn
+Mmw6IFJlbGVhc2UgdGhlIFRTVSBhZnRlciB0aGUgdGhlcm1hbCB6b25lIGlzIGdvbmUNCj4gDQog
+DQo+IEZyb206IEFyaW5hIEtoYXJsYW1vdmEgPGFyaW5hLmtoYXJsYW1vdmFAbWJ6dWFpLmFjLmFl
+Pg0KPiANCj4gVGhlIHRoZXJtYWwgem9uZSBpcyByZWdpc3RlcmVkIHdpdGggZGV2bV90aGVybWFs
+X29mX3pvbmVfcmVnaXN0ZXIoKSwgYnV0IHJlbW92ZSgpIGFzc2VydHMgdGhlIFRTVQ0KPiByZXNl
+dCwgZHJvcHMgdGhlIHJ1bnRpbWUgUE0gcmVmZXJlbmNlIGFuZCBkaXNhYmxlcyBydW50aW1lIFBN
+IGJ5IGhhbmQuIGRldnJlcyB1bnJlZ2lzdGVycyB0aGUgem9uZQ0KPiBvbmx5IGFmdGVyDQo+IHJl
+bW92ZSgpIGhhcyByZXR1cm5lZCwgc28gaW4gdGhhdCB3aW5kb3cgdGhlIHBvbGxpbmcgd29yayBv
+ciBhIHN5c2ZzIHJlYWQgY2FuIHN0aWxsIGNhbGwNCj4gcnpnMmxfdGhlcm1hbF9nZXRfdGVtcCgp
+IGFuZCByZWFkIFRTVV9TQUQgZnJvbSBhIGJsb2NrIGhlbGQgaW4gcmVzZXQuIFRoZSBwcm9iZSBl
+cnJvciBwYXRoIGRvZXMgdGhlDQo+IHNhbWUgYWZ0ZXIgdGhlIHpvbmUgaXMgcmVnaXN0ZXJlZC4N
+Cj4gDQo+IFJlZ2lzdGVyIHRoZSByZXNldCBhbmQgcnVudGltZSBQTSB0ZWFyZG93biBhcyBhIGRl
+dnJlcyBhY3Rpb24gcmlnaHQgYWZ0ZXIgdGhleSBhcmUgc2V0IHVwLCBzbyBpdCBydW5zDQo+IGFm
+dGVyIHRoZSB6b25lIGlzIHVucmVnaXN0ZXJlZCwgYW5kIGRyb3AgdGhlIG1hbnVhbCBjYWxscyBm
+cm9tIHJlbW92ZSgpIGFuZCB0aGUgZXJyb3IgcGF0aC4NCj4gDQo+IEZpeGVzOiA2NzNjNjhiZDQ4
+MzkgKCJ0aGVybWFsL2RyaXZlcnM6IEFkZCBUU1UgZHJpdmVyIGZvciBSWi9HMkwiKQ0KPiBTaWdu
+ZWQtb2ZmLWJ5OiBBcmluYSBLaGFybGFtb3ZhIDxhcmluYS5raGFybGFtb3ZhQG1ienVhaS5hYy5h
+ZT4NCj4gLS0tDQo+IEZvdW5kIGJ5IGNoZWNrcyBkZXJpdmVkIGZyb20gdGhlIHNwZWMycGF0Y2gg
+a2VybmVsIEFQSSBzcGVjaWZpY2F0aW9ucywgd2l0aCB0aGUgaGVscCBvZiBhbiBBSSBjb2RpbmcN
+Cj4gYXNzaXN0YW50IChDbGF1ZGUpOyBJIHJldmlld2VkIHRoZSBhbmFseXNpcyBhbmQgdGhlIGZp
+eC4NCj4gLS0tDQo+ICBkcml2ZXJzL3RoZXJtYWwvcmVuZXNhcy9yemcybF90aGVybWFsLmMgfCAy
+NiArKysrKysrKysrKysrLS0tLS0tLS0tLS0tLQ0KPiAgMSBmaWxlIGNoYW5nZWQsIDEzIGluc2Vy
+dGlvbnMoKyksIDEzIGRlbGV0aW9ucygtKQ0KPiANCj4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvdGhl
+cm1hbC9yZW5lc2FzL3J6ZzJsX3RoZXJtYWwuYyBiL2RyaXZlcnMvdGhlcm1hbC9yZW5lc2FzL3J6
+ZzJsX3RoZXJtYWwuYw0KPiBpbmRleCA5MGUyYmEzNzhhNGIuLjA4NDQxZWM0YjY4ZSAxMDA2NDQN
+Cj4gLS0tIGEvZHJpdmVycy90aGVybWFsL3JlbmVzYXMvcnpnMmxfdGhlcm1hbC5jDQo+ICsrKyBi
+L2RyaXZlcnMvdGhlcm1hbC9yZW5lc2FzL3J6ZzJsX3RoZXJtYWwuYw0KPiBAQCAtMTQwLDEyICsx
+NDAsMTIgQEAgc3RhdGljIGludCByemcybF90aGVybWFsX2luaXQoc3RydWN0IHJ6ZzJsX3RoZXJt
+YWxfcHJpdiAqcHJpdikNCj4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFJaRzJM
+X1RTVV9TU19USU1FT1VUX1VTKTsgIH0NCj4gDQo+IC1zdGF0aWMgdm9pZCByemcybF90aGVybWFs
+X3Jlc2V0X2Fzc2VydF9wbV9kaXNhYmxlX3B1dChzdHJ1Y3QgcGxhdGZvcm1fZGV2aWNlICpwZGV2
+KQ0KPiArc3RhdGljIHZvaWQgcnpnMmxfdGhlcm1hbF9yZXNldF9hc3NlcnRfcG1fZGlzYWJsZV9w
+dXQodm9pZCAqZGF0YSkNCj4gIHsNCj4gLSAgICAgICBzdHJ1Y3QgcnpnMmxfdGhlcm1hbF9wcml2
+ICpwcml2ID0gZGV2X2dldF9kcnZkYXRhKCZwZGV2LT5kZXYpOw0KPiArICAgICAgIHN0cnVjdCBy
+emcybF90aGVybWFsX3ByaXYgKnByaXYgPSBkYXRhOw0KPiANCj4gLSAgICAgICBwbV9ydW50aW1l
+X3B1dCgmcGRldi0+ZGV2KTsNCj4gLSAgICAgICBwbV9ydW50aW1lX2Rpc2FibGUoJnBkZXYtPmRl
+dik7DQo+ICsgICAgICAgcG1fcnVudGltZV9wdXQocHJpdi0+ZGV2KTsNCj4gKyAgICAgICBwbV9y
+dW50aW1lX2Rpc2FibGUocHJpdi0+ZGV2KTsNCj4gICAgICAgICByZXNldF9jb250cm9sX2Fzc2Vy
+dChwcml2LT5yc3RjKTsgIH0NCj4gDQo+IEBAIC0xNTQsNyArMTU0LDYgQEAgc3RhdGljIHZvaWQg
+cnpnMmxfdGhlcm1hbF9yZW1vdmUoc3RydWN0IHBsYXRmb3JtX2RldmljZSAqcGRldikNCj4gICAg
+ICAgICBzdHJ1Y3QgcnpnMmxfdGhlcm1hbF9wcml2ICpwcml2ID0gZGV2X2dldF9kcnZkYXRhKCZw
+ZGV2LT5kZXYpOw0KPiANCj4gICAgICAgICB0aGVybWFsX3JlbW92ZV9od21vbl9zeXNmcyhwcml2
+LT56b25lKTsNCj4gLSAgICAgICByemcybF90aGVybWFsX3Jlc2V0X2Fzc2VydF9wbV9kaXNhYmxl
+X3B1dChwZGV2KTsNCj4gIH0NCj4gDQo+ICBzdGF0aWMgaW50IHJ6ZzJsX3RoZXJtYWxfcHJvYmUo
+c3RydWN0IHBsYXRmb3JtX2RldmljZSAqcGRldikgQEAgLTE4NSw2ICsxODQsMTIgQEAgc3RhdGlj
+IGludA0KPiByemcybF90aGVybWFsX3Byb2JlKHN0cnVjdCBwbGF0Zm9ybV9kZXZpY2UgKnBkZXYp
+DQo+ICAgICAgICAgcG1fcnVudGltZV9lbmFibGUoZGV2KTsNCj4gICAgICAgICBwbV9ydW50aW1l
+X2dldF9zeW5jKGRldik7DQo+IA0KPiArICAgICAgIHJldCA9IGRldm1fYWRkX2FjdGlvbl9vcl9y
+ZXNldChkZXYsDQo+ICsgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHJ6ZzJs
+X3RoZXJtYWxfcmVzZXRfYXNzZXJ0X3BtX2Rpc2FibGVfcHV0LA0KPiArICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICBwcml2KTsNCj4gKyAgICAgICBpZiAocmV0KQ0KPiArICAg
+ICAgICAgICAgICAgcmV0dXJuIHJldDsNCj4gKw0KPiAgICAgICAgIHByaXYtPmNhbGliMCA9IHJ6
+ZzJsX3RoZXJtYWxfcmVhZChwcml2LCBPVFBUU1VUUklNX1JFRygwKSk7DQo+ICAgICAgICAgaWYg
+KHByaXYtPmNhbGliMCAmIE9UUFRTVVRSSU1fRU5fTUFTSykNCj4gICAgICAgICAgICAgICAgIHBy
+aXYtPmNhbGliMCAmPSBPVFBUU1VUUklNX01BU0s7IEBAIC0yMDEsMzAgKzIwNiwyNSBAQCBzdGF0
+aWMgaW50DQo+IHJ6ZzJsX3RoZXJtYWxfcHJvYmUoc3RydWN0IHBsYXRmb3JtX2RldmljZSAqcGRl
+dikNCj4gICAgICAgICByZXQgPSByemcybF90aGVybWFsX2luaXQocHJpdik7DQo+ICAgICAgICAg
+aWYgKHJldCkgew0KPiAgICAgICAgICAgICAgICAgZGV2X2VycihkZXYsICJGYWlsZWQgdG8gc3Rh
+cnQgVFNVIik7DQo+IC0gICAgICAgICAgICAgICBnb3RvIGVycjsNCj4gKyAgICAgICAgICAgICAg
+IHJldHVybiByZXQ7DQoNCgkJCXJldHVybiBkZXZfZXJyX3Byb2JlKGRldiwgcmV0LCAiRmFpbGVk
+IHRvIHN0YXJ0IFRTVVxuIik7DQoNCj4gICAgICAgICB9DQo+IA0KPiAgICAgICAgIHpvbmUgPSBk
+ZXZtX3RoZXJtYWxfb2Zfem9uZV9yZWdpc3RlcihkZXYsIDAsIHByaXYsDQo+ICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICZyemcybF90el9vZl9vcHMpOw0KPiAg
+ICAgICAgIGlmIChJU19FUlIoem9uZSkpIHsNCj4gICAgICAgICAgICAgICAgIGRldl9lcnIoZGV2
+LCAiQ2FuJ3QgcmVnaXN0ZXIgdGhlcm1hbCB6b25lIik7DQo+IC0gICAgICAgICAgICAgICByZXQg
+PSBQVFJfRVJSKHpvbmUpOw0KPiAtICAgICAgICAgICAgICAgZ290byBlcnI7DQo+ICsgICAgICAg
+ICAgICAgICByZXR1cm4gUFRSX0VSUih6b25lKTsNCg0KCQkJcmV0dXJuIGRldl9lcnJfcHJvYmUo
+ZGV2LCBQVFJfRVJSKHpvbmUpLCAiQ2FuJ3QgcmVnaXN0ZXIgdGhlcm1hbCB6b25lXG4iKTsNCg0K
+DQpDaGVlcnMsDQpCaWp1DQoNCj4gICAgICAgICB9DQo+IA0KPiAgICAgICAgIHByaXYtPnpvbmUg
+PSB6b25lOw0KPiAgICAgICAgIHJldCA9IHRoZXJtYWxfYWRkX2h3bW9uX3N5c2ZzKHByaXYtPnpv
+bmUpOw0KPiAgICAgICAgIGlmIChyZXQpDQo+IC0gICAgICAgICAgICAgICBnb3RvIGVycjsNCj4g
+KyAgICAgICAgICAgICAgIHJldHVybiByZXQ7DQo+IA0KPiAgICAgICAgIGRldl9kYmcoZGV2LCAi
+VFNVIHByb2JlZCB3aXRoICVzIGNhbGlicmF0aW9uIHZhbHVlcyIsDQo+ICAgICAgICAgICAgICAg
+ICByemcybF90aGVybWFsX3JlYWQocHJpdiwgT1RQVFNVVFJJTV9SRUcoMCkpID8gICJodyIgOiAi
+c3ciKTsNCj4gDQo+ICAgICAgICAgcmV0dXJuIDA7DQo+IC0NCj4gLWVycjoNCj4gLSAgICAgICBy
+emcybF90aGVybWFsX3Jlc2V0X2Fzc2VydF9wbV9kaXNhYmxlX3B1dChwZGV2KTsNCj4gLSAgICAg
+ICByZXR1cm4gcmV0Ow0KPiAgfQ0KPiANCj4gIHN0YXRpYyBjb25zdCBzdHJ1Y3Qgb2ZfZGV2aWNl
+X2lkIHJ6ZzJsX3RoZXJtYWxfZHRfaWRzW10gPSB7DQo+IA0KPiAtLS0NCj4gYmFzZS1jb21taXQ6
+IDI1ZmFlYzljZTYxYzAxZmI0NWFiZjgxMmEyMjJjNWI0M2MzY2Q1YzUNCj4gY2hhbmdlLWlkOiAy
+MDI2MTEyOS1zMnAtZDk4LTFlZGQxM2I1NTlmYw0KPiANCj4gQmVzdCByZWdhcmRzLA0KPiAtLQ0K
+PiBBcmluYSBLaGFybGFtb3ZhIDxhcmluYS5raGFybGFtb3ZhQG1ienVhaS5hYy5hZT4NCj4gDQoN
+Cg==
