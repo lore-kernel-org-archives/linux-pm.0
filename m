@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795937480;
-	b=M72HKvV6itwihetLOfqnszSho1o3rP3henfrHf3mBZxfsIiZUpY9f/OQkDxj3cTZekOg
-	 y+wfdqzCZK5IZS02Ck2h5zRR2RWrdv7Ff/KA+0si5xRI+UL3bH1yhOdMoXFooo57KgR5T
-	 lKjGaNxo1xlt0RIaktmQapsSnQd67vetAmHNBSweHwwe33H5aR6ZnESme2w24/bDaYKhA
-	 8N2dV9PW03hiwcLzyWL7GVVR3PmDu5Zo74hwUy9Q3584EMXHdcJj1XNWxf0WS2z/x8QZv
-	 lqB0OPI8toz+jCugO2AADjQoJ9dm+9PonHoL0PZIYjmiHOBKoZgTqAqxP7tAfSY5A6Q==
+	t=1795937487;
+	b=rPeiGkWbNGFHGw0FLaDngdCTevWIzhxyLEG1fq7f2IVRwYlxXZjakdWBiOo7r6sXxRK3
+	 vRZK3Eyr2q0KAkdmbhaYJJ28RF1EEFzxO18Nfnapjg/QieofFrbGkCaBEUCR7ivW9t78z
+	 d6yHPIHtpolt9/DBWZ2h06LfyZ0yWJp/yNf70O39oO2h/l53YvG8PSj4T4vdaMzhxT1W5
+	 IKOxv3VP9z9WgUNRF4aPRYkAu0BWdokaV/0AsTsE9L5zPoohMV8tMhpyjH1z7Hr5n39b5
+	 6dJ9RRYbofJozc6oQZEnNysN/lqJ/c0TsxwPbxX/w7Fl6qOkFhbBrRR5+Pi4oqZonxg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795937480;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795937487;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=db7GIFRQeQ382RLlFp+wsrlsbwrctsi8R1Fo53YnggA=;
-	b=RUYPAKu+IQGxnSIaV9c1XG03we5hWgMICbMhUIMUWr/3rcSLkJVqG0z94F6/WUnF49Qb
-	 ZnWgHhR63ydYmI7M0gLEWD0IjHnJ3Yyoiid3tZ0vdlFSYPHiQnPwaFproX+TK+9V4Agph
-	 noWRq+Czg1Od1OKk88Xiwhb/3Fhc8EN8JSudEouP7ICIebtpKr5eKIWxXbYaVIDVtGllT
-	 TEOakJExB72wqmAFdsoZ5fS6oV6+aSlZbVdMd6pTuxlhKeiweQfkPcRQF5FCApvRA7yWQ
-	 rVTU8C17HnHupN0xlRbmyPuG9eCmXGjX5Zjn3iH/bljgn6uxliLi7xvzmma1JS797Cg==
+	bh=so+qyFWPUr/4V9TZpRSwQnIoT4Dg1ePRQUYO26Yly+g=;
+	b=xSNrvwqv1McKduwCNbh6UASyzDzgZcbECP86Z04xz5hOGmWOTS82RsoXHLtmpcA+02X0
+	 jxKjKibGbqf9fOWBE6JX5EZm0HZRoRZ6xoQ8VxyYAAnbpvBQflVt/Hrfh2oSDjpdXJnn5
+	 B39cki9mIWBrD4k6zRt+275UlHmWV08cesBRXkw3hUIgkX9afWC+nwN6DY9v13IlzXOzF
+	 +2HEXJK3fHHl964XLiA+gWQkLhD8C7bTk8kcwjNXsF7DMExJEUpNusOMJFrlGIsuNqiYm
+	 QZrvQt24pVJgkjVRVtgeePVAhWYvjn/4UN6+TDHg9V8sbcfimSpOAhHYRTtl8KWzgqw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgT+1G1Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gn1a7uIm;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0872F606A31C;
-	Sun, 29 Nov 2026 07:31:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEC75606A31C
+	for <linux-pm@vger.kernel.org>; Sun, 29 Nov 2026 07:31:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgT+1G1Z
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gn1a7uIm
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795937479;
-	b=IDYxiElS0mDY8wys/iJofEhJE+tjrGmOzi/czXZxEObH9kkF2cjpQiMpUm4vO3AeWEs0
-	 nrufK7BwKYMoMbspn/QmkT6VgfC06pm01ZWv/YDO49mEIMFArwtoX62BzcE0LeEIC5xiZ
-	 RqTT6bAMue9gi26u8KLK/SrO2E6T4PRdSX3YtFOBnGR5dPsIN0DmF4N69XZsP++Fg7g/s
-	 l/pMDZ2ka6SwregM5FEqpamrRc6EVOeMO/m8mQVPA1KioEn/OdzKaLbmcqJI0DKzF8yaA
-	 w6E6T89mEPo1gJ6ktmtOfjJwaQz7rm9IBdzaujoOsMviVVwdQs9U4h365MAFvwQPOLw==
+	t=1795937487;
+	b=Qpp8sPFSE2I/bV48P49+NtEe/1aRoDfScvGZ9hGq9XaY7YyndWswG0arIcoxndzPwl9V
+	 iqJwK/lh8MST2deWBU36PSxJpIb3aLAHE1/Eotk2U25IDkDEBYXJdFxMylKtY85PRRlZl
+	 SdMEgMMKNJNeAHkNWK6ZZgFeySldIVV8X1gJQfRIyV2rTAf5Y+Zj/+G8x2JOLL24v6ouC
+	 2wTd53HWZN2Kruntz8aTH7J9F5Cy2zKbxUCR9m0qBM/46IDmyp7IDHa1RM/4o5fEf1n/I
+	 4XKxADUVptCi2ZsFgLThqWa6YlFQGsSOqwodrgyxOkpTqnsroBJ8ILa4vIqLl07MtRg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795937479;
+	c=relaxed/relaxed; t=1795937487;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=db7GIFRQeQ382RLlFp+wsrlsbwrctsi8R1Fo53YnggA=;
-	b=IwAJ/sOv3/3OM5g2lztKZWeZucD0d+7vU7/3p/5Ows62MAflpdNtHDjOybZbaDHWtuM+
-	 5ZN3ErGx8IsdheDMu3rdMoqT3QDs2jx+kJ03C7amfhlgFx+11chnnPazD5/yXZ+UkHKsi
-	 TpC7E7AcF3XeaJbI1K8sU49WCKOsRkcmPlUC6S8zwEZNekFcTabD/Cdy8qGC2m7X4/klr
-	 P0gJqY6qOKEvgCclBCpgkRlcS3eLsXar+krCMQskKNAy03/11Ib9snNSvgWYYXjyWcqJr
-	 Hy85/m7D2ZoCBidrYGPGtiTTbQ6KTYBUXOG++U92HpEfpF5XUbhcJb7zQtOs3w6T3eQ==
+	bh=so+qyFWPUr/4V9TZpRSwQnIoT4Dg1ePRQUYO26Yly+g=;
+	b=VUfkpJwt8MUwtSx9UsOfG6F7947Rvq5yF7Xhgr+WSuULtKb94rnncH9G/xyyxKkawYTz
+	 8GmQ+L+lbWdHmIr3QkcmjvL/GUJfvTh8A6pW8YSI1wz7lgiiYLu+2cEYWw0vfu4t3uBci
+	 ogM1qqaKsuE7NO88l/mRvwBiZZNDSSuXqt8kFmLpDXkCf1i02AU15er2d2AbEwX6hFbGS
+	 gTZHVmJ4gt14Thw5rfMLrl1hnIbQNXeQwLhv7ftTUXg3t9U++v8Ws4TWycpn0CyyyUbkN
+	 Pem0+OTv1C1D0IIniYtAR7YiHryI9PcLZJqMMwZfw/FTlShJEHc5ZxZIqqSkVwvLB2A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9C8BD1F0089B;
-	Sun, 29 Nov 2026 07:31:15 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2CDE11F00925;
+	Sun, 29 Nov 2026 07:31:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795937479;
-	bh=db7GIFRQeQ382RLlFp+wsrlsbwrctsi8R1Fo53YnggA=;
+	s=k20260515; t=1795937487;
+	bh=so+qyFWPUr/4V9TZpRSwQnIoT4Dg1ePRQUYO26Yly+g=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=QgT+1G1ZqbegXQhiNEsA3BJN45fuI8L3A6qqpZfCyCYub6GdjWJ7hn7465bboXkV6
-	 e/nBvuUC3n9fGhPpSsWGHNZjN2g2LImpczLsg5IdXY/RD46ZTT0NcpQTEM+x5K6kiF
-	 5bQcwO2e/IyfiDlsfXMzr0NyjvCpFZGTPDq3NnyRjur1rBpyFrJwUt3B7o+U2kF0TY
-	 FMKGqBx/76GlcpNJWplQY9eUkWCKLP/dh/X24RRTTpXNujgfmd1AnAkznb9iUoHSNx
-	 KOYbCmGQHspgK7WBoYh6zVIQFDXtDy1ANMAuMWQbWTltm/M555go0Fj4H3DBPMf0LA
-	 7vK64nbipuRDw==
+	b=Gn1a7uImeGruU0jd6r6iKo0ciZY/aHIqTxqeibqk2rJH+0mGopZLaRBO6heSYoTCl
+	 jYq5VPKUH/AqlfbnhmsykhSq1fW2gGULfi7ZeuJj4UjowHen+AfDJnLd9AjT1WOTy2
+	 1Lbh61EHDAnD4AopGOKyM7eAfg6DwVHc2dc7Y+hM4M4lLjE2jfX56WVRDcSo2CYHtX
+	 zXr2IG60RHQL7U3McZ5WH8ZInmAV7rRSvOeoZR4QR4YfQoZwCZRuJZyw7HGBuJWVzt
+	 YWWVRmdnc3VPrX8DLCQhzN9D7tL4ls5myfklkpZ8AX0qRfQ93cgdFqLM/DEt46mA1f
+	 TFu6SvIOC3umA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 29D224E388;
-	Sun, 29 Nov 2026 07:31:15 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id AECAB4E388;
+	Sun, 29 Nov 2026 07:31:20 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Sun, 29 Nov 2026 11:31:13 +0400
-Subject: [PATCH] thermal/drivers/imx8mm: Keep the clock on until the zones
- are unregistered
+Date: Sun, 29 Nov 2026 11:31:18 +0400
+Subject: [PATCH] thermal/drivers/rzg2l: Release the TSU after the thermal
+ zone is gone
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,26 +84,23 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-s2p-d97-v1-1-c47a189e6e64@mbzuai.ac.ae>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrDXRIaSuIhbVDsYC6SAScXfF8
- kv+9y4QCkwCdXJBoIOFlzlCpwm40c4DKfbRgBmWWqNRgqvyplLWVZgba6nwBLFeA/V8fk9N+1v
- 2biK3vXO47wdh4z0dawAAAA==
-X-Change-ID: 20261129-s2p-d97-ac7239aae4de
+Message-Id: <20261129-s2p-d98-v1-1-bc490653a604@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrDUxFaKuIhbaDsYC6SAScXfF8
+ kv+9y4QCkwCdXJBoIOFlzkC0wTc2M0DKfbRoDNdImqjRK/Km0oheY+5LQrTO4j1Gqjn83tq2t+
+ y24nc9s7hvh/IrMRTawAAAA==
+X-Change-ID: 20261129-s2p-d98-1edd13b559fc
 To: "Rafael J. Wysocki" <rafael@kernel.org>, 
  Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Anson Huang <Anson.Huang@nxp.com>
-Cc: linux-pm@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, 
+ Lukasz Luba <lukasz.luba@arm.com>, Biju Das <biju.das.jz@bp.renesas.com>, 
+ Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Cc: linux-pm@vger.kernel.org, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795937473; l=3030;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795937479; l=3638;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=KMNAou5k3LyDCWhxjkTSbKxr+eotD9mG4etxL2ju1wc=;
- b=xyrBSyJVjh4pnEylevSl1fBx/bXZGjtZOc2FT+LusuYRaTODZX6C0bJLXSqDlMcyjZn8064qR
- +KBHjbMaJg9BZ4fAfn/dWtFNwHWkMYG9jhQdQCXfkoRKr9VeauvnN10
+ bh=/RPBL1sInF/YK7mHsxWop5bac84oaZraBjPsAAr6RUg=;
+ b=7iHqBZyns869JVnGA/Vdr1i7vNb1mMnjLrMTFSwI+Udu1Y3rqinwF15vvdq9DvwoygV1yu/UK
+ FHfeH7tB1U9Awg+dxEtjxVrtIqTv/y69U/r8TdgE7jmlhn33sYY4Djm
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
@@ -114,91 +111,108 @@ Content-Transfer-Encoding: 7bit
 
 From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-The thermal zones are registered with devm_thermal_of_zone_register(),
-but the TMU clock is enabled by hand and disabled in remove(). devres
-unregisters the zones only after remove() has returned, so in that
-window the polling work or a sysfs read of the temperature can still
-call tmu_get_temp() and read TRITSR with the clock gated. The same
-happens on the probe error path after the zones are registered.
+The thermal zone is registered with devm_thermal_of_zone_register(),
+but remove() asserts the TSU reset, drops the runtime PM reference and
+disables runtime PM by hand. devres unregisters the zone only after
+remove() has returned, so in that window the polling work or a sysfs
+read can still call rzg2l_thermal_get_temp() and read TSU_SAD from a
+block held in reset. The probe error path does the same after the zone
+is registered.
 
-Get the clock with devm_clk_get_enabled(). It is acquired before the
-zones, so devres disables it after they are gone, and the manual
-disables in remove() and on the error path can go.
+Register the reset and runtime PM teardown as a devres action right
+after they are set up, so it runs after the zone is unregistered, and
+drop the manual calls from remove() and the error path.
 
-Fixes: 5eed800a6811 ("thermal: imx8mm: Add support for i.MX8MM thermal monitoring unit")
+Fixes: 673c68bd4839 ("thermal/drivers: Add TSU driver for RZ/G2L")
 Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
 Found by checks derived from the spec2patch kernel API specifications,
 with the help of an AI coding assistant (Claude); I reviewed the
 analysis and the fix.
 ---
- drivers/thermal/imx8mm_thermal.c | 17 +++--------------
- 1 file changed, 3 insertions(+), 14 deletions(-)
+ drivers/thermal/renesas/rzg2l_thermal.c | 26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/thermal/imx8mm_thermal.c b/drivers/thermal/imx8mm_thermal.c
-index 8cf9d554a218..a2fed7076b4a 100644
---- a/drivers/thermal/imx8mm_thermal.c
-+++ b/drivers/thermal/imx8mm_thermal.c
-@@ -310,17 +310,11 @@ static int imx8mm_tmu_probe(struct platform_device *pdev)
- 	if (IS_ERR(tmu->base))
- 		return PTR_ERR(tmu->base);
+diff --git a/drivers/thermal/renesas/rzg2l_thermal.c b/drivers/thermal/renesas/rzg2l_thermal.c
+index 90e2ba378a4b..08441ec4b68e 100644
+--- a/drivers/thermal/renesas/rzg2l_thermal.c
++++ b/drivers/thermal/renesas/rzg2l_thermal.c
+@@ -140,12 +140,12 @@ static int rzg2l_thermal_init(struct rzg2l_thermal_priv *priv)
+ 				  RZG2L_TSU_SS_TIMEOUT_US);
+ }
  
--	tmu->clk = devm_clk_get(&pdev->dev, NULL);
-+	tmu->clk = devm_clk_get_enabled(&pdev->dev, NULL);
- 	if (IS_ERR(tmu->clk))
- 		return dev_err_probe(&pdev->dev, PTR_ERR(tmu->clk),
- 				     "failed to get tmu clock\n");
+-static void rzg2l_thermal_reset_assert_pm_disable_put(struct platform_device *pdev)
++static void rzg2l_thermal_reset_assert_pm_disable_put(void *data)
+ {
+-	struct rzg2l_thermal_priv *priv = dev_get_drvdata(&pdev->dev);
++	struct rzg2l_thermal_priv *priv = data;
  
--	ret = clk_prepare_enable(tmu->clk);
--	if (ret) {
--		dev_err(&pdev->dev, "failed to enable tmu clock: %d\n", ret);
--		return ret;
--	}
--
- 	/* disable the monitor during initialization */
- 	imx8mm_tmu_enable(tmu, false);
+-	pm_runtime_put(&pdev->dev);
+-	pm_runtime_disable(&pdev->dev);
++	pm_runtime_put(priv->dev);
++	pm_runtime_disable(priv->dev);
+ 	reset_control_assert(priv->rstc);
+ }
  
-@@ -335,7 +329,7 @@ static int imx8mm_tmu_probe(struct platform_device *pdev)
- 			dev_err(&pdev->dev,
- 				"failed to register thermal zone sensor[%d]: %d\n",
- 				i, ret);
--			goto disable_clk;
-+			return ret;
- 		}
- 		tmu->sensors[i].hw_id = i;
+@@ -154,7 +154,6 @@ static void rzg2l_thermal_remove(struct platform_device *pdev)
+ 	struct rzg2l_thermal_priv *priv = dev_get_drvdata(&pdev->dev);
  
-@@ -346,7 +340,7 @@ static int imx8mm_tmu_probe(struct platform_device *pdev)
+ 	thermal_remove_hwmon_sysfs(priv->zone);
+-	rzg2l_thermal_reset_assert_pm_disable_put(pdev);
+ }
  
- 	ret = imx8mm_tmu_probe_set_calib(pdev, tmu);
+ static int rzg2l_thermal_probe(struct platform_device *pdev)
+@@ -185,6 +184,12 @@ static int rzg2l_thermal_probe(struct platform_device *pdev)
+ 	pm_runtime_enable(dev);
+ 	pm_runtime_get_sync(dev);
+ 
++	ret = devm_add_action_or_reset(dev,
++				       rzg2l_thermal_reset_assert_pm_disable_put,
++				       priv);
++	if (ret)
++		return ret;
++
+ 	priv->calib0 = rzg2l_thermal_read(priv, OTPTSUTRIM_REG(0));
+ 	if (priv->calib0 & OTPTSUTRIM_EN_MASK)
+ 		priv->calib0 &= OTPTSUTRIM_MASK;
+@@ -201,30 +206,25 @@ static int rzg2l_thermal_probe(struct platform_device *pdev)
+ 	ret = rzg2l_thermal_init(priv);
+ 	if (ret) {
+ 		dev_err(dev, "Failed to start TSU");
+-		goto err;
++		return ret;
+ 	}
+ 
+ 	zone = devm_thermal_of_zone_register(dev, 0, priv,
+ 					     &rzg2l_tz_of_ops);
+ 	if (IS_ERR(zone)) {
+ 		dev_err(dev, "Can't register thermal zone");
+-		ret = PTR_ERR(zone);
+-		goto err;
++		return PTR_ERR(zone);
+ 	}
+ 
+ 	priv->zone = zone;
+ 	ret = thermal_add_hwmon_sysfs(priv->zone);
  	if (ret)
--		goto disable_clk;
+-		goto err;
 +		return ret;
  
- 	/* enable all the probes for V2 TMU */
- 	if (tmu->socdata->version == TMU_VER2)
-@@ -356,10 +350,6 @@ static int imx8mm_tmu_probe(struct platform_device *pdev)
- 	imx8mm_tmu_enable(tmu, true);
+ 	dev_dbg(dev, "TSU probed with %s calibration values",
+ 		rzg2l_thermal_read(priv, OTPTSUTRIM_REG(0)) ?  "hw" : "sw");
  
  	return 0;
 -
--disable_clk:
--	clk_disable_unprepare(tmu->clk);
+-err:
+-	rzg2l_thermal_reset_assert_pm_disable_put(pdev);
 -	return ret;
  }
  
- static void imx8mm_tmu_remove(struct platform_device *pdev)
-@@ -369,7 +359,6 @@ static void imx8mm_tmu_remove(struct platform_device *pdev)
- 	/* disable TMU */
- 	imx8mm_tmu_enable(tmu, false);
- 
--	clk_disable_unprepare(tmu->clk);
- 	platform_set_drvdata(pdev, NULL);
- }
- 
+ static const struct of_device_id rzg2l_thermal_dt_ids[] = {
 
 ---
 base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
-change-id: 20261129-s2p-d97-ac7239aae4de
+change-id: 20261129-s2p-d98-1edd13b559fc
 
 Best regards,
 --  
