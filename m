@@ -1,89 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795980769;
-	b=GqMvv93An4LsccaS9NycucF3TPLGINy0zuxsG1/Xn5ZiHGqn+CZqfuWgf5zv4E9yhJJj
-	 sd89WHXMz0rmvUTEjEgg7GyxWdWFwe6WxIsATsAkUHO5iylZw8cx1aHVnIwpRrC8A6rg4
-	 Uw12pf+Bph7I/VtZRtn0qM1uHSqshmmzax87JKMSPkkbbJIDToFE62fXHrs0qD1e/F6Re
-	 fyjXpVQJ4LXk5wLB+79nCwaKUdPOib7bSf6c4NXN1iTybU+2v83L7Np0zCadZaLiC1rYz
-	 JUDmWVod5s0ssAdETKGM8de1cw7wsmujdkpfIs2m6Zs50Y2sS06Z1bl/Fo+QwgRzlwA==
+	t=1795981096;
+	b=TvkdstMqHt/u+GPaHeNO5Vgp9deRBEVT91GVnNfbCysrfCDBNx2NN0xwuhCyVb14hWDO
+	 KzUkKTEEtHRDqjvzj9KVvfNaGnGk3++akozNPB6vNQxYajCODNT0l0qhlTDBZruaOUNEy
+	 GZOVGUP8ztM3I5JwWcUrX0XvYYml35YdoY+QfTSVPzS1cYoYmIdEbdDISLVwojNiMD4AW
+	 uuKTrsjNsHSX+m0Pa7BoaiSkoZyPOmWd0clbBNzjjUiFMcu6M4llK5ogsq2lJUinlb+gj
+	 pwQrp19zaj+Yv56Zvxt8fU6KyXYFc2AnJziSC/DAgBc4kNIrHcBfysSRpjSGKzDN9HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795980769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795981096;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=brYaekldFT3x6ZLTMGXvb4OA1dPMlRmSbktkEcUZSEw=;
-	b=TeyMdPo2Ae0v1uuxwyg+n64+uVbI1UXVzgmjDBx/St0ZJqMRAbwouMqkRRNqZ2jlvFwF
-	 KpSzs2GjzuPCepm19MTRe5gJsD+q7c/t1OIMrUjfru1cE3n1YixGGq+fsJ5lDocfaN6xu
-	 PLvyFEJZWjLB0/hP9Isqmg1Q6eBr2r4MzbpNP51hUTpRjd4DNo1WTWmxGyp6vYWs3lFpT
-	 bGJeZEpOSkSwpGne0DiUY31SaNdOJ+mx2KVCnfqHKaGXdZejHmn9iebty3tCuAjsVRM1t
-	 ZevvrXAMJhWcfuAyKafYpplmrU5fF22UKkSoqMdLAHMOvUwaLGtM2z+6osA7XU//lPg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=HO5YFMWvn/yBF2dLUIv2PwuKmDvLW5aFhtT111wxskU=;
+	b=CQlaO8kh1LAYp0rMWbbdaK0vkji9nccnwy7ckmbwTtOXbaDDqk1T5TQ7lvki/m+zJ3Qo
+	 +mhfqDGsAsD35bCWhTme4zTnwSKreueqTMoSRN47MIQkHoChe3TwTvCOLF4MLbqgAjW6m
+	 hIqq6TOKQnyYRRIftgGdXCy0XGD9xPnvfjd5oXrL/7ooVc9rh6xcIYoHwbKc5Jlf54QBH
+	 TSuupVgPC2COQUAMJ7n7N74Srdv2NzHo33zRo3LEXGgagMZxSxWgf6+h8FnyqdbI7AjQ8
+	 tMOX3MVSq5ZEgKGX3A2M2rYUj31z/sSjYKERt38WYD1tG8B90qAT8SECuEj33NWlsVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MSRNuzzH;
-	arc=none smtp.remote-ip=209.85.208.181
-Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TlCe44zI;
+	arc=none smtp.remote-ip=209.85.208.170
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E839A606A325
-	for <linux-pm@vger.kernel.org>; Sun, 29 Nov 2026 19:32:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E839A606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F8B606A323
+	for <linux-pm@vger.kernel.org>; Sun, 29 Nov 2026 19:38:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47F8B606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MSRNuzzH
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3acd239776cso83339661fa.0
-        for <linux-pm@vger.kernel.org>; Sun, 29 Nov 2026 11:32:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TlCe44zI
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3ae2fb3fe2fso90627491fa.2
+        for <linux-pm@vger.kernel.org>; Sun, 29 Nov 2026 11:38:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795980767; x=1796585567; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795981094; x=1796585894; darn=vger.kernel.org;
         h=mime-version:content-transfer-encoding:content-type:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=brYaekldFT3x6ZLTMGXvb4OA1dPMlRmSbktkEcUZSEw=;
-        b=MSRNuzzH5Z12uzwBVCmGHmj0ao/X4I66rDrbWK6EY9lZL0WmrSWB5YUIrjZquvcTHB
-         ZOgDuPI75VayvUn0rgwp5Dbk+Plo7I6Fi9BIj+VqEs2I4Dc3qnQF/3O/i+k6JxZUgMpt
-         jwNrGltBf21Xt8Wx0WELtCK6afvILPn0sgbkszMUQwr86sfxrPNDI6kbmWVLgKTxaJ1R
-         DRM3nZEPJQPv5ENh5j4s+mSL8ZCmH+yycadzpkWR7Ft6TjMTivRTcMDZCWpRW6GMgXAC
-         qSXG6c4j3ktlDTAp6I6qxAZ6IhBxxulNltg5ke5nIRT9Kc+2E4Kc7vaFMPYwREHE1fxi
-         0CKg==
+        bh=HO5YFMWvn/yBF2dLUIv2PwuKmDvLW5aFhtT111wxskU=;
+        b=TlCe44zILSz/X7qZxUeQAaAkbNGnSzJQ0BnLHWDClz45Pl+/F8jOyl6FX0fXHPYn0S
+         zCe0qzi1ObtgaHWIIKt5gZ2iWZ/el2LDL9mC8V9FRUa57lk2xcQqLjthe/Lgco+xKgkB
+         VzyYBXxhWEf+OYspDOKCs70BPUR/IeCaTQIMJ0dUIl27lhjkTyR56dIJ/NfeYb46Wvmb
+         q9UUgeBl6S6yijdfFPKTgEqQyums75gKe8ka///LiiggO6bXXOTU4OZSstYOXhkIqbIb
+         WJWb6wplO9mCw4mLXnYI1kb+FfgpXbbmnEB0J4vi5xsGrlcRm0IJfoivhyC5folgGrhq
+         BcVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795980767; x=1796585567;
+        d=1e100.net; s=20260707; t=1795981094; x=1796585894;
         h=mime-version:content-transfer-encoding:content-type:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=brYaekldFT3x6ZLTMGXvb4OA1dPMlRmSbktkEcUZSEw=;
-        b=LqS4+H7ciYsMrf5d7cMiR1Pnrkf0yG5XBm9D4eyq3ahldw39aUEiwH+gOboNdFjaOE
-         La1kPNsFPBrbeH5XUFj05w0LSKDDBO8dEEF960MPfwUYFr7ndQPJ5reVvXquCwdSC4EY
-         1AGTK4pM/PcpKMxhK1h/PN1P7Bqm0dyjKyqHB0/tXniH90WmnNw+5n7XFILgB5EOxhlR
-         60QolXzFV5bE7VsaJlhjYAtlwy4jmX2ZdIgN+KcT03uhcynZAiCjicta4SvCkSY6NCyN
-         dWkc0r/Qb6gosDrL8Af2F/ttnbEs3+J4t2cwkawMJY/7zuWJ3eXh0EU1I70wdB0C9Lme
-         gnQA==
-X-Gm-Message-State: APuU4Z/3/CnP9gww2wplaoF7NZIbtdacd1iyxsOvdV8Bi1dL+udYYrkk
-	zt8ZojHolNwujEByTIOVlu2HGbcbnOm9X95GLhVc5O0dlfrjNtfnpFHULI+6/Zwn
-X-Gm-Gg: AZFdTZe6nM58gg9wdU0Wttf2JbXj1n4qTfa4c4+ai8s6149Z+Ud1gPLU01OQAnEFj87
-	NezXy6RqAO4jkbVtiKzxrY3aww14nvIMKdcygy+emFfbJ8q81oeudQi3o/011HnMDuJns+8toA5
-	47XWxEJ4s6pxzEZCw+6wB+SF4hDWmV920QaE+XONUHDZB6sIAGt07CUvVp18b4ccx+uRqoFwcbI
-	HgERh//n/7bAbio6sR88IrKbsT8Iho4o/zdXXK+B2l8ijBihKkZRCu0kMDR2guI/UDj/KJ/W+tC
-	ATH0Mo6i0NplUOnppKzE5+/LXnErrA7NT6rsGaDsc2g8Ynt3Qq0vLTIAbfhw3ds43ng7GfE1Zso
-	28n2G2TMJ3PZT+R6pVUhgKdHzWuC5flP8z/4f6cegi81fUumpoj+C9zk8brBQS/07QVrjTd+r3s
-	kzETcMvEqU3BJV3PTYUhYUmBIK4mIimmg5oF4tMaoZ/bmi82dx1Qp/EDN9fW8N4wRjnusfC3UPj
-	S4YVkhCkyqrkIMJGWV77qCMic58Lu3N0hQ4jF9devVw8wVYl8bo40oMHvccDRZOj/itHdawRuFR
-	Fd5EJ0dGTU6/dHWxLcXd/MeSt7GDuA==
-X-Received: by 2002:a05:6512:3983:b0:5c1:5704:e088 with SMTP id 2adb3069b0e04-5c1bc80e60dmr9769204e87.47.1795980766927;
-        Sun, 29 Nov 2026 11:32:46 -0800 (PST)
+        bh=HO5YFMWvn/yBF2dLUIv2PwuKmDvLW5aFhtT111wxskU=;
+        b=Er8A9QS2t3ccylvppfZ+9a9dvGOmWZB379WK7+vtREEpTmhYfm2fZcMRMVGnnlAeLc
+         wAhxhvfM7Rzx1YspTZD7k4nMuTPQmoxpK0Y5VCBwVgPhcH9R9V8B4MfrkQT02k0YA7g/
+         Q3DCTiwqovTkMOCXHtfnp+OI5X+B6LPvH00R3PXIF+XGeSLGsEe7jWkOxvczH02GzOwO
+         7KrScV7EYyfrYViC2g+BvQMKSMKO2pblunjxsQpavzJdPTAq6JRkwz8AtQYDKsWzLWHY
+         ooAXNCWky3o471cvDw4RlOTaGz8VSCDs9fJfGE38lDw1+mO14FTf6+qpHVHlgGF5zlje
+         Jvrg==
+X-Forwarded-Encrypted: i=1; AL+hErHIwTCoHxEIM9EmI3Ha1AqvTZEG1TqfYX4bjs/Gu1oz2Tm6mZHoQ1kE3gIBJ6jBn644Zi0p35db/w==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9rQAL8nB5Z+UUrxGwZTtW5gCmeCz31G7Brf3PcSXBSiclzvzVk
+	wmX4N8mQ/eCGbrICEDaAexKJNfPjvYWRMhMdpUj1qCNCedxa4IhLOEm4
+X-Gm-Gg: AZFdTZdvJy1pcf2msaR/brPBCbT08PZo3v47mSA9vpJKpBHQO6hRQz2SnGLSMMXCQV8
+	srLlNXgArDwNlLYVVG6KcmvhiHisG9lxFrvE1Rf0YmPOaUVPmT47am7ASMHJWKRgT/ZJUqXV+5W
+	lJbSHN93d4tPMtPKVRM8fchIsPQB9LKztlsC9Acu3f5M9MiSkAPlAm6DsAzsxSgYbtcqlvooTR2
+	fP2D+UNL5bedyylEjb0gLFl/aO8wSSm2k+mjKN5wgr+NMjZgPi6IaSeDuujSurViKofg6dMdagG
+	0wZ9tES+pmAf9sk6fFCPWqzdsxb2OyyiA+HkGeR/AkOeAbuq4XhnNK9CoiqYYBGMcAzOdvVlBF3
+	f1cfyAEACDIkhF+WCfvmkzDAFH9RLvSk3IeRoBMdQDXBWpOWIxFvn/j/3c+RmRyutKt/AlDupaP
+	wvTiJEN7GeKd8egruyyD1rhROaB4GFMk8Yg9pQf1atLfZ5Lw/mXZnHU4NbvTIjVU56wPi/7uXyY
+	NEtuMs8Mntdb9exKWOMU+DRJ/2x1enMNFlgzzQjWvPaIYVrvr8y/GkdvQxPy1JfZLWTJRPslADw
+	Zcb74AQAYpeFVXockCf+iHom8SAS8w==
+X-Received: by 2002:a05:6512:224d:b0:5bf:d0d5:3b12 with SMTP id 2adb3069b0e04-5c1bc805a72mr11263152e87.42.1795981094205;
+        Sun, 29 Nov 2026 11:38:14 -0800 (PST)
 Received: from [127.0.1.1] ([5.195.0.150])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd043420sm7561895e87.57.2026.11.29.11.32.44
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd043420sm7561895e87.57.2026.11.29.11.38.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 11:32:46 -0800 (PST)
+        Sun, 29 Nov 2026 11:38:13 -0800 (PST)
 From: Jiawen Liu <liu1298662399@gmail.com>
-To: Ulf Hansson <ulfh@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Subject: [PATCH] pmdomain: mediatek: mfg: Handle MT8196 EB clock enable errors
+To: Ulf Hansson <ulfh@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+ Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>, linux-pm@vger.kernel.org,
+ imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] pmdomain: imx: gpc: Abort power-on on reset clock failure
 Date: Sun, 29 Nov 2026 19:25:33 +0000
-Message-ID: <179598033854.2.10041105705350334400.pattern-ext-091.12@gmail.com>
+Message-ID: <179598034233.2.15063208684049946861.pattern-ext-127.22@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-pm@vger.kernel.org
@@ -96,51 +99,104 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-The MT8196 variant can fail to prepare the EB clock if its provider is
-removed after lookup and no managed device link serializes removal
-with probe. mtk_mfg_mt8196_init() ignores the error and reads the
-revision register without acquiring a clock reference. If the read
-returns, the unmatched release can trigger the clock framework's
-already-disabled and already-unprepared warnings when the respective
-counts are zero. Variant initialization then reports success.
+The i.MX6 GPC needs the domain's reset clocks running during power-up
+so reset can propagate to its peripherals. On i.MX6SX, the PU domain's
+GPU clock can fail to prepare when it uses a PLL3-derived parent and
+PLL3 times out waiting for lock on first prepare. The driver still
+requests power-up, disables and unprepares the failed clock, and reports
+success. The unmatched cleanup can trigger clock framework warnings.
 
-Return the clock error before reading the revision register. The
-existing dev_err_probe() path reports and propagates the error. After
-a successful clock enable, release the temporary clock reference after the
-read.
+Abort before issuing the GPC request if clk_prepare_enable() fails.
+Unwind the previously enabled clocks in reverse order, call
+regulator_disable() if the domain supply was enabled, and return the
+original error. Have both DT initialization paths release their clock
+handles and return the error before initializing or registering the
+domain.
 
-Static review verified the error
-and success paths, and the driver object built with arm64 defconfig.
-git diff --check and checkpatch.pl passed. Runtime and hardware
-reproduction were not performed.
+The tool traced the error paths,
+ran git diff --check and checkpatch, and built the ARM i.MX6 GPC object
+with generic PM domains enabled and with PM disabled. Runtime and
+hardware reproduction were not performed.
 
-Fixes: f08e7a4e8d6a ("pmdomain: mediatek: Add support for MFlexGraphics")
+Fixes: 00eb60a8b4f7 ("ARM: imx6: gpc: Add PU power domain for GPU/VPU")
 Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 ---
- drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/pmdomain/imx/gpc.c | 28 +++++++++++++++++++++++-----
+ 1 file changed, 23 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-index 093f8fac2a2cd..a52e71b3912af 100644
---- a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-+++ b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-@@ -597,13 +597,16 @@ static const char *const mtk_mfg_mt8196_regulators[] = {
- static int mtk_mfg_mt8196_init(struct mtk_mfg *mfg)
- {
- 	void __iomem *e2_base;
-+	int ret;
+diff --git a/drivers/pmdomain/imx/gpc.c b/drivers/pmdomain/imx/gpc.c
+index abca5f449a226..d881e4d61a40f 100644
+--- a/drivers/pmdomain/imx/gpc.c
++++ b/drivers/pmdomain/imx/gpc.c
+@@ -101,8 +101,11 @@ static int imx6_pm_domain_power_on(struct generic_pm_domain *genpd)
+ 	}
  
- 	e2_base = devm_platform_ioremap_resource_byname(mfg->pdev, "hw-revision");
- 	if (IS_ERR(e2_base))
- 		return dev_err_probe(&mfg->pdev->dev, PTR_ERR(e2_base),
- 				     "Couldn't get hw-revision register\n");
+ 	/* Enable reset clocks for all devices in the domain */
+-	for (i = 0; i < pd->num_clks; i++)
+-		clk_prepare_enable(pd->clk[i]);
++	for (i = 0; i < pd->num_clks; i++) {
++		ret = clk_prepare_enable(pd->clk[i]);
++		if (ret)
++			goto disable_clks;
++	}
  
--	clk_prepare_enable(mfg->clk_eb);
-+	ret = clk_prepare_enable(mfg->clk_eb);
-+	if (ret)
-+		return ret;
+ 	/* Gate off domain when powered down */
+ 	regmap_update_bits(pd->regmap, pd->reg_offs + GPC_PGC_CTRL_OFFS,
+@@ -126,6 +129,14 @@ static int imx6_pm_domain_power_on(struct generic_pm_domain *genpd)
+ 		clk_disable_unprepare(pd->clk[i]);
  
- 	if (readl(e2_base) == MFG_MT8196_E2_ID)
- 		mfg->ghpm_en_reg = RPC_DUMMY_REG_2;
+ 	return 0;
++
++disable_clks:
++	while (i--)
++		clk_disable_unprepare(pd->clk[i]);
++	if (pd->supply)
++		regulator_disable(pd->supply);
++
++	return ret;
+ }
+ 
+ static int imx_pgc_get_clocks(struct device *dev, struct imx_pm_domain *domain)
+@@ -191,8 +202,11 @@ static int imx_pgc_power_domain_probe(struct platform_device *pdev)
+ 	}
+ 
+ 	/* initially power on the domain */
+-	if (domain->base.power_on)
+-		domain->base.power_on(&domain->base);
++	if (domain->base.power_on) {
++		ret = domain->base.power_on(&domain->base);
++		if (ret)
++			goto put_clocks;
++	}
+ 
+ 	if (IS_ENABLED(CONFIG_PM_GENERIC_DOMAINS)) {
+ 		pm_genpd_init(&domain->base, NULL, false);
+@@ -207,6 +221,7 @@ static int imx_pgc_power_domain_probe(struct platform_device *pdev)
+ 
+ genpd_err:
+ 	pm_genpd_remove(&domain->base);
++put_clocks:
+ 	imx_pgc_put_clocks(domain);
+ 
+ 	return ret;
+@@ -375,7 +390,9 @@ static int imx_gpc_old_dt_init(struct device *dev, struct regmap *regmap,
+ 			if (ret)
+ 				goto clk_err;
+ 
+-			domain->base.power_on(&domain->base);
++			ret = domain->base.power_on(&domain->base);
++			if (ret)
++				goto put_clocks;
+ 		}
+ 	}
+ 
+@@ -394,6 +411,7 @@ static int imx_gpc_old_dt_init(struct device *dev, struct regmap *regmap,
+ genpd_err:
+ 	for (i = 0; i < num_domains; i++)
+ 		pm_genpd_remove(&imx_gpc_domains[i].base);
++put_clocks:
+ 	imx_pgc_put_clocks(&imx_gpc_domains[GPC_PGC_DOMAIN_PU]);
+ clk_err:
+ 	return ret;
 -- 
 2.34.1
