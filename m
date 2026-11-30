@@ -1,58 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796026335;
-	b=X2r9mzE9GHCtAnJLFye5AGpCLiN8ySfdu0vkyCMOi3tVvhk4uMLnLscYORUVRP8buvXe
-	 s8hOg/I4o0Mog0ZWTUeO8EVFBvMEiGjrHAtH6bfGBNfrZSYHfzAk3ks7/+qqlj62oy2lq
-	 zwxHWFzbmsB7kAMG/UF9PYOIF+v60FhmmhjOaArMNLkLFpy3sfsqpgKoIU0WEOywYDVdD
-	 Q20nw+qY9V6nLZni0BlEXsCSAGwii4it7Akzp2OPHWPy6mlxQwbv1bcdUtjOlQBJK4KHa
-	 ynl6BoaFiGqWPl7YVaMtPStN+ZrVbr7uHlwtFnqiWxHv8X8hd611nEdpxxOGe+RfH3g==
+	t=1796027012;
+	b=ekU/5+9NQzC1fBdfquhrtYEoxrYr6T162Y2fVJlH6BIr2UMq4CFd0HHdnB13WzaIBf5s
+	 mdvmnfSlBjkchCdwm77qgatH4/tUYSKv958+XZVxe7OGlnIDuhcs8sw/WtfvtNQ2EMh5e
+	 yhNADz1bRskfj20cMZsu/S7jkWseD4Izsh3nMwIeS9Zrv7m7GjV4VsWrCUoQ+eBq2+MUQ
+	 oEzKnIHT87MGwPsYybsJ3D85roKoGsuY2L38FcDl7LOcy0ZeuWuX/2Q3zL4aiEMMNVsaO
+	 b7hdyEzVFqJTHMNpLFYXRjvnphYrHoFN0IEtBsdE9dxeUwOEZqax0ZstuNOwf9SPoDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796026335;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=YCAOOT6jueu3coF3rAZC/azRz8me6PnsN16JRst1ad4=;
-	b=xuKQKnR5l1d4YYEMhmuABtSCynxLAEsLCXxTJLgUBudpeRYc77viVlC2fej8kYvlpaLN
-	 ZHrhCuKNWZtxZsS5JmktFYW0joqOHbvleW7u+WkAxQQta2s2d842KbEyb46qHb1LmP2WL
-	 +KhxhaXWs/yESJmfa+iyBycIi0MTzBUKFajIku7SVyW10JS8cZSdKGn3kLSZDuPVH7nw9
-	 w7T6V20ZdZPZ9RoJPC5GP3WCB+SS8gdZErZP6eqhN95Cc5sBRfORbzb4BRf2A6weZN2D7
-	 OI4R+UI1idaIRHG7zBD6UdI6vh4IFzJvkz+S+lm12x4gKufbacQhgMx/yrHjy+SCMBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027012;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=e1QE24q17l7ddvwJ4c14esYoVC5GNFKLbiMkUIAlZA0=;
+	b=0ybKnD0DHcWphUGNbJ2tqk0UEkDVnxDluXGgHlHf22dn+kO1H7M8f8SH9bcUs/jpaq1Y
+	 BTmFp6ibfiI3xqoBPlgX1c6FLPDUkzJi4iWWkbv7jjn5CCqdN7nyS0VzoGy64uT5Q1MIV
+	 p4U/Keb1+gxwjATrNz2EB5b4h47pQRyq1c32txg2NQJNxAJQtisWF7C8wNzD6SBHX8SKd
+	 uQJqMvYmMyrul7y+WSgWYCPz+B10X2lEaVc77uIJQ6gWMC8FLwde4kV+k0MYdF1NnIPPf
+	 OsGhuypct8df9ZT4ZOqinhx0eWRcnepXnTyMoCvVuguDdvq32c/H0dvZZWpbjjbU+Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=rFNanj8n;
-	arc=none smtp.remote-ip=113.46.200.225
-Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DUFUtm8l;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h51puMR1;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7713D606A325;
-	Mon, 30 Nov 2026 08:12:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7713D606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36765606A330
+	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 08:23:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36765606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=rFNanj8n
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=YCAOOT6jueu3coF3rAZC/azRz8me6PnsN16JRst1ad4=;
-	b=rFNanj8nTiSb6IXfeCNcEyU8kn+YQZ1uPwNqdTzgoeP91wxd90ZjpTClgPEcZUXzsBQYFne3U
-	KHitr4uSvu0lqFquuLEQUxD2ExyVhay1pRB4unu2ZF2SyOHWqQ63J/Y5kKmwumabCLyeNoINGWo
-	3kFHVKMpE7UodYVmJCCQlxw=
-Received: from mail.maildlp.com (unknown [172.19.163.163])
-	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jdGvR1wFkz1K99h;
-	Mon, 30 Nov 2026 16:11:47 +0800 (CST)
-Received: from kwepemr200004.china.huawei.com (unknown [7.202.195.241])
-	by mail.maildlp.com (Postfix) with ESMTPS id 4C1804057A;
-	Mon, 30 Nov 2026 16:12:08 +0800 (CST)
-Received: from [10.67.121.62] (10.67.121.62) by kwepemr200004.china.huawei.com
- (7.202.195.241) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 30 Nov
- 2026 16:12:07 +0800
-Message-ID: <744b868b-55af-4a12-86a8-f4fd5d132e6a@huawei.com>
-Date: Mon, 30 Nov 2026 16:12:06 +0800
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DUFUtm8l;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h51puMR1
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5GW7x1298950
+	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 08:23:30 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	e1QE24q17l7ddvwJ4c14esYoVC5GNFKLbiMkUIAlZA0=; b=DUFUtm8lUnPDm3wJ
+	yB1pJ53flkc2m6v1AUL5GoGIkPFIF6V7HdSyjtyo7aivHfYFLo6Zdf1sc7rwMr5/
+	t4yzTrR6k++VouvCfgi0gaPn18uZ9ePrbuGFcRJpOkSV+6jjF0bu/1WGEj8jQTJ5
+	vAqd0PplUXRM+oNaXWUqWI+fOmbkfVMbYigQxh1JSsgDPQVR/7eqWsK4yF819LCD
+	KZ5QZWXUp7O6nA+MkxlHMuCUM8xh+rAbrxMmer9AUMy1Eb3i6kJK5sozRIII/I0C
+	j/aUZj7LG8xeQo9lQxcobi9PULBIBaLbafVYeVmssWhWfV7dqQvjAe12viM3HvRu
+	qHgk/Q==
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7qb7db0y-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 08:23:30 +0000 (GMT)
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cdd4dafdcf3so4055493a12.2
+        for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 00:23:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796027009; x=1796631809; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e1QE24q17l7ddvwJ4c14esYoVC5GNFKLbiMkUIAlZA0=;
+        b=h51puMR1bym+dxgZe1md/CNFTL8gNinQ/4aV5Er9OeN7nSvZvnh3/QKbi2u4LoMACU
+         s00SVGhxv9mkwuryDY3A7NChqhrXmXtgKBxHRqrPghx/msR5jpfZ3l7h4WqUIMwVLanC
+         CAVHop6D9OxF7ihoV5pRFZ5tR7bimBwPxJ42gAPKQXItEo/ynYBSqeu0Yo40Ed2QKduo
+         /30Gmm3u52CLN0NRcNay/2uPe6H3khMrDATn9dEQ/2jpwU3OI6D2BUSzEbrEeEYyJ1ln
+         rfDO2TCOaF7Q7zUCDKj2zxVEYhAyPDjIVXYMs0vIIraLhHOdFt8HOVhEkKy6c0GzkAzr
+         zktA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796027009; x=1796631809;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=e1QE24q17l7ddvwJ4c14esYoVC5GNFKLbiMkUIAlZA0=;
+        b=KP42xLVXp5zA5s7g075J7YCfgCftymU//DVam2Tr33fGJPhl+P83K/KLmAF9KlEkN4
+         N+z/4dI1eaDntPfy642pAnBQElcjxmoLGeWq+0o9jbHlWJc/IGwO0lUsWotlUBVM29X0
+         XL1pIqIHVNMTylxTqCmAJu0c2n6nr4kxujT7wAklvuz0GNPXqBta0FbcSnfpGT4x3yCs
+         ke9wcJHiy68HkA5uzFqTHyj9Y0+VqfVbWE9RiJlO7fuJDFHhTimVvzDxN4tFRHwpqQtd
+         lQZPMnLxZkvNJATehJlSSEzz6NZEiKhzsTOyV1z3+C/SZMdP37pPttr1KaTnyFvhH8nM
+         nGZg==
+X-Gm-Message-State: APuU4Z98ZvcJFWo7ES7wEZ5uvqL3qQAjFoObMwVdlhYkIdmhiI9L+DLy
+	pBv0Yvf04RzcgzA0i5dqZKLkME1BVf/Dbvpell4HMYBVfO6Vf1MvB/fBfiscQs/BSRw1on1uWpn
+	AQ41fChgiQ0z41WGoUiFQI4OmNR40i8jPWbv6RYMOwzOHJfDNw3ZabL1q/KHLvrPLb1mQXaqt
+X-Gm-Gg: AZFdTZeTHCRT0xqSuSX4JTduY3v/BDc0aYQoxwrtUXx8e7rbZC+ZuPZTW46PwA5lPWX
+	exi69avfFN/YAOpKIS1UxcnAvnJ2aIZ4jSyl0I1ddYvbArVMn4Jn3OAq341meysp9vIlA9f62+b
+	1GKLB2a3+o42cWUltaJKNkqOWd42lLH7HLh4tQSQO8eT+sqLaEjN+r0tuBi8cl8sgCbL8F/vLvL
+	U1rj5Q4FGUTe1oCXdAmHSMVHph4V/EjqncQaMGJYUgThX09zVJwuIOQY1rqT9uUE6XmsBx96JdZ
+	xpWqortaw92ygQpKQiYj/um7uASAA/ffpS3Cv43Zdo72fEdJ94rDYKnIOUuZHIl9eAVDyObOL4R
+	wD2JzQ3ut1T60SU7O3MfBzAacoqxpcks+9V0B0v1v3858mU/NL9OOpf1FGT9bcYBiG4MUKOhz2y
+	0a5sLBKuUUO/d55QfSEQwAd+E7uhn3JCrFlSOIecLswNUn
+X-Received: by 2002:a05:6a20:6a0e:b0:3de:b120:bba0 with SMTP id adf61e73a8af0-4014d4579acmr38280470637.36.1796027008957;
+        Mon, 30 Nov 2026 00:23:28 -0800 (PST)
+X-Received: by 2002:a05:6a20:6a0e:b0:3de:b120:bba0 with SMTP id adf61e73a8af0-4014d4579acmr38280448637.36.1796027008468;
+        Mon, 30 Nov 2026 00:23:28 -0800 (PST)
+Received: from [10.133.33.226] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d05782asm16640183a12.24.2026.11.30.00.23.26
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 00:23:28 -0800 (PST)
+Message-ID: <e3b35f70-bfee-4308-8794-6f23a1a2f460@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 16:23:24 +0800
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -63,146 +115,111 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4] cpufreq: Keep global boost enabled after partial
- enable
-To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>, "Rafael J . Wysocki"
-	<rafael@kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>
-CC: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, Christian Loehle
-	<christian.loehle@arm.com>, Ananthu C V <ananthu.cv@oss.qualcomm.com>, Pierre
- Gondois <pierre.gondois@arm.com>, <linux-pm@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>
-References: <20261127060407.732709-1-jiangtianfeng@linux.alibaba.com>
- <20261127090513.910723-1-jiangtianfeng@linux.alibaba.com>
-From: Pengjie Zhang <zhangpengjie2@huawei.com>
-In-Reply-To: <20261127090513.910723-1-jiangtianfeng@linux.alibaba.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
+Subject: Re: [PATCH] cpufreq: rcpufreq_dt: avoid dangling policy->freq_table
+ on init error
+To: Bilal Hashim <AeeSec@126.com>, Viresh Kumar <viresh.kumar@linaro.org>,
+        "Rafael J . Wysocki" <rafael@kernel.org>
+Cc: linux-pm@vger.kernel.org, rust-for-linux@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+References: <20261127124018.972-1-AeeSec@126.com>
+Content-Language: en-US
+From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+In-Reply-To: <20261127124018.972-1-AeeSec@126.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- kwepemr200004.china.huawei.com (7.202.195.241)
+X-Proofpoint-ORIG-GUID: RtzWfdepIduoiqOwd-HCWKoDvllkvkWC
+X-Proofpoint-GUID: RtzWfdepIduoiqOwd-HCWKoDvllkvkWC
+X-Authority-Analysis: v=2.4 cv=VaBir1p9 c=1 sm=1 tr=0 ts=6b0d3282 cx=c_pps
+ a=rz3CxIlbcmazkYymdCej/Q==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=gnbuhwpKAAAA:8 a=9PHvzMhqFhntmdE_RmMA:9 a=QEXdDO2ut3YA:10
+ a=bFCP_H2QrGi7Okbo017w:22 a=HL_VsaX-4L8esMsM0cMV:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzMyBTYWx0ZWRfXwd60wFiGXHiu
+ HqN41NHnLpuqLRSrzC8YQkmTP+6KvHrKKrH3MOvmPtjIO+YzNe5BdC+z8IHBH5DPwBE/a/32C2+
+ 2fQNUUZfEXThSnra1jGjT2iUX4C3Qjw=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzMyBTYWx0ZWRfX0alwEhDX6WhV
+ 0Kh0HAe9GFyEaf+AHkFBuJ/IY49BZzvNtKHqVT0qjqr+UfSLie7/5OfVYpR/E6tIOCCD+wBxX7q
+ 97gz7NKOil4pyWcn/ZPNga9XVm4WZWk+YWjK4r4n/KllIihJCE0/PijvLEcDGsJ0pYRl4foWDfE
+ hT7NO0uqLIewl4bNU9GHZTH8W2QmeoFln98oFXG6CAA0b93/XIYJ8GTX6C5F2M92CGmGnXAAqwI
+ NTofjUibjeSDF/S/snxnhho8U31rXOAwNfSIZVw6U4N3qCtU/fdrxaSmwWWRvIxLrtLdnIr3nb/
+ d8K/4aG8FQ/EMox5tHpHb1nYRiukXVPScIm4/zrcMf4JFDyrJ+Zk4hc+myLejUuPgSUEbvx2+4s
+ /9OYXTSOFH5+R4JuFTCeMHHviMO7zH/ZyXNLjCOVatz22rQSulJLo0agKA68w94x4AKy+1+HxJ3
+ XwIX2ZBVH8W07ffYP7Q==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 clxscore=1015 priorityscore=1501 suspectscore=0
+ bulkscore=0 phishscore=0 malwarescore=0 adultscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300033
 
-Hi Jiangtian,
+On 11/27/2026 8:40 PM, Bilal Hashim wrote:
+> In CPUFreqDTDriver::init(), policy.set_freq_table(&freq_table) stores a
+> raw pointer to `freq_table` inside `policy->freq_table` before
+> policy.set_clk() and Arc::new() are called.
+> 
+> If either policy.set_clk() or Arc::new() fails, Rust drops `freq_table`
+> (freeing it via dev_pm_opp_free_cpufreq_table()), while the C cpufreq
+> core's `out_clear_policy:` error path in cpufreq_online() only clears
+> `policy->cpus` and does not reset `policy->freq_table`. When a policy is
+> reused on subsequent CPU online attempts, `policy->freq_table` retains a
 
-On 11/27/2026 5:05 PM, Jiangtian Feng wrote:
-> When global boost is enabled from the disabled state, a failure after
-> one or more policies have been updated successfully currently restores
-> the global flag to 0 without rolling back those policies. This leaves
-> them locally enabled, with their boost-related driver/QoS updates
-> retained, while the global flag rejects per-policy sysfs writes.
->
-> Keep the global flag enabled if at least one policy_set_boost() call
-> succeeded, while preserving the existing error return path. Global
-> boost = 1 grants permission to boost; it does not require every policy
-> to have boost enabled. The mixed per-policy state is therefore valid
-> and individual policies remain accessible through per-policy sysfs.
->
-> Restore the previous global state on disable and when no policy was
-> enabled successfully. After a partial enable, keep global boost enabled
-> so users can repair individual policies through sysfs. Do not roll back
-> earlier policy updates.
->
-> Qoder, an AI coding assistant, helped analyze the issue, develop the fix
-> and state matrix, and draft this description.
->
-> Fixes: 218a06a79d9a ("cpufreq: Support per-policy performance boost")
-> Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+This should not be a real issue: a policy whose ->init() fails is freed
+by cpufreq_online() right away and is never reused, so nothing
+dereferences the stale policy->freq_table.
+
+If kept as a cleanup, please reword the commit message, drop the "reused
+policy" claim, and consider handling policy->clk in a similar way.
+
+
+> dangling pointer to freed memory.
+> 
+> Allocate the `Arc<CPUFreqDTDevice>` before installing `freq_table` into
+> `policy` so that `policy->freq_table` is only set once `init()` cannot
+> fail.
+> 
+> Signed-off-by: Bilal Hashim <AeeSec@126.com>
 > ---
-> A failed write of 1 can leave the global flag readable as 1 when at
-> least one policy was enabled successfully. The write still returns an
-> error, and the resulting mixed per-policy state remains valid and locally
-> repairable.
->
-> Changes in v4:
-> - Drop the RFC prefix after review and add Zhongqiu's Reviewed-by.
-> - Remove the human-review/DCO-process note from the posting.
-> - No code changes from v3.
-> - Link: https://lore.kernel.org/linux-pm/20261127060407.732709-1-jiangtianfeng@linux.alibaba.com/
->
-> Changes in v3:
-> - Correct the changelog and comment to describe restoration on disable
->    or when no policy was enabled successfully, and local repair after a
->    partial enable.
-> - No code-logic change from v2.
-> - Link: https://lore.kernel.org/linux-pm/20261127014937.413500-1-jiangtianfeng@linux.alibaba.com/
->
-> Changes in v2:
-> - Remove goto/out_err from the function using cleanup guards.
-> - Simplify the restoration condition to !state || !policy_success.
-> - Link: https://lore.kernel.org/linux-pm/20261126110903.3747240-1-jiangtianfeng@linux.alibaba.com/
->
-> No normal in-tree trigger for the partial-enable sequence has been
-> identified. Same-state global writes already provide a resynchronization
-> mechanism. The same-state disable/resync failure noted by Zhongqiu is
-> left for separate discussion instead of expanding this patch.
->
-> Validation (unchanged code from v3):
-> - mainline ARM64 defconfig build of the complete Image
-> - checkpatch.pl
-> - eight-case old-global/request/success state matrix
-> - independent static control-flow and locking review
->
-> NOT_RUN:
-> - runtime fault injection or reproduction with multiple policies
-> - global/local concurrency, hotplug, lockdep or KCSAN testing
-> - CPPC, SW frequency-table, ACPI or AMD hardware frequency/QoS testing
->
->   drivers/cpufreq/cpufreq.c | 12 +++++++++---
->   1 file changed, 9 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-> index 4332cb114070..57f1874e087a 100644
-> --- a/drivers/cpufreq/cpufreq.c
-> +++ b/drivers/cpufreq/cpufreq.c
-> @@ -2887,6 +2887,7 @@ static int cpufreq_boost_trigger_state(int state)
->   	struct cpufreq_policy *policy;
->   	unsigned long flags;
->   	bool boost_enabled;
-> +	bool policy_success = false;
->   	int ret = -EOPNOTSUPP;
+> --- a/drivers/cpufreq/rcpufreq_dt.rs
+> +++ b/drivers/cpufreq/rcpufreq_dt.rs
+> @@ -134,15 +134,13 @@ impl cpufreq::Driver for CPUFreqDTDriver {
+>               .set_transition_latency_ns(transition_latency);
 >   
-
-I agree with treating global boost as permission. When global boost
-is 0, boost must be disabled for every active policy. When it is 1,
-each boost-capable policy can have boost enabled or disabled
-individually. Policies without boost support remain disabled.
-
-Under that model, global boost can be 1 even when no active policy
-supports boost. Since 77cf053b041f, writing either 0 or 1 to the
-global knob returns -EINVAL in that case. This can happen on CPPC
-systems with no boost-capable policy, or when all boost-capable
-policies are offline.
-
-Initializing ret to 0 in cpufreq_boost_trigger_state() would let
-the core record the requested global setting and return success
-for either write in this case. Errors from policy_set_boost()
-would go through the failure handling in your patch.
-
-Thanks,
-Pengjie
-
->   	guard(mutex)(&cpufreq_boost_mutex);
-> @@ -2911,6 +2912,8 @@ static int cpufreq_boost_trigger_state(int state)
->   		ret = policy_set_boost(policy, state);
->   		if (unlikely(ret))
->   			break;
+>           let freq_table = opp_table.cpufreq_table()?;
+> -        // SAFETY: The `freq_table` is not dropped while it is getting used by the C code.
+> -        unsafe { policy.set_freq_table(&freq_table) };
+>   
+>           // SAFETY: The returned `clk` is not dropped while it is getting used by the C code.
+>           let clk = unsafe { policy.set_clk(dev, None)? };
+>   
+>           mask.copy(policy.cpus());
+>   
+> -        Ok(Arc::new(
+> +        let data = Arc::new(
+>               CPUFreqDTDevice {
+>                   opp_table,
+>                   freq_table,
+> @@ -151,7 +149,12 @@ impl cpufreq::Driver for CPUFreqDTDriver {
+>                   _clk: clk,
+>               },
+>               GFP_KERNEL,
+> -        )?)
+> +        )?;
 > +
-> +		policy_success = true;
->   	}
+> +        // SAFETY: `data` owns `freq_table` and will not be dropped while in use by the C code.
+> +        unsafe { policy.set_freq_table(&data.freq_table) };
+> +
+> +        Ok(data)
+>       }
 >   
->   	cpus_read_unlock();
-> @@ -2918,9 +2921,12 @@ static int cpufreq_boost_trigger_state(int state)
->   	if (likely(!ret))
->   		return 0;
->   
-> -	write_lock_irqsave(&cpufreq_driver_lock, flags);
-> -	cpufreq_driver->boost_enabled = boost_enabled;
-> -	write_unlock_irqrestore(&cpufreq_driver_lock, flags);
-> +	/* On failure, restore old state unless partial enable needs local repair. */
-> +	if (!state || !policy_success) {
-> +		write_lock_irqsave(&cpufreq_driver_lock, flags);
-> +		cpufreq_driver->boost_enabled = boost_enabled;
-> +		write_unlock_irqrestore(&cpufreq_driver_lock, flags);
-> +	}
->   
->   	pr_err("%s: Cannot %s BOOST\n",
->   	       __func__, str_enable_disable(state));
+>       fn exit(_policy: &mut cpufreq::Policy, _data: Option<Self::PData>) -> Result {
+> 
+> 
+
+
+-- 
+Thx and BRs,
+Zhongqiu Han
