@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036264;
-	b=z0DbulGmBu4ZVtpKD4nyz+oSv5rEzAzTG2s5/tTQy2j+xCQEZWlEDVE7Kj/o3hF/taxd
-	 hhr69J550XlQDzzx1pZjvDg2Vss5c8UhvPr6nYADCOhtzKmvubK2YxnBR5gnrOcN5F2Gi
-	 Ei6dgg/H7BELKbW3M6ixMwiefQUib7JgEGYKXPnj8okHMMs9hYapNZFWhZX+rmC/vqiV4
-	 vKeDcIK/lXfZ70olTxm+z0Ebte12frifTU2yGNqoDq7rdzguED/eYy7GIb4X4nPrRENnU
-	 Yjjwf3ID3/Uu2xohy/GCzGMqenhk5hlUekbXJDm3WzFeXIwsF5mShhppSfBkFl5e5BA==
+	t=1796036267;
+	b=uySv6pPNnnaAMRW53XvLidGDy0hjvKXd2uJmiw+Fff2y6KBfcPav1rtrD9i1VoXvVHZa
+	 5j3I6tnRFuFnsl5bpw7hVqs1JG6qtkVVILwQ68bnLPygHvagnP0HyAthZTSyNToG1YiKh
+	 8omhMJ5ByL3aT+lWu8pNJBulDI5rMQ9bw67W/SkV1TNuBgVV/gOQj3RMTdyZZQ+NyHkm8
+	 +d111r+QCSfB+oZGpyHTODNgTcxsf23nQ3/tnbHMwPlrvSuHxrjT1dVZnWYKprextYtt7
+	 sPiZvulWIgNq8NgoODlwJ0s0OQ+YfDUiEjj2iq4h5rZgN9pefdloY2ZrEAyGOO61oVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036264;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036267;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=mz+NEnAs6uQBgMWOdazpCakjoyugTKKM75uyBMs8QP4=;
-	b=cDYKJmeAUd7439R0OcajUhVbLlqg9vb734nS9jUEGm4JCnE56tEbUaNm+mh0XZT2xskJ
-	 zrBOpqRYrnA5q+P7ulkA5nx2/3kRxFHsl2EWT/SwCmGHL2uIQdAOdckFMgkRUAAu9No/Q
-	 EnP2OGWE5PAlMgVE2yvJNy/LNNX+pwsi/5UzYP4dyFMXhY58+rnB2RK7P4WqBsH7Kd4xi
-	 OgJbzCPZznqpXcLbdpXdZb9M59APgAxzFp/n6K9Kbo6wIOqe79HK4ctKcZNNuFTkSiLS+
-	 51j8n7LP4wbBJcybimlBfk9rvxrsYPDwafpK85y8H/i4tAfGy4aMIb0Rau48jhPeTdw==
+	bh=qSzA1I+G1w38RYiMpHbXj1otXNOlAtuFKdNmWNGupWc=;
+	b=vhtbG8OFSq4+i2hXNAHxNw4rb3l98OiuEUQJPs/w5bIy0yUjDajGe0r0DoboxC+dopGp
+	 DP51XUVIpkKuXTu4iOs50L43OaNKyvOnhKawgIMS3vkXd5ysBHl3BNiKLiWbkjXWBDsQH
+	 vVcHnYHU93dMZLY84P0efo3h5zU+mHwuNMJhklziqLbAP1fEMAGUZhlWlaPcUmpovzwVC
+	 79FShrH6ugVyoTOAvIQfFPHnirn5g5TWtMjVR2ZmRo6JDwK+mJ89d8Ng+QAG9PmqLKz7G
+	 VYAkX3LqoIJ8Fju6oP8FnMcqzO3Qf24iqSAeg75AafxMpxVEU+rk6No2sr5D7dGn4ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AK88dWMy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AcKsI9mB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E913606A334;
-	Mon, 30 Nov 2026 10:57:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9916C606A331;
+	Mon, 30 Nov 2026 10:57:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AK88dWMy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B05371F00899;
-	Mon, 30 Nov 2026 10:57:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AcKsI9mB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2AB31F00A29;
+	Mon, 30 Nov 2026 10:57:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796036263;
-	bh=mz+NEnAs6uQBgMWOdazpCakjoyugTKKM75uyBMs8QP4=;
+	s=k20260515; t=1796036266;
+	bh=qSzA1I+G1w38RYiMpHbXj1otXNOlAtuFKdNmWNGupWc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=AK88dWMyBfZA5/5CCWUiPfB/w1VWvCxFjjGV0IjAhRk87O/ptwqDNHpWrusbw9wPP
-	 jY94xZpt69iUolJI+pVpMgSImWnJFSpVyUUCL+siu8gPrquyCmKKGxfc8WjthdHDHZ
-	 vQwJtanHh+m54Z7SQthFh7VegHsy6rtQ4JHczLWaeY1dDmAmg6K+/zulHcBeBtU3u/
-	 7xzobdva7r83eaPvu7vkrduu8br5JZ/gYx6tbq1I+D4Y07fO8Z7F2cIMjIZQuC6p4R
-	 BZsB+Q0Y7oN32B0wZVd8ky609wSRFMUWizfb3SSnXqxBAkJMarFSnuNmhEeNDRd64B
-	 tDdrSd8+t5eaw==
+	b=AcKsI9mBikpVaO3AlvKNKtYxHzcWG9Edd1DGPe/9Zw4nFW1ijpqPQ70/ANbO083bn
+	 uMtkKyJLGcceUbOrQ58DizttfnFos97U3ddhbMUJAnqHNOocTN12ZjLXbsr+nqlr1c
+	 aTFhwv/JnEsC3p08dHaaDEJ9a43pM9y9eC4k29q/zBe5jhQouD5xt4SY8qZsipnPra
+	 jpdCDW9IFvu+IcoztKX8ZcNHuAbtophw38gu/v70uZvg4hH+sU6eBe5pQcq66ewDux
+	 GrPy4mLrSVU9nexN2ybEyuyuCiT0eqi2c7pHahzNgbRnqdn1ozw4cgP9PYiS2ybkRB
+	 YN4x+LG0JvYgg==
 From: Joshua Crofts <crofts@kernel.org>
-Date: Mon, 30 Nov 2026 11:57:37 +0100
-Subject: [PATCH v4 1/2] PM: runtime: add additional suspend/resume metrics
+Date: Mon, 30 Nov 2026 11:57:38 +0100
+Subject: [PATCH v4 2/2] PM: runtime: add debugfs entry for
+ pm_runtime_summary
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-pm-runtime-summary-v4-1-154a4c079ea7@kernel.org>
+Message-Id: <20261130-pm-runtime-summary-v4-2-154a4c079ea7@kernel.org>
 References: <20261130-pm-runtime-summary-v4-0-154a4c079ea7@kernel.org>
 In-Reply-To: <20261130-pm-runtime-summary-v4-0-154a4c079ea7@kernel.org>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
@@ -65,155 +66,123 @@ To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
 Cc: linux-pm@vger.kernel.org, driver-core@lists.linux.dev, 
  linux-kernel@vger.kernel.org, Joshua Crofts <crofts@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796036261; l=5094;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796036261; l=3387;
  i=crofts@kernel.org; s=20260422; h=from:subject:message-id;
- bh=fZLjxKPybE+MLdXvZ23UXwnmC2sY0eWzcu/AHhWEiIo=;
- b=jaruangq5rDVPcpDb+u/eBHOmM3j0Hg3QBzvGqd+4ozCdS6oYDxGQ9iI+Aa6ONqzU3sD8imwi
- FF50IfNpwdKCiXfrMkI9Af9e629hzbqkYx06RkM5yJ89CZm/ZbpT52J
+ bh=T84dSMHu6qChOVgVNukZ2I3By8UNsT6vNc+zEF1Xw5E=;
+ b=YISc660vhK3EHV6cZM+nHV0aYRfU9hSD2kmMlHRkpzUb5kwG61B/ForzNveaVDCl3TCz/yTqa
+ /DLR6MO00WFDznqdNGPfmV7zgfZB9UckSidHX24GygT8SImZv/4f7Ny
 X-Developer-Key: i=crofts@kernel.org; a=ed25519;
  pk=Xd+UVoRPiiI0K3LHQ2XIcXmO0jvVuFTv9eTx3lgBphI=
 
-The current implementation only logs the total accumulated time a device
-spends in suspended or active states.
-
-Add tracking for the following metrics, which will be available through
-debugfs:
-- resume_count: number of successful transitions to active
-- suspend_count: number of successful transitions to suspended
-- last_suspended_time: duration of the most recent sleep cycle (ns)
-- min_suspended_time / max_suspended_time: shortest and longest sleep
-  cycle durations to help detect power thrashing (ns)
+Add a debugfs entry for showing the runtime statistics for devices with
+PM runtime enabled.
 
 Signed-off-by: Joshua Crofts <crofts@kernel.org>
 ---
- drivers/base/power/runtime.c | 65 ++++++++++++++++++++++++++++++++++++++++++++
- include/linux/pm.h           | 18 +++++++++++-
- 2 files changed, 82 insertions(+), 1 deletion(-)
+ drivers/base/power/runtime.c | 86 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 86 insertions(+)
 
 diff --git a/drivers/base/power/runtime.c b/drivers/base/power/runtime.c
-index 4e9c23059a40..5b010abede5d 100644
+index 5b010abede5d..ae475da01e03 100644
 --- a/drivers/base/power/runtime.c
 +++ b/drivers/base/power/runtime.c
-@@ -103,11 +103,74 @@ static void update_pm_runtime_accounting(struct device *dev)
- 		dev->power.active_time += delta;
+@@ -12,6 +12,8 @@
+ #include <linux/pm_runtime.h>
+ #include <linux/pm_wakeirq.h>
+ #include <linux/rculist.h>
++#include <linux/debugfs.h>
++#include <linux/seq_file.h>
+ #include <trace/events/rpm.h>
+ 
+ #include "../base.h"
+@@ -2205,3 +2207,87 @@ bool pm_runtime_need_not_resume(struct device *dev)
  }
  
-+#ifdef CONFIG_DEBUG_FS
-+static void rpm_account_suspend(struct device *dev)
+ #endif /* CONFIG_PM_SLEEP */
++
++#if defined(CONFIG_DEBUG_FS) && defined(CONFIG_PM_SLEEP)
++static void rpm_summary_show_dev(struct device *dev, void *data)
 +{
-+	if (dev->power.active_sleep)
++	struct seq_file *s = data;
++	unsigned long flags;
++	u64 active_time, suspended_time;
++	u64 last_sleep, min_sleep, max_sleep;
++	u64 resumes, suspends;
++	const char *status_str;
++	bool enabled;
++
++	spin_lock_irqsave(&dev->power.lock, flags);
++
++	enabled = pm_runtime_enabled(dev);
++	if (!enabled && !dev->power.resume_count && !dev->power.suspend_count) {
++		spin_unlock_irqrestore(&dev->power.lock, flags);
 +		return;
++	}
 +
-+	dev->power.suspend_time = dev->power.suspended_time;
-+	dev->power.suspend_count++;
-+	dev->power.active_sleep = true;
++	update_pm_runtime_accounting(dev);
++
++	switch (dev->power.runtime_status) {
++	case RPM_ACTIVE:
++		status_str = "active";
++		break;
++	case RPM_SUSPENDED:
++		status_str = "suspended";
++		break;
++	case RPM_SUSPENDING:
++		status_str = "suspending";
++		break;
++	case RPM_RESUMING:
++		status_str = "resuming";
++		break;
++	default:
++		status_str = "unknown";
++		break;
++	}
++
++	active_time = dev->power.active_time;
++	suspended_time = dev->power.suspended_time;
++	resumes = dev->power.resume_count;
++	suspends = dev->power.suspend_count;
++	last_sleep = dev->power.last_suspended_time;
++	min_sleep = dev->power.min_suspended_time;
++	max_sleep = dev->power.max_suspended_time;
++
++	spin_unlock_irqrestore(&dev->power.lock, flags);
++
++	do_div(active_time, NSEC_PER_MSEC);
++	do_div(suspended_time, NSEC_PER_MSEC);
++	do_div(last_sleep, NSEC_PER_MSEC);
++	do_div(min_sleep, NSEC_PER_MSEC);
++	do_div(max_sleep, NSEC_PER_MSEC);
++
++	seq_printf(s, "%-32s %-12s %8llu %8llu %12llu %12llu %10llu %10llu %10llu\n",
++		   dev_name(dev), enabled ? status_str : "disabled",
++		   resumes, suspends, active_time, suspended_time,
++		   last_sleep, min_sleep, max_sleep);
 +}
 +
-+static void rpm_account_resume_complete(struct device *dev)
++static int pm_runtime_summary_show(struct seq_file *s, void *unused)
 +{
-+	u64 duration;
++	seq_printf(s, "%-32s %-12s %8s %8s %12s %12s %10s %10s %10s\n",
++		   "Device", "Status", "Resumes", "Suspends",
++		   "Active(ms)", "Suspend(ms)", "Last(ms)", "Min(ms)", "Max(ms)");
++	seq_puts(s, "--------------------------------------------------------------------------------------------------------------------------\n");
 +
-+	if (!dev->power.active_sleep)
-+		return;
++	dpm_for_each_dev(s, rpm_summary_show_dev);
 +
-+	duration = dev->power.suspended_time - dev->power.suspend_time;
-+	dev->power.last_suspended_time = duration;
-+
-+	/* Update min/max extrema at the exact same moment as last_suspended_time */
-+	if (!dev->power.min_suspended_time || duration < dev->power.min_suspended_time)
-+		dev->power.min_suspended_time = duration;
-+
-+	if (duration > dev->power.max_suspended_time)
-+		dev->power.max_suspended_time = duration;
-+
-+	dev->power.resume_count++;
-+	dev->power.active_sleep = false;
++	return 0;
 +}
++DEFINE_SHOW_ATTRIBUTE(pm_runtime_summary);
 +
-+static void rpm_update_runtime_metrics(struct device *dev,
-+				       enum rpm_status old_status,
-+				       enum rpm_status status)
++static int __init pm_runtime_debugfs_init(void)
 +{
-+	if (old_status != RPM_SUSPENDED && status == RPM_SUSPENDED)
-+		rpm_account_suspend(dev);
-+	else if (old_status != RPM_ACTIVE && status == RPM_ACTIVE)
-+		rpm_account_resume_complete(dev);
++	debugfs_create_file("pm_runtime_summary", 0444, NULL, NULL,
++			    &pm_runtime_summary_fops);
++
++	return 0;
 +}
-+
-+static void rpm_init_debugfs_metrics(struct device *dev)
-+{
-+	dev->power.resume_count = 0;
-+	dev->power.suspend_count = 0;
-+	dev->power.suspend_time = 0;
-+	dev->power.last_suspended_time = 0;
-+	dev->power.min_suspended_time = 0;
-+	dev->power.max_suspended_time = 0;
-+	dev->power.active_sleep = false;
-+}
-+#else
-+static inline void rpm_update_runtime_metrics(struct device *dev,
-+					      enum rpm_status old_status,
-+					      enum rpm_status status) {}
-+static inline void rpm_init_debugfs_metrics(struct device *dev) {}
-+#endif /* CONFIG_DEBUG_FS */
-+
- static void __update_runtime_status(struct device *dev, enum rpm_status status)
- {
-+	enum rpm_status old_status = dev->power.runtime_status;
-+
- 	update_pm_runtime_accounting(dev);
- 	trace_rpm_status(dev, status);
- 	dev->power.runtime_status = status;
-+
-+	rpm_update_runtime_metrics(dev, old_status, status);
- }
- 
- static u64 rpm_get_accounted_time(struct device *dev, bool suspended)
-@@ -1870,6 +1933,8 @@ void pm_runtime_init(struct device *dev)
- 	pm_suspend_ignore_children(dev, false);
- 	dev->power.runtime_auto = true;
- 
-+	rpm_init_debugfs_metrics(dev);
-+
- 	dev->power.request_pending = false;
- 	dev->power.request = RPM_REQ_NONE;
- 	dev->power.deferred_resume = false;
-diff --git a/include/linux/pm.h b/include/linux/pm.h
-index ef3f1310e749..077153b26c19 100644
---- a/include/linux/pm.h
-+++ b/include/linux/pm.h
-@@ -747,6 +747,13 @@ struct pm_subsys_data {
-  *   state.
-  * @accounting_timestamp: Timestamp in nanoseconds of the last runtime PM state
-  *   accounting update.
-+ * @resume_count: Number of transitions from suspended -> active
-+ * @suspend_count: Number of transitions from active -> suspended
-+ * @suspend_time: Snapshot when device entered RPM_SUSPENDED mode
-+ * @last_suspended_time: Residency of the last sleep period (ns)
-+ * @min_suspended_time: Shortest sleep duration
-+ * @max_suspended_time: Longest sleep duration
-+ * @active_sleep: Whether a runtime suspend cycle is currently being tracked
-  * @subsys_data: Subsystem-specific power management data.
-  * @set_latency_tolerance: Callback for setting latency tolerance.
-  * @qos: Per-device PM Quality of Service (QoS) constraints.
-@@ -816,7 +823,16 @@ struct dev_pm_info {
- 	u64			active_time;
- 	u64			suspended_time;
- 	u64			accounting_timestamp;
--#endif
-+#ifdef CONFIG_DEBUG_FS
-+	u64			resume_count;
-+	u64			suspend_count;
-+	u64			suspend_time;
-+	u64			last_suspended_time;
-+	u64			min_suspended_time;
-+	u64			max_suspended_time;
-+	bool			active_sleep;
-+#endif /* CONFIG_DEBUG_FS */
-+#endif /* CONFIG_PM */
- 	struct pm_subsys_data	*subsys_data;  /* Owned by the subsystem. */
- 	void (*set_latency_tolerance)(struct device *, s32);
- 	struct dev_pm_qos	*qos;
++late_initcall(pm_runtime_debugfs_init);
++#endif /* defined(CONFIG_DEBUG_FS) && defined(CONFIG_PM_SLEEP) */
 
 -- 
 2.47.3
