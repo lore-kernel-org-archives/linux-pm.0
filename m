@@ -1,70 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056103;
-	b=XcmMK+wDrK/u9zpDWUg6+A96bBgBVMwCwUNtEX0h2NOno5I96euu9a/HNH3SAblYSIfG
-	 jv4DWfQLJsiAkL40z+88/TvvS92EgsVWbGso/ZR8RrbrJdjy1t6UxMqXPqknFn2V2troX
-	 gvEWiIG/BGwHUdvs+39a69DCD80JZfuUE0gdaJ0rvC3P1vkIkR5eO4vnSrs0+qGxtN5hl
-	 CzK0l4ufBBvCjP95Yb4mStHEGb8dPGsThqOAUM7Osfre1XcrVygNjwv+5jP3tmJpHFmus
-	 wrOGx7ANElDc8hVogJCfXQG/oUoShcm3u400dHPLOMyyWbMfu7mq/YDSU5BvNjctyaA==
+	t=1796056267;
+	b=QWxbkkEm06VEM8Dr5bSpOs7OIE69uy/tAwVMw2n7PGTa6k8DXGKKIElQwwx5E/8qKTLs
+	 XaYc7QZFR6G7ANT8V/95ngmJUzIkg825JOEUW/aw+b+DEjTommG85pLQbxpmNO7sTgHfK
+	 RJs/FjvdOC42fTFhsyIOkr3nR54sswbGhq0vh4ckyx9Rus0TdwiWIZ0ELfotoz4Jv6wEx
+	 wkpRjm+WnS8oJfIMQS8EM6WUJIP/xUOXs1bvWImPbQcMfaZwYtGxaGnZuyytZnRsBMYPj
+	 H59WZY2zuQ8SDGjkkzhN73dDp7CQmsWchSnmB/Xuyluz3DtfMfu/GTrppia+k19cmTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056103;
-	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:
-	 In-Reply-To:References:Subject:Message-ID:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer:X-FB-Internal:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=2xUonZlVuqsx4LV/ja6DGD2FjeT6y1V72hanWxh27+I=;
-	b=CVO6N+e8c1w0TG7utBzQn0JUMbIxr2XUN3VTvgmfuo4JrxfCi+B986WFdLjWdUbUYJ5u
-	 duMqvVNxxG8C/xW3lq3vrzf7GswIdNz60sScCVg3ZWCM8khIi/JRV1vOjvSOKlrPWBN+z
-	 R+AdcbdPGl+hVjaULzvDphOE1AavpQgiw4/cIsnoixCVLXVWTBhAnsSpV/3If3qqIJCbK
-	 NG89sU8i42M0jd45nIVKRZlyX68UYJLGrVyIWk9XXb0AgCrUaVicg82RIMCck2DpEJEc8
-	 0aQ52b8uzOK5RLXCaAguA9adbRhWWZeewXuvHV86Qjc5UgOyRC42qOkooZcMHAFnNRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056267;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=FhSlRCOGus4Q21B0hzIsfpkO88jfrRqvD3RWW4TgwEI=;
+	b=Lj7ZGOu+sshT9xnvjywEAK4UUhnQGHXQp3w8VNIan12jzed0nacwWEdpFS4dt3YA0Wt4
+	 kjSYZuKV5oW4CNtgrEuIZ4Idg9sZyoSFwZGtSGsSuBOvbLZn2PAjNnWBu32x1lqAEijpl
+	 gprFkO6tYpdLwY6KYZwbEwdoGIIeO8kAyKNCmk22fiZsEOe/BvAR5xBmzs2BdUg97IrJI
+	 cnT826xEjF+v2CS7Wz3y0JT5NoX3HHmYgFJzKVD/96JBl2xBa7HTBypRwJfZPno46zbBC
+	 u66K7nbHODvJbSWiIvfV25MBuNyd/ye4kqhvjmbma35LLG1xcbbVOv/ltSh5i0Wy7Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=kernel.org;
-	spf=pass smtp.mailfrom=meta.com;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gQ2mKcp4;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EAE9606A33A
-	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 16:28:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EAE9606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
-Received: from pps.filterd (m0148460.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUG1YGH587027
-	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 08:28:22 -0800
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4j7wbg245m-4
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 08:28:22 -0800 (PST)
-Received: from twshared36151.31.frc3.facebook.com (2620:10d:c085:108::4) by
- mail.thefacebook.com (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.56; Mon, 30 Nov 2026 16:28:10 +0000
-Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
-	by devbig197.nha3.facebook.com (Postfix) with ESMTP id 106BF2FCE6224;
-	Mon, 30 Nov 2026 08:27:55 -0800 (PST)
-From: Keith Busch <kbusch@kernel.org>
-To: Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
-        Sagi
- Grimberg <sagi@grimberg.me>,
-        Moritz Hiller <m.hiller@pc-heini.de>
-CC: Bjorn Helgaas <bhelgaas@google.com>,
-        "Rafael J. Wysocki"
-	<rafael@kernel.org>,
-        <linux-nvme@lists.infradead.org>, <linux-pci@vger.kernel.org>,
-        <linux-pm@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-In-Reply-To: <20261127104637.219891-1-m.hiller@pc-heini.de>
-References: <598ee2b4-32aa-4ad3-99c7-db7f9a7e7736@pc-heini.de>
- <20261120180814.GB1810@lst.de>
- <20261127104637.219891-1-m.hiller@pc-heini.de>
-Subject: Re: [PATCH] nvme-pci: wait for MMIO to come back after resume from
- suspend
-Message-ID: <179605607505.3037597.13015411363566738180.b4-ty@kernel.org>
-Date: Mon, 30 Nov 2026 08:27:55 -0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D4EA606A327
+	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 16:31:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D4EA606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gQ2mKcp4
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso96214285e9.3
+        for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 08:31:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796056266; x=1796661066; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FhSlRCOGus4Q21B0hzIsfpkO88jfrRqvD3RWW4TgwEI=;
+        b=gQ2mKcp4DYHKEDLrjptwCqe89LlS3VsejvKFnLPv34LHAT0EUaDm7048rDihyv7x/2
+         Sh8iPRICFFPiIwcdYP/QwhAynOEmr8MwdSfF5M6s3JT3MWtOfdAUr9tditv+KzWV5Tqj
+         Un+1hS9eELjzuUvbT6Onzunb6YyOsXqP2X6oJlbynO0EE2z0BXt9PE+bQLrZ3chMCPvP
+         Bai6MQASrbL+kG6yICZxsouzKzmmUf6fvoH8reHRND519wBWFIHXuT/1rSydigZEhJxW
+         vZVj8sxwUt88eBcjB2IlMu4mBRYEH3DDdV0zqgCCSs++nj9CMwyp2Wtz/YGuGHCv5zQZ
+         N5fw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796056266; x=1796661066;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FhSlRCOGus4Q21B0hzIsfpkO88jfrRqvD3RWW4TgwEI=;
+        b=WB13DJzy7JGPdZxs1OD0pjSMvjGFY1yx3alcrQKLyi8zsIt6Nuj5EvZqeOx6cdGoEm
+         D+LehUP4CJQ2+F6d5c712Lygi2uXOareyh8CvSZIfypqKP9N4L4C6fjyUAxtFLGPyvAx
+         s8X230gQGgRNOXy1BvMIstmDDtTjx9f4iV1tamLleoykuvhYdshnVRRLMEKc8VPUQgmB
+         +ZYjQXfeTunR8OqVwuNh4Ch72GK8680yMLNk81Ylphjr2J+L9MfT9LUD5FoETJrcaX6I
+         /DYafYbdJrfjqLQs5V8ByQlbKUMlbA32PG/Lxt5bom6Q9Nxs1546QojI4Co+3UotRkXw
+         4OWQ==
+X-Forwarded-Encrypted: i=1; AL+hErE0fHKzAhuEQ3h+NHxYIxZv0rvDRXvBs8FHoPtOAG2Ar3CJn7i0NtEnPrN54g19jmXIjjwHRI6U0Q==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8KKxj48exyY+yITJiYCoKafW9t01qmpHU85xpA/fXXxERaDvDk
+	Q5rfnLPqn0zU6wPv45d/jVMDJiWGz1B07lwc8VLXwBwtZy0w24sP0hy1m7OX1Ijk5A==
+X-Gm-Gg: AZFdTZdEVgneWunoa04FDO0wWh+yAPfFKOpMYipvqK+jKsC8wmBa7clqojiO5HJwitC
+	RX4+Nv+3e00e3m1YHajSWe0Uz5JBnjO9flsHdMWvDxrsxP70iVmKX+SHZHwJu4GQSBm5utmGxxs
+	au8v4NEaFGNK8KT9gxlDEGHmyEoS2b/SdLM5YeICv6Er1OwK5a32EeHUS7/NHsUG+LQI0qx1Bpj
+	b4gHXuGtOYkdTMehzATqOdR+zC29KYnmcqAWmdHVptoG+2XMvl6vh2/jZugLVB2eD+rpjHoO1c+
+	Ito3V0fDY4mHRyMsoyMRbI6d9rqQUR61YKUyGx8NNgE3xuuWcqj/sh64bs1KDQA1wAj2A2ovsWh
+	m0zkCqTWCSR/ETvMVorgxOxAPN8O2ZNAc3kDbtdQb5SG6DH32QD7HBsvZnaB42dsng45b/1OCCm
+	7pkSJMUwPtlm4EOBe0w6GvofB1RWxy1Bq1ClkgUngrHHuhiB6V0oIj6lROk4avx5MIR74sTk9s3
+	Ee7WpBG4JwVjuvgeHLqwr4tVTPLNI9ULGqBiI+BqYLQPCt87j/weCMXZGBWtv63X+Q06ZkIhBJ+
+	OUt0hLNi7SJtBFnicbQujvG9Ahz3hDQaUVFvXjt8BxzX3QDoWaPLlabJGBWYqk5qcOMPxEeImcG
+	I4qu1J/J36XOMjfyIFQ66Vg==
+X-Received: by 2002:a05:600c:8b5c:b0:4bb:741d:ea0 with SMTP id 5b1f17b1804b1-4bb8880f621mr747388925e9.17.1796056265113;
+        Mon, 30 Nov 2026 08:31:05 -0800 (PST)
+Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906635c7sm631028485e9.2.2026.11.30.08.31.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 08:31:04 -0800 (PST)
+Date: Mon, 30 Nov 2026 16:31:00 +0000
+From: Vincent Donnefort <vdonnefort@google.com>
+To: Mike Rapoport <rppt@kernel.org>
+Cc: catalin.marinas@arm.com, will@kernel.org, rafael@kernel.org,
+	mark.rutland@arm.com, lenb@kernel.org, pavel@kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, thierry.reding@kernel.org
+Subject: Re: [PATCH v1 1/4] PM: hibernate: Add arch specific hooks for
+ hibernate_map/unmap_page
+Message-ID: <aw2kxK1sy1uoO2HS@google.com>
+References: <20260918131656.3710047-1-vdonnefort@google.com>
+ <20260918131656.3710047-2-vdonnefort@google.com>
+ <arIYNzM7kiKlr21r@kernel.org>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -74,51 +102,30 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.13.0
-X-FB-Internal: Safe
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2NSBTYWx0ZWRfXzH7aRL+3UQjb
- 2GY0hVPaVwP0s47GU7YbeLfM5kO1v4AOxvMVR2xiBoryVjI52JxZ/ZtW2yDPMeluDZlrUv90vPB
- kc3BXA5C1pZDP1BlzeuizTx9Nh8vCpWieq9dhcrdDNBXlZIRalNjanvaKYa4Vwcf9JcgocVTNYF
- AN+WAZCED83R7rZGMMVvyc6cDoUD/LSkLJRg5SbQbgTxp9t04NqJK4if1nS664lCdgqrWUwb5+8
- 7OisA2hDODnd38iDSPOEYjFAmpvVOqcMbreLydKS7FR18rciR9GBwsMZ2ps59x2vPFdec/E925o
- WQr0bILs2tYhOOQfQNyGvavuZ+YnEfujRoPpfxC6iXR4Dch07A4zHhdXtMyD1lseEQ0dwsruP3P
- /unLuuhICCKBpSc+IkL+Sj80lxFzPuXEV+BTsCvFAYQXgq/z5ji7ygObLXuGrmnEEArv3FvOStF
- Ghany2ITQFG1uzgSPlQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2NSBTYWx0ZWRfX15GPWNAzrvqK
- SkQS79MBDF8dNAXVjETCEDqKmrPKOQqXZNU5SXKGdHHVGOXR4atWkBSod6IiJzNFJxFjyXXuWom
- xVOdEcvFK2Nw6Q0wLHKnVDbmTR59Xcc=
-X-Proofpoint-GUID: XFDH6494Tp4SBNyyVMBmT_SDfxoKm3Z-
-X-Proofpoint-ORIG-GUID: XFDH6494Tp4SBNyyVMBmT_SDfxoKm3Z-
-X-Authority-Analysis: v=2.4 cv=Z595j3RA c=1 sm=1 tr=0 ts=6b0da426 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=zTyVSQpn9glcjovb:21 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=JnKecZnUtZousrUlYMGU:22
- a=VwQbUJbxAAAA:8 a=4XjnheqNxR2ywbiGcb0A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_04,2026-11-30_01,2025-10-01_01
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <arIYNzM7kiKlr21r@kernel.org>
 
-On Fri, 27 Nov 2026 11:46:21 +0100, Moritz Hiller wrote:
-> On an ASUS ROG STRIX X570-F GAMING (BIOS 5044) with a Samsung 9100 PRO
-> attached directly to a CPU root port, the root NVMe drive sporadically
-> does not come back after resume from S3 (roughly 5-10% of resumes):
+On Tue, Sep 22, 2026 at 08:55:03AM +0300, Mike Rapoport wrote:
+> Hi Vincent,
 > 
->   nvme nvme0: Disabling device after reset failure: -19
+> On Fri, Sep 18, 2026 at 02:16:53PM +0100, Vincent Donnefort wrote:
+> > hibernate_map_page() is called from an atomic context. This is
+> > problematic for Arm BBML3 systems where the linear map may contain
+> > blocks and is allowed to split as splitting is a sleepable operation.
+> > 
+> > Add arch hook so arm64 can define its own implementation without relying
+> > on the direct map.
 > 
-> The single readl() of CSTS in nvme_pci_enable() returns all-ones about
-> 200 ms after resume. At that point config space answers, the link is
-> up, the device is in D0 and there are no AER errors. The controller is
-> not dead, it just needs a few hundred milliseconds longer before its
-> MMIO space responds.
+> I posted patches that remove set_direct_map usage from hibernation:
 > 
-> [...]
+> https://lore.kernel.org/all/20260917-hibernation-v1-0-7f7dfae3dbe0@kernel.org
+>  
+> So I really hope this patch won't be needed :)
 
-Thanks, applied to nvme-7.4.
+I see this was queued. So I will drop the first two commits of this series.
 
-[1/1] nvme-pci: wait for MMIO to come back after resume from suspend
-      commit: b2e0423d643818158371825a998401cfd257c74d
---
-Keith Busch <kbusch@kernel.org>
+-- 
+Vincent
 
+[...]
