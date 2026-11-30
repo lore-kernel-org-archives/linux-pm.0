@@ -1,47 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052146;
-	b=mGZreWGJqtrUYDao5pNaEvyC9Rc22UB4E/4CXWGZ2mnU66A1/+iMCbgSAXe6nr1K1oyP
-	 U9y4k3O+/C2LJEL908g1Mr0Cqhg4D7SlOwWjkWVyiNAxLfSVe1PbWzygXrX3R8f7P5cOa
-	 D+7hKZtInkHmI80iit5y+g5BBu6ZGg+Sjwqdyi6WJnUFV9m6XvJwMHHZpEa40JNPnCYWI
-	 mS3SPval+igbOAnlMdKmywgzpKNv9wo5ic1kjvTP1pYB8bDP+f/Htk/t8L7AcjbUt+/uU
-	 9K2D+kOzLPqE8XgDUxjAOdgWmWaIp5YpueJ+spA+4mgXZnMZPR35D5iGmVX8jZ9LiYQ==
+	t=1796052708;
+	b=i9EUtOUNYukrTM0Va0f7dkHTvAk5pSRZHzMnr1HRCRze8bDX+CPUL8HZgNZOCSLeLq1a
+	 b2tkjx291qgKuv0oVCjuWNp+iOfoYahcSsNTKfQprZUQ9vO96nZUURgCagV4Qca47lED2
+	 IjmARf/k82wknMegODWo35yqQ491ocaY8J/39akPQtxlZM9btkRCHHgjw//BWWdxKCrEh
+	 Dix8vg2yC1vNLiCHbzM0VKaD1yY/gETYllVujLviOLzXlv0D+2EsX1Tn0YfQt0NIFiIY9
+	 rtNwGhmCmZC0fTbrlPy3PxL0GYqcxvzUMuXOM4dkLEcgQDMhrXDH5Ltf/KliJ/eN4rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052146;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=sOh3ySfhLSeCd3P+7CGMrdSJS/N5yUyI8Gvx7uNiiJ8=;
-	b=5ZjM/EJ3s5Ah9k+u2YlUtZKSQtKXmYeFlLYHDpwhiSaqeDl0CUqdtPPib9fEGL91z+VT
-	 a/iEjIH2atl0ecmhb3TkJDJc/tW4ubg2hN6RXbjc8lB4n5sFELgW5FDFkvuR5h2CdFXcy
-	 aG0nOIfZHT7zmw94n8hSjIdYcO2wNlClXKbTjHBDxbuXEjV5R3d/j8NxP+m0RClkNEfZo
-	 oSCZygF8ntB/THHIlg0NB8Kq4hI97Abq960J+2ZAO9YahBNaA4PZz02e9GkOisq1ON/Vq
-	 7dIlHX4RtI9IFis2VOc151UOhvc6iHporXdHR1LkbzSs9sYe0THQ3Xup0UaEJHxyW/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052708;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=xj0AHsLrmQ202hEBId+65kYQ6O04XMnSAjjhd5Zm4RI=;
+	b=trDH/vO7wkJhuT4jAqk++66NMM8AuDbmngjxg5O/bX6WcM3pltwXOXEwvBrAEY61WSeS
+	 rYQ4D1nHM21snuNWU3owCEbTrwDUMIyuw8/XEW84esPmRvMUSw4t/3zShU95M5iibGy5G
+	 daEFPj83COWcjySWmrs1pc6h4VgtopPTYkKQR96d6/V96lBpp1Ij3n5ooFsxHUaqM7nP7
+	 MiwMYmbv9N32PCiCBAIjpX/JxY9zIn0vvRNj8poDIRnZ95bwQCGU+4dfpSEg7iqsMJ0Yn
+	 ssvpX1iSePJ5TKLrrswKaEGGp2R/vtQXupmiBLbZSSiCm1D5qtAe6CpMGAp3iJ10L4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hx5GEj0A;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=pawsYINs;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D406606A320;
-	Mon, 30 Nov 2026 15:22:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4261C606A31C
+	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 15:31:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4261C606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hx5GEj0A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFCD01F0089B;
-	Mon, 30 Nov 2026 15:22:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796052145;
-	bh=sOh3ySfhLSeCd3P+7CGMrdSJS/N5yUyI8Gvx7uNiiJ8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Hx5GEj0A/RghQ5H9fqax/snG18BbWtWeLKKZz4mqfRe0genpWOT7TJXaIDVNfR2Za
-	 WEhqIdOXixohOEflX5Zad3/rb4tZ0mvOT6dclIgSyNUjnQoTepjJ17lI3KexGmx+YB
-	 eHhZc/B2cpNOlhOeJBTEE6sxdynMg2S6F520SXParjRiP0DntbpVrk1ltqoGArMJLp
-	 YWv2y+OPCW4DY+ro5Vk0SwwWyxl9EH0p7sdPi6Gx0jmmmIrzx40OH7UB2TnIEHgVnn
-	 QHqtajMmBuuk4YUfMTeGxK1ZoQ8+JQ+fvTHDmyv+8tgRaA8t/xQAgYgigaJnsENCNG
-	 LkoxVWzTrr//A==
-Message-ID: <8b7c5be2-f218-402f-b2c3-2745e1e5c53f@kernel.org>
-Date: Mon, 30 Nov 2026 15:22:20 +0000
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=pawsYINs
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a9be758734so6754410f8f.1
+        for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 07:31:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796052705; x=1796657505; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xj0AHsLrmQ202hEBId+65kYQ6O04XMnSAjjhd5Zm4RI=;
+        b=pawsYINsg9dyWjxuEXcSZqetVoxbQCgaS3eyNhzc7plL6Z9/AacbLkeRmDR6fuBG1b
+         NuuVRIfVvSgJMYHfWLY2bxpsplA1MKhgD03ZrhI6JXFY+jSjv8BVOyJQd7w0sQX4lZCI
+         J0GdAOuG1Xti7H9W0JzAgkJHzrm674/ry9s/JwpdnEfhNGUDb4mU/2aXoT2ooaCsjl2x
+         vQoYcxdoIsqCg9DfUmvOTmW3CKBqaVJ/jtLUC85L8A6MSQgYvdBzyoU7JocT0osSw54h
+         OMnNJTE1sAt1vnVXag7pJXQdUFhEX+a4YIFmx2j7FhGNkT3zch0SyLC4ZWsMbuxH8QZ5
+         X1oQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796052705; x=1796657505;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xj0AHsLrmQ202hEBId+65kYQ6O04XMnSAjjhd5Zm4RI=;
+        b=wN/T9VF578a7qqidjvFtAzMFSTO7ESQdrd9dXGmi4ghKR98ln/H+nrJkzhcv8q4P1q
+         aFxac7mWToSCKHfqx3WrQlHe8Pd6SRgCJvKwJP7gXdBTsXvRLjghZRvd39bpsU/ob/Zi
+         qxVl4ZTezWt3eZyZXePsI+hj65nehFVDy4SvBkWnddnyAC4+2joK0z6T5UUGPARQ0nMI
+         4u27jgoh7X3Yx37aeGkNPaO3KKRd3P/dnJRDtgAjJu1hOxz4KUhj5GJSE2Y4Yk247ijK
+         AhHhzmCNP4z7dapraTA9XNOVsqbL+XY+SWtFb39uXOeJbWsTvNyNZcQ8r24FBn7DELTH
+         tyTw==
+X-Forwarded-Encrypted: i=1; AL+hErG4suc/1MAVwOeSWZgFNTPb+UB3nkIYKz2TJNwv8XK5T8mON5MRwelClxVG3Yiq+KYvG5VOqeVMlA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Z89QdxiRHVoTH9fGZf7X0RiqQn7SHyglAcJEHUXQwPzqXzDdY
+	VHrE3QE/ObY/shw+VuQ++tO0oo9tS15iqSpLQ0kcfby9MMT0mC99JsvyIXgPn+kflVE=
+X-Gm-Gg: AZFdTZdLxlegqSOx+Q1L3ZRGUQedseZrqQ+v7UC1pBok+nbqJJ1/evYhXR9tb9MjirT
+	M9qrwXhnPkEUt9QV1uCdKL/mqNb6B7iv/TGhTENJF+xeVf+DOlxwWZ7OhWevvb2B+v+U8nP5Ghr
+	dfgZf9I8Y3RYFXZA0sN4+DfxiZWiRWFNWj/2QSZTmnafTVu48U2OUoL1JeYwWMwDskIr4lb/kwX
+	vQqjMjJxuo/CduFJ39B6OF3BDKrFs/kDas/5u1nRfYzmeJH4KutTlUEkVI75D329dA8JHPjgCSO
+	AH6UnMp2bWKCgsi3CRLsLlTR9FeSHLubxAIZURGUbul6EDHqzYEgfe6Tf8/OK/9VgfGiJq/Dyd3
+	qCnAtPQ425KrvqsEuUIRAtQ3MIppKRYUh9yvlj4PW7U/hPBH38H+/59WtsUDh5tVb0JGAZhHmva
+	5L4lNmMimUqQw+FpAHw8PBejyxgbarlJ4kmO4NVOcAbGyLEqfpcXiExLkH8QlFJrDQU8y8rQUsr
+	QvNTvw0JKbc24XW85a3/6+N+2u4tlpmgUkFU0KBeWbtgus/lDXNeuUix76VgMXYWf/uVnMa3sqk
+	nmLS8S0pLO/k9PdUeFh79Mz64iFUCKq3fR0BLw9TqB99PN1rId1Hk8RKg5j4nxDJvcWRv0KHauH
+	NiSCMb+J3C0W6z9no
+X-Received: by 2002:a05:6000:2883:b0:4a4:39bb:970d with SMTP id ffacd0b85a97d-4abab02c469mr64303526f8f.2.1796052704566;
+        Mon, 30 Nov 2026 07:31:44 -0800 (PST)
+Received: from localhost (p200300f65f125a08442a8896ffafbf0f.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:442a:8896:ffaf:bf0f])
+        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4b70c05b9desm40857341f8f.54.2026.11.30.07.31.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 07:31:43 -0800 (PST)
+Date: Mon, 30 Nov 2026 16:31:42 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Alexandre Mergnat <amergnat@baylibre.com>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
+	Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+	Lukasz Luba <lukasz.luba@arm.com>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org
+Subject: Re: [PATCH 3/3] thermal/drivers/mediatek: Add GPUEB thermal driver
+Message-ID: <aw2WURqqpGCJxjuY@monoceros>
+References: <20261130-mtk-mfg-thermal-v1-0-e0617e26f902@baylibre.com>
+ <20261130-mtk-mfg-thermal-v1-3-e0617e26f902@baylibre.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -51,98 +104,103 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 04/10] media: qcom: cam-icc: add the Titan camera NoC
- driver
-To: "Gjorgji Rosikopulos (Consultant)"
- <gjorgji.rosikopulos@oss.qualcomm.com>,
- Atanas Filipov <atanas.filipov@oss.qualcomm.com>, djakov@kernel.org,
- linux-pm@vger.kernel.org, linux-media@vger.kernel.org
-Cc: mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
- abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, loic.poulain@oss.qualcomm.com,
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Prashant Shrotriya <pshrotri@qti.qualcomm.com>,
- Vikram Sharma <vikram.sharma@oss.qualcomm.com>
-References: <20261130104955.1288089-1-atanas.filipov@oss.qualcomm.com>
- <LeF5wj9mAGV9qktTGcFFg-rJ34vOamHo8dhvBjPSZ0bwETp_iXk-wstd0s5nBq40ORj1Q_Jt7hMFeeIGL56xkg==@protonmail.internalid>
- <20261130104955.1288089-5-atanas.filipov@oss.qualcomm.com>
- <9669aac1-da2d-4125-899e-35f2d93bad03@kernel.org>
- <Ta21nlO8CyD6OzwMDttAGTbGZTmJ22QTp3rqlR6bGZpSVvapy2yD26-6cBNJW-Rb2alg-7-lkZIBC_UWcZa-CA==@protonmail.internalid>
- <90ebfb59-3333-432b-b735-2e621bf15d10@oss.qualcomm.com>
-From: Bryan O'Donoghue <bod@kernel.org>
-Content-Language: en-GB
-Autocrypt: addr=bod@kernel.org; keydata=
- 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
-In-Reply-To: <90ebfb59-3333-432b-b735-2e621bf15d10@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="sgkx5usyeo3f4s6v"
+Content-Disposition: inline
+In-Reply-To: <20261130-mtk-mfg-thermal-v1-3-e0617e26f902@baylibre.com>
 
-On 30/11/2026 13:22, Gjorgji Rosikopulos (Consultant) wrote:
->>> Signed-off-by: Atanas Filipov<atanas.filipov@oss.qualcomm.com>
->>> ---
->>>    drivers/media/platform/qcom/Kconfig           |   1 +
->>>    drivers/media/platform/qcom/Makefile          |   1 +
->>>    drivers/media/platform/qcom/cam-icc/Kconfig   |  14 +
->>>    drivers/media/platform/qcom/cam-icc/Makefile  |   4 +
->>>    .../platform/qcom/cam-icc/qcom-cam-icc-core.c | 635 ++++++++++++++++++
->>>    .../platform/qcom/cam-icc/qcom-cam-icc-core.h | 142 +++
->> Quick query on this design. I thought you Gjorgji and Dmitry had agreed
->> on implementing this as part of CAMCC somehow ?
->>
->> I guess the conclusion here is that's not possible / undesirable. That
->> said looking at the volume of code here I don't think it should go into
->> a clock controller.
-> The CAMCC proposal was dropped. So this is what has been agreed, based
-> on my latest knowledge. Separate icc provider is a way forward.
-> 
-> ~Gjorgji
 
-Great thanks I think this looks a bit more like what I would have 
-expected, just wondering if you guys discussed that further, seems so.
+--sgkx5usyeo3f4s6v
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH 3/3] thermal/drivers/mediatek: Add GPUEB thermal driver
+MIME-Version: 1.0
 
----
-bod
+On Mon, Nov 30, 2026 at 02:19:33PM +0000, Alexandre Mergnat wrote:
+> Add a driver for the auxiliary device that the mtk-mfg power domain
+> driver creates on MT8196. It registers the GPU temperature that the
+> GPUEB reports as a thermal sensor, so that a thermal zone can monitor
+> the GPU.
+>=20
+> The auxiliary device shares the device tree node of the gpufreq device,
+> so a thermal zone selects this sensor by referring to that node.
+>=20
+> Signed-off-by: Alexandre Mergnat <amergnat@baylibre.com>
+> ---
+>  drivers/thermal/mediatek/Kconfig         |  9 ++++++
+>  drivers/thermal/mediatek/Makefile        |  1 +
+>  drivers/thermal/mediatek/gpueb_thermal.c | 52 ++++++++++++++++++++++++++=
+++++++
+>  3 files changed, 62 insertions(+)
+>=20
+> diff --git a/drivers/thermal/mediatek/Kconfig b/drivers/thermal/mediatek/=
+Kconfig
+> index d82c86d9be56..a721b75d0790 100644
+> --- a/drivers/thermal/mediatek/Kconfig
+> +++ b/drivers/thermal/mediatek/Kconfig
+> @@ -34,4 +34,13 @@ config MTK_LVTS_THERMAL_DEBUGFS
+>         help
+>           Enable this option to debug the internals of the device driver.
+> =20
+> +config MTK_GPUEB_THERMAL
+> +	tristate "GPUEB GPU temperature driver for MediaTek SoCs"
+> +	depends on MTK_MFG_PM_DOMAIN
+> +	help
+> +	  Enable this option if you want to get GPU temperature
+> +	  information for MediaTek SoCs such as the MT8196.
+> +	  The temperature is reported by the GPUEB, the microcontroller
+> +	  that manages the GPU power and frequency.
+> +
+>  endif
+> diff --git a/drivers/thermal/mediatek/Makefile b/drivers/thermal/mediatek=
+/Makefile
+> index 1c6daa1e644b..3ec5295e8514 100644
+> --- a/drivers/thermal/mediatek/Makefile
+> +++ b/drivers/thermal/mediatek/Makefile
+> @@ -1,2 +1,3 @@
+>  obj-$(CONFIG_MTK_SOC_THERMAL)	+=3D auxadc_thermal.o
+>  obj-$(CONFIG_MTK_LVTS_THERMAL)	+=3D lvts_thermal.o
+> +obj-$(CONFIG_MTK_GPUEB_THERMAL)	+=3D gpueb_thermal.o
+> diff --git a/drivers/thermal/mediatek/gpueb_thermal.c b/drivers/thermal/m=
+ediatek/gpueb_thermal.c
+> new file mode 100644
+> index 000000000000..f63b5751a0c0
+> --- /dev/null
+> +++ b/drivers/thermal/mediatek/gpueb_thermal.c
+> @@ -0,0 +1,52 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * Copyright (C) 2026 BayLibre, SAS
+> + */
+> +
+> +#include <linux/auxiliary_bus.h>
+> +#include <linux/err.h>
+> +#include <linux/mod_devicetable.h>
+
+<linux/auxiliary_bus.h> already provides auxiliary_device_id with much
+less overhead than <linux/mod_devicetable.h>.
+
+So to reduce build time (a tiny bit) and build dependencies and not
+fight against my quest to remove <linux/mod_devicetable.h>, please drop
+the #include for <linux/mod_devicetable.h>.
+
+Thanks
+Uwe
+
+--sgkx5usyeo3f4s6v
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNltsACgkQj4D7WH0S
+/k4/swgAmD03JtFswv3Kzu/UVE/udTb+JvqDEd82UXAv2fTy+mS0Oxlif+ssSqUC
+XnT7yjPW4HbEHEJCjyECb9202EH547uNeXtq9SClZ2JaKDuNsRvIFFTbp8v2PdRr
+Q5uzC43bjNej30OyUMLvw+QSd4Sc9jMHFskm1t7LKu0ABaymZRYjZgjV7fCI8gFk
+fo+im3ggaQlPVYFe/QQJMscayktfDgPg/EqrLsGI49RIiXuqMDf6ycmFL5Til2zw
+ffyOW8Rwj50mKXXBlw492QvY9zkMVRdVRUlbDLfAkaXSaUiX2zH75ye26p/J2cW4
+l+j4/uogXN3FPluod96DH9uXXYHN6g==
+=u2qw
+-----END PGP SIGNATURE-----
+
+--sgkx5usyeo3f4s6v--
