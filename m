@@ -1,62 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044595;
-	b=cev7sH7spKRw+bIdzAgJIM2XSvErhEDIvpw/9tj3rR8s6qPHhPvJG/v3rE1KV/Bnz/wv
-	 J2Z8r8KVfzHbmEY4dJJgDj6veHxxngVLpRsExU8pMrskPu+56RdQVDOkWqJcgl1NuiE2B
-	 AnWj+i2n1E2IauC14Y37Zunw/eP+Mt6r3LCe6R2x5ujnRgsf1SR2y9Pm3GWpKRS1HRuvy
-	 FlIqznPfv/xalR52sZsX5VVlRraIH+QWhvpV4OYnFYhrjdynXbEh5WswdschFH2mLAuyC
-	 KdBgCBmj72QDw1A2j2P2yj00OG4P1WtHrYJuXBamOm8WSzLpVJ8018ToSBe4VZxs29A==
+	t=1796044689;
+	b=Y3E5G2ECakmTCTYJEjR7ByeNfX2gP2UA7VnXQCTqmcblFk4aFP14T7xRmtnjechNlxHm
+	 6jtWeUHqDNktpb1O3FWqwiC/LAI5lF0pcQC1A93aY0En0kFAfcG3WLFIe3p3PkQeFPRSl
+	 t/fOR7KCC8EVzTUG5TbpiE/tuUoQhziIzI0kBGaB++tCL+ZAQIPYNf9T//Fq2NMV+I1bV
+	 VrKcmBn9GFTZLGBbT9XrIiLjA/Axu0dI3Npr4G9IViuhFaPr+BlBHhjpNFp01TaXLo3Wp
+	 kgt4UBodzR2Xwxm8PoaU3J44UsV/8ZBbQ8Fx4Lu8E1OXOaFhU8FnQZP//QQIGo2PpTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044595;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=4ZWXBGDv0pfWbv6L1+hInHxxuiUH1XzYs+O/ZLY881w=;
-	b=UTyweJVU1PgDoTWG2ZAWzvM1IPLiu7lZe2c9B0FacUcdQAb+CvM+qn6QASDvGoP4xQbr
-	 KYVaphX8UCTiGUpnO0puQf5ojP32hJKW/6qnheI33PcdMT93uL247GmhdTtPq3gNEuBge
-	 a/xQuSMBppV2/zzb86LFGASaNSGCYY9CTMYxhBfSQd3TNK/uUmrhcRItcEj8v65IYOu2V
-	 HyI7Gq7OvtUx3MySDI10MBnbZ53C2UVTIYxyjRt4WmIJevMRg7WrsNfTABJEDahyEIWp5
-	 95CE5A7eX3xfGoo4MYdVr+vRzApXlKAKJa9+whlgBzALv4eXbYbbntKA2aULeE3Ls1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044689;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=MDcuYBMattxsJCdtLT1KxvSbfM6n61PPSe9HmP/1x48=;
+	b=1yK4ulB2eWLz/maL+yhKWg/2i9jxYFRrRrAyx3Z0fc+PRbzDQUZsD3rpVfoe3XEO8L8n
+	 /MP5N+orsJxbDR1/9aEEY3PlhLjNSBSSxuWBhU+89ht/0qlGY9MD01FVVrRmwuJhUjdac
+	 Xbga7F90LGujS1XceEDmhLYezNkJ3o/HfUAdhsWAD9NIMc+B8hK5HlkYqXKxDMZauaQdw
+	 CesmsXkeUhDJlwElKcMMeCPTZol9ZjomyZ+yDr5hfIKx1x/7uW0hKjviDTF+oeWidH2vD
+	 0r2EqoX/qKDnGFsxsQ4JYafeRjgerlkd8/Rf+7poTgbj0gAnWjlRq46BR1G+gBE/Nhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=opE13uwa;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=kJ1kDjV9;
+	arc=none smtp.remote-ip=117.135.210.9
+Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A44D606A31C;
-	Mon, 30 Nov 2026 13:16:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A44D606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF898606A332;
+	Mon, 30 Nov 2026 13:18:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF898606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=opE13uwa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=4Z
-	WXBGDv0pfWbv6L1+hInHxxuiUH1XzYs+O/ZLY881w=; b=opE13uway7RfOJu835
-	zkOY2OYEzrde5doUzJkZTGsb47Ia4riRqdq6HH0aexflZ91FVy8gHc/3G89WT5xT
-	wHt4bxMA0E+THZj94plCUqJwsYCKkSnELBOvAH4//e6mXzRdCE5HB4Qy7k9dXNIX
-	7ZwsHcItttlDQ8/bR+KEhnwLo=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgDXjpwLdw1rbA0nJA--.12038S2;
-	Mon, 30 Nov 2026 21:15:55 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: amitk@kernel.org
-Cc: thara.gopinath@gmail.com,
-	rafael@kernel.org,
-	daniel.lezcano@kernel.org,
-	rui.zhang@intel.com,
-	lukasz.luba@arm.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	hppiscas@163.com
-Subject: [PATCH] thermal: qcom: tsens: select REGMAP_MMIO
-Date: Mon, 30 Nov 2026 21:15:53 +0800
-Message-ID: <20261130131553.81434-1-hppiscas@163.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=kJ1kDjV9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=MDcuYBMattxsJCdtLT1KxvSbfM6n61PPSe9HmP/1x48=;
+	b=kJ1kDjV9BV2mOlXaqN1QtNhA1Ulx+6DH3IPf5SVJ2hg1Mn4Uul0kNvIiJNBnm1
+	G2bTi6kb7x5y9qSHkO+unlesFozCozEw4DdfajMIkt++N2lr59qIopFCkKEneZL2
+	Yu2xAFaCQyLH7UM+vCtkHCqP0Xyf8nsOlVS7t/gcqIWlI=
+From: Bilal Hashim <AeeSec@126.com>
+To: Viresh Kumar <viresh.kumar@linaro.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+ Miguel Ojeda <ojeda@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
+ linux-pm@vger.kernel.org, rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH v2] rust: opp: clone cpumask before adding OF table in
+ from_of_cpumask()
+Date: Mon, 30 Nov 2026 21:17:24 +0800
+Message-ID: <179604464473.13032.3572169864639839233@126.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -66,45 +61,55 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgDXjpwLdw1rbA0nJA--.12038S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Cry5CrWrZw47ZryftF4xWFg_yoW8JFy5pr
-	4fKa4UCrn7WayUt3W2yry7WFyjqwn2vFW7trs7C3909Fy5AFyak34jqr4jg3s0yr4kGr13
-	tryq9a1UA34DArDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUMbyXUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7gv9xmsNdwuu5AAA3O
+X-CM-TRANSID:_____wDnVyRldw1rJ+dtEQ--.45665S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tFyrur45tw1xXrW5Kr48WFg_yoW8WrW8pr
+	yUJFWUtrWYgFyxG34DXa1Igry8G3ykX34vyw4UJ3yFva4fCw18tr1qqa1ag3WDG395Gr1F
+	vryqgF4aqa4UA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jUzVbUUUUU=
+X-CM-SenderInfo: 5dhh2vbf6rjloofrz/xtbBrAgWsGsNd2h99AAA3y
 
-tsens.c initializes an MMIO regmap using devm_regmap_init_mmio(),
-but QCOM_TSENS does not select REGMAP_MMIO. The driver can therefore
-be enabled without the required register-transport implementation
-and fail to build.
+In Table::from_of_cpumask(), CpumaskVar::try_clone(cpumask) is currently
+called after bindings::dev_pm_opp_of_cpumask_add_table() succeeds. If
+the cpumask allocation fails, Table is dropped before table.cpus is set,
+so Drop does not call dev_pm_opp_of_cpumask_remove_table() and the
+C-side cpumask OPP table is leaked.
 
-Select REGMAP_MMIO so the backend is enabled at the linkage level
-required by this consumer, rather than relying on another driver to
-pull it in.
+Clone the cpumask before calling dev_pm_opp_of_cpumask_add_table() so
+that an allocation failure returns cleanly without leaking the OPP
+table.
 
-The issue was found by our static-analysis tool and manually reviewed.
-
-Fixes: 9066073c6c27 ("thermal: qcom: tsens: Add a skeletal TSENS drivers")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+Fixes: d52c7e868fbc ("rust: opp: Add abstractions for the OPP table")
+Signed-off-by: Bilal Hashim <AeeSec@126.com>
 ---
-AI assistance: gpt 5 (patch preparation and review).
+Changes in v2:
+- Drop the unreachable Self::from_dev() error rollback hunks in
+  Table::from_of() and Table::from_of_cpumask() and keep only the
+  CpumaskVar::try_clone() move (thanks to Zhongqiu Han).
+- Update commit message and add Fixes: tag.
+---
+ rust/kernel/opp.rs | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
- drivers/thermal/qcom/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/thermal/qcom/Kconfig b/drivers/thermal/qcom/Kconfig
-index a8cf7e2..2b9a7bd 100644
---- a/drivers/thermal/qcom/Kconfig
-+++ b/drivers/thermal/qcom/Kconfig
-@@ -3,6 +3,7 @@ config QCOM_TSENS
- 	tristate "Qualcomm TSENS Temperature Alarm"
- 	depends on NVMEM_QCOM_QFPROM
- 	depends on ARCH_QCOM || COMPILE_TEST
-+	select REGMAP_MMIO
- 	help
- 	  This enables the thermal sysfs driver for the TSENS device. It shows
- 	  up in Sysfs as a thermal zone with multiple trip points. Disabling the
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+diff --git a/rust/kernel/opp.rs b/rust/kernel/opp.rs
+index 62e4467..1236ce3 100644
+--- a/rust/kernel/opp.rs
++++ b/rust/kernel/opp.rs
+@@ -687,6 +687,8 @@ impl Table {
+     /// entries.
+     #[cfg(CONFIG_OF)]
+     pub fn from_of_cpumask(dev: &Device, cpumask: &mut Cpumask) -> Result<Self> {
++        let cpus = CpumaskVar::try_clone(cpumask)?;
++
+         // SAFETY: The cpumask is valid and the returned pointer will be owned by the [`Table`]
+         // instance.
+         //
+@@ -696,7 +698,7 @@ impl Table {
+ 
+         // Fetch the newly created table.
+         let mut table = Self::from_dev(dev)?;
+-        table.cpus = Some(CpumaskVar::try_clone(cpumask)?);
++        table.cpus = Some(cpus);
+ 
+         Ok(table)
+     }
 
