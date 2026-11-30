@@ -1,59 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796042409;
-	b=WUgeuZFpa9xUd5gWQ1jFzgvHhfMHAip7spWfz1vfSVmUdCr1ZyfoqBU+Gb+aEOc7xlXE
-	 crq6wbF78VbC/WB3MSESXLpFbpCnH6xWwWJfXKl0lvrd4mIQyJuiHmu/CknT0tz4PoBCD
-	 fakSP96DiThxcxeY//HAAdSuVUMRhy/ZNiJ5pk6LbbOIGjazU6gXYrd12lPBpCmKaXAO/
-	 BYOkC0yf1qfVqo49Abv//jjJTeTxgmQzaZky0Srv0fJBGi55Ubggcer117wAHmmttsCmt
-	 78QDvQ/AufCB+rvGB2eK+uquB0ntsFiPRhQG6HYgAqSUmXDgKPQBxku0OUUCz6Yadiw==
+	t=1796042614;
+	b=suGrw9BMuoSbaA0a/vDuNYG18KXNxS+q4f71Bfso9OQLzF716kigrkNFem/3BP55B3JW
+	 6sb5KOJ0L+7QbbkLMN4cXPJ1lR8HHcXKrToIJXqM/1RptrFK+TKcLiAdyl+dIflZURXkn
+	 lyFtmcYQjDfVj9HO825t4s+XECVPRL5BkXPsYbjsTcKM/w7BJlHH69fuvBKubq8T8q9tN
+	 4DYngUZqkIT+CManJ7hJvaPWclMi9qixmX2WVSH0Xa52llPxesZFemr3hBDC96wUWCJv/
+	 Qv40T2ZayHiF9zQ43USopD1pVg+FQBxHnlLtmYU/VjgjpSpZQnYuUuYIrU/yAxtZT+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796042409;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gUgzBAKoYPq+rpTyjLn3APBhYtn0hWamorQuUhMirrU=;
-	b=sSEI5O9BDMT+6w/0ln0QdGDzZSr/110aGsIEgV+iYB2WcBayoe5LhEizSMggdRxt5avv
-	 NdVbk3nm+G/HgzufA794y0eW0WqYwd/bAhvIVjKaeLyArfbTMZM8HJd0aRR8ZHh+FJFHA
-	 zIwJ7lDiS5znAXW/8Hg6BZXvkCb4Ikycv5vFq+fMz2q3pI3T1PstmJN+dEee1ciVwMTSi
-	 327ThKk3QGXdvHnFm5Ddn6g73bUsWb2Ge6DRPVOE7fJ/P8Eo+Cuh87t44Y+nNk7OdUp93
-	 cMYPWEjv2m5qHUHPHM79YfkbSzwWPQ/nKrjSCRp/LM1JSkx9TW5n+hkmCR9BMFtbTPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796042614;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=zpOVyyspr4LOz3EW97r/EhQA6/8yk3xz/Z46FsYSgx4=;
+	b=F+WM/ul2tdi/0vf6RyMDWjne64iqJYM6uL7FQNs0acq/AGayhPeNh/6lHz3Eb/hEXSRi
+	 DmnEM+h9p5PWzczhfafJOKtATmdW84YzfZ4sLaQa3z7HXRHdfvdeZDrIHmo6jOSoCPoYo
+	 j39TAJf/LVxnv7A8lneFtBxWP4bFT0V4Il7iM0+1TfoTxZu1JCz0E3F5+ox8090MDxqwW
+	 DP6MqagViUEl0+1Eb1ksr/Sd0G3GCMtgA+dpWv6kX6nNhBlrUBdawBpkVucHSLF/QdCYM
+	 0zyw4+V5QVas4QV5ent08omqCf9YLagVnPM4Z+y2jTRYEniAAYZJj/EPft+bCzz0pHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A+HRkOB2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RRr7wgal;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FD2B606A31C;
-	Mon, 30 Nov 2026 12:40:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A45D2606A31C;
+	Mon, 30 Nov 2026 12:43:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A45D2606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A+HRkOB2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C8301F00896;
-	Mon, 30 Nov 2026 12:40:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796042408;
-	bh=gUgzBAKoYPq+rpTyjLn3APBhYtn0hWamorQuUhMirrU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=A+HRkOB2llkqge5m0V1JBthYFix7/3+bf28FlzCPWyc95dOJzJ22MqQcnsD9LUwfc
-	 3tKwKZuMsgLUv4KUX05TXr/n9r/3qqqfrERymW/xOLCUe6nTNWeU4B4dIJnjV2MF1E
-	 6wMhAjuRqtZZnv3V1QcgsDH8RA6HZkwpP53Sm/PS3GyGNmmRhHQhyiFMVLyrtoUOua
-	 cgiXZiDif1vsEPHgXCBTuGq2Uojz2WVNGEyyTnX0urTqzMESzlJm74i6+gIIMGpAY5
-	 eTUamHwWCZs7PLVWz9n7Vs3CCSxbSMI3FWK5sodtvOdHnXAFdJOHP1PH0TWT36DRcW
-	 l+RUMbUJIL3ow==
-Date: Mon, 30 Nov 2026 13:40:04 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Anand Moon <linux.amoon@gmail.com>
-Cc: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Sebastian Reichel <sre@kernel.org>, Yixun Lan <dlan@kernel.org>, 
-	Radim =?utf-8?B?S3LEjW3DocWZ?= <rkrcmar@ventanamicro.com>, Aurelien Jarno <aurelien@aurel32.net>, 
-	"open list:RISC-V ARCHITECTURE" <linux-riscv@lists.infradead.org>, open list <linux-kernel@vger.kernel.org>, 
-	"open list:I2C SUBSYSTEM HOST DRIVERS" <linux-i2c@vger.kernel.org>, 
-	"open list:SYSTEM RESET/SHUTDOWN DRIVERS" <linux-pm@vger.kernel.org>, 
-	"open list:RISC-V SPACEMIT SoC Support" <spacemit@lists.linux.dev>, Alex Elder <elder@riscstar.com>
-Subject: Re: [PATCH v2 1/3] i2c: spacemit: Avoid sleeping during bus reset in
- atomic context
-Message-ID: <aw1uf5q9qpJBRbuC@zenone.zhora.eu>
-References: <20261118104935.1716-1-linux.amoon@gmail.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RRr7wgal
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=zp
+	OVyyspr4LOz3EW97r/EhQA6/8yk3xz/Z46FsYSgx4=; b=RRr7wgaltBuHX5l1mr
+	0m+3Cc2XAinBQ9Lsl76Dw0/G2xxMK1ZZJdoW2n2hpt9W4+ihNcanVXxmJXvC4MOK
+	hna0bbTtrpOfOAH5XqFn2sOZCzmliE1LeyX3BPnICKug21jm4KY2OdJfBs8k9xJL
+	5EBQMi7Suo83m+ZWmG7YP9eig=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgD3gnRlbw1rWxNcJA--.44175S2;
+	Mon, 30 Nov 2026 20:43:18 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: sre@kernel.org
+Cc: linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	hppiscas@163.com
+Subject: [PATCH] power: supply: chagall: select REGMAP_I2C
+Date: Mon, 30 Nov 2026 20:43:15 +0800
+Message-ID: <20261130124315.74397-1-hppiscas@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -63,31 +60,45 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261118104935.1716-1-linux.amoon@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgD3gnRlbw1rWxNcJA--.44175S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWruFyxWFWUKw43Kr47GF45KFg_yoW8JF1DpF
+	Z3Was8Crn7K3y5Ja1jyFW8uFy7GanaqryayF97tw1qvF9xZF92k34qqFW5tFyDArn5AF4I
+	qF9aqw1fAFsxCrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRuOJ8UUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7gYT22sNb2ZdkwAA3B
 
-Hi Anand,
+chagall-battery.c initializes an I2C regmap using
+devm_regmap_init_i2c(), but BATTERY_CHAGALL does not select
+REGMAP_I2C. The driver can therefore be enabled without the required
+register-transport implementation and fail to build.
 
-On Wed, Nov 18, 2026 at 04:19:13PM +0530, Anand Moon wrote:
-> The spacemit_i2c_conditionally_reset_bus() function uses usleep_range()
-> to wait after triggering a bus reset request. However, this function can
-> be invoked during atomic I2C transfers (such as power-off or restart
-> handlers running in atomic notifier chains), where sleeping is illegal.
-> 
-> Replace the sleep operation with the driver's internal helper,
-> spacemit_i2c_delay(), which conditionally uses udelay() when running in
-> an atomic context, avoiding "scheduling while atomic" bugs.
-> 
-> Fixes: 5dd75dac1b35 ("i2c: spacemit: introduce pio for k1")
-> Cc: Troy Mitchell <troy.mitchell@linux.spacemit.com>
-> Cc: Alex Elder <elder@riscstar.com>
-> Reviewed-by: Alex Elder <elder@riscstar.com>
-> Reviewed-by: Aurelien Jarno <aurelien@aurel32.net>
-> Reviewed-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
-> Signed-off-by: Anand Moon <linux.amoon@gmail.com>
+Select REGMAP_I2C so the backend is enabled at the linkage level
+required by this consumer, rather than relying on another driver to
+pull it in.
 
-I just took this patch 1 into i2c/i2c-fixes.
+The issue was found by our static-analysis tool and manually reviewed.
 
-Thanks,
-Andi
+Fixes: fbc1d056d3f3 ("power: supply: Add driver for Pegatron Chagall battery")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+AI assistance: gpt 5 (patch preparation and review).
+
+ drivers/power/supply/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/power/supply/Kconfig b/drivers/power/supply/Kconfig
+index ee7dc5f..b2ddb26 100644
+--- a/drivers/power/supply/Kconfig
++++ b/drivers/power/supply/Kconfig
+@@ -114,6 +114,7 @@ config BATTERY_CHAGALL
+ 	tristate "Pegatron Chagall battery driver"
+ 	depends on I2C
+ 	depends on LEDS_CLASS
++	select REGMAP_I2C
+ 	help
+ 	  Say Y to include support for Cypress CG7153AM IC based battery
+ 	  fuel gauge with custom firmware found in Pegatron Chagall based
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+
