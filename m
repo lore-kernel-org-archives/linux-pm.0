@@ -1,66 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796000245;
-	b=APwlCToQgJBTi+wwqcwNwRMcn2u58LaA/6uCtwov5TQvVUYXSKGyD8fIXN11bUn2BsQl
-	 hhRy2RayJoQ6T//11co5dYauDCcWN3HHO7TagbQX+nGGXy7fLo12WeGRzXS9ZLtpkE9tJ
-	 1WtjduKU3ssf2jNXF45iWN4NkLUqFx8TS54VdJ4aGhYr+e+Ewmu+LIO25jMyc8g4XV4Pp
-	 HFvSrgXtsUfHMCYaYuxYHgs3EMTrUgC3cXuKR7W10VPPTZDgLyyuTv/u7ho/1cpAfmXmQ
-	 qWrjOX9ZpWD24otTamuzjDpo3pBJQ0S7pqiutnlYbCDAB0DnqHJyksiTVL75ZyCuq7w==
+	t=1796003794;
+	b=jQjoSRJ2HaUmcFtuHBDRwRTWMoU9kX0aw+Ke3vElOIJqptRooaeMcFhWfpx9VMfYuXz6
+	 czHYLt6019ka3z64dJoAcTSjSdLGRLPPhCycch/6bqc7ai7tB8xc8A45jEZ/4gyNrZ2qg
+	 dl1AQTyFp80A+/fRsvMUwb/BGFsWIcwLzcaJvzgrLqy/F0pDRRx3odlO9LUZsr5f/6fhh
+	 UpmcK9QM279UR0GBpiBQ2o5zlXQEufyvwq5+56xBEMgIjet1IYbaoIXabGzE/wkoqJwVs
+	 k85koVsGQgeXxYXDxl9IbAJ1jX0Ot45QkzC7xzyJdQZzw+idoBm63aq9797PyZ0LtaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796000245;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796003794;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=qBEvfyqyNem9aj5u87PCwnFHR7+gQr+ijWvO9gj74M0=;
-	b=NBy0ZmdDBFZUoY2ZB8Qqnn8aa8y00bUcWaKGP7IsedObzLQ3kB2aYV4DYJMQLQHkVcT7
-	 1yI6yKMOA1KEH0kwNEkgPKTPQETvoMWCL518lbSBcLkwz4hQ5CxcrTllAb0bZONWCjJMv
-	 j0lzed/jaAcyyfxmjzO3FP4ZDLnZ/g3vfV7Lw3cCDc4YvT4/RvZAeNYk21BahQdda+Lin
-	 WTABUPrdFyTzp/v+hYxaYuYKeug58y+g8kuqOW8TEQv5nB0agPuKorDVUXiy3P/GyexN7
-	 PPAfitKYad+r8BgpbhdU7tpxtq3lWWBDHk765Vk4byHVqp3Zyc8Yg4Dml+SJ/f4bd8g==
+	bh=C9p+puKMAJJHhkkhg2WV8Bn1mpDDUGCw94n6dVgXCts=;
+	b=0dm1BI37RFD/iCs3tlOa9rIXSQe1Qx/oI8OeZyWJSvYdMmZ6vVq3/qtOHMJTeOpmDdsk
+	 bZfZpjuShLXEbgyDdwM7WWNnjmaiTIy9g/qda7AO2ZgaiBfkANY0KvNc6C9iAHepeNQwE
+	 9/OqRNN2EXHX4l+HzeFUCOhEE479X2JS9m6bR51QgSCQdKi8Kbz8Z3a4SVHYpBF23Kzcm
+	 1n37M3sNMwGkdQJGex9PIpZLL4Wpv16/mesWSa5aR/PJj0i3uaKhydfG++TBAfgkxTd13
+	 Dw97CNAer8XZm1lkpM6muuVfsvZYbXBU/TZRbvo3GtJInUFzjo/SCaDPlwll1tesAIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bLJfV02J;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sEx1U3mR;
+	arc=none smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74BBA606A31C;
-	Mon, 30 Nov 2026 00:57:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 204B3606A31C
+	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 01:56:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 204B3606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bLJfV02J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7483D1F000C1;
-	Mon, 30 Nov 2026 00:57:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796000245;
-	bh=qBEvfyqyNem9aj5u87PCwnFHR7+gQr+ijWvO9gj74M0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=bLJfV02JfTBjvsv8iY1yXJ0ptJbRluzaNlpgNn3t5x7KljETjiUMkVsfIS1auCW5l
-	 pTTPZ4c4ecmgV4Mpp7oSpGfnIHB6OIm7jZJ7K0JuzO3aEhfuWeKh2Y3lklQ2n56pBF
-	 8uXflCEqM6gywhtM+HYrWMxoIVWd4nGdqCQhK+gD44QjYYAKtCtlV+wcR4KwiDUoKg
-	 YE4vvyuWEHZ66TtdxnsY0PIsGTQonzyKp2NH4CiRMm6iixohZ0QEraEtqqe2WUjD+9
-	 rDryU02jjTg8+d/Xrx6KA8JhtZyqWqSYYAWglb4Mmbw75T4dqjFXChD+43g5dX+6MP
-	 ntSLl00/rg4Bw==
-Date: Mon, 30 Nov 2026 00:57:20 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Brian Norris <briannorris@chromium.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, linux-pm@vger.kernel.org, Ulf
- Hansson <ulfh@kernel.org>, linux-kernel@vger.kernel.org, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- David Lechner <dlechner@baylibre.com>, Geert Uytterhoeven
- <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, Marek Vasut
- <marek.vasut+renesas@mailbox.org>, Rui Miguel Silva <rmfrfs@gmail.com>,
- linux-iio@vger.kernel.org, linux-renesas-soc@vger.kernel.org
-Subject: Re: [PATCH 03/13] iio: Discard pm_runtime_put_autosuspend() return
- values
-Message-ID: <20261130005720.4749fbb4@jic23-hlaptop>
-In-Reply-To: <atlSbgGb0kEEYhao@google.com>
-References: <20261006231900.3230373-1-briannorris@chromium.org>
-	<20261006161337.3.If2263e6ae9eaa4493881b72922dcde031ce9d81d@changeid>
-	<20261018211807.66bfea0d@jic23-hlaptop>
-	<ataTYER7XM_MEYKL@google.com>
-	<20261021194951.7b65c2eb@jic23-hlaptop>
-	<atlSbgGb0kEEYhao@google.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sEx1U3mR
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cde84cb8803so2751611a12.1
+        for <linux-pm@vger.kernel.org>; Sun, 29 Nov 2026 17:56:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796003793; x=1796608593; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=C9p+puKMAJJHhkkhg2WV8Bn1mpDDUGCw94n6dVgXCts=;
+        b=sEx1U3mRo4up+p4V4AqGIKNxAc3UJtrUQci5G0Wxy2S1WQOTI0YqkrWlyD8kZeS77s
+         K9hQHTPOfRdD5UZsADB7QWlBlp2LjAlb8cmmwv7Ez97oQWNeKCgkm+nw2XUT82/TYWHV
+         7IVzD21+hi7zSu3GgTd2du97FkoGYB4JLuMZT4kBtjyS5739xL1W/U9zT2Jrf6vG8LO/
+         2+mrKPgCB77yRYjWYd/3wxgCxDV3AL3K9uNP2wrU+sDw8T8Z9Y2geescBjn/Z6WsvRaR
+         lbJpAbWFSqkWkv92KJqzx0j4m+PsXFgATkoYSGG2bDmpWunDpC5d/R/eO8JoUs2EBlt1
+         SDXg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796003793; x=1796608593;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=C9p+puKMAJJHhkkhg2WV8Bn1mpDDUGCw94n6dVgXCts=;
+        b=z+QgF5xWCunPB9WpQ+o6lxbh+G3VLH5B0dghQUhN67mUbOPxUY0o9vd10Euy6bFsl+
+         SijiTB5dOpG4r3tzr434dtIN0Ov62Ju/i9ECARSZnk55b6gSDCNjAUlDFemXJt0EvTuI
+         Ac0MuEd0QzvkroBvk8v1eVGypdcgejH3Yyc/8ifr9l7xpAzz/YmrKRr9448FL2/kk3Al
+         fYizNB2Qf0HaRldB2risu/34EBQ7OCTdvxDaDv5wZXOBYRx6n5bxhBnjx8FjNicGr+4o
+         Ppqxh3NrESSN1zI1WRZiEfzKsXxeuu6mIPsAM8plQUqvIk4QJYjlDZBdw6IzWFY90Z7i
+         dK3w==
+X-Forwarded-Encrypted: i=1; AL+hErFH21YkQnYFpOngY+u8Gm9KiBtoPiiQb2iMgtTOUOC+SjEc4xriZUtbLLVvfoBDMSRRAR/LCNVueg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/o8L0R3hStjUjtf5RQhmRtG14IMePItExVKlIWa0475jrjhM82
+	Q/p+NhCd/HBmsB1501WpOD+9vQb/qRb4gYJgMC/vOFJdeleYNzusQXr14PljgL3SkQn4uQ==
+X-Gm-Gg: AZFdTZdrLhRKXjR6cxneg7QQLFi6qmUiAjxRzmemGWB6ae8GBMBks7fORn0Aeiyf9SU
+	bMPAQWvQPhhnziP7S29yTjkj0H9CCHESstCRfNbyzLNRqBpC/wu745UPoDpa4iM1FQhxxvPpchK
+	B5jc3nKRiR5VD8rhM19SoS1Ei9+f9qzCvtp/qzANJEoolWGbi9fxEFsjPQpAnyjkH/tpBBbopoW
+	QANwpvNjUp4bLPd46MNWhk838mq9YqwsfWXjm4F403mgISKMHATj72HSp6FG4R2GvjCQOOjJwLQ
+	RDD7OBRmZv7MsuocUThgV67cJSAbjNaMGz6fwQe+S4gqA9piFUQRT4oz86bPl9smQ8sLz0/9mWU
+	YZLLSPqjNsfpM3pBAvKsDxGjU7nXWqZCVzsWJhqp/qeYxkDP6QoiEN36/IKi6VhEmLr+4wu1lLH
+	xDHurOHbvIzMurqgzHzrq7gmdD9qsH/DFgTo4NxDTr8NqS4ekz7LcSUYSbAAN1jVtRiyfdPkbm3
+	GYXjgmwv3cfxuG/qdaP7yX+kRdhC351R67LXkhLofRLpuycLWIkFf1C6Cu+g7wxnb5JKCddcY4t
+	S8+e5h53j5Sm+L89IfEEHZDVyTUUTtMbSFzOBp3cQrv4JGD73rjEi2AsALN7xyBDvLd+bssi8oG
+	kH/HUVIyZKZqHHXDAoKk37A5TGSxYMFpIHp4gPtk0SGpf3BuwbdQtRsCwfPpVwIhR7nTu7hI=
+X-Received: by 2002:a17:90b:1802:b0:3b4:1359:45e8 with SMTP id 98e67ed59e1d1-3b41c92c55emr30452549a91.44.1796003793302;
+        Sun, 29 Nov 2026 17:56:33 -0800 (PST)
+Received: from sscapacity ([115.145.173.196])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b420e1307csm49129697a91.7.2026.11.29.17.56.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 17:56:32 -0800 (PST)
+From: Jaegyun Lee <dreams200260@gmail.com>
+To: Sebastian Reichel <sre@kernel.org>
+Cc: Jaegyun Lee <dreams200260@gmail.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	linux-pm@vger.kernel.org,
+	Jinmo Yang <jinmo44.yang@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] power: supply: core: do not queue changed_work once psy->removing is set
+Date: Mon, 30 Nov 2026 01:55:23 +0000
+Message-ID: <20261130015529.2128266-1-dreams200260@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -70,43 +98,71 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Wed, 21 Oct 2026 17:01:50 -0700
-Brian Norris <briannorris@chromium.org> wrote:
+power_supply_unregister() sets psy->removing, drains ->changed_work and
+->deferred_register_work, and then calls device_unregister(), which
+frees the supply unless another reference is still held.  Two paths can
+queue changed_work again in between:
 
-> On Wed, Oct 21, 2026 at 07:49:51PM +0100, Jonathan Cameron wrote:
-> > On Mon, 19 Oct 2026 15:02:08 -0700
-> > Brian Norris <briannorris@chromium.org> wrote:  
-> > > Also, unless you'd prefer otherwise, I plan to wait a bit more to send
-> > > v2, since the merge window only just opened, and some of this series
-> > > will just be a RESEND. I'd prefer maximizing the chance that the
-> > > recipients will actually notice the patches, by submitting outside that
-> > > window.
-> > > 
-> > > (OTOH, the bulk of these changes are in IIO, so I can just make IIO its
-> > > own series if that helps things along.)  
-> > 
-> > I'd split out an IIO series but take your time as no particular rush
-> > given these won't merge until next time around.  
-> 
-> OK, I've sent out an IIO-specific v2. I'll resend non-IIO separately
-> later on.
-> 
-> Brian
+  * power_supply_changed() queues it unconditionally, after dropping
+    changed_lock;
+  * power_supply_deferred_register_work() checks ->removing only when
+    device_trylock() on the parent fails.  If its trylock succeeds after
+    cancel_work_sync() has drained changed_work, it calls
+    power_supply_changed() while unregister waits for it in
+    cancel_delayed_work_sync().
 
-As the remaining v2 patches needed more review and discussion + potentially
-alternative solutions I've done as I said in another thread and applied
-the remaining parts of this minimal patch so that IIO isn't blocking
-your more general progress.
+The supply is then freed with changed_work still queued, and the work
+runs on freed memory.
 
-I'll leave the others as needing review in patch work and hopefully build
-the much needed cleanup on top of these!
+Check ->removing and queue changed_work in the same changed_lock section
+of power_supply_changed(), and set ->removing under changed_lock in
+power_supply_unregister().
 
-Not ideal, but for me at least some other stuff is taking higher priority
-for the rest of this cycle.
+Fixes: 7f1a57fdd6cb ("power_supply: Fix possible NULL pointer dereference on early uevent")
+Cc: stable@vger.kernel.org
+Co-developed-by: Jinmo Yang <jinmo44.yang@gmail.com>
+Signed-off-by: Jinmo Yang <jinmo44.yang@gmail.com>
+Signed-off-by: Jaegyun Lee <dreams200260@gmail.com>
+---
+ drivers/power/supply/power_supply_core.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-Thanks,
+diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/power_supply_core.c
+index 1cc203f2780b..f8b21dcabb56 100644
+--- a/drivers/power/supply/power_supply_core.c
++++ b/drivers/power/supply/power_supply_core.c
+@@ -154,10 +154,12 @@ void power_supply_changed(struct power_supply *psy)
+ 	dev_dbg(&psy->dev, "%s\n", __func__);
+ 
+ 	spin_lock_irqsave(&psy->changed_lock, flags);
+-	psy->changed = true;
+-	pm_stay_awake(&psy->dev);
++	if (!psy->removing) {
++		psy->changed = true;
++		pm_stay_awake(&psy->dev);
++		schedule_work(&psy->changed_work);
++	}
+ 	spin_unlock_irqrestore(&psy->changed_lock, flags);
+-	schedule_work(&psy->changed_work);
+ }
+ EXPORT_SYMBOL_GPL(power_supply_changed);
+ 
+@@ -1955,8 +1957,10 @@ void power_supply_unregister(struct power_supply *psy)
+ 	 * cover, and it may still dereference driver data that the caller is
+ 	 * about to free.
+ 	 */
+-	scoped_guard(rwsem_write, &psy->epc_sem)
++	scoped_guard(rwsem_write, &psy->epc_sem) {
++		guard(spinlock_irqsave)(&psy->changed_lock);
+ 		psy->removing = true;
++	}
+ 
+ 	cancel_work_sync(&psy->changed_work);
+ 	cancel_delayed_work_sync(&psy->deferred_register_work);
 
-Jonathan
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.53.0
+
