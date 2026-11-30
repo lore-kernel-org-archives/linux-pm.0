@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796051289;
-	b=cik+B86/VhuhYGPR/C4u1m1GRJIKlA1Aetdr/wXsG4DfsYZmKc0F72vgLk2F40PU/MFY
-	 fEffp1fRvWS/RoZGBva57liqmbFiRBvug3sx9hNPGct4AteOIaGJqQ50MdDvGfbwqkwTw
-	 Y57vLTyKzlXv8qqOtYJt9SRFgMvIJUK39mjhNXT46tYiQLnrJJ9fJ5JlQSzK9Y5cKcJA7
-	 uUpOMtCIIvS2ET14usmkKN6h94PZGcY0s5/W0804UllMCH5vZe7Aj5C6EovZzM7Vy5xFI
-	 fM2LVG7XcB5uXOZIhYvRR2Q0/vvRfwtE5aAPdFwANOVwq8jzmXeRzcEDoKTWuNMiMIw==
+	t=1796051376;
+	b=fKj0gcZv8JvhfzoiTyMCrsbWu/UQCWyjcpUCYZj3wbbarsMXNjgj9Ko+JdS6Eim/Z42u
+	 bGbS7buUlODKGs9p+4rNxXYFwRVc67CuChNZDqiG6FVa/OYI6tjZQpNK/oIK325bcWwfq
+	 KdwAOr8qdOuRgHvrCEVYVZKyUu9b3OTbQncgL2UogFgKuJk3SBCUtINRPXRDw7mDSK5LJ
+	 hZZ6micJBPFPPtkxi/enpP4Fc+iGDrMeOUYzmJMzPadxwus1/E6mc7stkwYO+qR809tAs
+	 NF3U8YPiPMOi+s9AoQbQxskZ4Lig+0dBnbSRcmSNYTdYMZ8OVsWwweAi5OpARgR69vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796051289;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796051376;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 Organization:MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=dROWUZ11P3zb4XFtPwt4W6FBOyLzZGQTo+RYQawOHTw=;
-	b=ZTy2uulMz0NNMWpqrKZzNwZI3t0lYRu9hoVeMPqrvDxG0JKWLpE1LZlht/aS1yYwu+Rl
-	 QzYUsvK8t4SDjJSjm2oH9UWxVfsNTPNgVbdKPgGC8Lhb4kRp28kjLCgG+3xZfJSA9clVn
-	 sCOfXgcuI3g4nW/6hPu+Xfyi3yy1NnzM4BlQM5NCChU5zDkl+89TmS+Cd9t+OiHfKsXUH
-	 2ufX3g7ax6V8NxByCvDHy5h+N/rYY/t+xwX7FrJFvFaTGroJFYHQ2a7wiMUxjfv438T2Q
-	 wIVnvxCwjqDL346r4GcKRkwQxC7gqLDo6umO3xwtntZEjdptHYC1ZsEFZIZtbJrletw==
+	bh=/5z7/MbWOPisSK1sWENgoBrGszWhxCvwOmHSNMipFiE=;
+	b=dfrz7CeDoAZ9Vyz5IMDZkcTfY0KJL9w0BHXwtV9cN7VhWYU7NrJcubCv10GTS106nRR0
+	 fg9On6oyQF2z8UYRkexuGRuL0Lh0gO2UDXeo+cqpfwL7LCQLSklWVjXgGOckl1P8E7k32
+	 /xQM/oFux8H7SKRaV/WzYsGRcVMdojUwkckvj0ZEpQu9TPEt2NYYkTCiIfl+zMGKxgt1/
+	 NAPcLaBERHoe6XPhGjOWm4pX+wAyl3ZTqrXLGcKWq+ujfaFKvIWkVSg21tveAFtltceM2
+	 NPrkMbNBNXPG8pmuXdgQN4Mq5+7rQIR8t6l6+N5SHElZxQdKlljdL/+tb4oauzwNy0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJGuWWKi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H2KHwAeQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D797606A31C;
-	Mon, 30 Nov 2026 15:08:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80571606A327;
+	Mon, 30 Nov 2026 15:09:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJGuWWKi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A51F1F000C1;
-	Mon, 30 Nov 2026 15:08:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H2KHwAeQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 851FF1F00897;
+	Mon, 30 Nov 2026 15:09:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796051289;
-	bh=dROWUZ11P3zb4XFtPwt4W6FBOyLzZGQTo+RYQawOHTw=;
+	s=k20260515; t=1796051376;
+	bh=/5z7/MbWOPisSK1sWENgoBrGszWhxCvwOmHSNMipFiE=;
 	h=From:To:Cc:Subject:Date;
-	b=bJGuWWKi/3friOeuQIHAhyxkYtdPIyJDtilVUfVXzS7xuWrjd07DbL75Y/1PCL9L+
-	 TE/8KkyVUsW21GhHd7QMBWRUEF/681VQsON7t44+b+TkA5Qi91wrgyzpKQaF/nKEX1
-	 iMis43iEXdmahCbEG2FSRiX6F8hf3FqDy5Y/4uquGKcXqxFh0MgJYzqee9xjQPEgsb
-	 XkEjB8sXYo1mUu+SzsWaOwnSe6JZdCmYzR3TaEjuU7emo088uEfcCnckC3Ye9KqmjM
-	 XmCSkckqvI7BUKA/ky2PQZQ9mYN4wDgH84lyDz89yMEMJzWBmkk8t02yfg7ibAdi4l
-	 vTjCuyA3N16Uw==
+	b=H2KHwAeQV6IBvBOUVQi0oLT5Rsy15xMxBFOr4KxRbnZfPVc6CM1x5kUw3erieowmb
+	 vlOQx/ZdXAFH2zUMFPoV+AAdhXnIAyuYpaXDKdRu76mRtavFnClWdOYCrLciuJGll8
+	 IRQGvlnYrBDm01c+g4MZFJ3MOBp8he11Ynf7baLIX2BhYHNzkFCcsA933S7rEis8PB
+	 Usvh0nOn8JN7kALDwX7YHqGV87g0ypIPoORHpeIjznvWzNJ3Q7yV9Izqv7dWvKdWiI
+	 aHE4aWjnpZZeW+XUnc0TI5hGXZ1pLXGlnjJruohdCbueHioTQ+x1tegVG+HW9Lr/Eq
+	 9NMPa/NANGpRw==
 From: "Rafael J. Wysocki" <rafael@kernel.org>
-To: Linux PM <linux-pm@vger.kernel.org>
-Cc: Brian Norris <briannorris@chromium.org>,
- Alan Stern <stern@rowland.harvard.edu>,
- Sakari Ailus <sakari.ailus@linux.intel.com>,
- Ulf Hansson <ulf.hansson@oss.qualcomm.com>,
- Linux Driver Core Development <driver-core@lists.linux.dev>
+To: Linux ACPI <linux-acpi@vger.kernel.org>
+Cc: Linux PM <linux-pm@vger.kernel.org>,
+ Brian Norris <briannorris@chromium.org>
 Subject:
- [PATCH v2 0/2] PM: runtime: Consolidation of last_busy updates and calling
- rpm_idle() in rpm_resume()
-Date: Mon, 30 Nov 2026 16:01:45 +0100
-Message-ID: <5129504.GXAFRqVoOG@rafael.j.wysocki>
+ [PATCH v1] ACPI: TAD: Remove redundant pm_runtime_suspend() from probe
+Date: Mon, 30 Nov 2026 16:09:33 +0100
+Message-ID: <8773776.T7Z3S40VBb@rafael.j.wysocki>
 Organization: Linux Kernel Development - Intel
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
@@ -64,37 +60,27 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 7Bit
 Content-Type: text/plain; charset="utf-8"
 
-Hi All,
+From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 
-This is a follow-up series for
+The pm_runtime_suspend() call in acpi_tad_probe() is redundant
+because __driver_probe_device() calls pm_request_idle() after
+running the probe callback, so drop it.
 
-https://web.git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm.git/commit/?h=linux-next&id=26236a3e8803f7e1ace104020d7f006edb220116
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+---
+ drivers/acpi/acpi_tad.c |    1 -
+ 1 file changed, 1 deletion(-)
 
-which is in linux-next and it replaces
-
-https://lore.kernel.org/linux-pm/10954171.nUPlyArG6x@rafael.j.wysocki/
-
-and
-
-https://lore.kernel.org/linux-pm/2062233.PYKUYFuaPT@rafael.j.wysocki/
-
-(hence v2).
-
-It makes essentially the same changes as the two patches above, but in
-a different order and with somewhat (hopefully) more convincing explanation.
-It requires this series to be applied:
-
-https://lore.kernel.org/linux-pm/4779892.LvFx2qVVIh@rafael.j.wysocki/
-
-The first patch simply drops a direct pm_runtime_mark_last_busy() call from
-rpm_resume() that becomes redundant after apply the above series.
-
-The second patch causes rpm_resume() to call rpm_idle() in the case when the
-given device is active to start with which is already done in the case when
-the device needs to be resumed.  The goal is to make the behavior of
-rpm_resume() more consistent and more predictable.
-
-Thanks!
+--- a/drivers/acpi/acpi_tad.c
++++ b/drivers/acpi/acpi_tad.c
+@@ -923,7 +923,6 @@ static int acpi_tad_probe(struct platfor
+ 	 */
+ 	pm_runtime_set_active(dev);
+ 	pm_runtime_enable(dev);
+-	pm_runtime_suspend(dev);
+ 
+ 	/*
+ 	 * acpi_tad_remove() needs to run after unregistering the RTC class
 
 
 
