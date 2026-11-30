@@ -1,55 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059512;
-	b=0ujHv0pAbT4hxJHQM8wCjSlCslZ4AobMBEMZjoRO3sA30b1WeHPoTeGlmEdXCIZVjohl
-	 a7NoRkan5jQK8kJpNJXzQ5eAN6RhS9ixRKsDrIMompCCvHKmPuCOzNgMBpFu/S1ySy0xR
-	 iX9Yct4Mj1r87OZNNEyn4HYl8ghLCRliJ1j+eDFgitZeEdHC9W9FaQV/lFEtMsglQpUMo
-	 /z8xhK8myYzfWkgX4t07+C0JxuzA+D2bl2Nubflryipcsmndh9gIDQo8GAeyZG/1WNkJ3
-	 P7rNJdlj0AW0GmNvrl4zs14JSoenMWxG+kp5yQ7evV/0vJlKV4aWT1q/NdAv/RNA9nA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059512;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=PbR+m8rpbxgrR4rkgwTMXbJy2IiCHxMoFt8r4x9dDiU=;
-	b=ip83R0Qrd0Luz8F746UilnyuFt+rKyACStucj6/CbVli3A/P0YD/tDBucCq8LgIEbRRF
-	 FMbIfcEFx46gtScq/axj/IWDB9+jNQ+D2hPowwIv5za6uxlvc6urJPyYYoPpSiFFFaMnd
-	 3+JaacUKoweiisar15tzdteLrqFu2sKGuBjz02s1qwo1nnCTd+mhRSj+V1V9songwlkZV
-	 gAsjTVHhVYC3lqSyYLuYbmxGPoKrROPXKQ1EsUJyWLQ7e0etvRA7JhghVA1ej8uhHxnSd
-	 yPvTCrf7XTLman+7qUd0acK+IOVA9OZ+DipUpmJ4wRvXqMnSGkyMGxgPQYNq+bhRuXQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HFTJ2HMe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796062271;
+	b=lyDNL6+a8LRCmv6sjuohdmaIjhXd4OWIBDgk0CsPIUa1RBgy0kZ8+mOlzIYD3x4gzwxZ
+	 xFDdQu7A+7wteDsH5kBnik79yLhlQ0ZVlsmztBWkRJJSA48taz6k0fsV9g4KdQpT11wg9
+	 OjP/F0drQ/TtMotN1V7MOd9ncLT/0diJRmx7oD07k0JU1qOa9qDoUQso3Z0HpFPmGCc7E
+	 TL9orGsN/Gh2Z291jCjs3dTMwCryMohRWkmE74LkhvWOmepvUroIDZBgzpm5F1dPNR7jL
+	 LY0QgrFfLsnHiRc7DM36vzdzEgkh7mBDMdh3y5XZqMvvDfYqoPXItPQATI8sFU14FdQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796062271;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
+	 X-ZohoMailClient;
+	bh=b+QPSvYCIbKFbZhpbR3hiR8ThrmIl6zNngOi92XxVQ0=;
+	b=s5asihOzGw4KVCrVM0yAi3i2kvS1XTkCNeUdSrmxffoNDbInuHf9wiQjx0q2oAjFWwft
+	 wzbd6AdbQDXTgWaHG0LCUlBECDLvFYU84qE+ItH62dWzUbBsjk7Vnf/uGkptfuHSoonOg
+	 pirlS54cG1Drjyoj+COmyIgUrE+XbwtGBZyvmFb3ezyFVzXBofF2S2XlGembrfxFqGauF
+	 adA1hpQmm6YcxBT6l0JSW+b64im5vHleYbC2O9fQaUi1gPmN8Da8oj/SpdjBH1iYUwsmM
+	 rl6LlivIbcAoTFCNg0YzdIkBaQaJ1Wr2AtEcl/je09wWTavVZd//PbtwtisLVqih17w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=EEnI0E2N;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C771D606A320
-	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 17:25:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 616BE606A31C;
+	Mon, 30 Nov 2026 18:11:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 616BE606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HFTJ2HMe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EF671F0089B
-	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 17:25:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796059512;
-	bh=PbR+m8rpbxgrR4rkgwTMXbJy2IiCHxMoFt8r4x9dDiU=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=HFTJ2HMex5w0iA3VU2pMtaQf0pHqOoO30EaKDknEMldkds++sIKPgCyji88W4SDBu
-	 7gVmeTHQJWkKpUS8c0X3rBiOcVKv3tbp4gwVxPcv7DJFr1TGnWgV4xqNicqlf+SikT
-	 seNnkgU8lu1nL//i+pu4x5bMviO4l90D40IADnBzDt31v4eM1Glo/T+KWkTF3HlPcS
-	 jCyuA/7j+l6N1ct9ma69s53mccGEzlXZzYQwLnnwNmgzI7hthH7nKhGERNPiKuFLk7
-	 azd+NoVZSGc8Fn8Qp3Ehevzicfqoa5pzcbJqcp0OwE1f16tyqsSKvyjDkafhY0YIqe
-	 bDl5Gu1nuTdaw==
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5bcdae234ecso6265670e87.3
-        for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 09:25:12 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGqxY3LBQOxKw0hfRRwxxLj++5fF+omwDIh7WXgoXrcwumnHtmLPyr2OXfLiC5VORK3lt4MBnJwRQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9JNga7z7qZc6O8+n0Dvi/rbXJ0Xmj+PQxTx6BLfi49hRZdiGyv
-	b40LKTuFhWDN+k/jLvGwEXzGru2w04RMv5hGteE8bw0GKsUp2PpBVOTRRXi9Drgd5brJbZonFGh
-	/4dawA3qJ8ED44lscB3bmvhTmXWiVE0A=
-X-Received: by 2002:a05:6512:2389:b0:5c1:acf1:974f with SMTP id
- 2adb3069b0e04-5c1bc7bb27amr11066488e87.22.1796059510670; Mon, 30 Nov 2026
- 09:25:10 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=EEnI0E2N
+ARC-Seal: i=1; a=rsa-sha256; t=1796062234; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=H9Lr6YaNF8y94lnLKAIDrJpc9stxQrpio3aHIV3MExLKTTyY1j0DWcF5fhAsE/AMPvmGBs0Rad83GPdEoHzkeLlrx+yh1WgGemhW/zS/xmP+Qv+owYJggs/0xgkQPisLIEassit679Oq3jvBRuA4BX5O53lOIyFj33xu1QfCrsw=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796062234; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=b+QPSvYCIbKFbZhpbR3hiR8ThrmIl6zNngOi92XxVQ0=; 
+	b=gxY7lGnV064PQOklOQ578zz8hoHjn/IJCxk2tqTcpKFgbEsT/vhlPexfAAkXmQexEEEEP90Iihk1JH8y7012jwZqw0JTM6buxcN3C79Im/lCCSiQEEuYZhWQEc7/i0E8xS690f+ByfUn2tjRAHxzfnEAPNOWxnk/n1zIx5049U0=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
+	dmarc=pass header.from=<sebastian.reichel@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=EEnI0E2NFYzWiwUCKn7cXjiVRgWy6ECJzBC8GOJmZUuaFtsY1cJZrpLqYRmExyYPD7qpGJwKKPPfCoqDx2G1bC3+7fDMynS8em6BuRYhrpST5ZBhnCKofifLGcl2dh4drDjup70CT2gvBcX2ECsOWV76iSrqjEgbO6EVz3Z/8IY=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=b+QPSvYCIbKFbZhpbR3hiR8ThrmIl6zNngOi92XxVQ0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 179606223281673.03778216551359;
+	Mon, 30 Nov 2026 10:10:32 -0800 (PST)
+Received: by venus (Postfix, from userid 1000)
+	id CFB91180BA6; Mon, 30 Nov 2026 19:10:28 +0100 (CET)
+Date: Mon, 30 Nov 2026 19:10:28 +0100
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: Armin Wolf <W_Armin@gmx.de>
+Cc: hansg@kernel.org, ilpo.jarvinen@linux.intel.com, 
+	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, bifangknt@qq.com, 
+	nicokessler@icloud.com, linux-pm@vger.kernel.org, wse@tuxedocomputers.com
+Subject: Re: [PATCH v2 1/9] power: supply: core: Add
+ power_supply_has_property_direct()
+Message-ID: <aw279RWhAA-Qbh8l@venus>
+References: <20261110165318.631010-1-W_Armin@gmx.de>
+ <20261110165318.631010-2-W_Armin@gmx.de>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,140 +70,134 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <5129504.GXAFRqVoOG@rafael.j.wysocki> <3453261.aeNJFYEL58@rafael.j.wysocki>
- <CAPx+jO9=yQqQJ0BA-Yu6iNDqN0+b+NY1x18aJJ6VL3z9fYrKuw@mail.gmail.com>
-In-Reply-To: <CAPx+jO9=yQqQJ0BA-Yu6iNDqN0+b+NY1x18aJJ6VL3z9fYrKuw@mail.gmail.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Mon, 30 Nov 2026 18:24:57 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0hHX=Hoo2+0v6tqXaN0zwhtVQAyw0V4gGDBpbgWW_HgvA@mail.gmail.com>
-X-Gm-Features: Aa3M54r4WEbwSHzyueu8cZKplsivAOF1QU_RTrxwHNZj_2AN0lRkxMm9vbojZlw
-Message-ID: <CAJZ5v0hHX=Hoo2+0v6tqXaN0zwhtVQAyw0V4gGDBpbgWW_HgvA@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] PM: runtime: Call rpm_idle() in rpm_resume() for
- active devices
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Linux PM <linux-pm@vger.kernel.org>, 
-	Brian Norris <briannorris@chromium.org>, Alan Stern <stern@rowland.harvard.edu>, 
-	Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Linux Driver Core Development <driver-core@lists.linux.dev>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="qx7w34nbzubzqsao"
+Content-Disposition: inline
+In-Reply-To: <20261110165318.631010-2-W_Armin@gmx.de>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.42.99
+X-ZohoMailClient: External
+
+
+--qx7w34nbzubzqsao
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v2 1/9] power: supply: core: Add
+ power_supply_has_property_direct()
+MIME-Version: 1.0
 
-On Mon, Nov 30, 2026 at 6:08=E2=80=AFPM Ulf Hansson
-<ulf.hansson@oss.qualcomm.com> wrote:
->
-> On Mon, Nov 30, 2026 at 4:08=E2=80=AFPM Rafael J. Wysocki <rafael@kernel.=
-org> wrote:
-> >
-> > From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-> >
-> > If rpm_resume() actually resumes the device successfully (that is, the
-> > device's runtime resume callback is invoked and does not fail), it call=
-s
-> > rpm_idle() to check whether or not the device really is in use and
-> > possibly start an autosuspend timer for it or advance its last_busy
-> > timestamp.  However, rpm_idle() is not called by rpm_resume() if the
-> > runtime PM status of the device is RPM_ACTIVE to start with, which is
-> > inconsistent and may be confusing.
-> >
-> > Most importantly, if no runtime PM references to the given device are
-> > held when rpm_resume() is about to return, skipping the rpm_idle()
-> > invocation means missing an opportunity to suspend the device that is
-> > not otherwise prevented from suspending.  If autosuspend is used by the
-> > device, an autosuspend timer can be expected to be started for it when
-> > rpm_resume() is about to return, but that will not happen if the
-> > device's runtime PM status is RPM_ACTIVE to start with.  The next
-> > opportunity to start an autosuspend timer for the device may not
-> > appear at any time soon.
-> >
-> > Address this by rearranging rpm_resume() to call rpm_idle() also if the
-> > device was already active and drop the direct last_busy update carried
-> > out in that case as it is not necessary any more because rpm_idle()
-> > updates last_busy.  Also make the rpm_resume() kerneldoc comment match
-> > the new code flow.
->
-> While I in principle agree with the change, I am slightly worried
-> about users that call pm_runtime_resume() and who call pm_runtime_get*
-> quite soon after. I can tell if this is a common behaviour, but I am
-> sure I have seen something like that. Did you check?
+Hi,
 
-I don't know how many of them there are, if that's what you're asking,
-but they should at least use an autosuspend delay.
+On Tue, Nov 10, 2026 at 05:50:02PM +0100, Armin Wolf wrote:
+> Providers of power supply extensions might want to check if a given
+> power supply supports a given property in order to select a suitable
+> extension to load.
+>=20
+> Add power_supply_has_property_direct() to enable such use cases.
+>=20
+> Signed-off-by: Armin Wolf <W_Armin@gmx.de>
+> ---
 
-Also note that if the initial pm_runtime_resume() resumes the device
-and there is no autosuspend delay, it will suspend immediately even
-without this change.
+Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 
-> Anyway, for these cases we may end up doing an unnecessary round of
-> suspend/resume of the device. Maybe not a big deal, but something that
-> could have a negative impact on probing/boot.
+Greetings,
 
-If this adversely affects anyone, I'd like to understand why and help
-them to do the right thing because they are probably doing something
-super-fragile that works incidentally.
+-- Sebastian
 
-To me, consistency in the core is more important than preserving the
-existing behavior to support such fragile cases.
+>  drivers/power/supply/power_supply_core.c | 26 ++++++++++++++++++++----
+>  include/linux/power_supply.h             |  1 +
+>  2 files changed, 23 insertions(+), 4 deletions(-)
+>=20
+> diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/sup=
+ply/power_supply_core.c
+> index 1cc203f2780b..75b53aec5db4 100644
+> --- a/drivers/power/supply/power_supply_core.c
+> +++ b/drivers/power/supply/power_supply_core.c
+> @@ -1367,17 +1367,35 @@ bool power_supply_ext_has_property(const struct p=
+ower_supply_ext *psy_ext,
+>  	return false;
+>  }
+> =20
+> -bool power_supply_has_property(struct power_supply *psy,
+> -			       enum power_supply_property psp)
+> +/**
+> + * power_supply_has_property_direct - Check if a power supply property e=
+xists without checking
+> + *				      for extensions
+> + * @psy: The power supply
+> + * @psp: The power supply property to check
+> + *
+> + * Check if a given power supply support a given power supply property w=
+ithout taking into account
+> + * any power supply extesions registered on said power supply. This is m=
+ostly useful for determining
+> + * if a power supply extension should be registered for the power supply=
+ or not.
+> + */
+> +bool power_supply_has_property_direct(struct power_supply *psy, enum pow=
+er_supply_property psp)
+>  {
+> -	struct power_supply_ext_registration *reg;
+> -
+>  	if (psy_desc_has_property(psy->desc, psp))
+>  		return true;
+> =20
+>  	if (power_supply_battery_info_has_prop(psy->battery_info, psp))
+>  		return true;
+> =20
+> +	return false;
+> +}
+> +EXPORT_SYMBOL_GPL(power_supply_has_property_direct);
+> +
+> +bool power_supply_has_property(struct power_supply *psy, enum power_supp=
+ly_property psp)
+> +{
+> +	struct power_supply_ext_registration *reg;
+> +
+> +	if (power_supply_has_property_direct(psy, psp))
+> +		return true;
+> +
+>  	power_supply_for_each_extension(reg, psy) {
+>  		if (power_supply_ext_has_property(reg->ext, psp))
+>  			return true;
+> diff --git a/include/linux/power_supply.h b/include/linux/power_supply.h
+> index cce61137aef4..73bcb127d0fc 100644
+> --- a/include/linux/power_supply.h
+> +++ b/include/linux/power_supply.h
+> @@ -934,6 +934,7 @@ extern int power_supply_is_system_supplied(void);
+>  static inline int power_supply_is_system_supplied(void) { return -ENOSYS=
+; }
+>  #endif
+> =20
+> +bool power_supply_has_property_direct(struct power_supply *psy, enum pow=
+er_supply_property psp);
+>  extern int power_supply_get_property(struct power_supply *psy,
+>  			    enum power_supply_property psp,
+>  			    union power_supply_propval *val);
+> --=20
+> 2.56.0
+>=20
+>=20
 
-> > Note that if the device is prevented from suspending when rpm_idle() is
-> > called, the overhead of calling rpm_idle() boils down to checking that
-> > the device in fact cannot be suspended, so it should not be significant=
-.
-> >
-> > Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
->
-> > ---
-> >  drivers/base/power/runtime.c |   18 ++++++++----------
-> >  1 file changed, 8 insertions(+), 10 deletions(-)
-> >
-> > --- a/drivers/base/power/runtime.c
-> > +++ b/drivers/base/power/runtime.c
-> > @@ -833,7 +833,8 @@ static int rpm_suspend(struct device *de
-> >   * suspending (deferred_resume) or wait for it to finish.  If the RPM_=
-ASYNC
-> >   * flag is set then queue a resume request; otherwise run the
-> >   * ->runtime_resume() callback directly.  Queue an idle notification f=
-or the
-> > - * device if the resume succeeded.
-> > + * device if the resume succeeded or the device's runtime PM status wa=
-s
-> > + * RPM_ACTIVE to start with.
-> >   *
-> >   * This function must be called under dev->power.lock with interrupts =
-disabled.
-> >   */
-> > @@ -872,14 +873,8 @@ static int rpm_resume(struct device *dev
-> >                 pm_runtime_deactivate_timer(dev);
-> >
-> >         if (dev->power.runtime_status =3D=3D RPM_ACTIVE) {
-> > -               /*
-> > -                * The attempt to resume the device means that it is ne=
-eded for
-> > -                * something, so update its last_busy timestamp as in t=
-he case
-> > -                * in which it actually resumes below.
-> > -                */
-> > -               pm_runtime_mark_last_busy(dev);
-> >                 retval =3D 1;
-> > -               goto out;
-> > +               goto success;
-> >         }
-> >
-> >         if (dev->power.runtime_status =3D=3D RPM_RESUMING ||
-> > @@ -1009,8 +1004,11 @@ static int rpm_resume(struct device *dev
-> >         }
-> >         wake_up_all(&dev->power.wait_queue);
-> >
-> > -       if (retval >=3D 0)
-> > -               rpm_idle(dev, RPM_ASYNC);
-> > +       if (retval < 0)
-> > +               goto out;
-> > +
-> > + success:
-> > +       rpm_idle(dev, RPM_ASYNC);
-> >
-> >   out:
-> >         if (parent && !dev->power.irq_safe) {
-> >
-> >
-> >
->
+--qx7w34nbzubzqsao
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsNvAwACgkQ2O7X88g7
++pqK5Q/8DCvRd3eIXp71z0ja4Y8281ICDLpJkSCP+/O+5Raxk1PsvgXwkoYwN47r
+WC+PwPNrgIwyy2lnQuh4sTSSwASxnwXkuLCmzk51+4qYVCEYKoteSX/U6gr+VTVR
+6QZQl+NrVNCK/09vL1+c2kN5J1VA/eg2y/qQv5LPLRPvGr4l4nC2oVSqXW1tjpX0
+zijQ0jRhwxQUzuBhfcJy4ymjJpvWK+Iivk9BqvauY7/++vVSHXQEM3Y4jjtotxpz
+kOTDvMBhYGlIvXMClq2w8uSihqk+HnEtmb5bsVQAefG4IA7nSh6eEp/ef08FMNfh
+6+9zfPIX7LGVIcvs3B701Yc1o9qHW6cTK8UFt1D/NY/HDQTD2cPNWVHwlX3L72Ln
+VRScioW6v7RB8dTqc5BeO+7GTtyXO7rfjlaqMRaxuycP1V2KyL1j07GP1Qf4/zWM
+EOebP282fMTB139EoqlbvLc3bQM8EXbCJsSCKZKL8xtIxFkq5Bzo6TLulR1WfEpY
+TzgtBCirQsc7tojBDFFu/hMQztULIpd2odVDiv0lqZkVpxgmp21/mVV9CVQ6CHMO
+Oy5tMkkMd7qkhU3OgMPAV+5MtMcpwFbpWIC7ZKYLW1NmdOygYnHxdcXJiqvt+0HF
+gRviecTguIBH8UE0vnXgy0LVvzhSmerp4Gf1kgN6/CU8H9DzVI0=
+=oPYS
+-----END PGP SIGNATURE-----
+
+--qx7w34nbzubzqsao--
