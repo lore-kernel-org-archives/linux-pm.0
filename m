@@ -1,94 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796003794;
-	b=jQjoSRJ2HaUmcFtuHBDRwRTWMoU9kX0aw+Ke3vElOIJqptRooaeMcFhWfpx9VMfYuXz6
-	 czHYLt6019ka3z64dJoAcTSjSdLGRLPPhCycch/6bqc7ai7tB8xc8A45jEZ/4gyNrZ2qg
-	 dl1AQTyFp80A+/fRsvMUwb/BGFsWIcwLzcaJvzgrLqy/F0pDRRx3odlO9LUZsr5f/6fhh
-	 UpmcK9QM279UR0GBpiBQ2o5zlXQEufyvwq5+56xBEMgIjet1IYbaoIXabGzE/wkoqJwVs
-	 k85koVsGQgeXxYXDxl9IbAJ1jX0Ot45QkzC7xzyJdQZzw+idoBm63aq9797PyZ0LtaQ==
+	t=1796004691;
+	b=SHZ6e5mX7bK4fPAJvD3pFtA2Zv3fsnyDrZHqiWCiyiXfpghbfw4zRKGO/zh2XsxoyTKE
+	 vAAK9y7PglD+KC1iQhD00ZvBODfzO4VEo21EC+a7ZuRezLMEHeyaxS1Squ6xX2dEu4rhd
+	 xgTf3lLWpFZ5FWtKsbWHC5XlMdtliAJ/UUW02ztu8XaJRG5EmGca1j5S6ANUnmtHtIK+g
+	 5zrUlcx9W3CPvhXZRGHKYfOl/J5taji6f49aEIb7Zg3ITWAXkrscE3bYKjyX9qhPoO98z
+	 pw1Ie+9YeP6zM1bEhB9AUyO9mllpMwtOPoLAtruCwIvRRlKg4ajzWttF2IqjBVijFVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796003794;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=C9p+puKMAJJHhkkhg2WV8Bn1mpDDUGCw94n6dVgXCts=;
-	b=0dm1BI37RFD/iCs3tlOa9rIXSQe1Qx/oI8OeZyWJSvYdMmZ6vVq3/qtOHMJTeOpmDdsk
-	 bZfZpjuShLXEbgyDdwM7WWNnjmaiTIy9g/qda7AO2ZgaiBfkANY0KvNc6C9iAHepeNQwE
-	 9/OqRNN2EXHX4l+HzeFUCOhEE479X2JS9m6bR51QgSCQdKi8Kbz8Z3a4SVHYpBF23Kzcm
-	 1n37M3sNMwGkdQJGex9PIpZLL4Wpv16/mesWSa5aR/PJj0i3uaKhydfG++TBAfgkxTd13
-	 Dw97CNAer8XZm1lkpM6muuVfsvZYbXBU/TZRbvo3GtJInUFzjo/SCaDPlwll1tesAIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796004691;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=0A44O4Lli61Z+HgnmNR6brweC+vuXuktrtKO7iLtNXs=;
+	b=n0Ox9Jvv0OSAh2yzbAaHBeRZBm1NX/PpC3iTthbucoFctE5EsVp9AGbjPnc004lauMw5
+	 +06O7KaFTSSUmov10aZPrm8ZQ+alQ2Nq/YeGDGTpK9TaK4ZWXA9pTszWUwsifdylQPYUi
+	 DuykQJQ9iVUNjStonUr643ggkSnTT3/ZU5qv9lTg3LEj7U8Yg84AAZQSYBnNsisAPXMqM
+	 BJPqCl2j3IfqfXmWVMcCt1TxF5BFPogQxfKDQieTNCUat3lvPkN6Tb+bwNeFTEFv6c8+o
+	 lkGGAxDwzo5KNRM666KLkvg/2YeIYvoj4ks15+ME+nFBIUls5XUn3S5a251KVN3KmCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sEx1U3mR;
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jguuYDe+;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 204B3606A31C
-	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 01:56:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 204B3606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 122FC606A31C
+	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 02:11:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 122FC606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sEx1U3mR
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cde84cb8803so2751611a12.1
-        for <linux-pm@vger.kernel.org>; Sun, 29 Nov 2026 17:56:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796003793; x=1796608593; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=C9p+puKMAJJHhkkhg2WV8Bn1mpDDUGCw94n6dVgXCts=;
-        b=sEx1U3mRo4up+p4V4AqGIKNxAc3UJtrUQci5G0Wxy2S1WQOTI0YqkrWlyD8kZeS77s
-         K9hQHTPOfRdD5UZsADB7QWlBlp2LjAlb8cmmwv7Ez97oQWNeKCgkm+nw2XUT82/TYWHV
-         7IVzD21+hi7zSu3GgTd2du97FkoGYB4JLuMZT4kBtjyS5739xL1W/U9zT2Jrf6vG8LO/
-         2+mrKPgCB77yRYjWYd/3wxgCxDV3AL3K9uNP2wrU+sDw8T8Z9Y2geescBjn/Z6WsvRaR
-         lbJpAbWFSqkWkv92KJqzx0j4m+PsXFgATkoYSGG2bDmpWunDpC5d/R/eO8JoUs2EBlt1
-         SDXg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796003793; x=1796608593;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=C9p+puKMAJJHhkkhg2WV8Bn1mpDDUGCw94n6dVgXCts=;
-        b=z+QgF5xWCunPB9WpQ+o6lxbh+G3VLH5B0dghQUhN67mUbOPxUY0o9vd10Euy6bFsl+
-         SijiTB5dOpG4r3tzr434dtIN0Ov62Ju/i9ECARSZnk55b6gSDCNjAUlDFemXJt0EvTuI
-         Ac0MuEd0QzvkroBvk8v1eVGypdcgejH3Yyc/8ifr9l7xpAzz/YmrKRr9448FL2/kk3Al
-         fYizNB2Qf0HaRldB2risu/34EBQ7OCTdvxDaDv5wZXOBYRx6n5bxhBnjx8FjNicGr+4o
-         Ppqxh3NrESSN1zI1WRZiEfzKsXxeuu6mIPsAM8plQUqvIk4QJYjlDZBdw6IzWFY90Z7i
-         dK3w==
-X-Forwarded-Encrypted: i=1; AL+hErFH21YkQnYFpOngY+u8Gm9KiBtoPiiQb2iMgtTOUOC+SjEc4xriZUtbLLVvfoBDMSRRAR/LCNVueg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/o8L0R3hStjUjtf5RQhmRtG14IMePItExVKlIWa0475jrjhM82
-	Q/p+NhCd/HBmsB1501WpOD+9vQb/qRb4gYJgMC/vOFJdeleYNzusQXr14PljgL3SkQn4uQ==
-X-Gm-Gg: AZFdTZdrLhRKXjR6cxneg7QQLFi6qmUiAjxRzmemGWB6ae8GBMBks7fORn0Aeiyf9SU
-	bMPAQWvQPhhnziP7S29yTjkj0H9CCHESstCRfNbyzLNRqBpC/wu745UPoDpa4iM1FQhxxvPpchK
-	B5jc3nKRiR5VD8rhM19SoS1Ei9+f9qzCvtp/qzANJEoolWGbi9fxEFsjPQpAnyjkH/tpBBbopoW
-	QANwpvNjUp4bLPd46MNWhk838mq9YqwsfWXjm4F403mgISKMHATj72HSp6FG4R2GvjCQOOjJwLQ
-	RDD7OBRmZv7MsuocUThgV67cJSAbjNaMGz6fwQe+S4gqA9piFUQRT4oz86bPl9smQ8sLz0/9mWU
-	YZLLSPqjNsfpM3pBAvKsDxGjU7nXWqZCVzsWJhqp/qeYxkDP6QoiEN36/IKi6VhEmLr+4wu1lLH
-	xDHurOHbvIzMurqgzHzrq7gmdD9qsH/DFgTo4NxDTr8NqS4ekz7LcSUYSbAAN1jVtRiyfdPkbm3
-	GYXjgmwv3cfxuG/qdaP7yX+kRdhC351R67LXkhLofRLpuycLWIkFf1C6Cu+g7wxnb5JKCddcY4t
-	S8+e5h53j5Sm+L89IfEEHZDVyTUUTtMbSFzOBp3cQrv4JGD73rjEi2AsALN7xyBDvLd+bssi8oG
-	kH/HUVIyZKZqHHXDAoKk37A5TGSxYMFpIHp4gPtk0SGpf3BuwbdQtRsCwfPpVwIhR7nTu7hI=
-X-Received: by 2002:a17:90b:1802:b0:3b4:1359:45e8 with SMTP id 98e67ed59e1d1-3b41c92c55emr30452549a91.44.1796003793302;
-        Sun, 29 Nov 2026 17:56:33 -0800 (PST)
-Received: from sscapacity ([115.145.173.196])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b420e1307csm49129697a91.7.2026.11.29.17.56.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 17:56:32 -0800 (PST)
-From: Jaegyun Lee <dreams200260@gmail.com>
-To: Sebastian Reichel <sre@kernel.org>
-Cc: Jaegyun Lee <dreams200260@gmail.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	linux-pm@vger.kernel.org,
-	Jinmo Yang <jinmo44.yang@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] power: supply: core: do not queue changed_work once psy->removing is set
-Date: Mon, 30 Nov 2026 01:55:23 +0000
-Message-ID: <20261130015529.2128266-1-dreams200260@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jguuYDe+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=0A
+	44O4Lli61Z+HgnmNR6brweC+vuXuktrtKO7iLtNXs=; b=jguuYDe+ajorUpS5F+
+	ozW2kLJdgTh9GJtAa/HS4oAXQCafgkRh/smGHenFuK7P3VcLgSggIji4wMyDCZkW
+	bsSSw5PgBsyo/rjQsdmJXlh6yNpZc9NOM2hUbdT2jHRLZuNKls6zNaoEJmOP36a/
+	S3jzQ67aYVrjCK0wmyI2qFhLU=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3v9Ql2wxrRiXXKw--.35347S2;
+	Mon, 30 Nov 2026 10:10:46 +0800 (CST)
+From: Haoxiang Li <haoxiang_li2024@163.com>
+To: rafael@kernel.org,
+	viresh.kumar@linaro.org,
+	malattia@linux.it,
+	davej@redhat.com,
+	linux@dominikbrodowski.net,
+	zhongqiu.han@oss.qualcomm.com
+Cc: linux-pm@vger.kernel.org,
+	Haoxiang Li <haoxiang_li2024@163.com>
+Subject: [PATCH v2] cpufreq: speedstep: Drop the chipset device reference on failure
+Date: Mon, 30 Nov 2026 10:10:43 +0800
+Message-Id: <20261130021043.2112758-1-haoxiang_li2024@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -99,70 +65,73 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3v9Ql2wxrRiXXKw--.35347S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7KFyDZr1rtF1rZF1fuFyfJFb_yoW8AF17pa
+	y7W3yrtr18trs7ZrW7JF4UZa45W3WfA3yUuFyxK3Z3ZrnrGF1avw1jkFy5WFyjgrZ5Z34Y
+	yr4UJ3Wxu3W7ZaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pEJ5rnUUUUU=
+X-CM-SenderInfo: xkdr5xpdqjszblsqjki6rwjhhfrp/xtbC7gfdTGsM2ydygwAA3S
 
-power_supply_unregister() sets psy->removing, drains ->changed_work and
-->deferred_register_work, and then calls device_unregister(), which
-frees the supply unless another reference is still held.  Two paths can
-queue changed_work again in between:
+speedstep_detect_chipset() leaves a reference in speedstep_chipset_dev.
+Drop it if speedstep_find_register() or cpufreq_register_driver() fails
+as already done when speedstep_activate() fails. Add a goto error path
+to unify the error handling.
 
-  * power_supply_changed() queues it unconditionally, after dropping
-    changed_lock;
-  * power_supply_deferred_register_work() checks ->removing only when
-    device_trylock() on the parent fails.  If its trylock succeeds after
-    cancel_work_sync() has drained changed_work, it calls
-    power_supply_changed() while unregister waits for it in
-    cancel_delayed_work_sync().
-
-The supply is then freed with changed_work still queued, and the work
-runs on freed memory.
-
-Check ->removing and queue changed_work in the same changed_lock section
-of power_supply_changed(), and set ->removing under changed_lock in
-power_supply_unregister().
-
-Fixes: 7f1a57fdd6cb ("power_supply: Fix possible NULL pointer dereference on early uevent")
-Cc: stable@vger.kernel.org
-Co-developed-by: Jinmo Yang <jinmo44.yang@gmail.com>
-Signed-off-by: Jinmo Yang <jinmo44.yang@gmail.com>
-Signed-off-by: Jaegyun Lee <dreams200260@gmail.com>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 9a7d82a89a8b ("[CPUFREQ] Move PMBASE reading away and do it only once at initialization time")
+Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
 ---
- drivers/power/supply/power_supply_core.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Changes in v2:
+ - Also drop the reference if cpufreq_register_driver() fails. Thanks, Zhongqiu!
+ - Change the commit message and Fixes tag.
+---
+ drivers/cpufreq/speedstep-ich.c | 24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/power_supply_core.c
-index 1cc203f2780b..f8b21dcabb56 100644
---- a/drivers/power/supply/power_supply_core.c
-+++ b/drivers/power/supply/power_supply_core.c
-@@ -154,10 +154,12 @@ void power_supply_changed(struct power_supply *psy)
- 	dev_dbg(&psy->dev, "%s\n", __func__);
+diff --git a/drivers/cpufreq/speedstep-ich.c b/drivers/cpufreq/speedstep-ich.c
+index 262cfbde9ca7..d327e6b26074 100644
+--- a/drivers/cpufreq/speedstep-ich.c
++++ b/drivers/cpufreq/speedstep-ich.c
+@@ -333,6 +333,8 @@ static const struct x86_cpu_id ss_smi_ids[] = {
+  */
+ static int __init speedstep_init(void)
+ {
++	int ret;
++
+ 	if (!x86_match_cpu(ss_smi_ids))
+ 		return -ENODEV;
  
- 	spin_lock_irqsave(&psy->changed_lock, flags);
--	psy->changed = true;
--	pm_stay_awake(&psy->dev);
-+	if (!psy->removing) {
-+		psy->changed = true;
-+		pm_stay_awake(&psy->dev);
-+		schedule_work(&psy->changed_work);
-+	}
- 	spin_unlock_irqrestore(&psy->changed_lock, flags);
--	schedule_work(&psy->changed_work);
+@@ -352,15 +354,23 @@ static int __init speedstep_init(void)
+ 	}
+ 
+ 	/* activate speedstep support */
+-	if (speedstep_activate()) {
+-		pci_dev_put(speedstep_chipset_dev);
+-		return -EINVAL;
+-	}
++	ret = speedstep_activate();
++	if (ret)
++		goto err_put;
+ 
+-	if (speedstep_find_register())
+-		return -ENODEV;
++	ret = speedstep_find_register();
++	if (ret)
++		goto err_put;
+ 
+-	return cpufreq_register_driver(&speedstep_driver);
++	ret = cpufreq_register_driver(&speedstep_driver);
++	if (ret)
++		goto err_put;
++
++	return 0;
++
++err_put:
++	pci_dev_put(speedstep_chipset_dev);
++	return ret;
  }
- EXPORT_SYMBOL_GPL(power_supply_changed);
  
-@@ -1955,8 +1957,10 @@ void power_supply_unregister(struct power_supply *psy)
- 	 * cover, and it may still dereference driver data that the caller is
- 	 * about to free.
- 	 */
--	scoped_guard(rwsem_write, &psy->epc_sem)
-+	scoped_guard(rwsem_write, &psy->epc_sem) {
-+		guard(spinlock_irqsave)(&psy->changed_lock);
- 		psy->removing = true;
-+	}
  
- 	cancel_work_sync(&psy->changed_work);
- 	cancel_delayed_work_sync(&psy->deferred_register_work);
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-2.53.0
+2.25.1
 
