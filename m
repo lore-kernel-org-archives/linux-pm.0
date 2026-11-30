@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044415;
-	b=OFUqOurJD66S2Dc3qA4Pl+XdZ9cKYApaXcmWZy/b3+c1qzp+qEmDFeZ/zkS6BGw59pnf
-	 IIeQ5RwCLAlbsG7HFI7m3r8rERm2K6+a/jykMCp8BvyKQXeGcFBt0fC3cC7AhztJRNx4Q
-	 18bnx44YW2NC+FfDD0Wl8Wb8eOJVsZQjrb1JWfqZmUO0LO1UXw6aMYHMAxKRkWWGG3yD6
-	 poL2dRiBrxOzmcY97UgpXZITsTsun5Wo+Mj+4B1lSuS1aKEfOO0HbyTeBUZALcEx2YTyy
-	 o7XsOs4Xa6qVAWtlLG9GI1a1j9nsbOrLwbWwXxRRuvkUpUUOrUL1xv2KzEfI5IbTYnA==
+	t=1796044421;
+	b=I8daBPM4yZj55WrACrKQNxRRQ/8+tnOhox/EUQKsqwx6zT09TL1OMoE/kTisDzec0tId
+	 1HnDEaKcVTLm6926aA6zN1zTzIETrMd8WU/H0jb7TikX3AmRhEoDvMtIPL/iR6bTg1hZ9
+	 VT1N88juvH7yfQR3GJQjsBW+RjLMaTWPb0nKnxusqgKx5gGqK295Uurkr4EI9DVLSWoiw
+	 Mc6H+rU/J7YQ+xEFTlL0HSGsC2hvRNu7/VZpIQPYkAcejl9ffUTW2yxJ1PBXDp3uNoNYX
+	 g49mH1lOpPBw/Bf4CQfL0P4sw10iOBj8EQ9E3VaH4UwD7BI7TAs3xm/vMVmjRNX6A1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044415;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044421;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=rTjwOnPGU8GOHSFa2PvCXYFp5oCu0DFuKz4YlAZuMr0=;
-	b=0rwlHb54nk1gT7CLLcMjcxR/xfAAb6gPbxqpCzz/cLgKBbDNMSY5yf13neLPksNuv3jw
-	 ZCPrcXSab1BYaJrEiFcXI/30UJVKpLuIcBZgt2BXxuTlVHH/YBEy+T5pbfSxAt5gAkJjM
-	 0RRL5KNajFiN0CbUKTGRC2sArEfVvEmhjxD7cy41+LKEqcYf9s4nrLtqmAAR6ysffBZlI
-	 BzlbqA9AvEr7AFa4PCcuTLqoIPYuYDz6cjIDbdVHG4k/gEuXBF2SnpFn/Y/fHCelYHDkA
-	 xIk7m1HwgAWT3bXXOsLLBBSydX4P0wJ1nZfb2mxkSF14IpaQ/LVDDc74wzNJ9drMaRw==
+	bh=RdVtfB8HstwnQoTXWx9Nw4bJXs4VTS4lHkEcmvEqw20=;
+	b=mg+XbdeC4bl1DkVOaaFYdvCWF88FwGE19S3i6A8ovlwhqyEIdW0MYtvsN1LJkM/SxQv/
+	 PU7aY5RzQxDnH4qsn/WI6ueZpvYBPsguSVzy0DDsIwOgoKsqo0en+cPkWN0DeSwSH5jHX
+	 v6Fy24K2J8X8PO+M6iMVmHNB60/1ZHi+8LMkFP7KDvPh3G06rYPl9RsbI5BgRLpVdvT4s
+	 78VxN8Td+++X3CodY9TZseXRJn0mzakuuVE36igfS83VkJkF+2DGfVRvLCGjcyWTfCpPx
+	 CNL+HWx4lafFudlMcrnuPMH0SDiEx1RVaJK1zcIVhEtM6bmLRnhuwwnMo4Lr/UaOnwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BH07mMrH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvbNt4Qi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D8EE606A31C;
-	Mon, 30 Nov 2026 13:13:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEBF5606A31C;
+	Mon, 30 Nov 2026 13:13:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BH07mMrH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 119F41F00935;
-	Mon, 30 Nov 2026 13:13:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvbNt4Qi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B59D1F00930;
+	Mon, 30 Nov 2026 13:13:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796044415;
-	bh=rTjwOnPGU8GOHSFa2PvCXYFp5oCu0DFuKz4YlAZuMr0=;
+	s=k20260515; t=1796044421;
+	bh=RdVtfB8HstwnQoTXWx9Nw4bJXs4VTS4lHkEcmvEqw20=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BH07mMrHeig+8QoytbtYs4QJXRh1l+Z4pBqnrTJRHDQD5io5dezDyZziCOesuCl7v
-	 KVkCoNrBXVnuhj5EyfIX2Spw5Jmj/o5RLPkWlTmz6c681wXbvdmD9v+VlAgdiqdo+H
-	 Wn1ejwO7t2+pEdZKuuUcYWLKfX6wasEjBf8Nde/2oiuodhbwFxpiFM4oDsq2cyMEUG
-	 luzRTh3P4uukFuTly2g0DUa0zadF0L3s8T/XdcCviQRQEtON8Ap9KB2jbF3ci06TLu
-	 DLChw7zrC4m0zElTrWhVi37kldeseRRFxRjj9p/SYuPytgLu9RbCqTsaYivAcJLhS3
-	 pEsQYYW+1mECg==
+	b=UvbNt4Qi7UtUjd1S1c33+1jZTdP1B8WdETlJOIJTguESSzvPAYnhQxZPjslacLj2L
+	 g9rn8QfIAQvTaAY7ml2EJCkc/T4MMfiYlq3rlr7JO9XwX0uOAgLOFFA4r7KSnlQu2/
+	 6DPLlWJcNPVn2OPiRSGEhIIluW05ec/O10Uw3wP1BU25LTSnLmisQED9od5dowpKgy
+	 8NnHRiveWRt+Fikn9iIwfsPb3FpEBnBCFRrM8PV+4JO9T4iMTDbGjVXIc64Bbz32bG
+	 HFkfQ8jdQY35Ptks4JBIXiqva09m0JuDGpQUSpkE1/IKOePWJomZaKXh5nGgA7koKC
+	 iyDX6npYU0Cig==
 From: Geert Uytterhoeven <geert@kernel.org>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -68,9 +68,9 @@ Cc: devicetree@vger.kernel.org,
 	arm-scmi@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: [PATCH v7 06/14] reset: Extract __reset_control_get_from_provider()
-Date: Mon, 30 Nov 2026 14:12:37 +0100
-Message-ID: <336d4e8588ede24f659e070824b6981a677f8c5a.1796043912.git.geert+renesas@glider.be>
+Subject: [PATCH v7 07/14] reset: Add reset_control_get_from_provider_exclusive()
+Date: Mon, 30 Nov 2026 14:12:38 +0100
+Message-ID: <3dee6e7c649eb299ca2dbe539820b2d43bcb9b27.1796043912.git.geert+renesas@glider.be>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1796043912.git.geert+renesas@glider.be>
 References: <cover.1796043912.git.geert+renesas@glider.be>
@@ -87,12 +87,20 @@ Content-Transfer-Encoding: 8bit
 
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 
-Extract the code to create a reset_control structure from a given
-provider into its own function, so it can be reused later.
+When stacking two reset controllers, the upper one should go through the
+proper channels: request exclusive reset controls and use them via the
+reset_control_*() APIs.  However, unlike the clock subsystem, which has
+of_clk_get_from_provider(), the reset subsystem does not offer a way to
+lookup and obtain a reset from a reset provider.
+
+Hence add a public helper reset_control_get_from_provider_exclusive()
+to lookup and obtain an exclusive reference to a reset controller, based
+on the recently introduced __reset_control_get_from_provider() helper.
+This will be used by the R-Car X5H Module Controller driver.
 
 Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
-Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
 Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
 ---
 v7:
   - No changes,
@@ -101,135 +109,128 @@ v6:
   - Rebase,
 
 v5:
-  - Add Tested-by,
+  - Add Tested-by, Reviewed-by,
+  - Move of_node_get() after for-loop that may fail to fix device node
+    reference leak on failure,
 
 v4:
-  - Keep RESET_CONTROL_FLAGS_BIT_OPTIONAL clearing in
-    __fwnode_reset_control_get(),
-  - Return directly instead of assigning to a local variable, letting us
-    drop the latter and simplify scoped_guard() to plain guard(),
-  - Add Reviewed-by,
+  - Check for overflow when converting (u64) fwnode args to (uint32_t)
+    OF args,
+  - Document that reset_control_get_from_provider_exclusive() must not
+    be given a reference to a GPIO provider,
+
+  - Let the dummy return ERR_PTR(-ENOTSUPP) instead of NULL,
 
 v3:
-  - New.
+  - Replace reset_controller_get_provider() by
+    reset_control_get_from_provider_exclusive(),
+  - Add kerneldoc,
+
+v2:
+  - No changes.
 ---
- drivers/reset/core.c | 85 +++++++++++++++++++++++---------------------
- 1 file changed, 45 insertions(+), 40 deletions(-)
+ drivers/reset/core.c  | 40 +++++++++++++++++++++++++++++++++++-----
+ include/linux/reset.h |  8 ++++++++
+ 2 files changed, 43 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/reset/core.c b/drivers/reset/core.c
-index 0bff49d9b5586403..7679480644e7ecda 100644
+index 7679480644e7ecda..649c1dab543805d6 100644
 --- a/drivers/reset/core.c
 +++ b/drivers/reset/core.c
-@@ -1227,6 +1227,49 @@ __reset_find_rcdev(const struct fwnode_reference_args *args, bool gpio_fallback)
- 	return NULL;
+@@ -1233,6 +1233,7 @@ __reset_control_get_from_provider(const struct fwnode_reference_args *args,
+ 				  bool gpio_fallback,
+ 				  enum reset_control_flags flags)
+ {
++	struct fwnode_handle *fwnode = consumer ?: args->fwnode;
+ 	struct reset_controller_dev *rcdev;
+ 	int rstc_id = -EINVAL;
+ 
+@@ -1245,18 +1246,29 @@ __reset_control_get_from_provider(const struct fwnode_reference_args *args,
+ 	if (WARN_ON(args->nargs != rcdev->fwnode_reset_n_cells))
+ 		return ERR_PTR(-EINVAL);
+ 
+-	if (rcdev->of_xlate && is_of_node(consumer)) {
+-		struct device_node *np = to_of_node(consumer);
++	if (rcdev->of_xlate && is_of_node(fwnode)) {
++		struct device_node *np = to_of_node(fwnode);
+ 		struct of_phandle_args of_args;
+ 		int ret;
+ 
+-		ret = of_parse_phandle_with_args(np,
++		if (consumer) {
++			ret = of_parse_phandle_with_args(np,
+ 					 gpio_fallback ? "reset-gpios" : "resets",
+ 					 gpio_fallback ? "#gpio-cells" : "#reset-cells",
+ 					 gpio_fallback ? 0 : index,
+ 					 &of_args);
+-		if (ret)
+-			return ERR_PTR(ret);
++			if (ret)
++				return ERR_PTR(ret);
++		} else {
++			for (unsigned int i = 0; i < args->nargs; i++) {
++				if (args->args[i] > U32_MAX)
++					return ERR_PTR(-EINVAL);
++
++				of_args.args[i] = args->args[i];
++			}
++			of_args.np = of_node_get(np);
++			of_args.args_count = args->nargs;
++		}
+ 
+ 		rstc_id = rcdev->of_xlate(rcdev, &of_args);
+ 		of_node_put(of_args.np);
+@@ -1348,6 +1360,24 @@ struct reset_control *__reset_control_get(struct device *dev, const char *id,
+ }
+ EXPORT_SYMBOL_GPL(__reset_control_get);
+ 
++/**
++ * reset_control_get_from_provider_exclusive - Lookup and obtain an exclusive
++ *					       reference to a reset controller.
++ * @args: Reference to the reset controller provider with all the args like
++ *	  reset number.  This must not be a reference to a GPIO provider.
++ *
++ * Returns a struct reset_control or IS_ERR() condition containing errno.
++ * If this function is called more than once for the same reset control it will
++ * return -EBUSY.
++ */
++struct reset_control *
++reset_control_get_from_provider_exclusive(const struct fwnode_reference_args *args)
++{
++	return __reset_control_get_from_provider(args, NULL, 0, false,
++						 RESET_CONTROL_EXCLUSIVE);
++}
++EXPORT_SYMBOL_GPL(reset_control_get_from_provider_exclusive);
++
+ int __reset_control_bulk_get(struct device *dev, int num_rstcs,
+ 			     struct reset_control_bulk_data *rstcs,
+ 			     enum reset_control_flags flags)
+diff --git a/include/linux/reset.h b/include/linux/reset.h
+index 9c391cf0c82298a0..384273ec0c7cbef7 100644
+--- a/include/linux/reset.h
++++ b/include/linux/reset.h
+@@ -90,6 +90,8 @@ struct reset_control *__fwnode_reset_control_get(struct fwnode_handle *fwnode,
+ 				     const char *id, int index, enum reset_control_flags flags);
+ struct reset_control *__reset_control_get(struct device *dev, const char *id,
+ 					  int index, enum reset_control_flags flags);
++struct reset_control *reset_control_get_from_provider_exclusive(
++				const struct fwnode_reference_args *args);
+ void reset_control_put(struct reset_control *rstc);
+ int __reset_control_bulk_get(struct device *dev, int num_rstcs,
+ 			     struct reset_control_bulk_data *rstcs,
+@@ -173,6 +175,12 @@ static inline struct reset_control *__reset_control_get(
+ 	return optional ? NULL : ERR_PTR(-ENOTSUPP);
  }
  
-+static struct reset_control *
-+__reset_control_get_from_provider(const struct fwnode_reference_args *args,
-+				  struct fwnode_handle *consumer, int index,
-+				  bool gpio_fallback,
-+				  enum reset_control_flags flags)
++static inline struct reset_control *reset_control_get_from_provider_exclusive(
++				const struct fwnode_reference_args *args)
 +{
-+	struct reset_controller_dev *rcdev;
-+	int rstc_id = -EINVAL;
-+
-+	guard(mutex)(&reset_list_mutex);
-+
-+	rcdev = __reset_find_rcdev(args, gpio_fallback);
-+	if (!rcdev)
-+		return ERR_PTR(-EPROBE_DEFER);
-+
-+	if (WARN_ON(args->nargs != rcdev->fwnode_reset_n_cells))
-+		return ERR_PTR(-EINVAL);
-+
-+	if (rcdev->of_xlate && is_of_node(consumer)) {
-+		struct device_node *np = to_of_node(consumer);
-+		struct of_phandle_args of_args;
-+		int ret;
-+
-+		ret = of_parse_phandle_with_args(np,
-+					 gpio_fallback ? "reset-gpios" : "resets",
-+					 gpio_fallback ? "#gpio-cells" : "#reset-cells",
-+					 gpio_fallback ? 0 : index,
-+					 &of_args);
-+		if (ret)
-+			return ERR_PTR(ret);
-+
-+		rstc_id = rcdev->of_xlate(rcdev, &of_args);
-+		of_node_put(of_args.np);
-+	} else if (rcdev->fwnode_xlate) {
-+		rstc_id = rcdev->fwnode_xlate(rcdev, args);
-+	}
-+	if (rstc_id < 0)
-+		return ERR_PTR(rstc_id);
-+
-+	guard(mutex)(&rcdev->lock);
-+	return __reset_control_get_internal(rcdev, rstc_id, flags);
++	return ERR_PTR(-ENOTSUPP);
 +}
 +
- struct reset_control *
- __fwnode_reset_control_get(struct fwnode_handle *fwnode, const char *id, int index,
- 			   enum reset_control_flags flags)
-@@ -1234,10 +1277,7 @@ __fwnode_reset_control_get(struct fwnode_handle *fwnode, const char *id, int ind
- 	bool optional = flags & RESET_CONTROL_FLAGS_BIT_OPTIONAL;
- 	bool gpio_fallback = false;
- 	struct reset_control *rstc = ERR_PTR(-EINVAL);
--	struct reset_controller_dev *rcdev;
- 	struct fwnode_reference_args args;
--	struct of_phandle_args of_args;
--	int rstc_id = -EINVAL;
- 	int ret;
- 
- 	if (!fwnode)
-@@ -1279,46 +1319,11 @@ __fwnode_reset_control_get(struct fwnode_handle *fwnode, const char *id, int ind
- 		}
- 	}
- 
--	guard(mutex)(&reset_list_mutex);
--
--	rcdev = __reset_find_rcdev(&args, gpio_fallback);
--	if (!rcdev) {
--		rstc = ERR_PTR(-EPROBE_DEFER);
--		goto out_put;
--	}
--
--	if (WARN_ON(args.nargs != rcdev->fwnode_reset_n_cells)) {
--		rstc = ERR_PTR(-EINVAL);
--		goto out_put;
--	}
--
--	if (rcdev->of_xlate && is_of_node(fwnode)) {
--		ret = of_parse_phandle_with_args(to_of_node(fwnode),
--					 gpio_fallback ? "reset-gpios" : "resets",
--					 gpio_fallback ? "#gpio-cells" : "#reset-cells",
--					 gpio_fallback ? 0 : index,
--					 &of_args);
--		if (ret) {
--			rstc = ERR_PTR(ret);
--			goto out_put;
--		}
--
--		rstc_id = rcdev->of_xlate(rcdev, &of_args);
--		of_node_put(of_args.np);
--	} else if (rcdev->fwnode_xlate) {
--		rstc_id = rcdev->fwnode_xlate(rcdev, &args);
--	}
--	if (rstc_id < 0) {
--		rstc = ERR_PTR(rstc_id);
--		goto out_put;
--	}
--
- 	flags &= ~RESET_CONTROL_FLAGS_BIT_OPTIONAL;
- 
--	scoped_guard(mutex, &rcdev->lock)
--		rstc = __reset_control_get_internal(rcdev, rstc_id, flags);
-+	rstc = __reset_control_get_from_provider(&args, fwnode, index,
-+						 gpio_fallback, flags);
- 
--out_put:
- 	fwnode_handle_put(args.fwnode);
- 
- 	return rstc;
+ static inline int
+ reset_control_bulk_reset(int num_rstcs, struct reset_control_bulk_data *rstcs)
+ {
 -- 
 2.43.0
 
