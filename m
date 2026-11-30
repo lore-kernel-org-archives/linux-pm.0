@@ -1,90 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796066038;
-	b=YpYyHLWvixtrMp9G9gQ39i239/QGt6wZD+lC+6VduWx5+Ya3io2ajv9u7RfXFtmcn0t6
-	 SW9qhVh7O6Xq2e0UEyoO2YbGbV/BNvJ+eJ/6Emp+jyk428XqPf3aQ6NWRT31XI0GEF80B
-	 MxNTAu5iavEFyAolyEESFZU5ZUVis5COUUkb9dAyDOoMgNQ4/GD3W5eWbt+40w8wfNFpd
-	 cyk0nteR6d1SMyCjYLqLrC9aVMyooaX+XEekQLmOo8y/43c0qpQNWy9Ftbp8slJtzrCJN
-	 2E1rMDltfmR7BxoGWT9++LSnGW32b0wm69YQchBn/Le5zFtRNIgFEOq4aEpcYJL3vrQ==
+	t=1796066737;
+	b=RWUQBhVs7vYXbW4oMeSX4spAHp/+pl6ev8mPkRxx5GbI2aXXNI5prNEbFGXtZEg62AEQ
+	 wv839bcR+50JWcxmZdC1jlEgLlob2NXtPTEDhQrW1FxvPI7qEzlbna+VWINXk4sjRU9pg
+	 bNlhCH3WzqtrPH4NlAxgIzgUK2IRD+T37sa8GXrdYoqIS3geazIb8r0+FUoD9XxC38lZH
+	 xu3qQKa9nLduFhE6oqee+eARr8qeEu4SZ/NxjqPwgaPgYYuQdZfGIVD/q1X4OUmpFhMN4
+	 G/n2ki3LR/GEvnGEwErczMzarfAunjfnl7SrA4/dLg2fyqiHil5+PZ23BDqfe2cCEXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796066038;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=wGbeg3JtNRGTvCElInaj1XqLtksqpAly6tSlLltJqcc=;
-	b=aXN0b+yHG1AUIL5f+V/MRbscY3f4aSAkxcmYSJm2LBdtzskng37dKEEDr952SjkDj5su
-	 7qARNXtoUmZCvQZL6aSuWttCLIzX+1IfoDjuGVufjax6l0kXZRhZv8UAelXXd4G01sddM
-	 7VKgEqL+PMypkGHfMsACaWCgjf4HSMS+U/0Ouj56/edddEjO8HxiSDZQKDfCHD+62uAzI
-	 JM+gT2wyuTN8QuEu0oxAsojozYyQrY7tIH8txPZqcJ1Nb8Nm+RaWLbMQo6VlPd9PnZzdI
-	 hkSeW8Mxxz/Ip655gvoyFKqU3icoN/iau4dRB9Ej2D1YJz345YLwxQBDaI9+06GI4vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796066737;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mLM98BDhZrhbZkr6BwyiKzXuiwW0gXlgLZC9hkFfxBY=;
+	b=ZApfWV5PhJvj0tg8Szaju5FSr4qQ1sMZknzos0ImTCVkB0Vl8MfcPKMmZ/uPscvCIfsx
+	 kgOXXKffvbmWBqySOvdcEgDd7SN40F5TkN94Ct7VM35YDjTGqzSbHDhze69/w6ud4XfQ8
+	 qDfVAK3Ufi0jICsisYIzrgCRb7ky1Nd+Pozw7eilFJr1ywWaIc5YKM469cFMwIzuGneN7
+	 MLK+lJEC2W+ToodFXPdMpchZeMIX8YoarYN1/xLzuoVLec6Ig1+6QglgQuTOj0jqmn5EQ
+	 qVQdvynqX/8yVIA9T+rbb9e+N0ldfApMaF+3ojuAnm/2ElutKcBzv3aJNlji/qqIBOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=UdVtOkfv;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L9nhaYnP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DE4A606A325
-	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 19:13:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DE4A606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40FBF606A31C
+	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 19:25:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=UdVtOkfv
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-385c497bf94so14456982eec.1
-        for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 11:13:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796066037; x=1796670837; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wGbeg3JtNRGTvCElInaj1XqLtksqpAly6tSlLltJqcc=;
-        b=UdVtOkfv2oMlR46FsIt3FWDBwiPVHEH0UxRzE7gDKLfPUCuo7PTX6uGA0/Gws9TNJw
-         mPL1mCPtGQ87T52qGlDXbObKcGbRfl7q1u+UCZ1bEGzyZQxQWkrIrZuPnH/aVA2qkVZ7
-         UMvz3joHiH9b54LPaeXQKs+pexi9iQBrsizmQ=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796066037; x=1796670837;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wGbeg3JtNRGTvCElInaj1XqLtksqpAly6tSlLltJqcc=;
-        b=V5xS1MOBI5fxdldbkk42hoU5EQDEf5bVzAFd2uXRvWVPcew7roPhdDttYwwvOnMTob
-         oWc0eMHofm5dooTWxk/pJ7etmsapyHJhPAE8jG4ib2YGfH8yRG0jKdPxwBieZ77VmDsz
-         C9nEmZdX520GjxsoBZzHX53/7v1PfWB3rnX+DraU1hgsaChajPrqpSC6lW/FF258R/lQ
-         SWSrsSOddmrUs85Jxg48cF7gu4b4pgvQlLxwUl+SmTZlFnzXRrlEyar4u2qnsaKmtukM
-         MKYIJgg+IjYfG1eTVECIXeZ6+Xe6Njm3CATdBVnCPR8ZSW1mjZ/2FmdjrjrVNMoeEQy6
-         MMXw==
-X-Forwarded-Encrypted: i=1; AL+hErGPgRpmTKle0XCCkPsMD8aQOEbLBpZpp0mj3iCNXA49s8Lm08T1l8QL8GMRSeNjHDqMwGMqkMhOag==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8iuBrG2O35GJnVm3Y929JIpaJkLoFuGMH3TyVKB3nIL5PMq+07
-	q3W4Tuukm7uQDTZpVFR2sqwxbeO+LkbChAMOuYE+wxpvnrIY1YddcjPlmo85vttVDw==
-X-Gm-Gg: AZFdTZcBNAYoS/94GRWWQ0sscy45KBn9LlWFisSag6kKYUKugpCZE2SXwP1KuVEAeRs
-	Lm4Jl2o8X+JA8Kk4QgktohS7WtU67J91ejMQxZEDSPTEBmR/2jswIhcpNAb1nWYQkShiqH4cVKV
-	53mMg9Mf4J9Fe0y9Nb4B8lGJXwQ2uY6+BKjpqmaDrQvWok4sngmywjihvttLOMx8ZwS1HxwrHU1
-	KukYEz5N5hWaoVBO8B/3WTBvfCGKDyNX6oOuZIPsdQD8NOjXIkrwW9/w0yGpprn9AKg7zRP/m3f
-	w5feR/gpc+yu/PvrpUvcCGF9Zq9l+m5eOUYg9wG8sBPLNZkgsPiIbAmDWiAQdyA/FiKNDF28LEK
-	T3ACyU1rnK+77sBS+wYCcUhN+hGBIUGvr+81g55Pt+P5WtVamng3PcMm0Yv5EeYto72KhuIjFoq
-	W/L9b+ZZ/PwV9U4JNLft3gdNk2p8KWj3wlRh//kS0ESguOlSBG4cVg6NEzMlXmPJzhPlTxmfhHv
-	a3chFH4ydZiBlXCtF+e9svzfz5SiDAjNunnJWauZRPh3+MoUFnhExMFNDLc4nBiyHnRcB1QIdKR
-	Vyse2PBVxr/GMPkbhcMxubjZlj8FnCvZOvXONYFvV9AFZiGxPnhV8ps4TD0iRmFRq0Hb
-X-Received: by 2002:a05:7300:c00f:10b0:384:bc32:fe6b with SMTP id 5a478bee46e88-3856e63b194mr39491949eec.13.1796066037265;
-        Mon, 30 Nov 2026 11:13:57 -0800 (PST)
-Received: from localhost ([2a00:79e0:2e7c:8:d64c:d468:46b8:64da])
-        by smtp.gmail.com with UTF8SMTPSA id 5a478bee46e88-385666e96bdsm94912017eec.7.2026.11.30.11.13.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 11:13:56 -0800 (PST)
-Date: Mon, 30 Nov 2026 11:13:55 -0800
-From: Brian Norris <briannorris@chromium.org>
-To: "Rafael J. Wysocki" <rafael@kernel.org>
-Cc: Linux ACPI <linux-acpi@vger.kernel.org>,
-	Linux PM <linux-pm@vger.kernel.org>
-Subject: Re: [PATCH v1] ACPI: TAD: Remove redundant pm_runtime_suspend() from
- probe
-Message-ID: <aw3K80jHdH8sG9Bh@google.com>
-References: <8773776.T7Z3S40VBb@rafael.j.wysocki>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L9nhaYnP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C21D71F0089B
+	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 19:25:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796066736;
+	bh=mLM98BDhZrhbZkr6BwyiKzXuiwW0gXlgLZC9hkFfxBY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=L9nhaYnP6J0Uh3BgObW/CidWj5SYXN6pZFlbyQRAPU5wZ8x4cSZvF9V3LokHaY2OE
+	 ZQOfk2cXgXtINqjUS/q8zAcH8KWNbLmbgznS9IUNvcq8rB37qyNqYj8ooigGxfYWlZ
+	 V5hHSBzrIR+wy+Na+ECzLHg2FgND49HtR89q99/hX3fqH+8XE1f7nF1Ouj9WUWoz2S
+	 IYqiJWq0RrZzqZJaojAnzjl7kpIDvLDqu0HTnibVHIxDe7CAj3omxbUrBRS0hT3s1z
+	 4dc3MX3g+xbXJyfIpPIeRhTS8lxB6wZWvhH5sdUucUVSwFU4A4Fn+4ySRpa3aDAlwf
+	 a/4sz1p4ftAbg==
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5be3d5927ceso319165e87.3
+        for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 11:25:36 -0800 (PST)
+X-Gm-Message-State: APuU4Z+RGhQ0irZyqHAf/uvxfOzyxUy0JAYPLWXXxMH2qtio1OKG/im/
+	sYz+zswbWGlCZiwIXOI/ZMscLgCqkXJws2+y2lNDB5Bs5jgjCNd8u1sQoRMBwixxDyA03Q8qEH0
+	hy9ucYtZizegvc70bOTwzShC8q+Vq8kw=
+X-Received: by 2002:a05:6512:3093:b0:5c1:590a:ea5 with SMTP id
+ 2adb3069b0e04-5c1bc82196bmr10627845e87.36.1796066735185; Mon, 30 Nov 2026
+ 11:25:35 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -94,17 +58,157 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <8773776.T7Z3S40VBb@rafael.j.wysocki>
+References: <5129504.GXAFRqVoOG@rafael.j.wysocki> <3453261.aeNJFYEL58@rafael.j.wysocki>
+ <CAPx+jO9=yQqQJ0BA-Yu6iNDqN0+b+NY1x18aJJ6VL3z9fYrKuw@mail.gmail.com> <CAJZ5v0hHX=Hoo2+0v6tqXaN0zwhtVQAyw0V4gGDBpbgWW_HgvA@mail.gmail.com>
+In-Reply-To: <CAJZ5v0hHX=Hoo2+0v6tqXaN0zwhtVQAyw0V4gGDBpbgWW_HgvA@mail.gmail.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Mon, 30 Nov 2026 20:25:22 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0hXKK0ACrA43hpQQ=d+WP5BDNECzctxUxMQyPbrE=yAqw@mail.gmail.com>
+X-Gm-Features: Aa3M54quPxgy-d_mBoFTs_j9EscFoRAfPSWhbabeBLYAH9FqfCdGUqRsucusmhk
+Message-ID: <CAJZ5v0hXKK0ACrA43hpQQ=d+WP5BDNECzctxUxMQyPbrE=yAqw@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] PM: runtime: Call rpm_idle() in rpm_resume() for
+ active devices
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Cc: Linux PM <linux-pm@vger.kernel.org>, Brian Norris <briannorris@chromium.org>, 
+	Alan Stern <stern@rowland.harvard.edu>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Linux Driver Core Development <driver-core@lists.linux.dev>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 30, 2026 at 04:09:33PM +0100, Rafael J. Wysocki wrote:
-> From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-> 
-> The pm_runtime_suspend() call in acpi_tad_probe() is redundant
-> because __driver_probe_device() calls pm_request_idle() after
-> running the probe callback, so drop it.
-> 
-> Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+On Mon, Nov 30, 2026 at 6:24=E2=80=AFPM Rafael J. Wysocki (Intel)
+<rafael@kernel.org> wrote:
+>
+> On Mon, Nov 30, 2026 at 6:08=E2=80=AFPM Ulf Hansson
+> <ulf.hansson@oss.qualcomm.com> wrote:
+> >
+> > On Mon, Nov 30, 2026 at 4:08=E2=80=AFPM Rafael J. Wysocki <rafael@kerne=
+l.org> wrote:
+> > >
+> > > From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+> > >
+> > > If rpm_resume() actually resumes the device successfully (that is, th=
+e
+> > > device's runtime resume callback is invoked and does not fail), it ca=
+lls
+> > > rpm_idle() to check whether or not the device really is in use and
+> > > possibly start an autosuspend timer for it or advance its last_busy
+> > > timestamp.  However, rpm_idle() is not called by rpm_resume() if the
+> > > runtime PM status of the device is RPM_ACTIVE to start with, which is
+> > > inconsistent and may be confusing.
+> > >
+> > > Most importantly, if no runtime PM references to the given device are
+> > > held when rpm_resume() is about to return, skipping the rpm_idle()
+> > > invocation means missing an opportunity to suspend the device that is
+> > > not otherwise prevented from suspending.  If autosuspend is used by t=
+he
+> > > device, an autosuspend timer can be expected to be started for it whe=
+n
+> > > rpm_resume() is about to return, but that will not happen if the
+> > > device's runtime PM status is RPM_ACTIVE to start with.  The next
+> > > opportunity to start an autosuspend timer for the device may not
+> > > appear at any time soon.
+> > >
+> > > Address this by rearranging rpm_resume() to call rpm_idle() also if t=
+he
+> > > device was already active and drop the direct last_busy update carrie=
+d
+> > > out in that case as it is not necessary any more because rpm_idle()
+> > > updates last_busy.  Also make the rpm_resume() kerneldoc comment matc=
+h
+> > > the new code flow.
+> >
+> > While I in principle agree with the change, I am slightly worried
+> > about users that call pm_runtime_resume() and who call pm_runtime_get*
+> > quite soon after. I can tell if this is a common behaviour, but I am
+> > sure I have seen something like that.
 
-Reviewed-by: Brian Norris <briannorris@chromium.org>
+Out of curiosity, where have you seen it?
+
+There are not too many direct callers of pm_runtime_resume() in the
+tree and the majority of them don't do anything like this AFAICS.
+
+> Did you check?
+>
+> I don't know how many of them there are, if that's what you're asking,
+> but they should at least use an autosuspend delay.
+>
+> Also note that if the initial pm_runtime_resume() resumes the device
+> and there is no autosuspend delay, it will suspend immediately even
+> without this change.
+>
+> > Anyway, for these cases we may end up doing an unnecessary round of
+> > suspend/resume of the device. Maybe not a big deal, but something that
+> > could have a negative impact on probing/boot.
+>
+> If this adversely affects anyone, I'd like to understand why and help
+> them to do the right thing because they are probably doing something
+> super-fragile that works incidentally.
+>
+> To me, consistency in the core is more important than preserving the
+> existing behavior to support such fragile cases.
+>
+> > > Note that if the device is prevented from suspending when rpm_idle() =
+is
+> > > called, the overhead of calling rpm_idle() boils down to checking tha=
+t
+> > > the device in fact cannot be suspended, so it should not be significa=
+nt.
+> > >
+> > > Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+> >
+> > > ---
+> > >  drivers/base/power/runtime.c |   18 ++++++++----------
+> > >  1 file changed, 8 insertions(+), 10 deletions(-)
+> > >
+> > > --- a/drivers/base/power/runtime.c
+> > > +++ b/drivers/base/power/runtime.c
+> > > @@ -833,7 +833,8 @@ static int rpm_suspend(struct device *de
+> > >   * suspending (deferred_resume) or wait for it to finish.  If the RP=
+M_ASYNC
+> > >   * flag is set then queue a resume request; otherwise run the
+> > >   * ->runtime_resume() callback directly.  Queue an idle notification=
+ for the
+> > > - * device if the resume succeeded.
+> > > + * device if the resume succeeded or the device's runtime PM status =
+was
+> > > + * RPM_ACTIVE to start with.
+> > >   *
+> > >   * This function must be called under dev->power.lock with interrupt=
+s disabled.
+> > >   */
+> > > @@ -872,14 +873,8 @@ static int rpm_resume(struct device *dev
+> > >                 pm_runtime_deactivate_timer(dev);
+> > >
+> > >         if (dev->power.runtime_status =3D=3D RPM_ACTIVE) {
+> > > -               /*
+> > > -                * The attempt to resume the device means that it is =
+needed for
+> > > -                * something, so update its last_busy timestamp as in=
+ the case
+> > > -                * in which it actually resumes below.
+> > > -                */
+> > > -               pm_runtime_mark_last_busy(dev);
+> > >                 retval =3D 1;
+> > > -               goto out;
+> > > +               goto success;
+> > >         }
+> > >
+> > >         if (dev->power.runtime_status =3D=3D RPM_RESUMING ||
+> > > @@ -1009,8 +1004,11 @@ static int rpm_resume(struct device *dev
+> > >         }
+> > >         wake_up_all(&dev->power.wait_queue);
+> > >
+> > > -       if (retval >=3D 0)
+> > > -               rpm_idle(dev, RPM_ASYNC);
+> > > +       if (retval < 0)
+> > > +               goto out;
+> > > +
+> > > + success:
+> > > +       rpm_idle(dev, RPM_ASYNC);
+> > >
+> > >   out:
+> > >         if (parent && !dev->power.irq_safe) {
+> > >
+> > >
+> > >
+> >
