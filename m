@@ -1,68 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053341;
-	b=2bAxGUvTRTkGcYmKboDWv3LMJvRFk0LkMWB/FpXMNDA0K89EDSkvJm2b5CR0A+9LT4do
-	 p9NcmTIc5YxOjI7EJRRplOhJq5fFgFAfBRfMTFh8uVDMgwNsehqPlNQ7A/oseqS4Qlkdb
-	 4y79kGoL3f+48aH/rve7qOTRB9qO2UWywmziPf0InnfVbUAOmDGZHo2baYlTxdHFMZMu7
-	 va3RayFfgVykCdXVjn/K1fFQL2wb4deEZCta2fo3o2bxgzfLpT7j+GcpCdMRkjmPaEq7E
-	 XMfNw3ofzy3xNJij49SMglJ8FRcJ9z9ywrpdEnF8XmogTGSa7Jx3bO2gkFP6BqFvJrw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053341;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=qQFbDa8HJ7KZ7YR0o+mXv/Ij47FcI8iCp2qRvxzJbYU=;
-	b=yogv+lfD3/8Z6hnp4ZQ77OZknz1oIiHQ+Krq91kUrlUuque1dFnVDAEbUvglTT6XV4N9
-	 RwgS4BPF0C2rqL2cIs+rqKKQJFDnwx0hf+VGJ3jOD0neZHWqcjl9RU4/vaf2SaZrJNWtA
-	 Y9JptMhmUOxGzzMnblB+gE8p9FnPnt84x6x//57IJSc+rcZSBOBPVn6W7Ucrmx/VbjfCG
-	 w33TwsRElWAgQhIeWy+ZEbpvYwt6qOY0Ls9R6KWslvvUJ+ZFac3QUOhf8qB07sxS439/c
-	 W1fg6zq/3AfkMEcq/9DTsew+Y+SnuJaCLfgvVJqqzxNgGhkMcO4gcNa9DNdd1l9QDlw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b4AY4UeS;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796053749;
+	b=xJec9rsaT7RNsxL81RiaWYJnLnPe46ZuYbmgXLil6eepFu0OTNsGXQ6H3ySSj9Td4ZDg
+	 7xXAVGzweQLzERMDrlIGdr7ej/ZXL8zlcqCBzpNjQVjkyDUGPyHgghA4GtYLawRYPm1V+
+	 Fn4z/MRidRfSs00P76FSBEfvjOyXV1M4qcpJDVFtjfBkUO64CeHknQbcREFuBhjF/LeG0
+	 VCtNm6Jjvc+u2aiMda3ZRs9LY9MvWAoJZdlil/FsMyXxHZchHm1e0XX7zeXV/WUPONnA2
+	 8R5zCdxS/3DojEcWLsIdGxZJJxDhdHCYhdJEK9Yopkb0EKZJ8iKuEt+GUcxWVeNCOIw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053749;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=+qkW6VHZvazuuQX0G0Y9koiWlmDZh7cDA4h//bFJ+D8=;
+	b=edJEQARRLzgeH6O5gTys0Sg9fNApTfG2z7pi5NIb05GgybpzQ0Ks7Pdy+lUFggEWNpPo
+	 DRhggU++1EmkO72j2X2wZygfNzduuvH7aeppC4GHIso+jpn7nxBFeOLY8JeXJgqz+qxYL
+	 x1U6zAk/Q795e8Sm83VF8QqCkf2hm4Q9A6j987G5o9HPI5SNtxMM5xAt5xFJgAAX/t8RR
+	 9sntWX5rJLErVSTweY1LzO55Ry82+NpSbQdr1xwtp8v35qCSaCLuIYKty215GMTd7AHyN
+	 z5ECcx+FWGeL2NUGVQi7KOPHEZn6WBGR0fnMEvAW9MhTH/hdcr6StlvS4tEm94fMcjw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmxkAZMN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBCA5606A320;
-	Mon, 30 Nov 2026 15:42:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBCA5606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF53B606A31C;
+	Mon, 30 Nov 2026 15:49:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b4AY4UeS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796053341; x=1827589341;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=qQFbDa8HJ7KZ7YR0o+mXv/Ij47FcI8iCp2qRvxzJbYU=;
-  b=b4AY4UeSPd+apFxFAC+OnkZJDNvbnGbGsE//crKH14cpbZ78S2T2Dxif
-   hS35fu/fL2I9u9zpztND2V+yWBlV0gKABGpIBJXgFZ6/sqeDqJGLBsaiI
-   hnLi235BnqKqukCAikSuJslRXw2HeMkhv71BlzfuJYEeEdPkPjYhDNS4U
-   vHKhuBkTtttdSTJeo6L9uE8v8GBooTg+AD28nlvvPxqyLNSVaOzzrmQx+
-   sMyDGevDjRmPuDGLz+v+fWW7NV4FAN85gbyb5ySBj6934rXU9ZpBihlRW
-   JxOeALlRvZ6yqPEkC5l2X8ce8HhFEKOd+UVVBcOOhyJtoThRWUbaS1MAf
-   w==;
-X-CSE-ConnectionGUID: dMmvRsf/RameoYL/Fot0Fg==
-X-CSE-MsgGUID: 4cMevH9lR6iYQp/HtPGYfg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4803843"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4803843"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 07:42:20 -0800
-X-CSE-ConnectionGUID: Df2mQwxERH6rDNMqpbXOgw==
-X-CSE-MsgGUID: AzG2k+TPTtqb1GKYO5pErg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13268721"
-Received: from skuppusw-desk1.jf.intel.com (HELO [10.24.80.125]) ([10.24.80.125])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 07:42:20 -0800
-Message-ID: <1cc6e6dc-cef6-45bd-b53f-25e1bd282925@linux.intel.com>
-Date: Mon, 30 Nov 2026 07:42:19 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmxkAZMN
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796053749;
+	b=2vEXa8Vkoe4LaTAWqAEoq4YEsyUyzqI+z8cTkjfGQNksz6mvfTwOUsNN8VB0YWXx02Pn
+	 YlFLdojfwKGCQCiAdRuvgZdjzr0JX8I9Ud71GWvIK6S8UXX5kDWvqTaz/rH3fxk1Bplql
+	 Aju+BMXkLX5Ux611tVvwZr1RE0RafhNu0zp8APy8mxfcThNQnJl09RL5QnQn+SgAZLMwL
+	 rV3v8h+YxYiezngjLsttppx66Zqs58+t0mH8/tMDcKljZAW/BkZvNTOWBvz1ucsGrvNox
+	 lR9S9s24Af+3y81ZoWQKw8M6W0a6ot0QmlPen1WAWeF0+2RdsMZnLzYG1cw+3ul74nA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796053749;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=+qkW6VHZvazuuQX0G0Y9koiWlmDZh7cDA4h//bFJ+D8=;
+	b=HT/IYzC0PIgeir5hBfy6Op/ZqD5JyPBNzS4qdZVESLprn2Rfu30TjTGhPHz4o+aE6UcS
+	 ewIq9+l9kgKxkaoTCdu9nAZjo1rRX+I/J2dba9HsBmjCgoAmZmvhXhJJQxTnr6Zg0TzD3
+	 phzOp2us7uKrSi49RXU6XhhF1KTFqFiH9hUnmSvdUG9ccMDr6INHP/dwXIUVUUvIzyf6J
+	 MOs1Hfaf7B83rQiq8VCzr8CNv2n8cbO+pEfMdF+3fW4YIMgA3voOYzwqOc7gCYEj8MUDD
+	 +YDcsn7NK+2tszsS6f5kSLAp6sdx+Qy3kDIHoAYvi1xFUuiZfZXHMKphzJ9oGi9k12g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 732041F00898;
+	Mon, 30 Nov 2026 15:48:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796053749;
+	bh=+qkW6VHZvazuuQX0G0Y9koiWlmDZh7cDA4h//bFJ+D8=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=FmxkAZMN5IVy/mYqLTZUYgCCnpn0iLV8r6a//4EgOwWQTw+W4i964GXlu0UzZcOsG
+	 KlB321iaGu59O+/+YqCw1EbEBSPjrg1kzHeyFutMzvOZjUUJ9xQNZa682I97We9VU2
+	 Xgs60Fg06mRskKfiDGC7W7AiuSzlqDhpU0a9U91l1UrepJVjRxnWU6PE9FK7+GDy6c
+	 Q7o1/srNSZbkpN7BisrNBYRt8L7GHz5jZCU8MdW9B83K6Lns1eyVGogKpWG5NpUIjl
+	 dQBydAshBf0smlJ8vXOVF4yN3pIylCsy+sTJ3J8pTJe9Rsx5HBNKN5csUh8W8sQNIS
+	 LnNnld8VqeI0g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DFD6C4E92A;
+	Mon, 30 Nov 2026 15:48:55 +0000 (UTC)
+From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
+To: rafael@kernel.org, daniel.lezcano@kernel.org
+Cc: rui.zhang@intel.com, lukasz.luba@arm.com, linux-pm@vger.kernel.org, 
+ phone-devel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] thermal: core: drop duplicate CDEV_STATE_UPDATE netlink
+ events
+Date: Mon, 30 Nov 2026 15:48:55 +0000
+Message-Id: <20261130154855.95907-1-iasnezhkov@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -72,113 +87,141 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] Revert "powercap: intel_rapl: Expose all package CPUs in
- PMU cpumask"
-To: Dennis Chen <dechen@redhat.com>, "Rafael J . Wysocki" <rafael@kernel.org>
-Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
- linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261106203115.237269-1-dechen@redhat.com>
-Content-Language: en-US
-From: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
-In-Reply-To: <20261106203115.237269-1-dechen@redhat.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796053735; l=4851;
+ i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
+ bh=U5PQ8WXftCP6fNuFsTpnl0jBQfbBRfXc6q7BviETLxE=;
+ b=ovzZJMnxWfHrFGMtKiNFSd5gMUn/YB7X3wMnarYj98qckXg+uFx/U7zIpTTVTwcnJzjMxkyVJ
+ UtAChIPnNQCDCwY97Hn1vKZzWoobaiV25uHg5oCQQOH+3QGN2ofIEb8
+X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
+ pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
+X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
+ auth_id=1643
+X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+Reply-To: iasnezhkov@gmail.com
 Content-Transfer-Encoding: 7bit
 
+From: Ilia Snezhkov <iasnezhkov@gmail.com>
 
+thermal_cdev_set_cur_state() calls thermal_notify_cdev_state_update()
+unconditionally on every governor update even when the cooling device
+target state did not change. Under polling governors such as
+power_allocator, a thermal zone bound to multiple cooling devices
+(for example little CPU, big CPU and GPU) broadcasts identical
+THERMAL_GENL_EVENT_CDEV_STATE_UPDATE netlink messages on every polling
+tick even when each cooling device stays at state 0 or holds a steady
+throttling level.
 
-On 11/6/26 12:31, Dennis Chen wrote:
-> Commit 525e0064f3d8 ("powercap: intel_rapl: Expose all package CPUs in
-> PMU cpumask") expanded cpumask to include all CPUs in the package.
-> Since perf opens an event for every CPU in cpumask, the value returned
-> for power/energy-pkg/ is roughly scaled by the number of CPUs.
-> 
-> On a single-socket 72-core DMR machine the reported value is roughly
-> 72x higher than when perf is restricted to reading from a single CPU:
-> 
-> $ perf stat -e power/energy-pkg/ -- sleep 1
->  Performance counter stats for 'system wide':
-> 
->           8,052.48 Joules power/energy-pkg/
-> 
->        1.010483558 seconds time elapsed
-> 
-> $ perf stat -C 5 -e power/energy-pkg/ -- sleep 1
-> 
->  Performance counter stats for 'CPU(s) 5':
-> 
->             112.15 Joules power/energy-pkg/
-> 
->        1.009685587 seconds time elapsed
-> 
-> Reverting this commit restores the expected behavior for perf.
-> 
-> Fixes: 525e0064f3d8 ("powercap: intel_rapl: Expose all package CPUs in PMU cpumask")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Dennis Chen <dechen@redhat.com>
-> ---
+On Android devices running Pixel Thermal HAL's ThermalWatcher (which
+logs every received CDEV_STATE_UPDATE event at INFO level), this
+generates ~12 redundant netlink broadcasts per second under warm
+workloads (~25% of total logcat output during sustained benchmarks)
+without representing any actual state transition.
 
-Reviewed-by: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
+Track the last notified cooling state in struct thermal_cooling_device
+(initialized from the existing get_cur_state() call in
+thermal_cooling_device_add(), invalidated to THERMAL_CSTATE_INVALID on
+sysfs cur_state_store() and thermal_cooling_device_update() under
+cdev->lock), and emit thermal_notify_cdev_state_update() only when the
+state actually changes.
 
-> Changes in v2:
-> - Simply revert 525e0064f3d8 and don't add associated_cpus sysfs attr
-> 
->  drivers/powercap/intel_rapl_common.c | 15 ++++++++++-----
->  1 file changed, 10 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/powercap/intel_rapl_common.c b/drivers/powercap/intel_rapl_common.c
-> index 70cab5f08bc6..f58649ff4f53 100644
-> --- a/drivers/powercap/intel_rapl_common.c
-> +++ b/drivers/powercap/intel_rapl_common.c
-> @@ -1139,21 +1139,23 @@ static struct rapl_pmu rapl_pmu;
->  
->  /* PMU helpers */
->  
-> -static void set_pmu_cpumask(struct rapl_package *rp, cpumask_var_t mask)
-> +static int get_pmu_cpu(struct rapl_package *rp)
->  {
->  	int cpu;
->  
->  	if (!rp->has_pmu)
-> -		return;
-> +		return nr_cpu_ids;
->  
->  	/* Only TPMI & MSR RAPL are supported for now */
->  	if (rp->priv->type != RAPL_IF_TPMI && rp->priv->type != RAPL_IF_MSR)
-> -		return;
-> +		return nr_cpu_ids;
->  
->  	/* TPMI/MSR RAPL uses any CPU in the package for PMU */
->  	for_each_online_cpu(cpu)
->  		if (topology_physical_package_id(cpu) == rp->id)
-> -			cpumask_set_cpu(cpu, mask);
-> +			return cpu;
-> +
-> +	return nr_cpu_ids;
->  }
->  
->  static bool is_rp_pmu_cpu(struct rapl_package *rp, int cpu)
-> @@ -1435,6 +1437,7 @@ static ssize_t cpumask_show(struct device *dev,
->  {
->  	struct rapl_package *rp;
->  	cpumask_var_t cpu_mask;
-> +	int cpu;
->  	int ret;
->  
->  	if (!alloc_cpumask_var(&cpu_mask, GFP_KERNEL))
-> @@ -1446,7 +1449,9 @@ static ssize_t cpumask_show(struct device *dev,
->  
->  	/* Choose a cpu for each RAPL Package */
->  	list_for_each_entry(rp, &rapl_packages, plist) {
-> -		set_pmu_cpumask(rp, cpu_mask);
-> +		cpu = get_pmu_cpu(rp);
-> +		if (cpu < nr_cpu_ids)
-> +			cpumask_set_cpu(cpu, cpu_mask);
->  	}
->  	cpus_read_unlock();
->  
+Leave cdev->ops->set_cur_state(), thermal_cooling_device_stats_update(),
+and thermal_debug_cdev_state_update() untouched so drivers that rely on
+periodic set_cur_state() invocations keep their existing behavior and no
+extra per-tick get_cur_state() hardware reads are introduced.
 
+Tested on an MT6789 smartphone (Linux 6.18) with power_allocator across
+a 45C-52C thermal sweep via kprobe on thermal_notify_cdev_state_update():
+102 trace_cdev_update calls over 32 ticks emitted 19 netlink
+notifications (state transitions only) with 0 consecutive duplicates,
+and sysfs cur_state writes invalidated last_state as expected.
+
+Fixes: 55cdf0a283b8 ("thermal: core: Add notifications call in the framework")
+Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
+---
+Found and drafted with an AI coding assistant.
+
+ drivers/thermal/thermal_core.c    | 4 ++++
+ drivers/thermal/thermal_helpers.c | 8 ++++++--
+ drivers/thermal/thermal_sysfs.c   | 1 +
+ include/linux/thermal.h           | 1 +
+ 4 files changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/thermal/thermal_core.c b/drivers/thermal/thermal_core.c
+index e8d4da0..43b592f 100644
+--- a/drivers/thermal/thermal_core.c
++++ b/drivers/thermal/thermal_core.c
+@@ -1040,6 +1040,9 @@ int thermal_cooling_device_add(struct thermal_cooling_device *cdev,
+ 	if (ret)
+ 		current_state = ULONG_MAX;
+ 
++	cdev->last_state = current_state <= cdev->max_state ?
++			   current_state : THERMAL_CSTATE_INVALID;
++
+ 	thermal_cooling_device_setup_sysfs(cdev);
+ 
+ 	ret = device_add(&cdev->device);
+@@ -1188,6 +1191,7 @@ void thermal_cooling_device_update(struct thermal_cooling_device *cdev)
+ 		return;
+ 
+ 	thermal_cooling_device_stats_reinit(cdev);
++	cdev->last_state = THERMAL_CSTATE_INVALID;
+ 
+ 	list_for_each_entry(ti, &cdev->thermal_instances, cdev_node) {
+ 		if (ti->upper == cdev->max_state)
+diff --git a/drivers/thermal/thermal_helpers.c b/drivers/thermal/thermal_helpers.c
+index b1152ad..4f13eb6 100644
+--- a/drivers/thermal/thermal_helpers.c
++++ b/drivers/thermal/thermal_helpers.c
+@@ -144,7 +144,8 @@ int thermal_zone_get_temp(struct thermal_zone_device *tz, int *temp)
+ }
+ EXPORT_SYMBOL_GPL(thermal_zone_get_temp);
+ 
+-static int thermal_cdev_set_cur_state(struct thermal_cooling_device *cdev, int state)
++static int thermal_cdev_set_cur_state(struct thermal_cooling_device *cdev,
++				      unsigned long state)
+ {
+ 	int ret;
+ 
+@@ -156,7 +157,10 @@ static int thermal_cdev_set_cur_state(struct thermal_cooling_device *cdev, int s
+ 	if (ret)
+ 		return ret;
+ 
+-	thermal_notify_cdev_state_update(cdev, state);
++	if (cdev->last_state != state) {
++		cdev->last_state = state;
++		thermal_notify_cdev_state_update(cdev, state);
++	}
+ 	thermal_cooling_device_stats_update(cdev, state);
+ 	thermal_debug_cdev_state_update(cdev, state);
+ 
+diff --git a/drivers/thermal/thermal_sysfs.c b/drivers/thermal/thermal_sysfs.c
+index 0c2313c..863bcd5 100644
+--- a/drivers/thermal/thermal_sysfs.c
++++ b/drivers/thermal/thermal_sysfs.c
+@@ -558,6 +558,7 @@ cur_state_store(struct device *dev, struct device_attribute *attr,
+ 	if (result)
+ 		return result;
+ 
++	cdev->last_state = THERMAL_CSTATE_INVALID;
+ 	thermal_cooling_device_stats_update(cdev, state);
+ 
+ 	return count;
+diff --git a/include/linux/thermal.h b/include/linux/thermal.h
+index 306ad17..494feea 100644
+--- a/include/linux/thermal.h
++++ b/include/linux/thermal.h
+@@ -124,6 +124,7 @@ struct thermal_cooling_device {
+ 	int id;
+ 	const char *type;
+ 	unsigned long max_state;
++	unsigned long last_state;
+ 	struct device device;
+ 	void *devdata;
+ 	void *stats;
 -- 
-Sathyanarayanan Kuppuswamy
-Linux Kernel Developer
+2.54.0 (Apple Git-157)
+
+
 
