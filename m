@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036125;
-	b=GZ6JHVUo3avh0xqbBtOT9SnkHY4NWzeHQ4vlxHz2KDHo9Ts0vHM/RO/Ug2TYgy++pWet
-	 niDW9eCyiFcMNZ5cH1LM088oXORcRS9da1cffA4PLRqrU/czsRkVdBC7nnRyhAWgyi8kb
-	 ous7r82mYRMTDeZQg6VPmU70WOSkqTCortaSe3sLOEFeF0gknR2i3I+j8HGQSlec3Poel
-	 KQNEgY5C4ARUKPFMowVKaNesVCeNy8MfubwsM6AVU54xlcpzpoLZvl7VJgfCXafoLio2z
-	 VhrXWCP5Q1SlTvFent90M0kiGQJRBM5kAbaXWfu4t2CxbWpMWf58dQ8MdKh7cV4eAmw==
+	t=1796036261;
+	b=un+OUzg4znFim4GTwbODnwYER3UWj3YT5pKJvOhMPrKOjjI44+yjU6tgSFabIkctV66m
+	 tchRRv7j6TJ/IJAuTr0SihaI5eb1PoOOOLTP9MzEBJIPRk5aDw9+kdyvwBK8Jg5rnUY48
+	 aVglPamqaarKAiEhfVKiDSfxzk/yFyi35URjGXkbpOYeUV+3iVRiCFw7Mnji+TqVbWZX+
+	 aJoGlfWLawH1uQjPcRsAm34yAOgEgVMLkpjBZ/a818/xQAXnDsNGEUaF8XIBwZGHDXLpm
+	 S8/7lEpD/sZP+M1j1i5nUJd6s03unWZUALn3t/X3wYcBZrDs2mL2nv68PGt3Pi3C7xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036125;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=yAMUI7RJjSftZlsnA5CcRqTEysy8bdtsXQM8XzTC3N0=;
-	b=GYcGlBaeJVgdHIXfxlVCdphYPXl52KuOqHdUTCwf5cFPswrfBkTkxbNq2pWlW2Vo2+uH
-	 1sVddp7/9dsVIRKS7k8NDx5E9C20Jn42qeEROL2fBg+61KDspztlIYQLL0On9lYgJ6Pbq
-	 c7NCpFGmFa0tAi2majvjUyyJlJ8Jn+uBezhTLAAPSRv5dwpjWyU+r6S+AN46C0UxNSLkI
-	 Ge/Ik/1lm0BmeTllGHQnHYow9qUPhoZwdpKPm73CpZD2pjy9UCM/81wkNl8bowLFrr6yx
-	 85cO0hMYBO7Tmb0ZrNrn8JjfkwS/ZPYy+gWiL0U58us4AqUpl1PaRmA4MG/HLUfigkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036261;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=z9nlXbsQq2hDItDSlly1dP7CTknra3LMvbUbCPn3GBY=;
+	b=YXXvG8D3uvh5+tthnVfC6eCmFgJLsPCKjUkuug5i/QRRp848gNKs5TpJXTLplyve6jwT
+	 JdBi8pnkuSONEhYwQqFJDpuLNpGQlQyUtoY5nAv+DuI2dx5OEvD1oXrnGJPsydpEspEb4
+	 xf54a1IdBoQII72up0BSTjsULYRzEr+Z4q+A6XIc0I5e+ngIPVC3W8Ksct4ZKks+gOjhs
+	 7GHvYSt8Lq7cFM/BMoHpkx6LvYNlvcEgbgaquBOFnvspxd31qAj80y/3/aPi9u4GlNuJF
+	 9gpEVvkIVhwLFCFSEYK0uynYRUhlvwpTumWzPwYhoN65UIhDNLPuWYfqi5t9QI3bFZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=b8RbNfcM;
-	arc=none smtp.remote-ip=115.124.30.119
-Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SCIdMryS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D13B606A31C;
-	Mon, 30 Nov 2026 10:55:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D13B606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5581606A31C;
+	Mon, 30 Nov 2026 10:57:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=b8RbNfcM
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796036119; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=yAMUI7RJjSftZlsnA5CcRqTEysy8bdtsXQM8XzTC3N0=;
-	b=b8RbNfcMb5XTgq/yvhM22u75BDkUUhfZswPHdi1GDYNHAtZ7m9YAQcsNZJHS+RHyBjnThKPrqGpRkCDu+DT7pbGa2ZayuM7o6zhkc8afpcBM6nUCApT9v/Qgpet8JIdfpU6VloxNzuwVIQkOdomtYaEycROlbdrMSuE3F72iWrM=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R291e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=qinyuntan@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XFk0N6F_1796036118;
-Received: from 30.178.69.131(mailfrom:qinyuntan@linux.alibaba.com fp:SMTPD_---0XFk0N6F_1796036118 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 30 Nov 2026 18:55:19 +0800
-Message-ID: <6b2e7e63-56a0-4bfe-a86c-67cbfd5f83b1@linux.alibaba.com>
-Date: Mon, 30 Nov 2026 18:55:16 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SCIdMryS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A9FE1F0089A;
+	Mon, 30 Nov 2026 10:57:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796036261;
+	bh=z9nlXbsQq2hDItDSlly1dP7CTknra3LMvbUbCPn3GBY=;
+	h=From:Subject:Date:To:Cc;
+	b=SCIdMrySC2vAh2krYoK+F4MpwKYjmlMdVscCTacXFgKu90EgQk94/WG7kJNdorhen
+	 5V2vYQsk4SXTiMADYSdLXT9UGg/vrrCroebNC8ILlXAXRLbsCc9zE5VeBGZtevFBA4
+	 nfP+HsVsOL2DGFmuc0zW5lB8hyGFL3NJ52zbM/Nb6yMYits+5bKyHKnQN1A8hFx3Cr
+	 xGPnxbAY3PZdPUsd8x9fi6TybCQluXvlypZ+0/L5/89P+3l/EghBcqQZDZVgqaHIiC
+	 yWmEtwF4BYim9Y3ongiccXMMNuwoP2YIRvdu/cx8+73aMouPsw0kAYQnPzizYq7skp
+	 eWzeAfQi2Hb5A==
+From: Joshua Crofts <crofts@kernel.org>
+Subject: [PATCH v4 0/2] PM: runtime: add new runtime metrics and summary
+Date: Mon, 30 Nov 2026 11:57:36 +0100
+Message-Id: <20261130-pm-runtime-summary-v4-0-154a4c079ea7@kernel.org>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -53,85 +53,118 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] tools/power turbostat: Fix average format for
- CPU/core perf counters
-To: "Zhang, Rui" <rui.zhang@intel.com>, "lenb@kernel.org" <lenb@kernel.org>
-Cc: "michael.hebenstreit@intel.com" <michael.hebenstreit@intel.com>,
- "linux-pm@vger.kernel.org" <linux-pm@vger.kernel.org>,
- "xlpang@linux.alibaba.com" <xlpang@linux.alibaba.com>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-References: <20261124032723.157254-1-qinyuntan@linux.alibaba.com>
- <20261124032723.157254-2-qinyuntan@linux.alibaba.com>
- <766176a7044fcb1886bf65b3a908c7f0a354fd6a.camel@intel.com>
-From: Qinyun Tan <qinyuntan@linux.alibaba.com>
-In-Reply-To: <766176a7044fcb1886bf65b3a908c7f0a354fd6a.camel@intel.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAKBWDWsC/33NQQ6CMBCF4auQrq1hWqjFlfcwLgodoFEKaYFIC
+ He3sMJIXP4vmW9m4tEZ9OQazcThaLxpbYjkFJGiVrZCanRowmImACCmXUPdYHvTIPVD0yg3Uak
+ 1yxRwyfOChMPOYWneG3p/hK6N71s3bT9GWNe/3Ag0psAwL5nkOr/I2xOdxde5dRVZvZHtDXFos
+ GAorqVIk1yVsvwx+M5g/NDgwZCgMiGylCsJX8ayLB9AJ5tXPQEAAA==
+X-Change-ID: 20261110-pm-runtime-summary-8dd29a1383bc
+To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
+ Pavel Machek <pavel@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
+ Samuel Wu <wusamuel@google.com>
+Cc: linux-pm@vger.kernel.org, driver-core@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, Joshua Crofts <crofts@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796036261; l=4394;
+ i=crofts@kernel.org; s=20260422; h=from:subject:message-id;
+ bh=FCYz4szPOD/ziHIMyfD7Kj0BrPY3pX6BUlfav6ropIA=;
+ b=3umLv34uSJKytmMyT9JUJN6RqmsLZIt0tnyc15pkqfXo6n6135evL3Xt0HsZOeWaCLb9RmitZ
+ a2KQ9mmcpglBChm6/m21Fo4RIuIoOY2+z0VZ/fXVb54SnkBudjk48FH
+X-Developer-Key: i=crofts@kernel.org; a=ed25519;
+ pk=Xd+UVoRPiiI0K3LHQ2XIcXmO0jvVuFTv9eTx3lgBphI=
 
+Add a new set additional PM runtime metrics to improve power management
+debugging and reporting (these metrics may be useful to userspace utilities
+such as Powertop).
 
+MOTIVATION:
+The current implementation only measures the duration a device spends in
+suspended or active mode, which is very limiting. We can't find out how many
+times a device changed state or what its shortest suspend cycle was.
 
-On 11/27/26 1:53 PM, Zhang, Rui wrote:
-> On Tue, 2026-11-24 at 11:27 +0800, Qinyun Tan wrote:
->> Perf counters added with the average format report interval deltas at
->> CPU and core scope instead of the latest counter values. Their
->> summary
->> rows consequently average the deltas rather than the counter values.
->>
->> delta_thread() and delta_core() only preserve FORMAT_RAW perf
->> counters.
->> FORMAT_AVERAGE falls through to subtraction before the summary is
->> calculated.
->>
->> Preserve FORMAT_AVERAGE values in both perf counter loops, matching
->> the
->> existing handling in delta_package() and the MSR counter loops.
->>
->> Fixes: dcd1c379b0f1 ("tools/power turbostat: add format "average" for
->> external attributes")
->> Signed-off-by: Qinyun Tan <qinyuntan@linux.alibaba.com>
-> 
-> Then what about the PMT counters?
-> 
-> This is an interesting finding. It appears to reveal a broader
-> inconsistency in RAW/AVERAGE handling across the regular, perf and PMT
-> counter loops in delta_package(), delta_core() and delta_thread().
-> 
-> Len,
-> is there any intentional reason for FORMAT_AVERAGE perf or PMT counters
-> to undergo subtraction? or we didnt assume they exist?
-> 
-> If no source-specific handling is needed here, could we use a common
-> macro for the preserve-versus-subtract operation? That would simplify
-> these loops and keep their format handling consistent:
-> 
-> #define UPDATE_COUNTER(ptr, i, member)                          \
->     do {                                                       \
->         if ((ptr)->format == FORMAT_RAW ||                     \
->             (ptr)->format == FORMAT_AVERAGE)                    \
->             old->member[i] = new->member[i];                    \
->         else                                                   \
->             old->member[i] = new->member[i] - old->member[i];    \
->     } while (0)
-> 
-> The callers would use UPDATE_COUNTER(mp, i, counter),
-> UPDATE_COUNTER(pp, i, perf_counter) and UPDATE_COUNTER(ppmt, i,
-> pmt_counter), retaining any counter-specific processing around them.
-> 
+This overview would be useful for detecting power "thrashing" and tuning
+autosuspend delays. Currently, sysfs only shows the total time a device spent
+in active and suspended mode; from an energy standpoint, a continuous 50
+second suspension is different from a device cycling 1000 times for 50ms each
+(these transitions can be pretty power-hungry). This could help userspace
+utilities like PowerTOP to more effectively determine what is causing an
+increased power consumption.
 
-Hi Rui, Len,
+NEW FEATURES:
+This series introduces the following new metrics:
+- resume_count : number of successful transitions to active
+- suspend_count: number of successful transitions to suspended
+- last_suspended_time: duration of the most recent sleep cycle (ns)
+- min_suspended_time / max_suspended_time: shortest and longest sleep
+  cycle durations to help detect power thrashing (ns)
 
-Thanks for pointing this out. I checked the PMT path: dcd1c379b0f1 added "average" to parse_add_command_pmt(), but the PMT loops in delta_thread(), delta_core() and delta_package() still only preserve FORMAT_RAW.
+By reading the debugfs file /sys/kernel/debug/pm_runtime_summary, you get
+the following table describing the power stats of each device with
+runtime PM enabled:
 
-pmt_read_counter() returns the current field value. This appears inconsistent with the intended meaning of "average", but I may be missing a PMT-specific reason.
+Device                           Status        Resumes Suspends   Active(ms)  Suspend(ms)   Last(ms)    Min(ms)    Max(ms)
+--------------------------------------------------------------------------------------------------------------------------
+0000:00:02.0                     active              1        0        45688            0          0          0          0
+0000:00:1f.0                     active              1        0        45687            0          0          0          0
+0000:00:1f.2                     active              1        0        45686            0          0          0          0
+0000:00:1f.3                     suspended           1        1         1658        44028          0          0          0
+00:03:0                          active             15       14        19627        25899         42          5      14811
+00:03:0.0                        active             14       13        19626        25900         42          5      14811
 
-Len, should FORMAT_AVERAGE preserve the latest reading for PMT as well? If so, I can extend the fix to cover these paths. We could also consolidate the preserve-versus-subtract logic as Rui suggested.
+TESTING:
+Tested with an x86_64 defconfig kernel and QEMU.
 
-Thanks,
-Qinyun Tan
+AI ASSISTANCE:
+Gemini was used to prepare this series.
 
+Signed-off-by: Joshua Crofts <crofts@kernel.org>
+---
+Changes in v4:
+- Extract #ifdef CONFIG_DEBUG_FS guarded logic into new functions and
+  add their stubs if debugfs isn't enabled (Rafael)
+- Fix timestamp calculations as pointed out by Sashiko
+- Link to v3: https://patch.msgid.link/20261123-pm-runtime-summary-v3-0-81a966953a81@kernel.org
 
-> thanks,
-> rui
->
+Changes in v3:
+- Guard new metrics with #ifdef CONFIG_DEBUG_FS to reduce overhead on
+  non-debugfs enabled systems (Rafael)
+- Fix runtime status transition fixes flagged by Sashiko
+- Link to v2: https://lore.kernel.org/r/20261116-pm-runtime-summary-v2-0-a3d8654baf8f@kernel.org
+
+Changes in v2:
+- Drop sysfs patch as it would have a non-negligible impact on boot times and
+  the debugfs summary is enough (Samuel Wu)
+- Expand cover letter
+- Fix Sashiko findings - typo in commit message, race condition, duplicate
+  function call
+- Link to v1: https://lore.kernel.org/r/20261110-pm-runtime-summary-v1-0-12ebf283db78@kernel.org
+
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+To: Pavel Machek <pavel@kernel.org>
+To: Len Brown <lenb@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Danilo Krummrich <dakr@kernel.org>
+To: Johan Hovold <johan@kernel.org>
+Cc: linux-pm@vger.kernel.org
+Cc: driver-core@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org
+
+---
+Joshua Crofts (2):
+      PM: runtime: add additional suspend/resume metrics
+      PM: runtime: add debugfs entry for pm_runtime_summary
+
+ drivers/base/power/runtime.c | 151 +++++++++++++++++++++++++++++++++++++++++++
+ include/linux/pm.h           |  18 +++++-
+ 2 files changed, 168 insertions(+), 1 deletion(-)
+---
+base-commit: d40cb8a12ed25789f39404c5f7968a65e98d89c3
+change-id: 20261110-pm-runtime-summary-8dd29a1383bc
+
+Best regards,
+--  
+Joshua Crofts <crofts@kernel.org>
 
