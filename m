@@ -1,88 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046438;
-	b=nm6qVbSigtxKIRG9Ys5EWKBx5eHIyO9xib6Ul6KQBanOujfxQ99ZSyt1nOlU2JHZG+6y
-	 LYNMWEfkPIwHEtBuGJW9NIYvUdPmL9zWJ6EhDogX1Bw3gKBJdfkgm/tZlnrPdAvXFyDQx
-	 mqk40tGmS+15Fa0lLtuTKWJD+M+JnNiObC/VKySXVnaanqWuy/+SIp8juAUojIzBlxSCU
-	 8G3aygo1uz6j6hw5uSeOK1VRnUQMwQauTYM5qtJiVBrY6yxb+Ckmfl+AEewukdRySb+nm
-	 YAGyXSdh2ZEjw9fW50VG25KChyqGddpV1IXlvV8YqsnS6aohbhBWAsgNGqssmWua0RA==
+	t=1796046578;
+	b=LmFLUZ2sQ4T1u/MehjcyK+oKVvDcyQ+8qdXLbrrlqSm8JXs6JaFp7Ck4T1yX1DtHryGF
+	 dMRzo1jG/CJQdVt0irZMHO1tjOjInijgEdnFqa55aZHU1s8gUMeRrOFS5v6RfX+gbahYP
+	 bawFAhLM75IWTlj5dLEbO94k0v4OBYCR2pBuV5bbyVL2xfrcCmp3mhExJyM9IhFmc93dl
+	 jkpjpT570xdwAawn8VtOKH8l75GzsZnxJFrAqfgMtDQb5RpEoR/hpkeFVxzxyspKtkBCw
+	 VxiG3gHXhRisZu6EUN5WIfQWp01tHRYu2Q5FBLda6t7FeFJeG908aaDaGVRYIefYqrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046438;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=gKpPBMnyQAoEf1eZfWK9lMkhJsuBImrts0qFYM9hP3E=;
-	b=uecoz8SYg+L1ARvuBh637Q3qWiBOfZJm2j3tAF073Sc/7cQzKuwPZt/6QmlEbmfSXMui
-	 pPRe8zidXHlFjIUcmumH2FPBQQDvRLs9thhq6klgi9DVnxXrpUOieEjZsfZ8ESrhEi6mt
-	 jG0l5cckhifFejfZRZKEjuxcjWTGQJsMJB7YuAiEswuYh53OclgWHaXF2nrw7HgcVAUWW
-	 DXjWRN4e8tWf0GKcP+BQfJEhTsoBREmMBnWwpUEkRuk/NsYK09kbVoCzMhPIa+HeDVNP4
-	 Ihto/3ggP4J1Pq99xUPP7G+Kzs4RCyFU666tsxzLySW90fPnZssVOmsiW6g2PupYYZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046578;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=c7cYl/Y3Za+IvdWBwwXwMBVLmWtMcpz7MlpERp6nG1w=;
+	b=H+3a3Mjk2yza3/Z1OnKWr9w5wy5oOHGj6nP5THocubWJKapw26ajVHnpCYOHnPE6s7k4
+	 nr549j86BP9UFYF3/vo9nAKjxEicEUogi9Qq3zy6qTOD84n3IkartLdpzKspRmPcCpeDz
+	 k0ISdF4Dbmw0CoLB/ZcXTKLmzwxFnlolKVnocQmwcR8Mw+xF4dRb/83yt1UDjfYqab+yO
+	 R6iprx3gl5IZWqcRuHyn5bE9z3qWrQX9c2IoORsssknmtLZi5u1vsYnnB+rp+4iUTK2KF
+	 /3mAFYJs5enAcO5n9ldIkAuTr+vxnsi5adbruaV18fnnR0IRipXkz7VbYnbWZEBUl8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mw1T4zlE;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="RMzqW/Uk";
+	arc=none smtp.remote-ip=113.46.200.218
+Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC7DB606A6A9
-	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 13:47:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC7DB606A6A9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1385606A31C;
+	Mon, 30 Nov 2026 13:49:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1385606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mw1T4zlE
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4c84abcb549so376985f8f.1
-        for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 05:47:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796046436; x=1796651236; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gKpPBMnyQAoEf1eZfWK9lMkhJsuBImrts0qFYM9hP3E=;
-        b=Mw1T4zlEtlAwDQHxAQXvREJk3ILFaVSUDTjfjBLc3qFmYYY4k8KPh42dREDBzCW21b
-         d74jxwbS+fJhj+4WGTGdmpByybPOQJEaD+rvJ0UaHAk+Gw++TsECpTrpxxgxk2CGDFNi
-         RwRnz6azLDLzKcCgo+iJxAwJv4lc5zDE7s16gW60WiwHn0UqffK8Y4eOGxLfOVq2vJKG
-         t4vwT/mkI6dQwQWBRLZkNzvPrVhvXUIy0TJ8fWqvRtDGuMvrG4jNKTJVBcKfRTYFRY2S
-         zj87l++7r3ZR1xEir/siuABgvRZe5ekkmmNNr48mhyRfRRw8XBQfWPikgPw15fKHGSNp
-         7dLQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796046436; x=1796651236;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gKpPBMnyQAoEf1eZfWK9lMkhJsuBImrts0qFYM9hP3E=;
-        b=SGWdXCw/neGwVBb/wSxr9CouRaX247Wtg3vhEFOou6Fud+NUcUE4FYMLb8uyQbYAFP
-         hbfZj1DwqT9YMVoMCH8RUmREHXwa79iWyPR9HACEssUlNsP2TNeFnURdTH39RGJIxwWg
-         aYMV+NvycJ9An8Zh2M2Ng2UryYLGxSIZhIAYHsjlogTXfQEc3ZR2Tt6NbE3q/4kEuHzl
-         63WSFChAPJcXPKSW5vplN0MxDYdgioGvMhyoc0TPAkC7wbmVZbV+4PoY7sNQlxS9ymp2
-         fM4lHLjmTiyxho2cPRmISzwzpMi1uPzPkBiVblBGC55ZM/wBz6MkukvkuE9nbhIlRBHJ
-         kgNw==
-X-Forwarded-Encrypted: i=1; AL+hErGJ+jKgOrByxZaIw15ytgj7nxCITp9/jO2FsP14aTu+gW3BLT1N7j2Wro2Ky/PLRmOoNBKeu5VLfw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Oj8laGkV0w1nvwwjaRevDxzn623DxhVUjQAy60GCILRDVcrHN
-	CBxgmCGzn4h1E1DSHXKUWmYbSg55YQwdTjwAA/z3yZ8JKytT5JPvmyzt
-X-Gm-Gg: AZFdTZdRjbFcAGq9NLMPH3lfdfgWi5dvd5/XB7mQEMt7QpaTg8ZiNtPdirkLjRhAAVW
-	Xa4UEuoPv/qzn2bkps7ueMUpaROV/ucY9IITV3kEpCRXdsxJ8q9lGUCUoXx2A+BHSqtuaISa0OH
-	uIYjcfORvDrlJWWIb4750JUr7JeJ9DjIFOnuZZhJcEx7/14j/jW8HcQiddvIM9zz+upCBNsXI0W
-	9U++gxZPD5y4HI81ICL6UMpE+v6LhXt5bL7ueQ41zyXq1oBOoKyCSyPnjmfiKgq3LVlTY4Y8cNK
-	3lAVOtCL5mSz83Krufp0KNoNSMz8Jpljlh/ysQrBOT6CxQBp+yFuAn68mNa2o8wTZlfC1Yxo/p6
-	VDNwOAA5CsJo0YKPabyPkQ/PIgoUW6oyWcLdVeTkmnjtb0KMJStqQgoNKZk+kbNgBGgFW4UST1A
-	Q4O8fK1fTg2T0+QYHwtOCv3lCj4GEnQoPAwzdACBYXumtaQhg/DIzG44aPTc5dubfdr7USYrR51
-	YzjelherGPbP+rT5sP5WKixFoV8DA9s3mP+V9pAgYuewdNDID4W7YY34lNrXFQKg1woel2NI1Bf
-	ABvj54J7Ahxvm/C8XhOOnBj1bDNvbGT2/oHLtQ==
-X-Received: by 2002:a05:6000:200f:b0:4c3:5e14:c4 with SMTP id ffacd0b85a97d-4c35e14011amr11360296f8f.11.1796046435498;
-        Mon, 30 Nov 2026 05:47:15 -0800 (PST)
-Received: from [10.32.31.199] ([212.58.121.92])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab9cf005f2sm54102610f8f.45.2026.11.30.05.47.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 05:47:14 -0800 (PST)
-From: Stanislav Aleksandrov <lightofmysoul@gmail.com>
-Date: Mon, 30 Nov 2026 13:46:26 +0000
-Subject: [PATCH v4 12/12] arm64: dts: qcom: Add Samsung Galaxy XR
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=RMzqW/Uk
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=c7cYl/Y3Za+IvdWBwwXwMBVLmWtMcpz7MlpERp6nG1w=;
+	b=RMzqW/UkXa0QXbZbuBqE9l0/5NkaxxIyMcZxjld4/GSXdGNwxb+R7gsBsDiAbttzFALvnPaLD
+	rRwOBKHXbcgMDxaxoqCzDeYeC32Fh5g2Qnu9+tClj5tvr/pX2itm+fAJUTARkpv6+Mfbv5k0iET
+	wbB1m0YEnn0ILk08kb7gMfg=
+Received: from mail.maildlp.com (unknown [172.19.162.140])
+	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jdQMj5KHgzpTN8;
+	Mon, 30 Nov 2026 21:48:17 +0800 (CST)
+Received: from kwepemr200004.china.huawei.com (unknown [7.202.195.241])
+	by mail.maildlp.com (Postfix) with ESMTPS id 4EE21203AB;
+	Mon, 30 Nov 2026 21:49:29 +0800 (CST)
+Received: from [10.67.121.62] (10.67.121.62) by kwepemr200004.china.huawei.com
+ (7.202.195.241) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 30 Nov
+ 2026 21:49:28 +0800
+Message-ID: <467b9ef5-1fc3-4771-9895-363e815670c7@huawei.com>
+Date: Mon, 30 Nov 2026 21:49:28 +0800
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -92,341 +62,111 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] cpufreq: Allow global boost updates with inactive
+ capable policies
+To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>, <rafael@kernel.org>,
+	<viresh.kumar@linaro.org>
+CC: <linux-pm@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<zhongqiu.han@oss.qualcomm.com>, <christian.loehle@arm.com>,
+	<ananthu.cv@oss.qualcomm.com>, <pierre.gondois@arm.com>,
+	<zhenglifeng1@huawei.com>, <zhanjie9@hisilicon.com>
+References: <20261130111348.363810-1-jiangtianfeng@linux.alibaba.com>
+ <20261130111348.363810-2-jiangtianfeng@linux.alibaba.com>
+From: Pengjie Zhang <zhangpengjie2@huawei.com>
+In-Reply-To: <20261130111348.363810-2-jiangtianfeng@linux.alibaba.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-halliday-dts-v4-12-8bd36ef89b74@gmail.com>
-References: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
-In-Reply-To: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Robert Marko <robimarko@gmail.com>, 
- Guru Das Srinagesh <linux@gurudas.dev>, Thomas Gleixner <tglx@kernel.org>, 
- Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
- Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Wesley Cheng <wesley.cheng@oss.qualcomm.com>, Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, 
- Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
- Herbert Xu <herbert@gondor.apana.org.au>, 
- "David S. Miller" <davem@davemloft.net>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Viresh Kumar <viresh.kumar@linaro.org>, Amit Kucheria <amitk@kernel.org>, 
- Thara Gopinath <thara.gopinath@gmail.com>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Georgi Djakov <djakov@kernel.org>, 
- Sibi Sankar <sibi.sankar@oss.qualcomm.com>, Ulf Hansson <ulfh@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- iommu@lists.linux.dev, linux-usb@vger.kernel.org, 
- linux-phy@lists.infradead.org, linux-scsi@vger.kernel.org, 
- linux-crypto@vger.kernel.org, linux-pm@vger.kernel.org, 
- Stanislav Aleksandrov <lightofmysoul@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796046378; l=8003;
- i=lightofmysoul@gmail.com; s=20261108; h=from:subject:message-id;
- bh=0/jzbw28x2fK+F6XkamH+H90ALLhw70vTUFXLk2HSv8=;
- b=uUK72NP6kdzNDcWs8E47i6VsI36v1pOngPh5gzLNU6UW1leL3ljoIKRZpKfzBr9vsxr4nYMXP
- UbGXceDkB0qAH5MWfsTh0mhF/msn+xFczT8AoCoFcR/hYodyFrrP5vm
-X-Developer-Key: i=lightofmysoul@gmail.com; a=ed25519;
- pk=jeRUlfmkhE53CJPoeIIXgu7rTE0ybDRH0HQrEwbydzg=
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ kwepemr200004.china.huawei.com (7.202.195.241)
 
-Add the device tree for the Samsung Galaxy XR headset, which is based on
-the Qualcomm Halliday SoC (SXR2250P).
+Hi Jiangtian,
 
-Supported so far: the PMICs and their regulators, the power and volume
-down keys, USB in high-speed peripheral mode and UFS storage.
+Thanks for handling the offline case in v5.
 
-The vendor firmware has separate device trees for rev22 and rev25.
-They differ in hardware that is not described here yet: the display
-panels, their supplies and the DMIC drive strength. So the two .dts
-files only set the compatible for now, and the rest is in
-halliday-samsung-xrvst2.dtsi.
+With 5785772fe9e6 ("cpufreq: CPPC: Enable boost by default") [1] in
+linux-pm/linux-next, the global boost knob can start at 1 on a CPPC
+system where no registered policy supports boost. With the v5 core
+changes applied on top, writing 0 would still return -EINVAL and
+leave the knob at 1.
 
-Tested on a headset with board id 24, which gets rev22. The rev25 one
-is not tested on hardware.
+I understand that 77cf053b041f deliberately made this an error.
+Since the global knob controls permission to boost, could we let
+userspace write either 0 or 1 and read that value back even when
+no policy supports boost? A successful write of 0 must leave boost
+disabled on every active policy that supports it.
 
-Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
----
- arch/arm64/boot/dts/qcom/Makefile                  |   2 +
- .../dts/qcom/halliday-samsung-xrvst2-rev22.dts     |  12 ++
- .../dts/qcom/halliday-samsung-xrvst2-rev25.dts     |  12 ++
- .../boot/dts/qcom/halliday-samsung-xrvst2.dtsi     | 215 +++++++++++++++++++++
- 4 files changed, 241 insertions(+)
+[1] 
+https://lore.kernel.org/all/20261118013558.3075038-1-zhangpengjie2@huawei.com/
 
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 19310879349d..3db0b12bb432 100644
---- a/arch/arm64/boot/dts/qcom/Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -26,6 +26,8 @@ dtb-$(CONFIG_ARCH_QCOM)	+= glymur-hp-elitebook-x-g2q.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= glymur-lenovo-yoga-slim7x.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= glymur-qcb.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= glymur-sip-crd.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= halliday-samsung-xrvst2-rev22.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= halliday-samsung-xrvst2-rev25.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= hamoa-advantech-som-db5830.dtb
- 
- hamoa-advantech-som-db5830-el2-dtbs	:= hamoa-advantech-som-db5830.dtb x1-el2.dtbo
-diff --git a/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev22.dts b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev22.dts
-new file mode 100644
-index 000000000000..5f9b5e29ce84
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev22.dts
-@@ -0,0 +1,12 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) 2026, Stanislav Aleksandrov <lightofmysoul@gmail.com>
-+ */
-+
-+/dts-v1/;
-+
-+#include "halliday-samsung-xrvst2.dtsi"
-+
-+/ {
-+	compatible = "samsung,xrvst2-rev22", "samsung,xrvst2", "qcom,halliday";
-+};
-diff --git a/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev25.dts b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev25.dts
-new file mode 100644
-index 000000000000..1996dce79c69
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev25.dts
-@@ -0,0 +1,12 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) 2026, Stanislav Aleksandrov <lightofmysoul@gmail.com>
-+ */
-+
-+/dts-v1/;
-+
-+#include "halliday-samsung-xrvst2.dtsi"
-+
-+/ {
-+	compatible = "samsung,xrvst2-rev25", "samsung,xrvst2", "qcom,halliday";
-+};
-diff --git a/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2.dtsi b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2.dtsi
-new file mode 100644
-index 000000000000..60a2049e0157
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2.dtsi
-@@ -0,0 +1,215 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) 2026, Stanislav Aleksandrov <lightofmysoul@gmail.com>
-+ */
-+
-+#define PMK8550VE_SID 5
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/input/input.h>
-+#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
-+
-+#include "halliday.dtsi"
-+#include "pm7550.dtsi"
-+#include "pm8550ve.dtsi"
-+#include "pm8550vs.dtsi"
-+#include "pmk8550.dtsi"
-+
-+/delete-node/ &adsp_mem;
-+/delete-node/ &cdsp_mem;
-+/delete-node/ &video_mem;
-+
-+/ {
-+	model = "Samsung Galaxy XR";
-+	chassis-type = "headset";
-+
-+	reserved-memory {
-+		video_mem: video-region@87c00000 {
-+			reg = <0x0 0x87c00000 0x0 0x700000>;
-+			no-map;
-+		};
-+
-+		adsp_mem: adsp-region@88300000 {
-+			reg = <0x0 0x88300000 0x0 0x3400000>;
-+			no-map;
-+		};
-+
-+		cdsp_mem: cdsp-region@8b700000 {
-+			reg = <0x0 0x8b700000 0x0 0xf00000>;
-+			no-map;
-+		};
-+
-+		sec_xbl_ramdump_mem: sec-xbl-ramdump-region@a7d00000 {
-+			reg = <0x0 0xa7d00000 0x0 0x300000>;
-+			no-map;
-+		};
-+
-+		uh_heap_mem: uh-heap-region@b0200000 {
-+			reg = <0x0 0xb0200000 0x0 0x40000>;
-+			no-map;
-+		};
-+
-+		uh_guest_mem: uh-guest-region@b1000000 {
-+			reg = <0x0 0xb1000000 0x0 0x1e00000>;
-+			no-map;
-+		};
-+
-+		splash_mem: splash-region@bfc00000 {
-+			reg = <0x0 0xbfc00000 0x0 0x7e90000>;
-+			no-map;
-+		};
-+
-+		sec_debug_pool_mem: sec-debug-pool-region@800100000 {
-+			reg = <0x8 0x00100000 0x0 0xff000>;
-+			no-map;
-+		};
-+
-+		sec_debug_log_mem: sec-debug-log-region@8001ff000 {
-+			reg = <0x8 0x001ff000 0x0 0x901000>;
-+			no-map;
-+		};
-+	};
-+};
-+
-+&apps_rsc {
-+	regulators-0 {
-+		compatible = "qcom,pm7550-rpmh-regulators";
-+		qcom,pmic-id = "b";
-+
-+		vreg_l1b_0p912: ldo1 {
-+			regulator-name = "vreg_l1b_0p912";
-+			regulator-min-microvolt = <912000>;
-+			regulator-max-microvolt = <912000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l3b_1p2: ldo3 {
-+			regulator-name = "vreg_l3b_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l10b_1p8: ldo10 {
-+			regulator-name = "vreg_l10b_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l13b_2p504: ldo13 {
-+			regulator-name = "vreg_l13b_2p504";
-+			regulator-min-microvolt = <2504000>;
-+			regulator-max-microvolt = <2504000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l15b_3p072: ldo15 {
-+			regulator-name = "vreg_l15b_3p072";
-+			regulator-min-microvolt = <3072000>;
-+			regulator-max-microvolt = <3072000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+
-+	regulators-1 {
-+		compatible = "qcom,pm8550vs-rpmh-regulators";
-+		qcom,pmic-id = "c";
-+
-+		vreg_l2c_1p2: ldo2 {
-+			regulator-name = "vreg_l2c_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+
-+	regulators-2 {
-+		compatible = "qcom,pm8550vs-rpmh-regulators";
-+		qcom,pmic-id = "d";
-+
-+		vreg_l1d_0p88: ldo1 {
-+			regulator-name = "vreg_l1d_0p88";
-+			regulator-min-microvolt = <880000>;
-+			regulator-max-microvolt = <880000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+
-+	regulators-3 {
-+		compatible = "qcom,pm8550ve-rpmh-regulators";
-+		qcom,pmic-id = "f";
-+
-+		vreg_l2f_0p88: ldo2 {
-+			regulator-name = "vreg_l2f_0p88";
-+			regulator-min-microvolt = <880000>;
-+			regulator-max-microvolt = <880000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+};
-+
-+&gcc {
-+	vdda-refgen-0p9-supply = <&vreg_l2f_0p88>;
-+	vdda-refgen-1p2-supply = <&vreg_l2c_1p2>;
-+};
-+
-+&pm8550vs_c {
-+	status = "okay";
-+};
-+
-+&pm8550vs_d {
-+	status = "okay";
-+};
-+
-+&pon_pwrkey {
-+	status = "okay";
-+};
-+
-+&pon_resin {
-+	linux,code = <KEY_VOLUMEDOWN>;
-+
-+	status = "okay";
-+};
-+
-+&sleep_clk {
-+	clock-frequency = <32764>;
-+};
-+
-+&ufs_mem_hc {
-+	reset-gpios = <&tlmm 224 GPIO_ACTIVE_LOW>;
-+
-+	vcc-supply = <&vreg_l13b_2p504>;
-+	vcc-max-microamp = <1300000>;
-+	vccq-supply = <&vreg_l3b_1p2>;
-+	vccq-max-microamp = <1200000>;
-+
-+	status = "okay";
-+};
-+
-+&ufs_mem_phy {
-+	vdda-phy-supply = <&vreg_l2f_0p88>;
-+	vdda-pll-supply = <&vreg_l2c_1p2>;
-+
-+	status = "okay";
-+};
-+
-+&usb_1 {
-+	dr_mode = "peripheral";
-+	maximum-speed = "high-speed";
-+	qcom,select-utmi-as-pipe-clk;
-+
-+	status = "okay";
-+};
-+
-+&usb_1_hsphy {
-+	vdda-pll-supply = <&vreg_l1d_0p88>;
-+	vdda18-supply = <&vreg_l10b_1p8>;
-+	vdda33-supply = <&vreg_l15b_3p072>;
-+
-+	status = "okay";
-+};
-+
-+&xo_board {
-+	clock-frequency = <76800000>;
-+};
+Thanks,
+Pengjie
 
--- 
-2.55.0
-
+On 11/30/2026 7:13 PM, Jiangtian Feng wrote:
+> Global boost is a permission to use boost, not a statement that boost is
+> currently active on every policy. A boost-capable policy can be inactive or
+> offline when the global knob is written. Rejecting the write in that case
+> loses the requested global setting and makes the policy list state affect
+> the result in a way that is not useful to userspace.
+>
+> Track boost support across all registered policies under cpus_read_lock,
+> but continue to call policy_set_boost() only for active, boost-capable
+> policies. An inactive boost-capable policy therefore no longer makes the
+> global write fail, and the requested setting can be applied when it becomes
+> active again.
+>
+> Preserve the -EOPNOTSUPP result when no registered policy supports boost,
+> as introduced by 77cf053b041f, and leave all real policy_set_boost()
+> failures unchanged.
+>
+> Link: https://lore.kernel.org/all/744b868b-55af-4a12-86a8-f4fd5d132e6a@huawei.com/
+> Link: https://lore.kernel.org/all/wnnfdvp3r3bg5wztazoijei2uji5xypl4b4wlvlxuwxaizu6g7@2xxyrk7kdxhf/
+>
+> Qoder, an AI coding assistant, helped analyze the 77cf history, review the
+> policy-list locking/lifetime and draft this change and description. The
+> policy state matrix and hardware/hotplug behavior remain subject to final
+> review and validation.
+>
+> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+> ---
+>   drivers/cpufreq/cpufreq.c | 13 ++++++++++---
+>   1 file changed, 10 insertions(+), 3 deletions(-)
+>
+> diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
+> index 4332cb114070..f83fc6e40fbe 100644
+> --- a/drivers/cpufreq/cpufreq.c
+> +++ b/drivers/cpufreq/cpufreq.c
+> @@ -2887,7 +2887,8 @@ static int cpufreq_boost_trigger_state(int state)
+>   	struct cpufreq_policy *policy;
+>   	unsigned long flags;
+>   	bool boost_enabled;
+> -	int ret = -EOPNOTSUPP;
+> +	bool any_boost_supported = false;
+> +	int ret = 0;
+>   
+>   	guard(mutex)(&cpufreq_boost_mutex);
+>   
+> @@ -2902,8 +2903,11 @@ static int cpufreq_boost_trigger_state(int state)
+>   	write_unlock_irqrestore(&cpufreq_driver_lock, flags);
+>   
+>   	cpus_read_lock();
+> -	for_each_active_policy(policy) {
+> -		if (!policy->boost_supported)
+> +	/* Track capability across inactive policies, but only update active ones. */
+> +	for_each_policy(policy) {
+> +		if (policy->boost_supported)
+> +			any_boost_supported = true;
+> +		if (policy_is_inactive(policy) || !policy->boost_supported)
+>   			continue;
+>   
+>   		guard(cpufreq_policy_write)(policy);
+> @@ -2913,6 +2917,9 @@ static int cpufreq_boost_trigger_state(int state)
+>   			break;
+>   	}
+>   
+> +	if (!any_boost_supported)
+> +		ret = -EOPNOTSUPP;
+> +
+>   	cpus_read_unlock();
+>   
+>   	if (likely(!ret))
