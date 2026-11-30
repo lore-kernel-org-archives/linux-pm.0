@@ -1,56 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796019375;
-	b=i+RiW6j6QFhTo+vPvI67fKbOg7URnrUywTw0UxsonppmPTyT9dKJ7hcyS5kC7bPyCwh0
-	 Oa4WDYAy0Nk5qGYHubMZtKdrdzrfrz21rPUJfCI4Tum9IkRxK/cXFMgsGRm0tt4+SsCdl
-	 i8BmsbbiEixAutH9Zdl1ggToeV/DG1HSRXQdTHQT7h19MQxbHF/yDf86X1xB4ZSJPSiI3
-	 JbooXF6CwtP7UVDEa8Lzu/FA0IT67lrQPXMgjJ1rNzr0QLiGDSMs+EI8NOlPzdKHH1rf5
-	 I58WZmyiPKOn5saZ8x470ZSzm/2QZvjU8wYnDp7Oe4djlsnJtZdzq9E3A507rZYWz3g==
+	t=1796020407;
+	b=b19QZj13pyA2cH0tDpIpkKs8QCcFQrtGV/4gXDpGHlRb2PQdNfkj0blBbo9yZrzs4fta
+	 Ur7hOfJWU5HSKeXnTAmud5D/6VBn6ssBUP4GIBiXIGuJaTtif46Vvjy+zkK9rz2BCMda2
+	 hIYhYG5hlJYvWjJhozUhdAlEPvGpYWaz4wW+VKyHRWPc4qaiFJrpzbSD4h4MHiF3hHRnK
+	 hjoCqBnD/AHmupsJMq1K0guYfPHEUlIo+lhsE4rwqYcrRo9uyvF25KMOwmARZMNXilb3T
+	 Ym/zcodRNR8lR0aANSysIrckRU6LmHv7s+p2fEhbRfXpMFkgEwLGSKBStXrnqh23yOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796019375;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=1bUu4yB+kVBxZERtJ8dCUTCBELVX3jW40yvNzJluW8Y=;
-	b=0wKKvcZUMstCV7rXzfwM3AIzHUelgMuZRU5UTG59VlCIFtQ9CN+6u48Qvq7BLNhHOTNW
-	 XGG4qoRabL7mFE8J6VPH72Q2HYh/x18Gr70nlMZU+Yv5j/loKpNOVhOMaTUhUuIk+X7LD
-	 aumrzF7gCxkwOQY84DiaRHPSeuYmlFOekNN+NF2AokCpQRXhG65XWZzkN4sYWZ+DvZXfz
-	 eZijRjA9hGrr0ka+m6VVT3GEJsvbE0JwVOW7CnkxXVcUsoJ4UAPKX2zJFZEv18qfvqS9M
-	 yb7CVNoJFz2kZ1xH8IKLahocq0s/PZRRyITGFhqgUnzLU3OLNBNCub1gr0tU3vWASjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796020407;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=DKbLFV481urgGtgUriL+Vd503axkScYgde+2sR8ohzQ=;
+	b=nPThUCWwQUv/wRh+G7MfyuVA2XkZwdCEVs/QlByEI50dYB1KCk+cD59ezuKjYcudsfrM
+	 It2f+a6OzgTeZNlvm9OJiuzG9Pz3w+DOcJtasHrrRd60jWME9I7lmk3JwKpelhIM/CG6K
+	 KaBPypxAgDWDI06WAduhRWA1KpGDrZQfj3RjV71eqo5NvJ1qJWzctBN9z03r4zEWZNPEJ
+	 E/TemRsVUJR5QwY46mSlaaF57DYxeWrSkT+sUmdhZxsuk/5FJP3+f9C6Urv8VZcTkqqDn
+	 CrSfm2zgC+J4STn3c4/PGz60pnZ0Mg0Wwkp+O8iVojot3f3WlZW5F6vCjT/3ZiFhFPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=FP+XjCwd;
-	arc=none smtp.remote-ip=117.135.210.7
-Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.7])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IBfNRBRS;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC0B7606A320;
-	Mon, 30 Nov 2026 06:16:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC0B7606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71AE1606A32D;
+	Mon, 30 Nov 2026 06:33:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71AE1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=FP+XjCwd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=1bUu4yB+kVBxZERtJ8dCUTCBELVX3jW40yvNzJluW8Y=;
-	b=FP+XjCwdIygqZW0qFVW4mnBx/jEph71K11dMFJpIjqMbBjcsBpysc2eUgkjBOC
-	z7tVJTs8luFDfhWzuAL+E3E+uNEgrbngdxhnM1Oa7H0SpT8Ny0tGJxUXCQcDPD2A
-	L/H/MyfbZopxeejAVnhlUV1LIDxEDYdkLSFbvWjNZFRPc=
-From: Bilal Hashim <AeeSec@126.com>
-To: Viresh Kumar <viresh.kumar@linaro.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>
-Cc: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
- Miguel Ojeda <ojeda@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
- linux-pm@vger.kernel.org, rust-for-linux@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH v3] rust: cpufreq: mark Policy::data() as unsafe
-Date: Mon, 30 Nov 2026 14:15:14 +0800
-Message-ID: <179601931477.53916.8421457569118687551@126.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IBfNRBRS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796020408; x=1827556408;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=DKbLFV481urgGtgUriL+Vd503axkScYgde+2sR8ohzQ=;
+  b=IBfNRBRSz4uN1ywt6FavQCuUD34rsau8Y/A6FkqCrMOQih9I0WzDP6NR
+   L1JbtIP2VDExy0lWMTaKt7P7bbqCiKaT13DUQ6qQcN6HAAgTBKxaJcrk1
+   1xGn+ek66+yIknxyfLZQZE/YRYR4JwKNr+V3rhwSHG2pyxlD89oxv6ggn
+   +cRTrlJx5A9iRbovoVOgsdeKkfgFj4xDG28/eVQebcy8fYo6Xarj+F/Q4
+   Q9mACTp1zmHIFkxj9ezMAJjL3TkgFAtO9lA995c5CEINUoNXSYEEZ8EOj
+   HCzkrw7XILHkKI5eufLVUIgIkD+BCfAw3B4vS8mO7ohsh3PupY3+nkpYH
+   g==;
+X-CSE-ConnectionGUID: sZipWXNMQgeuqLEqz6cQDg==
+X-CSE-MsgGUID: N0o3+eDKQ9OH7VEkOsvNfQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4743253"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4743253"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 22:33:27 -0800
+X-CSE-ConnectionGUID: MRLwYU1iTzmVLPTzF9bFEQ==
+X-CSE-MsgGUID: dWyDMWBKSqyTbmEJq38v5w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="13173013"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa007.fm.intel.com with ESMTP; 29 Nov 2026 22:33:25 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id 051BD98; Mon, 30 Nov 2026 07:33:24 +0100 (CET)
+Date: Mon, 30 Nov 2026 07:33:24 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: Marco Sousa <marcomsousa@gmail.com>
+Cc: linux-usb@vger.kernel.org, linux-pci@vger.kernel.org,
+	linux-pm@vger.kernel.org, westeri@kernel.org, bhelgaas@google.com,
+	lukas@wunner.de, rafael@kernel.org, superm1@kernel.org,
+	Shyam-sundar.S-k@amd.com
+Subject: Re: [BUG] AMD Strix Point USB4 (1022:150a): mid-s2idle pciehp
+ hot-add causes D3cold->D0 failure and hard hang
+Message-ID: <20261130063324.GG953667@black.igk.intel.com>
+References: <CAHRsBfbYF3wocif+a0FRyBBkhcL+FtKF2qm=ne0jgLCzL8cH9w@mail.gmail.com>
+ <20261126064837.GK191152@black.igk.intel.com>
+ <CAHRsBfYO6pLC4Lu80u+Z2arEhEmAWx21_xe7PzGq5Twh9OP8nw@mail.gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -60,80 +85,54 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wD3h7F1FA1rIKcoEQ--.57299S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxXw47Wr48Ary8tw4rAFWDArb_yoW5WrWkpF
-	WUWrWjyry8tFsrtwsrCr409a4Ykan7XrWUKryDG3sYvrn8AF1jqw1DKryrWF9Y9r4kKr4a
-	yFn8Z3Waqan8tr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UfxhJUUUUU=
-X-CM-SenderInfo: 5dhh2vbf6rjloofrz/xtbBrBlB22sNFHnTQAAA33
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAHRsBfYO6pLC4Lu80u+Z2arEhEmAWx21_xe7PzGq5Twh9OP8nw@mail.gmail.com>
 
-Policy::data<T: ForeignOwnable>(&mut self) is currently a safe public
-method that casts the untyped C pointer `policy->driver_data` via
-`T::borrow(...)` for any caller-chosen type `T`.
+Hi,
 
-Because `Policy` is not parameterized by `Driver::PData` and performs no
-runtime type verification, any safe Rust caller with `&mut Policy` can
-invoke `policy.data::<WrongType>()` and reinterpret `driver_data` as an
-arbitrary `ForeignOwnable` type, causing type confusion and undefined
-behavior in safe Rust.
+On Sat, Nov 28, 2026 at 08:55:43AM +0100, Marco Sousa wrote:
+> Hi Mika,
+> 
+> Thanks for the quick reply!
+> 
+> 1. BIOS version:
+>    Confirmed, UM5606WA.321 (built 2025-10-14, published 2025-11-20 on
+> ASUS Support) is the latest official BIOS for the ASUS Zenbook S 16
+> UM5606WA.
+> 
+> 2. ACPI dump & _DSD check:
+>    I captured an acpidump (MSDM stripped) and extracted the relevant
+>    INTGPPC_ SSDT ASL blocks and attached both to Bug 222327:
+>      https://bugzilla.kernel.org/show_bug.cgi?id=222327
+> 
+>    Quick summary of what is in SSDT "INTGPPC_" for GPP0 (0000:00:01.1)
+>    and NHI0 (0000:c6:00.5):
+>    - \_SB.PCI0.GPP0 (and GPP1) has all four _DSD UUIDs:
+>      * fdf06fad-f744-4451-bb64-ecd792215b10:
+> FundamentalDeviceResetTriggeredOnD3ToD0 = 1
+>      * 6211e2c0-58a3-4af3-90e1-927a4e0c55a4: HotPlugSupportInD3 = 1
+>      * efcc06cc-73ac-4bc3-bff0-76143807c389: ExternalFacingPort = 1, UID = 0
+>      * daffd814-6eba-4d8c-8a91-bc9bbf4aa301: usb4-host-interface =
+> \_SB.PCI0.GPPC.NHI0, usb4-port-number = 1
 
-Mark Policy::data() as `unsafe`, document the safety precondition that
-`T` must match the exact `ForeignOwnable` type previously stored in the
-policy's `driver_data`, and update the in-tree caller in
-drivers/cpufreq/rcpufreq_dt.rs.
+This looks correct to me.
 
-Fixes: 6ebdd7c93177 ("rust: cpufreq: Extend abstractions for policy and driver ops")
-Signed-off-by: Bilal Hashim <AeeSec@126.com>
----
-Changes in v3:
-- Regenerate patch with git diff to fix corrupted hunk line counts in v2
-  (thanks to Zhongqiu Han for pointing this out).
+>      * _S0W returns \P4D3 (0x04 / D3cold), _PRW returns {0x1A, 0x04},
+>        _PR0/_PR3 = PWRS (dummy PW3S flag).
+>    - \_SB.PCI0.GPPC.XHC3.RHUB.PRT2 (and XHC4) also has usb4-host-interface
+>      pointing to NHI0 (and NHI1).
+>    - \_SB.PCI0.GPPC.NHI0 (and NHI1) has NO _DSD block at all; _S0W returns
+>      \G5D3 (0x04), _PRW returns {0x1A, 0x00} (comment says {0x1A, 0x04}),
+>      and _PS3 calls CpmSendPmeTurnOff(0, 1, 1) + \_SB.ALIB(0x14, 1).
+>    - \_GPE._L1A exists and emits Notify(..., 0x02) on GPPC, NHI0/1,
+>      XHC0/3/4, GPP0/1, and SWUS. However, in Linux
+>      /sys/firmware/acpi/interrupts/gpe1A shows:
+>        0  EN  enabled  unmasked
+>      — GPE 0x1A never fires when tb_tunnel_pci() activates 0:5 <-> 2:9
+>      while 0000:00:01.1 is in D3cold.
 
-Changes in v2:
-- Update caller in drivers/cpufreq/rcpufreq_dt.rs to wrap
-  policy.data::<Self::PData>() in an unsafe block with a SAFETY comment.
-- Add Fixes: tag.
----
- drivers/cpufreq/rcpufreq_dt.rs |  3 ++-
- rust/kernel/cpufreq.rs         | 10 ++++++++--
- 2 files changed, 10 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/cpufreq/rcpufreq_dt.rs b/drivers/cpufreq/rcpufreq_dt.rs
-index 2b1f18b..32d8ce8 100644
---- a/drivers/cpufreq/rcpufreq_dt.rs
-+++ b/drivers/cpufreq/rcpufreq_dt.rs
-@@ -178,7 +178,8 @@ impl cpufreq::Driver for CPUFreqDTDriver {
-     }
- 
-     fn target_index(policy: &mut cpufreq::Policy, index: cpufreq::TableIndex) -> Result {
--        let Some(data) = policy.data::<Self::PData>() else {
-+        // SAFETY: `policy`'s private data was initialized with `Self::PData` in `Self::init()`.
-+        let Some(data) = (unsafe { policy.data::<Self::PData>() }) else {
-             return Err(ENOENT);
-         };
- 
-diff --git a/rust/kernel/cpufreq.rs b/rust/kernel/cpufreq.rs
-index f316711..e6b13d5 100644
---- a/rust/kernel/cpufreq.rs
-+++ b/rust/kernel/cpufreq.rs
-@@ -646,11 +646,17 @@ impl Policy {
-     }
- 
-     /// Returns the [`Policy`]'s private data.
--    pub fn data<T: ForeignOwnable>(&mut self) -> Option<<T>::Borrowed<'_>> {
-+    ///
-+    /// # Safety
-+    ///
-+    /// The caller must ensure that `T` is the exact [`ForeignOwnable`] type previously stored in
-+    /// this [`Policy`]'s `driver_data`.
-+    pub unsafe fn data<T: ForeignOwnable>(&mut self) -> Option<<T>::Borrowed<'_>> {
-         if self.as_ref().driver_data.is_null() {
-             None
-         } else {
--            // SAFETY: The data is earlier set from [`set_data`].
-+            // SAFETY: The caller guarantees that `T` matches the type previously stored via
-+            // [`set_data`].
-             Some(unsafe { T::borrow(self.as_ref().driver_data.cast()) })
-         }
-     }
-
+I do remember that some AMD systems had similar issue? That the hotplug/PME
+GPE did not trigger. Not sure if that was fixed on the BIOS side. Anyways
+let's wait for the AMD folks to chime in.
