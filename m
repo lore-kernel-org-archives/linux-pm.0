@@ -1,93 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796078353;
-	b=EOWX+kS0WA4VCdhtCGLap94V2aFyN7pAnmdvd38MLFSPNVdQDtPUv+9ny1KIDKbXFnYY
-	 ONmPiCvNH6nAyIY2DgJm4PjHPgbhHTpTrybVawJnoxfyaNPacYyLaTV9jEhqOmP7RUdQ8
-	 ubwa2m70rCUF6SRtYfuGgAKzfZpR4eLc3OII+omRRgk8naSVC9jFQMl+nnKsxJcP7YxNc
-	 TAwp4ErVmLd0oIPEh18vCBKTgZtturvMw+u41Fa/GRVP6xAF/893o/WsUpfFMPKwXXPZ9
-	 KV967hGImId+rqmBy7o11nT2vbf/a7Xzrc03GhIDkVuM5ykN/jRwtTLbGnkiRD/ka1A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796078353;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=F9LeKxnFc2bPwEsya6uMwPOGIQEojImFctO/NMGRbXc=;
-	b=hGrEROaDKBPaIoaplVjm3y3XVcDu/+i4U+QY20/WoQwKypXkdC5aL2Cy042g9RtZIzf5
-	 LdvzphY8Sf5BSISR6tyEaX43RoHWs9LiMRIpm+aWv8/WWNh1AZ93A7LQvTC22rZIMobI2
-	 qdiDbsQpVKuw+5P7m9lQMplIHohrp9DMx4K8GhAg7dfHuJmi7Bg+hwLNLSsWFE02XDt/x
-	 Yiovmw/EXkTgcqmF7BPiPqlP630RN0ypttRZiy8NTJNke8il0Q5QaVgkB2Rj1TtIZpv+P
-	 YcUKcBIhouhHJWtk9mRXAbl0BZ5XezEwZyvxOijMxxjmhOj5H91mjXH/DYfp6T2SLUA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=NlgRRt35;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796079412;
+	b=EOa5tOjdeQKMpiG4louFh0NO7xQjylx7lrDQmRNRn+zprbcAtCx3JaH/AQXWOq2lX18j
+	 EhURH2lwTd95LAvQWgq1+r4cCvyT1/NlB3rTH+kpNh/YUOrNg5rZQwjuLEGt2V4GiyCqb
+	 AWRUUYEJ6KC23NSR8IhWGuafpDaX4uUAR9NCXOLt2dcdfLel8Vyo4VBnjCEhd/WSyifs+
+	 IvLUdIQHz180H4A7gyPK860BWySDohXqOsUgP5fpYAI6biRqJQHkkGwL+08pZwQpd5BgZ
+	 AZoDMnALzDR+YTXPcWoBh0ZWHHBi2/h33urYAwLkXve4eCF9KfPKubBnsjX8aREEadQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796079412;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xkxv+ie8nE5NNGZ/fVvQDQysnVkkXmZpodsqFsGp1to=;
+	b=yT3IUhoQABgQ19mJD56OYaiTGmHQ2KsIbPfGEWGmoSpf546f+BzBq/nfpbpcGNeDc+vI
+	 ybwHRPfiqVzutmpSBlqCPwsse7SpvWKvRDmlGsl6hWNzTT4qMLy5LxEVqA1Yr8OJyEwpD
+	 cWS0egpQGBB+XFWXf8gvCvNPk60D8zQSan9U7dzMuuzPEwOIpDY4Yl3pOT7aEEXqWeOMr
+	 uzB/pmCDGbU/Tbdh8YtIQTVeuXOKe0rz10dMbmALXNdND9pf/8iNgb3LNEnzl94CDjeBe
+	 paa29pQtbaOakQ5S1xycbLxbWHg94BdFZoVK9m7+rbdrS3Po/nFuFN85ccb5rAKpKjg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTX+5Iar;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04617606A31A
+	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 22:56:51 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTX+5Iar
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796079411;
+	b=di6VPsxWoPPcQk3BR7UvAQijs8mnsmPAYO+ViN4im5phJZ3GK52aW/u6HZR3Vz20YxIW
+	 wBLoBEQ9YzhVvGGXvNY7ivpZYuZL3FWPxeBOHY9M9POV/OI9hH6AOXfFvAehIU031zlj2
+	 ImcsoZFm21HqDXA0h/zOT9l45qqrcc7CyYsD1tC4UNDapvSm826maslaLFSTVpgn9hOk0
+	 e+dds5pYm+MYfQuj9eZztLARxOq1kq43HElYdKYka4XmD8/TlGsBlklegYZdxtMn1Jdu0
+	 EBIlHGJDFRvl0uf5F7Y8+WL+sg1AYgua8p0WMg/fjWpqDzxbOTd/CutcgEHJINVzgeg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796079411;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xkxv+ie8nE5NNGZ/fVvQDQysnVkkXmZpodsqFsGp1to=;
+	b=P6RJgRhiy0nEdBHlylP685ybu3CNh+vxApBNEM2NefYHuGRltIFwihNJ8yGQY2Upfcte
+	 EnYQf9rqIiTW4bdAvNAx1l6NyZFAut6fW8FskzYj7Dr4XFvtu+QemeqdfCC3APLETmk7k
+	 KjoIjVjgEcQU1Bz0NNfszkq6rLj0Xr/B7oy9JBFlAibVh3bO3drCzW2kofN6wSTM3tm8/
+	 q3oiefXxrWd3CpI3EQ28qlTNjbWx6trV/29q1wAv1bo55pFdOObU1/YzcsRjVJkSck6dR
+	 ihGQcsUzyPv8orG2dBgiWWcsmLgUS6AkMIW/3qYv176Du/c1ljddNWHirFp/iq5//iQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D67DB606A31A
-	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 22:39:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D67DB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=NlgRRt35
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-380c28f9e35so11931260eec.1
-        for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 14:39:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796078352; x=1796683152; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=F9LeKxnFc2bPwEsya6uMwPOGIQEojImFctO/NMGRbXc=;
-        b=NlgRRt35qoJBWoL5oSzhvaR3mUw3DXNO1VgqWdsjz5/rPw7AQcQnDZmFRmYxIxP9BR
-         bgYIR0uvUcPJQGXkzugWvYh/2ZSCiP8/fv6/wLsLuHdtuPB9bagelGg/SDKVbEZH/9fd
-         pcwX88vW24Amh8bqcrAzChwj2K3+ij+QO+hsM=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796078352; x=1796683152;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=F9LeKxnFc2bPwEsya6uMwPOGIQEojImFctO/NMGRbXc=;
-        b=2tgqqcq65tRnJTMa8GuTTgE5kDCkuONEc5a+IeJVEANFF/5kcshlwY9GGPibfTinYK
-         xjyEwxNoyknk91bfOdQDsUXqKN2MUnyTqLdr86no/xozwzLkq79t6MnYdmI2ep79EbcN
-         uDNyUot3jTBBSta5uWCTI+ZNOYnMBKFYBJ6zXbe3USzBe01uLd8snYACJMl6q7Pdcccw
-         cve2AfETMx9AHx5BpRwdzsVjRTKEhe83oukwMOBOVYIhS2VkWE4ufMgRINqv9JRgDzfy
-         4uoUM2Dm6heiGfBV+bOxvu+/w4nBOziA0p8/2Yh1Ayr09NhzTYb7JzbcWNSqvw/BzwXb
-         SIzQ==
-X-Gm-Message-State: APuU4Z8AK0o61eT49/Zb7m445ZUjs3SpaMU4v5HPlLdqapDrGZWPSXbd
-	zyFT/3PhDNGReYKMzlLgRo/Zt3qvoL86YHBZszxD2rdS1R2Lk903Z+WvbLT1+Rw4Nw==
-X-Gm-Gg: AZFdTZfF3YkBz/AF7GiFWtR1KpFWL6WfPPkGghQza1FKHQUIphHx18f/TmoMSAO7kEc
-	ZqAqxnOSBmiTfOLqdbVpAXFPt57MZN5gZdoeIQEDVxw+wcUdCIpp9rDuHXS5Z/n3qdD+JHPAz6m
-	JZzlnI9kQKBAemh0u2NBCcsj1uicKyOowR7PJoBLhVWqkGhGicVKIdD+/PyjTk+iEd/Te07wwV6
-	/WiJppcWUCylNSMwFSrrlRi3K4r8u4i5WCbNBK4VxbXilL4ohhJNnv80gt71dRZYVpV3V1ZGA+e
-	FYsLEoGuXa1qNZ1Fxl50gKUivwiYEUBpUiZOoKqB00W0ynwNiocOFkKvC3J9iQNpM4+r6E01//P
-	Tg3houx7wy+EA1j6iUOgt8uhIqeOZh1vMBNR9XU4JrfVyEGYgvrA9znSmE7hU7AXHFtZeI5PvHA
-	jr3pNI1uYecRSY3JlxwOL9u7rZfpnObwEl8xeo5A9z6USdT3mvG7mN5aLJndImTqwHLWxksrOw2
-	LLJr7OjHOcFxHDxJa7NHZdLiocJ75bTeGIn/tLjsL8NsqKfSNtl0G4o2UIbT1AM83160MhY6eHh
-	JRrhRMP3fDZB5SJFdHXw9EmffjJhz4nu5onK+19RUiLa+2cu3zMEjdHPdOVEevhqDZ2d
-X-Received: by 2002:a05:693c:414b:20b0:386:a10b:f709 with SMTP id 5a478bee46e88-386a10bf99bmr31871055eec.21.1796078351685;
-        Mon, 30 Nov 2026 14:39:11 -0800 (PST)
-Received: from localhost ([2a00:79e0:2e7c:8:d64c:d468:46b8:64da])
-        by smtp.gmail.com with UTF8SMTPSA id 5a478bee46e88-385672c6f31sm100957931eec.15.2026.11.30.14.39.10
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 14:39:11 -0800 (PST)
-Date: Mon, 30 Nov 2026 14:39:09 -0800
-From: Brian Norris <briannorris@chromium.org>
-To: "Rafael J. Wysocki" <rafael@kernel.org>
-Cc: Linux PM <linux-pm@vger.kernel.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Ulf Hansson <ulf.hansson@oss.qualcomm.com>,
-	Linux Driver Core Development <driver-core@lists.linux.dev>
-Subject: Re: [PATCH v2 4/4] PM: runtime: Update stale pm_runtime_put_sync()
- kerneldoc comment
-Message-ID: <aw37DdotgnnweR5O@google.com>
-References: <4779892.LvFx2qVVIh@rafael.j.wysocki>
- <23323169.EfDdHjke4D@rafael.j.wysocki>
+	by smtp.kernel.org (Postfix) with ESMTPS id 926981F00896;
+	Mon, 30 Nov 2026 22:56:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796079411;
+	bh=xkxv+ie8nE5NNGZ/fVvQDQysnVkkXmZpodsqFsGp1to=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=dTX+5IarnjLbgKDSuLYLcwbpC4Ki2rK/euZ7FXV9UplHnAc1pP/bg/u+YOy+gbWKr
+	 VzHO2Jibhgyxmj9q/az/7novRzgQWEGy69z9AjBJBYKYjG4CItwOgQ3TVKPrZNcjY3
+	 N7DkY8AR0486a9HmVz5dlsjNjnc004l5LHmAfu27kNOGpWu9Sb112TSv/H+FQEdkhY
+	 AicOq1IKXyjEii1QaqHk/obAbWJzMlgTZG3yjP/WkexpN45eoScGF+g6ehxcPchC88
+	 cHa5VAYO5FmHVwQ8WaCGDrMlZo5pZZu1RC1XcZSx7WTWS7CkunwVniXeuKjbZ0s0br
+	 WZn+0FS4QBKmQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1FF994EACE;
+	Mon, 30 Nov 2026 22:56:42 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Date: Tue, 01 Dec 2026 02:56:40 +0400
+Subject: [PATCH] power: supply: ab8500_btemp: cancel the periodic work on
+ unbind
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -97,71 +83,87 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <23323169.EfDdHjke4D@rafael.j.wysocki>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-s2p-d93-v1-1-573698a80884@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqAIBCF4avErBPUQKirRIvUqaaFiVMRSHfPa
+ vnB/14GxkTI0FUZEp7EtIUCVVfgljHMKMgXg5baKKVbwToK3zZilGg9WqeMNFDqmHCi63vqh99
+ 82BXd/s7hvh/+IqIZawAAAA==
+X-Change-ID: 20261129-s2p-d93-a0ebdebc1606
+To: Linus Walleij <linusw@kernel.org>, Sebastian Reichel <sre@kernel.org>, 
+ Arun Murthy <arun.murthy@stericsson.com>, 
+ Anton Vorontsov <anton.vorontsov@linaro.org>
+Cc: linux-pm@vger.kernel.org, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796079401; l=2115;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=K63T2WoTv0/9jzyzTLsDafH+noP3+/KpN9yihJe4WL8=;
+ b=r21Tqd9Ljax8mDA43OqJ5Nm44i3Zc8B2vmc5fETxUffTPmn2ydW0r/k1ENSA0PANEom7a5oYu
+ EL2aza43EpbBrF4oKkvtLBkooq1Ca54N+GhpRhaifPy8exUdXMU/X5k
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Reply-To: arina.kharlamova@mbzuai.ac.ae
+Content-Transfer-Encoding: 7bit
 
-On Tue, Nov 24, 2026 at 04:39:01PM +0100, Rafael J. Wysocki wrote:
-> From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-> 
-> The pm_runtime_put_sync() kerneldoc comment still claims that it does not
-> update the last access time which is not correct any more.  Also the
-> suggestion to use pm_runtime_put_sync_autosuspend() or instead of
-> pm_runtime_put_sync() for devices with autosuspend enabled is outdated.
-> 
-> Make that kerneldoc comment more up to date.
-> 
-> Fixes: 26236a3e8803 ("PM: runtime: Update last_busy before calling rpm_suspend() in rpm_idle()")
-> Reported-by: Brian Norris <briannorris@chromium.org>
-> Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-> ---
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-We're halfway between recommending using the autosuspend() variants, and
-not. e.g., pm_runtime_put_sync_autosuspend() still says, "Prefer this
-API over pm_runtime_put_sync() for devices that use autosuspend", while
-you're (rightfully) changing pm_runtime_put_sync()'s recommendations to
-be a bit weaker. And there's even more in
-Documentation/power/runtime_pm.rst that suggests using the autosuspend()
-variation.
+ab8500_btemp_unbind() destroys btemp_wq while btemp_periodic_work is
+still armed: the work requeues itself on every run, so a timer is
+always pending once bind has started the measurements. When the timer
+fires it queues the work on the destroyed workqueue, and after removal
+of the driver the timer, which is embedded in the freed driver data, is
+still pending.
 
-But that's a larger thing to rework in the docs. We could either wait
-until we remove .runtime_idle() (so there are zero differences), or we
-could start changing recommendations to the rpm_idle()-based helpers
-(since they are a superset of rpm_suspend()-based / *_autosuspend()
-helpers) right now.
+Cancel the periodic work before destroying the workqueue and clear the
+pointer, so that an external power change after unbind does not queue
+on the destroyed workqueue either. A change that races with unbind
+itself is not covered.
 
-This is more a request for input, rather than a request for you to
-change things. Perhaps I can take another pass at the docs, pending your
-input. In any case, this is a fine start IMO:
+Fixes: 1f855824757e ("ab8500-btemp: AB8500 battery temperature driver")
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+---
+Found by checks derived from the spec2patch kernel API specifications,
+with the help of an AI coding assistant (Claude); I reviewed the
+analysis and the fix.
+---
+ drivers/power/supply/ab8500_btemp.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Reviewed-by: Brian Norris <briannorris@chromium.org>
+diff --git a/drivers/power/supply/ab8500_btemp.c b/drivers/power/supply/ab8500_btemp.c
+index ea9dec3135fc..be5118b566fe 100644
+--- a/drivers/power/supply/ab8500_btemp.c
++++ b/drivers/power/supply/ab8500_btemp.c
+@@ -456,7 +456,7 @@ static void ab8500_btemp_periodic(struct ab8500_btemp *di,
+ 	 */
+ 	cancel_delayed_work_sync(&di->btemp_periodic_work);
+ 
+-	if (enable)
++	if (enable && di->btemp_wq)
+ 		queue_delayed_work(di->btemp_wq, &di->btemp_periodic_work, 0);
+ }
+ 
+@@ -675,8 +675,10 @@ static void ab8500_btemp_unbind(struct device *dev, struct device *master,
+ {
+ 	struct ab8500_btemp *di = dev_get_drvdata(dev);
+ 
+-	/* Delete the work queue */
++	/* Stop the periodic measurement and delete the work queue */
++	cancel_delayed_work_sync(&di->btemp_periodic_work);
+ 	destroy_workqueue(di->btemp_wq);
++	di->btemp_wq = NULL;
+ }
+ 
+ static const struct component_ops ab8500_btemp_component_ops = {
 
-> New patch in v2.
-> 
-> ---
->  include/linux/pm_runtime.h | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
-> 
-> diff --git a/include/linux/pm_runtime.h b/include/linux/pm_runtime.h
-> index 7972bfb90d6c..3f593a783e17 100644
-> --- a/include/linux/pm_runtime.h
-> +++ b/include/linux/pm_runtime.h
-> @@ -692,9 +692,9 @@ DEFINE_GUARD_COND(pm_runtime_active_auto, _try_enabled,
->   * Decrement the runtime PM usage counter of @dev. If the counter drops to zero,
->   * synchronously evaluate and trigger idle/suspend handling.
->   *
-> - * Note that this does not update the last access time, but it does respect
-> - * existing autosuspend timers. If @dev uses autosuspend, consider using
-> - * pm_runtime_put_sync_autosuspend() or pm_runtime_put_sync_suspend() instead.
-> + * This updates the last access time and respects existing autosuspend timers.
-> + * If @dev uses autosuspend and respecting its autosuspend delay is not
-> + * desirable, consider using pm_runtime_put_sync_suspend() instead.
->   *
->   * The runtime PM usage counter of @dev remains decremented in all cases, even
->   * if it returns an error code.
-> -- 
-> 2.51.0
-> 
-> 
-> 
-> 
+---
+base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+change-id: 20261129-s2p-d93-a0ebdebc1606
+
+Best regards,
+--  
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+
+
