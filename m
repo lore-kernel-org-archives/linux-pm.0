@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053118;
-	b=QMIHVXycLeFCJKnm7HVpXOR1IPBRiFoaS1N5x7AAoONdFQST12fCPTc5X9y9zumK6aar
-	 FQQRq/cX17j3gwFqXhZcN7dBWsK8Cn/SOGCjMdbdmwbj7scqcQ0cSj+6gj1E5xrk0GO+m
-	 xyG6gG/V+ypYVJ9fhWBklYW/qCnzzT1zYP/XREYD+VBi8DDivQ8G4O+PRQhQ2sJ8YB76F
-	 05Hx0eSjFS2TqI+dWhgUU/mVXZetjTh5yIoBVJXzhs/i+R3LOOef9BI6+f110rzzb8nG7
-	 A7jDCaGvH2gGDuFzExNZHIDK/WxaENuX79MwGeJC2G3EHwHKWbT3nuaiJeMWDUmtkxg==
+	t=1796053154;
+	b=HkhhbRM05ZOi4D4CXp+Gr3wesfW37xQY6MAd5Yn5Yu6J1Kp560gHmkONoYv8hBCG4NL8
+	 8T102xdlNgMwPc0GHNP7a60YtvTSPobEC3SEuv8SbnRA0k00ZcZR10aHphHI67PRFJdtg
+	 EbICvGGK15Or7CgSYJ64YDZY4nnJZArDjReKy7nPrW3xkaL3G/ocbU4JbYdkzTdjHCDIM
+	 UKAn+9powj/aZlJ3Jy5XDEDnMWCAWJire4IAsLLA8dpqX7/etBRaQudQCmhKHktw0aISg
+	 SODP+HoWycZnhDrlUjzBcoXJhuFyKkxPRqm5SMhtkXXGbNcth3fVjCTMxU+YQ93rgPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053154;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:References:Cc:From:In-Reply-To:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=T2fuVj/B2HDwSqRzRQvxDeFl7M4iQDTityfT88Po8D0=;
-	b=C5c24mvZ9H5s9lh0Z8lk+/ZlZPcVyurpfksfvJ0lnJWJk2redb2YvFLX+NDEqHwi6zBP
-	 UY6LsLqdaS/Hn39qRkxQAfo6wYV00tkfLnThz04wzns9h8hmtaJDFcnCN5hzqzVF6Ar5e
-	 gJMZQ/VDIBWL5oYiGx2ZW2SdFbOslAZcPewujarzPxnbCU776OcvEN+nE25E8J1Kn5DBD
-	 lBsEj1lXF7JwCclphCX0aNqVldZmIgDx8Tzy++99qjpnMuUZXyDGmmdD3p3ETLR9efWAj
-	 HAcWbG6QHv2mAbkJTQkdJlSk6hi5u1txlXImENZSA29yUjPPIFl4UYUtJzuWKmqjGEg==
+	bh=DW7AQJii3GeAZ5JunyHqwrIkempFAjf/d23qk1k8CFI=;
+	b=x/AQZQfaITgAG4NiwnyO0WiDeLoTHrRsLoU/80IJe+AQZhqfWBSjU72Woybcevx3DDK+
+	 236Tbl+giDY/q2puAsB3H+d6+4SRsAn+xBoOJQQeLvzLad1ts1iApxYew1fuC+5bKQmIl
+	 d5jkSPK+UJBhsICwjm+PLc4188d7C8tD9tlgL7mIefjdHXnwIyLxdn3BvNJz8r+2rtWjE
+	 rWIJSmI0n79MHE38Uq4UbPICqyZRR9+gLzq294n17A99ILNSsyHRiozWKNs8dU8yTmv6e
+	 13JDF+e8D7Kfn/fOEJnnziuESonEZYEqmHhNnm0b5RjaC0pO3dnnelPf0/4CTsLobpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hv/+q01J";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FT3hVawF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 329D9606A32D;
-	Mon, 30 Nov 2026 15:38:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D959606A31C;
+	Mon, 30 Nov 2026 15:39:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hv/+q01J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 349941F00896;
-	Mon, 30 Nov 2026 15:38:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FT3hVawF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C63E41F00896;
+	Mon, 30 Nov 2026 15:39:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796053118;
-	bh=T2fuVj/B2HDwSqRzRQvxDeFl7M4iQDTityfT88Po8D0=;
-	h=Date:Subject:To:References:Cc:From:In-Reply-To;
-	b=hv/+q01JqpuI1NriXRTv4Z2K/bUDjtLhvKGt0iCm2gJUXOOryj6CEeSouw4iUCRP8
-	 e/sWQ32BHQRnPfdr9D/bvm+8gTD9GEAZTesALP+85Qef6LmcxkyZmyDc3D5nCBkdHY
-	 PMtM2LbqelrSp6peTBVoJv3yzCxF/ZqjUkYWfauRLVvgeS5ck63ntlhHLf13CII5Ps
-	 COGj2iCDkpm/FV17BH7Ckv3WZijOYzXr72chB/cvhhmlMt9WTpyxy6tM7wFIUAy0JU
-	 V7Dits0Q/TAmcyg7YbY9jsiV6hu4i3UwdsWO8vHlTX7cteUGptTgGmUxAMdZhelpaZ
-	 Vk3Ms//6Oo3fg==
-Message-ID: <91c29b1a-0bbb-43bf-b839-b36b580d8f38@kernel.org>
-Date: Mon, 30 Nov 2026 09:38:35 -0600
+	s=k20260515; t=1796053153;
+	bh=DW7AQJii3GeAZ5JunyHqwrIkempFAjf/d23qk1k8CFI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=FT3hVawFsUcvxLVSrlWHsEaC9prJA5QFr5sGSZGQfjZ8WMc4ldKHA76GyxNIiSTJr
+	 5P9HlPtWo3OS4n5L4wywXQSKrZVgtWh4/O6LM154mMmGKL+oUw7LnzzipJSoV1iCx7
+	 iYpWK4DUk/L5ScfvVdUJFAGe+87XOIhwokzB3r8m9eYObeQqkHITs2T2r1dndNQstH
+	 PaFKBz6QgdpcPCbQC0wQq5GxtaABpt1KfkEmKmQL50rFbMgnDiWEmE2oFoHq6JIfjc
+	 y4M/weaBTpknF/KJJ4ez0V4kZvTX2NfMAnY95Atut8naIk10ixP/vxtzCZOWwWhhNF
+	 qhQbOWR9dyklQ==
+Message-ID: <5519c657-b4c8-4e9a-9300-05053b92948d@kernel.org>
+Date: Mon, 30 Nov 2026 09:39:10 -0600
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -52,66 +52,79 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/3] cpufreq: amd-pstate: Finalize prefcore before
- registration
+Subject: Re: [PATCH v2 3/3] platform/x86/amd: hfi: Stand down when amd-pstate
+ CAS is active
 Content-Language: en-US
-To: Vishal Badole <Vishal.Badole@amd.com>
-References: <20261125172031.741740-1-Vishal.Badole@amd.com>
- <20261125172031.741740-2-Vishal.Badole@amd.com>
+To: Vishal Badole <Vishal.Badole@amd.com>,
+ Krishnamoorthi M <krishnamoorthi.m@amd.com>
 Cc: ray.huang@amd.com, rafael@kernel.org, viresh.kumar@linaro.org,
  perry.yuan@amd.com, kprateek.nayak@amd.com, hansg@kernel.org,
  ilpo.jarvinen@linux.intel.com, platform-driver-x86@vger.kernel.org,
  linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261125172031.741740-1-Vishal.Badole@amd.com>
+ <20261125172031.741740-4-Vishal.Badole@amd.com>
 From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <20261125172031.741740-2-Vishal.Badole@amd.com>
+In-Reply-To: <20261125172031.741740-4-Vishal.Badole@amd.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
 On 11/25/26 11:20, Vishal Badole wrote:
-> The choice between amd-hfi and preferred-core scheduling applies to the
-> whole system. However, the HFI check currently runs during per-CPU
-> initialization and clears the global amd_pstate_prefcore flag.
+> From: Krishnamoorthi M <krishnamoorthi.m@amd.com>
 > 
-> Move the check to amd_pstate_init(), after preferred-core detection and
-> before driver registration.
+> When amd-pstate CAS is active, it takes ownership of per-CPU capacity
+> values that the scheduler uses to distinguish performance and efficiency
+> cores. amd-hfi manages the same scheduler state through its ranking
+> mechanism. Running both simultaneously would cause them to overwrite
+> each other's settings, leading to unpredictable task placement on hybrid
+> platforms.
 > 
+> Avoid loading amd-hfi if CAS is enabled. Defer HFI driver initialization
+> to a late initcall so amd-pstate completes initialization before HFI
+> checks whether CAS is active.
+> 
+> Signed-off-by: Krishnamoorthi M <krishnamoorthi.m@amd.com>
 > Signed-off-by: Vishal Badole <Vishal.Badole@amd.com>
 
 Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
 
 > ---
->   drivers/cpufreq/amd-pstate.c | 11 ++++-------
->   1 file changed, 4 insertions(+), 7 deletions(-)
+>   drivers/platform/x86/amd/hfi/hfi.c | 9 ++++++++-
+>   1 file changed, 8 insertions(+), 1 deletion(-)
 > 
-> diff --git a/drivers/cpufreq/amd-pstate.c b/drivers/cpufreq/amd-pstate.c
-> index 4bedfbfc18b66..3e0308f644778 100644
-> --- a/drivers/cpufreq/amd-pstate.c
-> +++ b/drivers/cpufreq/amd-pstate.c
-> @@ -956,13 +956,6 @@ static void amd_pstate_init_prefcore(struct amd_cpudata *cpudata)
->   	if (!amd_pstate_prefcore)
->   		return;
+> diff --git a/drivers/platform/x86/amd/hfi/hfi.c b/drivers/platform/x86/amd/hfi/hfi.c
+> index 86a7f4332c35a..73e53203a838c 100644
+> --- a/drivers/platform/x86/amd/hfi/hfi.c
+> +++ b/drivers/platform/x86/amd/hfi/hfi.c
+> @@ -27,6 +27,7 @@
+>   #include <linux/topology.h>
+>   #include <linux/workqueue.h>
 >   
-> -	/* should use amd-hfi instead */
-> -	if (cpu_feature_enabled(X86_FEATURE_AMD_WORKLOAD_CLASS) &&
-> -	    IS_ENABLED(CONFIG_AMD_HFI)) {
-> -		amd_pstate_prefcore = false;
-> -		return;
-> -	}
-> -
->   	cpudata->hw_prefcore = true;
+> +#include <asm/amd/amd-pstate.h>
+>   #include <asm/cpu_device_id.h>
 >   
->   	/* Priorities must be initialized before ITMT support can be toggled on. */
-> @@ -2438,6 +2431,10 @@ static int __init amd_pstate_init(void)
->   			return ret;
->   	}
+>   #include <acpi/pcc.h>
+> @@ -536,6 +537,12 @@ static int __init amd_hfi_init(void)
+>   	    !cpu_feature_enabled(X86_FEATURE_AMD_WORKLOAD_CLASS))
+>   		return -ENODEV;
 >   
-> +	if (cpu_feature_enabled(X86_FEATURE_AMD_WORKLOAD_CLASS) &&
-> +	    IS_ENABLED(CONFIG_AMD_HFI))
-> +		amd_pstate_prefcore = false;
+> +	/* amd-pstate CAS owns heterogeneous core scheduling when enabled. */
+> +	if (amd_pstate_cas_active()) {
+> +		pr_debug("amd-pstate CAS is active, not loading amd-hfi\n");
+> +		return -ENODEV;
+> +	}
 > +
->   	ret = amd_pstate_register_driver(cppc_state);
->   	if (ret) {
->   		pr_err("failed to register with return %d\n", ret);
+>   	ret = platform_driver_register(&amd_hfi_driver);
+>   	if (ret)
+>   		pr_err("failed to register HFI driver\n");
+> @@ -547,7 +554,7 @@ static __exit void amd_hfi_exit(void)
+>   {
+>   	platform_driver_unregister(&amd_hfi_driver);
+>   }
+> -module_init(amd_hfi_init);
+> +late_initcall(amd_hfi_init);
+>   module_exit(amd_hfi_exit);
+>   
+>   MODULE_LICENSE("GPL");
 
