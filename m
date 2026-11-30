@@ -1,47 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041010;
-	b=gzH0x00hnKgoofn8wZwq1u9YiXqA4tLN5Wt1l8Y7ViboadicmOHYz1aitmtXfQR8tOjX
-	 PyD0HoZ/XzuROylUwBZk4uaf8ILfxdFGSjvtC+U6553pes5e9wO5FuvSDgjv45AgH3ZCl
-	 GhwTeva5LxY8uxTG2IiikKWjXhbMdGOCqfURurSnV8P0o0YJZegxE7Xe47n+6bQM56cU1
-	 vKDeR+XkHtkmk/UkTlMleCx0BpBMQ6E9GOQAsaUsJrqItpSwAeNop/doflm9V/O9UDE1p
-	 hqKEbLDLfdXv7eARi8ZWULabH25AtvKm65+MUggGDf1fJD106uglmsi3YMl/C6vFDZQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041010;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=f8DsXOfw1utExqL4i4WMZX/bNPxZxlGbL93JzcMT8Bg=;
-	b=Ctq7Nlck+YwVmhVXE1rpPOdADVD8XlV5MlmJsQ9Wod1rv8tGHHAKl6dfWvavH4SCQZNX
-	 2RY0Iloq7qGhpd+QEfcb1SUv6cihrSzW4ZACXGaaCAXLS4fmDu8db8MHtqL6m+xwDST0z
-	 EzmjS/mhhfAamp7yK/GF7QPUdfMsS9tRfljiMDwGTCyeAk8f22MijdVGvndzJYjMHC7BL
-	 U08Bxl+q6YpDpCBwstGsaqrLN/7lUXgvDG5JyjhHIDVO6a3MCUFtTE1bakeGHgXpPolmT
-	 X1OajOyRc0P4GWbDJyZJm/v4iJ1PzNKnP12tG4qgev06AC24mZneYCggmQD6eyah/Hw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PG3VOPfk;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796041199;
+	b=1m0gdz880Ayb/U5IKnx2r4EPgNhrNni5iCUupcfH0ZTMfJJqPiwWMdVBQH/Cv9lrdZYU
+	 MxQWWj1JYfDbDS+6+U4Y94MktS28nSLKxPqu+uHcAK7SXvqO7xW1/4+ZmR8J7J7pmAXEk
+	 4B/QS4ZYjFvmr/LmzC86FP8a41Id4Abn37za19muYCIZQW5ZvRIvWLupjNnnfF/DNTUjq
+	 7VNkr4g5+St4KRhTxXFPPfc78wEMp9fWQGCu8VnoTycQjrSSzDJset9D/CQCbC2KOSP7t
+	 A/Xzp9TAr3QGPg1XWhz78/CNgI9bRnIgFmxjSYCT98NGArskOMe0jS+rfJ6Fr0WIOow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041199;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/nSwaHAmT67r3prOOGPmyWSaJ5ANjPB/KX3/XHK2bks=;
+	b=t3n+/7bsNS0iRDG0cQzvw+S7rG9sNMfj74pxnLSaZehRMGQDO+qMnGSVyBgbT03rkQZk
+	 FZf5IG1bwTRbAIfMa7yYhlhxtnef3emVPINr7ZAZk7XRE6NHboEQZzpRm1J+U8y06ioNY
+	 6brla/AYCnsQUZM1ShpaP21/nuRlin5HsjGewwbQmenUzWuzWT3le/AfsEqDQqu2wBboB
+	 bT2HG8tvHFU2v3Oow80ZBnfIBAEEZp9VrS6pgfsHjxf+WW8eD2s1mQD0EJpAYkEC3mjwd
+	 cDLlRuR2e4cfynz6o12Br6CITC333vkNsEqkjZUeom6ab0KOwmCfCUTedvAYh8jHPww==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MLP56k+2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B683C606A31C;
-	Mon, 30 Nov 2026 12:16:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C54F606A32E;
+	Mon, 30 Nov 2026 12:19:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PG3VOPfk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FDC61F000C1;
-	Mon, 30 Nov 2026 12:16:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MLP56k+2
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796041199;
+	b=0ugUU9mQAbbscqCOUFU0MRDyedxA0Y/1pmfwd2tgSkBWrKaRXYkI4W7LojrVEKLq7JYx
+	 I89aWYcxdwoVqKhOx74Jq6Qx3Ul6YOz27sC7XCdOD1hEdX3SMHG4KmKXNT5Me82ei+fNf
+	 RF6DdUYUiedM5lplQWkYTmRNHCq+uWish+Bh42vc0WHKVUwoWIHCq1EdBUAvEJy2wl/0i
+	 amZV5RGGSY+LEpwz1wfkdvwnBOeyOTvVF8u+0+Re7mQL373Z8bKnLtOCgawEeRaYobkBj
+	 FyFo4mBLePWXlOeWGDgcsJCRISKktlKf01aKi9FjuuYRUyneiLWPRQyKZJbZBME6c6Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796041199;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/nSwaHAmT67r3prOOGPmyWSaJ5ANjPB/KX3/XHK2bks=;
+	b=PspgGYLpsUF+zIWj1WFqNSxqBVbyK2DeUEui+JbhUpRuhu72vqB51i11IjFCP7+pNIcN
+	 CxjcverWhCSkW5CHSWxxaAJO29h/iUJhyU8lY3ixULOQPK+NG5boooOCpMogcGguzIFY/
+	 +W1jSjmYLNkpwzM6XvjFSNcAHLjWwwGOr/gtmX/08WcsixhJnHL16sKqXiDtmlsQM2lU0
+	 hbtCN6mjG+nBWDgPvZ3QejniLNZP46+YuTHhjvPw47zUDZrz+wQPM60/SbPTQzMwnvqJf
+	 qxU0CIdXddEsw+SkoNSzVGcrDqNUXYFxUSfn75rAvB3oLnq4Z02qb1nEIznBa8LtbKw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 401C11F0089F;
+	Mon, 30 Nov 2026 12:19:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796041010;
-	bh=f8DsXOfw1utExqL4i4WMZX/bNPxZxlGbL93JzcMT8Bg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=PG3VOPfkFXss8sBt8IclKKwzfWl4iyTFYm7neNHA7pMOHwjR9UH82WuwGdKIAnLbw
-	 c3fBwbp+QLxRM9SQ4xrVhsYhbL8t3XgRwI2pGDy2cGP0FaS9apFMlH+uIr4z7h3zGa
-	 u16VCeOMvkqOV+DjivQl3g5MOUXgVozrpdB+xkjeDMtG3jtEI3FJhY1tamXFodxLvM
-	 4YPbAFeHMF1EFpoVQ4iJ39jUXEBGwNQCOrS9hE/AVl8BG8Gq2BEFJFhktmt9CP1FrC
-	 5ttkNCH4KO8mNdZeKhuhEH4P+OCEebLvJZy+LnWbdHFyMUxsjuGAJCl9Oc1BoYT8bz
-	 U+tNBN/IqGmkA==
-Message-ID: <9669aac1-da2d-4125-899e-35f2d93bad03@kernel.org>
-Date: Mon, 30 Nov 2026 12:16:44 +0000
+	s=k20260515; t=1796041199;
+	bh=/nSwaHAmT67r3prOOGPmyWSaJ5ANjPB/KX3/XHK2bks=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=MLP56k+2+umd3j6s1/UVaExhyCiM2BW5brglrxJyvNynkjBRaH63wbS+eGy5zJdMQ
+	 lUuFQDDP41JqpPu6OC/6Yk1Ed1AZiqK8563fwkBt1p15+1UqgzbdhQnec6pOxq+Lsf
+	 sNtJ4OQpFUv2hH62fByraTL2gFDQzL3z+ivhIhQmGkE+owBTg80H+73xACyNJV5Kdh
+	 7o38qSH4bYO/RO/Vyv/Sb5XYMAAihB/Zh6SM+NbQc3wbOLSwSGNgdODPOWti4h+XVA
+	 o6UzTrybVwErKH8xbY5VCzVThP9NdbFJPSmt+5A2r1xB2FaFnlO6QvwlHz8PWm3YFv
+	 HAY2cNwLQg+6w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C295F4E837;
+	Mon, 30 Nov 2026 12:19:47 +0000 (UTC)
+From: Manivannan Sadhasivam via B4 Relay <devnull+manivannan.sadhasivam.oss.qualcomm.com@kernel.org>
+Date: Mon, 30 Nov 2026 17:49:43 +0530
+Subject: [PATCH v2 4/5] Bluetooth: hci_qca: Drop serdev based M.2 power
+ sequencing code
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -51,95 +83,155 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 04/10] media: qcom: cam-icc: add the Titan camera NoC
- driver
-To: Atanas Filipov <atanas.filipov@oss.qualcomm.com>, djakov@kernel.org,
- linux-pm@vger.kernel.org, linux-media@vger.kernel.org
-Cc: mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
- abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, loic.poulain@oss.qualcomm.com,
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Prashant Shrotriya <pshrotri@qti.qualcomm.com>,
- Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
- Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
-References: <20261130104955.1288089-1-atanas.filipov@oss.qualcomm.com>
- <LeF5wj9mAGV9qktTGcFFg-rJ34vOamHo8dhvBjPSZ0bwETp_iXk-wstd0s5nBq40ORj1Q_Jt7hMFeeIGL56xkg==@protonmail.internalid>
- <20261130104955.1288089-5-atanas.filipov@oss.qualcomm.com>
-From: Bryan O'Donoghue <bod@kernel.org>
-Content-Language: en-GB
-Autocrypt: addr=bod@kernel.org; keydata=
- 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
-In-Reply-To: <20261130104955.1288089-5-atanas.filipov@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261130-pci-m2-bt-rework-v2-4-922fcad88987@oss.qualcomm.com>
+References: <20261130-pci-m2-bt-rework-v2-0-922fcad88987@oss.qualcomm.com>
+In-Reply-To: <20261130-pci-m2-bt-rework-v2-0-922fcad88987@oss.qualcomm.com>
+To: Marcel Holtmann <marcel@holtmann.org>, 
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
+ Bartosz Golaszewski <brgl@kernel.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Song Xue <song.xue_1@nxp.com>, 
+ Alex Zhou <alex.zhou@nxp.com>, Amitkumar Karwar <amitkumar.karwar@nxp.com>, 
+ Neeraj Kale <neeraj.sanjaykale@nxp.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-kernel@vger.kernel.org, linux-bluetooth@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org, 
+ linux-pm@vger.kernel.org, Wei Deng <wei.deng@oss.qualcomm.com>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Rahul Samana <rahul.samana@oss.qualcomm.com>, 
+ Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3803;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=RZnU/JuDugSA8WpMa/BKiD9x2d+BJwtM5xDQC/d/FBU=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrDWngjglSZ3ODrojoZvMcfp1FrMrLsXd3IVIcB
+ u0ZzD0qGcuJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaw1p4AAKCRBVnxHm/pHO
+ 9RlQB/9SQDR1sWDJAI/UjsXmkzIQDTMY8MrJugtAWLgrQryArdYc/0WEhFgcrxVRUmHlQh7UB6V
+ sD29kwy3ifwqSE3W4DdyYZd9nc7vYq88R7aVpAEL2+WpXTE/2kWDZtc9d9dsGvgVTTPMZKQsiI0
+ HWd4xvU6qcHvLD9P7lYIvf53jaxlH4bh60+7d3m4OyvkgPSePFhx7yjrOl3IQ1N1/g7JUN3dAxl
+ CN3yTtsoRv+mTqoUz2op/p7DsNL7Ei92nn0OZig+CsMjpx9oCWvPMJ4ZPVls+a6bmszISVEirEa
+ uGi+/HJGZ3D1pOj8xfz7Ru9lKV5C9SoiPoD0AC13Ga1cJ+4/
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
+X-Endpoint-Received: by B4 Relay for
+ manivannan.sadhasivam@oss.qualcomm.com/default with auth_id=461
+X-Original-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Reply-To: manivannan.sadhasivam@oss.qualcomm.com
 Content-Transfer-Encoding: 7bit
 
-On 30/11/2026 10:49, Atanas Filipov wrote:
-> Add an interconnect provider for the Titan camera NoC. CAMSS blocks
-> vote bandwidth on their camera NoC port to DDR and on the camera AHB
-> path. The driver sets the camera NoC AXI and AHB clock rates from the
-> aggregated votes, and the rail level through an OPP table.
-> 
-> On every runtime resume the driver writes the static QoS settings and
-> enables the camera NoC error interrupt.
-> 
-> Signed-off-by: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
-> ---
->   drivers/media/platform/qcom/Kconfig           |   1 +
->   drivers/media/platform/qcom/Makefile          |   1 +
->   drivers/media/platform/qcom/cam-icc/Kconfig   |  14 +
->   drivers/media/platform/qcom/cam-icc/Makefile  |   4 +
->   .../platform/qcom/cam-icc/qcom-cam-icc-core.c | 635 ++++++++++++++++++
->   .../platform/qcom/cam-icc/qcom-cam-icc-core.h | 142 +++
-Quick query on this design. I thought you Gjorgji and Dmitry had agreed 
-on implementing this as part of CAMCC somehow ?
+From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-I guess the conclusion here is that's not possible / undesirable. That 
-said looking at the volume of code here I don't think it should go into 
-a clock controller.
+Bluetooth interface in M.2 modules is now enumerated using an auxiliary
+device instead of serdev. The power sequencing driver now allocates an
+auxiliary device for the Bluetooth interface whenever a compatible
+M.2 module shows up over PCIe. And the auxiliary device gets bind to this
+hci_qca driver using the existing auxiliary driver matching logic.
 
+Earlier the same modules were brought up by fabricating a bluetooth
+node under the UART controller, so that the serdev bus matched this
+driver, and qca_serdev_probe grabbed the "uart" sequencer when the M.2
+connector was reachable over the OF graph. That node is no longer
+created, so the serdev driver never binds for an M.2 module.
+
+Hence, remove the serdev based M.2 power sequencing code.
+
+Tested-by: Wei Deng <wei.deng@oss.qualcomm.com> # QCC2072 over UART
+Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 ---
-bod
+ drivers/bluetooth/hci_qca.c | 56 ---------------------------------------------
+ 1 file changed, 56 deletions(-)
+
+diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
+index 1212520ab6f0..7599ead74287 100644
+--- a/drivers/bluetooth/hci_qca.c
++++ b/drivers/bluetooth/hci_qca.c
+@@ -26,7 +26,6 @@
+ #include <linux/gpio/consumer.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+-#include <linux/of_graph.h>
+ #include <linux/acpi.h>
+ #include <linux/platform_device.h>
+ #include <linux/pwrseq/consumer.h>
+@@ -2429,49 +2428,6 @@ static int qca_init_regulators(struct qca_serdev *qcadev,
+ 	return 0;
+ }
+ 
+-/*
+- * A BT device attached through an M.2 Key E connector is described by an OF
+- * graph link from the serdev controller to the connector node. Resolve the
+- * remote endpoint instead of merely testing for the presence of a local
+- * 'port', as some device trees carry an unconnected port anchor which must
+- * not be mistaken for an M.2 connector.
+- */
+-static bool qca_serdev_is_m2(struct serdev_device *serdev)
+-{
+-	struct device_node *connector __free(device_node) =
+-		of_graph_get_remote_node(dev_of_node(&serdev->ctrl->dev), 0, 0);
+-
+-	return !!connector;
+-}
+-
+-static void qca_serdev_put_pwrseq(void *data)
+-{
+-	pwrseq_put(data);
+-}
+-
+-static int qca_serdev_get_m2_pwrseq(struct qca_serdev *qcadev)
+-{
+-	struct serdev_device *serdev = qcadev->serdev_hu.serdev;
+-	struct pwrseq_desc *pwrseq;
+-
+-	if (!qca_serdev_is_m2(serdev))
+-		return 0;
+-
+-	/* The pwrseq is looked up on the serdev controller (which holds the
+-	 * OF graph to the M.2 connector), but its lifetime must follow this
+-	 * serdev consumer device, not the controller. So acquire it with the
+-	 * non-devres pwrseq_get() and release it via a devres action bound to
+-	 * &serdev->dev instead of using devm_pwrseq_get(&serdev->ctrl->dev).
+-	 */
+-	pwrseq = pwrseq_get(&serdev->ctrl->dev, "uart");
+-	if (IS_ERR(pwrseq))
+-		return PTR_ERR(pwrseq);
+-
+-	qcadev->pwrseq = pwrseq;
+-
+-	return devm_add_action_or_reset(&serdev->dev, qca_serdev_put_pwrseq, pwrseq);
+-}
+-
+ static int qca_serdev_probe(struct serdev_device *serdev)
+ {
+ 	struct qca_serdev *qcadev;
+@@ -2502,17 +2458,6 @@ static int qca_serdev_probe(struct serdev_device *serdev)
+ 	else
+ 		qcadev->btsoc_type = QCA_ROME;
+ 
+-	err = qca_serdev_get_m2_pwrseq(qcadev);
+-	if (err)
+-		return err;
+-
+-	/*
+-	 * A module behind a connector is powered entirely by the
+-	 * connector's power sequencer.
+-	 */
+-	if (qcadev->pwrseq)
+-		goto power_ctrl_done;
+-
+ 	switch (qcadev->btsoc_type) {
+ 	case QCA_WCN3950:
+ 	case QCA_WCN3988:
+@@ -2613,7 +2558,6 @@ static int qca_serdev_probe(struct serdev_device *serdev)
+ 		}
+ 	}
+ 
+-power_ctrl_done:
+ 	if (qcadev->pwrseq) {
+ 		bt_en_available = pwrseq_is_controllable(qcadev->pwrseq);
+ 		if (!bt_en_available) {
+
+-- 
+2.53.0
+
+
