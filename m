@@ -1,79 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074107;
-	b=CydEhPWPlbeFnvwrK0Pn9kKhs7GE+dQeUMxxYEUZQEoDAIEbutn3DBbgGKJdSN0u+lvI
-	 0n8+yIVQqvffLvfs1nP6eCDuWuY5+yw2MOpgSAZcWY9kz+V3JBRYonqtserRglnJ4lpOb
-	 HE6psdJUu24sYlTNArkjfhlGkBTB7sUK7InDUOwAubFtT7cQdBHZAefYauXr31euVvva6
-	 sl/vD75uiF7XQixbAeP0B9fVk7sHeOxyiQzCrIhXx5DYHMB8HvDY1C1tkKbWN3m13Nx/u
-	 vMsIQYZdXsvWjyjZa1s5l8lpwGu64mGdpxKkIfc9outrwr7dOp+QBQiSRBWDsUwxzig==
+	t=1796074673;
+	b=v+2d3qjlYofukZk+onny4e0xMsxJRhoKJuYLQitRdYpBP41HuWLvFLEXr6Qy7B6pFnx6
+	 c8FFKyn2gpNrSRrUAySoFwnoMluOu1LOhnXdMfSNON8PuPewSy57xUVfKH1sSpZY6LIZX
+	 A+DShVdCMX1i6v1/3cjdm8b6pGNbjnlk7tsaO6w80DTX7vmksmIR1dtxGke0TxRxGvBIc
+	 HdnP24cfPU7L84ko8bfQ5wjoYr8KHAZyfnJB62clpNFv43p7Zifqxc3ThFqsTxBEP6am4
+	 exOTz517uGiarUpQ2D05gwRVR2N/PqgWQUTRmAT4CA9KvBARu//hxM0bTCeFyCJ41LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074107;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=R8yRbRTZ8rjmc9uvJYaM++18IkxyKLhgozqMUzh3rVc=;
-	b=37MtRXv7ymBDJG6ZJZO7+g9Pl8CY3enrMGYCaNnzHjJyVC3SsgXEZDm6lVU7xOaIf7FE
-	 NxzivikVGEMsdCOmMo2qwHGZ/rAuzqrM+ADi0kVXptoQKb8tYKm7Wj+/l61nMxMdExxEK
-	 lh6V3ZjmA9aupij9A99O69AwnLyUiKVbpYhzY7UA7NKH3npwp6CNqK9hYwmxndl7KrUuH
-	 d5Qj+BN2tugRhQKjilvWe3c0JTz8afikYylhroYFLfnwQUF0nlfdrUgOQ6/gtynZ4nis8
-	 Sdb/9/FdwZKBa0IufPvSMb0RaGJLhD5w+rtyvqTRCY68/xIRm2TK4t/V+DGwrdG/UPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796074673;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=jnW/D4uqqVrrPAuwQjLFJ2n1KV6MvoY3sQ37ugxKyvU=;
+	b=Rqw+U0ErRL27ROhSW8eZcy7YFfhIuHHmWZI0W7uRh7MKYCXgxcaYvVYt1VuXEmCKErVb
+	 2NcXOCkv8y4nId/lP8z4CO37t+ZGnXcCXUXrKbJ7w3+PowQykjGuuQgLpwvsIvgSvqrHT
+	 +TpP+CkRED+31l9AtByDRVxGO3aQT2F6tE2PlTlUhZoL2KWT9Jrkfgw65VXU1UYjTkEbJ
+	 WXLTo/us/oaYKkM2lF7gjyJ73xNSLJYH9H7beIhi3o7wBL12hPvVljm89PV2wMYj6ee1s
+	 RoGUntMThqEUKmF5sfRmxW//y5P2aKBv2qsJ6SL1JP2bGKmsHvgc+d6g3WNuV5yEOkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L4qbC5Yk;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=xpX6ZkeY;
+	arc=none smtp.remote-ip=195.10.208.52
+Received: from mout-b-203.mailbox.org (mout-b-203.mailbox.org [195.10.208.52])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F7E606A31A
-	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 21:28:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6F7E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C1AC606A320;
+	Mon, 30 Nov 2026 21:37:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C1AC606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L4qbC5Yk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796074107; x=1827610107;
-  h=message-id:subject:from:to:cc:date:in-reply-to:
-   references:content-transfer-encoding:mime-version;
-  bh=R8yRbRTZ8rjmc9uvJYaM++18IkxyKLhgozqMUzh3rVc=;
-  b=L4qbC5YkrFyk3QkU5HAsWrHqSoMGfP6ERufr9FG500rHMDqYZ8bVLLre
-   gW+dxqN7phOLKY0i5HoEZPHD7KlvhwX/82S9eqcXKNYb1fOC37WxnDswl
-   eU7NXyi6rhFIkgJGWC/8D6MmsnEDI2IcuZvnjshQZbhheEgmDBAv37MfZ
-   7wNqRPfkxdv7bhRdtD8ulrbEVqJRR2dN+g3vHUwjfMKOS2CWRf9CAKuQa
-   QLXyo2UrOBPL8EBnVfSEZPYr086u0eWHFsI4g9UMDKWVJU9Ad75moGEuO
-   4CS0z9lgO9+mnf/eHY4tTI156e8+liX7kCAGzqif+tLXj4w9j/FSIc8AH
-   Q==;
-X-CSE-ConnectionGUID: pfoG06W0QHK1EySBZ/He6A==
-X-CSE-MsgGUID: DyUBUmJ3Q0OoKPgD3hsufQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4809457"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4809457"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 13:28:27 -0800
-X-CSE-ConnectionGUID: wQj7uRgjQn+zUjVRHJ+NiQ==
-X-CSE-MsgGUID: vU1Bi6l6Q/KLpA0yabtQ+Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13221994"
-Received: from cooperst-gp49.amr.corp.intel.com (HELO [10.124.221.148]) ([10.124.221.148])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 13:28:25 -0800
-Message-ID: <f849fe27ad90d3d3adac9b97544a305f2f102027.camel@linux.intel.com>
-Subject: Re: TCC cooling on Meteorlake
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-To: Dennis Chen <dechen@redhat.com>, Zhang Rui <rui.zhang@intel.com>
-Cc: linux-pm@vger.kernel.org, "Rafael J . Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>
-Date: Mon, 30 Nov 2026 13:28:25 -0800
-In-Reply-To: <20261130203550.81057-1-dechen@redhat.com>
-References: <17a637f633a7560ca87d7461fc56632e5f9e41cc.camel@intel.com>
-	 <20261130203550.81057-1-dechen@redhat.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=xpX6ZkeY
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA512)
+	(No client certificate requested)
+	by mout-b-203.mailbox.org (Postfix) with ESMTPS id 4jdcnR6PtRzLlyd;
+	Mon, 30 Nov 2026 22:37:47 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796074667;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=jnW/D4uqqVrrPAuwQjLFJ2n1KV6MvoY3sQ37ugxKyvU=;
+	b=xpX6ZkeYwQ0DxE5QGuq5JVs+W62nP7LeEAx/Q92d8s9+nIu2W5nwP01HOOGq48VR122ZVt
+	jVl7dwM6Bcv08vfPAD5JROOUp/g6KJn/C+ozTCJ6O61/Nv1KnywIy1HU3ACHZWQNsRNKg9
+	VJeoA5YJUHJGhxIoksC0IBI0V+ms0yI1DsbTOIf5DxSW1haPBaCpDKjncmU3yLYeZdKwcw
+	be/zdpTjhkfds+TthJ320LM6FtlvwBf/RKfbXVeAHbSw/dua2h0UnCfQuxVrl5ay9rq6O3
+	2QMjGP5teadL1G6k1sGGl3cW7ErbmBojXlUcCoJcWFeWVHgIcPhbZ7dWPrTfzA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+From: Antonio Quartulli <antonio@mandelbit.com>
+To: intel-wired-lan@lists.osuosl.org
+Cc: Antonio Quartulli <antonio@mandelbit.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Janis Edvarts Lacis <janislacis06@gmail.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
+	Kurt Kanzenbach <kurt@linutronix.de>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Joe Damato <joe@dama.to>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Sven Auhagen <sven.auhagen@voleatech.de>,
+	netdev@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net v6 1/7] igb: don't wait for RTNL when runtime suspending
+Date: Mon, 30 Nov 2026 22:37:31 +0100
+Message-ID: <20261130213740.3323814-2-antonio@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130213740.3323814-1-antonio@mandelbit.com>
+References: <20261130213740.3323814-1-antonio@mandelbit.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,27 +97,110 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jdcnR6PtRzLlyd
 
-Hi Dennis,
+The PM core marks the device as suspending before calling
+igb_runtime_suspend(), which takes RTNL. An RTNL holder that resumes the
+device meanwhile, e.g. ethtool, igb_open() or igb_close(), waits for the
+suspend to end, and the suspend waits for RTNL: both hang, with RTNL
+taken.
 
-On Mon, 2026-11-30 at 15:35 -0500, Dennis Chen wrote:
-> Hi,
->=20
-> Since this thread was posted, ARL/WCL/PTL/NVL IDs were added but MTL
-> and
-> LNL still have no entries.
->=20
-> Is there a technical reason to keep MTL and LNL out, or did those two
-> entries just fall through the cracks?
-This is the case. Feel free to submit.
+The suspend still needs RTNL, as it closes the interface and frees the
+queues. When runtime suspending, only try to take it, and return -EBUSY
+if it's taken, which keeps the device active. Retry from a work item:
+resuming and releasing the device schedules a new suspend if the link
+is still down.
 
-Thanks,
-Srinivas
+Fixes: 9474933caf21 ("igb: close/suspend race in netif_device_detach")
+Cc: stable@vger.kernel.org
+Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
+---
+v6: new patch (Sashiko)
 
->=20
-> I have LNL systems that I can test patches on if that helps.
->=20
-> Thanks,
->=20
-> Dennis Chen
->=20
+ drivers/net/ethernet/intel/igb/igb.h      |  1 +
+ drivers/net/ethernet/intel/igb/igb_main.c | 28 ++++++++++++++++++++++-
+ 2 files changed, 28 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/ethernet/intel/igb/igb.h b/drivers/net/ethernet/intel/igb/igb.h
+index 8c9b020..4250b4d 100644
+--- a/drivers/net/ethernet/intel/igb/igb.h
++++ b/drivers/net/ethernet/intel/igb/igb.h
+@@ -586,6 +586,7 @@ struct igb_adapter {
+ 
+ 	struct work_struct reset_task;
+ 	struct work_struct watchdog_task;
++	struct work_struct rpm_retry_task;
+ 	bool fc_autoneg;
+ 	u8  tx_timeout_factor;
+ 	struct timer_list blink_timer;
+diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+index d4a897a..fffcb31 100644
+--- a/drivers/net/ethernet/intel/igb/igb_main.c
++++ b/drivers/net/ethernet/intel/igb/igb_main.c
+@@ -119,6 +119,7 @@ static void igb_set_rx_mode(struct net_device *);
+ static void igb_update_phy_info(struct timer_list *);
+ static void igb_watchdog(struct timer_list *);
+ static void igb_watchdog_task(struct work_struct *);
++static void igb_rpm_retry_task(struct work_struct *);
+ static netdev_tx_t igb_xmit_frame(struct sk_buff *skb, struct net_device *);
+ static void igb_get_stats64(struct net_device *dev,
+ 			    struct rtnl_link_stats64 *stats);
+@@ -3426,6 +3427,7 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 
+ 	INIT_WORK(&adapter->reset_task, igb_reset_task);
+ 	INIT_WORK(&adapter->watchdog_task, igb_watchdog_task);
++	INIT_WORK(&adapter->rpm_retry_task, igb_rpm_retry_task);
+ 
+ 	/* Initialize link properties that are user-changeable */
+ 	adapter->fc_autoneg = true;
+@@ -3889,6 +3891,7 @@ static void igb_remove(struct pci_dev *pdev)
+ 
+ 	cancel_work_sync(&adapter->reset_task);
+ 	cancel_work_sync(&adapter->watchdog_task);
++	cancel_work_sync(&adapter->rpm_retry_task);
+ 
+ #ifdef CONFIG_IGB_DCA
+ 	if (adapter->flags & IGB_FLAG_DCA_ENABLED) {
+@@ -9501,7 +9504,18 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
+ 	u32 wufc = runtime ? E1000_WUFC_LNKC : adapter->wol;
+ 	bool wake;
+ 
+-	rtnl_lock();
++	/* The PM core marks the device as suspending before a runtime
++	 * suspend, and an RTNL holder resuming it meanwhile (e.g. ethtool)
++	 * waits for the suspend to end: waiting for RTNL here would deadlock.
++	 * Only try to take it: -EBUSY keeps the device active, and
++	 * igb_rpm_retry_task() schedules a new suspend.
++	 */
++	if (!runtime) {
++		rtnl_lock();
++	} else if (!rtnl_trylock()) {
++		schedule_work(&adapter->rpm_retry_task);
++		return -EBUSY;
++	}
+ 	netif_device_detach(netdev);
+ 
+ 	if (netif_running(netdev))
+@@ -9666,6 +9680,18 @@ static int igb_runtime_idle(struct device *dev)
+ 	return -EBUSY;
+ }
+ 
++/* Resuming and releasing the device runs igb_runtime_idle(), which schedules
++ * a new suspend if the link is still down
++ */
++static void igb_rpm_retry_task(struct work_struct *work)
++{
++	struct igb_adapter *adapter = container_of(work, struct igb_adapter,
++						   rpm_retry_task);
++
++	pm_runtime_get_sync(&adapter->pdev->dev);
++	pm_runtime_put(&adapter->pdev->dev);
++}
++
+ static int igb_runtime_suspend(struct device *dev)
+ {
+ 	return __igb_shutdown(to_pci_dev(dev), NULL, 1);
+-- 
+2.56.1
+
