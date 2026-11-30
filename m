@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796079413;
-	b=yxwtyiOKC67KVQaxuRz8wm/TiIXXh1spXoZBldY4xWNWFSk99RP9c+ARIpj4K7ed3E3i
-	 wk/dWEFoG4GAThOoZjABoFUQhm4KQBGDUm+N7D3+TeS6WVUH523N/oT4uHtiUUNlAaorx
-	 QXVz6ShzfyYrG42uVoUHmcFNmg00FGktAKNRq7x1h4VSZk7oh6ufIxc5QhJgs/EurD+dj
-	 N212rqiV5WcpjhoLHQ8LQdLh9umCfwRQEqGLogx1VS/n64uRh65BLook4iIx8wGiGeqU3
-	 D3k8vnnbp1lHO1esMUReH4x14zfCpIbd7fbimufAGHwBANwJp930kX4wlrlqXsY2Evw==
+	t=1796079421;
+	b=YTzecFo9xkjORAJDUhwpP/2jgOr4WTWQr1SGKz/eHdaP/T9Qx/6q3ZPS00oCeD51Swz3
+	 MVsfQBTBULO2N3gw5ifShEbxj4OxKFreaoz93BoguPoT7d/JY1w9muF53Qu5OWQMvLJFB
+	 KezXmz9GCordLkIH+Z71tIzIemkK3Kxrw9fTgz7Xi12/WYnysXL7NrdSRXgDX/ggmIo1k
+	 G/EqGlUGw6NbNkzm7XGmA81MLNhFT8JznrX3IRubMJanRU0Syt/rbNDVX0C10DbfoqbFY
+	 MIBJIUImtZFX43Y7Ll2ugW5nSOtuZS+Qe6ldf9e83PeE6d3t3CXQhNHtPUb4p1Bi7ww==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796079413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796079421;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4U9ZH2Zjahrg7d9iXC4aqmwnu3dyVjceleorXkx8Ejw=;
-	b=iPnUWN5CibK5YEImzA9GNLerW1dOUX3kmC6hak58Iq0kcNmVWv8MVi5W5cuCv74zN4pW
-	 h82RNBDXQSI5nq8KFvneVvrZ6LusO005FzXS3S7e1iP+ZkBFcQXTWtGw5I7HL1WyZ/bJ7
-	 uXb/nXB5Dq8sNsdm2hi0z4MdUTUDTQ/H3PBD0+e7NThWLpbaKr7iegoOoIDQOonoLm3Dg
-	 dmnIag+0fmejRex0/8GOPcLpEkorV38bqNvtkfrIvfzfl7G12ZaHSYRws6gF9fD0UOxOz
-	 3Q6L+mWek7J+92GwlgjSPvdpTTq+21sB6Jk22KWfyb6hSsqr6gDBtLo4VFxp6BSr43g==
+	bh=7Z+3sqT+Q6ZIuYzInONGEnkohTIqAG+/t2Np8ZeQgEg=;
+	b=sw6OSxnxV+e28n4RLDhMZtO+mo1ImHIN3ZzRrjEVXN590RXhWTnJdxFPdsXOt7GC/BGz
+	 uhfoyhd+bzhe4hPTyWHl5KkUWnRCF+NE/a1zdkbUO0HlUa6HRMZyQCV835UZGhziYsSzK
+	 bsL+DJLOiSC4iurEi4i+84NacV3BOBg6ZoDvAX06Wwl9+CRHWtVpKVIbEqn72d5rW2NWY
+	 ahAHQ7RA4SWznAnOxZ2WctZyazuXLwMnx/fjdn+SO2B2WD3B13iWJJCTSZcyk9UTY/8Xf
+	 4PkabRHWjvOULZRkAzoJQSEVbWL1i6yQB+aa/EYuOZbo6HRvOVgGfQpRIX/daYU4tsA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UIl2jrZr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQcCVy1M;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A656606A31A
-	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 22:56:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7E6C606A31A
+	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 22:57:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UIl2jrZr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQcCVy1M
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796079412;
-	b=mwLKYEghuKcZ5oD2GPV6tKIMZF5IqZre+rPWeJVgoeFCKocDFokxWR93czoCzAw1Ww30
-	 9G36pONKAON34gqNx6MiKFOp7obbUkkbjXMPZiCRdanP+sC8fOCIZRDyY1YzuVPkaMKDn
-	 dX3rorCq0EBwKN+gj1XySFe0eFPBnUOZ+eOpOoXtg7JSFkjs4bw6f2cipItYA5qwscyo2
-	 2IERw3hTMxEP9Le1ikF4ZHaZcewgZe9Gv+HtGvKJ4fP1S5AwkCk9XOc0o7fzj9+MUmT1m
-	 C5VlkwR4bs7VIcnKik5zS8wf8/mGF57Odmx5HGonrFSZlM/oNCZ6muSy+Lds3ZbRO4Q==
+	t=1796079421;
+	b=fuD+OPkfxi6/W+1bCUYKAwrrLQGvRsDxy5KNyD6Pc50TCM/Nvw6veUUTCrMOmTlGKU6m
+	 0BTPthDL1A8epUB+5JlGXuPNB9U/XK3S3SmE/TZkLBqPjNGlA7XqDAb6+cYCf9TWR15RC
+	 k+et+9bu8FXRJICn0rBMD06iIadEzxD9NE/cOTlQV6LPYua+ZgOyroH8+mePgaWqkh6t9
+	 UteyWBd4ijHHhwx8TYp3U8Lcrtxc7bYjDFhKou6xRB23iJq36/ImwI7wGkRMsmEw/354I
+	 Qpu6Y6cpXD5sukf8vEwN5V057sCMH/MMqAebhdiX5scE/BiVjSACxy0aT7TDNlyAgeQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796079412;
+	c=relaxed/relaxed; t=1796079421;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4U9ZH2Zjahrg7d9iXC4aqmwnu3dyVjceleorXkx8Ejw=;
-	b=r7gwIeZTNB9LJhGIebXPgNY10GlTkI8G0JUtxrUIo6zYM+cp03+5+YBy4s7NOZVfAIt1
-	 jq8rolsV+EpId1Z6Me2lYZQB9VkcDU4jk1qiQPMBPc+gxXa3xoxX1ChnHcymD9HaVWZ4N
-	 Vao8/+MNQw3jo+H2R8Kh91Eim/edKzyhQfyqbTRP3+EZBfQQhSY+C+A7Eam9yRiNv+wIB
-	 zIO46Dxhb4ER0s92iqV6Hv1xUv8bNmZLszOWUADiceGeSBr6VAAmD5ctGbKVvcEyCb0Vk
-	 zu3A8axO/q733fstcvltttdcNBWcjjthhvT/o1hrCw2dDJpKGpUrmRHLHmSIqkHZt+g==
+	bh=7Z+3sqT+Q6ZIuYzInONGEnkohTIqAG+/t2Np8ZeQgEg=;
+	b=CK+npowdlpOhxp4MkMgrq6TKgGcDMe/ayBqOy83wKdux8xZHsf3ckQrC2izwE13hWMBO
+	 W+frqmcsxjQdllFjKKdnGoYhln9Eq2NUhTytLbuXRbEoxHUbiDhIcJ+oeZeeNJ3lLoBXh
+	 /fQaH0Rv3DiT3Zsj3TydlLWk1dLfnwFza3tS/XE5k2/wBIa+nZUxu+kBQjodRhBgKoyT3
+	 BMdM0LRxYQkyHOz6nkbgedbK3NsvzMWS3X4O/npmoNEDVFiZ54oD3f5nnsT8Q0q+n9icG
+	 +Ve1myFBFghlzlRCOaI9mhlA7d2y20exVLdT4TEEl9GfMJB3A9J9D/iiYD6YEmv5Uug==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CA5D41F0089A;
-	Mon, 30 Nov 2026 22:56:49 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0FD7E1F00897;
+	Mon, 30 Nov 2026 22:56:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796079412;
-	bh=4U9ZH2Zjahrg7d9iXC4aqmwnu3dyVjceleorXkx8Ejw=;
+	s=k20260515; t=1796079421;
+	bh=7Z+3sqT+Q6ZIuYzInONGEnkohTIqAG+/t2Np8ZeQgEg=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=UIl2jrZrgSt4Dc7/2Mym3LeUyK6Y7QNcp04xmhs+ZuyqVfsjgZhDtiMLc+bjTh3qe
-	 BmOQkABokS2wNo1EKpNAsIkOXjXhZu0v9jryPjTNLsv3KecD6nFLce58FimIOBjSoE
-	 Nb50vM88HG7o6ZhuQ46997tHmZ7G6t+Q+r8di8V2Zvl+9FFtYF8cHwgppeZqsFavKF
-	 SqNQkYg56lQ+lB/OPG+R3ZxxYYaDr751lNY9LPnY0wpbMeRU3CCt5DiwL2LJsYJP9y
-	 2o7uZQbxpLo2BwPR8t8bqhdkNZGxHd6lpwj6WNz41i7cSf8zYYRURfGPv4e6moxNr4
-	 NuREGGgBRx5Rg==
+	b=lQcCVy1MPGcYxLfmJ2Ax78fE1owSulYvDrDVwBZ3/TUuZ07Q8k70dxrIyCeLqsc1a
+	 C3w7aw7e5k6e5X4Jc6yiunO2nuqUHLlYIBGXC/2OcObdXBbe2jrFRU+kaHLsSrw1sg
+	 LHeWNi8puyyFYeis4oxxm6YsE2sODkyYK5OfY7wtVYGNySWneOxw9jU8Xm1qolKKCN
+	 qcp0b05RRwAajFgb01JRtCz3vyC/NR+BbH4hxEHpr2BChUxLud3jV3mqCKBId5kV6u
+	 ssWaPf6+XsxDQNBB+O0TeH98tNoDw6iPQ2RQsr+5Rc49gNPTiJ0EgJzYR50qvP0nn3
+	 MIHmjV+yjKIMQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 55F454EAAB;
-	Mon, 30 Nov 2026 22:56:49 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 91BDC4EACE;
+	Mon, 30 Nov 2026 22:56:57 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 02:56:47 +0400
-Subject: [PATCH] power: supply: ab8500_chargalg: clear the workqueue
- pointer on unbind
+Date: Tue, 01 Dec 2026 02:56:54 +0400
+Subject: [PATCH] thermal/drivers/broadcom: Unmap PVTMON after the zone is
+ gone
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,20 +84,24 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-s2p-d94-v1-1-b3b2febd3778@mbzuai.ac.ae>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4as0s9ZEJw3hKmJBOxgLmg4iEXdXL
- L/kf+8CocgkUKsLIh0svC4JJlPgpm4ZSbNPBsyxMAYrLRi0r6x2pbEFosv94CHVIdLA5/fUtL9
- l72dy2zuH+34A4tL0w2sAAAA=
-X-Change-ID: 20261129-s2p-d94-c714622c0dfd
-To: Linus Walleij <linusw@kernel.org>, Sebastian Reichel <sre@kernel.org>
-Cc: Sebastian Reichel <sebastian.reichel@collabora.com>, 
- linux-pm@vger.kernel.org, Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Message-Id: <20261201-s2p-d96-v1-1-1237c7eeb3e7@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqAIBCF4avErBNSRLKrRIvSqaaFiVMRRHfPa
+ vnB/94FjImQoSkuSHgQ0xoyZFmAm/swoSCfDapSRkplBasovDXCmXrUvbTOo4Zcx4Qjnd9T2/3
+ mfVjQbe8c7vsBjp6aFmsAAAA=
+X-Change-ID: 20261129-s2p-d96-c68f4a19cde4
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, 
+ =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>, 
+ Jon Mason <jon.mason@broadcom.com>, Eduardo Valentin <edubezval@gmail.com>
+Cc: linux-pm@vger.kernel.org, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796079408; l=2125;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796079416; l=2604;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=9vdBP7dXERniYm21++F4oR0/Smit/1A2p3Ziep4YUBs=;
- b=oGvsgAc9rz9jvarpajP6EQKFmRIIsnKZf9DtgBDh82JCrcvBldBoFLNYIs0hYQZ5G4i5yMY1o
- qp8xrbX6pEmBLWubzCoDnovo/vDOI1adlLJqDEV3hFcBPhSjX4weyxf
+ bh=q+OMi9CMmthcbwiC3jEvVNWGPrY4hewOBrUWpjsxbV8=;
+ b=/8hzJzMNgr4Zs4oy1URqqaLzX9+/iT7f6xZgg96Z0XoPQlKg6h8fLqzX58fGFIFJxSwOq7DKS
+ 8vlwRDZB5KIBzN4C2QjjB0ejp6eUParVEH9JiLN8OUlJY4cPdrtCQbr
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
@@ -108,55 +112,89 @@ Content-Transfer-Encoding: 7bit
 
 From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-The chargalg power supply is registered in probe and stays registered
-when the component is unbound, but ab8500_chargalg_unbind() destroys
-chargalg_wq and leaves the pointer in place.
-ab8500_chargalg_external_power_changed() checks the pointer before
-queueing, so the next supply change after an unbind queues work on the
-destroyed workqueue. ab8500_chargalg_resume() queues without any check.
+The thermal zone is registered with devm_thermal_of_zone_register(),
+so it is unregistered only after ns_thermal_remove() has unmapped the
+PVTMON registers. Until then a polling or sysfs temperature read calls
+ns_thermal_get_temp(), which reads the unmapped address.
 
-Clear chargalg_wq after destroying it, which is the state the check
-expects before the first bind, and return early from resume when there
-is no workqueue. A supply change that races with unbind itself is not
-covered.
+Unmap the registers from a devm action registered before the zone, and
+drop the remove callback.
 
-Fixes: 1c1f13a006ed ("power: supply: ab8500: Move to componentized binding")
+Fixes: a94cb7eeecc4 ("thermal: broadcom: add Northstar thermal driver")
 Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
 Found by checks derived from the spec2patch kernel API specifications,
 with the help of an AI coding assistant (Claude); I reviewed the
 analysis and the fix.
 ---
- drivers/power/supply/ab8500_chargalg.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/thermal/broadcom/ns-thermal.c | 25 ++++++++++++-------------
+ 1 file changed, 12 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/power/supply/ab8500_chargalg.c b/drivers/power/supply/ab8500_chargalg.c
-index fba6ba90eecd..64bfd11c1dff 100644
---- a/drivers/power/supply/ab8500_chargalg.c
-+++ b/drivers/power/supply/ab8500_chargalg.c
-@@ -1687,6 +1687,10 @@ static int __maybe_unused ab8500_chargalg_resume(struct device *dev)
- {
- 	struct ab8500_chargalg *di = dev_get_drvdata(dev);
+diff --git a/drivers/thermal/broadcom/ns-thermal.c b/drivers/thermal/broadcom/ns-thermal.c
+index 8b5b32f749ee..b18b67e14eab 100644
+--- a/drivers/thermal/broadcom/ns-thermal.c
++++ b/drivers/thermal/broadcom/ns-thermal.c
+@@ -42,36 +42,36 @@ static const struct thermal_zone_device_ops ns_thermal_ops = {
+ 	.get_temp = ns_thermal_get_temp,
+ };
  
-+	/* Nothing to run while the component is not bound */
-+	if (!di->chargalg_wq)
-+		return 0;
++static void ns_thermal_iounmap(void *data)
++{
++	iounmap((void __force __iomem *)data);
++}
 +
- 	/* Kick charger watchdog if charging (any charger online) */
- 	if (di->chg_info.online_chg)
- 		queue_delayed_work(di->chargalg_wq, &di->chargalg_wd_work, 0);
-@@ -1759,6 +1763,7 @@ static void ab8500_chargalg_unbind(struct device *dev, struct device *master,
+ static int ns_thermal_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+ 	struct thermal_zone_device *tz;
+ 	void __iomem *pvtmon;
++	int ret;
  
- 	/* Delete the work queue */
- 	destroy_workqueue(di->chargalg_wq);
-+	di->chargalg_wq = NULL;
+ 	pvtmon = of_iomap(dev_of_node(dev), 0);
+ 	if (WARN_ON(!pvtmon))
+ 		return -ENOENT;
+ 
++	ret = devm_add_action_or_reset(dev, ns_thermal_iounmap,
++				       (void __force *)pvtmon);
++	if (ret)
++		return ret;
++
+ 	tz = devm_thermal_of_zone_register(dev, 0,
+ 					   pvtmon,
+ 					   &ns_thermal_ops);
+-	if (IS_ERR(tz)) {
+-		iounmap(pvtmon);
++	if (IS_ERR(tz))
+ 		return PTR_ERR(tz);
+-	}
+-
+-	platform_set_drvdata(pdev, pvtmon);
+ 
+ 	return 0;
  }
  
- static const struct component_ops ab8500_chargalg_component_ops = {
+-static void ns_thermal_remove(struct platform_device *pdev)
+-{
+-	void __iomem *pvtmon = platform_get_drvdata(pdev);
+-
+-	iounmap(pvtmon);
+-}
+-
+ static const struct of_device_id ns_thermal_of_match[] = {
+ 	{ .compatible = "brcm,ns-thermal", },
+ 	{},
+@@ -80,7 +80,6 @@ MODULE_DEVICE_TABLE(of, ns_thermal_of_match);
+ 
+ static struct platform_driver ns_thermal_driver = {
+ 	.probe		= ns_thermal_probe,
+-	.remove		= ns_thermal_remove,
+ 	.driver = {
+ 		.name = "ns-thermal",
+ 		.of_match_table = ns_thermal_of_match,
 
 ---
 base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
-change-id: 20261129-s2p-d94-c714622c0dfd
+change-id: 20261129-s2p-d96-c68f4a19cde4
 
 Best regards,
 --  
