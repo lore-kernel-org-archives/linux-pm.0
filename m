@@ -1,69 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796049438;
-	b=MizF7QZdJCoKZR3/HDiyNKKjqP7NAECMpGk2fwgzq6sN/QbupqOElrHpBe73z6oVpjf1
-	 oEvPcUVxLg3HUS1LGlOQSSLn1EZqCVW/vj2kwzejf3ARGAsUwejv4yLHjbni1F6Yh7vDh
-	 JcLEJfTp4aV4hMDiZZK9QAFRGle6+or2Fnnzz+7fDjxuQ+8UouAJ/qeaQ7PuDtvS/43r1
-	 sYlIzUJg/0FvqDnAMrKj5tP7Q0/88PJs1RIAyIeuM3vPFnE6ttNGUjpfXGYJVASql76v5
-	 JNL6R4/hMqijirdZH69AYqaVl5f6EHCob0W1QmhfJ5boeqloiEknv5W4SaOEL1TTMhA==
+	t=1796051283;
+	b=c4fC5WdrOo1EycxMeLCtlJ1/HL9EhZsdQuqP9XZG5LLCJWUCdYzaKAu44h0HLISNGKYl
+	 J4g0l33DnzgAHk18tGYnyuT7R6/OOeb6bK1R9fyhrISEdcS2Rr3zI8+XB8Q2/Xo9FCLUx
+	 ivAVAo12BgufSQG1klNi6YRZTTJM+Tfc5GRZe2oD9xY6RKk8fxEt/B4evzw0HmKee0lB0
+	 SZqWuttKMyt0eup0qpPZ0PFIDnEsLpuJBAfA08C+WZ0/cmcRLB7udS1ohRVhpjaK8O5H0
+	 39iNS3HPPK9ZJaId4Xx1QxMq8fQtGboe8ZhPrg3R2I7SG09/QaTlMwGOYkushvoqCcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049438;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rwNQa5shV5bka1sNMgt4RZFU8YpBmzFjjGTa1ct2ZCc=;
-	b=yOc0+tsdhd2Is3sRjoY0aIgWjVlEd2n2GAopEU637kMtrqmBwqf/AbY02+qIjm2NjPhq
-	 ochgeHD8hOioVA0zuOpQQRG2uNltSbSOoWjxf7lluy8SIyxDeJlEsY6Gbbq87tGLc1ZC8
-	 8uh19V6bLattayQ5AYv1bWZ3g+SBp9Jkxhk8uddoC1wr4QTiNzjllqatKy1i/kLcklKsd
-	 pEQJuBwxCvuqcK1esa2RStH0Z0AafPkXNkhjbUAi7CVp0oTM1ou1DgisKdcVQG2Y1zy6F
-	 2BDn9WEyuHqwo5zwr6WjY/GW9UU6tN/v/fginhCiKbYgALXpnl1LPM0EFdBcBOWM1lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796051283;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 Organization:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=12YO+S20h2rlunJVUIXrvjTRzGbqbuLaPE8OwhsP9Sk=;
+	b=4EcOKQiqO09sXDaGXL4g9STwDDQDei9fJVqtD9GggZb445Qtg9fvMSD2HAAa1UqifDOl
+	 KITtRhQI2adWGP3YKbEEozi5YCr2r9xDFJLhXky73xu6Y186G0iQbMbhrm7OD5Yk4miNu
+	 DNeVB1FkejzgrIJ9zolskzb9Q2q0EJFguYmFK37I6CmlYb0bwulNnr80Hm7tp1fO9RKRg
+	 TKuu5O/QQUXfXlmGwxw/oodE7n3IeOov0gCENg5PuIJ5jPLljfocIS6R9w6tbf2Io6Bt9
+	 GnuVMkQozbG4C/T0uet8mvt6pIzkoxLCdUm1EsvPVrksQ7otiVZpKqsHZCVhp8tyh4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V06P3PlG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbwTRhUd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FD16606A695;
-	Mon, 30 Nov 2026 14:37:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C31E606A31C;
+	Mon, 30 Nov 2026 15:08:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V06P3PlG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A86F1F0089B;
-	Mon, 30 Nov 2026 14:37:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbwTRhUd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E7731F0089F;
+	Mon, 30 Nov 2026 15:08:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796049437;
-	bh=rwNQa5shV5bka1sNMgt4RZFU8YpBmzFjjGTa1ct2ZCc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=V06P3PlGnxdeD4ey1CSzS+F0i2KE3gmc0taehBYcpFfXtYxNr5zXlie4++qh1kM+G
-	 LwZGuAxUejMqxhFVlAJTKofgmS8yd+kQ2zqex7UFXwUGjRr2V9LelwkgbrmYzSjKXt
-	 YowG/z2MhanUlhKx+1Qclz5ALbrn/4Forwlb/JWsZZk9alq17HyLHAXqa7lUiloyVr
-	 jvnr0obdQwH3PuQ8E5pBq5kEItRFeCF86L+YDMWwGNsRD4Sep20ES9smoh7tXGKvT2
-	 npqF+c4cnFaMNckiD/k8kekfbS0vIT/ZUwZtEfN7dGnrjFWWHKuSqLMFKY3dN5cjWr
-	 A0EIH5ee1H61w==
-Date: Mon, 30 Nov 2026 08:37:15 -0600
-From: Rob Herring <robh@kernel.org>
-To: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Ulf Hansson <ulfh@kernel.org>, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-phy@lists.infradead.org, dri-devel@lists.freedesktop.org,
-	linux-pm@vger.kernel.org
-Subject: Re: [PATCH v5 02/12] dt-bindings: phy: amlogic: document the Amlogic
- Meson HDMI TX PHY
-Message-ID: <20261130143715.GA412731-robh@kernel.org>
-References: <20261127-meson-drm-create-hdmitx-phy-v5-0-88c43eb95468@aliel.fr>
- <20261127-meson-drm-create-hdmitx-phy-v5-2-88c43eb95468@aliel.fr>
+	s=k20260515; t=1796051282;
+	bh=12YO+S20h2rlunJVUIXrvjTRzGbqbuLaPE8OwhsP9Sk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=HbwTRhUdv6RACR6H6a0c1GofWR4xNhdw8Vlya8oReRKq8wFVuM5el9THRWYiF/nNr
+	 kw1bqfjLCT64Nw8qfqaABjbVuI5gohtTY/3M91J24VlDMuPux44elMtShwdAYVWBFL
+	 zROm90aWfFaPYbczMQtVa1JYnpM2B9t2HDSXluUZewnCncEkcpqooY1J3cyeGMFw4I
+	 BiB+bFjF+mc+WkMmHlAtYBP/P1ESbY4kawN+TW1I8zKZ9ZzrLK/95VmhxJ6shvW03m
+	 X2c7LtA1YhUq9X/RlSVHm36VXIzcAiivE0FDX6UrWPrY11RpH5obMTR2SwCcVl6ixt
+	 PfXNrxpzpCjHg==
+From: "Rafael J. Wysocki" <rafael@kernel.org>
+To: Linux PM <linux-pm@vger.kernel.org>
+Cc: Brian Norris <briannorris@chromium.org>,
+ Alan Stern <stern@rowland.harvard.edu>,
+ Sakari Ailus <sakari.ailus@linux.intel.com>,
+ Ulf Hansson <ulf.hansson@oss.qualcomm.com>,
+ Linux Driver Core Development <driver-core@lists.linux.dev>
+Subject:
+ [PATCH v2 2/2] PM: runtime: Call rpm_idle() in rpm_resume() for active
+ devices
+Date: Mon, 30 Nov 2026 16:07:41 +0100
+Message-ID: <3453261.aeNJFYEL58@rafael.j.wysocki>
+Organization: Linux Kernel Development - Intel
+In-Reply-To: <5129504.GXAFRqVoOG@rafael.j.wysocki>
+References: <5129504.GXAFRqVoOG@rafael.j.wysocki>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -73,54 +64,86 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127-meson-drm-create-hdmitx-phy-v5-2-88c43eb95468@aliel.fr>
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
 
-On Fri, Nov 27, 2026 at 04:27:03PM +0100, Ronald Claveau wrote:
-> Add a YAML binding for the HDMI TX PHY found on Amlogic Meson SoCs.
-> It covers the GXBB, GXL and G12A variants, which are described by
-> their own compatible strings:
-> 
->   - amlogic,meson-gxbb-hdmi-tx-phy
->   - amlogic,meson-gxl-hdmi-tx-phy
->   - amlogic,meson-g12a-hdmi-tx-phy
-> 
-> The PHY is a child of the HHI system controller.
-> 
-> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
-> ---
->  .../bindings/phy/amlogic,meson-hdmi-tx-phy.yaml    | 33 ++++++++++++++++++++++
->  1 file changed, 33 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/phy/amlogic,meson-hdmi-tx-phy.yaml b/Documentation/devicetree/bindings/phy/amlogic,meson-hdmi-tx-phy.yaml
-> new file mode 100644
-> index 000000000000..c5dd1036c375
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/phy/amlogic,meson-hdmi-tx-phy.yaml
-> @@ -0,0 +1,33 @@
-> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/phy/amlogic,meson-hdmi-tx-phy.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Amlogic HDMI TX PHY
-> +
-> +maintainers:
-> +  - Ronald Claveau <linux-kernel-dev@aliel.fr>
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - amlogic,meson-gxbb-hdmi-tx-phy
-> +      - amlogic,meson-gxl-hdmi-tx-phy
-> +      - amlogic,meson-g12a-hdmi-tx-phy
-> +
-> +  "#phy-cells":
-> +    const: 0
+From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 
-You have no resources here. Make the parent node the phy provider. You 
-can use a auxillary device if you need a separate driver.
+If rpm_resume() actually resumes the device successfully (that is, the
+device's runtime resume callback is invoked and does not fail), it calls
+rpm_idle() to check whether or not the device really is in use and
+possibly start an autosuspend timer for it or advance its last_busy
+timestamp.  However, rpm_idle() is not called by rpm_resume() if the
+runtime PM status of the device is RPM_ACTIVE to start with, which is
+inconsistent and may be confusing.
 
-Rob
+Most importantly, if no runtime PM references to the given device are
+held when rpm_resume() is about to return, skipping the rpm_idle()
+invocation means missing an opportunity to suspend the device that is
+not otherwise prevented from suspending.  If autosuspend is used by the
+device, an autosuspend timer can be expected to be started for it when
+rpm_resume() is about to return, but that will not happen if the
+device's runtime PM status is RPM_ACTIVE to start with.  The next
+opportunity to start an autosuspend timer for the device may not
+appear at any time soon.
+
+Address this by rearranging rpm_resume() to call rpm_idle() also if the
+device was already active and drop the direct last_busy update carried
+out in that case as it is not necessary any more because rpm_idle()
+updates last_busy.  Also make the rpm_resume() kerneldoc comment match
+the new code flow.
+
+Note that if the device is prevented from suspending when rpm_idle() is
+called, the overhead of calling rpm_idle() boils down to checking that
+the device in fact cannot be suspended, so it should not be significant.
+
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+---
+ drivers/base/power/runtime.c |   18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
+
+--- a/drivers/base/power/runtime.c
++++ b/drivers/base/power/runtime.c
+@@ -833,7 +833,8 @@ static int rpm_suspend(struct device *de
+  * suspending (deferred_resume) or wait for it to finish.  If the RPM_ASYNC
+  * flag is set then queue a resume request; otherwise run the
+  * ->runtime_resume() callback directly.  Queue an idle notification for the
+- * device if the resume succeeded.
++ * device if the resume succeeded or the device's runtime PM status was
++ * RPM_ACTIVE to start with.
+  *
+  * This function must be called under dev->power.lock with interrupts disabled.
+  */
+@@ -872,14 +873,8 @@ static int rpm_resume(struct device *dev
+ 		pm_runtime_deactivate_timer(dev);
+ 
+ 	if (dev->power.runtime_status == RPM_ACTIVE) {
+-		/*
+-		 * The attempt to resume the device means that it is needed for
+-		 * something, so update its last_busy timestamp as in the case
+-		 * in which it actually resumes below.
+-		 */
+-		pm_runtime_mark_last_busy(dev);
+ 		retval = 1;
+-		goto out;
++		goto success;
+ 	}
+ 
+ 	if (dev->power.runtime_status == RPM_RESUMING ||
+@@ -1009,8 +1004,11 @@ static int rpm_resume(struct device *dev
+ 	}
+ 	wake_up_all(&dev->power.wait_queue);
+ 
+-	if (retval >= 0)
+-		rpm_idle(dev, RPM_ASYNC);
++	if (retval < 0)
++		goto out;
++
++ success:
++	rpm_idle(dev, RPM_ASYNC);
+ 
+  out:
+ 	if (parent && !dev->power.irq_safe) {
+
+
+
