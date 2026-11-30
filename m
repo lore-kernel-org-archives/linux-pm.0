@@ -1,79 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044463;
-	b=jZLz+WWSMf9D/4VfobrLw1sAeHZNbX7oCF++14HsoJk76BRx5ovQO4V5oZUcG0qRj2xx
-	 5rwUWRqHGmb/GhxP2tDQMJT+n+4E26nbOXixz8yZucHKNajlSQwTh4+UK52KVEoEVPc6p
-	 E1dUm4UPzs39zs61lakKmoDwGf60vJU8ihnCNqUKA55e2aBVMDumi32xU1p8bDRPf6g2m
-	 i5U5k7xFORQ20L4p775QXINUBfKjNxj6bFS/tcUvMc3m55hw2mLmSOAXefJGGNPM6Tvih
-	 9sk2OJB8M4AgQ1bl4rGz9thxpNy75mao/+IHghtFPOG7UXM99gbVIUH5QW3lDqF2fTA==
+	t=1796044595;
+	b=cev7sH7spKRw+bIdzAgJIM2XSvErhEDIvpw/9tj3rR8s6qPHhPvJG/v3rE1KV/Bnz/wv
+	 J2Z8r8KVfzHbmEY4dJJgDj6veHxxngVLpRsExU8pMrskPu+56RdQVDOkWqJcgl1NuiE2B
+	 AnWj+i2n1E2IauC14Y37Zunw/eP+Mt6r3LCe6R2x5ujnRgsf1SR2y9Pm3GWpKRS1HRuvy
+	 FlIqznPfv/xalR52sZsX5VVlRraIH+QWhvpV4OYnFYhrjdynXbEh5WswdschFH2mLAuyC
+	 KdBgCBmj72QDw1A2j2P2yj00OG4P1WtHrYJuXBamOm8WSzLpVJ8018ToSBe4VZxs29A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044463;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=cZI1edigzgiN7ah2XbAqo8ySBx79Ob0wR7Q5nC1wmQk=;
-	b=bp9rzqt3N/5cS8MlT7Jw1kTijPd0Ka/iieVvxHTF73wtr3czPYDLhHCwC7/1Ow/ZgGwJ
-	 3BfOp4ZZGW4D0zVduN6X6wi94TKBR4U6/kkVTE69JLjWcrGhwPs7eklsHB6YT7BKmRdcS
-	 9LHcD+/seeiWE+g8iSoQ8IoZH/4tztE9jR4gZYioabglXcjrmm5gb1Mto/fCTj/TTaQ0M
-	 IGYO6de54RMXboMdMrrTteDjci+hLOpyA/Jd14kIRiV4KyKjrsMn4jgNjsd2PfOohTWZ+
-	 qZXL0Gkc69VUb/7yoGO27FSq9qGyNf09thp4uGpNjFcBm2Eg9OkDo+u9ldqydN2bd0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044595;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=4ZWXBGDv0pfWbv6L1+hInHxxuiUH1XzYs+O/ZLY881w=;
+	b=UTyweJVU1PgDoTWG2ZAWzvM1IPLiu7lZe2c9B0FacUcdQAb+CvM+qn6QASDvGoP4xQbr
+	 KYVaphX8UCTiGUpnO0puQf5ojP32hJKW/6qnheI33PcdMT93uL247GmhdTtPq3gNEuBge
+	 a/xQuSMBppV2/zzb86LFGASaNSGCYY9CTMYxhBfSQd3TNK/uUmrhcRItcEj8v65IYOu2V
+	 HyI7Gq7OvtUx3MySDI10MBnbZ53C2UVTIYxyjRt4WmIJevMRg7WrsNfTABJEDahyEIWp5
+	 95CE5A7eX3xfGoo4MYdVr+vRzApXlKAKJa9+whlgBzALv4eXbYbbntKA2aULeE3Ls1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQfPSrVb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=opE13uwa;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84174606A31C;
-	Mon, 30 Nov 2026 13:14:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A44D606A31C;
+	Mon, 30 Nov 2026 13:16:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A44D606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQfPSrVb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 164FC1F00933;
-	Mon, 30 Nov 2026 13:14:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796044463;
-	bh=cZI1edigzgiN7ah2XbAqo8ySBx79Ob0wR7Q5nC1wmQk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gQfPSrVb/rhIJZaTQKZHosTSfKSBdBOwUU0Vs+gqK94q0BxQ7GWfmMl6iUxeaOekA
-	 oCh8TbhC9Utlc7VGSzLGT2tGjEg2/AalCleFl7E92tO5BPHc/WqU5hdFZQr+4RJ8f4
-	 vK2fWq+HZu2h50EpGcwtiy9ZvZEVfNXsvT0255rcOzu9CHL5ewcIdvGhlCK75fjSks
-	 nIVYiFaj/epKee8zJMcDP+iZQchd/W+RxXb6AUOFmPhyEhj/rQ+G3nD7mutkww+g0l
-	 JuHxONeURjEBbZ+1SahqfLy4ikbFyYmovCvnuiFL34xOT/Zt33jkxqd4M2UjkzfiIH
-	 l34uLWo4S+6JA==
-From: Geert Uytterhoeven <geert@kernel.org>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
-	Paul Elder <paul.elder+renesas@ideasonboard.com>,
-	=?UTF-8?q?Cl=C3=A9ment=20Le=20Goffic?= <clegoffic@baylibre.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Cristian Marussi <cristian.marussi@arm.com>
-Cc: devicetree@vger.kernel.org,
-	linux-clk@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=opE13uwa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=4Z
+	WXBGDv0pfWbv6L1+hInHxxuiUH1XzYs+O/ZLY881w=; b=opE13uway7RfOJu835
+	zkOY2OYEzrde5doUzJkZTGsb47Ia4riRqdq6HH0aexflZ91FVy8gHc/3G89WT5xT
+	wHt4bxMA0E+THZj94plCUqJwsYCKkSnELBOvAH4//e6mXzRdCE5HB4Qy7k9dXNIX
+	7ZwsHcItttlDQ8/bR+KEhnwLo=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgDXjpwLdw1rbA0nJA--.12038S2;
+	Mon, 30 Nov 2026 21:15:55 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: amitk@kernel.org
+Cc: thara.gopinath@gmail.com,
+	rafael@kernel.org,
+	daniel.lezcano@kernel.org,
+	rui.zhang@intel.com,
+	lukasz.luba@arm.com,
+	linux-arm-msm@vger.kernel.org,
 	linux-pm@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	arm-scmi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: [PATCH v7 14/14] arm64: dts: renesas: ironhide: Enable SCMI devpd, sys, clock, and reset
-Date: Mon, 30 Nov 2026 14:12:45 +0100
-Message-ID: <f4ea7fc63505c35c0ce34408163f9838ab015119.1796043912.git.geert+renesas@glider.be>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796043912.git.geert+renesas@glider.be>
-References: <cover.1796043912.git.geert+renesas@glider.be>
+	linux-kernel@vger.kernel.org,
+	hppiscas@163.com
+Subject: [PATCH] thermal: qcom: tsens: select REGMAP_MMIO
+Date: Mon, 30 Nov 2026 21:15:53 +0800
+Message-ID: <20261130131553.81434-1-hppiscas@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,71 +67,44 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgDXjpwLdw1rbA0nJA--.12038S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Cry5CrWrZw47ZryftF4xWFg_yoW8JFy5pr
+	4fKa4UCrn7WayUt3W2yry7WFyjqwn2vFW7trs7C3909Fy5AFyak34jqr4jg3s0yr4kGr13
+	tryq9a1UA34DArDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUMbyXUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7gv9xmsNdwuu5AAA3O
 
-From: Geert Uytterhoeven <geert+renesas@glider.be>
+tsens.c initializes an MMIO regmap using devm_regmap_init_mmio(),
+but QCOM_TSENS does not select REGMAP_MMIO. The driver can therefore
+be enabled without the required register-transport implementation
+and fail to build.
 
-SCP FW SDKv4.28.0 and later for Renesas R-Car X5H Ironhide not only
-implement the SCMI base protocol, but also the SCMI power domain, system
-power, clock, and reset domain management protocols.
+Select REGMAP_MMIO so the backend is enabled at the linkage level
+required by this consumer, rather than relying on another driver to
+pull it in.
 
-Enable support for the latter by adding the corresponding SCMI protocol
-subnodes.
+The issue was found by our static-analysis tool and manually reviewed.
 
-Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
-Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Fixes: 9066073c6c27 ("thermal: qcom: tsens: Add a skeletal TSENS drivers")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 ---
-v7:
-  - No changes,
+AI assistance: gpt 5 (patch preparation and review).
 
-v6:
-  - No changes,
+ drivers/thermal/qcom/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-v5:
-  - Add Tested-by,
+diff --git a/drivers/thermal/qcom/Kconfig b/drivers/thermal/qcom/Kconfig
+index a8cf7e2..2b9a7bd 100644
+--- a/drivers/thermal/qcom/Kconfig
++++ b/drivers/thermal/qcom/Kconfig
+@@ -3,6 +3,7 @@ config QCOM_TSENS
+ 	tristate "Qualcomm TSENS Temperature Alarm"
+ 	depends on NVMEM_QCOM_QFPROM
+ 	depends on ARCH_QCOM || COMPILE_TEST
++	select REGMAP_MMIO
+ 	help
+ 	  This enables the thermal sysfs driver for the TSENS device. It shows
+ 	  up in Sysfs as a thermal zone with multiple trip points. Disabling the
 
-v4:
-  - No changes,
-
-v3:
-  - No changes,
-
-v2:
-  - Fix misindentations,
-  - Add scmi_clk node, as it is no longer added in earlier commits.
----
- .../boot/dts/renesas/r8a78000-ironhide.dts    | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/renesas/r8a78000-ironhide.dts b/arch/arm64/boot/dts/renesas/r8a78000-ironhide.dts
-index b2d6b06c63881896..ade8bcd3a0e5ee8b 100644
---- a/arch/arm64/boot/dts/renesas/r8a78000-ironhide.dts
-+++ b/arch/arm64/boot/dts/renesas/r8a78000-ironhide.dts
-@@ -31,6 +31,25 @@ scmi: scmi {
- 			arm,no-completion-irq;
- 			#address-cells = <1>;
- 			#size-cells = <0>;
-+
-+			scmi_devpd: protocol@11 {
-+				reg = <0x11>;
-+				#power-domain-cells = <1>;
-+			};
-+
-+			scmi_sys: protocol@12 {
-+				reg = <0x12>;
-+			};
-+
-+			scmi_clk: protocol@14 {
-+				reg = <0x14>;
-+				#clock-cells = <1>;
-+			};
-+
-+			scmi_reset: protocol@16 {
-+				reg = <0x16>;
-+				#reset-cells = <1>;
-+			};
- 		};
- 	};
- 
--- 
-2.43.0
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
