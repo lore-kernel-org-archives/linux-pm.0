@@ -1,93 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074684;
-	b=vryPkYHH5rLT1c+vDC8wzH11VMwZ9ZCjj3eJ6N6r0umA2DVeeUY+Ro4HE7ul5TPxRwzl
-	 ZFI2VHP988kM7z9cKXe1D9Ti6HLVtPlhgRvs4eCouJbGrwRsiYwXIcuynf7PwTAoGkq0E
-	 jqHxv2Hsh6dp76m0gakhsunsQs2Wk2Mk7tgvJd4zFckOBvza4HTkKTDF4ZR6lWNJmgWTe
-	 J/X7jri09nXRrN49rFV8YV6NXQziswPZZ6DQMH8gh967iZjzj+7N6rz4TxAfVmaDCcP3q
-	 Ud7ViyZAHZHP2tiwIsWNsfXu24Vp/beNpbp3n+uEKV7DCgGpMrSb741sB45SvfK/FJQ==
+	t=1796076783;
+	b=OXTLuf7p3+bEOZrSdbNRRRnK7fucmBHpN3w2rKMqsLv9MIfQNbxD6C3k30h/hjagK2jt
+	 PeDZ872ZwHujvycgpw124AYUTLKjz3QGYH4d+ybEmnx2HdkZjkB8Vlxot65zY/+Oa+mxu
+	 nOR5E/30HQEENBjpbM8bXySf5wD+bZAe4WnPbrDRQOtE4yPWr9LOqFf+W0jty9EmnD8jO
+	 c1H1nm03lC3Au/d98cUeA9HsaMWdm5T8Jyq3CmwYAw/xXwe8TlZrkzxodW8aHPzi1bw5s
+	 omHTuCVTW6OaJgUA6Ij07xFl5hbbA3zspwKMrdF5wOdz0sNK8r3vS5xYDj1Enjm9jgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074684;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=KucF5ZJesoexbrITKCJ8H1GPhn03LwESX7ufK1gNbug=;
-	b=T+SGO0KNEuvYcKwsjkoypYYQ2D4AAonGS7kbWdBsTgMhOFjHrNHZ/Z6LPeMwTxciirz6
-	 ujbtMwJPySihOZwWMMA/pwOAt6hVyR4dzu0Scm76Dk44NDn1jrIAWvyQMNlrP/VvPwRSm
-	 8ujCFH8aFbFo0iyX8CpeoxggmShRqlEPahVjHbmfhD0QohxP8ifJVaIKU1xh+6zl/blrR
-	 d+4UYuP8UG7nucKhgDL/n/VNwv4LGxj2NzhilfGyfCVS+Nu01XIgOBoDevVuswhn/xEZw
-	 j5TR2NC1vpJsd04lpwcloArs67gSHCgPykJJJPppmBnSsE9NDYQIWXyi41ZI9Dfencg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796076783;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=4EOiAQUHzohvpgZp25H78gdQ6CpctmXK28uenLCB4/E=;
+	b=sJsPlKvDyQ7gi/jhLINWsDWpBIYlZfE5Hr2xe+j1KVQ340XtCYkeG85vrjh6Uj3UaliC
+	 LrnSJo4pHGZ5MnMImUf3R8UxHSeYvQJHqmngBHaCdJQsjuP3yUh65aSSftu42lsb+Nh+y
+	 O2v1Cs2bUUjMshsY2DOiHRE0kAC7YHP87R84Cu+OCCVS7I4cjUYcdvxniRvJaQnhtGhFU
+	 2hNPDFmtboRPnRdhh/O1QzgmiFjaoHPFgJdkDrVtxJv0IHTMmfikyW6nkEzPwcBvjSteo
+	 9CEMuB5U/wCFqj8phHD1tyGtwCS5pPh7vqwipox9QlPLrVIm9oeL8D0A13Q0EiItllw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=pE03yqnK;
-	arc=none smtp.remote-ip=195.10.208.50
-Received: from mout-b-105.mailbox.org (mout-b-105.mailbox.org [195.10.208.50])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NDZz5xEu;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28B2960A2609;
-	Mon, 30 Nov 2026 21:38:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28B2960A2609
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03449606A31A
+	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 22:13:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03449606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=pE03yqnK
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jdcnh1PmFz9t2s;
-	Mon, 30 Nov 2026 22:38:00 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796074680;
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NDZz5xEu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796076783;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=KucF5ZJesoexbrITKCJ8H1GPhn03LwESX7ufK1gNbug=;
-	b=pE03yqnKabkv1UkhGgqWRs0TwhxIhOn1qDTvgN8LCWI8m7mrXfuLkFCe4ySzf8lnHNnY5y
-	Kc33bhviZixiiiAw5jwYpnZVvkkgGYpqMIzsWhGywArLZK1wU2MK/CGFHBor6FVIKsICSM
-	joNbCckb3bE3aSs0H/vywoqrjV4H4QGYMbkVDXkEMDJaG087W8KPYcD5feq3It7+oilgpW
-	6HiK43YZdMEYLGVLgIv8CPoUU3jQs6ThUBQu0qSSvcjEEoE1BGA/0zdBw1eRKmgUr8ImaJ
-	7S20PunS1S7OFR9n7pDo1QH9tLctga2LZyzSbyUkqMOBZ36Ss4MtLvUSIi1edw==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-From: Antonio Quartulli <antonio@mandelbit.com>
-To: intel-wired-lan@lists.osuosl.org
-Cc: Antonio Quartulli <antonio@mandelbit.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Janis Edvarts Lacis <janislacis06@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
-	Kurt Kanzenbach <kurt@linutronix.de>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Joe Damato <joe@dama.to>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Sven Auhagen <sven.auhagen@voleatech.de>,
-	netdev@vger.kernel.org,
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=4EOiAQUHzohvpgZp25H78gdQ6CpctmXK28uenLCB4/E=;
+	b=NDZz5xEux7hAONAEBmpOJ3DLnqTmbW6RDa9rqhbhdN3TLqA8US9JP6LIZOfLCIoQjANoel
+	4DYVV0L9kjSZJ1uoRU7OcdqcTvnxejQj8JxR+LVmfNBfsFViD2RhWlp4cdjebhLvFYi4mv
+	Hx1NPgC4XgFYSA9xNn4siMR7HK2vXBg=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-312-KFXiiwz0MdWww6SsD3fGpQ-1; Mon,
+ 30 Nov 2026 22:12:58 +0000
+X-MC-Unique: KFXiiwz0MdWww6SsD3fGpQ-1
+X-Mimecast-MFC-AGG-ID: KFXiiwz0MdWww6SsD3fGpQ_1796076777
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id BABF91955F78;
+	Mon, 30 Nov 2026 22:12:56 +0000 (UTC)
+Received: from dechen-thinkpadp1gen8.rht.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id E5DE7428;
+	Mon, 30 Nov 2026 22:12:54 +0000 (UTC)
+From: Dennis Chen <dechen@redhat.com>
+To: "Rafael J . Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>
+Cc: Zhang Rui <rui.zhang@intel.com>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Sumeet Pawnikar <sumeet4linux@gmail.com>,
+	Mateusz Gwara <mateusz.gwara@secunet.com>,
 	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net v6 7/7] igb: only allow runtime PM if the device can wake up
-Date: Mon, 30 Nov 2026 22:37:37 +0100
-Message-ID: <20261130213740.3323814-8-antonio@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130213740.3323814-1-antonio@mandelbit.com>
-References: <20261130213740.3323814-1-antonio@mandelbit.com>
+	Dennis Chen <dechen@redhat.com>
+Subject: [PATCH] thermal: intel: intel_tcc_cooling: Add Meteor Lake and Lunar Lake CPU models
+Date: Mon, 30 Nov 2026 17:12:08 -0500
+Message-ID: <20261130221208.104391-1-dechen@redhat.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -98,78 +81,47 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jdcnh1PmFz9t2s
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-igb lets the device be runtime suspended even if it can't signal a
-wake-up from D3. Such a device doesn't notice the link coming back, so
-the port stays down until it is resumed from user space.
+Meteor Lake and Lunar Lake support programmable TCC offset via
+MSR_IA32_TEMPERATURE_TARGET, like other recent client platforms, but
+they were never added to tcc_ids[]. As a result, intel_tcc_cooling
+fails to probe on these platforms with -ENODEV, even though the MSR
+supports it when not locked by firmware.
 
-Only schedule a runtime suspend if pci_dev_run_wake() is true. Devices
-that can't wake up no longer runtime suspend, even with power/control
-set to auto. Checking it when scheduling the suspend, rather than at
-probe and remove as e1000e and r8169 do, keeps the runtime PM usage
-count balanced if the result changes while the driver is bound.
+This was reported upstream in "TCC cooling on Meteorlake" and
+confirmed by Zhang Rui, who posted a patch adding these IDs, but it
+was never merged. Arrow Lake, Panther Lake, Wildcat Lake and Nova Lake
+were subsequently added in separate patches, leaving Meteor Lake and
+Lunar Lake as the only recent client platforms missing from the list.
 
-Tested with the 82576 emulated by QEMU.
+Add the missing INTEL_METEORLAKE, INTEL_METEORLAKE_L and
+INTEL_LUNARLAKE_M entries.
 
-Fixes: 749ab2cd1270 ("igb: add basic runtime PM support")
-Cc: stable@vger.kernel.org
-Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
-Reviewed-by: Janis Edvarts Lacis <janislacis06@gmail.com>
-Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
+Reported-by: Mateusz Gwara <mateusz.gwara@secunet.com>
+Link: https://lore.kernel.org/linux-pm/163ff391dc6d4f828ecff95e87f5003d@secunet.com/
+Signed-off-by: Dennis Chen <dechen@redhat.com>
 ---
-v6: no changes
-v5: check pci_dev_run_wake() when scheduling the suspend rather than
-at probe and remove, which keeps the usage count balanced (Sashiko)
-v4: no changes
-v3: no changes
-v2: no code changes; mention the tested hardware
+ drivers/thermal/intel/intel_tcc_cooling.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Note: igc has the same issue: igc_probe() also allows runtime PM
-regardless of pci_dev_run_wake().
-
- drivers/net/ethernet/intel/igb/igb_main.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-index e5a2870..d8f8df8 100644
---- a/drivers/net/ethernet/intel/igb/igb_main.c
-+++ b/drivers/net/ethernet/intel/igb/igb_main.c
-@@ -5643,6 +5643,15 @@ static void igb_watchdog(struct timer_list *t)
- 	schedule_work(&adapter->watchdog_task);
- }
- 
-+/* A device that can't wake up wouldn't notice the link coming back while
-+ * runtime suspended
-+ */
-+static void igb_schedule_runtime_suspend(struct igb_adapter *adapter)
-+{
-+	if (pci_dev_run_wake(adapter->pdev))
-+		pm_schedule_suspend(&adapter->pdev->dev, MSEC_PER_SEC * 5);
-+}
-+
- static void igb_watchdog_task(struct work_struct *work)
- {
- 	struct igb_adapter *adapter = container_of(work,
-@@ -5795,8 +5804,7 @@ no_wait:
- 					return;
- 				}
- 			}
--			pm_schedule_suspend(netdev->dev.parent,
--					    MSEC_PER_SEC * 5);
-+			igb_schedule_runtime_suspend(adapter);
- 
- 		/* also check for alternate media here */
- 		} else if (!netif_carrier_ok(netdev) &&
-@@ -9765,7 +9773,7 @@ static int igb_runtime_idle(struct device *dev)
- 	struct igb_adapter *adapter = netdev_priv(netdev);
- 
- 	if (!igb_has_link(adapter))
--		pm_schedule_suspend(dev, MSEC_PER_SEC * 5);
-+		igb_schedule_runtime_suspend(adapter);
- 
- 	return -EBUSY;
- }
+diff --git a/drivers/thermal/intel/intel_tcc_cooling.c b/drivers/thermal/intel/intel_tcc_cooling.c
+index 75f6fbec2530..158bc047a6f5 100644
+--- a/drivers/thermal/intel/intel_tcc_cooling.c
++++ b/drivers/thermal/intel/intel_tcc_cooling.c
+@@ -65,9 +65,12 @@ static const struct x86_cpu_id tcc_ids[] __initconst = {
+ 	X86_MATCH_VFM(INTEL_RAPTORLAKE, NULL),
+ 	X86_MATCH_VFM(INTEL_RAPTORLAKE_P, NULL),
+ 	X86_MATCH_VFM(INTEL_RAPTORLAKE_S, NULL),
++	X86_MATCH_VFM(INTEL_METEORLAKE, NULL),
++	X86_MATCH_VFM(INTEL_METEORLAKE_L, NULL),
+ 	X86_MATCH_VFM(INTEL_ARROWLAKE, NULL),
+ 	X86_MATCH_VFM(INTEL_ARROWLAKE_U, NULL),
+ 	X86_MATCH_VFM(INTEL_ARROWLAKE_H, NULL),
++	X86_MATCH_VFM(INTEL_LUNARLAKE_M, NULL),
+ 	X86_MATCH_VFM(INTEL_PANTHERLAKE_L, NULL),
+ 	X86_MATCH_VFM(INTEL_PANTHERLAKE_R, NULL),
+ 	X86_MATCH_VFM(INTEL_WILDCATLAKE_L, NULL),
 -- 
 2.56.1
 
