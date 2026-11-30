@@ -1,66 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796062295;
-	b=KaZbHhpufOnSwQHlJWT3go6FRtLb/+531RcmgqxTwc3EXNh6KNDKHcGKiqYgWeqKlinQ
-	 0i3BsYsuo1/gpBueDza5YTfYl+RwfbWXSNaA/0CprCulIUNirP3FY46pq75siCMMUox8f
-	 ZxvvbVKa2LIGtwokaNYpihAlehdAnRUFxXbk8y0wEz/N6XLOR/7MEvfeEP6vL5KbJm7gj
-	 PN9Ttqx8zmemazQWoc/6pUmznabZdRQmmTO+UejGdHba7xSBEQR6k6+7qdnaXXq3+2e6p
-	 SKto/lvtpEFUej/GwH0+JhrTZ8Zo6pChp356JSL4ntQ1PDYn11O7Zm+uWGQPg4t4Sww==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796062295;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
-	 X-ZohoMailClient;
-	bh=dQQeSpw77lAWDv63EmTmjSAuudo9MgwHbuew/51aL+0=;
-	b=ScRibBn4TOxg8heVhkExmlrxpexsTcn6mW5CmwY6gHkTr4yu7e5udeXzWYepEuyZnFRK
-	 jDslYY6xdkgmDABbLlLfBn92GfHn0u31oFnT5fgYpBwp4Qm9rAK168/dHZ1+wihImOro7
-	 WO726LwB0NvYa3chzbdBtPZVHCxYVuD7C6tltR1q8boL3SgQbGfXSdS1R/PT1FY1Jehir
-	 CdOfWwAKBVyff7J2z+fx/KEMuoo9Vjetz1FFxFKX4jMs611YCqp0JN+U4q43mSVHDh86E
-	 S0SF0zLCfjoDqyvagmoFd3bxJywmcsil6+2PDWxUSa4vkXAYw6ArBKsdXtmtHz5VX4g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Jdm8DE0Z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796064095;
+	b=cAKsKsFzods+P4B5+h6nSWe1vLM1DgG3yvSQHj3CqsVQGwqE5T+3LRgws6MwgS9FpDQ9
+	 wxYHY4fvhij+mgFdLkOnn6abAKozxeChz7JhqOUiUSMHYYfxCmEBIHDHfNZvIYcwRXHOP
+	 +AP3HuBoMkgWZvZkPKPW//BgvoTHrH9AJZ9N7TCNFKkwNYXsU14T9DHuZ3g5wxkgFibUF
+	 sPYrbGSvhEP0BySrHkAxKl1zzw/QwNRtGTuWV4ImgEoPUtL+jT41Sxdt2TLLZrt62bXkj
+	 PpGIztGK8ShPU4cz4EGF6I9wGm3FgkPXZctWBAnCPW5+hh05lPHlz4NPFSIwROljj7A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796064095;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=EZJe6O18K2umV4KCZxKsTmPZHRlah0z35PXJrLQPdcc=;
+	b=b6Pjxy/y4Tu7yTy/TTtXruGnjKloKWytMC8yGHYOrWh/nsTXQBmT/ldFpc4vebarZJfY
+	 Zz+2fMpJcmDHMRVqOOEKbCeHU8Fb9n4ZDI6UAgCRSwEF2xORtjY2izfDAPH4tWnhcp0/k
+	 rsqc3mljdUzK1df5gx4U92myEuMAX7swuBgdGCAK/a2sn2d42b6JNEOUD1d4PRjY622+J
+	 ds37nX/LrY7DuUr16h40lQnuKs9XM7y3LaxNhu31OuAPThUUk4G6Ko6T5JSJaeWitDhdx
+	 BmumvIjAGz/Lwq4Cd9K/ydnE1gCxjqY4o6IXxxLMvOiIy5lFpIjX2wHomPEgXo87Bxg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=RlLD5X8l;
+	arc=none smtp.remote-ip=209.85.217.54
+Received: from mail-vs1-f54.google.com (mail-vs1-f54.google.com [209.85.217.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ED30606A31C;
-	Mon, 30 Nov 2026 18:11:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ED30606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7FF5606A32A
+	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 18:41:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7FF5606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Jdm8DE0Z
-ARC-Seal: i=1; a=rsa-sha256; t=1796062268; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=NkFvHGyBDLasOynqtdGy7bLzp1UF0/RUbggP3Nt9+vGmw/3bTzuDcY+X4wQy3RQPTPVuYPltyTtkTURNgsDoSWgRw0ureG1VV5Mw86bIQDztAeNm1VmQ3tS5/V6rIEz5RWcjEGwA8AILemEsIaMHk1HLp3FMrswVRu2TqrbKvQA=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796062268; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=dQQeSpw77lAWDv63EmTmjSAuudo9MgwHbuew/51aL+0=; 
-	b=X8/eb3LQpxaePPVhjAmp58d3hV8fRAGuJdCNphBGG/TYI6gzyyARSoHMYGJYP9wtDvuAu3fcMEyxNJjlnby0sLhEUDu+LwVKCmGEREkydl75dKA3x53Oqq4bqS5KVpESAP24O0ktlWZBzZ4HFOmY4wFHSTt/JHm0ZAFWMiIFh+4=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
-	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=Jdm8DE0ZRlBvqfce7IDRaBC6Zq/N37YRsdcU4Ou/zjyRYZREEUrc4aC5Sol2ASvmtGxSA8pES3yghj1OPYgzLVq7F3el26eIWty8KIxb05gufq60xFYa7btMtLgrBcDhXkIsGLqBeu+GAtETz43hYurDN8pdCE2FK6stvFnoeqA=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=dQQeSpw77lAWDv63EmTmjSAuudo9MgwHbuew/51aL+0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 17960622660291012.8829855618134;
-	Mon, 30 Nov 2026 10:11:06 -0800 (PST)
-Received: by venus (Postfix, from userid 1000)
-	id DCE25180BA6; Mon, 30 Nov 2026 19:11:01 +0100 (CET)
-Date: Mon, 30 Nov 2026 19:11:01 +0100
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Armin Wolf <W_Armin@gmx.de>
-Cc: hansg@kernel.org, ilpo.jarvinen@linux.intel.com, 
-	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, bifangknt@qq.com, 
-	nicokessler@icloud.com, linux-pm@vger.kernel.org, wse@tuxedocomputers.com
-Subject: Re: [PATCH v2 2/9] power: supply: Enable struct power_supply_ext to
- be construct dynamically
-Message-ID: <aw28F0OO4vtsDZzM@venus>
-References: <20261110165318.631010-1-W_Armin@gmx.de>
- <20261110165318.631010-3-W_Armin@gmx.de>
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=RlLD5X8l
+Received: by mail-vs1-f54.google.com with SMTP id ada2fe7eead31-7d2d1b4a83aso3536675137.3
+        for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 10:41:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1796064094; x=1796668894; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=EZJe6O18K2umV4KCZxKsTmPZHRlah0z35PXJrLQPdcc=;
+        b=RlLD5X8l3kK1wkANFKoQ6rj/cL2lxnKh6kzshDCIiVIxJhIr+aj3IJRHeYT0VgXB1t
+         a8xIBjjmIesWLh8BrcpocY/hEZxgciVp/T6rfQ5ttK6tQqsijYfI7l4EAxkwaRTSQ6Zi
+         mFr0mJ/4lI6EC2YDyIKN1J2subUyaYoVVKam+aWh2q/BT01M+cj3kRKiRZxGY0f1RRbj
+         MdoKvX2yLOmYWvdTFKhbreXwRflB3NMa0fdx7O2UcEmk7SFmz/mEq+GcoNjODhE/N2mo
+         xZshHinjoLZZw/wcojndkgzFWa2OOGohiAAOxIBtnZjQay7/lHpdGJs3T/+c69NaZ4zQ
+         tNZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796064094; x=1796668894;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EZJe6O18K2umV4KCZxKsTmPZHRlah0z35PXJrLQPdcc=;
+        b=lKX/yxfOwTG7xNRQVlpdlN5gPQC2EFuO10X6IgqpdSKlpHygNe869GpT8tNY8eK45Q
+         GwMjlGizVq26JYb9dNzRq0xAYbTHhj0/U1iHBt+GCqaoaiJaBNbiuGMj5W+DAgaurz2w
+         fk0HQvXf209CnGlxeZicwJ3uUTWC9k8rI+MoGY4Q4KhjBP3rqmwWHMcCkX+svi2Qmk2X
+         yFhpBquAuZSd53e2ODcAFsraQJoHG8q417AOxhcTByCRSssTmxoBjfALFhJy3T4ias60
+         chzaWhi3ArJvrPw2whMtwOyaRIkSP7zMSbRnmB/Rt7CVSQMoowSmKl400Ijbk/lC/RNq
+         EMHQ==
+X-Forwarded-Encrypted: i=1; AL+hErGcbTl4g95fywmZ56htkEzaB3kdGXwmKxbL3a7YPeDUXVWOW8dWGyilqcFRrgoqDKRqbd4CLbuipw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/4NTaOBsu8X7Xk/ruOjHmvKJWN4IFKUPZmi7QPXyQs3hx1EFkA
+	+pFiSCAAQPfB62cqB9w2T1A0NNdMzVJnBFgAjA/c39pxU5yFma2N/B+ztGzR3amsh9s=
+X-Gm-Gg: AZFdTZdUgbfq7sqBEtzhf8jbNqdQlUIdzDORFqElRb7QwhxdyxywvlvaBVSHjQlhO0A
+	zVmxValQg23T0t0YoMEOmr5ahCVsvNHHBMlPJ0TvhKDwjjrevW+iU0z3HwU19EQyXMeI5uv6Wkw
+	jG3bJql86QyAHw0GsPMSzyv9iCI9vC6W6+ZUhD0nzSd9tYLzFaADGfyKecU1peSzKexYHT6+otf
+	SL8zCd1OOL43FaMtKfrrKXCYk31Uyk68d1cQ+7Ci5QM+XLcTmmyg3GeoVeF2TKmrDMcg4EMWmrj
+	Y7c7Tjg88EXHO7OWNlPLI37G1hO1EuLKS+7udm9HpzKXj6rVQsUqbaV8l1yyvRn4i+TbephW0IE
+	T57NAuZPLbwg4/nQpdgB5qOHJ+koIY94TQIghjKqsoXK0GYRx7pTdZ64T3HpiiEphlqrQBa90Io
+	iB4xYYS6HilC7+tddQMBvWA1MqnIKfZE1YP6u30tmIJZ24MBCRWkQB5Z9NWQWP/AsONLshfoT/C
+	oQMuj7LFG6Qwvowwn45Yk01oVdAJKhYJ97PE+SCyZYUAPuJdMbUc3DV330yUaZl7V8/nDAE7jhL
+	1R13uuDAweNi1qsSfcGER2LiThxA1K7Ypn4XwkuI8Z4cbiCuNUUC87qZqkIPEXbTJMJ0OXgGbLW
+	hbF+Uz8Y=
+X-Received: by 2002:a05:6102:2ad4:b0:7a7:196a:84ea with SMTP id ada2fe7eead31-7d744311a7fmr20975026137.34.1796064093365;
+        Mon, 30 Nov 2026 10:41:33 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349b081csm299192426d6.7.2026.11.30.10.41.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 10:41:32 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -70,82 +89,183 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="p3dq5uwwowzt43v4"
-Content-Disposition: inline
-In-Reply-To: <20261110165318.631010-3-W_Armin@gmx.de>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.42.99
-X-ZohoMailClient: External
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 00/60] Private NUMA nodes
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: Yury Norov <ynorov@nvidia.com>
+Cc: "Gregory Price (Meta)" <gourry@gourry.net>, 
+ Yury Norov <yury.norov@gmail.com>, 
+ Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+ Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Juri Lelli <juri.lelli@redhat.com>, 
+ Vincent Guittot <vincent.guittot@linaro.org>, 
+ Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
+ K Prateek Nayak <kprateek.nayak@amd.com>, Kees Cook <kees@kernel.org>, 
+ Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Michal Hocko <mhocko@kernel.org>, David Rientjes <rientjes@google.com>, 
+ Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Chris Li <chrisl@kernel.org>, 
+ Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
+ Youngjun Park <youngjun.park@lge.com>, 
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
+ Waiman Long <longman@redhat.com>, Ridong Chen <ridong.chen@linux.dev>, 
+ Tejun Heo <tj@kernel.org>, 
+ =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+ Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
+ Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, 
+ Shuah Khan <shuah@kernel.org>, linux-kernel@vger.kernel.org, 
+ linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org, 
+ driver-core@lists.linux.dev, damon@lists.linux.dev, 
+ linux-pm@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
+ linux-kselftest@vger.kernel.org
+In-Reply-To: <awcbCkFUNfBp3ANM@yury>
+References: <20261120-private_nodes_v6-v1-0-74f5f9a115c2@gourry.net>
+ <awMdeK8O-5mffg2m@yury>
+ <179537469194.412063.13456998694958645706.b4-reply@b4>
+ <awNavE8dAGr-amfQ@yury>
+ <179542121527.412063.3452837736734095837.b4-reply@b4>
+ <awcbCkFUNfBp3ANM@yury>
+Date: Mon, 30 Nov 2026 13:41:30 -0500
+Message-Id: <179606409008.412063.14078709203102662193.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+
+On 2026-11-25 12:29 -0500, Yury Norov wrote:
+> > 
+> > Patch count is not what we want to be optimizing for here.
+> > 
+> > Your branch carries the same code (+3 lines net actually).
+> 
+> Line count is neither the metrics.
+> 
+
+Right, i'm pointing out it doesn't appreciably reduce complexity.
+
+It's the same code just shuffled around.
+
+> > It also broke get_mempolicy(MPOL_F_MEMS_ALLOWED) - it now returns
+> > memoryless nodes even if the system doesn't have a private node.
+> >
+> > > The more important thing is that N_MEMORY and the proposed N_MEMORY_NOALLOC
+> > > is a disjoint, contrary to N_MEMORY and N_MEMORY_COMMON.
+> > 
+> > The proposal here is not novel - version 5 was also disjoint:
+> > https://lore.kernel.org/linux-mm/20260720193431.3841992-5-gourry@gourry.net/
+> 
+> Alright, this is the important piece of information, and it's not
+> highlighted in the cover letter at all.
+> 
+> For the next iteration, please use the [PATCH v7] tag to highlight that
+> there's some history and background for the current design.
+>
+
+I recently shifted my workflow to use b4 prep branches and didn't
+realize it didn't pick up the versioning, this will get fixed.
+
+> >    N_MEMORY and N_MEMORY_PRIVATE are mutually exclusive states.
+> > 
+> > I moved away from that because it changes the definition of N_MEMORY.
+> > 
+> > The subset model is easy to understand
+> > 
+> > N_MEMORY               - a node has memory
+> >  -> N_HIGH_MEMORY      - subset of N_MEMORY
+> >  -> N_NORMAL_MEMORY    - subset of N_MEMORY
+> >  -> N_MEMORY_COMMON    - subset of N_MEMORY
+> >  -> N_MEMORY_PRIVATE   - subset of N_MEMORY
+> >                          (COMMON and PRIVATE partition N_MEMORY)
+> >  -> N_MEMORY_<FEATURE> - subset of N_MEMORY
+> >                          all N_MEMORY_COMMON
+> > 			 some N_MEMORY_PRIVATE
+> > 
+> > It's additive. Users pick the set of nodes they want for their purpose
+> > and don't have to cobble sets together or remember special helpers.
+> > Users don't even need to know about private nodes most of the time
+> > (mempolicy being the one major exception here).
+> 
+> Do you support private nodes for HIGH_MEMORY? 
+>
+
+no in-tree architecture supports NUMA=Y and HIGHMEM=y
+
+> 
+> Does it mean that COMMON and PRIVATE is disjoint in this model(s)?
+
+Yes
+
+> If so, the COMMON is excessive.
+
+No.  COMMON is the set of nodes that don't include private.
+
+i.e. the set of nodes services / walkers / etc should use by default
+unless that service explicitely has been made to support private memory.
+
+Without common, anywhere you touch N_MEMORY needs to explicitly exclude
+N_MEMORY_PRIVATE.  Rather than make everyone know that, you have them
+walk N_MEMORY_COMMON instead.
+
+> 
+> I didn't understand the N_MEMORY_<FEATURE> passage. Can you please
+> elaborate on the 'all this, some that' part?
+> 
+
+consider COMPACTION
+
+compaction.c walks N_MEMORY_COMMON by default after the first set of
+conversions.  This means private memory is never touched by compaction.
+
+Later we introduce N_MEMORY_COMPACTION and compaction.c walks
+N_MEMORY_COMPACTION.
+
+A private-memory node-owner then registers the node with compaction
+support and compaction.c is allowed to walk / touch that node's memory
+because the feature gets turned on.
+
+COMMON nodes are automatically opted into every feature (because they're
+common memory - the kernel manages the memory by default).
 
 
---p3dq5uwwowzt43v4
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v2 2/9] power: supply: Enable struct power_supply_ext to
- be construct dynamically
-MIME-Version: 1.0
+> If common and private is a disjoint, you need a single flag to cover
+> both states. Or I miss something on it?
+> 
+> Also, it looks like the 'COMMON' memory is one that available to MM
+> allocator and other API. Maybe N_MEMORY_MM then, if you still need the
+> name?
 
-Hi,
+N_MEMORY_(MEMORY_MANAGEMENT) lol
 
-On Tue, Nov 10, 2026 at 05:50:03PM +0100, Armin Wolf wrote:
-> Providers of power supply extensions currently cannot construct them
-> dynamically because the pointer to the name string is declared as
-> being const, even when the remaining members of
-> struct power_supply_ext are not declared as being const.
->=20
-> Remove this pointless restriction to allow providers to dynamically
-> construct power supply extensions.
->=20
-> Signed-off-by: Armin Wolf <W_Armin@gmx.de>
-> ---
+N_MEMORY_MANAGED but that's equally confusing. this can be adjusted
+whenever in the series, since it's a big find/replace.  I'm not attached
+to any specific name.
 
-Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+-- 
+~Gregory
 
-Greetings,
-
--- Sebastian
-
->  include/linux/power_supply.h | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/include/linux/power_supply.h b/include/linux/power_supply.h
-> index 73bcb127d0fc..a0cabc139298 100644
-> --- a/include/linux/power_supply.h
-> +++ b/include/linux/power_supply.h
-> @@ -318,7 +318,7 @@ struct power_supply_desc {
->  };
-> =20
->  struct power_supply_ext {
-> -	const char *const name;
-> +	const char *name;
->  	u8 charge_behaviours;
->  	u32 charge_types;
->  	const enum power_supply_property *properties;
-> --=20
-> 2.56.0
->=20
->=20
-
---p3dq5uwwowzt43v4
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsNvDUACgkQ2O7X88g7
-+povgxAAoZhCd5OirFbXpXRvyhEIdmCPKHlC2FCOB47R3JiXaZ6Zmof8FkREL3Ro
-0sfZy5VhYs8ve2qkPd5GkvZdpX0GkEpA+lEthCFlSJs0jbCR18QzgrBP8WlVcwf2
-5wGME74wsrStbiMf2yQdJ6yXcq8xNVKygpMf0Xsxn1oLxMENZqX1J847eOJI4FFP
-niJzxjYF5y16y/8Fu2aJlMz0+bFGe3qmXdbcvm9dckMxdIzz6PEN7FSFH5kJEXIW
-NnHxv+AQtndIidl0TQw/iaxXtuQXS0b7gqhPfLe3Es/jAr4qK1JyyBBdiRQWHcUz
-+BVnitlHPAaDVb1TM2ohjNHyp/hRJP2cVwjAMbZvFQjRmJN0FRAQzWkq2c8I7x2h
-4tIyijwsYF0EarQ72oSQEnhPD2YJ7EdFYQxrRlaH0YKQwDDQld5Fbo2+n55bPSvJ
-6vK9y9YhrVjqK1T/fyhEXcc+krNQjYPyPzzL5HI9YJCR5xj5cflVa/w54qvvM/Qg
-6HtZ4EGejOIaUWdBP/Rc5Q8jy+IJKqkVXoGXDUwyC0x+7NvkU6QS8RQL6vhAff5w
-W3j7KsUvCU0fN/Cc4aZtdaECxvbslWSJ50IGUPCSZFKQ276PT+/4Ty9YDxKkjNQw
-e303PWUoVR0AC3pL7ImLcS9BObycTirgMmoficBy/m2fR9DnQs8=
-=NIHv
------END PGP SIGNATURE-----
-
---p3dq5uwwowzt43v4--
