@@ -1,83 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796053749;
-	b=xJec9rsaT7RNsxL81RiaWYJnLnPe46ZuYbmgXLil6eepFu0OTNsGXQ6H3ySSj9Td4ZDg
-	 7xXAVGzweQLzERMDrlIGdr7ej/ZXL8zlcqCBzpNjQVjkyDUGPyHgghA4GtYLawRYPm1V+
-	 Fn4z/MRidRfSs00P76FSBEfvjOyXV1M4qcpJDVFtjfBkUO64CeHknQbcREFuBhjF/LeG0
-	 VCtNm6Jjvc+u2aiMda3ZRs9LY9MvWAoJZdlil/FsMyXxHZchHm1e0XX7zeXV/WUPONnA2
-	 8R5zCdxS/3DojEcWLsIdGxZJJxDhdHCYhdJEK9Yopkb0EKZJ8iKuEt+GUcxWVeNCOIw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053749;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=+qkW6VHZvazuuQX0G0Y9koiWlmDZh7cDA4h//bFJ+D8=;
-	b=edJEQARRLzgeH6O5gTys0Sg9fNApTfG2z7pi5NIb05GgybpzQ0Ks7Pdy+lUFggEWNpPo
-	 DRhggU++1EmkO72j2X2wZygfNzduuvH7aeppC4GHIso+jpn7nxBFeOLY8JeXJgqz+qxYL
-	 x1U6zAk/Q795e8Sm83VF8QqCkf2hm4Q9A6j987G5o9HPI5SNtxMM5xAt5xFJgAAX/t8RR
-	 9sntWX5rJLErVSTweY1LzO55Ry82+NpSbQdr1xwtp8v35qCSaCLuIYKty215GMTd7AHyN
-	 z5ECcx+FWGeL2NUGVQi7KOPHEZn6WBGR0fnMEvAW9MhTH/hdcr6StlvS4tEm94fMcjw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmxkAZMN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF53B606A31C;
-	Mon, 30 Nov 2026 15:49:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmxkAZMN
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796053749;
-	b=2vEXa8Vkoe4LaTAWqAEoq4YEsyUyzqI+z8cTkjfGQNksz6mvfTwOUsNN8VB0YWXx02Pn
-	 YlFLdojfwKGCQCiAdRuvgZdjzr0JX8I9Ud71GWvIK6S8UXX5kDWvqTaz/rH3fxk1Bplql
-	 Aju+BMXkLX5Ux611tVvwZr1RE0RafhNu0zp8APy8mxfcThNQnJl09RL5QnQn+SgAZLMwL
-	 rV3v8h+YxYiezngjLsttppx66Zqs58+t0mH8/tMDcKljZAW/BkZvNTOWBvz1ucsGrvNox
-	 lR9S9s24Af+3y81ZoWQKw8M6W0a6ot0QmlPen1WAWeF0+2RdsMZnLzYG1cw+3ul74nA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796053749;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=+qkW6VHZvazuuQX0G0Y9koiWlmDZh7cDA4h//bFJ+D8=;
-	b=HT/IYzC0PIgeir5hBfy6Op/ZqD5JyPBNzS4qdZVESLprn2Rfu30TjTGhPHz4o+aE6UcS
-	 ewIq9+l9kgKxkaoTCdu9nAZjo1rRX+I/J2dba9HsBmjCgoAmZmvhXhJJQxTnr6Zg0TzD3
-	 phzOp2us7uKrSi49RXU6XhhF1KTFqFiH9hUnmSvdUG9ccMDr6INHP/dwXIUVUUvIzyf6J
-	 MOs1Hfaf7B83rQiq8VCzr8CNv2n8cbO+pEfMdF+3fW4YIMgA3voOYzwqOc7gCYEj8MUDD
-	 +YDcsn7NK+2tszsS6f5kSLAp6sdx+Qy3kDIHoAYvi1xFUuiZfZXHMKphzJ9oGi9k12g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796056103;
+	b=XcmMK+wDrK/u9zpDWUg6+A96bBgBVMwCwUNtEX0h2NOno5I96euu9a/HNH3SAblYSIfG
+	 jv4DWfQLJsiAkL40z+88/TvvS92EgsVWbGso/ZR8RrbrJdjy1t6UxMqXPqknFn2V2troX
+	 gvEWiIG/BGwHUdvs+39a69DCD80JZfuUE0gdaJ0rvC3P1vkIkR5eO4vnSrs0+qGxtN5hl
+	 CzK0l4ufBBvCjP95Yb4mStHEGb8dPGsThqOAUM7Osfre1XcrVygNjwv+5jP3tmJpHFmus
+	 wrOGx7ANElDc8hVogJCfXQG/oUoShcm3u400dHPLOMyyWbMfu7mq/YDSU5BvNjctyaA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056103;
+	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:
+	 In-Reply-To:References:Subject:Message-ID:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer:X-FB-Internal:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version;
+	bh=2xUonZlVuqsx4LV/ja6DGD2FjeT6y1V72hanWxh27+I=;
+	b=CVO6N+e8c1w0TG7utBzQn0JUMbIxr2XUN3VTvgmfuo4JrxfCi+B986WFdLjWdUbUYJ5u
+	 duMqvVNxxG8C/xW3lq3vrzf7GswIdNz60sScCVg3ZWCM8khIi/JRV1vOjvSOKlrPWBN+z
+	 R+AdcbdPGl+hVjaULzvDphOE1AavpQgiw4/cIsnoixCVLXVWTBhAnsSpV/3If3qqIJCbK
+	 NG89sU8i42M0jd45nIVKRZlyX68UYJLGrVyIWk9XXb0AgCrUaVicg82RIMCck2DpEJEc8
+	 0aQ52b8uzOK5RLXCaAguA9adbRhWWZeewXuvHV86Qjc5UgOyRC42qOkooZcMHAFnNRQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=kernel.org;
+	spf=pass smtp.mailfrom=meta.com;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 732041F00898;
-	Mon, 30 Nov 2026 15:48:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796053749;
-	bh=+qkW6VHZvazuuQX0G0Y9koiWlmDZh7cDA4h//bFJ+D8=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=FmxkAZMN5IVy/mYqLTZUYgCCnpn0iLV8r6a//4EgOwWQTw+W4i964GXlu0UzZcOsG
-	 KlB321iaGu59O+/+YqCw1EbEBSPjrg1kzHeyFutMzvOZjUUJ9xQNZa682I97We9VU2
-	 Xgs60Fg06mRskKfiDGC7W7AiuSzlqDhpU0a9U91l1UrepJVjRxnWU6PE9FK7+GDy6c
-	 Q7o1/srNSZbkpN7BisrNBYRt8L7GHz5jZCU8MdW9B83K6Lns1eyVGogKpWG5NpUIjl
-	 dQBydAshBf0smlJ8vXOVF4yN3pIylCsy+sTJ3J8pTJe9Rsx5HBNKN5csUh8W8sQNIS
-	 LnNnld8VqeI0g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DFD6C4E92A;
-	Mon, 30 Nov 2026 15:48:55 +0000 (UTC)
-From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
-To: rafael@kernel.org, daniel.lezcano@kernel.org
-Cc: rui.zhang@intel.com, lukasz.luba@arm.com, linux-pm@vger.kernel.org, 
- phone-devel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] thermal: core: drop duplicate CDEV_STATE_UPDATE netlink
- events
-Date: Mon, 30 Nov 2026 15:48:55 +0000
-Message-Id: <20261130154855.95907-1-iasnezhkov@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EAE9606A33A
+	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 16:28:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EAE9606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+Received: from pps.filterd (m0148460.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUG1YGH587027
+	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 08:28:22 -0800
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4j7wbg245m-4
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
+	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 08:28:22 -0800 (PST)
+Received: from twshared36151.31.frc3.facebook.com (2620:10d:c085:108::4) by
+ mail.thefacebook.com (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.56; Mon, 30 Nov 2026 16:28:10 +0000
+Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
+	by devbig197.nha3.facebook.com (Postfix) with ESMTP id 106BF2FCE6224;
+	Mon, 30 Nov 2026 08:27:55 -0800 (PST)
+From: Keith Busch <kbusch@kernel.org>
+To: Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+        Sagi
+ Grimberg <sagi@grimberg.me>,
+        Moritz Hiller <m.hiller@pc-heini.de>
+CC: Bjorn Helgaas <bhelgaas@google.com>,
+        "Rafael J. Wysocki"
+	<rafael@kernel.org>,
+        <linux-nvme@lists.infradead.org>, <linux-pci@vger.kernel.org>,
+        <linux-pm@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+In-Reply-To: <20261127104637.219891-1-m.hiller@pc-heini.de>
+References: <598ee2b4-32aa-4ad3-99c7-db7f9a7e7736@pc-heini.de>
+ <20261120180814.GB1810@lst.de>
+ <20261127104637.219891-1-m.hiller@pc-heini.de>
+Subject: Re: [PATCH] nvme-pci: wait for MMIO to come back after resume from
+ suspend
+Message-ID: <179605607505.3037597.13015411363566738180.b4-ty@kernel.org>
+Date: Mon, 30 Nov 2026 08:27:55 -0800
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -88,140 +75,50 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796053735; l=4851;
- i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
- bh=U5PQ8WXftCP6fNuFsTpnl0jBQfbBRfXc6q7BviETLxE=;
- b=ovzZJMnxWfHrFGMtKiNFSd5gMUn/YB7X3wMnarYj98qckXg+uFx/U7zIpTTVTwcnJzjMxkyVJ
- UtAChIPnNQCDCwY97Hn1vKZzWoobaiV25uHg5oCQQOH+3QGN2ofIEb8
-X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
- pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
-X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
- auth_id=1643
-X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
-Reply-To: iasnezhkov@gmail.com
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.13.0
+X-FB-Internal: Safe
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2NSBTYWx0ZWRfXzH7aRL+3UQjb
+ 2GY0hVPaVwP0s47GU7YbeLfM5kO1v4AOxvMVR2xiBoryVjI52JxZ/ZtW2yDPMeluDZlrUv90vPB
+ kc3BXA5C1pZDP1BlzeuizTx9Nh8vCpWieq9dhcrdDNBXlZIRalNjanvaKYa4Vwcf9JcgocVTNYF
+ AN+WAZCED83R7rZGMMVvyc6cDoUD/LSkLJRg5SbQbgTxp9t04NqJK4if1nS664lCdgqrWUwb5+8
+ 7OisA2hDODnd38iDSPOEYjFAmpvVOqcMbreLydKS7FR18rciR9GBwsMZ2ps59x2vPFdec/E925o
+ WQr0bILs2tYhOOQfQNyGvavuZ+YnEfujRoPpfxC6iXR4Dch07A4zHhdXtMyD1lseEQ0dwsruP3P
+ /unLuuhICCKBpSc+IkL+Sj80lxFzPuXEV+BTsCvFAYQXgq/z5ji7ygObLXuGrmnEEArv3FvOStF
+ Ghany2ITQFG1uzgSPlQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2NSBTYWx0ZWRfX15GPWNAzrvqK
+ SkQS79MBDF8dNAXVjETCEDqKmrPKOQqXZNU5SXKGdHHVGOXR4atWkBSod6IiJzNFJxFjyXXuWom
+ xVOdEcvFK2Nw6Q0wLHKnVDbmTR59Xcc=
+X-Proofpoint-GUID: XFDH6494Tp4SBNyyVMBmT_SDfxoKm3Z-
+X-Proofpoint-ORIG-GUID: XFDH6494Tp4SBNyyVMBmT_SDfxoKm3Z-
+X-Authority-Analysis: v=2.4 cv=Z595j3RA c=1 sm=1 tr=0 ts=6b0da426 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=zTyVSQpn9glcjovb:21 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=JnKecZnUtZousrUlYMGU:22
+ a=VwQbUJbxAAAA:8 a=4XjnheqNxR2ywbiGcb0A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_04,2026-11-30_01,2025-10-01_01
 
-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+On Fri, 27 Nov 2026 11:46:21 +0100, Moritz Hiller wrote:
+> On an ASUS ROG STRIX X570-F GAMING (BIOS 5044) with a Samsung 9100 PRO
+> attached directly to a CPU root port, the root NVMe drive sporadically
+> does not come back after resume from S3 (roughly 5-10% of resumes):
+> 
+>   nvme nvme0: Disabling device after reset failure: -19
+> 
+> The single readl() of CSTS in nvme_pci_enable() returns all-ones about
+> 200 ms after resume. At that point config space answers, the link is
+> up, the device is in D0 and there are no AER errors. The controller is
+> not dead, it just needs a few hundred milliseconds longer before its
+> MMIO space responds.
+> 
+> [...]
 
-thermal_cdev_set_cur_state() calls thermal_notify_cdev_state_update()
-unconditionally on every governor update even when the cooling device
-target state did not change. Under polling governors such as
-power_allocator, a thermal zone bound to multiple cooling devices
-(for example little CPU, big CPU and GPU) broadcasts identical
-THERMAL_GENL_EVENT_CDEV_STATE_UPDATE netlink messages on every polling
-tick even when each cooling device stays at state 0 or holds a steady
-throttling level.
+Thanks, applied to nvme-7.4.
 
-On Android devices running Pixel Thermal HAL's ThermalWatcher (which
-logs every received CDEV_STATE_UPDATE event at INFO level), this
-generates ~12 redundant netlink broadcasts per second under warm
-workloads (~25% of total logcat output during sustained benchmarks)
-without representing any actual state transition.
-
-Track the last notified cooling state in struct thermal_cooling_device
-(initialized from the existing get_cur_state() call in
-thermal_cooling_device_add(), invalidated to THERMAL_CSTATE_INVALID on
-sysfs cur_state_store() and thermal_cooling_device_update() under
-cdev->lock), and emit thermal_notify_cdev_state_update() only when the
-state actually changes.
-
-Leave cdev->ops->set_cur_state(), thermal_cooling_device_stats_update(),
-and thermal_debug_cdev_state_update() untouched so drivers that rely on
-periodic set_cur_state() invocations keep their existing behavior and no
-extra per-tick get_cur_state() hardware reads are introduced.
-
-Tested on an MT6789 smartphone (Linux 6.18) with power_allocator across
-a 45C-52C thermal sweep via kprobe on thermal_notify_cdev_state_update():
-102 trace_cdev_update calls over 32 ticks emitted 19 netlink
-notifications (state transitions only) with 0 consecutive duplicates,
-and sysfs cur_state writes invalidated last_state as expected.
-
-Fixes: 55cdf0a283b8 ("thermal: core: Add notifications call in the framework")
-Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
----
-Found and drafted with an AI coding assistant.
-
- drivers/thermal/thermal_core.c    | 4 ++++
- drivers/thermal/thermal_helpers.c | 8 ++++++--
- drivers/thermal/thermal_sysfs.c   | 1 +
- include/linux/thermal.h           | 1 +
- 4 files changed, 12 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/thermal/thermal_core.c b/drivers/thermal/thermal_core.c
-index e8d4da0..43b592f 100644
---- a/drivers/thermal/thermal_core.c
-+++ b/drivers/thermal/thermal_core.c
-@@ -1040,6 +1040,9 @@ int thermal_cooling_device_add(struct thermal_cooling_device *cdev,
- 	if (ret)
- 		current_state = ULONG_MAX;
- 
-+	cdev->last_state = current_state <= cdev->max_state ?
-+			   current_state : THERMAL_CSTATE_INVALID;
-+
- 	thermal_cooling_device_setup_sysfs(cdev);
- 
- 	ret = device_add(&cdev->device);
-@@ -1188,6 +1191,7 @@ void thermal_cooling_device_update(struct thermal_cooling_device *cdev)
- 		return;
- 
- 	thermal_cooling_device_stats_reinit(cdev);
-+	cdev->last_state = THERMAL_CSTATE_INVALID;
- 
- 	list_for_each_entry(ti, &cdev->thermal_instances, cdev_node) {
- 		if (ti->upper == cdev->max_state)
-diff --git a/drivers/thermal/thermal_helpers.c b/drivers/thermal/thermal_helpers.c
-index b1152ad..4f13eb6 100644
---- a/drivers/thermal/thermal_helpers.c
-+++ b/drivers/thermal/thermal_helpers.c
-@@ -144,7 +144,8 @@ int thermal_zone_get_temp(struct thermal_zone_device *tz, int *temp)
- }
- EXPORT_SYMBOL_GPL(thermal_zone_get_temp);
- 
--static int thermal_cdev_set_cur_state(struct thermal_cooling_device *cdev, int state)
-+static int thermal_cdev_set_cur_state(struct thermal_cooling_device *cdev,
-+				      unsigned long state)
- {
- 	int ret;
- 
-@@ -156,7 +157,10 @@ static int thermal_cdev_set_cur_state(struct thermal_cooling_device *cdev, int s
- 	if (ret)
- 		return ret;
- 
--	thermal_notify_cdev_state_update(cdev, state);
-+	if (cdev->last_state != state) {
-+		cdev->last_state = state;
-+		thermal_notify_cdev_state_update(cdev, state);
-+	}
- 	thermal_cooling_device_stats_update(cdev, state);
- 	thermal_debug_cdev_state_update(cdev, state);
- 
-diff --git a/drivers/thermal/thermal_sysfs.c b/drivers/thermal/thermal_sysfs.c
-index 0c2313c..863bcd5 100644
---- a/drivers/thermal/thermal_sysfs.c
-+++ b/drivers/thermal/thermal_sysfs.c
-@@ -558,6 +558,7 @@ cur_state_store(struct device *dev, struct device_attribute *attr,
- 	if (result)
- 		return result;
- 
-+	cdev->last_state = THERMAL_CSTATE_INVALID;
- 	thermal_cooling_device_stats_update(cdev, state);
- 
- 	return count;
-diff --git a/include/linux/thermal.h b/include/linux/thermal.h
-index 306ad17..494feea 100644
---- a/include/linux/thermal.h
-+++ b/include/linux/thermal.h
-@@ -124,6 +124,7 @@ struct thermal_cooling_device {
- 	int id;
- 	const char *type;
- 	unsigned long max_state;
-+	unsigned long last_state;
- 	struct device device;
- 	void *devdata;
- 	void *stats;
--- 
-2.54.0 (Apple Git-157)
-
-
+[1/1] nvme-pci: wait for MMIO to come back after resume from suspend
+      commit: b2e0423d643818158371825a998401cfd257c74d
+--
+Keith Busch <kbusch@kernel.org>
 
