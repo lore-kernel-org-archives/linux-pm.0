@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796041209;
-	b=AuphJhWM+U7ZHHXo5YapZwGKDjZog7nFjgDjfpcT2VyblKDnMhc1Ok2lovO0SJejDFZV
-	 b9qCm35rXKnaV91PDstL2pMYYq126JZDZMONxgtAxX0GPB8Z9d3SBFI7FeUG4++/ixsZd
-	 6uAw5Kpb0jabiZRe+XPjSji9mjdFewyvh+LqfOyauJkpFj+/pr1JDSYUhQUDcLNzw82uG
-	 QRGYRqtQSKz9DBpgA3ez4aqPowYOhOmOA0FmWYiiEGyAXZijHt82+TFB+q040E6EXXRlm
-	 LN6UOgVSn+fsTtGvILi2q60XZiJGgh2Hia+6WyuwjC7TowA1FQhoJQ7qZbEjZxhs+/w==
+	b=1aPwSTyg32hivbs5ORlFzVJVKC0xxefTK2osug63+CLrIeXs9VHyrjd4Kx0ayDbJ64jn
+	 nJHpiyXdEb8YhM9+f0LT6/EnjButTJjpa79OSSL8JHx1R7wCrDR7RJHMOwbY8eY5JeZYI
+	 8pZGSzfC9Tpld6GAdXhB8oA5swgPdcPYbbll1yamF6qVeDoB6CoW/xY1XVKupL+fr5eni
+	 zn6LFiZiKNAiQcJx6jUs/8kcl33zL2hCr7ds9DZsDRdvjTD1opZd4ybNMOvMWXIxgO5Fm
+	 8FU02h1qtmPwyBotzQ1ExGERQmR6Ej1tYa2RUMOxSdXuc4Qt/l9hl1WHC3wWbxNtThA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796041209;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=E7/nSa+gx/P9R6I7EzQuWN79bAtE5F8PD1MABkuUIcw=;
-	b=Rm5RqC5TIuXNlY1yYnGrl64gFnmjJeteXZJzUStTVlLliWI+PJxRQJEbUG8swoox0O5l
-	 ZTRdg+KZT05iuf8vTwK1RDlaoki3SEVao2/eTSu8MgJHjPibIMa3viZtP6+SNwTD1UOeJ
-	 9pjcuweYZSnO3tkBFVEnVwwyIHyQF4pLn3Bn5fQgDPC6f+fxnRA15fRowBoLnkils1K9c
-	 6OqqDcBexqG0xCxFC2yY7sa0thW4y3yAxw4iQg7QAPDd0/Gv4ogFmaUFPtrLanxOpBK1y
-	 iQNu258PqHgtEMZT1NO+63uqEJybiVJsLy02Ca0JkqsjxVlZX6QP0eQns/lmLX0v50w==
+	bh=nwoUDFy285+sBxMGRuUWpcS+tUPk8UwiqXCOAGwlkXc=;
+	b=r/7E3k7Qx3WG4UfZiK+iKwkpU9iA5w4XxkDXpuVuR1+ncY19CuZEtxy8Ep9m6L2lDb+d
+	 ZP5OB1KyjoN/NKsN25iwUf2JCBZZv61pLX+eQU10PkOzmr8vpr1QXLJAOmAqU6nedxzgw
+	 SMVox1lYAtl/DaNS4GyOR+PCTqKVx+X6VDJNPr0NZ8Ar66/lV257ZGftj4KfL4KU8OFbk
+	 dUXEipSiJ+vwPjFMxHUaZqsq32r6dkv3iiCkeVbxnxoGZsv4y2t2/wGo5Md4WV5z+V9Rh
+	 rcgc0CwAJx6agJNnI+xVN0l6btcaVh6KozC79XGYDgspaHNXhtjMItsr7oGXNVmfulw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aIO37n87;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nyhDnFOW;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9D21606A336;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74704606A330;
 	Mon, 30 Nov 2026 12:20:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aIO37n87
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nyhDnFOW
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796041209;
-	b=i4ZnM1GkXB3F9r8tSI5FTn7Pc5JutRfbi6J/eZm9rTREx3TAz139MOTW2kpguckj02Cj
-	 5Yv16jEaBSP4+mdBOTi7x0AsAHxT4aNcu3ltQPt9M/dD7BZ0D787ihMaZMQJ8hJu4FoQU
-	 S9Q/x/1E3A9fAPKhEEuQvLU4OE3q4u0mg2uSoJUNW6kyw9DtItKGBJEgsRMnRrGkUkAxv
-	 zXqRFPavxEBEH/nRCARLqG96eeHgT+qLIYmsTdnaMWIMdtRVyrCPwpF8FBfX52U/M0bO0
-	 hXwLG2j6YYny91POcnkqrKZR+Vbfgsx9pReQT1i5BHoF+xI0nlhTLUjayMCpcqXPxfQ==
+	b=SrXXDCvUpcu0fX2Ov+VwEzqGpJY4gODxUBbgtOxvag8uAXuu9bnLnYipDKwUGUJ5Xur5
+	 G0+y5E5k9gp5b67XoJFk2Uda42jcIRH8zJeVnZo8rmLJ0SzqrGRh6mT+WdqRgQEGXU09X
+	 giFbAgocG8b0NycdZrwRmhanTazoE1LLzhkoFZHaKUNAP9BdNRB2gba3u8FEWZ5HyyOWV
+	 Oq8CeVV8PaSWKkaLYSqhmAWSZVuMu1KOtpgD5i/LSYetGw6zv8q7IMAyKXtNqgstLXrCR
+	 TRTugAY0D5HTp5R0lFB1EIpAbi3ntQStxiAs3qMSURkme0coOp9uZXg0nwBHs2w5oxA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796041209;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=E7/nSa+gx/P9R6I7EzQuWN79bAtE5F8PD1MABkuUIcw=;
-	b=U2rcePMDZMiwRyaEMxeCFB1BBhiamcOB08jKDynwrkpjtxdOSWTKSqGI/6+88iAfLlBl
-	 ezJ6Y6czklrfsKyFbZqGcbN7tqJpl3+/hWb8B/CtLwxzt6yk6+zWmnZlFH7tG6+d0VAmc
-	 CYVTv1m8TYy8vg+Gy2Ir0/xDNMNSknXwjO6IG2vdcHT0UC1blei3aGxMA5xZfBXd+Eq6Z
-	 R0SYxx4PfWp+uzTDHtVJ+5d/j6e8djhrLhaVafCfCjaquaGc3Cf7Igi9QM7o0ZQd2Js4h
-	 sysdc7EB4U8jHIr8N8liFHtOCKoAC4Y9U5rwHQYK1/Hhzcf/RJClmuiJB6ZSk3GP8YA==
+	bh=nwoUDFy285+sBxMGRuUWpcS+tUPk8UwiqXCOAGwlkXc=;
+	b=uVofdgcQUxv9iFSp8wWkTBcmkJfQvME5HVcMDQIwxiBauE6tA1xYzKYGvnJjb/jodPgW
+	 YPaAnIPiBwTwlDAhPaRzdYZ3iieEjU1sw9/ElOIbxCddRGU+QBNtdZ1tNruwD8asGJ5nP
+	 PPA14lk6VzAGgSY4KGskqf9w7sllPdEB9A8XDmeCPCqNYmniO0TmE2kP1VVBw4mQPgLNz
+	 zlmN1R6Q5COulj/5N5HKPTe0av3qFqsBBZpdK48PcXRFxOXwYpv2CeczFJi7p6bl8NA+S
+	 +kihuhwbRMK3/jkFEZJtveATKJv4nBFRw7VnyTtkMnXkfcIZWAeAwzihr/UtjCmN5/g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EE4E81F0089C;
-	Mon, 30 Nov 2026 12:19:47 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1CA571F00898;
+	Mon, 30 Nov 2026 12:19:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796041209;
-	bh=E7/nSa+gx/P9R6I7EzQuWN79bAtE5F8PD1MABkuUIcw=;
+	bh=nwoUDFy285+sBxMGRuUWpcS+tUPk8UwiqXCOAGwlkXc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=aIO37n87Af4cup1Wh6lIcS0QeNaxIwM1ef+CH0OlZGTp3k4a0QyBzTl7/DGS4AUzb
-	 ekar9UADzk/naY8u0lDTmzC+wnsNR5iYiEc0Po5HIykUYam1uRDEP/XBV0IBPpE2tE
-	 RrbOQaV8Y/v7M79F1HujDGM95vvOZXKhj+5fEorFHobh0ULCMUoSGKsPV9ZuWsKLqQ
-	 3eZwmJffCpdZKwTdRiELZt1MPq+NF7MA5iVvc8TI8Rz7eoy5lrXbuhdEg08Aywlo8Y
-	 wE+5g/4FAOS6e4YMc0xeQOpBOEJsM9SngM+8kol3aQkRhVZeSp+2VW9SPlmxgMZo5/
-	 px7N36ErvKxDQ==
+	b=nyhDnFOWSSbP9zI4ddazl69Vj0JMp50EM+SRgydTBT7oZXlUF/lfgRXpeLcJUbeFr
+	 h5uAbG6w3avqb+6a8z/wAOSEwtejAyohxmMFyjskG88KQ8MkKhCQDqFDkWEYWcW3zD
+	 g9Wzy14Hml+up0zWHphkcATE+9/XPcacoPA3LlOm1Y76d/4a0umc/6o7e7YoWi7+uU
+	 at6mN08PStUCsTL87L2VFWw3NSmBMfriEKOZ+tjMrA/6g0SGSeH4Q74R8clQlD1bK+
+	 dYaWtqJPzxoaI1XujCNH5p56OLqxM/mUxFDbe9/gvxcamr0LKOrgdGYaDqhWI0Ubl/
+	 /7D/UipRl570Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7FE7D4E82F;
+	by lkml.kernel.org (Postfix) with ESMTP id A0CC74E833;
 	Mon, 30 Nov 2026 12:19:47 +0000 (UTC)
 From: Manivannan Sadhasivam via B4 Relay <devnull+manivannan.sadhasivam.oss.qualcomm.com@kernel.org>
-Date: Mon, 30 Nov 2026 17:49:41 +0530
-Subject: [PATCH v2 2/5] Bluetooth: btnxpuart: Add auxiliary driver for PCIe
- M.2 modules
+Date: Mon, 30 Nov 2026 17:49:42 +0530
+Subject: [PATCH v2 3/5] power: sequencing: pcie-m2: Create auxiliary device
+ for the M.2 BT interface
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-pci-m2-bt-rework-v2-2-922fcad88987@oss.qualcomm.com>
+Message-Id: <20261130-pci-m2-bt-rework-v2-3-922fcad88987@oss.qualcomm.com>
 References: <20261130-pci-m2-bt-rework-v2-0-922fcad88987@oss.qualcomm.com>
 In-Reply-To: <20261130-pci-m2-bt-rework-v2-0-922fcad88987@oss.qualcomm.com>
 To: Marcel Holtmann <marcel@holtmann.org>, 
@@ -100,19 +100,18 @@ Cc: linux-kernel@vger.kernel.org, linux-bluetooth@vger.kernel.org,
  Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
  Rahul Samana <rahul.samana@oss.qualcomm.com>, 
  Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
- Sherry Sun <sherry.sun@nxp.com>
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10724;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10325;
  i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=N6f1BxJhcnFsWcqT45rUAyoepgWtgP5vTq0ohCFr7EU=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrDWnfe9L+0kwh2aiGLtb/iPoevBe/71pCgUA9d
- BxImUYVexOJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaw1p3wAKCRBVnxHm/pHO
- 9Qz8B/95Te95dmMNZcJOp9YJZjUBLfDReeOUDGU6IMZdp9whCyAhJhw6rZs1cWjsS8Dj4vhs8ep
- Fhwqf/fdBQ/eVbDxYmnksBwHJET9UV1TiYB7p/xmAzzJ0vSBFQv02bPbG0e5l1IuSQAfRFDqUkS
- aGXkTXM+ua7h/HCo2JaNhQEk+b1IHH0OuiM7DR9ocoywpSDK1pMUw1ao6uG9fzVfNgj5Axi858g
- RSQy9wqRuLWWEPffv4C34bi+MCcro8TD5RBmSbTvIbdzpjDezbJyQb9XJINglchpYtnOBu3lkjw
- Ev4IgqTQ8j9LzhNmC5FcxI1SVoXhx246FyGZD3uYl+/1Zm8g
+ bh=dR+77FZGB6/Jfj8eSJPqXhoGBzzpqyRC7uRQFFcpo6Q=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrDWngAC0d25XF4aB9qzq/yAeGGPr6PlNZz5Go4
+ k4LoTv7RAmJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaw1p4AAKCRBVnxHm/pHO
+ 9TQXCACPev1ESCFgJfIx3SnRsBMuD9gJGlD5K7wSSfTvmJkmKPecsW43cJhXebC4ZGAENfULrsv
+ QsPUl53jVwZcSk8B7GF2Vkbgu0dtUimQqtagjBTRX13suF54cjxkdLc4qZGZFSSqsOet8UxMwOo
+ XOIRk93qCkrJ+8Wv8NmT6AdcNxIehsiJg1DWHc8bi1l4ngkkZ74RfB8mu8LOjAukYmNAuN4EBGu
+ Iz3iFSgSmHSnBhuYP/W8hHJP0xR9QmXptXTyPOC71h5f5CmPsM5UaSB0nLuvjc0wUYy6qxvORuz
+ wkFc3dT2J/L/19QckZbGOh0whgS+lGbVZCMNdF14bAl9/EqW
 X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
  fpr=C668AEC3C3188E4C611465E7488550E901166008
 X-Endpoint-Received: by B4 Relay for
@@ -123,357 +122,303 @@ Content-Transfer-Encoding: 7bit
 
 From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-The 88W8987 combo module exposes Bluetooth over UART. Since this module is
-attached over PCIe, it is not described in firmware like devicetree. So it
-is discovered at runtime over PCIe by the power sequencing driver, which
-allocates the UART serdev and creates an auxiliary device carrying that
-transport and the power sequencing target to power up the Bluetooth
-function.
+Currently, the driver instantiates the BT interface of the WCN6855 and
+WCN7850 combo modules by creating a devicetree node at runtime using an
+of_changeset, with the compatible passed through the PCI ID table. But this
+method of creating a devicetree node just for matching with the driver is
+not recommended.
 
-Add an auxiliary driver that binds to this device. It reuses the serdev
-provided by the producer, brings up the controller through the existing
-UART transport with nxp_register_dev() and drives power through the
-sequencer obtained with pwrseq_get().
+So create an auxiliary device for the BT interface instead. The serdev
+transport is still allocated here and handed over to the Bluetooth driver
+through the auxiliary device, along with the power sequencing target used
+to power up the controller. Also extend the provider match so that the
+auxiliary device created for this connector is matched as its power
+sequencing consumer.
 
-Factor the HCI device setup and teardown shared with the serdev probe into
-helpers so both paths register the same controller.
+Since the runtime node creation is now gone, select AUXILIARY_BUS in
+place of OF_DYNAMIC.
 
-Tested-by: Sherry Sun <sherry.sun@nxp.com>
+Tested-by: Wei Deng <wei.deng@oss.qualcomm.com> # QCC2072 over UART
 Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 ---
- drivers/bluetooth/Kconfig     |   1 +
- drivers/bluetooth/btnxpuart.c | 209 ++++++++++++++++++++++++++++++++----------
- 2 files changed, 161 insertions(+), 49 deletions(-)
+ drivers/power/sequencing/Kconfig          |   2 +-
+ drivers/power/sequencing/pwrseq-pcie-m2.c | 141 ++++++++++++++++--------------
+ 2 files changed, 77 insertions(+), 66 deletions(-)
 
-diff --git a/drivers/bluetooth/Kconfig b/drivers/bluetooth/Kconfig
-index c77f526495e5..7bf159ca4cf6 100644
---- a/drivers/bluetooth/Kconfig
-+++ b/drivers/bluetooth/Kconfig
-@@ -468,6 +468,7 @@ config BT_NXPUART
- 	select BT_HCIUART_H4
- 	select CRC32
- 	select CRC8
+diff --git a/drivers/power/sequencing/Kconfig b/drivers/power/sequencing/Kconfig
+index b6a9f25fe3e3..9b44082348b7 100644
+--- a/drivers/power/sequencing/Kconfig
++++ b/drivers/power/sequencing/Kconfig
+@@ -50,7 +50,7 @@ config POWER_SEQUENCING_PCIE_M2
+ 	depends on OF
+ 	depends on PCI
+ 	depends on SERIAL_DEV_BUS
+-	select OF_DYNAMIC
 +	select AUXILIARY_BUS
  	help
- 	  NXP is serial driver required for NXP Bluetooth
- 	  devices with UART interface.
-diff --git a/drivers/bluetooth/btnxpuart.c b/drivers/bluetooth/btnxpuart.c
-index 5c730e336114..c7209b3b59aa 100644
---- a/drivers/bluetooth/btnxpuart.c
-+++ b/drivers/bluetooth/btnxpuart.c
-@@ -7,10 +7,12 @@
- #include <linux/module.h>
- #include <linux/kernel.h>
+ 	  Say Y here to enable the power sequencing driver for PCIe M.2
+ 	  connectors. This driver handles the power sequencing for the M.2
+diff --git a/drivers/power/sequencing/pwrseq-pcie-m2.c b/drivers/power/sequencing/pwrseq-pcie-m2.c
+index 56c5d51293c1..3ff21fa33e3e 100644
+--- a/drivers/power/sequencing/pwrseq-pcie-m2.c
++++ b/drivers/power/sequencing/pwrseq-pcie-m2.c
+@@ -4,16 +4,18 @@
+  * Author: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+  */
  
 +#include <linux/auxiliary_bus.h>
- #include <linux/serdev.h>
+ #include <linux/device.h>
+ #include <linux/delay.h>
+ #include <linux/gpio/consumer.h>
++#include <linux/idr.h>
+ #include <linux/list.h>
+ #include <linux/module.h>
  #include <linux/of.h>
  #include <linux/of_graph.h>
- #include <linux/pwrseq/consumer.h>
+-#include <linux/of_platform.h>
+ #include <linux/pci.h>
+ #include <linux/platform_device.h>
 +#include <linux/pwrseq/pcie-m2-bt.h>
- #include <linux/skbuff.h>
- #include <linux/unaligned.h>
- #include <linux/firmware.h>
-@@ -212,7 +214,7 @@ struct btnxpuart_dev {
- 	bool helper_downloaded;
+ #include <linux/pwrseq/provider.h>
+ #include <linux/regulator/consumer.h>
+ #include <linux/serdev.h>
+@@ -21,7 +23,7 @@
  
- 	struct ps_data psdata;
--	struct btnxpuart_data *nxp_data;
-+	const struct btnxpuart_data *nxp_data;
- 	struct pwrseq_desc *pwrseq;
- 	struct reset_control *pdn;
- 	struct hci_uart hu;
-@@ -961,7 +963,7 @@ static int nxp_recv_chip_ver_v1(struct hci_dev *hdev, struct sk_buff *skb)
- static int nxp_recv_fw_req_v1(struct hci_dev *hdev, struct sk_buff *skb)
- {
- 	struct btnxpuart_dev *nxpdev = hci_get_drvdata(hdev);
--	struct btnxpuart_data *nxp_data = nxpdev->nxp_data;
-+	const struct btnxpuart_data *nxp_data = nxpdev->nxp_data;
- 	struct v1_data_req *req;
- 	__u16 len;
+ struct pwrseq_pci_dev {
+ 	struct serdev_device *serdev;
+-	struct of_changeset *ocs;
++	struct pcie_m2_bt_auxdev *bt;
+ 	struct pci_dev *pdev;
+ 	struct list_head list;
+ };
+@@ -196,6 +198,14 @@ static int pwrseq_pcie_m2_match(struct pwrseq_device *pwrseq,
+ 	struct pwrseq_pcie_m2_ctx *ctx = pwrseq_device_get_drvdata(pwrseq);
+ 	struct device_node *endpoint __free(device_node) = NULL;
  
-@@ -1840,20 +1842,14 @@ static bool nxp_m2_connector_is_available(struct device *dev)
- 	return remote && of_device_is_available(remote);
++	/*
++	 * The Bluetooth function is represented by an auxiliary device created
++	 * by this driver. It has no OF node, so match it by verifying that it
++	 * is a child of this connector.
++	 */
++	if (dev_is_auxiliary(dev) && dev->parent == ctx->dev)
++		return PWRSEQ_MATCH_OK;
++
+ 	/*
+ 	 * Traverse the 'remote-endpoint' nodes and check if the remote node's
+ 	 * parent matches the OF node of 'dev'.
+@@ -210,82 +220,90 @@ static int pwrseq_pcie_m2_match(struct pwrseq_device *pwrseq,
+ 	return PWRSEQ_NO_MATCH;
  }
  
--static int nxp_serdev_probe(struct serdev_device *serdev)
-+static int nxp_register_dev(struct btnxpuart_dev *nxpdev)
- {
-+	struct serdev_device *serdev = nxpdev->serdev;
-+	struct device *dev = &serdev->dev;
- 	struct hci_dev *hdev;
--	struct btnxpuart_dev *nxpdev;
- 	bdaddr_t ba = {0};
- 	int err;
- 
--	nxpdev = devm_kzalloc(&serdev->dev, sizeof(*nxpdev), GFP_KERNEL);
--	if (!nxpdev)
--		return -ENOMEM;
--
--	nxpdev->nxp_data = (struct btnxpuart_data *)device_get_match_data(&serdev->dev);
--
--	nxpdev->serdev = serdev;
- 	serdev_device_set_drvdata(serdev, nxpdev);
- 
- 	serdev_device_set_client_ops(serdev, &btnxpuart_client_ops);
-@@ -1864,18 +1860,17 @@ static int nxp_serdev_probe(struct serdev_device *serdev)
- 	init_waitqueue_head(&nxpdev->fw_dnld_done_wait_q);
- 	init_waitqueue_head(&nxpdev->check_boot_sign_wait_q);
- 
--	device_property_read_u32(&nxpdev->serdev->dev, "fw-init-baudrate",
-+	device_property_read_u32(dev, "fw-init-baudrate",
- 				 &nxpdev->fw_init_baudrate);
- 	if (!nxpdev->fw_init_baudrate)
- 		nxpdev->fw_init_baudrate = FW_INIT_BAUDRATE;
- 
--	device_property_read_u32(&nxpdev->serdev->dev, "max-speed",
--				 &nxpdev->secondary_baudrate);
-+	device_property_read_u32(dev, "max-speed", &nxpdev->secondary_baudrate);
- 	if (!nxpdev->secondary_baudrate ||
- 	    (nxpdev->secondary_baudrate != HCI_NXP_SEC_BAUDRATE_3M &&
- 	     nxpdev->secondary_baudrate != HCI_NXP_SEC_BAUDRATE_4M)) {
- 		if (nxpdev->secondary_baudrate)
--			dev_err(&serdev->dev,
-+			dev_err(dev,
- 				"Invalid max-speed. Using default 3000000.");
- 		nxpdev->secondary_baudrate = HCI_NXP_SEC_BAUDRATE_3M;
- 	}
-@@ -1884,36 +1879,11 @@ static int nxp_serdev_probe(struct serdev_device *serdev)
- 
- 	crc8_populate_msb(crc8_table, POLYNOMIAL8);
- 
--	nxpdev->pdn = devm_reset_control_get_optional_shared(&serdev->dev, NULL);
--	if (IS_ERR(nxpdev->pdn))
--		return PTR_ERR(nxpdev->pdn);
--
--	err = devm_regulator_get_enable(&serdev->dev, "vcc");
--	if (err) {
--		dev_err(&serdev->dev, "Failed to enable vcc regulator\n");
--		return err;
--	}
--
--	if (nxp_m2_connector_is_available(&serdev->ctrl->dev)) {
--		struct pwrseq_desc *pwrseq;
--
--		pwrseq = pwrseq_get(&serdev->ctrl->dev, "uart");
--		if (IS_ERR(pwrseq))
--			return dev_err_probe(&serdev->dev, PTR_ERR(pwrseq),
--					     "failed to get pwrseq\n");
--
--		nxpdev->pwrseq = pwrseq;
--		err = pwrseq_enable(pwrseq);
--		if (err)
--			goto err_pwrseq_put;
--	}
--
- 	/* Initialize and register HCI device */
- 	hdev = hci_alloc_dev();
- 	if (!hdev) {
--		dev_err(&serdev->dev, "Can't allocate HCI device\n");
--		err = -ENOMEM;
--		goto err_pwrseq_put;
-+		dev_err(dev, "Can't allocate HCI device\n");
-+		return -ENOMEM;
- 	}
- 
- 	reset_control_deassert(nxpdev->pdn);
-@@ -1936,17 +1906,16 @@ static int nxp_serdev_probe(struct serdev_device *serdev)
- 	hdev->wakeup = nxp_wakeup;
- 	hdev->reset = nxp_reset;
- 	hdev->set_bdaddr = nxp_set_bdaddr;
--	SET_HCIDEV_DEV(hdev, &serdev->dev);
-+	SET_HCIDEV_DEV(hdev, dev);
- 
--	device_property_read_u8_array(&nxpdev->serdev->dev,
--				      "local-bd-address",
-+	device_property_read_u8_array(dev, "local-bd-address",
- 				      (u8 *)&ba, sizeof(ba));
- 	if (bacmp(&ba, BDADDR_ANY))
- 		hci_set_quirk(hdev, HCI_QUIRK_USE_BDADDR_PROPERTY);
- 
- 	err = hci_register_dev(hdev);
- 	if (err < 0) {
--		dev_err(&serdev->dev, "Can't register HCI device\n");
-+		dev_err(dev, "Can't register HCI device\n");
- 		goto probe_fail;
- 	}
- 
-@@ -1965,15 +1934,64 @@ static int nxp_serdev_probe(struct serdev_device *serdev)
- probe_fail:
- 	reset_control_assert(nxpdev->pdn);
- 	hci_free_dev(hdev);
-+
-+	return err;
-+}
-+
-+static int nxp_serdev_probe(struct serdev_device *serdev)
-+{
-+	struct device *dev = &serdev->dev;
-+	struct btnxpuart_dev *nxpdev;
-+	int err;
-+
-+	nxpdev = devm_kzalloc_obj(dev, *nxpdev);
-+	if (!nxpdev)
-+		return -ENOMEM;
-+
-+	nxpdev->nxp_data = device_get_match_data(dev);
-+	if (!nxpdev->nxp_data)
-+		return -ENODATA;
-+
-+	nxpdev->serdev = serdev;
-+
-+	nxpdev->pdn = devm_reset_control_get_optional_shared(dev, NULL);
-+	if (IS_ERR(nxpdev->pdn))
-+		return PTR_ERR(nxpdev->pdn);
-+
-+	err = devm_regulator_get_enable(dev, "vcc");
-+	if (err) {
-+		dev_err(dev, "Failed to enable vcc regulator\n");
-+		return err;
-+	}
-+
-+	if (nxp_m2_connector_is_available(&serdev->ctrl->dev)) {
-+		struct pwrseq_desc *pwrseq;
-+
-+		pwrseq = pwrseq_get(&serdev->ctrl->dev, "uart");
-+		if (IS_ERR(pwrseq))
-+			return dev_err_probe(&serdev->dev, PTR_ERR(pwrseq),
-+					     "failed to get pwrseq\n");
-+
-+		nxpdev->pwrseq = pwrseq;
-+		err = pwrseq_enable(pwrseq);
-+		if (err)
-+			goto err_pwrseq_put;
-+	}
-+
-+	err = nxp_register_dev(nxpdev);
-+	if (err)
-+		goto err_pwrseq_put;
-+
-+	return 0;
-+
- err_pwrseq_put:
- 	if (nxpdev->pwrseq)
- 		pwrseq_put(nxpdev->pwrseq);
- 	return err;
- }
- 
--static void nxp_serdev_remove(struct serdev_device *serdev)
-+static void __nxp_remove(struct btnxpuart_dev *nxpdev)
- {
--	struct btnxpuart_dev *nxpdev = serdev_device_get_drvdata(serdev);
- 	struct hci_dev *hdev = nxpdev->hdev;
- 
- 	if (is_fw_downloading(nxpdev)) {
-@@ -2000,6 +2018,62 @@ static void nxp_serdev_remove(struct serdev_device *serdev)
- 	hci_free_dev(hdev);
- }
- 
-+static void nxp_serdev_remove(struct serdev_device *serdev)
-+{
-+	struct btnxpuart_dev *nxpdev = serdev_device_get_drvdata(serdev);
-+
-+	__nxp_remove(nxpdev);
-+}
-+
-+static int nxp_bt_aux_probe(struct auxiliary_device *adev,
-+			    const struct auxiliary_device_id *id)
-+{
-+	struct pcie_m2_bt_auxdev *bt_auxdev = to_pcie_m2_bt_auxdev(adev);
-+	struct device *dev = &adev->dev;
-+	struct btnxpuart_dev *nxpdev;
-+	struct pwrseq_desc *pwrseq;
-+	int err;
-+
-+	nxpdev = devm_kzalloc_obj(dev, *nxpdev);
-+	if (!nxpdev)
-+		return -ENOMEM;
-+
-+	nxpdev->nxp_data = (const struct btnxpuart_data *)id->driver_data;
-+	if (!nxpdev->nxp_data)
-+		return -ENODATA;
-+
-+	nxpdev->serdev = bt_auxdev->serdev;
-+
-+	pwrseq = pwrseq_get(dev, bt_auxdev->pwrseq_target);
-+	if (IS_ERR(pwrseq))
-+		return dev_err_probe(dev, PTR_ERR(pwrseq),
-+				     "failed to get pwrseq\n");
-+
-+	nxpdev->pwrseq = pwrseq;
-+	err = pwrseq_enable(pwrseq);
-+	if (err)
-+		goto err_pwrseq_put;
-+
-+	err = nxp_register_dev(nxpdev);
-+	if (err)
-+		goto err_pwrseq_put;
-+
-+	auxiliary_set_drvdata(adev, nxpdev);
-+
-+	return 0;
-+
-+err_pwrseq_put:
-+	pwrseq_put(nxpdev->pwrseq);
-+	return err;
-+}
-+
-+static void nxp_bt_aux_remove(struct auxiliary_device *adev)
-+{
-+	struct btnxpuart_dev *nxpdev = auxiliary_get_drvdata(adev);
-+
-+	__nxp_remove(nxpdev);
-+}
-+
- static int __maybe_unused nxp_serdev_suspend(struct device *dev)
- {
- 	struct btnxpuart_dev *nxpdev = dev_get_drvdata(dev);
-@@ -2075,7 +2149,44 @@ static struct serdev_device_driver nxp_serdev_driver = {
- 	},
++/*
++ * The Bluetooth interface of a supported module is exposed as an auxiliary
++ * device. Its name (combined with this driver's module name) is matched by
++ * the Bluetooth driver. Store that name as the PCI ID driver data.
++ */
+ static const struct pci_device_id pwrseq_m2_pci_ids[] = {
+ 	{ PCI_DEVICE(PCI_VENDOR_ID_MARVELL_EXT, 0x2b43),
+-	  .driver_data = (kernel_ulong_t)"nxp,88w8987-bt" },
++	  .driver_data = (kernel_ulong_t)"88w8987-bt" },
+ 	{ PCI_DEVICE(PCI_VENDOR_ID_PHILIPS, 0x3003),
+-	  .driver_data = (kernel_ulong_t)"nxp,88w8987-bt" },
++	  .driver_data = (kernel_ulong_t)"88w8987-bt" },
+ 	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x1103, PCI_VENDOR_ID_QCOM, 0x0108),
+-	  .driver_data = (kernel_ulong_t)"qcom,qca2066-bt" },
++	  .driver_data = (kernel_ulong_t)"qca2066-bt" },
+ 	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x1103, PCI_VENDOR_ID_FOXCONN, 0xe105),
+-	  .driver_data = (kernel_ulong_t)"qcom,wcn6855-bt" },
++	  .driver_data = (kernel_ulong_t)"wcn6855-bt" },
+ 	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x1103, PCI_VENDOR_ID_QCOM, 0x337e),
+-	  .driver_data = (kernel_ulong_t)"qcom,wcn6855-bt" },
++	  .driver_data = (kernel_ulong_t)"wcn6855-bt" },
+ 	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x1107, PCI_VENDOR_ID_QCOM, 0x337c),
+-	  .driver_data = (kernel_ulong_t)"qcom,wcn7850-bt" },
++	  .driver_data = (kernel_ulong_t)"wcn7850-bt" },
+ 	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x1107, PCI_VENDOR_ID_LENOVO, 0xe0e9),
+-	  .driver_data = (kernel_ulong_t)"qcom,wcn7850-bt" },
++	  .driver_data = (kernel_ulong_t)"wcn7850-bt" },
+ 	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x1107, PCI_VENDOR_ID_FOXCONN, 0xe0ee),
+-	  .driver_data = (kernel_ulong_t)"qcom,wcn7850-bt" },
++	  .driver_data = (kernel_ulong_t)"wcn7850-bt" },
+ 	{ } /* Sentinel */
  };
  
--module_serdev_device_driver(nxp_serdev_driver);
-+static const struct auxiliary_device_id nxp_bt_aux_id_table[] = {
-+	{
-+		.name = "pwrseq_pcie_m2.88w8987-bt",
-+		.driver_data = (kernel_ulong_t)&w8987_data,
-+	},
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(auxiliary, nxp_bt_aux_id_table);
+-static int pwrseq_pcie_m2_create_bt_node(struct pwrseq_pcie_m2_ctx *ctx,
++static DEFINE_IDA(pwrseq_pcie_m2_bt_ida);
 +
-+static struct auxiliary_driver nxp_bt_aux_driver = {
-+	.name = "nxp_bt",
-+	.probe = nxp_bt_aux_probe,
-+	.remove = nxp_bt_aux_remove,
-+	.id_table = nxp_bt_aux_id_table,
-+};
-+
-+static int __init nxp_bt_init(void)
++static void pwrseq_pcie_m2_bt_release(struct device *dev)
 +{
-+	int err;
++	struct pcie_m2_bt_auxdev *bt =
++		to_pcie_m2_bt_auxdev(to_auxiliary_dev(dev));
 +
-+	err = serdev_device_driver_register(&nxp_serdev_driver);
-+	if (err)
-+		return err;
-+
-+	err = auxiliary_driver_register(&nxp_bt_aux_driver);
-+	if (err)
-+		serdev_device_driver_unregister(&nxp_serdev_driver);
-+
-+	return err;
++	ida_free(&pwrseq_pcie_m2_bt_ida, bt->adev.id);
++	kfree(bt);
 +}
-+module_init(nxp_bt_init);
 +
-+static void __exit nxp_bt_exit(void)
-+{
-+	auxiliary_driver_unregister(&nxp_bt_aux_driver);
-+	serdev_device_driver_unregister(&nxp_serdev_driver);
-+}
-+module_exit(nxp_bt_exit);
++static int pwrseq_pcie_m2_create_bt_aux(struct pwrseq_pcie_m2_ctx *ctx,
+ 					struct pwrseq_pci_dev *pci_dev,
+-					struct device_node *parent,
+ 					struct pci_dev *pdev)
+ {
+ 	const struct pci_device_id *id;
+ 	struct device *dev = ctx->dev;
+-	const char *compatible;
+-	struct device_node *np;
++	struct pcie_m2_bt_auxdev *bt;
+ 	int ret;
  
- MODULE_AUTHOR("Neeraj Sanjay Kale <neeraj.sanjaykale@nxp.com>");
- MODULE_DESCRIPTION("NXP Bluetooth Serial driver");
+ 	id = pci_match_id(pwrseq_m2_pci_ids, pdev);
+ 	if (WARN_ON_ONCE(!id)) /* Shouldn't happen */
+ 		return -ENODEV;
+ 
+-	compatible = (const char *)id->driver_data;
+-
+-	pci_dev->ocs = kzalloc_obj(*pci_dev->ocs);
+-	if (!pci_dev->ocs)
++	bt = kzalloc_obj(*bt);
++	if (!bt)
+ 		return -ENOMEM;
+ 
+-	of_changeset_init(pci_dev->ocs);
++	ret = ida_alloc(&pwrseq_pcie_m2_bt_ida, GFP_KERNEL);
++	if (ret < 0)
++		goto err_free_bt;
+ 
+-	np = of_changeset_create_node(pci_dev->ocs, parent, "bluetooth");
+-	if (!np) {
+-		dev_err(dev, "Failed to create bluetooth node\n");
+-		ret = -ENODEV;
+-		goto err_destroy_changeset;
+-	}
++	bt->serdev = pci_dev->serdev;
++	bt->pwrseq_target = "uart";
++	bt->adev.id = ret;
++	bt->adev.name = (const char *)id->driver_data;
++	bt->adev.dev.parent = dev;
++	bt->adev.dev.release = pwrseq_pcie_m2_bt_release;
+ 
+-	ret = of_changeset_add_prop_string(pci_dev->ocs, np, "compatible", compatible);
+-	if (ret) {
+-		dev_err(dev, "Failed to add bluetooth compatible: %d\n", ret);
+-		goto err_destroy_changeset;
+-	}
++	ret = auxiliary_device_init(&bt->adev);
++	if (ret)
++		goto err_free_ida;
+ 
+-	ret = of_changeset_apply(pci_dev->ocs);
++	ret = auxiliary_device_add(&bt->adev);
+ 	if (ret) {
+-		dev_err(dev, "Failed to apply changeset: %d\n", ret);
+-		goto err_destroy_changeset;
++		dev_err(dev, "Failed to add bluetooth auxiliary device: %d\n",
++			ret);
++		auxiliary_device_uninit(&bt->adev);
++		return ret;
+ 	}
+ 
+-	ret = device_add_of_node(&pci_dev->serdev->dev, np);
+-	if (ret) {
+-		dev_err(dev, "Failed to add OF node: %d\n", ret);
+-		goto err_revert_changeset;
+-	}
++	pci_dev->bt = bt;
+ 
+ 	return 0;
+ 
+-err_revert_changeset:
+-	of_changeset_revert(pci_dev->ocs);
+-err_destroy_changeset:
+-	of_changeset_destroy(pci_dev->ocs);
+-	kfree(pci_dev->ocs);
+-	pci_dev->ocs = NULL;
++err_free_ida:
++	ida_free(&pwrseq_pcie_m2_bt_ida, bt->adev.id);
++err_free_bt:
++	kfree(bt);
+ 
+ 	return ret;
+ }
+@@ -333,17 +351,17 @@ static int pwrseq_pcie_m2_create_serdev_one(struct pwrseq_pcie_m2_ctx *ctx,
+ 		goto err_free_pci_dev;
+ 	}
+ 
+-	ret = pwrseq_pcie_m2_create_bt_node(ctx, pci_dev, serdev_parent, pdev);
+-	if (ret)
+-		goto err_free_serdev;
+-
+ 	ret = serdev_device_add(pci_dev->serdev);
+ 	if (ret) {
+ 		dev_err(dev, "Failed to add serdev for PCI device (%s): %d\n",
+ 			pci_name(pdev), ret);
+-		goto err_free_dt_node;
++		goto err_free_serdev;
+ 	}
+ 
++	ret = pwrseq_pcie_m2_create_bt_aux(ctx, pci_dev, pdev);
++	if (ret)
++		goto err_remove_serdev;
++
+ 	serdev_controller_put(serdev_ctrl);
+ 
+ 	pci_dev->pdev = pci_dev_get(pdev);
+@@ -354,15 +372,11 @@ static int pwrseq_pcie_m2_create_serdev_one(struct pwrseq_pcie_m2_ctx *ctx,
+ 
+ 	return 0;
+ 
+-err_free_dt_node:
+-	device_remove_of_node(&pci_dev->serdev->dev);
+-	of_changeset_revert(pci_dev->ocs);
+-	of_changeset_destroy(pci_dev->ocs);
+-	kfree(pci_dev->ocs);
+-	pci_dev->ocs = NULL;
++err_remove_serdev:
++	serdev_device_remove(pci_dev->serdev);
++	goto err_free_pci_dev;
+ err_free_serdev:
+ 	serdev_device_put(pci_dev->serdev);
+-	pci_dev->serdev = NULL;
+ err_free_pci_dev:
+ 	kfree(pci_dev);
+ err_put_ctrl:
+@@ -374,16 +388,13 @@ static int pwrseq_pcie_m2_create_serdev_one(struct pwrseq_pcie_m2_ctx *ctx,
+ static void __pwrseq_pcie_m2_remove_serdev(struct pwrseq_pcie_m2_ctx *ctx,
+ 					   struct pwrseq_pci_dev *pci_dev)
+ {
+-	if (pci_dev->serdev) {
+-		device_remove_of_node(&pci_dev->serdev->dev);
+-		serdev_device_remove(pci_dev->serdev);
++	if (pci_dev->bt) {
++		auxiliary_device_delete(&pci_dev->bt->adev);
++		auxiliary_device_uninit(&pci_dev->bt->adev);
+ 	}
+ 
+-	if (pci_dev->ocs) {
+-		of_changeset_revert(pci_dev->ocs);
+-		of_changeset_destroy(pci_dev->ocs);
+-		kfree(pci_dev->ocs);
+-	}
++	if (pci_dev->serdev)
++		serdev_device_remove(pci_dev->serdev);
+ 
+ 	pci_dev_put(pci_dev->pdev);
+ 	list_del(&pci_dev->list);
+@@ -545,6 +556,7 @@ static int pwrseq_pcie_m2_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 
+ 	platform_set_drvdata(pdev, ctx);
++	ctx->dev = dev;
+ 	ctx->of_node = dev_of_node(dev);
+ 	ctx->pdata = device_get_match_data(dev);
+ 	if (!ctx->pdata)
+@@ -592,7 +604,6 @@ static int pwrseq_pcie_m2_probe(struct platform_device *pdev)
+ 
+ 	mutex_init(&ctx->list_lock);
+ 	INIT_LIST_HEAD(&ctx->pci_devices);
+-	ctx->dev = dev;
+ 
+ 	/* Create serdev for available PCI devices (if required) */
+ 	ret = pwrseq_pcie_m2_create_serdev(ctx);
 
 -- 
 2.53.0
