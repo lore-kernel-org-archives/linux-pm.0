@@ -1,123 +1,122 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796114197;
-	b=PupJWOs1Y2eFVqacgmAtBraDbXWuUCST+Nlr0DtjQ4oXwNKH+pPWLqguHzVbjCZTEIut
-	 IG3Qy1PQIQQ6Y4j4FN+T2EoKBIF7EmwRUsNBY2o6aoXlST7tpZSxCaUef8wYOcoK0twJs
-	 gz0rxjnssD/78652vWc+GLL2eNL4hoY18igZ9WWLCM8V53v1ljxOF/5Tluy1rmfDMNZqb
-	 RRC0xJZZ9CwZQFArTCp7g0AEnuGwPyYhIhYha+8fG3U2hI6CZYn5k4iQfUsN1P35CwGJn
-	 vPycB1Xdz6fcjGRnkG9gYKxMOkJHKR/FESVVyZW/RZKtLPPimDBj5v4WpTRuxFAS9Ew==
+	t=1796116615;
+	b=Qf+EvVJqEujuLO+HdhU007+Uy9SSfkxQbQn7n5/NyiwmFhTGtUj/pYQ3KKxfUqQkAgFh
+	 dD3Tsutkx5oQIy+gIpU0Kz/4ob85WILz6cKB9ZpGyTpBh8aDKW4OrDGES+EH9Mkj9jGMT
+	 MBF1S2Xni4VvpuuZ5PiTfzoURtRmgv6MuzJIdFNjvp3KLQMGWCBXyt7bu3242lcWgonAB
+	 eIr5Lb3+KxMl6/dclc41Y+Uy6rZd7dRzBpbfC5F3Dlrp4nyvMSsFXd4buskNgu/M0fz6a
+	 /yYJi5KfG+2oWt+qQZbgQMD632FIoX+MRHz436QgHbh81w8ybsOpwbjwXxAi+2qbkkg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796114197;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116615;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=EbJbtdkE9HvCSHrE6hxBXNy7cXxXFZusxD5vDAq0zEQ=;
-	b=xT/bXT0ali+2CBemMMQGGRbQHgqGU9eq1vLnC1mB8ITb1T8hOx6tXz3939lbhehWGFf6
-	 z7ZwC62XcKsxnznrmBBUAPnWsQoMHyUE36NBH0C02Go9GgD3RuRF1ldzPbKp0FDd+mcYu
-	 xkMmOEeCZ9aDBz3c2MlPLv3w1W+HoxpU4m+hLuP3UCJu0kWN6UwRJUgAMT+9x9CIkaEc7
-	 xBuFGHZ+37h/t18njtBNaKhHgogeURdw8Z5/GE612G65uVF3HO8bg3V0CQStpnWTIMJZb
-	 +fO3cQocdSVusZ79rpgeGzOdg7GZ/p2RRCLzFFoJbJe7Fjv2R0O8WgiPIdv7pBM7CGQ==
+	bh=NtTru+SSDfxd20UJ7bvAWTt2j/m5vwQgedkbi43fnuI=;
+	b=REUac6Uf6xoKrkLa9n0Xb423mn4ibdy0d4So0AtC3f1+tZO8+shQ0J3sICQfctK5nBIC
+	 xPq1EDPSOmYkAyEq0wGu+oarPZXGXHfcpP7qo7P1OPyVY7Dyz8bi3h/xsQAg3YxEQ91ev
+	 5SURjZQOYjAwTX58qR6k0oWD+UkM1epkW7+pJ3aOJtkEjRAWXCVnbaV26MiXsjQHxRrZq
+	 RWQ8K8XIEg54JrrY9+dlM6IK4JDjkqvsDctNTTRlgoUUVV988NzvadlGrk3cijWNSeXNs
+	 8XY2EtD/fRqvAoWoqlVvTNIlgVWLxLrSFUE1oRi8y//G90hVja3pBsKssMRuKd5VjtA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JkLpUUv+;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iWXAJMcQ;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jHSCKFdO;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=E6UA9pbb;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B32F606A33F
-	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 08:36:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B32F606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F36F606A31A
+	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 09:16:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F36F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JkLpUUv+;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iWXAJMcQ
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B157Qu13936100
-	for <linux-pm@vger.kernel.org>; Tue, 1 Dec 2026 08:36:36 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jHSCKFdO;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=E6UA9pbb
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B16nUO31232527
+	for <linux-pm@vger.kernel.org>; Tue, 1 Dec 2026 09:16:54 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	EbJbtdkE9HvCSHrE6hxBXNy7cXxXFZusxD5vDAq0zEQ=; b=JkLpUUv+XzI7zVkt
-	tF+av1CsD1nlkRV+SJmnxOXMTLgbdctveOK0HgQx/im32/0qbE6utiA++l6AGoOO
-	VPrDO5kJU/vUSfztvK/v4zSFXYodXEEXI8dGYIGrd9MNV3WREKnUNpAj3jPLmJQS
-	kYHx63PqU8mo8/dOlK5y0iGtdR2OtA6lA0iXmNxyNHIUdAaGvl9n4eiVCfID2s1v
-	PzdeuJDC4z2ZVwP1XGoGrYiyDQJcw20p/AGH/yh/kDviOqtpb0EPpH0BTZkpMdUT
-	9Jv1sfh+CBx4cTabIJhxfbrB/hlgT3Trpj/nXgT4ZH/8Jy/KZjCqBxRzo0gWSfnH
-	CSPHDQ==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9qth0tbh-1
+	NtTru+SSDfxd20UJ7bvAWTt2j/m5vwQgedkbi43fnuI=; b=jHSCKFdOA+J9NjZG
+	eVMNw7AHADos4hKkKf/zfYspgY6WVG5rdKKarxeWi87Jjalet4q9TVEtPbZS71bV
+	LsJOF8ZBWb8UChZZqgGMJtnZGLFe4KyaTkptj5pI4s5zNUvHYzGMP2ROJHUyBr2B
+	lpU6S9f+8kewyEI3pcgYNS9rzaj2BwoEHVtimTIRWxZzpvwqdCnNR0S1vRwFcNUv
+	tXWiiTJYLn0JKZ02IulLWNyJ7W87MG21REZN7auGsnxOmCIz/ce+YUU7gKrNTlhd
+	d80PQQzE5D4f4cw2i+VNpxuoDLx8x0oVsxYf/JyRCVisdIErxDwFQYhhQHUoKpox
+	X11HVw==
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9sadgks1-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 08:36:36 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b3f3e256e8so10510105a91.2
-        for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 00:36:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796114196; cv=none;
+	for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 09:16:54 +0000 (GMT)
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8a065e2933fso3850807b3a.3
+        for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 01:16:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796116614; cv=none;
         d=google.com; s=arc-20260327;
-        b=NzDufXML+fB0zLqU+2UItfX+2Qrb4sZeG1ttQQpDoH9z+da33dPCGRHyURxI18aL6p
-         QojYGwn9OykWrzmLA7HKQ69J5MGGvP9ASK6izWzQTgAfgq25eukyTVcwhHw6Y+y7Avj8
-         INlevIzAMVg1tG6SxqDXNG0ts5WZ1tntEf9r5Jk+xKtOS5P7HVkTwhJcPsrUfYQzIZpV
-         aZVnOZL33sI27YnZDdsXQPXZar5mz4WjVdn8Be3kZhDQFzHQn9Lo58VHTDj5ZD9zPb9T
-         v8ITE8ctXseOCUdsjC17znpW6bQ4LtOIbWSXSKrCkE/Z1eT1dg8oa4b1mpaWiNymh/A8
-         NlyQ==
+        b=GAVlSGaH/gnbnAiMItetWxM3KHG6SYy7HeIl7EF8nRfT6oqzLOg9HljDrPDmtV79wr
+         tKo72Pe0X+EcOA6N3FPVdAI0/hIJXNxFclUD54CepyhBRuHMPXakcpsNuEvsC8ynwRZH
+         mX/NNMgqBcB7yjgNuXDzSNoPVzaY5bJZ8SQIOfaML9CMyVajm14UHqRcYSpmDuNeD7l/
+         uzMV+VRwWxvChg9bf8C9FSkrFuP8Y+vP5L+QLQV4EJlnh8w2DMp2XFGwpiRA6JeoHhiA
+         DC4Aqczi7aN2EfahbVc09UqnUR8enFRkZpk/ymbh0zysllUlD2Ha8KNM2BEMwm5X9clt
+         Bo+Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=EbJbtdkE9HvCSHrE6hxBXNy7cXxXFZusxD5vDAq0zEQ=;
-        fh=rEms1OGCxgkOLUXrGjHeZskKYk8zYcZgUDTwlflH9dI=;
-        b=kLBS04GN4COpve5aE9yrnOLDLB3UDOaQkY4SwuUsw0J0g/TL3SYx4Qeyaes6RioDb2
-         +sUZGgvuq5v/Zc7JygZmcI1sgNGvV0wsa4hIHGte+p5027HZ/M1KVw7l95a0Mhso3PUy
-         DiyjCbq1oZXgVerY0WYFQ9VTIz3opnvRKX8OCATQFyRwAvznR4WDfaT8OPEVicPAZ/oB
-         5fKXzi3QyL7p6T4jwCEcl1MCXKx2sw5hUj8QwKiNfKANvHEuBhLYYM68E1lAHOSzNDXP
-         BdPUhXP7ytmUuFcmtESW6T33OJ3BWG8a8bSL6nxssTY0DYfmPCJAgHjFPu/uKNtuL7g4
-         HOtg==;
+        bh=NtTru+SSDfxd20UJ7bvAWTt2j/m5vwQgedkbi43fnuI=;
+        fh=CG1AwK0l5wIS9W42+/yEhkZAjb9JUrsv5gTq0jEKT0U=;
+        b=IHICoDDKlvlXoJpcNniMLcz+XMwPzk7BZS1fZrJQ0ndO6crn46u4SVmz1qyiYXcnlU
+         m4WsukdYNViLcjIUMtZQ8Dtn0KruxAL2ozy74LnprdFWAnil41pjfRTDBpkuRDzUe5NT
+         HKdPW38DXXZysY+rZTAQ5XDHVGj8BuWDcWHiwh7ayes0crOkVEfsCY0sA1ugkU1ALGo5
+         yvwFHGm3+BE6tggwl4TpLihLANwBMnlSMGQyrQpK04Y0zqtWqPp2X0Vo2WhRipGhJM/d
+         ppc9QhCbkWg69j0MRkC84IOYFqPcqaJP5pYCge/DIn80JO9AFnd218BjgGriyIf/gsGa
+         n+Rw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796114196; x=1796718996; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796116614; x=1796721414; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=EbJbtdkE9HvCSHrE6hxBXNy7cXxXFZusxD5vDAq0zEQ=;
-        b=iWXAJMcQ5HLyfrLnK1jYErTJc+CB59QTSDfTJcpgvgF+sRGUxb7POgztfRKmPMuNzp
-         HcpHgKmVvSOXEe9IXDAL4Y9nigia0h7e+vk4IaWMkH0ZwDaR+cvZG6LO/CDr4q//vaL7
-         0hgLZ5Z8+PnpXGP5jETaaYrTOfHvBT+7ZvgT0tWtz5jfB43l6TguqTekHIj9MMNJCDQV
-         UVvRmj22lobRLDCV+xlZorKD3U3Yi2VvfFSzeO0fH9zXfdjPKXm1H2f7iP+Rk/hiPUtO
-         0paIVBffp2yGkeb/812bK/v5Izfu5oXhYijtZsnhAhXcAidqeKD+SWrFmOT7jIuoGHZ7
-         TVRw==
+        bh=NtTru+SSDfxd20UJ7bvAWTt2j/m5vwQgedkbi43fnuI=;
+        b=E6UA9pbbqrpqsNOgos+VFIH6M3vf+SMjgJIDJorif7RcMaaoPWyeu+nYfeywZWgzk6
+         yUyIsuXHAykgIxY5xcRgZsw5Zljuxshk9Sfnq+BywmfKa5nnNwyd3DBso1MkHvVgl+v3
+         yZ7eIeQWwgt/8lOuhCESV/TK0azx8U238ZhWg+yHX9PBXkfJWyUYZQKYwUYdnPIfTNb4
+         FwpRJmaQMM3Ohb9b7d1an2XPdpQonrwIJNwgqx6Y5oLAarzIUUZrGVyBcTQxNe7G6+VZ
+         Xn5PsV0f3n5LHhv4yZm6yXKfNkK6h3v5s6xw0lIg0fymWr+kSP3PRPVm3yiP7d2SDte7
+         6ezA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796114196; x=1796718996;
+        d=1e100.net; s=20260707; t=1796116614; x=1796721414;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EbJbtdkE9HvCSHrE6hxBXNy7cXxXFZusxD5vDAq0zEQ=;
-        b=Y8DFZW332/CbcQql8CzA0N5zLmX6ssl+di6kVW42RzvSPku+Y2Czx2uYAY22b7wCDH
-         Uz7SqiiNTMTnXmojv/0ISNcfzkmPTeDmz3bnx9xzFXRtupcP35Dfgm7E3/PRDnjpV+tJ
-         Qn0QRm0PnJE9JgR3XssfAzfj/Lb1IxR1aE/TcjckDWr3DkJ052DjNLaodPaDpY+4htH+
-         YhRfbfrpAIsEb6dfLoz8MtzWHJdxd3p8WKjZlHljzmsJdn06OBDqc0IHfyhmzMNrfseI
-         okzXNpiD3AsHsMOZ1Gt3BTtoSVAbkUp8bsRJv4SHl15ptvzEC4tsmcZSd4Ie6it8V9z2
-         QsZw==
-X-Forwarded-Encrypted: i=1; AL+hErHNz416KpiStzt+NENmiKqiFYgf9DmF24fEPnidNQq7iNd6mneUBtMnwFX6KtEG+Hj0OY8OJap/ZQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9ZJoZcuNuw9qNZAHXu5lm4NWU+oM5ELUkYWvVXS5fC4KMTQM20
-	een1Ij6ABJa2LnegRqUl4wLzvuLamghn55edk7n+Osxz8dMP687cuG+J/SCE3L6IWrgsnaGNqNz
-	kkZjaz9J/9htHCPR6oq4m1ohRI2qrYgzinB1m3qJDhvdyrYOa7L5aKHBcQKb0if3Nme7sU/hc5h
-	XMAfudQ4Ovxo8dYYGBybEvcv04eINWFPh6qMrC
-X-Gm-Gg: AZFdTZfhRnJ7sF2u935gNKavOGfERDbo2WDrY+ibQoQsrQV1JQkge2siIjg8cMv7pbE
-	CwjapUA40fbs0SOmtKMP6Q+SoNiisLQPqS40EsXhrTewz6++wZOTnWvwqK0HTvCXO8HUzuGCvdS
-	VyR3ypNH0urfdHRxQ1LE+8cGiJvV7kMr5YFXSfWroCuRO8zvQR3DdLuOJ6wg==
-X-Received: by 2002:a17:90b:5287:b0:3b0:d35d:bb86 with SMTP id 98e67ed59e1d1-3b41c8fe261mr36257135a91.15.1796114195812;
-        Tue, 01 Dec 2026 00:36:35 -0800 (PST)
-X-Received: by 2002:a17:90b:5287:b0:3b0:d35d:bb86 with SMTP id
- 98e67ed59e1d1-3b41c8fe261mr36257112a91.15.1796114195334; Tue, 01 Dec 2026
- 00:36:35 -0800 (PST)
+        bh=NtTru+SSDfxd20UJ7bvAWTt2j/m5vwQgedkbi43fnuI=;
+        b=b2CfWuoZD1lB7xVUq5hDK4NvLk5ZRs3WAPdvYvXYqm8zYl3dm0chFuz7BGi9EpRhKc
+         epzXOM+TknVyKJQm0EiO0fb5eii2tD8NxD3spd0SxmLDKQsMsm4X3BPpfo+SOatMvQMz
+         z/Bl5FNMh3t6b9mtmbthUsBhgNEKKzi6yS/0z1nlfUut0eJDQUgsF65hk6NeKIldCDpu
+         ulhKYDEMsDs1aCdGFiOCY0mDoppU9scFwTz3vwhQQBwSlCP6wFLsXIklC99T8dEU5W4x
+         MA4nWHYZX+vyK1dlgjplQses1EV66p0hauL/ab+XfGXo1rIN0estXcvvBX0UPXmETvVL
+         fNRw==
+X-Gm-Message-State: APuU4Z8kyeegX1OsMPCBZrm3XyL8+3Hs7iRKn2SqJFPgLPNLrfaYMpMH
+	pBQaEspgLhAcdGaA3V4lzJM+oSmmcITZJnzuOcOk6Lm7qVG3fVeavlNlYwGR7l91aRSJAwkxb90
+	cn+A0sz8/qsIO+3ldbnd9KIwOWyltMzMtdyGTAHSXkYKHTdQKUO9Ifpt7KfJSSonJ9AbR5KknBM
+	jtHPFUKSzln0iKp+55ePgHajqMw/AWgq0+9Eo2
+X-Gm-Gg: AZFdTZfI+BBEVg0L+QZ0g8avlalKZ5/KhkkSYy3ckqtkKft3E7oSkUTjyLAgh5R+IHD
+	nclJVR7YwFFzVy5dB7hUXgeJYc9RI0n5tboVn0jMq8L3p2yWux8ZvrfsVrW4s+Ir7xaTrhmAOgb
+	Hz7Fvj1dc3vY3kck4QzzZqbKunRrpM0a1hQWrWWkFfvq+MpCnY773u5W4acg==
+X-Received: by 2002:a05:6a00:94fd:b0:89e:df2e:cebb with SMTP id d2e1a72fcca58-8c87d51ede3mr38688338b3a.59.1796116613756;
+        Tue, 01 Dec 2026 01:16:53 -0800 (PST)
+X-Received: by 2002:a05:6a00:94fd:b0:89e:df2e:cebb with SMTP id
+ d2e1a72fcca58-8c87d51ede3mr38688317b3a.59.1796116613259; Tue, 01 Dec 2026
+ 01:16:53 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -127,111 +126,126 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261120-zx29usb-v1-0-b0433258e51b@gmail.com> <20261120-zx29usb-v1-3-b0433258e51b@gmail.com>
- <CAPx+jO_zuvcNnBWqUKJHJ246xEDb=FbN6FYKcrN+p6ERmjg2tQ@mail.gmail.com> <qBBdBMwWSaK2Eq9RGMmPfg@gmail.com>
-In-Reply-To: <qBBdBMwWSaK2Eq9RGMmPfg@gmail.com>
+References: <5129504.GXAFRqVoOG@rafael.j.wysocki> <3453261.aeNJFYEL58@rafael.j.wysocki>
+ <CAPx+jO9=yQqQJ0BA-Yu6iNDqN0+b+NY1x18aJJ6VL3z9fYrKuw@mail.gmail.com> <CAJZ5v0hHX=Hoo2+0v6tqXaN0zwhtVQAyw0V4gGDBpbgWW_HgvA@mail.gmail.com>
+In-Reply-To: <CAJZ5v0hHX=Hoo2+0v6tqXaN0zwhtVQAyw0V4gGDBpbgWW_HgvA@mail.gmail.com>
 From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 09:36:24 +0100
-X-Gm-Features: Aa3M54qZCp23OmPo4t32xjWJdJKFa4uUaaXXh1cJPFf2BmV1k5GPCJlVqOBSdug
-Message-ID: <CAPx+jO-TqJzaamp+d8mEyKKYKP3a_qyXimh=GTRzTPRyR9Ok6Q@mail.gmail.com>
-Subject: Re: [PATCH 3/6] pmdomain: zte: Add a zx297520v3 power domain driver
-To: =?UTF-8?Q?Stefan_D=C3=B6singer?= <stefandoesinger@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Philipp Zabel <p.zabel@pengutronix.de>, Lee Jones <lee@kernel.org>,
-        Ulf Hansson <ulfh@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Agustin Santiago Isasmendi <isasmendi.agus@gmail.com>,
-        Navid Ghahremani <ghahramani.navid@gmail.com>,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org, mfd@lists.linux.dev,
-        linux-pm@vger.kernel.org, linux-phy@lists.infradead.org
+Date: Tue, 1 Dec 2026 10:16:41 +0100
+X-Gm-Features: Aa3M54oA_Adh0N3SZj31XlSsQiOwjqhk9qW8wPiWhPH_TWj6JbI5NxrQ_g6-OBo
+Message-ID: <CAPx+jO8optWjJzF_z_L7c2V3EWNQyZ8PJCYhzHyUd_z2VT_h2A@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] PM: runtime: Call rpm_idle() in rpm_resume() for
+ active devices
+To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Cc: Linux PM <linux-pm@vger.kernel.org>,
+        Brian Norris <briannorris@chromium.org>,
+        Alan Stern <stern@rowland.harvard.edu>,
+        Sakari Ailus <sakari.ailus@linux.intel.com>,
+        Linux Driver Core Development <driver-core@lists.linux.dev>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-ORIG-GUID: 7IDaKKIodys9fuyn6XoxrUxlfPsECXb6
-X-Proofpoint-GUID: 7IDaKKIodys9fuyn6XoxrUxlfPsECXb6
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzNCBTYWx0ZWRfX3PmT600MeKLP
- LbA7sfzquvCobg/V8naUzggXKKCqBeMsC/TPsICDwwqfRuHRu5/V1Zil+3QbaJcVs7H5qNbO24Q
- bcaeXSudyZAmhRdyUfSKMkNIMztbF+o=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzNCBTYWx0ZWRfX7RjMwEc44XFo
- 7FfT8j1yu5hFsRenqi7ASGkuO4O3rlzoYArUtQfQ4QenlY7aWfdGj/Vzxbkkb0BUXd/aAa+jULZ
- eVhqsyegN6Jxv0vCcKbYZSPyFMNApM2qYs/E3Mmxp7OLeh6jYqKDxCHNIPK4+dv87u5erzNmgjS
- zyEFLib8uajdwyiFef72zDC0O5OEBI6AYSIxeIn0vVGbL6EBx8o1kMbv+QfOqPVMMjP4H2ifWE+
- uWWbpKnJkXZZoFk6Wt5B2kOrPT1ohPbE6R2JK3uYE1ugTAIqHjwGHZrAObTp3ZT6/wsqJCQl8ul
- sbxVdYcAtoGQjzTQ+tRIx8KY1k7ErxKXfM5SuTBp3VFeylzqXOh/mMmqt5I1oVEjKt3KxBQXDZM
- vDhfP6M/0Qou8E9IbpCSVl2Aj8jHXRXzFjE24jx9sGWx1zeRGfYd1zEKsrZQJm5nyho0HCpdoLn
- 2dB5xN1XTkYTXhLcs2A==
-X-Authority-Analysis: v=2.4 cv=MLn1C8Zl c=1 sm=1 tr=0 ts=6b0e8714 cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+X-Proofpoint-GUID: -wyLBE3cWVsjD9j-QtyBSuhNu8KnWvxF
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzNiBTYWx0ZWRfXz7I5SlHaxe1b
+ CIbl8iF+YpWWZyzrWIKIKuB33j6Lpg/jdAHKTaWUcfQzLiTZt5yjijZav4/M2XBNTaA/2IsdaJs
+ 5t30lOjuVvR000uX5EbdcTCEmQyWEDpN71vcm+2yvXnSsIPLZO+jMRutJbplzekMiqoYnSSjfQM
+ juGCW7Xi/5t2SvR5dAqs+6L6GpiETl37KRi++8LZpncMueMq+zhdaxrxmRGk1ifci+2nuJ+dhDx
+ shDt77fSG+bMfpdRZ4Jz4XkViD7MDg8XJDYJpn5/W35s1kxzOm76zZuazzuPOzV5PxzQN1rKnjW
+ 7f/SCYLV/iWZ2aDL2ly4YZ9JrWI1VJoBauV2wAD6vMCh2Fj1UQjAEAgaQpuxh+xEY+GsIinLVJC
+ cM1BtPrBu12f5okoLchpsj9aQ73rG8xDKCHq6xU+mLJ842lrX8PXehow8hW2Magw3ybfojlMYmc
+ A4wOuzT6rtRBVgyyBVQ==
+X-Proofpoint-ORIG-GUID: -wyLBE3cWVsjD9j-QtyBSuhNu8KnWvxF
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzNiBTYWx0ZWRfXyMJv06j6xfAJ
+ luAdscvKhtMrCuRETvQvVlzY8u7luAzjO/bPYth28+PQ43NyxUTf3g1G/HiqmXhCaT3o0Q1c/nz
+ j4HxMcuZmyhYC0YOIUiEfx7F58gXkkk=
+X-Authority-Analysis: v=2.4 cv=SpUFe/O0 c=1 sm=1 tr=0 ts=6b0e9086 cx=c_pps
+ a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
  a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=YMgV9FUhrdKAYTUUvYB2:22 a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8
- a=BqzBqfVobp0Nmh0kSMIA:9 a=QEXdDO2ut3YA:10 a=rl5im9kqc5Lf4LNbBjHf:22
+ a=Um2Pa8k9VHT-vaBCBUpS:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=QyXUC8HyAAAA:8
+ a=nbYr6Wm5CaPK78Cik0YA:9 a=QEXdDO2ut3YA:10 a=IoOABgeZipijB_acs4fv:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 bulkscore=0 suspectscore=0 clxscore=1015 malwarescore=0
- impostorscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612010034
+ spamscore=0 adultscore=0 phishscore=0 priorityscore=1501 impostorscore=0
+ lowpriorityscore=0 malwarescore=0 clxscore=1015 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010036
 
-On Thu, Nov 26, 2026 at 7:09=E2=80=AFPM Stefan D=C3=B6singer
-<stefandoesinger@gmail.com> wrote:
+On Mon, Nov 30, 2026 at 6:25=E2=80=AFPM Rafael J. Wysocki (Intel)
+<rafael@kernel.org> wrote:
 >
-> Hi Ulf,
->
-> Thanks for the review!
->
-> Am Donnerstag, 26. November 2026, 15:26:20 Ostafrikanische Zeit schrieb U=
-lf
-> Hansson:
-> > This doesn't belong in this particular driver, but rather in the genpd
-> > core. In fact, we have a proposed patch [1] that is being discussed;
-> > but the bigger question is if we need genpd provider drivers to be
-> > removable at all.
+> On Mon, Nov 30, 2026 at 6:08=E2=80=AFPM Ulf Hansson
+> <ulf.hansson@oss.qualcomm.com> wrote:
 > >
-> > What is your use case for this?
+> > On Mon, Nov 30, 2026 at 4:08=E2=80=AFPM Rafael J. Wysocki <rafael@kerne=
+l.org> wrote:
+> > >
+> > > From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+> > >
+> > > If rpm_resume() actually resumes the device successfully (that is, th=
+e
+> > > device's runtime resume callback is invoked and does not fail), it ca=
+lls
+> > > rpm_idle() to check whether or not the device really is in use and
+> > > possibly start an autosuspend timer for it or advance its last_busy
+> > > timestamp.  However, rpm_idle() is not called by rpm_resume() if the
+> > > runtime PM status of the device is RPM_ACTIVE to start with, which is
+> > > inconsistent and may be confusing.
+> > >
+> > > Most importantly, if no runtime PM references to the given device are
+> > > held when rpm_resume() is about to return, skipping the rpm_idle()
+> > > invocation means missing an opportunity to suspend the device that is
+> > > not otherwise prevented from suspending.  If autosuspend is used by t=
+he
+> > > device, an autosuspend timer can be expected to be started for it whe=
+n
+> > > rpm_resume() is about to return, but that will not happen if the
+> > > device's runtime PM status is RPM_ACTIVE to start with.  The next
+> > > opportunity to start an autosuspend timer for the device may not
+> > > appear at any time soon.
+> > >
+> > > Address this by rearranging rpm_resume() to call rpm_idle() also if t=
+he
+> > > device was already active and drop the direct last_busy update carrie=
+d
+> > > out in that case as it is not necessary any more because rpm_idle()
+> > > updates last_busy.  Also make the rpm_resume() kerneldoc comment matc=
+h
+> > > the new code flow.
+> >
+> > While I in principle agree with the change, I am slightly worried
+> > about users that call pm_runtime_resume() and who call pm_runtime_get*
+> > quite soon after. I can tell if this is a common behaviour, but I am
+> > sure I have seen something like that. Did you check?
 >
-> It's extrapolated from the clock system maintainer's request to keep clk
-> drivers buildable as modules. The pmdomain is even less critical than clk=
- and
-> can easily be unloaded and reloaded, even though I don't see much practic=
-al
-> application.
+> I don't know how many of them there are, if that's what you're asking,
+> but they should at least use an autosuspend delay.
 >
-> I see the following options, in order of preference:
->
-> 1) Simply remove the device_link_add() call from the driver and add a lin=
-e to
-> the patch description that this is deliberate to maybe shut up Sashiko.
->
+> Also note that if the initial pm_runtime_resume() resumes the device
+> and there is no autosuspend delay, it will suspend immediately even
+> without this change.
 
-I suggest to start with that and consider a fix/improvement on top.
+Okay, honestly I didn't know this was the case.
 
-> 2) Set .suppress_bind_attrs =3D true and make the option bool.
+I believe the device stayed runtime resumed until there was another
+explicit request arriving to runtime suspend|idle it. In that case, I
+guess the impact from this change should be rather limited.
+
 >
-> Note that the MFD parent is tristate and unbindable, but that should be o=
-k as
-> the pmdomain consumers target its own node.
+> > Anyway, for these cases we may end up doing an unnecessary round of
+> > suspend/resume of the device. Maybe not a big deal, but something that
+> > could have a negative impact on probing/boot.
 >
-> .suppress_bind_attrs =3D true combined with tristate isn't going to help.=
- Unlike
-> the phy subsystem, pmdomain doesn't hold a reference to the driver, so yo=
-u can
-> rmmod the pmdomain driver while there are active consumers.
+> If this adversely affects anyone, I'd like to understand why and help
+> them to do the right thing because they are probably doing something
+> super-fragile that works incidentally.
+>
+> To me, consistency in the core is more important than preserving the
+> existing behavior to support such fragile cases.
 
-Yeah, we need to manage module_init/exit as well, to prevent the
-module from being unloaded.
+I completely agree, but just wanted to point out the potential risk
+for regressions.
 
-On the other hand, if there really is a use case for this, perhaps we
-should accept the patch that is for discussion [1]. If you think it
-makes sense, please reply to that patch.
+[...]
 
 Kind regards
 Uffe
-
-[1]
-https://lore.kernel.org/all/20261112-01-pm-device-link-v1-1-8932e0862378@ke=
-rnel.org/
