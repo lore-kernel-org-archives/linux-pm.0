@@ -1,122 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.9
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796116615;
-	b=Qf+EvVJqEujuLO+HdhU007+Uy9SSfkxQbQn7n5/NyiwmFhTGtUj/pYQ3KKxfUqQkAgFh
-	 dD3Tsutkx5oQIy+gIpU0Kz/4ob85WILz6cKB9ZpGyTpBh8aDKW4OrDGES+EH9Mkj9jGMT
-	 MBF1S2Xni4VvpuuZ5PiTfzoURtRmgv6MuzJIdFNjvp3KLQMGWCBXyt7bu3242lcWgonAB
-	 eIr5Lb3+KxMl6/dclc41Y+Uy6rZd7dRzBpbfC5F3Dlrp4nyvMSsFXd4buskNgu/M0fz6a
-	 /yYJi5KfG+2oWt+qQZbgQMD632FIoX+MRHz436QgHbh81w8ybsOpwbjwXxAi+2qbkkg==
+	t=1796116699;
+	b=Ga72NbxIBNoRGHeSHPma0FzxFfoLhl0tJV2POBKTr1r/UaOCbZihS7OXtfqv5A1SyQDa
+	 +nHLX6KRSe4WY3u4hmB3hzSywckAtb7XQFuxTO6Pz4WvjEDxFEVRi6jx8HAeFFpfYr+CH
+	 PZOUOo2BsHOAAgdjFP2nl7u3Pc9QImMupifglbbwWJKjcc8FA/yOPkUbSOhycD585B+mT
+	 8f9dbF5l8YsEmKCrl2tVLXEqAEmBN8susGRz8FTzhCBkPQ2vWEGxj+TwwgjSxOdJSX0Dz
+	 Xf3IEjdDZPvovk6WShVB1OWuzZ5Ocu3ifPRU9F3Mh3hZFz/oQ8X71ZxtAvq7WJVZCxw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116615;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=NtTru+SSDfxd20UJ7bvAWTt2j/m5vwQgedkbi43fnuI=;
-	b=REUac6Uf6xoKrkLa9n0Xb423mn4ibdy0d4So0AtC3f1+tZO8+shQ0J3sICQfctK5nBIC
-	 xPq1EDPSOmYkAyEq0wGu+oarPZXGXHfcpP7qo7P1OPyVY7Dyz8bi3h/xsQAg3YxEQ91ev
-	 5SURjZQOYjAwTX58qR6k0oWD+UkM1epkW7+pJ3aOJtkEjRAWXCVnbaV26MiXsjQHxRrZq
-	 RWQ8K8XIEg54JrrY9+dlM6IK4JDjkqvsDctNTTRlgoUUVV988NzvadlGrk3cijWNSeXNs
-	 8XY2EtD/fRqvAoWoqlVvTNIlgVWLxLrSFUE1oRi8y//G90hVja3pBsKssMRuKd5VjtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116699;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=+EFgI+gaVUBiw10DBDGLPM/A5BAWLSq+UdRYT/sEJCQ=;
+	b=StIexVdJ3l560S/JdsDibGTEN59+5aQ1/es13tCfbUj6tEV+0cnGpQatDuQMLSySbWz8
+	 4r69s3P6PqnUK2AiZFzWQPHd8RXFlD4lWw0wGp3soZ+vhj2lQvyXkqm77jVF19a3B4L5n
+	 0ZvE+Zsq6q+R+0CYU6OxcAoJq9Xo6DQQEd4uC8qw71OycPtmmcukpPYk5hMoRSJ5NLnmA
+	 DQAqXSSK0qN4fqSb/eW+PyNoe8Vbah3A8El5fNmRtplw4ykRO6OUTe/e/Triq1L0S+HC+
+	 EUtgKhYGdXmNSJeeOpTm0PtYaVIlLn3TkbD3i8nfRElG2myRk8EJuc4FamgAO2VO+og==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jHSCKFdO;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=E6UA9pbb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="a/MAHLji";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.9
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011009.outbound.protection.outlook.com [52.101.52.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F36F606A31A
-	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 09:16:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F36F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D8F2606A32E;
+	Tue,  1 Dec 2026 09:18:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D8F2606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jHSCKFdO;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=E6UA9pbb
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B16nUO31232527
-	for <linux-pm@vger.kernel.org>; Tue, 1 Dec 2026 09:16:54 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	NtTru+SSDfxd20UJ7bvAWTt2j/m5vwQgedkbi43fnuI=; b=jHSCKFdOA+J9NjZG
-	eVMNw7AHADos4hKkKf/zfYspgY6WVG5rdKKarxeWi87Jjalet4q9TVEtPbZS71bV
-	LsJOF8ZBWb8UChZZqgGMJtnZGLFe4KyaTkptj5pI4s5zNUvHYzGMP2ROJHUyBr2B
-	lpU6S9f+8kewyEI3pcgYNS9rzaj2BwoEHVtimTIRWxZzpvwqdCnNR0S1vRwFcNUv
-	tXWiiTJYLn0JKZ02IulLWNyJ7W87MG21REZN7auGsnxOmCIz/ce+YUU7gKrNTlhd
-	d80PQQzE5D4f4cw2i+VNpxuoDLx8x0oVsxYf/JyRCVisdIErxDwFQYhhQHUoKpox
-	X11HVw==
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9sadgks1-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 09:16:54 +0000 (GMT)
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8a065e2933fso3850807b3a.3
-        for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 01:16:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796116614; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GAVlSGaH/gnbnAiMItetWxM3KHG6SYy7HeIl7EF8nRfT6oqzLOg9HljDrPDmtV79wr
-         tKo72Pe0X+EcOA6N3FPVdAI0/hIJXNxFclUD54CepyhBRuHMPXakcpsNuEvsC8ynwRZH
-         mX/NNMgqBcB7yjgNuXDzSNoPVzaY5bJZ8SQIOfaML9CMyVajm14UHqRcYSpmDuNeD7l/
-         uzMV+VRwWxvChg9bf8C9FSkrFuP8Y+vP5L+QLQV4EJlnh8w2DMp2XFGwpiRA6JeoHhiA
-         DC4Aqczi7aN2EfahbVc09UqnUR8enFRkZpk/ymbh0zysllUlD2Ha8KNM2BEMwm5X9clt
-         Bo+Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=NtTru+SSDfxd20UJ7bvAWTt2j/m5vwQgedkbi43fnuI=;
-        fh=CG1AwK0l5wIS9W42+/yEhkZAjb9JUrsv5gTq0jEKT0U=;
-        b=IHICoDDKlvlXoJpcNniMLcz+XMwPzk7BZS1fZrJQ0ndO6crn46u4SVmz1qyiYXcnlU
-         m4WsukdYNViLcjIUMtZQ8Dtn0KruxAL2ozy74LnprdFWAnil41pjfRTDBpkuRDzUe5NT
-         HKdPW38DXXZysY+rZTAQ5XDHVGj8BuWDcWHiwh7ayes0crOkVEfsCY0sA1ugkU1ALGo5
-         yvwFHGm3+BE6tggwl4TpLihLANwBMnlSMGQyrQpK04Y0zqtWqPp2X0Vo2WhRipGhJM/d
-         ppc9QhCbkWg69j0MRkC84IOYFqPcqaJP5pYCge/DIn80JO9AFnd218BjgGriyIf/gsGa
-         n+Rw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796116614; x=1796721414; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NtTru+SSDfxd20UJ7bvAWTt2j/m5vwQgedkbi43fnuI=;
-        b=E6UA9pbbqrpqsNOgos+VFIH6M3vf+SMjgJIDJorif7RcMaaoPWyeu+nYfeywZWgzk6
-         yUyIsuXHAykgIxY5xcRgZsw5Zljuxshk9Sfnq+BywmfKa5nnNwyd3DBso1MkHvVgl+v3
-         yZ7eIeQWwgt/8lOuhCESV/TK0azx8U238ZhWg+yHX9PBXkfJWyUYZQKYwUYdnPIfTNb4
-         FwpRJmaQMM3Ohb9b7d1an2XPdpQonrwIJNwgqx6Y5oLAarzIUUZrGVyBcTQxNe7G6+VZ
-         Xn5PsV0f3n5LHhv4yZm6yXKfNkK6h3v5s6xw0lIg0fymWr+kSP3PRPVm3yiP7d2SDte7
-         6ezA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796116614; x=1796721414;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NtTru+SSDfxd20UJ7bvAWTt2j/m5vwQgedkbi43fnuI=;
-        b=b2CfWuoZD1lB7xVUq5hDK4NvLk5ZRs3WAPdvYvXYqm8zYl3dm0chFuz7BGi9EpRhKc
-         epzXOM+TknVyKJQm0EiO0fb5eii2tD8NxD3spd0SxmLDKQsMsm4X3BPpfo+SOatMvQMz
-         z/Bl5FNMh3t6b9mtmbthUsBhgNEKKzi6yS/0z1nlfUut0eJDQUgsF65hk6NeKIldCDpu
-         ulhKYDEMsDs1aCdGFiOCY0mDoppU9scFwTz3vwhQQBwSlCP6wFLsXIklC99T8dEU5W4x
-         MA4nWHYZX+vyK1dlgjplQses1EV66p0hauL/ab+XfGXo1rIN0estXcvvBX0UPXmETvVL
-         fNRw==
-X-Gm-Message-State: APuU4Z8kyeegX1OsMPCBZrm3XyL8+3Hs7iRKn2SqJFPgLPNLrfaYMpMH
-	pBQaEspgLhAcdGaA3V4lzJM+oSmmcITZJnzuOcOk6Lm7qVG3fVeavlNlYwGR7l91aRSJAwkxb90
-	cn+A0sz8/qsIO+3ldbnd9KIwOWyltMzMtdyGTAHSXkYKHTdQKUO9Ifpt7KfJSSonJ9AbR5KknBM
-	jtHPFUKSzln0iKp+55ePgHajqMw/AWgq0+9Eo2
-X-Gm-Gg: AZFdTZfI+BBEVg0L+QZ0g8avlalKZ5/KhkkSYy3ckqtkKft3E7oSkUTjyLAgh5R+IHD
-	nclJVR7YwFFzVy5dB7hUXgeJYc9RI0n5tboVn0jMq8L3p2yWux8ZvrfsVrW4s+Ir7xaTrhmAOgb
-	Hz7Fvj1dc3vY3kck4QzzZqbKunRrpM0a1hQWrWWkFfvq+MpCnY773u5W4acg==
-X-Received: by 2002:a05:6a00:94fd:b0:89e:df2e:cebb with SMTP id d2e1a72fcca58-8c87d51ede3mr38688338b3a.59.1796116613756;
-        Tue, 01 Dec 2026 01:16:53 -0800 (PST)
-X-Received: by 2002:a05:6a00:94fd:b0:89e:df2e:cebb with SMTP id
- d2e1a72fcca58-8c87d51ede3mr38688317b3a.59.1796116613259; Tue, 01 Dec 2026
- 01:16:53 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=a/MAHLji
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=SOOt5y0DtNfOqXva3Dri10rXZ7ahXagi3E7hcArxPyOPIdU76tzq9PelTUVT9KeLMFz92L4iuqRW+mWmLPvtO/q0wi4YipHMfF/aXKZoO0/r50xPVgsH/bfCT/RfnSCTqL7SUC2mg6ogRsl148Cq4bTIVN/Gh8j625XDn+PEqZQJSFaeD2rMZchW6ZHQZHCZqLt/fo0fBRlBbvop8NidMMR1rZziwVvgeEdd8ecpXgdkswAsSgIAGpVcyd8EfsBMQdFpJ7e+GUyn4irc4LgpaWriVs3onM9xJHXhWuC8CeAfBRz1llUq9Pn/ilEaCYwPDQndNDK1GPZjg0QZwFUpnw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=+EFgI+gaVUBiw10DBDGLPM/A5BAWLSq+UdRYT/sEJCQ=;
+ b=c8zIrsfFJcGtw1Q5S5ISeChyZh8Pnwqg0so7rSzcVoFXBKaOOGmYqB2rM6pffqYTKViuUZtaG4ACPiSd29zCVULEqpETLi46PlgFhz+n0vU3I0pJpmkDnT5WjVIsd3jzsMyN313UPDcS+lK9exZ9oc/Dd/a56/pfKw3ne5ydE7bodB+w46qPF7EG+DvbhrZTInNE8b+/23HhYhRuNYypy+gUyrKSiuG45MHIKdRFQJzqDiV3kGH1NUuB6OgdjWlboGU6c3GQ+Ck+rqPnG+9ppQzCBj/BbC2W1unxj0pKD/bnrjQIhmXVx6XJAXANW0Nysqjja5PFA+841EjBcyevBQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=+EFgI+gaVUBiw10DBDGLPM/A5BAWLSq+UdRYT/sEJCQ=;
+ b=a/MAHLji8VFgTQuuZCXWLPOYeVhcREM51UAwiYmuAA8yB4AhSdDq2tBVtZ9nFfIraFHwCen0QtGM2DVDha7WR2nR/IAUwZ+4oCz7KjRBu63EIm03JyoEKh7aXYRKxkFc7m0fK8+f2QrKu+Q9vM31w6kbpk4PYoyu3SJGkapAmUg=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from IA1PR12MB292992.namprd12.prod.outlook.com
+ (2603:10b6:208:5a1::21) by MW4PR12MB7335.namprd12.prod.outlook.com
+ (2603:10b6:303:22b::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
+ 2026 09:18:14 +0000
+Received: from IA1PR12MB292992.namprd12.prod.outlook.com
+ ([fe80::4b88:460d:65c0:def1]) by IA1PR12MB292992.namprd12.prod.outlook.com
+ ([fe80::4b88:460d:65c0:def1%6]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
+ 09:18:14 +0000
+Message-ID: <955f1ea8-65da-4100-93dd-11bfebc4954c@amd.com>
+Date: Tue, 1 Dec 2026 14:48:07 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/3] cpufreq: amd-pstate: Set asymmetric CPU capacity
+ on hybrid platforms
+To: K Prateek Nayak <kprateek.nayak@amd.com>, ray.huang@amd.com,
+ mario.limonciello@amd.com, rafael@kernel.org, viresh.kumar@linaro.org,
+ perry.yuan@amd.com, hansg@kernel.org, ilpo.jarvinen@linux.intel.com,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261125172031.741740-1-Vishal.Badole@amd.com>
+ <20261125172031.741740-3-Vishal.Badole@amd.com>
+ <7fb17998-e523-4264-91af-0af3c25b0143@amd.com>
+Content-Language: en-US
+From: "Badole, Vishal" <vishal.badole@amd.com>
+In-Reply-To: <7fb17998-e523-4264-91af-0af3c25b0143@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MA5PR01CA0222.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:1f3::15) To IA1PR12MB292992.namprd12.prod.outlook.com
+ (2603:10b6:208:5a1::21)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -126,126 +101,292 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <5129504.GXAFRqVoOG@rafael.j.wysocki> <3453261.aeNJFYEL58@rafael.j.wysocki>
- <CAPx+jO9=yQqQJ0BA-Yu6iNDqN0+b+NY1x18aJJ6VL3z9fYrKuw@mail.gmail.com> <CAJZ5v0hHX=Hoo2+0v6tqXaN0zwhtVQAyw0V4gGDBpbgWW_HgvA@mail.gmail.com>
-In-Reply-To: <CAJZ5v0hHX=Hoo2+0v6tqXaN0zwhtVQAyw0V4gGDBpbgWW_HgvA@mail.gmail.com>
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 10:16:41 +0100
-X-Gm-Features: Aa3M54oA_Adh0N3SZj31XlSsQiOwjqhk9qW8wPiWhPH_TWj6JbI5NxrQ_g6-OBo
-Message-ID: <CAPx+jO8optWjJzF_z_L7c2V3EWNQyZ8PJCYhzHyUd_z2VT_h2A@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] PM: runtime: Call rpm_idle() in rpm_resume() for
- active devices
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Cc: Linux PM <linux-pm@vger.kernel.org>,
-        Brian Norris <briannorris@chromium.org>,
-        Alan Stern <stern@rowland.harvard.edu>,
-        Sakari Ailus <sakari.ailus@linux.intel.com>,
-        Linux Driver Core Development <driver-core@lists.linux.dev>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-GUID: -wyLBE3cWVsjD9j-QtyBSuhNu8KnWvxF
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzNiBTYWx0ZWRfXz7I5SlHaxe1b
- CIbl8iF+YpWWZyzrWIKIKuB33j6Lpg/jdAHKTaWUcfQzLiTZt5yjijZav4/M2XBNTaA/2IsdaJs
- 5t30lOjuVvR000uX5EbdcTCEmQyWEDpN71vcm+2yvXnSsIPLZO+jMRutJbplzekMiqoYnSSjfQM
- juGCW7Xi/5t2SvR5dAqs+6L6GpiETl37KRi++8LZpncMueMq+zhdaxrxmRGk1ifci+2nuJ+dhDx
- shDt77fSG+bMfpdRZ4Jz4XkViD7MDg8XJDYJpn5/W35s1kxzOm76zZuazzuPOzV5PxzQN1rKnjW
- 7f/SCYLV/iWZ2aDL2ly4YZ9JrWI1VJoBauV2wAD6vMCh2Fj1UQjAEAgaQpuxh+xEY+GsIinLVJC
- cM1BtPrBu12f5okoLchpsj9aQ73rG8xDKCHq6xU+mLJ842lrX8PXehow8hW2Magw3ybfojlMYmc
- A4wOuzT6rtRBVgyyBVQ==
-X-Proofpoint-ORIG-GUID: -wyLBE3cWVsjD9j-QtyBSuhNu8KnWvxF
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzNiBTYWx0ZWRfXyMJv06j6xfAJ
- luAdscvKhtMrCuRETvQvVlzY8u7luAzjO/bPYth28+PQ43NyxUTf3g1G/HiqmXhCaT3o0Q1c/nz
- j4HxMcuZmyhYC0YOIUiEfx7F58gXkkk=
-X-Authority-Analysis: v=2.4 cv=SpUFe/O0 c=1 sm=1 tr=0 ts=6b0e9086 cx=c_pps
- a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=Um2Pa8k9VHT-vaBCBUpS:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=QyXUC8HyAAAA:8
- a=nbYr6Wm5CaPK78Cik0YA:9 a=QEXdDO2ut3YA:10 a=IoOABgeZipijB_acs4fv:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 adultscore=0 phishscore=0 priorityscore=1501 impostorscore=0
- lowpriorityscore=0 malwarescore=0 clxscore=1015 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010036
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA1PR12MB292992:EE_|MW4PR12MB7335:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3a005658-11a3-4401-0887-08df4f8c0711
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|921020|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261102123227099003|261022105027099003|261021121427099003|261022075727099003|261102130727099003|261009223027099003|18002099003|22082099003|11063799006|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	0NtWQbselqLU5uKRZyxxdAc1fuoxdcWTScfy7c5TNxVwJ7LBPOSnJePGK2U45pIcglF7VtVVC/ddIGYoogywTMNYWXE4aWniGM8kZFxAlkbOTVwQyC1XdKrQ3pkTnHJOFNfsH1bhK/aXLKWnNRGnEZPtRZqlnDSxLEUYxJoXjgiAOq+zrWk6i7IK5B8QPnM1EpA/8/v+zcdPSBl6PPfS+7Pbq6SeHRpo2WVAFg/nbsTkiSLYJBXS5AfuVISf5lvqNp22r4pm2Euf4N+bjXYQywn6U/QxT0y/b01jJTl7LoCEk5XM03FL2iV921cB5knnWX2y4qv50Hp5pL62zt4fEHJvujaOu4Hocu7qvDKbsDwhqpsf/6pDUMLcCuFRGERaJBbHYMTJupeWDBthcptikOpXD472caOF9bwlZ6rJGazG7/nLrxe9MxfDvKtnMtwz3ONwnjUQNiNaoHi/BAEARqOGCeRiYlW3gTgIMOo7ztUtSU6nyRSSNu4y8TUdv63UH9VLXmtFWX2FMA2g7W0LHmrqab170JCHNCrZRt3ofEYJvgufjmZstJVbUttYdAllh8DZraSsYdQfWS8ACcAYuicaDrRtI5Hn/FOKvcaRmu689g7A50IUJJ1TSIvN4Hq/5z0T1TX8yeReGyJsnmusFgU1oCYh+GHNUqI5BOwAprGnkD04WuT/cZLpppIDVwn6RwZ88Pzfls+QIBAOTW39xA==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR12MB292992.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(921020)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(261022105027099003)(261021121427099003)(261022075727099003)(261102130727099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?b2dSdVhaWk9naHJvK2daSnR3NVcyd0JaWTdsYkpRVDlGL3NQVm1JVktEWEVL?=
+ =?utf-8?B?MEJVUXQyZ2tqYnZId1pmNnRzUWtLT2JPeXY2djh2dkh6YzhtRXBybk9Vb2xy?=
+ =?utf-8?B?YzA4SE1oQ01TRlYyNmRIUFRLYURoVm5KaXVqZVFWMUo0ODB6UDd6UlFtbGZE?=
+ =?utf-8?B?NHFXT1IrYVlwOW5xQW5TL2FVNENyNTdLK29HZTgvWHBjWGZsSGxoSEFYa0lI?=
+ =?utf-8?B?eHdCSGV6b3VidVhITC9tMG93VlFBRTh3NzFXWGplcVdZUWo1cksvZ3UxL3ZK?=
+ =?utf-8?B?VVdYSU5lV1NacStCb0FGWmRVMUxjbDFGYStpVHhLcENRdGtqWU4xMUVvOEhj?=
+ =?utf-8?B?akJpQnZrcVdSNGVhVSs2dTRaMmFmbGpJaTNiaHdYRlRqNlNlSGVLL0xsR3FZ?=
+ =?utf-8?B?WHFoUjd0TVZLV3o3NjhOQ01UcFhOSkhiZndHcnVjNURRVWVFZGxCcTVLcUN6?=
+ =?utf-8?B?T0xBNjBJRWRMTmhlTDl1SkhLdEk0bjNlWHhycENLOTFLMG1abkxENzFoZEd0?=
+ =?utf-8?B?VWQ1TkhGak9OdUE5V1NoM3ZTVTVXUUJYQ0V0OFpWbVlwbWhxMEhMRVN2Q3JD?=
+ =?utf-8?B?T0t2b0VHRjlXVXpPd3M2c25ieEFjcjQ2dkI1czFsaHNxb1Y1bG9aU3p1VGYz?=
+ =?utf-8?B?V0dhdmRGT2RGZVE5WGRmTDBCMW9VZVlMUWY0Y0dhS214UUhVRU5HSVBMempj?=
+ =?utf-8?B?eEN0OHJkTkZyb29iMUY3anF0ZFdPR1BCYm9zNE9wZURGcktlWDVkM01iS3Rt?=
+ =?utf-8?B?azNURS9uNUZTNGhQcU8vZlB3Njd5WGl1dmd1MUxaa0RnNy9NY2tFOTRKendo?=
+ =?utf-8?B?eTl6SWVwdEJ5bzlLb1ZLQzhZbWxKOXZsTTVES1YvSTVCNXdmdEJxNGZmMUkx?=
+ =?utf-8?B?Q1dGTmRQNmtqOHh3OWQ0L0ZLL0VpSGtTNEJNWVB0dWFmUDBGVGQ1aExZT2xY?=
+ =?utf-8?B?MW9rbE53M3hvT1lHazlNb0h3eHBMdW1RNENvQXFMR3czMHRnbHVTRkh3R09P?=
+ =?utf-8?B?YTBTUlE3YmVOMzczTlZuRFppeCtLQTNSb1c5aldNQzlvUmRIbU1XdUxCT1Zv?=
+ =?utf-8?B?c3h5YXhyRWQzVFJCTDNYYjlFVFJMM0tIYk9JQ1ZKc1JWUTlEZHBwa2F0dlpW?=
+ =?utf-8?B?UWp3VXZSRGRFNHJFenhESlJKREdYdEFlbEhxdGxoU1dqNVozRkYrY002NkJ2?=
+ =?utf-8?B?REdWR0l5bFFOME4vV2lnVFVyQk1DcmQrK0pNZUtxMVJQTXc2blk3ckpHdVNN?=
+ =?utf-8?B?aE1EVjRoREpZcU4wQm9vWUlWTjRQSm1Qb0cxQU9yb1V2R1dFbDNVQkpvbFA4?=
+ =?utf-8?B?S1Q2cWJoakFpRStaekF0V1FBdFZuQXVYV090eUFUN0dVRm5Cb0t2SXkycVpu?=
+ =?utf-8?B?YUgreGIvNTlXRWV1VFlybEVYR0w0TEVLZlhFK3J5SU1SWHFSaEgxazJrZlFJ?=
+ =?utf-8?B?RXhEdjhuSlQ1WUdRQ1VzazE0TlhiMmlwcWpaUzFEL3REVVFzd3M2NWZTMSsz?=
+ =?utf-8?B?Sm14em1FWW0wTWhDYzc0aDlTM3U3TU1ZNXBkbzhiazliZU9Fbmd2ZEI1NDRW?=
+ =?utf-8?B?TE9hRTIzWkFmS1dNL2w3eDdPSWxVUGF3ejBORlNZMDkycWlKbHJRRkkvczRi?=
+ =?utf-8?B?NTZwdGFQbkdabHplS0Mzbi9NNkRKMFB3Z0dwUG5LK2hIVFRaSGRTaDE5Vmcz?=
+ =?utf-8?B?VzNiYjh3KzR0NzJjRTV6UHArTE5Cc2ZrZ3Z2K1VsRTl4aVN2dG8yS0IxNzFZ?=
+ =?utf-8?B?am9nM0VmZHN6QlBLcmRxTm1RdXl6QmMxd0RiNHg5Q0xaQmt4czdidU9DYW5S?=
+ =?utf-8?B?S2RLb2RUUWZyK3d2d1NGT3g1RWt0WGN1WlNPUnlFcFJyd0VJdlhkbWVkcjhi?=
+ =?utf-8?B?SzQzenZIelpRejY3ZHlLcEd4Nng4WnpTUzZ3cjJxRUcvenVNZmNSYUprUEw4?=
+ =?utf-8?B?Mm4zUFN5SnYrdmlmdG1NWkNHR3QxNmhmc3dac3VYcTMvcGlDMVVxN0xhbk9K?=
+ =?utf-8?B?OTJUUmo2V1d4NURpVGVSSVY5cGNqM0JWNmhYdDNzc09IcU1aT3hjY3diU0JY?=
+ =?utf-8?B?UnJlcUhuRVZHWDUrbWVEUmQ3bTNkdDVFTkdGV2VFdE1VR0pmdVZoTFlVZFBM?=
+ =?utf-8?B?bFhreDhGWHEwUnczV1B0elZ2U2VxK0V3Vlpqd3hLT3k0L1Qxc01JNHRmNHZD?=
+ =?utf-8?B?VFM4U3kraW9BWCs1R3lJa0Rha3pKODIrVEI1MHdET2NxMWEyZlN2bzNleWJN?=
+ =?utf-8?B?dEFsVzJsRU43aW1PVUJ2Y0h6QTBRd0ZhdkFnTE5CREU5Z3gvRGhwQ25DeXNa?=
+ =?utf-8?B?ZXFrNFo1aCtPWWRDRThqM0VsSUZpL1FKb3d6T1JHY0MvMFVsT1N2Zz09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3a005658-11a3-4401-0887-08df4f8c0711
+X-MS-Exchange-CrossTenant-AuthSource: IA1PR12MB292992.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 09:18:14.5571
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: pU1IKaWuCQ1w/QMTQvjrTIt5uAsadqC++1aHKpx8aZU+Zufw3HxMJMgjCSg/361VMYh8MGWweHIVef/zGnPdKg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB7335
 
-On Mon, Nov 30, 2026 at 6:25=E2=80=AFPM Rafael J. Wysocki (Intel)
-<rafael@kernel.org> wrote:
->
-> On Mon, Nov 30, 2026 at 6:08=E2=80=AFPM Ulf Hansson
-> <ulf.hansson@oss.qualcomm.com> wrote:
-> >
-> > On Mon, Nov 30, 2026 at 4:08=E2=80=AFPM Rafael J. Wysocki <rafael@kerne=
-l.org> wrote:
-> > >
-> > > From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-> > >
-> > > If rpm_resume() actually resumes the device successfully (that is, th=
-e
-> > > device's runtime resume callback is invoked and does not fail), it ca=
-lls
-> > > rpm_idle() to check whether or not the device really is in use and
-> > > possibly start an autosuspend timer for it or advance its last_busy
-> > > timestamp.  However, rpm_idle() is not called by rpm_resume() if the
-> > > runtime PM status of the device is RPM_ACTIVE to start with, which is
-> > > inconsistent and may be confusing.
-> > >
-> > > Most importantly, if no runtime PM references to the given device are
-> > > held when rpm_resume() is about to return, skipping the rpm_idle()
-> > > invocation means missing an opportunity to suspend the device that is
-> > > not otherwise prevented from suspending.  If autosuspend is used by t=
-he
-> > > device, an autosuspend timer can be expected to be started for it whe=
-n
-> > > rpm_resume() is about to return, but that will not happen if the
-> > > device's runtime PM status is RPM_ACTIVE to start with.  The next
-> > > opportunity to start an autosuspend timer for the device may not
-> > > appear at any time soon.
-> > >
-> > > Address this by rearranging rpm_resume() to call rpm_idle() also if t=
-he
-> > > device was already active and drop the direct last_busy update carrie=
-d
-> > > out in that case as it is not necessary any more because rpm_idle()
-> > > updates last_busy.  Also make the rpm_resume() kerneldoc comment matc=
-h
-> > > the new code flow.
-> >
-> > While I in principle agree with the change, I am slightly worried
-> > about users that call pm_runtime_resume() and who call pm_runtime_get*
-> > quite soon after. I can tell if this is a common behaviour, but I am
-> > sure I have seen something like that. Did you check?
->
-> I don't know how many of them there are, if that's what you're asking,
-> but they should at least use an autosuspend delay.
->
-> Also note that if the initial pm_runtime_resume() resumes the device
-> and there is no autosuspend delay, it will suspend immediately even
-> without this change.
 
-Okay, honestly I didn't know this was the case.
 
-I believe the device stayed runtime resumed until there was another
-explicit request arriving to runtime suspend|idle it. In that case, I
-guess the impact from this change should be rather limited.
+On 11/30/2026 1:54 PM, K Prateek Nayak wrote:
+> Hello Vishal,
+> 
+> On 11/25/2026 10:50 PM, Vishal Badole wrote:
+>> +bool amd_pstate_cas_active(void)
+>> +{
+>> +	return READ_ONCE(amd_pstate_cas_initialized);
+>> +}
+>> +EXPORT_SYMBOL_GPL(amd_pstate_cas_active);
+>> +
+>> +static void __init amd_pstate_init_cas(void)
+>> +{
+>> +	int ref_highest_perf = 0, ref_max_freq = 0;
+>> +	int cpu, highest_perf, max_freq;
+>> +
+>> +	if (!amd_pstate_cas)
+>> +		return;
+>> +
+>> +	amd_pstate_cas = false;
+>> +	if (!cpu_feature_enabled(X86_FEATURE_AMD_HTR_CORES))
+>> +		return;
+>> +
+>> +	for_each_online_cpu(cpu) {
+>> +		highest_perf = amd_get_effective_highest_perf(cpu);
+>> +		if (highest_perf <= 0) {
+>> +			pr_warn("Invalid highest performance (%d) on CPU%d\n",
+>> +				highest_perf, cpu);
+>> +			return;
+>> +		}
+>> +
+>> +		max_freq = amd_get_max_frequency(cpu);
+>> +		if (max_freq < 0 || (u32)max_freq > U32_MAX / 1000) {
+>> +			pr_warn("Invalid maximum frequency (%d) on CPU%d\n",
+>> +				max_freq, cpu);
+>> +			return;
+>> +		}
+>> +
+>> +		if (highest_perf < ref_highest_perf ||
+>> +		    (highest_perf == ref_highest_perf && max_freq <= ref_max_freq))
+> 
+> So I don't get the second part of this condition. There can be CPUs with
+> same highest_perf bit different max_freq?
+> 
 
->
-> > Anyway, for these cases we may end up doing an unnecessary round of
-> > suspend/resume of the device. Maybe not a big deal, but something that
-> > could have a negative impact on probing/boot.
->
-> If this adversely affects anyone, I'd like to understand why and help
-> them to do the right thing because they are probably doing something
-> super-fragile that works incidentally.
->
-> To me, consistency in the core is more important than preserving the
-> existing behavior to support such fragile cases.
+No, CPUs with the same highest_perf are not expected to have different 
+maximum frequencies on the supported platforms. I will remove the 
+maximum-frequency tie-breaker in the next revision.
 
-I completely agree, but just wanted to point out the potential risk
-for regressions.
+> Say you have:
+> 
+>    Performance Core	: max_perf = 196; max_freq = 3000000KHz
+>    Efficiency Core	: max_perf = 196; max_freq = 2000000KHz
+> 
+>    (Hypothetical numbers)
+> 
+> In this case, you'll have:
+> 
+> amd_pstate_ref_highest_perf = 196
+> amd_pstate_ref_freq_khz = 30000000KHz
+> 
+> Continued below ...
+> 
+>> +			continue;
+>> +
+>> +		ref_highest_perf = highest_perf;
+>> +		ref_max_freq = max_freq;
+>> +	}
+>> +
+>> +	if (!ref_highest_perf) {
+>> +		pr_warn("No reference CPU available for capacity scaling\n");
+>> +		return;
+>> +	}
+>> +
+>> +	amd_pstate_ref_highest_perf = ref_highest_perf;
+>> +	amd_pstate_ref_freq_khz = ref_max_freq * 1000U;
+>> +
+>> +	amd_pstate_cas = arch_enable_hybrid_capacity_scale();
+>> +}
+>> +
+>> +static void amd_pstate_update_cpu_capacity(struct amd_cpudata *data,
+>> +					   bool highest_freq_available)
+>> +{
+>> +	unsigned long capacity, max_capacity, capacity_freq, base_freq;
+>> +	int cpu = data->cpu;
+>> +
+>> +	lockdep_assert_held(&sched_domains_mutex);
+>> +
+>> +	if (highest_freq_available && amd_pstate_ref_freq_khz) {
+>> +		capacity = data->max_freq;
+>> +		max_capacity = amd_pstate_ref_freq_khz;
+>> +		capacity_freq = capacity;
+>> +		base_freq = max_capacity;
+>> +	} else {
+>> +		union perf_cached perf = READ_ONCE(data->perf);
+>> +
+>> +		capacity = perf.highest_perf;
+>> +		max_capacity = amd_pstate_ref_highest_perf;
+>> +		capacity_freq = perf_to_freq(perf, data->nominal_freq, perf.highest_perf);
+> 
+>                  So this is literally "data->max_freq"
+> 
+>> +		base_freq = perf_to_freq(perf, data->nominal_freq, max_capacity);
+> 
+>                  And this would likely be equal to "amd_pstate_ref_freq_khz"
+> 
+>> +	}
+> 
+>          Making both those branch pretty much the same. Why isn't just the
+>          frequency reference enough?
+> 
+Yes, when maximum-frequency data is unavailable for this CPU, this 
+expression is equivalent to data->max_freq, which was calculated using 
+perf_to_freq().
 
-[...]
+However, that is a frequency estimate derived from CPPC performance 
+values, not necessarily the CPU’s actual maximum attainable frequency. 
+In the frequency-based branch, data->max_freq comes from 
+amd_get_max_frequency() and represents the maximum attainable frequency 
+independently of those performance values.
 
-Kind regards
-Uffe
+On older hardware, the highest-performance values of 196 for performance 
+cores and 130 for efficiency cores aligned reasonably with their 
+relative maximum frequencies. On newer hardware, these values are 255 
+and 252, which no longer reflect the Fmax difference between the core 
+types. Performance-based scaling therefore gives almost equal 
+capacities, whereas using the maximum attainable frequencies gives 
+capacities of 1024 and 718.
+
+Also, the fallback branch can be entered when only the reference CPU 
+lacks frequency data. In that case, the current CPU’s data->max_freq may 
+contain an actual Fmax, so it is not always interchangeable with this 
+perf_to_freq() calculation.
+
+>> +
+>> +	arch_set_cpu_capacity(cpu, capacity, max_capacity, capacity_freq, base_freq);
+> 
+> ...
+> 
+> And that means they'll have same capacity, but different frequency scale.
+> That reads a bit wrong to me. Different frequency scale will help cap the
+> PELT tracking but the CPUs themself will appear as same capacity which
+> would do the wrong thing.
+> 
+> What do these highest_perf numbers look like on real hardware btw?
+> 
+255/254 for performance core and 252 efficiency core.
+
+>> +	topology_set_cpu_scale(cpu, arch_scale_cpu_capacity(cpu));
+>> +}
+>> +
+>> +static void amd_pstate_set_cpu_capacity(struct amd_cpudata *cpudata,
+>> +					bool highest_freq_available)
+>> +{
+>> +	union perf_cached perf = READ_ONCE(cpudata->perf);
+>> +	int cpu;
+>> +
+>> +	lockdep_assert_cpus_held();
+>> +
+>> +	guard(mutex)(&sched_domains_mutex);
+>> +
+>> +	if (perf.highest_perf > amd_pstate_ref_highest_perf) {
+> 
+> Btw there is other side to this where all CPUs of the highest
+> capacity are offlined and you'll need to recaliberate the
+> reference again if you have efficiency and low-power cores.
+> 
+If performance cores are kept offline at boot using maxcpus=, the 
+current logic already handles this by selecting the highest-performance 
+online CPU as the reference.
+
+For runtime offlining, I don't think recalibration is necessary. 
+Offlining performance cores does not change the maximum capabilities of 
+the remaining efficiency and low-power cores. Keeping the existing 
+reference preserves their relative capacities, even if no online CPU 
+then has a capacity of 1024.
+
+Is there a scheduler requirement that the highest-capacity online CPU 
+must always be normalized to 1024?
+
+>> +		amd_pstate_ref_highest_perf = perf.highest_perf;
+>> +		amd_pstate_ref_freq_khz = highest_freq_available ? cpudata->max_freq : 0;
+>> +
+>> +		for_each_possible_cpu(cpu) {
+>> +			struct cpufreq_policy *policy;
+>> +
+>> +			if (cpu == cpudata->cpu)
+>> +				continue;
+>> +
+>> +			policy = cpufreq_cpu_policy(cpu);
+>> +			if (policy && policy->driver_data)
+>> +				amd_pstate_update_cpu_capacity(policy->driver_data,
+>> +							       amd_pstate_ref_freq_khz &&
+>> +							       amd_get_max_frequency(cpu) > 0);
+> 
+>                           This is the most convoluted condition  ^^^^
+> 
+> If this CPU has "highest_freq_available", doesn't that mean all the CPUs
+> in this system have "highest_freq_available"?
+> 
+Ack, you're right. On the supported platforms, if maximum-frequency 
+information is available for one CPU, it is available for all CPUs. I'll 
+simplify the availability handling in the next patch revision.
+
+>> +		}
+>> +	}
+>> +
+>> +	amd_pstate_update_cpu_capacity(cpudata, highest_freq_available);
+>> +	x86_topology_update = true;
+> 
+> I think this really calls for an arch side helper rather seting it
+> openly here. That should get rid of that CONFIG_SMP checks everywhere.
+> 
+Thanks for the suggestion. Let me check whether an arch-side helper 
+would simplify this and allow the redundant CONFIG_SMP checks to be removed.
+
+>> +	WRITE_ONCE(amd_pstate_cas_initialized, true);
+>> +}
+>> +
+>>   static void amd_pstate_update_limits(struct cpufreq_policy *policy)
+>>   {
+>>   	struct amd_cpudata *cpudata;
+> 
+
