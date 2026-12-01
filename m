@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796114112;
-	b=5J6GQpAUJ0Roz93tx7Y8NKf7cFiWlEsE8+Jv/gEjQRd2ayf1Uw3OP8oKV5zkIPnlDGuQ
-	 bQoSbqQBHWlqpiBs++yy6qzaqKuLNA/Xm/29MtdFpRsDbJ+iIni1CFE3OEbIfrzfWLp+d
-	 SZuQRECjHEBAMH66CeEuHz2UbGOCLI6x9uHThGR/A/8ehH7+oCVFFrNTueCVRGnndRpMm
-	 ws4FlQiBAtQRLO6zXlzNNUC63z4SHvqrNjVZWXqfW6yBHDe5LMAyP8dNAFGFoRpMCU61T
-	 sccAJFFDXsya3M0yYcQcZ1ZIKnw0F6eg5JIzVI2jHpk+GZWm63RJJdlpIp20zcbfA7w==
+	t=1796114200;
+	b=SmlEWE9SJByLnNgck/x8nXmRQNY08EsYaPGQ7yVpb1B8iVIJvudg4nQANDQB4Wdt8Xex
+	 5GWzMweoZysba5q26Fc8Mh++nqYWZzzowBJAFKZpAroJmiVXaCYmj5PtOuW45KbL9lmi0
+	 v3gNv0ADFhUcjEs04Tefk2Z7E+BjAdk5Xwt5Mf6YjmqS9oXnMzF4V/7elvfCsPKg24Ohf
+	 p/VPFsP1R53oqCQndBDgv+UeLEnCYabHmmJGZhGVnBFVuS9ZZbN2GbMkcSUp+z1o8/gP8
+	 lsG7JQypeG2SPyPxKcrl30kyxpAbjU3fF+1D9Tu3vuayqVjZfxeP/3BRzgjqSERk09w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796114112;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114200;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nbJ/otp5rvL495E2vsTR100FZ7HExYeuC2pT44vMOaw=;
-	b=CfvthSYoNDwcpkXZuK5tx0P63vVndqU3wnTa3Xse9EbHxS5JZilgVKWl6lyktogyBZNB
-	 B6iW4rpS9JKCQ3yK4hOPlTJ4cTS0Gvy9vg4TCb4Y/tMd5+Q+Dz+1qodkrqJFc2ad7bJas
-	 +pxXxh0X2Pmv3ViipwXywegAVJ7eAWSbjSlyJ7NyENUm/NtZpJCiNiNmeQJ01PgyrTU4u
-	 34S5XiCzOnNPi95pzxcKFRJWYhx5J4xZZodoSr6fr1RWbnZ2GaJYOboMu8aq1Jvso2PKV
-	 l3zOY6bX4LhG3AERUwZ6rpT3+BknU/e7/d7cLJUqsjeTHAgUfO62HSFPJMZP0z+vzAg==
+	bh=433zexBRhc4PUOb0O6/nFvE2OpRaNRzE+9ePzHNq+34=;
+	b=GddtSPOMva/wHkQtTjo9HmPTyTLLdAWShCUcrza6ADQOJsFT06O/dFFJuvI8LMtpqe2P
+	 PRrYRWcuWunNiJVPntqHF4DdCSU6nLH7Z3RYKKPl+9s+Vs56YHbLO78Ye65G34H8jw1hM
+	 13kKBriB6N+KpSD8j1jYywWyTLZP2e/WXjFsZZowOKiYxFc9RqT1sgAe1M0CBEtU0KrhX
+	 peNpj1/gDrwYRVBsXPgiiZijiqhLShTn+Y/ZoQdfaJs7ArACe3bWZC8xG0xOkdjqOqdEM
+	 eRh73zs/fCeYK2A67SRWwfLKY+6td6I0Hj5I+wgVsuTRV4VHmxkRSYU2SgkWFdxlowg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RY5HT+zM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BwGCQXZQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B156C606A31A
-	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 08:35:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5D00606A335
+	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 08:36:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RY5HT+zM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 356481F0089A
-	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 08:35:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BwGCQXZQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 384DF1F00A1B
+	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 08:36:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796114112;
-	bh=nbJ/otp5rvL495E2vsTR100FZ7HExYeuC2pT44vMOaw=;
+	s=k20260515; t=1796114200;
+	bh=433zexBRhc4PUOb0O6/nFvE2OpRaNRzE+9ePzHNq+34=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=RY5HT+zM/b/1+It+OpewTPW4kBV7nnvB3X1iCz6sLz4aqFsOgr9MEfOb+zEAUM3oZ
-	 2lxcrK/APbLTqJyGNXx7MnETyrudfQLhYm5q5lhMG4Lw4dIWcnTJEUAg+H5y30iUuA
-	 ojfSmQovWYJb3vUDk6uXFUI7F86WZniAzil0BZvEXyimYD7JZQL9IEJt01nU3E6M8i
-	 JQljnr0Muy5jlXeVAu5obrL0Od+WvGJeYG8e4BZlwynoxc/bTLNOvOM+LywomWNLN1
-	 /yvEfOq40da0VJakLSMnia2/magZZL3hdeDdTtq6nP5qkAP6SaxxKnAOZLoQ+EyvJJ
-	 KHz79ZBdPvxoA==
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5be53e5fce1so11202613e87.1
-        for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 00:35:12 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFrdGzE3uU64yMPIURP8U3aZQn8sIk/MZt2vy1F63lTRqGScXYipavH4HZt3KwX8YynVDBNrwqjcg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/SXilG0AfReCnmQL9L7d8GUB76m1GdFV6nVUEnRYtlsACg9/Vi
-	q39rFQQ5n9w4AxB6WrBfbu2Q8KOjPlbe7HdIen7cpeSEBqd0bndFiWRXMEZEHauK5KetB/z7rWY
-	14OpKmgsUq7XbWetRSNunzoWkcnLF6dI=
-X-Received: by 2002:ac2:4e08:0:b0:5c3:3b1a:1bd with SMTP id
- 2adb3069b0e04-5c33b1a025bmr4846000e87.36.1796114111023; Tue, 01 Dec 2026
- 00:35:11 -0800 (PST)
+	b=BwGCQXZQpZ08Nx8G8zpgZgNGrgY6sJ9JzxWdBqj+npWLFjQZMIOAxiHmijM92Z52F
+	 gTgNOeHiD3cGIH0fRFENwHZ+dYAHdq1PCdN3znVu2v5cV54pn92g+weag07FBk6il8
+	 7IheO+/YL3v2ta+WuKMCODDkTxOOPEKGAMbZ8B3NymRJx4HQxv9tm7/Y92sNErmdF9
+	 GLayBDcqSins0zwtIcNCQ45yRLFxATj2oODvv5wpN4nq8sKruwF2fzphTwNmAiTFQs
+	 f1P43NB4vi54pdJFoVSK3kROBeGMFY0xqPnzfu2P0FInG3eMl8r2fW8rzh03PjQEFa
+	 jLryxDYT8lgBg==
+Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3ae417eb235so97113051fa.3
+        for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 00:36:40 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH2lgND460lAE4JjE7DNCyzVUAROVcRGIQNEdc6gbg9KwT1qe6NC/EZxqMMqZUjxNevHG+pjPJWPA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+lZBcfQv3hU64hTcAyevWr9OLsbjEzWbQWySRSsfr1tYmn3GMC
+	iZG3eua1ldM2Q0GWF+nyNfpDv0FC3aCeg0QkCCdgX11d93RHgky9WQ/PM2rpG+JAyYyt5DbmTo6
+	gbDufZnOrtk6xOTZK/oEf7FRcKid43Hc=
+X-Received: by 2002:a05:6512:401c:b0:5bf:cf80:dfd8 with SMTP id
+ 2adb3069b0e04-5c1bc7bd74bmr11526338e87.23.1796114198956; Tue, 01 Dec 2026
+ 00:36:38 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,17 +59,18 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201-s2p-d93-v1-1-573698a80884@mbzuai.ac.ae>
-In-Reply-To: <20261201-s2p-d93-v1-1-573698a80884@mbzuai.ac.ae>
+References: <20261201-s2p-d94-v1-1-b3b2febd3778@mbzuai.ac.ae>
+In-Reply-To: <20261201-s2p-d94-v1-1-b3b2febd3778@mbzuai.ac.ae>
 From: Linus Walleij <linusw@kernel.org>
-Date: Tue, 1 Dec 2026 09:34:58 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmDGviVU3=AAF12dF7POgkyf=b6zktFJvDjG7NQqQhDGQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qH7uDwpFEm8n-O11Ha02JUDSMm6HY4e1DK5BKYjjTQmRUuFm-xvAmYYVg
-Message-ID: <CAD++jLmDGviVU3=AAF12dF7POgkyf=b6zktFJvDjG7NQqQhDGQ@mail.gmail.com>
-Subject: Re: [PATCH] power: supply: ab8500_btemp: cancel the periodic work on unbind
+Date: Tue, 1 Dec 2026 09:36:25 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkoS_owLu=OR9yV8W2EODRAJ6mWUMZSF_3mVeOFN+g7dA@mail.gmail.com>
+X-Gm-Features: Aa3M54pJf-7eIDboYx36lhA2jWE3oi8ykNLbt48CECINuyyZ3BcTFmgas-eyU7w
+Message-ID: <CAD++jLkoS_owLu=OR9yV8W2EODRAJ6mWUMZSF_3mVeOFN+g7dA@mail.gmail.com>
+Subject: Re: [PATCH] power: supply: ab8500_chargalg: clear the workqueue
+ pointer on unbind
 To: arina.kharlamova@mbzuai.ac.ae
-Cc: Sebastian Reichel <sre@kernel.org>, Arun Murthy <arun.murthy@stericsson.com>, 
-	Anton Vorontsov <anton.vorontsov@linaro.org>, linux-pm@vger.kernel.org
+Cc: Sebastian Reichel <sre@kernel.org>, Sebastian Reichel <sebastian.reichel@collabora.com>, 
+	linux-pm@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
@@ -78,22 +79,23 @@ On Mon, Nov 30, 2026 at 11:56=E2=80=AFPM Arina Kharlamova via B4 Relay
 
 > From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 >
-> ab8500_btemp_unbind() destroys btemp_wq while btemp_periodic_work is
-> still armed: the work requeues itself on every run, so a timer is
-> always pending once bind has started the measurements. When the timer
-> fires it queues the work on the destroyed workqueue, and after removal
-> of the driver the timer, which is embedded in the freed driver data, is
-> still pending.
+> The chargalg power supply is registered in probe and stays registered
+> when the component is unbound, but ab8500_chargalg_unbind() destroys
+> chargalg_wq and leaves the pointer in place.
+> ab8500_chargalg_external_power_changed() checks the pointer before
+> queueing, so the next supply change after an unbind queues work on the
+> destroyed workqueue. ab8500_chargalg_resume() queues without any check.
 >
-> Cancel the periodic work before destroying the workqueue and clear the
-> pointer, so that an external power change after unbind does not queue
-> on the destroyed workqueue either. A change that races with unbind
-> itself is not covered.
+> Clear chargalg_wq after destroying it, which is the state the check
+> expects before the first bind, and return early from resume when there
+> is no workqueue. A supply change that races with unbind itself is not
+> covered.
 >
-> Fixes: 1f855824757e ("ab8500-btemp: AB8500 battery temperature driver")
+> Fixes: 1c1f13a006ed ("power: supply: ab8500: Move to componentized bindin=
+g")
 > Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-Nice fix!
+Looks right.
 Reviewed-by: Linus Walleij <linusw@kernel.org>
 
 Yours,
