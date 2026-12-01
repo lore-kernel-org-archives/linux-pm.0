@@ -1,89 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.118
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796130110;
-	b=Z85jBBJ1GPfiFNaKRjh+7TT0ybggADPVUfaq/dYnCgaDAW1RSDMHK6fp35xRMPtAU9B/
-	 /Bv92NK0Ck7hJAb5NmLVZvQA9CTxudTeUrfW8Sa9JMnGX/ra/mofSwxcJpRNqnwnD4xf8
-	 vTDswakimDhxGD8p3XLuUTbRBXm+f8qm25FFqjjxSRRtgZw12NFHY/k9dl/Zo/6cx0ahh
-	 flBywX2BP1eCYdUnWVkryCkg7TMWmcEquqwhCR4xkZatbutZDAcemjOo5jH90ghCXxdXX
-	 zyb/+xJP4JL1AnjAnuh9fso9ZUuKiV5XJkBKJPVhoCXismfcTdpNFulFSd/PNfHMf1A==
+	t=1796130663;
+	b=K6hu74LMBYW+1SNQsbIeiQvQKGu4lg68rVYiSH0XtTmXU55gFKrQTrdzJi2fAzpUIRqK
+	 QfXdS4fD9iu0S7R2/LHkMa7PMur3YkNWBoXPg1HqralFkhs7T5OpBgaaaOLYdyX7om99D
+	 dkXFdEWQ/NYaDh7MtzXOhyaIAsW7VhEmfQWa52XsaawyfPa/vHMMRL74jsyms9sZpC8/f
+	 Nh7R+2G9hc5/sPf+qwrmZHRBbiBBKro39jIeJxOe7QilFKM2ZLvZSMJZ5+zeT7g+gc1H6
+	 9nOZ0uwZFNJXh1tz6tOB+N48kbq9sWQ6sKwp30xhiMIexWigOnJMDh4kVsqMhkGdn9A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130110;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Muyh1KiNH8qH+higevldnDXFEn71gBVUs/hcuP03grA=;
-	b=a4nEE7AV3sB1I/l2ENCvEC/g/SogDoGUY5EMIzNwfsK4TVB65UqeGMeE6FhzYtULF+P0
-	 KDAFLlSfXmQIsPDs/9qlyF8Clj2m/cl4f1q3w6C/1MnvA8W4r6IRY+8zHlM/ncSIrMtaL
-	 fC0pb1WYn8w4sbZR66bgLl/pldw2NaKV7IkyUmVOwUtwtuNJJC0t76bIfdLqTFG+cakx1
-	 /BImwGl12jxm0BOXlSV7EYTTejTJHh/V5bXWaQzv5f1c24r0m+lBD2QoLBoIrEavDiN5s
-	 ryoI/pKnb8exIIxgAwTVJ1eHGZ9h2mVklDWb7RxdtlUyRT2HRdND38/Q/GL6qNy2JHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130663;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=CcSwom3LBpMU47HXagE29hU7O/MOw6RhHRQSprNZzVU=;
+	b=tQdz1x9v9YjAPl98/HfU3p1wZ8EPodll7EiY4in/1GZlefjCj+AusM6SmU3xtn/L1aC4
+	 3xHnb54K4WjN1TLWGngzmgxrFKjdG4dzyljq92kUxN2iV1vks/nRajaFZZ1KLYwnooerx
+	 Pbm/hm0UPyVxNezkRQ62cf8EdVN/2QoOmwb2V+FqiNIaAXx8tp+A5BG1hay+Ufxgfd1QD
+	 W2ZKN3l8AZWcywmsXTrdCadOCPI0CrXSwxz08pmtXnpN+3ciy3uB6V1uODoOjzjC+QJze
+	 yU4ecr+48Ox0U7ZZlSRLd9DbHRGX2IK5Jew5Rw45rkJRWPWpuLxiYjQXfEtSMaopiNA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=DRzoS6aP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.118
-Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022118.outbound.protection.outlook.com [52.101.126.118])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=a8cn6KFR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A5B5606A31A;
-	Tue,  1 Dec 2026 13:01:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A5B5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 238AE606A31A;
+	Tue,  1 Dec 2026 13:11:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 238AE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=DRzoS6aP
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pD9ETmMA3iIs070LbLsLuHpNeCKYWdGF3RvNXBWXri6dObZwKO79sEAkbNPs4h8GoAXM4R44zi3FkbdQnJ01jAbXXOFRTlXrCoVuAR6q+dUe/GKDo5+XaTaOGVzMqssk694MHxrdvcr6/LlaosLBs2Nb6/2nYENAZI7PHqGXExyAj5hxxVCbEJvlDtKstS491nsOYQHPEgg6mkW6MrSjL4XOpMvjVG6Az4pfbZBt7VYJK89qQDmQrAFapGO1jhKQbtlYXgPjKqwaKNj8rOFsLATUh/TK41XTUVsyYLePwDX0qmcDuPLrdwbCmwo4Jt5Th3cAmbtph2YL8aa30DfWfQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Muyh1KiNH8qH+higevldnDXFEn71gBVUs/hcuP03grA=;
- b=S3ZfwwsgjeTRIk+ao0jrwOfL8WUA0Y4vX0gvz+YShNDNFIpZqum1ukV5JE3vVpFkWYK9jHabCeQZ9I6w+OkSQ0USRDNOpV/OVyQH9/eptoUHdwFxJSL049HpQxqy3nMJn/+ix7anoM5lrA36p6v69XtUaTCJZA1ilq/+PNutgrwX9M+OvS5NkT80guAY+XBL1/uBX29npb8AoDBraBJxXTqcKW1kqUT+I5PHhuEzrkMAtO1og+gV6quA9+5JgiOhZqcdt9YLdA2AGAObg61O46j7P/4J83gToUnqHUKNSGTh/EEm9hZ3IzBlU8yYY34mqtKj1EkFPltIj7ItzBkv3g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Muyh1KiNH8qH+higevldnDXFEn71gBVUs/hcuP03grA=;
- b=DRzoS6aPx9zP7AlnXDUIH2F4Gh/Umf7FAHoH6khyP70pCoaiiomvZO4wsL4nE21tSEf3IghIDtI6cn5nFfATGW3RW9a43oG1OunlHEe0R5IZN3NQt6i8Cbg9e9Xah01+hx5UEi7JaRtb2QjPAEUGhuVBssvJQjkt4STfLU5nXvnKYQ8QInOK5FEwUhmIneghXf3l6edhv015sK3bGCeds/snk4oxIJaUq7S3x4DD5VBFKjhuqS/4LKiXBu5k9iVQr6T4aZJDSaljfaTyiiTjVxUZyABkWMpzRTwvnZNge0ibRvDZ2LgOinVqhJAbOOAzI28FxlEy5+rpH1JAvaAErw==
-Received: from KL1PR03MB5778.apcprd03.prod.outlook.com (2603:1096:820:6d::13)
- by SE3PR03MB10015.apcprd03.prod.outlook.com with HTTP via P2P; Tue, 1 Dec
- 2026 13:01:45 +0000
-Received: from KL1PR03MB5778.apcprd03.prod.outlook.com
- ([fe80::e1e:5c95:a889:828e]) by KL1PR03MB5778.apcprd03.prod.outlook.com
- ([fe80::e1e:5c95:a889:828e%4]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 13:01:44 +0000
-Message-ID: <142270f1-f22c-4264-b141-6b67c3d3fc61@amlogic.com>
-Date: Tue, 1 Dec 2026 21:01:40 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] opp: Allow multiple clocks for primary clock operations
-To: Viresh Kumar <viresh.kumar@linaro.org>
-Cc: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
- Stephen Boyd <sboyd@kernel.org>, linux-pm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261201-opp_core-v1-1-c43c8f010b5f@amlogic.com>
- <aw6dn9ogupAM9n8P@vireshk-B250M-D3H>
-From: Chuan Liu <chuan.liu@amlogic.com>
-In-Reply-To: <aw6dn9ogupAM9n8P@vireshk-B250M-D3H>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: TPYP295CA0045.TWNP295.PROD.OUTLOOK.COM (2603:1096:7d0:7::6)
- To KL1PR03MB5778.apcprd03.prod.outlook.com (2603:1096:820:6d::13)
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=a8cn6KFR
+ARC-Seal: i=1; a=rsa-sha256; t=1796130632; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=TqHS0Nzg5e9LISW6WvR6JE41TFmbvQUUqeIzOWUo8uVKEeRW8tKKNMYlo6EZ8p6wKwyXDGBREp+XhvBn2ZAPXc3F5/xL/h5rRI5Bl8HVwN+5Rlty4/e4kttsCy/N8tTkDpXcDmyPTPK66LJRZG8B5Sc49VkMXiXFPuXay8gU1Tk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796130632; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=CcSwom3LBpMU47HXagE29hU7O/MOw6RhHRQSprNZzVU=; 
+	b=WEWQiUa97mPrzGy0bKQdKyMm6XJ0NK4XBeTh2jqbNEVMKIhryfSgs3MqvQFXgR3xmM0QSCBB05BmspIdcOWi/5RvGfbxitBPSe8YTOgf3U/jMxj1vSUpIVtmbEkonj0XWgB1d5TwuNsa+ap9hzMTI1vXGARSuLlrAWs13r3LILg=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
+	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=a8cn6KFRMF9L7Jqs805BFRXhlCIUWKoP4Q/xiNudedbJCL2iml8dJwviIaUJZt2lYlybIFTlfSkUmvbLBewh+Hz9HFNcBQ9/QqInHueSi1Amz9Ah0+IkTaFkTqWaBdAZbaDUNco0ZCAutWWMdgSCviurqS0rWOFF6LQlgAMW1lU=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=CcSwom3LBpMU47HXagE29hU7O/MOw6RhHRQSprNZzVU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 17961306303421005.939790372208;
+	Tue, 1 Dec 2026 05:10:30 -0800 (PST)
+From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, Alexandre Mergnat <amergnat@baylibre.com>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ linux-pm@vger.kernel.org, Alexandre Mergnat <amergnat@baylibre.com>,
+ Moudy Ho <moudy.ho@mediatek.com>
+Subject: Re: [PATCH 0/3] Add the MT8196 GPU temperature sensor
+Date: Tue, 01 Dec 2026 14:10:25 +0100
+Message-ID: <Vrdt09nZT2iMW5lPBHQhyQ@collabora.com>
+In-Reply-To: <20261130-mtk-mfg-thermal-v1-0-e0617e26f902@baylibre.com>
+References: <20261130-mtk-mfg-thermal-v1-0-e0617e26f902@baylibre.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -93,138 +73,80 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: KL1PR03MB5778:EE_|SE3PR03MB10015:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 57e416ef-c94e-424e-953e-47d9aa2fdc36
-request-id: ad71fd3b-4e6b-430f-1c11-08df4fab404e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|366016|22082099003|10067099003|56012099006|261028144727099003|261102123227099003|261021121427099003|261026140227099003|261022105027099003|261009223027099003|11063799006|4143699003|18002099003|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	nNdLmUXnxlw9pCJKyykszMRHAFOfn2Xuk3n0gLIalKk+HXA9VjQLtIDbjz5kxL6jKP4DEal6q1Vir/D01wBwCcbsZOqR/CoqtLTb8XcyyGhvHiSTM39KCIqhe1pjOkff1M3a3GlpCHj6UnSuX6Zoszv1qQJSkQdFiZi38wtMfRF7557EcFZWoSh/3H2cva6um/FuPbOmeU8XNPcxeo4JXMsVHEuv2wGaLY4D//HtnjRhOn/qgeF4Tsiy3mGepzTOWR6YDZC77HveBjL3PUUSUFTlXjNmJ/WFz0gY39s24SbfXVHAjAVdM1/DxOJhvwbj2Ym8ZBY6BaRSzCuM6LuXMovHsRLavO5AoeKl6QQB1m3OtKH2D/9nbtHDxC9uhwwevryujPH/UR8p3vXClgLOLUngYxM35xmtUC9DDDuRYZcx1jD5CyBRG05D2YnTpG7RkOyCZUmQXjyJu6dCNodNzjPlhVJaRzO93SpygQWIcs8oRDUoaXHmIJ0YXLzsuheMdfAfkQOOvUS/0yARdkmmbZ1JLYS4kWCRxJMjbE8hx/7/l9E6hq3w+UtMo4LGkv0Ckqzkye+nrj7FN/hqoYC1Sc9hBri/FjdzbE70q8oJNh6pcfPW+oRGVYMV2c3gl8B8
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(22082099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261021121427099003)(261026140227099003)(261022105027099003)(261009223027099003)(11063799006)(4143699003)(18002099003)(6133799003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Q1A1Y1IzUGNpcjZFSit1Tk9JN0dEV1ZWUEZmd2Y4OVJreWR0QWVxdEkvU2gx?=
- =?utf-8?B?b0ZmMERkR3ZaVTNCc3Z5elhzRVdybUJuMWxCRnYrQ3NZUEN1WGQva2taQVEz?=
- =?utf-8?B?c2xzMUprZlhxaWpOMURKMEQyVGdmTGpXQ2pDUmhVUmhDNkljeW9LUUpKTStW?=
- =?utf-8?B?NnIrS2FxTHcyZFpyZzZENGpQMkdEY2NpZlI2emZpOXo4NDN6UWt4SnhXSzdn?=
- =?utf-8?B?L2x2SkROMGxURHlLMTRIajErSVFLbWRhbEg3dU9tblRyOTVhc1JuZDBGUDI0?=
- =?utf-8?B?YTRIV2FoakRnMXdNTXc4Q0dHZldHU08vSEI0Y21wRUFDZlNQMzZCeFM4S3hQ?=
- =?utf-8?B?RkdMcjhxMDBQQm9Sc0dMQlZpaXRKNVo3N2F5UkQycllSRk9ibHM1dFZidVNB?=
- =?utf-8?B?aGpyeGFzWTJsVUVhTG16L1JZR0YxQ2dlZ0lYbjRwWFdmbjVtTHNneVZBaFM2?=
- =?utf-8?B?cys1NGhkZ0FPMzJUVDFUR0Zma1V3aGRKQVBGNnFXRGFwMWlNQmpKT0lOMlpa?=
- =?utf-8?B?d1cvMTl6V1JYMnRvMXFWbFpXV3hMbkRHSS9sZEJSdVIrNzBtSm5NVTRNNDF6?=
- =?utf-8?B?SEVESnh6aDlJZDFQVUhmWXNBODlJdmJTZmRZM2ZqelZvM0daNytPbHNZeDFV?=
- =?utf-8?B?M0pmeXJ0QWZpK0RCWmpkR1VjUHlFS2gzelRJWDRtNU9GN2kwdkpSV1dWejdu?=
- =?utf-8?B?dTN2MEF6VUJKai9ZZFdobElybGFoWTBWQS94RW9ReXNtb2JsRVVKK0VYazdU?=
- =?utf-8?B?TlQ5aU5lRzBRRTc5TVFBV1JqeTZBZy9TZGhFaytheGU4eEZoMlJOVVlEdXBr?=
- =?utf-8?B?MDFvYkpQRnBvckUxKzI4UEFyU1J4VVZPem8zbVpETWdIWGtWYitDMGwvUkRZ?=
- =?utf-8?B?OWxsaCttYU83Rk9pSThGd0l1NnB1RmhBNmMvTU83RElVeEpqSG41cXU4YmRJ?=
- =?utf-8?B?VEJpWGJjaDI2MlA0bDRqWmt6QlVaUVFCR1JxVGxvV0FRbVFQaGJHUjZoYlVZ?=
- =?utf-8?B?ZHkzR0cwd1ptdTNjV2xTR1NRZ3JvaUFtU2tJUzA0Z0VTN3habUUwbjRHVHpV?=
- =?utf-8?B?NjNxM2VsRHpZTVVCaXlBSExWR3F6QkljUUg0YStBYUVlcG82ZW9xNEJkVldo?=
- =?utf-8?B?QmliWjNEZkZ6dUFMcU45NnhsdXY0OVZEMjRQSjc4R1YwajZYZ1pRTkpzSXMr?=
- =?utf-8?B?UkpaUzM4MnczZGsrTDZubDMrd2xJK0hMWmtXc0YrTldaZ0lsU3Z6SVg1b0lT?=
- =?utf-8?B?Z0V1ekdNMnloVkxxYzVSdy9PQ3Y1OE5IQnQwcDE0aERqcjgzVXJkbTFiMENp?=
- =?utf-8?B?RjhHdXpsZG9oRGU3TXJ5R0c2SkZ2ZDV6b3llRUJ4M1FZQzVES3BVRDY0bVRw?=
- =?utf-8?B?cUNUVWRHZUUrQUhhV2FUQmVYSGlCOE5HdlFCKyt1TXgwdlV2U3UzRThQaGtr?=
- =?utf-8?B?VExzUTE5ZHVHU0kydDZhMDl6Z1E4clBsRGZobHgxQkRVTkNaZHJGRGkyaGsy?=
- =?utf-8?B?NzVkdnlZcVVIMGJUVzhYbGQ5SkYxcmIzZDdrc01sZ3ZMUElnc2RKNlpDQ3Rs?=
- =?utf-8?B?cW9hZDlWNWYzenlwVVk4S3MvK1ZCbW1WTmVpbTA5S3haaTBIZEVTNVZaQ0xJ?=
- =?utf-8?B?NDlIV2p0VE9idldaeG50ZHRhaEU4MFphbVdMTmVDUU5xVUF0S2hYUUREcHVQ?=
- =?utf-8?B?MzFEeEE3V0J1NHpFMDZEVXYra2o3bDI3MVhEa3UvSnN5MVl3eXVnYkJONG5I?=
- =?utf-8?B?bytLKzE2c25wNmI2RVlDdmZkTVFaOTR5WTJpOEVlY2Ftb3RpNTN0WDFIRVJV?=
- =?utf-8?B?RGhJQWQzTmVLVFhDd3hDbjFpYlNWaGdYTi9BSzF4VHV0b3pERHhUa05MMXhr?=
- =?utf-8?B?MTVyMWxMMjVKRXBteEZYQnZXd1h5VWFyT2dYa3lrRWVWU0NPYVdaWi9MeGw4?=
- =?utf-8?B?V3grYmw4a1A2OEgxWW96eHErUjJ2Mm5CbW03bVgvTWhJbFFUSDZweHcrdTlE?=
- =?utf-8?B?M0F4UmlFS2pIVlFpU3E2bW9QKy9FbkpaRmJPeUNHV1lZK3pjQWtveW1IUWFM?=
- =?utf-8?B?MXhSem5NN1kxeE1vY3pkaFVpVFpVM0k5S0V0WllGbU1RQ2s4N2lmSFRWdE9n?=
- =?utf-8?B?ZFlPYnVCUUtVUVoraklIZzYvNnZEODFtOHhDbEFXR0hQTTFNRDVaZGU4QmIy?=
- =?utf-8?B?aGszT3NJamZ0TTljQnQ0SDRKa1VYQ0xiMFd0ZWRPbHN2L3VmK3dEeTgzWXh0?=
- =?utf-8?B?MktxN3lkaDJxWU03aTJoQWlpblpuMEtJQjh5OG9uclVDRDkxTnpzcEpRNHBw?=
- =?utf-8?B?dGl4ZzN6ODBNQjAzNXE5Mjc5dzY4bW0xYXVEeGxMMkdkQi9iT2VHQT09?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ad71fd3b-4e6b-430f-1c11-08df4fab404e
-X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB5778.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 13:01:44.8277
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: eo0n5RvyULmOrV34LZAwqjaOm6dRgxonssRllYZJGwe3howl3xT9eseF4cALeH5sUN/E8A9VAU38iX78rsLkhQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SE3PR03MB10015
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
 
-Hi Viresh,
+Commenting as someone with some experience with the hardware
 
-Thanks for your review.
-
-On 12/1/2026 6:12 PM, Viresh Kumar wrote:
-> [ EXTERNAL EMAIL ]
+On Monday, 30 November 2026 15:19:30 Central European Standard Time Alexandre Mergnat wrote:
+> No mainline driver reports the temperature of the MT8196 GPU, so a
+> thermal zone cannot throttle the GPU when it heats up. This series
+> takes the temperature that the GPUEB, the microcontroller managing
+> the GPU power and frequency, reports to the kernel, and makes it a
+> thermal sensor that a device tree thermal zone can use.
 > 
-> On 01-12-26, 17:34, Chuan Liu via B4 Relay wrote:
->> @@ -2376,24 +2376,24 @@ static int _opp_set_clknames(struct opp_table *opp_table, struct device *dev,
->>        opp_table->clk_count = count;
->>        opp_table->config_clks = config_clks;
->>
->> +     /*
->> +      * We could have just dropped the "clk" field and used "clks"
->> +      * everywhere. Instead we kept the "clk" field around for
->> +      * following reasons:
->> +      *
->> +      * - avoiding clks[0] everywhere else.
->> +      * - not running single clk helpers for multiple clk usecase by
->> +      *   mistake.
->> +      *
->> +      * Since some OPP helpers still rely on the primary clock, update
->> +      * the "clk" pointer to the first clock.
->> +      */
->> +     opp_table->clk = opp_table->clks[0];
->> +
->>        /* Set generic single clk set here */
->>        if (count == 1) {
->>                if (!opp_table->config_clks)
->>                        opp_table->config_clks = _opp_config_clk_single;
->> -
->> -             /*
->> -              * We could have just dropped the "clk" field and used "clks"
->> -              * everywhere. Instead we kept the "clk" field around for
->> -              * following reasons:
->> -              *
->> -              * - avoiding clks[0] everywhere else.
->> -              * - not running single clk helpers for multiple clk usecase by
->> -              *   mistake.
->> -              *
->> -              * Since this is single-clk case, just update the clk pointer
->> -              * too.
->> -              */
->> -             opp_table->clk = opp_table->clks[0];
-> 
-> Why is this change required ?
+> The usual way to get this temperature would be to extend the driver of
+> the SoC thermal controller (LVTS) to its GPU sensors. This series uses
+> the value that the GPU firmware reports instead, because the firmware
+> already reads these sensors.
 
-OPP core uses opp_table->clk as the primary clock in several paths, e.g.:
+Makes sense. We also have to do this for clocks here iirc, and the
+shader-present efuse of course. While it would've been nice to have
+the "real" source of that info, proxying it through the GPUEB firmware
+is the most reliable path since we don't know what other clocks and
+things it uses to get those ready, much less the addresses.
 
-   dev_pm_opp_set_rate()
-     -> clk_round_rate(opp_table->clk, target_freq) [1]
-     -> _set_opp()
-        -> _find_current_opp()
-           -> IS_ERR(opp_table->clk) / clk_get_rate(opp_table->clk) [2]
+> Any read clears the flag that marks a new
+> measurement, so this flag cannot be shared by two readers: a read by
+> one makes the other miss that a new measurement is there. A prototype
+> Linux reader of these sensors often found the flag already cleared
+> without having read it.
 
-Without this hunk, ->clk stays at ERR_PTR(-ENODEV) for multi-clk tables.
+Okay yeah that's extra lovely then and reinforces the need to do this
+through the firmware.
 
-[1] 
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/opp/core.c?h=v7.4-rc5#n1439
-[2] 
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/opp/core.c?h=v7.4-rc5#n1245
+> On the test board, the value that the firmware
+> reported stayed within one degree of the average of these sensors.
+
+Is any sensor compensation already done as part of the GPUEB firmware?
+Usually hardware has some factory calibration fused into OTP registers,
+though I don't know whether that's the case specifically for MT8196.
 
 > 
-> --
-> viresh
+> Signed-off-by: Alexandre Mergnat <amergnat@baylibre.com>
+> ---
+> Alexandre Mergnat (2):
+>       pmdomain: mediatek: mfg: Expose GPU temperature
+>       thermal/drivers/mediatek: Add GPUEB thermal driver
+> 
+> Moudy Ho (1):
+>       dt-bindings: power: mt8196-gpufreq: Add #thermal-sensor-cells
+> 
+>  .../bindings/power/mediatek,mt8196-gpufreq.yaml    |  4 ++
+>  drivers/pmdomain/mediatek/Kconfig                  |  1 +
+>  drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c       | 29 ++++++++++++
+>  drivers/thermal/mediatek/Kconfig                   |  9 ++++
+>  drivers/thermal/mediatek/Makefile                  |  1 +
+>  drivers/thermal/mediatek/gpueb_thermal.c           | 52 ++++++++++++++++++++++
+>  include/linux/soc/mediatek/mtk-mfg.h               | 13 ++++++
+>  7 files changed, 109 insertions(+)
+> ---
+> base-commit: f66469d9905b39d2c260a15d7d6db450f4db67c1
+> change-id: 20261115-mtk-mfg-thermal-9f4a7cc786ae
+> 
+> Best regards,
+> --  
+> Alexandre Mergnat <amergnat@baylibre.com>
+> 
+> 
 
--- 
-Best regards,
-Chuan
+ACK from me for the general approach, as for implementation I haven't
+looked too closely at it but am wondering whether this also means I messed
+up when making the mtk-mfg-pmdomain.c driver a clock provider, instead of
+having a clock provider driver suckling on an auxiliary bus there. Any
+thoughts on whether that should be refactored, i.e. if there's a benefit?
+
+Kind regards,
+Nicolas Frattaroli
+
 
