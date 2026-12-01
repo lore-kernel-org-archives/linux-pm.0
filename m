@@ -1,88 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.199.235.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796148642;
-	b=Adt9GuW0LfZGUa0N8DBnhL3rQnOGHQ6x2DZoJ4omzxcrx88anft6xXpouu7mUapPD0Sg
-	 0U6cilLX/SGnDWpvKjwsu6OWDHGcUvE6dNidX1qq25lkHyiaseSTznqiXa/nPiWXb9x+r
-	 8XBaCfKwRs/5CzckSrGKJfJOeL4xBhiH8eFH+l39NLzolcvdaEVnDzwQ2qGpGJxSBjSua
-	 N51ei4g2QllWqpaCC2iGS8giPNf4zEou9w2oLCkjVtPqyskINtJcgI7HKjJWoSHPvkw4l
-	 dayi+MCn2PzloF0HubDXAF87b0//Xi4tsWnWhVI7do1lmFasvP+q70MEh3NqZDwceNQ==
+	t=1796150642;
+	b=gX25oX9cRnd1oPfthnYC43wB72YIClNw5hMFjBmjBRX1LFtPJbY8PYq0Pd+i5P+yZYZU
+	 wvgEieYzAE6v07xr95E7W8XGXyXSRs9dPXCA9Hma+BafHv35kRyuVWjh+/oYPY5xHJz5v
+	 LNHPAiu3tWIEa/0KUgmq3x7Sr1Q2TaJPHOY9tyKZDpNVZwuxUTmDAW9Tjv7OJDjxLXTvD
+	 Sp/GYfG2xyw95yPAx1RCgeACSZOXL/vLaC8SCSkFr6/lFiqe87/7dCP3lPN24dZePSdaW
+	 GDgrwreA9IK9/96DxvS4r6pUHjLLFO1kEhgipuvxe9hEBaxbC3NmYSZ/JT3MgnvKrhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796148642;
-	h=DMARC-Filter:Received:Received:DKIM-Filter:DKIM-Signature:
-	 X-Virus-Scanned:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Yfw8ccmDR17Cf/Xk/0rkTwdVDA5oUOn35KLYh406xe8=;
-	b=hZpakjEktfMfDS9Vb2GcEcLERQ7ouQTq/djTUyeA+6yj19Ce7wWCMvA3ZspQwaPZa5UE
-	 Jtatmt7qronX1knbWWbVBoniGXXUG/SoKz/iFmc9+0MZcdtsRZZ+tRWBpS3/65w/fdzz1
-	 LzzZXlnkO6V7WS+ZzYJzSiqXDAzJXQBROsAcXDPOk0MWXDmYQLa9mSsMjzSKWOghQZMRO
-	 LD1XcKMc3inyUFQEHm/Fv0YB3qJXHwIosG51fsSUzxIii0my+XxiEH9ctLXYMUEZA6OUt
-	 IQRZQ1MSPLYn3ahVykkOyuOxcmBN5JPsUwb6vKfjie5sBIcW01g2JPTpnr+jRzVR8kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796150642;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=rX8c1IeMeuPyzv+srd/O1twGjHsLr6j2ySNvMFQJHqI=;
+	b=ebWEF6Xi82R9Vbfp8ZF29u/sf2ldx/DhgnUG2bB5vgZhFObfEgutjs2FkDtBwii+FoTS
+	 Geh478QIgU/5GBFq+irmdjdm/G1/Ui+DKLvSIWBgyGmz4Auc3GoqWGGQ0gmsZfNIc5VWW
+	 r+py4MDzN6UHK0b/tyl2e+qsBYgJKsY2QrS/xjqCSI2UJ9P+eWfKld+UlS1f6pu3GLLO5
+	 SBQ3dW5Oe+PZBXe4PMmlN2JZk2bA/HmbbY2OvVUies3tchnATX/mUTezesUdfpka9p37k
+	 ToZwIUX8j2DV8xvciEUIl2ZXe8lYKqn1xmqIsDenlyaf5d9cdZKTF5o9F5SPNZenHyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cirad.fr;
-	spf=pass smtp.mailfrom=cirad.fr;
-	dkim=pass header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=In0DGKr4;
-	arc=none smtp.remote-ip=194.199.235.221
-Received: from retz.cirad.fr (retz.cirad.fr [194.199.235.221])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ty31Moqa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 009D0606A329;
-	Tue,  1 Dec 2026 18:10:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 009D0606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cirad.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cirad.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B466606A322
+	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 18:44:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=In0DGKr4
-Received: from retz.cirad.fr (localhost [127.0.0.1])
-	by retz.cirad.fr (Postfix) with ESMTPS id DAA8A20D4CB1;
-	Tue,  1 Dec 2026 19:10:32 +0100 (CET)
-Received: from localhost (localhost [127.0.0.1])
-	by retz.cirad.fr (Postfix) with ESMTP id BACE220D4CB6;
-	Tue,  1 Dec 2026 19:10:32 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.10.3 retz.cirad.fr BACE220D4CB6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirad.fr;
-	s=573E3878-7916-11F1-BF4B-F68474317960; t=1796148632;
-	bh=Yfw8ccmDR17Cf/Xk/0rkTwdVDA5oUOn35KLYh406xe8=;
-	h=From:To:Date:Message-ID:MIME-Version;
-	b=In0DGKr4lt2D4HXB1ugHizN0YaevCYwF/kzwqao83EXY//NCIPukTpZrILai9FNUj
-	 4GIp+Ia2DpOBwTqs4QL6hMnLTJ9cX3gVlqLqpLgpdcbgZC5+/vBOsD5RDMHYeyZFbj
-	 KOHBXT7zvVmMbXBwmKKA9oAb6C0X4EEJ5vmYvMEd3BryNlmPgTzVMNFvyWURPTA763
-	 j7P+D7xSxYVdFZdoY8D5BJpWwMU/ERMCmcxogYpUOWaZAvEMdfjMgCBsCD/ptov0Xs
-	 TlhCp0L2dpBmMnBx0Z2OPBVd4mWndnYLzNZ34FK0x64ZyLPKsjMyuU6AaktWVK2vuK
-	 tuuDK7i+CLrsw==
-X-Virus-Scanned: amavis at retz.cirad.fr
-Received: from retz.cirad.fr ([127.0.0.1])
- by localhost (retz.cirad.fr [127.0.0.1]) (amavis, port 10026) with ESMTP
- id dm0j1UrT7ww9; Tue,  1 Dec 2026 19:10:32 +0100 (CET)
-Received: from localhost.localdomain (78-196-243-100.subs.proxad.net [78.196.243.100])
-	by retz.cirad.fr (Postfix) with ESMTPSA id AC40220D4CB1;
-	Tue,  1 Dec 2026 19:10:31 +0100 (CET)
-From: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>
-To: Anand Moon <linux.amoon@gmail.com>
-Cc: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>,
-	Yixun Lan <dlan@kernel.org>,
-	=?UTF-8?q?Radim=20Kr=C4=8Dm=C3=A1=C5=99?= <rkrcmar@ventanamicro.com>,
-	Aurelien Jarno <aurelien@aurel32.net>,
-	Alex Elder <elder@riscstar.com>,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-i2c@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	spacemit@lists.linux.dev
-Subject: Re: [PATCH v2 3/3] power: reset: Remove SpacemiT P1 reboot driver
-Date: Tue,  1 Dec 2026 19:10:00 +0100
-Message-ID: <20261201181002.1436387-1-frederic.mahe@cirad.fr>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261118104935.1716-3-linux.amoon@gmail.com>
-References: <20261118104935.1716-1-linux.amoon@gmail.com> <20261118104935.1716-3-linux.amoon@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ty31Moqa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A5841F00898
+	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 18:44:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796150642;
+	bh=rX8c1IeMeuPyzv+srd/O1twGjHsLr6j2ySNvMFQJHqI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Ty31Moqaws0julo2V9ec9H4qRCee7Su0SJ2GWnVupL6qQb466H5sskFmBv7Yw374o
+	 VZI8HsIed42Jb5U/QF1kgnjXvmxKbksq9eIdDQtm7PEmTfhZdu6p+5M8o520FDqg+3
+	 7UwBFS6FThxEXB6HNfc3cJNXNqwAQqsWIQXmKmW/g+VC0IAy1LBY3lFMHV2xB0+4en
+	 lNVHBymfNV4gDjYwO1k2WvTJ8OxMxdXzCuGolyXEF6FYNhk6Mi+hRBD7vtmq1wPGfz
+	 /NsTaqxxdO9z9+XRN8tRrtaO4D+5Q7xYU720rKsK6SD1n+rxwNkO1ifj4DjFU24aUC
+	 4e7zW9f/OsibA==
+Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3acef9307c7so101957541fa.2
+        for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 10:44:02 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHdES9Jrz8Vv5EF77VYTMp2zTyFHo+7eaXR+bloBEwEw5pr0pXuYZn+xvhTUh86WECuClcvnylslA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/aC89LF/yyc74tYED+z2/wxyslPWk0AINNamiXNTyheKWJFeml
+	ayT4q+uiXdrgMl4qW7WypJ3ZZIA/JaTN8hE5V+UBiyFaXek+Wtbc6ePY7iLu4o7/eio79ksfIT0
+	QAuwq2xAOaVW7hQ/o/+BZT+c+nQ/4E50=
+X-Received: by 2002:a05:6512:6d2:b0:5c1:57c4:a756 with SMTP id
+ 2adb3069b0e04-5c1bc67ecfcmr11061633e87.9.1796150641117; Tue, 01 Dec 2026
+ 10:44:01 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -92,27 +59,29 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+References: <20261116-ux500-timer-twd-binding-v1-1-58099a54a440@kernel.org>
+ <CAD++jLma2AZstGAAmCHRFouwC7fNQB5d3=LTjx42fSQBKsHDOQ@mail.gmail.com> <bb32fe8f-0fa1-464e-9818-b71799a4db90@oss.qualcomm.com>
+In-Reply-To: <bb32fe8f-0fa1-464e-9818-b71799a4db90@oss.qualcomm.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Tue, 1 Dec 2026 19:43:47 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkjvQ8pAEnXBpPoYLBhvx2LuAkJDt_MfbLoeSRTwee+rw@mail.gmail.com>
+X-Gm-Features: Aa3M54qiZrSd8AgZjim5o_x8-l9WogBEUnUcA64KqBn6alunoc1lzqCSKBnERr4
+Message-ID: <CAD++jLkjvQ8pAEnXBpPoYLBhvx2LuAkJDt_MfbLoeSRTwee+rw@mail.gmail.com>
+Subject: Re: [PATCH] dt-bindings: timer: arm,twd-timer: Allow power domains
+To: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
+Cc: Rob Herring <robh@kernel.org>, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, Ulf Hansson <ulfh@kernel.org>, linux-pm@vger.kernel.org, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Anand,
+On Fri, Nov 27, 2026 at 12:33=E2=80=AFPM Daniel Lezcano
+<daniel.lezcano@oss.qualcomm.com> wrote:
 
-Tested v2 on a Banana Pi BPI-F3, v7.4-rc5, with its vendor OpenSBI
-(v1.0.3, SBI 1.0, no SRST extension). With all three patches, reboot
-hangs after "reboot: Restarting system" and the board needs a power
-cycle: 2/3 has nothing to register and 3/3 removed the only restart
-handler. So, as Aurelien said, the P1 driver is still needed as a
-fallback on boards with this firmware.
+> I can pick it
 
-With 1/3 and 2/3 only, reboot works (3/3). Each reboot still warns
-"Voluntary context switch within RCU read-side critical section" from
-spacemit_p1_restart_handler(); that one is fixed by Troy's "riscv:
-disable local interrupts and stop other CPUs before reboot/shutdown"
-v5, and with it added 3/3 reboots are clean. The bus reset path changed
-by 1/3 was not hit (no stuck bus).
-Testing done with the help of Claude (AI assistant).
+Thanks Daniel, much appreciated!
 
-For 1/3 and 2/3:
-Tested-by: Fr=C3=A9d=C3=A9ric Mah=C3=A9 <frederic.mahe@cirad.fr> # BPI-F3
-
-Fr=C3=A9d=C3=A9ric
+Yours,
+Linus Walleij
