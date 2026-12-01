@@ -1,110 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796160950;
-	b=lvSR7SCdeeJZLFe6/D1UZjIqKyDCAs0AUB8LHgpL95WV89Z9JRUp8m3SjCLJGEBwpRlX
-	 EO7edv/4TxuGUZqKkZudwHJKiCiJKQScBsNPLl4sjeaYht4FsBq9f6Lw08wx98P6PkOYQ
-	 nP8KC1cuu7UFlNyOtBje7VCI3Bdt6nbEVZLsgmgWnTW82mdIUG2hV0dS6dtPy2l1gqBSP
-	 SeialyGKTGI9TMOoylA4H5XzwpddkSs7fiR/CibBeYPFgb4ApgQIVgcXxWTP9men1cRep
-	 vSHgGbeILPh3JhVCpXnIt2U3KkhfFg7DQIQamXJb/tR1uow0WIUCabEI9/5CeS6/xoQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796160950;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796161978;
+	b=vDbsgQNWs6pTuI7huEmNZWiCTVXmSvNGsfEG183IkftcuIP16Om+8pSnIemgBuBdgc4w
+	 x3pCafXBTNBMncpT5ORDejl38DfVSP22XwQuIGPV7omNNJ+1WgkxeW2WfUvFabApeGfTR
+	 ThXoovVirPEYUKc8a3HiFNizPz6/n1j8f1ySXdY7tf4xoCHmvMCf23U5CkK2MGkTMPhsh
+	 UYbann03u8nwxsC+GHs8pl2QQCNfCne4Y9/s6nlq9YcGhVhIkQJRFtIaiLF2iJP5zQdm/
+	 Jxj+B87QJkg6DsznEGzh/PRd1Qt8ckg3r3J37gIbrEezTv7ePzRwAfMcXSdXOKnvcUw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796161978;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wgSM1y1esvWWaZIKXhlpXX0cf5GG43y06rdQ9Ymo164=;
-	b=J4ehGGr1hJhUHS/BkQKM8Ibn41kfm0h4D2/NkUtUU1L2fxkA5nPXEd3xdzGlShqORGDL
-	 lKtlP+uP7rYYpiF5UPQZRd8QZfaGUpXECGWtMFBWA4SUOeUHYPc+utsCjuUXhjG+BhEoC
-	 LQ7jKHzHOBUSfRdzqIThs7CAHwmVsPiY7aO4kgAJtSkQnTKB+cqEQYTNZjPyKlIakP7iK
-	 gIenLcktVJCM+zwVIndT4AC6GcD+rR0bLP4gVG3p0gKnSeOEEeTnsm72BXIcfqAJ4nRaw
-	 4HmJj+JNUgPXt+jk7qo4YiqU5DqzKKh97Qmb3ygsh6h++/ffdn/Viv42CM3Rbr2LKdw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=DTrzrWF2KZ9hFMxYb1Dwb1mz92sR/6nZ2coT7JL5144=;
+	b=fGX6z71PPOATvu1tFq4IJRXwfglOzZi6NSCa3k5ZDXx/bEKCle6baR9V1LlfKYiyk7gt
+	 f7vcmxVpI0Nv+Yp983+c2jXyH3eHutc40LuoG/43oPMVeqX66oLVqBrccl8XuuY37+if1
+	 ITC0JN8DCHXH6PtBlh98xbj6Ck3o7oEMXtdftiZUBWOUYuZt5+Ak36xJ0u6yt8Hbv68EM
+	 GQESU6v4HEezDLzy7C3Jd+T6HlvRuaiqPZB/qUgtEL7hxKD4jSxVZN8hC8SbotHErlPNq
+	 BDjMlin8GiFN4ir9nrgTmSlhkY0ZFl/w0U/XPcfyvO8/pg6EqSKc4T9WI5U3GhMx8nw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=azFvn1d9;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nzgw0SaE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26F4F606A33C
-	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 21:35:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26F4F606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9296A606A31A
+	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 21:52:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9296A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=azFvn1d9
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so62440555e9.2
-        for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 13:35:49 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nzgw0SaE
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so12583639a12.0
+        for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 13:52:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796161977; cv=none;
+        d=google.com; s=arc-20260327;
+        b=RN1dLNO8yypWKokIveQDMeif6Ue2JcTPZIWx2TRcODs0yHx1itUEkEJjxl83FpcNd9
+         2wpjzjVV08Ja/D+/zrL/GB3YP0bHNxduS9VIF41JRrs+YytqUN/R3gpzS98pyoee/rml
+         jiOtrprzfxKPmxywPyj4bAeYki1rDXsitiAEnCxafiHtRihHJmd1gIkOghrPthJruGwp
+         pnuDS4V+fYnQZyT5IYC0HLG+RUR9lp2ZD1kPTHZal7oHNiErR6fZNUsTnjGLpiz3OyqJ
+         4xLtzXr1bmu3xTZzkXCaW6O7E1tw6oj2ud0kqKHtMUag/ljRuI7H5XFpE2239H922wmN
+         rywg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=DTrzrWF2KZ9hFMxYb1Dwb1mz92sR/6nZ2coT7JL5144=;
+        fh=AXgBxxe0VjIChkiotuuTgmBBHwujVm0aKXFMKKO/SjA=;
+        b=cIPE1iqkrrYZ9zKIie8AWq0ufkW9PfhhzoPJdhfZh9IRiclmqjWxhOBOrLkFpDBap9
+         uNYQ/IV5KdgzSTbmj6jQo+ZlaBE209r55dsFjtcagzcw7LiZmFdXsCT+UmgBGdPOBXGa
+         ap2tsfsbemtFOe7m0MWLpu3PnlFpkKNzRJdEbhslohWbN/Wzu7Bsnn/p5LIrdWu0skWC
+         RHQ+mpnpyFkit8bndt/18guL+3l+L+wsgAl+C22PbkvsDs79ahrOat7dyE7x8d3egyvm
+         FzIN/5fWK7/QRNcyJJNkqeZsSbAhYJ2rHRgLWqKxC2YUIY9zEiTri9707wiHr35Sp20e
+         mL4g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796160948; x=1796765748; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wgSM1y1esvWWaZIKXhlpXX0cf5GG43y06rdQ9Ymo164=;
-        b=azFvn1d9Q0Jwr/rW9DPxu1zWFttcEe3I8eh3jjIOrSNCd7f9E6rLhEp/IpioF0Y+Jo
-         BjDgNIm4EI+t4Gfff8vyuUZcTZ7zv5TsSIk3R5T8blc9oieZ8cjMSyE0SZNGMa2Cqcji
-         pLmGoxxeoH+oG1qn4mSPuioF6FcOiNjTGvTwKgxziaGScRoEW3+kRCnfGow2gPd4F0Ku
-         Of+1XzDRvY/5gkhX7GyVht8GlCJoqqa39LYh04hK+2aYu6u3ADIfSyKh+0lIXuI/R4AI
-         kw/6foWFHY+HNTnFgevkvdIxxOkX+usZ7IyyzQN7ezP31UJHp6rQ91q1EHYpGx8VfZy/
-         oU5w==
+        d=gmail.com; s=20260707; t=1796161977; x=1796766777; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=DTrzrWF2KZ9hFMxYb1Dwb1mz92sR/6nZ2coT7JL5144=;
+        b=Nzgw0SaEe5ik9X9ohEdrLeDE+x7buJ+fdJp4teH2tJMlnvlBjQNWdM5xGwyB0nGhKf
+         Hs0KY0OIbS3u/SAfJQUrxejj6TulrTPDKFwmh5jbLVictLmf6ZbFLi4dWdGdI+JLbizU
+         24WMemzOCv9BQYycqG5ae6Abxf/OhHtR7Pp/g01UIig28eF7Jyh8lBYpKW2EpgLudTZU
+         wfiminuepSEEEoOS9xuhzUW07uLlwIcf8UsT4MqJlgZxgQhPtWz0vYAE3mLrTTThCW+E
+         dz4xF6ZdGjc2gveVplCjLpT8q8F/5z+ZAeuEA8PiJYG4V6dUTDQzQ9EBP4nBRb7JrCUB
+         yU5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796160948; x=1796765748;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wgSM1y1esvWWaZIKXhlpXX0cf5GG43y06rdQ9Ymo164=;
-        b=rLqzjummg/YB3WQ6vjq11dOLIcqB1ImvmFVj71fwQym+cgLD/9jf0vsxANPobd47TX
-         /l3k3/U596eEfvo0xxVQLYZy/YI+qdcjEvQ/S+HtYvz1A0R0dbJBZikqcZtDz4ejh9d6
-         YN+pMrbNipoyjotQleMI7wR/fkfpycwtdLNFWwhkerGPdfVr94YD6uTJhB7oa9NLWz39
-         giaMv125JhvxbJHuhVUM2VxEecI2GA7VpggExX8YEaBgeGGlUyUMwCz1wRcEfgKqrGqf
-         tDO2LDVHZXHf7SGWzQ7+Xh8TOryIk/yO2TsSqMciDb1PjV6mYrkIMdQdgymSfR0M6HKb
-         S90w==
-X-Forwarded-Encrypted: i=1; AL+hErFcktQJLM120hqI4WcBZjpy37DhS3lAzmsZ/ZxapDqfqlt3s+jP7Fw3NUCZmJlscXornOwkm1O/Mg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Bk2ub456u5N8ABXgneg/UwSEGMKWWqabfBVceDPa9s01h8MzU
-	6TFBHCVseiP0NqWR/YbgjKEBmIwR/eANe7TY8wXmE3fwrIMjezfzkpPs
-X-Gm-Gg: AZFdTZdWynxOQBH7C5zGpwN8r8hVKKNY7hpjCXWo23yu7pfgpvSXhn8u+Dx0kXPnVC3
-	swmPKBgDO3BKn6FlH1KI1ssq5tIK6L/MhOed25GpnfUtAYxzeLPXOJHTQBqxZKAY5EkcPsNO+M0
-	QvWPckHa/p6Rkvalcr7YE5ywKJrMTsflj8pjZ56ZFF7sgKIqJZ5J8FCnJSy9fA9oTW4T6wY13Mc
-	wLA/qDXxIuJ0dHSLzRyYP0R5wJXpfjPZyqtbmHVSzB4kwcg2slcQqFWuSpnIVRKLjt00DUCfprk
-	2GDbN64/2FCavMUghRE7G3hNL7SlFAsp8M6Uyf4ecSJj/iY0wG+XTfWsBshmic9VaMmMiF7ZzF2
-	rd055fkuw6TjGedwWOiN27s3kyC39h05+W8Y0mbPhv70XptaqoMRvM8SdVLiHTzvqmJyW43Rne5
-	Fm9BNJtWkSVZ1mkihLtP32O94/X8teZQ2mOgvQlZ6VMCduaCA4ycwXKT1zi6TQw18x7kxuqk7u9
-	GNJXWsXyfhC8xaGK4WESZYGmZRmLPvHnO5mkuPysoz/AXpcxA1GhurUkSNUmCKF+5DJ6PXbp8xi
-	m/2XiPA11Lh6Um7ntC/dmFGbaco7EdfiNYSX9Mxy1XTrqqHbvBOp9kWZgG7t+aWxTsk9TvXYlBq
-	PUSa4jVMtnSyXZpCg/PLtbYz+CAzYdi5LgZIRl/DQntHvNNztyDkfVP8iykBvAA+/q8OfMFSUie
-	1MSGVELL5tjul0la1BmlptYYQkTxqSKQH+
-X-Received: by 2002:a05:600c:8b83:b0:4a3:59c9:a747 with SMTP id 5b1f17b1804b1-4bb8880642cmr725592985e9.17.1796160948527;
-        Tue, 01 Dec 2026 13:35:48 -0800 (PST)
-Received: from threadripper-fedora-workstation (cpe-109-60-83-214.zg3.cable.xnet.hr. [109.60.83.214])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1283651735e9.6.2026.12.01.13.35.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 13:35:48 -0800 (PST)
-From: Robert Marko <robimarko@gmail.com>
-To: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	andersson@kernel.org,
-	konradybcio@kernel.org,
-	abelvesa@kernel.org,
-	ilia.lin@kernel.org,
-	rafael@kernel.org,
-	viresh.kumar@linaro.org,
-	ulfh@kernel.org,
-	lgirdwood@gmail.com,
-	broonie@kernel.org,
-	angelogioacchino.delregno@somainline.org,
-	devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org
-Cc: Robert Marko <robimarko@gmail.com>
-Subject: [PATCH 3/7] pmdomain: qcom: cpr4: add IPQ8074 APSS support
-Date: Tue,  1 Dec 2026 22:34:16 +0100
-Message-ID: <20261201213534.343361-4-robimarko@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201213534.343361-1-robimarko@gmail.com>
-References: <20261201213534.343361-1-robimarko@gmail.com>
+        d=1e100.net; s=20260707; t=1796161977; x=1796766777;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DTrzrWF2KZ9hFMxYb1Dwb1mz92sR/6nZ2coT7JL5144=;
+        b=wyvMOSUYK5AfckRl+ZYBg/TviJ5roWkvmr06+c0PeeuuFPWupjjeDaJVg/PTTu2w0X
+         HsmzyK2NlYiDLm6zh5F3fIyqH6Kdm7FjWpPxKfVUBLsc/hKv1FGq93O8EAM7v9lqwTls
+         eWpP7G9vIgpc7tCvATl5OpPeoctBhL4FEokOqGZ7oQ4d70khtUKh3hhTE6E0gBDMVXbt
+         UCI26wUAEduhzT2mXWldj0f+ePGgapu6UWV7cIUlHYeVCVeq4Kh13QGvUuhqK7uujNUV
+         owC4rP6E7qGHG26Wi+8fniSdgaCUc+KCrtQ3yT14QbfEvaMqAsG0W6zgPuZ5idHFC71M
+         SnWw==
+X-Forwarded-Encrypted: i=1; AL+hErEYH7eU1hUq46KzhpKDV1d8s/DkGDMvuUSFN0VKFDtAaHJzPoWgq+wBnHdzJJyrx5bKpDWzIBDxPg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8K5GCYGQtxIrX1mJqLp+OW3Wf8Eefg2cUTYMKkdyGDqES8bex8
+	t5jyGyTXRxCiAYwhT9Dg0fugBHbFUq+4GvGAqk5NiGzi0MoY8MP5GcdMFrEKcu4HBjqYGmOYJNk
+	kangXZalw0iZ6oZfV1+1AelQ1YrpDmNMMtKLl92spUQ==
+X-Gm-Gg: AZFdTZd+KKBjezBFHNvW/ksop5SF/E+SIhnfVru0KjX0yG0qb02AeowdP08GatLP82+
+	wacwdI7UA6OeGMDyxawk27cY7qPHmOyzcb2rLJD8uFujV9XLdIG0MUN2q8TB3po64Huw0S9eEor
+	x5BDtEmVSXs7zFp9ECiV6QVNqpTSVgOfhh+7Ty2MpW5uM7wbBPoFchfLJ5nErNVMOUMjQ4ZBtMS
+	uaBANPI7vxWc1PJuY4KGKHi9bfIap7l37KEI4GLfJgH24S+NzdkKVR1b68t9t9LlVabFARDWMOY
+	lP/DuvCFNO2AAT/dhvzMdZXOWyKTwuWB5XpqUZDWbjX+yoML7xSGBsWSv1LqT5Mp1bIGi9q0kLO
+	w5+gwee1vHiich7mphQNaUUWuKk3ETSEoutzvThokH+36NJyuq8WKSgnyitzIO4mlbFb6Ag==
+X-Received: by 2002:a05:6402:5411:b0:6b5:7fe8:5275 with SMTP id
+ 4fb4d7f45d1cf-6ba37ec7ca1mr28699721a12.38.1796161976826; Tue, 01 Dec 2026
+ 13:52:56 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -114,202 +104,114 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <CAHRsBfbYF3wocif+a0FRyBBkhcL+FtKF2qm=ne0jgLCzL8cH9w@mail.gmail.com>
+ <20261126064837.GK191152@black.igk.intel.com> <CAHRsBfYO6pLC4Lu80u+Z2arEhEmAWx21_xe7PzGq5Twh9OP8nw@mail.gmail.com>
+ <20261130063324.GG953667@black.igk.intel.com> <d3f29e0d-7422-4ced-9f4a-6408f172e6e9@kernel.org>
+In-Reply-To: <d3f29e0d-7422-4ced-9f4a-6408f172e6e9@kernel.org>
+From: Marco Sousa <marcomsousa@gmail.com>
+Date: Tue, 1 Dec 2026 22:52:45 +0100
+X-Gm-Features: Aa3M54qabnhh33_xPnVi_SA9KJwH2jRdJXkLqwUL5wVR0NePC0NvDdb7TZch7uU
+Message-ID: <CAHRsBfbuFpGKgvWpbZ2Mq=ZqK3uiKCuA_1-d6uRkk0F5AjLuxA@mail.gmail.com>
+Subject: Re: [BUG] AMD Strix Point USB4 (1022:150a): mid-s2idle pciehp hot-add
+ causes D3cold->D0 failure and hard hang
+To: Mario Limonciello <superm1@kernel.org>
+Cc: Mika Westerberg <mika.westerberg@linux.intel.com>, linux-usb@vger.kernel.org, 
+	linux-pci@vger.kernel.org, linux-pm@vger.kernel.org, westeri@kernel.org, 
+	bhelgaas@google.com, lukas@wunner.de, rafael@kernel.org, 
+	Shyam-sundar.S-k@amd.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Add IPQ8074 APSS fuse corner data, ring oscillator scaling factors,
-and voltage limits to the CPRv4 driver. Select AC or HK CPU OPPs from
-the SoC ID and provide the IPQ8074 array power mux operations needed
-when the supply crosses its voltage threshold.
+Hi Mario,
 
-Signed-off-by: Robert Marko <robimarko@gmail.com>
----
- drivers/pmdomain/qcom/Kconfig |   5 +-
- drivers/pmdomain/qcom/cpr4.c  | 120 ++++++++++++++++++++++++++++++++++
- 2 files changed, 123 insertions(+), 2 deletions(-)
+On Mon, Nov 30, 2026 at 05:23:14PM -0600, Mario Limonciello wrote:
+> So in talking to Shyam offline and looking at some tickets the wake
+> sequence should be coming through PCIEXP_WAKE_STS which AFAICT we are
+> not using.
+>
+> - ACPICA's fixed-event table has five entries and bit 14 is not one of
+> them, so acpi_ev_fixed_event_detect() ignores it. An SCI raised from it
+> is reported unhandled.
+> - The bit is only cleared in acpi_hw_clear_acpi_status() on S3
+> transitions. Nothing touches it in S0 or s2idle.
+> - acpi_s2idle_wake() validates wakeups with
+> acpi_any_fixed_event_status_set(), which also ignores it, so a PCIe wake
+> delivered this way during s2idle is treated as spurious.
+>
+> Can you please try this attached patch with dyndbg=3D"file
+> drivers/pci/pci-acpi.c +p" in place?
 
-diff --git a/drivers/pmdomain/qcom/Kconfig b/drivers/pmdomain/qcom/Kconfig
-index 7a38fca694e6..37cb042add1d 100644
---- a/drivers/pmdomain/qcom/Kconfig
-+++ b/drivers/pmdomain/qcom/Kconfig
-@@ -25,12 +25,13 @@ config QCOM_CPR4
- 	depends on PM
- 	depends on NVMEM
- 	depends on REGULATOR
-+	depends on QCOM_SMEM
- 	select REGMAP
- 	select PM_OPP
- 	select PM_GENERIC_DOMAINS
- 	help
--	  Say Y here to enable CPRv4 voltage control on supported
--	  Qualcomm SoCs. The controller uses ring oscillator measurements to
-+	  Say Y here to enable CPRv4 voltage control on Qualcomm IPQ8074
-+	  SoCs. The controller uses ring oscillator measurements to
- 	  adjust the CPU supply voltage within the limits of each operating
- 	  point. The driver reads calibration fuses and exposes voltage levels
- 	  as power domain performance states for CPU frequency scaling.
-diff --git a/drivers/pmdomain/qcom/cpr4.c b/drivers/pmdomain/qcom/cpr4.c
-index 27f6bf2ed132..a8128d536646 100644
---- a/drivers/pmdomain/qcom/cpr4.c
-+++ b/drivers/pmdomain/qcom/cpr4.c
-@@ -25,9 +25,11 @@
- #include <linux/regmap.h>
- #include <linux/regulator/consumer.h>
- #include <linux/slab.h>
-+#include <linux/soc/qcom/smem.h>
- #include <linux/string.h>
- #include <linux/workqueue.h>
- 
-+#include <dt-bindings/arm/qcom,ids.h>
- 
- enum voltage_change_dir {
- 	NO_CHANGE,
-@@ -88,6 +90,11 @@ struct corner_data {
- #define CPR4_RO_COUNT				16
- #define CPR4_RO_MASK				GENMASK(CPR4_RO_COUNT - 1, 0)
- 
-+#define IPQ8074_APM_MODE			0x2a8
-+#define IPQ8074_APM_DELAY			0x2ac
-+#define IPQ8074_APM_STATUS			0x2b0
-+#define IPQ8074_APM_STATUS_MASK			GENMASK(4, 0)
-+
- /* CPR register offsets shared with earlier controller revisions */
- #define CPR4_REG_CPR_CTL			0x4
- #define CPR4_CPR_CTL_LOOP_EN_MASK		BIT(0)
-@@ -819,6 +826,31 @@ static void cpr_corner_restore(struct cpr_thread *thread,
- 	corner->last_uV = corner->uV;
- }
- 
-+static int ipq8074_apm_init(struct cpr_drv *drv)
-+{
-+	return regmap_write(drv->apm, IPQ8074_APM_DELAY, 0x02111001);
-+}
-+
-+static int ipq8074_apm_switch(struct cpr_drv *drv, bool to_apcc)
-+{
-+	unsigned int status;
-+	int ret;
-+
-+	ret = regmap_write(drv->apm, IPQ8074_APM_MODE, to_apcc ? 2 : 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_read_poll_timeout(drv->apm, IPQ8074_APM_STATUS,
-+				       status,
-+				       (status & IPQ8074_APM_STATUS_MASK) ==
-+				       (to_apcc ? 3 : 0), 1, 500);
-+	if (ret)
-+		dev_err(drv->dev, "APM switch to %s timed out: %#x\n",
-+			to_apcc ? "APCC" : "MX", status);
-+
-+	return ret;
-+}
-+
- /**
-  * cpr_commit_state() - Set the newly requested voltage
-  * @thread:     Structure holding CPR thread-specific parameters
-@@ -2027,6 +2059,31 @@ static int cpr4_resources_init(struct platform_device *pdev,
- 	return 0;
- }
- 
-+static int ipq8074_cpr_get_supported_hw(struct cpr_drv *drv)
-+{
-+	u32 soc_id;
-+	int ret;
-+
-+	ret = qcom_smem_get_soc_id(&soc_id);
-+	if (ret)
-+		return ret;
-+
-+	switch (soc_id) {
-+	case QCOM_ID_IPQ8072A:
-+	case QCOM_ID_IPQ8074A:
-+	case QCOM_ID_IPQ8076A:
-+	case QCOM_ID_IPQ8078A:
-+		drv->supported_hw = BIT(0);
-+		break;
-+	default:
-+		/* AC and unknown variants use the lower frequency range. */
-+		drv->supported_hw = BIT(1);
-+		break;
-+	}
-+
-+	return 0;
-+}
-+
- static int cpr_probe(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
-@@ -2175,7 +2232,70 @@ static void cpr_remove(struct platform_device *pdev)
- 	debugfs_remove_recursive(drv->debugfs);
- }
- 
-+/* IPQ8074 APSS uses CPR4 with one thread and four fuse corners. */
-+static const int ipq8074_ro_scaling[][CPR4_RO_COUNT] = {
-+	{
-+		3970, 4150, 0, 2280, 2520, 2470, 2250, 2280,
-+		2390, 2330, 2530, 2500, 850, 2900, 2510, 2170,
-+	},
-+};
-+
-+static struct fuse_corner_data ipq8074_fuse_corners[] = {
-+	{ .ref_uV = 720000, .min_uV = 592000, .max_uV = 840000,
-+	  .range_uV = 40000, .quot_scale = 1 },
-+	{ .ref_uV = 864000, .min_uV = 648000, .max_uV = 944000,
-+	  .range_uV = 40000, .quot_scale = 1, .quot_offset_scale = 5 },
-+	{ .ref_uV = 992000, .min_uV = 744000, .max_uV = 992000,
-+	  .range_uV = 40000, .quot_scale = 1, .quot_offset_scale = 5 },
-+	{ .ref_uV = 1064000, .min_uV = 848000, .max_uV = 1064000,
-+	  .range_uV = 40000, .quot_scale = 1, .quot_offset_scale = 5 },
-+};
-+
-+static const u32 ipq8074_corner_max_uV[] = {
-+	840000, 904000, 944000, 984000, 992000, 1064000,
-+};
-+
-+static const struct cpr_thread_desc ipq8074_thread = {
-+	.controller_id = 0,
-+	.hw_tid = 0,
-+	.ro_scaling_factor = ipq8074_ro_scaling,
-+	.ro_scaling_factor_common = true,
-+	.init_voltage_step = 8000,
-+	.init_voltage_width = 6,
-+	.sensor_range_start = 0,
-+	.sensor_range_end = 6,
-+	.step_quot_init_min = 12,
-+	.step_quot_init_max = 14,
-+	.num_fuse_corners = ARRAY_SIZE(ipq8074_fuse_corners),
-+	.fuse_corner_data = ipq8074_fuse_corners,
-+};
-+
-+static const struct cpr_desc ipq8074_cpr_desc = {
-+	.num_threads = 1,
-+	.timer_delay_us = 5000,
-+	.timer_cons_up = 0,
-+	.timer_cons_down = 0,
-+	.up_threshold = 4,
-+	.down_threshold = 1,
-+	.idle_clocks = 15,
-+	.count_mode = CPR4_CPR_CTL_COUNT_MODE_ALL_AT_ONCE_MIN,
-+	.count_repeat = 14,
-+	.gcnt_us = 1,
-+	.vreg_step_fixed = 8000,
-+	.vreg_step_up_limit = 1,
-+	.vreg_step_down_limit = 1,
-+	.apm_threshold = 848000,
-+	.cpr_base_voltage = 592000,
-+	.cpr_max_voltage = 1064000,
-+	.corner_max_uV = ipq8074_corner_max_uV,
-+	.get_supported_hw = ipq8074_cpr_get_supported_hw,
-+	.apm_init = ipq8074_apm_init,
-+	.apm_switch = ipq8074_apm_switch,
-+	.threads = (const struct cpr_thread_desc *[]) { &ipq8074_thread },
-+};
-+
- static const struct of_device_id cpr4_match_table[] = {
-+	{ .compatible = "qcom,ipq8074-cpr4", .data = &ipq8074_cpr_desc },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, cpr4_match_table);
--- 
-2.56.1
+Thank you for putting this patch together so quickly!
 
+I applied it on top of 7.3.6-arch1 and tested a clean cold boot with the
+HP Thunderbolt Dock G4 attached, my local userspace workaround disabled,
+and pci_acpi.dyndbg=3D+p + thunderbolt.dyndbg=3D+p active (verified =3Dp in
+/proc/dynamic_debug/control).
+
+Two findings from the test:
+
+1. FADT bit 14 (ACPI_FADT_PCI_EXPRESS_WAKE) is 0 on ASUS BIOS UM5606WA.321:
+   In my acpidump FACP/FADT:
+     Flags: 0x002085BD -> PCIEXP_WAK Bits Supported (V4) : 0
+   So as-written, pci_acpi_pciexp_wake_init() would return early at
+   `if (!(acpi_gbl_FADT.flags & ACPI_FADT_PCI_EXPRESS_WAKE)) return 0;`.
+
+   To still test whether hardware raises PCIEXP_WAKE_STS anyway, I
+   bypassed that FADT check for this test build and logged initial PM1
+   bits at init + entry into pci_acpi_pciexp_wake_work_fn():
+     [ 1.776092] PCI/ACPI: FADT flags=3D0x2085bd (PCI_EXPRESS_WAKE=3D0),
+init PCIEXP_WAKE_STS=3D0 DIS=3D0
+     [ 1.776096] PCI/ACPI: FADT PCI_EXPRESS_WAKE=3D0; installing handler
+anyway for test
+
+2. Even with the handler installed and PCIEXP_WAKE_DIS=3D0, PCIEXP_WAKE_STS
+   never fired on PCIe tunnel activation, and 0000:00:01.1 stayed in D3cold=
+:
+
+     [ 6.279613] thunderbolt 0000:c6:00.5: created link from 0000:00:01.1
+     [ 6.289707] thunderbolt 0000:c6:00.5: 0: resetting
+     [ 6.289763] pcieport 0000:00:01.1: pciehp: Slot(0): Link Down
+     [ 6.289847] pcieport 0000:00:01.1: pciehp: Slot(0): Card not present
+     [ 6.321349] pcieport 0000:00:01.1: power state changed by ACPI to D3co=
+ld
+     ...
+     [ 9.615016] xhci_hcd 0000:c6:00.3: power state changed by ACPI to D0
+     [ 9.617022] xhci_hcd 0000:c6:00.4: power state changed by ACPI to D0
+     [ 9.617168] pcieport 0000:00:01.1: power state changed by ACPI to D0
+     [ 9.618007] pcieport 0000:00:01.2: power state changed by ACPI to D0
+     [ 9.643022] xhci_hcd 0000:c6:00.4: power state changed by ACPI to D3co=
+ld
+     [ 9.768020] pcieport 0000:00:01.2: power state changed by ACPI to D3co=
+ld
+     [ 9.769013] pcieport 0000:00:01.1: power state changed by ACPI to D3co=
+ld
+     ...
+     [10.688216] thunderbolt 0000:c6:00.5: 0:5 <-> 2:9 (PCI): activating
+     [10.689508] thunderbolt 0000:c6:00.5: PCIe Down path activation comple=
+te
+     [10.690798] thunderbolt 0000:c6:00.5: PCIe Up path activation complete
+
+   Notably:
+   - At 9.615 s, GPE 0x1A (\_GPE._L1A) DID fire once (gpe1A counter =3D 1)
+     when the dock's USB2 hub woke xhci_hcd 0000:c6:00.3 (XHC3), briefly
+     waking 0000:00:01.1 to D0 (9.617 s) and back to D3cold (9.769 s) =E2=
+=80=94
+     about 1 second BEFORE tb_tunnel_pci() activated 0:5 <-> 2:9 (PCI).
+   - At 10.688-10.690 s when 0:5 <-> 2:9 (PCI) activated:
+     * Zero calls to pci_acpi_pciexp_wake_work_fn() / no PCIEXP_WAKE_STS SC=
+I.
+     * gpe1A stayed at 1 (did not fire again).
+     * IRQ 33 (0000:00:01.1 PCIe PME, pciehp) stayed at 1 (from 6.289 s).
+     * /sys/bus/pci/devices/0000:00:01.1/power_state remained D3cold,
+       0000:01:00.0 did not enumerate, and igc (enp96s0) remained absent.
+   - Counters after boot:
+       sci: 62, sci_not: 4, gpe1A: 1 (EN enabled unmasked), gpe10: 61
+
+I attached the full sanitized boot log to Bug 222327 as well.
+
+I have the test kernel build tree ready here, so I can quickly rebuild
+and test any follow-up debug print (e.g. polling PM1_STS / 0000:00:01.1
+PMCSR/PME or GPE/FCH registers) or v2 patch!
+
+Thanks,
+Marco
