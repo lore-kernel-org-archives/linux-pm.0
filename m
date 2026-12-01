@@ -1,79 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796119739;
-	b=1XXLeIX73CbmiHVpfEzOuNaUaRqGMocQOhokmF8x5GcPHLlYjhbte1YhgMAllMtX1G+I
-	 wjq1lsxKEllvDVXR47Cadp+1dq13tjhYLj9+XE1SXJz3qymtKi2VWuYaVB39CTb5B7+UY
-	 PxJJtZ+YHBPfSON1L1CRz4cxFmWBbvc/aACviurpSYMk6nxBtEnAn8GZFTvkiV6wYD045
-	 vETtWyF4EJX9sNtA/osaPFFBJz+v+XNuv+te0t3+6Bt9QhVUZgnpFVzT7cLLduJr56jHT
-	 UQqohJS9d45ber/GMaOtlEE2vEdKSLmGZ5EHi9Rn1IsEdJ2I4jKhpjlUnRl/j6pK4lg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119739;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iQvgJk4lTS+uzDzBtxJF9kDzwD7GDDG/0plxpYo9sBY=;
-	b=tti11UV4+r2iS6TEe9XrHm/kjmvpjev6/jlFnSY/6ycmbJ7wa+iis5UdZSWD6BKr8hsa
-	 sDQ+fC05ePbfyK7yC6vjOLlsI0nCaDj3QQZ4VPSS7SiHkz2/hE9NTkFDf+20kAIDq1vek
-	 CSaotZ8tNRn6Dov4qNFi2fYhsTmW/o46iE9OBcde//Uz2ffZLLfB3gPoRlSYBWU5D7jQ/
-	 sGWvGK1hGO+4SFWFiD8db03M8cQsKCrb9MgDnj+gSQfmLVX4/bwSw4lUD+2lugnkVy49u
-	 TS/v8M/GtpANsIkU5qz3+yozJ+N0UjWnE13B1gyfJWWlgjmxpyxmU7kuqaDvR4ekQAA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bGdcBFi3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 171EA606A31A;
-	Tue,  1 Dec 2026 10:08:58 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bGdcBFi3
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796119738;
-	b=Ni2Dmu0tlZCNN0IdpK3nGEiX+mtLKhY+FJAjaye4d7Qff7yp5T/SE4lzy1ktY3IvlPDg
-	 IQYKwRNH8r+flZdItS+6/BzzSesGPIwjW5cE/0OpyMZrvct78NNvHfmi1DrWQLV83YQlK
-	 TGrZ2i3vkXgyzdURYers0PKwJFmHMTdJweVkN+ai2yXcMzi7q4cOPEOcD8CWWx9du/j8O
-	 RVTykO9ZZoYC71Wd0gl7khUI8HMlW9Igc7RX3k/oxXV8CZpDmTa18kPujfUBQX+wz7qnM
-	 0mukxdW7UqfnqV7ga3qG48AUyTUec6m4qCpWt4RVaBgQjB1FNXAFv4oLChdlv+lBf4w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796119738;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iQvgJk4lTS+uzDzBtxJF9kDzwD7GDDG/0plxpYo9sBY=;
-	b=GbaAyV8jhpbohIAOVNrrZBfdQlqNIUiLco3BY6Ck8S6dcFuBvOk6XUJLP3SK6Ka+3sfu
-	 81UcElLfosyNmQdZIJjM0Rzhrg7laKYCEMYN9O95FemXzkVNRvToo4SCt9aeXDtRlOZ9Q
-	 lwqa1HkN8v/o9dVQQUp6WObg6UTpgQTfl3BnWd0UnN3fOUDNopVLGzHzcAzAPl4wp+oxa
-	 Ukyo9DgMZ0b0jb7YauiYk2/p/jeKc/1g5j+krHcj61VKxlSrgNS85+/nLg8fglXJf87to
-	 hcfsls9mmckFLCM5mDdL8MHPwM30bp8z2QkWhtjFYUSpA8C4MMEtQHD3uEovONRx6Nw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796119972;
+	b=R0goHDUfLw8CnahzGzAhQ4x8uwoKUa9IrEQBJWVh1VI+qAK2Y6pnxMuRm1U0D01wbdfI
+	 FEFlHVokIw5MLFr3Etlp/yNUrX6O+b5hp6Tf8uRToLTr8l6/SsNlhzHX1xxPBO+MvJ//q
+	 WKgHooRrZkXh8p32xKMBxYlYm1YEDjX7xQjLnBj01airXI45Nzibp8PP/gFTiUy5x1n7R
+	 zQp3Lxfbr9vj/9gwsafnijbq9RxDjTcTDcifMu/cER5sj9aK5eHwXlFTtU/cRU4LmKN/l
+	 U8YD37znz8g6Fp8D+FTsiT5QBtFJ+hHzKrgf3CxmwUvPkbLiUYHLzClpxi4mMroUrRg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119972;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=zJPfoxN43RDquqXdqiaULU423Eh9oh89Rabz/3P+w3U=;
+	b=D799B12mpHMmQfd0EcRkmcw1GFwjFfJxO/SrvPh9cbkvXWIh3lr5EjK/25PSgZbKyQ/O
+	 VI2htW8Suu4ZjW2/tK8GOtd7t5WiAk5mu2CLKazB8xmYDz7yphQoABxidGWprQmH7bRxT
+	 epqnL6O1k/kcIIRPykeq+5YbHt3m8efLHZYIXcsEeSfKzyClbPSgrZB3Fq0NtC1gPyP0U
+	 ZCBBX8BZaXQBesrQgpptlka4WP/64OrfPz8lbi7OAFafaDFquLbFYAZYCFKA9GQOkSMGQ
+	 x7M8sFF3HaOEDDp0Zhfp7PPJ0UjVaB6QEhShbtUqkdprJBmFAex0mLlJygKHUWaIVwg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vyWcPAos;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 214501F00899;
-	Tue,  1 Dec 2026 10:08:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796119738;
-	bh=iQvgJk4lTS+uzDzBtxJF9kDzwD7GDDG/0plxpYo9sBY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=bGdcBFi3KZRVdJuDzDy/zQUCj1XH8Ea2IByoGjx/wVs1dpCrObBMlxqJz9YfQUpvU
-	 ZppVIvE+158M937AaLH5EZAnLH7eauc1tsSHl8xG0XSj8PqqtcgViFe3/Ft4pyrRdG
-	 OlEaU4eMEVhRnKPTtfL2sziYnQLrOyCTzw95g1kl2lJcCOL3ZXz8qDgazTzg5EzYdE
-	 SD0gn+gVsspYLLc0pTNJVtjUglbY90UuQLfrrXwnl1IcJ1UCcTHDdGKuw+kflmbo9a
-	 9fin5qqwmr6yNm/4RricgVjJGFnm2bWAMTAyXqdwvTa1P+NLP/Bt3+X3mnFhy0vnZv
-	 UpO7XhJongzLg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A74E94EC9E;
-	Tue,  1 Dec 2026 10:08:47 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 10:08:48 +0000
-Subject: [PATCH] PM / devfreq: passive: Use the parent's frequency in
- update_devfreq()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73907606A330
+	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 10:12:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73907606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vyWcPAos
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-386b8f2f671so6874706eec.1
+        for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 02:12:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796119971; x=1796724771; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zJPfoxN43RDquqXdqiaULU423Eh9oh89Rabz/3P+w3U=;
+        b=vyWcPAoslqxKkXau3zPT8UKfBngPJBLGT3UUEMEGZDiU4ftOPltadbuKvLhHnojH11
+         EsERTlII218ZJLAwIv/Ni92aG2SD6CWPYHVogs9Tj8MGvt7T+DhuO7AvWIWRvSHW2+kX
+         cHRtK2cKz3LP1kEyoU9sJPMsIuYmDIRn+/MV++nb7kG7Ym9/7ovmGiqbCLWB48fO6vH/
+         64QkriGQTjBe8Hy6e/DSbbZZPqHdmqRF8Df+7yYut1D/udrLUfV1TscU/nDAYmYUEvO/
+         MOBXw8gdRJqPCHqNov/ByWJQG9Yf8jxn8Hf4s66HYzKeMCukajmgVQ29ti7WhuoiIKSz
+         0uEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796119971; x=1796724771;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zJPfoxN43RDquqXdqiaULU423Eh9oh89Rabz/3P+w3U=;
+        b=ge2ZPhWikl5s0lUQDy6Wch0kooQeG9vf/gX5ErS+JCbAahWMUD+UEjTiI7J4hW2Fbs
+         XrPgXwPPp8onXQki22To7yZmqh794JJYX8n6/8T+vZaY8uIjZDqgDRT9zFi2CPwJbcor
+         RwYs1cGHEEal5UHx30UiLD7yFdLOMMaKP9NnNw8wg7CjHHoXvGY5XMRKL3sKhZXAupWc
+         SGRFW7E8ytqc2izCx0ReWA9XsbZomKgKyvzqqZ9iP7QoY7oy1n5MwfyEntawVHSi2YZk
+         kn8ZjFPtSbW0sYrZxMo9pbufXK6FSfcdyikndO3NpHFAq1kkDYyuc+x+8EGe+VBxNAlh
+         3JTw==
+X-Forwarded-Encrypted: i=1; AL+hErHbCEhSq0dTT0MQkOOBesLmnp8XxOhqiWmgWuDJuwOr0Z+Kud7FMtGcbu8T5nI82DdNHfiDD/IkCg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z90hDfP+g5mre9/FmD0JNFft8UeA5vsoQ3r5PlzCAGR+I0i/MS5
+	zrCK+BD/gIwYKbJx+xZHRnbd+Qqj69sLx+PGKMPgZ7PiKNrwe4+Bz1Q2wLZ5xPEWhcg=
+X-Gm-Gg: AZFdTZeWCaC2a+xWvDnM1R/7sNwBglTAyoW+D5Fi5vWPNJXOHT46c2w4XKT1fijt4iF
+	+vUr5O9XF81sICkWPIYodmxRrPFb7ZKvnPgrVTHkwEajk82LCS4QZIvul7ZISpHBieqkQ0PNuR3
+	rimaukvH/OF918V1eFeXBX8vI6XWC/iC/6of1dRl4mIpSKjxiGu0PjdxEKeiI5UNNrZ4RuuEccr
+	VfYUj1FGohjb3EBtLWRC8Vp4mGmKMBNwtHuh0N63wM73jj1YJBNB9c3UxU3Po/SGFm3OFNz5HVK
+	BXNEb2PFuBrkr8njw5Pi0uUBBmBXXmG7OnA8OF8GHh8ogOFe2PJW75SwpAQJ3wI+DDephgIPKlg
+	L23+vNUX+CJNjdfElILK2KHjeuzqU6rlYNJVADWRO16bu8JNqnOJwvNy30Fo5xsdZVEMgQygqf2
+	FoiRoRLowbZYZPmheVGtltjLksROxOUQOQoeWx2dNvEd9iUXkfJA6wZ637yrUic6yOMD73iJuFG
+	kf7dg80sR6TXqsPSmyIWGgx+jMAqDUglmUEZgyV2f/TT+zTzqIaPcfrn+RGnDD0n5j/TugrfqqG
+	YYkQ428Vb+k83+gvs0VvodatMvcr
+X-Received: by 2002:a05:7301:4d18:b0:37d:bd4e:c378 with SMTP id 5a478bee46e88-3857181d8ddmr34413406eec.41.1796119971123;
+        Tue, 01 Dec 2026 02:12:51 -0800 (PST)
+Received: from localhost ([122.172.83.31])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567ea2cc5sm96992371eec.29.2026.12.01.02.12.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 02:12:50 -0800 (PST)
+Date: Tue, 1 Dec 2026 15:42:47 +0530
+From: Viresh Kumar <viresh.kumar@linaro.org>
+To: chuan.liu@amlogic.com
+Cc: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
+	Stephen Boyd <sboyd@kernel.org>, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] opp: Allow multiple clocks for primary clock operations
+Message-ID: <aw6dn9ogupAM9n8P@vireshk-B250M-D3H>
+References: <20261201-opp_core-v1-1-c43c8f010b5f@amlogic.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,135 +97,49 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-devfreq-passive-freq0-v1-1-e5e770518abc@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw6CMBBG4Vchs2aSXgSir0JcVPirwwKxo40J4
- d0tsvwW56ykSAKlS7VSQhaV51xg64qGR5jvYBmLyRnXWusNj8gx4cVLUJUM3mG4a73z9hTOPjZ
- U2iUhyvf/7a+H9XObMLz3GW3bDwT9kvJ5AAAA
-X-Change-ID: 20261130-devfreq-passive-freq0-7632314a93f5
-To: MyungJoo Ham <myungjoo.ham@samsung.com>, 
- Kyungmin Park <kyungmin.park@samsung.com>, 
- Chanwoo Choi <cw00.choi@samsung.com>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796119727; l=3797;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=uB8Rd6gISPtJ/noBGvai63w1BSGasILNPze8lHpJk18=;
- b=L2vfTQcKWvu9Kk2tBWDphXnb4u5KhMH/w8KYB1GKZac0+g9seUKgQQQpyePcRhTEm68bLZJyp
- E3dcytiViJBAB+jiJNzC8qnEbv0UD4Tv+3x1aWzEqicNGg5ZOZeCtkP
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201-opp_core-v1-1-c43c8f010b5f@amlogic.com>
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+On 01-12-26, 17:34, Chuan Liu via B4 Relay wrote:
+> @@ -2376,24 +2376,24 @@ static int _opp_set_clknames(struct opp_table *opp_table, struct device *dev,
+>  	opp_table->clk_count = count;
+>  	opp_table->config_clks = config_clks;
+>  
+> +	/*
+> +	 * We could have just dropped the "clk" field and used "clks"
+> +	 * everywhere. Instead we kept the "clk" field around for
+> +	 * following reasons:
+> +	 *
+> +	 * - avoiding clks[0] everywhere else.
+> +	 * - not running single clk helpers for multiple clk usecase by
+> +	 *   mistake.
+> +	 *
+> +	 * Since some OPP helpers still rely on the primary clock, update
+> +	 * the "clk" pointer to the first clock.
+> +	 */
+> +	opp_table->clk = opp_table->clks[0];
+> +
+>  	/* Set generic single clk set here */
+>  	if (count == 1) {
+>  		if (!opp_table->config_clks)
+>  			opp_table->config_clks = _opp_config_clk_single;
+> -
+> -		/*
+> -		 * We could have just dropped the "clk" field and used "clks"
+> -		 * everywhere. Instead we kept the "clk" field around for
+> -		 * following reasons:
+> -		 *
+> -		 * - avoiding clks[0] everywhere else.
+> -		 * - not running single clk helpers for multiple clk usecase by
+> -		 *   mistake.
+> -		 *
+> -		 * Since this is single-clk case, just update the clk pointer
+> -		 * too.
+> -		 */
+> -		opp_table->clk = opp_table->clks[0];
 
-update_devfreq() calls the passive governor with freq 0, so a PM QoS,
-sysfs min/max or OPP change on a passive device with a devfreq parent
-sets it as if the parent ran at its lowest OPP.
+Why is this change required ?
 
-Remember the parent's frequency from its transition notifier and use
-it when freq is 0.
-
-Fixes: 996133119f57 ("PM / devfreq: Add new passive governor")
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
-KUnit, qemu arm64 (KASAN, lockdep): a QoS change keeps the child at the
-parent's frequency; unpatched it drops to the lowest OPP. No hardware test.
-
-Claude (Anthropic) wrote the code and commit message; I reviewed both.
----
- drivers/devfreq/governor_passive.c | 22 ++++++++++++++++++++--
- include/linux/devfreq.h            |  2 ++
- 2 files changed, 22 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/devfreq/governor_passive.c b/drivers/devfreq/governor_passive.c
-index d7feecd900f1..b0d2c788c29e 100644
---- a/drivers/devfreq/governor_passive.c
-+++ b/drivers/devfreq/governor_passive.c
-@@ -161,6 +161,10 @@ static int get_target_freq_with_devfreq(struct devfreq *devfreq,
- 	unsigned long child_freq = ULONG_MAX;
- 	int i, count;
- 
-+	/* update_devfreq() passes 0 */
-+	if (!*freq)
-+		*freq = p_data->parent_freq;
-+
- 	/* Get target freq via required opps */
- 	child_freq = get_target_freq_by_required_opp(parent_devfreq->dev.parent,
- 						parent_devfreq->opp_table,
-@@ -372,11 +376,14 @@ static int devfreq_passive_notifier_call(struct notifier_block *nb,
- 	mutex_lock_nested(&devfreq->lock, SINGLE_DEPTH_NESTING);
- 	switch (event) {
- 	case DEVFREQ_PRECHANGE:
--		if (parent->previous_freq > freq)
-+		if (parent->previous_freq > freq) {
-+			data->parent_freq = freq;
- 			ret = devfreq_update_target(devfreq, freq);
-+		}
- 
- 		break;
- 	case DEVFREQ_POSTCHANGE:
-+		data->parent_freq = freq;
- 		if (parent->previous_freq < freq)
- 			ret = devfreq_update_target(devfreq, freq);
- 		break;
-@@ -406,12 +413,23 @@ static int devfreq_passive_register_notifier(struct devfreq *devfreq)
- 			= (struct devfreq_passive_data *)devfreq->data;
- 	struct devfreq *parent = (struct devfreq *)p_data->parent;
- 	struct notifier_block *nb = &p_data->nb;
-+	int ret;
- 
- 	if (!parent)
- 		return -EPROBE_DEFER;
- 
- 	nb->notifier_call = devfreq_passive_notifier_call;
--	return devfreq_register_notifier(parent, nb, DEVFREQ_TRANSITION_NOTIFIER);
-+	ret = devfreq_register_notifier(parent, nb, DEVFREQ_TRANSITION_NOTIFIER);
-+	if (ret)
-+		return ret;
-+
-+	mutex_lock(&parent->lock);
-+	mutex_lock_nested(&devfreq->lock, SINGLE_DEPTH_NESTING);
-+	p_data->parent_freq = parent->previous_freq;
-+	mutex_unlock(&devfreq->lock);
-+	mutex_unlock(&parent->lock);
-+
-+	return 0;
- }
- 
- static int devfreq_passive_event_handler(struct devfreq *devfreq,
-diff --git a/include/linux/devfreq.h b/include/linux/devfreq.h
-index 809ef29b9af5..df53adda9951 100644
---- a/include/linux/devfreq.h
-+++ b/include/linux/devfreq.h
-@@ -322,6 +322,7 @@ enum devfreq_parent_dev_type {
-  * @nb:			the notifier block for DEVFREQ_TRANSITION_NOTIFIER or
-  *			CPUFREQ_TRANSITION_NOTIFIER list.
-  * @cpu_data_list:	the list of cpu frequency data for all cpufreq_policy.
-+ * @parent_freq:	the last frequency of the parent devfreq device.
-  *
-  * The devfreq_passive_data have to set the devfreq instance of parent
-  * device with governors except for the passive governor. But, don't need to
-@@ -342,6 +343,7 @@ struct devfreq_passive_data {
- 	struct devfreq *this;
- 	struct notifier_block nb;
- 	struct list_head cpu_data_list;
-+	unsigned long parent_freq;
- };
- 
- #if !defined(CONFIG_PM_DEVFREQ)
-
----
-base-commit: e7c25197980f6edcf38a8167996eb4626a0a5c0d
-change-id: 20261130-devfreq-passive-freq0-7632314a93f5
-
-Best regards,
---  
-Arun Iyengar <aiyengar1990@gmail.com>
-
-
+-- 
+viresh
