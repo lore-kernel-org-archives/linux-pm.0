@@ -1,71 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796105598;
-	b=ozyJdzNyrLgp1bREu5tjX7j9PjPyrvYIuGFlKefSQBZAYVEbtAOqPeeFubOBhd9q4xxh
-	 ztEx4KNunnKB0J0NFoiOE050DxcPBDmgUhRcgGSpM8dLvspuxOLVj1k01ctqNlcCCJTUP
-	 Md407DNdUV7iuESxJbwdyMG45OwlnCJFnQDTZOI6CunE1vfOQuvLT5XnZ1suwy5sXYYJl
-	 8yKs5UpQZqMgo8rhtXIiEkq381R2oal5VpUJ0BnYpoM2RhyMiKqYjjJy8SvKIyFXbCVwd
-	 nN1mqr5ddpPTMHElBMUQfx6zDexS3IQqFdqdT8ML9/GDjVp0Fs0g2q20ZIRNObJOYww==
+	t=1796105601;
+	b=NXiTJqpNgxdKRdZh5drSddME41yzOsZ24qHkPaAeAGlDUuCKMmfc85zHl2h15H/L7SQs
+	 KDVu6WEUNLcyTxlSuMC/GJ4R43lM0UlrODRx5KcphFwfACapP98VJm+RhrNyctparygsr
+	 LJpccKhF+6tJpY9ElJCMT8BAZnHUPaRsvfzmp0g0M/7KDQJFH170visGfafRIDs0/hk0k
+	 NzWeEeG5ScgU2ej2uOAly395iqmlsme9ZeIhBbzT9J7CDyNoPHsWtqCKGZYDvrucfgd3w
+	 Zei3YVu2eCQ8pOslpgQPDTO9Kw4jtWJxR2POqMyCE8uNaaQ54S4hIyD8xbgYjsQvLVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796105598;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796105601;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=8lbBDgbCVvoDP/MoxhbCmvXt2FSh8zUb9R9zmBLgWWs=;
-	b=i7BPLrOD8RBUOobGmE/R1TnoOxOgMX1ksTzd2/YuHpTDM551mG2EcPVR0ykh/9J0nwGt
-	 j7ivxBl4yj6PT/m7IUdR4kmPkDoZ55YHUQGmPADHLeJXjdZsZZOIFk2ETk5UvISwE0GFd
-	 grtLz9ssqLYVVzl3Oex4xr0RBcX9qTFqvHyosNCFiGnUJsKUCd4p8c6b7gde41hFUeOpe
-	 Q87S74Pn8ElcLfJVw8zaDYzGBGJfLCAMqArZNSpZ/+rG8728g7xywnEsZCOa8wHaHDHei
-	 cvKqj1akZ/bWplR0o25k90tgzOK/lsi3DQxtmClD8gBcjtzlah5RNXRf/VJoIuBRmLw==
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=uZbwlY4XhOr6J76H6EyP6id0swA83vv4qaY6c9UyOjs=;
+	b=0c0lYsT79NqCPgcc0QOBqWQ/nFY76uCEJRY6DC/2lPjquXV6Xd+Ed40sr3JSxliuXDNP
+	 URNP+1ZdJjciGf2ItK/3nZM0b764VA+MVeuhyuc7001qKAXI1Y2R6YvW0kaHTUqSETA6e
+	 6jpcZaev3rKtF616ScjX0XH2r+/jzu8dAbssskNMmywtnLTR1wfvf6/vLOUdL3niFUaxb
+	 kk1lU6ahIt/qUGErVYd9mywj3dWKGx5VsVMLwOujATpYv6J+Vu/Y0BTPqpwmFuraKQJmp
+	 0t0hivEeuL/4lEIJBwbcJooHuZDcR13n5z5LZr7wQv4ziklhVYzbOBpdDyHW8kYbu1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LmPhhRXo;
-	arc=none smtp.remote-ip=74.125.82.71
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JCSTuG6x;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 296CB606A325
-	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 06:13:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 296CB606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0726B606A327
+	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 06:13:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0726B606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LmPhhRXo
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b5bbedcdafso1715010c88.1
-        for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 22:13:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JCSTuG6x
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386c3309469so8833836eec.0
+        for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 22:13:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796105596; x=1796710396; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8lbBDgbCVvoDP/MoxhbCmvXt2FSh8zUb9R9zmBLgWWs=;
-        b=LmPhhRXo7PksQEPHfRQOpw6oElgd5Knu7DAi0ERDN136ActCiPZEtY6lhpVHuDm+Gc
-         C4sjzvhGtaF0RCM3DSHfC1G/CupcgPqs68Y1PHNclvJW7GKsVS18hVF/X8ExLTD7eGLS
-         0aAXTNQPve1RisDn+BX8yRe1wlJXuFR4qOymjjgWd5rQota+bYvimxa92GJDdnnY4rH3
-         /7lACRORKwqQBU/A2xL+3KM4AMUTnWzSZdOUHJMk2A5ZdpgV772nNAhe+099jxQwdfxm
-         ZXE9VaFu9s1lRRIoZfn29Qjwjht1rvJfpNPIH4LsnTMpE3BIT8PLimpgKpxmCXyuocKt
-         RlNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796105596; x=1796710396;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796105600; x=1796710400; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8lbBDgbCVvoDP/MoxhbCmvXt2FSh8zUb9R9zmBLgWWs=;
-        b=eI+EZK7arZJEmo9qo6U5bQTRFK+97y+XDotM+BPpJ2qm+7RIik7eh0umtK/RhJmzKP
-         I9JKvT20fLCbRcMVIb27N5sy6MfIhM7731/nKZGfTmzEeZVOukwsZzTCVtZKwocj1c6L
-         vJa2wPJpXNpSYX6fFzV/tApRyDs3s4YVvntrZi0vyk3twryBbwjw9zy6nXtFcO0NrpBD
-         1rEyPYWtRhGI7Uro7FoziS4tyQ0OnBZZ3nwp8pAcy/DcjS+hUp32aHCUYdBFkD+aMdkH
-         nJP1ZhhEsQNqNssfzmT1OJwlIbCmhdZ0Pf1s5pfK3X7crgIRLi/mhPjexDWwPQSNx8GS
-         Dhaw==
-X-Gm-Message-State: APuU4Z+LIVOb35hJQQjCyG8EFGgkGeSm+fx8jIa3W0BlUnzLdm1bBbde
-	QrJ0/N0tB8cUmuziZH4tOwupbfrRIU06yN53zPb+iriLuK6XlsU0aD26gQiuJ4H4MrdQQ9g2kp+
-	YPXb9x2LX3QQNlg==
-X-Received: from dlbvs8.prod.google.com ([2002:a05:7022:3f08:b0:1b0:166c:6a91])
+        bh=uZbwlY4XhOr6J76H6EyP6id0swA83vv4qaY6c9UyOjs=;
+        b=JCSTuG6xnz9n5Io3+zXPCO1XWQfnvzKX3F1s4nnn7dwBpvz++yYOFrdrfjxhF9OHZh
+         RzWWnfJNkIS3ZdXYz2KkaLzDftD8nnGVfOKat55whFXLShnAMoC4VS+Q/o3qippTmoN3
+         Muuc5GI2MHMS7Gu/XzOLkvgkxtmHeEBQviMuCPpAejT9FkwR72PGsy0xfihabSCwsVrG
+         1R19/WygCFkX8AItW89E8Gz57pQENBqF4ygmC7KjPv02IO648sBnR7c2/FdkR9bDy5he
+         WfzVIbGk/ZZISC7wBNWCkLRyA/k9Z+VoWdJ3HHjwmbG4yMXC7tZ5Gq5zWpvrwAilMRpq
+         1XeQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796105600; x=1796710400;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uZbwlY4XhOr6J76H6EyP6id0swA83vv4qaY6c9UyOjs=;
+        b=wgmQBFytC2lR9cfYtVY74eYmXKAsBBsUU5PjXi9i2y+4mXqAnGDm6IpZ9slYuDdRcS
+         MdJqolvYlKykbQzirLb1HgS4nAVFplreGE1sShjit6mUOayx5UYZ8U4ujuwJ4uX9mU/v
+         +aXBtXrJoqtNhePE6rXR4lcS3vyv+cswrE/wT8ENancB/OvRZJbZ8qYp9+ENWEMDOyjL
+         /Djm2DwTFzSo9shvlWK/Q/OdhrSbVwmsBRUbEJW1Jk4fp04LW0j4MFhJ4AddLYrhyZFt
+         xvTlaVnexrrwuqgMJbupLY8CR14cFH1PQHlp9mn1eNIMwz9CZ2tPiJKCf8by43Yjle55
+         2jWg==
+X-Gm-Message-State: APuU4Z/Jor8f/xX01JnW6+UsmWSr6QMeBJeEpMh0K0E+eqZZj7mKwmry
+	5d/tGekr5PrrNoeFHlzvW6UeQ0jLasB7EkMn0BKJpIW55BfDQxVREhfonxKLo5j9zpAt+yF+vtQ
+	vyCg4vJ9kbZ/opQ==
+X-Received: from dybtv15.prod.google.com ([2002:a05:7300:f48f:b0:386:ad03:ac2c])
  (user=wusamuel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7022:1587:b0:168:3243:c911 with SMTP id a92af1059eb24-1b556903a3bmr42759420c88.37.1796105595900;
- Mon, 30 Nov 2026 22:13:15 -0800 (PST)
-Date: Mon, 30 Nov 2026 22:13:04 -0800
+ 2002:a05:7301:787:b0:386:c6f9:b56d with SMTP id 5a478bee46e88-386c6f9b68cmr20234531eec.16.1796105599380;
+ Mon, 30 Nov 2026 22:13:19 -0800 (PST)
+Date: Mon, 30 Nov 2026 22:13:05 -0800
+In-Reply-To: <20261201061304.2825419-6-wusamuel@google.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -75,9 +77,10 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261201061304.2825419-6-wusamuel@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261201061304.2825419-6-wusamuel@google.com>
-Subject: [PATCH 0/4] alarmtimer: Reject suspend earlier when alarm is imminent
+Message-ID: <20261201061304.2825419-7-wusamuel@google.com>
+Subject: [PATCH 1/4] alarmtimer: Bound wakeup source timeout on suspend abort
 From: Samuel Wu <wusamuel@google.com>
 To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
 	Miroslav Lichvar <mlichvar@redhat.com>
@@ -85,42 +88,67 @@ Cc: linux-pm@vger.kernel.org, rafael@kernel.org,
 	Samuel Wu <wusamuel@google.com>, kernel-team@android.com, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-alarmtimer_suspend() aborts suspend with -EBUSY when the next alarm is
-due in less than 2 seconds, and holds a wakeup source for a fixed 2
-seconds. This is suboptimal:
-- The check runs quite late in the suspend sequence. An abort means
-  kernel spent time doing work it now has to undo.
-- The fixed 2 second timeout has no relation to the time at which the
-  alarm is due.
+When an alarm is due within 2 seconds during suspend, alarmtimer_suspend()
+returns -EBUSY and holds a wakeup source for a fixed 2 seconds. This fixed
+2 seconds is suboptimal, as the system is kept awake long after a
+soon-to-fire alarm fires, and a far off alarm (e.g. close to 2s) has no
+wakeup margin to process the alarm.
 
-This patchseries addresses both problems:
-- 1/4: Hold wakeup source with grace period (100ms) after alarm is due.
-- 2/4: Move the lookup of soonest alarm into helper function
-- 3/4: Add a PM notifier (earlier in suspend sequence) to do an imminent
-  alarm check. This is the same idea as [1], but without the sysfs node.
-- 4/4: Add alarm check in resume path, to handle wakeups that are earlier
-  than the actual alarm, since RTC has up to 1s error compared to an
-  alarm on hrtimer
+Add a helper function, alarmtimer_wakeup_if_soon(), to hold the wakeup
+source for 100ms after the next alarm is due. This gives callers some
+margin to process the alarm, while minimizing unnecessary time holding a
+wakeup source.
 
-With patch 3, the time spent on a suspend attempt that is aborted by an
-imminent alarm drops from:
- - ~220 ms to ~20 ms on Pixel 9 (v7.3)
- - ~90 ms to ~0.1 ms on Pixel Watch (v6.12)
+100ms is chosen as the margin because it covers ktime_to_ms() truncation,
+jiffy timer rounding, while leaving ample headroom for userspace delivery
+(this was ~1-2ms on a low-powered wearable device) and for userspace to
+acquire a wakeup source.
 
-With patch 4, aborted suspend attempts due to alarmtimer are noticeably
-lower.
+Signed-off-by: Samuel Wu <wusamuel@google.com>
+---
+ kernel/time/alarmtimer.c | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
-[1]: https://lore.kernel.org/lkml/20240214092902.1908443-1-pranavpp@google.com/
-
-Samuel Wu (4):
-  alarmtimer: Bound wakeup source timeout on suspend abort
-  alarmtimer: Extract alarmtimer_get_next_delta() helper
-  alarmtimer: Reject imminent-alarm suspend in PM_SUSPEND_PREPARE
-  alarmtimer: Hold wakeup source on resume for imminent alarms
-
- kernel/time/alarmtimer.c | 124 ++++++++++++++++++++++++++++++---------
- 1 file changed, 97 insertions(+), 27 deletions(-)
-
+diff --git a/kernel/time/alarmtimer.c b/kernel/time/alarmtimer.c
+index da6b3024406c..686fa12c0cfe 100644
+--- a/kernel/time/alarmtimer.c
++++ b/kernel/time/alarmtimer.c
+@@ -197,6 +197,23 @@ ktime_t alarm_expires_remaining(const struct alarm *alarm)
+ EXPORT_SYMBOL_GPL(alarm_expires_remaining);
+ 
+ #ifdef CONFIG_RTC_CLASS
++#define ALARMTIMER_MIN_SUSPEND_DELTA_NS	(2 * NSEC_PER_SEC)
++#define ALARMTIMER_WAKEUP_MARGIN_MS	100U
++
++static bool alarmtimer_wakeup_if_soon(struct device *dev, ktime_t delta)
++{
++	unsigned int timeout_ms = ALARMTIMER_WAKEUP_MARGIN_MS;
++
++	if (ktime_to_ns(delta) >= ALARMTIMER_MIN_SUSPEND_DELTA_NS)
++		return false;
++
++	if (delta > 0)
++		timeout_ms += ktime_to_ms(delta);
++
++	pm_wakeup_event(dev, timeout_ms);
++	return true;
++}
++
+ /**
+  * alarmtimer_suspend - Suspend time callback
+  * @dev: unused
+@@ -249,10 +266,8 @@ static int alarmtimer_suspend(struct device *dev)
+ 	if (min == 0)
+ 		return 0;
+ 
+-	if (ktime_to_ns(min) < 2 * NSEC_PER_SEC) {
+-		pm_wakeup_event(dev, 2 * MSEC_PER_SEC);
++	if (alarmtimer_wakeup_if_soon(dev, min))
+ 		return -EBUSY;
+-	}
+ 
+ 	trace_alarmtimer_suspend(expires, type);
+ 
 -- 
 2.56.1.911.g883d8bcb20-goog
 
