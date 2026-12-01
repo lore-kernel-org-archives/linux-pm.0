@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.242.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.242.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141358;
-	b=hI90Cwi6tYfHsPsvZ1JF3EsphL5NeTLxswJo/7TJ9ZLohwMxdPvcxjMsAnMgeqSyQjRV
-	 LPQFqqoCxobvdy2JPNfnrt50U8aXH4+1UhRTIXt1s+JlbZpNRaFIxfGKbmBcB+bRgGTU4
-	 qa45KUCSh9qaBFXeqXqtk93TyBc4+lb2JPOFWd8Wv3smTBh2G3i50HUhAp97WewE0sLVN
-	 1v1An6V58JiW1NjB9gHU+bgZQSY5GN30yw2RyMGW8L0mmNtTdJJri5LsbrdawWy51La+9
-	 lV/yfcUzatXdfy2Htw9CqD97tlxjMpmlqSX5dFXdgI7HrBY0qqBYb/rMiRnGGjj4fZg==
+	t=1796141362;
+	b=33cPPXkII0unF1NkYQmrAcgNhEfRsbixAIh+BBY5TJHvpp5kPcwc0JnCyawy0iIKId2p
+	 Tyv9GRJwQjQJGsaB3uKJuo/Z4L8G3I5AAsWZI3PTYIXP8/VS41CRa7nB3ljlQKnvgcWdn
+	 k0oEl1dyJjw1G3k9q4PRipTKfd8V1icR09I7VE2NZKyrylEReRr7mBFZCzAZB6WfycrHu
+	 pNhK5F1bQ+SH2sPqKnFXeiR+XW37B0jnRL/+bhsZ+yYqEoshoSJnDfQa8u0udsTa4NCkT
+	 E3Z8D4NniT6kKTLonlS5I16qDMZMVFA5fWT5zOKeLixarrGXvPWDabsAvf/8JT3FXNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141358;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141362;
 	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
 	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=uddvD47+KJS7DcPYhNLR5uI9CEzFuJ+s1iWBlnGnIaA=;
-	b=y5Kq3GhyPM1/f8R0dBUe6qpL1ieYDQGJ9fWn1v0r3tMpMA7TTFGxt3ldEUIQhT4xI//f
-	 XJ7SeaEBIZSd+rhxyclz34RG65MQFjpbSAhRZqo7Avqh3LBvdBd+QgoSxC8TPQqhGqLb/
-	 /3xDuCCqUkO1HkZ7C0Pzba4TVwELFjlPNs21YZcWnZFwgHD3mTVokkIs+vxMsGu2HqBwm
-	 LMGdPcH+99OU55w/isSMj6/3lmkOooDPok15fssgshnTKpm9sN6ZFBf4qMoZaQVCFILIp
-	 s5F7qdJ50A53usI5/ktjeJMBGNeutveJqoVIOAcwGctaxE5tEae6UCoWPGU4QYXqRnA==
+	bh=i3JjWonwAGruw21W0PASNsqw8Gwl50omaIvXWqQHyt4=;
+	b=3wAFzvvBoKrrt6wLmZuQjhK0zddRTiUxYsBXXV5/ySwPyJJVluzMQJ13DE095x15DMDs
+	 YUQmuazzBz3naa9/s5h46iQb9EA30MQ89OG2ZkH963TBjqwIsZInr2EQ76rjc3NocsZ7Z
+	 q92bvZ0W4hSYtd9HBL84DXETaX26DkUqlcLVUN0AhLVYRS+ZD/90TP+HIdwSt6PyU7eGK
+	 oh6OB8hlyIxaHiC7lBJEQ9tWLghzgcvruxV0z3fQvdyLq9Z60uAIJAErWDn1dCAFx13Y4
+	 b5BdGXoEcdT+P/o3X/6eVzheRsUasNnu09zUBVj6zGnTbNgwtB3/0crkCo90PiWj/FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=yahoo.com;
 	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=r6s62Ge0;
-	arc=none smtp.remote-ip=106.10.242.38
-Received: from sonic303-21.consmr.mail.sg3.yahoo.com (sonic303-21.consmr.mail.sg3.yahoo.com [106.10.242.38])
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=ffydfLWA;
+	arc=none smtp.remote-ip=106.10.242.210
+Received: from sonic304-20.consmr.mail.sg3.yahoo.com (sonic304-20.consmr.mail.sg3.yahoo.com [106.10.242.210])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53C96606A32C
-	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 16:09:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53C96606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CBC4606A68C
+	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 16:09:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CBC4606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=r6s62Ge0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796141355; bh=uddvD47+KJS7DcPYhNLR5uI9CEzFuJ+s1iWBlnGnIaA=; h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type; b=r6s62Ge0p7PUAtDaFj93j7xqTd/2JkY1VTeZbhjOI+A6x8eFiSNpEz4fl4vXpC1ZY7iBl5LmDRtlNwf2ppTvIgWXM4PGDC7LbUJeCLG0E9UjC1sDD6ppK18sBGvlqqrtLF2BWk1rL8zpQPR2mB2Lrf0o2A39xxAmbS/Ziv8oiQ3soz7tBcc3bVVjZUN4EN15WNqXbpaymb133+kKGfXXANHYi4Pi+ZPEidq8E/XNBAzrDEbMY9S1r8nFmGT7iLZDVIkg8yn9N10wxAqhqGKKofntr4uyNOhg6tglMwaZ/SOzuauB9gwSTxXZdGiDdgvRFWRq0eyFAX5UUBAkXs+brA==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796141355; bh=Ks5c/oo2m3pItvMvtsl5KzPgKlV3GhqdmoquBR82LIP=; h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=hEpWLzulHMjZABAz1oIQCCU72ok8i4NFYDoz0tqVqJpulBc2MJaoqvvVYyVDRaaUeKmiWafn0l9c7Ze7Z4LPrjSzr8AvkUifX5FPkrj+xtSh4OAPsQ0MxNads30pdwHHyEcJirB6AGaRr6GEoHALwTfnPMG05oXuI5nFQdQIZfTxu5Z05PrwTLV21IZmfIt0ZVvZBdqg1dFzgqSnIcJPfzsmZvdXYFcyWvANcxcIySxk02u3CRfDe0xHjXJGZVaXEcbJNKGi0W2MYSYx2PwU+UZgo1GcpCADzlVKbN+BvOdhCOMJK7uPtflKtP0BTezSeUm0Lg2oHafiD7ehxu1y+w==
-X-YMail-OSG: 5NwcDQUVM1nmpXCemtMRNg.CkAW7OoROlxllp8tyrCHbIAHyj3n4eanOkBwvCD1
- khcRDLRSedogOs3hrxSe_8wTxoeC3Xxa3mDOehZ8PSVbFl.Uq1v72IbNhQ_ZEQhYhdGmNXD3tQ8O
- CmFwaBdDrK2wIf8qdeKbxW2cly5e0hhjIIfPj4X9J8Emmz.0D43lpDyXkZCUE2zCAN.H7fTeRtFX
- GS5PuIdEsYbXFmBkoSLXR2ijrTnezLHRWQolUHt97HfnCvLKZbsnzFQ0F4eGwo8DomTOuhH6ezI5
- x.qM8TYjJfF290sEPPSYcxxBHAxEArQZ.TVX8MxaKAwRzQhERVeBaM04o3vE3Ak0EHbhucBPrJBq
- JRyHZC8f4Q2IrkmOIRbW1Im2XI61elrMxkA.DH4XRgmb0Q.MMANU6rURYPcB2Cfg6A1UeH2xyuO.
- caCtYYS4bYnPd3W56ITPkOEpv_1A5sCZrxKhWtQAMKIgAwU7ooX4cwWt5q198W3pTzUo8dTEE31l
- DQPTK3RBsgPQE5A4t0yepTOs1hZlM6ZYREK_BCHxjJCLTvrJG1b9U9qgqjUOwewJhrGnVRsL0H8Y
- OZjDW89LggO1iHlEZv1A09OLlo5W5LTdyXVuYhIdnd5hzSNa.3hKgka0tz1gi1DaGZVwGogSQwI_
- VTiMUWa0Cp8eTrLvw4yQ5hDYSxyfJOfH.IqUaSyXkgFZRVW_svxXpSjX5SvyoXFfp0Dy2_sw9LOh
- y2x3qhqCelqvhZnFdOGoAln8327_f_NyEHJRxEr7u1CFdasTMjakJskTvmnY3xDaurF2_dx33JSo
- ADWiucMtn89nXzYqt9No3.yFP2lV9TcDoUsy8iw.aV.xFeRFZ.AdTTHzFeB75Qz7gt41vM9K5_an
- __78BYKeqUIenyoXAirrrxtSSx4NxzgXWGoiftyiBwlvmRf94jjUDJwXR3o2.KvIVXTyFyzgG5JN
- 9vchEoGMjRjpR5X6h1YoLhD4eQoeAmZHqhrz_BJ.WIy77KGgImLv9lyYvGvN6vFnImTbar.9biLL
- XrXq5d_YXTv1PQKFC7pqQ_8psXfRa8_x1vck6kk..fyHUIBT_F.LxW5vaOZ1BjiFlqZKqj5BvHIR
- nYgPIRgKPjjKM2fHSot5k4WF08Xdl3SgfMjsnCkS63gDODh2KE5XJ6EWhPIKPHiAQZQB7ms5CD8Q
- gTFw8Eg52fL_oDvpynWI9w1xAXom.aBvPZABUF9IxKIPkllDxORp9fkz7OgU63pCXHtyqDNIUKje
- QTan8GfoKeVI01KsUuVB39ceuWibivj_GzGuww5eBwU_xUPjTti7O5U0vm5MZsPsnMrBaPXQavOQ
- slR.bj_Bxgm1qIzYSnTaGiw85RqBOSV7YvdmpXGBS_f.9W1kGg8pE8_JH2JZYl.lflQr3j0jpiC5
- .UxMBEuByVSJFlIkdpLiv3_4ml8z5EM_WOJMqABDJjwsuuho2cAk08wiz7mXhDhr4Fm0VQ.z3Y5N
- nLLxWS3w6QFgcApOc1CWFNuHE1gN8CWIaRi7OHOKUJSu8urTDs.k7zfshH33KEMDcjWh.wX_6BvT
- dyBAPUqdGS8I7dT9_g6UUP8KPwxojf5hZa_X3Tax_IjYGBlM.3mweAuFyjd0IzZx4h4PRsHT0Xs_
- R0IbNL2hSoZVhyabmoX8rnEUEIh0dbhQ9S3Y4SFXMQ67Gf0tVjfLdy3klyfl5o4KncRG8sDXaMna
- lg0aAjt_JF3gsy9imGEYtYM6HzjQA6gSvoVIY28iY7JFYr5R9..th.piQf5oJpamHpN0djkdJfSN
- F.qJG0H7pIwzonooNfvCRtO6GkWMIbAkLDVg0Rx6.6u3IYYn0JPA_fEFSlb8ESnickbANMu_gsCC
- fSykEvBKlgdHTLGhcE7qGJTdHoNmks9u.5vkl63FPRWnhfwXLrk1cQ7mSpabgLc2Wc.hudgE5Ul7
- jrArT0urVgp0xtF895edXEe2kxP3drB7nW6qa.kBCFQsAaGMLthNFwkYRBerFRDA6bWp_Ap9BVED
- 6Km5XwiBI_ZAdZ.Gjg9_BhRNJIVUXjzfYW1TJ..yDu_Mmbpm55i32VU.N2TddgwfOx7RI7r5RfgP
- nPsu3M8.zLeKFMG.dUnxNrQCnhE9SAAia0UGwWtp2QmgH9AVAxBzO42ruDMd8RMU3x7h1bz6qkVD
- keuZashZP5ERjRBMXcJNRSoOszDba__W0C54q_MmzvemCX88khdjCPIOoR.lpCJA2.v9kuOXSaSc
- twYP1XSbvsdlyvzz4I98HqRTQvM9Jjodm0rS9t4co
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=ffydfLWA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796141359; bh=i3JjWonwAGruw21W0PASNsqw8Gwl50omaIvXWqQHyt4=; h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type; b=ffydfLWAL5Xcj1OT4ypwesihd7zVUIUJVR9FBi/FsvrMCqUnt0uIcziTkHWraqD37rfLF85SxTeHhkP3n31U/bRDhvb2BWvMgHbA6GyUab9ND5za4K+A9XGzGWVeXRwDaglh2ALfN2Nsq7O1ssb7+xZil+9fG0iWlMOQw3g0smm8n1xgHPv4lGeVsAYQwMg49PuC3fnXIRMOxdeutpo8soRcx4AfEfPGaO1Q4JSsEsrcgm+Qa10AGsRVP3VO+hz2N2aDy5J7hETWc+ATFUBwFAAuWvBqgHOY7gMJq4gjDTBhjE808JtYBDrbbPWe8for6XZ/MUzNPjfc9gQG2ifihg==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796141359; bh=fkB7b0Vgd9abJWNmd0hUrM8KMeh5aNcGiIyieaCXZhK=; h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=Ah2++DrVbU+c0V4tFwlkJoyz9dQOWeMG1jBBfMxr2Wm+lPE0O7i3xNM083kpEmTkcJ3GjAJoclDjP/c8mpYPLONDdZsiVxXjuRYPxdQx+PZxp9FdT6MGQMDZKCHLqrttELp2O4D7HcJLIlw2I4zKjMJEkUi+RTDoc0F3UM5Pg2tQxQYOd6h/hocl/eeHVcZQGHWlWX2m5DrQ34+2sET3Z+K14tC2MAenHXknONy7Ez/coXdR0cGRIrtuQ1gvh+wpqpgYPpo+Hmv2E1PzN1k36UgZIpbMj7hAWzytdBaF5KWleAxUcUbZAZjS2rA7gUnVEon2yp/frEsceIbq1gemPw==
+X-YMail-OSG: sU7FylgVM1m8ZcHM8RUKzUHiEx8JD3zLdxnx2aa1FbLZdSgQCSkV_ZiPU8C9Uo5
+ jBMHXc20NucuGztbiKg7ntol79jHO6JKexL2kq4sSmOTjdNwHDfe17ThWMIB39UlX43inD.Zavrr
+ D6bGYxyvYPCN5xNaWaGXhCkrHfPA7VKj6uTavgda1D9cckqmrpoZNDbDkhKzbis.TArRZ4ye5sYb
+ M6BVCFZhKlrAUHxIGzzMHZqdA2jLby_3Y3na2HThz1e7htSRNrlUZnA.7BYfrOj_n9gYnVby8Z3X
+ 3dQvbS7BptU6NuHEFL9ypZyNHYtimeVLXLpy2czb4TYpjc4EwpoXHde5UlN3d_qlbdo_jJx1zlzg
+ of_uYTnfNULq2kL0P4JqqDLIDzNqHMGlBsm9tIpUcPGnsRPqr1EJ2iue.LcCncnPBm0Y79qW_Mjf
+ qsV1zWxslYovuLb50OeDK4Hhy3s2_pmsE8sE5v6gx7RLIr3WCE1ISfDK7pypgivtt7hpIy5Tqhth
+ SMF8WEtUpHjM1mOo8yRoAaUws1ZoxIwR_f0huxU4TbCONkIVtM7ch2lJ1k4IRtoOxCWgZERomK8S
+ D7Mxem6GaOu7QLJ45Knwf6WxWTFtNIVl8DKa7X6kSwQsgoH4RPbpx2bJFaTI4rYZQ82GCBx.Vw1g
+ eRMzlkbJNjv_tyBh41iMrN.Nw0Xd0CCllurAOdCWy7XYcO1ZdLVx30dO8UTGkydrml6IGJgYQhSe
+ nl0KGvSKON7rniw_j2KPAtvt7s7Gfm.YeAnG9biaEcgb51rERm8m8fnUtSofgzQsEbdLhmg7TbHM
+ 4zMLjK.0miyCOEfpnb6qKMOUjlTGzO8E3WWzohBY5_divQZW_345x5yZKB3spzWvWIYdbyY.O1ZT
+ KcVULbSI91YTs8KEZ2owg8nz6swcua1o001RdLQX6l9..U0zgH0LhfbAiTagupNLZUMCm2HGPgcn
+ Vmm4RUXAqbpwMdyj7.45vhsb__u6KJMr_cV7akr9teptD8K2PpGHkeH3YwLzBbBfuSclnDT8KbI7
+ Cqi444UkXXR8yZc72LrFLA2OxpN6bUKJLFVSmw1qOhREG9uxdHYfmuV0wEJ2okN0uWwYTQdrv5Fo
+ 1s30XtWfCuclKIszXXLRhkS6kj7RosFYh9LnsJoJL6.qEy2Fp4LNIJCHNSzL5OkeocCOHmgVgHz6
+ OkX.IGe.Fe6HbceaIuSPvFWwEY_Hfl9KnXOV21VG5UBXeAb4SEKfeABCP4el5S_V2goRrp3hGBko
+ ULU9tERWE4MK5cCS6WVsADwq5P7D05yFPqUpY8jkTA6CYmvmZyssvPtgFQzZKqytu3SBHQGRCEPe
+ zytUDfMZ6T6_Po4RLM7dk9mDu3b9QpC6AXZzfiEHFgR_Plm1dU.VZuKi6RT264aBA6L.sTMw.WXa
+ ZXI.BOsdVY3ttr.3SxI1Yi2zi2QK0.ot4YiJEXW9Wj7C2giVrksksngcjd_liaKO8ETCYndFFjC7
+ TCasx8VWFzCFTpZ6SG1xPhSp_VkVDbVUx.9o8_8PUfKm5g9ocIgobajAa75uomJasI0yMzgj_3Jm
+ 6E3n6KuxqD9oC4YqRGB8PkUqKKJ.YqPd_Vl1s7kfvd7a48kYui_MutqrwDgZp7o9_0OuXs.VeRxf
+ llGf0ZMHWYYg58YKWZSvzaJFKVQfVVgOCKJ7ciEI7Sl8LPvFspS3So7nAvaFdDkVwXZK626cRIpe
+ bn4PGdg22NerjOWoOdEZuyqUh4We9K1oslMFQdn6Cp9XZi3MkMAKbb_hF8.qWymDptQCwG3urxLh
+ YUL9gYb_gg_ohkvI604gM66Z6HZFZZWSyiQ42HkpdUL5c.5YK490S_prGsF2sljSEl0DddhQ7jef
+ DIlTQHVamWev.feDQeoTX1eU8vI4A8OYdYWNEE.SPMp4syJACBz2RfpcmVebxIlj4kJa967IyxTh
+ Ui6SYGen.fhiucUtomt4FWJsVy6ctoZA1ijdPANhjvUpTeTy0UhUIz3RDo0Gs3FVfZPi7Ytcs0qE
+ mCPPJony0T9hj9Q1HuFdfUw8RENYNG3IBrlPGtSFqkr4NtLz1ygc.pOd0M_uQrrt6d6Y7AnZZpiP
+ U.9.XjVhNr7BrBenC3f7MhTkxEcUV9oBli_K_6geJJOMMFH03zN5VpnIdXjq6bHBomTKFThLGMjH
+ rW.h3xifEqTDtHcAcvfJ7FzxdLRb_dUsV1IonJ.bpJ7_nmr1LDsbUTYkuK3zi7FHQkdnAkvmD2_o
+ 1rrXZflYRQy0eL3WxsVMdS.Abu2Qvge.m0RmnbXhpZhQ-
 X-Sonic-MF: <venkat.yadlapati@yahoo.com>
-X-Sonic-ID: 056598ec-009f-4e91-9185-80cd515a1322
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic303.consmr.mail.sg3.yahoo.com with HTTP; Tue, 1 Dec 2026 16:09:15 +0000
+X-Sonic-ID: 10558898-4f48-44e1-90fe-0e2b2980f1ba
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic304.consmr.mail.sg3.yahoo.com with HTTP; Tue, 1 Dec 2026 16:09:19 +0000
 Received: by hermes--production-sg3-5ff9d6888d-hlwwr (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID ad54adfc369060ad62232fc58c9eb06f;
           Tue, 01 Dec 2026 16:09:14 +0000 (UTC)
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
@@ -79,12 +79,12 @@ Cc: Sebastian Reichel <sre@kernel.org>,
 	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Joonhoe Kim <26rote@gmail.com>
-Subject: Re: [PATCH 2/2] power: supply: qcom_battmgr: Don't limit the input current of chargers
-Date: Tue,  1 Dec 2026 21:38:53 +0530
-Message-ID: <20261201160910.169252-2-venkat.yadlapati@yahoo.com>
+Subject: Re: [PATCH 1/2] power: supply: qcom_battmgr: Apply a USB input current limit set early
+Date: Tue,  1 Dec 2026 21:38:52 +0530
+Message-ID: <20261201160910.169252-1-venkat.yadlapati@yahoo.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <ce316693-ce9e-4b7d-add5-f220ae1d8e37@oss.qualcomm.com>
-References: <20261116-vantage-battmgr-v1-0-7b59157377b7@yahoo.com> <20261116-vantage-battmgr-v1-2-7b59157377b7@yahoo.com> <ce316693-ce9e-4b7d-add5-f220ae1d8e37@oss.qualcomm.com>
+In-Reply-To: <f86abf69-8e3c-47d1-ab73-b6847963142a@oss.qualcomm.com>
+References: <20261116-vantage-battmgr-v1-0-7b59157377b7@yahoo.com> <20261116-vantage-battmgr-v1-1-7b59157377b7@yahoo.com> <f86abf69-8e3c-47d1-ab73-b6847963142a@oss.qualcomm.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -96,50 +96,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On 12/1/26 4:39 PM, Konrad Dybcio wrote:
+On 12/1/26 4:14 PM, Konrad Dybcio wrote:
 > On 11/15/26 9:20 PM, Venkat Yadlapati via B4 Relay wrote:
->> +	switch (battmgr->usb.usb_type) {
->> +	case POWER_SUPPLY_USB_TYPE_SDP:
->> +	case POWER_SUPPLY_USB_TYPE_CDP:
->> +	case POWER_SUPPLY_USB_TYPE_PD:
->> +		break;
->> +	default:
->> +		return -EINVAL;
+>> Assisted-by: LLM
 >
-> msm-5.10 doesn't allow SDP here. What's your downstream tree?
+> This tag is no longer valid, please switch to linux-next/master as
+> your base and run checkpatch
 
-The Motorola kernel for the Signature (SM8845):
+Thanks for the review. That line is already gone in v2 [1], which is
+based on next-20261120 and otherwise has the same code as v1, so the
+comments below apply to v2 as well. v3 will be on a current linux-next
+and checked with checkpatch again.
 
-https://github.com/MotorolaMobilityLLC/kernel-msm/blob/MMI-A171WVH.21-16-16/drivers/power/supply/qti_battery_charger.c
+>> +	mutex_lock(&battmgr->lock);
+>> +	ret = qcom_battmgr_request_property(battmgr, BATTMGR_USB_PROPERTY_SET,
+>> +					    USB_INPUT_CURR_LIMIT, icl);
+>> +	mutex_unlock(&battmgr->lock);
+>> +
+>> +	return ret;
+>
+> guard(mutex)(&battmgr->lock)
+>
+> return qcom_battmgr_...
 
-Its usb_psy_set_icl() reads USB_ADAP_TYPE and allows SDP, PD and CDP:
+Will do.
 
-	/* Allow this only for SDP, CDP or USB_PD and not for other charger types */
-	switch (pst->prop[USB_ADAP_TYPE]) {
-	case POWER_SUPPLY_USB_TYPE_SDP:
-	case POWER_SUPPLY_USB_TYPE_PD:
-	case POWER_SUPPLY_USB_TYPE_CDP:
-		break;
+>> +	if (!battmgr->service_up) {
+>> +		battmgr->usb_icl = pval->intval;
+>> +		battmgr->usb_icl_pending = true;
+>> +		return 0;
+>> +	}
+>
+> This is the easiest workaround, but I fear this may spiral out of
+> control, as the same would apply to essentially any parameter
+> that's writeable.
+>
+> I'm thinking about whether we should perhaps defer the
+> registration of the power supplies until the service first appears.
+> I'm not sure of how much collateral damage that would cause. Upon
+> a "service goes down" event, we could keep the "return -EAGAIN"
+> behavior
 
-SDP is also the case this series is about: the phone connected to a
-computer, where dwc3 reports 500 mA (USB 2.0) or 900 mA (USB 3.x)
-after enumeration and the firmware otherwise stays at 100 mA.
+Agreed, and for the dwc3 case it looks like the cleaner fix. dwc3
+already copes with a supply that shows up late: since 7c87ef27af79
+("usb: dwc3: avoid probe deferral when USB power supply is not
+available") it waits on the power supply notifier instead of deferring
+its probe, and when the supply appears it sends the current it has
+stored in the meantime. So with the supplies registered from the first
+SERVREG_SERVICE_STATE_UP, the limit reaches the firmware without any
+caching in battmgr, and dwc3 is not held back while the ADSP boots.
 
-> It also has a provision to reset this limit whenever the psy
-> type changes
+The other users I can think of (the userspace battery tools, power
+supply links from other drivers) already have to deal with supplies
+that appear later, but I may be missing a user on the laptops.
 
-Right. As far as I can see, the reset there only clears the cached
-value (bcdev->usb_icl_ua), in usb_psy_set_icl() for other types and in
-the notification handler when the type stops being SDP/CDP/PD. That
-cache is only used to re-apply the last limit after the firmware
-restarts. Nothing is written to the firmware when the type changes.
+I would do that in v3: register the power supplies from the
+enable work on the first "up" notification instead of in probe, keep
+returning -EAGAIN while the service is down after that, and drop the
+usb_icl_pending caching from this patch.
 
-v2 keeps no cached value once the service is up, so the reset has
-nothing to clear yet. If v3 goes with the late registration you
-suggested on 1/2, it keeps no cache at all. Re-applying the limit
-after a firmware restart, the way downstream does, would need the
-cache, and then the reset on a type change as well. Do you want that
-in this series, or as a separate change?
+One thing I noticed in the current version: the pending limit is
+applied right after the notifications are enabled, and with 2/2 the
+charger type is read at that point. It can still be unknown then, in
+which case 2/2 rejects the limit. The downstream driver sleeps 200 ms
+before re-applying the limit for that reason. With late registration
+dwc3 sets the limit only after the supply is registered, but the type
+may still not be known yet, so I will look at that in v3 too.
+
+v3 will take a while, as the phone is going in for repair and I
+don't want to send it untested.
+
+[1] https://lore.kernel.org/all/20261123-vantage-battmgr-v2-0-03a419078d0a@yahoo.com/
 
 Thanks,
 Venkat
