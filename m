@@ -1,111 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796119702;
-	b=5Hcn5uVIpVDoP75ohkH6xs9jmcpXDmip52uqjL6Rs0ymLfEdIilyUogiqdywWmpLNXU5
-	 gEpwcVTXXoJMkmotoOd65+nkxRAxdY7xHkH9VjDweGib4jxifS4HI2XlirC4CSxs6+Iee
-	 jjb9I6z8uUs9ShgU/aPiKymgSOy5Oi0s2scjaEB2V48NdebCp6HQnk/NJxAmsGqtEz/BG
-	 n32+tbrdWCvyILOjVTdOT4bgeIsVwJOW9KH+REzl42PdHMI+7a4FnF6xeezYuXAN/TuWz
-	 KC8MSk8xIC6zhdCq/am2GWtWwyRjgquprPY2zf4Jz7iKHPRFNvm4Pv3GZyQ0Tz9I/pQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119702;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=AmMdQlOD1ZO51+S51pjA7cK2ewK/kaIUwuT0drTuK/8=;
-	b=kCBx+Cswp0tmyb2Oq5JOb2+RoE19w/mekrdsVXhQ3PTk5O1th4p6Y4TzdxmYttCd3dKR
-	 spm1W0VJXxoQzu1geuqdpZ0m4kTFgyrbIn4BbnkBrThcSEmI52m493LUGrhPK7Y0SQU3c
-	 b57G4vlheyyGjh3vW/JctqzJIwGdgkgszVl5LoZxT/C1bMMYHBzwFytMUEQy5r1Ic12Ln
-	 Cr8UK2AxAnQykUcRTp05ZKOfX4ZTKHYwM85Hff8SHNTmY8PqFu4yBVFSHikzu/B825zs+
-	 L9ZNWs+43vSx7cRt7M+/sC/LW7vxNXByK1BRQF3oKJrAwhvO1/3U2TvfcXyblZx1gOw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BVzVCguv;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZfIyG2yV;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796119739;
+	b=1XXLeIX73CbmiHVpfEzOuNaUaRqGMocQOhokmF8x5GcPHLlYjhbte1YhgMAllMtX1G+I
+	 wjq1lsxKEllvDVXR47Cadp+1dq13tjhYLj9+XE1SXJz3qymtKi2VWuYaVB39CTb5B7+UY
+	 PxJJtZ+YHBPfSON1L1CRz4cxFmWBbvc/aACviurpSYMk6nxBtEnAn8GZFTvkiV6wYD045
+	 vETtWyF4EJX9sNtA/osaPFFBJz+v+XNuv+te0t3+6Bt9QhVUZgnpFVzT7cLLduJr56jHT
+	 UQqohJS9d45ber/GMaOtlEE2vEdKSLmGZ5EHi9Rn1IsEdJ2I4jKhpjlUnRl/j6pK4lg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119739;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=iQvgJk4lTS+uzDzBtxJF9kDzwD7GDDG/0plxpYo9sBY=;
+	b=tti11UV4+r2iS6TEe9XrHm/kjmvpjev6/jlFnSY/6ycmbJ7wa+iis5UdZSWD6BKr8hsa
+	 sDQ+fC05ePbfyK7yC6vjOLlsI0nCaDj3QQZ4VPSS7SiHkz2/hE9NTkFDf+20kAIDq1vek
+	 CSaotZ8tNRn6Dov4qNFi2fYhsTmW/o46iE9OBcde//Uz2ffZLLfB3gPoRlSYBWU5D7jQ/
+	 sGWvGK1hGO+4SFWFiD8db03M8cQsKCrb9MgDnj+gSQfmLVX4/bwSw4lUD+2lugnkVy49u
+	 TS/v8M/GtpANsIkU5qz3+yozJ+N0UjWnE13B1gyfJWWlgjmxpyxmU7kuqaDvR4ekQAA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bGdcBFi3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 171EA606A31A;
+	Tue,  1 Dec 2026 10:08:58 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bGdcBFi3
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796119738;
+	b=Ni2Dmu0tlZCNN0IdpK3nGEiX+mtLKhY+FJAjaye4d7Qff7yp5T/SE4lzy1ktY3IvlPDg
+	 IQYKwRNH8r+flZdItS+6/BzzSesGPIwjW5cE/0OpyMZrvct78NNvHfmi1DrWQLV83YQlK
+	 TGrZ2i3vkXgyzdURYers0PKwJFmHMTdJweVkN+ai2yXcMzi7q4cOPEOcD8CWWx9du/j8O
+	 RVTykO9ZZoYC71Wd0gl7khUI8HMlW9Igc7RX3k/oxXV8CZpDmTa18kPujfUBQX+wz7qnM
+	 0mukxdW7UqfnqV7ga3qG48AUyTUec6m4qCpWt4RVaBgQjB1FNXAFv4oLChdlv+lBf4w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796119738;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=iQvgJk4lTS+uzDzBtxJF9kDzwD7GDDG/0plxpYo9sBY=;
+	b=GbaAyV8jhpbohIAOVNrrZBfdQlqNIUiLco3BY6Ck8S6dcFuBvOk6XUJLP3SK6Ka+3sfu
+	 81UcElLfosyNmQdZIJjM0Rzhrg7laKYCEMYN9O95FemXzkVNRvToo4SCt9aeXDtRlOZ9Q
+	 lwqa1HkN8v/o9dVQQUp6WObg6UTpgQTfl3BnWd0UnN3fOUDNopVLGzHzcAzAPl4wp+oxa
+	 Ukyo9DgMZ0b0jb7YauiYk2/p/jeKc/1g5j+krHcj61VKxlSrgNS85+/nLg8fglXJf87to
+	 hcfsls9mmckFLCM5mDdL8MHPwM30bp8z2QkWhtjFYUSpA8C4MMEtQHD3uEovONRx6Nw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C87CC606A329
-	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 10:08:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C87CC606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BVzVCguv;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZfIyG2yV
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B18LQCF3573211
-	for <linux-pm@vger.kernel.org>; Tue, 1 Dec 2026 10:08:21 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	AmMdQlOD1ZO51+S51pjA7cK2ewK/kaIUwuT0drTuK/8=; b=BVzVCguvFCURx19O
-	yKDysWg4mF+/Ta54/doQHLNjbGcAm+qKLXAADFVYKisKciEalOfGfBPn5UMJr8Xp
-	+02LC3xl9jDrQxwqVxdyOVEq+tyfWEjqTmcFuXNJh2GgvqhSjBpvCseMxLssWR9a
-	X+GgkXwdFG9J+W9DtuOhJtZfJ1tbpcP0f0p/mE5k2bZMZiXcraF5oSlvXrw/fOph
-	47lm6SPDAfbo47DALsF4KF7tjrufWZlNEslym8J1l3RZ8sdPNuFjuGVuLDiVa4iB
-	OCQFThf0uOCApAnTyUvXmjYJW+ngWrG682WzcAER3cMtaK/14K2JR7/sB1Br0yx+
-	G3NJCQ==
-Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com [209.85.217.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9tng0gek-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 10:08:20 +0000 (GMT)
-Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7cc081f3066so437787137.1
-        for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 02:08:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796119700; x=1796724500; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AmMdQlOD1ZO51+S51pjA7cK2ewK/kaIUwuT0drTuK/8=;
-        b=ZfIyG2yVPDl4UkJuSqhhV3j/wsMSC4x/xnyxGIGCY6LjvKq+n1/+xifj5h+2jqBGwB
-         Gt+xKivGd1Bgr3bcn3BWk3Hv3H+X/mAKnLS6EIRnjzTbvBVJk5nJJ46J+26FvMsqzvIK
-         d/elwDNH5vgQgj9uciTx9NTVbrTz3apehmBJyvdYnDHnTJ/8Xs05ZHBUkUYDAO8q6N1V
-         40b1t/rEvEV8gTgTShZJUC37M8UJGtM8G+CWG4RqmNwLHs4qOCtmqSLYPRiJlTDz/ndK
-         n7Cix16czYFdwJEbNfCWBMbYsVQ9kt2X3jzOwsbU5ehVyRHdlZZTp/FmSuw2NywpPG9I
-         Fbbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796119700; x=1796724500;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AmMdQlOD1ZO51+S51pjA7cK2ewK/kaIUwuT0drTuK/8=;
-        b=w4Hp6VdJRiBhYz3ywTlrluf+SWfa3rTTVBDTa9deVQWnzpfuMJXcQrZdYCoqBVMdE9
-         VvO0SSTY3e6iB3LLVpuF4eycAuRjyCE03ChocroVdIaKyOuOlgCaazAJ3fDbX0St7hbY
-         Gw9iElhlw6su38BxA+p+2LsWW1+Ls155n0RhrBoeyS94V6KVXFE6qP5fBvR7OGnhQPuQ
-         U6zvKW/iVrhoo75M+jVvbW7q8fLY9BLYQqirzlfLsLubNVVC0uwtNAnpuJPozzFz+04r
-         Ui8ohEGdtSEPY1536l+abmGtE/JnchQ+gPbg4ku6UMRLpBIuEo4/aFvzRSiw4MaXQ5D6
-         K8Mg==
-X-Forwarded-Encrypted: i=1; AL+hErEGeehNA2te0AdK6X5DEb2g9uDq1i14j3OwDb7Eoba0mptb4x1kfpbzkXmXI6EzD5M/kIL+MLwRog==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/AflnH3RoNkU7yQBxFyGDS1Lz7WGuYHF0adIQ13UjI3kP1O2mf
-	PbrBk28XszhGipP7XEG7qd6TiLSE1Brwdceg44gaL4gb44SH+j+bzJ2slIlJZfBjWu2XZX7HYGC
-	FmxEixb2BvZJHnUwS1JSbSyeUwz/gffUu3F4D3eopHOKfxNOs2ED7KuKd0/HsCg==
-X-Gm-Gg: AZFdTZeq7P/bemI3WnTbyp2qJlb+x6FkEFepHcEfq8fkDIiA9PcO86bkG5ykE11XpG3
-	UMqdAsINgk9uGAkTGNt6AxfSvFJcmwepR2HXJ3FSV18FshpO6m09eo/lWgiF4pGZQMTV7+UjH3M
-	2Iv/J4LaRIsAyQeFm0CrGprv6GUiJ++FYthYtkPTyoLygDF6lcHc+JQJWuaGykbaoepgGFh/uHL
-	TfBTiRLZibcOjwayI6OZ8Vwurz5YRnxz2BmSi9krnrLIoxqRzOoWcgrZfBxMVSCUxN6iCQo70YE
-	OVbojkiavvVhlqxfjCnvRhXplBI8WLQe68qOnAswrKkxiSHFesV1bvawca0h5yhrCxlHnEJVDd8
-	L+lv/P6b45GJOxPbYXU4ag3Z8QZZlmakFqUpCmdvG+Zhfh1UkFgf0rXXl/XhA1mZ4KpxfRA==
-X-Received: by 2002:a05:6122:6b86:20b0:5ea:b7b5:454 with SMTP id 71dfb90a1353d-5ee8adec997mr28049071e0c.1.1796119699897;
-        Tue, 01 Dec 2026 02:08:19 -0800 (PST)
-X-Received: by 2002:a05:6122:6b86:20b0:5ea:b7b5:454 with SMTP id 71dfb90a1353d-5ee8adec997mr28049063e0c.1.1796119699484;
-        Tue, 01 Dec 2026 02:08:19 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc42bbsm1218929066b.61.2026.12.01.02.08.16
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 02:08:18 -0800 (PST)
-Message-ID: <9cec8dc0-72eb-42c8-8d03-6231b44f2883@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 11:08:15 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 214501F00899;
+	Tue,  1 Dec 2026 10:08:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796119738;
+	bh=iQvgJk4lTS+uzDzBtxJF9kDzwD7GDDG/0plxpYo9sBY=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=bGdcBFi3KZRVdJuDzDy/zQUCj1XH8Ea2IByoGjx/wVs1dpCrObBMlxqJz9YfQUpvU
+	 ZppVIvE+158M937AaLH5EZAnLH7eauc1tsSHl8xG0XSj8PqqtcgViFe3/Ft4pyrRdG
+	 OlEaU4eMEVhRnKPTtfL2sziYnQLrOyCTzw95g1kl2lJcCOL3ZXz8qDgazTzg5EzYdE
+	 SD0gn+gVsspYLLc0pTNJVtjUglbY90UuQLfrrXwnl1IcJ1UCcTHDdGKuw+kflmbo9a
+	 9fin5qqwmr6yNm/4RricgVjJGFnm2bWAMTAyXqdwvTa1P+NLP/Bt3+X3mnFhy0vnZv
+	 UpO7XhJongzLg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A74E94EC9E;
+	Tue,  1 Dec 2026 10:08:47 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Tue, 01 Dec 2026 10:08:48 +0000
+Subject: [PATCH] PM / devfreq: passive: Use the parent's frequency in
+ update_devfreq()
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -115,77 +83,135 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 5/5] arm64: dts: qcom: sm7225-fairphone-fp4: Add
- battery temperature node
-To: Luca Weiss <luca.weiss@fairphone.com>,
-        Jonathan Cameron
- <jic23@kernel.org>,
-        David Lechner <dlechner@baylibre.com>,
-        =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
-        Andy Shevchenko <andy@kernel.org>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Laxman Dewangan <ldewangan@nvidia.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Hans de Goede <hansg@kernel.org>, Jens Reidel <adrian@mainlining.org>,
-        Casey Connolly <casey.connolly@linaro.org>,
-        Val Packett <val@packett.cool>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>
-Cc: ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-iio@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
-        devicetree@vger.kernel.org
-References: <20261113-bat-temp-adc-v3-0-743979a8fd90@fairphone.com>
- <20261113-bat-temp-adc-v3-5-743979a8fd90@fairphone.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261113-bat-temp-adc-v3-5-743979a8fd90@fairphone.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-devfreq-passive-freq0-v1-1-e5e770518abc@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw6CMBBG4Vchs2aSXgSir0JcVPirwwKxo40J4
+ d0tsvwW56ykSAKlS7VSQhaV51xg64qGR5jvYBmLyRnXWusNj8gx4cVLUJUM3mG4a73z9hTOPjZ
+ U2iUhyvf/7a+H9XObMLz3GW3bDwT9kvJ5AAAA
+X-Change-ID: 20261130-devfreq-passive-freq0-7632314a93f5
+To: MyungJoo Ham <myungjoo.ham@samsung.com>, 
+ Kyungmin Park <kyungmin.park@samsung.com>, 
+ Chanwoo Choi <cw00.choi@samsung.com>
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796119727; l=3797;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=uB8Rd6gISPtJ/noBGvai63w1BSGasILNPze8lHpJk18=;
+ b=L2vfTQcKWvu9Kk2tBWDphXnb4u5KhMH/w8KYB1GKZac0+g9seUKgQQQpyePcRhTEm68bLZJyp
+ E3dcytiViJBAB+jiJNzC8qnEbv0UD4Tv+3x1aWzEqicNGg5ZOZeCtkP
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: KWTE64ddt77fB6FPchgT5C7ryX0qkp7W
-X-Proofpoint-GUID: KWTE64ddt77fB6FPchgT5C7ryX0qkp7W
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA0MCBTYWx0ZWRfX57vycFWFfEQ3
- B0by4CSJu3VHERgIfxbZIpvXlQrrIPCnD9wIfMfdZK8PwSRGLWwM8EdQxTnPWIXZcoN4W2TsbB4
- QB1chpiVbZq65mtdzkfj8P7Ket50Cl9AP6QiAP4n5lY4dMO6gghzIYAZYsZecokjGQcHV0TmyfD
- /okp1m+Xc/yC89o5fFZ7nhwC76kk3ugWEhLzqaZKc8LxupBDE5dIEaxxycI3KmYUBbmGe3ZABPc
- aWgM8wNoiLfPu58egbDkEnCcUufYAnN8RZafBrJuR8b4zSwB20ySMaeQ/KWEJbqhRnPnxEFrKwe
- rEWVQMNGdEbogXeQ3d1AwrPKqr3wH6QhilSpqDt6swPbmyIGBX6xjpp/+MVsafcbuwguAUODNN7
- +iuGJiwOuctkWJhcDFPuOBb6FcHcRNmM6ePxQxBQbQYi0TxxVdmcsydzRHbmXV0RJYVFbd+el1I
- KPhkUWeA8mOfEe7zpDA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA0MCBTYWx0ZWRfXzS6HE3fqFU/F
- 2lywv2gh65ephwrgLhVLBuoIWCWAUZ50KnxdnOr6F54TdWXCL41XWXsjhGjzf1q8wpEY6OBhzRJ
- AjFC0ss6qeJLH5hOaXY2xG+N4GeOAr0=
-X-Authority-Analysis: v=2.4 cv=O5ysLx9W c=1 sm=1 tr=0 ts=6b0e9c95 cx=c_pps
- a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=6H0WHjuAAAAA:8 a=EUspDBNiAAAA:8 a=lHOzC1Qmorwl0DmwTLYA:9 a=QEXdDO2ut3YA:10
- a=gYDTvv6II1OnSo0itH1n:22 a=Soq9LBFxuPC4vsCAQt-j:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 malwarescore=0 phishscore=0 lowpriorityscore=0 bulkscore=0
- priorityscore=1501 adultscore=0 impostorscore=0 spamscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010040
 
-On 11/13/26 4:56 PM, Luca Weiss wrote:
-> Add a generic-adc-thermal node to convert the voltage read by the
-> battery temperature ADC into degree Celsius using the provided lookup
-> table.
-> 
-> This will later be used as input for the fuel gauge node (QGauge on the
-> PM7250B).
-> 
-> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
-> ---
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+update_devfreq() calls the passive governor with freq 0, so a PM QoS,
+sysfs min/max or OPP change on a passive device with a devfreq parent
+sets it as if the parent ran at its lowest OPP.
 
-Konrad
+Remember the parent's frequency from its transition notifier and use
+it when freq is 0.
+
+Fixes: 996133119f57 ("PM / devfreq: Add new passive governor")
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+KUnit, qemu arm64 (KASAN, lockdep): a QoS change keeps the child at the
+parent's frequency; unpatched it drops to the lowest OPP. No hardware test.
+
+Claude (Anthropic) wrote the code and commit message; I reviewed both.
+---
+ drivers/devfreq/governor_passive.c | 22 ++++++++++++++++++++--
+ include/linux/devfreq.h            |  2 ++
+ 2 files changed, 22 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/devfreq/governor_passive.c b/drivers/devfreq/governor_passive.c
+index d7feecd900f1..b0d2c788c29e 100644
+--- a/drivers/devfreq/governor_passive.c
++++ b/drivers/devfreq/governor_passive.c
+@@ -161,6 +161,10 @@ static int get_target_freq_with_devfreq(struct devfreq *devfreq,
+ 	unsigned long child_freq = ULONG_MAX;
+ 	int i, count;
+ 
++	/* update_devfreq() passes 0 */
++	if (!*freq)
++		*freq = p_data->parent_freq;
++
+ 	/* Get target freq via required opps */
+ 	child_freq = get_target_freq_by_required_opp(parent_devfreq->dev.parent,
+ 						parent_devfreq->opp_table,
+@@ -372,11 +376,14 @@ static int devfreq_passive_notifier_call(struct notifier_block *nb,
+ 	mutex_lock_nested(&devfreq->lock, SINGLE_DEPTH_NESTING);
+ 	switch (event) {
+ 	case DEVFREQ_PRECHANGE:
+-		if (parent->previous_freq > freq)
++		if (parent->previous_freq > freq) {
++			data->parent_freq = freq;
+ 			ret = devfreq_update_target(devfreq, freq);
++		}
+ 
+ 		break;
+ 	case DEVFREQ_POSTCHANGE:
++		data->parent_freq = freq;
+ 		if (parent->previous_freq < freq)
+ 			ret = devfreq_update_target(devfreq, freq);
+ 		break;
+@@ -406,12 +413,23 @@ static int devfreq_passive_register_notifier(struct devfreq *devfreq)
+ 			= (struct devfreq_passive_data *)devfreq->data;
+ 	struct devfreq *parent = (struct devfreq *)p_data->parent;
+ 	struct notifier_block *nb = &p_data->nb;
++	int ret;
+ 
+ 	if (!parent)
+ 		return -EPROBE_DEFER;
+ 
+ 	nb->notifier_call = devfreq_passive_notifier_call;
+-	return devfreq_register_notifier(parent, nb, DEVFREQ_TRANSITION_NOTIFIER);
++	ret = devfreq_register_notifier(parent, nb, DEVFREQ_TRANSITION_NOTIFIER);
++	if (ret)
++		return ret;
++
++	mutex_lock(&parent->lock);
++	mutex_lock_nested(&devfreq->lock, SINGLE_DEPTH_NESTING);
++	p_data->parent_freq = parent->previous_freq;
++	mutex_unlock(&devfreq->lock);
++	mutex_unlock(&parent->lock);
++
++	return 0;
+ }
+ 
+ static int devfreq_passive_event_handler(struct devfreq *devfreq,
+diff --git a/include/linux/devfreq.h b/include/linux/devfreq.h
+index 809ef29b9af5..df53adda9951 100644
+--- a/include/linux/devfreq.h
++++ b/include/linux/devfreq.h
+@@ -322,6 +322,7 @@ enum devfreq_parent_dev_type {
+  * @nb:			the notifier block for DEVFREQ_TRANSITION_NOTIFIER or
+  *			CPUFREQ_TRANSITION_NOTIFIER list.
+  * @cpu_data_list:	the list of cpu frequency data for all cpufreq_policy.
++ * @parent_freq:	the last frequency of the parent devfreq device.
+  *
+  * The devfreq_passive_data have to set the devfreq instance of parent
+  * device with governors except for the passive governor. But, don't need to
+@@ -342,6 +343,7 @@ struct devfreq_passive_data {
+ 	struct devfreq *this;
+ 	struct notifier_block nb;
+ 	struct list_head cpu_data_list;
++	unsigned long parent_freq;
+ };
+ 
+ #if !defined(CONFIG_PM_DEVFREQ)
+
+---
+base-commit: e7c25197980f6edcf38a8167996eb4626a0a5c0d
+change-id: 20261130-devfreq-passive-freq0-7632314a93f5
+
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
+
+
