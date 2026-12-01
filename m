@@ -1,55 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796134108;
-	b=U1wbQnyjBhv0cnqrXu4H+Vu74tqoU6JTySMRx1iZHV1QBvFkT47xSl460ANKnL8u+Ens
-	 6sajubv+D/RKUUTpLOcrNks/L/MKYiai2oHYg8EpFE3QAwz7qcGaQkvdEwDglP52C2FVW
-	 JR3AUZv9+8TyBsbKAhLV25x7knAPyzDUPzCHP+pPnPhQxbMbidfTrHkPaZzCiH1FRhYIS
-	 JcbulQzoFMMI5DEee0KO0bWmi980jhHqTkbNjcbX5edUvhgxFJ05KfKVA5Cn/LQ5gC5q+
-	 MIVWh5X5MiTwe0F3+V37QwSWho2tsO2lbQcnB4TpcYlpbEQUsEorpBPPP6h3NnDnLcw==
+	t=1796134491;
+	b=oMs2ISkLpfR/z6xw6reKh4fWo4L6jVRmlQ6aBs+n9kNNZ8uySWdckyltKfv1N9zbRBlH
+	 U+joZufmf9pQSvgU/VmBni/dkV98G0Sku1vL+21igQpDkHVlP0aQflzA4O6kkAFMzywtN
+	 kssvEf5VNGuC+l6XD9rDwM4FqbyIHfC0nWb8xc14LNC5V4ztK+dWCwrhbREeH75nt+v1M
+	 yMspI6XT6mgcYvsEPPq0HXKpov3jzbvI1+4xQbdVYb4RehZ9D1oDtVRXEIvPTSDhgf3SM
+	 o0rbojCRGrhK+2YbrJSX2L6a5wvoUMKgWGbIina7JnsNHSvuCZMAt6f9s4lLFS+9tdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134108;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=sh6WxaCpoL4px38WpzEVYliH164d+Qnx9VFUunqnjfI=;
-	b=wzlvYe0f4h7oeSDs12udtYOKtgdl2DsNrP/KmL8mEYrFDMQSXcm68iA5F6fAYn643dAJ
-	 cHIkQi3PLN+8x79wIlfrgThQqyaV92B6wnslUoBsVFyIu0Vhlo0kJ+55RC7lEK9beqQBk
-	 ORmUKVXlY6x0XCDWRU/uLs8AovtzdYq0laJUArThb2tug5DUooLZsvXVdiIatRP6RYZWv
-	 VVBsCJT3Dzc4KsnkMKpkbU5kOb5loXTNFxXe3oqIRmzNtBImNTG/6zuknN+0he/DuhFM7
-	 9IjONS9rP0FUI1yxHV2rNG83g+pFFQzqubpPWR3aMZ2TKXiNySc4BrjY8Bj0rT2pskA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134491;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type:
+	 Content-ID;
+	bh=WwAUhm+IRc1jUMvnwQHDI1cMtaSeM3WJslnES59wMmQ=;
+	b=PMttnD+ZIgI2M2UoTMzHzcK3ijf1WO6+Xc7zoi9sPeo/ag8jDerjKOPxS1+6pu0iJtz9
+	 1RZk64ZaFpWdllU0ci+y75jQqBSP5jr3cTCdqccYEicrr5UDEzsHbs/V7oWtqQaaE403R
+	 fc79hW/QbkUl4jdg7ktq8lzq5gOfeZJ1tAtYdL9UZ6PGyqGdVyrbzVPt124Qq0xbv9hlS
+	 CqEqMNGxFk1os2dF/qwXpPnocgkfGHRi6i6jmg5XWEKZWX8sCs2jKaXRo5K5eEBjQFIWk
+	 qbtlukqLQJyJ2aCYsjtOBmN8p8RIVfV8syr+p6WP1ll1Q7k5RgPVGV9wP64L22i0fQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rq66H1sz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e8NvQxPY;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10F84606A31A
-	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 14:08:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B26CE606A31A;
+	Tue,  1 Dec 2026 14:14:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B26CE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rq66H1sz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EDC91F0089B
-	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 14:08:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796134107;
-	bh=sh6WxaCpoL4px38WpzEVYliH164d+Qnx9VFUunqnjfI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Rq66H1sz/X0E9is7wzF/NTJ0W54v2qhiNEpEq6EFy+fmEinPF8d0XnjdwPCqrukEj
-	 UFMuaAfoSzfpzrh6rfhVdv9WFw4ZKo3kUjdXFvoi5sezpDmp2KewT5qN0DzdkgtIcE
-	 w/1ytw5zqFPf2PvTPxiw6bdxfQWi/CYNgtODQYMz+OSpMd/Uymdfr7AQUc0ufUF03+
-	 WHooGSJ3Y1IDPviuxtk4gVxebCj7NdGO76wVJcN6kBxm097bHGGUdDDg5X36rAnyGi
-	 uR4Bk/WRWVp+d+2cmNxwtgg06bxuZtHC+MiL+P3uFa6ta8BnEq9flA/kPpKABzIFCW
-	 FokD2nLVVk3/w==
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c126f80426so11077570e87.1
-        for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 06:08:27 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHfZaoLkJygwZwAmLaBPSZphEoojXB/NdXoLbpaqNBEraRihonmcyn0iyUSutaTdTw0H6vU+xH+4w==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9TSfT8eyXbxlwkNAmwD1Ny3yfYvgnTyIqgHTOeEJLWC++hgESn
-	7eo44ddeJAU2Id8ZmiQzvA2YaDmq1ssGmFoxr5QtrOSpXX9+XIY04yZBdZEYMWqtj1Bu2LfPF9j
-	5jFSl1xEiT4t2JRMMQDlBlC//X3vnAno=
-X-Received: by 2002:a05:6512:ac6:b0:5c3:3ec5:8ebc with SMTP id
- 2adb3069b0e04-5c33ec590acmr3924937e87.49.1796134105970; Tue, 01 Dec 2026
- 06:08:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e8NvQxPY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796134491; x=1827670491;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version:content-id;
+  bh=WwAUhm+IRc1jUMvnwQHDI1cMtaSeM3WJslnES59wMmQ=;
+  b=e8NvQxPYvem+JN40gjGdX8ZlE8AyxtkdboKiDGk5zrcRAXpkWRRi9pwL
+   g3y6oy5jO812Feuby7jmjFbu8zYi3VR6Iv9ZShaaTXKx+kJaw8KSmb3Sw
+   Fh/fS1dx7O7dmikTm1mEGUsZ+Z7mINRoSFPHJWcCqlp6wLK8gGyBJ8X1/
+   8GgkO9uERu5G0gHe30ms928j/0Tv7J7k+5LsHVRmqzSsg1dcTk1cZ7ryZ
+   RfSbAq+JH+fMzWiDPtd1VlLKmuRTmWW3xxd5FzbJ6d8eB02sMUH11OIo9
+   6LvGQN3aOaIk/eqvS5H2xOmzISGDIvPJl4GX4uV4GbShMW31v2igWQ8yJ
+   g==;
+X-CSE-ConnectionGUID: p/wMAiYZSdaf3xRplA9N9Q==
+X-CSE-MsgGUID: 46FTaXYjRGSGMayNCt/wxQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5018407"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="5018407"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:14:50 -0800
+X-CSE-ConnectionGUID: LySz4ls3QdORnOmyCYOhRw==
+X-CSE-MsgGUID: 675aGhqPQMyhwEgDg+CGUw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13543436"
+Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:14:47 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Tue, 1 Dec 2026 16:14:43 +0200 (EET)
+To: Armin Wolf <W_Armin@gmx.de>
+cc: Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org, 
+    LKML <linux-kernel@vger.kernel.org>, bifangknt@qq.com, 
+    nicokessler@icloud.com, sre@kernel.org, linux-pm@vger.kernel.org, 
+    wse@tuxedocomputers.com
+Subject: Re: [PATCH v2 1/9] power: supply: core: Add
+ power_supply_has_property_direct()
+In-Reply-To: <b9f85ed2-0075-4951-ab5d-69b17a220d2a@gmx.de>
+Message-ID: <ce521af1-511f-d158-1055-b5bc5f276db5@linux.intel.com>
+References: <20261110165318.631010-1-W_Armin@gmx.de> <20261110165318.631010-2-W_Armin@gmx.de> <1bea8907-a958-0f4c-3340-f7b0bde58435@linux.intel.com> <b9f85ed2-0075-4951-ab5d-69b17a220d2a@gmx.de>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,181 +82,101 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <5129504.GXAFRqVoOG@rafael.j.wysocki> <3453261.aeNJFYEL58@rafael.j.wysocki>
- <CAPx+jO9=yQqQJ0BA-Yu6iNDqN0+b+NY1x18aJJ6VL3z9fYrKuw@mail.gmail.com>
- <CAJZ5v0hHX=Hoo2+0v6tqXaN0zwhtVQAyw0V4gGDBpbgWW_HgvA@mail.gmail.com>
- <CAJZ5v0hXKK0ACrA43hpQQ=d+WP5BDNECzctxUxMQyPbrE=yAqw@mail.gmail.com> <aw4WwwCvh_cbkKpu@google.com>
-In-Reply-To: <aw4WwwCvh_cbkKpu@google.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Tue, 1 Dec 2026 15:08:13 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0hdk=zaiJw-kWZ0v6CdJJy=C2JOv4-Jojz6dNwXZ0hbhQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pgTNh1UUM3lsHAmNeKG8m_ZA0-pgCXtkzGuUjqvSiVLcZo9X8f5_kABek
-Message-ID: <CAJZ5v0hdk=zaiJw-kWZ0v6CdJJy=C2JOv4-Jojz6dNwXZ0hbhQ@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] PM: runtime: Call rpm_idle() in rpm_resume() for
- active devices
-To: Brian Norris <briannorris@chromium.org>
-Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, Ulf Hansson <ulf.hansson@oss.qualcomm.com>, 
-	Linux PM <linux-pm@vger.kernel.org>, Alan Stern <stern@rowland.harvard.edu>, 
-	Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Linux Driver Core Development <driver-core@lists.linux.dev>, Javen Xu <javen_xu@realsil.com.cn>, 
-	Andrew Lunn <andrew@lunn.ch>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/mixed; BOUNDARY="8323328-1032315467-1796134223=:1168"
+Content-ID: <dd9c2d22-03fc-741d-edc5-3cbe1e4c14d3@linux.intel.com>
 
-On Tue, Dec 1, 2026 at 1:37=E2=80=AFAM Brian Norris <briannorris@chromium.o=
-rg> wrote:
->
-> + CC Javen Xu, Andrew Lunn for r8169
->
-> On Mon, Nov 30, 2026 at 08:25:22PM +0100, Rafael J. Wysocki (Intel) wrote=
-:
-> > On Mon, Nov 30, 2026 at 6:24=E2=80=AFPM Rafael J. Wysocki (Intel)
-> > <rafael@kernel.org> wrote:
-> > >
-> > > On Mon, Nov 30, 2026 at 6:08=E2=80=AFPM Ulf Hansson
-> > > <ulf.hansson@oss.qualcomm.com> wrote:
-> > > >
-> > > > On Mon, Nov 30, 2026 at 4:08=E2=80=AFPM Rafael J. Wysocki <rafael@k=
-ernel.org> wrote:
->
-> > > > > Address this by rearranging rpm_resume() to call rpm_idle() also =
-if the
-> > > > > device was already active and drop the direct last_busy update ca=
-rried
-> > > > > out in that case as it is not necessary any more because rpm_idle=
-()
-> > > > > updates last_busy.  Also make the rpm_resume() kerneldoc comment =
-match
-> > > > > the new code flow.
-> > > >
-> > > > While I in principle agree with the change, I am slightly worried
-> > > > about users that call pm_runtime_resume() and who call pm_runtime_g=
-et*
-> > > > quite soon after. I can tell if this is a common behaviour, but I a=
-m
-> > > > sure I have seen something like that.
->
-> This can also be pm_request_resume(), for the record.
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-Yes, it can.
+--8323328-1032315467-1796134223=:1168
+Content-Type: text/plain; CHARSET=ISO-8859-15
+Content-Transfer-Encoding: QUOTED-PRINTABLE
+Content-ID: <0973fb76-287e-8374-4efa-01eaa61f4e84@linux.intel.com>
 
-> >
-> > Out of curiosity, where have you seen it?
-> >
-> > There are not too many direct callers of pm_runtime_resume() in the
-> > tree and the majority of them don't do anything like this AFAICS.
->
-> I'm not quite sure about the particular pattern Ulf mentions, but I see
-> lots of sketchy code the more I look.
->
-> e.g., the dedicated wakeirq stuff here makes me scratch my head some:
->
->   56f487c78015 PM / Runtime: Update last_busy in rpm_resume
->   4990d4fe327b PM / Wakeirq: Add automated device wake IRQ handling
->
-> Commit 56f487c78015 seems to suggest it's relying on a non-zero
-> autosuspend delay to avoid problems. (Very sketchy IMO.) I can't tell if
-> those are actual functional problems, or if that was just a suboptimal
-> behavior / performance problem.
+On Tue, 1 Dec 2026, Armin Wolf wrote:
 
-Wakeup IRQs are a special case to some extent because they occur
-during system suspend-resume while runtime PM is disabled anyway and
-their role is mostly to wake up the system as a whole rather than to
-wake up a specific device.
+> Am 01.12.26 um 13:29 schrieb Ilpo J=E4rvinen:
+> > On Tue, 10 Nov 2026, Armin Wolf wrote:
+> >=20
+> > > Providers of power supply extensions might want to check if a given
+> > > power supply supports a given property in order to select a suitable
+> > > extension to load.
+> > >=20
+> > > Add power_supply_has_property_direct() to enable such use cases.
+> > >=20
+> > > Signed-off-by: Armin Wolf <W_Armin@gmx.de>
+> > > ---
+> > >   drivers/power/supply/power_supply_core.c | 26 ++++++++++++++++++++-=
+---
+> > >   include/linux/power_supply.h             |  1 +
+> > >   2 files changed, 23 insertions(+), 4 deletions(-)
+> > >=20
+> > > diff --git a/drivers/power/supply/power_supply_core.c
+> > > b/drivers/power/supply/power_supply_core.c
+> > > index 1cc203f2780b..75b53aec5db4 100644
+> > > --- a/drivers/power/supply/power_supply_core.c
+> > > +++ b/drivers/power/supply/power_supply_core.c
+> > > @@ -1367,17 +1367,35 @@ bool power_supply_ext_has_property(const stru=
+ct
+> > > power_supply_ext *psy_ext,
+> > >   =09return false;
+> > >   }
+> > >   -bool power_supply_has_property(struct power_supply *psy,
+> > > -=09=09=09       enum power_supply_property psp)
+> > > +/**
+> > > + * power_supply_has_property_direct - Check if a power supply proper=
+ty
+> > > exists without checking
+> > > + *=09=09=09=09      for extensions
+> > > + * @psy: The power supply
+> > > + * @psp: The power supply property to check
+> > > + *
+> > > + * Check if a given power supply support a given power supply proper=
+ty
+> > > without taking into account
+> > > + * any power supply extesions registered on said power supply. This =
+is
+> > > mostly useful for determining
+> > > + * if a power supply extension should be registered for the power su=
+pply
+> > > or not.
+> >=20
+> > Please fix the minor errors mentioned by sashiko.
+> >=20
+> > It would save me some time if you'd proactively look at sashiko's
+> > reports for your own work and fix obvious findings without me having to
+> > specifically ask for that. It's much more useful way to spend time when
+> > than pinging me. ;-)
+> >=20
+> > I'd also prefer the comment is limited to 80 chars.
+> >=20
+> > For the entire series once this is fixed:
+> >=20
+> > Reviewed-by: Ilpo J=E4rvinen <ilpo.jarvinen@linux.intel.com>
+> >=20
+>=20
+> Sorry for wasting your time, i assumed that complains from Sashiko are
+> delivered via mail. It seems that only some mailing list have this, so
+> i wrongly thought that everything was fine :/
 
-There are also other places where pm_runtime_resume() is called in
-response to a device wakeup signal, but those cases rely on the
-.runtime_resume() callback to recognize whether or not the wakeup was
-genuine and do something to prevent the device from suspending again.
+It's a balancing act. Auto-sending reports is not currentlt enabled=20
+because I don't want newcomers to face massive reports about pre-existing=
+=20
+issues. I've considered asking this to be changed because sashiko has=20
+gotten significant better in not reporting gazillions of old issues for=20
+every patch (many of which are low value anyway relating to rollback and=20
+remove corner cases).=20
 
-Resuming a device without taking a reference to it doesn't guarantee
-anything in any case because user space may toggle power/control to
-"on" and back to "auto" at any time which will at least start an
-autosuspend timer for the device.  This way or another, rpm_suspend()
-may run for the given device at any time and if it is not actively
-prevented from suspending the device, it will do that.
+We have lots of first time submitters compared to other areas as there are=
+=20
+plenty of devices we cannot test ourselves and having them fight with an=20
+AI review bot that never tires in finding more and more pre-existing=20
+issues might quickly become counterproductive.
 
-> Or maybe some Intel soundwire / intel_component_probe() (with
-> comments!)? And there's a lot of similar-looking code elsewhere in
-> sound/.
->
-> t7xx_mode_store() (drivers/net/wwan/t7xx/t7xx_pci.c) looks buggy too.
->
-> I think those tend to use autosuspend delays. But see below.
->
-> > > Did you check?
-> > >
-> > > I don't know how many of them there are, if that's what you're asking=
-,
-> > > but they should at least use an autosuspend delay.
->
-> Even autosuspend delay is risky, as that's just asking for a race
-> condition. Any such users need refcounts, or proper failsafes in
-> .runtime_idle()/.runtime_suspend(). And it's quite subtle to get the
-> non-refcount approaches correct.
->
-> There are some strange ones that I pointed out here:
->
-> https://lore.kernel.org/all/aweHkBnEGG5f8veE@google.com/
->
->     drivers/net/ethernet/intel/e1000e/netdev.c
->     drivers/net/ethernet/intel/igb/igb_main.c
->     drivers/net/ethernet/intel/igc/igc_main.c
->
-> I think they're functionally correct (due to .runtime_idle()
-> safeguards), even if strange.
+> I will fix any findings and send a v3 series.
 
-Yes, they are, AFAICS.
+Thanks.
 
-> But drivers/net/ethernet/realtek/r8169_main.c is a similar one, that I
-> believe is functionally wrong today, and possibly made worse with your
-> patch.
->
-> Specifically, see:
->
->   phylink_link_up -> rtl_mac_link_up() -> pm_request_resume()
->
-> In that context, netif_carrier_on() has not yet run, and so
-> rtl8169_runtime_idle() may still rearm its suspend timer
-> (pm_schedule_suspend()). Because rtl8169_runtime_suspend() does *not*
-> recheck netif_carrier_ok(), this means that 10 seconds later, we may
-> runtime-suspend an active link.
-
-That's correct.
-
-> I believe this technically regressed with commit 8a3c76523e44 ("r8169:
-> add support for phylink"), where the calling conditions for
-> pm_request_resume() changed.
->
-> I'm no netdev / phylink expert, but it feels like maybe the driver
-> should be doing get()/put() in .mac_link_{up,down}(), rather than
-> relying only on carefully crafted .runtime_idle() + pm_request_resume().
-
-I agree.
-
-> > > Also note that if the initial pm_runtime_resume() resumes the device
-> > > and there is no autosuspend delay, it will suspend immediately even
-> > > without this change.
-> > >
-> > > > Anyway, for these cases we may end up doing an unnecessary round of
-> > > > suspend/resume of the device. Maybe not a big deal, but something t=
-hat
-> > > > could have a negative impact on probing/boot.
->
-> If it's "only" unnecessary suspend/resume, I think we could live with
-> it, or patch them up later. I'm a bit more worried about all the
-> functional bugs hiding around the tree.
->
-> > > If this adversely affects anyone, I'd like to understand why and help
-> > > them to do the right thing because they are probably doing something
-> > > super-fragile that works incidentally.
-> > >
-> > > To me, consistency in the core is more important than preserving the
-> > > existing behavior to support such fragile cases.
->
-> I agree, I think anything that's noticing this change is at best fragile
-> and probably buggy. It's probably worth making sure we don't completely
-> break obvious stuff, but I don't think we can maintain every fragile
-> thing that exists today.
-
-Right.
+--=20
+ i.
+--8323328-1032315467-1796134223=:1168--
