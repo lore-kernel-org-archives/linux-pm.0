@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796085195;
-	b=VvXP1KZGLZYS7EPGvq9yeIKNv/gfiGpXjvgMonk+Yi1ExachOk4BWLohd6fwvZw4z5/f
-	 ywJJWS+z4hvAFhhtKeE4WKCDap+zfISnwBkcPtXoyKIi6xyFJFhERNJC64i8Zrb3DjDM1
-	 O3dLFnqa0W6HbTYxyWlfa4PMJ5BDnbQSrskV6/I5x2+vfHBm7RTZLDCnKMquWjN5oEhpp
-	 XHuFzli2Vgz6MneHxCmGBe3EImHpf7kPio9tL4NRmQDievtyrO4C7XZ6rxNjO/chZXcci
-	 KvOqkmrPZ7Jp8/ISwovq9XPGAvcEAmAa935Zv4ldqO+Uquun6pDGvWCICN/0HIu0nQw==
+	b=scpyJ3MSFu2zIfWbAl9smtmclVKbvOk4kKovGfAgL1kRwvqCqQoEtRUpVTOxJh/O+urN
+	 lgAyzOgdqwteWZFi9MipRFoeJHA9HKVO5MzxG9CVnpfPUsSgZN1tXJDmSx1NhEL/C12r9
+	 px9ZqEdanIJhxL8ibaH2gevdgBorc3paE48EXTFJs/f/geWmmI0Njj5Rv0AirMtv3mEEZ
+	 VFod7cuiUiNu6rS0PA+Pv4NxEyR3KZGTqHriJfe1IaIXx/J6EymWG4JmCTqZHcCHZh+jS
+	 uD7IvZa9gjyjcuHxep7UIdJv7YwZp8vJQCs1cXHviNAXYo99O38N9PP4i84DbUb7Pgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796085195;
 	h=Received:Received:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=pdts0JRboewCXss3d+Qxx5r6LM32ZuGvsLkAPEOtlxo=;
-	b=yTo3PUhaCKKlUzGOoi70AViUkqJp2m9qjI6LnN5k/AqgCPh5/k2Ohu+q42AkoQUl+W7x
-	 4ryBJyGxcHtmtjA+dT9HmP/StZ7aZzm1zgkQIx44Midxx5RQCJ3UVqPVeNebm3HORbG7P
-	 783R9UgR5/ihlBdCTrE6EHhwDQML8grRX1VNzghnH33GmaNy/iKvSOEi2qocnrZiaBu3j
-	 7KW7uvZAxRaXqSkM6BzBFmTwh3P4MS4aUnsrQTihBjKGQ9EIbG7ii7szGuJ/019zPNj0y
-	 2fh6/ZyIz2yWd3yv9T+OApYqq+4Dtgfq3FcF4BWkT9exkxZJ+U/kBBvTn1Um2NdTW2w==
+	bh=USmCpVNkNnszI0m2wfaTWbJfaWVt7TwGxXfEaKDBowk=;
+	b=rzBvxzfL6TfPWMuTE1A0hKPrr1KfJ358EMGD4IvqDSKM74YfPw+nLew2OVAM68q/v/ak
+	 utMqJQtY8U+nRt2CQDzeq25iJVgmbXqVwM8cutS6uBVj5kR7p8mJjSL1GaVHKX8/1Q0y7
+	 taIfcL/Go1RL/XP4y//ihb6TVj2HKpUn8b0AgiF0JiX1/HboY8C849q2BoEqdb/qmxDNa
+	 Fu7+lK4Z03k6JGYOXC9qKnnPUdbnzCaDzoyyBXkCbqN8E4S2QSyoRmgnTWc0rnw8/wdiJ
+	 1FNrpAdk2hrs7xuJMRmIBxgnL5/EHzq09We31P5nRmQpdW0oMfJVLAWJpUB3hSmvqtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAB8C606A320;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAB02606A31A;
 	Tue,  1 Dec 2026 00:33:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77BA91F00893;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7035A1F000C1;
 	Tue,  1 Dec 2026 00:33:14 +0000 (UTC)
 Received: by venus (Postfix, from userid 1000)
-	id 1FA5D180BB6; Tue, 01 Dec 2026 01:33:12 +0100 (CET)
+	id 24ED4180BB7; Tue, 01 Dec 2026 01:33:12 +0100 (CET)
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: linux-rockchip@lists.infradead.org, 
- Chris Morgan <macroalpha82@gmail.com>
-Cc: mfd@lists.linux.dev, linux-pm@vger.kernel.org, maccraft123mc@gmail.com, 
- heiko@sntech.de, lee@kernel.org, sre@kernel.org, 
- Chris Morgan <macromorgan@hotmail.com>
-In-Reply-To: <20261111205627.56652-1-macroalpha82@gmail.com>
-References: <20261111205627.56652-1-macroalpha82@gmail.com>
-Subject: Re: [PATCH V4 0/7] Fix Incorrect State of Charge for RK817
-Message-Id: <179608519210.463519.8298119306445252901.b4-ty@b4>
+To: sre@kernel.org, 
+ John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+ linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261110023140.468-1-johnerasmusmari.geronimo@analog.com>
+References: <20261110023140.468-1-johnerasmusmari.geronimo@analog.com>
+Subject: Re: [PATCH v4 0/2] Add LT8491 driver
+Message-Id: <179608519214.463519.14282469093317359425.b4-ty@b4>
 Date: Tue, 01 Dec 2026 01:33:12 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
@@ -54,33 +54,24 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.16.0
 
 
-On Wed, 11 Nov 2026 14:56:20 -0600, Chris Morgan wrote:
-> From: Chris Morgan <macromorgan@hotmail.com>
+On Tue, 10 Nov 2026 10:31:38 +0800, John Erasmus Mari Geronimo wrote:
+> The LT8491 is a buck-boost switching regulator battery charger that
+> implements a constant-current constant-voltage (CCCV) charging profile.
 > 
-> Users of the popular firmware RockNIX had identified a few bugs with
-> accurately displaying the correct state of charge for RK817 battery
-> devices. With the help of one user analyzing the code with Claude
-> they were able to identify a few potential bugs along with potential
-> solutions which I was then able to verify. These bugs are as follows:
+> Changes since v3:
+> https://lore.kernel.org/all/20261029073012.1498-1-johnerasmusmari.geronimo@analog.com/
+>  - dt-bindings: add Krzysztof Kozlowski's Reviewed-by.
+>  - driver: set psy_cfg.fwnode so that the power supply gets a firmware
+>    node (sashiko-bot).
 > 
 > [...]
 
 Applied, thanks!
 
-[1/7] power: supply: rk817-charger: correct spelling of coulomb
-      commit: 125e04a94576b96988306d199d76f28ac4af8e93
-[2/7] power: supply: rk817-charger: Fix NVRAM SoC value
-      commit: 150cbcfec6632d24008b440dfc04dacb7979172e
-[3/7] power: supply: rk817-charger: simplify re-initializing coulomb counter
-      commit: 555e82a71a2835dcb7366e3b7f0e907ae9458580
-[4/7] power: supply: rk817-charger: Resolve boot state of charge from coulomb counter
-      commit: 174a9932104cafb7ee1a4742103a423724e4044b
-[5/7] power: supply: rk817-charger: Expose boot voltage and OCV values
-      commit: 5c9b3d51d372de17d06376757dba7e067f05b5f9
-[6/7] power: supply: rk817-charger: Clear SYS_CAN_SD reg by default
-      commit: 1db18194e9f2d2aa56158f12a0e0751ab8e69fc6
-[7/7] power: supply: rk817-charger: Clear full charge cal on resume
-      commit: 9bf363e543c976eef729c656b1a470750e6b5dd8
+[1/2] dt-bindings: power: supply: add adi,lt8491.yaml
+      commit: 6086bc27cfe93a24637a5e9f101c26a02f02758a
+[2/2] power: supply: add LT8491 battery charger driver
+      commit: 9a045d3274da8a3206c35bd0fb5c959c08115397
 
 Best regards,
 -- 
