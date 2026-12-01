@@ -1,95 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796199921;
-	b=NSTG9spGfrkceyaSjkk0eDuE6MNG60eHWSeEUVQ0tO7nAwcwjoLYk4RDk/rLDTRGhiNd
-	 bfDOExepCEspOUPVdwiUe079RIZXH4hPSLj7iM/9y91ygzQ5TqR3SkOO36Ll+QaxzbK7h
-	 XIPNg3THB1DIUM5sTT5z+FrVmMaxj2w0pfA9a0oObgdRQh5GKIKrkAYhhutmLLdh5byLd
-	 Asy01E9uOLK7a6x43BjNQc7O9jwasube26zUlQyTd8Vdk0kRMbl7pw8tpjL9QS980Rmh9
-	 ZafBbT152M2i5df0zK8f9TagHxkYQR72rPD5VEaMA6O/8cqtkP/MGeyUuSy/CUVUhVA==
+	t=1796200452;
+	b=xDqm+aZpOTusE5dFnfPkdu0so5vxk56bjhAXDko1dHYqlBOhHpwd/aaD88cAay7xtvT8
+	 BF2V93CkPtlxulkiMMo/veb+0fKvzemQNjjyFvT7yOu8BGDBbK+FvWskx4+qSFWKOsq2N
+	 fgQckjhrBaM6AWU2JQVY/CAx1/bG9QY0M/5+2U2TyadMxsxiMLcBAH+EuE6uO0MBTTU5O
+	 QVfKKcvxwv1cQi9JJrxqnZT5Wf56ryuaY9SHyME0/ZmrLPW36jpd9GBi3TaS6Yvf3TV9f
+	 0ChFL9pXY4LjtWdKraYRKES3D6jE5DW4+pV6bPp5OyxC+1FQh9xBJZwArRwbWKNA7qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796199921;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200452;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=XdoB7IhVOW0cRmcr3wZClAktDpGG2AUts3zJAD2syRw=;
-	b=Ol9B4YpRD7Ju6Rd5pxbco+1ZRs4NpIlq81yhFaYHAwRRx1XgFx4jegeyoHJR1+As1nRF
-	 55AR7X9hMLdJr6dAaE6zzkzjJ0ucXzPydK92E/mtEoe0kbgEtGrwZFi1sIWaBP2tMb7pR
-	 46TXYCJ9M1VIwukeRx/lc1yXA2g81AlejKa7FFwXD1jtSwzPpgT4i9CAwZwNXWxri5uJv
-	 3RgXapo/Pj0HITee56P9+dj5bYLosQRnhJSeIIDU0whsK6E1Xvhsv5gNc08iHyfQewKC+
-	 h70K02G2Seb17yiC8SDeyp2Iard4P/tn8LYk9SG69x/MaPvokcWUQq4QUG2bZGqkNFg==
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type;
+	bh=ywCdLt36Kli6u3HAYlPuEwPjr8pLahxWUnCiKAkHqWM=;
+	b=15qqgJl9+YpHvGU/dY+r45DLla1nJ3TDwB4tY5J+OL+EOzXYbvZoIDdLimuOkJzBEcnI
+	 uscfhfEY1ib+bb0/PVFChSTRFOLMqCAdx9gpAAj/TtDc/idalTb0fm35d1SWY4TEtpda3
+	 TPKQNglSkSmJ5rCe2hwMZpiJI1kUlNriR5RjT9BxKzwf1nYwzCAJxZ9qcg1RnJ/miBhC4
+	 7qxaDLm+mcyevCQ6AbcvtgpBYyJQYN8RoCaxzYY3U4J8ndJNyaD1UJpnQ6pm0TCHJ/YfA
+	 bnYXReKNV3yRU7sEKUUNDLQzil2kPx69iv+qgdnCIVipNABy5kaFfsyekiiNinEFAqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bTyMC6tH;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JqZwxQMm;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9637606A322
-	for <linux-pm@vger.kernel.org>; Wed,  2 Dec 2026 08:25:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9637606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D9A606A327
+	for <linux-pm@vger.kernel.org>; Wed,  2 Dec 2026 08:34:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80D9A606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bTyMC6tH
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-386d36ac055so1181577eec.3
-        for <linux-pm@vger.kernel.org>; Wed, 02 Dec 2026 00:25:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JqZwxQMm
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so102294145e9.3
+        for <linux-pm@vger.kernel.org>; Wed, 02 Dec 2026 00:34:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796199920; x=1796804720; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XdoB7IhVOW0cRmcr3wZClAktDpGG2AUts3zJAD2syRw=;
-        b=bTyMC6tH2SjiLlTl72akF20YVOviPEH289XkXg27vQKkdy0fe0QmRb+wqiuHYDqbLE
-         zURdXlCXmFpbE4VUDSlBgAtSc/AM+mxx6+9gKW/9quV9TBSyBsrQcdrjUKXAksjVtA+Q
-         hm4ZgGvrvsyY/BnLpshrgrsEDvswlad0r6GfkRSvt14r9ceZuIcxiwr4LtYowvLV37uK
-         Mh0K9C1n/8n+1I1Gf5q/u7GqdUCBOJvSNskovO5aqmYJC+xzcl7fXmjqGjg9TiSjuBFy
-         f3C0kvVsWhxBl4NlE/PXykO1x8FgooqNmE7T6qaEQqLkC0pGShKetXVdsz8Vr46L1/6r
-         B+1g==
+        d=gmail.com; s=20260707; t=1796200451; x=1796805251; darn=vger.kernel.org;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ywCdLt36Kli6u3HAYlPuEwPjr8pLahxWUnCiKAkHqWM=;
+        b=JqZwxQMmxoyg2eRSOM24aOghQy01q7INGAA7HqqWeP5GjzIoGRod9pLhQUQDNaf8cY
+         bhrxjw9IKOh6mhnzqNARpkuTzhc6eSjfSU75qz80mt20PlmI80wozVMR1EOshEiyn9GT
+         zY/BO7n3dfFpjI/LNI5P9PYr/NcCeU3u/km6tyPEx9ibEKL9gYDiXvikodPUWG4Dpj0y
+         jjwPpY2HWkdD3zPOGPBYGANdUx26mTzaYG9D8GCvCbo4c7SzZNzwU5FyE/Ei3iOSKsg+
+         nJ9Ao7jq1oEhQo/FuMOI2ldehWJoKHoLoS5pJf1BwOgl9/1r10+K9ecEfWlp7lwbv3ia
+         he5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796199920; x=1796804720;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XdoB7IhVOW0cRmcr3wZClAktDpGG2AUts3zJAD2syRw=;
-        b=OeIBUlzbvyeaNmThnJ6LzzROBdJlW6r0sN7QqrpDUWEbSFhzwHmnGfIzBoi0HarjEP
-         FycQR1hBIMQ2EF9viPBbqRsZlKczDxkYtqtiWF+IbMikU/0IXNjsyVTBQco2pfhpN3v6
-         ItgQFz7Zs+WTY+qrQqP2p1EfjPmcrPbNQCCDEe6Vl3H8LPvacKz5KqJBY9ASngifstk4
-         dqgU05oImQabQKQIzwkrXPMOr8xK3PwxhFu+0fAP97LInKwMTmuqbf3nfHEzlMo5HANF
-         PnXR/J1pCDv/mvFdhONpSFhgsks2sB3WPxnm3fqYw3ax+79Mew383LilFcluAOwT0+Si
-         A2JQ==
-X-Forwarded-Encrypted: i=1; AL+hErEMM3I1nzHaLaL4oKftiWUc/A8dQNH8NR6pf3O6po6Jj4pePR2GMCoy0TbiGtS5aXL1mvX6woES3g==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/gZqosINXh4iHIDH3Y9tAJi6bG+R14T8K88ZXTqvcRtH93Ya7d
-	77HZPnd4d0seVUjvvCqK7px1WNOIsxM6L85VvpwT7tKwJJOltYJHKQ6R
-X-Gm-Gg: AZFdTZfiDgO3+YCsUYSMN2/+8xAzhAlgDDkVB5gxIoamGlF4eATl7n2chA6s4Tp+6Sw
-	rsylxZiEV/cZYrw9PLAnaBWqEXsoitrT92bS2cmcXX7IbJ+pI+Drzc3GfmGQjTDGRfUnU4/+nEA
-	Lx5tP9TeZrP1YxVJWEFuHJjWnaGvhXZwM2/vWtNoiaZq1yQczIztokru6jXKqNvBLizxEg2mw8o
-	0ujugZCQRbxSydxzRVSa0F32wmRQh2c9N18UyQYCg4/ng3Tr8zNg7zhBxh4gt5kwBuOd7fQSbph
-	tjlgLiRyQ8ChM7MjYNE2WjzBmqXcyduAJOuZqv/Q8xQXvbsAZ5HU1xmjEUmkbo5nwqtVnSKvjiJ
-	mCTnUCU6QILfRtD3mHIO63mWafPsgsSbxhKiCdbG+nk9OYcjepLu6LsFy2HxULLeEdXqKjEA18S
-	nO2CMqko/FYPJ+WRyFuFAiWeLplMZPTBfba3KPLd/yUt9oQFwLsR/+nU/LvugpX2PDM7a08i5JL
-	t4c1DDGEEs4qrqPnZN0U9phw8x2z0VK0vjXPJPga0Glz45cfF38aWUqNidWgOJkvjWjjKPtzGdK
-	3OeKmkOOOkeF3j5WDd6qQ30NH5JuPNT71ZXsboDdlb+MWHTemTuuHO6Xmfqw5gHfRSocxDHSHZs
-	L3OOcs/QEoF3fvdKI9+PB5gD34uAnjkZdwPzd6rgLTtFeY2PMoX1eoDCbnKx9qgnga5dc6wFUe1
-	Dh5ctMoXCoi8LuLmkyYK9Qb7jusKBuVecZ7JwEIllpSBgutgVcRi6mbwsda8Xb8wZAZEgkDNLDS
-	3OU6DUbEFkMH/Y1TMqoIGw=
-X-Received: by 2002:a05:693c:20cf:20b0:386:c9b4:86e9 with SMTP id 5a478bee46e88-3872e1b7fb2mr3759296eec.2.1796199919592;
-        Wed, 02 Dec 2026 00:25:19 -0800 (PST)
-Received: from cachyos-aura ([106.222.179.191])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e99fdsm133649418eec.5.2026.12.02.00.25.15
+        d=1e100.net; s=20260707; t=1796200451; x=1796805251;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ywCdLt36Kli6u3HAYlPuEwPjr8pLahxWUnCiKAkHqWM=;
+        b=ghQ8tBlhFLcLzm/RSQDt6mtWM12bF6VL9I1DOM+2Hn/+88t+8xXnojO5Kb677tu5e6
+         MF+zwtOBzoTHY+R5qlKeTbj51MwSzUhIihE/m9VYeYw4A7kQ0ogVX0s+VVyNITx4v/h2
+         c3x5+bfnlhKRSiHOKpxWEHp+bxXBvhqPV75RHWYQhFvWUQeVRzCgwe2r+9FtdlB7H/92
+         c9+iss1NHJxIGHW3zZj7s1UM3EB3IqNyyA60LtIgFuDhlMFnVxPFHFTaOvcv78uCW/wv
+         YKHw5ELzRV8Tl11Cfu1vBGt8xOzaplwjxQpVpZ2/pWUzILuk/IOvSx53ZqvOt3b9ag49
+         adHA==
+X-Forwarded-Encrypted: i=1; AL+hErEX3IhhaJkW2/LAvLydWsxC03zhwPcXAzksKk8Zd+xnAQR7R0g935VraftLDX3FrEOUshguD8olXA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9PaVEKYIO0r0FznkYzwnqIkjom7SUY3/jmVDdsSXVKAHmqW+Id
+	lUzMWCW7kQdoOp8n7xLP4cT67iZ6XYtPZ8XBvrn/cyxQbLEiyZaArP4l
+X-Gm-Gg: AZFdTZemFZKI8WzNQOdQsEJzKD//s/2WUrWquq1Q9lIrg/GII9jam2bckdrdnALrr8M
+	vPbUvqUqAOhxulONriBfdcTIHCJHJvO9+lPdxRp+bTt0R1Ew3ozYE1ckhS3TkXHKmv0ZqeBLKne
+	qJrD4isyzqjpQMpb9p/O5LZ/g8uDo+svGgwwzprwJQxMS4oOmYofjKIwCZwhpzlf5n/2kuBQBlp
+	656SldJGDaCiixlQpHNcGWVOEnNGySKaG4VpfVAtcN5pZ9BD76vGUCXHhXpyDUUh7qj7CIH5Cay
+	FkG33MJZ1nEMVk2Gx484W1MBGo8jiRYxqyV711B3RxBpE6wTq/ERVfXPPddB5gpRiL5uOUeVFv/
+	Z3/P1RCYME7kXT1XEeY4ww9dib8xQbayOAM+kac5PrXfseOrkYoOuYgBMXIAu9zkJWdGrY+j88Q
+	RwPB048v9vJc0VqT+Fkwsl0wqucs/Y2NKyJM4g8F5PiRMyKXxF3jPCrywFKUAE/ltKa61YS/tzK
+	KMPr/J4xSlTjgh+FVXOY494FyIUYPP6cnNZ2dNdATChiHWC0SOExWpo15SYcecoA2OYZPCMLCzh
+	VdzAQQYdsdOvyQFPbGxP/zfm3uMszBKDtU/dQDdOcw==
+X-Received: by 2002:a05:600c:4f4b:b0:49f:fd2d:23c7 with SMTP id 5b1f17b1804b1-4bb888226c0mr975031545e9.27.1796200450706;
+        Wed, 02 Dec 2026 00:34:10 -0800 (PST)
+Received: from strix.localnet ([197.250.161.164])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b09bsm1994920495e9.4.2026.12.02.00.34.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 00:25:19 -0800 (PST)
-From: Navon John Lukose <navonjohnlukose@gmail.com>
-To: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>
-Cc: Christian Loehle <christian.loehle@arm.com>,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] cpuidle: teo: Keep the tick when intercepts predict a short idle period
-Date: Wed,  2 Dec 2026 13:55:11 +0530
-Message-ID: <20261202082511.1475746-1-navonjohnlukose@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Wed, 02 Dec 2026 00:34:09 -0800 (PST)
+From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
+To: Ulf Hansson <ulfh@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+ Alexandre Ghiti <alex@ghiti.fr>,
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>, spacemit@lists.linux.dev
+Cc: Icenowy Zheng <uwu@icenowy.me>, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+ spacemit@lists.linux.dev, Yixun Lan <dlan@kernel.org>
+Subject:
+ Re: [PATCH] pmdomain: core: connect consumer with supplier via device link
+Date: Tue, 01 Dec 2026 22:33:15 +0300
+Message-ID: <GeX11p9TRk6WFUNHgqnoWg@gmail.com>
+In-Reply-To: <20261112-01-pm-device-link-v1-1-8932e0862378@kernel.org>
+References: <20261112-01-pm-device-link-v1-1-8932e0862378@kernel.org>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -99,81 +101,88 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; boundary="nextPartwx_dF0mGRYetYMrdRe134g";
+ micalg="pgp-sha256"; protocol="application/pgp-signature"
 
-When the intercepts metrics make teo_select() pick a state shallower
-than the sleep length allows, the idle duration is expected to be below
-the target residency of the deeper state that was rejected. Whether or
-not to stop the tick is still decided from the sleep length though, so
-if the expected wakeup does not come, the CPU stays in the shallow state
-with the tick stopped until the next timer. Before commit 21d28cd2fa5f
-("cpuidle: teo: Do not call tick_nohz_get_sleep_length() upfront") the
-middle of the selected state's bin was used as the expected idle
-duration in that case, which kept the tick for shallow states.
+--nextPartwx_dF0mGRYetYMrdRe134g
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
+From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
+Date: Tue, 01 Dec 2026 22:33:15 +0300
+Message-ID: <GeX11p9TRk6WFUNHgqnoWg@gmail.com>
+In-Reply-To: <20261112-01-pm-device-link-v1-1-8932e0862378@kernel.org>
+References: <20261112-01-pm-device-link-v1-1-8932e0862378@kernel.org>
+MIME-Version: 1.0
 
-Cap duration_ns at the target residency of the shallowest state
-rejected because of intercepts before using it for the tick decision.
+Hi,
 
-On an Arrow Lake-H laptop (HZ=1000, intel_idle _CST states C1/C2/C3
-with target residencies of 1/381/3144 us), idle with the display off,
-psys power drops from 2.23 W to 1.16 W and package C10 residency rises
-from 38% to 57%. Over five loads waking a task every 1.5-3 ms, psys
-drops by 0.86 W on average, and for cross-CPU pipe wakeups every
-1.5-2 ms the p90 wakeup latency rises by 15-19 us.
+Am Donnerstag, 12. November 2026, 10:45:43 Ostafrikanische Zeit schrieb Yixun 
+Lan:
+> Connect downstream Power Domain consumer with the supplier through
+> the device link API, So when the pmdomain driver is unloaded or unbinded,
+> the consumer can be automatically notified and purged gracefully.
 
-Fixes: 21d28cd2fa5f ("cpuidle: teo: Do not call tick_nohz_get_sleep_length() upfront")
-Signed-off-by: Navon John Lukose <navonjohnlukose@gmail.com>
----
-Measured with teo.c built as a module on 7.3, stock and patched, in 8
-interleaved 100 s idle rounds and 6 interleaved rounds of each periodic
-load. menu gets 1.25 W and 67% PC10 at idle on the same machine.
+I ran into the same issue with the zx297520v3 pmdomain driver I submitted [0].
 
-C1 residencies longer than one tick go from 522-1398 to 1-4 per minute.
-C2 can still be entered with the tick stopped, because C3's target
-residency is above one tick and the pre-6.6 code stopped the tick there
-as well. That is where the remaining PC10 gap to menu comes from (PC6
-16% vs 2%).
+The issue happens when the pm domain device is an MFD child registered with 
+mfd_add_devices() and the #power-domain-cells rolled into the MFD parent's DTS 
+node. In this case from the DTS's point of view the provider is the MFD 
+parent, whereas the runtime provider is the MFD child.
 
- drivers/cpuidle/governors/teo.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Linking the consumer to the MFD child that actually provides the pmdomain 
+makes sure that the consumer gets unbound when the MFD child gets unbound.
 
-diff --git a/drivers/cpuidle/governors/teo.c b/drivers/cpuidle/governors/teo.c
-index 735894a1a7f..b8b8b58468c 100644
---- a/drivers/cpuidle/governors/teo.c
-+++ b/drivers/cpuidle/governors/teo.c
-@@ -319,6 +319,7 @@ static int teo_select(struct cpuidle_driver *drv, struct cpuidle_device *dev,
- 	int intercept_max_idx = -1;
- 	int constraint_idx = 0;
- 	int idx0 = 0, idx = -1;
-+	s64 intercept_ns = KTIME_MAX;
- 	s64 duration_ns;
- 	int i;
- 
-@@ -419,6 +420,8 @@ static int teo_select(struct cpuidle_driver *drv, struct cpuidle_device *dev,
- 			if (dev->states_usage[i].disable)
- 				continue;
- 
-+			/* State idx is rejected, so expect a shorter idle duration. */
-+			intercept_ns = drv->states[idx].target_residency_ns;
- 			idx = i;
- 			if (2 * intercept_sum > idx_intercept_sum &&
- 			    i <= intercept_max_idx)
-@@ -500,6 +503,15 @@ static int teo_select(struct cpuidle_driver *drv, struct cpuidle_device *dev,
- 		return idx;
- 	}
- 
-+	/*
-+	 * If the candidate state has been selected because of intercepts, the
-+	 * idle duration is expected to be below the target residency of the
-+	 * shallowest state rejected for this reason, so use that value instead
-+	 * of the sleep length when deciding whether or not to stop the tick.
-+	 */
-+	if (duration_ns > intercept_ns)
-+		duration_ns = intercept_ns;
-+
- 	if (!idx)
- 		goto out_tick;
- 
--- 
-2.56.1
+Why not make the pmdomain child a DTS node? writing-bindings.rst explicitly 
+discourages it:
+
+> - DON'T create nodes just for the sake of instantiating drivers. Multi-
+> function devices only need child nodes when the child nodes have their own
+> DT resources. A single node can be multiple providers (e.g. clocks and
+> resets).
+
+In my case Krzysztof Kozlowski reiterated that in [1].
+
+The clk subsystem takes extra care to handle provider registration from a MFD 
+child - see dev_or_parent_of_node().
+
+I don't deeply care about being able to unbind my pmdomain driver and/or build 
+it as module and unload it. I implemented it because Brian Masney asked me to 
+build the clk drivers this way[2]. On my hardware the pmdomain is easy to shut 
+down without crashing/powering off the board, so I might as well. And to me 
+being able to unwind a device registration is a good check that the device 
+registration itself is built the right way.
+
+Cheers,
+Stefan
+
+0: https://lore.kernel.org/linux-arm-kernel/20261120-zx29usb-v1-3-b0433258e51b@gmail.com/
+1: https://lore.kernel.org/linux-arm-kernel/20260717-uncovered-feathered-groundhog-eab16e@quoll/
+2: https://lore.kernel.org/linux-arm-kernel/anPD-I9GDyOZSDO7@redhat.com/
+
+--nextPartwx_dF0mGRYetYMrdRe134g
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part.
+Content-Transfer-Encoding: 7Bit
+
+-----BEGIN PGP SIGNATURE-----
+
+iQJPBAABCAA5FiEEQxb0tqoFWyeVMl1sPRO8yFRPGiIFAmsPIPsbFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMiwyAAoJED0TvMhUTxoiEU8P/1Wdxy/uGvge9JUu6n6H
+gldbwDUS71pCnZR44VA/LO1IXOuUjSUT+k+TsEaLh4UoJkbqwgO/64Tj+AUtfnsa
+nhlClFRYf/zkDEHamiO5Uwz2w+LLXYH1k3a/rHxbn4pjL49R8kHzQq1qVBfzptZs
+jJZsviAG0u3iHZKUUTp9Ng9tnZHWfSmQOYzdmOupAPdgsK637FMCp14U/qFh18NJ
+OOv6s+IA2xQMrWEALPtil9t7fa9Gr7+kIRgV7afOGtwnWaFl6luPZAGCYhjDGe9+
+7LJPpjBJgY5V0MFnCHOR7wCPPkz2LSuL0UrDRNJjSWLDwMB90FT60FxWwZechvdt
+ODALqQcKheU3fCI36he+jesaI6XJBZvlEaSirIaOa4ak0P9dZe7Z2v4YSWAIy6vy
+4IHSnxWkwvvLvvq8OxyCJXOmkn+8OFUgJXOJWUTZhVSpA39azgZK92r+f5u2AHZs
+7PK+fijuqK8vOi/ale8084jqjSySpUx0SZkIfcVzskVhsdQ6GHxLHdbd0dlchBeb
+Hxf9Xetfetu5uBeAGMbl4d/5HnspbkSbjbzHhCPOEqbAFliiLxzw7llNx3QNeFSw
+U2N7Y3umiloq2nMBCjZ0R8DbdbCIy1rfoazT64Xab2WonY7ItQ7ZrGchH1F6oamg
+p4umPsh3JZqcGKeudx/6REtx
+=V2px
+-----END PGP SIGNATURE-----
+
+--nextPartwx_dF0mGRYetYMrdRe134g--
+
+
 
