@@ -1,79 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796156046;
-	b=wDtPEVVWXFIcGd68gpax1sdBw5Gm/+/qlz3OAHb8alPTfEP86PMOo1zUcrykHjlUDfum
-	 ksv5xFM3Og6emwXcsOrfJxHZrFSN9bmEIDELeENX1y1AliqJZ5LMq/BkcEi0W+dFnUYEK
-	 kX9QeL2w0e7xLFOKPjEYGmpdnpJ3JO0FyEjeiRTPRhpTc6DktVy0qW5n06cnmN+5NiCVa
-	 MWslLSt+gaqPmgvLVCzZyGWzHq00ZpdS0a0DljsxBYFBBnSrh4PerPkIutZNfeH+ZXjMs
-	 Ehn2OA9e7UKG8ysBa8ZUD7RaN84XzJEiBHSPi6FOeO4zWWTscv054HA3wG4j5qx3HCg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796156046;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jnPu9C8U78zwh2haTTxt6kMsYkBetNfurHLTgZHI+MM=;
-	b=cJ8XuBICTbSuGPrVL5HQ6WcY97rdhWJixBZvcR/KvuRl9p5GVGaNYhJVrL6sE1inz/mj
-	 BvKghlL+6ZE9akQvJP9wPA99FQerEhNfz7ns0XbAjPnThZGJmHkaFyrLtdwcCMbR+Dc75
-	 rIQaFPybZTQwdgdlZ8nFe85WB2muqOl8Dyn8oAYpmjlyNd9Lav23giKwRCWOtxgC0gD+P
-	 5/+JnyqFTlsu/iZEk4bT3oSQuSWydTItMTSE9Yx+dms63ErPWXoK9myZ79TfiYDnjYB83
-	 q9Tzfj5yeszNRaPlt75yMcA0rnS9oa2f84xvnxE5wPvYaLVa7btZSMqGz1fusVb7vOQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RXPNsQ+/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8552606A33A;
-	Tue,  1 Dec 2026 20:14:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RXPNsQ+/
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796156045;
-	b=R25zqiKQ8dJUGKtnEzHZNW5OsOW38LtYmpmfg/hTFElrb7x9OKMkSGJ2gGTOUq6LTMKN
-	 DnSSTKdZzcIzOvn7IKjsJg0KvzdaPJQxa5fa++grY13nNJG4lb1HQxoml4SaK/jp1ppe5
-	 Y7mWLFjeY6ds3CfilviJZIYbvL3Ckl2dU3Rl2sffwraiJ7D8jmPnLAm6MO5WFT0ys4jsJ
-	 1i96eVu8YohyjtAhF0y5SdvruN9EI+FUE1jh7hLXJwZZRbXjOcg8cy7ylXSaCU8uwTgWn
-	 pbZh82aGGW1YpQvg+RncXUk5wACo+HvYV8muZtbbvxxS8+6II1fxx51EOevqyh+gB5A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796156045;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jnPu9C8U78zwh2haTTxt6kMsYkBetNfurHLTgZHI+MM=;
-	b=2sSdRx32cU+ODEtEVdqXY4+gHgzyniPxoSaANpddT88W8CTvbbtGMhT8F58Ki7Zj71Py
-	 I8d6xQ42j0BRugLAULhi6XuAUtS79pawdhRvsoDXvRoKYdd73+9O5pP9KfufWJ30ER8aF
-	 W5mYCV+btC6TVHHhU7RcVSteucAN9EO066wbFMY+uHMyqhz7j8OsMgShUMx4xv+lqdhT7
-	 p9eYd7BODA7N2oUWGyAge2RhAEA0AZrePiSEvE/9y5VaZKGJeli/FcJjttQseFCQTV/LN
-	 IMDetvEMGu5JaBoDTSFZrbWuRLujiFaLqtOaFHX8ZQjBodpVvpxPx+tD9xAQ4U3GAUA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796160946;
+	b=j+t4yyrHxOzlfOCEOQstcmGPxFBYrdeUgyCtBFmPbvXO5aXFCOuEvFrJ+F1lifwiwsNn
+	 Mt/PhHx55mCsPpPueedBDO+HUrOsjhc52unJQlWGRX+Uq71c4vmZ6q5PchMjXEOXSjhSm
+	 0yrSP0kpPfyOypmuU/AShS98YyVOn1KIYxHN8oH8ZR+70EkXfgQEMkrHzFsb/y6qWwFO/
+	 Fg/1ANX0izhjXsy2dLmIMSE28vnk6kS2wRRc6I6qWTYMxMRzOH8HFUDYRN9u69i1CGk6g
+	 ikhswoDm+yWMoIYPpSPdc1TW+MwyLC2InJCTS5ba73emnJ7SB7uUJGh7uC/CfDvOd3Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796160946;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9hCcfcCpxMg2OYEDlRI8MHCLXpKh7MW101JOt5yhOTg=;
+	b=Qo42oNpSFhEcCvdwJZhOOXn/pymmO84kLB7FTq69XaLbMXsnh6z1X00/QRdygOOMLPOa
+	 GxdmDCX2DTwnj0Vhksdo4b7qTWKPXcqg2xte5QfMS5NNTNY2NxsaWjN8HQ9lgbhbfA45g
+	 0fCEBoO2HR+SJkTrTB7CbDnfjQyIJB+7E5Gn+izshWkUDB7dVcUd0vag3h2Sn6XtQ67d1
+	 e3Lae69bb6kkr19rWs407mh4MOUmjxyZGZGF1z2oJsEQbW8e1PswnT0dV+KvbdSuqpo0X
+	 tbEP3//dq2MHM1KjqAwubipqVlssHK0r9HWToemgJBjRVfi+deM5ZweCoNwBvGqlvwA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mvfolFPN;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D74AB1F00931;
-	Tue,  1 Dec 2026 20:13:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796156045;
-	bh=jnPu9C8U78zwh2haTTxt6kMsYkBetNfurHLTgZHI+MM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=RXPNsQ+/063g0R/EK9F3tWJPh+J6TmJ6njPgkL4XUKmPVuADaVJnSWqkz94r4WPV9
-	 ZcsP1sbyTHSa79flavBDT1KNTJk94KMq5CV4L0afcfyVidvSCHL7sNOqD9mOOHBDkz
-	 xH6jttLNYDp4gC/PXYyGxjdc+BtusKDqn36arNEU5PqayTTPUDHHT5UnokU4r7lvR8
-	 +psJTQzmQISYaPFjmrZqukpjw7XoF66o1ze/DvFGIT/5keihDUa+ljaI+eZnodbxdX
-	 vSK73p6YQxjTBcN0naVgZVYINgkIiMkIDEa6n7dVYDnZRBm7WKUAVZjESCtsZn5mgM
-	 uao7rKPa7pzZA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6EB4E4F087;
-	Tue,  1 Dec 2026 20:13:42 +0000 (UTC)
-From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
-Date: Tue, 01 Dec 2026 21:12:56 +0100
-Subject: [PATCH v6 08/13] drm/meson: dw-hdmi: Drop manual HHI clock and
- memory PD setup
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78CB0606A31A
+	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 21:35:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78CB0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mvfolFPN
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so11244011f8f.0
+        for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 13:35:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796160945; x=1796765745; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9hCcfcCpxMg2OYEDlRI8MHCLXpKh7MW101JOt5yhOTg=;
+        b=mvfolFPNAuCyR7HBfpFTnR1J6t84qi4JwnLtygoFz7dvNMM6ih86L8LFvPIHmeMO1V
+         NEXFyieck2QEPGczo6+ywAGwHXNJUS5eMhXaM9UY8wh6MZ0AdwVoPG5ho2l1lml+AF5W
+         p0s0/+y5bnnua/dAtO1uliNlB8VREAdhBzRqt3JaC+HEEN4RBq6+1aBnf5vlz202B9CN
+         AJaYnTvp/keaCpBqFBX0NG1NoIj8lVg41NRnW7C10DAiP9xuDgmHSyFEiNzdSrkbQQwa
+         BV91xrlIomYMiRRe0NH833Lp26+uAJOpu8ys8Z3gmfLUgZlhA3AVCZJH87UAjTH6YJuE
+         RgOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796160945; x=1796765745;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9hCcfcCpxMg2OYEDlRI8MHCLXpKh7MW101JOt5yhOTg=;
+        b=W1SyB5dIRVY933iLXA6qoukt1gdWViY0lbGCVWKGJ2fcBqRP/ASYHuNA8p7WFEPnQ5
+         7YDqYK1tIqrVAOFf0znSVJWxCCbs6zyKBS8NC8qM9iFwkfRqBoR1KZH/9oRdKlhGacIE
+         YX4WE3Unvkt0SDXv9fV7UmZNq2rxjWfY6g+y6Ixdaq07Y/Np6NTnWponLWpurlCg8YU0
+         24fsVd50z0O1W/9JqC1r3xeVYwE2g58QAzeetBx57n7JW0EdWicHkaKyOJn+vE1ZYS52
+         tjqwqfBzmkxfpRDkAfl1Yh4D78tOILTvGZlSgU58EwWde5+mG3zU9q9soj09RxQKae0i
+         Ekug==
+X-Forwarded-Encrypted: i=1; AL+hErFcn2a23A/ywQtny4bX1QUwA7je9VdsiaaTY8n9ChnfLt5ypCh2KepLQ+LDCHhfk75oiwr8WfyAww==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8/hfjoA73sT4Of+UkvnQCRr8FjLzCVfNpXR5hryCh2aHOZZjbx
+	RRwxWoRIlWc66naDB8sw9Sz6qc66NsG/uSDx9l6XKeOky9+sWrX847rj
+X-Gm-Gg: AZFdTZdsUm1Zooo44qp9Dljfsv38PT8A/tUB2SjvjEAerSSnu7HmHXFL8NjGwp8TabF
+	F37e2BdftY6mrPNl4/sPjesEPBU6G23L3vBDQJinHJX8+OmaU++Op79f/6SOH1nHCN4XVdAnMIb
+	r+3MPmlW/JQWVuNweU0myWszUxxNJ1kVQphYrYOI9g1NM4gPH1fp79Ajm5cTQ9cacty3OzCiPkA
+	Nnqtp5CdTXOsnhP4VTR5ksWoWz5wK1LZMXqeF9qeqXg7PPLn3u7CmRoJByXAS3gmsOUklwRyI6T
+	MC2+C/lBYCV8IRxkAfa7FBk1sbyMloAALHAmVNUAdpMReSiaNmd5UyPpCKf1jdZV4w6js3wzoUG
+	dzJ2v9onELF9Ife0LbMpriX+g4L/szl88AK+bBFgM2MRtORubXWW9uQoDyLO1MCrT1p/zxHVe6i
+	OL2wav7jkEkCV8MwcouqlMpJ1W860o/J9qipJsuW0+TzHitqQvOkskAds9cOZp2iWoxksaVdZCK
+	QDvvriB6mRlhI/CwWgcfgbcqUdxrYekRcNhChFNoEWswdcgF3keZy9yjxhBi04u+ppRsvY9zT43
+	sat14FZErr+cEFJFgsEzJZmh8ZFPpQS4swSDtVDN0zHLVl/OBf9EZJACO/nT5mec6kjfenC68zq
+	uoX980jKLwk38oYJ1D4Jfv486xXxBmwZVKCzRExV3CTt8gfQinaJiBLS4FS726lrO86/L1iEhJF
+	DBwI70bmkd0AvBqXmznPM98AEJujhlFPtau/hjJV3T3BKVKcprDO8k/g==
+X-Received: by 2002:a05:600c:4e0e:b0:4a1:da58:1ee with SMTP id 5b1f17b1804b1-4bb88938dc9mr802113795e9.31.1796160944658;
+        Tue, 01 Dec 2026 13:35:44 -0800 (PST)
+Received: from threadripper-fedora-workstation (cpe-109-60-83-214.zg3.cable.xnet.hr. [109.60.83.214])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1283651735e9.6.2026.12.01.13.35.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 13:35:44 -0800 (PST)
+From: Robert Marko <robimarko@gmail.com>
+To: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	andersson@kernel.org,
+	konradybcio@kernel.org,
+	abelvesa@kernel.org,
+	ilia.lin@kernel.org,
+	rafael@kernel.org,
+	viresh.kumar@linaro.org,
+	ulfh@kernel.org,
+	lgirdwood@gmail.com,
+	broonie@kernel.org,
+	angelogioacchino.delregno@somainline.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org
+Cc: Robert Marko <robimarko@gmail.com>
+Subject: [PATCH 0/7] Add APSS CPRv4 support for IPQ8074
+Date: Tue,  1 Dec 2026 22:34:13 +0100
+Message-ID: <20261201213534.343361-1-robimarko@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,159 +111,45 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-meson-drm-create-hdmitx-phy-v6-8-5ccdf57a6cf5@aliel.fr>
-References: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
-In-Reply-To: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Ulf Hansson <ulfh@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-phy@lists.infradead.org, dri-devel@lists.freedesktop.org, 
- Ronald Claveau <linux-kernel-dev@aliel.fr>, linux-pm@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4251;
- i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
- bh=Va7r71zAoY5+1f1lapvKRBrSntc7NXGNh523dnCyfas=;
- b=owGbwMvMwCWm1SvKXP3cUInxtFoSQza/Vlo8H5PRpot9n15+cjnqYMjGsu7Qx6S3Jo6+frpTa
- oN5bz/uKGVhEONikBVTZOmfa3ni3eWjZ77uUU+BmcPKBDKEgYtTACay5D4jw7c7LZma7/YXxTcl
- vHB2CV87e15j7cvLO+Rq7CZ2rz3Jm8zwP/824/IMq7NnzeUX6C/jMHl/rtb132bu0zb2B8PZHln
- /YQUA
-X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
- fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
-X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
- auth_id=744
-X-Original-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Reply-To: linux-kernel-dev@aliel.fr
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Add Core Power Reduction v4 (CPRv4) support for the IPQ8074 APSS and
+connect CPU frequency scaling to CPR voltage corners.
 
-meson_dw_hdmi_init() programs two HHI registers by hand: the HDMI clock
-mux/divider/gate (HHI_HDMI_CLK_CNTL) and the HDMITX memory power-down
-bits (HHI_MEM_PD_REG0). Both are already covered by resources described
-in the DT:
+The first patches document the controller binding and add a CPRv4 power
+domain driver based on the CPR3+ work by AngeloGioacchino Del Regno and
+Konrad Dybcio. IPQ8074 support adds the calibration data, AC and HK
+speed grade selection, and array power mux control.
 
- - the HDMI clock is selected and rated through assigned-clocks
-   (CLKID_HDMI_SEL parented to xtal, CLKID_HDMI at 24 MHz), and gated
-   through the "isfr" clock, which the driver already enables at bind
-   time;
- - the memory power-down bits are handled by the VPU power domain
-   referenced by "power-domains".
+The remaining patches attach the CPR domain to qcom-cpufreq-nvmem and
+describe the fuse cells, CPU and CPR operating points, and controller
+in the IPQ8074 device tree. The HK10 boards include the PMP8074 PMIC
+that provides the CPR supply.
 
-Remove the open-coded register writes. Take an explicit runtime PM
-reference in probe and release it on removal, so that the domain is
-guaranteed to be on for the lifetime of the device.
+Signed-off-by: Robert Marko <robimarko@gmail.com>
 
-The driver now relies on runtime PM to power the HDMITX memory, so make
-it depend on PM.
+AngeloGioacchino Del Regno (1):
+  pmdomain: qcom: add CPRv4 power domain driver
 
-Those properties are optional in the binding and were only added to the
-in-tree DTs in v6.11, so DTs without them would no longer get the
-registers programmed by the kernel. This is not a concern in practice:
+Robert Marko (6):
+  dt-bindings: power: document Qualcomm CPRv4
+  pmdomain: qcom: cpr4: add IPQ8074 APSS support
+  cpufreq: qcom: attach IPQ8074 CPUs to CPRv4 domain
+  arm64: dts: qcom: ipq8074: describe APSS CPRv4 fuses
+  arm64: dts: qcom: ipq8074: add APSS CPRv4 and OPPs
+  arm64: dts: qcom: ipq8074-hk10: include PMP8074 PMIC
 
- - the DT used by the kernel often comes from U-Boot, which used a DT
-   based on Linux v6.2 before v2024.07 and has used the DT synchronized
-   with Linux since then, matching the v6.11 DT with the clock changes;
- - U-Boot already sets HHI_HDMI_CLK_CNTL and HHI_MEM_PD_REG0 when
-   probing dw_hdmi, since v2019.04, so both registers are already in the
-   expected state when Linux boots, even with an older U-Boot and DT.
-
-The risk of regression is therefore very low.
-
-Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
----
- drivers/gpu/drm/meson/Kconfig         |  1 +
- drivers/gpu/drm/meson/meson_dw_hdmi.c | 31 ++++++++++++++++++++++---------
- 2 files changed, 23 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/gpu/drm/meson/Kconfig b/drivers/gpu/drm/meson/Kconfig
-index 417f79829cf8..6645665f6038 100644
---- a/drivers/gpu/drm/meson/Kconfig
-+++ b/drivers/gpu/drm/meson/Kconfig
-@@ -17,6 +17,7 @@ config DRM_MESON
- config DRM_MESON_DW_HDMI
- 	tristate "HDMI Synopsys Controller support for Amlogic Meson Display"
- 	depends on DRM_MESON
-+	depends on PM
- 	default y if DRM_MESON
- 	select DRM_DW_HDMI
- 	imply DRM_DW_HDMI_I2S_AUDIO
-diff --git a/drivers/gpu/drm/meson/meson_dw_hdmi.c b/drivers/gpu/drm/meson/meson_dw_hdmi.c
-index eb33c70f29c3..20a821936b3a 100644
---- a/drivers/gpu/drm/meson/meson_dw_hdmi.c
-+++ b/drivers/gpu/drm/meson/meson_dw_hdmi.c
-@@ -12,6 +12,7 @@
- #include <linux/of.h>
- #include <linux/of_graph.h>
- #include <linux/platform_device.h>
-+#include <linux/pm_runtime.h>
- #include <linux/regulator/consumer.h>
- #include <linux/reset.h>
- 
-@@ -102,8 +103,6 @@
- #define HDMITX_DWC_CTRL_REG	0x18
- 
- /* HHI Registers */
--#define HHI_MEM_PD_REG0		0x100 /* 0x40 */
--#define HHI_HDMI_CLK_CNTL	0x1cc /* 0x73 */
- #define HHI_HDMI_PHY_CNTL0	0x3a0 /* 0xe8 */
- #define HHI_HDMI_PHY_CNTL1	0x3a4 /* 0xe9 */
- #define  PHY_CNTL1_INIT		0x03900000
-@@ -599,12 +598,6 @@ static void meson_dw_hdmi_init(struct meson_dw_hdmi *meson_dw_hdmi)
- {
- 	struct meson_drm *priv = meson_dw_hdmi->priv;
- 
--	/* Enable clocks */
--	regmap_update_bits(priv->hhi, HHI_HDMI_CLK_CNTL, 0xffff, 0x100);
--
--	/* Bring HDMITX MEM output of power down */
--	regmap_update_bits(priv->hhi, HHI_MEM_PD_REG0, 0xff << 8, 0);
--
- 	/* Reset HDMITX APB & TX & PHY */
- 	reset_control_reset(meson_dw_hdmi->hdmitx_apb);
- 	reset_control_reset(meson_dw_hdmi->hdmitx_ctrl);
-@@ -829,9 +822,29 @@ static int __maybe_unused meson_dw_hdmi_pm_resume(struct device *dev)
- 	return 0;
- }
- 
-+static void meson_dw_hdmi_pm_put(void *dev)
-+{
-+	pm_runtime_put_sync(dev);
-+}
-+
- static int meson_dw_hdmi_probe(struct platform_device *pdev)
- {
--	return component_add(&pdev->dev, &meson_dw_hdmi_ops);
-+	struct device *dev = &pdev->dev;
-+	int ret;
-+
-+	ret = devm_pm_runtime_enable(dev);
-+	if (ret)
-+		return ret;
-+
-+	ret = pm_runtime_resume_and_get(dev);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to power on HDMI TX\n");
-+
-+	ret = devm_add_action_or_reset(dev, meson_dw_hdmi_pm_put, dev);
-+	if (ret)
-+		return ret;
-+
-+	return component_add(dev, &meson_dw_hdmi_ops);
- }
- 
- static void meson_dw_hdmi_remove(struct platform_device *pdev)
+ .../bindings/power/avs/qcom,cpr4.yaml         |  127 +
+ arch/arm64/boot/dts/qcom/ipq8074-hk10.dtsi    |    1 +
+ arch/arm64/boot/dts/qcom/ipq8074.dtsi         |  219 ++
+ drivers/cpufreq/qcom-cpufreq-nvmem.c          |    2 +
+ drivers/pmdomain/qcom/Kconfig                 |   22 +
+ drivers/pmdomain/qcom/Makefile                |    1 +
+ drivers/pmdomain/qcom/cpr4.c                  | 2314 +++++++++++++++++
+ 7 files changed, 2686 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/power/avs/qcom,cpr4.yaml
+ create mode 100644 drivers/pmdomain/qcom/cpr4.c
 
 -- 
 2.56.1
-
 
