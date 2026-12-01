@@ -1,55 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796163880;
-	b=GbFrpiZshaKbrbXh+zsVXWzfqJV2ThhMOg3+k5jV2iF9JZdw/0jiV2h2CNZu7Zo/H4kw
-	 GqsRVuysoxz5uvgUeQ8lPUqnR2kv3PItfDh4pUBz3vppVlnR2B+MMo5+CfchfBdm2qm48
-	 iwTBmGuQ9FNYRJE3mi7r1/zGEivo2abqX8z0zVwPKdLpYSgIVyW1vQ929avxytZt+EXbt
-	 PQ1d+PyMnvsHWJ/J9eBdd7aMja4A6g8Gq05+3eJUY6RdgbQfNPGGFC4JTtF+TTfqTRg6q
-	 98CU9xmnMX0BYhITh6e3cpbcs7Rpn6vVEwNQeExNtBVTI+ByJHeq1eIMzaICBp7U+mw==
+	t=1796166757;
+	b=Nrw2BPMEGQDFUclzusi/5tRZyUgCGV8SRnaxf6hd+mAwKBkqzXFGUokwJRobzLaiDU4/
+	 jelabuVV9EcJO/ngNitBSre/33AprNkL/FXb/DdtoRHyLNkafqbssjxaKRaYhzmXOcJw9
+	 P1PXFYAW6nWoYG/6VQg3m9L9I+3fyLt2QBO7kFM7XGlxxQaeOUunpaZthwMAladXWGZ71
+	 SyZ9bGUR4tFsB0pXDKlnc5adjkSzNbSDyiMemsXucZlmXo8SFWeVmO0cWMz/QarQGgCP8
+	 U3uK3bDNoFSv7xpC24C2Tpz7cASq3EWiFZyky29vPC0V8CeqHx0xuzuMVdGtCggTMGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796163880;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=n7bSo3gX6IXKvF8gMghHLn/DlY0Ld/anC9YVjjwYGUE=;
-	b=xCY3nUsxCkwtWnhikEa4BBgeQsN4wR0oEtA1r3fyjZU/ftaXj3KBUQ5TOiusA6+ZvmuD
-	 rjN2WW5I/g7vULnHRZ3oaahdz7QasGAAneDX8EXdY8NHaVtwjCmPG36PfX3wRiZnil31S
-	 rQJeKQA1fa7/Nzpjt9k+Xd3jy7HCGPWTv9k0ItzFNNP1moHHYvqibpIEQV7k/T4N4wp8b
-	 KCd8hTxzteIrhctcgWCULur2NkjqrqtoeYdUwEtTUvy+XuqJi1ZqKsf55CMs+ER8utGQR
-	 RsD27MuSkRM+n++UTP7SJJ/YnUVuI2uB9cthGgMHcmFLJlvYRf2Zcli3j2faigkxD+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796166757;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=w7pi+9rKtOkgho6pQSlRPJTDxmfUJFeC6HV7ugGsZzY=;
+	b=ksoIav5Xp8G+O8W6mXMlxVb/Jez0GcpCj/7uihIXV6nbwVS3V2ZyvfZXQcL7b3wGbDan
+	 UMDdCRgh8i8G8J0SjFcXGMQBlBp/tV7eyJOj5PVOOc4TmzX1vlSehbN0yFwCQc7dm5WqD
+	 MKa/fkrq6v4f3tBiP/mU+Ou+WbsthTl+HrpBo6IHinDaWZPo3Tntuk25ksHBThpibMLGM
+	 fMYW6RV8UiP8hYJ7P0bA8mH6mVuiCFoT2RI+edslXeaUG22h+yg2TLsbjsCpRGruzdBHX
+	 KWmz/XfUYgOV09nCBq1X53y/B2lU+ORB+2mZahdJ/KTVcA5d7ETsMEya/0VImbRyjEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AY116eSm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgatPSI7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD32606A325
-	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 22:24:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD17B606A31A;
+	Tue,  1 Dec 2026 23:12:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AY116eSm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E87401F0092C
-	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 22:24:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgatPSI7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31E9A1F00893;
+	Tue,  1 Dec 2026 23:12:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796163879;
-	bh=n7bSo3gX6IXKvF8gMghHLn/DlY0Ld/anC9YVjjwYGUE=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=AY116eSm58sK3r31PfqNXObphJagSfk6z73gwD0W+rDWmTEognDRK2Stz8YZEMYfT
-	 FqgiDnEJ6b8Eo/mli12EUkNsPEPvSCqpt/PeSLi0hS0iqXOE7QDWeAGyzajwckzolB
-	 Cg4LaGzQWHWTWDkT2FuUjr33Uj/ln+MKyyBqBkckbXMhXx5l4JipZbTjelZmOBcbTE
-	 zL6lceRgkOmOR/FwIpIPDCKCzFEasfGdAExfKTZMniqqL7c5x/xm8KkblVopphxy6+
-	 QUCVGA6CZoqOKHwwjYAHmyrqoYXnv3cOCe0is5uS9Zdy4fJwH8f6GqFg5oYolah0pl
-	 v7gdE8dvMGlTg==
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3ae85e3685cso87882561fa.2
-        for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 14:24:39 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG/avYPPvf5IMej5LJz5Lg8k7ZtagQyS9IscXp/92l1TxicvvJ8JllGo1350qVVEWet8UP6FrVJMg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z80YHMElFdbbPpey7SyvT8Ses3eBCAJnTejbRL5pPAmSqrRItQJ
-	zsUS6f/5Xty8Q6PNz40XA++ywVRk2Hgkhmk3jRQVN1zLJGsBu6hAleE3926bx5dTF2Zp/RLA3hV
-	kDF8j9YOq91rLlCz5ssKQY840/MCYfkk=
-X-Received: by 2002:a05:6512:1322:b0:5bf:d063:619 with SMTP id
- 2adb3069b0e04-5c1bc800ae5mr12099697e87.28.1796163878531; Tue, 01 Dec 2026
- 14:24:38 -0800 (PST)
+	s=k20260515; t=1796166757;
+	bh=w7pi+9rKtOkgho6pQSlRPJTDxmfUJFeC6HV7ugGsZzY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UgatPSI71cF6TQ1FaJaGv+vSj+/4u2i3hbXNLOCbiBBVYhp4SrHU2plSkBsfoGXJ8
+	 SW1hUIKY6o7xWKYLdJWxZ8zJ003JR2nK8OLdaY06WahuKg1F1rDuwfD2O3tvVHSMHi
+	 TX0rpRisrskj5vivD5PV5LhFqgbgOF9oXnpLTiaWTgrp6DRf2EieuB5lJLqoYv+Yo5
+	 QAiT77w3Puzdj+S5iyhrZ7mSdTbvt8iUSMMlACyTY/cK1Ojp9hzJ77llgDCrH0rYzM
+	 hJSMJC59YpqI5s+SMMMSovgHN5WBEQh+EbgpzSVUvJIRurJ6b1TqOt4C24X4aiW3e5
+	 XNA2RBKxzxEXw==
+Date: Tue, 1 Dec 2026 17:12:34 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Stefan =?iso-8859-1?Q?D=F6singer?= <stefandoesinger@gmail.com>
+Cc: Agustin Santiago Isasmendi <isasmendi.agus@gmail.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	devicetree@vger.kernel.org, Lee Jones <lee@kernel.org>,
+	linux-kernel@vger.kernel.org, Vinod Koul <vkoul@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Navid Ghahremani <ghahramani.navid@gmail.com>, mfd@lists.linux.dev,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	linux-phy@lists.infradead.org,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-pm@vger.kernel.org,
+	Ulf Hansson <ulfh@kernel.org>, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 1/6] dt-bindings: soc: zte: Document zx297520v3 socsys
+ controller
+Message-ID: <179616675409.512727.6767348342744799700.robh@kernel.org>
+References: <20261120-zx29usb-v1-0-b0433258e51b@gmail.com>
+ <20261120-zx29usb-v1-1-b0433258e51b@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,46 +68,65 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261122-xg6846b-bcmbca-xrdp-reset-v6-0-bf2104a25095@kernel.org>
-In-Reply-To: <20261122-xg6846b-bcmbca-xrdp-reset-v6-0-bf2104a25095@kernel.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Tue, 1 Dec 2026 23:24:25 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=x6expey+mOKbrx-SwX4sR7i5KmFHajgtLSjQGnaExUQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qBpoL6n1tgnpNQoH87XU3HOQUmV_8zUJoSWiyu7QuCz1qADuypEyraWpw
-Message-ID: <CAD++jL=x6expey+mOKbrx-SwX4sR7i5KmFHajgtLSjQGnaExUQ@mail.gmail.com>
-Subject: Re: [PATCH v6 0/6] BCMBCA PMB power, clock, reset and hardware
- monitoring support
-To: Linus Walleij <linusw@kernel.org>, Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	William Zhang <william.zhang@broadcom.com>, Anand Gore <anand.gore@broadcom.com>, 
-	Kursad Oney <kursad.oney@broadcom.com>, Florian Fainelli <florian.fainelli@broadcom.com>, 
-	=?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Guenter Roeck <linux@roeck-us.net>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, Ulf Hansson <ulfh@kernel.org>, 
-	Benjamin Larsson <benjamin.larsson@genexis.eu>
-Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, 
-	linux-hwmon@vger.kernel.org, linux-pm@vger.kernel.org, 
-	Brian Masney <masneyb@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Hi Lee,
-
-On Sun, Nov 22, 2026 at 9:32=E2=80=AFPM Linus Walleij <linusw@kernel.org> w=
-rote:
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261120-zx29usb-v1-1-b0433258e51b@gmail.com>
 
 
-> MERGE STRATEGY:
->
-> Through an MFD immutable branch once everyone ACKs the subdrivers,
-> it will take time I guess. Queue the bindings and drivers in MFD.
+On Fri, 20 Nov 2026 22:20:50 +0300, Stefan Dösinger wrote:
+> The best way to sum up this controller is probably "misc". ZTE probably
+> put everything they didn't bother to put in its own mmio area here.
+> Documentation in ZTE's sources is very sparse and even the blobs only
+> touch a handful of registers.
+> 
+> The controller contains power controls, resets, DMA multiplexing,
+> auxiliary USB phy controls, i2s controls, the proprietary DSP boot
+> address and many others.
+> 
+> For power controls I could confirm that the USB/HSIC and a GSM-related
+> controls work. There are 5 bits mentioned in ZTE's kernel though and
+> there is a second register that is used in a very similar fashion by the
+> LTE blob.
+> 
+> For the Ethernet PHY reset register there are 5 settable bits,
+> but only one of them produces an understood effect. I am using
+> reset-cells=1 because it is likely some of the other bits have an actual
+> meaning.
+> 
+> Signed-off-by: Stefan Dösinger <stefandoesinger@gmail.com>
+> 
+> ---
+> 
+> ZTE uses the name "SOC_SYS" in their downstream kernel. I am not
+> particularly thrilled by that name, but couldn't come up with a better
+> one yet. I am open to suggestions
+> 
+> I do not want to commit to exposing the GSM related bits as power
+> domains just yet, so no handle for them is defined in this binding. They
+> are inside the RST/ISO/PWR registers just like their USB counterpart,
+> but the PWR bit does nothing and the client driver will have to assert
+> and deassert the reset to wake up the hardware. This is easier to do
+> with a reset controller than a power domain. The ISO bit kinda works
+> though, so I can't just pretend they are standalone resets.
+> 
+> The hardware behind the GSM bits has a self-arming watchdog. After
+> 2.5ms it puts itself into a broken state and can only be recovered by
+> asserting and deasserting the reset in socsys. Like almost everything on
+> this board it is enabled on boot, so the client driver needs to assert
+> and deassert the reset before touching it.
+> 
+> How much documentation is appropriate in the binding .yaml? I want to
+> document the identified registers *somewhere*, and since the yaml lives
+> in Documentation/ I put it there. I do understand though if the Linux
+> kernel doesn't want to be a backup SoC datasheet.
+> ---
+>  .../bindings/soc/zte/zte,zx297520v3-socsys.yaml    | 100 +++++++++++++++++++++
+>  MAINTAINERS                                        |   1 +
+>  include/dt-bindings/power/zte,zx297520v3-socsys.h  |  11 +++
+>  include/dt-bindings/reset/zte,zx297520v3-reset.h   |   2 +
+>  4 files changed, 114 insertions(+)
+> 
 
-I think we have ACKs on all patches with Ulfs coming in, and
-just a non-issue Sashiko rambling on patch 1, so I think this
-is good to go, if you agree.
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-Yours,
-Linus Walleij
