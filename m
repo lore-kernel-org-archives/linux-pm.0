@@ -1,110 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796143466;
-	b=nR0NHdRWgWuErQJ0AJY8kfM3qoIXkV1OqYgwRfW9jEpboBaT/uDUq4iFcE/ROR2atru1
-	 Z5vgC7Z87CGwhGemS1rFbZa3k2j7yKUkORapznFo3cgXWmI5cubtTy28Ova9Cc2S5Q+no
-	 TBurO5/nmjgjpaIvm+f5nVKf3Z0kI1TitCWWWwl7VHPBHfz2AkFuCK9lEI2HhhUj3stwo
-	 yP0rVNy0Mya+DeD8O8Rajo017w3WSYtOxpn4WP1yJL387Sea4bTPHAlyCRA+FmVQhp5Hl
-	 pLXLIGkymz99Ova0jbVDgGjJEjHs2UIEhduek9QnZ06R+SQP9s3NmdCGL3NSrpE6+ww==
+	t=1796144925;
+	b=cWo5idwrvVf8UNh63pGcP3Gf3irKp3ZDn5jkutGJwcoCMQSPmomM2zTFG2VjUjQYn+Wt
+	 p535bH+ky+TD+FGNMkTCU1nz/2f9W1yW2m/rldOQsn0ONMdedfy7T9/yp1HUfj7FWBJ3v
+	 XJ4Zom/peISjd/WtwnjzKeTq+SKAtQafjxbfIVPwX/aJ0wJPfwJEfTbPJGrWzbpB82S5X
+	 ToPgU0Pr097Hherx/zcJlY9BOXL8kzspQlTZAp/FsmVd0vnMdBusTFMPJiehZjcCo6BLN
+	 91NorxIon2vhxNsEpjA5slniXj6RjTFqIsnYx7CjDvOovcjefvKeH/878ci6R124nAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143466;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=3AAhOdxZe84t/XboePLgxLXG586yvVLmf1UwO8PucL4=;
-	b=EMQxnlp5zzIiOrdAnqTX6MwkfcKxX5shc/nDp2c1Xr5rjZfjqb9LZnna8K0WSruw6EpG
-	 w0IHMSBnMbm74MnDOxRbD1lI2Dpd89M12sj/zHBmeA/39cAqo9P/A730Rw+Czfxy4T0ad
-	 PXJIQ+c7lcumH8YPT00p6gMoirER0LHajsPd9MDaUmy96sD5fyoTn4yJy7kNz667OM/Jx
-	 9+sR/nxAF4vlteXAANVtwvDl26FErf4sjPvYVHVD7xyXC2UHIX8KHg8Fgxqgdz3F/7o89
-	 VXuZ7bIvzZqcBu+CyTvhOnlMUPD6yz++eW3gE70C10lU4D5WYtO22RO38rH0ZTnfNzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144925;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
+	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
+	bh=vbSUmbWMenn17Z9Ryio7pznJtciW5/RODvym5cq56yk=;
+	b=D1OYkA9CVVNpFtEzBiN9ekDnhfRyjVWSh8epLZkwljwdPwP0aHydGEV/M64HEi5g9lfk
+	 b4hl8DuzOQqNlEpd/N+IhW7TwQaFDC6bARGSz326bE1Op3EMVvp6uMX8FEMS5gu3Y3x6q
+	 xWSdrmEiU64ZX6/BDVcyQgQto/pWXrM2jTw0ZM/+H67Rl6vsWHR31vMuuvWc/Ms+HSLXZ
+	 EKC16RlIGoTOCJKQV6NXWdyebYrViblmpcdkaBSBziIVRDpXL/avqIhEmRXsIaz/ert0W
+	 Q1/xtRqme1lf1lArKQFXxKC8zaiACJuvOul+5BDSJ3SWxu9cPfalbIL3m02v8RgooFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XYkzTcEz;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A7SeGCK9;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nSJfsrIz;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DEE0606A322
-	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 16:44:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DEE0606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE6D1606A681
+	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 17:08:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE6D1606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XYkzTcEz;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A7SeGCK9
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1F6viM1451498
-	for <linux-pm@vger.kernel.org>; Tue, 1 Dec 2026 16:44:25 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	3AAhOdxZe84t/XboePLgxLXG586yvVLmf1UwO8PucL4=; b=XYkzTcEz3fX67mLA
-	oG+Q9CI+/ZJjZ5zmfNoPErHQhCH/FNHa/4lBLF9pQt7v+vtEhG477ULZZ2W5Q9cp
-	bUW0b5OE8LthJPoxGuAAigtFWCHpeKClny9tkx1VIT9a/0kJLXGxDDG5bvM3rQC8
-	3SoAdbep8RUy/oLr4an6uhnFewwUcFGvN16hYt8ubyA7Wjl5qtjkJ7xR/WVaKG5Z
-	eek6Gmffe5NrBZ8CoFHvsyFryeEw13MSyhrhJN05fIKvpEA4BGPHBZxxcU14hVPF
-	+tROrC1MufE5SEYLbLKdq6BV1RH/yQuHqeTp2AoB8NyHWsK2PCdNbsXeMshqwLev
-	zguD3g==
-Received: from mail-yw1-f198.google.com (mail-yw1-f198.google.com [209.85.128.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9pts3302-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 16:44:24 +0000 (GMT)
-Received: by mail-yw1-f198.google.com with SMTP id 00721157ae682-8b4ed72293aso172828307b3.2
-        for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 08:44:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nSJfsrIz
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b53db3d0a5so1957772a91.0
+        for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 09:08:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796143464; x=1796748264; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3AAhOdxZe84t/XboePLgxLXG586yvVLmf1UwO8PucL4=;
-        b=A7SeGCK9H9Sw7WMOUX/TPvuPS4HjDdjxJydDTycWqVtWSKs8XnN6oTO4eaNUxXomcL
-         fD+3mY9zJwYiodlTEOoXJF5p9dcT8RFMwOFnBbCBb/VLNRD6E388JnA3Q+PTph9uBjYN
-         VC/KuKK1t2sVvTm9Wn4Tws8yUi7vme3SUP6qVaukgixuU/ir3ItLvkRnaxJhQ9Y2h3wu
-         SMAbLukHXM83BeBMFGLFuV6NN7AROwfTGtlN9w6PGvuVhfvub1uqti4xqAVRkSuyuXz5
-         eX62I8gRaPJtbmq3AdpnHUQpnb5L5fGwO8uyXkkG2sn9S1fW1s1vIK8yGLIZmGyJQJJk
-         1xCQ==
+        d=gmail.com; s=20260707; t=1796144922; x=1796749722; darn=vger.kernel.org;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=vbSUmbWMenn17Z9Ryio7pznJtciW5/RODvym5cq56yk=;
+        b=nSJfsrIzL0dUqJqEqHABq0yuAdAjEY78JftPtjDQB6qrEQwJ9r9+bSgPJNYwRX7k/u
+         GSGQJo7DzW8zocFyxqz5953SqrbuzEC8MglC/1ekMe0z7uMxSmFqn3k8y7pojFjcaM7p
+         ogyAVpxZUyio/3IGLbY6JX/YsxEjk35HTZpBvMvvHBb0K9N8E9EKjYlVCbTeB5R2cV8v
+         ZEzAynldxA59p4pYz2WnpwE+dj5Cuu4rSOMCJDZZ+mg/N5JVb9rh+0c6kHcS1OKZzxoT
+         aWfFls7tcUkO9nljwCmk0V2JaP0y4JLI1bn8cPDHZzaa6RGF18eih/XR3YCLwdYiOsYV
+         EKeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796143464; x=1796748264;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3AAhOdxZe84t/XboePLgxLXG586yvVLmf1UwO8PucL4=;
-        b=yalkl1rls3DHYIargfC6GoPrQWwwrLhgqRiphZSe2Pv+jbY4IwnRJwasJsYbXIzD1H
-         S6IMQA/jrSCU3yeX9swO5L7LnSUkeUe9pdoADAYGwwk3JPfPsGy4Rq+vO/GBATf+y2An
-         7UnxJCzLURfZAl4E0yPadznuJpCJgamFDYhGb9iq7aYpOcaOUs8gSx9Bk3uNsmy3S+V5
-         oWLtTgk4g4jiLgyBpUy3O+DQDHuPNUi65m73pVWzsO8TwmNn0BRJzx4E2CPHcEZzM7kq
-         H/3LyoabhMMl28u+DQPQRbT7IGVikiHphfAp7rhZi+H2rr0U/K3I5LEp1BiqLQ5E/6hl
-         u5qA==
-X-Gm-Message-State: APuU4Z9XclLFpmpV9SGrUZPGvUE8GrrYcO++x1uORJQLEfJLLDYwLwJ2
-	XEhw9Kb8uw3GbyaX2rL+55wnUfH63D+wmkKS+lFcPH1gGXLC61atmACkn/JCwWtk/x89XRdvrw5
-	MtjlS+i5eFakoQrHOP/0OK4SrxNanYc6fQWb+tMME+a/iR6CvXdsfjl1cqVhutA==
-X-Gm-Gg: AZFdTZfCB8AoiN0Lk1Vz59QqGkpvzpXx7rcnSL3HHjeso4T0H4nFv219yhM01nklPJZ
-	yldLKzNJSCoPt87IeMcRPoMe9hteK9KNaqAvcqx5L4J3Nf3LZDCCCyq0+fbAjj/XuK4dZt3nSYZ
-	pavF95pRcWpshD7STFHeH5nomdtVyd3ds9mXUHc+yFsJ5QsCoho/6/OepQkqNZcebPvkisJDe/R
-	Hr95DC5wHrlq3H+msRHXE7pfsasn3/oVdu3Wc5wsvlKWdKLaq893tY/MAQIFBUqsoEtwMGUMK2l
-	SxL0oGzS4/FiUJ5qdxniWy5cNMSKWKN9OOG3sc7l99OuH7AZBUTZqSFQSGnY14d1x3Ukayl2lUN
-	zyKZaDQUruTu3/qIPQBSZ5R1P4Ri8PGdggYuSN2RejzMxD8ipAK/iDbtmYnXKFg4x/btOhMu98j
-	OlY01goWqqAHxbbswYTeqSlZLuekfqLl4Zng==
-X-Received: by 2002:a05:690c:4806:b0:8b4:d8f4:8cd1 with SMTP id 00721157ae682-8b52047e643mr139434257b3.56.1796143463652;
-        Tue, 01 Dec 2026 08:44:23 -0800 (PST)
-X-Received: by 2002:a05:690c:4806:b0:8b4:d8f4:8cd1 with SMTP id 00721157ae682-8b52047e643mr139434077b3.56.1796143462963;
-        Tue, 01 Dec 2026 08:44:22 -0800 (PST)
-Received: from ?IPV6:2a05:6e02:1041:c10:d8da:78b0:ad48:3b53? ([2a05:6e02:1041:c10:d8da:78b0:ad48:3b53])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2d60sm72565877f8f.3.2026.12.01.08.44.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 08:44:22 -0800 (PST)
-Message-ID: <3159e4be-597a-4bf3-b61b-1cd300be2f75@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 17:44:21 +0100
+        d=1e100.net; s=20260707; t=1796144922; x=1796749722;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vbSUmbWMenn17Z9Ryio7pznJtciW5/RODvym5cq56yk=;
+        b=km8URTfZrqvnNysgOvooHvNgkWIJTN963iQ0Qmpxm1MJ66vMfu5Y9RH3vZAtwAz0dS
+         1J5gO7ICQjKk7DZEsLH3q96RQD2fDFc8D8TLK6wfIBi/WxMmBq7IZ2KzuNW70bgUJK3K
+         VISiS5CC88vjoEluMPXkHJn9WWY6tyvtX+WSG11SxFchdoiwmHBLHnkbVVk6YAhIhC1+
+         b3ad3D8MyF8vz/SBdKeoQ+npxpT6jgMoNN+EhY0kG+uBUFkBUML1zPDQklK015rccN9M
+         R5Gar06RZt6O6d9evw30vLIOM7wHmTz4aVfmaFBMlzwllJI1TYo0nx0maKRfpbh5/Mtw
+         Crfw==
+X-Forwarded-Encrypted: i=1; AL+hErFaZGrYmCYjqsVl8xYME1Ep9uEa6bc+RX9uc4vQbLXCAuRpokt/ZerzQjwTJvcbaTDeK7L5k+1NvA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8/MoLP0PBAiRXFrnex+Xxl+Xt61nCt3z31RPu3Nfvq+tMoHsCK
+	sDlagnEiRBsgVlboScTWpByIVOu/xW2mcps+G/lDqBx/bGMquhAbkVs=
+X-Gm-Gg: AZFdTZdAziB9LivVSb63HfEdDNnVKZkOv9ZVjwUH6BZ3RcpfLdZS2XN8uiew3Fdp7vR
+	lvswBpoh30cKB7CmNozHN5TvT8WlSY4J9f34dwhIfzg96X5rkeWrZtVb4DED/lqbt+e8VtpPe7l
+	p05O+EIE3zi9SKROHp9rFWX4/+kvSr4jJpBNjqsxBx0AqDsJdj/07nGdk8YM16HaDbbtbckWAFS
+	5zTnhoLxGPQ+wF5xtgt+W7C/W3VeD+tKNi/tweNDhrszi2DMz1b2iMzYSnX/ord2jbMCRx2LcEH
+	OhaBCZG8YtEOI/UWpQ3gt0Seg1XTL8ohy6nVQOf+RitKjM6mz5BTXLW63b0jKdU8omWTkoiTAle
+	n1TuLDyQ5vi2vYGRZpmITBPZMZSw+rUDl0fmUd4ek6tKBGSirx8qMPh8sapVYz6J9cy7uCGbJc1
+	0Vq8wrcpYJEUxb7qOtq7H0+xz7jw7Xe0fFUtGY0nwgRpNZTOaPjMBMlj+uo3FkUFRuRDUgwtMpS
+	OF/61avht1AsZWh3S11O1jjIDyrBWDZgXi39EtY5Vkb84V5uJaDvakIfQbKNVs6TIbh8593nzoD
+	B+7nWukZQV9LxIXgEZfyuLdPogvVpBTHioDCb7Du696oEhdXEduwQpEMzdPI
+X-Received: by 2002:a17:90b:2407:b0:3b5:728d:2d30 with SMTP id 98e67ed59e1d1-3b5728d2f81mr7177799a91.40.1796144921868;
+        Tue, 01 Dec 2026 09:08:41 -0800 (PST)
+Received: from smtpclient.apple ([2406:3003:2002:639c:cdc7:5dd9:6daf:e8c9])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde797af60dsm18619969a12.29.2026.12.01.09.08.38
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Tue, 01 Dec 2026 09:08:41 -0800 (PST)
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -113,139 +89,80 @@ List-Subscribe: <mailto:linux-pm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/4] PCI: qcom: Recalibrate the PHY on temperature drift
-To: manivannan.sadhasivam@oss.qualcomm.com,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-        Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org,
-        devicetree@vger.kernel.org
-References: <20261125-glymur-thermal-fix-v1-0-b93a9feae156@oss.qualcomm.com>
- <20261125-glymur-thermal-fix-v1-3-b93a9feae156@oss.qualcomm.com>
-Content-Language: en-US
-From: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
-In-Reply-To: <20261125-glymur-thermal-fix-v1-3-b93a9feae156@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA2NiBTYWx0ZWRfX6gZWj449G0dn
- 3ZlwURtuiS8EOhff7nS+VpLg5BkVf1MYcOO7yG4JIlHx3j1hUT653GNQctUNaIO+VoAdoRVw45J
- ea2ipCFkPiVB3yxbQdulYNy6prNYROcqoEPsEEYmKjaTj4dhq6Mior/iXMTAZeiBJoTWYUWcLjC
- DqqrWGX5ryK01rpDTpFIPsst1AEX3h+cjqPA1keoS7h1G3jd+kDTNqjVdZORqEjddxef940dhoM
- FFwlPY4iWPOXFJrpId12xgeBBxz1G+O9GZHbtXZVoRSovSw/XUqKYdUUM8uEIA0ZYaUxosORH6h
- tUeP5xzn1pW9G5KsWgfElYOWsIoGwdPnZ/7BtieCCZcRT8t2bo6GfPRRJAl6hFclr3kklDsv+JN
- mZdWR9noMXawY6hTduaGwDjKek2x/TSt5BcaEz/KmFKFEonTIP9wzyJSY5p7OyRDmdEQp173bbr
- q0oNCQWQpE5cYHXRoiw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA2NiBTYWx0ZWRfX7AihQdA+p2vI
- T5MySzfohcdwP5Dy+J8mF34KqFoV8Aj+jH8Am5bE2h/q7PsgfUdgMYzjKt+lBl6y7x3gE3A6ELt
- bjUxepqf3i8ldThB8hy/Uj822IspQXE=
-X-Authority-Analysis: v=2.4 cv=Cqoq4X4D c=1 sm=1 tr=0 ts=6b0ef968 cx=c_pps
- a=g1v0Z557R90hA0UpD/5Yag==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=EUspDBNiAAAA:8
- a=--itUQ8Ax_PAFucu8LMA:9 a=QEXdDO2ut3YA:10 a=MFSWADHSvvjO3QEy5MdX:22
-X-Proofpoint-ORIG-GUID: P8n-TgciV8iwfIFGJAjxHl8_mcY6ByTS
-X-Proofpoint-GUID: P8n-TgciV8iwfIFGJAjxHl8_mcY6ByTS
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_03,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 adultscore=0 priorityscore=1501 suspectscore=0 malwarescore=0
- spamscore=0 lowpriorityscore=0 impostorscore=0 bulkscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010066
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.600.51.1.1\))
+Subject: Re: [PATCH] interconnect: imx: Hold a device reference for main NoC
+ QoS
+From: Yige Jiang <yigejiang86@gmail.com>
+In-Reply-To: <aw71FFXhTWEVqUm0@SMW015318>
+Date: Wed, 2 Dec 2026 01:08:27 +0800
+Cc: Georgi Djakov <djakov@kernel.org>,
+ Frank Li <Frank.Li@nxp.com>,
+ Sascha Hauer <s.hauer@pengutronix.de>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>,
+ linux-pm@vger.kernel.org,
+ imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <AD91653C-3173-422A-A77B-6A9A0D4FEBE1@gmail.com>
+References: <20261201183829.474c6efd48b8.imx-icc@gmail.com>
+ <aw71FFXhTWEVqUm0@SMW015318>
+To: Frank Li <Frank.li@oss.nxp.com>
+X-Mailer: Apple Mail (2.3864.600.51.1.1)
 
-On 11/25/26 11:17, Manivannan Sadhasivam via B4 Relay wrote:
-> From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-> 
-> Some PCIe PHY instances on SoCs like Glymur benefit from periodic
-> recalibration to compensate for temperature-related drift and maintain
-> stable link operation. Otherwise there is a potential for a link drop. The
-> recalibration is performed by the hardware during a PCIe link speed
-> switch, which the driver initiates once the temperature change on a
-> polled sensor exceeds the defined threshold. For this purpose, the driver
-> needs to know which sensors track the PHY temperature and the drift
-> temperature.
-> 
-> First, get the list of thermal zones and the drift temperature by parsing
-> the 'qcom,pcie-recalibration-thermal-zones' DT property. Then record the
-> current temperature of each zone, which is the reference the drift gets
-> measured against. Then schedule a delayed worker thread 'recalib_work' for
-> every 5s to monitor the temperature drift and initiate the recalibration if
-> the drift happens.
-> 
-> qcom_pcie_recalib_work() does the actual work of reading the sensor
-> temperatures and performing recalibration when required. The worker
-> compares every zone against the reference recorded for it, and if none of
-> them has drifted far enough, it skips the recalibration. Otherwise the
-> worker performs the link speed switching by scaling down the Target Link
-> Speed to 2.5 GT/s and then restoring the original Target Link Speed. This
-> forces the link to run Equalization again, which recalibrates the PHY
-> against the current temperature, thereby maintaining stable link
-> operation. Equalization only runs on a speed change to 8.0 GT/s or above.
-> 
-> Finally, the recalibration has to be stopped across system suspend as it
-> touches config space, which is not reachable once the interconnect paths
-> are powered down. So cancel the work in the noirq suspend callback and
-> rearm the recalib worker on resume.
+Will send v2, thanks for pointing this out.
 
-This implementation introduces a separate thermal monitoring mechanism 
-in the PCIe driver, including temperature polling, threshold management 
-and drift detection.
+Yige
 
-Wouldn't it make more sense to handle the temperature monitoring in the 
-thermal framework and notify the PCIe driver when the temperature 
-deviates from a reference by a given amount?
+> On Dec 2, 2026, at 12:25=E2=80=AFAM, Frank Li <Frank.li@oss.nxp.com> =
+wrote:
+>=20
+> On Tue, Dec 01, 2026 at 07:22:42PM +0800, Yige Jiang wrote:
+>> [You don't often get email from yigejiang86@gmail.com. Learn why this =
+is important at https://aka.ms/LearnAboutSenderIdentification ]
+>>=20
+>> imx_icc_node_destroy() drops the device reference held in qos_dev. =
+For
+>> nodes found by of_find_device_by_node(), the lookup supplies that
+>> reference. For the main NoC node, imx_icc_node_init_qos() stores the
+>> provider device without taking a reference. Removing the provider =
+then
+>> drops a reference belonging to another owner.
+>>=20
+>> Take a reference to the provider device when assigning it to qos_dev =
+so
+>> that both paths own the reference released at teardown.
+>=20
+> Move this after ---, needn't log into commit message.
+>=20
+> Frank
+>=20
+>>=20
+>> Tool use: Codex helped prepare the commit message and check the diff
+>> against the interconnect tree.
+>>=20
+>> Fixes: f0d8048525d7 ("interconnect: Add imx core driver")
+>> Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+>> ---
+>> drivers/interconnect/imx/imx.c | 2 +-
+>> 1 file changed, 1 insertion(+), 1 deletion(-)
+>>=20
+>> diff --git a/drivers/interconnect/imx/imx.c =
+b/drivers/interconnect/imx/imx.c
+>> index 9511f80cf041..f930a947a622 100644
+>> --- a/drivers/interconnect/imx/imx.c
+>> +++ b/drivers/interconnect/imx/imx.c
+>> @@ -124,7 +124,7 @@ static int imx_icc_node_init_qos(struct =
+icc_provider *provider,
+>>        struct platform_device *pdev;
+>>=20
+>>        if (adj->main_noc) {
+>> -               node_data->qos_dev =3D dev;
+>> +               node_data->qos_dev =3D get_device(dev);
+>>                dev_dbg(dev, "icc node %s[%d] is main noc itself\n",
+>>                        node->name, node->id);
+>>        } else {
+>>=20
 
-The PCIe driver would then only be responsible for performing the 
-recalibration and updating the reference temperature upon successful 
-completion.
-
-This would avoid duplicating thermal monitoring across drivers and 
-potentially allow interrupt-driven temperature monitoring instead of 
-periodic polling, whenever supported by the hardware.
-
-Temperature drift monitoring is not necessarily specific to PCIe PHYs 
-and could benefit other devices requiring temperature-dependent 
-recalibration.
-
-Another concern is the thermal zone lifetime management, which is 
-currently a weakness of the thermal framework when thermal zones are 
-accessed by external consumers. What happens if the module providing the 
-thermal zone is unloaded while the PCIe driver still holds a pointer to 
-it? Without proper lifetime management or a mechanism to notify 
-consumers when a thermal zone is unregistered, the recalibration worker 
-could dereference a stale pointer, potentially resulting in a 
-use-after-free.
-
-How is the temperature drift threshold characterized?
-
-The implementation assumes that the PHY electrical drift depends solely 
-on the absolute temperature difference since the last recalibration, 
-regardless of the temperature variation rate, the absolute temperature 
-or the thermal history.
-
-Is this assumption supported by hardware characterization? Could a slow 
-temperature increase or prolonged exposure to a given temperature cause 
-electrical drift that would remain undetected by this mechanism?
-
-Additionally, with a polling interval of five seconds, transient 
-temperature excursions between two consecutive samples may remain 
-undetected. Could such excursions affect the PHY calibration even if the 
-temperature subsequently returns within the acceptable range?
-
-Finally, updating the reference temperature when the recalibration fails 
-could mask an uncompensated drift, allowing it to accumulate over 
-successive failed recalibrations without being detected.
