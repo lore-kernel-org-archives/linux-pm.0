@@ -1,123 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796119434;
-	b=E+TaQWYu6Z/PBr+6tSqYEVM2e+mfTd80wxvGPIvJrpbqhFrj6GiJibtSt0R9VHO0WmlT
-	 G6KMUeFeOBR/avRjC7Pv8c84AfmjkuwLZwV/nj/CWCAPZD7kdkm4hr7G5jz6P/CcwLZ/N
-	 ZWwc1WuXQ1d+Dh/DrySIGE7PRkcX1pobLV2HOIYoEHN9zoEBDqklspki5H6M0RNVjC4Rm
-	 FUnrUAkUlB7hfqqhpqZOqROyVjFOrpeENa6BNDlZ1lBh2L8l2Tn2n9GNqlNAKSw2cytsZ
-	 TAkaxgwozNTWovugXt1U5MpMj4qv8Bxv3UnlzKaQMvNn9d7yxKUovtlwH4WXBtA5I/A==
+	t=1796119554;
+	b=Gh3ckr2w1CLASCdqUNdJJ+es6ly7b6AJZ4mJZS5mYNKzobpeL4CNO6mcE2ElTUBGvScf
+	 aHSm4PrlDEE9hMIu2BTUMorxnMlnrkiVSG7d3UDbeq8Yk7DxSUcYdzW9ClryDt0NttPIl
+	 kGvioNHHqitmrvo/exlAaMcGEMxaEXTecdvFuJAg0Bv2W3NSDSCEiTalGU15v+sj/U6sk
+	 qREIbSWjx1Gmj72HSRAD7WjLjvYBkxu6fsYfBIbPHjYwZ2aQhqlbvkbEWfEO5tGBcneyG
+	 Bh/nacvloorDI2QucCG9SSS9iN/ju5vyIlqgi8YuK5ccvsI6gPtBM5xT4xVkjpkh3FA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119434;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119554;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
 	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=J1CO9J15wDxPB1svVngJBPRX96acNtE5RWskusSmX0I=;
-	b=sdXOESwNq69/TVAT7kX6TdpUx+lcYIFPTAQrf9kUEVOHhBj5a6QcJJDj4FnehqW9t+g2
-	 ys5Qr+4KX1OVOYqmCYOAdcFm64rzn2BK7B3o3tSct08L+yNQzU5QXtXeX06q6dlvDlw4s
-	 nmxiqiSKmOCc5+mrAGG/Yo1Yjf/soGGwz7+BoTsp4IkBrY4LIMm+D2v/snP3Cg9qTQexE
-	 vo//r/gGyFabnXQUdqcnQ3p5rwqj9OwwLpKfG8fWmRoSf3mNXsoH6I547T/Z/dOv3WR4A
-	 xig9KH4xr8p6QuLXNPJDHeP3lPROgEgs35sXZ2Drv8ZVseTRx5JA+mXjxyAJ9i8RKFg==
+	bh=KT5QDsBFDmKHd2GMLPLr2UvyvFj5z29OKczGhSIgZkw=;
+	b=OIqCWgcfYS644AUBfvtTvqAfSGKflMsg15CxYqULdTk/ZQRKtFMoagH+mGeQU2zeUsfk
+	 sDH4QLtfq3jZc5ePfmAVv74zumGVjFs/OW05AO+k41cPfImLS8O5bfbGolPuW1QFZ/QfD
+	 IrUEiR8VFLpfdY7g9EyHy5AcU6TV9/GjOGpcQveKSt1xKG68OaL50imyx7KJz7RctV4tY
+	 Pb0tWHlXA0W2Hjbm3TI5Bpb+gGuUjQF+19oVHl6PajCN1OyuKNOakRppgkWmw4+v3PReT
+	 UZg1nKkmfrBNCLCZrWldWxEWvt/l3chgSLGmgrsNTeAQdUEWvdgKLfA5ojes9/aWO6w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WjvzCdIi;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=j7QgOQFA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ae74F0IU;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XN+sUYJu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71EDA606A325
-	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 10:03:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71EDA606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B014606A31A
+	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 10:05:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B014606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WjvzCdIi;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=j7QgOQFA
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B17jYA91044275
-	for <linux-pm@vger.kernel.org>; Tue, 1 Dec 2026 10:03:40 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ae74F0IU;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XN+sUYJu
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B16nRWD1232400
+	for <linux-pm@vger.kernel.org>; Tue, 1 Dec 2026 10:05:53 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	J1CO9J15wDxPB1svVngJBPRX96acNtE5RWskusSmX0I=; b=WjvzCdIiCV3whJJw
-	FKPU1qs0GvY/cF4MDSDTOTT1bqyBlItaEiZxm24fDckNw+nxxH+j4r3PJJt3kNxI
-	RPz9UyMo5GZyq77IoaoZT8P2elwU0BxOCd2EruBol4suCVZ+YdaSNn6nPtkzGWIN
-	8qi3GKO7zIE8pX+IRM89bm4fEF9q9EV7ltt4rfQvGUgqYdJ1IEXTGmKFa9gnJ5lE
-	3qvFcHRrKNuJAKv8febwFqkKhaQjKWqC4yepbu/S9Ya3V9Nlhm6Yc4xMCu2AEgwE
-	9qWd4sq+e4wWJiARmenTDdMlwa8A2VYmouJjj9uAQin48g7Mbxp+ZykX95qftHio
-	u2IXaQ==
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9ke324s7-1
+	KT5QDsBFDmKHd2GMLPLr2UvyvFj5z29OKczGhSIgZkw=; b=ae74F0IU0GMJsShd
+	Td/RcFX49WcSvOD2UKlWk82xO28G8ogWu/s4zA99tWy/K59YlO+V2yCgHj4RiK+u
+	zgleeh7nVyox4SjjQRmv/nJ5uwFR+EPSslsDNiHjeezH99i/uFeugjRDXBEg3N5/
+	FDZuK5CBEN4lnk4PZjF3aUgsnLBFRJ82Eikx+mQPP0cC/+4tbHLlJNk3qKOucExc
+	f5iCN5334Su7JEtGGp/gpJy6v1uZhCB1bYaefWogroFVNeZ4NYhvL+iy+Ezj5doX
+	r8PGnruSNuWd0+IItVyTxujM+LIaYd8AaPCAV/BsCmQ/18VjvX7L7OxzXECJWaX7
+	np7Lyw==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9sadgu2u-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 10:03:40 +0000 (GMT)
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8b69d1f2a18so8036277b3a.1
-        for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 02:03:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796119419; cv=none;
+	for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 10:05:53 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3ae19907a31so11453400a91.0
+        for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 02:05:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796119553; cv=none;
         d=google.com; s=arc-20260327;
-        b=ekcE0228wXo6w1BE+8i690ZI2GSh5Z/Bmk0LESJBnCoqG9qZxBF+IxIhxKA1gSIrvN
-         JmRBKdQlI1z4Fy+s2ZcjcKf0DEBhoewvV5r9JOOewyCdR6fRlmL/XisO/OxZxqetwSBu
-         MFpkTarDgE2DgbOD5xfEltAi8u3Cpsf5R5wf6CmuWZnqg7H3ucaognTehzFwpIFaw/PX
-         pIeFiZYDJB8Wn9VXITTJbtGYroEzZmryDZzwsTNCiHC4ikvFw5wLn/NtnHvSfjI1UuLJ
-         tuGyxU5VutAmpNf4nlTfbwUSKqf3CaTal4IsnsJRV6O2EGsanEklx8WBvPTVwZV3NWyg
-         N9+Q==
+        b=bUjdJHbyo+qIghmb/WgUzQfae/VxMqoWuYVyBjKqOTuzovcBuMMMs1DO39G5k/LznP
+         IcuD7Fx6g25pJR6HDHrErs1NFhI5n1mdmQXYt8wXjKfy+/MIPuzN1ynzP/cNG+L2ftV2
+         DbkF60+R6A0LIF20olIYZML4OixR1j1qxJ/DKOIwmXEPJev8Tuxte7Lbtmk+Y358fK2S
+         wd4GawVz3yYsjO85zCcTLaC4MeAcCrpTzlzj+RIcBHhJxN8ApbnEB1oPDyfv6cfYALfE
+         xwfDsXpJSLW5SLnr0FSz7uQmJJA5XP1H3BQAxozzAs/9xtc79JMB+0yrk1/x1P0aFAGR
+         EIcw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=J1CO9J15wDxPB1svVngJBPRX96acNtE5RWskusSmX0I=;
-        fh=I6I8IxVwd9ih9uOuxES1pEERAilUx4tLFmM3kOyld1g=;
-        b=eR92Ln24dNuvV3ihhRYZd9pWkzzipizSqP1kGIMu8pNFii3/ZW0dvM09SXrTmDVuNN
-         ixpa2ONAd/AC2PkOG19N2Xi75w4JFSuEYGyi59vCIORh4aFDsDQ3k+gDsz+YylHl4LtK
-         RDIDxv82WpKr5fIhCZOEgEMgAhPY+iiIN4WO2ytbEM2SjHbpR0FshyOVv+ybRY7t5CGt
-         FC9X7aoBQU0n5ScXqdUrfg4bdJIDREqLKmBq935PzmnFZtkQU7IbVgn8RN3kyOAZK431
-         noaEQA77PQ0Hvq5zCya8A4eUqAYFcQzFW2hFGwBoWr1uwWHfZwZ3bSvlGBONBOIU0wua
-         PdsA==;
+        bh=KT5QDsBFDmKHd2GMLPLr2UvyvFj5z29OKczGhSIgZkw=;
+        fh=IjrIDH8VdUertDILuawKMLMNaXncnl+JBnfLv7Pa9fs=;
+        b=pzpTfAgx38TSiXIc3m4KbXPLvw/No+evaBbtX0gwEl4/FB57fea7ggMrOmDzbIgFiz
+         NFz1rm1OcSiZSQ6ikDKlqhLyb2mRBtzhLa6U+yRVfQjEexaTm8XNxYE3SWmwAXEOFNix
+         ZzyCHfiO46Gg0dAtEBN1RDS26Awv6/VTeVpLp/zBi5YdV5luNS5EDGLMQ0KtPumcdItg
+         PciZlIgEckh6BhlVyGSiKo7S1NYM5JmELswFSjGiHRb75TszhOO99saYdE7jrO+EDu+4
+         iC7caCIZ2qyvJy2Aj+T1OAW4Wzjsl0O82LEVjul7a69qi+j063uFFceyO33R7xbcsuec
+         5U9Q==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796119419; x=1796724219; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796119553; x=1796724353; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=J1CO9J15wDxPB1svVngJBPRX96acNtE5RWskusSmX0I=;
-        b=j7QgOQFAPTENj/ylJBApPzSInw5B67RiS/dtYwYpBvDINN1uLDH4QU3EGzcDCpJkA9
-         DlytUeysATPvzsmOY/EvPQCfj/+VyZNHtwHRbU2aA5sVBQOy2wUx0B8k5/UIYwVCdzFJ
-         loVlxmyIl/FwNNQ9j0lRJ3EEzdJpAOLc+FxNVwm4DnueEB/GgDi7rVtYG1DdiDeGRbW/
-         +PnXI1mGj8XZA1CaIePB7HqiscoSoMNEwPqKy4g8FMykUyA9pqug3GLITzU+Uu2KmguS
-         t6Uoxl0PKJ2CRY4KU3cqnH8ep1RkJV2kPpK2LENEtd+sAGZqSssn2NFHG9WH7lpejI5g
-         i7Ig==
+        bh=KT5QDsBFDmKHd2GMLPLr2UvyvFj5z29OKczGhSIgZkw=;
+        b=XN+sUYJullcrBsKZZWRQk6NN5xVKKIqcOd/ZLoRFYGjBrt8b1DQ2ORJ4NBKpvKhgio
+         YN33GJQjnxF12VXphpslR8oNIqDvW98K+rdm7KAYjuwGk9T9EEipASaK8uUUFr4ErD5t
+         E7W/V2uawOXIWGhOS586QO8AM4jtlFknPiTK9/Wn/Yb6yVmWEHeMhDx/xwhb6bkZcNa+
+         1+HiLTbXpep/TWdP1iP4d8lutyhlj43CTSW6GfgEgDpuQt7EOHMmX1NxaIv+Vrbg7VU0
+         g4gnwDSgabHmrxmst9S3cwTSTwLABNdpM9DeP3IP/7rhwQ0aYsiF4Wlb+Q4MI1rESXoV
+         7tWg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796119419; x=1796724219;
+        d=1e100.net; s=20260707; t=1796119553; x=1796724353;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=J1CO9J15wDxPB1svVngJBPRX96acNtE5RWskusSmX0I=;
-        b=D1VaEGuLKI67uF1avlqW2w1+yiGMBFqXveV+bFCQdn17ik/zhOo243Jw2qC3W/t63J
-         RlMTUO5tSl+25l3fcd+eLzMWP1KHhSHDM2kdOoM7flfOGEl8W6tovgelRCv7V5aBfwI7
-         CUgHIcbZqyUtcJk+cTXeGg9ANHFUJvuUbriqHFMgQqC+rBU7td6hnwV/cCvO26wpYvZE
-         RZO41/Xr1uI8GnvUl92HIp06OsTiRMd9LEBwf1utjea9HCiUcPn38O4eKEj5ZoEMowUR
-         FcAwDY2D7jjS56iPI/lmSbEUoELhKDHvq+tvqW1kNybwaoDgPDcr2XR61YEczhyheX7T
-         BPGQ==
-X-Forwarded-Encrypted: i=1; AL+hErFKujq85kYpywr4N9oUx2O4YtHebflW3Iobn2VGvLXiJuRCTyyg5GfhIyM3EGE3pe9NPNaaEBPUsg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8rHA+IVJCxuqT+3M7aRaPD42dtu9PClQN9jsYBZlXR80Nf+SZp
-	5CFL2hPCFqEIcJJtOd19+QTXFenBRlvau4ZWU8iUGT2Nhipm7gSQJh1W7RgTBAe7fpQIFMWydT5
-	Vn1t52uvt10pFpQgmbgL6zlrPuv7ocm9S/BNWL4NqAasJ4KrduWiPdaZ2gxd3N8xonMuwUz0xiV
-	i2LhceqJgIOQbCmGXObCHQNEKbHDiSaue9FODA
-X-Gm-Gg: AZFdTZcPR028iPOWdNOOSPAws0Njinqi2Ao9lj0raLw2nKpnCSMYb+JV/fMQb0ocnVv
-	q4yRLcYmDhV9Vy2Vp8bs9nhLV/TXKsWoff64qMjl6H06EtzIlNoqLVXERFAjdtOrJEsv1DAnhZf
-	1lizYrhrGT3X94MdlWOoYuWFetM3xNXzc+9O8Ixs9EXFO0fxw8PDu8IGLBLQ==
-X-Received: by 2002:a05:6a00:124f:b0:8a6:8f27:d4d0 with SMTP id d2e1a72fcca58-8c8792b667dmr27545618b3a.3.1796119418826;
-        Tue, 01 Dec 2026 02:03:38 -0800 (PST)
-X-Received: by 2002:a05:6a00:124f:b0:8a6:8f27:d4d0 with SMTP id
- d2e1a72fcca58-8c8792b667dmr27545600b3a.3.1796119418279; Tue, 01 Dec 2026
- 02:03:38 -0800 (PST)
+        bh=KT5QDsBFDmKHd2GMLPLr2UvyvFj5z29OKczGhSIgZkw=;
+        b=M1F2HygoQvMsLOzxjmSw0IhuKbgCC4IKaF0qWG3pGNdHz3cWSuVdSrKrp8tgmHeieR
+         YPCnYgNBQyGd3RCKL6nr3cNZ15S27BEghfocLeBaiPWAvaoAKkRVCTSq3/PP7BjG60bY
+         RuO1l07p8UtYmaP9VtJL/eRxbXDM9A2xFC05Njy4IWHqgkQABbIeQJPcUfYNUJpuQMQT
+         NSq/Ld3ZpEz9KQXygLbb+x0JHtMkxQOt8ro2RvEuboGbLA9ZZXdufYR9PnyKauEx/Q1C
+         Za3byZXxt8Lrdo7tZdT1F9WlwocgSWHGuNVIWq0ooEJZMZpsGKDSEEFDgvzFcIPusV4p
+         YNig==
+X-Forwarded-Encrypted: i=1; AL+hErFVCZAUFbZ5Dv8YmaDaprCiNnSpOA1yE/qRxsxsLwrzYaLPTEh21cmyAMiTv/YUH1f2BoCJxg8RCw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+8t+nqEILdQmKRxN8GWUCdHHz32JpQ5gijJbLkRr1RRNEKRh1n
+	v8k24XdS+Q1pd3oBBQzrB4iSuqO87TCzL9icsAu2JHv6lwczWCGFZqxgRp4QHM0W1S5jXS2Lxbq
+	1O2aOwsjSDcN4oM/77C78rZHQVujUBsPS5teKICkpMtzAVRj7raF05sj8xGYdnWPU0sKd0H1lu+
+	5RVp7DsNhJfxRKSGkOAOiUZahaX0ml3NpvInJe
+X-Gm-Gg: AZFdTZfBD4xhxtWl1tOxSL5pJCwP5LwsgjOPfFjxK6AUkD4GoPPSZbvD5gEGymCbxHV
+	7lE5prX1RwgzsOKIOnZKFYWBhLKSy5O/zUC6/A8dVPJNJhjoE6c+2cS/GADDNQ9LVqdu11WfywG
+	3nyPdsZ02bakRSyyIuIi2sdY17MXiWa7+XDDlR7p2ih8ixPPGkkUWHKZ4X+A==
+X-Received: by 2002:a17:90b:4a4f:b0:3a0:cca0:4a8c with SMTP id 98e67ed59e1d1-3b41c8e0c68mr25156807a91.7.1796119552940;
+        Tue, 01 Dec 2026 02:05:52 -0800 (PST)
+X-Received: by 2002:a17:90b:4a4f:b0:3a0:cca0:4a8c with SMTP id
+ 98e67ed59e1d1-3b41c8e0c68mr25156795a91.7.1796119552468; Tue, 01 Dec 2026
+ 02:05:52 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -127,266 +127,148 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127181958.113639-1-patrick.delaunay@foss.st.com> <20261127191823.v2.2.I59b2ea87f07947037b772c49c277092c887f4310@changeid>
-In-Reply-To: <20261127191823.v2.2.I59b2ea87f07947037b772c49c277092c887f4310@changeid>
+References: <20261127181958.113639-1-patrick.delaunay@foss.st.com> <20261127191823.v2.1.If3d55e03486413ca40ac73f9bf07046e76a00f0a@changeid>
+In-Reply-To: <20261127191823.v2.1.If3d55e03486413ca40ac73f9bf07046e76a00f0a@changeid>
 From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 11:03:27 +0100
-X-Gm-Features: Aa3M54qZHFwVAe8Vzh2jpQRJ1ntXmAvjeftblj02Efk53ohqvLs4wixDj2mqhSA
-Message-ID: <CAPx+jO-Dqw94c5xbT3f10bcwS5pzzsNcsT7RU43KCmp=STpDhQ@mail.gmail.com>
-Subject: Re: [PATCH v2 2/7] pmdomain: st: add STM32MP power domain
+Date: Tue, 1 Dec 2026 11:05:40 +0100
+X-Gm-Features: Aa3M54ouNjmFGwqbr-il9mQFyUpzEfm7rSpJHoAxgr5h3UgKvyXdEYu8F5MvuDg
+Message-ID: <CAPx+jO-=eRP0EpVMSEoNchh6mTOXSb+jdAN4Obm2cmDO_VAQ=A@mail.gmail.com>
+Subject: Re: [PATCH v2 1/7] dt-bindings: power: st: add STM32MP PM domain
 To: Patrick Delaunay <patrick.delaunay@foss.st.com>
-Cc: Ulf Hansson <ulfh@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+Cc: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
         Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        linux-kernel@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com
+        linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+        linux-stm32@st-md-mailman.stormreply.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-ORIG-GUID: Rt4l1VLLh1Grgk5DeKKjWndhqD3rx6re
-X-Proofpoint-GUID: Rt4l1VLLh1Grgk5DeKKjWndhqD3rx6re
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzOSBTYWx0ZWRfXyqaKuZPTYgE/
- 6XyffXfVUmt9/CPOwBvbgQ+lGixhZunjTnou8wcNwHxoYBUp1SCy8JzmdqSSrCvQO9arbE3qPle
- bzSZ2oYUTG9I03HHCffDuVSrQ7Yg90F4DuQfDdxrhxvwqJXgExnQ/eC2LMQv/JP9pC8guC/LxaR
- GPMjLM0eUWxWcFyRJYlHHrwG0XfRMtFvdTETKBZvLXyqhGrHZhzEtGZoDGJ6XgA035MOkDxg/04
- rtCOM0mACDqc5+hAkUs5A2XP+/C5f84TEcc5edCX2vPmdq3gjlXvFDUyES5oSwQ53R99zpHSPHH
- XPtqSQXYrS5i2MD2ieStp88HoE/+iuZc1b0Yo3jB+Xaxj/WSH3OZhIFE82xuJfuGm3FJMaTMXSR
- qKH2NxLUhyoWwR26jyvEaAnpvcTY+MblrnvGBICPRHFSR4QrDwM3rRCdR6+nxOW8c3Y9iPBTiKn
- 5v5mQdgMGO+k1gK1hEA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzOSBTYWx0ZWRfX2gdPL1qMv047
- X1dUF65BxwJl7krjAozPoiuhpSsv9+rtYdXF6qfWOlHIY779EWSm+pPLMLBNpMJv3uhtp3rpYT8
- qwPUMIePiPFXVx6KCmVEcpsaNyygylk=
-X-Authority-Analysis: v=2.4 cv=H8BOUOYi c=1 sm=1 tr=0 ts=6b0e9b7c cx=c_pps
- a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+X-Proofpoint-GUID: pSSheLogqrVkmShzfgh_EY2aeRM2tEc6
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA0MCBTYWx0ZWRfX59FL3mn6gAAf
+ IdpAy95noWpsTEq4uH8WpFDacx6/cQ084awKknI3vCP209S5sA59J2Nz4/iGS79ehCJPQA25Rwm
+ M3kEn/AfV8mDH3i3pbJn0TWf0UYH25F2Hjy7sEbtcG0+r9S3KfD/OBs9K2mAPcTWF2/FpqfClOP
+ LZ/Sqgf5cveGmj5WuagADAMSfsMhNrEVNaJC7Es1VonBu562J7cF+lXQcx+M5RMsAxX90WTy2i2
+ hqJfzegaMhJob3JGc/jrNILUSDE460/WzgJksBvXtaROztf7h7D3j2fXT0sSBZMH0mSYtf91M4P
+ K45Q9Ku9I5e+Yk9J7qWq9jjf78DABdriKV1ECmTTSnqrygB6NT/QYaiufpzrWrRaikJ7t4K9JzA
+ jn1rpsUlJETG0jab/6OCb4NBJJcTJafCUbVdBqAOCNA1tC/wIbgtitujXTzY6TMKIZYOJfDoFC8
+ bRrFsNbNOhWaVNHgTUg==
+X-Proofpoint-ORIG-GUID: pSSheLogqrVkmShzfgh_EY2aeRM2tEc6
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA0MCBTYWx0ZWRfX6OxIIbX5UiOe
+ 4zG8Av2WczCCk4AugXR2Fv9J+/uZi5B10GUW7EGG1CN+cW/HvD1G+JzWr9h0QFsh/1h3tRd20ak
+ h5rYrFXyvRprBvymVgQfpuUIMhMrjEw=
+X-Authority-Analysis: v=2.4 cv=SpUFe/O0 c=1 sm=1 tr=0 ts=6b0e9c01 cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
  a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=_glEPmIy2e8OvE2BGh3C:22 a=8b9GpE9nAAAA:8 a=SRIYwMtUNH451uaLisIA:9
- a=QEXdDO2ut3YA:10 a=IoOABgeZipijB_acs4fv:22 a=T3LWEMljR5ZiDmsYVIUa:22
+ a=Um2Pa8k9VHT-vaBCBUpS:22 a=gEfo2CItAAAA:8 a=8b9GpE9nAAAA:8
+ a=AigpRn4E1MYvACxCfkoA:9 a=QEXdDO2ut3YA:10 a=mQ_c8vxmzFEMiUWkPHU9:22
+ a=sptkURWiP4Gy88Gu7hUp:22 a=T3LWEMljR5ZiDmsYVIUa:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 lowpriorityscore=0 malwarescore=0 phishscore=0 priorityscore=1501
- bulkscore=0 adultscore=0 impostorscore=0 clxscore=1015 suspectscore=0
+ spamscore=0 adultscore=0 phishscore=0 priorityscore=1501 impostorscore=0
+ lowpriorityscore=0 malwarescore=0 clxscore=1015 bulkscore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010039
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010040
 
 On Fri, Nov 27, 2026 at 7:20=E2=80=AFPM Patrick Delaunay
 <patrick.delaunay@foss.st.com> wrote:
 >
-> Register the STM32MP D1 functional-dependency domain as a generic
-> power domain below the PSCI cluster domain.
+> Document the STM32MP D1 functional-dependency power domain.
 >
-> Devices attached to D1 require the cluster to remain active while they
-> need their RCC clocks. D1 has no hardware power-switch operations and
-> does not propagate active-wakeup constraints; wakeup routing is handled
-> separately by EXTI1 and the retention domain.
+> Some peripherals assigned to CPU1 rely on RCC clocks that are available
+> only while the Cortex-A35 cluster is active. Model this dependency as
+> a child of the PSCI cluster domain, which represents the PWR CPU domain
+> powered from VDD_CPU.
+>
+> The D1 domain does not control a separate power switch. Device wakeup
+> routing is handled separately through EXTI1 and the retention power
+> domain.
 >
 > Signed-off-by: Patrick Delaunay <patrick.delaunay@foss.st.com>
+
+For the record, this looks good to me. Let's see what the DT maintainers th=
+ink.
+
+Kind regards
+Uffe
+
 > ---
 >
 > Changes in v2:
 > - update commit message
+> - update binding description
+> - move additionalProperties after required
+> - rename "power-domain-d1" to generic name "power-controller"
+> - remove "generic" in binding title
 >
->  drivers/pmdomain/st/Kconfig             |  14 +++
->  drivers/pmdomain/st/Makefile            |   1 +
->  drivers/pmdomain/st/stm32mp-pm-domain.c | 128 ++++++++++++++++++++++++
->  3 files changed, 143 insertions(+)
->  create mode 100644 drivers/pmdomain/st/stm32mp-pm-domain.c
+>  .../bindings/power/st,stm32mp-pm-domain.yaml  | 48 +++++++++++++++++++
+>  1 file changed, 48 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/power/st,stm32mp-pm=
+-domain.yaml
 >
-> diff --git a/drivers/pmdomain/st/Kconfig b/drivers/pmdomain/st/Kconfig
-> index a77a70211f61..da8a54d44158 100644
-> --- a/drivers/pmdomain/st/Kconfig
-> +++ b/drivers/pmdomain/st/Kconfig
-> @@ -1,4 +1,18 @@
->  # SPDX-License-Identifier: GPL-2.0-only
-> +
-> +config STM32MP_PM_DOMAIN
-> +       tristate "STM32MP PM domain"
-> +       depends on ARCH_STM32 || COMPILE_TEST
-> +       select PM_GENERIC_DOMAINS
-> +       default y
-> +       help
-> +         Enable support for the STM32MP Power Management (PM) domain dri=
-ver.
-> +         This driver implements a generic PM domain for STM32MP SoCs, al=
-lowing
-> +         the kernel to manage power domains for various hardware blocks =
-using
-> +         the generic power management framework. It is typically used to
-> +         control the power state of devices and peripherals on STM32MP
-> +         platforms. If unsure, say Y.
-> +
->  config UX500_PM_DOMAIN
->         bool "ST-Ericsson ux500 Power Domain"
->         depends on ARCH_U8500 || COMPILE_TEST
-> diff --git a/drivers/pmdomain/st/Makefile b/drivers/pmdomain/st/Makefile
-> index 6d8b617eb834..0e8131b7fe9d 100644
-> --- a/drivers/pmdomain/st/Makefile
-> +++ b/drivers/pmdomain/st/Makefile
-> @@ -1,2 +1,3 @@
->  # SPDX-License-Identifier: GPL-2.0-only
-> +obj-$(CONFIG_STM32MP_PM_DOMAIN)                +=3D stm32mp-pm-domain.o
->  obj-$(CONFIG_UX500_PM_DOMAIN)          +=3D ste-ux500-pm-domain.o
-> diff --git a/drivers/pmdomain/st/stm32mp-pm-domain.c b/drivers/pmdomain/s=
-t/stm32mp-pm-domain.c
+> diff --git a/Documentation/devicetree/bindings/power/st,stm32mp-pm-domain=
+.yaml b/Documentation/devicetree/bindings/power/st,stm32mp-pm-domain.yaml
 > new file mode 100644
-> index 000000000000..1a6393840f56
+> index 000000000000..b4118e1e5a38
 > --- /dev/null
-> +++ b/drivers/pmdomain/st/stm32mp-pm-domain.c
-> @@ -0,0 +1,128 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * Implements PM domain using the generic PM domain for STM32MP SoC.
-> + *
-> + * Copyright (C) STMicroelectronics 2026
-> + * Author(s): Patrick Delaunay <patrick.delaunay@foss.st.com>
-> + */
+> +++ b/Documentation/devicetree/bindings/power/st,stm32mp-pm-domain.yaml
+> @@ -0,0 +1,48 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/power/st,stm32mp-pm-domain.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
 > +
-> +#include <linux/device.h>
-> +#include <linux/module.h>
-> +#include <linux/of.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/pm_domain.h>
-> +#include <linux/pm_runtime.h>
+> +title: STM32MP power domain
 > +
-> +struct stm32mp_pm_subdomain_link {
-> +       struct generic_pm_domain *domain;
-> +       struct generic_pm_domain *subdomain;
-> +};
+> +maintainers:
+> +  - Patrick Delaunay <patrick.delaunay@foss.st.com>
 > +
-> +static void stm32mp_pm_domain_genpd_remove(void *data)
-> +{
-> +       struct generic_pm_domain *genpd =3D data;
+> +allOf:
+> +  - $ref: /schemas/power/power-domain.yaml#
 > +
-> +       pm_genpd_remove(genpd);
-> +}
+> +description: |
+> +  The STM32MP SoCs contain a D1 domain for PWR and RCC, which defines th=
+e
+> +  devices assigned by RIFSC to CPU1, the Cortex A cluster powered by VDD=
+_CPU.
+> +  the devices in this domain are functional and clocked by RCC only when=
+ the
+> +  cluster domain is active, not in Idle state. The devices in this domai=
+n are
+> +  not powered by VDD_CPU and are wake-up capable in Stop1 low power mode=
+s.
 > +
-> +static void stm32mp_pm_domain_release_subdomain(void *data)
-> +{
-> +       struct stm32mp_pm_subdomain_link *link =3D data;
+> +  This power domain node represents this dependency (see PWR table
+> +  "Functionalities depending on system operating mode").
 > +
-> +       pm_genpd_remove_subdomain(link->domain, link->subdomain);
-> +}
+> +properties:
+> +  compatible:
+> +    const: st,stm32mp-pm-domain
 > +
-> +static void stm32mp_pm_domain_release_genpd_provider(void *data)
-> +{
-> +       struct device_node *np =3D data;
+> +  '#power-domain-cells':
+> +    const: 0
 > +
-> +       of_genpd_del_provider(np);
-> +}
+> +  power-domains:
+> +    maxItems: 1
 > +
-> +static int stm32mp_pm_domain_probe(struct platform_device *pdev)
-> +{
-> +       struct device *dev =3D &pdev->dev;
-> +       struct device_node *np =3D dev->of_node;
-> +       struct generic_pm_domain *pd;
-> +       struct stm32mp_pm_subdomain_link *link;
-> +       int ret;
+> +required:
+> +  - compatible
+> +  - '#power-domain-cells'
+> +  - power-domains
 > +
-> +       if (!np)
-> +               return -ENODEV;
+> +additionalProperties: false
 > +
-> +       /* The OF node must specify us as a power-domain provider. */
-> +       if (!of_property_present(np, "#power-domain-cells")) {
-> +               dev_warn(dev, "%pOF lacks #power-domain-cells\n", np);
-> +               return 0;
-> +       }
-> +
-> +       pd =3D devm_kzalloc(dev, sizeof(*pd), GFP_KERNEL);
-> +       if (!pd)
-> +               return -ENOMEM;
-> +
-> +       pd->name =3D dev_name(dev);
-> +
-> +       /*
-> +        * Domain based only on PM clk framework, no GENPD_FLAG_ACTIVE_WA=
-KEUP
-> +        * support, the wake-up path is handled by interrupt driver with =
-its
-> +        * power domain. GENPD_FLAG_NO_STAY_ON as domain no required sync=
- state,
-> +        * domain allow low power modes even if devices are not probed
-> +        */
-> +       pd->flags =3D GENPD_FLAG_PM_CLK | GENPD_FLAG_IRQ_SAFE | GENPD_FLA=
-G_NO_STAY_ON;
-
-Do we really need to use all these flags? I can see that the
-GENPD_FLAG_NO_STAY_ON makes sense, but can you elaborate on why the
-rest are needed here?
-
-> +
-> +       ret =3D pm_genpd_init(pd, NULL, false);
-> +       if (ret)
-> +               return dev_err_probe(dev, ret, "failed to init power doma=
-in\n");
-> +
-> +       ret =3D devm_add_action_or_reset(dev, stm32mp_pm_domain_genpd_rem=
-ove, pd);
-> +       if (ret)
-> +               return dev_err_probe(dev, ret, "failed to add action\n");
-> +
-> +       link =3D devm_kzalloc(dev, sizeof(*link), GFP_KERNEL);
-> +       if (!link)
-> +               return -ENOMEM;
-> +       link->domain =3D pd_to_genpd(dev->pm_domain);
-> +       link->subdomain =3D pd;
-> +
-> +       ret =3D pm_genpd_add_subdomain(link->domain, link->subdomain);
-
-Rather than using pm_genpd_add_subdomain(), I prefer if we could use
-of_genpd_add_subdomain() for cases like this.
-
-> +       if (ret)
-> +               return dev_err_probe(dev, ret, "failed to add subdomain\n=
-");
-> +
-> +       ret =3D devm_add_action_or_reset(dev, stm32mp_pm_domain_release_s=
-ubdomain, link);
-> +       if (ret)
-> +               return dev_err_probe(dev, ret, "failed to add action\n");
-> +
-> +       ret =3D of_genpd_add_provider_simple(np, pd);
-> +       if (ret)
-> +               return dev_err_probe(dev, ret, "failed to add power domai=
-n provider\n");
-> +
-> +       ret =3D devm_add_action_or_reset(dev, stm32mp_pm_domain_release_g=
-enpd_provider, np);
-> +       if (ret)
-> +               return dev_err_probe(dev, ret, "failed to add action\n");
-> +
-> +       ret =3D devm_pm_runtime_enable(dev);
-
-Instead of enabling runtime PM, I suggest we call
-dev_pm_domain_detach() here instead.
-
-> +       if (ret)
-> +               return dev_err_probe(dev, ret, "failed to enable pm-runti=
-me\n");
-> +
-> +       return 0;
-> +}
-> +
-> +static const struct of_device_id stm32mp_pm_domain_matches[] =3D {
-> +       { .compatible =3D "st,stm32mp-pm-domain", },
-> +       { }
-> +};
-> +MODULE_DEVICE_TABLE(of, stm32mp_pm_domain_matches);
-> +
-> +static struct platform_driver stm32mp_pm_domain_driver =3D {
-> +       .driver =3D {
-> +               .name =3D "stm32mp_pm_domain",
-> +               .of_match_table =3D stm32mp_pm_domain_matches,
-> +       },
-> +       .probe  =3D stm32mp_pm_domain_probe,
-> +};
-> +
-> +module_platform_driver(stm32mp_pm_domain_driver);
-> +
-> +MODULE_AUTHOR("Patrick Delaunay <patrick.delaunay@foss.st.com>");
-> +MODULE_DESCRIPTION("ST STM32MP power domain driver");
-> +MODULE_LICENSE("GPL");
+> +examples:
+> +  - |
+> +    power-controller {
+> +      compatible =3D "st,stm32mp-pm-domain";
+> +      #power-domain-cells =3D <0>;
+> +      power-domains =3D <&cluster_pd>;
+> +    };
 > --
 > 2.43.0
 >
-
-Kind regards
-Uffe
