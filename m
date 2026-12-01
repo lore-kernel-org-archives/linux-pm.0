@@ -1,63 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796082323;
-	b=y09rzl7V3kAV7bu9QijowluMMgssBookRDYk92xQQqhHgpqe2gW+zfjIuwRcPwCnXs/Q
-	 YZXY6thvFCaAoLrBLQWX+k2EJdJomuSjrF80PQBfntE/EE/kTL3D8dBqYW2PRgjgiA8WT
-	 Rch6Hug4doeYwcsXt2QQN0bgRAOPrQzIx6X6xSVn/NyNtQX+mJLRxrieQLXKZGvzlVO3l
-	 YRo/L0Q0h8IXhGXkjxRImwuuwMFkJoRsT4Rk8PkwiUKj3edKrjRSbuBdqzslSi9J4Yg62
-	 7z65L83q5WYCtOtTwCjcfR0Ub8hVQD6jJd0MITnMzcSSxv9Tw+jhNX7/jIUG3/JJ00g==
+	t=1796085195;
+	b=VvXP1KZGLZYS7EPGvq9yeIKNv/gfiGpXjvgMonk+Yi1ExachOk4BWLohd6fwvZw4z5/f
+	 ywJJWS+z4hvAFhhtKeE4WKCDap+zfISnwBkcPtXoyKIi6xyFJFhERNJC64i8Zrb3DjDM1
+	 O3dLFnqa0W6HbTYxyWlfa4PMJ5BDnbQSrskV6/I5x2+vfHBm7RTZLDCnKMquWjN5oEhpp
+	 XHuFzli2Vgz6MneHxCmGBe3EImHpf7kPio9tL4NRmQDievtyrO4C7XZ6rxNjO/chZXcci
+	 KvOqkmrPZ7Jp8/ISwovq9XPGAvcEAmAa935Zv4ldqO+Uquun6pDGvWCICN/0HIu0nQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796082323;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ehSdumYVCv2nnVcn8/ywAaYZB7Z+QxRts1qYeRbfhSE=;
-	b=HxBB0dmBASE3DXqenK661yzIXqzYchRSJjcHce7M+38ANhqI+XwRQ3phEkJ+z+VoaKIn
-	 GlFAJoV0/KDMm8euKQTt0GrZjifBp4OlwLD2NE8memYjoXe8xKMPpd0Sp1wuksJuq4WtH
-	 JcKeJNB6ZdxkYMNu/zfVs0LwxZwQQMi1lHUDeHbeZFTnBAWT09B4mpddtW0d3MLC9Qog9
-	 eybc3u5P+aLk/bG94kdRIGfRbGcj/Kqz6dBTkLtLpe/1J7OwDUunpnuAafRU1HRKT+zy9
-	 cwy9ddjOxNPC9BlSqDPJH/wZw/QsRu/0ClED1PlRV5oWzd4cSXnGyO+lcD28toeFegw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796085195;
+	h=Received:Received:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=pdts0JRboewCXss3d+Qxx5r6LM32ZuGvsLkAPEOtlxo=;
+	b=yTo3PUhaCKKlUzGOoi70AViUkqJp2m9qjI6LnN5k/AqgCPh5/k2Ohu+q42AkoQUl+W7x
+	 4ryBJyGxcHtmtjA+dT9HmP/StZ7aZzm1zgkQIx44Midxx5RQCJ3UVqPVeNebm3HORbG7P
+	 783R9UgR5/ihlBdCTrE6EHhwDQML8grRX1VNzghnH33GmaNy/iKvSOEi2qocnrZiaBu3j
+	 7KW7uvZAxRaXqSkM6BzBFmTwh3P4MS4aUnsrQTihBjKGQ9EIbG7ii7szGuJ/019zPNj0y
+	 2fh6/ZyIz2yWd3yv9T+OApYqq+4Dtgfq3FcF4BWkT9exkxZJ+U/kBBvTn1Um2NdTW2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=N93nSsWB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D200606A320
-	for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 23:45:23 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=N93nSsWB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A2441F00897;
-	Mon, 30 Nov 2026 23:45:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796082322;
-	bh=ehSdumYVCv2nnVcn8/ywAaYZB7Z+QxRts1qYeRbfhSE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=N93nSsWBNwHTb6y0hebn6lS+hiul96aSl07jWJDftP0r+Hh14oTo9BKrx3mrkIrf8
-	 nezgZJLCs8xQBR+e05jyk/49Dj2ktk6StFuexOAdLiQvUVfPfJUIClGVEh1yu6avFR
-	 /imrfpaiL4jaZ7xDG9GWS2TyNwOQnmHloaZBtqxA=
-Date: Mon, 30 Nov 2026 15:45:21 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: linux-mm@kvack.org, Andrea Arcangeli <aarcange@redhat.com>, Dan Williams
- <dan.j.williams@intel.com>, Dave Hansen <dave.hansen@intel.com>, David
- Hildenbrand <david@redhat.com>, Konrad Rzeszutek Wilk
- <konrad.wilk@oracle.com>, Luiz Capitulino <lcapitulino@redhat.com>, Matthew
- Wilcox <willy@infradead.org>, Michal Hocko <mhocko@kernel.org>, Nitesh
- Narayan Lal <nitesh@redhat.com>, Oscar Salvador <osalvador@suse.de>, Pankaj
- Gupta <pagupta@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, Rik van
- Riel <riel@surriel.com>, Vlastimil Babka <vbabka@suse.cz>, Wei Wang
- <wei.w.wang@intel.com>, Yang Zhang <yang.zhang.wz@gmail.com>, wei qi
- <weiqi4@huawei.com>, "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown
- <lenb@kernel.org>, Pavel Machek <pavel@kernel.org>, Mel Gorman
- <mgorman@techsingularity.net>, Alexander Duyck
- <alexander.h.duyck@linux.intel.com>, linux-pm@vger.kernel.org
-Subject: Re: [PATCH] hibernation: clear PG_reported before saving image
-Message-Id: <20261130154521.2a5f84bdee2669fc8a3fc135@linux-foundation.org>
-In-Reply-To: <ffe1dcb7e4c7975e072295af646c69d08f89090d.1796058103.git.mst@redhat.com>
-References: <ffe1dcb7e4c7975e072295af646c69d08f89090d.1796058103.git.mst@redhat.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAB8C606A320;
+	Tue,  1 Dec 2026 00:33:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77BA91F00893;
+	Tue,  1 Dec 2026 00:33:14 +0000 (UTC)
+Received: by venus (Postfix, from userid 1000)
+	id 1FA5D180BB6; Tue, 01 Dec 2026 01:33:12 +0100 (CET)
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: linux-rockchip@lists.infradead.org, 
+ Chris Morgan <macroalpha82@gmail.com>
+Cc: mfd@lists.linux.dev, linux-pm@vger.kernel.org, maccraft123mc@gmail.com, 
+ heiko@sntech.de, lee@kernel.org, sre@kernel.org, 
+ Chris Morgan <macromorgan@hotmail.com>
+In-Reply-To: <20261111205627.56652-1-macroalpha82@gmail.com>
+References: <20261111205627.56652-1-macroalpha82@gmail.com>
+Subject: Re: [PATCH V4 0/7] Fix Incorrect State of Charge for RK817
+Message-Id: <179608519210.463519.8298119306445252901.b4-ty@b4>
+Date: Tue, 01 Dec 2026 01:33:12 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -66,35 +48,41 @@ List-Subscribe: <mailto:linux-pm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
 
-On Mon, 30 Nov 2026 12:02:56 -0500 "Michael S. Tsirkin" <mst@redhat.com> wrote:
 
-> Free buddy pages are excluded from the hibernation image, but the struct
-> page entries containing their PG_reported flags are saved.  If
-> PG_reported is set, then after resume, page reporting will never report
-> these pages. But this is wrong: the restore kernel may have written to
-> these free pages while loading the image.
+On Wed, 11 Nov 2026 14:56:20 -0600, Chris Morgan wrote:
+> From: Chris Morgan <macromorgan@hotmail.com>
 > 
-> --- a/kernel/power/snapshot.c
-> +++ b/kernel/power/snapshot.c
-> @@ -1274,6 +1274,11 @@ static void mark_free_pages(struct zone *zone)
->  		list_for_each_entry(page, free_list, buddy_list) {
->  			unsigned long i;
->  
-> +			/*
-> +			 * Free page contents are not preserved across hibernation.
-> +			 */
-> +			__ClearPageReported(page);
+> Users of the popular firmware RockNIX had identified a few bugs with
+> accurately displaying the correct state of charge for RK817 battery
+> devices. With the help of one user analyzing the code with Claude
+> they were able to identify a few potential bugs along with potential
+> solutions which I was then able to verify. These bugs are as follows:
+> 
+> [...]
 
-peeve: the __FooPageBar() functions are a micro-optimization and
-they're scary - if something else can possibly get at this page
-concurrently then we have a mess on our hands.
+Applied, thanks!
 
-So I like to see a comment against each one which makes it really
-really clear that we're not adding a once-per-century race.
+[1/7] power: supply: rk817-charger: correct spelling of coulomb
+      commit: 125e04a94576b96988306d199d76f28ac4af8e93
+[2/7] power: supply: rk817-charger: Fix NVRAM SoC value
+      commit: 150cbcfec6632d24008b440dfc04dacb7979172e
+[3/7] power: supply: rk817-charger: simplify re-initializing coulomb counter
+      commit: 555e82a71a2835dcb7366e3b7f0e907ae9458580
+[4/7] power: supply: rk817-charger: Resolve boot state of charge from coulomb counter
+      commit: 174a9932104cafb7ee1a4742103a423724e4044b
+[5/7] power: supply: rk817-charger: Expose boot voltage and OCV values
+      commit: 5c9b3d51d372de17d06376757dba7e067f05b5f9
+[6/7] power: supply: rk817-charger: Clear SYS_CAN_SD reg by default
+      commit: 1db18194e9f2d2aa56158f12a0e0751ab8e69fc6
+[7/7] power: supply: rk817-charger: Clear full charge cal on resume
+      commit: 9bf363e543c976eef729c656b1a470750e6b5dd8
 
-Either that, or remove the __ so we can sleep at night.
+Best regards,
+-- 
+Sebastian Reichel <sebastian.reichel@collabora.com>
 
