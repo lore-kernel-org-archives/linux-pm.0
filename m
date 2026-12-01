@@ -1,77 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.21
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796137385;
-	b=Qe6JGLFEYSfYvnVoZL7PTGiauIe5PBw97Qc1OiuHKACkf6K3onZDoorRqqKZh6GagkfU
-	 SXcH/mGuLnXz1OKbZM8vqn5M8ANa6a4wokG6o+QEsuMm7PAKF54W3qbYXI2brVZJxtmjW
-	 x1SWVp1NI5cJ+Wadc/gb9JvHa6ig1UP+Nn00w0J0F4TGSvvjBjwo1DeXGR4Tv3FqCXNOA
-	 rZgwuZGt2pDiVWlQZx+6RYO5GeC7BzO+QzT0dCv/kZlV04oi8lmKNfW90uxJLNWHUquhP
-	 odg7NvBzIr2gIo9/96AHnfS7OlcTu6bWpMNceBOXK10e+MUavcIfWMbmNAHy9uQtV1Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137385;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=ghEAouMhwVEUmGEj1Zkl9S91OPd2PglYe2uXv1e1Zc8=;
-	b=s4LqTCOm/bdYJIysoMvw0qkP1iM31dNUsTsjuPNiYrNMGzXkHziypKp3Auvm1p+Gm/LW
-	 wBGUNLQEr8BGIQmoaFhb0JnbI6A+qmw6v6bUtF2h34PMR6JFSX81uK7gV6E3LXYNNc/p5
-	 EK7HfiClD91wEKfISRLq+fziYcRxIPrW6H6mZRQ/9NznKV0jbZ4syefgzWAui52DasUh1
-	 z1tearZTMhUqbxESxfPYeqaOM1kJ68x6W2WHsTGiLDrRTWER/sjo8M7DBMXGJIDDA0KQ9
-	 5Fhj0EGlmGbnsMNe57r+dKx2qhUxqoimdUMw3uPCpYBE44iorzfrpiQYIPe+b+IlW3Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.de;
-	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b="RezSaHn/";
-	arc=none smtp.remote-ip=212.227.17.21
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.21])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.55
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796137836;
+	b=mdwRq6MWcJJjXstRPr9BsJ+WFFN15xCU/HY8BBYxvJbKVK9fG5+BAU0YjCM9Yo30lC2g
+	 mgRThcdGiqVqVLC8daN5n1wICoxMU1N8wDx08LhTqkDGkrd1BbU2kZlzU1IxGelVVXaiM
+	 GuLLvRjE0ynB4wNQOleBDvARt8AOczdKY5HMzOzUPZIwI5joKSeVChqM/My2AuugPtlr0
+	 OaxsBcO+nBmH4QYEQRCS6OgSegdZgiK0+FMho2AyUxql7bQmzoaCuqhcstxsbAOwXMVIP
+	 4l5aPMlzUjUv6bokZ4BVhXlLrPaj9V9n/xrP2vv/PubwqnzLj/BnnVvv+PT/s0alJBQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796137836;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=CQfoNGJiEs8q666SNS+GlkmdErdO/NgPAEVsWzC+f+E=;
+	b=UbuwHVNbBD0keQIn0CTZFELsgs5xCjxs5ktm/ajvoL2V6ZoA04ib2Yy44bvxegJM+xzb
+	 QTK6kQfxxEEPabBswetgqCpOKY6ZdJonvB5AZsHx0vCYIy/3kRa5BzBBENCd4hJj3lZXe
+	 6VXO0xzLiMj9BeoUG2moHJfFzk/kpknSEWuPrDGodeATbwNbnEufspTyXbgE5TMYfstRS
+	 p+9SfMe+7LF2JwfINHMkQo189oJogRfdp5cqT2QIRGIlQiH4bQRJn9lPbVC43HcxxSfMP
+	 NUVuJpCC136xvDNtQogpmHNMAHme/vOIrEEEoma3UOfyqGI8UQKHzfWZlad45oVOqRA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foss.st.com;
+	spf=pass smtp.mailfrom=foss.st.com;
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=XR7GWiZx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.55
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010055.outbound.protection.outlook.com [52.101.69.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EA15606A338
-	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 15:03:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EA15606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6735E606A31A;
+	Tue,  1 Dec 2026 15:10:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6735E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=RezSaHn/
-DKIM2-Signature:  i=1; m=1; t=1796137382;
- mf=PFdfQXJtaW5AZ214LmRlPg==;
- rt=PGxpbnV4LXBtQHZnZXIua2VybmVsLm9yZz4=;
- d=gmx.de;
- s=s31663417:rsa-sha256:U5y/4FHp9z9AWAoThqCuxTvJVkUb
-   HuanuJxlvJV2S3+Wf4dVAbfO+kMkb1Ks8gn5FWJe/FmjE6ASN5k84w0HCGxcpYZaKyT/vxGsL13
-   +E2x27pfcynQCqS5UcI2SUM2OSvXSRzXXSXnE8PZoxzznFMStabGdz5hPGaLN0CeWDAijdiHl7d
-   1DV9BjAXcB8PVIXAVG71u073ycRpmbAt6JKySr51RwUDF9aus9o4slDQhw8Ii0el1Vjkk4NhtJU
-   LO+D62yt76dLRONHt9MIRNCfHZhH6LpMiLq/+mkg+gkpLkvwr3ag516S4drlNss6xv11kkR0O2M
-   mKIpj6DuaYtBuQ==;
-Message-Instance:  m=1;
- h=sha256:
-   3ydtnp3b8ks1tiEHiCsRMN5Vx5RuP1N9Ejqd21G913s=:
-   csIoPoM/i8kVdY2Gl/vPxo4/qNXlap/wC+0maVhJvEg=,
-  sha512:
-   CnDxeM4jWoNSKIffBygeN+VKlvNUatGr91IdaRYyr8QviX9oZLfjoYtof9+NsUc+nfMCSs4uhEh6j+zBgAS8ww==:
-   fPSfZ/fGqsMyFDSA/3CJFr/QWrsE8dV5DzwnsVGhIiHw9ws0lAcXG4PHbuxv3olUZ6MUP/RkWBoVRjdsEnXSBw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1796137334; x=1796742134; i=w_armin@gmx.de;
-	bh=ghEAouMhwVEUmGEj1Zkl9S91OPd2PglYe2uXv1e1Zc8=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=RezSaHn/5h8u2iIW3mwQ9W0EzPxDcCpQMFzqqxiqwISnUXIwlJImcD6LQLXLRzvD
-	 Zz4H22WcXX28eVuoBujkbau1eLwAm8VziwX38Cvh4Q7iQOqYmEjzOymXlKz97/q0I
-	 8+ZPNLJ+5x3oFub8bHxa7HuRJDrQqvEF8LB8uoHoDeQZbtNLF/CGV4BU1DnviYuQe
-	 /ND33skma1P9T3Z+jk+K0obqlTWYEPNCEADOTergJs0j2WJ6pSeqRmWdWHASBTft+
-	 /eLx745fUQaF4faC51xbV0n3AWMskHADmLGLThQTJk/wKz2kp9i+ughpLJ9bpDYTN
-	 Aze1S5aqbDsxR4YTWA==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1Mkpex-1yCfnN0cbX-00qgfR; Tue, 01
- Dec 2026 16:02:14 +0100
-Message-ID: <32f46149-beb1-4589-a0cc-8a15cf2595f4@gmx.de>
-Date: Tue, 1 Dec 2026 16:02:12 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=XR7GWiZx
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=cKOqQ4Pzc/6ZNdgg45p3UXYUM+ABnsqRRVTR8exZ8lf42aOtMzl1VvKXFR/XpP1vUb+v2i3WoW7eIBJZKpWF3w48KeXKaopT8WJJf888MDV0sRdjz/fZmKV3ZhHU0pnc7/ht2aZa9E3/KuzBKotI86uuq4HekwOi3tAguioOK/Al4M4vNRnIoBawE0TNMx+25xgh54MG3MQJA0JVLXnwS6y/qBFTXmIC3Nfg/DCSzLmW659lSJclP7C9A2ZFMZW1EN+MscuDjZs++J/D7uXpKq7VwmSpzOidg75I45SX5kPF2lMef4oz7Yu6zRXy9kuF269zvsYDSvDz+0S6Fjn7fA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=CQfoNGJiEs8q666SNS+GlkmdErdO/NgPAEVsWzC+f+E=;
+ b=i2c1bBasTscotdjQlTKv+jFCNXlaAToxwK8wf3ePKYQ2gc1LsB6hwqr1gBU6wiCFJyBQ/xQnD9UrqHUBBXqjb0dT8Dq2KTcM21chDyuGvGcseGR3fUW24pzoJ3Mj3HcQTk4XE0Brw7fuLZ7JsmGVarmPGo867UN/kVRD5X/ualWO8C3cd3KW5cz885ouiwsf1OGwxn6BUXoZ3UmmXibBEqDdefrvX81bKbyeUrRf2q/lJKZLTQnU6rxiJfNno5L9azcOt6dH14cIDI98MPgv2H/XUbATN3ZFlCjD1TRFpKvbam75UWrtNjDioRfNpFfBi0Av6hfusEZ+sKcrzfEH6w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.59) smtp.rcpttodomain=oss.qualcomm.com smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=CQfoNGJiEs8q666SNS+GlkmdErdO/NgPAEVsWzC+f+E=;
+ b=XR7GWiZxFzLMNEOeWm6x1UETPKRVYRZRq0Ybhr76cl1FCZfXe394kINT+YFMF9Srr7rRDHzJCU/caBCxsKmOUsdYshwOL6eHAU2AsiwlHsRhd4Sb6nU83o2jtW3+syqmVaDOfLc4C/w9tpYnlrCEpFcDxaqkrV+APPgamNS4Xl3t+ium3nVs/FZ26GDhU/Qaieq7zdopCd+umqNBt5VXzTpzGtt7qG+dRJSugMZrkmABWVFPGHUewJMJllRDSFOcGyJP3m8YJhr2DhEewqPC2WnvyqAQo1RHWXrQQP7mhXBfUfBIakzWqzIonBmXBEB7JPauFearro2ETNU0ZqLxZQ==
+Received: from AS9PR04CA0118.eurprd04.prod.outlook.com (2603:10a6:20b:531::14)
+ by GV1PR10MB6267.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:150:91::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 15:10:22 +0000
+Received: from AMS1EPF00000090.eurprd05.prod.outlook.com
+ (2603:10a6:20b:531:cafe::44) by AS9PR04CA0118.outlook.office365.com
+ (2603:10a6:20b:531::14) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
+ Dec 2026 15:10:22 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ AMS1EPF00000090.mail.protection.outlook.com (10.167.242.87) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 15:10:20 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 1 Dec
+ 2026 16:11:22 +0100
+Received: from [10.48.87.100] (10.48.87.100) by STKDAG1NODE2.st.com
+ (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 1 Dec
+ 2026 16:10:16 +0100
+Message-ID: <a8cd82fa-feb2-440a-972f-2e9f21d186dc@foss.st.com>
+Date: Tue, 1 Dec 2026 16:10:15 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -82,186 +105,268 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/9] platform/x86: uniwill-laptop: Complete battery
- support
-To: =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- hansg@kernel.org
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
- bifangknt@qq.com, nicokessler@icloud.com, sre@kernel.org,
- linux-pm@vger.kernel.org, wse@tuxedocomputers.com
-References: <20261201143645.312632-1-W_Armin@gmx.de>
- <179613668114.15932.1622977449455458005.b4-ty@b4>
+Subject: Re: [PATCH v2 2/7] pmdomain: st: add STM32MP power domain
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+CC: Ulf Hansson <ulfh@kernel.org>, Maxime Coquelin
+	<mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	<linux-pm@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>
+References: <20261127181958.113639-1-patrick.delaunay@foss.st.com>
+ <20261127191823.v2.2.I59b2ea87f07947037b772c49c277092c887f4310@changeid>
+ <CAPx+jO-Dqw94c5xbT3f10bcwS5pzzsNcsT7RU43KCmp=STpDhQ@mail.gmail.com>
 Content-Language: en-US
-From: Armin Wolf <W_Armin@gmx.de>
-In-Reply-To: <179613668114.15932.1622977449455458005.b4-ty@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:TkuGIl+enK1eXmZy3yAunUoO2LpVlxSK0i0y1RtqAdJXUA/jQzv
- cvXEMKGoT6VjoY9eM6+N70zzV9uNsv00Bvu7Mm11eki1DpYrHSKR2BqhF+kdV76xYPPpdQ4
- ON6tOjoZAWajM1S9wQjU6OIy2fAJ881UN7oaGIYWaf6/JaQi57dtN7bc+7ct7nu10yZMKJf
- lgYg9euYMMWhrwBkiEFkQ==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:aVCVFghK/Zs=;pAWFPg8snWOtjsw/twSZ0/XSx8m
- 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
- ncW0KsAUiUUNRQvnDao3s=
+From: Patrick DELAUNAY <patrick.delaunay@foss.st.com>
+In-Reply-To: <CAPx+jO-Dqw94c5xbT3f10bcwS5pzzsNcsT7RU43KCmp=STpDhQ@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AMS1EPF00000090:EE_|GV1PR10MB6267:EE_
+X-MS-Office365-Filtering-Correlation-Id: b07d285e-a7df-482e-5558-08df4fbd37a0
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|1800799024|36860700016|23010399003|376014|10067099003|56012099006|261026140227099003|261021135927099003|261021123027099003|261022105027099003|261026121527099003|261028144727099003|261022075727099003|261021121427099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	mwT/PzdtZhZMIA0EgxymBD1wpP7lkjKuHO6add5Rusn4Vklx/NhiO2ahMlRn/c9kPn248lckhmI95KSm2IuCy6ytGRn9N1ofkgRt+YVgwzToSHM9XQVFj9GVrb7JaXaSRZgMmdITBIDimQvKJfC2gC6Co5YeeelZRxh9Ovqvca+a6dEy1cqzB/9e9K7S3cABH2gsvtdIGByqwr+YGBxs+Hnw2E8ntpaJ74oI/P9DWZdVbRpKPVRUZloK0SGWk3aznroYjVwNSblBrsv6ScDnK3q610/c/jz0WIW5Xo6YBkKcoqNcBiSW1qtEsXmloHsXosbnW2VVf3gMpBxT5YJ+28ZmGJG/6TmTRcmhHAKk6mdt/dX0UJF4C70QlJsbYb1iy9V+fD0lDgtDMTJ2da7t6QvY1ksl+sbfi1/l2lgsPzU5hIrbCi0KYRBTXo6Py7r/D4jatia1uz0zgk4MzX16Sr7/z+KhC2rtFL9QFjNMQiZS6bClri3Lbx8epcpOohxyzHAE/zzNE38gmAOk67H0F081VHDZZAK1n+oRd63D/4brK/WLnNEQo7LQRncnUqehRWRXNcSfxX1p7WNPVyV20IuDlneXMZ5atWElNrafd29aB/0jwqQdHJ9u+GfCfFArPwirgowlY2MBdBX/+Rm6g1RQR8U5uE1oSXxIglbDUW9uQ73nW0h3Qx/r9IDVygDNrOwFzdZSLrihtk/5n28OtQ==
+X-Forefront-Antispam-Report:
+	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(1800799024)(36860700016)(23010399003)(376014)(10067099003)(56012099006)(261026140227099003)(261021135927099003)(261021123027099003)(261022105027099003)(261026121527099003)(261028144727099003)(261022075727099003)(261021121427099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	sOFHhQYhSfPiLl+QVKEO9OeJF68Am3MMR5J+cZn1/oVY6njW/Dh2H5upadBR+YioGPEP7HNOLu93PIC/RUpWvIbIRukVnZh035UsCv0GkZJDhPs4Sv1k9e8nW9d/dkNRuXGnOV1LSrkInG8pWC/DFmxewyJY1dszy6QmMOHCKU5nHuAZF4DFdjR9duEDlCyAwkl5huLIaVqs2ksr+Ju47xKNRUkvab9a4DITroHh8SMe3H2pW7su4FAGK77XlyQnL4tAX2Y7UYbgL2EefiJ1evnOlH9mCaRza2DbFATRTtPVnjrgM3tOkHPYnyIyDxJAdCPXF6U6YORliUaCYJkMsEDLTNpgsG+uO5JROy7fa7D2JWdglKMXANBASRBn4LlJB3OvOOH0icoPnSRUts8wLYhx9mGDMegVGXPQUorWQv1qoEmtXUWoydbRD+A9x8ZN
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 15:10:20.9734
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: b07d285e-a7df-482e-5558-08df4fbd37a0
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	AMS1EPF00000090.eurprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR10MB6267
 
-Am 01.12.26 um 15:51 schrieb Ilpo J=C3=A4rvinen:
-> On Tue, 01 Dec 2026 15:34:36 +0100, Armin Wolf wrote:
->=20
->> According to the work item for upstreaming the out-of-tree
->> tuxedo-drivers package, the mainline uniwill-laptop driver still does
->> not allow userspace to read the cycle count and raw capacity of the
->> battery, preventing Tuxedo Computers from switching over to the
->> mainline driver (among other things).
+Hi,
+
+On 12/1/26 11:03, Ulf Hansson wrote:
+> On Fri, Nov 27, 2026 at 7:20 PM Patrick Delaunay
+> <patrick.delaunay@foss.st.com> wrote:
+>> Register the STM32MP D1 functional-dependency domain as a generic
+>> power domain below the PSCI cluster domain.
 >>
->> This patch series aims to add the missing battery-related bits. The
->> first two patches extend the power supply subsystem, while the third
->> patch uses the new API to expose the battery cycle count on devices
->> where this not already being done by the ACPI firmware itself. The
->> fourth patch also exposes the raw battery capacity using a custom
->> sysfs attribute below the battery power supply device. The fifth
->> patch only does some generic sysfs-related cleanup, while the last
->> three patches add support for new devices based on user reports.
+>> Devices attached to D1 require the cluster to remain active while they
+>> need their RCC clocks. D1 has no hardware power-switch operations and
+>> does not propagate active-wakeup constraints; wakeup routing is handled
+>> separately by EXTI1 and the retention domain.
 >>
->> [...]
->=20
-> Thank you for your contribution, it has been applied to my local
-> review-ilpo-next branch. Note it will show up in the public
-> platform-drivers-x86/review-ilpo-next branch only once I've pushed my
-> local branch there, which might take a while.
->=20
-> FYI [if applicable to your patch], as per Linus' policy change, also
-> fixes are mostly routed through for-next unless the fix is for a
-> commit introduced in the most recent cycle or is clearly a regression
-> fix.
+>> Signed-off-by: Patrick Delaunay <patrick.delaunay@foss.st.com>
+>> ---
+>>
+>> Changes in v2:
+>> - update commit message
+>>
+>>   drivers/pmdomain/st/Kconfig             |  14 +++
+>>   drivers/pmdomain/st/Makefile            |   1 +
+>>   drivers/pmdomain/st/stm32mp-pm-domain.c | 128 ++++++++++++++++++++++++
+>>   3 files changed, 143 insertions(+)
+>>   create mode 100644 drivers/pmdomain/st/stm32mp-pm-domain.c
+>>
+>> diff --git a/drivers/pmdomain/st/Kconfig b/drivers/pmdomain/st/Kconfig
+>> index a77a70211f61..da8a54d44158 100644
+>> --- a/drivers/pmdomain/st/Kconfig
+>> +++ b/drivers/pmdomain/st/Kconfig
+>> @@ -1,4 +1,18 @@
+>>   # SPDX-License-Identifier: GPL-2.0-only
+>> +
+>> +config STM32MP_PM_DOMAIN
+>> +       tristate "STM32MP PM domain"
+>> +       depends on ARCH_STM32 || COMPILE_TEST
+>> +       select PM_GENERIC_DOMAINS
+>> +       default y
+>> +       help
+>> +         Enable support for the STM32MP Power Management (PM) domain driver.
+>> +         This driver implements a generic PM domain for STM32MP SoCs, allowing
+>> +         the kernel to manage power domains for various hardware blocks using
+>> +         the generic power management framework. It is typically used to
+>> +         control the power state of devices and peripherals on STM32MP
+>> +         platforms. If unsure, say Y.
+>> +
+>>   config UX500_PM_DOMAIN
+>>          bool "ST-Ericsson ux500 Power Domain"
+>>          depends on ARCH_U8500 || COMPILE_TEST
+>> diff --git a/drivers/pmdomain/st/Makefile b/drivers/pmdomain/st/Makefile
+>> index 6d8b617eb834..0e8131b7fe9d 100644
+>> --- a/drivers/pmdomain/st/Makefile
+>> +++ b/drivers/pmdomain/st/Makefile
+>> @@ -1,2 +1,3 @@
+>>   # SPDX-License-Identifier: GPL-2.0-only
+>> +obj-$(CONFIG_STM32MP_PM_DOMAIN)                += stm32mp-pm-domain.o
+>>   obj-$(CONFIG_UX500_PM_DOMAIN)          += ste-ux500-pm-domain.o
+>> diff --git a/drivers/pmdomain/st/stm32mp-pm-domain.c b/drivers/pmdomain/st/stm32mp-pm-domain.c
+>> new file mode 100644
+>> index 000000000000..1a6393840f56
+>> --- /dev/null
+>> +++ b/drivers/pmdomain/st/stm32mp-pm-domain.c
+>> @@ -0,0 +1,128 @@
+>> +// SPDX-License-Identifier: GPL-2.0-only
+>> +/*
+>> + * Implements PM domain using the generic PM domain for STM32MP SoC.
+>> + *
+>> + * Copyright (C) STMicroelectronics 2026
+>> + * Author(s): Patrick Delaunay <patrick.delaunay@foss.st.com>
+>> + */
+>> +
+>> +#include <linux/device.h>
+>> +#include <linux/module.h>
+>> +#include <linux/of.h>
+>> +#include <linux/platform_device.h>
+>> +#include <linux/pm_domain.h>
+>> +#include <linux/pm_runtime.h>
+>> +
+>> +struct stm32mp_pm_subdomain_link {
+>> +       struct generic_pm_domain *domain;
+>> +       struct generic_pm_domain *subdomain;
+>> +};
+>> +
+>> +static void stm32mp_pm_domain_genpd_remove(void *data)
+>> +{
+>> +       struct generic_pm_domain *genpd = data;
+>> +
+>> +       pm_genpd_remove(genpd);
+>> +}
+>> +
+>> +static void stm32mp_pm_domain_release_subdomain(void *data)
+>> +{
+>> +       struct stm32mp_pm_subdomain_link *link = data;
+>> +
+>> +       pm_genpd_remove_subdomain(link->domain, link->subdomain);
+>> +}
+>> +
+>> +static void stm32mp_pm_domain_release_genpd_provider(void *data)
+>> +{
+>> +       struct device_node *np = data;
+>> +
+>> +       of_genpd_del_provider(np);
+>> +}
+>> +
+>> +static int stm32mp_pm_domain_probe(struct platform_device *pdev)
+>> +{
+>> +       struct device *dev = &pdev->dev;
+>> +       struct device_node *np = dev->of_node;
+>> +       struct generic_pm_domain *pd;
+>> +       struct stm32mp_pm_subdomain_link *link;
+>> +       int ret;
+>> +
+>> +       if (!np)
+>> +               return -ENODEV;
+>> +
+>> +       /* The OF node must specify us as a power-domain provider. */
+>> +       if (!of_property_present(np, "#power-domain-cells")) {
+>> +               dev_warn(dev, "%pOF lacks #power-domain-cells\n", np);
+>> +               return 0;
+>> +       }
+>> +
+>> +       pd = devm_kzalloc(dev, sizeof(*pd), GFP_KERNEL);
+>> +       if (!pd)
+>> +               return -ENOMEM;
+>> +
+>> +       pd->name = dev_name(dev);
+>> +
+>> +       /*
+>> +        * Domain based only on PM clk framework, no GENPD_FLAG_ACTIVE_WAKEUP
+>> +        * support, the wake-up path is handled by interrupt driver with its
+>> +        * power domain. GENPD_FLAG_NO_STAY_ON as domain no required sync state,
+>> +        * domain allow low power modes even if devices are not probed
+>> +        */
+>> +       pd->flags = GENPD_FLAG_PM_CLK | GENPD_FLAG_IRQ_SAFE | GENPD_FLAG_NO_STAY_ON;
+> Do we really need to use all these flags? I can see that the
+> GENPD_FLAG_NO_STAY_ON makes sense, but can you elaborate on why the
+> rest are needed here?
 
-Thank you very much :)
+GENPD_FLAG_PM_CLK: no more need, with dev_pm_domain_detach(), dropped in V3
 
->=20
-> The list of commits applied:
-> [1/9] power: supply: core: Add power_supply_has_property_direct()
->        commit: 96da94ed9f797cb321b19b1426e574ad4da97c46
-> [2/9] power: supply: Enable struct power_supply_ext to be construct dyna=
-mically
->        commit: 0a5c3cb2db75977d42578f9036ad644f9fd86146
-> [3/9] platform/x86: uniwill-laptop: Report battery cycle count
->        commit: 1498e7b84d927a40dd591c41e119b777c682cba4
-> [4/9] platform/x86: uniwill-laptop: Expose battery health and cycle coun=
-t on all devices
->        commit: 6deeee91f4c90d55fb71d09d0b46015720ae311f
-> [5/9] platform/x86: uniwill-laptop: Expose raw battery capacity to users=
-pace
->        commit: 781e13fcbe23fad2306193bea667ebde4cc88fe3
-> [6/9] platform/x86: uniwill-laptop: Mark sysfs attributes as const
->        commit: a38f5af3193a7eb32c4bb9f2666214921feae221
-> [7/9] platform/x86: uniwill-laptop: Add support for MECHREVO Yilong15Pro
->        commit: ce1d614080afb563e98bf0d55ee0cec332e17f76
-> [8/9] platform/x86: uniwill-laptop: Add MECHREVO JIAOLONG Series-X6xR55x=
-K
->        commit: 86fe4a255edc288a9023022879dec029b5b9df36
-> [9/9] platform/x86: uniwill-laptop: Add support for XMG EVO 14 (E25)
->        commit: f09fec5a32d43dd3f9e32d531d05422a9f6191d0
->=20
-> --
->   i.
->=20
->=20
+GENPD_FLAG_IRQ_SAFE: just inform that the domain D1 can be switched off in IRQ context
 
+it is requiredfor some IP (at least I2C and SPI) because the domain is not stopped if 
+flag IRQ_SAFE is not set in D1 domain
+
+>> +
+>> +       ret = pm_genpd_init(pd, NULL, false);
+>> +       if (ret)
+>> +               return dev_err_probe(dev, ret, "failed to init power domain\n");
+>> +
+>> +       ret = devm_add_action_or_reset(dev, stm32mp_pm_domain_genpd_remove, pd);
+>> +       if (ret)
+>> +               return dev_err_probe(dev, ret, "failed to add action\n");
+>> +
+>> +       link = devm_kzalloc(dev, sizeof(*link), GFP_KERNEL);
+>> +       if (!link)
+>> +               return -ENOMEM;
+>> +       link->domain = pd_to_genpd(dev->pm_domain);
+>> +       link->subdomain = pd;
+>> +
+>> +       ret = pm_genpd_add_subdomain(link->domain, link->subdomain);
+> Rather than using pm_genpd_add_subdomain(), I prefer if we could use
+> of_genpd_add_subdomain() for cases like this.
+
+
+OK
+
+
+>
+>> +       if (ret)
+>> +               return dev_err_probe(dev, ret, "failed to add subdomain\n");
+>> +
+>> +       ret = devm_add_action_or_reset(dev, stm32mp_pm_domain_release_subdomain, link);
+>> +       if (ret)
+>> +               return dev_err_probe(dev, ret, "failed to add action\n");
+>> +
+>> +       ret = of_genpd_add_provider_simple(np, pd);
+>> +       if (ret)
+>> +               return dev_err_probe(dev, ret, "failed to add power domain provider\n");
+>> +
+>> +       ret = devm_add_action_or_reset(dev, stm32mp_pm_domain_release_genpd_provider, np);
+>> +       if (ret)
+>> +               return dev_err_probe(dev, ret, "failed to add action\n");
+>> +
+>> +       ret = devm_pm_runtime_enable(dev);
+> Instead of enabling runtime PM, I suggest we call
+> dev_pm_domain_detach() here instead.
+
+I will do it in V3,
+
+I lost this remark and associated update when I prepare the V2
+
+>
+>> +       if (ret)
+>> +               return dev_err_probe(dev, ret, "failed to enable pm-runtime\n");
+>> +
+>> +       return 0;
+>> +}
+>> +
+>> +static const struct of_device_id stm32mp_pm_domain_matches[] = {
+>> +       { .compatible = "st,stm32mp-pm-domain", },
+>> +       { }
+>> +};
+>> +MODULE_DEVICE_TABLE(of, stm32mp_pm_domain_matches);
+>> +
+>> +static struct platform_driver stm32mp_pm_domain_driver = {
+>> +       .driver = {
+>> +               .name = "stm32mp_pm_domain",
+>> +               .of_match_table = stm32mp_pm_domain_matches,
+>> +       },
+>> +       .probe  = stm32mp_pm_domain_probe,
+>> +};
+>> +
+>> +module_platform_driver(stm32mp_pm_domain_driver);
+>> +
+>> +MODULE_AUTHOR("Patrick Delaunay <patrick.delaunay@foss.st.com>");
+>> +MODULE_DESCRIPTION("ST STM32MP power domain driver");
+>> +MODULE_LICENSE("GPL");
+>> --
+>> 2.43.0
+>>
+> Kind regards
+> Uffe
