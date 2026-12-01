@@ -1,100 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.55
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796137836;
-	b=mdwRq6MWcJJjXstRPr9BsJ+WFFN15xCU/HY8BBYxvJbKVK9fG5+BAU0YjCM9Yo30lC2g
-	 mgRThcdGiqVqVLC8daN5n1wICoxMU1N8wDx08LhTqkDGkrd1BbU2kZlzU1IxGelVVXaiM
-	 GuLLvRjE0ynB4wNQOleBDvARt8AOczdKY5HMzOzUPZIwI5joKSeVChqM/My2AuugPtlr0
-	 OaxsBcO+nBmH4QYEQRCS6OgSegdZgiK0+FMho2AyUxql7bQmzoaCuqhcstxsbAOwXMVIP
-	 4l5aPMlzUjUv6bokZ4BVhXlLrPaj9V9n/xrP2vv/PubwqnzLj/BnnVvv+PT/s0alJBQ==
+	t=1796138136;
+	b=cOzrq8DLoZPgRIG7eIUNRqhHRHKP7QW+w92KFEASWZrgxL/VSTSlEZQgS0p8uUATK6ap
+	 NKVP55EKadCDXNGBnFt3vLih6SE5Q+T8PCgIvOYz2nHrlk419zUo3tUaIqg36sOuXI1yR
+	 RyJPeo5puGnVu9R1SLUGELN58C5zxUkYpMO3cxVsi5WDxqKqke6JQ9iRZP5+MoVzdq7wX
+	 UmySeJ+25MmUF9E9RV5LvdNI8BzJtPqKSJK9BoHTYuk4aWdyCV+PxVCq/YmckEAByWrDl
+	 2zNSV23me9NIkqAvotEVE3h9X3sKWWoQco9O560kBjySn/LiK4xgcnbbURMCV//fMPA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137836;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=CQfoNGJiEs8q666SNS+GlkmdErdO/NgPAEVsWzC+f+E=;
-	b=UbuwHVNbBD0keQIn0CTZFELsgs5xCjxs5ktm/ajvoL2V6ZoA04ib2Yy44bvxegJM+xzb
-	 QTK6kQfxxEEPabBswetgqCpOKY6ZdJonvB5AZsHx0vCYIy/3kRa5BzBBENCd4hJj3lZXe
-	 6VXO0xzLiMj9BeoUG2moHJfFzk/kpknSEWuPrDGodeATbwNbnEufspTyXbgE5TMYfstRS
-	 p+9SfMe+7LF2JwfINHMkQo189oJogRfdp5cqT2QIRGIlQiH4bQRJn9lPbVC43HcxxSfMP
-	 NUVuJpCC136xvDNtQogpmHNMAHme/vOIrEEEoma3UOfyqGI8UQKHzfWZlad45oVOqRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138136;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=nfk/oDAlrpupppxTZ1RcDU682CEo+RQ6/2oAkxGeCa0=;
+	b=jhsNo3llvGL+hg1tUdbtx1rSuW31yX/rl2oNEHY1lqUHXzRQJe3hSVhPiU01TkKlevwO
+	 RU4qHTA1DLB4k6YYKwemcafGU3hd7vLJ/xBpd/gFptOxsPRoo7YJW8W8uh9/hsCMKXxIV
+	 uBzCIkhLVJ2hv/kuwKuHSXJio3qOo9LeWFzPp0J06Kql5OjiDi5Vplb3jbjF79WQd1sx3
+	 Gn5/PPrQoz6TJgiUmF5RLDI9CMRCYkc+7O74HkIzedwA+0U8OoHXj2wnDe08coa9qM9js
+	 EliPUnLJhv3/1qVdqOfDBJwYOKoWxdzjq1kHSlfXb+GfYrlxVoZvrKhfcLTKc9digMw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=XR7GWiZx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.55
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010055.outbound.protection.outlook.com [52.101.69.55])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=g4E3SE4D;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FB3qClr4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6735E606A31A;
-	Tue,  1 Dec 2026 15:10:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6735E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27160606A322
+	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 15:15:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27160606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=XR7GWiZx
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cKOqQ4Pzc/6ZNdgg45p3UXYUM+ABnsqRRVTR8exZ8lf42aOtMzl1VvKXFR/XpP1vUb+v2i3WoW7eIBJZKpWF3w48KeXKaopT8WJJf888MDV0sRdjz/fZmKV3ZhHU0pnc7/ht2aZa9E3/KuzBKotI86uuq4HekwOi3tAguioOK/Al4M4vNRnIoBawE0TNMx+25xgh54MG3MQJA0JVLXnwS6y/qBFTXmIC3Nfg/DCSzLmW659lSJclP7C9A2ZFMZW1EN+MscuDjZs++J/D7uXpKq7VwmSpzOidg75I45SX5kPF2lMef4oz7Yu6zRXy9kuF269zvsYDSvDz+0S6Fjn7fA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=CQfoNGJiEs8q666SNS+GlkmdErdO/NgPAEVsWzC+f+E=;
- b=i2c1bBasTscotdjQlTKv+jFCNXlaAToxwK8wf3ePKYQ2gc1LsB6hwqr1gBU6wiCFJyBQ/xQnD9UrqHUBBXqjb0dT8Dq2KTcM21chDyuGvGcseGR3fUW24pzoJ3Mj3HcQTk4XE0Brw7fuLZ7JsmGVarmPGo867UN/kVRD5X/ualWO8C3cd3KW5cz885ouiwsf1OGwxn6BUXoZ3UmmXibBEqDdefrvX81bKbyeUrRf2q/lJKZLTQnU6rxiJfNno5L9azcOt6dH14cIDI98MPgv2H/XUbATN3ZFlCjD1TRFpKvbam75UWrtNjDioRfNpFfBi0Av6hfusEZ+sKcrzfEH6w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.59) smtp.rcpttodomain=oss.qualcomm.com smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=CQfoNGJiEs8q666SNS+GlkmdErdO/NgPAEVsWzC+f+E=;
- b=XR7GWiZxFzLMNEOeWm6x1UETPKRVYRZRq0Ybhr76cl1FCZfXe394kINT+YFMF9Srr7rRDHzJCU/caBCxsKmOUsdYshwOL6eHAU2AsiwlHsRhd4Sb6nU83o2jtW3+syqmVaDOfLc4C/w9tpYnlrCEpFcDxaqkrV+APPgamNS4Xl3t+ium3nVs/FZ26GDhU/Qaieq7zdopCd+umqNBt5VXzTpzGtt7qG+dRJSugMZrkmABWVFPGHUewJMJllRDSFOcGyJP3m8YJhr2DhEewqPC2WnvyqAQo1RHWXrQQP7mhXBfUfBIakzWqzIonBmXBEB7JPauFearro2ETNU0ZqLxZQ==
-Received: from AS9PR04CA0118.eurprd04.prod.outlook.com (2603:10a6:20b:531::14)
- by GV1PR10MB6267.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:150:91::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 15:10:22 +0000
-Received: from AMS1EPF00000090.eurprd05.prod.outlook.com
- (2603:10a6:20b:531:cafe::44) by AS9PR04CA0118.outlook.office365.com
- (2603:10a6:20b:531::14) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
- Dec 2026 15:10:22 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.59; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.59) by
- AMS1EPF00000090.mail.protection.outlook.com (10.167.242.87) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 15:10:20 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
- (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 1 Dec
- 2026 16:11:22 +0100
-Received: from [10.48.87.100] (10.48.87.100) by STKDAG1NODE2.st.com
- (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 1 Dec
- 2026 16:10:16 +0100
-Message-ID: <a8cd82fa-feb2-440a-972f-2e9f21d186dc@foss.st.com>
-Date: Tue, 1 Dec 2026 16:10:15 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=g4E3SE4D;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FB3qClr4
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1F7Dn41719460
+	for <linux-pm@vger.kernel.org>; Tue, 1 Dec 2026 15:15:35 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	nfk/oDAlrpupppxTZ1RcDU682CEo+RQ6/2oAkxGeCa0=; b=g4E3SE4D+swisTRA
+	5NW6HSvPorS2xDHQPXu7e+Xemz3WjS6l2Th/pLY44FKI1YYFYyEwRevF+GTQq6Bh
+	JA2MHRyViR7hxoV0KZ4klPhVIgtTLyP3jSh41HVZVWibQZmKeQ3oRsxF8Na8DWHp
+	Pf/F9IdShxHdQc41rFCmH4jlWswNXaRp/CPLOA7FpL1YQMeE9o0Igv/rFFqanVRK
+	iFRunjsH4kiAOYJux2vVwcTMcPRhTUIXlyGVb+c8lTZ3d7S0mOweL9qakOynucjg
+	+sNa5qGYPdYNzM303MvAHauUGeGBQeayBm4hV/VdA978Jw+Jye3Jh1IL0M10gckU
+	xa0raQ==
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9tvg9kcg-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 15:15:34 +0000 (GMT)
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2efe8f2bdc0so98879585ad.0
+        for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 07:15:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796138134; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LRbjZcDuC8C97x/S1XuxFGOmm+rlPVfcbRsXXqM+TGuNKT1gznMQijWTthx68+4iss
+         giRKzU4Mtca0gQXaKcEAPLfS+4cbZhWhF7P4WY8JBFO9QP2V+t4WurmJEs4F+0FwpXPe
+         k2SgljWOGrOQMAMcMUcXV/6jo6yuqziDEIeu9hlenkpLRuCkTGFL6HL1i5m3LQqE/giJ
+         Ga19/JyQXsOx530h7/d/OmH4CWLocJQamyuVcX5Ln9eqhX4dWnOC7RTpJkpuKiZ82+Gx
+         yXWEcBPP0hFGXKRSPxeeEch9B9xmTuH/jfvSU0PZaxBUqFvw3+PoeBATlKEhBLTDeQX5
+         Xr5w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=nfk/oDAlrpupppxTZ1RcDU682CEo+RQ6/2oAkxGeCa0=;
+        fh=44BouVJQ4psyHsRW0QXddT0in/wfU/bSjEUm41tADCs=;
+        b=B4dskXOWSIqvYqIbIdKvohFUfVlPjfceoyEc+4if0Dsoe8rTQdXPB4K0pqqyam0tH3
+         /+t3ULvRqQuP3Q97IaguQ14FrADqxKqdaRhC+A1nuPLs0AHFdEsD0ssRctAzwxPI9rYZ
+         bNjXyUCBegNLQAAKajyoDZEivxBgBCIVFUOcozzCSX02KWj3DXF3tDw5WMDnT0hiaT6c
+         wDVqpdYWkPARug20UG6seAdo3cMCsODoqBuGsaFtSiWgbNPxF0zw4VH926gZR/6MFTgR
+         hC2nKbnLZYGM0RGwpkedy4db4BRe1XLCNpTl9VZSCOWxQxqPEfB5gMtxatkvHauJ/7BM
+         FCFw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796138134; x=1796742934; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=nfk/oDAlrpupppxTZ1RcDU682CEo+RQ6/2oAkxGeCa0=;
+        b=FB3qClr4A8CF1S6yOkfvsDUkG0xew8GVl4sJDYOE/TacABmi6kqXk6xYdK8A/ld+dH
+         x4/MQKJUKNscaDZ1vCaknwkw+pSY76I3mTk/qCeq378D0f5ZUj4RE1zzRjLJOZ7NUQfr
+         kpWQgRUpUGDixZFKV3iycWUps82tuYiYpKSb2byr2aaNxIuuRNXl87T8ECdTw+4x9DAl
+         1+N9LJqnRNHFy6rCtGuYycfdOvzo6bRSUryP2MMZoNvx5CCRqOR31BY+A6Cp4xx0CIhf
+         JU9OndAthRe7pW+5KxABldmJZikKo4zKezWkw4VX0FchI5Ttv5ljK6oqq764LfV5xTpO
+         8IVQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796138134; x=1796742934;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nfk/oDAlrpupppxTZ1RcDU682CEo+RQ6/2oAkxGeCa0=;
+        b=xywY7gMiz+XXbIDp9Om4SM5s1ZkYTMBKqZnBzJ7iFlqo2u3jRfFerQTkD08CU1KDSK
+         5dfB98iwnL97aLi3bC2rCe6pgCHB2rN7P/bBECh8NTSUATUiuPHQkOiOeQGPfGbAHCgI
+         btLW9Hss7Uj5Qt1sBATVv/DCyytV/uzfrDV5PJIKfMZkcpC+auRx8OGMd9cKdbBowUEm
+         k1Bi+Lxpbbj6T5wMU37mpS4jhjLNFl6WDbDbvLaRWYRDMccFtzeB/CBm42k7/DkKqjAo
+         XPdLp9cidGJM1xC70x0Dk8UxHRijel1Qhg4ZK5LXniDgDybgHRNoCLhulQeLVMraSSXF
+         /H+Q==
+X-Gm-Message-State: APuU4Z9239mjNgD4w2zPrmTwR7rG4TZ/25b49Zpw7hS6dqLHbvW+GXwH
+	7vZOhsrJ7Tn1WUDEKGXbKBqXb/n2looBou7Hmt35ZYwfCoRHLlgZEvYyOtg4jbx8LApVhd5cVEQ
+	zIZlJlit67hyYRJ+in8jzI8v3JhvquC76GjR64JBmQkzISQAbwjNKTzxmLDuWw3ZVsch67JoIEk
+	M/1A8Fg0KetuIiUEEqeFIDLSavBfkxLGcdQZkP
+X-Gm-Gg: AZFdTZeey4RnwE8jBm+of6g/K4iboz2Zlgb76ywMleR3a29S7ZqfGLEf33OE3VuIb3g
+	8PAfijohPpWB74/IbZZ6a58LnYa/eZBGqdrO/LfTgce0zXbib5M45Sbpm/5xfAQEhTYT5/H7Rv1
+	e+9DhYEQqxumRTeWH4ORXKRYo5bZDF9R3Zf8AajsmtXbDiR3VQRkMjkPuo/g==
+X-Received: by 2002:a17:903:37c4:b0:2f0:422a:222d with SMTP id d9443c01a7336-2f0422a30dbmr389825015ad.22.1796138133237;
+        Tue, 01 Dec 2026 07:15:33 -0800 (PST)
+X-Received: by 2002:a17:903:37c4:b0:2f0:422a:222d with SMTP id
+ d9443c01a7336-2f0422a30dbmr389824315ad.22.1796138132734; Tue, 01 Dec 2026
+ 07:15:32 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -104,269 +126,140 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/7] pmdomain: st: add STM32MP power domain
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-CC: Ulf Hansson <ulfh@kernel.org>, Maxime Coquelin
-	<mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	<linux-pm@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>
-References: <20261127181958.113639-1-patrick.delaunay@foss.st.com>
- <20261127191823.v2.2.I59b2ea87f07947037b772c49c277092c887f4310@changeid>
- <CAPx+jO-Dqw94c5xbT3f10bcwS5pzzsNcsT7RU43KCmp=STpDhQ@mail.gmail.com>
-Content-Language: en-US
-From: Patrick DELAUNAY <patrick.delaunay@foss.st.com>
-In-Reply-To: <CAPx+jO-Dqw94c5xbT3f10bcwS5pzzsNcsT7RU43KCmp=STpDhQ@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AMS1EPF00000090:EE_|GV1PR10MB6267:EE_
-X-MS-Office365-Filtering-Correlation-Id: b07d285e-a7df-482e-5558-08df4fbd37a0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|1800799024|36860700016|23010399003|376014|10067099003|56012099006|261026140227099003|261021135927099003|261021123027099003|261022105027099003|261026121527099003|261028144727099003|261022075727099003|261021121427099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	mwT/PzdtZhZMIA0EgxymBD1wpP7lkjKuHO6add5Rusn4Vklx/NhiO2ahMlRn/c9kPn248lckhmI95KSm2IuCy6ytGRn9N1ofkgRt+YVgwzToSHM9XQVFj9GVrb7JaXaSRZgMmdITBIDimQvKJfC2gC6Co5YeeelZRxh9Ovqvca+a6dEy1cqzB/9e9K7S3cABH2gsvtdIGByqwr+YGBxs+Hnw2E8ntpaJ74oI/P9DWZdVbRpKPVRUZloK0SGWk3aznroYjVwNSblBrsv6ScDnK3q610/c/jz0WIW5Xo6YBkKcoqNcBiSW1qtEsXmloHsXosbnW2VVf3gMpBxT5YJ+28ZmGJG/6TmTRcmhHAKk6mdt/dX0UJF4C70QlJsbYb1iy9V+fD0lDgtDMTJ2da7t6QvY1ksl+sbfi1/l2lgsPzU5hIrbCi0KYRBTXo6Py7r/D4jatia1uz0zgk4MzX16Sr7/z+KhC2rtFL9QFjNMQiZS6bClri3Lbx8epcpOohxyzHAE/zzNE38gmAOk67H0F081VHDZZAK1n+oRd63D/4brK/WLnNEQo7LQRncnUqehRWRXNcSfxX1p7WNPVyV20IuDlneXMZ5atWElNrafd29aB/0jwqQdHJ9u+GfCfFArPwirgowlY2MBdBX/+Rm6g1RQR8U5uE1oSXxIglbDUW9uQ73nW0h3Qx/r9IDVygDNrOwFzdZSLrihtk/5n28OtQ==
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(1800799024)(36860700016)(23010399003)(376014)(10067099003)(56012099006)(261026140227099003)(261021135927099003)(261021123027099003)(261022105027099003)(261026121527099003)(261028144727099003)(261022075727099003)(261021121427099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	sOFHhQYhSfPiLl+QVKEO9OeJF68Am3MMR5J+cZn1/oVY6njW/Dh2H5upadBR+YioGPEP7HNOLu93PIC/RUpWvIbIRukVnZh035UsCv0GkZJDhPs4Sv1k9e8nW9d/dkNRuXGnOV1LSrkInG8pWC/DFmxewyJY1dszy6QmMOHCKU5nHuAZF4DFdjR9duEDlCyAwkl5huLIaVqs2ksr+Ju47xKNRUkvab9a4DITroHh8SMe3H2pW7su4FAGK77XlyQnL4tAX2Y7UYbgL2EefiJ1evnOlH9mCaRza2DbFATRTtPVnjrgM3tOkHPYnyIyDxJAdCPXF6U6YORliUaCYJkMsEDLTNpgsG+uO5JROy7fa7D2JWdglKMXANBASRBn4LlJB3OvOOH0icoPnSRUts8wLYhx9mGDMegVGXPQUorWQv1qoEmtXUWoydbRD+A9x8ZN
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 15:10:20.9734
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: b07d285e-a7df-482e-5558-08df4fbd37a0
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	AMS1EPF00000090.eurprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR10MB6267
+References: <5129504.GXAFRqVoOG@rafael.j.wysocki> <3453261.aeNJFYEL58@rafael.j.wysocki>
+In-Reply-To: <3453261.aeNJFYEL58@rafael.j.wysocki>
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Date: Tue, 1 Dec 2026 16:15:20 +0100
+X-Gm-Features: Aa3M54pb3yIn7wHc-NtJX1dH93C-kWxf_Z7y2M6wyNmKznBi8PRpykGwj2HOJaY
+Message-ID: <CAPx+jO8Y61kZmcEB8jsnp5-5WofptfPgHraxjdEHCR6PJK2tWQ@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] PM: runtime: Call rpm_idle() in rpm_resume() for
+ active devices
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Linux PM <linux-pm@vger.kernel.org>,
+        Brian Norris <briannorris@chromium.org>,
+        Alan Stern <stern@rowland.harvard.edu>,
+        Sakari Ailus <sakari.ailus@linux.intel.com>,
+        Linux Driver Core Development <driver-core@lists.linux.dev>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-ORIG-GUID: tDigLl1z9H_MYokxwJwaUk7cfkN0heId
+X-Authority-Analysis: v=2.4 cv=I8nw19gg c=1 sm=1 tr=0 ts=6b0ee496 cx=c_pps
+ a=IZJwPbhc+fLeJZngyXXI0A==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=ZpdpYltYx_vBUK5n70dp:22 a=VwQbUJbxAAAA:8 a=QyXUC8HyAAAA:8
+ a=JuVN2rSL1qdiH_fXFCgA:9 a=QEXdDO2ut3YA:10 a=uG9DUKGECoFWVXl0Dc02:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA2MCBTYWx0ZWRfX1/pD+6ScM4kP
+ n0rOlOQTCiK56wJleasAUBPxbtU4cGSYpbM5CkKzfMtiZ+iVRDCP+ZZ78+aWnDgFBHPNihWTfKH
+ nPmnEO2bwNglszgyt/6F/VQfBoVmG7BL5OFz2tRvygSy9Y56WXE5lmBmtZxGQ97w51ITvpN3YN2
+ ntXPsXzMmm+JbZfLtiC2cvUtIzymJjVpLpfLOMD158rUnTyyD3KzFwl0qnRFYWaIUwmBNbuC2DM
+ yg3tJohQv13QSEMtBFGHgtVuPn5LZYCx+i38JM+kuakc8QWP5ii+QJai6BpHPbuTHs07Jn2LiX1
+ 3QW8C4/diWRt5VkwrvDl4zbHmYF3TXoEOdbIi38um8up1TpwDdPCNBC4ZjJzL6gBoXiHeDK/s4F
+ XGkPywf3u3ePUmIkM+Cyp4OXP3xJ68QYhS8VF3znMCpm3GkAdoU2RVWCUnx94dDIIBzDgKG0G3n
+ EYipEIdI+JdlOV//4Qw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA2MCBTYWx0ZWRfX6ujps0EgzOfp
+ 57FggMTidb2/SkWswtIOADtkS8RpOSx3joMQopj/WnjVtes2fCwxvB12BZnZPJeaVaw1XS6nCUc
+ esYwSs9rK4qQ4mOIOQKiJEpFFTNYPDQ=
+X-Proofpoint-GUID: tDigLl1z9H_MYokxwJwaUk7cfkN0heId
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_03,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 bulkscore=0 priorityscore=1501 clxscore=1015 phishscore=0
+ spamscore=0 impostorscore=0 lowpriorityscore=0 malwarescore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010060
 
-Hi,
-
-On 12/1/26 11:03, Ulf Hansson wrote:
-> On Fri, Nov 27, 2026 at 7:20 PM Patrick Delaunay
-> <patrick.delaunay@foss.st.com> wrote:
->> Register the STM32MP D1 functional-dependency domain as a generic
->> power domain below the PSCI cluster domain.
->>
->> Devices attached to D1 require the cluster to remain active while they
->> need their RCC clocks. D1 has no hardware power-switch operations and
->> does not propagate active-wakeup constraints; wakeup routing is handled
->> separately by EXTI1 and the retention domain.
->>
->> Signed-off-by: Patrick Delaunay <patrick.delaunay@foss.st.com>
->> ---
->>
->> Changes in v2:
->> - update commit message
->>
->>   drivers/pmdomain/st/Kconfig             |  14 +++
->>   drivers/pmdomain/st/Makefile            |   1 +
->>   drivers/pmdomain/st/stm32mp-pm-domain.c | 128 ++++++++++++++++++++++++
->>   3 files changed, 143 insertions(+)
->>   create mode 100644 drivers/pmdomain/st/stm32mp-pm-domain.c
->>
->> diff --git a/drivers/pmdomain/st/Kconfig b/drivers/pmdomain/st/Kconfig
->> index a77a70211f61..da8a54d44158 100644
->> --- a/drivers/pmdomain/st/Kconfig
->> +++ b/drivers/pmdomain/st/Kconfig
->> @@ -1,4 +1,18 @@
->>   # SPDX-License-Identifier: GPL-2.0-only
->> +
->> +config STM32MP_PM_DOMAIN
->> +       tristate "STM32MP PM domain"
->> +       depends on ARCH_STM32 || COMPILE_TEST
->> +       select PM_GENERIC_DOMAINS
->> +       default y
->> +       help
->> +         Enable support for the STM32MP Power Management (PM) domain driver.
->> +         This driver implements a generic PM domain for STM32MP SoCs, allowing
->> +         the kernel to manage power domains for various hardware blocks using
->> +         the generic power management framework. It is typically used to
->> +         control the power state of devices and peripherals on STM32MP
->> +         platforms. If unsure, say Y.
->> +
->>   config UX500_PM_DOMAIN
->>          bool "ST-Ericsson ux500 Power Domain"
->>          depends on ARCH_U8500 || COMPILE_TEST
->> diff --git a/drivers/pmdomain/st/Makefile b/drivers/pmdomain/st/Makefile
->> index 6d8b617eb834..0e8131b7fe9d 100644
->> --- a/drivers/pmdomain/st/Makefile
->> +++ b/drivers/pmdomain/st/Makefile
->> @@ -1,2 +1,3 @@
->>   # SPDX-License-Identifier: GPL-2.0-only
->> +obj-$(CONFIG_STM32MP_PM_DOMAIN)                += stm32mp-pm-domain.o
->>   obj-$(CONFIG_UX500_PM_DOMAIN)          += ste-ux500-pm-domain.o
->> diff --git a/drivers/pmdomain/st/stm32mp-pm-domain.c b/drivers/pmdomain/st/stm32mp-pm-domain.c
->> new file mode 100644
->> index 000000000000..1a6393840f56
->> --- /dev/null
->> +++ b/drivers/pmdomain/st/stm32mp-pm-domain.c
->> @@ -0,0 +1,128 @@
->> +// SPDX-License-Identifier: GPL-2.0-only
->> +/*
->> + * Implements PM domain using the generic PM domain for STM32MP SoC.
->> + *
->> + * Copyright (C) STMicroelectronics 2026
->> + * Author(s): Patrick Delaunay <patrick.delaunay@foss.st.com>
->> + */
->> +
->> +#include <linux/device.h>
->> +#include <linux/module.h>
->> +#include <linux/of.h>
->> +#include <linux/platform_device.h>
->> +#include <linux/pm_domain.h>
->> +#include <linux/pm_runtime.h>
->> +
->> +struct stm32mp_pm_subdomain_link {
->> +       struct generic_pm_domain *domain;
->> +       struct generic_pm_domain *subdomain;
->> +};
->> +
->> +static void stm32mp_pm_domain_genpd_remove(void *data)
->> +{
->> +       struct generic_pm_domain *genpd = data;
->> +
->> +       pm_genpd_remove(genpd);
->> +}
->> +
->> +static void stm32mp_pm_domain_release_subdomain(void *data)
->> +{
->> +       struct stm32mp_pm_subdomain_link *link = data;
->> +
->> +       pm_genpd_remove_subdomain(link->domain, link->subdomain);
->> +}
->> +
->> +static void stm32mp_pm_domain_release_genpd_provider(void *data)
->> +{
->> +       struct device_node *np = data;
->> +
->> +       of_genpd_del_provider(np);
->> +}
->> +
->> +static int stm32mp_pm_domain_probe(struct platform_device *pdev)
->> +{
->> +       struct device *dev = &pdev->dev;
->> +       struct device_node *np = dev->of_node;
->> +       struct generic_pm_domain *pd;
->> +       struct stm32mp_pm_subdomain_link *link;
->> +       int ret;
->> +
->> +       if (!np)
->> +               return -ENODEV;
->> +
->> +       /* The OF node must specify us as a power-domain provider. */
->> +       if (!of_property_present(np, "#power-domain-cells")) {
->> +               dev_warn(dev, "%pOF lacks #power-domain-cells\n", np);
->> +               return 0;
->> +       }
->> +
->> +       pd = devm_kzalloc(dev, sizeof(*pd), GFP_KERNEL);
->> +       if (!pd)
->> +               return -ENOMEM;
->> +
->> +       pd->name = dev_name(dev);
->> +
->> +       /*
->> +        * Domain based only on PM clk framework, no GENPD_FLAG_ACTIVE_WAKEUP
->> +        * support, the wake-up path is handled by interrupt driver with its
->> +        * power domain. GENPD_FLAG_NO_STAY_ON as domain no required sync state,
->> +        * domain allow low power modes even if devices are not probed
->> +        */
->> +       pd->flags = GENPD_FLAG_PM_CLK | GENPD_FLAG_IRQ_SAFE | GENPD_FLAG_NO_STAY_ON;
-> Do we really need to use all these flags? I can see that the
-> GENPD_FLAG_NO_STAY_ON makes sense, but can you elaborate on why the
-> rest are needed here?
-
-GENPD_FLAG_PM_CLK: no more need, with dev_pm_domain_detach(), dropped in V3
-
-GENPD_FLAG_IRQ_SAFE: just inform that the domain D1 can be switched off in IRQ context
-
-it is requiredfor some IP (at least I2C and SPI) because the domain is not stopped if 
-flag IRQ_SAFE is not set in D1 domain
-
->> +
->> +       ret = pm_genpd_init(pd, NULL, false);
->> +       if (ret)
->> +               return dev_err_probe(dev, ret, "failed to init power domain\n");
->> +
->> +       ret = devm_add_action_or_reset(dev, stm32mp_pm_domain_genpd_remove, pd);
->> +       if (ret)
->> +               return dev_err_probe(dev, ret, "failed to add action\n");
->> +
->> +       link = devm_kzalloc(dev, sizeof(*link), GFP_KERNEL);
->> +       if (!link)
->> +               return -ENOMEM;
->> +       link->domain = pd_to_genpd(dev->pm_domain);
->> +       link->subdomain = pd;
->> +
->> +       ret = pm_genpd_add_subdomain(link->domain, link->subdomain);
-> Rather than using pm_genpd_add_subdomain(), I prefer if we could use
-> of_genpd_add_subdomain() for cases like this.
-
-
-OK
-
-
+On Mon, Nov 30, 2026 at 4:08=E2=80=AFPM Rafael J. Wysocki <rafael@kernel.or=
+g> wrote:
 >
->> +       if (ret)
->> +               return dev_err_probe(dev, ret, "failed to add subdomain\n");
->> +
->> +       ret = devm_add_action_or_reset(dev, stm32mp_pm_domain_release_subdomain, link);
->> +       if (ret)
->> +               return dev_err_probe(dev, ret, "failed to add action\n");
->> +
->> +       ret = of_genpd_add_provider_simple(np, pd);
->> +       if (ret)
->> +               return dev_err_probe(dev, ret, "failed to add power domain provider\n");
->> +
->> +       ret = devm_add_action_or_reset(dev, stm32mp_pm_domain_release_genpd_provider, np);
->> +       if (ret)
->> +               return dev_err_probe(dev, ret, "failed to add action\n");
->> +
->> +       ret = devm_pm_runtime_enable(dev);
-> Instead of enabling runtime PM, I suggest we call
-> dev_pm_domain_detach() here instead.
-
-I will do it in V3,
-
-I lost this remark and associated update when I prepare the V2
-
+> From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 >
->> +       if (ret)
->> +               return dev_err_probe(dev, ret, "failed to enable pm-runtime\n");
->> +
->> +       return 0;
->> +}
->> +
->> +static const struct of_device_id stm32mp_pm_domain_matches[] = {
->> +       { .compatible = "st,stm32mp-pm-domain", },
->> +       { }
->> +};
->> +MODULE_DEVICE_TABLE(of, stm32mp_pm_domain_matches);
->> +
->> +static struct platform_driver stm32mp_pm_domain_driver = {
->> +       .driver = {
->> +               .name = "stm32mp_pm_domain",
->> +               .of_match_table = stm32mp_pm_domain_matches,
->> +       },
->> +       .probe  = stm32mp_pm_domain_probe,
->> +};
->> +
->> +module_platform_driver(stm32mp_pm_domain_driver);
->> +
->> +MODULE_AUTHOR("Patrick Delaunay <patrick.delaunay@foss.st.com>");
->> +MODULE_DESCRIPTION("ST STM32MP power domain driver");
->> +MODULE_LICENSE("GPL");
->> --
->> 2.43.0
->>
-> Kind regards
-> Uffe
+> If rpm_resume() actually resumes the device successfully (that is, the
+> device's runtime resume callback is invoked and does not fail), it calls
+> rpm_idle() to check whether or not the device really is in use and
+> possibly start an autosuspend timer for it or advance its last_busy
+> timestamp.  However, rpm_idle() is not called by rpm_resume() if the
+> runtime PM status of the device is RPM_ACTIVE to start with, which is
+> inconsistent and may be confusing.
+>
+> Most importantly, if no runtime PM references to the given device are
+> held when rpm_resume() is about to return, skipping the rpm_idle()
+> invocation means missing an opportunity to suspend the device that is
+> not otherwise prevented from suspending.  If autosuspend is used by the
+> device, an autosuspend timer can be expected to be started for it when
+> rpm_resume() is about to return, but that will not happen if the
+> device's runtime PM status is RPM_ACTIVE to start with.  The next
+> opportunity to start an autosuspend timer for the device may not
+> appear at any time soon.
+>
+> Address this by rearranging rpm_resume() to call rpm_idle() also if the
+> device was already active and drop the direct last_busy update carried
+> out in that case as it is not necessary any more because rpm_idle()
+> updates last_busy.  Also make the rpm_resume() kerneldoc comment match
+> the new code flow.
+>
+> Note that if the device is prevented from suspending when rpm_idle() is
+> called, the overhead of calling rpm_idle() boils down to checking that
+> the device in fact cannot be suspended, so it should not be significant.
+>
+> Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+
+Reviewed-by: Ulf Hansson <ulfh@kernel.org>
+
+Kind regards
+Uffe
+
+> ---
+>  drivers/base/power/runtime.c |   18 ++++++++----------
+>  1 file changed, 8 insertions(+), 10 deletions(-)
+>
+> --- a/drivers/base/power/runtime.c
+> +++ b/drivers/base/power/runtime.c
+> @@ -833,7 +833,8 @@ static int rpm_suspend(struct device *de
+>   * suspending (deferred_resume) or wait for it to finish.  If the RPM_AS=
+YNC
+>   * flag is set then queue a resume request; otherwise run the
+>   * ->runtime_resume() callback directly.  Queue an idle notification for=
+ the
+> - * device if the resume succeeded.
+> + * device if the resume succeeded or the device's runtime PM status was
+> + * RPM_ACTIVE to start with.
+>   *
+>   * This function must be called under dev->power.lock with interrupts di=
+sabled.
+>   */
+> @@ -872,14 +873,8 @@ static int rpm_resume(struct device *dev
+>                 pm_runtime_deactivate_timer(dev);
+>
+>         if (dev->power.runtime_status =3D=3D RPM_ACTIVE) {
+> -               /*
+> -                * The attempt to resume the device means that it is need=
+ed for
+> -                * something, so update its last_busy timestamp as in the=
+ case
+> -                * in which it actually resumes below.
+> -                */
+> -               pm_runtime_mark_last_busy(dev);
+>                 retval =3D 1;
+> -               goto out;
+> +               goto success;
+>         }
+>
+>         if (dev->power.runtime_status =3D=3D RPM_RESUMING ||
+> @@ -1009,8 +1004,11 @@ static int rpm_resume(struct device *dev
+>         }
+>         wake_up_all(&dev->power.wait_queue);
+>
+> -       if (retval >=3D 0)
+> -               rpm_idle(dev, RPM_ASYNC);
+> +       if (retval < 0)
+> +               goto out;
+> +
+> + success:
+> +       rpm_idle(dev, RPM_ASYNC);
+>
+>   out:
+>         if (parent && !dev->power.irq_safe) {
+>
+>
+>
