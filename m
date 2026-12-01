@@ -1,55 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796136505;
-	b=cdV0xo1oBtkE+xivPbo0W9Ac7MSGuA+G59JbcwoafNjNNTGe3KarYhicEQtHs3TRzMeY
-	 ir3KgfkmX6OlWV7oQP3b6gpcbd0aU970cMqaGzphKkIifDNdybjxGcEf8b4Dlyf9JzY3X
-	 sNqvxvID6v/kdGOD/BHNnBb7Ofa7SWo3e23mxW1TjpyyaURREmGFMpaATGUya9P/Lmzrd
-	 M5u2RTEWXivDixzLCb1udzIVH6wvs6VCCZEqedxLC2MGRVB5mKO3q5DTgbTswDyXzOn3L
-	 +Lwdw9AW3BazbbsYuURv1ZWBbXKMRrBma7qE9/ECmnTXLZwnwA1//fkJTm5X6/fi8vw==
+	t=1796136640;
+	b=R3GoW8/c6bLpBialtwPI/3xwpXHuojte6ZNDqxC6sMjm8mIOmaSdMFNT7djwL3TQ1Ybz
+	 /KXd+G8J8wMnbB6x5cI62ceiWKYgxN627mufoDqsS3x6e7royUYu/uLOA8RdktMv5comJ
+	 d2ic1JxoYHAt1l7HqnI8nIphXNpieATiypVWPfXN7jDwgXlE1TFraMdoRpXdMiPovbisn
+	 u/LfPaOEREMU01Ib2L7ySXNATM/DUvMSfzEKF6BqX2VvLC64sp7tFyZUbeyYvbZM9GN4L
+	 43zwXK/I1+xxsz3fYkjpc0YE6ZldvHKRacDsYSe8akkIw2PdHdkOFsI/3N2DJOMjSFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136505;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ZUO0RCCy1pmxmYv3YXmAk7lvGrnnvRwzd5P1IpFMilw=;
-	b=YtSUN1pCDIBpPzYP2GGs7VPYS/NPfcDl8P3phGamEcmCaRkd7pIhpXhopzlya/Dx0vRh
-	 lMXjjElspDUqb/YeCT6UebPoDkVVgRp/sFurH+FxAHNlgKPGMl5p4wzbmzPQWYelD1sGI
-	 p/Rc+t19qy9LK/wGJKRr144YwYwaESDFTWd8CnFSwlLPipolfEHRMaIiz4Ih1DBatEqSn
-	 Mw/+7U40UYbu9nLhYqcL1L7WgLZQ3+gbfk7XZYQEdGGrt9TRCEXpXnT9ekKYgooZf2xZX
-	 +JdVJnf4SmS4P908y0LaQX1Trp/ivBLQROtuvP0pSow8XSr/UZTaZRzPs1ZLMwCrSig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136640;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=bDtZW7oOBKFY/2ei25HZoXi/HRva59TSeiMguXvE348=;
+	b=sSzI4vpm/oKzCb1dd0bZpjaqcquhb6CGJoGFlaZa9kA7i+jxBfyZWwLgIMzN+eV/ybOY
+	 JGbD2vw9yQ4XN3PbB8r02wM9iyo38onKTbg+UAbDmHe1StFPZsFW7s0DwGwzbyzIj3hpH
+	 W/Uj5DAFfb3Hw7EtE+PLyxuEhgpcyEy0hBaJ8s5psiAwV88ETlrPWRzaHN0VhT8mSzLuv
+	 ljiRR1qr8/TTgsndddBRPN3GlO4DiOQm2aBgnibd2tJ1p36pFeNcFINFTJNwyRoZumx2X
+	 HO0z4Hw7Y7hc1C0yo2088NLPMvcF2hJ13RtnlZ6cz6XubbFrQwNgTSNXO0xEnwOZT1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJe8W749;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZL4YHuBZ;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07183606A322
-	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 14:48:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8E5A606A68C;
+	Tue,  1 Dec 2026 14:50:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8E5A606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJe8W749
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F1971F0089F
-	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 14:48:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796136504;
-	bh=ZUO0RCCy1pmxmYv3YXmAk7lvGrnnvRwzd5P1IpFMilw=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=YJe8W749R/0/RTYKzD5pOzW8ZSZBciYT2RDJKbbb8Hjg0lPTZpKo9gK/hC4ABti9Y
-	 oyhSSZm8S+G4svePJXrNSc2v7PA7rCl95iUI8/0emsq/h9urka3OqAVwFkxrVZOa9O
-	 l+RueQ/TRZNzdqOaOZJnvfzj5u+h+nlnaHUkM5KDjAYwU/Csk5TXaOjpkO+S/t2UUE
-	 ZOd1eEqoiOsGx6hQ9rIRUEZhDDjFjcWZ9atqZQsZVFeC1YSshuWAHpMKn2TgTJimE5
-	 d3afsPX/m0ZHUPdQTYcifTBoXG5a2nFM0B1AUeDcaN/aozKa3KLtauZhPD5YIVy02S
-	 Yk9zfu2qFI17w==
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c14f3dab0cso6936763e87.1
-        for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 06:48:24 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEaMBq3LsYUsA0+MTZufm3oB5oh37o95td8ef55a9t4WaJ8HKcGoM13c1eprnfXY2Fej+G2jLn9ow==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Sd8n+y80UVcuFF+OoX+KxYjLqwREZuR4okiurFuQM0UlqsdS1
-	6yrZ2V7v8J2LU7tVN8bKtjnMRys6bf+K0UtIe3tkVNEQlRmuvTPvrML47t9sudz2U8skvIhIXcb
-	yRYOX7bLE6jl/3TQLTHpGmbR6BrsgInc=
-X-Received: by 2002:a05:6512:4021:b0:5bf:d9c8:6e8a with SMTP id
- 2adb3069b0e04-5c1bc8c783fmr10241297e87.50.1796136503091; Tue, 01 Dec 2026
- 06:48:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZL4YHuBZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796136640; x=1827672640;
+  h=from:to:cc:in-reply-to:references:subject:message-id:
+   date:mime-version:content-transfer-encoding;
+  bh=bDtZW7oOBKFY/2ei25HZoXi/HRva59TSeiMguXvE348=;
+  b=ZL4YHuBZQrHqVedw7yc92zcO7H9gajjl5Hh0I2CQFel9D945ArCB+JCj
+   N8DSh+yTOa3tDUeTKrBiSWTMSba58PRUVnwQ4Twqi54mpMQmbSDZ8SEIE
+   VkdRJemysuYmzPNY8f2kaCtVglBbRQXBDAXCq6lZLoYwJjq22Kx2eSE/i
+   /1AiHRS8hf5pP3DCg/2Tj/pv2Y7s+zWUCfVr5OyNphO7KzoUoMl/mHXPt
+   sSRpvguuIF4YfMIVVmVIzKpO5KM3QETHBE/x4KbPXncGxQGPnrA8uHIzh
+   Ol9uUUNZgeJB4qoKzQj/R1SMUCJfxqbZE8X8+RuYYZIYONZR7GXK4yubX
+   Q==;
+X-CSE-ConnectionGUID: +MFhLJMpT4qbf73xYsSpTQ==
+X-CSE-MsgGUID: YyALUWocQmCriOZQWHU1vQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4922636"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4922636"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:50:40 -0800
+X-CSE-ConnectionGUID: yf7vXnmcR5Gqogjq7Gan5Q==
+X-CSE-MsgGUID: VdIIjoIMTDG0iYTRkFYIuA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13491351"
+Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:50:36 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: hansg@kernel.org, Armin Wolf <W_Armin@gmx.de>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ bifangknt@qq.com, nicokessler@icloud.com, sre@kernel.org, 
+ linux-pm@vger.kernel.org, wse@tuxedocomputers.com
+In-Reply-To: <20261110165318.631010-1-W_Armin@gmx.de>
+References: <20261110165318.631010-1-W_Armin@gmx.de>
+Subject: Re: [PATCH v2 0/9] platform/x86: uniwill-laptop: Complete battery
+ support
+Message-Id: <179613663014.15932.3472381666245610193.b4-ty@b4>
+Date: Tue, 01 Dec 2026 16:50:30 +0200
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,64 +81,59 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <4779892.LvFx2qVVIh@rafael.j.wysocki> <23323169.EfDdHjke4D@rafael.j.wysocki>
- <aw37DdotgnnweR5O@google.com>
-In-Reply-To: <aw37DdotgnnweR5O@google.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Tue, 1 Dec 2026 15:48:10 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0i6FwYqueY+F=WuufMixtkjNdX6wVNfK=fJSC+tH288wQ@mail.gmail.com>
-X-Gm-Features: Aa3M54oA6FV_PEfP6UuNv7hd1ckgJmn4FE2OW8R0r4wW6fvIXQlF8otVktMZxrM
-Message-ID: <CAJZ5v0i6FwYqueY+F=WuufMixtkjNdX6wVNfK=fJSC+tH288wQ@mail.gmail.com>
-Subject: Re: [PATCH v2 4/4] PM: runtime: Update stale pm_runtime_put_sync()
- kerneldoc comment
-To: Brian Norris <briannorris@chromium.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Linux PM <linux-pm@vger.kernel.org>, 
-	Alan Stern <stern@rowland.harvard.edu>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Ulf Hansson <ulf.hansson@oss.qualcomm.com>, 
-	Linux Driver Core Development <driver-core@lists.linux.dev>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-On Mon, Nov 30, 2026 at 11:39=E2=80=AFPM Brian Norris <briannorris@chromium=
-.org> wrote:
->
-> On Tue, Nov 24, 2026 at 04:39:01PM +0100, Rafael J. Wysocki wrote:
-> > From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-> >
-> > The pm_runtime_put_sync() kerneldoc comment still claims that it does n=
-ot
-> > update the last access time which is not correct any more.  Also the
-> > suggestion to use pm_runtime_put_sync_autosuspend() or instead of
-> > pm_runtime_put_sync() for devices with autosuspend enabled is outdated.
-> >
-> > Make that kerneldoc comment more up to date.
-> >
-> > Fixes: 26236a3e8803 ("PM: runtime: Update last_busy before calling rpm_=
-suspend() in rpm_idle()")
-> > Reported-by: Brian Norris <briannorris@chromium.org>
-> > Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-> > ---
->
-> We're halfway between recommending using the autosuspend() variants, and
-> not. e.g., pm_runtime_put_sync_autosuspend() still says, "Prefer this
-> API over pm_runtime_put_sync() for devices that use autosuspend", while
-> you're (rightfully) changing pm_runtime_put_sync()'s recommendations to
-> be a bit weaker. And there's even more in
-> Documentation/power/runtime_pm.rst that suggests using the autosuspend()
-> variation.
->
-> But that's a larger thing to rework in the docs. We could either wait
-> until we remove .runtime_idle() (so there are zero differences), or we
-> could start changing recommendations to the rpm_idle()-based helpers
-> (since they are a superset of rpm_suspend()-based / *_autosuspend()
-> helpers) right now.
->
-> This is more a request for input, rather than a request for you to
-> change things. Perhaps I can take another pass at the docs, pending your
-> input. In any case, this is a fine start IMO:
+On Tue, 10 Nov 2026 17:50:01 +0100, Armin Wolf wrote:
 
-The documentation needs to be updated regardless of the plans to
-remove .runtime_idle() and it need not be updated all at once.
+> According to the work item for upstreaming the out-of-tree
+> tuxedo-drivers package, the mainline uniwill-laptop driver still does
+> not allow userspace to read the cycle count and raw capacity of the
+> battery, preventing Tuxedo Computers from switching over to the
+> mainline driver (among other things).
+> 
+> This patch series aims to add the missing battery-related bits. The
+> first two patches extend the power supply subsystem, while the third
+> patch uses the new API to expose the battery cycle count on devices
+> where this not already being done by the ACPI firmware itself. The
+> fourth patch also exposes the raw battery capacity using a custom
+> sysfs attribute below the battery power supply device. The fifth
+> patch only does some generic sysfs-related cleanup, while the last
+> three patches add support for new devices based on user reports.
+> 
+> [...]
 
-I'd say let's start updating it and if we end up making more changes
-to the code in the meantime, they can be taken into account as we go.
+Thank you for your contribution, it has been applied to my local
+review-ilpo-next branch. Note it will show up in the public
+platform-drivers-x86/review-ilpo-next branch only once I've pushed my
+local branch there, which might take a while.
+
+FYI [if applicable to your patch], as per Linus' policy change, also
+fixes are mostly routed through for-next unless the fix is for a
+commit introduced in the most recent cycle or is clearly a regression
+fix.
+
+The list of commits applied:
+[1/9] power: supply: core: Add power_supply_has_property_direct()
+      commit: 96da94ed9f797cb321b19b1426e574ad4da97c46
+[2/9] power: supply: Enable struct power_supply_ext to be construct dynamically
+      commit: 0a5c3cb2db75977d42578f9036ad644f9fd86146
+[3/9] platform/x86: uniwill-laptop: Report battery cycle count
+      commit: 1498e7b84d927a40dd591c41e119b777c682cba4
+[4/9] platform/x86: uniwill-laptop: Expose battery health and cycle count on all devices
+      commit: 6deeee91f4c90d55fb71d09d0b46015720ae311f
+[5/9] platform/x86: uniwill-laptop: Expose raw battery capacity to userspace
+      commit: 781e13fcbe23fad2306193bea667ebde4cc88fe3
+[6/9] platform/x86: uniwill-laptop: Mark sysfs attributes as const
+      commit: a38f5af3193a7eb32c4bb9f2666214921feae221
+[7/9] platform/x86: uniwill-laptop: Add support for MECHREVO Yilong15Pro
+      commit: ce1d614080afb563e98bf0d55ee0cec332e17f76
+[8/9] platform/x86: uniwill-laptop: Add MECHREVO JIAOLONG Series-X6xR55xK
+      commit: 86fe4a255edc288a9023022879dec029b5b9df36
+[9/9] platform/x86: uniwill-laptop: Add support for XMG EVO 14 (E25)
+      commit: f09fec5a32d43dd3f9e32d531d05422a9f6191d0
+
+--
+ i.
+
