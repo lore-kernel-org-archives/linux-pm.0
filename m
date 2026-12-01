@@ -1,55 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126496;
-	b=kVI9RXtDxkVTF/Vmz458H9S6oP2eMdGdgsj4SXZpJZN7gJsUvobweebr9rV2jaKWZvK2
-	 8dcHzvw4lCaB+TSkqI1YsWhchBw6XzncwSj0w4nt9zoMsfSfseltqTlBoDgVfjv7QSqtM
-	 Tc275eIO7H7i7Ix0Frm+J7oluYSQFNhh3xmyfygtJA9nW21KL/w+/HNRChtuubSkbh68E
-	 eiFJb7baVvp7P1DSdqipZz5hlx7VVgG6G6NoZFy1dvf8LRLWRzbApA2GmBWQmGqphtrh0
-	 mtGy97Iip1nYycCS7ATdgLtjqY5oR3swBlwRWQMChiVtYbsT+ezyqPEb34+53lXCdHQ==
+	t=1796128186;
+	b=PLxjUERliGUV/WjM3sFa72l3eh3EzUkT8EY/an0j8NwKELZHBLMGyaBLCu5P0SPKrArF
+	 FgjtbkaS/eQiWbnTZn5bKXMKZ4wnYNOz9Y8Ju0hG/Ad2ywaMZZU0R0m1QAlIFAy0eYuNK
+	 shM/re2nn6UgGkFxCeE7tkA/DsVm+fUXZH/Mg6vWvNoEms+An5wtExeUUyq3TUAt3pfoW
+	 3782SiZaHfaeUPxUwWhkUzlRD2fb+e7NZPeMg0p5933Ia6cwbr9xgkyPloiYptEJfp0Wv
+	 HL2Vv83ARkN+I5dWvkUnzH+w3NE81zWz0j3qa+8hLNwmJu87BTlnL5Dr944TF8rlUJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126496;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=CIOO71IqsYxFjp1rI+rg5MylsTrUL8XLZ6YDJH32A3U=;
-	b=Sf/cRh2VBgajfp748xHNBRRWXcxZrZYq8ugkI+DBDslntWVDNuBjPyweLDNDmHta3ofW
-	 Cx/18FnFYlnVzHicBWBl/M1eXqUAiIK/qMUAFkF73GfAiAAqAP5ZxJgMb4RblJaWTnEsD
-	 hQbDcQ2gMYnOxQ3MQWncO9s7KqquG6AUTrie9ZMsvq8A/8/dEYDyof1SiEuptFzGVD0j5
-	 zn6mAnSPQGwzRwckzsMFDwYwnMlRHmJpmjMicYFKNNTTZ8Z62cEGXnfupS/23YOsHUcSz
-	 c+iCJku3Nd6SiOmu1BgVFZgQlpikgal/z/FcJN/fmoKfPFGvLhAfzhL+HAXNIOwk7Sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128186;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=mmxFq+JqRHoVh3l3r8ZYwFUotRyIMlL79EBp5dW2oDI=;
+	b=QWAo+OMkA+oYGb9jNaorA2ItChaQSQY+yZO97lAPvT49WJTX5Ye1v3SL4ewv6lBZ4jNh
+	 EmUUmFkn02fBRf2ojgShiOBYXPmIuNHcE/msiWOSpFJqxJXu3kCuKUwS/ldg6+g4qY9JU
+	 K8i55Zpd1fTmhcy/mHt04ldXuJOyf4NDEs7HvccTmTAcllXsUHavur6FMRSKobMoc00/E
+	 g+u8aVhffLRx3B5P4sQACSBJ6Tgf6pH1RiNjuwOaHTIFBDZM8CRIkxAO3T5h6ue4Hf1zc
+	 hbylLwKGeNvVPsp34xVMTblbCdHGJ4yLimOo/x279I3x7qxm13MGw9KWOHyxFgCRDJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="l/5u4oBi";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="hFZM/FXW";
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2AF7606A320
-	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 12:01:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFEDB606A31A;
+	Tue,  1 Dec 2026 12:29:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFEDB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l/5u4oBi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31CE81F0089A
-	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 12:01:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796126496;
-	bh=CIOO71IqsYxFjp1rI+rg5MylsTrUL8XLZ6YDJH32A3U=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=l/5u4oBimHrdUMjl7EUwLWi9BmhcvXURA03g/9iK6E17pmRYJYg8BJhxeyXM1Pgv0
-	 M19Ojv8SLwITlU2Pmnn4gcCQevTBnE5eOFHqXG1UbjfnOoKn7JOE5PKcTikOmQ0VkI
-	 NoLQgpi/5w7xDWjuRVYlRkvBmoBLatIFcunqDmMhbHcL1GZ6u/1EjtXcUFSf4bJBZw
-	 Wb8x48+xcxMfNHwCoToz2ooaQjnWpYe61mn6AcMMmM8tCmi/SnLRQwIGejLfOL/ZgO
-	 idUyYHuZsI80qYggMitwbmm5VsMuvxUEiaoRy0ruNqI95Eu2xbSdM/N43mar4vxMCl
-	 JAIJ/aqvKrGsw==
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso11157195e87.0
-        for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 04:01:36 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEitaqdoZWpHgPxGZaIXWKV/Dve3cBGO+vzdHXkV9VZaThBrtdyJIPDMwr3BJsKBb6wDdC7+HQIfg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z98Tr0j90J7i+j07h9Pw9QfmG8fWuaM4mRFCugHVfNHX/4nVcs+
-	OTQEWT6d9ozMcZvlzD6JGOgXJQnqsV/YdGUtwX8I6kGLfNasIvI2NAzgj/Ec2EJ9pFcApWYBi4/
-	dWrZZug33JWd6DE697QgjNN/hdbQRqDU=
-X-Received: by 2002:a05:6512:3e02:b0:5b6:1a7c:59dc with SMTP id
- 2adb3069b0e04-5c1bc8c9cc9mr11275999e87.54.1796126494594; Tue, 01 Dec 2026
- 04:01:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hFZM/FXW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796128186; x=1827664186;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=mmxFq+JqRHoVh3l3r8ZYwFUotRyIMlL79EBp5dW2oDI=;
+  b=hFZM/FXWGiXNy+kC5kpv3g4yssYX48qLXzQoz0RH+9qM2CLWW8NCOUl9
+   McwbPBT9PQZ7RcO2rbl7MLpXFFUC9jprlUruEvpNdqltXwqp69qyDEj8c
+   wqI9VwKBV69N1lNe7shm7QEWRvYsHh8VDEolNSV322fQLBQg/X/YNVUvA
+   1InsZDDOVowWMYmjUJa6G0RJGUQP8YHP+Ctb68ptTPnju/AnoyeGOU3qI
+   9TWsPOJC34UT6kyrGFddTUQ30wLqBo64s5aNIS45zRJA1SKgrzmbAsjmt
+   mvIX7p7YgkQ6c2Vp0qdUVUH86P5Byz2SgB2sXceUuRTa3W7IXmatQF8kJ
+   w==;
+X-CSE-ConnectionGUID: jT7tnAIxT+a5geFBHUdykQ==
+X-CSE-MsgGUID: 2Sw/IbKCTUaXJoltthUD0Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4908292"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4908292"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 04:29:45 -0800
+X-CSE-ConnectionGUID: HW+PMT0NSByYvcY0onnI7w==
+X-CSE-MsgGUID: P89kTzt2QJCdI4sOdgMWoA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13626087"
+Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 04:29:41 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Tue, 1 Dec 2026 14:29:38 +0200 (EET)
+To: Armin Wolf <W_Armin@gmx.de>
+cc: Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org, 
+    LKML <linux-kernel@vger.kernel.org>, bifangknt@qq.com, 
+    nicokessler@icloud.com, sre@kernel.org, linux-pm@vger.kernel.org, 
+    wse@tuxedocomputers.com
+Subject: Re: [PATCH v2 1/9] power: supply: core: Add
+ power_supply_has_property_direct()
+In-Reply-To: <20261110165318.631010-2-W_Armin@gmx.de>
+Message-ID: <1bea8907-a958-0f4c-3340-f7b0bde58435@linux.intel.com>
+References: <20261110165318.631010-1-W_Armin@gmx.de> <20261110165318.631010-2-W_Armin@gmx.de>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,62 +81,112 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <4779892.LvFx2qVVIh@rafael.j.wysocki> <3450859.44csPzL39Z@rafael.j.wysocki>
- <aw3635h4xXhLGlWF@google.com> <aw3_5A9wlL9-Z5gO@google.com>
-In-Reply-To: <aw3_5A9wlL9-Z5gO@google.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Tue, 1 Dec 2026 13:01:17 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gUE0JL3E+6VTXgo6TuVx9tbLKUJ3p9KZXdbmYmSwD-sA@mail.gmail.com>
-X-Gm-Features: Aa3M54pJCogvETdjI0mjffubGFENufR4Oc-IVBHceBAKd-VY_vFMzcXHSuHOpyM
-Message-ID: <CAJZ5v0gUE0JL3E+6VTXgo6TuVx9tbLKUJ3p9KZXdbmYmSwD-sA@mail.gmail.com>
-Subject: Re: [PATCH v2 2/4] PM: runtime: Avoid suspends without respecting
- autosuspend delay
-To: Brian Norris <briannorris@chromium.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Linux PM <linux-pm@vger.kernel.org>, 
-	Alan Stern <stern@rowland.harvard.edu>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Ulf Hansson <ulf.hansson@oss.qualcomm.com>, 
-	Linux Driver Core Development <driver-core@lists.linux.dev>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/mixed; boundary="8323328-2021553085-1796128178=:1168"
 
-On Mon, Nov 30, 2026 at 11:59=E2=80=AFPM Brian Norris <briannorris@chromium=
-.org> wrote:
->
-> On Mon, Nov 30, 2026 at 02:38:23PM -0800, Brian Norris wrote:
-> > On Tue, Nov 24, 2026 at 04:35:08PM +0100, Rafael J. Wysocki wrote:
-> > > @@ -333,6 +336,16 @@ void pm_runtime_release_supplier(struct device_l=
-ink *link)
-> > >  {
-> > >     struct device *supplier =3D link->supplier;
-> > >
-> > > +   /*
-> > > +    * Since rpm_suspend() may run as a whole right after the loop be=
-low,
-> > > +    * prevent it from suspending the supplier without respecting its
-> > > +    * autosuspend delay.  The last_busy update cannot be reordered w=
-ith
-> > > +    * the usage counter update in pm_runtime_put_noidle(), which is =
-fully
-> > > +    * ordered and pairs with the read memory barrier in
-> > > +    * pm_runtime_autosuspend_expiration().
-> > > +    */
-> > > +   pm_runtime_mark_last_busy(supplier);
->
-> [...]
->
-> > Perhaps this this last_busy update should go inside the 'if'? Or
-> > otherwise refactor this function to be less subtle.
->
-> Sorry, there's no 'if' in pm_runtime_release_supplier() -- it's a
-> 'while' loop.
->
-> We could move it into the 'while', although that'd probably induce
-> redundant mark_last_busy updates. So perhaps the "otherwise refactor"
-> option would be more attractive?
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-A rather obvious thing would be to move the
-pm_runtime_mark_last_busy() call right before pm_runtime_put_noidle()
-which is fully ordered and only called when the supplier's usage count
-actually goes down.
+--8323328-2021553085-1796128178=:1168
+Content-Type: text/plain; charset=ISO-8859-15
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-I'd prefer to cut a separate patch for that though.
+On Tue, 10 Nov 2026, Armin Wolf wrote:
+
+> Providers of power supply extensions might want to check if a given
+> power supply supports a given property in order to select a suitable
+> extension to load.
+>=20
+> Add power_supply_has_property_direct() to enable such use cases.
+>=20
+> Signed-off-by: Armin Wolf <W_Armin@gmx.de>
+> ---
+>  drivers/power/supply/power_supply_core.c | 26 ++++++++++++++++++++----
+>  include/linux/power_supply.h             |  1 +
+>  2 files changed, 23 insertions(+), 4 deletions(-)
+>=20
+> diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/sup=
+ply/power_supply_core.c
+> index 1cc203f2780b..75b53aec5db4 100644
+> --- a/drivers/power/supply/power_supply_core.c
+> +++ b/drivers/power/supply/power_supply_core.c
+> @@ -1367,17 +1367,35 @@ bool power_supply_ext_has_property(const struct p=
+ower_supply_ext *psy_ext,
+>  =09return false;
+>  }
+> =20
+> -bool power_supply_has_property(struct power_supply *psy,
+> -=09=09=09       enum power_supply_property psp)
+> +/**
+> + * power_supply_has_property_direct - Check if a power supply property e=
+xists without checking
+> + *=09=09=09=09      for extensions
+> + * @psy: The power supply
+> + * @psp: The power supply property to check
+> + *
+> + * Check if a given power supply support a given power supply property w=
+ithout taking into account
+> + * any power supply extesions registered on said power supply. This is m=
+ostly useful for determining
+> + * if a power supply extension should be registered for the power supply=
+ or not.
+
+Please fix the minor errors mentioned by sashiko.
+
+It would save me some time if you'd proactively look at sashiko's=20
+reports for your own work and fix obvious findings without me having to=20
+specifically ask for that. It's much more useful way to spend time when
+than pinging me. ;-)
+
+I'd also prefer the comment is limited to 80 chars.
+
+For the entire series once this is fixed:
+
+Reviewed-by: Ilpo J=E4rvinen <ilpo.jarvinen@linux.intel.com>
+
+--=20
+ i.
+
+> + */
+> +bool power_supply_has_property_direct(struct power_supply *psy, enum pow=
+er_supply_property psp)
+>  {
+> -=09struct power_supply_ext_registration *reg;
+> -
+>  =09if (psy_desc_has_property(psy->desc, psp))
+>  =09=09return true;
+> =20
+>  =09if (power_supply_battery_info_has_prop(psy->battery_info, psp))
+>  =09=09return true;
+> =20
+> +=09return false;
+> +}
+> +EXPORT_SYMBOL_GPL(power_supply_has_property_direct);
+> +
+> +bool power_supply_has_property(struct power_supply *psy, enum power_supp=
+ly_property psp)
+> +{
+> +=09struct power_supply_ext_registration *reg;
+> +
+> +=09if (power_supply_has_property_direct(psy, psp))
+> +=09=09return true;
+> +
+>  =09power_supply_for_each_extension(reg, psy) {
+>  =09=09if (power_supply_ext_has_property(reg->ext, psp))
+>  =09=09=09return true;
+> diff --git a/include/linux/power_supply.h b/include/linux/power_supply.h
+> index cce61137aef4..73bcb127d0fc 100644
+> --- a/include/linux/power_supply.h
+> +++ b/include/linux/power_supply.h
+> @@ -934,6 +934,7 @@ extern int power_supply_is_system_supplied(void);
+>  static inline int power_supply_is_system_supplied(void) { return -ENOSYS=
+; }
+>  #endif
+> =20
+> +bool power_supply_has_property_direct(struct power_supply *psy, enum pow=
+er_supply_property psp);
+>  extern int power_supply_get_property(struct power_supply *psy,
+>  =09=09=09    enum power_supply_property psp,
+>  =09=09=09    union power_supply_propval *val);
+>=20
+
+--8323328-2021553085-1796128178=:1168--
