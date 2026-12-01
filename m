@@ -1,102 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796156025;
-	b=2V+oKkfTGzlN/RZugjzcNzP5phjccManMJemeME/t4MwlR0fmZk+bCIAeC4JPMksIzgH
-	 dA4Y8WaRdh/03NIeDN6Ajerjmemmb9S+KDTfUcjTPI0qsd/J+0BgfV3NTffeyFth2q9N8
-	 JshFReBq4ctFtzpu9pI+f9dkYO59eKbb91PsHkLFyw7qxaLx+OEj9yTWt5jBoi0a0VviM
-	 SzpIE/XZKP5OM9cRvVlWU5Ns2qbY7g8iHwG3Y2lB5qbNnn0IbLxqw62vCQFEtTSsT4KoC
-	 fm9EvA1Y+6MNMge8MYwBWaLvC3lU6w/HtJo8dF6odavnE4bp4UQmKcINOeXer2+0Wew==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796156025;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=IGvRFyzVFdYD5iLZqdx6aWxspGUF2/450Q/e5up6Zgg=;
-	b=ay2U5QJ3AgFY1NXk+INu81mPoi1qXh5drkl4j17ZqM6KefbeTCCf0c1VzLljRqR0PEDx
-	 1rv9j3I331FHVRBiRj2OD3Fn8Kyi6q7+kEGZLhVaWb09QtjfouzVaHapthN/n7+ZXUVB6
-	 TF8BnYx2CrEhMtNFW+lmynXt0ePgBE7NnlZj1F82Hzbk22blPoozNJz0ROnpUcVC9SnIA
-	 eKfvR1lgUFEuQieqIOlGnS5Qr+jFSGdrLeX7ZTeSDQwyU3H3sYtL/Qq8pdkp0LBMwV04H
-	 3EkyEUspd/1YeIfZazx3aM4irR9wfac4fmXlddN4ntMi8/byhFjFySYzw/yu12RO7UQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=eXYI6bSb;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796156027;
+	b=IxING6he2PEl27PvfRbDBvbXQkZNgs/S0q8N/71i5bunnPXU/njqj1rdJ16EvByQ6vI5
+	 VRxGgSsbSPjqfSfQGqfoI6dwKvdjoZeRn0gzksGACVs2TdsCxPtcjyczsn60u93IBxTiG
+	 6kqksnLAHfErGXpzMD9rIGc5azUyFv2+IugKjC8m2alaq4nPJKil38HlPZLdWrP8pPwmK
+	 gaPXj0U82D+k7v78K+mbF13bs8H9t6Yn+CZrIoEpRarqzrv4VVG+rNAlr8F/ZeY/9XXXe
+	 3Jzh828tAFCMZd6hM/rM4c5CjKbxGFMMcsdWJxe8NQ0m1bJukkpNxmKhqW9oToMIrVg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796156027;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=ntey1UcJc+i9xGTTHxjIk/ma5cVkGkfGMM/oEb0UKns=;
+	b=aZyke/LrrZufqhLWDjjdrdR5VPn7V2UeWAk1cl8fK+HXwcyHMRrJ7BwWn2BRWqckGDJs
+	 ohbSqzrBqofIZxVtkjzP9ihzuwxTTVssXlqtzyQ1y+msDC4wkkaGOU9X4Gep1P2cb7d2b
+	 pWkuVW2U7Tuy6hnwLOW13kCx901Ja39pxIohhFtv8wMN+o1X5Uq8H75frTdWEaQPDQdBg
+	 56KCx5U7ZJUiA6r55848jMwJAR2WnTY64eZTTkqyHypnt8973KojTBqxIp8NuWEfMUWNL
+	 I8h547eB4x1aRm0DcIOABrug0SLV5nqrbIdrO3WsrkWecvcfZTe6Z5QYgtWfDA6wdoQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cYmDHWI5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0457606A32F;
+	Tue,  1 Dec 2026 20:13:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cYmDHWI5
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796156027;
+	b=x+eif4+9zL0gwzbPWAOOSmtHPRrTH6C7yw7EZY+hb/tKgT+XcN0a3cqluqpjQA5ZMUVe
+	 lUNOyxbe338PDcYjtaAPjWqXhw1ARVvmhVidep+dERHgeKMxxtHKwDqi4BLkZbk/wPcIb
+	 4aBSmArpFHjXY5wNoQ5s+dI1NY76paVYL2dAeG+wvQfGTPTQoxVwcti9i8LZvWwSiPYT6
+	 I83ph3rCj/PR/HhzryLz3jvoDv9UxjEoWAyvpVjLOKMDNHiAt4YzYX1o6K/E9iptAUGxU
+	 Hv9SQNhpmikYpsqecPpOyeUh846CukcrS8Wgj8Hj2QCwqR7v3jdC6Chw91QWi4/PWxg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796156027;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=ntey1UcJc+i9xGTTHxjIk/ma5cVkGkfGMM/oEb0UKns=;
+	b=kFOhsqSY12QmATqUB98ItEzafXcV5QdPfK3Vyqjt8KmQW06FJOPxu9cgLqugaAdSkJFq
+	 ho2EqOdCEYtxpx+4uwHyUQ/n0ZbUM/A36MHLPetUCviUS6Z+qU98OAsf/PUx8dWCjZw6G
+	 k76ljwxcy59mZTS/sB+T4/8IDU9nkexvnrhm2sz7tticUZ5RuMaUeJFxQ/Iq7heR8doJk
+	 GOhwuB/VP0JwElr6jrum2kPJTpGq9uyDv1X9/kXsTS/7Y1h8lcY266d4bM0uCdSD8dyf9
+	 yJ9uwF1g2QC503hIfWRv9YGG0edxoz/GRZZJz/bHellhnViWKI9K7LZYLDvMhM4XD9A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14A80606A320
-	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 20:13:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14A80606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=eXYI6bSb
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386c71feeeaso9727941eec.0
-        for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 12:13:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796156024; x=1796760824; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IGvRFyzVFdYD5iLZqdx6aWxspGUF2/450Q/e5up6Zgg=;
-        b=eXYI6bSb/eEWbsjLcUhUKy22IVJgd5YJKQpJdlKwLuLN8LqZCU3vtPzd7H/4aeky3z
-         Tk4DqcmH/P/gU0+2TVkX4z6ohNNjeYs4ojd7BxZRfBFu8FctT5W6gM5BBEm4YSmg8YDm
-         oN9f+kFsqVqJqQdKrvn34eOwYom0tRzSFqu+U=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796156024; x=1796760824;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=IGvRFyzVFdYD5iLZqdx6aWxspGUF2/450Q/e5up6Zgg=;
-        b=d34qt9y4obsA9P5Pf5ztYu/Xq66yYCR1R0VoQ+MSb5omrZxZt8WBDxbAG1cTqk55ch
-         e9TURf+dFCMPUphU1JSMwG4TyJC+v+YtdTUH2hwtgnxMhPslcXESZA8rRIi63liWx7La
-         H1vLV1zv3P2XhbwFVmmo8wqG3QnzRKLU00lSWjm/pctWEW9S4GuVI440XxrGZx0Ct+t6
-         zdUPCyZfwl2CqDmJ8LRLn0v0RVqxJXooMzCpnRml3uL3jLRiTWHsx87TyF4OmW65W1eA
-         kZ/7X5Bvr4mA/Hevi9rsWizAOTVBTXcAP9TzTm7d7MJ2Tlsv0izlHXX3BR5JOf2X985z
-         5AKQ==
-X-Forwarded-Encrypted: i=1; AL+hErHZ96cuxhg8nZXPeaqdtZK+IyWvXip/psMDi7WNgZr2mV+7yzY7NS5CwqlHGXMV3Ky/XNRqMUyAsQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8kaLnYHocScENos/8vRExzazO/Rzxhq9+m1AAofysQ+keSIeAt
-	wRFB6MpXZS6J/5GFAmC9ayY+43g5VS8zFw0Scr8b63ybRCYWUxXkVdaBvWIboY8xtw==
-X-Gm-Gg: AZFdTZfatObSylet3aIoxWUKHy4/H2MEvP0sPtHZVPRTdf7ffLUDo7euKsNYx6YJTSr
-	0sqevNKCZdVkBqA0cdnH/OwK82JAZr9lZFsC+wdabTOXK+HWV4LUcvGBcH9H35Dov2O7jgczSms
-	pdNX39DdhyB6hd/KVz6FikPeHt0hLWFv0WlADESsCauPdZRnORUX/pnvcPLa0Szy8cm5l4KbkgY
-	jfDd4ugjfcaDqyBzma2iO8nddPsmHAijsULD1qXnePU5OPZlu0SorlWN7UFmbwiLNaBF/qCGT5f
-	7p7GToIgFMBhppAcsx4kUJXt5bWjH4kaif6cyR8lI0jIMO44V8vnjWPiTS6+4CO7Td1VE04j6Pw
-	a1Q4IAvUgLJF72JikgAQHbiWLbJCvep+yfymfftrTJzKDnUTdy1gGDpH86hrF5qxt/p3PMExLJ4
-	k7uuBAO6y4K2qfVtY+qLK1lfvKK15678/Fzje+z/zfJAGIMPPtCK2OYINKgy4I3Syqi90mNz6T7
-	GG3HMS8F6a9dO0x97/luHAZu1AZT9tz/IFaD6xmS8rvnBwowJdcURfg4ATCZDR6Gz70HgfaiDHJ
-	SK493+lRIO95Yc+aFkPTaGMu+D+rfcxiRZLcQymM9SUSh92z6WchR9s5fAnffGyTqTFwooveuQ+
-	vlG1bn3ZnjOc=
-X-Received: by 2002:a05:693c:414b:10b0:386:9e32:a65b with SMTP id 5a478bee46e88-3869e32aac6mr35899170eec.1.1796156024130;
-        Tue, 01 Dec 2026 12:13:44 -0800 (PST)
-Received: from localhost ([2a00:79e0:2e7c:8:4a1f:3e7:2ac1:9562])
-        by smtp.gmail.com with UTF8SMTPSA id 5a478bee46e88-385666e99fdsm128403032eec.5.2026.12.01.12.13.42
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 12:13:43 -0800 (PST)
-Date: Tue, 1 Dec 2026 12:13:41 -0800
-From: Brian Norris <briannorris@chromium.org>
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Cc: Ulf Hansson <ulf.hansson@oss.qualcomm.com>,
-	Linux PM <linux-pm@vger.kernel.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Linux Driver Core Development <driver-core@lists.linux.dev>,
-	Javen Xu <javen_xu@realsil.com.cn>, Andrew Lunn <andrew@lunn.ch>
-Subject: Re: [PATCH v2 2/2] PM: runtime: Call rpm_idle() in rpm_resume() for
- active devices
-Message-ID: <aw8qdYUopKDRKZK2@google.com>
-References: <5129504.GXAFRqVoOG@rafael.j.wysocki>
- <3453261.aeNJFYEL58@rafael.j.wysocki>
- <CAPx+jO9=yQqQJ0BA-Yu6iNDqN0+b+NY1x18aJJ6VL3z9fYrKuw@mail.gmail.com>
- <CAJZ5v0hHX=Hoo2+0v6tqXaN0zwhtVQAyw0V4gGDBpbgWW_HgvA@mail.gmail.com>
- <CAJZ5v0hXKK0ACrA43hpQQ=d+WP5BDNECzctxUxMQyPbrE=yAqw@mail.gmail.com>
- <aw4WwwCvh_cbkKpu@google.com>
- <CAJZ5v0hdk=zaiJw-kWZ0v6CdJJy=C2JOv4-Jojz6dNwXZ0hbhQ@mail.gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 5B7E21F00893;
+	Tue,  1 Dec 2026 20:13:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796156027;
+	bh=ntey1UcJc+i9xGTTHxjIk/ma5cVkGkfGMM/oEb0UKns=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=cYmDHWI5J6puv4cxHf4oK8yP3d69M4DqnClLvMx6EmwXtK1FyWSj/BDlUlZbBquep
+	 QOIVrPWxXsaphHFiKyXgPmNLInoXWASqRG5Rf5T4TMokyGa/Q1zXl3DxaJbc8xUIhn
+	 1c10UoFlBS4l2+pg9Rqvm9+EdV+OsAZarHuT4dJZ044MnAVDHAVR8fP7fWpt5yfzUa
+	 kvYLyEo9lKy7769C2bJR4fIiUpYsijb0UytywAKed2twDXQfvvgvaQGFfJtCbwPHai
+	 nnV7NsEdPUmnqaXZsKYPSVJRxeTHCH36EC071R1DXgc68Pd/gm+5vwSr7IePtbVKLb
+	 iaapd0rOhhWrA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A79104F06C;
+	Tue,  1 Dec 2026 20:13:40 +0000 (UTC)
+From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
+Subject: [PATCH v6 00/13] phy/drm: amlogic: Extract Meson HDMI TX PHY into
+ a dedicated driver
+Date: Tue, 01 Dec 2026 21:12:48 +0100
+Message-Id: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -106,84 +84,201 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAJZ5v0hdk=zaiJw-kWZ0v6CdJJy=C2JOv4-Jojz6dNwXZ0hbhQ@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAEAqD2sC/4XQy2rDMBCF4VcJWldFd0tZ9T1KF7qMapXYDpJrE
+ oLfvXJKQXjhLg8M3w/zQAVygoLOpwfKsKSSprEO9XJCvrfjJ+AU6kaMMEUplXiAMo045AH7DHY
+ G3IchzTd87e9YWC+IVVIEYlAVrhliuj3194/fXb7dF/h5I7eLPpV5yvdnfqHb3V+pOywtFBNsg
+ FhvOOWa+jd7SXB5jRltoYU1FCPHFNsoHhRjwThHuh3FW4oeU7xSUUfR0U5r0qkdJVqKH1OiUjw
+ 6I6KUXHi7o2RL/fMrWSmtveDgjBRKN9S6rj8bs0wvAwIAAA==
+X-Change-ID: 20261115-meson-drm-create-hdmitx-phy-4ac40a654d09
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Ulf Hansson <ulfh@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-phy@lists.infradead.org, dri-devel@lists.freedesktop.org, 
+ Ronald Claveau <linux-kernel-dev@aliel.fr>, linux-pm@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7961;
+ i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
+ bh=MBSeT41XEYOdsfcRgY8Mn4NgXpUP5B2na/GikIP6az8=;
+ b=owGbwMvMwCWm1SvKXP3cUInxtFoSQza/VoSY1adYgbV9a17Le000+P1dTExlT6rfb9nl6asuv
+ Wnju17UUcrCIMbFICumyNI/1/LEu8tHz3zdo54CM4eVCWQIAxenANzkFEaGLeGpf6pbls3j4Zjf
+ 6qSx42XjK529tVrFsS6iT/9bRRypYvgfYrRu1/4JDSWThZTCGLg2hRls2ZpRv+TgH9vIfW1ebhM
+ YAA==
+X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
+ fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
+X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
+ auth_id=744
+X-Original-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Reply-To: linux-kernel-dev@aliel.fr
 
-On Tue, Dec 01, 2026 at 03:08:13PM +0100, Rafael J. Wysocki (Intel) wrote:
-> On Tue, Dec 1, 2026 at 1:37 AM Brian Norris <briannorris@chromium.org> wrote:
-> > e.g., the dedicated wakeirq stuff here makes me scratch my head some:
-> >
-> >   56f487c78015 PM / Runtime: Update last_busy in rpm_resume
-> >   4990d4fe327b PM / Wakeirq: Add automated device wake IRQ handling
-> >
-> > Commit 56f487c78015 seems to suggest it's relying on a non-zero
-> > autosuspend delay to avoid problems. (Very sketchy IMO.) I can't tell if
-> > those are actual functional problems, or if that was just a suboptimal
-> > behavior / performance problem.
-> 
-> Wakeup IRQs are a special case to some extent because they occur
-> during system suspend-resume while runtime PM is disabled anyway and
-> their role is mostly to wake up the system as a whole rather than to
-> wake up a specific device.
+This series moves the Amlogic Meson HDMI TX PHY handling (covering GXBB,
+GXL, GXM, and G12A SoCs) out of the meson_dw_hdmi DRM driver and into a
+dedicated generic PHY driver.
 
-Mostly but not entirely. They clearly care about runtime-PM scenarios
-too; otherwise commit 56f487c78015 wouldn't really be important. (It was
-intentionally provided as a prerequiste to commit 4990d4fe327b.)
+Until now, meson_dw_hdmi directly manipulated the HHI system controller
+registers (HHI_HDMI_PHY_CNTL0..5) to configure analog parameters, toggle
+resets, and manage power states, as well as manually ungating HDMI
+clocks and power domains already described in the DT.
 
-> There are also other places where pm_runtime_resume() is called in
-> response to a device wakeup signal, but those cases rely on the
-> .runtime_resume() callback to recognize whether or not the wakeup was
-> genuine and do something to prevent the device from suspending again.
+By extracting this logic into a standalone PHY driver under
+drivers/phy/amlogic/:
+- Hardware representation in the DT is cleaner, modeling the HDMI TX PHY
+  as a child node of the HHI syscon referenced via standard "phys"
+  properties.
+- The DRM bridge driver relies on the standard generic PHY API
+  (phy_init, phy_configure, phy_power_on/off, phy_exit) rather than
+  touching syscon registers directly.
+- Legacy DTs lacking the "phys" property remain supported via a
+  temporary fallback helper (meson_hdmi_phy_create_legacy) to preserve
+  backward compatibility to be removed on next phase of component
+  removal.
 
-Sure. And presumably "dedicated wake IRQ" devices should also be doing
-something similar, but it's not clear that they uniformly do so
-correctly. And as I interpret it, I think commit 56f487c78015 implies
-the use case in question did not do that.
+Overview of the series:
+- Patches 1-2: Fix compatible matching in meson-gx-hhi-sysctrl bindings,
+  add SoC-specific compatibles in the DT schema, and allow the "#phy-cells"
+  property under the HHI syscon.
+- Patch 3: Add a driver matching SoC-specific HHI system controller,
+  make it the phy provider, and creating auxiliary device for the phy
+  driver to register.
+- Patch 4: Rename the Meson8 HDMI TX PHY driver to be more SoC generic.
+- Patch 5: Add GXBB, GXL, GXM and G12A SoCs to the Meson HDMI TX PHY
+  driver, implementing the HDMI PHY configuration ops, along with the
+  temporary legacy creation helper.
+- Patch 6: Document the optional "phys" and properties in the
+  amlogic,meson-dw-hdmi binding.
+- Patch 7: Make meson-ee-pwrc power up the domain memories when the
+  domain is already on at probe time, as this is a prerequisite for
+  dropping the explicit write from meson_dw_hdmi.
+- Patches 8-9: Clean up manual HHI clock/power-domain writes in
+  meson_dw_hdmi (relying on runtime PM instead) and convert the driver
+  to use the generic PHY framework.
+- Patches 10-13: Add the "#phy-cells" property to the sysctrl node and
+  wire up the "phys" phandle for G12, GXBB, and GXL Device Trees.
 
-> Resuming a device without taking a reference to it doesn't guarantee
-> anything in any case because user space may toggle power/control to
-> "on" and back to "auto" at any time which will at least start an
-> autosuspend timer for the device.  This way or another, rpm_suspend()
-> may run for the given device at any time and if it is not actively
-> prevented from suspending the device, it will do that.
+Tested on:
+- Khadas VIM1 (GXL)
+- dtbs_check and dt_binding_check run cleanly with no new warnings.
 
-Ack. I think we all agree there are many reasons this stuff is fragile,
-if anyone is relying on it :)
+Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
+---
+Changes in v6:
+After Rob's feedback:
+- Remove Patch 2: Meson gx phy now exposed from hhi sysctrl.
+- Patch 2: Add phy-cells to the DT binding.
+- Add Patch 3: Add a driver for the hhi sysctrl as phy provider.
+- Patch 5: Add a path to register the driver as auxiliary device.
+- Patch 10-13: Add phy-cells as SoC-specific hhi sysctrl.
+- Link to v5: https://patch.msgid.link/20261127-meson-drm-create-hdmitx-phy-v5-0-88c43eb95468@aliel.fr
 
-> > But drivers/net/ethernet/realtek/r8169_main.c is a similar one, that I
-> > believe is functionally wrong today, and possibly made worse with your
-> > patch.
-> >
-> > Specifically, see:
-> >
-> >   phylink_link_up -> rtl_mac_link_up() -> pm_request_resume()
-> >
-> > In that context, netif_carrier_on() has not yet run, and so
-> > rtl8169_runtime_idle() may still rearm its suspend timer
-> > (pm_schedule_suspend()). Because rtl8169_runtime_suspend() does *not*
-> > recheck netif_carrier_ok(), this means that 10 seconds later, we may
-> > runtime-suspend an active link.
-> 
-> That's correct.
-> 
-> > I believe this technically regressed with commit 8a3c76523e44 ("r8169:
-> > add support for phylink"), where the calling conditions for
-> > pm_request_resume() changed.
-> >
-> > I'm no netdev / phylink expert, but it feels like maybe the driver
-> > should be doing get()/put() in .mac_link_{up,down}(), rather than
-> > relying only on carefully crafted .runtime_idle() + pm_request_resume().
-> 
-> I agree.
+Changes in v5:
+- Add Patch 4: Rename Meson8 HDMI TX driver to prepare other SoCs
+               integration. Martin's review.
+- Patch 5: Adapt the GXBB, GXL, GXM and G12A SoCs code to Patch 4.
+- Link to v4: https://patch.msgid.link/20261123-meson-drm-create-hdmitx-phy-v4-0-3fb94f5534ca@aliel.fr
 
-OK, I sent a bugfix here:
+Changes in v4:
+- Patch 2: Change commit title. Sashiko and Neil review.
+- Patch 4: Change the phy min_rate to 15.9 MHz mathematical limit.
+           Thanks to Sashiko's review.
+- Patch 8: Drop introduced double free with phy_destroy.
+           Add missing device_link_remove()
+           Change the device_link order and use prepare/complete in the
+           VPU drv for drm_mode_config_helper. Sashiko's review.
+- Link to v3: https://patch.msgid.link/20261121-meson-drm-create-hdmitx-phy-v3-0-f8f471788076@aliel.fr
 
-[PATCH net-next 1/2] r8169: hold runtime PM reference while link is up
-https://lore.kernel.org/all/20261201115920.net-next.1.Idb20d02896f15f4a79b68a9fee4f3bed1ea49543@changeid/
+Changes in v3:
+- Patch 6: reuse meson_ee_pwrc_mem_power_up() in meson_ee_pwrc_on()
+  function.
+- Patch 8: revert the code to v1 and add a device link to solve
+  suspend/resume order in dpm_list.
+- Link to v2: https://patch.msgid.link/20261120-meson-drm-create-hdmitx-phy-v2-0-93d622d9bb07@aliel.fr
 
-and paired that with converting to autosuspend / dropping
-.runtime_idle().
+Changes in v2:
+- Patches 5,9-11: Remove unecessary "phy-names" for uniq phy.
+                  Thanks to Neil's feedback.
+- Add Patch 6: Power up the memories when the domain is already on.
+               From Sashiko's feedback.
+- Patch 4: Add a 600MHz max_rate and a 25Mhz min_rate check and
+           exclude PHY_HDMI_MODE_FRL for phy_validate. Thx Sashiko.
+- Patch 8: Move phy_init in dw_hdmi_phy_init and phy_exit
+           in dw_hdmi_phy_disable. From Sashiko review.
+- Link to v1: https://patch.msgid.link/20261117-meson-drm-create-hdmitx-phy-v1-0-9e0ac931381c@aliel.fr
 
-Brian
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+To: Kevin Hilman <khilman@baylibre.com>
+To: Jerome Brunet <jbrunet@baylibre.com>
+To: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+To: Vinod Koul <vkoul@kernel.org>
+To: Manivannan Sadhasivam <mani@kernel.org>
+To: Ronald Claveau <linux-kernel-dev@aliel.fr>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: Ulf Hansson <ulfh@kernel.org>
+Cc: devicetree@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-amlogic@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-phy@lists.infradead.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-pm@vger.kernel.org
+
+---
+Ronald Claveau (13):
+      dt-bindings: soc: amlogic: meson-gx-hhi-sysctrl: Fix compatible matching in conditionals
+      dt-bindings: soc: amlogic: meson-gx-hhi-sysctrl: Add #phy-cells
+      soc: amlogic: Add Meson GX HHI system controller driver
+      phy: amlogic: rename Meson8 HDMI TX PHY driver to be SoC-generic
+      phy: amlogic: meson-hdmi-tx: Add GXBB, GXL, GXM and G12A support
+      dt-bindings: display: amlogic,meson-dw-hdmi: Add phys
+      pmdomain: amlogic: meson-ee-pwrc: power up memories for boot-enabled domains
+      drm/meson: dw-hdmi: Drop manual HHI clock and memory PD setup
+      drm/meson: dw-hdmi: Use the generic PHY framework for the HDMI TX PHY
+      arm64: dts: amlogic: g12: Use the HHI system controller as HDMI PHY provider
+      arm64: dts: amlogic: meson-gx: Add #phy-cells to the HHI system controller
+      arm64: dts: amlogic: Add HDMI TX PHY node for GXBB
+      arm64: dts: amlogic: Add HDMI TX PHY node for GXL
+
+ .../bindings/display/amlogic,meson-dw-hdmi.yaml    |   4 +
+ .../soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml  |  49 ++-
+ arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi  |   4 +-
+ arch/arm64/boot/dts/amlogic/meson-gx.dtsi          |   1 +
+ arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi        |   3 +
+ arch/arm64/boot/dts/amlogic/meson-gxl.dtsi         |   3 +
+ drivers/gpu/drm/meson/Kconfig                      |   2 +
+ drivers/gpu/drm/meson/meson_drv.c                  |  16 +-
+ drivers/gpu/drm/meson/meson_dw_hdmi.c              | 223 +++++-----
+ drivers/phy/amlogic/Kconfig                        |  13 +-
+ drivers/phy/amlogic/Makefile                       |   2 +-
+ drivers/phy/amlogic/phy-meson-hdmi-tx.c            | 454 +++++++++++++++++++++
+ drivers/phy/amlogic/phy-meson8-hdmi-tx.c           | 160 --------
+ drivers/pmdomain/amlogic/meson-ee-pwrc.c           |  19 +-
+ drivers/soc/amlogic/Kconfig                        |  13 +
+ drivers/soc/amlogic/Makefile                       |   1 +
+ drivers/soc/amlogic/meson-gx-hhi-sysctrl.c         |  58 +++
+ include/linux/phy/phy-meson-hdmi-tx.h              |  19 +
+ 18 files changed, 730 insertions(+), 314 deletions(-)
+---
+base-commit: 6d582d78fad9d828e575ca0cdcff8ea47a77220b
+change-id: 20261115-meson-drm-create-hdmitx-phy-4ac40a654d09
+
+Best regards,
+--  
+Ronald Claveau <linux-kernel-dev@aliel.fr>
+
+
