@@ -1,113 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796104846;
-	b=0Mms60crUJeIF8ONbuWXoQ8mlxHCnf9sr6KPMHyZzr4OU075m7q10kuoA2cjpi9A74JP
-	 0xf9nualRbhxXpleuH9KVojPEcsAnJO14/EIP9xjs7Hlg32HQAe9qaPIsKUcoytOqjqXV
-	 AwcMXT2ICH+5RuwFIGNxbaPPBpc6iFiqMhgIrZJ8jDY4xsjHj87cVTYknO8vNYoBQgWnI
-	 8shgXzL/jDOFkX63uHARcUd1yLcTeD7oxmU/BLihJuaxxgGUOZpnG4T/35gBzEFBlSQT/
-	 clyD2TA1Bacs6qvpDwYj71Nm6UEMQ1SES4docf+FPIYA9V08O222m/y7a7ZDJlc5Z1w==
+	t=1796104852;
+	b=QBl+Xy/4xDWOy9FrI7CGgYQncbUb06RVE5wzM5pbV2Vy2cJMo2/uju34orYAdX9LhYkU
+	 RC5AgYXlxpNhvzpn6zxzmMjPUPueiTnbnWfl9OibpTyPZeZzlIEm0sfRSz2XE+EvC/kOO
+	 TCt/Fw5ZWuLowNj/dxssNsfbJj0omN/SXzNR7ipHR8/vNBsRwolpbsTLUvNCGYmaj4lYi
+	 ET1kmdGXRY+RRJjBD2VDzbSJpPDrjLKgRM/EXwsLOHuTdF09vgEADqy38N4Xj3eAGzo54
+	 27f1xtvVBBy0kErZkx3d0ssOdCTCTFHHNntCB6D7Y2et6g+jHKfk6z3Tlzz2SSoAyiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796104846;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796104852;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=e7M5skYD07cMz8116TSok1G6IIJNd2THAmTflPNBYto=;
-	b=V3f87JZV/XE/GR3nj2hZ4HGGeyZY05qU2fg+aFHIPOqV/KU1xH1E51nF/alFv1YMWHmY
-	 vk4szdo+7EXo5gSakeA8ameuJD2X73MRowSalWT+8oBf4UNXni8bfcFVtPoj+obcHjL6u
-	 h/yUx/ThQ2RvGBr7G4Xh4zWciJ+feZnvX0hkzoRkPDXLbB48jmJV+UYZgUjMdX72QdSGx
-	 bB3c2f10fOolGbIpzZNXapeeQl1QbJR3dGT1PIQ9ymOr+V5Lh9jDoJwUjtjq86jQA6PUD
-	 qhVHU/SBJ0FMOvsV7NOxzXrRikZUk4m61Zn9JkwssbIp3LnkNsk1YY4QVOUhq2yXwRw==
+	bh=n4AiteLwGCR5nlC93bFpKp7uBErdVQPkPspBV3F8dh0=;
+	b=xlXwh+oxxAVEZlglOsUpkIdMNHmYCTQrzuD8izMi2bom2Gi49D3PcISGVCtVUcfpEWD/
+	 rs2ChhZVDF9kq9gmgjvr2kCfYgIdYUuF1igitcyoH1Teg7Mfohl+9DGdGmR2uBMRwF4WF
+	 ka78mVRdjAtS8Cmru6lYyWnESPBCPYDSMhQCg043dhSjZNU6hvVfkxWNJaMs0ioWh+n6a
+	 KZUD9P1UYR5I33wcNE90ypSEb6OdBNMNQoicmxwBLX+tuRhc0TqOIA5VoSAcqiBopRzRE
+	 nkkVmOZWODX2vVqVMfUQwYU5SwWQWOL7i0v0LcCn6YPeeAMbO0s/h6Fbo/uHqu4pH0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VrZHnonI;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="gZBK1Z/W";
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QSZiajZ4;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="M2RKY/u0";
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A286D606A31A
-	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 06:00:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A286D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E14D606A32C
+	for <linux-pm@vger.kernel.org>; Tue,  1 Dec 2026 06:00:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E14D606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VrZHnonI;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gZBK1Z/W
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12L1RN4080496
-	for <linux-pm@vger.kernel.org>; Tue, 1 Dec 2026 06:00:44 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QSZiajZ4;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=M2RKY/u0
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B14uB4x743263
+	for <linux-pm@vger.kernel.org>; Tue, 1 Dec 2026 06:00:51 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	e7M5skYD07cMz8116TSok1G6IIJNd2THAmTflPNBYto=; b=VrZHnonILhOUnDAU
-	B5gqYdtA9NMaLYJIDSJ5b3dPGB5/feRKtq1A7XSO1xqvZpkjK1TvEYz4z10i6eTU
-	vcZehoM9OAXY0bgHXqJJkUbqbU7zdWgwwpXtPzgZ54OTSV+tRjUXJT7JAwAdaxi9
-	2VJzfZDfx0piMf0laetdHfHd2b8nIYfxYayQobelDrXZ9fEEwK0Y/kdKhCAEdPIk
-	uv4Rpk3ilkePXQK2NyHPaPMomnW33mydUk4pAlheHDmPmMafaNJYyY95Gp+RS2MP
-	GkfifuS4/W5czr3EKfR7sIn2r+HrWudPnyzTE6eseAgBJivc+Dr/NpIyKp2M2YSr
-	kPciGA==
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9793ma2x-1
+	n4AiteLwGCR5nlC93bFpKp7uBErdVQPkPspBV3F8dh0=; b=QSZiajZ4JjUJCOqz
+	vlPIpUBuGrLBbgVonxDpr3U0zt5bcXPLEteovXAIaaViNQ/73vuraqYMpnOlJwfq
+	/vW3NZaXPKmP8W7OF6wtS3gelMRjPupocM5QJ5QjsM96ZPZT666+D1tO5Hi4skSR
+	JxwQVIzDaG3I396Uos93VbGRwbYwngW10R9qs4dMnVuopsUFVbKq72NX1h+4AhbX
+	vudlA7s23FQWpVOgZejYrMYDrDl2lwgPH1wSrnjlIhhdZkfpgJQzs6Rx5nHmkw+1
+	Hg+YKczPnKSpWTc8NdsuTUcJ3e7KYv9GAWIiQZVLh2m95UgRzDPLlL8WaMEaR1Y+
+	oWKwFA==
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9qn4r6uk-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 06:00:44 +0000 (GMT)
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8b97460a133so8805395b3a.3
-        for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 22:00:44 -0800 (PST)
+	for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 06:00:49 +0000 (GMT)
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8b69b8c6dd5so11098397b3a.3
+        for <linux-pm@vger.kernel.org>; Mon, 30 Nov 2026 22:00:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796104843; x=1796709643; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796104848; x=1796709648; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=e7M5skYD07cMz8116TSok1G6IIJNd2THAmTflPNBYto=;
-        b=gZBK1Z/WL7NXNZjIUV+dvYYCv9r2H2rCY1qX8pkneihF0CajiiTDrnPLhH77aKhWBt
-         2Wk53TLHXnPTlGgao5yUQzgDX4SpiLSwcUfiFqYOWtzGugH2CIomkXF1DlzmQAnluPTf
-         FtGij1uT9zY16wm7giWKFBhvWUvt5QDHrbClWQizybuSruA1mDGk3tHhjG6HVFl++7/J
-         He64KxSUQxmVlZZOCLeiTqh2MDXDwN2iR1sZwtqEG1L2VLZUNS0uyupIwoWf4/w+dmlM
-         EkReX4Aa18gPCsdS70u5GScm2xwo6Qp2WappIBHhytrug81wLxu49sCvJgRexa5zNeQR
-         MScQ==
+        bh=n4AiteLwGCR5nlC93bFpKp7uBErdVQPkPspBV3F8dh0=;
+        b=M2RKY/u0HprK7VUWC2bri0zqO5OmABf0rGC3Dd6YvyTohYFAhH3SbLb+/iFsRUfYiV
+         4EUbmDSgkqDVbuKPD7TAHd5wvz7XQ7BhiJjDhHO8iFbD/eNY6tmXysdOzUAxtMxDRyjo
+         CL86MBv8BgxjC/SflOkNQgtEOxQzWqeqYC1wvZ5uSGhkQugMdXoaJnJR+4Bor2LLN9Hh
+         1PmCriI5Qb/2mDlx8L434xRL/lH9KKzs3nm5c95Zn8FKl4ScLQrsE35xIeul/R/6Lcwb
+         K2k2XQ6mjirzZWE41TWruDO9uLo+KssPE71uD3DVJpVCrauOAOcdI2aKAW85Fd3pGjsp
+         bbIg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796104843; x=1796709643;
+        d=1e100.net; s=20260707; t=1796104848; x=1796709648;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=e7M5skYD07cMz8116TSok1G6IIJNd2THAmTflPNBYto=;
-        b=f1ltkapRS3We4G31YclbvRRstpV8lc7GQx8GB+O3PXpKDYauOoOugQ05NrvzEtPBYV
-         Flsz/HcZaaxtCr+mEqSSsNv8O9BS5wubjl674c8cAJH0PfQSM12puahCeKHrF0vMoLYt
-         vrs1vUK319XtS1hCcOAs031bsTWtLzZIXTgfaU3Msh+buC8RnaUPFSCCqzQQlymUdN+s
-         mxIFYr/FDN99XvoNl/tqnvUf1veYSeT4SpndREHuYC14aW62n65Q7/U+WkIX2gtrka5E
-         xhYyRSQTJSMEo7jX/1inkaNFWCpVcbnHnPVwWGlaTig2GjW2VdA4XhYpUrStsy5nU+7z
-         Y68Q==
-X-Forwarded-Encrypted: i=1; AL+hErEzxuloZNd9IF533gudVtg/XTpBQYgMRJB/nxhFZqCMmzkHGP52byI4pGP9jXYq6LpqQ+WDuvBfgw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Yqp7Pp6L/oLzkWg5AEmMYR0CUihvK+5CW3Sk8kuSl2k+92OF8
-	TdoYOOysG+QbFXbN2mo+sqPHySjRW7J+UM++mEfHkmsKR0GzLVEWuvm9Bv2+wKuKRn7S3QLgoID
-	nN6YNYXy/f72XU7D5916UZ6QwOBNGmkEE0K3a/PvglLkH4E2gVegp/Q+wDdfz
-X-Gm-Gg: AZFdTZeZ7kjVLla6xv1kh2vdBi4IY0V+wNHdDb9h8gGUdbTMnCqjxXKiraF6OPjRFpY
-	ST0u6SFKcZe8KDZGNq5J4ZkdBqIjn9o4wrkH5+v1Ut5yrPuycKME7hc2cOXbGqhRytpVDja7CVu
-	MTCflV1pc8kebtO0voPLNTJ4qA6+XLSdkSbrGtEezlDxcFQCystjiIr0yf39mywdyHptqHqmXwr
-	9y8rprmHq3rPWMYSHOqVFZ5xPHvGtj1nuAuQKJCJZMFZugQtdSNjtmgu4Mq5z2VvB5m8kh+5Ih9
-	s0gXL6Cewg/O2P8r4ATYkyPuNVmDM26AFrdFyTF3OS2+bCG88XnntXdxCDEwem7aTUws1WtE0hB
-	Pqn3VHKWlnEbLTIQvUdwfF3gijDdefH5YR+T3lLnJodCC42wqnsYOBr9TWydLC+Ay+vVGZvuZx+
-	khOAs=
-X-Received: by 2002:a05:6a00:28cd:b0:8a0:1a6b:59fa with SMTP id d2e1a72fcca58-8c87cc4319emr31588984b3a.37.1796104843510;
-        Mon, 30 Nov 2026 22:00:43 -0800 (PST)
-X-Received: by 2002:a05:6a00:28cd:b0:8a0:1a6b:59fa with SMTP id d2e1a72fcca58-8c87cc4319emr31588924b3a.37.1796104842770;
-        Mon, 30 Nov 2026 22:00:42 -0800 (PST)
+        bh=n4AiteLwGCR5nlC93bFpKp7uBErdVQPkPspBV3F8dh0=;
+        b=JMuE1rNIJUX8lbBMeuLOPglOlB9u6qEFopqtr5e67opOQaDIdRzfHCZDmbnqIy1FV1
+         GxbOoMMOcX0rvyrncOuZgFjssGrH6+C+4fQVzM3RSR836judokYBEnx+jLGp7xb+CphN
+         11godK69fzb0Svd0AFG4nVPdHU4ReKUyonw/Ho8JJFQG4GofqUBi5VmMWArGgmvKQ5TV
+         XlpRzD/AlddMkiDKos7HHEyfFBjq3+/tIC49Ao+VhbS2UKoSRYEsq21wcSi39bthV0h4
+         VvLw16xLsnix3kljperR+ZBFSwdsYqywoLtxUgcOYsfrAAh++HVmrtywXU5eYUMq4T+F
+         /5zw==
+X-Forwarded-Encrypted: i=1; AL+hErE/Pvz6ngGYH5aExQIV9pXwFDcIpiU9tSdwUhPwLudOSX9AbuL4V0TT9LLxW0Od2aWatu+YsMHNuQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8pHVCBLhWZMrSnb9m+sEhDrumh2AlRc6Q0Hsj69+wLMPt11oGA
+	EooxZueBoMNZqQ4ORGkUMu4SIeNFVJcCe/r0e6CLiLIGUh7ZIvby/dX7YPgVBNEn0sJmCJ34OiV
+	FUO2gPK4aefFnmefYMAkBP3xoSTFDxBpEYKQA8YWmyJVMQKGJoWPh8gKJbcni
+X-Gm-Gg: AZFdTZcxy68cexr/orV8gVqaMv8Q71bGxVc0TH1DKG8fPkOHSP4gu8WkF0Wq1O1cXRr
+	GypPYTE+tguz9fVZU7KZJ98xZGbX1mYZI+AZ9JTaCbwMTGXFDMcBISB2boaoguVjxPJ7fTCY3vA
+	JmAJsY98V6iIUz8Z2nvEtszWT+fMFzB2IablKW4TDcJxakf6fcxpHdyXPYqihEiVS8ywptd5UtC
+	/kHDeaTOtwJDZtQqdKlQ8kiHbIN2J6yKe1mHgouBDuDTsxNaxfNIBj5Cb5tSNLZyrN2+WUx9OOg
+	IAFkkxISeOTLU6UrSn3UO/hDAYMMowmpPeYRwZuweal7H0VjdlR0q+HvBoMc9cdJ07RnUITfgsH
+	I2DA7WNi2DcxFC6IIGn2Ib/nRyzuij1a25tSr9XnyAaMlkq0shuResbYojQqq4Lve04nVD/EiEZ
+	mdzQ8=
+X-Received: by 2002:a05:6a00:1382:b0:882:7bed:3b3b with SMTP id d2e1a72fcca58-8c87c481e1cmr34583030b3a.36.1796104848045;
+        Mon, 30 Nov 2026 22:00:48 -0800 (PST)
+X-Received: by 2002:a05:6a00:1382:b0:882:7bed:3b3b with SMTP id d2e1a72fcca58-8c87c481e1cmr34582976b3a.36.1796104847375;
+        Mon, 30 Nov 2026 22:00:47 -0800 (PST)
 Received: from hu-kotarake-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8d329855224sm7332305b3a.38.2026.11.30.22.00.38
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8d329855224sm7332305b3a.38.2026.11.30.22.00.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 22:00:42 -0800 (PST)
+        Mon, 30 Nov 2026 22:00:47 -0800 (PST)
 From: Rakesh Kota <rakesh.kota@oss.qualcomm.com>
-Date: Tue, 01 Dec 2026 11:30:12 +0530
-Subject: [PATCH v2 1/3] dt-bindings: soc: qcom: pmic-glink: Document
- battmgr-interfaces property
+Date: Tue, 01 Dec 2026 11:30:13 +0530
+Subject: [PATCH v2 2/3] power: supply: qcom_battmgr: Gate power supplies on
+ battmgr-interfaces
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-add_dc_in_support-v2-1-ce0714828365@oss.qualcomm.com>
+Message-Id: <20261201-add_dc_in_support-v2-2-ce0714828365@oss.qualcomm.com>
 References: <20261201-add_dc_in_support-v2-0-ce0714828365@oss.qualcomm.com>
 In-Reply-To: <20261201-add_dc_in_support-v2-0-ce0714828365@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>,
@@ -132,94 +132,330 @@ Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
         kamal.wadhwa@oss.qualcomm.com, jishnu.prakash@oss.qualcomm.com,
         Rakesh Kota <rakesh.kota@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796104833; l=2418;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796104833; l=10738;
  i=rakesh.kota@oss.qualcomm.com; s=20250919; h=from:subject:message-id;
- bh=YZC0vL1Q4ppb4/rfqu6hz+gWaDgVBmTzRmhutv0ISdw=;
- b=PjCxPFxJsXE7XhAkCOAz8J1jkRef9OYJG9HSLQJtt3zBfUHX3oM8DPxm0jrtHK9aoc/uWa5tQ
- Dw1e4mCkR4RDdTdw5X647V/JztzVYLUwlumaYvAMKQzUUn+ju8QA7ek
+ bh=E9a1+kctK5UkRIBVja83cgO0721NDHpShLxtDVdfrJU=;
+ b=ZriV3CKWuo5xcsqYJ4kkqr4fYhrR0ENcWnH7NHuXcnn4kGIn6Y4HjHZdSuKuRGp7rCERe0m96
+ GGxdgoreCt/CJvPwwMiPIxJpm7nQM6kFfwGUC5NUKaTL1vkZ+zx16Ng
 X-Developer-Key: i=rakesh.kota@oss.qualcomm.com; a=ed25519;
  pk=dFhv9yPC8egZglsSLDMls08cOvZKZkG6QQn1a/ofwNU=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyMyBTYWx0ZWRfX6hOuJayFBCsI
- FKNSvJ0SQG9jApCanzWJANLVi8GwBPMN7nlkiwyoDerj5D7QxQOKye5PgDL9B/1wHVV6GtKnZgJ
- lbK20V760GQeFvwj7aaEOOAvXkf2C9A=
-X-Proofpoint-ORIG-GUID: rfwK6_I4KItyFtY9WwRNoLpod8AYk3xu
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyMyBTYWx0ZWRfX3zdQgrMc0o+k
- M16D7tboNkBRSI2ZsdtZVqT7DXm0rZo5EVwpnVhumYJQhgPUgTV4ODFNVp34eU8azPJI/Xcx4t1
- n/axwa0V7jjTXNudLe5FRQ1WOth2fWNpetWtsG7B4gC42dSTyLTznahWfZuzawKOyAjgnNLoaDo
- aDmSU7/zS7VmizMsGKiistXVjryBTVC2KiSI0GklnvSeqlEE9XH+pFRIfr+TDqPcwiniriCK3UN
- PMQcEuGfRlrJ8hoF6TwWRDyzgGRpDyOwgRLxssbDJZdRmyvDGqT5aMH6fbH81Z/Jd72bLc4PnR2
- 5SWSYzf5V9HF1xgaU2W1tNLFdTrpdr/C7Ar6w13KcqeXy2vfb8jh3sKbQ2y7zlQj+OGQUYiRe6d
- RVDxDBNJ+yz3CvZTm38BEt6er/Jh1EbXhxL2dp0agluBZIXaoeAk1CmYStZfnMQ/5DmAkaNP9mh
- B5Osm/45C7ADWdD4aHA==
-X-Proofpoint-GUID: rfwK6_I4KItyFtY9WwRNoLpod8AYk3xu
-X-Authority-Analysis: v=2.4 cv=GP2dgeNK c=1 sm=1 tr=0 ts=6b0e628c cx=c_pps
- a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyMyBTYWx0ZWRfX3G530Db1o9bK
+ OJXjS4SQZT3kuuCziSLAxEI02xh++xEroWTfhE1yY67wqOLoE3oGbNdCLVuIVdP/ZcShCDnX5xp
+ ElCdIkQmZlph5P73zWb97zYA5jDfrKyKVn2rwMOPJ9IpKuFOMor9jAxwLFgjEie8D36OYnYwxSU
+ aEzzhAoyg+qubGlMPWIk/dVAPtYSU4zkJh8Vvg+2q76wEGyHprcY1vihcclmgd6BTtwlyuTi7GU
+ 2N6eNjGafXUQGu1TeDkR2pQhbzy700gZYA8odWgqiAIo7KA7nM4wM3v9TTXuUNLMoUvB8xzWsUj
+ hSJLF/46scKu8V334XZgGnPFqdIDbuJj5iHji5rSwglrbThOusAm+Nf0jU5oY6KhWyuHfFhWe2R
+ 2kfnleP9TBkvrWtY2HxX0qu6nfoyQC1fTcXzSjtrYeIRX84EEReSh88qijzRAsNiLu+hDpbMVjh
+ bnxoXEEHOU9aqZfRhaQ==
+X-Authority-Analysis: v=2.4 cv=JoBkP84C c=1 sm=1 tr=0 ts=6b0e6291 cx=c_pps
+ a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=9grmcbCntpHDHzH5FGEA:9 a=QEXdDO2ut3YA:10
- a=IoOABgeZipijB_acs4fv:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=EUspDBNiAAAA:8 a=GCOMfB8nGCZFh7o9Ew4A:9 a=QEXdDO2ut3YA:10
+ a=2VI0MkxyNR6bbpdq8BZq:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyMyBTYWx0ZWRfX/LCDdQkc7r0b
+ SuILpP3SQgoyoFCtp9wuaiI87kvFlAglRIODl++7b5vgl7hS3NGWSv3y/Pse8VujCu9dC8AxkS4
+ 1cn4rZN1dl/FKrVhY9ywD8EHaVNSj4g=
+X-Proofpoint-GUID: MfxJdDvn387JNpgIn0-Q_rIggIfvXfq0
+X-Proofpoint-ORIG-GUID: MfxJdDvn387JNpgIn0-Q_rIggIfvXfq0
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 priorityscore=1501 malwarescore=0 impostorscore=0
- bulkscore=0 suspectscore=0 clxscore=1011 lowpriorityscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010023
+ lowpriorityscore=0 priorityscore=1501 impostorscore=0 clxscore=1011
+ phishscore=0 suspectscore=0 spamscore=0 bulkscore=0 malwarescore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612010023
 
-Document the "qcom,battmgr-interfaces" device tree property for the
-PMIC Glink battery manager node.
+Add support for the "qcom,battmgr-interfaces" device tree property.
+When present, only the listed power-supply interfaces (ac, battery,
+usb, wireless) are registered by the driver, instead of unconditionally
+registering all four regardless of what hardware a given board
+actually has. When the property is absent, all four interfaces are
+registered, matching existing behaviour.
 
-This optional string-list property names the power-supply interfaces
-(ac, battery, usb, wireless) that are actually implemented on a given
-board. The pmic-glink firmware is generic across qcs6490-rb3gen2-based
-targets and exposes all four interfaces regardless of what hardware is
-actually present, so boards need a way to describe their own
-configuration. When the property is absent, all four interfaces are
-registered, preserving existing behaviour.
+The AC-only, batteryless DC-adapter case (previously handled by the
+"qcom,batteryless" boolean and its dedicated MAINS-typed battery slot)
+is now expressed by listing "ac" without "battery": the SM8350/SM8550
+branch registers the same MAINS-typed descriptor as the AC power
+supply instead of the battery slot.
 
-This replaces the narrower "qcom,batteryless" property: a board with
-no battery and no wireless charging hardware, powered from a 12V DC
-adapter, can now list only "ac" instead of relying on a MAINS-vs-BATTERY
-boolean.
+Since interfaces that aren't requested are no longer registered,
+qcom_battmgr_notification() is updated to guard each power_supply_changed()
+call against a NULL power supply pointer.
 
 Signed-off-by: Rakesh Kota <rakesh.kota@oss.qualcomm.com>
 ---
- .../bindings/soc/qcom/qcom,pmic-glink.yaml          | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ drivers/power/supply/qcom_battmgr.c | 201 +++++++++++++++++++++++++++---------
+ 1 file changed, 155 insertions(+), 46 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml b/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
-index 8ca057c4e3e6..4204df0fa4fc 100644
---- a/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
-+++ b/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
-@@ -80,6 +80,27 @@ properties:
-       - const: charge_limit_end
-       - const: charge_limit_delta
+diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
+index 69473ea753f6..5ae49abfbe0f 100644
+--- a/drivers/power/supply/qcom_battmgr.c
++++ b/drivers/power/supply/qcom_battmgr.c
+@@ -14,6 +14,7 @@
+ #include <linux/soc/qcom/pdr.h>
+ #include <linux/soc/qcom/pmic_glink.h>
+ #include <linux/math.h>
++#include <linux/string.h>
+ #include <linux/units.h>
  
-+  qcom,battmgr-interfaces:
-+    $ref: /schemas/types.yaml#/definitions/string-array
-+    minItems: 1
-+    maxItems: 4
-+    items:
-+      enum:
-+        - ac
-+        - battery
-+        - usb
-+        - wireless
-+    description:
-+      List of the power-supply interfaces that are actually implemented on
-+      this board and should be registered by the battery manager driver.
-+      When absent, all interfaces (ac, battery, usb, wireless) are
-+      registered, matching the firmware's generic default. This is intended
-+      for boards where the pmic-glink firmware exposes interfaces that have
-+      no corresponding hardware (e.g. a 12V DC-adapter desktop board with no
-+      battery or wireless charging coil), which would otherwise cause
-+      userspace to see bogus power supplies and, in the battery case,
-+      incorrectly trigger battery power-saving behavior.
+ #define BATTMGR_CHEMISTRY_LEN	4
+@@ -27,6 +28,13 @@ enum qcom_battmgr_variant {
+ 	QCOM_BATTMGR_X1E80100,
+ };
+ 
++#define QCOM_BATTMGR_IFACE_AC		BIT(0)
++#define QCOM_BATTMGR_IFACE_BATTERY	BIT(1)
++#define QCOM_BATTMGR_IFACE_USB		BIT(2)
++#define QCOM_BATTMGR_IFACE_WIRELESS	BIT(3)
++#define QCOM_BATTMGR_IFACE_ALL		(QCOM_BATTMGR_IFACE_AC | QCOM_BATTMGR_IFACE_BATTERY | \
++					 QCOM_BATTMGR_IFACE_USB | QCOM_BATTMGR_IFACE_WIRELESS)
 +
- patternProperties:
-   '^connector@\d$':
-     $ref: /schemas/connector/usb-connector.yaml#
+ #define BATTMGR_BAT_STATUS		0x1
+ 
+ #define BATTMGR_REQUEST_NOTIFICATION	0x4
+@@ -335,6 +343,7 @@ struct qcom_battmgr {
+ 	struct qcom_battmgr_wireless wireless;
+ 
+ 	struct work_struct enable_work;
++	unsigned long interfaces;
+ 
+ 	/*
+ 	 * @lock is used to prevent concurrent power supply requests to the
+@@ -1015,6 +1024,47 @@ static const struct power_supply_desc sm8550_bat_psy_desc = {
+ 	.property_is_writeable = qcom_battmgr_bat_is_writeable,
+ };
+ 
++static int qcom_battmgr_dcin_get_property(struct power_supply *psy,
++					  enum power_supply_property psp,
++					  union power_supply_propval *val)
++{
++	struct qcom_battmgr *battmgr = power_supply_get_drvdata(psy);
++	int ret;
++
++	if (!battmgr->service_up)
++		return -EAGAIN;
++
++	ret = qcom_battmgr_bat_sm8350_update(battmgr, psp);
++	if (ret < 0)
++		return ret;
++
++	switch (psp) {
++	case POWER_SUPPLY_PROP_STATUS:
++		val->intval = battmgr->status.status;
++		break;
++	case POWER_SUPPLY_PROP_PRESENT:
++		val->intval = battmgr->info.present;
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	return 0;
++}
++
++static const enum power_supply_property dcin_props[] = {
++	POWER_SUPPLY_PROP_STATUS,
++	POWER_SUPPLY_PROP_PRESENT,
++};
++
++static const struct power_supply_desc dcin_psy_desc = {
++	.name = "qcom-battmgr-dcin",
++	.type = POWER_SUPPLY_TYPE_MAINS,
++	.properties = dcin_props,
++	.num_properties = ARRAY_SIZE(dcin_props),
++	.get_property = qcom_battmgr_dcin_get_property,
++};
++
+ static int qcom_battmgr_ac_get_property(struct power_supply *psy,
+ 					enum power_supply_property psp,
+ 					union power_supply_propval *val)
+@@ -1327,13 +1377,16 @@ static void qcom_battmgr_notification(struct qcom_battmgr *battmgr,
+ 	case NOTIF_BAT_STATUS:
+ 	case NOTIF_BAT_PROPERTY:
+ 	case NOTIF_BAT_CHARGING_STATE:
+-		power_supply_changed(battmgr->bat_psy);
++		if (battmgr->bat_psy)
++			power_supply_changed(battmgr->bat_psy);
+ 		break;
+ 	case NOTIF_USB_PROPERTY:
+-		power_supply_changed(battmgr->usb_psy);
++		if (battmgr->usb_psy)
++			power_supply_changed(battmgr->usb_psy);
+ 		break;
+ 	case NOTIF_WLS_PROPERTY:
+-		power_supply_changed(battmgr->wls_psy);
++		if (battmgr->wls_psy)
++			power_supply_changed(battmgr->wls_psy);
+ 		break;
+ 	default:
+ 		dev_err(battmgr->dev, "unknown notification: %#x\n", notification);
+@@ -1790,6 +1843,36 @@ static const struct of_device_id qcom_battmgr_of_variants[] = {
+ 
+ static char *qcom_battmgr_battery[] = { "battery" };
+ 
++static const char * const qcom_battmgr_iface_names[] = {
++	[0] = "ac",
++	[1] = "battery",
++	[2] = "usb",
++	[3] = "wireless",
++};
++
++static unsigned long qcom_battmgr_parse_interfaces(struct device *dev)
++{
++	const char *iface[ARRAY_SIZE(qcom_battmgr_iface_names)];
++	unsigned long mask = 0;
++	int count, i, j;
++
++	count = device_property_read_string_array(dev, "qcom,battmgr-interfaces",
++						  iface, ARRAY_SIZE(iface));
++	if (count < 0)
++		return QCOM_BATTMGR_IFACE_ALL;
++
++	for (i = 0; i < count; i++) {
++		for (j = 0; j < ARRAY_SIZE(qcom_battmgr_iface_names); j++) {
++			if (!strcmp(iface[i], qcom_battmgr_iface_names[j])) {
++				mask |= BIT(j);
++				break;
++			}
++		}
++	}
++
++	return mask;
++}
++
+ static int qcom_battmgr_probe(struct auxiliary_device *adev,
+ 			      const struct auxiliary_device_id *id)
+ {
+@@ -1819,6 +1902,7 @@ static int qcom_battmgr_probe(struct auxiliary_device *adev,
+ 	mutex_init(&battmgr->lock);
+ 	init_completion(&battmgr->ack);
+ 
++	battmgr->interfaces = qcom_battmgr_parse_interfaces(dev);
+ 	match = of_match_device(qcom_battmgr_of_variants, dev->parent);
+ 	if (match)
+ 		battmgr->variant = (unsigned long)match->data;
+@@ -1832,50 +1916,75 @@ static int qcom_battmgr_probe(struct auxiliary_device *adev,
+ 
+ 	if (battmgr->variant == QCOM_BATTMGR_SC8280XP ||
+ 	    battmgr->variant == QCOM_BATTMGR_X1E80100) {
+-		if (battmgr->variant == QCOM_BATTMGR_X1E80100)
+-			psy_desc = &x1e80100_bat_psy_desc;
+-		else
+-			psy_desc = &sc8280xp_bat_psy_desc;
+-
+-		battmgr->bat_psy = devm_power_supply_register(dev, psy_desc, &psy_cfg);
+-		if (IS_ERR(battmgr->bat_psy))
+-			return dev_err_probe(dev, PTR_ERR(battmgr->bat_psy),
+-					     "failed to register battery power supply\n");
+-
+-		battmgr->ac_psy = devm_power_supply_register(dev, &sc8280xp_ac_psy_desc, &psy_cfg_supply);
+-		if (IS_ERR(battmgr->ac_psy))
+-			return dev_err_probe(dev, PTR_ERR(battmgr->ac_psy),
+-					     "failed to register AC power supply\n");
+-
+-		battmgr->usb_psy = devm_power_supply_register(dev, &sc8280xp_usb_psy_desc, &psy_cfg_supply);
+-		if (IS_ERR(battmgr->usb_psy))
+-			return dev_err_probe(dev, PTR_ERR(battmgr->usb_psy),
+-					     "failed to register USB power supply\n");
+-
+-		battmgr->wls_psy = devm_power_supply_register(dev, &sc8280xp_wls_psy_desc, &psy_cfg_supply);
+-		if (IS_ERR(battmgr->wls_psy))
+-			return dev_err_probe(dev, PTR_ERR(battmgr->wls_psy),
+-					     "failed to register wireless charing power supply\n");
++		if (battmgr->interfaces & QCOM_BATTMGR_IFACE_BATTERY) {
++			if (battmgr->variant == QCOM_BATTMGR_X1E80100)
++				psy_desc = &x1e80100_bat_psy_desc;
++			else
++				psy_desc = &sc8280xp_bat_psy_desc;
++
++			battmgr->bat_psy = devm_power_supply_register(dev, psy_desc, &psy_cfg);
++			if (IS_ERR(battmgr->bat_psy))
++				return dev_err_probe(dev, PTR_ERR(battmgr->bat_psy),
++						     "failed to register battery power supply\n");
++		}
++
++		if (battmgr->interfaces & QCOM_BATTMGR_IFACE_AC) {
++			battmgr->ac_psy = devm_power_supply_register(dev, &sc8280xp_ac_psy_desc,
++								     &psy_cfg_supply);
++			if (IS_ERR(battmgr->ac_psy))
++				return dev_err_probe(dev, PTR_ERR(battmgr->ac_psy),
++						     "failed to register AC power supply\n");
++		}
++
++		if (battmgr->interfaces & QCOM_BATTMGR_IFACE_USB) {
++			battmgr->usb_psy = devm_power_supply_register(dev, &sc8280xp_usb_psy_desc,
++								      &psy_cfg_supply);
++			if (IS_ERR(battmgr->usb_psy))
++				return dev_err_probe(dev, PTR_ERR(battmgr->usb_psy),
++						     "failed to register USB power supply\n");
++		}
++
++		if (battmgr->interfaces & QCOM_BATTMGR_IFACE_WIRELESS) {
++			battmgr->wls_psy = devm_power_supply_register(dev, &sc8280xp_wls_psy_desc,
++								      &psy_cfg_supply);
++			if (IS_ERR(battmgr->wls_psy))
++				return dev_err_probe(dev, PTR_ERR(battmgr->wls_psy),
++						     "failed to register wireless charing power supply\n");
++		}
+ 	} else {
+-		if (battmgr->variant == QCOM_BATTMGR_SM8550)
+-			psy_desc = &sm8550_bat_psy_desc;
+-		else
+-			psy_desc = &sm8350_bat_psy_desc;
+-
+-		battmgr->bat_psy = devm_power_supply_register(dev, psy_desc, &psy_cfg);
+-		if (IS_ERR(battmgr->bat_psy))
+-			return dev_err_probe(dev, PTR_ERR(battmgr->bat_psy),
+-					     "failed to register battery power supply\n");
+-
+-		battmgr->usb_psy = devm_power_supply_register(dev, &sm8350_usb_psy_desc, &psy_cfg_supply);
+-		if (IS_ERR(battmgr->usb_psy))
+-			return dev_err_probe(dev, PTR_ERR(battmgr->usb_psy),
+-					     "failed to register USB power supply\n");
+-
+-		battmgr->wls_psy = devm_power_supply_register(dev, &sm8350_wls_psy_desc, &psy_cfg_supply);
+-		if (IS_ERR(battmgr->wls_psy))
+-			return dev_err_probe(dev, PTR_ERR(battmgr->wls_psy),
+-					     "failed to register wireless charing power supply\n");
++		if (battmgr->interfaces & QCOM_BATTMGR_IFACE_BATTERY) {
++			if (battmgr->variant == QCOM_BATTMGR_SM8550)
++				psy_desc = &sm8550_bat_psy_desc;
++			else
++				psy_desc = &sm8350_bat_psy_desc;
++
++			battmgr->bat_psy = devm_power_supply_register(dev, psy_desc, &psy_cfg);
++			if (IS_ERR(battmgr->bat_psy))
++				return dev_err_probe(dev, PTR_ERR(battmgr->bat_psy),
++						     "failed to register battery power supply\n");
++		} else if (battmgr->interfaces & QCOM_BATTMGR_IFACE_AC) {
++			battmgr->bat_psy = devm_power_supply_register(dev, &dcin_psy_desc,
++								      &psy_cfg);
++			if (IS_ERR(battmgr->bat_psy))
++				return dev_err_probe(dev, PTR_ERR(battmgr->bat_psy),
++						     "failed to register AC power supply\n");
++		}
++
++		if (battmgr->interfaces & QCOM_BATTMGR_IFACE_USB) {
++			battmgr->usb_psy = devm_power_supply_register(dev, &sm8350_usb_psy_desc,
++								      &psy_cfg_supply);
++			if (IS_ERR(battmgr->usb_psy))
++				return dev_err_probe(dev, PTR_ERR(battmgr->usb_psy),
++						     "failed to register USB power supply\n");
++		}
++
++		if (battmgr->interfaces & QCOM_BATTMGR_IFACE_WIRELESS) {
++			battmgr->wls_psy = devm_power_supply_register(dev, &sm8350_wls_psy_desc,
++								      &psy_cfg_supply);
++			if (IS_ERR(battmgr->wls_psy))
++				return dev_err_probe(dev, PTR_ERR(battmgr->wls_psy),
++						     "failed to register wireless charing power supply\n");
++		}
+ 	}
+ 
+ 	battmgr->client = devm_pmic_glink_client_alloc(dev, PMIC_GLINK_OWNER_BATTMGR,
 
 -- 
 2.34.1
