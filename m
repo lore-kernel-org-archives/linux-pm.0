@@ -1,54 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.87
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201816;
-	b=Wc158N8SY+tEeHsZqWwkGbtcNXnzC8Tc2SOo19h5V1gdSm2R6TV1kNRbfqAO/EM34sAB
-	 N/lNQ9d3tbqbD6b9v75a/kO9KRK02IR2CWFiEPo0UrtOABP92JAUgFxGgNMd9bcgeGRJq
-	 q6HEaxc+MAgUvHKzgJ4j/dZ56fjZ7wqON4nQph9LDpm8MiFo27YZROxtb2Bf3HSDGXFXK
-	 YO6vlmfOMt3Ko1usY1KZ2FS5cbgE8ay5gNHHxYZL6+oJkiICY0YyrbhgF+bU77SDhCMUs
-	 fpD8FoTvoVPtEay9AdnMWDkfgBaU3VMKx+vnfOCxKKUD4OVWvIO6AI7a4tWysFvsFqw==
+	t=1796203505;
+	b=wTWO6xFDXVsrERvNd+Il+fUX4qQUQiPJAXWNhMrCNhJpEHQ4vgn0SQti4AiQpu0KijWQ
+	 j2TjOBh5f9+ZEQ7mHSs1e3LscYnYSAG/6siLpgL2uVVpELHgBYccZMPHs+wnD/G3uRBcl
+	 QGZWNxnMwZXqEfnlzm7qjN88z3ZVAP0jn4t0/eC5I092p5Jf9lBEFun3zOqcFmTRZlQbe
+	 DAcT9QIOlM+s53xzRsmZSTyYDDe7v71iIX36QphnS4pfon64lZtOAokBuFCgJgeGsYlIg
+	 utzUhp8mm2k8a92EzNiHudqP/Nmu41Yi9rdBGHr5iOGIvYJv25u72WTQj/ln3zrF0nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201816;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=EFqi8zUEYOBDhw1LW/q65ZlXnaWk/rCtcg24n3k5y08=;
-	b=JvaqegPKyOOCgv9itKPb+TnJ21m906tstg64FcOWomKDhZB4qOPW2wUL+j+SqVPl1Cj+
-	 OZS5UApqK/r/iVngd6dKY7p59rbNWwH+4U+E9aK78bBoML+dX6Mc74LpJ2DPhwHlY3hup
-	 gt9omXkdAubrBRaOQYBqTJF/UMLeqEeX4U/gpTFpnPJZgzgq1iqB+ATP+VvH5n7gpIXsK
-	 TqErU5ZCmlCf1EPT74oEsNVG1Oqb7/nFPh/ls++S8HtYkgyIEXr2SshGRzFzKRW0P0Jn4
-	 kob+sOxVuc1e3YnvZ70xPwvfA/cgR8ycm2hpFjvmCudpc0OUXwU0j9rUeiQxhb/Ytpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203505;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=HiyUafWQR78G1ho0PlisDRj3QbZiRTwZIYM69YSeo5k=;
+	b=mHQCWInda/mSAXwqsi6KsLdXq0qB8Ype3jyF5TXrFOHwHRyku6cQDVJxOQMMe4eU92Uz
+	 /eXFfDOaz4tCKVnl54JxPxshfHzqct8A3wLg4maIeJQG2TubBgFbWmCAtkueDHxRaf4nq
+	 QXKchQjbDpSFo0uzFmXagqnU7iEg1JdhpSqRUSsJWUSiWSmuMuP1WNwgwAlXmyk+zUJzT
+	 aXLdrj0OMM3y8lHyZNK2s97YEUGwVReD4GQT7rH1FG+Jv6gFKVc8Ikf/X0wtqjbNiciXy
+	 7diKsU1iLZMxP8Mv9k+/Vgk3bk/wD4jPD1Bl1zE/DT9r4YVW64fVuijUUMaAbjMRgVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XGPEaE+w;
-	arc=none smtp.remote-ip=95.215.58.87
-Received: from mta1.migadu.com (out-87.mta1.migadu.com [95.215.58.87])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MB2I4cBD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DF65606A33C
-	for <linux-pm@vger.kernel.org>; Wed,  2 Dec 2026 08:56:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DF65606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C6FD606A31A;
+	Wed,  2 Dec 2026 09:25:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XGPEaE+w
-X-Envelope-To: linux-pm@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=5HG6WME14fsPnA9rhLNXbSGz2oLDpXzNuaf98+3YOaE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796201813; v=1; x=1796806613;
- b=XGPEaE+wwoctbtZI2ImwLEBg2zc6Ph5UttCqTenHkdD0dOaCkI1d575X2a6jdOfF7ZqGopGo
- 4sD9jDn43EFJePpx3/QEsDTez1bjVhZNWbocXg8WFROFBFOXsh7vTrujTbPqq6pb2xBEnCPaAoa
- vk1smd/MO+fc1BdKmn1MlURE=
-X-Envelope-To: linux-pm@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id bccf2a15e139ae63;
-	Wed, 02 Dec 2026 08:56:52 +0000
-X-Mizu-Trace-ID: bccf2a15e139ae63
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <f1deab93-4259-402b-869b-50cedb555e2f@linux.dev>
-Date: Wed, 2 Dec 2026 16:56:34 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MB2I4cBD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF7881F0092A;
+	Wed,  2 Dec 2026 09:25:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796203504;
+	bh=HiyUafWQR78G1ho0PlisDRj3QbZiRTwZIYM69YSeo5k=;
+	h=From:Date:Subject:To:Cc;
+	b=MB2I4cBDT5kBuQnP6Ec79cknfQJ0RY1OuxQHzhbiyYQ621uVBtQmXjig8smXprNfh
+	 x6tq+0XC0zFM8gtl+cGxLj3MdXpinlavSLl1BfHBUz3j4PzeBOfsj8REv1BwtI1lKQ
+	 +woRVUG0wW33uwHII77wDGhDFRkaxCsi2JG5w47F3vzQZYRILScLm09B1nDrqASPPk
+	 Hi+ofM3mOEOk/Iw1mdjpxbl70WsGiw5xXSQpi2XT9n4irVn/HXkIdMVC/YuS7wtNk8
+	 6ixmRAoY6ybbK4ZWNfVt/r88uhkMeimOYl400DHUrKedrMafOwbYzOKweD2tC+7yUc
+	 KUl9REpfgLhQw==
+From: Yixun Lan <dlan@kernel.org>
+Date: Wed, 02 Dec 2026 09:24:57 +0000
+Subject: [PATCH] pmdomain: spacemit: Suppress driver bind interface
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -58,194 +52,74 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 00/15] sched: introduce for_each_process_rculock and
- for_each_thread_rculock
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Andrew Morton <akpm@linux-foundation.org>, Michal Hocko <mhocko@suse.com>,
- "Paul E. McKenney" <paulmck@kernel.org>, Steven Rostedt
- <rostedt@goodmis.org>, Josh Poimboeuf <jpoimboe@kernel.org>,
- =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- Oleg Nesterov <oleg@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ye Liu <liuye@kylinos.cn>
-Cc: David Hildenbrand <david@kernel.org>, Miaohe Lin <linmiaohe@huawei.com>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>, =?UTF-8?Q?G=C3=BCnther_Noack?=
- <gnoack3000@gmail.com>, Lorenzo Stoakes <ljs@kernel.org>,
- SJ Park <sj@kernel.org>, Gregory Price <gourry@gourry.net>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
- rcu@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-security-module@vger.kernel.org,
- rientjes@google.com, shakeel.butt@linux.dev, xu.xin16@zte.com.cn,
- chengming.zhou@linux.dev, will@kernel.org, boqun@kernel.org,
- frederic@kernel.org, neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com,
- josh@joshtriplett.org, urezki@gmail.com, juri.lelli@redhat.com,
- vincent.guittot@linaro.org, tony.luck@intel.com, reinette.chatre@intel.com,
- x86@kernel.org, paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
- pavel@kernel.org, lance.yang@linux.dev, mhiramat@kernel.org,
- pmladek@suse.com, longman@redhat.com, mathieu.desnoyers@efficios.com,
- jiangshanlai@gmail.com, qiang.zhang@linux.dev, dietmar.eggemann@arm.com,
- bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
- kprateek.nayak@amd.com, mark.rutland@arm.com, Dave.Martin@arm.com,
- james.morse@arm.com, babu.moger@amd.com
-References: <20260921092101.89285-1-ye.liu@linux.dev>
- <7842535e-ae71-4de3-b16d-14d55b514df5@linux.dev>
-Content-Language: en-US
-From: Ye Liu <ye.liu@linux.dev>
-In-Reply-To: <7842535e-ae71-4de3-b16d-14d55b514df5@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-04-k3-pm-unlink-v1-1-44e1be19fff9@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQrCMBBA4auEWTsw+UGIV5EutBl1jKYlaUUIu
+ btpXX6L9yoUzsIFTqpC5o8UmVKHPigYH5d0Z5TQDYbMUWtLSA6jxfmNa3pJiuic9Z6D0UQOejV
+ nvsl3P56Hv8t6ffK4bBto7QfDl5EzcwAAAA==
+X-Change-ID: 20261130-04-k3-pm-unlink-44399ed21004
+To: Ulf Hansson <ulfh@kernel.org>, 
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>
+Cc: linux-pm@vger.kernel.org, linux-riscv@lists.infradead.org, 
+ spacemit@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ Yixun Lan <dlan@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1376; i=dlan@kernel.org;
+ h=from:subject:message-id; bh=n1Ta7rhEPxwL52IRxqz88G+usM+hD3vfzNidq3ScGP8=;
+ b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrD+Pr5a6WS0nMcYWILNIGjqmjS4g43wAQzY0aJ
+ qPtpWsBMHOJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw/j6xsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
+ maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
+ QACgkQMarqR1lNu+2s7w/9GGCjSQhkLZ+DS6d5k1cgiD7kn/L61eX95j24DgHqsfoEq0NqbdEaZ
+ 2+snG1Esq2fCJH7zeNzZrKo71ENtRfpXZB4IBoTL5zWk/xgx5U9CHch7sGCRutkwJX2qENSDVi7
+ OZXet5GlB5mp7Hr0vOju0fSDxUtu4/EDsbyZET3hajZbkniz5bqfwnfrzIrRlWkUa20oWELTyrh
+ 2jM6QE0Y1UBneIAe7j5Lem0Oa1923amcazaD4RiD9VqmYGCvv00DSPTD7MCRzZn1BoZPzljn5Cp
+ Xz9E5uD1z9y18DT4GkdWKP59749GnKbW+TBpyXierDf12zycozClfyUCZ1ZElok27oFDzuwMboq
+ sA5LjhHdXtWx6259RlL+e839GVlEheRAR+8qdIu95DTL2cZP/9udM1JduGsr3fwnx88tMwqgDOY
+ IW0c0eEHRdMvb5FxpiqLQTcfQxDdkNv88P8vrIYmxRTSW65rIVlSrRi77vajHoANticdXhcdvaZ
+ onDWgVtyOxv6fPWtkw9EqR1TZwVy6zOCEWNfOOsNcCgQ13fzbPjalKUXi06Cc49W/RRUQ3aHiwU
+ hjE9f1dmehfThE/kjGEbLsCvH5J+/+R7UDxJBqKawsKR52AEkxE/nsFgZg8heVhSyebJqWmsSWp
+ V5Zu+/PMuKkhlznpcLt4w4yZFB2Az0=
+X-Developer-Key: i=dlan@kernel.org; a=openpgp;
+ fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
 
-Hi Peter,
-                                                    
-Friendly ping on this series (v4, 15 patches), posted on Sep 21.
-                            
-Per your earlier request, the combined kernel/ patch has been split
-into per-subsystem patches. The only pieces that still need sched-tree
-attention are:                                    
-                                   
-  - patch 1: introduce for_each_process_rculock() / for_each_thread_rculock()
-    in include/linux/sched/signal.h
-  - patch 10: convert kernel/sched/ iterators        
-                                      
-Everything else has been reviewed by its respective subsystem
-maintainers/reviewers, e.g.:
-                                                        
-  - Reviewed-by: Oleg Nesterov <oleg@redhat.com>   (mm, kernel, rcu, lib)
-  - Reviewed-by: Paul E. McKenney <paulmck@kernel.org>   (rcu)
-  - Acked-by: Steven Rostedt <rostedt@goodmis.org>   (tracing/fgraph, unwind)
-  - Reviewed-by: Günther Noack <gnoack3000@gmail.com>   (landlock)
-  - Acked-by: Michal Hocko <mhocko@suse.com>,
-    David Hildenbrand <david@kernel.org>,
-    Miaohe Lin <linmiaohe@huawei.com>   (mm)
+Disable the unbind/bind interface for SpacemiT pmdomain driver, so
+the sysfs interface of
+ /sys/bus/auxiliary/drivers/spacemit_pm_domains/{bind,unbind}
+will not be exposed to user space. It will avoid a kernel oops when
+access pm_genpd_summary later if device detached.
 
-Could you please take a look at patches 1 and 10 when you get a
-chance? No rush.
+Signed-off-by: Yixun Lan <dlan@kernel.org>
+---
+Per discussion in this thread[1], Suggested by maintainer to 
+disable the bind interface.
 
+Link: https://patch.msgid.link/20261112-01-pm-device-link-v1-1-8932e0862378@kernel.org [1]
+---
+ drivers/pmdomain/spacemit/spacemit-pm-domains.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-在 2026/10/12 16:22, Ye Liu 写道:
-> Hi, Peter
-> 
-> Friendly ping on this series, posted three weeks ago. You previously
-> requested splitting the combined kernel/ conversion into per-subsystem
-> patches, which has been done in v4.
-> No rush — just want to make sure this is on your radar.
-> 
-> Thanks,
-> Ye Liu
-> 
-> 在 2026/9/21 17:20, Ye Liu 写道:
->> From: Ye Liu <liuye@kylinos.cn>
->>
->> Introduce for_each_process_rculock(), for_each_thread_rculock() and
->> for_each_process_thread_rculock() macros that combine the existing
->> iteration macros with scoped_guard(rcu), so that the RCU read lock
->> is automatically acquired before iteration and released when the
->> loop exits — including via break, goto, or return.
->>
->> The rest of the series converts manual rcu_read_lock()/
->> rcu_read_unlock() and guard(rcu)() pairs across mm/, kernel/, fs/,
->> lib/ and security/ to use the new macros.
->>
->> Suggested by Michal Hocko for the oom_kill path [2].
->>
->> Signed-off-by: Ye Liu <liuye@kylinos.cn>
->>
->> ---
->> Changes since v3 [4]:
->>   - Fix patch 5 (cpu/hotplug): title and commit message incorrectly
->>     said "thread iterator" and "for_each_thread_rculock" while the
->>     code converts for_each_process() to for_each_process_rculock().
->>
->> Note: Patches 4, 11, and 13 received automated reviews from sashiko-bot
->> in the v3 thread [4] that were verified as false positives:
->>
->>   - Patch 4: claimed the folio lock is dropped before collect_procs(),
->>     leading to a NULL deref on folio->mapping; the lock is held in all
->>     call paths.
->>   - Patch 11: claimed mixing goto/scope-based cleanup in
->>     alloc_retstack_tasklist(); the goto free label handles memory
->>     cleanup, not lock management.
->>   - Patch 13: claimed mixing goto/scope-based cleanup in
->>     __set_oom_adj(); goto err_unlock manages oom_adj_mutex while
->>     scoped_guard(rcu) manages the RCU read lock — different resources.
->>
->> Changes since v2 [3]:
->>   - Split the kernel/ patch into per-subsystem patches, as the
->>     combined patch could not be applied (Peter Zijlstra, Steven
->>     Rostedt).
->>   - Move changelog below the --- separator so it is excluded from
->>     the commit message (Lorenzo Stoakes).
->>   - Indent loop body in macro definitions to show scoped_guard
->>     scope (Lorenzo Stoakes).
->>
->> Changes since v1 [1]:
->>   - Rename macros from *_rcu to *_rculock, as suggested by Steven
->>     Rostedt and acked by Thomas Gleixner, to avoid confusion with
->>     existing *_rcu() list iterators that expect the caller to hold
->>     the RCU read lock.
->>   - Improve the comment on for_each_process_thread_rculock() to
->>     document that 'break' only exits the inner loop and 'goto' is
->>     needed to exit both loops (Thomas Gleixner).
->>   - Rename the stale 'unlock:' label to 'out:' in hung_task.c, as
->>     noted by Günther Noack.
->>   - Clarify in patch 4 that page_pgoff() is safe outside the RCU
->>     read-side critical section (SJ Park).
->>   - CC all relevant maintainers on every patch (Lorenzo Stoakes).
->>   - Drop the mm: prefix from patch 1, as the macros are in
->>     include/linux/sched/signal.h (Michal Hocko).
->>
->> [1] https://lore.kernel.org/all/20260904083001.553587-1-ye.liu@linux.dev/
->> [2] https://lore.kernel.org/all/20260813092933.562028-1-ye.liu@linux.dev/
->> [3] https://lore.kernel.org/all/20260907081334.1152889-1-ye.liu@linux.dev/
->> [4] https://lore.kernel.org/all/20260911075800.491472-1-ye.liu@linux.dev/
->>
->> Ye Liu (15):
->>   sched: introduce for_each_process_rculock and for_each_thread_rculock
->>   mm/oom_kill: convert process/thread iterators to for_each_*_rculock
->>   mm/ksm: convert process iterator to for_each_process_rculock
->>   mm/memory-failure: convert process iterator to
->>     for_each_process_rculock
->>   cpu/hotplug: convert process iterator to for_each_process_rculock
->>   freezer: convert thread iterator to for_each_thread_rculock
->>   hung_task: convert process/thread iterators to for_each_*_rculock
->>   locking/lockdep: convert process/thread iterators to
->>     for_each_*_rculock
->>   rcu: convert process/thread iterator to
->>     for_each_process_thread_rculock
->>   sched: convert process/thread iterators to for_each_*_rculock
->>   tracing/fgraph: convert process/thread iterator to
->>     for_each_process_thread_rculock
->>   unwind: convert process/thread iterator to
->>     for_each_process_thread_rculock
->>   fs: convert process/thread iterators to for_each_*_rculock
->>   lib: convert process iterator to for_each_process_rculock
->>   security/landlock: convert thread iterator to for_each_thread_rculock
->>
->>  fs/proc/base.c               |  4 +---
->>  fs/resctrl/rdtgroup.c        |  8 ++------
->>  include/linux/sched/signal.h | 26 ++++++++++++++++++++++++++
->>  kernel/cpu.c                 |  4 +---
->>  kernel/freezer.c             |  4 +---
->>  kernel/hung_task.c           | 11 ++++-------
->>  kernel/locking/lockdep.c     |  4 +---
->>  kernel/rcu/update.c          |  4 +---
->>  kernel/sched/core.c          |  3 +--
->>  kernel/sched/debug.c         |  4 +---
->>  kernel/trace/fgraph.c        |  8 ++------
->>  kernel/unwind/deferred.c     |  3 +--
->>  lib/is_single_threaded.c     |  5 +----
->>  mm/ksm.c                     |  4 +---
->>  mm/memory-failure.c          | 16 ++++------------
->>  mm/oom_kill.c                | 20 +++++---------------
->>  security/landlock/tsync.c    |  8 ++------
->>  17 files changed, 55 insertions(+), 81 deletions(-)
->>
->> --
->> 2.25.1
-> 
+diff --git a/drivers/pmdomain/spacemit/spacemit-pm-domains.c b/drivers/pmdomain/spacemit/spacemit-pm-domains.c
+index 9d77d3f4c182..8f3f9027b0df 100644
+--- a/drivers/pmdomain/spacemit/spacemit-pm-domains.c
++++ b/drivers/pmdomain/spacemit/spacemit-pm-domains.c
+@@ -415,6 +415,9 @@ static struct auxiliary_driver spacemit_pm_domain_driver = {
+ 	.probe          = spacemit_pm_domain_probe,
+ 	.remove         = spacemit_pm_domain_remove,
+ 	.id_table       = spacemit_pm_domain_ids,
++	.driver		= {
++		.suppress_bind_attrs = true,
++	}
+ };
+ module_auxiliary_driver(spacemit_pm_domain_driver);
+ 
 
--- 
-Thanks,
-Ye Liu
+---
+base-commit: 6d18e4c50cb03b45cd36e7dd837a503088a102d4
+change-id: 20261130-04-k3-pm-unlink-44399ed21004
+
+Best regards,
+--  
+Yixun Lan <dlan@kernel.org>
 
