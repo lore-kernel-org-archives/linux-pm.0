@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796244298;
-	b=kx0sauOl3hcC3b+pVxo+kqniEaCQzW6xx1M0X7SfX5NyhEE8wUWUYP87aQR2awS/SPkg
-	 DNBY1ZIcEW4tQVUJVCkPkqUi1Ag7m/No25L+MAk2jk9IYH4zwItw5UaJ5fg2M4DPkkFsK
-	 xNtDFais4afYBZHsu6duyYCtQEnT9rK7wk03hdSeE/7IZsUL1D9G82VTKNGSmZ64waMQ7
-	 UkeEuOqSCv0KXciFnyeOP2qd2sZKyh8yj5VivB+as0RQlQ301oKufgj2/rIeniy2jaikW
-	 6HwJ11NDhC9qsx50vzHPeZTR3QuTkNJ5ivAWPZ8NnuxqEDaV3aOxqDwmNU0gb0Iadrw==
+	t=1796245047;
+	b=dHNSJ4Iz/VvymGPQEkb1yuOfhxmtXTB8knro2CQW1yqLqHoQSlls4rBdtpxHZQmY5lUH
+	 IsMrz6wdgbQYxv4hAhSk4b+L9K0wJ9jftAu3tbLgQPSbDOQF9Ur7wymp3mXquWOKg8rNl
+	 EZbDWuUzerSD/y3dHab/LHoiGRGwE/CJJUJx+RI8pO8CgEDBozApHrEvfhcS4Q9LLHKKX
+	 jf8VXqv2lR0pNpvam0945IzHQ1xeNc+o/3Jlpf3Fo2OIvcsPh5yyUwMU2TYNxp13Hz6gt
+	 cYloHZITAcbOJpqcRP4DOdvpo6ukBqRyntzXGf3YIk/DaVNuhXs4d5rDTQKV28UFWoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796244298;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245047;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=W2oVCLjjRj8OTS372wKOe7u4MAF9EMJzac0bOu4etCM=;
-	b=2AEZ3LjxLKa4gTeTAFSatppnVWlJlUP+1+RYf3U+9WeKk/KUzXMU2aijNYMijloaiRwC
-	 AHWRPwDDE0fE9idZplyx4tHhuqhv3tFL4yOqI2HJ2UOzMidtA78tss1wCPRmpMyoNwyym
-	 b0z8p+3SVVTDk2wbevtMxFLVPZErvYVzA3ZOU/d/JAANrwQlEzv2IrGK4gpNIMSw5BhJM
-	 Xz6tJmm5doNolmfvt47vkJ0wQvnGKHyVu8k4Rz99pEZ9VGf2rtiTuo2QmtKuwl33SetJ3
-	 Yk0pZqX8mJdNt2I8tJtU1KLVMRZSa4/McvJrPP5m0Ri9IAKuoU2zkToBsAfD/d9yGsg==
+	bh=1SILex8bPLLFyUnQW/6XzIQjvpd32W8dDwY8lY08D88=;
+	b=Hu7VZpfHlBDVt+1CUvNYFGTEG3FTRETnyaIioZXNIBm7GqvtQ8KeVeI7FrO5ZpkYu9Fj
+	 uygGYRT81pHipoaTvJm9vIga6MRSExqZGboUP7hYveRpDVFYGcn+7QceahlCb5MTx8OkF
+	 LPhDrpjvFM6qd7Z79cYtY8NfqRc6cYI4GTXxxsmaDKSB3FsL4svfq9czYEHiCfu7b/UEd
+	 f9PfZ+IxuoCDsstTapIOGokbJFoecse9g++dnbA836R793o7526WivmBcWjHteE+hdOxD
+	 1W0AA0+hpImTpxSRIpThNaRB0Vcawv6SWOkeWJCjKtY8viDQs77QpQGRA1K4EiQnfPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aNGhucv/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Hof/nqFm";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23485606A330
-	for <linux-pm@vger.kernel.org>; Wed,  2 Dec 2026 20:44:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB762606A32F
+	for <linux-pm@vger.kernel.org>; Wed,  2 Dec 2026 20:57:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aNGhucv/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B89101F00897
-	for <linux-pm@vger.kernel.org>; Wed,  2 Dec 2026 20:44:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hof/nqFm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D5781F0089B
+	for <linux-pm@vger.kernel.org>; Wed,  2 Dec 2026 20:57:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796244297;
-	bh=W2oVCLjjRj8OTS372wKOe7u4MAF9EMJzac0bOu4etCM=;
+	s=k20260515; t=1796245047;
+	bh=1SILex8bPLLFyUnQW/6XzIQjvpd32W8dDwY8lY08D88=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=aNGhucv/m3yhPgf0mgH9jlBUupZv5u08+bPl4X5n56iaL9TM6jehmEMTh9l4AvtIE
-	 PkZtxXtcFAUAkaE9gUZ1c6fC40pjYwbVg7uL/RrK35G0mc8qrKWufGjlrnC0i0LOqx
-	 iypHjs4ooQ5T9+m3sA+tv7XEpr5D36oCVClHOgnSk30bL/mL/+FsGsRPc3I0y2hvwR
-	 DJBNSQJYco/2OshF2M4UJ5i8gcnKsVjlOkJ05iEnQbJmgD19U8qUXCbo2vHUxNyL/w
-	 d0QaoYD9CeFeMZWwLzRCP583xWV6wza6ZJwGPH37UO/IfItA2b5zXkrfflwRXI9Kz3
-	 wW+8v6e2nx20w==
-Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3afea669a82so5290151fa.3
-        for <linux-pm@vger.kernel.org>; Wed, 02 Dec 2026 12:44:57 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGGBddIwXW057S2YkuNJ2SukoaLil+XBJuhkabEPgu0w2jRRH56aPhFDh33fuq1VUIU5JKX1AidAQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+HXdEpCYU8R19NshF1Gw3hKGLk1iaBEU+mBBtlwjUIShnLe4CW
-	gJD6D2OKhOnbWZOS6qrvMyGzUY+TLZxxEFP3aB/gEUawUCJTilYQwQnzt6E2u+SXzTrHffdr0bk
-	EU18YwGp57rbgdSAoMnBTWjub0RcEsvs=
-X-Received: by 2002:a05:6512:2c8a:b0:5c1:5be1:2ecf with SMTP id
- 2adb3069b0e04-5c1bc814182mr11938355e87.51.1796244296191; Wed, 02 Dec 2026
- 12:44:56 -0800 (PST)
+	b=Hof/nqFmFjY2la4LTUd+TbGovSXkrhVfUVHqq28IQyh8IQZS0+v8Fm01VNSv92Txd
+	 esSrapTpBqxhIDa8rXIOdwuq1StnO81AW6bDxzAJ6H+lwiX2m01NPYkq2LwrH7lydZ
+	 mF58vUNx0S3joSZHY4a8dhiku+bGwayxwNBgT8djMmrjTr6BPcvbhwnxwIsgKg19ML
+	 l7ewMlLro6tP6+7ysM2QOwAroliqyfM7i5XwlcQXqxjfoERjihrvsXERwfnwyU4T2X
+	 BfG84E5xK6CE45uWHWRhUUMVcFSNWKbRxp3edRlERCnU/9QAnB8DfzznM0GmXnhPDk
+	 JwLH34HU6RIZg==
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3ace304021eso131532671fa.2
+        for <linux-pm@vger.kernel.org>; Wed, 02 Dec 2026 12:57:27 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGly0VoZkIsIMDBLVbWGafwkZ7Nrbu4DAFNqNgzqvZeCW70A+Cq1wfjFg6edir/Tue2WeKdykYu/w==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9uHsIoDWPqcKDD4idYACfcVpP5BTiEg5QrJ13QQu1h4O260Tj6
+	nqCWZ6GUHGY9ja3rC3s/Prw4UJatNht8UJsxr6miZOX3BH0MseJnOEaJBbNvKcIODVfktLXboBe
+	W7Rtd8wgeM4+eNd3ZiBj6dmxhTaIke1E=
+X-Received: by 2002:a05:6512:1189:b0:5c0:465:3fb2 with SMTP id
+ 2adb3069b0e04-5c1bc691013mr11138019e87.3.1796245045562; Wed, 02 Dec 2026
+ 12:57:25 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,135 +59,186 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261128182323.7294-1-sumeet4linux@gmail.com>
-In-Reply-To: <20261128182323.7294-1-sumeet4linux@gmail.com>
+References: <8497d7101dc7524be91edbaa5a9face5@gmail.com> <20261128232509.3175087-1-ragaprasanth@gmail.com>
+In-Reply-To: <20261128232509.3175087-1-ragaprasanth@gmail.com>
 From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Wed, 2 Dec 2026 21:44:44 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gVAB1U141D5ATzPvPmc+oSDo2GDfBzrzrcckxtVHz3rg@mail.gmail.com>
-X-Gm-Features: Aa3M54oBL5mFLVfm6sQO_MhU1Rf9MdebbKkxhLGtMLi-4_is1EmTdxRwtJn0NfE
-Message-ID: <CAJZ5v0gVAB1U141D5ATzPvPmc+oSDo2GDfBzrzrcckxtVHz3rg@mail.gmail.com>
-Subject: Re: [PATCH] powercap: idle_inject: Fix overflow in duration calculations
-To: Sumeet Pawnikar <sumeet4linux@gmail.com>
-Cc: rafael@kernel.org, daniel.lezcano@kernel.org, linux-pm@vger.kernel.org, 
-	srinivas.pandruvada@linux.intel.com, amit.kucheria@linaro.org, 
-	linux-kernel@vger.kernel.org
+Date: Wed, 2 Dec 2026 21:57:13 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0hTyimDcuAjesKULt-fp4Z-fb4bC5fQoVNmA_wrfF8PKw@mail.gmail.com>
+X-Gm-Features: Aa3M54rktqxJPK21gtFVcBkechLX8jl6JEGKVbAVAWURQqlgs4s2b55qR9Pk-_Y
+Message-ID: <CAJZ5v0hTyimDcuAjesKULt-fp4Z-fb4bC5fQoVNmA_wrfF8PKw@mail.gmail.com>
+Subject: Re: [PATCH] PM: wakeirq: Clear driver wake IRQs on unbind
+To: Prasanth R <ragaprasanth@gmail.com>
+Cc: "Rafael J . Wysocki" <rafael@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
+	Johan Hovold <johan@kernel.org>, Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, 
+	Hans de Goede <hansg@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	Support Opensource <support.opensource@diasemi.com>, 
+	Alexandre Belloni <alexandre.belloni@bootlin.com>, Paul Cercueil <paul@crapouillou.net>, 
+	Frank Li <Frank.Li@nxp.com>, Marco Felsch <m.felsch@pengutronix.de>, driver-core@lists.linux.dev, 
+	linux-pm@vger.kernel.org, linux-input@vger.kernel.org, 
+	linux-rtc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sat, Nov 28, 2026 at 7:23=E2=80=AFPM Sumeet Pawnikar <sumeet4linux@gmail=
-.com> wrote:
+On Sun, Nov 29, 2026 at 12:25=E2=80=AFAM Prasanth R <ragaprasanth@gmail.com=
+> wrote:
 >
-> The idle injection API accepts run and idle durations independently
-> as unsigned int microseconds. Their sum can exceed UINT_MAX. For
-> example, a run duration of 1 and an idle duration of UINT_MAX wrap
-> the sum to zero, causing idle_inject_set_duration() to discard both
-> values. Other sums wrap to a short period, so the timer can wake the
-> threads much sooner than the requested interval.
+> A wake IRQ set up by a driver with dev_pm_set_wake_irq() or
+> dev_pm_set_dedicated_wake_irq() stays attached to the device after the
+> driver is unbound, unless the driver or its bus clears it. Many drivers
+> don't, and unlike the I2C core, the platform and SPI buses don't either.
+> When the driver is bound again, dev_pm_set_wake_irq() warns "wake irq
+> already initialized" and returns -EEXIST. The same happens when probe
+> fails after setting the wake IRQ, for example with -EPROBE_DEFER.
 >
-> Test the durations individually for zero and use u64 for the sum before
-> converting it to a timer interval. The full sum of two unsigned int
-> microsecond values fits in ktime_t after conversion to nanoseconds.
+> Mark a wake IRQ that is set while a driver is bound, and clear it in
+> device_unbind_cleanup(), which runs on unbind and after a failed probe.
+> Wake IRQs set up without a driver, like the PCI WAKE# IRQ set when the
+> device is registered, stay in place.
 >
-> The multiplication used to pass idle duration and latency to
-> play_idle_precise() also overflows on 32-bit systems because it is
-> performed before conversion to u64. Widen both operands first.
+> Drivers and buses that already clear the wake IRQ, directly or with
+> devm_pm_set_wake_irq(), are not affected: it is gone by then.
 >
-> Built bzImage with i386_defconfig and x86_64_defconfig, idle injection
-> enabled, GCC 8.5.0 and W=3D1. Both kernels passed guest runtime checks in
-> QEMU/TCG for zero checks, normal and maximum periods, periodic callbacks,
-> stop/restart, and overflow during timer rearming. Kprobes verified the
-> actual duration and latency arguments passed to play_idle_precise() on
-> both architectures. An unpatched i386 guest failed the four overflow
-> checks while passing the normal behavior checks. The tests inspected
-> long timer periods without waiting for them to expire; hardware power
-> and thermal behavior were not tested.
+> Tested on an i.MX6Q SABRE-SD: the snvs RTC and power key drivers can be
+> unbound and bound again through sysfs without changes to the drivers.
 >
-> Backport notes: On trees using ns_to_ktime(), retain that helper and
-> widen the sum before multiplication in idle_inject_start(). Changing
-> the callback accumulator to u64 also widens its multiplication. On
-> trees without c7cd6f04c0df, keep the existing requirement that both
-> durations be nonzero and omit the two guard changes. Neither that
-> 100% idle support change nor the us_to_ktime() cleanup is a backport
-> prerequisite.
->
-> Fixes: cd4c0763064f ("powercap: idle_inject: Use higher resolution for id=
-le injection")
-> Fixes: c7cd6f04c0df ("powercap: idle_inject: Support 100% idle injection"=
-)
-> Fixes: 333cff6c963f ("powercap/drivers/idle_inject: Specify idle state ma=
-x latency")
->
-> Signed-off-by: Sumeet Pawnikar <sumeet4linux@gmail.com>
+> Suggested-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+> Link: https://lore.kernel.org/r/20261125072026.2997493-1-prasanth.r@lineo=
+.co.jp
+> Signed-off-by: Prasanth R <prasanth.r@lineo.co.jp>
 
-Applied as 7.5 material, thanks!
+Applied a 7.5 material with one non-essential change below.
 
 > ---
->  drivers/powercap/idle_inject.c | 12 ++++++------
->  1 file changed, 6 insertions(+), 6 deletions(-)
+> Dmitry suggested doing this in the driver core instead of in each
+> driver [1].
 >
-> diff --git a/drivers/powercap/idle_inject.c b/drivers/powercap/idle_injec=
-t.c
-> index a25eb2018acd..b6a52f7a294a 100644
-> --- a/drivers/powercap/idle_inject.c
-> +++ b/drivers/powercap/idle_inject.c
-> @@ -123,7 +123,7 @@ static void idle_inject_wakeup(struct idle_inject_dev=
-ice *ii_dev)
->   */
->  static enum hrtimer_restart idle_inject_timer_fn(struct hrtimer *timer)
->  {
-> -       unsigned int duration_us;
-> +       u64 duration_us;
->         struct idle_inject_device *ii_dev =3D
->                 container_of(timer, struct idle_inject_device, timer);
+> - It fixes rebinding of the platform and SPI drivers in [1], for
+>   example rtc-snvs and snvs_pwrkey, which I tested.
+> - Only wake IRQs set while a driver is bound are cleared. The PCI
+>   WAKE# IRQ, set in pci_device_add(), is kept.
+> - I checked all 64 callers of the wake IRQ setters. None sets a wake
+>   IRQ on another device that has its own driver.
+> - Wakeup sources from device_init_wakeup() are not changed. Drivers
+>   that check its return value, like rtc-atcrtc100, still need
+>   devm_device_init_wakeup() to bind again.
 >
-> @@ -158,8 +158,8 @@ static void idle_inject_fn(unsigned int cpu)
->          */
->         iit->should_run =3D 0;
+> I'm holding v2 of [1] until this is decided.
 >
-> -       play_idle_precise(READ_ONCE(ii_dev->idle_duration_us) * NSEC_PER_=
-USEC,
-> -                         READ_ONCE(ii_dev->latency_us) * NSEC_PER_USEC);
-> +       play_idle_precise((u64)READ_ONCE(ii_dev->idle_duration_us) * NSEC=
-_PER_USEC,
-> +                         (u64)READ_ONCE(ii_dev->latency_us) * NSEC_PER_U=
-SEC);
->  }
+> [1] https://lore.kernel.org/r/20261125072026.2997493-1-prasanth.r@lineo.c=
+o.jp
 >
->  /**
-> @@ -172,7 +172,7 @@ void idle_inject_set_duration(struct idle_inject_devi=
-ce *ii_dev,
->                               unsigned int run_duration_us,
->                               unsigned int idle_duration_us)
->  {
-> -       if (run_duration_us + idle_duration_us) {
-> +       if (run_duration_us || idle_duration_us) {
->                 WRITE_ONCE(ii_dev->run_duration_us, run_duration_us);
->                 WRITE_ONCE(ii_dev->idle_duration_us, idle_duration_us);
+> I used an AI assistant (Claude) to find this and write the change.
+>
+>  drivers/base/dd.c            |  1 +
+>  drivers/base/power/power.h   |  3 +++
+>  drivers/base/power/wakeirq.c | 22 +++++++++++++++++++++-
+>  3 files changed, 25 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/base/dd.c b/drivers/base/dd.c
+> index 521232519..06ebe7ee8 100644
+> --- a/drivers/base/dd.c
+> +++ b/drivers/base/dd.c
+> @@ -596,6 +596,7 @@ static void device_unbind_cleanup(struct device *dev)
+>         if (dev->driver->p_cb.post_unbind_rust)
+>                 dev->driver->p_cb.post_unbind_rust(dev);
+>         devres_release_all(dev);
+> +       dev_pm_clear_driver_wake_irq(dev);
+>         arch_teardown_dma_ops(dev);
+>         kfree(dev->dma_range_map);
+>         dev->dma_range_map =3D NULL;
+> diff --git a/drivers/base/power/power.h b/drivers/base/power/power.h
+> index 8823aceea..e8b7611ec 100644
+> --- a/drivers/base/power/power.h
+> +++ b/drivers/base/power/power.h
+> @@ -30,6 +30,7 @@ extern u64 pm_runtime_active_time(struct device *dev);
+>                                          WAKE_IRQ_DEDICATED_MANAGED | \
+>                                          WAKE_IRQ_DEDICATED_REVERSE)
+>  #define WAKE_IRQ_DEDICATED_ENABLED     BIT(3)
+> +#define WAKE_IRQ_DRIVER_BOUND          BIT(4)
+
+I've renamed this new flag to WAKE_IRQ_CLEAR_ON_UNBIND.
+
+Thanks!
+
+>
+>  struct wake_irq {
+>         struct device *dev;
+> @@ -44,6 +45,7 @@ extern void dev_pm_enable_wake_irq_check(struct device =
+*dev,
+>                                          bool can_change_status);
+>  extern void dev_pm_disable_wake_irq_check(struct device *dev, bool cond_=
+disable);
+>  extern void dev_pm_enable_wake_irq_complete(struct device *dev);
+> +void dev_pm_clear_driver_wake_irq(struct device *dev);
+>
+>  #ifdef CONFIG_PM_SLEEP
+>
+> @@ -90,6 +92,7 @@ static inline void pm_runtime_early_init(struct device =
+*dev)
+>  static inline void pm_runtime_init(struct device *dev) {}
+>  static inline void pm_runtime_reinit(struct device *dev) {}
+>  static inline void pm_runtime_remove(struct device *dev) {}
+> +static inline void dev_pm_clear_driver_wake_irq(struct device *dev) {}
+>
+>  static inline int dpm_sysfs_add(struct device *dev) { return 0; }
+>  static inline void dpm_sysfs_remove(struct device *dev) {}
+> diff --git a/drivers/base/power/wakeirq.c b/drivers/base/power/wakeirq.c
+> index ad23f0fa5..6280c007c 100644
+> --- a/drivers/base/power/wakeirq.c
+> +++ b/drivers/base/power/wakeirq.c
+> @@ -30,6 +30,10 @@ static int dev_pm_attach_wake_irq(struct device *dev, =
+struct wake_irq *wirq)
+>                 return -EEXIST;
 >         }
-> @@ -223,7 +223,7 @@ int idle_inject_start(struct idle_inject_device *ii_d=
-ev)
->         unsigned int idle_duration_us =3D READ_ONCE(ii_dev->idle_duration=
-_us);
->         unsigned int run_duration_us =3D READ_ONCE(ii_dev->run_duration_u=
-s);
 >
-> -       if (!(idle_duration_us + run_duration_us))
-> +       if (!idle_duration_us && !run_duration_us)
->                 return -EINVAL;
+> +       /* The driver core clears this wake IRQ when the driver goes away=
+ */
+> +       if (dev->driver)
+> +               wirq->status |=3D WAKE_IRQ_DRIVER_BOUND;
+> +
+>         dev->power.wakeirq =3D wirq;
+>         device_wakeup_attach_irq(dev, wirq);
 >
->         pr_debug("Starting injecting idle cycles on CPUs '%*pbl'\n",
-> @@ -232,7 +232,7 @@ int idle_inject_start(struct idle_inject_device *ii_d=
-ev)
->         idle_inject_wakeup(ii_dev);
+> @@ -106,6 +110,22 @@ void dev_pm_clear_wake_irq(struct device *dev)
+>  }
+>  EXPORT_SYMBOL_GPL(dev_pm_clear_wake_irq);
 >
->         hrtimer_start(&ii_dev->timer,
-> -                     us_to_ktime(idle_duration_us + run_duration_us),
-> +                     us_to_ktime((u64)idle_duration_us + run_duration_us=
-),
->                       HRTIMER_MODE_REL);
+> +/**
+> + * dev_pm_clear_driver_wake_irq - Clear a wake IRQ set while a driver wa=
+s bound
+> + * @dev: Device entry
+> + *
+> + * Called by the driver core after a driver is unbound or fails to probe=
+.
+> + * Wake IRQs set up without a driver, for example by the bus when the de=
+vice
+> + * is registered, stay in place.
+> + */
+> +void dev_pm_clear_driver_wake_irq(struct device *dev)
+> +{
+> +       struct wake_irq *wirq =3D dev->power.wakeirq;
+> +
+> +       if (wirq && (wirq->status & WAKE_IRQ_DRIVER_BOUND))
+> +               dev_pm_clear_wake_irq(dev);
+> +}
+> +
+>  static void devm_pm_clear_wake_irq(void *dev)
+>  {
+>         dev_pm_clear_wake_irq(dev);
+> @@ -209,7 +229,7 @@ static int __dev_pm_set_dedicated_wake_irq(struct dev=
+ice *dev, int irq, unsigned
+>         if (err)
+>                 goto err_free_irq;
 >
->         return 0;
+> -       wirq->status =3D WAKE_IRQ_DEDICATED_ALLOCATED | flag;
+> +       wirq->status |=3D WAKE_IRQ_DEDICATED_ALLOCATED | flag;
+>
+>         return err;
+>
 > --
-> 2.53.0
+> 2.43.0
 >
 >
