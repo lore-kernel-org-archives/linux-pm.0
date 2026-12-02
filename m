@@ -1,41 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796180926;
-	b=UpGgatW016KAsDS6TWFVXk9MCy2UbmR3s8SZuWHs3AbH+rQV0+WsBg/MgjlUeXdKi3BU
-	 ay8okGHA6/HkmZpUJ54/dKhIbDrVIBqdYWDb9Q/0jBm2KDvYstspojS2YRIkSf3ZJtgK0
-	 iae4D7hbRGPv6POXob3MWq3fgr1plFvlxMge0iGJsckroZCThtemrbA7AZ6iLXKwPxjjm
-	 2cTCW0ty+H2s2E2gj9CgBS6K2fqoAEueZrIiX0xu4wBei5orHL6oCDvGPwmrbxkbfhHMG
-	 9mDNu3QbSIfnAGa2XSS+8H8gUJrT39a01S+/QlHDWNgHjvFPQIREjxn300RMp4gA/jQ==
+	b=TaH+TBPMshFMvVBOm1u9U+2VXd97IHkYMN4S5FjjIxXuoSfhMFeEfRJUJUr9bTYMYs3c
+	 KcJlXdKVwpGU/2UM18dL8X6CGHjWwE75eIsdbdC2VjsHREiG4a1JIy+fQC9fIMDGLIzKf
+	 fEM29XJ8nwrBMc9FVPyMiAQBQW76GHHoF+dz3l+P+dk0Gjv1eAKhRKIfhyyhUBm1N5y8J
+	 Q/E4pi6MFarpRzG2/x3nkl/uygc8kBl0pKpHYA/oAU9Nchz+suBaAKxxeSp/74S5SzzYL
+	 /sCEj+ObDVEKC4PvCVWp1ucQClfYttxv+p/SJVYo031yg1Zq5188HwTCA4zkO7y9Pgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796180926;
 	h=Received:Received:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=+uEy7Jm8OIGDZCFlaBs8YbuOLrs+t9RSw1RG4CpR3iQ=;
-	b=YnqS0a4p+nZe7hE9XphbzlW05kx1gt017QXPmY9DcDgl3L/JZ2q9nC/VJ0A1qmnzTmQu
-	 5Cs2YX/9qhjvvlyD9m/wqN8R2BRiXmFIedy5A9Prt5jxYuh7jGNSgwu250kky0806a1+j
-	 RsFRQt61jrmkKxotMKZtsGwn7U76K3lmENh+B9Uhv3kcdwLFv/oOCgTKNOLzJSrZ2C9rt
-	 gwAH30pSpSKCXzpMHpE0dyYJEXU2rW7L5xYLfLTIXQu8LFW55L6m6K2XU8HhAs+f5SiGz
-	 eImxCpL53F5ysNmV1EC1rBZNDiQwZmvXiwpoEHth+P02JE3BxJXsLXo6krnpvTBrmYw==
+	bh=ErU11JCuH3W3gh0FXzEjoDVhiqjW/K5p3HdHWMAuyes=;
+	b=qbtNdmdzKV0YIS9+St9Q42sUwWd9KWWZAhZIl2o7zsWJFlBK05ktiogafuQrEWQHcPXf
+	 jX0Bb8dp4y2kWDWA5ohh/nPYEx2amk8E+LRWTrWsHhpcFQgr+PlMWFh9MWb3tA0vAt17N
+	 qvVMPYkREq9q9Iv8Aws95Gs9Q0O/F2X326IUQ3jryosI05+8MZVGaJ3ogZU3rKD+iy1hl
+	 3QVNJ5xvUag1BFGr1ah8s0yFD4EUA2O8B9KRna1F88zy5VZ1cMNVmctCFteBCSDG6mYJS
+	 JnxJiib49zcNsXd2w2SYfl3couQR27hCQGC0zoz4mh1GcMsk4rZCZw3YJSFrli4QnKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A2EA606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A3AC606A322;
 	Wed,  2 Dec 2026 03:08:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEC571F0089A;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC2911F00896;
 	Wed,  2 Dec 2026 03:08:45 +0000 (UTC)
 Received: by venus (Postfix, from userid 1000)
-	id D43B2182060; Wed, 02 Dec 2026 04:08:43 +0100 (CET)
+	id CF79018205F; Wed, 02 Dec 2026 04:08:43 +0100 (CET)
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 To: sre@kernel.org, Pengpeng Hou <hppiscas@163.com>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261130124315.74397-1-hppiscas@163.com>
-References: <20261130124315.74397-1-hppiscas@163.com>
-Subject: Re: [PATCH] power: supply: chagall: select REGMAP_I2C
-Message-Id: <179618092385.51303.2069447212524575700.b4-ty@b4>
+Cc: mazziesaccount@gmail.com, linux-pm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261130124436.74649-1-hppiscas@163.com>
+References: <20261130124436.74649-1-hppiscas@163.com>
+Subject: Re: [PATCH] power: supply: bd99954: select REGMAP_I2C
+Message-Id: <179618092383.51303.16212673834853489919.b4-ty@b4>
 Date: Wed, 02 Dec 2026 04:08:43 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
@@ -51,9 +52,9 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.16.0
 
 
-On Mon, 30 Nov 2026 20:43:15 +0800, Pengpeng Hou wrote:
-> chagall-battery.c initializes an I2C regmap using
-> devm_regmap_init_i2c(), but BATTERY_CHAGALL does not select
+On Mon, 30 Nov 2026 20:44:36 +0800, Pengpeng Hou wrote:
+> bd99954-charger.c initializes an I2C regmap using
+> devm_regmap_init_i2c(), but CHARGER_BD99954 does not select
 > REGMAP_I2C. The driver can therefore be enabled without the required
 > register-transport implementation and fail to build.
 > 
@@ -65,8 +66,8 @@ On Mon, 30 Nov 2026 20:43:15 +0800, Pengpeng Hou wrote:
 
 Applied, thanks!
 
-[1/1] power: supply: chagall: select REGMAP_I2C
-      commit: 6745996126a3e0c1f91601a5c038a466451f098d
+[1/1] power: supply: bd99954: select REGMAP_I2C
+      commit: 2369ee4940af1484e19b07ae2a4d9636c5287478
 
 Best regards,
 -- 
