@@ -1,63 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796231532;
-	b=J92xn/qTVFVTYYhZXY8W/hiw9MrcjWjItUpviF2dVFyxPXhvvIh0MdoHQMtumWvz/kiq
-	 Oi8xLhGc/u4vwDY3gCXmODqOHU4WiP1lZJaN/3qnhsGSZDVmvVOVOYKZGXEUrjxJMKYYU
-	 7kcL7/J6icP2pwYUcZIFA2SP2kUybQD+rLO+hkU/5UcRvUj9IkTUDdOJOguJnMoHWWxp4
-	 6K+nDpNHPbT1CLpTW81Daw+k4tFr0jqHlyQ+kWN1PYHOivRshawfi1+Jah9odQtnVHmUd
-	 f/0Es6wM58jg7WxqG6hX3lMPS//wWbxESCLtqG47WT/XTZE6tJK4QPVv4WufV9zEE0g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796231532;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=pYUVs/Du88F4RvpjlFJR1YyLhB2EIfSuHcYVmBx+NiU=;
-	b=PS+8mBJ5ZivRQIq7l6W7ljTK3rZ/X6iq209x24BHkaTVgH+1xSzd7ISuxBvrVnZfReBU
-	 YFS9Zag1YqOnUHX6yrAIaYtgRXBVy23ctd3dMcLdYPOOpBl0i9+2f4Z2TO+qEDTETVnme
-	 tYe98+bOavnvuxTVaNVRmYK1c3UkkuqGACvsLNaRjmnvLWYd1Ia3tapVxMaq6fEBTLbfL
-	 5FqxpV585FJpfM1E6TIFUuCCeO/W34GtjFrX7ktO3PFgSg+ycrmBRcsdrg3JWo3b4UBmR
-	 CplG+pVn3v8m1liYl3+BxqjpiMeP14I9uGYvp1BekwUVizcEieRLObnQTHq08k8ZFpw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTzvWdgj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796238519;
+	b=3NNLVCQNEZrestJ7MHsrRLWGccclBUyIf7utB5TEqCZyasKCfhLEi2WeJDNUdi5uGssp
+	 nUVBHh83R97V+ECRehJuvvLkiU2HV/8LKTNHZmgU3+8rD6LqBGAsigWksBDvIfmwpTHO0
+	 MIR0FixEDEML786FnsY+riTPxdHg+N+q8clc7GSvGgr3O12FP21BadJKci3eDX3FL9cRZ
+	 H4OJb/MHHgWrciakiVTKzsDHEk+IcmaBpGdoEN+vpg+JvHPa9zszFPeptI0K8xxMV8OQK
+	 S/gS6BNTYRtvMkixcmD+I1loogTBJ6nvi1hLZoP6dfWwTMthPtEsFKRdGxGWyPaCI/Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238519;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=GgN3i0m1d+w89OTviU+FnwYWwMz+Lhe4oYYgdIOP2S0=;
+	b=yBi4M8dHu1w52+jvRNABHhsQYb38sAgukteNXiOvzH+Ru50gBiapIdW3YfL6+tpp9lB9
+	 VF0lZqJWughrDHvib0LfoLSEt7Y8xAvr3CyQj+Bm9eEUxseROhcuBwSddLDfBmxfLwFY9
+	 KISnFOWT0bNbdQtCBKAecTYT5YX8TQtmCcqoDIxtmZqA7flI059SmQ/PoNtjY5BfBMhIp
+	 tlk39glg4ehMDHidZKAiqmugUheD5yU/vgoxGw+WHjJApEoFPm6RyqVV9pd2VvbiKl82h
+	 gCIFvGC1z1Q1sbFcwnWnQkcsG6cjJBYAvqES5JQb/3+E3ikm+qXBoWiLP7QT/o36t6g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="kOa8/rak";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33D86606A327;
-	Wed,  2 Dec 2026 17:12:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88F96606A322
+	for <linux-pm@vger.kernel.org>; Wed,  2 Dec 2026 19:08:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88F96606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTzvWdgj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 859B91F00897;
-	Wed,  2 Dec 2026 17:12:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796231532;
-	bh=pYUVs/Du88F4RvpjlFJR1YyLhB2EIfSuHcYVmBx+NiU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JTzvWdgjHWfDKeRQrHTkEMZiRD0B/ddfW8ugC5gw4BEa4QscdL/RuVVgDPRms5BnD
-	 wIJdOYmEzmVItQb32PAGmuilqrd+VwnHFxLJrDlL+UaFurp+dfeGHw4XcFNnIQuBhp
-	 O4qQ0//kX9O4FMN1jK6Yp6tl0jYEihUuuNp/W/upfRyVVYqJax9vXHiVN6eDuc5czg
-	 CqQa0VOV6DGTnH4Apc7ohC51zRVsOQkHVUJelf5LAH1b8RLq9tb9VwddkrA+SqpbfS
-	 56W12YPOKxPA/kNKJLDVC7AyP0hqEpw5jQl/tQavNcGUFFXLNm2d37Mqc/h3G+bmZD
-	 741OVN4dSXNeQ==
-Date: Wed, 2 Dec 2026 17:12:05 +0000
-From: Lee Jones <lee@kernel.org>
-To: Stefan =?iso-8859-1?Q?D=F6singer?= <stefandoesinger@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Ulf Hansson <ulfh@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Agustin Santiago Isasmendi <isasmendi.agus@gmail.com>,
-	Navid Ghahremani <ghahramani.navid@gmail.com>,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, mfd@lists.linux.dev,
-	linux-pm@vger.kernel.org, linux-phy@lists.infradead.org
-Subject: Re: [PATCH 2/6] mfd: zx297520v3: Add socsys to the mfd host driver
-Message-ID: <20261202171205.GB98551@kernel.org>
-References: <20261120-zx29usb-v1-0-b0433258e51b@gmail.com>
- <20261120-zx29usb-v1-2-b0433258e51b@gmail.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kOa8/rak
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a357b1c649so7608812f8f.3
+        for <linux-pm@vger.kernel.org>; Wed, 02 Dec 2026 11:08:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796238518; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jMsb72qamfOcYH4UMrRDfh8BqBMa6EGd2reYfkiuqz0olY2CcWmcXGfw76wnnK8Dyt
+         AFWhiOngj6fVPsnNDvI3uZGCcxR9/jHBwJb0i4Zcvm6vIkQScukAr7EOJ0Afx6YgnujS
+         PRmBgxNpao/UB4vjSuJRa3PoVF2R1PAGFm4oGkizI8D/Ri/v7LMDq3a/H+NLnjKnKfl9
+         cQyAhiNHR+vDsLWANeTYrePNCSaHMvYTu6ik7mWfjDxu+ZVez9x/TfiILKa76l2Ws2WF
+         DDvBTutzBCr8RWgrbLy1E0V873hLuHz7sDlERMoyjqHsrPLzlFdGepaL/DgptTDH/KP+
+         XgkA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=GgN3i0m1d+w89OTviU+FnwYWwMz+Lhe4oYYgdIOP2S0=;
+        fh=uYcrx/hxgP74rgni58u9eUXXs0vxabQQpBBcElkr3xU=;
+        b=CdP5C96n8jH2qHUSXgRRowf3WxtyVOremQzAOnyQ6/LgWsOFGa2hTDo29jcBHthl9e
+         AJo0MuyuvGgR+p1NjWqC54zzH3tMTsmCb1bqfSxTlxkqNeKWAgKuSoxDPnGAJHJjr7k8
+         KdBzktnYqXABwwHk90/Dk5OwHQJXudo3dyUAOD27pSAjFD2W/1BhW0LBEJC/ZiyYp7og
+         QCXwuIsi1VLkyOFW2qjHhGVxoVkuasoUBdDDpKGx31xFpKvjikL+w36/8dvkZLfIXtzc
+         ruiZo0uslrjQwA5DxJzGK441bsJWxzqRTFCsF8Dh7hjF2DBpWYZJnv0/MET+BGTsKJiK
+         l5SQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796238518; x=1796843318; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GgN3i0m1d+w89OTviU+FnwYWwMz+Lhe4oYYgdIOP2S0=;
+        b=kOa8/rakYSldHhUN9bVCA/EBkY+jKuwIi4dtlo+c/88B4btwlJKH/6QidMQMsv8ydD
+         SsGfNKDUdXOqJwwSLnIjYkkaZvAhFUhHlRX2bUiU6MrgK19KLnNSNsH9o7Cy27HItuYP
+         ZNg9xS/8GZQhqOJLZLvY07f7l2HJaXquERCduaaB4EPnhdfFMKKkWPr81qvG0CjqtV8l
+         wgHXMuPRELGbK8M/0c+Kp7ntlntMymRMiPzmYMbjZB6WKlzxhsMmwHU8ijB/U29rnSJH
+         UtzAXV76UdiM7E3WQJVbpLa1mS8eOLln+TSi+8d6cPwep5vHS2kbLUp6yWz0h3gDxADA
+         syLQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796238518; x=1796843318;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GgN3i0m1d+w89OTviU+FnwYWwMz+Lhe4oYYgdIOP2S0=;
+        b=0VLLyxPlQeesyrvVoGuMferyxQ07N+/9vi7J1sho1VO6CIm0oU6TONhIf1U/vC8c1S
+         GDYi5sFc/GOh3a2GpdApiuYRDtet4S4wTer70l9jDvh5p/eRi5ZSBOS5jedsrmWSTaBe
+         UjnQLkX27p9lnOTMEv3UhWEBII7irBze7B5aNoCW++ncN+5yEgzgSa4y+J3LzG7YRkKM
+         4MHgJfGvvHeGlLlnKReuP0fKAYjqyr9Lclwk9rMdsGA0dXG2NY06KczvcpgdgGxVv+vI
+         Asn3Yz2J1uw/jh/Paki5FkH8hio7riJmKydVZy0D3r5Tzl8/DBcG4PlGUnHuV6ioIlUP
+         V+Ew==
+X-Forwarded-Encrypted: i=1; AL+hErEzoL174dMh5Bx7xnOaEjw/xcNCUyRJekGzWvHRD0Mujc3EsQ7H+Zdv9I2UI+vamFkZZDtuy5261w==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9i+yE2MUb0zCSHgAz7UWwGdMc864OHKzt8I9H0zXiywYW3LoEa
+	e0XAN0vhAFwFAVUr2iiQXgz2OJJAL+P5m3prztlsBiC2yZsSidyzLwOFT3y1iMA3TFc0FJ2MnEu
+	cpsrfLoj7q11CQoukA4INhvV9dkyMlxyOHTXuJMd3t+moSPMOCN8s2Bo=
+X-Gm-Gg: AZFdTZcPoYAlQUNQ9pL195LY1xFmJ+9BzIrA/cDYN6srKMHrA61Xv434VaDGNXu6ucw
+	rqL+QC/0ANA/bq29TUxer9lQ3mgAfkG6kg6GtsL0v1Dcn3fYDL3I+q1CpVUJIxAX5u1AuoE4cz5
+	CBFi7b9ZTnmUgF367MBz19dPHpabqm6u4i7WU0RFKE4ogphFxzYlik6+vt2trXS10fP/EuBwGTS
+	aQSiSU3D08zsLX9BSSfm7Dx9EWPzkMhtfSklgQwAEWBBVEPnFwwkgxLd9nW5sGKGRNbX8Z9baOR
+	jO7JVV+V3+4p6BuvKchfP8xYpSSOG5SUOSgAU0/cPoOEvUzTUqoTnscgCh/svaS8j7r56Q2Ttmw
+	amNBXUifh5IIDBQ062i7Ncr0FBmOI7wSohrQKZtmV57Rc2OT7ICCfL6VrQpoAjd9qAEhbc0JC1N
+	Pr9rB+fH56FwwIHhEse+TNbQE+46j8feonCoqwtICQkXAB4I82/KcW8r5Io8SvxB0BeG7XrAedW
+	w/Z19+MBk52SlzjZT7+md/r/YVLWiNzhwjmNZZDC/8myMgjWRfJvQ==
+X-Received: by 2002:a05:6000:4b1e:b0:48c:7143:610c with SMTP id
+ ffacd0b85a97d-4abb2910b8fmr76628001f8f.36.1796238517499; Wed, 02 Dec 2026
+ 11:08:37 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -67,80 +106,88 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261120-zx29usb-v1-2-b0433258e51b@gmail.com>
+References: <20261201061304.2825419-6-wusamuel@google.com> <20261201061304.2825419-7-wusamuel@google.com>
+In-Reply-To: <20261201061304.2825419-7-wusamuel@google.com>
+From: John Stultz <jstultz@google.com>
+Date: Wed, 2 Dec 2026 11:08:25 -0800
+X-Gm-Features: Aa3M54pYh4egGgguOM-N81YrBiUBaMxTRFZCinUGUFBpImE97oZ0bxuyoPKMBYI
+Message-ID: <CANDhNCqFZ=v=caa_czPjL7UTm7pTX=-uR2puKG2CeHdFKMQXLg@mail.gmail.com>
+Subject: Re: [PATCH 1/4] alarmtimer: Bound wakeup source timeout on suspend abort
+To: Samuel Wu <wusamuel@google.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Miroslav Lichvar <mlichvar@redhat.com>, linux-pm@vger.kernel.org, rafael@kernel.org, 
+	kernel-team@android.com, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, 20 Nov 2026, Stefan Dösinger wrote:
-
-> This patch adds the parts of the zx297520v3 socsys controller, that can
-> be exposed via established driver APIs to the MFD host driver, so that
-> drivers in the respective subsystems can consume them. For now these are
-> a reset controller for Ethernet and maybe more, and a power domain
-> controller for USB, GSM and possibly a cryptographic engine.
-> 
-> Signed-off-by: Stefan Dösinger <stefandoesinger@gmail.com>
-> 
+On Mon, Nov 30, 2026 at 10:13=E2=80=AFPM Samuel Wu <wusamuel@google.com> wr=
+ote:
+>
+> When an alarm is due within 2 seconds during suspend, alarmtimer_suspend(=
+)
+> returns -EBUSY and holds a wakeup source for a fixed 2 seconds. This fixe=
+d
+> 2 seconds is suboptimal, as the system is kept awake long after a
+> soon-to-fire alarm fires, and a far off alarm (e.g. close to 2s) has no
+> wakeup margin to process the alarm.
+>
+> Add a helper function, alarmtimer_wakeup_if_soon(), to hold the wakeup
+> source for 100ms after the next alarm is due. This gives callers some
+> margin to process the alarm, while minimizing unnecessary time holding a
+> wakeup source.
+>
+> 100ms is chosen as the margin because it covers ktime_to_ms() truncation,
+> jiffy timer rounding, while leaving ample headroom for userspace delivery
+> (this was ~1-2ms on a low-powered wearable device) and for userspace to
+> acquire a wakeup source.
+>
+> Signed-off-by: Samuel Wu <wusamuel@google.com>
 > ---
-> 
-> This series does not contain a driver for the reset child, as
-> implementing Ethernet is beyond the scope of the series and needs other
-> prerequisites (namely pincontrol).
-> ---
->  drivers/mfd/zte-zx297520v3-crm.c | 12 ++++++++++++
->  1 file changed, 12 insertions(+)
-> 
-> diff --git a/drivers/mfd/zte-zx297520v3-crm.c b/drivers/mfd/zte-zx297520v3-crm.c
-> index 7c29a860be3f..3d542e3dd7b8 100644
-> --- a/drivers/mfd/zte-zx297520v3-crm.c
-> +++ b/drivers/mfd/zte-zx297520v3-crm.c
-> @@ -23,6 +23,7 @@ enum zx_device_type {
->  	TYPE_TOPCRM,
->  	TYPE_MATRIXCRM,
->  	TYPE_LSPCRM,
-> +	TYPE_SOCSYS,
->  };
->  
->  static const struct mfd_cell zx297520v3_topcrm_cells[] = {
-> @@ -42,6 +43,11 @@ static const struct mfd_cell zx297520v3_lspcrm_cells[] = {
->  	MFD_CELL_NAME("zx297520v3-lspreset"),
->  };
->  
-> +static const struct mfd_cell zx297520v3_socsys_cells[] = {
-> +	MFD_CELL_NAME("zx297520v3-socsys-reset"),
-> +	MFD_CELL_NAME("zx297520v3-socsys-power"),
-> +};
+>  kernel/time/alarmtimer.c | 21 ++++++++++++++++++---
+>  1 file changed, 18 insertions(+), 3 deletions(-)
+>
+> diff --git a/kernel/time/alarmtimer.c b/kernel/time/alarmtimer.c
+> index da6b3024406c..686fa12c0cfe 100644
+> --- a/kernel/time/alarmtimer.c
+> +++ b/kernel/time/alarmtimer.c
+> @@ -197,6 +197,23 @@ ktime_t alarm_expires_remaining(const struct alarm *=
+alarm)
+>  EXPORT_SYMBOL_GPL(alarm_expires_remaining);
+>
+>  #ifdef CONFIG_RTC_CLASS
+> +#define ALARMTIMER_MIN_SUSPEND_DELTA_NS        (2 * NSEC_PER_SEC)
+> +#define ALARMTIMER_WAKEUP_MARGIN_MS    100U
 
-Where are the drivers for these?
+I suspect the MARGIN may want some tuning on different types of
+hardware, but it seems like a reasonable start.
 
->  static int zx297520v3_crm_probe(struct platform_device *pdev)
->  {
->  	struct device *dev = &pdev->dev;
-> @@ -77,6 +83,11 @@ static int zx297520v3_crm_probe(struct platform_device *pdev)
->  					     "Failed to deassert reset control\n");
->  		break;
->  
-> +	case TYPE_SOCSYS:
-> +		cells = zx297520v3_socsys_cells;
-> +		num_cells = ARRAY_SIZE(zx297520v3_socsys_cells);
-> +		break;
+> +static bool alarmtimer_wakeup_if_soon(struct device *dev, ktime_t delta)
+> +{
+> +       unsigned int timeout_ms =3D ALARMTIMER_WAKEUP_MARGIN_MS;
 > +
->  	default:
->  		return -ENODEV;
->  	}
-> @@ -88,6 +99,7 @@ static const struct of_device_id of_match_zx297520v3_crm[] = {
->  	{ .compatible = "zte,zx297520v3-topcrm", .data = (void *)TYPE_TOPCRM },
->  	{ .compatible = "zte,zx297520v3-matrixcrm", .data = (void *)TYPE_MATRIXCRM },
->  	{ .compatible = "zte,zx297520v3-lspcrm", .data = (void *)TYPE_LSPCRM },
-> +	{ .compatible = "zte,zx297520v3-socsys", .data = (void *)TYPE_SOCSYS },
->  	{ }
->  };
->  MODULE_DEVICE_TABLE(of, of_match_zx297520v3_crm);
-> 
-> -- 
-> 2.56.1
-> 
+> +       if (ktime_to_ns(delta) >=3D ALARMTIMER_MIN_SUSPEND_DELTA_NS)
+> +               return false;
+> +
+> +       if (delta > 0)
+> +               timeout_ms +=3D ktime_to_ms(delta);
+> +
+> +       pm_wakeup_event(dev, timeout_ms);
+> +       return true;
+> +}
+> +
+>  /**
+>   * alarmtimer_suspend - Suspend time callback
+>   * @dev: unused
+> @@ -249,10 +266,8 @@ static int alarmtimer_suspend(struct device *dev)
+>         if (min =3D=3D 0)
+>                 return 0;
+>
+> -       if (ktime_to_ns(min) < 2 * NSEC_PER_SEC) {
+> -               pm_wakeup_event(dev, 2 * MSEC_PER_SEC);
+> +       if (alarmtimer_wakeup_if_soon(dev, min))
+>                 return -EBUSY;
+> -       }
 
--- 
-Lee Jones
+Generally looks ok to me.
+
+Acked-by: John Stultz <jstultz@google.com>
