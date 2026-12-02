@@ -1,69 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.40
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796168930;
-	b=KYZQ70/+kWdCkMyeZd5F/c9PVCzCLbtq5angbF0tVuSY0NU1ow4HwOR0AauHm/x7jSN+
-	 2Q5FRVNolbHunE7+eGHKlwVTBuuAllADs8Z9MNMFyxKrXk8Mossw/ERJTGmYomvgQ/EVf
-	 s5EGuWPtfdXJSBWg4gaEpHrEjwpxKctLSc1Jz37XRw7MRwaSGr3l6iRtS8+7KX0OZN3ao
-	 ZK88txnGsBXAj/J7Tr+h/Abj9eFYOricRZKQoZbxKRA++Vz8vfb37RFYb5zu2LW/o15o5
-	 NwU6WctH5WTal0HzmaVO2r2HOJVmDrB3tf9vs1NFs7QGcinmSnnlnqGrebEb9lt5YSg==
+	t=1796170897;
+	b=wEpNhKM21v3AK8IVL6vaQk1NFQOQPCIt/vgqfin9gPnZKG2tOYOESxhwh1hEyJNeX89I
+	 rn6hwExjlEIOgtEEVmnInLDRuubtr0UL8Lvosakqb0F5Sr/e9qe3LRF6uMHQBO5rh52iI
+	 un0N8eHo6l97Zq/tZPL8MvIFCCQFyKxIiXSgU4F7dD3YPueaFJ2YOP2ZnvhABAIwsYXSZ
+	 r+suYugoPrzdJ12pL7pppZuj45meJZD2txHPeDO6zczJF96YgmR5QFjFB55do1gmoGfzU
+	 rPoEMgleyRZRg5OvrHp/6SNP7/wmf59Jw/wPFXJz6PXnof9+X28/cEmrzA71Ssk06mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796168930;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=GUtHcP5LnoIuQ9qy3eoDeH2KCzA10ReLFdekn0VRZr4=;
-	b=vy3rWd1WMgUNZQjj5wUkiVPwpWdZGdQ92fT963S89iJBKbJxjFc4PrEMbW4TbqGVgf+h
-	 0kf+eScb8KUz7mmr1WkTITLY8M1Yx46HkhMT2pR7opVj3PaLa4yrSHMYl8MD7bUpBFtm1
-	 FQljmn0XqoFWZLxM4eAiayIO2BuqHbGuWM+xn3wBRgXZpgoGGCCvQgrxMuZhAtxZ0wDTC
-	 imlFw5kui72XgdRA6d8q4gkRklnZN1YeYzHTGNXQ5snC3XnPf7uevUkEofbPYRrbLxIaI
-	 QfFx9VGnMpTpHtdyj56f13+4KMVQbBcY/hx9dxY25iuaEzmqvU2GGpWDxuV2qcn81ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796170897;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=g392fzJfjJjMRCGusDtSC/rN7bC/ONb0alpVjJwms7I=;
+	b=rgS3sQ5tEE/dnhwmnlcSjLy/nIaSXAGKzFrt3om45D3qo6mu4FaNkfQNW5ihW0GvbBDy
+	 vOC4pxXLMis18Thpi8ZrrzR4YSwLx81SI7a8Ld9EctdsNmmclBV55scxSQxgKluf9YG2E
+	 Sdpfip6Zx4o6DoCKl5RCwSJ8Yw18Gr0RXlXeZsdviCNij+8RFNlteLTmDLD2A1yB1B8sd
+	 WmzA9opmfDxAupP8pZ8nk9byIFT4Z9JHRDxFVQfwiEAmdLS0isqefP3eAX8XnCPh1y2nd
+	 uwEN+4ialLokmdePierLAVfbXFQyww9KtQpjkscDvRkKqe/jfh4ui1jWUHnNqP4H7iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wzi2HVUC;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=lSC2ixnG;
+	arc=none smtp.remote-ip=195.10.208.40
+Received: from mout-b-210.mailbox.org (mout-b-210.mailbox.org [195.10.208.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0069606A31A;
-	Tue,  1 Dec 2026 23:48:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0069606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8AFB606A32D;
+	Wed,  2 Dec 2026 00:21:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8AFB606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wzi2HVUC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796168929; x=1827704929;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=GUtHcP5LnoIuQ9qy3eoDeH2KCzA10ReLFdekn0VRZr4=;
-  b=Wzi2HVUCyTaiFaNUp1F7RPIHWyS5lqREFuzOMzWePns5QF3EXsgY+Jzu
-   2q1vDjvKBH39hdcbtaYrWrFNG48ba/j/asR4qAB6Oo418/xCFNMuC1vzu
-   U0+wVFLXAsvM962QuhAYfn50MPj7kDkbzRI0lv0TwI3UiG3Ypk5RCx3BR
-   +jpSBvIoTmLCpgdZ8PWf+1ldV4SCTlYAXdTXmyRrLpM1BKCMH4kSewLr9
-   Li+O2A6Ow5+UXEKP6kaR0eVDKZKScg24U0Z7nTcEa101FulOsgHIkCEW0
-   05srcWVzCvf5FidP+JACTcJ0T7n4wWv4XrQb/wNCI12gixzsUB447Ag53
-   Q==;
-X-CSE-ConnectionGUID: ZsEJ+6RCSy2BZH3j4eUXsQ==
-X-CSE-MsgGUID: OSsPA2JLQ+O/fkoMsgm96w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5074585"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="5074585"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 15:48:49 -0800
-X-CSE-ConnectionGUID: HjrpCCEhTA2CT8lq6kYjLw==
-X-CSE-MsgGUID: 05HE6oa9QCGWELW1Q1IYJg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13744510"
-Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.108.12]) ([10.125.108.12])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 15:48:48 -0800
-Message-ID: <58e11487-296b-4c95-b2e3-fbe60886a971@intel.com>
-Date: Tue, 1 Dec 2026 15:48:47 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=lSC2ixnG
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-210.mailbox.org (Postfix) with ESMTPS id 4jfJMq6w7WzFpWh;
+	Wed, 02 Dec 2026 01:21:27 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796170888;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=g392fzJfjJjMRCGusDtSC/rN7bC/ONb0alpVjJwms7I=;
+	b=lSC2ixnGx8iEwsuO75MISVFQkpGOSD1hVxUMnZ/PhJeA0tm6vNcJYxcDi3tXufgZaCivq1
+	gtNajly0H02xiiK2AWX/ZATvr2Ll9D7Khq+NRLNrLY/3fj6eMCMkLpw9acPSsHRK/l0GEw
+	RC2oidcXV4XX9cyro2GfkgFGMjgWTZvs5k/hO5C9DJ7uTmRCADIk3f4az0Yt6Z/8pLNErz
+	i0peDpVVAzFCC1x17IDSg+RIjli6MGyZ5keO7NFQ99610Mjr1pKh+iDGSvyyBlus6BQF5O
+	17WSVfujdYi2c5EgtGgnZML9gXkbzGMAKP5ELVHPSfulxDJNnHYWc6bkuTBAtQ==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+From: Antonio Quartulli <antonio@mandelbit.com>
+To: intel-wired-lan@lists.osuosl.org
+Cc: Antonio Quartulli <antonio@mandelbit.com>,
+	anthony.l.nguyen@intel.com,
+	przemyslaw.kitszel@intel.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	janislacis06@gmail.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	hawk@kernel.org,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	sriram.yagnaraman@ericsson.com,
+	kurt@linutronix.de,
+	maciej.fijalkowski@intel.com,
+	hkallweit1@gmail.com,
+	joe@dama.to,
+	rafael@kernel.org,
+	sven.auhagen@voleatech.de,
+	netdev@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net v6 3/7] igb: fix RTNL assertion when resuming from runtime suspend
+Date: Wed,  2 Dec 2026 01:21:23 +0100
+Message-ID: <20261202002124.3136076-1-antonio@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179616363685.3146.13049074289378045040@kernel.org>
+References: <20261130213740.3323814-4-antonio@mandelbit.com> <179616363685.3146.13049074289378045040@kernel.org>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -73,74 +97,12 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] x86/cache: Restore AP cache state while bringing CPUs
- online on resume
-To: Andre Eikmeyer <dev@deq.rocks>, tglx@kernel.org, mingo@redhat.com,
- bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org
-Cc: hpa@zytor.com, linux-kernel@vger.kernel.org, rafael@kernel.org,
- linux-pm@vger.kernel.org, lukas@wunner.de, yu.c.chen@intel.com
-References: <20261111123747.49446-1-dev@deq.rocks>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <20261111123747.49446-1-dev@deq.rocks>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jfJMq6w7WzFpWh
 
-On 11/11/26 04:37, Andre Eikmeyer wrote:
-> Some platform firmware, including that of Intel Macs, leaves the APs
-> with an invalid MTRR state after resume. x86 delays the AP cache
-> initialization until all APs are online, so an affected AP runs
-> uncached through its bring-up. On a Core i9 MacBook Pro a resume can
-> take up to a minute.
-> 
-> Drop the x86 thaw hooks so that cache_ap_online() restores the MTRR and
-> PAT state of each AP as it comes online, as on CPU hotplug. The APs then
-> come online right away. Boot keeps the delayed initialization.
+> Does runtime resume still hit an RTNL assertion a few lines below this?
 
-This changelog is insufficient to apply the patch. It does not
-demonstrate an understanding of the existing code. It just bulldozes the
-existing hooks and claims victory for the hardware in the submitter's hands.
+Yes, until patch 5. They are two bugs from different commits with
+different stable ranges (ac8c58f5b535 and b75a1dea500f, 6.16+), so they
+are fixed in separate patches; each one fixes the assertion its Fixes
+tag introduced.
