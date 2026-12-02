@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206325;
-	b=0UUPMzkeI+nYv8AaBQm8JcoyzgSYwDn99OvjPDWuDzHs7v/S8rpAvrUq4Q7ImVw/dc2L
-	 NkseasVVoR9WrSot/NM5YmzzmJfVq1S/mqhdhnia3X5oe1TlSi29fJxJZctbutfzHJeS2
-	 VNQfbhzEeqRyOS79EIqlI/U6AXG2beXPBqAY9G42P4d99ZL0ECnyhX/drVmEK7XUqz9Jw
-	 tS2U4ypKa8z89b1gEBmYORAIao0HrC8v+RTwvi5NlSrpHU2RexcpOBFPO9AJP4UVi7tfx
-	 8cLjSnbI7OTxw9E4vuS/gTrWOyew1ifZTDVFeQzGxkwePRqIxjpxSngW6emvoRvimBQ==
+	t=1796206565;
+	b=ojk411ogjh6TKrAZPC6pfy3S0ateuJ7iDCBGu0LNqupOBTjmJSFwkTjHmUeDl9v1BLkf
+	 ySY1AzJ1FdjVwvo/LhMSLsnKkObqwNOkyrgJ44qQCwl58FGfQrJY3GWaPTPEQinzyK8qP
+	 AHpIFZoR+EyeLn9B+HJX0SQ9QK7t+XyHToNgCy2zONYXAoNf/8+61YE1mCd1NNQQMNNgQ
+	 uw69KTU6VlSPs9ME1PgkZD9ZPKynrpxIhd3FxIDaVpPMwaOsWr0t9iC/Jvo0ccCGWS1hI
+	 l5gMXW6wOQPkR/PM9CwQ3w7SlacbtybHvcS3GyFEYrxrVyNd2cuiz1KPjpC3yA15iXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206325;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=MzeGJkdJlwBLzzJHx0S66rVGOeBJjmOjqB3gu0YzBeo=;
-	b=4bOtMkUUak66LaG+tlt7BoH+yjMIA32KMUeUb0FS1Hn/kA/HkSOTE92UJQKvunvzI4Nr
-	 e0LjK0XF81wAxYyH/u+sJ3genuAERei1H3vOy+lVSFtN+hHLu8SBbZdCu00G78hjguS2/
-	 R4I9awA3GMMaI0D2c/03KHkWRpm6RROcX/VElS2SNSDzrCG5jCAaACmeUceuTPFiCecHX
-	 HKOrU78oPiO+RYj98LAVxIQ9XTt0gOusOQcTEe8SI+L708IkXl9UAV4BPpotiD3RCn9B0
-	 Bo3li1Tz/IigN9hPqGxZ5DxgXsJfRrPyo4b85MidY9t2pRm3oviSIiYnXb3uayQJXAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206565;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=pFem02AM/aI07k3navnpqLNBekNxuqABDAfsH7idf3M=;
+	b=mhpu16Z2GTMykxwTV8AQnh7A88I8OOukR41uHFc+GonY+YvdB7HiaosRY8keyZ838FPP
+	 LiuGlFOpWWZ/O64uZXnfB9+csm32O5Rgsr5ZRcAQgMXJA1crX00qXrPGPvsGOsRVjbarS
+	 JwW5+uIIKmXghmMRabf7CKvEtS/TEOxo44FA2+O91quIz4yWozXEl9cl2GVAwNzd210dN
+	 kiJYBPUQAgEIT2qbBQfTITbxOCJdg/d7q0IojGB5JHhhQ3sJ1TAkMdlgJJZQK4Q70JBlm
+	 n1sx+b+uSs9Hlt5edYDKcajNkZBJ2uA25eB3FusWBQ2ZeXYI3GcvqHPv6wy9eZ7G3Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=LbAEQF4z;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=UUXMJJHZ;
+	arc=none smtp.remote-ip=103.168.172.138
+Received: from flow-a3-smtp.messagingengine.com (flow-a3-smtp.messagingengine.com [103.168.172.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95D42606A331
-	for <linux-pm@vger.kernel.org>; Wed,  2 Dec 2026 10:12:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95D42606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2955B606A31A;
+	Wed,  2 Dec 2026 10:16:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2955B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=LbAEQF4z
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=UUXMJJHZ
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 8DBCC1380174;
+	Wed,  2 Dec 2026 05:16:02 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 05:16:04 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=MzeG
-	JkdJlwBLzzJHx0S66rVGOeBJjmOjqB3gu0YzBeo=; b=LbAEQF4zO0kqUJprn/Cq
-	g6HpMQUJIiFOsQES5WKCDPo6uh3nNHrcgpBe2hbNEePYht4L/nyjYNWGLnc4bDuJ
-	Memk8fjSC+VDXRMpf16PXf5K/E8Tl5avXUfIYOCjti7eIqLKNGTQy0mtSkzKadMl
-	4miU4pKx8RGE/BhDAe5KkaouW3J8xS/1EezTTdvpGHESp5Jvp1cV18cuJIf5ukhY
-	63Ikm6yT7SRGp49tfpnX/oOVuZnbrF1TR6/IlW1CAKOJxnN1mAxPRKEPM7AJURXE
-	k0I0egkSzzW/uUrfNy+6ZSfKmXBls5huCDduTU9P+If3lMj3SBQ47o6AKAlM39Nb
-	eg==
-Received: (qmail 698775 invoked from network); 2 Dec 2026 11:12:01 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 11:12:01 +0100
-X-UD-Smtp-Session: l3s3148p1@+zO936NhYIIujnvT
-Date: Wed, 2 Dec 2026 11:12:01 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Geert Uytterhoeven <geert@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
-	Paul Elder <paul.elder+renesas@ideasonboard.com>,
-	=?utf-8?Q?Cl=C3=A9ment?= Le Goffic <clegoffic@baylibre.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Cristian Marussi <cristian.marussi@arm.com>,
-	devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: Re: [PATCH v7 09/14] pmdomain: Make genpd_get_from_provider() public
-Message-ID: <aw_u8WmoYpQzlk9A@ninjato>
-References: <cover.1796043912.git.geert+renesas@glider.be>
- <f331a6a00ba13d198bc173f2cf1e67d8b18d747a.1796043912.git.geert+renesas@glider.be>
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796206562; x=
+	1796210162; bh=pFem02AM/aI07k3navnpqLNBekNxuqABDAfsH7idf3M=; b=U
+	UXMJJHZbolTzamxm+Jl8gOYlLYmm8mFsccPkk/AYV8qTLhFMoYccKTuVltLNZBAq
+	mAwqAElUfhJS37G+S+DXGwbeOUBlhaOdhzLv7aRjy2KXUMPv7RUY0bVR8vH2iK5F
+	sihW+rrytwtQDaPV6He1Th8nnB2Mk7tVo2iyWwYEnt/Fs20wRbpO4CZdiYpGCozj
+	CkCi9+jIuI13Xm3QHHzCErvKbLNVLzVxyE2uQ5YWP4pLRFxRVabxOgIV+b+nNhzV
+	9Y/mx5700Eo8s10gqhbTQsiRoxdyxWcFZgx/0aW2USUOU7WS0G5xibpfsieOx47s
+	ImuuUoxKLlHElvkRTQ6ZA==
+X-ME-Sender: <xms:3O8Pa1a4SXtYQaVzmH-zuNNfRe2XQxV575IsUtZG3w-MUI7FfBaAjg>
+    <xme:3O8Pa3OU1xhfHzf_OjIiYzbZJsnwxZ_WZIZn7dnS3umOTjJpn94eYN8TBrV_jaCfG
+    lfzjiCzJI6l2lCHA60pV24vj3ZhUoWX3dpgfJcv8FUKVcCk9_JDX18>
+X-ME-Proxy-Cause: dmFkZTF60FZvfdEAHazA8ydHbhdjvGLdTpS7KUoQCDT6b+ALHrUPOB+xWw2l79ACDzwOss
+    qs25TE4YPmE+Tkt8QIT65GS4gQL0PrNateS+6+8bbwEUm4pA0DqaI3wuY6OGsfjm04JQUL
+    PWzP5m8/JZqtqzCjsY0LDYO8h0pn0h+tQsEfOMqRrerC9rACWe3YMbYPnYBWYSuxA/vq3x
+    TSNxIGEp87yQOKIA7TM8WALYhKeRRaNlBwS3FWfvWyw0/+0zzbA2EIAJ4HNAIEWy2c0S2F
+    ZOpGIFW+CXq6KimXyHy9gcdrI2Y9HO6ttb3lHLKupGBpOAEnYsgR09RvSsQZkEsBTc6Zre
+    4KGmMCeCNNROFoY/4Ebk5QCV+/Ude9CvT5WlErEdJOX3aSBP+bfYXdGl8WEEm1pj3ZoaAu
+    C1gvEOezX4ecz/brwtaYu4uLSJOmUK4lNv5OZAmXtiH1XVUrhsy/puLIBF+CNOao+3ZlfS
+    Q/90/K2WO+nM/DIPkJoywNaMRRrp2BCV9Tp4Wbv2i+5MrjX3j/GhwiMhgkzT2OXgsoP8nr
+    w1vSU6XFsfF0RFcJqKNvsNigN8wXz1YiY0XHQV5uwQLL93uap9T7HqkKfBJvqs3L3DavlL
+    cn0fREHN5+rqY2uz8IQjB+eyjAmv+A+4mFXqFQJjbgJorKU/gJjYkbhBTo1Q
+X-ME-Proxy: <xmx:3-8Pa24XdISRkj-3nEmGAAlmQU_Qn99-zLMgkf18tMLjK9Pmhw7SvA>
+    <xmx:3-8Pa7wc5osfB_r2x3RU1YR2JK5on-ZQPc31tpbMZYUrpYpxnsAPMg>
+    <xmx:3-8Paw8LL91ugj5z0KNOtm0Tb8d34BXKWVh3YpAwPm5DLkqlg6IPSw>
+    <xmx:3-8Pa3EZPvgNyz2REAVAfZOsW5gDsJWJSKNCqp99NO9RzsILlfRegw>
+    <xmx:4e8Pa4gMPPgzS-QK40fJtOAs-_ucs_4nw1KtHpJLkaHR9P_vri3-Nvd5>
+Feedback-ID: i59e84a84:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 90FF0F8009C; Wed,  2 Dec 2026 05:15:56 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,24 +83,89 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <f331a6a00ba13d198bc173f2cf1e67d8b18d747a.1796043912.git.geert+renesas@glider.be>
+X-ThreadId: ARRLx_8nQwf3
+Date: Wed, 02 Dec 2026 11:15:36 +0100
+From: "Geert Uytterhoeven" <geert@linux-m68k.org>
+To: "Laurent Pinchart" <laurent.pinchart@ideasonboard.com>
+Cc: "Paul Elder" <paul.elder+renesas@ideasonboard.com>,
+ "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
+ "Ulf Hansson" <ulfh@kernel.org>,
+ "Mauro Carvalho Chehab" <mchehab@kernel.org>,
+ "Philipp Zabel" <p.zabel@pengutronix.de>,
+ "Kieran Bingham" <kieran.bingham+renesas@ideasonboard.com>,
+ linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-media@vger.kernel.org
+Message-Id: <c0cff31c-e6b1-4fa4-879e-eb5e78cd6b75@app.fastmail.com>
+In-Reply-To: <20261202023222.GB372687@killaraus.ideasonboard.com>
+References: 
+ <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-0-1b2072e8c37e@ideasonboard.com>
+ <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-3-1b2072e8c37e@ideasonboard.com>
+ <CAMuHMdVKr2fGN3k0LYHhoFp3Rp7_=KfTB6tQkGYDof0Em0HVtA@mail.gmail.com>
+ <20261202023222.GB372687@killaraus.ideasonboard.com>
+Subject: Re: [PATCH v4 03/13] arm64: renesas: r8a78000: Add FCPV[BI] nodes
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026 at 02:12:40PM +0100, Geert Uytterhoeven wrote:
-> From: Geert Uytterhoeven <geert+renesas@glider.be>
-> 
-> Unlike the corresponding function in the clock subsystem[1],
-> genpd_get_from_provider() is private, and thus cannot be used by PM
-> Domain drivers.
-> 
-> Make it public, so the R-Car X5H Module Controller driver can call it.
-> Add an "of_"-prefix for consistency with public genpd function naming.
-> 
-> [1] of_clk_get_from_provider().
-> 
-> Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
-> Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Hi Laurent,
 
-Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+On Wed, Dec 2, 2026, at 03:32, Laurent Pinchart wrote:
+> On Thu, Nov 12, 2026 at 03:46:34PM +0100, Geert Uytterhoeven wrote:
+>> On Mon, 9 Nov 2026 at 14:35, Paul Elder wrote:
+>> > Add DT nodes for the FCPVB and FCPVI IP cores in the R-Car X5H SoC.
+>> >
+>> > Use the SGD1 clock as it is likely to be the clock used for data flow.
+>> >
+>> > Signed-off-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+>> > Signed-off-by: Paul Elder <paul.elder+renesas@ideasonboard.com>
+>> > Reviewed-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+>> > Tested-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+>> 
+>> Thanks for your patch!
+>> 
+>> > --- a/arch/arm64/boot/dts/renesas/r8a78000.dtsi
+>> > +++ b/arch/arm64/boot/dts/renesas/r8a78000.dtsi
+>> > @@ -1574,6 +1574,78 @@ mdlc_aon: system-controller@c1338000 {
+>> >                         bootph-all;
+>> >                 };
+>> >
+>> > +               fcpvi0: fcp@c5030000 {
+>> 
+>> Please preserve sort order:
+>>   1. Sort by unit address,
+>>   2. Keep similar nodes together.
+>
+> I don't see where this patch breaks sorting. It inserts nodes in the
+> 0xc503xxxx range between system-controller@c1338000 and
+> system-controller@ca410000, and all inserted nodes are sorted by unit
+> address.
 
+OK, so you prefer to sort the FCPs within the FCP group by unit address
+(same for the VPSs), which seems to be what we did before.
+Note that it's different for e.g. (H)SCIF([AB]).
+
+That does mean [PATCH v4 06/13] needs to move the VSP nodes added in
+[PATCH v4 05/13] again, as it adds more VSP nodes with a lower address.
+
+>> > +               fcpvb0: fcp@c5038000 {
+>> 
+>> Do you want to sort the FCPs within the FCP group by unit address,
+>> or by label?
+>
+> As you maintain this file, please tell us what you prefer :-) 
+
+I am fine with sort by unit address.
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
