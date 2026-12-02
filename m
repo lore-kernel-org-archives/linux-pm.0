@@ -1,71 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213790;
-	b=ruRT5C4VB58LPbn4ggZU6NNq2hO55IUzrylq44+hVVvopLb+b43pguZVrpzF2RhUmC/2
-	 zr7LEW5puyKVYdF1VuPg7RB5WZ43iVanu4wG4GsQfia4zG2ZYkxq7tCsYKCM9/1MH9LhA
-	 3ad8yQN0igHeAz7yYn8SbvJ+3FQXa80siTT+86ZKhWFHs4bBwQv+TU4MRQSue6A6TnqDV
-	 A6ttNr/wTitO8ZQF8Pk27mMc9HEv34zFTZJrwFe3EuOS0KFtms6MMl0+uCx+DDiROlJLH
-	 oTicnBP4SAIXwZ415CcR5ODJj4a2xYKIOyV9GBqQvPPludTaZ6yuMFgMTl/FLMiIEYg==
+	t=1796214823;
+	b=CQ0OUdGcLloVly+i7OgsySnT1m8+2V3KYITFh91WFhbqx7m7R8or2sJks4WERY211ADi
+	 Ux8R4ylRIgVgJHZ//kosxfsmm96mIGRO7+5QXx4aeZwGyKJlwInBwIeDfmjVe1O1yLZsM
+	 J3pFkRPcCQl2Uyv3PWLR4Mz/Rf9g9a7sJ8zuv3acgNWzHTJjDrbtegibV8zn5edHsM2eU
+	 qc8CwMnIfC009s6OFdDWMScusye4CQD55SN7BFxgVzzaYqni9bxumfwwr5sOCbEcUx0Ib
+	 Q0zwQOARLtbwzHJTItpvH+FtOtv1Fk9MSUZvCRGGntR0kyVCaWBkVi8k87YSIduXt5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213790;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:MIME-Version:
-	 Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:Content-Type:
-	 X-RootMTR:X-EPHeader:X-CMS-RootMailID:References;
-	bh=DsN1TjRMonPIe7ECsFsMkl+dP6cz7fZoUVaqUubuteI=;
-	b=2fDqt2PTtbhIRGsnl0zerHJ/5KiFALa6/gTzIrfvvsmdmQsJn+LcXwwgJCq4gA4OWIT9
-	 QAGrjnrgEbT1RcLYagu2H+BbCISqK8OCxBEFqmh+KJfx5JG+Z8JoQlf8dpGTDoyLCltD8
-	 bmciBpXVyq4dpF/DNORRYKekjrXJVh6jU6WtU4okBWKeAbk9LR+BY3iwwsurSdW+4WB2G
-	 Ff6vzOnq5cZBhhHyGxqsjp38TCqzUCW8bEqke9r8ofT1H6elgTDubNgIrxCSTQo+ydZaF
-	 tUB3ihlyQng8hMe6sc/wK8RYrxpM9QfbQTVmSOkiMUpT7evwRGEqZJBpfeDm4mUEF9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214823;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=SZeC6Hw9FQHchXMFXDyfhMztEtnWCD0NaU8xuKa+9O4=;
+	b=cVM1xWj3tWV2rS3h29mhYL22qfyCUL1KVFHcE+tmn6fIaNo9ZALkGalhBo51jBieb+Ud
+	 +iupT3q17+ZOGqZVoIhH/z8USp5p+xykwUaAdK2vzwXdBjhpcDB0ar1Sn685bGTGnOHOa
+	 UawNMNIW1gf117ClMSqMuLJ0tvYnZFTJ6AlyHFTepEFnYWn5PmkSQykWpNBCMpbx6zoQ8
+	 MGplFG/y7XqehZ4b0xNqW6FddAob5hh1r8sJ99cgc6Z8rlTY08q+toH6cxwqlhiKyMF08
+	 ScVjf0U+Hkszs3TpqJ9jBeMbKwA2g0pBEsRhPLQHZ1DrKGf2gV2id4ChEr2yFQbYjfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=U3U4U8pG;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KauOGzMA;
+	arc=none smtp.remote-ip=209.85.128.172
+Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E2E2606A322
-	for <linux-pm@vger.kernel.org>; Wed,  2 Dec 2026 12:16:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E2E2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF71606A322
+	for <linux-pm@vger.kernel.org>; Wed,  2 Dec 2026 12:33:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CF71606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=U3U4U8pG
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261202121621euoutp02f208995991e9bef4433a2d79fb59fc64~tbursz0f90694806948euoutp02I
-	for <linux-pm@vger.kernel.org>; Wed,  2 Dec 2026 12:16:21 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261202121621euoutp02f208995991e9bef4433a2d79fb59fc64~tbursz0f90694806948euoutp02I
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796213781;
-	bh=DsN1TjRMonPIe7ECsFsMkl+dP6cz7fZoUVaqUubuteI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=U3U4U8pG+60ZgrCgIf1/CcYWF5iIGzyirm/7r05wynNEEqZZlqnTgWeb5N9lugL6/
-	 nBh1xnbp1kV+S3+GAyG+3ILPPX5CBej/qLSSwX/O0DTlInOSH0RbdkJDKdxE/L/bSy
-	 uG/vDHXIfKDL/kaRlmE706he4YrW4nOBNVmPIeUY=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202121620eucas1p2c27daa17645e6c6007197b065e2ba445~tbuqvekzq0982809828eucas1p2X;
-	Wed,  2 Dec 2026 12:16:20 +0000 (GMT)
-Received: from AMDC4653.digital.local (unknown [106.120.51.32]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202121620eusmtip26ac51bd3cf49e274275f228cac883f76~tbuqMH5kH2856128561eusmtip2e;
-	Wed,  2 Dec 2026 12:16:19 +0000 (GMT)
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-To: linux-samsung-soc@vger.kernel.org, linux-pm@vger.kernel.org
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Krzysztof Kozlowski
-	<krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar
-	<alim.akhtar@samsung.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>, Bartlomiej Zolnierkiewicz
-	<bzolnier@gmail.com>, Ingo Molnar <mingo@kernel.org>, Ulf Hansson
-	<ulfh@kernel.org>, Peter Zijlstra <peterz@infradead.org>
-Subject: [PATCH 3/4] ARM: exynos: Enter AFTR only when other cores are
- powered down
-Date: Wed,  2 Dec 2026 13:14:36 +0100
-Message-ID: <20261202121441.1707512-4-m.szyprowski@samsung.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261202121441.1707512-1-m.szyprowski@samsung.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KauOGzMA
+Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b0d126f631so114381197b3.2
+        for <linux-pm@vger.kernel.org>; Wed, 02 Dec 2026 04:33:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796214822; x=1796819622; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SZeC6Hw9FQHchXMFXDyfhMztEtnWCD0NaU8xuKa+9O4=;
+        b=KauOGzMAm+1dBTLVkKETBIrdxualloW4CkPeq6ADbrt0mVYDsmUOUI/+EZSJwAfXs1
+         6pUaECFfu35WipptNa3sv9ajdZ9US8m5gJHDjL15CVJlAdUxp6sjSxQvvsvayMuHiIA7
+         E41ZGyCnUBXmGe+tc41U1F8OP17uLYZ4cTVfFDyaM4OE0qMFdZ+z3wQGbz39AgPBIlIR
+         8hyDWy3GtLDHzfHRvTfTGpqYh90SY8zAc5PQ31ws46+T+H1CvrlGZjSqwzRBKXLipbnn
+         BE56Yu1XskZKfjwyBau04GcWS95+MGFZcfUwKOOJzawYbVWnTLNpi6WgdBk7F2Zn/lod
+         Raww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796214822; x=1796819622;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SZeC6Hw9FQHchXMFXDyfhMztEtnWCD0NaU8xuKa+9O4=;
+        b=nTpcWJ56tYRM9sBLEXvetFlErSBJ4XzJnqAUPZnt5W/Tc11F5j+la3oski21B8BWtW
+         NMhPNI9oBjrShVZpfoPyfzcWAB5iz5sXCFaO4Ad0qu+PSJQfe33EMAYYf36ntEdCBE5B
+         YN6udCOArlEwDN0yg1+ENRQ3s4TdP/QhAX9+F7fE5vJaGio1GEashsj7RhDm3gU4zY+7
+         d5WeD1muJ0xsQvfVMfRmXx14fCXR/lAAG1nDQBsiSSkOO3aQF1HiF3aZkzkyvMxBth/8
+         zNHM1PP7E0uCoC06Q0SmwPfJJwhUaImLkLqDA0Ak/cZobIYisUVQeBvkX6OR3EFtsZxk
+         hl6A==
+X-Forwarded-Encrypted: i=1; AL+hErEzrLT+WollP4tFpu8ulucdxRqOaY/ZY6KI6/fcIdh05xT5bHRcN97fSgq1U7WV3nWNmvVwXtEtEw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Hxmfw2YDLa13wpirSLdTv9TJGt6Rs8MjgMyVjI3fHUmsiHgMD
+	3n0e4X3W7hOtzDinsJhVqYfzjV3Xe2ZmhpGo/1blo5kuVaGHiykfsyG8
+X-Gm-Gg: AZFdTZfI7R3Pn1yFg1xm+k9ukFP/k2cRRbvG3Qg+/L21a/42i7tVmd9EeNYAIr8INA6
+	9wsyWArhZ3p2bN9fV98m4fjlAJZgfBYfAwHvakS8rGct05XjjXhPneXxGowparrHaqFzwnNdOtN
+	sYnIxZ+PQx2BZ6lTaw9EY4oamOdmSxoNBtaC+Wla1xxlcbJt81yxHgDnhQW9ZbpXfMY0fs7bT+U
+	kKWf4bFBfqpsVufEwDczmic+x3OkKdVe3gtEQJVONPZb5zMvYT5UhluCWB6eBosW09zeeZt+bkh
+	VLWL91duRZFquG+UV4fyab96uev2J/aO5uWnXKvKpwaqVwmkwEkMlBV8l7V/69mFosivcl5kM7s
+	HjyUkX/+RIFJX9kqptIrVQ/v60o6u3ZnHeVNyJLCEBwZ1oJETEDyXf/DH6wBL+DOCPwFGP3M6LR
+	vBx3NWYPk+bVn9ZKUQZ5yMDwbYMnpIR+QUlMoMGXcdWHbS6478E/umSYeUfQsN3rLDt3O2IpZT6
+	vA0/aMf6XjnGYpLjuV9OYlchppTLB2NTNBehr5P9mRc1EdfAitRJ2v2/aue+2siQ93HuJLGQvvh
+	KkRKZ6Cr5ploIRoxKbxw4Yw/hXaYvKi0pgGVK/38hg==
+X-Received: by 2002:a05:690c:6381:b0:8ad:bc2e:aad1 with SMTP id 00721157ae682-8b52042e7b9mr179185407b3.17.1796214822079;
+        Wed, 02 Dec 2026 04:33:42 -0800 (PST)
+Received: from WillzDenali.lan ([2600:1702:7a80:3c5e::c81])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b52028c7f5sm158763707b3.12.2026.12.02.04.33.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 04:33:41 -0800 (PST)
+From: Brandon Williams <turbine.bmw@gmail.com>
+To: Sebastian Reichel <sre@kernel.org>,
+	linux-pm@vger.kernel.org
+Cc: linux-arm-msm@vger.kernel.org,
+	Brandon Williams <turbine.bmw@gmail.com>,
+	Val Packett <val@packett.cool>,
+	Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: [PATCH v2] power: supply: qcom_battmgr: treat a start threshold of 0 as none
+Date: Wed,  2 Dec 2026 07:29:52 -0500
+Message-ID: <20261202122952.592981-1-turbine.bmw@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -76,161 +99,104 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261202121620eucas1p2c27daa17645e6c6007197b065e2ba445
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202121620eucas1p2c27daa17645e6c6007197b065e2ba445
-X-EPHeader: CA
-X-CMS-RootMailID: 20261202121620eucas1p2c27daa17645e6c6007197b065e2ba445
-References: <20261202121441.1707512-1-m.szyprowski@samsung.com>
-	<CGME20261202121620eucas1p2c27daa17645e6c6007197b065e2ba445@eucas1p2.samsung.com>
 
-The non-coupled Exynos cpuidle driver (used on Exynos4212, Exynos4412 and
-Exynos5250) lets CPU0 enter AFTR mode when num_online_cpus() == 1. This
-is not enough to ensure that the other cores are really powered down:
+UPower turns a charge limit off by writing 0 to
+charge_control_start_threshold and 100 to charge_control_end_threshold.
+Since commit 8809980fdc8a ("power: supply: qcom_battmgr: clamp charge
+control thresholds") the driver raises the 0 to
+CHARGE_CTRL_START_THR_MIN, so the firmware is told to charge to 100%
+but resume only below 50%. A battery that the limit had stopped at its
+end threshold, say 80%, then stays at "Not charging" until it drains
+below 50%, and turning the limit off appears to do nothing.
 
-- during CPU hotplug-in, exynos_boot_secondary() returns as soon as the
-  secondary core leaves the holding pen, long before it marks itself
-  online, so CPU0 goes idle in __cpu_up() and enters AFTR while the
-  secondary core is already running with caches enabled,
+Disabling charge control through the request's enable bit was tried
+and reverted, as the firmware did not behave as expected with it.
+Instead, take a start threshold of 0 to mean that there is none: keep
+the end threshold and use the smallest step, CHARGE_CTRL_DELTA_SOC, so
+that charging resumes as soon as the level drops below it. The start
+sent to the firmware stays within [50, 95], as the end threshold is at
+least 55. The start is remembered as 0, so a following end threshold
+write keeps the small step, whichever order userspace writes them in.
 
-- during CPU hotplug-out, the core is marked offline long before it
-  reaches WFI in exynos_cpu_die() and there is no .cpu_kill callback to
-  wait for it, so CPU0 can enter AFTR while the dying core is still
-  flushing its caches.
+Tested on a Microsoft Surface Pro 11 (X1E80100) with UPower 1.91.5: with
+the battery held at 80% on a 75-80 window, turning the limit off set
+95-100 and the battery charged at once; turning it back on restored
+75-80.
 
-This leads to memory corruption or bus errors, like the following crash
-observed on Exynos4412-based Trats2 board with multi_v7_defconfig (with
-PL310_ERRATA_769419 enabled, arch_cpu_idle_enter() accesses the L2 cache
-controller) during the CPU hotplug test:
-
-Unhandled fault: imprecise external abort (0x1c06) at 0x00018000
-[00018000] *pgd=00000000
-Internal error: : 1c06 [#1] SMP ARM
-...
-PC is at cpuidle_get_cpu_driver+0x0/0x28
-LR is at do_idle+0xc4/0x340
-...
- cpuidle_get_cpu_driver from do_idle+0xc4/0x340
- do_idle from cpu_startup_entry+0x28/0x2c
- cpu_startup_entry from secondary_start_kernel+0x114/0x11c
- secondary_start_kernel from 0x4031d0a4
-
-Fix this by checking the power state of the other cores in the PMU before
-entering AFTR mode and falling back to WFI if any of them is still
-powered. Only the current CPU can power up a secondary core when it is
-the only online one, so the check is not racy.
-
-Fixes: 118f5c1d5518 ("ARM: EXYNOS: cpuidle: fix AFTR mode check")
-Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Link: https://gitlab.freedesktop.org/upower/upower/-/issues/327
+Fixes: 8809980fdc8a ("power: supply: qcom_battmgr: clamp charge control thresholds")
+Cc: Val Packett <val@packett.cool>
+Cc: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Signed-off-by: Brandon Williams <turbine.bmw@gmail.com>
 ---
- arch/arm/mach-exynos/common.h    |  2 +-
- arch/arm/mach-exynos/pm.c        | 32 +++++++++++++++++++++++++++++++-
- drivers/cpuidle/cpuidle-exynos.c | 10 ++++++----
- 3 files changed, 38 insertions(+), 6 deletions(-)
+Changes in v2:
+- Drop the deprecated Assisted-by tag (Konrad)
+- Test start_soc == 0 instead of start_soc <= 0 to match the 0-100 ABI
+  range, and drop the redundant start_soc = 0 assignment (Konrad)
+- Drop the added inline comment (Konrad)
+- Link to v1: https://lore.kernel.org/all/20261128012449.323479-1-turbine.bmw@gmail.com/
 
-diff --git a/arch/arm/mach-exynos/common.h b/arch/arm/mach-exynos/common.h
-index f4c0d33a29e2..30787e23b066 100644
---- a/arch/arm/mach-exynos/common.h
-+++ b/arch/arm/mach-exynos/common.h
-@@ -144,7 +144,7 @@ extern void exynos_cpu_save_register(void);
- extern void exynos_cpu_restore_register(void);
- extern void exynos_pm_central_suspend(void);
- extern int exynos_pm_central_resume(void);
--extern void exynos_enter_aftr(void);
-+extern int exynos_enter_aftr(void);
- #ifdef CONFIG_SMP
- extern void exynos_scu_enable(void);
- #else
-diff --git a/arch/arm/mach-exynos/pm.c b/arch/arm/mach-exynos/pm.c
-index 6806af6fcb0b..020da7bce932 100644
---- a/arch/arm/mach-exynos/pm.c
-+++ b/arch/arm/mach-exynos/pm.c
-@@ -18,6 +18,7 @@
- #include <linux/soc/samsung/exynos-pmu.h>
+Based on sre/linux-power-supply for-next. Hardware-tested as a backport
+to 7.3.6 (the same logic laid out with a goto, on top of a local change
+that returns the request status like ffce9bb777f2); a userspace harness
+running both versions' setters over 100000+ random non-negative
+threshold writes gave identical firmware requests and sysfs values.
+Compile-tested with W=1.
+
+This keeps the 50% floor Fenglin explained in the thread on Val's series
+and does not use the enable bit, whose removal is 8e8856396b54.
+
+ drivers/power/supply/qcom_battmgr.c | 34 +++++++++++++++++------------
+ 1 file changed, 20 insertions(+), 14 deletions(-)
+
+diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
+index 0789303..3277743 100644
+--- a/drivers/power/supply/qcom_battmgr.c
++++ b/drivers/power/supply/qcom_battmgr.c
+@@ -762,21 +762,27 @@ static int qcom_battmgr_set_charge_start_threshold(struct qcom_battmgr *battmgr,
+ 	u32 target_soc, delta_soc;
+ 	int ret;
  
- #include <asm/firmware.h>
-+#include <asm/smp_plat.h>
- #include <asm/smp_scu.h>
- #include <asm/suspend.h>
- #include <asm/cacheflush.h>
-@@ -151,10 +152,37 @@ static int exynos_aftr_finisher(unsigned long flags)
- 	return 1;
- }
- 
--void exynos_enter_aftr(void)
-+/*
-+ * AFTR mode can be entered only when all other cores are powered down.
-+ * Checking the cpu online mask is not enough for that: a secondary core is
-+ * already running for a while before it is marked online (the boot cpu
-+ * waits for it in idle) and it is still running for a while after it has
-+ * been marked offline (until it reaches WFI in exynos_cpu_die()).
-+ */
-+static bool exynos_other_cores_powered(void)
-+{
-+	unsigned int cpu, this_cpu = smp_processor_id();
+-	start_soc = clamp(start_soc, CHARGE_CTRL_START_THR_MIN, CHARGE_CTRL_START_THR_MAX);
+-
+-	/*
+-	 * If the new start threshold is larger than the old end threshold,
+-	 * move the end threshold one step (DELTA_SOC) after the new start
+-	 * threshold.
+-	 */
+-	if (start_soc > battmgr->info.charge_ctrl_end) {
+-		target_soc = start_soc + CHARGE_CTRL_DELTA_SOC;
+-		target_soc = min_t(u32, target_soc, CHARGE_CTRL_END_THR_MAX);
+-		delta_soc = target_soc - start_soc;
+-		delta_soc = min_t(u32, delta_soc, CHARGE_CTRL_DELTA_SOC);
++	if (start_soc == 0) {
++		target_soc = battmgr->info.charge_ctrl_end ?: CHARGE_CTRL_END_THR_MAX;
++		delta_soc = CHARGE_CTRL_DELTA_SOC;
+ 	} else {
+-		target_soc =  battmgr->info.charge_ctrl_end;
+-		delta_soc = battmgr->info.charge_ctrl_end - start_soc;
++		start_soc = clamp(start_soc, CHARGE_CTRL_START_THR_MIN,
++				  CHARGE_CTRL_START_THR_MAX);
 +
-+	if (!IS_ENABLED(CONFIG_SMP))
-+		return false;
-+
-+	for_each_possible_cpu(cpu) {
-+		u32 core_id = MPIDR_AFFINITY_LEVEL(cpu_logical_map(cpu), 0);
-+
-+		if (cpu != this_cpu && exynos_cpu_power_state(core_id))
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
-+int exynos_enter_aftr(void)
- {
- 	unsigned int cpuid = smp_processor_id();
++		/*
++		 * If the new start threshold is larger than the old end
++		 * threshold, move the end threshold one step (DELTA_SOC)
++		 * after the new start threshold.
++		 */
++		if (start_soc > battmgr->info.charge_ctrl_end) {
++			target_soc = start_soc + CHARGE_CTRL_DELTA_SOC;
++			target_soc = min_t(u32, target_soc, CHARGE_CTRL_END_THR_MAX);
++			delta_soc = target_soc - start_soc;
++			delta_soc = min_t(u32, delta_soc, CHARGE_CTRL_DELTA_SOC);
++		} else {
++			target_soc = battmgr->info.charge_ctrl_end;
++			delta_soc = battmgr->info.charge_ctrl_end - start_soc;
++		}
+ 	}
  
-+	if (exynos_other_cores_powered())
-+		return -EBUSY;
-+
- 	cpu_pm_enter();
- 
- 	if (soc_is_exynos3250())
-@@ -182,6 +210,8 @@ void exynos_enter_aftr(void)
- 		exynos_clear_boot_flag(cpuid, C2_STATE);
- 
- 	cpu_pm_exit();
-+
-+	return 0;
- }
- 
- #if defined(CONFIG_SMP) && defined(CONFIG_ARM_EXYNOS_CPUIDLE)
-diff --git a/drivers/cpuidle/cpuidle-exynos.c b/drivers/cpuidle/cpuidle-exynos.c
-index b2b5666e0515..65fb2d9ce952 100644
---- a/drivers/cpuidle/cpuidle-exynos.c
-+++ b/drivers/cpuidle/cpuidle-exynos.c
-@@ -22,7 +22,7 @@
- static atomic_t exynos_idle_barrier;
- 
- static struct cpuidle_exynos_data *exynos_cpuidle_pdata;
--static void (*exynos_enter_aftr)(void);
-+static int (*exynos_enter_aftr)(void);
- 
- static int exynos_enter_coupled_lowpower(struct cpuidle_device *dev,
- 					 struct cpuidle_driver *drv,
-@@ -65,10 +65,12 @@ static int exynos_enter_lowpower(struct cpuidle_device *dev,
- 	if (num_online_cpus() > 1 || dev->cpu != 0)
- 		new_index = drv->safe_state_index;
- 
--	if (new_index == 0)
--		return arm_cpuidle_simple_enter(dev, drv, new_index);
-+	/* Fall back to WFI if other cores have not been powered down yet */
-+	if (new_index != 0 && !exynos_enter_aftr())
-+		return new_index;
- 
--	exynos_enter_aftr();
-+	new_index = drv->safe_state_index;
-+	arm_cpuidle_simple_enter(dev, drv, new_index);
- 
- 	return new_index;
- }
+ 	mutex_lock(&battmgr->lock);
+base-commit: 4f9bf356cbfb8aa6e73b1d05e182445723a4bb49
 -- 
-2.43.0
+2.56.1
 
