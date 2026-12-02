@@ -1,48 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203505;
-	b=wTWO6xFDXVsrERvNd+Il+fUX4qQUQiPJAXWNhMrCNhJpEHQ4vgn0SQti4AiQpu0KijWQ
-	 j2TjOBh5f9+ZEQ7mHSs1e3LscYnYSAG/6siLpgL2uVVpELHgBYccZMPHs+wnD/G3uRBcl
-	 QGZWNxnMwZXqEfnlzm7qjN88z3ZVAP0jn4t0/eC5I092p5Jf9lBEFun3zOqcFmTRZlQbe
-	 DAcT9QIOlM+s53xzRsmZSTyYDDe7v71iIX36QphnS4pfon64lZtOAokBuFCgJgeGsYlIg
-	 utzUhp8mm2k8a92EzNiHudqP/Nmu41Yi9rdBGHr5iOGIvYJv25u72WTQj/ln3zrF0nQ==
+	t=1796203520;
+	b=vdOs8jLRJ9jA+pc23+gdPk7SSijs2tXMqG0ufVnivCnUT3dIUwveLg+7kx4Mp8fVJNBk
+	 L4s7xV5w9qpdDacuIdy0WoMLgiQ/ykhin3FjSRBhlzuYI2AzHoeps11n7cPGp8hMH28L5
+	 SCu8gl468/k1DIJcRpED32fmgy2Ghec+uz5zSuw7WgdpVyLC3tqWnoGNwXOdvOxvhRYUq
+	 +th4OSpd3fOCBIrYKb7JWedQF91jEmP4N6vG2LAekjL8lMQfwm07mw0OTJyaBItWelsvF
+	 2+5dlc7eTltA7eWEh7hgTdCBOqRAF7PTQhYKcX30w8+ygKZnUmn33uuwWHRX99+47pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203505;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=HiyUafWQR78G1ho0PlisDRj3QbZiRTwZIYM69YSeo5k=;
-	b=mHQCWInda/mSAXwqsi6KsLdXq0qB8Ype3jyF5TXrFOHwHRyku6cQDVJxOQMMe4eU92Uz
-	 /eXFfDOaz4tCKVnl54JxPxshfHzqct8A3wLg4maIeJQG2TubBgFbWmCAtkueDHxRaf4nq
-	 QXKchQjbDpSFo0uzFmXagqnU7iEg1JdhpSqRUSsJWUSiWSmuMuP1WNwgwAlXmyk+zUJzT
-	 aXLdrj0OMM3y8lHyZNK2s97YEUGwVReD4GQT7rH1FG+Jv6gFKVc8Ikf/X0wtqjbNiciXy
-	 7diKsU1iLZMxP8Mv9k+/Vgk3bk/wD4jPD1Bl1zE/DT9r4YVW64fVuijUUMaAbjMRgVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203520;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=BkeX8auhZP2v1n9ZOB+Ny2qgDVeQTLt9tnibGaypdCU=;
+	b=PJ4mXawR6a7FycNMrSYl5T7lgOsrUrGb42Ybsxstiobjr6zgNa7zxdUxzd+FV3uZzTza
+	 nK5xoOQ+QfWoEuPej0w8CRxQ4m2x2qNcOUX0n8jFQd385cr93JKohrwcoU0WsQpb1yU/d
+	 +uMslwoRl8Pys+5bWYmJpVUlb+NrIZ3L3tWGY0Q/nGanihC8lUonm3ihzaC6nhvjJHQny
+	 y0RSssgm9h+vzJIf2MoZN3abvX1DMIgIA5LsRdcqrSIfaxWhIfdFCTDFbjOeonsOPf+QX
+	 fsK/zUTR/B9r531YNeSbmFz5VgFv34POMzWLkfZKkQiut3oz+uM/CavgJnvndTkzI8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MB2I4cBD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=RHHDMa1l;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C6FD606A31A;
-	Wed,  2 Dec 2026 09:25:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83EA6606A327
+	for <linux-pm@vger.kernel.org>; Wed,  2 Dec 2026 09:25:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83EA6606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MB2I4cBD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF7881F0092A;
-	Wed,  2 Dec 2026 09:25:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796203504;
-	bh=HiyUafWQR78G1ho0PlisDRj3QbZiRTwZIYM69YSeo5k=;
-	h=From:Date:Subject:To:Cc;
-	b=MB2I4cBDT5kBuQnP6Ec79cknfQJ0RY1OuxQHzhbiyYQ621uVBtQmXjig8smXprNfh
-	 x6tq+0XC0zFM8gtl+cGxLj3MdXpinlavSLl1BfHBUz3j4PzeBOfsj8REv1BwtI1lKQ
-	 +woRVUG0wW33uwHII77wDGhDFRkaxCsi2JG5w47F3vzQZYRILScLm09B1nDrqASPPk
-	 Hi+ofM3mOEOk/Iw1mdjpxbl70WsGiw5xXSQpi2XT9n4irVn/HXkIdMVC/YuS7wtNk8
-	 6ixmRAoY6ybbK4ZWNfVt/r88uhkMeimOYl400DHUrKedrMafOwbYzOKweD2tC+7yUc
-	 KUl9REpfgLhQw==
-From: Yixun Lan <dlan@kernel.org>
-Date: Wed, 02 Dec 2026 09:24:57 +0000
-Subject: [PATCH] pmdomain: spacemit: Suppress driver bind interface
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=RHHDMa1l
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=BkeX
+	8auhZP2v1n9ZOB+Ny2qgDVeQTLt9tnibGaypdCU=; b=RHHDMa1lOhWABhbCtont
+	lsN7AsRHpUGapPbpf4OD0lJAF/VivnUtDbfNm5jAyGOPxdIkFvDn5DAdRS7D9xOU
+	dHhHHnPdONXw+E27DtA0zixiyNpurY92FfAMTchryKa53CLyWQRP9jH92wsjJ0BA
+	UNGYOziM0fWlbCzYpyb8UHdYDjIpEKelOxiWzne5dRrUSobIzjsT6Wk7yOFX/MVh
+	dQNM1VY+0S43Gisg6XdTsH+g3L6MnmKfeE10yp7Xt3VUIWwrfC9/+s7/z6AMACbM
+	3nz5In+RhmpwmV7XPFrcBylVXvcVbS+1ltiL/wWYNUJQm6eGHcIBzASHkGa+Mi4j
+	Rw==
+Received: (qmail 677978 invoked from network); 2 Dec 2026 10:25:12 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 10:25:12 +0100
+X-UD-Smtp-Session: l3s3148p1@AylOOKNh1uoujnvT
+Date: Wed, 2 Dec 2026 10:25:12 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Geert Uytterhoeven <geert@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Ulf Hansson <ulfh@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
+	Paul Elder <paul.elder+renesas@ideasonboard.com>,
+	=?utf-8?Q?Cl=C3=A9ment?= Le Goffic <clegoffic@baylibre.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Cristian Marussi <cristian.marussi@arm.com>,
+	devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+	arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	Geert Uytterhoeven <geert+renesas@glider.be>
+Subject: Re: [PATCH v7 01/14] clk: renesas: r8a78000: Merge debug prints in
+ r8a78000_clk_get()
+Message-ID: <aw_j-K8G2LPvkDYs@ninjato>
+References: <cover.1796043912.git.geert+renesas@glider.be>
+ <375192b6f64eb102ccf2a3d57e9a3de314d57fae.1796043912.git.geert+renesas@glider.be>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -52,74 +84,27 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-04-k3-pm-unlink-v1-1-44e1be19fff9@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQrCMBBA4auEWTsw+UGIV5EutBl1jKYlaUUIu
- btpXX6L9yoUzsIFTqpC5o8UmVKHPigYH5d0Z5TQDYbMUWtLSA6jxfmNa3pJiuic9Z6D0UQOejV
- nvsl3P56Hv8t6ffK4bBto7QfDl5EzcwAAAA==
-X-Change-ID: 20261130-04-k3-pm-unlink-44399ed21004
-To: Ulf Hansson <ulfh@kernel.org>, 
- Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Cc: linux-pm@vger.kernel.org, linux-riscv@lists.infradead.org, 
- spacemit@lists.linux.dev, linux-kernel@vger.kernel.org, 
- Yixun Lan <dlan@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1376; i=dlan@kernel.org;
- h=from:subject:message-id; bh=n1Ta7rhEPxwL52IRxqz88G+usM+hD3vfzNidq3ScGP8=;
- b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrD+Pr5a6WS0nMcYWILNIGjqmjS4g43wAQzY0aJ
- qPtpWsBMHOJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw/j6xsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
- maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
- QACgkQMarqR1lNu+2s7w/9GGCjSQhkLZ+DS6d5k1cgiD7kn/L61eX95j24DgHqsfoEq0NqbdEaZ
- 2+snG1Esq2fCJH7zeNzZrKo71ENtRfpXZB4IBoTL5zWk/xgx5U9CHch7sGCRutkwJX2qENSDVi7
- OZXet5GlB5mp7Hr0vOju0fSDxUtu4/EDsbyZET3hajZbkniz5bqfwnfrzIrRlWkUa20oWELTyrh
- 2jM6QE0Y1UBneIAe7j5Lem0Oa1923amcazaD4RiD9VqmYGCvv00DSPTD7MCRzZn1BoZPzljn5Cp
- Xz9E5uD1z9y18DT4GkdWKP59749GnKbW+TBpyXierDf12zycozClfyUCZ1ZElok27oFDzuwMboq
- sA5LjhHdXtWx6259RlL+e839GVlEheRAR+8qdIu95DTL2cZP/9udM1JduGsr3fwnx88tMwqgDOY
- IW0c0eEHRdMvb5FxpiqLQTcfQxDdkNv88P8vrIYmxRTSW65rIVlSrRi77vajHoANticdXhcdvaZ
- onDWgVtyOxv6fPWtkw9EqR1TZwVy6zOCEWNfOOsNcCgQ13fzbPjalKUXi06Cc49W/RRUQ3aHiwU
- hjE9f1dmehfThE/kjGEbLsCvH5J+/+R7UDxJBqKawsKR52AEkxE/nsFgZg8heVhSyebJqWmsSWp
- V5Zu+/PMuKkhlznpcLt4w4yZFB2Az0=
-X-Developer-Key: i=dlan@kernel.org; a=openpgp;
- fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <375192b6f64eb102ccf2a3d57e9a3de314d57fae.1796043912.git.geert+renesas@glider.be>
 
-Disable the unbind/bind interface for SpacemiT pmdomain driver, so
-the sysfs interface of
- /sys/bus/auxiliary/drivers/spacemit_pm_domains/{bind,unbind}
-will not be exposed to user space. It will avoid a kernel oops when
-access pm_genpd_summary later if device detached.
+On Mon, Nov 30, 2026 at 02:12:32PM +0100, Geert Uytterhoeven wrote:
+> From: Geert Uytterhoeven <geert+renesas@glider.be>
+> 
+> The two debug prints in r8a78000_clk_get() are very similar.
+> Merge them into a single debug print.
+> 
+> Note that the clock's name is still printed, but its ID no longer is, as
+> that is purely internal.  The printing of real firmware IDs will be
+> readded when their handling is added.
+> 
+> While at it, unwrap the (wrongly-indented) continuation of the
+> r8a78000_clk_get() function header, as it fits on a single line.
+> 
+> Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
+> Reviewed-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+> Reviewed-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
 
-Signed-off-by: Yixun Lan <dlan@kernel.org>
----
-Per discussion in this thread[1], Suggested by maintainer to 
-disable the bind interface.
-
-Link: https://patch.msgid.link/20261112-01-pm-device-link-v1-1-8932e0862378@kernel.org [1]
----
- drivers/pmdomain/spacemit/spacemit-pm-domains.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/pmdomain/spacemit/spacemit-pm-domains.c b/drivers/pmdomain/spacemit/spacemit-pm-domains.c
-index 9d77d3f4c182..8f3f9027b0df 100644
---- a/drivers/pmdomain/spacemit/spacemit-pm-domains.c
-+++ b/drivers/pmdomain/spacemit/spacemit-pm-domains.c
-@@ -415,6 +415,9 @@ static struct auxiliary_driver spacemit_pm_domain_driver = {
- 	.probe          = spacemit_pm_domain_probe,
- 	.remove         = spacemit_pm_domain_remove,
- 	.id_table       = spacemit_pm_domain_ids,
-+	.driver		= {
-+		.suppress_bind_attrs = true,
-+	}
- };
- module_auxiliary_driver(spacemit_pm_domain_driver);
- 
-
----
-base-commit: 6d18e4c50cb03b45cd36e7dd837a503088a102d4
-change-id: 20261130-04-k3-pm-unlink-44399ed21004
-
-Best regards,
---  
-Yixun Lan <dlan@kernel.org>
+Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
