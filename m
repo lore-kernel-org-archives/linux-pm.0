@@ -1,44 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796180928;
-	b=gsP3zxDSHq/l8LF4gM+k58kBdFFV5p9sszozZT5b0ulfYJChUvPEbu55xb7tJXyfmrBy
-	 zQdAVPKLN1OB5AhbSWBNxPVrsCYe5ohO/0zQ6YNU7sfUfsQOchFeL5MEgy1fCR4xqcmkJ
-	 X/wu9TlCiLs0zSW4AMDCYMPAC0sakwwcGB1ox3JuNXZFe5gxsPshdGJFZ80NnTp1/r15z
-	 pbdX5FfDyHOgB/U2yGLLUCX5eMB8ao37bIQk9a3f9fYxG/s6LzyV6m0KH18oGpzhrnY8H
-	 H13r7KeJCPQh/6vWgQRRMH4SCQDwDKj/rUjYmm3KiDiDz9HVThnR+p2nLBicvA+8lzg==
+	b=U1RiHf7ENdjUZ/3v9HRuoRPVk2xvAuFzPTBZq1hEyQvLpuCNjw1LUk1y8pJheBzY96JF
+	 a/UsFPnEPnI8DckVtbm0HIBwR1AHWuriSJp33NquEGOxku+CnZ4j7mL2e4pVpn225bPQP
+	 nOwc2BBefsM/l08J5dhPB+YU6CZEr8FnpjJ38bl7MoW0sp0rRRJzVXWUjZEgFRMO31XYw
+	 9EhvILE4pz+i/SMBEzGNFiug60ygRaDuALc6hc8Jzxo1B8d+sHYfpP9DJbHZoRsgo1vBg
+	 QPCtCECTAkaRCBYTbElf96DnXzsc37qOkqa14VGSGAW6O7aeLRVXHrNgvXuugDO6oEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796180928;
 	h=Received:Received:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=4Y3JDcZgIlCoZB3IzchEw2Ac0K+RyxrdVLkwd979tjA=;
-	b=hKU/avF/NLH/MUXepstvtgXtR6k3Y6aPcY5T3kDhw7LBv4QbxyRmYp23s9UYBm1t8Mk7
-	 z0b03qp8HSlQzHWLEU86Fc7INI3vhpGaSqXSPI6pXLWk4VYut/XD9pig8SMOh21/NA1es
-	 FAkDAUsBhl7WCr6lYniA7IO5DQA3AwU9hkasrng2GS+i3tPBM+NbYiPfxP1dJbGg8RiVh
-	 rOB4KXNGQMhgDzYlQGz5Dv/kmbLZPR8GhntkESyTFJ8Wj0r54PaczZ3yCPdPOEWx7SKgA
-	 +6a3/rWfmUA+K1R8Qcw9Z7OCLvgfMAnxr+4tBr+VEWirLdKaKj9FlTW19ITFwnx0udg==
+	bh=/37iGDdte6fGbml5H2zGKTniwrAQfmIFvjur3f3ZypE=;
+	b=Dw/1VKgbwgCTp4oMDWO3TtmI58L/y7pMYMx1Mqd7DE/Yslzlgr1gQ8CfaTqHf6OCUpzD
+	 n8fidD40ewnrkSDju1l37DfUXYhsdTZXW2Y0YCmDZEahy2eVYRcr5hdwut1KMvc0tC5dC
+	 sUJR4P8Yd7nVqKZwTBtr5apZzZGHZyE2K7De/NPKxWW5feHQKU4bYDmL4PwLGbQaQpQ2R
+	 GnVIHaVP0WaxhU+LoKoyKOGBhLSr+CMocCUVRtOllj4nC3SK3gThf2HFNYDCBmtLYN0I3
+	 p5d/oW3F3KkNqtBwcFGzKPgrChXkLjH65pSz36Tw6Ya5TxTHnzqgU59I7WG1zrNurdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51107606A6A7;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51122606A6A8;
 	Wed,  2 Dec 2026 03:08:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A66141F00927;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A60B71F00926;
 	Wed,  2 Dec 2026 03:08:47 +0000 (UTC)
 Received: by venus (Postfix, from userid 1000)
-	id E1B45182062; Wed, 02 Dec 2026 04:08:43 +0100 (CET)
+	id EF16A182063; Wed, 02 Dec 2026 04:08:43 +0100 (CET)
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Maximilian Luz <luzmaximilian@gmail.com>, 
- Sebastian Reichel <sre@kernel.org>, Ricky Sorrell <rmsorrell@gmail.com>
-Cc: linux-pm@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261116-surface-battery-suspend-v1-1-71862c94435f@gmail.com>
-References: <20261116-surface-battery-suspend-v1-1-71862c94435f@gmail.com>
-Subject: Re: [PATCH] power: supply: surface_battery: Defer AC-triggered
- update across suspend
-Message-Id: <179618092391.51303.3493375846589812302.b4-ty@b4>
+To: =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
+ Svyatoslav Ryhel <clamor95@gmail.com>, Ion Agorria <ion@agorria.com>, 
+ Lee Jones <lee@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Sebastian Reichel <sre@kernel.org>, Geert Uytterhoeven <geert@kernel.org>
+Cc: mfd@lists.linux.dev, linux-input@vger.kernel.org, 
+ linux-pm@vger.kernel.org, linux-tegra@vger.kernel.org, 
+ Geert Uytterhoeven <geert+renesas@glider.be>
+In-Reply-To: <cover.1795355432.git.geert+renesas@glider.be>
+References: <cover.1795355432.git.geert+renesas@glider.be>
+Subject: Re: (subset) [PATCH v2 0/4] Improve MFD_ASUS_TRANSFORMER_EC
+ dependencies
+Message-Id: <179618092396.51303.17360358618508855173.b4-ty@b4>
 Date: Wed, 02 Dec 2026 04:08:43 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
@@ -54,21 +57,23 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.16.0
 
 
-On Mon, 16 Nov 2026 20:49:39 -0700, Ricky Sorrell wrote:
-> When the AC adapter is plugged in or removed, spwr_external_power_changed()
-> schedules a battery state update after five seconds, on system_wq. That
-> workqueue is not frozen for system suspend. If the system starts to
-> suspend within those five seconds, for example when the charger is
-> unplugged and the lid closed straight away, the work runs after the
-> Surface Aggregator controller has been suspended. The request then trips
-> the WARN_ON() in ssam_request_do_sync_with_buffer() and fails:
+On Sun, 22 Nov 2026 14:56:29 +0100, Geert Uytterhoeven wrote:
+> From: Geert Uytterhoeven <geert+renesas@glider.be>
+> 
+> 	Hi all,
+> 
+> This patch series improves dependencies for the MFD_ASUS_TRANSFORMER_EC
+> MFD driver and its various subdrivers:
+>   - The first patch adds a missing dependency for the MFD driver,
+>   - The other patches enable compile-testing for the input, serio, and
+>     battery subdrivers.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] power: supply: surface_battery: Defer AC-triggered update across suspend
-      commit: 7b4221256a4ed1d0b90de3d1ea00ade25c29670b
+[4/4] power: supply: Enable compile-testing for BATTERY_ASUS_TRANSFORMER_EC
+      commit: cf23495790f995b041d7c713580508168c13906f
 
 Best regards,
 -- 
