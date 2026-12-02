@@ -1,49 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215057;
-	b=4ziGC1Ku6QcRTrGnBPxOUewJHWQNLn0hSu8K1xsSDwf78Kaz1THgWCIKyJaz6//EjQ0v
-	 Ye5Wbk0zzOSGd/TIlgTfwayrUCtdOeq1VLlwOQ2v/5OqB+bvLw1yFD6mAx9t2LlfjfEOk
-	 CD0q8V6HfRPy2Sl5jjihVi4BKIkT1+2Xxsldlz0MmbGdZlX/ohkcxOt76c1zh3FkUNR/n
-	 GaqsQFy7HpapX4zzJ914WRnKromx+IbeRQ8zPWYhbkPQiA3LjzgpoTC+LPN1foqbxy5d8
-	 0LgJkyqUy1Hflj2iVHW+sCF8+VmASJdroOQJ34yKG3XJ8FOVmFoUW0XU5w1rduCBN/w==
+	t=1796215842;
+	b=z0Eltnopk2lBqhjmUGYjzb40ZOYKMLB4KVU2iJHnjDNZGlEy5BLG1LMHB3tDUrqeBbOd
+	 BUuKH4meiIpDlWoR13Z0z/7Z/vdBrJ6xzBJQNzMElV6Pi74s/DF0iuk2xe7f09scMWDnv
+	 EidNlvJQXpovBggEpMyWN4aiHU/FJh6Rx1cjy9/J346w2wT1wto824f5CgfbAuylB+S6J
+	 YaWAJIwLK27JumfQ7CM74R7mJMkW6axVy/VHJ3IL6Ft64e9IYiafHw5SSLhvsnlSO0+VP
+	 8UpxF91v7qqCBT5SbKOdek0H2+h3svogK2nLgBi7K+df5s6eOkQhx3XxUWWeuMIzPKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215057;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=M/acipBqTs7Gnv6Co4ljwYF+9WdLb87+2DyvOt6w0pg=;
-	b=ZT3TxngNpv+gh7tCAi/akuCSPipq8D/00oHkgqj0cQgBofCW1pKesMJRfW8h9SQMLF0N
-	 qqhIF6tqxOl+mTP1pcGbhoLd9OyF2CxxPSqfhCB/tt+ZwRvADoFUjM+fcVdM2IV+Xtr5B
-	 J8TNg3c4KbqMpoXx31wwTcpy8A8/aZHGAX07gcY1WGDFxub1Cr30XnmqDdnQTI0u7rkFA
-	 ZZcWgwSmmMnenkIVe7eXOuG0V1p7D785/z0fKSyMjiR+e0i8eqnLPHybmUOPISOgyiPPQ
-	 xF/FUMVQTt9J+hPc/9PTZXHnqHHz1c1F2dJWEEmzeVMvaCdXPQdMBAWfj/FAwwO+VZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215842;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
+	bh=kYptOrZv53dzyXPjyHufRitg3BW53w13F6m0NS8KX9U=;
+	b=4Ja86+O/FT4yAs7UprMd567jG+X22k2SeUBAzL8RJUs/KUk1OjnVdKzuj3h4K26Jw0iu
+	 2rKmDQPQDpq1xpNfuIApK/1OqvXqcj2YMVkod1jNY0aFSMiaHNFwvosn3zblKo8y6rX0D
+	 t3H1Gmi/x20mDXHoRVx3fx+4IRXmK7oGt7zFx+kXxMYglXUXmVswXfPw8CROc+jhyKf2U
+	 WZ/xoan/8lYUsrno+BNRxkzou7V4Waq/xvq0ojYbkr2D+mSshOrxgeCeNDHrBGLJ4VL5I
+	 vvAowQzZ6BrpC3CL5Zjj9lrQAIh3A613EjlyTF21jMj1NOJJvibqaeMGwIFH8/Lc0YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XgU3sFRS;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3811F606A31A;
-	Wed,  2 Dec 2026 12:37:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3811F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=yVb3hkj6;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78FEC606A33C;
+	Wed,  2 Dec 2026 12:50:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78FEC606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XgU3sFRS
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 50FE01570;
-	Wed,  2 Dec 2026 04:37:33 -0800 (PST)
-Received: from [10.0.130.226] (e127648.arm.com [10.0.130.226])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E94143F86F;
-	Wed,  2 Dec 2026 04:37:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796215056; bh=d3LyPxL4tWaBlFyXbVH7yo8fe6EARJiCp6qnbUVpEVI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=XgU3sFRS5nXyzQI2qpigCDKagiDJNtPq/64tDK8ZQEZOTIlv1GgrotZvjz3PW7XeZ
-	 /ybEua1g80khP3odH6Sfu9okJ13u29aWPGmjpYRf74MTteYPwCOEtakarR5mmXE3DR
-	 4H57s7SkFQyvpyKmXITPDerBDWTlh9f1O0X3x1SU=
-Message-ID: <6d47fcee-f243-419e-9326-788cc90eeb2c@arm.com>
-Date: Wed, 2 Dec 2026 12:37:32 +0000
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=yVb3hkj6
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jfd0F72LSz8sZN;
+	Wed, 02 Dec 2026 13:50:37 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796215838;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=kYptOrZv53dzyXPjyHufRitg3BW53w13F6m0NS8KX9U=;
+	b=yVb3hkj6BsvPkIGzJGWm/ZsD85DEGxfdlBXHAfJiXfffGMebZQB/ZOx4SdmcFu7hZ4FtyO
+	K2XPGynBDEJbZ+Rud8kd+4AjCB75c6+4qaH8JBfexTaEfwFa//osSCSxWTmh6Qg30WyunR
+	g9ixPfqFOrtSI7WNNiML8rPZAKeKhHgBuJdusjJr0P/KzkgbGuLMQdn4rvjE2VkIp8QW7/
+	udkQqLrX6H23TGbBYuX5C3HhTMEzte06Ag0RjWXyIHbP4ilGGaPElm5ZKSXIvDe855F3Kb
+	Wq4t+DkdN9pQEPE2QvBRH+zsmqbnNZoMvLE+Hdqa+0k2LFuULI+HRh9vi1Avog==
+Message-ID: <f8110a00-5983-40bd-be83-ad2a72d24002@mailbox.org>
+Date: Wed, 2 Dec 2026 13:48:39 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -54,101 +63,48 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] cpuidle: teo: Keep the tick when intercepts predict a
- short idle period
-To: Navon John Lukose <navonjohnlukose@gmail.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.org>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261202082511.1475746-1-navonjohnlukose@gmail.com>
-From: Christian Loehle <christian.loehle@arm.com>
+Subject: Re: [PATCH v7 06/14] reset: Extract
+ __reset_control_get_from_provider()
+To: Geert Uytterhoeven <geert@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Ulf Hansson <ulfh@kernel.org>,
+ Philipp Zabel <p.zabel@pengutronix.de>,
+ "Rafael J . Wysocki" <rafael@kernel.org>,
+ Marek Vasut <marek.vasut+renesas@mailbox.org>,
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
+ Wolfram Sang <wsa+renesas@sang-engineering.com>,
+ Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+ Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
+ Paul Elder <paul.elder+renesas@ideasonboard.com>,
+ =?UTF-8?Q?Cl=C3=A9ment_Le_Goffic?= <clegoffic@baylibre.com>,
+ Sudeep Holla <sudeep.holla@kernel.org>,
+ Cristian Marussi <cristian.marussi@arm.com>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ Geert Uytterhoeven <geert+renesas@glider.be>
+References: <cover.1796043912.git.geert+renesas@glider.be>
+ <336d4e8588ede24f659e070824b6981a677f8c5a.1796043912.git.geert+renesas@glider.be>
 Content-Language: en-US
-In-Reply-To: <20261202082511.1475746-1-navonjohnlukose@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+From: Marek Vasut <marek.vasut@mailbox.org>
+In-Reply-To: <336d4e8588ede24f659e070824b6981a677f8c5a.1796043912.git.geert+renesas@glider.be>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-MBO-RS-META: jwr4kyn6japjq5ybk44856njza59nsfg
+X-MBO-RS-ID: a615998b3956e3a8d93
 
-On 12/2/26 08:25, Navon John Lukose wrote:
-> When the intercepts metrics make teo_select() pick a state shallower
-> than the sleep length allows, the idle duration is expected to be below
-> the target residency of the deeper state that was rejected. Whether or
-> not to stop the tick is still decided from the sleep length though, so
-> if the expected wakeup does not come, the CPU stays in the shallow state
-> with the tick stopped until the next timer. Before commit 21d28cd2fa5f
-> ("cpuidle: teo: Do not call tick_nohz_get_sleep_length() upfront") the
-> middle of the selected state's bin was used as the expected idle
-> duration in that case, which kept the tick for shallow states.
+On 11/30/26 2:12 PM, Geert Uytterhoeven wrote:
+> From: Geert Uytterhoeven <geert+renesas@glider.be>
 > 
-> Cap duration_ns at the target residency of the shallowest state
-> rejected because of intercepts before using it for the tick decision.
+> Extract the code to create a reset_control structure from a given
+> provider into its own function, so it can be reused later.
 > 
-> On an Arrow Lake-H laptop (HZ=1000, intel_idle _CST states C1/C2/C3
-> with target residencies of 1/381/3144 us), idle with the display off,
-> psys power drops from 2.23 W to 1.16 W and package C10 residency rises
-> from 38% to 57%. Over five loads waking a task every 1.5-3 ms, psys
-> drops by 0.86 W on average, and for cross-CPU pipe wakeups every
-> 1.5-2 ms the p90 wakeup latency rises by 15-19 us.
-> 
-> Fixes: 21d28cd2fa5f ("cpuidle: teo: Do not call tick_nohz_get_sleep_length() upfront")
-> Signed-off-by: Navon John Lukose <navonjohnlukose@gmail.com>
-> ---
-> Measured with teo.c built as a module on 7.3, stock and patched, in 8
-> interleaved 100 s idle rounds and 6 interleaved rounds of each periodic
-> load. menu gets 1.25 W and 67% PC10 at idle on the same machine.
-> 
-> C1 residencies longer than one tick go from 522-1398 to 1-4 per minute.
-> C2 can still be entered with the tick stopped, because C3's target
-> residency is above one tick and the pre-6.6 code stopped the tick there
-> as well. That is where the remaining PC10 gap to menu comes from (PC6
-> 16% vs 2%).
+> Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
+> Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
+> Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
-Hi,
-thanks for the patch, I think it makes sense.
-Do you mind just dumping the state counts / duration deltas, IMO that
-would be more readable.
-
-> 
->  drivers/cpuidle/governors/teo.c | 12 ++++++++++++
->  1 file changed, 12 insertions(+)
-> 
-> diff --git a/drivers/cpuidle/governors/teo.c b/drivers/cpuidle/governors/teo.c
-> index 735894a1a7f..b8b8b58468c 100644
-> --- a/drivers/cpuidle/governors/teo.c
-> +++ b/drivers/cpuidle/governors/teo.c
-> @@ -319,6 +319,7 @@ static int teo_select(struct cpuidle_driver *drv, struct cpuidle_device *dev,
->  	int intercept_max_idx = -1;
->  	int constraint_idx = 0;
->  	int idx0 = 0, idx = -1;
-> +	s64 intercept_ns = KTIME_MAX;
->  	s64 duration_ns;
->  	int i;
->  
-> @@ -419,6 +420,8 @@ static int teo_select(struct cpuidle_driver *drv, struct cpuidle_device *dev,
->  			if (dev->states_usage[i].disable)
->  				continue;
->  
-> +			/* State idx is rejected, so expect a shorter idle duration. */
-> +			intercept_ns = drv->states[idx].target_residency_ns;
->  			idx = i;
->  			if (2 * intercept_sum > idx_intercept_sum &&
->  			    i <= intercept_max_idx)
-> @@ -500,6 +503,15 @@ static int teo_select(struct cpuidle_driver *drv, struct cpuidle_device *dev,
->  		return idx;
->  	}
->  
-> +	/*
-> +	 * If the candidate state has been selected because of intercepts, the
-> +	 * idle duration is expected to be below the target residency of the
-> +	 * shallowest state rejected for this reason, so use that value instead
-> +	 * of the sleep length when deciding whether or not to stop the tick.
-> +	 */
-> +	if (duration_ns > intercept_ns)
-> +		duration_ns = intercept_ns;
-
-I did propose something in that direction too, but didn't follow up on it:
-https://lore.kernel.org/lkml/20240606090050.327614-3-christian.loehle@arm.com/
-
-> +
->  	if (!idx)
->  		goto out_tick;
->  
-
+Reviewed-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
