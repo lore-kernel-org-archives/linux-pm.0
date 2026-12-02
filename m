@@ -1,63 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207012;
-	b=mJjwxQRCagz/tPlyFJy6JH0s0AsWvf2DEpCisHyYcQUxIusAWNi2lHilqHbhCGd5lLX6
-	 4VrSUrx2bF1z+6dmNl9WPv2Nn6qxjdyvwz4KsFvsa1TOKpAtfQy1I+YcHB+fUyn0OzWEx
-	 aK7wJ8NPDAf/apx7GrfVdjV2I2E3tBi3wRXDu3ozpsWZAjVyqAPayY9ueYKTWiwrg17GE
-	 +bDi9SIJmtf3/DLUwwGwHEPQGihrV1cze7BmObkZRGAoPVkR9h0LUbI5dXLwnuAH+jRYh
-	 b5wKEpSYcIGhBQekRQz02DQRehHKseC+MeYFBdRAoEQPpdyeJXD8F8hoZUMEuP/ygWg==
+	t=1796208033;
+	b=elsF/dwk2Hrz53dphkDTEVERPjX84XjFXaAkfXub2kOydGmGts2I0raPMjOcfg0uwIV/
+	 2QWooOV6UqYgkahU4ho2YhCDMUWTCLgfPtiVcpDMwecrICSgpdt53tRLleqhjCvcb6c7Q
+	 //XT4A9sBy3Hi3Tp22TshZpc/3EBXuQLhdLI/CorASbINpVChLxqzQX7r2NnJgawpLWKh
+	 Ca3kLpputSpJmzN9Om6JKRV8xg9Q2z0QRr4p+u4BN3AP1N/oZas/IvpLP6fklV+Z4UN5H
+	 I5PSlGbUwip1B2aYqwKlxGzFioGrR4QLm1o910/WX2zJrRxZWQTh/IKxSLHKWK+HcoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207012;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=gFgtSgzc3c0Kz2KziojoNVfgLXZPyw+QpGQUc34eNqM=;
-	b=bMK4+7Cngj2vnZy+3TfoAAk8iOaT0ZPs2AOxWGk+yvHJtpyXeTYva936d7/ITI+npG6y
-	 Q59fSj5T2zdnXtnA/Tp802LaGSCW5aAzgJ/v60wMAqm6rj1g8awWE6YyDdHnapel2AA80
-	 41tGaiBISWW2pfTN1Eejfp8jiDLIzwPixZo4XRcyrINfnJ7dlUsGj/ddRb3kUsAGGosSu
-	 +8xh60x/rb1F2l+nwKFQNMD0RDoicOeyfp0GyokVToGWjBDpxa9VFRwYPkdkbRdRHuNq2
-	 CexkJKjvCSyoZjZUFccTaDE2ZASLCtwUkr3X87ufio9njC4HRFBcTZSrNv9loH79rpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796208033;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=SlCO3xSEMBnni+580JEskU0jki++m5kPtEfX/9+6FO8=;
+	b=VuPFblBjpRaCXUitNM/jlMZwl3FiPCCnL2tgdbIhIuCBmWmRm//sQcoAACi3MPlMWSjH
+	 f7ATSkvsRWoVAGz0rVOMtehDHl+B1GM0PzToK+Mau6rNK5O4pQ4JQH1HmYJ+H0jewrjw8
+	 0EnPPS8noJoapigMmWxVor3l3CzqHTg9Bq11uH6t6IHrLqWDyqF19a08tkuSnQ0qgV182
+	 wi3NwfXZgCuLdtpaWY5MuAGxcv6xcHJeuYS3J1YKplHjri7JarAw8QZemxtVFlsGjcVMG
+	 7toMmAD2YJvLRSVbxWSPdBZtIG63EMP4N4J31k8kpSlTvRStvYCMy+haqz57UPkfNiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eOcK/JI8";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=fJiloDm4;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=DnY2twrf;
+	arc=none smtp.remote-ip=103.168.172.138
+Received: from flow-a3-smtp.messagingengine.com (flow-a3-smtp.messagingengine.com [103.168.172.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F066606A31A;
-	Wed,  2 Dec 2026 10:23:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44410606A684
+	for <linux-pm@vger.kernel.org>; Wed,  2 Dec 2026 10:40:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44410606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eOcK/JI8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0DEC1F000C1;
-	Wed,  2 Dec 2026 10:23:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796207011;
-	bh=gFgtSgzc3c0Kz2KziojoNVfgLXZPyw+QpGQUc34eNqM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eOcK/JI8zbHZjETVc0BbqNoYPxRdYfj1pBv31nqWFH4DY45YGXaklcnjg/baA80aR
-	 YXpp5v8YqutrIEkto9FLr1/+Iew4B405KV2WLBqdLR0rFvNUEhcbLT9oCUxgriTy/1
-	 dyBGWuzpfEYUEwStepHrW0vz8q5B54AV/gtYb+Q1pjscBpIpS2VLfaQOpcPGFZ/UEy
-	 k3yiAIJp0vcxyNfK3e4it1oAVGgYkIUvZWyFcVjU0W7Q3UktOOPuZEUuiv0m5YjTUC
-	 za3Aj4FJkFUL2jly8E1b3Q5kRsR4iOjqqjTtvr3FkH33U6w8V7fPEWIFkE49w8Qatm
-	 3NN2K3KTIZSvw==
-Date: Wed, 2 Dec 2026 12:23:24 +0200
-From: Mika Westerberg <westeri@kernel.org>
-To: Marco Sousa <marcomsousa@gmail.com>
-Cc: lukas@wunner.de, superm1@kernel.org, mika.westerberg@linux.intel.com,
-	linux-usb@vger.kernel.org, linux-pci@vger.kernel.org,
-	linux-pm@vger.kernel.org, bhelgaas@google.com, rafael@kernel.org,
-	Shyam-sundar.S-k@amd.com, Alexander.Kovacs@amd.com
-Subject: Re: [BUG] AMD Strix Point USB4 (1022:150a): mid-s2idle pciehp
- hot-add causes D3cold->D0 failure and hard hang
-Message-ID: <20261202102324.GA1056513@thinkpad>
-References: <CAHRsBfbYF3wocif+a0FRyBBkhcL+FtKF2qm=ne0jgLCzL8cH9w@mail.gmail.com>
- <20261126064837.GK191152@black.igk.intel.com>
- <CAHRsBfYO6pLC4Lu80u+Z2arEhEmAWx21_xe7PzGq5Twh9OP8nw@mail.gmail.com>
- <20261130063324.GG953667@black.igk.intel.com>
- <d3f29e0d-7422-4ced-9f4a-6408f172e6e9@kernel.org>
- <CAHRsBfbuFpGKgvWpbZ2Mq=ZqK3uiKCuA_1-d6uRkk0F5AjLuxA@mail.gmail.com>
- <aw9EXuqWwJitZ8Ku@wunner.de>
- <CAHRsBfa7kHpw0Xqujg+uqWk4OsQWVEjUt+zog_n2pFiSn2gN6A@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=fJiloDm4;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=DnY2twrf
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 285B31380161
+	for <linux-pm@vger.kernel.org>; Wed,  2 Dec 2026 05:40:32 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 05:40:32 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796208019;
+	 x=1796211619; bh=SlCO3xSEMBnni+580JEskU0jki++m5kPtEfX/9+6FO8=; b=
+	fJiloDm4RyS7KuxLMfLDOM65fIikHK2xTfD1THuDM9Jf0j3hQGZ8jceHW1w9Jk8o
+	I79Tww0H+Pc5pc+Yg7kxQ6tiahKsBVdEst4fxoVv3dQ7bEucLp+vA69Ao2s7RTk+
+	1X5uulqUHO59F34bZBZRqQL/3T7m1N0tET2d//VltOyrXnWYiEF2G8krziEuwXUh
+	I+RatuA5Y6AzIJCwahiJdLqttqZ9KXICMsZlpOVeDACz+RPYuMKZX/eooDhPIarw
+	C6OFaMVUfnSBWiLpp9WEa4ntVz++wKeONuYnxOE2tU8qmL2XH7RkqujTczKgUTVQ
+	bQXYPY7RNkjBuJR6Z1KjcA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796208019; x=
+	1796211619; bh=SlCO3xSEMBnni+580JEskU0jki++m5kPtEfX/9+6FO8=; b=D
+	nY2twrfDSqonhbKUC+EUdt8v0epobJBtkYA26UNA5i0HAa0bGuL3V3ahmP8rRA1s
+	/dGaUelZYFv2Pqejzqb/AhU6A6nPaW/sPKv4tbCK5/ExeXJ4Fl1U0ajI/ZCUcQJj
+	30gQO4lKd3eDPDhzNrROurXVk8p+5a7ZCGJ3TFCFGlLueuAJ81CC48Id/60vdMbw
+	H/2QL+quPX/tFNCy7sR1LzhRN8yzZdPgr1H4aGmPU/nizdYzJpluKtNgVZxldDU2
+	SE4cmjIC9maXqq4r6JYHUoIOO0UqGmZI1nmY9TwKrDo4ORbNjUYGAZG/8t/pWV9J
+	UrNyQU3vAqunQZewzx+3w==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796208019; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LXBtQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm1:rsa-sha256:Dc3wd9XF0eB9utrQFrSGcWQ4SmcbLJV+0y2/pci5NZ42NJ9
+	eh+UYF7H/E5o73VMz2kpqbx+QC5NYJXqO/EYke7J5rKm01Dk6We6Y8KfWXPrthdI
+	0tHWucvl38nshpdB/LitPF4mAEg0/gLSXFugtUgJZesFNdi4i74UWVWjTQxG5Luf
+	uWJSvteB3uS5UQLcH/xvogwZkjjtp1O8BtmxoMXYmGduHxnkM8k8WlI8lG0S4fZ8
+	4MODxtTZY+G63o/2uAyTMlXtgshXjjSmKS+6SDepPj8SKLiXZ1Xo7FqDwoWMrMhW
+	qdqC1WHC8GkZocmie57eAQv9k2ThOV4PDvS5iRA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:ht1DFNkJFZZz4Wld7e0xZ4oatmsgQqonQd3fLgAVkqs=:Qe4lUw4WB3tZH1aMAy4VPqIqpiI1IdkVh+rlo54zrH8=;
+X-ME-Sender: <xms:ivUPa7H6RxaKJZCiRZMdnaE9imenxGWKNHK5TgGWBQ8KimArgXqZ5Q>
+    <xme:ivUPazKXm5z8CFAkTpBefVJvbEqE0nFGSSYDl0X-Hqg4BIxO-2tg0A9kwNU9sbWPf
+    jpetzSJb7ZRC_eEUmKFhd7Thec9AN_ULRRxiOxo5xkyVzVjL_qmaGk>
+X-ME-Proxy-Cause: dmFkZTEcMJmWPFFjS4u2HbnEJ9xwwjAvj7KLpy4DUxEPwuLoTX6da37Y7rt5ltjIipIGB1
+    olJjbIzb1CZZ7e/i8S/pSuYGsDUJsumVB9av7QkBrwIdp2aWENuJ2u6ja9fgRwy4IxYk1q
+    ErpO4sCRRH+GaOnriXWvO0ygAkmkvXXBnbdFBQjnJINuI1L0MGihy09yNpVleMyxXID9v8
+    MB25K8HdQpnz+ZhVL6sGZ4ZipTgDVqt/NoXQ0f0BGdOhWLDTJo860blLh6oPr0mY20L422
+    PgMfwk23NDdNYDjdETDpIvgizFqpI977gsecMrhtFCZ58or8d+rLdbtj/x33m4C4mTjZUI
+    w1qkbexPqEo+2jwU/NYyVLRGEK0/GQILAMNUhAzcIV3/KbFD/sOpCGhFwrPxgpQb8mALd6
+    0I2IFgU0FsJ58hxyHt/Cdwq1uJpvf5eY+bzaQ+XWpDwYz0U64FGu+QlBpBM1J0YDyh95YT
+    /u1MxsjTX2l0oOqDR6FlA1oVLrvspiFqSPqMW7h/24y9usM4An6tdfwHtpKz83rE5cNemI
+    bRxUxjr9j7M/W89gWu+isn6BEzpptGCaLPsEIW3OXWCfeTsh25UKH1XpLi9SwA9GjSq4mU
+    SIsAx/GRplu0E5g1DTTc63Eb0Rd6OfUz1BYC+BPEigu9Fv/fy0GfpYMBC5dg
+X-ME-Proxy: <xmx:jvUPa7of6xNHB3bCqqOwZOjpl_O2pS_z5qkmC78rtXxqQo-HfUrQBQ>
+    <xmx:jvUPa1OI0CmVtozmgArDT8I4rbv02kFZxZtLqbY_nf4ET-VQOkLS5w>
+    <xmx:jvUPaxkhFEsa7Fhms5D2Ch5vyvTUo8au3aHwxSWykifsnBgeDWYnMg>
+    <xmx:jvUPa3v1v2q3b-6jRskgtqXdi-s6Y3lUXkoP5R_aIK4P5FLqIMImQQ>
+    <xmx:kvUPay-DUKw4_pVWcX1WyDq1I_biSGxMxLJbZmSuWkZjHpMucZDZ5swp>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id B005DF8009C; Wed,  2 Dec 2026 05:40:10 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -67,77 +115,103 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAHRsBfa7kHpw0Xqujg+uqWk4OsQWVEjUt+zog_n2pFiSn2gN6A@mail.gmail.com>
+X-ThreadId: AKN9Nm8pr6Uk
+Date: Wed, 02 Dec 2026 11:39:48 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Ulf Hansson" <ulfh@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ "Sudeep Holla" <sudeep.holla@kernel.org>,
+ "Laurent Pinchart" <laurent.pinchart+renesas@ideasonboard.com>,
+ "Vinod Koul" <vkoul@kernel.org>,
+ "Konrad Dybcio" <konrad.dybcio@oss.qualcomm.com>,
+ "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>,
+ "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>,
+ "Rafael J . Wysocki" <rafael@kernel.org>,
+ "Marek Vasut" <marek.vasut+renesas@mailbox.org>,
+ "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>,
+ "Kevin Hilman" <khilman@baylibre.com>,
+ "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
+ "Philipp Zabel" <p.zabel@pengutronix.de>,
+ "Kuninori Morimoto" <kuninori.morimoto.gx@renesas.com>,
+ =?UTF-8?Q?Cl=C3=A9ment_Le_Goffic?= <clegoffic@baylibre.com>,
+ "Paul Elder" <paul.elder+renesas@ideasonboard.com>,
+ "Cristian Marussi" <cristian.marussi@arm.com>
+Message-Id: <c4947487-7e17-4ef5-a782-8772b2d090ec@app.fastmail.com>
+In-Reply-To: <cover.1796043912.git.geert+renesas@glider.be>
+References: <cover.1796043912.git.geert+renesas@glider.be>
+Subject: Re: [PATCH v7 00/14] R-Car X5H Ironhide CPG/MDLC SCMI remapping support
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Hi,
+Hi Ulf,
 
-On Tue, Dec 01, 2026 at 11:40:19PM -0800, Marco Sousa wrote:
-> Hi Lukas,
-> 
-> On Tue, Dec 01, 2026 at 11:04:14PM +0100, Lukas Wunner wrote:
-> > On Tue, Dec 01, 2026 at 10:52:45PM +0100, Marco Sousa wrote:
-> > >    - At 9.615 s, GPE 0x1A (\_GPE._L1A) DID fire once (gpe1A counter = 1)
-> > >      when the dock's USB2 hub woke xhci_hcd 0000:c6:00.3 (XHC3), briefly
-> > >      waking 0000:00:01.1 to D0 (9.617 s) and back to D3cold (9.769 s) —
-> > >      about 1 second BEFORE tb_tunnel_pci() activated 0:5 <-> 2:9 (PCI).
-> >
-> > In drivers/pci/pcie/portdrv.c, pcie_portdrv_probe() calls
-> > pm_runtime_set_autosuspend_delay() with 100, which sets the default
-> > delay to 100 msec before the port can runtime suspend.  This can be
-> > changed from user space via the power/autosuspend_delay_ms knob in
-> > the PCIe port's sysfs directory.
-> >
-> > Does increasing the timeout to > 1 sec avoid the issue?  Maybe it
-> > just takes longer for the tunnel to be established and the PCI adapter
-> > to see the link go up.
-> >
-> > It may be necessary to enforce a higher minimum delay in that case.
-> 
-> I just tested this on stock 7.3.6-arch1-2 with power/autosuspend_delay_ms
-> set to 5000 on 0000:00:01.1 (with pci-acpi.c and thunderbolt dyndbg
-> enabled and my local workaround paused) by hot-unplugging the dock for
-> ~20 s so everything entered D3cold, then hot-replugging it:
-> 
->   [329.041949] pcieport 0000:00:01.1: pciehp: Slot(0): Link Down
->   [329.045050] pcieport 0000:00:01.1: pciehp: Slot(0): Card not present
->   [329.063469] pcieport 0000:00:01.1: PME: Spurious native interrupt!
->   [329.165023] pcieport 0000:00:01.1: power state changed by ACPI to D3cold
->   [329.385055] xhci_hcd 0000:c6:00.3: power state changed by ACPI to D3cold
->   [347.587035] thunderbolt 0000:c6:00.5: power state changed by ACPI to D3cold
->   -- replug --
->   [367.049141] thunderbolt 0000:c6:00.5: power state changed by ACPI to D0
->   [368.549082] thunderbolt 0-2: HP Thunderbolt Dock G4
->   [368.933030] xhci_hcd 0000:c6:00.3: power state changed by ACPI to D0
->   [369.160038] usb 5-1: new high-speed USB device number 14 using xhci_hcd
->   [370.193830] thunderbolt 0000:c6:00.5: 0:5 <-> 2:9 (PCI): activating
->   [370.194462] thunderbolt 0000:c6:00.5: PCIe Down path activation complete
->   [370.195088] thunderbolt 0000:c6:00.5: PCIe Up path activation complete
-> 
-> Result with autosuspend_delay_ms=5000:
-> - 0000:00:01.1 stayed in D3cold the entire time after replug; 0000:01:00.0
->   and igc (enp96s0) never enumerated.
-> - Notably, gpe1A did NOT fire on replug at all (stayed at 1 from early
->   boot). 0000:c6:00.5 (NHI0) and 0000:c6:00.3 (XHC3) woke from D3cold
->   directly (they sit behind internal bridge 0000:00:08.3 which stays in
->   D0), while 0000:00:01.1 (a Root Port itself in D3cold) never woke at
->   all.
-> - Also even on boot, relying on autosuspend_delay_ms to bridge an
->   incidental gpe1A wake from XHC3 would still break for manual boltd
->   authorization (user taking >5 s) or PCIe-only USB4 devices without a
->   USB hub.
-> 
-> Given that Mario confirmed his own Zen 5 system also omits FADT bit 14,
-> and 0000:00:01.1 never gets a wake event when tb_tunnel_pci() activates
-> 0:5 <-> 2:9 (PCI) from D3cold:
-> 1. Would it make sense for drivers/thunderbolt (e.g. tb_tunnel_pci()
->    when activating a host PCIe tunnel) to pm_request_resume() the linked
->    PCIe Root Port (already discovered via usb4-host-interface in
->    tb_acpi_add_link())?
+On Mon, Nov 30, 2026, at 14:12, Geert Uytterhoeven wrote:
+> From: Geert Uytterhoeven <geert+renesas@glider.be>
+>
+> 	Hi all,
+>
+> TL;DR:
+>
+>     Describe hardware in DT, and perform mapping to abstractions offered
+>     by SCMI in Linux.
 
-It should really wake up when the PCIE tunnel is established (through
-PME). As long as the root port/downstream port is marked with ACPI _DSD
-HotPlugSupportInD3, and I think this is requirement for the TB/USB4
-tunneled PCIe ports.
+[...]
+
+> This series consists of four parts:
+>   A. Patches 1-5 prepare and add SCMI remapping support to the R-Car X5H
+>      CPG clock driver,
+>   B. Patches 6-9 fix and add new interfaces needed for remapping in the
+>      R-Car X5H MDLC pmdomain driver,
+>   C. Patches 10-13 prepare and add SCMI remapping support to the R-Car
+>      X5H MDLC pmdomain driver,
+>   D. Patch 14 enables more SCMI protocols on R-Car X5H Ironhide.
+>
+> Dependencies and merge strategy:
+>   - A targets the renesas-clk tree,
+>   - C depends on B, so both target the pmdomain tree,
+>   - D depends on A, B, C, and out-of-tree SCMI quirks, so needs to be
+>     postponed.
+
+Are you happy to take patches 6-13 through the pmdomain tree?
+Thanks a lot!
+
+> Geert Uytterhoeven (14):
+>   clk: renesas: r8a78000: Merge debug prints in r8a78000_clk_get()
+>   clk: renesas: r8a78000: Replace sentinel by explicit ID map size
+>   clk: renesas: r8a78000: Shrink IDs to 16 bits
+>   clk: renesas: r8a78000: Add clk_hw to clk_map
+>   clk: renesas: r8a78000: Add SCMI remapping support
+>   reset: Extract __reset_control_get_from_provider()
+>   reset: Add reset_control_get_from_provider_exclusive()
+>   pmdomain: Make genpd_get_from_provider() return -EPROBE_DEFER
+>   pmdomain: Make genpd_get_from_provider() public
+>   pmdomain: renesas: r8a78000: Drop MDLC name comment
+>   pmdomain: renesas: r8a78000: Replace sentinel by explicit ID map size
+>   pmdomain: renesas: r8a78000: Shrink IDs to 16 bits
+>   pmdomain: renesas: r8a78000: Add SCMI remapping support
+>   arm64: dts: renesas: ironhide: Enable SCMI devpd, sys, clock, and
+>     reset
+>
+>  .../boot/dts/renesas/r8a78000-ironhide.dts    |  19 +
+>  drivers/clk/renesas/r8a78000-cpg.c            | 254 ++++++++--
+>  drivers/pmdomain/core.c                       |  26 +-
+>  drivers/pmdomain/renesas/r8a78000-mdlc.c      | 478 ++++++++++++++++--
+>  drivers/reset/core.c                          | 115 +++--
+>  include/linux/pm_domain.h                     |   7 +
+>  include/linux/reset.h                         |   8 +
+>  7 files changed, 753 insertions(+), 154 deletions(-)
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
