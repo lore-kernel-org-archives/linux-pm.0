@@ -1,94 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214823;
-	b=CQ0OUdGcLloVly+i7OgsySnT1m8+2V3KYITFh91WFhbqx7m7R8or2sJks4WERY211ADi
-	 Ux8R4ylRIgVgJHZ//kosxfsmm96mIGRO7+5QXx4aeZwGyKJlwInBwIeDfmjVe1O1yLZsM
-	 J3pFkRPcCQl2Uyv3PWLR4Mz/Rf9g9a7sJ8zuv3acgNWzHTJjDrbtegibV8zn5edHsM2eU
-	 qc8CwMnIfC009s6OFdDWMScusye4CQD55SN7BFxgVzzaYqni9bxumfwwr5sOCbEcUx0Ib
-	 Q0zwQOARLtbwzHJTItpvH+FtOtv1Fk9MSUZvCRGGntR0kyVCaWBkVi8k87YSIduXt5w==
+	t=1796215057;
+	b=4ziGC1Ku6QcRTrGnBPxOUewJHWQNLn0hSu8K1xsSDwf78Kaz1THgWCIKyJaz6//EjQ0v
+	 Ye5Wbk0zzOSGd/TIlgTfwayrUCtdOeq1VLlwOQ2v/5OqB+bvLw1yFD6mAx9t2LlfjfEOk
+	 CD0q8V6HfRPy2Sl5jjihVi4BKIkT1+2Xxsldlz0MmbGdZlX/ohkcxOt76c1zh3FkUNR/n
+	 GaqsQFy7HpapX4zzJ914WRnKromx+IbeRQ8zPWYhbkPQiA3LjzgpoTC+LPN1foqbxy5d8
+	 0LgJkyqUy1Hflj2iVHW+sCF8+VmASJdroOQJ34yKG3XJ8FOVmFoUW0XU5w1rduCBN/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214823;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=SZeC6Hw9FQHchXMFXDyfhMztEtnWCD0NaU8xuKa+9O4=;
-	b=cVM1xWj3tWV2rS3h29mhYL22qfyCUL1KVFHcE+tmn6fIaNo9ZALkGalhBo51jBieb+Ud
-	 +iupT3q17+ZOGqZVoIhH/z8USp5p+xykwUaAdK2vzwXdBjhpcDB0ar1Sn685bGTGnOHOa
-	 UawNMNIW1gf117ClMSqMuLJ0tvYnZFTJ6AlyHFTepEFnYWn5PmkSQykWpNBCMpbx6zoQ8
-	 MGplFG/y7XqehZ4b0xNqW6FddAob5hh1r8sJ99cgc6Z8rlTY08q+toH6cxwqlhiKyMF08
-	 ScVjf0U+Hkszs3TpqJ9jBeMbKwA2g0pBEsRhPLQHZ1DrKGf2gV2id4ChEr2yFQbYjfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215057;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=M/acipBqTs7Gnv6Co4ljwYF+9WdLb87+2DyvOt6w0pg=;
+	b=ZT3TxngNpv+gh7tCAi/akuCSPipq8D/00oHkgqj0cQgBofCW1pKesMJRfW8h9SQMLF0N
+	 qqhIF6tqxOl+mTP1pcGbhoLd9OyF2CxxPSqfhCB/tt+ZwRvADoFUjM+fcVdM2IV+Xtr5B
+	 J8TNg3c4KbqMpoXx31wwTcpy8A8/aZHGAX07gcY1WGDFxub1Cr30XnmqDdnQTI0u7rkFA
+	 ZZcWgwSmmMnenkIVe7eXOuG0V1p7D785/z0fKSyMjiR+e0i8eqnLPHybmUOPISOgyiPPQ
+	 xF/FUMVQTt9J+hPc/9PTZXHnqHHz1c1F2dJWEEmzeVMvaCdXPQdMBAWfj/FAwwO+VZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KauOGzMA;
-	arc=none smtp.remote-ip=209.85.128.172
-Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF71606A322
-	for <linux-pm@vger.kernel.org>; Wed,  2 Dec 2026 12:33:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CF71606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XgU3sFRS;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3811F606A31A;
+	Wed,  2 Dec 2026 12:37:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3811F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KauOGzMA
-Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b0d126f631so114381197b3.2
-        for <linux-pm@vger.kernel.org>; Wed, 02 Dec 2026 04:33:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796214822; x=1796819622; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SZeC6Hw9FQHchXMFXDyfhMztEtnWCD0NaU8xuKa+9O4=;
-        b=KauOGzMAm+1dBTLVkKETBIrdxualloW4CkPeq6ADbrt0mVYDsmUOUI/+EZSJwAfXs1
-         6pUaECFfu35WipptNa3sv9ajdZ9US8m5gJHDjL15CVJlAdUxp6sjSxQvvsvayMuHiIA7
-         E41ZGyCnUBXmGe+tc41U1F8OP17uLYZ4cTVfFDyaM4OE0qMFdZ+z3wQGbz39AgPBIlIR
-         8hyDWy3GtLDHzfHRvTfTGpqYh90SY8zAc5PQ31ws46+T+H1CvrlGZjSqwzRBKXLipbnn
-         BE56Yu1XskZKfjwyBau04GcWS95+MGFZcfUwKOOJzawYbVWnTLNpi6WgdBk7F2Zn/lod
-         Raww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796214822; x=1796819622;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SZeC6Hw9FQHchXMFXDyfhMztEtnWCD0NaU8xuKa+9O4=;
-        b=nTpcWJ56tYRM9sBLEXvetFlErSBJ4XzJnqAUPZnt5W/Tc11F5j+la3oski21B8BWtW
-         NMhPNI9oBjrShVZpfoPyfzcWAB5iz5sXCFaO4Ad0qu+PSJQfe33EMAYYf36ntEdCBE5B
-         YN6udCOArlEwDN0yg1+ENRQ3s4TdP/QhAX9+F7fE5vJaGio1GEashsj7RhDm3gU4zY+7
-         d5WeD1muJ0xsQvfVMfRmXx14fCXR/lAAG1nDQBsiSSkOO3aQF1HiF3aZkzkyvMxBth/8
-         zNHM1PP7E0uCoC06Q0SmwPfJJwhUaImLkLqDA0Ak/cZobIYisUVQeBvkX6OR3EFtsZxk
-         hl6A==
-X-Forwarded-Encrypted: i=1; AL+hErEzrLT+WollP4tFpu8ulucdxRqOaY/ZY6KI6/fcIdh05xT5bHRcN97fSgq1U7WV3nWNmvVwXtEtEw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Hxmfw2YDLa13wpirSLdTv9TJGt6Rs8MjgMyVjI3fHUmsiHgMD
-	3n0e4X3W7hOtzDinsJhVqYfzjV3Xe2ZmhpGo/1blo5kuVaGHiykfsyG8
-X-Gm-Gg: AZFdTZfI7R3Pn1yFg1xm+k9ukFP/k2cRRbvG3Qg+/L21a/42i7tVmd9EeNYAIr8INA6
-	9wsyWArhZ3p2bN9fV98m4fjlAJZgfBYfAwHvakS8rGct05XjjXhPneXxGowparrHaqFzwnNdOtN
-	sYnIxZ+PQx2BZ6lTaw9EY4oamOdmSxoNBtaC+Wla1xxlcbJt81yxHgDnhQW9ZbpXfMY0fs7bT+U
-	kKWf4bFBfqpsVufEwDczmic+x3OkKdVe3gtEQJVONPZb5zMvYT5UhluCWB6eBosW09zeeZt+bkh
-	VLWL91duRZFquG+UV4fyab96uev2J/aO5uWnXKvKpwaqVwmkwEkMlBV8l7V/69mFosivcl5kM7s
-	HjyUkX/+RIFJX9kqptIrVQ/v60o6u3ZnHeVNyJLCEBwZ1oJETEDyXf/DH6wBL+DOCPwFGP3M6LR
-	vBx3NWYPk+bVn9ZKUQZ5yMDwbYMnpIR+QUlMoMGXcdWHbS6478E/umSYeUfQsN3rLDt3O2IpZT6
-	vA0/aMf6XjnGYpLjuV9OYlchppTLB2NTNBehr5P9mRc1EdfAitRJ2v2/aue+2siQ93HuJLGQvvh
-	KkRKZ6Cr5ploIRoxKbxw4Yw/hXaYvKi0pgGVK/38hg==
-X-Received: by 2002:a05:690c:6381:b0:8ad:bc2e:aad1 with SMTP id 00721157ae682-8b52042e7b9mr179185407b3.17.1796214822079;
-        Wed, 02 Dec 2026 04:33:42 -0800 (PST)
-Received: from WillzDenali.lan ([2600:1702:7a80:3c5e::c81])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b52028c7f5sm158763707b3.12.2026.12.02.04.33.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 04:33:41 -0800 (PST)
-From: Brandon Williams <turbine.bmw@gmail.com>
-To: Sebastian Reichel <sre@kernel.org>,
-	linux-pm@vger.kernel.org
-Cc: linux-arm-msm@vger.kernel.org,
-	Brandon Williams <turbine.bmw@gmail.com>,
-	Val Packett <val@packett.cool>,
-	Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: [PATCH v2] power: supply: qcom_battmgr: treat a start threshold of 0 as none
-Date: Wed,  2 Dec 2026 07:29:52 -0500
-Message-ID: <20261202122952.592981-1-turbine.bmw@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XgU3sFRS
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 50FE01570;
+	Wed,  2 Dec 2026 04:37:33 -0800 (PST)
+Received: from [10.0.130.226] (e127648.arm.com [10.0.130.226])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E94143F86F;
+	Wed,  2 Dec 2026 04:37:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796215056; bh=d3LyPxL4tWaBlFyXbVH7yo8fe6EARJiCp6qnbUVpEVI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=XgU3sFRS5nXyzQI2qpigCDKagiDJNtPq/64tDK8ZQEZOTIlv1GgrotZvjz3PW7XeZ
+	 /ybEua1g80khP3odH6Sfu9okJ13u29aWPGmjpYRf74MTteYPwCOEtakarR5mmXE3DR
+	 4H57s7SkFQyvpyKmXITPDerBDWTlh9f1O0X3x1SU=
+Message-ID: <6d47fcee-f243-419e-9326-788cc90eeb2c@arm.com>
+Date: Wed, 2 Dec 2026 12:37:32 +0000
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -98,105 +53,102 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] cpuidle: teo: Keep the tick when intercepts predict a
+ short idle period
+To: Navon John Lukose <navonjohnlukose@gmail.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261202082511.1475746-1-navonjohnlukose@gmail.com>
+From: Christian Loehle <christian.loehle@arm.com>
+Content-Language: en-US
+In-Reply-To: <20261202082511.1475746-1-navonjohnlukose@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-UPower turns a charge limit off by writing 0 to
-charge_control_start_threshold and 100 to charge_control_end_threshold.
-Since commit 8809980fdc8a ("power: supply: qcom_battmgr: clamp charge
-control thresholds") the driver raises the 0 to
-CHARGE_CTRL_START_THR_MIN, so the firmware is told to charge to 100%
-but resume only below 50%. A battery that the limit had stopped at its
-end threshold, say 80%, then stays at "Not charging" until it drains
-below 50%, and turning the limit off appears to do nothing.
+On 12/2/26 08:25, Navon John Lukose wrote:
+> When the intercepts metrics make teo_select() pick a state shallower
+> than the sleep length allows, the idle duration is expected to be below
+> the target residency of the deeper state that was rejected. Whether or
+> not to stop the tick is still decided from the sleep length though, so
+> if the expected wakeup does not come, the CPU stays in the shallow state
+> with the tick stopped until the next timer. Before commit 21d28cd2fa5f
+> ("cpuidle: teo: Do not call tick_nohz_get_sleep_length() upfront") the
+> middle of the selected state's bin was used as the expected idle
+> duration in that case, which kept the tick for shallow states.
+> 
+> Cap duration_ns at the target residency of the shallowest state
+> rejected because of intercepts before using it for the tick decision.
+> 
+> On an Arrow Lake-H laptop (HZ=1000, intel_idle _CST states C1/C2/C3
+> with target residencies of 1/381/3144 us), idle with the display off,
+> psys power drops from 2.23 W to 1.16 W and package C10 residency rises
+> from 38% to 57%. Over five loads waking a task every 1.5-3 ms, psys
+> drops by 0.86 W on average, and for cross-CPU pipe wakeups every
+> 1.5-2 ms the p90 wakeup latency rises by 15-19 us.
+> 
+> Fixes: 21d28cd2fa5f ("cpuidle: teo: Do not call tick_nohz_get_sleep_length() upfront")
+> Signed-off-by: Navon John Lukose <navonjohnlukose@gmail.com>
+> ---
+> Measured with teo.c built as a module on 7.3, stock and patched, in 8
+> interleaved 100 s idle rounds and 6 interleaved rounds of each periodic
+> load. menu gets 1.25 W and 67% PC10 at idle on the same machine.
+> 
+> C1 residencies longer than one tick go from 522-1398 to 1-4 per minute.
+> C2 can still be entered with the tick stopped, because C3's target
+> residency is above one tick and the pre-6.6 code stopped the tick there
+> as well. That is where the remaining PC10 gap to menu comes from (PC6
+> 16% vs 2%).
 
-Disabling charge control through the request's enable bit was tried
-and reverted, as the firmware did not behave as expected with it.
-Instead, take a start threshold of 0 to mean that there is none: keep
-the end threshold and use the smallest step, CHARGE_CTRL_DELTA_SOC, so
-that charging resumes as soon as the level drops below it. The start
-sent to the firmware stays within [50, 95], as the end threshold is at
-least 55. The start is remembered as 0, so a following end threshold
-write keeps the small step, whichever order userspace writes them in.
+Hi,
+thanks for the patch, I think it makes sense.
+Do you mind just dumping the state counts / duration deltas, IMO that
+would be more readable.
 
-Tested on a Microsoft Surface Pro 11 (X1E80100) with UPower 1.91.5: with
-the battery held at 80% on a 75-80 window, turning the limit off set
-95-100 and the battery charged at once; turning it back on restored
-75-80.
+> 
+>  drivers/cpuidle/governors/teo.c | 12 ++++++++++++
+>  1 file changed, 12 insertions(+)
+> 
+> diff --git a/drivers/cpuidle/governors/teo.c b/drivers/cpuidle/governors/teo.c
+> index 735894a1a7f..b8b8b58468c 100644
+> --- a/drivers/cpuidle/governors/teo.c
+> +++ b/drivers/cpuidle/governors/teo.c
+> @@ -319,6 +319,7 @@ static int teo_select(struct cpuidle_driver *drv, struct cpuidle_device *dev,
+>  	int intercept_max_idx = -1;
+>  	int constraint_idx = 0;
+>  	int idx0 = 0, idx = -1;
+> +	s64 intercept_ns = KTIME_MAX;
+>  	s64 duration_ns;
+>  	int i;
+>  
+> @@ -419,6 +420,8 @@ static int teo_select(struct cpuidle_driver *drv, struct cpuidle_device *dev,
+>  			if (dev->states_usage[i].disable)
+>  				continue;
+>  
+> +			/* State idx is rejected, so expect a shorter idle duration. */
+> +			intercept_ns = drv->states[idx].target_residency_ns;
+>  			idx = i;
+>  			if (2 * intercept_sum > idx_intercept_sum &&
+>  			    i <= intercept_max_idx)
+> @@ -500,6 +503,15 @@ static int teo_select(struct cpuidle_driver *drv, struct cpuidle_device *dev,
+>  		return idx;
+>  	}
+>  
+> +	/*
+> +	 * If the candidate state has been selected because of intercepts, the
+> +	 * idle duration is expected to be below the target residency of the
+> +	 * shallowest state rejected for this reason, so use that value instead
+> +	 * of the sleep length when deciding whether or not to stop the tick.
+> +	 */
+> +	if (duration_ns > intercept_ns)
+> +		duration_ns = intercept_ns;
 
-Link: https://gitlab.freedesktop.org/upower/upower/-/issues/327
-Fixes: 8809980fdc8a ("power: supply: qcom_battmgr: clamp charge control thresholds")
-Cc: Val Packett <val@packett.cool>
-Cc: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Signed-off-by: Brandon Williams <turbine.bmw@gmail.com>
----
-Changes in v2:
-- Drop the deprecated Assisted-by tag (Konrad)
-- Test start_soc == 0 instead of start_soc <= 0 to match the 0-100 ABI
-  range, and drop the redundant start_soc = 0 assignment (Konrad)
-- Drop the added inline comment (Konrad)
-- Link to v1: https://lore.kernel.org/all/20261128012449.323479-1-turbine.bmw@gmail.com/
+I did propose something in that direction too, but didn't follow up on it:
+https://lore.kernel.org/lkml/20240606090050.327614-3-christian.loehle@arm.com/
 
-Based on sre/linux-power-supply for-next. Hardware-tested as a backport
-to 7.3.6 (the same logic laid out with a goto, on top of a local change
-that returns the request status like ffce9bb777f2); a userspace harness
-running both versions' setters over 100000+ random non-negative
-threshold writes gave identical firmware requests and sysfs values.
-Compile-tested with W=1.
-
-This keeps the 50% floor Fenglin explained in the thread on Val's series
-and does not use the enable bit, whose removal is 8e8856396b54.
-
- drivers/power/supply/qcom_battmgr.c | 34 +++++++++++++++++------------
- 1 file changed, 20 insertions(+), 14 deletions(-)
-
-diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
-index 0789303..3277743 100644
---- a/drivers/power/supply/qcom_battmgr.c
-+++ b/drivers/power/supply/qcom_battmgr.c
-@@ -762,21 +762,27 @@ static int qcom_battmgr_set_charge_start_threshold(struct qcom_battmgr *battmgr,
- 	u32 target_soc, delta_soc;
- 	int ret;
- 
--	start_soc = clamp(start_soc, CHARGE_CTRL_START_THR_MIN, CHARGE_CTRL_START_THR_MAX);
--
--	/*
--	 * If the new start threshold is larger than the old end threshold,
--	 * move the end threshold one step (DELTA_SOC) after the new start
--	 * threshold.
--	 */
--	if (start_soc > battmgr->info.charge_ctrl_end) {
--		target_soc = start_soc + CHARGE_CTRL_DELTA_SOC;
--		target_soc = min_t(u32, target_soc, CHARGE_CTRL_END_THR_MAX);
--		delta_soc = target_soc - start_soc;
--		delta_soc = min_t(u32, delta_soc, CHARGE_CTRL_DELTA_SOC);
-+	if (start_soc == 0) {
-+		target_soc = battmgr->info.charge_ctrl_end ?: CHARGE_CTRL_END_THR_MAX;
-+		delta_soc = CHARGE_CTRL_DELTA_SOC;
- 	} else {
--		target_soc =  battmgr->info.charge_ctrl_end;
--		delta_soc = battmgr->info.charge_ctrl_end - start_soc;
-+		start_soc = clamp(start_soc, CHARGE_CTRL_START_THR_MIN,
-+				  CHARGE_CTRL_START_THR_MAX);
-+
-+		/*
-+		 * If the new start threshold is larger than the old end
-+		 * threshold, move the end threshold one step (DELTA_SOC)
-+		 * after the new start threshold.
-+		 */
-+		if (start_soc > battmgr->info.charge_ctrl_end) {
-+			target_soc = start_soc + CHARGE_CTRL_DELTA_SOC;
-+			target_soc = min_t(u32, target_soc, CHARGE_CTRL_END_THR_MAX);
-+			delta_soc = target_soc - start_soc;
-+			delta_soc = min_t(u32, delta_soc, CHARGE_CTRL_DELTA_SOC);
-+		} else {
-+			target_soc = battmgr->info.charge_ctrl_end;
-+			delta_soc = battmgr->info.charge_ctrl_end - start_soc;
-+		}
- 	}
- 
- 	mutex_lock(&battmgr->lock);
-base-commit: 4f9bf356cbfb8aa6e73b1d05e182445723a4bb49
--- 
-2.56.1
+> +
+>  	if (!idx)
+>  		goto out_tick;
+>  
 
