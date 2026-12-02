@@ -1,103 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796197233;
-	b=Hey51plWTCDTiffBP+fluFT1TM21LVBJOlVyt3J6yFQlG4wPWRxV7jo2GiVYY8oPKqzR
-	 avv4rw0L3J0X8GlRPt63VoDwgYFYPLW8DkptDU+5HWBL7k5DhV9VXn6LTPl0JD/sQpPfD
-	 HUojSM2JqNOh9JegLTmdKmEEDnMRC42kd8DWQm7eDgae4ugJRebYczVjnKtOBeM7JWrmA
-	 JOi0q1QtsTsfMzQZ0iHnelhOEjChTtoFC4Q8TzXmNB6P07XcXEjFOkpajiEjwNiWDmfLQ
-	 LJeNzkxR/b7fkyzFJ5yNCDKgwcbdX7pCXOUTREOv9IWHQHTfKNcDrxdHuR2Gtadk/ng==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796197233;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:Received:From:In-Reply-To:References:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=6cJdIMjoL32HmOohSdyEn61gbin5vtFUwAHikajbvWE=;
-	b=imoKjATFNln4D1kMNY290W/jX2vxxsG/+5cxOYxndx/5ERUTjOmGfX+gf1X0sgWzGor1
-	 eUaGWahEiifL8n8DmFsSHbKmXcW70K/saGCDm3j1ENnKsDKiLNSo5XyzYZPhIMbMwazSb
-	 Eu0KfDfHphHfEJJneQbf2G9qIMWOzKDjwLwcel8C0iASp5vHo+Bw988M3nTrW8E//xLlK
-	 bx3PL06uk1sKpTcZH5jRatzvqv1lwaFsb2ZbDpz0QsbWrreZ1t9KJLMQ78HMuJEUMhbpT
-	 L+rWkuSKci7mfXshNpcDCzMhi8dkyyTc5oqGmycW5LCx9mAduYlg0WMMx2dEvJUydpQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zgBFvKNt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796197957;
+	b=xmFTD1rN1yI6VrZdfp+bebD45H1ww693E0kWgMHDwlbb9znTv2wHgnsqM1+sLcviA6uz
+	 PNOlaRMi5gL45ypTIBcF3DrdNOvYCZuXuGoR3R1Q4K+JtMEeP1QaCF5/m+vHO6OFQw3WE
+	 3oAvfGLMXHUzIBklYalChDZ45ZCks/XEIMNDOuEv3dVPNfl1jtf3dz1fu0TmUTTdxU0aH
+	 HlFfyfMyIEJtGzj7NnA7cjFuhIZ+eqgD9jiOp79KuqB6SzdsU25jwqjU3HRYQ9Cp/0iAP
+	 0AUic+TSY+htfhLko9VXIx+mV3EVFuAsKxfaTL/7+USm/oKqIFL1pAzXJ3GB8GpkGGg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796197957;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Flag;
+	bh=MQ7ncocp4L+BuFFGzHGNTJsgzxG+ByA069poR2htCp4=;
+	b=t1zvruMZhDE5ad0oiBqzadFYoRMOslSuPO3gVRajXu3KhJd+n2/TbNVnEUa1xhkCekVf
+	 0H9NnKvmGieijofC3COGsZ6xWvStwsi/vbCW+R3NZ78264fDwhW6agt8rtRN4K9GmL053
+	 j3AsSDB7FIrROevBqEB7JUEHZbjslk73+hHSxLakwcalGEOneKzFW04n/P2feu39j5/5C
+	 eo+iNFMkPhiVHcinWhl+94oqpzaY6E2hp6q7EotuB4SV9ZFb4/zAp2YY2zRt0XjId6RKr
+	 WARalkojL8ECOxHZPD2jXlECeXc1a9wNxONNwv9GCSW+GWK/WOzVS8wkHGCa5TONvPw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=FKyysEAO;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Vk6pLTvE;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=FKyysEAO;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Vk6pLTvE;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD9FE606A322
-	for <linux-pm@vger.kernel.org>; Wed,  2 Dec 2026 07:40:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD9FE606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D469A606A32F
+	for <linux-pm@vger.kernel.org>; Wed,  2 Dec 2026 07:52:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D469A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zgBFvKNt
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4aa5833c263so12118000f8f.2
-        for <linux-pm@vger.kernel.org>; Tue, 01 Dec 2026 23:40:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796197231; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NQiw3KN+vicgMEwiacV3bTTYueFzqQ0z9ccq6pgFSYABycHbHTTr7DXsQGbZccLYOQ
-         gvHYauN35gqNK4FR5zViz1PAHdeFSsbwY9vn4HqJFiPfRmJIIZupbrgT71PVp+670Bwr
-         +tHzFYFFsIZb40utmdBQ3a40fq9FMDEwMgLljx1oG0kqZ3SL4M4eGRcX0bMRLZEAnxtX
-         R8ZjpSbXZTL3q6szNhkSMbBEStgv9IuSQDyIAlw8svmyGnfKMmGNnT1iQVFZOZA9UTGd
-         aZSff8n0rqvs4bQLsN9XmA8bSSELxKgZIL6MRbgcYinjMvxg8OP25W2pNWjG8fz8BhCy
-         JFgQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:references:in-reply-to:from
-         :mime-version:dkim-signature;
-        bh=6cJdIMjoL32HmOohSdyEn61gbin5vtFUwAHikajbvWE=;
-        fh=+zOfBfeVBThZJBRI3lhCwMVq/6HeylJNAxjbMi5rh4I=;
-        b=StrPuzHCnnEXNZ+Hkn/C1ai0eyXfSIreRvFyl4qI6Sg5drO8+WMGQ4sNYa4h26BxSk
-         LVxFvUNren5xMthhJ2MxwFxh9Nrt6CUW9yV2nDltpIJQ9QFBZRvOJmoLaLNL0iAmwBbF
-         JuGxB5+OYi1BwzxJtwWI9S5KPvkAO+WIJK7gVa+TJxRDZKEQB4vd+Ae/YGFatTgGT01t
-         V0bmsSQUB9eaHtYPH75WMEjIFhaaQTEXGrCASM9WW/PQlpuSphGMrK6pNb+cav8itk+N
-         zCtJoNWicwgFhBECk77GVmkDdhTEUQYLq1N0NNpKOy0cwZvUeOaanZxTZaG9bOGPO+uf
-         5yfA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796197231; x=1796802031; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6cJdIMjoL32HmOohSdyEn61gbin5vtFUwAHikajbvWE=;
-        b=zgBFvKNte1G8N4k+qdZ8Qm+7ajqrTU6o7ZYcI7fuAJt90pZ0WD6gNS9BcgffCl6/s4
-         ieQLYK4DpD9plKsPUwsIpNXrmvtCG0ZQw7WFuXizHE8FwjGXMSTo/erj4DsaecduLM2R
-         woUPDdw+dlS6m5MZ9gaUrqKSgl2SblxpliyMHYRhvkcUX8o+bMDxCVNvf95WXJ0w/eCk
-         9TKi/WHP6YkPwa3zdlMEyMF2GRgraeRbtbY06B7h/D17TwgSGdNMlrDLVog02WxE/GzY
-         cpD6wIAOIWav0j0elnC0HA66oAkfhKtOBy/59ky0kP+W9Pd/6zXC5dn8DwrhXMVT9O8E
-         eqCg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796197231; x=1796802031;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6cJdIMjoL32HmOohSdyEn61gbin5vtFUwAHikajbvWE=;
-        b=cbDvXOiU+IsirH3P4tuTKJU3qfcVp1x5o1UtW+OzlyRHSW2XfpaQUkqKn1DAmlv//t
-         V0ahqOROQAdZUIGsdnl7c16wsCKHFqrg/SrwIyFCdjB8CcIKHoDupFvkwOU+NaPbqwEi
-         IWPVuTEOGitBYdGGCx4C31ATwf4JTeMFGCwoZuLAOVZCIjMFy5WjRsHalcrruyPBt+k/
-         PObVI+3Ll0z7PibA/hZOvimjZKMWfGdrgyE48eIj66j3TerhjRwcyWV1jNWGx5nb33iw
-         J+W8aRGsZx2ZRu8XRuXW7GDAx7ocKgdJ96QfoEbjhdTXfS57cWRmfvbtd0Arn/5CW8Y5
-         PqRg==
-X-Forwarded-Encrypted: i=1; AL+hErHJmeIh6Tn2BQsXSvTK8w/iC4+O8bnIgm89e5p1wmsLmcTsN2++V+DVb7Tve6MX33IgbDZABOKsvA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+KKO9QFKVWpE0gg7LWq6dJb5DD4GsOdYB6Ym4T3II9eDV8cClj
-	0Par8RKB7ewzOTMzAZ5YMZ/Uqi1ZFYHDWFfUcHXYqb+FtPLpSBw+sfcL24IO1v0uoKZdFS5NhoH
-	bIlD6WHFBp6NptTt20zgztLBYYqb+fz6AABaW2L8=
-X-Gm-Gg: AZFdTZcjeZnM+6KlLhwAcPh87192El5EBFn7PvPEyibp6goBrcXgOaG2da2qroHYajU
-	kJCXJjfgb9e4kEv0gW++vlMKL+Nz6nrGwnwMRfG7tXTDe29o9zrI76EOPD8ZmCmXhAtYGZ1YzEa
-	QpfSyY+tBXTwj4p+SYTsk++NgM/WU28YHQyeHzukZIJcys9181NgehAlRlL91AQucth2qaJHpn2
-	/z4qlNcvjBaYwfm6qNQ3b6aiwJOa6xOlFcxRfqRZlMaHPsvlv0tez6gT313HrFBrrgzecVFreQV
-	sm9KxnXZnC1/dlkEh/+U6uUgxLlt2s6/c1HciGay8UZ5Au5gCM4Uwixf3pvheuQB4kjYlkhaJOS
-	uKpDz0wD/BO89Tko86g/jBle7IRpn/Fky7jaPkqK8DOFT41D2XdzjLtAJ61pRqJ6ro1cxKQT7
-X-Received: by 2002:a05:6000:4b19:b0:48e:3bc4:a367 with SMTP id
- ffacd0b85a97d-4abb3678d71mr71525120f8f.33.1796197230872; Tue, 01 Dec 2026
- 23:40:30 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Wed, 2 Dec 2026 02:40:29 -0500
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Wed, 2 Dec 2026 07:40:01 +0000
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=FKyysEAO;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Vk6pLTvE;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=FKyysEAO;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Vk6pLTvE
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 0E1BE221A3;
+	Wed,  2 Dec 2026 07:52:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796197939; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MQ7ncocp4L+BuFFGzHGNTJsgzxG+ByA069poR2htCp4=;
+	b=FKyysEAOiluAj6a0qyVJuRbwwlVh2oPD1g3UEGDZLen7LWMNItA3/tdmDnX/0YMAg1rBFK
+	qbcfTZpa6pknySAvQv+fwwORCUxSc3w0v5Tm48VfYD3FpKZb33vMs1JpgeGoJyCnHwpeaF
+	HE2JrUnKBE7dEc2IknTHAUvbwur2rzM=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796197939;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MQ7ncocp4L+BuFFGzHGNTJsgzxG+ByA069poR2htCp4=;
+	b=Vk6pLTvEWuAWajsXLVhTrSonb0UIHAH78skDLQXa9DzdbfbKSMuVt4LZSfys5dbUf5Yp0V
+	HNgAY+bxvKHtDICQ==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796197939; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MQ7ncocp4L+BuFFGzHGNTJsgzxG+ByA069poR2htCp4=;
+	b=FKyysEAOiluAj6a0qyVJuRbwwlVh2oPD1g3UEGDZLen7LWMNItA3/tdmDnX/0YMAg1rBFK
+	qbcfTZpa6pknySAvQv+fwwORCUxSc3w0v5Tm48VfYD3FpKZb33vMs1JpgeGoJyCnHwpeaF
+	HE2JrUnKBE7dEc2IknTHAUvbwur2rzM=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796197939;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MQ7ncocp4L+BuFFGzHGNTJsgzxG+ByA069poR2htCp4=;
+	b=Vk6pLTvEWuAWajsXLVhTrSonb0UIHAH78skDLQXa9DzdbfbKSMuVt4LZSfys5dbUf5Yp0V
+	HNgAY+bxvKHtDICQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 39F361348F;
+	Wed,  2 Dec 2026 07:52:18 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id hV3wBDLOD2uXSAAAD6G6ig
+	(envelope-from <pvorel@suse.cz>); Wed, 02 Dec 2026 07:52:18 +0000
+From: Petr Vorel <pvorel@suse.cz>
+To: sreeshankar0910@gmail.com
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	abelvesa@kernel.org,
+	amitk@kernel.org,
+	andersson@kernel.org,
+	bmasney+clk@redhat.com,
+	conor+dt@kernel.org,
+	daniel.lezcano@kernel.org,
+	devicetree@vger.kernel.org,
+	jbrunet+clk@baylibre.com,
+	konradybcio@kernel.org,
+	krzk+dt@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux@gurudas.dev,
+	lukasz.luba@arm.com,
+	mani@kernel.org,
+	rafael@kernel.org,
+	robh@kernel.org,
+	robimarko@gmail.com,
+	rui.zhang@intel.com,
+	sboyd@kernel.org,
+	thara.gopinath@gmail.com,
+	viresh.kumar@linaro.org,
+	Petr Vorel <pvorel@suse.cz>
+Subject: Re: [PATCH v17 2/8] clk: qcom: Add Global Clock Controller (GCC)
+Date: Wed,  2 Dec 2026 08:52:05 +0100
+Message-ID: <20261202075205.144762-1-pvorel@suse.cz>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201-sm7250-v17-2-1477c54422e1@gmail.com>
+References: <20261201-sm7250-v17-2-1477c54422e1@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -107,103 +138,131 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Wed, 2 Dec 2026 07:39:45 +0000
-From: Poil Zero <poilandgginchi@gmail.com>
-In-Reply-To: <25793eb0-8693-4357-9e27-e57d8560edaa@oss.qualcomm.com>
-References: <CAGdLfDcMMwScX1wxirX_nyk2aR7NU1AqZ2XrG-5Xb_hcbc8EdA@mail.gmail.com>
- <25793eb0-8693-4357-9e27-e57d8560edaa@oss.qualcomm.com>
-Date: Wed, 2 Dec 2026 02:40:29 -0500
-X-Gm-Features: Aa3M54rtzsMcUMKSyrS2iDlVDiYTl1EN-jv4xvGE6HMsS7sagVx26fG5kQLeswA
-Message-ID: <CAGdLfDdDGBMmdO_6oObHms7iJ5dcQ0RhDGmN04y_0y_9AkD_rQ@mail.gmail.com>
-Subject: [PATCH v2] cpufreq: rcpufreq_dt: implement software boost support
-To: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Cc: Viresh Kumar <viresh.kumar@linaro.org>, "Rafael J. Wysocki" <rafael@kernel.org>, linux-pm@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-10.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
+	R_MISSING_CHARSET(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCPT_COUNT_TWELVE(0.00)[27];
+	FREEMAIL_TO(0.00)[gmail.com];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[oss.qualcomm.com,kernel.org,redhat.com,vger.kernel.org,baylibre.com,gurudas.dev,arm.com,gmail.com,intel.com,linaro.org,suse.cz];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.cz:email,checkpatch.pl:url];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TAGGED_RCPT(0.00)[clk,dt];
+	R_RATELIMIT(0.00)[to_ip_from(RLm6st7xr7wozumjanhgxrzyza)];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com]
+X-Spam-Score: -10.30
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-rcpufreq_dt advertises boost support but its set_boost() callback returns
-success without updating the policy limits. As a result, enabling boost
-can leave boost frequencies outside the policy's usable range.
+I was able to generate similar code from downstream sources with LLM help.
 
-Use cpufreq_boost_set_sw() through a Rust Policy wrapper so the callback
-updates the frequency limits and QoS request. Start with driver-level
-boost disabled, as cpufreq-dt does.
+Reviewed-by: Petr Vorel <pvorel@suse.cz>
 
-Signed-off-by: Poil Zero <poilandgginchi@gmail.com>
----
-Changes in v2:
-- Resend to fix line wrapping in v1. No code changes.
+> 
+> Add support for the global clock controller found on SM7250
+> based devices.
+> 
+> Signed-off-by: Sreeshankar K <sreeshankar0910@gmail.com>
+> ---
+>  drivers/clk/qcom/Kconfig      |   10 +
+>  drivers/clk/qcom/Makefile     |    1 +
+>  drivers/clk/qcom/gcc-sm7250.c | 2278 +++++++++++++++++++++++++++++++++++++++++
+>  3 files changed, 2289 insertions(+)
 
- drivers/cpufreq/rcpufreq_dt.rs |  8 +++++---
- rust/kernel/cpufreq.rs         | 15 ++++++++++++++-
- 2 files changed, 19 insertions(+), 4 deletions(-)
+...
+> +static struct clk_rcg2 gcc_sdcc1_apps_clk_src = {
+> +	.cmd_rcgr = 0x26024,
+> +	.mnd_width = 8,
+> +	.hid_width = 5,
+> +	.parent_map = gcc_parent_map_3,
+> +	.freq_tbl = ftbl_gcc_sdcc1_apps_clk_src,
+> +	.clkr.hw.init = &(const struct clk_init_data){
+> +		.name = "gcc_sdcc1_apps_clk_src",
+> +		.parent_data = gcc_parent_data_3,
+> +		.num_parents = ARRAY_SIZE(gcc_parent_data_3),
+> +		.flags = CLK_OPS_PARENT_ENABLE,
+> +		.ops = &clk_rcg2_floor_ops,
+> +	},
+> +};
+> +
+> +
+nit: here is extra blank line. Reported by checkpatch.pl (always worth to run
+before posting).
 
-diff --git a/drivers/cpufreq/rcpufreq_dt.rs b/drivers/cpufreq/rcpufreq_dt.rs
-index 2b1f18b..e0e1814 100644
---- a/drivers/cpufreq/rcpufreq_dt.rs
-+++ b/drivers/cpufreq/rcpufreq_dt.rs
-@@ -60,7 +60,9 @@ impl opp::ConfigOps for CPUFreqDTDriver {}
- impl cpufreq::Driver for CPUFreqDTDriver {
-     const NAME: &'static CStr = c"cpufreq-dt";
-     const FLAGS: u16 = cpufreq::flags::NEED_INITIAL_FREQ_CHECK |
-cpufreq::flags::IS_COOLING_DEV;
--    const BOOST_ENABLED: bool = true;
-+    // Keep the initial driver level boost state disabled and let the
-userspace enable it if
-+    // required, like the C driver does.
-+    const BOOST_ENABLED: bool = false;
+./scripts/checkpatch.pl --strict -f --terse --no-summary drivers/clk/qcom/gcc-sm7250.c
+drivers/clk/qcom/gcc-sm7250.c:525: CHECK: Please don't use multiple blank lines
 
-     type PData = Arc<CPUFreqDTDevice>;
+> +static const struct freq_tbl ftbl_gcc_sdcc1_ice_core_clk_src[] = {
+> +	F(100000000, P_GPLL0_OUT_EVEN, 3, 0, 0),
+> +	F(150000000, P_GPLL0_OUT_MAIN, 4, 0, 0),
+> +	F(300000000, P_GPLL0_OUT_MAIN, 2, 0, 0),
+> +	{ }
+> +};
+...
 
-@@ -190,8 +192,8 @@ impl cpufreq::Driver for CPUFreqDTDriver {
-         policy.generic_get()
-     }
+> +static int gcc_sm7250_probe(struct platform_device *pdev)
+> +{
+> +	return qcom_cc_probe(pdev, &gcc_sm7250_desc);
+The only significant difference is the probe function.  It disables the GPLL0
+active input and keeps some clocks always on (various camera or audio) and then
+use qcom_cc_really_probe(). This is similar to some of other sm[78] clocks. But
+I see you already use struct qcom_cc_driver_data members .clk_cbcrs and
+.num_clk_cbcrs i.e. modernized code, similarly to 361b375a4bb17 ("clk: qcom:
+gcc-sm8250: Use common clock controller probe data") merged in v7.4-rc1 in
+4517b5a6c8745 ("Merge tag 'clk-for-linus' of
+git://git.kernel.org/pub/scm/linux/kernel/git/clk/linux")
 
--    fn set_boost(_policy: &mut cpufreq::Policy, _state: i32) -> Result {
--        Ok(())
-+    fn set_boost(policy: &mut cpufreq::Policy, state: i32) -> Result {
-+        policy.set_boost_sw(state)
-     }
+And you keep on 3 more clocks (GCC_NPU_CFG_AHB_CLK, GCC_SYS_NOC_CPUSS_AHB_CLK,
+GCC_NPU_BWMON_CFG_AHB_CLK), which is probably correct.
 
-     fn register_em(policy: &mut cpufreq::Policy) {
-diff --git a/rust/kernel/cpufreq.rs b/rust/kernel/cpufreq.rs
-index f316711..ad01387 100644
---- a/rust/kernel/cpufreq.rs
-+++ b/rust/kernel/cpufreq.rs
-@@ -544,6 +544,16 @@ impl Policy {
-         Ok(unsafe { bindings::cpufreq_generic_get(u32::from(self.cpu())) })
-     }
+...
++static const struct of_device_id gcc_sm7250_match_table[] = {
++	{ .compatible = "qcom,gcc-sm7250" },
++	{ }
++};
 
-+    /// Provides a wrapper to the generic software boost routine.
-+    ///
-+    /// This recomputes the policy's `cpuinfo` limits from its
-frequency table, taking the
-+    /// current driver and per-policy boost state into account.
-+    #[inline]
-+    pub fn set_boost_sw(&mut self, state: i32) -> Result {
-+        // SAFETY: By the type invariant, the pointer stored in
-`self` is valid.
-+        to_result(unsafe {
-bindings::cpufreq_boost_set_sw(self.as_mut_ref(), state) })
-+    }
-+
-     /// Provides a wrapper to the register with energy model using
-the OPP core.
-     #[cfg(CONFIG_PM_OPP)]
-     #[inline]
-@@ -741,7 +751,10 @@ pub trait Driver {
-     /// Driver's flags.
-     const FLAGS: u16;
+Maybe this would be worth to change to "qcom,sm7250-gcc". In the past [1] I
+asked Dmitry about preferred header files pattern, so it might not apply to
+actual .compatible value, but looking at gcc-sm8750.c (new one, has
+"qcom,sm8750-gcc") or gcc-sm8450.c (which has older .compatible
+"qcom,gcc-sm8450" and 3 years later added "qcom,sm8475-gcc") => both follow
+pattern of "gcc" being after SoC (not before).
 
--    /// Boost support.
-+    /// Initial state of the driver level boost support.
-+    ///
-+    /// This maps to `cpufreq_driver.boost_enabled`. Boost support
-itself is advertised to the
-+    /// core by implementing [`Driver::set_boost`].
-     const BOOST_ENABLED: bool;
+Kind regards,
+Petr
 
-     /// Policy specific data.
--- 
-2.43.0
+[1] https://lore.kernel.org/linux-arm-msm/jioy2avjhyo2g7m6igrr3opikbnpp32heucpamiebqbx3udvlj@itrwcbog2m5w/
+
+> +		.of_match_table = gcc_sm7250_match_table,
+> +	},
+> +};
+> +
+> +static int __init gcc_sm7250_init(void)
+> +{
+> +	return platform_driver_register(&gcc_sm7250_driver);
+> +}
+> +subsys_initcall(gcc_sm7250_init);
+> +
+> +static void __exit gcc_sm7250_exit(void)
+> +{
+> +	platform_driver_unregister(&gcc_sm7250_driver);
+> +}
+> +module_exit(gcc_sm7250_exit);
+> +
+> +MODULE_DESCRIPTION("QTI GCC SM7250 Driver");
+> +MODULE_LICENSE("GPL");
