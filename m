@@ -1,42 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796180926;
-	b=TaH+TBPMshFMvVBOm1u9U+2VXd97IHkYMN4S5FjjIxXuoSfhMFeEfRJUJUr9bTYMYs3c
-	 KcJlXdKVwpGU/2UM18dL8X6CGHjWwE75eIsdbdC2VjsHREiG4a1JIy+fQC9fIMDGLIzKf
-	 fEM29XJ8nwrBMc9FVPyMiAQBQW76GHHoF+dz3l+P+dk0Gjv1eAKhRKIfhyyhUBm1N5y8J
-	 Q/E4pi6MFarpRzG2/x3nkl/uygc8kBl0pKpHYA/oAU9Nchz+suBaAKxxeSp/74S5SzzYL
-	 /sCEj+ObDVEKC4PvCVWp1ucQClfYttxv+p/SJVYo031yg1Zq5188HwTCA4zkO7y9Pgg==
+	b=mD7U0VB9JZN9owlvBHsZy6oqCqabgGxVeUlVMIhs1sBVyJkKJnPHT4l/cptf0ZhhDgrR
+	 Cj2uon5dz1K1ek5tASCGQvXDVfV4WGYAXJBVCRgm9/wG6wIkmWr4mKAsfX6IjqJ7z47bV
+	 XfF/z7JvGsv9tTWrUQvrh9+N5r2ZJn9GdbaNPq6VfI6NCDl1vY2QD+nJO5SOMpvXqoQA1
+	 U4l26kkNFrbVyu5Q1x7Fi6fC/emZMXSHfdJReaRFhv6p1YTvoXOoCf2bTjgl0ISLBxE/h
+	 8BLS7vJ1KpoTiOoX3g5K9NWFWQllztWuCzZwVx25gPBWena/2uWiqB69ZpxbDxHesLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796180926;
 	h=Received:Received:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=ErU11JCuH3W3gh0FXzEjoDVhiqjW/K5p3HdHWMAuyes=;
-	b=qbtNdmdzKV0YIS9+St9Q42sUwWd9KWWZAhZIl2o7zsWJFlBK05ktiogafuQrEWQHcPXf
-	 jX0Bb8dp4y2kWDWA5ohh/nPYEx2amk8E+LRWTrWsHhpcFQgr+PlMWFh9MWb3tA0vAt17N
-	 qvVMPYkREq9q9Iv8Aws95Gs9Q0O/F2X326IUQ3jryosI05+8MZVGaJ3ogZU3rKD+iy1hl
-	 3QVNJ5xvUag1BFGr1ah8s0yFD4EUA2O8B9KRna1F88zy5VZ1cMNVmctCFteBCSDG6mYJS
-	 JnxJiib49zcNsXd2w2SYfl3couQR27hCQGC0zoz4mh1GcMsk4rZCZw3YJSFrli4QnKA==
+	bh=Ac7sRFIFMEcwaq4eHcrCYvgaT7/WespyNNEGKQ6I2jY=;
+	b=AdIuomOIBod8YoynJJFiV1776FHISEPGQzcZPdV0XBeXDwKO/sOPLKrFJDlil/Wl/dR7
+	 MM1HvV4Q0ejIhKKXPd+WjOKGcHJMcILU2VmdGN6AEttWwm0zPhFR2nDc2dsu0KWrYBikx
+	 P1gSO8pRbCSVXxbyHJFyRWIcMoFCDikN50WPc8FD+iPvHFfM4KE0A1WyDQfZF2n0Mx75a
+	 xcmMSzBOFUZxrZD+mP+ti6oLRf6vu/3pid5T37e8q78/iN41AuEvTqxUftqcREmda1F7G
+	 DM45esV3lYm9UfEJ2rpwKaEGkglfwWqlyntYrey4/5hThGIlQpAh0SuDY6usr+IO3jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A3AC606A322;
-	Wed,  2 Dec 2026 03:08:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC2911F00896;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ACDB606A323
+	for <linux-pm@vger.kernel.org>; Wed,  2 Dec 2026 03:08:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDDBF1F00897;
 	Wed,  2 Dec 2026 03:08:45 +0000 (UTC)
 Received: by venus (Postfix, from userid 1000)
-	id CF79018205F; Wed, 02 Dec 2026 04:08:43 +0100 (CET)
+	id C508218205D; Wed, 02 Dec 2026 04:08:43 +0100 (CET)
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: sre@kernel.org, Pengpeng Hou <hppiscas@163.com>
-Cc: mazziesaccount@gmail.com, linux-pm@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261130124436.74649-1-hppiscas@163.com>
-References: <20261130124436.74649-1-hppiscas@163.com>
-Subject: Re: [PATCH] power: supply: bd99954: select REGMAP_I2C
-Message-Id: <179618092383.51303.16212673834853489919.b4-ty@b4>
+To: Linus Walleij <linusw@kernel.org>, Sebastian Reichel <sre@kernel.org>, 
+ Arun Murthy <arun.murthy@stericsson.com>, 
+ Anton Vorontsov <anton.vorontsov@linaro.org>, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Cc: linux-pm@vger.kernel.org
+In-Reply-To: <20261201-s2p-d93-v1-1-573698a80884@mbzuai.ac.ae>
+References: <20261201-s2p-d93-v1-1-573698a80884@mbzuai.ac.ae>
+Subject: Re: [PATCH] power: supply: ab8500_btemp: cancel the periodic work
+ on unbind
+Message-Id: <179618092378.51303.2568216241599216206.b4-ty@b4>
 Date: Wed, 02 Dec 2026 04:08:43 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
@@ -52,22 +55,20 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.16.0
 
 
-On Mon, 30 Nov 2026 20:44:36 +0800, Pengpeng Hou wrote:
-> bd99954-charger.c initializes an I2C regmap using
-> devm_regmap_init_i2c(), but CHARGER_BD99954 does not select
-> REGMAP_I2C. The driver can therefore be enabled without the required
-> register-transport implementation and fail to build.
-> 
-> Select REGMAP_I2C so the backend is enabled at the linkage level
-> required by this consumer, rather than relying on another driver to
-> pull it in.
+On Tue, 01 Dec 2026 02:56:40 +0400, Arina Kharlamova wrote:
+> ab8500_btemp_unbind() destroys btemp_wq while btemp_periodic_work is
+> still armed: the work requeues itself on every run, so a timer is
+> always pending once bind has started the measurements. When the timer
+> fires it queues the work on the destroyed workqueue, and after removal
+> of the driver the timer, which is embedded in the freed driver data, is
+> still pending.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] power: supply: bd99954: select REGMAP_I2C
-      commit: 2369ee4940af1484e19b07ae2a4d9636c5287478
+[1/1] power: supply: ab8500_btemp: cancel the periodic work on unbind
+      commit: a1141a47165e4e361b77b775058a46038b56d1da
 
 Best regards,
 -- 
