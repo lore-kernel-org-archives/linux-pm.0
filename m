@@ -1,49 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229316;
-	b=0FMjQGYVyFrr0968EjNvoe6SF5LIHDd1cieDTbFM3cNRwck3XaFP3t7psmNhdGgfBh/n
-	 ih3CqxdmExXGSQywxIQOSqyYrYTBLD8YIAkTMeucFvAWlxnEYljSdjelBA2rRBWoxdb3G
-	 Pp+aba5q9hLf2LWumEziFQavgHpBY3B5G+LlmmX3tfvLKUcvw4TptW/xb+ydUdefrStpK
-	 MHeOYcNsNrssSJ24WhNfKIuR2Fz2lr80nUE/xOnQ39puauJ9i27o8OxUbKINM6ltcDRsn
-	 /R5qTDnH1G7zsuzxfRMDRkDwjgajL9jst0xsvUg3DNgsoPtTJpl/1kma6W1y8zhL1ZA==
+	t=1796229694;
+	b=MSLAJ0iqShRMxYlNW2fayjrQz6dAjKXZHUawOGOAV3QnwB/oMFl9PEPOt0dsHCrZJ5VL
+	 //yIthd4SuOKLYAPl7LE14jIOFBZv7w5wX52we1zMKLSgo6nnb9fQ784QspbSJYE0Nq/8
+	 VN59Sc2MotXzZCVY8fLimnhVn6qv86iOtw/vNkWU6Qlds4uXlGEv5TIU2VRlh27yv+It/
+	 9s0W4tt0Su8/Ond0yYkAo16f80xWHXTUHr21evayP5CV1FCFD2ALlfQ456AdnSPtry/lE
+	 wNxQgSi6Kf2hm8SpNxbxf8TBdvYropeNIfJH+sjF1fAxaohlJzyXLr+niTv5fhGW1Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229316;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=yeQhWYTm+rMgfFTJ2nOvK7uhofem+WQf6VB4TVvstkc=;
-	b=ZZO0i42UR8Up4u8tfSrqVSafFf/xaIULDZg6UclrOGGDZTxYLYFwXmASeWfA+fGg0C6k
-	 bTgQlK7nvSr8k2Wdqysd2g8X45JopkLMexSRDOA161CidNFP6ErQRUAi2JgecQ6irwCu+
-	 Lqt4zR3Zgytn1C28FFHRMS44HyiuPpbRHGK4yyHPAEnkfjJXfbQfXALMMdliuKwMMvF20
-	 fbmbrYDKYrXnBz+3U4BkqAUPY5HBfehUI0NC+KJ2raC+sYnrzzSLrI8OQmX+gqU0RHuOL
-	 AXUtsotWwySz4cWPG+TFv0nFT4ucxHYoWqrUhyWgK52Aet8WrbPcR/uuw7UQDRnDMCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229694;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=iDYpKlDUtrIRjdoz9TLmAhDG+b9d+SN+tsagbMa11VE=;
+	b=SiEomqDN6sYroltXButT6E8pyMMe9yGQvJaOB1gOdMNHhIT2+okAiPPdrOqxtSNL44qj
+	 hypN/Qpf3J2QG+ldQna0itoVWO0mtY+XfdixWtopSXYf3nUUVAYzsP+yBkCOUTY9kHeEJ
+	 tATXAlW9rPwBAd4MN2Tb++EBVgtnYOpzTTBApuLpg9p8VSqsksQWrjOXI2ygHb25KsQwH
+	 OZcsaEFAQiI5VPvFCYE/4FIbCqHegrD6kvtBrtY2847QFNkMIb1doUR8r6iZVCn2050EY
+	 6m1HOYplrgRq8fJOQ3LujWlx9+Iju+rNM0txeZduWD/TSDpTmcjVyyQdEzTasmzymsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=X4lc5d6D;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B182E606A32E;
-	Wed,  2 Dec 2026 16:35:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B182E606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFqbr4xV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7995606A31A;
+	Wed,  2 Dec 2026 16:41:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=X4lc5d6D
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 31FDA1570;
-	Wed,  2 Dec 2026 08:35:12 -0800 (PST)
-Received: from [10.0.130.226] (e127648.arm.com [10.0.130.226])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E87803F86F;
-	Wed,  2 Dec 2026 08:35:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796229314; bh=fG/DTtsESy96WeTPXW3Ijynaj9xEfPwSqZxbPo89vds=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=X4lc5d6DjWhJ+SjK1aorTnqSeDqfoLQrzEUKmpGKTfN4o64sV6qGKVw/eWlZDuvEU
-	 3bmlxdpYhNmApukU2FmM5M4ePW8AKJR+ZRB/G30FKrSFqSysSYKtm0sQWf8PkLNlVA
-	 EaY1AJEW+52eWzF9H8yCr2WLtWk94m5XCFHUW8Yg=
-Message-ID: <ed98be50-38fd-4673-ac44-88acd8c61a19@arm.com>
-Date: Wed, 2 Dec 2026 16:35:10 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFqbr4xV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B40AB1F00893;
+	Wed,  2 Dec 2026 16:41:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796229693;
+	bh=iDYpKlDUtrIRjdoz9TLmAhDG+b9d+SN+tsagbMa11VE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XFqbr4xVj2pg5nPG6onTFHYGwL3fB1Z7s8JFVoG6kxHQW9pnjlH2HPvd2dOl1dweq
+	 1joMgAXzsjSmsudHBmFV/mQ8UKCenlypcY7MnM5wuXMmDlj3Yk5O55hFjnwG9zKV6E
+	 euUwpPPs9EU4gWDc4PoNFXdKxpkatQnuQtskpqSdntdym+RhUA1XdJ4AzMK6h9BhsB
+	 gKYR1b7/D5JusNDR9Q1w6axVTuBBLNOzWkQ7C09Y+jxwiOfMEvBoccH02JYAqih+cu
+	 90B3q5I0olxf90VC54nMnJf9GvADthk1V7lkvqJ34ZbhrQceGsbpcYcoaJwRfJk7FD
+	 bOG/9dI7BcyPw==
+Date: Wed, 2 Dec 2026 10:41:30 -0600
+From: Rob Herring <robh@kernel.org>
+To: 1579567540@qq.com, Linus Walleij <linusw@kernel.org>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Elaine Zhang <zhangqing@rock-chips.com>, Lee Jones <lee@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Richard Cochran <richardcochran@gmail.com>,
+	Ulf Hansson <ulfh@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Jisheng Zhang <jszhang@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	David Wu <david.wu@rock-chips.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Jaehoon Chung <jh80.chung@samsung.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>, linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev, linux-gpio@vger.kernel.org,
+	netdev@vger.kernel.org, linux-pm@vger.kernel.org,
+	linux-i2c@vger.kernel.org, linux-serial@vger.kernel.org,
+	linux-mmc@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+	linux-phy@lists.infradead.org, linux-usb@vger.kernel.org
+Subject: Re: [PATCH 08/27] pinctrl: rockchip: Add RK3572 support
+Message-ID: <20261202164130.GA3326332-robh@kernel.org>
+References: <20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com>
+ <20261022-add-board-ok3572-c-v1-8-0b0fd85a31ee@qq.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -53,88 +92,30 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] cpufreq: Keep global boost enabled after partial
- enable
-To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>, rafael@kernel.org,
- viresh.kumar@linaro.org
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
- zhongqiu.han@oss.qualcomm.com, ananthu.cv@oss.qualcomm.com,
- pierre.gondois@arm.com, zhangpengjie2@huawei.com, zhenglifeng1@huawei.com,
- zhanjie9@hisilicon.com
-References: <20261201023001.1131130-1-jiangtianfeng@linux.alibaba.com>
- <20261201023001.1131130-3-jiangtianfeng@linux.alibaba.com>
-From: Christian Loehle <christian.loehle@arm.com>
-Content-Language: en-US
-In-Reply-To: <20261201023001.1131130-3-jiangtianfeng@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261022-add-board-ok3572-c-v1-8-0b0fd85a31ee@qq.com>
 
-On 12/1/26 02:30, Jiangtian Feng wrote:
-> When global boost is enabled from the disabled state, a failure after
-> one or more policies have been updated successfully currently restores
-> the global flag to 0 without rolling back those policies. This leaves
-> them locally enabled, with their boost-related driver/QoS updates
-> retained, while the global flag rejects per-policy sysfs writes.
+On Thu, Oct 22, 2026 at 12:11:05AM +0800, Cunhao Lu via B4 Relay wrote:
+> From: Cunhao Lu <1579567540@qq.com>
 > 
-> Keep the global flag enabled if at least one policy_set_boost() call
-> succeeded, while preserving the existing error return path. Global
-> boost = 1 grants permission to boost; it does not require every policy
-> to have boost enabled. The mixed per-policy state is therefore valid
-> and individual policies remain accessible through per-policy sysfs.
+> Support RK3572 pinmux, bias, drive-strength, and Schmitt controls.
+> Enable input buffers during mux changes for the RGMII receive clocks.
 > 
-> Restore the previous global state on disable and when no policy was
-> enabled successfully. After a partial enable, keep global boost enabled
-> so users can repair individual policies through sysfs. Do not roll back
-> earlier policy updates.
-> 
-> Qoder, an AI coding assistant, helped analyze the issue, develop the fix
-> and state matrix, and draft this description.
-> 
-> Fixes: 218a06a79d9a ("cpufreq: Support per-policy performance boost")
-> Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-> Reviewed-by: Pengjie Zhang <zhangpengjie2@huawei.com>
-> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+> Signed-off-by: Cunhao Lu <1579567540@qq.com>
 > ---
->  drivers/cpufreq/cpufreq.c | 12 +++++++++---
->  1 file changed, 9 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-> index e97838e40a54..d998ea0ed43c 100644
-> --- a/drivers/cpufreq/cpufreq.c
-> +++ b/drivers/cpufreq/cpufreq.c
-> @@ -2887,6 +2887,7 @@ static int cpufreq_boost_trigger_state(int state)
->  	struct cpufreq_policy *policy;
->  	unsigned long flags;
->  	bool boost_enabled;
-> +	bool policy_success = false;
->  	int ret = 0;
->  
->  	guard(mutex)(&cpufreq_boost_mutex);
-> @@ -2911,6 +2912,8 @@ static int cpufreq_boost_trigger_state(int state)
->  		ret = policy_set_boost(policy, state);
->  		if (unlikely(ret))
->  			break;
-> +
-> +		policy_success = true;
->  	}
->  
->  	cpus_read_unlock();
-> @@ -2918,9 +2921,12 @@ static int cpufreq_boost_trigger_state(int state)
->  	if (likely(!ret))
->  		return 0;
->  
-> -	write_lock_irqsave(&cpufreq_driver_lock, flags);
-> -	cpufreq_driver->boost_enabled = boost_enabled;
-> -	write_unlock_irqrestore(&cpufreq_driver_lock, flags);
-> +	/* On failure, restore old state unless partial enable needs local repair. */
-> +	if (!state || !policy_success) {
-> +		write_lock_irqsave(&cpufreq_driver_lock, flags);
-> +		cpufreq_driver->boost_enabled = boost_enabled;
-> +		write_unlock_irqrestore(&cpufreq_driver_lock, flags);
-> +	}
->  
->  	pr_err("%s: Cannot %s BOOST\n",
->  	       __func__, str_enable_disable(state));
+>  drivers/pinctrl/pinctrl-rockchip.c | 230 ++++++++++++++++++++++++++++++++++++-
+>  drivers/pinctrl/pinctrl-rockchip.h |   1 +
+>  2 files changed, 230 insertions(+), 1 deletion(-)
 
-Reviewed-by: Christian Loehle <christian.loehle@arm.com>
+
+> @@ -4296,6 +4503,7 @@ static const struct pinconf_ops rockchip_pinconf_ops = {
+>  
+>  static const struct of_device_id rockchip_bank_match[] = {
+>  	{ .compatible = "rockchip,gpio-bank" },
+> +	{ .compatible = "rockchip,rk3572-gpio-bank" },
+
+This now warns as undocumented in linux-next because the GPIO binding 
+change has not been picked up.
+
+Rob
