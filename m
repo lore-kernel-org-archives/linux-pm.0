@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796314428;
-	b=OHqu+LmhpscTGF+O3A0istliRsffFjfmtbUWWmBGF8mLgy8spzo/lehZLUaTBseDPJt5
-	 bShSINuYQe/oVh3PZtISBDdPh2h5Zvh3GYqeDIuy6MVMJ4LMBqymlV3S9WrLskkJiNNFO
-	 V0ax6qWg1yqdzLGR2QQ1sVsvXmR3PjjsTk0J4nl49Tt6FFUnFjBiOVRiE5e5lxl+Nhtkp
-	 cj/N+CUqFVy2M1EzPWF03r8dSDpfCPy9wRGvlrWHPYsa0BqlwqCHsbZVx/gF4XSCEbtMp
-	 4+7/CFDWOfHeK2V7FN2yMVf52xuBmOYSdpmGGFTGNiNVdcQSGWEYT/eGR4LUP06UIwg==
+	t=1796314434;
+	b=aywXDE2UFxY56N2V2hI4LImWmRVdnyi3tafSNFtsIbWB2h6YaFijTt/6w9A2p82ccBlB
+	 sIOgASKlOc6sOAeXEtk7swTTEO07XYS5nT8jNN8ei7FZXEy75HNZzxypm5tpo8EBQAu8R
+	 IWp4QdX0CDPGxTgraTC1fKVufovQy0nbXcke8cbLGd9+GDzP1R8C2HdKfJRBMql9WPjvv
+	 0b6kk33BzaMsMzuOP4S6CDNWNXgxL4cHt+R2ThPZyVP48IXYdKJp8kXpnuA+EHrvs0G9V
+	 q7mJvpt65iGm2pSUqouZYqLLHjsKMllCtz6d5h6UZ8yiXKOY9ERKoxloPwvR5s4KoBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796314428;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314434;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=k5LFKhNfX1/Ty7EZQs6OPv0Z+VgGeBGBNSUI17UpwcA=;
-	b=FnzitCFTwPYs6ZIuHzYnJI2F5QT5gJtKJOBVtykMLxpPVEwnRRcXnisQJMfp/VT/F0Oz
-	 e1NujRljRrcv/qJOmOrYIXY5v2EAAhLWsRMxqOM/LUOm0uhlk1Goymq7hNrCQagYgNDly
-	 HDtGcZp3ojnci118uS4ku7OebaKkogx3BOT7yGR4zIh68JPNalEpQdjO1TAmJ/y1aqKFH
-	 e7efskGbCX2HYvnQP2bQ3ZQz6G2Zr1DrVpMF7m+t/ClVIrRh/oSMLB69ynuzygt4eZeJC
-	 /LfSuHJEzq5iwgBxGLojfT3zZfmGwT4HDJKGxHYbCeQGep9T3Mkn3fOWG5d9or9Gk9g==
+	bh=ucj+ts67Cihuve9meu4ST0ceQ/NDdqVzvOB2vx7kTqs=;
+	b=PRWjPtMycxUT+3kM31yADP2enmYkwQSLLebKrk848dKKvkM1reRWKN759eiJDm3TGveO
+	 9Nqa0kuRch9ZyUyxG/93lRfHbWs+kfpTLXKX3xcfwDZ5JqzU6Cw/fEa/N56n+cjcP77TM
+	 74gCpX4mLJVFB9t7GvaF9xSUxC3Btl/mCqjW4MpXhvp4B0pcyy5EkXx91E1tDFEHdLPM+
+	 rRiEmb2THRghhnMSSlH1VYYxXyFEEImZjZrsly3bFkYxBV2XugHDycqJWzwKQ8+N7WvRp
+	 2l8qxXXtDCE2V9osqSC9GKjy7pkBUGrXT9XAWyL52TlD+d7APdJBp5Ex7H6rwwdZM5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DdjZQWax;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IMaSEKRq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 112A7606A32D;
-	Thu,  3 Dec 2026 16:13:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43E73606A322;
+	Thu,  3 Dec 2026 16:13:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DdjZQWax
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 429BB1F0092C;
-	Thu,  3 Dec 2026 16:13:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IMaSEKRq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FE371F00893;
+	Thu,  3 Dec 2026 16:13:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796314427;
-	bh=k5LFKhNfX1/Ty7EZQs6OPv0Z+VgGeBGBNSUI17UpwcA=;
+	s=k20260515; t=1796314434;
+	bh=ucj+ts67Cihuve9meu4ST0ceQ/NDdqVzvOB2vx7kTqs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DdjZQWaxOCpebFTY4Ie4ddkZpYGd6T+mGbm3kMJ1NiOgAZLEop+sdsR5HcF/F7uVI
-	 2PksEfC+qI23xW0+iqidytK2VYONQKSudIl4DqYh7COVPRRqsq+D1YAnbaUJrK/F0i
-	 PwaxXVFxZphfPpX+Mnj2DEBf4jy8cmgdypkV521kgZ/CWU2l35V4dcqv/EyQ/BL1rn
-	 8PiX9HC5B1fdbMXcBr2ztfvnUuuRNkV7+TbOkoxCFqHtHYD8Nwp+OHUJ/rH2zK6Xfl
-	 vb7NwBbdjqp8tuPLcpGoZdaNYcvOmno7cQL+eT/TknVUxS698+ClavJW9lFqjvB+tb
-	 kS48ypKVokdnA==
+	b=IMaSEKRqXLy2IX1vROjLscLj1iNVmjpRpJn7I/khmjp6ldzi3Nv2mZTsa+YDGLRhD
+	 6ftUwk1yYgxndcZR7xp6HA2Cjk7fVSC9xeGA1NlWkaZucbeGZwRiEehoghONbFB+XJ
+	 sz0zr50CDnrtUlu7uRx61uRvtpvTvBSy4rtsL+tZlsIxfv9j8xpm4YH2fghchxOHmm
+	 2FccCz16leksrxBHPIiCSy5KH0WSEQmWsTpy//GBKXL5cexyx5Djblexq+OPV9vKmN
+	 vwnYVqo5or+xhEOoRCMq2g9Dp6iX5U5oEuBkj2zbzRFfqv2Vs1SeG3r5IBO9tDdDgX
+	 D84jA2ie9uBXw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
+	Linus Walleij <linusw@kernel.org>,
 	Sebastian Reichel <sre@kernel.org>,
-	Xu Rao <raoxu@uniontech.com>,
-	Lars-Peter Clausen <lars@metafoo.de>,
-	Ladislav Michl <ladis@linux-mips.org>,
+	Johan Palsson <johan.palsson@stericsson.com>,
+	Karl Komierowski <karl.komierowski@stericsson.com>,
+	Arun R Murthy <arun.murthy@stericsson.com>,
+	Anton Vorontsov <anton.vorontsov@linaro.org>,
 	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
 Cc: stable@vger.kernel.org
-Subject: [PATCH 04/10] power: supply: gpio-charger: Avoid printing uninitialised chargetype
-Date: Thu,  3 Dec 2026 16:12:25 +0000
-Message-ID: <20261203161316.319090-5-lee@kernel.org>
+Subject: [PATCH 05/10] power: supply: ab8500_btemp: Remove unused global device list
+Date: Thu,  3 Dec 2026 16:12:26 +0000
+Message-ID: <20261203161316.319090-6-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <20261203161316.319090-1-lee@kernel.org>
 References: <20261203161316.319090-1-lee@kernel.org>
@@ -65,36 +67,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In gpio_charger_get_type(), dev_warn() sits outside the
-device_property_read_string() block.  When the optional "charger-type"
-property is absent, chargetype remains an uninitialised stack pointer
-that is dereferenced by dev_warn().
+ab8500_btemp_probe() links the devm-allocated device structure into the
+static ab8500_btemp_list without ever removing it on probe failure or
+unbind.  A subsequent rebind traverses the freed list node and corrupts
+memory.
 
-Move dev_warn() inside the device_property_read_string() block so it
-only runs when a string property was actually read.
+Since ab8500_btemp_list has had no readers since BATCTRL thermal mode
+was removed, delete the unused list and its node field altogether.
 
-Fixes: d47c1e4b2f51 ("power: supply: gpio-charger: Remove pdata from gpio_charger")
-Closes: https://sashiko.dev/#/bug/linux-9f95ca8d-6d98-4727-935c-a5139913274e
+Fixes: 1f855824757e ("ab8500-btemp: AB8500 battery temperature driver")
+Closes: https://sashiko.dev/#/bug/linux-1b556e1a-3976-4c4b-a368-b92b6f64cc8b
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/power/supply/gpio-charger.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/power/supply/ab8500_btemp.c | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/drivers/power/supply/gpio-charger.c b/drivers/power/supply/gpio-charger.c
-index 647f5bde38c7..684dba7b6fbe 100644
---- a/drivers/power/supply/gpio-charger.c
-+++ b/drivers/power/supply/gpio-charger.c
-@@ -176,8 +176,8 @@ static enum power_supply_type gpio_charger_get_type(struct device *dev)
- 			return POWER_SUPPLY_TYPE_USB;
- 		if (!strcmp("usb-aca", chargetype))
- 			return POWER_SUPPLY_TYPE_USB;
-+		dev_warn(dev, "unknown charger type %s\n", chargetype);
- 	}
--	dev_warn(dev, "unknown charger type %s\n", chargetype);
+diff --git a/drivers/power/supply/ab8500_btemp.c b/drivers/power/supply/ab8500_btemp.c
+index 1e11bbe3baaf..5dfee700d65c 100644
+--- a/drivers/power/supply/ab8500_btemp.c
++++ b/drivers/power/supply/ab8500_btemp.c
+@@ -76,7 +76,6 @@ struct ab8500_btemp_ranges {
+ /**
+  * struct ab8500_btemp - ab8500 BTEMP device information
+  * @dev:		Pointer to the structure device
+- * @node:		List of AB8500 BTEMPs, hence prepared for reentrance
+  * @curr_source:	What current source we use, in uA
+  * @bat_temp:		Dispatched battery temperature in degree Celsius
+  * @prev_bat_temp	Last measured battery temperature in degree Celsius
+@@ -94,7 +93,6 @@ struct ab8500_btemp_ranges {
+  */
+ struct ab8500_btemp {
+ 	struct device *dev;
+-	struct list_head node;
+ 	int curr_source;
+ 	int bat_temp;
+ 	int prev_bat_temp;
+@@ -118,8 +116,6 @@ static enum power_supply_property ab8500_btemp_props[] = {
+ 	POWER_SUPPLY_PROP_TEMP,
+ };
  
- 	return POWER_SUPPLY_TYPE_UNKNOWN;
+-static LIST_HEAD(ab8500_btemp_list);
+-
+ /**
+  * ab8500_btemp_batctrl_volt_to_res() - convert batctrl voltage to resistance
+  * @di:		pointer to the ab8500_btemp structure
+@@ -787,8 +783,6 @@ static int ab8500_btemp_probe(struct platform_device *pdev)
+ 
+ 	platform_set_drvdata(pdev, di);
+ 
+-	list_add_tail(&di->node, &ab8500_btemp_list);
+-
+ 	return component_add(dev, &ab8500_btemp_component_ops);
  }
+ 
 -- 
 2.56.1.911.g883d8bcb20-goog
 
