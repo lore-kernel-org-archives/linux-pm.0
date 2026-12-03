@@ -1,45 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307854;
-	b=UWImYMZAA80vqfCKp4HvKAvO0gfVGrzZcJJFdZdiw3NO/PFkt3MlAwdFS/3KM4QR+Wpk
-	 AuJWHqNZ3KqT7SB/X0bGNUpCneTkQmKW2NUhSvobs7sYugS8qwJmKlRHa+gzNFJfjHWgi
-	 wlUzyTzKsgJ50HsTuF7RvMmQFXzPaulqCS4pV1/TJI4uOwHDN2AvAKa/YfUTYrEWSnSo4
-	 aB1Pbs0QRuTqKM6eVLNqjs2/oByFtdDCQfzP2EksqWl2XodNBQN1imwACHjPVmT+gq9hO
-	 f6PESEKwVDxemx30BGOs0vbaA6rUbmbhWAVrUnOEE9JVW20EKXptMjXA0CI/Wo1utuw==
+	t=1796308156;
+	b=elWPXRcSG/mU+63MRnAHcsmvE9YiS4yWrzBSv3NxRR/N8N3eIirlWD0oBukP/yNFYV6k
+	 oHEYHEFZc5z9ZCDExGsAwxifTXRYT05XhkGK54GUz67LeWGfPhEvYi9F4tOLAbdSvNyKK
+	 3Bp3vyQe8QpUgYahImyF0r4da+jeNsHqYMX9tsP+ZtWCJYa2RDxgYsVlrFWC4jzcVu+OZ
+	 cntCWIpJQsb6SPbimAyOLNLLrw9WHzlWZh/Eq+ki4WCykVKnkbcMooLmPE4ZPP9xBWLTC
+	 +m4Il7FgnfBbn6LnswaV4beWbHkH0E3iDX7F05qK73pdMV7FqFfPt7liiTmEUXf87Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307854;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=/8D4+8w/E+DmSScHobGkDqM+kQ0/WDW0i7Ia5q2QPe0=;
-	b=TDs2lUGjlq+ZLzoAODAngNy9vfucRneNGmL2lQ8GY6493uTdF87baeuTfxIx+bmhFL6g
-	 tuxe5i7A3q6ca0CDehDHXpEDBKY8JJ80YE0ttc67wuyXcROud89qIeROcwgkflCcPgdzb
-	 GAr7yJZxLIOd0CTygJLssVoBNgYincrhpwxBGPM/rpm7JjjnKupq69oQdu1gFHH0nCEPV
-	 G7InS2H3GuAeeE8+ACXTZGF+ec+DtMc04l64M4BbxywqGUmjmX16O1X9qF/DPZtyNzLSL
-	 5p2jBWRjZeai7Hpce7p5reD4ODo/nP5IsTvVLbmG39APCdbR5VhL/fRlGYfHVoCZKtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796308156;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=Q7+JDVdtGms4MwxqjfQGPdVcYFcmn6ExrsukvEwCjtE=;
+	b=JLi3g2jQUgv/ZAZxZhXLQdqACBEb7HgNX+9kHez0PiSn6iIeCHdcJTtPsSPCWQDR6mou
+	 2Cpwpsyhh/+zMv3ZEroCK4LHIubnJAtpFadiTdbCPK3rR7Fu73lQm3oVz7eyWKm+pB+G2
+	 401EqdH76MevkGHzoq6+VASQaHhz5Z1ph9y+K79kl56bRJ9ep8i186HeSNYZ/n44NfkLe
+	 xzDNnbR34bfkuWaawf1rWef0TVilLZt+KUWlL6rnyjP8vrfg2CNV2lEDxdkl72C5+SZIG
+	 f+QPUH8GdImLVVFJTSQMuvY7UiWNgITGrd5ErJFEi9smfNxCt58FRf02KsatFVmc49Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jpn1HuJS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=WUg+d3xi;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19F1A606A322;
-	Thu,  3 Dec 2026 14:24:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4D0B606A322
+	for <linux-pm@vger.kernel.org>; Thu,  3 Dec 2026 14:29:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4D0B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jpn1HuJS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE4561F00893;
-	Thu,  3 Dec 2026 14:24:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796307853;
-	bh=/8D4+8w/E+DmSScHobGkDqM+kQ0/WDW0i7Ia5q2QPe0=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Jpn1HuJS/cNS5GFxjbfswtW2G6kPtVdoYaq8HvqylDkkNCR70ebqi5MAJxVFpuIxD
-	 IRc+6qJJ0XsKSfwU1hp3Zo8ls567iBwSnuPgutO+u9F3uQ7bCNG1/kE6JFwMxe+RfP
-	 MQLy8yv84vb15qgyOprTI+UpMW2m6Pzfc0DYjfWXqYFc4q5GhUdXKAx5Y5xkn27VYl
-	 cPQMlyG8lOb4EOky1jPO3YcV5K1rzlJrhHSL0UueU0QRruN5tLXp1XeZ+htABb8fDh
-	 v0mtq87CtI8MLYr5cmfu9DwQWmOGBkzUN389++9niAX11dEIwID2ciyCA3bQEcfMRJ
-	 ME1qzU/n7RYBg==
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=WUg+d3xi
+Received: from user.localdomain (unknown [223.80.110.101])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 56fe9509a;
+	Thu, 3 Dec 2026 22:29:05 +0800 (GMT+08:00)
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+To: sre@kernel.org
+Cc: krzk@kernel.org,
+	linux-pm@vger.kernel.org
+Subject: [PATCH] power: supply: Fix potential work requeue during unregister
+Date: Thu,  3 Dec 2026 22:29:04 +0800
+Message-Id: <20261203142904.917453-1-202300460064@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -49,41 +53,48 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v2 1/3] dt-bindings: power: supply:
- samsung,s2mu005-fuel-gauge: add S2MU106
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>
-Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Kaustabh Chakraborty <kauschluss@disroot.org>, linux-pm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Yassine Oudjana <y.oudjana@protonmail.com>
-In-Reply-To: <20261128-s2mu106-fg-v2-1-2c3142e05aaf@gmail.com>
-References: <20261128-s2mu106-fg-v2-0-2c3142e05aaf@gmail.com>
- <20261128-s2mu106-fg-v2-1-2c3142e05aaf@gmail.com>
-Date: Thu, 03 Dec 2026 15:24:10 +0100
-Message-Id: <179630785007.127483.5667054817653920066.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+X-HM-Tid: 0aa23c4f141f03a2kunmd11fe6afabfb
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDT0wdVhpKQ0IYHk4YTUseGFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
+	NDTFVKS0tVS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=WUg+d3xixbaJKWYHwZcHM5srYhT7N0663gl3Fp1+tJlC/ahzZd9a3Xc4v01+h1Dj7dbGljbzy0sqRoKIS7rtYUFKs/QCdKZRpSGZoLJW1yjZ5/wPZ6DBb2FTntZouiK4uvDBMbtxzrlxe+oEu2/3srbHGuCMkWrSPQSbk4eD8s4=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=Q7+JDVdtGms4MwxqjfQGPdVcYFcmn6ExrsukvEwCjtE=;
+	h=date:mime-version:subject:message-id:from;
 
-On 2026-11-28 01:32 +0300, Adil Hüsrev Tepe wrote:
-> The fuel gauge in the Samsung S2MU106 PMIC has the same direct voltage,
-> current and state-of-charge registers as the S2MU005 one, but lacks the
-> MONOUT averaging registers, so it is not fully compatible. Add its own
-> compatible.
-> 
-> Signed-off-by: Adil Hüsrev Tepe <tadilhusrev@gmail.com>
-> ---
->  .../devicetree/bindings/power/supply/samsung,s2mu005-fuel-gauge.yaml     | 1 +
->  1 file changed, 1 insertion(+)
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+The deferred registration work calls power_supply_changed(), which queues
+changed_work. Cancelling changed_work first allows the deferred work to
+queue it again before the power supply is released.
 
-Best regards,
-Krzysztof
+Cancel the deferred registration work before cancelling changed_work.
 
+Fixes: 7f1a57fdd6cb ("power_supply: Fix possible NULL pointer dereference on early uevent")
+Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+---
+ drivers/power/supply/power_supply_core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/power_supply_core.c
+index 1cc203f2780b..5a9ae56c14d0 100644
+--- a/drivers/power/supply/power_supply_core.c
++++ b/drivers/power/supply/power_supply_core.c
+@@ -1958,8 +1958,8 @@ void power_supply_unregister(struct power_supply *psy)
+ 	scoped_guard(rwsem_write, &psy->epc_sem)
+ 		psy->removing = true;
+ 
+-	cancel_work_sync(&psy->changed_work);
+ 	cancel_delayed_work_sync(&psy->deferred_register_work);
++	cancel_work_sync(&psy->changed_work);
+ 	sysfs_remove_link(&psy->dev.kobj, "powers");
+ 	power_supply_remove_hwmon_sysfs(psy);
+ 	power_supply_remove_triggers(psy);
+
+base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 -- 
-Krzysztof Kozlowski <krzk@kernel.org>
+2.43.0
+
