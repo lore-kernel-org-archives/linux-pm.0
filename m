@@ -1,97 +1,135 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295222;
-	b=A39HbA4sOS7z7A0om5yVwkdhiPyvFIy5+poJANdFTAaHmUF7X36eIG4WdQX8EDL5WlIo
-	 fqIH5czgSD7DHiO1mPDYOd4YdZb95bRG3gEg02TYfGi/gkdFnLIdBTDMgmtXIyA55XaAd
-	 0N8ZhYWXHVx14YLW8Qhpwok4kgJ6BEgq6DPOw+RHaUQbziA7hGXDueLZQzuJnZ0ThbLvK
-	 XGEIk1+0b4j1PiMa4+bdeA0e+bE7empZejbIhnEBQW6/kCgFm956njCHIJfZbfcK2D8TR
-	 uDTeh08N1f6IayXC5RgNdkRdJhQt7tQxbv/nsswrupmxUN8dtjakBhsf5LqSxzlQd7Q==
+	t=1796295349;
+	b=mLHf0hJkwc0ZhXboOLJQpnKNZW6S2oKt+lajWsIZdyVFYOFDm60AOk+n7yBHDigl5eJY
+	 ywCDvmZ5TASIXuW9I68nEsidZty7xX0osQiKs/DejnQwEwK4mKGxHc08OjeOjlStvCnnJ
+	 4FHOcS/pPMNSIqbe+z7Xf1cgG2lSp8XVO5AssZQFJFjEMeOSIVcamzP0DpVLYrzgsQ3Qg
+	 KFHKcO984SueRq/OxYgkH4yI9vEJN9Wu3POh+nPeEO76a04qdo+L6LpK36Jk0do5+af73
+	 P7JMwSwpjlbT/rUHZyyJyHge0YFnimy/W2C0RnLDnHH9bd4DzqAAA45Le/vy7jP8nAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295222;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=e5Puiokyf9kESS5YbFlCFsEkM7YjBjNT0Cm/4Ki7Wic=;
-	b=jg1VJAqEEtEJ/28FwL1eqye6OQKhzUYEp5g1WNHgwJE7AYjisz+QaVxo/Nb08TPI67OL
-	 W1hIqfDs+CJDRlC+keOWAYzzCWNYWbrHyrt/zb2o4kX3Nt8cW/+6nU2kdeiwKt5xDB1J6
-	 3akoow1cWo6Azvqooy4GULI/0/C1f6Fw9MUfQDP5G/0nn8woxljnO0qMGamVUgiWvmPvX
-	 4CArV32iFGfBZwPsUe48o1cxoKL9tEZBotFCv97CKRlsk5Y3OEk8cBjCj/Kq/WvW1sp8C
-	 o5tkytp5nlpS7f4lSqUKEAK6Wb4/BFZ7DCt7QMC/vDCPRXBd7vDlDqAybzbUcFcbxLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295349;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Spam-Level:
+	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:
+	 X-Spam-Score;
+	bh=Zldtz3sEpxzmQ28ssQojWLM/ctJe4nKSxHD1ap6aTHI=;
+	b=hKgXbvkWz1j9vYa2kmtQDYHd7KhLXUu6bB/0NKa54ICRnYTz8b2Z2c1z0A+I67IPAVlZ
+	 If6RmfRcj2GZXmcboILhWKR6Kl9mAIbsZFcbGns4saN9Cg4O5hh2Egnh/XzVWFsm7Yfui
+	 azW7/P5XOfFI+eeou85eUkpZgQ78D+5avxGa0VzJzZ9qy54rbGFR+j5TpwrErxtUwhXoG
+	 fZbdfILxmMMsATFuZfzXOzmwysIysnbMBTciWU444ZJybIPW2HDtJ3QjwlhOzikPvdV/M
+	 djVfXKNWxZNsClOJ2/BuLjLXburdxz4xkUdmimlTl57czRvx4IBKR+lpkBlFwWZNrew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=E7sxWDdO;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=SdgEcXbJ;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=OUU01L6d;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=SdgEcXbJ;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=OUU01L6d;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03FE1606A686
-	for <linux-pm@vger.kernel.org>; Thu,  3 Dec 2026 10:53:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03FE1606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8CD2606A322
+	for <linux-pm@vger.kernel.org>; Thu,  3 Dec 2026 10:55:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8CD2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=E7sxWDdO
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-3282db206d3so2552812eec.0
-        for <linux-pm@vger.kernel.org>; Thu, 03 Dec 2026 02:53:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796295221; x=1796900021; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=e5Puiokyf9kESS5YbFlCFsEkM7YjBjNT0Cm/4Ki7Wic=;
-        b=E7sxWDdOih5YZ+pDTR+25T0UxxBshiX4YNpPCk+Ns7/7NEpczNq9qYbdqlixyW7hDJ
-         2xZor2bLaKh/jrQyOi8f55/NR4kkpqEXK7rNpW0tlMF36Nf993EfIcgwrWNl++zZIq4Z
-         HhSpxDKLODf2lflzXeVTMfNHdvm7Qwg/9q+WDf0oAPEIkg58vJ9Ms2cXQEARE8YHIzZT
-         xf+ftCkcDXl+5S56IyRTPPiAG8YeVZ9Y/wxkZz0N51ws0fNYgFXOjmQtdJnu1rZo6acj
-         5wmwt5m64Qu15a9CYM4nj+PiGLWC6IGCP1hJpf1HZAZTyeE7hCIpRqjs+Jce6FFFhcRN
-         tdQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796295221; x=1796900021;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e5Puiokyf9kESS5YbFlCFsEkM7YjBjNT0Cm/4Ki7Wic=;
-        b=YDOqPfsJIRSXBFZ9xmgPa9clhoaNCT0wPpQpk2dj/G1iXUMF8KkOyGZAbgVhibg/2S
-         jtKvFDkhH3IRGxkaBG2Cz7tTFBKcapwOFxthyX8klEFJ32elAS6JBIy4hnGZ2O3qj5sK
-         8Z8XdayE+ZgzBOwZXXYFIiPh4i5Y4P4lVSCTP4Z+0WeoYtqXRAwVtRphMIGbtrj1GE/a
-         8ykQEYGYi60hMRswZSym7ciceYZ0I/F4Z1P2F4Z5HQC/A2oI04goVjoyw66VHQRClh0k
-         N8TKIczDtltjex7xEsukVqyncxJqgCYlocqOIOviTx+4HSN7AyYwC50TYHMaF7z6lK+c
-         YbkA==
-X-Forwarded-Encrypted: i=1; AL+hErHN409zVTBMCM/uLsriL+5j+t8yVFmzZ5nmy6u1MOwbtjQiEC+62ZM4Cu8opCVcj/BDl6tCytsL0Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+OytNPa3WRhabYCKI1WYnwCvbnSi+HuGFATblR8y+pc7tIsxeB
-	MwJ0C+I6GJmuxQ5Jw7xYLIkrEPQ/TX7P0c8AWFsLpibPLs+FiAABRnHlKtXoRqQazbc=
-X-Gm-Gg: AZFdTZfsvXRlUFrHsC1C5eRlwzwlA/DkkYZPgmQ8QD70Bhxd7thDZ/VL4YB7fWDByZF
-	AmUup7YRf+QWIsRxUtHpIjeLVpG2bVfR7jNhGhABcN3atJA2jckXUwDYTn2ZB/7ecQh9b6+KHaa
-	+irDB4+Jt4yQCPp1AF2GZeZo7k5arrx9tU8IzMFwb98IHeTULQ8YN1o92dmWU1MBqr9abzp36oq
-	0mazlw44oPzkyKUZzV9sY0puMOl5+DJxKX6XJmlY0vAe1F5Z2xYq1nCyDTy4bGE3kMICgC0T0Is
-	25aLLPzx9s6kXsLUAjp1pigkDC0sc5toJNFZUSKOT4tNn+ktIF2uyN0HR+QLK5uNwZQxTr5QQLp
-	sWtkZofyxypRvDb5ilTfnBEWKiadDj6osAnMqMk5dzcusCp8emhYa2QBMBiE3sWizfH8TwRTjC7
-	kOJrsPZWJ3vR4wJBR8Ot6va8jXBs2DMLBaekj+GwwuetEoBzfzSwrANGtoKoTu6X7Yina7jjtFM
-	+BT68EOU4mGpfnvZpuu48NQqK7Xmr8VVa+g579AVGaM+YgLl3t6Rqt9J0mRIdKbA8D+sB8eygpn
-	ws59oHzyJMkMmCynGcyDD6k9nqJa
-X-Received: by 2002:a05:7301:18aa:b0:386:a0cc:b97d with SMTP id 5a478bee46e88-386a0ccbd2fmr37793874eec.4.1796295220839;
-        Thu, 03 Dec 2026 02:53:40 -0800 (PST)
-Received: from localhost ([122.172.83.31])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386992b404bsm110345382eec.1.2026.12.03.02.53.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 02:53:40 -0800 (PST)
-Date: Thu, 3 Dec 2026 16:23:37 +0530
-From: Viresh Kumar <viresh.kumar@linaro.org>
-To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Cc: rafael@kernel.org, linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, zhongqiu.han@oss.qualcomm.com,
-	christian.loehle@arm.com, ananthu.cv@oss.qualcomm.com,
-	pierre.gondois@arm.com, zhangpengjie2@huawei.com,
-	zhenglifeng1@huawei.com, zhanjie9@hisilicon.com
-Subject: Re: [PATCH 2/2] cpufreq: Keep global boost enabled after partial
- enable
-Message-ID: <axFKMdliDVkbXG6b@vireshk-B250M-D3H>
-References: <20261201023001.1131130-1-jiangtianfeng@linux.alibaba.com>
- <20261201023001.1131130-3-jiangtianfeng@linux.alibaba.com>
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=SdgEcXbJ;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=OUU01L6d;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=SdgEcXbJ;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=OUU01L6d
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 575C92214F;
+	Thu,  3 Dec 2026 10:55:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796295332; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Zldtz3sEpxzmQ28ssQojWLM/ctJe4nKSxHD1ap6aTHI=;
+	b=SdgEcXbJaEI7mhE2rHLtDo/krFbkGiuAMLV3NzII4+H6cSjT6ZnLSRE/Df2cFqiXk6K2Td
+	N8xjsysNRejkYqpNQIkjnEay9sUo2xd/7sn5WwsyLp1b4PpzDjFcJ4lKJ4G9WybKYgQcTt
+	ygtIxHn2x0TP27aDSlfVPNn92FlNsJo=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796295332;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Zldtz3sEpxzmQ28ssQojWLM/ctJe4nKSxHD1ap6aTHI=;
+	b=OUU01L6dZpm68ub8icS/qgF2Bg3Ohkq+AENrx04zm9dL9tgt+cPpAkQzQ5OVYJT2+jXGyP
+	80hshVnRI+3ROyBw==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=SdgEcXbJ;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=OUU01L6d
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796295332; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Zldtz3sEpxzmQ28ssQojWLM/ctJe4nKSxHD1ap6aTHI=;
+	b=SdgEcXbJaEI7mhE2rHLtDo/krFbkGiuAMLV3NzII4+H6cSjT6ZnLSRE/Df2cFqiXk6K2Td
+	N8xjsysNRejkYqpNQIkjnEay9sUo2xd/7sn5WwsyLp1b4PpzDjFcJ4lKJ4G9WybKYgQcTt
+	ygtIxHn2x0TP27aDSlfVPNn92FlNsJo=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796295332;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Zldtz3sEpxzmQ28ssQojWLM/ctJe4nKSxHD1ap6aTHI=;
+	b=OUU01L6dZpm68ub8icS/qgF2Bg3Ohkq+AENrx04zm9dL9tgt+cPpAkQzQ5OVYJT2+jXGyP
+	80hshVnRI+3ROyBw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B10CD134F6;
+	Thu,  3 Dec 2026 10:55:31 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id 7Yd3H6NKEWuAPAAAD6G6ig
+	(envelope-from <pvorel@suse.cz>); Thu, 03 Dec 2026 10:55:31 +0000
+From: Petr Vorel <pvorel@suse.cz>
+To: sreeshankar0910@gmail.com
+Cc: abelvesa@kernel.org,
+	amitk@kernel.org,
+	andersson@kernel.org,
+	bmasney+clk@redhat.com,
+	conor+dt@kernel.org,
+	daniel.lezcano@kernel.org,
+	devicetree@vger.kernel.org,
+	jbrunet+clk@baylibre.com,
+	konradybcio@kernel.org,
+	krzk+dt@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux@gurudas.dev,
+	lukasz.luba@arm.com,
+	mani@kernel.org,
+	rafael@kernel.org,
+	robh@kernel.org,
+	robimarko@gmail.com,
+	rui.zhang@intel.com,
+	sboyd@kernel.org,
+	thara.gopinath@gmail.com,
+	viresh.kumar@linaro.org,
+	Petr Vorel <pvorel@suse.cz>
+Subject: [PATCH v17 4/8] dt-bindings: thermal: lmh: Document SM7250 LMh
+Date: Thu,  3 Dec 2026 11:55:28 +0100
+Message-ID: <20261203105528.226068-1-pvorel@suse.cz>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201-sm7250-v17-4-1477c54422e1@gmail.com>
+References: <20261201-sm7250-v17-4-1477c54422e1@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -101,56 +139,63 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201023001.1131130-3-jiangtianfeng@linux.alibaba.com>
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 575C92214F
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-10.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
+	R_MISSING_CHARSET(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[26];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_TO(0.00)[gmail.com];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	FREEMAIL_CC(0.00)[kernel.org,redhat.com,vger.kernel.org,baylibre.com,gurudas.dev,arm.com,gmail.com,intel.com,linaro.org,suse.cz];
+	RCVD_TLS_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:dkim,suse.cz:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo];
+	TAGGED_RCPT(0.00)[clk,dt];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com]
+X-Spam-Score: -10.51
 
-On 01-12-26, 10:30, Jiangtian Feng wrote:
-> +++ b/drivers/cpufreq/cpufreq.c
-> @@ -2887,6 +2887,7 @@ static int cpufreq_boost_trigger_state(int state)
->  	struct cpufreq_policy *policy;
->  	unsigned long flags;
->  	bool boost_enabled;
-> +	bool policy_success = false;
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: Sreeshankar K <sreeshankar0910@gmail.com>
+---
+ Documentation/devicetree/bindings/thermal/qcom-lmh.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-I would rather name this differently.
+diff --git a/Documentation/devicetree/bindings/thermal/qcom-lmh.yaml b/Documentation/devicetree/bindings/thermal/qcom-lmh.yaml
+index ce72347e2..e1d5cb871 100644
+--- a/Documentation/devicetree/bindings/thermal/qcom-lmh.yaml
++++ b/Documentation/devicetree/bindings/thermal/qcom-lmh.yaml
+@@ -21,6 +21,7 @@ properties:
+       - enum:
+           - qcom,sc8180x-lmh
+           - qcom,sdm845-lmh
++          - qcom,sm7250-lmh
 
-bool restore = !state;
+Obviously correct.
 
->  	int ret = 0;
->  
->  	guard(mutex)(&cpufreq_boost_mutex);
-> @@ -2911,6 +2912,8 @@ static int cpufreq_boost_trigger_state(int state)
->  		ret = policy_set_boost(policy, state);
->  		if (unlikely(ret))
->  			break;
-> +
-> +		policy_success = true;
+Reviewed-by: Petr Vorel <pvorel@suse.cz>
 
-restore = false;
-
->  	}
->  
->  	cpus_read_unlock();
-> @@ -2918,9 +2921,12 @@ static int cpufreq_boost_trigger_state(int state)
->  	if (likely(!ret))
->  		return 0;
->  
-> -	write_lock_irqsave(&cpufreq_driver_lock, flags);
-> -	cpufreq_driver->boost_enabled = boost_enabled;
-> -	write_unlock_irqrestore(&cpufreq_driver_lock, flags);
-> +	/* On failure, restore old state unless partial enable needs local repair. */
-> +	if (!state || !policy_success) {
-
-if (restore) {
-
-> +		write_lock_irqsave(&cpufreq_driver_lock, flags);
-> +		cpufreq_driver->boost_enabled = boost_enabled;
-> +		write_unlock_irqrestore(&cpufreq_driver_lock, flags);
-> +	}
->  
->  	pr_err("%s: Cannot %s BOOST\n",
->  	       __func__, str_enable_disable(state));
-
--- 
-viresh
+Kind regards,
+Petr
