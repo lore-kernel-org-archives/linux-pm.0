@@ -1,135 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295349;
-	b=mLHf0hJkwc0ZhXboOLJQpnKNZW6S2oKt+lajWsIZdyVFYOFDm60AOk+n7yBHDigl5eJY
-	 ywCDvmZ5TASIXuW9I68nEsidZty7xX0osQiKs/DejnQwEwK4mKGxHc08OjeOjlStvCnnJ
-	 4FHOcS/pPMNSIqbe+z7Xf1cgG2lSp8XVO5AssZQFJFjEMeOSIVcamzP0DpVLYrzgsQ3Qg
-	 KFHKcO984SueRq/OxYgkH4yI9vEJN9Wu3POh+nPeEO76a04qdo+L6LpK36Jk0do5+af73
-	 P7JMwSwpjlbT/rUHZyyJyHge0YFnimy/W2C0RnLDnHH9bd4DzqAAA45Le/vy7jP8nAQ==
+	t=1796295464;
+	b=DamI+noynnKW4EyLg9FfVTOj7+WoivDm63dzMI1q8/vKMbBrbGyvvwsYgl/tepiwuNCL
+	 x+UbMmecg9NTaIBXQw41ajX22XKiV9zTi7b4seqg1O2nKcZsgQ1AK2chTj98/trWf2Kav
+	 Ns+dbZRrRT+K/ihWpzhlt40Ylaox8uBW7fhTIhbvfH5KtSnX8lML+GWUVUOIX+c39lKN1
+	 lyKLw12Tp5+e1ul89FqpNT2RWw5g77gYwaGXLFCRfSqVIdSltnTuIZrw2/V334Yoxo6n8
+	 zMKr98pbud1qJR0Xv2R4eOZQYdX2iLEKxiZE9ph3bhxOp0VEeOb5lLxjWYV2yOGs6HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295349;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Spam-Level:
-	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:
-	 X-Spam-Score;
-	bh=Zldtz3sEpxzmQ28ssQojWLM/ctJe4nKSxHD1ap6aTHI=;
-	b=hKgXbvkWz1j9vYa2kmtQDYHd7KhLXUu6bB/0NKa54ICRnYTz8b2Z2c1z0A+I67IPAVlZ
-	 If6RmfRcj2GZXmcboILhWKR6Kl9mAIbsZFcbGns4saN9Cg4O5hh2Egnh/XzVWFsm7Yfui
-	 azW7/P5XOfFI+eeou85eUkpZgQ78D+5avxGa0VzJzZ9qy54rbGFR+j5TpwrErxtUwhXoG
-	 fZbdfILxmMMsATFuZfzXOzmwysIysnbMBTciWU444ZJybIPW2HDtJ3QjwlhOzikPvdV/M
-	 djVfXKNWxZNsClOJ2/BuLjLXburdxz4xkUdmimlTl57czRvx4IBKR+lpkBlFwWZNrew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295464;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=tvzmO7TQ7hBe6VPPPoXRGRYyR6S0ex5PZDBSRauRphs=;
+	b=L6SihMEjyEulyhckw1E2SfmdG8LRPdkS5vb3Uq7RZPelsz3fqgjnv215iWklJwEMSLtW
+	 ZABSnnLkITNt1nJaXcqA+njnbesnoZ66PhFRnfYmUg18VYB/YDufZVNDRfSRutu+4j22N
+	 w4f9RCS4ySMpTBtjZTM2i7U24RjgYu3S877Q8g86i73fpqV/IZVDCoHM+/PAF3WpKopOY
+	 HuiaPVd6gaYSWLPN+WeA622V5aQpNBVVWp14/5xyyScfk3kCVzmmtR4Tw06LVJTCHj9LP
+	 3S2pvoZ/kiUbVBhEAeKrccFxnXf02TMHbzfDrQdx3tZMtjfWG3umfJugdAvomOXJ31Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=SdgEcXbJ;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=OUU01L6d;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=SdgEcXbJ;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=OUU01L6d;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=XCInpdqM;
+	arc=none smtp.remote-ip=113.46.200.218
+Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8CD2606A322
-	for <linux-pm@vger.kernel.org>; Thu,  3 Dec 2026 10:55:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8CD2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D072606A322;
+	Thu,  3 Dec 2026 10:57:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D072606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=SdgEcXbJ;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=OUU01L6d;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=SdgEcXbJ;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=OUU01L6d
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 575C92214F;
-	Thu,  3 Dec 2026 10:55:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796295332; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Zldtz3sEpxzmQ28ssQojWLM/ctJe4nKSxHD1ap6aTHI=;
-	b=SdgEcXbJaEI7mhE2rHLtDo/krFbkGiuAMLV3NzII4+H6cSjT6ZnLSRE/Df2cFqiXk6K2Td
-	N8xjsysNRejkYqpNQIkjnEay9sUo2xd/7sn5WwsyLp1b4PpzDjFcJ4lKJ4G9WybKYgQcTt
-	ygtIxHn2x0TP27aDSlfVPNn92FlNsJo=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796295332;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Zldtz3sEpxzmQ28ssQojWLM/ctJe4nKSxHD1ap6aTHI=;
-	b=OUU01L6dZpm68ub8icS/qgF2Bg3Ohkq+AENrx04zm9dL9tgt+cPpAkQzQ5OVYJT2+jXGyP
-	80hshVnRI+3ROyBw==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=SdgEcXbJ;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=OUU01L6d
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796295332; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Zldtz3sEpxzmQ28ssQojWLM/ctJe4nKSxHD1ap6aTHI=;
-	b=SdgEcXbJaEI7mhE2rHLtDo/krFbkGiuAMLV3NzII4+H6cSjT6ZnLSRE/Df2cFqiXk6K2Td
-	N8xjsysNRejkYqpNQIkjnEay9sUo2xd/7sn5WwsyLp1b4PpzDjFcJ4lKJ4G9WybKYgQcTt
-	ygtIxHn2x0TP27aDSlfVPNn92FlNsJo=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796295332;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Zldtz3sEpxzmQ28ssQojWLM/ctJe4nKSxHD1ap6aTHI=;
-	b=OUU01L6dZpm68ub8icS/qgF2Bg3Ohkq+AENrx04zm9dL9tgt+cPpAkQzQ5OVYJT2+jXGyP
-	80hshVnRI+3ROyBw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B10CD134F6;
-	Thu,  3 Dec 2026 10:55:31 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 7Yd3H6NKEWuAPAAAD6G6ig
-	(envelope-from <pvorel@suse.cz>); Thu, 03 Dec 2026 10:55:31 +0000
-From: Petr Vorel <pvorel@suse.cz>
-To: sreeshankar0910@gmail.com
-Cc: abelvesa@kernel.org,
-	amitk@kernel.org,
-	andersson@kernel.org,
-	bmasney+clk@redhat.com,
-	conor+dt@kernel.org,
-	daniel.lezcano@kernel.org,
-	devicetree@vger.kernel.org,
-	jbrunet+clk@baylibre.com,
-	konradybcio@kernel.org,
-	krzk+dt@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux@gurudas.dev,
-	lukasz.luba@arm.com,
-	mani@kernel.org,
-	rafael@kernel.org,
-	robh@kernel.org,
-	robimarko@gmail.com,
-	rui.zhang@intel.com,
-	sboyd@kernel.org,
-	thara.gopinath@gmail.com,
-	viresh.kumar@linaro.org,
-	Petr Vorel <pvorel@suse.cz>
-Subject: [PATCH v17 4/8] dt-bindings: thermal: lmh: Document SM7250 LMh
-Date: Thu,  3 Dec 2026 11:55:28 +0100
-Message-ID: <20261203105528.226068-1-pvorel@suse.cz>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201-sm7250-v17-4-1477c54422e1@gmail.com>
-References: <20261201-sm7250-v17-4-1477c54422e1@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=XCInpdqM
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=tvzmO7TQ7hBe6VPPPoXRGRYyR6S0ex5PZDBSRauRphs=;
+	b=XCInpdqMs1Hlmxgwrkmt/TJTw6bPT6Pg7qwRAULCk7KmY7LIfAL6MQ1z328ysAaEVKABb9lHn
+	ERNeg5CA/h/1M0P9KCUIyBdUlz4FeeNCJ30BvrSFQfAEizs/bYsyTCdQOb0fY8P+WlGlXjipoQ8
+	xEQj9JAyLF+hoVaWi7Rn+t8=
+Received: from mail.maildlp.com (unknown [172.19.162.223])
+	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jgBPq3G6qzpStl;
+	Thu,  3 Dec 2026 18:56:15 +0800 (CST)
+Received: from kwepemr200004.china.huawei.com (unknown [7.202.195.241])
+	by mail.maildlp.com (Postfix) with ESMTPS id 25D9640561;
+	Thu,  3 Dec 2026 18:57:32 +0800 (CST)
+Received: from [10.67.121.62] (10.67.121.62) by kwepemr200004.china.huawei.com
+ (7.202.195.241) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
+ 2026 18:57:30 +0800
+Message-ID: <90326d8d-0f9c-4700-a925-02e907b0e6c0@huawei.com>
+Date: Thu, 3 Dec 2026 18:57:30 +0800
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -139,63 +62,69 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 575C92214F
-X-Spam-Level: 
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spamd-Result: default: False [-10.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	R_MISSING_CHARSET(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[26];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_TO(0.00)[gmail.com];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	FREEMAIL_CC(0.00)[kernel.org,redhat.com,vger.kernel.org,baylibre.com,gurudas.dev,arm.com,gmail.com,intel.com,linaro.org,suse.cz];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:dkim,suse.cz:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo];
-	TAGGED_RCPT(0.00)[clk,dt];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com]
-X-Spam-Score: -10.51
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] cpufreq: Allow global boost updates without active
+ capable policies
+To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>, <rafael@kernel.org>,
+	<viresh.kumar@linaro.org>
+CC: <linux-pm@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<zhongqiu.han@oss.qualcomm.com>, <christian.loehle@arm.com>,
+	<ananthu.cv@oss.qualcomm.com>, <pierre.gondois@arm.com>,
+	<zhenglifeng1@huawei.com>, <zhanjie9@hisilicon.com>
+References: <20261201023001.1131130-1-jiangtianfeng@linux.alibaba.com>
+ <20261201023001.1131130-2-jiangtianfeng@linux.alibaba.com>
+From: Pengjie Zhang <zhangpengjie2@huawei.com>
+In-Reply-To: <20261201023001.1131130-2-jiangtianfeng@linux.alibaba.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
+ kwepemr200004.china.huawei.com (7.202.195.241)
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
-Signed-off-by: Sreeshankar K <sreeshankar0910@gmail.com>
----
- Documentation/devicetree/bindings/thermal/qcom-lmh.yaml | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/devicetree/bindings/thermal/qcom-lmh.yaml b/Documentation/devicetree/bindings/thermal/qcom-lmh.yaml
-index ce72347e2..e1d5cb871 100644
---- a/Documentation/devicetree/bindings/thermal/qcom-lmh.yaml
-+++ b/Documentation/devicetree/bindings/thermal/qcom-lmh.yaml
-@@ -21,6 +21,7 @@ properties:
-       - enum:
-           - qcom,sc8180x-lmh
-           - qcom,sdm845-lmh
-+          - qcom,sm7250-lmh
+On 12/1/2026 10:30 AM, Jiangtian Feng wrote:
+> Global boost grants permission to use boost; it does not require boost to
+> be active on every policy. Saving that permission should not depend on at
+> least one boost-capable policy being active when the global knob is
+> written.
+>
+> Since commit 77cf053b041f ("cpufreq: Return -EOPNOTSUPP if no policy
+> supports boost"), cpufreq_boost_trigger_state() returns -EOPNOTSUPP when
+> the active-policy loop has no boost-capable policy, and store_boost() maps
+> that error to -EINVAL for the global sysfs write. Besides rejecting an
+> otherwise valid preconfiguration, this prevents users from disabling boost
+> before a capable policy becomes active when a driver starts with boost
+> enabled by default.
+>
+> Initialize ret to 0 so the no-active-capable-policy case saves the
+> requested global state and returns success. Continue to call
+> policy_set_boost() for every active, boost-capable policy and preserve
+> all real callback failures. This intentionally changes the no-policy
+> result introduced by 77cf053b041f.
+>
+> Link: https://lore.kernel.org/all/467b9ef5-1fc3-4771-9895-363e815670c7@huawei.com/
+>
+> Qoder, an AI coding assistant, helped analyze the default-enabled case,
+> review the active-policy/error semantics and draft this change and
+> description. Runtime hardware and hotplug behavior remain subject to
+> final review and validation.
+>
+> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+> ---
+>   drivers/cpufreq/cpufreq.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
+> index 4332cb114070..e97838e40a54 100644
+> --- a/drivers/cpufreq/cpufreq.c
+> +++ b/drivers/cpufreq/cpufreq.c
+> @@ -2887,7 +2887,7 @@ static int cpufreq_boost_trigger_state(int state)
+>   	struct cpufreq_policy *policy;
+>   	unsigned long flags;
+>   	bool boost_enabled;
+> -	int ret = -EOPNOTSUPP;
+> +	int ret = 0;
+>   
+>   	guard(mutex)(&cpufreq_boost_mutex);
+>   
 
-Obviously correct.
-
-Reviewed-by: Petr Vorel <pvorel@suse.cz>
-
-Kind regards,
-Petr
+Reviewed-by: Pengjie Zhang<zhangpengjie2@huawei.com>
