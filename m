@@ -1,91 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796268244;
-	b=rj0oH26EvPZFa18Cwf3mwkf1BE4DzUR5lIe8P9pnDfXvdhOKnqpLDgqCeHMyXaEyVjFf
-	 ZiwoXPzu05QawlItYWBguyXpIuZ7ixQqFYA79e35m1Ql1mhkbNEAXMQn6o5OXI++ZR2Mv
-	 p0whW0kdrGYqVUUqwP4uOPm0q6WNDxlX/MjHkRp5mj4/Vnl+XAATpp6Le7DWKRrhi1t4y
-	 YwV8Gz4DJXEDVUhmU/eAYf/AOGS5tVFvzlILkiI883kb7OjLsxWGwAgc7ZQRvKDw+SbOZ
-	 sPbtejBRbAeO0kTrg1KJTAQqmig1k+Zyh0Ftxd0LHnNSb1UNjC6cEWGW4dzxjoxTy8w==
+	t=1796269151;
+	b=Xzzg2pasxAmRCQsHxWE94bpDG0LPa2C9zrILAJrg1fTqD2kT7sgDJlBUg8xl0wr8GQAP
+	 zgj8yB4OCoXiy8KrsG76NEw6Vby8hrbiy2D/zCIDl7RvGjCo/QaqoWhj7TFH7qPJ3VQtd
+	 SClBC08HJk/UyB5j8INNMQqsW2AybVQ5ImvYHF2av+R2QkyZTYuk2JmlS8SkhHEQ2tTB1
+	 BadC8sz6KH7jUDOAuWMnEf8VJY3n0cs5a+N10xdiOvF2XQaXodMqii+BnOOl7RFPOGRSd
+	 pNwXHALZmG6ZkR2fooIj8YECnrwnulOdk2vuDdBkNZWowArhzpIC1wr+Tr2gFs2NYWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796268244;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=9Uvz/MKerxiDKuvBadCqIYTXPHQACUCD5yfBh0U4FbE=;
-	b=dBUW+hivHaGzNd/CFUVcmJxvjJZ2jd4OmKxHYlfFWhUROcfuB3YKhBCZ7Heeu49YyTjQ
-	 zh3P9vuqjW9DBT/Vh/5WWt99x1p273iECY1qGrpJi7wrD1QvoIixqJUJnunwhDV2fLkSv
-	 henG8QUecEZrkkCzRmjM3+xxYacmwCS2j7q/orFZTwoHJ9solfmQ1o/hWYHUipBSzITya
-	 4PXWaRr4vhtMkdJ7gLBJBtu7M7legGmaZQsUM4dbbbKENth/y0Tt7fcRLPMtzhLolPmR1
-	 MhNPvjtFiVs0btGMM+KnfAkOUiHefUasL7unbFRSp3UKsSJJipiqq+k4bOCcxq3t4Mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269151;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 Content-Type:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=blEO32N6p+D18qnZp4Cbyw2MjATQb+MOP28gHLBkiM8=;
+	b=AHYxLO/4z2ha1ft5OdkNSeCewvL1qY9pxRT0kuZBszntmo/DiZAU+t7064+/GxR3COmG
+	 Iwbtp/+i4bNk7JEYnocqpN4tPQyLUoXGgUDqtpCj0dKFTssfX+S5OFrDo9TKN7MZq4V4f
+	 WdX1tjyP7zzE5rGKqIZQ0jsSYCi1Lc7ODqTBCYxssF/Y8TgrdWQvacQL10LyffnnXhvJB
+	 ONq+rtVCpmGLL1bZkm62wGjK/uUgKKUSS01D5jU4bIyAiBs+JTr5abrBoE4PRdo9SaeqX
+	 h7f1RaFRaFFVmZRJEt6Ja5Oz5J6eAHcyK6S6vkbagmL5LA8I7ZyqDdlkVjUeJc+r5SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BujF0uo4;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=iscas.ac.cn;
+	spf=pass smtp.mailfrom=iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.81
+Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0973A606A32D
-	for <linux-pm@vger.kernel.org>; Thu,  3 Dec 2026 03:24:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0973A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BujF0uo4
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cde5a7d7849so6057109a12.0
-        for <linux-pm@vger.kernel.org>; Wed, 02 Dec 2026 19:24:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796268243; x=1796873043; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9Uvz/MKerxiDKuvBadCqIYTXPHQACUCD5yfBh0U4FbE=;
-        b=BujF0uo4hjG/vlyH6l+PNatlufwORdXKj3ZAg9HX+seRd3vGg7rMAYFrmPyfoJItp4
-         qIpCGt68Mx/IpqPQNKhuV1l6ZQpsi1WQqp1Cmp6029jif8EWNX3i5wm5HD2sgl1ntrQ7
-         jePEC/IjjZoTemCIWP3N/a67jARbDtSeTF+EDWbaI9lKYwu23RBCQH7TuQqev6xPguZI
-         LzOzFQ8B9kBVWHWWvwb5KmAq87GZSoUEdpIQ7dHqAp7F9vyK5QSVzpm+LuOqimrEwpD5
-         kgVoTLLNH+RuhNih8A8/1eND56F9cwzYhPoJye3p+bNADY99jFOUb2/dldYKV7lHQrP2
-         L1UQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796268243; x=1796873043;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9Uvz/MKerxiDKuvBadCqIYTXPHQACUCD5yfBh0U4FbE=;
-        b=Y7DikxXWLCwStDHeKqSPRaMGXLHgVcZE7EHd48wUhxHyjizio5x82iw7Fb8TPxVMqB
-         jyGOMCVxju3Ccq0RNjEm3zs4eWBAiaA+G1zO/ECzUUzNsq+MapHrv+OcDYzkQHnGUygd
-         JUAdMs74JI7X0Waxk+ThszwFRItahbchye62LSqw2hvSV0IpeXC+LLvCtkewbY+q6VrV
-         o/Hi0p72gsQ7SaCF/HIt/RMA4AZ/r3yQwv5yG5ijQp/LpAO94KCKr8jOn5S366lOQwZm
-         wNnace7VcccPQ1PVDPK7zQqJw4s5d+OzE6G865Bpf3qnuz24jv6YrsWCQoyQdQaLOw3H
-         HbEg==
-X-Gm-Message-State: APuU4Z+s4AGt8gPm0yVSZxxndNLUoMZYOerkqAbduOP1E0HivnFzRXWW
-	DojgZMRacsENzyL6k9w4rQFHO9jzBXDF4CWIScBIbgzJwBS39S1nqspGl3CA0OMctOTiGw==
-X-Gm-Gg: AZFdTZe3wRzfd2sL4Znt3kT/n0DP/EmtUyTrbpdKx0qLZtfdYWVRUSxlXAxYAAFDBGh
-	akw1LxfN//go+oidaTGTGt1rYh8Ss7TxaQPiEfeKOnPFk65+nFI3cHF/9b4jEZZrYEHHZXhJ9Da
-	ymmlK6oytBlMOLfbBuSoxFlFMVT7GKbYtNY35+GTZm0RabmBJkXhhtTUr26UT1SqaqL9FMv7pQL
-	V2ORTJMoE/N2z87zTEcZbikyCtbci0FkwZpt2JBNmqE3KNMZqWBFK0MzZbiCMtxrOh4hXo8vXA4
-	4yXtWarKX6wqIgxAHV3T+KOv7vOWBFkZFyRa5Bts8fyZ7wb0poTgAbCBxQYl3JibXHwuzgRuNZU
-	fV0FVnKlj1/rS2efH5cbRPomHoLFsJ86VxJ7xO6wFnvLBRk+G75DB25H93f4psERW3rNYYko8+b
-	2fNrdanNV6NRkXjqS2mIys85DSeAurHWnCq385J2o1aQBhX2BLsjuPfQf0BIC6sM9MgOh6DBpYi
-	18fFJFHSUxjQOScO6lNwS4qpHlH91OE/bxSFOedtLDpCvGgQ/vY9xI0iJnLHITwsDvK58SHqQ+t
-	SgeYOmTq8/3itKbml0BxyLpGMTsnIwf/SN3ziSuiPKsjmxLyCkIqXbZsRNen6jfye6/Szyc/KmS
-	a73vCSIXVhKz+nYLGjW/KjCi6aAlgZRlifJt2NMUpIjRgeA==
-X-Received: by 2002:a17:90b:4f8f:b0:3b4:f260:72de with SMTP id 98e67ed59e1d1-3b4f2607685mr26593821a91.64.1796268243159;
-        Wed, 02 Dec 2026 19:24:03 -0800 (PST)
-Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.134.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65000sm1935290a91.11.2026.12.02.19.23.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 19:24:02 -0800 (PST)
-From: Poil Zero <poilandgginchi@gmail.com>
-To: Viresh Kumar <viresh.kumar@linaro.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>
-Cc: linux-pm@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Subject: [PATCH v3] cpufreq: rcpufreq_dt: implement software boost support
-Date: Thu,  3 Dec 2026 11:23:51 +0800
-Message-ID: <20261203032351.1043233-1-poilandgginchi@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A6B9606A32D;
+	Thu,  3 Dec 2026 03:39:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A6B9606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
+Received: from localhost.localdomain (unknown [111.196.243.141])
+	by APP-03 (Coremail) with SMTP id rQCowAB3f5BW5BBrQaVFAg--.18528S2;
+	Thu, 03 Dec 2026 11:39:02 +0800 (CST)
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
+To: Nishanth Menon <nm@ti.com>
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Tero Kristo <kristo@kernel.org>,
+	Santosh Shilimkar <ssantosh@kernel.org>,
+	Ulf Hansson <ulfh@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hari Prasath G E <gehariprasath@ti.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] pmdomain: ti-sci: skip unrepresentable power-domain IDs
+Date: Thu,  3 Dec 2026 11:39:00 +0800
+Message-ID: <20261203033900.60325-1-pengpeng@iscas.ac.cn>
+X-Mailer: git-send-email 2.50.1
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -96,86 +59,63 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:rQCowAB3f5BW5BBrQaVFAg--.18528S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7ZFWkWw4kur48tr47AF48Xrb_yoW8ArWxpa
+	yDta1Svr4kXF4Utay8Ca48uFy7Kayftry7Ca48Gw4jvr1DXryDWrsYqFW29rnFyrW8tF45
+	ZFnIqFy8Zr1q9FJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9214x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j
+	6r4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r
+	xl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj
+	6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr
+	0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E
+	8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFV
+	Cjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWl
+	x4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r
+	1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_
+	JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYx
+	BIdaVFxhVjvjDU0xZFpf9x0JUyMKtUUUUU=
+X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
 
-rcpufreq_dt advertises boost support but its set_boost() callback returns
-success without updating the policy limits. As a result, enabling boost
-can leave boost frequencies outside the policy's usable range.
+The domain count is the largest DT ID plus one. U32_MAX cannot be
+represented by that scheme: it wraps the count to zero, but the list
+still carries the ID for the final table fill.
 
-Use cpufreq_boost_set_sw() through a Rust Policy wrapper so the callback
-updates the frequency limits and QoS request. Start with driver-level
-boost disabled, as cpufreq-dt does.
+Skip that reference during collection. Valid domains can still be
+registered, and the existing xlate range check rejects a later lookup of
+the skipped ID.
 
-Signed-off-by: Poil Zero <poilandgginchi@gmail.com>
+Fixes: efa5c01cd7ee ("soc: ti: ti_sci_pm_domains: switch to use multiple genpds instead of one")
+Cc: stable@vger.kernel.org
+Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
 ---
-Changes in v3:
-- Resend with git send-email. The patch is unchanged from v2.
+Changes since v1:
+Add Fixes and stable Cc. Skip just the invalid reference rather than fail
+probe after other domains have been initialized.
+Previous version: https://lore.kernel.org/r/20260722041142.95204-1-pengpeng@iscas.ac.cn
 
-Changes in v2:
-- Resend to fix line wrapping in v1. No code changes.
+Codex assisted with patch preparation and the changelog.
+Current review: Codex (Assisted-by: gpt 5).
+Static review only; this revision was not built.
 
- drivers/cpufreq/rcpufreq_dt.rs |  8 +++++---
- rust/kernel/cpufreq.rs         | 15 ++++++++++++++-
- 2 files changed, 19 insertions(+), 4 deletions(-)
+ drivers/pmdomain/ti/ti_sci_pm_domains.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/cpufreq/rcpufreq_dt.rs b/drivers/cpufreq/rcpufreq_dt.rs
-index 2b1f18b..e0e1814 100644
---- a/drivers/cpufreq/rcpufreq_dt.rs
-+++ b/drivers/cpufreq/rcpufreq_dt.rs
-@@ -60,7 +60,9 @@ impl opp::ConfigOps for CPUFreqDTDriver {}
- impl cpufreq::Driver for CPUFreqDTDriver {
-     const NAME: &'static CStr = c"cpufreq-dt";
-     const FLAGS: u16 = cpufreq::flags::NEED_INITIAL_FREQ_CHECK | cpufreq::flags::IS_COOLING_DEV;
--    const BOOST_ENABLED: bool = true;
-+    // Keep the initial driver level boost state disabled and let the userspace enable it if
-+    // required, like the C driver does.
-+    const BOOST_ENABLED: bool = false;
+diff --git a/drivers/pmdomain/ti/ti_sci_pm_domains.c b/drivers/pmdomain/ti/ti_sci_pm_domains.c
+index 50898dc43310cf998660cd93e3b9f5488cc827d4..ca7444a5259d67eb55b4dce78729cac7d3e60f09 100644
+--- a/drivers/pmdomain/ti/ti_sci_pm_domains.c
++++ b/drivers/pmdomain/ti/ti_sci_pm_domains.c
+@@ -248,7 +248,8 @@ static int ti_sci_pm_domain_probe(struct platform_device *pdev)
+ 						   "#power-domain-cells",
+ 						   index, &args)) {
  
-     type PData = Arc<CPUFreqDTDevice>;
+-			if (args.args_count >= 1 && args.np == dev->of_node) {
++			if (args.args_count >= 1 && args.np == dev->of_node &&
++			    args.args[0] != U32_MAX) {
+ 				bool is_on;
  
-@@ -190,8 +192,8 @@ impl cpufreq::Driver for CPUFreqDTDriver {
-         policy.generic_get()
-     }
- 
--    fn set_boost(_policy: &mut cpufreq::Policy, _state: i32) -> Result {
--        Ok(())
-+    fn set_boost(policy: &mut cpufreq::Policy, state: i32) -> Result {
-+        policy.set_boost_sw(state)
-     }
- 
-     fn register_em(policy: &mut cpufreq::Policy) {
-diff --git a/rust/kernel/cpufreq.rs b/rust/kernel/cpufreq.rs
-index f316711..ad01387 100644
---- a/rust/kernel/cpufreq.rs
-+++ b/rust/kernel/cpufreq.rs
-@@ -544,6 +544,16 @@ impl Policy {
-         Ok(unsafe { bindings::cpufreq_generic_get(u32::from(self.cpu())) })
-     }
- 
-+    /// Provides a wrapper to the generic software boost routine.
-+    ///
-+    /// This recomputes the policy's `cpuinfo` limits from its frequency table, taking the
-+    /// current driver and per-policy boost state into account.
-+    #[inline]
-+    pub fn set_boost_sw(&mut self, state: i32) -> Result {
-+        // SAFETY: By the type invariant, the pointer stored in `self` is valid.
-+        to_result(unsafe { bindings::cpufreq_boost_set_sw(self.as_mut_ref(), state) })
-+    }
-+
-     /// Provides a wrapper to the register with energy model using the OPP core.
-     #[cfg(CONFIG_PM_OPP)]
-     #[inline]
-@@ -741,7 +751,10 @@ pub trait Driver {
-     /// Driver's flags.
-     const FLAGS: u16;
- 
--    /// Boost support.
-+    /// Initial state of the driver level boost support.
-+    ///
-+    /// This maps to `cpufreq_driver.boost_enabled`. Boost support itself is advertised to the
-+    /// core by implementing [`Driver::set_boost`].
-     const BOOST_ENABLED: bool;
- 
-     /// Policy specific data.
--- 
-2.43.0
+ 				of_node_put(args.np);
+
+base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
 
