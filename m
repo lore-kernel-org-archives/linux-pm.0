@@ -1,64 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796327791;
-	b=J9OiSv0637Jaw3il7CSqLx8vtRzwszZ3lIsIvsTGe/Efzn//2mIZCdGV7LXg5U57HzxT
-	 Qt/WFPMreILIbxbWkneVeNHNyoNORkAPfD4almeI9WEuR58m+xh3CFdWqZanmdbSIt6IE
-	 7o+PjJVl5+q0/KBjgSyywmMJaDuq2hAypqnMRO8SY9usG/oZv3WFRY0b3Jp97mGqFoirs
-	 YnnGKYoHEFpnA8rqYR/V0JCZfyv8kV49dWSad77nF+GsDwlI820/L0ZD3+9cqcZF4U7hb
-	 O9+H9DVHsI/ibV/biomydd6TmcPzLfa66o+qv3uMVOS/CMSG92CW/TWymFoxODCdkFQ==
+	t=1796327798;
+	b=gHr545MAHK1NteF/H2X9aHYw4Nevdfu2YrZof4sb5HI/mylHhvyGSJl9ETB8hy4sWFiq
+	 NWmfCd0zbiXcMqW6B4hsAHb2IP78bP5ytkb91MoixcLAr+RenHD1yMBSqrg1xyEnUgjPK
+	 dqAGDAwcw/qb8FmkL6aGEghaDyE2zXWIJmoQY60LXiSNCBbdUm0ks2GG6nzUKDtDmWjd1
+	 lNk4Efxq3pJIqswmXQZ7Il0uOwgVPuzc8TR377B1KCzwC76Z6/Zp36Bd4i8OJ66XiCJSY
+	 /xxbNWUpRvS9/MrXsqN5bDOZCttkZG9qOT8HMtuRhu9+EW+A9D4G3fF+7dBuc266tbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796327791;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796327798;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=+2jxU/susRha6D02Jue2RywiPxywMzAve1gF9E7lXgs=;
-	b=vfNErxCqla/qX5q69M7UEdEZoWfaVTprZJ6fdT4hvNd8FII89lKb0Rn2w1deTlthWTvo
-	 nyCwhsp4k5lW/3VSYhvcb7KzQD780kL8u1CV1Zoq/76kl5wXKOrvDIY+d1dghYm2OR6RA
-	 QPrauIHZLJUJOXbCT+89eBczSC2JU/YvorFCoFukrblM9C30obRPgP4EtozqhvjZI+a5X
-	 Z/16zP2Yzrf1JyPQbOug8743/boa0teKQtjPAcnQoVQb0B2VsPGzwJpOmzvmRqhLApVEM
-	 GzVqyAWYEadm97UjR/iYY75xE5tP1RMswYNuKrF9AG0hKTtPL/P1KeCI6XKnreqCSkA==
+	bh=DFPLUpcJud55vjLLpahQX1h2c3UyH4OyuPvfiRrhejA=;
+	b=cFb6IzOknIKT0fgvMG/GqGNi1UGYrnWY1pH2Z7sWB/YyBJ+pvC6L1Li2/JleFFlB2eug
+	 n5U842wpib9Bi5yUMyi/a17O/7slXjvqHCTLqPoqLcryeztJ3wRWiDtovCTRsZoawCVmG
+	 nghi6CkrmxJIQAyFSvjTmpEV/hdbvHCoOJ5TzMAZ2z2q4DO4ebGWhBb9v8slW/Jr7FbaN
+	 dtdPNor8bTq7YgMwe4tO5eL+ZPFohICQfzQppUalxQrjVjW7ivvj7lrwfn4LlmqtiuIfi
+	 Al/YAIjpcphd5j8/E9NAEKlWe1zZD7bayDQhtMy3H5EBiATVuOwFuw+FUD6ydTjJ4Rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghpP824O;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9LvU8XO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 910C8606A322;
-	Thu,  3 Dec 2026 19:56:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0B1C606A338;
+	Thu,  3 Dec 2026 19:56:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghpP824O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0BAE1F0092C;
-	Thu,  3 Dec 2026 19:56:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9LvU8XO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9CDC1F000C2;
+	Thu,  3 Dec 2026 19:56:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796327791;
-	bh=+2jxU/susRha6D02Jue2RywiPxywMzAve1gF9E7lXgs=;
+	s=k20260515; t=1796327797;
+	bh=DFPLUpcJud55vjLLpahQX1h2c3UyH4OyuPvfiRrhejA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ghpP824OCmxGVOlwQ6blAOjU+FrN3fL7qKtZEMatc9K1affqakHAujxoNYsldPg6l
-	 Ad/TSSTklydOhY4ZY6xDnIsrFU9wwSUu7yRlIhtIV4uwV0nwEKceKeLf+85eFQ7JeU
-	 Az8uloGejH/L8CaDySmlYfzATJT803w9SkbbKtuUKvtM2N0iOKpI5kedyp5iQgr29w
-	 pjPugUj7rJsy7wNZvgKrQ5a15weYhxgRbuan+SwyBtbxbX1xS/fR6Gxo19+ZjQyCKe
-	 3gs8tZyj4uqk6LqU6aYlmiRZOWrck2C/pCMa2kFBVH+/hmDGshd4YMXeCCUEi0ctvn
-	 S7aYlub0NbE8A==
+	b=i9LvU8XOEMdPz0hhqL2rSsu8sBs6uqivmuBA575/mHzxFOEw853vhha/QuCOf3x09
+	 gYKo7818SM12C04xnZQzlKlOPq+sB2qWNvFD2893lHvS2f3ykjYrj9ch7QSREoEqeJ
+	 x9kDbmn0Dpnio7DkwqrcpQi8hOY5Ukp0qlcHSnLBUaEQqzS8xkv1NLcr0tUq0dob0V
+	 NtkEnOWN8bubKDHXUmQrutBx538Y7Jlz/AMlR51aTs4dCIdD/6dZHBw508+4nvgvPA
+	 5AxOifx5WlyHFwTNptN2MW6IDdmnkUYbLjxRLH3BMZ0R6717sA0ULx+FFTtNdQPAo3
+	 kRjwjkZgLKXFw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
 	Daniel Lezcano <daniel.lezcano@kernel.org>,
 	Zhang Rui <rui.zhang@intel.com>,
 	Lukasz Luba <lukasz.luba@arm.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Peng Fan <peng.fan@nxp.com>,
-	Pengfei Li <pengfei.li_1@nxp.com>,
-	linux-pm@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
+	Jacob Pan <jacob.jun.pan@linux.intel.com>,
+	Neil Horman <nhorman@tuxdriver.com>,
+	linux-pm@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 07/10] thermal/drivers/imx91: Acquire runtime PM reference in imx91_tmu_get_temp()
-Date: Thu,  3 Dec 2026 19:54:18 +0000
-Message-ID: <20261203195529.3063246-8-lee@kernel.org>
+Subject: [PATCH 08/10] tools/thermal/tmon: Open log file with O_NOFOLLOW before validating and truncating
+Date: Thu,  3 Dec 2026 19:54:19 +0000
+Message-ID: <20261203195529.3063246-9-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261203195529.3063246-1-lee@kernel.org>
 References: <20261203195529.3063246-1-lee@kernel.org>
@@ -73,45 +67,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The thermal core allows get_temp() to be called via sysfs even when the
-thermal zone has been disabled and imx91_tmu_change_mode() has dropped
-the runtime PM reference, gating the TMU clock.  Reading IMX91_TMU_DATA0
-in imx91_tmu_get_temp() while the clock is disabled causes an unclocked
-register access.
+prepare_logging() opens /var/tmp/tmon.log with fopen(..., "w+") before
+checking lstat() for symlinks or ownership.  Because tmon runs as root
+and fopen("w+") follows symlinks and immediately truncates the target,
+a local attacker can clobber arbitrary files via a symlink in /var/tmp.
 
-Wrap the register read in imx91_tmu_get_temp() with
-pm_runtime_resume_and_get() and pm_runtime_put().
+Open the log file with open(..., O_RDWR | O_CREAT | O_NOFOLLOW |
+O_CLOEXEC, 0600) without O_TRUNC, validate that the opened descriptor
+refers to a regular file owned by the current user via fstat(), and
+only then call ftruncate() and fdopen().
 
-Fixes: c411d8bf0699 ("thermal/drivers/imx91: Add support for i.MX91 thermal monitoring unit")
-Closes: https://sashiko.dev/#/bug/linux-366503cb-0dfd-43b0-9c97-f75af5382e66
+Fixes: 951fda3d8c64 ("tmon: Check log file for common secuirty issues")
+Closes: https://sashiko.dev/#/bug/linux-d4578ca3-42ad-4e17-b59d-fc6d213bd412
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/thermal/imx91_thermal.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ tools/thermal/tmon/tmon.c | 36 ++++++++++++++++++++++++------------
+ 1 file changed, 24 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/thermal/imx91_thermal.c b/drivers/thermal/imx91_thermal.c
-index 6d0aba992244..c3a72df665a8 100644
---- a/drivers/thermal/imx91_thermal.c
-+++ b/drivers/thermal/imx91_thermal.c
-@@ -110,11 +110,18 @@ static int imx91_tmu_get_temp(struct thermal_zone_device *tz, int *temp)
+diff --git a/tools/thermal/tmon/tmon.c b/tools/thermal/tmon/tmon.c
+index 70a2ec50a461..701163b4a08a 100644
+--- a/tools/thermal/tmon/tmon.c
++++ b/tools/thermal/tmon/tmon.c
+@@ -8,6 +8,7 @@
+  */
+ 
+ #include <getopt.h>
++#include <fcntl.h>
+ #include <unistd.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+@@ -130,37 +131,48 @@ static void start_syslog(void)
+ 
+ static void prepare_logging(void)
  {
- 	struct imx91_tmu *tmu = thermal_zone_device_priv(tz);
- 	s16 data;
-+	int ret;
-+
-+	ret = pm_runtime_resume_and_get(tmu->dev);
-+	if (ret < 0)
-+		return ret;
+-	int i;
++	int i, fd;
+ 	struct stat logstat;
  
- 	/* DATA0 is 16bit signed number */
- 	data = readw_relaxed(tmu->base + IMX91_TMU_DATA0);
- 	*temp = imx91_tmu_to_mcelsius(data);
+ 	if (!logging)
+ 		return;
+ 	/* open local data log file */
+-	tmon_log = fopen(TMON_LOG_FILE, "w+");
+-	if (!tmon_log) {
++	fd = open(TMON_LOG_FILE, O_RDWR | O_CREAT | O_NOFOLLOW | O_CLOEXEC,
++		  0600);
++	if (fd < 0) {
+ 		syslog(LOG_ERR, "failed to open log file %s\n", TMON_LOG_FILE);
+ 		return;
+ 	}
  
-+	pm_runtime_put(tmu->dev);
+-	if (lstat(TMON_LOG_FILE, &logstat) < 0) {
++	if (fstat(fd, &logstat) < 0) {
+ 		syslog(LOG_ERR, "Unable to stat log file %s\n", TMON_LOG_FILE);
+-		fclose(tmon_log);
+-		tmon_log = NULL;
++		close(fd);
+ 		return;
+ 	}
+ 
+ 	/* The log file must be a regular file owned by us */
+-	if (S_ISLNK(logstat.st_mode)) {
+-		syslog(LOG_ERR, "Log file is a symlink.  Will not log\n");
+-		fclose(tmon_log);
+-		tmon_log = NULL;
++	if (!S_ISREG(logstat.st_mode)) {
++		syslog(LOG_ERR, "Log file is not a regular file.  Will not log\n");
++		close(fd);
+ 		return;
+ 	}
+ 
+ 	if (logstat.st_uid != getuid()) {
+ 		syslog(LOG_ERR, "We don't own the log file.  Not logging\n");
+-		fclose(tmon_log);
+-		tmon_log = NULL;
++		close(fd);
++		return;
++	}
 +
- 	return 0;
- }
++	if (ftruncate(fd, 0) < 0) {
++		syslog(LOG_ERR, "Unable to truncate log file %s\n", TMON_LOG_FILE);
++		close(fd);
++		return;
++	}
++
++	tmon_log = fdopen(fd, "w+");
++	if (!tmon_log) {
++		syslog(LOG_ERR, "failed to open log file %s\n", TMON_LOG_FILE);
++		close(fd);
+ 		return;
+ 	}
  
 -- 
 2.56.1.911.g883d8bcb20-goog
