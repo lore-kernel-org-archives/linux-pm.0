@@ -1,74 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796280293;
-	b=j9LAcTDmaMLtWJsf+5idBDMlWR++87QNQ4eKSWY4AqWHu90vJXSGc+HhNEi3QqJa7pMs
-	 M09erMSvF6ZLw88kdGWfdDYm+AZAeJt5BAUdtvDSMA1pHPU0/QPOMctmr/gDcbHLHjrcm
-	 6/M0sgI8PEcKd1EiSC5VilmM/hCdktW5rNSwePJK5LbncdevTfX1zJGvM/iZPSexWapQ1
-	 Y67xnq1Q+1CndMNOoqtir0MZn0QeyJOPrKd+udsrxY5eOtb/e6QJnGCa9spapY5FYXV5k
-	 ZWRhr1r7anDyFfqBkQ4q7aoerKyU1JKXAPvi8Fe4kZzFjQeR+AQ8jZSk2eu6Vb+Kk8g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796280293;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Z6zoNs17BNvXLu7RfqNi5c032NfZ3rNar+K2ZAJQeis=;
-	b=hiMUaQDAW0UbD/2pcsc5ZudYGRQaoaGFNcW+JDGav8UkUZcztbq7lMYqdUGh1M6843bQ
-	 ejNbMzKkTgDFqopIf1LupIziXlf44QUPAJuLXxlZqJZTgz8lgU52usKu5YNzDIpxyt0AR
-	 dkAJRIzk/gA7wMlCERdix0xqoYCpv2+QdhMC2LIt5LD/Ix1FSKn3MMkOyJVHXaqJ9AdJO
-	 qggJ+u1T2bM3gWcgxtqxqEoXqouTBb+RbRDnAqwuN48GsVHQZEYq2MFPa0Wa1KYKhwtje
-	 dLIYb9ccCVvZGAZrSBnI01KDqYUxKYb4lE/9Q/ygTUUWy3YhUU5RGZelSu8Yd+ooS3g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=PsnTUEc4;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796281920;
+	b=tx34z5AIA3CMrW5TW/THlFxcb3SPRpkoL2R9rg7d8dKpECZOqO9K6Y+BW1xSMeDDJ2yj
+	 4lG1Bbo/h5fJA7pKzG0awnhw35WEVSEOPXgkgizOa8RAk6iLn8zHtw9un58+uo3tU1E9Q
+	 V7Va64G+pnqZwDdDmiDfSF7e2IJEmk8g6E/sQHwEu9k5bqm7HwVkHbDhhT3jhrexwTT3+
+	 6Ce2naF9cdsVFBPSz/mqaY/9AJzVu4AJXHG8LiInIu9CYxnHsy1/t9sMCvOnL2cm0eesc
+	 z+JxcjKzISJv6ZC2dX326pqEgr7l183/EF7WmIK3ZUUy5n5F8UsPO5XZ2sAcRLNlDmg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796281920;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8jsMNPe7l4JudeH7dvRHD5i4EeFen2SZFVGdd224m5g=;
+	b=CY9q9eSQIqjWlNtHJKVY49pfYi0AVmHW35qxAqRYptxHU50SKCfcGuplCDqSNIpW6bsF
+	 yZUzN+dVWdG7X6Lc+OldDNpAT+EYrCvttVI8Rjclvs21mSqkSxKHwgidMW2ygqoecZRe2
+	 FIs4ijgbAYaQMO9utnR1utVEEfx1LaFfNMbFMNTkInap2m5Iqk2R8yKt1qfltPghQrm6L
+	 Msx/xzOHxHpJisTg2q8moVYfhP7qNLP6aBthiojiHV563M6Mazdi7eGRE/1sOlL2oPvRU
+	 eDim77fO6TBNys54uyl0n7CUg1o+wtalrm3t9gneZOww/2ZRYL1yAtN4OoF5tfX41gQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FwIxf8oA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82E6D606A334;
+	Thu,  3 Dec 2026 07:12:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FwIxf8oA
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796281920;
+	b=VCZwFLzbafjQgRQHR5luWzF5aEfwpm665wyG4SOhQzqy7/CwYghaDvJ3zytgXRlluEH6
+	 nqGnkWiDjym0poKwwfrAKFwBHwdb3Gqs+gig2CpUAG8dQ66DgYpP1eZ7L7NyT0QPVgvj1
+	 M50WRqH6zSkUidmOGzm1E5KinUIeITa/F01S3N8yWhGsKeNTB4ufKdkQ1Dij2csuuPeFY
+	 mU1VBjJF2MCGlcvCcOSzJjLY23Uw9LrCD2WTEkzmPe4GFnBf/29vg1tLNrAsvrqy2BwIY
+	 wYouPdvlIj9gaP2xl/jiOOl6DW2dCObp4+sOlwZFCGW/q5r6dtuRrPdZ1UPCoRKus9A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796281920;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8jsMNPe7l4JudeH7dvRHD5i4EeFen2SZFVGdd224m5g=;
+	b=jFLFpB1zGxKtRHSwvL+PUgnigD0vWA9b/dlUdZS2VEu12YnQ/m4XCgoBLp33qDNwGHhj
+	 AFNImHVht8JhMnI3lNsCfDrm/QmamHpP89DxZhxTdxJzSosMAD2rWLAt3cf+nQwldG9Ga
+	 FtFZwXIUfQ49oyiXML833KsKm5UikZTxfB4LXIF+e+l4X66wZvgTvI31xjFYUolE0aJYd
+	 PRnGwOCZTTI92MTzt/g/cA5maBs22tt+VwU4pxUihWCvmqka60CbVE7fgpKlJCXnvbaTu
+	 B6s989joKX1c/p2HQFI/qqlqwoa7+ghaWWvNQgVajtxbWCs0YrINq2CYGlNHLMuhEgg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EE0E606A32C;
-	Thu,  3 Dec 2026 06:44:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EE0E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=PsnTUEc4
-Received: from killaraus.ideasonboard.com (fp7965754b.ap.nuro.jp [121.101.117.75])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 30A848FD;
-	Thu,  3 Dec 2026 07:42:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796280123;
-	bh=mjv5C1j7gGP+eFSkatwypYdEyCqUsIOwWUTF8gSsRd8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=PsnTUEc4foM2qbqIrx7UPWmqH2QrooorDmmvvxJZkphUMaBoVLAze/QrzHqUy1RY+
-	 0/iY/FwHBGb+2Z6FgopgOA2wfCHeQpof4Kg/H0CFkP9TBuQWd0TPAv66+MxDjCHtaB
-	 L6f66/XkzL2nFddbgBmRmp+PiDX+E5Snovim86gw=
-Date: Thu, 3 Dec 2026 15:44:39 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>,
-	Paul Elder <paul.elder+renesas@ideasonboard.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Magnus Damm <magnus.damm@gmail.com>, Ulf Hansson <ulfh@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Kieran Bingham <kieran.bingham+renesas@ideasonboard.com>,
-	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-media@vger.kernel.org
-Subject: Re: [PATCH DNI v4 13/13] media: rcar-fcp: Check device revision at
- probe time
-Message-ID: <20261203064439.GA535199@killaraus.ideasonboard.com>
-References: <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-0-1b2072e8c37e@ideasonboard.com>
- <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-13-1b2072e8c37e@ideasonboard.com>
- <CAMuHMdVh2RiRhBHmuYupK5H81njgaqNCuFWVUiHjTN17+8a+dQ@mail.gmail.com>
- <20261202025919.GD372687@killaraus.ideasonboard.com>
- <20261202165559.GJ3157946@ragnatech.se>
+	by smtp.kernel.org (Postfix) with ESMTPS id AF2791F00898;
+	Thu,  3 Dec 2026 07:11:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796281920;
+	bh=8jsMNPe7l4JudeH7dvRHD5i4EeFen2SZFVGdd224m5g=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=FwIxf8oA809mOG0Sjv03WkInW+VzMtaczuUCNPgtDaMRtIAeFRvl0qJe8W2I3yvB9
+	 Hq8fdtZhfv7L78hNHgN3cbZ7lxULiWCnZQuJAXyu1sOXLnFlkeAVvic4bvZjVEV+br
+	 La02XXFEPA5CGfEwuWmbfsMnWHy9jSjYEV3HFs1pzUI87ReY2bkbJdeF0+sY12MktO
+	 10CADFKJuLoGscM1Q6ptch7/YvRKzqZuGCCClwuqiodgu7UUkITNajvflGQnM3nm3p
+	 gGpMfUogEi7PZ2xV02KFkhmKHqlimCSabwkbsUcnzuZF6vyZXHK6eYf7YSItoSL2NH
+	 y3gwqcWgfwrJg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3B5224F839;
+	Thu,  3 Dec 2026 07:11:59 +0000 (UTC)
+From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
+Date: Thu, 03 Dec 2026 15:10:27 +0800
+Subject: [PATCH v2 2/2] thermal: rockchip: Add RK3572 support
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -78,99 +82,90 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261202165559.GJ3157946@ragnatech.se>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-add-board-ok3572-c-thermal-v2-2-2f1032e09890@qq.com>
+References: <20261203-add-board-ok3572-c-thermal-v2-0-2f1032e09890@qq.com>
+In-Reply-To: <20261203-add-board-ok3572-c-thermal-v2-0-2f1032e09890@qq.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
+Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ Cunhao Lu <1579567540@qq.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796281917; l=1934;
+ i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
+ bh=iGIzGI7b+wEvgWwJrE06Zkvy7VrAVyyARyGw+7dLmdo=;
+ b=MTrBFv1cl7C8elGuuEGNC7Me8k5DOqRBEMKqnGPHD79l6IUbeXvO7tfnYoXHzUhHY4F+y3ASO
+ xr9uReh0+3XAJrAk+HzX5uzTBW4t+cErA0/4JEhuQ8Z5+Wu8wacTF6N
+X-Developer-Key: i=1579567540@qq.com; a=ed25519;
+ pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
+X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
+ auth_id=1177
+X-Original-From: Cunhao Lu <1579567540@qq.com>
+Reply-To: 1579567540@qq.com
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 02, 2026 at 05:55:59PM +0100, Niklas Söderlund wrote:
-> On 2026-12-02 11:59:19 +0900, Laurent Pinchart wrote:
-> > CC'ing Niklas.
-> > 
-> > On Mon, Nov 09, 2026 at 03:10:41PM +0100, Geert Uytterhoeven wrote:
-> > > On Mon, 9 Nov 2026 at 14:36, Paul Elder wrote:
-> > > > From: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
-> > > >
-> > > > Verify that the device revision register reports a valid value,
-> > > > otherwise reject the device.
-> > > >
-> > > > Signed-off-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
-> > > > Signed-off-by: Paul Elder <paul.elder+renesas@ideasonboard.com>
-> > > 
-> > > Thanks for the update!
-> > > 
-> > > > ---
-> > > > Changes since v2:
-> > > 
-> > > You missed the changes since v3...
-> > > 
-> > > > --- a/drivers/media/platform/renesas/rcar-fcp.c
-> > > > +++ b/drivers/media/platform/renesas/rcar-fcp.c
-> > > > @@ -14,28 +14,80 @@
-> > > 
-> > > >
-> > > > -#define RCAR_FCP_REG_RST               0x0010
-> > > > -#define RCAR_FCP_REG_RST_SOFTRST       BIT(0)
-> > > > -#define RCAR_FCP_REG_STA               0x0018
-> > > > -#define RCAR_FCP_REG_STA_ACT           BIT(0)
-> > > > +#define RCAR_FCP_REG_VCR                       0x0000
-> > > > +#define RCAR_FCP_REG_VCR_CATEGORY              (1 << 8)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_H3_ES1       (1 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_M3W          (2 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_V3M          (3 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_H3           (4 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_D3           (5 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_M3N          (6 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_V3H          (7 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_E3           (8 << 0)
-> > > 
-> > > For R-Car V3U, the revision number is 9 (according to the documentation,
-> > > I haven't boot-verified this), which is missing.
-> > 
-> > Niklas, do you still have a Falkon board ? Would you be able to read the
-> > value of the RCAR_FCP_REG_VCR register ?
-> 
-> I added a print,
-> 
-> diff --git a/drivers/media/platform/renesas/rcar-fcp.c b/drivers/media/platform/renesas/rcar-fcp.c
-> index 93584fdc19cf..132fbc4e0bdf 100644
-> --- a/drivers/media/platform/renesas/rcar-fcp.c
-> +++ b/drivers/media/platform/renesas/rcar-fcp.c
-> @@ -235,6 +235,8 @@ static int rcar_fcp_setup(struct rcar_fcp_device *fcp)
->         /* Check the device version register. */
->         version = rcar_fcp_read(fcp, RCAR_FCP_REG_VCR);
-> 
-> +       pr_err("version: 0x%08x\n", version);
-> +
->         for (i = 0; i < ARRAY_SIZE(versions); ++i) {
->                 if (versions[i].version == version)
->                         break;
-> 
-> And got this,
-> 
-> [    3.010125] version: 0x00000109
-> [    3.040161] version: 0x00000109
-> [    3.057781] version: 0x00000109
-> [    3.075450] version: 0x00000109
-> [    3.093067] version: 0x00000109
-> [    3.110683] version: 0x00000109
-> 
-> So 9 seems to be correct?
+From: Cunhao Lu <1579567540@qq.com>
 
-Thank you very much.
+Add support for the five TSADC channels on the RK3572: center, GPU/NPU,
+DDR, little CPU cores and big CPU cores.
 
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_V4H          (10 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_V4M          (11 << 0)
-> > > > +#define RCAR_FCP_REG_VCR_REVISION_X5H_V1       (12 << 0)
-> > > 
-> > > "git grep -l renesas,fcp -- arch/arm64/boot/dts/renesas/*dtsi"
-> > > shows a few more SoCs having FCP blocks.
-> > > 
-> > > Interestingly, the documentation for all of the recent RZ parts (G2UL,
-> > > G2L, V2L, G3L, G3E, V2N, V2H, T2H, N2H) claims they use 9, just like
-> > > R-Car V3U.
+Signed-off-by: Cunhao Lu <1579567540@qq.com>
+---
+ drivers/thermal/rockchip_thermal.c | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+
+diff --git a/drivers/thermal/rockchip_thermal.c b/drivers/thermal/rockchip_thermal.c
+index 5e32703960ba..e762daab5b01 100644
+--- a/drivers/thermal/rockchip_thermal.c
++++ b/drivers/thermal/rockchip_thermal.c
+@@ -1303,6 +1303,31 @@ static const struct rockchip_tsadc_chip rk3568_tsadc_data = {
+ 	},
+ };
+ 
++static const struct rockchip_tsadc_chip rk3572_tsadc_data = {
++	/* center, gpu_npu, ddr, little_core, big_core */
++	.chn_offset = 0,
++	.chn_num = 5, /* five channels for tsadc */
++	.grf_required = false,
++	.tshut_mode = TSHUT_MODE_GPIO, /* default TSHUT via GPIO give PMIC */
++	.tshut_polarity = TSHUT_LOW_ACTIVE, /* default TSHUT LOW ACTIVE */
++	.tshut_temp = 95000,
++	.initialize = rk_tsadcv8_initialize,
++	.irq_ack = rk_tsadcv4_irq_ack,
++	.control = rk_tsadcv4_control,
++	.get_temp = rk_tsadcv4_get_temp,
++	.set_alarm_temp = rk_tsadcv3_alarm_temp,
++	.set_tshut_temp = rk_tsadcv3_tshut_temp,
++	.set_tshut_mode = rk_tsadcv4_tshut_mode,
++	.get_trim_code = rk_tsadcv2_get_trim_code,
++	.trim_slope = 923,
++	.table = {
++		.id = rk3588_code_table,
++		.length = ARRAY_SIZE(rk3588_code_table),
++		.data_mask = TSADCV4_DATA_MASK,
++		.mode = ADC_INCREMENT,
++	},
++};
++
+ static const struct rockchip_tsadc_chip rk3576_tsadc_data = {
+ 	/* top, big_core, little_core, ddr, npu, gpu */
+ 	.chn_offset = 0,
+@@ -1388,6 +1413,9 @@ static const struct of_device_id of_rockchip_thermal_match[] = {
+ 		.data = (void *)&rk3568_tsadc_data,
+ 	},
+ 	{
++		.compatible = "rockchip,rk3572-tsadc",
++		.data = &rk3572_tsadc_data,
++	}, {
+ 		.compatible = "rockchip,rk3576-tsadc",
+ 		.data = (void *)&rk3576_tsadc_data,
+ 	},
 
 -- 
-Regards,
+2.34.1
 
-Laurent Pinchart
+
