@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796314459;
-	b=tabVMJpwsybclZDV8WZgYh42KaM0qaulIWUSGA1nhnQzYjL1+4YiYtUkpxRKZuHTcAZ7
-	 FkB5HzBizic6BPveUDpz4r8jKjUsbEBu+YBXOEWpw1n1SNgnIJfLVJELlGiDgCWQ+JFB+
-	 OWhlZVcBXWAkRJAdihehKuIDKeonkqDPz/DZ+Gz/tfatod4W0irjJD1Q0wvCDqZjH6/WS
-	 QcneXAUFVM6aPIrdG4gYZCHTwVnITELbD44kK23OTAt7jaUOCtP6dh5ncfnWfvUjncfkC
-	 3MA6C0cMSGtoJENWqDKXM7Wkzp5B3eeQT+bbfmn7s9wZdR+hVAfQH+LAYlItRE96kEQ==
+	t=1796314465;
+	b=nuOuydg1rqZ7djuhBzysRcJMtiIBORm8g3soiJ4jEr/adjjRKlcF5PcbN+opOO2HgdT1
+	 WQSK3AbCHcCmPMs9+AidyBmgn19itjnoZJ3noqua29xI0Fbi/1dAeplnUa+qE7SHcEzyC
+	 FzrGSAlsQ5yeQH/PFpu9Y8u+ZhJNoKl1eC9BzOI8mNUtxrdntMvbOUzYDLZDDvmWD6pbP
+	 mWof1TBwyeMHoZ0KwL1108N/Hpu/bjFr7n3/CMp+bWplK6jWHPpR/+4mc6td5VkLi/iJW
+	 i6E3o5x1Cu/aZDXLrHKJLq+f4ubXG9+FSxqb5cToRQBsCxDWbVnHX8eWwk5M7+ag5vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796314459;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314465;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Son2b+kZvdEv1WA91r1qtWOamKFsmIlGaCQwT9dB8zQ=;
-	b=SOMGGs//BWCHCrHuz2XbGeOve36pbNISu1kdmKu2X5Zn8sJw0N0/D4MUKNVZK/NNKheI
-	 Bahhj36MKAR0YjNnTM9R97Vwxnb2wlSY2GGSxiPtJLAnd+INpL746PWNdSkTzhD8SdExA
-	 LDJBKJ4WjBKE19R7U5EzjA12vs5lXxZinn4ai6gNmnCU8bt/P4RrRkQhvVKFrOVx38f7f
-	 gzDilkzyDQPDtfvrIFb7SOnMUBHdKdxeWQoV6D+eYdEPBdyWqLiwaWgwbGNy3osp5562D
-	 kKy63CM2M7nXeL1uMmjPL8xh/R5VZvh07XXC8ntFe2vRir2++chk1aULWoHvHY7H5Ag==
+	bh=0DKGBXt+wXh+FxH5IhukQvSCNBTYhKWwxjxjttIXiKU=;
+	b=4CbC0l2m/yQDoq8rk9z1Jax79POWg6MFZ0kpyyDt4pAz5uc4fJYox8f/RNiE52wrUeKE
+	 tYHJlwhqjlo6YSrMcObRMGiW1sogN5wA4mFAW/CBgoGWGeIg1I3hGPlL60EcNY4ccfbCK
+	 hPZ071WpdcWlmuYUEoAgZQUGGs9O6Qy7cGld12vj9TxY6n1rgIIyWjzdR6nG2BDKFMrIr
+	 mYiLfUMmJcmLMgzc8GdhIF5B/gKy61aydiaK89a5X8zfY1Zaiv3/uldKvcbCImxPXHiB+
+	 XDjX2AHMAzGy6K3b2Swkqe/RnACc/uQcVyXAqiHgDu3+8I2Vfb+tJux+P4bFpJSOGEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RyXK+Xil;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DqLajnA9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 308E0606A322;
-	Thu,  3 Dec 2026 16:14:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DDE2606A322;
+	Thu,  3 Dec 2026 16:14:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RyXK+Xil
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A34981F00893;
-	Thu,  3 Dec 2026 16:14:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DqLajnA9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DEF01F000C1;
+	Thu,  3 Dec 2026 16:14:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796314459;
-	bh=Son2b+kZvdEv1WA91r1qtWOamKFsmIlGaCQwT9dB8zQ=;
+	s=k20260515; t=1796314464;
+	bh=0DKGBXt+wXh+FxH5IhukQvSCNBTYhKWwxjxjttIXiKU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RyXK+XilYqK57siBXD2m5blExidPziRWZSE9GsUdw01CMb9uKAgqp5vKC9L9/d1yN
-	 UEURB4ctImTsZ78M5FqIjgPhGlskhSXIR2XxiK9MqhHBThq9U0aukX9FKzBNiznkvc
-	 m1pie3csvWdmvmKoRZruf9hLwxy4NVt4ovVCH8PVAhoScf+0TswNaMhbtKjmjoNYFA
-	 nFKRBPTccajGxZQ2Tpjv74bpeT0xK9eLlPFQ8Sk9aMeqrh+/ixhkQr3TQwLDLRq4hf
-	 ly2plqYEDPY1IWewqFEMzKCxonHzv9GxO3sS53M8VaO2UYsFFNBKFSUpLBWqE2dTi+
-	 oG23ES9pJ9PIQ==
+	b=DqLajnA9K1zFqD9+dtRFoIMi0OEbxfi3NQB4sZasL8SRL9l0yuNGuIPGRrFTTYWr/
+	 pBrY2mVm140RbskHu9TZb6iJlytWdBPQ8TOP2/CBPcN6VPNx7QnBPGYdLYRx5h0DsU
+	 /WXjJgG/T6DlNH1nkryx23e4ddKXeve9ROMCesTJ0H+1a+t3/qauINOgCuusqv+t5v
+	 3dIEQxypjKUvp5zyPuvya9PZJxHE4qg5UeBkPEB7t3mqHVtqAZiAgufUaq5j7Z51LY
+	 jWIF3Wi53IbsUeiYWjH5n00g3TnrOaLmwblKy9hPDuvgnnBu6suIil1M+YCpMFKmPw
+	 2qU+o5m29KQeQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Sebastian Reichel <sre@kernel.org>,
-	Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	linux-arm-msm@vger.kernel.org,
+	Anton Vorontsov <cbouatmailru@gmail.com>,
+	Rhyland Klein <rklein@nvidia.com>,
 	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
 Cc: stable@vger.kernel.org
-Subject: [PATCH 09/10] power: supply: qcom_battmgr: Hold battmgr->lock in qcom_battmgr_enable_worker()
-Date: Thu,  3 Dec 2026 16:12:30 +0000
-Message-ID: <20261203161316.319090-10-lee@kernel.org>
+Subject: [PATCH 10/10] power: supply: sbs-battery: Always cancel delayed work on suspend
+Date: Thu,  3 Dec 2026 16:12:31 +0000
+Message-ID: <20261203161316.319090-11-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <20261203161316.319090-1-lee@kernel.org>
 References: <20261203161316.319090-1-lee@kernel.org>
@@ -65,50 +64,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-qcom_battmgr_enable_worker() calls qcom_battmgr_request() without
-acquiring battmgr->lock, racing with concurrent sysfs property queries
-that also use battmgr->ack and battmgr->error and sending overlapping
-requests to PMIC GLINK firmware.
+sbs_external_power_changed() schedules chip->work unconditionally, even
+when chip->poll_retry_count (and therefore chip->poll_time) is 0, and
+the final retry in sbs_delayed_work() also leaves chip->poll_time at 0
+while chip->work is pending.  Guarding cancel_delayed_work_sync() with
+chip->poll_time > 0 in sbs_suspend() allows sbs_delayed_work() to issue
+I2C transfers over a suspended bus.
 
-Acquire battmgr->lock around qcom_battmgr_request() in
-qcom_battmgr_enable_worker() and assert the lock in
-qcom_battmgr_request().
+Unconditionally cancel chip->work in sbs_suspend().
 
-Fixes: 29e8142b5623 ("power: supply: Introduce Qualcomm PMIC GLINK power supply")
-Closes: https://sashiko.dev/#/bug/linux-35b68138-5485-48e9-a9ab-df314c5c19ec
+Fixes: 58ddafae2d71 ("bq20z75: Add support for external notification")
+Closes: https://sashiko.dev/#/bug/linux-cf247db7-fc5a-40ee-b341-0d7814f58458
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/power/supply/qcom_battmgr.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/power/supply/sbs-battery.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
-index 0789303a5965..4a86c3b5235c 100644
---- a/drivers/power/supply/qcom_battmgr.c
-+++ b/drivers/power/supply/qcom_battmgr.c
-@@ -351,10 +351,8 @@ static int qcom_battmgr_request(struct qcom_battmgr *battmgr, void *data, size_t
- 	unsigned long left;
+diff --git a/drivers/power/supply/sbs-battery.c b/drivers/power/supply/sbs-battery.c
+index f8b194c58a62..0b68f9835719 100644
+--- a/drivers/power/supply/sbs-battery.c
++++ b/drivers/power/supply/sbs-battery.c
+@@ -1253,8 +1253,7 @@ static int sbs_suspend(struct device *dev)
+ 	struct sbs_info *chip = i2c_get_clientdata(client);
  	int ret;
  
--	/*
--	 * Callers hold @lock, except enable_work, which is disabled before
--	 * client_gone is set.
--	 */
-+	lockdep_assert_held(&battmgr->lock);
-+
- 	if (battmgr->client_gone)
- 		return -ENODEV;
+-	if (chip->poll_time > 0)
+-		cancel_delayed_work_sync(&chip->work);
++	cancel_delayed_work_sync(&chip->work);
  
-@@ -1748,7 +1746,9 @@ static void qcom_battmgr_enable_worker(struct work_struct *work)
- 	};
- 	int ret;
- 
-+	mutex_lock(&battmgr->lock);
- 	ret = qcom_battmgr_request(battmgr, &req, sizeof(req));
-+	mutex_unlock(&battmgr->lock);
- 	if (ret)
- 		dev_err(battmgr->dev, "failed to request power notifications\n");
- }
+ 	if (chip->flags & SBS_FLAGS_TI_BQ20ZX5) {
+ 		/* Write to manufacturer access with sleep command. */
 -- 
 2.56.1.911.g883d8bcb20-goog
 
