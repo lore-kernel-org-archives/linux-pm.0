@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796314453;
-	b=O5k6Vmqtvf3Sj6kxtUbRvuPYH6tDQA71CEN5IqHfw+odF5Zb2D6rTB+VD6aComZO0X0P
-	 Cnn82fKzJQBxKLcSNpJ0Ml5qW59Uq3af7iWkJGAjm2L3IXtz/qBSkIV9T31Oh13fZE/ir
-	 3G8Fp1ZMmP+pqwcpxx7uVeYwj93zbd7r54wyyPcg8RqyqlYFWGiq4haPe0f1pm9OmRn/k
-	 s/eXxhyuRczcef71cBGoTzN/4gXw73X3OPEEJLzyMAwRL0T7pkmNF64Q81gZ0sO8i/N07
-	 2TZBvl+PVm7mY63boZCzfI+e3xNtwh3ODFmRwfPFMShoI5ZuqH7skGP1LRXeTKqENbg==
+	t=1796314459;
+	b=tabVMJpwsybclZDV8WZgYh42KaM0qaulIWUSGA1nhnQzYjL1+4YiYtUkpxRKZuHTcAZ7
+	 FkB5HzBizic6BPveUDpz4r8jKjUsbEBu+YBXOEWpw1n1SNgnIJfLVJELlGiDgCWQ+JFB+
+	 OWhlZVcBXWAkRJAdihehKuIDKeonkqDPz/DZ+Gz/tfatod4W0irjJD1Q0wvCDqZjH6/WS
+	 QcneXAUFVM6aPIrdG4gYZCHTwVnITELbD44kK23OTAt7jaUOCtP6dh5ncfnWfvUjncfkC
+	 3MA6C0cMSGtoJENWqDKXM7Wkzp5B3eeQT+bbfmn7s9wZdR+hVAfQH+LAYlItRE96kEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796314453;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314459;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=f417B38yzkQ8dSoMWp4hDd8lXBuxSaqjLfACoMXVCng=;
-	b=SdTlDZcQP7BvILogFSNBJu23m++Zplzbipndu2STYr5NmTMWxtMhucvJkf+A9KMgE5iD
-	 AqbIV1LBMc+Osjt3Dz4htHwUKbNaWbzc+QcqngKqid9UrsVFYJByhB1CZ6/fhrQYNMzfI
-	 Jd/vo4Ymmegzj+Q5trQJtFjPsik1xPVSmD7wu5PsgjCeR9D7Z/Yq83q9lXnfHgABLkXTV
-	 tM5VdHWcZ3bXJTf4PudkykxSMpB/ix+V8SMDK/0wg9iOOfE7FshSkqzKs/A8+vDOexfav
-	 FofA4QLM3CtjAXsdt8DENj55jhh/cdyxmJsOJKhXsH0bVkLtFX9JpGfBrsa/fE16SPQ==
+	bh=Son2b+kZvdEv1WA91r1qtWOamKFsmIlGaCQwT9dB8zQ=;
+	b=SOMGGs//BWCHCrHuz2XbGeOve36pbNISu1kdmKu2X5Zn8sJw0N0/D4MUKNVZK/NNKheI
+	 Bahhj36MKAR0YjNnTM9R97Vwxnb2wlSY2GGSxiPtJLAnd+INpL746PWNdSkTzhD8SdExA
+	 LDJBKJ4WjBKE19R7U5EzjA12vs5lXxZinn4ai6gNmnCU8bt/P4RrRkQhvVKFrOVx38f7f
+	 gzDilkzyDQPDtfvrIFb7SOnMUBHdKdxeWQoV6D+eYdEPBdyWqLiwaWgwbGNy3osp5562D
+	 kKy63CM2M7nXeL1uMmjPL8xh/R5VZvh07XXC8ntFe2vRir2++chk1aULWoHvHY7H5Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jy64hVMm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RyXK+Xil;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18E2E606A322;
-	Thu,  3 Dec 2026 16:14:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 308E0606A322;
+	Thu,  3 Dec 2026 16:14:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jy64hVMm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADF471F0089A;
-	Thu,  3 Dec 2026 16:14:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RyXK+Xil
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A34981F00893;
+	Thu,  3 Dec 2026 16:14:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796314452;
-	bh=f417B38yzkQ8dSoMWp4hDd8lXBuxSaqjLfACoMXVCng=;
+	s=k20260515; t=1796314459;
+	bh=Son2b+kZvdEv1WA91r1qtWOamKFsmIlGaCQwT9dB8zQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Jy64hVMmkvzZjS1+w+aI1svrLIMxNwswJWO34iUfBHqXi6LBa7pFiFFkYS9aCRbRP
-	 hvbr1SM/3nP7NPxexHNA205ybFG8UEBUjlr+Ahy1ShUGMZ50VLhtTjBmrj4LTEhLOi
-	 F34gfvEC1Wz1cRKAyE0sFdlHEqa/DyI/IbKjx1s79LKl65Gkj5FCmr1LOP4ivEp0lK
-	 37tYiVfjfKE4Zxtdptqa5msONanLkDs3N6vMj8KdMvwylfRLpHQjEZ3obb2Re1EyPs
-	 KWga33rPDEYumxWPtLvo+eezzf76i/Z92+KZvxAXThpWzS8gtNvL114yYTpuhxMC8u
-	 jNLV19aN8NG3Q==
+	b=RyXK+XilYqK57siBXD2m5blExidPziRWZSE9GsUdw01CMb9uKAgqp5vKC9L9/d1yN
+	 UEURB4ctImTsZ78M5FqIjgPhGlskhSXIR2XxiK9MqhHBThq9U0aukX9FKzBNiznkvc
+	 m1pie3csvWdmvmKoRZruf9hLwxy4NVt4ovVCH8PVAhoScf+0TswNaMhbtKjmjoNYFA
+	 nFKRBPTccajGxZQ2Tpjv74bpeT0xK9eLlPFQ8Sk9aMeqrh+/ixhkQr3TQwLDLRq4hf
+	 ly2plqYEDPY1IWewqFEMzKCxonHzv9GxO3sS53M8VaO2UYsFFNBKFSUpLBWqE2dTi+
+	 oG23ES9pJ9PIQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Sebastian Reichel <sre@kernel.org>,
-	Tony Lindgren <tony@atomide.com>,
-	Svyatoslav Ryhel <clamor95@gmail.com>,
+	Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	linux-arm-msm@vger.kernel.org,
 	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
 Cc: stable@vger.kernel.org
-Subject: [PATCH 08/10] power: supply: cpcap-battery: Release battery info in cpcap_battery_update_battery_data()
-Date: Thu,  3 Dec 2026 16:12:29 +0000
-Message-ID: <20261203161316.319090-9-lee@kernel.org>
+Subject: [PATCH 09/10] power: supply: qcom_battmgr: Hold battmgr->lock in qcom_battmgr_enable_worker()
+Date: Thu,  3 Dec 2026 16:12:30 +0000
+Message-ID: <20261203161316.319090-10-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <20261203161316.319090-1-lee@kernel.org>
 References: <20261203161316.319090-1-lee@kernel.org>
@@ -64,36 +65,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-cpcap_battery_update_battery_data() allocates battery info via
-power_supply_get_battery_info(), copies five integer fields, and
-returns without calling power_supply_put_battery_info().  When the
-nvmem device is absent, repeated sysfs reads invoke this helper and
-continuously leak devres allocations.
+qcom_battmgr_enable_worker() calls qcom_battmgr_request() without
+acquiring battmgr->lock, racing with concurrent sysfs property queries
+that also use battmgr->ack and battmgr->error and sending overlapping
+requests to PMIC GLINK firmware.
 
-Release the temporary battery info via power_supply_put_battery_info()
-before returning.
+Acquire battmgr->lock around qcom_battmgr_request() in
+qcom_battmgr_enable_worker() and assert the lock in
+qcom_battmgr_request().
 
-Fixes: f0c8407c83a5 ("power: supply: cpcap-battery: pass static battery cell data from device tree")
-Closes: https://sashiko.dev/#/bug/linux-02b35419-d9a3-425a-9d0f-1b01b1ec2adc
+Fixes: 29e8142b5623 ("power: supply: Introduce Qualcomm PMIC GLINK power supply")
+Closes: https://sashiko.dev/#/bug/linux-35b68138-5485-48e9-a9ab-df314c5c19ec
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/power/supply/cpcap-battery.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/power/supply/qcom_battmgr.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/power/supply/cpcap-battery.c b/drivers/power/supply/cpcap-battery.c
-index 808714c6ce95..1981d52a3ed8 100644
---- a/drivers/power/supply/cpcap-battery.c
-+++ b/drivers/power/supply/cpcap-battery.c
-@@ -426,6 +426,8 @@ static void cpcap_battery_update_battery_data(struct cpcap_battery_ddata *ddata)
- 	if (info->constant_charge_voltage_max_uv > 0)
- 		ddata->config.bat.constant_charge_voltage_max_uv =
- 			info->constant_charge_voltage_max_uv;
-+
-+	power_supply_put_battery_info(ddata->psy, info);
- }
+diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
+index 0789303a5965..4a86c3b5235c 100644
+--- a/drivers/power/supply/qcom_battmgr.c
++++ b/drivers/power/supply/qcom_battmgr.c
+@@ -351,10 +351,8 @@ static int qcom_battmgr_request(struct qcom_battmgr *battmgr, void *data, size_t
+ 	unsigned long left;
+ 	int ret;
  
- static void cpcap_battery_detect_battery_type(struct cpcap_battery_ddata *ddata)
+-	/*
+-	 * Callers hold @lock, except enable_work, which is disabled before
+-	 * client_gone is set.
+-	 */
++	lockdep_assert_held(&battmgr->lock);
++
+ 	if (battmgr->client_gone)
+ 		return -ENODEV;
+ 
+@@ -1748,7 +1746,9 @@ static void qcom_battmgr_enable_worker(struct work_struct *work)
+ 	};
+ 	int ret;
+ 
++	mutex_lock(&battmgr->lock);
+ 	ret = qcom_battmgr_request(battmgr, &req, sizeof(req));
++	mutex_unlock(&battmgr->lock);
+ 	if (ret)
+ 		dev_err(battmgr->dev, "failed to request power notifications\n");
+ }
 -- 
 2.56.1.911.g883d8bcb20-goog
 
