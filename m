@@ -1,136 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293323;
-	b=EXffadoaidAm886xQn2Qrz+9E9oEajMJwIYQIr8KTC3Zec/I4sv28jDIAKnkZNTYE0wR
-	 ZmSTJSqWE8bVqcIqLIVvm344SRIDfXBrQsrTBTejTzcH2g7a+cbKI5BKwuHs4M9MqbCtS
-	 Wfa7PvUYhxmgEHnF+DrjZTA/epU+y1DECyLycacCJ/E+BJrsuNOfPox+DZVfndB+Y5+7+
-	 yEU7TV59/74LRerNXQrZmYD0pk4S1frmFM25Itl2aeu9fkI1alj2UxzEL0DtIU1Fyy1L7
-	 XNTYTFbt23mrKMFS+dKo15i6RAbehse/T78WuDLRwOU9jTwyL0amwKqdlxmbZttm9eQ==
+	t=1796293911;
+	b=rpv2ZwFwNhMXYA+0AD3LyEEJvArqGXkZwFdwc0Hb1D/+guZlhiS5o1HAMZ1Yz//91GmK
+	 9eyhRbvId5afB3rKCDNWiyWGMhdgM+5nlBmhnjjoMMy0lDAzG4l0ZJmPw6MHZSgoNe+DC
+	 WMB8MKqIK2eSZwGmgZRZ0+N09P1Vd2RiUH5TpFfGp8zoPA0XOBV6HDIhdAdsGXveYGFHt
+	 H+gHlZjwb9GcltZcQn1L53iKT8/lK8txoa7+Acriwi8cELyCvoBP6nORdQ97wWNUnjwIr
+	 rUoM37zFCgB0xuMYHrmNTOOHIOH/pM0X85mU2xM+Z1MvtIxtZCykRGHtbrdOIkn9rIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293323;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Server:
-	 X-Rspamd-Action:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Rspamd-Queue-Id;
-	bh=GTPZgyZIKz6FVoZNyD58o/gR7T5IpB/ubGSiO9AM3sw=;
-	b=ufy2j/oaiqMprzC0uAuKZ58f42U9zKYOnDI7ULl5h8f2ry0qUy3i8e1+y9rDNZ50PUKr
-	 PgSb+7W8qEPQ0sK0IGkVeG2ZJf0UOH0IcJAya1kU0WhHIMk3PUlobgLWnRotID9BXKIgi
-	 L7La62fOY2YL9vGy73OyWNxYSd2kljzr3S/x1FXEBn6YhO+DsJBBhjexY6z2HmDobv/yT
-	 q5aFWAvtNAvR0oAuTQPtlLWPF3pfqeIyJbB2kRa1Lh4RP7IfITjAqeJfCpJ22ERZrXq5v
-	 gG4HR0hPnA9dfuuOnO+FyFp0qHpZuMT8hrBf7Xj24N1j7OL9Ei4MsgvLCp7ncxyAI4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293911;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=jFZ80J/+03/4orszLluwmaUwAy4bMJQefEQT98/M2Vo=;
+	b=lvimsd2kz8g4WEeCZP08Ht0ra5F1VOGWBmdwKXjCMXVLWjAA7+6otgpzUN6f9kgUbkr+
+	 KecrDoZjp5wU9JxUfSETJMcQnM4cfYZTwqmUn7F5Nb+zToWuetqBVoJUVhjNaLixUp1JB
+	 2f/ZMfWUOpIylsm7twrjmLad/NsMLhwvOlSVaNeam5747fkR/t4bDI8yYHtd4TlhWPyQc
+	 T6/+fVXvAz3a9MnR8IVw0ppDasmIxBwRLAabBgtIUVFRrBdG2my8zzgtVQpwgLbjsxpF4
+	 j3m7kkCXysAJkLhEojGP9ZWN2GgXStxzALB1KmirEcYv0aKOV+fLl5Eo6jLBrot7kTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QAfGztXv;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="oXc/nAew";
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QAfGztXv;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="oXc/nAew";
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=N5LJT1U1;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5368606A338
-	for <linux-pm@vger.kernel.org>; Thu,  3 Dec 2026 10:22:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5368606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D464606A322
+	for <linux-pm@vger.kernel.org>; Thu,  3 Dec 2026 10:31:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D464606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QAfGztXv;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=oXc/nAew;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QAfGztXv;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=oXc/nAew
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 90A9434423;
-	Thu,  3 Dec 2026 10:21:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796293306; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GTPZgyZIKz6FVoZNyD58o/gR7T5IpB/ubGSiO9AM3sw=;
-	b=QAfGztXvptxeYIfXhklJyszOkvzZFGW9ynKnLzGgpDi5JLX174f2YMzUCN+1gjrczNjU1d
-	pqySPHILiV78tFrNwtwsAhohJr8uEJKw5IGER/D5HriMMT7+4VswyBz6jw84Ht20kUtSib
-	ct0LtB6b8ry6EqiyeaLgzuR3qWyOinQ=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796293306;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GTPZgyZIKz6FVoZNyD58o/gR7T5IpB/ubGSiO9AM3sw=;
-	b=oXc/nAewuTfXX8pZvjUCDatRy29Y1bNW7utXrPi6Av7I3sWtKpPA+vHbT8riG5MziCnQiz
-	d+8esNPt1vqfOXDQ==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=QAfGztXv;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b="oXc/nAew"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796293306; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GTPZgyZIKz6FVoZNyD58o/gR7T5IpB/ubGSiO9AM3sw=;
-	b=QAfGztXvptxeYIfXhklJyszOkvzZFGW9ynKnLzGgpDi5JLX174f2YMzUCN+1gjrczNjU1d
-	pqySPHILiV78tFrNwtwsAhohJr8uEJKw5IGER/D5HriMMT7+4VswyBz6jw84Ht20kUtSib
-	ct0LtB6b8ry6EqiyeaLgzuR3qWyOinQ=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796293306;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GTPZgyZIKz6FVoZNyD58o/gR7T5IpB/ubGSiO9AM3sw=;
-	b=oXc/nAewuTfXX8pZvjUCDatRy29Y1bNW7utXrPi6Av7I3sWtKpPA+vHbT8riG5MziCnQiz
-	d+8esNPt1vqfOXDQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id C7402134F6;
-	Thu,  3 Dec 2026 10:21:45 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id pcAkKblCEWu+GQAAD6G6ig
-	(envelope-from <pvorel@suse.cz>); Thu, 03 Dec 2026 10:21:45 +0000
-From: Petr Vorel <pvorel@suse.cz>
-To: sreeshankar0910@gmail.com
-Cc: abelvesa@kernel.org,
-	amitk@kernel.org,
-	andersson@kernel.org,
-	bmasney+clk@redhat.com,
-	conor+dt@kernel.org,
-	daniel.lezcano@kernel.org,
-	devicetree@vger.kernel.org,
-	jbrunet+clk@baylibre.com,
-	konrad.dybcio@oss.qualcomm.com,
-	konradybcio@kernel.org,
-	krzk+dt@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux@gurudas.dev,
-	lukasz.luba@arm.com,
-	mani@kernel.org,
-	rafael@kernel.org,
-	robh@kernel.org,
-	robimarko@gmail.com,
-	rui.zhang@intel.com,
-	sboyd@kernel.org,
-	thara.gopinath@gmail.com,
-	viresh.kumar@linaro.org,
-	Petr Vorel <pvorel@suse.cz>
-Subject: Re: [PATCH v17 3/8] thermal/qcom/lmh: Switch to match data for SoC
-Date: Thu,  3 Dec 2026 11:21:34 +0100
-Message-ID: <20261203102134.220936-1-pvorel@suse.cz>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201-sm7250-v17-3-1477c54422e1@gmail.com>
-References: <20261201-sm7250-v17-3-1477c54422e1@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=N5LJT1U1
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386ab9ab619so21496519eec.1
+        for <linux-pm@vger.kernel.org>; Thu, 03 Dec 2026 02:31:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796293910; x=1796898710; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jFZ80J/+03/4orszLluwmaUwAy4bMJQefEQT98/M2Vo=;
+        b=N5LJT1U1TC6vZtklAXrUJ+v2hDKL87rlRCPQnewBCTzMFVbzOKfCxuqJaFS9Q+Q8Gn
+         VVCHiL91ruA3O5e/u/1859GlpiD0jSbSd0AOrFeR0YkHDoPQCs490tXSgP3zANDSAjKC
+         Qcqz4mFY4wTux6CotVkAqY67VBJFyM49WVtRYDXCmnF2/Xgo5HyWHCZr+epmU0l/3Bas
+         wN5of7nUK4HiKiNS3R+UXSKpO1TjVKGpzv7yL7V2b6FA3dXbAqr5aNRPfGDraGeZOMCU
+         Iht2NUohDY8304ZUZWXgjrnYXiBXRLSnl0LOXam/N/jSqphyHHlFbCyN6JnKCHbqHgim
+         4neg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796293910; x=1796898710;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jFZ80J/+03/4orszLluwmaUwAy4bMJQefEQT98/M2Vo=;
+        b=j9zTWQDHwwB/yvTip7LG/vvvTpRT5twGl+sIWyUZm02x1jmWVcPEUQS9jYuJrJ4NAx
+         dI/+0s3Mnlu6oorKnhLF3NfCI1S1igWK+8sTGIvEvcubLylnE7u9h8C45oEAapKoMJbN
+         YopyGBJzE6Lv4V6S628a0bmRDDthKbKNPCs5OdflRdTiXMPQpOA9vBKq3WDjgYhQZhdp
+         kGvCqIXaRcyCwevMbV01rYVAVGdqKJoVPejyIrzPyZwhbZtd1ndNr7q2WuesW2Tr1Do/
+         joJ/XvhGx7/VvOKWWuQj3weLGCWIpOTvZC+W1ADFxC3EYcPGMyhVS4B7E1eBMM9To760
+         y7Mw==
+X-Forwarded-Encrypted: i=1; AL+hErGi3rVdO3qUm67GeF5wa/l/XFgC1JJOp3j8pDgRIKbCNZ1HZbABsPZiRqC988b15nLc+FGW5fBgqg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/cugw4NL4yoQTzCLPMCXiSjBSI4F4snPl2XDQ2vOdfsL8GkhQ/
+	EesthSTYeylgfSRXqJQL8Zpy345kPf6yHWIOUHMGPpEi30Vvn7lCEIi1P6vYI9Azv6I=
+X-Gm-Gg: AZFdTZeAdYmbwCx+RX6Y+LifedLTgDngjmepuGFF2YEwqilCFSkczF3FqaVJt8P79fd
+	NQdnxExuezhCqLIhJg71BmY05mD5MCanLH0UIxJh8DvRBZFadtNCh+SgQQxs5GIRWkxxpeUe3Np
+	Dh1ukWDhyTZvPOEzAcLXeB0cYvgVGOsrwLVvVaquu+u0/jwlvHydKDG4PhQAbY4qBtZXOvNjWQq
+	9eGW1SgSM3L8Diby0IuRK+SnKnUw5IfxreePWBd6xzc2Kx6A1UOH7OYuu+NfaNWOJYc+yQsjOm+
+	l6o/A7WJz2V1mGiKWIc2Frxr+pnQVCHIZXLU1JtG00tQMIcQu1BqZGy5J1QyCO4sH53Cn6aTlFg
+	lmWh5INCqlYjWZwP5roQjKU9qsWtKo9G0Nj+nP9lmrfHO2nfrBeLzz4kyIyIgucya+jkHwTAsZt
+	0jQwCNDJeA6GKT2AIB56UgFFS4drqi/pzKK4x2xm2EZTXROb/zAGtMwLDVop4gIbY0oPm08e89w
+	ykj8zq2vx430k688dZQw4xEgs/WgCyhIyq/35mIX/7fI+eCaxtlRrgNXz6KZ7WhScbc/yMVW8hJ
+	LF7q0BLULtzAw5GEUb/1OzOsuyG7
+X-Received: by 2002:a05:7300:ce11:b0:385:4608:5679 with SMTP id 5a478bee46e88-3857141ad51mr44680920eec.40.1796293909410;
+        Thu, 03 Dec 2026 02:31:49 -0800 (PST)
+Received: from localhost ([122.172.83.31])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386aaae4960sm91358727eec.18.2026.12.03.02.31.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 02:31:48 -0800 (PST)
+Date: Thu, 3 Dec 2026 16:01:46 +0530
+From: Viresh Kumar <viresh.kumar@linaro.org>
+To: Chuan Liu <chuan.liu@amlogic.com>
+Cc: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
+	Stephen Boyd <sboyd@kernel.org>, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] opp: Allow multiple clocks for primary clock operations
+Message-ID: <axFFEsXCqN0JyPPF@vireshk-B250M-D3H>
+References: <20261201-opp_core-v1-1-c43c8f010b5f@amlogic.com>
+ <aw6dn9ogupAM9n8P@vireshk-B250M-D3H>
+ <142270f1-f22c-4264-b141-6b67c3d3fc61@amlogic.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -140,48 +99,21 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-10.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[99.99%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_MISSING_CHARSET(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[27];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	FREEMAIL_TO(0.00)[gmail.com];
-	FREEMAIL_CC(0.00)[kernel.org,redhat.com,vger.kernel.org,baylibre.com,oss.qualcomm.com,gurudas.dev,arm.com,gmail.com,intel.com,linaro.org,suse.cz];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:email,suse.cz:dkim];
-	TAGGED_RCPT(0.00)[clk,dt];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spam-Score: -10.51
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 90A9434423
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <142270f1-f22c-4264-b141-6b67c3d3fc61@amlogic.com>
 
-LGTM.
+On 01-12-26, 21:01, Chuan Liu wrote:
+> OPP core uses opp_table->clk as the primary clock in several paths, e.g.:
+> 
+>   dev_pm_opp_set_rate()
 
-Reviewed-by: Petr Vorel <pvorel@suse.cz>
+Right and using the simple set-rate routine for a multi-clock device is
+incorrect. We need a different routine for that. Keeping clk as Error in that
+case is the right thing to do.. We only agreed to change the assert, as
+single-clk assert == clk[0] assert (as index sent is 0 in those cases)..
 
-Kind regards,
-Petr
+I thought your code worked fine with just that change.
+
+-- 
+viresh
