@@ -1,111 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316777;
-	b=JA43zH2PIG9Pi82bhyJbYv2ybrPqzIuMXRFuvNCWMym0gLXVUjRRQCgK3SVDKRRAyk0m
-	 AkUdYEIJnpGuWz4RKWtpRJz2cwYjEKgBb0w6BEn3TZtQ57qaIqa9Vo8g9VFQ6CGHGrA29
-	 ohubMm4AEan6vf1oxVEBxpghH6hYW4muqwMz7q7Za7CbBYU7K5flL0Ogo5/1oNqH71w0r
-	 mSskNWsZY+lQqEB3EzHp10TzVg4BCpYfCtZrj3XgbQZf3LRmByqGuZLtsSsplcLwsPuUW
-	 8rCpa4N9QvVSrlKesJmbNw/6v6PRNSkGYKLVhqJTnnl1EYF1fph+aau9SS5afWwMQmA==
+	t=1796317058;
+	b=pzp2oZj6TAWWOHr/e5yaPOk1B0DzAhNOo6Yw9XXd0I4w+vvSJoeg6pwoZlc37/zTmMoA
+	 +tiDhRIriFM+UiRdsNpiaofAyTcHtjoP8KtPifeHXD4xKfZZ7hx6cshfa1UdUv2n8VGqj
+	 7lIQfubZ4jHovdaLoH/5rJn8t/alEDKJWtsTbO+4cstZiFv2JpFFEenSCxF6j1Pz25CGT
+	 Aqy4oCT56WHfyX/TTwBrWsjodk8ZKHjbl5pf43vhhrWnLlGZpiVL4BvY3cX8K7ZKrxj+Y
+	 Z7pNbYF5tBjUm7g/il9X3jDlzypkA2krGd3MnyiCzX7PwvLN67MBGSwZePbkjGH/3oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316777;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=ts0o5TyrJBijVuX568WeL+buGjmtD1XnMr10IFlJzBA=;
-	b=2L39Co4nTrZHn/40bOfg8Hw3d9bP/L+p8r5ojNxvMriMKATU06xOc/vEsLPuMlAlz1Ue
-	 1pXMvSYHjIViDbbI4obFiZ8apSeO5ECQKAQMNIA3ELyf+ECmFuAx1IjEDANHQUq50jY3H
-	 HYes5fkcpg+0pSZshUsemx10PlnjU+V/vLtuE6bWR8iVhiQus7+bL6ZqucRu+4SWwxnzP
-	 Rn9ngZ7ecx50veSFzeprNVfcftbUUeWnIWJM1vq6RK067U3iN3kGruQ7wtgkvdmHsDAV8
-	 4RhoTdvBOw5oiyx9RGz2lVf6apbMfbvOU40cPyNkShRiph1wOxNOOeRSimAlfAR6A9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317058;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VhVXZF0D99rNP9lOTfPdcjomU/v+inLGl0XCUB8j2Y4=;
+	b=cu6k1VzTdZ+bdZDmH8g68ziY25RmsAaSBCmkLh0/lWluHMe2/bSiivaj8ERyXhFGs0Um
+	 PlUdAKeLYOK06Ai2rmgOBSIJNvZDDSbUF6VCaMOMIRFhUpK5/o7Gm6/5yaxoEmBY2W2NU
+	 nre9zTZq0frczkroOlr5FmCfxksmM9sNJLtabhrRXx0kptOWu4Qw/wyqCnk+rHtxnpdC/
+	 fYYmgLWYSVqk4JOI5YNb3oer/RVOkGOBjx5yO/7H/OQMlCQXN0t7AOeH8vG4sS9WfvnwH
+	 ZVRh9ZBN/gDoYA1RTSf0pgBFPApKt571e5uSzh8RKwY3TGG7bm6I/9aLvvkWKxlBxnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=EnLSCWQS;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=vXlonQ8g;
-	arc=none smtp.remote-ip=103.168.172.143
-Received: from flow-a8-smtp.messagingengine.com (flow-a8-smtp.messagingengine.com [103.168.172.143])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QmUUarmw;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D866C606A334
-	for <linux-pm@vger.kernel.org>; Thu,  3 Dec 2026 16:52:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D866C606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B90C606A32C
+	for <linux-pm@vger.kernel.org>; Thu,  3 Dec 2026 16:57:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B90C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=EnLSCWQS;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=vXlonQ8g
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 001D11380352
-	for <linux-pm@vger.kernel.org>; Thu,  3 Dec 2026 11:52:55 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Thu, 03 Dec 2026 11:52:56 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796316763;
-	 x=1796320363; bh=ts0o5TyrJBijVuX568WeL+buGjmtD1XnMr10IFlJzBA=; b=
-	EnLSCWQSwZAE+DO6Ws2UrM3FNbv40eFmjGLqf98tmxerfR5+HHQ4OKNHC4ve2uaG
-	oTzMBWMOQJunF9lSOIgcGdspOeoCPIR9kEuy5ku7gWiRU6voVACKMJiK0RRoqr4p
-	K6CeJgD2FmZYjdkuJ0J5cDZqThhT4CkjifJxRuvE9VajVPBhuIY3cyogoj4VetIP
-	hBzaHnKHu89ELnBiXfDJUDaw/FuFik1ahQfYkjB793KPyWDHvCiboq53KNNnsKDO
-	z/7JCeonUrgncD9gqsveYwRhyfsiy2FsIqVOsMHgT9wKYRBK5HseqWySY4UHbkai
-	8aCrnbXa59T2862XXqA32Q==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796316763; x=
-	1796320363; bh=ts0o5TyrJBijVuX568WeL+buGjmtD1XnMr10IFlJzBA=; b=v
-	XlonQ8gSAvVjFw1magjXlhswN4X0gJF6nQi9t0zuoz14XYYTzDYbaWBB2XQTkuFq
-	HdDdKN2G2HbXkdJ1cf5LaUR3/J9avUFMRHZUaI+Pe3aljmOhFxwls6LOYyNd9HSW
-	CbSchvZDZNHF04xbf/LUwbCwpwZZLzQ2C55d21jsc8jqkiIAzxCpZ9sDiGCY93x4
-	uZ84S8DBlOpV3Zw0FCF/vj3eV8vTu1dizDxb5c66Ke32a8lhASWUPv6n3s+FQmmQ
-	5/8qZvh0mhllnF7KJ6yW/CMy+tVlIfT981Z6lx3sedRp5kEPq7PuNOPgwWrEVA+7
-	TH4p4tIyuS3OvXnHAJXIQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796316763; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGxpbnV4LXBtQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm1:rsa-sha256:YW5NNf3d8s8SaWJuQhZbmX7g7K8Bq39YQWP1D6d9EQAz0Pg
-	sSo/Ax9tWhlGA24xYQRui/Vt+XHO4eoskn+UrIbWDxVYImxVhhBrBh/3ijgnZ714
-	OuSwAoL+eHKsqtow85IOJYWZ6UgMx0LJqsv/U8b6HIbwzXdxm+7Bbk6m8vqxcTeC
-	aoakTBqw4QAGh1P2QrCyTFJDJLDrb3tjdOn5lWn5nz0ExOEXztoPD0Q6g/mHNIHm
-	68mZ9gmxSw/8AvAVLL2+q2WlrwJXTb7gU725dopc4nUNOOTA1jt9xthJ6dsN5hKP
-	yeAA3pf+6Iy8mduKAwv/dcIxYMejsOFnjVSz1LA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:AIMNFGTctraCDECSS/N/FwJgB8JBqEVAcrz+5ZUUUUg=:sBBx2j4w0SbHmBZy0VtPXp6HNcTySQszWqBvYubR6no=;
-X-ME-Sender: <xms:U54Razaq2QwYnlRMD5KjkinPcLHW_ZXfuRHpnD85cQGPmZIVlnwcxQ>
-    <xme:U54Ra9PQ8KCdKUbMvPmTaLle1gobQGUQIPtlYza3vJbF9TMjdZ2wuCCPb8BwfV3Dw
-    mq2x0gsQ9GFZhnMBjTuxvkrZX9zqDa2pTxW7rSvspG0cIiGZuKLIEy5>
-X-ME-Proxy-Cause: dmFkZTEH7NCzc8dxVj5aI1tEGlRTxCqv9NdeSr8OJDZABVtxTddkHCZHOMW0ZuZxMtHGFr
-    Oy+4Z9DmQLDNAGSq6oS4mG2kdEDvG40YYwtsrLlkfNL7glzZp50JrFKv+zEipwXzzBzwQX
-    o6rKqy1HfVfGuBr/xSo0PTi67Bve+uETa0LxoFQyX9A8QqHK5PW3ibRV94a9cd2CwXmAiA
-    eIXee+Inrnvrl9bElC7tD4QEeZBssU1mGAxhQa6plZYWIhiaq/9DRW06c12O9RhX+bqb73
-    5idn4nlA+CrsJzLm9qnLh2GRMD9nKq0v+lAxtEbDxn2Ur/VpfL/nA5ubZLk+P3FUjkO4TN
-    DXGPYJMNpRh+sz+EsqtcoWiXGoE2xTL5UY7CyK95H9dU5s49E3/5pbPG77e6m0tV5+6cCG
-    ipcjKzaMRLx1BRp44IIcHk9viO2gum5Rk1UyKZpmS75cTn/l7O/MbhvuPMuIY4quhxGUr8
-    p7ep3el3OHI1AZIM1XqO+ZX0/aUUcg9EeyjrR+f7y4FANf0PPKBF1xcXcOFqwFPJhy1WXs
-    efbvN0zRniyTbABjgvhmvvDn8B0fr89m/0MYSrdj7AtFnKt7YNHrNwq+l6Bl4+8b2suA7C
-    cdC+9nbPaPvxVppZSXdq22izNIK7xCRg6txTW8JXWq3aCiAp/1xuJWFBeRXQ
-X-ME-Proxy: <xmx:V54Ra7BlopKpSA9OWqY5ZAauZf5wMzD2FiUr7RMGk4LfiVF0KEDqTw>
-    <xmx:V54Rayu_5PEwFeg5Gu6hLjSc2Xuu_ccdIWZBTR-N5KG2x6lz58U7cA>
-    <xmx:V54Ra3DxhOxT5yxZc8RSmNfCpxBdS3MBhCn00GhaTNf0l4jBPOxF5w>
-    <xmx:V54Ra3LwEFWx2Kn9zo988Y8oz-1m3T6FUsYkjzdFk6Qql_6-kn8iMw>
-    <xmx:W54Ra3ribcRfMmDwKBC1RL9cacrNROS9wqKse6ApeNrTNp7BLZbLTfOE>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id A5172F8009C; Thu,  3 Dec 2026 11:52:35 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QmUUarmw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796317057; x=1827853057;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=VhVXZF0D99rNP9lOTfPdcjomU/v+inLGl0XCUB8j2Y4=;
+  b=QmUUarmwCzVaxSlOhzCrGjSP7S7/8RUPuogykpon0VQw1WL6cjSFFyF3
+   j+QIfZmCISKJHjZAXhugA084VOsBqPZpLxoQLyOjUAzOP4BbeaIGgXj97
+   sJRQrGpqZl9NWifrqIgsHiPc4DLdxXnob3emTHI7J0sgIoOx9ukH1L93y
+   S7QDHK8j3Skx5I3NIG58MPfZVb/TET51/axqsbfVMcBMPzyLSUC0CZUp0
+   QmLyulYcYVVitgO/DE0mFYL7rw0SlPxHKkUQ1hS2C80SpQGFTkIm8K+2B
+   AfEc+dyIrRkxVk74AEtbqSfsRLmb2w+3cahsH8dedvf+JZHQBwfmhLWPh
+   w==;
+X-CSE-ConnectionGUID: rBS3OUAFSJmIaCf2Vc+zMQ==
+X-CSE-MsgGUID: ayAcZH2zQ6SN8+fE/ezj6w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5391159"
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="5391159"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 08:57:37 -0800
+X-CSE-ConnectionGUID: hpQO8UYjSTSvZP9VwFmgXw==
+X-CSE-MsgGUID: h+/yomioQYu8MhBI+QM3vg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="13687554"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa004.jf.intel.com with ESMTP; 03 Dec 2026 08:57:36 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1003)
+	id D7D0A98; Thu, 03 Dec 2026 17:57:34 +0100 (CET)
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	linux-pm@vger.kernel.org
+Cc: Sebastian Reichel <sre@kernel.org>
+Subject: [PATCH v1 1/1] power: supply: charger-manager: Unify the close of the comment block
+Date: Thu,  3 Dec 2026 17:57:33 +0100
+Message-ID: <20261203165733.1734052-1-andriy.shevchenko@linux.intel.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -115,62 +80,29 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AKN9Nm8pr6Uk
-Date: Thu, 03 Dec 2026 17:52:15 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
- "Ulf Hansson" <ulfh@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
- linux-pm@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- "Sudeep Holla" <sudeep.holla@kernel.org>,
- "Laurent Pinchart" <laurent.pinchart+renesas@ideasonboard.com>,
- "Vinod Koul" <vkoul@kernel.org>,
- "Konrad Dybcio" <konrad.dybcio@oss.qualcomm.com>,
- "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>,
- "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>,
- "Rafael J . Wysocki" <rafael@kernel.org>,
- "Marek Vasut" <marek.vasut+renesas@mailbox.org>,
- "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>,
- "Kevin Hilman" <khilman@baylibre.com>,
- "Philipp Zabel" <p.zabel@pengutronix.de>,
- "Kuninori Morimoto" <kuninori.morimoto.gx@renesas.com>,
- =?UTF-8?Q?Cl=C3=A9ment_Le_Goffic?= <clegoffic@baylibre.com>,
- "Paul Elder" <paul.elder+renesas@ideasonboard.com>,
- "Cristian Marussi" <cristian.marussi@arm.com>
-Message-Id: <49bf6352-311b-47ac-bdbe-18785a5e7c8e@app.fastmail.com>
-In-Reply-To: <aw_55_fD-XbwhzjA@ninjato>
-References: <cover.1796043912.git.geert+renesas@glider.be>
- <c4947487-7e17-4ef5-a782-8772b2d090ec@app.fastmail.com>
- <aw_55_fD-XbwhzjA@ninjato>
-Subject: Re: [PATCH v7 00/14] R-Car X5H Ironhide CPG/MDLC SCMI remapping support
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 2, 2026, at 11:58, Wolfram Sang wrote:
->> > Dependencies and merge strategy:
->> >   - A targets the renesas-clk tree,
->> >   - C depends on B, so both target the pmdomain tree,
->> >   - D depends on A, B, C, and out-of-tree SCMI quirks, so needs to be
->> >     postponed.
->> 
->> Are you happy to take patches 6-13 through the pmdomain tree?
->> Thanks a lot!
->
-> Agreed, these patches are good-to-go from my side as well!
+Drop unneeded blank line and unify the close of the comment block.
 
-FTR, I have queued patches 1-5 in renesas-clk for v7.5 (with a few
-more r8a78000_cpg_-prefixes added where it made sense).
+Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+---
+ include/linux/power/charger-manager.h | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-Gr{oetje,eeting}s,
+diff --git a/include/linux/power/charger-manager.h b/include/linux/power/charger-manager.h
+index 45e228b353ea..ff4d912af5c5 100644
+--- a/include/linux/power/charger-manager.h
++++ b/include/linux/power/charger-manager.h
+@@ -7,8 +7,7 @@
+  * This framework enables to control and multiple chargers and to
+  * monitor charging even in the context of suspend-to-RAM with
+  * an interface combining the chargers.
+- *
+-**/
++ */
+ 
+ #ifndef _CHARGER_MANAGER_H
+ #define _CHARGER_MANAGER_H
+-- 
+2.50.1
 
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
