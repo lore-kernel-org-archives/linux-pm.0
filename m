@@ -1,118 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298669;
-	b=A5X5D27YN6Ts50cHMFWAW4setdsYWYTycm1oXMWaW2BY9/3IeVlqwvrRcPx+4kKfmAkt
-	 9PlbO6wKLhaUCZCS+CwyqovoheM4o1R6g8nY9g/ZeBp3baaX21i6eyqb0/ebML2gmq6ht
-	 2IAA6AhKvSy2vKb6BSgs7ebOREbulogl30i/1coMcmOzQsPNrAVAgF1rumAIa8R2M5mbg
-	 mo22iiAZREwtzmvwpzLGqrlqggCZPUaCDiKfFrhNpIZV/iHpBtoXQlATRKCQrjSp9DGwA
-	 cS6dEWAQa0bvsVjHb/Tm36UynGG7Eul0tDxc52BIKpysh7Y5a9Sdxiw/4AV34HA3t0A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298669;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=TL50zZn50Md1YY/0aLT3lyUTuP6ZW1im4G2vaxqFhhI=;
-	b=N2Nfv99F4K6Axaj+hyyDUL8a7QwNshGT8pAn/0cZ6yFOOLv1rTu3aJIisjEwnDcZd3TL
-	 EGo0o4vrZeSiaiOKsUsvUGrjtpjCOAP0Eft1SbNc3WvjdN8Qa2R2+VsvcUNGgvm2bYWov
-	 1wltneiGXpy/OCYfiOjxoyI1THjMXmi1kF7etEgbjdJI9+dnRlBRzErWPGUTvv1voA1Rj
-	 9FSnfaOzCFd7LSwV85RbSZ9UlExB3RbAvm4T9lDnMn3f1n2mcKNvYiEm+Lrsv9KMScYgB
-	 CdMWjE+QTvnzSbg0q+6wWyhh9JLs0EolC8BrRGvrYEdlKBNHYonUSf+KiFYjyU2l2HQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=H2z8jmFt;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h1yX+n5x;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796299420;
+	b=ZyTH2gAk43yiCe2SbdycnkrbljY3na7JoI3dz9pQ2VJlnt4YfYecFrzQJ7PQQILSnsSw
+	 EdZRJEmwoUSYtHtP+UG342ndsKlzi977WvkA7fc7tSJjbgx6wXn3S0Q3krTN1WuG6uKiT
+	 2Ayyc0FuHzczM2PckdLZkWTlxsCUooj+Plgo5lUxxP2ziTHGLOKOWq1L0tgF3lvTIu6E7
+	 muokYcA6tyAkAtImzN+CvHzX4uRN0+cUahu/ALN28w5LKYyZ6SMcBbM1eBx9yqloWqYRI
+	 YFrFCYtrkMpKzxlVhiXaBwO0HXHoi4OmKnns/ov5mlBMRw1Lf9Dxpj1jQNjBcJPb+sg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299420;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=FhL+IzLPVDO6nO0AldBNoNQbj4vDaHoQsn5eUfoqbPk=;
+	b=GeLEZjlhGo63wGhIrJsQ6fssko6Gxyb/onJEH2iDsZgvbreBiR/MWDjSYKjzxoJKR5wA
+	 kiu4PkJxNYCidtuHUwsFl27J4Mr5ZNw4RdKSIypwpsnPrxZ9xG8eScsmQ64s8akSUfi6M
+	 sTNpQFPtlOENr1p6/lZDN/jsS0Z4ZDkBblHULrdiAY1jIc4w+gbym+ktrWivNJgybtjb2
+	 9ij6uOmhKmwHSJ1pxz2TwzMmx58+yCpgEOPwOYWS2byeE4EHFKoggIh6fZIiItkQujo7G
+	 gAqdM1w9TdvH2fFMb8cGskVJacqKOfTEFzqjwf0O504sGSz2MVDl1uHolXmlgUK2EMQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e1L+jhDP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 345E4606A338;
+	Thu,  3 Dec 2026 12:03:40 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e1L+jhDP
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796299419;
+	b=xwndX7ObCB560e7ObXHLtlpY2D32o2V3gn2EvwPQ0XsPg+6nbnpVxUFyIryG4GrItor9
+	 5XVLeQdb7Ly6AZ+VplDMGVLytiHZx7Z/1V3W06Dy+vVoHW6ugE4UeO1k130WcO7Pa6Mwx
+	 P+fWYQDZSDx2bR9WYr8waIgXnWTTBXYLiSWeNYsBtiR08gYlfdkW7X20Rbis6q1GsuLuL
+	 MW15T+KWb4yOZ85te/ge+5HGEs59jnDLpXRx/dQA6oWyCg4YINxBZhBjNcQEniY/5GlPL
+	 fZUanCB6+VvdSZuUL9Ub+xZGW+x6vGFUcZCLA+cfLY/tfTAoAQMmSOIVlGbfPQccbaQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796299419;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=FhL+IzLPVDO6nO0AldBNoNQbj4vDaHoQsn5eUfoqbPk=;
+	b=GqTY3bxZcmkxwOt0uaxeTTrolyHlK+Oc6VHtDsW6Kd/Liiq6Sfl4PDxidxxz00jlPhNv
+	 oU4bGlimGYJeMRG4TlaxdybzO0P9UtBB+P5qEm6B6o7wNGluZvXrKopgHrvSbnBc2Y4MG
+	 eif33VhTd9jZnj9ZG/sXEQAsm0FvGs4470u7FA8l2h0vDs3zeZxq7W0Ncd2ksnwHboPVt
+	 R56Lrw5TIqbRDFvuJJyiv9eFrTCpA31gfY3ge85O69oqCwAFWSWD04vAdTwuRSclQsJle
+	 LrDLooN0je4iCdpUlGccG3XyxxsUsvZKDqqHfqXV3Zxti/XWlm0ZUUM+wPM3LsW+RTw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0058B606A32C
-	for <linux-pm@vger.kernel.org>; Thu,  3 Dec 2026 11:51:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0058B606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=H2z8jmFt;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h1yX+n5x
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AGAsn1683704
-	for <linux-pm@vger.kernel.org>; Thu, 3 Dec 2026 11:51:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=TL50zZn50Md1YY/0aLT3lyUTuP6ZW1im4G2
-	vaxqFhhI=; b=H2z8jmFtEpFlspx+wA1K/qqfbE+RwI7yCXkQd42lGj6ow3i0TG2
-	TqPsMQhwoMm12kGtIYCmumcqblP3eVIUAmMGaRaFFf4f+5fAIT7uXISkoph7bC8g
-	xyXip6yZ89Uu6obLCcsbPCPUUQ1UfCQTyQsFfL9nCIKHwP1KIYfIzAdMpJFBBLYB
-	RzABWWcH51tIpsSQAa8otT4EUPHWILpYMLC4l7xd+lMyavwFhYC5G/h3RlBiF5CR
-	P4qgYcL6aZ9Y1PUHODVDqyzWqs4vgUC0jo04H+5mtnNV6TWFYF3QKef46dFwGsiD
-	Qe8IM45so07plEKEQ6crlPIe7igHST719pA==
-Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb6durdw2-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Thu, 03 Dec 2026 11:51:07 +0000 (GMT)
-Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-92114c39cadso264397456d6.2
-        for <linux-pm@vger.kernel.org>; Thu, 03 Dec 2026 03:51:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796298667; x=1796903467; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TL50zZn50Md1YY/0aLT3lyUTuP6ZW1im4G2vaxqFhhI=;
-        b=h1yX+n5xQ/+wWGhf1xAjS0h9SDFBM93Nzc1tJCfnONLvBa/NeyqAkzDbzpTSmOJDof
-         qLZ4/jliPqx+UuBO4RT882H5ooV28aar95F1dfwOoDKzGnGBe3naorptvtGrftrSghoU
-         bdX7kO/k/s1fGeEZqxPvJWkU3sSqpFHg2YVq02Q3TnT2So5e5isUHriiY9TTfyjvsIwI
-         4Be6p690Agei4HHFU9QI/EwoopAPj5aAeXTvRVbIKMGTjBs3xH0LO2xnJxQYfyoxi0pe
-         xErhKhuyzhIqXEYjvLJQieHaCHJIPxe1gBqySNif5U/LY9M3kMUNU8nX5ncH70Bo8YsQ
-         PPjg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796298667; x=1796903467;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TL50zZn50Md1YY/0aLT3lyUTuP6ZW1im4G2vaxqFhhI=;
-        b=w+qXyMdQeiDlwg2iSlLEURyCieJA5Qp7MR7ZNc+TZteLqYoLFwHPnIBCBgA1K/6kC3
-         yb8jTz3XDLer9sDzCzIB6idWD6ox2hasDUk1hWjrw1MTNzEblBsdJLQZO9cpGT/BSfos
-         x3FMUSutUtu2cYiNaopgG3AoEMMZkphloXn2Z3UyxXal+tOJx1QRkKdsT1KaXw4yjBd0
-         x3ZNUHDHNhPc+h+9Lyqlf8xRXw2i5oO4MU7O3zFJZotA9+JIOw4DiJh2bpmARQcpiGQs
-         kyAj96pF1f7LN2bStceY+tEoC4BJELFIKjmU3kvUQhKohFlhZYpfh3shlTF6U026lUwf
-         Y6/w==
-X-Forwarded-Encrypted: i=1; AL+hErHj0mSvk9rNdng3szltIGL6XcReQj706IcqEPwIpYLjCB7YZGO/Rdbi1iTrrVVF5MypyhqghgkK8A==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/UMNWGSrwYDCPpuHdsoeNp2deeXKoKM85CfXu52Fo23xrzVvEI
-	g/F7W4uS42dAnUqKjLig4ewH8ITCCBEWfIWocHAFyiev0TO3Q/L5tRcTgN+PX0QwqQV1Ygze5rE
-	wvbjZBpj6j/sUeM92OZ5n8+YjKgzI8OuksCyd00NjMvJ0Ew2IqfupBcJYywrhUA==
-X-Gm-Gg: AZFdTZfKdNuUncf/FWLQC6Ku2qWAXmbQiPtrQp6BvWUA0Vx/MWOcvK2I+u3LIOTDZ8k
-	8w/8Q4/V6Xd86UyT5KOjdMG2NR/JNv6kP+D5/xg2cmcN3W6CMPudzrUV/fknyBV65hpAw54JBVj
-	EOuWcUB/kuD4av0/E1X5giTUYarDGBmahleloc5LGcZUijlRsXfRjecMnqbenSIK2tlSEr2qIUy
-	jvcC12ZsdLesARsQvMSik+cX70ellAegi0hKjWjT5tWNFzDOvRq6JRnH2lBRaWhAKJequun/Fyi
-	0o2CbANHk84pvnaApzDBL5AClZYusZSUtPAFsqJsVROw5zOoXxaFtmug3auahpNHe3FK0pYZVMS
-	g2ApBN/DarLvQwqEhYCnGN/qlA/cJq1Q9hnOiqzE8e6ZBhEpiTPWzRvrFoAlr/OV3LKXrcIWm46
-	lmbDrCplJMYYwi8vqNQusyHfVn3IkwA08=
-X-Received: by 2002:a05:620a:258b:b0:93f:633b:ee13 with SMTP id af79cd13be357-949ba965a39mr7831823185a.28.1796298667187;
-        Thu, 03 Dec 2026 03:51:07 -0800 (PST)
-X-Received: by 2002:a05:620a:258b:b0:93f:633b:ee13 with SMTP id af79cd13be357-949ba965a39mr7831819585a.28.1796298666654;
-        Thu, 03 Dec 2026 03:51:06 -0800 (PST)
-Received: from uffe-tuxpro14.. (h-178-174-189-39.A498.priv.bahnhof.se. [178.174.189.39])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513acfe25asm1447341366b.11.2026.12.03.03.51.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 03:51:05 -0800 (PST)
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-To: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-        Saravana Kannan <saravanak@kernel.org>,
-        "Rafael J . Wysocki" <rafael@kernel.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        driver-core@lists.linux.dev
-Cc: Ulf Hansson <ulf.hansson@oss.qualcomm.com>, linux-pm@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-        stable@vger.kernel.org
-Subject: [PATCH] driver core: Fix potential use-after-free for devs in deferred_sync list
-Date: Thu,  3 Dec 2026 12:50:53 +0100
-Message-ID: <20261203115053.300760-1-ulf.hansson@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id A46921F00896;
+	Thu,  3 Dec 2026 12:03:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796299419;
+	bh=FhL+IzLPVDO6nO0AldBNoNQbj4vDaHoQsn5eUfoqbPk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=e1L+jhDPVeyZ77GTZb9uU8KOSfnP5+vDl+DONrqTsfsn3smXU+fszHf4yK1HK+rFl
+	 wHRyEC+Oxj3xauv3XGqyNwvl0KHHDkVdDA7YqhYU3KbC+STXxb7bNtbiAXFr6XjR+A
+	 8Br0XaEfWXDCXRxnRsIN2+MJxY72ibi6HTcwrC2W2iNzTWvOksrboov2nDA/kV0ytL
+	 QuIk6J0mTq+ffubjBzDRXHT5XSW9Hjr+u4A8HKxV1/Y8aqMmxGqvae/I8rvX5O0u91
+	 VnjqJWhIx9YZ6F+K/t7S93g2TG/lWS/+ghtjF+rheohwi7haK0QAQvpKoprZof4pdE
+	 O2PYLb/+L3aHw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3079D4F959;
+	Thu,  3 Dec 2026 12:03:38 +0000 (UTC)
+From: Ben Grisdale via B4 Relay <devnull+bengris32.protonmail.ch@kernel.org>
+Date: Thu, 03 Dec 2026 12:03:24 +0000
+Subject: [PATCH 1/4] thermal/drivers/mediatek: Add efuse calibration
+ support for mobile SoCs
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -122,162 +83,209 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: Huc1bz-9jEli7GS0C_ZanmF953ptn6Qf
-X-Proofpoint-ORIG-GUID: Huc1bz-9jEli7GS0C_ZanmF953ptn6Qf
-X-Authority-Analysis: v=2.4 cv=ZsJ4uN7G c=1 sm=1 tr=0 ts=6b1157ab cx=c_pps
- a=wEM5vcRIz55oU/E2lInRtA==:117 a=h7aNHqOhPKB91FvYUefsSA==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=suWpT-ggreXudhtGGVgA:9 a=OIgjcC2v60KrkQgK7BGD:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0NyBTYWx0ZWRfX2V8MnlRmX7QB
- fcq7vDjVhL158b5PtPlszWJ4hEOt4bgEk2oS1GaEXB3zwS5R0VOXy166rmEN2KMRTM24N02lWTc
- lG3UrpoGY8lqdVFgVIV2pf6xVhzryL+OsowaMAaJMQ5lKVkBKB/DldUwEH+bUDSjTzIYgq+X5de
- /yBZJ3lYbmwGTCLB8r15iHjjmDEBzBi29m6zksnQCsJrpjWcRqmkh9+Koik4lFRydgju9XMoFAp
- wsBQQb1wruyN3twypusFjMgOdmVufUwWHVxpQ16/ZRh8t6Y3+Otp6eDKi9vjfxC/w4dg2NAK7XC
- 3UaqTTDswrLhvW3mNAr9w9RkpYsgvt3xo6kwP9I1QfChGhHiOSNbAzlptPSeSjfua8d9SPLgvi5
- kJkB0BPjJiFmc35EWtkbBsLS92Mg7mBd8XKg+xMosoepynuvZH0EzKq7Akgvqh3b2Wa3NuiKux1
- IQTqD9VV/9lscBk4vAg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0NyBTYWx0ZWRfX/Kvd8RJRhI3v
- GDWp7CUxYw8gIpc24vlIL5PTktxn5MPZdjGqbxysXPiWPlsxdiEGlnTgo4s3LFBBG8lMg2Nb+JI
- vr/mGm4+js1m9jL7O2cu04ptK7pRAcQ=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 phishscore=0 priorityscore=1501 impostorscore=0
- suspectscore=0 spamscore=0 adultscore=0 malwarescore=0 bulkscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030047
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-mt6797-thermal-support-v1-1-19595fe11814@protonmail.ch>
+References: <20261203-mt6797-thermal-support-v1-0-19595fe11814@protonmail.ch>
+In-Reply-To: <20261203-mt6797-thermal-support-v1-0-19595fe11814@protonmail.ch>
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Roman Vivchar <rva333@protonmail.com>, linux-pm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, 
+ Ben Grisdale <bengris32@protonmail.ch>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796299417; l=5959;
+ i=bengris32@protonmail.ch; s=20261018; h=from:subject:message-id;
+ bh=WS8ReV65sjnNHvaIFybXOIPhlhR6ZDg5eEL74TThZVs=;
+ b=drdv4yEJF3o5pef00Ysx7HWhL/bGL4pdTV7itkjelEv73suySt868miWn2bC/Rk7pzFNKxJ+S
+ kXmXnWmJKJwClu4V7+xk0Y/+IDpvKWciCpv/wotk4C7xa5NDbgfrmqc
+X-Developer-Key: i=bengris32@protonmail.ch; a=ed25519;
+ pk=4ewFRC2yNph/tXokHVzIDlgOA9Hxecf1AlBuD4eOnaU=
+X-Endpoint-Received: by B4 Relay for bengris32@protonmail.ch/20261018 with
+ auth_id=1233
+X-Original-From: Ben Grisdale <bengris32@protonmail.ch>
+Reply-To: bengris32@protonmail.ch
+Content-Transfer-Encoding: 7bit
 
-In case sync_state has been temporarily paused, a supplier device may be put
-on the deferred_sync list to be handled when sync_state is resumed. The
-device could be removed before that happens, which would lead to a
-use-after-free.
+From: Ben Grisdale <bengris32@protonmail.ch>
 
-Fix this by holding a reference to the device while it's on deferred_sync
-list. Let's drop the reference when it's removed from the list in
-device_links_supplier_sync_state_resume() or from
-device_links_driver_cleanup().
+The efuse calibration layout on mobile MediaTek SoCs (MT67xx / MT68xx)
+seems to sit in between the V1 and V2 layout. Whilst it overall is
+mostly V1, it has additional entries for ADC_OE, which is otherwise
+only seen in the V2 efuse layout [1] [2] [3] [4].
 
-Now as dev->links.defer_sync is shared between deferred_sync and the
-transient lists used to call sync_state, the two cases can't easily be
-distinguished when deciding who owns the reference for the device. Let's
-therefore add a separate list node, links.sync_list, for the transient
-lists, so each node and its reference have a single owner.
+The downstream driver's implementation for raw_to_mcelsius uses a modified
+version of the V2 calculations, with differences being: VTS value for each
+sensor and slightly adjusted constants / slope correction.
 
-Fixes: fc5a251d0fd7 ("driver core: Add sync_state driver/bus callback")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Link: https://github.com/helio-x20/linux/blob/helio-x20/drivers/misc/mediatek/thermal/mt6797/src/mtk_tc.c#L326-L659 [1]
+Link: https://github.com/NotKit/kernel-4.4-alps/blob/master/drivers/misc/mediatek/thermal/mt6757/src/mtk_tc.c#L257-L570 [2]
+Link: https://github.com/LineageOS/android_kernel_xiaomi_mt6768/blob/lineage-24.0/drivers/misc/mediatek/thermal/mt6768/src/mtk_tc.c#L280-L643 [3]
+Link: https://github.com/LineageOS/android_kernel_xiaomi_mt6768/blob/lineage-24.0/drivers/misc/mediatek/thermal/mt6873/src/mtk_tc.c#L212-L584 [4]
+[rva333: select calibration value from the struct field instead]
+Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
 ---
- drivers/base/core.c    | 25 ++++++++++++++-----------
- include/linux/device.h |  2 ++
- 2 files changed, 16 insertions(+), 11 deletions(-)
+ drivers/thermal/mediatek/auxadc_thermal.c | 93 ++++++++++++++++++++++++++++++-
+ 1 file changed, 91 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/base/core.c b/drivers/base/core.c
-index 44f79f427b6b..693c5d645f83 100644
---- a/drivers/base/core.c
-+++ b/drivers/base/core.c
-@@ -1219,11 +1219,11 @@ static void __device_links_queue_sync_state(struct device *dev,
- 	 */
- 	dev_set_state_synced(dev);
+diff --git a/drivers/thermal/mediatek/auxadc_thermal.c b/drivers/thermal/mediatek/auxadc_thermal.c
+index 434f856c0f04..5b116cbb0af9 100644
+--- a/drivers/thermal/mediatek/auxadc_thermal.c
++++ b/drivers/thermal/mediatek/auxadc_thermal.c
+@@ -140,6 +140,12 @@
+ #define CALIB_BUF0_O_SLOPE_SIGN_V1(x)	(((x) >> 7) & 0x1)
+ #define CALIB_BUF1_ID_V1(x)		(((x) >> 9) & 0x1)
  
--	if (WARN_ON(!list_empty(&dev->links.defer_sync)))
-+	if (WARN_ON(!list_empty(&dev->links.sync_list)))
- 		return;
++/*
++ * Layout of the fuses providing the calibration data
++ * These macros could be used for MT67XX and MT68XX.
++ */
++#define CALIB_BUF1_ADC_OE_V1_5(x)	(((x) >> 12) & 0x3ff)
++
+ /*
+  * Layout of the fuses providing the calibration data
+  * These macros could be used for MT7622.
+@@ -180,6 +186,7 @@ enum {
  
- 	get_device(dev);
--	list_add_tail(&dev->links.defer_sync, list);
-+	list_add_tail(&dev->links.sync_list, list);
+ enum mtk_thermal_version {
+ 	MTK_THERMAL_V1 = 1,
++	MTK_THERMAL_V1_5,
+ 	MTK_THERMAL_V2,
+ 	MTK_THERMAL_V3,
+ };
+@@ -724,6 +731,37 @@ static int raw_to_mcelsius_v1(struct mtk_thermal *mt, int sensno, s32 raw)
+ 	return mt->degc_cali * 500 - tmp;
  }
  
- /**
-@@ -1241,8 +1241,8 @@ static void device_links_flush_sync_list(struct list_head *list,
++static int raw_to_mcelsius_v1_5(struct mtk_thermal *mt, int sensno, s32 raw)
++{
++	s32 format_1;
++	s32 format_2;
++	s32 g_oe;
++	s32 g_gain;
++	s32 g_x_roomt;
++	s32 tmp;
++
++	if (raw == 0)
++		return 0;
++
++	raw &= 0xfff;
++	g_gain = 10000 + (((mt->adc_ge - 512) * 10000) >> 12);
++	g_oe = mt->adc_oe - 512;
++	format_1 = mt->vts[sensno] + 3350 - g_oe;
++	format_2 = (mt->degc_cali * 10) >> 1;
++	g_x_roomt = (((format_1 * 10000) >> 12) * 10000) / g_gain;
++
++	tmp = (((((raw - g_oe) * 10000) >> 12) * 10000) / g_gain) - g_x_roomt;
++	tmp = tmp * 15 / 18;
++
++	if (mt->o_slope_sign == 0)
++		tmp = (tmp * 1000) / (mt->conf->cali_val + mt->o_slope * 10);
++	else
++		tmp = (tmp * 1000) / (mt->conf->cali_val - mt->o_slope * 10);
++
++	tmp = tmp - (tmp << 1);
++	return (format_2 + tmp) * 100;
++}
++
+ static int raw_to_mcelsius_v2(struct mtk_thermal *mt, int sensno, s32 raw)
  {
- 	struct device *dev, *tmp;
+ 	s32 format_1;
+@@ -930,7 +968,8 @@ static void mtk_thermal_init_bank(struct mtk_thermal *mt, int num,
+ 	writel(auxadc_phys_base + AUXADC_CON1_CLR_V,
+ 	       controller_base + TEMP_ADCMUXADDR);
  
--	list_for_each_entry_safe(dev, tmp, list, links.defer_sync) {
--		list_del_init(&dev->links.defer_sync);
-+	list_for_each_entry_safe(dev, tmp, list, links.sync_list) {
-+		list_del_init(&dev->links.sync_list);
- 
- 		if (dev != dont_lock_dev)
- 			device_lock(dev);
-@@ -1278,12 +1278,9 @@ void device_links_supplier_sync_state_resume(void)
- 		goto out;
- 
- 	list_for_each_entry_safe(dev, tmp, &deferred_sync, links.defer_sync) {
--		/*
--		 * Delete from deferred_sync list before queuing it to
--		 * sync_list because defer_sync is used for both lists.
--		 */
- 		list_del_init(&dev->links.defer_sync);
- 		__device_links_queue_sync_state(dev, &sync_list);
-+		put_device(dev);
- 	}
- out:
- 	device_links_write_unlock();
-@@ -1300,8 +1297,10 @@ late_initcall(sync_state_resume_initcall);
- 
- static void __device_links_supplier_defer_sync(struct device *sup)
- {
--	if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup))
-+	if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)) {
-+		get_device(sup);
- 		list_add_tail(&sup->links.defer_sync, &deferred_sync);
-+	}
- }
- 
- static void device_link_drop_managed(struct device_link *link)
-@@ -1587,7 +1586,10 @@ void device_links_driver_cleanup(struct device *dev)
- 		WRITE_ONCE(link->status, DL_STATE_DORMANT);
- 	}
- 
--	list_del_init(&dev->links.defer_sync);
-+	if (!list_empty(&dev->links.defer_sync)) {
-+		list_del_init(&dev->links.defer_sync);
-+		put_device(dev);
-+	}
- 	__device_links_no_driver(dev);
- 
- 	device_links_write_unlock();
-@@ -1867,7 +1869,7 @@ static int fw_devlink_dev_sync_state(struct device *dev, void *data)
- 	dev_warn(sup, "Timed out. Forcing sync_state()\n");
- 	dev_set_state_synced(sup);
- 	get_device(sup);
--	list_add_tail(&sup->links.defer_sync, data);
-+	list_add_tail(&sup->links.sync_list, data);
- 
+-	if (mt->conf->version == MTK_THERMAL_V1) {
++	if (mt->conf->version == MTK_THERMAL_V1 ||
++	    mt->conf->version == MTK_THERMAL_V1_5) {
+ 		/* AHB address for pnp sensor mux selection */
+ 		writel(apmixed_phys_base + APMIXED_SYS_TS_CON1,
+ 		       controller_base + TEMP_PNPMUXADDR);
+@@ -1034,6 +1073,50 @@ static int mtk_thermal_extract_efuse_v1(struct mtk_thermal *mt, u32 *buf)
  	return 0;
  }
-@@ -3249,6 +3251,7 @@ void device_initialize(struct device *dev)
- 	INIT_LIST_HEAD(&dev->links.consumers);
- 	INIT_LIST_HEAD(&dev->links.suppliers);
- 	INIT_LIST_HEAD(&dev->links.defer_sync);
-+	INIT_LIST_HEAD(&dev->links.sync_list);
- 	dev->links.status = DL_DEV_NO_DRIVER;
- 	dev_assign_dma_coherent(dev, dma_default_coherent);
- 	swiotlb_dev_init(dev);
-diff --git a/include/linux/device.h b/include/linux/device.h
-index 6b082c638d45..ba6879502b60 100644
---- a/include/linux/device.h
-+++ b/include/linux/device.h
-@@ -485,12 +485,14 @@ enum device_removable {
-  * @suppliers: List of links to supplier devices.
-  * @consumers: List of links to consumer devices.
-  * @defer_sync: Hook to global list of devices that have deferred sync_state.
-+ * @sync_list: Hook to a transient list of devices queued for sync_state.
-  * @status: Driver status information.
-  */
- struct dev_links_info {
- 	struct list_head suppliers;
- 	struct list_head consumers;
- 	struct list_head defer_sync;
-+	struct list_head sync_list;
- 	enum dl_dev_state status;
- };
  
++static int mtk_thermal_extract_efuse_v1_5(struct mtk_thermal *mt, u32 *buf)
++{
++	int i;
++
++	if (!(buf[0] & CALIB_BUF0_VALID_V1))
++		return -EINVAL;
++
++	mt->adc_ge = CALIB_BUF1_ADC_GE_V1(buf[1]);
++	mt->adc_oe = CALIB_BUF1_ADC_OE_V1_5(buf[1]);
++
++	for (i = 0; i < mt->conf->num_sensors; i++) {
++		switch (mt->conf->vts_index[i]) {
++		case VTS1:
++			mt->vts[VTS1] = CALIB_BUF0_VTS_TS1_V1(buf[0]);
++			break;
++		case VTS2:
++			mt->vts[VTS2] = CALIB_BUF0_VTS_TS2_V1(buf[0]);
++			break;
++		case VTS3:
++			mt->vts[VTS3] = CALIB_BUF1_VTS_TS3_V1(buf[1]);
++			break;
++		case VTS4:
++			mt->vts[VTS4] = CALIB_BUF2_VTS_TS4_V1(buf[2]);
++			break;
++		case VTS5:
++			mt->vts[VTS5] = CALIB_BUF2_VTS_TS5_V1(buf[2]);
++			break;
++		case VTSABB:
++			mt->vts[VTSABB] =
++				CALIB_BUF2_VTS_TSABB_V1(buf[2]);
++			break;
++		default:
++			break;
++		}
++	}
++
++	mt->degc_cali = CALIB_BUF0_DEGC_CALI_V1(buf[0]);
++	mt->o_slope_sign = CALIB_BUF0_O_SLOPE_SIGN_V1(buf[0]);
++	if (CALIB_BUF1_ID_V1(buf[1]))
++		mt->o_slope = CALIB_BUF0_O_SLOPE_V1(buf[0]);
++
++	return 0;
++}
++
+ static int mtk_thermal_extract_efuse_v2(struct mtk_thermal *mt, u32 *buf)
+ {
+ 	if (!CALIB_BUF1_VALID_V2(buf[1]))
+@@ -1110,6 +1193,9 @@ static int mtk_thermal_get_calibration_data(struct device *dev,
+ 	case MTK_THERMAL_V1:
+ 		ret = mtk_thermal_extract_efuse_v1(mt, buf);
+ 		break;
++	case MTK_THERMAL_V1_5:
++		ret = mtk_thermal_extract_efuse_v1_5(mt, buf);
++		break;
+ 	case MTK_THERMAL_V2:
+ 		ret = mtk_thermal_extract_efuse_v2(mt, buf);
+ 		break;
+@@ -1270,11 +1356,14 @@ static int mtk_thermal_probe(struct platform_device *pdev)
+ 
+ 	mtk_thermal_turn_on_buffer(mt, apmixed_base);
+ 
+-	if (mt->conf->version != MTK_THERMAL_V1)
++	if (mt->conf->version != MTK_THERMAL_V1 &&
++	    mt->conf->version != MTK_THERMAL_V1_5)
+ 		mtk_thermal_release_periodic_ts(mt, auxadc_base);
+ 
+ 	if (mt->conf->version == MTK_THERMAL_V1)
+ 		mt->raw_to_mcelsius = raw_to_mcelsius_v1;
++	else if (mt->conf->version == MTK_THERMAL_V1_5)
++		mt->raw_to_mcelsius = raw_to_mcelsius_v1_5;
+ 	else if (mt->conf->version == MTK_THERMAL_V2)
+ 		mt->raw_to_mcelsius = raw_to_mcelsius_v2;
+ 	else
+
 -- 
-2.43.0
+2.56.0
+
 
