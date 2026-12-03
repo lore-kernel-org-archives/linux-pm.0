@@ -1,79 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796292555;
-	b=rFanlvZIva9ostaQk4ZhA19WsYA3VKLJaCheCljtZXaKJDSt/SMl/1xqtM6uoaO47UQU
-	 VB7J9PDTBYqdKsPALXypwHXKvP6e2kU0gxaLkXw6xLmVEmVsOKrzljhwJgkDPF99MgRDn
-	 CbnE7ymk3fSn7MaBgUVfi3pnCh/2Rkj+hHEdxu5jFOiferqWxGNO30M5vuhRYsar9NT5S
-	 VTcmf098Ql/SLGwhZh84Tq5+kqVfR+2MCDThVsJhv0WAyS2vO51tyXNQpZP4HB0+AZJgz
-	 QrUmefG60g1bvu0bROJQGgX9E5O9iTPe7s08/AaOPUTY6DiczUBOKnbYBAH1TpqgIXg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796292555;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kCGN27XZ2ij1mhVU5u1NT4LDJl1/1JwTcT6+2RN4yNE=;
-	b=pr8lcM7jTPlGYl8PFgSSchR4gylNIxc/0uWN1pWdxvtIRZtW70tg3NPgds5sqaXyUd6V
-	 4+VxSwMZIBuAtLLi5na+zXz74XuhlypHiJZKdf2vxT9TZNhpMnSntYxgnNYQdjL3HC8sQ
-	 +Hyh7b64+393pC7WxvkSD7WHWijf6mXkw1YsSFYq2ArzcmxaxvysorXfyeXNoEiuWkH2P
-	 1kG7kxOtIJKBRzSnpFwz2P4tsvf9zSAPI9S6E8sPYcGRLmcqBaK6kx9bz3b0vQsFEiJEq
-	 SysA62L4VDtQoVqCwly25ASQwEkjwJ9y2f1Mwz5IvA8sFc0ODgG4bcmBlthb5zjdnWg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dtR/gXOY";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4541606A322;
-	Thu,  3 Dec 2026 10:09:14 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtR/gXOY
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796292554;
-	b=Cqgyeiua51pZk94YqObl5rHZtbXGGsx7ZtcV9s6mULnhAbT2Qq2An58l8YavNf81McaA
-	 vfJwIymGuuCPDLEIrnDKuwAOa5tnUTffvYIhVPGtAekzj8a3EcrHQ+ZSsNpKvj4BfnwYy
-	 2rI5PVW40hPK5q9nr2+DVR1wQLpmeC3sKMhtp8CPo0RHLfZzJoBHLDkXzuwrZMUaCIAh1
-	 eWekqiH2esKuBkFQasLLqQ25ICr8uYWdiDex7bKLIMcjPq2uqv41JdmN2tulX3rnoOMxt
-	 tu5DwTIIiWCoFrC3m9CyltSfmVlQzoP8B8+9mL0ht7mhSBfW9pIHbcC+aRBY64vV56w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796292554;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kCGN27XZ2ij1mhVU5u1NT4LDJl1/1JwTcT6+2RN4yNE=;
-	b=FsjTBVpkkiMnAK+b8M+wjTD/Q917JnIQCFbRxD7rFPTcv6I8bsUTuoYjLihW42cyWqtF
-	 ab52AMgjJO74zz2F27SVivG+avehwnJMXOtCZ2n6DXin/+ymFlfGo9gbezzgIL7HlfEF1
-	 uLGST8Dh/y/VqMOKD5H7D/DrJGOX6DuTUczV6PWa5ySwY1Ib8sUtB3axDI7Fasqy3J+l1
-	 f+gBH//5dV57hzkFJbbhQhRs3rCrgEmzS3p5Jov0NF3/dLocfcxoyJLxPK4VHkPWY/1FG
-	 qDaZsTBBHxmWwEx/4ijIEVpKP3vACopuevLfAPyDUgCOW44sa7SrsADuVEV8mJ5vT+Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796292578;
+	b=GvdbSLlpHMeXfFkU2mzbZBBNdnoQL/WLBVap0jafs8cZ+YMwKGzLHiqFTmc/I3M0ol2U
+	 YYBuj3/CkRCKtfcwI9BCd2o3GyOcirsD/PZwBRQ0zXMXJqnSYibz9oG0SeQk9f7sqRkOG
+	 e1cxLC/BqxDjAc9dPVxlVyN/zww+vvTuXmp08aTjsqCZrIOGpFEa7smQPvd+rkQbEsxQa
+	 gMVy+KlfpO9WoMDGRbU17VIjvJm60+1FNU+oOC17dd8q7pJPMQa1gix1w/YkndlzYOUG+
+	 p/uvVOApNdfgz9Hykh0PSIHZuxOiksxM2nwbUMj+CFShboCF+qmwR5YpPbzrJC87QkQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292578;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=EilmpMwLLkmrSR+jUhhPTjdKc7e23si1dAfhW50OLrk=;
+	b=Ec7PgG3i9o9K7EOss09uT5IZtB0+asUBpF9CvoLICEGRP8QmIJ5enRtC0A5YDDZqmnsF
+	 quVqDgGRB2toq/PdOxodZX+XhJRxf7/TduiAvRHlBu8jeETElnRr26Hpmyaz2if0drGCb
+	 a2RKKokRcZ+Hx/6BsuEwlMOpYMKlLLI0NW7uYI+gS3iddmd+OySChaE/QHznAHKC71Y4U
+	 +rWuPR0SAZArqt00KKIGBqtFAyyPJ5mpmzlrCpM09mwV/PvuDHrprxEi5edqwTutS0teo
+	 jULtRddaH215rdLkRsS8fdHqd34iOxkG5xf0FrJekbnFbpD3lkGdxLKLLrMF33KZaNg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=e4yezX1X;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DB27D1F00893;
-	Thu,  3 Dec 2026 10:09:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796292554;
-	bh=kCGN27XZ2ij1mhVU5u1NT4LDJl1/1JwTcT6+2RN4yNE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=dtR/gXOYQnOoKZ0uwOpLh7yNf4g1ZqxnGyg6dv64Va5K3zgrl/oKE4LUvEcnyDSMt
-	 bMeHXMNkSeMhiczmOkrrH9Zp+b1FTEB5uDjSOUIQgSiwdhYpFXt1z1f40OGDcSvpZj
-	 eOWYgkEq8SmI4imM93d1VZxzvsq7Il++qBH0B4YS7fmCEZ8eOM7GdImZ0YM/FHtycc
-	 qPlTRXpkMrvshdMDS9GVgkLRtKqZbovluJFJPh3otkLT+3vkkcqoaulbovthaFvQJe
-	 FK8CXy4PM/CyTWglJGnYR7Skv3WL9qqabV+p9bpN4gODQCPx3LvUyN/yTcG8m7EULr
-	 nl5hdIc8KiK/A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3A94E4F8DF;
-	Thu,  3 Dec 2026 10:09:13 +0000 (UTC)
-From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
-Date: Thu, 03 Dec 2026 18:09:11 +0800
-Subject: [PATCH] pmdomain: core: Propagate power-on errors during system
- resume
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34991606A32C
+	for <linux-pm@vger.kernel.org>; Thu,  3 Dec 2026 10:09:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34991606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=e4yezX1X
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b59e19b33bso2291703c88.1
+        for <linux-pm@vger.kernel.org>; Thu, 03 Dec 2026 02:09:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796292577; x=1796897377; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EilmpMwLLkmrSR+jUhhPTjdKc7e23si1dAfhW50OLrk=;
+        b=e4yezX1XJ10Z7N59sXnxPcb8lG1p6O/JM7a9eBFDK+yA5EexCVy8W7rPYD4uihW2xv
+         q7KpM0MoX60deFv7uSIV8TuA8qeREIbwdWMb7YjNoksvwVQa6h2wj/a6qTtKYqdnWSKO
+         q3wFizI4WGHfEn4gQyjZmMfzdStv30YBm9hpwIi9ah6tZRtx6OdeOy+nSLEV4cfUMVEt
+         VXmxtz0VwxWxO4jGmGvSkwrCPde0xXbE4rCTsQ36D2gmzZnMCIeOKwxUScdy7z4sjngM
+         7ZP8WRmykHtvN5jEFBENiEqC9VDNG7DkAF/VpmnCN7B8KQtxM9Sq0OasrNzdDubY376B
+         IaQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796292577; x=1796897377;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EilmpMwLLkmrSR+jUhhPTjdKc7e23si1dAfhW50OLrk=;
+        b=QdtuhNPMiAabl1q2CX2fDBPrXZsNcD+QjRXma8YTnhH83cQ4jioqB3uZwOYJ2F12mw
+         +/gT7BcVR0xIWw2iww4oIUFbDtFK7oZRymOJW88M0SHDVDHIfbUc5/BYpiuXY9LRIZd/
+         UsUmky0tIm8SXGRVf7SGoHgbVF58gZX6DAgq2trk6TT5tGe2xx6vm0ZjApQSABWBvR6N
+         J8BQ0Hn5Z9rZoDS8xbF6pHbDl1Qn44b67xbcmrR85suCYeMZRdoU63gtdjQV4aZuVBHH
+         85VTHckgyJhTFUMvkhct/Ab4OOJ59ywYwdXIjCBdsOCQuWmYN9rD+ezamshvu/IWlCbi
+         AYug==
+X-Forwarded-Encrypted: i=1; AL+hErE0VBMgusvxQKC2J511yLSDqgGEmE6zhE5LMqoAg/CcmjOOHfYxPsosdBA51zrsm3uudc+Jav1+3A==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8q2+/jmkVdis+scd9QYVmdDt4SFqUiwKiW4rLOsWWHQvUC1iaO
+	DQ4z9zCpw1OTpHoZlGGHkzr4/jrjVBvnRxSITqR7K3sfaXrw30DitIq8Mfe93FQ05YQ=
+X-Gm-Gg: AZFdTZf8cGRAQCTlWrXwmQM3kw+D0MYFdST+OZL7PBZZNwpiRfXnGRgLN6JGpk+AfV+
+	YNwNxcuyDuoGiyzGWYhHBnAUGdxzVAJHKH2ZCUINqF/8RNb2EIVzUQ173TX09fXpzJZ6kFox/Iw
+	7zah+LgKIKNPFK+EfHVEbzF7M+TsYrUF1oFDHY6fGz4KRChPfx8+DRUDljsuCazPl9E/GzEAux9
+	euPq61P6l+9X0EFpHMLL1Dw325XfGbbBah/qChl7OmWq1oImzhuuSKfO8skSPMXmvY1VegKzee/
+	zvFTAM1sGL50QXxkBHSN7bDwU5lPadYvIbuvWx69Nxwpn5i+dbBaTh/x/KcPI9G1eSJpYWX055P
+	TBOEeeKOtLwJegjeq5U0od8/eKVzsiOmaAuZ5RfoVOZoqyrsP7u0FhTk1S63J89QKqaIH5usDiV
+	NkPC6CxyM52oTF0jJAqMLJn0WGXM5uyR16LwPmwnE0YKDu74aA6BMY8QlOeB/VkJnlUlpdejN6o
+	uOLxAwuP6rpyxIvOyccl1Ukp1kPR374WmuHKHEBSCjIP9cOG3W0tQyg/XipIpCEZkuVmAKbmGRi
+	Q1f+7AzDs4AgYwsLLEgvSbWlnrPPdANjxxOFF/kAAOx3KOjUJQ==
+X-Received: by 2002:a05:7022:e0b:b0:1a3:8d5f:6f93 with SMTP id a92af1059eb24-1b556882ac7mr61938868c88.17.1796292576713;
+        Thu, 03 Dec 2026 02:09:36 -0800 (PST)
+Received: from localhost ([122.172.83.31])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556840494sm100618681c88.12.2026.12.03.02.09.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 02:09:35 -0800 (PST)
+Date: Thu, 3 Dec 2026 15:39:33 +0530
+From: Viresh Kumar <viresh.kumar@linaro.org>
+To: Bilal Hashim <AeeSec@126.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+	Miguel Ojeda <ojeda@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
+	linux-pm@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] rust: opp: clone cpumask before adding OF table in
+ from_of_cpumask()
+Message-ID: <axE_3fYK40Xsi643@vireshk-B250M-D3H>
+References: <179604464473.13032.3572169864639839233@126.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,190 +100,34 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-fix-genpd-resume-power-on-v1-1-0ef791a73783@qq.com>
-X-B4-Tracking: v=1; b=H4sIAMY/EWsC/yXMUQrCMBCE4auUfXYhjUHFq4gPNpnWFUzCrlWh9
- O5Gffxg5l/IoAKjY7eQ4ikmJTf0m47i9ZInsKRm8s7veu+2PMqbJ+SaWGHzHVzLC8olc9wfEIb
- gQkgjtX9VtPGvfTr/bfNwQ3x8g7SuH/kESct9AAAA
-X-Change-ID: 20261203-fix-genpd-resume-power-on-c78e4b4044df
-To: Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rjw@rjwysocki.net>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Cunhao Lu <1579567540@qq.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796292551; l=5440;
- i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
- bh=72M6e1Y8MaqCoWhwgloaBzJ2+7ZBNNRYAFmEqxs89PM=;
- b=0/0GItbiVb3eZ9ICbQWGJRQZSeyCJXU4ttWfuaEaP8GNLBB0hZ9r4API8+ufbskWNXpb4rbxs
- 9CimowyK2LAA1zQITdipaH4cEXD2U35P0+9qTJFlGyRZT+so64xddcX
-X-Developer-Key: i=1579567540@qq.com; a=ed25519;
- pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
-X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
- auth_id=1177
-X-Original-From: Cunhao Lu <1579567540@qq.com>
-Reply-To: 1579567540@qq.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179604464473.13032.3572169864639839233@126.com>
 
-From: Cunhao Lu <1579567540@qq.com>
+On 30-11-26, 21:17, Bilal Hashim wrote:
+> In Table::from_of_cpumask(), CpumaskVar::try_clone(cpumask) is currently
+> called after bindings::dev_pm_opp_of_cpumask_add_table() succeeds. If
+> the cpumask allocation fails, Table is dropped before table.cpus is set,
+> so Drop does not call dev_pm_opp_of_cpumask_remove_table() and the
+> C-side cpumask OPP table is leaked.
+> 
+> Clone the cpumask before calling dev_pm_opp_of_cpumask_add_table() so
+> that an allocation failure returns cleanly without leaking the OPP
+> table.
+> 
+> Fixes: d52c7e868fbc ("rust: opp: Add abstractions for the OPP table")
+> Signed-off-by: Bilal Hashim <AeeSec@126.com>
+> ---
+> Changes in v2:
+> - Drop the unreachable Self::from_dev() error rollback hunks in
+>   Table::from_of() and Table::from_of_cpumask() and keep only the
+>   CpumaskVar::try_clone() move (thanks to Zhongqiu Han).
+> - Update commit message and add Fixes: tag.
+> ---
+>  rust/kernel/opp.rs | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
 
-genpd_sync_power_on() ignores power-on errors and marks the domain on.
-Genpd can then attempt to power on a child after its parent fails and
-run device start and noirq resume callbacks with the domain off.
+Applied. Thanks.
 
-Mark each domain on only after power-on succeeds and return the first
-error before either callback runs. On failure, drop the parent
-subdomain references acquired by the attempt and try to power off the
-parents already processed, in reverse order.
-
-Balance suspended_count even on failure so the next suspend waits for
-all devices to stop before powering off a shared domain. The void
-dev_pm_genpd_resume() path logs the domain name and errno.
-
-Fixes: 802d8b49a770 ("PM / Domains: Introduce simplified power on routine for system resume")
-Cc: stable@vger.kernel.org
-Signed-off-by: Cunhao Lu <1579567540@qq.com>
----
-I found this issue while testing RK3572 power domain support.
-
-genpd_sync_power_on() discards power-on errors and marks domains as
-on. Device start and noirq resume can then run with the domain off.
-
-This patch returns the power-on error to the PM core before either
-callback runs for the affected device, unwinds parent references and
-balances the suspend count. dev_pm_genpd_resume() logs the error.
-
-Validation:
-
-- Tested in QEMU with injected power-on errors. Before the fix, device
-  start and noirq resume ran after the errors. With the fix, the PM
-  core received the original errors and genpd skipped both callbacks
-  for the affected device. In a two-device test with a power-on failure,
-  the shared domain's suspend count returned to zero after resume. On
-  the next suspend, the domain powered off only after both devices
-  stopped.
-
-- Tested on OK3572-C by injecting NPU parent and child power-on
-  failures and a shift-ready timeout. Genpd returned the original
-  errors and skipped the NPU consumer's noirq resume callback.
----
- drivers/pmdomain/core.c | 56 ++++++++++++++++++++++++++++++++++++++++---------
- 1 file changed, 46 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/pmdomain/core.c b/drivers/pmdomain/core.c
-index 4e0a76f1f08f..00211ed76d4a 100644
---- a/drivers/pmdomain/core.c
-+++ b/drivers/pmdomain/core.c
-@@ -1586,17 +1586,19 @@ static void genpd_sync_power_off(struct generic_pm_domain *genpd, bool use_lock,
-  * @use_lock: use the lock.
-  * @depth: nesting count for lockdep.
-  *
-- * This function is only called in "noirq" and "syscore" stages of system power
-- * transitions. The "noirq" callbacks may be executed asynchronously, thus in
-- * these cases the lock must be held.
-+ * Noirq callers must hold the domain lock as callbacks may run asynchronously.
-+ * Also used in syscore, cpuidle and CPU hotplug paths.
-+ *
-+ * Return: 0 on success or the power-on error.
-  */
--static void genpd_sync_power_on(struct generic_pm_domain *genpd, bool use_lock,
--				unsigned int depth)
-+static int genpd_sync_power_on(struct generic_pm_domain *genpd,
-+			       bool use_lock, unsigned int depth)
- {
- 	struct gpd_link *link;
-+	int ret;
- 
- 	if (genpd_status_on_unlocked(genpd))
--		return;
-+		return 0;
- 
- 	list_for_each_entry(link, &genpd->child_links, child_node) {
- 		genpd_sd_counter_inc(link->parent);
-@@ -1604,14 +1606,40 @@ static void genpd_sync_power_on(struct generic_pm_domain *genpd, bool use_lock,
- 		if (use_lock)
- 			genpd_lock_nested(link->parent, depth + 1);
- 
--		genpd_sync_power_on(link->parent, use_lock, depth + 1);
-+		ret = genpd_sync_power_on(link->parent, use_lock, depth + 1);
- 
- 		if (use_lock)
- 			genpd_unlock(link->parent);
-+
-+		if (ret) {
-+			genpd_sd_counter_dec(link->parent);
-+			goto err;
-+		}
- 	}
- 
--	_genpd_power_on(genpd, false);
-+	ret = _genpd_power_on(genpd, false);
-+	if (ret)
-+		goto err;
-+
- 	genpd->status = GENPD_STATE_ON;
-+
-+	return 0;
-+
-+ err:
-+	list_for_each_entry_continue_reverse(link,
-+					     &genpd->child_links,
-+					     child_node) {
-+		genpd_sd_counter_dec(link->parent);
-+
-+		if (use_lock)
-+			genpd_lock_nested(link->parent, depth + 1);
-+
-+		genpd_sync_power_off(link->parent, use_lock, depth + 1);
-+		if (use_lock)
-+			genpd_unlock(link->parent);
-+	}
-+
-+	return ret;
- }
- 
- /**
-@@ -1737,10 +1765,13 @@ static int genpd_finish_resume(struct device *dev,
- 		return resume_noirq(dev);
- 
- 	genpd_lock(genpd);
--	genpd_sync_power_on(genpd, true, 0);
-+	ret = genpd_sync_power_on(genpd, true, 0);
- 	genpd->suspended_count--;
- 	genpd_unlock(genpd);
- 
-+	if (ret)
-+		return ret;
-+
- 	if (genpd->dev_ops.stop && genpd->dev_ops.start &&
- 	    !pm_runtime_status_suspended(dev)) {
- 		ret = genpd_start_dev(genpd, dev);
-@@ -1861,6 +1892,7 @@ static void genpd_switch_state(struct device *dev, bool suspend)
- {
- 	struct generic_pm_domain *genpd;
- 	bool use_lock;
-+	int ret;
- 
- 	genpd = dev_to_genpd_safe(dev);
- 	if (!genpd)
-@@ -1875,7 +1907,11 @@ static void genpd_switch_state(struct device *dev, bool suspend)
- 		genpd->suspended_count++;
- 		genpd_sync_power_off(genpd, use_lock, 0);
- 	} else {
--		genpd_sync_power_on(genpd, use_lock, 0);
-+		ret = genpd_sync_power_on(genpd, use_lock, 0);
-+		if (ret)
-+			pr_err("Failed to resume PM domain %s: %d\n",
-+			       genpd->name, ret);
-+
- 		genpd->suspended_count--;
- 	}
- 
-
----
-base-commit: f38b782ce0702cd07438e982ee42e1f9427d8946
-change-id: 20261203-fix-genpd-resume-power-on-c78e4b4044df
-
-Best regards,
---  
-Cunhao Lu <1579567540@qq.com>
-
-
+-- 
+viresh
