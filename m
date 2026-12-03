@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309798;
-	b=AHP1LLWJ8hfvRpVyTqpzjJexq/RUG+59Rgo4lGNb0aH9y5g0XQSmw2WdcieV5xkcupFV
-	 QjfOR1sabsTTKwV1JJErhgdQB2K4gzk9Fz6bJvcSasnFHP/Mtj/fcNuvBMpVIeN8Nwa5J
-	 LkUf0Um0Gw2zVhj4dGgzzqzCTUERI6nUF4OIyZ/a7OW5GJXbNT276+7SCbb68kACtwCx8
-	 jlmcic8YyjpO/tQNxOZvspIfXGoNIW731hSbM4g6LON2PJ6aDERkohd+450jrLcittTZ0
-	 2i7E8Nb7qbfWETYqGumtzxq5V6ZbR1BWueahU69dt7qh5MleE+EZLQB3LHOTDCfldPg==
+	t=1796310464;
+	b=bsBhAcaEALAPrEgtHRCfnroapKbbRfX6zbZIBSZKr58oWWS6TO4V/5LGNqQyg3C5kM4u
+	 XfU/zwiFEpmsd8vPMrKOZHCNW7SOox4Gj0kG+1mn7yQW+3JL6JAYfuWVEMKce5hBhmS1S
+	 3RILOH3y8L3AG90MZODVCcGgUggBRVBnXgm1PbupFS82O1jlc4b6zMc5cFiUWIEU4LRcG
+	 nbyN72L6UsU1Z7ohITuP5ig2m8VQnAugZSfVDLUCTc5lALxTzGzxhXBfeeqXH2+A/8Vq2
+	 xpB7lGlvLGEONMmBN1wMID6v8ZPIwa7oBiBnRVwNhEbEgNFKyjNgtECMhIe3X+HJbZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309798;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 To:Cc:Subject:From:References:In-Reply-To;
-	bh=vVGZoW1j49E4bY3KaE+T91qWsMCSVJcurim/QDYKPbg=;
-	b=uKcqJszs9RBR9kddWx+Q+aTjjn+IyONIVAxHY2VUyT+ZCq/FPXPNghenXjY7IgzJOlkp
-	 90IrhaaPNE5n264ioqNOSOtNi4FvQKXhJ8rITdrV1XssYx8acMMB5PyWB6itMyhcaRq3D
-	 52P2DVGTOb2GJunWpECC3ND/Hn7ACQzxAMkXs4za7zPi75stMoaXJStAtJGmZd4NYE/dh
-	 mdMMIyZqq9NvJLgmxH1qpEkstYtoTKNf2n//Jf7aupyUbp9gu4EIRfz1E4LNcB+i12IxW
-	 ATG4PA9+0DhmLZXEFsK1aICkREZY9UUGOye+EK3laeDX73urKiFRlG6xbquJ88hxdHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310464;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=0ckfdLHxO5owShbqLsi6WR08NxZTn+jszu6A52oIixo=;
+	b=XH+QRfqH5hg+h/vY9JXC7mHwse2oWhF1WUclJEM95JEAHF3fzx4yqOwE94R1EqaqRac2
+	 5Cd8TIIpDJ9BHOOIWz5PYqYOVnwGgQe/sn//RtxVQjBKN2gdSfC+RoLzCeTbsVcPavbeN
+	 vgvSlU8DIDjQ3TUbFQItJzqnpfbrteu2cXi9uOM1kUcMuSQg4Gq0rysUtCBI2XkZ8uMtF
+	 ohCeNwzYeZN+L3SccZ2mhYNJJHZbVngNAItSqhjqfNRJCkHPibLWQKvw94SIRDLUCY6gv
+	 jJK/o/U1dqH72UnrbuYXhAehJ5jC2tYjKCVlzKgxBnj217sJfPbnK69+J9End4bnPrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=disroot.org;
-	spf=pass smtp.mailfrom=disroot.org;
-	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=YI3efIU0;
-	arc=none smtp.remote-ip=178.21.23.139
-Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2fA6PMc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C129606A322;
-	Thu,  3 Dec 2026 14:56:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C129606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70786606A32C;
+	Thu,  3 Dec 2026 15:07:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=YI3efIU0
-Received: from mail01.layka.lan (localhost [127.0.0.1])
-	by disroot.org (Postfix) with ESMTP id 46B7388A59;
-	Thu, 03 Dec 2026 15:56:36 +0100 (CET)
-X-Virus-Scanned: SPAM Filter at disroot.org
-Received: from layka.disroot.org ([127.0.0.1])
- by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id dvnl5p5WDwqn; Thu,  3 Dec 2026 15:56:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
-	t=1796309795; bh=IRAKFeAQl/kV5juvFq9tM2qPAujXVrpcyEzJNSb1kBA=;
-	h=Date:To:Cc:Subject:From:References:In-Reply-To;
-	b=YI3efIU07OMxIwCrDTj7Mp6ZoWrQiF4NFePbuLXiPQWYl25mk2+0f0qJNamMYYXPN
-	 nkNi6j8vQ/pxxNg4kX6g9DNd3u8V9XsUiT+PARxED5u69gm/P6emiy9h4EAsxBYbPf
-	 6bKE6XitA96hyOvZbyfwF6fib9FTYuydD9RXtUn5ANG8yuEt75qcSUIaW/A+haA1nN
-	 9Y/Z6h4W7v84cGrf+jRIVLTpJ045/ZfXcnBJaSGLrifMvcRRaerrHrJkthq8dZbV83
-	 Hz9cCqu2aFNUIJp/Isacf6DmEztptzaqvl6OntQW0emNMQVHm0cyc+ZNiLKLNjbPMc
-	 YPCScgSoavcbQ==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2fA6PMc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F2EC1F00899;
+	Thu,  3 Dec 2026 15:07:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796310464;
+	bh=0ckfdLHxO5owShbqLsi6WR08NxZTn+jszu6A52oIixo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=P2fA6PMcseGXbSPk8M1o3IH03q1Wxcl4qCFcx0JFdbeQqj3+WOJ5FCHh/PzcIrBAp
+	 vOGuMWkTp+4wt2Whkkcu9HrVREwlGW04nlTi1bQcTQ2uLWMVEWOahRJp9C5ZlELLWl
+	 us3jMoa5XBsypv7TyM4U2s3NuVojEVd7I4pVQilnM1A+AcXPixyPVc9rSmnAJaRD5f
+	 VIYL1bb4LBEx8NB6mhKZyN20jGK/E017R8HZpm6pYx42Iyu69ODBvB2+xXQGB8wzUb
+	 vLwmawrTrCQJsA0/QmEhV71dsgV3yNDGhjMWp5UmLddTlcIDNM17cDwJfcY1m65lQB
+	 E4x5LdSwZ6pfA==
+Date: Thu, 3 Dec 2026 15:07:39 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Martin Kepplinger-Novakovic <martin.kepplinger-novakovic@ginzinger.com>
+Cc: lgirdwood@gmail.com, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, yibin.gong@nxp.com,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-pm@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: regulator: pca9450: add warm reset for
+ i2c-reset pin
+Message-ID: <91735bf9-bc85-43c2-bec7-c7e5c8b5da2a@sirena.org.uk>
+References: <20261203145051.489939-1-martin.kepplinger-novakovic@ginzinger.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -57,59 +59,42 @@ List-Subscribe: <mailto:linux-pm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 20:26:28 +0530
-Message-Id: <DNB6OCUIXE22.QFQTFJM0E8GU@disroot.org>
-To: =?utf-8?q?Adil_H=C3=BCsrev_Tepe?= <tadilhusrev@gmail.com>, "Sebastian
- Reichel" <sre@kernel.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
- "Kaustabh Chakraborty" <kauschluss@disroot.org>
-Cc: <linux-pm@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, "Krzysztof Kozlowski" <krzk@kernel.org>,
- "Yassine Oudjana" <y.oudjana@protonmail.com>
-Subject: Re: [PATCH v2 3/3] power: supply: s2mu005-battery: add S2MU106
- support
-From: "Kaustabh Chakraborty" <kauschluss@disroot.org>
-References: <20261128-s2mu106-fg-v2-0-2c3142e05aaf@gmail.com>
- <20261128-s2mu106-fg-v2-3-2c3142e05aaf@gmail.com>
-In-Reply-To: <20261128-s2mu106-fg-v2-3-2c3142e05aaf@gmail.com>
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="4sSq7KIX4OrQNbIk"
+Content-Disposition: inline
+In-Reply-To: <20261203145051.489939-1-martin.kepplinger-novakovic@ginzinger.com>
+X-Cookie: Great minds run in great circles.
 
-On 2026-11-28 01:32 +03:00, Adil H=C3=BCsrev Tepe wrote:
-> The S2MU106 fuel gauge uses the same STATUS/RVBAT/RCURCC/RSOC registers
-> and scaling as the S2MU005, but has no MONOUT averaging path; reading the
-> averaged voltage and current through it returns bogus values. Add a
-> per-variant descriptor so the S2MU106 exposes only the instantaneous
-> voltage, current, capacity and status, and derive the status from the
-> instantaneous current when no average is available.
->
-> Signed-off-by: Adil H=C3=BCsrev Tepe <tadilhusrev@gmail.com>
-> ---
->  drivers/power/supply/s2mu005-battery.c | 61 ++++++++++++++++++++++++++++=
-+-----
->  1 file changed, 52 insertions(+), 9 deletions(-)
->
-> diff --git a/drivers/power/supply/s2mu005-battery.c b/drivers/power/suppl=
-y/s2mu005-battery.c
-> index 9798a62ffec..a1bd9ffdd61 100644
-> --- a/drivers/power/supply/s2mu005-battery.c
-> +++ b/drivers/power/supply/s2mu005-battery.c
-> @@ -38,6 +38,7 @@ struct s2mu005_fg {
->  	struct regmap *regmap;
->  	struct power_supply *psy;
->  	struct mutex monout_mutex;
-> +	bool has_monout;
->  };
 
-[...]
+--4sSq7KIX4OrQNbIk
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-> +struct s2mu005_fg_variant {
-> +	const struct power_supply_desc *desc;
-> +	bool has_monout;
-> +};
+On Thu, Dec 03, 2026 at 03:50:50PM +0100, Martin Kepplinger-Novakovic wrote:
+> When resetting via i2c-reset pin, the pca9450 does a cold reset by default
+> (Power recycle all regulators except LDO1, LDO2 and CLK_32K_OUT). Add
+> support for doing Warm Reset (Toggle POR_B for 20 ms) instead if needed.
 
-A small nit, move this struct declaration above, it's a more predictable
-location to keep these in. Hence,
+Please submit patches using subject lines reflecting the style for the
+subsystem, this makes it easier for people to identify relevant patches.
+Look at what existing commits in the area you're changing are doing and
+make sure your subject lines visually resemble what they're doing.
+There's no need to resubmit to fix this alone.
 
-Reviewed-by: Kaustabh Chakraborty <kauschluss@disroot.org>
+--4sSq7KIX4OrQNbIk
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsRhboACgkQJNaLcl1U
+h9Bxewf/aJHs32J+gBiiscPpQ5vzAUGUmfTYo2oueZUweNpA2bmBNUpEd09H67xp
+m5LbRYI1Ypf8q2htjX6cLN69sDE6aLkcGj6w/4sbLhUpGeEjFDzB58ClzNLBfz7P
+81RPsFYiFkdE0WbJG0qSwew3/seKCHc2N3xJYBstz4fwuKBHYOc3oVY1m8SC2Pp/
+jgA6qrDezHMwN7X/80G2kdRwrg38KapazbD03fsd0fU4ZyyzKbMg0o2j71RT7D/2
+WKqD+O+oQAsAMAJRH9cvm1+yy4MyaV/xUub6ZWHQdWVhjlESmyGyGHj+v4JAObQK
+tEiNj0w6U3NZsdup9G0R2AxE5ORJVA==
+=edBy
+-----END PGP SIGNATURE-----
+
+--4sSq7KIX4OrQNbIk--
