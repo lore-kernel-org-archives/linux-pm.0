@@ -1,111 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299733;
-	b=PcjSNkn7k9QEo6ahxIHaQszXZiQWsm7fKPstc8bYD+dbSqxN8gBCXCTCZP+BSK8/f7v5
-	 XADE5K5KiHv+sUUdoSPiEWbZ8MQJHRaRk2tIS6c+69AIH9tM38sDw6qWnG1+yVIsdkHV8
-	 //PRfqOaYVK6DMIS8i6orE3J6sA1QxKGMLatDk2FWwCVd3hs6jPoeJg4YtQsUloxGtvvp
-	 Syq6zqjnTwGmrkzCShJWZHXovOvwnk0EEG77oyFTkYHvXRDmspiThzvqdBVmxKmdagw/t
-	 p3kiafrii8dfFNHQfyOfdB2Mdwd2LIz3YrERV0tcjMDVE/YXQNKQHqatHvWsS9+D+aw==
+	t=1796301125;
+	b=kEWt6GuGWzH4Q1ro7Qlr/MIEILnQfNssGMiWD9+IzucsB7Er6MmLA9bQWj3LSmCGwP/y
+	 OKtPXatTwGlvTGSt9hUS9WhnlWrJLTvkgfhCWtSjskgPdkFx+OZlM2A2UJSk73MynYmMV
+	 h3uZAS/0p41/0GL9JTOUcEZohVXP+PUCBfQe/TND/6MG2Tgr1SoTEWRIx9oYXWgme7PQe
+	 Ednq/ARJ2zbia35wAc13HjncywCGgZLmBFigUjtdSoJ3T4JVopwjywI88NRi7KDQuZuHZ
+	 /ZpRtHjHqphkbahob6kJzgKnFpPIs1EfsbHT1hTGHRqEcper48ACh9WbrVKPDeFqKXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299733;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=sPM4tLRr3HwMA+oF1YDIC62l3xl3fTBQ4SxXWmAnu3c=;
-	b=oCyvlmztA/yenXyA+v3moqL8SGBO9eXlCASDnVSjd2T8IEEpO9WO3YOQdJppMopLX0y5
-	 +t+fWRoqGXz1JChgnzEVim/pdYBktDwjs26LwTvNqzzYivWNt7xUk4tE+fraM0VUtqAom
-	 vWvzT04XpEV9DBwV7DcAUFP4MpNbmb2xUeuJpCe7z74np2Hp1iPAwgRLvqlOXse8UCUOd
-	 UpnhS/NC/rnNP8jmmz4beD7MIA/IdiMgL3QETFwOdtRB6m1wd5LQo3wlqR75wrk1nnvMA
-	 gBHIm5ScESpk6YLKgimY5fJSrxsYCeccdfT9zeBJdVQJ1Uu4ib330Xq60QD3S4BAqEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796301125;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=OOPO8Z8V89os1qPVt7VsNfxBdTN2pZBfAEX4rTIdIQY=;
+	b=WjGlXsmcUrqbsyouSZOB8lh7NmWiuilId/BCeYYTlbkdvVMpv2JYZwrjsnQagSYDYORk
+	 jYe4ZG6J96JwKrGbE1T0asB54mcSRXAHkycDVrp1TrY/CLWIs0w1tYcBGxkFiYOmFDLWY
+	 Am6Ssd5o7ANpfXolth/zawp63G0DoyE6tj8UhnIlLVrF9KR3VcU1A2X3qDmVsFHqGdire
+	 SKYevN/2xjs7rF9ZpUUGLnrMfdHMiDFiyrwaYUnC1JyJr8YrgCXOhE2lqD6dCW5P7UzU7
+	 xvvqUVV2w+qmXPaeptsFZatS0Hrq8W5Jl58ZaI0LrIR+4lqeHVCp20PtLsFFbDJGc+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GUCQER6s;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KpRDXgrR;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqN2cdic;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6358A606AA75
-	for <linux-pm@vger.kernel.org>; Thu,  3 Dec 2026 12:08:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6358A606AA75
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A10E606A683
+	for <linux-pm@vger.kernel.org>; Thu,  3 Dec 2026 12:32:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GUCQER6s;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KpRDXgrR
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AHVet1092355
-	for <linux-pm@vger.kernel.org>; Thu, 3 Dec 2026 12:08:52 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	sPM4tLRr3HwMA+oF1YDIC62l3xl3fTBQ4SxXWmAnu3c=; b=GUCQER6smnjFmHPj
-	uCuicqqoXFJGJXHXu+P1AyxjWPZeet9edamoUkLmt4SsbQ7j9l4UUTg0JiNQ6eA1
-	X9JwktTOZa1NDiQtl9kdOaJlqFiqRUj+J9SWmmKfHhRVCcaTyQXniICOW/XMJdS/
-	H3GqLeaaEfIhhXf6xhrGJtlLTu1aSBlCdCoASZzlsnV5aSfuASFCfk6N7a18VYSH
-	9hYaw5AO7TOK3Msbk0guF3qRXO8o6D6J1i9toTviOd4ZZTYF3gFkLp5Fqdj1s+4l
-	pHPU8+wwEuf8npijgV8Bkw2PqcHkiurSp4HbsnY4cpDMct4nEUla1azFNHgEsXam
-	0OKBIg==
-Received: from mail-vk1-f199.google.com (mail-vk1-f199.google.com [209.85.221.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jayjdtdw2-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Thu, 03 Dec 2026 12:08:52 +0000 (GMT)
-Received: by mail-vk1-f199.google.com with SMTP id 71dfb90a1353d-5ecba171914so778641e0c.3
-        for <linux-pm@vger.kernel.org>; Thu, 03 Dec 2026 04:08:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796299732; x=1796904532; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sPM4tLRr3HwMA+oF1YDIC62l3xl3fTBQ4SxXWmAnu3c=;
-        b=KpRDXgrRS2uxQ7mdqbj+Z8CoV3w3UvvVgMbUaQ1pPvKGZ6DYHmqGnhCbeEijJsr2me
-         jR6wD+fSHEiHXQ+oYHXqoi6M5QbL4BPPrjfx3aMIHgcjTkHybGl66j1IBtjtC0maSht6
-         aD6qVb2TdoMkQWZrlWZhZMiXf4Qm1LNH818B9TJeHDKOW2bpM0gDmud1zEC7hg/X7VLB
-         lGLVk6wuKPUcn9A0cqRV7RFyALbw3FNBwa/8/AyYzoOmpd70MMxFIxNZzr07oIdNseKg
-         PWXt+eUnEw77+9w79UapkUzEH0Z7/UmKnEd2xwMKGtlsSHrYjsyDNlbR93eVQdPgktiR
-         grzg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796299732; x=1796904532;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sPM4tLRr3HwMA+oF1YDIC62l3xl3fTBQ4SxXWmAnu3c=;
-        b=WAPZPjB8SC+Emm2eGcKNa7QF1iZA3wV7xqhTcTMokXWQ3KkRRTnsJnnkD1zOkqEJ7v
-         E8EH1aknHAMYqEqGNnBDS8tnxnTVU0NJh1863G5Sr8EoiptOOSWUnQm9J/jrLC/NXysU
-         a915odKh2AYUj16Nc+6R2tnqxNPK0QSZxzI8w2w48ctn8jQqQxswzbZv1F5Wav3Zugj6
-         6CRGyIANXjmio/TQIlY7vZRJWe1KOsGvvfE6bNbNaDBtJXrkxETM7ODKvsraQ1IvObFK
-         qkd/q1yctee0M96INmSIv8xRFbA0Uih+QBsSaoxtMRUFs3YZ2yWZ6oiOc4CtHscu8HIY
-         XoXw==
-X-Forwarded-Encrypted: i=1; AL+hErEhwuJZXt5x+cW6pnpyTcaqpMdxhppLLQ/unzrI3OWQkYYCmTCplekhbQQ+LIgN/PzPXUHxLKiSpQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9EH3PASNEQjZCzFThM1E6vwsu2zBcm5kgZPhlvY6zxjTRBTzij
-	/Y3N2g6vdIXAKNtUfjfjpC/qjc3lXJHau3AlWpuHJ9N0sIRmjOz/uNo8okWwBFAGxv3g7226uvX
-	mVabLxXg2z4WdfuP/W9gciMfKF1giRMxusozF1IIjrHdgORjXHRdAuDi9FtNBTg==
-X-Gm-Gg: AZFdTZd8bzNXGqU+RP+0wcZOvX5xSLX6yWrXuxXEe1J9XwtTuqZniySLhbqxb9/mAC1
-	TINGeKRMFHz9s1sVhAAkWJemjwz+zcz9l/2OrbfQd5n0ovb+zXobTrLG90xz+yGHOIRzkdZwEwH
-	p1DQX8dJP0D3Jx9uwy+1eSUvJ/9E3OzwNE21IkoQTazfrn1iw/41ieMZSxdmwIjA+SXwBc14CVY
-	HJgjGmcyvMznzDFj/KHdgr5pw15zeCZvLdogYDWce2xTm8dF1qEO8Cq3t1rcNst/CYLWn+k/8zE
-	isaF16gq7m+CpnpDwmjKaGxU6q6maZWOZfg/pK5sS8xViElmM1n21bRdja9uj+hbGuyy4bSRtgP
-	zEeGFlzl7IGjd18H2kEYV4q4iCYOlYlI5o1TGGHIAkubAYGDs3/ZUyDPBsaE94zXTnq0B6Q==
-X-Received: by 2002:a05:6123:4247:10b0:5ea:a8cc:e6fa with SMTP id 71dfb90a1353d-5f00f8d8989mr701577e0c.4.1796299731476;
-        Thu, 03 Dec 2026 04:08:51 -0800 (PST)
-X-Received: by 2002:a05:6123:4247:10b0:5ea:a8cc:e6fa with SMTP id 71dfb90a1353d-5f00f8d8989mr701535e0c.4.1796299730870;
-        Thu, 03 Dec 2026 04:08:50 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513b001172sm1468003866b.79.2026.12.03.04.08.47
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 04:08:50 -0800 (PST)
-Message-ID: <0b0cf9b3-4c6c-4b98-b62b-2c28072d8bdb@oss.qualcomm.com>
-Date: Thu, 3 Dec 2026 13:08:46 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqN2cdic
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7DB21F00893
+	for <linux-pm@vger.kernel.org>; Thu,  3 Dec 2026 12:32:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796301124;
+	bh=OOPO8Z8V89os1qPVt7VsNfxBdTN2pZBfAEX4rTIdIQY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=CqN2cdicV9aw8ntyU3SHBFkOlBgJqO5yNU518J7DzgQEdFlmLRDYg6/evwY3aF5aV
+	 4BUXhim7XBFS0f07uy0979ySj16oSGoUn2Rn2ODGg4f1VTIN4XG4RsI1Arnp2ko2K9
+	 /QAYemjFLRkoP5mluq947MtPSJgAykA+pTbFGgq3ABK4iUhNN5yORRpDd+1FTFRe4H
+	 Rwm1z2dxZFfXPfOGmlnSsky6mu/7GKSIKoflK5c1WL0TPJoXtfJ1WzW2uJVNz23Z26
+	 J4W8oCqhoVechhUxa65ydq7QoOIdjmt5f59BSGmvFz+GspCqkBTIQP3q5pyS5Xfe8o
+	 Jz+wXp/auNCZw==
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c1c0c8d61aso10142918e87.1
+        for <linux-pm@vger.kernel.org>; Thu, 03 Dec 2026 04:32:04 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH2Mq7uPsonPGus2UKYwtLqd1oKDpOnIyZn3tOWjT0I9EF9GSeFzXnIcLgnrkm0CJEl5q1AM2TLHg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Mj5Kb7RNUbqwcSRkFA068hrA/DQFigRSatGkOtHf37xLHcWI3
+	7OvU8g/J19KspDUUAIhR7owuKqw/YTdgkF0mChv0NrYYvsxki/WD7eI2NJ0imfbUQQMpTwQeDWA
+	a1SK7f6Ar9RmWWBNMQnTWNSxivZsk8fI=
+X-Received: by 2002:a05:6512:b1d:b0:5c3:3af7:6d86 with SMTP id
+ 2adb3069b0e04-5c33af76d9amr6625844e87.11.1796301123395; Thu, 03 Dec 2026
+ 04:32:03 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -115,95 +59,171 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC 05/16] pmdomain: core: Support subdomains without
- pstate propagation
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>,
-        Konrad Dybcio <konradybcio@kernel.org>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-        Ulf Hansson <ulfh@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Mike Tipton <mike.tipton@oss.qualcomm.com>,
-        Taniya Das <taniya.das@oss.qualcomm.com>, linux-clk@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
-        driver-core@lists.linux.dev, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org
-References: <20261014-topic-qc_clk_dvfs-v1-0-3041b788e9f7@oss.qualcomm.com>
- <20261014-topic-qc_clk_dvfs-v1-5-3041b788e9f7@oss.qualcomm.com>
- <CAPx+jO8RgKnZEH=H5vD2PkXU=q6n3iApgQSgDyN8YcG=rvQ1WA@mail.gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <CAPx+jO8RgKnZEH=H5vD2PkXU=q6n3iApgQSgDyN8YcG=rvQ1WA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: w_ayZyPTFlj1Wtx6VGg6K_O9_gdVTcC5
-X-Proofpoint-GUID: w_ayZyPTFlj1Wtx6VGg6K_O9_gdVTcC5
-X-Authority-Analysis: v=2.4 cv=QpLLTlyd c=1 sm=1 tr=0 ts=6b115bd4 cx=c_pps
- a=+D9SDfe9YZWTjADjLiQY5g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=MMziP-9YtKDh5qupjgYA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=vmgOmaN-Xu0dpDh8OwbV:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0OCBTYWx0ZWRfX1VdcANtbULdH
- yuNhtQ8TLCfIMFW+r1kADYOMYQMJmvgGIIKrAolPHbbOwByIVdkBG2K5J89khluhFe21pdyhm8C
- Y1Ht6P+wmxQQSJLtUzJktwboyloISrI=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0OCBTYWx0ZWRfX20m+VEP++fLx
- rwUNcvf3ufckVMz41WFvgwaJgxG3urEQD4kBERGcu8gtoxkCDNKrXAWFuO9FRJMFFg1nR1H9zeU
- 6DTEi/1ZreJu6Rgphq40tOGjZTaxQm4V2XB5LmaVLMwZi6/i3jSkyBTSCtkH7yYF1duZyVLuJbV
- bsMVW7mp0ezkpjBbR9+yNYm+6A4LyVEbVzvM3QZluDO+/pNIHOWebg9J3YJ6qkcb3acNaCitVwo
- PSH+YVnObLNETNaolASp5Ovrp64BCWbS1Y3a+gND2P7lk1kbriRnlvpTtJ63FOIAiqxHaDA6uq6
- m9TCPhiD2Wliq80o12GObMcLcZmq7nAmHZPrapxNWm2A8rjzNLqpRgB0I3c23VZ6Id7T9wHj4/U
- DBYevOFrf9kow4riDmsOMHA3gum7JdIUtsBNhfGpfRisG7BwRya4B70+WBjfjEyzOcsn2iTwxDv
- gIi8Wj/Ntb5PHspsEFA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 spamscore=0 bulkscore=0 adultscore=0
- phishscore=0 impostorscore=0 priorityscore=1501 lowpriorityscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030048
+References: <20261203115053.300760-1-ulf.hansson@oss.qualcomm.com>
+In-Reply-To: <20261203115053.300760-1-ulf.hansson@oss.qualcomm.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Thu, 3 Dec 2026 13:31:50 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0iNyhmnDFfXUWU2h7xQorGGj+u9hru81BPAmduKRD_Vcw@mail.gmail.com>
+X-Gm-Features: Aa3M54p5XeUc9UETRgkorFRdfNLq1E1clRIQPJTkKgpKzcqkbBr95kPuzMwWpXg
+Message-ID: <CAJZ5v0iNyhmnDFfXUWU2h7xQorGGj+u9hru81BPAmduKRD_Vcw@mail.gmail.com>
+Subject: Re: [PATCH] driver core: Fix potential use-after-free for devs in
+ deferred_sync list
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Cc: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
+	Saravana Kannan <saravanak@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, driver-core@lists.linux.dev, 
+	linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 11/12/26 3:28 PM, Ulf Hansson wrote:
-> On Wed, Oct 14, 2026 at 2:21 PM Konrad Dybcio <konradybcio@kernel.org> wrote:
->>
->> From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
->>
->> A subdomain may need its parent to be powered on without requiring its
->> performance state to follow the child's. GenPD currently couples these
->> requirements, so increasing the child's performance state can also
->> raise the parent even when it only needs to remain on.
->>
->> Allow subdomain links to opt out of performance-state propagation while
->> preserving power ordering and active-child accounting.
-> 
-> I assume it's intentional to do this on a per subdomain link? A per
-> genpd flag/bit is not going to be sufficient - or is it?
+On Thu, Dec 3, 2026 at 12:51=E2=80=AFPM Ulf Hansson
+<ulf.hansson@oss.qualcomm.com> wrote:
+>
+> In case sync_state has been temporarily paused, a supplier device may be =
+put
+> on the deferred_sync list to be handled when sync_state is resumed. The
+> device could be removed before that happens, which would lead to a
+> use-after-free.
+>
+> Fix this by holding a reference to the device while it's on deferred_sync
+> list. Let's drop the reference when it's removed from the list in
+> device_links_supplier_sync_state_resume() or from
+> device_links_driver_cleanup().
+>
+> Now as dev->links.defer_sync is shared between deferred_sync and the
+> transient lists used to call sync_state, the two cases can't easily be
+> distinguished when deciding who owns the reference for the device. Let's
+> therefore add a separate list node, links.sync_list, for the transient
+> lists, so each node and its reference have a single owner.
+>
+> Fixes: fc5a251d0fd7 ("driver core: Add sync_state driver/bus callback")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+> ---
+>  drivers/base/core.c    | 25 ++++++++++++++-----------
+>  include/linux/device.h |  2 ++
+>  2 files changed, 16 insertions(+), 11 deletions(-)
+>
+> diff --git a/drivers/base/core.c b/drivers/base/core.c
+> index 44f79f427b6b..693c5d645f83 100644
+> --- a/drivers/base/core.c
+> +++ b/drivers/base/core.c
+> @@ -1219,11 +1219,11 @@ static void __device_links_queue_sync_state(struc=
+t device *dev,
+>          */
+>         dev_set_state_synced(dev);
+>
+> -       if (WARN_ON(!list_empty(&dev->links.defer_sync)))
+> +       if (WARN_ON(!list_empty(&dev->links.sync_list)))
+>                 return;
+>
+>         get_device(dev);
+> -       list_add_tail(&dev->links.defer_sync, list);
+> +       list_add_tail(&dev->links.sync_list, list);
+>  }
+>
+>  /**
+> @@ -1241,8 +1241,8 @@ static void device_links_flush_sync_list(struct lis=
+t_head *list,
+>  {
+>         struct device *dev, *tmp;
+>
+> -       list_for_each_entry_safe(dev, tmp, list, links.defer_sync) {
+> -               list_del_init(&dev->links.defer_sync);
+> +       list_for_each_entry_safe(dev, tmp, list, links.sync_list) {
+> +               list_del_init(&dev->links.sync_list);
+>
+>                 if (dev !=3D dont_lock_dev)
+>                         device_lock(dev);
+> @@ -1278,12 +1278,9 @@ void device_links_supplier_sync_state_resume(void)
+>                 goto out;
+>
+>         list_for_each_entry_safe(dev, tmp, &deferred_sync, links.defer_sy=
+nc) {
+> -               /*
+> -                * Delete from deferred_sync list before queuing it to
+> -                * sync_list because defer_sync is used for both lists.
+> -                */
+>                 list_del_init(&dev->links.defer_sync);
+>                 __device_links_queue_sync_state(dev, &sync_list);
+> +               put_device(dev);
 
-Right, we have the following topology:
+Sashiko has feedback on this change:
 
---------          ----------
-| PD_A |=========>| device |
---------          ----------
-  |     -------------------------     ----------
-  |_____| non-propagating child |===> | device |
-        -------------------------     ----------
+https://sashiko.dev/#/patchset/20261203115053.300760-1-ulf.hansson%40oss.qu=
+alcomm.com
 
-> That said, I guess we may need a corresponding DT property as well, at
-> least at some point, right?
-
-I would assume this would be handled in pmdomain provider drivers
-as they carry platform specifics anyway
-
-Konrad
+>         }
+>  out:
+>         device_links_write_unlock();
+> @@ -1300,8 +1297,10 @@ late_initcall(sync_state_resume_initcall);
+>
+>  static void __device_links_supplier_defer_sync(struct device *sup)
+>  {
+> -       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
+)
+> +       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
+) {
+> +               get_device(sup);
+>                 list_add_tail(&sup->links.defer_sync, &deferred_sync);
+> +       }
+>  }
+>
+>  static void device_link_drop_managed(struct device_link *link)
+> @@ -1587,7 +1586,10 @@ void device_links_driver_cleanup(struct device *de=
+v)
+>                 WRITE_ONCE(link->status, DL_STATE_DORMANT);
+>         }
+>
+> -       list_del_init(&dev->links.defer_sync);
+> +       if (!list_empty(&dev->links.defer_sync)) {
+> +               list_del_init(&dev->links.defer_sync);
+> +               put_device(dev);
+> +       }
+>         __device_links_no_driver(dev);
+>
+>         device_links_write_unlock();
+> @@ -1867,7 +1869,7 @@ static int fw_devlink_dev_sync_state(struct device =
+*dev, void *data)
+>         dev_warn(sup, "Timed out. Forcing sync_state()\n");
+>         dev_set_state_synced(sup);
+>         get_device(sup);
+> -       list_add_tail(&sup->links.defer_sync, data);
+> +       list_add_tail(&sup->links.sync_list, data);
+>
+>         return 0;
+>  }
+> @@ -3249,6 +3251,7 @@ void device_initialize(struct device *dev)
+>         INIT_LIST_HEAD(&dev->links.consumers);
+>         INIT_LIST_HEAD(&dev->links.suppliers);
+>         INIT_LIST_HEAD(&dev->links.defer_sync);
+> +       INIT_LIST_HEAD(&dev->links.sync_list);
+>         dev->links.status =3D DL_DEV_NO_DRIVER;
+>         dev_assign_dma_coherent(dev, dma_default_coherent);
+>         swiotlb_dev_init(dev);
+> diff --git a/include/linux/device.h b/include/linux/device.h
+> index 6b082c638d45..ba6879502b60 100644
+> --- a/include/linux/device.h
+> +++ b/include/linux/device.h
+> @@ -485,12 +485,14 @@ enum device_removable {
+>   * @suppliers: List of links to supplier devices.
+>   * @consumers: List of links to consumer devices.
+>   * @defer_sync: Hook to global list of devices that have deferred sync_s=
+tate.
+> + * @sync_list: Hook to a transient list of devices queued for sync_state=
+.
+>   * @status: Driver status information.
+>   */
+>  struct dev_links_info {
+>         struct list_head suppliers;
+>         struct list_head consumers;
+>         struct list_head defer_sync;
+> +       struct list_head sync_list;
+>         enum dl_dev_state status;
+>  };
+>
+> --
+> 2.43.0
+>
+>
