@@ -1,60 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325682;
-	b=XuBtTTRUqrVLNlb5//HgdhCuAOnDbNwwThiGmzmsY6CIWdyLj1XxFCD0y0987XCs2m+V
-	 50dCFZp9vJ0R2HhWvPusaB7Acd41ZTu3NoCAfdhay5lFm+XG34UhmCqRF0GcjnVB+iz4p
-	 Sfy4sZ+Ddzu/l0dPuDYlUN4Fl6l09MLqT0rzMQbkygpMVE/lcxYDCtsx3e4Y9hHON5chb
-	 F6JnuDM7uDXDOxcP82Kdgqkx3jgGUi9ZHn1MZ/MP0ClHZSqqwJqJRReGnzX0JxrjPVYpA
-	 9wxubW4/6lafh2J0+qjO9LLpe++0898Ecp7XvVCOAqIOEuJTPevKi+BgcM0jO66ZqWA==
+	t=1796326895;
+	b=MKJjokhKA8YCawKR0v2Oss+93q3oIIH1H3QJqLgaJCN9tjomE47FiWOFXoUWf0cIJpD8
+	 ouaVljpmTBQnNYhD+rMXS2tJlnW9t2O1wXnp5ojbtH+EnB0ecRUgDZRojwr6qF1/dmi6h
+	 d08OLxPnrqK2hW2hm/zM9xoJGRrdf9RK1bRvoTAImxfeBtC5JcW8rWpYGFZs4NDnaHp68
+	 SETeRaB9dFVFjabUoNI1ITH8OAD9JZ+v2Axbpuxmc384sdsZ3X5P0Luj2y/p2fzeDAo6C
+	 ZFYKQMLoux80KUjVlmscMXAUfj4Cto09szm2SaoJyZDEfSX1PIBvgCMQQa8O0cgS5vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325682;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=KyfLNcBzjQXWBltiOCSaV4jaWvWtnUENkdJlFSM1kUI=;
-	b=UkK3F1qsyLm8iugQ9Ld8BxfRl7405YKOWe2JaiWIAKSZGOlhw/ApXVZ7PQTs0C0MGWOV
-	 pkUbxc/xrxs9dOYKQEEQsD11bsWR624IroFa8KWG3hLdQPt+J3wJwkB6kKaKDEs2PVmZG
-	 hjvyQTs6yEpZDve1h4ev5kIPAkWNfzbMcxe0rCyj/BBbrrNokYpGvXNDRyl/rSLPG9JBL
-	 KmSd2uXANRtoA3gBgRdryXKZBspeng33RUoVbabsnvMOLTTz1Muofbq3VoFYQjZSvbaP8
-	 8pAXLdyCkawaTBPdazw+eKcVtWLACHTVBBXIlQgfcIy+vv3P5DBRq9Ms1b+YsDYlwGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796326895;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=PPIz1BrJNVcVSyusek1lhn6BO1MxIzl0Mr4c6DS1Z5k=;
+	b=BuWObLMm6S6GKgXKwgwLfgAR8YRFGavcldGNh2CG6YvXQ013v8sz2jW8pJhVbPdkoXgo
+	 BE/E+Sr4nobQEtFIT05pRzEXYG27e9fLKZ1SPICZKL6i679jY7V+v0xhs11ZsJGemKgZb
+	 UGFHElXxr0cIGteGUGlErSH9sH6Vh1eMT0zUA7EGZLOw9gg4VTqfpP6xtcjGqZl2X+93z
+	 rVe9ekvtZ2FE0/d2HD9Tay0IaA26IKQEGQGBNn0AgToA2wYrBZ1bv3g/SKfVDGTKTpf3f
+	 5w+uuKde5zfd9yUB5Si+FzaIIfmv2C6qiaPX2Z0rM4OMuPq0VcrVIDjxwN5RvBdoS6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=csail.mit.edu;
-	spf=pass smtp.mailfrom=csail.mit.edu;
-	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=LRHtq2zM;
-	arc=none smtp.remote-ip=128.30.2.78
-Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=GwFHXPWQ;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E248B606A32D;
-	Thu,  3 Dec 2026 19:21:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E248B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7255560A3825
+	for <linux-pm@vger.kernel.org>; Thu,  3 Dec 2026 19:41:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7255560A3825
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=LRHtq2zM
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:In-Reply-To:References:
-	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=KyfLNcBzjQXWBltiOCSaV4jaWvWtnUENkdJlFSM1kUI=; t=1796325681; x=1797189681; 
-	b=LRHtq2zM3zJCr9YZib7HkExCz2QqxINHI6kTwKVkfCFNvwPF7x3+ryooJhf75ccJnioF5oAyVOq
-	ZPPCMEc0A9CKtXZN7z/1l7eg4zd/ruoy5KMV9XXxaFfrCcohwxI8/+OXMDRDhDlMZX2ybUc5HOIKC
-	7+OGgs5p+fdV2LVqioTOtLZON/MJh79L1D4tZ6RA+QtQntpgibbSpja8w+dZoTEEAfHmghGu+8JUv
-	Xn2JJivTh7oyutdBqW5eJj6t1VObfLWUuqaf6o6thq9I0PpGpttZlFoIvLy5U4ug+C4ehkzLx4yAZ
-	aBtU0+ND/4JFSLnFIIafIlRj3UkbsIsiszKA==;
-Received: from [49.207.236.52] (helo=[127.0.1.1])
-	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.95)
-	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xZCMl-0028Iw-SZ;
-	Thu, 03 Dec 2026 14:21:16 -0500
-From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Date: Fri, 04 Dec 2026 00:46:46 +0530
-Subject: [PATCH 14/14] cpuidle/s390, cpu/hotplug: Update teardown callback
- to match its hotplug state
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=GwFHXPWQ
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5d5f9938cso202578c88.1
+        for <linux-pm@vger.kernel.org>; Thu, 03 Dec 2026 11:41:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796326893; x=1796931693; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PPIz1BrJNVcVSyusek1lhn6BO1MxIzl0Mr4c6DS1Z5k=;
+        b=GwFHXPWQu/UQxk7hKwvSMAqV98mWZMq4lSXVoZP7HD1uW2jVWFWLfYh4C1dQzbSulU
+         gzomYlHT6NTn1puwusPbixiZARFLiEUFrkA1gzwP/SY1XHsKtTCalo5hYDzReB3iAC01
+         7Ka0NIcmv6XtC7q2QllEwn9PzIs5CKxeEyNQI=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796326893; x=1796931693;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PPIz1BrJNVcVSyusek1lhn6BO1MxIzl0Mr4c6DS1Z5k=;
+        b=t8C03mLxWvp84ntwrrdTP1VVArBGjnSVTYLselZk/Ic7Jl5c2oaYAFxuBc9k5+Yk8W
+         RCXD1FhNm3vEKhQmGkUYdRGFs/0lFgOejcLIXuKfASJicosU4OaRnL+z0IaV4rbQXkGh
+         AuS8tYAh1eSyPkboEaGjJEQQOynLSRbWFwyJVZ29p+hIOFP59UWfqYPpuF7pnRVhsMm9
+         FCUVLLDnFPvouYRPDWC5BEp8I2iBhNxwi2GrGwhDmXNqhtmQUiiskaElFb0TJLNSBhxx
+         oC7X4QH7X9SdBbPEo2X2OBIy5Gh3MKdDR+5GRgyJ6A86J8k4zScUNsthwHGy3Z8lesIm
+         /cFA==
+X-Gm-Message-State: APuU4Z8v8W5wGAezzh8fDLkc5rn8spyFYOLZ9Xb/CxQrCOf9JevwH0dj
+	tgrBtm12X4ikhvf6Jm0b9b2xsPn7ISHs7btNdT6oFCO6IAxtB6DoLGvyPlsD5vEIng==
+X-Gm-Gg: AZFdTZfhMTbaC9WIdHZuMXwjfslKm1WTqivQX35oLib8qa1h5Y436Oj92zkvBoG1Sdd
+	nAwjS/g+fDF9EP/2Q+tg6pseF6l4bDnzc9D2ApHtl5squ6Zx8Vsn3dv2WZTHAJTdWs+FDwkcoiu
+	MpNob/jbmA3TN5TIJBWg3xvOFowBw/mT+aTaIPi7Roqw8lbQXV65s+bjxAKXIKLQ3Sgg9xMUsIT
+	ExU6szxD1yJs4Zwm/MiSoG3rtq48X8+GTRJSO2VTZVrVwNa+B31HsNnjEI2jDHuco5UDpy1/8jd
+	wLl7prJ8O5tnUz0rMVpzWlkfnWHkUTgZKMzaLiYjs8O4KhwqD2yNIPVS45OlDU8dcKO1D4Kzx0z
+	2xF76I1e+5fmO16X1gHWHmvzS/fWT2Zm33O3C5qBye+jb+/LIRsPqy1gHYdamAGUBMB/Ruu7YEu
+	BssRcT0hNGOeeQHxYekfD8s+QryYLxnNNySXWhbK7YSDqYjKVBObrcGH3eN37H+AetepMgoFLPR
+	4lMylRCoG1dF+0/PYFhIQZgnS/5lejLqvRjqeAQ4du7vuNxXarkaXOSUPmUkJP5JIhhVkFflR6P
+	SDk3y0ozyNRYHNahsoFeO52ARatreBxgfO6Vjjupsg97nlfn9vQJuwjsZHiu5KM8O7g=
+X-Received: by 2002:a05:7022:3c0c:b0:149:1b5b:1f25 with SMTP id a92af1059eb24-1b55688bbeemr35588852c88.15.1796326893399;
+        Thu, 03 Dec 2026 11:41:33 -0800 (PST)
+Received: from localhost ([2a00:79e0:2e7c:8:4525:1fcf:d79:44a0])
+        by smtp.gmail.com with UTF8SMTPSA id 5a478bee46e88-38567ea2cc5sm117491905eec.29.2026.12.03.11.41.32
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 11:41:32 -0800 (PST)
+From: Brian Norris <briannorris@chromium.org>
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: linux-pm@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Ulf Hansson <ulf.hansson@oss.qualcomm.com>,
+	Brian Norris <briannorris@chromium.org>
+Subject: [PATCH 0/5] PM: runtime: Refresh last_busy docs and deprecate *_autosuspend()
+Date: Thu,  3 Dec 2026 11:41:01 -0800
+Message-ID: <20261203194116.2654103-1-briannorris@chromium.org>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -64,109 +92,91 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fix-cpuhp-state-names-v1-14-32e62361ce1d@csail.mit.edu>
-References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
-To: Jassi Brar <jassisinghbrar@gmail.com>, 
- Michal Simek <michal.simek@amd.com>, 
- Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>, 
- Tejas Patel <tejas.patel@xilinx.com>, Rajan Vaja <rajan.vaja@xilinx.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>, 
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
- Anup Patel <apatel@ventanamicro.com>, 
- Conor Dooley <conor.dooley@microchip.com>, 
- Caleb James DeLisle <cjd@cjdns.fr>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Thomas Gleixner <tglx@kernel.org>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Herve Codina <herve.codina@bootlin.com>, 
- Chris Packham <chris.packham@alliedtelesis.co.nz>, 
- Markus Stockhausen <markus.stockhausen@gmx.de>, 
- Sander Vanheule <sander@svanheule.net>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Christian Loehle <christian.loehle@arm.com>, 
- Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>, 
- Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, 
- James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>, 
- =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@rivosinc.com>, 
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>, 
- Sumit Garg <sumit.garg@kernel.org>, 
- Etienne Carriere <etienne.carriere@linaro.org>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>, 
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, 
- Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>, 
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
- Alexander Gordeev <agordeev@linux.ibm.com>, 
- Christian Borntraeger <borntraeger@linux.ibm.com>, 
- Sven Schnelle <svens@linux.ibm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, 
- linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
- linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, 
- coresight@lists.linaro.org, linux-leds@vger.kernel.org, 
- op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, 
- linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, 
- "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>, 
- Prasanna Kumar T S M <ptsm@linux.microsoft.com>, 
- Saurabh Sengar <ssengar@linux.microsoft.com>, 
- Thara Gopinath <tgopinath@linux.microsoft.com>
-X-Mailer: b4 0.13.0
+Content-Transfer-Encoding: 8bit
 
-The s390 cpuidle teardown callback is registered at CPUHP_AP_ONLINE_DYN,
-which belongs to the ONLINE section. However, its dead suffix suggests
-that it runs in the PREPARE section on a control CPU, rather than in the
-ONLINE section on the hotplugged CPU.
+Now that rpm_idle() and __pm_runtime_idle() update power.last_busy
+before suspending or dropping the usage count [1], pm_runtime_put(),
+pm_runtime_put_sync(), and the PM_RUNTIME_ACQUIRE*() macros
+automatically update power.last_busy and respect any configured
+autosuspend delay.
 
-Rename s390_cpuidle_cpu_dead() to s390_cpuidle_cpu_offline() to match
-the section where it runs.
+This means:
 
-No functional change intended.
+(1) several docs need updating; and
+(2) there's room for simplification in recommendations.
 
-Fixes: 01c162e27a05 ("s390/idle: Introduce cpuidle for s390")
-Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
----
- drivers/cpuidle/cpuidle-s390.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+For (2), the following are now nearly identical in functionality:
 
-diff --git a/drivers/cpuidle/cpuidle-s390.c b/drivers/cpuidle/cpuidle-s390.c
-index 1d02a77ebce0..c07a42a7362d 100644
---- a/drivers/cpuidle/cpuidle-s390.c
-+++ b/drivers/cpuidle/cpuidle-s390.c
-@@ -55,7 +55,7 @@ static int s390_cpuidle_cpu_online(unsigned int cpu)
- 	return rc;
- }
- 
--static int s390_cpuidle_cpu_dead(unsigned int cpu)
-+static int s390_cpuidle_cpu_offline(unsigned int cpu)
- {
- 	struct cpuidle_device *dev = &per_cpu(cpuidle_dev, cpu);
- 
-@@ -104,7 +104,7 @@ static int __init s390_cpuidle_init(void)
- 	rc = cpuhp_setup_state_nocalls(CPUHP_AP_ONLINE_DYN,
- 				       "cpuidle/s390:online",
- 				       s390_cpuidle_cpu_online,
--				       s390_cpuidle_cpu_dead);
-+				       s390_cpuidle_cpu_offline);
- 	if (rc < 0) {
- 		cpuidle_unregister(&s390_cpuidle_driver);
- 		pr_err("Failed to allocate hotplug state: cpuidle/s390:online\n");
+ pm_runtime_put_autosuspend()                == pm_runtime_put()
+ pm_runtime_put_sync_autosuspend()           == pm_runtime_put_sync()
+ PM_RUNTIME_ACQUIRE_AUTOSUSPEND()            == PM_RUNTIME_ACQUIRE()
+ PM_RUNTIME_ACQUIRE_IF_ENABLED_AUTOSUSPEND() == PM_RUNTIME_ACQUIRE_IF_ENABLED()
+ pm_runtime_active_auto guard                == pm_runtime_active guard
+ pm_runtime_active_auto_try guard            == pm_runtime_active_try guard
+ pm_runtime_active_auto_try_enabled guard    == pm_runtime_active_try_enabled guard
+
+The primary differences are:
+
+ (a) the *_autosuspend() suffixes bypass .runtime_idle() [2]
+ (b) pm_runtime_put() returns void rather than int [3]
+
+There's little reason to notice those differences, and therefore it
+makes little sense to have runtime PM users make a choice between them
+-- we should simply recommend the simpler-named choice (e.g.,
+pm_runtime_put(), rather than pm_runtime_put_autosuspend()), and prepare
+to remove the suffixed versions.
+
+This series addresses (1) by adapting the docs to the recent code
+updates, and addresses (2) by deprecating the unnecessary APIs and
+providing updated recommendations.
+
+As eventual follow-up, once the recent updates settle in a release, I
+figure we can:
+
+ * turn the deprecated APIs into aliases of their replacements
+
+ * later, choose whether to treewide replace the deprecated APIs, or
+   else add soft hints to move them over time (checkpatch?)
+
+Regards,
+Brian
+
+[1] commit 26236a3e8803 ("PM: runtime: Update last_busy before calling rpm_suspend() in rpm_idle()")
+    commit f25af755f2fe ("PM: runtime: Avoid suspends without respecting autosuspend delay")
+    commit 236d545edb01 ("PM: runtime: Update last_busy in all rpm_idle() paths")
+
+[2] .runtime_idle() should go away eventually, per discussions here and
+    elsewhere:
+
+    https://lore.kernel.org/all/avXs826ikSctpUnA@google.com/
+
+    Additionally, any autosuspend-enabled driver should generally:
+     - not implement .runtime_idle() at all, or
+     - not notice the difference (because .runtime_suspend() should
+       share similar "idle" conditions)
+
+    If this is somehow wrong, we should notice (and fix it) in the
+    process of .runtime_idle() removal.
+
+[3] Much of this series has landed:
+
+    [PATCH 00/13] PM: runtime: Convert pm_runtime_put_autosuspend() and friends to a void function
+    https://lore.kernel.org/all/20261006231900.3230373-1-briannorris@chromium.org/
+
+
+Brian Norris (5):
+  PM: runtime: Drop excess last_busy update from docs
+  PM: runtime: Document automatic last_busy updates for idle/put helpers
+  PM: runtime: Deprecate *_autosuspend() put and guard helpers in
+    pm_runtime.h
+  PM: runtime: Update autosuspend helper recommendations in docs
+  PM: runtime: Reduce *_autosuspend() choices in doc Examples
+
+ Documentation/power/pci.rst        |   4 +-
+ Documentation/power/runtime_pm.rst | 104 ++++++++++++-----------------
+ include/linux/pm_runtime.h         | 104 ++++++++++++-----------------
+ 3 files changed, 89 insertions(+), 123 deletions(-)
 
 -- 
-2.43.0
+2.56.1.915.g69d5ec7298-goog
 
