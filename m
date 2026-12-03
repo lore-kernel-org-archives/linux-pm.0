@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796314447;
-	b=JQARo9EtJR5SoOYLACRnptQ9PwZZbUZsJJa1PU9f/EMSHcANPl/BATRsf/SkiBcskpfe
-	 Nh836Wvf0OJwLnjPr4RgYyhQl28BOM0UztdZJWHbp7O73gI9YU0fJLhjazcs837FCHhnX
-	 kV+G/KYDknS3kNpd6lmILZy5NnYnvqo5ZPmoDXaSm9kUWFv+aAsWm0RzVcJb1KcIJNm14
-	 b/mdchaMYXrz2HuKGP0erPrPRtAAo+AaIGDbXuPZg1qHvtC0o5358v0oCmp2LAruEyhFE
-	 ndCQ3nrXxXnNVpfug4YwAdtvm7DfvfJSWSsRdo0+4SZkaU37O6MZHJEFM1cd30pcJag==
+	t=1796314453;
+	b=O5k6Vmqtvf3Sj6kxtUbRvuPYH6tDQA71CEN5IqHfw+odF5Zb2D6rTB+VD6aComZO0X0P
+	 Cnn82fKzJQBxKLcSNpJ0Ml5qW59Uq3af7iWkJGAjm2L3IXtz/qBSkIV9T31Oh13fZE/ir
+	 3G8Fp1ZMmP+pqwcpxx7uVeYwj93zbd7r54wyyPcg8RqyqlYFWGiq4haPe0f1pm9OmRn/k
+	 s/eXxhyuRczcef71cBGoTzN/4gXw73X3OPEEJLzyMAwRL0T7pkmNF64Q81gZ0sO8i/N07
+	 2TZBvl+PVm7mY63boZCzfI+e3xNtwh3ODFmRwfPFMShoI5ZuqH7skGP1LRXeTKqENbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796314447;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314453;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=y4tEpDJ63MHEHdkx7c6M6pdrTMVCBOm16PNUbNqLPXI=;
-	b=iVKAfDcXAuqFHCJnjZSI24GuTbwV3ULOo7EnX5OFJwdkHmRKQ6MbpZRF5aAnxoA33H/5
-	 Uk205eW8rFqQBwwA/l252VYcMwMaB7vrgxVs1FL9gedbNjve9rBFz66TLgwlhT5N3gaXn
-	 UJpgBiOCnDvFUGgpDRHw6y0pbraZ76tG0ptl7t1AwQsW5TIf3VEAe2hKXiNZWm/IUtzQJ
-	 S+SJBlT+dG0D/tUrS8oGjoi1xyjlmG3Lwg6tn8c/f1Qo1tU3RKhuk69fpY1p90TkUV05b
-	 vuWqNaD4WXTVbwK3EL6m7vznH7H9jZEV/f0W+mmzFFZb+DWhQ1quX++yA5lz50f83Gw==
+	bh=f417B38yzkQ8dSoMWp4hDd8lXBuxSaqjLfACoMXVCng=;
+	b=SdTlDZcQP7BvILogFSNBJu23m++Zplzbipndu2STYr5NmTMWxtMhucvJkf+A9KMgE5iD
+	 AqbIV1LBMc+Osjt3Dz4htHwUKbNaWbzc+QcqngKqid9UrsVFYJByhB1CZ6/fhrQYNMzfI
+	 Jd/vo4Ymmegzj+Q5trQJtFjPsik1xPVSmD7wu5PsgjCeR9D7Z/Yq83q9lXnfHgABLkXTV
+	 tM5VdHWcZ3bXJTf4PudkykxSMpB/ix+V8SMDK/0wg9iOOfE7FshSkqzKs/A8+vDOexfav
+	 FofA4QLM3CtjAXsdt8DENj55jhh/cdyxmJsOJKhXsH0bVkLtFX9JpGfBrsa/fE16SPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VcuKxOdN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jy64hVMm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05C29606A322;
-	Thu,  3 Dec 2026 16:14:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18E2E606A322;
+	Thu,  3 Dec 2026 16:14:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VcuKxOdN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 535471F000C1;
-	Thu,  3 Dec 2026 16:14:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jy64hVMm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADF471F0089A;
+	Thu,  3 Dec 2026 16:14:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796314446;
-	bh=y4tEpDJ63MHEHdkx7c6M6pdrTMVCBOm16PNUbNqLPXI=;
+	s=k20260515; t=1796314452;
+	bh=f417B38yzkQ8dSoMWp4hDd8lXBuxSaqjLfACoMXVCng=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VcuKxOdNGSALsVE4C/WzbSdDnp9clYKLBBnbuCDgwx+sYUwSQ3NWXBasFot0zoea/
-	 3CSpAC2E5ksM/FDRBKVvGl9v2ZgyY+BOlc+7V9LpPOhdEYqaV2X3XhYDj5DvYSZCHs
-	 YB644g5vZmylhBzuqGpPerzIcGIh8ZVbHcvOSKSTdzz19MMwEh79IoiBy/VOjww1Sq
-	 PBcUv8IiWQGPjSkgZ6AJIxvm4ZvP8nHdU9wZ6P+yCh6BhhsOQC0b1kq9vtMzQNbK6N
-	 WjY6oTGbjrkZ6skJ4Qt37T19Cuw9dIk51MojhVOmmVCtSw16rpkkQj7TiC0SDKZoX6
-	 Et+8syhy6vbpA==
+	b=Jy64hVMmkvzZjS1+w+aI1svrLIMxNwswJWO34iUfBHqXi6LBa7pFiFFkYS9aCRbRP
+	 hvbr1SM/3nP7NPxexHNA205ybFG8UEBUjlr+Ahy1ShUGMZ50VLhtTjBmrj4LTEhLOi
+	 F34gfvEC1Wz1cRKAyE0sFdlHEqa/DyI/IbKjx1s79LKl65Gkj5FCmr1LOP4ivEp0lK
+	 37tYiVfjfKE4Zxtdptqa5msONanLkDs3N6vMj8KdMvwylfRLpHQjEZ3obb2Re1EyPs
+	 KWga33rPDEYumxWPtLvo+eezzf76i/Z92+KZvxAXThpWzS8gtNvL114yYTpuhxMC8u
+	 jNLV19aN8NG3Q==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Sebastian Reichel <sre@kernel.org>,
-	Anton Vorontsov <cbou@mail.ru>,
-	Ian Molton <spyro@f2s.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Tony Lindgren <tony@atomide.com>,
+	Svyatoslav Ryhel <clamor95@gmail.com>,
 	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
 Cc: stable@vger.kernel.org
-Subject: [PATCH 07/10] power: supply: core: Reject empty ocv-capacity-table properties
-Date: Thu,  3 Dec 2026 16:12:28 +0000
-Message-ID: <20261203161316.319090-8-lee@kernel.org>
+Subject: [PATCH 08/10] power: supply: cpcap-battery: Release battery info in cpcap_battery_update_battery_data()
+Date: Thu,  3 Dec 2026 16:12:29 +0000
+Message-ID: <20261203161316.319090-9-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <20261203161316.319090-1-lee@kernel.org>
 References: <20261203161316.319090-1-lee@kernel.org>
@@ -66,35 +64,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In power_supply_get_battery_info(), an empty ocv-capacity-table
-property yields proplen == 0, which passes the current length check.
-devm_kcalloc() then returns ZERO_SIZE_PTR and stores it in
-info->ocv_table[index] with size 0, causing power_supply_ocv2cap_simple()
-to dereference ZERO_SIZE_PTR when indexing table[0].
+cpcap_battery_update_battery_data() allocates battery info via
+power_supply_get_battery_info(), copies five integer fields, and
+returns without calling power_supply_put_battery_info().  When the
+nvmem device is absent, repeated sysfs reads invoke this helper and
+continuously leak devres allocations.
 
-Reject proplen <= 0 with -EINVAL.
+Release the temporary battery info via power_supply_put_battery_info()
+before returning.
 
-Fixes: 570ba047a654 ("power: supply: core: battery-info: fully switch to fwnode")
-Closes: https://sashiko.dev/#/bug/linux-4a0a5d5f-629d-4b0d-b4be-07415bcb018e
+Fixes: f0c8407c83a5 ("power: supply: cpcap-battery: pass static battery cell data from device tree")
+Closes: https://sashiko.dev/#/bug/linux-02b35419-d9a3-425a-9d0f-1b01b1ec2adc
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/power/supply/power_supply_core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/power/supply/cpcap-battery.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/power_supply_core.c
-index 7488c7b94f40..4280f2aff7f7 100644
---- a/drivers/power/supply/power_supply_core.c
-+++ b/drivers/power/supply/power_supply_core.c
-@@ -910,7 +910,7 @@ int power_supply_get_battery_info(struct power_supply *psy,
- 			goto out_put_node;
- 		}
- 		proplen = fwnode_property_count_u32(fwnode, propname);
--		if (proplen < 0 || proplen % 2 != 0) {
-+		if (proplen <= 0 || proplen % 2 != 0) {
- 			dev_err(&psy->dev, "failed to get %s\n", propname);
- 			power_supply_put_battery_info(psy, info);
- 			err = -EINVAL;
+diff --git a/drivers/power/supply/cpcap-battery.c b/drivers/power/supply/cpcap-battery.c
+index 808714c6ce95..1981d52a3ed8 100644
+--- a/drivers/power/supply/cpcap-battery.c
++++ b/drivers/power/supply/cpcap-battery.c
+@@ -426,6 +426,8 @@ static void cpcap_battery_update_battery_data(struct cpcap_battery_ddata *ddata)
+ 	if (info->constant_charge_voltage_max_uv > 0)
+ 		ddata->config.bat.constant_charge_voltage_max_uv =
+ 			info->constant_charge_voltage_max_uv;
++
++	power_supply_put_battery_info(ddata->psy, info);
+ }
+ 
+ static void cpcap_battery_detect_battery_type(struct cpcap_battery_ddata *ddata)
 -- 
 2.56.1.911.g883d8bcb20-goog
 
