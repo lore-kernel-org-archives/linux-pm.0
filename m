@@ -1,45 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796314346;
-	b=FN/jSycIdGjVaRTyOpwbq+JPiUTkLmehUg0Wkq7PTdlJiyYDTVgj7wtQXh3xyWmukAob
-	 4NPondsIKm9MmhJ+lyHrtB9EcGKJK1EsOUIqmQaovkI/KjZeEdz9xz85Op3a29pRfPRba
-	 vh4BbrayPObSepgFHm61U048u+ykW1sQ4UNF5SjtaFrOXf6v2lbAbgaTginHoLQUoBHzg
-	 08KHFpfGelpeFXPHasGJqDuc6Vn+3r9E5Q4ULGMOimfEoiARGF67H0B0NTNExDUQjyI3h
-	 iAM0cbMGOKEYAB1jkdEeuc2c1Q2WlAvvGpwgaZBeGASzRJ6T5u/Ah9g9oxe0gLDpKMg==
+	t=1796314403;
+	b=VE7JHUO0ChtGATfWR9jhWUxYtv7dY0a4ALYicCmolZYvmyK49IaLlr0ktF2alA88SaTJ
+	 T20NCl0R8UMZdsFJRQPbT4/zScPV9AOdsreCZvZO7D2+rb/Tw1h5iVrvZnalQ9vWBDzAB
+	 m4B+q56t2+ULeHfgqDtuK0xiU9TaeU+AB5G5OxDNemfWBj4wEIJbL+mxp44JEaiu19tLA
+	 7E8rMCndnPQ5aKjaGAzjf8ZRtIpI9nnmFjutPmgOl+HyA3HtimxQBAcoHqn6g/Lqc3Bf6
+	 B2Bak5CfAnrDuKM+3haPGbXEbJs3ba0buAEssUKBJy++gskdfPj6dLD0CkUywKb2HFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796314346;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
-	 In-Reply-To;
-	bh=oOl+oMlNEQI4bJwl35hjPGEPuFQj5cQWV9MMW6SL5Es=;
-	b=LGgoSYRwDBVBLJg5ORnLtwNj/mxJVnybOzsX5SuU75oWyu070dBUuTpIxy+rL5bJXu3L
-	 TfdRWqc2jhMeUs94lmqbsUlAih9UVqszjchUsweUyz7ApTuaFbF3yqw/G4Fz/Zwx+cbVy
-	 UP9wlNZVtTlLzIw9Yos3vNQCNqW0XuzxtJRggpI+4Gx86EjyYwdXTWCdUE3haKEuNySN2
-	 LtRYsu2xFQvxCwgq70OR+TCAY5JNCeL+is4tryJzhS9eFBJJ0v+D95MuYEuCChrSqocbD
-	 sT5coDK42CLPbaF2CQK5ppNlrCAIt82Sm78e0nCrxNRouwIdm9uCtaYHKNWM9nT2Nyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314403;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=O/upBeWGwyQ2x7dkhhem6QRG5veB4Apn8hwUopAwSEk=;
+	b=BOWpLwj6Us6gtAsXImakuluMG4sv5ELTRfZ58zOBqM4vbZTtoGkkCWWenNmSnpb+/fVg
+	 2GlKiXuB3mbk+EF4dMXHgzCXyenyer9Xi31ejy9qbVZmr+I1zKnCjUJN+4vbAis7w+mzZ
+	 MPVwrNudDoNIGvq8P+N4mAHDxsAOA+zSIES58PUXMNvU6axWird9ixaJSAVpycXAcsW1h
+	 BO2gV8Lx4wej/YHAaPoxjFAx5pjLjc2S1nOCFJTq5bjxQlmyKO9S0+Vex1ejF1tV+hDqZ
+	 d1pL5bdLaaB3mj/KdDDwWxfc3V3SMErVCFZoacVAM+jSiqKMiz70BqHDUfn1S8VVNpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NRal+juJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McWvXmEd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 435E7606A322;
-	Thu,  3 Dec 2026 16:12:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78630606A32D;
+	Thu,  3 Dec 2026 16:13:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NRal+juJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34BC91F000C1;
-	Thu,  3 Dec 2026 16:12:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McWvXmEd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C53FF1F00893;
+	Thu,  3 Dec 2026 16:13:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796314345;
-	bh=oOl+oMlNEQI4bJwl35hjPGEPuFQj5cQWV9MMW6SL5Es=;
-	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=NRal+juJ82ux4s3f3Njad4ZeaLbYDqbLWIv+x9JOy31h4sAoU7KMRUg5Od8Db7sKm
-	 LHPcEJ7s9byr90FRuIbsot33oyURGK1bLGcH5fTyBBS/OgyqFM64AXBm38LrYLqYK6
-	 PTDjH5SNecma19E7a97HAZiv+wlFuJDZy7AAa0d7NKgRwCVJYVQxzLTJ53HyZzTibk
-	 U3wn0l2gAPrttvNPtn6MK0KmkY4P/+91Xtc2D3x5Nb0GnX36C0QOmXm6238pDQ4aUP
-	 RcN97AVEITIf5s4gWFq/hZe6fAgnvw021fMoN5und44nS4CteDL/tr5QQ8L1+iu1ol
-	 z7d47Av5IIskQ==
+	s=k20260515; t=1796314403;
+	bh=O/upBeWGwyQ2x7dkhhem6QRG5veB4Apn8hwUopAwSEk=;
+	h=From:To:Cc:Subject:Date;
+	b=McWvXmEdzkkFeQ0f2NEQIpJgs6gf8O67n6cm7WLZr1y3gvr+47STH2nCpiDT2cztX
+	 sQ4ogXyfSBGS2/d9WHe4zqm+e40rYQkXky/nhMxUiUbJFkPaFvZ0Y2J/8PCU5JAHMh
+	 WLIKJzt+UFrqaOKU2oXlOg+fuMqvbioO9Dgk7s6qHK2BrZFVjDjIckhsYWdAJU1+MU
+	 Dm4FkpVO0vUlG+G3SDTkJl6OApYNxMqnJlBx8ygCS7gxue9kwYa4kAyHo+guku+wPA
+	 86lmQ6vxe0nSwJqgYFkdEQ3lBorQ5pSFckAjGQrRNldqt6kqeLe1T4ZxEk72MyTmKG
+	 9v4qMCTgOKC9A==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	"Andrew F. Davis" <afd@ti.com>,
+	"Mark A. Greer" <mgreer@animalcreek.com>,
+	=?UTF-8?q?Pali=20Roh=C3=A1r?= <pali@kernel.org>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20=28The=20Capable=20Hub=29?= <u.kleine-koenig@baylibre.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Anish Kumar <yesanishhere@gmail.com>,
+	Anton Vorontsov <cbou@mail.ru>,
+	Arun R Murthy <arun.murthy@stericsson.com>,
+	Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>,
+	Grazvydas Ignotas <notasas@gmail.com>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Ian Molton <spyro@f2s.com>,
+	Johan Palsson <johan.palsson@stericsson.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Karl Komierowski <karl.komierowski@stericsson.com>,
+	Ladislav Michl <ladis@linux-mips.org>,
+	Lars-Peter Clausen <lars@metafoo.de>,
+	Linus Walleij <linusw@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Rhyland Klein <rklein@nvidia.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Svyatoslav Ryhel <clamor95@gmail.com>,
+	Tony Lindgren <tony@atomide.com>,
+	Xu Rao <raoxu@uniontech.com>
+Subject: [PATCH 00/10] power: supply: Fix Critical and High issues reported by Sashiko
+Date: Thu,  3 Dec 2026 16:12:21 +0000
+Message-ID: <20261203161316.319090-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -48,112 +80,66 @@ List-Subscribe: <mailto:linux-pm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 17:12:17 +0100
-Message-Id: <DNB8AEF8FZAL.2BM2TS3G55AMO@kernel.org>
-Subject: Re: [PATCH v6 5/7] rust: clk: add devres-managed clks
-Cc: "Jerome Brunet" <jbrunet@baylibre.com>, "Daniel Almeida"
- <daniel.almeida@collabora.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
- "Viresh Kumar" <viresh.kumar@linaro.org>, "Alice Ryhl"
- <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona Vetter"
- <simona@ffwll.ch>, "Michal Wilczynski" <m.wilczynski@samsung.com>, "Drew
- Fustini" <fustini@kernel.org>, "Guo Ren" <guoren@kernel.org>, "Fu Wei"
- <wefu@redhat.com>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
- "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>, "Miguel Ojeda"
- <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>,
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
- <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Trevor
- Gross" <tmgross@umich.edu>, "Tamir Duberstein" <tamird@kernel.org>,
- "Alexandre Courbot" <acourbot@nvidia.com>, <linux-pm@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
- <linux-riscv@lists.infradead.org>, <linux-pwm@vger.kernel.org>,
- <linux-clk@vger.kernel.org>, <rust-for-linux@vger.kernel.org>, "Boris
- Brezillon" <boris.brezillon@collabora.com>, =?utf-8?q?Onur_=C3=96zkan?=
- <work@onurozkan.dev>, "Maurice Hieronymus" <mhi@mailbox.org>
-To: "Gary Guo" <gary@garyguo.net>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <20261013-clk-type-state-v6-0-a5e9977b3509@collabora.com>
- <20261013-clk-type-state-v6-5-a5e9977b3509@collabora.com>
- <DMYELN5M09W3.1SYPKW7DZ70E1@garyguo.net>
- <189F36A9-D1C1-478A-A195-F94D037E4376@collabora.com>
- <179580269373.2809466.3866997464599192193.b4-reply@b4>
- <DN686PEEVSKX.2U3UDJGLRJCQZ@garyguo.net>
-In-Reply-To: <DN686PEEVSKX.2U3UDJGLRJCQZ@garyguo.net>
+Content-Transfer-Encoding: 8bit
 
-On Fri Nov 27, 2026 at 8:04 PM CET, Gary Guo wrote:
-> On Fri Nov 27, 2026 at 6:04 PM GMT, Jerome Brunet wrote:
->> On 2026-11-18 11:47 -0300, Daniel Almeida wrote:
->>>=20
->>>=20
->>> > On 18 Nov 2026, at 11:24, Gary Guo <gary@garyguo.net> wrote:
->>> >=20
->>> > On Tue Oct 13, 2026 at 6:07 PM BST, Daniel Almeida wrote:
->>> >> Many drivers only need a clock running for as long as the device is
->>> >> bound and never touch it afterwards. In C, devm_clk_get_enabled() an=
-d
->>> >> devm_clk_get_optional_enabled() cover this case.
->>> >>=20
->>> >> Add devm_enable(), devm_enable_optional() and
->>> >> devm_enable_optional_with_rate(), which wrap the C helpers. They ret=
-urn
->>> >> no handle, so the driver keeps nothing in its data and cannot change=
- the
->>> >> state of the clock. The clock is disabled, unprepared and put when t=
-he
->>> >> device is unbound.
->>> >>=20
->>> >> This mirrors regulator::devm_enable() and devm_enable_optional().
->>> >>=20
->>> >> Reviewed-by: Alexandre Courbot <acourbot@nvidia.com>
->>> >> Signed-off-by: Daniel Almeida <daniel.almeida@collabora.com>
->>> >=20
->>> > Given all the device resource lifetime changes, do we still need this=
- now, or
->>> > would putting a guard in driver private data to be dropped automatica=
-lly upon
->>> > unbind be sufficient?
->>>=20
->>> I think we should still provide this. Many drivers only care that the c=
-lock be
->>> enabled at a given rate, and do not care about the handle. I think this=
- has
->>> little to do with C or Rust and should be supported in Rust too.
->>>=20
->>> =E2=80=94 Daniel
->>
->> Gary, is this OK with you ? if it is, I can take as it is.
->
-> It's a bit against the trend that we're doing elsewhere where things that=
- are
-> managed APIs are changed to become guards that gets embedded in drivers (=
-so the
-> lifetime relationship is tracked by the type system). That said, clk/regu=
-lators
-> usually don't interact with other device resources, so probably keeping d=
-evm is
-> fine, so not a blocking concern from me.
->
-> That said, I'd like to hear Danilo's thought on this one.
+These issues were reported by Sashiko.
 
-For clk and regulators specifically it is not a huge concern for me to have
-devm_* helpers, but in general I don't want to add more of them.
+Cc: "Andrew F. Davis" <afd@ti.com>
+Cc: "Mark A. Greer" <mgreer@animalcreek.com>
+Cc: "Pali Rohár" <pali@kernel.org>
+Cc: "Uwe Kleine-König (The Capable Hub)" <u.kleine-koenig@baylibre.com>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Anish Kumar <yesanishhere@gmail.com>
+Cc: Anton Vorontsov <cbou@mail.ru>
+Cc: Arun R Murthy <arun.murthy@stericsson.com>
+Cc: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+Cc: Grazvydas Ignotas <notasas@gmail.com>
+Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Cc: Ian Molton <spyro@f2s.com>
+Cc: Johan Palsson <johan.palsson@stericsson.com>
+Cc: Jonathan Cameron <jic23@kernel.org>
+Cc: Karl Komierowski <karl.komierowski@stericsson.com>
+Cc: Ladislav Michl <ladis@linux-mips.org>
+Cc: Lars-Peter Clausen <lars@metafoo.de>
+Cc: Linus Walleij <linusw@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-pm@vger.kernel.org
+Cc: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Rhyland Klein <rklein@nvidia.com>
+Cc: Sebastian Reichel <sre@kernel.org>
+Cc: Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: Tony Lindgren <tony@atomide.com>
+Cc: Xu Rao <raoxu@uniontech.com>
 
-I'd rather want to get rid of devres in Rust, as it can lead to subtle orde=
-ring
-issues with the lifetime design we have for device resources.
+Lee Jones (10):
+  power: supply: bq27xxx: Check for short i2c_transfer() in
+    bq27xxx_battery_i2c_read()
+  power: supply: generic-adc-battery: Initialise bat_work before
+    registering supply
+  power: supply: bq24190: Manage teardown order with devm to prevent UAF
+  power: supply: gpio-charger: Avoid printing uninitialised chargetype
+  power: supply: ab8500_btemp: Remove unused global device list
+  power: supply: core: Pack supplied_from densely and bound writes
+  power: supply: core: Reject empty ocv-capacity-table properties
+  power: supply: cpcap-battery: Release battery info in
+    cpcap_battery_update_battery_data()
+  power: supply: qcom_battmgr: Hold battmgr->lock in
+    qcom_battmgr_enable_worker()
+  power: supply: sbs-battery: Always cancel delayed work on suspend
 
-So, if we don't think they add a lot of benefit, let's just avoid them so w=
-e
-don't give people ideas. :)
+ drivers/power/supply/ab8500_btemp.c        |   6 -
+ drivers/power/supply/bq24190_charger.c     | 122 +++++++++++----------
+ drivers/power/supply/bq27xxx_battery_i2c.c |   2 +
+ drivers/power/supply/cpcap-battery.c       |   2 +
+ drivers/power/supply/generic-adc-battery.c |  40 +++++--
+ drivers/power/supply/gpio-charger.c        |   2 +-
+ drivers/power/supply/power_supply_core.c   |  29 +++--
+ drivers/power/supply/qcom_battmgr.c        |   8 +-
+ drivers/power/supply/sbs-battery.c         |   3 +-
+ 9 files changed, 124 insertions(+), 90 deletions(-)
 
-Independent from that, both the clk and regulator APIs should be constraine=
-d by
-the lifetime of their corresponding Device<Bound> they are associated with.
+-- 
+2.56.1.911.g883d8bcb20-goog
 
-I'm fine if this is done as a follow up though.
-
-Thanks,
-Danilo
