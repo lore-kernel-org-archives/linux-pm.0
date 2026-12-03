@@ -1,58 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796327798;
-	b=gHr545MAHK1NteF/H2X9aHYw4Nevdfu2YrZof4sb5HI/mylHhvyGSJl9ETB8hy4sWFiq
-	 NWmfCd0zbiXcMqW6B4hsAHb2IP78bP5ytkb91MoixcLAr+RenHD1yMBSqrg1xyEnUgjPK
-	 dqAGDAwcw/qb8FmkL6aGEghaDyE2zXWIJmoQY60LXiSNCBbdUm0ks2GG6nzUKDtDmWjd1
-	 lNk4Efxq3pJIqswmXQZ7Il0uOwgVPuzc8TR377B1KCzwC76Z6/Zp36Bd4i8OJ66XiCJSY
-	 /xxbNWUpRvS9/MrXsqN5bDOZCttkZG9qOT8HMtuRhu9+EW+A9D4G3fF+7dBuc266tbw==
+	t=1796327818;
+	b=aZJ20HrpeNhZXff/YwY4qp0Efl+9OEfdCTBysExwhNVq+UypyCS/abNUcESDUV20yjAE
+	 q3Wr6KMSWkv8evw/kP9qpCFW+SJVzUhg30bmeuObRDk5Lmgom9GV98oxsDtczNNdRy4oO
+	 dQa3wa7TeKHA0TTLOmC5G4qKD4t9t511vBPCXn6sX/FLMscR9w3AFKdue+P2qVtDsm4sC
+	 iXSPtDnI4T8E9utRHj5e0kpqDc4p1y7tPe2A4HQ1+TCQnJAHnGohwAFhGGkYSik02Sp7m
+	 w9gF/aLgzA4q/Ry3kO6+r1SuHGeDXA2jqNi0c4QkWrBo5h4/bRpem5srF/jqRDZlhKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796327798;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796327818;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=DFPLUpcJud55vjLLpahQX1h2c3UyH4OyuPvfiRrhejA=;
-	b=cFb6IzOknIKT0fgvMG/GqGNi1UGYrnWY1pH2Z7sWB/YyBJ+pvC6L1Li2/JleFFlB2eug
-	 n5U842wpib9Bi5yUMyi/a17O/7slXjvqHCTLqPoqLcryeztJ3wRWiDtovCTRsZoawCVmG
-	 nghi6CkrmxJIQAyFSvjTmpEV/hdbvHCoOJ5TzMAZ2z2q4DO4ebGWhBb9v8slW/Jr7FbaN
-	 dtdPNor8bTq7YgMwe4tO5eL+ZPFohICQfzQppUalxQrjVjW7ivvj7lrwfn4LlmqtiuIfi
-	 Al/YAIjpcphd5j8/E9NAEKlWe1zZD7bayDQhtMy3H5EBiATVuOwFuw+FUD6ydTjJ4Rw==
+	bh=eARiYhkZp7o5Ta+qkceR86NpZXYQntytcwQ0vOlIjSY=;
+	b=3ETi0Oq0fltPzeIcDR6sXG8SM0UAI5dyxn8ZkdmheFkpb3ylbI2tHCmfYCg7RNrH+d7z
+	 5YB9jkTUyJO7qSgRUceNvt9JZRxhXEe+g+jpPV+cpr5bSQtL5bssirnIgIC3vu3uYBTuc
+	 qfwlQ5OIzTD5KmaX+M3I8wAumfueU102gU3UXzPv/CDbTV0mNDZeQoWs/Z1leYAYvCuPO
+	 sV9cF0JLjQqD6hGr91R6wGv97azn8efSIAonLhn+/eRDBcQhxePYtGpFI/JqKZiQIOCBi
+	 wb/VcR3wjJonUsVY7akgoJuEMR54ws7hNiSUPZiVEoCoe3dkcSLyTvlDkJ8GnV2ZM6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9LvU8XO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cz45Sjru;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0B1C606A338;
-	Thu,  3 Dec 2026 19:56:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5330F606A322;
+	Thu,  3 Dec 2026 19:56:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9LvU8XO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9CDC1F000C2;
-	Thu,  3 Dec 2026 19:56:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cz45Sjru
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82FEA1F0092B;
+	Thu,  3 Dec 2026 19:56:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796327797;
-	bh=DFPLUpcJud55vjLLpahQX1h2c3UyH4OyuPvfiRrhejA=;
+	s=k20260515; t=1796327817;
+	bh=eARiYhkZp7o5Ta+qkceR86NpZXYQntytcwQ0vOlIjSY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i9LvU8XOEMdPz0hhqL2rSsu8sBs6uqivmuBA575/mHzxFOEw853vhha/QuCOf3x09
-	 gYKo7818SM12C04xnZQzlKlOPq+sB2qWNvFD2893lHvS2f3ykjYrj9ch7QSREoEqeJ
-	 x9kDbmn0Dpnio7DkwqrcpQi8hOY5Ukp0qlcHSnLBUaEQqzS8xkv1NLcr0tUq0dob0V
-	 NtkEnOWN8bubKDHXUmQrutBx538Y7Jlz/AMlR51aTs4dCIdD/6dZHBw508+4nvgvPA
-	 5AxOifx5WlyHFwTNptN2MW6IDdmnkUYbLjxRLH3BMZ0R6717sA0ULx+FFTtNdQPAo3
-	 kRjwjkZgLKXFw==
+	b=cz45SjruRPb5UnesXZHPhqslgGIijpxIB6qKGXfgvj18UQbzBzcHS3MrK4XMBIfpX
+	 v4rSCTCZADd3kR5ARRVhXo5BATpzJU0maNRZvGs0EJDMXG1Zk4M94tT90+1WzAOMC0
+	 8jr/IjwSdR4T1zHsdATAk4TWUxbgGVIDFcYP4LbT6WHJL3ntjJl5QF+XgtCGewTtG6
+	 u02EeruTgzAUQv3XvjHqUmCSKxKBe5cOO1XdNEOU+o1A7Fw6BDYYauYJdhoM9XWtB5
+	 XPPvVrllMqlJjsqQ0I0Qqsxqy9MtYG1kTQRCejtp7MvrIe1tybKq55V41JZ8cFbftp
+	 7cYZZEtYmSWeA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
+	Amit Kucheria <amitk@kernel.org>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
 	Daniel Lezcano <daniel.lezcano@kernel.org>,
 	Zhang Rui <rui.zhang@intel.com>,
 	Lukasz Luba <lukasz.luba@arm.com>,
-	Jacob Pan <jacob.jun.pan@linux.intel.com>,
-	Neil Horman <nhorman@tuxdriver.com>,
+	Priyansh Jain <priyansh.jain@oss.qualcomm.com>,
+	Lina Iyer <lina.iyer@linaro.org>,
+	Eduardo Valentin <edubezval@gmail.com>,
+	Rajendra Nayak <quic_rjendra@quicinc.com>,
+	linux-arm-msm@vger.kernel.org,
 	linux-pm@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 08/10] tools/thermal/tmon: Open log file with O_NOFOLLOW before validating and truncating
-Date: Thu,  3 Dec 2026 19:54:19 +0000
-Message-ID: <20261203195529.3063246-9-lee@kernel.org>
+Subject: [PATCH 09/10] thermal/drivers/qcom/tsens: Drop __init from ops init callbacks
+Date: Thu,  3 Dec 2026 19:54:20 +0000
+Message-ID: <20261203195529.3063246-10-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261203195529.3063246-1-lee@kernel.org>
 References: <20261203195529.3063246-1-lee@kernel.org>
@@ -67,97 +72,122 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-prepare_logging() opens /var/tmp/tmon.log with fopen(..., "w+") before
-checking lstat() for symlinks or ownership.  Because tmon runs as root
-and fopen("w+") follows symlinks and immediately truncates the target,
-a local attacker can clobber arbitrary files via a symlink in /var/tmp.
+The TSENS ops init callbacks (init_common and the per-SoC init helpers)
+are annotated with __init even though they are stored in const struct
+tsens_ops tables and invoked from non-__init tsens_probe().  When built
+into the kernel, deferred probe or driver rebind after free_initmem()
+jumps into freed init text.
 
-Open the log file with open(..., O_RDWR | O_CREAT | O_NOFOLLOW |
-O_CLOEXEC, 0600) without O_TRUNC, validate that the opened descriptor
-refers to a regular file owned by the current user via fstat(), and
-only then call ftruncate() and fdopen().
+Remove __init from all nine init callbacks.
 
-Fixes: 951fda3d8c64 ("tmon: Check log file for common secuirty issues")
-Closes: https://sashiko.dev/#/bug/linux-d4578ca3-42ad-4e17-b59d-fc6d213bd412
+Fixes: 9066073c6c27 ("thermal: qcom: tsens: Add a skeletal TSENS drivers")
+Closes: https://sashiko.dev/#/bug/linux-efcbd818-b857-4c2b-831f-3fe62a3050ee
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- tools/thermal/tmon/tmon.c | 36 ++++++++++++++++++++++++------------
- 1 file changed, 24 insertions(+), 12 deletions(-)
+ drivers/thermal/qcom/tsens-v0_1.c | 8 ++++----
+ drivers/thermal/qcom/tsens-v1.c   | 6 +++---
+ drivers/thermal/qcom/tsens-v2.c   | 2 +-
+ drivers/thermal/qcom/tsens.c      | 2 +-
+ 4 files changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/tools/thermal/tmon/tmon.c b/tools/thermal/tmon/tmon.c
-index 70a2ec50a461..701163b4a08a 100644
---- a/tools/thermal/tmon/tmon.c
-+++ b/tools/thermal/tmon/tmon.c
-@@ -8,6 +8,7 @@
-  */
+diff --git a/drivers/thermal/qcom/tsens-v0_1.c b/drivers/thermal/qcom/tsens-v0_1.c
+index 468da9e513e2..bcd3c0bf49dd 100644
+--- a/drivers/thermal/qcom/tsens-v0_1.c
++++ b/drivers/thermal/qcom/tsens-v0_1.c
+@@ -207,7 +207,7 @@ static int calibrate_8974(struct tsens_priv *priv)
+ 	return 0;
+ }
  
- #include <getopt.h>
-+#include <fcntl.h>
- #include <unistd.h>
- #include <stdio.h>
- #include <stdlib.h>
-@@ -130,37 +131,48 @@ static void start_syslog(void)
- 
- static void prepare_logging(void)
+-static int __init init_8226(struct tsens_priv *priv)
++static int init_8226(struct tsens_priv *priv)
  {
--	int i;
-+	int i, fd;
- 	struct stat logstat;
+ 	static const u32 slopes[] = { 2901, 2846, 3038, 2955, 2901, 2846 };
  
- 	if (!logging)
- 		return;
- 	/* open local data log file */
--	tmon_log = fopen(TMON_LOG_FILE, "w+");
--	if (!tmon_log) {
-+	fd = open(TMON_LOG_FILE, O_RDWR | O_CREAT | O_NOFOLLOW | O_CLOEXEC,
-+		  0600);
-+	if (fd < 0) {
- 		syslog(LOG_ERR, "failed to open log file %s\n", TMON_LOG_FILE);
- 		return;
- 	}
+@@ -217,7 +217,7 @@ static int __init init_8226(struct tsens_priv *priv)
+ 	return init_common(priv);
+ }
  
--	if (lstat(TMON_LOG_FILE, &logstat) < 0) {
-+	if (fstat(fd, &logstat) < 0) {
- 		syslog(LOG_ERR, "Unable to stat log file %s\n", TMON_LOG_FILE);
--		fclose(tmon_log);
--		tmon_log = NULL;
-+		close(fd);
- 		return;
- 	}
+-static int __init init_8909(struct tsens_priv *priv)
++static int init_8909(struct tsens_priv *priv)
+ {
+ 	static const int p1_offsets[] = { 0, -10, 0, -9, -8 };
+ 	static const int p2_offsets[] = { 0, -6, 0, -9, -10 };
+@@ -233,7 +233,7 @@ static int __init init_8909(struct tsens_priv *priv)
+ 	return init_common(priv);
+ }
  
- 	/* The log file must be a regular file owned by us */
--	if (S_ISLNK(logstat.st_mode)) {
--		syslog(LOG_ERR, "Log file is a symlink.  Will not log\n");
--		fclose(tmon_log);
--		tmon_log = NULL;
-+	if (!S_ISREG(logstat.st_mode)) {
-+		syslog(LOG_ERR, "Log file is not a regular file.  Will not log\n");
-+		close(fd);
- 		return;
- 	}
+-static int __init init_8939(struct tsens_priv *priv)
++static int init_8939(struct tsens_priv *priv)
+ {
+ 	static const u32 slopes[] = {
+ 		2911, 2789, 2906, 2763, 2922, 2867, 2833, 2838, 2840,
+@@ -245,7 +245,7 @@ static int __init init_8939(struct tsens_priv *priv)
+ 	return init_common(priv);
+ }
  
- 	if (logstat.st_uid != getuid()) {
- 		syslog(LOG_ERR, "We don't own the log file.  Not logging\n");
--		fclose(tmon_log);
--		tmon_log = NULL;
-+		close(fd);
-+		return;
-+	}
-+
-+	if (ftruncate(fd, 0) < 0) {
-+		syslog(LOG_ERR, "Unable to truncate log file %s\n", TMON_LOG_FILE);
-+		close(fd);
-+		return;
-+	}
-+
-+	tmon_log = fdopen(fd, "w+");
-+	if (!tmon_log) {
-+		syslog(LOG_ERR, "failed to open log file %s\n", TMON_LOG_FILE);
-+		close(fd);
- 		return;
- 	}
+-static int __init init_9607(struct tsens_priv *priv)
++static int init_9607(struct tsens_priv *priv)
+ {
+ 	static const int p1_offsets[] = { 1, -4, 4, -3, -4 };
+ 	static const int p2_offsets[] = { 1, -2, 8, -5, -4 };
+diff --git a/drivers/thermal/qcom/tsens-v1.c b/drivers/thermal/qcom/tsens-v1.c
+index a43ccc4bda86..14c6c6c2c0d6 100644
+--- a/drivers/thermal/qcom/tsens-v1.c
++++ b/drivers/thermal/qcom/tsens-v1.c
+@@ -148,7 +148,7 @@ static const struct reg_field tsens_v1_regfields[MAX_REGFIELDS] = {
+ 	[TRDY] = REG_FIELD(TM_TRDY_OFF, 0, 0),
+ };
  
+-static int __init init_8952(struct tsens_priv *priv)
++static int init_8952(struct tsens_priv *priv)
+ {
+ 	static const int p1_offsets[] = { 2, -4, 4, 1, 2, -1, 0, 3, 2, 0, -3 };
+ 	static const int p2_offsets[] = { -1, -4, 5, 1, 3, -1, -1, 4, 4, 0, -2 };
+@@ -161,7 +161,7 @@ static int __init init_8952(struct tsens_priv *priv)
+ 	return init_common(priv);
+ }
+ 
+-static int __init init_8956(struct tsens_priv *priv)
++static int init_8956(struct tsens_priv *priv)
+ {
+ 	static const u32 slopes[] = {
+ 		3313, 3275, 3320, 3246, 3279, 3257, 3234, 3269, 3255, 3239, 3286,
+@@ -173,7 +173,7 @@ static int __init init_8956(struct tsens_priv *priv)
+ 	return init_common(priv);
+ }
+ 
+-static int __init init_tsens_v1_no_rpm(struct tsens_priv *priv)
++static int init_tsens_v1_no_rpm(struct tsens_priv *priv)
+ {
+ 	int i, ret;
+ 	u32 mask = 0;
+diff --git a/drivers/thermal/qcom/tsens-v2.c b/drivers/thermal/qcom/tsens-v2.c
+index 843dd29fad2e..22284973bb61 100644
+--- a/drivers/thermal/qcom/tsens-v2.c
++++ b/drivers/thermal/qcom/tsens-v2.c
+@@ -220,7 +220,7 @@ static int tsens_v2_calibration(struct tsens_priv *priv)
+ 	return 0;
+ }
+ 
+-static int __init init_tsens_v2_no_rpm(struct tsens_priv *priv)
++static int init_tsens_v2_no_rpm(struct tsens_priv *priv)
+ {
+ 	struct device *dev = priv->dev;
+ 	int i, ret;
+diff --git a/drivers/thermal/qcom/tsens.c b/drivers/thermal/qcom/tsens.c
+index ff7c573c6a21..6ea0581e9161 100644
+--- a/drivers/thermal/qcom/tsens.c
++++ b/drivers/thermal/qcom/tsens.c
+@@ -929,7 +929,7 @@ static const struct regmap_config tsens_srot_config = {
+ 	.reg_stride	= 4,
+ };
+ 
+-int __init init_common(struct tsens_priv *priv)
++int init_common(struct tsens_priv *priv)
+ {
+ 	void __iomem *tm_base, *srot_base;
+ 	struct device *dev = priv->dev;
 -- 
 2.56.1.911.g883d8bcb20-goog
 
