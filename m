@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796259852;
-	b=Fp2qXvSQBaVf1Si2rA0Ft6Ymd+1h1KgBHOH2YtA7G4W8wZxEO6Ak9lv0y0mNIIjqOOcT
-	 g9jekU1U+Ub9gEqvPoTWnRQ2q3iBar2+numXYIvZwBkyRg2Qwuzp65EMk6WQt9gE4MBfx
-	 7dk2JxkA/OidGrV/4jJ1CG+/zv2krN6Mwt2NVzKYzy4wuKgJ2KuS7wwminknyIw75p3v7
-	 DHRhM8glBunC/ORKjnmxvqhyAXUudDdCFnck5Pwo/vEGeWDGpIHXPTSWj+O1JQZML2H4T
-	 cY5BWaIJHG+TylVs+C7FU8WZft7rm8kWONfAVq5bgjfv+LdibqBXi7BI5O8NYUymTBg==
+	t=1796259858;
+	b=dQck88yZJPTDvP6K9Rr3tcmjXE+ThvjjPINU0oC8XPO4FB78lfS7WPf/+iHF+1yQ54um
+	 RXS51K9wg5Q4XR784ouQlYtatcWFYR3HlcSGsgj+kOZRYDthgMUCZUf7FvA79nN2ejR8X
+	 MIynGZMs7v/s9mAMkfGT0EL5Ko8r4TjQJFWWeH6hog0zMAthvwS2B9ypUGk6EwTz3TJem
+	 V5zC5H2UCXc7KkdU198MXZ+fcLIYQw6OWWtJSm0HQENdBKLWB+Sv5rBwDZNAgpxSJNoiS
+	 FCgcaodyYPa216RWM8E/+3v6QZvOxQol7pNP0TgYZiLxgjHWUWDrP9JgJRCS5ixogeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796259852;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796259858;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=jA6886b4KkKz4Hbjfu5BVWpwZiOhtpym0OZMyw7Utpo=;
-	b=PeISRUx2KNE027V2B6/szknthyt7o6CObonEb/QolXFGkFh+8DnDoJSDyROsgSNrE59C
-	 Kc3Harq5kOECjfwpaWWAVqizeFF5gyi8wGMeDK/y9bK1TEt9bUE9bpIcfc3rvfReIvj4Z
-	 HH1EAC5gB8QHFyuYmANSn0iRqNwgEEAb7pffmctoH+IfUa72xKeCdEk//hJcBdWg3QpYD
-	 sBNfhskRFYiRWGurzSDFFhNqIfVqK8RBRoCaUN6ewAnknZ9GwRAsfwbt4PwlJMCaAnTUk
-	 wOedly23sF0AwRRzzfxCwnc1R9mWyyNMupbf6rZ+cIy8NKUDQZ1zQYPEjinI1KAV9uQ==
+	bh=CR6P+5+WfHz0ocD1aUAs0jDEc9anQ5HL09pMcgQ00/s=;
+	b=ZqCQDqBPu5W/4ZJ6Neievp2VJkXZ+0jmQHLCEeSG2HvfzoLB5L++bS7il699UfDW/ltc
+	 q/4q5Ov/rlMYK77k3iIbRmI33G3bRvFgkP/z6kOn4CLCSFdaYkfcVGkD1l2DvvMHPQzZj
+	 eTrf6mFAW3B89IdZlUveWSsdmNJZOtYndLpQeDbsqE00JfL4CugrMVWPK30dAnQ3jCJuQ
+	 I0JDb+5n2Req+1I0/MimTmWoqfwkc5qIjKtPXfXsuqdpeBsMUdtTLC/ABMZwILKtnePv9
+	 9e7Im0cTGr1x+3GQt2KtFsALzrg+LI5Elje/7gcM6sQ0GWZX0zM16WXMFnsRkU0kn3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5hJLvtf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=crXMAsNP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03564606A322;
-	Thu,  3 Dec 2026 01:04:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C7AA606A688;
+	Thu,  3 Dec 2026 01:04:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5hJLvtf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CC831F00896;
-	Thu,  3 Dec 2026 01:04:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=crXMAsNP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41D0A1F000C1;
+	Thu,  3 Dec 2026 01:04:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796259851;
-	bh=jA6886b4KkKz4Hbjfu5BVWpwZiOhtpym0OZMyw7Utpo=;
+	s=k20260515; t=1796259857;
+	bh=CR6P+5+WfHz0ocD1aUAs0jDEc9anQ5HL09pMcgQ00/s=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=i5hJLvtfusn580p2MmpXgehZ5EejbVDdyPThSw2ALiwcQ2h4dIqZsK6gk/y+2BlgF
-	 P1zAqzlCruYt9rarlu5pamUbzQuq48dMCiqmYTV0hLAOKIt/XnfWtwNLtrVsFw7MT0
-	 6zZ+N18Q3SiltU3k1C6sLIR9CwCTTcXftraFa8O4GkzSFnQWXkYgLSU3BfO5yP0JGg
-	 m0j5Av7LFT8wAaRU3cqOeEdM+x9dt5noVJf65HluemgqsyDg1dYdR/YgCjaDNn3xul
-	 yTpEre8XOlenz2A9r8PEVISlX31/XZz9Rs1SH5RYDeTfQ0GURINjnrjhuYpT18TZHK
-	 aFZ5mFafNKrbA==
-Subject: Re: [PATCH net v7 2/7] igb: don't touch rings that don't exist when
- disabling an XSK pool
+	b=crXMAsNPVVOINZV6RE7JNZ2yoanJrpfE+2+E4aiunPwTJ2SNFrUemYTY6Q316w6Md
+	 1jnF3dqiWvAHpbasANgk12FWEnY+LdnBeSH9XgEbYAwlFilf+lstaAWgRYJVfBeVA5
+	 89aMbWvgLV3fvhpY2P1x/PUzIEa+cogBoLr3dLa2qhiZy+nN+jFxZ2h39DaF3ouBBQ
+	 g4ExZLNNaDkF4EU5xaIzccragTtQpiRIwA/TTPIFeKYNIrCT/BMtCrMkLI4U2RnEz0
+	 fSUhHAzusyDk+Cdv9VbzRSLD/3b1QJ8FeRrbux2PG3Hb0cd59+UZO9umnugVbnp2KY
+	 DDyyX33GtvfMg==
+Subject: Re: [PATCH net v7 6/7] igb: resume the device before changing XDP or
+ XSK settings
 From: netdev-bot+sashiko@kernel.org
 To: antonio@mandelbit.com
 Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
@@ -53,11 +53,11 @@ Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
  joe@dama.to, rafael@kernel.org, sven.auhagen@voleatech.de,
  netdev@vger.kernel.org, linux-pm@vger.kernel.org,
  linux-kernel@vger.kernel.org, bpf@vger.kernel.org, stable@vger.kernel.org
-Date: Thu, 03 Dec 2026 01:04:09 +0000
-Message-ID: <179625984965.3146.15250464225643049078@kernel.org>
-In-Reply-To: <20261202002317.3140591-3-antonio@mandelbit.com>
-References: <20261202002317.3140591-3-antonio@mandelbit.com>
-X-sashiko-severity: Medium
+Date: Thu, 03 Dec 2026 01:04:15 +0000
+Message-ID: <179625985576.3146.4302216571406577976@kernel.org>
+In-Reply-To: <20261202002317.3140591-7-antonio@mandelbit.com>
+References: <20261202002317.3140591-7-antonio@mandelbit.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-pm@vger.kernel.org
@@ -70,10 +70,10 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (1) · Medium: 1 (4) · Low: 0
+Critical: 0 · High: 3 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -81,276 +81,252 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] At this commit, the new `qid < adapter->num_rx_queues` guard
-  in igb_xsk_pool_disable() and the num_tx_queues check in…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch
-  rewrites these exact blocks and keeps the faulty assumption.
-- [Medium] At this commit, igb_xsk_pool_disable() decides whether to tear
-  down and rebuild the queue with only `netif_running() &&…
-- [Medium] This problem wasn't introduced by this patch, but
-  igb_xsk_wakeup() rejects any qid >= adapter->num_tx_queues and…
-- [Medium] This problem wasn't introduced by this patch, but in
-  igb_xsk_pool_disable(), if igb_realloc_rx_buffer_info(rx_ring, false)…
-- [Medium] This problem wasn't introduced by this patch, but
-  igb_txrx_ring_disable() clears RXDCTL/TXDCTL with posted MMIO writes.
+- [High] The new guards in igb_xsk_pool_enable() and
+  igb_xsk_pool_disable() (drivers/net/ethernet/intel/igb/igb_xsk.c) use…
+- [High] igb_xdp_setup() makes its close/open decision from one read of
+  netif_device_present() under RTNL.
+- [High] The new "only update the software state" path for a detached
+  device in igb_xdp_setup() can lead to an out-of-bounds write in…
+- [Medium] igb_xdp() now calls pm_runtime_get_sync() first.
+- [Low] The new comment in igb_xdp() says that if resuming fails,
+  igb_xdp_setup() and igb_xsk_pool_setup() "find the device down".
 
 --
 
-igb: don't touch rings that don't exist when disabling an XSK pool
+igb: resume the device before changing XDP or XSK settings
 
-This patch adds igb_xsk_tx_ring(), which returns NULL for a qid beyond
-num_tx_queues. igb_txrx_ring_disable() and igb_txrx_ring_enable() now
-skip the Tx part when there is no Tx ring. igb_xsk_pool_disable() also
-skips the ring teardown entirely when qid >= num_rx_queues, which covers
-82576 with VFs and the runtime suspended case.
+This patch holds a runtime PM reference for the whole of igb_xdp(). That
+stops __igb_resume() from rebuilding the rings while XDP or XSK setup is
+running. It also skips or refuses XSK ring changes when the rings have no
+descriptors after a failed resume, makes igb_xdp_setup() update only the
+software state on a detached device, and checks the Rx buffer size only
+when a program is added or replaced.
 
-Link: https://lore.kernel.org/netdev/20261116153041.3002666-2-antonio@mandelbit.com/
-
-> diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
-> index ce4a7b58cad2f..b6234e349ef20 100644
-> --- a/drivers/net/ethernet/intel/igb/igb_xsk.c
-> +++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
-> @@ -31,15 +31,22 @@ static int igb_realloc_rx_buffer_info(struct igb_ring *ring, bool pool_present)
->  	return 0;
->  }
+> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+> index 11c136d7bea75..a6fa33cb4521a 100644
+> --- a/drivers/net/ethernet/intel/igb/igb_main.c
+> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
+> @@ -2896,8 +2896,17 @@ static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
+>  	bool running = netif_running(dev);
+>  	bool need_reset;
 >  
-> +/* With VFs, the device has a single Tx queue but can have more Rx queues */
-> +static struct igb_ring *igb_xsk_tx_ring(struct igb_adapter *adapter, u16 qid)
-> +{
-> +	return qid < adapter->num_tx_queues ? adapter->tx_ring[qid] : NULL;
-> +}
-
-[Severity: Medium]
-This is a pre-existing issue, but with this helper an Rx-only queue can
-now keep a zero-copy pool. How does igb_xsk_wakeup() handle such a queue?
-
-igb_xsk_wakeup() {
-    ...
-	if (qid >= adapter->num_tx_queues)
-		return -EINVAL;
-
-	ring = adapter->tx_ring[qid];
-
-	if (!READ_ONCE(ring->xsk_pool))
-		return -EINVAL;
-    ...
-}
-
-Take the scenario from the commit message: a pool is bound to queue 1,
-then VFs are enabled, so num_tx_queues == 1. igb_configure_rx_ring()
-re-attaches the pool to rx_ring[1].
-
-But every ndo_xsk_wakeup for queue 1 returns -EINVAL before the
-XDP_WAKEUP_RX branch. Does that mean the Rx need_wakeup kick never
-reaches rx_ring[1]->q_vector?
-
-The two paths also check the qid against different counters.
-igb_xsk_pool_enable() uses netdev->real_num_tx_queues and
-adapter->num_rx_queues, while igb_xsk_wakeup() uses
-adapter->num_tx_queues. Should these agree?
-
-> +
->  static void igb_txrx_ring_disable(struct igb_adapter *adapter, u16 qid)
->  {
-> -	struct igb_ring *tx_ring = adapter->tx_ring[qid];
-> +	struct igb_ring *tx_ring = igb_xsk_tx_ring(adapter, qid);
->  	struct igb_ring *rx_ring = adapter->rx_ring[qid];
->  	struct e1000_hw *hw = &adapter->hw;
->  
-> -	set_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
-> -
-> -	wr32(E1000_TXDCTL(tx_ring->reg_idx), 0);
-> +	if (tx_ring) {
-> +		set_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
-> +		wr32(E1000_TXDCTL(tx_ring->reg_idx), 0);
-> +	}
->  	wr32(E1000_RXDCTL(rx_ring->reg_idx), 0);
->  
->  	synchronize_net();
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but these queue disables are
-posted MMIO writes that are never flushed or polled. Are synchronize_net()
-and napi_disable() enough to make sure the queue has stopped DMA? The rings
-are cleaned right after, and igb_xsk_pool_disable() then calls
-xsk_pool_dma_unmap().
-
-igb_down() in the same driver does this after disabling Rx and Tx:
-
-	/* flush both disables and wait for them to finish */
-	wrfl();
-	usleep_range(10000, 11000);
-
-igb_rx_fifo_flush_82575() also polls RXDCTL.
-
-If the queue hasn't actually stopped, could a late descriptor write-back
-or packet DMA land in a UMEM buffer already returned to the pool? Could it
-hit an IOVA that was just unmapped?
-
-> @@ -47,24 +54,27 @@ static void igb_txrx_ring_disable(struct igb_adapter *adapter, u16 qid)
->  	/* Rx/Tx share the same napi context. */
->  	napi_disable(&rx_ring->q_vector->napi);
->  
-> -	igb_clean_tx_ring(tx_ring);
-> +	if (tx_ring) {
-> +		igb_clean_tx_ring(tx_ring);
-> +		memset(&tx_ring->tx_stats, 0, sizeof(tx_ring->tx_stats));
-> +	}
+> -	/* verify igb ring attributes are sufficient for XDP */
+> -	for (i = 0; i < adapter->num_rx_queues; i++) {
+> +	/* igb_close() doesn't close a detached device (after a failed resume,
+> +	 * or during PCI error recovery): only update the software state
+> +	 */
+> +	if (!netif_device_present(dev))
+> +		running = false;
 
 [Severity: High]
-This is a pre-existing issue, but since these blocks are being rewritten:
-does the "Rx/Tx share the same napi context" assumption hold when
-IGB_FLAG_QUEUE_PAIRS is clear?
+Can this netif_device_present() check race with PCI error recovery? The
+PCI error handlers change the present bit outside RTNL:
 
-igb_set_flag_queue_pairs() never sets the flag on 82575/i211. On
-82576/82580/i350/i354/i210 it clears the flag when
-rss_queues <= max_rss_queues / 2.
+igb_io_error_detected() {
+	netif_device_detach(netdev);
+	...
+	rtnl_lock();
+	if (netif_running(netdev))
+		igb_down(adapter);
+	rtnl_unlock();
+	...
+}
 
-With the flag clear, igb_set_interrupt_capability() reserves separate Tx
-vectors. igb_alloc_q_vectors() then puts rx_ring[qid] and tx_ring[qid] on
-different q_vectors.
+igb_io_resume() {
+	rtnl_lock();
+	...
+		if (igb_up(adapter)) {
+	...
+	rtnl_unlock();
 
-The driver's own igb_xsk_wakeup() treats the sharing as conditional:
+	netif_device_attach(netdev);
+	...
+}
 
-		/* If IGB_FLAG_QUEUE_PAIRS is active, the q_vector
-		 * and NAPI is shared between RX and TX.
+igb_close() also reads the bit again on its own:
 
-Only rx_ring->q_vector->napi is disabled here. Can the Tx vector keep
-running this:
+int igb_close(struct net_device *netdev)
+{
+	if (netif_device_present(netdev) || netdev->dismantle)
+		return __igb_close(netdev, false);
+	return 0;
+}
 
-igb_poll()
-  igb_clean_tx_irq(q_vector, budget)
+Suppose igb_xdp_setup() sees the device as present with need_reset true,
+and igb_io_error_detected() then detaches it. igb_close() returns 0
+without closing, and igb_xdp_setup() still calls igb_open() on an
+interface that is already open. Isn't that the double open the commit
+message says is fixed?
 
-while this path runs igb_clean_tx_ring(tx_ring) on the same ring?
-IGB_RING_FLAG_TX_DISABLED only stops igb_xmit_zc() and
-igb_xmit_frame_ring(), not the completion loop.
+The reverse case can happen too. An ndo_bpf caller waiting on RTNL while
+igb_io_resume() runs igb_up() can get the lock before
+netif_device_attach() runs. It then sees !present, sets running to false
+and only xchg()s ring->xdp_prog.
 
-Both loops start from tx_ring->next_to_clean. Could skbs or xdp frames be
-freed twice, or the same DMA mapping be unmapped twice? Could
-netdev_tx_reset_queue() race netdev_tx_completed_queue() and hit this
-BUG_ON in dql_completed():
+If a program is removed this way while a zero-copy pool is bound, the
+ring stays in ZC mode and ring->xdp_prog becomes NULL:
 
-	BUG_ON(count > num_queued - dql->num_completed);
+igb_clean_rx_irq_zc() {
+	...
+	/* xdp_prog cannot be NULL in the ZC path */
+	xdp_prog = READ_ONCE(rx_ring->xdp_prog);
+	...
+}
 
-There is a related problem in igb_txrx_ring_enable().
-igb_configure_tx_ring() resets TDH/TDT and memsets tx_buffer_info while
-the Tx NAPI is still live.
+Would igb_run_xdp_zc() then call bpf_prog_run_xdp() with a NULL prog
+from NAPI?
 
-Could this also napi_disable()/napi_enable() tx_ring->q_vector->napi when
-it differs from the Rx one? This is unchanged at the end of the series.
+[Severity: High]
+Can this software-only path leave the Rx rings with the wrong
+rx_buffer_info layout?
+
+With an XDP program attached and a zero-copy pool bound,
+igb_xsk_pool_enable()->igb_realloc_rx_buffer_info(rx_ring, true) sizes
+the array for ZC:
+
+	int size = pool_present ?
+		sizeof(*ring->rx_buffer_info_zc) * ring->count :
+		sizeof(*ring->rx_buffer_info) * ring->count;
+
+Then a PCI error hits. igb_io_error_detected() detaches the device and
+calls igb_down(), which keeps the ring resources. If the XDP program is
+removed before igb_io_resume(), this path only clears adapter->xdp_prog
+and ring->xdp_prog. Nothing calls igb_realloc_rx_buffer_info(ring, false).
+
+Later, igb_io_resume()->igb_up()->igb_configure()->igb_configure_rx()->
+igb_configure_rx_ring() finds no pool, because igb_xsk_pool() returns
+NULL once XDP is disabled:
+
+	else
+		memset(ring->rx_buffer_info, 0,
+		       sizeof(*ring->rx_buffer_info) * ring->count);
+
+Don't this memset() and the igb_alloc_rx_buffers() call that follows
+write struct igb_rx_buffer entries past the end of the 8-byte-per-entry
+ZC allocation?
+
+Before this patch, this case went through igb_open()->
+igb_setup_rx_resources(), which allocated a full-size igb_rx_buffer
+array.
+
+> +
+> +	/* verify igb ring attributes are sufficient for XDP, only when adding
+> +	 * or replacing a program: rings allocated by a resume don't know their
+> +	 * buffer size until they are configured
+> +	 */
+> +	for (i = 0; prog && i < adapter->num_rx_queues; i++) {
+>  		struct igb_ring *ring = adapter->rx_ring[i];
+>  
+>  		if (frame_size > igb_rx_bufsz(ring)) {
+
+[Severity: Medium]
+igb_xdp() now calls pm_runtime_get_sync() first. With that, can this
+check refuse a valid attach on a down interface?
+
+On a down, runtime suspended interface, __igb_resume()->
+igb_init_interrupt_scheme() allocates fresh rings. netif_running() is
+false, so igb_set_rx_buffer_len() never runs for them. Neither
+IGB_RING_FLAG_RX_3K_BUFFER nor IGB_RING_FLAG_RX_BUILD_SKB_ENABLED gets
+set, and igb_rx_bufsz() returns IGB_RXBUFFER_2048.
+
+At open, igb_set_rx_buffer_len() would have chosen 3K buffers:
+
+	if (adapter->max_frame_size > IGB_MAX_FRAME_BUILD_SKB ||
+	    IGB_2K_TOO_SMALL_WITH_PADDING ||
+	    rd32(E1000_RCTL) & E1000_RCTL_SBP)
+		set_ring_uses_large_buffer(rx_ring);
+
+So with PAGE_SIZE < 8192 and an MTU between 2023 and 3046, adding a
+program now fails with "The RX buffer size is too small for the frame
+size". Before this patch, runtime suspend had freed the rings and
+num_rx_queues was 0 at this point, so the attach succeeded.
+
+The new comment says rings allocated by a resume don't know their buffer
+size, yet the check is skipped only for removal. Should it also be
+skipped for rings that haven't been configured yet?
+
+> @@ -2943,16 +2952,29 @@ static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
+>  static int igb_xdp(struct net_device *dev, struct netdev_bpf *xdp)
+>  {
+>  	struct igb_adapter *adapter = netdev_priv(dev);
+> +	int err;
+> +
+> +	/* The rings only exist while the device is resumed, and resuming
+> +	 * rebuilds them without RTNL. If resuming fails, igb_xdp_setup() and
+> +	 * igb_xsk_pool_setup() find the device down.
+> +	 */
+> +	pm_runtime_get_sync(&adapter->pdev->dev);
+
+[Severity: Low]
+Is "find the device down" accurate here? When __igb_open() fails inside
+__igb_resume(), nothing clears __LINK_STATE_START, so netif_running() is
+still true. The device is only not attached, and its rings have no
+resources.
+
+The new checks depend on exactly that state: netif_running() &&
+!rx_ring[qid]->desc in igb_xsk_pool_enable(), and netif_device_present()
+in igb_xdp_setup().
+
+Could the comment say that the device is detached but still running?
 
 [ ... ]
 
-> @@ -148,7 +158,13 @@ static int igb_xsk_pool_disable(struct igb_adapter *adapter, u16 qid)
+> diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
+> index b6234e349ef20..e70f8184debe6 100644
+> --- a/drivers/net/ethernet/intel/igb/igb_xsk.c
+> +++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
+> @@ -120,6 +120,10 @@ static int igb_xsk_pool_enable(struct igb_adapter *adapter,
+>  	    qid >= netdev->real_num_tx_queues)
 >  		return -EINVAL;
 >  
+> +	/* After a failed resume the rings have no resources */
+> +	if (netif_running(netdev) && !adapter->rx_ring[qid]->desc)
+> +		return -ENODEV;
+> +
+>  	err = xsk_pool_dma_map(pool, &adapter->pdev->dev, IGB_RX_DMA_ATTR);
+>  	if (err)
+>  		return err;
+> @@ -160,11 +164,11 @@ static int igb_xsk_pool_disable(struct igb_adapter *adapter, u16 qid)
 >  	rx_ring = adapter->rx_ring[qid];
-> -	if_running = netif_running(adapter->netdev) && igb_xdp_is_enabled(adapter);
-> +	/* The stack can know more queues than the device has, e.g. while
-> +	 * runtime suspended, which frees the rings: skip the rings it
-> +	 * doesn't have.
-> +	 */
-> +	if_running = netif_running(adapter->netdev) &&
-> +		     igb_xdp_is_enabled(adapter) &&
-> +		     qid < adapter->num_rx_queues;
-
-[Severity: Medium]
-This is a pre-existing issue rather than something introduced here. The
-new gate catches a missing ring, but not a ring that exists and has no
-resources.
-
-What happens if __igb_open() failed earlier? That can happen in
-__igb_resume(), or after igb_close() in igb_xdp_setup(),
-igb_sriov_reinit() or igb_reinit_queues().
-
-The __igb_open() unwind frees ring->desc and the tx/rx buffer_info arrays.
-It leaves these in place:
-
-  - num_rx_queues > 0
-  - the ring structs, still allocated
-  - __LINK_STATE_START, still set
-  - the NAPI, never enabled
-
-Closing a zero-copy socket in that state still calls
-igb_txrx_ring_disable(). netif_napi_add() left SCHED|NPSVC set, so
-wouldn't napi_disable() spin forever with RTNL held?
-
-If it got past that, igb_txrx_ring_enable() would dereference NULL in two
-places:
-
-  - igb_configure_tx_ring(), in the memset of tx_buffer_info
-  - igb_configure_rx_ring(), at IGB_RX_DESC(ring, 0)
-
-igb_xsk_pool_enable() has the same gap.
-
-The later patch in this series, "igb: resume the device before changing
-XDP or XSK settings", seems to fix both paths:
-
-  - it adds "&& rx_ring->desc" to this gate
-  - igb_xsk_pool_enable() returns -ENODEV when
-    !adapter->rx_ring[qid]->desc
-  - a runtime PM reference is held across igb_xdp()
-
-[Severity: Medium]
-Can this check, and the num_tx_queues check in igb_xsk_tx_ring(), change
-under a concurrent runtime resume?
-
-This path holds only RTNL. __igb_resume() with rpm=true does not take
-RTNL. It rebuilds num_rx_queues, num_tx_queues and
-adapter->rx_ring[]/tx_ring[] through igb_init_interrupt_scheme().
-
-igb_set_interrupt_capability() publishes the count first:
-
-	adapter->num_rx_queues = adapter->rss_queues;
-
-The ring pointers are only filled in later by igb_alloc_q_vector(), and
-NAPI is enabled later still, in __igb_open(). rx_ring is also loaded
-before num_rx_queues is checked.
-
-Suppose a zero-copy socket is closed during that window. Could this check
-pass and the code still dereference a NULL rx_ring? Could it call
-napi_disable() on a NAPI that isn't enabled yet and spin with RTNL held?
-
-The later patch in this series, "igb: resume the device before changing
-XDP or XSK settings", appears to close this. It calls
-pm_runtime_get_sync() in igb_xdp() before igb_xsk_pool_setup().
-
+>  	/* The stack can know more queues than the device has, e.g. while
+>  	 * runtime suspended, which frees the rings: skip the rings it
+> -	 * doesn't have.
+> +	 * doesn't have, or that have no resources after a failed resume.
+>  	 */
+>  	if_running = netif_running(adapter->netdev) &&
+>  		     igb_xdp_is_enabled(adapter) &&
+> -		     qid < adapter->num_rx_queues;
+> +		     qid < adapter->num_rx_queues && rx_ring->desc;
 >  	if (if_running)
 >  		igb_txrx_ring_disable(adapter, qid);
->  
 
-[Severity: Medium]
-This isn't a bug introduced by this patch, but look further down in
-igb_xsk_pool_disable():
+[Severity: High]
+Does the rx_ring->desc check cover PCI error recovery?
+igb_io_error_detected() detaches the device and calls igb_down(), which
+disables every NAPI:
 
-	if (if_running) {
-		err = igb_realloc_rx_buffer_info(rx_ring, false);
-		if (err)
-			return err;
+	for (i = 0; i < adapter->num_q_vectors; i++) {
+		if (adapter->q_vector[i]) {
+			napi_disable(&adapter->q_vector[i]->napi);
 
-		igb_txrx_ring_enable(adapter, qid);
-	}
+igb_down() doesn't free the descriptor rings, though, and netif_running()
+stays true.
 
-When igb_realloc_rx_buffer_info() fails, igb_txrx_ring_disable() and
-xsk_pool_dma_unmap() have already run, but igb_txrx_ring_enable() is
-skipped. Doesn't that leave the queue in this state?
+Now suppose a zero-copy AF_XDP socket is closed, or a new one is bound,
+while an XDP program is attached. if_running is true here in
+igb_xsk_pool_disable(), and the new !desc test in igb_xsk_pool_enable()
+passes as well. Both paths then reach igb_txrx_ring_disable():
 
-  - RXDCTL/TXDCTL at 0
-  - IGB_RING_FLAG_TX_DISABLED set
-  - the q_vector NAPI disabled
-  - rx_ring->xsk_pool and tx_ring->xsk_pool pointing at a pool that the
-    XSK core then frees
+	/* Rx/Tx share the same napi context. */
+	napi_disable(&rx_ring->q_vector->napi);
 
-The next igb_down() would then disable the same NAPI again:
+Won't this second napi_disable() spin forever in napi_disable_locked()
+with RTNL held? igb_io_resume() also takes rtnl_lock(), so recovery would
+hang as well.
 
-igb_down()
-  napi_disable(&adapter->q_vector[i]->napi)
-
-That call never returns, and RTNL stays held. igb_xsk_pool_enable() has the
-same pattern: on a realloc failure it only unmaps the pool and returns.
-This is unchanged at the end of the series.
+igb_xdp_setup() handles the detached case with netif_device_present().
+Would netif_device_present() or test_bit(__IGB_DOWN, &adapter->state) be
+a better gate here than rx_ring->desc?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202002317.3140591-1-antonio%40mandelbit.com
