@@ -1,60 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323518;
-	b=ktW8sgHpp23/nV7E82xaEH150WXCpJi8vi7EVt404iamTGeB0NQn9jKb5NnZwKrG+xJT
-	 1J+FiawMnUdA8vjujSsqlhSh2rkP8Vi9rL3Zx9BjK0H2JKgbe57bAqZb79xD2nLIw8CkR
-	 V236HpRCen+7Qqar+k6YsBZycn9FIE1VHFurJvfzJAMJyxPoMwtotGLVGa3KzrfCS0bYO
-	 +mb+539dDiohFiDzn2JBa+PAb2v7ykFwjtSs7eXOWG4pmXmDl68J46NXq0juUJZciAXpb
-	 yD7IgOhY7GBYG7DPM92JdBqBMxwMSyZ33pPTeDhde7BHSzur+bbvuAc2ABpvXF0rqyQ==
+	t=1796323536;
+	b=I7ADvTlYZsF2dV7ZXrcrkUbZwedAqS4YDJ4EEO0ozwM4VQ1NJOfYU9HhaRwJcZU7Tsne
+	 ezbu4pEhN0tLxUppV+hB4habbwGXAWaCJKpxVkuZtQ7B4Uc0HeqQeMNdcp2vJ0t5Zebkz
+	 EEaAJTpIKv4APzEr9WoKesLGzkbVGgmkh+/a8ppQEjrlB8kr3wxNhBcD1lF+Qsjfslivq
+	 YfxOUqCQuSn48fBod+kmbYQfCajr5JikJyCcRHZNMDAe82Fo1+qRHrtstCguIrRBiIS1L
+	 oVU2QOFolokmZ+cnzWRqVT1ptCrErQFRBlC5msCwHAk13Oa06+ThpqOOeZtzjN7fGsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323518;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=PPO9gItCcjO2ynjuy/e2djnos9+GCHSKcmvA6MqRq1M=;
-	b=fMpDF6ZOFKwNRsPizfuQms2mYZixaxce/TNWTd+9FkOwbEodPt8oMlfm+RbwAAbZkxIw
-	 56vy4Wq0pDUeYsro5WPhTr0vHfhVUdXwUC0JTSs9m+U8yrUIlODe2fr9RP9aOSDxVZgMt
-	 AjU8gkGrNcfoHX4FoYJOFAtJc9jjNGTrGXmNlNRS9kQPbgXg1+PvzE33FiogQKDCfr1Yf
-	 k0MF0/3SUiKGuuMg+IDkRvlooVht3wz1C5gN1GgFybLtAPDGqRh+h5BDxEa5U2iZH5f9Q
-	 uN7t+h9Iij/lhpwyrT3A7YRvUox++GABZtAXYQnGqpnzTVObECZ+EHaxfkSc6FwHDNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323536;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=pgPHlhv0pOKciX1us8AZEfQoM/9UguQz1wUUKzdSCLI=;
+	b=ekOLhsIIwI6TMmzIhk6+k3e3Mf2MGH9PDJsxhPHobNjKD7dtx4IHjwEkaUEbP4PBk047
+	 Zx7Ip/NPwLG9Dszq+yFkiZztFb4Q+Z32N1hvcBSU1kB1dc3F6KFqF4Zlw+4qDnLHCcsB1
+	 uhnCepC+0LWx5MEVD5Yf+KmodDx/VKjOss+Y7zu5mWrkDcwv0aJTe9CskUyQ2KyhKISK+
+	 6nnpQIayXeWNezJjdXx7zDpx+wvB3TNQwZq+piT2BF/41bAW3H8sXmmXX1VeEAHfwmAfX
+	 zDtLEBa5vUATuFt7w6zJoCKlj6ZNSZ3pcqKpGRuTIET6TjoN2HVITdqcstEJR2KxcuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=WuOOFxTJ;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hw5IBcPK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DAF6606A333
-	for <linux-pm@vger.kernel.org>; Thu,  3 Dec 2026 18:45:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DAF6606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64DE5606A68B
+	for <linux-pm@vger.kernel.org>; Thu,  3 Dec 2026 18:45:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=WuOOFxTJ
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261203184514euoutp02ddc6cc3be3683b0d017abb289ee7010c~t0rgYrz3m1399113991euoutp02B
-	for <linux-pm@vger.kernel.org>; Thu,  3 Dec 2026 18:45:14 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261203184514euoutp02ddc6cc3be3683b0d017abb289ee7010c~t0rgYrz3m1399113991euoutp02B
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796323514;
-	bh=PPO9gItCcjO2ynjuy/e2djnos9+GCHSKcmvA6MqRq1M=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=WuOOFxTJT42uYMmu0hKH4jMr3pfyKdW1+5dJ64P4UYdf4mJmksR5GEIXdF/0SFsrC
-	 oF4MiFCL5o04ak2aEF1RuD0Dshd7yLoC+62XA6iql3nSvN16eWzSZ2jkUCaErlVcbE
-	 x9CqLcl6gaf3rAZIEH/9i4VyUZ2SfnE4xfny2lVE=
-Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261203184514eucas1p113643e184154391c39542c4e74fc1961~t0rgGeyod0965609656eucas1p1p;
-	Thu,  3 Dec 2026 18:45:14 +0000 (GMT)
-Received: from [106.210.134.192] (unknown [106.210.134.192]) by
-	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261203184513eusmtip171fedabf0f019ef77e3a31c651cc74c9~t0rfdZC6K1421214212eusmtip1i;
-	Thu,  3 Dec 2026 18:45:13 +0000 (GMT)
-Message-ID: <90028113-6fd6-4418-89e8-0bf31f52bfeb@samsung.com>
-Date: Thu, 3 Dec 2026 19:45:12 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hw5IBcPK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DBEA1F0089B
+	for <linux-pm@vger.kernel.org>; Thu,  3 Dec 2026 18:45:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796323536;
+	bh=pgPHlhv0pOKciX1us8AZEfQoM/9UguQz1wUUKzdSCLI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Hw5IBcPKXjPV5HSDtVyvErTC9ukN31O+Q0tFTfAf2H9h5HZFFyo88OwSCO5dQez5n
+	 cAV0YtAeRJ7XA2OXW7ky6+SyPoXt9YaZ7lrqkj92t5KRezshg0pu0sMN4Bvi6f+0eV
+	 Z0z/nDrLZ8V+zRSi/gYHCGxSE3xfQUTmB9L7ipZA9BdSVQi9Aqr/g8sH5UkXbH0lQY
+	 etpAG9EPVoiY3+EZFEPk3q3nSTwf0UAumujhUnb2A5g6jhkMJuA3qYSRQy2Ew1voNo
+	 YT/yBEgT8UNb06+n2YNzmuKxXc5zqMWDvtfxkIITETsNDoJttE81PVyte4+PeX19wB
+	 atbpjd9fODJSA==
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c1c0c8d61aso37236e87.1
+        for <linux-pm@vger.kernel.org>; Thu, 03 Dec 2026 10:45:36 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGXzAoF8ol5yFT0FHs1MZ9l4ENeQ2ZOSBZ1R8n3/8dGzuf61sk3c0ytML/VFWuBx61SK8CFwSC9QQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+A251IEcR8/fibZzJ+KznaSNR1QQcgbcsuSzGuCtxDvHABMkuu
+	ZvnDVhk8HlC8t/u5n9CiMBkICPahIMJRZUg6NTfwve5EAAIJ9PE0wMxHJsss2Rh/ptZGTsOwY/F
+	HW+lYCphCwovR+pv6QA/15cyql3e//fM=
+X-Received: by 2002:a05:6512:3d9f:b0:5c1:ad16:2100 with SMTP id
+ 2adb3069b0e04-5c1bc6912a7mr12855168e87.8.1796323534513; Thu, 03 Dec 2026
+ 10:45:34 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -64,72 +59,219 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH 0/4] Fix long-standing issues in legacy exynos-cpuidle
- driver
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: linux-samsung-soc@vger.kernel.org, linux-pm@vger.kernel.org, Peter
-	Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>, "Rafael J. Wysocki"
-	<rafael@kernel.org>, Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, Ingo
-	Molnar <mingo@kernel.org>, Ulf Hansson <ulfh@kernel.org>, Peter Zijlstra
-	<peterz@infradead.org>
-Content-Language: en-US
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-In-Reply-To: <179631088120.143244.7683291099266424970.b4-review@b4>
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261203184514eucas1p113643e184154391c39542c4e74fc1961
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202121618eucas1p2d1f36e8de70cfab72cea9ce1171d8939
-X-EPHeader: CA
-X-CMS-RootMailID: 20261202121618eucas1p2d1f36e8de70cfab72cea9ce1171d8939
-References: <CGME20261202121618eucas1p2d1f36e8de70cfab72cea9ce1171d8939@eucas1p2.samsung.com>
-	<20261202121441.1707512-1-m.szyprowski@samsung.com>
-	<179631088120.143244.7683291099266424970.b4-review@b4>
+References: <20261203165132.455351-1-ulf.hansson@oss.qualcomm.com>
+In-Reply-To: <20261203165132.455351-1-ulf.hansson@oss.qualcomm.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Thu, 3 Dec 2026 19:45:21 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0gUL67FTgpF4uSt+FhwwHrP9gKeHA=fht-MYU3iHDZ4cg@mail.gmail.com>
+X-Gm-Features: Aa3M54phVzqNj0s9vLG1uM2D1kcESspgd4oUpuFZWJiGi7PZeR25U4Gfk6US64Y
+Message-ID: <CAJZ5v0gUL67FTgpF4uSt+FhwwHrP9gKeHA=fht-MYU3iHDZ4cg@mail.gmail.com>
+Subject: Re: [PATCH v2] driver core: Fix potential use-after-free for devs in
+ deferred_sync list
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Cc: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
+	Saravana Kannan <saravanak@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, driver-core@lists.linux.dev, 
+	linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 03.12.2026 16:14, Krzysztof Kozlowski wrote:
->> I had some spare LLM tokens to burn, so I decided to investigate the
->> long-standing issues in the legacy Exynos CPU-idle code. This patchset
->> is a result of that. Most issues were related to the Exynos AFTR (ARM
->> Off, Top Running) handling. They lead to random memory corruption,
->> crashes and RCU warnings on Exynos3250, Exynos4210, Exynos4212/4412 and
->> Exynos5250 based boards. They show up mainly in CPU-idle stress tests,
->> in CPU hotplug tests and after a system suspend/resume cycle.
->>
->> Patch #1 fixes the coupled AFTR mode (Exynos3250 and Exynos4210). There
->> CPU1 was powered down while its data cache and SMP coherency were still
->> enabled, so dirty cache lines migrated to it were lost.
->>
->> Patch #2 restores the ARM_CORE_OPTION registers of the secondary CPUs after
->> system suspend on Exynos4210. Without this the coupled AFTR mode stops
->> working after resume.
->>
->> Patch #3 fixes the non-coupled AFTR mode (Exynos4212, Exynos4412 and
->> Exynos5250). Checking num_online_cpus() is not enough to know that the
->> other cores are really powered down during CPU hotplug, so the patch checks
->> their power state in the PMU before entering AFTR.
->>
->> Patch #4 fixes the 'RCU not watching' warnings. These have been triggered
->> since cpu_pm_enter()/cpu_pm_exit() stopped handling RCU on their own. The
->> patch marks the AFTR states with CPUIDLE_FLAG_RCU_IDLE and calls
->> ct_cpuidle_enter()/ct_cpuidle_exit() only around cpu_suspend().
->>
->> The patches are ordered to ease backporting to the stable kernels.
->> Patches #1-#3 fix issues that go back to v4.x and don't depend on the
->> RCU idle rework, so they apply to all the maintained stable trees. Patch
->> #4 fixes an issue introduced in v6.3, so it comes last and is needed
->> only in v6.3+ trees.
->>
-> Unless I missed something, patch #4 is independent of the rest, so
-> should not be squashed here as it will go via separate tree.
-It depends on the changes from the third patch (won't apply without them).
-I can rework it to be independent from it, but then there will be merge
-conflict with the third patch, as they both touches almost same 2 lines.
-IMHO it is much easier to apply all this together.
+On Thu, Dec 3, 2026 at 5:51=E2=80=AFPM Ulf Hansson <ulf.hansson@oss.qualcom=
+m.com> wrote:
+>
+> In case sync_state has been temporarily paused, a supplier device may be =
+put
+> on the deferred_sync list to be handled when sync_state is resumed. The
+> device could be removed before that happens, which would lead to a
+> use-after-free.
+>
+> Fix this by holding a reference to the device while it's on deferred_sync
+> list. Let's drop the reference when it's removed from the list in
+> device_links_supplier_sync_state_resume() or from
+> device_links_driver_cleanup().
+>
+> Now as dev->links.defer_sync is shared between deferred_sync and the
+> transient lists used to call sync_state, the two cases can't easily be
+> distinguished when deciding who owns the reference for the device. Let's
+> therefore add a separate list node, links.sync_list, for the transient
+> lists, so each node and its reference have a single owner.
+>
+> Note that, the put_device() calls are done outside device_links_lock to
+> prevent a potential deadlock, in case it triggers the release path to run
+> for the device.
+>
+> Fixes: fc5a251d0fd7 ("driver core: Add sync_state driver/bus callback")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+> ---
+>
+> Changes in v2:
+>         - Move the calls to put_device() outside of device_links_lock. Sa=
+shiko.
 
-Best regards
--- 
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
+Now it complains about something else:
 
+https://sashiko.dev/#/patchset/20261203165132.455351-1-ulf.hansson%40oss.qu=
+alcomm.com
+
+> ---
+>  drivers/base/core.c    | 44 ++++++++++++++++++++++++++++--------------
+>  include/linux/device.h |  2 ++
+>  2 files changed, 31 insertions(+), 15 deletions(-)
+>
+> diff --git a/drivers/base/core.c b/drivers/base/core.c
+> index 44f79f427b6b..1c394714d6b1 100644
+> --- a/drivers/base/core.c
+> +++ b/drivers/base/core.c
+> @@ -1219,11 +1219,11 @@ static void __device_links_queue_sync_state(struc=
+t device *dev,
+>          */
+>         dev_set_state_synced(dev);
+>
+> -       if (WARN_ON(!list_empty(&dev->links.defer_sync)))
+> +       if (WARN_ON(!list_empty(&dev->links.sync_list)))
+>                 return;
+>
+>         get_device(dev);
+> -       list_add_tail(&dev->links.defer_sync, list);
+> +       list_add_tail(&dev->links.sync_list, list);
+>  }
+>
+>  /**
+> @@ -1241,8 +1241,8 @@ static void device_links_flush_sync_list(struct lis=
+t_head *list,
+>  {
+>         struct device *dev, *tmp;
+>
+> -       list_for_each_entry_safe(dev, tmp, list, links.defer_sync) {
+> -               list_del_init(&dev->links.defer_sync);
+> +       list_for_each_entry_safe(dev, tmp, list, links.sync_list) {
+> +               list_del_init(&dev->links.sync_list);
+>
+>                 if (dev !=3D dont_lock_dev)
+>                         device_lock(dev);
+> @@ -1265,7 +1265,7 @@ void device_links_supplier_sync_state_pause(void)
+>
+>  void device_links_supplier_sync_state_resume(void)
+>  {
+> -       struct device *dev, *tmp;
+> +       struct device *dev;
+>         LIST_HEAD(sync_list);
+>
+>         device_links_write_lock();
+> @@ -1274,16 +1274,20 @@ void device_links_supplier_sync_state_resume(void=
+)
+>                 goto out;
+>         }
+>         defer_sync_state_count--;
+> -       if (defer_sync_state_count)
+> -               goto out;
+>
+> -       list_for_each_entry_safe(dev, tmp, &deferred_sync, links.defer_sy=
+nc) {
+> -               /*
+> -                * Delete from deferred_sync list before queuing it to
+> -                * sync_list because defer_sync is used for both lists.
+> -                */
+> +        /* Stop if sync_state got paused while unlocked. */
+> +       while (!defer_sync_state_count) {
+> +               dev =3D list_first_entry_or_null(&deferred_sync, struct d=
+evice,
+> +                                              links.defer_sync);
+> +               if (!dev)
+> +                       break;
+> +
+>                 list_del_init(&dev->links.defer_sync);
+>                 __device_links_queue_sync_state(dev, &sync_list);
+> +
+> +               device_links_write_unlock();
+> +               put_device(dev);
+> +               device_links_write_lock();
+>         }
+>  out:
+>         device_links_write_unlock();
+> @@ -1300,8 +1304,10 @@ late_initcall(sync_state_resume_initcall);
+>
+>  static void __device_links_supplier_defer_sync(struct device *sup)
+>  {
+> -       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
+)
+> +       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
+) {
+> +               get_device(sup);
+>                 list_add_tail(&sup->links.defer_sync, &deferred_sync);
+> +       }
+>  }
+>
+>  static void device_link_drop_managed(struct device_link *link)
+> @@ -1565,6 +1571,7 @@ void device_links_no_driver(struct device *dev)
+>  void device_links_driver_cleanup(struct device *dev)
+>  {
+>         struct device_link *link, *ln;
+> +       bool put =3D false;
+>
+>         device_links_write_lock();
+>
+> @@ -1587,10 +1594,16 @@ void device_links_driver_cleanup(struct device *d=
+ev)
+>                 WRITE_ONCE(link->status, DL_STATE_DORMANT);
+>         }
+>
+> -       list_del_init(&dev->links.defer_sync);
+> +       if (!list_empty(&dev->links.defer_sync)) {
+> +               list_del_init(&dev->links.defer_sync);
+> +               put =3D true;
+> +       }
+>         __device_links_no_driver(dev);
+>
+>         device_links_write_unlock();
+> +
+> +       if (put)
+> +               put_device(dev);
+>  }
+>
+>  /**
+> @@ -1867,7 +1880,7 @@ static int fw_devlink_dev_sync_state(struct device =
+*dev, void *data)
+>         dev_warn(sup, "Timed out. Forcing sync_state()\n");
+>         dev_set_state_synced(sup);
+>         get_device(sup);
+> -       list_add_tail(&sup->links.defer_sync, data);
+> +       list_add_tail(&sup->links.sync_list, data);
+>
+>         return 0;
+>  }
+> @@ -3249,6 +3262,7 @@ void device_initialize(struct device *dev)
+>         INIT_LIST_HEAD(&dev->links.consumers);
+>         INIT_LIST_HEAD(&dev->links.suppliers);
+>         INIT_LIST_HEAD(&dev->links.defer_sync);
+> +       INIT_LIST_HEAD(&dev->links.sync_list);
+>         dev->links.status =3D DL_DEV_NO_DRIVER;
+>         dev_assign_dma_coherent(dev, dma_default_coherent);
+>         swiotlb_dev_init(dev);
+> diff --git a/include/linux/device.h b/include/linux/device.h
+> index 6b082c638d45..ba6879502b60 100644
+> --- a/include/linux/device.h
+> +++ b/include/linux/device.h
+> @@ -485,12 +485,14 @@ enum device_removable {
+>   * @suppliers: List of links to supplier devices.
+>   * @consumers: List of links to consumer devices.
+>   * @defer_sync: Hook to global list of devices that have deferred sync_s=
+tate.
+> + * @sync_list: Hook to a transient list of devices queued for sync_state=
+.
+>   * @status: Driver status information.
+>   */
+>  struct dev_links_info {
+>         struct list_head suppliers;
+>         struct list_head consumers;
+>         struct list_head defer_sync;
+> +       struct list_head sync_list;
+>         enum dl_dev_state status;
+>  };
+>
+> --
+> 2.43.0
+>
+>
