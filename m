@@ -1,58 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796314465;
-	b=nuOuydg1rqZ7djuhBzysRcJMtiIBORm8g3soiJ4jEr/adjjRKlcF5PcbN+opOO2HgdT1
-	 WQSK3AbCHcCmPMs9+AidyBmgn19itjnoZJ3noqua29xI0Fbi/1dAeplnUa+qE7SHcEzyC
-	 FzrGSAlsQ5yeQH/PFpu9Y8u+ZhJNoKl1eC9BzOI8mNUtxrdntMvbOUzYDLZDDvmWD6pbP
-	 mWof1TBwyeMHoZ0KwL1108N/Hpu/bjFr7n3/CMp+bWplK6jWHPpR/+4mc6td5VkLi/iJW
-	 i6E3o5x1Cu/aZDXLrHKJLq+f4ubXG9+FSxqb5cToRQBsCxDWbVnHX8eWwk5M7+ag5vw==
+	t=1796314561;
+	b=AZc+JzNwfNu8sOII6UsMDowftyCFsUG6mhUPEO5+6IzGeJf1hSVMB9qGsALpyQAiGCEV
+	 6n/wcPWUVOZzmI/8eH41mwlpxIFe1Zl3jGQKE3i42FXZL/oCjZgL1fOpLUip0TcEyISsu
+	 /YMLKCQ2sXDsUPPCjzM2skf3DrArXjjz/EiTx18lDFWZJx3/8xewgV4GKPIfVfPHaCtrw
+	 15mgvPEV5/x/kNlyXTJxDF+mMiDKp30HZgNSHCbsl8M5la8VMWHM62QA2Ua69YhBC4BA6
+	 0U68QiXeE+yZ6lg2FKV1tm2G5piQXkS74gR1orhnKeJEJgoIdk6Mok+TXkao74oZolQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796314465;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0DKGBXt+wXh+FxH5IhukQvSCNBTYhKWwxjxjttIXiKU=;
-	b=4CbC0l2m/yQDoq8rk9z1Jax79POWg6MFZ0kpyyDt4pAz5uc4fJYox8f/RNiE52wrUeKE
-	 tYHJlwhqjlo6YSrMcObRMGiW1sogN5wA4mFAW/CBgoGWGeIg1I3hGPlL60EcNY4ccfbCK
-	 hPZ071WpdcWlmuYUEoAgZQUGGs9O6Qy7cGld12vj9TxY6n1rgIIyWjzdR6nG2BDKFMrIr
-	 mYiLfUMmJcmLMgzc8GdhIF5B/gKy61aydiaK89a5X8zfY1Zaiv3/uldKvcbCImxPXHiB+
-	 XDjX2AHMAzGy6K3b2Swkqe/RnACc/uQcVyXAqiHgDu3+8I2Vfb+tJux+P4bFpJSOGEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314561;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=BY0PjJBer+mlbbOm6fMn5QZ63T9GB5DFeOnxZrFjAss=;
+	b=BJBFuWJI3ZbOZBYJbyWROnNIAcP51RUgOFTYQmpA9HLRbm7kuedCJt0/zd2cFnwB4vgf
+	 lvbt3JdqrdxJxRFX1LPxq6strnvZoAu4fhktmuex79DVmbtOk5AZyjLVS4a3l5z4+/f5p
+	 MJ6oAp5nRbBtjo8Wln9ndwQpBgCesz0a+MSvyRjhnhMR+zRXEv+IL9dirfFRVJa8KVYg3
+	 QGD9UXxpzEd1KrtXPmHFRjO9TLkA63AZh81kb9Mhujkg6mZfv17xwrGChoih+m/gTMKuq
+	 lec2nsOx1Zd34YqI579Pp8ee0Pr/KOc0QQqEUFVjvTdGDIB+a8R21k5k4IT1rY8HCFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DqLajnA9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OykDBhRM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DDE2606A322;
-	Thu,  3 Dec 2026 16:14:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC6E0606A322;
+	Thu,  3 Dec 2026 16:16:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DqLajnA9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DEF01F000C1;
-	Thu,  3 Dec 2026 16:14:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OykDBhRM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D4DC1F00893;
+	Thu,  3 Dec 2026 16:15:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796314464;
-	bh=0DKGBXt+wXh+FxH5IhukQvSCNBTYhKWwxjxjttIXiKU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DqLajnA9K1zFqD9+dtRFoIMi0OEbxfi3NQB4sZasL8SRL9l0yuNGuIPGRrFTTYWr/
-	 pBrY2mVm140RbskHu9TZb6iJlytWdBPQ8TOP2/CBPcN6VPNx7QnBPGYdLYRx5h0DsU
-	 /WXjJgG/T6DlNH1nkryx23e4ddKXeve9ROMCesTJ0H+1a+t3/qauINOgCuusqv+t5v
-	 3dIEQxypjKUvp5zyPuvya9PZJxHE4qg5UeBkPEB7t3mqHVtqAZiAgufUaq5j7Z51LY
-	 jWIF3Wi53IbsUeiYWjH5n00g3TnrOaLmwblKy9hPDuvgnnBu6suIil1M+YCpMFKmPw
-	 2qU+o5m29KQeQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Sebastian Reichel <sre@kernel.org>,
-	Anton Vorontsov <cbouatmailru@gmail.com>,
-	Rhyland Klein <rklein@nvidia.com>,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH 10/10] power: supply: sbs-battery: Always cancel delayed work on suspend
-Date: Thu,  3 Dec 2026 16:12:31 +0000
-Message-ID: <20261203161316.319090-11-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-In-Reply-To: <20261203161316.319090-1-lee@kernel.org>
-References: <20261203161316.319090-1-lee@kernel.org>
+	s=k20260515; t=1796314560;
+	bh=BY0PjJBer+mlbbOm6fMn5QZ63T9GB5DFeOnxZrFjAss=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=OykDBhRMcmwmBht0wNkSGjNj54MUDk51vQ7nPhPLuR8sKeYhXrCN0QIFx3lMI1SML
+	 +aYV6sktGqKBsyp+pKd8+9Ro/rlWqeS7fJW/giDj8LKze66vcJjYpuAmdBboLEI0Xz
+	 RtYCJd/MKFmfohxd09i8xshRyCGKGEq+keIflmuORO7BcwD3MEsPKt/8xBZdBg/PPG
+	 rwM9JCMv+zsFJ1hH+K3QC/cIiqfG6g4vtExUneLVb2xYH3x5VdV8vUv1p9rw6FomzX
+	 q9l/kXy+UdsU1JSiJMBmL6S+zrR9IKS3I7XWJrPVoJzMiVpLbIHfQrcnZRB1pHygKt
+	 kEa+ZaMJJEULA==
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -61,40 +48,71 @@ List-Subscribe: <mailto:linux-pm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 03 Dec 2026 17:15:52 +0100
+Message-Id: <DNB8D5A0ZM53.2164PNQMVDKD2@kernel.org>
+Subject: Re: [PATCH v6 0/7] Clk improvements
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, "Viresh Kumar"
+ <viresh.kumar@linaro.org>, "Alice Ryhl" <aliceryhl@google.com>, "David
+ Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Michal
+ Wilczynski" <m.wilczynski@samsung.com>, "Drew Fustini"
+ <fustini@kernel.org>, "Guo Ren" <guoren@kernel.org>, "Fu Wei"
+ <wefu@redhat.com>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+ "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>, "Miguel Ojeda"
+ <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
+ <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
+ "Tamir Duberstein" <tamird@kernel.org>, "Alexandre Courbot"
+ <acourbot@nvidia.com>, <linux-pm@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linux-riscv@lists.infradead.org>, <linux-pwm@vger.kernel.org>,
+ <linux-clk@vger.kernel.org>, <rust-for-linux@vger.kernel.org>, "Boris
+ Brezillon" <boris.brezillon@collabora.com>, =?utf-8?q?Onur_=C3=96zkan?=
+ <work@onurozkan.dev>, "Maurice Hieronymus" <mhi@mailbox.org>
+To: "Daniel Almeida" <daniel.almeida@collabora.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261013-clk-type-state-v6-0-a5e9977b3509@collabora.com>
+In-Reply-To: <20261013-clk-type-state-v6-0-a5e9977b3509@collabora.com>
 
-sbs_external_power_changed() schedules chip->work unconditionally, even
-when chip->poll_retry_count (and therefore chip->poll_time) is 0, and
-the final retry in sbs_delayed_work() also leaves chip->poll_time at 0
-while chip->work is pending.  Guarding cancel_delayed_work_sync() with
-chip->poll_time > 0 in sbs_suspend() allows sbs_delayed_work() to issue
-I2C transfers over a suspended bus.
+On Tue Oct 13, 2026 at 7:07 PM CEST, Daniel Almeida wrote:
+> This series contains a few improvements that simplify clock handling for
+> drivers.
+>
+> Patch 1 converts clk.rs to the kernel-vertical style for imports.
+>
+> Patch 2 replaces OptionalClk with Clk::get_optional(). There is no struct
+> optional_clk in C, and Clk already allows a NULL pointer.
+>
+> Patch 3 implements the same typestate pattern that has been used
+> successfully for Regulators. This is needed because otherwise drivers
+> will be responsible for unpreparing and disabling clocks themselves and
+> ultimately handling the reference counts on their own. This is
+> undesirable. The patch automatically encodes this information using the
+> type system so that no misuse can occur.
+>
+> Patch 4 adds guards that prepare and/or enable a clock for the lifetime
+> of the guard without consuming the Clk, so that a driver can keep a
+> long-lived Clk<Prepared> and enable it for scoped sections.
+>
+> Patch 5 makes things more convenient by offering devres-managed APIs. Thi=
+s
+> lets drivers set clock parameters once and forget about lifetime
+> management.
+>
+> Patch 6 adds ExclusiveClk<T>, which holds rate exclusivity over a Clk<T>
+> in any state until it is dropped.
+>
+> Patch 7 uses it in pwm-th1520 to lock the clock rate for the lifetime of
+> the driver data.
 
-Unconditionally cancel chip->work in sbs_suspend().
+Except for the devres one,
 
-Fixes: 58ddafae2d71 ("bq20z75: Add support for external notification")
-Closes: https://sashiko.dev/#/bug/linux-cf247db7-fc5a-40ee-b341-0d7814f58458
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- drivers/power/supply/sbs-battery.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Acked-by: Danilo Krummrich <dakr@kernel.org>
 
-diff --git a/drivers/power/supply/sbs-battery.c b/drivers/power/supply/sbs-battery.c
-index f8b194c58a62..0b68f9835719 100644
---- a/drivers/power/supply/sbs-battery.c
-+++ b/drivers/power/supply/sbs-battery.c
-@@ -1253,8 +1253,7 @@ static int sbs_suspend(struct device *dev)
- 	struct sbs_info *chip = i2c_get_clientdata(client);
- 	int ret;
- 
--	if (chip->poll_time > 0)
--		cancel_delayed_work_sync(&chip->work);
-+	cancel_delayed_work_sync(&chip->work);
- 
- 	if (chip->flags & SBS_FLAGS_TI_BQ20ZX5) {
- 		/* Write to manufacturer access with sleep command. */
--- 
-2.56.1.911.g883d8bcb20-goog
-
+Constraining the driver facing types with the Device<Bound> lifetime is fin=
+e for
+me to address in a follow up series.
