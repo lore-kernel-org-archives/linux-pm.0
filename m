@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796281920;
-	b=tiPodaLeLIvskTuXpmeVSlEOmGShzS9P3DhQialroHXVZUTKKdJek2Pp6pK9mTnBgMUj
-	 MV+3yP33m0KDcMKPa9X6A0hGerqauhtaBAI9vC6bEOVQHtqHizks21jd0e55v4ZQGBjds
-	 NKqWX44r91dvCwTjsS0nbeZwOlezICWtmAB11MYL4P8AaUdg4qrXN4jTZX58fD3yFtaN8
-	 zVR4dK2sU3n2syBAvMHMHtuGd3DCaNNdOvfH2/wxSwY5jHVfIgfBSyjRq/r4NJlxLlKqb
-	 Fy8d+tpauaTNFHLwAGzU0NrxVO6EvpcLbRthtkTCi6TLSzj/bdqtOWgjnR8YiL5rpAw==
+	b=K596Epn4hUXACeBLHej0PGH1LCg2OE2mSh8xWjFeCLoUENJrfS2OoNc4RMy1z6W15WwL
+	 xGaLMIQWVX5W7u5QRgc3wiEEV3YgGw9D0IR+3J3vS/hFE2GiUcb4VU56mP+TaAAkg1AYl
+	 cSLCMHfABw+PJwfbIBjaaL3fDMCzyJN5rugXkG/cwZ+1a5C7OSAt3V9Zr1/nufYwQkqxi
+	 yZTBC/wrdyfjC3xHaZ2WHVcYvYGc37ceBCRPHz2EpbhORzmPIdyiTS4fBECQq3rMiNh9+
+	 KdtzGauCmhPqatQkTXhHL28wBT44mnSIs8Ardvm7Z74CBNJ5QOIcZhavuZfwE/n2UDA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796281920;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gM/sNKzG6Y1MaoCea46slXgqW8U7KC4UKp2GX6bEsX0=;
-	b=zQ+kBpUU2yYwjJO6MwCFTlryxTZ+LIRpDZujaVYYtvQbSmy/+3KZVgVC4laJUW9axJ9T
-	 53Dwv7f5b6H1Pr3MBPhWkOJbUkzH0PGWO8B8PnekcL5aQTLOGbuzRvsGxghHot3m9oKX9
-	 ql2zbo/Ne/pB2FjCHipztXFu3yp0DaH8V9Y09PTNNedJ8jK2PthTTW/LsJUoqVdSjhjcz
-	 sLkXWZJf/vgJEAtC/lxqfIVQVsGbDsOrfKwqkgPL0GyBIgx+zpj2TILVivK6IRvndH3m7
-	 cxNV221rVOwGjI/DmFxeF6aqHrhUeAn78B/2iGH9ZimbUNuotGnmcYn/9pqJUPLIOqg==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=JG+e0hYz6khLiiAj7t9YVvrt7u6Gye/1hlQHzsp6bFM=;
+	b=YFSL5SZqhZB05/yDTZUfUUNygNd/J540CjPN33pPW6XFpHNhkgHIriWg1RJUt2BJ0j5Y
+	 7KVWWHKBLtTtOXzVA6eam3d7449OinHebDDuxGBQOSIRTnPPATpawXS0I2Izhs3DevFtr
+	 cuy1xy7ABrsuTmnVhiCRF+zOfT91xP3gw99V8G3S/HfB9yLOsfJpU2W97y/rAKMHG38Dq
+	 Jf1sOkQ11/N/Ib2PrTJdX66T6bJV4yIF6+nFI3LzOUkjx2E0VvdSqUouqOZoFhHNwIk28
+	 fwcFzUeI2fRgNdnZ0uRy6P9xCKmA6k6VfjVSH6JraalNvnBG+jgtTUKcZ5Mvc4ypplg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jaeVntDI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JzGkG++y;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82FC0606A335;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0385B606A322;
 	Thu,  3 Dec 2026 07:12:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jaeVntDI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JzGkG++y
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796281920;
-	b=t5T8VoB6xgZDnX8Fge9san+KpUp7JFFY3sZpkIOQWdP6calu0NE8oFLezjYhTX/gnPIC
-	 Hu+Fx3onZ18v0tZAko4xRdQ+CsAVGXKBmqx3VUQCWD6vj14ER5E6/+2kCLIXZK2nxf85N
-	 ngaD2JH0Tdl2Gh3D9Zha+CsHRTCehXxL0X+sr1KbcnbcgiuI0b21akxWycxI66GpA6WOE
-	 UxYen8JZOoCmLjvOvtq3Ibf9fZicMuOvA5KLEGc4wSAbahh1F0Z/k9hnF5OKtEKcbD+t2
-	 +3xwr41IdTxa9xgBXarnnFw3MbB2qU/MGGGju6QzqAKtR8r9IH26Aww+5Oe8aLLV1ug==
+	t=1796281919;
+	b=Qg5FcI7dTuU6LvrIUjY4nvxkmEBoCJveIgeb51K0eHzJkqoYJUIK1q1SGgS8xuvd1PN9
+	 0f79BF12gBRzGgTU8QMibAJo35nFXxrIUS890WOIe+j0oG+tFLtn6BhmRx5JqCGNy2q0K
+	 qpvshoxC2cEoUJdU/f+1PTSZyXArKQw4PKNeQwmMwSvKZfxBK4EmA2WfPCQbUnWPb81U6
+	 hudU8+ZWauLRn9xFqQ7aVhD1R1Uaqc8bfcVfFiHz+K8sABfuL1bmzN+EaPzW/ZQ0BHpiY
+	 TNLUKYhp85LOhWnd0RZJuTuywkAGelM1/UIZnczocWHphU2D2KqQPJgaBan/iKC6Mkg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796281920;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gM/sNKzG6Y1MaoCea46slXgqW8U7KC4UKp2GX6bEsX0=;
-	b=RUKaNFCNG8ibqBLQX9AGja6JorkOPUoDZWjx+ocAffvNZKpArpShVPS19qlv/DrWIx9c
-	 tU/grgCwL6eBp9KDNOHadPjtmd7S1eYQEvbRjodopf+7PuEHiXY080uxeHxFbqEttjA6M
-	 uGkraKW4b5ks8HDqFJXLAW4gJF3nAPzVOlUaBWGsW7zGTJqbZ+9cysnt59jDBXLh5baC2
-	 nmwwBvufls6m4g7RiZRA0z7Pb25T26zwmzhUATZJGvWv0J1JvWXmaeTUJmkPKFo+NsIOE
-	 Ynyp4WLGjEJmSsabKOp2kvEFJCvy2P+zIdee4X4/Ou555Ir7l1d6AkOYc8qYt14QUuQ==
+	c=relaxed/relaxed; t=1796281919;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=JG+e0hYz6khLiiAj7t9YVvrt7u6Gye/1hlQHzsp6bFM=;
+	b=kXJw2G+hUi+74x89w6Ol48nRUegsGhKtw2VK3ilpGUlwSI1+alLaneAEUFd9LOhU3nCf
+	 tOxbnguZDlGrBdNVFPXyQJM8XX9d6DKVw4fGlGG5dwnGQM+trUJPBl0AEpi3OFJOAyqvw
+	 UkxZGt6cLI4MgumQn+ZBhn67ovPzm27brjWkPrHGmFHZznV5T/TTl1yo0pzrkc9DJ1d/V
+	 GUIes+2cHh6YSQO0UvjyCCBgwB3UJ/cQRQKMgQFvDCjMRTLkB05AnRzI0XqBJvhPtc8y1
+	 HooSjKUnL8BQjcQTNYwo9YeJMCfvju/JJ+nV2GUxbvoe2ZWBFXQRafxT6Px724mNIbg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 88E8B1F000C1;
+	by smtp.kernel.org (Postfix) with ESMTPS id 4F3021F00893;
 	Thu,  3 Dec 2026 07:11:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796281920;
-	bh=gM/sNKzG6Y1MaoCea46slXgqW8U7KC4UKp2GX6bEsX0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jaeVntDIrdOHK4Dozkt10FC1FUDSfC3FGw523FtV6H5IKU09HFB2uDG+ang/WEH/M
-	 ri8Jjabg0muZVFOv6knPGIp94vIjHaOYmP3plQEuT4g1ebZi6OSQyW/Rx9kZyqNDPW
-	 /sr2fKk/s5z/J776Uhky/jpAhU525H/hC/8/jh+Wf/KaZw95anJ7NvhOGA6gKPkbg6
-	 JbCnxWJ7t1IqfDJtasabZU6KSGEr6NQh6j6jem4VfX9j8GuMwIPwTFqUC1Kxrlki5e
-	 5FhWzVuI7u+an1CeQZX/sg//mw4RQvscWTUyu3+2zWlCCRUokqQfeVSrS42pObOw0V
-	 afPNbm7B9IEfg==
+	s=k20260515; t=1796281919;
+	bh=JG+e0hYz6khLiiAj7t9YVvrt7u6Gye/1hlQHzsp6bFM=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=JzGkG++y9ZvobxdI9nhF9yNmb6uHfTf/vYXKArD8Xmi0EGGm1Fhde0TMzhaAfnCjy
+	 i7ffeScjedxUY1eA6czNch+83hsNu9W9Nx4uhBUGVEIi/2/A2FhN2dUQv+uG97NYrs
+	 XA4zGaoSNLltz6BhVH3DHYUKewfWnFVXwfvX7CMbTXSAQRf4G/bYxRTohMBUGTo55e
+	 NgZVVMpljsDQ4VfNY3dObVXBmQ5VsEZCIVh3T0j/8TAhDLNJCMgEyrOmuOyGz2jBIz
+	 3mUUTpS9BvTwQcsBs7rqOwsp/kz4vUbX/enQHRkQl9DLHjuxBj8+Li4fyAaXbwG4HM
+	 6BRb22c4pl0qw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1541B4F813;
-	Thu,  3 Dec 2026 07:11:59 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id A386C4F82F;
+	Thu,  3 Dec 2026 07:11:58 +0000 (UTC)
 From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
-Date: Thu, 03 Dec 2026 15:10:26 +0800
-Subject: [PATCH v2 1/2] dt-bindings: thermal: rockchip: Add RK3572
+Subject: [PATCH v2 0/2] thermal: rockchip: Add RK3572 support
+Date: Thu, 03 Dec 2026 15:10:25 +0800
+Message-Id: <20261203-add-board-ok3572-c-thermal-v2-0-2f1032e09890@qq.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,9 +84,12 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-add-board-ok3572-c-thermal-v2-1-2f1032e09890@qq.com>
-References: <20261203-add-board-ok3572-c-thermal-v2-0-2f1032e09890@qq.com>
-In-Reply-To: <20261203-add-board-ok3572-c-thermal-v2-0-2f1032e09890@qq.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAOEVEWsC/22NQQ6CMBAAv2L27Jp2EWw8+Q/DobSLVIVKi0RD+
+ LsFrh4nmcxMEDk4jnDeTRB4dNH5LgHtd2Aa3d0YnU0MJKiQJDLU1mLldbDoH1l+IjQ4NBxa/US
+ lzDGTXBeKckiBV+Dafdb4tdw4vqs7m2EpLkbj4uDDd72PcvG2kSD6NxolChSVqK3KdTrxpe8Px
+ rdQzvP8A8W10bzLAAAA
+X-Change-ID: 20261203-add-board-ok3572-c-thermal-88c431ef6825
 To: "Rafael J. Wysocki" <rafael@kernel.org>, 
  Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
  Lukasz Luba <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, 
@@ -95,52 +99,72 @@ Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
  Cunhao Lu <1579567540@qq.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796281917; l=1172;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796281917; l=2021;
  i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
- bh=j58KGIDo+OJpnDS3I132a0e7KCTsbUZtqTR5KU5jJ1o=;
- b=xQVngqYdKUliSME1UZuIXw73j0w41rJcRKukGibISAap8rOHV2Pes0HH1ky5sHwlrvVtUszL9
- s2Mvr4NQWB7C18C21HF2e5r8HeU8e7RCISQot6Fhdu/h2lwdznQGDVT
+ bh=VBMJ+YEYjBw7LWzvCQ4gIDKOy8Cp3u880e/WxZwWl54=;
+ b=PHI8KcOFsmT4vmmLDg75h/Dzwjl0cnDnEQy8c23mUfgXNCp1r+ZBubxWxwOT9o0j7SkUV+T3z
+ oAv9mvXE2DgBpTw7lR7b1xdm8/EM1UPoT2QJJ+hbvBSQ+V0dT9ER3/H
 X-Developer-Key: i=1579567540@qq.com; a=ed25519;
  pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
 X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
  auth_id=1177
 X-Original-From: Cunhao Lu <1579567540@qq.com>
 Reply-To: 1579567540@qq.com
-Content-Transfer-Encoding: 7bit
 
-From: Cunhao Lu <1579567540@qq.com>
+This is one of the subsystem submissions for RK3572 support.
 
-Document the rockchip,rk3572-tsadc compatible and include RK3572 among
-the TSADC variants that allow per-sensor child nodes.
+This series documents the RK3572 TSADC compatible and enables temperature
+monitoring for its five sensor channels.
+
+The RK3572 SoC has eight CPU cores: two Cortex-A73 cores and six
+Cortex-A53 cores. It also integrates an Arm Mali-G310V2 MC1 GPU.
+The OK3572-C board provides two Gigabit Ethernet ports, three USB3 Type-A
+ports, a Type-C dual-role port, eMMC, microSD, and UART.
+
+Testing was performed with Debian 13 minimal and Linux 7.3 on the
+OK3572-C with the FET3572-C module.
+
+Some files in this series are derived from the Forlinx OK3572-C BSP
+Alpha1. Thanks to Forlinx for their support.
+Thanks also to Rockchip's David Wu, Elaine Zhang, Finley Xiao, Frank
+Wang, William Wu, and Ye Zhang for providing the driver source files.
+
+Raw dmesg: see the v1 cover letter.
+
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+To: Daniel Lezcano <daniel.lezcano@kernel.org>
+To: Zhang Rui <rui.zhang@intel.com>
+To: Lukasz Luba <lukasz.luba@arm.com>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: linux-pm@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-rockchip@lists.infradead.org
 
 Signed-off-by: Cunhao Lu <1579567540@qq.com>
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
 ---
- Documentation/devicetree/bindings/thermal/rockchip-thermal.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+Changes in v2:
+- Split the original RK3572 support series by subsystem.
+- Link to v1:
+  https://patch.msgid.link/20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com
 
-diff --git a/Documentation/devicetree/bindings/thermal/rockchip-thermal.yaml b/Documentation/devicetree/bindings/thermal/rockchip-thermal.yaml
-index 9fa5c4c49d76..7102a581ef72 100644
---- a/Documentation/devicetree/bindings/thermal/rockchip-thermal.yaml
-+++ b/Documentation/devicetree/bindings/thermal/rockchip-thermal.yaml
-@@ -21,6 +21,7 @@ properties:
-       - rockchip,rk3368-tsadc
-       - rockchip,rk3399-tsadc
-       - rockchip,rk3568-tsadc
-+      - rockchip,rk3572-tsadc
-       - rockchip,rk3576-tsadc
-       - rockchip,rk3588-tsadc
-       - rockchip,rv1108-tsadc
-@@ -151,6 +152,7 @@ allOf:
-             contains:
-               enum:
-                 - rockchip,rk3568-tsadc
-+                - rockchip,rk3572-tsadc
-                 - rockchip,rk3576-tsadc
-     then:
-       patternProperties:
+---
+Cunhao Lu (2):
+      dt-bindings: thermal: rockchip: Add RK3572
+      thermal: rockchip: Add RK3572 support
 
--- 
-2.34.1
+ .../bindings/thermal/rockchip-thermal.yaml         |  2 ++
+ drivers/thermal/rockchip_thermal.c                 | 28 ++++++++++++++++++++++
+ 2 files changed, 30 insertions(+)
+---
+base-commit: 52424a7805a05286743a5e9cb2dfe6548480b4af
+change-id: 20261203-add-board-ok3572-c-thermal-88c431ef6825
+
+Best regards,
+--  
+Cunhao Lu <1579567540@qq.com>
 
 
