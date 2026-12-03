@@ -1,72 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796341398;
-	b=vF7xGvUasSTM9e4OhWp1W7kx8yeZmR842TxVw/HC+XEHRl/XouQIOng66IK47cLgtCsu
-	 D7qfwSyV9s56U4Z8SCnVOqoTGOxvQ3flgKpQhp43c2Lk/5DbWaW267kYiC9/QsoNNgCjS
-	 jA6sYKEQaZfwJR4+LgALRTVF+w2+P7mykPkdOF2H5yTCuGbdKf6W0T8Gc74dqGxqsel2i
-	 flT0nY8ZdGejENEvS1pZo+hA/GZsXVlTorJLWGVx/qWbIuusru0sos/k78hdjUjJXhKXo
-	 AuCrkHaUj65/UdhUMeGHjyHwzwqQvaLinSXQTHh4DCgAzH6C2ybvYg1yNVfE8pFueXQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796341398;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version;
-	bh=8qUiNqRDTTeG9glRhfh3cc49GDSMakDjMz1EiZFqdug=;
-	b=kF2XOpYxxR+ikfsLkKuQ1+Dp88NN+iQ2MLO1dMWzvF+vWRTVvJ1/3lVHnF+7bIEotOjn
-	 VJpMTxuun52Im0ripElqwNvSJm20M9D4woZ2eS17nyDpCn0WSl93MX9mZawlIgsxmtE24
-	 r2NXmJ2eVLnJhYCy8VeH2liPb6U377zo6gFREbxU6dwidIP0wkd5G5ttOnleIvd4rfM9R
-	 D1JV1G75bYeJdsI21GXhYvHDR6FumEcTxQBfLq1AFqiptKfdOqy7YOosdakLk8c+5ggIx
-	 SukSKm+MUALUVmj/rJqBZWxCP1CYy9PO/XoDm/cZjOsJGpXqlLAUYeSDfGmMil2t2JQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iav.lv;
-	spf=pass smtp.mailfrom=iav.lv;
-	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=IHAsPB26;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
-Received: from sender-op-o15.zoho.eu (sender-op-o15.zoho.eu [136.143.169.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796342160;
+	b=zcyldRO2qtE8yJ3y21IFwxQxTfMsAAAOaZVcxvL3/FQ7piKzlpons4FCOvCQYxtmFAes
+	 0sIgliQWm3Fw4KjTdVnpODRjVFZv7yfo/l6RRnzLGRURPdde9qkIBo8Bd1iFkUu4Ewd5n
+	 1sJQLMVpw1oWfxs44kFSMUgTw4nSIHBPPanwJNnD2TlbzTQb63/okJzY1J7lggnTa4Ypu
+	 fbmgl9iix/EmHjv4GD/Rbvf/jxpnCsG2Mot8h6vovipGqMIm80bzDncG1NBEsiHp8yoik
+	 VKFKwLrJQtsvY7yvUgLul+56AGhqNhNauy8bRdMsq45jENBvJijQ3EH6e67fr1+wgNg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796342160;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=SVu9I8HzNvZvBNn7jkWmYgjIiBhUnANu+jsMbGovFwg=;
+	b=r2sZUWBubEupHFmm0wrirb2n6YoYfdBi6xleBEN1+IolQ1VNi//4Y38ceH1LcSSwro96
+	 AaHY/zyF8jZK1AyecBusC20yxGq3Kt9mU0vZ8ytj+0msqhCh+uzHgp3Nd8AbCcmyvnrqx
+	 lIeUFCIOPD+iPcexAsGCVPr7+1hNR/gW3EIwY21vz74hFK+wI43TgVkfISH/egDb9G2Ph
+	 h4yrDML4D7iPYfIYKLNW+g92I1NacdQmIcG31dgZ4FmXgsvDT/soVapfwGOnh2bZQmlbS
+	 S9zoJs941XUaPUMYIfM3FV4m+x8Hn3dp/6+VMmr/CygYXUSvBH4+bM6/etxSUAZXU/Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HA+s2PUs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72FA6606A322;
-	Thu,  3 Dec 2026 23:43:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72FA6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75BC1606A6BA
+	for <linux-pm@vger.kernel.org>; Thu,  3 Dec 2026 23:56:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=IHAsPB26
-ARC-Seal: i=1; a=rsa-sha256; t=1796341322; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=kgQuY3qpiOBvToP8EAT9yDApttsxGEqKxSBENhcSXFM5F7O0YQROLnDf47/KSX3GnUkx9PIkBklanKC9dxtSSF8B9/87ZgsG5GO+FvGW5Z2nzy7M02hx49nTVg7BvwPbhL6TqxETRVCmcNbHzlHcc3DdH2GfneR7/4UicMyjQd0=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1796341322; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=8qUiNqRDTTeG9glRhfh3cc49GDSMakDjMz1EiZFqdug=; 
-	b=gLb/AWJ+0kX5mgaa1D3hV4TgwNTrHI3SR1M95nPJqfVI8FQNqQe4i1M8vV9Bqy+U0/1PfnU0BjOYXvDKClUYRi6uvHpQJXq0/7FeL8io2UuQLjAJwaSZQs0kgliTSyFU0ZG4k3N1dDcFXtbKPNWWgVB5sQCv1+SFggidLBnCYJg=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=iav.lv;
-	spf=pass  smtp.mailfrom=iav@iav.lv;
-	dmarc=pass header.from=<iav@iav.lv>
-DKIM-Signature: a=rsa-sha256; b=IHAsPB26KuOw6+yjSuf4fG/PDxnQYYd/7Lq0yRAbDHHWdBMpYzzOxEgIYH0asWsVxW41YIe3Sg9YpBH8UkJKUS8Gs7s4k2MyaT6M8RKCa4queqncT3Ppnav9jy2zZ7I/qkD23MH2fKRpwIOaKC3zhl3wYj6sxy0fkbXoxxEOuYM=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=8qUiNqRDTTeG9glRhfh3cc49GDSMakDjMz1EiZFqdug=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1796341320177932.2691741071943;
-	Fri, 4 Dec 2026 00:42:00 +0100 (CET)
-From: Igor Velkov <iav@iav.lv>
-To: netdev-bot+sashiko@kernel.org
-Cc: iav@iav.lv, andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- tglx@kernel.org, linux-pm@vger.kernel.org, maxime.chevallier@bootlin.com,
- lukas@wunner.de, rafael.j.wysocki@intel.com, wei.fang@nxp.com,
- niklas.soderlund@ragnatech.se, paul@pbarker.dev, florian.fainelli@broadcom.com,
- opendmb@gmail.com, Thangaraj.S@microchip.com, shenwei.wang@nxp.com,
- Haoning.CHENG@cn.bosch.com, willemb@google.com, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v10 5/5] net: phy: postpone PHY interrupts during
- sleep with MAC-managed PM
-In-Reply-To: <179632987837.3146.12860767392112121060@kernel.org>
-References: <20261202-b4-phylib-mac-pm-irq-v3-v10-5-2f938d473f17@iav.lv>
- <179632987837.3146.12860767392112121060@kernel.org>
-Date: Thu, 03 Dec 2026 23:28:28 +0000
-Message-ID: <179634050835716.phylib-v10-sashiko@iav.lv>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HA+s2PUs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEB121F00A20
+	for <linux-pm@vger.kernel.org>; Thu,  3 Dec 2026 23:55:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796342160;
+	bh=SVu9I8HzNvZvBNn7jkWmYgjIiBhUnANu+jsMbGovFwg=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=HA+s2PUsKTUPUycx7ybArG77OHx3HmodgVnAu0DdL2OOqXaxUI5jhkbabUM7yzNLJ
+	 331Br1Wjr/c1AyuaB8uBO9/WeS0HKYc/GQC6thd+n4npjqFab5fxJkqJHfbyOeI1am
+	 a/BSEMhOabdZItVk1tggK5biX1WJyvWQshRXz9Jm2PwDAdKWCMUbcH+pNRkMbjYqnv
+	 AU0xnRFy5bhEATbUkIw/F0EoMXg8TMfFy0dnCs9WGD6EGZBiQYnBKILRWwZHVXG93y
+	 lhaMtdfVFQs5yLnstK8sXPnJBc7qgR8IIODfDzzbaxWwUs3p7MNdUsBj1/q5YxVAZ7
+	 zaWghz81rqykw==
+Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c1a947b4adso252931e87.2
+        for <linux-pm@vger.kernel.org>; Thu, 03 Dec 2026 15:55:59 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGZpxYhtgQEniyCs1odek0vDEzCg6c3e8GZWrzI/SyQX0nRiNtxi8PxVTIopMeqa6KNyZCHPzU0Aw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/2165Gq9n9JNOdN8CaqmCkFVBPU7/0zLwhaBdIe6jNY04wIALT
+	ysh8h2uixzCEHr+o9IEIUir6DtPjAMzj7aAevA0Nj60pXibFm9Gh6+9W2Cz25wlCyMm6vS9htET
+	cdwBbqnhmq3GDuiE96SH0fycggVCIhZI=
+X-Received: by 2002:a05:6512:693:b0:5c3:3e23:35ef with SMTP id
+ 2adb3069b0e04-5c386165455mr30012e87.19.1796342158702; Thu, 03 Dec 2026
+ 15:55:58 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -76,19 +59,42 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261203161316.319090-1-lee@kernel.org> <20261203161316.319090-6-lee@kernel.org>
+In-Reply-To: <20261203161316.319090-6-lee@kernel.org>
+From: Linus Walleij <linusw@kernel.org>
+Date: Fri, 4 Dec 2026 00:55:45 +0100
+X-Gmail-Original-Message-ID: <CAD++jLm12wA5pe8b3fsqC_fDFYZMWAzWuQo38O4KfSEOLtg2cg@mail.gmail.com>
+X-Gm-Features: Aa3M54roOeECKP2R2wdJu8RA6lTZ9Bkl3eB4-UVh2GXNuupSO7r_nJj3qYF7dMU
+Message-ID: <CAD++jLm12wA5pe8b3fsqC_fDFYZMWAzWuQo38O4KfSEOLtg2cg@mail.gmail.com>
+Subject: Re: [PATCH 05/10] power: supply: ab8500_btemp: Remove unused global
+ device list
+To: Lee Jones <lee@kernel.org>
+Cc: Sebastian Reichel <sre@kernel.org>, Johan Palsson <johan.palsson@stericsson.com>, 
+	Karl Komierowski <karl.komierowski@stericsson.com>, 
+	Arun R Murthy <arun.murthy@stericsson.com>, Anton Vorontsov <anton.vorontsov@linaro.org>, 
+	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> Can this condition ever be true when phydev->irq is a nested-threaded
-> child, such as regmap-irq, an I2C/SPI GPIO expander or a switch irqchip?
+On Thu, Dec 3, 2026 at 5:13=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
 
-No. The cover letter lists this line as not covered. Enabling it in the
-noirq phase is not safe: enable_irq() goes through chip_bus_sync_unlock(),
-which on regmap-irq writes the mask over I2C or SPI.
+> ab8500_btemp_probe() links the devm-allocated device structure into the
+> static ab8500_btemp_list without ever removing it on probe failure or
+> unbind.  A subsequent rebind traverses the freed list node and corrupts
+> memory.
+>
+> Since ab8500_btemp_list has had no readers since BATCTRL thermal mode
+> was removed, delete the unused list and its node field altogether.
+>
+> Fixes: 1f855824757e ("ab8500-btemp: AB8500 battery temperature driver")
+> Closes: https://sashiko.dev/#/bug/linux-1b556e1a-3976-4c4b-a368-b92b6f64c=
+c8b
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-> Can this enable_irq() abort every suspend with Wake-on-LAN on a
-> level-triggered line?
+Good find!
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
-Yes, the level-triggered case in the commit message: the PHY driver has
-to restrict its interrupt to Wake-on-LAN in its suspend callback. I have
-no such hardware; bcm54xx_suspend() is for a separate patch.
-
-The two Low comments are right; I'll fix them if there is a v11.
+Yours,
+Linus Walleij
