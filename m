@@ -1,105 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.37
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796381033;
-	b=YW0/5qjMmxiy32GFIq34Hin25J6gRw9HT1T4fg/0e7QX7Vd2U+ti3aJoqFkoy9cSnVWN
-	 IauHi0r8QUmc5jdkQZbKSQ8t1a+fxJdM7tRi9cxR1U/LMvSWr9z+I7I+mmkMD/RQvuS1a
-	 vSPSCpYVerRf4f1ak3cr1eBbQ3JwEa7+VOPGi42IY2Ad5uIjdR3ry0upNZhICHaAnPYiq
-	 21mBhicgVY4kBXMTB8PjBUqY/uAYRCD2nJgZAcvKnZMg4nm4wdUd1fcfI09np9c/AURrs
-	 j+fm3NoIZ+CO+ezTtPS1M7W+tBvZe/nD5MWovhKz9Z3Fob093L9AorsTErBoVJQ2MHQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381033;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=nWlnFAfBOZFZAjD7Jki+l83sIMLTI1PTsWSR9YbmUx0=;
-	b=KSDTUc/WvPcF07kFpd3ZXheBr5FM/mgSfK5M21EBrt+KTgXAXAgsdkYCQOhxvVv8/4as
-	 91ETS8Wo2oupXN8I94rJi+L2y3BgC8/jEintKdb5wvUwvXQw36KXtvb1ONWgmSckQ2XIp
-	 hUthU1fNl10YU/a5iB/khC+f9128XByU6pEo9jmfLcDtLRjtt+At0vNzZuAYwzLWUC8q3
-	 pDdRqy8zZ2SaFAY6JnxOzdSId6waXKAu1ymemHEKyaHIXntZekEOhfsTzbWYkU6lWgKLv
-	 nhcio4kbV9zh3/xHWORXjAl5aC1vL7asmeVSn+gO6gJRnLb30FxeaQ46TjiXpyCaCgg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=nAn1ZROD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.37
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013037.outbound.protection.outlook.com [52.101.72.37])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796381041;
+	b=MwFQ9+GTFdwN6+85WgWCvp7hFbzGHUvsrPXSO0TMC825PGv8iLKAfVPbPM9ArOsA2xG8
+	 ZAjWxW43s4swLG1Q96uY9QBlUjVh3p0MPxZ9qCCGKSPs8bkc03Yni3z/frMKr5h5//pk6
+	 Wo00qtiunNPo3j1EtGmI9a6WJoA9xzHH1Je8AVWGVTslwk6+mInctAiqYEiNmgy8ctNE/
+	 0pRRT/Gu2KfO53oberLBWRKdIXwWkQTbcp0UFfHheVXYmHRDg+uBq1ySfMBOijQed1IZt
+	 r22nzcIzIYy88gc1ORYgNnQMeG0wgH9v0IySGFmJMiBW88gMIBPjJSQID1SqZ+fMq0g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381041;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Fwu2MOiG9gLc2jw4AzyD4Xb2/eYe2sZcjzrFZOXVefs=;
+	b=DMhfoCyqInhlxXeiZVxFnw/pMokuQm7Vg6ugCafDPNvNpclTu+3eethYPEoBT16vzuXF
+	 kEdZ7uXPBtKLroyZdMxsguvDrOjgZmfGzvarKf3P71SEj+0x27HbDBHDmgpi5ejpbDUnT
+	 IWF/sVV88aWPzSB7kZaKRa//J+dIq95e+T5QO2pny/PjgcDPC8QP8qhTT41aSLfbX4W8R
+	 hPtB7OP2hXcw2w3NanOiE2XxDzXzdPs43jd+iIkgjQrz/qxF1Gs4vG0R+AyIjEps3SGHP
+	 EKfuQaox1zy32SE5JEuSIBdvtkS+XQoQp9vVIHB1imsNjjcX0VEyK+lXx6HxHGwSVAw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="WUkw/QPu";
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAD25606A332;
-	Fri,  4 Dec 2026 10:43:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAD25606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14536606A33A
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 10:44:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14536606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=nAn1ZROD
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LHs0wzvw/GuD0dtEWnUqfwkEi74iNuKc19AKvCQXUoThNOvWeALBqvNbIpSuH+V0ClF0dhBV4ZTw9hCpv+roh/tT19w1qd9dK7FYucXBZCbzPYF6zTor8b4OkWxL0thwEEXtAx/p36ppLwbFuqeLccs8ZOcooohu+y6+nmBU4d9IARgbty02ZHmcQsr+Z7wNq2r2Dhq6KAw7oqcbtR0pJWDLv9JxGnBvJguW5ECIaPzomU0ryFlU78Bw+dVrKIt96kD8/lv/Tp90cUKVPSu/Rvmomu0YMyu3a63O7wOy29EeCv7lzyizLta/9L9Tbzi0Q3Dn4IHBon8dVjNMYuQAbQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=nWlnFAfBOZFZAjD7Jki+l83sIMLTI1PTsWSR9YbmUx0=;
- b=BLXx9H+fZp2XuZNVIH6BpPkURfrJRxLlEZxu7N0PK22HWN71Djx4S2kYJKBWpXdUdjESKLVkEuLZQYu7CdUygz6bVshLak9lQFdnOTlV+6uh33McIOYwz3nRHwsZiXxdX5UdUfKLy0n3vUyrUb/DixFpTjU/FbP/qOy9DZj9Vsme0VLrw7ntalU0UWXuhRtfWc/128u9+zZ/gTBVpy923Z6a1Ngpcx/vPvVk1W3E9j4DHHVji70cvuGiJeGX09kNllzRrR2Pb2Ss8vMjTf+gbzlu4GZyKCMQZk//t/zno99RHTvyNRMhELl1F3VWgAqJWuK68K6QSQdFmPYrPfpv2g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=nWlnFAfBOZFZAjD7Jki+l83sIMLTI1PTsWSR9YbmUx0=;
- b=nAn1ZRODYZBp85p9srf6o2Ve67QyQq6r8NJTIEZi7lzvNfoTAv/MXQTJjkb6QYkEJgv0d3jVW7U1D17wlbnGp6Xtopog4qldoyzx0g/G92JkgRm1EzmUvfB/3x1/sBuN0LB9j25dTJKCjdpK7zTqSkAJovxvC9TjLfSInOQQpV1pD4dDSAa+O8/TiLSwwyuYeUiMEwSdOQHbyilAlpa87+D74baw5HzAw+7fwCSxVw5OHz182xw4htWE1xSUxhrgi0utGa2Po5Qq0V03ucGFSLdj23LxE0WHEWbYKEhsThgEiUHR/lqeLsNUjHkU0CpCiXCdokY+5rUn/IEnjgamXg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
- by GVQPR04MB658120.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 4 Dec
- 2026 10:43:47 +0000
-Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
- ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
- ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 10:43:47 +0000
-From: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Peng Fan <peng.fan@oss.nxp.com>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WUkw/QPu
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cdadf7e248aso417273a12.3
+        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 02:44:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796381040; x=1796985840; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Fwu2MOiG9gLc2jw4AzyD4Xb2/eYe2sZcjzrFZOXVefs=;
+        b=WUkw/QPucjZcPgG8s3BUQbjcxOJBxXJoorTs85WbZzZjcbAqumRPbxF2yB/nsaLR0D
+         vB068KU6hW6nXxBGxdmpSR6vZa20jJyFoSaBKeFxwZEiIFrvNqcgRR59xDaAAWRFFB79
+         Ujy1EaBxAxpptkktAcFZa3DaIcGjcNEyhqxMfuz6bWvFn/bk4DS2LwYWJTiz7VkLMs1x
+         v9WeX97WVHu/0Up1tFxzEUBm/xsInaje9uAX9Y0TbkUJknS3xWoV/Zm2SYx6PoGbmGOz
+         a5zYr5pUrhvOmkMUn84/glb2NDhLAD7QJ1YIv+AIzgEyBUtIv4QdtoLH2An6WdVdpJic
+         MWYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796381040; x=1796985840;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Fwu2MOiG9gLc2jw4AzyD4Xb2/eYe2sZcjzrFZOXVefs=;
+        b=hGlGRMSa9uQ3Tie8PlMftI/0GADnPLPC/et9C6P1gd3S0v7/fDUSSsJ8QXimDGgLs/
+         xcjmW628z1Utti3B4DLlbhe7NQLQimZwv/5nhhJ5b3ScDpVM3uNZDpu6OigFGNp7foy8
+         iddd23UktcbXfOVBPEcgepca9+HJyrXI4ZaldS5Iq4ZWwzg8SC3j02AjjN6ZNXr4Jyx5
+         UFB6bbpBuJlbuMRwzUB/bDl6uKmXuNOdPF/hy8WikiuYecSxKEF1Hlj/RcKAFdqPZZTT
+         aXhihrAiN9ufHiCG8sn2g3CAMv8NHtTxlNtJwNKglNd5sefEh/xxujiDeX/xsf1P23dI
+         sA/w==
+X-Gm-Message-State: APuU4Z8uEgIBMxAXSeIuxM8ZK+NBA1pQURB9KeNZbw5RmiJ47tNiX6R5
+	THoOdo6yFLxi+Iscmo0uifjFRTSsw7FJzXHCblrrNsEH3+LL56K+QEw9
+X-Gm-Gg: AZFdTZec59Iat0wNzvBB70xmJk+7vDK3X2wdedNtqkj9f8Z3vAQB6KktkkqXrsCN8NP
+	vUgbCDEwOIK4GOYMsiERGKCXwAr3vZTeKsSIQMD3XngsWZuW7h8RyY8TxaGZwfIPU2r/03NjdRo
+	ZoBBwXG67PEPUH/r4ap5yypoYdxjkke5g/ayH7ZZPe58MHNRQzc6RLuoT3HVdi8Rs5DJvM+0AG5
+	Vsu+4E3VEMZ7gEvaA2EwcPrQ9EgvihnnZLrs2WGoCZXDas9PHnT4n45O4O0wFdc6eSFp25cmTpb
+	paqk85q/7ySP8hyIXWH1dXBbZK/vlJdu9reIbIIkMhDfJwjliVx7DPmpggFHIr6Qt4GJ0NjG5YX
+	b9V53TV1MdCA+BCH3h4gKDC5cAm181XCcfZNwxp6tBXLtUI+uBYbVq4v07BMdBwrGSZGt1XiGkJ
+	7YuWm52s27fw+cHaTXn8iGS/P3JaIOhklV3XqdKh6yfTYWn7FQBRTS1A9J/+q7GZ/s7yxX7xzHe
+	kMcX/ZsU8CNjunTZthHjp5J3WjpomadS+zM39JGK7Z1K4xquFdbn7xZA+8/8goYm1i46yEV
+X-Received: by 2002:a05:6a21:3301:b0:400:9acd:e3eb with SMTP id adf61e73a8af0-41561642613mr1814951637.37.1796381040201;
+        Fri, 04 Dec 2026 02:44:00 -0800 (PST)
+Received: from archlinux ([2605:e440:15::152])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce12a8d1edfsm399280a12.29.2026.12.04.02.43.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 02:43:59 -0800 (PST)
+From: Mikhail Kalashnikov <iuncuim@gmail.com>
+To: Vasily Khoruzhick <anarsoul@gmail.com>,
+	Yangtao Li <tiny.windzz@gmail.com>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
 	Daniel Lezcano <daniel.lezcano@kernel.org>,
 	Zhang Rui <rui.zhang@intel.com>,
 	Lukasz Luba <lukasz.luba@arm.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Peng Fan <peng.fan@nxp.com>,
-	Pengfei Li <pengfei.li_1@nxp.com>,
-	linux-pm@vger.kernel.org,
-	imx@lists.linux.dev,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>
+Cc: linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 10/10] thermal/drivers/imx91: Use pm_runtime_resume_and_get() in imx91_tmu_change_mode()
-Date: Fri,  4 Dec 2026 18:40:27 +0800
-Message-ID: <20261204104028.481205-1-peng.fan@oss.nxp.com>
-X-Mailer: git-send-email 2.51.0
-In-Reply-To: <20261203195529.3063246-11-lee@kernel.org>
-References:
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SI2PR02CA0005.apcprd02.prod.outlook.com
- (2603:1096:4:194::6) To AM8PR04MB7874.eurprd04.prod.outlook.com
- (2603:10a6:20b:24d::9)
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	=?UTF-8?q?Juan=20Manuel=20L=C3=B3pez=20Carrillo?= <juanmanuellopezcarrillo@gmail.com>,
+	Andre Przywara <andre.przywara@arm.com>
+Subject: [PATCH v7 3/5] thermal/drivers/sun8i: get calibration data from two nvmem cells
+Date: Fri,  4 Dec 2026 18:43:04 +0800
+Message-ID: <883618c8962e1457a9dbefe500ac9ceefc4cc67b.1796378254.git.iuncuim@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796378254.git.iuncuim@gmail.com>
+References: <cover.1796378254.git.iuncuim@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -109,76 +112,119 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|GVQPR04MB658120:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 5f0d11dd-2a81-41d7-9a34-985d5fa7c876
-request-id: 95c06efc-bc1c-4fe8-aab2-08df51f379de
-X-MS-Office365-Filtering-Correlation-Id: 95c06efc-bc1c-4fe8-aab2-08df51f379de
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|7416014|376014|19092799006|10067099003|56012099006|261009223027099003|22082099003|18002099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	Px9XzRxeimDTz9RK2uQ5J53j3SzWTcUWfoMLehwo+qLJW5pwSbnvRD/5ayED7HKhIJ8d+HwqJB7BiUzSPiXLRgH2CEiiT3x7XyOoWyIDvLUY1rkqOXjqq+1K7lqwlnXC74WKsQQvA93hMDKpxoChoRRNyH4XsbGoOhsDPa9cFsefRSZmcEDDAVoLcVps+xZnQzeuhSmau6BSb0unvlwbqEdoCVmzSeb/9kNmD2Xc+r7o5n3qiNPzxMI8m70d4baWERmShd9djD5YAqm53NygTxvYx1CPfY2o/c6nS1oLQH7aIGE/V4BEzx2D8gwurKd6CMBHU7cUcyfu85nBMOXt3c3FDmy9xoLtxaBCe2mEJtXBsJqeCBbpOKh3fb63r6L/btoGyPsJtgz9gVMSPNEBU47rdCsE1/WrfKslvp7gNWmiMdGI4UWlMsrnxN0KXKyUC2u4EtwvIfluTvsnNm8TXsf6FYMSVZxEdAkKXgYGbcNAl+tznhuA3+qcI4eTeYQNbEqWup5iEc4dzLmyAStNKeiBXvDKjG8L2g6QlG1XuRI+GaKV6mijnnekqODnhz13G1xdZ6nig3/nGIffvCBrvkWS5M7MfMlvfhw1meizax4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(7416014)(376014)(19092799006)(10067099003)(56012099006)(261009223027099003)(22082099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?8WF5gTQitAnlYqrsLUV+P5cnchfYd6A20qqHJAi+GviUBZkspOhlb6wTNseB?=
- =?us-ascii?Q?ALAsSR8LIIS9ICqn34NKcjVoJIkA4Qn4cg2KGTkl1cds2tMsQ+OILOrkZdM2?=
- =?us-ascii?Q?atgWqtWhVPilljoUBnJ1eceaGDA8H1m0nY+E3juFLBOSDzRsqY8Edcq8e0/z?=
- =?us-ascii?Q?ipP3yj1oAE+HyCzb+RQC3J3yubVC2smvADtD8ysfrTLigy2XIO3ZTAYlG9Hc?=
- =?us-ascii?Q?1lMnAoaYdxK5ZheD6q5AjuaruGZxIjVcA058woCF+I9dcXo8WzIngz6bFk3b?=
- =?us-ascii?Q?FwV2O5gf/VEvAYaONLVmcTW47cIEoFlLftXjl7ED9cDcb35ZeaO1vtWYGEkI?=
- =?us-ascii?Q?ol+cOkKwJ0USmfHa3XzAXc9u62Pzai++n4lxMhwqwWHIO3OSNp4airkWxeZs?=
- =?us-ascii?Q?MrwK9qCdIt0eyKY64hKucJ8pjF8ErRdV6lsmo7rikUMTMjg7GVQGaz9ZhXdZ?=
- =?us-ascii?Q?aRVlp9k1Yh/VvN5aHpvHKqHr0foaAvnpdyRF9H5KXM5qcohbIxC/hKZY/i4q?=
- =?us-ascii?Q?b/Ur4bQ5QGB8zGQLsFPm8LKtV0zIETXYXQLvWWuGsV5lZcr0RXkrh3Q13rsQ?=
- =?us-ascii?Q?l6HuO45zchKdxQnZwfUc0gMbuoFPBCgMm6V2Xb5tTOa18MOIYXVzbox9k/x3?=
- =?us-ascii?Q?9NQBaa7pBOO1ZC8L7UzUL0ma6iOyolhmqANaKRymX7XI7bTtakEZu2+2TuIY?=
- =?us-ascii?Q?KNgserVGMHYh5S+8WcrjMU3I1VaDNK87FBxwbsCpEdh+HETZISBnpgNoBWc5?=
- =?us-ascii?Q?5EEiyPTgn9fCCBCgp1eaRjPl6F9fXmaEL+prksq85qI3pYFq5N9RMeRAkIaa?=
- =?us-ascii?Q?Znv7B4Su9Mu/dvqKVwZNi8A2T5SNkP0xpeSGG1Eq2SO0l36gV/CcxoTYThET?=
- =?us-ascii?Q?IGPjfh8KkiQnOCeggbzTQUS+BFNFOhP9MfVakThtZQvjpCFpm/czQYTNvQEZ?=
- =?us-ascii?Q?oFLf9vlpr2wCbLvflLinHg/b9c5hQb/Fiod5eMa3MScz08aBxoG8Q+kAiyie?=
- =?us-ascii?Q?ZeFBrparwJe7f95ltss79mcAjguFU6EjAJgwSujom8YjbcCfK+IyY920SeF0?=
- =?us-ascii?Q?9h2NZwZsbN0MynSqZOmdNFso4EtPEJDqa57XasOu4hONVQrIPNVw0GWwlpXI?=
- =?us-ascii?Q?OyZMIELAeIZf1A9PT3u+UUb2Vw5QtdmtEmTPmDtRoUoxDpczAtTXFGn2p56L?=
- =?us-ascii?Q?HLZEXR3tZyfMsjQ+5kCENpjtXon0TBCnoHNgOOL3RFdYRuT1x0h4PlJ9ilgQ?=
- =?us-ascii?Q?PCAOm+vZOhmDmHcGwweIiLBqoQLj+OBDjTlnQCmudISCycFi1OaJ82QwZ5aB?=
- =?us-ascii?Q?WesXIu8+Vz1reQtDT7DQ27hGoUPOHXqCt6B+Ueh9FrFDxFWKhWsC2HheT02M?=
- =?us-ascii?Q?/LN3M0PdYPAq0NBRYacrNkD18nXl8mwZDqwfecgI6AtCrKdfQJ/e/XFS0aWF?=
- =?us-ascii?Q?E+T+1Ylfy+PNRuq1e785/b6PpE2fdZL7gPKnZh3fCui3qb0vt02jwSrOKEAi?=
- =?us-ascii?Q?WChtruew7M4skhr4oL7ruk/NuKM94CbEald69ypP/DSWM947tWsvqH+Ap058?=
- =?us-ascii?Q?F0YL26a+PMmpxLO/+TaMDGKlOAMEg3PSv4UYTOCNQcuAp6zdkDiZWC9Esaq8?=
- =?us-ascii?Q?kUbazxZ69L9jHFcMIv/UzQabsnHDqT5oto3RdwGvNEiLMEAvUXfyM73SmRoa?=
- =?us-ascii?Q?Yal3i90/fk8KOt31qjGMNRh/DRa7EqMv5PX5bRsgt/0GThSBwkpOcsNcql/n?=
- =?us-ascii?Q?jJLMlMGj8DHefAqdnxCjBWuEj/7poJmoqpsGTwJ1tRMdLrf+Ax5J?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 95c06efc-bc1c-4fe8-aab2-08df51f379de
-X-MS-Exchange-CrossTenant-AuthSource: AM8PR04MB7874.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 10:43:47.5051
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: qH1NRb2RJ3SroiL645Kb9JypHStm4lZaOUIlxozDCFqNCNyGHBZ/k1lTQZXZt65v3d6EOyneSAzoh9MqPtp99jNZ6mNMWzYqLPYwN5YUk7aScI3CRdMXHchRUdY7jDeV
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVQPR04MB658120
+Content-Transfer-Encoding: 8bit
 
-On Thu,  3 Dec 2026 19:54:21 +0000 Lee Jones <lee@kernel.org> wrote:
+The A523 processor has calibration data in two nvmem cells. To be able to
+add support, the ability to add data from two cells into one array must be
+added.
 
-> When enabling the thermal zone, imx91_tmu_change_mode() calls
-> asynchronous pm_runtime_get() and immediately writes TMU control
-> registers before the device has resumed and enabled its clock.  On
-> error, it also returns without dropping the incremented runtime PM
-> usage count.
-> 
-> Use synchronous pm_runtime_resume_and_get() instead.
-> 
-> Fixes: c411d8bf0699 ("thermal/drivers/imx91: Add support for i.MX91 thermal monitoring unit")
-> Closes: https://sashiko.dev/#/bug/linux-c0418783-a24c-4ee1-a794-72b47eb4dfce
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+Signed-off-by: Mikhail Kalashnikov <iuncuim@gmail.com>
+Reviewed-by: Chen-Yu Tsai <wens@kernel.org>
+---
+ drivers/thermal/sun8i_thermal.c | 81 +++++++++++++++++++++------------
+ 1 file changed, 53 insertions(+), 28 deletions(-)
 
-Reviewed-by: Peng Fan <peng.fan@nxp.com>
+diff --git a/drivers/thermal/sun8i_thermal.c b/drivers/thermal/sun8i_thermal.c
+index b11aab0ff..72ede1bb2 100644
+--- a/drivers/thermal/sun8i_thermal.c
++++ b/drivers/thermal/sun8i_thermal.c
+@@ -300,43 +300,68 @@ static int sun50i_h6_ths_calibrate(struct ths_device *tmdev,
+ 
+ static int sun8i_ths_calibrate(struct ths_device *tmdev)
+ {
+-	struct nvmem_cell *calcell;
++	struct nvmem_cell *calcell = NULL;
+ 	struct device *dev = tmdev->dev;
+-	u16 *caldata;
+-	size_t callen;
++	struct device_node *np = dev_of_node(dev);
++	struct property *prop;
++	const char *cellname;
++	u8 *caldata = NULL;
++	size_t callen = 0;
+ 	int ret = 0;
+ 
+-	calcell = nvmem_cell_get(dev, "calibration");
+-	if (IS_ERR(calcell)) {
+-		if (PTR_ERR(calcell) == -EPROBE_DEFER)
+-			return -EPROBE_DEFER;
+-		/*
+-		 * Even if the external calibration data stored in sid is
+-		 * not accessible, the THS hardware can still work, although
+-		 * the data won't be so accurate.
+-		 *
+-		 * The default value of calibration register is 0x800 for
+-		 * every sensor, and the calibration value is usually 0x7xx
+-		 * or 0x8xx, so they won't be away from the default value
+-		 * for a lot.
+-		 *
+-		 * So here we do not return error if the calibration data is
+-		 * not available, except the probe needs deferring.
+-		 */
+-		goto out;
++	of_property_for_each_string(np, "nvmem-cell-names", prop, cellname) {
++		size_t len;
++		u8 *caldatapart;
++
++		calcell = of_nvmem_cell_get(np, cellname);
++		if (IS_ERR(calcell)) {
++			if (PTR_ERR(calcell) == -EPROBE_DEFER)
++				return -EPROBE_DEFER;
++			/*
++			 * Even if the external calibration data stored in sid is
++			 * not accessible, the THS hardware can still work, although
++			 * the data won't be so accurate.
++			 *
++			 * The default value of calibration register is 0x800 for
++			 * every sensor, and the calibration value is usually 0x7xx
++			 * or 0x8xx, so they won't be away from the default value
++			 * for a lot.
++			 *
++			 * So here we do not return error if the calibration data is
++			 * not available, except the probe needs deferring.
++			 */
++			goto out;
++		}
++
++		caldatapart = nvmem_cell_read(calcell, &len);
++		nvmem_cell_put(calcell);
++		calcell = NULL;
++		if (IS_ERR(caldatapart)) {
++			ret = PTR_ERR(caldatapart);
++			goto out;
++		}
++
++		caldata = devm_krealloc(dev, caldata, callen + len, GFP_KERNEL);
++		if (!caldata) {
++			kfree(caldatapart);
++			ret = -ENOMEM;
++			goto out;
++		}
++
++		memcpy(caldata + callen, caldatapart, len);
++		callen += len;
++		kfree(caldatapart);
+ 	}
+ 
+-	caldata = nvmem_cell_read(calcell, &callen);
+-	if (IS_ERR(caldata)) {
+-		ret = PTR_ERR(caldata);
++	if (!caldata)
+ 		goto out;
+-	}
+ 
+-	tmdev->chip->calibrate(tmdev, caldata, callen);
++	tmdev->chip->calibrate(tmdev, (u16 *)caldata, callen);
+ 
+-	kfree(caldata);
++	devm_kfree(dev, caldata);
++	caldata = NULL;
+ out:
+-	if (!IS_ERR(calcell))
++	if (!IS_ERR_OR_NULL(calcell))
+ 		nvmem_cell_put(calcell);
+ 	return ret;
+ }
+-- 
+2.56.1
+
