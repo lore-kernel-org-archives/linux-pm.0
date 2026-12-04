@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390337;
-	b=gFB9sCuOl3W3zctQez7e+7Nxyllj5ZtdU8ONeE4etqCxFtPpo3p1dHYCsh7Ar5mz0qPz
-	 29YNHXwxY5tR0fesuax/ko71Fwdji4zCKLhWr0J78rgBeCpWBUgaww5pzuvWjOiPvMN5E
-	 N8K3hCURAHsplVJCi2BSmqTYlYZiBqbELEFwSteJhmxUTIIKMIaYWCCytOwbqn66ugCdA
-	 Qc/5BzW6AO9bfCDn1qzwu4E6MddRNTVt6N6GVPmJBkQQkyzy+ymCTRtxroFUHAewDgC3n
-	 YvIkA7RyZQkKzXwdG4aAt134x724bteQXMP7C2OXLzzX2RsNxqurWF+k9q2JyLxEvsw==
+	t=1796390367;
+	b=gQlp0pc5/H3NpyHSxkt/sFkIR8wudhT7ry57SqE1HWlQ8EcYhfn4P3lPvMt9JHQgvqbS
+	 el15UiR8xMtTLMti6A/WuIbbgwaA7FO6yx5qLYPp6SUvDqjpKTg6B7HTHmu7RvdCjpmWt
+	 XHCN5bGCMPmrCscFKGVvUZOlGykC5qLYK7CRDzRwfJjDmxMYIqTnANc+jJSTjYT3HZSd1
+	 9JFLkbDCQfP8Ha96GrhZ1D4NpyqlR3y2nyz+DWZgF8VD8LE76nYQlEyJ/YbHiGmaKpGRo
+	 KVYjrGUQJSaLfUWgsjhsVbLYsRebocv1vNTlFyyMbqL/w516KmSruGpW1rHa32UfZBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390367;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jPrixKdZor73YQKJmedj6cFx5tNKP5MShwOwrdOp4uw=;
-	b=1HojmiYJNfayU35u1l88fLnh0g4ebuljVX3k5OLa3eKolf84zLUStNPV+inCXBobVvmp
-	 NXjNKiSmXxQRrHmQUo81j/NWzoA0LViSW2pmNU0A6eg6eZp5M9Ql8oKescJl5yih5yKz1
-	 VnwqMSUDG6hNVn+8dhWdctMwMAcrA6BUXBf6sPat6wqPCoC4vtufAP3XK8hzIqiok+Yo7
-	 fv4bke8GCs+kucXQBJbmhQ4N/JmLh7AZUQUhLaiwhOCRWdS1rDPreVy8bd6TSwYjChMdV
-	 fDSceHhFN42CnukjqPWnIUEwvFmqitoG1c+xUdXmlJWVf9V8qSKMA867RR1ASjVg+iw==
+	bh=HJFlYzIBn4G2zw6/qF2kp1mdsMc0UH0nPe2YCSdSgAI=;
+	b=P7cc4kdcaoX/XAAM2c95HLMigtAEyfI0ZEaXC0ef3xhf0fZv+Tqihv7mbY4MoOOlx1r5
+	 iOUmpkU7bWmIOGumF+Kjo1x3u/QT73ayRaRygACriXIMIIQn70s2TTAeBS53y8tCQYsgH
+	 1ZnejrA2izvBgyde8spg+0+4eC6ulKg0NERIyHcRRBOS//eAIVUA+MeODfKF2fQzz9zzp
+	 r8iQdzyn0wqJRhNauVFWdROFBzx0cRrdbeMvbct6BJ1zIDD3nHddTWH5azMmdPvsqoMqu
+	 /ooSngzbyCD8WVUes5GUm6EV0I2ghkZeg0LcftgQyvUbe53aZjwe0f/0gOTnt+eFjVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hALsXuEz;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qlqZaDPN;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88537606A68F
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 13:18:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88537606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACA58606A322
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 13:19:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACA58606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hALsXuEz
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-33fb4680717so1864339eec.1
-        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 05:18:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qlqZaDPN
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3282db206d3so1946287eec.0
+        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 05:19:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796390335; x=1796995135; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796390364; x=1796995164; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jPrixKdZor73YQKJmedj6cFx5tNKP5MShwOwrdOp4uw=;
-        b=hALsXuEzrTF+re9rVopc/dTSTNHsOG6rp2m2FWVNkzU0fqTHVFajYPmHYrlB2sZs1S
-         SO3TLfQ+w53675l7RRLBWkDExSw0mxruz0snoTfg3XdmPNbLvuzCHzQMLUXoWvmXcYPY
-         UG3F6x5IZxzEl7toM/V5ke6xMZZa+xO2HA9BnjJWifqPZr4taVhLsMhFrZT3EC3CacTX
-         9vLbDD9rxleDolmn99b1LEhyCq/ljZiyYhO5/osAFGHq6YGPjcayIERceUFJ2z3U95Br
-         1kTJkLzZDGa3ZmmIgu4KWwSz0/6paD4necBpLobJanGZu0e8fBS4D53pGkAvhXcQ/ME/
-         bmSA==
+        bh=HJFlYzIBn4G2zw6/qF2kp1mdsMc0UH0nPe2YCSdSgAI=;
+        b=qlqZaDPN8tNy71xRXdtO3vDpWBY6NQtCIwoGSHv7l3PNUWfL/NtVQgxvUjeHWXCc1a
+         Yfk0BEEyoE9IYHNlA/eRLQnyECx9vvgbWNhEpFZQJw+PZCxrDpkdA8eUpq57ivDWNRdl
+         wrGOvcDWIa8iqUDs5ap4QAIV8FY4FLg3iZcNB34K3g4Jvw7Vdmlt3J56uMqh5+PgXXKT
+         iyJFFdHFEZT14rAVLotfX1y77mzTppteV0C+fS8Hq7+M9M6LGyA4o3abG38+NbMPu3Fc
+         LKcqBV4/a1EZQUlMTmBGFQhknUSJGOT77X+Sp7+Xg4n+Tzigz4GMIAtyqmCXGtLzKOy+
+         Xy/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796390335; x=1796995135;
+        d=1e100.net; s=20260707; t=1796390364; x=1796995164;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jPrixKdZor73YQKJmedj6cFx5tNKP5MShwOwrdOp4uw=;
-        b=mnP5rNIS2POm6wP9CVOFhrvPbQSPsyfsO4Ca3saTIA6VgWiyb85ggAd6OBMtryeZj+
-         AgJ9MDpM/ftVSuVCTiCl67w+h0h2k7+3fFKAV8zSZedX6sn7mpRWXTk1KHQfKqtNYA23
-         zARcBDS81rg/3tVomRF/Gnb7K5jXrQf2kt3oR29WQRZLwsKdK1ixXTTLl+ZMuJDKFTYV
-         DNJzbceuR7CJKZcnqv0RPCnEuIbSCPRJ7P/lEZPEBUFKGYiS0l1WpbU0iENaCMY/+krA
-         2gD7tWKwx5glMH8EqUI7d36ivyx7PGespAeg9f5lf1rQ97OLQRxkcQCiQUAsmwy7LiHt
-         VPUQ==
-X-Forwarded-Encrypted: i=1; AL+hErE/+GwoFZ8zw5/WfrhRseO52huRa24nWT+SfFnNIdLyzpgOPgWDSWW05lQwRNtDkT6vmXJc2iuDjw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHEXF+6JCgbGxyDySSOYLVIKrGWMKB1AZb0CCzHyjocDlUnjxN1
-	hVKN7ZmfMWvTeW2UKNO0ONSHb8b5jBa03HaG9WibluIg1Ln/qJSFtlE=
-X-Gm-Gg: AZFdTZdEWGnBzblEIWcxuBYNafJ1oVQMgnfdcCw3XCWMO6aE4+cDTfxG4+wLAqh5kLV
-	kVU9TgY2xF+DblkW3X3O2MRHCgnDIOSlerSULJWasV1w4WLPOCw2rOxH52I7PZUkqB7M5zWQoTX
-	1nzO/vFqPEs9KMzFpwDhnzQ8rqoSUa+UXrCusveCFmuF7docnxD4h1OgwWPxuO+CEm+ZG6qCcrb
-	c9jEBgqFXhU5AJOu4tTAyAolx+YXBuj1Uu5uruenqbk89IvpEXcJWHfEBSr/Lk3n04y69+koABy
-	nvsICFf8OVMT6k37JgnFX8UUI6KJTfkrSOHMnOYzyrFAxwAONwm4wnOE6Q0V6YOmY+E6JDe7cgO
-	lG4QHbADQy0TQLkVo57EaVvYW2CrYtDtLlsMsdcekalIRv4odukyd2itZDiBzvnK/YQHfPA6F0M
-	NQfy7G24aywdYflfL+eXSTJC91GAM2HtjoFcix31s98k4wPiXWrmH6m51LuX90/SahbUWw6N+ov
-	yub0dB4dcwVt/e8A+xrShgkAyJbZGBGS6l73VMw3TqKPoThKPTFz71jYPhadUmliS3kG71HDqQP
-	repx/sGHvDiuZ/weGcxAeNlSgFT2GCnvm2OYJiu//4Mxy/LYKkb+vT+0o63cuw==
-X-Received: by 2002:a05:693c:63d4:b0:386:e392:5031 with SMTP id 5a478bee46e88-387520db8fcmr1858519eec.14.1796390334240;
-        Fri, 04 Dec 2026 05:18:54 -0800 (PST)
+        bh=HJFlYzIBn4G2zw6/qF2kp1mdsMc0UH0nPe2YCSdSgAI=;
+        b=P/sqA7ow738XJ0ByDvRv9BuXZTtTC9MFDlY2WLw5rCVWrd15WE9KJ21Vf+FV9ll3Z/
+         UG2awqaxg2KQ1YjYd3qQlXD2e0M6cpcs5A9mNPdhgiatFTYto61Mzi6RbbIX11R+J7PT
+         v4hpuHS0ihIf4YltluQlQenecMjfN2xBmAMFi8oG463nQGU4pwrDeEVRwx+mZ6mFIHBk
+         rI/SI0zElq2mlCE1D+8jqrOzRuPPshn62mW/ylEJvrx4sKcNEEvdcEZgL0I4s8GDqLEb
+         y7575R8Mc9MJq4EEbGh4muYfEuXuF+ls+Pk4xoCAhzpUZBvOGgHr4wybACO4HjTJGaps
+         OnDQ==
+X-Forwarded-Encrypted: i=1; AL+hErFfUt+hdQMSvjM+NiriOkPA5x3Y8grqGGtPylMd6NUG8cefVsle+4s6cy6/ydMSRb0+L/GbNBYFYA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHmresvrNu6iKYLimbuJBmICtgOQ8eyp5iWQMHEZHv360IQaVhH
+	xje6jx5n9HJIEKhPTXORQbxW+QFZxGLInB9cGwpIxvkHidhjk4KEKks=
+X-Gm-Gg: AZFdTZfcOJnyVvzKt8oHfxT3F4qfFfPGHAr0paa6eiuF8OMoaa8lyskLYLxnga1BHdk
+	ryzwJMyvMG0ytLmcfN2ggRnVD1kyuubnqhvX5yMIlE5nDkvBWecXE5kDwWYhQkC2SzS1CO0M/0m
+	jDx7cDBZyNBUwkGB+Hn9tU80kB6Id+CeofL0PBBcLXXqDWNBlz4MrOElLce0fpA9izlY5dxdcrq
+	EwzZkgWuCUMW27CJXFroNgkhGtikzJQDn6LCOMe3nJ0uQ0YsTUvyFlxO6rgnVYvzrujsuDXCZsC
+	hPO603DrtzYlVXZkq0ucwbXgF19sBOdu79pEOxujGy64uuruuPmN4sBpkoBxUDn06FGtFsWJkov
+	KV79GFhYs0tHEg2g0s4Q8EIaqeivhmIvffsGfwk0dlepHS1hZBUvMWTLtCXQfC9e3VkDnpDQIN7
+	Ap0QOYqHd6W48vHK+J+xuYwAY0v+X1Q5heXFI/fN6KSuG/2hWQqRqlUbGNhWQ03hsoLXxdrB9/8
+	qAc9LSF4BYBJ/OkshPBrurvyn6TIaeOTNGuCCP92pKjLtZGPNTLwKQZCWI1ZQo6vAPUXEjZtFJe
+	9K+yiq1QWFnwMLqWHOA4Pi8onF4WDgq1zyON6V6iOPR7nTC8Giea89u1rIBmuA==
+X-Received: by 2002:a05:7301:d805:b0:386:e9bb:d9d3 with SMTP id 5a478bee46e88-3875216c2a3mr1977470eec.28.1796390363703;
+        Fri, 04 Dec 2026 05:19:23 -0800 (PST)
 Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.18.38
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.19.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 05:18:53 -0800 (PST)
+        Fri, 04 Dec 2026 05:19:22 -0800 (PST)
 From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 To: 
 Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
@@ -136,9 +136,9 @@ Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
 	linux-integrity@vger.kernel.org,
 	keyrings@vger.kernel.org,
 	linux-security-module@vger.kernel.org
-Subject: [PATCH 01/14] treewide: Add backend for macsmc
-Date: Fri,  4 Dec 2026 08:12:41 -0500
-Message-ID: <20261204131619.5059-2-atharvatiwarilinuxdev@gmail.com>
+Subject: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
+Date: Fri,  4 Dec 2026 08:12:42 -0500
+Message-ID: <20261204131619.5059-3-atharvatiwarilinuxdev@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
 References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
@@ -153,13 +153,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Split the Apple SMC driver into a common core and a backend
-that handles the actual communication. The existing RTKit
-code moves to its own backend, and nothing changes for
-Apple Silicon.
+Add a backend that talks to the SMC on Intel Macs over ACPI.
+It supports the old I/O port interface, and also MMIO and
+interrupt-driven completion, which applesmc doesn't have.
+If an interrupt is missed it falls back to polling.
 
-This lets the same SMC drivers run on other kinds of
-hardware, starting with Intel Macs, as a replacement for
+This is the base that lets the macsmc drivers replace
 applesmc.
 
 Tested-by: Ihor Odainyi <pv4k@odayny.com>
@@ -167,901 +166,746 @@ Tested-by: Antoine Sidem <sidemantoine@gmail.com>
 Tested-by: Aditya Garg <aditya.garg@linux.dev>
 Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 ---
- MAINTAINERS                                   |   2 +-
- drivers/gpio/Kconfig                          |   2 +-
- drivers/gpio/gpio-macsmc.c                    |  13 +-
- drivers/hwmon/Kconfig                         |   2 +-
- drivers/mfd/Kconfig                           |  15 +-
- drivers/mfd/Makefile                          |   2 +-
- drivers/mfd/macsmc-core.c                     | 164 ++++++++++++++++
- drivers/power/reset/Kconfig                   |   2 +-
- drivers/power/supply/Kconfig                  |   2 +-
- drivers/power/supply/macsmc-power.c           |   4 +-
- drivers/rtc/Kconfig                           |   2 +-
- drivers/soc/apple/Kconfig                     |  14 ++
- drivers/soc/apple/Makefile                    |   2 +
- .../macsmc.c => soc/apple/macsmc-rtkit.c}     | 185 ++++++++----------
- include/linux/mfd/macsmc.h                    |  92 ++++++---
- 15 files changed, 337 insertions(+), 166 deletions(-)
- create mode 100644 drivers/mfd/macsmc-core.c
- rename drivers/{mfd/macsmc.c => soc/apple/macsmc-rtkit.c} (70%)
+ drivers/platform/x86/Kconfig       |  10 +
+ drivers/platform/x86/Makefile      |   1 +
+ drivers/platform/x86/macsmc-acpi.c | 695 +++++++++++++++++++++++++++++
+ 3 files changed, 706 insertions(+)
+ create mode 100644 drivers/platform/x86/macsmc-acpi.c
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 03649f08c..1e5ae12ce 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -2727,7 +2727,7 @@ F:	drivers/input/touchscreen/apple_z2.c
- F:	drivers/iommu/apple-dart.c
- F:	drivers/iommu/io-pgtable-dart.c
- F:	drivers/irqchip/irq-apple-aic.c
--F:	drivers/mfd/macsmc.c
-+F:	drivers/mfd/macsmc-core.c
- F:	drivers/nvme/host/apple.c
- F:	drivers/nvmem/apple-efuses.c
- F:	drivers/nvmem/apple-spmi-nvmem.c
-diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
-index 55e428002..63a2b1e2e 100644
---- a/drivers/gpio/Kconfig
-+++ b/drivers/gpio/Kconfig
-@@ -1582,7 +1582,7 @@ config GPIO_LP87565
+diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
+index 4851bf451..00474f31b 100644
+--- a/drivers/platform/x86/Kconfig
++++ b/drivers/platform/x86/Kconfig
+@@ -202,6 +202,16 @@ config ADV_SWBUTTON
+ 	  To compile this driver as a module, choose M here. The module will
+ 	  be called adv_swbutton.
  
- config GPIO_MACSMC
- 	tristate "Apple Mac SMC GPIO"
--	depends on MFD_MACSMC
-+	depends on MACSMC_RTKIT
- 	help
- 	  Support for GPIOs controlled by the SMC microcontroller on Apple Mac
- 	  systems.
-diff --git a/drivers/gpio/gpio-macsmc.c b/drivers/gpio/gpio-macsmc.c
-index b0952d066..8c7a942ad 100644
---- a/drivers/gpio/gpio-macsmc.c
-+++ b/drivers/gpio/gpio-macsmc.c
-@@ -97,20 +97,9 @@ static int macsmc_gpio_find_first_gpio_index(struct macsmc_gpio *smcgp)
- {
- 	struct apple_smc *smc = smcgp->smc;
- 	smc_key key = macsmc_gpio_key(0);
--	smc_key first_key, last_key;
- 	int start, count, ret;
++config MACSMC_ACPI
++	tristate "Apple SMC (System Management Controller) ACPI Backend"
++	depends on MFD_MACSMC_CORE && ACPI
++	help
++	  This driver allows communication with the SMC (System Management Controller)
++	  on Intel-Macs. It is used to control fans, control battery, and more.
++
++	  To compile this driver as a module, choose M here. The module will
++	  be called macsmc_acpi.
++
+ config APPLE_GMUX
+ 	tristate "Apple Gmux Driver"
+ 	depends on ACPI && PCI
+diff --git a/drivers/platform/x86/Makefile b/drivers/platform/x86/Makefile
+index cab20a414..933aed4a8 100644
+--- a/drivers/platform/x86/Makefile
++++ b/drivers/platform/x86/Makefile
+@@ -28,6 +28,7 @@ obj-y				+= amd/
+ obj-$(CONFIG_ADV_SWBUTTON)	+= adv_swbutton.o
  
--	/* Return early if the key is out of bounds */
--	ret = apple_smc_get_key_by_index(smc, 0, &first_key);
--	if (ret)
--		return ret;
--	if (key <= first_key)
--		return -ENODEV;
--
--	ret = apple_smc_get_key_by_index(smc, smc->key_count - 1, &last_key);
--	if (ret)
--		return ret;
--	if (key > last_key)
-+	if (key <= smc->first_key || key > smc->last_key)
- 		return -ENODEV;
+ # Apple
++obj-$(CONFIG_MACSMC_ACPI)	+= macsmc-acpi.o
+ obj-$(CONFIG_APPLE_GMUX)	+= apple-gmux.o
  
- 	/* Binary search to find index of first SMC key bigger or equal to key */
-diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
-index 18c682e1a..91ca7031c 100644
---- a/drivers/hwmon/Kconfig
-+++ b/drivers/hwmon/Kconfig
-@@ -1245,7 +1245,7 @@ config SENSORS_LTQ_CPUTEMP
- 
- config SENSORS_MACSMC_HWMON
- 	tristate "Apple SMC (Apple Silicon)"
--	depends on MFD_MACSMC && OF
-+	depends on MFD_MACSMC_CORE
- 	help
- 	  This driver enables hwmon support for current, power, temperature,
- 	  and voltage sensors, as well as fan speed reporting and control
-diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-index 87ed55c15..c58cc3315 100644
---- a/drivers/mfd/Kconfig
-+++ b/drivers/mfd/Kconfig
-@@ -339,24 +339,15 @@ config MFD_LOCHNAGAR
- 	help
- 	  Support for Cirrus Logic Lochnagar audio development board.
- 
--config MFD_MACSMC
--	tristate "Apple Silicon System Management Controller (SMC)"
--	depends on ARCH_APPLE || COMPILE_TEST
--	depends on OF
--	depends on APPLE_RTKIT
-+config MFD_MACSMC_CORE
-+	tristate "Apple System Management Controller (SMC) Core"
- 	select MFD_CORE
- 	help
--	  The System Management Controller (SMC) on Apple Silicon machines is a
-+	  The System Management Controller (SMC) on Apple machines is a
- 	  piece of hardware that exposes various functionalities such as
- 	  temperature sensors, voltage/power meters, shutdown/reboot handling,
- 	  GPIOs and more.
- 
--	  Communication happens via a shared mailbox using the RTKit protocol
--	  which is also used for other co-processors. The SMC protocol then
--	  allows reading and writing many different keys which implement the
--	  various features. The MFD core device handles this protocol and
--	  exposes it to the sub-devices.
--
- config MFD_MADERA
- 	tristate "Cirrus Logic Madera codecs"
- 	select MFD_CORE
-diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
-index f8101d2a9..0b0ccf91e 100644
---- a/drivers/mfd/Makefile
-+++ b/drivers/mfd/Makefile
-@@ -22,7 +22,7 @@ obj-$(CONFIG_MFD_CS42L43_SDW)	+= cs42l43-sdw.o
- obj-$(CONFIG_MFD_ENE_KB3930)	+= ene-kb3930.o
- obj-$(CONFIG_MFD_EXYNOS_LPASS)	+= exynos-lpass.o
- obj-$(CONFIG_MFD_GATEWORKS_GSC)	+= gateworks-gsc.o
--obj-$(CONFIG_MFD_MACSMC)	+= macsmc.o
-+obj-$(CONFIG_MFD_MACSMC_CORE)	+= macsmc-core.o
- 
- obj-$(CONFIG_MFD_TI_LP873X)	+= lp873x.o
- obj-$(CONFIG_MFD_TI_LP87565)	+= lp87565.o
-diff --git a/drivers/mfd/macsmc-core.c b/drivers/mfd/macsmc-core.c
+ # ASUS
+diff --git a/drivers/platform/x86/macsmc-acpi.c b/drivers/platform/x86/macsmc-acpi.c
 new file mode 100644
-index 000000000..b8905c834
+index 000000000..8a93245c9
 --- /dev/null
-+++ b/drivers/mfd/macsmc-core.c
-@@ -0,0 +1,164 @@
++++ b/drivers/platform/x86/macsmc-acpi.c
+@@ -0,0 +1,695 @@
 +// SPDX-License-Identifier: GPL-2.0-only OR MIT
 +/*
-+ * Apple SMC core framework
++ * Apple SMC ACPI backend
 + * Copyright (C) 2026 Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
++ *
++ * PIO code taken from drivers/hwmon/applesmc.c:
++ * Copyright (C) 2007 Nicolas Boichat <nicolas@boichat.ch>
++ * Copyright (C) 2010 Henrik Rydberg <rydberg@euromail.se>
 + */
 +
-+#include <linux/bitfield.h>
++#include <linux/acpi.h>
++#include <linux/bits.h>
++#include <linux/byteorder/generic.h>
++#include <linux/cleanup.h>
++#include <linux/compiler.h>
++#include <linux/completion.h>
 +#include <linux/device.h>
-+#include <linux/mfd/core.h>
++#include <linux/devm-helpers.h>
++#include <linux/interrupt.h>
++#include <linux/io.h>
++#include <linux/ioport.h>
++#include <linux/iopoll.h>
++#include <linux/kfifo.h>
 +#include <linux/mfd/macsmc.h>
++#include <linux/module.h>
 +#include <linux/mutex.h>
++#include <linux/platform_device.h>
++#include <linux/pm.h>
++#include <linux/reboot.h>
 +#include <linux/spinlock.h>
++#include <linux/time.h>
++#include <linux/types.h>
++#include <linux/unaligned.h>
++#include <linux/workqueue.h>
 +
-+static const struct mfd_cell apple_smc_rtkit_devs[] = {
-+	MFD_CELL_NAME("macsmc-input"),
-+	MFD_CELL_NAME("macsmc-power"),
-+	MFD_CELL_OF("macsmc-gpio", NULL, NULL, 0, 0, "apple,smc-gpio"),
-+	MFD_CELL_OF("macsmc-hwmon", NULL, NULL, 0, 0, "apple,smc-hwmon"),
-+	MFD_CELL_OF("macsmc-reboot", NULL, NULL, 0, 0, "apple,smc-reboot"),
-+	MFD_CELL_OF("macsmc-rtc", NULL, NULL, 0, 0, "apple,smc-rtc"),
++#define SMC_IO_DATA_PORT	0
++#define SMC_IO_CMD_PORT		4
++#define SMC_IO_NR_PORTS		32
++
++#define SMC_IO_STATUS_AWAITING_DATA	BIT(0)
++#define SMC_IO_STATUS_IB_CLOSED		BIT(1)
++#define SMC_IO_STATUS_BUSY		BIT(2)
++#define SMC_IO_STATUS_IRQ_PENDING	BIT(6)
++#define SMC_IO_INT_PLIMIT		0x10
++#define SMC_IO_INT_PLIMIT_GPU		0x14
++#define SMC_IO_INT_ID_PORT		0x1F
++
++#define SMC_MMIO_KEY_DATA		0
++#define SMC_MMIO_KEY_INFO_SIZE		(SMC_MMIO_KEY_DATA + 5)
++#define SMC_MMIO_KEY_INFO_FLAGS		(SMC_MMIO_KEY_DATA + 6)
++#define SMC_MMIO_KEY_INTERRUPT_STATUS	0x4000
++#define SMC_MMIO_KEY_STATUS		0x4005
++#define SMC_MMIO_KEY_NAME		0x78
++#define SMC_MMIO_KEY_DATA_LEN		0x7D
++#define SMC_MMIO_KEY_SMC_ID		0x7E
++#define SMC_MMIO_KEY_CMD		0x7F
++#define SMC_MMIO_MIN_SIZE		0x4006
++#define SMC_MMIO_STATUS_DONE		BIT(5)
++#define SMC_MMIO_IRQ_PENDING		BIT(5)
++
++#define SMC_TIMEOUT_MS			1000
++
++struct apple_smc_acpi {
++	struct device *dev;
++
++	u8 __iomem *iomem_base;
++	u32 iomem_base_addr, iomem_base_size;
++	bool is_mmio;
++
++	u16 port_base;
++	bool has_port;
++
++	int irq;
++	bool has_interrupt;
++	bool interrupt_enabled;
++	struct completion cmd_done;
++
++	struct blocking_notifier_head event_handlers;
++	struct work_struct shutdown_work;
++	struct work_struct notifier_work;
++
++	DECLARE_KFIFO(event_fifo, u8, 64);
++	/* Protects event_fifo, shared between the IRQ handler and notifier_work */
++	spinlock_t event_lock;
 +};
 +
-+/*
-+ * There isn't device tree on acpi backend, so we need to use
-+ * apple_smc_key_exists to register mfd devs
-+ */
-+static const struct mfd_cell apple_smc_acpi_common[] = {
-+	MFD_CELL_NAME("macsmc-hwmon"),
-+	MFD_CELL_NAME("macsmc-power"),
-+};
 +
-+static const struct mfd_cell apple_smc_acpi_rtc[] = {
-+	MFD_CELL_NAME("macsmc-rtc"),
-+};
-+
-+int apple_smc_read(struct apple_smc *smc, smc_key key, void *buf, size_t size)
++static int apple_smc_acpi_port_wait(struct apple_smc_acpi *smc, u8 val, u8 mask)
 +{
-+	guard(mutex)(&smc->mutex);
-+	return smc->be->read(smc->be_cookie, key, buf, size);
-+}
-+EXPORT_SYMBOL(apple_smc_read);
-+
-+int apple_smc_write(struct apple_smc *smc, smc_key key, const void *buf, size_t size)
-+{
-+	guard(mutex)(&smc->mutex);
-+	return smc->be->write(smc->be_cookie, key, buf, size);
-+}
-+EXPORT_SYMBOL(apple_smc_write);
-+
-+int apple_smc_enter_atomic(struct apple_smc *smc)
-+{
-+	guard(mutex)(&smc->mutex);
-+	return smc->be->enter_atomic(smc->be_cookie);
-+}
-+EXPORT_SYMBOL(apple_smc_enter_atomic);
-+
-+int apple_smc_write_atomic(struct apple_smc *smc, smc_key key, const void *buf, size_t size)
-+{
-+	guard(spinlock_irqsave)(&smc->lock);
-+	return smc->be->write_atomic(smc->be_cookie, key, buf, size);
-+}
-+EXPORT_SYMBOL(apple_smc_write_atomic);
-+
-+int apple_smc_rw(struct apple_smc *smc, smc_key key, const void *wbuf, size_t wsize,
-+		void *rbuf, size_t rsize)
-+{
-+	guard(mutex)(&smc->mutex);
-+	return smc->be->rw(smc->be_cookie, key, wbuf, wsize, rbuf, rsize);
-+}
-+EXPORT_SYMBOL(apple_smc_rw);
-+
-+int apple_smc_get_key_by_index(struct apple_smc *smc, int index, smc_key *key)
-+{
-+	guard(mutex)(&smc->mutex);
++	u8 status;
 +	int ret;
 +
-+	ret = smc->be->get_key_by_index(smc->be_cookie, index, key);
-+	*key = swab32(*key);
++	if (smc->interrupt_enabled) {
++		reinit_completion(&smc->cmd_done);
++		if (wait_for_completion_timeout(&smc->cmd_done,
++					msecs_to_jiffies(SMC_TIMEOUT_MS)) > 0)
++			return 0;
++
++		smc->interrupt_enabled = 0;
++		dev_dbg(smc->dev, "mmio/wait: interrupt missed, reverting to polling\n");
++	}
++
++	ret = read_poll_timeout(inb, status, (status & mask) == val,
++				USEC_PER_MSEC, SMC_TIMEOUT_MS * USEC_PER_MSEC,
++				false, smc->port_base + SMC_IO_CMD_PORT);
++	if (ret)
++		dev_dbg(smc->dev, "port/wait: timeout value:%u, mask:%u\n", val, mask);
 +
 +	return ret;
 +}
-+EXPORT_SYMBOL(apple_smc_get_key_by_index);
 +
-+int apple_smc_get_key_info(struct apple_smc *smc, smc_key key, struct apple_smc_key_info *info)
++static int apple_smc_acpi_port_write_byte(struct apple_smc_acpi *smc, u8 buf)
 +{
-+	guard(mutex)(&smc->mutex);
-+	return smc->be->get_key_info(smc->be_cookie, key, info);
-+}
-+EXPORT_SYMBOL(apple_smc_get_key_info);
-+
-+static void apple_smc_disable_notifications(void *data)
-+{
-+	struct apple_smc *smc = data;
-+
-+	guard(mutex)(&smc->mutex);
-+	smc->be->disable_notifications(smc->be_cookie);
-+}
-+
-+int apple_smc_probe(struct device *dev, const struct apple_smc_backend_ops *ops,
-+		void *cookie, struct blocking_notifier_head *event_handlers, bool is_acpi)
-+{
-+	struct apple_smc *smc;
-+	__be32 count;
 +	int ret;
 +
-+	smc = devm_kzalloc(dev, sizeof(*smc), GFP_KERNEL);
-+	if (!smc)
-+		return -ENOMEM;
-+
-+	smc->dev = dev;
-+	smc->be_cookie = cookie;
-+	smc->be = ops;
-+	smc->is_acpi = is_acpi;
-+	smc->event_handlers = event_handlers;
-+	mutex_init(&smc->mutex);
-+	spin_lock_init(&smc->lock);
-+
-+	ret = apple_smc_read_u32(smc, SMC_KEY(#KEY), &count);
-+	if (ret < 0)
-+		return ret;
-+	smc->key_count = be32_to_cpu(count);
-+
-+	ret = apple_smc_get_key_by_index(smc, 0, &smc->first_key);
-+	if (ret < 0)
-+		return ret;
-+
-+	ret = apple_smc_get_key_by_index(smc, smc->key_count - 1, &smc->last_key);
-+	if (ret < 0)
-+		return ret;
-+
-+	dev_set_drvdata(dev, smc);
-+
-+	ret = devm_add_action_or_reset(dev, apple_smc_disable_notifications, smc);
++	ret = apple_smc_acpi_port_wait(smc, 0, SMC_IO_STATUS_IB_CLOSED);
 +	if (ret)
 +		return ret;
 +
-+	if (smc->is_acpi) {
-+		ret = devm_mfd_add_devices(dev, -1, apple_smc_acpi_common,
-+			ARRAY_SIZE(apple_smc_acpi_common), NULL, 0, NULL);
-+		if (ret < 0)
-+			return ret;
++	ret = apple_smc_acpi_port_wait(smc, SMC_IO_STATUS_BUSY, SMC_IO_STATUS_BUSY);
++	if (ret)
++		return ret;
 +
-+		if (apple_smc_key_exists(smc, SMC_KEY(CLKO))) {
-+			ret = devm_mfd_add_devices(dev, -1, apple_smc_acpi_rtc,
-+				ARRAY_SIZE(apple_smc_acpi_rtc), NULL, 0, NULL);
-+			if (ret < 0)
-+				return ret;
++	outb(buf, smc->port_base + SMC_IO_DATA_PORT);
++	return 0;
++}
++
++static int apple_smc_acpi_port_write_cmd(struct apple_smc_acpi *smc, u8 buf)
++{
++	int ret;
++
++	ret = apple_smc_acpi_port_wait(smc, 0, SMC_IO_STATUS_IB_CLOSED);
++	if (ret)
++		return ret;
++
++	outb(buf, smc->port_base + SMC_IO_CMD_PORT);
++	return 0;
++}
++
++static int apple_smc_acpi_port_write_key(struct apple_smc_acpi *smc, smc_key key)
++{
++	int i;
++
++	for (i = 3; i >= 0; i--) {
++		if (apple_smc_acpi_port_write_byte(smc, (key >> (i * 8)) & 0xff))
++			return -EIO;
++	}
++	return 0;
++}
++
++static int apple_smc_acpi_port_valid(struct apple_smc_acpi *smc)
++{
++	int ret;
++
++	ret = apple_smc_acpi_port_wait(smc, 0, SMC_IO_STATUS_BUSY);
++	if (!ret)
++		return ret;
++
++	ret = apple_smc_acpi_port_write_cmd(smc, SMC_MSG_READ_KEY);
++	if (ret)
++		return ret;
++
++	return apple_smc_acpi_port_wait(smc, 0, SMC_IO_STATUS_BUSY);
++}
++
++static int apple_smc_acpi_port_read(struct apple_smc_acpi *smc, u8 cmd, smc_key key,
++				u8 *buffer, size_t len)
++{
++	int ret;
++
++	ret = apple_smc_acpi_port_valid(smc);
++	if (ret)
++		return ret;
++
++	if (apple_smc_acpi_port_write_cmd(smc, cmd) || apple_smc_acpi_port_write_key(smc, key)) {
++		dev_dbg(smc->dev, "port/read: read argument failed, key: 0x%X, cmd: 0x%X\n",
++				key, cmd);
++		return -EIO;
++	}
++
++	if (apple_smc_acpi_port_write_byte(smc, len)) {
++		dev_dbg(smc->dev, "port/read: read len failed, key: 0x%X, len: 0x%zX\n", key, len);
++		return -EIO;
++	}
++
++	for (ret = 0; ret < len; ret++) {
++		if (apple_smc_acpi_port_wait(smc,
++				SMC_IO_STATUS_AWAITING_DATA | SMC_IO_STATUS_BUSY,
++				SMC_IO_STATUS_AWAITING_DATA | SMC_IO_STATUS_BUSY)) {
++			dev_dbg(smc->dev, "port/read: read failed, key: 0x%X\n", key);
++			return -EIO;
++		}
++		buffer[ret] = inb(smc->port_base + SMC_IO_DATA_PORT);
++	}
++
++	return apple_smc_acpi_port_wait(smc, 0, SMC_IO_STATUS_BUSY);
++}
++
++static int apple_smc_acpi_port_write(struct apple_smc_acpi *smc, smc_key key, const u8 *buffer,
++		size_t len)
++{
++	int ret;
++
++	ret = apple_smc_acpi_port_valid(smc);
++	if (ret)
++		return ret;
++
++	if (apple_smc_acpi_port_write_cmd(smc, SMC_MSG_WRITE_KEY) ||
++			apple_smc_acpi_port_write_key(smc, key)) {
++		dev_dbg(smc->dev, "port/write: write argument failed, key: 0x%X\n", key);
++		return -EIO;
++	}
++
++	if (apple_smc_acpi_port_write_byte(smc, len)) {
++		dev_dbg(smc->dev, "port/write: write len failed, key: 0x%X, len: 0x%zX\n",
++				key, len);
++		return -EIO;
++	}
++
++	for (ret = 0; ret < len; ret++) {
++		if (apple_smc_acpi_port_write_byte(smc, buffer[ret])) {
++			dev_dbg(smc->dev, "port/write: write failed, key: 0x%X\n", key);
++			return -EIO;
++		}
++	}
++	return apple_smc_acpi_port_wait(smc, 0, SMC_IO_STATUS_BUSY);
++}
++
++static int apple_smc_acpi_port_get_key_info(struct apple_smc_acpi *smc,
++			smc_key key, struct apple_smc_key_info *info)
++{
++	u8 buf[6];
++
++	if (apple_smc_acpi_port_read(smc, SMC_MSG_GET_KEY_INFO, key, buf, sizeof(buf)))
++		return -EIO;
++
++	if (!info)
++		return 0;
++
++	info->size = buf[0];
++	info->type_code = get_unaligned_be32(&buf[1]);
++	info->flags = buf[5];
++
++	return 0;
++}
++
++static void apple_smc_acpi_mmio_clear(struct apple_smc_acpi *smc)
++{
++	if (ioread8(smc->iomem_base + SMC_MMIO_KEY_STATUS))
++		return iowrite8(0, smc->iomem_base + SMC_MMIO_KEY_STATUS);
++}
++
++static int apple_smc_acpi_mmio_wait(struct apple_smc_acpi *smc)
++{
++	u8 status;
++	int ret;
++
++	if (smc->interrupt_enabled) {
++		if (wait_for_completion_timeout(&smc->cmd_done,
++					msecs_to_jiffies(SMC_TIMEOUT_MS)) > 0)
++			return 0;
++
++		smc->interrupt_enabled = 0;
++		dev_dbg(smc->dev, "mmio/wait: interrupt missed, reverting to polling\n");
++	}
++
++	ret = read_poll_timeout(ioread8, status, status & SMC_MMIO_STATUS_DONE,
++				USEC_PER_MSEC, SMC_TIMEOUT_MS * USEC_PER_MSEC,
++				false, smc->iomem_base + SMC_MMIO_KEY_STATUS);
++	if (ret)
++		dev_dbg(smc->dev, "mmio/wait: timeout");
++
++	return ret;
++}
++
++static int apple_smc_acpi_mmio_result(struct apple_smc_acpi *smc, smc_key key)
++{
++	u8 status;
++
++	if (apple_smc_acpi_mmio_wait(smc))
++		return -EIO;
++
++	status = ioread8(smc->iomem_base + SMC_MMIO_KEY_CMD);
++	if (status) {
++		dev_dbg(smc->dev, "mmio: command failed, status: 0x%X, key: 0x%X\n",
++			status, key);
++		return -EIO;
++	}
++
++	return 0;
++}
++
++static int apple_smc_acpi_mmio_read(struct apple_smc_acpi *smc, u8 cmd, smc_key key,
++		void *buffer, size_t len)
++{
++	int ret;
++
++	reinit_completion(&smc->cmd_done);
++	apple_smc_acpi_mmio_clear(smc);
++	iowrite32be(key, smc->iomem_base + SMC_MMIO_KEY_NAME);
++	iowrite8(0, smc->iomem_base + SMC_MMIO_KEY_SMC_ID);
++	iowrite8(cmd, smc->iomem_base + SMC_MMIO_KEY_CMD);
++
++	ret = apple_smc_acpi_mmio_result(smc, key);
++	if (ret)
++		return ret;
++
++	memcpy_fromio(buffer, smc->iomem_base + SMC_MMIO_KEY_DATA, len);
++	return 0;
++}
++
++static int apple_smc_acpi_mmio_write(struct apple_smc_acpi *smc, smc_key key, const void *buffer,
++		size_t len)
++{
++	reinit_completion(&smc->cmd_done);
++	apple_smc_acpi_mmio_clear(smc);
++	iowrite32be(key, smc->iomem_base + SMC_MMIO_KEY_NAME);
++	memcpy_toio(smc->iomem_base + SMC_MMIO_KEY_DATA, buffer, len);
++	iowrite8(len, smc->iomem_base + SMC_MMIO_KEY_DATA_LEN);
++	iowrite8(0, smc->iomem_base + SMC_MMIO_KEY_SMC_ID);
++	iowrite8(SMC_MSG_WRITE_KEY, smc->iomem_base + SMC_MMIO_KEY_CMD);
++
++	return apple_smc_acpi_mmio_result(smc, key);
++}
++
++static int apple_smc_acpi_mmio_get_key_info(struct apple_smc_acpi *smc, smc_key key,
++					struct apple_smc_key_info *info)
++{
++	int ret;
++
++	reinit_completion(&smc->cmd_done);
++	apple_smc_acpi_mmio_clear(smc);
++	iowrite32be(key, smc->iomem_base + SMC_MMIO_KEY_NAME);
++	iowrite8(0, smc->iomem_base + SMC_MMIO_KEY_SMC_ID);
++	iowrite8(SMC_MSG_GET_KEY_INFO, smc->iomem_base + SMC_MMIO_KEY_CMD);
++	ret = apple_smc_acpi_mmio_result(smc, key);
++	if (ret)
++		return ret;
++
++	if (!info)
++		return 0;
++
++	info->type_code = cpu_to_be32(ioread32(smc->iomem_base + SMC_MMIO_KEY_DATA));
++	info->size = ioread8(smc->iomem_base + SMC_MMIO_KEY_INFO_SIZE);
++	info->flags = ioread8(smc->iomem_base + SMC_MMIO_KEY_INFO_FLAGS);
++
++	return 0;
++}
++
++static void apple_smc_acpi_shutdown_work(struct work_struct *work)
++{
++	orderly_poweroff(true);
++}
++
++static void apple_smc_acpi_notifier_work(struct work_struct *work)
++{
++	struct apple_smc_acpi *smc =
++		container_of(work, struct apple_smc_acpi, notifier_work);
++
++	u8 event;
++
++	for (;;) {
++		scoped_guard(spinlock_irqsave, &smc->event_lock) {
++			if (!kfifo_get(&smc->event_fifo, &event))
++				return;
 +		}
 +
-+	} else
-+		ret = devm_mfd_add_devices(dev, -1, apple_smc_rtkit_devs,
-+			ARRAY_SIZE(apple_smc_rtkit_devs), NULL, 0, NULL);
++		blocking_notifier_call_chain(&smc->event_handlers, event, NULL);
++	}
++}
++
++static irqreturn_t apple_smc_acpi_irq(int irq, void *data)
++{
++	struct apple_smc_acpi *smc = data;
++	u8 status, int_id;
++
++	if (smc->is_mmio) {
++		status = ioread8(smc->iomem_base + SMC_MMIO_KEY_INTERRUPT_STATUS);
++		if (!(status & SMC_MMIO_IRQ_PENDING) && status)
++			return IRQ_NONE;
++	} else {
++		status = inb(smc->port_base + SMC_IO_CMD_PORT);
++		if (!(status & SMC_IO_STATUS_IRQ_PENDING) && status)
++			return IRQ_NONE;
++	}
++
++	int_id = inb(smc->port_base + SMC_IO_INT_ID_PORT);
++	switch (int_id) {
++	case SMC_INT_CMD_DONE:
++		complete(&smc->cmd_done);
++		break;
++	case SMC_INT_SHUTDOWN:
++		schedule_work(&smc->shutdown_work);
++		break;
++	case SMC_INT_BRIDGEOS_CRASH:
++		dev_crit(smc->dev, "BridgeOS Crashed!!!\n");
++		break;
++	case SMC_INT_ALS_CHANGE:
++	case SMC_INT_THERMAL_LEVEL:
++	case SMC_INT_PLATFORM_FUNCTION:
++	case SMC_INT_SMS_DROP:
++	case SMC_INT_SMS_ORIENTATION:
++	case SMC_INT_SMS_SHOCK:
++	case SMC_INT_PLIMIT_CHANGED:
++		scoped_guard(spinlock_irqsave, &smc->event_lock) {
++			if (!kfifo_put(&smc->event_fifo, int_id))
++				dev_warn_ratelimited(smc->dev, "Notification lost: %u\n",
++						     int_id);
++		}
++
++		schedule_work(&smc->notifier_work);
++		break;
++	}
++
++	return IRQ_HANDLED;
++}
++
++static acpi_status apple_smc_acpi_walk_resources(struct acpi_resource *res, void *data)
++{
++	struct apple_smc_acpi *smc = data;
++
++	switch (res->type) {
++	case ACPI_RESOURCE_TYPE_IO:
++		if (!smc->has_port) {
++			if (res->data.io.address_length < SMC_IO_NR_PORTS)
++				return AE_ERROR;
++			smc->port_base = res->data.io.minimum;
++			smc->has_port = true;
++		}
++		return AE_OK;
++
++	case ACPI_RESOURCE_TYPE_FIXED_MEMORY32:
++		if (!smc->is_mmio) {
++			if (res->data.fixed_memory32.address_length < SMC_MMIO_MIN_SIZE) {
++				dev_dbg(smc->dev, "found mmio support but its too small: %u\n",
++					res->data.fixed_memory32.address_length);
++				return AE_OK;
++			}
++			smc->iomem_base_addr = res->data.fixed_memory32.address;
++			smc->iomem_base_size = res->data.fixed_memory32.address_length;
++			smc->is_mmio = true;
++		}
++		return AE_OK;
++
++	case ACPI_RESOURCE_TYPE_IRQ:
++		smc->irq = res->data.irq.interrupts[0];
++		return AE_OK;
++
++	case ACPI_RESOURCE_TYPE_END_TAG:
++		if (!smc->has_port)
++			return AE_NOT_FOUND;
++
++		return AE_OK;
++
++	default:
++		return AE_OK;
++	}
++}
++
++static void apple_smc_acpi_try_enable_mmio(struct apple_smc_acpi *smc)
++{
++	u8 ldkn;
++
++	if (!smc->is_mmio)
++		return;
++
++	smc->iomem_base = devm_ioremap(smc->dev, smc->iomem_base_addr,
++					smc->iomem_base_size);
++	if (!smc->iomem_base)
++		goto out;
++
++	if (ioread8(smc->iomem_base + SMC_MMIO_KEY_STATUS) == 0xFF) {
++		dev_dbg(smc->dev, "mmio enable failed: init status is 0xff\n");
++		goto out_iomem;
++	}
++
++	if (apple_smc_acpi_mmio_read(smc, SMC_MSG_READ_KEY, SMC_KEY(LDKN), &ldkn,
++				     sizeof(ldkn))) {
++		dev_dbg(smc->dev, "mmio enable failed: ldkn read failed\n");
++		goto out_iomem;
++	}
++
++	if (ldkn < 2) {
++		dev_dbg(smc->dev, "mmio enable failed: ldkn version less than 2\n");
++		goto out_iomem;
++	}
++	return;
++
++out_iomem:
++	devm_iounmap(smc->dev, smc->iomem_base);
++	smc->iomem_base = NULL;
++out:
++	smc->is_mmio = false;
++}
++
++static void apple_smc_acpi_try_enable_interrupts(struct apple_smc_acpi *smc)
++{
++	const u8 enable = 1;
++	int ret;
++
++	if (!smc->has_interrupt)
++		return;
++
++	if (smc->is_mmio)
++		ret = apple_smc_acpi_mmio_write(smc, SMC_KEY(NTOK), &enable, sizeof(enable));
++	else
++		ret = apple_smc_acpi_port_write(smc, SMC_KEY(NTOK), &enable, sizeof(enable));
++
++	if (ret < 0) {
++		dev_dbg(smc->dev, "Unable to enable interrupts\n");
++		smc->interrupt_enabled = 0;
++		return;
++	}
++
++	smc->interrupt_enabled = 1;
++}
++
++static int apple_smc_acpi_read(void *cookie, smc_key key, void *buf, size_t size)
++{
++	struct apple_smc_acpi *smc = cookie;
++	int ret;
++
++	if (smc->is_mmio)
++		ret = apple_smc_acpi_mmio_read(smc, SMC_MSG_READ_KEY,
++			key, buf, size);
++	else
++		ret = apple_smc_acpi_port_read(smc, SMC_MSG_READ_KEY,
++			key, buf, size);
++
 +	if (ret < 0)
 +		return ret;
 +
-+	dev_info(dev, "Successfully Initialized (%d keys First key: %p4ch Last key: %p4ch)\n",
-+			smc->key_count, &smc->first_key, &smc->last_key);
++	return size;
++
++}
++
++static int apple_smc_acpi_write(void *cookie, smc_key key, const void *buf, size_t size)
++{
++	struct apple_smc_acpi *smc = cookie;
++	int ret;
++
++	if (smc->is_mmio)
++		ret = apple_smc_acpi_mmio_write(smc, key, buf, size);
++	else
++		ret = apple_smc_acpi_port_write(smc, key, buf, size);
++
++	if (ret < 0)
++		return ret;
++
++	return size;
++}
++
++static int apple_smc_acpi_get_key_by_index(void *cookie, int index, smc_key *key)
++{
++	struct apple_smc_acpi *smc = cookie;
++
++	if (smc->is_mmio)
++		return apple_smc_acpi_mmio_read(smc, SMC_MSG_GET_KEY_BY_INDEX, (smc_key) index,
++				key, 4);
++	else
++		return apple_smc_acpi_port_read(smc, SMC_MSG_GET_KEY_BY_INDEX, (smc_key) index,
++				(u8 *)key, 4);
++
++}
++
++static int apple_smc_acpi_get_key_info(void *cookie, smc_key key,
++		struct apple_smc_key_info *info)
++{
++	struct apple_smc_acpi *smc = cookie;
++
++	if (smc->is_mmio)
++		return apple_smc_acpi_mmio_get_key_info(smc, key, info);
++	else
++		return apple_smc_acpi_port_get_key_info(smc, key, info);
++
++}
++
++static void apple_smc_acpi_notifications(void *cookie)
++{
++	const u8 buf = 0;
++
++	apple_smc_acpi_write(cookie, SMC_KEY(NTOK), &buf, sizeof(buf));
++}
++
++static const struct apple_smc_backend_ops apple_smc_acpi_be_ops = {
++	.read = apple_smc_acpi_read,
++	.write = apple_smc_acpi_write,
++	.get_key_by_index = apple_smc_acpi_get_key_by_index,
++	.get_key_info = apple_smc_acpi_get_key_info,
++	.disable_notifications = apple_smc_acpi_notifications,
++};
++
++static ssize_t plimit_show(struct device *dev, struct device_attribute *attr, char *buf)
++{
++	struct apple_smc *smc = dev_get_drvdata(dev);
++	struct apple_smc_acpi *smc_acpi = smc->be_cookie;
++
++	return sysfs_emit(buf, "%08x %02x\n",
++			inl(smc_acpi->port_base + SMC_IO_INT_PLIMIT),
++			inb(smc_acpi->port_base + SMC_IO_INT_PLIMIT_GPU));
++}
++static DEVICE_ATTR_RO(plimit);
++
++static struct attribute *apple_smc_acpi_attrs[] = {
++	&dev_attr_plimit.attr,
++	NULL
++};
++ATTRIBUTE_GROUPS(apple_smc_acpi);
++
++static int apple_smc_acpi_probe(struct platform_device *pdev)
++{
++	struct acpi_device *adev = ACPI_COMPANION(&pdev->dev);
++	struct apple_smc_acpi *smc;
++	acpi_status status;
++	int ret;
++
++	smc = devm_kzalloc(&pdev->dev, sizeof(*smc), GFP_KERNEL);
++	if (!smc)
++		return -ENOMEM;
++
++	smc->dev = &pdev->dev;
++	init_completion(&smc->cmd_done);
++	status = acpi_walk_resources(adev->handle, METHOD_NAME__CRS,
++				apple_smc_acpi_walk_resources, smc);
++
++	if (ACPI_FAILURE(status))
++		return -ENODEV;
++
++	if (!devm_request_region(smc->dev, smc->port_base, SMC_IO_NR_PORTS, "macsmc-acpi"))
++		return -EBUSY;
++
++	apple_smc_acpi_try_enable_mmio(smc);
++	BLOCKING_INIT_NOTIFIER_HEAD(&smc->event_handlers);
++	spin_lock_init(&smc->event_lock);
++	INIT_KFIFO(smc->event_fifo);
++
++	ret = devm_work_autocancel(smc->dev, &smc->shutdown_work,
++				   apple_smc_acpi_shutdown_work);
++	if (ret)
++		return ret;
++
++	ret = devm_work_autocancel(smc->dev, &smc->notifier_work,
++				   apple_smc_acpi_notifier_work);
++	if (ret)
++		return ret;
++
++	if (smc->irq) {
++		ret = devm_request_irq(smc->dev, smc->irq, apple_smc_acpi_irq,
++				       0, "macsmc-acpi", smc);
++		if (ret < 0)
++			dev_dbg(smc->dev, "Unable to register interrupts\n");
++		smc->has_interrupt = !ret;
++	}
++	apple_smc_acpi_try_enable_interrupts(smc);
++
++	return apple_smc_probe(smc->dev, &apple_smc_acpi_be_ops, smc, &smc->event_handlers, true);
++}
++
++static int apple_smc_acpi_resume(struct device *dev)
++{
++	struct apple_smc *smc = dev_get_drvdata(dev);
++	struct apple_smc_acpi *smc_acpi = smc->be_cookie;
++
++	/* NTOK may be set to 0 on resume */
++	if (smc_acpi->interrupt_enabled) {
++		mutex_lock(&smc->mutex);
++		smc_acpi->interrupt_enabled = 0;
++		apple_smc_acpi_try_enable_interrupts(smc_acpi);
++		mutex_unlock(&smc->mutex);
++	}
 +	return 0;
 +}
-+EXPORT_SYMBOL(apple_smc_probe);
++
++static DEFINE_SIMPLE_DEV_PM_OPS(apple_smc_acpi_ops, NULL, apple_smc_acpi_resume);
++
++static const struct acpi_device_id apple_smc_acpi_ids[] = {
++	{"APP0001", 0},
++	{}
++};
++MODULE_DEVICE_TABLE(acpi, apple_smc_acpi_ids);
++
++static struct platform_driver apple_smc_acpi_driver = {
++	.probe = apple_smc_acpi_probe,
++	.driver = {
++		.name = "macsmc-acpi",
++		.acpi_match_table = apple_smc_acpi_ids,
++		.pm = pm_sleep_ptr(&apple_smc_acpi_ops),
++		.dev_groups = apple_smc_acpi_groups,
++	},
++};
++module_platform_driver(apple_smc_acpi_driver);
 +
 +MODULE_AUTHOR("Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>");
 +MODULE_LICENSE("Dual MIT/GPL");
-+MODULE_DESCRIPTION("Apple SMC core");
-diff --git a/drivers/power/reset/Kconfig b/drivers/power/reset/Kconfig
-index bce996bbe..14d62afc1 100644
---- a/drivers/power/reset/Kconfig
-+++ b/drivers/power/reset/Kconfig
-@@ -142,7 +142,7 @@ config POWER_RESET_MCF_RCM
- 
- config POWER_RESET_MACSMC
- 	tristate "Apple SMC reset/power-off driver"
--	depends on MFD_MACSMC
-+	depends on MACSMC_RTKIT
- 	help
- 	  This driver supports reset and power-off on Apple Mac machines
- 	  that implement this functionality via the SMC.
-diff --git a/drivers/power/supply/Kconfig b/drivers/power/supply/Kconfig
-index b89ef40df..6e944cc59 100644
---- a/drivers/power/supply/Kconfig
-+++ b/drivers/power/supply/Kconfig
-@@ -1193,7 +1193,7 @@ config FUEL_GAUGE_MM8013
- 
- config MACSMC_POWER
- 	tristate "Apple SMC Battery and Power Driver"
--	depends on MFD_MACSMC
-+	depends on MFD_MACSMC_CORE
- 	help
- 	  This driver provides support for the battery and AC adapter on
- 	  Apple Silicon machines. It exposes battery telemetry (voltage,
-diff --git a/drivers/power/supply/macsmc-power.c b/drivers/power/supply/macsmc-power.c
-index ef735f863..ced37a701 100644
---- a/drivers/power/supply/macsmc-power.c
-+++ b/drivers/power/supply/macsmc-power.c
-@@ -859,7 +859,7 @@ static int macsmc_power_probe(struct platform_device *pdev)
- 		return -ENODEV;
- 
- 	power->nb.notifier_call = macsmc_power_event;
--	blocking_notifier_chain_register(&smc->event_handlers, &power->nb);
-+	blocking_notifier_chain_register(smc->event_handlers, &power->nb);
- 
- 	return 0;
- }
-@@ -868,7 +868,7 @@ static void macsmc_power_remove(struct platform_device *pdev)
- {
- 	struct macsmc_power *power = dev_get_drvdata(&pdev->dev);
- 
--	blocking_notifier_chain_unregister(&power->smc->event_handlers, &power->nb);
-+	blocking_notifier_chain_unregister(power->smc->event_handlers, &power->nb);
- }
- 
- static const struct platform_device_id macsmc_power_id[] = {
-diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
-index 05b9233b9..8cc27891b 100644
---- a/drivers/rtc/Kconfig
-+++ b/drivers/rtc/Kconfig
-@@ -2096,7 +2096,7 @@ config RTC_DRV_WILCO_EC
- 
- config RTC_DRV_MACSMC
- 	tristate "Apple Mac System Management Controller RTC"
--	depends on MFD_MACSMC
-+	depends on MFD_MACSMC_CORE
- 	help
- 	  If you say yes here you get support for RTC functions
- 	  inside Apple SPMI PMUs accessed through the SoC's
-diff --git a/drivers/soc/apple/Kconfig b/drivers/soc/apple/Kconfig
-index db30c0ade..e89bc9cb4 100644
---- a/drivers/soc/apple/Kconfig
-+++ b/drivers/soc/apple/Kconfig
-@@ -52,6 +52,20 @@ config APPLE_TUNABLE
- 	tristate
- 	depends on ARCH_APPLE || COMPILE_TEST
- 
-+config MACSMC_RTKIT
-+	tristate "Apple Silicon System Management Controller (SMC) Backend"
-+	depends on ARCH_APPLE || COMPILE_TEST
-+	depends on OF
-+	depends on APPLE_RTKIT
-+	depends on MFD_MACSMC_CORE
-+	help
-+	  MACSMC RTKIT allows communicatation with the System Management
-+	  Controller on M-series Macs. It is required to use GPIO, control fans
-+	  and to control battery start and end threshold.
-+
-+	  Say 'y' here if you have an Apple Soc
-+
-+
- endmenu
- 
- endif
-diff --git a/drivers/soc/apple/Makefile b/drivers/soc/apple/Makefile
-index 0481f7f43..7227cf69e 100644
---- a/drivers/soc/apple/Makefile
-+++ b/drivers/soc/apple/Makefile
-@@ -13,3 +13,5 @@ apple-sart-y = sart.o
- 
- obj-$(CONFIG_APPLE_TUNABLE) += apple-tunable.o
- apple-tunable-y = tunable.o
-+
-+obj-$(CONFIG_MACSMC_RTKIT) += macsmc-rtkit.o
-diff --git a/drivers/mfd/macsmc.c b/drivers/soc/apple/macsmc-rtkit.c
-similarity index 70%
-rename from drivers/mfd/macsmc.c
-rename to drivers/soc/apple/macsmc-rtkit.c
-index 514cba7dc..eaebeb1be 100644
---- a/drivers/mfd/macsmc.c
-+++ b/drivers/soc/apple/macsmc-rtkit.c
-@@ -11,7 +11,6 @@
- #include <linux/io.h>
- #include <linux/ioport.h>
- #include <linux/math.h>
--#include <linux/mfd/core.h>
- #include <linux/mfd/macsmc.h>
- #include <linux/notifier.h>
- #include <linux/of.h>
-@@ -27,14 +26,6 @@
- #define SMC_SHMEM_SIZE			0x1000
- #define SMC_MAX_SIZE			255
- 
--#define SMC_MSG_READ_KEY		0x10
--#define SMC_MSG_WRITE_KEY		0x11
--#define SMC_MSG_GET_KEY_BY_INDEX	0x12
--#define SMC_MSG_GET_KEY_INFO		0x13
--#define SMC_MSG_INITIALIZE		0x17
--#define SMC_MSG_NOTIFICATION		0x18
--#define SMC_MSG_RW_KEY			0x20
--
- #define SMC_DATA			GENMASK_ULL(63, 32)
- #define SMC_WSIZE			GENMASK_ULL(31, 24)
- #define SMC_SIZE			GENMASK_ULL(23, 16)
-@@ -44,24 +35,35 @@
- 
- #define SMC_TIMEOUT_MS		500
- 
--static const struct mfd_cell apple_smc_devs[] = {
--	MFD_CELL_NAME("macsmc-input"),
--	MFD_CELL_NAME("macsmc-power"),
--	MFD_CELL_OF("macsmc-gpio", NULL, NULL, 0, 0, "apple,smc-gpio"),
--	MFD_CELL_OF("macsmc-hwmon", NULL, NULL, 0, 0, "apple,smc-hwmon"),
--	MFD_CELL_OF("macsmc-reboot", NULL, NULL, 0, 0, "apple,smc-reboot"),
--	MFD_CELL_OF("macsmc-rtc", NULL, NULL, 0, 0, "apple,smc-rtc"),
-+struct apple_smc_rtkit {
-+	struct device *dev;
-+
-+	struct blocking_notifier_head event_handlers;
-+
-+	struct apple_rtkit *rtk;
-+
-+	struct completion init_done;
-+	enum apple_smc_boot_stage boot_stage;
-+
-+	struct resource *sram;
-+	void __iomem *sram_base;
-+	struct apple_rtkit_shmem shmem;
-+
-+	unsigned int msg_id;
-+
-+	bool atomic_mode;
-+	bool atomic_pending;
-+	struct completion cmd_done;
-+	u64 cmd_ret;
- };
- 
--static int apple_smc_cmd_locked(struct apple_smc *smc, u64 cmd, u64 arg,
-+static int apple_smc_rtkit_cmd_locked(struct apple_smc_rtkit *smc, u64 cmd, u64 arg,
- 				  u64 size, u64 wsize, u32 *ret_data)
- {
- 	u8 result;
- 	int ret;
- 	u64 msg;
- 
--	lockdep_assert_held(&smc->mutex);
--
- 	if (smc->boot_stage != APPLE_SMC_INITIALIZED)
- 		return -EIO;
- 	if (smc->atomic_mode)
-@@ -103,15 +105,7 @@ static int apple_smc_cmd_locked(struct apple_smc *smc, u64 cmd, u64 arg,
- 	return FIELD_GET(SMC_SIZE, smc->cmd_ret);
- }
- 
--static int apple_smc_cmd(struct apple_smc *smc, u64 cmd, u64 arg,
--			 u64 size, u64 wsize, u32 *ret_data)
--{
--	guard(mutex)(&smc->mutex);
--
--	return apple_smc_cmd_locked(smc, cmd, arg, size, wsize, ret_data);
--}
--
--static int apple_smc_rw_locked(struct apple_smc *smc, smc_key key,
-+static int apple_smc_rtkit_rw_locked(struct apple_smc_rtkit *smc, smc_key key,
- 				const void *wbuf, size_t wsize,
- 				void *rbuf, size_t rsize)
- {
-@@ -120,8 +114,6 @@ static int apple_smc_rw_locked(struct apple_smc *smc, smc_key key,
- 	int ret;
- 	u64 cmd;
- 
--	lockdep_assert_held(&smc->mutex);
--
- 	if (rsize > SMC_MAX_SIZE)
- 		return -EINVAL;
- 	if (wsize > SMC_MAX_SIZE)
-@@ -149,7 +141,7 @@ static int apple_smc_rw_locked(struct apple_smc *smc, smc_key key,
- 		return -EINVAL;
- 	}
- 
--	ret = apple_smc_cmd_locked(smc, cmd, key, smc_size, smc_wsize, &rdata);
-+	ret = apple_smc_rtkit_cmd_locked(smc, cmd, key, smc_size, smc_wsize, &rdata);
- 	if (ret < 0)
- 		return ret;
- 
-@@ -169,48 +161,42 @@ static int apple_smc_rw_locked(struct apple_smc *smc, smc_key key,
- 	return ret;
- }
- 
--int apple_smc_read(struct apple_smc *smc, smc_key key, void *buf, size_t size)
-+static int apple_smc_rtkit_read(void *cookie, smc_key key, void *buf, size_t size)
- {
--	guard(mutex)(&smc->mutex);
-+	struct apple_smc_rtkit *smc = cookie;
- 
--	return apple_smc_rw_locked(smc, key, NULL, 0, buf, size);
-+	return apple_smc_rtkit_rw_locked(smc, key, NULL, 0, buf, size);
- }
--EXPORT_SYMBOL(apple_smc_read);
- 
--int apple_smc_write(struct apple_smc *smc, smc_key key, const void *buf, size_t size)
-+static int apple_smc_rtkit_write(void *cookie, smc_key key, const void *buf, size_t size)
- {
--	guard(mutex)(&smc->mutex);
-+	struct apple_smc_rtkit *smc = cookie;
- 
--	return apple_smc_rw_locked(smc, key, buf, size, NULL, 0);
-+	return apple_smc_rtkit_rw_locked(smc, key, buf, size, NULL, 0);
- }
--EXPORT_SYMBOL(apple_smc_write);
- 
--int apple_smc_rw(struct apple_smc *smc, smc_key key, const void *wbuf, size_t wsize,
-+static int apple_smc_rtkit_rw(void *cookie, smc_key key, const void *wbuf, size_t wsize,
- 		 void *rbuf, size_t rsize)
- {
--	guard(mutex)(&smc->mutex);
-+	struct apple_smc_rtkit *smc = cookie;
- 
--	return apple_smc_rw_locked(smc, key, wbuf, wsize, rbuf, rsize);
-+	return apple_smc_rtkit_rw_locked(smc, key, wbuf, wsize, rbuf, rsize);
- }
--EXPORT_SYMBOL(apple_smc_rw);
- 
--int apple_smc_get_key_by_index(struct apple_smc *smc, int index, smc_key *key)
-+static int apple_smc_rtkit_get_key_by_index(void *cookie, int index, smc_key *key)
- {
--	int ret;
-+	struct apple_smc_rtkit *smc = cookie;
- 
--	ret = apple_smc_cmd(smc, SMC_MSG_GET_KEY_BY_INDEX, index, 0, 0, key);
--
--	*key = swab32(*key);
--	return ret;
-+	return apple_smc_rtkit_cmd_locked(smc, SMC_MSG_GET_KEY_BY_INDEX, index, 0, 0, key);
- }
--EXPORT_SYMBOL(apple_smc_get_key_by_index);
- 
--int apple_smc_get_key_info(struct apple_smc *smc, smc_key key, struct apple_smc_key_info *info)
-+static int apple_smc_rtkit_get_key_info(void *cookie, smc_key key, struct apple_smc_key_info *info)
- {
-+	struct apple_smc_rtkit *smc = cookie;
- 	u8 key_info[6];
- 	int ret;
- 
--	ret = apple_smc_cmd(smc, SMC_MSG_GET_KEY_INFO, key, 0, 0, NULL);
-+	ret = apple_smc_rtkit_cmd_locked(smc, SMC_MSG_GET_KEY_INFO, key, 0, 0, NULL);
- 	if (ret >= 0 && info) {
- 		memcpy_fromio(key_info, smc->shmem.iomem, sizeof(key_info));
- 		info->size = key_info[0];
-@@ -219,12 +205,9 @@ int apple_smc_get_key_info(struct apple_smc *smc, smc_key key, struct apple_smc_
- 	}
- 	return ret;
- }
--EXPORT_SYMBOL(apple_smc_get_key_info);
- 
--int apple_smc_enter_atomic(struct apple_smc *smc)
-+static int apple_smc_rtkit_enter_atomic(void *cookie)
- {
--	guard(mutex)(&smc->mutex);
--
- 	/*
- 	 * Disable notifications since this is called before shutdown and no
- 	 * notification handler will be able to handle the notification
-@@ -233,19 +216,19 @@ int apple_smc_enter_atomic(struct apple_smc *smc)
- 	 * We can't use apple_smc_write_flag here since that would try to lock
- 	 * smc->mutex again.
- 	 */
-+	struct apple_smc_rtkit *smc = cookie;
- 	const u8 flag = 0;
- 
--	apple_smc_rw_locked(smc, SMC_KEY(NTAP), &flag, sizeof(flag), NULL, 0);
-+	apple_smc_rtkit_rw_locked(smc, SMC_KEY(NTAP), &flag, sizeof(flag), NULL, 0);
- 
- 	smc->atomic_mode = true;
- 
- 	return 0;
- }
--EXPORT_SYMBOL(apple_smc_enter_atomic);
- 
--int apple_smc_write_atomic(struct apple_smc *smc, smc_key key, const void *buf, size_t size)
-+static int apple_smc_rtkit_write_atomic(void *cookie, smc_key key, const void *buf, size_t size)
- {
--	guard(spinlock_irqsave)(&smc->lock);
-+	struct apple_smc_rtkit *smc = cookie;
- 	u8 result;
- 	int ret;
- 	u64 msg;
-@@ -293,11 +276,28 @@ int apple_smc_write_atomic(struct apple_smc *smc, smc_key key, const void *buf,
- 
- 	return FIELD_GET(SMC_SIZE, smc->cmd_ret);
- }
--EXPORT_SYMBOL(apple_smc_write_atomic);
-+
-+static void apple_smc_rtkit_disable_notifications(void *cookie)
-+{
-+	const u8 flag = 0;
-+
-+	apple_smc_rtkit_write(cookie, SMC_KEY(NTAP), &flag, sizeof(flag));
-+}
-+
-+static const struct apple_smc_backend_ops apple_smc_rtkit_backend_ops = {
-+	.read = apple_smc_rtkit_read,
-+	.write = apple_smc_rtkit_write,
-+	.enter_atomic = apple_smc_rtkit_enter_atomic,
-+	.write_atomic = apple_smc_rtkit_write_atomic,
-+	.rw = apple_smc_rtkit_rw,
-+	.get_key_by_index = apple_smc_rtkit_get_key_by_index,
-+	.get_key_info = apple_smc_rtkit_get_key_info,
-+	.disable_notifications = apple_smc_rtkit_disable_notifications,
-+};
- 
- static void apple_smc_rtkit_crashed(void *cookie, const void *bfr, size_t bfr_len)
- {
--	struct apple_smc *smc = cookie;
-+	struct apple_smc_rtkit *smc = cookie;
- 
- 	smc->boot_stage = APPLE_SMC_ERROR_CRASHED;
- 	dev_err(smc->dev, "SMC crashed! Your system will reboot in a few seconds...\n");
-@@ -305,7 +305,7 @@ static void apple_smc_rtkit_crashed(void *cookie, const void *bfr, size_t bfr_le
- 
- static int apple_smc_rtkit_shmem_setup(void *cookie, struct apple_rtkit_shmem *bfr)
- {
--	struct apple_smc *smc = cookie;
-+	struct apple_smc_rtkit *smc = cookie;
- 	size_t bfr_end;
- 
- 	if (!bfr->iova) {
-@@ -332,7 +332,7 @@ static int apple_smc_rtkit_shmem_setup(void *cookie, struct apple_rtkit_shmem *b
- 
- static bool apple_smc_rtkit_recv_early(void *cookie, u8 endpoint, u64 message)
- {
--	struct apple_smc *smc = cookie;
-+	struct apple_smc_rtkit *smc = cookie;
- 
- 	if (endpoint != SMC_ENDPOINT) {
- 		dev_warn(smc->dev, "Received message for unknown endpoint 0x%x\n", endpoint);
-@@ -368,7 +368,7 @@ static bool apple_smc_rtkit_recv_early(void *cookie, u8 endpoint, u64 message)
- 
- static void apple_smc_rtkit_recv(void *cookie, u8 endpoint, u64 message)
- {
--	struct apple_smc *smc = cookie;
-+	struct apple_smc_rtkit *smc = cookie;
- 
- 	if (endpoint != SMC_ENDPOINT) {
- 		dev_warn(smc->dev, "Received message for unknown endpoint 0x%x\n", endpoint);
-@@ -392,32 +392,24 @@ static const struct apple_rtkit_ops apple_smc_rtkit_ops = {
- 
- static void apple_smc_rtkit_shutdown(void *data)
- {
--	struct apple_smc *smc = data;
-+	struct apple_smc_rtkit *smc = data;
- 
- 	/* Shut down SMC firmware, if it's not completely wedged */
- 	if (apple_rtkit_is_running(smc->rtk))
- 		apple_rtkit_quiesce(smc->rtk);
- }
- 
--static void apple_smc_disable_notifications(void *data)
--{
--	struct apple_smc *smc = data;
--
--	apple_smc_write_flag(smc, SMC_KEY(NTAP), false);
--}
--
--static int apple_smc_probe(struct platform_device *pdev)
-+static int apple_smc_rtkit_probe(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
--	struct apple_smc *smc;
--	__be32 count;
-+	struct apple_smc_rtkit *smc;
-+	const u8 flag = 1;
- 	int ret;
- 
- 	smc = devm_kzalloc(dev, sizeof(*smc), GFP_KERNEL);
- 	if (!smc)
- 		return -ENOMEM;
- 
--	mutex_init(&smc->mutex);
- 	smc->dev = &pdev->dev;
- 	smc->sram_base = devm_platform_get_and_ioremap_resource(pdev, 1, &smc->sram);
- 	if (IS_ERR(smc->sram_base))
-@@ -458,49 +450,32 @@ static int apple_smc_probe(struct platform_device *pdev)
- 		return -EIO;
- 	}
- 
--	dev_set_drvdata(&pdev->dev, smc);
- 	BLOCKING_INIT_NOTIFIER_HEAD(&smc->event_handlers);
- 
--	ret = apple_smc_read(smc, SMC_KEY(#KEY), &count, sizeof(count));
--	if (ret >= 0 && ret != sizeof(count))
--		ret = -EINVAL;
--	if (ret < 0)
--		return dev_err_probe(smc->dev, ret, "Failed to get key count");
--	smc->key_count = be32_to_cpu(count);
--
- 	/* Enable notifications */
--	apple_smc_write_flag(smc, SMC_KEY(NTAP), true);
--	ret = devm_add_action_or_reset(dev, apple_smc_disable_notifications, smc);
--	if (ret)
--		return ret;
-+	apple_smc_rtkit_rw_locked(smc, SMC_KEY(NTAP), &flag, sizeof(flag), NULL, 0);
- 
--	ret = devm_mfd_add_devices(smc->dev, PLATFORM_DEVID_NONE,
--				   apple_smc_devs, ARRAY_SIZE(apple_smc_devs),
--				   NULL, 0, NULL);
--	if (ret)
--		return dev_err_probe(smc->dev, ret, "Failed to register sub-devices");
--
--
--	return 0;
-+	return apple_smc_probe(dev, &apple_smc_rtkit_backend_ops, smc,
-+			&smc->event_handlers, false);
- }
- 
--static const struct of_device_id apple_smc_of_match[] = {
-+static const struct of_device_id apple_smc_rtkit_of_match[] = {
- 	{ .compatible = "apple,t8103-smc" },
- 	{ .compatible = "apple,smc" },
- 	{},
- };
--MODULE_DEVICE_TABLE(of, apple_smc_of_match);
-+MODULE_DEVICE_TABLE(of, apple_smc_rtkit_of_match);
- 
--static struct platform_driver apple_smc_driver = {
-+static struct platform_driver apple_smc_rtkit_driver = {
- 	.driver = {
--		.name = "macsmc",
--		.of_match_table = apple_smc_of_match,
-+		.name = "macsmc-rtkit",
-+		.of_match_table = apple_smc_rtkit_of_match,
- 	},
--	.probe = apple_smc_probe,
-+	.probe = apple_smc_rtkit_probe,
- };
--module_platform_driver(apple_smc_driver);
-+module_platform_driver(apple_smc_rtkit_driver);
- 
- MODULE_AUTHOR("Hector Martin <marcan@marcan.st>");
- MODULE_AUTHOR("Sven Peter <sven@kernel.org>");
- MODULE_LICENSE("Dual MIT/GPL");
--MODULE_DESCRIPTION("Apple SMC driver");
-+MODULE_DESCRIPTION("Apple SMC RTKIT Backend driver");
-diff --git a/include/linux/mfd/macsmc.h b/include/linux/mfd/macsmc.h
-index cc09ecce0..cdd040f0c 100644
---- a/include/linux/mfd/macsmc.h
-+++ b/include/linux/mfd/macsmc.h
-@@ -47,6 +47,25 @@ typedef u32 smc_key;
- #define APPLE_SMC_WRITABLE BIT(6)
- #define APPLE_SMC_FUNCTION BIT(4)
- 
-+#define SMC_MSG_READ_KEY                0x10
-+#define SMC_MSG_WRITE_KEY               0x11
-+#define SMC_MSG_GET_KEY_BY_INDEX        0x12
-+#define SMC_MSG_GET_KEY_INFO            0x13
-+#define SMC_MSG_INITIALIZE              0x17
-+#define SMC_MSG_NOTIFICATION            0x18
-+#define SMC_MSG_RW_KEY                  0x20
-+
-+#define SMC_INT_SHUTDOWN                0x40
-+#define SMC_INT_BRIDGEOS_CRASH          0x41
-+#define SMC_INT_ALS_CHANGE              0x2A
-+#define SMC_INT_CMD_DONE                0x4B
-+#define SMC_INT_THERMAL_LEVEL           0x54
-+#define SMC_INT_PLATFORM_FUNCTION       0x55
-+#define SMC_INT_SMS_DROP                0x60
-+#define SMC_INT_SMS_ORIENTATION 0x69
-+#define SMC_INT_SMS_SHOCK               0x6F
-+#define SMC_INT_PLIMIT_CHANGED          0x80
-+
- /**
-  * struct apple_smc_key_info - Information for a SMC key as returned by SMC
-  * @type_code: FourCC code indicating the type for this key.
-@@ -80,24 +99,41 @@ enum apple_smc_boot_stage {
- 	APPLE_SMC_ERROR_CRASHED
- };
- 
-+/**
-+ * struct apple_smc_backend_ops - SMC backend interface
-+ * @read: Read SMC key data
-+ * @write: Write SMC key data
-+ * @enter_atomic: Enter atomic access mode
-+ * @write_atomic: Atomic write to SMC key
-+ * @rw: Combined write/read transaction
-+ * @get_key_by_index: Resolve key by index
-+ * @get_key_info: Get metadata for key
-+ * @disable_notifications: Disable notfications on removal
-+ */
-+struct apple_smc_backend_ops {
-+	int (*read)(void *cookie, smc_key key, void *buf, size_t size);
-+	int (*write)(void *cookie, smc_key key, const void *buf, size_t size);
-+	int (*enter_atomic)(void *cookie);
-+	int (*write_atomic)(void *cookie, smc_key key, const void *buf, size_t size);
-+	int (*rw)(void *cookie, smc_key key, const void *wbuf, size_t wsize,
-+		  void *rbuf, size_t rsize);
-+	int (*get_key_by_index)(void *cookie, int index, smc_key *key);
-+	int (*get_key_info)(void *cookie, smc_key key,
-+			    struct apple_smc_key_info *info);
-+	void (*disable_notifications)(void *cookie);
-+};
-+
-+
- /**
-  * struct apple_smc
-  * @dev: Underlying device struct for the physical backend device
-  * @key_count: Number of available SMC keys
-  * @first_key: First valid SMC key
-  * @last_key: Last valid SMC key
-- * @event_handlers: Notifier call chain for events received from SMC
-- * @rtk: Pointer to Apple RTKit instance
-- * @init_done: Completion for initialization
-- * @boot_stage: Current boot stage of SMC
-- * @sram: Pointer to SRAM resource
-- * @sram_base: SRAM base address
-- * @shmem: RTKit shared memory structure for SRAM
-- * @msg_id: Current message id for commands, will be incremented for each command
-- * @atomic_mode: Flag set when atomic mode is entered
-- * @atomic_pending: Flag indicating pending atomic command
-- * @cmd_done: Completion for command execution in non-atomic mode
-- * @cmd_ret: Return value from SMC for last command
-+ * @event_handlers: Pointer to Notifier call chain from the backend
-+ * @be: Backend operations for SMC access
-+ * @be_cookie: Backend context passed to ops callbacks
-+ * @is_acpi: Is the backend ACPI based
-  * @mutex: Mutex for non-atomic mode
-  * @lock: Spinlock for atomic mode
-  */
-@@ -108,23 +144,11 @@ struct apple_smc {
- 	smc_key first_key;
- 	smc_key last_key;
- 
--	struct blocking_notifier_head event_handlers;
--
--	struct apple_rtkit *rtk;
-+	struct blocking_notifier_head *event_handlers;
-+	const struct apple_smc_backend_ops *be;
-+	void *be_cookie;
- 
--	struct completion init_done;
--	enum apple_smc_boot_stage boot_stage;
--
--	struct resource *sram;
--	void __iomem *sram_base;
--	struct apple_rtkit_shmem shmem;
--
--	unsigned int msg_id;
--
--	bool atomic_mode;
--	bool atomic_pending;
--	struct completion cmd_done;
--	u64 cmd_ret;
-+	bool is_acpi;
- 
- 	struct mutex mutex;
- 	spinlock_t lock;
-@@ -225,6 +249,18 @@ static inline bool apple_smc_key_exists(struct apple_smc *smc, smc_key key)
- 	return apple_smc_get_key_info(smc, key, NULL) >= 0;
- }
- 
-+/**
-+ * apple_smc_probe - Initialize Apple SMC device
-+ * @dev: Device for the SMC instance
-+ * @ops: Backend operations for SMC access
-+ * @cookie: Opaque backend context
-+ * @event_handlers: Pointer to Notifier call chain from backend
-+ * @is_acpi: Is the backend ACPI based.
-+ * Return: Zero on success, negative errno on error
-+ */
-+int apple_smc_probe(struct device *dev, const struct apple_smc_backend_ops *ops,
-+		void *cookie, struct blocking_notifier_head *event_handlers, bool is_acpi);
-+
- #define APPLE_SMC_TYPE_OPS(type) \
- 	static inline int apple_smc_read_##type(struct apple_smc *smc, smc_key key, type *p) \
- 	{ \
++MODULE_DESCRIPTION("Apple SMC ACPI backend");
 -- 
 2.55.0
 
