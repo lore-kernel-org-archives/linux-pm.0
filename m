@@ -1,110 +1,141 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389889;
-	b=Zz3XRefSpPomiVUO7SSsQVSZrOwMBgVwK3BAg+1CD0Za5mplYfnkzELGB7RHxKK3Cph/
-	 5bz+/lZA4fzg4FforyZXe8k2pJWb0eX5171lNyLZNQcdMKFJrYWZ0+GmX3EN3yU6dtlUW
-	 77l3CCuJiEE7QaIdruFiPEigKAu4Rp/tx5KBeruHG68kdfRtLsMPGL5tnnJS/YMi5RL30
-	 pafETXQySe2fm1iUzSfkOvbb4NIG8LsgPu5mqgbKT/BHH06ckwzAG1E7vdPlQJGFRS6dv
-	 /wFffBol/QlrNN71gPKzUk+vUToj6CC7DpMikIO8CBzWh673ot9CqI6Rjc0zjUMHPwg==
+	t=1796390306;
+	b=EQpZ+4p5hpHXy4Nzu88ZZVtn7xZNMJ4Atx31CjRA2TEGAO7KF+1RF5NHjJxGhRUW9bs4
+	 mS9vgrA9mcnZgbhtdNyHD5PC0YzEJ1d6FQUalVddcDWLdv20yX22RH2V7SoxoGzC5VOw5
+	 hC2P/rf44jaj0X0hlBig7ilg1A5rIjTDzpbGsR0UinZsBRV9M76gjX7v9Z3EWCUerNPti
+	 ok7YMK1u2pw0paJSZcJm+Vnk1gtRT0ZvABdRudbM/qvss0j2tKzWB0J9SJhtnqxw/7KZD
+	 QIiLJAl6OeZ1UVPhTnbpmM72QKTrjYnRo0kvgEPKGP9ZsngMSYlJh+LoSShi6zBIoMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389889;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=ylLUvmF91GaNlS0To3bwVU7JMnnD12jMgYwcvZMfHfQ=;
-	b=FnISfL6DbyQCW90+NW/e1ftOy/3sM2lRX97X1IalU6XDvOdIx6UnUSUAptffVsSXwiMe
-	 lzES81PNX6sCGC9XErvqRLTuBZiCqK4blIOVmjLs+hvznlS8CiO2AbDb1JYXMdx/gO+N/
-	 23AS1blZrT5ulg0MDQnbhsOfFdxf8HMxxDelscLk604gj4Q6z9nsZAEU6BVM9IYUeyK8i
-	 zZTVbESmxduptmJTwor2SSWpErfnAhq/3BbvktLDvrowtXLDPa4ABQwQ8ZNAykO6enqN1
-	 4Q1Tp844lyrmteEzIm7B8eVQYvAsxGu4Ly9hjCuiCrULkAhEQW+D2vp1JjouA6sdSwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390306;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
+	b=ffBmjwqZ1qYl8Hl0cwdeAe3gUm7RetYl4rebEYA3CMx5ZxmAlBsOXJCV6hFwAOEu4VKS
+	 EPufVvJmUmhVNw5X6906/MYiGwop5LKPVBaI0OK+6jTKBX7ugP+UIZnJzAz7tWqL50Q0y
+	 mJuEJmHY0NOhmj2MTaerfJChea8/3N+ctSfoHyA6IkeS40mvKl3aVTmxNnigB3Ser1pgh
+	 J4xd3Dir24Ocfd3fjIfqCMaby9sO/nTIQb2yojAY3Wh0D9q5ViHWA/5ll0Xj+w+VTdtbI
+	 58T7HXNhZsZKT01JL5nz0699dVyOJjGXCel3EgMVjSZmXx8EbaADqu0m2Od3HCVC86A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=grBxEVJl;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YaniupK1;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="H8cyA/oT";
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 767A5606A32F
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 13:11:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 767A5606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BD3A606A332
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 13:18:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BD3A606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=grBxEVJl;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YaniupK1
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BIfH22471656
-	for <linux-pm@vger.kernel.org>; Fri, 4 Dec 2026 13:11:27 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	ylLUvmF91GaNlS0To3bwVU7JMnnD12jMgYwcvZMfHfQ=; b=grBxEVJlIdJoIKxI
-	oIjTawiNfZToBJxCl5fHQFGZdLRzQt+hFqoPhHkWzIqztRObra6eSmGTUBmii6t3
-	pX14IBeIK0Kp+LH+PkKnpxBVDXd2ilJ+dn3t84cshY7Idb2T9GoLTRv4b0h7sF4i
-	OEb/TtDRhYSJqYcIHpeA/xSYros9H1Aah17rcijjpko4iZklsMAeNcJ3GJIhv4TS
-	7g965tTCMyfroeWB74fFNIYmmiCHi6HKml83d8pvH+dpcwCA610KEw1XE/ETS2pV
-	DfRHhrDDpRmtKWiHhK/Q4i4voFY8V0e4L21zSzjsTe6TNinQ6plcWluu3Bwzgjl6
-	oz1ksg==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7xse4q-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 13:11:27 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b4232374d6so1117042a91.2
-        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 05:11:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H8cyA/oT
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-386ab9ab619so1491860eec.1
+        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 05:18:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796389886; x=1796994686; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ylLUvmF91GaNlS0To3bwVU7JMnnD12jMgYwcvZMfHfQ=;
-        b=YaniupK1mYMwwjQtHBvsUef73avd4aGTx5vpBLlMdM0y244z43ZbT7LIgMtY37Ze4q
-         NCPMlIJs5G+CTFSsg/NkXxUfeqKfxIUDmKxbcMn86aYX6lbYI5vOSrkLXYRObKfllAsh
-         RaVb6e+7iJXEoVN4BPU82JsFeR4Dgq8jzw/nR5ppMmHVRRUQWpvS6l8CRPkqCVf4Rc73
-         37xtysEr7fgrwLHX6cGoeKgkcGsVXM65s0anuGUXhlwUJkF4NfPosZOpe5jmquAgrnwe
-         1AEecVpv+Xjj0/5PCmlNGRyAdjq123qB9oc7UJ+uyWuxGKRopxWi3SFlcKpp52PVb1LB
-         3vyw==
+        d=gmail.com; s=20260707; t=1796390305; x=1796995105; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
+        b=H8cyA/oTRvWnA5Dvvo3slNbHvdHCkxUS4u/bvMoQNw9GDJHAi9HcTLh3fn+v27OuC4
+         W/+HAY2qCbkmG0nMAI7gpdewOcdElLzg6fW1beyUOpxurADSP9Vz4IPvC5+1/MfJcJrS
+         bLQTdpun2FwTcO0FzAsg3Z4xQL7ikFAaDazvRAnD8BDtAwFVB7F+5/G0CfFXDLIsNqn7
+         ocSA2VYetB0c2FX/i3K6vpZC4hyLpIBbupdmCQ8zdFwp4IcaBUN5BMMcJmqjU3RjMT54
+         V8wnkiX1EB93qdjQiStihO8Ul2csIKixtNWQAFqTHQ/+599ky4250g0AJ6RTN1hPLciz
+         sxng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796389886; x=1796994686;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796390305; x=1796995105;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ylLUvmF91GaNlS0To3bwVU7JMnnD12jMgYwcvZMfHfQ=;
-        b=bMyenNy83dyLQo/5XnO5qLbHQ/G+w9hOX3ldsTmE2S33Y53Emda+B3yr8kv3BJh35f
-         EGMWWCr9wsWAwixTD2x4F17AhW8wWzGyONoWXxntS+0VWxaSZ1GINiH8OsohF22VFH65
-         YfPej3XbKGHqN7T0v1WoB+tEIvRgU/LBJHwSjaPQV3u6YnxlLrbsg6u+Ydk03u6JOgqW
-         OoaJUvoDB36UUCqNnSnF7Rwr0lJiN2i9pRRM/RoOXYPshiHSjexe0YEl8Qa0Rov3e2zC
-         X4zjEtRC2Fnq3rkeK0bSMUP4TO8g3Z33/kugKkZq1xaF8ydUhH64U58M9T8PolHNlBBN
-         aTZA==
-X-Gm-Message-State: AB4q+uFPiyeDTw4e/690921tAretwcE9X+0db/7RE+HCbd4t+N+JZzzJ
-	Lw1832cKE+19UQ724raGEql+UD4YKY97iAYThOFPCalyz53f8mc6Vmh0SdzxwMj6ksDb2H6Wktc
-	Oc6ep0msMHFRIrgIevD5G2aJj73kgZ11PH7DsDvTChDn/K4j4VnuJY4vJO8c88Q==
-X-Gm-Gg: AZFdTZdLu8aLham9KQaJCAG4riHMqyOZ98OMxg2LGTmjj1CHb/pGca5YAFyJPMTc4xu
-	BqKuATnYS6Gw6O8sQ+Tyaj0IAsinIdR9INSjmlgn3deLmZPDJrQjvgcvi27mOVuX094caa8rcX/
-	PXpr33uMyRvd6Zd8HjxnCadIYDpJXw1bUD7/5ILQiTQDBSs1YUYWHX6nkGUL+dCjydf5HyPbybX
-	7znorZx3y4XL1SCkTvv1r76oObA2ywWbZygVWSJ/JuMMwcqfIFGkBKFlwJbfa+aOYlbWUr+8zBh
-	4BtNaT1b3KVAwpOtyWz4n0IO/mPl+jHZ3wvQ5XwEE42jEhSRuEqY7sB2pNvcKh6BEXS1kHGzAB1
-	N2aLVEGSg3vNWiCDabK/A6FOKXQm9xYWFzs2UjCjHw7LPzumJSJHPaj4T+18jP/f/6+jw66EeEN
-	grt0hhg3tZoSC/LcAA4VlCIqzbJoICByTcZS7f6AR5rHo=
-X-Received: by 2002:a17:90b:5603:b0:3ac:80de:44e8 with SMTP id 98e67ed59e1d1-3b5e0684b5cmr1903004a91.43.1796389886087;
-        Fri, 04 Dec 2026 05:11:26 -0800 (PST)
-X-Received: by 2002:a17:90b:5603:b0:3ac:80de:44e8 with SMTP id 98e67ed59e1d1-3b5e0684b5cmr1902957a91.43.1796389885621;
-        Fri, 04 Dec 2026 05:11:25 -0800 (PST)
-Received: from [10.133.33.37] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5e2569e3esm2795217a91.7.2026.12.04.05.11.19
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 05:11:25 -0800 (PST)
-Message-ID: <e8a8f1b0-dc3b-4ec5-bf38-c65b0e79e8c7@oss.qualcomm.com>
-Date: Fri, 4 Dec 2026 21:11:17 +0800
+        bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
+        b=UdmT7YaNyFBhYELR//HhRDug/uTdRST1Xr3s0xpDwVbBe9XTTI4aG9FqcD+gH7dCIi
+         tnaeNxU8i9/m4kq85gWd/HjApvHFzf41bwxtEsD5EA61xH6GNVa0ptUtArGUPkPohIMN
+         +0vnr5c+g3wJpqFturNhno6JREwGIbemsl4yf3kXdYleDMfwuZ3vnwgnV+KsdF2sDDeO
+         hiYbNv/YixHH7wAqNJ19JReoeuFfk/ZVv2P7fwKHgyNsh2zott491whEBhjp8461VL7N
+         3T323sp9R1OOXFdAJLOs0dfg2K9FVpGEfvvkVFs4TfkuZ/It4g+GxzXX3mThFYUSx7GO
+         QGTg==
+X-Forwarded-Encrypted: i=1; AL+hErEgMPpZX88DHP1xLPY8Lrwo0tdaQFNtq0YyBHNW2+W/HkLXu+h/ikffypD8ktYNp7BHx/UJt9BRJA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH7Aamz56Zhb4u83bx8NgLrC7xUk6X8DZiZUGqsMQ/WeGXnDvvf
+	hI9rqnnU1a4MjSolDlU3CSkB/K4FoFgpzBpcPM8xmzkbYwubTCbg8JA=
+X-Gm-Gg: AZFdTZfcGYgPfRTnevirbN3sZXHK+cZ+xIXGdAt+dbyO7XDOI7W7fPXQtMggqWAsWQV
+	x17oXW70cwqytsLPVkOXmRvork0Pj3i0ZZTuG2NCVLCeoZryKZsK8dn19shl3vvhHyv+w2jm70y
+	zWE9KI5ccoRtccX2Ww00euy0jUakwmn66yTEyT7xI9jWu4P/VUwjU4+8cwa8CqemASaqNQRE/WY
+	vJyBjcVkDNGg+C/YrCRNG1KM/lpjVNaqfYG0ECVL5oCHddSU5TSmiMAPwTDMCw/tBVUIrVyBm31
+	2bG9DSJtUUAA03ACxjWTA+n4M/fKJ6SJ/hpENKqI6jixL9B+Lmhw/1eHwsy4CRTLpYzJsjbVdr8
+	NQo3Xq+P2VKrZVGbZf5iBFOInkpJRkrMcKOcuG/+CEi7BTWeFV9DfB8VE3MTo2PVc8MjCf1ktLE
+	eMKVOAaVxGsP7iMRG2UCJdvzhAYaryK+73ykHtV3ZCSaNV+nahxjhsytO//EiJBM5zyFqxjBk4V
+	rXUgFLe7mJoJFbjkBVObmjt+BnjgYN2HRccG9B8m/UAUZBL+P/eTVm+TZKmeik+hj6SJx1pd+IZ
+	MNG3d+eMuEhrt/yhnptTYDBHp8l7gagb9lv8ansaQteBkeN+kigewvsEGzh4RQ==
+X-Received: by 2002:a05:7301:d819:b0:36a:31b2:8643 with SMTP id 5a478bee46e88-38752173510mr2046130eec.38.1796390305127;
+        Fri, 04 Dec 2026 05:18:25 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.18.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 05:18:24 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: 
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev,
+	platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: [PATCH 00/14] Add macsmc support for Intel Macs, replacing applesmc
+Date: Fri,  4 Dec 2026 08:12:40 -0500
+Message-ID: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -114,78 +145,117 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] rust: cpufreq: Add `Send` and `Sync` bounds for
- `Driver::PData`
-To: Priya Bala Govindasamy <pgovind2@uci.edu>, rafael@kernel.org,
-        viresh.kumar@linaro.org, ojeda@kernel.org, boqun@kernel.org,
-        gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org,
-        a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu,
-        dakr@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org,
-        acourbot@nvidia.com, work@onurozkan.dev, nm@ti.com, sboyd@kernel.org
-Cc: linux-pm@vger.kernel.org, rust-for-linux@vger.kernel.org, ardalan@uci.edu,
-        zhiyunq@cs.ucr.edu, dzueck@uci.edu,
-        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-References: <20261204010823.10596-1-pgovind2@uci.edu>
-Content-Language: en-US
-From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-In-Reply-To: <20261204010823.10596-1-pgovind2@uci.edu>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=Jv1kP84C c=1 sm=1 tr=0 ts=6b12bbff cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=jhONT5jv93BO3eYAVi4A:9 a=QEXdDO2ut3YA:10
- a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-ORIG-GUID: pmUF7s3XwG-zcZjKFjBik_89Qbj2szno
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1MiBTYWx0ZWRfXzQkUaAV0FMhc
- ILZQhR5SLs8a4n6V2rOu2BOityhm6Wnf/qDQvq7trWSnaviTdrrag6hS+KBHPev1axGTgZcJpdm
- UBQXwLOe0AJrzBgMNGBTinI+tB/rhoQtCi/fhUjHrhiO5RpJI3QKjVLZZe4pn5MZ7yKJMWslruL
- 4MoXco/UIzyUm//I5vdgYaBMNBzeQOMA3lYWOI0SdgzZf5DPePQzF4tL/mzinWlgPI4CIeO6wrn
- d/rz6YVz+9+4nnyuxuu4fOZjRCPIEgpEFZjrlDFKLr+ZdNz4Bp/JnqKcxGlhxAPQld3O3vUL9ck
- CSgMdqtURGNxQGwcua4/dgNgeSRJ2FWQjXQNID7Klx0YBzO/y60j2YG5SB9v2I3Gh6UAAb8fk39
- +74synC5JIk5JgOJGqSI4Ay3E7J+GlgN+i+snBnVRXaUouJ5qc0VPUtrOesBJEjsnYLplgzw3VN
- td/ONphlh7wp+kfu3+g==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1MiBTYWx0ZWRfX0N4e34Y7wsno
- LToROxAystU0DRH9EsJ8NF1QuBRXlQ5MJxKPgHmPy7T3oyYKjZ0eUI6ct4zEl6OKBBdag3KMOxg
- o6/tcvsT2CadAev/H0SD8Xr8XCFBmNY=
-X-Proofpoint-GUID: pmUF7s3XwG-zcZjKFjBik_89Qbj2szno
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 spamscore=0 impostorscore=0 adultscore=0
- malwarescore=0 clxscore=1015 priorityscore=1501 bulkscore=0
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040052
+Content-Transfer-Encoding: 8bit
 
-On 12/4/2026 9:08 AM, Priya Bala Govindasamy wrote:
-> `Driver::PData` is required to implement `ForeignOwnable`, but
-> currently is not required to implement `Send` and `Sync`. Driver
-> callbacks can obtain shared references to `PData` via Policy::data()
-> and these callbacks could occur concurrently on different threads.
-> Additionally, `PData` can be moved across threads through `init_callback`
-> and `exit_callback` which transfer ownership to and from the C cpufreq
-> core. Therefore, `PData`, a type which may not implement `Send` or `Sync`,
-> could be accessed from different threads.
-> 
-> This is a soundness issue and no known failure is currently
-> triggered by any in-tree users.
-> 
-> Fix this by requiring that `Driver::PData` implement `Send` and `Sync`.
-> Additionally, for rcpufreq_dt, remove the unused `CpumaskVar` and implement
-> `Send` and `Sync` for `FreqTable`.
-> 
-> Fixes: 6ebdd7c93177 ("rust: cpufreq: Extend abstractions for policy and driver ops")
-> Reported-by: Dylan Zueck <dzueck@uci.edu>
-> Signed-off-by: Priya Bala Govindasamy <pgovind2@uci.edu>
+applesmc is very old, and all of its code is lumped into one
+driver. Fan control, sensors, the light sensor, the motion
+sensor and the keyboard backlight in a single file
+with its own way of talking to the SMC. It is hard to extend
+and to support new machines.
 
-Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+This series adds Intel Mac support to the macsmc drivers that
+were written for Apple Silicon (the Asahi implementation).
+The SMC works the same way on both platforms, so we share a
+lot of code with Asahi. Only the way of talking to the SMC
+differs.
+
+To make that work, patch 1 splits the macsmc driver into a
+common core and a backend. The existing RTKit code moves into
+its own backend. Patch 2 adds an ACPI backend for Intel Macs
+with I/O port, MMIO and interrupt support. After that, each
+function gets its own small driver using the standard kernel
+interfaces (hwmon, IIO, LEDs, power supply, RTC, watchdog),
+instead of one large driver doing everything.
+
+On Intel Macs these drivers replace applesmc (hwmon, light
+sensor, motion sensor and keyboard backlight) and acpi-sbs
+(battery and adapter). They are mutually exclusive with the
+drivers they replace, so only one is used at a time.
+
+The series is organised as follows:
+
+  1      Split macsmc into a core and backends
+  2      ACPI backend for Intel Macs
+  3-6    New drivers: watchdog, IIO light and accelerometer,
+         keyboard backlight LED
+  7-9    RTC support for T2 Macs, a T2 detection flag, and
+         disabling the broken ACPI RTCs
+  10-11  Power supply support, replacing acpi-sbs
+  12-13  hwmon support for Intel Macs
+  14     ioctl for userspace access to SMC keys
 
 
+Tested-on: MacBookPro16,1 , iMac20,1 , MacBookAir4,2 , MacBookPro12,1 ,
+MacBookPro15,1, MacBookPro9,2, MacBookAir5,2.
+
+Atharva Tiwari (14):
+  treewide: Add backend for macsmc
+  platform/x86: add backend for macsmc in intel macs
+  watchdog: add driver for apple smc
+  iio/light: add new driver for macsmc
+  iio/accel: add driver for apple SMS
+  leds: add support for macsmc kbl
+  rtc: add support for x86 macs in macsmc-rtc
+  treewide: Add a flag to detect the Apple T2 chip
+  treewide: disable other rtc's in t2 macs
+  power/supply: add support for x86 macs in macsmc-power
+  acpi: disable battery and adapter for x86 apple machines
+  hwmon/macsmc: add more types
+  hwmon: add support for x86 macs in macsmc-hwmon
+  mfd/macsmc: add ioctl to access smc keys
+
+ MAINTAINERS                                   |    2 +-
+ arch/x86/kernel/quirks.c                      |   37 +
+ arch/x86/kernel/rtc.c                         |    5 +
+ drivers/acpi/acpi_tad.c                       |    5 +
+ drivers/acpi/sbs.c                            |    5 +-
+ drivers/acpi/x86/utils.c                      |    5 +
+ drivers/gpio/Kconfig                          |    2 +-
+ drivers/gpio/gpio-macsmc.c                    |   13 +-
+ drivers/hwmon/Kconfig                         |    7 +-
+ drivers/hwmon/macsmc-hwmon.c                  | 1152 ++++++++++++++++-
+ drivers/iio/accel/Kconfig                     |   10 +
+ drivers/iio/accel/Makefile                    |    1 +
+ drivers/iio/accel/macsmc-accel.c              |  260 ++++
+ drivers/iio/light/Kconfig                     |   11 +
+ drivers/iio/light/Makefile                    |    1 +
+ drivers/iio/light/macsmc-light.c              |  209 +++
+ drivers/leds/Kconfig                          |   11 +
+ drivers/leds/Makefile                         |    1 +
+ drivers/leds/leds-macsmc.c                    |   91 ++
+ drivers/mfd/Kconfig                           |   15 +-
+ drivers/mfd/Makefile                          |    2 +-
+ drivers/mfd/macsmc-core.c                     |  347 +++++
+ drivers/platform/x86/Kconfig                  |   10 +
+ drivers/platform/x86/Makefile                 |    1 +
+ drivers/platform/x86/macsmc-acpi.c            |  695 ++++++++++
+ drivers/power/reset/Kconfig                   |    2 +-
+ drivers/power/supply/Kconfig                  |    2 +-
+ drivers/power/supply/macsmc-power.c           |  803 +++++++++---
+ drivers/rtc/Kconfig                           |    2 +-
+ drivers/rtc/rtc-cmos.c                        |    5 +
+ drivers/rtc/rtc-macsmc.c                      |  132 +-
+ drivers/soc/apple/Kconfig                     |   14 +
+ drivers/soc/apple/Makefile                    |    2 +
+ .../macsmc.c => soc/apple/macsmc-rtkit.c}     |  185 ++-
+ drivers/watchdog/Kconfig                      |   11 +
+ drivers/watchdog/Makefile                     |    1 +
+ drivers/watchdog/macsmc_wdt.c                 |  158 +++
+ include/linux/mfd/macsmc.h                    |  153 +--
+ include/linux/platform_data/x86/apple.h       |    5 +
+ include/uapi/linux/macsmc.h                   |  119 ++
+ .../platform_certs/keyring_handler.h          |    8 -
+ security/integrity/platform_certs/load_uefi.c |   38 +-
+ 42 files changed, 4090 insertions(+), 448 deletions(-)
+ create mode 100644 drivers/iio/accel/macsmc-accel.c
+ create mode 100644 drivers/iio/light/macsmc-light.c
+ create mode 100644 drivers/leds/leds-macsmc.c
+ create mode 100644 drivers/mfd/macsmc-core.c
+ create mode 100644 drivers/platform/x86/macsmc-acpi.c
+ rename drivers/{mfd/macsmc.c => soc/apple/macsmc-rtkit.c} (70%)
+ create mode 100644 drivers/watchdog/macsmc_wdt.c
+ create mode 100644 include/uapi/linux/macsmc.h
 
 -- 
-Thx and BRs,
-Zhongqiu Han
+2.55.0
+
