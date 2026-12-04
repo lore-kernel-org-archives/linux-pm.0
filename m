@@ -1,99 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796368547;
-	b=GySS+h0FkY9KyOEZF6EOVndD83UASojb00nJbQ+EL4pIfEMCMP+uE9Rv9X24kbR823BL
-	 9lgoSTTbLdGsrxnyH7QmMcS+SVF2nBBjdXQkVGpK6SYJnQSkcdPRXUcU/MZm0tlE4CAS8
-	 3gO3HDiWmtrSUPuLRW8jn+Ps/8YYnEKgAuHF2lyYqwwvSf10o5rnncXywKRZFN3cqMeYb
-	 FDTazuVfEj1hMkGPL9bEJHLEw8tWhzW6JmL1OfL+aDEvw9gfaBsJbBDgh75Z0iqSFpDB9
-	 3gI0h+/D+kLzHDSaFFFUKzBUx7iP/BJWI5wLLqGgQjP1skexoADQpPJfGXoIHl15ffg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796368547;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=vD9J/b8fpWBtgQ3J9/xOr2318OyrLmkq918PvQF2IjU=;
-	b=gpduaQb61oMfynFEp4MM9w+2H0A8bAj7Gbg9gVd3tPK0rFy0zUXDdGw6x8eCf/yUQJiK
-	 TPxGllpAnDle+rz0S2Pn2bFNz8NXXfhifmdFl3UXJhJJ0hj60r43dAPvUldATZ/SPsaQx
-	 xohgVrpNpvztwN6vIzPvR7nWMvYQuQJIY7Va1ijN7MIAGp0a+DTIEKTOkhwoBQP8xC3RG
-	 GcGb57UACz4zADeNy1dQGOCbS8amh6FyEkueFN3orCCVZqkqMTy7tGatLNkXGJV6kmOwW
-	 ZN+ecJ4CWWOjUsEQpOb+Quwp1OEfUh3nqNEAizrJ1xVW1MkcsIY1ZPIJCFiaFk0tMTg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="zMiV/oP4";
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.123
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796368658;
+	b=IdmUP42crUD0K0hp/VsgAmLH30gQNa8qzxxDFmYhn5vw9pnqDMrYkKxITS+RI/40TiqE
+	 WPftAJ29fJ0oqtwthE4NyoroCb76a4qjpDDP63Q1XdetS+qABu8VcBoxawNjb0OI4QU+9
+	 dCgIkk1Kqdu8bgjq6IcvRhKef0devW8BCvvLq1qb+/VSvWJ+2OuXeRkrsKIHIPPcTLnRq
+	 Zvet7h0YHhj6bmIvVla1TPUveVLIkggG5MeUpm3m8oQeEgp2arR6jB4rT2QHc3N2/si07
+	 guTtlhVwihEdP+F4w/B7swlBziwLyhY6RCEVR1LUXAzOzVjzryctYwB4oqrTtdx3Shw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796368658;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=JqBdnPfEafr/GmGY6IWNcO/duuOgmdUUrqJ4YfyE6N8=;
+	b=iZ7CvAXmnKqlZdIIDfHZ2VZb1ocKUSALvMnWlpqclOtV4bIt9JyxAW7UZ4dTagZs0tNw
+	 zR0HsY6Dm9RVLFztncQisObGB6IAHpV4lT+SJBH1tE3nNctR346+PcOKJBLYFhb/EGKn0
+	 A0ey03YUTVT8hrqC4KNpEZCCP7zedVMdy5H+cjDvSmP4Z+iXRWbEfDnhNK83V4rHz3ySc
+	 dlhqUF2wADurxe88Yf7fsGJQ81A0hXcSntOt3bK8ae3rHfydbZ2qtjY+GVtYJRiKrKLF+
+	 RiDDIshlxbyLKSchuZNypfXa9+PkenjJMf7N5mlL/CGpjCu4383KHshpRQT/7V0+aFA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=yWxM1eJx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.123
+Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023123.outbound.protection.outlook.com [52.101.127.123])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30D07606A322
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 07:15:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30D07606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAEC1606A322;
+	Fri,  4 Dec 2026 07:17:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAEC1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zMiV/oP4
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38190551625so532472eec.1
-        for <linux-pm@vger.kernel.org>; Thu, 03 Dec 2026 23:15:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796368546; x=1796973346; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vD9J/b8fpWBtgQ3J9/xOr2318OyrLmkq918PvQF2IjU=;
-        b=zMiV/oP4/v6h7S1iaEMJrWvIIGLDHdSPnAjNJKmooA80kwE3uM9iGltgEady8XUskt
-         MvZIVmILZ8I+o222f6a5otL11XRTvsSNcntt7+bICSQq5bUvgsGqH3I09rhqe+42bPtT
-         S4D/l049fmKpfiERyOrs1JVXbA9jwyETUbhbXojvhkMTvbt6GNcUfS5ViIqZbHg2S57b
-         1lZwbY6/T6slNWA6ox1kIrJ1oANKquGCjo1d/0zaZFFjUvdOBGO7itWxiFZ9vVBlAP8b
-         6RuUGQlAQ0j9PZxgmdzOqTjY4GUPv8wdPWpZxc9xtKGvr4fYPjY/8jtZCVbgf5Pnw2PN
-         x0MA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796368546; x=1796973346;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vD9J/b8fpWBtgQ3J9/xOr2318OyrLmkq918PvQF2IjU=;
-        b=jUkeKT/QgX00mq07NmsK0I+VHq5Ok3NoiFJPA7KT3l/xSt8y+7vFKfknoJ2tMj0xC7
-         sVeUl4z9Tvpso1WcbHzwDgg6yQpFmoLyECMXfE9twE7W57HUdWDxpvCuZMEFnfa8bc+p
-         vBq1jSzbbfgiJ/yY02gvRWqKMfMDvaJcZeQSD8r9MVNXyfWQ0hAt9Oyh5+PPsfSFsni0
-         PkoGKEjhR38fYDiMdK7iNqnhJZRFKB0JNTmaRSCyV7tVwS/HoEWhPAaru0qbmk3giCFF
-         Gq1Zi+FuV0BwYuvYZIZ3cpHquooIYoR7xqy4AD/X5Kri0+Ww0CVcs+ys7H/aBPiad9Ne
-         GBdA==
-X-Forwarded-Encrypted: i=1; AL+hErElZ0YcsUtBVTeSAqyaNdtjFKlRb0fpW/RrxplUrOjthpy4WrPBDWNVYUiC+D7kN0c0K809gTQdTQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/t5ANE99R1En4zlqBNDl4mGBUrBL6j4oLRppWBi381dpjfyIOx
-	5T+T2nAhDNbbyECHbqsmVrPK2w4p356EsITvjNMClP8xKpruMbHGBAeW
-X-Gm-Gg: AZFdTZeOubFY1TPnZGFaJAyEKJWuE4N2lCER76WMOjASPdd3Axegi6jxkhQ2PyEb3xA
-	OypPPv4ej+mzyLSFNAmJZVZyaZ4cQVz34Frm9Ew5zx6J1ipPNcmY4O2Tsb7aTfth7DHFucvMNbJ
-	k9VXc1yXNhDkkul97RUfi1CEE7XMZFlrhB/qwXB2MLb/nP4D0W09IR/hPOZ3t4Kab4ml7vuNz6x
-	QZb+A6C7eD/b6/xnNmDO4X/pFYiYCXxgEuR/KcU6+ibH/7m56Rg8ptKVVzrNtm0F1t40HsOncH7
-	X5CM6UWSEYTj3ktujqoToydfaquTu44FdeChSHg1TESeQ3H9zavqFje/UpOSB3A25fpy84QnhXk
-	Qvk1QXKxIhUzU1lnrHxmHVb5In+YXcBhcoSRjZRNskJ6ETonDwOamfSz3zHXlnoc99mCG9h3r4w
-	HJ06yoAPrkGBLZrYcrwx2zg0XDrdqNIxD8omAcmZ6HOLFN/cc0/N6w3TqYfQGMggVFuoc3KF2Pz
-	KdbiZQ+pw6oEYNjqqQp93J3YEj5Ict1oPZnFUQxNjVdNNBPdXBWp0FFLdV4GwMJItFz538iCQgx
-	+BJYJq4DuFp94mL7/iOtNCZ45/4iyNj9Bw==
-X-Received: by 2002:a05:7301:fe94:b0:36f:551:2bd5 with SMTP id 5a478bee46e88-387521ec3b9mr1290780eec.32.1796368546044;
-        Thu, 03 Dec 2026 23:15:46 -0800 (PST)
-Received: from fedora ([2409:40e3:543c:415:b336:a754:40be:beaa])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c17a3sm6048703eec.11.2026.12.03.23.15.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 23:15:45 -0800 (PST)
-From: Farrukh Seyer Hasan <farrukh13hasan31@gmail.com>
-To: Mario Limonciello <mario.limonciello@amd.com>
-Cc: Huang Rui <ray.huang@amd.com>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Perry Yuan <perry.yuan@amd.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Farrukh Seyer Hasan <farrukh13hasan31@gmail.com>
-Subject: Re: [PATCH] cpufreq/amd-pstate: Do not cache bios_min_perf from populated CPPC_REQ
-Date: Fri,  4 Dec 2026 12:45:30 +0530
-Message-ID: <20261204071530.21240-1-farrukh13hasan31@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <1fbd5718-11db-42f0-89e2-6255afc3c5f4@amd.com>
-References: <20261203130758.38506-1-farrukh13hasan31@gmail.com> <1fbd5718-11db-42f0-89e2-6255afc3c5f4@amd.com>
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=yWxM1eJx
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jQIYYFDfQO2NbDuH+onvgs+NHTTJ9QwlGU+F6eH7J8LAYDlPKxLHRB/wgqqWt9JgDxeUd7MCoQo887tC0c91nPJpQ6j68//L3KHH9HmXr+rBogBNuullWkGdOdHqVh7gB3U5SriqZ56AGKFMBW6QTY0GrsZF/yLj+u/0zqFc/rKqHxK1m+pQ8lRzmg/bJSP0dC7L/SeDmi/nKeigzsMY6rDuFQa2Eb2q3EcZnib8jxrIQxeoZzyzNmjuGxmm95F8AQvFhw0tiTgZw4wdZJZCzS9jOaeGcPhiFvaFh34xmisLEpjmEahtZUvBWCX5LbH27g9u/o2+hzkuW5JoCYEr1A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=JqBdnPfEafr/GmGY6IWNcO/duuOgmdUUrqJ4YfyE6N8=;
+ b=j2ioVTYzYkCk9fZn9oM5gSXoNelc3x2q8e4D2lBQagrvKbFkXJ+KmWPd6OWMcm113DAjluDbgwNEDcsyJOYAxXjQKIhsLNNyv6mbQR8kMhuhQbAJ1p2+6ac9QmCMnI6yaCXgqU+yeR1esi+WprmjdQuSVD27BW1Z78ELRmcRr2M4oBAERCtBaxxOcXJhnCREUWCg0dgfa+HpMGl2gm7f4iDvdVhr2jY8lEpCVHGIPOdC9jNZ39CbYraf7D/cxagJFGb9tzwMNFcIV1wS3fhq8ma3AUyHhnPdbKe82aQo48IC3ArALI57b07l+GWwC4u6aldc9A9bFprVVGbxOU4qgg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=JqBdnPfEafr/GmGY6IWNcO/duuOgmdUUrqJ4YfyE6N8=;
+ b=yWxM1eJx2jDptG5T+u0UaN7lmoAfxvT9eBRkbSFshpsHpcG2d8pcwVTyaBlB+oHfsv0LwBcU92OjZ1ExtzwqJlGFLNGtmdZmgQcHPthefi8GIt2b6iQ/je8w2wY4tLbMchT2R91EzTcNQ38Jp1f6adLqpIwtrCSbeSiktXp2wdFZa/GvDYbUuks/xldKwXLDFw9X60E3kXgY4V90W6O/Afh3cOHKfxRZ9QOFypLL85cQSK3RrNFru0cD+gaiChetdI5BCrWfZ6Tv/ob5KQ9KFgMA8qqzJS5I+N0HWUOB4/7rnH/TsCAZOuW1umHMDNHXaURF1M8LI7HrDDELOXOM6g==
+Received: from KL1PR03MB5778.apcprd03.prod.outlook.com (2603:1096:820:6d::13)
+ by PS1PPF172F628C4.apcprd03.prod.outlook.com with HTTP via P2P; Fri, 4 Dec
+ 2026 07:17:34 +0000
+Received: from KL1PR03MB5778.apcprd03.prod.outlook.com
+ ([fe80::e1e:5c95:a889:828e]) by KL1PR03MB5778.apcprd03.prod.outlook.com
+ ([fe80::e1e:5c95:a889:828e%4]) with mapi id 15.21.0662.012; Fri, 4 Dec 2026
+ 07:17:34 +0000
+Message-ID: <c8b54344-cf8a-45e2-bb9c-c450ecf20af0@amlogic.com>
+Date: Fri, 4 Dec 2026 15:17:28 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] opp: Allow multiple clocks for primary clock operations
+To: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+ Viresh Kumar <viresh.kumar@linaro.org>
+Cc: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
+ Stephen Boyd <sboyd@kernel.org>, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261201-opp_core-v1-1-c43c8f010b5f@amlogic.com>
+ <aw6dn9ogupAM9n8P@vireshk-B250M-D3H>
+ <142270f1-f22c-4264-b141-6b67c3d3fc61@amlogic.com>
+ <0085e298-fe27-4e10-8e8b-0bde027df5e2@oss.qualcomm.com>
+From: Chuan Liu <chuan.liu@amlogic.com>
+In-Reply-To: <0085e298-fe27-4e10-8e8b-0bde027df5e2@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TPYP295CA0014.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:7d0:9::20) To KL1PR03MB5778.apcprd03.prod.outlook.com
+ (2603:1096:820:6d::13)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -103,62 +97,163 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: KL1PR03MB5778:EE_|PS1PPF172F628C4:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 1b56be06-c080-4f02-a6c9-b2729a25ae99
+request-id: 0836eb49-f44a-42a0-71ae-08df51d6ab05
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|366016|11063799006|4143699003|6133799003|261009223027099003|13003099007|22082099003|18002099003|10067099003|56012099006|261022105027099003|261102123227099003|261026140227099003|261028144727099003|261021121427099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	aif1tvI0nHksyoJHJkV8vbZ4GxuS1zbBJAzhBoi2bCFd8ee6SzDyzdMRTH+iFM2oikBDv1AbrloDTGctSmB58G/aTq6OkXktSZZJU9M3OiR6l+BIAqRwZRPJwoZOxSzP5Vys09YPX3J0Lh2E3zBgmgqOh8toLDuvYMIyAbrWb4YBTYt7RQ445StmbhZak2903TwYSf4B4lIV8F7cVLjIHvHbN6HKTkcoRiCQNaygDBH/ZeduPpgu+ZBrW/x7zUKa2D+TUte2Ga7I+3pz4wqhe+qHMSmcc3hA4No+XtFIzF5OhPkGUNSv2hO5Smzxkd43vCy/V0oOw3KUazZgBh/yFBHn67tnXBZmileKcSZfPjSw74pD15rbgzAaPDGF03y6+w8R04ty2t2YieU2sUWr9WLMqlZPIkfw13PUVOMkbwF/ffW35FAOKFSybx31DUlAGBNfc4HETdQ+YBsrVrxcnuwTJtJlDwKO0daXHN7+u8mIkuR6H0En0jp+cJJAlm5fRzGwDDL5CaMtp5sV2CHb4CtTWvabD0F+23nx13q38LIwcgGRUZVW77Pfq7ZZbzlEIckMiOBgoaGuyvqcMmi3CXEdZQ4hg+NBn2kqT7FPyB4bhXMVqlhMxL6AECkqXOVt
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(11063799006)(4143699003)(6133799003)(261009223027099003)(13003099007)(22082099003)(18002099003)(10067099003)(56012099006)(261022105027099003)(261102123227099003)(261026140227099003)(261028144727099003)(261021121427099003)(261026121527099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?S3Q4TFpSNCtiN0lUYjBab0RxSDV1WUJ6bVIxZCtIT2lDRU9IbXBWZklnRHBz?=
+ =?utf-8?B?bjRST1gyTEJUT0U2aFJnOEZBM3VaM0w1K0RSbjVOUnNIZ3pBMWljMVBmZk9q?=
+ =?utf-8?B?YVFkakNTRlFUZXBBbEMvWVJNN0Z6aVppMDhtcTlYRVlSMXMwRzdMRExpbVR0?=
+ =?utf-8?B?WnNINmJIcGNPTTdZR2NCMHpScGVNSTE1VGVqQ3l5TklFMElqbzZpbm9taGEw?=
+ =?utf-8?B?d1RUbXVodTV3STdrSW1jbDFMYjFHL0NURXFkb1JJM3lZVy90ZmtyQ01VY296?=
+ =?utf-8?B?TXgyTlZxR0pBWjlCRzI0azRTVU9VVFp4QkxDc2tYTUlvQlhFbXIxbWpMSEVk?=
+ =?utf-8?B?VnZoR1pILzdOeER1RGJyUEJJQUtDTk5hbElVdVFvRmNVSmZlOUJJRkdSV25P?=
+ =?utf-8?B?THJmTVdpbWtJbEdLZitFbWFMR0lFRXRiMllhd3Q5NUU0akw1cE5Cb00xR0pJ?=
+ =?utf-8?B?T1A4Vjd1ZThYNzh1bDFjWUFnTTdYSXRQR1A4QWdBZ3lKRS9FaXVDOGV1S2kx?=
+ =?utf-8?B?NitlaHVKakNWbkFyUUZJbXcxNGdHWHdOMWp6cVlXbXgzRU50TTZtajJJcFhV?=
+ =?utf-8?B?NjdPT3Y5TUdmeTdJc2RETlBUZHFTSWw2bjZ6YzJTM2Rpa3BqUDg3dUFnbUg1?=
+ =?utf-8?B?R1NUZmZxTGp2cDd1MHZWTkN3eUYxdmhHQjAvNnBRbElkNk5JSVdvdlNDa2o3?=
+ =?utf-8?B?UGphbEo0VkQzK3U4c1FrWUpWL0tXZXZOQ3ZpTGJaVlVoR05tbE5OT0hPTDJ0?=
+ =?utf-8?B?aFdpL3FsZHA5VnVDYnZBRy9jTHdkR2NnV1lNZ3ZZeGlZcm9za3BJUE9VZHRa?=
+ =?utf-8?B?R0JnaWV2SUcvczZkMW1kM004N0tmZi91aEZtcUMwMkxuTHlMZFcyaDU2ZHp1?=
+ =?utf-8?B?cGhzSEx2cHh6M2dZQURKUmUxM3Y0QlVlUHRwUkduVjBxZ1cxODlnNkxpMWxC?=
+ =?utf-8?B?ZGhXZmRINGlEZkZuRHBXNW8xRGl0Y3RBS1E2aXJKNkM4N2pBTzd3TVhDM0gv?=
+ =?utf-8?B?a3gxUWswWXpWeVdkbUh6cnM3a0R4MW4wemhVNUZBMlJWWUF6VCsrUjVoYTZo?=
+ =?utf-8?B?OExVZjNyUU1ZU1A1M0tpTFN4M3JXWGZOUytUcDIzRGdLZ09veWhkbmw5Y3Ay?=
+ =?utf-8?B?ckhtL0l6NVp4NWJ1dnNyOGowamhhRk16V2lLTDZNanIyRmNBcXhROTVvTGUz?=
+ =?utf-8?B?WXpYbC9QN0xpZGVCcU9POEJiMVNNOWcvQmcyVDh1ZkRybXdOTDBNU1EzblEz?=
+ =?utf-8?B?THlOMlAyTjV2WmZoMVVRVklvV0lDQ015K0p3WHIxZzJ2VGVhTGZDaW50TWhj?=
+ =?utf-8?B?cGFSa2ZMTkw3M29rOXdNWVR0bDZ4T3lVWDM1RXVTSDBiaUMwdU8vbGNZbmsv?=
+ =?utf-8?B?c3NqbUR0RTYyQXcwT3RpemQzMitlQXVvdjBiNGdWNnNndTJsZTAzbThyOUd4?=
+ =?utf-8?B?VkdjbUs3WUlvbjUxeERyRFp6NmJKWUxvZW00MG5VV1laUHJIdzVmWnNLYjI5?=
+ =?utf-8?B?bnluV1VsSko1d1FSL2hEQ2kwQzRqQ1dyM2tVOGorbjd3WThhNzhTcXB6cGdm?=
+ =?utf-8?B?WEZveFA0MHFiZy8zbDdPZ3JWOGFoVm9Ld2kxeU1rQzNKblcvK2g3SmRRWEJL?=
+ =?utf-8?B?Y096UmZ4b1R4UTBjOENWcDcvTlJsaFlTMytSVnAyaE1KRm51VVdUZE9PdSsy?=
+ =?utf-8?B?VWQ2UG5zVzNXckJncmora2poSWZSSHh4elU3a3dUZmdJVURab1MxUWNNd1Jo?=
+ =?utf-8?B?NWNiQmlsY2xvZkp5eU9PZzFxVmlPQ2J4dE00L3NxeHkxdUw0SkNpS0hFaGhs?=
+ =?utf-8?B?cFcySXl6bk1qUjY2QlhXNm5EYWwxcjhRNW5hM2lyUU1zUStOa2NaZDlwaFpC?=
+ =?utf-8?B?OWNrQ09xUCt6a3dieWFDRUpSRkNvM0FGenBNODRzVjdrcndQS3N5TkxIS2Zi?=
+ =?utf-8?B?ZlA3MjFoV2puOWpIdENoM0NNUWlndncwMUFhK3JMemxzZ29zak91RkhOcFo3?=
+ =?utf-8?B?TDI5KzVJcG5mZS9wWXA2ZFh0UnNKWkUxSTVhMXNIYkpVRUc4eFZnSkgybGU2?=
+ =?utf-8?B?bU93Q2cwY1FBdHNHYVVGaEJBYmlBcksvL2VXOXB5aUVReTZndmV4d092bXJk?=
+ =?utf-8?B?TWRmTzdGQ1ltZjlOOGlVcWgxVHBVUzYram9EM21lVjJhdXBGK0V5MDRtVkFo?=
+ =?utf-8?B?REZ5ZDV4cjgvMzcwSWhVTnpJbU5zRXVWZ3lXOUl5K1E4Z1pUSTZFckJFK1JU?=
+ =?utf-8?B?aU1XV0FCTjFmWEJ5TmVidjFJYndTT2FscDg0NDJiWnNrbWlhNWZIT0MzL2h2?=
+ =?utf-8?B?YWcrSGUvdWxWOThxcUZFbzVrSjExVGFXQmY2N1JYSDBJV2hXTDdBdz09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0836eb49-f44a-42a0-71ae-08df51d6ab05
+X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB5778.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 07:17:34.5978
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: jglasHZ72xRbYnHwX3IvnLM5t1SqZ+oO6HZ55Q4RoUN0ebgKM9riTwUzya6dVBF/LeRP9VNszE61czrgpMYXXA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PS1PPF172F628C4
 
-(Resending in plain text so this reaches the mailing lists.)
+Hi Zhongqiu,
 
-On 12/3/26 20:38, Mario Limonciello wrote:
-> Can you tell me more about the actual issue that reproduced this?  Did 
-> you really see a problem with warm reboots?  Or are you having a system 
-> crash?  Can you give me some reproduce steps?
+On 12/1/2026 9:50 PM, Zhongqiu Han wrote:
+> [你通常不会收到来自 zhongqiu.han@oss.qualcomm.com 的电子邮件。请访问 
+> https://aka.ms/LearnAboutSenderIdentification，以了解这一点为什么很重要]
 > 
-> My knee jerk reaction was this doesn't make sense for kexec and the 
-> shutdown sequence both are expecting this flow.  Sashiko seems to agree.
+> [ EXTERNAL EMAIL ]
 > 
-> https://sashiko.dev/#/patchset/20261203130758.38506-1-farrukh13hasan31%40gmail.com
+> On 12/1/2026 9:01 PM, Chuan Liu wrote:
+>> Hi Viresh,
+>>
+>> Thanks for your review.
+>>
+>> On 12/1/2026 6:12 PM, Viresh Kumar wrote:
+>>> [ EXTERNAL EMAIL ]
+>>>
+>>> On 01-12-26, 17:34, Chuan Liu via B4 Relay wrote:
+>>>> @@ -2376,24 +2376,24 @@ static int _opp_set_clknames(struct opp_table
+>>>> *opp_table, struct device *dev,
+>>>>        opp_table->clk_count = count;
+>>>>        opp_table->config_clks = config_clks;
+>>>>
+>>>> +     /*
+>>>> +      * We could have just dropped the "clk" field and used "clks"
+>>>> +      * everywhere. Instead we kept the "clk" field around for
+>>>> +      * following reasons:
+>>>> +      *
+>>>> +      * - avoiding clks[0] everywhere else.
+>>>> +      * - not running single clk helpers for multiple clk usecase by
+>>>> +      *   mistake.
+>>>> +      *
+>>>> +      * Since some OPP helpers still rely on the primary clock, update
+>>>> +      * the "clk" pointer to the first clock.
+>>>> +      */
+>>>> +     opp_table->clk = opp_table->clks[0];
+>>>> +
+>>>>        /* Set generic single clk set here */
+>>>>        if (count == 1) {
+>>>>                if (!opp_table->config_clks)
+>>>>                        opp_table->config_clks = _opp_config_clk_single;
+>>>> -
+>>>> -             /*
+>>>> -              * We could have just dropped the "clk" field and used
+>>>> "clks"
+>>>> -              * everywhere. Instead we kept the "clk" field around for
+>>>> -              * following reasons:
+>>>> -              *
+>>>> -              * - avoiding clks[0] everywhere else.
+>>>> -              * - not running single clk helpers for multiple clk
+>>>> usecase by
+>>>> -              *   mistake.
+>>>> -              *
+>>>> -              * Since this is single-clk case, just update the clk
+>>>> pointer
+>>>> -              * too.
+>>>> -              */
+>>>> -             opp_table->clk = opp_table->clks[0];
+>>>
+>>> Why is this change required ?
+>>
+>> OPP core uses opp_table->clk as the primary clock in several paths, e.g.:
+>>
+>>    dev_pm_opp_set_rate()
+>>      -> clk_round_rate(opp_table->clk, target_freq) [1]
+>>      -> _set_opp()
+>>         -> _find_current_opp()
+>>            -> IS_ERR(opp_table->clk) / clk_get_rate(opp_table->clk) [2]
+>>
+>> Without this hunk, ->clk stays at ERR_PTR(-ENODEV) for multi-clk tables.
+>>
+>> [1] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/
+>> tree/drivers/opp/core.c?h=v7.4-rc5#n1439
+>> [2] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/
+>> tree/drivers/opp/core.c?h=v7.4-rc5#n1245
+>>
+> 
+> If making ->clk the primary clock for multi-clk tables is acceptable,
+> the "not running single clk helpers for multiple clk usecase
+> by mistake" bullet in the comment above would be stale, and the @clk
+> kerneldoc in opp.h ("for single clock") would need an update too.
 
-Hi Mario,
+Thanks for pointing this out, this approach does seem inappropriate and 
+I will discard it.
 
-Sorry, you and Sashiko are right about v1. It breaks kexec because
-device_shutdown() -> cpufreq_suspend() -> amd_pstate_suspend() keeps
-MAX_PERF and DES_PERF non-zero, and commit 0e850278016e dropped the
-check for that reason. Please drop v1.
+> 
+> 
+> 
+> -- 
+> Thx and BRs,
+> Zhongqiu Han
 
-I had not tested a cold boot before. When I checked a clean cold boot
-(poweroff -> power on) on stock 7.3.6-200.fc44.x86_64 with
-dyndbg="file drivers/cpufreq/amd-pstate.c +p", the issue reproduced
-directly on cold boot:
+-- 
+Best regards,
+Chuan
 
-Hardware: ASUS TUF Gaming A17 FA706IC (BIOS FA706IC.302, Ryzen 7 4800H)
-There is no "Requested CPU Min frequency" option in BIOS.
-
-MSR_AMD_CPPC_CAP1 (0xC00102B0): 0xffac4218
-  lowest=24 (404791 KHz), lownonlin=66 (1113175 KHz),
-  nominal=172 (2901000 KHz), highest=255 (4300902 KHz)
-
-On cold boot, dmesg logs on all 16 CPUs show:
-  amd_pstate: Found Requested CPU Min Frequency of 4300902KHz on CPU0
-
-Under balanced (powersave governor, balance_performance EPP):
-  scaling_min_freq: 4300902
-  scaling_max_freq: 4300902
-  MSR_AMD_CPPC_REQ (0xC00102B3): 0x8000ffff (max=255 min=255 des=0 epp=0x80)
-
-Under powersave (power EPP, max capped at nominal):
-  scaling_min_freq: 2901000
-  scaling_max_freq: 2901000
-  MSR_AMD_CPPC_REQ (0xC00102B3): 0xff00acac (max=172 min=172 des=0 epp=0xff)
-
-Earlier I observed the 2901000 KHz clamped state while powersave was
-active, which made me suspect a leftover value across reboot/crash. On
-cold boot this firmware leaves MSR_AMD_CPPC_REQ at 0xffff (min=max=255),
-so after 0e850278016e, msr_init_perf() latches bios_min_perf = highest_perf.
-
-For v2, which direction would you prefer so that I can prepare and test
-the patch before sending it?
-1. Reject min_perf >= perf.highest_perf in msr_init_perf()
-   (seems least invasive to me as it avoids touching suspend/kexec for
-   lower bios_min_perf values).
-2. Restore the check on other CPPC_REQ fields in msr_init_perf() and
-   clear MAX_PERF/DES_PERF in amd_pstate_suspend()/offline.
-3. Add a DMI quirk for FA706IC.
