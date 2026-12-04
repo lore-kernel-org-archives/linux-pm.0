@@ -1,56 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796416353;
-	b=X1jmlyvZv52YPnP/GdBfyeqa7j5tKb5ArFI8Y9YajGZNPCugaznXNTovvFnQpS84KQF1
-	 hK/rVse4360XKY34cqX3WO/2NFyadQ/cahuQjNne7zQq7VonTIWn+Swr17oMRrThu3Pc6
-	 pXN1qKlHJz4DTEw2lgVHE2M/QnctcAzRY2PubH7jSsuznBhae6X/FLNmPihzssDgf7iMu
-	 so5rrvEPEqGNK01FvYMs9PyGM3BO5vLpbv4nNBY8/BrNuKx7zAVPJURSmRdw3Fcm1GZQ0
-	 XzDuLjcfiKme/wNXR6JcBDVj8I0oAnwlLi+MgjcKmckWq55jMWxjFwe9haAiS8qpw3w==
+	t=1796416455;
+	b=bQCMkMBvO2j5+BA4eoBGDCpU0IJfvi7m5E394YOnugGVzd+HUmgGjorSp8onZe7GHHO4
+	 /3RZdfZYjffbChwZsIwgVG0zx6eYWouxH1h2igMDpacr123YDP4gVdq16rMNQNsXbX9xJ
+	 sEYhF80sR674Vdp10ONAVilTQa5uqZN6It2J+o7kg6nBrM/Ek78M3w07Sb66TqgHnhM9T
+	 ZwZY2lZm22hbQbmb+0wLy/C8ifCGRgeJX+LfsLkgLagzE4tkVvS2Nq0BB1FI1J4Ly2wRg
+	 eP06BJBnUNNxh7inONedrRK/VP+YfSbxBeYmzGKHSSUSEOQUwkGvwkKK1xwaIjatYQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416353;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=4Pb6u0dbEhl4/Z8DsfBf86ehCnQQsc5sre/2GPOw6o8=;
-	b=iH93WaNUmlZL/9+HmwzZ/dHbYhzAgGuSixTigUJqAiDpxQ8SJZp/tPCyy8sixdX1F42q
-	 +K72ON6wjn0lWyN3qqitmGcQZARqLvBi3UgITsnTkHsoterHGHPxvYAxozsnSvmrnQDTM
-	 NATHmharC0jjIDPjnL9ILm2578fA3+OLm282qcuXxG5YQWOvBAKom/gWBSzbdBIOqhfXp
-	 APmkvsMxKfSN6uAyGAGrTdl+khvuydtbGw3ZB0bTUH2KivxHr4dRbLVZz4kelCmMu3MQi
-	 XVsaPoc4B2EKoSwNOp9ehv692S0+mpE1958Ttyh22spI8SI6dcziNF13F/O0bvMOkLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416455;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=X843sz6rJqFQJ8SVst8ZKbswVnUAU2mF7LnqGsAEQNk=;
+	b=zeu53mL0Ehe4s5IhsOCR9iWhXHNtsqJU3bSQbSUm1V5r+37KNCX1V2yfnolUkww1XxD6
+	 YwrA5gH28d4yMQzXtTHvA6ba3RDPcW8jqM1JhdtCUeZ7DRxcg6do0l9XG0/S7m4fchccv
+	 iGcHfHFsKkNdOxI/iDdsc7NFOGWj8ui9O3Wp6m5FjWqY1fPs24Dt1JczQIVPxXhxTfkmv
+	 yPkXaBfYjI8WAUVe3IET9Jdwg6VTyL8qnQztKkBqggXvpNbtTTxRQaDGq9eQ8AwYsjFBN
+	 N/hAXU+i11ZyLkXE7FyCYfOEE+vqH0u1pGb0ezjeoRLwjIBptOjeQirvaYSrhF7LBfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=PmNXYtIB;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UsszatWU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AEB7606A32C;
-	Fri,  4 Dec 2026 20:32:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AEB7606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B14606A32D
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 20:34:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=PmNXYtIB
-Received: from [IPV6:2a03:a780:1ab:100::816] (unknown [IPv6:2a03:a780:1ab:100::816])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id B4F845340323;
-	Fri, 04 Dec 2026 21:32:24 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1796416345;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=4Pb6u0dbEhl4/Z8DsfBf86ehCnQQsc5sre/2GPOw6o8=;
-	b=PmNXYtIBR9jR/BBwlvVEfh2/R77vfUR0mxXmW08ftHWMb/7mgg1RXm90ty87ochwfg6lXh
-	fPO+Zn64e/PQqaPQl76Xqbe5ig25BpRK+AG0j6+KgVP5o+j30P1qdSqzP3USMlEvpL8QsN
-	LZWjAMGKJjJgpbBP4uHOFvpSxGG77O8=
-Message-ID: <b7f5bcb3-9802-4f76-8247-4bdd3a90449f@ixit.cz>
-Date: Fri, 4 Dec 2026 21:32:24 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UsszatWU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ACCC1F00A1D
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 20:34:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796416455;
+	bh=X843sz6rJqFQJ8SVst8ZKbswVnUAU2mF7LnqGsAEQNk=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=UsszatWU00q46qPazA2UYWEosDInMPov3e96JziDE8TIeUu1dX4E7mx0wq5jm+kae
+	 G2fScj4iP5vBu0zLtT3uUElub/KIHu8fzdEZ82ej9keimGZ8hNSqpP6Thbqr6UzM1l
+	 sNuxdlZRgodp23CRpSkX9yooBCBuLYOXBwcRhEOUR9UufGtKNkI41G/LYkBGJ+R9TW
+	 ifaO5qMspcCR/olYeeFK/gsGXRSqgoOLWbLh0UpRXQMkAHf5JBN8DYQ8a3MBZEgSA5
+	 cboaqS7qB1oTyM6qlaLaVPraSa+9m0SXIpOrCfz4JXtLk2lWXyGazXcvAuWJLPWPEG
+	 pxRfHcyMJfyfA==
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5be4b61fd3dso1360398e87.3
+        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 12:34:15 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEkqDM1n6Wef2+FamZHbDftlxO9jhU43yNWLvMKqmjVnGJceegmLZ+dGSzzEO09abM5t5bcNWaWWg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9EzYAagESTs9+NwwZu4hd/hIo6fh39IsC1WgIjMP+FJ9Yr0Uiw
+	J7aJsCzL1PHgnWRfX28Xi+wAS2INPceEvOQWp2Cef4xKX/TMCK2YA2dmZf+WCTA9S04CUQYEHZs
+	QjPzcoCUk/XmuesfIO2h6VNsUsJZNPG8=
+X-Received: by 2002:a05:6512:1589:b0:5bf:f40e:b54 with SMTP id
+ 2adb3069b0e04-5c3861994d8mr765434e87.56.1796416453628; Fri, 04 Dec 2026
+ 12:34:13 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -60,99 +59,126 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: (subset) [PATCH 0/4] power: supply: qcom_smbx: report charger
- state changes
-To: Bjorn Andersson <andersson@kernel.org>,
- Casey Connolly <casey.connolly@linaro.org>,
- Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>,
- Abel Vesa <abelvesa@kernel.org>, Fabricio Akio <fabricioakio@gmail.com>
-Cc: Robin Snyders <robin@snyders.xyz>, phone-devel@vger.kernel.org,
- Richard Acayan <mailingradian@gmail.com>, linux-arm-msm@vger.kernel.org,
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Sebastian Reichel <sebastian.reichel@collabora.com>
-References: <20261003-qcom-smbx-chg-state-change-v1-0-fffaef446932@gmail.com>
- <179641334329.1124094.1272201683424242276.b4-ty@b4>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <179641334329.1124094.1272201683424242276.b4-ty@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261203195529.3063246-1-lee@kernel.org> <20261203195529.3063246-9-lee@kernel.org>
+In-Reply-To: <20261203195529.3063246-9-lee@kernel.org>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Fri, 4 Dec 2026 21:34:01 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0jz9ZehW9n6=x+7bY5bMuYU6iKa4uk5AwjBcqL0Q-odPg@mail.gmail.com>
+X-Gm-Features: Aa3M54pcG3iBmgjDV1MDryF1v6UuuY-QurgnTJhddsv0fud8vsmcTApyNkbJizk
+Message-ID: <CAJZ5v0jz9ZehW9n6=x+7bY5bMuYU6iKa4uk5AwjBcqL0Q-odPg@mail.gmail.com>
+Subject: Re: [PATCH 08/10] tools/thermal/tmon: Open log file with O_NOFOLLOW
+ before validating and truncating
+To: Lee Jones <lee@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, 
+	Jacob Pan <jacob.jun.pan@linux.intel.com>, Neil Horman <nhorman@tuxdriver.com>, 
+	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 04/12/2026 20:42, Bjorn Andersson wrote:
-> 
-> On Sat, 03 Oct 2026 16:45:20 -0300, Fabricio Akio wrote:
->> qcom_smbx does not handle the charger's chg-state-change interrupt, so
->> a charge completing is not notified and consumers can keep a stale
->> status. Allow the interrupt in the binding, handle it in the driver,
->> and describe it for PM660 and PMI8998.
->>
->> Tested on a Motorola Moto X4 (PM660) with the sdm660-mainline 7.2.3
->> tree: each charging-state change is notified and the battery status
->> follows. The PMI8998 patch is untested on hardware.
->>
->> [...]
-> 
-> Applied, thanks!
-> 
-> [3/4] arm64: dts: qcom: pm660: Add the charger state change interrupt
->        commit: a44322df1f9a40d42f9f9bd8a5c27e11b76838c8
-> [4/4] arm64: dts: qcom: pmi8998: Add the charger state change interrupt
->        commit: 3e4becd5b74f3078803179a0f14a9296a07a70e6
+On Thu, Dec 3, 2026 at 8:56=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
+>
+> prepare_logging() opens /var/tmp/tmon.log with fopen(..., "w+") before
+> checking lstat() for symlinks or ownership.  Because tmon runs as root
+> and fopen("w+") follows symlinks and immediately truncates the target,
+> a local attacker can clobber arbitrary files via a symlink in /var/tmp.
+>
+> Open the log file with open(..., O_RDWR | O_CREAT | O_NOFOLLOW |
+> O_CLOEXEC, 0600) without O_TRUNC, validate that the opened descriptor
+> refers to a regular file owned by the current user via fstat(), and
+> only then call ftruncate() and fdopen().
+>
+> Fixes: 951fda3d8c64 ("tmon: Check log file for common secuirty issues")
+> Closes: https://sashiko.dev/#/bug/linux-d4578ca3-42ad-4e17-b59d-fc6d213bd=
+412
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
+>  tools/thermal/tmon/tmon.c | 36 ++++++++++++++++++++++++------------
+>  1 file changed, 24 insertions(+), 12 deletions(-)
+>
+> diff --git a/tools/thermal/tmon/tmon.c b/tools/thermal/tmon/tmon.c
+> index 70a2ec50a461..701163b4a08a 100644
+> --- a/tools/thermal/tmon/tmon.c
+> +++ b/tools/thermal/tmon/tmon.c
+> @@ -8,6 +8,7 @@
+>   */
+>
+>  #include <getopt.h>
+> +#include <fcntl.h>
+>  #include <unistd.h>
+>  #include <stdio.h>
+>  #include <stdlib.h>
+> @@ -130,37 +131,48 @@ static void start_syslog(void)
+>
+>  static void prepare_logging(void)
+>  {
+> -       int i;
+> +       int i, fd;
+>         struct stat logstat;
+>
+>         if (!logging)
+>                 return;
+>         /* open local data log file */
+> -       tmon_log =3D fopen(TMON_LOG_FILE, "w+");
+> -       if (!tmon_log) {
+> +       fd =3D open(TMON_LOG_FILE, O_RDWR | O_CREAT | O_NOFOLLOW | O_CLOE=
+XEC,
+> +                 0600);
+> +       if (fd < 0) {
+>                 syslog(LOG_ERR, "failed to open log file %s\n", TMON_LOG_=
+FILE);
+>                 return;
+>         }
+>
+> -       if (lstat(TMON_LOG_FILE, &logstat) < 0) {
+> +       if (fstat(fd, &logstat) < 0) {
+>                 syslog(LOG_ERR, "Unable to stat log file %s\n", TMON_LOG_=
+FILE);
+> -               fclose(tmon_log);
+> -               tmon_log =3D NULL;
+> +               close(fd);
+>                 return;
+>         }
+>
+>         /* The log file must be a regular file owned by us */
+> -       if (S_ISLNK(logstat.st_mode)) {
+> -               syslog(LOG_ERR, "Log file is a symlink.  Will not log\n")=
+;
+> -               fclose(tmon_log);
+> -               tmon_log =3D NULL;
+> +       if (!S_ISREG(logstat.st_mode)) {
+> +               syslog(LOG_ERR, "Log file is not a regular file.  Will no=
+t log\n");
+> +               close(fd);
+>                 return;
+>         }
+>
+>         if (logstat.st_uid !=3D getuid()) {
+>                 syslog(LOG_ERR, "We don't own the log file.  Not logging\=
+n");
+> -               fclose(tmon_log);
+> -               tmon_log =3D NULL;
+> +               close(fd);
+> +               return;
+> +       }
+> +
+> +       if (ftruncate(fd, 0) < 0) {
+> +               syslog(LOG_ERR, "Unable to truncate log file %s\n", TMON_=
+LOG_FILE);
+> +               close(fd);
+> +               return;
+> +       }
+> +
+> +       tmon_log =3D fdopen(fd, "w+");
+> +       if (!tmon_log) {
+> +               syslog(LOG_ERR, "failed to open log file %s\n", TMON_LOG_=
+FILE);
+> +               close(fd);
+>                 return;
+>         }
+>
+> --
 
-Fabricio made 1/4, 2/4 Cc: stable, but DT changes seems to miss the stable tag,
-
-Since without these changes the codepaths won't get executed, I would propose 
-these for stable later, would that be reasonable?
-
-David
-
-> 
-> Best regards,
-
+Applied as 7.4-rc material, thanks!
