@@ -1,54 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.213
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796396230;
-	b=fQT6664dFtw/wmnmwMPlbTFAkGRiKtRdnSE3dSaM83xRuMX4RNkIGkrVfFAQMBzB58TQ
-	 mi+M9W5VTqomUdjcqxISH0Xfy42VIWaZsl2F3MZUVU4qoaDKImU+lC1qdYPsYcGMQrWFs
-	 WZA/kXYg34Ntiz72cMnFdPpApkHsfnxq9W90fFg0ajF9AZN/V+/kmQCKoRidyQbUI25Yl
-	 AFgdG2ojr5vU53OA3u/nbVnlq2BQVXdaC4HCVkKMY3R5GC4RlPN7cMpsqP6zNA3QDjduR
-	 3SV7OzNJk/e0B2ZM1U0rx70ODc+javyCM3O8wmWyRRi3XsbMA/hKMZbHeBSwZkGQLIQ==
+	t=1796399395;
+	b=NSG//1L+YWrjqS7KpanbRwyB6pQ/YOHf+GDrVVCSdc+UQL9daqvM+YT9sSN/W0wx7u+6
+	 A0+oykL9I9Qi3kA5FR+HAv9CJD1RISw3eTUClXLN5E++mR0eLxD/fd2/fAaq7b5tgPvex
+	 ot4s8C5Hu4C/C+p/4jWce4xLsUB2AKtRZz2R6rMcBmOH42hCNPR1U+4pWdwG69fM8tJvB
+	 e6I+UCWy349CrDWXznmni/q2+gzlamr6B7638vvVzg/dhO4LZhQ6rq4ypzQpKGVIw9jak
+	 zeWcmF9UzM4dZIo4ocjAOYV4oHG9cYCq6y+PvvHbVxrtRqeN7fw9caF8TF11uOF/y4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796396230;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=5qrttvcxnckYT6W/9+zd48NRVKEEHM3ZSzsPRiFEViA=;
-	b=kfKgq+KwjX5GhKkx1hc59BH+J9dUOhMJf7b9isQmDHG+JVc0VyeqnuLJgvr9+HyCB+2N
-	 V8b1T1HgKDugpqYvhRpp0XXmaIYAbojHnNqks2ncFt/q0PfzmWNVL2dw4NIOSVz9Hl/GJ
-	 ZPK4sSmog409XfTT+K2nFDwrVaGNwUA7LGpfpMHW+4YHdhLCSTvQ7pj/UNb5avhB+hl3Q
-	 ZN+Dgb0NeoVi77H7HFZMcde2P9xZLw3klAJfPQhE2rdIH2cvAi35AisA4gqVOtjJPGFUi
-	 hOBcLLDKmk3Icp51xLAcQixM4Auws2mAOOEb5hMBu1UuFeFxyx3Q9MJ+7JH4523PHDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399395;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=YldI8bfRHdGsW9ns0Bg2zJ/n/D78sDWp0Shn6YcDujo=;
+	b=PM7N+pr+LqnWSQw17Bz9vzHtejLuGk/niFMv+dA0Zro9dYFGtSUXgAso+I1S3dnOLlv0
+	 M499P2sW/Bvqa9om3zqrqsDaqxxr8lVASSxvP3bL3vfRdILq2yTkZiA266fhltEciP44W
+	 pJ0vy3mxQeieJAfAoNZbjxp+77EtgjvR+lzs2r8+lBmlxlrAn9rU9IrtRQipgsJFhxRr+
+	 2FhQI7iMPhbW7tBilXoCSmDAPtJCpnbZPcg9KDf8KbIDAkFSTuS4knLgPRtwW3Yaz/0kC
+	 kkEXiwmO0kLU20G7YL4L/www5FXhudD6wEAmMI1tHaAb9aWlpe75iZJo5GNJkYd4b/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="uiWnPu6/";
-	arc=none smtp.remote-ip=95.215.58.213
-Received: from mta1.migadu.com (out-213.mta1.migadu.com [95.215.58.213])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gpsw1t+p;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 680CB606A69E
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 14:57:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 680CB606A69E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6709C606A322;
+	Fri,  4 Dec 2026 15:49:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uiWnPu6/
-X-Envelope-To: linux-pm@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7wxoQOrcbYufVPrEZ3eLtNmHZ7sefa7dN5CF0Y6N3ZI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796396224; v=1; x=1797001024;
- b=uiWnPu6/p9gJ3dwbqFi7Kp3sVIi3phw+YKTpHAF5h/y1ZLv58l5NYc2vFbP4T+qux2lzjHKm
- BkQQ0cDNps0g/9uIbC/af/n36qF4szCBakxPUMwAD1RyH56iFK2o7ExTm1MiJkAdHBMFyouC3YK
- MznQDLtvD4Ph8c+Fl80Yq9pA=
-X-Envelope-To: linux-pm@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id fb8099c699a7548d;
-	Fri, 04 Dec 2026 14:57:04 +0000
-X-Mizu-Trace-ID: fb8099c699a7548d
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <185f1d2a-fdf8-44f5-95b4-148dade83930@linux.dev>
-Date: Fri, 4 Dec 2026 20:26:48 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gpsw1t+p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28F731F000C2;
+	Fri,  4 Dec 2026 15:49:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796399395;
+	bh=YldI8bfRHdGsW9ns0Bg2zJ/n/D78sDWp0Shn6YcDujo=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=Gpsw1t+pyOyDJmwz6mGzXtPwm9jBbetde6vh8ARR49DURO4W5LWZNw4oWQqKEUcvP
+	 PC1cLxfUwd3QqdvBkbG1PLJsRyjzFwy4J1OBg2Fn7irC+/vHJ5+MR6vhC7qBX9LjQC
+	 R0ZsEhuozF71Ug6Kcyfnyeeb4pbenExt7XIENAHJ/uW3zpYTVw2YKOHDMd/kmBu0DD
+	 BObacRGqwjn2qyuicf+BKYBo8yNZvBzRAdgQa02OB2fTKFdUx9ZqWOKo33I8VUEPKE
+	 XHTEpQemp1geuNAjSzgrJHqdvKj+DVBXuV41DKYzY9znM83m4uQ82WMVv1Muo0Fi6P
+	 GkLoipjIY/QSg==
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -58,84 +49,47 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple
- machines
-To: Andy Shevchenko <andriy.shevchenko@intel.com>,
- Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
- Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
- Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
- Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Sebastian Reichel <sre@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>,
- Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
- Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
- Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-12-atharvatiwarilinuxdev@gmail.com>
- <axLJYvPr8XmszLZg@ashevche-desk.local>
-Content-Language: en-US
-From: Aditya Garg <aditya.garg@linux.dev>
-In-Reply-To: <axLJYvPr8XmszLZg@ashevche-desk.local>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 2/2] regulator: pca9450: Make i2c-reset a warm reset
+ optionally
+From: Mark Brown <broonie@kernel.org>
+To: Martin Kepplinger-Novakovic <martin.kepplinger-novakovic@ginzinger.com>
+Cc: lgirdwood@gmail.com, broonie@kernel.org, robh@kernel.org, 
+ krzk+dt@kernel.org, conor+dt@kernel.org, yibin.gong@nxp.com, 
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-pm@vger.kernel.org
+In-Reply-To: <20261203145051.489939-2-martin.kepplinger-novakovic@ginzinger.com>
+References: <20261203145051.489939-1-martin.kepplinger-novakovic@ginzinger.com>
+ <20261203145051.489939-2-martin.kepplinger-novakovic@ginzinger.com>
+Date: Fri, 04 Dec 2026 15:49:50 +0000
+Message-Id: <179639939040.164407.13117646506938635829.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=866; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=hXC4IxsFDqBKyRhSaiQnJpaFbn/uLyuzooCsMQ+lh9A=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKFHsorFKbe1jzs0jtZSfT9ox1L7K0jHKctsFTfuiZGJ
+ aJoZj1DRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACay4CIjw4qurr3qy/s33+4J
+ My2rk5g2tyfon8Cj1Ce787iYNqpeUWNkeLTkW8aaJ0+uaS8oqH3fzx44YW97CNfP+Z+dvZdMEft
+ 3kRkA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
+> When resetting via i2c-reset pin, the pca9450 does a cold reset by default
+> ("Power recycle all regulators except LDO1, LDO2 and CLK_32K_OUT"). Add
+> support for doing Warm Reset ("Toggle POR_B for 20 ms") instead if needed.
 
+> +	if (of_property_read_bool(i2c->dev.of_node, "nxp,i2c-warm-reset"))
+> +		pca9450->sw_reset_cmd = SW_RST_WARM_COMMAND;
+> +	else
+> +		pca9450->sw_reset_cmd = SW_RST_COMMAND;
+> +
 
-On 04-Dec-26 07:38 PM, Andy Shevchenko wrote:
-> On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
->> When macsmc-power is enabled on an Intel Mac, skip acpi-sbs
->> and the ACPI battery and adapter drivers, since macsmc-power
->> now provides them. This avoids duplicate devices.
-> 
-> ...
-> 
->> +	if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
->> +			IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
->> +		return -ENODEV;
-> 
-> 
-> This is a hack. And it's even indented wrongly.
+This is selecting based on a DT property but we have
+/sys/kernel/reboot/mode which shows up in sys_off_data as mode which is
+intended to allow the user to choose a warm or cold reboot at runtime.
+We should pay attention to that instead of adding a DT property, if we
+have something in DT it should be specifying a default or flagging an
+issue that some of the modes don't work and shouldn't be tried.
 
-Do you have a better idea to avoid using duplicate devices?
-> 
-> ...
-> 
->> @@ -664,7 +668,6 @@ static int acpi_sbs_probe(struct platform_device *pdev)
->>  					acpi_battery_add(sbs, id);
->>  		}
->>  	}
->> -
->>  	if (!sbs->manager_present)
->>  		acpi_battery_add(sbs, 0);
-> 
-> What the heck is this?
-> 
-> ...
-> 
-> Please, read what you is about to send,
-> 
-
+-- 
+Mark Brown <broonie@kernel.org>
