@@ -1,55 +1,137 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413115;
-	b=3PbFTFRe9lEWCnki5rVCbf8KWiavJ5lzT6KOub1S4KthJzJgBrLVvhQnNyZADqbf5mMC
-	 N9kVuS9xFEjKEkoyQjQfJG9axLq6xDTC1pQ22UvH8UIH0pAFJOS6I7/JUPE9lUeULV5KD
-	 Zyft4ZOb4C5BHFmV7rdhV2j72yM1lRzMY/hsxoLlYpKw2RkZJS9jJJk1YAonCDngMI0rp
-	 GzvLI9mo8FvEAeZ/R97VDGOJyITNiRldxrekON2H0pFuxoZldrbydvx0uDks3qhVNf4ao
-	 nLHEFL4vxROF1mmhYGRsayycV3nKZqWvKES8o3HgqErG7RykW3VfA1hSeAaViYn3Wxw==
+	t=1796413312;
+	b=fRIHjqaJpRtLk8MaPvLPBm25WN3EX2LMnDWopwSneuEwQvHE8TkhJtNvSPiv0forddpI
+	 3Me+/wLMBlrgqr647W1TfLh8/NfL5ZH67qbIyruiEr8yBcUthHg6tS1/Lgc0OUWZLa8lT
+	 pWMVJmXHo0ME834vBPSTXPg6PoZku1oUS7IPzk9Puc1stLGuD56JNyoHM4Ao0NQy5rkee
+	 cqt5lZ/o0HAKBSNDvVr0chgdjZtxIXUZ1fBwuXNe6XjRQnh52nUQHlfi5ZQaIKOGFCA22
+	 Fy9+GRhN4Da/69GQQ5dnEpMXhx9jSuHgJchmqjbNgYD5RvcT2ORZD28kUMPj9YSr0kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413115;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=CctA3sTODI10avmjBWgDCu34zabX+jXKRU08h7eBi98=;
-	b=Dt0kX1g8Af7rCIoGFRwnZLl42JnrixdL33iMZOGgJ3XTQ8XNkN0zxjWruKbdBNLe8H/y
-	 XZrJSq/aYPWdgTmwvaskWyUv4sr/HL/rV/mSLX9i0X4VMM7DF8luYL7X0z84K0iZF+IWb
-	 F+CsMx1UXp1p5PsD7UbP8sHcYpQEcpbeNt7hsKYbqkD9FZk+CAqEbaBDrZ4pYt6dqehB9
-	 /U/hsk9ey8/W67F+fyiYXWfqC3boti/ms8234Q9/3S73hbksydKFKdpareRGFHm464VPR
-	 OzZxwiW0RoU3m7KQQHq3/DAg8CZo0bM2baeWGDcQCS1ryDWyrx+2IFtWsjwjPpgmODA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413312;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9htNsz4HYWT4EtAfbSPcSZWjhmwHm2qGXZMazKpuaB4=;
+	b=sY66+s+vQe7FbpLNkRN6/GlK/2nJSxd9QUz8Z7qqUWguq51eEKV5vlkw84gR8n6XXbze
+	 G/nVjwRn/dnnQdiJkJOGY+GZvfg8xJa3fkOlu3eL2dter97FbDpJTDnhnFeERJFRCn0D9
+	 HE7QnIyWDutM7CWUpDiRsttRkKlC+juC2iaD4oq5l5CO8gzO5xYSFJyfkwmXcEZLOx63o
+	 pJOMlxsERv/pQ1cxWVbLFLByY217tum8ud7jw+Co1Q7y1MmV2ff/jocQ71xHk8kZ6z8/X
+	 NTOhPl85jIzJgODdi39vw1Gqw6J2dGTJHDr34hIhn8/Gt64VU4yh1ZfdCsrQ6z+eRmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L4/Z6FE+";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kWd211ZT;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ABD5606A32C
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 19:38:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF96A60A260E
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 19:41:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF96A60A260E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4/Z6FE+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 381C11F00A12
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 19:38:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413115;
-	bh=CctA3sTODI10avmjBWgDCu34zabX+jXKRU08h7eBi98=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=L4/Z6FE+qrAArB1W+UdwYTcJDb5qvXtp+Zg9EjhJVJecbGKDdRtUeZBF2FRZLAL+l
-	 D+uuexQ7YX8X/IqhcZ/AEiZfyW3/kG6WlJkUpV5brLinZBQiTy+ElEYjmK0kaPxTu3
-	 LRiCNxPJIPjbe6XnQauQ0KvWQj9NfH1T16GyZxNmhnCGSXI/JCCkdywkoi/WuCeWSP
-	 p54rUL7HGoYPi7WQECf6Xt88qmlBWoOf85ug4XeuXSL7IqcfqE0b/rYpjTR8e8P20n
-	 jkycUgs/oyJrluzlGsCMX8BvWlqdI2ecTpyIa5lQpvpjBct0L0oL2XDhGMTaRugUqv
-	 dZKcxQVt7g88w==
-Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c102ad8420so1026728e87.1
-        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 11:38:35 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGhHtksVGvvBveitT/NlMuH4MAIKcN7nXW7JGschSiKtQGNa8eXwa9VJJpyzDj/LBpxlHane6DgBQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+wL6MYULPicmiXPPzNbyXrcLH4VBHlwsGaRpETAbrpJSaoePGI
-	23nhpV+FjLpITz1ZtjBXOTy1WZt3gRi3+AuQoM4PVPx97Bh6fGaXZoZimEIaZ/YZEpYRDi0rDLQ
-	5lNUaSKUm9NkQeFR7XTO6HQfQcWWz6As=
-X-Received: by 2002:a05:6512:2527:b0:5c0:cb8:cd61 with SMTP id
- 2adb3069b0e04-5c385ee890emr803502e87.0.1796413113553; Fri, 04 Dec 2026
- 11:38:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kWd211ZT
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38692f62b22so2632996eec.0
+        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 11:41:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796413311; x=1797018111; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9htNsz4HYWT4EtAfbSPcSZWjhmwHm2qGXZMazKpuaB4=;
+        b=kWd211ZTZNhLNH01DnxYglg3TnM1/RVqNkETtu6/WxmzSnH1KJTLczs6zbQdCnrWDg
+         jHKn30D2EBFdw3BLw3ztN9PewjAuhRAxZ65IZwOghBEdNSZEBupp8o2YFra6amXOppvI
+         2meHyPYmYmMyF0p7yPm9s+0u0YDz/OAdFHTGPn12HURKXF/B8fqZjgzCBMqj9dZtO3dG
+         AQNnaTxxdtzIAGU+8NdW21ZTelBaSL6ridBVIxRjKkssseKrQf6Mtss31Hgq/g4cmtYB
+         wiI3UPDAI+CM1Fe+BDjA5QGYF5TzHc34E7vhouL5yBLd9CsWPQ5ID7kSSHUgLv6/XyFQ
+         XdBA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796413311; x=1797018111;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9htNsz4HYWT4EtAfbSPcSZWjhmwHm2qGXZMazKpuaB4=;
+        b=dn5us8l7NMaB2r3i1K8OqkkzxgkKoQcoVUBEnLWepWjYT/xFacrQRhhoRHhGqAQcWk
+         qqc8vlCNKyAnF5dvFE3WlRk6F5unk/yr26IKFMxUKHQhOMHT+q6vW4pHWrFJaekNkTlm
+         jva4JStdCHx1yuTUGzGX3zICZu1l98o1PKz6+Jvrce2Wjp8UzWxEoZzwxU1R8uUOBJK7
+         byENAiMP8kqC1pZ0E4ATTF53RUN+JGT/GWpgMzhKybd9HxBOHypHEuM2CH0c4u3TZGx6
+         UD17WB/PTW9xrnVXb2Pzz08lksIyfc9hnxWusGud55HtM50AsmtHfti6BHIe5fJ1SYkl
+         IwWQ==
+X-Forwarded-Encrypted: i=1; AL+hErHoiuj9WFSv6DkVJ7wvGK1PzzpMn2znt6pjWqR19pm46mi0rv0QAUf0JUDu4a/gYuHWd45mDPZfKw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFWA92iMNGnj+w9KNCDZBC7OG4wlItzuctsoxzzo7FC8+6qgcbV
+	1O3YSdgYABXMJOdFJuL2pH2ZTGaxlofnMthvZE3Xql8p4eFxsgH3DIc=
+X-Gm-Gg: AZFdTZeNDqzHqTu6W830Vb4yRyIwga1LsqNkKr15kSuts9lQP8Eg1D9FHfxL43Ctf2w
+	/ijeqV28jVMhe7aMbbkDdYfCt/1FWz3wvc6YNmn8wntLwuUXJpmQnWwy9TwmTkdioES0ABFCRJP
+	/fz0gKSzXtWMKtxoXGipxjlC2hwUEeGoGuTGV+DpB+zuKr3JetjlgvfzpNhtTxjguICmo+gacdI
+	p0eqXVVCq4CGGbtWpLT9LH49p8gapOOg+6muWAjB031txvD0UPklb2iNe4uj8QTJE+4hquzRNwV
+	fNr92NI+6fbMwn3R2xFpbuex4Ejv7q6zTmH+T5c42NoYYItYed7vt+sbljllI1kdlIeC+6wX6oY
+	hxeajPqozm4GlfoIOs8gGFG/FAkTf21BqF0zRsQTyR8xqLhmiWV4b9wXHPM1JkCV2TfOD2lvwCZ
+	laqXygc/bop9o9KUXBUqvyfOZUNzP7/bXkGiSaqc5lM+YW8VkEVfJXHIwDzvzfqIRnLOC5Bj+Da
+	s8OcnVU9LkXb9EfSp5IB8+oJtCE2gDvRakgaQy0oX37uTBWeYQBj/V45u41LMCt3ooGfWbpcT0T
+	B4An4MFmPGFQUJLDxiP+TetotN603cd/2rWfj2i3UBimCk3TzCcPzBbhzlJHJQ==
+X-Received: by 2002:a05:693c:60c6:b0:387:30df:333 with SMTP id 5a478bee46e88-387521697bdmr2964192eec.11.1796413310765;
+        Fri, 04 Dec 2026 11:41:50 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd23sm10733124eec.8.2026.12.04.11.41.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 11:41:50 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: k@chaosmail.tech
+Cc: aditya.garg@linux.dev,
+	alexandre.belloni@bootlin.com,
+	andy@kernel.org,
+	asahi@lists.linux.dev,
+	atharvatiwarilinuxdev@gmail.com,
+	bhelgaas@google.com,
+	bp@alien8.de,
+	brgl@kernel.org,
+	dave.hansen@linux.intel.com,
+	dev@deq.rocks,
+	dlechner@baylibre.com,
+	dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com,
+	griffin@kroah.com,
+	hansg@kernel.org,
+	hpa@zytor.com,
+	ilpo.jarvinen@linux.intel.com,
+	j@jannau.net,
+	jarkko@kernel.org,
+	jic23@kernel.org,
+	jmorris@namei.org,
+	lee@kernel.org,
+	lenb@kernel.org,
+	linusw@kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux@roeck-us.net,
+	mfd@lists.linux.dev,
+	mingo@redhat.com,
+	neal@gompa.dev,
+	nuno.sa@analog.com,
+	paul@paul-moore.com,
+	pavel@kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	pv4k@odayny.com,
+	rafael@kernel.org,
+	roberto.sassu@huawei.com,
+	sidemantoine@gmail.com,
+	sre@kernel.org,
+	sven@kernel.org,
+	tglx@kernel.org,
+	wim@linux-watchdog.org,
+	x86@kernel.org,
+	zohar@linux.ibm.com
+Subject: Re: [PATCH 10/14] power/supply: add support for x86 macs in macsmc-power
+Date: Fri,  4 Dec 2026 14:41:35 -0500
+Message-ID: <20261204194135.2846-1-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <F379E15F-8BD2-4F94-AF34-06FA7670B238@chaosmail.tech>
+References: <F379E15F-8BD2-4F94-AF34-06FA7670B238@chaosmail.tech>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,132 +141,16 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130-pm-runtime-summary-v4-0-154a4c079ea7@kernel.org>
-In-Reply-To: <20261130-pm-runtime-summary-v4-0-154a4c079ea7@kernel.org>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 4 Dec 2026 20:38:19 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gErd+kW72Y4bobwQcjqbEr5pakzzjE5z4cYGwppNDZVw@mail.gmail.com>
-X-Gm-Features: Aa3M54pnfZ5eamCM8qGfHRd3gqrfafNJOpBziia_chqkygmU8QwAkEBCutyS66M
-Message-ID: <CAJZ5v0gErd+kW72Y4bobwQcjqbEr5pakzzjE5z4cYGwppNDZVw@mail.gmail.com>
-Subject: Re: [PATCH v4 0/2] PM: runtime: add new runtime metrics and summary
-To: Joshua Crofts <crofts@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Pavel Machek <pavel@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Danilo Krummrich <dakr@kernel.org>, 
-	Johan Hovold <johan@kernel.org>, Samuel Wu <wusamuel@google.com>, linux-pm@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 11:57=E2=80=AFAM Joshua Crofts <crofts@kernel.org> =
-wrote:
->
-> Add a new set additional PM runtime metrics to improve power management
-> debugging and reporting (these metrics may be useful to userspace utiliti=
-es
-> such as Powertop).
->
-> MOTIVATION:
-> The current implementation only measures the duration a device spends in
-> suspended or active mode, which is very limiting. We can't find out how m=
-any
-> times a device changed state or what its shortest suspend cycle was.
->
-> This overview would be useful for detecting power "thrashing" and tuning
-> autosuspend delays. Currently, sysfs only shows the total time a device s=
-pent
-> in active and suspended mode; from an energy standpoint, a continuous 50
-> second suspension is different from a device cycling 1000 times for 50ms =
-each
-> (these transitions can be pretty power-hungry). This could help userspace
-> utilities like PowerTOP to more effectively determine what is causing an
-> increased power consumption.
->
-> NEW FEATURES:
-> This series introduces the following new metrics:
-> - resume_count : number of successful transitions to active
-> - suspend_count: number of successful transitions to suspended
-> - last_suspended_time: duration of the most recent sleep cycle (ns)
-> - min_suspended_time / max_suspended_time: shortest and longest sleep
->   cycle durations to help detect power thrashing (ns)
->
-> By reading the debugfs file /sys/kernel/debug/pm_runtime_summary, you get
-> the following table describing the power stats of each device with
-> runtime PM enabled:
->
-> Device                           Status        Resumes Suspends   Active(=
-ms)  Suspend(ms)   Last(ms)    Min(ms)    Max(ms)
-> -------------------------------------------------------------------------=
--------------------------------------------------
-> 0000:00:02.0                     active              1        0        45=
-688            0          0          0          0
-> 0000:00:1f.0                     active              1        0        45=
-687            0          0          0          0
-> 0000:00:1f.2                     active              1        0        45=
-686            0          0          0          0
-> 0000:00:1f.3                     suspended           1        1         1=
-658        44028          0          0          0
-> 00:03:0                          active             15       14        19=
-627        25899         42          5      14811
-> 00:03:0.0                        active             14       13        19=
-626        25900         42          5      14811
->
-> TESTING:
-> Tested with an x86_64 defconfig kernel and QEMU.
->
-> AI ASSISTANCE:
-> Gemini was used to prepare this series.
->
-> Signed-off-by: Joshua Crofts <crofts@kernel.org>
-> ---
-> Changes in v4:
-> - Extract #ifdef CONFIG_DEBUG_FS guarded logic into new functions and
->   add their stubs if debugfs isn't enabled (Rafael)
-> - Fix timestamp calculations as pointed out by Sashiko
-> - Link to v3: https://patch.msgid.link/20261123-pm-runtime-summary-v3-0-8=
-1a966953a81@kernel.org
->
-> Changes in v3:
-> - Guard new metrics with #ifdef CONFIG_DEBUG_FS to reduce overhead on
->   non-debugfs enabled systems (Rafael)
-> - Fix runtime status transition fixes flagged by Sashiko
-> - Link to v2: https://lore.kernel.org/r/20261116-pm-runtime-summary-v2-0-=
-a3d8654baf8f@kernel.org
->
-> Changes in v2:
-> - Drop sysfs patch as it would have a non-negligible impact on boot times=
- and
->   the debugfs summary is enough (Samuel Wu)
-> - Expand cover letter
-> - Fix Sashiko findings - typo in commit message, race condition, duplicat=
-e
->   function call
-> - Link to v1: https://lore.kernel.org/r/20261110-pm-runtime-summary-v1-0-=
-12ebf283db78@kernel.org
->
-> To: "Rafael J. Wysocki" <rafael@kernel.org>
-> To: Pavel Machek <pavel@kernel.org>
-> To: Len Brown <lenb@kernel.org>
-> To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-> To: Danilo Krummrich <dakr@kernel.org>
-> To: Johan Hovold <johan@kernel.org>
-> Cc: linux-pm@vger.kernel.org
-> Cc: driver-core@lists.linux.dev
-> Cc: linux-kernel@vger.kernel.org
->
-> ---
-> Joshua Crofts (2):
->       PM: runtime: add additional suspend/resume metrics
->       PM: runtime: add debugfs entry for pm_runtime_summary
->
->  drivers/base/power/runtime.c | 151 +++++++++++++++++++++++++++++++++++++=
-++++++
->  include/linux/pm.h           |  18 +++++-
->  2 files changed, 168 insertions(+), 1 deletion(-)
-> ---
+> I do not see a dependency on CONFIG_ACPI. And it should not have one
+> anyway, AS does not need ACPI.
 
-Please look at Sashiko's feedback on this series
+I agree that AS does not require ACPI for anything but
+Intel macs require it for adapter interrupts so i will
+just guard it using CONFIG_MACSMC_ACPI.
 
-https://sashiko.dev/#/patchset/20261130-pm-runtime-summary-v4-0-154a4c079ea=
-7%40kernel.org
+> Is Apple actually using every single one of those formats?
 
-and see what can be done to make it not complain.
+Yes, most of these formats are used by very old Intel Macs (pre-2015).
+
