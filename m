@@ -1,58 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796353984;
-	b=e6JDijuSk9+GqAo53MdK2oItlIl9cyi/9oBVim9WLKJXI0tZjPUXaNbegq5+GA7hu5M1
-	 Z4UhN7Xo3aTkrwZq9ejfNIocArp8zixlMkDKg+7sm/MiKfx/69lAlm2vi+Uwn5dj87mD9
-	 oAnFqSghRbvNAWM/kNsEXbRZIuPXBHaNTAAsqnE1VfclYYOnlgSELkNPRGShQY2GmLwxZ
-	 XvmAeNVHo5x0O+Kd0kPtpntHicI37/eAao6lxOzGl+nsZMxOT6BEUl2xxQSy+PFYNZ6dL
-	 JF+3lR2ueZZFHv2PP/VxomTuvA5XvWy821bGfgx3ucEfIh0izQ/1FMTSsQ5KSEXoXBQ==
+	t=1796354253;
+	b=rNnoz8ACdHZVQLECnflBZeEKecJFkCna6WlJwjxqPKYlNvZV11pItEGDStDK8zWUOnUu
+	 cmPmGwku/D6qO/QiigcbWKv5H/ciw1MCG06uyxiIJK0wyq2iZ2Yv0edZaT461116+OCr0
+	 GS8hr4k+QUeFA5MBWU/5nPZWz2eVGhsdAaRFW2JwJpyBD9BuGW1ib2mGkmSDJHDLRu4Eg
+	 mGtm92okNBKho9fVi32MKnHYVX6vcwG/HBBjbzcojb/gB7I4dNvKDdN0bq8hzk2wtvVaF
+	 LiNeONsFq5VLvCQhSZtwQFBLQz55Whqckd34D4f9eaESvyq0RFT7yUaYC6+4fAp9VXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796353984;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=5L2fvSNAs2/IZ52X/KhLSHrfJxauzZtXvYi9WqzBEEs=;
-	b=aKle+SzhIPj9U03IMsN84+5s+Ig9c16WsCeoJ5j2M23WxcdLh338FAL5xrO6Qk6K0fX7
-	 BLeCyz593PXSkL/CowtzLKcRxj2Py+O5UtccaoH2zuvi8zDldSTGOD1psUfJyq892ma3O
-	 IMoarXYvYLk/lTeBrbCC9oMrFnFYD5Q2qaradVksMhw4NXKIZkEbN23PekpoVU+4XMjj3
-	 GWT+6lGm//fSXXmwHlSFKE8tEZjO+PW9ICwOAz6qINQL/Ygsi1A0y9vxLMWkMUM0pY1fi
-	 6jePaE9ThIbL5doeJRBKMM3PTi9KY6yVUuPcD2eCBDU+aoL3BdwdlqljgU1HrsSWMsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354253;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=nPydctUKV6u7i94I9VkESJEQF8mtK5iyvQYO/N7xUvw=;
+	b=WrYLBO0sDdLlMts4ynuhtEcttT3WPzOymhgc3yqtamdYLOHXI148Lir3gc9Fq8CQycyw
+	 ETGnMFxl7i374v78ge6Gjkl/v+27hiQ+p1nfO3WjSyfNjVz8yZNMdeH9v9BTb/8Kplgn5
+	 wtM9Um3Qmg3zR5Qo7rC4s1niqKXnikZDb+ruuRadUhZIyW0rFTwoauAKw3W1M4nM66M1a
+	 y7haN88LVtiuCkJlDNA6uCUjLbNQm32eg9x0kRVWa6HpCNEa3bVbdGYFvtTxGaaWa/iJr
+	 uzwS0tWSHxdsD2F1DGJjHxVLbqoHuW265EXllrZb6dqaDMejbhpuKSP8uoPxK9W3s9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gVPlZ9NG;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=EJnLZdVI;
+	arc=none smtp.remote-ip=115.124.30.132
+Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 399F1606A322;
-	Fri,  4 Dec 2026 03:13:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 399F1606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08B3A606A322;
+	Fri,  4 Dec 2026 03:17:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08B3A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gVPlZ9NG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=5L
-	2fvSNAs2/IZ52X/KhLSHrfJxauzZtXvYi9WqzBEEs=; b=gVPlZ9NGGdWIPGOtr4
-	laYijvftEmsIoqOsl94cmF9LP0WhAuhqWhrOjF02HYeRnmB3Ih9UY+sTOn2oP4Qy
-	dbfh7bR1t126qaNDxcFpOW1t1z51igwzYquBoJkdJR+MrExDy/FdDDFfjIUh9bVr
-	ksJfpU/h3xAyYjqNt+n4GADh0=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3n0etLxJruDK_MQ--.15889S2;
-	Fri, 04 Dec 2026 11:12:46 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Viresh Kumar <vireshk@kernel.org>,
-	Nishanth Menon <nm@ti.com>,
-	Stephen Boyd <sboyd@kernel.org>
-Cc: linux-pm@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=EJnLZdVI
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796354243; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=nPydctUKV6u7i94I9VkESJEQF8mtK5iyvQYO/N7xUvw=;
+	b=EJnLZdVIjpMNCkw8f8dnA5U4L2P8cOB32oyzBLQxE03/PmoHq8QiBZB8BLE2suA/Bbz1jcPkFj3GWO1lcyQ2XZuNtSQ+/GuSLhacrbHshk8YVNwHFFB/ASN66Plcl779HH1NSLWPKOtMXEJ/OmdC4ePR62yDdZunwtQ+d65VkxU=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=12;SR=0;TI=SMTPD_---0XGFuxz._1796354230;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGFuxz._1796354230 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Fri, 04 Dec 2026 11:17:23 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: viresh.kumar@linaro.org
+Cc: rafael@kernel.org,
+	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] OPP: unlink opp_table from lazy_opp_tables before freeing required_opp_tables
-Date: Fri,  4 Dec 2026 11:12:43 +0800
-Message-ID: <20261204031243.1758640-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	zhongqiu.han@oss.qualcomm.com,
+	christian.loehle@arm.com,
+	ananthu.cv@oss.qualcomm.com,
+	pierre.gondois@arm.com,
+	zhangpengjie2@huawei.com,
+	zhenglifeng1@huawei.com,
+	zhanjie9@hisilicon.com,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: Re: [PATCH 2/2] cpufreq: Keep global boost enabled after partial enable
+Date: Fri,  4 Dec 2026 11:17:09 +0800
+Message-ID: <20261204031709.277138-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <axFKMdliDVkbXG6b@vireshk-B250M-D3H>
+References: <axFKMdliDVkbXG6b@vireshk-B250M-D3H>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -63,58 +71,43 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3n0etLxJruDK_MQ--.15889S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ury5CrWxZF1rJFyktF1fJFb_yoW8Ww4Dpr
-	45Jr90yrsIqFy0qr47J3ZFya45twsrWrykKrn5G34Yq3W5AFyUWa13try7XF95Jwn7Xr45
-	A34qgF1UWw48Gw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jZF4iUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Q5WpmsSL66NVwAA3x
 
-In _opp_table_free_required_tables(), required_opp_tables is freed and
-cleared before taking opp_table_lock and removing opp_table from
-lazy_opp_tables. A concurrent lazy_link_required_opp_table() holding
-opp_table_lock can still find opp_table on lazy_opp_tables and read or
-write the freed required_opp_tables array (use-after-free).
+Hi Viresh,
 
-Unlink opp_table->lazy under opp_table_lock before dropping references
-and freeing required_opp_tables. Release opp_table_lock before calling
-dev_pm_opp_put_opp_table() to avoid recursive locking.
+On Thu, 3 Dec 2026, Viresh Kumar wrote:
+> I would rather name this differently.
+>
+> bool restore = !state;
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64.
+`restore` reads better here. I think the initial/update rules need a
+small adjustment to preserve v6 behavior in two failure cases:
 
-Fixes: 7eba0c7641b0 ("opp: Allow lazy-linking of required-opps")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- drivers/opp/of.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> restore = false;
 
-diff --git a/drivers/opp/of.c b/drivers/opp/of.c
-index c773766e7..cfe5b8111 100644
---- a/drivers/opp/of.c
-+++ b/drivers/opp/of.c
-@@ -123,6 +123,9 @@ static void _opp_table_free_required_tables(struct opp_table *opp_table)
- 	if (!required_opp_tables)
- 		return;
- 
-+	scoped_guard(mutex, &opp_table_lock)
-+		list_del(&opp_table->lazy);
-+
- 	for (i = 0; i < opp_table->required_opp_count; i++) {
- 		if (IS_ERR_OR_NULL(required_opp_tables[i]))
- 			continue;
-@@ -134,9 +137,6 @@ static void _opp_table_free_required_tables(struct opp_table *opp_table)
- 
- 	opp_table->required_opp_count = 0;
- 	opp_table->required_opp_tables = NULL;
--
--	guard(mutex)(&opp_table_lock);
--	list_del(&opp_table->lazy);
- }
- 
- /*
+If state=1 and the first policy_set_boost() call fails, restore is false
+from initialization, so the old global value is not restored. If state=0
+and a successful call is followed by a failure, this assignment also
+skips the restore. v6 intentionally restores the old global value in
+both cases.
 
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
--- 
-2.43.0
+I have therefore used the following form in v7:
 
+	bool restore = true;
+
+	/* after each successful policy_set_boost() */
+	if (state)
+		restore = false;
+
+	/* on failure */
+	if (restore) {
+		/* restore the old global value */
+	}
+
+Only a successful enable cancels the restore. A failed enable with no
+successful policy updates, and every failed disable, restore the old
+global value. The error return and the successful per-policy updates are
+unchanged, so this is only the requested boolean cleanup with no
+functional change from v6.
+
+Thanks,
+Jiangtian
