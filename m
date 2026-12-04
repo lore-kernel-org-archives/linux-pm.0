@@ -1,54 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400348;
-	b=lXyBZSQKYw08q35ECiY14DPi5T41aOE48faaL4O1uvExBwLOgqn85XELsbsZy6urxEsH
-	 RxLYlOTLbqxR+9OM8/MvGGqJC9HB6voHefTIsydeaF+IbXgiK21RmnhjTsJFyDQ0nDUbw
-	 U9MaKpzb9gzIh21Zu/ACgARxNRGzLm7dNE8rtYcOW5cYqaB31CV2Tc9KTxxXJKbF9B6Kv
-	 2cOdtOrTvDdfCHUrz1n0qhbBYUojCjhYTR1neqhrMmizU6l+FOUys6FE5C0V+qfZx9LzU
-	 sMBA/y1mQeBfHxlTc25lYAYx7yN2QWaioVKv5svDM/1KrOEfd7XK1+Wova5AeNKE5ng==
+	t=1796400611;
+	b=ZdHAMJ885/kDV4dFPMcggvLDI2ArS+Vnj4MPAtU4X7VRvb4kGWObKy/VU3Nqk8EhpSCc
+	 DOantYtYvNMxIdV7bse1Un8mImLfLgL6ZjXJaVhl9JOeBqJgOgwOdy5qbH4la1wqPGVFO
+	 5I9OL3hFt1myZiw66SN7YES4MjFUdLq508BBcYqWxh3qpTYuOxE4/mdOXjEDnqmrT70yP
+	 Gne1t1JPohEKEkRbhbc/VUamceA0BEbGs2NLEGPSNEC6P9XbwPdddZEG8skdGDux/edsF
+	 MtPfomq/myBC3+liYuFA3Xm+EpGdRODp1+jsdim0rb3i4Vb8NmLV4/Nnr8GmeVnVG/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400348;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 Organization:MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=Ces9MR3oIr8ogl52pVtSVcGLT5TedB2izpXVHfYJ0k4=;
-	b=A/AZi43EGh3GrQkrLzGKuMwtq0tKW74kIbSdu4RIpGUtQmhdoL/zSlXB4lWtWseZ6O/j
-	 Ox1887dLu9zY+lO0YQ/eFkV/1X8/ZAlf3GytFNrZoKEgO3VN8bUSA2osYnFaIWlKP03Nf
-	 iRE+zi+dpDsnXTIuHmQVWG0jMcZiJY9dGWrbR6c2m0Wy7GCYOo6puFnWRIvGuhyXJvdL0
-	 JUn7V5NDlm0fB++alS9IZOlKk0eRMDKlTKfJJscDSYqwjXQCxHiEZebUpow0ri87ZYuQR
-	 2X6w/y3m9Ky4BWAZqzeh2OotPqdwIT+pfi8CurL4edHFf2LnGp2+n0Ak0l5QtLFJxAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400611;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=LjLgWzdTflbCjOjoXTy+db1eWvSXZVpnvyj1FZ7XVm0=;
+	b=GvPNlrwilOk1NA3VZskmrihVI+h82Gn9lm9TjK8T9Cr9Y8HCagzlJze2EcH7qvtKB/+G
+	 cqvS3KnkCCVz5V/RnO/qFyiq6rDX8RxbdfKT86k2kSuiiehvgYO77WgvEChbr7Qrw7pDZ
+	 1PS2QS5Vd8NxEzpj6WYkCwwRgfF0mWGwrss8K3f0aHYEkN44yOOtP5FP+ghhVbeVezioi
+	 JnkSPFXZBMhw1PtERtrABIqWISvA0Y56akk7slqBO4deypWnkn6/Lo6mJbi+V+Rca97Zv
+	 HEFQGsGIQwf8t+iHBUTeJd41f8bfWXWNp8ZW8NHZxrWgrH4GfR/ZGSqVo2yXz1KqUwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lu4P7bL4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PjASYIP8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A26B606A322;
-	Fri,  4 Dec 2026 16:05:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF40606A338;
+	Fri,  4 Dec 2026 16:10:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lu4P7bL4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B9DB1F00897;
-	Fri,  4 Dec 2026 16:05:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PjASYIP8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A60441F00937;
+	Fri,  4 Dec 2026 16:10:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796400347;
-	bh=Ces9MR3oIr8ogl52pVtSVcGLT5TedB2izpXVHfYJ0k4=;
-	h=From:To:Cc:Subject:Date;
-	b=Lu4P7bL4b7Zf/lUk3yYHBRvwz9NCFBzCSm0WsWUQZUcRcDvyCG9z1RuNKzfsVZk8B
-	 TkWtlu4eM3yEW/U2EIPi+NEW/9dH/xMCCRUmIA01HCRtbz5IJ2LMUNNprMLtXBFVla
-	 aj0rdrLnGsuWpzVBgBJqrFNtBWOE9jywAdfep4lQQFANoE70fpLZkf1izGs4Q2jkf6
-	 qYumWzjX7nMqpCROTa2KJeboB5dSl+YaAvdD4INm6UNxAT5sEUmbRFgCBTsQkmh0wJ
-	 CO7GUFPZ7+JqHCQS0pZgNA6+2xUv60hmGUx+wflOGTquCsCprPsDyGSSnCO3W8KGkW
-	 FdxlloQLl3Bow==
-From: "Rafael J. Wysocki" <rafael@kernel.org>
-To: Linux PM <linux-pm@vger.kernel.org>
-Cc: Linux Driver Core Development <driver-core@lists.linux.dev>,
- Brian Norris <briannorris@chromium.org>,
- Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Subject:
- [PATCH v1] PM: runtime: Check refcount value in pm_runtime_release_supplier()
-Date: Fri, 04 Dec 2026 17:05:44 +0100
-Message-ID: <6056379.DvuYhMxLoT@rafael.j.wysocki>
-Organization: Linux Kernel Development - Intel
+	s=k20260515; t=1796400611;
+	bh=LjLgWzdTflbCjOjoXTy+db1eWvSXZVpnvyj1FZ7XVm0=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=PjASYIP8g4mjNEQ1pfTTlZflZgeBaEo7Q5DEzlukm7eunhLRGbE7ch35iu2pZ/t0G
+	 fMFggU2lKBAXSAjMiSK9fox8f2wrzKs5P3Y1hF16eeN/55ciaq1WoL6yXjihIC634N
+	 jZZKrEY5/aMd0TNUZs+RsujTuZl2I/siFXNNvRJcZW049+3ButZa2BFoD7/6/GkB21
+	 Zl1D+1trR9hTUjHiTm3S7DsRFGvhbxV7N4mibs2qkdIGBT/MJGb3sNGUzVh1BklwIf
+	 5PBEsz4T+sK//aahjWyySrVxQmKPwfoxxFDIz4nWqkA4EDZB/eogNJX8uECtv1L/ed
+	 gK0BBeBdk8llw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96A863808236;
+	Fri,  4 Dec 2026 16:10:11 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -58,47 +53,44 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH v3] Bluetooth: hci_qca: Reset the in-band sleep state on
+ power off
+From: patchwork-bot+bluetooth@kernel.org
+Message-Id: 
+ <179640061015.1250723.18422103884077012703.git-patchwork-notify@kernel.org>
+Date: Fri, 04 Dec 2026 16:10:10 +0000
+References: <20261201-bluetooth-hci-qca-ibs-reset-v3-1-87a25a8dc998@pm.me>
+In-Reply-To: <20261201-bluetooth-hci-qca-ibs-reset-v3-1-87a25a8dc998@pm.me>
+To: Birk Skyum <birk.skyum@pm.me>
+Cc: brgl@kernel.org, marcel@holtmann.org, luiz.dentz@gmail.com,
+ tvlad744@gmail.com, linux-bluetooth@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
 
-From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+Hello:
 
-If the device link's rpm_active refcount becomes saturated or
-underflows, the loop in pm_runtime_release_supplier() will continue
-until the supplier's usage_count goes down to 0, but that may allow
-the supplier to suspend when it is in use for reasons other than the
-consumer dependency.
+This patch was applied to bluetooth/bluetooth-next.git (master)
+by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
 
-To avoid that, check the refcount value, expected to always be greater
-than 0 when read as an int, and break out of the loop immediately when
-it becomes invalid, instead of checking the supplier's usage counter.
+On Tue, 01 Dec 2026 18:29:37 +0100 you wrote:
+> From: Birk Skyum <birk.skyum@pm.me>
+> 
+> qca_power_off() cuts the power of the controller but leaves the host
+> side of the in-band sleep (IBS) protocol as it was. tx_ibs_state and
+> rx_ibs_state are initialised in qca_open() only, so a controller that
+> qca_setup() powers on again meets whatever state the last session ended
+> in.
+> 
+> [...]
 
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
----
- drivers/base/power/runtime.c |   10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Here is the summary with links:
+  - [v3] Bluetooth: hci_qca: Reset the in-band sleep state on power off
+    https://git.kernel.org/bluetooth/bluetooth-next/c/580b036260fe
 
---- a/drivers/base/power/runtime.c
-+++ b/drivers/base/power/runtime.c
-@@ -334,13 +334,13 @@ void pm_runtime_release_supplier(struct
- 	pm_runtime_mark_last_busy(supplier);
- 
- 	/*
--	 * The additional power.usage_count check is a safety net in case
--	 * the rpm_active refcount becomes saturated, in which case
--	 * refcount_dec_not_one() would return true forever, but it is not
--	 * strictly necessary.
-+	 * The rpm_active refcount value check is a safety net in
-+	 * case it becomes saturated or underflows, which would cause
-+	 * refcount_dec_not_one() to return true forever.  A valid
-+	 * rpm_active value cast to an int is always greater than 0.
- 	 */
- 	while (refcount_dec_not_one(&link->rpm_active) &&
--	       atomic_read(&supplier->power.usage_count) > 0)
-+	       (int)refcount_read(&link->rpm_active) > 0)
- 		pm_runtime_put_noidle(supplier);
- }
- 
-
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
