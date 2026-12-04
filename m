@@ -1,116 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.81.229.115
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394233;
-	b=GI0QP7Omawl1E9BZcWxUzAHqp8kw+2VkZoxdxvmS9Cy5ipZbW766YHSMXVwUJ72bn8lc
-	 xNPX9XJhmUHJ2SxetB6B69OLChns6mcCOzgVlBHC6wtvIV1ojVESGTwddIlfI1CXzO26w
-	 LnZSfOfE4ggf7VrG31pFlp0UjTTOF6WFG+5vQj30aucTu2LG97bBlRRFrOkFxmrCMuzI6
-	 Wb4xKfvTFaIy//tyotkQ95r7WLCGmvKsuyq3fHNo6RPuHbiIZ4K4Uy5SOq1qvIrbogwrp
-	 MhLHjkm1BcAYe88wQhxQ4kHGW3pgpCIl3DLkG/oYJ6dTm2f2sxcrt5mxtAxWp7n/Q3Q==
+	t=1796395378;
+	b=xfJsFpYC6ps/LJ2t3DAlTQ9oK0q0pWVWexsDmvx1xdi5+prbFh9P0SJGxl0g8wn9/kiq
+	 CWjvlqDQPznGOxhvygw5Ovjn4k/BZU3ZTyG2Pg7lyG9HPRqVESjZ5TuwWfjROKq0eHizc
+	 0jEacrsuXk93rrI8by/pB7hovtoJGtlAgh0H0K3kt557uh926AD1biBDqB2BNhvNZsIox
+	 0FACqi/1hPW8nC/X23Vx0LTGOi3peffjYguHsUNie5UKOWdOxVwxyhyvTK8Ny7aLVyFGH
+	 bE9zHN3FvLz2wjdHGALlaBiPwRZeHYhF6Z0KUvm9ueKE1Knrf9LlXA3LzLnVnzaDNig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394233;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nMOJcKLUKky1KDIdYtngVidC9sndviFHJapv0VKW38I=;
-	b=mbDdFSTpmpcPKtHNwYM+cLCSKCdHIMMi3fJ2mPn19QcyrpAnMuTu6Lstxoo3bdngw/Ol
-	 SOHFeVAOBzLyGk2Hwb2KpBfl8+ifYtxMPxhtExk3Eqa4TBp+R9yHCbXt8SaNmveUTSe3N
-	 F9NFwfugA/suRic4AP7ObmB5eSN/qhFeeDhMZbWuuKLc4O8T98QJqTKvOILOqb5YRICSM
-	 BLebatdobhZWhy7rbRgEmShjyECqdroSRIKBvWmnozVA+88oChbb2hhqpAzwsZlhi+VrO
-	 QDiF0TGnzzBHSYu04TxGIVKvARHvOJIsvFdhHd9eDMxO7YzuDjvkOE6DE/pgkhgaoVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796395378;
+	h=DMARC-Filter:Received:DKIM-Signature:Content-Type:MIME-Version:
+	 Subject:From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
+	 References:To;
+	bh=O5z2wV5Ty/xbg8KGA+rQ7mHe48VFtBheusAy5f2olkw=;
+	b=ilGHIaNDwjr21ItptcgR7OUicMJr85egLEKrWhlW0lJbz4MQWWx6Q73EHrr7rP+lQGgW
+	 lC83Om9tsFbAWGhsK8z74Kql+jfMLkCqJajJ4fZ+CdAA8c3d4ALbdQtE09+UA/48Uh/0m
+	 WtThxGAyjh8fm8o1BLpr2kuQlAs5bnc8A2O0j+R/MumwWQCg7+1gs36D8c0DXQwzQVBln
+	 IRZAzXL51nK/NdQPkXsrfNUbk1yFSWLH9WOjPWLwJ6yWdJyzZK07jD1kIbMM7dRduDn9+
+	 vqE9mvsmXFlyZna6PDqrCXJImQtFhcysFicGcZxJawqklPtIOExm/CLeocXn8tsM1kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HuJFO3qU;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=chaosmail.tech;
+	spf=pass smtp.mailfrom=chaosmail.tech;
+	dkim=pass header.d=chaosmail.tech header.i=@chaosmail.tech header.a=rsa-sha256 header.s=mail header.b=csiG6JLE;
+	arc=none smtp.remote-ip=77.81.229.115
+Received: from chaosmail.tech (chaosmail.tech [77.81.229.115])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DF13606A32D
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 14:23:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DF13606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 412DC606A322;
+	Fri,  4 Dec 2026 14:42:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 412DC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=chaosmail.tech
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chaosmail.tech
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HuJFO3qU
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8b271e573adso458678b3a.2
-        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 06:23:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796394233; x=1796999033; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nMOJcKLUKky1KDIdYtngVidC9sndviFHJapv0VKW38I=;
-        b=HuJFO3qUP+Nu8rwzospMJlmeyLq4jlJDGTzJX41oe84uoF/3JoMBiif7YwqvgWu6f9
-         rGzGWxwju2Nixi3RR8q+xYS0Lc0FPHpeQEzEzAjoCjAkPJtRq4LI8mJvhsTZ5at6xLsw
-         oqBpdhA0vrAr/FMVmaDiVXFiuLYlbBpNsivt6XzEYlbWlN0CVSgClvmkDG8P7Vcbd6Cd
-         ZPX0TMYTy6evy3ltV4C4Gbcc1Hrmt48p2mpE3PDQaHmerngnDzUfNMFdaKnUHefMjqPj
-         JaS9tz8nP1Suhv2urbEY+DgS1BSilurAGjVPSSUqaT1GIoYxlo19W93asCNrGirwQTQP
-         Yr1g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796394233; x=1796999033;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nMOJcKLUKky1KDIdYtngVidC9sndviFHJapv0VKW38I=;
-        b=IfptYcI2+hj6oYAoEVYT3frAe834f3t4dXIUMeRp/d+3htDCSPfTQx+9eWu9dxN3J7
-         NH5BC0CBXW8Gw7ororEunoJWiSKDveDb2ByYHLcPJd9zjVhO1iiwsC/7Fq+g+deMrFNX
-         wh0npRr5UeBi8lQi1yF+uK39Fsgho9EBCyMR+DLcat6ffsbXVf8YboVTWmJR8/gCwRqW
-         9CVf74ZH4CSdJgpeF116ixJ83X50fn78ho2IJ/IZb7NUatuHN5WT9Q42wIo3E3jWZ1rs
-         7IDLVQ9WcNR8lNZVAaS8H0IqTGjE9JF/lcoY/JdlU1kVkOb+qNfSQoRzn8x2rsIRk7w9
-         TWUQ==
-X-Forwarded-Encrypted: i=1; AL+hErE+zBsXuqNkbeEUrh2UsH2ACcZU7xP+NtKRMvzL04PNYgQXlZPBtu8sTS2ZCx/vaiffTgK9RhjdJw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH+YXzbkJJCOcJTN9Q7xBVCSPBO4EU+CblHc1zQqKoBKCxE4F8k
-	pvRLnuptyn+zs5mlRes1WpszlD8fsBOViCbIAXfcziTHwa7ku3Ie/PrW
-X-Gm-Gg: AZFdTZcrbJ0/5Gv1PVqSDDpc409YHDtQg3LWXN1NgcAoIK2PDT2dpHrBjl0BUouOKMY
-	Bl4ZNHiflg9NqfSHW7tpGdaSxwAGxKZUszGvQmBxQBw1IB0tYbXs4Q/jJFseuRGUn/j2zbXeHFs
-	jDWpN6+9UVLxQkpaU0IxLtFwY0rJP/BWVUmQIH8kudgrHx9b+GmfWRiv/FicTVKJ7eAgWUtYtJg
-	nNR6aY3Gn9xddQrP569m54dGq0AWG+jASRJFJri7KZRckmHXRhUKHTa5cZXgauRVxzb2Q8bO1WA
-	CBL0TjW70TzHVggkzeYuwMrfRel0Z+LxXXsJtmCkuzRX+hY5DtzD65g0FRE5gIsve32cbMFkCBt
-	7Yhj86FC9Bm+73daBxczki7ixmCaGn4uWQ/5bNxvB4GerHnzB0sMJRE3uHDEzMeJAVxqrI1ywd4
-	2DF2XvgfYdW4o5dYBoTb0g2aOyouker/9b1DfWGllXKv8PFd2e/NDs5fpr7xPiQsk+RixjgJYBU
-	nicoBoh5q/rDwxczjsEjRpr4DMpEK20M9EYrHS2DTYxUhmRRyWBmZoVKY1qfaCvMh1q1Nl4Alvw
-	IhV0DwX34c+DqUKbtVjufn7C1sxyCjs=
-X-Received: by 2002:a17:90b:1d0d:b0:3ae:9944:3bf0 with SMTP id 98e67ed59e1d1-3b5e06075cbmr1830116a91.34.1796394232589;
-        Fri, 04 Dec 2026 06:23:52 -0800 (PST)
-Received: from duge-G3-3500.lan ([138.199.21.246])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5dfeb6e33sm1698969a91.3.2026.12.04.06.23.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 06:23:52 -0800 (PST)
-From: Jiayu Du <duge1256@gmail.com>
-To: daniel.lezcano@kernel.org,
-	rafael@kernel.org
-Cc: rui.zhang@intel.com,
-	lukasz.luba@arm.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	dlan@kernel.org,
-	troy.mitchell@linux.spacemit.com,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	p.zabel@pengutronix.de,
-	me@ziyao.cc,
-	linux.amoon@gmail.com,
-	shuwei.wu@mailbox.org,
-	linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	spacemit@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	ipedrosa@redhat.com,
-	aurelien@aurel32.net,
-	srini@kernel.org,
-	Jiayu Du <duge1256@gmail.com>
-Subject: [RFC PATCH 3/3] riscv: dts: spacemit: Describe K3 temperature monitoring
-Date: Fri,  4 Dec 2026 22:23:12 +0800
-Message-ID: <20261204142313.137015-4-duge1256@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261204142313.137015-1-duge1256@gmail.com>
-References: <20261204142313.137015-1-duge1256@gmail.com>
+	dkim=pass (1024-bit key) header.d=chaosmail.tech header.i=@chaosmail.tech header.a=rsa-sha256 header.s=mail header.b=csiG6JLE
+Received: by chaosmail.tech (Postfix) id 0D0761C312D;
+	Fri, 04 Dec 2026 14:42:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chaosmail.tech;
+	s=mail; t=1796395374;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=O5z2wV5Ty/xbg8KGA+rQ7mHe48VFtBheusAy5f2olkw=;
+	b=csiG6JLEd9cJTC+fo2NqaK2aCjgbG+Lp1Tl37HFlMU+2lRoimjJPsZ9w9NS4fCJO6KtHlS
+	FYrQlnOiPRbqvl4BnKcYI3mIavGB5L858vi1QuK8F33RHfqk55oEp1KwY+DhgRHkTrOfg1
+	6Hi/Mhs7E/WCL30+ZVfQFhGHp9tWUo0=
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -120,86 +56,200 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH 10/14] power/supply: add support for x86 macs in
+ macsmc-power
+From: Sasha Finkelstein <k@chaosmail.tech>
+In-Reply-To: <20261204131619.5059-11-atharvatiwarilinuxdev@gmail.com>
+Date: Fri, 4 Dec 2026 15:42:41 +0100
+Cc: Ihor Odainyi <pv4k@odayny.com>,
+ Antoine Sidem <sidemantoine@gmail.com>,
+ Aditya Garg <aditya.garg@linux.dev>,
+ Andre Eikmeyer <dev@deq.rocks>,
+ Bjorn Helgaas <bhelgaas@google.com>,
+ Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Len Brown <lenb@kernel.org>,
+ Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>,
+ Sven Peter <sven@kernel.org>,
+ Janne Grunau <j@jannau.net>,
+ Neal Gompa <neal@gompa.dev>,
+ Guenter Roeck <linux@roeck-us.net>,
+ Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>,
+ =?utf-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>,
+ Lee Jones <lee@kernel.org>,
+ Pavel Machek <pavel@kernel.org>,
+ Griffin Kroah-Hartman <griffin@kroah.com>,
+ Hans de Goede <hansg@kernel.org>,
+ =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Sebastian Reichel <sre@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>,
+ Jarkko Sakkinen <jarkko@kernel.org>,
+ Mimi Zohar <zohar@linux.ibm.com>,
+ Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+ Eric Snowberg <eric.snowberg@oracle.com>,
+ Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>,
+ linux-kernel@vger.kernel.org,
+ linux-acpi@vger.kernel.org,
+ asahi@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org,
+ mfd@lists.linux.dev,
+ platform-driver-x86@vger.kernel.org,
+ linux-pm@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <F379E15F-8BD2-4F94-AF34-06FA7670B238@chaosmail.tech>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-11-atharvatiwarilinuxdev@gmail.com>
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 
-Enable the K3 temperature sensor controller and add seven polling thermal
-zones for the SoC, VPU, GPU and four CPU clusters. Connect the sensor to
-the primary and backup calibration cells in eFuse.
+On Dec 4, 2026, at 14:12, Atharva Tiwari =
+<atharvatiwarilinuxdev@gmail.com> wrote:
+>=20
+> Make macsmc-power work on Intel Macs, as a replacement for
+> acpi-sbs. It exposes a lot more sensors than acpi-sbs, such
+> as voltage, current, power, temperature, charge and health
+> info, and also the adapter state.
+>=20
+> [...]
+>=20
+> +#include <linux/acpi.h>
 
-Signed-off-by: Jiayu Du <duge1256@gmail.com>
----
- arch/riscv/boot/dts/spacemit/k3.dtsi | 51 ++++++++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
+I do not see a dependency on CONFIG_ACPI. And it should not have one
+anyway, AS does not need ACPI.
 
-diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/spacemit/k3.dtsi
-index af1a758788ff..a40a278acc09 100644
---- a/arch/riscv/boot/dts/spacemit/k3.dtsi
-+++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
-@@ -433,6 +433,43 @@ osc_32k: clock-32k {
- 		};
- 	};
- 
-+	thermal_zones: thermal-zones {
-+		soc-thermal {
-+			polling-delay = <1000>;
-+			thermal-sensors = <&thermal 0>;
-+		};
-+
-+		vpu-thermal {
-+			polling-delay = <1000>;
-+			thermal-sensors = <&thermal 2>;
-+		};
-+
-+		gpu-thermal {
-+			polling-delay = <1000>;
-+			thermal-sensors = <&thermal 3>;
-+		};
-+
-+		cluster0-thermal {
-+			polling-delay = <1000>;
-+			thermal-sensors = <&thermal 4>;
-+		};
-+
-+		cluster1-thermal {
-+			polling-delay = <1000>;
-+			thermal-sensors = <&thermal 5>;
-+		};
-+
-+		cluster2-thermal {
-+			polling-delay = <1000>;
-+			thermal-sensors = <&thermal 6>;
-+		};
-+
-+		cluster3-thermal {
-+			polling-delay = <1000>;
-+			thermal-sensors = <&thermal 7>;
-+		};
-+	};
-+
- 	soc: soc {
- 		compatible = "simple-bus";
- 		interrupt-parent = <&saplic>;
-@@ -894,6 +931,20 @@ uart9: serial@d4017800 {
- 			status = "disabled";
- 		};
- 
-+		thermal: thermal@d4018000 {
-+			compatible = "spacemit,k3-tsensor";
-+			reg = <0x0 0xd4018000 0x0 0x100>;
-+			interrupt-parent = <&saplic>;
-+			interrupts = <61 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&syscon_apbc CLK_APBC_TSEN>,
-+				 <&syscon_apbc CLK_APBC_TSEN_BUS>;
-+			clock-names = "core", "bus";
-+			resets = <&syscon_apbc RESET_APBC_TSEN>;
-+			nvmem-cells = <&soc_rtemp_trim>, <&soc_rtemp_trim1>;
-+			nvmem-cell-names = "soc_rtemp_trim", "soc_rtemp_trim1";
-+			#thermal-sensor-cells = <1>;
-+		};
-+
- 		i2c6: i2c@d4018800 {
- 			compatible = "spacemit,k3-i2c", "spacemit,k1-i2c";
- 			reg = <0x0 0xd4018800 0x0 0x38>;
--- 
-2.43.0
+> +static int macsmc_battery_acpi_read(struct apple_smc *smc, smc_key =
+key, int *val,
+> + int scale)
+> +{
+> + int ret;
+> + struct apple_smc_key_info info;
+> +
+> + ret =3D apple_smc_get_key_info(smc, key, &info);
+> + if (ret)
+> + return ret;
+> +
+> + switch (info.type_code) {
+> + /* 32-bit IEEE 754 float */
+> + case __SMC_KEY('f', 'l', 't', ' '): {
+> + int flt_ =3D 0;
+> +
+> + ret =3D macsmc_battery_acpi_read_f32_scaled(smc, key, &flt_, scale);
+> + if (ret)
+> + return ret;
+> +
+> + *val =3D flt_;
+> + break;
+> + }
+> +
+> + /* 3.13 fixed point decimal */
+
+Is Apple actually using every single one of those formats?
+
+
+> case POWER_SUPPLY_PROP_VOLTAGE_NOW:
+> ret =3D apple_smc_read_u16(power->smc, SMC_KEY(B0AV), &vu16);
+> - val->intval =3D vu16 * 1000;
+> + if (power->smc->is_acpi)
+> + val->intval =3D swab16(vu16) * 1000;
+> + else
+> + val->intval =3D vu16 * 1000;
+> break;
+
+This pattern happens way too often to leave open-coded.
+
+
+> case POWER_SUPPLY_PROP_POWER_NOW:
+> - ret =3D apple_smc_read_s32(power->smc, SMC_KEY(B0AP), &vs32);
+> - val->intval =3D vs32 * 1000;
+> + if (power->smc->is_acpi) {
+> + if (power->has_b0ap) {
+> + ret =3D macsmc_battery_acpi_read(power->smc, SMC_KEY(B0AP),
+> + &val->intval, 1000000);
+> + if (ret < 0)
+> + return ret;
+> +
+> + val->intval =3D -val->intval;
+> + } else {
+> + ret =3D apple_smc_read_u16(power->smc, SMC_KEY(B0AV), &vu16);
+> + if (ret < 0)
+> + return ret;
+> +
+> + ret =3D apple_smc_read_s16(power->smc, SMC_KEY(B0AC), &vs16);
+> + if (ret < 0)
+> + return ret;
+> +
+> + val->intval =3D (s16)swab16(vs16) * swab16(vu16);
+> + }
+> + } else {
+> + ret =3D apple_smc_read_s32(power->smc, SMC_KEY(B0AP), &vs32);
+> + val->intval =3D vs32 * 1000;
+> + }
+> break;
+
+Please put this somewhere else and not inline
+
+> switch (psp) {
+> case POWER_SUPPLY_PROP_ONLINE:
+> - ret =3D apple_smc_read_u32(power->smc, SMC_KEY(CHIS), &vu32);
+> - val->intval =3D !!vu32;
+> + if (power->smc->is_acpi) {
+> + if (power->has_battery) {
+> + acpi_status status;
+> + unsigned long long adapter_status;
+> +
+> + status =3D acpi_evaluate_integer(power->adapter->handle,
+> + "_PSR", NULL, &adapter_status);
+> + if (ACPI_FAILURE(status))
+> + return -EIO;
+> +
+> + val->intval =3D !!adapter_status;
+> + } else
+> + val->intval =3D 1;
+> + } else {
+> + ret =3D apple_smc_read_u32(power->smc, SMC_KEY(CHIS), &vu32);
+> + val->intval =3D !!vu32;
+> + }
+> + break;
+
+Same
+
+> + if (smc->is_acpi) {
+> + props[nprops++] =3D POWER_SUPPLY_PROP_STATUS;
+> + props[nprops++] =3D POWER_SUPPLY_PROP_PRESENT;
+> + props[nprops++] =3D POWER_SUPPLY_PROP_VOLTAGE_NOW;
+> + props[nprops++] =3D POWER_SUPPLY_PROP_CURRENT_NOW;
+> + props[nprops++] =3D POWER_SUPPLY_PROP_POWER_NOW;
+> + props[nprops++] =3D POWER_SUPPLY_PROP_CAPACITY;
+> + props[nprops++] =3D POWER_SUPPLY_PROP_CAPACITY_LEVEL;
+> + props[nprops++] =3D POWER_SUPPLY_PROP_TEMP;
+> + props[nprops++] =3D POWER_SUPPLY_PROP_CYCLE_COUNT;
+> + props[nprops++] =3D POWER_SUPPLY_PROP_HEALTH;
+> + props[nprops++] =3D POWER_SUPPLY_PROP_SCOPE;
+>=20
+> [...]
+>=20
+> + props[nprops++] =3D POWER_SUPPLY_PROP_STATUS;
+> + props[nprops++] =3D POWER_SUPPLY_PROP_PRESENT;
+> + props[nprops++] =3D POWER_SUPPLY_PROP_VOLTAGE_NOW;
+> + props[nprops++] =3D POWER_SUPPLY_PROP_CURRENT_NOW;
+> + props[nprops++] =3D POWER_SUPPLY_PROP_POWER_NOW;
+> + props[nprops++] =3D POWER_SUPPLY_PROP_CAPACITY;
+> + props[nprops++] =3D POWER_SUPPLY_PROP_CAPACITY_LEVEL;
+> + props[nprops++] =3D POWER_SUPPLY_PROP_TEMP;
+> + props[nprops++] =3D POWER_SUPPLY_PROP_CYCLE_COUNT;
+> + props[nprops++] =3D POWER_SUPPLY_PROP_HEALTH;
+> + props[nprops++] =3D POWER_SUPPLY_PROP_SCOPE;
+
+They are the same picture
+
 
