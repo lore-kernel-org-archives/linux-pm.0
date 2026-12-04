@@ -1,70 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393585;
-	b=EGnSX4LE5wa65K6NyFotgnUiBQBzyxDkg4/+UKfTxYYv0No/FuqsW+X9vUxyRRDe4Ing
-	 cVGOX0lhTlrua8aI0KS0jt8Lsojjun09Lve60Bv8ePXwY1Da15z9iEdaRP4Z3LHmpRBy3
-	 X3uS8yWV4KDdV0GO90dpsAyZzy2LefX36DzAR7popXVbp0FD7sDRPVb43pr+DpfoaH8ET
-	 vdPhIgG0ejv1hUnUbwmTL9hxagK7iKa77qG3fu9deV5Yweav5ypoyVhe8S1DN5vaJN7we
-	 3XZREEQdPg1tPMGYK3tuERU8a3w6fZVwgubER8nsFNBNRY2pdz1VzJL4Nz4/w2hkKDw==
+	t=1796393984;
+	b=4aXi0zE0JOT9CoMZ06MlyRbHLPewynmM+UJnjCpiZFL67IwSR6gBLcbai46ZpYwRhZIj
+	 yJ2ENr6Lf0jH2ZHc29M1JFTSbDWBeBdAo7QkcIhd5fBAvjhz2mkWQ9va4Z1kSqr8qwB0U
+	 ghdsMPlycOCmsBMLgvXqosMXB9WrovCS2FmVjXsh+/W9DZT4p3KQ1htwdNyqI6mwKfirh
+	 qYj5NYAGm+R9+VeLm07OlBgsLGrO4ywVxoZXf5NMfxl+BWOGWz7dXS8cIdAJD6gh7rOIP
+	 7XszYU6EOA0byqYrBJdhrC19vj3OOm8fGQ8BHknbl+r9H98aLLZlrEDRO4/3Tir+piA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393585;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393984;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=DtCfjAt0M2LXPZxmQiDjRQJ3cNi5imdILpWawbew3tQ=;
-	b=qZlFpypcDYLkigg6WjRHCXFenN+vT0XLYWonQIGO246whkL0SoE/9OCutYSEiDjuaSqJ
-	 4iUuUJOOXFWbTRzKlZEgbloD446f3qIaaRZRz3lWqup/KBtzuJtWMGIf9v+8Dk+wIfYy7
-	 kUSNc1lbWihLkL2MFgafRHybmkIFIa7wiWjsfFtbliDLp3t/AOwIoYBEO+gRYkEtzZebj
-	 992kYMtFNr9FQ/37ZNi5QmjWSVIUaN3EInlG4SWmSZKWcMhhqUzHhbnqoxBIsuZQkYtkq
-	 QnUGrxxuSnPh15MOpdNnGwBSmIuYDfDTWKX9b3H8aJ3IcddVPjtk7ZfhAUK32tDg1gA==
+	bh=w96CnA4HnBXMpLD4tyI5PVFKQVzlH3+oTN4i6J2ylvA=;
+	b=UQ0zLNnNMrbryh4ngq3N+5SG/hgSt8ky9YhxaVr2fNYFC8W5b0LCIWbx50Bs9I9YBnOW
+	 QlG/zWo9EBQ/n+WVcY+jT5mH6ubAjsrz4/A2+OBzEAcl72DWnN9oPUk+7HHwAMH9zeFnC
+	 6a5KzXI6pA0UkwSlJHiXtT+CEokM1dTph8fOKFq5hytdMugEeFCyZT0cm77f2slWmXQfc
+	 8TmlxApZBahQxU3Tcp35mEleDsFGCr+dEv3BHnYTWfaaHwfga3LhhyrJQ7B4IB5zRc2OY
+	 tZrUkI2FMSRN0U3RQjmuViR0jyydTJZ6iVbmhB1011cd5iLaS2sTPC8krrwFvZOBDZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mKV12Hqh;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BfO0W7F4;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56AAE606A32C;
-	Fri,  4 Dec 2026 14:13:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56AAE606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D994606A32C;
+	Fri,  4 Dec 2026 14:19:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D994606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mKV12Hqh
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BfO0W7F4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796393586; x=1827929586;
+  t=1796393984; x=1827929984;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=DtCfjAt0M2LXPZxmQiDjRQJ3cNi5imdILpWawbew3tQ=;
-  b=mKV12Hqh9faPCUWDngj/zAwKldmw14Jln08GLfAHoSWCjl9Kiwwaoc3h
-   DebLgpGP68RddI24BAx81ySvJb04kyN1eruEavtEcnAf15WT5GBSlIh5F
-   RHJw2+MTzQRKmRCJn2uYK3lqzdFz4PViGay8EsELp6tRsYvcrKbs52h80
-   GGQH3xNqzgwEBhFk8b11EtntZqAGPkKiAQT7KcBCDTJki3aUxXdjTZp3f
-   qMjNTn61HS7d58UwdonFf80ulXhuv3aUKGUMg3d86NixXoGzgyqg4yPhp
-   2G9+Qsj0GHl8NNgUXcew7cKVNfV/EcPt+t8fsKRzMQtl+3bvEmFL6I1KH
-   g==;
-X-CSE-ConnectionGUID: 93F5xHBGTGiFn7+vsxlaWQ==
-X-CSE-MsgGUID: 5dfcBGZEQSqqK36Bt1rilA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5393364"
+  bh=w96CnA4HnBXMpLD4tyI5PVFKQVzlH3+oTN4i6J2ylvA=;
+  b=BfO0W7F4H0NcOBnuW+yMy0vrc7ApFfVexJbEL8M2lspW4LoEKwY1E8ki
+   aqquUY2YVxoM36Sdtmg2RZlB7LcljCgXyrzz1bMQdeJPdec0jXSwVFCrj
+   vb/8UNrumClE9d1BKKBM5Tl/A3o+KKWKM0bwY2MIFm6qlahHfvtV5zlc3
+   pO7J1RpnO0wtfDmmN7TR0iaILw2vkm2aRIZPLwgJhRcaXRfV3Px7xdQnP
+   mlLfxyM4sGISFm/QGlZmoUu9nK96ZdFUD1f2T1Ye3jIljstr2X4LlqCbt
+   RTEXagnyL0ATae1rZ8asA3oY7n6NsPGm9vvhV1fnMNXADWlzeVHAdvCsV
+   A==;
+X-CSE-ConnectionGUID: NnPuMwOzTty3VULBf/oKQw==
+X-CSE-MsgGUID: h5xgBb28SK24DEKIpl0n/Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5261194"
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5393364"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:13:05 -0800
-X-CSE-ConnectionGUID: 05K2PdLZT4GEB+xRSYZy8g==
-X-CSE-MsgGUID: Jnc9HB3ER0+xB/GWgTndcw==
+   d="scan'208";a="5261194"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:19:31 -0800
+X-CSE-ConnectionGUID: uMp9hYK4Ss+4kYGW1utrYQ==
+X-CSE-MsgGUID: 5YgDIjtFSBaUunTamDd1JA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="15848120"
+   d="scan'208";a="13895413"
 Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:12:53 -0800
-Date: Fri, 4 Dec 2026 16:12:50 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:19:19 -0800
+Date: Fri, 4 Dec 2026 16:19:17 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
 To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Aditya Garg <aditya.garg@linux.dev>,
+Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+	Aditya Garg <aditya.garg@linux.dev>,
 	Bjorn Helgaas <bhelgaas@google.com>,
 	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
 	Borislav Petkov <bp@alien8.de>,
@@ -101,10 +102,10 @@ Cc: Aditya Garg <aditya.garg@linux.dev>,
 	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
 	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
 	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-Subject: Re: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
-Message-ID: <axLKYu1AxH7NJF1Z@ashevche-desk.local>
+Subject: Re: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
+Message-ID: <axLL5X8wA-DULZgY@ashevche-desk.local>
 References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-3-atharvatiwarilinuxdev@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -116,92 +117,168 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
+In-Reply-To: <20261204131619.5059-3-atharvatiwarilinuxdev@gmail.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri, Dec 04, 2026 at 08:12:47AM -0500, Atharva Tiwari wrote:
-> Make macsmc-rtc work on Intel Macs. The ACPI RTC doesn't
-> work correctly on T2 Macs, so the clock from the SMC is
-> used instead.
+On Fri, Dec 04, 2026 at 08:12:42AM -0500, Atharva Tiwari wrote:
+> Add a backend that talks to the SMC on Intel Macs over ACPI.
+> It supports the old I/O port interface, and also MMIO and
+> interrupt-driven completion, which applesmc doesn't have.
+> If an interrupt is missed it falls back to polling.
 > 
-> On these machines the time offset is kept in the SMC instead
-> of NVMEM, and the clock rate is read from the SMC too.
+> This is the base that lets the macsmc drivers replace
+> applesmc.
 
 ...
 
-> +static bool force_clkm;
-> +module_param(force_clkm, bool, 0644);
-> +MODULE_PARM_DESC(force_clkm, "Force CLKM Key, instead of trying to use CLKL");
+> +#include <linux/acpi.h>
+> +#include <linux/bits.h>
 
-No, why?!
+> +#include <linux/byteorder/generic.h>
+
+Wrong, the asm/byteorder.h has to be used.
+
+> +#include <linux/cleanup.h>
+> +#include <linux/compiler.h>
+> +#include <linux/completion.h>
+> +#include <linux/device.h>
+> +#include <linux/devm-helpers.h>
+> +#include <linux/interrupt.h>
+> +#include <linux/io.h>
+
+> +#include <linux/ioport.h>
+
+> +#include <linux/iopoll.h>
+
+With this, io.h is not required.
+
+> +#include <linux/kfifo.h>
+> +#include <linux/mfd/macsmc.h>
+> +#include <linux/module.h>
+> +#include <linux/mutex.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/pm.h>
+> +#include <linux/reboot.h>
+> +#include <linux/spinlock.h>
+> +#include <linux/time.h>
+> +#include <linux/types.h>
+> +#include <linux/unaligned.h>
+> +#include <linux/workqueue.h>
 
 ...
 
->  struct macsmc_rtc {
->  	struct device *dev;
->  	struct apple_smc *smc;
->  	struct rtc_device *rtc_dev;
->  	struct nvmem_cell *rtc_offset;
-> +	uint8_t shift;
+> +#define SMC_TIMEOUT_MS			1000
 
-No, use kernel types.
-
-> +	bool async_rtc;
->  };
+Why not (1 * MSEC_PER_SEC) here ?
 
 ...
 
-> +static int macsmc_rtc_read_clkl(struct macsmc_rtc *rtc, u64 *ctr)
+> +struct apple_smc_acpi {
+> +	struct device *dev;
+> +
+> +	u8 __iomem *iomem_base;
+> +	u32 iomem_base_addr, iomem_base_size;
+> +	bool is_mmio;
+> +
+> +	u16 port_base;
+> +	bool has_port;
+> +
+> +	int irq;
+
+> +	bool has_interrupt;
+
+Why? Isn't non-positive value means no interrupt?
+
+> +	bool interrupt_enabled;
+
+Why? Isn't IRQ core provides something for this?
+
+> +	struct completion cmd_done;
+> +
+> +	struct blocking_notifier_head event_handlers;
+> +	struct work_struct shutdown_work;
+> +	struct work_struct notifier_work;
+> +
+> +	DECLARE_KFIFO(event_fifo, u8, 64);
+> +	/* Protects event_fifo, shared between the IRQ handler and notifier_work */
+> +	spinlock_t event_lock;
+> +};
+> +
+> +
+
+Why double blank line?
+
+> +static int apple_smc_acpi_port_wait(struct apple_smc_acpi *smc, u8 val, u8 mask)
 > +{
-> +	u64 request = 0xffffffffffffULL;
-> +	u64 response = 0;
-> +	int i, j, ret;
+> +	u8 status;
+> +	int ret;
 > +
-> +	for (i = 0; i < 4; i++) {
-> +		for (j = 0; j < 40; j++) {
-> +			ret = apple_smc_write(rtc->smc, SMC_KEY(CLKL), &request, RTC_BYTES);
-> +			if (ret == RTC_BYTES)
-> +				break;
-> +		}
-> +		if (ret != RTC_BYTES)
-> +			continue;
+> +	if (smc->interrupt_enabled) {
+> +		reinit_completion(&smc->cmd_done);
+> +		if (wait_for_completion_timeout(&smc->cmd_done,
+> +					msecs_to_jiffies(SMC_TIMEOUT_MS)) > 0)
+> +			return 0;
 > +
-> +		msleep(20);
-> +
-> +		for (j = 0; j < 20; j++) {
-> +			ret = apple_smc_read(rtc->smc, SMC_KEY(CLKL), &response, RTC_BYTES);
-> +			if (ret == RTC_BYTES) {
-> +				if ((response & 0x7fff) == 5 || (response & 0x7fff) == 6)
-> +					return -EAGAIN;
-> +
-> +				if (response != 0xffffffffffffULL) {
-> +					*ctr = response;
-> +					return RTC_BYTES;
-> +				}
-> +			}
-> +			fsleep(1000);
-> +		}
+> +		smc->interrupt_enabled = 0;
+> +		dev_dbg(smc->dev, "mmio/wait: interrupt missed, reverting to polling\n");
 > +	}
 > +
-> +	return -EIO;
+> +	ret = read_poll_timeout(inb, status, (status & mask) == val,
+> +				USEC_PER_MSEC, SMC_TIMEOUT_MS * USEC_PER_MSEC,
+> +				false, smc->port_base + SMC_IO_CMD_PORT);
+> +	if (ret)
+> +		dev_dbg(smc->dev, "port/wait: timeout value:%u, mask:%u\n", val, mask);
+> +
+> +	return ret;
 > +}
 
-Really, folks, read the last a year code or so to understand why the above is
-no go (style-wise). It's your homework, you can find all of the typical issues
-in the mailing list archives.
+...
+
+> +static int apple_smc_acpi_port_write_key(struct apple_smc_acpi *smc, smc_key key)
+> +{
+> +	int i;
+> +
+> +	for (i = 3; i >= 0; i--) {
+> +		if (apple_smc_acpi_port_write_byte(smc, (key >> (i * 8)) & 0xff))
+> +			return -EIO;
+> +	}
+
+Missing blank line.
+
+> +	return 0;
+
+This should use proper __be32 type instead.
+
+> +}
+> +
+> +static int apple_smc_acpi_port_valid(struct apple_smc_acpi *smc)
+> +{
+> +	int ret;
+
+> +	ret = apple_smc_acpi_port_wait(smc, 0, SMC_IO_STATUS_BUSY);
+> +	if (!ret)
+
+Huh?! This is way non-standard. Don't do that.
+This is a semantic mistake.
+
+> +		return ret;
+> +
+> +	ret = apple_smc_acpi_port_write_cmd(smc, SMC_MSG_READ_KEY);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return apple_smc_acpi_port_wait(smc, 0, SMC_IO_STATUS_BUSY);
+> +}
 
 ...
 
-> +MODULE_ALIAS("platform:macsmc-rtc");
+> +static const struct acpi_device_id apple_smc_acpi_ids[] = {
+> +	{"APP0001", 0},
+> +	{}
+> +};
 
-Are you sure it's a best approach?
-
-...
-
-Overall impression that you copied'n'pasted AI slop without much effort made on
-editing and understanding. Also looks like each patch requires a logical split
-to a mini-series.
+Where have you been last half a year?
 
 -- 
 With Best Regards,
