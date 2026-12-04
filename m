@@ -1,75 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427414;
-	b=nGCNDtMQiHG1gjyGOuH5PFuwL4RSgWwjV/y4WnQlte3o97itGAvTS5ShO9ujwagH6qXl
-	 IV8Ze4irU6YqjKkx42eaD06TRucMx2JuWd6rmEeGPq/itMEV01suDig51rzAF3ggTPhAa
-	 nUxX4x4bDcO4c91OKXK9U8oKiToRvI6WSTBaRSN/exCw3BQVbG2xS7oeVW/USYUSbkKwb
-	 wSnb0MN9oq7Fa4UvEmk8zsMOqufY7aHMuXA0CAAnI1QLURSkDNBZey1DLRNagweY0dAPD
-	 VAXTqq/xiqohWrfk9fR15M0bV5kH/g1SaFvzB+zx4pqiiC3Z6q56bMt5MTSqXNog/PA==
+	t=1796427421;
+	b=D7N53R1sYHM0mZ7UKwxKl3oExDQUPF563MRa4YtxbjDfNW826hKwLJM467YXJfl5lPTc
+	 KCh+i7hunmGUW1M4d7HN5lYhpzc8GM1/MVaz4b6ejgrfdg5DMfPikZzsct2JZy1Y92r/E
+	 Qb5gDZmXjIOsfQ2s14W72Yb9bB3tvXlTShxfhn3wgMeHEuZ5SPwCu3RXMRubtpGLCv7wA
+	 jMZuNVdVcfmI7nUNnCF8k8mFQ98JCjWiZKUE1gI8mfEFzB7ymFcNHBSV7OzxhQO30P2K0
+	 vYH08V16VaL1AMCUo/CB7gzMG700xdgreHSpF1TvpCXE12kFVR/mV1cfapzwGlVDshw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427421;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ISyLozEG+eIQ30ClrWAUVqjYU/ZUNVj4y7qm8BdrS/k=;
-	b=BLb6IGA+0kZZLAaG/780xw1DRn3lwwQ7Sfo8JwSf0uG7O2GirbLpWlnDncleXdGz2DfK
-	 abIEBDQAbSZP0J69Ln4c0E0UvSXPEIjxryNzdD02ziCaity+E2GwWIOHWjZg8ofhh/RGy
-	 x7L5f12skzbFGY8Co+eISPpabLeHRK1grbPISMcfRS72M8weSzerZ/LMDjTN43exX+YLC
-	 wFMc6/phYzlozd9kMp+hvxqRHSNLSC3vHmTK1QItkBe0flBJYTrNU4yb+2/es+VEv3GOm
-	 eh3dxJ1s9rJg6+Q9ly+wLUAGjckKSsCCAZRMEo3ajvpF/6RDLAdet8Qq6BVYzuVbh5g==
+	bh=mvNQxuGNH/s04+g6EaAfZ0IGFwrCDK6Q4arBqtcf59Y=;
+	b=aRkX/sTM1Y7ximBdEzjnmraob54VgQxsK5XGbY3EMVhkWEKF6NBG3hDRUshl269Wzz2h
+	 5UlEw9rs3wsHOKraUpAgCAVUfTkeUuLODrtX9ySDZ4T35pYVeYfrDmRIJSz3SxnYQGPE4
+	 0e7G1qg5zlT24k5l8j0pUT/ArluJ6tK5wmveffCO7TVZNQMLy+8DxX6PSja1EKq6fLtDE
+	 92sV4Bb7EtlvkB5EZCup7xJfnI53gUPnSSzpRlQuhoDyeCrQHPr8FREyyUL3yzywoxDPp
+	 ursCOkBGLLPmIC/7WJdHRW7sODbgD3oH2YKGYJUJHrawbb7yzIS/XAq2gHtav+4knOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRF8qtCo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lxjE5/P1";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F688606A6B4;
-	Fri,  4 Dec 2026 23:36:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C803B606A333;
+	Fri,  4 Dec 2026 23:37:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRF8qtCo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF65C1F00ADD;
-	Fri,  4 Dec 2026 23:36:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxjE5/P1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC4A71F00A1E;
+	Fri,  4 Dec 2026 23:36:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796427414;
-	bh=ISyLozEG+eIQ30ClrWAUVqjYU/ZUNVj4y7qm8BdrS/k=;
+	s=k20260515; t=1796427421;
+	bh=mvNQxuGNH/s04+g6EaAfZ0IGFwrCDK6Q4arBqtcf59Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iRF8qtCoDda2bBOSJFMAfE4ugjBbMFtp2Y7xB7sTRvcN7I752fKpSOM1AgEOLCgku
-	 tUdNtMQl2jAA3O9gzrde3izVFXTSYbIn0swS+amSg1W1agSYG2lXV6Qqu+W6XQIren
-	 pusSkTtUh0QNKtiXTBu93t/VkqGxMLS1HamRSbQWaJBArZkvdJ0zu4cuzgzXQB6mMG
-	 68V6j41d6eX0jBleqRKRjLk++29YIherrY/KCrqY87yLqbZlc6L5WWgclBr1Y/3N3n
-	 QbsAnnmE0DibzFk8DbqekgMfFb0WqdXvV8T65N9VIbQtEuVenv69zRwRukvlK8c1zX
-	 vT70aFufbs+iA==
+	b=lxjE5/P18wETJ2jTZ+BrueZdgp4VEqL08CO3jBbAwAoL+CGhGWZNhmOw1KTQbTH9/
+	 ptqMXKopTxFDW0MhNKqiz58RHWLwbD6+7hCMnhbY8HVin6axh6wiNsCGnehPEcagW2
+	 d+S+UJ+dxe0kkpzIhmrPpVsxvGn9I+5a3uhZZWkhm8XNkrlj4JeiUlzakb5+Ij0bBj
+	 nItZxXLcWgXNRzr3VP3wVQzvVQ4V4zJPH4PXIflZ7PdehuFPMeUNEGbg0qNQTR0Uf+
+	 WdXtjaTQkdb5mP4SsQp5TFzvlujCD6AvOpaWkghUrQTL6Ust8hq4x8O9dEgjWuXbuI
+	 U2lVeghcJJwRw==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Georgi Djakov <djakov@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Luo Jie <jie.luo@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Ilia Lin <ilia.lin@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Cc: linux-kernel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	netdev@vger.kernel.org,
-	quic_kkumarcs@quicinc.com,
-	quic_linchen@quicinc.com,
-	quic_leiwei@quicinc.com,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v3 0/4] clk: qcom: Add NSS clock controller support for IPQ5210 SoC
-Date: Fri,  4 Dec 2026 17:36:12 -0600
-Message-ID: <179642739258.1649732.16745391994995867940.b4-ty@b4>
+	linux-clk@vger.kernel.org,
+	linux-pm@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] soc: qcom: socinfo: Drop DT bindings with IDs
+Date: Fri,  4 Dec 2026 17:36:19 -0600
+Message-ID: <179642739310.1649732.16200048724164511077.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261116-qcom_ipq5210_nsscc-v3-0-1eaf92698379@oss.qualcomm.com>
-References: <20261116-qcom_ipq5210_nsscc-v3-0-1eaf92698379@oss.qualcomm.com>
+In-Reply-To: <20261123-qcom-socinfo-id-dt-bindings-v2-0-4504c1ce869a@oss.qualcomm.com>
+References: <20261123-qcom-socinfo-id-dt-bindings-v2-0-4504c1ce869a@oss.qualcomm.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,25 +77,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 16 Nov 2026 02:19:47 -0800, Luo Jie wrote:
-> The NSS (Network Subsystem) clock controller on the IPQ5210 SoC provides
-> clocks and resets to the networking related hardware blocks such as the
-> Packet Process Engine (PPE), the six ports, XGMAC PTP reference clocks,
-> PON, EIP crypto engine, and the SoC-integrated EPHY (2.5G Ethernet PHY).
-> Its parent clocks are sourced from the GCC and CMN PLL blocks.
-> 
-> The NSS NoC clocks are also enabled to use the icc-clk framework, enabling
-> the creation of interconnect paths for the network subsystem's connections
-> with these NoCs.
+On Mon, 23 Nov 2026 23:12:09 +0100, Krzysztof Kozlowski wrote:
+> Changes in v2:
+> - Fix order of QCOM_ID_IPQ5404 and QCOM_ID_QCS9100
+> - Keep QCOM_ID_QRB5165 and QCOM_ID_SM7225, as these are the last ones
+>   allowed to use that DT ABI
+> - Commit msg fixups
+> - Link to v1: https://patch.msgid.link/20261122-qcom-socinfo-id-dt-bindings-v1-0-eeee0ffa25da@oss.qualcomm.com
 > 
 > [...]
 
 Applied, thanks!
 
-[2/4] dt-bindings: clock: qcom: Add NSS clock controller for IPQ5210 SoC
-      commit: 04ec4c08f276bb0558610e1b2739419505329310
-[3/4] clk: qcom: Add NSS clock controller driver for IPQ5210 SoC
-      commit: e41acc0d2073f022fefb50dd29a1da1f65a82b32
+[1/2] soc: qcom: socinfo: Copy new SoC IDs from bindings
+      commit: d7875a9f4dbbfc4a37e612ac51c7f9ac5907b10d
+[2/2] dt-bindings: qcom: qcom,ids: Remove unneeded ID constants
+      commit: 8186173ce76b80dc4f5de1a90993bf08a846b853
 
 Best regards,
 -- 
