@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796415580;
-	b=Km2VeijxrZ1AKATEB7WbbCYboDi4ah656HALhGqP1wgQwfS8gcvlnWUwYV6p5DHvYaJ/
-	 4NJ1BJ5O0FyVrNyLFK7xuT3XerY05xyKvOrwePks1+39FyIlPJS1TC7a3oOQ+DXHJUpPg
-	 UKGnxi8xyDY6k3S7rJaGnsfU9WLEDxY9V1soqqU5qwaCYJBnMbK/oPZCyKsHqE34SENXo
-	 T9AI5VDQ7ecVHz5GL3IDIYvpLEUIp0HmSSN387jO/4pV16ucyA7efa/NR7+pGXQo9oPGE
-	 E2DR4db3ky5QebcbZJP4M5TUlmCkijKzvVnieaSTF23OVR12U01VZXZ+CwTiLP0i/5Q==
+	t=1796415749;
+	b=RRSm+zI8IRckLsWuoNeTp8Uo7aC7jnJz5sIpc/dX6gMwXy/RJDh6B8RVlLxSS3nxLtx8
+	 wLR/ONS0csZ6kpZ3LcVEsA3KxaptLAKrZUVYvoT0Unrxzc02R+ZjCQDDKUKMGOBq3kPhB
+	 hq7qMKz7TjoScmFomYU3A778GLjfRZ1zGPqOvTYWMFnWnGOvItlRgzdgaXcsRIqThtgY+
+	 dBgS9ZtyBETxGRiyyY4ZsASTA6VSKaq/SWqZB2+ZB9QnJfIIdynPA4osH1sCStm225Lst
+	 dvZI9ZamF6Xvzz6skEHKObE76i/TBfxOaO3zzNIelqzCft7b/Rz5sVV+wH72SCU6kFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796415580;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796415749;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=bw1744IvWWo/CXiI1Bi8l6fCtujBd/NjQrSrfFeOW3c=;
-	b=OrhmpNt/2JdajxzhCGUFImpNoG1xX+0vRaHhBlpeG+LcXEmzjkH3kobW1yHMQOsp1KnB
-	 KPIvdFgdUXwq6JTjTjsafQzBkFosWGTofkmp81num2BPvkhPmXVVuvg4MDvLQZizXxGmM
-	 04h5sM58ihmjKQhHwGciB5WMGvUbRWRs14rt9+rIhrPAK+FIKX+LoD5svApuLI903U8UY
-	 0HXckevjqI7bdzVHb5D4oXe4f3r52maYG15EqdTh0mz3/yYAYe4KWHLvdBMjzKzHjxPOD
-	 pCz7VExoxqvks3Z2d9iLrHX7TGsBuy6uco1eC0FuenQzXhQdJZ3icHLvcbhQzPOVXfQ==
+	bh=lzlSduvHovPEwDCDevmjD+qMJTNI1rumXwp2Q2iZI3g=;
+	b=BQU0/IywIoXTvgIB/BVOl9urYOSSQ8Qc19ahTeT+u6rOJfUnEU63yDPDBGCEU06giUXX
+	 BGPWDMeN75kpsr2PXbCZWn2osffOtZyHAWdA/0aIO3DVI2JOLcf+lDneNrCKYhC89DyX9
+	 1Q4FDTXuDIBogGh6za56CV/dZgL9w2mJhLkh0feKWU4o/qr5A45wNY/dqXg6xBC1Me1kg
+	 XboSrNHr/xPLIz0zDUgN3huHqAZdyMMxlxO+uAksfsmw7PgCyTwIgyOeo8yu7BXt3e/YC
+	 /hgjbfwX7TmSN2A5CBAGY+4L9uXIb8Y6NYs/Ozmqdsvvz9Ez+pexGwguy9V0G4ks9pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I8puep25;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkVHiw8l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28366606A332
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 20:19:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD98D606A32D
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 20:22:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I8puep25
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA6361F00A07
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 20:19:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkVHiw8l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4D391F00A12
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 20:22:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796415579;
-	bh=bw1744IvWWo/CXiI1Bi8l6fCtujBd/NjQrSrfFeOW3c=;
+	s=k20260515; t=1796415749;
+	bh=lzlSduvHovPEwDCDevmjD+qMJTNI1rumXwp2Q2iZI3g=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=I8puep25k58pCj5Nn1Wqc0o2UZZ04yPlfO47b8lEnjzY90M/xnp6IRklPDWcl23c2
-	 1qbSixLVlnqCtZ9HPvKghWvRVNx3ZpI812jMM5/pd8y49YN17XpnnkCliAW7G6GVVe
-	 d3Xhzeb0pSBLCEetLpm9s1+RuZ5hL8Rh78vZicaG4BgOMOvkakn/s3zK1sLXquxZm+
-	 Ps5+YvbHVVUk5O4FsUZ33i03zS3mr0IGn3Q2MiSp2X/8pamyreZdMf5uqReN86iG16
-	 kUHlz8ePxm58yjCih2R9OsZfkvp53V19p1pT+nISBIdrV2NlhoxQTDrnB7LzNMHnwD
-	 webTwfJjN8v6Q==
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5bccecba199so1282149e87.1
-        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 12:19:39 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGu/EXr4QqLf7V4RuktCj+iCddWT/aAr41yW44lyj4zaBdz+nR173NbfJ6do7QsdYFW3Dib41Om/Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Ya+XAHgiWxHYLApj0hr+52yQP5pkmDPFpAaHxIWs2CvSPWzb8
-	9M19pJrE74WKFkoOXac9KHvoQqvKyDzUhfWmwWghLbcTtUCkMZgHIYe3/66j1qXjqpdG7AcCVNw
-	POj94HQDiBgD5hKdtfyqTVBKKEzlS/os=
-X-Received: by 2002:a05:6512:3e1c:b0:5c1:a403:60f with SMTP id
- 2adb3069b0e04-5c38620222amr846742e87.39.1796415578092; Fri, 04 Dec 2026
- 12:19:38 -0800 (PST)
+	b=JkVHiw8lOWM8CclCwNNAsFxHGqv5mRB4ZXAjR4nRaG9Z38TJRgrx6DuNXAjfLWQQg
+	 74MJktUZUmQHnchQT2i/n1X/DWCwGdr8QwGgpX3YLknXdXQI2OSCMyi2uqbM41SUyf
+	 iHOFYqHuZAILbMJshyTtlXebEjNEst+wpMvu3xmRawwL2onDSn71KPDkihcxwj7Slk
+	 yT4qS104ao4JLEuNjw97wEPrU5WgMM3eE8zrDS3o/Y6wkBBXDlg0DAsPWP/dv/Ss74
+	 a+PTEMRSBS9UcPa6wvhvy/20JprXOVHkJ9tSkWpo7NmCZ2QnEBNxANecete/Rzsdde
+	 MCBYhCtUaLEiw==
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c158c4c15fso1431752e87.1
+        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 12:22:29 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFN7SJtuBGxsEDQoDkxC976qVkcwtlCiY3jsal6vODP/I8l5dhfELOyvwg/m0d4wT0/NZQx4Xh0Zw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9J67VwZPvRdl9MUdjfIEBdaO57Qx8JsOcnO6Ncg/Q7q4QqEIWG
+	lh9rHiwHMc6bOv1sEqJNNZyRP9KsvYAMc6gOHUMjA+NvTxtaz6MNkgr/MvJQsp3KimLc00xyI/J
+	VNdUcKNMY5Dnb7HBsfsXxFOhz3OpCxZY=
+X-Received: by 2002:a05:6512:128b:b0:5bf:f6c1:430c with SMTP id
+ 2adb3069b0e04-5c3799a3030mr1559959e87.8.1796415748119; Fri, 04 Dec 2026
+ 12:22:28 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,68 +59,75 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <6056379.DvuYhMxLoT@rafael.j.wysocki> <axMWoYeF52j6xcP_@google.com>
-In-Reply-To: <axMWoYeF52j6xcP_@google.com>
+References: <20261203195529.3063246-1-lee@kernel.org> <20261203195529.3063246-2-lee@kernel.org>
+In-Reply-To: <20261203195529.3063246-2-lee@kernel.org>
 From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 4 Dec 2026 21:19:25 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0j2iY_+6d-Pb+oL48BfbiAeXWEBdOhnWQ1_X9gSaAwWXA@mail.gmail.com>
-X-Gm-Features: Aa3M54pPhHx4pXHHmozvIjweKyK-W2HZ4wIhgJng76PbUPTQ_iP61VpbCeGGqfA
-Message-ID: <CAJZ5v0j2iY_+6d-Pb+oL48BfbiAeXWEBdOhnWQ1_X9gSaAwWXA@mail.gmail.com>
-Subject: Re: [PATCH v1] PM: runtime: Check refcount value in pm_runtime_release_supplier()
-To: Brian Norris <briannorris@chromium.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Linux PM <linux-pm@vger.kernel.org>, 
-	Linux Driver Core Development <driver-core@lists.linux.dev>, Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Date: Fri, 4 Dec 2026 21:22:16 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0gg5PiSxAS_BGGCy3t2KXeP+g3isSJwi-iVr6i7sGmPvg@mail.gmail.com>
+X-Gm-Features: Aa3M54qKXvfkpazketqMs5xf3Ih2jWxcS0_gz0skYwhzLvr0_8u7LwOVRogAKaU
+Message-ID: <CAJZ5v0gg5PiSxAS_BGGCy3t2KXeP+g3isSJwi-iVr6i7sGmPvg@mail.gmail.com>
+Subject: Re: [PATCH 01/10] thermal: intel: hfi: Pass byte size to
+ alloc_pages_exact() and free_pages_exact()
+To: Lee Jones <lee@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, Jez Ng <jez@sfcompute.com>, 
+	Aubrey Li <aubrey.li@linux.intel.com>, 
+	Ricardo Neri <ricardo.neri-calderon@linux.intel.com>, Len Brown <len.brown@intel.com>, 
+	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 4, 2026 at 8:38=E2=80=AFPM Brian Norris <briannorris@chromium.o=
-rg> wrote:
+On Thu, Dec 3, 2026 at 8:55=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
 >
-> On Fri, Dec 04, 2026 at 05:05:44PM +0100, Rafael J. Wysocki wrote:
-> > From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-> >
-> > If the device link's rpm_active refcount becomes saturated or
-> > underflows, the loop in pm_runtime_release_supplier() will continue
-> > until the supplier's usage_count goes down to 0, but that may allow
-> > the supplier to suspend when it is in use for reasons other than the
-> > consumer dependency.
-> >
-> > To avoid that, check the refcount value, expected to always be greater
-> > than 0 when read as an int, and break out of the loop immediately when
-> > it becomes invalid, instead of checking the supplier's usage counter.
+> intel_hfi_online() passes hfi_features.nr_table_pages (a page count) to
+> alloc_pages_exact() and free_pages_exact() instead of the table size in
+> bytes.  When CPUID leaf 6 enumerates more than one HFI table page, only
+> a single page is allocated, allowing hardware writes via
+> MSR_IA32_HW_FEEDBACK_PTR to corrupt adjacent physical memory and
+> intel_hfi_process_event() to read out of bounds.
 >
-> So, erring on the side of "hold reference forever", instead of premature
-> drop? Seems OK, especially for something that should be extremely
-> difficult to hit.
+> Convert the page count to bytes using hfi_features.nr_table_pages <<
+> PAGE_SHIFT, matching the local_table allocation.
 >
-> Reviewed-by: Brian Norris <briannorris@chromium.org>
+> Fixes: 2d74e6319abe ("thermal: intel: hfi: Handle CPU hotplug events")
+> Closes: https://sashiko.dev/#/bug/linux-213cb649-d604-43fc-b43b-8cb453a25=
+2d6
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
+>  drivers/thermal/intel/intel_hfi.c | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/thermal/intel/intel_hfi.c b/drivers/thermal/intel/in=
+tel_hfi.c
+> index 8ff094eccbaf..19355679c1df 100644
+> --- a/drivers/thermal/intel/intel_hfi.c
+> +++ b/drivers/thermal/intel/intel_hfi.c
+> @@ -470,7 +470,7 @@ void intel_hfi_online(unsigned int cpu)
+>          * even after having been reprogrammed. Keep using the same pages=
+. Do
+>          * not free them.
+>          */
+> -       hfi_instance->hw_table =3D alloc_pages_exact(hfi_features.nr_tabl=
+e_pages,
+> +       hfi_instance->hw_table =3D alloc_pages_exact(hfi_features.nr_tabl=
+e_pages << PAGE_SHIFT,
+>                                                    GFP_KERNEL | __GFP_ZER=
+O);
+>         if (!hfi_instance->hw_table)
+>                 goto unlock;
+> @@ -508,7 +508,8 @@ void intel_hfi_online(unsigned int cpu)
+>         return;
+>
+>  free_hw_table:
+> -       free_pages_exact(hfi_instance->hw_table, hfi_features.nr_table_pa=
+ges);
+> +       free_pages_exact(hfi_instance->hw_table,
+> +                        hfi_features.nr_table_pages << PAGE_SHIFT);
+>         goto unlock;
+>  }
+>
+> --
 
-Thanks!
-
-> BTW, I still think all this rpm_active logic is very strange. We
-> shouldn't ever need to increase the rpm_active refcount larger than a
-> small handful (approximately on the scale of how many DL_FLAG_RPM_ACTIVE
-> links are created with the same consumer/supplier pair), but...
-
-True (I actually had to recall what the original problem addressed by it wa=
-s).
-
-> ...we actually can dynamically increase rpm_active forever simply by
-> calling pm_runtime_set_active() repeatedly.
-
-If anyone does that, they will get what they deserve.
-
-> This feels less like a refcount and more like a bandaid over poor code
-> structure.
-
-So in theory, __pm_runtime_set_status() could somehow avoid calling
-rpm_get_suppliers() if the current status of the device is RPM_ACTIVE,
-but I had not found a good way to ensure that it would not be racy, so
-I gave up.
-
-OTOH, I'm now thinking that it might be better to combine
-__pm_runtime_set_status() with pm_runtime_enable(), so there would be
-two "stateful" variants of the latter, pm_runtime_enable_active() and
-pm_runtime_enable_suspended(), but then there needs to be a separate
-way to clear runtime_error (if set) and system suspend/resume enable
-and disable runtime PM.
+Applied as 7.4-rc material, thanks!
