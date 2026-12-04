@@ -1,58 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413351;
-	b=XDpipQ34TPTxt1QqDMjhNXqsZqSZCx26819THeCP++cqwu0g1A98lWD1d4jSTTkSF6OD
-	 YdTbaXYXSKeTT8fKwgbDMdsGWJ5VCkvtyReaQ5eHfi5ZlTMQL8GmjWh635qQFD5yowpLo
-	 J9WHA9BH9R3KdBmZ8Xt9CeIPCN7XnnTzv1F8G1iFrRUAhpj2jg7MX/cKTxKhd+Y3O5BL+
-	 yfSNLfZ03eddNH6QdWwKe9hZy8GGn4qrNPlR9WY1orYB/Xysg5aIufgABEOKkJqrXvRlT
-	 LUstTbphwat7FV3lougeuMnXt9a6lo6HV2KO6P6LOXgtfQhsVuYxlT89HlUawJWJ4Aw==
+	t=1796413353;
+	b=ILNhhx3j4tAdrktoUyUOZQPSkW+8JCD3ftAhztY1DrgPFG/9EXC3OJuXuenSsupzKPwy
+	 9cDF09M32gLiXRC3GnQBwIywkhMmPL77Kzz37w6bfdM5DJ9QuSaPqhPQLZcp215rLNS5S
+	 dTD0uYljtAOspZ6+/ZauFV8o1qu4gost3r4hi82vJ9WZWkP7C7y5L96WjS1cBRB4tGkeX
+	 nYKhv0Liir1l5jcDyQ6rCtef0D+VVnLL9e29Cx0/m0imoNeIZEtUVVu3izyJIIQXNbfAG
+	 CauNl2og7aRu7gT+7jDnjjJpgkOVxgG2Bb+UVq5tqbiZaNiA/pRGGQAuUqQhyBqgfvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413351;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413353;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Pvyd8LPioR2jMo+RoPqnuAMtsTDQvJDsV0xx6EHVPUM=;
-	b=dHm8Amh0vI2EUCjbqPGxeSxRAJPqbeud0/WwaOGbFLh9sxqY3w5zZq/0fB1NS2+E5hUR
-	 EiNc1RmQClgVe3qcB9qH4Vkk5ezz7EvenWdafSU6r5DXZYChSUmavHt8FD6f8R9luO/Hs
-	 d25LSh5Y+McceCjU0YP20hbtculdlRxX4llaxnVo2k8lvso3IszPsDKeEG6nqyDhbnPQT
-	 TB2XSwSb4NcOZGLUGyC7RKPT+i22vTENxsf7xmSO/AIJEnES2RdXFv213i3oz4QYBSIbd
-	 F/RB3JxSeripr4O+a7nLtEVzxEgDtKzB3JJUS+fwIE2g7Dg1ip/WI24fahMu5AiV7PQ==
+	bh=j7xxAgadY6gixn+K2N8nlZxdkBVZUuU5xTGsXDEPy5o=;
+	b=VIVAajRuarSFnHpm4qThi9cQNk9rtmjWioobWs0DP5I9Uu2iIOy2pBOHTHj/EMo/utn/
+	 c51QDJ0BOWeAKid2XWFTb5a/XOtQ/sl23OYT0ui0PRwvjhsDkfHxiOlUM9hkMRIp5RMke
+	 bAP12L9rzsq+lJuuhnkEm2qoBctLLcXQDc+XWhvelXbTzLp7XYCC3L6etdC+7uah6GW0w
+	 GnPRrGiL1M+J2vm+Ya3QOWlwN83CrMnFFv0gp38WypH2zOKokQPhD2DSChMTc4dF6uuzP
+	 uAOn37lZOeNiqBBo7bXoTGRzXTBuypwHlTYDbWkAh2kOMfLadVtblZlDKc+96PGvQfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B6gzOEfa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8gP3jtA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B91CD606A691;
-	Fri,  4 Dec 2026 19:42:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31C5606A6B6;
+	Fri,  4 Dec 2026 19:42:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B6gzOEfa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D50E1F0093B;
-	Fri,  4 Dec 2026 19:42:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8gP3jtA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61C711F00A17;
+	Fri,  4 Dec 2026 19:42:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796413351;
-	bh=Pvyd8LPioR2jMo+RoPqnuAMtsTDQvJDsV0xx6EHVPUM=;
+	s=k20260515; t=1796413353;
+	bh=j7xxAgadY6gixn+K2N8nlZxdkBVZUuU5xTGsXDEPy5o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B6gzOEfa5LHWR/7R5f3+lRliEjndN35Yrss+5W1q5EwQ2ABEJRKVUBVunbb6Ox3zq
-	 ANgE11DFLvnyJFvx9/+uLjWavgAIMNw9GlAiK6igZzypRnAwW0omGgWOYvuT5Fhmf8
-	 dxgCfAJ4QpRDx/oce5qHR6KE8217YKh42mx84l7SVz20I9UEjyoqjBsdKrC/I/pfF1
-	 Q0MLAd/SD/ZyHf5mgDhFqgLFTJg1GP4fiSlX1VoZcGEerwVKjzGVo/qON08M8Fg2w4
-	 KJ/OGuUEofteeLymzc7vmuKDd86FPKegvTWUlU1plTfXUEYHb3/OR9Qy8QBqbTVh6r
-	 tMxIRWC1mUYRg==
+	b=N8gP3jtAHTR5pYE3krJVh/CNMjrOfpvYpP9dzqqK3VZ4Tk3NTzdK2DT+wL+/FW2fN
+	 Zvcg0bgWZHn+3E3PpDkqIisNk6roI5yBDCS6PA2DKvKlXnxgQzdT2Wpq6NjiztpQPz
+	 OOwYln6DUiCF3nocJs9R9gZnSEZnYPdFmXshwoAogGg7s2+MUkUBnGDK1xqx3YrjND
+	 bWXkh+vec1uRlKncOBH4/rIkUiQjm1kEDKSTTo++qEhihw0q4EZH7LYXYH9y9zJJYM
+	 ycBZewmiA4cwfRtHJW9ZY4RfeCeN1UvEmwQoj0rdNW0S2bN8bjOhwP+NUyPnB4fLFf
+	 +w063NO2pxsCA==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Birk Skyum <birk.skyum@pm.me>
-Cc: linux-arm-msm@vger.kernel.org,
-	linux-remoteproc@vger.kernel.org,
+To: Casey Connolly <casey.connolly@linaro.org>,
+	Sebastian Reichel <sre@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Fabricio Akio <fabricioakio@gmail.com>
+Cc: Robin Snyders <robin@snyders.xyz>,
+	David Heidelberg <david@ixit.cz>,
+	phone-devel@vger.kernel.org,
+	Richard Acayan <mailingradian@gmail.com>,
+	linux-arm-msm@vger.kernel.org,
 	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] soc: qcom: smp2p: Start over after a restore from hibernation
-Date: Fri,  4 Dec 2026 13:42:06 -0600
-Message-ID: <179641334337.1124094.18440149238942147966.b4-ty@b4>
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Sebastian Reichel <sebastian.reichel@collabora.com>
+Subject: Re: (subset) [PATCH 0/4] power: supply: qcom_smbx: report charger state changes
+Date: Fri,  4 Dec 2026 13:42:08 -0600
+Message-ID: <179641334329.1124094.1272201683424242276.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179158127177.70185.5691100900886332545@pm.me>
-References: <179158127177.70185.5691100900886332545@pm.me>
+In-Reply-To: <20261003-qcom-smbx-chg-state-change-v1-0-fffaef446932@gmail.com>
+References: <20261003-qcom-smbx-chg-state-change-v1-0-fffaef446932@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -66,23 +77,24 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Fri, 09 Oct 2026 21:27:54 +0000, Birk Skyum wrote:
-> smp2p remembers what it has negotiated with the remote processor: where
-> the remote's item is, which of its entries are matched, that version
-> and features are agreed, and whether the remote's last restart has been
-> acknowledged.
+On Sat, 03 Oct 2026 16:45:20 -0300, Fabricio Akio wrote:
+> qcom_smbx does not handle the charger's chg-state-change interrupt, so
+> a charge completing is not notified and consumers can keep a stale
+> status. Allow the interrupt in the binding, handle it in the driver,
+> and describe it for PM660 and PMI8998.
 > 
-> None of that holds when a hibernation image is restored. The machine
-> has been through a power cycle, shared memory has been set up again,
-> the kernel that loaded the image has created a fresh item for us, and
-> the remote starts from nothing.
+> Tested on a Motorola Moto X4 (PM660) with the sdm660-mainline 7.2.3
+> tree: each charging-state change is notified and the battery status
+> follows. The PMI8998 patch is untested on hardware.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] soc: qcom: smp2p: Start over after a restore from hibernation
-      commit: df7a6d73024939f34e0d0bfda1bfecf390928ff5
+[3/4] arm64: dts: qcom: pm660: Add the charger state change interrupt
+      commit: a44322df1f9a40d42f9f9bd8a5c27e11b76838c8
+[4/4] arm64: dts: qcom: pmi8998: Add the charger state change interrupt
+      commit: 3e4becd5b74f3078803179a0f14a9296a07a70e6
 
 Best regards,
 -- 
