@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.60
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410292;
-	b=phqcMrvcIuhv2I+Cq/p9A6yWn9jVJUx4gGWyQT8B3mYpMhDTn3rOAQD3L6kt0Bz3lH8+
-	 8gi04hGK31bLfJdD4FswHUrdDwafBc0gZYm5PEBmNCAnACnKmPLBHR57zb7mWBMPk/i9O
-	 2swF1umjfcL0QZql0CHImdjT2wIPtrYc/ARRMqhknMAJMRgnR7WzZURFloplPGaLscEiO
-	 hdHEj1q8nM8lTm/MUFWbKNglv1/Nzb+8Ccpdd+fpuCShUsxOvlUBkvI9ywrgowjpuxH+b
-	 Owpwan2dUVFVB5Fh3eksAdngXjaVkY23DpTdb4NJ0f88bojGNO0ZHhlgKjRy8IMcuWg==
+	t=1796411490;
+	b=v6dEZZ3qFSEya/o0AZslRHdKIsVBTGPJvqHc6w9kzTdg/Gsk+S7jd29wWDmc7ajgIKYi
+	 vFdSLIJNi5jtKqcs7449MEfHRDPlRtsTdr32bw9UJtFMufGfYr5ETkO7XsCZAkEYO3G9P
+	 N4UdP3f9SFF4h4SzuiqJYDZfoJoYK7CAH953XN9hd26n27wybOqGnGH6dURsNSVUdr0S2
+	 Z2icdl1m2Rp4RfgU6c2o4NGBCA1uQMIHX6T6Eb3+RqpZGh7roBAUCjMx7lznH/9aufx8v
+	 gmgzJc9lt1vu+vwvuT8oko2sXmWhaoT7YL87K6/+uagt6dp7mjwFCoQJr40wc4trExg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410292;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Content-Transfer-Encoding:
-	 From:Mime-Version:Subject:Date:Message-Id:References:Cc:In-Reply-To:
-	 To:X-Mailer;
-	bh=+sdtuj2H5fEM/tU1uJhBHWtACZg9Ssk1WQ41y2/SPxk=;
-	b=PZPYOm6eetRieHoG7ItDI0ZG/nv4MZrPvmG7621g5C/eya0b6yvPiuWImHix+btbEnME
-	 sb9P0vABi0mRnIuntMd/PDrAD1oMI//d24wRT5hvCjOacItdkKKggXviQIa6RpRvy8Yen
-	 S/WzQo+ByJyTK6Rx2SBmP5wysXAYTb9KWPiHPE264LMG26PpMJh/n1mfgCvjRfuPjBxxN
-	 FfS55cAPu5ISmKANTEb9eqb+TlDszA/zRZ/AtwPZk5lhrfVPzY3FgdC51dfUBJJr2eaf5
-	 TeSFOcmDhtr11WPSaENxC4AuMzHLIBVy9FPKcOVMYqPR3WweErfJEUDgOYlx/7kCFrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796411490;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=MVj/t+0++fQVsRVSZNW6aBCWNkST2p01A+0isA3HToc=;
+	b=mUwf1ZLL6PljifRgvhVjRzDh9rTW2qp26xInAQWSG1wRTbD6JDC2vsjFIbqmHbOSrdLY
+	 04ls6wyxxXGgfpct3XOXul+JAm8NaNpngAZFHeYkUgClO1wmrB2kTPkIohdXjB0nt9pd1
+	 MtHhi7YmWeNsQ0BE5O56IUbnANq09JQkeVrXcuQ+ZMRaxOUwN5YeAaUiQMxkknwyVK0fJ
+	 8v16cXHOuaGl9es5gNzEIZjq4zAKMB+5xM6/avTDWNpKVtvAbsLblBMOxzJMD/m09+UvQ
+	 O2q9x3S6xSOWPgJaCk6II3E2Qk+yuaErId+ACw0O8KTbdc5XO+d6tczCYQsfVFwl9NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hxOa0J0M;
-	arc=none smtp.remote-ip=95.215.58.60
-Received: from mta1.migadu.com (out-60.mta1.migadu.com [95.215.58.60])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2A6XjNg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F61606A338
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 18:51:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50F61606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A85BC606A322
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 19:11:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hxOa0J0M
-X-Envelope-To: linux-pm@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=PJNEmn32tA59nRqLOEdvZZrPudSNoM7wQov/sGO9vfc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796410289; v=1; x=1797015089;
- b=hxOa0J0MZdfVOrycJx0ejo7FK65c2WpCNsMdFG24lBzY6nUbzB2BLOH6lsSVvqxrBbJOazJn
- UgwjJxVkncqKmnbXeTtiyCaXSlAjzW3iZEbEbPC4dnahPNUOwt0BSzuHH2+6/GQtPkhop2Q9mdu
- X0GpXbdvcIcFKafxoleX2IjE=
-X-Envelope-To: linux-pm@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id c914a38758e8f9c5;
-	Fri, 04 Dec 2026 18:51:28 +0000
-X-Mizu-Trace-ID: c914a38758e8f9c5
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: Aditya Garg <aditya.garg@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2A6XjNg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B0351F00A11
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 19:11:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796411490;
+	bh=MVj/t+0++fQVsRVSZNW6aBCWNkST2p01A+0isA3HToc=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=I2A6XjNgxrePaZnwwkFsdxNm3juCmEEzY77aRvazaZ9D2D8UhPw8re3cn5y+n+kAE
+	 VjLeVXUY0DWU5mVNJuvfip17KRssZhiDnd0AV9N7zUMoJIExoV+qTwDAhRU4AqySJL
+	 O4m0koYMTAysckk4c9hFPqlFVds1ouaXynOQSxvwyEBZSEDecRRJigDAq2p8lYuAkW
+	 w+q0Sf0W0EHKYHnTX8TGgMfQIXaly3+m1TdT0iWXjyncKcgjtKg7NaskUwUjvEDOTl
+	 1wELkzd4dljnh1AXz46mTR5nEfpIclTXNwwMJfVPsAYJELvblilqkmMskhRK+mgCW5
+	 z0rbV0eNkLZPw==
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c102ad8420so1011569e87.1
+        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 11:11:30 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEaRdwpR6tv41DkLzhNQ/fn5l7TQQPJsOYXET5RUP/HANohKGYynk6bnOkQj0AYAHy7Hrzwm9zTeg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+L69wrBD+jJO86pEZ3BI7Gss+FQe0jYVIM+ZWSWQtiQ1PtDC2/
+	+/t3FXpVwVZ98KlnApWyUAPysMCqqFeKBXpVh3t1lBO/g7TJLtcIZvFmlIY/1m1x8skJfyeimpd
+	Ai1j9yVFmmsw9JMaJJdKuLLCT/j+2Bhs=
+X-Received: by 2002:a05:6512:3b11:b0:5bf:cf80:dfd8 with SMTP id
+ 2adb3069b0e04-5c38616c22dmr682467e87.23.1796411488686; Fri, 04 Dec 2026
+ 11:11:28 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -58,85 +58,114 @@ List-Subscribe: <mailto:linux-pm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple machines
-Date: Sat, 5 Dec 2026 00:21:14 +0530
-Message-Id: <B6359248-87E3-41D7-81B0-668D3A7E859E@linux.dev>
-References: <axL1C-mnA4gNJNi6@ashevche-desk.local>
-Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
- Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
- Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
- Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>,
- =?utf-8?Q?Nuno_S=EF=BF=BD?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
- Hans de Goede <hansg@kernel.org>,
- =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Sebastian Reichel <sre@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>,
- Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
- Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
- Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org
-In-Reply-To: <axL1C-mnA4gNJNi6@ashevche-desk.local>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-X-Mailer: iPad Mail (24B156)
+MIME-Version: 1.0
+References: <20261204031926.278915-1-jiangtianfeng@linux.alibaba.com>
+In-Reply-To: <20261204031926.278915-1-jiangtianfeng@linux.alibaba.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Fri, 4 Dec 2026 20:11:15 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0h5HpV-SteXBnHOq5HsEpuuodUtx9LUsr5EFeHHjgB6Ow@mail.gmail.com>
+X-Gm-Features: Aa3M54r5gnCvkuYQLeYs6xtmgKvWSmME9N30tMzvUwiDUrf9hDpCi-HHMKMU4Fo
+Message-ID: <CAJZ5v0h5HpV-SteXBnHOq5HsEpuuodUtx9LUsr5EFeHHjgB6Ow@mail.gmail.com>
+Subject: Re: [PATCH v7 0/2] cpufreq: Keep global boost enabled after partial enable
+To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Cc: rafael@kernel.org, viresh.kumar@linaro.org, linux-pm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, zhongqiu.han@oss.qualcomm.com, 
+	christian.loehle@arm.com, ananthu.cv@oss.qualcomm.com, pierre.gondois@arm.com, 
+	zhangpengjie2@huawei.com, zhenglifeng1@huawei.com, zhanjie9@hisilicon.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-
-
-> On 4 Dec 2026, at 10:45=E2=80=AFPM, Andy Shevchenko <andriy.shevchenko@int=
-el.com> wrote:
->=20
-> =EF=BB=BFOn Fri, Dec 04, 2026 at 08:26:48PM +0530, Aditya Garg wrote:
->>> On 04-Dec-26 07:38 PM, Andy Shevchenko wrote:
->>> On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
->=20
-> ...
->=20
->>>> +    if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
->>>> +            IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
->>>> +        return -ENODEV;
->>>=20
->>> This is a hack. And it's even indented wrongly.
->>=20
->> Do you have a better idea to avoid using duplicate devices?
->=20
-> The commit message is poorly written to advice anything.
-> It's unclear why we have duplicate drivers for the same ACPI HID to begin w=
-ith.
-> Can MAC case be enumerated differently? When the SMS driver is not compile=
+On Fri, Dec 4, 2026 at 4:19=E2=80=AFAM Jiangtian Feng
+<jiangtianfeng@linux.alibaba.com> wrote:
+>
+> This series treats global boost as a persistent permission that userspace
+> can configure even when no active policy currently supports boost.
+>
+> The first patch initializes ret to 0 so the no-active-capable-policy case
+> records the requested setting and returns success. The active-policy loop
+> is unchanged: active, boost-capable policies are still updated through
+> policy_set_boost(), and real callback failures are preserved. This
+> intentionally removes the no-policy -EOPNOTSUPP result introduced by
+> 77cf053b041f, which userspace sees as an -EINVAL write failure.
+>
+> This also handles the CPPC default-enabled case: userspace can disable
+> boost before a capable policy becomes available instead of having a faile=
 d
-> this one is still in use, why is it not a problem? So, there are many unas=
-wered
-> questions...
+> write leave the global permission enabled.
+>
+> The second patch is the existing partial-enable change. If enabling at
+> least one policy succeeds before a later failure, global boost remains
+> enabled so that the valid mixed per-policy state remains locally
+> repairable. Disable and no-success failure paths retain their previous
+> behavior.
+>
+> The two patches are functionally independent. Patch 1 changes only the
+> no-active-capable-policy case; patch 2 changes only a failed enable after
+> at least one successful policy update.
+>
+> Changes in v7:
+> - Keep patch 1 code unchanged and collect Christian's and Zhongqiu's
+>   Reviewed-by, Viresh's Acked-by and Pengjie's Reviewed-by.
+> - Add Christian's Reviewed-by to patch 2.
+> - Rename the patch 2 policy_success boolean to restore, as suggested by
+>   Viresh. Initialize restore to true and clear it only after a successful
+>   enable, preserving the v6 failure semantics. In particular, an enable
+>   with no successful policy update and every failed disable still restore
+>   the old global value.
+> - No functional change from v6.
+>
+> Previous version:
+>   https://lore.kernel.org/all/20261201023001.1131130-1-jiangtianfeng@linu=
+x.alibaba.com/
+>
+> Viresh's restore naming suggestion:
+>   https://lore.kernel.org/all/axFKMdliDVkbXG6b@vireshk-B250M-D3H/
+>
+> Validation:
+> - Executable boolean model covering 28 state/old-value/call-sequence
+>   combinations, including no active capable policy, all-success,
+>   zero-success failure, partial-success failure and same-value success;
+>   v6 and v7 results are identical. This is a state model, not kernel
+>   runtime testing.
+> - ARM64 W=3D1 build of drivers/cpufreq/cpufreq.o with Buildroot GCC 13.3.=
+0
+>   and binutils 2.43.1.
+> - Complete ARM64 Image build; size 43,010,560 bytes, SHA-256
+>   070d6a30ab0343a584630737561a0439c8b2301735a0a881ac3a3f5049eabc5b.
+> - Final v7 patches: checkpatch 0 errors and 0 warnings for both patches.
+>
+> Independent reviewer feedback:
+> - Zhongqiu reported code reading and QEMU testing with a fake cpufreq
+>   driver that injects ->set_boost() failures, including the no-policy,
+>   partial-enable and online/offline behavior matrix:
+>   https://lore.kernel.org/all/c01a0ff4-abda-4aad-9e29-e04780188edc@oss.qu=
+alcomm.com/
+> - This is Zhongqiu's independently reported testing, not testing performe=
+d
+>   by this submission. No Tested-by tag has been inferred from it.
+>
+> NOT_RUN:
+> - CPU hotplug, suspend/resume, driver unregister/global-write concurrency=
+,
+>   lockdep and KCSAN testing.
+> - CPPC, ACPI, AMD and ARM hardware frequency/QoS testing.
+> - Local runtime fault injection for policy_set_boost() failures.
+> - The existing policy-online callback-failure handling is unchanged and i=
+s
+>   not claimed to be fixed by this series.
+>
+> Qoder, an AI coding assistant, helped analyze the review history, design
+> and draft the preparatory change, and review the state matrix and failure
+> paths. The submitter reviewed the resulting changes and is responsible fo=
+r
+> the final validation and submission.
+>
+> Jiangtian Feng (2):
+>   cpufreq: Allow global boost updates without active capable policies
+>   cpufreq: Keep global boost enabled after partial enable
+>
+>  drivers/cpufreq/cpufreq.c | 15 +++++++++++----
+>  1 file changed, 11 insertions(+), 4 deletions(-)
+>
 
-On Macs you can get battery and adapter stats using both ACPI and SMC. The S=
-MC reported values are more reliable so we developed a driver for that. But i=
-f we use that driver, Linux thinks there are 2 batteries, one from ACPI and o=
-ther from SMC. So we need to disable it from ACPI.
-
-One way is to simply check is the device is a Mac and disable ACPI permanent=
-ly. Other way is check if SMC is compiled or not. If not, fall back to ACPI s=
-o that we don't loose battery.
-
-I understand the issue with commit messages. The author's native language is=
-n't English so he is unable to communicate properly and thus is using AI to w=
-rite the messages. I'll try and help him here.=
+Both patches in the series applied as 7.5 material, thanks!
