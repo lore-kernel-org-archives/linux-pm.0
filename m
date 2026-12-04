@@ -1,93 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796417464;
-	b=EPI7o5onZe7SYZg05AQ0oAoIs2VG91WgSdPatM8T7QOO46cPTIwpYCapaBStZ4vVNiE8
-	 rAf7gklwz7njRBAq0lKkPjvaqKmdGZFxAQ6RQ7MQt9IPKwCXMJmbYxBmiDoGrXIJ0tFgl
-	 kukUGBJUpswKixvyuut2rw0zN+D/DqM3E1ATjkMMo8ze4gWQlWkWiAX5P0Y4xip7iEIrn
-	 j0SHWdGOlWHjzAqnDSM98Ou+1eR0nfDSyJFUwmIiJ+LaWLo+eDrfWLi+QnzxJ/VPub5n/
-	 ZcYtdlC36rBTZlOPxc1s1ZWFBzrTRs40G0VHVwWbek7/1RMZu5jLcnE0uDQ956DVI1A==
+	t=1796420414;
+	b=v8w6uwSxQPjwIy1+0N6HUhkA+SwaqdreZQu7iIFYO/hADHqF4nI20qQJcEbnleuvw7sy
+	 L5RB5n0A2SrLi9SMMoTSSkZmekMNKzEQU2jme5x1Kxhq50+TzsmHY3LyxJ90nR3u+N0Pz
+	 Bu/txpDpm2KkNK0AiIPNHNypcSsJljwI4Y89mmc+C5KDyg/bMkYxU4URN5OktuIzQywiD
+	 EB/E310c2d5xpLlLQGzz2VGp5QLhoWM58OXAm1FajOQ88nvj0aTIs+Q1HNOcMU1CJjxKZ
+	 9uI7HWM6Ca5J6fa8oT1QzI0pIBHJ3exZAHEoG3tFAfy8zfipjUkwIq4Khja6PUZHnrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796417464;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=lDW+RMOHJBwFpPQvST2hlqRXU8TTDjNSK3ChSMmEUPQ=;
-	b=pBcxZOSvOHRJksBjz7feWe9c5MUFPqIpKsIyX8gl05Z+oKBY1wmxlzyWNKgvdRSu+VF3
-	 bbNiPgPDV6MlRpnFPMwxet7s3JpWt2I1TOMwkW0bQMkWEDOC1jSeg9TETUBPEGwQAInXt
-	 uC+QXeuQaCZuWm+LQfgnNofVJ+u0A/x+vQYu9vgA70Qp0fRLLhd3mAZA/Dje5idfhF3vH
-	 W9cC389VCzXbHF3nidJRr7r/OLJy950JP2gskEcU+P5MK5Y7mWkVlTs6PpvgeqYr86PHg
-	 6uTXDaJV9RNL1Ip+Qnezer69qq3PGQwZH066OIw7zPECXvR0exnSwRMo/VxFVJSLX9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420414;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=JCNlflCPulQxO+cgzTBaOlclV2UgZSWrvnbHlkWREKw=;
+	b=N/R7nocdUikwDKkj9GlYwPUilAHIc6GOWj871d6g6+XkDfiRwoGiCl4S8+HbE50/wtXw
+	 wS5rJcsKTt3g1AJYOi+PAwUK2WmCJMrMgFDng1uCGi2H1A01li8YcctFh3QRSfk0SBphD
+	 Sckm1LFdsxrslH2z23lmMpSIjfrg0r15gNkRdGeZWKA87PJsm6UFHRBPFFXlr4JDm99Nw
+	 aWcM3r+6mifqUFUFRx1jbrpDTInw4sixnDX9iTqsVQUG7Uf+qFuuFUF2r3Ti5CBa6iPVD
+	 EIakeJe2+SA6VaefsNLUKr/cBcGyNdWi1EojFEIbbB4wKfHnDRlA0AYOB1TNifYzOsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=iG5R8zIs;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjFjYAzd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ABF5606A32C
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 20:51:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ABF5606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78489606A339;
+	Fri,  4 Dec 2026 21:40:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=iG5R8zIs
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-15ea896ddc8so1833006c88.0
-        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 12:51:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796417463; x=1797022263; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lDW+RMOHJBwFpPQvST2hlqRXU8TTDjNSK3ChSMmEUPQ=;
-        b=iG5R8zIsBg4lykI59wZE+FnvOIwR/L02AQ8wQveW0ztVbNfdjKClOBIibqwFqNp/Zm
-         6F5ff0eGXTSeb5oI8XVK6wwXiPec2MkDYfFJ5bCxkOWlcMAJhOr4+PMQymjRGJdXtstg
-         EDDwhn5Do6S8cpgIf2v7iExwKoNLV36Swk9pk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796417463; x=1797022263;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=lDW+RMOHJBwFpPQvST2hlqRXU8TTDjNSK3ChSMmEUPQ=;
-        b=2iNs8NJQglGrmODhDtIXLfCX3wF+cOy8rXy3CJxzc/dRqxILamY7IcFRoDc+AIJh0y
-         Ho3/C4NmhIVq3q1xpt3cU3anaq0p773tmZliG6e/Z5xx3Y0eOTfHQtT+QLUCXx86kb5A
-         xQjN1b3uEXaazQDFr9WY59NFNLPunN75W8VR4cAtA5T0TDIHpeVL1owqKnHNAa0vjxts
-         PzSftZWTo7XDB+psp490uJzgxxrDmlE9cs8IxTWA0/0WcXIktl9vke9ESW54ovm1V7im
-         niVUH2v/DXkrybwFway7sKPiF8TgmT5/SZ4pzJOLrGzwdvj4cSlelFnTRa4yM2R3o8jS
-         6uZw==
-X-Gm-Message-State: APuU4Z9zgRvzHVsRBHsgvHutl3bf2WLKz0egqSZsHl+gwGs1W40/LA4C
-	NdkJ7URAJP6vQ0/1ZfvpjkobrtXF3ivG3GG60WWwdOlyuV1zRTC9CeTTmiH9niX2wA==
-X-Gm-Gg: AZFdTZcaKaXnc3DkqTCfXnYG+vZ/q/R5I+ugLMIauIkBYh9bkHz9qIhioBxw+nLdvoM
-	7JM/EKnyP/6iFiDAU9/XUEOz74RSd+HQjqI0riNQfZgiHVyAttN2XiLcMUpPhpbHmFIYFMDRmSV
-	RpyyJN97DfEtXbr4Ksa8w+ENPnQ6lH8HAruTpPLpN9z2WQla0lIfg82I+kf/Cx6s78mRTKA8nCO
-	hrHOEigSBPaDYSlYKYHgoma5TTWLVTE69Sqy20DPBMPGGFiFIKldhsvzR/pnOXGn0o1xq7ykzjg
-	2UAUV1cbzNL3LCHLNWCojkkddcY/BW1uEjYa4PORrn3j771w4a3N7YpKKVp2zRA3P5k+lVL+Ngj
-	j4Rqv9by3cvyyBCUwaXZV2KrI5XrUK6TkJeBTQkOBi2IG9pEizn0/N0f84blLM353LhchY6i5Fp
-	ZaI84r23uSWTJrzBa065N+Exd05knXNjWYuksAhAhrUdJ3PbSJidjK50XCXr1qpRBwKvZpJjO2B
-	PjP6FO0beJz25v+KhqZNKsMvpHy10J6Zq8CHvjwlCpY4/HilPOnOJI7ELgn1U/pONLudfVfHafD
-	fAIoaJnIOQLzyWuFVW1pxy9gicz5kfwA07vNKX1Bw9om1OHwFU13UI4hazoTQ+XIK0Sxxppl8z3
-	qdOuML40OJ9WcTw==
-X-Received: by 2002:a05:701b:220b:b0:144:fa57:c617 with SMTP id a92af1059eb24-1b5d710fcdemr2778431c88.34.1796417462934;
-        Fri, 04 Dec 2026 12:51:02 -0800 (PST)
-Received: from localhost ([2a00:79e0:2e7c:8:965b:30a1:58ae:cf87])
-        by smtp.gmail.com with UTF8SMTPSA id a92af1059eb24-1b5d642e254sm9915725c88.4.2026.12.04.12.51.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 12:51:02 -0800 (PST)
-Date: Fri, 4 Dec 2026 12:51:00 -0800
-From: Brian Norris <briannorris@chromium.org>
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Cc: Linux PM <linux-pm@vger.kernel.org>,
-	Linux Driver Core Development <driver-core@lists.linux.dev>,
-	Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Subject: Re: [PATCH v1] PM: runtime: Check refcount value in
- pm_runtime_release_supplier()
-Message-ID: <axMntHtiGfqGBaoe@google.com>
-References: <6056379.DvuYhMxLoT@rafael.j.wysocki>
- <axMWoYeF52j6xcP_@google.com>
- <CAJZ5v0j2iY_+6d-Pb+oL48BfbiAeXWEBdOhnWQ1_X9gSaAwWXA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjFjYAzd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DA301F00A13;
+	Fri,  4 Dec 2026 21:40:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796420414;
+	bh=JCNlflCPulQxO+cgzTBaOlclV2UgZSWrvnbHlkWREKw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=DjFjYAzd95rgbHnC2ZhwZzkPff37fybSianEnRK39DvytA/Wg4GxxyyNuqZJNG6zb
+	 CUQ8ipByvZyObNrxuIkkmGFiqAnzidn6Ww4k6C5yimpOu6+abqXYbGXBAGyj8kY/wO
+	 ZALvHOeWgSp/Cf1Z5B0dVcezaF3XfSxBtP+Jp7jTcAQbvtWlI0lVd7bwADjcSEKxCp
+	 i7KrsAFvgTUROPHkz18P9fmHqjPtPcO4FHfwCuV97vJI4Slx5fxyXo8X2UhVlYjeAf
+	 h8oC5RGVX1BWUZQ8g6WIqrS5n2vOZgybLra/DStLIWPcXlPswi8KzY4okwSVSMoQOG
+	 pyPsIyKSzRgUg==
+From: Bjorn Andersson <andersson@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Georgi Djakov <djakov@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Richard Cochran <richardcochran@gmail.com>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Luo Jie <jie.luo@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	netdev@vger.kernel.org,
+	quic_kkumarcs@quicinc.com,
+	quic_linchen@quicinc.com,
+	quic_leiwei@quicinc.com,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>
+Subject: Re: (subset) [PATCH v3 0/4] clk: qcom: Add NSS clock controller support for IPQ5210 SoC
+Date: Fri,  4 Dec 2026 15:39:40 -0600
+Message-ID: <179642032070.1328189.15450345469338583893.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261116-qcom_ipq5210_nsscc-v3-0-1eaf92698379@oss.qualcomm.com>
+References: <20261116-qcom_ipq5210_nsscc-v3-0-1eaf92698379@oss.qualcomm.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -97,78 +79,28 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAJZ5v0j2iY_+6d-Pb+oL48BfbiAeXWEBdOhnWQ1_X9gSaAwWXA@mail.gmail.com>
 
-On Fri, Dec 04, 2026 at 09:19:25PM +0100, Rafael J. Wysocki (Intel) wrote:
-> On Fri, Dec 4, 2026 at 8:38 PM Brian Norris <briannorris@chromium.org> wrote:
-> >
-> > On Fri, Dec 04, 2026 at 05:05:44PM +0100, Rafael J. Wysocki wrote:
-> > > From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-> > >
-> > > If the device link's rpm_active refcount becomes saturated or
-> > > underflows, the loop in pm_runtime_release_supplier() will continue
-> > > until the supplier's usage_count goes down to 0, but that may allow
-> > > the supplier to suspend when it is in use for reasons other than the
-> > > consumer dependency.
-> > >
-> > > To avoid that, check the refcount value, expected to always be greater
-> > > than 0 when read as an int, and break out of the loop immediately when
-> > > it becomes invalid, instead of checking the supplier's usage counter.
-> >
-> > So, erring on the side of "hold reference forever", instead of premature
-> > drop? Seems OK, especially for something that should be extremely
-> > difficult to hit.
-> >
-> > Reviewed-by: Brian Norris <briannorris@chromium.org>
+
+On Mon, 16 Nov 2026 02:19:47 -0800, Luo Jie wrote:
+> The NSS (Network Subsystem) clock controller on the IPQ5210 SoC provides
+> clocks and resets to the networking related hardware blocks such as the
+> Packet Process Engine (PPE), the six ports, XGMAC PTP reference clocks,
+> PON, EIP crypto engine, and the SoC-integrated EPHY (2.5G Ethernet PHY).
+> Its parent clocks are sourced from the GCC and CMN PLL blocks.
 > 
-> Thanks!
+> The NSS NoC clocks are also enabled to use the icc-clk framework, enabling
+> the creation of interconnect paths for the network subsystem's connections
+> with these NoCs.
 > 
-> > BTW, I still think all this rpm_active logic is very strange. We
-> > shouldn't ever need to increase the rpm_active refcount larger than a
-> > small handful (approximately on the scale of how many DL_FLAG_RPM_ACTIVE
-> > links are created with the same consumer/supplier pair), but...
-> 
-> True (I actually had to recall what the original problem addressed by it was).
-> 
-> > ...we actually can dynamically increase rpm_active forever simply by
-> > calling pm_runtime_set_active() repeatedly.
-> 
-> If anyone does that, they will get what they deserve.
+> [...]
 
-Haha, maybe. Although it doesn't seem all that impossible today;
-consider system suspend/resume for devices that never go through runtime
-suspend (e.g., .../power/control == on) in drivers like
-dwc3_pm_resume(). It forces a pm_runtime_set_active() on the resume
-path. Now, suspend your system INT_MAX times (lol) and...
+Applied, thanks!
 
-That pattern is even sort of in the docs:
-https://docs.kernel.org/power/runtime_pm.html#runtime-pm-and-system-sleep
+[1/4] arm64: dts: qcom: ipq5210: Fix xo_board parent clock
+      commit: 096bb577bc2c35e7cd694614a59f7cfe5f4a4574
 
-I think there may be some other similar paths in smart-suspend, which
-could potentially apply to lots of devices.
-
-> > This feels less like a refcount and more like a bandaid over poor code
-> > structure.
-> 
-> So in theory, __pm_runtime_set_status() could somehow avoid calling
-> rpm_get_suppliers() if the current status of the device is RPM_ACTIVE,
-> but I had not found a good way to ensure that it would not be racy, so
-> I gave up.
-
-I didn't think too hard about that one, but I gotta believe it's
-possible. Maybe I'll spend time looking at it and come to the same
-conclusion :)
-
-> OTOH, I'm now thinking that it might be better to combine
-> __pm_runtime_set_status() with pm_runtime_enable(), so there would be
-> two "stateful" variants of the latter, pm_runtime_enable_active() and
-> pm_runtime_enable_suspended(), but then there needs to be a separate
-> way to clear runtime_error (if set) and system suspend/resume enable
-> and disable runtime PM.
-
-I'll admit, I'm not immediately seeing the value in this.
-
-Brian
+Best regards,
+-- 
+Bjorn Andersson <andersson@kernel.org>
