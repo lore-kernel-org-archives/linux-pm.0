@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387994;
-	b=LgfiBIp7jQpTkUkIs7Ez4gwC6HyfKQwmeiYxRNIpZo4lV8YKAjOtTrcvEWfJKNHOlo7t
-	 puyj3VCY4vWdBgTAOJnu+rakHSnFajdltUjIRduFS3Wafk9FRdaqtm7ge8Bs8eLg1PdkC
-	 oDoH0Ff/+3MbFGf92VX236aCEnrvDwFSTppgoBuYzM4s8gg2/MvxvV95tmYKd7dACT2J/
-	 RBbONdX8RqU5xfSRXn0ioVdpo55umnXV3TIPVCFeq/GHsfFW3RDhWA3e+2COS00llkyi+
-	 ry4eRd8nxq3M11Lt0ChotKhgCPD7i6WIyxopd7n6T5J5Mr36g1uPj+rLpUQPm3JUTKw==
+	t=1796388068;
+	b=pYQLv4lTKwR0BBMwocK64WJkPpIPCFDAb3WV3DRZqgjgH0M3M7mI9B1T9VhIhA7bd/c3
+	 wUe4A00bArrGdeGwXkgPKsFrtm372uN0LhetrjNOTmyRDxturzG7foQ2RMtpdjiwcQJca
+	 6KqpgN8O9qJ6vdfJZ4MJUNf8xkL6it9u/7Q3iJfkm14ynwuvjnEZ19HdIXmKelsspEbVm
+	 OmXO9HldtMOy0A6KLViUSrzquI5ZVKHKgE92jbKIVrefwdkfHgynQtHBorsGFrjVtvXAB
+	 tpl2f9Jxyw/wXZ09zm4UE6g/vGfznSzS0OFNKHDVYrfwCsBqomJ6aKc04tuhFVFMNGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387994;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388068;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=im0hMIkpTEYMcpZ8VGz4ik5jluaiuyHnHe44m7tXjg8=;
-	b=oLvqMQ1Nwd1hb3d56f38hg+a5MGcwwA7Dz+vW4SjDIljs/J4bVPAGDeArvDJ+DipbbhL
-	 12xKaoojOPn04BQ4KfxGUXUXc+jaeDMBXVBoDIt5kkztybUGf6xS/xqu5wfOI6WClPc00
-	 4uua4d/53SFGi5veaZK27uc83BPiGczsHn3KTy5yKdfMYywheCme7rYyfNVWr1I6gFslm
-	 +4YuPlOeNfO0IE/U+aUwKxeYJyaVNH4rK+9uL/PLNs+oWxSV/JZgQ0G5JeP4thyGRkREg
-	 OJUNhgn11kno2r1E5ziovwO/wFnLcpFnCiRas4UDc5ZhALyrfzbovnO5g2nFcABGamg==
+	bh=5MfehjmdMvEVtctrRL/CR5+rel/vJQxQpe/RfvLLAJM=;
+	b=BV3TI0VTzjnCJVlKtDr6Fec4cHDYQBEntG6U+gjzNK5g1ZL0tcUxXOCkPzbqx0peOhMy
+	 mPHcTTf0VizFBGIxlNxL5GP8ePCKVFHGYqPP/Mx4Pq+5KlK3f6w7JFsuF/I5sVFTjJzj4
+	 G1qmmUCPP50IMBLCmByfYMldreyenZZjHaVcnUrzK0murVj0Ql0mvyZuKNoFTMsx6TZ/8
+	 1cg0RPbL3ONxMbuAj5vUqKsfyf5a+aMyepVO9kze7TRUdj086Jk44MI1KSod57FVva+2A
+	 OSqw6NlQHvn9q0TekhLZ+b9OLC18lBqF0zn6/4hqUEui0PuNohFTDghoqgmFRca54Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGY7tK6r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8AEYKzj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD4E6606A32D
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 12:39:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD508606A339
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 12:41:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGY7tK6r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B89A1F00A07
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 12:39:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8AEYKzj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B7441F00A07
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 12:41:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796387994;
-	bh=im0hMIkpTEYMcpZ8VGz4ik5jluaiuyHnHe44m7tXjg8=;
+	s=k20260515; t=1796388068;
+	bh=5MfehjmdMvEVtctrRL/CR5+rel/vJQxQpe/RfvLLAJM=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ZGY7tK6rrwgrw3RtbJCp5D1133CsBu5egqVCpHoO1Ipn/R5lphxK++TycomIpfNtW
-	 I3WJjrE9Vse2mSStP63E/V2BVS6fEl79AI7UAo59NsNuVID8ijpL2H9DVCFNMIQcgy
-	 0QBnpo0EfUM/8VbZZgGYvgciSaKUTCQbOeSuHzGV4iP+ltjrhZu7P+K5qmIz5jc/5i
-	 B/BSTSt6hAprpWFpMEy+PalElTTbNMBWEodlBHQsxrlxYeLYvnWYs7ilKBy2cCoZex
-	 NviWvfztUQz8mY5aoxOGxN9SqJEU+kwHSu3jiNdsE/j3UkNSxrENy1SOoUA7GIx2O6
-	 ILwGZPWOqd2Tw==
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c07c7306e1so679933e87.1
-        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 04:39:54 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGzfS0C+NTo0m3uSNcxkI9u6PnY6AhdrtSC5ncg2gzSVBR9QeWIqvD2G+/YWr/7H6DuGd5RdtLaXg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8FZMkcOewaSFqbcZx7nsDhIHBUUN/bvOIWFI0plBmPZaqGhC6G
-	4I0IcbtvK6KsfXrxY+njo+5WxO8DgGoGq3vU0g2Tx22MG08Z9kD4QczLnHpfkcmgVNDKhhyJ03x
-	gyPdZTYyJpE+jwKxCxBFjJMrfGPUgMOw=
-X-Received: by 2002:a05:6512:3c92:b0:5c1:4974:c15e with SMTP id
- 2adb3069b0e04-5c3861c9e26mr561455e87.52.1796387992758; Fri, 04 Dec 2026
- 04:39:52 -0800 (PST)
+	b=a8AEYKzjA6l2UQS6IF4O1qQsI7pt8tfTmZrfOhI2cgtYlWnPJRJb5GjkTbgL5cZPE
+	 vHmB9+pURkJG7WcqvxYNjX9c7JP8VFS8VQM+wMEYjbPJ4cQRBZj+ARJgCdknL3sZNC
+	 tnqYXAWkx+nA4eIIsJFAaX7VYzNbNCynnCx35tjLx8GG2EjPj9AoKazSaUh0rxNtLH
+	 fRLy4xcu9OSBssDMaZUHpzpU4Cl03dMvGOdvQeVOKHpHiEYLOeyyaOFRmbxI/UPcd3
+	 X3cChoyt1cDMg6AO39C+fzw/5T0Qi9DigtSEq20mOkSR7Db8et1lDJzsSeGW3mW2ed
+	 uMxvp3qPIF6GA==
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c08539c827so763787e87.2
+        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 04:41:08 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHQLfuf//MuEoB5F0MnP+ZSXy4+WfUmF6TW2fG8WWM9Q6DkxUD49c77EbO1NCQkvUrVqo3oPGamXA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/gU+VwZTVGLF1fEwkEri9/3v4dwG08HHY1em1kyif8zqVNfSqH
+	j6nASFevX6OB87NmCPBKvxGJbur7f8TaOCvpBUg54dNTAptW8fumgvonMGtkNawjwbeyk0sNC5C
+	BW46UqWNJgCPuyxD+I8tT09Yv3Aiezow=
+X-Received: by 2002:a05:6512:3d0d:b0:5c0:3996:4cef with SMTP id
+ 2adb3069b0e04-5c38615b2c6mr481253e87.19.1796388066847; Fri, 04 Dec 2026
+ 04:41:06 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,15 +59,15 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu> <20261204-fix-cpuhp-state-names-v1-5-32e62361ce1d@csail.mit.edu>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-5-32e62361ce1d@csail.mit.edu>
+References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu> <20261204-fix-cpuhp-state-names-v1-10-32e62361ce1d@csail.mit.edu>
+In-Reply-To: <20261204-fix-cpuhp-state-names-v1-10-32e62361ce1d@csail.mit.edu>
 From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 4 Dec 2026 13:39:39 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0hSV4Pu8oopww_pvrfXLtBVmZvG1NS6+cTdXfgE76RgQw@mail.gmail.com>
-X-Gm-Features: Aa3M54rIIP06jYka1nodIcMnd9jQiS99LO3HOgJF5Y_Q686NBBlf4SHoHehmnIk
-Message-ID: <CAJZ5v0hSV4Pu8oopww_pvrfXLtBVmZvG1NS6+cTdXfgE76RgQw@mail.gmail.com>
-Subject: Re: [PATCH 05/14] cpuidle, cpu/hotplug: Update name & callbacks to
- match their hotplug states
+Date: Fri, 4 Dec 2026 13:40:54 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0hJbs852_Bpz=kQAxQCG7kgZ-sOHGGadTXZYrE1fx7cWQ@mail.gmail.com>
+X-Gm-Features: Aa3M54pgWOtQQ21c-GgqHLx8BNK6iSc_JwycCWEEaT_jh45R3qjBln2cKvpTcAg
+Message-ID: <CAJZ5v0hJbs852_Bpz=kQAxQCG7kgZ-sOHGGadTXZYrE1fx7cWQ@mail.gmail.com>
+Subject: Re: [PATCH 10/14] powercap/dtpm_cpu, hotplug: Update name & callback
+ to match the hotplug state
 To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
 Cc: Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>, 
 	Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>, 
@@ -112,111 +112,61 @@ Cc: Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>,
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 3, 2026 at 8:18=E2=80=AFPM Srivatsa S. Bhat (Microsoft)
+On Thu, Dec 3, 2026 at 8:20=E2=80=AFPM Srivatsa S. Bhat (Microsoft)
 <srivatsa@csail.mit.edu> wrote:
 >
-> The PSCI and RISC-V SBI idle drivers register their hotplug callbacks at
-> CPUHP_AP_CPU_PM_STARTING, but both state names end in ':online'.
-> This state belongs to the STARTING section, whose callbacks run with
-> interrupts disabled, not to the ONLINE section.
+> The powercap dtpm_cpu driver registers a CPU hotplug teardown callback
+> at CPUHP_AP_DTPM_CPU_DEAD, but names the state "dtpm_cpu:offline". This
+> is misleading because the 'offline' suffix denotes the (teardown-only
+> state within the) ONLINE section, and not the PREPARE section where this
+> callback actually runs.
 >
-> Change both suffixes to ':starting', following the naming convention
-> documented in Documentation/core-api/cpu_hotplug.rst.
+> Rename it to "dtpm_cpu:dead", following the naming convention documented
+> in Documentation/core-api/cpu_hotplug.rst.
 >
-> Also, rename the registered CPU hotplug startup and teardown callbacks
-> to match the states that they are associated with.
+> Also, rename the registered CPU hotplug teardown callback to match the
+> state that it is associated with.
 >
-> No functional change intended, except for the update to the name string,
+> No functional change intended,
+
+So Fixes: is not applicable AFAICS.
+
+> except for the update to the name string,
 > which gets reflected in sysfs output and instrumentation.
 >
-> Fixes: 9c6ceecb6541 ("cpuidle: psci: Support CPU hotplug for the hierarch=
-ical model")
-> Fixes: 6abf32f1d9c5 ("cpuidle: Add RISC-V SBI CPU idle driver")
-
-These two drivers are maintained by different people, so it would be
-good to send separate patches for them unless you want the series to
-be routed together.
-
+> Fixes: 4570ddda4338 ("powercap/drivers/dtpm: Encapsulate even more the co=
+de")
 > Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 > ---
->  drivers/cpuidle/cpuidle-psci.c      | 10 +++++-----
->  drivers/cpuidle/cpuidle-riscv-sbi.c | 10 +++++-----
->  2 files changed, 10 insertions(+), 10 deletions(-)
+>  drivers/powercap/dtpm_cpu.c | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
 >
-> diff --git a/drivers/cpuidle/cpuidle-psci.c b/drivers/cpuidle/cpuidle-psc=
-i.c
-> index 3c48876aef85..fbb349a53591 100644
-> --- a/drivers/cpuidle/cpuidle-psci.c
-> +++ b/drivers/cpuidle/cpuidle-psci.c
-> @@ -119,7 +119,7 @@ static int psci_enter_s2idle_domain_idle_state(struct=
- cpuidle_device *dev,
->         return __psci_enter_domain_idle_state(dev, drv, idx, true);
->  }
+> diff --git a/drivers/powercap/dtpm_cpu.c b/drivers/powercap/dtpm_cpu.c
+> index 21355db6419d..39dd07bf0380 100644
+> --- a/drivers/powercap/dtpm_cpu.c
+> +++ b/drivers/powercap/dtpm_cpu.c
+> @@ -167,7 +167,7 @@ static struct dtpm_ops dtpm_ops =3D {
+>         .release         =3D pd_release,
+>  };
 >
-> -static int psci_idle_cpuhp_up(unsigned int cpu)
-> +static int psci_idle_cpu_starting(unsigned int cpu)
+> -static int cpuhp_dtpm_cpu_offline(unsigned int cpu)
+> +static int cpuhp_dtpm_cpu_dead(unsigned int cpu)
 >  {
->         struct device *pd_dev =3D __this_cpu_read(psci_cpuidle_data.dev);
+>         struct dtpm_cpu *dtpm_cpu;
 >
-> @@ -133,7 +133,7 @@ static int psci_idle_cpuhp_up(unsigned int cpu)
->         return 0;
->  }
+> @@ -292,8 +292,8 @@ static int dtpm_cpu_init(void)
+>          * callbacks at different moments when the CPU online mask is
+>          * consistent with the power numbers we want to update.
+>          */
+> -       ret =3D cpuhp_setup_state(CPUHP_AP_DTPM_CPU_DEAD, "dtpm_cpu:offli=
+ne",
+> -                               NULL, cpuhp_dtpm_cpu_offline);
+> +       ret =3D cpuhp_setup_state(CPUHP_AP_DTPM_CPU_DEAD, "dtpm_cpu:dead"=
+,
+> +                               NULL, cpuhp_dtpm_cpu_dead);
+>         if (ret < 0)
+>                 return ret;
 >
-> -static int psci_idle_cpuhp_down(unsigned int cpu)
-> +static int psci_idle_cpu_dying(unsigned int cpu)
->  {
->         struct device *pd_dev =3D __this_cpu_read(psci_cpuidle_data.dev);
->
-> @@ -208,9 +208,9 @@ static void psci_idle_init_cpuhp(void)
->         int err;
->
->         err =3D cpuhp_setup_state_nocalls(CPUHP_AP_CPU_PM_STARTING,
-> -                                       "cpuidle/psci:online",
-> -                                       psci_idle_cpuhp_up,
-> -                                       psci_idle_cpuhp_down);
-> +                                       "cpuidle/psci:starting",
-> +                                       psci_idle_cpu_starting,
-> +                                       psci_idle_cpu_dying);
->         if (err)
->                 pr_warn("Failed %d while setup cpuhp state\n", err);
->  }
-> diff --git a/drivers/cpuidle/cpuidle-riscv-sbi.c b/drivers/cpuidle/cpuidl=
-e-riscv-sbi.c
-> index eacffd4c02fe..94e9c54ebdd6 100644
-> --- a/drivers/cpuidle/cpuidle-riscv-sbi.c
-> +++ b/drivers/cpuidle/cpuidle-riscv-sbi.c
-> @@ -144,7 +144,7 @@ static int sbi_enter_s2idle_domain_idle_state(struct =
-cpuidle_device *dev,
->         return __sbi_enter_domain_idle_state(dev, drv, idx, true);
->  }
->
-> -static int sbi_cpuidle_cpuhp_up(unsigned int cpu)
-> +static int sbi_cpuidle_cpu_starting(unsigned int cpu)
->  {
->         struct device *pd_dev =3D __this_cpu_read(sbi_cpuidle_data.dev);
->
-> @@ -154,7 +154,7 @@ static int sbi_cpuidle_cpuhp_up(unsigned int cpu)
->         return 0;
->  }
->
-> -static int sbi_cpuidle_cpuhp_down(unsigned int cpu)
-> +static int sbi_cpuidle_cpu_dying(unsigned int cpu)
->  {
->         struct device *pd_dev =3D __this_cpu_read(sbi_cpuidle_data.dev);
->
-> @@ -175,9 +175,9 @@ static void sbi_idle_init_cpuhp(void)
->                 return;
->
->         err =3D cpuhp_setup_state_nocalls(CPUHP_AP_CPU_PM_STARTING,
-> -                                       "cpuidle/sbi:online",
-> -                                       sbi_cpuidle_cpuhp_up,
-> -                                       sbi_cpuidle_cpuhp_down);
-> +                                       "cpuidle/sbi:starting",
-> +                                       sbi_cpuidle_cpu_starting,
-> +                                       sbi_cpuidle_cpu_dying);
->         if (err)
->                 pr_warn("Failed %d while setup cpuhp state\n", err);
->  }
 >
 > --
 > 2.43.0
