@@ -1,55 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370414;
-	b=GA/RCy3KY0gwLFs70K2A3xIhUTD7Dk7z0ljrVKitevqgUEn86gyIvy8toXMoCNxxPgcR
-	 PJdCWeF+FFD+QrFBFVZao1K4lONQGcM70Q9LhA2iPOpAFXn8crIVEjhhE9kTNGGWYnUzX
-	 3gF9aai6rmd7q+VhHReCgTRzOGUdAKXW6QyRYSWSVI3SLBxPRSnWWCdloWhlX4qwRsF8B
-	 ptVCFQmh4RmOmjD9ohxz8OCSIqQnOk2kuG/s55rlC2g4Ycy6NlTzG0YRvMKr6kRPCmetU
-	 sBhsoVSwqGYHaePFtDSGSM55QiJbqEfrzEzwVjJTzqCKpaRLzEhmsnvgvDzg621Dckg==
+	t=1796370826;
+	b=FoeqajFktU4m/5OBxDC0lUILDlQ4MIAkfrk0C/OPfuMnU5F8WOberfHXIizGyxLterwC
+	 dFJjg9FBjmtNPoRBeLsJB2GlFxJXz/Q0RZ081WgtakU0RkGfC1nxTaKLzv20Zr06/3NUX
+	 IdslldM+DOwlsjEXBWyuMpUO1KCe8KYFm0l1FMbq2n4ghrPJgunsro/EFnFfsg0r1mnaV
+	 lPAvW8qHmJvtH1A/z8Bz1R8BiI8luxAtCNMldR5NOMxNqy6ggJ1mUYEubY6s/k8OxeON1
+	 PVzQ7y+Xeg6Cn2hlhhHNCJzNLvSJ571+HbTTsO+UcczAwwczEKIQKahoJwGFsXvWxhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370414;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=rVPKVITEiqeFd8N3WHYT1CMPhU9U57MnyxwtMfbm65w=;
-	b=vME+TFBINEp381BxAHCIkeItyXgVFGibYxOq73Rrq1wvm5bHgEkCTJ5IrteDswe6j1JB
-	 BcNJifzN6ch38jln1DbcetVtlejIxTjy1Nwsng1nJKK11fdZILd7eUmeyPbav9TGLHpHA
-	 oEarQnojlA8mhQvL3C2qNJrwW7SvWXdaBHzatlG7CF2bF7Kqm1BwKcYNixEtztpyD0Yv6
-	 p/Bfb0h6Yl61dmN7ZdLfXw6HYiGOHZAfbqK1XPz2seB+RrMVYWF0tk3TA9RiCCf7lf+Kf
-	 rbjU+D1BcrYluM2o8jOxRbwNPnPNx9sxUDuOVfmaPtwon00ZMuiFu2JDhxNAwhpvyOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370826;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=ljDJ1753XYJ5JuzQZnCyKATy1ytTaTwykF2oAfsgRw0=;
+	b=w67+6BMcGxOi5gvRFkiYuwEIRAF88ZCj/+ZCGsfBmUhP4zPpT5WzvXDjiPHqxszaCp8N
+	 z3eCLsPzFCl42GW5YhrbgYaA5MIeAisCSZ5I4Gd3A6nJ9bouaGuVaasEbmrNN0g1SoHDF
+	 yOd1uim4jSooXNdrdxCAtZ3mkDBx2TwZYt65r1I1yZB8A991Q6vCTNlq5Xk28pEX9yT69
+	 r7Fc+vpWX1SiYwNiP5LUZgfn3EfA2IETcZYpNZSc7seIfjm+klmUEt6twR5/ux1kVd38s
+	 wQaYGg/wf+3kblUzJITfqMC5ikKWagQFT6XwE15HEWZ63zL0tzr1RlD0XI1oZJsOBCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coh9OXVc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=m35Q83R+;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cptDYEc5;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8350606A322
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 07:46:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A1FF606A686
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 07:53:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A1FF606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coh9OXVc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D1931F00937
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 07:46:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796370414;
-	bh=rVPKVITEiqeFd8N3WHYT1CMPhU9U57MnyxwtMfbm65w=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=coh9OXVcSwgci+VWCo+LlRB19R0kw1/VWJrNAtYtTJeNKPoVAeSFDi/bCN7Dt5UcX
-	 aNx6feDUc02Zf81/4Lw5tIG892kiE0h0DAdas4Ka0nOvOBR/08Fais0uhYJhbhtT8L
-	 gyhzXuXq3iLlPgjju0mYCW46vkhmIGIGZ71xeF7pejXlx53CuUnCSzBam3q3V14nBZ
-	 qA6nJ85uJCSJnpchsIUCs0Y+pzo86inAmOL8FcD8o4zESoUued9T8dIUIHzvP8I1HY
-	 V4v47FA2Fbz3p6E6gUk5aKgXcFLKBqD1/hdMlPaA8hmsb7GX/MDBdfmuAS/NTvVBQJ
-	 YYJ7BnIiceUvg==
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6ba1e22ff4dso744268a12.2
-        for <linux-pm@vger.kernel.org>; Thu, 03 Dec 2026 23:46:54 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFmIwewDlRbN1M1Tw1IkOa5TgxIl3Yc0mlZAsD+CXYr3MAAQlQzKJLeHBLN/NASu9yCwZpaHO9S/Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z93XasLUswSrpb1OqfH/lusVB0hOiEUJmmjxWRInKmTaoLHPpyc
-	wF1usjWdKmJhhb2gCRcbX4Tj+xBE0CFYXMWz8vva8VHg10Mb6qN0TiGk7SvpsU12KFA8rjNxx3Z
-	b6vDWkrecdfjpqioyO0K9Qfw7CVthCiU=
-X-Received: by 2002:a05:6402:4598:b0:6bc:a904:b39f with SMTP id
- 4fb4d7f45d1cf-6bcbf046dc1mr630215a12.0.1796370413360; Thu, 03 Dec 2026
- 23:46:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=m35Q83R+;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cptDYEc5
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45GiHi233240
+	for <linux-pm@vger.kernel.org>; Fri, 4 Dec 2026 07:53:45 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=ljDJ1753XYJ
+	5JuzQZnCyKATy1ytTaTwykF2oAfsgRw0=; b=m35Q83R+xEDqXuacIWlTzcE5JvS
+	77qsP1UjzNZsSuyjYKiQdSrRTlM5IiyaNptJc8+NytCQ9BUiYYliiVvT+9cUYyBn
+	QiflSkTDY9ReJHoH6+80OQtwlzjTN1nNEDAPxrLizR4UT0auSxN+71oqz8+RbQNC
+	OZXsgvDmof5B8GpcWhlqXJHJTH16JYFbH1QlSiv2LSyjdFjFAGiKku2A5WfeXvTn
+	XAAja7nOq8T0lmVwu/wpHdfpJRSRTRE8SU/qMN+TlnipmxhUCCqL+ds7MsIKX3Sd
+	lJEo6Vl3vlL5GW7vvOORA7C+TiLI5vxMDMRNKWoj1CO+OCG0uGuK7CBvetQ==
+Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com [209.85.217.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7r0e4x-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 07:53:45 +0000 (GMT)
+Received: by mail-vs1-f71.google.com with SMTP id ada2fe7eead31-7d32175c486so145354137.1
+        for <linux-pm@vger.kernel.org>; Thu, 03 Dec 2026 23:53:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796370824; x=1796975624; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ljDJ1753XYJ5JuzQZnCyKATy1ytTaTwykF2oAfsgRw0=;
+        b=cptDYEc5JYEAeJxyWDnC72JV/KbUthB2ZJxeIFnBYzlNhai80eg0hO1CgCnTIFE0Yx
+         R6gA2dDQhYrJXevcZSjxN2EdD98XFhsU0uwH6vnxZxfb/QNybw46fTt0UFiF+sYroXaB
+         q9i3Y/9eo5IIV5CQlkTy+Y3tBsDsUwe5RyO5Zkrd/tnnPXG01q8zMHI58KegGnc6bFGr
+         m2wymbp69+U99Ll42x9CJs7ozDXP9+vU4udMoHoaxsX5OR0f9PowY9wu+1x2uzj/B43Y
+         8fSWvuFHaqQjuZbOOfJSIT0tLjXsW8SN+0YTzAdXrSYUkGKNJ8XEK/E1PP5ITs1qeIhC
+         KlwQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796370824; x=1796975624;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ljDJ1753XYJ5JuzQZnCyKATy1ytTaTwykF2oAfsgRw0=;
+        b=ppZW4sZLe9/KwiLMPWP4hMI59ndqYceXvbx1PKL2ThUAsxbyMfqgDZMAtMIUBfoxjz
+         UJLVOifBtBGJnEKnpKcGRQOnL2vfw+siltu6ekAqpqlc4QYEeLHny+su4KE1hn6CdWyL
+         KJsVU4KSHARv6SKLpS5F81bZ5b0IxnaKJhphnjIP38EyWd/YUQfp8Nmf5CawCsdqL8xZ
+         Nh6rfYjbhq7rd9k4xUvo2l0iEVHvMj2jnw0CtwDmYj9/tGkO87eyFZTHRWO3kOQw5WQJ
+         6gqebANlY28Olfw5Nm3oCK+yu0wDgnAbmmzRfJKr3VIrlNOZJidTsbSRlaVW5ra9pwmq
+         49tQ==
+X-Forwarded-Encrypted: i=1; AL+hErEtCugkuhcO97OT8SgmXyRep2e6Hqj3NzkXauCSvwL95q/vwutDaEibyMNSGIhfpywJ8vIOpkvP0g==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Q30QjiFxcn8E7Ndd7VYSwo/r/18uObtXOoDf3Gt3TOmhN54NY
+	ZYNnvbybo7qQkLvvsRL3La5DUqwnVC6vXL5EUgynW6d/TP9VTMVNEo3NXPWtUnRnRqw+aKosO+T
+	xsHmDwPjez7BMyqR4bCCR+a8UJF2bez2ElqB+8NKGR1IroEjDYMppI5KZvbxIuw==
+X-Gm-Gg: AZFdTZc/NCh2wi7Jh5jvdFWt2pkSwIFIqixAzQjnZtWl1uYfzAJPbCsOrTDbCXkc1zl
+	o2/3PcCPgViR9j7ex3louD07vGMR/CcfUdYwBSGhL2UW6+G9Q84GrythsGiqtZwOTRfOX/RXpU4
+	A5Fex+K8oX2/Lson2mHS4anP7tPNn2SIFKBqi6JEt412Z4FCwH2KDRAR8xzO+VDXY7wqJGfUqmK
+	KJNwoCHSyR/b663N/4T4rjX3hdqZWhkvytgTeImZd7hW3QAmPximCmmaypdEe6PynalJ5uy9xEi
+	Z/Ij8FnBS7gK/GMJm0XAFsBA7z1fr1RXSPVR0DGuM2hmy4mDVwhMTcvQeYrd0YKmn6CkbrMTrfn
+	/CC94oWJ3SzyC3bLlFzkATt+fT1AaDPUUGafaSjMHOehGnxoQpG7DbG2DfCFMJZ7jeNeLbjmp
+X-Received: by 2002:a05:6102:32d1:b0:7a6:cd7e:72db with SMTP id ada2fe7eead31-7daec86b605mr796140137.26.1796370824251;
+        Thu, 03 Dec 2026 23:53:44 -0800 (PST)
+X-Received: by 2002:a05:6102:32d1:b0:7a6:cd7e:72db with SMTP id ada2fe7eead31-7daec86b605mr796122137.26.1796370823789;
+        Thu, 03 Dec 2026 23:53:43 -0800 (PST)
+Received: from lin-0772.qualcomm.com ([212.136.9.4])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm3994328f8f.41.2026.12.03.23.53.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 23:53:42 -0800 (PST)
+From: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
+To: djakov@kernel.org, bod@kernel.org, linux-pm@vger.kernel.org,
+        linux-media@vger.kernel.org
+Cc: mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
+        abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+        conor+dt@kernel.org, loic.poulain@oss.qualcomm.com,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Prashant Shrotriya <pshrotri@qti.qualcomm.com>,
+        Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
+        Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>,
+        Atanas Filipov <atanas.filipov@oss.qualcomm.com>
+Subject: [PATCH v2 01/10] dt-bindings: interconnect: add the Qualcomm SM8250 Titan camera NoC
+Date: Fri,  4 Dec 2026 09:53:30 +0200
+Message-Id: <20261204075339.4077387-2-atanas.filipov@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261204075339.4077387-1-atanas.filipov@oss.qualcomm.com>
+References: <20261204075339.4077387-1-atanas.filipov@oss.qualcomm.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,219 +128,232 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203165132.455351-1-ulf.hansson@oss.qualcomm.com>
-In-Reply-To: <20261203165132.455351-1-ulf.hansson@oss.qualcomm.com>
-From: Saravana Kannan <saravanak@kernel.org>
-Date: Thu, 3 Dec 2026 23:46:42 -0800
-X-Gmail-Original-Message-ID: <CACRMN=dfhsRqcyxgpHNr6ftS_-qRjE2=hWg0LU1AhotAUnktXg@mail.gmail.com>
-X-Gm-Features: Aa3M54oi7V8b4yH40XbHnNrVX_O2ze0n5HAVZPe6XXOiSCHd1_5pQHhgvJk1Lqg
-Message-ID: <CACRMN=dfhsRqcyxgpHNr6ftS_-qRjE2=hWg0LU1AhotAUnktXg@mail.gmail.com>
-Subject: Re: [PATCH v2] driver core: Fix potential use-after-free for devs in
- deferred_sync list
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
-	Saravana Kannan <saravanak@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, driver-core@lists.linux.dev, 
-	linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAzMSBTYWx0ZWRfX1HpfC8nTIWTi
+ +8DDUs2367WQTpAviFQptoSf9K4sMLmusDeq+CmuQUNsyAkDoCBsWK0YveScPD2jilCnstM5SMB
+ 8lbC2WxccC9O/2oeZPp0aveRiLHgnBM=
+X-Authority-Analysis: v=2.4 cv=bIaDs/+Z c=1 sm=1 tr=0 ts=6b127189 cx=c_pps
+ a=P2rfLEam3zuxRRdjJWA2cw==:117 a=dNlqnMcrdpbb+gQrTujlOQ==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=gEfo2CItAAAA:8
+ a=EUspDBNiAAAA:8 a=M41CIS_5RSKsciRy9_IA:9 a=ODZdjJIeia2B_SHc_B0f:22
+ a=sptkURWiP4Gy88Gu7hUp:22
+X-Proofpoint-ORIG-GUID: Vck6mSqdwbJk8elyi003EKYWMxngdan3
+X-Proofpoint-GUID: Vck6mSqdwbJk8elyi003EKYWMxngdan3
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAzMSBTYWx0ZWRfX4SwPMQp1tOU2
+ crxkteoX6seQh2TRLHipzY/IInJ6LuDT6QO3Qs9Cvy1VBRbhigmNGrjrHrz1uhh3s/PmQA+EshY
+ KPaohp9QGrkMmAcAkjxF5Hl1rprPZboAVyf9nuC6I91dk8cevTraufIxK8ATMPlJQRaUVqVpZWD
+ ESpVnbAHxZndOCJ6eM5NElW2S3lbFqsRNIDAs2XlGmD3AauKw69EKvcDMcEi8R/AL1tLLnNaf4b
+ cnicTQUl/VsOFtjfJ6zZSHiAAIMNHsSnnhGlCIkLjndLSFAJYGrHY2Ff/EsemgxZpNOrYEwlGAR
+ lID2KTfy+m7QCkd9zO0UozNOenMCVHSrjt39O64JIlHzWOl1iUzgUhX0ypE0ztBm/wEoSXt34j/
+ vDCmg0iUQjh1JPPFopGUmSKi43p90RH7GnUH3+2Pr09E4v+0A+gWgMY0V4Dxd2xP0q5zqtyDbC/
+ clVy8+zaoaw7gaWBMrA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 lowpriorityscore=0 adultscore=0 priorityscore=1501 bulkscore=0
+ impostorscore=0 malwarescore=0 clxscore=1015 spamscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040031
 
-On Thu, Dec 3, 2026 at 8:51=E2=80=AFAM Ulf Hansson <ulf.hansson@oss.qualcom=
-m.com> wrote:
->
-> In case sync_state has been temporarily paused, a supplier device may be =
-put
-> on the deferred_sync list to be handled when sync_state is resumed. The
-> device could be removed before that happens, which would lead to a
-> use-after-free.
->
-> Fix this by holding a reference to the device while it's on deferred_sync
-> list. Let's drop the reference when it's removed from the list in
-> device_links_supplier_sync_state_resume() or from
-> device_links_driver_cleanup().
->
-> Now as dev->links.defer_sync is shared between deferred_sync and the
-> transient lists used to call sync_state, the two cases can't easily be
-> distinguished when deciding who owns the reference for the device. Let's
-> therefore add a separate list node, links.sync_list, for the transient
-> lists, so each node and its reference have a single owner.
->
-> Note that, the put_device() calls are done outside device_links_lock to
-> prevent a potential deadlock, in case it triggers the release path to run
-> for the device.
->
-> Fixes: fc5a251d0fd7 ("driver core: Add sync_state driver/bus callback")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-> ---
->
-> Changes in v2:
->         - Move the calls to put_device() outside of device_links_lock. Sa=
-shiko.
+Add the binding of the SM8250 Titan camera NoC. The camera NoC connects
+the camera blocks to the multimedia NoC and DDR.
 
-Can't we just delete the device from the deferred_sync list in
-device_del()? Wouldn't that be a much simpler change?
+It is an interconnect and not only a clock: each camera block has its
+own ports on the camera NoC, and the votes on these ports set the
+camera NoC clock rates and the rail level.
 
--Saravana
+Signed-off-by: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
+---
+ .../interconnect/qcom,sm8250-cam-icc.yaml     | 149 ++++++++++++++++++
+ .../interconnect/qcom,sm8250-cam-icc.h        |  21 +++
+ 2 files changed, 170 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/interconnect/qcom,sm8250-cam-icc.yaml
+ create mode 100644 include/dt-bindings/interconnect/qcom,sm8250-cam-icc.h
 
->
-> ---
->  drivers/base/core.c    | 44 ++++++++++++++++++++++++++++--------------
->  include/linux/device.h |  2 ++
->  2 files changed, 31 insertions(+), 15 deletions(-)
->
-> diff --git a/drivers/base/core.c b/drivers/base/core.c
-> index 44f79f427b6b..1c394714d6b1 100644
-> --- a/drivers/base/core.c
-> +++ b/drivers/base/core.c
-> @@ -1219,11 +1219,11 @@ static void __device_links_queue_sync_state(struc=
-t device *dev,
->          */
->         dev_set_state_synced(dev);
->
-> -       if (WARN_ON(!list_empty(&dev->links.defer_sync)))
-> +       if (WARN_ON(!list_empty(&dev->links.sync_list)))
->                 return;
->
->         get_device(dev);
-> -       list_add_tail(&dev->links.defer_sync, list);
-> +       list_add_tail(&dev->links.sync_list, list);
->  }
->
->  /**
-> @@ -1241,8 +1241,8 @@ static void device_links_flush_sync_list(struct lis=
-t_head *list,
->  {
->         struct device *dev, *tmp;
->
-> -       list_for_each_entry_safe(dev, tmp, list, links.defer_sync) {
-> -               list_del_init(&dev->links.defer_sync);
-> +       list_for_each_entry_safe(dev, tmp, list, links.sync_list) {
-> +               list_del_init(&dev->links.sync_list);
->
->                 if (dev !=3D dont_lock_dev)
->                         device_lock(dev);
-> @@ -1265,7 +1265,7 @@ void device_links_supplier_sync_state_pause(void)
->
->  void device_links_supplier_sync_state_resume(void)
->  {
-> -       struct device *dev, *tmp;
-> +       struct device *dev;
->         LIST_HEAD(sync_list);
->
->         device_links_write_lock();
-> @@ -1274,16 +1274,20 @@ void device_links_supplier_sync_state_resume(void=
-)
->                 goto out;
->         }
->         defer_sync_state_count--;
-> -       if (defer_sync_state_count)
-> -               goto out;
->
-> -       list_for_each_entry_safe(dev, tmp, &deferred_sync, links.defer_sy=
-nc) {
-> -               /*
-> -                * Delete from deferred_sync list before queuing it to
-> -                * sync_list because defer_sync is used for both lists.
-> -                */
-> +        /* Stop if sync_state got paused while unlocked. */
-> +       while (!defer_sync_state_count) {
-> +               dev =3D list_first_entry_or_null(&deferred_sync, struct d=
-evice,
-> +                                              links.defer_sync);
-> +               if (!dev)
-> +                       break;
-> +
->                 list_del_init(&dev->links.defer_sync);
->                 __device_links_queue_sync_state(dev, &sync_list);
-> +
-> +               device_links_write_unlock();
-> +               put_device(dev);
-> +               device_links_write_lock();
->         }
->  out:
->         device_links_write_unlock();
-> @@ -1300,8 +1304,10 @@ late_initcall(sync_state_resume_initcall);
->
->  static void __device_links_supplier_defer_sync(struct device *sup)
->  {
-> -       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
-)
-> +       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
-) {
-> +               get_device(sup);
->                 list_add_tail(&sup->links.defer_sync, &deferred_sync);
-> +       }
->  }
->
->  static void device_link_drop_managed(struct device_link *link)
-> @@ -1565,6 +1571,7 @@ void device_links_no_driver(struct device *dev)
->  void device_links_driver_cleanup(struct device *dev)
->  {
->         struct device_link *link, *ln;
-> +       bool put =3D false;
->
->         device_links_write_lock();
->
-> @@ -1587,10 +1594,16 @@ void device_links_driver_cleanup(struct device *d=
-ev)
->                 WRITE_ONCE(link->status, DL_STATE_DORMANT);
->         }
->
-> -       list_del_init(&dev->links.defer_sync);
-> +       if (!list_empty(&dev->links.defer_sync)) {
-> +               list_del_init(&dev->links.defer_sync);
-> +               put =3D true;
-> +       }
->         __device_links_no_driver(dev);
->
->         device_links_write_unlock();
-> +
-> +       if (put)
-> +               put_device(dev);
->  }
->
->  /**
-> @@ -1867,7 +1880,7 @@ static int fw_devlink_dev_sync_state(struct device =
-*dev, void *data)
->         dev_warn(sup, "Timed out. Forcing sync_state()\n");
->         dev_set_state_synced(sup);
->         get_device(sup);
-> -       list_add_tail(&sup->links.defer_sync, data);
-> +       list_add_tail(&sup->links.sync_list, data);
->
->         return 0;
->  }
-> @@ -3249,6 +3262,7 @@ void device_initialize(struct device *dev)
->         INIT_LIST_HEAD(&dev->links.consumers);
->         INIT_LIST_HEAD(&dev->links.suppliers);
->         INIT_LIST_HEAD(&dev->links.defer_sync);
-> +       INIT_LIST_HEAD(&dev->links.sync_list);
->         dev->links.status =3D DL_DEV_NO_DRIVER;
->         dev_assign_dma_coherent(dev, dma_default_coherent);
->         swiotlb_dev_init(dev);
-> diff --git a/include/linux/device.h b/include/linux/device.h
-> index 6b082c638d45..ba6879502b60 100644
-> --- a/include/linux/device.h
-> +++ b/include/linux/device.h
-> @@ -485,12 +485,14 @@ enum device_removable {
->   * @suppliers: List of links to supplier devices.
->   * @consumers: List of links to consumer devices.
->   * @defer_sync: Hook to global list of devices that have deferred sync_s=
-tate.
-> + * @sync_list: Hook to a transient list of devices queued for sync_state=
-.
->   * @status: Driver status information.
->   */
->  struct dev_links_info {
->         struct list_head suppliers;
->         struct list_head consumers;
->         struct list_head defer_sync;
-> +       struct list_head sync_list;
->         enum dl_dev_state status;
->  };
->
-> --
-> 2.43.0
->
+diff --git a/Documentation/devicetree/bindings/interconnect/qcom,sm8250-cam-icc.yaml b/Documentation/devicetree/bindings/interconnect/qcom,sm8250-cam-icc.yaml
+new file mode 100644
+index 000000000000..7b35a0640c7f
+--- /dev/null
++++ b/Documentation/devicetree/bindings/interconnect/qcom,sm8250-cam-icc.yaml
+@@ -0,0 +1,149 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/interconnect/qcom,sm8250-cam-icc.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm SM8250 Titan camera NoC
++
++maintainers:
++  - Atanas Filipov <atanas.filipov@oss.qualcomm.com>
++
++description:
++  The camera NoC connects the camera blocks to the multimedia NoC and
++  DDR. It has one node for each camera NoC port and one node for the
++  camera AHB (config) path. Clients request bandwidth on paths that
++  start at these nodes.
++
++properties:
++  compatible:
++    enum:
++      - qcom,sm8250-cam-icc
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  clocks:
++    items:
++      - description: GCC camera AHB clock
++      - description: GCC camera HF AXI clock
++      - description: GCC camera SF AXI clock
++      - description: CPAS AHB clock
++      - description: camera core AHB clock
++      - description: camera NoC AXI clock
++
++  clock-names:
++    items:
++      - const: iface
++      - const: gcc_axi_hf
++      - const: gcc_axi_sf
++      - const: cpas_ahb
++      - const: core_ahb
++      - const: camnoc_axi
++
++  power-domains:
++    items:
++      - description: Titan top GDSC
++      - description: MMCX power domain, for the camera NoC clock rate
++
++  power-domain-names:
++    items:
++      - const: top
++      - const: mmcx
++
++  operating-points-v2: true
++
++  opp-table:
++    type: object
++
++  interconnects:
++    items:
++      - description: config path from the CPU to the camera config space
++      - description: camera NoC HF port to DDR
++      - description: camera NoC SF port to DDR
++
++  interconnect-names:
++    items:
++      - const: cfg
++      - const: hf
++      - const: sf
++
++  '#interconnect-cells':
++    const: 2
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - clocks
++  - clock-names
++  - power-domains
++  - power-domain-names
++  - operating-points-v2
++  - interconnects
++  - interconnect-names
++  - '#interconnect-cells'
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/qcom,camcc-sm8250.h>
++    #include <dt-bindings/clock/qcom,gcc-sm8250.h>
++    #include <dt-bindings/interconnect/qcom,icc.h>
++    #include <dt-bindings/interconnect/qcom,sm8250.h>
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/power/qcom,rpmhpd.h>
++
++    interconnect@ac42000 {
++        compatible = "qcom,sm8250-cam-icc";
++        reg = <0x0ac42000 0x8000>;
++
++        interrupts = <GIC_SPI 459 IRQ_TYPE_EDGE_RISING>;
++
++        clocks = <&gcc GCC_CAMERA_AHB_CLK>,
++                 <&gcc GCC_CAMERA_HF_AXI_CLK>,
++                 <&gcc GCC_CAMERA_SF_AXI_CLK>,
++                 <&camcc CAM_CC_CPAS_AHB_CLK>,
++                 <&camcc CAM_CC_CORE_AHB_CLK>,
++                 <&camcc CAM_CC_CAMNOC_AXI_CLK>;
++        clock-names = "iface",
++                      "gcc_axi_hf",
++                      "gcc_axi_sf",
++                      "cpas_ahb",
++                      "core_ahb",
++                      "camnoc_axi";
++
++        power-domains = <&camcc TITAN_TOP_GDSC>,
++                        <&rpmhpd RPMHPD_MMCX>;
++        power-domain-names = "top", "mmcx";
++
++        operating-points-v2 = <&camnoc_opp_table>;
++
++        interconnects = <&gem_noc MASTER_AMPSS_M0 QCOM_ICC_TAG_ALWAYS
++                         &config_noc SLAVE_CAMERA_CFG QCOM_ICC_TAG_ALWAYS>,
++                        <&mmss_noc MASTER_CAMNOC_HF QCOM_ICC_TAG_ALWAYS
++                         &mc_virt SLAVE_EBI_CH0 QCOM_ICC_TAG_ALWAYS>,
++                        <&mmss_noc MASTER_CAMNOC_SF QCOM_ICC_TAG_ALWAYS
++                         &mc_virt SLAVE_EBI_CH0 QCOM_ICC_TAG_ALWAYS>;
++        interconnect-names = "cfg", "hf", "sf";
++
++        #interconnect-cells = <2>;
++
++        camnoc_opp_table: opp-table {
++            compatible = "operating-points-v2";
++
++            opp-300000000 {
++                opp-hz = /bits/ 64 <300000000>;
++                required-opps = <&rpmhpd_opp_low_svs>;
++            };
++
++            opp-400000000 {
++                opp-hz = /bits/ 64 <400000000>;
++                required-opps = <&rpmhpd_opp_svs>;
++            };
++        };
++    };
+diff --git a/include/dt-bindings/interconnect/qcom,sm8250-cam-icc.h b/include/dt-bindings/interconnect/qcom,sm8250-cam-icc.h
+new file mode 100644
+index 000000000000..0461d32c8ab3
+--- /dev/null
++++ b/include/dt-bindings/interconnect/qcom,sm8250-cam-icc.h
+@@ -0,0 +1,21 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++/*
++ * Qualcomm SM8250 camera NoC interconnect IDs
++ *
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#ifndef __DT_BINDINGS_INTERCONNECT_QCOM_SM8250_CAM_ICC_H
++#define __DT_BINDINGS_INTERCONNECT_QCOM_SM8250_CAM_ICC_H
++
++#define MASTER_CAMNOC_IFE_LINEAR_WR	0
++#define MASTER_CAMNOC_IFE_RDI_WR	1
++#define MASTER_CAMNOC_IFE_RDI_RD	2
++#define MASTER_CAMNOC_JPEG_WR		3
++#define MASTER_CAMNOC_JPEG_RD		4
++#define MASTER_CAMNOC_AHB		5
++#define SLAVE_CAMNOC_HF			6
++#define SLAVE_CAMNOC_SF			7
++#define SLAVE_CAMNOC_AHB		8
++
++#endif
+-- 
+2.34.1
+
