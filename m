@@ -1,99 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796403098;
-	b=aE7oqlzFWJBzG3r3ZQI60k2IdxbcSViY3yexHnDgploeaFyKI0SywUGmdBOin4hdY1nu
-	 P2SarIcoFLCUcRbdqbnHfLFynpsJ8LSonzo2MbiehG1/d/QfQgVypeJWbudi/+/to8L6W
-	 lDUQ9iBLc8O72/2El5G7VHXpdP+hK0U7aCHvB4NyUWGM4n/P0FX7BU8n2n54DEjlBMMn6
-	 EVYNNxWvReV78JpcLEu4li5MFHz40fUp+Lu7No2N+LzLAMeiyJcYkh/xmh2J6xlJdffIf
-	 afcEEPQMv6arpOfsDPOZ4FO9cWrPnJ1kYvYcBPRP+yKhrybizNiLSOm8ZRyp0ajIAsw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796403098;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Content-Type;
-	bh=OrcddwQWiXLOJVssfDe/f0TQZAtYRHpVQsg2Hz+ds74=;
-	b=46FH6/vCWg/CsEXpBsQnRZt4zJIR8FZTaKGmc6w56lCu0c9azO2LbAtYWJdEEorBHM9P
-	 PkGQ1WtyTdooPgi+kNLUr2I4PuqLIuMD3VWlV6VryhtzrzvhD9ZIv4B+TZwDVwg0DLAX5
-	 jLJ7+DyoQ8q7neSq8EaDtahfdHrnnFJCcMR+tdYYqobl7VnX2vmt5QVboU/kGZdXFJR7V
-	 9fMZRRJV30E+c+XMM7XMyfDMH58G2VpddePCMYrdt+k7W3CYLCyjCTxcTOLbT0XzKW4Wl
-	 q6uOGaQJGhDDayp8lPagzQHLsDVoi8ng4R7vZ66TzmaVubhEm1SOmNjb+GkwJIgAZPw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mUSZP06Z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796404022;
+	b=0AElPImuPzKMfa98KQS9e/06mr4iZ+/NjxXssAyL9yK1SH63dKvX8mHsgnv59zKcLJAe
+	 5ui21J31ncBlLEOqKojQOxmnwJiVws4NmboN5i2wtNbMSs88VsX2MlHngwm+sb5ZlH6Kb
+	 yesburRwpDRZe3xnRLIV3DzcckjHzwLSBEsvWcyWQgqKn0FU0FQ8Av6+vk96JLW2c0nxq
+	 LWYBgJ/mS6KAcbBsDo20XdLZ1qdEy79XkFaiMJm7WtKCOoLtVkAXL9PI0yT9yXFIjipkg
+	 cjcFJ4uwZs3Ieq5pD3BzhDsTvvXAFYdAYoceIJotq1/adWZg5s7+N8JAf9d+2GmPo5Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404022;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=Zob7oJZD80WsEmfFcAtdqT3BwaoKgNn2oysUsDEKlxo=;
+	b=pDBrT9NOZArarGwmaYrYidtNKVRgPxfXBWY3U81LHZFSY6nE4jONW93H44pybiu52vBT
+	 Texf+v8SqqQOB8LYgEoowdKZwKFnw+Qm7FtyaRsF3UhLpT6uxIL3uoYM0+u1QXZTdsTe1
+	 xaO7PZE7PgFBpjq86VfjYAufXF3fvA+VponC0E7KoGCN2IhRGetBe/SUIyKskoES409GT
+	 a+ZmYi4spjlBe+FLD6pv/i8KtsNvqKEmtmoekbwrP9rWkVRaKCiSoH7Wef2/FJKl7c0EG
+	 aLWdaWqnlgWuDT/vHfUxAPhk/n9CSYF2Ybq6WGJFSGY8HoRWVXqbYv0jf67e/N7MD/w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LZ4Ad2zm;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87C03606A330
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 16:51:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87C03606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C2D1606A322;
+	Fri,  4 Dec 2026 17:07:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C2D1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mUSZP06Z
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b8a1f59d5eso1456164a12.3
-        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 08:51:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796403096; cv=none;
-        d=google.com; s=arc-20260327;
-        b=N0mE1mKBCOSMS6Si/1w4kAhAnhlJbX/lRbTmhH5OL0a1f+V+dSWPTPEagW38e47JeY
-         xeq5rJptr5IWBlDrkBm9qGj0KSCX0OO4xiSMQ7y9c5gbRE0yGOUupEY8+L7erNV8wvqA
-         FV9KWpOftAoQH9rMmhXrHC6svZ0F1zuyHG0TM7Uk75P4vwpNLvRzcCpsqN2jnbBSBWp/
-         AbI/ksuAhaDDfK1ZFmNfDnD3iCRP3nPMQBf6Y5V4bN0jDsafqX5AaaW6aiFrUU8VxsMq
-         evSheKTieb6GAyoWLrPkTnb+A5wW/1wzWshkXSLbUlu8LrxZcprOHrcaxJnNZdtTXiIM
-         3nkw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
-         :dkim-signature;
-        bh=OrcddwQWiXLOJVssfDe/f0TQZAtYRHpVQsg2Hz+ds74=;
-        fh=kl11Fac4t7tPMywMIuNehCNjjCJXezQflMbd8n1eQAE=;
-        b=PM3RGK+emJaMmOdpCU5yniluoR2JR8Q/+j9HcWHdZFyaaOtgVNFjFsdZrLRttxLNxr
-         5sYky8GEszLJ8BbJ66Cry1YmY8z+uy1v5bnKtan+R9Jl3joydBly442kKXYm3gn+FqRg
-         sja4ntktKs4DaenkWhDGXw12Synktf2JbWXnXaFBa8c0ZivRyNIhoPppzPU9amS8B3ae
-         25KVSGU+/Sel2QufmaLqay7xZxqLYijKSX+c5yKWjFujLr7NNSKW5qMrNBEho4soZ4hq
-         NUYPHkj6Z9kSGZ3DGYqc820twRBwBeTBqtniv4xzXOwFHHGEcrKx1kK1ZlCdDKbiK6T6
-         4LIQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LZ4Ad2zm
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796403096; x=1797007896; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OrcddwQWiXLOJVssfDe/f0TQZAtYRHpVQsg2Hz+ds74=;
-        b=mUSZP06ZF8K2iB/GSep3t/DWm+aTFJ86VUJbJ/o7kZP/uvBXu48eRvlHk8A5XQMwca
-         mjcMCLZAwnVGnawByXj8ho4oxiqoKt4+LHqF8WYRDwNiLKc9FxO1KqmGrmbvBjGV0kvq
-         lIiWSfkGDxl+izg2qWesXPVHV3tvjDTPMONvY1dhUtqlYSsICvG19nksxENoG7cilPTt
-         Y9p7Py0995Be70uRFvRkfYFpirLuk7fg/f+1PjabywVY4tyPdqJPX4AtofZ/hUwt07F4
-         SK9AXbLW1WpdN+HcjAnygtHJvdNhxyM3LJlAIyRhwg+DSiu9T/1em5Pk2NKqJkU9nyek
-         ay0Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796403096; x=1797007896;
-        h=content-type:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OrcddwQWiXLOJVssfDe/f0TQZAtYRHpVQsg2Hz+ds74=;
-        b=l7Po4Ou/Ev4FrgCB4QM9hcPDDE8k4T4bu8am0fQGyFtCAFcDOawbPhDFXDWRMnjmot
-         lG7uSi7FXINsw1b6ow9DlFHrMAA0QHPRLbC4y/QoVpSp8iPBG4cUWJHd7iwBzUgKJ3ZP
-         yIlg5cokYa8JMtxEwVsJk3cyAuQ/YWlbs3P8TBpTADUfXXoVuH5cePsemm3glSLUY5AN
-         jKBcBk7XLIz/vY0mBqhG0oZxYVQ2ES31XcQkQ5WgZt3ZOwr+u9O19vmRyB7Y2ajej30y
-         ilfkzq/6knYdScbwz6xRQLN6aqDSQu1jKtHrCNRUAEo4eIS7iPI+TjsgJ+ipi/udYxnx
-         Sr6Q==
-X-Forwarded-Encrypted: i=1; AL+hErFBEbbDqGjpGpyYyPVUSi+VKiaQ/iea8l+RiiUChKPA/9DFu5LSlNzcw0jxb6JwzxXlLlY0nlM6Xw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+FSIaaXyVLjVRW9WxEUCKGgGkSYOsNqYl8rt6A8Z0c+joPZCoJ
-	Bdo1CDA1rRtWGCnkktLQpBqESIGcDUjToZ829OgnRtQUqZt6c5v+y8JHpP2T/ZgXrm6bdA2wdFN
-	/Rm11R+QvqU9CJ6MrdOkO5nzSZeexm+4=
-X-Gm-Gg: AZFdTZdKgH+2fYtLqclFQL5T5wukvcw5YEr8wmedfTYXoOzsGhi1dUoG/iuxWTEzkiS
-	FhDjbqe0NEq0SWMuOjSFFP+qQsxx7k6+y6NJESj8qYQ+fkJy/2dhiHEeuYR4rD81btAji+m52gC
-	T9raCbMfsjo2zMKUDQntR/K6dY+x9fAICMSAfTI1t4mMqSOP5qXkJSxcDCYcYR8hoOz6FVchTmV
-	sWUJX727HL/HyhxXY3FoWp5h0wQDg2VdWg03Xxgn/MHsxhR+NCgaHMTaOAt/6EbzgsrVgKDQEBH
-	81edushHMkdxN1sDKBeOCkbO8gSBkGJPUfy7AtDd5JTDTQ85NQcmbLIq4ZiosrQSY2I4eiVaUhg
-	jnBjazauwlmn/A0KZuu0AfSdQpOI071x0WcM=
-X-Received: by 2002:a05:6402:4445:b0:6ba:85f6:9b4b with SMTP id
- 4fb4d7f45d1cf-6bcc125d15fmr1850886a12.41.1796403095743; Fri, 04 Dec 2026
- 08:51:35 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796404022; x=1827940022;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Zob7oJZD80WsEmfFcAtdqT3BwaoKgNn2oysUsDEKlxo=;
+  b=LZ4Ad2zmlNH6szCMrMMTYLshatU5h3CyIkJyRle8EhF+RK85QZFjelzZ
+   s9iD+pojBhlDTmuw7fOu1nyKIrklBxw1zuicYwWyYmlh42l6G1lncLaw2
+   WCXRbJfYJ9t950MOXQyGM8PIuhyr1D3CaT+e5REB8EGp6VtOgWIPOuGbz
+   cjNn9TMvhqR/JenMijpW78cZLmHFKNGw5p1hqlhvvthtG7BZlNZOcjEv9
+   MA7kBehkPPfOcsHmXX7Em0txtw2i/SwOp2L86KR23EY5FCR+M8l9t6mOv
+   8Rcrjjn661bD32LCBEEI+lkxZ5NgBdCTvwG300hH8QqQ7lDps/YineG4K
+   Q==;
+X-CSE-ConnectionGUID: roxdZum8QUCZdZmdwCt9wg==
+X-CSE-MsgGUID: LP03psKTRZuk1xhMgkjGcw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5294148"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5294148"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 09:07:01 -0800
+X-CSE-ConnectionGUID: pzgRZIY3ShWS6RKuJX/zBw==
+X-CSE-MsgGUID: 8iVqHb2iS4K71DIURQhRhQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14415607"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 09:06:50 -0800
+Date: Fri, 4 Dec 2026 19:06:47 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Aditya Garg <aditya.garg@linux.dev>
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
+Message-ID: <axLzJ855jcuues_Q@ashevche-desk.local>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
+ <axLKYu1AxH7NJF1Z@ashevche-desk.local>
+ <cfc2d2b7-0f7a-46ba-bee8-5cdd23ca06e1@linux.dev>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -103,143 +116,39 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261118104935.1716-1-linux.amoon@gmail.com> <20261118104935.1716-2-linux.amoon@gmail.com>
- <awS8c3RFkv1D07dc@aurel32.net>
-In-Reply-To: <awS8c3RFkv1D07dc@aurel32.net>
-From: Anand Moon <linux.amoon@gmail.com>
-Date: Fri, 4 Dec 2026 22:21:19 +0530
-X-Gm-Features: Aa3M54q8QL3GEx5LtmV91E_Y2ckxKIY5BCaYULjfx5j4VnsA84tG-f-ny5C8eKQ
-Message-ID: <CANAwSgSbA4h72k33EsHk22eVez8=UG3RBEaP1KmQJvJoAPLTQQ@mail.gmail.com>
-Subject: Re: [PATCH v2 2/3] riscv: sbi: Register SRST handlers with firmware priority
-To: Anand Moon <linux.amoon@gmail.com>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
-	Andi Shyti <andi.shyti@kernel.org>, Sebastian Reichel <sre@kernel.org>, Yixun Lan <dlan@kernel.org>, 
-	=?UTF-8?B?UmFkaW0gS3LEjW3DocWZ?= <rkrcmar@ventanamicro.com>, 
-	"open list:RISC-V ARCHITECTURE" <linux-riscv@lists.infradead.org>, open list <linux-kernel@vger.kernel.org>, 
-	"open list:I2C SUBSYSTEM HOST DRIVERS" <linux-i2c@vger.kernel.org>, 
-	"open list:SYSTEM RESET/SHUTDOWN DRIVERS" <linux-pm@vger.kernel.org>, 
-	"open list:RISC-V SPACEMIT SoC Support" <spacemit@lists.linux.dev>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cfc2d2b7-0f7a-46ba-bee8-5cdd23ca06e1@linux.dev>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi All,
+On Fri, Dec 04, 2026 at 08:18:54PM +0530, Aditya Garg wrote:
+> On 04-Dec-26 07:42 PM, Andy Shevchenko wrote:
+> > On Fri, Dec 04, 2026 at 08:12:47AM -0500, Atharva Tiwari wrote:
 
-Gentle ping. Any more review comments on this patch?
+...
 
-On Tue, 24 Nov 2026 at 03:51, Aurelien Jarno <aurelien@aurel32.net> wrote:
->
-> On 2026-11-18 16:19, Anand Moon wrote:
-> > The SBI System Reset (SRST) extension currently registers its poweroff
-> > handler using register_platform_power_off(), which assigns it a lower
-> > priority than the default PMIC poweroff handlers.
-> >
-> > On platforms where OpenSBI handles system poweroff, a PMIC handler may
-> > run first and perform I2C-backed regmap operations in atomic context,
-> > triggering invalid wait context and scheduling-while-atomic warnings.
-> >
-> > Register both SBI SRST restart and poweroff handlers using
-> > register_sys_off_handler() with SYS_OFF_PRIO_FIRMWARE. This gives firmware
-> > handlers precedence over default-priority PMIC handlers and avoids
-> > board-specific workarounds in individual PMIC drivers.
-> >
-> > Defer handler registration to a device initcall because sbi_init() runs
-> > during early architecture initialization, before dynamic memory
-> > allocation required by register_sys_off_handler() is available.
-> >
-> > Preserve warm and cold reboot selection, retain the existing legacy
-> > poweroff fallback, and report handler registration failures.
-> >
-> > Cc: Troy Mitchell <troy.mitchell@linux.spacemit.com>
-> > Cc: Aurelien Jarno <aurelien@aurel32.net>
-> > Suggested-by: Aurelien Jarno <aurelien@aurel32.net>
-> > Signed-off-by: Anand Moon <linux.amoon@gmail.com>
-> > ---
-> > New patch:
-> >    Link: https://lore.kernel.org/all/20261110061429.2036-2-linux.amoon@gmail.com/
-> > ---
-> >  arch/riscv/kernel/sbi.c | 43 +++++++++++++++++++++++++++++++----------
-> >  1 file changed, 33 insertions(+), 10 deletions(-)
-> >
-> > diff --git a/arch/riscv/kernel/sbi.c b/arch/riscv/kernel/sbi.c
-> > index af1ccea222f1..ab6e5bf25411 100644
-> > --- a/arch/riscv/kernel/sbi.c
-> > +++ b/arch/riscv/kernel/sbi.c
-> > @@ -512,23 +512,50 @@ static void sbi_srst_reset(unsigned long type, unsigned long reason)
-> >               __func__, type, reason);
-> >  }
-> >
-> > -static int sbi_srst_reboot(struct notifier_block *this,
-> > -                        unsigned long mode, void *cmd)
-> > +static int sbi_srst_reboot(struct sys_off_data *data)
-> >  {
-> > -     sbi_srst_reset((mode == REBOOT_WARM || mode == REBOOT_SOFT) ?
-> > +     sbi_srst_reset((reboot_mode == REBOOT_WARM ||
-> > +                     reboot_mode == REBOOT_SOFT) ?
-> >                      SBI_SRST_RESET_TYPE_WARM_REBOOT :
-> >                      SBI_SRST_RESET_TYPE_COLD_REBOOT,
-> >                      SBI_SRST_RESET_REASON_NONE);
-> > +
-> >       return NOTIFY_DONE;
-> >  }
-> >
-> > -static struct notifier_block sbi_srst_reboot_nb;
-> > -
-> > -static void sbi_srst_power_off(void)
-> > +static int sbi_srst_power_off(struct sys_off_data *data)
-> >  {
-> >       sbi_srst_reset(SBI_SRST_RESET_TYPE_SHUTDOWN,
-> >                      SBI_SRST_RESET_REASON_NONE);
-> > +
-> > +     return NOTIFY_DONE;
-> > +}
-> > +
-> > +static int __init sbi_srst_sys_off_init(void)
-> > +{
-> > +     struct sys_off_handler *handler;
-> > +
-> > +     if (sbi_spec_version < sbi_mk_version(0, 3) ||
-> > +         !sbi_probe_extension(SBI_EXT_SRST))
-> > +             return 0;
-> > +
-> > +     handler = register_sys_off_handler(SYS_OFF_MODE_RESTART,
-> > +                                        SYS_OFF_PRIO_FIRMWARE,
-> > +                                        sbi_srst_reboot, NULL);
-> > +     if (IS_ERR(handler))
-> > +             pr_warn("Failed to register SBI SRST restart handler: %ld\n",
-> > +                     PTR_ERR(handler));
-> > +
-> > +     handler = register_sys_off_handler(SYS_OFF_MODE_POWER_OFF,
-> > +                                        SYS_OFF_PRIO_FIRMWARE,
-> > +                                        sbi_srst_power_off, NULL);
-> > +     if (IS_ERR(handler))
-> > +             pr_warn("Failed to register SBI SRST poweroff handler: %ld\n",
-> > +                     PTR_ERR(handler));
-> > +
-> > +     return 0;
-> >  }
-> > +device_initcall(sbi_srst_sys_off_init);
-> >
-> >  /**
-> >   * sbi_probe_extension() - Check if an SBI extension ID is supported or not.
-> > @@ -677,11 +704,7 @@ void __init sbi_init(void)
-> >               if (sbi_spec_version >= sbi_mk_version(0, 3) &&
-> >                   sbi_probe_extension(SBI_EXT_SRST)) {
-> >                       pr_info("SBI SRST extension detected\n");
-> > -                     register_platform_power_off(sbi_srst_power_off);
-> >                       srst_power_off = true;
-> > -                     sbi_srst_reboot_nb.notifier_call = sbi_srst_reboot;
-> > -                     sbi_srst_reboot_nb.priority = 192;
-> > -                     register_restart_handler(&sbi_srst_reboot_nb);
-> >               }
-> >               if (sbi_spec_version >= sbi_mk_version(2, 0) &&
-> >                   sbi_probe_extension(SBI_EXT_DBCN) > 0) {
->
-> Reviewed-by: Aurelien Jarno <aurelien@aurel32.net>
-> Tested-by: Aurelien Jarno <aurelien@aurel32.net>
-Thanks for your testing.
->
-> --
-> Aurelien Jarno                          GPG: 4096R/1DDD8C9B
-> aurelien@aurel32.net                     http://aurel32.net
-Thanks
--Anand
+> > Overall impression that you copied'n'pasted AI slop without much effort made on
+> > editing and understanding. Also looks like each patch requires a logical split
+> > to a mini-series.
+> 
+> The whole code is being developed before AI was compatible enough to generate
+> all this. Thanks for the AI insight. The logical split is good enough IMO.
+
+Not only me thinks otherwise.
+
+> Pretty much same as what Asahi Linux did.
+
+Is Asahi Linux now the Golden Standard for the Linux kernel patches?
+
+> I would be nicer if you could elaborate the split by a few examples rather
+> than just making a statement.
+
+Examples? Hmm... I'm puzzled a bit by the request, but if you really want
+something, take any of my 8+ patch series in the past from Git history.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
