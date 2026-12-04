@@ -1,47 +1,131 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796405194;
-	b=N5V5sySrXbzfuQq8fXYjDN0BvlS0FP1FkMIVJUuS0OMVc1IE7iptnsDHZcgpKikt5Hr7
-	 hrj6AxS7QEHwaPqZgAJytrwKpEWROwurvTMhw8AZFD0hKYkXgHjYV0jQofXLHew+hM0RZ
-	 IqXHYaa1LmK+790nlXCkm1npfnT0pGmibYX5z4E26ttXbqExWauD8sRkH7V40Pvh066nI
-	 QjCdCfG4XIExf3+3TuGjevPsZzIav4MQdZdn/nwW7ciAMvQm1JwSvdkhJMDTDbXjgL1Zb
-	 Bveq48Irb32TozuRtTH9KpFongGLpiYdBofuTSDpPboQef4L2d0aWD70JjS03jXfQ2A==
+	t=1796407103;
+	b=aLhYNWn9hJC6p93vBhhfXaa/ZQvn8fuuyaDu8lU9ydxqCNBQ4lIRwMWgRJ5FM3CN55EN
+	 koRupvyw1rRQK98lrJTwwdoG5UkAlCho3ah/sfWIFJhyZv5JnJ0kDlWp1JoK9KJ6M/Pqd
+	 TcJEHsxm4fLfhzfizMN8OPvPDH4YMoHXnKmBmC0Rd7Z4SZV618Y1hL0nL5DsGrP/9twC3
+	 TRFms8FutNmuGY/7GPByLlo2pFEVpsGsw5dDUOER2uFoYbyZkD3uo+8XLAcLJehLMOptR
+	 bfP80SD+OFUqXeazU9LJvovdNuyhaARwQwOMVf/wK2dRbwb0+q8/5/K0Ez8nHAb9QuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796405194;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=mcldyejYNLKN7xGRBURdhG4sBSJOrExKnBRIIIre0CI=;
-	b=RcwaAlc39/BmfXieP/KShFfhC5cJi7z8eIskOR2G7oKZ7mZcrt17Rn4C/Zwc/iizbtSd
-	 Z2Bv4USqz0BJSM7CHdiTaYXGCATrddzGCBd3TbWiNs5Wv2OeUkiapteD8+wyFJgfdy6Lh
-	 caTONy5tiMQrL6QR/VIKqUEpNNlXh5twvjJXzOQ5KxzCce847lbciUwjZ62kzK0jvAVMC
-	 LxOIPty/YCZG4kPBUfPzJ7nJYfN1u0Xj2fmpUWnxHYtL8KhuWvkKrF5Awwso3gpnQbckh
-	 7X9r7DO83XIJ6hzBKJiZEnp7r0lW0IN5kzEkK2Q2+K4Stu3LVrE8732ronEN/q3JguQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407103;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=WEz6He6c4SyGFIIfTT3qkPHMIz7ujBfr9oYtu1usKUI=;
+	b=oaP1iABJk7OAQiUW+0A+bsn37dcaWbvBQJkZZNfw91NlrOSwP47Ygqmm6GM1bZ/rv8lw
+	 ObY3fDEUaWD2PAYS5dlOqh5W+5YjwAKSQGt7YJ5Lz5FQK/u8JhQtnhDibmNNkLG4d75WN
+	 NVU/XCB3W0vPaE1G34VwT/Vo+epsph9aoGe9JIVwn49k01LyF/sMZyyRWF/ShEc34joig
+	 uxmOz0Pd5jP+HevhK48xSNtmRtVku19HfkEAiHMNZ7vCM81tLjHOi+20ZLQ/mM+cS07GK
+	 vxXjhdBjLnq/KI8Kad09LuJHIKTHKX+7aAeGpdpam6yjnABnq4vpMpozHiz6MGp8eKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XnEgatiE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=csail.mit.edu;
+	spf=pass smtp.mailfrom=csail.mit.edu;
+	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=IBOsL97m;
+	arc=none smtp.remote-ip=128.30.2.78
+Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1653606A32C;
-	Fri,  4 Dec 2026 17:26:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECD06606A322;
+	Fri,  4 Dec 2026 17:58:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECD06606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XnEgatiE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9E301F00A14;
-	Fri,  4 Dec 2026 17:26:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796405194;
-	bh=mcldyejYNLKN7xGRBURdhG4sBSJOrExKnBRIIIre0CI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=XnEgatiErAYeT1dj2wP/xGqER8jWNJ0ijTQh9FT2OQyN/NNcEfKuHb6bEDSzRvO4k
-	 p3PNPgIEvtKNdoDreYdmbTxDP/1pyw9jrj4rWOa8Och1241atDxmvDajXWIYWxhG0j
-	 YFej0OtOqYXov56bQkIjvOmGXNn0YQSG04iMqS3wdzth65WqG1ZKRp//WHrwNRJ5WI
-	 hlwuL98J3Mw+Z3oVjlo0Z9Ddo7IiuTF8v8611BCaRafCEk3Rena1wIKHOmDnjGJCwq
-	 1lmJVIrxOyOeSOaU2lWku21JdUh/kclZ8olGOZenuCEkdVT9MMqZfdDr9RAkZYgcy0
-	 YuEMXWpxpu1WA==
-Message-ID: <f9811ca2-3d8e-430b-9810-63e600507c36@kernel.org>
-Date: Fri, 4 Dec 2026 18:26:21 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=IBOsL97m
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=outgoing.csail.mit.edu; s=test20231205; h=In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
+	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=WEz6He6c4SyGFIIfTT3qkPHMIz7ujBfr9oYtu1usKUI=; t=1796407102; x=1797271102; 
+	b=IBOsL97mCE+d18yU9tu993FF/ZO9mRxUpAkNSSK0TUdtAVlFkKkPyilBdfqKEQAEmO41Gac2nvA
+	+WSZN8JqY0FybXm9Hy+DLGP0PNo31J2K4MW09Nhv2NgkbYUIGbG0TFFRKsqFu4yP5uVNUcqy58V0x
+	0ti2LufplrCYzld9I54rLyGueGOvfR0HPS6gRA2UbA7IbQHooSh1Z9NOTa1lVhgJAZFbBBILq10tV
+	xjQV6bop8Qjk0NBOrd3RnogRytxqW8564IUnEPFW6m+Zs4uIJEC7kpfgaE8R/peNVo7U1IwtpCtZr
+	ZPlyIVq1sPbHQqIEewOMwOZDrRbDt5nVUQ/w==;
+Received: from [49.207.236.45] (helo=csail.mit.edu)
+	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.95)
+	(envelope-from <srivatsa@csail.mit.edu>)
+	id 1xZXXP-006cvL-Jc;
+	Fri, 04 Dec 2026 12:57:40 -0500
+Date: Fri, 4 Dec 2026 23:27:18 +0530
+From: "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>,
+	Michal Simek <michal.simek@amd.com>,
+	Saeed Nowshadi <saeed.nowshadi@amd.com>,
+	Tanmay Shah <tanmay.shah@amd.com>,
+	Tejas Patel <tejas.patel@xilinx.com>,
+	Rajan Vaja <rajan.vaja@xilinx.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>,
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
+	Anup Patel <apatel@ventanamicro.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Caleb James DeLisle <cjd@cjdns.fr>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Herve Codina <herve.codina@bootlin.com>,
+	Chris Packham <chris.packham@alliedtelesis.co.nz>,
+	Markus Stockhausen <markus.stockhausen@gmx.de>,
+	Sander Vanheule <sander@svanheule.net>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Ulf Hansson <ulfh@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Christian Loehle <christian.loehle@arm.com>,
+	Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Mike Leach <mike.leach@arm.com>,
+	James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
+	=?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>,
+	Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Jens Wiklander <jenswi@kernel.org>,
+	Sumit Garg <sumit.garg@kernel.org>,
+	Etienne Carriere <etienne.carriere@linaro.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Zqiang <qiang.zhang@windriver.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Guo Ren <guoren@kernel.org>, Mao Han <han_mao@c-sky.com>,
+	Mete Durlu <meted@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Palmer Dabbelt <palmer@rivosinc.com>,
+	linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
+	coresight@lists.linaro.org, linux-leds@vger.kernel.org,
+	op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
+	linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
+	Prasanna Kumar T S M <ptsm@linux.microsoft.com>,
+	Saurabh Sengar <ssengar@linux.microsoft.com>,
+	Thara Gopinath <tgopinath@linux.microsoft.com>
+Subject: Re: [PATCH 08/14] irqchip/riscv-aplic, hotplug: Update name &
+ callbacks to match their hotplug states
+Message-ID: <axL-_nMyh8DfiOTG@csail.mit.edu>
+References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
+ <20261204-fix-cpuhp-state-names-v1-8-32e62361ce1d@csail.mit.edu>
+ <87ik19m1rp.ffs@fw13>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -51,79 +135,38 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
-To: Aditya Garg <aditya.garg@linux.dev>,
- Andy Shevchenko <andriy.shevchenko@intel.com>,
- Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Janne Grunau <j@jannau.net>,
- Neal Gompa <neal@gompa.dev>, Guenter Roeck <linux@roeck-us.net>,
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
- =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
- Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Sebastian Reichel <sre@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>,
- Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
- Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
- Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
- <axLKYu1AxH7NJF1Z@ashevche-desk.local>
- <cfc2d2b7-0f7a-46ba-bee8-5cdd23ca06e1@linux.dev>
-Content-Language: en-US
-From: Sven Peter <sven@kernel.org>
-In-Reply-To: <cfc2d2b7-0f7a-46ba-bee8-5cdd23ca06e1@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <87ik19m1rp.ffs@fw13>
 
+Hi Thomas,
 
-
-On 04.12.26 15:48, Aditya Garg wrote:
+On Fri, Dec 04, 2026 at 05:47:06PM +0100, Thomas Gleixner wrote:
+> On Fri, Dec 04 2026 at 00:46, Srivatsa S. Bhat wrote:
+> > The APLIC direct-mode driver registers its CPU hotplug callbacks at
+> > CPUHP_AP_ONLINE_DYN, but labels the state "irqchip/riscv/aplic:starting".
+> > This is misleading because the 'starting' suffix denotes the earlier,
+> > interrupts-disabled STARTING section, and not the ONLINE section.
+> >
+> > Rename it to "irqchip/riscv/aplic:online", following the naming
+> > convention documented in Documentation/core-api/cpu_hotplug.rst.
+> >
+> > Also, rename the registered CPU hotplug startup and teardown callbacks
+> > to match the states that they are associated with.
+> >
+> > No functional change intended, except for the update to the name string,
+> > which gets reflected in sysfs output and instrumentation.
+> >
+> > Fixes: 2333df5ae51e ("irqchip: Add RISC-V advanced PLIC driver for direct-mode")
 > 
-> 
-> On 04-Dec-26 07:42 PM, Andy Shevchenko wrote:
->> On Fri, Dec 04, 2026 at 08:12:47AM -0500, Atharva Tiwari wrote:
->>> Make macsmc-rtc work on Intel Macs. The ACPI RTC doesn't
->>> work correctly on T2 Macs, so the clock from the SMC is
->>> used instead.
->>>
->>> On these machines the time offset is kept in the SMC instead
+> That's a function name change. What is this actually fixing?
 
-[...]
+Agreed, this change doesn't need a Fixes tag. I got the same feedback from
+Prasanna and Rafael as well for a few other patches in this series. I'm planning
+to drop all the Fixes tags from this series in v2 (I'll wait a few days before
+posting v2 to see if there is any other feedback to incorporate).
 
-> 
->  The logical split is good enough IMO. Pretty much same as what Asahi Linux did. 
+Thank you!
 
-Nope, this series here is *very* different. Please take a look at those 
-series again if you truly believe that they are similar. There was no 
-treewide and similar weird things in there. There were at least three 
-separate series for SMC support because a single series would've been 
-much too large.
-
-I've only looked at the first commit which could probably be its own 
-mini series that could land first here but I wouldn't be surprised if 
-the other commits have similar issues and should also be split into 
-smaller logical chunks.
-
-
-Sven
+Regards,
+Srivatsa
