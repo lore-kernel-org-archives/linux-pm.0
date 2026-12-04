@@ -1,147 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390707;
-	b=ARfiEVBn8qmN7WrNRDzsDfbkfqj+5PEo8cnZVhOlbdIySZ1hoH5JaWXxYgYpj+91+IOu
-	 F0YKNjNZ21AHjTWJOdwETWycwhK78Ns+MBK97WPdszNUiQqrI66mdSs7JxSzpzeAcAtN4
-	 OLLYYCIku3Nm0EEsFM8fOA2i1WlO0H/13D4NrvetZHFtNwRDtyuDOOTqoftnFaSIELy9r
-	 uSpRLUifDo0oPZcA6D7sjtkBHe1WhpqkAsUPHPnwQ2uSt+fLgRaLfLCMAhdcE7v9hwxyx
-	 UROjZI87DJLNW1JrQPP363WOuAz1/xMpPVVZPkH/6X3+pD0sx83G4AJUHo45W58c6dw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390707;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=O2cEnQEeUxfdaHNoHTL+V8CQ+1m8Ci56bGz6i+IWhVw=;
-	b=0Ly2FAPcCVKUeMyyKTQ3KnvU8yk/FgGuqL+f/+9gDJbSaPGU0eWKzhUl+IlujVZURUgv
-	 zJms9o7OrbThyt/SJjRqQI5E27J0jUrXPjPQdRz5NEBAiPLerNrCjRdy8XChTDXQjt4KB
-	 eJkymLKTmrIEGZqzNu/VOCBYIWYIqG4Fjl0jkY8/PwhCRDmr8tMZaz6ePFl4keMNUm1Bt
-	 e3e7zBWTMJGEJJEVJ5aSnqnF1Bc6hHVe5BK6b5OdYTbTF17dA86QJdo/SfTIcyT3of93B
-	 x7D8kYi/0jnAOrmaxE5HKPcKDzK9+/sLKBvmF3QimNnzfE3YHzGr+rUSqqA/7VJXZiw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QupLIuYN;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.16
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796390881;
+	b=lBTZVYA1aSgbk27eAGdK/rY6dWFHFytvZO1bWMaF5ZKpQaEankNR/thSrZHh//w4oCG8
+	 3nRary0pApThiOPYvpSIkpXOp2bIET6hOPzlexGmmyHpcXsgwT5FdE1InPRe+jNMXhU02
+	 wj6vmQsM/aSqAnFCWmUIID7KlgCCpuqe5GRFEm6YyvGIIoxfguU43k5+9qcwBfXob36F+
+	 sp3auarpgMYO5dmzfrFoDkKemyhZm4OKG3BKSHenMYuCvIfP5fewZUHsHYIH5c6joja3J
+	 9OOzU4L556i1DRE9pEUyehSrdToI1n646UFO1UWVE5NezVkkrUASTRkJYT5OC4RCPdA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390881;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=xZq5aRLFPMQDW80BOhQM0VIzmJYEdfT5XVkeo3bkZmc=;
+	b=TPkP01kQkMeRuiL/qOnuZVdrdvUyHTMfrbTG64HTQBTF6CijCL0rM0muW47uWzLNNVZh
+	 1PMapX/W8iccSLr1EXDgfBhaf2S0X2v+n1w8EuFFB8EBWynAmt2alK+15CNyt2r1GAppn
+	 +H/CRSKNBR7erjitJheDVa9KvDACucTuBsR7szFHlkd5mp26UJggySoAwLe8b968kEU6O
+	 KvoYop3R/opm7t1axNuFcGEdW5rI7SDepeT9OMwKsOymWqK1Sy1tN8zm17SC8l1P7GemX
+	 hRmd+3pJTBHDgcG4NbcvFPhn0Ol9f0/SC0EDPEVGFi7A3QFCoSWkehEnOqr2AYOGJeQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="oh2nJEL/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.16
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013016.outbound.protection.outlook.com [40.93.196.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A5CE606A337
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 13:25:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A5CE606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF99606A322;
+	Fri,  4 Dec 2026 13:28:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FF99606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QupLIuYN
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38692f62b22so1870384eec.0
-        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 05:25:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796390706; x=1796995506; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O2cEnQEeUxfdaHNoHTL+V8CQ+1m8Ci56bGz6i+IWhVw=;
-        b=QupLIuYN6M+iw4b94Qip0luGhSfD4nPN5RnWO+r9p+JIJ8NCMjczxVJTOqIURspX2w
-         MM/HTFL/mZ1DyaaUtQPWzDX7+FQb0l1OpGqC5tqQHvEHRnnbJRhStuJXXGaw8fuFAX+9
-         bg+8DhD+MBp6YFCLx3h/rrrd95xunuYqocFXecxkkxk9GWVnVHJKjpJ6gOjK0G0Q1fBD
-         PA/Ls8u9m/gbjsP+imIqf+aUh9ajHxur97LpLqsGRZeE78ibS18xRLHvCh/w68JKDy5q
-         yO8g/pJ1M5RecBtXeW1iz/EHKX8ZEE2J/0FIukm/wNbi+ddYdrwMqfzzm3JrjY4CJYO7
-         EDAA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796390706; x=1796995506;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O2cEnQEeUxfdaHNoHTL+V8CQ+1m8Ci56bGz6i+IWhVw=;
-        b=aZixSkv08QKBmdRe5VWemQfyvS6TtzR9mcuvBI/GFE14WpdkeWv5TfUB4zzdZ5r3Ml
-         3tl4ACouZqTZJIvU5iRCvlfsFnaFuApwHHChtd9dLohEyKdAbVZY9ji4WChFJNUi1Ol6
-         wMY9BgngZoGCR4KZbhceB3A4bWGnKpaspln6xXpVDyplWcfewzVT4ztasg8WBeYoakoS
-         4d7YLA+Y/J5E1D5YvZwCTILj7ND+8IbWYx1YMPuqNyaieaaCemqXMeu8WAHq7EzcIbjQ
-         kmWxsBQ9yORSR0OGKKjGFaG/Sv9146nTEpTSdkFcTF0qdvkXgSBHwNs0gddy85Bi2biy
-         1LAg==
-X-Forwarded-Encrypted: i=1; AL+hErHzbC2jNMj5qKW0Xm8KVXZAMR+6KGbMBhGDphiwqvKxajm8U8A+6YWna1UKxc0u+Xm2ISRs/7LwpA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEgXjB5dHi01rhsVrM6Rt3umzFKwpMR37ZfTuEbofKYwlfHUvhc
-	kdMjN9NTdvfWYGAJT+MbnBmijCDVT7KmeMeLHC3Co5TlbbvPA363wlw=
-X-Gm-Gg: AZFdTZc0yt8PWHGRXqUYZAcmFs3it0OJ9P2WutWpmfywshnTprSXbNpMjFHXXjeQr80
-	1uy02sdO+YXLNk0KH6IYtzwShBqCULPJVnf5kW11w8loJ7r3EDIqLAwV0awmCoQNBgOexfEggS4
-	WPLNl5Ym6MTsbltW30MKNRbvdTBuqgFuFFl2M/Sv1hdk5KQCCNVsz+XU7CiPtV0MZ8B+bc8cE4q
-	oTk/KMKLTJPMWO0oWYm+yoP5p7ew5RXYe9NfESQPytxxyVxmVrnTsiGypR9dcttKSxAjl9bnMYM
-	yY8Bkzdcu4TFxpsPGyHQtm1cwfEjEx+iW46a3Wtnn2HevXY8NLU22xIVJnlcCOOklMQL/4mo33I
-	cNpTkG7OQY+YLiYT4tU1yRi0gKXi0MxwcBpgOHZi0oP48bkYWMPcuBJvF5WHIT0vIrBoPusIv3l
-	0ZgY7Ne0FFKYcMVEF9WQ76SpHXq80uHtxCOdWfLvGPLOwGe3AWsYBm05mBcrioT0qLc0qOeLPHR
-	UICybChcVuUREL0c0qLQ46GGF3sOYB81QCCBEZxpsPT+3smkHdoINYxiUhVrjemOUDn/0boJVvQ
-	n/QBLGfmUxxk6QToJ12B2hzN7UWbXk2IpKNp9Pj6fv38U9Fl0JqU5ccJR2jNyQ==
-X-Received: by 2002:a05:693c:880f:10b0:384:bc32:fe6b with SMTP id 5a478bee46e88-387521699aemr1999446eec.13.1796390705312;
-        Fri, 04 Dec 2026 05:25:05 -0800 (PST)
-Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.24.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 05:25:04 -0800 (PST)
-From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-To: 
-Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
-	Ihor Odainyi <pv4k@odayny.com>,
-	Antoine Sidem <sidemantoine@gmail.com>,
-	Aditya Garg <aditya.garg@linux.dev>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>,
-	Neal Gompa <neal@gompa.dev>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	linux-kernel@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-hwmon@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	mfd@lists.linux.dev,
-	platform-driver-x86@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux-watchdog@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	keyrings@vger.kernel.org,
-	linux-security-module@vger.kernel.org
-Subject: [PATCH 14/14] mfd/macsmc: add ioctl to access smc keys
-Date: Fri,  4 Dec 2026 08:12:54 -0500
-Message-ID: <20261204131619.5059-15-atharvatiwarilinuxdev@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=oh2nJEL/
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ffpDf4h3SAGzgv1aZuK8NjYCLYlWEMYEJsZo23EtZMeYHZcuUe0yQyPZj2/1XDKdO47x+Jck8o4Y71lto9UkuPpT5H3E/6vXS9Wi0Sk/yE4d57Untp7B3rcM+cYwmKrnMI1zMH1d0NLOKwCPB3sWJlAzVLbixAvc7Tqqt/SoqLGmgcSCjMniHh+itAR7XFfHGmEOmIJwS6iGd+nmXbvhjgS8Xrv85C5iCIUznYUTljJipfRGFbKVEXWI7zWZf0wFUSl62OHB5TEO+8I3BZaOhfWVmGl2SgkOYfpL6LgRQNAy0B7emAgb/RF8QGm2cFdqcRObKHTqnMTkMEG/D6RRKA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=xZq5aRLFPMQDW80BOhQM0VIzmJYEdfT5XVkeo3bkZmc=;
+ b=AENLvJjFX5EgI5YDdsvy8otV9iGL7b9VL+Yca4+19fhWMg8KR0s7m6ZIJSKnnostmhBkxvRSVZ2Ts3Sawmb0JDWkqWCRUtDboNGQ8Xe7OpCdmfjp6ZBq8qey8BdDvl1nWMLgE/0SgbjGEWxStdPBRlvBr/u3gedobMc+ewkYUQghi7qy4RY01pPTbBSkxOdRmSGKDCFAW2cJw/Nk8eVNHGyFfN79T5MJKX3GAnvHoLAk/6DVpMi4yCAKlMM0u9HnKpx5gL3iWg3PLOU2sVGt/Po3GT1AAEp6Ipi1aQHJx8yVpnEsDMlH85zlzDuulckvBzBWJLCr0/RzogEX3OtNxg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=xZq5aRLFPMQDW80BOhQM0VIzmJYEdfT5XVkeo3bkZmc=;
+ b=oh2nJEL/aDQjWbt3Mr7UUvRJFS1TZSQI0bl81h7NDRYSQXx7EYCl8NPW2TrTLKqOKcqNbNIugBqan96Ki77K5LXgdcP87wH2kKtJ67hp4QMJLIam8B0hIYTbIt4OQG4PCVtW2E+sWFY9NbXzRKD/8CiZIH5fkr2Xsh2TAW+cpcE=
+Received: from BN8PR04CA0038.namprd04.prod.outlook.com (2603:10b6:408:d4::12)
+ by LV2PR12MB5920.namprd12.prod.outlook.com (2603:10b6:408:172::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
+ 2026 13:27:54 +0000
+Received: from BN3PEPF00022BC7.namprd05.prod.outlook.com
+ (2603:10b6:408:d4:cafe::8d) by BN8PR04CA0038.outlook.office365.com
+ (2603:10b6:408:d4::12) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
+ Dec 2026 13:27:54 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ BN3PEPF00022BC7.mail.protection.outlook.com (10.167.248.212) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 13:27:54 +0000
+Received: from airavat.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
+ 2026 07:27:49 -0600
+From: Vishal Badole <Vishal.Badole@amd.com>
+To: <ray.huang@amd.com>, <mario.limonciello@amd.com>, <rafael@kernel.org>,
+	<viresh.kumar@linaro.org>, <perry.yuan@amd.com>, <kprateek.nayak@amd.com>,
+	<hansg@kernel.org>, <ilpo.jarvinen@linux.intel.com>, <tglx@kernel.org>,
+	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
+	<hpa@zytor.com>, <lenb@kernel.org>, <peterz@infradead.org>,
+	<ricardo.neri-calderon@linux.intel.com>, <x86@kernel.org>,
+	<platform-driver-x86@vger.kernel.org>, <linux-pm@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-acpi@vger.kernel.org>
+CC: Vishal Badole <Vishal.Badole@amd.com>
+Subject: [PATCH v3 2/3] cpufreq: amd-pstate: Set asymmetric CPU capacity on hybrid platforms
+Date: Fri, 4 Dec 2026 18:57:14 +0530
+Message-ID: <20261204132715.1668516-3-Vishal.Badole@amd.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261204132715.1668516-1-Vishal.Badole@amd.com>
+References: <20261204132715.1668516-1-Vishal.Badole@amd.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -152,414 +113,418 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN3PEPF00022BC7:EE_|LV2PR12MB5920:EE_
+X-MS-Office365-Filtering-Correlation-Id: 95f57693-d247-4117-0ebc-08df520a677c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|376014|7416014|36860700016|23010399003|1800799024|11063799006|6133799003|261009221227099003|261009223027099003|18002099003|22082099003|921020|261021123027099003|261022075727099003|10067099003|261022105027099003|261102123227099003|56012099006|261102130727099003|261028144727099003|261026140227099003|261021121427099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	8XaQcsyFxsiMuNHeIaxXlA9re2XVPmePFJlU+GdXd3O3ZMVfZVWbNkjVqCyBIav0OVl0rApbRCuzkvdFtTmFzR/WC9CXaoT0pLKWWp0IBy2rk+uP8H1Km0oxfM5FQFIHjjakBASm7R9TcgN5Uhw+0HzJeAQaaizMkUpDKOVK7wgUgqH2B3Hxm8lTEQKLQPAL5x4bSmN6od90WVsduXWNA50tl3phny44HB5R9jRNF5HiqtNe43wga6WvN75MMtX0oNqaVn1i/gQ2FbB/09HY0+NnSLC/ImmeBzW8Y6UkuQhMjOVqFIsecqfknnc9M6XnzFNvkMwLePyqK2jZkwddqxDtOTJtNBz889RJz/2QMTVv30eR4wS0MpxzDdtzo0PuV/SEenX74JAtGLodCLij62GspIJbFjA2YkNU94m0sVXO32RXMf0YwWs4f8g3v/Tl2UuLjiZsbNYs4WRSOw9UxgqhBHTsAWYOhCFKcmYXHrpxfJ3VUFr+snAqT6RDJik09vE/nYzekrfkHwlhHvp6InC6iWSTQy5MCVMSSimQezlfHvbCw1aPg+HbcMoG65GHtjz3UENFxR249tr+xtwlr+De6fK1PThC58aAtdiI47leYjWyiTbZVtkqsCyt3BBXNhsijk4U1IC7+OztoNyz76vOGG8f0lVrWcUaXfCvGn5abcgg8YYKCKBwMpdLoXsssK5OyoRkGTs5ESi0B/bz2uMhP2wqHLEIyg69qhz9/rkXxVF8z2b9wgx8w0Zb8jzh
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(376014)(7416014)(36860700016)(23010399003)(1800799024)(11063799006)(6133799003)(261009221227099003)(261009223027099003)(18002099003)(22082099003)(921020)(261021123027099003)(261022075727099003)(10067099003)(261022105027099003)(261102123227099003)(56012099006)(261102130727099003)(261028144727099003)(261026140227099003)(261021121427099003)(261026121527099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	ngHacQW/0hmzZ3v93tf1EZWG4XwUzvdbPFI5m3NWNzCO4biHY2k9hjwu1pQLO5JeRGwJjah3ysmWHM7BLBwslgGWI3MKvRyM5xwnrtC985YJuj37v+BUxR/oUIQ+O2Cc0U2Vg6yeMURPMABVDmRcYQdiZ4vm9VY3oJ3YTwQIMgjxOmQtr1QXlOGkUgAwMBITdilFeV8qtOyS2pkCiICmC7UtWdoARlqL7JQKA1X2HQLi5IKVTEmKCUix1tJf1MaGFTMUp2lULWpSRBbFtDRoQ60+w6JyVUV77cicKMYI10T/R+1/AmIVEWCxjr26vBqj/y1klekch1pN7Y4JF9Ldwb65aSHKdfwMEBngvNrYkSo22tYIhqXBfPPPcX9TWCFzGKeISRCZ0M2EVDOf5HPR/UfjJFEyz4SiVGfvnAw7AuGE6BRhy0yVAYbU3uTiVE6R
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 13:27:54.8809
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 95f57693-d247-4117-0ebc-08df520a677c
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN3PEPF00022BC7.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR12MB5920
 
-Add a /dev/smc device so userspace can talk to the SMC
-directly. Some keys that need to be written aren't handled by
-any driver, or affect several drivers at once, so they
-can't be exposed cleanly through the kernel interfaces.
+AMD heterogeneous processors combine multiple core types (e.g.
+performance and efficiency cores) whose maximum sustained performance
+and frequency differ. On such platforms the Linux scheduler relies on
+per-CPU capacity values to place and balance tasks across cores.
 
-Keys already managed by kernel drivers can't be written this
-way, to avoid conflicts.
+Today amd-pstate does not export any per-CPU capacity information. As a
+result the scheduler sees every CPU as having identical capacity and
+treats performance and efficiency cores as interchangeable. Tasks are
+therefore placed and balanced without regard to core strength, which
+hurts both throughput and energy efficiency on hybrid systems.
 
-Tested-by: Ihor Odainyi <pv4k@odayny.com>
-Tested-by: Antoine Sidem <sidemantoine@gmail.com>
-Tested-by: Aditya Garg <aditya.garg@linux.dev>
-Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+This happens because the scheduler defaults to a uniform
+SCHED_CAPACITY_SCALE when no arch- or driver-supplied capacity exists,
+and amd-pstate never feeds the asymmetry it knows (via CPPC highest
+frequency or the effective highest performance register) into the arch
+hybrid capacity scaling interface.
+
+Enable capacity aware scheduling by scaling each CPU's capacity relative
+to a reference CPU. Use the maximum attainable frequencies when available
+for both CPUs, or their effective highest performance values otherwise.
+If reference setup fails, keep CAS disabled and continue normal CPUFreq
+registration.
+
+Capacity aware scheduling is enabled by default on supported hardware and
+can be turned off with the "amd_cas=disable" boot parameter. Its effective
+state is exposed through the "cas" sysfs attribute, and also exported via
+amd_pstate_cas_active() so amd-hfi can stand down when capacity aware
+scheduling owns the heterogeneous cores.
+
+Signed-off-by: Vishal Badole <Vishal.Badole@amd.com>
 ---
- drivers/mfd/macsmc-core.c   | 140 ++++++++++++++++++++++++++++++++++++
- include/linux/mfd/macsmc.h  |  61 ++--------------
- include/uapi/linux/macsmc.h | 119 ++++++++++++++++++++++++++++++
- 3 files changed, 264 insertions(+), 56 deletions(-)
- create mode 100644 include/uapi/linux/macsmc.h
+ MAINTAINERS                           |   1 +
+ arch/x86/include/asm/amd/amd-pstate.h |  16 +++
+ arch/x86/include/asm/topology.h       |   6 +
+ arch/x86/kernel/acpi/cppc.c           |   4 +-
+ drivers/cpufreq/amd-pstate.c          | 184 +++++++++++++++++++++++++-
+ 5 files changed, 206 insertions(+), 5 deletions(-)
+ create mode 100644 arch/x86/include/asm/amd/amd-pstate.h
 
-diff --git a/drivers/mfd/macsmc-core.c b/drivers/mfd/macsmc-core.c
-index bc4200f57..a53df6f6c 100644
---- a/drivers/mfd/macsmc-core.c
-+++ b/drivers/mfd/macsmc-core.c
-@@ -6,10 +6,13 @@
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 44540a1eb2b80..300dce181c1c4 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1322,6 +1322,7 @@ R:	K Prateek Nayak <kprateek.nayak@amd.com>
+ L:	linux-pm@vger.kernel.org
+ S:	Supported
+ F:	Documentation/admin-guide/pm/amd-pstate.rst
++F:	arch/x86/include/asm/amd/amd-pstate.h
+ F:	drivers/cpufreq/amd-pstate*
+ F:	tools/power/x86/amd_pstate_tracer/amd_pstate_trace.py
  
- #include <linux/bitfield.h>
- #include <linux/device.h>
-+#include <linux/fs.h>
- #include <linux/mfd/core.h>
- #include <linux/mfd/macsmc.h>
-+#include <linux/miscdevice.h>
- #include <linux/mutex.h>
- #include <linux/spinlock.h>
-+#include <linux/uaccess.h>
+diff --git a/arch/x86/include/asm/amd/amd-pstate.h b/arch/x86/include/asm/amd/amd-pstate.h
+new file mode 100644
+index 0000000000000..1c0eb56c8f867
+--- /dev/null
++++ b/arch/x86/include/asm/amd/amd-pstate.h
+@@ -0,0 +1,16 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++/*
++ * Public interface for the AMD P-state driver.
++ */
++#ifndef _ASM_X86_AMD_PSTATE_H_
++#define _ASM_X86_AMD_PSTATE_H_
++
++#include <linux/types.h>
++
++#if IS_ENABLED(CONFIG_X86_AMD_PSTATE)
++bool amd_pstate_cas_active(void);
++#else
++static inline bool amd_pstate_cas_active(void) { return false; }
++#endif
++
++#endif /* _ASM_X86_AMD_PSTATE_H_ */
+diff --git a/arch/x86/include/asm/topology.h b/arch/x86/include/asm/topology.h
+index 1825691af9410..ddcd550e25846 100644
+--- a/arch/x86/include/asm/topology.h
++++ b/arch/x86/include/asm/topology.h
+@@ -264,6 +264,12 @@ void x86_pci_root_bus_resources(int bus, struct list_head *resources);
  
- static const struct mfd_cell apple_smc_rtkit_devs[] = {
- 	MFD_CELL_NAME("macsmc-input"),
-@@ -112,6 +115,129 @@ static void apple_smc_disable_notifications(void *data)
- 	smc->be->disable_notifications(smc->be_cookie);
- }
+ extern bool x86_topology_update;
  
-+static long apple_smc_fops_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
++static inline void arch_mark_cpu_topology_changed(void)
 +{
-+	struct apple_smc *smc = file->private_data;
-+	void __user *argp = (void __user *)arg;
-+	int ret;
-+
-+	switch (cmd) {
-+	case IOCTL_SMC_READ: {
-+		struct ioctl_smc_rw_payload payload;
-+		struct apple_smc_key_info info;
-+
-+		if (copy_from_user(&payload, argp, sizeof(payload)))
-+			return -EFAULT;
-+
-+		ret = apple_smc_get_key_info(smc, payload.key, &info);
-+		if (ret < 0)
-+			return ret;
-+
-+		if (payload.size != info.size)
-+			return -EINVAL;
-+
-+		if (payload.size > 32 || !(info.flags & APPLE_SMC_READABLE))
-+			return -EINVAL;
-+
-+		ret = apple_smc_read(smc, payload.key, payload.buf, payload.size);
-+		if (ret < 0)
-+			return ret;
-+
-+		if (copy_to_user(argp, &payload, sizeof(payload)))
-+			return -EFAULT;
-+		return 0;
-+	}
-+	case IOCTL_SMC_WRITE: {
-+		struct ioctl_smc_rw_payload payload;
-+		struct apple_smc_key_info info;
-+
-+		if (copy_from_user(&payload, argp, sizeof(payload)))
-+			return -EFAULT;
-+
-+		ret = apple_smc_get_key_info(smc, payload.key, &info);
-+		if (ret < 0)
-+			return ret;
-+
-+		if (payload.size != info.size)
-+			return -EINVAL;
-+
-+		if (payload.size > 32)
-+			return -EINVAL;
-+
-+		switch (payload.key) {
-+		case __SMC_KEY('H', 'E', '0', 'N'):
-+		case __SMC_KEY('H', 'E', '2', 'N'):
-+		case __SMC_KEY('H', 'I', '0', 'N'):
-+		case __SMC_KEY('M', 'S', 'T', 'S'):
-+		case __SMC_KEY('M', 'S', 'P', 'C'):
-+		case __SMC_KEY('Q', 'E', 'N', 'A'):
-+			break;
-+		default:
-+			return -EPERM;
-+		}
-+
-+		ret = apple_smc_write(smc, payload.key, payload.buf, payload.size);
-+		if (ret < 0)
-+			return ret;
-+
-+		return 0;
-+	}
-+	case IOCTL_SMC_GET_KEY_INDEX: {
-+		struct ioctl_smc_index_payload payload;
-+
-+		if (copy_from_user(&payload, argp, sizeof(payload)))
-+			return -EFAULT;
-+
-+		ret = apple_smc_get_key_by_index(smc, payload.index, &payload.key);
-+		if (ret < 0)
-+			return ret;
-+
-+		if (copy_to_user(argp, &payload, sizeof(payload)))
-+			return -EFAULT;
-+
-+		return 0;
-+	}
-+	case IOCTL_SMC_GET_KEY_INFO: {
-+		struct ioctl_smc_info_payload payload;
-+
-+		if (copy_from_user(&payload, argp, sizeof(payload)))
-+			return -EFAULT;
-+
-+		ret = apple_smc_get_key_info(smc, payload.key, &payload.info);
-+		if (ret < 0)
-+			return ret;
-+
-+		if (copy_to_user(argp, &payload, sizeof(payload)))
-+			return -EFAULT;
-+
-+		return 0;
-+	}
-+	default:
-+		return -EINVAL;
-+	}
++	if (IS_ENABLED(CONFIG_SMP))
++		x86_topology_update = true;
 +}
 +
-+static int apple_smc_fops_open(struct inode *inode, struct file *file)
+ #ifdef CONFIG_SCHED_MC_PRIO
+ #include <asm/percpu.h>
+ #include <linux/cache.h>
+diff --git a/arch/x86/kernel/acpi/cppc.c b/arch/x86/kernel/acpi/cppc.c
+index 1c6bf56c3215b..15590e9da2dca 100644
+--- a/arch/x86/kernel/acpi/cppc.c
++++ b/arch/x86/kernel/acpi/cppc.c
+@@ -248,8 +248,8 @@ int amd_get_effective_highest_perf(unsigned int cpu)
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	/* without preferred cores, return the highest perf register value */
+-	if (!prefcore)
++	/* Reuse the cached value for homogeneous CPUs without preferred cores. */
++	if (!prefcore && !cpu_feature_enabled(X86_FEATURE_AMD_HTR_CORES))
+ 		return boost_numerator;
+ 
+ 	/*
+diff --git a/drivers/cpufreq/amd-pstate.c b/drivers/cpufreq/amd-pstate.c
+index 3e0308f644778..366ba3802f3c8 100644
+--- a/drivers/cpufreq/amd-pstate.c
++++ b/drivers/cpufreq/amd-pstate.c
+@@ -39,10 +39,12 @@
+ #include <linux/power_supply.h>
+ #include <linux/static_call.h>
+ #include <linux/topology.h>
++#include <linux/cpuset.h>
+ 
+ #include <acpi/processor.h>
+ #include <acpi/cppc_acpi.h>
+ 
++#include <asm/amd/amd-pstate.h>
+ #include <asm/msr.h>
+ #include <asm/cpufeature.h>
+ #include <asm/cpu_device_id.h>
+@@ -86,6 +88,9 @@ static struct cpufreq_driver amd_pstate_driver;
+ static struct cpufreq_driver amd_pstate_epp_driver;
+ static int cppc_state = AMD_PSTATE_UNDEFINED;
+ static bool amd_pstate_prefcore = true;
++static bool amd_pstate_cas = true;
++static bool amd_pstate_cas_initialized;
++static u32 amd_pstate_ref_freq_khz;
+ static struct quirk_entry *quirks;
+ 
+ /*
+@@ -962,6 +967,142 @@ static void amd_pstate_init_prefcore(struct amd_cpudata *cpudata)
+ 	sched_set_itmt_core_prio((int)READ_ONCE(cpudata->prefcore_ranking), cpudata->cpu);
+ }
+ 
++bool amd_pstate_cas_active(void)
 +{
-+	struct miscdevice *misc = file->private_data;
++	return READ_ONCE(amd_pstate_cas_initialized);
++}
++EXPORT_SYMBOL_GPL(amd_pstate_cas_active);
 +
-+	file->private_data = container_of(misc, struct apple_smc, miscdev);
++static bool amd_pstate_update_ref(int offline_cpu)
++{
++	u32 ref_max_freq = 0, max_freq, nominal_freq;
++	struct cppc_perf_caps perf_caps;
++	int cpu, ret, highest_perf;
++
++	for_each_online_cpu(cpu) {
++		if (cpu == offline_cpu)
++			continue;
++
++		ret = amd_get_max_frequency(cpu);
++		if (ret < 0) {
++			pr_warn("Invalid maximum frequency (%d) on CPU%d\n", ret, cpu);
++			return false;
++		}
++
++		max_freq = (u32)ret * 1000;
++		if (!max_freq) {
++			ret = cppc_get_perf_caps(cpu, &perf_caps);
++			if (ret)
++				return false;
++
++			if (!perf_caps.nominal_freq) {
++				pr_warn("Missing nominal frequency on CPU%d\n", cpu);
++				return false;
++			}
++
++			highest_perf = amd_get_effective_highest_perf(cpu);
++			if (highest_perf <= 0) {
++				pr_warn("Invalid highest performance (%d) on CPU%d\n",
++					highest_perf, cpu);
++				return false;
++			}
++
++			nominal_freq = perf_caps.nominal_freq * 1000;
++			max_freq = DIV_ROUND_UP_ULL((u64)nominal_freq * highest_perf,
++						    perf_caps.nominal_perf);
++		}
++
++		if (max_freq <= ref_max_freq)
++			continue;
++
++		ref_max_freq = max_freq;
++	}
++
++	if (!ref_max_freq) {
++		pr_warn("No reference CPU available for capacity scaling\n");
++		return false;
++	}
++
++	amd_pstate_ref_freq_khz = ref_max_freq;
++
++	return true;
++}
++
++static void __init amd_pstate_init_cas(void)
++{
++	if (!amd_pstate_cas)
++		return;
++
++	amd_pstate_cas = false;
++	if (!cpu_feature_enabled(X86_FEATURE_AMD_HTR_CORES))
++		return;
++
++	if (!amd_pstate_update_ref(nr_cpu_ids))
++		return;
++
++	amd_pstate_cas = arch_enable_hybrid_capacity_scale();
++}
++
++static void amd_pstate_update_cpu_capacity(struct amd_cpudata *data)
++{
++	unsigned long max_freq = READ_ONCE(data->max_freq);
++	int cpu = data->cpu;
++
++	arch_set_cpu_capacity(cpu, max_freq, amd_pstate_ref_freq_khz,
++			      max_freq, amd_pstate_ref_freq_khz);
++	topology_set_cpu_scale(cpu, arch_scale_cpu_capacity(cpu));
++}
++
++static void __amd_pstate_set_cpu_capacity(struct amd_cpudata *cpudata, bool refresh)
++{
++	int cpu;
++
++	lockdep_assert_cpus_held();
++	lockdep_assert_held(&sched_domains_mutex);
++
++	if (cpudata) {
++		u32 max_freq = READ_ONCE(cpudata->max_freq);
++
++		if (max_freq > amd_pstate_ref_freq_khz) {
++			amd_pstate_ref_freq_khz = max_freq;
++			refresh = true;
++		}
++	}
++
++	if (refresh) {
++		for_each_online_cpu(cpu) {
++			struct cpufreq_policy *policy;
++
++			if (cpudata && cpu == cpudata->cpu)
++				continue;
++
++			policy = cpufreq_cpu_get_raw(cpu);
++			if (policy && policy->driver_data)
++				amd_pstate_update_cpu_capacity(policy->driver_data);
++		}
++	}
++
++	if (cpudata)
++		amd_pstate_update_cpu_capacity(cpudata);
++	WRITE_ONCE(amd_pstate_cas_initialized, true);
++}
++
++static void amd_pstate_refresh_cpu_capacity(struct amd_cpudata *cpudata, int offline_cpu)
++{
++	guard(mutex)(&sched_domains_mutex);
++
++	if (amd_pstate_update_ref(offline_cpu))
++		__amd_pstate_set_cpu_capacity(cpudata, true);
++}
++
++static void amd_pstate_set_cpu_capacity(struct amd_cpudata *cpudata)
++{
++	guard(mutex)(&sched_domains_mutex);
++
++	__amd_pstate_set_cpu_capacity(cpudata, false);
++	arch_mark_cpu_topology_changed();
++}
++
+ static void amd_pstate_update_limits(struct cpufreq_policy *policy)
+ {
+ 	struct amd_cpudata *cpudata;
+@@ -1093,6 +1234,9 @@ static int amd_pstate_init_freq(struct amd_cpudata *cpudata)
+ 			 bios_min_freq, cpudata->cpu);
+ 	}
+ 
++	if (amd_pstate_cas)
++		amd_pstate_set_cpu_capacity(cpudata);
++
+ 	return 0;
+ }
+ 
+@@ -1203,6 +1347,7 @@ static void amd_pstate_cpu_exit(struct cpufreq_policy *policy)
+ 	freq_qos_remove_request(&cpudata->req[0]);
+ 	policy->fast_switch_possible = false;
+ 	kfree(cpudata);
++	policy->driver_data = NULL;
+ }
+ 
+ static int amd_pstate_get_balanced_epp(struct cpufreq_policy *policy)
+@@ -1916,12 +2061,20 @@ static ssize_t prefcore_show(struct device *dev,
+ 	return sysfs_emit(buf, "%s\n", str_enabled_disabled(amd_pstate_prefcore));
+ }
+ 
++static ssize_t cas_show(struct device *dev,
++			struct device_attribute *attr, char *buf)
++{
++	return sysfs_emit(buf, "%s\n", str_enabled_disabled(amd_pstate_cas_active()));
++}
++
+ static DEVICE_ATTR_RW(status);
+ static DEVICE_ATTR_RO(prefcore);
++static DEVICE_ATTR_RO(cas);
+ 
+ static struct attribute *pstate_global_attributes[] = {
+ 	&dev_attr_status.attr,
+ 	&dev_attr_prefcore.attr,
++	&dev_attr_cas.attr,
+ 	NULL
+ };
+ 
+@@ -2142,7 +2295,14 @@ static int amd_pstate_cpu_online(struct cpufreq_policy *policy)
+ 		return ret;
+ 
+ 	cached_floor_perf = freq_to_perf(perf, cpudata->nominal_freq, cpudata->floor_freq);
+-	return amd_pstate_set_floor_perf(policy, cached_floor_perf);
++	ret = amd_pstate_set_floor_perf(policy, cached_floor_perf);
++	if (ret)
++		return ret;
++
++	if (amd_pstate_cas)
++		amd_pstate_refresh_cpu_capacity(cpudata, nr_cpu_ids);
++
++	return 0;
+ }
+ 
+ static int amd_pstate_cpu_offline(struct cpufreq_policy *policy)
+@@ -2151,6 +2311,9 @@ static int amd_pstate_cpu_offline(struct cpufreq_policy *policy)
+ 	union perf_cached perf = READ_ONCE(cpudata->perf);
+ 	int ret;
+ 
++	if (amd_pstate_cas)
++		amd_pstate_refresh_cpu_capacity(NULL, cpudata->cpu);
++
+ 	/*
+ 	 * Reset CPPC_REQ MSR to the BIOS value, this will allow us to retain the BIOS specified
+ 	 * min_perf value across kexec reboots. If this CPU is just onlined normally after this, the
+@@ -2431,8 +2594,10 @@ static int __init amd_pstate_init(void)
+ 			return ret;
+ 	}
+ 
+-	if (cpu_feature_enabled(X86_FEATURE_AMD_WORKLOAD_CLASS) &&
+-	    IS_ENABLED(CONFIG_AMD_HFI))
++	amd_pstate_init_cas();
++
++	if ((cpu_feature_enabled(X86_FEATURE_AMD_WORKLOAD_CLASS) &&
++	     IS_ENABLED(CONFIG_AMD_HFI)) || amd_pstate_cas)
+ 		amd_pstate_prefcore = false;
+ 
+ 	ret = amd_pstate_register_driver(cppc_state);
+@@ -2441,6 +2606,10 @@ static int __init amd_pstate_init(void)
+ 		return ret;
+ 	}
+ 
++	/* Per-CPU capacities are set during registration; rebuild domains once. */
++	if (amd_pstate_cas)
++		rebuild_sched_domains();
++
+ 	dev_root = bus_get_dev_root(&cpu_subsys);
+ 	if (dev_root) {
+ 		ret = sysfs_create_group(&dev_root->kobj, &amd_pstate_global_attr_group);
+@@ -2481,8 +2650,17 @@ static int __init amd_prefcore_param(char *str)
+ 	return 0;
+ }
+ 
++static int __init amd_cas_param(char *str)
++{
++	if (!strcmp(str, "disable"))
++		amd_pstate_cas = false;
++
 +	return 0;
 +}
 +
-+static const struct file_operations apple_smc_fops = {
-+	.owner		= THIS_MODULE,
-+	.open		= apple_smc_fops_open,
-+	.unlocked_ioctl	= apple_smc_fops_ioctl,
-+	.compat_ioctl	= compat_ptr_ioctl,
-+	.llseek		= noop_llseek,
-+};
-+
-+static void apple_smc_misc_unregister(void *data)
-+{
-+	misc_deregister(data);
-+}
-+
- int apple_smc_probe(struct device *dev, const struct apple_smc_backend_ops *ops,
- 		void *cookie, struct blocking_notifier_head *event_handlers, bool is_acpi)
- {
-@@ -150,6 +276,20 @@ int apple_smc_probe(struct device *dev, const struct apple_smc_backend_ops *ops,
- 	if (ret)
- 		return ret;
+ early_param("amd_pstate", amd_pstate_param);
+ early_param("amd_prefcore", amd_prefcore_param);
++early_param("amd_cas", amd_cas_param);
  
-+	smc->miscdev.minor = MISC_DYNAMIC_MINOR;
-+	smc->miscdev.name = "smc";
-+	smc->miscdev.fops = &apple_smc_fops;
-+	smc->miscdev.parent = dev;
-+	smc->miscdev.mode = 0600;
-+
-+	ret = misc_register(&smc->miscdev);
-+	if (ret)
-+		return ret;
-+
-+	ret = devm_add_action_or_reset(dev, apple_smc_misc_unregister, &smc->miscdev);
-+	if (ret)
-+		return ret;
-+
- 	if (smc->is_acpi) {
- 		ret = devm_mfd_add_devices(dev, -1, apple_smc_acpi_common,
- 			ARRAY_SIZE(apple_smc_acpi_common), NULL, 0, NULL);
-diff --git a/include/linux/mfd/macsmc.h b/include/linux/mfd/macsmc.h
-index cdd040f0c..a09dc6396 100644
---- a/include/linux/mfd/macsmc.h
-+++ b/include/linux/mfd/macsmc.h
-@@ -8,44 +8,9 @@
- #ifndef _LINUX_MFD_MACSMC_H
- #define _LINUX_MFD_MACSMC_H
- 
-+#include <linux/miscdevice.h>
- #include <linux/soc/apple/rtkit.h>
--
--/**
-- * typedef smc_key - Alias for u32 to be used for SMC keys
-- *
-- * SMC keys are 32bit integers containing packed ASCII characters in natural
-- * integer order, i.e. 0xAABBCCDD, which represent the FourCC ABCD.
-- * The SMC driver is designed with this assumption and ensures the right
-- * endianness is used when these are stored to memory and sent to or received
-- * from the actual SMC firmware (which can be done in either shared memory or
-- * as 64bit mailbox message on Apple Silicon).
-- * Internally, SMC stores these keys in a table sorted lexicographically and
-- * allows resolving an index into this table to the corresponding SMC key.
-- * Thus, storing keys as u32 is very convenient as it allows to e.g. use
-- * normal comparison operators which directly map to the natural order used
-- * by SMC firmware.
-- *
-- * This simple type alias is introduced to allow easy recognition of SMC key
-- * variables and arguments.
-- */
--typedef u32 smc_key;
--
--/**
-- * SMC_KEY - Convert FourCC SMC keys in source code to smc_key
-- *
-- * This macro can be used to easily define FourCC SMC keys in source code
-- * and convert these to u32 / smc_key, e.g. SMC_KEY(NTAP) will expand to
-- * 0x4e544150.
-- *
-- * @s: FourCC SMC key to be converted
-- */
--#define SMC_KEY(s) (smc_key)(_SMC_KEY(#s))
--#define _SMC_KEY(s) (((s)[0] << 24) | ((s)[1] << 16) | ((s)[2] << 8) | (s)[3])
--#define __SMC_KEY(a, b, c, d) (((u32)(a) << 24) | ((u32)(b) << 16) | ((u32)(c) << 8) | ((u32)(d)))
--
--#define APPLE_SMC_READABLE BIT(7)
--#define APPLE_SMC_WRITABLE BIT(6)
--#define APPLE_SMC_FUNCTION BIT(4)
-+#include <uapi/linux/macsmc.h>
- 
- #define SMC_MSG_READ_KEY                0x10
- #define SMC_MSG_WRITE_KEY               0x11
-@@ -66,25 +31,6 @@ typedef u32 smc_key;
- #define SMC_INT_SMS_SHOCK               0x6F
- #define SMC_INT_PLIMIT_CHANGED          0x80
- 
--/**
-- * struct apple_smc_key_info - Information for a SMC key as returned by SMC
-- * @type_code: FourCC code indicating the type for this key.
-- *             Known types:
-- *              ch8*: ASCII string
-- *              flag: Boolean, 1 or 0
-- *              flt: 32-bit single-precision IEEE 754 float
-- *              hex: Binary data
-- *              ioft: 64bit Unsigned fixed-point intger (48.16)
-- *              {si,ui}{8,16,32,64}: Signed/Unsigned 8-/16-/32-/64-bit integer
-- * @size: Size of the buffer associated with this key
-- * @flags: Bitfield encoding flags (APPLE_SMC_{READABLE,WRITABLE,FUNCTION})
-- */
--struct apple_smc_key_info {
--	u32 type_code;
--	u8 size;
--	u8 flags;
--};
--
- /**
-  * enum apple_smc_boot_stage - SMC boot stage
-  * @APPLE_SMC_BOOTING: SMC is booting
-@@ -136,6 +82,7 @@ struct apple_smc_backend_ops {
-  * @is_acpi: Is the backend ACPI based
-  * @mutex: Mutex for non-atomic mode
-  * @lock: Spinlock for atomic mode
-+ * @miscdev: Misc Device struct for ioctl ops
-  */
- struct apple_smc {
- 	struct device *dev;
-@@ -152,6 +99,8 @@ struct apple_smc {
- 
- 	struct mutex mutex;
- 	spinlock_t lock;
-+
-+	struct miscdevice miscdev;
- };
- 
- /**
-diff --git a/include/uapi/linux/macsmc.h b/include/uapi/linux/macsmc.h
-new file mode 100644
-index 000000000..ef784539d
---- /dev/null
-+++ b/include/uapi/linux/macsmc.h
-@@ -0,0 +1,119 @@
-+/* SPDX-License-Identifier: GPL-2.0-only OR MIT WITH Linux-syscall-note */
-+/*
-+ * Apple SMC Public Interface
-+ *
-+ * Copyright (C) 2026 Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-+ */
-+
-+#ifndef _UAPI_MACSMC_H
-+#define _UAPI_MACSMC_H
-+
-+#include <linux/ioctl.h>
-+#include <linux/types.h>
-+
-+/**
-+ * typedef smc_key - Alias for u32 to be used for SMC keys
-+ *
-+ * SMC keys are 32bit integers containing packed ASCII characters in natural
-+ * integer order, i.e. 0xAABBCCDD, which represent the FourCC ABCD.
-+ * The SMC driver is designed with this assumption and ensures the right
-+ * endianness is used when these are stored to memory and sent to or received
-+ * from the actual SMC firmware (which can be done in either shared memory or
-+ * as 64bit mailbox message on Apple Silicon).
-+ * Internally, SMC stores these keys in a table sorted lexicographically and
-+ * allows resolving an index into this table to the corresponding SMC key.
-+ * Thus, storing keys as u32 is very convenient as it allows to e.g. use
-+ * normal comparison operators which directly map to the natural order used
-+ * by SMC firmware.
-+ *
-+ * This simple type alias is introduced to allow easy recognition of SMC key
-+ * variables and arguments.
-+ */
-+typedef __u32 smc_key;
-+
-+/**
-+ * SMC_KEY - Convert FourCC SMC keys in source code to smc_key
-+ *
-+ * This macro can be used to easily define FourCC SMC keys in source code
-+ * and convert these to u32 / smc_key, e.g. SMC_KEY(NTAP) will expand to
-+ * 0x4e544150.
-+ *
-+ * @s: FourCC SMC key to be converted
-+ */
-+#define SMC_KEY(s) ((smc_key)(_SMC_KEY(#s)))
-+#define _SMC_KEY(s) (((s)[0] << 24) | ((s)[1] << 16) | ((s)[2] << 8) | (s)[3])
-+#define __SMC_KEY(a, b, c, d) (((__u32)(a) << 24) | ((__u32)(b) << 16) | ((__u32)(c) << 8) | ((__u32)(d)))
-+
-+#define APPLE_SMC_READABLE		BIT(7)
-+#define APPLE_SMC_WRITABLE		BIT(6)
-+#define APPLE_SMC_FUNCTION		BIT(4)
-+#define APPLE_SMC_CONST		BIT(3)
-+#define APPLE_SMC_ATOMIC		BIT(2)
-+#define APPLE_SMC_PRIVATE_READ		BIT(1)
-+#define APPLE_SMC_PRIVATE_WRITE		BIT(0)
-+
-+/**
-+ * struct apple_smc_key_info - Information for a SMC key as returned by SMC
-+ * @type_code: FourCC code indicating the type for this key.
-+ *      Known types:
-+ *       ch8*: ASCII string
-+ *       flag: Boolean, 1 or 0
-+ *       flt: 32-bit single-precision IEEE 754 float
-+ *       hex: Binary data
-+ *       ioft: 64bit Unsigned fixed-point intger (48.16)
-+ *       {si,ui}{8,16,32,64}: Signed/Unsigned 8-/16-/32-/64-bit integer
-+ * @size: Size of the buffer associated with this key
-+ * @flags: Bitfield encoding flags (APPLE_SMC_{READABLE,WRITABLE,FUNCTION,
-+ *       CONST,ATOMIC,PRIVATE_READ,PRIVATE_WRITE})
-+ */
-+struct apple_smc_key_info {
-+	__u32 type_code;
-+	__u8 size;
-+	__u8 flags;
-+};
-+
-+/**
-+ * struct ioctl_smc_rw_payload - argument for IOCTL_SMC_READ and IOCTL_SMC_WRITE
-+ * @key: SMC key to access. Input.
-+ * @size: Size of the key's data in bytes. Input. It must match the size the
-+ *	SMC reports for @key (see IOCTL_SMC_GET_KEY_INFO) and cannot exceed
-+ *	the size of @buf.
-+ * @buf: Key data. For IOCTL_SMC_READ this is filled in by the kernel with the
-+ *	value read from @key. For IOCTL_SMC_WRITE it holds the value to write to
-+ *	@key.
-+ */
-+struct ioctl_smc_rw_payload {
-+	smc_key key;
-+	__u32 size;
-+	__u8 buf[32];
-+};
-+
-+/**
-+ * struct ioctl_smc_index_payload - argument for IOCTL_SMC_GET_KEY_INDEX
-+ * @index: Position in the SMC's key table. Input.
-+ * @key: Key stored at @index. Filled in by the kernel.
-+ *
-+ * Calling this with increasing @index values lists every key the SMC exposes.
-+ */
-+struct ioctl_smc_index_payload {
-+	__u16 index;
-+	smc_key key;
-+};
-+
-+/**
-+ * struct ioctl_smc_info_payload - argument for IOCTL_SMC_GET_KEY_INFO
-+ * @key: SMC key to look up. Input.
-+ * @info: Size, type code and flags of @key. Filled in by the kernel.
-+ */
-+struct ioctl_smc_info_payload {
-+	smc_key key;
-+	struct apple_smc_key_info info;
-+};
-+
-+#define APPLE_SMC_MAGIC 'S'
-+#define IOCTL_SMC_READ    _IOWR(APPLE_SMC_MAGIC, 1, struct ioctl_smc_rw_payload)
-+#define IOCTL_SMC_WRITE   _IOW(APPLE_SMC_MAGIC, 2, struct ioctl_smc_rw_payload)
-+#define IOCTL_SMC_GET_KEY_INDEX  _IOWR(APPLE_SMC_MAGIC, 3, struct ioctl_smc_index_payload)
-+#define IOCTL_SMC_GET_KEY_INFO   _IOWR(APPLE_SMC_MAGIC, 4, struct ioctl_smc_info_payload)
-+
-+#endif /* _UAPI_MACSMC_H */
+ MODULE_AUTHOR("Huang Rui <ray.huang@amd.com>");
+ MODULE_DESCRIPTION("AMD Processor P-state Frequency Driver");
 -- 
-2.55.0
+2.34.1
 
