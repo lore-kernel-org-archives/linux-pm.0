@@ -1,88 +1,88 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796378729;
-	b=XjuNM0slHE5YFY2RkaLxjN/tuExQaSLDyNQIOOOs4+ET8KjASG0VL7Mc5kXLk8eilM/v
-	 xl+Wud8M5F3EW0knAMktPnCfM9Yel1w+dDMzM+Y+MwREbLTjFMzjfw08EJ7jK3htkhuo0
-	 UgaQj6C0Ntgr5HAIB6UAla/aVc8yH7vyB1OQIoz7RfRMx0ZO18JSZwsY7utVfqaP2Xbjo
-	 pWfAFrs6SJkEW4OxsUSuAXNg0evAIUdPTj8bdz9M0wiKzThzq+qZt7PQo3oz3XHOMyxb7
-	 fsQbL4BOc+swNKWOW1dwpb3FCTUSKw20gqsqSvDISoueLt5Nb9VOnnFO4f//gJtCbNw==
+	b=ax6I62ZKyZ9sUqSWlhMjUmOr64jWuOJLlUoJ56ICvmo1QeeGPXBueopsPIiNKJmI9WWN
+	 6Yezixr7AeGf+41zRc8gb4ndmbMWjOzg4tNDdx5PT/IIFQTfboxQmzkngqElg9b17sTS8
+	 HdNSxq/IywM3Qq8ChooBnrgLEpIbLxc/Nmpdo0tsYspLN0/8rGZbACCdm82fghbhEOSky
+	 r4F5XIQDNm5LxYXr2MA8t78KVU/UgarneBGNfisJkdXkDCbV1HwiIJbWaldtxqcIip0oG
+	 AzbfEH/iNIg3gCL7C9gTNmF9EoME+ng6l9AG6WSw3g7PegYa519N+96k4Kp1od2SUfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796378729;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=kfS1ESzQwYUOfzQ1Cz+IVHAYy8Ld7cc1nY9KpExek+w=;
-	b=1yzR+X9inR9qcstKHK/re36ZOA1m1eIEXC5o+QnHUZtfkyoGcIA6ev6BTynovrfVqG74
-	 TRXO9Nxlp/+oOkrsCPVni69TdyeKQW2ZL0KqVBI+NfQ+tnHHnePgh96V7csWDMHVkNFoi
-	 4ok5hhoMSe3cyKAWrQkNQQNouP6WtOTzy/TkQjNZFVOj+wB0ofI6sfU1QCbkKuurqUGtq
-	 bkFdutBA2HDPfMqFPRFW29pbx6lJiZ191dHTnuqYvUeiGztY1B9NPLhV3LJzr+LYbvj37
-	 cW4SujwcCnzasE3+zyWKK2y+8i3vBeoIK8w6T0elnaYiaN8D7TFfloSTXUZpqHVvSSQ==
+	bh=Jj4zbigrIJUiqQJfCinejQiXmC4HvKrpHgRDl8tDuUM=;
+	b=Y3vQInRI+/EZ7vtaZgwjHEJjv5y2g/StbsQobZleKLHL2Tz+vdRkusc1k9LCXo1S/ymc
+	 qNgIOC36G9iGW+w9XexJ1Fk6rGujFk6RGV2glkjASAeHJZHl1DEv22OwXO/pgrNSioItW
+	 M1mJV5BTQ0zwhC3U/qzsyqJWDorv4bXylgiyq3x4hlTeg04tXdBQe/ZP02ECUxFnYsvsr
+	 Emz6DIL8C/68AVs/cwww5L4WS25cNrXmy1Kj/V1L0Hlh04WCrhq4xN7dPfa6zusKLdoUo
+	 2Giuxvm5exjx0hENwDiEwlsB9PfRi2/s/8pAQ1H/c7sp+4hGLDTdRvHWzasajVGFu0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Y39w3al5;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=w7qdH78H;
 	arc=none smtp.remote-ip=209.85.218.45
 Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA2CF606A696
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 10:05:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA2CF606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CA08606A6AE
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 10:05:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CA08606A6AE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Y39w3al5
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c4d2b741ed9so128415666b.2
-        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 02:05:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=w7qdH78H
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c4cb6834eaaso130379566b.2
+        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 02:05:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796378727; x=1796983527; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796378728; x=1796983528; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kfS1ESzQwYUOfzQ1Cz+IVHAYy8Ld7cc1nY9KpExek+w=;
-        b=Y39w3al5XKFveGOgpAeiRvE8BikiDf/S6ED7q5TtNfjM0WNtzEmOVHfRtwuVm6TOE5
-         e+syqqRT0rFA5m+tafj8fy1ldQh+LlKr2FAF3s0WItyYbA/yWkDcEssCHHrCVR+XEDbI
-         vjXe1PDzmiKFUR/QdWsQzd938joRuSJruWOKvb8mIWkZchaz4+J3/N4ddnQEcF3VX4Yp
-         U0IQdHuk9TK0WqWZ6PmqkLxNCcjGcdhzyz/jvbK7ckm+zipfYDTU5o+/1z4B35qePkLs
-         islPADk9fvT5epJijPC6+lH/uZmqu9KWuZKh8jKN4ktTkhxhiARSbM2szuUjLkUh95xF
-         EbcQ==
+        bh=Jj4zbigrIJUiqQJfCinejQiXmC4HvKrpHgRDl8tDuUM=;
+        b=w7qdH78HImvA7MyILWdE0dv7jGR4wm8XEBaNFzj/pAgfokKBx+IViAn9A5elWXv0wM
+         3BdjPbYOCgbM/emYwOs3RslQ8hg4TO+fkKMnGFyLxQbv51icvSIPaJuax4MGT6DxHb4o
+         4lnMvgylKehBuZTaUvX5J00m5agtW7btQD/RZTUP6CNx1ZTRzofcgwJKM8qZP01IfNv4
+         hK0iwNCa4uQMmZd6hZVL5eduUQYHwBiWYGG8phihd1lEbjUgUtOIGa4xW+Ebwz3zBpwE
+         j4SLjpnBAGiOYJqbHQDBIhwaO0k3OnEqAE4RRxDkqXAnQP2N8d4sNcapvG2JlFqdOJKc
+         k50Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796378727; x=1796983527;
+        d=1e100.net; s=20260707; t=1796378728; x=1796983528;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kfS1ESzQwYUOfzQ1Cz+IVHAYy8Ld7cc1nY9KpExek+w=;
-        b=0OgXl/VlQKxVOpURwYCzeoNjD9woDhTdAlwwb4YbsoZVFIas6+0uqIGJJmittoSdN7
-         D0PNULUQ26ogzcxl2xLHpsJjWGiqGw9jZi+I38X8FCJI83Jio/XYwVImgzxhFoCwK0RA
-         LiH4+lhE0u5xomVwpyd20MQ3r3dv4ZuMDkmk1GFr/u52RvgzjnYuwxX6NL3bgDGeKXfx
-         C/J1XziQZyPzgK7JLpaPfEd9B+JfDwNOt7drk/J9jcec3vp9uH0fwQ6Kjo7Iu/oqCC23
-         8i7rtoVHYm2A+lRbz/T7u7vUJHgbUhcB15WZuPu7pPX8oiT2/8dve/H7Rfbhey13y26q
-         otcg==
-X-Forwarded-Encrypted: i=1; AL+hErHpWFV6ZIEI2UQvwpc5AiuGvG1XN5fui0A0fpCM9Dw7q/uInpvExPraBgIYb8kOp1dlQ52jmHtcvw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9VPJ/D1e5+owyj3OC1RgbC02b3/i5eaOJEXsHfb8VOE2glsSQb
-	yNgPbx/UGM1KUVB7CL10FZ1nkkRV9A7WMbCMpleOhh2H5nLVz590n0cQiIfXVt0D24o=
-X-Gm-Gg: AZFdTZcctFb70XBrmUY1QM4H1fsMDLZVHA2xASUarBG9jvB4e6plMUBhlVpTjvzRdsf
-	jlNhA4zvJ5HfdnOUDKd0gOYqxZN9+acWr35SQQX2zEC1bJpEaV2g4np/DzrOm2qA1botVqFGZOO
-	Dea9uGHrKsRP7YG1AmEd2ULz5yzgidllppJylsW/UfXCgAlT9HmMCzDZyVG6IvwvOEdx4x9Rufm
-	xdJK/0OTQpyjuLNTyYVLSHmtuyzVg5HzgrGhEYhsKJY9ZrJJf8Bg3I5hL5zw+zW5J6/+09zrPUv
-	ozzDh9dtcGWaU1lyRalCjyJJSJFwM52tiTDB5VZc8mxPekUgK/i3OUhGaXr1b2TyGCHYPNquD3c
-	21N1zYuwig9yMRaGRZzE4n6waRcvpydMR2lQsgrELg8DJlY6mYVftXCRS9ZH2DwjhLMMSr3tvaI
-	7XKQWoHRJ5e8c/4VGPaJwrDc+Pc2GJm/hW+XBarPPLGPphGJ/SBBxGF6QqRlXyPzf1Y/qUo/dze
-	7bqXzQYYj/e6DlzkZftpBHmLFYUYlGoQTiihUNGzQDGr+cMIf595xM7YPcblb0VCudAJCDsofIm
-	23eI4zRM7HZbhNm7uqv4XvSeAFCTms4Gpgt2+it6ydGncqb253EULSxXnOwrZmzvA681K3IeNJJ
-	XPGBFhTwgx6YqVFXln2gXOJP52VRN6Hl8WQHZZbE=
-X-Received: by 2002:a17:906:f5a2:b0:c2e:4292:d27e with SMTP id a640c23a62f3a-c5262546a01mr101250666b.22.1796378727362;
+        bh=Jj4zbigrIJUiqQJfCinejQiXmC4HvKrpHgRDl8tDuUM=;
+        b=2KPos3NMlyFUNbJlLZGoZOhfNO99QzSyXjyHjcC3xgZC1TUMR2FYf17jYKTW01cLHK
+         yKOIovnPu4zTrdl3vfTytQVE4wzcUA/29wV43flIbBQNs1g6+4U2A4ga+3DtbWtYkyQ6
+         F2CzLnXS4r7gcH45Wn1pkmJBkyvtUEdpxjTw8lyIQGS+7ZOZOiuCbJDTGlde5iPwIbYp
+         ZL10/lDKx+AIlmCYGnG4fcWux100o1JEO3WliYbMDPw8Utr77GL/hCQFxcx7PrhLIJb6
+         1w1fU9oR1R+/oJkvj+I6655lFmgJ410su2UjTHYvoxNOi5TfnCMQ1Ym8eOf1KAYQT06S
+         AE7g==
+X-Forwarded-Encrypted: i=1; AL+hErFdj+0nXpSu85ZxuQ/5GRldiSlSqybRElMEr6Xu9qA7kgZUiSQS7ZZaj2YkUcjpXLkjzo1eMCyZKg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+BwaKK9JWarxFqe/yAc1SRouvUi3ARDVVkFZVUcnwvW6MvnRuW
+	F4rO7i3P5vXp7JU5yMh9Gh0iq7+4R8ja/seDzGMGsvSyDnpKe8zqDaLtVc/Bt2ldfOE=
+X-Gm-Gg: AZFdTZcMQEMDZT96pc3cDT6zEUG1nYN0FiDFb7h9Vy+esGmAuIcRP+kiigr3cDn/t6y
+	yOQKxun7fX5bUUPnOhg3s57YA81rTIOaOHtHMw5QJX6PfLbHApg6vMVb/Akj/3lPEtPRDu7z2W9
+	j8e5Iqa2HDYCs593K5LsKwbDHadFvgS6t7dAIslyG7iXX+Nu81uWMC2752qrm3kVZpdFt+X/EMz
+	984n3Bt6G17VMwahqD/bcd6ZCfCI7sXH+XlNoBKfG84JhoEDZV/PzXlXlLSa+YD3Jz6uKO0Sg5h
+	2TZKttAadLTMqaDzg/lNRYKR43OG279xfh8iDCUnxSwI3SgdoF78smDuDR2Su0bb7DxRsNc97Da
+	shVUoM8ofmUuSwk/xCRlOrE3bwP/oRRV7aLaqteLGlxmgO1ahe9876nOv2jrskxGaJqhBnAKLXz
+	+WvzPikvzy6G4IiGkHEr17UhJMH9atWQ9Yil3d6GExQeKAJVnKohsgdLfKuvFaV8fzuIbgNniSK
+	+eB0av5xaMPdwDdb4UF4pSvsa2DRX9JVpxioHrn84jJmzNxOB2JYVrbyY/EDJrEU8zFrn8Y7xj+
+	eG9n848HWPsMKhGMzVM6cSrnuDO2hX51fDGf5e6AR6LQpqvPPh2moOKSnwt9mPx15hjddm6oSPj
+	8zch8BwTXCSvmKraDvg==
+X-Received: by 2002:a17:907:a4cb:b0:c52:5bf1:f240 with SMTP id a640c23a62f3a-c5262544c41mr90376566b.31.1796378727949;
         Fri, 04 Dec 2026 02:05:27 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b42be89sm96229666b.59.2026.12.04.02.05.26
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b42be89sm96229666b.59.2026.12.04.02.05.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:05:26 -0800 (PST)
+        Fri, 04 Dec 2026 02:05:27 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Fri, 04 Dec 2026 10:05:25 +0000
-Subject: [PATCH v2 3/6] firmware: samsung: acpm: add TMU set_hysteresis op
+Date: Fri, 04 Dec 2026 10:05:26 +0000
+Subject: [PATCH v2 4/6] thermal/drivers/samsung: acpm-tmu: OR pending bits
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261204-b4-acpm-tmu-irq-storm-v2-3-614fe39140ce@linaro.org>
+Message-Id: <20261204-b4-acpm-tmu-irq-storm-v2-4-614fe39140ce@linaro.org>
 References: <20261204-b4-acpm-tmu-irq-storm-v2-0-614fe39140ce@linaro.org>
 In-Reply-To: <20261204-b4-acpm-tmu-irq-storm-v2-0-614fe39140ce@linaro.org>
 To: Tudor Ambarus <tudor.ambarus@linaro.org>, 
@@ -114,127 +114,75 @@ Cc: Christian Loehle <christian.loehle@arm.com>,
  =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.14.3
 
-The ACPM TMU protocol has no helper for the ACPM_TMU_HYSTERESIS (0x16)
-command, so all eight threshold slots of a zone keep the firmware's
-default hysteresis of 5 K.
+Each probe of a sensor group has its own pending register, so stopping
+at the first non-zero probe in acpm_tmu_clear_pending_irq() prevents
+the interrupt handler from seeing which comparators fired across the
+group.
 
-When a zone is enabled, the firmware programs the falling comparator of
-each slot to threshold - hysteresis. A client enabling a slot's
-interrupt therefore always gets a falling interrupt 5 K below its
-threshold and cannot adjust it.
-
-Add acpm_tmu_set_hysteresis() and expose it through struct acpm_tmu_ops.
+OR the pending registers of all probes of the group and return the
+result. No functional change intended: the handler still clears the
+interrupt and notifies the thermal core if any bit is pending.
+"thermal/drivers/samsung: acpm-tmu: fix IRQ storm" uses the returned
+bits to decide whether to notify the thermal core.
 
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- drivers/firmware/samsung/exynos-acpm-tmu.c         | 29 +++++++++++++++++-----
- drivers/firmware/samsung/exynos-acpm-tmu.h         |  3 +++
- drivers/firmware/samsung/exynos-acpm.c             |  1 +
- .../linux/firmware/samsung/exynos-acpm-protocol.h  |  3 +++
- 4 files changed, 30 insertions(+), 6 deletions(-)
+ drivers/thermal/samsung/acpm-tmu.c | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/firmware/samsung/exynos-acpm-tmu.c b/drivers/firmware/samsung/exynos-acpm-tmu.c
-index c68d60b4c0b3..c92ab9a00e2a 100644
---- a/drivers/firmware/samsung/exynos-acpm-tmu.c
-+++ b/drivers/firmware/samsung/exynos-acpm-tmu.c
-@@ -26,6 +26,7 @@
- #define ACPM_TMU_INTEN		0x12
- #define ACPM_TMU_CONTROL	0x13
- #define ACPM_TMU_IRQ_CLEAR	0x14
-+#define ACPM_TMU_HYSTERESIS	0x16
+diff --git a/drivers/thermal/samsung/acpm-tmu.c b/drivers/thermal/samsung/acpm-tmu.c
+index 08856d713d5d..56f0b6c70519 100644
+--- a/drivers/thermal/samsung/acpm-tmu.c
++++ b/drivers/thermal/samsung/acpm-tmu.c
+@@ -393,12 +393,12 @@ static const struct thermal_zone_device_ops acpm_tmu_sensor_ops = {
+ 	.set_trip_temp = acpm_tmu_set_trip_temp,
+ };
  
- #define ACPM_TMU_TX_DATA_LEN	8
- #define ACPM_TMU_RX_DATA_LEN	7
-@@ -115,20 +116,20 @@ int acpm_tmu_read_temp(struct acpm_handle *handle, unsigned int acpm_chan_id,
- 	return 0;
+-static bool acpm_tmu_clear_pending_irq(struct acpm_tmu_sensor *sensor)
++static u32 acpm_tmu_clear_pending_irq(struct acpm_tmu_sensor *sensor)
+ {
+ 	struct acpm_tmu_priv *priv = sensor->priv;
+ 	const struct acpm_tmu_ops *ops = &priv->handle->ops->tmu;
+ 	unsigned long mask = sensor->group->mask;
+-	bool pending_irq = false;
++	u32 pending = 0;
+ 	int i, ret;
+ 	u32 val;
+ 
+@@ -407,16 +407,13 @@ static bool acpm_tmu_clear_pending_irq(struct acpm_tmu_sensor *sensor)
+ 	for_each_set_bit(i, &mask, EXYNOS_TMU_SENSORS_MAX_COUNT) {
+ 		ret = regmap_field_read(priv->regmap_fields[i], &val);
+ 		if (ret)
+-			return false;
++			return 0;
+ 
+-		if (val) {
+-			pending_irq = true;
+-			break;
+-		}
++		pending |= val;
+ 	}
+ 
+-	if (!pending_irq)
+-		return false;
++	if (!pending)
++		return 0;
+ 
+ 	ret = ops->clear_tz_irq(priv->handle, priv->mbox_chan_id,
+ 				sensor->group->id);
+@@ -424,10 +421,10 @@ static bool acpm_tmu_clear_pending_irq(struct acpm_tmu_sensor *sensor)
+ 		dev_err_ratelimited(priv->dev,
+ 				    "Sensor %u: failed to clear IRQ (%d)\n",
+ 				    sensor->group->id, ret);
+-		return false;
++		return 0;
+ 	}
+ 
+-	return true;
++	return pending;
  }
  
--int acpm_tmu_set_threshold(struct acpm_handle *handle,
--			   unsigned int acpm_chan_id, u8 tz,
--			   const u8 temperature[8], size_t tlen)
-+static int acpm_tmu_set_data(struct acpm_handle *handle,
-+			     unsigned int acpm_chan_id, u8 type, u8 tz,
-+			     const u8 *data, size_t len)
- {
- 	union acpm_tmu_msg msg = {0};
- 	struct acpm_xfer xfer;
- 	int ret;
- 
--	if (tlen > ACPM_TMU_TX_DATA_LEN)
-+	if (len > ACPM_TMU_TX_DATA_LEN)
- 		return -EINVAL;
- 
--	msg.tx.type = ACPM_TMU_THRESHOLD;
-+	msg.tx.type = type;
- 	msg.tx.tzid = tz;
--	memcpy(msg.tx.data, temperature, tlen);
-+	memcpy(msg.tx.data, data, len);
- 
- 	acpm_set_xfer(&xfer, msg.data, ARRAY_SIZE(msg.data), acpm_chan_id,
- 		      true);
-@@ -140,6 +141,22 @@ int acpm_tmu_set_threshold(struct acpm_handle *handle,
- 	return acpm_tmu_to_linux_err(msg.rx.ret);
- }
- 
-+int acpm_tmu_set_threshold(struct acpm_handle *handle,
-+			   unsigned int acpm_chan_id, u8 tz,
-+			   const u8 temperature[8], size_t tlen)
-+{
-+	return acpm_tmu_set_data(handle, acpm_chan_id, ACPM_TMU_THRESHOLD,
-+				 tz, temperature, tlen);
-+}
-+
-+int acpm_tmu_set_hysteresis(struct acpm_handle *handle,
-+			    unsigned int acpm_chan_id, u8 tz,
-+			    const u8 hysteresis[8], size_t hlen)
-+{
-+	return acpm_tmu_set_data(handle, acpm_chan_id, ACPM_TMU_HYSTERESIS,
-+				 tz, hysteresis, hlen);
-+}
-+
- int acpm_tmu_set_interrupt_enable(struct acpm_handle *handle,
- 				  unsigned int acpm_chan_id, u8 tz, u8 inten)
- {
-diff --git a/drivers/firmware/samsung/exynos-acpm-tmu.h b/drivers/firmware/samsung/exynos-acpm-tmu.h
-index 8b89f29fda67..960bbc86afc8 100644
---- a/drivers/firmware/samsung/exynos-acpm-tmu.h
-+++ b/drivers/firmware/samsung/exynos-acpm-tmu.h
-@@ -17,6 +17,9 @@ int acpm_tmu_read_temp(struct acpm_handle *handle, unsigned int acpm_chan_id,
- int acpm_tmu_set_threshold(struct acpm_handle *handle,
- 			   unsigned int acpm_chan_id, u8 tz,
- 			   const u8 temperature[8], size_t tlen);
-+int acpm_tmu_set_hysteresis(struct acpm_handle *handle,
-+			    unsigned int acpm_chan_id, u8 tz,
-+			    const u8 hysteresis[8], size_t hlen);
- int acpm_tmu_set_interrupt_enable(struct acpm_handle *handle,
- 				  unsigned int acpm_chan_id, u8 tz, u8 inten);
- int acpm_tmu_tz_control(struct acpm_handle *handle, unsigned int acpm_chan_id,
-diff --git a/drivers/firmware/samsung/exynos-acpm.c b/drivers/firmware/samsung/exynos-acpm.c
-index 15d2f708b0c7..383b27235eb9 100644
---- a/drivers/firmware/samsung/exynos-acpm.c
-+++ b/drivers/firmware/samsung/exynos-acpm.c
-@@ -689,6 +689,7 @@ static const struct acpm_ops exynos_acpm_driver_ops = {
- 		.init = acpm_tmu_init,
- 		.read_temp = acpm_tmu_read_temp,
- 		.set_threshold = acpm_tmu_set_threshold,
-+		.set_hysteresis = acpm_tmu_set_hysteresis,
- 		.set_interrupt_enable = acpm_tmu_set_interrupt_enable,
- 		.tz_control = acpm_tmu_tz_control,
- 		.clear_tz_irq = acpm_tmu_clear_tz_irq,
-diff --git a/include/linux/firmware/samsung/exynos-acpm-protocol.h b/include/linux/firmware/samsung/exynos-acpm-protocol.h
-index c6b35c0ff300..8d4d3f5a33a8 100644
---- a/include/linux/firmware/samsung/exynos-acpm-protocol.h
-+++ b/include/linux/firmware/samsung/exynos-acpm-protocol.h
-@@ -41,6 +41,9 @@ struct acpm_tmu_ops {
- 	int (*set_threshold)(struct acpm_handle *handle,
- 			     unsigned int acpm_chan_id, u8 tz,
- 			     const u8 temperature[8], size_t tlen);
-+	int (*set_hysteresis)(struct acpm_handle *handle,
-+			      unsigned int acpm_chan_id, u8 tz,
-+			      const u8 hysteresis[8], size_t hlen);
- 	int (*set_interrupt_enable)(struct acpm_handle *handle,
- 				    unsigned int acpm_chan_id, u8 tz, u8 inten);
- 	int (*tz_control)(struct acpm_handle *handle, unsigned int acpm_chan_id,
+ static irqreturn_t acpm_tmu_thread_fn(int irq, void *id)
 
 -- 
 2.56.1.915.g69d5ec7298-goog
