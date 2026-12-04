@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382628;
-	b=CE2RWzlPYz2r6R//ZTvBmkl4t8zQQGAye/vDZcmFcV7aREWEMlHwKkzZD+OrMXljTViT
-	 Zz9gmR4VpMM20thP2ClrI6iVm/3Kr77QJH4pAj3Ke5uh9g/44Ho0iA/q3cCVImhH9E0xU
-	 xcQq/pgkD65yKUfeBrRRV+udammRxsJrMOyDTf9VST/YcdUs0t6iPD3ndHOlUXAAIE2ht
-	 0XSFhrPe9XBUqfwlNzYldWWDJTWFb/GT0EOjgWSxzeRy1tpvsv8+35rP52Pyfclawfcqp
-	 HN8YJ5csuAKa3lw9bhFjN8VuDEoyF9IshmchXcfM2U08ircCnhDmdTm9Lo0AYWwIMnw==
+	t=1796382877;
+	b=4tM0ybCo6yZo5B8ro/ZRvDpADaiaeX0BKyP1SKptM/yKE9bGkX1ZeAuhqMEG2GrMi8L8
+	 vqTTsmxWYFamhPSlXZK9PSgzyrGk84mPALhEYnKQg1tz+pDIYYX2Kl3MuyplZHoYFmajk
+	 ZbTDUXPp0bObOJb03ZI2iaDoGpnt19n7NcDjEZk+ir6QFN9kyhmillaWF7MgbfYPyXRzZ
+	 p6ZQwhu08aWBLLD6R7c7NG7ejLMtvgdsXjAN2bcssoO6A0dq9lPVi/dOux2jp0kwcE6gD
+	 3LN1ZBBFdpQB0h3UZxidE4yZipIDRUCmhCAyC6qCqEuEVOfB6gZ9VL2jWFbYjoKteqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382628;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382877;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=RGXgXLnYwW4F8xhVLgQcLnfJUBLdKnD1MjO50THQvGs=;
-	b=Lkt1ZnQLY5Y8jnjUFvh9iTvS5hRu7GtyEJ3siqcdbE39BbOJBH6rp2lU9AFt/xkmmcNO
-	 Q/WdU5nMXuDWxNLWCx+EOPxmidSo2w4Z6ti4MLJqCSKoWT2p7jOxDXY40O3rLZebjOjMy
-	 AXgaaqcKAFOXC3TEzZkh+y5ukQzCXPujLrqVCf2pOOr1uXggutUchDnr+1G9Ov4pIbrRz
-	 ukV/toXE043Jj+10zHqNQvMumhf43W+UzR1FgUClXeipR2Sq+Y5Ltro2eh7rIuBxLaIrT
-	 uej9DwE+fPS438ITlmOUtk0vg/2L1yTVcapPoY9xu3oUFWWOwXn5jxqwBcaCzRl8y9Q==
+	bh=nz3UXv9SOP1rw18IMztFpQ/EwXfNE1LkjPX4lFYkQ00=;
+	b=xWEeko+w2xj480pJCQZ9nS0U2BcOiK05+p2YSkFrP+zqqmaeNgXQXE9gYJtwZvOorBeX
+	 ia+r5lx1eFeRtScfT/KbrwFq1nVayDV97Ec/gPRk83HLaq9sTEdX4KTn3lCDP0W2tjCcs
+	 iFcPCS5HJyz/erKmrsrY+0TnnSW0gek39na67lB+QFhX1hXkNA3BZn8NdJoAg4xiLqiG1
+	 ZO1Oj1uppyzZxDuKmRw9o5vC2FEq/gYGfBbmqhBCIQJTXd9IQMH7m2E3ZVgYD3vhL5r+6
+	 MZTN5SAyUxj9JzNvQZI57Iq2gxfd6GXfMPlHorvtkkvNPP5TRad50ykoATwiwVzb2NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jlld3Q9Y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OICN6MtZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C5A5606A32D;
-	Fri,  4 Dec 2026 11:10:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4697B606A334;
+	Fri,  4 Dec 2026 11:14:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jlld3Q9Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21B5D1F00897;
-	Fri,  4 Dec 2026 11:10:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OICN6MtZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44D831F000CE;
+	Fri,  4 Dec 2026 11:14:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796382628;
-	bh=RGXgXLnYwW4F8xhVLgQcLnfJUBLdKnD1MjO50THQvGs=;
+	s=k20260515; t=1796382877;
+	bh=nz3UXv9SOP1rw18IMztFpQ/EwXfNE1LkjPX4lFYkQ00=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=jlld3Q9Yl621/IOrXVjZJaDqjqg9kbFuNCAmJP+13zveTbP1HyvBph+czSFRXI5Y9
-	 5bHF1Fol6Y9kXBatsDQ82CWR9stKUe+zkUdWjThW1we+UkvHZV9yk8rY7/JohnAGXa
-	 5pMZr/YZI5t6EdA6ZoKKzjVe9IWRXspWg3C3SSzzsIRLNNhIXyOBv44Ve2nSDt4Cby
-	 KTQquCsYBrEi1nL/KSCFsjm8XGkOU6W87MQwgImrqDWM20Qh3KzGznROTAJ2qzfZTz
-	 hdMhOH0tnPCHe5YI8JiLA4BRqLUKEaVT5HkVOIeT2k+x1USVb5fFd4wY8Ry0D+1RT8
-	 hrHEzGypEVSAg==
-Message-ID: <6e65c6bb-7e9d-45a6-925c-50924bf1e9c2@kernel.org>
-Date: Fri, 4 Dec 2026 11:10:22 +0000
+	b=OICN6MtZPJuyat4pvvp5y2ivhGyBLzcxFArsgWRkU0FutISJCwVn0aQEUYFPQHu8b
+	 U7nVpJ3kRF5l8H7/vTcTJHvNfiTso/Qc5VWhPvuJ4+kxq7LH/3WEJBcsANB8A52sOg
+	 +WTloohWOBj891Oe72wG2dRlfmd+5UglhXAs9in8N/h3PTpsl1fPx8A1DtgnKibM9d
+	 +K04SpDHVT2r1ZpEBucc6onoBTinxXVJ55T7DUgIZF0gbhnSke3AZMDpeTWFOJTdNy
+	 4CQ4itEbanyn6yMJDhTbiw/qbn1xBftaDqZ7aQSR/6abH4iHMdKypcFOtGjq8bhUGU
+	 1pX8M/oM3u8bQ==
+Message-ID: <ad6bde39-fe0e-4c02-b41c-3d75797396c5@kernel.org>
+Date: Fri, 4 Dec 2026 11:14:31 +0000
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -52,8 +52,8 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 02/10] dt-bindings: interconnect: add the Qualcomm
- SC7280 Titan camera NoC
+Subject: Re: [PATCH v2 03/10] dt-bindings: interconnect: add the Qualcomm
+ SA8775P Titan camera NoC
 To: Atanas Filipov <atanas.filipov@oss.qualcomm.com>, djakov@kernel.org,
  linux-pm@vger.kernel.org, linux-media@vger.kernel.org
 Cc: mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
@@ -66,8 +66,8 @@ Cc: mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
  Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
  Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
 References: <20261204075339.4077387-1-atanas.filipov@oss.qualcomm.com>
- <b7ved7pbnolHS7_UAHgGQcxq55VpJoHtXggpdqOy4733rJhQfYz5I_O7yNVYuzkpD0lb_IN3T1JXAkaOIOfxgw==@protonmail.internalid>
- <20261204075339.4077387-3-atanas.filipov@oss.qualcomm.com>
+ <aQxahBTYfnNKvb-vJJhSHhtPre8fdTAfRXAjhtQPqITsNUsf3qAdqn1sAxnufb3NxKpltXZ0D582JnXzOR9mQA==@protonmail.internalid>
+ <20261204075339.4077387-4-atanas.filipov@oss.qualcomm.com>
 From: Bryan O'Donoghue <bod@kernel.org>
 Content-Language: en-GB
 Autocrypt: addr=bod@kernel.org; keydata=
@@ -113,136 +113,37 @@ Autocrypt: addr=bod@kernel.org; keydata=
  LKSGEglMpiX07M1AotgvylN5C8fjbouoK+/RAMsXkk8jba6rPfuuXPaDjCyyKn6zSVHETnHW
  3AJbgVY50T8STpnxayBQvWbCvu+6NOEjXCbyaOJig+5l0zlGN9XHjdANXC5HnwmyaGRL9YDq
  Jh2nVXVJDincOdQRdKcJjYLqaOAoWrYWSDi1iZGspHBTDrnOvfMQzzHY
-In-Reply-To: <20261204075339.4077387-3-atanas.filipov@oss.qualcomm.com>
+In-Reply-To: <20261204075339.4077387-4-atanas.filipov@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 04/12/2026 07:53, Atanas Filipov wrote:
-> Add the Titan camera NoC of SC7280. It is an interconnect provider for
-> the camera clients, with one node per camera NoC port and one node for
-> the camera AHB path. Compared to SM8250, it has no GCC camera AHB clock
-> and no camera core AHB clock, and the camera NoC registers are at a
-> different address.
-> 
-> Signed-off-by: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
-> ---
->   .../interconnect/qcom,sc7280-cam-icc.yaml     | 156 ++++++++++++++++++
->   .../interconnect/qcom,sc7280-cam-icc.h        |  21 +++
->   2 files changed, 177 insertions(+)
->   create mode 100644 Documentation/devicetree/bindings/interconnect/qcom,sc7280-cam-icc.yaml
->   create mode 100644 include/dt-bindings/interconnect/qcom,sc7280-cam-icc.h
-> 
-> diff --git a/Documentation/devicetree/bindings/interconnect/qcom,sc7280-cam-icc.yaml b/Documentation/devicetree/bindings/interconnect/qcom,sc7280-cam-icc.yaml
-> new file mode 100644
-> index 000000000000..2d8bc60dd3be
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/interconnect/qcom,sc7280-cam-icc.yaml
-> @@ -0,0 +1,156 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/interconnect/qcom,sc7280-cam-icc.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Qualcomm SC7280 Titan camera NoC
-> +
-> +maintainers:
-> +  - Atanas Filipov <atanas.filipov@oss.qualcomm.com>
-> +
-> +description:
-> +  The camera NoC connects the camera blocks to the multimedia NoC and
-> +  DDR. It has one node for each camera NoC port and one node for the
-> +  camera AHB (config) path. Clients request bandwidth on paths that
-> +  start at these nodes.
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - qcom,sc7280-cam-icc
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +
 > +  clocks:
 > +    items:
+> +      - description: GCC camera AHB clock
 > +      - description: GCC camera HF AXI clock
 > +      - description: GCC camera SF AXI clock
 > +      - description: CPAS AHB clock
+> +      - description: camera core AHB clock
+> +      - description: CPAS fast AHB clock
 > +      - description: camera NoC AXI clock
 > +
 > +  clock-names:
 > +    items:
+> +      - const: iface
 > +      - const: gcc_axi_hf
 > +      - const: gcc_axi_sf
 > +      - const: cpas_ahb
+> +      - const: core_ahb
+> +      - const: cpas_fast_ahb
 > +      - const: camnoc_axi
 
-The last two should probably just be "ahb" and "axi"
+Right so this maps back to the comment I just gave. I think one of these 
+clocks is the core ahb/axi confusingly core_ahb is missing from sc7280.
 
-> +
-> +  power-domains:
-> +    items:
-> +      - description: Titan top GDSC
-> +      - description: CX power domain, for the camera NoC clock rate
-> +
-> +  power-domain-names:
-> +    items:
-> +      - const: top
-> +      - const: cx
-> +
-> +  operating-points-v2: true
-> +
-> +  opp-table:
-> +    type: object
-> +
-> +  interconnects:
-> +    items:
-> +      - description: config path from the CPU to the camera config space
-> +      - description: camera NoC HF port to DDR
-> +      - description: camera NoC SF port to DDR
-> +
-> +  interconnect-names:
-> +    items:
-> +      - const: cfg
-> +      - const: hf
-> +      - const: sf
-> +
-> +  '#interconnect-cells':
-> +    const: 2
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - interrupts
-> +  - clocks
-> +  - clock-names
-> +  - power-domains
-> +  - power-domain-names
-> +  - operating-points-v2
-> +  - interconnects
-> +  - interconnect-names
-> +  - '#interconnect-cells'
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/qcom,camcc-sc7280.h>
-> +    #include <dt-bindings/clock/qcom,gcc-sc7280.h>
-> +    #include <dt-bindings/interconnect/qcom,icc.h>
-> +    #include <dt-bindings/interconnect/qcom,sc7280.h>
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    #include <dt-bindings/power/qcom,rpmhpd.h>
-> +
-> +    interconnect@ac9f000 {
-> +        compatible = "qcom,sc7280-cam-icc";
-
-We have "camcc" so IMO this should just be "camicc" minus the hyphenation.
-
-Otherwise this looks pretty good to me.
+So, I think you should have an ahb, axi and cpas_ahb clock in 7280 then, 
+based on this list and I suggest core_ahb and camnoc_axi become "ahb" 
+and "axi" here.
 
 ---
 bod
