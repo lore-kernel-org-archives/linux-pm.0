@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796415907;
-	b=mzjlZCFLMP+JPjNpfFzq934mopiJzcJdf0uTDkM5N7s6fp2kTv0M/zJLk5YCpa1D0+0G
-	 hecNPKQ7/d6kILZl8LtqkcCwqu2gNLzrEIMnKx3f+XOccouNZZmiTBFrA2sXteFglxoFR
-	 qkccQjy9jJvbT7QmEsNYTAc4gI6GA1CovJ8e3kesShYcdVmMhi/w49An9QWqMtfjVWNyr
-	 wz6p506khac5sIvwmfzK2nXd6XOMZ8H18wOq4oeYinkvPlDXW9CH2lit1+X8scKXF5zm/
-	 Ko8lCrpXv47Ihp/EWNGq820cXzXKK4Oi5uHhRf/3TAFnKTkMN7VvsvyJBqQw0SEK+vw==
+	t=1796416209;
+	b=o7wmzbJqS4XXCaeE8qWRuHSfSNwlOBPiUi0AHS3364NA+/W3+ACNhRp0LUw69CA2EXNJ
+	 x0PRtx8N7mK5baFDZHKQPtvFNNmQ9Ih2CjSAuHcCfJ3qx3OrFNr9I+fNBqm3lwrFpln5C
+	 7yi6+9s/Q0uZexBX+TlSz9dwiYgC/Lb/vCOqNgt+c1zZp9G1gC6dyPASKhlu51GfdbVWx
+	 t85MSAKHa0SBQqgL8HZN26YRHQBfLnRhrTmIEz9sIjESrh45dT0yn2veBi7q2ubRdRubK
+	 YgwA3xhkNSucKu5KQIjAeFXKRMEV+8P/jBJr+iehctjxeYx8N+EU253o+CgIPSg9x7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796415907;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416209;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=uU6ExYbaCrd4at2LQJnEAWJbBhIfb3UgGfd2zlxxZC4=;
-	b=s0HG0elfM3OG3iK/l6i7aeq1i7WFpNCqMb/UvP3tf0cOj9RG3HS9t4wrUcQxO1YDdJ35
-	 IHFVuGS9m0IijwJh0Lqn5/gMiJHXaJwx0stlo2M6qwW14uFSrcfpqETnXFlag5IXZnWr9
-	 oR3VudUzN0i9okuKYaxD0frbIPhe8srsezO5hDcTBNeEx8hCxDNeRKIVK0qXGkkORfkUK
-	 KiL1jRGBCgfffSNeAKAnikUmRsSBz2iWmKkwt8+yYAkTjF3m1n8Y8+RNhhgF2Ozo3PB7K
-	 slOEAdS5tlFmQHJCnp0Sj9rCAxtBJhDg3Uenn6+JpnYQc0J8Ev7Q2J/I0i3hak0AZuA==
+	bh=PFBybUwSR1W5oF9R2VOVDduWvUwqwqGfaj6/neqQWVw=;
+	b=YWAzqeJ1A1sgBDNSTGFku2U7+Ybe7S6DBBQxnsaqM6yeG7oOmDEVr39tAH6W6eobl8QZ
+	 fEqKINoE0GuNSItgCJYmFm2fkD5GX2qexDRWqQ7kNwRjHHOx1XNG5sK1ApBasyKGVvaap
+	 Z0dH21npwZASc6twegfdLvLHOCLqDJ/y4g348V3KjthshBPJ+VncQHnlVIkCNV8bwHYBW
+	 1OfMnAZMs5Qhk6M/PkzSeXEIbp8n032451jHT0qT8xL2KfukyeqTFmXCP7l0CPP+YXIME
+	 tkST162hOpxQZcEoKWfLUADtslhfPMAAsic1xvBS0fBQfYG21OSG75Pg/hgLdSAVPog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PLnzXQNV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elh9QN16;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C9A3606A32F
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 20:25:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15978606A334
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 20:30:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PLnzXQNV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F41E1F00A11
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 20:25:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elh9QN16
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6C6F1F00A21
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 20:30:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796415906;
-	bh=uU6ExYbaCrd4at2LQJnEAWJbBhIfb3UgGfd2zlxxZC4=;
+	s=k20260515; t=1796416208;
+	bh=PFBybUwSR1W5oF9R2VOVDduWvUwqwqGfaj6/neqQWVw=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=PLnzXQNVIiwHbR0ST1qSP9dWHSWAs2NeaErBH9/wO/C2VikITbYRtPvFVlHsmP71T
-	 tNffA/1bqGj6BULJ8sE0Z9koiEsGqrzWBlWkjnzSDdx2DD2DR56G4cE//Novs7Fkxn
-	 clqZUo4vZeEtCrNxwWSy6iefimNQDClPeHDfCRK3m08i4j8o+r7sswW5QvhMJjDa9j
-	 FyGllIIti9TfAiE7M+maXuX3DfABuLOqzpyXOKLMY+laJycxLh3AvB/V+fHM32mErj
-	 yfHYBVzPnPOzxRtLs+XyshHcqKOCe/312sOuqhcyQkM3b6oOUxsSUKlIn0XCgMaQwy
-	 9a74U9adkWcVg==
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c335ff461aso649519e87.0
-        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 12:25:06 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFncsBCWNyKLE6wcUdTS7Y3g7a9q3ai83cXGcs6S4/dIBobmuhyeiKg+ZnH6Fb7ZDG1T+5+Cd2zfQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8rUDU8f7+ouNOj+Pe03Vd0PbrgjM8ZLDdGr9eHVTIIHYG3yKZB
-	Suo+GP8nd6fVL870z6YrfYSoImq+9d0dkOAzmX6BPJ0zzQxQmN9LsoP+UZ4dpKXxPHkF8vGZloI
-	xN8YuS35EJkCFrYjB48ckciBTdmwqDug=
-X-Received: by 2002:a05:6512:2255:b0:5c1:4e4c:359c with SMTP id
- 2adb3069b0e04-5c3861a027fmr815793e87.36.1796415905116; Fri, 04 Dec 2026
- 12:25:05 -0800 (PST)
+	b=elh9QN16pcjlqb8hiU+o4IwsBiYcLCok3HCgUEYDwnFIObW7iHPcyESu93LUI8IgU
+	 sgKTJ25pMoxeup8e462P7TGRBy8sdPXZ18x3UkcZPtYc5lpwfETiE1sAviNZiHdoAZ
+	 5wbg05JXpZiD17KTbVYnlJ8HiOc18mEghQaUG4Ucyq5F2/omLHUWiIiLOKi8Q46LKB
+	 gE03cEmmgQ4W3d61AxBs/XRg7nEnuKXW342gue9iIaYpfCngzYztAPeIAWatAAl8cn
+	 RL3BT6Vp6hW/uXbGXQcOvWPeu/V+5E3DLBCV9NU/K5QNwzc47/CeWZK8q59WbRUb8V
+	 ipC/SeInWhNXQ==
+Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3afeb9b16e8so12120101fa.0
+        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 12:30:08 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHD0NmDQGamnaznTWDMK8Qg53RbxDX1XYVizXr9OC3fFeTjtt2v8buu9BAOCq2sMf4ic5B3YZkOig==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+heqNa9sO9933oxkNdUStW4OyVw3WpWXSA/AvAXprMfI7uARev
+	oVvJLpGFqE8KgzIvb/f+UrCjMUwU41gAn/ShIMC515b0Hh8cXHgDrH3QlbLxNqcK4T2oPj0Ci6I
+	ztIqyoYXHN4rn9U58oFuThPAWGAdwUR8=
+X-Received: by 2002:a05:6512:3d9f:b0:5bf:d959:6ee9 with SMTP id
+ 2adb3069b0e04-5c386199d18mr803852e87.35.1796416207343; Fri, 04 Dec 2026
+ 12:30:07 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,68 +59,104 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203195529.3063246-1-lee@kernel.org> <20261203195529.3063246-4-lee@kernel.org>
-In-Reply-To: <20261203195529.3063246-4-lee@kernel.org>
+References: <20261203195529.3063246-1-lee@kernel.org> <20261203195529.3063246-3-lee@kernel.org>
+In-Reply-To: <20261203195529.3063246-3-lee@kernel.org>
 From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 4 Dec 2026 21:24:53 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gqci3ap5aKY8fzX5CWy5M8613mwt8AQ1FzAwgQMa595w@mail.gmail.com>
-X-Gm-Features: Aa3M54rnp7gK_8aujT_hud501lr3U3qRbUNwBI7DnNf77BgidvZAsifGzZVP8Y4
-Message-ID: <CAJZ5v0gqci3ap5aKY8fzX5CWy5M8613mwt8AQ1FzAwgQMa595w@mail.gmail.com>
-Subject: Re: [PATCH 03/10] thermal: int3400: Clean up ODVP attributes after
- unregistering thermal zone
+Date: Fri, 4 Dec 2026 21:29:54 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0iaHrKsFO5PfMuL5jH=qQNmvd2o-OM38aGz_DYSfYTpAA@mail.gmail.com>
+X-Gm-Features: Aa3M54q_Zacgmpwefbm1xLMQYtIX5uxsr2fo7zTCgfKyP6dMge_PpUTQjLXWfG4
+Message-ID: <CAJZ5v0iaHrKsFO5PfMuL5jH=qQNmvd2o-OM38aGz_DYSfYTpAA@mail.gmail.com>
+Subject: Re: [PATCH 02/10] thermal: intel: hfi: Publish hfi_instance only
+ after successful initialisation
 To: Lee Jones <lee@kernel.org>
 Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, 
-	Matthew Garrett <mjg59@google.com>, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, Jez Ng <jez@sfcompute.com>, 
+	Aubrey Li <aubrey.li@linux.intel.com>, 
+	Ricardo Neri <ricardo.neri-calderon@linux.intel.com>, Len Brown <len.brown@intel.com>, 
+	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
 On Thu, Dec 3, 2026 at 8:55=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
 >
-> int3400_thermal_remove() calls cleanup_odvp() before
-> thermal_zone_device_unregister().  A concurrent sysfs mode write can
-> still invoke int3400_thermal_change_mode() -> evaluate_odvp(),
-> recreating the odvpN sysfs attributes before priv is freed and leaving
-> dangling attributes that trigger a use-after-free in odvp_show().
+> intel_hfi_online() stores hfi_instance in per-CPU hfi_cpu_info before
+> allocating hw_table and local_table, and fails to clear
+> hfi_instance->hw_table after free_pages_exact() when local_table
+> allocation fails.  Because the thermal LVT is still unmasked,
+> intel_hfi_process_event() and hfi_syscore_resume() can then dereference
+> NULL or freed pointers.
 >
-> Move cleanup_odvp() after thermal_zone_device_unregister(), matching
-> the probe error path.
+> Defer publishing info->hfi_instance until the instance has been fully
+> initialised, clear hfi_instance->hw_table after freeing it on error,
+> and check hfi_instance for NULL in hfi_syscore_resume().
 >
-> Fixes: 006f006f1e5c ("thermal/int340x_thermal: Export OEM vendor variable=
-s")
-> Closes: https://sashiko.dev/#/bug/linux-fb387528-ad8f-418c-b2af-878f7ad81=
-af1
+> Fixes: 2d74e6319abe ("thermal: intel: hfi: Handle CPU hotplug events")
+> Closes: https://sashiko.dev/#/bug/linux-02550489-11c2-419c-9a5f-9dfad590b=
+556
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
->  drivers/thermal/intel/int340x_thermal/int3400_thermal.c | 3 +--
->  1 file changed, 1 insertion(+), 2 deletions(-)
->
-> diff --git a/drivers/thermal/intel/int340x_thermal/int3400_thermal.c b/dr=
-ivers/thermal/intel/int340x_thermal/int3400_thermal.c
-> index 5d70301d4a3d..7cd533414973 100644
-> --- a/drivers/thermal/intel/int340x_thermal/int3400_thermal.c
-> +++ b/drivers/thermal/intel/int340x_thermal/int3400_thermal.c
-> @@ -668,8 +668,6 @@ static void int3400_thermal_remove(struct platform_de=
-vice *pdev)
->                         priv->adev->handle, ACPI_DEVICE_NOTIFY,
->                         int3400_notify);
->
-> -       cleanup_odvp(priv);
-> -
->         if (!priv->rel_misc_dev_res)
->                 acpi_thermal_rel_misc_device_remove(priv->adev->handle);
->
-> @@ -678,6 +676,7 @@ static void int3400_thermal_remove(struct platform_de=
-vice *pdev)
->         sysfs_remove_group(&pdev->dev.kobj, &uuid_attribute_group);
->         sysfs_remove_group(&pdev->dev.kobj, &imok_attribute_group);
->         thermal_zone_device_unregister(priv->thermal);
-> +       cleanup_odvp(priv);
->         kfree(priv->data_vault);
->         kfree(priv->trts);
->         kfree(priv->arts);
-> --
 
-Applied as 7.4-rc material, thanks!
+Sashiko complains about this one:
+
+https://sashiko.dev/#/patchset/20261203195529.3063246-1-lee%40kernel.org
+
+and legitimately so AFAICS.
+
+> ---
+>  drivers/thermal/intel/intel_hfi.c | 10 ++++------
+>  1 file changed, 4 insertions(+), 6 deletions(-)
+>
+> diff --git a/drivers/thermal/intel/intel_hfi.c b/drivers/thermal/intel/in=
+tel_hfi.c
+> index 19355679c1df..79d06b510fdc 100644
+> --- a/drivers/thermal/intel/intel_hfi.c
+> +++ b/drivers/thermal/intel/intel_hfi.c
+> @@ -435,10 +435,7 @@ void intel_hfi_online(unsigned int cpu)
+>         if (!hfi_instances)
+>                 return;
+>
+> -       /*
+> -        * Link @cpu to the HFI instance of its package. It does not
+> -        * matter whether the instance has been initialized.
+> -        */
+> +       /* Find the HFI instance of @cpu's package. */
+>         info =3D &per_cpu(hfi_cpu_info, cpu);
+>         pkg_id =3D topology_logical_package_id(cpu);
+>         hfi_instance =3D info->hfi_instance;
+> @@ -447,7 +444,6 @@ void intel_hfi_online(unsigned int cpu)
+>                         return;
+>
+>                 hfi_instance =3D &hfi_instances[pkg_id];
+> -               info->hfi_instance =3D hfi_instance;
+>         }
+>
+>         init_hfi_cpu_index(info);
+> @@ -491,6 +487,7 @@ void intel_hfi_online(unsigned int cpu)
+>         raw_spin_lock_init(&hfi_instance->event_lock);
+>
+>  enable:
+> +       info->hfi_instance =3D hfi_instance;
+>         cpumask_set_cpu(cpu, hfi_instance->cpus);
+>
+>         /*
+> @@ -510,6 +507,7 @@ void intel_hfi_online(unsigned int cpu)
+>  free_hw_table:
+>         free_pages_exact(hfi_instance->hw_table,
+>                          hfi_features.nr_table_pages << PAGE_SHIFT);
+> +       hfi_instance->hw_table =3D NULL;
+>         goto unlock;
+>  }
+>
+> @@ -621,7 +619,7 @@ static void hfi_syscore_resume(void *data)
+>         struct hfi_instance *hfi_instance =3D info->hfi_instance;
+>
+>         /* No locking needed. There is no concurrency with CPU online. */
+> -       if (hfi_clients_nr > 0)
+> +       if (hfi_instance && hfi_clients_nr > 0)
+>                 hfi_enable_instance(hfi_instance);
+>  }
+>
+> --
+> 2.56.1.911.g883d8bcb20-goog
+>
