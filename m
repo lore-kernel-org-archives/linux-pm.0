@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394216;
-	b=ja2WNlJ1YvtpQIro2usecXouWQ7Un21rBWXvOL0wdQe2RXmZyxFOiz6z8yUNkBxbrHWu
-	 pQKayPq2LdNe7u1miReu9Jn628yVfCl5L6Dt5oqEbeVPuB4c6d8cGIi7Lmv60Yqi0HXS2
-	 1ocU2bfjBkOUcUAYK5IOhu7CPpgZ6moiLy0/JUHo7jQmCU8qpa8Abcv0jbWXCweQanXrB
-	 FIL6dKO3y/QftOpFsQsAH5ScJDEqhJGF/BhvZOSbPbD+WI/KUGYNvl6NLm/M5HpJX+Ixi
-	 pXwG5rv56V69oyHZOhRxVUpjkzYQJafTJORfvTHd0P3Ljm/BdmXIyfBHntpUQjrXK0w==
+	t=1796394226;
+	b=d3dqdu0icYHTf9TmIs/mRxpHKyQvOFCKV7lg8mdbguBvllfjYT5/UqJpo/4l+3hn0iiL
+	 CKDUL9YZHwzd612ylqf/uaT1fTMV7X5TFoJV53YAT2JW2o1Pqqw4vhoH+H5Lwq5yvDH8z
+	 ArQrixydL3us2uVkCnYdBTCMoYUtTR+WrPhB+Yz9xQBmyFX8I58YISnfsm3daIw8XjJfB
+	 jxBoLDwuBvwHdUb1dwFQQmUxQ/DTJoy/PzCfoFkxsEtBOpcg+t9Uawf8bt5TfKBjAvS2v
+	 OEx7zRDy9BnrXuXWKuG4gludjI8RibhQ5V4d/ZuNmwIKb1YMO8nKhEuh0H3Sv1dq6uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394226;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=a6/l4B6rn6cIQ4IojHQMgCpoYNWxYb3PcQy6WckYsUg=;
-	b=Wj7nR3oALwtRsuGxWZjrmboISn6DevlxXVMpmolkSoKUFCwsf3gApY3j4hDK8U6RxxQ5
-	 ZhdW/c8uCimRTISptv6E9FdY11HBynu6BuhP0WW5Htx66uQUIkeFVz7IZ5VK1LK6T75t6
-	 vMNOmT8MPxcPpZdZ4Z6+8p+RRmkuiLUj2G9ZmEGzmaiNcMWkfzxFd74NSdczbyGGlHA+t
-	 khhkjVYWG6qKPcRKROjGOIxm/cVbLAEn4CGYZge/z/f/FV84Gynk2Sy9TL4hxLnBsTGkk
-	 SjrSZgJeRJU5yzEGH8pk5hwdHCDLckJDwGpzVQzwL9+0yUgY78ZkCqrkeg/ZC+JD+uQ==
+	bh=QT21r+qCgiPRh+apcp3S8pifXC8vycFKfl5AZtmQ5R0=;
+	b=vUHkEmBLq6BU+WScGXTJSxfsy2i8imFQX4H25xE2BqDjnmdYvj7FQCOA1klBLM2l93Cr
+	 3eg90VWuWM4XzeaZGl8Ed5+NZIsu7ixOZmN3acO+MhX0j49yCR/EiiccUGxEOFdVd1KeM
+	 Az43KD5YVrA9eQijHBd37TUI79dfmrDsEc2WfkPtSnLKh7rz1b5FH/YP7R2k/pkykXVWI
+	 At0xQDPfjG9zWNOo7V1wh4xTucxCpbGi6WlX5VJRQidHulMYDFB3J6cabXxS7WJ6gKxwx
+	 c8PUOklfz3aSGm/YotNcGiXRaVNwr0Q0xgGLZYOZCptPCIZOmjn6tRYKXCKr29KR/Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u8BvBQrX;
-	arc=none smtp.remote-ip=209.85.215.179
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FYV+p8t6;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1901606A334
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 14:23:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1901606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9698606A32D
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 14:23:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9698606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u8BvBQrX
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cdb2dfcca94so499437a12.1
-        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 06:23:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FYV+p8t6
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b49a6e8212so652003a91.2
+        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 06:23:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796394215; x=1796999015; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796394224; x=1796999024; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=a6/l4B6rn6cIQ4IojHQMgCpoYNWxYb3PcQy6WckYsUg=;
-        b=u8BvBQrXcoMurie3hZw/QI3aOLnDZBWdQqPmcJtKA92i3n67JStccnr9zETCJfiLF9
-         03Dkk6L5udp9935/s6Q3JXxY2StkGrRcEz5nGj3YZ9KL5QTAoUe+/uo3RydlRmKeZKlp
-         6QH2WBIy+yfJSvXo6WjIMxy0WAtUqJkTM1/BVHrg23nchZ1vmRTel6CwNvf3O78Hy7aq
-         eFyk1o9qUN08P5z/5SiMaHhe/os6vMzlCCAOxcAx77nKqaAisMv4az72FGcQHHJN6ZoM
-         9NCTv4i6IVxobxtqfFzkiTVpPnpaLrh4Ldxc7vJFbggBYqP2JID8yt1C9TuTNpscWq1H
-         dPOw==
+        bh=QT21r+qCgiPRh+apcp3S8pifXC8vycFKfl5AZtmQ5R0=;
+        b=FYV+p8t6LP0Cp5n3RJ6AEikm429ZOlZD300bBaZJdgHrKuIKmLyOG2pM2L0H2T9lcY
+         VdsytGgRwdQ9jd886S+y+lER3+lsIh3vSlQ6fXKA0xrNqTPDm20/sXy8m82+N7SmQfZp
+         m67ncfcuVUpwPApeK72iYnlhqMYO+vHIfM+rf74TRgABQVB6vw/ppIQfy4wx6McUrZVz
+         rgNVlEo8eDrPEwyMICgwsi1ly/iSO6+1d0qZDmGR84dyxh+bZ98EKa64r7wzwsZh8YZQ
+         g+4LjMcBUBEcEdy3iQe+saPGYDxnSO6JQiqCfVRUyz3Golx9+nKxmZ+T4TZuLgJU5uyn
+         1omQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796394215; x=1796999015;
+        d=1e100.net; s=20260707; t=1796394224; x=1796999024;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=a6/l4B6rn6cIQ4IojHQMgCpoYNWxYb3PcQy6WckYsUg=;
-        b=MSOOSw0WlNdpDUhR2JR2C/kJQqKdI4dAEe/xxDSOzqKXdHUJrVm7HG00wQIH4HD2fU
-         bUhnlKDnf9CtszCkO7ug3ttbslEt3Qx1xQdKWtr0ssiUYKmABxjrx61+eCgZluMdBmki
-         7thG443/bKnaoBI9Ju7ZH7UP1Gcg3hWQqKGfd7jS3WnDz7lUFJBBpiNXx0yUPH/qOlNK
-         CvOid/VZ/AxMyXHzpiZZnjW0S6501scZjnL1D2rcGpPlBlTHw7fA+VXPVnQA7QkSqYCF
-         fH3h9UqCaT3iqDmqLBW7Yk2ec7enMJQ1E/5Y9rEsMaa23MbohSe3wwV78HLa8tQfR8DI
-         ycpg==
-X-Forwarded-Encrypted: i=1; AL+hErFl9qDzYwe7SsfWI42Ik6gFLIXwiSxzHaLT78cwFgqL369EzF+FUsG9B438cjDzrj/sHPQv+nbh5A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFBRIsZrORLwwyhimOuQAsH5ur3LkOgAVd2OqlER31pi31SsLmN
-	e5fFGp0kqloLiTWu/PntdZFMieokuiC6Vc8iDyPgb4HrBt5/5UwZbjYj
-X-Gm-Gg: AZFdTZdmxGxmXJIdXjn22lhMp8tdVpy8dfjAgKL4pc3hu3FmlE8D+Jv2l91irjReJVz
-	K0wKA3g05ZjfSU8+Y5vX9ysaJbY5uWIq2ZqbLrvSVOODAa2MGAtPZVRVXpV/hfxBrAITHdmjXIC
-	2zk/SrFAjEPewtduMzdZkqnzTTJVH/zRlCcliUUpwuQOP5HYf8roVWsE//gPFiwyJmh1ZE9olfw
-	1inwvF/cNMOexpgYda3Ybx5LgRuoqomZHYxUzpuaXUof5Bu5rCDG4odZf5vyB1XYwk/sCDINsaS
-	1tEsaRKya/jr8/XSGPW/XVSPw/cJCxFHma6YGF2T0bcn9lhlGC0ifhFHwzUJuOvlZYVM9FfqwGm
-	v4OcqUdOsEVWLfR/c5cA10nzxUkpf7dhlYgUNrfDOctSLZ2atZqABV37wrQYuYfrKTM8Hfugdca
-	LJkPUrc8qzR6tzijeCdoKrOYGJUClahpLR7KxOwh9x4vRLIMV4Ha8EwzvDHEybG52X5+4SaFjb5
-	CMEb5rfp+usdzl6eSbDZVwCAKpWZER6xcpUcW+99rsH3nRoJ2A7PjTvVStRNERUhrrIFkLybIAM
-	9l4R9kf09IiRC8kSMSN7HXarZ2IUHLXNy3pv9lt95WJhshXFjzJz
-X-Received: by 2002:a17:90b:528a:b0:3b5:a3:4439 with SMTP id 98e67ed59e1d1-3b5e0604fd2mr1879034a91.26.1796394214872;
-        Fri, 04 Dec 2026 06:23:34 -0800 (PST)
+        bh=QT21r+qCgiPRh+apcp3S8pifXC8vycFKfl5AZtmQ5R0=;
+        b=qsen6Km6IbxEsN2YixBt+QXpmQxvLViXpwEbtJz+9QpNoQ4Gsf4DX+qRuz5oXbdFL6
+         VQCapiUilldJ+WVdtDP0VnvKynqTE/tU6Il+J3+Kt8ENBtQRRE1WXXobfl7gtoTDr9WW
+         Tyr8izs0GFGmVl/GCnzWAiziniWDg7ZI+10qhUwHPo4Alueh/05gLDM/jJzVZB36UAPv
+         GAhZvYsBbEoIrDm+EYwmKroBB2KSk2DGaV1pOMITecMu7LbjC84Vd/WkThLry02Co+03
+         XKZWhcC9uLNWcf0AKK9sAAZyk8EJpwBRoqFRcDFBD+p5XNGbZow5T+O4HGK2zHvXW2KJ
+         TZ8Q==
+X-Forwarded-Encrypted: i=1; AL+hErGeLYpKk/V4cOerMcKAY7USx7QEBCrsQZyoGj6EJo9ty4xLekfyKDe9eW/6uW6IDO5uN0OtFtoidg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEitYTT+/sALvUV2QHDVVNQNY+VbSVywUtGIVl4aIruSci58Kx7
+	FgLqRahk8O3vo0mpaxOhW5NXXrjy6pr4JCM3c62fIZ2dIwgsrKIQ+K08
+X-Gm-Gg: AZFdTZfeFQGF19ipFyLvfCyNN8Ki/HgHvIdu84aTSq3t+pLpt7h2DdRtSz5E0W/MWIQ
+	4Oj08FR68azIZ0c0U87uPEsSxIhaVkAB1HJpBhVAWB1SUd2pHEtAAcLIrA2vngJdRnGh/Bor6Ul
+	rN4QduPR0tjJ/eKSVMYJ4FTZmpiCu296SSvrhH2oYRX3ud+mkkn+nLbRCc199zfw2vsq9H8/xip
+	qzASDMQyUnxeZVQuhkMpD3E3p2CDFkYGOQGk+zLWuWICKa3fQht1xZC9EB0NZe2wBeXpl/XYCkj
+	eHJ2szCvW7dE+7t+WO0uP5dwEY6no0y84zcSph4kAXxVhw+uwG2bTgQy45v2GW6RWySOZxaCVfG
+	RbpL6av5zrNR5MZtKU2w5Tu4XVBUAwWXZLh8jKsJe+n7jQTdA2/i2nqIRwn0thgKxGyvqNkyI+S
+	0xqdj/bSx3Q4CWrHgbUKqy05XJfOqYOzy/IZhG/kT3LdzeF4zfYAy0tQDSxkL0P7FJou6arGinI
+	V/hVn1uzqEgFt8C3225Vdxa8lqFn3Jx4+V/0eI70h9XfeaffGF+Nitd6pSMeMj1x2VUI0qL4hs6
+	Bvhy0+zyGx7EOM41rtLd+BpEiBAxk8k=
+X-Received: by 2002:a17:90b:3d45:b0:3b3:c04e:4b74 with SMTP id 98e67ed59e1d1-3b5e0653c21mr1917719a91.15.1796394224071;
+        Fri, 04 Dec 2026 06:23:44 -0800 (PST)
 Received: from duge-G3-3500.lan ([138.199.21.246])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5dfeb6e33sm1698969a91.3.2026.12.04.06.23.27
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5dfeb6e33sm1698969a91.3.2026.12.04.06.23.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 06:23:34 -0800 (PST)
+        Fri, 04 Dec 2026 06:23:43 -0800 (PST)
 From: Jiayu Du <duge1256@gmail.com>
 To: daniel.lezcano@kernel.org,
 	rafael@kernel.org
@@ -105,9 +105,9 @@ Cc: rui.zhang@intel.com,
 	aurelien@aurel32.net,
 	srini@kernel.org,
 	Jiayu Du <duge1256@gmail.com>
-Subject: [RFC PATCH 1/3] dt-bindings: thermal: Add SpacemiT K3 temperature sensor
-Date: Fri,  4 Dec 2026 22:23:10 +0800
-Message-ID: <20261204142313.137015-2-duge1256@gmail.com>
+Subject: [RFC PATCH 2/3] thermal/drivers/spacemit/k3: Add temperature sensor support
+Date: Fri,  4 Dec 2026 22:23:11 +0800
+Message-ID: <20261204142313.137015-3-duge1256@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261204142313.137015-1-duge1256@gmail.com>
 References: <20261204142313.137015-1-duge1256@gmail.com>
@@ -122,120 +122,296 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Describe the K3 on-die temperature sensor controller, its seven sensor
-channels, two clocks, reset and NVMEM voltage reference calibration cells.
+Add temperature readings for the seven on-die sensors in the K3 SoC
+through the thermal and hwmon interfaces.
+
+Serialize channel selection and reads of the shared data register, waiting
+for the sample to settle after each selection. Convert the 12-bit sample
+to millidegrees Celsius and use polling for temperature updates.
+
+Read voltage reference calibration through NVMEM, using the backup cell
+if the primary value is below 8, or 0xd8 if both values are below 8.
 
 Signed-off-by: Jiayu Du <duge1256@gmail.com>
 ---
- .../bindings/thermal/spacemit,k3-tsensor.yaml | 82 +++++++++++++++++++
- MAINTAINERS                                   |  5 ++
- 2 files changed, 87 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/thermal/spacemit,k3-tsensor.yaml
+ MAINTAINERS                           |   1 +
+ drivers/thermal/spacemit/Kconfig      |  11 ++
+ drivers/thermal/spacemit/Makefile     |   1 +
+ drivers/thermal/spacemit/k3_tsensor.c | 224 ++++++++++++++++++++++++++
+ 4 files changed, 237 insertions(+)
+ create mode 100644 drivers/thermal/spacemit/k3_tsensor.c
 
-diff --git a/Documentation/devicetree/bindings/thermal/spacemit,k3-tsensor.yaml b/Documentation/devicetree/bindings/thermal/spacemit,k3-tsensor.yaml
-new file mode 100644
-index 000000000000..9eb72512bdd6
---- /dev/null
-+++ b/Documentation/devicetree/bindings/thermal/spacemit,k3-tsensor.yaml
-@@ -0,0 +1,82 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/thermal/spacemit,k3-tsensor.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: SpacemiT K3 Thermal Sensor
-+
-+maintainers:
-+  - Jiayu Du <duge1256@gmail.com>
-+
-+$ref: thermal-sensor.yaml#
-+
-+properties:
-+  compatible:
-+    const: spacemit,k3-tsensor
-+
-+  reg:
-+    maxItems: 1
-+
-+  clocks:
-+    items:
-+      - description: Core clock
-+      - description: Bus clock
-+
-+  clock-names:
-+    items:
-+      - const: core
-+      - const: bus
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  resets:
-+    maxItems: 1
-+
-+  nvmem-cells:
-+    items:
-+      - description: Primary voltage reference calibration
-+      - description: Backup voltage reference calibration
-+
-+  nvmem-cell-names:
-+    items:
-+      - const: soc_rtemp_trim
-+      - const: soc_rtemp_trim1
-+
-+  "#thermal-sensor-cells":
-+    const: 1
-+    description:
-+      Sensor ID, 0 for SoC, 2 for VPU, 3 for GPU and 4-7 for CPU clusters.
-+      ID 1 is unused.
-+
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - clock-names
-+  - interrupts
-+  - resets
-+  - nvmem-cells
-+  - nvmem-cell-names
-+  - "#thermal-sensor-cells"
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/clock/spacemit,k3-clocks.h>
-+    #include <dt-bindings/reset/spacemit,k3-resets.h>
-+
-+    thermal@d4018000 {
-+        compatible = "spacemit,k3-tsensor";
-+        reg = <0xd4018000 0x100>;
-+        clocks = <&syscon_apbc CLK_APBC_TSEN>,
-+                 <&syscon_apbc CLK_APBC_TSEN_BUS>;
-+        clock-names = "core", "bus";
-+        interrupts = <61>;
-+        resets = <&syscon_apbc RESET_APBC_TSEN>;
-+        nvmem-cells = <&soc_rtemp_trim>, <&soc_rtemp_trim1>;
-+        nvmem-cell-names = "soc_rtemp_trim", "soc_rtemp_trim1";
-+        #thermal-sensor-cells = <1>;
-+    };
 diff --git a/MAINTAINERS b/MAINTAINERS
-index e0af83ecee37..b852a90873a0 100644
+index b852a90873a0..d21b0bd475b0 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -26531,6 +26531,11 @@ S:	Maintained
- F:	Documentation/devicetree/bindings/nvmem/spacemit,k3-efuse.yaml
- F:	drivers/nvmem/spacemit-k3-efuse.c
+@@ -26535,6 +26535,7 @@ SPACEMIT K3 THERMAL DRIVER
+ M:	Jiayu Du <duge1256@gmail.com>
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/thermal/spacemit,k3-tsensor.yaml
++F:	drivers/thermal/spacemit/k3_tsensor.c
  
-+SPACEMIT K3 THERMAL DRIVER
-+M:	Jiayu Du <duge1256@gmail.com>
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/thermal/spacemit,k3-tsensor.yaml
-+
  SPACEMIT RESET CONTROLLER DRIVER
  M:	Guodong Xu <docular.xu@gmail.com>
- L:	linux-riscv@lists.infradead.org
+diff --git a/drivers/thermal/spacemit/Kconfig b/drivers/thermal/spacemit/Kconfig
+index de7b5ece5af2..00b19029916c 100644
+--- a/drivers/thermal/spacemit/Kconfig
++++ b/drivers/thermal/spacemit/Kconfig
+@@ -16,4 +16,15 @@ config SPACEMIT_K1_TSENSOR
+ 	  Say Y here if you want to enable thermal monitoring on SpacemiT K1.
+ 	  If compiled as a module, it will be called k1_tsensor.
+ 
++config SPACEMIT_K3_TSENSOR
++	tristate "SpacemiT K3 thermal sensor driver"
++	depends on THERMAL_OF && NVMEM
++	help
++	  Support the multiplexed on-die temperature sensors on SpacemiT K3.
++	  This driver reads calibration data through NVMEM and provides
++	  temperature readings using polling thermal zones. Hardware threshold
++	  interrupts are not supported.
++
++	  If compiled as a module, it will be called k3_tsensor.
++
+ endmenu
+diff --git a/drivers/thermal/spacemit/Makefile b/drivers/thermal/spacemit/Makefile
+index 82b30741e4ec..8ea3b3a6a96a 100644
+--- a/drivers/thermal/spacemit/Makefile
++++ b/drivers/thermal/spacemit/Makefile
+@@ -1,3 +1,4 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ 
+ obj-$(CONFIG_SPACEMIT_K1_TSENSOR)	+= k1_tsensor.o
++obj-$(CONFIG_SPACEMIT_K3_TSENSOR)	+= k3_tsensor.o
+diff --git a/drivers/thermal/spacemit/k3_tsensor.c b/drivers/thermal/spacemit/k3_tsensor.c
+new file mode 100644
+index 000000000000..59bfb07a10a4
+--- /dev/null
++++ b/drivers/thermal/spacemit/k3_tsensor.c
+@@ -0,0 +1,224 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Thermal sensor driver for SpacemiT K3 SoC
++ *
++ * Copyright (C) 2026 Jiayu Du <duge1256@gmail.com>
++ */
++#include <linux/bitfield.h>
++#include <linux/clk.h>
++#include <linux/delay.h>
++#include <linux/err.h>
++#include <linux/io.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/nvmem-consumer.h>
++#include <linux/of.h>
++#include <linux/platform_device.h>
++#include <linux/reset.h>
++#include <linux/slab.h>
++#include <linux/thermal.h>
++
++#include "../thermal_hwmon.h"
++
++#define K3_TSENSOR_CFG_REG		0x00
++#define K3_TSENSOR_CFG_ENABLE		BIT(0)
++#define K3_TSENSOR_CFG_DIV		GENMASK(3, 2)
++#define K3_TSENSOR_CFG_DIV_4		0
++#define K3_TSENSOR_CFG_VREF		GENMASK(14, 7)
++
++#define K3_TSENSOR_SELECT_REG		0x04
++#define K3_TSENSOR_INT_EN_REG		0x08
++#define K3_TSENSOR_INT_CLR_REG		0x10
++#define K3_TSENSOR_INT_MASK_ALL		GENMASK(31, 0)
++
++#define K3_TSENSOR_DATA_REG		0x18
++#define K3_TSENSOR_DATA_MASK		GENMASK(11, 0)
++
++#define MAX_SENSOR_NUMBER		8
++#define K3_TSENSOR_UNUSED_CHANNEL	1
++#define K3_TSENSOR_SETTLE_MIN_US	1000
++#define K3_TSENSOR_SETTLE_MAX_US	2000
++#define TEMPERATURE_OFFSET_C		274
++#define TEMP_RAW_PER_C			8
++#define CALIB_VREF_MIN			8
++#define CALIB_VREF_DEFAULT		0xd8
++
++struct k3_tsensor_channel {
++	struct k3_tsensor *ts;
++	int id;
++};
++
++struct k3_tsensor {
++	void __iomem *base;
++	/* Protects channel selection and sample reads. */
++	struct mutex lock;
++	struct k3_tsensor_channel ch[MAX_SENSOR_NUMBER];
++};
++
++static int k3_tsensor_read_calibration(struct device *dev, u8 *trim)
++{
++	u32 val;
++	int ret;
++
++	ret = nvmem_cell_read_variable_le_u32(dev, "soc_rtemp_trim", &val);
++	if (ret)
++		return ret;
++
++	if (val < CALIB_VREF_MIN) {
++		ret = nvmem_cell_read_variable_le_u32(dev, "soc_rtemp_trim1", &val);
++		if (ret)
++			return ret;
++	}
++
++	if (val < CALIB_VREF_MIN) {
++		val = CALIB_VREF_DEFAULT;
++		dev_warn(dev, "Using default temperature calibration\n");
++	}
++
++	*trim = val;
++
++	return 0;
++}
++
++static void k3_tsensor_init(struct k3_tsensor *ts, u8 trim)
++{
++	u32 val;
++
++	writel(K3_TSENSOR_INT_MASK_ALL, ts->base + K3_TSENSOR_INT_EN_REG);
++	writel(K3_TSENSOR_INT_MASK_ALL, ts->base + K3_TSENSOR_INT_CLR_REG);
++
++	val = readl(ts->base + K3_TSENSOR_CFG_REG);
++	val &= ~(K3_TSENSOR_CFG_ENABLE | K3_TSENSOR_CFG_DIV | K3_TSENSOR_CFG_VREF);
++	val |= FIELD_PREP(K3_TSENSOR_CFG_DIV, K3_TSENSOR_CFG_DIV_4) |
++	       FIELD_PREP(K3_TSENSOR_CFG_VREF, trim);
++	writel(val, ts->base + K3_TSENSOR_CFG_REG);
++
++	val |= K3_TSENSOR_CFG_ENABLE;
++	writel(val, ts->base + K3_TSENSOR_CFG_REG);
++}
++
++static int k3_tsensor_get_temp(struct thermal_zone_device *tz, int *temp)
++{
++	struct k3_tsensor_channel *ch = thermal_zone_device_priv(tz);
++	struct k3_tsensor *ts = ch->ts;
++	u32 val;
++
++	mutex_lock(&ts->lock);
++	writel(ch->id, ts->base + K3_TSENSOR_SELECT_REG);
++	usleep_range(K3_TSENSOR_SETTLE_MIN_US, K3_TSENSOR_SETTLE_MAX_US);
++	val = readl(ts->base + K3_TSENSOR_DATA_REG);
++	mutex_unlock(&ts->lock);
++
++	*temp = FIELD_GET(K3_TSENSOR_DATA_MASK, val);
++	*temp *= 1000;
++	*temp /= TEMP_RAW_PER_C;
++	*temp -= TEMPERATURE_OFFSET_C * 1000;
++
++	return 0;
++}
++
++static const struct thermal_zone_device_ops k3_tsensor_ops = {
++	.get_temp = k3_tsensor_get_temp,
++};
++
++static void k3_tsensor_shutdown(struct k3_tsensor *ts)
++{
++	u32 val;
++
++	writel(K3_TSENSOR_INT_MASK_ALL, ts->base + K3_TSENSOR_INT_EN_REG);
++
++	val = readl(ts->base + K3_TSENSOR_CFG_REG);
++	val &= ~K3_TSENSOR_CFG_ENABLE;
++	writel(val, ts->base + K3_TSENSOR_CFG_REG);
++}
++
++static void k3_tsensor_shutdown_action(void *data)
++{
++	k3_tsensor_shutdown(data);
++}
++
++static int k3_tsensor_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct k3_tsensor *ts;
++	struct reset_control *reset;
++	struct thermal_zone_device *tzd;
++	struct clk *clk;
++	u8 trim;
++	int i, ret;
++
++	ts = devm_kzalloc(dev, sizeof(*ts), GFP_KERNEL);
++	if (!ts)
++		return -ENOMEM;
++
++	ts->base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(ts->base))
++		return PTR_ERR(ts->base);
++
++	ret = k3_tsensor_read_calibration(dev, &trim);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to read calibration\n");
++
++	ret = devm_mutex_init(dev, &ts->lock);
++	if (ret)
++		return ret;
++
++	reset = devm_reset_control_get_exclusive_deasserted(dev, NULL);
++	if (IS_ERR(reset))
++		return dev_err_probe(dev, PTR_ERR(reset), "Failed to get/deassert reset control\n");
++
++	clk = devm_clk_get_enabled(dev, "core");
++	if (IS_ERR(clk))
++		return dev_err_probe(dev, PTR_ERR(clk), "Failed to get core clock\n");
++
++	clk = devm_clk_get_enabled(dev, "bus");
++	if (IS_ERR(clk))
++		return dev_err_probe(dev, PTR_ERR(clk), "Failed to get bus clock\n");
++
++	k3_tsensor_init(ts, trim);
++
++	/* Unregister polling zones before stopping sampling */
++	ret = devm_add_action_or_reset(dev, k3_tsensor_shutdown_action, ts);
++	if (ret)
++		return ret;
++
++	for (i = 0; i < MAX_SENSOR_NUMBER; ++i) {
++		if (i == K3_TSENSOR_UNUSED_CHANNEL)
++			continue;
++
++		ts->ch[i].id = i;
++		ts->ch[i].ts = ts;
++		tzd = devm_thermal_of_zone_register(dev, i, ts->ch + i, &k3_tsensor_ops);
++		if (IS_ERR(tzd)) {
++			ret = PTR_ERR(tzd);
++			if (ret == -ENODEV)
++				continue;
++
++			return ret;
++		}
++
++		devm_thermal_add_hwmon_sysfs(dev, tzd);
++	}
++
++	return 0;
++}
++
++static const struct of_device_id k3_tsensor_dt_ids[] = {
++	{ .compatible = "spacemit,k3-tsensor" },
++	{ }
++};
++
++MODULE_DEVICE_TABLE(of, k3_tsensor_dt_ids);
++
++static struct platform_driver k3_tsensor_driver = {
++	.driver = {
++		.name		= "k3_tsensor",
++		.of_match_table = k3_tsensor_dt_ids,
++	},
++	.probe	= k3_tsensor_probe,
++};
++module_platform_driver(k3_tsensor_driver);
++
++MODULE_DESCRIPTION("SpacemiT K3 Thermal Sensor Driver");
++MODULE_AUTHOR("Jiayu Du <duge1256@gmail.com>");
++MODULE_LICENSE("GPL");
 -- 
 2.43.0
 
