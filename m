@@ -1,108 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394052;
-	b=mS20Ee2CGLdISPpIG/zorafhsvRIpEPY5LfuoDzmC1djedHaudEQxqEErc/OphJm+UN3
-	 McRVH7V6F2nOsFpiUJhKCTHZcQeM422zodP5ca5zNEsg8fOsQ+LDqNx85SjRNyO1EKxSW
-	 DlQRgwrN+davWSh+oBpdZK6b68ZnRV7mi6idledPFewMVSFcUqF+RvVBbzGrnz4LuKFRV
-	 NS+nWFO91zIsxG6sVdYUNMoJ3drtFRBPyc6pECjdCxFSM/OaOBnjiOfoz7+zYXO6Tnv1J
-	 xxRO+UkIf5F5N2hOGFL7l5SbZ8fGMmGyR0HA0iOQQgPPKZXtFLYTgN8H3IBpAOaALFA==
+	t=1796394208;
+	b=Fjs4qByabFs7y4ehiZ4Nf8ZFzafM6eXsGFhUw6hHUY0h99onExGJUUb/fJROyy5OfP6d
+	 pM9rHTO3N8LVLiomwDio2chKrwksEHDqD34xO1xzmWlkLOD9T8NIR9W+k0zO7rq/+jAVd
+	 Dg0Cw1uGHBQqd6a35UrysQfJStsLWUdw29aH5KbdSuf7Fp4qVvYp6S7FEizaJV2Do038H
+	 OpN+HQicO6esEYXo6aJjocJn5uS+cQYgxC9WUTC9rUmp0gyL8z2J9gJ0hUb9Aa4+BYWLJ
+	 L91KeyCNhC25HzfGq2nP3wqXhXd7ShyEpjJ082f2ePmOhs6aByog/AKPTIVX1SyPLhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394052;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=JL7sWXJT873QcVBipmdv6cdiThbZD0ftyT57WAbJhuE=;
-	b=LOOP9yaprYMWv6YPFv4fi+D4U3nRCwHHLNhGaeYz8w0aKc3k0HvaVrU7TJeJEw9p/Uju
-	 jERn5Mo471mi/lp5M1R60+DNu6MkDO2Sib9pHJC9kwMUt0c7UEmuoqj5b9MgAKHDEfXkY
-	 79ilv+7U8COYrX5MDX38DNoXP3EjrQn4pwAb1cyqaWl4L9YB+wcOdBt1LmRNUOVh5JsGh
-	 YbcUePJCwZBNW9vd85Z7dIzKMIloNFMuNLVzD9mpCTlarlkeHnDalNkxGAihVY5LTMm03
-	 r9t4E74IKJQMRIe3hK2ySgYJpCsfTNnAsv9c1MtSuObLfnuVCEheofi32gBt8WnShIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394208;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kW0CCa2N8r1womBNpVEzxGc8jEcZJARh8+J1RKwkTbE=;
+	b=BllkmLfIUA6OPw+OeBUp+IiybSocWzbQNBfT3A40yQRhc/S0VJBysjpKctC1bB8Eby7O
+	 0tqGXIyFBn36XtXU3pz+8MVri65/Gvxgx2+HNuVbqzlJDSIOE7mQs40XSxGRgxivx0m8D
+	 QhhoRWhDgqW8LGIHxQnd8af5ld9mDwwEkixBhmbW1PDj9Fi/AK4xsNM7mn1oVmsQMQxbr
+	 k9NzlNfvj34+rhiC4CfmGyYmcNxc5K3pAh6cuDhyLEqPHBf0vFW2b0vJ+yz3UhReN57Mo
+	 hirHlwVA09lSc8Yhq+guPnTiUWSEIi5XQR5HBZ5g3SOKZaxlJ6WP2K2hK/Xb+sw+fgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HjQy1MH8;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ojQMih4H;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E91EE606A322;
-	Fri,  4 Dec 2026 14:20:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E91EE606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C7A2606A32D
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 14:23:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C7A2606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HjQy1MH8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796394052; x=1827930052;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=lh3B1iibBHPzYsrqFutq/21LsPvBtcF13QL+Utm+kts=;
-  b=HjQy1MH8A5S0TTD/Y85qnkSi1fpqzdChU9CV6FPonciHE4CTBc6nyOQW
-   09DC35aLWn7YTaZHFtnKYzs1uARF6FmQvy2CmplPbdBUymwqKp/mKCKef
-   0pMtQTo2rATZo1tcCHYW9EU9XfKf8pRlyL1o7wzUKDTA/MP1R9UaZqb6w
-   Napob6pVkhNtfac1KMrPhSo9uNrgV9VA/lWDezXXx0r14GZDb/W2QD559
-   A0CRbGI3D/5VnnVHZMeoJKpKVw2qTelx+V2pZHwqeG42aGqgV3N9Zzt6D
-   Bo+fV2iJTN3SkynPDcgbUIeghRCuLuXBLwwi3ClPziNq4pzQvZXkL5vSU
-   w==;
-X-CSE-ConnectionGUID: ANZYQxAPTxe9TBgjknrAFg==
-X-CSE-MsgGUID: f+aBv5D1SvSy3Ugs+wyPSw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="14837"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14837"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:20:51 -0800
-X-CSE-ConnectionGUID: BIMPdcfuQ8Oq0e1tID6lWg==
-X-CSE-MsgGUID: BtclBQlFR2eognQf0Ykkxg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14402566"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:20:40 -0800
-Date: Fri, 4 Dec 2026 16:20:38 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
-	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
-	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
-	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
-	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-Subject: Re: [PATCH 00/14] Add macsmc support for Intel Macs, replacing
- applesmc
-Message-ID: <axLMNkKCA0QgPuH4@ashevche-desk.local>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ojQMih4H
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b421e8d111so640883a91.3
+        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 06:23:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796394207; x=1796999007; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kW0CCa2N8r1womBNpVEzxGc8jEcZJARh8+J1RKwkTbE=;
+        b=ojQMih4HLEVptcEFvvxkW8GhRwOMIHFHeceuMw5yGJbQX4qF9zRE8vWO8d8gE5V6d8
+         1GGW6iUh4ULdp6HibYYwcwli8oyJXV9nNJk81bDM2wpIa7qEn/aoop/jup/dvJ3iQyJP
+         ZmxOXey7g9BOaI8sZJAlodUj6DD1407DUuATu73x3epUqVCmv5WF0Lhpcad0pGkvL/7N
+         X4jedUfI+xAzdBYxya40nXCNpqD1ZV9AI5SO66KM7BnjzsElrVl6XfrH0mD7qEnwfBPf
+         VCEX3oKIF+pQE3yio1mUcjwWchTbw8kaVKFv2RSTD0vOhQ+adkRrK3JFpX7eqcmbC26m
+         zreg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796394207; x=1796999007;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kW0CCa2N8r1womBNpVEzxGc8jEcZJARh8+J1RKwkTbE=;
+        b=WHeAWRGpHZnmm/k2/vLOViZFvqjSL+kykSV3eKcmT3ELFLH00LViNTqlTU6aNMFcOH
+         nfBFVx53KgULZFdthxVNZUbV3Xf7gKemr7uZi715/8gtTDFfoZS0d9mU4JBlIFN1cRkU
+         Jv+o90XFj72W2ySVtqhn0cIEZBuGYuM2yoOfbFQoVEUt2jAkc8XcvtXS/5xVwyWH71CU
+         GzEWbDPkswEo1JLSpe1F0Y/gvcnKHyayW2yANbX3212SPPfVqlO+2BoEZwW52aQpP2rc
+         vlv1i3Yvrtr+9TYgPfxipbpbMhwT7COlmcLcZj4vkCFe+/dIHIz2PLDBzILQHrA89xJ1
+         hJVA==
+X-Forwarded-Encrypted: i=1; AL+hErFcRmHeinglDuzTkhj9I8rSQJeKp0Rx3BK4AmF9uhgI4ag/aCngPs2eq2cKcDNPbEP2Rxj/ipL9LA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFWXTGTzQ8aQ0kC/ybweqXeFxcs6gmiVzmILsokU9eQLKe2gTWA
+	ABHVgnP4GQ3ok/IQ+gI14gCFdpYZ1Bv+TApPTXjx3D8O1MgoqomdoeU2
+X-Gm-Gg: AZFdTZchePsGIEybDxXOnLyQExerLwF1uyeoEzGfj157yCZ5wM9NeFsp4Frw6+YSuND
+	K0Oev8E+8svl4ihlEYtb4gK+4r3FJif0VTy5Ag4fFZYRwAWf1QEWlSm/WcdapUOet+wtQOzweGl
+	0EVuvGrdSZ4Lj8rmKzsj3K8vh9BEMP/AOwa+OD3E/Iehpj+ZE193Q+r9jcRriWc9Hurjw9uO3Qy
+	4zErqIO4rMIDBH+nNS8jQcwA+kNtWrgjJ5F8lC4WJgb6UVwFVKBYSFL3JKdOzHe863jhoBtd8w8
+	PSnIr6CdniwkaMWUEyxRLHVKbfwYS+qPHu1UhTzjhDHZykOvfTxR4pZpqyPMdbmsNfZVLktXxGz
+	ImsI7Ddmvq6k26zZRWE6Exo31eYDog1TydIgtWBgbEDYm5BxAX9rJi/jgSOPa9SomBxXjM9eHLe
+	hIT4tZa88Q5YU5xjJPvynQTs+fMOaVhmG2WJnstqYWBm0ghL132F2FEJBOMflBeKbGmli4HIGlY
+	ILhnTQjeJD8PMAFSeizFJrVoU15uIgEm8z7iwWcZPOi0WcTYoKRB+1v7oeh4EOhnkC6Hih4OR0V
+	bBeIx8nEPKIEVG+kQ9Eo4h0sex+v94Az
+X-Received: by 2002:a17:90b:2b8f:b0:3b5:67cd:80a7 with SMTP id 98e67ed59e1d1-3b5e0653b5fmr1771805a91.17.1796394207101;
+        Fri, 04 Dec 2026 06:23:27 -0800 (PST)
+Received: from duge-G3-3500.lan ([138.199.21.246])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5dfeb6e33sm1698969a91.3.2026.12.04.06.23.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 06:23:26 -0800 (PST)
+From: Jiayu Du <duge1256@gmail.com>
+To: daniel.lezcano@kernel.org,
+	rafael@kernel.org
+Cc: rui.zhang@intel.com,
+	lukasz.luba@arm.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	dlan@kernel.org,
+	troy.mitchell@linux.spacemit.com,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	p.zabel@pengutronix.de,
+	me@ziyao.cc,
+	linux.amoon@gmail.com,
+	shuwei.wu@mailbox.org,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	spacemit@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	ipedrosa@redhat.com,
+	aurelien@aurel32.net,
+	srini@kernel.org,
+	Jiayu Du <duge1256@gmail.com>
+Subject: [RFC PATCH 0/3] Add polling temperature monitoring for SpacemiT K3
+Date: Fri,  4 Dec 2026 22:23:09 +0800
+Message-ID: <20261204142313.137015-1-duge1256@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -112,55 +117,55 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 08:12:40AM -0500, Atharva Tiwari wrote:
-> applesmc is very old, and all of its code is lumped into one
-> driver. Fan control, sensors, the light sensor, the motion
-> sensor and the keyboard backlight in a single file
-> with its own way of talking to the SMC. It is hard to extend
-> and to support new machines.
-> 
-> This series adds Intel Mac support to the macsmc drivers that
-> were written for Apple Silicon (the Asahi implementation).
-> The SMC works the same way on both platforms, so we share a
-> lot of code with Asahi. Only the way of talking to the SMC
-> differs.
-> 
-> To make that work, patch 1 splits the macsmc driver into a
-> common core and a backend. The existing RTKit code moves into
-> its own backend. Patch 2 adds an ACPI backend for Intel Macs
-> with I/O port, MMIO and interrupt support. After that, each
-> function gets its own small driver using the standard kernel
-> interfaces (hwmon, IIO, LEDs, power supply, RTC, watchdog),
-> instead of one large driver doing everything.
-> 
-> On Intel Macs these drivers replace applesmc (hwmon, light
-> sensor, motion sensor and keyboard backlight) and acpi-sbs
-> (battery and adapter). They are mutually exclusive with the
-> drivers they replace, so only one is used at a time.
-> 
-> The series is organised as follows:
-> 
->   1      Split macsmc into a core and backends
->   2      ACPI backend for Intel Macs
->   3-6    New drivers: watchdog, IIO light and accelerometer,
->          keyboard backlight LED
->   7-9    RTC support for T2 Macs, a T2 detection flag, and
->          disabling the broken ACPI RTCs
->   10-11  Power supply support, replacing acpi-sbs
->   12-13  hwmon support for Intel Macs
->   14     ioctl for userspace access to SMC keys
+This series adds polling temperature monitoring for the SpacemiT K3 SoC.
+It exposes seven on-die sensors for the SoC, VPU, GPU and four CPU
+clusters through the thermal and hwmon interfaces. It does not add
+thermal trips, cooling maps or interrupt-driven updates.
 
-This AI slop needs a lot more *human* work. Take your time, polish
-the output. This series anyways missed v7.5.
+This series depends on the K3 eFuse v4 series [1], which provides the
+NVMEM driver and the primary and backup voltage reference calibration
+cells.
 
+Tested on a SpacemiT K3 COM260 Kit after a cold boot. All seven channels
+reported temperatures through both the thermal and hwmon interfaces.
+The test kernel also included the separate SoC information patches,
+which are not required by this series.
+
+TSEN CFG bits 25/26 still need clarification. After enabling the sensors,
+the downstream driver [2] sets both bits, reads back CFG, clears both
+bits and reads it back again. This RFC leaves those bits unchanged.
+I have asked SpacemiT what these bits control, whether this sequence is
+required, and whether there are any timing or readback requirements.
+I am waiting for their reply.
+
+Feedback on the initialization sequence and testing on other K3 boards,
+including the Pico-ITX, would be welcome.
+
+[1] https://lore.kernel.org/all/20261129144250.3212056-1-duge1256@gmail.com/
+[2] https://github.com/spacemit-com/linux-6.18/blob/k3-br-v1.0.y/drivers/thermal/k3-thermal.c#L242-L251
+
+Jiayu Du (3):
+  dt-bindings: thermal: Add SpacemiT K3 temperature sensor
+  thermal/drivers/spacemit/k3: Add temperature sensor support
+  riscv: dts: spacemit: Describe K3 temperature monitoring
+
+ .../bindings/thermal/spacemit,k3-tsensor.yaml |  82 +++++++
+ MAINTAINERS                                   |   6 +
+ arch/riscv/boot/dts/spacemit/k3.dtsi          |  51 ++++
+ drivers/thermal/spacemit/Kconfig              |  11 +
+ drivers/thermal/spacemit/Makefile             |   1 +
+ drivers/thermal/spacemit/k3_tsensor.c         | 224 ++++++++++++++++++
+ 6 files changed, 375 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/thermal/spacemit,k3-tsensor.yaml
+ create mode 100644 drivers/thermal/spacemit/k3_tsensor.c
+
+
+base-commit: d6bcfc94eb4da6e089c5473970cd96727292fd97
+prerequisite-patch-id: 46efc135593cf02c0fe0e4ecee64414c6a0bf4ae
+prerequisite-patch-id: 90781adce6b9f5e27c5460e3e49b0fa28455fcd9
+prerequisite-patch-id: 54588ceef7a5671170d430e464d41ea2cb1cca01
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.43.0
 
