@@ -1,67 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393237;
-	b=AvXakmZa2iWD7UB02lNpSsYj6W3FsYHv9zsB1iuQ6ZbztZkZu9YsncVhJIN36sFPa4x8
-	 MpatUildQ6JpYCf8oYpbonY9ZZPjeFDaDJpccoA0JJ6qBvxrcEasXwMjqrd8Hb/T3G5LX
-	 eGAazWx/4YrUNKTbBSknxFpmQJc2DsgNhNysrwy3PR71r8Ai+uJNv721bmPZZwwaZS8S3
-	 MWCOKwfhUD1pM0mRot2knOfAox/HtqxvYv6F2j7MREJJX50nJ6VskyLWkI3+OqL1G3bjg
-	 BxfWorRYocimnfmszWrpfYe1u1vjh0C2S5qU0hRMcSBFovsUcNDbJhLsaUc6k8Rz1/A==
+	t=1796393334;
+	b=TKGjeJ4sRfFJt+nawoYvA7NcgOGPmDWY79uXWWUJmkPmS9tE71mT5Jxo6K8FI6e173ix
+	 sxkbG9ZoTVD7imYfER7deQg/xQ3BqrH5u7NmHqWLgPc7BCvmRLxKdUg7UBzVGls2Ka3nh
+	 wbDwlV2KM+Cd582qcdJ4of7rcfS1939Z9FJHpq3QRKzYL+UH68McXhulFZ/38a+iZwQ+2
+	 9xUOgX6JoyoiNIJRRUEJErE9Jb21wNWPifQBJdXTzVMrZyu0h54R8jTANT7TcZwq2ou5f
+	 ORFTpjlT0gCTGvgSv+uN6yz7hYnPpX75n7imgvtVKV443xzLSKbnK+Re9eNYQJWXFHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393334;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=HtngpH+4ON0vBVyAThZ/0S6Ez8lPJkSd9io1n1tF4Zk=;
-	b=UoKYMfEPmEYxaUYuyPnRUDrmZgrNiGzNdvfsM7/NX2Ex9YXT+wZmwlTyCqxyCpbCv7r5
-	 aIaSga2rBBtoajTCYor5PdBKOl1C5l54f+vfoZssKSePTXPVCR+HoajwKPoR8CB6vHeKR
-	 QnbXRFViLCbs0lRQiCkYGWaTe0P9WDROCmdOY/2/H74tXCQs9rJgGDfcVcc+cmaPBEDBi
-	 dba3tpvUDil5jdmm52huOCGrlIRoeQrAJX8QxV/tjoKnpdq9MLsHsjmwxfSvd8lJeE4UZ
-	 1tsXAgxnw9oCZW2VVOXWxnbXPGE4LPCHGzHZRTEluIXOkGVOvsg3EfnZQUUXj/tsrTg==
+	bh=r7cwGppaxeo1rdaYwvFvELbgmmVIG8cWFD6hZ0J/0bw=;
+	b=fM0frrQ9236ktnyePOcEzxiyCV+DyZUgNQ3jGQ47aFKMZ8qER20yn0nB8hJ03eLnUlfS
+	 ZiAKOaa1D5xOia9xyiwXkcNuHxijYVQtDn4Y3Cp14XqfmG+T2vnTqS4OYOxwoqUt3fy/7
+	 QBPp/8lalHwiIMK7XOGxtmuzly+h5b0YF2dI2bh13SKpWM1E/UuNiqwirhs/ge70gmmsD
+	 pYPpg3yuDmNGWhaVNwXIwXNMAllPLpx4SddZkiC3Kv/RhCmp9QV/4q+q9QFYhd/axXBHl
+	 c+CsIAc/ghZHAdBFjp93pEZkjRnpp8IyNt1ixYxzKJqSc1Hwo1+7E69iyVzJLAwZrMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eIklsWmP;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JnfBJzLh;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66222606A322;
-	Fri,  4 Dec 2026 14:07:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66222606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BC15606A32C;
+	Fri,  4 Dec 2026 14:08:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BC15606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eIklsWmP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JnfBJzLh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796393236; x=1827929236;
+  t=1796393334; x=1827929334;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=pyRU5RqF4g1Fim/C5ESG7IfBrMRcpOUNmNwRBKgEszA=;
-  b=eIklsWmPqFE1zKfELRLTZNHQd/wsyhYheXNZ8OatHy9vW687K+nCBa56
-   MDuTpYCYNsrKQuPzqA8MSCZdFQdg7y1WLLlrXL94TfY7JJ9XmkULKoRzX
-   407Ep9ExFnYnKzHd7yLgeRjsTIeILap28TSwil7U2ZCOnOsYaFR0e9LJs
-   DUSzGTBGoE4kiF+qgnTqa2LpVQEpOSoof/dAvvNl7rV1tN1CIY78V2W2t
-   y2nXb5D+41Xzt5tmWzvpGeLm250sUjA9aGf7v/sBN7c1NU2TB7m02xFB8
-   9MrHQS84uN2B2GQJdsKD6RBH6yTtyMigi4972KOA/NizEJrYevc802UDb
+  bh=r7cwGppaxeo1rdaYwvFvELbgmmVIG8cWFD6hZ0J/0bw=;
+  b=JnfBJzLhhhP7i02OIhSgJH9eUDff6Qu0vGBDHA2XUyvpNMrY7DiyNLGU
+   9fL5QZNMB/b8HEmABqwMLPcbrh0rvW9V4FdAdRTj8QPysZZCQobqVbMWA
+   hXnALNQO2QENkeZB2tMPpYrtZzVjFNxFQeXHCeom/R31pWjs9tnzhVPLe
+   3F13r27u05A9ByGt/oVpuaNEkf9u6D7pyDHwgRdbGVypRdpqJzoJULHI6
+   jTL2bF+7hmgjhxLkwxuXC3ELMo4+BQaYilBQ2uWAUQ+ki7gNgVnFCn8D4
+   gcpId8SId3txkIhs9cYqWuu0qVVpbleqdoSPXADSzOBJebNBTQdZZbaCP
    Q==;
-X-CSE-ConnectionGUID: 9bRiiGs4T3yOZ2kUIyUsrA==
-X-CSE-MsgGUID: tOtcyAX/QwuqtajXVklYtA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="14518"
+X-CSE-ConnectionGUID: 4tes68IxSQqA2m5fOJwPxw==
+X-CSE-MsgGUID: eKWVT9zpT9mIkAe9h7iIZg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5392820"
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14518"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:07:15 -0800
-X-CSE-ConnectionGUID: gkCGnvNeRX2X7Y+3/aSshw==
-X-CSE-MsgGUID: UvHjM7gAQLWEeBIbMffioQ==
+   d="scan'208";a="5392820"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:08:49 -0800
+X-CSE-ConnectionGUID: uS9a/vQMQNW2UYw39lFfew==
+X-CSE-MsgGUID: HEd/ToNMRXOE19fJ1ejDSQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="13903746"
+   d="scan'208";a="14289489"
 Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:07:03 -0800
-Date: Fri, 4 Dec 2026 16:07:01 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 06:08:37 -0800
+Date: Fri, 4 Dec 2026 16:08:34 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
 To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
@@ -102,10 +102,11 @@ Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
 	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
 	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
 	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-Subject: Re: [PATCH 01/14] treewide: Add backend for macsmc
-Message-ID: <axLJBSJv7RSgAprE@ashevche-desk.local>
+Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple
+ machines
+Message-ID: <axLJYvPr8XmszLZg@ashevche-desk.local>
 References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-2-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-12-atharvatiwarilinuxdev@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -117,72 +118,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204131619.5059-2-atharvatiwarilinuxdev@gmail.com>
+In-Reply-To: <20261204131619.5059-12-atharvatiwarilinuxdev@gmail.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri, Dec 04, 2026 at 08:12:41AM -0500, Atharva Tiwari wrote:
-> Split the Apple SMC driver into a common core and a backend
-> that handles the actual communication. The existing RTKit
-> code moves to its own backend, and nothing changes for
-> Apple Silicon.
-> 
-> This lets the same SMC drivers run on other kinds of
-> hardware, starting with Intel Macs, as a replacement for
-> applesmc.
-
-There are plenty of style related issues in this code, besides the fact
-that it begs for a split. Read mailing list archives to understand what
-the problems are.
+On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
+> When macsmc-power is enabled on an Intel Mac, skip acpi-sbs
+> and the ACPI battery and adapter drivers, since macsmc-power
+> now provides them. This avoids duplicate devices.
 
 ...
 
-> +#include <linux/bitfield.h>
-> +#include <linux/device.h>
-> +#include <linux/mfd/core.h>
-> +#include <linux/mfd/macsmc.h>
-> +#include <linux/mutex.h>
-> +#include <linux/spinlock.h>
+> +	if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
+> +			IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
+> +		return -ENODEV;
 
-Does it follow IWYU?
+
+This is a hack. And it's even indented wrongly.
 
 ...
 
-> +EXPORT_SYMBOL(apple_smc_enter_atomic);
+> @@ -664,7 +668,6 @@ static int acpi_sbs_probe(struct platform_device *pdev)
+>  					acpi_battery_add(sbs, id);
+>  		}
+>  	}
+> -
+>  	if (!sbs->manager_present)
+>  		acpi_battery_add(sbs, 0);
 
-Why no namespace is used?
-
-...
-
-> +int apple_smc_write_atomic(struct apple_smc *smc, smc_key key, const void *buf, size_t size)
-> +{
-> +	guard(spinlock_irqsave)(&smc->lock);
-
-Delimit guard()() with blank line(s) so it will be easier to catch when reading
-the code.
-
-> +	return smc->be->write_atomic(smc->be_cookie, key, buf, size);
-> +}
+What the heck is this?
 
 ...
 
-> +int apple_smc_get_key_by_index(struct apple_smc *smc, int index, smc_key *key)
-> +{
-> +	guard(mutex)(&smc->mutex);
-> +	int ret;
-
-No, we define variables at the top (yes, still).
-
-> +	ret = smc->be->get_key_by_index(smc->be_cookie, index, key);
-> +	*key = swab32(*key);
-> +
-> +	return ret;
-> +}
-
-...
-
-The above just something that I see briefly. But you need to revisit the whole
-code base.
+Please, read what you is about to send,
 
 -- 
 With Best Regards,
