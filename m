@@ -1,115 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796415254;
-	b=WBbRyRm5iPBHb6Ljqxe9iAD8fVXMSiUm32nrjldx0eTlqYsOLTFnC5yOcpSJcOafijwE
-	 7IUXfTgjujcJH28DW9L2iBapM+k6HLkqwWHmwivl+mHFDnZcCNBwJtVeyeSg1eqUU0mUw
-	 TwFsc+fPhz0EEZDEWuiD+wVjOaKHIAzUXZ+U6Xugkky5rbJv95fIa0hFdtnLQWgruszrB
-	 UNnYJDHHwH2gbpBIXHhscgp30FFiBxHu9wnyTKcA7eoZNIF+zHCggbIf0oVXzn/i6XRBp
-	 F0mHEwRrFMq+YAcaQg6DH90Yx+mdilYtJlFwRI+7CALoRCt74B5tZ8tOVn4YffoaC5g==
+	t=1796415580;
+	b=Km2VeijxrZ1AKATEB7WbbCYboDi4ah656HALhGqP1wgQwfS8gcvlnWUwYV6p5DHvYaJ/
+	 4NJ1BJ5O0FyVrNyLFK7xuT3XerY05xyKvOrwePks1+39FyIlPJS1TC7a3oOQ+DXHJUpPg
+	 UKGnxi8xyDY6k3S7rJaGnsfU9WLEDxY9V1soqqU5qwaCYJBnMbK/oPZCyKsHqE34SENXo
+	 T9AI5VDQ7ecVHz5GL3IDIYvpLEUIp0HmSSN387jO/4pV16ucyA7efa/NR7+pGXQo9oPGE
+	 E2DR4db3ky5QebcbZJP4M5TUlmCkijKzvVnieaSTF23OVR12U01VZXZ+CwTiLP0i/5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796415254;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=oLS+N0gVmnHXmGgpC1FLFELTNjblGmslWtiawG9bJgs=;
-	b=4KhBiKU9Moiu58ZoAYpAKQv/EpvgoXUVwjFgMpu5q5WTlN7GyQ13iE9jWgg9M8Plqjdg
-	 cu+8Tsx45XqVOhs09cHwNhWslCXVRzgz4s6FcuPZ7xmysB2xd9krJ6NLSMor/JYfJxi+u
-	 kqpUycClNaza6OC3h3GpAevFK4104PmQEUEp+4ienKdljZbSqRJrKzGeuA8g4mGHpmKQm
-	 ynyBTCzxmRjWCqoZ3HyzJrSVR3GxoW0SxUJXr7/Q6AY0SEobl1KQxGjDBlkGZPTQ8M3mD
-	 8avoJy0sJ0jokx2kTzyaGbguULVuFE/7yXbrsteLqQT3AGKatb6hiGx67KJJMsiC6SQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796415580;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=bw1744IvWWo/CXiI1Bi8l6fCtujBd/NjQrSrfFeOW3c=;
+	b=OrhmpNt/2JdajxzhCGUFImpNoG1xX+0vRaHhBlpeG+LcXEmzjkH3kobW1yHMQOsp1KnB
+	 KPIvdFgdUXwq6JTjTjsafQzBkFosWGTofkmp81num2BPvkhPmXVVuvg4MDvLQZizXxGmM
+	 04h5sM58ihmjKQhHwGciB5WMGvUbRWRs14rt9+rIhrPAK+FIKX+LoD5svApuLI903U8UY
+	 0HXckevjqI7bdzVHb5D4oXe4f3r52maYG15EqdTh0mz3/yYAYe4KWHLvdBMjzKzHjxPOD
+	 pCz7VExoxqvks3Z2d9iLrHX7TGsBuy6uco1eC0FuenQzXhQdJZ3icHLvcbhQzPOVXfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GScwYSMu;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I8puep25;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE52F606A322;
-	Fri,  4 Dec 2026 20:14:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE52F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28366606A332
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 20:19:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GScwYSMu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796415253; x=1827951253;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=oLS+N0gVmnHXmGgpC1FLFELTNjblGmslWtiawG9bJgs=;
-  b=GScwYSMuerwq1UVTdmqdXqk3zZr++wO2ngqpQWdII6DaNxxrHs240fig
-   5UBXolVolSWeBWH8E6ASnlTJ85N5y6EX8RlesUlQlttjSVje1TLS8HGEv
-   GZPDxHV6nx+wUIAK/2IhyTQtXWtZqzTdYtH/sm+WrkBNsovpk0Awez4WY
-   E6gSy6saWwu7xVAPYoYcckYZQke7yhmSa+8lIAqgnpJdCNOXoLtUC3f9O
-   9yT8osIx8X1HHm+w/6OIyMrdvcz3IJDfslph5ScUsWkxx8huLqK+HZdkb
-   36J75/EY0x2KMv5lJHcozp72iOHLwfW7XQIHGGzwSGEAwfI6Zed75+PjU
-   g==;
-X-CSE-ConnectionGUID: fsPYeR8xShWy8gicUD074Q==
-X-CSE-MsgGUID: CHrc7TrtTfemPkr5AW/Qjw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5307080"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5307080"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:14:12 -0800
-X-CSE-ConnectionGUID: uNYUllRARE6VxRWmDjSADA==
-X-CSE-MsgGUID: 8DPlWNA+QrOHzmwnUMF81g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14359523"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:14:00 -0800
-Date: Fri, 4 Dec 2026 22:13:57 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Aditya Garg <aditya.garg@linux.dev>
-Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
-	Ihor Odainyi <pv4k@odayny.com>,
-	Antoine Sidem <sidemantoine@gmail.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?utf-8?B?U++/vQ==?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
-	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
-	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
-	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
-	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple
- machines
-Message-ID: <axMfBTJPg9srUTrW@ashevche-desk.local>
-References: <axL1C-mnA4gNJNi6@ashevche-desk.local>
- <B6359248-87E3-41D7-81B0-668D3A7E859E@linux.dev>
- <axMcWBgx--Hh6GZm@ashevche-desk.local>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I8puep25
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA6361F00A07
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 20:19:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796415579;
+	bh=bw1744IvWWo/CXiI1Bi8l6fCtujBd/NjQrSrfFeOW3c=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=I8puep25k58pCj5Nn1Wqc0o2UZZ04yPlfO47b8lEnjzY90M/xnp6IRklPDWcl23c2
+	 1qbSixLVlnqCtZ9HPvKghWvRVNx3ZpI812jMM5/pd8y49YN17XpnnkCliAW7G6GVVe
+	 d3Xhzeb0pSBLCEetLpm9s1+RuZ5hL8Rh78vZicaG4BgOMOvkakn/s3zK1sLXquxZm+
+	 Ps5+YvbHVVUk5O4FsUZ33i03zS3mr0IGn3Q2MiSp2X/8pamyreZdMf5uqReN86iG16
+	 kUHlz8ePxm58yjCih2R9OsZfkvp53V19p1pT+nISBIdrV2NlhoxQTDrnB7LzNMHnwD
+	 webTwfJjN8v6Q==
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5bccecba199so1282149e87.1
+        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 12:19:39 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGu/EXr4QqLf7V4RuktCj+iCddWT/aAr41yW44lyj4zaBdz+nR173NbfJ6do7QsdYFW3Dib41Om/Q==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Ya+XAHgiWxHYLApj0hr+52yQP5pkmDPFpAaHxIWs2CvSPWzb8
+	9M19pJrE74WKFkoOXac9KHvoQqvKyDzUhfWmwWghLbcTtUCkMZgHIYe3/66j1qXjqpdG7AcCVNw
+	POj94HQDiBgD5hKdtfyqTVBKKEzlS/os=
+X-Received: by 2002:a05:6512:3e1c:b0:5c1:a403:60f with SMTP id
+ 2adb3069b0e04-5c38620222amr846742e87.39.1796415578092; Fri, 04 Dec 2026
+ 12:19:38 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -119,58 +59,68 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <axMcWBgx--Hh6GZm@ashevche-desk.local>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+References: <6056379.DvuYhMxLoT@rafael.j.wysocki> <axMWoYeF52j6xcP_@google.com>
+In-Reply-To: <axMWoYeF52j6xcP_@google.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Fri, 4 Dec 2026 21:19:25 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0j2iY_+6d-Pb+oL48BfbiAeXWEBdOhnWQ1_X9gSaAwWXA@mail.gmail.com>
+X-Gm-Features: Aa3M54pPhHx4pXHHmozvIjweKyK-W2HZ4wIhgJng76PbUPTQ_iP61VpbCeGGqfA
+Message-ID: <CAJZ5v0j2iY_+6d-Pb+oL48BfbiAeXWEBdOhnWQ1_X9gSaAwWXA@mail.gmail.com>
+Subject: Re: [PATCH v1] PM: runtime: Check refcount value in pm_runtime_release_supplier()
+To: Brian Norris <briannorris@chromium.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Linux PM <linux-pm@vger.kernel.org>, 
+	Linux Driver Core Development <driver-core@lists.linux.dev>, Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 04, 2026 at 10:02:46PM +0200, Andy Shevchenko wrote:
-> On Sat, Dec 05, 2026 at 12:21:14AM +0530, Aditya Garg wrote:
-> > > On 4 Dec 2026, at 10:45 PM, Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
-> > > On Fri, Dec 04, 2026 at 08:26:48PM +0530, Aditya Garg wrote:
-> > >>> On 04-Dec-26 07:38 PM, Andy Shevchenko wrote:
-> > >>> On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
+On Fri, Dec 4, 2026 at 8:38=E2=80=AFPM Brian Norris <briannorris@chromium.o=
+rg> wrote:
+>
+> On Fri, Dec 04, 2026 at 05:05:44PM +0100, Rafael J. Wysocki wrote:
+> > From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+> >
+> > If the device link's rpm_active refcount becomes saturated or
+> > underflows, the loop in pm_runtime_release_supplier() will continue
+> > until the supplier's usage_count goes down to 0, but that may allow
+> > the supplier to suspend when it is in use for reasons other than the
+> > consumer dependency.
+> >
+> > To avoid that, check the refcount value, expected to always be greater
+> > than 0 when read as an int, and break out of the loop immediately when
+> > it becomes invalid, instead of checking the supplier's usage counter.
+>
+> So, erring on the side of "hold reference forever", instead of premature
+> drop? Seems OK, especially for something that should be extremely
+> difficult to hit.
+>
+> Reviewed-by: Brian Norris <briannorris@chromium.org>
 
-...
+Thanks!
 
-> > >>>> +    if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
-> > >>>> +            IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
-> > >>>> +        return -ENODEV;
-> > >>> 
-> > >>> This is a hack. And it's even indented wrongly.
-> > >> 
-> > >> Do you have a better idea to avoid using duplicate devices?
-> > > 
-> > > The commit message is poorly written to advice anything.
-> > > It's unclear why we have duplicate drivers for the same ACPI HID to begin with.
-> > > Can MAC case be enumerated differently? When the SMS driver is not compiled
-> > > this one is still in use, why is it not a problem? So, there are many unaswered
-> > > questions...
-> > 
-> > On Macs you can get battery and adapter stats using both ACPI and SMC. The
-> > SMC reported values are more reliable so we developed a driver for that. But
-> > if we use that driver, Linux thinks there are 2 batteries, one from ACPI and
-> > other from SMC. So we need to disable it from ACPI.
-> > 
-> > One way is to simply check is the device is a Mac and disable ACPI
-> > permanently. Other way is check if SMC is compiled or not. If not, fall back
-> > to ACPI so that we don't loose battery.
-> 
-> Should we just disable ACPI0002 enumeration via a quirk in somewhere drivers/acpi/ ?
-> Like acpi_create_platform_device() blocks the devices in the forbidden_id_list.
+> BTW, I still think all this rpm_active logic is very strange. We
+> shouldn't ever need to increase the rpm_active refcount larger than a
+> small handful (approximately on the scale of how many DL_FLAG_RPM_ACTIVE
+> links are created with the same consumer/supplier pair), but...
 
-Since we have already acpi_quirk_skip_acpi_ac_and_battery() quirk, perhaps the
-proper place is to have it only in utils.c and apply in sbs.c via a call to
-acpi_quirk_skip_acpi_ac_and_battery(). Would that work?
+True (I actually had to recall what the original problem addressed by it wa=
+s).
 
-> > I understand the issue with commit messages. The author's native language
-> > isn't English so he is unable to communicate properly and thus is using AI to
-> > write the messages. I'll try and help him here.
+> ...we actually can dynamically increase rpm_active forever simply by
+> calling pm_runtime_set_active() repeatedly.
 
--- 
-With Best Regards,
-Andy Shevchenko
+If anyone does that, they will get what they deserve.
 
+> This feels less like a refcount and more like a bandaid over poor code
+> structure.
 
+So in theory, __pm_runtime_set_status() could somehow avoid calling
+rpm_get_suppliers() if the current status of the device is RPM_ACTIVE,
+but I had not found a good way to ensure that it would not be racy, so
+I gave up.
+
+OTOH, I'm now thinking that it might be better to combine
+__pm_runtime_set_status() with pm_runtime_enable(), so there would be
+two "stateful" variants of the latter, pm_runtime_enable_active() and
+pm_runtime_enable_suspended(), but then there needs to be a separate
+way to clear runtime_error (if set) and system suspend/resume enable
+and disable runtime PM.
