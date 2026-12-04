@@ -1,88 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796372175;
-	b=SzRX7zwacvc3cVu4sWGj8YGPAgYcnWBP0MkNUyAd+iZEUZMVUV8Xe9t7YIDgBKRXEs+K
-	 8Zw6NRBrxxIfTKguZ/ymdqHkA8jhJvkeplCZ5m7t8VTWte7BY/um3V15ftByG50+mSajl
-	 tkmWbfambwtDk0ZkAz+NH1gI7xnAQqYhu/F6Qox96ArTfFqVrhRAmydAt8k+lnzNo5uQ2
-	 xQSYcQ+k2P/Mt4VyoFE+r3wkE+vwv9c9XA3pn+tEbbkKQPJ2J49E/ZxTdF9Ijl/VjLiYz
-	 O4CjOVIlDowAbn5WN/+l2nHaWzpgMaX/yd9cf9szvgOSxNLDI8438cRl9W8DoyMmoHA==
+	t=1796372672;
+	b=33pP1qAwn1H7Dhfpfp2jgvP3Bwhg7W9GWd7LaH4pesg1O/CgKDDp6Dpu7T/gdLCptpzQ
+	 pa9skPz7ztMVlTGyzSdUyOMYY4myWFMfBzm0ehPlPfbQ+5KMNPHaIh4KO+SF7S5pTbH9e
+	 HrQ3K8hgI7gajoIUudGYtTe3y+o9Flbsq3QsX+voUIWsa/cIiK5c1sb66MLJ1AiJDOpcF
+	 8MfoqClS2Q8hWHrzDIF49SHa+Jw2r4o/9M4P3f397C8zxQeUU8GcmKQB3gOApr/D9/L2Y
+	 XPTLEpHPBNrCcnsHPiDR4RoxqRD4vQwA4Vf+JQIHl0wzoy2fbLxFdBB9fdLnJWXV2uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796372175;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796372672;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:References:
-	 Content-Language:Autocrypt:Organization:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=lQVS/FqBXkjq5FNvs6mKebK/5Bai03u/TXRC8m96Vw0=;
-	b=DE7mE/zxfeo+ETcIgO71oz3oWL4XramC0HbDnNqtrXLqGTD8/kd8VZmTDdRsN4FduGMX
-	 m4xcyLNDNt07TM97aUrN+CAhRC+pPAqxJ5lOCMmkmVXaaYGguagJfacA5GgrZAZChcbxY
-	 yuhbC38qOTLBH9alo7vx/tw0SC1ofct7ezUGjUJEWF90xqX3UaF6vFlkhFcWuLKmNeKd0
-	 fp34+jrwqpX+La1dGMxjx/zgoWJvO6q55H21pZsAaxZQC44JfCh/gsQ6F4A0UxsYSNUnw
-	 khcWk0qQp3NDmuEqo034WVFQXWtYz4Xv7Z6ZzOED5fpUpR/Cdjens05oINlbQsfXhqg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=AKx4R/8HzFCaPHV4KpDzpM7R1kSerX3sGP+OmYHXNbM=;
+	b=Tghuu9h2FYfW4sGKTJpsWq4i+4SFczd5jEi84F3pgsNfqPBt9RqkXcY914vkw/pxlPHt
+	 8iAV76MNGul/YHtIE/TPvFDKQcpoZh6KfCwxVpPxsv2FEDBo4cj+k/E+9XImqQ1Ehir/c
+	 C5y6803665Juowk/IXklwjW7lecFVDKorw9Qpc+w1lsOrVNsTGPwRpL4IPQ7NJ8cSsZcA
+	 Jfc79u7p49wujMkOVJPFd9MhRcWpSnH8QAO0D7YSmfYzw8ia0P7n1jYfSkYNTBE9Q8AfU
+	 xTKet8g8CwNIQdUbV2jJ6Kf8cfmR9/Nk0i14QIvg3Zk5kowqdTWNaUGixRxd8fPzB0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LU4u9T86;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=KtoIQ+Yy;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F32A606A322
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 08:16:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F32A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3634606A32C
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 08:24:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3634606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LU4u9T86
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso172814f8f.1
-        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 00:16:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=KtoIQ+Yy
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-492f0a1b685so575556f8f.0
+        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 00:24:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796372174; x=1796976974; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lQVS/FqBXkjq5FNvs6mKebK/5Bai03u/TXRC8m96Vw0=;
-        b=LU4u9T86idrnIF3oo5ZbERsC+hRamPPdOTSjZPNUre2dVMHoEJyGwqaZ/htqSOjMZX
-         Oje+Ncpar1Lz4HTs/qJyDMfmJeYjyZ1yVLwuahLZRxfL9S1RKTxOn+uJsEyOBsaxMN9w
-         UW1vMK8Z1XEhiB1asfpqQWrqzY/BUNWTxceHLm7DhojNpFOHYATnCqJhnFcUGOtyy49k
-         /bgsl+tzOwZvWjuJga9pLHvbbgWoRs/s0uAxNyzxBIE+NGCApdQ5h5WZAx+PyFCYPUE2
-         4CZv/o7zZMrlaWmqPHLmt81Iokb3INIkN4bAMODhqHGkbvPb0ruPiwHHwKGhJ/Ncd0BM
-         lGfw==
+        d=baylibre.com; s=google; t=1796372670; x=1796977470; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=AKx4R/8HzFCaPHV4KpDzpM7R1kSerX3sGP+OmYHXNbM=;
+        b=KtoIQ+YytFBwTGNY5XUFPqyGNTwBJ1HG+9RtDkcwnhkDPcWBGtBjqBqpnCF7JXtTCO
+         JJLDuoadHcPpHS6yNe9FZjVehQHxLKequC3dTfTzhv9e4/DQGVrzU1gB3bW4KpusJGM5
+         4oBb8Bv3w1UEUf446aQNgP/BWADGebyc1zES+aFLR//u5xaU3JrJ7chvwcCvMUewJBOT
+         A44opoCIKxG+xsE9gcY/nc9kNRblpsxzcoPIVqar5d0G4n/rqgg/U9zwSml/qqHiRhJw
+         Wt29qAnpLo4l+xV1XGgvnvjNhcfxhxzp1eP4rkJEKD/euX0aOgV4Gp9JjSvenAyXHTZ8
+         B19w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796372174; x=1796976974;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lQVS/FqBXkjq5FNvs6mKebK/5Bai03u/TXRC8m96Vw0=;
-        b=ftvdSYnBvuOShM3odmF+zohG/Tpvz2L1E+MIIl7WNwdgcAVGDBwQQwmoCL3UVEvUpf
-         iEcLWhfU4OuJ9pRLFePKeJNiKMIZWUYNE8K+zANtPYY2X2CIGNDtU+pYR7/6HEEMv8y4
-         NlFkPmgG9H4bomod/EXbcA63KmFkcPITX7YUcPxiElImCmZVFYknz4U+iMA4yd+N4hih
-         dsHORYOm8wr4TtubXXsPCT6xFUfeUp4lkNC03Zq2NRDeAEPX/I230E4M4KpqifWhpWFs
-         +62il/ebFYlCSSPIc7bVenAzve3FhD3hYd4YHozzYRjI2hFDHD39+kG+m/Tzu6AmTaq2
-         G6tw==
-X-Gm-Message-State: APuU4Z+5+2a35C8JmSZ9KWs+4gZljPHBpzPfcewdoT7CYN2BsicM+q7h
-	wQar1fngTJbDiJF5P0BMTWBKlRSS3gnMStLRF8qp6mX8kCD/YLzwgnFhvTU23Ngi37w=
-X-Gm-Gg: AZFdTZcjpWTpLhWYYmYQFfolbnIPYfMUeQQmRDbRaAR0uKXu0g8T0ALshnMwYRTkKs2
-	m1/4xb/ue7VSNydf1+ujb0OxisrYzYkv2US4+yTMM0Y6WGLXtIIdAy9SjQhkAvko/D1gkfmwpii
-	hz2vyVQ9SqDl0+eNes24WH3neUUKccvM1N6Fe+5USeIuYGrovRjysrtmNjSTCk17uX+qAUyMepw
-	u6xtodKuNeZww2bF7TzvCu1rGc4bmams0SsBzyBQjefOeTgb5k8A4YBL+3qYDt7jMm7U3pmBumM
-	1GVAUiDdRiT5apULEXOq28v6J5N3ERdTngYX2KrKGm9yVQbDPvnt7j5PJgMHa5ejqcXGzNbnpD9
-	rXj3uJq6TrCpKYMspfKUIb5TWd5KSSsSeQeE4g6+YCpZ5eIES8m44qWIw8YOemDoQMawfdflmiS
-	y9jtdl90UvrlJVXkePL1C1R9kwtci7ESRzDDQHsokkgtSVET/arNS5TwjocXr09G3fK5XpQaJuQ
-	3sPVMkMstIDCAwNcGH8+CAQRx2CsWNRZh1C4hN8nL/s7/rYuf3V8QU4EbXf3dUsD2jaHGPwRzDf
-	8iyO/2ZBP8ZYm9WGpMYi98c5LHVlgsBxNTcz06uZjxWW2umTl3trh2u8VwYXWw/xDziQnO4KkJc
-	qEnxvkxQ=
-X-Received: by 2002:a05:6000:18a4:b0:48f:bcbf:26fc with SMTP id ffacd0b85a97d-4d1ecced498mr2391837f8f.53.1796372173636;
-        Fri, 04 Dec 2026 00:16:13 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:493e:6a41:27d9:9f19? ([2a01:e0a:106d:1080:493e:6a41:27d9:9f19])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d2e8886eb1sm692694f8f.1.2026.12.04.00.16.13
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 00:16:13 -0800 (PST)
-Message-ID: <4c2d9ea3-e083-4492-8136-c1128424e6b9@linaro.org>
-Date: Fri, 4 Dec 2026 09:16:12 +0100
+        d=1e100.net; s=20260707; t=1796372670; x=1796977470;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AKx4R/8HzFCaPHV4KpDzpM7R1kSerX3sGP+OmYHXNbM=;
+        b=f++PfImhXj/2t6k1Ba8e+NJS/60CxJYisS4wnARUv+79lzcV6AOguW7ttfOljHAs3i
+         eb2U16kmGQMid5W46nj5z5/BtUrfvMFC7EJ33B0KI01iKVJDGGTTWIkIrkEAhIlknGcq
+         LWeUUR660vXt2lX++2PMOJjqmlg01zptL0j6NU8qLvVuVFok9qOHHR0XUiPw8XV17jl6
+         iA8Yz7Q5qEZjzFF/ZDhv55oQ6nP/AUeDdDPPGjtxCr9fWFPOYZuFdzsXiPtCfGfIMs+K
+         zv+CpdqCZ3po5QhYnRJc/wR2VY3GX5uR4kF1DNdF3QRdhiUTVBBVKgSRx0lHFw+j+1yO
+         zJug==
+X-Forwarded-Encrypted: i=1; AL+hErHEVoGIcNZOuxDDHXIz7fQyD0TtCsZr3IiEODv1nNO0PrQzc3hhQgukuDShMulc2zuP3yKZPd1wZQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/7sQXnM762fbX85ZN4DDYddW9JkzTY5SWkWzhZJsxhxRjxrxTs
+	gu8cypWBxMRC7WMUEbaobUGXKbT76fQcx2ssbe45N69t1TaRiCGwKs6PX88RZ+T91iI=
+X-Gm-Gg: AZFdTZeCLsWvRZStphEr2rr+Ivx01v5LjnWwcS5YiZPemSlNdI13C2JswRmreYgRH1W
+	kf/0OqLwm46ThaDcAjiwgn8lHEtMsK/Na+prFWZWPS3NVs+0Y4uOiNEcMe0wnhrlhg+IHKtf4AY
+	GbhkvokUDZcoQr3ce+HUOTDxjwvYNtewVpLi2dhiTUOSvNfFI7a6yMGp0xJVpARKeh0CbETIaCI
+	1VFn/7sLXp+o1GXs4Cg/9tynlp3UgWjnxH8vs1U1YBF1a9LZA97bcaYeoIYonJq8ZMRieeYD5m4
+	3Lq48njYZzysNMO52TqXjYfbbnYWsoZypPRr93ikRqaZ7SXZSPkt+oqLk2ERCXOK6pm6H8HN+7U
+	2y8YgAHfSW68suzkxKE/qWWc+HXN68P9cL/+27pTD423MYXzcXW4s/dO7MeJCCCbY66IDb6BHmo
+	WCS4iR8s8C18VWFGzGTw7T6lpu5Q1sb1tT4nwnosZp4k+E8GamNprrx2tLdaHYO1HU7rEJqeMzA
+	jft1qWHj4q2fwX9vZblwUr24jAPyXxShn7GjnmKBehVob/ZgIkKByXizQKfyLxhqGVBLbkHz/FG
+	myhEvoBS+68IrngJrPWj9mUMyB1tGL6w2hChqBHh/yNylaUtKR4vKiAOR4lAn7xzQfLrlm+r3Nz
+	DXPqdyouNjSlzwmaa
+X-Received: by 2002:a05:6000:2085:b0:4ce:a6cc:18d2 with SMTP id ffacd0b85a97d-4d1e89e596amr2367381f8f.10.1796372670309;
+        Fri, 04 Dec 2026 00:24:30 -0800 (PST)
+Received: from localhost (p200300f65f125a08416a865ccfdfa883.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:416a:865c:cfdf:a883])
+        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4d174c08b17sm3774617f8f.54.2026.12.04.00.24.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 00:24:29 -0800 (PST)
+Date: Fri, 4 Dec 2026 09:24:28 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Jeroen Trappers <jeroen.trappers@gmail.com>
+Cc: rafael@kernel.org, daniel.lezcano@kernel.org, sven@kernel.org, 
+	j@jannau.net, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	rui.zhang@intel.com, lukasz.luba@arm.com, neal@gompa.dev, towinchenmi@gmail.com, 
+	konradybcio@kernel.org, asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/3] thermal/drivers/apple: Add T7000 (A8) on-die
+ temperature sensor driver
+Message-ID: <axJ0k6zQhVmXox2r@monoceros>
+References: <20261203155600.3911447-1-jeroen.trappers@gmail.com>
+ <20261203155600.3911447-3-jeroen.trappers@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -92,86 +102,47 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH] pmdomain: amlogic: meson-ee-pwrc: Power up all SM1 NNA
- memory
-To: Daniel Drake <ddrake@baylibre.com>, Ulf Hansson <ulfh@kernel.org>,
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-amlogic@lists.infradead.org
-References: <20261203-vim3l-npu-pmdomain-v1-1-a84e7b2c567e@baylibre.com>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <20261203-vim3l-npu-pmdomain-v1-1-a84e7b2c567e@baylibre.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="xyg5tsfxxgccy5le"
+Content-Disposition: inline
+In-Reply-To: <20261203155600.3911447-3-jeroen.trappers@gmail.com>
 
-On 12/3/26 22:46, Daniel Drake wrote:
-> With only the lower 8 bits of the HHI_NANOQ_MEM_PD registers being used
-> to control NPU SRAM power, most of the SRAM was left powered down, and
-> jobs on the NPU would never complete.
-> 
-> Assign all 32 bits here, matching the khadas-vims-5.15.y vendor kernel,
-> and also matching G12A since commit b131329b9bfb ("pmdomain: amlogic:
-> Fix mask for the second NNA mem PD domain"). NPU jobs on the Khadas
-> VIM3L can now run to completion.
-> 
-> Link: https://github.com/khadas/linux/commit/26880f8932f5a03fce5481ddda29b2ec7ef45c1d
-> Signed-off-by: Daniel Drake <ddrake@baylibre.com>
-> ---
->   drivers/pmdomain/amlogic/meson-ee-pwrc.c | 4 ++--
->   1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/pmdomain/amlogic/meson-ee-pwrc.c b/drivers/pmdomain/amlogic/meson-ee-pwrc.c
-> index 338f70d77bf0..7560603cab4c 100644
-> --- a/drivers/pmdomain/amlogic/meson-ee-pwrc.c
-> +++ b/drivers/pmdomain/amlogic/meson-ee-pwrc.c
-> @@ -199,8 +199,8 @@ static const struct meson_ee_pwrc_mem_domain sm1_pwrc_mem_vpu[] = {
->   };
->   
->   static const struct meson_ee_pwrc_mem_domain sm1_pwrc_mem_nna[] = {
-> -	{ HHI_NANOQ_MEM_PD_REG0, 0xff },
-> -	{ HHI_NANOQ_MEM_PD_REG1, 0xff },
-> +	{ HHI_NANOQ_MEM_PD_REG0, GENMASK(31, 0) },
-> +	{ HHI_NANOQ_MEM_PD_REG1, GENMASK(31, 0) },
->   };
->   
->   static const struct meson_ee_pwrc_mem_domain sm1_pwrc_mem_usb[] = {
-> 
-> ---
-> base-commit: 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
-> change-id: 20261203-vim3l-npu-pmdomain-dd27e997791b
-> 
-> Best regards,
 
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+--xyg5tsfxxgccy5le
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH 2/3] thermal/drivers/apple: Add T7000 (A8) on-die
+ temperature sensor driver
+MIME-Version: 1.0
 
-Thanks,
-Neil
+On Thu, Dec 03, 2026 at 04:55:59PM +0100, Jeroen Trappers wrote:
+> +#include <linux/mod_devicetable.h>
+> [...]
+> +#include <linux/platform_device.h>
+
+Please don't include <linux/mod_devicetable.h>. That pulls in many
+definitions your driver doesn't need and thus introduces many unneeded
+dependencies.
+
+Please drop <linux/mod_devicetable.h>, <linux/platform_device.h> already
+gives you of_device_id, so there is no need for a replacement.
+
+Best regards
+Uwe
+
+--xyg5tsfxxgccy5le
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsSeLgACgkQj4D7WH0S
+/k5hUQgAqA5lHv9o26mLcA1lUsH5u30KQmIox7Nj+/j6Nt+0XkI+WkoqyOGU8AUa
+eI/VeUIh0mOkxu63YOn18mFK7bFNVur99CZIVSlxRtEIMkK2JOU6ZdTnhdNmOPJi
+xu+G1ApPs8swAKfQiaewl1B/ESlpv4DNnkQoe5R4WimZbVTvEAVng5/c3peifNIG
+pcfu24C6Nkozo2rKNyhjHwXv5xhrJYZIYt+b18jWjoItGgKUVSUx4QsskmUeU73x
+A/TdjN+GmrOdY25++tERVf0ccVaMu9J+ar2TJTTuLPt26FQTFktW0uMANUDTrkWp
+1dfeURSISTP3Lc0Wnw3c3LvnErAR5w==
+=JyQh
+-----END PGP SIGNATURE-----
+
+--xyg5tsfxxgccy5le--
