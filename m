@@ -1,55 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796342160;
-	b=zcyldRO2qtE8yJ3y21IFwxQxTfMsAAAOaZVcxvL3/FQ7piKzlpons4FCOvCQYxtmFAes
-	 0sIgliQWm3Fw4KjTdVnpODRjVFZv7yfo/l6RRnzLGRURPdde9qkIBo8Bd1iFkUu4Ewd5n
-	 1sJQLMVpw1oWfxs44kFSMUgTw4nSIHBPPanwJNnD2TlbzTQb63/okJzY1J7lggnTa4Ypu
-	 fbmgl9iix/EmHjv4GD/Rbvf/jxpnCsG2Mot8h6vovipGqMIm80bzDncG1NBEsiHp8yoik
-	 VKFKwLrJQtsvY7yvUgLul+56AGhqNhNauy8bRdMsq45jENBvJijQ3EH6e67fr1+wgNg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796342160;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=SVu9I8HzNvZvBNn7jkWmYgjIiBhUnANu+jsMbGovFwg=;
-	b=r2sZUWBubEupHFmm0wrirb2n6YoYfdBi6xleBEN1+IolQ1VNi//4Y38ceH1LcSSwro96
-	 AaHY/zyF8jZK1AyecBusC20yxGq3Kt9mU0vZ8ytj+0msqhCh+uzHgp3Nd8AbCcmyvnrqx
-	 lIeUFCIOPD+iPcexAsGCVPr7+1hNR/gW3EIwY21vz74hFK+wI43TgVkfISH/egDb9G2Ph
-	 h4yrDML4D7iPYfIYKLNW+g92I1NacdQmIcG31dgZ4FmXgsvDT/soVapfwGOnh2bZQmlbS
-	 S9zoJs941XUaPUMYIfM3FV4m+x8Hn3dp/6+VMmr/CygYXUSvBH4+bM6/etxSUAZXU/Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HA+s2PUs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796344194;
+	b=exZ1ir7G68SwBR9gIYbU4uXt6V8lEppyo8XujkmYprMOjUsWgv9dQRy1CD0PItrPERg4
+	 YpiF85480NhZXIDvRFwTOJiCut7LlqbhgOcmEyl42OwBHlFiCmtD4NyfmzT2eGvi9B2/f
+	 /AeXaIZ8xvkV4GvfmFrsPfBwQJcgXXm3Rfb3EEBUNF+1eR3JgY4TD+QcCF+pwxLRk76Hu
+	 MzIg8uUUGKIf60A13beL9rRKOd9b9IbawxPeuRgAESgmT0XguHnSHYucVdJRIlVkC2Qfv
+	 dAHDc80WHHzFeYeQrlbTZC+3gJazyG0suHyRJeXD5JIpXPIdWb2PxiCqekpPKaKYf4A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344194;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=eyd44JoduYlAowZcH2lYJrlvGP36dBJbZRtgr7hS0zU=;
+	b=VqlJaeSQs4Bt+RTeVZ8C4P0/kRSNlFtlCVx4tNGigFaFAT+g5vFUHxK731dRiYqBYt9R
+	 LPul+IumJg01Spkss9zaopT5E2FNbO8n3TIwFfYVqlDNXrpecJLEUHzY79QvboPH9FCq0
+	 0h+DLfPwE90aBMbcSjD2St5KXPh9g8nN5udaZlcuw9L6Ct4Dxgfj+2aL5l7lBLs4EeYCU
+	 Jrtj1Wqq0nh900/YCzP08mUbKfuGaCBhII9qPsCi4CRTkS94YBA/eHZCssFOUKqHPqGKA
+	 kM06Vvj56xAUWZplfumSgyvjda4+spsiehZTexeKdLqNVuPQvpT9h8lyByTqzJBcAuw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=uci.edu;
+	spf=pass smtp.mailfrom=uci.edu;
+	dkim=pass header.d=uci.edu header.i=@uci.edu header.a=rsa-sha256 header.s=google header.b=MIM9aPNn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.41
+Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75BC1606A6BA
-	for <linux-pm@vger.kernel.org>; Thu,  3 Dec 2026 23:56:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF4B1606A322
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 00:29:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF4B1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uci.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uci.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HA+s2PUs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEB121F00A20
-	for <linux-pm@vger.kernel.org>; Thu,  3 Dec 2026 23:55:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796342160;
-	bh=SVu9I8HzNvZvBNn7jkWmYgjIiBhUnANu+jsMbGovFwg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=HA+s2PUsKTUPUycx7ybArG77OHx3HmodgVnAu0DdL2OOqXaxUI5jhkbabUM7yzNLJ
-	 331Br1Wjr/c1AyuaB8uBO9/WeS0HKYc/GQC6thd+n4npjqFab5fxJkqJHfbyOeI1am
-	 a/BSEMhOabdZItVk1tggK5biX1WJyvWQshRXz9Jm2PwDAdKWCMUbcH+pNRkMbjYqnv
-	 AU0xnRFy5bhEATbUkIw/F0EoMXg8TMfFy0dnCs9WGD6EGZBiQYnBKILRWwZHVXG93y
-	 lhaMtdfVFQs5yLnstK8sXPnJBc7qgR8IIODfDzzbaxWwUs3p7MNdUsBj1/q5YxVAZ7
-	 zaWghz81rqykw==
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c1a947b4adso252931e87.2
-        for <linux-pm@vger.kernel.org>; Thu, 03 Dec 2026 15:55:59 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGZpxYhtgQEniyCs1odek0vDEzCg6c3e8GZWrzI/SyQX0nRiNtxi8PxVTIopMeqa6KNyZCHPzU0Aw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/2165Gq9n9JNOdN8CaqmCkFVBPU7/0zLwhaBdIe6jNY04wIALT
-	ysh8h2uixzCEHr+o9IEIUir6DtPjAMzj7aAevA0Nj60pXibFm9Gh6+9W2Cz25wlCyMm6vS9htET
-	cdwBbqnhmq3GDuiE96SH0fycggVCIhZI=
-X-Received: by 2002:a05:6512:693:b0:5c3:3e23:35ef with SMTP id
- 2adb3069b0e04-5c386165455mr30012e87.19.1796342158702; Thu, 03 Dec 2026
- 15:55:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=uci.edu header.i=@uci.edu header.a=rsa-sha256 header.s=google header.b=MIM9aPNn
+Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-91e7fc8265aso4781666d6.0
+        for <linux-pm@vger.kernel.org>; Thu, 03 Dec 2026 16:29:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796344193; cv=none;
+        d=google.com; s=arc-20260327;
+        b=sdUKBmqMdefNC8bUR/rWQIJYnPRx56Sgfa12DB3WClYvNdd9B5sy44FWhXfzrAha8X
+         nAlXHpM+NdxSIuPbc0DfYlim+lpkVjeDj13QAcZnAVDx6N7Fy3sO2Lshx7yCyAf7gLF6
+         a5Axvv/1lTz7t+SZudcmFlvP16HWaeW4O8TzSy1jfmIvd9QUSGodh+jWZezJmWIoZ+Yb
+         xUZK4QqBy8SCVKnD/O2Q7z7tKncM9jw0RVND7XKZwhpMAKXlrTIb8Ymd9M52MwmrOpoX
+         vOTcfkswGwlzFjD8eqVJkUTo1CUnMH+iGJuh5ug3ffUeOPbKDznpcA45RkIbyeVFsyZt
+         Nn0w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=eyd44JoduYlAowZcH2lYJrlvGP36dBJbZRtgr7hS0zU=;
+        fh=Vt3YZ/4/71Xd7+nX/4MOhnjJpbSK4Ru09ooBVS32jvU=;
+        b=LnfA8w10Ct5EbybAjvBXa7B8Vpcgpg2Ey8YkgB0GirCS+VFP7bauoouo5Z7h+WEhcv
+         TT2LgYbqNgkie1qmjdo8e10Nh/YIF8uNXlwvgOV8EuYFLN/oeVHpFIinFZmnNiqJebkc
+         UMgFDnNRNpjoMw6EPmyvgRdG7eET0ccnvuVOnpSwuXIyigjk35xnGNGbblyTdDEuzbhs
+         831BVfwmjtmb5ECgTWqZH+Kx4Gdgtx7zYp3a43GsKScdckRrRXSQFYBex7m+UFTtGj6k
+         ALAeodm+aGbhnSF4g0fMo4IoesQcpDpmrqQRDY72t8DMQ/ommst8Zu9QqifEZJOFi471
+         duRw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=uci.edu; s=google; t=1796344193; x=1796948993; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=eyd44JoduYlAowZcH2lYJrlvGP36dBJbZRtgr7hS0zU=;
+        b=MIM9aPNn5piPanhF1BEJRePwqR5yLBKMZr1bjXGKiW24G14OKU/TUjvIMLcuw4RmnR
+         IqEZ3ykAUe6P3Rxdaaczuw6j9RUKY23LrkZsC0j8cG3/02QzHuUMgRc9FJ5xTfBpeHCA
+         x1ZKQ0GImuH9RDQykijK83ecDKZNRUeugmnRoefrevHqvrwZ+OujyPqTW5hNvpx0K5VT
+         m6cjTD1+XAGHr5OfOg718pMUx9H9lqTIqMJQ38xmF46Mur0qyXU5s+3N2SaU5kkeimwk
+         QkFmE2EHQVigor+8yy9qLabdrzqbblnnDbxziPb8zfFtOL6lhWCkOkbqQcFz6GhAnIXH
+         1ecQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796344193; x=1796948993;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eyd44JoduYlAowZcH2lYJrlvGP36dBJbZRtgr7hS0zU=;
+        b=u6x9JetC7ySiW/gbI0PC92/OR6Rm2tzhXGReWl/Fd4BW5UyH6ZyTp41CNN7vEl6Gch
+         tLPl1UsfV+xr8Nqb13YnBM9w8OIOLTKBmqBULZ9yxr6ifG5ZVM3NtNQ3GG3+WXHah9H5
+         KaD76qyqWQRriu6BGZBO30tXmfzCto+sLONdB4Mg8Z/q5C1DBEWQY4J8zkJ3ZSuqd9bo
+         G/4iwuvfDQXwK10Cyg4au98vCulz8QKDq2J8neuJUykjhkzN1+5ibB3Z7KBzEehdb+u5
+         +cp4+fqEZQp5Vwy9Vvt6WVS2JE0La/A5P0rC9PhzbsW9COjYNgXSw2j6EQJWS3LFUtRZ
+         ju9g==
+X-Forwarded-Encrypted: i=1; AL+hErHsjXycUksDJaz0MiJY18DMBk3B75dWObRLFJYlBxTwnui5W0kg9Un2sEM4vYhY1IVCyLTY4bG/Jg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+iJWLUu484GBNtL3BSxUxIpw5Fudili+VuhDW+y44ep4AS51Ba
+	QwMgx/ScnkaTuigTnGQxBMG9rXjIUo1b+GYyrvWKEeiVXIjzgrcLYu0lwSzsMsOz8DAzcVIvg9V
+	xPaOYgr7v2LibyfRj2oWPNmh8dJEdZRxe3bJ7I89fbA==
+X-Gm-Gg: AZFdTZfec/gDljxuKEZR7nY6INK1nKZSUuYYFDpovBSEvHXNVrvEkED00c4gdINb1eA
+	eJmWOR5y57J24+SovuMDWUPDn87p+WIhSTTUAqZ0CE/hL8eTuO9fAxycNbPkMl7tdZgRlrAttqA
+	agQt2z/1TI/tMxWq5uVN6vh5f70jQZvXRNgJmbletqRYjRjLIB5s/ENBzaV6L7EKNfc7ySs36UJ
+	8NESoR6b4jAz+W2sUg9HXiXDHBskT+MXZ1YqpMjrhSa2kqMwOkOxAL5QVZBnSyHAiyx3ihOaEPy
+	GBFocjZEOaixAQbdYUvsBoa5H3iQSF58f7QjUyIRxW+Vw8F0RPd120CQPxmLhr083UMwn6F8j0a
+	3fMYK6Fbhl0hmfj5SC8DVMfGYm7Zp1HFiqW2Bhouv9EaLGZlB+nxYSNBbCW6UfOKYiB0fow==
+X-Received: by 2002:a05:6214:29ee:b0:921:d99b:d94a with SMTP id
+ 6a1803df08f44-921e2471a52mr6623216d6.44.1796344192792; Thu, 03 Dec 2026
+ 16:29:52 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,42 +104,42 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203161316.319090-1-lee@kernel.org> <20261203161316.319090-6-lee@kernel.org>
-In-Reply-To: <20261203161316.319090-6-lee@kernel.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Fri, 4 Dec 2026 00:55:45 +0100
-X-Gmail-Original-Message-ID: <CAD++jLm12wA5pe8b3fsqC_fDFYZMWAzWuQo38O4KfSEOLtg2cg@mail.gmail.com>
-X-Gm-Features: Aa3M54roOeECKP2R2wdJu8RA6lTZ9Bkl3eB4-UVh2GXNuupSO7r_nJj3qYF7dMU
-Message-ID: <CAD++jLm12wA5pe8b3fsqC_fDFYZMWAzWuQo38O4KfSEOLtg2cg@mail.gmail.com>
-Subject: Re: [PATCH 05/10] power: supply: ab8500_btemp: Remove unused global
- device list
-To: Lee Jones <lee@kernel.org>
-Cc: Sebastian Reichel <sre@kernel.org>, Johan Palsson <johan.palsson@stericsson.com>, 
-	Karl Komierowski <karl.komierowski@stericsson.com>, 
-	Arun R Murthy <arun.murthy@stericsson.com>, Anton Vorontsov <anton.vorontsov@linaro.org>, 
-	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
+References: <cover.1796073594.git.pgovind2@uci.edu> <10e19c83b81a221cfe2f01b3756e530b9742bf84.1796073594.git.pgovind2@uci.edu>
+ <3e112b82-0b41-4dac-b7fb-1d1d3b3e1530@oss.qualcomm.com>
+In-Reply-To: <3e112b82-0b41-4dac-b7fb-1d1d3b3e1530@oss.qualcomm.com>
+From: Priya Bala Govindasamy <pgovind2@uci.edu>
+Date: Thu, 3 Dec 2026 16:29:42 -0800
+X-Gm-Features: Aa3M54p5lrmccWE9SUI5FRklEbezEbH7cvcRA1Hd7hpCAVQZYCb3qDkbylQlinc
+Message-ID: <CAPPBnEYQ1CUZ0A_OZyvMYAXj22OD1QydJYW5PDaYtPDoO=uPng@mail.gmail.com>
+Subject: Re: [PATCH 1/1] rust: cpufreq: Add Send bound for Driver::PData
+To: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+Cc: rafael@kernel.org, viresh.kumar@linaro.org, ojeda@kernel.org, 
+	boqun@kernel.org, gary@garyguo.net, bjorn3_gh@protonmail.com, 
+	lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, 
+	tmgross@umich.edu, dakr@kernel.org, daniel.almeida@collabora.com, 
+	tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev, nm@ti.com, 
+	sboyd@kernel.org, linux-pm@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+	ardalan@uci.edu, zhiyunq@cs.ucr.edu, dzueck@uci.edu
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 3, 2026 at 5:13=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
+On Tue, Dec 1, 2026 at 10:54=E2=80=AFPM Zhongqiu Han
+<zhongqiu.han@oss.qualcomm.com> wrote:
 
-> ab8500_btemp_probe() links the devm-allocated device structure into the
-> static ab8500_btemp_list without ever removing it on probe failure or
-> unbind.  A subsequent rebind traverses the freed list node and corrupts
-> memory.
+> I think Send alone isn't enough; PData also needs Sync.
 >
-> Since ab8500_btemp_list has had no readers since BATCTRL thermal mode
-> was removed, delete the unused list and its node field altogether.
+> Sashiko also reported the same issue:
 >
-> Fixes: 1f855824757e ("ab8500-btemp: AB8500 battery temperature driver")
-> Closes: https://sashiko.dev/#/bug/linux-1b556e1a-3976-4c4b-a368-b92b6f64c=
-c8b
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+> https://urldefense.com/v3/__https://sashiko.dev/*/patchset/cover.17960735=
+94.git.pgovind2*40uci.edu__;IyU!!CzAuKJ42GuquVTTmVmPViYEvSg!NRHSNtIWgZSRlR4=
+skB8ADNss1JjnBhQG2rhiHUftMHchYTMSb7H4yw9XtgfPzl9VfJtUcZY75H69H_kjdpa7rcH7mt=
+y1$
+>
+> Please take a look.
 
-Good find!
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+Hello,
 
-Yours,
-Linus Walleij
+Thanks for your reply. I will add the Sync bound in the v2 patch.
+
+Best regards,
+Priya
