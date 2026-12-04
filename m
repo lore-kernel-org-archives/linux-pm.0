@@ -1,55 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388068;
-	b=pYQLv4lTKwR0BBMwocK64WJkPpIPCFDAb3WV3DRZqgjgH0M3M7mI9B1T9VhIhA7bd/c3
-	 wUe4A00bArrGdeGwXkgPKsFrtm372uN0LhetrjNOTmyRDxturzG7foQ2RMtpdjiwcQJca
-	 6KqpgN8O9qJ6vdfJZ4MJUNf8xkL6it9u/7Q3iJfkm14ynwuvjnEZ19HdIXmKelsspEbVm
-	 OmXO9HldtMOy0A6KLViUSrzquI5ZVKHKgE92jbKIVrefwdkfHgynQtHBorsGFrjVtvXAB
-	 tpl2f9Jxyw/wXZ09zm4UE6g/vGfznSzS0OFNKHDVYrfwCsBqomJ6aKc04tuhFVFMNGA==
+	t=1796389889;
+	b=Zz3XRefSpPomiVUO7SSsQVSZrOwMBgVwK3BAg+1CD0Za5mplYfnkzELGB7RHxKK3Cph/
+	 5bz+/lZA4fzg4FforyZXe8k2pJWb0eX5171lNyLZNQcdMKFJrYWZ0+GmX3EN3yU6dtlUW
+	 77l3CCuJiEE7QaIdruFiPEigKAu4Rp/tx5KBeruHG68kdfRtLsMPGL5tnnJS/YMi5RL30
+	 pafETXQySe2fm1iUzSfkOvbb4NIG8LsgPu5mqgbKT/BHH06ckwzAG1E7vdPlQJGFRS6dv
+	 /wFffBol/QlrNN71gPKzUk+vUToj6CC7DpMikIO8CBzWh673ot9CqI6Rjc0zjUMHPwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388068;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5MfehjmdMvEVtctrRL/CR5+rel/vJQxQpe/RfvLLAJM=;
-	b=BV3TI0VTzjnCJVlKtDr6Fec4cHDYQBEntG6U+gjzNK5g1ZL0tcUxXOCkPzbqx0peOhMy
-	 mPHcTTf0VizFBGIxlNxL5GP8ePCKVFHGYqPP/Mx4Pq+5KlK3f6w7JFsuF/I5sVFTjJzj4
-	 G1qmmUCPP50IMBLCmByfYMldreyenZZjHaVcnUrzK0murVj0Ql0mvyZuKNoFTMsx6TZ/8
-	 1cg0RPbL3ONxMbuAj5vUqKsfyf5a+aMyepVO9kze7TRUdj086Jk44MI1KSod57FVva+2A
-	 OSqw6NlQHvn9q0TekhLZ+b9OLC18lBqF0zn6/4hqUEui0PuNohFTDghoqgmFRca54Zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389889;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=ylLUvmF91GaNlS0To3bwVU7JMnnD12jMgYwcvZMfHfQ=;
+	b=FnISfL6DbyQCW90+NW/e1ftOy/3sM2lRX97X1IalU6XDvOdIx6UnUSUAptffVsSXwiMe
+	 lzES81PNX6sCGC9XErvqRLTuBZiCqK4blIOVmjLs+hvznlS8CiO2AbDb1JYXMdx/gO+N/
+	 23AS1blZrT5ulg0MDQnbhsOfFdxf8HMxxDelscLk604gj4Q6z9nsZAEU6BVM9IYUeyK8i
+	 zZTVbESmxduptmJTwor2SSWpErfnAhq/3BbvktLDvrowtXLDPa4ABQwQ8ZNAykO6enqN1
+	 4Q1Tp844lyrmteEzIm7B8eVQYvAsxGu4Ly9hjCuiCrULkAhEQW+D2vp1JjouA6sdSwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8AEYKzj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=grBxEVJl;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YaniupK1;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD508606A339
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 12:41:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 767A5606A32F
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 13:11:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 767A5606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8AEYKzj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B7441F00A07
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 12:41:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388068;
-	bh=5MfehjmdMvEVtctrRL/CR5+rel/vJQxQpe/RfvLLAJM=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=a8AEYKzjA6l2UQS6IF4O1qQsI7pt8tfTmZrfOhI2cgtYlWnPJRJb5GjkTbgL5cZPE
-	 vHmB9+pURkJG7WcqvxYNjX9c7JP8VFS8VQM+wMEYjbPJ4cQRBZj+ARJgCdknL3sZNC
-	 tnqYXAWkx+nA4eIIsJFAaX7VYzNbNCynnCx35tjLx8GG2EjPj9AoKazSaUh0rxNtLH
-	 fRLy4xcu9OSBssDMaZUHpzpU4Cl03dMvGOdvQeVOKHpHiEYLOeyyaOFRmbxI/UPcd3
-	 X3cChoyt1cDMg6AO39C+fzw/5T0Qi9DigtSEq20mOkSR7Db8et1lDJzsSeGW3mW2ed
-	 uMxvp3qPIF6GA==
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c08539c827so763787e87.2
-        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 04:41:08 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHQLfuf//MuEoB5F0MnP+ZSXy4+WfUmF6TW2fG8WWM9Q6DkxUD49c77EbO1NCQkvUrVqo3oPGamXA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/gU+VwZTVGLF1fEwkEri9/3v4dwG08HHY1em1kyif8zqVNfSqH
-	j6nASFevX6OB87NmCPBKvxGJbur7f8TaOCvpBUg54dNTAptW8fumgvonMGtkNawjwbeyk0sNC5C
-	BW46UqWNJgCPuyxD+I8tT09Yv3Aiezow=
-X-Received: by 2002:a05:6512:3d0d:b0:5c0:3996:4cef with SMTP id
- 2adb3069b0e04-5c38615b2c6mr481253e87.19.1796388066847; Fri, 04 Dec 2026
- 04:41:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=grBxEVJl;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YaniupK1
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BIfH22471656
+	for <linux-pm@vger.kernel.org>; Fri, 4 Dec 2026 13:11:27 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	ylLUvmF91GaNlS0To3bwVU7JMnnD12jMgYwcvZMfHfQ=; b=grBxEVJlIdJoIKxI
+	oIjTawiNfZToBJxCl5fHQFGZdLRzQt+hFqoPhHkWzIqztRObra6eSmGTUBmii6t3
+	pX14IBeIK0Kp+LH+PkKnpxBVDXd2ilJ+dn3t84cshY7Idb2T9GoLTRv4b0h7sF4i
+	OEb/TtDRhYSJqYcIHpeA/xSYros9H1Aah17rcijjpko4iZklsMAeNcJ3GJIhv4TS
+	7g965tTCMyfroeWB74fFNIYmmiCHi6HKml83d8pvH+dpcwCA610KEw1XE/ETS2pV
+	DfRHhrDDpRmtKWiHhK/Q4i4voFY8V0e4L21zSzjsTe6TNinQ6plcWluu3Bwzgjl6
+	oz1ksg==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7xse4q-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 13:11:27 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b4232374d6so1117042a91.2
+        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 05:11:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796389886; x=1796994686; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ylLUvmF91GaNlS0To3bwVU7JMnnD12jMgYwcvZMfHfQ=;
+        b=YaniupK1mYMwwjQtHBvsUef73avd4aGTx5vpBLlMdM0y244z43ZbT7LIgMtY37Ze4q
+         NCPMlIJs5G+CTFSsg/NkXxUfeqKfxIUDmKxbcMn86aYX6lbYI5vOSrkLXYRObKfllAsh
+         RaVb6e+7iJXEoVN4BPU82JsFeR4Dgq8jzw/nR5ppMmHVRRUQWpvS6l8CRPkqCVf4Rc73
+         37xtysEr7fgrwLHX6cGoeKgkcGsVXM65s0anuGUXhlwUJkF4NfPosZOpe5jmquAgrnwe
+         1AEecVpv+Xjj0/5PCmlNGRyAdjq123qB9oc7UJ+uyWuxGKRopxWi3SFlcKpp52PVb1LB
+         3vyw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796389886; x=1796994686;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ylLUvmF91GaNlS0To3bwVU7JMnnD12jMgYwcvZMfHfQ=;
+        b=bMyenNy83dyLQo/5XnO5qLbHQ/G+w9hOX3ldsTmE2S33Y53Emda+B3yr8kv3BJh35f
+         EGMWWCr9wsWAwixTD2x4F17AhW8wWzGyONoWXxntS+0VWxaSZ1GINiH8OsohF22VFH65
+         YfPej3XbKGHqN7T0v1WoB+tEIvRgU/LBJHwSjaPQV3u6YnxlLrbsg6u+Ydk03u6JOgqW
+         OoaJUvoDB36UUCqNnSnF7Rwr0lJiN2i9pRRM/RoOXYPshiHSjexe0YEl8Qa0Rov3e2zC
+         X4zjEtRC2Fnq3rkeK0bSMUP4TO8g3Z33/kugKkZq1xaF8ydUhH64U58M9T8PolHNlBBN
+         aTZA==
+X-Gm-Message-State: AB4q+uFPiyeDTw4e/690921tAretwcE9X+0db/7RE+HCbd4t+N+JZzzJ
+	Lw1832cKE+19UQ724raGEql+UD4YKY97iAYThOFPCalyz53f8mc6Vmh0SdzxwMj6ksDb2H6Wktc
+	Oc6ep0msMHFRIrgIevD5G2aJj73kgZ11PH7DsDvTChDn/K4j4VnuJY4vJO8c88Q==
+X-Gm-Gg: AZFdTZdLu8aLham9KQaJCAG4riHMqyOZ98OMxg2LGTmjj1CHb/pGca5YAFyJPMTc4xu
+	BqKuATnYS6Gw6O8sQ+Tyaj0IAsinIdR9INSjmlgn3deLmZPDJrQjvgcvi27mOVuX094caa8rcX/
+	PXpr33uMyRvd6Zd8HjxnCadIYDpJXw1bUD7/5ILQiTQDBSs1YUYWHX6nkGUL+dCjydf5HyPbybX
+	7znorZx3y4XL1SCkTvv1r76oObA2ywWbZygVWSJ/JuMMwcqfIFGkBKFlwJbfa+aOYlbWUr+8zBh
+	4BtNaT1b3KVAwpOtyWz4n0IO/mPl+jHZ3wvQ5XwEE42jEhSRuEqY7sB2pNvcKh6BEXS1kHGzAB1
+	N2aLVEGSg3vNWiCDabK/A6FOKXQm9xYWFzs2UjCjHw7LPzumJSJHPaj4T+18jP/f/6+jw66EeEN
+	grt0hhg3tZoSC/LcAA4VlCIqzbJoICByTcZS7f6AR5rHo=
+X-Received: by 2002:a17:90b:5603:b0:3ac:80de:44e8 with SMTP id 98e67ed59e1d1-3b5e0684b5cmr1903004a91.43.1796389886087;
+        Fri, 04 Dec 2026 05:11:26 -0800 (PST)
+X-Received: by 2002:a17:90b:5603:b0:3ac:80de:44e8 with SMTP id 98e67ed59e1d1-3b5e0684b5cmr1902957a91.43.1796389885621;
+        Fri, 04 Dec 2026 05:11:25 -0800 (PST)
+Received: from [10.133.33.37] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5e2569e3esm2795217a91.7.2026.12.04.05.11.19
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 05:11:25 -0800 (PST)
+Message-ID: <e8a8f1b0-dc3b-4ec5-bf38-c65b0e79e8c7@oss.qualcomm.com>
+Date: Fri, 4 Dec 2026 21:11:17 +0800
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,115 +114,78 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu> <20261204-fix-cpuhp-state-names-v1-10-32e62361ce1d@csail.mit.edu>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-10-32e62361ce1d@csail.mit.edu>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 4 Dec 2026 13:40:54 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0hJbs852_Bpz=kQAxQCG7kgZ-sOHGGadTXZYrE1fx7cWQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pgWOtQQ21c-GgqHLx8BNK6iSc_JwycCWEEaT_jh45R3qjBln2cKvpTcAg
-Message-ID: <CAJZ5v0hJbs852_Bpz=kQAxQCG7kgZ-sOHGGadTXZYrE1fx7cWQ@mail.gmail.com>
-Subject: Re: [PATCH 10/14] powercap/dtpm_cpu, hotplug: Update name & callback
- to match the hotplug state
-To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>, 
-	Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>, 
-	Tejas Patel <tejas.patel@xilinx.com>, Rajan Vaja <rajan.vaja@xilinx.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
-	Anup Patel <apatel@ventanamicro.com>, Conor Dooley <conor.dooley@microchip.com>, 
-	Caleb James DeLisle <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
-	Alexandre Torgue <alexandre.torgue@foss.st.com>, Herve Codina <herve.codina@bootlin.com>, 
-	Chris Packham <chris.packham@alliedtelesis.co.nz>, 
-	Markus Stockhausen <markus.stockhausen@gmx.de>, Sander Vanheule <sander@svanheule.net>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Sudeep Holla <sudeep.holla@kernel.org>, 
-	Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Christian Loehle <christian.loehle@arm.com>, Anup Patel <anup@brainfault.org>, 
-	Atish Patra <atishp@rivosinc.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Mike Leach <mike.leach@arm.com>, James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Yeoreum Yun <yeoreum.yun@arm.com>, 
-	Radu Rendec <radu@rendec.net>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>, 
-	Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
-	Griffin Kroah-Hartman <griffin@kroah.com>, Lukasz Luba <lukasz.luba@arm.com>, 
-	Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, 
-	Etienne Carriere <etienne.carriere@linaro.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
-	Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, Mao Han <han_mao@c-sky.com>, 
-	Mete Durlu <meted@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, 
-	linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
-	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, 
-	coresight@lists.linaro.org, linux-leds@vger.kernel.org, 
-	op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, 
-	linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, 
-	Prasanna Kumar T S M <ptsm@linux.microsoft.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, 
-	Thara Gopinath <tgopinath@linux.microsoft.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] rust: cpufreq: Add `Send` and `Sync` bounds for
+ `Driver::PData`
+To: Priya Bala Govindasamy <pgovind2@uci.edu>, rafael@kernel.org,
+        viresh.kumar@linaro.org, ojeda@kernel.org, boqun@kernel.org,
+        gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org,
+        a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu,
+        dakr@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org,
+        acourbot@nvidia.com, work@onurozkan.dev, nm@ti.com, sboyd@kernel.org
+Cc: linux-pm@vger.kernel.org, rust-for-linux@vger.kernel.org, ardalan@uci.edu,
+        zhiyunq@cs.ucr.edu, dzueck@uci.edu,
+        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+References: <20261204010823.10596-1-pgovind2@uci.edu>
+Content-Language: en-US
+From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+In-Reply-To: <20261204010823.10596-1-pgovind2@uci.edu>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=Jv1kP84C c=1 sm=1 tr=0 ts=6b12bbff cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=EUspDBNiAAAA:8 a=jhONT5jv93BO3eYAVi4A:9 a=QEXdDO2ut3YA:10
+ a=rl5im9kqc5Lf4LNbBjHf:22
+X-Proofpoint-ORIG-GUID: pmUF7s3XwG-zcZjKFjBik_89Qbj2szno
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1MiBTYWx0ZWRfXzQkUaAV0FMhc
+ ILZQhR5SLs8a4n6V2rOu2BOityhm6Wnf/qDQvq7trWSnaviTdrrag6hS+KBHPev1axGTgZcJpdm
+ UBQXwLOe0AJrzBgMNGBTinI+tB/rhoQtCi/fhUjHrhiO5RpJI3QKjVLZZe4pn5MZ7yKJMWslruL
+ 4MoXco/UIzyUm//I5vdgYaBMNBzeQOMA3lYWOI0SdgzZf5DPePQzF4tL/mzinWlgPI4CIeO6wrn
+ d/rz6YVz+9+4nnyuxuu4fOZjRCPIEgpEFZjrlDFKLr+ZdNz4Bp/JnqKcxGlhxAPQld3O3vUL9ck
+ CSgMdqtURGNxQGwcua4/dgNgeSRJ2FWQjXQNID7Klx0YBzO/y60j2YG5SB9v2I3Gh6UAAb8fk39
+ +74synC5JIk5JgOJGqSI4Ay3E7J+GlgN+i+snBnVRXaUouJ5qc0VPUtrOesBJEjsnYLplgzw3VN
+ td/ONphlh7wp+kfu3+g==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1MiBTYWx0ZWRfX0N4e34Y7wsno
+ LToROxAystU0DRH9EsJ8NF1QuBRXlQ5MJxKPgHmPy7T3oyYKjZ0eUI6ct4zEl6OKBBdag3KMOxg
+ o6/tcvsT2CadAev/H0SD8Xr8XCFBmNY=
+X-Proofpoint-GUID: pmUF7s3XwG-zcZjKFjBik_89Qbj2szno
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 spamscore=0 impostorscore=0 adultscore=0
+ malwarescore=0 clxscore=1015 priorityscore=1501 bulkscore=0
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612040052
 
-On Thu, Dec 3, 2026 at 8:20=E2=80=AFPM Srivatsa S. Bhat (Microsoft)
-<srivatsa@csail.mit.edu> wrote:
->
-> The powercap dtpm_cpu driver registers a CPU hotplug teardown callback
-> at CPUHP_AP_DTPM_CPU_DEAD, but names the state "dtpm_cpu:offline". This
-> is misleading because the 'offline' suffix denotes the (teardown-only
-> state within the) ONLINE section, and not the PREPARE section where this
-> callback actually runs.
->
-> Rename it to "dtpm_cpu:dead", following the naming convention documented
-> in Documentation/core-api/cpu_hotplug.rst.
->
-> Also, rename the registered CPU hotplug teardown callback to match the
-> state that it is associated with.
->
-> No functional change intended,
+On 12/4/2026 9:08 AM, Priya Bala Govindasamy wrote:
+> `Driver::PData` is required to implement `ForeignOwnable`, but
+> currently is not required to implement `Send` and `Sync`. Driver
+> callbacks can obtain shared references to `PData` via Policy::data()
+> and these callbacks could occur concurrently on different threads.
+> Additionally, `PData` can be moved across threads through `init_callback`
+> and `exit_callback` which transfer ownership to and from the C cpufreq
+> core. Therefore, `PData`, a type which may not implement `Send` or `Sync`,
+> could be accessed from different threads.
+> 
+> This is a soundness issue and no known failure is currently
+> triggered by any in-tree users.
+> 
+> Fix this by requiring that `Driver::PData` implement `Send` and `Sync`.
+> Additionally, for rcpufreq_dt, remove the unused `CpumaskVar` and implement
+> `Send` and `Sync` for `FreqTable`.
+> 
+> Fixes: 6ebdd7c93177 ("rust: cpufreq: Extend abstractions for policy and driver ops")
+> Reported-by: Dylan Zueck <dzueck@uci.edu>
+> Signed-off-by: Priya Bala Govindasamy <pgovind2@uci.edu>
 
-So Fixes: is not applicable AFAICS.
+Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
 
-> except for the update to the name string,
-> which gets reflected in sysfs output and instrumentation.
->
-> Fixes: 4570ddda4338 ("powercap/drivers/dtpm: Encapsulate even more the co=
-de")
-> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
-> ---
->  drivers/powercap/dtpm_cpu.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/powercap/dtpm_cpu.c b/drivers/powercap/dtpm_cpu.c
-> index 21355db6419d..39dd07bf0380 100644
-> --- a/drivers/powercap/dtpm_cpu.c
-> +++ b/drivers/powercap/dtpm_cpu.c
-> @@ -167,7 +167,7 @@ static struct dtpm_ops dtpm_ops =3D {
->         .release         =3D pd_release,
->  };
->
-> -static int cpuhp_dtpm_cpu_offline(unsigned int cpu)
-> +static int cpuhp_dtpm_cpu_dead(unsigned int cpu)
->  {
->         struct dtpm_cpu *dtpm_cpu;
->
-> @@ -292,8 +292,8 @@ static int dtpm_cpu_init(void)
->          * callbacks at different moments when the CPU online mask is
->          * consistent with the power numbers we want to update.
->          */
-> -       ret =3D cpuhp_setup_state(CPUHP_AP_DTPM_CPU_DEAD, "dtpm_cpu:offli=
-ne",
-> -                               NULL, cpuhp_dtpm_cpu_offline);
-> +       ret =3D cpuhp_setup_state(CPUHP_AP_DTPM_CPU_DEAD, "dtpm_cpu:dead"=
-,
-> +                               NULL, cpuhp_dtpm_cpu_dead);
->         if (ret < 0)
->                 return ret;
->
->
-> --
-> 2.43.0
->
+
+
+-- 
+Thx and BRs,
+Zhongqiu Han
