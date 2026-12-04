@@ -1,55 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796415749;
-	b=RRSm+zI8IRckLsWuoNeTp8Uo7aC7jnJz5sIpc/dX6gMwXy/RJDh6B8RVlLxSS3nxLtx8
-	 wLR/ONS0csZ6kpZ3LcVEsA3KxaptLAKrZUVYvoT0Unrxzc02R+ZjCQDDKUKMGOBq3kPhB
-	 hq7qMKz7TjoScmFomYU3A778GLjfRZ1zGPqOvTYWMFnWnGOvItlRgzdgaXcsRIqThtgY+
-	 dBgS9ZtyBETxGRiyyY4ZsASTA6VSKaq/SWqZB2+ZB9QnJfIIdynPA4osH1sCStm225Lst
-	 dvZI9ZamF6Xvzz6skEHKObE76i/TBfxOaO3zzNIelqzCft7b/Rz5sVV+wH72SCU6kFQ==
+	t=1796415844;
+	b=CiYYIyuCh9aa2lAqS6hZbB3ActjO3tknjQJRB7uF/dxrw4z1RxGlwc74DKjDz0LpHt4N
+	 eN717QCP0Fcomw7qS9BOFXcwQOsi7bVy9CsrVV7aZ4F6taJNhHvAc94kKVKnAfMwYe4lN
+	 P+Ym+nhqut1tfBkwHpHbtoFpup2bXdVNH1NjrvEC9ESPaRrHCS6YV45xksBAaQiiPSn+S
+	 SSRaiKWGnx8Zo2wGDEjDJXgO1GaODCesVZETBK7bs9iG0QL769/nL0HDW16nwVcIb9SRx
+	 MZYyzSKvHO6JmKx1C8oGHSkyJ4x/5nHr0nqO9QLFH3j+dDtknXmJM5pF5P8pS4zA4Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796415749;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=lzlSduvHovPEwDCDevmjD+qMJTNI1rumXwp2Q2iZI3g=;
-	b=BQU0/IywIoXTvgIB/BVOl9urYOSSQ8Qc19ahTeT+u6rOJfUnEU63yDPDBGCEU06giUXX
-	 BGPWDMeN75kpsr2PXbCZWn2osffOtZyHAWdA/0aIO3DVI2JOLcf+lDneNrCKYhC89DyX9
-	 1Q4FDTXuDIBogGh6za56CV/dZgL9w2mJhLkh0feKWU4o/qr5A45wNY/dqXg6xBC1Me1kg
-	 XboSrNHr/xPLIz0zDUgN3huHqAZdyMMxlxO+uAksfsmw7PgCyTwIgyOeo8yu7BXt3e/YC
-	 /hgjbfwX7TmSN2A5CBAGY+4L9uXIb8Y6NYs/Ozmqdsvvz9Ez+pexGwguy9V0G4ks9pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796415844;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=51whCyTa/65KuvCo+uRaLLNlrWKKpqNkIRuCFoT4+G0=;
+	b=r2WHy5qqw2ZAS9jaZ0bl2xlSKU+6tLNFv2amjH0SPT23y39np3VlIaXMp66UL1IxWzrP
+	 8wq6qMcaXeT6pR6YnbZKTNIbPDNBwVx6InF37IE+KkhdK3DIMIQcgOD9bOa1szAra/1sd
+	 3a/mxMz7lCj0gMmh1mkNWJEJhLipeLW25eLE3sGz/3pHwfdL4mx/vyrb31XTCv9wVizjp
+	 of7aZVhfL6xAcz8qSzL6KNIpMIcHEaFg7iNCPIGkQ5tX1jjagXUgbEGTBplRjSE5ExXPj
+	 enMqxzetQNjajolr+3MnA9PduXSOgGbiUnxa1sYweRTUR89hNju1jhdtZVgNPNt+V/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkVHiw8l;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h5zH57Xo;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD98D606A32D
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 20:22:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5307C606A32C;
+	Fri,  4 Dec 2026 20:24:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5307C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkVHiw8l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4D391F00A12
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 20:22:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796415749;
-	bh=lzlSduvHovPEwDCDevmjD+qMJTNI1rumXwp2Q2iZI3g=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=JkVHiw8lOWM8CclCwNNAsFxHGqv5mRB4ZXAjR4nRaG9Z38TJRgrx6DuNXAjfLWQQg
-	 74MJktUZUmQHnchQT2i/n1X/DWCwGdr8QwGgpX3YLknXdXQI2OSCMyi2uqbM41SUyf
-	 iHOFYqHuZAILbMJshyTtlXebEjNEst+wpMvu3xmRawwL2onDSn71KPDkihcxwj7Slk
-	 yT4qS104ao4JLEuNjw97wEPrU5WgMM3eE8zrDS3o/Y6wkBBXDlg0DAsPWP/dv/Ss74
-	 a+PTEMRSBS9UcPa6wvhvy/20JprXOVHkJ9tSkWpo7NmCZ2QnEBNxANecete/Rzsdde
-	 MCBYhCtUaLEiw==
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c158c4c15fso1431752e87.1
-        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 12:22:29 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFN7SJtuBGxsEDQoDkxC976qVkcwtlCiY3jsal6vODP/I8l5dhfELOyvwg/m0d4wT0/NZQx4Xh0Zw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9J67VwZPvRdl9MUdjfIEBdaO57Qx8JsOcnO6Ncg/Q7q4QqEIWG
-	lh9rHiwHMc6bOv1sEqJNNZyRP9KsvYAMc6gOHUMjA+NvTxtaz6MNkgr/MvJQsp3KimLc00xyI/J
-	VNdUcKNMY5Dnb7HBsfsXxFOhz3OpCxZY=
-X-Received: by 2002:a05:6512:128b:b0:5bf:f6c1:430c with SMTP id
- 2adb3069b0e04-5c3799a3030mr1559959e87.8.1796415748119; Fri, 04 Dec 2026
- 12:22:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h5zH57Xo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796415844; x=1827951844;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=51whCyTa/65KuvCo+uRaLLNlrWKKpqNkIRuCFoT4+G0=;
+  b=h5zH57XoRzbxe6Cs87YRg3/aoYhQnRLF5oiTkSVrE5D1K9Jy08isEaqM
+   Edz7zBjRTLuyB2LPjzzQF5AeFD28H95U1sUnF7W+Icb9FMKzX0roDCFAj
+   ExrYbkKwASWJZkYCHRCshoBZX6KDZ3V4mHi4ZbgiOAYbwcSfLbGdSLlmu
+   xAmBVfMoMcSc5wdA2bxI3hGrbKHBtlK9SK2NV8v7xBPr15nOJfxLzKu6i
+   vnwnuqVowgWSciwC9gtPtAroHkAq0Xa3inlRqS7tXTLHL13lWbPCAx++Y
+   YajySLLGApioo7ZRIKgPXxQD9blzemaHKMSmxNxOzqhEYAJtYIMoNcJAq
+   w==;
+X-CSE-ConnectionGUID: WGBVWasBTGKLywalrQEfMw==
+X-CSE-MsgGUID: rSeiO3lpTTSKN62nBWw9Yg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5293523"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="5293523"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:24:03 -0800
+X-CSE-ConnectionGUID: LJUu7G39TUa94pw6NujqVA==
+X-CSE-MsgGUID: 85YT5Rq0RW64O/8liq8jbw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="14421976"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:23:51 -0800
+Date: Fri, 4 Dec 2026 22:23:49 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: aditya.garg@linux.dev, alexandre.belloni@bootlin.com, andy@kernel.org,
+	asahi@lists.linux.dev, bhelgaas@google.com, bp@alien8.de,
+	brgl@kernel.org, dave.hansen@linux.intel.com, dlechner@baylibre.com,
+	dmitry.kasatkin@gmail.com, eric.snowberg@oracle.com,
+	griffin@kroah.com, hansg@kernel.org, hpa@zytor.com,
+	ilpo.jarvinen@linux.intel.com, j@jannau.net, jarkko@kernel.org,
+	jic23@kernel.org, jmorris@namei.org, keyrings@vger.kernel.org,
+	lee@kernel.org, lenb@kernel.org, linusw@kernel.org,
+	linux-acpi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-leds@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-pm@vger.kernel.org,
+	linux-rtc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-watchdog@vger.kernel.org, linux@roeck-us.net,
+	mfd@lists.linux.dev, mingo@redhat.com, neal@gompa.dev,
+	nuno.sa@analog.com, paul@paul-moore.com, pavel@kernel.org,
+	platform-driver-x86@vger.kernel.org, pv4k@odayny.com,
+	rafael@kernel.org, roberto.sassu@huawei.com, serge@hallyn.com,
+	sidemantoine@gmail.com, sre@kernel.org, sven@kernel.org,
+	tglx@kernel.org, wim@linux-watchdog.org, x86@kernel.org,
+	zohar@linux.ibm.com
+Subject: Re: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
+Message-ID: <axMhVQ8seOE1nIVD@ashevche-desk.local>
+References: <axLL5X8wA-DULZgY@ashevche-desk.local>
+ <20261204195744.2906-1-atharvatiwarilinuxdev@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,75 +99,54 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203195529.3063246-1-lee@kernel.org> <20261203195529.3063246-2-lee@kernel.org>
-In-Reply-To: <20261203195529.3063246-2-lee@kernel.org>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 4 Dec 2026 21:22:16 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gg5PiSxAS_BGGCy3t2KXeP+g3isSJwi-iVr6i7sGmPvg@mail.gmail.com>
-X-Gm-Features: Aa3M54qKXvfkpazketqMs5xf3Ih2jWxcS0_gz0skYwhzLvr0_8u7LwOVRogAKaU
-Message-ID: <CAJZ5v0gg5PiSxAS_BGGCy3t2KXeP+g3isSJwi-iVr6i7sGmPvg@mail.gmail.com>
-Subject: Re: [PATCH 01/10] thermal: intel: hfi: Pass byte size to
- alloc_pages_exact() and free_pages_exact()
-To: Lee Jones <lee@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, Jez Ng <jez@sfcompute.com>, 
-	Aubrey Li <aubrey.li@linux.intel.com>, 
-	Ricardo Neri <ricardo.neri-calderon@linux.intel.com>, Len Brown <len.brown@intel.com>, 
-	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204195744.2906-1-atharvatiwarilinuxdev@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Thu, Dec 3, 2026 at 8:55=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
->
-> intel_hfi_online() passes hfi_features.nr_table_pages (a page count) to
-> alloc_pages_exact() and free_pages_exact() instead of the table size in
-> bytes.  When CPUID leaf 6 enumerates more than one HFI table page, only
-> a single page is allocated, allowing hardware writes via
-> MSR_IA32_HW_FEEDBACK_PTR to corrupt adjacent physical memory and
-> intel_hfi_process_event() to read out of bounds.
->
-> Convert the page count to bytes using hfi_features.nr_table_pages <<
-> PAGE_SHIFT, matching the local_table allocation.
->
-> Fixes: 2d74e6319abe ("thermal: intel: hfi: Handle CPU hotplug events")
-> Closes: https://sashiko.dev/#/bug/linux-213cb649-d604-43fc-b43b-8cb453a25=
-2d6
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
->  drivers/thermal/intel/intel_hfi.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/thermal/intel/intel_hfi.c b/drivers/thermal/intel/in=
-tel_hfi.c
-> index 8ff094eccbaf..19355679c1df 100644
-> --- a/drivers/thermal/intel/intel_hfi.c
-> +++ b/drivers/thermal/intel/intel_hfi.c
-> @@ -470,7 +470,7 @@ void intel_hfi_online(unsigned int cpu)
->          * even after having been reprogrammed. Keep using the same pages=
-. Do
->          * not free them.
->          */
-> -       hfi_instance->hw_table =3D alloc_pages_exact(hfi_features.nr_tabl=
-e_pages,
-> +       hfi_instance->hw_table =3D alloc_pages_exact(hfi_features.nr_tabl=
-e_pages << PAGE_SHIFT,
->                                                    GFP_KERNEL | __GFP_ZER=
-O);
->         if (!hfi_instance->hw_table)
->                 goto unlock;
-> @@ -508,7 +508,8 @@ void intel_hfi_online(unsigned int cpu)
->         return;
->
->  free_hw_table:
-> -       free_pages_exact(hfi_instance->hw_table, hfi_features.nr_table_pa=
-ges);
-> +       free_pages_exact(hfi_instance->hw_table,
-> +                        hfi_features.nr_table_pages << PAGE_SHIFT);
->         goto unlock;
->  }
->
-> --
+On Fri, Dec 04, 2026 at 02:57:44PM -0500, Atharva Tiwari wrote:
 
-Applied as 7.4-rc material, thanks!
+...
+
+> > > +	bool has_interrupt;
+> > 
+> > Why? Isn't non-positive value means no interrupt?
+
+> > > +	bool interrupt_enabled;
+> > 
+> > Why? Isn't IRQ core provides something for this?
+> 
+> Sorry if i was not clear, but basically
+> 
+> has_interrupt means that there is a interrupt line present in ACPI and
+> the driver should write to NTOK key.
+> 
+> interrupt_enabled means that interrupts are enabled (NTOK written successfully)
+> and interrupts can be used for reading and writing, thats why when a interrupt
+> is missed, the driver sets interrupt_enabled to 0:
+
+Okay, so this is the state of the communication with the remote side.
+
+> +	if (smc->interrupt_enabled) {
+> +		if (wait_for_completion_timeout(&smc->cmd_done,
+> +					msecs_to_jiffies(SMC_TIMEOUT_MS)) > 0)
+> +			return 0;
+> +
+> +		smc->interrupt_enabled = 0;
+> +		dev_dbg(smc->dev, "mmio/wait: interrupt missed, reverting to polling\n");
+> +	}
+> 
+> interrupt_enabled is not used anywhere else except in the resume code.
+> 
+> I will remove the has_interrupt variable, because you said non-positive irq
+> means no interrupt.
+
+This is usual interpretation of a value in IRQ (that's why in many places in
+the code it's signed; where it's unsigned 0 means NOIRQ).
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
