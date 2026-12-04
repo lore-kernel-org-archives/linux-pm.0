@@ -1,47 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382877;
-	b=4tM0ybCo6yZo5B8ro/ZRvDpADaiaeX0BKyP1SKptM/yKE9bGkX1ZeAuhqMEG2GrMi8L8
-	 vqTTsmxWYFamhPSlXZK9PSgzyrGk84mPALhEYnKQg1tz+pDIYYX2Kl3MuyplZHoYFmajk
-	 ZbTDUXPp0bObOJb03ZI2iaDoGpnt19n7NcDjEZk+ir6QFN9kyhmillaWF7MgbfYPyXRzZ
-	 p6ZQwhu08aWBLLD6R7c7NG7ejLMtvgdsXjAN2bcssoO6A0dq9lPVi/dOux2jp0kwcE6gD
-	 3LN1ZBBFdpQB0h3UZxidE4yZipIDRUCmhCAyC6qCqEuEVOfB6gZ9VL2jWFbYjoKteqQ==
+	t=1796383053;
+	b=GwZrFKyJXJ14V6FCC/v2mE/lLMi4I79jKO8NhAmsoKP4E10mPBDeO9JamF3B2HBhMasw
+	 1CSv/5wdmo+s4cph8Q33I+xCBo5GrJ6Zi11MJNV+6R1UJwlkl5NApQdRwOA/s4NA4XL2x
+	 IKApeJZcVszP10jkBi0NWtsD4GUBRFipCXCQYruvzywnm5FcWZmFgp0O0DG7P8qXr+MKc
+	 MdcSKxAc09NAFDVBEXWDwYqGsl1VZSdvDDqA2ak6PMxpBQi4LLCHRnwhrdb1px04Wkeaq
+	 ue2a/od2EYOiMCSAQ0nzZsu4Q2v0vwQ2GG/M3Fvr15uSnOvQxYa7tA9ii8Na+0zY5/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382877;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=nz3UXv9SOP1rw18IMztFpQ/EwXfNE1LkjPX4lFYkQ00=;
-	b=xWEeko+w2xj480pJCQZ9nS0U2BcOiK05+p2YSkFrP+zqqmaeNgXQXE9gYJtwZvOorBeX
-	 ia+r5lx1eFeRtScfT/KbrwFq1nVayDV97Ec/gPRk83HLaq9sTEdX4KTn3lCDP0W2tjCcs
-	 iFcPCS5HJyz/erKmrsrY+0TnnSW0gek39na67lB+QFhX1hXkNA3BZn8NdJoAg4xiLqiG1
-	 ZO1Oj1uppyzZxDuKmRw9o5vC2FEq/gYGfBbmqhBCIQJTXd9IQMH7m2E3ZVgYD3vhL5r+6
-	 MZTN5SAyUxj9JzNvQZI57Iq2gxfd6GXfMPlHorvtkkvNPP5TRad50ykoATwiwVzb2NQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383053;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:Content-Type:
+	 X-RootMTR:X-EPHeader:X-CMS-RootMailID:References;
+	bh=FdV5cqr1KzRzch2qD8vObU4IMA4NyuL+3RR16T2E0Ec=;
+	b=muNDyEnsTOK7nqd0DDUX7G07kV7XQJoP32UzjowkZP9nW5zrfR6Q1gh9/u7Ltk4bSbny
+	 syKSsMqQEX2KfSi4LyGci/Pcbhcim0icYYwdgfXwueFjnfqRzwAeGWS/GICAXJ1qs5iZR
+	 eP24m6000IO2ZgGWglwnKCXg5Ml0NRKJ5ekryLaCg84Kv7IER2nggFGx8g82ceIB1j65R
+	 JJJXZYqQSVRh+HRglue1yo5+hwnpqXJzHog76oA58znkGf0+5yIxq/sOMKBJGgB9bg6ub
+	 9mMrmQHGFSapmqavM0coq7ggnfnoLGhvYHeHEeyxxAMmd75gUWV0OeoDKhNcxrCFCRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OICN6MtZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Moay9FFa;
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4697B606A334;
-	Fri,  4 Dec 2026 11:14:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06367606A336
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 11:17:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06367606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OICN6MtZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44D831F000CE;
-	Fri,  4 Dec 2026 11:14:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796382877;
-	bh=nz3UXv9SOP1rw18IMztFpQ/EwXfNE1LkjPX4lFYkQ00=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=OICN6MtZPJuyat4pvvp5y2ivhGyBLzcxFArsgWRkU0FutISJCwVn0aQEUYFPQHu8b
-	 U7nVpJ3kRF5l8H7/vTcTJHvNfiTso/Qc5VWhPvuJ4+kxq7LH/3WEJBcsANB8A52sOg
-	 +WTloohWOBj891Oe72wG2dRlfmd+5UglhXAs9in8N/h3PTpsl1fPx8A1DtgnKibM9d
-	 +K04SpDHVT2r1ZpEBucc6onoBTinxXVJ55T7DUgIZF0gbhnSke3AZMDpeTWFOJTdNy
-	 4CQ4itEbanyn6yMJDhTbiw/qbn1xBftaDqZ7aQSR/6abH4iHMdKypcFOtGjq8bhUGU
-	 1pX8M/oM3u8bQ==
-Message-ID: <ad6bde39-fe0e-4c02-b41c-3d75797396c5@kernel.org>
-Date: Fri, 4 Dec 2026 11:14:31 +0000
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Moay9FFa
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261204111729euoutp014583ffe92e41855d4645f836f2c6a371~uCN29KvIP0639106391euoutp01m
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 11:17:29 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261204111729euoutp014583ffe92e41855d4645f836f2c6a371~uCN29KvIP0639106391euoutp01m
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796383049;
+	bh=FdV5cqr1KzRzch2qD8vObU4IMA4NyuL+3RR16T2E0Ec=;
+	h=From:To:Cc:Subject:Date:References:From;
+	b=Moay9FFaPP++iAfH6m578gZ09VZ/yUnpKaAwDseyLeQ9hXqM8ImR1bqSFsYNYStQp
+	 o/tIuxuJA/V+CJogAVqIGnwGXRJXie5aIuGNug2eu7M9Lw53ht0glncIUml12cT46v
+	 +ygX4nra+7I5ECa4OkTSofUnpJvqd1Mn5Mo86No0=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261204111729eucas1p280d3416d214b00af58fe79fd45a4184b~uCN2i9nYJ1491314913eucas1p2K;
+	Fri,  4 Dec 2026 11:17:29 +0000 (GMT)
+Received: from AMDC4653.digital.local (unknown [106.120.51.32]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261204111728eusmtip2e26aa6676a8ea53cd3bc78268a1a99f6~uCN1oF8H51200112001eusmtip2L;
+	Fri,  4 Dec 2026 11:17:28 +0000 (GMT)
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+To: linux-samsung-soc@vger.kernel.org, linux-pm@vger.kernel.org
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Krzysztof Kozlowski
+	<krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar
+	<alim.akhtar@samsung.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>, Bartlomiej Zolnierkiewicz
+	<bzolnier@gmail.com>, Ingo Molnar <mingo@kernel.org>, Frederic Weisbecker
+	<frederic@kernel.org>, Ulf Hansson <ulfh@kernel.org>, Peter Zijlstra
+	<peterz@infradead.org>
+Subject: [PATCH v3 0/4] Fix long-standing issues in legacy exynos-cpuidle
+ driver
+Date: Fri,  4 Dec 2026 12:17:17 +0100
+Message-ID: <20261204111722.1354682-1-m.szyprowski@samsung.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -51,99 +75,94 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 03/10] dt-bindings: interconnect: add the Qualcomm
- SA8775P Titan camera NoC
-To: Atanas Filipov <atanas.filipov@oss.qualcomm.com>, djakov@kernel.org,
- linux-pm@vger.kernel.org, linux-media@vger.kernel.org
-Cc: mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
- abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, loic.poulain@oss.qualcomm.com,
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Prashant Shrotriya <pshrotri@qti.qualcomm.com>,
- Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
- Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
-References: <20261204075339.4077387-1-atanas.filipov@oss.qualcomm.com>
- <aQxahBTYfnNKvb-vJJhSHhtPre8fdTAfRXAjhtQPqITsNUsf3qAdqn1sAxnufb3NxKpltXZ0D582JnXzOR9mQA==@protonmail.internalid>
- <20261204075339.4077387-4-atanas.filipov@oss.qualcomm.com>
-From: Bryan O'Donoghue <bod@kernel.org>
-Content-Language: en-GB
-Autocrypt: addr=bod@kernel.org; keydata=
- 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
-In-Reply-To: <20261204075339.4077387-4-atanas.filipov@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261204111729eucas1p280d3416d214b00af58fe79fd45a4184b
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261204111729eucas1p280d3416d214b00af58fe79fd45a4184b
+X-EPHeader: CA
+X-CMS-RootMailID: 20261204111729eucas1p280d3416d214b00af58fe79fd45a4184b
+References: <CGME20261204111729eucas1p280d3416d214b00af58fe79fd45a4184b@eucas1p2.samsung.com>
 
-On 04/12/2026 07:53, Atanas Filipov wrote:
-> +  clocks:
-> +    items:
-> +      - description: GCC camera AHB clock
-> +      - description: GCC camera HF AXI clock
-> +      - description: GCC camera SF AXI clock
-> +      - description: CPAS AHB clock
-> +      - description: camera core AHB clock
-> +      - description: CPAS fast AHB clock
-> +      - description: camera NoC AXI clock
-> +
-> +  clock-names:
-> +    items:
-> +      - const: iface
-> +      - const: gcc_axi_hf
-> +      - const: gcc_axi_sf
-> +      - const: cpas_ahb
-> +      - const: core_ahb
-> +      - const: cpas_fast_ahb
-> +      - const: camnoc_axi
+Hi All,
 
-Right so this maps back to the comment I just gave. I think one of these 
-clocks is the core ahb/axi confusingly core_ahb is missing from sc7280.
+I had some spare LLM tokens to burn, so I decided to investigate the
+long-standing issues in the legacy Exynos CPU-idle code. This patchset
+is a result of that. Most issues were related to the Exynos AFTR (ARM
+Off, Top Running) handling. They lead to random memory corruption,
+crashes and RCU warnings on Exynos3250, Exynos4210, Exynos4212/4412 and
+Exynos5250 based boards. They show up mainly in CPU-idle stress tests,
+in CPU hotplug tests and after a system suspend/resume cycle.
 
-So, I think you should have an ahb, axi and cpas_ahb clock in 7280 then, 
-based on this list and I suggest core_ahb and camnoc_axi become "ahb" 
-and "axi" here.
+Patch #1 fixes the coupled AFTR mode (Exynos3250 and Exynos4210). There
+CPU1 was powered down while its data cache and SMP coherency were still
+enabled, so dirty cache lines migrated to it were lost.
 
----
-bod
+Patch #2 restores the ARM_CORE_OPTION registers of the secondary CPUs after
+system suspend on Exynos4210. Without this the coupled AFTR mode stops
+working after resume.
+
+Patch #3 fixes the non-coupled AFTR mode (Exynos4212, Exynos4412 and
+Exynos5250). Checking num_online_cpus() is not enough to know that the
+other cores are really powered down during CPU hotplug, so the patch checks
+their power state in the PMU before entering AFTR.
+
+Patch #4 fixes the 'RCU not watching' warnings. These have been triggered
+since cpu_pm_enter()/cpu_pm_exit() stopped handling RCU on their own. The
+patch marks the AFTR states with CPUIDLE_FLAG_RCU_IDLE and calls
+ct_cpuidle_enter()/ct_cpuidle_exit() only around cpu_suspend().
+
+The patches are ordered to ease backporting to the stable kernels.
+Patches #1-#3 fix issues that go back to v4.x and don't depend on the
+RCU idle rework, so they apply to all the maintained stable trees. Patch
+#4 fixes an issue introduced in v6.3, so it comes last and is needed
+only in v6.3+ trees.
+
+Note: these patches have been developed with the help of an LLM-based
+coding assistant under author's supervision. All of them have been
+reviewed and tested on real hardware: Trats (Exynos4210), Trats2
+(Exynos4412), Rinato (Exynos3250) and Snow (Exynos5250).
+
+Best regards
+Marek Szyprowski
+
+
+Changelog:
+v3:
+- fixed more issues pointed by sashiko review bot:
+  patch #1: enter WFI directly instead of cpu_do_idle(), which accesses
+  memory (cpu_vtable) while the D-cache is disabled, added '.arch armv7-a'
+  directive to fix build with mixed ARMv6/ARMv7 configs and a 'memory'
+  clobber to the inline asm restoring the D-cache
+  patch #3: fall back to WFI in the coupled driver when AFTR is rejected
+  to avoid busy-looping in the idle loop, fixed Fixes tags
+  patch #4: switch off RCU around the new WFI fallback in the coupled
+  driver
+
+v2: https://lore.kernel.org/all/20261203225013.4186872-1-m.szyprowski@samsung.com/
+- patch #3: propagate the result of exynos_enter_aftr() in
+  exynos_cpu0_enter_aftr() (coupled cpuidle driver), so the AFTR entry
+  rejected because CPU1 is still powered is no longer reported to the
+  cpuidle core as a successful C1 state transition (issue found by the
+  sashiko review bot), extended the commit message accordingly
+
+v1: https://lore.kernel.org/all/20261202121441.1707512-1-m.szyprowski@samsung.com/
+
+
+Patch summary:
+
+Marek Szyprowski (4):
+  ARM: exynos: Exit coherency before powering down CPU1 in coupled AFTR
+  ARM: exynos: Preserve ARM core options across suspend
+  ARM: exynos: Enter AFTR only when other cores are powered down
+  cpuidle: exynos: Let AFTR state handle RCU idle itself
+
+ arch/arm/mach-exynos/common.h    |  2 +-
+ arch/arm/mach-exynos/pm.c        | 81 +++++++++++++++++++++++++++++---
+ arch/arm/mach-exynos/suspend.c   | 29 ++++++++++++
+ drivers/cpuidle/cpuidle-exynos.c | 31 ++++++++----
+ 4 files changed, 127 insertions(+), 16 deletions(-)
+
+-- 
+2.43.0
+
