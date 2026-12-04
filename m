@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796416743;
-	b=k5bg+CEYmRHwVz1Ml1SF+VHEWU6RWJe1DeWRyK2rLmZPtdLYJXq8XOm7IsIJkXL7qFmS
-	 aHB2MMJ4eXpMZWcJw9klESwgf1rFh8C2EpJ2E5D07HnCKZAGnWuEBegXd6QaRWzVRtCf0
-	 kSYnGn5j7uGm7ewCjSDPtscw503yrF7Mi5PXKwBkcVO+jU7E3HGp1ud7tOITSLBEbiEXy
-	 N0AIW04qzsUMUG0bkgCETFVtcPxH0Nvkim980BphAf1xPYCLadGJ0p0STFU4Qg1WcMQhq
-	 Ms0EPvcN+CRBDhY9P7bd69cPtN3jZmCahVfJmgzf2Z3uS6vqY2veoDDao+NPbKE5bAw==
+	t=1796416960;
+	b=LA33Pq8CHbgS4TAcUKDPW+gV+V3N3h9qCYJl+hPsACQiyh6pVQuaJBS44CJLqOp6LOab
+	 2VUcEUR+emcH75MYMBftpjWlo7zg2yRHukMEkkUnl219tbvA+ueJo+JS7s5lnyRF1847I
+	 YLuul/c/twXtgfvHZoiOFz5Vx8X/PQqkmscjZAALzqeTi3zXnA/y/Dp4ls9skI9J+jA/q
+	 2f0mNLSt+OBUNh02AqpLy94em+Jb+ftV18cvXwLpIJOStYevUWSgQlHqVtnbDBnTakCe4
+	 an5w4t1NrdU0I4M1g0Ilm4ezrjy+3xyAujgkxpXO51ooEGSZFzUJ1coMW2FcXBzFs8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416743;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416960;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=jgdzXzlEp92OvU3CEyBnxcnmyAFzSC3eif1ye+0vfNI=;
-	b=oSbouDgsvruKMaZfMzO72xDm3N1jOFhxMv2voGFPwZcTwx/0tvb+HS8xAh3lQGpEarNe
-	 v3Ojnq0iGtkLaPWYJyzKw4t3pp67zUumd8XTB+dOm6EpTbAWoDuESUGaI6sTjFO2cOn5W
-	 TqwLu2juQU6rnUpg4CkrgVpDXqBc/vgAv0to06PoemvgvPNX84onJnY9+YpwzPp/BQI5Y
-	 kqN2AL25fMpj/9pyRKCQv0jVYzJTpNnVkCbftqdcF5/34Bqz2Yrh7W3fEW7EcZSVTmdPw
-	 10cMIPxvhZ7MU3BkFKxGl5uq0R6Eo6OC7ht+5IwZfAXmTDr17LotpZJALzX4368L6rg==
+	bh=ojkNKFs09NTdOHXbMaupKpZ8nallNM+HaENxTTYaACU=;
+	b=w01wtzgxrnBviUVg3/LKUMgztTNrLnrepS1YEx8rrlAXtKvLOUXuwRgi07qRy4iW/Pxw
+	 Muy/AOvIG7PkIBYZEkdiZN9sqU4QlbaEBbDzieTa4wx/KEMwfHFtJPX9iMCEf54IGZIyK
+	 zvdyB41Nm1ug3GTh4W3IM5hBL+uUFPgAVC/ke9/4A/30N0UiwZX0+3RZ5fUuxevTqG7qw
+	 dXk5tT0v8ahg5n4QQKlzO+2NIhfswwlWs4jyTAVZz/4QIo32x0keO2k/W004+RhRu5Qbb
+	 YdTuD6bEF1C/R4YGlx13iQkCeleUx+ki1AxrzMOtu6KVoW/d+ENlepbYbBBDEGOdqzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lan0+jIq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lYJnAPQF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6890606A322
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 20:39:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3AA6606A32C
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 20:42:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lan0+jIq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DF441F0093B
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 20:39:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lYJnAPQF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68A041F00A13
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 20:42:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796416743;
-	bh=jgdzXzlEp92OvU3CEyBnxcnmyAFzSC3eif1ye+0vfNI=;
+	s=k20260515; t=1796416960;
+	bh=ojkNKFs09NTdOHXbMaupKpZ8nallNM+HaENxTTYaACU=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=lan0+jIqW3lhWp/qveL9VzJAyZvx8X++IdRWNiE+RY55Y62Za1KdryxYese+d4UBH
-	 NoIz0Q7ePhiXk7mQUNSMUBRPnDcnseyUCdIt/i7CiTBQzhhvOSgvDYGdl4rAIsu123
-	 /GC3yFpPFiBl4TDPEzOrSx2gNY7TGQgnE5CK7u6ZHoGjuNiOw5ZZnv1CVGRrtWYSV3
-	 V+OM7zjah56urgEHn9bljHqVREYc3hxdkOIqwNQa0257Z7Azf2oRh+U/8ZCpdApYOj
-	 7pviQGJnUquUwGIs/lnWTDtNVahGwTUrZ4740dEMIq+gc9jbArHra2XuH0Nw3jKOP+
-	 i26VfGejLIx0w==
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3afea669a82so11557151fa.3
-        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 12:39:03 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEkQeJ79Y6/usxgVhBQl4Ueaueu3r4/ctKKBPzfky49w3szuLDwCYpFnd76oYzavEJGHcrspTtOeQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9tw2IsoPKE+7IBBfksBk2/9IbTT6CsULQH2BwoKFdxuMiebK80
-	LD66w0/rlp0nMpKs1euRYb7fRaleOl8LGbt+6BuG+bTUHs0Wd2V9Zq06K6j3xUYrOOFPJ9GNf7M
-	ErcCREJZtiwP8/WlylgnXaJNIQlA0z6w=
-X-Received: by 2002:a05:6512:304b:b0:5c3:3ab4:a3f with SMTP id
- 2adb3069b0e04-5c38619f135mr769781e87.39.1796416741920; Fri, 04 Dec 2026
- 12:39:01 -0800 (PST)
+	b=lYJnAPQF2mkY8kSLO11EIFvjWAI6ld65o3sW87bezP4OZAVQ9NeOR0lmZ1livr1Vz
+	 k/+VyLtwsIXYbny1Ce9/I030Avzb04AV6kiDW13ARu3ZK7oYmeG4HhRd2yWASUR+Wm
+	 BifgSlHJAlcM074gQlvdR7TD+ffGi+58V6n+CD8bhYc1mCe9spC/CQ4LghqqxuE+N8
+	 GNFS/m1wJBZ56nGsbuHAGecKH8KWC5h2P9592QFn3oEBusZTV7rV79iLnHAZ3VRh4L
+	 QLIrZGHais++ycqlc3MCk2KF2dPKM/3wN0fQwVNWXFLkDbhlLKM59D77sOImIH9hLY
+	 AgsZqs1U5ItuQ==
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso1136947e87.0
+        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 12:42:40 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE8hT7jMgBJ+NR5CCQxzjU5W7adw8ENswGTfHHmdPBCkVP9CqBzXl1ffkdLc0TNVinqixyW/yt4Hg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+iIkcOVeDAAy39MUbEwRKBggKH69/r/T4ZAUfbyM5uF6eygI89
+	My1o5QhRFUsp86gK8JGtdtynwQF7rU+qqkC47YUeFxwI4oT5pyugRHoMnnQcIkwF17fv++0L3AR
+	wCkfjVxJHBPBLdUAfgWNfkAB40z1LNo0=
+X-Received: by 2002:a05:6512:2216:b0:5bf:b996:d8ee with SMTP id
+ 2adb3069b0e04-5c3861b8982mr765810e87.47.1796416958892; Fri, 04 Dec 2026
+ 12:42:38 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,73 +59,86 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130221208.104391-1-dechen@redhat.com> <04b9cac1844cf6028c89ec53fb5d140f3f173b7c.camel@linux.intel.com>
-In-Reply-To: <04b9cac1844cf6028c89ec53fb5d140f3f173b7c.camel@linux.intel.com>
+References: <20261204-kselftests-cpufreq-exit-status-v2-1-d7ce1f091383@oss.qualcomm.com>
+In-Reply-To: <20261204-kselftests-cpufreq-exit-status-v2-1-d7ce1f091383@oss.qualcomm.com>
 From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 4 Dec 2026 21:38:49 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0g5zSCizRuQ4eL+4p53eFJvWCV9tnPNKCdQ=A-j-EADoQ@mail.gmail.com>
-X-Gm-Features: Aa3M54rHMQXgTdGSYVNbkZ6m17825oLHP7th8cBK6vRn21svQfQQzox6EJ_LA4w
-Message-ID: <CAJZ5v0g5zSCizRuQ4eL+4p53eFJvWCV9tnPNKCdQ=A-j-EADoQ@mail.gmail.com>
-Subject: Re: [PATCH] thermal: intel: intel_tcc_cooling: Add Meteor Lake and
- Lunar Lake CPU models
-To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, Dennis Chen <dechen@redhat.com>
-Cc: Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
-	Lukasz Luba <lukasz.luba@arm.com>, Sumeet Pawnikar <sumeet4linux@gmail.com>, 
-	Mateusz Gwara <mateusz.gwara@secunet.com>, linux-pm@vger.kernel.org
+Date: Fri, 4 Dec 2026 21:42:25 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0j8ikt8r68OrF3sWde1GcNa7Of1R1rs7j7BhCZ5cFf5zA@mail.gmail.com>
+X-Gm-Features: Aa3M54qcpWlkFOLEOuGy6vMQMoseB_fbz3MlO2GQJTTO2Ohk0H_y2zNE6ceNOjU
+Message-ID: <CAJZ5v0j8ikt8r68OrF3sWde1GcNa7Of1R1rs7j7BhCZ5cFf5zA@mail.gmail.com>
+Subject: Re: [PATCH v2] selftests: cpufreq: Propagate do_test() exit status
+To: =?UTF-8?B?TG/Dr2MgTWluaWVy?= <loic.minier@oss.qualcomm.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>, 
+	Shuah Khan <shuah@kernel.org>, Muhammad Usama Anjum <usama.anjum@arm.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, linux-pm@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, 
+	=?UTF-8?B?TsOtY29sYXMgRi4gUi4gQS4gUHJhZG8=?= <nfraprado@collabora.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 1, 2026 at 3:41=E2=80=AFAM Srinivas Pandruvada
-<srinivas.pandruvada@linux.intel.com> wrote:
+On Fri, Dec 4, 2026 at 3:45=E2=80=AFPM Lo=C3=AFc Minier <loic.minier@oss.qu=
+alcomm.com> wrote:
 >
-> On Mon, 2026-11-30 at 17:12 -0500, Dennis Chen wrote:
-> > Meteor Lake and Lunar Lake support programmable TCC offset via
-> > MSR_IA32_TEMPERATURE_TARGET, like other recent client platforms, but
-> > they were never added to tcc_ids[]. As a result, intel_tcc_cooling
-> > fails to probe on these platforms with -ENODEV, even though the MSR
-> > supports it when not locked by firmware.
-> >
-> > This was reported upstream in "TCC cooling on Meteorlake" and
-> > confirmed by Zhang Rui, who posted a patch adding these IDs, but it
-> > was never merged. Arrow Lake, Panther Lake, Wildcat Lake and Nova
-> > Lake
-> > were subsequently added in separate patches, leaving Meteor Lake and
-> > Lunar Lake as the only recent client platforms missing from the list.
-> >
-> > Add the missing INTEL_METEORLAKE, INTEL_METEORLAKE_L and
-> > INTEL_LUNARLAKE_M entries.
-> >
-> > Reported-by: Mateusz Gwara <mateusz.gwara@secunet.com>
-> > Link:
-> > https://lore.kernel.org/linux-pm/163ff391dc6d4f828ecff95e87f5003d@secun=
-et.com/
-> > Signed-off-by: Dennis Chen <dechen@redhat.com>
+> main.sh runs do_test through tee and checks ${PIPESTATUS[0]}, but by the
+> time the "exit ${PIPESTATUS[0]}" in the if body is executed, PIPESTATUS
+> has already been overwritten by the [ test, so the script exits 0.
 >
->     Acked-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+> The exit status of do_test() has been lost since commit 40d70d4d6097
+> ("selftests: cpufreq: Write test output to stdout as well") moved it
+> into a pipeline, so that its exit no longer terminates the script.
+> Commit c7e84706fd3b ("selftests: cpufreq: conform test to TAP") added
+> the PIPESTATUS check to propagate it, but the check never worked.
+>
+> As a result, when do_test() bails out, e.g. with "No cpu is managed by
+> cpufreq core, exiting", the test is reported as passing:
+>
+>   # Bail out!  No cpu is managed by cpufreq core, exiting
+>   # # Totals: pass:0 fail:0 xfail:0 xpass:0 skip:0 error:0
+>   ok 1 selftests: cpufreq: main.sh
+>
+> This was hit on a Qualcomm Glymur laptop with CONFIG_CPU_FREQ=3Dy but
+> without CONFIG_ARM_SCMI_CPUFREQ, so no CPU had a cpufreq policy.
+>
+> Save the pipeline status before testing it, so that the failure is
+> reported:
+>
+>   not ok 1 selftests: cpufreq: main.sh # exit=3D1
+>
+> Fixes: 40d70d4d6097 ("selftests: cpufreq: Write test output to stdout as =
+well")
+> Signed-off-by: Lo=C3=AFc Minier <loic.minier@oss.qualcomm.com>
+> ---
+> Tested on a Qualcomm Glymur laptop without CONFIG_ARM_SCMI_CPUFREQ:
+> the bail-out was reported as "ok 1" before this change and as "not
+> ok 1 ... # exit=3D1" after it.
+> ---
+> Changes in v2:
+> - Point Fixes: at 40d70d4d6097, which introduced the issue, and explain
+>   that c7e84706fd3b's PIPESTATUS check never worked (Zhongqiu Han)
+> - Link to v1: https://patch.msgid.link/20261202-kselftests-cpufreq-exit-s=
+tatus-v1-1-05e9c2a9a075@oss.qualcomm.com
+> ---
+>  tools/testing/selftests/cpufreq/main.sh | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
+>
+> diff --git a/tools/testing/selftests/cpufreq/main.sh b/tools/testing/self=
+tests/cpufreq/main.sh
+> index f12ff7416e41..03163cd7813e 100755
+> --- a/tools/testing/selftests/cpufreq/main.sh
+> +++ b/tools/testing/selftests/cpufreq/main.sh
+> @@ -207,8 +207,9 @@ prerequisite
+>  # Run requested functions
+>  clear_dumps $OUTFILE
+>  do_test | tee -a $OUTFILE.txt
+> -if [ "${PIPESTATUS[0]}" -ne 0 ]; then
+> -    exit ${PIPESTATUS[0]};
+> +ret=3D${PIPESTATUS[0]}
+> +if [ "$ret" -ne 0 ]; then
+> +    exit "$ret"
+>  fi
+>  dmesg_dumps $OUTFILE
+>
+>
+> ---
 
 Applied as 7.5 material, thanks!
-
-> > ---
-> >  drivers/thermal/intel/intel_tcc_cooling.c | 3 +++
-> >  1 file changed, 3 insertions(+)
-> >
-> > diff --git a/drivers/thermal/intel/intel_tcc_cooling.c
-> > b/drivers/thermal/intel/intel_tcc_cooling.c
-> > index 75f6fbec2530..158bc047a6f5 100644
-> > --- a/drivers/thermal/intel/intel_tcc_cooling.c
-> > +++ b/drivers/thermal/intel/intel_tcc_cooling.c
-> > @@ -65,9 +65,12 @@ static const struct x86_cpu_id tcc_ids[]
-> > __initconst =3D {
-> >       X86_MATCH_VFM(INTEL_RAPTORLAKE, NULL),
-> >       X86_MATCH_VFM(INTEL_RAPTORLAKE_P, NULL),
-> >       X86_MATCH_VFM(INTEL_RAPTORLAKE_S, NULL),
-> > +     X86_MATCH_VFM(INTEL_METEORLAKE, NULL),
-> > +     X86_MATCH_VFM(INTEL_METEORLAKE_L, NULL),
-> >       X86_MATCH_VFM(INTEL_ARROWLAKE, NULL),
-> >       X86_MATCH_VFM(INTEL_ARROWLAKE_U, NULL),
-> >       X86_MATCH_VFM(INTEL_ARROWLAKE_H, NULL),
-> > +     X86_MATCH_VFM(INTEL_LUNARLAKE_M, NULL),
-> >       X86_MATCH_VFM(INTEL_PANTHERLAKE_L, NULL),
-> >       X86_MATCH_VFM(INTEL_PANTHERLAKE_R, NULL),
-> >       X86_MATCH_VFM(INTEL_WILDCATLAKE_L, NULL),
->
