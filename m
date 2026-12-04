@@ -1,49 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364017;
-	b=ItnqmFdNrRcKzl2LK3wjvQVPiWSjJplvybsiRMJAef0RKu+Ph1NGCeMHqOfcn0hme/e0
-	 mlx47qVCSkXCXyWPGSqCUKZLw2Tv9OFzT0AJPRjjdGedn0MMukLuQbRfqx5euryb2iwRL
-	 EqTg1xOY3IHFQ7aQ1C2FOA6U90ClbNuH3mCXz9GKfSRrSmsFgiYqSdpqYzt+AC/CsnbDD
-	 wFG+Azy1a7jb3Bo0Egm/OldZSGyNFgXSRhZR0SW+uWRYEjCgi0raiuYahHKX9wKsAOyl4
-	 ngqFoP1gZ50bCKqVw0jO2WH2P/zVCBOtdRh5JEFju5kEUB4t0rUb3+b4uNmP4C2PVyQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364017;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=/QP7oTMyqQygHQ8Y1KZiHqWD+b8l0mPh2eF7f253GUM=;
-	b=qNbIGdMfkBUd5OaeEywZo6zaGwqsQd1tKnG0xqs5ljLqR+3XWjOWwaZ/u1KZjXM8YmQ5
-	 mHuySQfWEpcRHY0l3+9IFjA99EGOdMR2xgdvQkJLtrQgSNETbdU1v5vAdZiiVpkKwzX1W
-	 f5WDXOmg9MvGNdWkoQi58RSQw5XzeqiLO+ve1jC5pow2IG3NiY5H3qXGwp3fy75WoCe4W
-	 timO1bNKxmavTVuEyfi/JIhaG5ESQ68J3J0FUJSH4oCYY4Dk3q1GezWR3kZPeNgOrbnvW
-	 Q4wxTl1th8hQAE2IGL5ikJO91LYDBB4UXf/XP7xExzDhgREEYRXlxfbcgC0zmgXFJwQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=DpOj70J2;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 33C67606A32D;
-	Fri,  4 Dec 2026 06:00:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33C67606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796364122;
+	b=MJXF2jqB1GhTBmKA8Ze34BGbmtNOs7K0oKRO+mSIXiEJwfVh4vttdNqurkKxY/8bf9zq
+	 1zLHbfRhH9Bk8RJHp9XunJ2DtACbKlMo3H5yiilJhBR18LEc19AXDWO79pBchSpCbdXtK
+	 1FFrlm4+Pgn/0Np71CBaY9sJnmNf9/AYJVKXa0EpZ+ksuUN917/IWBgp6lsuFpn0tyxq5
+	 CA+HjpMLVBKSBI/xx5Tuy7R5aO/khJ0YTmJXzBrDb6/YRSaK6MitPo9K6IJlYpWni98gc
+	 iPslh8YDfBRTO+vpB2O//q9ofFaj8Lu5hOsDT2/pGsXils9mx2ILDT0aWAkdAOpIgHw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364122;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=V+kJuTVMBcuB8okqNCz7c/43kVDcpJog12bPkbUfTJM=;
+	b=s9iitGyhT2DkpmoKzHYvr1BKAqTrOkvsI3sEdw+N7DoXdgWDLVDtnmTDpU2XWDtMkNXm
+	 vVUS4pCzxxu/PTBF6EiLlne5Mv5ItP211DJx+mlP4J6+ZRYhHD5zKK7rAcYls4iZfswGG
+	 eXUIxAj2OfVyyUjdaF7bOWeeKdxUCu0rVcXamS0QQ1Weg6VjdcR1uU1LMowvZNnf8089d
+	 /OMVN6Ts5uTsiDFTiOKth9AcDT6t1IuBlV6dKIB4c855N6YDwjrrug5Tf7AQJCM1E1e2K
+	 BlrHHpShQavpbNHbjOeQM3yltYF44n8p7vdxJYU596VvqRYjGsuzGl46Z9t8hcvvZew==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jjlmrlW7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0A2C606A32C
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 06:02:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0A2C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=DpOj70J2
-Received: from [10.94.176.68] (unknown [52.172.102.222])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 6DAA520B7168;
-	Thu,  3 Dec 2026 21:59:56 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 6DAA520B7168
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796364016;
-	bh=/QP7oTMyqQygHQ8Y1KZiHqWD+b8l0mPh2eF7f253GUM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=DpOj70J2CWOuPksRBhNETjI1pLVKRgHYCwf300bGj6Tv5A6JywwnEK0SaFWA928mZ
-	 xdK7+/B8LRQv2AHkilQ+3K2bf+pFLjE1/BpNYpSALirPGB2tKioMVl+9fue9ShdkCq
-	 DlEX8NNdXHfBTkPVoi2uosP7QNIKlgXwcBKQkbFo=
-Message-ID: <cb99fa9e-9d49-48a3-9862-2da85cc6981a@linux.microsoft.com>
-Date: Fri, 4 Dec 2026 11:29:54 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jjlmrlW7
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1a2af4c8d00so1609567c88.0
+        for <linux-pm@vger.kernel.org>; Thu, 03 Dec 2026 22:02:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796364121; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ilUkWuDHRYvnAr3oMgYH13G8Bq0A33y47b2ZKTQzerTmEQWlpx7h0qMxHAGF+6FcCn
+         VcYrPY7jhlU/1pIE0F67lK9PRlZVIstrTB6zVuc6SlysIemvpU+URZGVxWEosxm++ewU
+         zj2BccP5WS2LXmqMLISQMXRusNmpeiKPAQ7rK6hwiTsr4wpO65SsbDuuHQa23uqzdHNM
+         dVsvC57bHwlYcEe8LcRbAbvOpvxQP0nfggJjyLoC1qMIcUIcyjP5vfA5Myui9NJ7c5tT
+         lQgObFrnk2o/MTRQLZUcVZ5Ii8E1QOOY530kzxA6eeMcH8+DnCHMgn5AvvdrmDshDNAC
+         l+lQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=V+kJuTVMBcuB8okqNCz7c/43kVDcpJog12bPkbUfTJM=;
+        fh=GmSmQy6fgO87g9vzfqVofADpb7XaNP830SFb82G2l0c=;
+        b=fObF2XKe9RndTDyEi66E8XVAPKT/XkGSAM561orKZfJfrzbl83kkdNqHTGCpcqYCza
+         qwg8ZBi32tDo/X/TktGyBUlHPvZinIDXftBUq9UOTVQFxhuDL65i88zxEEtzYNz+Clma
+         blBOl3sbZgmewKjOURXDEQiHaLJBn5jhNjD8XkFb1iU1SlLW7i2jRM3/x4s/21tOR+ge
+         xZ1Oh+yPG2IUDZ/12eWi4C00oMOtGyWsPevZEDwzNpZzMYA6v6PpHnrglbROI56Ft89x
+         SB+2grxtsCvuBBT11w/wO7V0EO4A1ZO7f2Onmg/qcLr+PbQVfFbEPss3EX8th8r6ToyG
+         SPig==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796364121; x=1796968921; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=V+kJuTVMBcuB8okqNCz7c/43kVDcpJog12bPkbUfTJM=;
+        b=jjlmrlW7PLuysq71GBRjCJobU/4hG/djJZhCBLqagiD5m04NVuXAr1WzkKgt7h3oDo
+         kIcvnEPgFX6HLIG3bEp1oVn9gR+EUio8chM1tCs28d4g9oO9ZtQ2R3tUUlvHf06A/MP7
+         xS8fhBdwmT99vzBNKs580F4sEwmI3kHyC/0+RJa8t3S7jXbGK+9YXhvOa3V2eckTKdcN
+         6+/eCr4zfuvOUtPJiDoVzOHv7dw6AzEkdHlfdTxx75wbp6XK1LsHQ2l2xhB69zQtRdgC
+         pHkPrRq2PkH/JBAT2kQGMKrAtc5I5nBPcFFbliBh8YLgrhLS+ycZZHkvGkeBBL1PZ3Wc
+         8u7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796364121; x=1796968921;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=V+kJuTVMBcuB8okqNCz7c/43kVDcpJog12bPkbUfTJM=;
+        b=2hjECQIoQACAbi7ckmJeamoyuaS8uZxlJGdcS+BJI2RPttvrpp/DU3XpMptAZ/aqjw
+         9UcYM5zo0XnwoBPIgGYqR39KU10dCghyQ5M8MhhheaaCibBe89UI1ZnlYJM0qMcNl0Y3
+         Wo/4of/b0WGeRn1oJzCbkmlPWG4/jr0a1G+dnb/mJVULaoPYrveBPQJOqiiQ5NBVs388
+         ElUcNGGVwTpo9LgWRlwl4pNwSzZKGsHISoDuv/u6I3Pe40/Sgd+uttb/iOAcLUmIPLCK
+         frb6NKIFbRf1ZpIc9hDolGXNzNJyDecT+qgsHOMq/6aF24MsYgmxIDkk+cEyb6nK/fz9
+         ggJQ==
+X-Forwarded-Encrypted: i=1; AL+hErGsVMIXtnKSESuP64AzPabMvvO12++peF+aY4Msja1xQMzACamIGPncp2fsuElz1Nchei10V882+w==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8b++o7y4nRpbWA4MVl9hLJm0BmrzAx1UREpHRNtLMih+/Z2ezL
+	xmfwCNPrCs9q9gRJF+9HFa+Zjwoo2epB+IBruHdEurdm3yALlPTEEPjdIkcVlrUbhD7IROcWu5P
+	XP46P0GKz+76VjcV067Gf4pJWrxjU3PY=
+X-Gm-Gg: AZFdTZf/sTvBsuPXvOXGpqht4jR6fcU/Ac/thbGqw4KEWVzPbSe0fpdgjALC6sut6BI
+	aZ3A/gl4oASq95NtvGijzRvL/a0UWMag38jqJuLJ91dLyr7pHtyX0ijM3r7JoN4caMVZ/yTuFAI
+	xHfm4/qiLjIyl1JfLcl7L3WLC3Ff4sFTOJqDFkdqLQHdHq6ceNCwnr1pqWAQz6J1MIl84bk6QVv
+	aKyFrVCCBtWGjAvAKGt28hkZuIoWI0uD0WJeSLohBToqno+kbtLjUIJMr2a7yuqmTcNKtZcnoEg
+	c0YHvXHqx+0hHeHN04ACDYj8+3EMcSCNomrElnPXHpD/efXY7IfK3221xi34tHu0icm/1Itz6cL
+	5HIk+m0qMJj/vlOOIEZAZY3PHwnNdfPe9+zgiF3UKX0RXHBnj92vET4aTeBzN3pmSqrtRrKdJoR
+	VDHB6XOBfp3otaZvRc/ojBAu8BtCdoMw==
+X-Received: by 2002:a05:7300:188b:b0:387:2030:3894 with SMTP id
+ 5a478bee46e88-38752198ff5mr1594591eec.35.1796364120907; Thu, 03 Dec 2026
+ 22:02:00 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -53,120 +105,62 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 03/14] riscv, cpu/hotplug: Update name & callbacks to
- match their hotplug states
-To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
- Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>,
- Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>,
- Tejas Patel <tejas.patel@xilinx.com>, Rajan Vaja <rajan.vaja@xilinx.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
- Anup Patel <apatel@ventanamicro.com>,
- Conor Dooley <conor.dooley@microchip.com>, Caleb James DeLisle
- <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Herve Codina <herve.codina@bootlin.com>,
- Chris Packham <chris.packham@alliedtelesis.co.nz>,
- Markus Stockhausen <markus.stockhausen@gmx.de>,
- Sander Vanheule <sander@svanheule.net>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Christian Loehle <christian.loehle@arm.com>, Anup Patel
- <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
- James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
- =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>,
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
- Griffin Kroah-Hartman <griffin@kroah.com>, Lukasz Luba
- <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>,
- Sumit Garg <sumit.garg@kernel.org>,
- Etienne Carriere <etienne.carriere@linaro.org>,
- Andrew Morton <akpm@linux-foundation.org>, Zqiang
- <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>,
- Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org,
- linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
- coresight@lists.linaro.org, linux-leds@vger.kernel.org,
- op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
- linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
- Saurabh Sengar <ssengar@linux.microsoft.com>,
- Thara Gopinath <tgopinath@linux.microsoft.com>
-References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
- <20261204-fix-cpuhp-state-names-v1-3-32e62361ce1d@csail.mit.edu>
-Content-Language: en-US
-From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-3-32e62361ce1d@csail.mit.edu>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261203161316.319090-1-lee@kernel.org> <20261203161316.319090-9-lee@kernel.org>
+In-Reply-To: <20261203161316.319090-9-lee@kernel.org>
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+Date: Fri, 4 Dec 2026 08:01:49 +0200
+X-Gm-Features: Aa3M54obKY3rb5UOgMydiUTRltTeyp04fHQwZk0pDlX1CreMm6wR7tSoBy8_a64
+Message-ID: <CAPVz0n3X-X1GE6g0kUCtQVupQus5xuJjtGhbCWPL-JCz11aPcw@mail.gmail.com>
+Subject: Re: [PATCH 08/10] power: supply: cpcap-battery: Release battery info
+ in cpcap_battery_update_battery_data()
+To: Lee Jones <lee@kernel.org>
+Cc: Sebastian Reichel <sre@kernel.org>, Tony Lindgren <tony@atomide.com>, linux-pm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-
-
-On 04-12-2026 00:46, Srivatsa S. Bhat (Microsoft) wrote:
-> The cpuinfo CPU hotplug callback is registered at CPUHP_AP_ONLINE_DYN,
-> but its state name is "riscv/cpuinfo:starting". This is misleading
-> because the 'starting' suffix denotes the earlier, interrupts-disabled
-> STARTING section, and not the ONLINE section.
-> 
-> Rename it to "riscv/cpuinfo:online", following the naming convention
-> documented in Documentation/core-api/cpu_hotplug.rst.
-> 
-> Also, rename the registered CPU hotplug startup and teardown callbacks
-> to match the states that they are associated with.
-> 
-> No functional change intended, except for the update to the name string,
-> which gets reflected in sysfs output and instrumentation.
-> 
-> Fixes: 3baca1a4d490 ("RISC-V: Add mvendorid, marchid, and mimpid to /proc/cpuinfo output")
-> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+=D1=87=D1=82, 3 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 18:14=
+ Lee Jones <lee@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
+>
+> cpcap_battery_update_battery_data() allocates battery info via
+> power_supply_get_battery_info(), copies five integer fields, and
+> returns without calling power_supply_put_battery_info().  When the
+> nvmem device is absent, repeated sysfs reads invoke this helper and
+> continuously leak devres allocations.
+>
+> Release the temporary battery info via power_supply_put_battery_info()
+> before returning.
+>
+> Fixes: f0c8407c83a5 ("power: supply: cpcap-battery: pass static battery c=
+ell data from device tree")
+> Closes: https://sashiko.dev/#/bug/linux-02b35419-d9a3-425a-9d0f-1b01b1ec2=
+adc
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 > ---
->   arch/riscv/kernel/cpu.c | 6 +++---
->   1 file changed, 3 insertions(+), 3 deletions(-)
-> 
-> diff --git a/arch/riscv/kernel/cpu.c b/arch/riscv/kernel/cpu.c
-> index af84b97af3a1..2eb4bd346f30 100644
-> --- a/arch/riscv/kernel/cpu.c
-> +++ b/arch/riscv/kernel/cpu.c
-> @@ -192,7 +192,7 @@ unsigned long riscv_cached_mimpid(unsigned int cpu_id)
->   }
->   EXPORT_SYMBOL(riscv_cached_mimpid);
->   
-> -static int riscv_cpuinfo_starting(unsigned int cpu)
-> +static int riscv_cpuinfo_cpu_online(unsigned int cpu)
->   {
->   	struct riscv_cpuinfo *ci = this_cpu_ptr(&riscv_cpuinfo);
->   
-> @@ -221,8 +221,8 @@ static int __init riscv_cpuinfo_init(void)
->   {
->   	int ret;
->   
-> -	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "riscv/cpuinfo:starting",
-> -				riscv_cpuinfo_starting, NULL);
-> +	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "riscv/cpuinfo:online",
-> +				riscv_cpuinfo_cpu_online, NULL);
->   	if (ret < 0) {
->   		pr_err("cpuinfo: failed to register hotplug callbacks.\n");
->   		return ret;
-> 
+>  drivers/power/supply/cpcap-battery.c | 2 ++
+>  1 file changed, 2 insertions(+)
+>
+> diff --git a/drivers/power/supply/cpcap-battery.c b/drivers/power/supply/=
+cpcap-battery.c
+> index 808714c6ce95..1981d52a3ed8 100644
+> --- a/drivers/power/supply/cpcap-battery.c
+> +++ b/drivers/power/supply/cpcap-battery.c
+> @@ -426,6 +426,8 @@ static void cpcap_battery_update_battery_data(struct =
+cpcap_battery_ddata *ddata)
+>         if (info->constant_charge_voltage_max_uv > 0)
+>                 ddata->config.bat.constant_charge_voltage_max_uv =3D
+>                         info->constant_charge_voltage_max_uv;
+> +
+> +       power_supply_put_battery_info(ddata->psy, info);
+>  }
+>
+>  static void cpcap_battery_detect_battery_type(struct cpcap_battery_ddata=
+ *ddata)
+> --
+> 2.56.1.911.g883d8bcb20-goog
+>
 
-Looks good to me.
+Thank you!
 
-Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+Acked-by: Svyatoslav Ryhel <clamor95@gmail.com>
