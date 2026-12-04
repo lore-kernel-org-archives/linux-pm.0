@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354381;
-	b=j6pduOTk2xuqpL9pWCNBpcasaQUyxxDN8Q4CClFbMvP8RswXFKRD6ADd6aCR1tHBDiN/
-	 u/PGUGMRVbqRhh6Uwgq72LNmYPplnlmjFo/nJh2FhZtAmKbvKm3QUcFrYYLXxM8WqLb2e
-	 gb19ChWf9KCNLiEuX4WUKqphtiOi4Tj/GQa1m76XLmd1Sl2C/vmrHRHZLYwB8uP6NLlfR
-	 9bopBJof/MGzugr105WSQR5hDkUUOEfVjt9Cz1dgvs58Ng5jdzMUM615hPaAJSg7bGkuW
-	 TFRR+wLG5IyjwR+g2Ku5ifkZklpiumCXIr5XWLPYmBwVWKR2dsL5jzkJL/+UTT8SKLQ==
+	t=1796354383;
+	b=BiLC4ebqidRI7T7KCuY7YYX+i2Nd6F4RhLF0cvwn/P1txciDccqcWo2ElCnoVZfyr9a5
+	 huqvdN8aDJNeyEYzpYAKeok/gNw9486SChC1HW6MLtMPad0dT82taqtCNpTcwvED2ZrNU
+	 riPBzYX+MZBpaIwKrmQWURJyAtKZa0b2Nn9LUTA8FheWX4e/euvL/rqaqneQyxg+lM+Rp
+	 uh0e59qAAbvOIWQUpXp9nPFN5ucfTf5ZzL5Grgi3B25vfrH70fWobjNu+a6fYwpCHB7Db
+	 3v1aL5fbso5ALupEZwOkc5NutDiCqjIWhG5t15Pqfs1l/BqLCUoN/HNUGkj0XfQIfcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354383;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=6AuJngtMZBL/poWstyGxQx2xx9u5yH+lIppTnSNJy7U=;
-	b=0yoFjy/lsrbXkZil8mTuIeNSBjocEeXinRp2cW+1pgyTzV9Jdj9mb2/NyvgkOHJeyP/A
-	 PEnaq5rXXd/kcbN21aeUqdgSv6cMns0crex+WA9Pr/zy3UkLBDybWmBAX1aPV+YBbFSqC
-	 wiZAqhVwQiDL8opDMJr6+6A9cEyAXZpI5uGG4k5ZTOPEdjBvLY81Eih5nZKCWQh8aNrV6
-	 +W+U8QgRRvTWrNNrd2wx2fuxKmIyofl+D9mKGjNt1lbjt6mJVs/C8fh7YJlW9kDc1cd6N
-	 Oki/fAjXUdPqIvfODVYBFIUy75axvre4aQ9m/rncHAHSUyreDpdRPZkIOdNyJDiAIew==
+	bh=oGtPanz2ZjTr16zKtuW4LGqMGsi3oeogjv52xKY8I44=;
+	b=I/E0pyFqyKR+MiB3Lpt2zesS0KNFDqBlTqGnoDn7GlFR5XuccVbzxI3A/VMP8T0CNkMf
+	 T91a0Q544hpQOo3/H9APZgHPtNO7BBpLZvKWqMAtv+ZMBo4XJ4vFQ6tnHXn2T1s9jfcoO
+	 2CEcR0wNfS1ESM1HXCEFdt3qcTgRcnm5Ztu7iUDYoniCI9osSJXEDPIqKOIJqHNR96e2j
+	 AS1E7I+uGqM3oROrp0rs2tDhFn90yYy4YI5Fo7/7j+VeBglENz1ZbX/0bU8rzZlnZ2Vpt
+	 YYXYp2/kawjdS99vHc77RTN9rjkqlsZlczsp98VM8L9cK03lXsJii7DUxZYMWXN3Jkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=o9PIzhvC;
-	arc=none smtp.remote-ip=115.124.30.118
-Received: from out30-118.freemail.mail.aliyun.com (out30-118.freemail.mail.aliyun.com [115.124.30.118])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ygLfpkVv;
+	arc=none smtp.remote-ip=115.124.30.132
+Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98A86606A330;
-	Fri,  4 Dec 2026 03:19:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98A86606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5623606A337;
+	Fri,  4 Dec 2026 03:19:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5623606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=o9PIzhvC
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ygLfpkVv
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796354378; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=6AuJngtMZBL/poWstyGxQx2xx9u5yH+lIppTnSNJy7U=;
-	b=o9PIzhvCBQTVdECuARnRK+un+tXn9TG/ErJw0lITs1jNeSJlmqm+0qk4vIX90c6NXFCBIko/4yiwlBUJW0S3xySymP8AKmq5WLX0CQGnyjv9jYt5rmOkOtTaYOGXf5y0vROfHh4fQMZKwGUUej8n+pkdFq+9ZgcPQ/tuhIWV5i8=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=12;SR=0;TI=SMTPD_---0XGFrZpa_1796354368;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGFrZpa_1796354368 cluster:ay36)
+	t=1796354380; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=oGtPanz2ZjTr16zKtuW4LGqMGsi3oeogjv52xKY8I44=;
+	b=ygLfpkVvIQZc//SQPdrGPtkBGfZP7WcHUhM/v53gFmIqK4vSjZkw3xTrFY6oRupNxGdmnrBx6uGuX5IL0XX07SRgfH0KNVKby1FlI4OzRHKcANUfayFpayMapIakNUcHqXqJPkGisTqw7z7ndtPexWHNI43Mk6lT5hUzc7k8yhE=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=12;SR=0;TI=SMTPD_---0XGFrZs8_1796354377;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGFrZs8_1796354377 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Fri, 04 Dec 2026 11:19:37 +0800
+          Fri, 04 Dec 2026 11:19:39 +0800
 From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 To: rafael@kernel.org,
 	viresh.kumar@linaro.org
@@ -55,10 +55,12 @@ Cc: linux-pm@vger.kernel.org,
 	zhenglifeng1@huawei.com,
 	zhanjie9@hisilicon.com,
 	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v7 0/2] cpufreq: Keep global boost enabled after partial enable
-Date: Fri,  4 Dec 2026 11:19:24 +0800
-Message-ID: <20261204031926.278915-1-jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v7 1/2] cpufreq: Allow global boost updates without active capable policies
+Date: Fri,  4 Dec 2026 11:19:25 +0800
+Message-ID: <20261204031926.278915-2-jiangtianfeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261204031926.278915-1-jiangtianfeng@linux.alibaba.com>
+References: <20261204031926.278915-1-jiangtianfeng@linux.alibaba.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -70,87 +72,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series treats global boost as a persistent permission that userspace
-can configure even when no active policy currently supports boost.
+Global boost grants permission to use boost; it does not require boost to
+be active on every policy. Saving that permission should not depend on at
+least one boost-capable policy being active when the global knob is
+written.
 
-The first patch initializes ret to 0 so the no-active-capable-policy case
-records the requested setting and returns success. The active-policy loop
-is unchanged: active, boost-capable policies are still updated through
-policy_set_boost(), and real callback failures are preserved. This
-intentionally removes the no-policy -EOPNOTSUPP result introduced by
-77cf053b041f, which userspace sees as an -EINVAL write failure.
+Since commit 77cf053b041f ("cpufreq: Return -EOPNOTSUPP if no policy
+supports boost"), cpufreq_boost_trigger_state() returns -EOPNOTSUPP when
+the active-policy loop has no boost-capable policy, and store_boost() maps
+that error to -EINVAL for the global sysfs write. Besides rejecting an
+otherwise valid preconfiguration, this prevents users from disabling boost
+before a capable policy becomes active when a driver starts with boost
+enabled by default.
 
-This also handles the CPPC default-enabled case: userspace can disable
-boost before a capable policy becomes available instead of having a failed
-write leave the global permission enabled.
+Initialize ret to 0 so the no-active-capable-policy case saves the
+requested global state and returns success. Continue to call
+policy_set_boost() for every active, boost-capable policy and preserve
+all real callback failures. This intentionally changes the no-policy
+result introduced by 77cf053b041f.
 
-The second patch is the existing partial-enable change. If enabling at
-least one policy succeeds before a later failure, global boost remains
-enabled so that the valid mixed per-policy state remains locally
-repairable. Disable and no-success failure paths retain their previous
-behavior.
+Link: https://lore.kernel.org/all/467b9ef5-1fc3-4771-9895-363e815670c7@huawei.com/
 
-The two patches are functionally independent. Patch 1 changes only the
-no-active-capable-policy case; patch 2 changes only a failed enable after
-at least one successful policy update.
+Qoder, an AI coding assistant, helped analyze the default-enabled case,
+review the active-policy/error semantics and draft this change and
+description. Runtime hardware and hotplug behavior remain subject to
+final review and validation.
 
-Changes in v7:
-- Keep patch 1 code unchanged and collect Christian's and Zhongqiu's
-  Reviewed-by, Viresh's Acked-by and Pengjie's Reviewed-by.
-- Add Christian's Reviewed-by to patch 2.
-- Rename the patch 2 policy_success boolean to restore, as suggested by
-  Viresh. Initialize restore to true and clear it only after a successful
-  enable, preserving the v6 failure semantics. In particular, an enable
-  with no successful policy update and every failed disable still restore
-  the old global value.
-- No functional change from v6.
+Reviewed-by: Christian Loehle <christian.loehle@arm.com>
+Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+Reviewed-by: Pengjie Zhang <zhangpengjie2@huawei.com>
+Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+---
+ drivers/cpufreq/cpufreq.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Previous version:
-  https://lore.kernel.org/all/20261201023001.1131130-1-jiangtianfeng@linux.alibaba.com/
-
-Viresh's restore naming suggestion:
-  https://lore.kernel.org/all/axFKMdliDVkbXG6b@vireshk-B250M-D3H/
-
-Validation:
-- Executable boolean model covering 28 state/old-value/call-sequence
-  combinations, including no active capable policy, all-success,
-  zero-success failure, partial-success failure and same-value success;
-  v6 and v7 results are identical. This is a state model, not kernel
-  runtime testing.
-- ARM64 W=1 build of drivers/cpufreq/cpufreq.o with Buildroot GCC 13.3.0
-  and binutils 2.43.1.
-- Complete ARM64 Image build; size 43,010,560 bytes, SHA-256
-  070d6a30ab0343a584630737561a0439c8b2301735a0a881ac3a3f5049eabc5b.
-- Final v7 patches: checkpatch 0 errors and 0 warnings for both patches.
-
-Independent reviewer feedback:
-- Zhongqiu reported code reading and QEMU testing with a fake cpufreq
-  driver that injects ->set_boost() failures, including the no-policy,
-  partial-enable and online/offline behavior matrix:
-  https://lore.kernel.org/all/c01a0ff4-abda-4aad-9e29-e04780188edc@oss.qualcomm.com/
-- This is Zhongqiu's independently reported testing, not testing performed
-  by this submission. No Tested-by tag has been inferred from it.
-
-NOT_RUN:
-- CPU hotplug, suspend/resume, driver unregister/global-write concurrency,
-  lockdep and KCSAN testing.
-- CPPC, ACPI, AMD and ARM hardware frequency/QoS testing.
-- Local runtime fault injection for policy_set_boost() failures.
-- The existing policy-online callback-failure handling is unchanged and is
-  not claimed to be fixed by this series.
-
-Qoder, an AI coding assistant, helped analyze the review history, design
-and draft the preparatory change, and review the state matrix and failure
-paths. The submitter reviewed the resulting changes and is responsible for
-the final validation and submission.
-
-Jiangtian Feng (2):
-  cpufreq: Allow global boost updates without active capable policies
-  cpufreq: Keep global boost enabled after partial enable
-
- drivers/cpufreq/cpufreq.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
+index 4332cb114070..e97838e40a54 100644
+--- a/drivers/cpufreq/cpufreq.c
++++ b/drivers/cpufreq/cpufreq.c
+@@ -2887,7 +2887,7 @@ static int cpufreq_boost_trigger_state(int state)
+ 	struct cpufreq_policy *policy;
+ 	unsigned long flags;
+ 	bool boost_enabled;
+-	int ret = -EOPNOTSUPP;
++	int ret = 0;
+ 
+ 	guard(mutex)(&cpufreq_boost_mutex);
+ 
 -- 
 2.47.3
+
