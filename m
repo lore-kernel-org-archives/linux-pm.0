@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394208;
-	b=Fjs4qByabFs7y4ehiZ4Nf8ZFzafM6eXsGFhUw6hHUY0h99onExGJUUb/fJROyy5OfP6d
-	 pM9rHTO3N8LVLiomwDio2chKrwksEHDqD34xO1xzmWlkLOD9T8NIR9W+k0zO7rq/+jAVd
-	 Dg0Cw1uGHBQqd6a35UrysQfJStsLWUdw29aH5KbdSuf7Fp4qVvYp6S7FEizaJV2Do038H
-	 OpN+HQicO6esEYXo6aJjocJn5uS+cQYgxC9WUTC9rUmp0gyL8z2J9gJ0hUb9Aa4+BYWLJ
-	 L91KeyCNhC25HzfGq2nP3wqXhXd7ShyEpjJ082f2ePmOhs6aByog/AKPTIVX1SyPLhQ==
+	t=1796394216;
+	b=ja2WNlJ1YvtpQIro2usecXouWQ7Un21rBWXvOL0wdQe2RXmZyxFOiz6z8yUNkBxbrHWu
+	 pQKayPq2LdNe7u1miReu9Jn628yVfCl5L6Dt5oqEbeVPuB4c6d8cGIi7Lmv60Yqi0HXS2
+	 1ocU2bfjBkOUcUAYK5IOhu7CPpgZ6moiLy0/JUHo7jQmCU8qpa8Abcv0jbWXCweQanXrB
+	 FIL6dKO3y/QftOpFsQsAH5ScJDEqhJGF/BhvZOSbPbD+WI/KUGYNvl6NLm/M5HpJX+Ixi
+	 pXwG5rv56V69oyHZOhRxVUpjkzYQJafTJORfvTHd0P3Ljm/BdmXIyfBHntpUQjrXK0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394208;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796394216;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=kW0CCa2N8r1womBNpVEzxGc8jEcZJARh8+J1RKwkTbE=;
-	b=BllkmLfIUA6OPw+OeBUp+IiybSocWzbQNBfT3A40yQRhc/S0VJBysjpKctC1bB8Eby7O
-	 0tqGXIyFBn36XtXU3pz+8MVri65/Gvxgx2+HNuVbqzlJDSIOE7mQs40XSxGRgxivx0m8D
-	 QhhoRWhDgqW8LGIHxQnd8af5ld9mDwwEkixBhmbW1PDj9Fi/AK4xsNM7mn1oVmsQMQxbr
-	 k9NzlNfvj34+rhiC4CfmGyYmcNxc5K3pAh6cuDhyLEqPHBf0vFW2b0vJ+yz3UhReN57Mo
-	 hirHlwVA09lSc8Yhq+guPnTiUWSEIi5XQR5HBZ5g3SOKZaxlJ6WP2K2hK/Xb+sw+fgw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=a6/l4B6rn6cIQ4IojHQMgCpoYNWxYb3PcQy6WckYsUg=;
+	b=Wj7nR3oALwtRsuGxWZjrmboISn6DevlxXVMpmolkSoKUFCwsf3gApY3j4hDK8U6RxxQ5
+	 ZhdW/c8uCimRTISptv6E9FdY11HBynu6BuhP0WW5Htx66uQUIkeFVz7IZ5VK1LK6T75t6
+	 vMNOmT8MPxcPpZdZ4Z6+8p+RRmkuiLUj2G9ZmEGzmaiNcMWkfzxFd74NSdczbyGGlHA+t
+	 khhkjVYWG6qKPcRKROjGOIxm/cVbLAEn4CGYZge/z/f/FV84Gynk2Sy9TL4hxLnBsTGkk
+	 SjrSZgJeRJU5yzEGH8pk5hwdHCDLckJDwGpzVQzwL9+0yUgY78ZkCqrkeg/ZC+JD+uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ojQMih4H;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u8BvBQrX;
+	arc=none smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C7A2606A32D
-	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 14:23:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C7A2606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1901606A334
+	for <linux-pm@vger.kernel.org>; Fri,  4 Dec 2026 14:23:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1901606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ojQMih4H
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b421e8d111so640883a91.3
-        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 06:23:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u8BvBQrX
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cdb2dfcca94so499437a12.1
+        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 06:23:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796394207; x=1796999007; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kW0CCa2N8r1womBNpVEzxGc8jEcZJARh8+J1RKwkTbE=;
-        b=ojQMih4HLEVptcEFvvxkW8GhRwOMIHFHeceuMw5yGJbQX4qF9zRE8vWO8d8gE5V6d8
-         1GGW6iUh4ULdp6HibYYwcwli8oyJXV9nNJk81bDM2wpIa7qEn/aoop/jup/dvJ3iQyJP
-         ZmxOXey7g9BOaI8sZJAlodUj6DD1407DUuATu73x3epUqVCmv5WF0Lhpcad0pGkvL/7N
-         X4jedUfI+xAzdBYxya40nXCNpqD1ZV9AI5SO66KM7BnjzsElrVl6XfrH0mD7qEnwfBPf
-         VCEX3oKIF+pQE3yio1mUcjwWchTbw8kaVKFv2RSTD0vOhQ+adkRrK3JFpX7eqcmbC26m
-         zreg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796394207; x=1796999007;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796394215; x=1796999015; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kW0CCa2N8r1womBNpVEzxGc8jEcZJARh8+J1RKwkTbE=;
-        b=WHeAWRGpHZnmm/k2/vLOViZFvqjSL+kykSV3eKcmT3ELFLH00LViNTqlTU6aNMFcOH
-         nfBFVx53KgULZFdthxVNZUbV3Xf7gKemr7uZi715/8gtTDFfoZS0d9mU4JBlIFN1cRkU
-         Jv+o90XFj72W2ySVtqhn0cIEZBuGYuM2yoOfbFQoVEUt2jAkc8XcvtXS/5xVwyWH71CU
-         GzEWbDPkswEo1JLSpe1F0Y/gvcnKHyayW2yANbX3212SPPfVqlO+2BoEZwW52aQpP2rc
-         vlv1i3Yvrtr+9TYgPfxipbpbMhwT7COlmcLcZj4vkCFe+/dIHIz2PLDBzILQHrA89xJ1
-         hJVA==
-X-Forwarded-Encrypted: i=1; AL+hErFcRmHeinglDuzTkhj9I8rSQJeKp0Rx3BK4AmF9uhgI4ag/aCngPs2eq2cKcDNPbEP2Rxj/ipL9LA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFWXTGTzQ8aQ0kC/ybweqXeFxcs6gmiVzmILsokU9eQLKe2gTWA
-	ABHVgnP4GQ3ok/IQ+gI14gCFdpYZ1Bv+TApPTXjx3D8O1MgoqomdoeU2
-X-Gm-Gg: AZFdTZchePsGIEybDxXOnLyQExerLwF1uyeoEzGfj157yCZ5wM9NeFsp4Frw6+YSuND
-	K0Oev8E+8svl4ihlEYtb4gK+4r3FJif0VTy5Ag4fFZYRwAWf1QEWlSm/WcdapUOet+wtQOzweGl
-	0EVuvGrdSZ4Lj8rmKzsj3K8vh9BEMP/AOwa+OD3E/Iehpj+ZE193Q+r9jcRriWc9Hurjw9uO3Qy
-	4zErqIO4rMIDBH+nNS8jQcwA+kNtWrgjJ5F8lC4WJgb6UVwFVKBYSFL3JKdOzHe863jhoBtd8w8
-	PSnIr6CdniwkaMWUEyxRLHVKbfwYS+qPHu1UhTzjhDHZykOvfTxR4pZpqyPMdbmsNfZVLktXxGz
-	ImsI7Ddmvq6k26zZRWE6Exo31eYDog1TydIgtWBgbEDYm5BxAX9rJi/jgSOPa9SomBxXjM9eHLe
-	hIT4tZa88Q5YU5xjJPvynQTs+fMOaVhmG2WJnstqYWBm0ghL132F2FEJBOMflBeKbGmli4HIGlY
-	ILhnTQjeJD8PMAFSeizFJrVoU15uIgEm8z7iwWcZPOi0WcTYoKRB+1v7oeh4EOhnkC6Hih4OR0V
-	bBeIx8nEPKIEVG+kQ9Eo4h0sex+v94Az
-X-Received: by 2002:a17:90b:2b8f:b0:3b5:67cd:80a7 with SMTP id 98e67ed59e1d1-3b5e0653b5fmr1771805a91.17.1796394207101;
-        Fri, 04 Dec 2026 06:23:27 -0800 (PST)
+        bh=a6/l4B6rn6cIQ4IojHQMgCpoYNWxYb3PcQy6WckYsUg=;
+        b=u8BvBQrXcoMurie3hZw/QI3aOLnDZBWdQqPmcJtKA92i3n67JStccnr9zETCJfiLF9
+         03Dkk6L5udp9935/s6Q3JXxY2StkGrRcEz5nGj3YZ9KL5QTAoUe+/uo3RydlRmKeZKlp
+         6QH2WBIy+yfJSvXo6WjIMxy0WAtUqJkTM1/BVHrg23nchZ1vmRTel6CwNvf3O78Hy7aq
+         eFyk1o9qUN08P5z/5SiMaHhe/os6vMzlCCAOxcAx77nKqaAisMv4az72FGcQHHJN6ZoM
+         9NCTv4i6IVxobxtqfFzkiTVpPnpaLrh4Ldxc7vJFbggBYqP2JID8yt1C9TuTNpscWq1H
+         dPOw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796394215; x=1796999015;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=a6/l4B6rn6cIQ4IojHQMgCpoYNWxYb3PcQy6WckYsUg=;
+        b=MSOOSw0WlNdpDUhR2JR2C/kJQqKdI4dAEe/xxDSOzqKXdHUJrVm7HG00wQIH4HD2fU
+         bUhnlKDnf9CtszCkO7ug3ttbslEt3Qx1xQdKWtr0ssiUYKmABxjrx61+eCgZluMdBmki
+         7thG443/bKnaoBI9Ju7ZH7UP1Gcg3hWQqKGfd7jS3WnDz7lUFJBBpiNXx0yUPH/qOlNK
+         CvOid/VZ/AxMyXHzpiZZnjW0S6501scZjnL1D2rcGpPlBlTHw7fA+VXPVnQA7QkSqYCF
+         fH3h9UqCaT3iqDmqLBW7Yk2ec7enMJQ1E/5Y9rEsMaa23MbohSe3wwV78HLa8tQfR8DI
+         ycpg==
+X-Forwarded-Encrypted: i=1; AL+hErFl9qDzYwe7SsfWI42Ik6gFLIXwiSxzHaLT78cwFgqL369EzF+FUsG9B438cjDzrj/sHPQv+nbh5A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFBRIsZrORLwwyhimOuQAsH5ur3LkOgAVd2OqlER31pi31SsLmN
+	e5fFGp0kqloLiTWu/PntdZFMieokuiC6Vc8iDyPgb4HrBt5/5UwZbjYj
+X-Gm-Gg: AZFdTZdmxGxmXJIdXjn22lhMp8tdVpy8dfjAgKL4pc3hu3FmlE8D+Jv2l91irjReJVz
+	K0wKA3g05ZjfSU8+Y5vX9ysaJbY5uWIq2ZqbLrvSVOODAa2MGAtPZVRVXpV/hfxBrAITHdmjXIC
+	2zk/SrFAjEPewtduMzdZkqnzTTJVH/zRlCcliUUpwuQOP5HYf8roVWsE//gPFiwyJmh1ZE9olfw
+	1inwvF/cNMOexpgYda3Ybx5LgRuoqomZHYxUzpuaXUof5Bu5rCDG4odZf5vyB1XYwk/sCDINsaS
+	1tEsaRKya/jr8/XSGPW/XVSPw/cJCxFHma6YGF2T0bcn9lhlGC0ifhFHwzUJuOvlZYVM9FfqwGm
+	v4OcqUdOsEVWLfR/c5cA10nzxUkpf7dhlYgUNrfDOctSLZ2atZqABV37wrQYuYfrKTM8Hfugdca
+	LJkPUrc8qzR6tzijeCdoKrOYGJUClahpLR7KxOwh9x4vRLIMV4Ha8EwzvDHEybG52X5+4SaFjb5
+	CMEb5rfp+usdzl6eSbDZVwCAKpWZER6xcpUcW+99rsH3nRoJ2A7PjTvVStRNERUhrrIFkLybIAM
+	9l4R9kf09IiRC8kSMSN7HXarZ2IUHLXNy3pv9lt95WJhshXFjzJz
+X-Received: by 2002:a17:90b:528a:b0:3b5:a3:4439 with SMTP id 98e67ed59e1d1-3b5e0604fd2mr1879034a91.26.1796394214872;
+        Fri, 04 Dec 2026 06:23:34 -0800 (PST)
 Received: from duge-G3-3500.lan ([138.199.21.246])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5dfeb6e33sm1698969a91.3.2026.12.04.06.23.18
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5dfeb6e33sm1698969a91.3.2026.12.04.06.23.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 06:23:26 -0800 (PST)
+        Fri, 04 Dec 2026 06:23:34 -0800 (PST)
 From: Jiayu Du <duge1256@gmail.com>
 To: daniel.lezcano@kernel.org,
 	rafael@kernel.org
@@ -104,10 +105,12 @@ Cc: rui.zhang@intel.com,
 	aurelien@aurel32.net,
 	srini@kernel.org,
 	Jiayu Du <duge1256@gmail.com>
-Subject: [RFC PATCH 0/3] Add polling temperature monitoring for SpacemiT K3
-Date: Fri,  4 Dec 2026 22:23:09 +0800
-Message-ID: <20261204142313.137015-1-duge1256@gmail.com>
+Subject: [RFC PATCH 1/3] dt-bindings: thermal: Add SpacemiT K3 temperature sensor
+Date: Fri,  4 Dec 2026 22:23:10 +0800
+Message-ID: <20261204142313.137015-2-duge1256@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261204142313.137015-1-duge1256@gmail.com>
+References: <20261204142313.137015-1-duge1256@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -119,53 +122,120 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds polling temperature monitoring for the SpacemiT K3 SoC.
-It exposes seven on-die sensors for the SoC, VPU, GPU and four CPU
-clusters through the thermal and hwmon interfaces. It does not add
-thermal trips, cooling maps or interrupt-driven updates.
+Describe the K3 on-die temperature sensor controller, its seven sensor
+channels, two clocks, reset and NVMEM voltage reference calibration cells.
 
-This series depends on the K3 eFuse v4 series [1], which provides the
-NVMEM driver and the primary and backup voltage reference calibration
-cells.
-
-Tested on a SpacemiT K3 COM260 Kit after a cold boot. All seven channels
-reported temperatures through both the thermal and hwmon interfaces.
-The test kernel also included the separate SoC information patches,
-which are not required by this series.
-
-TSEN CFG bits 25/26 still need clarification. After enabling the sensors,
-the downstream driver [2] sets both bits, reads back CFG, clears both
-bits and reads it back again. This RFC leaves those bits unchanged.
-I have asked SpacemiT what these bits control, whether this sequence is
-required, and whether there are any timing or readback requirements.
-I am waiting for their reply.
-
-Feedback on the initialization sequence and testing on other K3 boards,
-including the Pico-ITX, would be welcome.
-
-[1] https://lore.kernel.org/all/20261129144250.3212056-1-duge1256@gmail.com/
-[2] https://github.com/spacemit-com/linux-6.18/blob/k3-br-v1.0.y/drivers/thermal/k3-thermal.c#L242-L251
-
-Jiayu Du (3):
-  dt-bindings: thermal: Add SpacemiT K3 temperature sensor
-  thermal/drivers/spacemit/k3: Add temperature sensor support
-  riscv: dts: spacemit: Describe K3 temperature monitoring
-
- .../bindings/thermal/spacemit,k3-tsensor.yaml |  82 +++++++
- MAINTAINERS                                   |   6 +
- arch/riscv/boot/dts/spacemit/k3.dtsi          |  51 ++++
- drivers/thermal/spacemit/Kconfig              |  11 +
- drivers/thermal/spacemit/Makefile             |   1 +
- drivers/thermal/spacemit/k3_tsensor.c         | 224 ++++++++++++++++++
- 6 files changed, 375 insertions(+)
+Signed-off-by: Jiayu Du <duge1256@gmail.com>
+---
+ .../bindings/thermal/spacemit,k3-tsensor.yaml | 82 +++++++++++++++++++
+ MAINTAINERS                                   |  5 ++
+ 2 files changed, 87 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/thermal/spacemit,k3-tsensor.yaml
- create mode 100644 drivers/thermal/spacemit/k3_tsensor.c
 
-
-base-commit: d6bcfc94eb4da6e089c5473970cd96727292fd97
-prerequisite-patch-id: 46efc135593cf02c0fe0e4ecee64414c6a0bf4ae
-prerequisite-patch-id: 90781adce6b9f5e27c5460e3e49b0fa28455fcd9
-prerequisite-patch-id: 54588ceef7a5671170d430e464d41ea2cb1cca01
+diff --git a/Documentation/devicetree/bindings/thermal/spacemit,k3-tsensor.yaml b/Documentation/devicetree/bindings/thermal/spacemit,k3-tsensor.yaml
+new file mode 100644
+index 000000000000..9eb72512bdd6
+--- /dev/null
++++ b/Documentation/devicetree/bindings/thermal/spacemit,k3-tsensor.yaml
+@@ -0,0 +1,82 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/thermal/spacemit,k3-tsensor.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: SpacemiT K3 Thermal Sensor
++
++maintainers:
++  - Jiayu Du <duge1256@gmail.com>
++
++$ref: thermal-sensor.yaml#
++
++properties:
++  compatible:
++    const: spacemit,k3-tsensor
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    items:
++      - description: Core clock
++      - description: Bus clock
++
++  clock-names:
++    items:
++      - const: core
++      - const: bus
++
++  interrupts:
++    maxItems: 1
++
++  resets:
++    maxItems: 1
++
++  nvmem-cells:
++    items:
++      - description: Primary voltage reference calibration
++      - description: Backup voltage reference calibration
++
++  nvmem-cell-names:
++    items:
++      - const: soc_rtemp_trim
++      - const: soc_rtemp_trim1
++
++  "#thermal-sensor-cells":
++    const: 1
++    description:
++      Sensor ID, 0 for SoC, 2 for VPU, 3 for GPU and 4-7 for CPU clusters.
++      ID 1 is unused.
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - clock-names
++  - interrupts
++  - resets
++  - nvmem-cells
++  - nvmem-cell-names
++  - "#thermal-sensor-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/spacemit,k3-clocks.h>
++    #include <dt-bindings/reset/spacemit,k3-resets.h>
++
++    thermal@d4018000 {
++        compatible = "spacemit,k3-tsensor";
++        reg = <0xd4018000 0x100>;
++        clocks = <&syscon_apbc CLK_APBC_TSEN>,
++                 <&syscon_apbc CLK_APBC_TSEN_BUS>;
++        clock-names = "core", "bus";
++        interrupts = <61>;
++        resets = <&syscon_apbc RESET_APBC_TSEN>;
++        nvmem-cells = <&soc_rtemp_trim>, <&soc_rtemp_trim1>;
++        nvmem-cell-names = "soc_rtemp_trim", "soc_rtemp_trim1";
++        #thermal-sensor-cells = <1>;
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index e0af83ecee37..b852a90873a0 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -26531,6 +26531,11 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/nvmem/spacemit,k3-efuse.yaml
+ F:	drivers/nvmem/spacemit-k3-efuse.c
+ 
++SPACEMIT K3 THERMAL DRIVER
++M:	Jiayu Du <duge1256@gmail.com>
++S:	Maintained
++F:	Documentation/devicetree/bindings/thermal/spacemit,k3-tsensor.yaml
++
+ SPACEMIT RESET CONTROLLER DRIVER
+ M:	Guodong Xu <docular.xu@gmail.com>
+ L:	linux-riscv@lists.infradead.org
 -- 
 2.43.0
 
