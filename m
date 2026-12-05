@@ -1,94 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796484400;
-	b=O76wjLW5azvGn2Yx6MfDvzYmguPIozyCxxsE5v2rkiqbB5edvg5r3fTrB78vRx2g05sF
-	 p0AIgPeMU1J1/iZ3+Dfjp8/2JkkfUSnTeIBB4xirz92CZK9/FDH78U6C1/20C06caRKpK
-	 0ZgL+C0s3uAuEV1F8xR27NU9CpwZE3eg78WZ1ZzSpbhq2KwZe+mqDE8YdUzcwP4+vtJfh
-	 Xvk4ovoAmzAgUdpYFLtTUKE18JXFenlLljL2iWVeCMSRjYtf7E4+jyQ622pzov4+TO6yf
-	 WrNwVCnVoKH5SnTdKDxeGmXVMKSKxaexq+DO/u3oO3OByHr1hcLJptvHLos2b02Za+g==
+	t=1796484518;
+	b=qGYFo9IQUBrSfNrPs2tzvHC1cfFuhbG33qVw+2snAKiISMZbq28EPRn/Z75Pk+ZQHjyN
+	 dT1+OsondPHaOEdt9EfuFE3Ufz2g9Bm1kfLNxk3dtD2duwXQXZTcXc/Whb0AqR8juQSnD
+	 QEPDPfD9jzFWOtsR/KRVhwCLsxWP5eff0aWiLddjI89ClEZ8VqbeMocs2syfXEZ0/cjBz
+	 4PVOWuiVWqU1RlCMxqmw1MhLj5NGWy6y+bFX7eK4yQ9ZZhw2jBzfd0j5oyyhUUbiBvRca
+	 n8zPXIoxnJqFI9fqIZ5m3W1d6UssdOK2eWzDVks2uzxPdIjm6yq1qzZ//u4hdoHqBfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796484400;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=oBrLtiWlZ5hiClWis2RyYDoEr8dKkO9DAt8+s6uaHpI=;
-	b=DBPZQOWG9Xv37G0qS3IlErR5lumuta+amB7goaIoTEqjPjLsyLIlBM3c7TmCBxUy8SYe
-	 f4wSHaWVxN0WlS6JbxcPiB0n3Z2p5aNjOD3ZJrTb/JvgpNB1U+cqKctQfbkkkW/5QtMMB
-	 xqXnk2prrPv8saQRTrejaaOQnc0iLE6QJuGRCuS1/Aqtm1w8ed+HuB7nS+3vZxQVf0CIl
-	 eaeZNwLVwOVm2hhfjW3OoRlv1IMd/wKKifQMNd0YmxD1wQ0ZKZTa6o1mWBocQkOuexpks
-	 ywK63PUaCAbNxbcm/8EGJygMEyaYwlBK+I6hnktOjevE7Ecto6d3ktsJq1vP3G6h9Dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796484518;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=I6XlN/tsE23bn9nixqL0DGiogsbi1MEnSviRuo7E1go=;
+	b=5q9Ep6L8hXtQjTPuHfBhHOzeJ7sDaMdl4JsAxCiqdPoLBza2RSMcZki0NvVGRkS6d3rU
+	 IOFbEPpALAcaMYpaeHTtNRGyMaATWGFl21L/ggPo3H6Y9T3s5/QEoJ7kBDkAcM91L+78O
+	 aknTN9QyWNGvkVCLLRKRzYMqYQn04KErtyEZns9RtB5XU7L7E+dcCdrSY9GhIka/qUpxb
+	 UezBCcut+pjwESWZU3CFLyyTDsS7FMu/9bP4YJ2eozTEIHtGUoXXa3jPdIIB2kkhVUqKa
+	 Ky4q3mVLz2HcMzufato+oNkKcl5Hb1j2ib8NQ86aqXQ2Ex3m4kiY25wReBjYZ/AAc8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tck4jJnp;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lo49NRwr;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90B4B606A32F
-	for <linux-pm@vger.kernel.org>; Sat,  5 Dec 2026 15:26:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90B4B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FC7E606A322
+	for <linux-pm@vger.kernel.org>; Sat,  5 Dec 2026 15:28:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FC7E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tck4jJnp
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1a3c08d6928so2845414c88.0
-        for <linux-pm@vger.kernel.org>; Sat, 05 Dec 2026 07:26:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796484400; x=1797089200; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oBrLtiWlZ5hiClWis2RyYDoEr8dKkO9DAt8+s6uaHpI=;
-        b=Tck4jJnpy1hG4OhUERLvcR5W8nTjG7psnbGVdz3oI69MJK0deJ3ZoDFcv7pJ5EOln/
-         U6aGBPMseEQvaO/wi9Ga2/8lhTYpeGAo93wgOavThgG9U4shRLogVWiC0/8nj8UCvdIK
-         UFYpEhCMFylg9wFW8r6TzDk9wJE1v0d6XsaQEdKG1go/5U6neFqVoGt7Y4mC+VUAjMEc
-         PuMdSP9QyvZufrDz0lwMuVGC9ua+UmiPvm82qSQs9PE/qRA6xLgDZ0RXeoFqnel4okdX
-         aoY11Mi2BXStkF5CUdSwvn9u4oHuga0swbqS8G5nKq/fn+QU7gqO6Rm4b/iLunWF1435
-         Zc/Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796484400; x=1797089200;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oBrLtiWlZ5hiClWis2RyYDoEr8dKkO9DAt8+s6uaHpI=;
-        b=eevwgGI6syuJBpRB1VOxhFucNqyNZckGJGoL/79Fj59unFPjq3mrhiflvweXSRl6X6
-         rh5tPAIKZxHJlQHRWlzMX0BaAzpbkuSIrTAQoWiJAW2MvS+BZo35OtPM63ApTotpYIvO
-         XUGMLuB4sSHz2OnLLkV8YyTqd88QcRN+R0lHIRknU8xR6Qbhl24NBgi3XGdLgM6d6DTu
-         SAFVdG6aTyI9Czy/9MZlAnywffH5/N6db0nLMI9XE5abjBIXHvGrqK1daBdGn020LxDN
-         LvG0yIvxsDHOWK2ZnsFZxu9s0cNPjhM7pzrdPmfkQ1bTeRV3hJXnRjKdKqHJ3LkPc//t
-         B9nw==
-X-Forwarded-Encrypted: i=1; AL+hErEALCoZNPpEq0PvIVKTfezM8g7Jk8jzIdj7dcX0ugTCNUdRNHieTZHcp85VEjwxbLCrXOjaaQJKOw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/H74mPnTQXAAh3dJnU9xNFjtijYe6AuEXifJDhMkmNTQgzdkUg
-	OJXlBXSR+3tCpcdKqIYsS+ccJ+l6ZufgYq77yHEvss8SxeOUsdoy7UYK
-X-Gm-Gg: AZFdTZen3vs6aRWJaZC5iSKXqcxynOvG8bn4ooUkgkGr+22BGEzuDs9arjrhlR2do84
-	3ej6QB1BM9zjSmdXu/jP8BtVcXhCbVS/hINKsJIdjnW9/nuWxHqeDS2KGRAdxMrswd9Eubk3iNs
-	W4ioN2xsn0kqGYAY0GeDHkIp7dRD43O3b6Zqck+JnNNn9IVcAy72eM9FpgcfA+O9ubCsVB4kTzI
-	me/MHcttaXvkvVqE4GJncqIhPBaZaX5SIryYVRHin7Ji4fveM8OpTPZfDEm3qzBCwa3x7QDB+SE
-	F1hTD/HMstx9Qv1NH2V5vhYFESFExC1jIhrDMwl3x5tLoHp24rWKCO7qy86SGYKRGVdIDTeB8JP
-	9fozgS0pZUN4bakN3c3nyYTkvQjJca0TQr/AtSYMCi4Y37pv5Zm/LJXibX/c8tgzG/+Yn+m8DHa
-	hDEm2QS/FUofeyspiHOAlgtJojsucMVFN+KSpp3Ryt7pdEuQquidV0NyU54Jsx4ZUTTV72Cm1kI
-	4Su3AumO2hL5t9lmJ4u044eB1YdYfrJEuXpTl5Wgc8ESDBQ78fvFxdEeQGhwwmudqwSdH/ff/80
-	CsS+zqbfqllRK6uyXAaGf9fks7z7tkoAkT9e//on+kTL7ggqeK3q3M6E2r/OQbcassycI71PVjg
-	n6e/ge9LFZye2VxTnim0gzDEHnM4Drtg=
-X-Received: by 2002:a05:701a:c9dd:10b0:1af:16c4:d06b with SMTP id a92af1059eb24-1b5d71035b9mr4776856c88.10.1796484399354;
-        Sat, 05 Dec 2026 07:26:39 -0800 (PST)
-Received: from sumeet-VirtualBox ([58.84.60.76])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6455949sm17824949c88.9.2026.12.05.07.26.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 07:26:38 -0800 (PST)
-From: Sumeet Pawnikar <sumeet4linux@gmail.com>
-To: sre@kernel.org,
-	wens@kernel.org,
-	t.schramm@manjaro.org,
-	linux-pm@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	sumeet4linux@gmail.com
-Subject: [PATCH] power: supply: Use dev_err_probe() for probe errors
-Date: Sat,  5 Dec 2026 20:56:26 +0530
-Message-ID: <20261205152626.720455-1-sumeet4linux@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lo49NRwr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=I6
+	XlN/tsE23bn9nixqL0DGiogsbi1MEnSviRuo7E1go=; b=lo49NRwr34VbeZkKOm
+	cYoF2WSmBHXtVdj3/dlJA/ZxAd/k8t9HqERWw1VqIPBSpcsa8S9VuQON1/LxCC2J
+	/DRcMM+dJ7ML15N/KxVOxB+rUi3AgJrC8C/8qw9V6xt1Jltkq3px+Gc9uE/M5p3b
+	eCU+wQqWwaBTO1oW0Vbi5L1m4=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3H5tSLRRr4n4vMw--.8298S4;
+	Sat, 05 Dec 2026 23:27:19 +0800 (CST)
+From: Haoxiang Li <haoxiang_li2024@163.com>
+To: rafael@kernel.org,
+	viresh.kumar@linaro.org,
+	maddy@linux.ibm.com,
+	mpe@ellerman.id.au,
+	npiggin@gmail.com,
+	chleroy@kernel.org,
+	ritesh.list@gmail.com,
+	sshegde@linux.ibm.com,
+	ego@linux.vnet.ibm.com,
+	zhongqiu.han@oss.qualcomm.com
+Cc: linux-pm@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	Haoxiang Li <haoxiang_li2024@163.com>
+Subject: [PATCH v3 2/2] cpufreq: powernv: Free the P-state reverse map on init failure and exit
+Date: Sat,  5 Dec 2026 23:26:53 +0800
+Message-Id: <20261205152653.2722808-3-haoxiang_li2024@163.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261205152653.2722808-1-haoxiang_li2024@163.com>
+References: <20261205152653.2722808-1-haoxiang_li2024@163.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -99,57 +73,66 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3H5tSLRRr4n4vMw--.8298S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW7trWUCr43KF4UGrWkXFW7XFb_yoW8CrWrpF
+	Wku3y5Kay8tas7ta1aqF48uFy5uF1ku343G34fKw1SvFnxCFySga4kGFyjqrWYkrs5uF1S
+	y3Wrtw17Gw4DGw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zZg4U5UUUUU=
+X-CM-SenderInfo: xkdr5xpdqjszblsqjki6rwjhhfrp/xtbC7hhBr2sULVg3dgAA3T
 
-Use dev_err_probe() when registering the power supply in the
-AXP20x battery driver and when initializing the CW2015 regmap.
+init_powernv_pstates() allocates hash entries to build the P-state
+reverse map. These entries are leaked if allocation fails partway
+through initialization, if subsequent chip initialization or cpufreq
+driver registration fails, or when the module is unloaded.
 
-This preserves the returned error while avoiding printing a raw
-error pointer with %ld and handles deferred probing consistently.
+Add a helper to free the reverse map and call it on all relevant
+initialization failure paths and during module exit.
 
-Signed-off-by: Sumeet Pawnikar <sumeet4linux@gmail.com>
+Fixes: 332f0a01f0dd ("powernv-cpufreq: Fix pstate_to_idx() to handle non-continguous pstates")
+Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
 ---
- drivers/power/supply/axp20x_battery.c | 8 +++-----
- drivers/power/supply/cw2015_battery.c | 8 +++-----
- 2 files changed, 6 insertions(+), 10 deletions(-)
+ drivers/cpufreq/powernv-cpufreq.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/drivers/power/supply/axp20x_battery.c b/drivers/power/supply/axp20x_battery.c
-index 4af1a209c9cf..4b5e41564a80 100644
---- a/drivers/power/supply/axp20x_battery.c
-+++ b/drivers/power/supply/axp20x_battery.c
-@@ -1118,11 +1118,9 @@ static int axp20x_power_probe(struct platform_device *pdev)
- 	axp20x_batt->batt = devm_power_supply_register(&pdev->dev,
- 						       axp20x_batt->data->bat_ps_desc,
- 						       &psy_cfg);
--	if (IS_ERR(axp20x_batt->batt)) {
--		dev_err(&pdev->dev, "failed to register power supply: %ld\n",
--			PTR_ERR(axp20x_batt->batt));
--		return PTR_ERR(axp20x_batt->batt);
--	}
-+	if (IS_ERR(axp20x_batt->batt))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(axp20x_batt->batt),
-+				     "failed to register power supply\n");
+diff --git a/drivers/cpufreq/powernv-cpufreq.c b/drivers/cpufreq/powernv-cpufreq.c
+index 42ff23e14095..7015beec3f9d 100644
+--- a/drivers/cpufreq/powernv-cpufreq.c
++++ b/drivers/cpufreq/powernv-cpufreq.c
+@@ -1108,6 +1108,18 @@ static inline void unregister_all_notifiers(void)
+ 	unregister_reboot_notifier(&powernv_cpufreq_reboot_nb);
+ }
  
- 	if (!power_supply_get_battery_info(axp20x_batt->batt, &info)) {
- 		axp20x_batt->data->set_bat_info(pdev, axp20x_batt, info);
-diff --git a/drivers/power/supply/cw2015_battery.c b/drivers/power/supply/cw2015_battery.c
-index 9fab56756dcf..f618c76cc55c 100644
---- a/drivers/power/supply/cw2015_battery.c
-+++ b/drivers/power/supply/cw2015_battery.c
-@@ -657,11 +657,9 @@ static int cw_bat_probe(struct i2c_client *client)
- 	}
++static void free_pstate_revmap(void)
++{
++	struct pstate_idx_revmap_data *entry;
++	struct hlist_node *tmp;
++	unsigned int bucket;
++
++	hash_for_each_safe(pstate_revmap, bucket, tmp, entry, hentry) {
++		hash_del(&entry->hentry);
++		kfree(entry);
++	}
++}
++
+ static int __init powernv_cpufreq_init(void)
+ {
+ 	int rc = 0;
+@@ -1142,6 +1154,7 @@ static int __init powernv_cpufreq_init(void)
+ cleanup:
+ 	clean_chip_info();
+ out:
++	free_pstate_revmap();
+ 	pr_info("Platform driver disabled. System does not support PState control\n");
+ 	return rc;
+ }
+@@ -1152,6 +1165,7 @@ static void __exit powernv_cpufreq_exit(void)
+ 	cpufreq_unregister_driver(&powernv_cpufreq_driver);
+ 	unregister_all_notifiers();
+ 	clean_chip_info();
++	free_pstate_revmap();
+ }
+ module_exit(powernv_cpufreq_exit);
  
- 	cw_bat->regmap = devm_regmap_init_i2c(client, &cw2015_regmap_config);
--	if (IS_ERR(cw_bat->regmap)) {
--		dev_err(cw_bat->dev, "Failed to allocate regmap: %ld\n",
--			PTR_ERR(cw_bat->regmap));
--		return PTR_ERR(cw_bat->regmap);
--	}
-+	if (IS_ERR(cw_bat->regmap))
-+		return dev_err_probe(cw_bat->dev, PTR_ERR(cw_bat->regmap),
-+				     "Failed to allocate regmap\n");
- 
- 	ret = cw_init(cw_bat);
- 	if (ret) {
 -- 
-2.53.0
+2.25.1
 
