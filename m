@@ -1,97 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796494877;
-	b=eKlRQ7GbLTTY48dbvDtlizuvucBRjJuCtj+7s4/4ucEYB8wTctXlDUnhMMjgIsjwEyoB
-	 ZQ3A+3BRBJFPoeCI6F7KDQgr/Z0/jUBR4VEGzj5v2T9/yQSEpBS+atNowmLj907gcz6lI
-	 sNQTaYjQxZU3FdQFzGSwQY52dJFi/3Vj3KIrS2Pd1bnJ3yifYDzrpKLVWXKIJvlo6rgwi
-	 PYKxvdPHIPF56YI13EPG7YuA/93CD+ok5Gzob7slaKCBjZGz2f3ullTrNHhVhsi9AsCAS
-	 MLCHmSn77wIj2rJysGh+CUe3NSXdO71XoRpDBqIitcIsLvRwCc+xUc9RizRVbrkML7w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796494877;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Rl9xwUCNKrtZqwKD3FKKuJOzKZL6am8UgHjOjYSUfbs=;
-	b=gDNew2l+yPP8SozUWwWlg2DmWbmYcUrrGS715BDEN1PRmzW2YU9HxmsjrFSCCx1ToDgJ
-	 rAoHcqqJ+OevWzJuOSOuxvfyzsNt0LTCcxh3W5WZWZ5Xx2o+PQWr5WUrdcS28EwAqWK9P
-	 8NTlqmCnTdhPaSEgHsVDaDw2pNS42CuVkklvaon1ZaVo6ZG3Lh1DsbFb5F2e1CShjVsi6
-	 DuYZO74mjpAYoJtmnROUZoc7hbkITsRSCE0ONGi+B5stMEHLzDzMXVwvrguNPfsTZ85AE
-	 zxdIi+XvTUsm8jNxGqE/40n9Dtc7aVoWR5oxtGKoxh8kWRHJ0QEyXEiV0Y++hHiCcKQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FhPpRS0z;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796495836;
+	b=IcCdHYTUO7itUoyhR/eu8ZbY3B679x0MOADfZT/njrP/QS5OUEmIrJH1bZU+EFJh4LM5
+	 2uskznSkcyPxFDkP3/NmgRunR5wRckh5Sx+7+0ctGil9eoe62bFUG5NxzTDhN7F+71+dJ
+	 FCNlyGY5YokUJCVoVPYCfmGrhReTX50OFOpaAnMq4VTKm55QrXOR1EzEkxBo4DNOKAKr2
+	 K8egQroL/odfb1WY9f/8N6eXKHEAf/X4FAV6hnJpaK7kKRGak1e6WgWmYLAiHhmQ1IJ2x
+	 m4LNz7/CbP7p3KW04aQLYu3nZn6TRK4SqP7g5QU6p8KTHEIzr29Oo3906wO/cau4cxg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796495836;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
+	 X-ZohoMailClient;
+	bh=46nYKwaEHR+cCCGXXhSeA2Pka8CBY0y40WalnKL9M7s=;
+	b=xPIDlypQ1N8D+729xZkxEJtYCashAJmvmq2YQOyKkhQFr1num8hJjZ3QNastrAxtIJqX
+	 tPZk9aaMmMSOt09ogYJdCcgpdHzQhKbv9+pJKyhPodr/oiemC1aETZPeTwuGN1ALwQKzh
+	 7ZnddwdtfJCI3I0r3ELMNxfaSGiPqN+Q61mM0OOJHvz7+FJzCNvVG6U3uj0qX9z8gl/MD
+	 YsI+2bilS8wXYf2HwTjJaI65UJQTqbwfZVGl4ObfOi5+Nx5LVwZ7X+vw5z+HE71Ep96m8
+	 MU0zzvVwYmciwrLHZIRduCWtUzNMNDtpAZdqtDIZjo0YorE9uD9xa+vTLgHLcTKouSA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=H63LRHv+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9345A606A322
-	for <linux-pm@vger.kernel.org>; Sat,  5 Dec 2026 18:21:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9345A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2134A606A31F;
+	Sat,  5 Dec 2026 18:37:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2134A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FhPpRS0z
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so19215705e9.3
-        for <linux-pm@vger.kernel.org>; Sat, 05 Dec 2026 10:21:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796494875; x=1797099675; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:sender:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Rl9xwUCNKrtZqwKD3FKKuJOzKZL6am8UgHjOjYSUfbs=;
-        b=FhPpRS0zswi/GPuTLJacPjJq7FQOd8dPRZC6FgBO/MTfgbcVKdOavog0oT80Eabbzs
-         eENY/MsNH7M4HHn8U1fAVCYkTteztNKdEM02Jpwjixau2rv38E5TcZVhSQfEso/y2eFr
-         xHNsgjBedSqtNXnWw82t/oQJSYT5Kw7rYLtsIhLFEhbRE3N5dezxH8Ce8SPVfjf3HcbY
-         T13E15/zIleMdB7tU1+YuZd+Syg9vdKIf3VCqPhJ6EPSferJBNg6eMTkEZeLGLelIXVp
-         8lnN/6dnWhZFJ4udC4MgcWkr7lszBHi79QGA+KqUNdN5HzX3Y0t2biLrHQxJ33tZl4th
-         66UA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796494875; x=1797099675;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Rl9xwUCNKrtZqwKD3FKKuJOzKZL6am8UgHjOjYSUfbs=;
-        b=nYhbViNx5T4VxBb167qILnk3rbEkSxTTW8SNnVVHeE1wZnBtu8kTu7tgVFW1I8Iq/v
-         MkqrQs33hjTsLpKGYIGOHwOHtwzMhFzwFTi2XehHw4NG8gUCXK+uWJpOf/E1q37z+a8R
-         ToTt3oGLHwLNZP8qh85zX5Ms8pPg+iFiHSXE3KPFbXGZyEUaDNOJwhmLpVKrLzUFUrcS
-         wuN78iR3u3zTV3GmGH2qdix+ct2CqO9iHBzW/8tWnTw+Vxf5HqV7kRRqAAqp2bfoDHPU
-         8WrqnGiwWPITwfENupZiy7HgWz/p9pUbfJOCOvBjThsjIgQD4r8u2quG2gnm2bFd70wG
-         KWPQ==
-X-Forwarded-Encrypted: i=1; AL+hErHf3kEqncYQZsCg1LOtqf9YkOhg20gmf2wgtSU8B9IBSth19Fpd4Bdj7V+ErZGSq5qDt05/RJYW4A==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Tgtd3h55OlafeoylcTqe2XUdZzCqtAFDV6wjgB/AyoSE6sA0p
-	0rXfnyP7f068+TUu+4qPR8aKHE9QVmhsiOGrmwmPuInINMyz4gkJy5Vz
-X-Gm-Gg: AZFdTZeSP/DK+FKt8a3o2OncaZvx1mjNtJk2N0EpgPmxz+4qbiwDPmNcQStiexxfmEB
-	FwF7bdtTFPGrMuSDDs/ft+j9rjkl2BBGs2a1FpYhsco0XNFkvvkVXA4OLHQ8w6F+L6CmU/pfhj1
-	Odf77nvE+suIJ2FWZt0Azv8t/uYjNcI4Hovto6W3i5r/H8vtf4OYB+Eye7Etm8g150X/Hk5JRF7
-	uSzjYWblP8mUHr/eeegBaOeoteWqQXU4oUYmhxqxL2FvAq7XbAaDhSvvmTdgOBKW6xx/e1cRTmQ
-	GW+WU7UlQkh+U8hygJ8tGylwf9N28+12F9AMVsCoOXtZKbcoy66qerlfzFq05X4t8GaSJX4XjIr
-	dqfunHuW4Xt7rXNlF+MkvOgCVNVVdhGmGa6+9nVseX3IP+0xms5iX3+dk8GIpgnzVc2Knrx82rJ
-	3GsT2vYqDXMkRynUVqur6nOph0YXE08WP9P+Xi7NOc7YyQ+y2jEoHlDmoqlUePX6ZEXDOZDLuHG
-	v98DtkUx21Fg7HzJoNaI0yCF5hgpF9BCiQM9L/KHMMTHB19lo39NPaiCANgwldfMfySQiN2kQIT
-	gF78nulA0iSj/Sc7g/AXsNONaggL4whc25p46ghlniKdpyRGIZzhXfyONeuDXfP7aA1J0tS20SM
-	0AF4eXqSqiyPvB1Ge7A==
-X-Received: by 2002:a05:600c:8518:b0:4bb:aa4f:c01d with SMTP id 5b1f17b1804b1-4bbeb6ca529mr104986065e9.1.1796494874678;
-        Sat, 05 Dec 2026 10:21:14 -0800 (PST)
-Received: from nixos-office (195-23-151-163.net.novis.pt. [195.23.151.163])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea25cdc0sm151550785e9.4.2026.12.05.10.21.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 10:21:14 -0800 (PST)
-Sender: Julian Braha <julian.braha@gmail.com>
-From: Julian Braha <julianbraha@gmail.com>
-To: rafael@kernel.org,
-	daniel.lezcano@kernel.org
-Cc: rui.zhang@intel.com,
-	lukasz.luba@arm.com,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	Julian Braha <julianbraha@gmail.com>
-Subject: [PATCH] thermal/fw: cleanup dead files
-Date: Sat,  5 Dec 2026 18:21:11 +0000
-Message-ID: <20261205182111.3229485-1-julianbraha@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=H63LRHv+
+ARC-Seal: i=1; a=rsa-sha256; t=1796495832; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=lPjmMI5THe2kokkx+FXmQ+EDyFgANfr2Ms4CU6MY0GElI7OF+D1r14I8wUkFwphAzxXe2QZqPBzBdoQB3p4Tmrp/HFWSOcQmw6k4paywaCyY0mETdhFk6ZFmprYcSKaP1R3g8Eeo0NWvtsrYRvPVW9oa7wBSwE9nm9Oki9hswok=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796495832; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=46nYKwaEHR+cCCGXXhSeA2Pka8CBY0y40WalnKL9M7s=; 
+	b=ax1WwE0bhhyk/CzSrz3kigOVnQq32gY/3yM29HbcpT02Ro6Vgab5BCFKSO9E02fUVIb48a8EgpUG3yKLMXdeQ7Sr+x+9onHZWWOK9J4FacV0Efdq0uG986GJnju5JDq3VQld2rZVzRfZuBk/KuSVG7uouib6I2t5gCTmxPfhUFU=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
+	dmarc=pass header.from=<sebastian.reichel@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=H63LRHv+eOoFY+R9dAx4POKIRkkRuLzzV7Olf6jODa73FWH+l6jhwyJvJOxZDzkgR09H901vAPLFKaj6Vkw+Sei4XTmfCdIfwjoCvIohOuSAXDZhTLSIiAyt7nDEJ+R3iHe0ysNTMLag3/DhOMbQ7lgh+oNwryRYWQZEDExN9yI=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=46nYKwaEHR+cCCGXXhSeA2Pka8CBY0y40WalnKL9M7s=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796495830214609.9670194744411;
+	Sat, 5 Dec 2026 10:37:10 -0800 (PST)
+Received: by venus (Postfix, from userid 1000)
+	id B19C218205E; Sat, 05 Dec 2026 19:37:05 +0100 (CET)
+Date: Sat, 5 Dec 2026 19:37:05 +0100
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: Prachoday Sutar <prachodaysutar7@gmail.com>
+Cc: Andrew Davis <afd@ti.com>, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, pali@kernel.org, linux-pm@vger.kernel.org, 
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] Add TI BQ27Z558 fuel gauge support
+Message-ID: <axRYaLqodDak3LTE@venus>
+References: <20261126201959.28743-1-prachodaysutar7@gmail.com>
+ <314807f4-dedf-496a-b4e0-d034ac97ade3@ti.com>
+ <CAPE1b8XVOmBtyocoyXAnLQZY62xunSJEFvVtj=2SJsauG+jhEw@mail.gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -101,150 +70,105 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="4legyupaenerhhfn"
+Content-Disposition: inline
+In-Reply-To: <CAPE1b8XVOmBtyocoyXAnLQZY62xunSJEFvVtj=2SJsauG+jhEw@mail.gmail.com>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.487.71
+X-ZohoMailClient: External
 
-These two files:
 
-    drivers/thermal/thermal-fw.c
-    drivers/thermal/thermal_fw.c
+--4legyupaenerhhfn
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v2 0/2] Add TI BQ27Z558 fuel gauge support
+MIME-Version: 1.0
 
-have been dead since they were added in
-commit 55c16e15ff9f ("thermal/drivers: Remove redundant error messages on
-IRQ request failure") and may have been checked in with the commit by
-accident.
+Hi,
 
-No Makefile includes these files as targets, and no C file includes them.
-Let's cleanup this dead code.
+On Sun, Nov 29, 2026 at 07:55:18PM +0530, Prachoday Sutar wrote:
+> On Fri, Nov 27, 2026, Andrew Davis wrote:
+> > I thought you said you tested this with the fallback? And Sashiko
+> > says fallback will cause a NULL dereference, one of these must not
+> > be true then..
+>=20
+> You're right, the test note was wrong, sorry about that. The testing
+> was done on a vendor 4.9 kernel with a local backport of BQ27Z561
+> support, and the board DT used only "ti,bq27z558", not the fallback.
+> In that tree "bq27z558" was in both the I2C ID table and the OF match
+> table, so the I2C ID lookup succeeded and the fallback-only path that
+> Sashiko flagged was never exercised. So that test only shows that the
+> BQ27Z558 works with the BQ27Z561 register map and status bits; it did
+> not run the mainline driver. I'll describe the testing accurately in
+> v3.
+>
+> > First, the `bq27xxx_battery_i2c_of_match_table` and the
+> > `bq27xxx_i2c_id_table` are out of sync, so we match with OF
+> > compatible, but use the I2C ID table to get the mach data.
+> > The OF match data is currently empty, that needs updated.
+>=20
+> Agreed. In v3 I'll add the chip type as .data to every entry in the
+> OF match table, so the two tables no longer need to be kept in sync
+> by hand.
+>=20
+> > Second, `i2c_client_get_device_id()` is only used as we need to
+> > fetch the name, but we only use the name in `request_threaded_irq()`,
+> > and we could use `client->name` instead. Then for getting the match
+> > data use `i2c_get_match_data()`.
+>=20
+> Will do. For all existing compatibles client->name is the same as the
+> matched I2C ID name, so the battery names seen by userspace don't
+> change.
+>=20
+> > Third, I'd just skip the fallback stuff. If you have to modify the
+> > driver anyway, just add a normal compatible and use it in your DT.
+>=20
+> OK, I'll drop the fallback and add "ti,bq27z558" as a plain
+> compatible, which also matches how it was set up in the tree I tested.
 
-Signed-off-by: Julian Braha <julianbraha@gmail.com>
----
- drivers/thermal/thermal-fw.c | 12 -----
- drivers/thermal/thermal_fw.c | 97 ------------------------------------
- 2 files changed, 109 deletions(-)
- delete mode 100644 drivers/thermal/thermal-fw.c
- delete mode 100644 drivers/thermal/thermal_fw.c
+The fallback is the correct thing to do. The binding is not just
+for the Linux driver and the only reason the Linux driver needs
+the specific entry is the exact chip name.
 
-diff --git a/drivers/thermal/thermal-fw.c b/drivers/thermal/thermal-fw.c
-deleted file mode 100644
-index 47c557e3244d..000000000000
---- a/drivers/thermal/thermal-fw.c
-+++ /dev/null
-@@ -1,12 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0
--/*
-- * of-thermal-testing.c - Generic Thermal Management device tree testing support
-- *
-- * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-- */
--#include <linux/platform_device.h>
--#include <linux/fwnode.h>
--#include <linux/module.h>
--
--
--
-diff --git a/drivers/thermal/thermal_fw.c b/drivers/thermal/thermal_fw.c
-deleted file mode 100644
-index 7c28bfada386..000000000000
---- a/drivers/thermal/thermal_fw.c
-+++ /dev/null
-@@ -1,97 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0
--/*
-- *  thermal-fw.c - Thermal components creation from firmware description
-- *
-- * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-- */
--#include <linux/fwnode.h>
--#include <linux/module.h>
--#include <linux/platform_device.h>
--#include <linux/thermal.h>
--
--/**
-- * thermal_fwnode_cooling_device_register() - register an thermal cooling device
-- * @fwnode:	a pointer to a firmware node.
-- * @fwn_index:	a cooling device index in the cooling controller
-- * @type:	the thermal cooling device type.
-- * @devdata:	device private data.
-- * @ops:		standard thermal cooling devices callbacks.
-- *
-- * This function will register a cooling device with a firmware node reference.
-- * This interface function adds a new thermal cooling device (fan/processor/...)
-- * to /sys/class/thermal/ folder as cooling_device[0-*]. It tries to bind itself
-- * to all the thermal zone devices registered at the same time.
-- *
-- * Return: a pointer to the created struct thermal_cooling_device or an
-- * ERR_PTR. Caller must check return value with IS_ERR*() helpers.
-- */
--struct thermal_cooling_device *
--thermal_fwnode_cooling_device_register(struct fwnode_handle *fwnode, int fwn_index,
--				       const char *type, void *devdata,
--				       const struct thermal_cooling_device_ops *ops)
--{
--	struct thermal_cooling_device *cdev;
--
--	cdev = __thermal_cooling_device_register(type, devdata, ops);
--	if (IS_ERR(cdev))
--		return cdev;
--
--	cdev->np = (struct device_node *)fwnode;
--	cdev->of_index = fwn_index;
--	thermal_cooling_device_init_complete(cdev);
--
--	return cdev;
--}
--EXPORT_SYMBOL_GPL(thermal_fwnode_cooling_device_register);
--
--static struct thermal_cooling_device *
--__devm_thermal_fwnode_cooling_device_register(struct device *dev, struct fwnode_handle *fwnode,
--					      int fwn_index, const char *type, void *devdata,
--					      const struct thermal_cooling_device_ops *ops)
--{
--	struct thermal_cooling_device **ptr, *tcd;
--
--	ptr = devres_alloc(thermal_cooling_device_release, sizeof(*ptr),
--			   GFP_KERNEL);
--	if (!ptr)
--		return ERR_PTR(-ENOMEM);
--
--	tcd = thermal_fwnode_cooling_device_register(fwnode, fwn_index, type, devdata, ops);
--	if (IS_ERR(tcd)) {
--		devres_free(ptr);
--		return tcd;
--	}
--
--	*ptr = tcd;
--	devres_add(dev, ptr);
--
--	return tcd;
--}
--
--/**
-- * devm_thermal_fwnode_cooling_device_register() - register a thermal cooling device
-- * @dev:	a valid struct device pointer of a sensor device.
-- * @fwn_index:	a cooling device index in the cooling controller
-- * @type:	the thermal cooling device type.
-- * @devdata:	device private data.
-- * @ops:	standard thermal cooling devices callbacks.
-- *
-- * This function will register a cooling device with a firmware node reference.
-- * This interface function adds a new thermal cooling device (fan/processor/...)
-- * to /sys/class/thermal/ folder as cooling_device[0-*]. It tries to bind itself
-- * to all the thermal zone devices registered at the same time.
-- *
-- * Return: a pointer to the created struct thermal_cooling_device or an
-- * ERR_PTR. Caller must check return value with IS_ERR*() helpers.
-- */
--struct thermal_cooling_device *
--devm_thermal_fwnode_cooling_device_register(struct device *dev, int fwn_index,
--					    const char *type, void *devdata,
--					    const struct thermal_cooling_device_ops *ops)
--{
--	return __devm_thermal_fwnode_cooling_device_register(dev, dev_fwnode(dev), fwn_index,
--							     type, devdata, ops);
--}
--EXPORT_SYMBOL_GPL(devm_thermal_fwnode_cooling_device_register);
--
--
--- 
-2.56.1
+> One question first: once the OF match data is in place, the
+> fallback would work without any BQ27Z558-specific driver change.
+> If the DT binding maintainers would prefer to keep the fallback
+> for that reason, I'm happy to do that instead. Otherwise I'll go
+> with the plain compatible.
+>
+>=20
+> Planned v3:
+>   1/3 dt-bindings: power: supply: bq27xxx: Add BQ27Z558
+>   2/3 power: supply: bq27xxx: Use i2c_get_match_data()
+>   3/3 power: supply: bq27xxx: Add BQ27Z558 support
+>=20
+> Thanks,
+> Prachoday
 
+Greetings,
+
+-- Sebastian
+
+--4legyupaenerhhfn
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsUWc4ACgkQ2O7X88g7
++poHrQ/8CKWck4BQQboUB1LU/Xk5PacLdYy9zMumJQM9ZsSVx3ZwjmPBccSo6tPh
+aVYM3dorkg9J5/srOxzdGeuMXKldrTmU4zhbrDq/AC22EA9flotSIPTRrJN3C6ad
+a0ZEayTIR46qYWNKGdvEDmNLw3VrU4P6AnXo4Hq7sGr8i2CkpqJRg/ZJjxl6cfHf
+K0/6AJFvQkuKmeEHRQ37igEZtuzO0ZeixC7uNymfZ5O0cCMdLcRSRVSCzYrgPqHG
+JBOhb/vPFZwxh5G7+7BAndkGlwDnxDSG+mdwMnaiXgd/vc2BimVDq6FTcHMRi3FX
+0HPRABtNJFqXkXQUxUbsrGRjooerTEvWg3wDOIkAFuzi4fcNw0sGtepAJGKFm2hs
+yWGhbTyrjJF6jaUrJNkoIr7qVhmyOLgM0X9id44LKLaXvE3hSUAcPR4Fws55LRpa
+E8YjZtgNgszZm+WzH7rPJYJZGspB9wOwC4vit17dRMJyvcMqc8eEmpBEQXtFFTwS
+vLfd/mUSwAaETBxTCIBtyJ1oFCpqS/MJ5kIvx4jqX/lkLVyBmxWs6hwP4q9k3S5O
+PLhgymlt6JwGkgM3IEFQTgPh/R80zbJGOWKk6galZtFwxbt15RFxtmA/fYjVMZbw
+O8csnHStAkaP9YgJLSA679zvC1792GsXZy2zq+L96DwmXsi/Gos=
+=HL9B
+-----END PGP SIGNATURE-----
+
+--4legyupaenerhhfn--
