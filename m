@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796494190;
-	b=VvTc8APPYo1qCy+dhGtRJp2t3infScqW8PtcmOOIj01g2UP2Ulpnh8Utem3RIPjCz9s1
-	 95QkqPNeXVWiC5ExXUxYBu1IAOJPLv1JGD72jc4kWIcxVdeazB8k+NqO8JqIAhOFd6OGh
-	 9O6Pc7kUpZstr7eELhKoWBSu4dWwj8VnMYK8XCLMbaj2TcpaXxGQ/ulAFQsModyBtj8xe
-	 ng4hVzcF1vgTxACDJ85SElYe6pXJ8YpQ+XNiqSC9EJaWV656U+sV599N1hEdZNicCAqYq
-	 caq3w1xZqNifA1rTfTZld3Qmloj5F3l9dGWO7bgxUkRFfG7eQpKaHVRzUHQMz23vc4w==
+	t=1796494476;
+	b=rM+i7FPN4HcM2e4Wlx8AAmn34OChlEeOEzTkaXuYcNhC+VHg9xMFf+yB7qKP650/4SfE
+	 dWVOasIVtXhD4Vhe4e8GFHRJ2DvwIdm0ulhB0v1kZnd1/B26b8R7PLSDxa87IKb+QxxSu
+	 SHbIzguz4fCOsNpU8sM73CkunnqyHXINgXMyYQIANoa2I/tkE0blocPfc6wJscn5a671p
+	 FN1VoeskBO3jnJ9Udg/DfeiZ6JwOfFfc6j28hkimrq0ZZUCyRv7qyDwME47Zjm/cPKB4e
+	 hr/XlLoEadFm9Qu73fhp132QEemxLFWdoZNc40maUVExYEgg0qNwNnlQ+PbIkw1Hqtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796494190;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796494476;
 	h=Received:Received:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=1A0WwMMCBEvqr0k9sM4Z0hyGo+NVdxm5i38/B4h0M3o=;
-	b=Ntj2pGaekM4lOarI6C9X7KvDiiY6FIIxzoBdlLOLLcFDr/MByUnDvmdN84koeHZvIQhq
-	 oD4j+9J1jGrGSOTZsTajM/CPotcVrRNxaNB6F9Ue16asUpx2w552aq68uyvEllRNzqB58
-	 ZPzKcEbWgu1ydZtOnuUrQZ+eH+GFf4bY8NEnnZ2OuMLDhWq8sQtjAvsYUM8ye7QH/1Cue
-	 cSRY6U0+TmrD6qjvx5TIjxq/TGkhcUjkVMS/T9Bg99ytZyKJqQJqLR9MKLZtKpBKuZ96A
-	 0rdCAAJJqLPUFeQ8gD4oT6GqeZ0j2NLmCjCC51tpU7CJisa7PZrkP9WCtwkwD9aBk4g==
+	bh=7aNfZszwqA5eF8Um1G/GU/fiO9oWfShS31RRmjtisWo=;
+	b=K1TS32IFAq1SnlQ8WtIC0bArMb7bnwEZfIsTrGnBX5yOQoTzgtCG18XdAFRRXHNb2hRj
+	 KCqvGtKwY+LuheyjJbVOnwmuaj3WNQo5gxzEkfLS5B3jy22y2sPBstDaKGQIJLNp7uuXY
+	 tZDx4jCEgRhmhcgDyQ2oJHuc3s/Y9IhnFgQk2B1PTUB7LVZjzlQkHvdk1tMQPnvcoOuuI
+	 twhXPJeXcQy7e/Pc/aGsX16Na5KFqfE2c64lFzV980LR92f0VlwoPLxewutSBOr9y8h5B
+	 wZ5zagLmT9uapFmQr4ShZvLmbwrbkuYugjErCI9s55RRfbycCTzl+6CNzD/g75sI0GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCE41606A322;
-	Sat,  5 Dec 2026 18:09:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 484B61F00936;
-	Sat,  5 Dec 2026 18:09:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE658606A31F;
+	Sat,  5 Dec 2026 18:14:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55BBD1F00936;
+	Sat,  5 Dec 2026 18:14:36 +0000 (UTC)
 Received: by venus (Postfix, from userid 1000)
-	id A0D4F18205F; Sat, 05 Dec 2026 19:09:48 +0100 (CET)
+	id BDE6518205E; Sat, 05 Dec 2026 19:14:34 +0100 (CET)
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 To: Sebastian Reichel <sre@kernel.org>, 
- Jerome Berclaz <jerome.berclaz@proton.me>
-Cc: linux-pm@vger.kernel.org, linux-tegra@vger.kernel.org, 
- Svyatoslav Ryhel <clamor95@gmail.com>, 
- =?utf-8?q?Jonas_Schw=C3=B6bel?= <jonasschwoebel@yahoo.de>, 
- Jethro Bull <jethrob@hotmail.com>
-In-Reply-To: <20261123-surface-rt-ec-charge-behaviour-v1-1-26b33fdbcd06@proton.me>
-References: <20261123-surface-rt-ec-charge-behaviour-v1-1-26b33fdbcd06@proton.me>
-Subject: Re: [PATCH] power: supply: surface-rt-ec: add charge_behaviour and
- report "Not charging"
-Message-Id: <179649418864.224255.2069697850496962070.b4-ty@b4>
-Date: Sat, 05 Dec 2026 19:09:48 +0100
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Cc: Peter Griffin <peter.griffin@linaro.org>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>, Juan Yescas <jyescas@google.com>, 
+ kernel-team@android.com, linux-pm@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261126-psy-core-supplier-fixes-v1-1-33de6aa53cd8@linaro.org>
+References: <20261126-psy-core-supplier-fixes-v1-1-33de6aa53cd8@linaro.org>
+Subject: Re: [PATCH] power: supply: core: fix use-after-free of supplier
+ names
+Message-Id: <179649447475.229271.7421372818137694792.b4-ty@b4>
+Date: Sat, 05 Dec 2026 19:14:34 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -52,25 +51,27 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.16.0
 
 
-On Mon, 23 Nov 2026 19:19:50 -0800, Jerome Berclaz wrote:
-> The Surface RT's Windows firmware has a "Battery Thermal Limit" _DSM
-> (4c2067e3-887d-475c-9720-4af1d3ed602e) on its battery device. Function 1
-> takes a value from 0 to 100, which Microsoft documents as the percentage
-> of the maximum charge rate, with 0 meaning that charging is stopped. The
-> firmware writes it with an SMBus byte write to EC register 0x00 when the
-> EC firmware major version (register 0x04) is 10 or later, and to
-> register 0x0d otherwise.
+On Thu, 26 Nov 2026 12:07:52 +0000, André Draszik wrote:
+> A consumer's psy->supplied_from[] array keeps pointing at the supplier's
+> desc->name after the supplier is unregistered. That pointer dangles once
+> the name is freed or when the name lives in the supplier's module
+> .rodata and the module is unloaded.
+> 
+> Every subsequent power_supply_changed() passes that freed pointer to
+> strcmp() in __power_supply_is_supplied_by(), triggering a
+> use-after-free. If the freed memory is poisoned or reused, consumers
+> also fail to match the supplier when it is bound again:
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] power: supply: surface-rt-ec: add charge_behaviour and report "Not charging"
-      commit: 762c882e7f8323952759bdc57513b70259f65190
+[1/1] power: supply: core: fix use-after-free of supplier names
+      commit: ae66bd41b86fd8f69950054d5de8c721550161da
 
 Best regards,
 -- 
