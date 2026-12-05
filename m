@@ -1,154 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.14.41
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796473439;
-	b=TCD+LCRmu0cZOn46mJaPPSBV8E/v0QFsqBkCB1Sb8vJagniFSF6x/FmNiayEhSdMmHNe
-	 lpplZvh/jfkhCm0JnkkfUavhqP6i3GLlS3N4mzDmKUtvDh0XddYWHsOEVh4lYx/msE0X4
-	 051Us/+emELmCwDauvZ+mM+F2plWqrIG5ip/rIjohHaeAGfx3k0ajVei0qN9Ifh5/G1l2
-	 Jogfuo2rxhQPXmqYPXidUzVVFfrT5zeYXc0y9dbwQXRiXrGaET/07g11fC3XMj3wTIyP6
-	 WJApL5rMqMqEmixJAcnZXNqq94ycp1kegBBc7uHQbM0qyamCoDBqAHfNQTMs6flA6Ng==
+	t=1796473815;
+	b=bIFydy61RB+DCZFdLtp433R9WVGUoUhmMX7NNhuy7w1C9d2wKzEFRsQvBQxxT1I3KgFA
+	 gjA5pS4AAKaVTJpKzF6FMjDCJaLcCERe0jxNa/1U2+EKUrKKg7a5PFoKVoZkWvbzWwwij
+	 N2WGmd0f2stDr8qxRsyhsX6xJ/fbNNvrp32Lvfwz6X3Gp1OtayBtOSzYr9jYDZKCXu2yG
+	 NZ8ehJd1FbyM3DLRmOSM6XLf89BFA7xJL9xaCDpT6httjIjTJkc7kLguWxoPswxAPhAGq
+	 1WnE5MfFshHc67zc8/d4bXCRR2c8fQihGqRP5SDf2SfZRPyfLY9pR/qUWQBO4VOtW4w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796473439;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
-	 x-ms-exchange-messagesentrepresentingtype:x-ms-publictraffictype:
-	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=N/kPVtuum3iIPtgj9R/aW+c3THNey1+dIHrbm4LMK/4=;
-	b=W7F+2p/anJVKsHfA0OXCp2ixid5/5iUCcxbHfiHo+kSXl1Ldj1EHmdkLxGnKpeQsvFEW
-	 WtcBE6wGjhcY+HLmbTfUwCyuFLj5kE9TlL2gkZVOr46OeinK0JnguJ9hQpgNDOCYPLd5f
-	 4V+Hgru7b6k0qfGr4Nr8wWBqeDF5Kxn8jG8H2lUshOJ0J5agCII91nKI1ac8CCsgJk8pS
-	 invGncPtRt5UK1xiD8KBUarvv/Y4In1WK7Rlgld9Nkuc/xhI48ibPOxCGnbVnRfyBOZtI
-	 ph2N7jk99ooOzDAOX7fuwj1yq9ngtegPSWp94oPGr+lrBh5yaLucttWuKLN0dFlj2Aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796473815;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Cnx7cm0enFgBHEBwnM5yH0nfAS1z0UH5hgHReTlKx5M=;
+	b=jwo4yAM4y28mlVcM28aYUYrwNV6Of0aapY1TDH6ZSUx6N4nzopIfMoAAZajmFOYGJkaG
+	 0IU0E6/mWvb5gzJ5yeOjbOwl36NMfzhN6wzkoGNoTiLUMo+95Fq7B/GVG0mvMGyI1DXWl
+	 m9gK6tEn1sDlMlxqMFUjSsKmYBFHdohIRAQUP2JujuSP22/59PkT/2UyQn55yKUA8/69f
+	 Q3jmDvhracTz8hYLtVSqSzubez+V7MxGcnIIK2eFRmmw7JHewDK4qt1DxZDQlyuXbDrWJ
+	 AlLqzFv6p+Vq0wDChNFtqfoislsDQgXfxm4QkVQsa4jDPgmHmQK8J1qjXtXAan7JDBQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hotmail.com;
-	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=f0ZmLsAa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.14.41
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazolkn19013041.outbound.protection.outlook.com [52.103.14.41])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MUaJ57O0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C057606A322;
-	Sat,  5 Dec 2026 12:23:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C057606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63661606A333;
+	Sat,  5 Dec 2026 12:30:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=f0ZmLsAa
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=IFRFOzfo+Y8nXd9CSsPS49lSbYcm8//aV4XmrRmZ64iMkj6CSyrfcmI3j6mEl19LRqCvmAwnUK+0hMfv3SkqTHQpV7vt7+U6/ICiv8Ekp6HZrM/bBlUvV4YbEAOR6eW29uwQsQ5cmodCDAa8vZL0RUhH2NTR2CPZspqBjAnlkHIBPBaskzejTETBdOgdIjCZYOv/eF46fzS0xAP8fyOnkcjN2UzTtMzguKEphPc80/rq5c60Um2TmfXWJiEuQZui6ackd3vUyvbuH9hEdWOMGi+hx1JXQ1R2y+iBWUOMBHxZ+safLwTD3Z+cCrA+kY+Q4CCyAkojeXRXqbM5RHxbWA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=N/kPVtuum3iIPtgj9R/aW+c3THNey1+dIHrbm4LMK/4=;
- b=C99VKDQlfzO9pxHU2GycesmAaHM3RAh83j6jfJ9I0oLdHvBQA5Ft5WXNCflQHCKuNYL1FYnCnRLm9JdkAu8hhgAgR4pAYcb0J1rYhasJngq69VMsmPaXQ+Fkfe1uHaMq9JtcN5Y+an4v5Kn4H7jZbDCCsKe9xrg6VoQDncmkWv4+qjKY2NxN+bfDR7p66/9UjgkKhjSUWtbS0klFArKy65yk+TKpl7mj5DXCB6jHpFqsfTpNg1YltZijOwDrgoz0/O2rPERGFDwiVqivuP/gfVklbC1/YmCtdWsYLkoV5hpUk7f5fBYFsbAUHUvmNUg/VNwEkuaRZkDlLyopWlpQ1A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=N/kPVtuum3iIPtgj9R/aW+c3THNey1+dIHrbm4LMK/4=;
- b=f0ZmLsAa3YkDLNHB0ktzZm+putibubnKp8WpyhgDKa7571SF1PUZPQ+SwLtOY83NsNKRiwroBAfGRcPXvyjBRZ+QrbstBxmEbKcW4Ff7pYjCqSfeB8PCzcOGHfrNPWBYaxiuMZ2UdMgGY141ObyhQO61MhiP8HN0c77TFHntbO/lI+2Chg8B09Nof2URcEn0cVxvrvHzCZAO6NLTHGukNrjqYIY8T0NDVD+8N5eweEREzrM70NuyFfgseIZ2U78CT9CiOwgxrOy8tfYuYGDPaQu2UAOpyep+x1U/nMuN5EL9Ku98/LQIBdArxiiBxsat+H23oJlNb207zcq74vbdXA==
-Received: from CPUPR80MB8902.lamprd80.prod.outlook.com (2603:10d6:103:2b4::7)
- by SCZPR80MB6839.lamprd80.prod.outlook.com (2603:10d6:300:5e::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Sat, 5 Dec
- 2026 12:23:54 +0000
-Received: from CPUPR80MB8902.lamprd80.prod.outlook.com
- ([fe80::5175:4cb7:f4f5:27f1]) by CPUPR80MB8902.lamprd80.prod.outlook.com
- ([fe80::5175:4cb7:f4f5:27f1%6]) with mapi id 15.21.0688.011; Sat, 5 Dec 2026
- 12:23:53 +0000
-From: Imran Khalid <ravian_609@hotmail.com>
-To: "angelogioacchino.delregno@collabora.com"
-	<angelogioacchino.delregno@collabora.com>, "ulf.hansson@linaro.org"
-	<ulf.hansson@linaro.org>
-CC: "matthias.bgg@gmail.com" <matthias.bgg@gmail.com>,
-	"linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>,
-	"linux-pm@vger.kernel.org" <linux-pm@vger.kernel.org>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "regressions@lists.linux.dev"
-	<regressions@lists.linux.dev>
-Subject: [REGRESSION] pmdomain: mediatek: scpsys: MT7622 audsys domain kills
- USB (xhci-mtk) on boot
-Thread-Topic: [REGRESSION] pmdomain: mediatek: scpsys: MT7622 audsys domain
- kills USB (xhci-mtk) on boot
-Thread-Index: AQHdhLM4oL/sstfzc0ieu+ywNSthBw==
-Date: Sat, 5 Dec 2026 12:23:53 +0000
-Message-ID:
- <CPUPR80MB890228D5173822D37A44D665AC492@CPUPR80MB8902.lamprd80.prod.outlook.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-x-ms-exchange-messagesentrepresentingtype: 1
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CPUPR80MB8902:EE_|SCZPR80MB6839:EE_
-x-ms-office365-filtering-correlation-id: ca2d0432-55ad-407e-12e1-08df52caa05a
-x-microsoft-antispam:
- BCL:0;ARA:14566002|7071999006|31061999003|15080799012|4140399003|8060799015|19110799012|20031999006|39105399006|15030799006|25010399006|8062599012|24021099003|25031999004|24071999003|37011999003|40105399003|3412199025|440099028|102099032;
-x-microsoft-antispam-message-info:
- =?iso-8859-1?Q?ulSJ1yPcQpBLaN+vVYBRFN0xXz5hLPW0gPwPTiaNaV/rjMgp3CZk1ABipy?=
- =?iso-8859-1?Q?dHuz1UXyp53eHAT/zkKIGo4ttKkrYg8MsFXvlq20pGfObnqon2FB0lIOKM?=
- =?iso-8859-1?Q?S+gHHONzOK3m4o5wSpfJFqcIKgndgqwsFnQPXyn7LWZ9wkd0gMI2IXlEUr?=
- =?iso-8859-1?Q?Wf9AsgDnfN16fpd1f77MG55FFX4vSUsKTEVYsk4tokYYCkkZsoI7uBF4st?=
- =?iso-8859-1?Q?3RnE4a317Wr8u7f68fDfroz2PCbHvhq1Gg7HtcfegBLskzUfZ8WW79w571?=
- =?iso-8859-1?Q?tFoXzrUysKcWttagWJZPZsc6IcMQ6l0gHo9e+FVfqb3jaiFVmpnk1qNst2?=
- =?iso-8859-1?Q?ODxIOI6Gsf5lsqex6AbUkYZN2XUJ6s9+KvWs65WeUlforKOcElcc4gHYuh?=
- =?iso-8859-1?Q?wi/PEGLPFCvMtvmUgkxtxft3esC4c0KZK4+t339kwEhcJTLBliKMzHoMg0?=
- =?iso-8859-1?Q?fdpJD8hWNO8zfYQ/mbleKoUzCLNi4olWH0umTQtnQEQodsREs8fvAyrIKW?=
- =?iso-8859-1?Q?dgBcMN45eqgC4LOlvHCO13WUP6xWP0rIcEftz0h1Mn1FawsGGdGv4BnWvQ?=
- =?iso-8859-1?Q?GxdtXJk3UB7T0PKo0+qmEfiGxZ1tZm4aTXD5KIxO3VHENj6EE6dRoS2gh4?=
- =?iso-8859-1?Q?GoHINL70Un5jYcb1dfZMi4TrdqD9Dy7OpplkbcbRTM1sWaG4zinrlvzzRF?=
- =?iso-8859-1?Q?iidcSE6/O6FGVfzk4OTmayKHsHAgo34uZQgdZGkQ85Rqrev2mKnZRYJvaz?=
- =?iso-8859-1?Q?xoPO95G+AaHZNHReSylsYXWSbS6nFzhahKxLkHvYYC9LafAUKAWb8rXPgD?=
- =?iso-8859-1?Q?k81N+TR+X16Dx/4VyHh+c6LHQUosNUvZ4WzGBfTV13eLucYpY4jqabWb5F?=
- =?iso-8859-1?Q?YtVH70rfy1YFu1xeMcyDjxTSMeywF2hcp/8JL1tHFL5N+V8BQYNG1L+/FO?=
- =?iso-8859-1?Q?0wblXPqNcBXlBtNM8hldd2JZve6OumKKZNliknykhJmIV5nPDNc2Ex9qQZ?=
- =?iso-8859-1?Q?l+dbz8S0Id/NS497VHrTJnyLNfvOeJIWoFnbz6lVcWMtG0l/kwYUWCX51N?=
- =?iso-8859-1?Q?3xQLoP4qCUCfD5GyOzgQRa+cgD7WpBpcPrCIMnBoNfCqFgHf6aMT8/w1Ce?=
- =?iso-8859-1?Q?1Umjm9Kj5VysUNsrRSQZUGwKcad8HMZvVXHwFX28en2Cdz0o4d?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?x/W2sa2xXEw9kOHgGQO7DUYGhtTvLadFqRwkgDL3/UE8a9Vs0c/e74dcnH?=
- =?iso-8859-1?Q?AtlGkyRgxCH2VrAilztyDMzN3Vvl1rNMoOv93pFjnIPZ16wEZqXNbKWma6?=
- =?iso-8859-1?Q?hwhA1MRTEvj93QTA9k9Z0RtrZOf1/S4nXwScQAeNBpHScIJDyBJVYCUBX+?=
- =?iso-8859-1?Q?DManc+03Orl2xGj2G+GwVaNgJOIxNCkIml2edDck3QcVGw9rGIVfd8CN/o?=
- =?iso-8859-1?Q?wiFnQXyzDsJRNsjK+f2Dl5uPHIp3w5i73h0GBRaBssfmbZOYT1PQg1oLCO?=
- =?iso-8859-1?Q?6iS9AQ+zc94omUYniRaah8Ew59EbpFdFzQHibMCLtE81PrJ0IVMPBcRxtV?=
- =?iso-8859-1?Q?RjIHbMsvj3m8J6ztnfWBdXeqhw0DZ+SywJLgeBvMhs53l8A9jA5/tGMMTO?=
- =?iso-8859-1?Q?Y6i0qxa/kyDaOwIzG4I1jE414J06rcL7FgU/C9oshZ9qv0fiiMXX0GgNMl?=
- =?iso-8859-1?Q?5gRRnF/x6jko6X0Lu+QhIBWTaNsVq+U18cSZ0DE3v6t2rY8OWdhX8XRzeH?=
- =?iso-8859-1?Q?p3hEb3Pq1OeDwdjMzJZ40LeKqb1o9ojvPaWPcMypRB0ApHPQOAnHY4GXnj?=
- =?iso-8859-1?Q?GFuF+GkYz6jNRnhRR0fjMtwBguJO9UgETIIw63AyxmBOwohMCU0ibTOm2r?=
- =?iso-8859-1?Q?t0Fyd4DoaL9o2gMj6//zDOXZcuwTfNgEZbDjbtyjFzNx44DtDNP0qOFb7s?=
- =?iso-8859-1?Q?i82uDfz1Bx7ssILxz0hid++QFS5wgSJKljkndVkm97+rcSyU6iKpSfmGrv?=
- =?iso-8859-1?Q?wAyOHWuUmlLXSBLcVsLPtMg8fR2JG/IuuMi7zO/yzeLl0TkDH0wMRWu51x?=
- =?iso-8859-1?Q?parrsJ8r4bU0NDP3k7swNED52RUiK0z7BCtcc0vpSrL0UQa69VjTaFPC3N?=
- =?iso-8859-1?Q?g4ZWPlFu7beib5/jAirr7WonTKZ+IFwGgD+tGkZbisPS5ZZjAkO8MOTRuq?=
- =?iso-8859-1?Q?m7Tw/QHbhgUyh+xQN0Gr3ONsd09ILGIAF1XfjvhZchv6A1tSa6NFySPROG?=
- =?iso-8859-1?Q?Q3luTM4KNFgtoNUxpK9KMPRIHD+FmOTX1BOZLtFUOMF5UfJQQpn0QQYig2?=
- =?iso-8859-1?Q?r/yajjqU9MjAwzRk6vU2Y/Xq6uXJLAUIq+/INKv/wbUSutRn30k0zakHVG?=
- =?iso-8859-1?Q?Uq7w+bFpvYlF/PhX7KfPvZQN/hpgJd34VWhi7FKQwsRpiXxPnZEvo74YTM?=
- =?iso-8859-1?Q?BlbMyoqbphunHMiT8Ip9ge0/I5qgjNu4Qge1SaK1KuFgT8sB1ZJGOBhG3h?=
- =?iso-8859-1?Q?CiHGYbTBts4QVOka34f6ESMcUq/Y2P6RezELbjsysTi3VI4nve3p1kdflG?=
- =?iso-8859-1?Q?hV/NrNhJCEuxlYZRREAL0+x5Bmghg5YI73/hnKQWtlO0MrYfyBw7ypXdYA?=
- =?iso-8859-1?Q?XSUhdbH7QqUE2N5vaPHFdACEnxpslR5KA89dP9B9OwuVLgxgmaspc=3D?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MUaJ57O0
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796473815;
+	b=YZUtVaBR6fDGI+pf2/v5HDZoij1h/FmvwOW5ragJ586Ei5kGaj2Oky1+SC5Xvj1Lj9Qj
+	 yFuWkpA+HLziTEUdEG0Z/SR5lul8zMs7K0t2AQs8KgkqT4nzSXI3xIYSHuWa0o6iGZ3Tx
+	 X/qFlKu7xaw0z1qA1jtBCmHsLGNwvbGGeYKgrdhjmb+Q2Inotqv1bSZn1drg56epH6vs4
+	 83I08JSPAcjnsTRqd6FmMCjhQg1AsRmJZNw8p61Z083D+eKyI62JwF+8bWEUngJ9RQSXW
+	 9s5qHt+4WdHim63EILI6uV6yCAX+u8UBhD5u14J3s+XDjuw4Js7QhMoqCEbf7E1watQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796473815;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Cnx7cm0enFgBHEBwnM5yH0nfAS1z0UH5hgHReTlKx5M=;
+	b=Ah2c8Wc/4AT3fn/MW8OkWYrMhFmWFWTQKy9NHuBaPu4dLd5FNPlacNiZ50Ujhaq5pcLN
+	 ibmbhtL6uRMqizbeTqFDUktQBPH7u8RQV9CbMun/4FNycG6rk3iD8G1TbE+2k/i3qyIWv
+	 bGKW6gaC9Z3yLOaOZUPOjIMnkk/iu2FkPj2rNjqU+77JXZ0HaqwafBlJqa0WfI5KBH2Kx
+	 s76yfJoybIVN0HhtcNM9GnwpxFh/UlgO6fGxq7pdVvx4wqTxpHts959Ug81ya/lfGXKgX
+	 gKqmqiCTh3ctwuJOLWA6kQiEpHZItGRMJhw5gk36C2FwBg7gGDsVPheWD68Y1QVq9cA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D4A031F0092B;
+	Sat,  5 Dec 2026 12:30:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796473815;
+	bh=Cnx7cm0enFgBHEBwnM5yH0nfAS1z0UH5hgHReTlKx5M=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=MUaJ57O02J6LbLKrLvqWxNzCMq28ZW0uR/GZLsog2sj62JaAjJ2vdF9dxrq8EaXSY
+	 YyEl86FpfXcfYejpwNC8dkPDXq3uvpfNznviEMtDraQs83qGlvV1hxXZ8XaFncrlpW
+	 P9buPjG2DJIqp1lZEw4+tC6jw2AninoxCcB471jcsPLmSJkSVmiPROg+yQ/YeqZoDi
+	 We1j40bBxlX9RQeyztI17eIwf8Qgdjbv766K2OIGT83ftVAFvlIF4k77xbjS0ccV9s
+	 SbfxKM5E2fAb2Y2uxJNvVnCmFTZJtVhgX9H9Hi2/isBztp7FpWgQZP1suxeihZtM0i
+	 tHGBOCejvigYg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3866F50315;
+	Sat,  5 Dec 2026 12:30:13 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Sat, 05 Dec 2026 12:30:12 +0000
+Subject: [PATCH v7] PM / devfreq: Do not change the frequency of a
+ suspended device
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -158,100 +83,442 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-665fe.templateTenant
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CPUPR80MB8902.lamprd80.prod.outlook.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: ca2d0432-55ad-407e-12e1-08df52caa05a
-X-MS-Exchange-CrossTenant-originalarrivaltime: 05 Dec 2026 12:23:53.6971
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SCZPR80MB6839
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-devfreq-suspend-sync-v7-1-1e5e0bef7683@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XQTWrDMBAF4KsEraui0a/VVe9RupClUaLS2Kllm
+ 4bgu1dOCxEG0+UTo2+GdyMZh4SZvBxuZMA55dR3JZinA/En1x2RplAy4YxrAOA04BwH/KJ5yhf
+ sAs3XzlPjXRO9AqWYI+XrZcCYvu/s2/tvzlP7gX5crb+Jokxl3/gYO6U89sP1fswM6+s/e2egQ
+ F3UUjOBUQp8PZ5d+nz2/Zms4MxrRO4gvCDAIvMCQXKptoioEbuDCMooRrCxjVaGRmwR+UA4gx1
+ ElktCMDzI1oio/RZRNbLXiVo7abl1QoIxmm0RXSN7neiCMI8maMOtDU2NLMvyA6n9alY4AgAA
+X-Change-ID: 20261112-devfreq-suspend-sync-7ca8fc51550a
+To: MyungJoo Ham <myungjoo.ham@samsung.com>, 
+ Kyungmin Park <kyungmin.park@samsung.com>, 
+ Chanwoo Choi <cw00.choi@samsung.com>
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Dong Aisheng <aisheng.dong@nxp.com>, 
+ Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796473812; l=15864;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=TWhBxAU5dExg8h5o/HPQRNPvvvm+72MXHR+3gzKA+ys=;
+ b=a2M/UBeGQFkCAshiY+w5+v4PZ6H99T6D3b/Va3eMak1e9xt7QTRrHw5plWvvgC6iI09Irahci
+ dhL0ZQi9JB3DImxQdvefMJuSbgfk0vpPe6VzsQpnjvOcLtCjBoDkxFG
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi,=0A=
-=0A=
-Commit 6d1fdcfeb026 ("pmdomain: mediatek: scpsys: Add MT7622 Audio=0A=
-power domain to legacy driver"), merged for v7.1, breaks USB on MT7622.=0A=
-After boot the xhci-mtk controller stops servicing transfers and is=0A=
-declared dead. Removing the domain entry fixes it.=0A=
-=0A=
-Hardware: Linksys E8450 (MT7622, mt7622-linksys-e8450-ubi.dts)=0A=
-Kernel: 7.3.7 (OpenWrt main with a 7.3 port of the mediatek target)=0A=
-Good: 6.18.64 on the same board, same userspace and same USB devices=0A=
-=0A=
-Symptom=0A=
--------=0A=
-Any USB storage device (a 2.5" HDD or a small flash stick) enumerates=0A=
-and its partition table is read fine at ~5 s. Then:=0A=
-=0A=
-[ 12.167565] mtk-scpsys 10006000.power-controller: Failed to power off doma=
-in audsys=0A=
-[ 46.626175] xhci-mtk 1a0c0000.usb: xHCI host not responding to stop endpoi=
-nt command=0A=
-[ 46.626196] xhci-mtk 1a0c0000.usb: xHCI host controller not responding, as=
-sume dead=0A=
-[ 46.626240] xhci-mtk 1a0c0000.usb: HC died; cleaning up=0A=
-[ 46.626299] usb 1-1: USB disconnect, device number 2=0A=
-[ 46.627594] sd 0:0:0:0: [sda] tag#0 UNKNOWN(0x2003) Result: hostbyte=3D0x0=
-3 driverbyte=3DDRIVER_OK cmd_age=3D35s=0A=
-[ 46.627644] I/O error, dev sda, sector 0 op 0x0:(READ) flags 0x880700 phys=
-_seg 4 prio class 2=0A=
-=0A=
-The first read issued around 11 s never completes. The SCSI layer times=0A=
-it out at 30 s, the stop endpoint command gets no completion in 5 s,=0A=
-and the host is marked dead. Boot also stalls until then. This happens=0A=
-on every boot at the same point.=0A=
-=0A=
-Analysis=0A=
---------=0A=
-The new entry in scp_domain_data_mt7622[] is:=0A=
-=0A=
-[MT7622_POWER_DOMAIN_AUDIO] =3D {=0A=
-.name =3D "audsys",=0A=
-...=0A=
-.bus_prot_mask =3D MT7622_TOP_AXI_PROT_EN_HIF1,=0A=
-.caps =3D MTK_SCPD_ACTIVE_WAKEUP,=0A=
-},=0A=
-=0A=
-Its bus_prot_mask is MT7622_TOP_AXI_PROT_EN_HIF1. That is the same bus=0A=
-protection as the HIF1 domain, which is the domain the SSUSB controller=0A=
-is in (mt7622.dtsi: ssusb power-domains =3D <&scpsys=0A=
-MT7622_POWER_DOMAIN_HIF1>).=0A=
-=0A=
-In this tree nothing consumes MT7622_POWER_DOMAIN_AUDIO. The matching DT=0A=
-patches from the same series ("arm64: dts: mediatek: mt7622: Add missing=0A=
-clock to audio-controller" and "... Add missing power domain to afe") do=0A=
-not appear to be in mainline as far as I can see. So genpd powers the=0A=
-domain off as unused once the provider's consumers have probed. That=0A=
-power-off fails, and from the symptom the HIF1 AXI path is left=0A=
-protected, which cuts the USB controller off from the bus.=0A=
-=0A=
-The only kernel messages that are new in the 7.3 boot compared with=0A=
-6.18 are the audsys power-off failure and the USB errors above.=0A=
-=0A=
-Things that did NOT help (ruled out on this board):=0A=
-- replacing drivers/usb/host/xhci* with the 6.18.64 sources (same failure)=
-=0A=
-- external power for the disk / using a low-power flash stick=0A=
-- removing uas from the boot modules=0A=
-=0A=
-Fix tested=0A=
-----------=0A=
-Removing only the audsys entry from scp_domain_data_mt7622[] in=0A=
-drivers/pmdomain/mediatek/mtk-scpsys.c (everything else upstream 7.3.7,=0A=
-upstream xHCI) fixes it completely. The "Failed to power off domain=0A=
-audsys" message is gone, the disk enumerates and mounts, there is no=0A=
-xHCI timeout, and boot time is back to normal.=0A=
-=0A=
-I'm not sure whether the right fix is to give the audio domain its own=0A=
-correct bus protection bits (if HIF1 is not actually right for AUDSYS),=0A=
-to stop powering it off while it has no consumer, or to revert until the=0A=
-DT side is merged. I'm happy to test patches on the E8450.=0A=
-=0A=
-#regzbot introduced: 6d1fdcfeb026=0A=
-=0A=
-=0A=
-Thanks,=0A=
-Imran=
+From: Arun Iyengar <aiyengar1990@gmail.com>
+
+Once a driver has called devfreq_suspend_device(), its device may be
+powered down, but PM QoS and sysfs limits, cooling, the userspace
+governor's set_freq, OPP notifiers and the passive governor still reach
+->target() through devfreq_update_target(). On RK3588 with the GPU clock
+on SCMI_CLK_GPU (not in mainline yet), TF-A then accesses the GPU GRF
+with its power domain off, which ends in an SError.
+
+A driver can filter these calls in ->target() only with its own flag
+and lock, as msm does; the suspend count cannot be used for that, as it
+changes outside devfreq->lock.
+
+Change the suspend count under devfreq->lock. While it is positive,
+devfreq_update_target() only records that an update is pending, except
+for passive updates from the parent, which exynos-bus needs at suspend
+and shutdown. devfreq_resume_device() runs the pending update. Polling
+governors, whose load data the driver has just reset, and the passive
+governor instead resume at the previous frequency within the current
+limits. The userspace governor without set_freq keeps the frequency from
+before suspend.
+
+A new mutex serializes suspend and resume, as the governor events take
+devfreq->lock. A failed devfreq_suspend_device() still suspends devfreq,
+as before. A failed devfreq_resume_device() leaves it suspended, as lima
+then powers the device down; the next resume retries. Callers that
+ignore the error suspend again later, which is not counted.
+devfreq_suspend() always counts and devfreq_resume() always resumes.
+
+Suggested-by: Boris Brezillon <boris.brezillon@collabora.com>
+Link: https://lore.kernel.org/r/20261110140232.061d6844@fedora1.home
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+Orange Pi 5 (RK3588S, v7.3 + panthor patch [1], GPU clock on SCMI_CLK_GPU):
+min/max_freq, set_freq and cooling limits written while the GPU is runtime
+suspended apply on resume, also after s2idle and deep suspend, no SError.
+Forced suspend frequency error: no ->target() call while suspended (61 if
+it leaves devfreq running). Forced resume error: the next resume retries.
+
+Developed with Claude (Anthropic), which wrote the code and the commit messages.
+I reviewed every change.
+
+[1] https://lore.kernel.org/r/20261112-panthor-suspend-clk-v2-1-62e1b168052d@gmail.com
+---
+Changes in v7:
+- A failed devfreq_resume_device() leaves devfreq suspended: lima
+  powers the device down on that error (Sashiko)
+- A failed devfreq_suspend_device() suspends devfreq anyway and returns
+  the error, as before this series, so callers that ignore the error
+  no longer leave devfreq polling a powered-down device (found in our
+  own review)
+- Link to v6: https://patch.msgid.link/20261204-devfreq-suspend-sync-v6-1-0ce7d67299d8@gmail.com
+
+Changes in v6:
+- Serialize suspend and resume with a mutex: the lock was dropped
+  between the count change and the governor events (Sashiko)
+- Drop suspend_retry: a failed devfreq_suspend_device() leaves devfreq
+  running, devfreq_resume_device() always resumes (Sashiko)
+- A failed resume keeps the update pending for the next resume (Sashiko)
+- Link to v5: https://patch.msgid.link/20261202-devfreq-suspend-sync-v5-1-ab29a3417760@gmail.com
+
+Changes in v5:
+- A driver's resume nested in a system suspend left suspend_retry set;
+  its next suspend then took over the system's count
+- Link to v4: https://patch.msgid.link/20261201-devfreq-suspend-sync-v4-1-dd72d4b73f6c@gmail.com
+
+Changes in v4:
+- Drop 1/2, applied to devfreq-next
+- A driver's suspend after its failed suspend takes the count over
+  instead of nesting (Sashiko)
+- devfreq_suspend() no longer takes over a driver's failed resume (Sashiko)
+- Link to v3: https://patch.msgid.link/20261119-devfreq-suspend-sync-v3-0-ef19fbf94d83@gmail.com
+
+Changes in v3:
+- Run the pending update instead of restoring first, so resume makes
+  one transition; the userspace governor without set_freq keeps the
+  frequency from before suspend (Sashiko)
+- Keep the passive governor out of the pending update, which evaluated
+  it with freq 0 (Sashiko)
+- Leave devfreq suspended when suspend or resume fails, instead of the
+  v2 undo: callers may power the device down regardless. A caller that
+  ignores a failed resume recovers on its next suspend and resume (Sashiko)
+- Add [2] as 1/2: commit message corrected (lima on RK3528 is the
+  mainline case, not panthor), comment shortened
+- Rebase on devfreq-next
+- Link to v2: https://patch.msgid.link/20261114-devfreq-suspend-sync-v2-1-10f0c3e14245@gmail.com
+
+Changes in v2:
+- Keep only the suspend count, now a plain int changed under
+  devfreq->lock, instead of a separate suspended flag that could
+  disagree with it when suspend and resume race (Sashiko)
+- Resume at the resume frequency clamped to the current limits, then
+  run the deferred update: the userspace governor without set_freq
+  stayed at the suspend frequency (Sashiko)
+- Don't defer the passive governor's parent updates: exynos-bus
+  children must follow their parent to its suspend frequency, also at
+  shutdown (Sashiko)
+- Drop pending_freq: the deferred update runs like any update_devfreq()
+  call. If it fails, resume logs the error and still sends
+  DEVFREQ_GOV_RESUME (Sashiko)
+- Undo a failed devfreq_suspend_device(), as rk3399_dmc and lima abort
+  without resuming; an unbalanced devfreq_resume_device() is a no-op
+  (Sashiko)
+- Leave polling governors to their next poll after resume; the driver
+  has just reset their load data (Sashiko)
+- Link to v1: https://patch.msgid.link/20261112-devfreq-suspend-sync-v1-1-af64603ef43e@gmail.com
+---
+ drivers/devfreq/devfreq.c            | 149 ++++++++++++++++++++++++-----------
+ drivers/devfreq/governor_userspace.c |   8 +-
+ include/linux/devfreq.h              |  14 +++-
+ 3 files changed, 121 insertions(+), 50 deletions(-)
+
+diff --git a/drivers/devfreq/devfreq.c b/drivers/devfreq/devfreq.c
+index 7c01b588fefa..1207d45e977d 100644
+--- a/drivers/devfreq/devfreq.c
++++ b/drivers/devfreq/devfreq.c
+@@ -409,6 +409,16 @@ int devfreq_update_target(struct devfreq *devfreq, unsigned long freq)
+ 	if (!devfreq->governor)
+ 		return -EINVAL;
+ 
++	/*
++	 * The device may be powered down while it is suspended. Leave it
++	 * alone, devfreq_resume_device() does the update. A passive device
++	 * (freq set) still follows its parent, as exynos-bus needs.
++	 */
++	if (devfreq->suspend_count > 0 && !freq) {
++		devfreq->update_pending = true;
++		return 0;
++	}
++
+ 	/* Reevaluate the proper frequency */
+ 	err = devfreq->governor->get_target_freq(devfreq, &freq);
+ 	if (err)
+@@ -781,6 +791,7 @@ static void devfreq_dev_release(struct device *dev)
+ 	if (devfreq->opp_table)
+ 		dev_pm_opp_put_opp_table(devfreq->opp_table);
+ 
++	mutex_destroy(&devfreq->suspend_lock);
+ 	mutex_destroy(&devfreq->lock);
+ 	srcu_cleanup_notifier_head(&devfreq->transition_notifier_list);
+ 	kfree(devfreq);
+@@ -824,6 +835,7 @@ struct devfreq *devfreq_add_device(struct device *dev,
+ 	}
+ 
+ 	mutex_init(&devfreq->lock);
++	mutex_init(&devfreq->suspend_lock);
+ 	mutex_lock(&devfreq->lock);
+ 	devfreq->dev.parent = dev;
+ 	devfreq->dev.class = devfreq_class;
+@@ -873,7 +885,7 @@ struct devfreq *devfreq_add_device(struct device *dev,
+ 	if (IS_ERR(devfreq->opp_table))
+ 		devfreq->opp_table = NULL;
+ 
+-	atomic_set(&devfreq->suspend_count, 0);
++	devfreq->suspend_count = 0;
+ 
+ 	dev_set_name(&devfreq->dev, "%s", dev_name(dev));
+ 	err = device_register(&devfreq->dev);
+@@ -1136,81 +1148,128 @@ void devm_devfreq_remove_device(struct device *dev, struct devfreq *devfreq)
+ }
+ EXPORT_SYMBOL(devm_devfreq_remove_device);
+ 
+-/**
+- * devfreq_suspend_device() - Suspend devfreq of a device.
+- * @devfreq: the devfreq instance to be suspended
+- *
+- * This function is intended to be called by the pm callbacks
+- * (e.g., runtime_suspend, suspend) of the device driver that
+- * holds the devfreq.
+- */
+-int devfreq_suspend_device(struct devfreq *devfreq)
++static int __devfreq_suspend_device(struct devfreq *devfreq, bool sys)
+ {
+ 	unsigned long resume_freq;
+-	int ret;
++	int ret = 0;
+ 
+ 	if (!devfreq)
+ 		return -EINVAL;
+ 
+-	if (atomic_inc_return(&devfreq->suspend_count) > 1)
+-		return 0;
++	mutex_lock(&devfreq->suspend_lock);
++	/* still suspended since a failed devfreq_resume_device() */
++	if (!sys && devfreq->resume_failed) {
++		devfreq->resume_failed = false;
++		goto out;
++	}
+ 
+-	if (devfreq->governor) {
++	if (!devfreq->suspend_count && devfreq->governor)
+ 		ret = devfreq->governor->event_handler(devfreq,
+ 					DEVFREQ_GOV_SUSPEND, NULL);
+-		if (ret)
+-			return ret;
+-	}
+ 
+-	if (devfreq->suspend_freq) {
+-		mutex_lock(&devfreq->lock);
++	mutex_lock(&devfreq->lock);
++	if (!devfreq->suspend_count && !ret && devfreq->suspend_freq) {
+ 		/* devfreq_set_target() overwrites resume_freq; keep the pre-suspend one */
+-		resume_freq = devfreq->previous_freq;
++		resume_freq = devfreq->update_pending ? devfreq->resume_freq :
++			      devfreq->previous_freq;
+ 		ret = devfreq_set_target(devfreq, devfreq->suspend_freq, 0);
+ 		devfreq->resume_freq = resume_freq;
+-		mutex_unlock(&devfreq->lock);
+-		if (ret)
+-			return ret;
+ 	}
+-
+-	return 0;
++	devfreq->suspend_count++;
++	mutex_unlock(&devfreq->lock);
++out:
++	mutex_unlock(&devfreq->suspend_lock);
++	return ret;
+ }
+-EXPORT_SYMBOL(devfreq_suspend_device);
+ 
+ /**
+- * devfreq_resume_device() - Resume devfreq of a device.
+- * @devfreq: the devfreq instance to be resumed
++ * devfreq_suspend_device() - Suspend devfreq of a device.
++ * @devfreq: the devfreq instance to be suspended
+  *
+  * This function is intended to be called by the pm callbacks
+- * (e.g., runtime_resume, resume) of the device driver that
+- * holds the devfreq.
++ * (e.g., runtime_suspend, suspend) of the device driver that
++ * holds the devfreq. On error, devfreq is suspended anyway: a caller that
++ * keeps the device running must call devfreq_resume_device().
+  */
+-int devfreq_resume_device(struct devfreq *devfreq)
++int devfreq_suspend_device(struct devfreq *devfreq)
+ {
+-	int ret;
++	return __devfreq_suspend_device(devfreq, false);
++}
++EXPORT_SYMBOL(devfreq_suspend_device);
++
++static int __devfreq_resume_device(struct devfreq *devfreq, bool sys)
++{
++	unsigned long min_freq, max_freq, freq;
++	int ret = 0, err;
++	u32 flags;
+ 
+ 	if (!devfreq)
+ 		return -EINVAL;
+ 
+-	if (atomic_dec_return(&devfreq->suspend_count) >= 1)
+-		return 0;
++	mutex_lock(&devfreq->suspend_lock);
++	mutex_lock(&devfreq->lock);
++	if (!sys)
++		devfreq->resume_failed = false;
++	if (devfreq->suspend_count <= 0 || --devfreq->suspend_count > 0) {
++		mutex_unlock(&devfreq->lock);
++		goto out;
++	}
+ 
+-	if (devfreq->resume_freq) {
+-		mutex_lock(&devfreq->lock);
+-		ret = devfreq_set_target(devfreq, devfreq->resume_freq, 0);
++	/*
++	 * Run the update deferred while suspended, except for polling
++	 * governors, which re-evaluate on fresh load data after
++	 * DEVFREQ_GOV_RESUME, and the passive governor, which follows its
++	 * parent. These resume within the current limits.
++	 */
++	if (devfreq->update_pending && devfreq->governor &&
++	    !IS_SUPPORTED_ATTR(devfreq->governor->attrs, POLLING_INTERVAL) &&
++	    strncmp(devfreq->governor->name, DEVFREQ_GOV_PASSIVE,
++		    DEVFREQ_NAME_LEN)) {
++		ret = devfreq_update_target(devfreq, 0);
++	} else {
++		freq = devfreq->resume_freq;
++		if (!freq && devfreq->update_pending)
++			freq = devfreq->previous_freq;
++		if (freq) {
++			devfreq_get_freq_range(devfreq, &min_freq, &max_freq);
++			freq = clamp(freq, min_freq, max_freq);
++			flags = freq == max_freq ? DEVFREQ_FLAG_LEAST_UPPER_BOUND : 0;
++			ret = devfreq_set_target(devfreq, freq, flags);
++		}
++	}
++	devfreq->update_pending = ret;
++	/* The caller may power the device down: stay suspended */
++	if (ret && !sys) {
++		devfreq->suspend_count++;
++		devfreq->resume_failed = true;
+ 		mutex_unlock(&devfreq->lock);
+-		if (ret)
+-			return ret;
++		goto out;
+ 	}
++	mutex_unlock(&devfreq->lock);
+ 
+ 	if (devfreq->governor) {
+-		ret = devfreq->governor->event_handler(devfreq,
++		err = devfreq->governor->event_handler(devfreq,
+ 					DEVFREQ_GOV_RESUME, NULL);
+-		if (ret)
+-			return ret;
++		ret = ret ?: err;
+ 	}
++out:
++	mutex_unlock(&devfreq->suspend_lock);
++	return ret;
++}
+ 
+-	return 0;
++/**
++ * devfreq_resume_device() - Resume devfreq of a device.
++ * @devfreq: the devfreq instance to be resumed
++ *
++ * This function is intended to be called by the pm callbacks
++ * (e.g., runtime_resume, resume) of the device driver that
++ * holds the devfreq. On error, devfreq stays suspended and the next
++ * devfreq_resume_device() retries; a devfreq_suspend_device() in
++ * between is not counted.
++ */
++int devfreq_resume_device(struct devfreq *devfreq)
++{
++	return __devfreq_resume_device(devfreq, false);
+ }
+ EXPORT_SYMBOL(devfreq_resume_device);
+ 
+@@ -1229,7 +1288,7 @@ void devfreq_suspend(void)
+ 
+ 	mutex_lock(&devfreq_list_lock);
+ 	list_for_each_entry(devfreq, &devfreq_list, node) {
+-		ret = devfreq_suspend_device(devfreq);
++		ret = __devfreq_suspend_device(devfreq, true);
+ 		if (ret)
+ 			dev_err(&devfreq->dev,
+ 				"failed to suspend devfreq device\n");
+@@ -1250,7 +1309,7 @@ void devfreq_resume(void)
+ 
+ 	mutex_lock(&devfreq_list_lock);
+ 	list_for_each_entry(devfreq, &devfreq_list, node) {
+-		ret = devfreq_resume_device(devfreq);
++		ret = __devfreq_resume_device(devfreq, true);
+ 		if (ret)
+ 			dev_warn(&devfreq->dev,
+ 				 "failed to resume devfreq device\n");
+diff --git a/drivers/devfreq/governor_userspace.c b/drivers/devfreq/governor_userspace.c
+index 8211aadb81f0..7414f6281ce3 100644
+--- a/drivers/devfreq/governor_userspace.c
++++ b/drivers/devfreq/governor_userspace.c
+@@ -24,10 +24,12 @@ static int devfreq_userspace_func(struct devfreq *df, unsigned long *freq)
+ {
+ 	struct userspace_data *data = df->governor_data;
+ 
+-	if (data->valid)
++	if (data->valid) {
+ 		*freq = data->user_frequency;
+-	else
+-		*freq = df->previous_freq; /* No user freq specified yet */
++	} else {
++		/* No user freq specified yet: keep the one from before suspend */
++		*freq = df->resume_freq ?: df->previous_freq;
++	}
+ 
+ 	return 0;
+ }
+diff --git a/include/linux/devfreq.h b/include/linux/devfreq.h
+index 809ef29b9af5..aa7a62b0b7ee 100644
+--- a/include/linux/devfreq.h
++++ b/include/linux/devfreq.h
+@@ -169,7 +169,14 @@ struct devfreq_stats {
+  * @stop_polling:	 devfreq polling status of a device.
+  * @suspend_freq:	 frequency of a device set during suspend phase.
+  * @resume_freq:	 frequency of a device set in resume phase.
+- * @suspend_count:	 suspend requests counter for a device.
++ * @suspend_lock:	 serializes suspend and resume.
++ * @suspend_count:	 suspend requests counter for a device, changed under
++ *		 @suspend_lock and @lock. While it is positive, frequency
++ *		 updates are deferred until resume, except the passive
++ *		 governor's parent updates.
++ * @update_pending:	 a frequency update is due at resume.
++ * @resume_failed:	 devfreq_resume_device() failed, devfreq is still
++ *			 suspended.
+  * @stats:	Statistics of devfreq device behavior
+  * @transition_notifier_list: list head of DEVFREQ_TRANSITION_NOTIFIER notifier
+  * @cdev:	Cooling device pointer if the devfreq has cooling property
+@@ -212,7 +219,10 @@ struct devfreq {
+ 
+ 	unsigned long suspend_freq;
+ 	unsigned long resume_freq;
+-	atomic_t suspend_count;
++	struct mutex suspend_lock;
++	int suspend_count;
++	bool update_pending;
++	bool resume_failed;
+ 
+ 	/* information for device frequency transitions */
+ 	struct devfreq_stats stats;
+
+---
+base-commit: e7c25197980f6edcf38a8167996eb4626a0a5c0d
+change-id: 20261112-devfreq-suspend-sync-7ca8fc51550a
+
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
+
+
