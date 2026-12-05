@@ -1,114 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796482851;
-	b=D2BgmQd2+YTyOC0YL7YF9jYaVvElWexBqv0PFzgDf18AwMAzPSzATaJruwee5GQ0N1uL
-	 ysddQaCY6BcK2gKJT3uCkwS+8KcFOW09sQApDTFKz0E9A2DqQrPzA/wz+iAKFaDGRuZNi
-	 m5aqut87EZpTvg+A9H+f+TZ/C0KUS6lLjoIRjNJkB+wtfxGjuxbot/NXDqrbi0X7CeOo2
-	 vVYLuUwfR2kCSXX2t1rlGcSd8JyjmPOPuoaEKVK6W92aOWbsnY0YAl+efFmrCe/Qi7qqn
-	 Mze1nPijftIIadAlkd+9hgfRD/V0rPSSfbK36UMVfNM3qIgb5xT4/OqsSiHV9YMqdTg==
+	t=1796484400;
+	b=O76wjLW5azvGn2Yx6MfDvzYmguPIozyCxxsE5v2rkiqbB5edvg5r3fTrB78vRx2g05sF
+	 p0AIgPeMU1J1/iZ3+Dfjp8/2JkkfUSnTeIBB4xirz92CZK9/FDH78U6C1/20C06caRKpK
+	 0ZgL+C0s3uAuEV1F8xR27NU9CpwZE3eg78WZ1ZzSpbhq2KwZe+mqDE8YdUzcwP4+vtJfh
+	 Xvk4ovoAmzAgUdpYFLtTUKE18JXFenlLljL2iWVeCMSRjYtf7E4+jyQ622pzov4+TO6yf
+	 WrNwVCnVoKH5SnTdKDxeGmXVMKSKxaexq+DO/u3oO3OByHr1hcLJptvHLos2b02Za+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796482851;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796484400;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=8R3jjxupx5dQDylhgsWSkoFRXyLPHxdqUSZ71k81PKU=;
-	b=R2RUb6KOkM/3YLOtDiKGrHv6hPmLzf1AqmQk27vr9wTqkYETgxMlz7HrnJpbFZnTGjo/
-	 GkEIn5V3tmjEAaGtyLBuG51sYxu7iOt8SqkLEKmujOWXPd+i5sXOzMqCYiDdEuc/7Sz2M
-	 NkbLPZsUpvDz6A5Y8z4kMv37SpLwUzEv2Vk34KM5KASbi+AQJk0f2N/rfQTTiBzX4AEIP
-	 MnePNgLRINGCD6dxvnZNn7Y8AUBYt4X37iD6hz5VasuIMa/aP2EnlAlSfrH1hvvqUUdhq
-	 uUAJDblGrhc9jYB/ycMgXKdah02VNcrmjwBLb0j/2sbgKfd3v0E6cD+KK5grZZXXmcg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=oBrLtiWlZ5hiClWis2RyYDoEr8dKkO9DAt8+s6uaHpI=;
+	b=DBPZQOWG9Xv37G0qS3IlErR5lumuta+amB7goaIoTEqjPjLsyLIlBM3c7TmCBxUy8SYe
+	 f4wSHaWVxN0WlS6JbxcPiB0n3Z2p5aNjOD3ZJrTb/JvgpNB1U+cqKctQfbkkkW/5QtMMB
+	 xqXnk2prrPv8saQRTrejaaOQnc0iLE6QJuGRCuS1/Aqtm1w8ed+HuB7nS+3vZxQVf0CIl
+	 eaeZNwLVwOVm2hhfjW3OoRlv1IMd/wKKifQMNd0YmxD1wQ0ZKZTa6o1mWBocQkOuexpks
+	 ywK63PUaCAbNxbcm/8EGJygMEyaYwlBK+I6hnktOjevE7Ecto6d3ktsJq1vP3G6h9Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=WrqhxBKM;
-	arc=none smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tck4jJnp;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80569606A333
-	for <linux-pm@vger.kernel.org>; Sat,  5 Dec 2026 15:00:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80569606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90B4B606A32F
+	for <linux-pm@vger.kernel.org>; Sat,  5 Dec 2026 15:26:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90B4B606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=WrqhxBKM
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c553eed3da8so35216866b.1
-        for <linux-pm@vger.kernel.org>; Sat, 05 Dec 2026 07:00:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tck4jJnp
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1a3c08d6928so2845414c88.0
+        for <linux-pm@vger.kernel.org>; Sat, 05 Dec 2026 07:26:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796482850; x=1797087650; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8R3jjxupx5dQDylhgsWSkoFRXyLPHxdqUSZ71k81PKU=;
-        b=WrqhxBKMMrSgiPIeqJRsUAQcRfU/Xnnh2mgNFfDr6FC+8/yISSvoB8vjI4SkvvHI8t
-         wuR15/oOWZP+n6/hoJfx1DCYpeJDG6rvehiNnu2vp62hhDHnRUNh2fje9n3xfpbbrOeu
-         033VIg6z0cSHUtNK45j0Msk4FHPzSC7+Tv/hic9pt9N3YlX0kHVMcaOKocEwobbUIJte
-         cE4j76lEseXRKBY6xXe0BIAl7ApQIJz2e/51DG9v4bN9lMAxDy5Fd1KeczDXiC5pGSZz
-         jUKurUff9SadDkKvnmqMQ8J7f6g7hG9B12+q475lkurvdUtM7xM3Jjwo9YprtBTmO+ej
-         77AQ==
+        d=gmail.com; s=20260707; t=1796484400; x=1797089200; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oBrLtiWlZ5hiClWis2RyYDoEr8dKkO9DAt8+s6uaHpI=;
+        b=Tck4jJnpy1hG4OhUERLvcR5W8nTjG7psnbGVdz3oI69MJK0deJ3ZoDFcv7pJ5EOln/
+         U6aGBPMseEQvaO/wi9Ga2/8lhTYpeGAo93wgOavThgG9U4shRLogVWiC0/8nj8UCvdIK
+         UFYpEhCMFylg9wFW8r6TzDk9wJE1v0d6XsaQEdKG1go/5U6neFqVoGt7Y4mC+VUAjMEc
+         PuMdSP9QyvZufrDz0lwMuVGC9ua+UmiPvm82qSQs9PE/qRA6xLgDZ0RXeoFqnel4okdX
+         aoY11Mi2BXStkF5CUdSwvn9u4oHuga0swbqS8G5nKq/fn+QU7gqO6Rm4b/iLunWF1435
+         Zc/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796482850; x=1797087650;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8R3jjxupx5dQDylhgsWSkoFRXyLPHxdqUSZ71k81PKU=;
-        b=oDJfl4tU6K85DWC/ewux1XUY9yUxzKoBNeGjvcYJ2cYYjFoGXJwdiZEEEDTMh4XTkK
-         rzS9pMPJm/baFCW+6OGUezQdZzlswfEVfvv7joImwSlluTIyCfrpOziMPKsbFb/Unz4x
-         xAB+pP4141aZt5rFE5FiDJrnBQ4mtEBqBwWlxRH5HZylApo83UFhHTecUS82FZNKBuOV
-         EBL6oy0fYj4XyQ0x2BnB50pDsWfYSEAUCvKotU/4Y/61OApKgzvV0Z1lqendAhVSH5VN
-         Fah31XkISy0sU1SKNiboPjAKPzX8B3gQlCvGJ2AOes4+iWNWoxMf454XBgo55wiosU5M
-         ZI8Q==
-X-Forwarded-Encrypted: i=1; AL+hErFCExugZNZdk2X+DPbfsJsYCdxAx6VfqaUkZRUow+Nyr+WgR17xz8cPCBx+RKboiy3giMqd0xOxVw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEWR7o65UKoayHkDm7yfBqP0CGf1NWEvbx93VkzWNDwI1ADPehJ
-	fRALLwUaZ5pzYgnF9qPVCrDXx7WUoTtpH6adTGSe/HIB4p60p9ay6Tbu5yDyVbYTzw==
-X-Gm-Gg: AZFdTZd2TRXPoiX2KD53KYOef0mKvSCkyXJfE1u3iMjnekITv9dCpn6yDx9cYBAK1Yx
-	GZs0s+YouwA11qdp6WlOiHIFSC/e0SGAJGtMyNlr58sVsoqfmnnvDw3y8MUsZfcTnUf2qRmFtf3
-	oXahEGjkXh9qWoWL7P8cMc8IaeCbhdbEd02Egs3voTDJpX8pB/ZyEWLkgk71tfxj+6LlEht1nKo
-	vhTYvrN6J0MgTSwryNCoaFeMWWhj5FXrWR1e4LRtCrmFuOKuOaF+FKKBLvPoHI24FClPWcmA6dQ
-	8/H3K3B2aAXrnjhNMt2a8z8VnXp2Ddv4nYd11dsQ+KhIL3c4xR2i3OKdwj6FmcG35sXaaLnUaag
-	U8mOwo/2A3YXJlkJwY+tUWg72eO15Ie0vJe4nIT3bDsQ22ybApH1a5ZwUNTTqsi+uwz9DElV3F3
-	y5aZQD3n6UToMi09kK6tCP4/taaEZlWDBxIdzLqaBHvCuIX7E+qSa90zL67dl7QVha06top2JNP
-	8qE9qYYk1zBGmRPqEkfjTJo60j+/+V9SWs7FZUcrLC95ekgHeDuphXWAnRDZCzBk2kFaF7O9Cc2
-	pIl5FZ9JKhRhsnnmOI3O1P8oGDBhh383XARlnk3DvF8K3VJADuZkzxrstPPpdjthdccXtuL2Eev
-	hy4iOTOK7elDar5OflqbsiSmFjB9HDYYmc5YCp4/0ZPens/eyIKhP51GFn6qogp8NNT++YMhbTb
-	vwhJdWrmADlscdmOjVMGH+Oel1pbxGBkF+dOM93Miykjgssv4vBPdKcquTqDMhGnZo991MobIZ4
-	dxEr3FiBtnht4nP0TNCNlr1sI8I5pV9b79bL6S9MRdRVJeQFVlMh5XJuGy5qDr6UbX7fK1XP/Sn
-	e4JoRNurnZd3kf0bViw8SlTRRSdAZBRWcshOOHfDixQZox7IUKmW2ZZH3QvgLQs=
-X-Received: by 2002:a17:906:9f8a:b0:c4d:31cd:9dec with SMTP id a640c23a62f3a-c526246ae20mr328645666b.30.1796482849852;
-        Sat, 05 Dec 2026 07:00:49 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net (pd9513575.dip0.t-ipconnect.de. [217.81.53.117])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3805a6sm252900266b.28.2026.12.05.07.00.47
+        d=1e100.net; s=20260707; t=1796484400; x=1797089200;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oBrLtiWlZ5hiClWis2RyYDoEr8dKkO9DAt8+s6uaHpI=;
+        b=eevwgGI6syuJBpRB1VOxhFucNqyNZckGJGoL/79Fj59unFPjq3mrhiflvweXSRl6X6
+         rh5tPAIKZxHJlQHRWlzMX0BaAzpbkuSIrTAQoWiJAW2MvS+BZo35OtPM63ApTotpYIvO
+         XUGMLuB4sSHz2OnLLkV8YyTqd88QcRN+R0lHIRknU8xR6Qbhl24NBgi3XGdLgM6d6DTu
+         SAFVdG6aTyI9Czy/9MZlAnywffH5/N6db0nLMI9XE5abjBIXHvGrqK1daBdGn020LxDN
+         LvG0yIvxsDHOWK2ZnsFZxu9s0cNPjhM7pzrdPmfkQ1bTeRV3hJXnRjKdKqHJ3LkPc//t
+         B9nw==
+X-Forwarded-Encrypted: i=1; AL+hErEALCoZNPpEq0PvIVKTfezM8g7Jk8jzIdj7dcX0ugTCNUdRNHieTZHcp85VEjwxbLCrXOjaaQJKOw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/H74mPnTQXAAh3dJnU9xNFjtijYe6AuEXifJDhMkmNTQgzdkUg
+	OJXlBXSR+3tCpcdKqIYsS+ccJ+l6ZufgYq77yHEvss8SxeOUsdoy7UYK
+X-Gm-Gg: AZFdTZen3vs6aRWJaZC5iSKXqcxynOvG8bn4ooUkgkGr+22BGEzuDs9arjrhlR2do84
+	3ej6QB1BM9zjSmdXu/jP8BtVcXhCbVS/hINKsJIdjnW9/nuWxHqeDS2KGRAdxMrswd9Eubk3iNs
+	W4ioN2xsn0kqGYAY0GeDHkIp7dRD43O3b6Zqck+JnNNn9IVcAy72eM9FpgcfA+O9ubCsVB4kTzI
+	me/MHcttaXvkvVqE4GJncqIhPBaZaX5SIryYVRHin7Ji4fveM8OpTPZfDEm3qzBCwa3x7QDB+SE
+	F1hTD/HMstx9Qv1NH2V5vhYFESFExC1jIhrDMwl3x5tLoHp24rWKCO7qy86SGYKRGVdIDTeB8JP
+	9fozgS0pZUN4bakN3c3nyYTkvQjJca0TQr/AtSYMCi4Y37pv5Zm/LJXibX/c8tgzG/+Yn+m8DHa
+	hDEm2QS/FUofeyspiHOAlgtJojsucMVFN+KSpp3Ryt7pdEuQquidV0NyU54Jsx4ZUTTV72Cm1kI
+	4Su3AumO2hL5t9lmJ4u044eB1YdYfrJEuXpTl5Wgc8ESDBQ78fvFxdEeQGhwwmudqwSdH/ff/80
+	CsS+zqbfqllRK6uyXAaGf9fks7z7tkoAkT9e//on+kTL7ggqeK3q3M6E2r/OQbcassycI71PVjg
+	n6e/ge9LFZye2VxTnim0gzDEHnM4Drtg=
+X-Received: by 2002:a05:701a:c9dd:10b0:1af:16c4:d06b with SMTP id a92af1059eb24-1b5d71035b9mr4776856c88.10.1796484399354;
+        Sat, 05 Dec 2026 07:26:39 -0800 (PST)
+Received: from sumeet-VirtualBox ([58.84.60.76])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6455949sm17824949c88.9.2026.12.05.07.26.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 07:00:48 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: robimarko@gmail.com
-Cc: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	andersson@kernel.org,
-	konradybcio@kernel.org,
-	abelvesa@kernel.org,
-	ilia.lin@kernel.org,
-	rafael@kernel.org,
-	viresh.kumar@linaro.org,
-	ulfh@kernel.org,
-	lgirdwood@gmail.com,
-	broonie@kernel.org,
-	angelogioacchino.delregno@somainline.org,
-	devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	konrad.dybcio@linaro.org
-Subject: Re: [PATCH 2/7] pmdomain: qcom: add CPRv4 power domain driver
-Date: Sat,  5 Dec 2026 16:00:47 +0100
-Message-ID: <20261205140000.cpr4-unbind.julius@bairaktaris.de>
+        Sat, 05 Dec 2026 07:26:38 -0800 (PST)
+From: Sumeet Pawnikar <sumeet4linux@gmail.com>
+To: sre@kernel.org,
+	wens@kernel.org,
+	t.schramm@manjaro.org,
+	linux-pm@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	sumeet4linux@gmail.com
+Subject: [PATCH] power: supply: Use dev_err_probe() for probe errors
+Date: Sat,  5 Dec 2026 20:56:26 +0530
+Message-ID: <20261205152626.720455-1-sumeet4linux@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201213534.343361-3-robimarko@gmail.com>
-References: <20261201213534.343361-1-robimarko@gmail.com> <20261201213534.343361-3-robimarko@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -118,56 +98,58 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 10:34:15PM +0100, Robert Marko wrote:
-> +unreg_genpd:
-> +	/* Clean up genpds */
-> +	for (i = desc->num_threads - 1; i >= 0; i--)
-> +		pm_genpd_remove(&drv->threads[i].pd);
+Use dev_err_probe() when registering the power supply in the
+AXP20x battery driver and when initializing the CW2015 regmap.
 
-i is an unsigned int in cpr_probe(), so this loop does not end: once i
-wraps it indexes past drv->threads. Any error from cpr4_init_parameters(),
-cpr_configure() or of_genpd_add_provider_onecell() lands here. An int, or
-"while (i--)" from num_threads, fixes it.
+This preserves the returned error while avoiding printing a raw
+error pointer with %ld and handles deferred probing consistently.
 
-> +static void cpr_remove(struct platform_device *pdev)
-> +{
-> +	struct cpr_drv *drv = platform_get_drvdata(pdev);
-> +	int i;
-> +
-> +	of_genpd_del_provider(pdev->dev.of_node);
-> +
-> +	for (i = 0; i < drv->desc->num_threads; i++) {
-> +		cpr_ctl_disable(&drv->threads[i]);
-> +		cpr_irq_set(&drv->threads[i], 0);
-> +		pm_genpd_remove(&drv->threads[i].pd);
-> +	}
+Signed-off-by: Sumeet Pawnikar <sumeet4linux@gmail.com>
+---
+ drivers/power/supply/axp20x_battery.c | 8 +++-----
+ drivers/power/supply/cw2015_battery.c | 8 +++-----
+ 2 files changed, 6 insertions(+), 10 deletions(-)
 
-An unbind through /sys/bus/platform/drivers/qcom-cpr4/unbind, or rmmod,
-runs this while qcom-cpufreq-nvmem has the CPUs attached. pm_genpd_remove()
-returns -EBUSY because device_count is not zero, the error is dropped, and
-devres frees drv->threads with the still registered domain in it, drv,
-the MMIO mapping and the vdd regulator. The next frequency change runs
-cpr_set_performance_state() on the freed domain.
+diff --git a/drivers/power/supply/axp20x_battery.c b/drivers/power/supply/axp20x_battery.c
+index 4af1a209c9cf..4b5e41564a80 100644
+--- a/drivers/power/supply/axp20x_battery.c
++++ b/drivers/power/supply/axp20x_battery.c
+@@ -1118,11 +1118,9 @@ static int axp20x_power_probe(struct platform_device *pdev)
+ 	axp20x_batt->batt = devm_power_supply_register(&pdev->dev,
+ 						       axp20x_batt->data->bat_ps_desc,
+ 						       &psy_cfg);
+-	if (IS_ERR(axp20x_batt->batt)) {
+-		dev_err(&pdev->dev, "failed to register power supply: %ld\n",
+-			PTR_ERR(axp20x_batt->batt));
+-		return PTR_ERR(axp20x_batt->batt);
+-	}
++	if (IS_ERR(axp20x_batt->batt))
++		return dev_err_probe(&pdev->dev, PTR_ERR(axp20x_batt->batt),
++				     "failed to register power supply\n");
+ 
+ 	if (!power_supply_get_battery_info(axp20x_batt->batt, &info)) {
+ 		axp20x_batt->data->set_bat_info(pdev, axp20x_batt, info);
+diff --git a/drivers/power/supply/cw2015_battery.c b/drivers/power/supply/cw2015_battery.c
+index 9fab56756dcf..f618c76cc55c 100644
+--- a/drivers/power/supply/cw2015_battery.c
++++ b/drivers/power/supply/cw2015_battery.c
+@@ -657,11 +657,9 @@ static int cw_bat_probe(struct i2c_client *client)
+ 	}
+ 
+ 	cw_bat->regmap = devm_regmap_init_i2c(client, &cw2015_regmap_config);
+-	if (IS_ERR(cw_bat->regmap)) {
+-		dev_err(cw_bat->dev, "Failed to allocate regmap: %ld\n",
+-			PTR_ERR(cw_bat->regmap));
+-		return PTR_ERR(cw_bat->regmap);
+-	}
++	if (IS_ERR(cw_bat->regmap))
++		return dev_err_probe(cw_bat->dev, PTR_ERR(cw_bat->regmap),
++				     "Failed to allocate regmap\n");
+ 
+ 	ret = cw_init(cw_bat);
+ 	if (ret) {
+-- 
+2.53.0
 
-> +static struct platform_driver cpr4_driver = {
-> +	.probe		= cpr_probe,
-> +	.remove		= cpr_remove,
-> +	.driver		= {
-> +		.name	= "qcom-cpr4",
-> +		.of_match_table = cpr4_match_table,
-> +	},
-> +};
-> +module_platform_driver(cpr4_driver)
-
-remove() cannot refuse and the CPUs never detach, so drop cpr_remove()
-and do what rpmpd and rpmhpd do: set .suppress_bind_attrs = true and
-register with builtin_platform_driver(cpr4_driver), which has no module
-exit. The platform_set_drvdata() in probe then has no reader.
-
-The APCS device link added in probe is a managed link, so unbinding
-qcom-apcs-ipc still unbinds this device. That driver's remove() also
-unregisters the CPU clock device, so the fix for that path goes in the
-mailbox driver.
