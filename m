@@ -1,68 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796484520;
-	b=NZmiZfN3PcvwnihUO3pkXmF0OoBUsrg5r4VC4831t0VKOq/tM3yU8wZHXpKKV/nvimwD
-	 N7ewuG5on1hMxnLzhlUHXH9peW3q8Fg+AVMQeBvSTVwqTgkDAkYNfZJmcAO+fAkyJ5o5m
-	 y+yYz6l66VWJbCah7ms9JJi+M6c7mAQSaxFwH8xRCoWE2Vkfdtm4cNmMxc+8JJBx7paUv
-	 hJJfNKd2gOKgU+VAMjpZF0bxbYHzHGy8d285QqeGMD0gzXNT06OqQu4Oie56MpoqV5IW3
-	 A8aHbi5ehcBKzRnQyY6afU+MqLneB4z4+x+bK5LdZCbTrTKbygPaZcC388x8KE6+8bA==
+	t=1796485066;
+	b=OnuSloiJ9XT3H7aw4J0tz2uJyMrn1VTJsf+tATQMMtXcRj9w722aeQrplcTOFeyeJrlD
+	 No3EVMXh3Rp52nsV/Gb5LF6oXYFjCUZoCS61Sh1V7L6ZTssxawPDeCYNRqERPqriha83N
+	 a5CKhzpRZgn7I7B9bFWiDOHW1sSKCD6sZJGl8dERRSxlr5Drn/6qzKdITD2L24/cnK8zH
+	 8oIcT0ztVl9R1wf8iwA92SWm6bmbpbNvWZbMxRs1lIfqjIDP4dv/FeWig2A0FFn9HNwS/
+	 oqJwEHqIDVAgTYSNa/MY1+IQLAhmskKrkS4FzDVHS1nS5bhX8Qe4yQHlhQreTPPn9SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796484520;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-Originating-IP:X-CM-SenderInfo;
-	bh=Ep0wpciC4E3wheFLj3BVkte/eSuJb7DwUWpulcxAiUs=;
-	b=itwesYIzmX/MN+S+i5fBq5eywgN+/ltAH7CybCuUR39P2QIUvN20QUkveRJmKbBr4tDt
-	 Rg8EP7xKYoF5TqegmZYpRCYwdxAyYRFyS6RR7/HTe9dJDEJ993flhT7kyb5u7xKYcPQiP
-	 /2q4gsI3vgO8rZ4ig8EZu8F+sL9OPOqMruqobUcWzw2bIqJE7mdGoerJ2UnGSvOcedOcd
-	 aMBwetmuepVs0n7SvG2DFdjbilidYkgIBUdxf7ddxfCvQY9vO8fc/7yB3UbnqETfqFNJk
-	 A7mV0+6b9Jyk0G7JTkF+ENMZHht7qhz/EbqOweDkZAa3CSzkqoOOcKCoukE/vVt/UDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796485066;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=fuvtIt4mVzYIYFNq5c1iUdZp71XRzUpej+OLaJrFa/A=;
+	b=WrEmj6g6NUc5Tu68m6NCfezvjHqMhaYuobCbDhmXFryWrhXr6VVA+JqVQZjpMgaBkcIW
+	 3GK1+WdgYpAsJI9/J03S1rGKlWTBB62QMrECw/LLR9IhTUFqD68rDZMFcowxAg70cAnJt
+	 xXm5YBU2L3NHFfzRPgDb5qG+UE7s3L00wb7NGHOUd6dTJQ/XHJuDQky+tvUUPlmboK9NG
+	 vkJRwBD1EPVqASFriQjYnqSUPNgAv0A08ony4vDvFpRy9GMa4Gna0ypMMpp1DMdEkDCod
+	 N93+xhGbIdNoBhYxMv7BXGbc5VEgACAuViSt/IRRrz6LyGRw4dKFdiGUSk3qVfl4OEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qGx4nYsZ;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=mgcrea.io;
+	spf=pass smtp.mailfrom=mg-crea.com;
+	dkim=pass header.d=mgcrea.io header.i=@mgcrea.io header.a=rsa-sha256 header.s=google header.b=tVhy4aef;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFED7606A32F
-	for <linux-pm@vger.kernel.org>; Sat,  5 Dec 2026 15:28:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFED7606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F31A6606A699
+	for <linux-pm@vger.kernel.org>; Sat,  5 Dec 2026 15:37:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F31A6606A699
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mgcrea.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mg-crea.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qGx4nYsZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Ep
-	0wpciC4E3wheFLj3BVkte/eSuJb7DwUWpulcxAiUs=; b=qGx4nYsZCMnIpNpdmR
-	qhyoij4wo7NgXu0zKdhX7g3oUUDFNeO0RyqcQBk1WrclGBFQStocAA2d5uCQQxUP
-	uT/7GYYC6lgnlN4gRryIKaViXutNAIGMxK2n+mcogn4EuC+giAPIzKitpa5SpTJA
-	SBxLqFcB2Mq6993Ok1ebacB60=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3H5tSLRRr4n4vMw--.8298S3;
-	Sat, 05 Dec 2026 23:27:18 +0800 (CST)
-From: Haoxiang Li <haoxiang_li2024@163.com>
-To: rafael@kernel.org,
-	viresh.kumar@linaro.org,
-	maddy@linux.ibm.com,
-	mpe@ellerman.id.au,
-	npiggin@gmail.com,
-	chleroy@kernel.org,
-	ritesh.list@gmail.com,
-	sshegde@linux.ibm.com,
-	ego@linux.vnet.ibm.com,
-	zhongqiu.han@oss.qualcomm.com
-Cc: linux-pm@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	Haoxiang Li <haoxiang_li2024@163.com>
-Subject: [PATCH v3 1/2] cpufreq: powernv: Fix use-after-free in throttle check
-Date: Sat,  5 Dec 2026 23:26:52 +0800
-Message-Id: <20261205152653.2722808-2-haoxiang_li2024@163.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261205152653.2722808-1-haoxiang_li2024@163.com>
-References: <20261205152653.2722808-1-haoxiang_li2024@163.com>
+	dkim=pass (2048-bit key) header.d=mgcrea.io header.i=@mgcrea.io header.a=rsa-sha256 header.s=google header.b=tVhy4aef
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4a357b1c649so1086227f8f.3
+        for <linux-pm@vger.kernel.org>; Sat, 05 Dec 2026 07:37:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=mgcrea.io; s=google; t=1796485064; x=1797089864; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fuvtIt4mVzYIYFNq5c1iUdZp71XRzUpej+OLaJrFa/A=;
+        b=tVhy4aefhlxo6CQu7Bhy2BnBnJy312+jlyHKzSXV5gbzFg5oTpClfcqkdjmBt+eH7I
+         FIKcGwR9lqX7PKpsuebhCJzHCDLcVjHj9Im6EfXFZuqokJfZPGdY4DNGJ9bdQPwCji6R
+         zECGXcekdcDRtxd4bW051gZp+r+Vfbie6f62O0XcC7QtAsYOpM2A5CJHLXtOGGGyrV4M
+         vXY48i6+1UwSJ+Xv03mHnQpJWWW/14Gga+vdTkC2ON+Dk1optKGbDns63eL6DFL1xSUZ
+         aIcb0BKZFxGT8ykgKHjJeNHQNvuPVXuMjhSOJORGShC9XRetaV2NTr03Zx2LYFJpS0D9
+         P6lw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796485064; x=1797089864;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fuvtIt4mVzYIYFNq5c1iUdZp71XRzUpej+OLaJrFa/A=;
+        b=fpi05lD5o2KDw6b1CpfOrcJ5ZcRUA1iYB5adyFnp5idcwaJwFP/F/qU5ZrEefQytAp
+         5gfoiKq1u7iO4FLk0Yqwc7Z6M0wCtvw+EzKqih7cSGYgPAsLVDEyjdau5t7X+YjPjMXg
+         UcVKPznKnvLEk8cOoXQhuuNaDmlmY/jLO1yDIQkTqd3V+MAuBypKvAcMj2dvPwVcmK6q
+         i/UyZS98afJvTvF/DSEClvXFIk8grKXB5brGuy6N915w/NeYXjmFAET3H/J4ix1JCrj1
+         AQmnCq2/fnOamw6LucGcLEjFK20qDdZCnkxInGawwYBhK6w2GmzUPK9adZICkzjyKc9P
+         3o7w==
+X-Forwarded-Encrypted: i=1; AL+hErEG695PHVTBASqfYTC8TtOE8arHNUkb86inoIdbzC9qXhD7NcjBxBWxIjjNteFeo1EV7JEPSGVgCw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHMVE8zyKNMJ6rD+NpSmn0zryE7d6UYA8Ak/spOqjawLwjqa1Re
+	rCHDSbMizJVF1UuJAOW2wgNhaia+Fn/8C8m+yALXX/CkAtyjiYOgQhxBIBkYbxuSdcOX0WjNnBT
+	X7LEO+yQ=
+X-Gm-Gg: AZFdTZc1CRHdo5cYliveEyPRu/9eOoIR7SeiwL9bVSzGdKML5jhBe5bGeadXH9aYybz
+	dWErQtwKgN2U4JTfDMxNAYKNFz32HtQHeRHsZO58Tg6igKap9kBDbDCyAde05w/+ie0j2K+l4QJ
+	ceWJw+9f4zuJMmBNrONUKSRkbLo077FYVK13FfDCLG3/YevEg5Us9OZAxV+f4lDL1NRX//bJhu0
+	ltEUGNQjI+D08AtrqL7OCax7ViZIIE1gXZeBKQHZmJAxAbpCtbxeoNyhdQ9ZZi6oiF01QwSOTWV
+	CMBI0zMAy49WqYCnzxgaFhD38CliPkLdEU9iYl7nFvdxmMQlNZ9a/xKHBXTd7Wr1b1oArNm3rRv
+	i233S4AgC1r5zgjK7RwCi627Zjk7c3IqfLWs4Rg554M2G8QB0tM1MpJGZ4ngNJWyaw+iUYrpsTT
+	LvBTtSpzjnTBWxV0AG3QX+OW/wE34/B8dGTxnV65g7CgapmP1/xg9mQijzf5OzO7HTy0Imdwpi6
+	O541KKeitOGO4/0k5NXOzd+TV8Z4GTJjo40oIX5Z3+tLx6HX27/zsYhmRxt8i5ktsdJmz0YxzGN
+	pZsWwJf/I1WCFo//jJhscjygktA26TFTENEPNpOT64W8Y7vv8hh9TUV6bXgyXa4=
+X-Received: by 2002:a05:6000:2907:b0:491:fd47:5df3 with SMTP id ffacd0b85a97d-4d1e291c0ebmr10517996f8f.7.1796485064500;
+        Sat, 05 Dec 2026 07:37:44 -0800 (PST)
+Received: from localhost.localdomain ([2a01:e0a:9d2:5a71:51b0:ac1f:5c10:21da])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174ef2372sm12196506f8f.59.2026.12.05.07.37.43
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 05 Dec 2026 07:37:44 -0800 (PST)
+From: Olivier Louvignes <olivier@mgcrea.io>
+To: Lee Jones <lee@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>
+Cc: Olivier Louvignes <olivier@mgcrea.io>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 4/7] dt-bindings: power: supply: axp20x-usb-power: Add the AXP2101
+Date: Sat,  5 Dec 2026 16:36:21 +0100
+Message-ID: <20261205153625.21329-5-olivier@mgcrea.io>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261205153625.21329-1-olivier@mgcrea.io>
+References: <20261205153625.21329-1-olivier@mgcrea.io>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -73,46 +108,46 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H5tSLRRr4n4vMw--.8298S3
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KFy5Ar13CF43ArW8Kw17ZFb_yoW8GFy5pF
-	Z8ZrWjkay8KF4qyw1Yqr48Wa45CrWkA3y7GF48Jw4avr90vF1S9a45GF17Xry5ZrZ3ZF1a
-	vF1Yq347JFs8CFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pEWlkDUUUUU=
-X-CM-SenderInfo: xkdr5xpdqjszblsqjki6rwjhhfrp/xtbC7hdArmsULVc3WgAA3-
 
-The throttle work can send an asynchronous IPI. Its callback can
-still run after cancel_work_sync() returns and the driver frees
-the chip data.
+The AXP2101's USB power supply reports whether VBUS is present and the
+input current limit, like the AXP717's; its registers differ, so it gets
+its own compatible.
 
-Make the IPI synchronous so cancel_work_sync() also waits for the
-check. The worker runs with interrupts enabled and holds the CPU
-hotplug read lock to keep the target CPU online. The check does
-not sleep or take that lock.
-
-If the check runs on another CPU, the worker waits for the IPI to
-arrive and for the check to finish. Only On-Chip Controller (OCC)
-throttle events queue this work, including thermal and power-cap
-events and recovery after an OCC reset.
-
-Fixes: 86622cb8c57a ("cpufreq: powernv: Free 'chips' on module exit")
-Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
+Signed-off-by: Olivier Louvignes <olivier@mgcrea.io>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Acked-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 ---
- drivers/cpufreq/powernv-cpufreq.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../supply/x-powers,axp20x-usb-power-supply.yaml     | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/drivers/cpufreq/powernv-cpufreq.c b/drivers/cpufreq/powernv-cpufreq.c
-index 9dee341b407e..42ff23e14095 100644
---- a/drivers/cpufreq/powernv-cpufreq.c
-+++ b/drivers/cpufreq/powernv-cpufreq.c
-@@ -920,7 +920,7 @@ static void powernv_cpufreq_work_fn(struct work_struct *work)
- 	cpus_read_lock();
- 	cpumask_and(&mask, &chip->mask, cpu_online_mask);
- 	smp_call_function_any(&mask,
--			      powernv_cpufreq_throttle_check, NULL, 0);
-+			      powernv_cpufreq_throttle_check, NULL, 1);
+diff --git a/Documentation/devicetree/bindings/power/supply/x-powers,axp20x-usb-power-supply.yaml b/Documentation/devicetree/bindings/power/supply/x-powers,axp20x-usb-power-supply.yaml
+index 2ec036405..439b3ea6a 100644
+--- a/Documentation/devicetree/bindings/power/supply/x-powers,axp20x-usb-power-supply.yaml
++++ b/Documentation/devicetree/bindings/power/supply/x-powers,axp20x-usb-power-supply.yaml
+@@ -25,6 +25,7 @@ properties:
+           - x-powers,axp223-usb-power-supply
+           - x-powers,axp717-usb-power-supply
+           - x-powers,axp813-usb-power-supply
++          - x-powers,axp2101-usb-power-supply
+       - items:
+           - const: x-powers,axp803-usb-power-supply
+           - const: x-powers,axp813-usb-power-supply
+@@ -101,4 +102,15 @@ allOf:
+           enum: [100000, 500000, 900000, 1500000, 2000000, 2500000,
+                  3000000, 3500000, 4000000]
  
- 	if (!chip->restore)
- 		goto out;
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - x-powers,axp2101-usb-power-supply
++    then:
++      properties:
++        input-current-limit-microamp:
++          enum: [100000, 500000, 900000, 1000000, 1500000, 2000000]
++
+ additionalProperties: false
 -- 
-2.25.1
+2.39.5
 
