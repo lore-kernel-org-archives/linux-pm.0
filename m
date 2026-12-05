@@ -1,45 +1,43 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796509331;
-	b=uAHJG98b34V8OxDXmp/Tj+RDC6sVg2l92jwJ4XO4e+pS0OmHrxLa3VGJRXxl7yW4Yz9X
-	 SAj0DvzEoYaPl1OSmrVIrGEKUqyL5h4SZdHUKZ8/8VjVkdXkDLuKJBNv1GrZM/yhGBieW
-	 gN4AnzNAIK4IBkyu1PzuCbrHuUK52L88Pn0efJQOL/PRMQQWW9KrjGu68zElVNIW/bVFe
-	 avoPDW9Ss5X9DWF6sEyr850OFtNPhMygINS6U4P3ISAnT5o5Ek2uXEG7x05D4IJtAgju5
-	 laM7JQ67kR02Io3FdI5UYvBXlM/xFNb/yj2dfO/Nh74+0UnWgdqWS3cBYTsfADdmeTQ==
+	b=zusZGjX8HYw73YYMs2WNWS2G74anQlI9gsqwTUPOs2sOiwiKJHzR8jyoaEduG59cUV4G
+	 F3Gza8DqwnuJqCO1OZTHS1ToaBCl49cdp37nX8/24rNJ0e71ha+ygWzzrXAtwF53VOG9w
+	 MqYOGO90WZjef+RBgj/oOmRAcNT7Gwguz9BiMuCHTx+tnOiRgSM/5sUpaCb+s74upmE0O
+	 DjuWRH3HVfaA7mxLzfAYzVCmQHbsvZQROMTbg5ltsNFhA2nJIPpJRsW70ddeiOyXujeFU
+	 S0k/hc0jRmXSyhSsuclTWixiqtkYC+uvpCLh9EDWe0E1As9NGc8m1dlaQytXxn5GDhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796509331;
 	h=Received:Received:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=KzZo/NyXPJyr+Rzz3fNAVy0RrLUMZasrajgHzkpfzA0=;
-	b=LB2ApWyBNRcVpfG08K+mgCKBXw2IDar99eXMD63eGnp4FDo04HNjd1BhGBVmW8NuEoTU
-	 Jyjd9oeejwmrm+RkBvjKjmmceJs4MI+GVndya3k/T1w6qzExUr0/R1RgEuzVRM73Gbq5B
-	 oHIcj6wziCRCrMS0QCRPzAoHt1r3yQQ2OioaUl0c27Is+Kg9adYJenWJvO83l8BCeZzcM
-	 LlUTNwVlIYBt/qFTVnQ9B/vFSjf2RSQ5VbtT+0ULHdM5DRQmsfI1t09Q4ko0NHoSOfaU6
-	 AR57mSs3zfcmylZM78CSjbm5d5Albf2sNo93Cxmde8m32lwIL+omNNfZuX1f3G7X0nA==
+	bh=UQKasWNH5X/8jTEEQqEHwroKiH2KH05Zoa8d9r5+BBs=;
+	b=V6ek4Zo1+AQVp+6oYkuGaOtGDKHybmpRfa5BIRDkuixtUck6ufi06HNZ7IV54h+T5SGv
+	 ctpvm1JRmt2yxfvr4qbwHthiMNBboVcQAt7VSoQGUN21iwwxZ0yq94KCY0ZEG6lqPPFzc
+	 J2FDmls1HQq0aTNP1F5tVEM2VEAqBj6y/PokriGQFdthyAXoTfRerYHR3gnquIiNPzau/
+	 /vrG3E4mCUhyRlN8eecA6gqr0BsQsS2BluyCwTQGn6mAiBGe+rFaTLeuzdLR+PS7mf8tW
+	 CoiAHWYs8pJ0GOMjR7jgC77NqyJdamphugUingfWaT7NsrPxNnF5Hp1zI0haY9HKSyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DC03606A332;
-	Sat,  5 Dec 2026 22:22:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 191811F00A10;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73D3F606A336
+	for <linux-pm@vger.kernel.org>; Sat,  5 Dec 2026 22:22:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1397B1F00A07;
 	Sat,  5 Dec 2026 22:22:11 +0000 (UTC)
 Received: by venus (Postfix, from userid 1000)
-	id 9067A182061; Sat, 05 Dec 2026 23:22:09 +0100 (CET)
+	id 7DDAB18205F; Sat, 05 Dec 2026 23:22:09 +0100 (CET)
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Sebastian Reichel <sre@kernel.org>, 
- Weidong Wang <weidongw@illinois.edu>
-Cc: Andrey Smirnov <andrew.smirnov@gmail.com>, 
- Guenter Roeck <linux@roeck-us.net>, linux-pm@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261128-kbug-l100-v1-1-a175549834af@illinois.edu>
-References: <20261128-kbug-l100-v1-1-a175549834af@illinois.edu>
-Subject: Re: [PATCH] power: supply: hwmon: reject writes that do not fit in
- an int
-Message-Id: <179650932957.293755.3703596942556909412.b4-ty@b4>
+To: linux-pm@vger.kernel.org, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Sebastian Reichel <sre@kernel.org>
+In-Reply-To: <20261203170143.1734631-1-andriy.shevchenko@linux.intel.com>
+References: <20261203170143.1734631-1-andriy.shevchenko@linux.intel.com>
+Subject: Re: [PATCH v2 1/1] power: supply: charger-manager: Unify the close
+ of the comment block
+Message-Id: <179650932950.293755.4785946329652019853.b4-ty@b4>
 Date: Sat, 05 Dec 2026 23:22:09 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
@@ -55,25 +53,13 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.16.0
 
 
-On Sat, 28 Nov 2026 21:17:49 -0600, Weidong Wang wrote:
-> hwmon_attr_store() parses the user buffer with kstrtol() and passes the
-> resulting long to power_supply_hwmon_write(), which stores it in the int
-> member of union power_supply_propval before converting the unit:
-> 
-> 	pspval.intval = val;
-> 
-> On 64-bit kernels a value outside the int range is silently truncated by
-> this assignment. For current and voltage attributes the following
-> check_mul_overflow() only sees the truncated value, and for temperature
-> attributes there is no check at all. Writing 4294967297 to in0_max, for
-> example, is accepted and sets VOLTAGE_MAX to 1000 uV instead of failing.
-> 
-> [...]
+On Thu, 03 Dec 2026 18:01:29 +0100, Andy Shevchenko wrote:
+> Drop unneeded blank line and unify the close of the comment block.
 
 Applied, thanks!
 
-[1/1] power: supply: hwmon: reject writes that do not fit in an int
-      commit: 96e000d752ce8deb85e99a93d56bc6307cde66c6
+[1/1] power: supply: charger-manager: Unify the close of the comment block
+      commit: a851dedacb9fdf9041e56adc1da7e53f8199b65d
 
 Best regards,
 -- 
