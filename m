@@ -1,101 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.243.244.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796485063;
-	b=pRX5yIsr5p+5Qyqkh6GUsG/n8yYcLAHPeng54qHmOMoSZ2CVvYiLk5jxQfvwlMAJ0LDu
-	 /++kRBFw7hEB7y6hICwAD+JO9tsLqA73LzEA8HlGyWM1XCpKix+pUluz+1cly8NcCVzet
-	 CZfX+hiE/bCefOgYFX+2nTqj5FXytMBXDg3/yi4T66SEpgRe5UcLSTHFJfiqflTRUoAat
-	 jRHv30vhn/ZnP3lVORxbSkvxlH2rArDdAVd2Dr4r5Wes/e2QGxIIg7wq8vTWNOmjfbhSa
-	 HXWBgZzJWBzfOp+j74Cs9GzjFurLtusHNMYl94KM9qPOKyPW2vbcxIqppxYhVgVo4+Q==
+	t=1796485255;
+	b=ND9dgecTzfP/qQcoUPbyJXbvm1xyE30oXQQRPjgzgtgfa92hUR4j0pMvCSX39xwoUVD3
+	 cMS9qG8jP+BXKSvCPkrx+G8osDekOFH0FRgxItdMdVsLmqFLESqYHZmsz3im+Fq8lup0+
+	 hCS7xfA4rDGTdhpGCbQYC5LVm5if/kKQeixYSqeGWjqLXn6i0elTQAFh71IGa8o4HD9wR
+	 TOw59aiXCkCT1gf4AC0YY2VdkxHARtfqdENmPJN3GCwPospwg2x5Bon3+g192iNj4AWQw
+	 zDirq1M9NSaGGc/RXtV4dIIbRXPPyL87XTIyyC0Z5mjvsrbHMDaLdHLpVVWK3JBl0fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796485063;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Hmf8RdjyCBcV86sCHk6kcYmSlYMNPLur7xdABgVa1EI=;
-	b=ssAjQs8D6XjOeAKvEnJXIkX1kT6ByK9fYQLw4q9mqClhWq6iIdp29Daic0aEczSdcobN
-	 Fc2Wl7jziyptkVpa6XVZ7nqyD9crfraZ0hw0d4GPdkHlEqvjOUuAKYLFJKj8sCIggPJc7
-	 ilxv/sZ743V2hkck/K2KTd6ov3AqBwLd+S2N5Ds4wEyP2fBDa94SYn/pe4fYrXebNZISM
-	 Zs8bUp1kcJFABo7ndFZPiCWz2ZAjvw33t6zel9HUc8UzoVsXLHqmMaWw9S/btB5YMD9oL
-	 tJgViQn336iXyFPTi3Kml3OfVT/Gx90nkAY7p24ddEOioeS1O/+Cb8ZxJuBcG0FRM6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796485255;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
+	 X-QQ-RECHKSPAM;
+	bh=JNXz0WO0rjnGAk6smm/wMNhGbYu1aeNolmz7CTuPXyU=;
+	b=zjbIRaNdohLhIlf6DtfKqRJZFzAfQByMgPLUbSua/VtMqPHiAg6CznFnVTPa4mRX2zSw
+	 tFinjfNKJ1iVVC254kr7Mq7EpxEqB5u9D2p5mfPLbIxjOMMJdpdii5aMQ1L88FVg2rBkK
+	 U53sAi6Cc+hfOPrroRBV+oC8zLKF2wA/t99ezKwssoAp97p0DkEZwlr2/lom9hFT0frKV
+	 JEGUbzmQvpEb7v8/2QvL0B2Rp7q9DFHLtQMP7xZga5E/EaZjc2gwnG0KvQpjUDi7/xjQJ
+	 JDe9ZzGCvem/l/zIUjC176/QMJ9Qax/ZlxdE7vt9Amnd0s0SOK/uBfmAFnIBCou7OSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mgcrea.io;
-	spf=pass smtp.mailfrom=mg-crea.com;
-	dkim=pass header.d=mgcrea.io header.i=@mgcrea.io header.a=rsa-sha256 header.s=google header.b=r1etbY3m;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=radxa.com;
+	spf=pass smtp.mailfrom=radxa.com;
+	arc=none smtp.remote-ip=54.243.244.52
+Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56330606A32F
-	for <linux-pm@vger.kernel.org>; Sat,  5 Dec 2026 15:37:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56330606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mgcrea.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mg-crea.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mgcrea.io header.i=@mgcrea.io header.a=rsa-sha256 header.s=google header.b=r1etbY3m
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso1628819f8f.3
-        for <linux-pm@vger.kernel.org>; Sat, 05 Dec 2026 07:37:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mgcrea.io; s=google; t=1796485062; x=1797089862; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Hmf8RdjyCBcV86sCHk6kcYmSlYMNPLur7xdABgVa1EI=;
-        b=r1etbY3mByzWUbBvyx1eZ5YbVjTNrfwK1YXy8D87JOtA4RhHdjMYPBNRFjreEEWptR
-         rEFbTrCS6QD2X0X77kCQb9gqCKLZ8HD39DkkkY+UvkQvPhWrIwIqDnCT7gk8WEYAPnQf
-         3g/Sa/bZGPTEpty9BPfU0b2b5z/mTJGPDXBRUT/Sb5B5suZxiuEEEU7Lf5VDEQ2ma0EP
-         04hUfCXjhXkYZ1e4VBLCu/RgJijYeb8f6gZQfE5whI+SeQgGu0MkG6hoKChE6Ci7oKu+
-         EeugpVPzKAqBu37Fjfj61aWncjhKup1HF2oNdbu2ti/iL86K3MVUr1ijN7NeyiG9bO0K
-         Gisg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796485062; x=1797089862;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Hmf8RdjyCBcV86sCHk6kcYmSlYMNPLur7xdABgVa1EI=;
-        b=kOeX8Oql13gSp3lQFqBhlqRLdr8bB9WZ86IzVegqZYGVQJvLfbgROc7ycNDWyBQJbO
-         3kgrZIpUl0u3vEVBsxM45T3a+mQbCsdZebCd2U7RRSToNHWob9VmITCJNFmeo0elQLjm
-         K54TZEehKFO0lBBs5MURklMsh74rTOx54U1yeNM1g8P3cPRPxohWxaFlxgg/IbUm7Uxo
-         5xkqFDQgxB2sQrNz+fzDn0CyczU3XJWXktTeW6lfFrtDf1mCJi/ky23tdrU93UcOqXx9
-         HIwZcmM7/frz3POvPPgqpfWGgB9z55ahLaRe3rNNMgp8MDk95C4bHgDViDLr82OseaIe
-         X75w==
-X-Forwarded-Encrypted: i=1; AL+hErHmwBxznEiTKYlhYc/6e6Pg4uwwhUf75lNAXmF1vMyJMzx5H/zWyfNYhespBMGnQPFHGeja8i1/mA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEhVYUdkQXdkNsY+JhaTvjFeBGL4z+pyBtAbfxvOIWgFK+BPIi6
-	gK7oD9GJkJVF2PDkuCC/DRXujETFoRGduLnpTfRYZkgAfNlqeEObngI1MGAP+LmRGo8=
-X-Gm-Gg: AZFdTZcTZt9f40oEWbRz+ev51O52P4Ww4bSuP1z26s8ARnE0gUSORYXiDxE2e7lEtmh
-	F5u7k/T/hK8RhJcIN4wb20/8BTbeRKk78Sw5QpSMpuY3kKdWn3opaYETG3H1NS1fb2UB6F4CDZ+
-	czg4ZVQINJ2Gbd+sziZ3RpaNXZrKUbh5zVmbJJe9o4GfGjuV1wzGa5Wz0PDQdPRatXUapzOZ0wl
-	PI44zbxZD6NXOp7IBc1/fxehaw8vOyct4aauJcOpi/E/lODIK5CAfxPU2Pwml3p9Kj5ykqDbQLA
-	64zTE2OxdFnTJ+RQpj8bIcDbQKIfUhFnQp0QKd/A9EROgjTk3RTPWjHpuf+QYgm2Spm83tE7NL1
-	BfPXiMhrPHLDX6x7gKAK2njA2lPLjh0ksybQ9+KqAgtdLaQdL0SLuFKGDcyu3mL0aqEvh5rMbys
-	0HzlYtnKIV3Yj11BmYjob4sbM7amNKmp2wQ2TJeqphutN7pkYSzemr0u/vbbKOXZ+LKquzALJfz
-	i6gcV+nViN+kZ+knZFZb3QwU++MefuvDJYYotJYJTU4X8adG45ofUj9XnyRsJCUUzo/NbJWN08N
-	QGd+pvrX+47gAV6PpaJsCX6NyiG3z+TW7/7FudUczFpT7LdvkbhYS6DVPD4QBQUJbHQ98wNtEIQ
-	Srs6folno
-X-Received: by 2002:a05:6000:4310:b0:4aa:bcd2:c3ff with SMTP id ffacd0b85a97d-4d1ea1d5eaemr10294074f8f.31.1796485061686;
-        Sat, 05 Dec 2026 07:37:41 -0800 (PST)
-Received: from localhost.localdomain ([2a01:e0a:9d2:5a71:51b0:ac1f:5c10:21da])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174ef2372sm12196506f8f.59.2026.12.05.07.37.40
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 05 Dec 2026 07:37:41 -0800 (PST)
-From: Olivier Louvignes <olivier@mgcrea.io>
-To: Lee Jones <lee@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>
-Cc: Olivier Louvignes <olivier@mgcrea.io>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	mfd@lists.linux.dev
-Subject: [PATCH v3 0/7] Add support for the X-Powers AXP2101 PMIC
-Date: Sat,  5 Dec 2026 16:36:17 +0100
-Message-ID: <20261205153625.21329-1-olivier@mgcrea.io>
-X-Mailer: git-send-email 2.54.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F889606A688;
+	Sat,  5 Dec 2026 15:40:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F889606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
+X-QQ-mid: zesmtpip3t1796485206tb5015353
+X-QQ-Originating-IP: 4vT3ruwBBME5RMumVUOQOIUZMs7EFxLHBG7/NUCqIvQ=
+Received: from [10.200.0.2] ( [localhost])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Sat, 05 Dec 2026 23:40:01 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 15212463417681069083
+EX-QQ-RecipientCnt: 9
+From: Xilin Wu <sophon@radxa.com>
+Date: Sat, 05 Dec 2026 23:39:58 +0800
+Subject: [PATCH] interconnect: qcom: sc8280xp: Keep CN1 and PCI0 alive in
+ the wake set
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -105,111 +54,95 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261205-sc8280xp-icc-d3cold-v1-1-931b141891f5@radxa.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQqDMAyA4VeRnBeoKc6yVxEPNc00Y6g02xDEd
+ 1/njt/h/3cwySoGt2qHLB81XeaC+lIBT3EeBTUVAzm61uQaNA4U3LaiMmPyvDwTDrFtPQcvFCK
+ Ucs1y1+28dv3f9h4ewq/fCo7jC+YG0Px3AAAA
+X-Change-ID: 20261205-sc8280xp-icc-d3cold-ba773c83e28a
+To: Georgi Djakov <djakov@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
+ Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
+ Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, 
+ dragon@radxa.com, Xilin Wu <sophon@radxa.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1843; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=q9bugQjdSXojh3RN3iGzck7PMDfF8Tv6oExHHWysrTY=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNkiBoHTX/dEbNPqc+J0Dr9TJMV2J+tKm8ya2h1pwqs+c
+ KSJPHveUcrCIMbFICumyKIQzzCXvTL32lOxUj2YOaxMIEMYuDgFYCK3zjL8L3BpsWH+4vdw7gQn
+ 33kFblF/sgK57Ws8l+wMbFNa8zTtCcNf2bPCoYf1z71IDxQ+WnrUz97hpgRX+HrTux+PfimNC57
+ FBAA=
+X-Developer-Key: i=sophon@radxa.com; a=openpgp;
+ fpr=205F009D07796DD6E516752E32C31567AD9E324E
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: MACXe2l6e7j9uTbt9YmMLbiCFEJT4rVAlu27PebBBOziJ7s1K1Rc9xd1
+	YpRsCrhS+c/1JH2B77rCcD1BRn17Ixeb3/SulbbxonW0zAjyc/h0GZBkmCAz3qFpPqo2H+L
+	fiJ29bOo/mrRAQuDN5W3CERMmuGsniv7we1XVHSSkMwWiCqv/1lntsBJiYQ3TZJmvJTY9i1
+	S1eKnK6AKVDzMqGVqeB/WkUNzHGsfWyXB5fIPTPYHwHqiWzlzV0XQl8DCHd9TgXlWpRssRZ
+	Jqfe5wP+EOCFbmqdBaBm10i4/eTJ9QnROC7Jkro0ohL7YlXtjAGaLdC5s4/UrolYuUWpao4
+	+Uvax0axUyp7Gn6m4vzQ1B4FXt2/gT8IWBBGWf0f7S9PQfIgXK8GUOrb9mRsA3wJ4b8pqO3
+	K7Bb5GCaT/zj8M/TBKuKxsb6zpVuSyiTt0DvCpd6ZnPf2nyVXvp3U2E06XTLsxyM0nAYcyl
+	MB29lTkIZWcTbpf6qKt4g5Hc8PhlCsMBiCrpdcqrcesEs3D3E8xkCOLmEQagmwzw/7DPdSL
+	BIa6OIXvKbNXUja3r0dtRNNox5bZiVJXagvXK6diY65qq9z+RSQ3IZ5W8nte4e6VwiWMJ7f
+	NjYLwAXUmDHLiI1M4J68kvQjrVD95l0ZLVLOv2KIVK7QJ4OpsrxB3XE/utfHfew8+NfbZAB
+	hdBRYx5mK7Yf2/Nx9OSWmAwoJlG3pvcFLAbtgWsUhsihC3sh/Mwq299KF0o7wEdP9heZnCW
+	pscp0pYIhuQV4MP8qOFN29qijc7z3MEaZ2FPECU7Np4CYhJEzXqFkt/lnGrrMXvwSFwNOYG
+	htKNitYztnh4vx5iaxPwT4W72eS4GCqsL5x7dvuPe/T5LWRbS6Cr7PlXf8DXh/vx4XoDEgG
+	fwszDyC55rduW3pi7PI+lvPZxhDA6HaHTbKEeRZkaKANW1mHt4CHfKO/WPonWfU4XexWLaJ
+	qlnnd/7vKq5WtgbSbg8FgW5Yy6x0hUQWUHk8OWo+BIxSLvpmzZEs0KUXx3bo0TYqrLrtrKf
+	e3dIcDk30C05ydSdZf5SrsLUcm26MmUOBwSQg4fw==
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+X-QQ-RECHKSPAM: 0
 
-This adds the AXP2101 to the axp20x drivers: the MFD core with its
-registers and interrupts, the regulators, the USB power supply and the
-battery charger. The PMIC is on the HiBy R1, a music player built on an
-Ingenic X1600. It follows how the AXP717 was added: the existing
-drivers are extended, and the two power supplies get their own
-compatibles because their registers differ.
+When the SoC leaves its deepest system low power state (CX collapse and
+AOSS sleep), the secure firmware (icbuarb_target_d4_exit()) restores the
+QoS and safety registers of the aggregate NoC, including those of the
+PCIe master ports, e.g. the XM_PCIE3_0 QoS generator at 0x1712000. If
+every PCIe controller is in D3cold, Linux holds no vote on the PCIe NoC
+(PCI0) and its configuration path (CN1), so these writes hit an
+unclocked NoC: a fatal NoC error, the secure watchdog expires and the
+board is reset by PS_HOLD during s2idle.
 
-Chen-Yu found the datasheets [1], and v3 is checked against them. The
-AXP2101 comes in two variants. This series handles the linear charge
-one (AXP2101 datasheet V1.0), whose SW pin drives DCDC5 and whose
-charge current goes to 1 A. The switch charge variant uses that pin for
-its charger's buck, has no DCDC5, and charges at up to 1.5 A; it is not
-handled. The R1 has the linear charge variant: DCDC5's voltage
-register (0x86), which the switch charge variant does not have, holds
-its default 0x13 and reads back what is written to it.
+Mark both BCMs keepalive. They then get a minimal vote in the active and
+wake sets but none in the sleep set, so the NoCs are clocked again when
+the firmware runs on wakeup, without keeping the SoC out of CX collapse.
 
-Not handled yet: the PMIC's own fuel gauge (the R1 uses a CW2015, and the
-AXP2101's reads 0% without a battery model), the power key, the ADC
-channels, the TS pin, and writing the input current limit.
+Fixes: f29dabda7917 ("interconnect: qcom: Add SC8280XP interconnect provider")
+Fixes: 2cc0e7454c78 ("PCI: qcom: Add D3cold support")
+Signed-off-by: Xilin Wu <sophon@radxa.com>
+---
+ drivers/interconnect/qcom/sc8280xp.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Tested on the R1, on v7.3 with out-of-tree board patches, again with
-v3's register map, DLDO1 and termination current changes:
-- The rails the stock firmware turns on (DCDC1-4 at 3.3, 1.1, 1.8 and
-  1.2 V, ALDO2 3.3 V, ALDO3 1.1 V, ALDO4 3.3 V, BLDO1 and BLDO2 2.8 V)
-  read back at their stock voltages, and the regulator registers
-  0x80-0x9a stay byte for byte as the stock firmware left them. No
-  voltage was changed from Linux. BLDO1 and BLDO2 (2.8 V, the LCD
-  supplies) are switched on and off from Linux by the panel driver,
-  through bits 4 and 5 of register 0x90. DCDC5, ALDO1, DLDO1-2 and
-  CPUSLDO are off on the R1 and only come from the register map.
-- "poweroff -f" turns the R1 off, through COMM_CFG.
-- Unplugging and replugging USB gives one VBUS_REMOVAL and one
-  VBUS_PLUGIN interrupt, and the USB supply goes online 1, 0, 1.
-- The charger registers read back as the stock firmware's values after
-  boot, and the battery status is Full on USB, Discharging unplugged and
-  Charging after a replug.
-- With v3, the PMIC registers 0x10-0x1b, 0x61-0x64 and 0x80-0x9a read
-  the same after boot as with v2, and regmap's debugfs shows COMM_CFG,
-  GAUGE_RESET, WDT_CTRL and SLEEP_WAKEUP as volatile.
+diff --git a/drivers/interconnect/qcom/sc8280xp.c b/drivers/interconnect/qcom/sc8280xp.c
+index 15e284fcd89a..9b0221938188 100644
+--- a/drivers/interconnect/qcom/sc8280xp.c
++++ b/drivers/interconnect/qcom/sc8280xp.c
+@@ -1988,6 +1988,7 @@ static struct qcom_icc_bcm bcm_cn0 = {
+ 
+ static struct qcom_icc_bcm bcm_cn1 = {
+ 	.name = "CN1",
++	.keepalive = true,
+ 	.num_nodes = 67,
+ 	.nodes = { &qhs_ahb2phy0,
+ 		   &qhs_ahb2phy1,
+@@ -2141,6 +2142,7 @@ static struct qcom_icc_bcm bcm_nsb1 = {
+ 
+ static struct qcom_icc_bcm bcm_pci0 = {
+ 	.name = "PCI0",
++	.keepalive = true,
+ 	.num_nodes = 1,
+ 	.nodes = { &qns_pcie_gem_noc },
+ };
 
-The series is on for-mfd-next (93360adf2793, v7.4-rc2), builds with
-W=1 at each patch, and passes checkpatch --strict. The bindings are
-unchanged since v2.
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261205-sc8280xp-icc-d3cold-ba773c83e28a
 
-Changes since v2:
-- mfd: the register map checked against the datasheet (Chen-Yu):
-  - the writeable and volatile ranges split at their holes;
-  - COMM_CFG, GAUGE_RESET, WDT_CTRL and SLEEP_WAKEUP made volatile;
-  - TTE_H and TTF_L dropped, and DCDC_MODE_CTRL (0x87) with them: none
-    is in the datasheet;
-  - JEITA_CFG3, THERM_REG and CHG_TIMEOUT added, so that the writeable
-    ranges follow the datasheet's registers.
-- mfd: every AXP2101 object placed between the AXP8xx ones and the
-  AXP15060's, in the header too (Chen-Yu).
-- mfd: the commit message names the variant and the datasheet, instead
-  of the hiby-custom-kernel driver the v1 and v2 register map came from.
-- mfd: the i2c_device_id entry uses .name, as its neighbours now do
-  (rebase, and the Sashiko review).
-- regulator: DLDO1 goes to 3.3 V, not 3.4 V, per the datasheet.
-- battery: the termination and precharge currents capped at 200 mA;
-  the datasheet marks selectors 9 to 15 reserved.
-- Acked-by from Krzysztof on the three bindings, and from Sebastian on
-  the power supply patches.
-- Rebased on for-mfd-next after v7.4-rc2.
-
-Changes since v1:
-- mfd binding: axp2101 placed by the order each allOf list already
-  follows (Krzysztof).
-- usb-power binding: the AXP2101's input-current-limit-microamp
-  constrained to the six values it has (Krzysztof, and the Sashiko
-  review).
-- mfd: axp2101_cells is const (Sashiko review).
-- Acked-by from Mark Brown on the regulator patch and from Krzysztof on
-  the battery binding.
-- Rebased on for-mfd-next after v7.4-rc1; no change to the code.
-
-[1] https://github.com/eggfly/AXP2101
-
-v2: https://lore.kernel.org/all/20261115171150.64431-1-olivier@mgcrea.io/
-v1: https://lore.kernel.org/all/20261023100401.67592-1-olivier@mgcrea.io/
-
-Olivier Louvignes (7):
-  dt-bindings: mfd: x-powers,axp152: Add the AXP2101
-  mfd: axp20x: Add support for the AXP2101
-  regulator: axp20x: Add support for the AXP2101
-  dt-bindings: power: supply: axp20x-usb-power: Add the AXP2101
-  power: supply: axp20x_usb_power: Add support for the AXP2101
-  dt-bindings: power: supply: axp20x-battery: Add the AXP2101
-  power: supply: axp20x_battery: Add support for the AXP2101
-
- .../bindings/mfd/x-powers,axp152.yaml         |   3 +
- .../x-powers,axp20x-battery-power-supply.yaml |   1 +
- .../x-powers,axp20x-usb-power-supply.yaml     |  12 +
- drivers/mfd/axp20x-i2c.c                      |   2 +
- drivers/mfd/axp20x.c                          | 117 ++++++++-
- drivers/power/supply/axp20x_battery.c         | 222 ++++++++++++++++++
- drivers/power/supply/axp20x_usb_power.c       |  86 +++++++
- drivers/regulator/axp20x-regulator.c          |  88 +++++++
- include/linux/mfd/axp20x.h                    | 114 +++++++++
- 9 files changed, 643 insertions(+), 2 deletions(-)
-
-
-base-commit: 93360adf279353f5518e4afdc79a67c256dd352a
--- 
-2.39.5
+Best regards,
+--  
+Xilin Wu <sophon@radxa.com>
 
