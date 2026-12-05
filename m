@@ -1,46 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796501910;
-	b=o7saFnAzqawVqX+MNXEb+5mE1UW0H171QSa82z9N0dVe2cBG5J2w+C6B9XPZoJ+n7Uho
-	 dcr4YpEuaAiNOJFCezE5FAefi00215tAFVLPlJeua17V24oKkB5AVUgXyF+sNe1wWKLAd
-	 8naSp46qzXoN4a/V0d98ymkKpuT3e6xyy4sTqGTiD1I6vQTDmlOBxeUb0NWSokwNpmmJg
-	 jpTH/y96n2ZAQCOBuM7Bwug5eHjc/OSJk9vbyUPpUk8CezlkGHzHdHPYMtrFW9crlXLxZ
-	 HI1UHHdSC74Q0wozvVXnl3yEcc/ipMHLILZNXktwdOcd1W14JVVcoPHRIsnGdkTy22g==
+	b=SiCa+dGtVy9sefKgvC2gB3mzvge2njDsgkEXRSb6b6ngKWpwCn+yN6EPU+VvNTLv6iVJ
+	 7Q5lbieCr+Lm9Q5Sdh6USiJRXrImuskn6a7xR4VIMYxNv7KZDR901745Ntk2mikwcwPTS
+	 mD8eYBLBU7Z4xpYM6e0GBUj46LmWFPc4eCwVUlgCJy1C9qmJM+ue302y0LpNMwsPXUQyt
+	 f6WLzup935FrL19Z1kpt1vDIJNoNXu5s3TJ416miNMVB/smfmzAPGpYZJ7pgvEF8I1Hfs
+	 bhPZ9Ox6ArhBq2uMGGio5xUt/bzEIz+G9OStO0KmJlZnsI2Bu4sUgijMdjDDSoULOYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796501910;
 	h=Received:Received:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=916YZJWeJ3+jC5JN9fJqfXM1v1iQtKfibcb5dX9zbBU=;
-	b=V3GKhO9Njp89Qg04irx/wbOM+t8/ZKHpj24u818Kzl5HRldQ+bm9JlnrN5ukkXV6CozW
-	 uClnayJhaYJi8T47qhBjCvGi4YMP3E+fhdJdTALnbyd90/fB14VAt6RXmAeV2eEy0ep++
-	 NFhYIW3p53lezu7Sd72s5oNGD/pyKT6IyaonWSg6pmcrar6Rf2sIDvcPEVkrdvgGeIST5
-	 Lkz8iILS1aHuZqdE/vVST3PSfyCttcM2JcazQBqwdZxYM3x1NO17EmiiEk5OqwQ0RPb2m
-	 +pm6tMrCu+5OaDviE3x7tAfV0Wrx/qMWHHxrHOv4BAY1xtsbnYLz6UEP8VsErvqmKkw==
+	bh=erXW8EpjdXVcWjqrCa2C53dYt+ixogaD7eMIqNzPmTk=;
+	b=xx1DROI0Z4iRFVsk5ZnXZQVdMozULUEwNhr817kUDiKK6drCJVC3CemQH73QrTXhvr6o
+	 hx45wTMXZgupDWUnwFinF/L4hH6yomPXggs/RQOP10mvW83Ka0AhK7WTTFpfNfSStZJUK
+	 CfVjRv1AEXKhGZ1pUmCF6bUL4npaw07OuN49FZjpLvbll5boZmCtbO7X4RM/bJj+iubwg
+	 kLt9+geBey3IKHsWcyi+BRArLkgxRGbXOKqGy/u7dr6LononGo3RiDOg0noQioHWIByWt
+	 13l/8e8SwQI3NzVVDqWX4EaQCBrCntVRBMCQKuuK7rxfiA5XllhOofqEG0srHzdREeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99D7D606A322;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99CF8606A31F;
 	Sat,  5 Dec 2026 20:18:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EB721F00936;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 384FB1F00A10;
 	Sat,  5 Dec 2026 20:18:30 +0000 (UTC)
 Received: by venus (Postfix, from userid 1000)
-	id 965C818205E; Sat, 05 Dec 2026 21:18:28 +0100 (CET)
+	id AAC2D182060; Sat, 05 Dec 2026 21:18:28 +0100 (CET)
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Francesco Dolcini <francesco@dolcini.it>, 
- Sebastian Reichel <sre@kernel.org>, 
- Emanuele Ghidoli <ghidoliemanuele@gmail.com>
-Cc: Emanuele Ghidoli <emanuele.ghidoli@toradex.com>, 
- linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261127145216.2058830-1-ghidoliemanuele@gmail.com>
-References: <20261127145216.2058830-1-ghidoliemanuele@gmail.com>
-Subject: Re: [PATCH] power: reset: tdx-ec-poweroff: fix return value on
- command failure
-Message-Id: <179650190859.266375.17341966148341457862.b4-ty@b4>
+To: lkp@intel.com, linux-pm@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
+ Nicolas Ferre <nicolas.ferre@microchip.com>, 
+ Sebastian Reichel <sre@kernel.org>, Markus Elfring <Markus.Elfring@web.de>
+Cc: sashiko-reviews@lists.linux.dev, llvm@lists.linux.dev, 
+ oe-kbuild-all@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>, 
+ kernel-janitors@vger.kernel.org, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Christophe Jaillet <christophe.jaillet@wanadoo.fr>, 
+ Florian Fainelli <f.fainelli@gmail.com>, Frank Li <Frank.Li@kernel.org>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+In-Reply-To: <ac17f1db-e8db-41d7-922b-6cb32c7096ec@web.de>
+References: <ac17f1db-e8db-41d7-922b-6cb32c7096ec@web.de>
+Subject: Re: [PATCH v2] power: reset: at91: Use devm_clk_get_enabled() in
+ three probe functions
+Message-Id: <179650190868.266375.5596099422710117334.b4-ty@b4>
 Date: Sat, 05 Dec 2026 21:18:28 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
@@ -52,26 +59,25 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.16.0
 
 
-On Fri, 27 Nov 2026 15:52:12 +0100, Emanuele Ghidoli wrote:
-> When the power-off or restart command cannot be sent to the embedded
-> controller, the handlers return NOTIFY_BAD. NOTIFY_BAD includes
-> NOTIFY_STOP_MASK, so the sys-off notifier chain stops and lower priority
-> handlers are never called. The system then halts instead of powering off
-> or restarting.
+On Wed, 25 Nov 2026 11:36:12 +0100, Markus Elfring wrote:
+> * Reuse existing functionality from devm_clk_get_enabled() instead of
+>   keeping duplicate source code.
 > 
-> Fix this by returning NOTIFY_DONE in the error path too, so the next
-> handler can take over.
+> * Delete a clk_disable_unprepare() call on error handling paths
+>   and in the implementation of three remove functions.
+> 
+> * Omit the label “clk_disable”.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] power: reset: tdx-ec-poweroff: fix return value on command failure
-      commit: 3af5d3a4e5708b95c5fcad4f8d40f4f639d60e0e
+[1/1] power: reset: at91: Use devm_clk_get_enabled() in three probe functions
+      commit: 5b631acaccd3de1a9250f9bef44d3ae92161b4e1
 
 Best regards,
 -- 
