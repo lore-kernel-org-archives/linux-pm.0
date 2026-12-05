@@ -1,106 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796449111;
-	b=U9X0i/f7yaRTs7PyAtcBIKLg/aRwW0WSjrA501WAF9Fzwhzq4+iKv66h6F26v8+xpesB
-	 +PNs8OhLihSkMGbDnn7UZC0KoMplO/H3eSdNE4CzooPqP9nb884joC+0pTAl+fAxfyQvg
-	 bvteQkck6PPhqSlBTqmS6YpCem8Rj+HPVsup9RVAarpMAEQt1xVTxb3htQueALqSDVsLp
-	 gVqEs77OWwtvlb3GXuGNjVkyYhAWLpg/BVq6qNwvYQvA8mW3qemsAepJOWxmmi4dpiG0v
-	 NrBf11lix+jWYbSRjBpxAE0ZmwoacsF6hZ3kQF8kha32sHy36oTs/ebWDmgvaF79/mw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796449111;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796459727;
+	b=4nijp/I0hQNOVTRoBYb/KlZo2i3t3yLFcJqRj5woazalqNsNyR+TwSlTVlPbqmlV8SNU
+	 +flsbQVXFX3cpexeQUWQyK1MvCeVuOvZdZnqsUdUDjMjUfssNb50iToVYRKyPwT/mD6Pc
+	 aZNxouqQfCirgIWK/tGEHr1urNlPly3/3j/iZ0NGZM3jTRh6Km9dBE7imo5B15pLWNxqc
+	 AJQAli90HjZtar38tpYUOjNwPDglupaerGhXhM8GoPisVUZVgQzqGMXgWic8CYWUjuv7A
+	 a3cnRIjkM8zJzWoCU+C02ONdXZyhtsfCSflB/BBCIgB1FC2Jx5naIFoxRteJHbc8eJg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796459727;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=GgCFkoQHq6oTF2lq+SbrOOSFPOeYXMwNrtpYxQf6e4E=;
-	b=ezR2p3QaALMVvgRuUwP2ahByNJ6sQyP2VEABmc03IdSmLsg6fef8awMU2pHpdv5I2AXo
-	 r40NjBfQKghBE6smTiP7QobkX3sYDLRkz2870tDMe+OkBwFvK8HsWRJ8VIltOuZ0YpMFu
-	 BL7/oP5ea7OYP8rnIasYQzR5afbBTfmw8ScLlT17cvD0JxBXrZXlvhGk5wnbJgN6Xbfh0
-	 I+pHNSuNJDl9cP2ND1sBq5JZbUalJZVBOnR8yRkA0ph50AcOa+Q8JfIZa3a9r1N3rK5jx
-	 bTry5Gf6Elk3aoVJz9bZEc1+4T4A8TXryAR54s86CIMCCR2y1NGVkZnOUcXTwGcGjOA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=MOFDqfQgJyKFA+ikATXpPt8Zwpw+KZwQ9FduYE26S64=;
+	b=emWrIx/8KNLWI6/ljbP+cp31yQgprKpS9yf/qL7A20I1YqqykepmP/71ATymr0a9vPwx
+	 JeNW4I7l6vbA0deieKZQ10iSkYh5Ycnk4sQNcii2zfklY1AmvaMvPoXArPUWCUQGrXENB
+	 rQji0zQDp1yTVM4IHhbugvsEnVOs/EO3Dzv9+oBjQ5tJAFKtp8IzidmOctHEvxPlyQO4o
+	 nSUZ2yd/iVPWYwJyb9aGVZChHUxMHGLyLMnMdanhIidVgnY60VhQ9cxCe9an1ypb3YALb
+	 xd6ji8Dd10T6daBvhgvwO7K9VhUeaIozBEzsjeupHEa6qZdqODCAu39f6nlcqcpkuYA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ibL1+YjH;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s+1IjAdP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8895606A32D
-	for <linux-pm@vger.kernel.org>; Sat,  5 Dec 2026 05:38:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8895606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB128606A32F
+	for <linux-pm@vger.kernel.org>; Sat,  5 Dec 2026 08:35:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB128606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ibL1+YjH
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-15ea896ddc8so2199624c88.0
-        for <linux-pm@vger.kernel.org>; Fri, 04 Dec 2026 21:38:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s+1IjAdP
+Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b4ea3c5afaso12336297b3.1
+        for <linux-pm@vger.kernel.org>; Sat, 05 Dec 2026 00:35:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796459726; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bQE8o2fdBRQU8HrKvJb38Swg+QnSFNEO8o94dnS9zI8nY61AdMTgOz4Rwb7Arz+a1h
+         YRhrWt59aAbSdz4IlWb/2LKLGhdp4odMYXqcrduPzjGGl68GY2K5FGpMA1RWVwiaZbVN
+         drxgNPO1jwhaEcmfs5yr4mEyzCN+csPn6Sni0yBBYmfxo1onSktfEnPwP7gh9gOvRR5u
+         C+yTPsphphuG5aoo3Fnpj00aiwfJq4OnZy4PRV/t+WAKNuC0rUe0j+EbU9RsvQgWqRNn
+         aFR3HvSGlNkrByTnjTRS61OQ/6F/lXWl/XqSlVrSEKdqYqEDQEFjdXgN1xE7wbDH/rd1
+         5AHg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=MOFDqfQgJyKFA+ikATXpPt8Zwpw+KZwQ9FduYE26S64=;
+        fh=7n49qOt9bOQo/10o3y7rEQbZE3tD8H3gxyWPvnCU6Hk=;
+        b=ipD7oDNHfI9uIvqXV/eeE4ETTLGFyommprIV9XdNlyjWc5VZR3YMg/WPnWsn6eeS9W
+         TRaPAl+M4xuzUYL1Plmoat3juowgYXkPe4PiXsfD1AI0aDoj3mYm1mPypqmOl4H6DXJm
+         2b75dncEs6KdJ91XdY1yKq8/gCoTQVGxmPEji1BxY30xRhEqEbjRI5kXkLEzeFneOIfD
+         UtxyuOQUVUUdBkwWR0Ns0xj/8pkM8n+bi6nhp1r6VIpjISfgnu8Hr5GfK6LfL8R5N11B
+         JiQkQRr525LlgrF/JMC6kktX2Rgcyd8uxpkx1F2c+PtH0Su2eCqqIA0HxwvxwdIoeG9z
+         8+kQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796449110; x=1797053910; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GgCFkoQHq6oTF2lq+SbrOOSFPOeYXMwNrtpYxQf6e4E=;
-        b=ibL1+YjHN3z7xGkolNHOdSptrevHJkb0+pU0SE3yMj8dN1HfK3StdKWmuQ8csfk5OG
-         GlfHOKkF90eRASzPoD8OEtBS7oy1RJUcLO2baKqsQpf2VKqv7zbU9XufV+jwxQ+3/6kc
-         VWMKqNPMt0IS1Ljz/WhSSMGJYbdV0koes1qXivRR0Lxztnr/4C3jdxxMEa0LlkS0LZNt
-         lLrAZDwgCCvSAcX6XTra+ate4SK1KS7pF0VBMWILvwpJ+eUWSfV7oKtRlM8w5mWwLKp7
-         dmP8HmJA48DE+v6jbADOvfCR4+yDF9a44dbV8GilD12gh/s92ikgbi/9Q7ad4YB93YMC
-         gM6A==
+        d=gmail.com; s=20260707; t=1796459725; x=1797064525; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MOFDqfQgJyKFA+ikATXpPt8Zwpw+KZwQ9FduYE26S64=;
+        b=s+1IjAdPU1kNHyyAu/kT2sz1wwiIv+dRbNqd4kSwemFXRQM8ep0heCU6HqCMaVlnPi
+         0/78sPeD0YupuGdbIg7gLf0EDX/NElT3dhTu+z8VntPA0rKCqwMV3Vadr9LR39Q6eITQ
+         fV37IxL7ttLFwp+yxLNqkxymi+X/SDM5aRQTgB6qXARGHgFD1WGYL/3W7cE6AyMUs8hJ
+         URgrQzwGIbzDnzeQw2AfZSuE3lJeqmCXY25F/UYWXhM/t9Uvr5aadzv2XrST8HudcRXc
+         rc/zt8VgNIBMbAMJYeYDBQDrrCxE3uio2MeETxD+7v9LvO8R3YiLCP2nYSkpSsRma0zo
+         klRg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796449110; x=1797053910;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796459726; x=1797064526;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GgCFkoQHq6oTF2lq+SbrOOSFPOeYXMwNrtpYxQf6e4E=;
-        b=x4/okSq/NWtICM1h+a3GFKnIYq9UvpYon8Bi/lJgKoLB1sStjRTi3tR/DhToqyoF52
-         H1e+GWzcKXOTNj08TLnA2TcowwFShcOy6tfxzJqyObl0BOVhvXQogoGRzEJSUtQU0lvP
-         pKwFHxI34YCvxTYvtlLiMaFHeEj+WQREdEtMo553CtZLZyp3lErtpZoSbTSGekxW547B
-         TfCGw5Pd2RszWlzfm5c/X1i98rYCOh/w4gbpArVgmmzxe35pUgOkPdO6oMwI2qpWkhM1
-         V0uBd66JLMfqzX9Gt0PbuyQPsy0+MayLxgyOG4sFYTuQ2UAIfqqM6yd0xXDwixoFIwW3
-         XawA==
-X-Forwarded-Encrypted: i=1; AL+hErFRUtSzgUWj+nm+o3udpvAtFggvdKKXnOiWUzR2CrDCAmSmtzuF087HXC0YG7786/CSuGSAGWtugw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uETjn20uyPqSPid1tFNheTFRTOK5t2iwRw5vVmJQ7Dq37APOUg3
-	O4UfHRqWxcYwJNwg2CdH2H666mazStPRG3mNvkbgnVuRSsMvrIvW9vmX
-X-Gm-Gg: AZFdTZc29wn0t6QO5YJGkIqth59MVSUr1VyC0/OXpYdCiQnKbLpJBHtRSEixnEysuRb
-	Kuvq5CAdWLcZsztKE8Sk6IWPIe28kLZBxLAcliM5k1h4HaSLnDRT5Xqf6pHx2y7gpd4fLA0JvO4
-	i9PnsBRKFiF6VP5DqnaagQfFSDPEuB47pVqdIZydhTmfwQBenuptazGbrfUMclmdFiU6kzzJvlI
-	e27gNUPyBISDnQoZNgnx6K3LvpMADQPG4aRyhR1iNpKAWU77ekoxPupqq239UZR409CkOIACl09
-	0IHguBpCrItEH9lCDO8D6wW8WoX0KFsnAP2l4h5MAD4YfmlAssU5eGOBcIj2OVSFtp+1o0LG4ai
-	3L6uCn4sPqEy/Wn/AJf/9pM5hTWe4Swrj6uv2baFgqA9TtqCFun00+ZF+RsvKiQsqOvz2/pRa9X
-	q0hb3qT63tICDKMfRyMjdVD453aPKoV8lmz0Idthd8Qa1D28MmJtpuU1ugUDzGXwpuQ72iMFuEi
-	dUFwdqraJLyUZybPhXikJft8ryFy4MLJueXRBvxdgsp31IEaewRNuIZff6af5qP5c0P+1qKkTTq
-	omXPQQ39K8ZhY+2wOqkCQ6xQr3nndPv8n6K86s60aoZxn2VkRj9Nlnryeb7AEX8tH2maOGOS990
-	qQsoJYM1XbExBdwvrZxLd5n8=
-X-Received: by 2002:a05:693c:2214:20b0:387:44b1:3b3b with SMTP id 5a478bee46e88-387521ec52dmr4177719eec.42.1796449109821;
-        Fri, 04 Dec 2026 21:38:29 -0800 (PST)
-Received: from [127.0.1.1] ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752204591sm16629675eec.21.2026.12.04.21.38.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 21:38:29 -0800 (PST)
-From: Yaohan Li <shunsheng1218@gmail.com>
-To: Niklas =?utf-8?q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
- Lee Jones <lee@kernel.org>
-Cc: Rafael J. Wysocki <rafael@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>,
- Geert Uytterhoeven <geert+renesas@glider.be>,
- Magnus Damm <magnus.damm@gmail.com>,
- Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
- linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 06/10] thermal/drivers/rcar: Free IRQs before cancelling
- delayed work on remove
-In-Reply-To: <20261204171528.GA3999746@ragnatech.se>
-References: <20261203195529.3063246-1-lee@kernel.org>
- <20261203195529.3063246-7-lee@kernel.org>
- <20261204171528.GA3999746@ragnatech.se>
-Date: Sat, 05 Dec 2026 13:38:24 +0800
-Message-ID: <179644910405.2811168.2333848709570991116@gmail.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+        bh=MOFDqfQgJyKFA+ikATXpPt8Zwpw+KZwQ9FduYE26S64=;
+        b=hNMHMal2w960jWckOzSUaW2exgvWsAQjYaaC1ReQm0j41kSxrkhU4ZPJfx8dDF4pfk
+         pWRK6Z6G7rLTy8b7aQslbEs8m2SvCYh+sdfso/K7kJ5DvhiQIZ5xy+XpWXDvHeoZTKWf
+         k+0MWjVywAjKO+v6kIK1rXSA3uf0a6V04FTwDaiiFHX3pj3UFt4ZHL7fq8LQIGsoV0FS
+         GmFuA+wUhBwGGaiIVurZ4XAOGent4La17p+y86/JPfQWtAkgN/9mAi8ttPHE74rhQb9o
+         N3EG+G2bsd22stVJhvxth7Nekv4GNcCFVvzAN0dwJS7Spc1Y/T3lnU2lwdC/7mxLALYE
+         fw3g==
+X-Forwarded-Encrypted: i=1; AL+hErGP1p8+ylMnqrc90HH0391YppPNg0Bt/HbqDE6ivAOWqFkhE0atP4TiDkk80kPSVo+fczne2l2a4w==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGySrgEzA5Ni1gW5CHlV9e7NB6DmR82PBAHJiONIhqadR+9MCT1
+	dUepTGn8+Nd48mHwjZF/EQrINubq1PrrPd2HDYn0fBiGMS+hEXoFNKT/iRYXkJF6JUeWfKMSCP5
+	eD/uoRbBg+fiUVt+I66bX54jqGyt5FlQ=
+X-Gm-Gg: AZFdTZeAgH8tblZpyafeunsKcjGiYpdwoZfU4wP8vuDbzO/KBezncMbSzj8OH5WZsTs
+	FT6a7BBljiv3t6pPElGxLST+6TnS/rWz4lF+fgEHpY+/2Ff3pI7cw6SXl+QiyMTIyZ51greDSs/
+	lZKm35uD1fasJj2HV5sxYWBsFgpSpoxOO+SSQs5qebu78pYImz5m15BPn8G+lwCpMVy3jjiT7HR
+	yG4qwKwJJVn3YW62PianCsGdEv637uKekduzjpwRYfCcc5XeFAAT38FdqMQpQMDSohXC1n4X4DG
+	us3wsgXtUJrVq28VhqFkCrjffK+tarhnp0igYgQpY++0vzF4Y13j+wqDAOP0CAfcLTO6Y+en8R5
+	tTbAPwlBgYX9JsJ/dimZiFwQ67KDXi1RTMZiFPw6BOje3ozhGtPu16QyiBw==
+X-Received: by 2002:a05:690c:9c01:b0:8b4:da1a:8f6f with SMTP id
+ 00721157ae682-8b660d36a0fmr17774117b3.39.1796459725606; Sat, 05 Dec 2026
+ 00:35:25 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -110,34 +104,75 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261120181620.12648-1-sumeet4linux@gmail.com>
+In-Reply-To: <20261120181620.12648-1-sumeet4linux@gmail.com>
+From: Sumeet Pawnikar <sumeet4linux@gmail.com>
+Date: Sat, 5 Dec 2026 14:05:13 +0530
+X-Gm-Features: Aa3M54p4I6ooEyBh9YsRZf39rGH_rJBCQMD474PiLjgg7YGQtoicEuG4XFPOb_s
+Message-ID: <CAJ9orWRRs7DFk7dKkYoJAzGJpoP2S2ofYZedW+XT882N1QKoHg@mail.gmail.com>
+Subject: Re: [PATCH] thermal/debugfs: Fix truncated cooling state transitions
+To: rafael@kernel.org, daniel.lezcano@kernel.org, rui.zhang@intel.com
+Cc: lukasz.luba@arm.com, linux-pm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Niklas, Lee,
+Gentle ping for review.
 
-Thanks for looping me in.
 
-disable_delayed_work_sync() prevents further queuing of priv->work and
-drains a running instance, but it does not unregister or synchronize
-with rcar_thermal_irq().
-
-Since the IRQ is shared, the handler can still be invoked by another
-device even after this device's interrupt sources have been masked.  It
-still accesses common->base and walks common->head.
-
-Also, devm_request_irq() runs before the per-sensor priv allocations, so
-leaving IRQ teardown to devres can allow those objects to be freed while
-the handler is still registered.
-
-I therefore agree that the IRQs need to be explicitly released before
-the sensor state is freed.
-
-One small ordering detail in the current patch: an in-flight
-rcar_thermal_work() can call rcar_thermal_irq_enable() between the first
-rcar_thermal_irq_disable() and cancel_delayed_work_sync(), which can
-leave a brief window after devm_free_irq() where the hardware interrupt
-source is re-enabled until the second rcar_thermal_irq_disable().  I
-don't have R-Car Gen2 hardware to check whether that matters in
-practice, so I won't send a competing revision while Lee's patch is
-being reviewed.
-
-Thanks,
-Yaohan
+On Fri, Nov 20, 2026 at 11:46=E2=80=AFPM Sumeet Pawnikar <sumeet4linux@gmai=
+l.com> wrote:
+>
+> cdev_tt_seq_show() can truncate cooling device transition labels
+> in the trans_table debugfs output. The largest packed label,
+> "65535->65535" needs 13 bytes including the terminator. A W=3D1
+> build exposes this problem as a format-truncation error.
+>
+> The buffer was sized for an assumed maximum cooling state of 1024,
+> but the transition identifier reserves 16 bits for each state and
+> does not enforce that assumption. The signed identifier was also
+> shifted directly, which can sign-extend the upper state when bit
+> number 31 is set.
+>
+> Decode the packed identifier through a u32 and size the buffer
+> from the largest representable transition string. This prevents
+> truncation and prints both state fields as unsigned values.
+>
+> Issue reproduced and verified with a W=3D1 build.
+>
+> Fixes: 755113d76786 ("thermal/debugfs: Add thermal cooling device debugfs=
+ information")
+>
+> Signed-off-by: Sumeet Pawnikar <sumeet4linux@gmail.com>
+> ---
+>  drivers/thermal/thermal_debugfs.c | 11 ++++-------
+>  1 file changed, 4 insertions(+), 7 deletions(-)
+>
+> diff --git a/drivers/thermal/thermal_debugfs.c b/drivers/thermal/thermal_=
+debugfs.c
+> index da02d8f179b0..107569d12965 100644
+> --- a/drivers/thermal/thermal_debugfs.c
+> +++ b/drivers/thermal/thermal_debugfs.c
+> @@ -322,14 +322,11 @@ static int cdev_tt_seq_show(struct seq_file *s, voi=
+d *v)
+>                 seq_puts(s, "Transition\tOccurrences\n");
+>
+>         list_for_each_entry(entry, &transitions[i], node) {
+> -               /*
+> -                * Assuming maximum cdev states is 1024, the longer
+> -                * string for a transition would be "1024->1024\0"
+> -                */
+> -               char buffer[11];
+> +               u32 transition =3D entry->id;
+> +               char buffer[sizeof("65535->65535")];
+>
+> -               snprintf(buffer, ARRAY_SIZE(buffer), "%d->%d",
+> -                        entry->id >> 16, entry->id & 0xFFFF);
+> +               snprintf(buffer, sizeof(buffer), "%u->%u",
+> +                        transition >> 16, transition & 0xffff);
+>
+>                 seq_printf(s, "%-10s\t%-10llu\n", buffer, entry->count);
+>         }
+> --
+> 2.53.0
+>
