@@ -1,48 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796494190;
-	b=V9Rl1v1r0HOiz2Fh80kwyNQlAVAMIvCNsQdYIfmmr3ZfEUzYQgIqwAicn1QNoplhOVQU
-	 ZNZ+GiuT7zhSDMbjGEKM8O1X8SkjuEODBRNdAyypmb6gTNN7pPqNKVFFU3dj43iXol+KM
-	 AanOamDB26r5xL25RJ1mENnERPJpK1kq7/NOJE7FRJeEbLjGoMDQFCrkBfEJMaxo5YLug
-	 77XVIqoXN5HmiEOM5w45hNjkLXWeL9GhYEqHylDrOCVFfkDa4qTsuDBX3Gre+oq84VpmD
-	 +3Vxt5OpVbhNQE9XekIY/Zznbk4fhGMRR/Q/si5/BMSGiDhGUk3MDk/2tYiZytv+sNQ==
+	b=VvTc8APPYo1qCy+dhGtRJp2t3infScqW8PtcmOOIj01g2UP2Ulpnh8Utem3RIPjCz9s1
+	 95QkqPNeXVWiC5ExXUxYBu1IAOJPLv1JGD72jc4kWIcxVdeazB8k+NqO8JqIAhOFd6OGh
+	 9O6Pc7kUpZstr7eELhKoWBSu4dWwj8VnMYK8XCLMbaj2TcpaXxGQ/ulAFQsModyBtj8xe
+	 ng4hVzcF1vgTxACDJ85SElYe6pXJ8YpQ+XNiqSC9EJaWV656U+sV599N1hEdZNicCAqYq
+	 caq3w1xZqNifA1rTfTZld3Qmloj5F3l9dGWO7bgxUkRFfG7eQpKaHVRzUHQMz23vc4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796494190;
 	h=Received:Received:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=8ymEc9WFQZuKXTeTGgWlkYd55XftlYa8zAl2iCU22n0=;
-	b=gWk3lL8NciFKgx/Imnvhod3i0sopgnJAiR9InV+FZElPyX1PT6A4v6cI3Xim2MVeUuh0
-	 3SXPRefxoBCXRbYwi9gtSSLNaQOJsaozcu831CsxqrBc56GJDf5S8+UdU7pYQMcKvE/tl
-	 gHpRbk+6MCPUo9EbgwA6NGMr76vSGWWo/fwaSKzqXqksduGfy2Ho2fzE1ncciojb6ymBi
-	 mj4FD+nECqrvi7F8zYXM7lyleQVep0BNT5YW77Y57h72AliI/bDgOvfdMW8Dvc4et0vIs
-	 idcIYu2eXIsPb8pl0m21xX9BDT6FInCxoPeI+aVvkQoVQ0pHMwjehQg1TUA670fSovQ==
+	bh=1A0WwMMCBEvqr0k9sM4Z0hyGo+NVdxm5i38/B4h0M3o=;
+	b=Ntj2pGaekM4lOarI6C9X7KvDiiY6FIIxzoBdlLOLLcFDr/MByUnDvmdN84koeHZvIQhq
+	 oD4j+9J1jGrGSOTZsTajM/CPotcVrRNxaNB6F9Ue16asUpx2w552aq68uyvEllRNzqB58
+	 ZPzKcEbWgu1ydZtOnuUrQZ+eH+GFf4bY8NEnnZ2OuMLDhWq8sQtjAvsYUM8ye7QH/1Cue
+	 cSRY6U0+TmrD6qjvx5TIjxq/TGkhcUjkVMS/T9Bg99ytZyKJqQJqLR9MKLZtKpBKuZ96A
+	 0rdCAAJJqLPUFeQ8gD4oT6GqeZ0j2NLmCjCC51tpU7CJisa7PZrkP9WCtwkwD9aBk4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCDB7606A31F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCE41606A322;
 	Sat,  5 Dec 2026 18:09:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ED311F00A07;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 484B61F00936;
 	Sat,  5 Dec 2026 18:09:50 +0000 (UTC)
 Received: by venus (Postfix, from userid 1000)
-	id 9A76718205E; Sat, 05 Dec 2026 19:09:48 +0100 (CET)
+	id A0D4F18205F; Sat, 05 Dec 2026 19:09:48 +0100 (CET)
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 To: Sebastian Reichel <sre@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- =?utf-8?q?Alexandru_Andrie=C8=99?= <alex.andries.aa@gmail.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- linux-pm@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261119-upstream-qcom-battmgr-fixes-v1-v1-0-ca83700c08c1@gmail.com>
-References: <20261119-upstream-qcom-battmgr-fixes-v1-v1-0-ca83700c08c1@gmail.com>
-Subject: Re: (subset) [PATCH 0/3] power: supply: qcom_battmgr: fix
- SM8350/SM8550 units, acks, and negative temp
-Message-Id: <179649418861.224255.8535524055285202851.b4-ty@b4>
+ Jerome Berclaz <jerome.berclaz@proton.me>
+Cc: linux-pm@vger.kernel.org, linux-tegra@vger.kernel.org, 
+ Svyatoslav Ryhel <clamor95@gmail.com>, 
+ =?utf-8?q?Jonas_Schw=C3=B6bel?= <jonasschwoebel@yahoo.de>, 
+ Jethro Bull <jethrob@hotmail.com>
+In-Reply-To: <20261123-surface-rt-ec-charge-behaviour-v1-1-26b33fdbcd06@proton.me>
+References: <20261123-surface-rt-ec-charge-behaviour-v1-1-26b33fdbcd06@proton.me>
+Subject: Re: [PATCH] power: supply: surface-rt-ec: add charge_behaviour and
+ report "Not charging"
+Message-Id: <179649418864.224255.2069697850496962070.b4-ty@b4>
 Date: Sat, 05 Dec 2026 19:09:48 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
@@ -54,31 +52,25 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.16.0
 
 
-On Thu, 19 Nov 2026 00:16:49 +0100, Alexandru Andrieș wrote:
-> Fix three issues in qcom_battmgr encountered while bringing up PMIC GLINK
-> battery reporting on a Xiaomi MIX 4 (xiaomi-odin, SM8350):
-> 
-> 1. Set battmgr->unit to QCOM_BATTMGR_UNIT_mAh on SM8350 and SM8550 so
->    charge_full and charge_full_design stop returning -ENODATA.
-> 2. Complete &battmgr->ack on invalid payload length errors in both
->    callbacks so callers receive -ENODATA immediately instead of stalling
->    for 1s with -ETIMEDOUT and aborting power_supply_uevent().
-> 3. Change status.temperature and qcom_battmgr_sc8280xp_convert_temp() to
->    int and cast SM8350 BATT_TEMP values to s32 before dividing by 10 so
->    sub-zero temperatures do not wrap into large positive values.
+On Mon, 23 Nov 2026 19:19:50 -0800, Jerome Berclaz wrote:
+> The Surface RT's Windows firmware has a "Battery Thermal Limit" _DSM
+> (4c2067e3-887d-475c-9720-4af1d3ed602e) on its battery device. Function 1
+> takes a value from 0 to 100, which Microsoft documents as the percentage
+> of the maximum charge rate, with 0 meaning that charging is stopped. The
+> firmware writes it with an SMBus byte write to EC register 0x00 when the
+> EC firmware major version (register 0x04) is 10 or later, and to
+> register 0x0d otherwise.
 > 
 > [...]
 
 Applied, thanks!
 
-[2/3] power: supply: qcom_battmgr: complete ack on callback payload errors
-      commit: cfbb37e60332cc8e47f13f0c63de4c0243874540
-[3/3] power: supply: qcom_battmgr: fix negative temperature values
-      commit: 1deea85dbbee9604bb17297178832399c43530b8
+[1/1] power: supply: surface-rt-ec: add charge_behaviour and report "Not charging"
+      commit: 762c882e7f8323952759bdc57513b70259f65190
 
 Best regards,
 -- 
