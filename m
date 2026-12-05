@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796511445;
-	b=opZJResmmkUJ3dqjr+IqffqTPyrIAoRivt0Ik96iD69RICMYaiQTdjyPNVs5RMD5HJRL
-	 6d/Lt9BXuGZq51y1dlCcRVmYUci3guRYqzmKOSnsB4W1vG1SZPYr7ExJEU4r42pL2s1RN
-	 wo8T6ExsiUwkgWiXngZZZmj8n9fEnRLQ6yJyg9TIp9efYLtCm0AwB7jv00IxLY5O+S553
-	 FkbxrJrsiKfkT7gGo4IOpbXRFl5HfGAADOz4KLUssBoQUNlK5opctjpwW9VRqseylY5+V
-	 nN8QhwwjtbmdElzAjx99KyAXRQSxyqF6npIfMyACHdKv7fcfPMYnwKlALUU2rR0Anuw==
+	t=1796511475;
+	b=3UmJyX65BHZDCjW1y8Liohb4B5KBzgnpcCZQOUnXwP1/a8y1LjSVw9E9R7RKe7ujYY4f
+	 0ZN2dorPMt3i4k6rscWJ5FHqz22qJme7Teyk49yykQggj6hETqeYPQbg21a5b1vl9Qb8z
+	 NYcJvHvVGcWqLESef5YtXccuxSyvg4ecJHHMJTzB6+vfmZuYC8QohgtVy8bqD9+jNwDrL
+	 c9CsWOH3UBDTafF0N2HUwGde3Uqdr43Yc+rBZegpityuxJ5hNUNiwdb3S2HZ7hjYArxtn
+	 QpZxL1sTlXyckxWuSeFsU/+hTp5aweRzL10M+n56WhtL8xWH4/gCsCL+WpzdRdkInLw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796511445;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796511475;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
 	 X-ZohoMailClient;
-	bh=BUg30E+InyeGjqtibw7YeLczml55kawxzUXiiw5tryc=;
-	b=qvTpYbNLSR+vh2aYvB4kKLYlEc04kwlx5jJUPd9Ye9c2N/XZncT27uja2ejTC4o0ExTj
-	 arlL0IpY4OAlZUrGxEDEyeb4pH803sWSWMHa0vP4ixMHl6Y35r+QUrGAiOg9TMuUBjsFS
-	 veAc7s7jWW91NUvufzV7OCKr16bvI2FDnb4Wqcr7Kwd8W5nUDeWOL2WDodxlqsQ0yx580
-	 xD+lqylKjkA4UHHECH3kx6/7vOdngVnt2DKONqA3GBDYUZgcXB3lNEE9rTl59kO7xX9+L
-	 +9fXL7iu6z1vVx4Mfpw0rRjPWPS4pSAT1HGRoknO4/MXs/FVBBzxu3PoJo9IbTQxGvw==
+	bh=3CIRaGjb5a0wkjYlsFwGCsVysxMfpwU7lgneBywDLNU=;
+	b=AA8f743HM/8ylJyO2ndYrPkJn/3ZTlHr6+Lsr5fAGSAH5pt+DHsmMtiJ1Q9rNIf4Kph7
+	 0/QTaeC527xEGQ84XfdnnkeYn+xkvN6Jrw+2mb37TE0kb5AX89rCpAlqVHnhm/Gk3BLCH
+	 mNRukwXD15P4q65ug2iqt74TplafpUdJW3xpKamNgnG5C9kdaEcdS0ck1fQBSHNSE99XT
+	 sLS6gtjmhPn/OCNzAz9z0DbEQX6Tmc2IPlocjQ4iXBRRUorKzkFsJisQtIDelmGKgRne6
+	 C6MjpK6r0bypSIpVyN+LsNCemp6M2tkhdgWMPYiB5oLnKq7lQ6qipkHkNpMkXDKHBfQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ZIp9RJ8J;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b="MMcq0I/d";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
 Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08FBF606A322
-	for <linux-pm@vger.kernel.org>; Sat,  5 Dec 2026 22:57:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08FBF606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4BB1606A31F
+	for <linux-pm@vger.kernel.org>; Sat,  5 Dec 2026 22:57:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4BB1606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ZIp9RJ8J
-ARC-Seal: i=1; a=rsa-sha256; t=1796511404; cv=none; 
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=MMcq0I/d
+ARC-Seal: i=1; a=rsa-sha256; t=1796511438; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=fN5JgVH4a/xKnzmRhrbkcN2ncftFJ5HmMpwfUvuFRcnuksVXvEFkfJyCxn4Fn79pJGcVqPrhJdRyocqBl6st8jt0SU2GxcGjmii9F6sODvYnqcBoaiqsIItVO47gVC1wIJLL/DXke74B1a4/X7X0SA1XixxEJ4GU1cpe3fA5+pg=
+	b=XJQsSFppoHD1QF2SASmIRWAPV68Dd18IWcrzTBdyoZ2ELElwwlGVLfKWx1stEw3UlQIXp1KTOJPUYmeSJSjpElWi0cAxYF8COlRx68yV28K4Svy3AU/INPYepRqMg2al150gnvXtM0cmjMpxC2Gh5K7r8VzYjgZe3ZZgkg4OoGY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796511404; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=BUg30E+InyeGjqtibw7YeLczml55kawxzUXiiw5tryc=; 
-	b=nZxzogmaFxIYAhqMH8Pjz3MCTy4hjaEwTqJRXE4KwjZdtKCeX1eNa0cBqphkpIPTbLyeJOlOpk7ihTQSaO/sNl7yPzGNClivY3O0uu1AsBcFzO+PnjT1sIQOKQBnfNlgiqt/aQTJoidjiWmvDWRbGsmRMb6FYfC2httCJM/dwwY=
+	t=1796511438; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=3CIRaGjb5a0wkjYlsFwGCsVysxMfpwU7lgneBywDLNU=; 
+	b=KMvRCGzOIyvCMyJPl17pUA5PEo4ZRGM9PplKKRWyOojU+bSAiqqFpt4X6yiCaCELWrqWtrkkV8lOX35S0v0DCRHpbf+YZ6hqTjG/zqt29GIoX4NueQF34zcI7FH4o+uYNoD7Gdnlh3AlDWiFIrhKC8FvllHkRkS8Pp3yUac5wUc=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=collabora.com;
 	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
 	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=ZIp9RJ8J+TzworvvW2TeIYtcKeeBvJMWQEsOURgemqxsNBUu/n7CT3+OCNCbo0L97E7I7o8BOxx1274A45Buzm9I9bU9U04/Y71y54bnQLWMn41y4Gw7r7aOtJqgQm2/ufCUPyXlzzn/K47oosF94ckuEgn2HX0nIewfumB1hwQ=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=BUg30E+InyeGjqtibw7YeLczml55kawxzUXiiw5tryc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796511403012336.58767852721166;
-	Sat, 5 Dec 2026 14:56:43 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=MMcq0I/dHd/xFEm97NTFd+hV6vS8KrergqkvxT/jaqFkiH1Ue1r56JCtfAN3zraQnfsX7i8qrAfSRwn0nsE7yxIMcIF0k/aI26Ra4EFNmXnR7luXf0t8aKI+x2IjUysc2gl4rRy1rbcGilYzeijokj66/OdzB25z+/FYQxatn4M=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=3CIRaGjb5a0wkjYlsFwGCsVysxMfpwU7lgneBywDLNU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 17965114374791015.0501038508891;
+	Sat, 5 Dec 2026 14:57:17 -0800 (PST)
 Received: by venus (Postfix, from userid 1000)
-	id A3DFB18205E; Sat, 05 Dec 2026 23:56:39 +0100 (CET)
-Date: Sat, 5 Dec 2026 23:56:39 +0100
+	id 177ED18205E; Sat, 05 Dec 2026 23:57:14 +0100 (CET)
+Date: Sat, 5 Dec 2026 23:57:14 +0100
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
 To: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 Cc: nikita.shubin@maquefel.me, arnd@arndb.de, vkoul@kernel.org, 
 	linux@roeck-us.net, alexandre.belloni@bootlin.com, fkan@apm.com, 
 	linux-pm@vger.kernel.org, liguangshuo@mail.sdu.edu.cn
-Subject: Re: [PATCH 2/4] power: reset: hisi: Unregister the restart handler
- on unbind
-Message-ID: <axSWHZzwVZnNAvQq@venus>
+Subject: Re: [PATCH 1/4] power: reset: ep93xx: Unregister the restart handler
+ on removal
+Message-ID: <axSWq2R_d3_9djAg@venus>
 References: <20261129094744.1691778-1-202300460064@mail.sdu.edu.cn>
- <20261129094744.1691778-3-202300460064@mail.sdu.edu.cn>
+ <20261129094744.1691778-2-202300460064@mail.sdu.edu.cn>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -71,171 +71,99 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="b53kj35h2jd5velu"
+	protocol="application/pgp-signature"; boundary="5xsl6bulxekgjku4"
 Content-Disposition: inline
-In-Reply-To: <20261129094744.1691778-3-202300460064@mail.sdu.edu.cn>
+In-Reply-To: <20261129094744.1691778-2-202300460064@mail.sdu.edu.cn>
 X-Zoho-Virus-Status: 1
 X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.487.71
 X-ZohoMailClient: External
 
 
---b53kj35h2jd5velu
+--5xsl6bulxekgjku4
 Content-Type: text/plain; protected-headers=v1; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 2/4] power: reset: hisi: Unregister the restart handler
- on unbind
+Subject: Re: [PATCH 1/4] power: reset: ep93xx: Unregister the restart handler
+ on removal
 MIME-Version: 1.0
 
 Hi,
 
-On Sun, Nov 29, 2026 at 05:47:42PM +0800, Tian Xuechen wrote:
+On Sun, Nov 29, 2026 at 05:47:41PM +0800, Tian Xuechen wrote:
 > From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 >=20
-> Removing the driver leaves its restart handler registered and the
-> register mapping in use. Keep both in per-device data, unregister the
-> handler on removal, then unmap its registers.
+> The restart notifier remains registered after devres releases its
+> driver data. Arrange for the device to unregister the notifier
+> before that storage goes away.
 >=20
 > This issue was found by our static analysis tool under development.
 >=20
-> Fixes: 6724534c79ea ("power/reset: hisi: Register with kernel restart han=
-dler")
+> Fixes: 9fa7cdb4368f ("power: reset: Add a driver for the ep93xx reset")
 > Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 > ---
->  drivers/power/reset/hisi-reboot.c | 46 +++++++++++++++++++++----------
->  1 file changed, 32 insertions(+), 14 deletions(-)
->=20
-> diff --git a/drivers/power/reset/hisi-reboot.c b/drivers/power/reset/hisi=
--reboot.c
-> index 34409340528f..e106e9f0acaf 100644
-> --- a/drivers/power/reset/hisi-reboot.c
-> +++ b/drivers/power/reset/hisi-reboot.c
-> @@ -15,16 +15,22 @@
->  #include <linux/of_address.h>
->  #include <linux/platform_device.h>
->  #include <linux/reboot.h>
-> +#include <linux/slab.h>
-> =20
->  #include <asm/proc-fns.h>
-> =20
-> -static void __iomem *base;
-> -static u32 reboot_offset;
-> +struct hisi_reboot {
-> +	struct notifier_block nb;
-> +	void __iomem *base;
-> +	u32 offset;
-> +};
-> =20
->  static int hisi_restart_handler(struct notifier_block *this,
->  				unsigned long mode, void *cmd)
->  {
-> -	writel_relaxed(0xdeadbeef, base + reboot_offset);
-> +	struct hisi_reboot *reboot =3D container_of(this, struct hisi_reboot, n=
-b);
-> +
-> +	writel_relaxed(0xdeadbeef, reboot->base + reboot->offset);
-> =20
->  	while (1)
->  		cpu_do_idle();
-> @@ -32,38 +38,49 @@ static int hisi_restart_handler(struct notifier_block=
- *this,
->  	return NOTIFY_DONE;
->  }
-> =20
-> -static struct notifier_block hisi_restart_nb =3D {
-> -	.notifier_call =3D hisi_restart_handler,
-> -	.priority =3D 128,
-> -};
-> -
->  static int hisi_reboot_probe(struct platform_device *pdev)
->  {
->  	struct device_node *np =3D pdev->dev.of_node;
-> +	struct hisi_reboot *reboot;
->  	int err;
-> =20
-> -	base =3D of_iomap(np, 0);
-> -	if (!base) {
-> +	reboot =3D devm_kzalloc(&pdev->dev, sizeof(*reboot), GFP_KERNEL);
-> +	if (!reboot)
-> +		return -ENOMEM;
-> +
-> +	reboot->base =3D of_iomap(np, 0);
 
-devm_platform_ioremap_resource()
-
-> +	if (!reboot->base) {
->  		WARN(1, "failed to map base address");
->  		return -ENODEV;
->  	}
-> =20
-> -	if (of_property_read_u32(np, "reboot-offset", &reboot_offset) < 0) {
-> +	if (of_property_read_u32(np, "reboot-offset", &reboot->offset) < 0) {
->  		pr_err("failed to find reboot-offset property\n");
-> -		iounmap(base);
-> +		iounmap(reboot->base);
->  		return -EINVAL;
->  	}
-> =20
-> -	err =3D register_restart_handler(&hisi_restart_nb);
-> +	platform_set_drvdata(pdev, reboot);
-> +	reboot->nb.notifier_call =3D hisi_restart_handler;
-> +	reboot->nb.priority =3D 128;
-> +	err =3D register_restart_handler(&reboot->nb);
-
-devm_register_sys_off_handler()
-
->  	if (err) {
->  		dev_err(&pdev->dev, "cannot register restart handler (err=3D%d)\n",
->  			err);
-> -		iounmap(base);
-> +		iounmap(reboot->base);
->  	}
-> =20
->  	return err;
->  }
-> =20
-> +static void hisi_reboot_remove(struct platform_device *pdev)
-> +{
-> +	struct hisi_reboot *reboot =3D platform_get_drvdata(pdev);
-> +
-> +	unregister_restart_handler(&reboot->nb);
-> +	iounmap(reboot->base);
-> +}
-> +
->  static const struct of_device_id hisi_reboot_of_match[] =3D {
->  	{ .compatible =3D "hisilicon,sysctrl" },
->  	{}
-> @@ -72,6 +89,7 @@ MODULE_DEVICE_TABLE(of, hisi_reboot_of_match);
-> =20
->  static struct platform_driver hisi_reboot_driver =3D {
->  	.probe =3D hisi_reboot_probe,
-> +	.remove =3D hisi_reboot_remove,
->  	.driver =3D {
->  		.name =3D "hisi-reboot",
->  		.of_match_table =3D hisi_reboot_of_match,
+I queued a different fix, which was sent before this one.
 
 Greetings,
 
 -- Sebastian
 
---b53kj35h2jd5velu
+>  drivers/power/reset/ep93xx-restart.c | 8 +++++++-
+>  1 file changed, 7 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/power/reset/ep93xx-restart.c b/drivers/power/reset/e=
+p93xx-restart.c
+> index 46415a3071e7..a65c84e4e5a7 100644
+> --- a/drivers/power/reset/ep93xx-restart.c
+> +++ b/drivers/power/reset/ep93xx-restart.c
+> @@ -41,6 +41,11 @@ static int ep93xx_restart_handle(struct notifier_block=
+ *this,
+>  	return NOTIFY_DONE;
+>  }
+> =20
+> +static void ep93xx_reboot_unregister(void *data)
+> +{
+> +	unregister_restart_handler(data);
+> +}
+> +
+>  static int ep93xx_reboot_probe(struct auxiliary_device *adev,
+>  			       const struct auxiliary_device_id *id)
+>  {
+> @@ -65,7 +70,8 @@ static int ep93xx_reboot_probe(struct auxiliary_device =
+*adev,
+>  	if (err)
+>  		return dev_err_probe(dev, err, "can't register restart notifier\n");
+> =20
+> -	return 0;
+> +	return devm_add_action_or_reset(dev, ep93xx_reboot_unregister,
+> +					&priv->restart_handler);
+>  }
+> =20
+>  static const struct auxiliary_device_id ep93xx_reboot_ids[] =3D {
+>=20
+> --=20
+> 2.43.0
+>=20
+>=20
+
+--5xsl6bulxekgjku4
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsUlqMACgkQ2O7X88g7
-+pozNg/8CWL56G4wydP6Opv2faIMtRHAwTKE6vJjn7FoJAa5jkeIMLMcBcldNVOw
-W0wNeSvggZGg19KWLpGEckyaRDuB7dd7rYUoFyhqfTkGnX00XBGSRbX1ykeg5ChY
-oRxxxm70A/MgK4LgmdDTtjVv2h8cu+fn/VdMqR9s64bCCIkjznuZX+1t+tEbc/oo
-KTHeZi2zNsJY8Cb3hlA5fnDz7HC6PvUt0SzZL7nS2vNnk4IbJXnTZpSfoCaCwEpH
-tcRaw/1XN+r4a73iYmd4vLoNQH9VqWQ9bt6pwMQBXdyqwxP/FfS8ueNwbulU2N35
-duSVJ9cObYAl+JZsoWuxqaRmWCU0RpjP5i+dyHy8b1aqew3mKrMPbePpPyv6wQzV
-M7UZr6jwdx+oRhw31OOxd29eqJf91hWrxUa7nh5ID7v4RjxddbFYJC2RGZaZ7sK8
-zRKeaRw7aadb8uKuI4CnlB17YcAc6bHAM6qcYTRtJb3+0ilc0KWF/aHaZhmAU6I2
-pkIGEKMflaI+E6zf+SUixGlrLVeaF0fjxZUyGPY51CQcCoH1turpZTB/QBhg+8Rd
-JuZ51gw5npCCujBjN1mAsILdl9tzBALS7bYcdRBTQ0IsQZO89qcSWQekZh3HZZiQ
-dpaIP8xpHv9KdbV8WjATIaG6wOjRGHK/TFn7/QmeJaNViVuoofA=
-=0Spc
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsUlskACgkQ2O7X88g7
++ppmcQ//VlSIlYiMHqHZOnjdz9mfNwIL8r6NQOIpO60EDigXrZB2ck7hhPPRgSoK
+e8Kn5KiswX6uPAWJ+yI/BK91LJ23SRocsfhHAFzve8+DOLGG4dlnP6wvE318uU/I
+bXwIqm2Vqvd8TgvG9JzYJYVnOHAXJVqQPAzarkTp8/ORj5QTJXPgkRYlJFB3JAuP
+69hOOMlcJdRIoovfoDhwjdbTjZ3WIw5snxNGUC1oShhSbwkIiH0uRaIO1SzWwXI+
+uS8b9fjohtt0mAkHLG9glI8sD95Ct8KvztHlZ+pRkSFssqmdWO5YNpSrDmKBSGyW
+IibIFiQGRjAZqL5cH6k61oBr8H2q221g0t2TpNI6e8pzd8SzPV3oZjx/pbH341T8
+XDx2o15xkIoeznOkacJKF9xb4YyWoAbr/bw3qPUMpn5V3etM3F+oatDcNlbNpgMn
+A5gRzBh4bKI6bidZXu5hlY+XW29ZUs0Enul4KI5Y/4pmoE1I30ucSz1EJF7Kx+X8
+jpTOs4dWw7+0XhOzCx8jXSkZyr8tzse+6Xd9z9yon9a+9bQKLvbc3Rcr2eztCoEm
+GOxXKcHoxpuuqT/+4t7jYzDiLcg6zDvs8LZ89xvOVtP8X6mtlqcJjMTjQ4tmXGSP
+yg8dEMSuPVZt3/7Qgaj9B3GWVh+4glZzWt3XG+mYrrhBADq2vts=
+=rAG+
 -----END PGP SIGNATURE-----
 
---b53kj35h2jd5velu--
+--5xsl6bulxekgjku4--
