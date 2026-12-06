@@ -1,67 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796523870;
-	b=r0Uht21blApdj5szGdnoTA//7eTaT4E+CHiTwmFXHHt2mhSrenbiOndjeeIs4htdXZFN
-	 LcxR7/++/LeHdwuWRgqBF/+9gMsBHrBooRJuLrrfuzMol6O7WnuCdhZSkxzqnBdZNohdV
-	 BOq+RiaFTdKvrOHisPCebvmIYAf3pDTbbmvt5VlhC9odcVz0GntvVgpnC8nKx0LZ+IA2b
-	 KaWB8CJO26UxlTcAr4EwIjq07hUqUBJRX3eNfKz1qlHKRq/fCrrAqfQbsMmaaJTgrokFP
-	 5tpqL/fZ/9k8AH6I9x7jMjabGxHhPgdsgbFZ5NHTKQ6ORmoA/JMQL6YhIsXlwglWYPw==
+	t=1796526538;
+	b=LQJOdekx7TMuX88jhIS4hGlVQSapAIjvpckXisep0IvaV2SMWgbhVLzRk7dzPtdhb5lc
+	 8SUm2GYV4ozhh6eAXi/x8yTH0TZJuHkGaVeR5e/AQ2G4tdCbNAZOoT49NgihdS5FWGHKz
+	 XyGhHzRTPwmhbEaW0i9C4SCjTt+zAyIdoXfQu+B7JnzBfarN1JA99PgnY3qbCM5hm+Q+Z
+	 /dZHE8GHUuCEiE0sXzYe3uXIopt9IoSCCDWhsfsO3yV4f91K9demZy2I6ZHN3xecBWKZp
+	 XbB0nFrZrSVVReGlVoARsgzStrjhcaaxZg6IJgb5y7cYkFEabIE/F+cuEi27V16ZvTQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796523870;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
-	 X-ZohoMailClient;
-	bh=7dVVaKWoKtyu1XJwq7OkvgdWifOOnt6zrdP8RU/wJ5Y=;
-	b=26SIs4q5Xc/h0q4c/Zyq8Z/I9LIQPdim0lzS/6PydHSxK6VzlWnC8NYgVCYBYUc7KKCH
-	 42+VQLPU1tn7u/yWnLhNMUG1SGa6mh+oGl+hGqK26A0jwfH6bAsNsupBEI1ecKtVg7iEv
-	 dk95HIVBOHq7Pv0wGzou09HWjXO+Pt1oZ/dqhdpQcp97B13AJzUdA8FBrPT23LxNbow/R
-	 OQCcKcsPkv6WSie2hB6CZRH31GJwkU/IA5fhrtF4noI8pl9INTEYydhUDJ/x9U08lN880
-	 Zic84eqVK3z209AhdSrrwmon63Zn94jARSitQDebOF7P884WFJxmkjw8nG1KOLNyDMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796526538;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=YRl2NlillbxaMnuqAi2sAPqsWwgLattJ3wrRnQqGK50=;
+	b=olRibY9kT2psS/B2Z17e/HE82Mzbik9dsuSBCfWi6el5mFwuvpIqSSLG0Xl5ObgbQH+5
+	 H9KRmqKWeltW8X2PCIyuZqaAb7ruNk9Rmf/hp9hrTdU2ImZCvKiCdWTNWYnNkSulXjHj/
+	 FcLC4/DRQTlZhcdfIXFrwBvRWm6UxEUQrFmWwm9lGP5Ncwscs7rRLnrD5bN3IkSSWtl+M
+	 GMJMW0/t+kLYfFfVDGgux7AJ1FE7bewFttGZSvL4GrhwMPTOiJwepzEIaygAcmkUF5d+D
+	 IgkN33iZx5tr+hkArUhKHIItzVdydF5MTt1JI1lIxJXca7l/NW2dQtnfW30W91oA37g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b="ccYYb/+x";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HFJdhQoH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09A86606A33F;
+	Sun,  6 Dec 2026 03:08:58 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HFJdhQoH
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796526537;
+	b=JjXG5bVUAA1Djy97JXrGqqozj1FCrM22MVzZaavTTz8M/mjW3mGx7bRbzRgRR9UeiSsD
+	 duzv7wDdNtYFv5AfqFfAGofNXyMwQC4bpaItyiRO4ujBHUavGP8fRh7muD/OoMPwx9ESO
+	 jM8rJAljSSfypH1koxbCLYhSZtgVglkob/NdoFPlRgZ/4sVWae4IYpoG+8HqYprXaPig+
+	 NvCDoyybaZ1g1LwY1VtBXX6dkltNC2nSg8MxnsMaIX2p1nwuCfjdkp+YWFHkiyvjW/roS
+	 8xoQ4263aUcHbHTCJZUGrozvvUc8Efa8Z/wnDEQjs60zUSJ7UzzMe/2IbpTw1om7tiQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796526537;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=YRl2NlillbxaMnuqAi2sAPqsWwgLattJ3wrRnQqGK50=;
+	b=di2ZLXlqwjCu/uoqCt5nVZxQ5DnSdfNaRaQS0WaKSZ0vonL7UzZM9l6A/inyf4C5sh66
+	 gOfN/ZknjunVti0iAYWmWCYLLkG/PVf81S1KNRfw+urYDYHnYSBIdqBtOXBD01IIzu9bW
+	 pRcd0/x8xN4JU4F6zspUFvfpZKKE9sCsWu9Hv6RVrR5uuCcKUoxKdwKdi2ZME5SJGXTzw
+	 b2onT9sjkgfZB9PYWO+Xi9yVpvWwq2Rm/jP9JNgCa+0zLSdIairab74ptsJOhMB+E7kfL
+	 +JZRwfh+WrOTgJ4sUGIFZctkKpXYjxWm/6v4tqHaSAGS/A0m+l0WdO+uUuFdrP3sNIw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04623606A321;
-	Sun,  6 Dec 2026 02:24:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04623606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ccYYb/+x
-ARC-Seal: i=1; a=rsa-sha256; t=1796523861; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=egsyG2+smIJAOfvQbhXTr7nxRrYc0kixNDEjQiEC5JjlnC0bWcxll8lGW7HKnYPQdVy+8IldSY6l21m/lROhRG89+CxmkiAl8LzTzzqI1q6jXrwZI76dCWbr4qekpQc/14SVAwuJF3zHC3fljxNTVNp4GYpsglpac9lGHE30Xk8=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796523861; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=7dVVaKWoKtyu1XJwq7OkvgdWifOOnt6zrdP8RU/wJ5Y=; 
-	b=Jh+EqqbVW+2jxd0CsS22aHw0XGELqNSlSTieh0RNlHok3tuntCRjpIjb4XOkEfBHHOaL3FvOtY4owAlNpLMnPn/GuqvSdZEp4CjWXgaHFxPm6LyEBEfzsaa1mLuwqBomabNAUROYvgKjCOgxubBGfoZS5TVYB1cQxJKLaJttnNc=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
-	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=ccYYb/+xjVRPLeUFL3/JKU2eF7Ta4ZwNwi8KHEdWsCQmjM1mgt6kkKJWPzt2yVO/Gs7MUyg0LJM3F4q9VMBUWfHxbqo2vH2EjBhpQOgIm8SA+E2EQt6HELlZbZ8CDGzxCTVLEQ7nO5OfPbxlts9fSd/xB5wLD5/HcIOoxvj4exE=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=7dVVaKWoKtyu1XJwq7OkvgdWifOOnt6zrdP8RU/wJ5Y=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796523858232829.1968569680096;
-	Sat, 5 Dec 2026 18:24:18 -0800 (PST)
-Received: by venus (Postfix, from userid 1000)
-	id 7C51C18205E; Sun, 06 Dec 2026 03:24:15 +0100 (CET)
-Date: Sun, 6 Dec 2026 03:24:15 +0100
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Patrick Fischer <admin@tsv-stahl-riesa.de>
-Cc: Aaron Kling <webgeek1234@gmail.com>, 
-	Svyatoslav Ryhel <clamor95@gmail.com>, linux-pm@vger.kernel.org, linux-tegra@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] power: supply: bq24190: Fix NTC status decoding for
- BQ24193
-Message-ID: <axTG5Q871rmwO30G@venus>
-References: <20261026-upstream-bq24190-ntc-v1-1-fdc12d795a99@tsv-stahl-riesa.de>
- <avEObsi3nkr_-kaf@venus>
- <669e55df-e86c-45ac-a898-f28fec8b3e41@tsv-stahl-riesa.de>
+	by smtp.kernel.org (Postfix) with ESMTPS id A31071F00A10;
+	Sun,  6 Dec 2026 03:08:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796526537;
+	bh=YRl2NlillbxaMnuqAi2sAPqsWwgLattJ3wrRnQqGK50=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=HFJdhQoHW22b3iWw5/9SoXlyRDNp6cJ7fF+TEkPWAlVcV/H8rGN6/j61Qm9nEuBIU
+	 D45UhkRo9TR60cb/HLQHVcgQL+AVJOEX2sqAz5CmWLz1smWT4EDiKBdzIT98bG1WlH
+	 9Ahn0ackjk4W3roOia7i5utYO+R3Cqrzpe0k9IQOGOwi+gJ174J7z11H8PUlJnt13T
+	 T7kUKw+xpv559d0iEjo66VRtA7pEARhujOfhs/X23zk8LIOWQO/W7iD8FyScqM6PQT
+	 u+u82y7pXsWYESxuVOjKADR9aDLAoi5t+eA2PtQKDnJ6gr0ehhVJhpI3B1UunaqgrN
+	 2J4fn0UmR9vvw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3283850594;
+	Sun,  6 Dec 2026 03:08:56 +0000 (UTC)
+From: =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9_via_B4_Relay?= <devnull+matemolnar88.gmail.com@kernel.org>
+Date: Sun, 06 Dec 2026 04:08:54 +0100
+Subject: [PATCH v7 2/9] dt-bindings: power: axp20x-battery: Add AXP192
+ compatible
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -71,94 +83,65 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="2whlwhkrnzokodnn"
-Content-Disposition: inline
-In-Reply-To: <669e55df-e86c-45ac-a898-f28fec8b3e41@tsv-stahl-riesa.de>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.511.11
-X-ZohoMailClient: External
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261206-axp192-v7-2-0200fc77da53@gmail.com>
+References: <20261206-axp192-v7-0-0200fc77da53@gmail.com>
+In-Reply-To: <20261206-axp192-v7-0-0200fc77da53@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+ Sebastian Reichel <sre@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+ Mark Brown <broonie@kernel.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, Lee Jones <lee@kernel.org>
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, 
+ linux-input@vger.kernel.org, mfd@lists.linux.dev, 
+ Aidan MacDonald <aidanmacdonald.0x0@gmail.com>, 
+ Alex Bee <knaerzche@gmail.com>, 
+ =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9?= <matemolnar88@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796526534; l=1106;
+ i=matemolnar88@gmail.com; s=20261206; h=from:subject:message-id;
+ bh=dtAJFoAHR1PaL7rUxysIqxelAPj0C5S4J0H+yLWl4J8=;
+ b=qrOc9Cm2vy9XeEGBthEyMPlhTosZGz6LAVjcF4pMuAVLgsHBl7MZUweag6ilrthECUTNbJOcP
+ wj3YJbKrr2yA5ZiuIVezAZUm6JZ/MGAR8hgeKuoFsUFblhUAQXBugkL
+X-Developer-Key: i=matemolnar88@gmail.com; a=ed25519;
+ pk=o0eaP3d+Tu4uOuWOIB+3z9PU2PVp44IJx39jgd4q4F4=
+X-Endpoint-Received: by B4 Relay for matemolnar88@gmail.com/20261206 with
+ auth_id=1759
+X-Original-From: =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9?= <matemolnar88@gmail.com>
+Reply-To: matemolnar88@gmail.com
+
+From: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
+
+The AXP192's battery charger is similar to the others supported by
+the axp20x_battery driver.
+
+Acked-by: Rob Herring <robh@kernel.org>
+Signed-off-by: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
+Signed-off-by: Molnár Máté <matemolnar88@gmail.com>
+---
+ .../bindings/power/supply/x-powers,axp20x-battery-power-supply.yaml      | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/Documentation/devicetree/bindings/power/supply/x-powers,axp20x-battery-power-supply.yaml b/Documentation/devicetree/bindings/power/supply/x-powers,axp20x-battery-power-supply.yaml
+index a90d558e7..f7f6cd3f7 100644
+--- a/Documentation/devicetree/bindings/power/supply/x-powers,axp20x-battery-power-supply.yaml
++++ b/Documentation/devicetree/bindings/power/supply/x-powers,axp20x-battery-power-supply.yaml
+@@ -17,6 +17,7 @@ maintainers:
+ properties:
+   compatible:
+     oneOf:
++      - const: x-powers,axp192-battery-power-supply
+       - const: x-powers,axp202-battery-power-supply
+       - const: x-powers,axp209-battery-power-supply
+       - const: x-powers,axp221-battery-power-supply
+
+-- 
+2.43.0
 
 
---2whlwhkrnzokodnn
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] power: supply: bq24190: Fix NTC status decoding for
- BQ24193
-MIME-Version: 1.0
-
-Hi,
-
-On Mon, Nov 09, 2026 at 08:09:44AM +0100, Patrick Fischer wrote:
-> Hi Sebastian,
->=20
-> On Mon, Nov 09, 2026 at 01:08:13AM +0100, Sebastian Reichel wrote:
-> > Looks like bq24190_charger_get_ntc_status can just be updated to
-> > handle a single temperature sensor as warm/cool and dual-sensor as
-> > overheat/cold?
->=20
-> Thanks for looking at this. If I understand you correctly, codes 1-4
-> (one sensor out of range) would become warm/cool and codes 5/6 (both
-> sensors) cold/overheat, for all chips.
->=20
-> I don't think that is right for the BQ24190, BQ24192 and BQ24192I. Their
-> datasheet (SLUSAW5B) says for both TS pins "Charge suspends when either
-> TS pin is out of range", so a single hot or cold sensor stops charging
-> there. Reporting that as Warm or Cool would understate it.
-
-Ok, I will just take it as is then. Sorry for the delay.
-
-Greetings,
-
--- Sebastian
-
-> The BQ24193 is different in that its TS1 and TS2 must be connected
-> together and its codes are a JEITA profile (SLUSBG7A): 010 is Warm and
-> 011 is Cool, and charging continues in both states.
->=20
-> That is why I used the per-chip .get_ntc_status hook, like the BQ24296.
-> I can make it smaller, though, by handling only the two JEITA states and
-> falling back to the existing function for everything else:
->=20
-> static int bq24193_charger_get_ntc_status(u8 value)
-> {
-> 	switch (value >> BQ24190_REG_F_NTC_FAULT_SHIFT & 0x7) {
-> 	case 0x2: /* Warm */
-> 		return POWER_SUPPLY_HEALTH_WARM;
-> 	case 0x3: /* Cool */
-> 		return POWER_SUPPLY_HEALTH_COOL;
-> 	default:
-> 		return bq24190_charger_get_ntc_status(value);
-> 	}
-> }
->=20
-> Would that work for you, or did you have something else in mind? I'll
-> send a v2 once I know which way you prefer.
->=20
-> Greetings,
->=20
-> Patrick
->=20
-
---2whlwhkrnzokodnn
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsUx0IACgkQ2O7X88g7
-+prHZhAAgfYm9btzBtTgudKTgAT2acFAYpBorLP8MOKk77Ryv28seLXJ0II9TAg0
-+G42e4Z1DhY9EoKqQNYhUMVMK5aGOzKakKIP3HZ2xinm43qmrEd2SICxis1ETpCB
-dtWP8NKzC7RaiG/UTV1nIlmTdOO7dfY6LxI0Ieoklpbdr8jim6wSmKkBByszRqVy
-BovB6p2CYPhl+lq+gThpMAr9CLlaumN0QKX8KiCrii7He7siCePJ22wACnmom9vn
-6gDg9TC4Z/yZUCT2BaaG4JX7BnR7jKO5OgGHshPXspp4lPsPs/nSBd7PXh2U3WyT
-TRFDhiSVGfDY4jbHXBd1F0lgZm6jKAlbXS489eg3iRG4QOi9OG3oDog5AdwCzXYf
-3An/zLMMgodyyJDIpyMygowtPp/9hywE7TPDY+pKJLG3lEya72bHr96OpYRKrCuK
-V1+tinFpi6xq82NFEAEyVGqxizXdIwltL7eMk1XC+Ez4WVRQhacXke9ePQUdkKb/
-R+UMupED47W3QMoRt3wIq6mKC7cdbISBeaRqyS+fcfIMcyW9Nss69ZDVPAFF0Kf/
-bGmsnRWb3uv7f5NtM8ozYVok5ILB4HxsKHWSTmB8wsYBbcX5kBOpJ7YOqnuVRMCa
-Owritqo/6Mt3lYOTx4qPT085GbR1zf1/QEM7b4cXSLGPwyXI0sQ=
-=iap5
------END PGP SIGNATURE-----
-
---2whlwhkrnzokodnn--
