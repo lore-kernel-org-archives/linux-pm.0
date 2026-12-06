@@ -1,43 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796523634;
-	b=J1BJkaZ2qgjhti7TssbZf0ytmCsHYTAZb3Mn2XCEvrVrV8M4eg8Rni48+S5eWZneGfVD
-	 INLD6Dy6nJeTo+Kiu+xC2rJLnAll557GfoX+28OYPFa/zTJwX49IgOrbpL3bUvexqg05p
-	 OCxbeEcoBaNMeOxLMHavmuO8kfvFa3rjxHT9akOt3I96mnrkGDAT4CVONK5qaNCkZMecq
-	 iCb8/3laDWHR2DJs4zT8LvCY41BtcMnparpQznTfe8OjDB+qRWDqa8SkyEgs2o35lv5Ib
-	 sqrPOXcVR1STb1MZ94N3rR4jZGY8e3fDr0Jz8ziZA6as4SjfrShLwiVxQOac65Eh5eQ==
+	t=1796523861;
+	b=uCQ/9Pd235qWohLt18+rZo3mWx2NtBG77QtMqvhNpgD/YBWjfvjXfOlG/9mlzDlMc33a
+	 eIH8Dl1eMyVcUvwj5JQG1D947YAv5JevsleIShJdA8pyiETCcD2fF6hJNN7kRvejazbQq
+	 R7I7NjVt01yL0r+KECuOaVA3geQ1LwypWg/W0YFlaWjFIS0o0jCu8PrUa1/ExTNWFMsnr
+	 yGi4tP2mj0OAc+8SulhhdEKYGEyitvkiUd2oZYlqKtECy9TfjUUsSfP+8jIhNnElmM/jM
+	 ccTVESG8koad/kJD6ElOuFwsOs+3K6IYtMEl4yWaLowqEf7BoYUA8h/iPbhH3w+3Osw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796523634;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796523861;
 	h=Received:Received:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=zUuZiUkcLSrQKr8Hr+BHoz19zwQDR1stF9aTtePFVSc=;
-	b=beMU7Nm8wastJId5j2JfYTSWlDHiWViHx8zGk/LmOgTkiYvQvEKfSAhECe6kDvbCvmrO
-	 l+yC8wh2W78qcuw8r7JzDdMjfiJmaLhgM//28nTaC1z+zulgn5ezRUw/PX4nD2h1ydDz7
-	 RnPI2iHGwMGWWWaL22QIsDGHB97pYLtuunhfOT/sFW2/vzgxsgY1CW+EDBZ1Y3PcnJX1c
-	 ExAx+DYlz3DH66upfO1CGcm9Bw+tqX/U8RPKp9jvOZPjcLNy5ShoFt9aXODkl9A4ei/BE
-	 +4M9bN0wFnX9qZGANnpQ2jx5ATp8V0jlCd3iUZgwz9J1ov5Fua6/WKWxQ+VhoMMmCrQ==
+	bh=2AwjztxOW6ppXPMOsi9ZwOtwlaadAN8j4NhODavmZ+k=;
+	b=dpBK/HOnwp7M04lsVzubQbLqv1zNRqww/DgeYKx1X/zVkfI1aFqNZdXlSdLPu2NvbL9w
+	 3bH05eNvcRFbHQgMb63L3dhOShQ7L0QxDxb2p/V8klaug4yAEThlJemAh65wE0xQ/NKUh
+	 O2qTRbLzL4Z3G4h579N/Nkx+/V7ulgmM8/0U+neGp9gfD6TmBPStzNXOakdINvGZAX3yj
+	 DUvbXqd+efmSVoH9WQX3wn4W3qEGGAvOz9nKRCovGVefuKMtdDI2Y0q68JmZkoL8AuTO5
+	 ayMNoI6svuDSiVHqFJQU2VgNivKTihV+Lze5RFxv97pDkgkRkFge4LKJLLIOjpvURbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F4D5606A31F
-	for <linux-pm@vger.kernel.org>; Sun,  6 Dec 2026 02:20:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7BBC1F0092B;
-	Sun,  6 Dec 2026 02:20:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFCBC606A31F;
+	Sun,  6 Dec 2026 02:24:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C9B71F0092B;
+	Sun,  6 Dec 2026 02:24:21 +0000 (UTC)
 Received: by venus (Postfix, from userid 1000)
-	id 6EDC318205E; Sun, 06 Dec 2026 03:20:32 +0100 (CET)
+	id AD8E618205F; Sun, 06 Dec 2026 03:24:19 +0100 (CET)
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: sre@kernel.org, Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Cc: linux-pm@vger.kernel.org
-In-Reply-To: <20261206014632.3414204-1-202300460064@mail.sdu.edu.cn>
-References: <20261206014632.3414204-1-202300460064@mail.sdu.edu.cn>
-Subject: Re: [PATCH v2] power: reset: hisi: Manage restart handler and MMIO
- mapping
-Message-Id: <179652363243.329577.4433482460270146645.b4-ty@b4>
-Date: Sun, 06 Dec 2026 03:20:32 +0100
+To: Sebastian Reichel <sre@kernel.org>, Aaron Kling <webgeek1234@gmail.com>, 
+ Patrick Fischer <admin@tsv-stahl-riesa.de>
+Cc: Svyatoslav Ryhel <clamor95@gmail.com>, linux-pm@vger.kernel.org, 
+ linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261026-upstream-bq24190-ntc-v1-1-fdc12d795a99@tsv-stahl-riesa.de>
+References: <20261026-upstream-bq24190-ntc-v1-1-fdc12d795a99@tsv-stahl-riesa.de>
+Subject: Re: [PATCH] power: supply: bq24190: Fix NTC status decoding for
+ BQ24193
+Message-Id: <179652385969.332082.17132165211672859262.b4-ty@b4>
+Date: Sun, 06 Dec 2026 03:24:19 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -52,22 +54,24 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.16.0
 
 
-On Sun, 06 Dec 2026 09:46:32 +0800, Tian Xuechen wrote:
-> The HiSilicon reboot driver leaves its restart handler registered and
-> its MMIO mapping in place when the device is unbound.
+On Mon, 26 Oct 2026 07:25:05 +0100, Patrick Fischer wrote:
+> The BQ24193 has a single thermistor input and applies the JEITA
+> temperature profile. Its NTC_FAULT field in REG09 is encoded
+> differently from the BQ24190, which has two TS inputs:
 > 
-> Keep the reboot registers and offset in per-device data and pass that
-> data to a managed restart handler. Map the registers before registering
-> the handler so devres unregisters the handler before unmapping the
-> registers and freeing the callback data. Keep the existing restart
-> priority.
+>   NTC_FAULT  BQ24190    BQ24193
+>   000        Normal     Normal
+>   010        TS1 Hot    Warm
+>   011        TS2 Cold   Cool
+>   101        Both Cold  Cold
+>   110        Both Hot   Hot
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] power: reset: hisi: Manage restart handler and MMIO mapping
-      commit: bc2de0ff51a59327fa2955e0605076279998b450
+[1/1] power: supply: bq24190: Fix NTC status decoding for BQ24193
+      commit: 6fc217ab2e32f913da74dfaf979844e3e5ac6999
 
 Best regards,
 -- 
