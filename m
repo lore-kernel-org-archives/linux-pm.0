@@ -1,78 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.72.192.73
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796581809;
-	b=y/LtTSpznJeJv4CscSNdndh3FYgHNQEg6E3BGs7LytUcgQkjzkcHSkegKagk5W6lwagm
-	 Hv1rg3tS2M+R+vQ0TtcggSPr+Vp9qiE1omJNwIPaHnHKA4powyJ7hZdfaYasuyx0KFw9K
-	 +wtzmwi0GLiNLhC13uIcRRox2N9/eoxC30+fIogyzuwBsiCSKCIQVQoNz7ngE1luIsnF1
-	 5Z3ui+mHS7S2WRSESZPNvtO68g2naiv7vKhai1NMD2vTLS+mTP/F4CC8MkyU+B9eHnNVU
-	 TJ/5Yx0o85xxR0tX1ovSHDZdat65aTHHpzKUgJB507w8Cw9Q+LRrbYgubQFPOTTUk/g==
+	t=1796583270;
+	b=XPfNCjM5+A78dg1vqGP65VqiwTq/ioBLaKVUGBcNIZxSnqYgwA6mxS7icJ4Nz3TU/7xr
+	 uDpH13humbeZDyrVD8dPwTJx1nkg1SDHslFb018ZiKNCjPwANe76NRm4QrnbmtB/UDOyX
+	 NUOURkub4hksXt31NbP5qOFLtHyHcG8q6za9nVGFBZNYVTUAgULEuY0aveH2cHv93Ii/6
+	 T9NftvUNBoFMpXQE/PlYdUmprpE9QSAur5odluyI0KJDxXvOkRDPK5ODFocKGJuRcArkI
+	 ln5nzqLyFE0ZMsC4HCpYY2jUgN+m+/aNyIGMgw17o3zNfv+ZyjAbKru+gvsI6yWMxtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796581809;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=PszhTKx1R9SLKc0NtEbvvTaItj12MPb81/aixszQA4U=;
-	b=WMuNLx5RCPEDvsHt1IqsBLwqtfCNNFRZ/I9IUUNnvfC2Uhe5F9i75sLl+QhHvecI5jjA
-	 LyuMlRkBZNuHSdb0JERqu5odYQnDOexjBnLIudo63xDSoqxOTWbVGNu4sjGyIt8DY5z9Q
-	 Adb0gT/NpSPCpHtoCoAieMhpAvtw0qrDEjsaB/jS0dURctTX9IF/vM1hx8SqgfR4DmA0+
-	 vT5/c0/A2A0Zbl1jKUhlWGrMrUh+MfyT0PnkZ0bXwvmRC4kwHvk23p1PZfNboXwJIecdU
-	 WI9kbH9NWHQzXfR9DElTXhJcNfLB1P7Bymn1+yUrH32D5PUcL95ZJKh3EZpt4PfMg3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796583270;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=HN4axjPiahTFrAisnL3/L4I7dajhfLD0O5P0T2t/92U=;
+	b=FD4lsdbyhDreUiEsV+jOp4bU8g1BkJ9W+bh3wA+4BQHQhjb/2KXXtLkLiLRGxzpX8OAq
+	 O3kH3lGHVj1KQi8NuRsKjhe5yc3aXx4mt99oYRsaFff/TwreMbk3CBPmgp240bM+xXlTi
+	 FnHlXqADQgHB6od+sRKAJQAG5K4G6iIXSLEES6ymc+kDZkcpbSc2NcbW2/a0KAIf7jGdr
+	 dtVj49sAQ+uGsO2yG0pg7H9XZHkfniYwYNzqKFhhxvW/idEV7V7MHNal3pBoq+rlRUldI
+	 +brMwKLxQslSdir1b64qTpB2VDQ7zruiPI1saZTir3+b3QXikz6nc7pk9TbNVaqXJEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oldschoolsolutions.biz;
-	spf=pass smtp.mailfrom=oldschoolsolutions.biz;
-	dkim=pass header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b="Xki/kFJl";
-	arc=none smtp.remote-ip=217.72.192.73
-Received: from mout.kundenserver.de (mout.kundenserver.de [217.72.192.73])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mKRPkMZm;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Xwo3Z3OX;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C507606A332
-	for <linux-pm@vger.kernel.org>; Sun,  6 Dec 2026 18:30:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C507606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oldschoolsolutions.biz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oldschoolsolutions.biz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4952606A31F
+	for <linux-pm@vger.kernel.org>; Sun,  6 Dec 2026 18:54:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4952606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b=Xki/kFJl
-DKIM2-Signature:  i=1; m=1; t=1796581806;
- mf=PGplbnMuZ2xhdGhlQG9sZHNjaG9vbHNvbHV0aW9ucy5iaXo+;
- rt=PGxpbnV4LXBtQHZnZXIua2VybmVsLm9yZz4=;
- d=oldschoolsolutions.biz;
- s=s1-ionos:rsa-sha256:QJyJVYhru9I6//sLuqN7YmgMHO5G
-   BmrNzXwWAiuxThvVTkUy/xZb80qAwOfpAw4tNkW4BnfwY4wNc2yahAhZfpM1Xqnb22uTyJlpbp1
-   HM2zQ1Lr4/MCg/FCWBW6Z5DGLVhHKpodHMe05y6s40NCR7vsTMxdFR2q6v1KtsKx+HmU41HeXwA
-   xA/Bsednbv51p82Vz6vgmBq/ffePehwvVV/ItfVKaLtF1HSM52sHVo2h8CT3WbzQBI/KFO+ohO3
-   ifKbuqIs3xTR5xW/vTjCYw0qYdtpDRNaEe5mYgpYSQfHg6IGV79VQ8lnHjHkDCI8Z/38HSBM1rL
-   a+DVgr/xltjXCA==;
-Message-Instance:  m=1;
- h=sha256:
-   2frw2SwrxtOwKxBGEs8poMxbLXyTONnT6bRJX8wPrMk=:
-   PszhTKx1R9SLKc0NtEbvvTaItj12MPb81/aixszQA4U=,
-  sha512:
-   wGURmIPXoiE+AFYU56RH3cAT8ks5UC6KRa5mhCkEpV68AiBgRaMC5FxxjPVYCkXTcS39q7IEUaHCqgGl/hkm5g==:
-   wX0nUHXszp1DnAQWi43h4DtwzsnurVw0cNvtLqmmGLcBVVu2kr5FEGxp+7kKJCeDby0Xs41muw8DdjiCzd/hKA==;
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mKRPkMZm;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Xwo3Z3OX
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B6Gk0wq1861035
+	for <linux-pm@vger.kernel.org>; Sun, 6 Dec 2026 18:54:28 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	HN4axjPiahTFrAisnL3/L4I7dajhfLD0O5P0T2t/92U=; b=mKRPkMZmqCi11m2h
+	g5lh8eB0VG8vzW68mULtONJ+grBr/TKZL3TQijqutDE15ZrtG7YnJCQ6Q2VVqfOA
+	IZLA7MFoUiXZCkeIvPSY/ju7xsUWaXCxpFzeD812f2pULiCbIf17d8Uar1JvCeSe
+	5LkrgvYATBbEf7JeFa6x/FIBUE7QmK1yoPB+PMke5SfjHdXHCb/bkaFYuJk+8Cjs
+	agcm40crDQNXeZy/Cj0mKWtC9ufp0RmSSjQZnwpcGa+Zb5G36VTvVqE60ZgngWOp
+	UXzV2t3OMbEAhvpqVGyg6F9DunffTAkrmmcBvmJqje5orT4Cj8VlmqAN4a4r8uZ0
+	pU+QNA==
+Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com [209.85.221.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbmwv9rf-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-pm@vger.kernel.org>; Sun, 06 Dec 2026 18:54:28 +0000 (GMT)
+Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5f01d5f4d19so505748e0c.3
+        for <linux-pm@vger.kernel.org>; Sun, 06 Dec 2026 10:54:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=oldschoolsolutions.biz; s=s1-ionos; t=1796581797; x=1797186597;
-	i=jens.glathe@oldschoolsolutions.biz;
-	bh=PszhTKx1R9SLKc0NtEbvvTaItj12MPb81/aixszQA4U=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=Xki/kFJlikMKy7Ns2k/At92IhrrvIqPtUpoJkFbvCu0PEp+1wCZ1uSF33bddSLMT
-	 UOAbqjYOJVXZnUlo+IBhF4Ta8+HMBPaVmxIU7KZZDrGeKs2kTx3mcTG7PCx4VcoEC
-	 DiH+kuv0Zrdv/hmFeAXJKiVeFxUtct2I3pvhqmoJQ2SQ+vtYoYMq3EyWIRb7+8Vpj
-	 WgEZ8sYKQomDeEep8oT8rgMoIqoKl1zyq5BJABpOQYqHiXBncRvOKYrtdZRXLiAfu
-	 KjBn8MZw+O/EE/l9xDz/e8uB1XamUcF7LKkkuExn7Jvplhq7kslwPO0i0pxPJbhkU
-	 FjWDkorLw1yNwGSQNQ==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue107
- [212.227.15.183]) with ESMTPSA (Nemesis) id 1MKc0o-1xt2Kn0s60-00Xls0; Sun, 06
- Dec 2026 19:29:57 +0100
-Message-ID: <5c60c932-059a-422f-998d-641793424743@oldschoolsolutions.biz>
-Date: Sun, 6 Dec 2026 19:29:55 +0100
+        d=oss.qualcomm.com; s=google; t=1796583268; x=1797188068; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HN4axjPiahTFrAisnL3/L4I7dajhfLD0O5P0T2t/92U=;
+        b=Xwo3Z3OX8d1F3nl7wE9UUVPcPhJ5mNLmMLfTlW0u+HaznlIaGdEuMdMWoW8iSwyiw0
+         C3bCx9wSlYn1WhQvWMyfX+qK5LewqukcaEDSbWYBis0KMitaQGLuaAdFR/zZ7r1CyC+x
+         mlE+vkYwYoRkLhL4dE9su+rFDfd2JS78pAueNTxxiA57PotAhogQXipkOjruMov6M+xh
+         i2PBkXA8zW+3vH4/4cX4En1x0wotUBAp5sXZ7akw3eeR8CFN07wHKKyf4q8Cus1TurSW
+         VN5bpOjqK732+lJolhlLRXVE5Q3w007k34OuSlG7u9ejJfiNz5zOAJwqnvBUr+FLRteq
+         QtwA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796583268; x=1797188068;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HN4axjPiahTFrAisnL3/L4I7dajhfLD0O5P0T2t/92U=;
+        b=Mhfh8Uq8rTenqr8S7MQ/o1B/b4HBf03KlX/HnlmKvb9WwyKTNU0PjwG4F6cxEkqzvH
+         SCJEwuRmj8/+NrrAwjD4VyUFJBQlzUhJGtv/wN22BdiS/JWx8C9tZHN7NtG/Q5dyW6LB
+         Fl845cAVMvdNGfpUwz9+dekUX9MRFkTEEuFvglAGfI0ZD+TnvdIOnRo+z+HX15z7OZa+
+         sLWc/zpQUFzmijy91hAiMPfPl3o1508CgO3pOxP0JBPByOuDYkrY5quucA6gieBMC0BC
+         RxDmNu+NrQjkx8+WRe6JCq0Eud/FYoZn4iC/aYgHA6dyTqO+97bPteG8pNpbBvBz8YsE
+         ucnw==
+X-Forwarded-Encrypted: i=1; AL+hErGEf2+nTlIGOedBTSIP2xjJFL8VpM4ZGeSbiBsBrOxw+Kfr2lfSQDSilgTElo7b8VdwCLpGQgXWtA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH/u2RgbyDTWDHDsVv9k8LkQlf0ZW1T3/WZDObdc3PSfURMDk/B
+	9vPHA9oq8u4zOWypkZ2t13Xs8HPxUaIVzoSi+5rlWYnQ1kUAwGdtA4ulBIUagyQHQvN01PuUaw7
+	IsdJP2audaYUDKfnJwNSAXVruz9xi++3FwszBDLiaQWJYGkPrEfYoBIFzSe4ZfsSbBBY9Xw==
+X-Gm-Gg: AZFdTZfteQSS6Bs1zGlVurzAuy3IklvUlYA8MF0dtSjj7OYbJ2CBlAP38bFv7HC4jqc
+	SuBMq3rvDhYn59paG2reaYtxAPL/q4LStoJsKbFMOoN9N9pjE+u+FEGNjJ8WmBXqJT1/FmH1PSO
+	o1RFdi16X8eTqV29J0J0Nh25e6IuoMZHaFkkC8vz4hjQc9tGqxprmY6kbCVtHcNqnpxmRew3Nvi
+	tLGF919R7kQqdF2AqwQSkdK83wf9HW++WXy4r0Ar7GpsKpkKXEOFtB5T4emmDyNgg8fCNyWwscq
+	LKkuah3LBK1+xwyf8b1KvYUEwtPltL4NnPkjy82WZy7G0NwxxiNMtFyTfOsqUzopFGaPtHIUbmT
+	5IYaM5TJaLrXHgOuAwWcrj6pL10Ap1b2hNLwK9XOtKbzyLuSYZaSiDv1rEMA89wKxFd0212/PDv
+	FBvCvHdaRbV7BLYF4KvxI/FoVHplkRaFtLvw==
+X-Received: by 2002:a05:6102:291e:b0:7db:d7c:d5da with SMTP id ada2fe7eead31-7db0d7cd917mr2353302137.4.1796583267644;
+        Sun, 06 Dec 2026 10:54:27 -0800 (PST)
+X-Received: by 2002:a05:6102:291e:b0:7db:d7c:d5da with SMTP id ada2fe7eead31-7db0d7cd917mr2353292137.4.1796583267200;
+        Sun, 06 Dec 2026 10:54:27 -0800 (PST)
+Received: from ?IPV6:2a05:6e02:1041:c10:2fa6:c674:d4b2:6090? ([2a05:6e02:1041:c10:2fa6:c674:d4b2:6090])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172f363b8sm18793220f8f.22.2026.12.06.10.54.26
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 10:54:26 -0800 (PST)
+Message-ID: <874db29f-3f27-4142-8c7e-992e0446147d@oss.qualcomm.com>
+Date: Sun, 6 Dec 2026 19:54:25 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,85 +117,192 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] interconnect: qcom: sc8280xp: Keep CN1 and PCI0 alive in
- the wake set
-To: Xilin Wu <sophon@radxa.com>, Georgi Djakov <djakov@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
- Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
- Manivannan Sadhasivam <mani@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, dragon@radxa.com
-References: <20261205-sc8280xp-icc-d3cold-v1-1-931b141891f5@radxa.com>
+Subject: Re: [PATCH] thermal/fw: cleanup dead files
+To: Julian Braha <julianbraha@gmail.com>, rafael@kernel.org,
+        daniel.lezcano@kernel.org
+Cc: rui.zhang@intel.com, lukasz.luba@arm.com, linux-kernel@vger.kernel.org,
+        linux-pm@vger.kernel.org
+References: <20261205182111.3229485-1-julianbraha@gmail.com>
 Content-Language: en-US
-From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-In-Reply-To: <20261205-sc8280xp-icc-d3cold-v1-1-931b141891f5@radxa.com>
+From: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
+In-Reply-To: <20261205182111.3229485-1-julianbraha@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:bJm3Ktm29Ck/px6nAf2HEVqcrJdjp9y2fe1Ohcfsnvobvarek3M
- W6BoxynuhW2Pjdv2ZugmepUtjiToFlx8hukO5V35eNFM25orIQMj22mnyxW5y3gEEDk7e94
- kC5yvZAN7G1cZD/er9FDHFf6HylZHGaSw8HrbzC4W4FOa1QmKemVWW0A0J8qlbE9mjiP3hz
- mL+HWLZ7B/19cFTBvRAyA==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:F9Zd0eILQwQ=;5+V0VmIL82QeIEx7uj9tGfexQR1
- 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
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: Obm90EAmjLJ7FuSabTmeC5-8D7qxSdAs
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA2MDA1MyBTYWx0ZWRfX3B9i9dpfPI+2
+ +FT063BTJgH4OHpSeYIEq5JwZI/EHwOOOcAEVFePgUEDhnBoSkKQn1ES8a58X/1fntzmAQxtE32
+ TN1k3FHWC5cQ4NccNh8Ts6Tr7lDJi/Y=
+X-Authority-Analysis: v=2.4 cv=ToJzFzXh c=1 sm=1 tr=0 ts=6b15af64 cx=c_pps
+ a=1Os3MKEOqt8YzSjcPV0cFA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=pGLkceISAAAA:8
+ a=Bzp-ICZ9r8_NsQv6RGAA:9 a=QEXdDO2ut3YA:10 a=hhpmQAJR8DioWGSBphRh:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA2MDA1MyBTYWx0ZWRfX0PcMV4jxj1CZ
+ chE3TOMa3pr3PoTJ9qB+6DDoBLONTiejgqm9RZy3c2FYUqtjS2dbYulgoFFC3oC3oK7TNqtNNWr
+ sNOq3cEPtmeAGmmngiUrXg1t1O/K02vakrs2op80Q0WwcxS6LZ5BDNfcNaKpEBqPWAB9tOGt733
+ v3D9kVxKRYKj2vcUIzPklWUDVOZ79qjLv/++pQcPMtED0pjXmW68V0WpjuJb0I6U0Siogi/55uL
+ obOWlL/tltOQh9yqFCTXmv93srSnhIzyx9JirS1LAwm8rHqGoVWMMvclmvmfDQGMZWa0qT9+1jk
+ JZViSc6hoT9jtO983qW6E08o512gaD7/q+Kldm8yzX82bzLir/l04oOapkS6TITrTqpHZ9AADrK
+ 6juKreIFIefvzyRqOgcmEV2vziAdzodyXITZ4PxKFdI9O/8rsfXIp2mTe9oPmtEDbMi+DGG1+we
+ JWvPaH8YgqduvJ4004g==
+X-Proofpoint-ORIG-GUID: Obm90EAmjLJ7FuSabTmeC5-8D7qxSdAs
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-06_05,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 phishscore=0 spamscore=0 suspectscore=0 impostorscore=0
+ priorityscore=1501 adultscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612060053
 
-Hi,
+Hi Julian,
 
-On 05.12.26 16:39, Xilin Wu wrote:
-> Mark both BCMs keepalive. They then get a minimal vote in the active and
-> wake sets but none in the sleep set, so the NoCs are clocked again when
-> the firmware runs on wakeup, without keeping the SoC out of CX collapse.
->
-> Fixes: f29dabda7917 ("interconnect: qcom: Add SC8280XP interconnect prov=
-ider")
-> Fixes: 2cc0e7454c78 ("PCI: qcom: Add D3cold support")
-> Signed-off-by: Xilin Wu <sophon@radxa.com>
+On 12/5/26 19:21, Julian Braha wrote:
+> These two files:
+> 
+>      drivers/thermal/thermal-fw.c
+>      drivers/thermal/thermal_fw.c
+> 
+> have been dead since they were added in
+> commit 55c16e15ff9f ("thermal/drivers: Remove redundant error messages on
+> IRQ request failure") and may have been checked in with the commit by
+> accident.
+> 
+> No Makefile includes these files as targets, and no C file includes them.
+> Let's cleanup this dead code.
 
-I tested this patch in my X13s sleep experiments and it has proven=20
-essential. Thank you for posting it.
+Indeed :/ thanks for catching this up and sending a cleanup
 
-Tested-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+Applied
 
-with best regards
-
-Jens
+> 
+> Signed-off-by: Julian Braha <julianbraha@gmail.com>
+> ---
+>   drivers/thermal/thermal-fw.c | 12 -----
+>   drivers/thermal/thermal_fw.c | 97 ------------------------------------
+>   2 files changed, 109 deletions(-)
+>   delete mode 100644 drivers/thermal/thermal-fw.c
+>   delete mode 100644 drivers/thermal/thermal_fw.c
+> 
+> diff --git a/drivers/thermal/thermal-fw.c b/drivers/thermal/thermal-fw.c
+> deleted file mode 100644
+> index 47c557e3244d..000000000000
+> --- a/drivers/thermal/thermal-fw.c
+> +++ /dev/null
+> @@ -1,12 +0,0 @@
+> -// SPDX-License-Identifier: GPL-2.0
+> -/*
+> - * of-thermal-testing.c - Generic Thermal Management device tree testing support
+> - *
+> - * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+> - */
+> -#include <linux/platform_device.h>
+> -#include <linux/fwnode.h>
+> -#include <linux/module.h>
+> -
+> -
+> -
+> diff --git a/drivers/thermal/thermal_fw.c b/drivers/thermal/thermal_fw.c
+> deleted file mode 100644
+> index 7c28bfada386..000000000000
+> --- a/drivers/thermal/thermal_fw.c
+> +++ /dev/null
+> @@ -1,97 +0,0 @@
+> -// SPDX-License-Identifier: GPL-2.0
+> -/*
+> - *  thermal-fw.c - Thermal components creation from firmware description
+> - *
+> - * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+> - */
+> -#include <linux/fwnode.h>
+> -#include <linux/module.h>
+> -#include <linux/platform_device.h>
+> -#include <linux/thermal.h>
+> -
+> -/**
+> - * thermal_fwnode_cooling_device_register() - register an thermal cooling device
+> - * @fwnode:	a pointer to a firmware node.
+> - * @fwn_index:	a cooling device index in the cooling controller
+> - * @type:	the thermal cooling device type.
+> - * @devdata:	device private data.
+> - * @ops:		standard thermal cooling devices callbacks.
+> - *
+> - * This function will register a cooling device with a firmware node reference.
+> - * This interface function adds a new thermal cooling device (fan/processor/...)
+> - * to /sys/class/thermal/ folder as cooling_device[0-*]. It tries to bind itself
+> - * to all the thermal zone devices registered at the same time.
+> - *
+> - * Return: a pointer to the created struct thermal_cooling_device or an
+> - * ERR_PTR. Caller must check return value with IS_ERR*() helpers.
+> - */
+> -struct thermal_cooling_device *
+> -thermal_fwnode_cooling_device_register(struct fwnode_handle *fwnode, int fwn_index,
+> -				       const char *type, void *devdata,
+> -				       const struct thermal_cooling_device_ops *ops)
+> -{
+> -	struct thermal_cooling_device *cdev;
+> -
+> -	cdev = __thermal_cooling_device_register(type, devdata, ops);
+> -	if (IS_ERR(cdev))
+> -		return cdev;
+> -
+> -	cdev->np = (struct device_node *)fwnode;
+> -	cdev->of_index = fwn_index;
+> -	thermal_cooling_device_init_complete(cdev);
+> -
+> -	return cdev;
+> -}
+> -EXPORT_SYMBOL_GPL(thermal_fwnode_cooling_device_register);
+> -
+> -static struct thermal_cooling_device *
+> -__devm_thermal_fwnode_cooling_device_register(struct device *dev, struct fwnode_handle *fwnode,
+> -					      int fwn_index, const char *type, void *devdata,
+> -					      const struct thermal_cooling_device_ops *ops)
+> -{
+> -	struct thermal_cooling_device **ptr, *tcd;
+> -
+> -	ptr = devres_alloc(thermal_cooling_device_release, sizeof(*ptr),
+> -			   GFP_KERNEL);
+> -	if (!ptr)
+> -		return ERR_PTR(-ENOMEM);
+> -
+> -	tcd = thermal_fwnode_cooling_device_register(fwnode, fwn_index, type, devdata, ops);
+> -	if (IS_ERR(tcd)) {
+> -		devres_free(ptr);
+> -		return tcd;
+> -	}
+> -
+> -	*ptr = tcd;
+> -	devres_add(dev, ptr);
+> -
+> -	return tcd;
+> -}
+> -
+> -/**
+> - * devm_thermal_fwnode_cooling_device_register() - register a thermal cooling device
+> - * @dev:	a valid struct device pointer of a sensor device.
+> - * @fwn_index:	a cooling device index in the cooling controller
+> - * @type:	the thermal cooling device type.
+> - * @devdata:	device private data.
+> - * @ops:	standard thermal cooling devices callbacks.
+> - *
+> - * This function will register a cooling device with a firmware node reference.
+> - * This interface function adds a new thermal cooling device (fan/processor/...)
+> - * to /sys/class/thermal/ folder as cooling_device[0-*]. It tries to bind itself
+> - * to all the thermal zone devices registered at the same time.
+> - *
+> - * Return: a pointer to the created struct thermal_cooling_device or an
+> - * ERR_PTR. Caller must check return value with IS_ERR*() helpers.
+> - */
+> -struct thermal_cooling_device *
+> -devm_thermal_fwnode_cooling_device_register(struct device *dev, int fwn_index,
+> -					    const char *type, void *devdata,
+> -					    const struct thermal_cooling_device_ops *ops)
+> -{
+> -	return __devm_thermal_fwnode_cooling_device_register(dev, dev_fwnode(dev), fwn_index,
+> -							     type, devdata, ops);
+> -}
+> -EXPORT_SYMBOL_GPL(devm_thermal_fwnode_cooling_device_register);
+> -
+> -
 
