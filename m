@@ -1,80 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796545525;
-	b=j4c1nBL98XBpbWF7EMvWMVz+56io6elhSPkbrx7ql8nOE23CMuvo1+9j6Tl7YOC5OKgv
-	 +3duOhEzcmnpzlYd/HpF+IvDySxC5F8w1VofxSj52P2tmasCW05YcE9QwlvfrqYpL5q07
-	 GsAL7ytdGFyhjZ98YUlEKL3AChWwCPTQt5QDtWok3mKIXe3UuUcBeckvZ3dG7QkjHbA0R
-	 0gsaURe8qeRsaBAfhAgHmBTUFpdul9I2P/f9E8R3GMe5bo00cDagfHDJ/1MZGBo5YnW3K
-	 m5r/Eah/LGqFTciRe85m5ff8172vUVvfk8X1wL8umHbAOLGvzRLgUVodBstFcVDRPpw==
+	t=1796545529;
+	b=NxXzvurG8tsBZ4GIlPSd0kogzcQZcympCRzYCaaHaLD9IgbN5DpIJaoeZ6tAWv66Mg1P
+	 Joys5XQqaIkkXEgCONxyeygtIOJndX4J67sBY49XbcUmOEMP3/FKspW+GLDGFoZAlm5fL
+	 wrmurMPzwznMt5b2QvyyjniN+A26c9G5AEQCRgqfpddhw+/1DIFZ+2YqBrneqCGHC33EN
+	 fImzPsWkthEkBReOcGkonKm2aZwpXTxJHGmmNOap56whQUL3y6hh2LBNYebR9PQhtVzFK
+	 qI+r4NDABNBSJhUmIOHoit6Zu/XvLEGnNrFVqs4xP6PKbHGmpIqbSPzMDtUsB5jEPeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796545525;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796545529;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=69IWSSJRHeSJr3K6WvdRCFJ42UqThjDNAKSbCalMgUY=;
-	b=dj2YguIs+jJafQM5YAVggvQBp9hFwde3CGKw/KVuH+rkHuHZqN9S8nQtcIV0NNqW8esv
-	 fUeyvl5T5OmXqCf0fca1dvFoG21dEdTpugTkz7m2aL2MM6B6N1M1TVPp2fkSTIRjvF0Yz
-	 D3nAtXNMK+2orh2tCJjwWWYU8/UiUZJonXatsiFEbtAEtbNQBAvI2T2K7YiNArJY99m4q
-	 3Plxz2EA4WjvKlYH9XQhH6PVJEbwGiFyfS+i1kZUWdmhbwlTK1fY4ELr11Bov4ak4sD+W
-	 vOZ/D+hIRmoq4yh9Q+DDodmBr1GumJSSylLXm5ATIQdCc71/UTMHrzfWkDSZpxATIMg==
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Sp4Nsu2vApA3LwwQ45cG/m5J+W6n97rqT1l3jB7Jv+g=;
+	b=m+yZ6y8UMyBsKbocmjKgoqFSxJOVthTUWda0W0GmfkMZwJ0N4Tfvw/D3bwIIOIdjMI1F
+	 KSAE5Ckb5O/3sY8rNo+6D2Z6BciWQ4E8lJ1TQqb9dyb8ZvMmgGthHmlcU26w7u54+dYc9
+	 f7TEgefPLVmJ6dXxCAkt3gfd2R0/zgcbLXJYktq8aHWUTIdPv0yG7R+IkU5uTYxP17dVI
+	 tl51UVoUmcLms53d0H8YQ+gTlmbbRvmzsthppbnGJEgAwRxQBZ/ulASw9eOhok9OftjcM
+	 hk+lBAm2hTqa3Lq4CGjH8pD1gNcPV9wUhtWSQg/eODNV9S9ZXUQNdfHh1vK7o87RMGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JJcK18C+;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="c/3DFYnp";
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D08D606A321
-	for <linux-pm@vger.kernel.org>; Sun,  6 Dec 2026 08:25:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D08D606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FDAB606A322
+	for <linux-pm@vger.kernel.org>; Sun,  6 Dec 2026 08:25:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FDAB606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JJcK18C+
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1a2761c69fbso5468199c88.0
-        for <linux-pm@vger.kernel.org>; Sun, 06 Dec 2026 00:25:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c/3DFYnp
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5e3f5d4b7so364034c88.0
+        for <linux-pm@vger.kernel.org>; Sun, 06 Dec 2026 00:25:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796545523; x=1797150323; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=69IWSSJRHeSJr3K6WvdRCFJ42UqThjDNAKSbCalMgUY=;
-        b=JJcK18C+WqtDD5wKgCOvQ364FSJ8ykMaQlw7enk34Y6LMfO1BoaYmrNXd4FrQT7ptP
-         qPutwsQa6CYvzBT+EgFGOoQlWBZdQDKlgbUHOMIMSEt0U9zBYQnnG5XNthPg+ZgarLha
-         JBu40UrAgWhbkBn0t49iS5WPWqJqwSUir7lNhOlmHifkv+PmPIn3D2hbtDgx/GXinJy1
-         nZtMo0EvCIu1VKThaj3waVz7b+2tFf8JsLDqdZ99MYdLqf68/cYT/tO/doMCW4A7PN8m
-         +iMhG6PigN2P7XlT8lCFMHMU4K3eemv1Y51Ybgi/h1lDjLIccD5fZlVGDplsqdva5qfK
-         UL2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796545523; x=1797150323;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796545527; x=1797150327; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=69IWSSJRHeSJr3K6WvdRCFJ42UqThjDNAKSbCalMgUY=;
-        b=LqT6s02oQlFk43zLNslKzFKjYOa4Q0EjmwFILvW4dCD9PUen1VmPuTkpLV81geY19G
-         7xY344ykAHopBpYfxrLHFjq0Ly0NF/PQD0D1NeQk+yAVP2eUaoRan5OvmIa2dlhPkLjP
-         jNWec0QJTSXiSKn/OEaod9luFrnqoK2nHqlT9OznqC1yjYg1aM67K+p94oaG395YC9mv
-         lOEFSi27l9yxzjIM0KjgfKRJD6gdvkkiALPYWqTK9eCyBT7TZ7m4e6Jd53dTvmLrYtqE
-         HJrx8Jfnt72HZGDfZZowwQho5BUT9MqDQ5P0HFnf3qK6N/GF5xYm9UmAiOfFu1PKXv17
-         TLew==
-X-Gm-Message-State: APuU4Z/QT06DI+rBDqbFYkoCGIRfU/Fdpk5mVvaiUOvLTwaitDR4TEz6
-	gX03KJaTpD5Vkn3cgFbBrEj8MM5s2yYR2+X7zPbjyh9E9+TKwtuo/IeS
-X-Gm-Gg: AZFdTZeUFyWzwlKX6y+OZYm6QA1z+KIaTVKdzDWrJMfDvMGhJnP+UhzM6/Bs14rRaPD
-	D0sodb+YwQkrc5axnKT2v5xWSvdMW6adc2LClLIndlJ1BvzjwfJOlMXaPL7CcwCEigwBcTShEfL
-	rqRGgxDYfOe+aMXVsbciW1InRnGFkZKoTu4lqFAaflkvwCwjBEdaxRI9WJ5HBIR0EzgwBsnbq4w
-	PRNxUqVezdlmJ2shCseZsSLP4bhOhQ20jqkKuGu5oLd3+i0+HHYxcpnMSCQo6jCWxsvYqWhSRmB
-	cro51mjye7BD9xJW03IY31eEYYwBflmmbw7yttwItp12B/elYUpN7RqeMJEl0ZO6EEHu3d/ezIw
-	D76XHAnUDMX/4s6ILEsNFQh4JzDkfnNHhfuJ5cTA8f7WGoOQaf14zNhffhSOVjWVf3RZK4kfQd0
-	o5GLH0hBSZve1eW0GUk4qlQv11K0vel1NT0uErY5NZYtbDBKL0Ao0vXBFD44jvR6eaD3ShT106+
-	9HDHDUGqoZtOs6WWA3v81VyNWzhs/Ei6o4KH/VmZlz63hfEz7pDqBA4wo4r0KbX7QIZYgZjwVlU
-	Io7fiiHHb9mlWX5NrgptqERRiconTZld6W4WD6jD4e7ZNOPA6Hjg/cGCIQ==
-X-Received: by 2002:a05:701b:2203:b0:1b5:c1c7:6a4a with SMTP id a92af1059eb24-1b5d70ed213mr7090159c88.25.1796545523348;
-        Sun, 06 Dec 2026 00:25:23 -0800 (PST)
+        bh=Sp4Nsu2vApA3LwwQ45cG/m5J+W6n97rqT1l3jB7Jv+g=;
+        b=c/3DFYnp5iJa6/zHhzXAkHvipwuWnizPy/hhaxghQJDN8/+3FYRp8bIHhjANS4HhwB
+         ZULDV2gJ4fnMzsSLI7nB1xWmb2f/tjtOglvHYbJPDmyraVVWrcezSNRU3446EsECIBNb
+         e8hb6Kl4dl4EfbNssRzSHR4Ue9vkdZWqqSr4rs6f5Rr+pSu3xE/gzIVcLi00g3ZWFTeP
+         Z/HfPyLP67MIKvidqSxX4fDviFf+S93MCfhGNByh8AJau2Uon3UL8GpFbSdpubupKuLC
+         YgeUsFSJ5QN5Zofj3JwWF/uu6IKBIycS76G8nS7QF6YJZw3UY9wA2FZOuPc8L059hOyT
+         l7Cw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796545527; x=1797150327;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Sp4Nsu2vApA3LwwQ45cG/m5J+W6n97rqT1l3jB7Jv+g=;
+        b=jUBg5JiKBw2ds5HOKKlI1tPVOUwxB71NQqoO2diMx18NXx4EKADoh3ReY53pYT+aag
+         s44CqCN9bvGwhozj9ZNuuxQRJZIXbNSwEPsJowYYFv458HpWzVxRGEyylI6hdQtE13dy
+         tET6CdOROPkCsIuqUfk6wlKuCcyls0adHJUD+NhRXxqz7MCKnpzMkesH6LWqGlSlj4Jk
+         tzAJ3WFocV5VJpy+YwPYSKr7Pe6wqeKMPJeKU4nZxgjLqZv9mXaxlTr64+i26+CZqDBF
+         wwUaf78d7izP0XMizDtj+3P958c9DW0DXmuNbF+AORUKC6m0DsSHczyopTx/BWBSyZIA
+         nm+Q==
+X-Gm-Message-State: APuU4Z9+n2KA8bnJPnx90TCYGeddtB/sKAjrpe33S/Qs1Mh4VnqMNFv/
+	MWlDenuCKDKWiIByyrhSZkpSodhVh1dHNGX2eybkuiOeecDVmYYF6LLS
+X-Gm-Gg: AZFdTZdwUDPzZyLSHROGcOe+aSJI4eO9L7UMofAVkkV22JppUFyIAbKbqRc0eADUxZK
+	w7IaHSrUWzYWsV/irTkgUyDLaFpwPzYhTlu7HvFHjzRKeejOcLD5c28+E13zkcGYPTddDML/mKO
+	OBtJn/iaxBF22TQQp+MhndTBoS2T+q1oqa0Wq4/x/JmYgCzXTFhlJ3btZPAvojNNtBZ0z9OpWhM
+	xeCZtBS4Yra2o4D8Dsqqjn2SZtmAkJNYUJ2D5It68dPkjXvbxSFBSMViqWjqkU0wNrK0udyQGaE
+	+Vl/MKD0Adc2Xg5Rm7AIDqw+9h0vGApdqXHO386ZbUPAxPgxfFWFDkA6g7UVgiDtA0nd1/BO4KN
+	+eAZ1SJ/IOoTUZMrpvPKZ5EWz9nTg/AIuTjWt/ad/VMhUwElO94Di5/d8sLTeyquoPYbtEs4uvO
+	geIvKRBGagwuQfFJFDlIzGWkeA9bpSnww8LjeArhLDzNujUVza4Dil5lPmin0443R1kSa23I2jQ
+	mo9zwZxT+m8qXeCKUUuFd8ChiPjHLAT78q8k/MQNeRW+GTuSB94vg/+Dqg9ZmiJJHvFTyhBhT1G
+	hU1gjULa+WU/ddvwQbPoeUodNY7W2QJgq0uhxY80JO4eCba1FbhXDkACfQ==
+X-Received: by 2002:a05:701b:4181:10b0:1ab:90a8:87a2 with SMTP id a92af1059eb24-1b5ced893b0mr9174756c88.11.1796545527158;
+        Sun, 06 Dec 2026 00:25:27 -0800 (PST)
 Received: from DESKTOP-0MCCH07.localdomain ([103.240.170.43])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644171bsm23353219c88.7.2026.12.06.00.25.19
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644171bsm23353219c88.7.2026.12.06.00.25.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 00:25:22 -0800 (PST)
+        Sun, 06 Dec 2026 00:25:26 -0800 (PST)
 From: Prachoday Sutar <prachodaysutar7@gmail.com>
 To: sre@kernel.org,
 	robh@kernel.org,
@@ -86,10 +88,12 @@ Cc: linux-pm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Prachoday Sutar <prachodaysutar7@gmail.com>
-Subject: [PATCH v3 0/2] Add TI BQ27Z558 fuel gauge support
-Date: Sun,  6 Dec 2026 13:54:59 +0530
-Message-Id: <20261206082501.10506-1-prachodaysutar7@gmail.com>
+Subject: [PATCH v3 1/2] power: supply: bq27xxx: Use i2c_get_match_data()
+Date: Sun,  6 Dec 2026 13:55:00 +0530
+Message-Id: <20261206082501.10506-2-prachodaysutar7@gmail.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261206082501.10506-1-prachodaysutar7@gmail.com>
+References: <20261206082501.10506-1-prachodaysutar7@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -101,65 +105,143 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The TI BQ27Z558 is a single-cell fuel gauge documented in the same
-Technical Reference Manual as the BQ27Z561-R2 (SLUUC54) and is register
-compatible with the BQ27Z561.
+bq27xxx_battery_i2c_probe() gets the chip type and the battery name
+from i2c_client_get_device_id(), which looks up the client name in the
+I2C ID table. The OF match table has no .data, so even when the device
+is matched through a DT compatible, the chip type comes from the I2C
+ID table.
 
-Patch 1 makes the bq27xxx I2C driver take the chip type from the OF
-match data via i2c_get_match_data() and use client->name for the
-battery name. Until now, probe always looked up the client name in the
-I2C ID table, so a device bound through a fallback compatible got a
-NULL ID and crashed.
+This only works as long as the two tables are kept in sync and the
+client name, which is taken from the first DT compatible, has an entry
+in the I2C ID table. A device described with a fallback compatible,
+where only the fallback is known to the driver, gets a NULL ID and
+probe dereferences it.
 
-Patch 2 adds "ti,bq27z558" to the binding with "ti,bq27z561" as the
-fallback. With patch 1 applied no BQ27Z558-specific driver change is
-needed, and the battery is still named after the exact chip
-("bq27z558-N").
+Add the chip type as .data to every OF match entry and get it with
+i2c_get_match_data(), which uses the OF match data and falls back to
+the I2C ID table. Use client->name for the battery name. For every
+compatible in the OF match table, client->name is the same as the
+matching I2C ID name, so the names seen by userspace do not change.
 
-Testing:
-- Build-tested on x86_64 with W=1, with and without CONFIG_OF.
-- dt_binding_check for bq27xxx.yaml and checkpatch --strict are clean.
-- Hardware: Kneron KL630-based board with a BQ27Z558, running a vendor
-  Linux 4.9 kernel with BQ27Z561 support backported and "bq27z558"
-  added to the driver's I2C ID and OF match tables, with only
-  "ti,bq27z558" in the DT. Voltage, current, capacity, status and
-  temperature read correctly. This shows that the BQ27Z558 works with
-  the BQ27Z561 register map; it did not exercise this series or the
-  fallback compatible.
+Suggested-by: Andrew Davis <afd@ti.com>
+Signed-off-by: Prachoday Sutar <prachodaysutar7@gmail.com>
+---
+ drivers/power/supply/bq27xxx_battery_i2c.c | 76 ++++++++++++----------
+ 1 file changed, 40 insertions(+), 36 deletions(-)
 
-Changes in v3:
-- Keep "ti,bq27z561" as the fallback compatible (Sebastian).
-- New patch 1: add the chip type as .data to all OF match entries and
-  use i2c_get_match_data() and client->name instead of
-  i2c_client_get_device_id() (suggested by Andrew).
-- Drop the v2 patch adding a "bq27z558" I2C device ID; it is no longer
-  needed after patch 1.
-- Drop the separate "Add BQ27Z558 support" driver patch planned in the
-  v2 discussion, for the same reason.
-- Put the driver change first, so the fallback binding never exists
-  without a driver that can handle it.
-- Correct the testing description. The v1 and v2 cover letters wrongly
-  said the fallback compatible was tested.
-
-Changes in v2:
-- Add a patch with a "bq27z558" I2C device ID. Binding via the fallback
-  compatible alone left i2c_client_get_device_id() returning NULL in
-  probe (reported by the Sashiko AI review).
-- Binding patch: drop the claim that no driver changes are needed.
-
-Link to v2: https://lore.kernel.org/r/20261126201959.28743-1-prachodaysutar7@gmail.com
-Link to v1: https://lore.kernel.org/r/20261126191906.25708-1-prachodaysutar7@gmail.com
-
-Prachoday Sutar (2):
-  power: supply: bq27xxx: Use i2c_get_match_data()
-  dt-bindings: power: supply: bq27xxx: Add BQ27Z558
-
- .../bindings/power/supply/bq27xxx.yaml        | 72 +++++++++---------
- drivers/power/supply/bq27xxx_battery_i2c.c    | 76 ++++++++++---------
- 2 files changed, 78 insertions(+), 70 deletions(-)
-
-
-base-commit: 7778cfebeb93187a47251df6ad3fbbb5709e6786
+diff --git a/drivers/power/supply/bq27xxx_battery_i2c.c b/drivers/power/supply/bq27xxx_battery_i2c.c
+index 63bfc868a6d..8e54dbfee2d 100644
+--- a/drivers/power/supply/bq27xxx_battery_i2c.c
++++ b/drivers/power/supply/bq27xxx_battery_i2c.c
+@@ -157,12 +157,16 @@ static void bq27xxx_battery_i2c_devm_ida_free(void *data)
+ 
+ static int bq27xxx_battery_i2c_probe(struct i2c_client *client)
+ {
+-	const struct i2c_device_id *id = i2c_client_get_device_id(client);
+ 	struct bq27xxx_device_info *di;
++	enum bq27xxx_chip chip;
+ 	int ret;
+ 	char *name;
+ 	long num;
+ 
++	chip = (uintptr_t)i2c_get_match_data(client);
++	if (!chip)
++		return -ENODEV;
++
+ 	/* Get new ID for the new battery device */
+ 	num = ida_alloc(&battery_id, GFP_KERNEL);
+ 	if (num < 0)
+@@ -173,7 +177,7 @@ static int bq27xxx_battery_i2c_probe(struct i2c_client *client)
+ 	if (ret)
+ 		return ret;
+ 
+-	name = devm_kasprintf(&client->dev, GFP_KERNEL, "%s-%ld", id->name, num);
++	name = devm_kasprintf(&client->dev, GFP_KERNEL, "%s-%ld", client->name, num);
+ 	if (!name)
+ 		return -ENOMEM;
+ 
+@@ -182,7 +186,7 @@ static int bq27xxx_battery_i2c_probe(struct i2c_client *client)
+ 		return -ENOMEM;
+ 
+ 	di->dev = &client->dev;
+-	di->chip = id->driver_data;
++	di->chip = chip;
+ 	di->name = name;
+ 
+ 	di->bus.read = bq27xxx_battery_i2c_read;
+@@ -266,39 +270,39 @@ MODULE_DEVICE_TABLE(i2c, bq27xxx_i2c_id_table);
+ 
+ #ifdef CONFIG_OF
+ static const struct of_device_id bq27xxx_battery_i2c_of_match_table[] = {
+-	{ .compatible = "ti,bq27200" },
+-	{ .compatible = "ti,bq27210" },
+-	{ .compatible = "ti,bq27500" },
+-	{ .compatible = "ti,bq27510" },
+-	{ .compatible = "ti,bq27520" },
+-	{ .compatible = "ti,bq27500-1" },
+-	{ .compatible = "ti,bq27510g1" },
+-	{ .compatible = "ti,bq27510g2" },
+-	{ .compatible = "ti,bq27510g3" },
+-	{ .compatible = "ti,bq27520g1" },
+-	{ .compatible = "ti,bq27520g2" },
+-	{ .compatible = "ti,bq27520g3" },
+-	{ .compatible = "ti,bq27520g4" },
+-	{ .compatible = "ti,bq27521" },
+-	{ .compatible = "ti,bq27530" },
+-	{ .compatible = "ti,bq27531" },
+-	{ .compatible = "ti,bq27541" },
+-	{ .compatible = "ti,bq27542" },
+-	{ .compatible = "ti,bq27546" },
+-	{ .compatible = "ti,bq27742" },
+-	{ .compatible = "ti,bq27545" },
+-	{ .compatible = "ti,bq27411" },
+-	{ .compatible = "ti,bq27421" },
+-	{ .compatible = "ti,bq27425" },
+-	{ .compatible = "ti,bq27426" },
+-	{ .compatible = "ti,bq27441" },
+-	{ .compatible = "ti,bq27621" },
+-	{ .compatible = "ti,bq27z561" },
+-	{ .compatible = "ti,bq27z746" },
+-	{ .compatible = "ti,bq28z610" },
+-	{ .compatible = "ti,bq28z620" },
+-	{ .compatible = "ti,bq34z100" },
+-	{ .compatible = "ti,bq78z100" },
++	{ .compatible = "ti,bq27200", .data = (void *)BQ27000 },
++	{ .compatible = "ti,bq27210", .data = (void *)BQ27010 },
++	{ .compatible = "ti,bq27500", .data = (void *)BQ2750X },
++	{ .compatible = "ti,bq27510", .data = (void *)BQ2751X },
++	{ .compatible = "ti,bq27520", .data = (void *)BQ2752X },
++	{ .compatible = "ti,bq27500-1", .data = (void *)BQ27500 },
++	{ .compatible = "ti,bq27510g1", .data = (void *)BQ27510G1 },
++	{ .compatible = "ti,bq27510g2", .data = (void *)BQ27510G2 },
++	{ .compatible = "ti,bq27510g3", .data = (void *)BQ27510G3 },
++	{ .compatible = "ti,bq27520g1", .data = (void *)BQ27520G1 },
++	{ .compatible = "ti,bq27520g2", .data = (void *)BQ27520G2 },
++	{ .compatible = "ti,bq27520g3", .data = (void *)BQ27520G3 },
++	{ .compatible = "ti,bq27520g4", .data = (void *)BQ27520G4 },
++	{ .compatible = "ti,bq27521", .data = (void *)BQ27521 },
++	{ .compatible = "ti,bq27530", .data = (void *)BQ27530 },
++	{ .compatible = "ti,bq27531", .data = (void *)BQ27531 },
++	{ .compatible = "ti,bq27541", .data = (void *)BQ27541 },
++	{ .compatible = "ti,bq27542", .data = (void *)BQ27542 },
++	{ .compatible = "ti,bq27546", .data = (void *)BQ27546 },
++	{ .compatible = "ti,bq27742", .data = (void *)BQ27742 },
++	{ .compatible = "ti,bq27545", .data = (void *)BQ27545 },
++	{ .compatible = "ti,bq27411", .data = (void *)BQ27411 },
++	{ .compatible = "ti,bq27421", .data = (void *)BQ27421 },
++	{ .compatible = "ti,bq27425", .data = (void *)BQ27425 },
++	{ .compatible = "ti,bq27426", .data = (void *)BQ27426 },
++	{ .compatible = "ti,bq27441", .data = (void *)BQ27441 },
++	{ .compatible = "ti,bq27621", .data = (void *)BQ27621 },
++	{ .compatible = "ti,bq27z561", .data = (void *)BQ27Z561 },
++	{ .compatible = "ti,bq27z746", .data = (void *)BQ27Z746 },
++	{ .compatible = "ti,bq28z610", .data = (void *)BQ28Z610 },
++	{ .compatible = "ti,bq28z620", .data = (void *)BQ28Z620 },
++	{ .compatible = "ti,bq34z100", .data = (void *)BQ34Z100 },
++	{ .compatible = "ti,bq78z100", .data = (void *)BQ78Z100 },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(of, bq27xxx_battery_i2c_of_match_table);
 -- 
 2.25.1
 
