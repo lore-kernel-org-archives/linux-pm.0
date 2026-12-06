@@ -1,65 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598223;
-	b=iHDg1Cz8VipO/ZF/7fyDS+/fxWbLPEV5jUYSucO+ADc4w2LZUilB5rBN+5CjLSVKq9js
-	 F3jef7tsDFx65ViFiG63mBvTAjZo9wU/7PaO5nO5fL5E+Lq39F1jjJ7UE+ZZW2GyUYUon
-	 MQy48dd9Crf0wmNQ44MZi2dRVWeXAzHlzPKRpG8FbhX9nr2vK62JIBtPA49VwN9c/7uRK
-	 k7NZqzwDJxCg7mp2E18p/cPFncJ+ybv3jarOJFjXYRA9z1FzVmQSReTsGjub4qnQrO5Kj
-	 5IwJ74MV4eUOTga947YZHWjECODUQo+PmNAhNa6muGknRn5d7BcTMnXv6uMEbgIzCTw==
+	t=1796598311;
+	b=dmAaVyuvCVIAjmycyX975zpxcHv6ajTpwmZdKvkJKDqzQS+DvSqLiQeSNFQovSKBNH2B
+	 vs/oNHY3yISDMzwKreLPCrynDG6jBdeAVxRf6tNFK6xqf2mCjQD5Qd0neQnjL/g5auKqd
+	 Y3BZziqPQSqEyqIo0gAZ10jilm9gmigjbiuQ/c05AWRf7GStiMbFaWldWurZ7EbSDgbh0
+	 lTJkihMhe/CmySzBdxALOfYuIn8dLc9P5SYKwpiyDOfHQ7uQlSRZtEJpI5jFuG8yXymbO
+	 5yQ8gGTP4sgCWUPr28Ua+fU053RogPAe+idJKCM6bBwo+FWgZJOz+0VEy5xps5DsnoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598223;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-MIME-Autoconverted;
-	bh=dGGaWXH4PLAlJdSRCnYWOywy0xJMmamBaL5yDjl2kPA=;
-	b=fXUD3gfvH9833eHxOMQ03mup3mdUwRKgfDbu194ny5kyKiPZiLCYzAlQRV0LwNAas08m
-	 CismLYgENVi5fmqPXHKtPadlUzhCDGDgMeAHaK8Uexm9D/Nq/XK2RTsSIdornJpjifrTB
-	 fenLeqxcCGqVxixGWX35vFUHUYF42S9N9hP6JVZu+LpjEO8h3SK7NjDdhfj8PIsUVs9Y+
-	 kW8ZnmUMoXctc1LI8HNhFs+Sg4BOd3cw3nHJ8s+JoUCAyFFWEb322zdO2xaorxjWFrhG1
-	 bWby0J02OevOEjrjzChIta5YaMOqKoiUC5cc1hZjXAaaL8RgJ8aRR/sLdksloU8b48A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598311;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=HGGmze+5p7e9RUU9u30yu447S04nxLV3XhVMQQUcqy4=;
+	b=nncton7F7yuVMnOZ3fBOR3QA1HAkU0HGC56dHi/cNjAaBAziXE/nswptnHJarSkv5OCC
+	 1wBtFpiuMRHEVZztX7TSs82sJBSCGhxRO4S4Z7SSb2VWLe7WxjNpacxYWzomJqFsIW75H
+	 S2SOu/y2MXuLR+Oa3LuW5X1jjbYYaG7XPXEAyPuzwuxUGBNUhlo98DAKWZcafK8AekhG6
+	 HVz0N5+iWO6ieULjFhY3+PN1rnyErVGJ7q0G0I50VwArVcOj5IZd1RlJEkqaQlMGjgPBO
+	 oWbWkjuvbClZRmxY8M9oj7PBAf69de8U2SW2tPKEUOLUbF34gtnZeElIEJpo4md+HKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tjozwik.eu;
-	spf=pass smtp.mailfrom=tjozwik.eu;
-	dkim=pass header.d=tjozwik.eu header.i=@tjozwik.eu header.a=rsa-sha256 header.s=purelymail1 header.b=iYkEUKOL;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=aHW1MJI1;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=elCsSDfU;
+	arc=none smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC0F5606A31F
-	for <linux-pm@vger.kernel.org>; Sun,  6 Dec 2026 23:03:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC0F5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=tjozwik.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tjozwik.eu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D29A160A262F
+	for <linux-pm@vger.kernel.org>; Sun,  6 Dec 2026 23:05:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D29A160A262F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tjozwik.eu header.i=@tjozwik.eu header.a=rsa-sha256 header.s=purelymail1 header.b=iYkEUKOL;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=aHW1MJI1
-DKIM-Signature: a=rsa-sha256; b=iYkEUKOL0bdRwzPNUdnHrYZoUpBwGQy5GqW9AozXVYtY9vAsW6ubzXtr33ADREXUlxw5urDWny6GpImGkGk8ripKRsrGUI6VBcuasQDiVMejIbkubzxYzsRTCWd2WuUeBb3gTs/Iuxh1as1k1R91pY/SUQmBihplplSfopkfxBXx/26PrwOmYYuTgCQhHSof9FlS6KKhVv7eFrsXr+0dzfYn+oWDyfZoak1qggGFro9i1qEPbwJh9WUFUvXWmdyrz+wvCwCjJr205+c5SgkN2dGpWQo9cPfhUBgt2BMcbHhdXiKfWmA9fxK3CdXo0nVaB0GV5UHH1Wu1pi8azdd/uQ==; s=purelymail1; d=tjozwik.eu; v=1; bh=sMFnops8IhydZXI50gBLK5Ym42ZImCrhypamCwmxVS4=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=aHW1MJI198DPwL18WCKtNU8N2UwchAlFOVB1ML/V94zE6SLfSa+L1YWhCBvu71ZUFc6ywzpjMjfZy95hfhzGcLWi3huVLkrmfKWXs/F1deReoLoVG/KYWkOny9fqGTxllVKS2Yvx4ty8pHWugBJp5ysCUDo5FhB/VkM/24xiY0HdU02J6w1gJAh08LKUBi/2e00cBDFkJcMFx6e1M+YbHh6Rquz0rHi97rlnnGH2jnIw+Ku1bWWWLIKY5e89ITw8GddFTV5NcecjrVOsLZKmKDdDAgmYht7bPAeLq5W9utatg/jWIr3XHlnCGXIK361nyOjuZXLgtzFEhE34C9OvYw==; s=purelymail1; d=purelymail.com; v=1; bh=sMFnops8IhydZXI50gBLK5Ym42ZImCrhypamCwmxVS4=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 1868138:1540:null:purelymail
-X-Pm-Original-To: linux-pm@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1802503796;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sun, 06 Dec 2026 23:03:17 +0000 (UTC)
-From: =?UTF-8?q?Tomasz=20J=C3=B3=C5=BAwik?= <tj@tjozwik.eu>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-Cc: =?UTF-8?q?Tomasz=20J=C3=B3=C5=BAwik?= <tj@tjozwik.eu>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Daniel Gibson <daniel@gibson.sh>,
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=elCsSDfU
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c5329af5fa7so205784066b.0
+        for <linux-pm@vger.kernel.org>; Sun, 06 Dec 2026 15:05:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1796598309; x=1797203109; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HGGmze+5p7e9RUU9u30yu447S04nxLV3XhVMQQUcqy4=;
+        b=elCsSDfUJhY6dzEx3dr4+bHAfklId4Gc/IUeh7wb/vkRqWF99CNichhkVsxmc9LVaK
+         KqdaDSqfSN4HK9rZL6Ctw8nadeRzEylk9lOyzCKKICpWAicBVIeMaHQWp7RqhmXFA8Hq
+         cdBP3+SA5EUJ8dCM1ldJPDMXISksiIyguStOqWBtbId1uqVIGINANrwKioGJVAYH5nYS
+         tyBY1sRTZP0fGIiPmpEQjFkFNwQzug6aWfE0BvLIi7f5K0waLVHBjhv4VYXq4M/AJ9R9
+         FAq1w2FD3JrEkJO7es5uqT0sXxnl5JGJW+82Gtz7vl3D6H3ZTA0M2MmOORI1dJWAPdt+
+         4b5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796598309; x=1797203109;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HGGmze+5p7e9RUU9u30yu447S04nxLV3XhVMQQUcqy4=;
+        b=MnASixo+HGncLcSDN+oZn1fpKA6w6XsLJPXIzfVHFB6uUOfwJgKR38aMqSXRGt6lcV
+         XGCanjeripURIlFJyxamC5rqIzYkUPK/2z9jJJ5ehmFSGog+P307iwlWod72w76nkvnt
+         PfZtNoM86uRvAI9j/gbekIMe946F58uAIoy1pkBLyD8EBj4II/gT2e4aZgV8tXSASw/k
+         Y378209h0ALxZwtxwfVmo4n5hjEJIHZahr0Tf7fwt7mLLqLtmheywquQu5H9lbpGm4/p
+         z4Lrx/LYdzbbmQYG/2RnAxzhZ2ZIEHE1hh2rz5FRenE83gyaeLkYDl4AG1ZR8G4hFcGn
+         TBtQ==
+X-Forwarded-Encrypted: i=1; AL+hErEA9JpbkaMBePq/qJ//HYOJO3Fi5EEJnK8ID2jHkhc2jcxJuMKnezZbv2Q0yVCYO47iH1s25Y9geg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/umGHCViLyjUAVKwWlolC2+5cvEB0vIZArEH6LvYH7dkvdzSE0
+	0QiCk3+Gh0cwSr30qIfs2ArTOgUBgMP3/DB4xacVmt6mmKSc3MT4EAFlqHL4tJWbhQ==
+X-Gm-Gg: AZFdTZeo9DZcPN7mS9LtrcnYLiZCTF7qGVZaa13kswkNsyTu7SiYwiXPst0+wjXKQN5
+	yvrCk4+vazz6CoN2BLGTeNS6X1kAbwXvPhO5KbditmEiChURrzitFhY3o7kEfDWT6dNIgw77kzs
+	iiymWZH+yqT0vrGude6ACp2zucMcJyAirLsIB6emMWijG26Ix1Oj05ZoaFhwhmKas/oIr61C1Z9
+	D0CWqh7BkHzoqx0jcDx1Rway+6Vh+No7V7ZFdSJpuUzc+CTpiODS1zrYl/OTglXCdPzss/Hv7C6
+	oL4XxJxt2TCFiOIvwbNFQoX6umfE7D35gTRmi6wjg2FmuE/UXf0g2HiJ7OVWvFsgnRbzewXRC85
+	MYSf567sMb6LRvZRFaXWLVKjYsCDC8oxmuinl2vcfV7totvuG+lxghoyrz2UGRDNwOX51jC0AWC
+	mXyIX9QrGFJjC4GflX3jkbPYiDhsAM8fW9/SzxaqF5w7l4kCZxhNh0gUf0g7+19c/JhzthtIiNo
+	3AVVZEfHCjlh3X2NUMMPxxFG8MC4W8OCjVcbMpt9sFxcWthxNf3X2utKONbddrgtQqe58C4Rg5R
+	aL5ivfcl6FyLNv6llF6s68WVhkMeirQeZX/bnqPyMO83iR7htjYoPmy5BQviXUY48pNFmhg1qtr
+	DOBsE9thdfoQARrfij4OHLY70vbOk0CZi3ZXjbKas+zGOpAJJLz7hkEudz21pMBRDxoRID7gyJj
+	bhaz0K9H+ArY5zdygAlsKdmwG6RUZW4pyjPLNktPDbrlFc5YC7Oq3aNbc0wy/2qdN1XpLJAhR5c
+	5vstrkdaqBu9E6bTuYHJtdovsu2D2LW4couu2RACjmsegkq9+O4UlrEoXR3dP5XAGT7oVb9w4C5
+	sxaFxHKIVQn3a6yqPLLgNLGWTBixdLgoAJYXZAPpR2lMLeGSgQdU+259mmMvpOn8
+X-Received: by 2002:a17:906:c3d2:b0:c52:6fa0:5f1d with SMTP id a640c23a62f3a-c526fa060d1mr338346866b.35.1796598309272;
+        Sun, 06 Dec 2026 15:05:09 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (p54aff5b2.dip0.t-ipconnect.de. [84.175.245.178])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525d80542esm364709566b.25.2026.12.06.15.05.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 15:05:08 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>
+Cc: Thara Gopinath <thara.gopinath@gmail.com>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
-	platform-driver-x86@vger.kernel.org,
+	Zhang Rui <rui.zhang@intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Stephen Boyd <swboyd@chromium.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	linux-pm@vger.kernel.org,
-	regressions@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: [PATCH] platform/x86/amd/pmc: Don't delay again after an aborted s2idle entry
-Date: Mon,  7 Dec 2026 00:00:56 +0100
-Message-ID: <20261206230214.67295-1-tj@tjozwik.eu>
-X-Mailer: git-send-email 2.56.1
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] thermal/drivers/qcom/tsens: Do not arm a threshold outside the trip range
+Date: Mon,  7 Dec 2026 00:05:08 +0100
+Message-ID: <20261206230508.629715-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -69,161 +106,95 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+Content-Transfer-Encoding: 8bit
 
-Since commit 0c2c928ea7d3 ("platform/x86/amd: Stop counting intermediate
-cycles with metrics table"), amd_pmc_s2idle_check() sleeps for 2.5s on
-every intermediate wakeup.
+tsens_set_trips() clamps both bounds of the window to trip_min_temp and
+trip_max_temp and always enables the upper and lower interrupts. With
+no trip below the temperature the thermal core passes -INT_MAX, which
+becomes trip_min_temp: 0 C on IPQ8074 and IPQ5332, -40 C on the IPs
+with ADC-coded thresholds (v0, v0.1 and v1). Once the temperature is
+below that value, the lower interrupt is asserted. The threaded handler
+calls thermal_zone_device_update(), the core computes the same window,
+thermal_zone_set_trips() returns early because nothing changed, and the
+level interrupt fires again. The same happens on the upper side, from
+trip_max_temp up to a trip above it.
 
-A wakeup event that arrives during that delay, such as an EC SCI, makes
-s2idle_enter() bail out without entering a HW sleep cycle. After the EC
-event has been handled, s2idle_loop() calls amd_pmc_s2idle_check() again,
-which delays again. If the EC raises SCIs more often than every 2.5s
-while the system is awake, this repeats until the next real wakeup, and
-the system never gets back into HW sleep.
+On an IPQ8074 with the lower threshold of one sensor written above its
+temperature, the uplow interrupt fired 42555 times in 5 seconds, and
+the handler neither moved the threshold nor masked the interrupt.
 
-This happens on an Acer Aspire A14-61M (Krackan), whose EC keeps sending
-UCSI notifications about every 0.6s. Since the above commit, suspend
-there no longer reaches HW sleep after the first intermediate wakeup,
-the fans keep spinning, and amd_pmc reports "Last suspend didn't reach
-deepest state" on resume.
+Arm a bound only when it lies inside trip_min_temp..trip_max_temp, and
+disable the interrupt of that side otherwise. -INT_MAX and INT_MAX ask
+for no event. A trip outside the range is no longer signalled by an
+interrupt and is seen only when the zone is polled; until now it was
+reached only through the interrupt storm.
 
-No HW sleep cycle happens between a check that returns with a wakeup
-already pending and the next check, so the time since the last HW sleep
-cycle has already been covered by the previous check. Record whether a
-wakeup is pending at the end of amd_pmc_s2idle_check() and skip the
-delay in the next check in that case. Every intermediate wakeup that can
-follow a HW sleep cycle is still delayed.
-
-Fixes: 0c2c928ea7d3 ("platform/x86/amd: Stop counting intermediate cycles w=
-ith metrics table")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tomasz J=C3=B3=C5=BAwik <tj@tjozwik.eu>
+Fixes: 634e11d5b450 ("drivers: thermal: tsens: Add interrupt support")
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
-Notes:
-- Tested on v7.3.7 (Fedora 7.3.7-300.fc45) on the Acer above, while the
-  EC was sending SCIs every ~0.6s. Three suspends of 399s, 1108s and 69s
-  spent 398.6s, 1106.9s and 68.5s in HW sleep, with no "didn't reach
-  deepest state" warning. The first two ran an earlier version of this
-  patch without the reset in amd_pmc_s2idle_prepare().
-- With pm_debug_messages, they had 1, 5 and 1 intermediate wakeups from
-  EC SCIs right after entry. In 5 of them, the SCI was already pending
-  when the previous check returned, so there was no delay. Twice the SCI
-  came in only after the previous check had returned, and the next check
-  delayed by 2.5s. Another SCI arrived during each of these delays, so
-  the check after it didn't delay, and the system got back into HW
-  sleep. Without this patch, that check delays again, and with SCIs
-  every ~0.6s so does every following one.
-- Ubuntu lists 0c2c928ea7d3 as the fix for resume hangs with a
-  Thunderbolt dock plugged in during s2idle (LP: #2168944). I couldn't
-  test that case. This patch keeps the delay for every intermediate
-  wakeup that can follow a HW sleep cycle.
-- pm_wakeup_pending() has a side effect while userspace uses
-  /sys/power/wakeup_count: the first call that sees a new wakeup event
-  clears events_check_enabled. If such an event arrives during the
-  delay, the call added here consumes it instead of s2idle_enter().
-  Such an event doesn't resume the system without this patch either:
-  s2idle_enter() bails out once, and acpi_s2idle_wake() doesn't see it
-  anymore. With this patch, the HW sleep cycle is entered right away
-  instead, and the next intermediate wakeup isn't delayed. Checking only
-  pm_abort_suspend would avoid that, but needs a new helper in the PM
-  core. I can add one if preferred.
+The lower threshold write and the interrupt count above were done with
+devmem on an IPQ8074 running a kernel without this patch. With this patch,
+a userspace build of tsens_set_trips() and tsens_set_interrupt() taken
+from this file, run against a model of one v2 sensor and of the core's
+early return in thermal_zone_set_trips(), leaves the interrupt deasserted
+at -5, -45 and 206 C where the unpatched code never stops.
 
- drivers/platform/x86/amd/pmc/pmc.c | 32 ++++++++++++++++++++++++++++--
- drivers/platform/x86/amd/pmc/pmc.h |  1 +
- 2 files changed, 31 insertions(+), 2 deletions(-)
+I used Claude (Anthropic) to help write these patches.
 
-diff --git a/drivers/platform/x86/amd/pmc/pmc.c b/drivers/platform/x86/amd/=
-pmc/pmc.c
-index 67731cd7c02b..7a6a9539030c 100644
---- a/drivers/platform/x86/amd/pmc/pmc.c
-+++ b/drivers/platform/x86/amd/pmc/pmc.c
-@@ -703,6 +703,26 @@ static int amd_pmc_verify_czn_rtc(struct amd_pmc_dev *=
-pdev, u32 *arg)
- =09return rc;
- }
-=20
-+static bool amd_pmc_intermediate_wakeup_need_delay(struct amd_pmc_dev *pde=
-v)
-+{
-+=09/*
-+=09 * Starting a new HW sleep cycle right after waking from one
-+=09 * can cause electrical problems triggering the over voltage protection=
-.
-+=09 * That is avoided by delaying the next suspend a bit, see also
-+=09 * https://lore.kernel.org/all/20250414162446.3853194-1-superm1@kernel.=
-org/
-+=09 *
-+=09 * The first check of a suspend doesn't follow a HW sleep cycle. Neithe=
-r
-+=09 * does a check after a wakeup that was already pending when the
-+=09 * previous check returned: s2idle_enter() bailed out without entering =
-a
-+=09 * HW sleep cycle then, and the previous check already covered the time
-+=09 * since the last one. Delaying again in that case would keep the syste=
-m
-+=09 * out of HW sleep entirely if wakeup events (e.g. EC SCIs) arrive more
-+=09 * often than the delay.
-+=09 */
-+=09return !pdev->is_first_check_after_suspend &&
-+=09       !pdev->wakeup_pending_after_check;
-+}
+ drivers/thermal/qcom/tsens.c | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/thermal/qcom/tsens.c b/drivers/thermal/qcom/tsens.c
+index 3e5a501a4910e..61d4d8f8f1fa2 100644
+--- a/drivers/thermal/qcom/tsens.c
++++ b/drivers/thermal/qcom/tsens.c
+@@ -755,6 +755,7 @@ static int tsens_set_trips(struct thermal_zone_device *tz, int low, int high)
+ 	struct tsens_irq_data d;
+ 	unsigned long flags;
+ 	int high_val, low_val, cl_high, cl_low;
++	bool high_en, low_en;
+ 	u32 hw_id = s->hw_id;
+ 
+ 	if (tsens_version(priv) < VER_0_1) {
+@@ -770,6 +771,17 @@ static int tsens_set_trips(struct thermal_zone_device *tz, int low, int high)
+ 	cl_high = clamp_val(high, priv->feat->trip_min_temp, priv->feat->trip_max_temp);
+ 	cl_low  = clamp_val(low, priv->feat->trip_min_temp, priv->feat->trip_max_temp);
+ 
++	/*
++	 * A bound outside trip_min_temp..trip_max_temp, such as -INT_MAX or
++	 * INT_MAX when there is no trip on that side, is not armed. A clamped
++	 * threshold would fire at a temperature the thermal core does not see
++	 * as a crossing: the window stays the same, set_trips() is not called
++	 * again, and the level interrupt stays asserted for as long as the
++	 * temperature is beyond the clamped value.
++	 */
++	high_en = cl_high == high;
++	low_en  = cl_low == low;
 +
- static bool amd_pmc_want_suspend_delay(struct amd_pmc_dev *pdev)
- {
- =09/*
-@@ -762,8 +782,9 @@ static void amd_pmc_s2idle_prepare(void)
- =09int rc;
- =09u32 arg =3D 1;
-=20
--=09/* Reset this variable because this is a fresh suspend */
-+=09/* Reset these variables because this is a fresh suspend */
- =09pdev->is_first_check_after_suspend =3D true;
-+=09pdev->wakeup_pending_after_check =3D false;
-=20
- =09/* Reset and Start SMU logging - to monitor the s0i3 stats */
- =09amd_pmc_setup_smu_logging(pdev);
-@@ -793,7 +814,7 @@ static void amd_pmc_s2idle_check(void)
- =09struct amd_pmc_dev *pdev =3D &pmc;
- =09int rc;
-=20
--=09if (!pdev->is_first_check_after_suspend ||
-+=09if (amd_pmc_intermediate_wakeup_need_delay(pdev) ||
- =09    amd_pmc_want_suspend_delay(pdev))
- =09=09msleep(2500);
-=20
-@@ -806,6 +827,13 @@ static void amd_pmc_s2idle_check(void)
-=20
- =09/* remember that first check after suspend is done (until next prepare)=
- */
- =09pdev->is_first_check_after_suspend =3D false;
-+
-+=09/*
-+=09 * A wakeup event that is already pending here (e.g. one that arrived
-+=09 * during the delay above) makes s2idle_enter() bail out without
-+=09 * entering a HW sleep cycle.
-+=09 */
-+=09pdev->wakeup_pending_after_check =3D pm_wakeup_pending();
+ 	high_val = tsens_mC_to_hw(s, cl_high);
+ 	low_val  = tsens_mC_to_hw(s, cl_low);
+ 
+@@ -780,13 +792,14 @@ static int tsens_set_trips(struct thermal_zone_device *tz, int low, int high)
+ 	/* Write the new thresholds and clear the status */
+ 	regmap_field_write(priv->rf[LOW_THRESH_0 + hw_id], low_val);
+ 	regmap_field_write(priv->rf[UP_THRESH_0 + hw_id], high_val);
+-	tsens_set_interrupt(priv, hw_id, LOWER, true);
+-	tsens_set_interrupt(priv, hw_id, UPPER, true);
++	tsens_set_interrupt(priv, hw_id, LOWER, low_en);
++	tsens_set_interrupt(priv, hw_id, UPPER, high_en);
+ 
+ 	spin_unlock_irqrestore(&priv->ul_lock, flags);
+ 
+-	dev_dbg(dev, "[%u] %s: (%d:%d)->(%d:%d)\n",
+-		hw_id, __func__, d.low_thresh, d.up_thresh, cl_low, cl_high);
++	dev_dbg(dev, "[%u] %s: (%d:%d)->(%d%s:%d%s)\n",
++		hw_id, __func__, d.low_thresh, d.up_thresh,
++		cl_low, low_en ? "" : " off", cl_high, high_en ? "" : " off");
+ 
+ 	return 0;
  }
-=20
- static int amd_pmc_dump_data(struct amd_pmc_dev *pdev)
-diff --git a/drivers/platform/x86/amd/pmc/pmc.h b/drivers/platform/x86/amd/=
-pmc/pmc.h
-index 4633abf2cca1..f18d78b19c12 100644
---- a/drivers/platform/x86/amd/pmc/pmc.h
-+++ b/drivers/platform/x86/amd/pmc/pmc.h
-@@ -137,6 +137,7 @@ struct amd_pmc_dev {
- =09struct quirk_entry *quirks;
- =09bool disable_8042_wakeup;
- =09bool is_first_check_after_suspend;
-+=09bool wakeup_pending_after_check;
- =09struct amd_mp2_dev *mp2;
- =09struct stb_arg stb_arg;
- =09const struct amd_pmc_cpu_info *cpu_info;
 
-base-commit: 55b53566aca7ffffa2b0447ffc02e6b1dabca634
---=20
-2.56.1
+base-commit: f79e51c70ef3209103fbe0200a1a012eaad763d9
+-- 
+2.53.0
 
