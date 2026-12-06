@@ -1,89 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796534175;
-	b=yL14u2qor1SB1OoEqSrRlEzJuQl1thSPsJBkI56A96xykojt2ddtjCpVyA2BVfumhxAz
-	 36UMzijILeJLSGC3Ol/8anbypyjVp3Ag8ApbImL6Q0vJOkOuW1KaV+hCPquAgaiZY0Tg5
-	 Zv57B8OYnvkQSmS9RgNkUnQqyyu33ABFyjyjtpJ1LABLNxRj1TPaJqzehPYrNH/FysSq/
-	 Vdk/gsHzLI8F1dbTK+aayJT9RG1xv6cw/f/W8F2FN9+gYjVwNZC3R3ZUaFvNDun0wROeX
-	 /7M2ETFUzZxCDfW+q/Mb5E9M5rgybTbB+Rmx+X1/aALuSX7c6dcyP1+5shX2azrO0Lg==
+	t=1796534185;
+	b=NFzSfPg9JzTV1MGDIs6+/f3Z1VZfzjZXjgso1PVwA9bIh2O0h4dIKHYtoEvMDJ9UVWap
+	 E2naP/N1R8LPfcf0FAQ1XCYfd4dl3Yt0+hZ4E+TIO77m0TL0M6ocagWxJQBgLJrKujFgv
+	 lRHXWSJw5Oz4WV7fhOwfm8rLUjktG7M5rwe/HhaicvZDq8W+TJ1eUZsz5sQ0wFG4eZW3K
+	 L/cDQtdHuxnMkIFi0GCHHRjPxany4Uadinctx8uX5LSx/HI3azJcQcp3TebOepf9CWsM4
+	 5H8yfkPKhsuDeBHii18nqR9+pk8w6ODeUUNjDKcraL4rX7PS6Y+73JP1hr3EkzTSFiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796534175;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796534185;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=e/qdEX0XrS/6/RjHtmA+kgIqhRJN+pvukxpyDjbLp10=;
-	b=rBupa2L6DOoANWNOZ5CiJCQMwxME6+q3ESx6agPypKhSVrWyjIoN9MsNN+k8KfKCVJk6
-	 +RdqCc5ToLsARUvKpuS7FsPKZ9aYi6IpxeUSQ8yiRJ0lZtdkBcJcNz+BMWKbi3k1J33bw
-	 bVy0d4xRm3jlfQ3Jf1DU0bCfer+JbN2TRImKEeK7s3Pl8/MUfWpESQr1M/R/lrTkcnoxT
-	 O3TjuP+LbllDy6VAmNJT5bB5xS3KpQybZ9+cdeqMSuQDkoVNxW6/wrRWQ7Tts3Koorlrd
-	 DwF3v0lCJcq+EAMx813Vamxr/gUOX1zXP0tN9ZT9Tv6VvMZn7w/N+vfyI5Tf5JvN5xw==
+	bh=ZGS1Py8WHF0GfRdlamLzwIG70zzkUOS3N4d1EypmVHo=;
+	b=SpfDgL0JPvo4rBm3XnN8ONCe4xq1fqGT9QUqAMlzAIeJzk6zpRgBaefr3M/Co9OA+hT+
+	 JJImyyiPCXU0RBTfGAs1nsShFhAmsdejWnQyeATID3VW/2O3uOinINC4sUgj0aSHusv1z
+	 5506EUs6zszIt+mc9SDG2IBxcxyalezJYePR2C2laLg3IGTtaoTHCCP79QeYjASXmhSxL
+	 6DCV92bDA2LikpepAR9V32IXMsHg2EDGRkY209U8kx13i4uhC3BtoveccewwOAxzhK1lA
+	 U2go8Txxk1VLcRqlLVbP231hon6iRrQ+iHpwa1qOWuuP3rOp4R/J2I/NKTBLkqxrI2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mn5VxedL;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="t/zWze+T";
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D487F606A338
-	for <linux-pm@vger.kernel.org>; Sun,  6 Dec 2026 05:16:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D487F606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58447606A322
+	for <linux-pm@vger.kernel.org>; Sun,  6 Dec 2026 05:16:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58447606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mn5VxedL
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-387609bc451so997773eec.1
-        for <linux-pm@vger.kernel.org>; Sat, 05 Dec 2026 21:16:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t/zWze+T
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-3874cf36e63so3371233eec.0
+        for <linux-pm@vger.kernel.org>; Sat, 05 Dec 2026 21:16:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796534174; x=1797138974; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796534183; x=1797138983; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=e/qdEX0XrS/6/RjHtmA+kgIqhRJN+pvukxpyDjbLp10=;
-        b=Mn5VxedLU6AJsL9jlqmyr9RuGlgYxpWiSnOKt8YX54J+XNCUB5vQn/hNiwDXsfE2ro
-         NCXtX+J3OjOSoDXPX3TMQVzGu7Edk3rYZpuBJTHr3zWivDLCN5lHzqKb944qvta/MDLf
-         Ykb8zdN2rprlQiWYPqGz2wkg8GVyacHyJ2WYEKQItlcdyQKNSGyFP0UBfHYRzJj/x4ci
-         iyzXe2lexRFBeUnTKZTvyfcpkgGdhOcHtTgqGszUfX5MNsY7hH066A9nUj2iLvtYzVRo
-         RSYLlGMj+6sESAcxhf1uVM5kfyBYSYgLgi0GWI9XxHEzOOFiBoPyOU9hmlt0YnJuOZZp
-         BOvw==
+        bh=ZGS1Py8WHF0GfRdlamLzwIG70zzkUOS3N4d1EypmVHo=;
+        b=t/zWze+T4p59YrPCtaKlGz4NE/pYmNoFNP2g91wLOGq9pi1Z5v5g9CtbPrZRPGGmkq
+         uK/NjJLHkctSWmwUq4120gefRPQw9INWq0FCGz6V4hBTyFnGj7pRa85EGTOpnU6tl/6o
+         TFv9PdCrgXEQ2tkgiflnW4PloYj2V8AyZQezTdBX6Lxu/1sSQxdguskHdzrbZvacX46l
+         JfS1xS4MpJO/YhUco1Azy4wkLi/SrhKnBNwaa4YMMssjvhFhvaG9Fr7umbTVpI9RDV3V
+         Si7b/J+OsuoE06uLf3b8YRSYFhb4zM3I2reIfc+ssMz8G5NXWesmmOQA1ah8Hd0hwisJ
+         8anw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796534174; x=1797138974;
+        d=1e100.net; s=20260707; t=1796534183; x=1797138983;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=e/qdEX0XrS/6/RjHtmA+kgIqhRJN+pvukxpyDjbLp10=;
-        b=T/ceBl2JftX/VKLJPUbo4zgncUi2kV68DICiSRVyntlH1SwsIYnUqkvYk8FzwLrzmt
-         VHuI3eCWLpZhoDTTFttMsnSCfQjAHE0zdxZyWxWcjXWgyVm6ZwUzNV0ttRpyX5S9djTo
-         fFp4imkCtTpdpdKnwJUAVEhmRE/3zqnb0MtfUvz8UhL23EI3kyLbo03yaGmt+0wUMaWD
-         8A2x/kCBLEO15UkAJk0MbV45oE3SXFkbdw/zRuf7EsjPol970fGFGcSWWnzgwGohqFQ+
-         wfGUMgBnUPoFEHN3USisDki3R8exnfVcqiN831fqiCWnyEDwY70Ijiny3SdMvs7tQT3Y
-         ia5w==
-X-Forwarded-Encrypted: i=1; AL+hErFx9db9lnnmKmtcn7bOBLfk0tAcfuSRIz8nuG58SQ2aTTWkIoRlX4dKmD9C9VE6c3LOL4+AgyRoyQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFZUqmNvRHgIWsscyu7LIdGFkgSgJKu54WeqG1MJQf3zCkPKJqN
-	7Ib/YEK92P1f4N4Zcu1fYAb7fe0XzMk5gTzY/W4hvY/sohYOCVmIwuLxdvCMszou
-X-Gm-Gg: AZFdTZfqMtSOtJ4HHOo26W9jwYveuAx4cOpxrol/dYx7rOvZMjBQO3pl8HR5atCwaMz
-	mvIb7xkXRDWRiQdnBeNMia6aEEUPS9T+YgQkXU9jRx7fKi9mx1g3M4hg6UzHlzWw0rAYPb5GRKK
-	P1c2XYyD63k7ucWvJjucyxan2KeMCvDH1t9icqTW3FS30Cn++iFI+wq3Oz3l8BXZOhk9MNGkYur
-	WGm8hJq8508by8QGz9J2WqieEoS/rl2WH5WI2weJBgHbbGCqeu3rHpaecYmEb6Dpc8bCZjbUpDZ
-	gBUiQg9H1vavFRpNsMOIuyhuF39ZIpDLc/ELQlE+VqTe1EDUgXwpreUiFU44zf0AQX/76O9m7s6
-	ozFdF3ww/Xh6CLdHVXDOw+F3QoR0y0pewqyJsx9ab+5oKZ/044krCHB00qMWe4KkGPUPf1TM/Bh
-	UQSbeYfuNnF8yWeLuBvjr7z4777fVkDhE1L7cH8XgR5Ix7c9Kr8aBt+rC6SShC4mHrohyW/5DRW
-	jLq5obx6+9Rey8tAEsg+trYuh5r2EPciptaE7TZwZeqSZoyVY+C0ZxDKQG4sqj4LAoLNUvBuda5
-	bzozUFB+aUNKPcsDOKHczuvTFht2/A4hi09WiLlwyDgT+wYbH7kh80uwK/TJkpduCaYzjWZc5zn
-	4K6BeGr8=
-X-Received: by 2002:a05:693c:8212:b0:386:a75c:4a78 with SMTP id 5a478bee46e88-38742d6a693mr10169685eec.15.1796534173821;
-        Sat, 05 Dec 2026 21:16:13 -0800 (PST)
+        bh=ZGS1Py8WHF0GfRdlamLzwIG70zzkUOS3N4d1EypmVHo=;
+        b=Usd3sT+TfYgWBLJ98kfLAl+9Rg2V3z041WSyAIEw7y8na0RRGdspST/uFIFe8odVNq
+         Z4WWuMentl8ZnCwxAkTLzrbCY4LEcfuCNWVxYv0zukN4z19GUVdUPBKi2Tv+D2uXr9Sk
+         2eRqq3s2G/qqH5AaVRiPwg5ogKNLj8pMS+6fT1m9+YEWWmSWa4sSj8NHFsFi3dkJKANc
+         Qo/tK3CpJU1Fmgtacjjx1cekpsKoKs5QvoqVok2k+uOLDKOb2JZRGET0MMrprBnlLqCL
+         IOXRS5Npb2uHa4ISD5KTGULDHjWh/ZWyZTqCO/op5FDdVeHr14dGIQQPBmNd4jW7xLY1
+         9ZUw==
+X-Forwarded-Encrypted: i=1; AL+hErGKcuhKFZwKxWxHTrgQUzRv0nSsFu6Kx/enjuzCe66aKkYpTK+JWkuIw8iqmDYJFYFaTw4SGUrZ6Q==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/VvCA8t01OwFrlx0K3DkOz/hkg9jd9HM08XMaoRXs5IglVk8Gz
+	rzbGWVLn1e4dmQBx5R/oPBatytqawsSIlSBm/nb67iAkREBSDfqoHYcrPwXpQmcV
+X-Gm-Gg: AZFdTZc7XyZmOZrvkVzLsyBLrGX/nVsmI2RUXnDiBAzh7oHhM8gnYiRn1PVaT8S/C4M
+	O5FuCB46/ljS+wQ/7vh6SRgGK+Kv4KkNLYZ9Dl6kurtG2rfDNbdyNlDpnKUnT8gWNifP5DWYkY2
+	pOkB6y95A5bI42SO1v9aq8Ypy/2WXxlm5DrcXcHLCzENmpdlzW4YzVjTjqdXcg0vipxmwmCCeRH
+	xkkTPk1KXd4iN8rkLKnEJBu00VcMM08kb4bcCqMyATVuKQmOyLrBM9VkQQs9VJ9mBnZpaT/jpnb
+	RTAxcgNyhOx/OTIGRXVZy7Y7z4q7wjmPCZtU6nZOJeVachFurTQCr/USv+Mw7Yy0CyqwxhgOG8z
+	kNKUOsvQtStT6I5IWvKfoc2aHx0JQhFgDT5t0xNfs+oYVuHnkSImPEAtsiUVf6YLVQNzpwBbdBb
+	RzTfLRqalqgvQL9paxCpN/njtlL1xH7kWerj57xQuDkMTyUTiM5wH/Emn0Ml8Fz8qoF5UPCdfAR
+	7YHnG5x2hwQEuITmvWRi4WcLzDRoYJryyrTBJuG+8D1LZXVRy2Q+izxZOHBJmaGALjQdW2BtsUP
+	pXldOtGrn3hT2NtXdpow5DYCtVTTbdNKkYxJnztfWW8Px+pEX676VLe//wFg/GvtLeXavAK0Psu
+	RvMLXqk0+HFaq8Bmjo4Pv87WY8nzlWQ==
+X-Received: by 2002:a05:7300:d213:b0:381:6b5:56e6 with SMTP id 5a478bee46e88-3875211bd90mr6601042eec.16.1796534183545;
+        Sat, 05 Dec 2026 21:16:23 -0800 (PST)
 Received: from Sobhana.localdomain ([152.59.222.253])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5c89sm42643132eec.18.2026.12.05.21.16.04
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5c89sm42643132eec.18.2026.12.05.21.16.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 21:16:13 -0800 (PST)
+        Sat, 05 Dec 2026 21:16:23 -0800 (PST)
 From: Sreeshankar K <sreeshankar0910@gmail.com>
-Date: Sun, 06 Dec 2026 05:15:16 +0000
-Subject: [PATCH v18 5/8] thermal/qcom/lmh: Add support for Qualcomm SM7250
+Date: Sun, 06 Dec 2026 05:15:17 +0000
+Subject: [PATCH v18 6/8] dt-bindings: firmware: qcom,scm: Document SM7250
+ SCM
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -95,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-sm7250-v18-5-954befb935bb@gmail.com>
+Message-Id: <20261206-sm7250-v18-6-954befb935bb@gmail.com>
 References: <20261206-sm7250-v18-0-954befb935bb@gmail.com>
 In-Reply-To: <20261206-sm7250-v18-0-954befb935bb@gmail.com>
 To: Taniya Das <taniya.das@oss.qualcomm.com>, 
@@ -114,67 +115,38 @@ To: Taniya Das <taniya.das@oss.qualcomm.com>,
 Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-pm@vger.kernel.org, Sreeshankar K <sreeshankar0910@gmail.com>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Petr Vorel <pvorel@suse.cz>
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Petr Vorel <pvorel@suse.cz>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796534114; l=2011;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796534114; l=880;
  i=sreeshankar0910@gmail.com; s=20261029; h=from:subject:message-id;
- bh=Lxq3CFJseoO9ilL46Y4nPxsD/4r785eSj45LGGuWSIA=;
- b=CMEfwfHoC6es44S56rrqIbE/lAzEpU++vwM7sfvg8UOY8g2ZWVQIlBYbjzPyLxGrFEfwHoFNI
- YoGfV2RSkOxCafnJiXf5XiQ9VsAqeR9H9JQ/3nr67CYb12jg/neud9Y
+ bh=Iek0wPbNgnvA9RR3uq8PWC5Nc8mc9/VH/211tSNi/84=;
+ b=p3JT5A6ehAGJTFOBopADuI6ZpQYK8nifBmmlvkkJd6WTnus4kowWyuk4PAIAotjaq1bwlDHEU
+ OIFV5zul5O8BQsjMifbjberdJ+iW8J7owkhHZx9F7VtHWeo+QKOdBd0
 X-Developer-Key: i=sreeshankar0910@gmail.com; a=ed25519;
  pk=CGSHduvtn2hwLCNRXRc9s/fh6X8PH/zNdp08zC8hOuQ=
 
-Qualcomm SM7250 features an asymmetric 6+2 core topology where the
-Silver cluster consists of CPU 0 to CPU 5 and the Gold/Prime cluster
-starts at logical CPU 6.
+Document the SCM compatible for Qualcomm SM7250 SoC.
 
-Add the SoC match data defining the CPU-to-node mapping (CPU 0 to
-LMH_CLUSTER0_NODE_ID, and CPU 6 to LMH_CLUSTER1_NODE_ID), and register
-the "qcom,sm7250-lmh" compatible string so both LMh cluster instances
-can probe and register their respective DCVSh interrupt domains.
-
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Reviewed-by: Petr Vorel <pvorel@suse.cz>
 Signed-off-by: Sreeshankar K <sreeshankar0910@gmail.com>
 ---
- drivers/thermal/qcom/lmh.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ Documentation/devicetree/bindings/firmware/qcom,scm.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/thermal/qcom/lmh.c b/drivers/thermal/qcom/lmh.c
-index d796fbeae..037f7bc8f 100644
---- a/drivers/thermal/qcom/lmh.c
-+++ b/drivers/thermal/qcom/lmh.c
-@@ -110,12 +110,22 @@ static const struct lmh_cluster_map cluster_cpu04_map[] = {
- 	{ .cpu_id = 4, .node_id = LMH_CLUSTER1_NODE_ID },
- };
- 
-+static const struct lmh_cluster_map cluster_cpu06_map[] = {
-+	{ .cpu_id = 0, .node_id = LMH_CLUSTER0_NODE_ID },
-+	{ .cpu_id = 6, .node_id = LMH_CLUSTER1_NODE_ID },
-+};
-+
- static const struct lmh_soc_data sdm845_data = {
- 	.map = cluster_cpu04_map,
- 	.num_nodes = ARRAY_SIZE(cluster_cpu04_map),
- 	.flags = LMH_ENABLE_ALGOS,
- };
- 
-+static const struct lmh_soc_data sm7250_data = {
-+	.map = cluster_cpu06_map,
-+	.num_nodes = ARRAY_SIZE(cluster_cpu06_map),
-+};
-+
- static const struct lmh_soc_data sm8150_data = {
- 	.map = cluster_cpu04_map,
- 	.num_nodes = ARRAY_SIZE(cluster_cpu04_map),
-@@ -266,6 +276,7 @@ static int lmh_probe(struct platform_device *pdev)
- static const struct of_device_id lmh_table[] = {
- 	{ .compatible = "qcom,sc8180x-lmh", .data = &sm8150_data },
- 	{ .compatible = "qcom,sdm845-lmh", .data = &sdm845_data },
-+	{ .compatible = "qcom,sm7250-lmh", .data = &sm7250_data },
- 	{ .compatible = "qcom,sm8150-lmh", .data = &sm8150_data },
- 	{}
- };
+diff --git a/Documentation/devicetree/bindings/firmware/qcom,scm.yaml b/Documentation/devicetree/bindings/firmware/qcom,scm.yaml
+index 40a267c54..ee02a9c20 100644
+--- a/Documentation/devicetree/bindings/firmware/qcom,scm.yaml
++++ b/Documentation/devicetree/bindings/firmware/qcom,scm.yaml
+@@ -76,6 +76,7 @@ properties:
+           - qcom,scm-sm6350
+           - qcom,scm-sm6375
+           - qcom,scm-sm7150
++          - qcom,scm-sm7250
+           - qcom,scm-sm8150
+           - qcom,scm-sm8250
+           - qcom,scm-sm8350
 
 -- 
 2.43.0
