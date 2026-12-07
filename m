@@ -1,78 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796656968;
-	b=qjXZ3Z68ttYQd9pRbcizhn/dKuuuWknJxBggnzbmt4uk3+H5mj8klUFvFKsq3Xb0ipbe
-	 pqBJVZFPEUE82x2FJya1bxDgXtLMJBvMbNn6FdYnfojpu+cMkU1mgjSeDd8Gh1NTQvvU6
-	 9ymSWOZ0+2V8Ur6qSmd7vtgq7cEKekx7/q/956P+joNNSv4Il43zlP1a3NeEZLKkBGUKi
-	 7dj28W5N/fdnrC/p12bMiDVh02CIwIADitU0PwbznuBhMw5W1s2wQl2nhcNoJEd7h3nbG
-	 sTUS0Ts7im8lYAta91UGW4xydnvpfGUdYFMUBUOBPzM1PAvNIcKYSn6lF7HjMoTrulA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796656968;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HKfus5HL+PXI3VBGLQwTnSP3na3nvvlZUFD+qBsrDe8=;
-	b=Xo3HxpeEhFruwJfwiYCRjSdjXar+Q5u6LgbdjKYjYYVMJvgSrUVXCfa47A7ckw0ZBXNj
-	 a5XZfjMD+QNBOCS6/+FMW5kRqzSHQzDDi4GzBoTIdSvbSkizreizBsC47Dg4FYpgVJrjd
-	 L3Twg2DaTUx3uRGBQEfSS+A1J+CyzIjLsE5zaGhqVQop7kT7TO/Vx9XsPrqAc31g0UxOF
-	 t/9N1/Q0d+4sW6XQv4KkLMPuUvdOshN2mCXFQzuW3bJAeUabAOkMzfcCDfCpScw0aMuAl
-	 oDWDXSvXDtuiO2IYbRpRyhrGmAqZN39YHRqGRi0SMaMXlMx6u1N2T9Bg2+5YCjaNLHg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CaizQQFs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796656976;
+	b=UG86zVaPqGk0Cw98bpudfYkDoCpeJWsFEjw/y7ADF4pQJ3qlMzq6rUfq5i5pk8cVVVPY
+	 47pQSbfc4pevmju7RnxLzip++GssO/e2UHy0L/p5Ee3IOa84lDEkhwRbKm7jjwUXNA7rM
+	 dAQOO8zNJAs0X0Elso1NlSlj1AaRAASxooBB3oS9MzsqSTSRqZz2L6AnZRXYvj8PKhiY1
+	 Z10QlVuQdro/0Ez/2rj+rQcskpauVzdO+P3+EzJvcxF6YnnfimGiWdgA5etMzr3NHsHcQ
+	 7eDhDIyjDLyDfmKqEOEDYT5hNHPm3QwN4MZ6Ff/N/5RQ46A3/+eLRk710615gNukTBA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796656976;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7SAMB7wiFK/atdS7m+cpRNeXki1DH1ECosyFdSPwmJg=;
+	b=fn8Pu7RZu0mLf7du4bIs2hCEsOkavpjyZs/sPveR5UliLMai3SNDw9OAvQvFIL3FHURn
+	 9orcxHho0NHtzVSkp8ddYPYa/QlqRqEld2685OuF4arVYHxIUzsTrsV3v4kjtCTOYTZ8l
+	 tC19uJsuLZwY70VcntMXECGNrKNvstRmVFWQZUmduRwHZsj1Con7HvkLL/ltJTrUrKC4d
+	 k+sgqcUomxTzjjTwue20wI+VJteFAHHUHh3qD4vyV97wSM0IITx/+7F6W8Ah/kbZa954j
+	 5I9o9WmLvGvcnsZre0FiTu4uNS/2gyTi7ZeRD8YRu3bOWu/ClpGsYEL/ydJD/Myl0mA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGTEnfNC;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3660606A69D;
-	Mon,  7 Dec 2026 15:22:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42188606A685;
+	Mon,  7 Dec 2026 15:22:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CaizQQFs
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796656968;
-	b=1wq9mJuxA23+I1SE8S/zefNzUoMGfGeaeNdl8wUMY1Tk8ZN4Dhfm1tDzWwCVH8s9XqPX
-	 WQNrUpwNJSEozCIS/IQKQMNhDMJQ9D4Z6lEUE7lhdA3OrLiATthbOwqc8WtWMw/8ong6C
-	 30K0YCf/7qnDSX8coAOorzMwJWuUaVnJW/fb1FGkW1fS1IkL+ZvDoc1F2EhUDFD6TTQAI
-	 0k86thmuhCeTj9cbrH4vDnw+5IJChl+/DlNfaEcokpIGifjIKi1hY1o9CI/rz2PiukoeZ
-	 mP8u98TEVIUTT5auvMHR5A9SFUd+wOVaCiz99nBMVZEI/cRh/fPTdNUyGB0MObuLlyA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796656968;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HKfus5HL+PXI3VBGLQwTnSP3na3nvvlZUFD+qBsrDe8=;
-	b=iPlzHqSnLERQwTyjgHlrjzRRXj/ZlvkTjL80W6ecUDmtW22MSlHfvnaaBDzXV6vdsVyz
-	 0YdXSifPuOoE0StvDHef8tuI+1m75PVoDqH1z+qEspMsGvbUptxIxt+Cn1c6AGTJeh7XV
-	 t8bjUgfQJltGlOQGrNy2gGkMeRC7/rppil5J5+73SKqErTq8R1OTENLITezmb2+O3W23b
-	 tWlzeuYVq14ANWg1Ef8FdRSM4KxdA5feNyORSPYSPojHovqg3p4N99YALF3MOBno/PDcR
-	 BZFL4SgU5dmlKTG8sczaEJYiaND+WHhx9FiqKmQsdnPNgh7jhjwbf0/RezoJOQIp6Sw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C9EBF1F00A1A;
-	Mon,  7 Dec 2026 15:22:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGTEnfNC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A234D1F00A2E;
+	Mon,  7 Dec 2026 15:22:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796656968;
-	bh=HKfus5HL+PXI3VBGLQwTnSP3na3nvvlZUFD+qBsrDe8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CaizQQFsDehyk6S8vG+v/EA2nUxwXzW3FsKsnN9wEDacGbooKwIJySp1DeGtUDyZQ
-	 IxF6LB4K/kxnPRCNvm5GR9RpgS15nKtZQfkUOOfUsjuyA6/vXwtFIv6I4XWPHip7G0
-	 wh5YOJSsy6uNGIpw1zFKssxjN8xFPvfKWndwPGJ88mtvw8uRsLdyikGyM0/NYx3x3s
-	 LQ/8Jj5gybKEvF3NZ1fhfrSOrvFSfn8cGnRPFNGge8D+Cb/YayCKXcQ4Hz/KR+043y
-	 qKh+g/JG4d3vsd8Z6zAVQ1+SZeYAYCAMLOuNwVSu/1j4Pga8ZXkRpM19UlK/wQA73n
-	 +VBXpOOAHlehQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 51BCE50DC7;
-	Mon,  7 Dec 2026 15:22:47 +0000 (UTC)
-From: Lars Schellhas van Kisfeld via B4 Relay <devnull+lars.schellhas-van-kisfeld.schellhasconsulting.de@kernel.org>
-Date: Mon, 07 Dec 2026 16:22:10 +0100
-Subject: [PATCH 4/8] hwmon: surface_fan: Add support for the KIP fans
+	s=k20260515; t=1796656975;
+	bh=7SAMB7wiFK/atdS7m+cpRNeXki1DH1ECosyFdSPwmJg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=cGTEnfNCLFzYk0lYfr+i9rZlOALHElujPLo1Nq4gViCWU0kUONqK6Bp3vD/nud1Kd
+	 hPKP6ZxP8TKlk0LWiuW/ZaWsASL44PSw6F0bRT8jhMrbEogPB6m5lE3Fo/6OQmX8rM
+	 Iyhio3pUaT0duYdJH8qyojaQ73l9lHnXZbat2DTD0+NDdaTjNk0rQuFp7JOCfwWk11
+	 tVymEBxiF3ExwOMn/XfOhMn2AFqi8+FF6uwmi3NJ4/aXm1NpqJX6D4t+qBKAgEorWk
+	 mnNjPHWeXfxIkYkKBRtr+8/nQeoJvck2nAkQoDyBMT7SR6XfnxNQ7HQ1LkFWfkOhn3
+	 0woedi9eGCOtQ==
+Date: Mon, 7 Dec 2026 09:22:53 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Brian Norris <briannorris@chromium.org>
+Cc: linux-pm@vger.kernel.org, Peter Griffin <peter.griffin@linaro.org>,
+	Jakub =?utf-8?B?R8WCb3dhY2tp?= <jglow@google.com>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-clk@vger.kernel.org,
+	google-soc@lists.linux.dev, Brian Masney <bmasney+clk@redhat.com>,
+	linux-kernel@vger.kernel.org,
+	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
+	Mariano Marciello <mmarciello@google.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Douglas Anderson <dianders@chromium.org>,
+	Radu Rendec <radu@rendec.net>, devicetree@vger.kernel.org
+Subject: Re: [PATCH v2 1/9] dt-bindings: power: google: Add Google Tensor CPM
+Message-ID: <179665697343.20393.2474874551668736529.robh@kernel.org>
+References: <20261125000349.3385325-1-briannorris@chromium.org>
+ <20261124160343.v2.1.Ib692ddd35c1dbea1757d9b1db6c1c7e938fc4ea6@changeid>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -82,75 +71,87 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-surface-sb3-dptf-v1-4-491025abc4f8@schellhasconsulting.de>
-References: <20261207-surface-sb3-dptf-v1-0-491025abc4f8@schellhasconsulting.de>
-In-Reply-To: <20261207-surface-sb3-dptf-v1-0-491025abc4f8@schellhasconsulting.de>
-To: Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Maximilian Luz <luzmaximilian@gmail.com>, 
- Guenter Roeck <linux@roeck-us.net>, Sebastian Reichel <sre@kernel.org>, 
- Ivor Wanders <ivor@iwanders.net>
-Cc: platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org, 
- linux-pm@vger.kernel.org, 
- Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796656965; l=1652;
- i=lars.schellhas-van-kisfeld@schellhasconsulting.de; s=20261207;
- h=from:subject:message-id;
- bh=oG1yeABeaFS5VdaHCRh5tHbX0bqHHJDCPAsKoZWn7Us=;
- b=X9hWF8sncpBsEwHudPyomxbn/YiEWe5P1nbZp/p3LMZDiLtKPcE4KZxahdWDn838yydhgvnCS
- x1P81SqQoNxAHvZVOgRaD/7AKha2vEsvZMCdL8D+mCf/iBxtqVYb0e8
-X-Developer-Key: i=lars.schellhas-van-kisfeld@schellhasconsulting.de;
- a=ed25519; pk=mSRCyYurZdwIu/eF39qDn4p3VlBLoMsUxko24cXSMck=
-X-Endpoint-Received: by B4 Relay for
- lars.schellhas-van-kisfeld@schellhasconsulting.de/20261207 with
- auth_id=1782
-X-Original-From: Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
-Reply-To: lars.schellhas-van-kisfeld@schellhasconsulting.de
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261124160343.v2.1.Ib692ddd35c1dbea1757d9b1db6c1c7e938fc4ea6@changeid>
 
-From: Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 
-The Surface Book 3 base (keyboard and peripheral controller, KIP) has
-two fans of its own, with the same FAN interface as the fan on the main
-controller (SAM), on instances 1 and 2. Add match entries for them so
-that the driver can bind to such nodes.
+On Tue, 24 Nov 2026 16:03:35 -0800, Brian Norris wrote:
+> The Central Power Manager (CPM) is a co-processor on the Google Tensor
+> SoCs, as used on Pixel phones. CPM supports power-management and a
+> number of other features.
+> 
+> The Application Processor communicates with CPM over a pair of mailbox
+> channels. CPM provides clock, power-domain, reset, and interrupt
+> services.
+> 
+> Notable features of this binding:
+> 
+>  * Resets and interrupts have a naive mapping to their underlying
+>    resource on the remote (firmware) end, so they directly utilize the
+>    firmware indexing (LPCM ID + reset ID, #reset-cells = <2>; and
+>    interrupt ID, #interrupt-cells = <1>)
+> 
+>  * Clocks and power domains also map relatively directly to CPM firmware
+>    IDs (LPCM ID and object ID), but they have a more complicated
+>    hierarchy, non-uniform characteristics, and even covering multiple
+>    service protocols (especially for power-domains). So these use a
+>    1-cell identifier, leaving software to perform the DT-to-firmware
+>    mapping.
+> 
+> Notably, CPM manages other services that are not yet included in this
+> binding -- some attached PMICs, an RTC, and more. For simplicity, we
+> don't try to describe and support all features all at once.
+> 
+> Because it may be useful both for reviewers familiar with the downstream
+> Linux support for these devices, or for future developers looking at
+> adapting/improving/adding further features later on, it's worth noting
+> some major deviations from downstream bindings:
+> 
+>  * CPM does not sit on the soc bus, and does not have any IO/reg region
+>    of its own. The downstream bindings included some not-quite-related
+>    hardware resources in the same "device", to aid doing some similar
+>    things in the same driver. For instance, some power domains
+>    (specifically, the GPU) are not managed by CPM, and instead are left
+>    for direct-register-access. Such a domain should be described
+>    separately, and not within the CPM node.
+> 
+>  * Downstream bindings tended to describe every CPM-using service as its
+>    own node, with a (fake) mailbox-phandle back to the CPM node. We try
+>    as much as possible here to avoid separate nodes if we can help it.
+>    And see the next point:
+> 
+>  * Downstream bindings tended to describe every individual clock, reset,
+>    and power-domain as their own sub-node, with various
+>    software-describing properties as part of each node. These properties
+>    are inherent to the SoC, however, so we avoid sub-nodes and instead
+>    just provide appropriate #{clock,power-domain,reset}-cells, and leave
+>    the per-{power-domain,clock} properties to the driver.
+> 
+> Signed-off-by: Brian Norris <briannorris@chromium.org>
+> ---
+> 
+> Changes in v2:
+>  * Move bindings to power/, not soc/
+>  * Make binding prefix/suffix pattern consistent (no LGA_*; put type
+>    first (CLK_*, PD_*))
+>  * Consistent naming for dt-bindings headers
+>  * Drop unneeded IRQ number dt-binding header (these were simply naming
+>    documentation, at best; I inline these into the DTS instead)
+>  * Drop unneeded reset number dt-binding header (these were simply
+>    naming documentation; I move the macro definitions directly into the
+>    dts/ folder instead)
+>  * List properties in alphabetical order
+>  * Flatten clock IDs to 1 cell
+> 
+>  .../bindings/power/google,lga-cpm.yaml        |  68 +++++++
+>  include/dt-bindings/clock/google,lga-cpm.h    | 173 ++++++++++++++++++
+>  include/dt-bindings/power/google,lga-cpm.h    |  79 ++++++++
+>  3 files changed, 320 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/power/google,lga-cpm.yaml
+>  create mode 100644 include/dt-bindings/clock/google,lga-cpm.h
+>  create mode 100644 include/dt-bindings/power/google,lga-cpm.h
+> 
 
-Devices only get FAN nodes on the KIP target if the registry lists them,
-so this does not change anything for other devices.
-
-Tested on a Surface Book 3 (15", i7-1065G7) with the registry nodes from
-the next patch, registered from an out-of-tree module: the driver binds
-to both base fans. They report 0 rpm at idle; under dGPU load, the raw
-EC readings through the SSAM cdev showed both fans at about 2700 rpm
-after roughly two minutes.
-
-The analysis, the out-of-tree test module and this changelog were
-prepared with the help of an AI coding assistant (Claude, Anthropic).
-I reviewed the change and tested it on the device as described above.
-
-Link: https://github.com/linux-surface/kernel/issues/117
-Signed-off-by: Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
----
- drivers/hwmon/surface_fan.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/hwmon/surface_fan.c b/drivers/hwmon/surface_fan.c
-index aafb4ac92..5fb18ae6c 100644
---- a/drivers/hwmon/surface_fan.c
-+++ b/drivers/hwmon/surface_fan.c
-@@ -64,6 +64,8 @@ static int surface_fan_probe(struct ssam_device *sdev)
- 
- static const struct ssam_device_id ssam_fan_match[] = {
- 	{ SSAM_SDEV(FAN, SAM, 0x01, 0x01) },
-+	{ SSAM_SDEV(FAN, KIP, 0x01, 0x01) },
-+	{ SSAM_SDEV(FAN, KIP, 0x02, 0x01) },
- 	{},
- };
- MODULE_DEVICE_TABLE(ssam, ssam_fan_match);
-
--- 
-2.43.0
-
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
