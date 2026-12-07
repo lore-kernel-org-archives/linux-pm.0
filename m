@@ -1,112 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660255;
-	b=DYCWrUGuNbgYdrkNJFveMnaLtfixu+YhETwTpPatWLB009SoFAaxsXLO95tqLHm6zTd+
-	 PdqZ3f34OldAOKA5abrEZjJnhbCFus+zVSvUcfHcdiZFiy2HOxBtPoJvX1EZVqaP9G3FZ
-	 uc3q84eOAixOfaofCCeAm1JWyu3RrEEMc1B6DkjY+5hkMW+wpn/RsRBV6Al6UanoueQEw
-	 Tgg/IEh4scQ0vh+LwAlKbMvhWPmnprr+RUQ/E5wX5Agh1v3aldr0CwFVdba3hFOq1HQes
-	 Cat57Etho0gtEK6U6aKtMugGvEo7DroL68fjPZDfPoL3mszNLEe49BEsZA2EbhksyXg==
+	t=1796662389;
+	b=E3GRy6RwDqBgv74bRY2MTIl8TZ5WhZE3YC9qN3AFDWAHK33wd11NgN7IBVS7WopQ2fri
+	 ZF3pZGUhn++fXHqEEYwyFmCAuerH87/24lU8s+jxDfo5p3R/HZp78JOaonPF5t+qoV1cx
+	 GoLnLK+4VJluR/nwB93ZPDaHCUT+zncBtC/ecQuXFTVyyjWGR7KjV0z0fv6F8wjfSgMV9
+	 4/1QSFdkCluNYokZWW89dM3L1EcWeyOSXfm+nyjI2uwuiqs4JROM81LNB+hOciCAghWyI
+	 Or44TKfeorhUTszITM7lW0IqbircWkm24H0HicV5d88Dh1gQYQlyCmnUy4VVAT+tSJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660255;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=665bJR9PzomvXhAjnF0sZCBjVH78KEs3r7Vt+IBJAMs=;
-	b=NqeEwtP00BktfUtjdOkgE0AX7zB9rHies8Ke3c846yddYYiPtiHE77Iv6acUXkK/1Zam
-	 1h/biJdVsuvppAfI4CD9bH+h859paZBq35tm87o+EnFLwBvZ79Fxzfv7AW+sZ2AJawndT
-	 qXoUwc+3d2sxeZSxbCzVGOj+aRQIjZ9ANI1S9+p0fthZW19PtwBPIu2Aey6I2kcktx4s/
-	 1bVM13Srkj62kIFlWO8BAzZJOwJsnybu3yoiPYazNeyMe9Qcqw2fNVqGbDR4y+TK1hUag
-	 k+qB1AROd8Gfj8C1A/1vt61BZXtG2xUPATt3pkZAYe80WOdlGEsgFn9HeOOzAzbbO7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662389;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=ihuSslTlOYG0wgPdhu6hDQksN71ePibb1f9xxdQxM54=;
+	b=FJsHuA90s5AnuA+R4UQ7SthvPBydnmUGYjNllTcomzAu389HJ+TcIqQ89hbUOQeNYFq8
+	 a/pUZRF/xVucxFyYaYrkR06LAE7dIrDcn8619SyZekngJqQ22MHrmAP5kf+Bxf0aFPBlV
+	 /iDg/vPzg1d1LQayjfBeki1KTJF3CGGUBn8QKNjSfajZbs66ZesPC4EpFSTeZU+3T4qQG
+	 lzcIx45uXIDQ3WJNE93Hn7Cddv7Smb8K4zwCvT8NIl2UETTTlKKAWTwxwrNhsfaaIR32n
+	 116ZNfFrVK94H4VBRrw5gJEzlj80lFHIGqsteHJWYK8LdxfFBi1PcGtpTT4N0mAPVkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=f21Zjugm;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=J7Ql+DWd;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=t0XVs1bN;
+	arc=none smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67DD5606A698
-	for <linux-pm@vger.kernel.org>; Mon,  7 Dec 2026 16:17:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67DD5606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83DE7606A31D
+	for <linux-pm@vger.kernel.org>; Mon,  7 Dec 2026 16:53:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83DE7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=f21Zjugm;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=J7Ql+DWd
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7FVIHi3507358
-	for <linux-pm@vger.kernel.org>; Mon, 7 Dec 2026 16:17:34 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	665bJR9PzomvXhAjnF0sZCBjVH78KEs3r7Vt+IBJAMs=; b=f21Zjugm8IpFOYvP
-	rMxOp2e3z6esPk/kPPesmKD5f1XGUzESz+sQ1D6+OY12TPcaOxaYE6YJo60UBlSA
-	0NeCyTALlsSxdS787fURpQu7Tmpf3i4/34ltxAHQ+xNvVASCgU7JLOkrGgUIeID3
-	9m4AY3yRGvZ6ZGirhWLKJLhkM4JNAgEbEwuAKfix76FRd/Dvepo0YkFTa163n2aA
-	Vst1jtcEbwvjJyTwD2vbFtUYIvZ8l4ZDRiucJZTC309820h5BPegQfTPq+GfD8XR
-	haI3jw+Jb/lanVTbRsuXXAJxqus7kmI7IV0f6BPvO577rX5EkeFCqUzSqncBo9Fx
-	NQMHaw==
-Received: from mail-yx1-f70.google.com (mail-yx1-f70.google.com [74.125.224.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jduf417xc-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Mon, 07 Dec 2026 16:17:33 +0000 (GMT)
-Received: by mail-yx1-f70.google.com with SMTP id 956f58d0204a3-67dcb5f084cso6094764d50.1
-        for <linux-pm@vger.kernel.org>; Mon, 07 Dec 2026 08:17:33 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=t0XVs1bN
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b8977f2785so4041447a12.3
+        for <linux-pm@vger.kernel.org>; Mon, 07 Dec 2026 08:53:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796660253; x=1797265053; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=665bJR9PzomvXhAjnF0sZCBjVH78KEs3r7Vt+IBJAMs=;
-        b=J7Ql+DWdEysxf740ZcP++L48QcKC1wWv2MgG0lbfVDnh7ABzOTHzlAblqd4s0ZUKqA
-         9ybOaTaNdBxt2YGoAI2fBiPANknA2bh4LO855r8fATwnK7etC5QmIG/U70TwLTw5iA/x
-         unZZEypW4W9WreropfSEmsbAtJoUhmfR87ON9WCAX0RsaXr0Mc0KgrmXtIzIGdNi48uu
-         ppAJ5RokkHUw5/Cdqx0dB+B2OU+UvQBDt2p1mlFUFn2+dvCeCbPMCRm+C6h1IOuGV6AC
-         bRPm5Zy9TXHa6ibR5ixrSt4MWnHBS++2wPmMjJT1HDO2QIqXOQdvMp/tZqmUfRA1kjHs
-         34QQ==
+        d=linaro.org; s=google; t=1796662387; x=1797267187; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ihuSslTlOYG0wgPdhu6hDQksN71ePibb1f9xxdQxM54=;
+        b=t0XVs1bNvLt40TAAkz1p1KLTBsmXBg8ygWhrpI9uyI0H0tbz5Wlc+MfzynP3A0K9EC
+         PQe/Zt/VYe534tY2XXFe8AYvsp0BYrCPiCqBZ2Iw033o1oj8+4QS47wRxz3bTkGc30LB
+         jJE5hh9asHN5w0OezjED8VNPKbDcXwrEMnc3u+S9hR6ZXlPpzyP/XqPZ4KsLib5LGKuE
+         2XgAv6AJHryVMcs3EMAyvqVpaYPS9bFHx1NhhajJWjQkB7KD85PrQQVxxNE7Jbxmssyx
+         7GcSLGIN6PNlAX1UX0Bmmded/kyrKOc9pARfAY8sKiK5nFx7zevZhSa+gDEE+NR3JvQh
+         Vr9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796660253; x=1797265053;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=665bJR9PzomvXhAjnF0sZCBjVH78KEs3r7Vt+IBJAMs=;
-        b=Fy+r93fDqfHZ0qY48SAvIdtBCjrZ67RSfzgWWk01HQqSL0E+y1Ac6CwWi2lcTl/Mjr
-         WLVAISjX+L+ZwgT7/M/WEBTly4g6ZvYjgCDMYuQFPx5MhvKZTOznR6e8KDNTV6pIzoKD
-         fz7jqUbif/thwJaJeeivzU/VE9bEAnPfvpbsbsUbd84ZDGtWi6lYEBlD1LDg8vlHNfvE
-         akE/K40QWjPRxwWi6rJcPm4qBkVSORBkK+NHWA0CJZG3hKT9lDVFw1E7s5xv4ofRpB1H
-         v7ESF3cx6Ra/BGxIZ6m+kgMttfr8JsLdKm3eBqtYyQokMOMkNTXZtYwiCK076wU78S9L
-         jadQ==
-X-Forwarded-Encrypted: i=1; AL+hErFK5m5X3Gh5CT1loskBfH/AiYDL3eMvMrFRLSWk0OZM5rvMr8s9U4+xLkGGm7Oow/19shrGPm7Cbg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHVAPpcZ3jYZjj8iY2K5CJ+hztNaWBNxzkkeT/izUqYXAsRD9IK
-	1BciZHNYU19pkpaA7hfqqksR14F+xz3ut+5QKdqtsdNMjUaXsS2pXjeSjOtH4yE+TSuM1owUYFC
-	DAzsJerAeie6SchoVdGMqZ5clyXMZB9f9+xNj+RttNj0+c9dPTR/6u/g2ax2MdPeocVIS+g==
-X-Gm-Gg: AZFdTZcKUZW6ysZxrGtl/RaEqtobpeL/23cwLwX5qhmpp30i0x4F70mWoa5lAHKAa+y
-	+ByToteZb6NVNgT1GkzXnijPNPPfIPBRn6L6c17srOGd5gzRyHuXEZOhCjX0cxjZx7namJHac0s
-	NgGYG80u6eFIMpHOxTGcjMe609BFX5deQBBsEMAuopjKPKECGn1u2gh07HdYXHnuHp+8yf2eQxs
-	nL3qXGapG1/uKyCQ5ecglMYmEOmuV3OMYabol/PpDXweWXbfJS0/ffRC32ra4tD6Oa3l3QleFM+
-	9iA3+BLB4mVojTvR5sKSKeUS2Y/UUp9oQd7g6CypJq9l/USSPevKY+s0G2fQl5zFHWIcknmVxrO
-	xDLPkQQ/54Mpj3BV3+TKesV49hXTIGGPQJteGiLKw4LiXcDJV//sCuQU=
-X-Received: by 2002:a05:690e:1185:b0:67d:c37d:331c with SMTP id 956f58d0204a3-67f7249b3f0mr4478389d50.159.1796660252454;
-        Mon, 07 Dec 2026 08:17:32 -0800 (PST)
-X-Received: by 2002:a05:690e:1185:b0:67d:c37d:331c with SMTP id 956f58d0204a3-67f7249b3f0mr4478363d50.159.1796660251762;
-        Mon, 07 Dec 2026 08:17:31 -0800 (PST)
-Received: from [127.0.1.1] ([82.77.161.26])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2886f6sm319068605e9.8.2026.12.07.08.17.29
+        d=1e100.net; s=20260707; t=1796662387; x=1797267187;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ihuSslTlOYG0wgPdhu6hDQksN71ePibb1f9xxdQxM54=;
+        b=r1Gv2po3h/2YEX5Anvfo1NsmVBSzBWjhgcCwVPxoB232woBBjopzW3VKUvOPQTHLck
+         4DWMfNl/D+0yRG6VNfWD09e4Uck5xI+SULg9WY7X6cQmaM9yKEOmKbcE6bFVZRPn1BLx
+         U8ZbZA4ukqivWFugB9UZj615Voo8Q62yCp6LKKVusAXShg5vokO2d6/TvIgQZYB8G6RG
+         vbOpRLV8w8wIF10VcoudCev/vw5Eu1L1qjRArHvV20tcTroLfSkR9gGe3bEeVrmPZD/o
+         JFNFq38tRJ+kP9cvWAG53qopW28Bh1iZ7VOjVsjrJbuxkW3TeowyNyLcisZsfli7epPL
+         ancg==
+X-Forwarded-Encrypted: i=1; AL+hErFhHeS1EmQ0VGr5v4/G78JfcK5/W5002p22y4YhGNR50pANpgtYLwDHJXm47kdtu1lhMmxJ9OONWQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEnos5ZZJlJx4ZLhW9/DYwmh89aAH+5MQGk7ZRkifh2OWnml/7E
+	BNma84HFtrVAEhhZiGoTExSANowd3+1vcU55Q4KTac6MbOCOHFgspQNRj1gKi8AKKPA=
+X-Gm-Gg: AZFdTZfuewvIJqymFFj1qQ1/muB3yVEsJu3LzPmJFPKQgL5f0iXKW8p3qTPlHBheP/H
+	hFl2PIWJ1gRpVPickG9YwPlUQmQ8E8HswmAlKCLCxXIybylLs5nLVzTWzT3uuWHdk5hKMx6+1Hf
+	23i906/XwNQLOU+IA0sgvt7WWcgYkDVmEKOTOASjDBj80zRjlxM/UzqIvuGO6RR986qVaiuzOLf
+	ZPbU9K6VgwTYhEMDKO7NPY0yCXpztV4uahQIscWtDks8BxvoIqLRiNHj1uweNBBwXUOWnRJNYEF
+	nzidqv1du012myBP6OR7dkM7l8tRweXBshJPhg0XkYMBls0TYmJ7q/8kOwFNFjkMCLlYnPZDrE/
+	bybOlORxrNMjhpdhtR+p/r1UuF4zDJtty7lKCMP0JRChVXCRlC1d66CDSZr8cIoHc1LPzSSCQRX
+	St/tX0VZD5kEu5sib/8BhjVRybBy6VLv66FrkjbJMKbp7LbdiY0nPPgD0ZVHHutU0odiPIPD68m
+	df+fGJGatRMXNdeZXH9IO87w0+PicpakNNSFWpquX2SSzsOuTqKe/vwLtHCy95oegmrncglyqmg
+	hchWUnUPKd2Pk7UZG2+FYgCmeAV0AULUyTX3FZY1tm23AAv1aYmTPJ3cbUb3WqX/7Bjfzc8Ya4F
+	jS9AxvWEcAQm8reGO8w==
+X-Received: by 2002:a05:6402:1f01:b0:6ba:7bee:e100 with SMTP id 4fb4d7f45d1cf-6bcc1f3094amr6022474a12.36.1796662386911;
+        Mon, 07 Dec 2026 08:53:06 -0800 (PST)
+Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbc00ed87sm3419771a12.34.2026.12.07.08.53.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:17:31 -0800 (PST)
-From: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Date: Mon, 07 Dec 2026 18:17:15 +0200
-Subject: [PATCH RFC 2/2] remoteproc: qcom: pas: Unbind the remote
- processors across hibernation
+        Mon, 07 Dec 2026 08:53:05 -0800 (PST)
+From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Subject: [PATCH v3 0/7] thermal/drivers/samsung: acpm-tmu: fix IRQ storm
+ and tune GS101 DT
+Date: Mon, 07 Dec 2026 16:53:00 +0000
+Message-Id: <20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -117,436 +94,276 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-b4-remoteproc-qcom-pas-hibernation-v1-2-86f0c1345aeb@oss.qualcomm.com>
-References: <20261207-b4-remoteproc-qcom-pas-hibernation-v1-0-86f0c1345aeb@oss.qualcomm.com>
-In-Reply-To: <20261207-b4-remoteproc-qcom-pas-hibernation-v1-0-86f0c1345aeb@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-        Mathieu Poirier <mathieu.poirier@linaro.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Danilo Krummrich <dakr@kernel.org>,
-        Saravana Kannan <saravanak@kernel.org>, Birk Skyum <birk.skyum@pm.me>,
-        driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org,
-        linux-kernel@vger.kernel.org, Abel Vesa <abel.vesa@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAGzkFmsC/3XPwW6EIBAG4FcxnIthQETMptn3aHpAGFcSkV1wT
+ ZuN7151e2gPe/wnmW/+eZCMyWMmbfEgCReffZy2IN4KYgczXZB6t2XCGa8BuKJdRY29BjqHO/X
+ pRvMcU6DOst50nUTRKLLtXhP2/utwPz6fOeHtvvHzc0g6k5HaGIKf20Jp7ZwWtZQCGu56qRRzD
+ lUvGqcr2wihXK+k2emAOZujV1ucfmtJUEJLXXLQDUBNgdoh+Tx7M5VjxGHEs0mh3M69k73O4Pf
+ a38fXCxx9DokzePHgApRRXksmNCIXTp5HP5kUy5guB7nwv0z1iuEbU0PVo9BQMYv/mHVdfwAZN
+ yvzkQEAAA==
+X-Change-ID: 20261127-b4-acpm-tmu-irq-storm-dc0fabb5e387
+To: Tudor Ambarus <tudor.ambarus@linaro.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, 
+ Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Alexey Klimov <alexey.klimov@linaro.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Christian Loehle <christian.loehle@arm.com>, 
+ linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+ stable@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=11920;
- i=abel.vesa@oss.qualcomm.com; h=from:subject:message-id;
- bh=0q87SeMKNFFOL+4NvUxYaMpqBPReS0uiF4x0/bt8cDs=;
- b=owEBbQKS/ZANAwAKARtfRMkAlRVWAcsmYgBrFtwVhyIcDoLWYcHO0sNoCZkROJyl8yUE02BKc
- jAvbmdtr3eJAjMEAAEKAB0WIQRO8+4RTnqPKsqn0bgbX0TJAJUVVgUCaxbcFQAKCRAbX0TJAJUV
- VhJpEADB5Tgrd8OYF2lLy2XCQ55JVgB39obFsLQUK25bPRBR7wWevWm+VoKN7WwzhHg/j+wTCoU
- j2H6ITJk6Oqs8cccD+Kq5Aebnegs1z09x70M1tWJNV9Ual0bnUi3lCCApPCDW4CyBvs6L8ytOmR
- 8ZUnpF7Oi3CA/rCmQ3WdaFUCwSLU5K3jI5ovA6Os22uLQ/FLsNzgKy5fTeLZgilbqNEhd/RMmOG
- /Ojd5f2k9En3X3Q/M8Vx7nK/y+du+uJNjgyCkvohi1F/0NQO9R579RXACT2jZd30zNJFxBk9V5+
- hSekmsW6M7AxdsoIWhHqOckfJStT0rsa1mofbuwU65CMz/sBX4mdgO8DyYzoeKKZepZKWuz+Kkl
- QINd5thY2ROnJ2J4+URxIp/hfHF770KS6y9/9D+EchI1076r/v7VWgtMX1xRXA1nf1kV60fu3wO
- 3TwSGAjqf9wdUqEaOxDzJOpIkbRdorEiPcdvIOactZNtTDLg3ofi/1FUcEjRkgkaWCi0TWTWd6n
- iGi3e3IhficH2b6soPO6Q8b2zlv4d5YTxLJwbJk3k7LBAxPv2RbQXdJIEc2UqTfDeULYHvMhCC3
- psvpJwx4NpMWLQKxP2YmGE+PHftTr1k284/XVT4Znc4ZfQW45oXQBZnf8s43wovCY7gcTmTRPne
- k+CHmW5YbGmHc/w==
-X-Developer-Key: i=abel.vesa@oss.qualcomm.com; a=openpgp;
- fpr=6AFF162D57F4223A8770EF5AF7BF214136F41FAE
-X-Proofpoint-ORIG-GUID: i560SUGBPBVRuaRNJqhCwBPbA_r0SZDk
-X-Proofpoint-GUID: i560SUGBPBVRuaRNJqhCwBPbA_r0SZDk
-X-Authority-Analysis: v=2.4 cv=dJszC+Zb c=1 sm=1 tr=0 ts=6b16dc1d cx=c_pps
- a=S/uc88zpIJVNbziUnJ6G4Q==:117 a=SpMlU7X97J/MInrigadoqw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=5Ucdq84sWb-xOUiTCboA:9 a=QEXdDO2ut3YA:10
- a=nd2WpGr1bMy9NW-iytEl:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA1NCBTYWx0ZWRfX01JTaAAQzUZ4
- 4DPDEEL8eiiXdh+sL7wAlxRfQJpL9gD4oi/rtGt43SnVEJ7amb3iVluQewOQRUSaaP9YvT497gL
- ruTkj7OURlYeXZqYqFbHDXI8/2C4SF8=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA1NCBTYWx0ZWRfX3DEfRjZq7aQK
- 26I6HryBlahaGfnU0kQ2VixQ/q6XPK5EY4soBPZS/FZrcm7aHfLnl2qdCU5IRbk4h9Az9cEaKcj
- dV1L9Ar+pJusVy1vcUgVUvmiquiRYaoyoOanBbC3Q9/pJSykZTM3sTYa5dVMFUv7h3X6ZPzl3qI
- FFjA9dKZzl6bYuZ66aJb0yfGzfuLklXmA4XRUjSSuwUI+Velpxal5GIfJ1UlRNXrKExvrMGcrjg
- Cdv3ctZIpxZQq6G/2F7LGSAtOlH6OfIuls23uhfa5TMfQ22T2i6Y/2yRCnZUIT5o4dyW4d18zeS
- t/aPPOoKHQqpdww3SttcRi2eJsUJt4jv89GbvteOwdVJ4qG6umBrFKsJ+W7hKpjoRBU5Wn4U4HI
- UJPafmcplLOeBicD+L7CoOxP86wLyQqIG1nDf0Wm+kc/Wi2w6i6QY812wSfYObV2+NP60/fxZ2q
- b92cSFn0s5icu0mq+XQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-07_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 impostorscore=0 adultscore=0 suspectscore=0 spamscore=0
- clxscore=1015 bulkscore=0 lowpriorityscore=0 priorityscore=1501
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070054
 
-A hibernation image is restored after a power cycle, by a kernel that
-may have started or attached to the remote processors itself. Neither
-the processors nor the shared memory, smp2p and GLINK state they use
-match what the image remembers, so the restored kernel cannot talk to
-them, and cannot stop them either:
+Hi,
 
-  qcom_q6v5_pas d00000.remoteproc: fatal error received: xport_smem.c:709:Assertion 0 failed
+Pixel 6 can shut itself down for overheating shortly after boot. A
+debug kernel (KASAN, lockdep; next-20261123 with the prerequisite below
+and unrelated pending fixes) did so in two boots, 67 s and 68 s after
+the kernel started and about 12 s after the login prompt, with no load
+test running:
 
-Make sure a hibernation image holds no session with a remote processor.
-Before the image is created, and before the kernel that loads an image
-jumps into it, unbind the remote processors. The ones we attached to
-are detached from by the remove callback rather than stopped, once the
-devices depending on them are unbound, so that they keep running. Once
-the restored kernel runs again, or if the hibernation or restore fails,
-bind them again.
+    thermal thermal_zone0: cpucl2-thermal: critical temperature reached
+    reboot: HARDWARE PROTECTION shutdown (Temperature too high)
 
-If a remote processor cannot be detached from, or the devices to bind
-again cannot be remembered, give up on the hibernation. A remote
-processor that probes while the others are unbound is not bound, it is
-probed again once the hibernation is over.
+The critical trips of the GS101 CPU thermal zones sit only 5 K above
+the hot trips, at which the hardware throttles the CPUs. A non-debug
+kernel comes within 3 K of the critical trips: with all eight cores
+loaded under step_wise, the big cluster reaches 101-102 °C within 22 s.
 
-Unbinding rather than just stopping them matters for the devices that
-depend on what a remote processor provides. fw_devlink makes the
-remote processor the supplier of the consumers of nodes below it, like
-the LPASS macros using the clocks of the ADSP, as those nodes only get
-devices once the remote processor runs. Stopping the ADSP alone takes
-those clocks away from under the macros and resets the machine, while
-unbinding it unbinds the macros first and probes them again once it is
-bound again.
+Looking into this showed that the acpm-tmu driver also wakes the
+thermal core in a storm of interrupts whenever a GS101 CPU thermal
+zone is inside its trip window or at its hot trip: on Pixel 6 that is
+up to 330 interrupts per second while power_allocator throttles the
+two Cortex-X1 cores.
 
-The kernel that loads the image must not have attached to a remote
-processor that it cannot restart, as that processor will not accept a
-new GLINK session afterwards. For the same reason, a hibernation that
-is given up on after the remote processors were unbound leaves such a
-processor unusable until the next boot.
+This series raises the critical trips, stops the storm and adjusts the
+thermal zones in gs101-tmu.dtsi. With it, the big cluster stays at
+91-94 °C under load on both kernels (numbers below).
 
-Signed-off-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+- Raise the critical trips from 105 °C to 115 °C.
+- Poll the CPU zones every 10 ms while throttling, give them
+  sustainable-power, and align switch-on and little-mitigate with the
+  vendor DT.
+- Add the ACPM TMU set_hysteresis op, which the storm fix needs.
+- Collect the pending bits of all probes of a sensor group and stop
+  the interrupt storm (patches 4-5).
+- Keep the lower bound of the trip window working by interrupt while a
+  zone is not polled (patch 6).
+- Report the trend of a zone relative to its trip, so that step_wise
+  does not depend on the storm (patch 7).
+
+Merging across maintainer trees:
+The series is ordered so that patches 1-2 (DT) and patches 3-7
+(firmware + thermal) can be merged in parallel for the same merge
+window:
+
+- Patches 1-2 via the Samsung SoC DT tree: no build dependency on
+  patches 3-7; gs101-tmu.dtsi is only in linux-next so far, not
+  v7.4-rc1. Alone, patches 1-2 match or improve on base across all three
+  tables below and saw 35 boot TMU interrupts at 120 s uptime vs 91 at
+  110 s and 113 at 62 s on base. The only trade-off while waiting for
+  patches 3-7 is noisier moderate load in 70-79 °C as switch-on drops
+  to 70 °C: 30 s mid-cluster load peaking at 75 °C saw 91 interrupts and
+  259 ms kworker time vs 26 and 7 ms on base.
+- Patches 3-7 together via the thermal tree, with an Ack on patch 3 from
+  the Samsung/ACPM maintainers or via an immutable branch; patch 5 does
+  not build without patch 3, and without patch 4 it builds but does not
+  stop the storm. Patches 3-6 are therefore all marked for stable.
+  Alone on the unmodified DT, patches 3-7 stop the storm (3 boot
+  interrupts at 105 s uptime, 0 during 30 s mid-cluster load), while
+  power_allocator stays throttled hard until patch 2 lands.
+- Patches 1,3-7 without patch 2: step_wise is no worse than base with
+  the 115 °C critical margin, and power_allocator keeps throttling hard
+  until patch 2 lands.
+- Patch 6 completes patch 5 for zones that are not polled and should
+  be merged with it. It carries the same Fixes: tag, so that stable
+  takes both.
+- Patch 7 (.get_trend()) changes step_wise behaviour and can be taken
+  or discussed separately, as patches 3-6 do not depend on it; without
+  it, step_wise overshoots more once the storm is gone (numbers in
+  patch 7).
+
+Prerequisites:
+- thermal/drivers/samsung/acpm-tmu: Fix spurious CPU throttling (v3)
+  https://lore.kernel.org/r/20261125173959.2198116-1-christian.loehle@arm.com
+  Patch 5 builds on its slot 7 handling. It is not in next-20261202.
+
+This series is based on next-20261202.
+
+Measurements:
+Pixel 6, non-debug kernel. Columns are TMU interrupts, peak temperature
+of the big cluster zone and the throughput of a busy loop on the two
+Cortex-X1 cores in million iterations per second. "base" is
+next-20261123 with the prerequisite applied, as ranges over
+several boots ("patches 1-2" and "patches 3-7" are from a single boot
+each). The tables and the numbers under "Merging" were measured without
+patch 6, which keeps the falling comparator parked in all of these
+runs.
+
+Both Cortex-X1 cores loaded for 8 s:
+
+                 step_wise                   power_allocator
+  base           49-694  99-100 °C 1.02-1.23 0-2650  58-85 °C 0.23-0.72
+  patches 1-2    187-223 99-100 °C 1.14-1.22 125-142 88 °C    1.05
+  patches 3-7    3-5     96-99 °C  1.07-1.18 28      81-83 °C 0.49-0.52
+  patches 1,3-7  2-6     96-99 °C  1.01-1.12 29-30   81-89 °C 0.48-0.52
+  patches 1-7    3-4     93-95 °C  1.08-1.18 4-6     89-91 °C 1.03-1.14
+
+(In one base power_allocator run the big cluster stayed at 500 MHz and
+58 °C for all 8 s, below the 80 °C switch-on trip, with 0 interrupts.)
+
+First 110 s after boot: 91 TMU interrupts on base, 7 with patches
+1,3-7.
+
+All eight cores loaded for 60 s, step_wise:
+
+  base           101-102 °C within 22 s; the test stops the load there
+  patches 1-2    598-793 99 °C      0.84-0.89
+  patches 3-7    8       98 °C      0.81 (run 0); 101-102 °C in 0.9 s*
+  patches 1,3-7  11-75   100-101 °C 0.68-0.74
+  patches 1-7    5       91-93 °C   0.70-0.79
+
+* Two warm back-to-back runs stopped at the 101 °C safety limit (32
+  and 30 interrupts), 3 K below the unpatched 105 °C critical trip.
+
+All eight cores loaded for 60 s, power_allocator:
+
+  base           165**   75 °C    0.46
+  patches 1-2    44      92 °C    0.75
+  patches 3-7    272     82 °C    0.44
+  patches 1,3-7  368     84 °C    0.42
+  patches 1-7    4-5     91-92 °C 0.69-0.77
+
+** Single base run: the big cluster stayed at 984 MHz (<=75 °C, below
+   the 80 °C switch-on trip) for 59.98 s and the mid cluster only hit
+   80 °C for ~6 s before staying at 799 MHz (67-71 °C). On patches 3-7
+   and 1,3-7, the 272 and 368 interrupts are repeated 80 °C crossings
+   without sustainable-power (~4.5-6/s), not a comparator storm.
+
+The vendor kernel polls these zones every 50 ms; 50 ms suffices for
+step_wise, but power_allocator oscillates at 50 ms and 20 ms with its
+default gains (see patch 2 for numbers).
+
+The comparison tables above are from next-20261123, while this series
+is based on next-20261202; the acpm-tmu driver, thermal_core.c, the
+step_wise and power_allocator governors, the ACPM TMU interface and
+gs101-tmu.dtsi are identical in the two. The three driver patches were
+measured one after the other in one boot on next-20261202 (non-debug,
+with patch 1 only in the DT); the before/after numbers are in patches 5
+and 7.
+
+The full v3 series was tested on Pixel 6 (Oriole) on next-20261202 with
+step_wise and power_allocator (8 s dual-X1 and 60 s all-core loads,
+.set_trip_temp(), .change_mode() and hwmon reads):
+- Non-debug kernel: 5 TMU interrupts in the first 120 s after boot;
+  3-5 interrupts per load run, peak big-cluster temperature 91-94 °C
+  (0 hot-trip crossings), 1.13-1.19 M iter/s (step_wise) and
+  1.02-1.03 M iter/s (power_allocator) on dual-X1; 0.81 and 0.76 M
+  iter/s on all-core.
+- Debug kernel with KASAN and lockdep (debug_locks: 1, no reports):
+  4-6 TMU interrupts per load run, peak big-cluster temperature
+  91-93 °C (0 hot-trip crossings). Patch 6 was exercised there with
+  the hot trip moved below switch-on (numbers in patch 6). The debug
+  kernel needs these pending series on top:
+  - usb: typec: tcpm/tcpci_maxim: lockdep, wakeup and vbus regulator
+    fixes (v3)
+    https://lore.kernel.org/r/20261130-max77759-wait-v3-0-1ee9034dd228@linaro.org
+  - phy: samsung-ufs: fix gs101 OOB read and use counted config tables
+    https://lore.kernel.org/r/20261127-gs101-ufs-phy-oob-v1-0-144b0e04c3a8@linaro.org
+  Without them, a lockdep report in tcpci_maxim or a KASAN report in the
+  UFS PHY driver switches lock debugging off during boot. On
+  next-20261123 the debug kernel also needed "pinctrl: samsung: keep bus
+  clock enabled", which is in next-20261202.
+- s2idle, 3 cycles each on the non-debug and the debug kernel (on the
+  non-debug kernel one of them entered with FALL[0] armed): TMU
+  interrupts, trips and user-space thresholds work after resume; no
+  KASAN or lockdep report. User-space thresholds via thermal netlink:
+  numbers in patch 6.
+
+Not tested: suspend to RAM (deep), Pixel 6 Pro (Raven) and a parked
+FALL[0] with probes colder than 10 °C. The firmware neither
+programs nor reports temperatures below 10 °C, so a lower bound below
+10 °C is never reached (see patch 6).
+Known limitation: while a zone sits at its hot trip, the TMU still
+raises about 100 interrupts per second (see patch 5); they no longer
+wake the thermal core.
+
+Cheers
+Andre'
+
+Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- drivers/remoteproc/qcom_q6v5_pas.c | 270 ++++++++++++++++++++++++++++++++++++-
- 1 file changed, 268 insertions(+), 2 deletions(-)
+Changes in v3:
+- New patch 6: use FALL[0] for the lower bound of the trip window
+  while no passive trip can be crossed, and tell the thermal core only
+  once the zone itself is at or below it. Without it, a trip that is
+  moved below the lowest passive trip stays crossed after the zone
+  cools down. It also keeps struct acpm_tmu_sensor::enabled away from
+  the comment about the thermal zone lock. Both were reported by the
+  Sashiko AI review.
+- Patch 5: no code change; name what the thermal core misses while a
+  zone is not polled.
+- .get_trend() is patch 7 now, rebased onto patch 6.
+- Patch 6 carries the Fixes: tag of patch 5, so that stable takes both.
+- Patches 3-6: Cc stable, as patch 5 needs patches 3 and 4 (without
+  patch 4 it builds, but every interrupt still wakes the thermal core).
+- Patch 1 and cover letter: start with the thermal shutdown that led
+  to this series.
+- Cover letter: move the merging notes and the prerequisites before
+  the measurements.
+- Link to v2: https://lore.kernel.org/r/20261204-b4-acpm-tmu-irq-storm-v2-0-614fe39140ce@linaro.org
 
-diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
-index b29ba49bc93e..f9c1587f7cef 100644
---- a/drivers/remoteproc/qcom_q6v5_pas.c
-+++ b/drivers/remoteproc/qcom_q6v5_pas.c
-@@ -22,6 +22,7 @@
- #include <linux/platform_device.h>
- #include <linux/pm_domain.h>
- #include <linux/pm_runtime.h>
-+#include <linux/suspend.h>
- #include <linux/firmware/qcom/qcom_pas.h>
- #include <linux/firmware/qcom/qcom_scm.h>
- #include <linux/regulator/consumer.h>
-@@ -146,6 +147,8 @@ struct qcom_pas {
- 	struct qcom_pas_context *dtb_pas_ctx;
- 
- 	struct qmi_tmd_client *tmd_inst;
-+
-+	struct list_head node;
- };
- 
- static void qcom_pas_segment_dump(struct rproc *rproc,
-@@ -922,6 +925,215 @@ static int qcom_pas_setup_tmd(struct qcom_pas *pas, const struct qcom_pas_data *
- 	return 0;
- }
- 
-+static LIST_HEAD(qcom_pas_list);
-+/* Protects the lists below, except the rebind one, and the hibernation state */
-+static DEFINE_MUTEX(qcom_pas_list_lock);
-+
-+struct qcom_pas_unbound {
-+	struct list_head node;
-+	struct device *dev;
-+};
-+
-+/* Remote processors to bind again once the hibernation is over */
-+static LIST_HEAD(qcom_pas_unbound_list);
-+
-+/* Platform devices that had a driver before the remote processors were unbound */
-+static LIST_HEAD(qcom_pas_rebind_list);
-+
-+/* Set while the remote processors are unbound for a hibernation */
-+static bool qcom_pas_hibernating;
-+
-+/* What went wrong while unbinding the remote processors, if anything */
-+static int qcom_pas_hibernation_err;
-+
-+static int qcom_pas_unbound_add(struct list_head *list, struct device *dev)
-+{
-+	struct qcom_pas_unbound *unbound;
-+
-+	unbound = kzalloc_obj(*unbound);
-+	if (!unbound)
-+		return -ENOMEM;
-+
-+	unbound->dev = get_device(dev);
-+	list_add_tail(&unbound->node, list);
-+
-+	return 0;
-+}
-+
-+static int qcom_pas_note_bound(struct device *dev, void *data)
-+{
-+	if (!dev->driver)
-+		return 0;
-+
-+	return qcom_pas_unbound_add(&qcom_pas_rebind_list, dev);
-+}
-+
-+/*
-+ * Make the remote processor known to the hibernation notifier. If the remote
-+ * processors have been unbound for a hibernation already, it is too late for
-+ * this one to be unbound with them, so have it probed again once the
-+ * hibernation is over instead.
-+ */
-+static int qcom_pas_list_add(struct qcom_pas *pas)
-+{
-+	struct qcom_pas_unbound *unbound;
-+	int ret;
-+
-+	guard(mutex)(&qcom_pas_list_lock);
-+
-+	if (!qcom_pas_hibernating) {
-+		list_add_tail(&pas->node, &qcom_pas_list);
-+		return 0;
-+	}
-+
-+	list_for_each_entry(unbound, &qcom_pas_unbound_list, node) {
-+		if (unbound->dev == pas->dev)
-+			return -EPROBE_DEFER;
-+	}
-+
-+	ret = qcom_pas_unbound_add(&qcom_pas_unbound_list, pas->dev);
-+
-+	return ret ?: -EPROBE_DEFER;
-+}
-+
-+/*
-+ * A hibernation image is restored after a power cycle, by a kernel that may
-+ * have started or attached to the remote processors itself. Neither the
-+ * processors nor the shared memory, smp2p and GLINK state they use match what
-+ * the image remembers, so make sure the image holds no session with a remote
-+ * processor.
-+ *
-+ * Before the image is created, and before the kernel that loads it jumps into
-+ * it, unbind the remote processors. That stops the ones we started, after
-+ * unbinding the devices that depend on what they provide, like the audio
-+ * macros using the clocks of the ADSP. The ones we attached to are detached
-+ * from instead, by the remove callback, so that they are not stopped. Once the
-+ * restored kernel runs again, bind them again, which also probes their
-+ * consumers again.
-+ */
-+static int qcom_pas_hibernation_unbind(void)
-+{
-+	struct qcom_pas_unbound *unbound, *tmp;
-+	struct qcom_pas *pas;
-+	LIST_HEAD(unbinding);
-+	int ret;
-+
-+	/* Remember which platform devices have a driver now */
-+	ret = bus_for_each_dev(&platform_bus_type, NULL, NULL, qcom_pas_note_bound);
-+	if (ret)
-+		return ret;
-+
-+	scoped_guard(mutex, &qcom_pas_list_lock) {
-+		/* A remote processor probed from here on is not to be bound */
-+		qcom_pas_hibernating = true;
-+		qcom_pas_hibernation_err = 0;
-+
-+		list_for_each_entry(pas, &qcom_pas_list, node) {
-+			ret = qcom_pas_unbound_add(&unbinding, pas->dev);
-+			if (ret)
-+				break;
-+		}
-+	}
-+
-+	/*
-+	 * Not under the lock, which the remove callback takes. A device still
-+	 * being probed holds its device lock, so this waits for it.
-+	 */
-+	if (!ret) {
-+		list_for_each_entry(unbound, &unbinding, node)
-+			device_release_driver(unbound->dev);
-+	}
-+
-+	scoped_guard(mutex, &qcom_pas_list_lock) {
-+		list_splice_tail_init(&unbinding, &qcom_pas_unbound_list);
-+		if (!ret)
-+			ret = qcom_pas_hibernation_err;
-+	}
-+
-+	if (ret)
-+		return ret;
-+
-+	/* Keep only those which lost their driver along the way */
-+	list_for_each_entry_safe(unbound, tmp, &qcom_pas_rebind_list, node) {
-+		if (!unbound->dev->driver)
-+			continue;
-+		list_del(&unbound->node);
-+		put_device(unbound->dev);
-+		kfree(unbound);
-+	}
-+
-+	return 0;
-+}
-+
-+static void qcom_pas_hibernation_bind(void)
-+{
-+	struct qcom_pas_unbound *unbound, *tmp;
-+	LIST_HEAD(binding);
-+	int ret;
-+
-+	scoped_guard(mutex, &qcom_pas_list_lock) {
-+		qcom_pas_hibernating = false;
-+		list_splice_init(&qcom_pas_unbound_list, &binding);
-+	}
-+
-+	list_for_each_entry_safe(unbound, tmp, &binding, node) {
-+		ret = device_attach(unbound->dev);
-+		if (ret < 0 && ret != -EPROBE_DEFER)
-+			dev_err(unbound->dev, "failed to bind after hibernation: %d\n",
-+				ret);
-+
-+		list_del(&unbound->node);
-+		put_device(unbound->dev);
-+		kfree(unbound);
-+	}
-+
-+	/*
-+	 * Binding the remote processors again binds the devices depending on
-+	 * them again as well, but not necessarily those which depend on those
-+	 * in turn: a device unbound before its supplier through a link of its
-+	 * own, like a SoundWire controller using the clocks of a LPASS macro,
-+	 * is not probed again when the supplier comes back. Give every device
-+	 * that lost its driver another chance.
-+	 */
-+	list_for_each_entry_safe(unbound, tmp, &qcom_pas_rebind_list, node) {
-+		if (!unbound->dev->driver) {
-+			ret = device_attach(unbound->dev);
-+			if (ret < 0 && ret != -EPROBE_DEFER)
-+				dev_warn(unbound->dev, "failed to bind after hibernation: %d\n",
-+					 ret);
-+		}
-+		list_del(&unbound->node);
-+		put_device(unbound->dev);
-+		kfree(unbound);
-+	}
-+}
-+
-+static int qcom_pas_pm_notify(struct notifier_block *nb, unsigned long action,
-+			      void *data)
-+{
-+	int ret = 0;
-+
-+	switch (action) {
-+	case PM_HIBERNATION_PREPARE:
-+	case PM_RESTORE_PREPARE:
-+		ret = qcom_pas_hibernation_unbind();
-+		/* A notifier that fails is not told that the hibernation is over */
-+		if (ret)
-+			qcom_pas_hibernation_bind();
-+		break;
-+	case PM_POST_HIBERNATION:
-+	case PM_POST_RESTORE:
-+		qcom_pas_hibernation_bind();
-+		break;
-+	}
-+
-+	return notifier_from_errno(ret);
-+}
-+
-+static struct notifier_block qcom_pas_pm_nb = {
-+	.notifier_call = qcom_pas_pm_notify,
-+};
-+
- static int qcom_pas_probe(struct platform_device *pdev)
- {
- 	const struct qcom_pas_data *desc;
-@@ -1049,16 +1261,23 @@ static int qcom_pas_probe(struct platform_device *pdev)
- 	if (ret)
- 		goto remove_ssr_sysmon;
- 
--	ret = rproc_add(rproc);
-+	ret = qcom_pas_list_add(pas);
- 	if (ret)
- 		goto remove_setup_tmd;
- 
-+	ret = rproc_add(rproc);
-+	if (ret)
-+		goto remove_from_list;
-+
- 	node = of_get_compatible_child(pdev->dev.of_node, "qcom,bam-dmux");
- 	pas->bam_dmux = of_platform_device_create(node, NULL, &pdev->dev);
- 	of_node_put(node);
- 
- 	return 0;
- 
-+remove_from_list:
-+	scoped_guard(mutex, &qcom_pas_list_lock)
-+		list_del(&pas->node);
- remove_setup_tmd:
- 	if (pas->tmd_inst)
- 		qmi_tmd_exit(pas->tmd_inst);
-@@ -1084,10 +1303,36 @@ static int qcom_pas_probe(struct platform_device *pdev)
- static void qcom_pas_remove(struct platform_device *pdev)
- {
- 	struct qcom_pas *pas = platform_get_drvdata(pdev);
-+	bool hibernating;
-+	int ret;
-+
-+	scoped_guard(mutex, &qcom_pas_list_lock) {
-+		list_del(&pas->node);
-+		hibernating = qcom_pas_hibernating;
-+	}
- 
- 	if (pas->bam_dmux)
- 		of_platform_device_destroy(&pas->bam_dmux->dev, NULL);
- 
-+	/*
-+	 * A remote processor we attached to has to keep running across a
-+	 * hibernation, there may be no firmware to start it again with. Let go
-+	 * of it now that the devices depending on it are unbound, so that
-+	 * rproc_del() does not stop it. If that fails, it is stopped below and
-+	 * the hibernation is given up on.
-+	 */
-+	if (hibernating && pas->rproc->state == RPROC_ATTACHED) {
-+		ret = rproc_detach(pas->rproc);
-+		/* Someone else may still hold the remote processor */
-+		if (!ret && pas->rproc->state == RPROC_ATTACHED)
-+			ret = -EBUSY;
-+		if (ret) {
-+			dev_err(pas->dev, "failed to detach for hibernation: %d\n", ret);
-+			scoped_guard(mutex, &qcom_pas_list_lock)
-+				qcom_pas_hibernation_err = ret;
-+		}
-+	}
-+
- 	rproc_del(pas->rproc);
- 
- 	if (pas->tmd_inst)
-@@ -2123,6 +2368,27 @@ static struct platform_driver qcom_pas_driver = {
- 	},
- };
- 
--module_platform_driver(qcom_pas_driver);
-+static int __init qcom_pas_init(void)
-+{
-+	int ret;
-+
-+	ret = register_pm_notifier(&qcom_pas_pm_nb);
-+	if (ret)
-+		return ret;
-+
-+	ret = platform_driver_register(&qcom_pas_driver);
-+	if (ret)
-+		unregister_pm_notifier(&qcom_pas_pm_nb);
-+
-+	return ret;
-+}
-+module_init(qcom_pas_init);
-+
-+static void __exit qcom_pas_exit(void)
-+{
-+	platform_driver_unregister(&qcom_pas_driver);
-+	unregister_pm_notifier(&qcom_pas_pm_nb);
-+}
-+module_exit(qcom_pas_exit);
- MODULE_DESCRIPTION("Qualcomm Peripheral Authentication Service remoteproc driver");
- MODULE_LICENSE("GPL v2");
+Changes in v2:
+- Rebase onto next-20261202 and update the prerequisites.
+- Split the driver fix (v1 patch 4) into three: OR the pending bits
+  (patch 4), fix the storm (patch 5), add .get_trend() (now patch 7),
+  with tightened comments and no functional change to the combined
+  code. Each state was measured on its own (before/after numbers now
+  in patches 5 and 7).
+- Patch 5: the TMU raises an interrupt once per threshold crossing of
+  each probe, not for as long as a probe is beyond a threshold; correct
+  the commit message and two comments accordingly.
+- Patch 5: state that the BIT(8) interrupts at the hot trip remain, and
+  that user-space thresholds below the current temperature rely on
+  polling.
+- Patch 2: say that power_allocator recomputes its power budget on
+  every zone update instead of claiming that its control loop runs at
+  the polling period; give the heating rate per sensor reading instead
+  of "within 8 ms".
+- Refer to the other patches of this series by subject instead of by
+  number in commit messages, as the patches go through different trees.
+- Link to v1: https://lore.kernel.org/r/20261201-b4-acpm-tmu-irq-storm-v1-0-265039ee23d5@linaro.org
 
+---
+André Draszik (7):
+      arm64: dts: exynos: gs101: raise critical trips
+      arm64: dts: exynos: gs101: tune CPU thermal zones
+      firmware: samsung: acpm: add TMU set_hysteresis op
+      thermal/drivers/samsung: acpm-tmu: OR pending bits
+      thermal/drivers/samsung: acpm-tmu: fix IRQ storm
+      thermal/drivers/samsung: acpm-tmu: honour low if unpolled
+      thermal/drivers/samsung: acpm-tmu: add .get_trend()
+
+ arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi   |  23 +--
+ drivers/firmware/samsung/exynos-acpm-tmu.c         |  29 ++-
+ drivers/firmware/samsung/exynos-acpm-tmu.h         |   3 +
+ drivers/firmware/samsung/exynos-acpm.c             |   1 +
+ drivers/thermal/samsung/acpm-tmu.c                 | 200 ++++++++++++++++-----
+ .../linux/firmware/samsung/exynos-acpm-protocol.h  |   3 +
+ 6 files changed, 196 insertions(+), 63 deletions(-)
+---
+base-commit: 799dd936553182df5770dde7f38d94c8337df75a
+change-id: 20261127-b4-acpm-tmu-irq-storm-dc0fabb5e387
+prerequisite-message-id: <20261125173959.2198116-1-christian.loehle@arm.com>
+prerequisite-patch-id: e76cca78612886c74f766e2724c499e67208fcae
+
+Best regards,
 -- 
-2.54.0
+André Draszik <andre.draszik@linaro.org>
 
