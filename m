@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680082;
-	b=rj1v7VQeBaFlezuMpXNft7Zhd5CbkPhwvus77xlu9HKYIrZ2HQV5aRNnoVAoxDAd6+f6
-	 xI23aaXbp6veMnaIqCjOpV97TyTFAa+kM2M9Gr1s/fcq5d6t6f/o8My0wfyLFPBWpQwP/
-	 BLsOIYlCoerfzH8aSQ9dIQHifjNfOFL69x4C5MBXbb3M2tRiN16ZM2srSex450E5ESlsP
-	 b2+ETTvjGYI7mPeM+1LF0EiAfYVmAuR44EN/u7WYTKJ73WntuSuyh1Vn1pT3ykjWcdhsP
-	 NjvjTXnpBHpeTZX1iJZgqZR88Oqq+tIEUuh9niENKZNCO7lZgMHNSetlTxzL1GraqFQ==
+	t=1796680086;
+	b=x1N91B3CxJ3eKk+MHq7XJer6EgAsAJ61GUQmBz0p2YOJqRt31SmnYZOCd5a0tMvRVmlU
+	 7wOHPpzeNWIy1nUuORGaXLwwGSngxE6C9Gast4bwbDkvtPSPLp/Z6JKQGgOUdinCPwcBd
+	 fnuq4wqSiwgpB/cugiDS1w+nCWSPX2bTjtskSyJ6o3tCLk7wvZT2SgR9lIVrDSOCSIng9
+	 tETxqVO7uSJtl0QObGfmgwaCCurCJMTFbogWRCeuhCetTXWabqu3SBmn+BWF4gCcPNiEE
+	 D+cLTgaoRztLzKa8j3SYm4Pe0WynCVIb6sJq5PfOdSt2G4btLjw8Us0xRfMtua+lu6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796680086;
 	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 Content-Type;
-	bh=us00uDXyYKrxwf+LMdKEyV4+58HU+D0hy/eOnnsthH0=;
-	b=JOZmWkPxGYRjnG2SLW6tL5q83ZGjB+hUepwOx90jtFHcxD0+NokzelVlQat/GSwGinK3
-	 7LBp0C8C8EeOdZFl/UQRTQknG/YdzKq2Ho39stGanzTuLiutmBlYa6Q2BDYRc/mt6sv0B
-	 vLuTPkjHoulEWYMVvwTOEMe1rpNa2aRj1TKu3WLO2kQLX24mEJmZUHOxzeXKuPN8uCUr7
-	 6lgn52IhN5spoHVrk8A463FDAeJmomvCSnfG/3xLQ1WirmcB7M/tEGLIwTVl0Xt1kmq4g
-	 KYXf/ZeKJiFNnKk5hgziSaM2ZOtRM5MmTc2xcYnbUs0N48dT2ksRFtm5ZD6lVlhq9Vg==
+	bh=2xUmAwNjHfmkK5xiTpbqcS7CG9AshPa1RO12miNDs+8=;
+	b=hZ13szG+loCY4GR9NPvqrgWs7Qfw3pNLq6Qgb5LMdwUwXCxC7BRA9t29gT3eVgwZqSPj
+	 3rvkkPOlXozqAEKGx8J8XvtLhQ3t2XXTaTCAdLDi6SJxvTSfFPpZiR9yt1d4X+U2ESqHp
+	 qVlZyAkQLGoQQhQXaO5ItKWpytq0p9mlDCZhp3RSfqRQw7T0NCB82FRbDXi4P/NfGi8Fd
+	 1J7/dfXQUgAwrd7GtfzdPN3S+AH0PbA+5iie/80bXJQYBxIPpedaBOM2w7Z/yW+CLOo6D
+	 XNKhPaUR2fWlqaxiFjLPp7Rp8ncK92SrmHVrgFIC+mtV6HWnbCJyy/ZBRXHRbb73HBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=sntech.de;
 	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=aqfEGiUK;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=D81R4qmC;
 	arc=none smtp.remote-ip=185.11.138.130
 Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F21A0606A31C;
-	Mon,  7 Dec 2026 21:48:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F21A0606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37AA0606A31D;
+	Mon,  7 Dec 2026 21:48:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37AA0606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=aqfEGiUK
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=D81R4qmC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
 	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=us00uDXyYKrxwf+LMdKEyV4+58HU+D0hy/eOnnsthH0=; b=aqfEGiUKuo48hIfnQGV9rJNt26
-	2b5lOtgsGTL+UwlyHggP9I+l9rymH/ZeJJ6DSvBqmmZul2lG4wVJ+DYwEbyrdBf6BBmr2qt8raO5E
-	KfpwufRZj0RrEBjdm+GE2oPIYI5P+o1BFRkzIfYbIrLsTFH4ZYax1P/J2oKwaxp9lqVV4T1ggZjQb
-	6uV31Z5AQjUdvq0DkXhLpRl6+6UtMNCAkyEwU3/jQ6OZstDaSbyJ8HUn9k+rg6kKKmsFLqX/mxIB/
-	/nOUYEBr+yB1FD/ySvhlT7OkHyT9Fw/EhKC0S24WRPsKTzyUurqWBDc5yJlpZgnRCgUPATJTFwfMQ
-	tKj+S8vg==;
+	bh=2xUmAwNjHfmkK5xiTpbqcS7CG9AshPa1RO12miNDs+8=; b=D81R4qmCiPbsnatWmLbvWD7v1z
+	ogYjSftLXJ/P/+xQ3vI4yCfbv2IIwpRWsEpQ6SZMs5c8726+dMKb7bgoKPn0g5HNv4o12n/mMk5hY
+	G65PIrbffNXB9tJ+nNDO1idOZ+VCtWIVd77+GXxICIHZFZKFI1/WasW9JJ8Em9m6xAuAcZf6u84I3
+	OUOiNyO6hAqC6dNmyYacznRskWOSah4RdZkmE2mZAokh7Pxaa2LlKUeR2PY55/yDhMiTeTyqeUQv/
+	glx6ETcastVS0Ru4GuIyeVBBKP62mq74V0WOMzokyJPLTGb6lhZ38O7GI6EEmCjreWyVaCDYKRebT
+	12Ck/StA==;
 From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
 To: Daniel Lezcano <daniel.lezcano@kernel.org>,
  "Rafael J . Wysocki" <rafael@kernel.org>,
@@ -51,15 +51,13 @@ Cc: Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
  Conor Dooley <conor+dt@kernel.org>, linux-pm@vger.kernel.org,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-rockchip@lists.infradead.org, Christopher Hoover <ch@murgatroid.com>
-Subject:
- Re: [PATCH 2/4] thermal/drivers/rockchip: Support RK3308 SoC in the thermal
- driver
-Date: Mon, 07 Dec 2026 22:47:55 +0100
-Message-ID: <XKIKNX7RSZuS3B2Klkaitg@sntech.de>
-In-Reply-To: <20261130060147.4048953-3-ch@murgatroid.com>
+Subject: Re: [PATCH 1/4] dt-bindings: rockchip-thermal: Add RK3308 compatible
+Date: Mon, 07 Dec 2026 22:48:00 +0100
+Message-ID: <2F69UdpSRsKrUL-DAcDrYQ@sntech.de>
+In-Reply-To: <20261130060147.4048953-2-ch@murgatroid.com>
 References:
  <20261130060147.4048953-1-ch@murgatroid.com>
- <20261130060147.4048953-3-ch@murgatroid.com>
+ <20261130060147.4048953-2-ch@murgatroid.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -72,13 +70,12 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
 
-Am Montag, 30. November 2026, 07:01:45 Mitteleurop=C3=A4ische Normalzeit sc=
+Am Montag, 30. November 2026, 07:01:44 Mitteleurop=C3=A4ische Normalzeit sc=
 hrieb Christopher Hoover:
-> The RK3308 TSADC has two channels: channel 0 senses the logic domain
-> and channel 1 the CPU, as used by the Rockchip vendor kernel.  It uses
-> the same register layout and code table as the RK3328 TSADC.
+> The RK3308 has a TSADC with two channels, compatible with the RK3328
+> TSADC apart from the channel count.  It needs no GRF.
 >=20
-> Add the RK3308 data, based on the RK3328 data with two channels.
+> Add the rockchip,rk3308-tsadc compatible.
 >=20
 > Signed-off-by: Christopher Hoover <ch@murgatroid.com>
 
