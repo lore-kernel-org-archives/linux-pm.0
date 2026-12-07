@@ -1,39 +1,39 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796631284;
-	b=pPOqU7bRmN75MniQ4QzNKvPgy7Sj4ICruNCCHCAZyghSsgp9aTHrFh3Dfp1TW4/yU6rz
-	 Q+PtKo3z+pPZPqPocvugqykJ7yz30tGnyEtgt6OjMdyWLz8Fc5hcRhZKDrBJ+QwzgJ6Av
-	 npCPpqJBFXRX62qHl5I1bq4kRo/N6tWNkLI1mWyTc1cWKjiyd3KxsZ0eXSTcMSRRqf6K4
-	 pjHsLzHOxkGJvFYUIjC6VIAId75NhKX7lifXBO8h+WsvPOepMtLyiuH/ks99VqkhzYbVd
-	 tv6DJdsc118K5C6lJW8ZkbX++IrhmCChGrrbRYQktXo7PdJ0lyZcLKTXpKPW2IQeVTQ==
+	t=1796631332;
+	b=uC33ZXor7zSwgY5WFd2s5CfaUF6g1CDcHJIzyFj1nJyHJAtTI0lVdbLBmdx+kej0hoUA
+	 zgV3W74aFx4MdDFXOzQpsCYqOPbDuhYPvpZ/HeCx0bC60oBtFKAch8oVjmg55EfhCDNOE
+	 cfkznJU22xCyoMcsmrbvyHNlJJei+zummli88UNbedZXqXE1P5KGV1amx+vlSPfDopnOx
+	 KfcUBZMk9dx446CK99VJ/kLYp1R+8vhk3iNrZ68uyEQcfFD0qW20J3dDPZsC0QcGzGdK8
+	 fSNH+kAEeDcUDg8A9haHrBOho7+hlbGPDhIbUO4TPL1GpPSLEGND7Vm02kcAW7eyk6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796631284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796631332;
 	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
 	 X-Coremail-Antispam;
-	bh=9Jp7lB/6FS7k7WUpa6BXeTHqMV1uDf3hvXmR4xZnvf8=;
-	b=acg8bM0OywCVMsotLbant4GSzJFRx1W5Gg0JHeWhCRIWxV8sU+dvXHlfDUj5vmvWxnxh
-	 RHjDhYE029t1VDN4FYR+6q8rn99K8YJ/AMci/e1/NYW0oV+eNx+1koD2DtmJvi4TCkaCo
-	 cKIwrhe5/DhfwJdtEdPmFsIRHR21Bu7QV6Y9Vs5cHtc0z8gazMAGvhnU2u7KAsKIcwL14
-	 UpTaNEIZYWX+r8Ayf1tVIStE7B63O3IdvqF9h26taneNEsLMkt885sXehhNxEOeTD//Qa
-	 30v/aNChcTP36lXWTFaU0lc66boNMSif2/VruNAG7bw0Qnc9Wzqvt3SBpl5CItVwmEg==
+	bh=0q3/jTbaTEfbd88EesrP0vnNrAEHQ2f3x/BLEK1fqH0=;
+	b=WfAbWYH0oK+cDuVJW0mCpXAdOohU4mS6v9nnNjY0vcgWgdLkhXLR69x80yvVATGVa7X7
+	 VQDguvnLZGXRBiFTlxzjIuksvNF2yPo3nGaXO3hKoktx4k2Qc/c6FSvA7yYO+2b5ENa2R
+	 8T1h6mOpZkEozHiICphYYABP3ouBVGDdnV03oUHNriGMz/MFXWMlLNnnPup1Ob2XUpUjV
+	 /1atdFW/i6a66nh244qw0YvMQb/YnEOIpfK3Mzr7HFU+3HngTBqKoWrjaC7KZPJC/j8CS
+	 qulbOAM3nM6EIzZpiCm0SOSgIx5ZIpVZnCcdHiqum8Mzks9oQZZNZbjhBxyOh+pZGjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=loongson.cn;
 	spf=pass smtp.mailfrom=loongson.cn;
 	arc=none smtp.remote-ip=114.242.206.163
 Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E5BD5606A326;
-	Mon,  7 Dec 2026 08:14:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5BD5606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 87DBE606A321;
+	Mon,  7 Dec 2026 08:15:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87DBE606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
 Received: from loongson.cn (unknown [223.64.69.66])
-	by gateway (Coremail) with SMTP id _____8DxTtPwahZrcFkmAA--.1771S3;
-	Mon, 07 Dec 2026 16:14:40 +0800 (CST)
+	by gateway (Coremail) with SMTP id _____8Bxb9MgaxZrrlkmAA--.1325S3;
+	Mon, 07 Dec 2026 16:15:28 +0800 (CST)
 Received: from kernelserver (unknown [223.64.69.66])
-	by front1 (Coremail) with SMTP id qMiowJAx3c7rahZrpCo6AA--.48740S4;
-	Mon, 07 Dec 2026 16:14:39 +0800 (CST)
+	by front1 (Coremail) with SMTP id qMiowJAx1cwbaxZryCo6AA--.20366S2;
+	Mon, 07 Dec 2026 16:15:24 +0800 (CST)
 From: Binbin Zhou <zhoubinbin@loongson.cn>
 To: Binbin Zhou <zhoubb.aaron@gmail.com>,
 	Huacai Chen <chenhuacai@loongson.cn>,
@@ -53,9 +53,9 @@ Cc: Huacai Chen <chenhuacai@kernel.org>,
 	linux-pm@vger.kernel.org,
 	Binbin Zhou <zhoubinbin@loongson.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v10 2/7] thermal/drivers/loongson2: Fix clamp() usage for thermal trip points
-Date: Mon,  7 Dec 2026 16:14:26 +0800
-Message-ID: <23584d841446d8e59817ea5d33b50cf1fe456c79.1796630519.git.zhoubinbin@loongson.cn>
+Subject: [PATCH v10 3/7] thermal/drivers/loongson2: Fix Loongson-2K2000 trip point programming
+Date: Mon,  7 Dec 2026 16:15:12 +0800
+Message-ID: <0b71ce2eba172e6f092a234076891df465955626.1796630519.git.zhoubinbin@loongson.cn>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <cover.1796630519.git.zhoubinbin@loongson.cn>
 References: <cover.1796630519.git.zhoubinbin@loongson.cn>
@@ -69,58 +69,254 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJAx3c7rahZrpCo6AA--.48740S4
-X-CM-SenderInfo: p2kr3uplqex0o6or00hjvr0hdfq/1tbiAQEOCGsWE-4IBAAAsa
-X-Coremail-Antispam: 1Uk129KBj93XoW7WFy7uF1DJF4DKFWkGFWxAFc_yoW8Gw15pF
-	W3Cw1qkr1DJF1kuanxA3y8XF9Yya9YyFZruFZak3Z3W3s8Jw17ury8JF1UWFWIyr4UXFyU
-	Xr9YyFWUCa1DA3gCm3ZEXasCq-sJn29KB7ZKAUJUUUU7529EdanIXcx71UUUUU7KY7ZEXa
+X-CM-TRANSID:qMiowJAx1cwbaxZryCo6AA--.20366S2
+X-CM-SenderInfo: p2kr3uplqex0o6or00hjvr0hdfq/1tbiAgEOCGsWJAEF+QAAsh
+X-Coremail-Antispam: 1Uk129KBj93XoW3Gr1rCrW5Wryxtw15Ww13KFX_yoWfXFy7p3
+	47C3y3KrWqqr48uw4UZ3WkWr4Yvr47tasxZFs7Gw13Xw4rt34agryvyFn3XFWakF9rJFy7
+	ZrWq9FW7uayDX3gCm3ZEXasCq-sJn29KB7ZKAUJUUUU7529EdanIXcx71UUUUU7KY7ZEXa
 	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUBab4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r126r13M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	0xBIdaVrnRJUUUBmb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
 	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
-	xVW8Jr0_Cr1UM2kKe7AKxVWUXVWUAwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07
-	AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWU
-	tVWrXwAv7VC2z280aVAFwI0_Cr0_Gr1UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x
-	0EwIxGrwCY1x0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkE
-	bVWUJVW8JwCFI7km07C267AKxVWUXVWUAwC20s026c02F40E14v26r1j6r18MI8I3I0E74
-	80Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_GFv_WrylIxkGc2Ij64vIr41lIxAIcVC0
-	I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04
-	k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7Cj
-	xVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jjtC7UUUUU=
+	0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAF
+	wI0_Gr1j6F4UJwAaw2AFwI0_Jrv_JF1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2
+	xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_
+	Jw0_WrylYx0Ex4A2jsIE14v26F4j6r4UJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2
+	Ij64vIr41lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Y
+	z7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x
+	8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6rW5MIIYrxkI7VAKI48JMIIF0xvE
+	2Ix0cI8IcVAFwI0_Xr0_Ar1lIxAIcVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwCI42IY6x
+	AIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Cr0_Gr1UMIIF0xvEx4A2jsIE
+	c7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjxU25fHUUUUU
 
-clamp() takes the value to clamp as its first argument, followed by the
-minimum and maximum bounds. The current code passes the -40 and 125
-limits as the value instead, so the trip thresholds are not clamped to the
-supported sensor range.
+The Loongson-2K2000 splits its 16-bit gate value across the control
+register (low byte) and a dedicated HI_GATE register (high byte), and
+derives the gate value from the target temperature with a different
+formula than the Loongson-2K1000.
 
-Correct the arguments so that low and high are clamped to [-40, 125].
+Add a per-SoC set_trips_regs callback and implement the Loongson-2K2000
+variant alongside the existing Loongson-2K1000 one.
 
 Cc: stable@vger.kernel.org
-Fixes: e7e3a7c35791 ("thermal/drivers/loongson-2: Add thermal management support")
+Fixes: 734b5def91b5 ("thermal/drivers/loongson2: Add Loongson-2K2000 support")
 Reviewed-by: Huacai Chen <chenhuacai@loongson.cn>
 Signed-off-by: Binbin Zhou <zhoubinbin@loongson.cn>
 ---
- drivers/thermal/loongson2_thermal.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/thermal/loongson2_thermal.c | 122 +++++++++++++++++++++-------
+ 1 file changed, 93 insertions(+), 29 deletions(-)
 
 diff --git a/drivers/thermal/loongson2_thermal.c b/drivers/thermal/loongson2_thermal.c
-index 1da87cbb40ac..f2282574e348 100644
+index f2282574e348..d72b188ae626 100644
 --- a/drivers/thermal/loongson2_thermal.c
 +++ b/drivers/thermal/loongson2_thermal.c
-@@ -62,10 +62,10 @@ static int loongson2_thermal_set(struct loongson2_thermal_data *data,
- 				 int low, int high, bool enable)
+@@ -5,6 +5,7 @@
+  * Copyright (C) 2022-2023 Loongson Technology Corporation Limited
+  */
+ 
++#include <linux/bitfield.h>
+ #include <linux/interrupt.h>
+ #include <linux/io.h>
+ #include <linux/minmax.h>
+@@ -25,9 +26,30 @@
+ 
+ #define LOONGSON2_THSENS_INT_LO		BIT(0)
+ #define LOONGSON2_THSENS_INT_HIGH	BIT(1)
+-#define LOONGSON2_THSENS_INT_EN		(LOONGSON2_THSENS_INT_LO | \
++#define LOONGSON2_THSENS_INT_CLR	(LOONGSON2_THSENS_INT_LO | \
+ 					 LOONGSON2_THSENS_INT_HIGH)
+-#define LOONGSON2_THSENS_OUT_MASK	0xFF
++
++#define LOONGSON2_THSENS_CTRL_GATE_MASK	GENMASK(7, 0)
++#define LOONGSON2_THSENS_CTRL_INTEN	BIT(8)
++#define LOONGSON2_THSENS_CTRL_SEL_MASK	GENMASK(11, 10)
++
++#define LOONGSON2_THSENS_OUT_8B_MASK	GENMASK(7, 0)
++#define LOONGSON2_THSENS_OUT_16B_MASK	GENMASK(15, 0)
++
++#define LOONGSON2_LOWEST_VALID_TEMP     (-40000)
++#define LOONGSON2_HIGHEST_VALID_TEMP    (125000)
++
++/* Loongson-2K2000-Specific Registers */
++#define LS2K2000_THSENS_HI_GATE_HI_REG	0x18
++#define LS2K2000_THSENS_HI_GATE_LOW_REG	0x1c
++
++#define LS2K2000_TEMP_MUL		(820)
++#define LS2K2000_TEMP_DIV		(0x4000)
++#define LS2K2000_TEMP_OFFSET		(311)
++
++/* 16-bit gate value is split into low and high bytes */
++#define LS2K2000_GATE_LO_MASK		GENMASK(7, 0)
++#define LS2K2000_GATE_HI_MASK		GENMASK(15, 8)
+ 
+ /*
+  * This flag is used to indicate the temperature reading
+@@ -35,9 +57,13 @@
+  */
+ #define LS2K2000_THSENS_OUT_FLAG	BIT(0)
+ 
++struct loongson2_thermal_data;
++
+ struct loongson2_thermal_chip_data {
+ 	unsigned int thermal_sensor_sel;
+ 	unsigned int flags;
++	void (*set_trips_regs)(struct loongson2_thermal_data *data,
++			       int temp, bool low, bool enable);
+ };
+ 
+ struct loongson2_thermal_data {
+@@ -46,58 +72,93 @@ struct loongson2_thermal_data {
+ 	const struct loongson2_thermal_chip_data *chip_data;
+ };
+ 
+-static void loongson2_set_ctrl_regs(struct loongson2_thermal_data *data,
+-				    int ctrl_data, bool low, bool enable)
++static void loongson2_thermal_set(struct loongson2_thermal_data *data,
++				  int low, int high, bool enable)
  {
+-	int reg_ctrl = 0;
+-	int reg_off  = data->chip_data->thermal_sensor_sel * 2;
+-	int ctrl_reg = low ? LOONGSON2_THSENS_CTRL_LOW_REG : LOONGSON2_THSENS_CTRL_HI_REG;
+-
+-	reg_ctrl = ctrl_data + HECTO;
+-	reg_ctrl |= enable ? 0x100 : 0;
+-	writew(reg_ctrl, data->ctrl_reg + ctrl_reg + reg_off);
+-}
++	low = clamp(low, LOONGSON2_LOWEST_VALID_TEMP, LOONGSON2_HIGHEST_VALID_TEMP);
++	high = clamp(high, LOONGSON2_LOWEST_VALID_TEMP, LOONGSON2_HIGHEST_VALID_TEMP);
+ 
+-static int loongson2_thermal_set(struct loongson2_thermal_data *data,
+-				 int low, int high, bool enable)
+-{
  	/* Set low temperature threshold */
--	loongson2_set_ctrl_regs(data, clamp(-40, low, high), true, enable);
-+	loongson2_set_ctrl_regs(data, clamp(low, -40, 125), true, enable);
+-	loongson2_set_ctrl_regs(data, clamp(low, -40, 125), true, enable);
++	data->chip_data->set_trips_regs(data, low / MILLIDEGREE_PER_DEGREE, true, enable);
  
  	/* Set high temperature threshold */
--	loongson2_set_ctrl_regs(data, clamp(125, low, high), false, enable);
-+	loongson2_set_ctrl_regs(data, clamp(high, -40, 125), false, enable);
+-	loongson2_set_ctrl_regs(data, clamp(high, -40, 125), false, enable);
+-
+-	return 0;
++	data->chip_data->set_trips_regs(data, high / MILLIDEGREE_PER_DEGREE, false, enable);
+ }
+ 
+ static int loongson2_2k1000_get_temp(struct thermal_zone_device *tz, int *temp)
+ {
+-	int val;
+ 	struct loongson2_thermal_data *data = thermal_zone_device_priv(tz);
++	int val;
+ 
+-	val = readl(data->ctrl_reg + LOONGSON2_THSENS_OUT_REG);
+-	*temp = ((val & LOONGSON2_THSENS_OUT_MASK) - HECTO) * KILO;
++	val = FIELD_GET(LOONGSON2_THSENS_OUT_8B_MASK,
++			readl(data->ctrl_reg + LOONGSON2_THSENS_OUT_REG));
++	*temp = (val - HECTO) * KILO;
  
  	return 0;
  }
+ 
++static void loongson2_2k1000_set_trips_regs(struct loongson2_thermal_data *data,
++					    int temp, bool low, bool enable)
++{
++	u32 sel = data->chip_data->thermal_sensor_sel;
++	int ctrl_reg;
++	u16 val;
++
++	ctrl_reg = low ? LOONGSON2_THSENS_CTRL_LOW_REG : LOONGSON2_THSENS_CTRL_HI_REG;
++	val = FIELD_PREP(LOONGSON2_THSENS_CTRL_GATE_MASK, temp + HECTO) |
++	      FIELD_PREP(LOONGSON2_THSENS_CTRL_INTEN, enable) |
++	      FIELD_PREP(LOONGSON2_THSENS_CTRL_SEL_MASK, sel);
++	writew(val, data->ctrl_reg + ctrl_reg + sel * 2);
++}
++
+ static int loongson2_2k2000_get_temp(struct thermal_zone_device *tz, int *temp)
+ {
+-	int val;
+ 	struct loongson2_thermal_data *data = thermal_zone_device_priv(tz);
++	int val;
+ 
+-	val = readl(data->temp_reg);
+-	*temp = ((val & 0xffff) * 820 / 0x4000 - 311) * KILO;
++	val = FIELD_GET(LOONGSON2_THSENS_OUT_16B_MASK, readl(data->temp_reg));
++	*temp = (val * LS2K2000_TEMP_MUL / LS2K2000_TEMP_DIV - LS2K2000_TEMP_OFFSET) * KILO;
+ 
+ 	return 0;
+ }
+ 
++static void loongson2_2k2000_set_trips_regs(struct loongson2_thermal_data *data,
++					    int temp, bool low, bool enable)
++{
++	u32 sel = data->chip_data->thermal_sensor_sel;
++	u32 hi_reg, ctrl_reg;
++	u8 gate_lo, gate_hi;
++	int val, gate;
++
++	gate = (temp + LS2K2000_TEMP_OFFSET) * LS2K2000_TEMP_DIV / LS2K2000_TEMP_MUL;
++	gate_lo = FIELD_GET(LS2K2000_GATE_LO_MASK, gate);
++	gate_hi = FIELD_GET(LS2K2000_GATE_HI_MASK, gate);
++
++	ctrl_reg = low ? LOONGSON2_THSENS_CTRL_LOW_REG : LOONGSON2_THSENS_CTRL_HI_REG;
++	hi_reg = low ? LS2K2000_THSENS_HI_GATE_LOW_REG : LS2K2000_THSENS_HI_GATE_HI_REG;
++
++	/* Disable INTEN first so a torn 16-bit gate is never compared */
++	val = FIELD_PREP(LOONGSON2_THSENS_CTRL_GATE_MASK, gate_lo) |
++	      FIELD_PREP(LOONGSON2_THSENS_CTRL_INTEN, 0) |
++	      FIELD_PREP(LOONGSON2_THSENS_CTRL_SEL_MASK, sel);
++	writew(val, data->ctrl_reg + ctrl_reg + sel * 2);
++
++	/* High byte of the gate value goes to the low byte of the HI_GATE register */
++	writeb(gate_hi, data->ctrl_reg + hi_reg + sel);
++
++	/* Re-enable with the complete {gate_hi, gate_lo} in place */
++	val = FIELD_PREP(LOONGSON2_THSENS_CTRL_GATE_MASK, gate_lo) |
++	      FIELD_PREP(LOONGSON2_THSENS_CTRL_INTEN, enable) |
++	      FIELD_PREP(LOONGSON2_THSENS_CTRL_SEL_MASK, sel);
++	writew(val, data->ctrl_reg + ctrl_reg + sel * 2);
++}
++
+ static irqreturn_t loongson2_thermal_irq_thread(int irq, void *dev)
+ {
+ 	struct thermal_zone_device *tzd = dev;
+ 	struct loongson2_thermal_data *data = thermal_zone_device_priv(tzd);
+ 
+-	writeb(LOONGSON2_THSENS_INT_EN, data->ctrl_reg + LOONGSON2_THSENS_STATUS_REG);
++	writeb(LOONGSON2_THSENS_INT_CLR, data->ctrl_reg + LOONGSON2_THSENS_STATUS_REG);
+ 
+ 	thermal_zone_device_update(tzd, THERMAL_EVENT_UNSPECIFIED);
+ 
+@@ -108,8 +169,9 @@ static int loongson2_thermal_set_trips(struct thermal_zone_device *tz, int low,
+ {
+ 	struct loongson2_thermal_data *data = thermal_zone_device_priv(tz);
+ 
+-	return loongson2_thermal_set(data, low / MILLIDEGREE_PER_DEGREE,
+-				     high / MILLIDEGREE_PER_DEGREE, true);
++	loongson2_thermal_set(data, low, high, true);
++
++	return 0;
+ }
+ 
+ static const struct thermal_zone_device_ops loongson2_2k1000_of_thermal_ops = {
+@@ -155,7 +217,7 @@ static int loongson2_thermal_probe(struct platform_device *pdev)
+ 	if (irq < 0)
+ 		return irq;
+ 
+-	writeb(LOONGSON2_THSENS_INT_EN, data->ctrl_reg + LOONGSON2_THSENS_STATUS_REG);
++	writeb(LOONGSON2_THSENS_INT_CLR, data->ctrl_reg + LOONGSON2_THSENS_STATUS_REG);
+ 
+ 	loongson2_thermal_set(data, 0, 0, false);
+ 
+@@ -184,11 +246,13 @@ static int loongson2_thermal_probe(struct platform_device *pdev)
+ static const struct loongson2_thermal_chip_data loongson2_thermal_ls2k1000_data = {
+ 	.thermal_sensor_sel = 0,
+ 	.flags = 0,
++	.set_trips_regs = loongson2_2k1000_set_trips_regs,
+ };
+ 
+ static const struct loongson2_thermal_chip_data loongson2_thermal_ls2k2000_data = {
+ 	.thermal_sensor_sel = 0,
+ 	.flags = LS2K2000_THSENS_OUT_FLAG,
++	.set_trips_regs = loongson2_2k2000_set_trips_regs,
+ };
+ 
+ static const struct of_device_id of_loongson2_thermal_match[] = {
 -- 
 2.52.0
 
