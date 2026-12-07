@@ -1,73 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796656229;
-	b=dkMmFWAiCN21zw3Z9ghejgvsslGIs0JDM/1jAzS4A+/W3+tK2U82TDuxvs6SmLGc0jgF
-	 maBG5alE0ybXRcoqwizCkAMDD3a+2BaU/AdqotYuJ+iLw/s1OEN3KSp2LMJU47iuaXFfg
-	 wQAzLZq02pSoagAWsJ6iYoZlEPRMuVFjs5IIgmKSjY5bpYuL2KCWp+CDO2tHPwZ7qg9yW
-	 IpGe4W/siQRJ4bpxHWhVpL7fmW0gvzNfV3Ez5intDtp41JAcUGjHnLSjWWNAC1QR13ixr
-	 JSNPwDqhyX8qc5ZmKCNUJYZanf3FVCtlU/IY01LhTRhvPO5v5LjlTqAscI65AjAnkbA==
+	t=1796656643;
+	b=lGgYG2dEy2zkyirtJFzSffZJFQaIA07NWgiNBxE7LuAziI8dFaWcxBbKS91OkAQ30QAu
+	 KCriuv1sipGoSWaorO6tg75JO6jnuDQ98uvWqzyxvAhe+2Kf8EjzNsH8NbVXnJOQE6XkW
+	 6MR1DlF3SCxPDFXJKhyOcryiqahpIMO1A6ioTW1z698OpdwzshtJmANIQpAIKXr/LToub
+	 CwHT1L4eda13ZX8k3N8MBwEV73tbM/MoGGUeTYttxQ8osKiXABCeKbH6ZHbw9cGloAF3d
+	 txzieXOxy/klIKBH1I0OE8TYOlFbln+PnuJop1WmZiyajl+9nqMPeDqyQ5H8fxcwmNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796656229;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=E3bfmbjKfDaDy+qkKRTOGS+BXbeAckpHyiVJAEzGiss=;
-	b=c60+07OpOZoGEMmSrqDdw3IO5wXriLQXdBLt2Qzr4hNDTPaHJ4OXpFQ5KeTsud99/Lbx
-	 4r5TRJ/N8N6/sCJk0oVg3nXpTBPKYey9rNZr06DGtoqPRl6rdTVoa074haigziR5g1LqQ
-	 35kCK8jT9lU5KuM3OoZuUkTzHlA5vnMmry1MHHRC3fPgZiN22a6r22pDCX5v5neZTzsH4
-	 TOz+47GmGQA/axLVVCtSv/oq5qJGxQNXefhdO+AGM6w/JKWQDA0xpd/UAZRp9f3mr2QkB
-	 pn3Nc1kTr6x9qgn+vfsIt7TYRx1L16HW3nIrovR1ZvTzKget5Bmz9Ch71P0Iz7eYf1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796656643;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Hy1VMVgd+rShEQ+JQVDa0RDu4teg/V0mXHC5TJI90J4=;
+	b=bPGQxvqARCnwXOn6H9DtfBu5KhqAWboMRVNPFjML5RzkqSfJIqdxBhsbzuN7tvv5AqTG
+	 TkFlaackSTucvfj5PMGBZjBS7qy/VO9Nh/y8YSgLzQoG9OZ7C/4zvYe3C+R0shFp38GIF
+	 SGf0F6zTgsdnneSK5qslQ5zB7bHi+6YY2ZubrjV6R7ELw6j2pC5x5FQEKyhWbGQAJmwvr
+	 EhpNOVXlCdj6cBtXpnWlSnvUjDFfEK+QAdi3MS9sWLRMGDPAUO2QcfWgU3XwInyMQjcNA
+	 gyH1qXhIFF6LGGzLd4Wo7SSRl6nrtKTk/4F7l7KkAZfp5vNE6bTGz2ItJYyyAPC6Qhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dWTKE3B+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oFqDeXQK;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Iynlv+5x;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81513606A6B3
-	for <linux-pm@vger.kernel.org>; Mon,  7 Dec 2026 15:10:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89800606A6A5
+	for <linux-pm@vger.kernel.org>; Mon,  7 Dec 2026 15:17:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89800606A6A5
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dWTKE3B+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96ECC1F0093B;
-	Mon,  7 Dec 2026 15:10:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796656229;
-	bh=E3bfmbjKfDaDy+qkKRTOGS+BXbeAckpHyiVJAEzGiss=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=dWTKE3B+W2ieA+R9y/bh4hyAGVdlLo2v9EWpbFJQSe2xrL7fdidM8WFjjmXyFCygj
-	 ei4WY56MMsdbsPM/R1KMTZrbzMAUTxvwA4+ZL930XTOg70RIDZJ68FfP5Rv7bJ0el/
-	 8WBVXq2zByz8irszuRy+l3amO5jUniv3HidTRcn9/xssWxxFyYEh5/lKGW9tgl9eX/
-	 RSuVBUmXma+oc+6u7h8zM1UwSGqxXHbkSMeiHu7IdAkHV8/3OuG2BJx3oN8FWA0EkD
-	 y+ihV9fN/QeY3Fd39t7i3o7Tz8QXMN9z/OU8axeIKXiMetSTNnyF8InPaYEalbDkzI
-	 kHXKRSVWknFdw==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id E86E81980052;
-	Mon,  7 Dec 2026 10:10:26 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 10:10:26 -0500
-X-ME-Sender: <xms:YMwWa6Q32v2_k4fUSJNOG770_Is3Y-dfjLjYUsHfBRN_2JxSZtX7Yw>
-    <xme:YMwWa6ncpYJPbOVOCC8kRe_QnhQxqEKU5uZHamP8ZXHGvIUm2mxowX3Eh00-0Pnne
-    e3uLaBoAL6fQVeQoXLhmxx1SOCaleuk12dkt5jYCNMPWXMUe-ca2q5W>
-X-ME-Proxy-Cause: dmFkZTFDy7XST4dEIWQemZxAuwLgNVuaOPhcWqSvdt4E7+t0znBRM9XOiGEqX6aqQTXD78
-    roPAWD5vCawH0aDMMsnzlwGHc3exVdhmLIhvizSJIup4qq7lJ4nFZcrwCpkN0JrltqDvYg
-    8nO3tvZRAn+j/Rs86cBHPckBODKNMoa1qNEWdPLAi/IIkB43+dG8yFFkntMQtyCyVD4vuy
-    MAsFRNG9bBZqkk4cd0cnq9IjXEv6ZsW2SvtZw4oZRSSvlsaKl/w6V8JU3hTpahRbsuPlSw
-    LdOaK3GeUHSNWcTjtsbge7WaSzBC8vBedzRkYlQnfSHku9rN/cwLZAuZjtisOidGGs1tlN
-    4JJRq+Do9Ob/X5+3E0vwE+Jp4zEN0PUl24oG0ppqywW6EUmzUP9Vorq4XFcvTxAxc1IcaW
-    rOuNkUaYc0l8GPTay7HUFxHlY/k8ntZp0A6al85B9ySInrlb5wwFIY158lpl6n9kYRWyMF
-    7H8BVuuz+RjGEPSztM97Q81P4hMHOW+qX/68/+1LmryBnr4NjW4oq0kE8EBnGYOqez+Zc3
-    oIsKaky9o//Qg/DI7yRhnTDGLCNK8VnDYRMFkQWDx9vaKDY32LTFph9pe0jBQs2r5+s/o6
-    WVot1EJ0lp5wKFHCyrgj4naxHEbxWFqVKw+MBpMS6ROCjmOu9+5qpMbcwJzw
-X-ME-Proxy: <xmx:YswWa5NFvNDGfu_g-py-EjSbQfOkKxxOrP6ewAK2GUtV7S8aa4apyQ>
-    <xmx:YswWaxL5r9Ta22z4btrzxR8e8K-Yqzo5AaDD6kXd853LPySQ6VOOUQ>
-    <xmx:YswWa7rAtQAjssIevWzHXxSLII1DkV4x_RFlWYith0Jpmp836k40fA>
-    <xmx:YswWa1NqIC6BOM1BCierOelR1Emb0-BJnQo4c8uGL_gTADDtylP92A>
-    <xmx:YswWa8hqU6QLzMr0RBYLrbmkgRkY-ISDw38T5L8SQexfvKKjeUyNQ7lC>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 20504F80096; Mon,  7 Dec 2026 10:10:24 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oFqDeXQK;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Iynlv+5x
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7CdNsD3642066
+	for <linux-pm@vger.kernel.org>; Mon, 7 Dec 2026 15:17:21 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	Hy1VMVgd+rShEQ+JQVDa0RDu4teg/V0mXHC5TJI90J4=; b=oFqDeXQKj3ESdfLV
+	vu47IMBMb5Dpx2qwYyt7B/+1gqGyBl5nc/CuCm1L5ttFN9V9vlRClY3cjzEshcYZ
+	JqdJQWYCuO1YycI16Bc1Qq59G1F+T03MYDgxgdDTAbkd39L9h7cVtXZP61MZGAZy
+	mChi+ixrngI82RQ+eHo8su1tn2Z5uNwm/799PFw3l6rHANpNEeYQXxIptyHoGnor
+	tP+tz8TRNytk/kbjb+MJP0wUI4D4Us6FXJbd+oPx0oihcWFPy6YzlOlYsb8qaR73
+	yQxH3w6cOBxYo3p8+3d+2wFRxkovbURPJjUIiNK3CIpTR1YziNDLidkDw7Moo4bF
+	7AnFOg==
+Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com [209.85.217.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdw0e8m9f-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-pm@vger.kernel.org>; Mon, 07 Dec 2026 15:17:20 +0000 (GMT)
+Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7d2ca2a4489so325186137.3
+        for <linux-pm@vger.kernel.org>; Mon, 07 Dec 2026 07:17:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796656639; x=1797261439; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Hy1VMVgd+rShEQ+JQVDa0RDu4teg/V0mXHC5TJI90J4=;
+        b=Iynlv+5x0DcUGe/ilOJf0Zm8JwmBDJ+89/rh3UAp4ISPjjrm9ahy5PoFCdHYuoS6Vr
+         J7AruKe8MZkEVGBIVLQwPxBsBKNrHKtP1vHNdRIQT94rYEXANKr7Iak1D6cyKSWU/ZeA
+         bF6rdjjYm0qi6dhos/Zm3Yx/uaxVdtRUCHr6tkPqcljw9ffn+/NDUwXjc/IAEtYHMWD4
+         PQJ2x/hOVkm/oD4l61JhgpodNV34lMxZ2FQ74SEfXMm7//l4FxvJXY0y9RXpEnGqZNr8
+         E9GHyeUBSL1FUh/0Bu4gFa8m12A8/ORk9VvfcCIbOQRm5J92PEVW9UcylNlqmArU+ie8
+         ZVNg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796656639; x=1797261439;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Hy1VMVgd+rShEQ+JQVDa0RDu4teg/V0mXHC5TJI90J4=;
+        b=En2jKWEAWNuBaKK8dri9WA0l3yRkYveijonOiP9irVyhRda7g3uEfi7al2BstFnX0e
+         apjNSl4kpHam6kIK0rrux5cba1HUS6TF4+nNNuLrx7LqmzQn3LdLQRcCMklHO+oPm9F1
+         qGpBYnBX272yRYKnOc4dbc0xt5Hi+u/nmDZIRPFqsBPDLJN5xGyZZOJeRDe5l92eKQRt
+         /pwuscZcAd3hE67lUIE7PkKO7u+UTThk4JO/X+zUSoSaR5oFLcLsKJ6iKFwBk1o2U5jH
+         H5esQxP9RkwMKkd1oLPiQERRz3dTXegf3/VDLj4AQNdUUh8sTbGITJ1ZkCXCh28pXZwA
+         UD1Q==
+X-Forwarded-Encrypted: i=1; AL+hErHcfeJdOz/2BKFGiOjOFh46V1I93OXiB5VutyLAS/IOllsXw/0KBWkFGomKFmAa22dbFBD7UgPkOA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGfxLRaz4q7WHMJlgIrstSATsA01bLBn4Y7ezzmFKuFlc0kigEJ
+	YEorpWlqAcYkipeRXMiWJmgu6sA2No5pUsO9LUju0Hn2V8rtR8Kwqpndsd2N1NjeHr4cZJCZG/z
+	QMoHHQJzlvKaWBckY1EKCokifAk86tqaMTMV389efbyPS9DEQgo2dGnlLxXsuYw==
+X-Gm-Gg: AZFdTZf464IUyns66ny0PaebUAM4EmhR8uh/TLWyejFtwY4enFHm/RARsMLeWZhLP02
+	wbKdP33B4zhYw8lTZaBT1AivBi7gRbfhbGxpezLnbNTodiNRUqXp1QIl1l5KXNe4MC3IND4QZ0l
+	pKvKslk/l2KRCWCvJjJtAen0vJgaWWwAwErA8kYCqxDR9/ac//BRDfXLLn1hLxMrEjP+S/yInP3
+	3sINWvnUH4SgPKZYXtXxWJG2xZg00EKV3nq0u+1s+NZyrBADkSDlAzbYRWo3BFTNiv4Gyeb5hs3
+	iKjNgFB7nFeuQWSBQGUSAWxy6S7Ie7CDN6kNFYUCTiIrSIJea3QbsWCdDVYO8o44UqEScXrS6g+
+	jlCpiVBaKHSbdmNSAq+X73hlYcVQNZ79R9mz5kCPytio1EzTaH1QwNIcUxm0lijJDMIW+pooikF
+	ZLExoEiqs46tWCKn9YRAbNGTb3NGgZy1M2gZCTOZzPAECVkEyruSLX+0E7iN/LQg==
+X-Received: by 2002:a05:6102:3fa7:b0:7d9:36c7:2ba1 with SMTP id ada2fe7eead31-7daec810c10mr8081507137.23.1796656639515;
+        Mon, 07 Dec 2026 07:17:19 -0800 (PST)
+X-Received: by 2002:a05:6102:3fa7:b0:7d9:36c7:2ba1 with SMTP id ada2fe7eead31-7daec810c10mr8081475137.23.1796656638987;
+        Mon, 07 Dec 2026 07:17:18 -0800 (PST)
+Received: from brgl-qcom.home (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17426825csm23394091f8f.46.2026.12.07.07.17.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 07:17:18 -0800 (PST)
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+To: Bartosz Golaszewski <brgl@kernel.org>,
+        Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>,
+        Jonathan Cameron <jic23@kernel.org>,
+        David Lechner <dlechner@baylibre.com>,
+        =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+        Andy Shevchenko <andy@kernel.org>, Chen-Yu Tsai <wenst@chromium.org>
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        linux-pm@vger.kernel.org, linux-iio@vger.kernel.org,
+        linux-renesas-soc@vger.kernel.org,
+        Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+        Geert Uytterhoeven <geert+renesas@glider.be>
+Subject: Re: (subset) [PATCH v2 0/2] iio: adc: rzt2h: Make POWER_SEQUENCING dependency optional
+Date: Mon,  7 Dec 2026 16:17:15 +0100
+Message-ID: <179665663201.71065.13161175594880949024.b4-ty@oss.qualcomm.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261126081155.501493-1-wenst@chromium.org>
+References: <20261126081155.501493-1-wenst@chromium.org>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -77,81 +130,54 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 07 Dec 2026 16:10:03 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Alvaro Parker" <alparkerdf@gmail.com>,
- "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
- "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Borislav Petkov" <bp@alien8.de>,
- "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H . Peter Anvin" <hpa@zytor.com>
-Cc: linux-pm@vger.kernel.org, "Rafael J . Wysocki" <rafael@kernel.org>,
- "Chun-Yi Lee" <jlee@suse.com>, linux-efi@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <0782fdc4-b930-4c88-a1d9-6a35082aa8ce@app.fastmail.com>
-In-Reply-To: <20261203153018.26852-1-alparkerdf@gmail.com>
-References: <20261203153018.26852-1-alparkerdf@gmail.com>
-Subject: Re: [PATCH] x86/efi: Map firmware runtime regions before boot services regions
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: 8pHn9w6DgxJKbUHu2OgTH5kCJzg70T9a
+X-Authority-Analysis: v=2.4 cv=GOSdgeNK c=1 sm=1 tr=0 ts=6b16ce00 cx=c_pps
+ a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=VwQbUJbxAAAA:8
+ a=cm27Pg_UAAAA:8 a=EUspDBNiAAAA:8 a=YwRHuolzgfY85gwJZ54A:9 a=QEXdDO2ut3YA:10
+ a=gYDTvv6II1OnSo0itH1n:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA1MCBTYWx0ZWRfX2nWd/aTBULms
+ H6a++kr80GMpWA9/t4S1HfFmOTgQhAd5qfMHtmFpvqgNfga4QKjXfRS5Ig+Pl9o7SUgs1/FilRm
+ 7mHPSjg0Zs+9BWV9nMGNWh3kyKK6ZxzhPJaTmRfia4Le8rfsuTWzX7xVBO8GStqk5jtie8Bp95R
+ 6NO4inBS/Ko5veOXLte00hbXXg33lw8pBCAh/qS0UGRK6g9cEYeJnVJ1IJevZalWysgONJkyv6f
+ Vsgr6COYHlUD75SpktIObgeNUMaxbnoLTsapvBHbOnR8rXVlgP8din0Nn+wH9zAs2u5TijLViEX
+ T6RA8D3xukQFB5hVOi2w8WwN1spQ+fV41NDED3H3RKdJ/65NBqa2ntaCEQNa+0bbNJgubNV6OxL
+ 6j+19fLcGHsBzqx84UD00cGb5/+q6Yd+OkUOCFRfxhluALTMQ00S+D91Mq/tqNypadVEFfKvesL
+ TaXno9MDshUEnc/htjQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA1MCBTYWx0ZWRfX6gVDqOMEYQal
+ qgMBJo6FXxl1yqTkQqJtUYSx1MgiJ4kcaxQ2XkSIdHrTi7SLHxiLXg0C347QnImu+qQdO9ZuLWd
+ YXaCiOMbOoqcJyTSjk5Yt4+c9iWDv5k=
+X-Proofpoint-GUID: 8pHn9w6DgxJKbUHu2OgTH5kCJzg70T9a
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 impostorscore=0 spamscore=0 clxscore=1015
+ lowpriorityscore=0 bulkscore=0 suspectscore=0 adultscore=0 phishscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612070050
 
 
+On Thu, 26 Nov 2026 16:11:52 +0800, Chen-Yu Tsai wrote:
+> This is v2 of making the POWER_SEQUENCING dependency for RZT2H_ADC optional.
+> 
+> Changes since v1:
+> - Added blank lines before return statements in patch 1 (Bartosz)
+> - Collected Biju's Reviewed-by tag on patch 1
+> - Link to v1:
+>   https://lore.kernel.org/all/20261123113755.3033436-1-wenst@chromium.org/
+> 
+> [...]
 
-On Thu, 3 Dec 2026, at 16:30, Alvaro Parker wrote:
-> efi_map_regions() gives every EFI region its virtual address in one walk
-> over the memory map. Regions are placed top-down from EFI_VA_START and
-> each keeps its offset within a 2M page, so the address of a region
-> depends on the size and position of every region mapped before it. The
-> walk covers the runtime regions and also the boot services regions,
-> which are mapped because some firmware touches them after
-> ExitBootServices().
->
-> Hibernation needs two boots to arrive at the same layout. The kernel
-> that loads the image calls SetVirtualAddressMap() with the layout it
-> computed, and the firmware relocates its runtime code and its runtime
-> services table to match. The restored kernel then goes on using the EFI
-> page tables it built when it booted. Nothing checks that the two layouts
-> agree.
->
-> Firmware keeps its runtime regions in place from one boot to the next,
-> but not its boot services regions. On a Lenovo ThinkPad P14s Gen 5
-> (21G3, BIOS R2DET41W 1.26) the firmware allocates less boot services
-> code when it wakes from S4:
->
->                   normal boot               S4 wake
->   BSCode    0x6f954000, 2987 pages    0x6f973000, 2956 pages
->   BSCode    0x6f4fb000, 1106 pages    0x6f521000, 1068 pages
->   BSData    0x68cbf000, 22592 pages   0x68cc6000, 22585 pages
->
-> That is enough to move the 88M boot services data region, and every
-> region mapped after it, up by one 2M step:
->
->                   normal boot           S4 wake
->   BSData    0xfffffffee94bf000    0xfffffffee96c6000
->   RTCode    0xfffffffee8eff000    0xfffffffee90ff000
->   RTData    0xfffffffee66ff000    0xfffffffee68ff000
->
-> After a resume, the function pointers in the runtime services table are
-> 2M above the addresses at which the restored kernel mapped the runtime
-> code. The first runtime service call faults, and EFI runtime services
-> stay disabled until the next boot:
->
->   [Firmware Bug]: Page fault caused by firmware at PA: 
-> 0xfffffffee9264460
->   WARNING: arch/x86/platform/efi/quirks.c:797 at 
-> efi_crash_gracefully_on_page_fault+0x55/0xc0
->   Workqueue: efi_runtime efi_call_rts
->   efi: Froze efi_rts_wq and disabled EFI Runtime Services
->
-> Map the firmware's runtime regions first, and the boot services regions
-> after them in a second pass, so that the addresses of the runtime
-> regions depend on the runtime regions alone. Boot services regions that
-> the kernel marked EFI_MEMORY_RUNTIME to keep them reserved, see
-> efi_arch_mem_reserve(), go into the second pass: they move with the
-> other boot services regions.
+Applied, thanks!
 
-The reason that these are reserved (and kept mapped 1:1) is that the
-firmware might access them during the call to SetVirtualAddressMap(),
-but I wonder whether they need to be mapped to begin with.
+[1/2] power: sequencing: Allow desc=NULL in enable/disable stub functions
+      https://git.kernel.org/brgl/c/1c045db66390d675dc595e7ec725e1e7bb116d75
 
-Can we try just dropping these mappings?
+Best regards,
+-- 
+Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
