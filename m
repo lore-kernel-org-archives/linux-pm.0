@@ -1,100 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796674232;
-	b=hUoGNUVRCcGzQ9gBC6U8ZDLGtNxUwHJh65je9VIYxP54gP/fSW6BZSJb7VFgZfdYtQd6
-	 bYkGdSag83tUPBm6QZUUvgZLZsnJleXkigGyLPoBkcKTmZUHA91emRA/pHpbleXErfcBX
-	 NYMi2jUPtN4XwAUw17qmDZsqXfNowewPTHmo2jOiaK2gqbnXVKoDi7S9nY5MwtnWpPObN
-	 e4rLvfpmFw7B0h1knbCBcaQACoZOoUnnJJRuEZ3MeOW+XoechxQqI2gOWqrx2qmZa983i
-	 hwDBNFYnAidGR2NABsGq9zwkzupvxunvwk4miARN1tq7j5yeE9ekR/CFTduxmPSP2lQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674232;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=WPszm8oTgjjurOjvzpQrouZRMobJ4hXy/DpbBgknRfs=;
-	b=1CDVZEXGqF0ax4YH7ywmAv7BuI3kZLcwJZMmzVbLDGlIWArOBBnhcLEZBTImGkIT0aWs
-	 3t9WR0PfF1G/FvJPSFBjMSG9vzktZ7kZAdNDbsZWLtn/Y4+tiQpL2ipfopxLXmTZZ1xvH
-	 AwkEGx08RUcUCIXwty1Gw4PwnWaBWg9rKGpMJCCOj+OMiLOUFlEtXbD9dRKvvGtw35sgK
-	 tNJIuX6Eg4qju6g7UW8tYePNDW2ybF914moZF725eQcN93WvMHLNa8B2Xy1jGlZoAhz1e
-	 uo8D5E2mspGxMfX4HTBc9tK5W+b17fUGhGNbNcxxeYiOgNCn7DVcawtE4VqW/ItXlrw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cWxB91K1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796677519;
+	b=f8XCtdlEmXwjaE8A7ulzIXM1GH3AQKLghtp1rTSA4c478hq9XDGkDg2mSqVSSVj/tDka
+	 xJh5WHayEUeATV3H+JsLvSbAzvHI5IZtreJvLeY8YwhqOkwMuv/Yd9xKqDiNV5Tv8iFTF
+	 0VB2+Hga3N9CwSC9bH8Pfhailn5M1PfkpxpALjgcB2fCENAyd/yzMl/yV7aaqGs3ququl
+	 dy8gEUo5Nc43qwjkjdatO6Rvv7ISedmAMlZBcBcAHsUF6j176ASi7WWudB3VMy7gE7a8v
+	 hAoFF6l634FjuFo6mOUyV6+e4UmAaKrJ1tGLFHiL2sha2DPa8LcHaqr++4lUr1eG5+g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677519;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=3IeLRlFdpwkVnjo+4cvPmFZyxlTIuS89G6JnklJPxLc=;
+	b=jOiRLZ85D6AtqMhKBfzEsOM3w0tElgzWLPImMTpSfGlKq5s2nrIwAiCnbBMKUu38Zi+6
+	 drxRhP3LOn86AUAcxLO4nv6r0Y9StE/wNraOXL9oQyQbDOA+lGrKNVjA2IFOeeiEyj6JY
+	 IWPhdelK9JlCQn6qKSvzHInVDY1NDZU8ss8rZ0liYVYqQIGzYEoVWn+Bl2wc8OK4BAJ+t
+	 LZP4crBnrS4jIJya/8j5rOmbpno5AMqrrGYJGIwQckN5ymZ4w/cThT9rWBDb6c5OE5I2m
+	 i0IoJpMthu1UdzTSxWHpSPCt7eYtm5Ppvmldvp2fcYU7b9h3a/ev/RJlO5VbJPApQUw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/hhHNp4";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 218AD606A31D
-	for <linux-pm@vger.kernel.org>; Mon,  7 Dec 2026 20:10:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 218AD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA5E606A32F
+	for <linux-pm@vger.kernel.org>; Mon,  7 Dec 2026 21:05:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cWxB91K1
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c553eed3da8so248551366b.1
-        for <linux-pm@vger.kernel.org>; Mon, 07 Dec 2026 12:10:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796674230; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hia05PDPat4Heqro1AyeTKBVENB4bqPaxFR0lUEoo6wyFFgQxVgIn+t2rxma0Mcznm
-         DabBL7PxR/o3/AsvJhARbMrl8UPSHx3B0RdZom7gNrGS3w81jT3JCzm2m8YZLkkQlNFR
-         YnM9VYnmGttMdMHWmd+rffPkiG266qzF9cJFy5hDHeIJmpRdEg8CDJeuBLGTBJI8Vwqg
-         u0jiypGG0p5Vc6McAcVvCsP7DlDGWsHM92ZEU6kNdnrkUw9vVxHOOMbURT47Mn4pObMf
-         kyTPGi8WT+/0kVHLmf8d+d3qp3HTWvLXw8oxA21UeBE3SZWSRtcQWpYHx11/Wl+gYmH7
-         C4Pw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=WPszm8oTgjjurOjvzpQrouZRMobJ4hXy/DpbBgknRfs=;
-        fh=I72H9/MAgWqIMFud3/cP94+X5aS+2DXJ3upDiMaDQxY=;
-        b=ofC8uMYx2ifNwHx4/mAeqSsUsWopDyYmlOYw5Gpk/Q1loCVxMZcWovoqPD2f+7YD6y
-         SysMYsCqyo3W5uc2PXRSdHGzRgwf3kaspuqHzdHpy9pO4BAqsJuKNX53CPQBvaBYfGXw
-         Kst+FaBVtXNIh/lL4fLk3BZElf0saGVnn0cOuIGj2UYpYhz6vPGNzZ/UruF8pFQbk41b
-         vaVi8ZjPNY2FElLsk3aLbE9DGGcPngY3LO7RaRoCwKvLtRww5ndCAlbsc5xt7XcsRWRZ
-         Hl0fHx1t+91vPYaJfEnXb4Ms9VW0BDBfM9+TMEsqIKE/nXzT7ch4OjbdbPFZltzW9W1r
-         uVHw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796674230; x=1797279030; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=WPszm8oTgjjurOjvzpQrouZRMobJ4hXy/DpbBgknRfs=;
-        b=cWxB91K1E7D5z2NebcK1MULy8AiPmcI7BeZ3yNvJIghKlC/37Bh87HWO1TB20wXGee
-         khrXaC+1OCN+iU9gUZvOxMiY4LwBsQL6vy2jk9ICkRy3PcFIdYyhyt/m+s5TEwTVV/8M
-         6CucdN0IDVLgvvG6I4rN2t1JumeYbVW+j4FqD/whRGmVuN0Ldq+VvzkqFtUv72ee9QOz
-         I3cqqIBWwZJ10b+rW1IsvzmBldoNCJ5wZiivgF9dCl6fi/fIgWoxZ/6rmvjLIF/rhgt8
-         X+Qu04Jak5q7cYv+NVLvqBtZHHogfE7CBl56f/zSk9T53e/zb/fxnTU9S0qKzDvjKQ7s
-         Sywg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796674230; x=1797279030;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WPszm8oTgjjurOjvzpQrouZRMobJ4hXy/DpbBgknRfs=;
-        b=P/WdtHweSV3vJlxSzg3qiSOlYf2gupfW/dVX5TI92bKLTr4Ib1b1SSosNJi13/v6PS
-         g7844eKVrbMWiUhNAqYkcQmgjITcAgBGbkYYGtruGMr9FRnVR94xpUQqqIAZOMLPkuYo
-         apRTDynYd8G9QFQ5VvXKZCQqo85VZtZ4O/Bd1qxFqWRz5SCKZX3HXPGa78xrhqo/JCZk
-         z26bayWvf9vieEOmFrlxvNiDGOJt/79obZrdC3zLiyUFgN8HfuEMe5udabyhx+MzpYR3
-         GrUfZExOBuuLkIbL4MY7kBPdkYYIDk9OBbasrbL72KeUa8o6dhRxS2QQL44ZcWHkDnEU
-         QdLw==
-X-Forwarded-Encrypted: i=1; AL+hErGTo3vfcIIOrenq19lkQBNppJZ8qbAvSPXU2V7SHocU4p1cM/PVmczXRwPuIf6t30QGRqXFbvA0AA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/fAZQaEdLkCCpe7LgyhPg1OKaQeYat4alf+ab9AIjphl5tw0Xv
-	5OAD8dOWiWGuPD5EM5kMzrCpviP1lufTKAEiGsLlx0mnuOLnlS9flzcCO8bABZ89CPHi3h0Q+mt
-	QNLVJlklIpm/iobZdkciPrSNYkzQWxUUEmWLTfeLo
-X-Gm-Gg: AZFdTZfZLA9rTPz3pmnJOTwuOu9SlQIxU3EypbRIWAT8XVCdRXqFxrZTQwwtMmyVeMW
-	MTOjRMxeoZTaFS/5l/+XXHgSsNNQLj2I3Dr1MSY7m01KXbUPk/HJ4hRdAZYFTh9FixF0e17bXsK
-	tYC9O8HdiUn3Sv0zlXX1/qS63SToaJ4h8nuMwmgA9+4SrKwfsDYvKQmr4FslNdpKrFfRsNVKNrU
-	D1yRg0EtB9GZMptPeCLV12u9yXQdyuIIYrxFEr3vtOt1AeNhTXAxvTHmwEmeomeb9wnnfXSTFI1
-	/xCkkzhwQWuRaDZ54MDiAWHK1/V3TGFmEp+jFZdpBAKsEdYTg6fm9muQ5NPnX9GQLnnWQ5xOBuM
-	0l/IHEXN2pOjb4PdLHUtANtdmJxbdwQxiOYxqWFM6XwFYjsvX3OMaenR2yzE4wdoYZ10c1Ps=
-X-Received: by 2002:a17:906:9f8a:b0:c4d:31cd:9dec with SMTP id
- a640c23a62f3a-c526246ae20mr688588066b.30.1796674230056; Mon, 07 Dec 2026
- 12:10:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/hhHNp4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AADBE1F00A07
+	for <linux-pm@vger.kernel.org>; Mon,  7 Dec 2026 21:05:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796677518;
+	bh=3IeLRlFdpwkVnjo+4cvPmFZyxlTIuS89G6JnklJPxLc=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=a/hhHNp4TVijZ/cXnjWCIFf8CjcjzyYwRziCHnRHb1sTl7JPEqaCrCfUQq3GMhqOj
+	 1wx3c+naqZUQl1TdRXLw56aBUjDnxGgW76Alal/xm07vkVmhMaRlmVzaTrlkdX4QPS
+	 mnHs2U9QczV58qD2Nk7A7uiWg34Jwt59d0FD9K9oLYGTPj1VTHCitGWTJHo6xnRl8m
+	 x7K+8BPIB7MirlnGPVU9LxkJh0DITjoSBBba5g4bnYbbIW0jYXuZhic8YjmBbRjke9
+	 z7xAAobnzWyas2zDcfhLSUWRebSjzOZt2/RifWTcITKU6HBT4pCapaCc0p4t+7I9Ad
+	 hJPZbLjoMJ/bQ==
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5be53e5fce1so4511854e87.1
+        for <linux-pm@vger.kernel.org>; Mon, 07 Dec 2026 13:05:18 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErF27ZY3MERIuyjg7tzhCsniF46dcSPu2h2de+vq6S3g3xP3EV4BQf/QukJFWXKycrvsac48oEOmuA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFskILGVXWWTCzTgL3V7pe0HR5FoC+TjA8sTU8iO9buGFp9esdi
+	5fR07nhO8ceyuaX+HL4eqwoIK8IkXDRE05LyY2nMn+qgElK7ZM5bxi/w3lw+INlPKvEKj2SgwE6
+	19DqCf9JTshYhIqHJCN9uoewGjmgmv4c=
+X-Received: by 2002:a05:6512:3407:b0:5c3:a845:c336 with SMTP id
+ 2adb3069b0e04-5c3a845c4b4mr308178e87.32.1796677517070; Mon, 07 Dec 2026
+ 13:05:17 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -104,62 +59,121 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201061304.2825419-6-wusamuel@google.com> <87ik16kzg0.ffs@fw13>
-In-Reply-To: <87ik16kzg0.ffs@fw13>
-From: Samuel Wu <wusamuel@google.com>
-Date: Mon, 7 Dec 2026 12:10:18 -0800
-X-Gm-Features: Aa3M54orT2txbU7WUBMGNbmXSHHG17YWlwpnnukzsGoQRiMBO8fz5Fj3GUYSWGo
-Message-ID: <CAG2Kctrb0jgLONPzxjFtpE0O-dBtLTxh88oj8HXhLFC6gMeKqQ@mail.gmail.com>
-Subject: Re: [PATCH 0/4] alarmtimer: Reject suspend earlier when alarm is imminent
-To: Thomas Gleixner <tglx@kernel.org>
-Cc: John Stultz <jstultz@google.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Miroslav Lichvar <mlichvar@redhat.com>, linux-pm@vger.kernel.org, rafael@kernel.org, 
-	kernel-team@android.com, linux-kernel@vger.kernel.org
+References: <6056379.DvuYhMxLoT@rafael.j.wysocki> <axMWoYeF52j6xcP_@google.com>
+ <CAJZ5v0j2iY_+6d-Pb+oL48BfbiAeXWEBdOhnWQ1_X9gSaAwWXA@mail.gmail.com> <axMntHtiGfqGBaoe@google.com>
+In-Reply-To: <axMntHtiGfqGBaoe@google.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Mon, 7 Dec 2026 22:05:04 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0jxNS2xx+Os2XfsQvGU-nc75zD2dwxVJefDY+g6QwOvcA@mail.gmail.com>
+X-Gm-Features: Aa3M54oR-uL-rVxYzBGzKUuGvyI7-bnlK67RBZUUJZKykycpkr-ES-27T5Tke3A
+Message-ID: <CAJZ5v0jxNS2xx+Os2XfsQvGU-nc75zD2dwxVJefDY+g6QwOvcA@mail.gmail.com>
+Subject: Re: [PATCH v1] PM: runtime: Check refcount value in pm_runtime_release_supplier()
+To: Brian Norris <briannorris@chromium.org>
+Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, Linux PM <linux-pm@vger.kernel.org>, 
+	Linux Driver Core Development <driver-core@lists.linux.dev>, Ulf Hansson <ulf.hansson@oss.qualcomm.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 6, 2026 at 10:59=E2=80=AFAM Thomas Gleixner <tglx@kernel.org> w=
-rote:
-> On Mon, Nov 30 2026 at 22:13, Samuel Wu wrote:
-> >   alarmtimer: Bound wakeup source timeout on suspend abort
-> >   alarmtimer: Extract alarmtimer_get_next_delta() helper
-> >   alarmtimer: Reject imminent-alarm suspend in PM_SUSPEND_PREPARE
-> >   alarmtimer: Hold wakeup source on resume for imminent alarms
+On Fri, Dec 4, 2026 at 9:51=E2=80=AFPM Brian Norris <briannorris@chromium.o=
+rg> wrote:
 >
-> I've applied the lot on top of other changes which fiddle in the same
-> area. So I had to adapt them. Can you please double check whether I got
-> that right?
+> On Fri, Dec 04, 2026 at 09:19:25PM +0100, Rafael J. Wysocki (Intel) wrote=
+:
+> > On Fri, Dec 4, 2026 at 8:38=E2=80=AFPM Brian Norris <briannorris@chromi=
+um.org> wrote:
+> > >
+> > > On Fri, Dec 04, 2026 at 05:05:44PM +0100, Rafael J. Wysocki wrote:
+> > > > From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+> > > >
+> > > > If the device link's rpm_active refcount becomes saturated or
+> > > > underflows, the loop in pm_runtime_release_supplier() will continue
+> > > > until the supplier's usage_count goes down to 0, but that may allow
+> > > > the supplier to suspend when it is in use for reasons other than th=
+e
+> > > > consumer dependency.
+> > > >
+> > > > To avoid that, check the refcount value, expected to always be grea=
+ter
+> > > > than 0 when read as an int, and break out of the loop immediately w=
+hen
+> > > > it becomes invalid, instead of checking the supplier's usage counte=
+r.
+> > >
+> > > So, erring on the side of "hold reference forever", instead of premat=
+ure
+> > > drop? Seems OK, especially for something that should be extremely
+> > > difficult to hit.
+> > >
+> > > Reviewed-by: Brian Norris <briannorris@chromium.org>
+> >
+> > Thanks!
+> >
+> > > BTW, I still think all this rpm_active logic is very strange. We
+> > > shouldn't ever need to increase the rpm_active refcount larger than a
+> > > small handful (approximately on the scale of how many DL_FLAG_RPM_ACT=
+IVE
+> > > links are created with the same consumer/supplier pair), but...
+> >
+> > True (I actually had to recall what the original problem addressed by i=
+t was).
+> >
+> > > ...we actually can dynamically increase rpm_active forever simply by
+> > > calling pm_runtime_set_active() repeatedly.
+> >
+> > If anyone does that, they will get what they deserve.
+>
+> Haha, maybe. Although it doesn't seem all that impossible today;
+> consider system suspend/resume for devices that never go through runtime
+> suspend (e.g., .../power/control =3D=3D on) in drivers like
+> dwc3_pm_resume(). It forces a pm_runtime_set_active() on the resume
+> path. Now, suspend your system INT_MAX times (lol) and...
+>
+> That pattern is even sort of in the docs:
+> https://docs.kernel.org/power/runtime_pm.html#runtime-pm-and-system-sleep
 
-Thanks for rebasing and applying the patchset Thomas!
+Yes, that was written before adding suppliers handling to
+__pm_runtime_set_status() which admittedly wasn't particularly well
+done.
 
-tip/timers/core mostly looks good to me, except for how
-freezer_expires is cleared in commit 182ec6e98482 ("alarmtimer: Reject
-imminent-alarm suspend in PM_SUSPEND_PREPARE").
+> I think there may be some other similar paths in smart-suspend, which
+> could potentially apply to lots of devices.
+>
+> > > This feels less like a refcount and more like a bandaid over poor cod=
+e
+> > > structure.
+> >
+> > So in theory, __pm_runtime_set_status() could somehow avoid calling
+> > rpm_get_suppliers() if the current status of the device is RPM_ACTIVE,
+> > but I had not found a good way to ensure that it would not be racy, so
+> > I gave up.
+>
+> I didn't think too hard about that one, but I gotta believe it's
+> possible. Maybe I'll spend time looking at it and come to the same
+> conclusion :)
 
-The clear moved from alarmtimer_get_next_delta() to
-alarmtimer_pm_notify(). However, I see that alarmtimer_suspend() can
-also run after PM_HIBERNATION_PREPARE when using the "hybrid"
-HIBERNATION_SUSPEND option. So alarmtimer_suspend() can see a stale
-freezer_expire from the prior suspend/hibernate cycle.
+When I look at it now, I'm not sure what the concern was TBH.
 
-Some idea like this in alarmtimer_pm_notify() should do:
+Since __pm_runtime_set_status() increments disable_depth, the only
+thing it can legitimately race with is another instance of itself,
+which is not prevented from happening anyway.
 
-if (mode =3D=3D PM_SUSPEND_PREPARE || mode =3D=3D PM_HIBERNATION_PREPARE) {
-        /* Clear stale freezer expiries. The PM freezer has not yet run. */
-        for (int i =3D 0; i < ALARM_NUMTYPE; i++) {
-                guard(spinlock_irq)(&alarm_bases[i].lock);
-                alarm_bases[i].freezer_expires =3D KTIME_MAX;
-        }
-}
+So if I'm not mistaken, it could check dev->power.runtime_status =3D=3D
+status right after checking dev->power.runtime_error ||
+dev->power.disable_depth and incrementing disable_depth, and jump from
+there to out_set if the status did not change.
 
-if (mode !=3D PM_SUSPEND_PREPARE)
-        return NOTIFY_DONE;
-...
+Note that the dev->power.runtime_status =3D=3D status check is already
+done there before taking care of the parent, so the parent is
+reference-counted only if the status actually changes, unlike
+suppliers.
 
-And then the lock around freezer_expires would make it consistent with
-other usages.
+> > OTOH, I'm now thinking that it might be better to combine
+> > __pm_runtime_set_status() with pm_runtime_enable(), so there would be
+> > two "stateful" variants of the latter, pm_runtime_enable_active() and
+> > pm_runtime_enable_suspended(), but then there needs to be a separate
+> > way to clear runtime_error (if set) and system suspend/resume enable
+> > and disable runtime PM.
+>
+> I'll admit, I'm not immediately seeing the value in this.
 
-Please let me know if it's easier if I just send a follow up patch
-based on tip/timers/core. Thanks!
-
--- Sam
+There would be fewer possible ways to mess up things in drivers.
