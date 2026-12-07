@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685562;
-	b=Qn1KEmDj5d6TX535EKC+oNXazm+HTVKMkDrJZct9cO2ildmQHPw9hFNNJfv9Rw/u2kjn
-	 5qFJYvddceOp1ygKeADGHK54rmn6+Y8zmO5O5mdIim2kJLZUtjFEFuVzZci9niI5lkxfD
-	 aVnJ033h4VQp4z9i/ynczioyPmBHZXaGUgocnN/M8DB11Fjvz7eTT1rw4/mDsKka9+91I
-	 i8uZhi6UFlDqsUcW7yqA0oplQ4461hUHMSfnso83wOQuRzQuuHW9zuHt59XmQItcaLS8u
-	 J0ZPeFpk8oY28tJM/79TvbNjXHXftyQ0r/DFK3CotCbUAxPhQ4cg1hnmbtpYSGcizQw==
+	t=1796686524;
+	b=R1Kj5ND+XSylhhduVl90wp6dZTVwLiOIKSSyuADAo5CDv6MeQt3QYaWJV956qA2sPE0v
+	 9nuWPXVIAwRfJy1qu1kBReLCxxlFCnUFoTu2XryNWWDezdFh0BplilLgn1gr2qKyJLBX9
+	 dDM0U3UzljAP0tCCbIQdmBkn7gbPDbWvJTFIGz3R/ixJT/8tI4VK5WU3OuvTOr+/b9qgg
+	 VsKS0FwUnLf88tQJalUaHA1ulem2HIJpfkSi1QGvMEz7VqskOWFCc4cRcpqli5Ws0uz6S
+	 amjCdCFwCdeiJ9z5WAPOtua/u8EUTzqOFg19ykiw+jfHNZACC4E4VGbS/h6B+JKPgSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685562;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=iqABjFrvScxxsoay0sqf57u84Y6DN79reXerZaxVHdk=;
-	b=R0MtRRg+oLIAZlMJ2WJfZPOWvBKCgYqwu1nwovzIvfUsEkImwnFPcjo1q37KHSGsumoo
-	 OUxe/vPou7F3Whq2Z/IXKNDRLLG8mQbmz9eb4Ed6Zdy/q3MBfkfklUgSe0Ra4IkC/flD0
-	 yFsOaMWfOXK+zdfqafeZ+CKxJTqjHX3znyDvPRgMdeC4yGx9ZoW+aDlNZXkdd6UEQXihL
-	 lvrhC+j9T6Kasi1Ojvy2awPLCSQRcRLVb95IaX8qXwc4Z3aDsOTzfK3hPU3o4fPHxVuhn
-	 thjJQmCNE9buAiqR1AeQIHkxcSu/e0AH/Io17AVD+NmB0niJRKIigwV9UJaRRP/B4xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796686524;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ugrRA/goLNPzsWB5g7/pN/eyoCdH7Hns9oWRibSaBcI=;
+	b=rcu3i6p3PQwLy/Uz1Qgs05pFXfwdKB3emTBX9HSzPtKO7wV1iamGPAO0FziHWsuN+fs6
+	 Sh70e9NbXtEt1DFqAHnDVP4IWfgbozB/FnuhnJQodxoKkydFSeI7svNAdluy9vFRRfttD
+	 KZV5zOvpQIeNqUmJjDMXcEx+vBaRuQ3ehRULtobYh5sCXxKZJEZBYQFXmX2QU+JkSb2Qy
+	 GTvV+ZommR5efsss7FLRmDs0aNDmLY7oOpjRIUbIpTduvKWcvzvCrZS8Ib2tN1yy0Bv+t
+	 9AIlQBVxwO/G7IQ4jrxCT18tmhq1oko0A5DrJBnjORy2qIPqAUYP8LGAcvPAkMcKQIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHMDrXK1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bao+9Sct;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0232E606A32D;
-	Mon,  7 Dec 2026 23:19:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6734606A32D;
+	Mon,  7 Dec 2026 23:35:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHMDrXK1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D3921F00A25;
-	Mon,  7 Dec 2026 23:19:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bao+9Sct
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 819761F00936;
+	Mon,  7 Dec 2026 23:35:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796685561;
-	bh=iqABjFrvScxxsoay0sqf57u84Y6DN79reXerZaxVHdk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nHMDrXK1S2m0u4ISqNCiDFT+cEWC9y/3qONjPbZqlGZfFVc2EWG2tCXsUH22WlO9z
-	 qRg0TAsecr53BrLtmIbxpmwgf1/+LEd4DnTZTXmUYRva51bqt1Qc5uBcDKKcW7UZla
-	 bd5V9s8icr2dYNITQSzVYCejkKlqDqY0O6zDDlYfTKLcM2e+TR+b1iWwG5kGPcYjAZ
-	 Sbkystn2GzsZMO7TI4hzWT+1tc1YeUP8I+eS7/2ojtehP0P/giecClDgVsoFCHv8t+
-	 Yvy6s5zw0oVcbAxf/jYmYaZxT7tSmVaBdPt4tweMJl7oVnS8dowqI7CMKX5x8kMlhA
-	 Eu1MG3h7TFEyA==
-From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>,
-	Stanislav Zaikin <zstaseg@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org
-Subject: Re: (subset) [PATCH v5 0/3] Add Xiaomi 12 Lite 5G (taoyao) battery support
-Date: Mon,  7 Dec 2026 17:18:55 -0600
-Message-ID: <179668553348.339392.11212682322616496269.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261005164303.1208127-1-zstaseg@gmail.com>
-References: <20261005164303.1208127-1-zstaseg@gmail.com>
+	s=k20260515; t=1796686524;
+	bh=ugrRA/goLNPzsWB5g7/pN/eyoCdH7Hns9oWRibSaBcI=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=bao+9SctnSZuRju2DloqbykEaFi5z0G1fbPboek87ttOb3HKlYeOjNh58Ebv2X6Ea
+	 BifeqCFfzizey03zexgjdNj0QlIFJeRIPrXFQwk0dxhw3fAtxHFYZK8Bs1ozTpMGEo
+	 GfISAN6HOy8V2Z/NSIDHs2Lr4BUlJsAjoarmZkWqG+ZJCSjV+C1AhRKLSpBWmwSjr9
+	 dNlZpA6kka1MyiGC8SKsdQ6Au5ZK1g25AQum6yWuAf1jDfkTJjFR5c1pM6tkL1ryGp
+	 Ilt2urefi+dwomcmAX75R+KXM6ISmm5CXA4TKKnao6na67QJeb88NuQF6knuYLsRV9
+	 fpUCCLx0k9XRQ==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Samuel Wu <wusamuel@google.com>
+Cc: John Stultz <jstultz@google.com>, Stephen Boyd <sboyd@kernel.org>,
+ Miroslav Lichvar <mlichvar@redhat.com>, linux-pm@vger.kernel.org,
+ rafael@kernel.org, kernel-team@android.com, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/4] alarmtimer: Reject suspend earlier when alarm is
+ imminent
+In-Reply-To: <CAG2Kctrb0jgLONPzxjFtpE0O-dBtLTxh88oj8HXhLFC6gMeKqQ@mail.gmail.com>
+References: <20261201061304.2825419-6-wusamuel@google.com>
+ <87ik16kzg0.ffs@fw13>
+ <CAG2Kctrb0jgLONPzxjFtpE0O-dBtLTxh88oj8HXhLFC6gMeKqQ@mail.gmail.com>
+Date: Tue, 08 Dec 2026 00:35:21 +0100
+Message-ID: <87a4mgk6km.ffs@fw13>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -66,30 +61,53 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
+On Mon, Dec 07 2026 at 12:10, Samuel Wu wrote:
+> On Sun, Dec 6, 2026 at 10:59=E2=80=AFAM Thomas Gleixner <tglx@kernel.org>=
+ wrote:
+>> On Mon, Nov 30 2026 at 22:13, Samuel Wu wrote:
+>> >   alarmtimer: Bound wakeup source timeout on suspend abort
+>> >   alarmtimer: Extract alarmtimer_get_next_delta() helper
+>> >   alarmtimer: Reject imminent-alarm suspend in PM_SUSPEND_PREPARE
+>> >   alarmtimer: Hold wakeup source on resume for imminent alarms
+>>
+>> I've applied the lot on top of other changes which fiddle in the same
+>> area. So I had to adapt them. Can you please double check whether I got
+>> that right?
+>
+> Thanks for rebasing and applying the patchset Thomas!
+>
+> tip/timers/core mostly looks good to me, except for how
+> freezer_expires is cleared in commit 182ec6e98482 ("alarmtimer: Reject
+> imminent-alarm suspend in PM_SUSPEND_PREPARE").
+>
+> The clear moved from alarmtimer_get_next_delta() to
+> alarmtimer_pm_notify().
 
-On Mon, 05 Oct 2026 18:43:00 +0200, Stanislav Zaikin wrote:
-> Xiaomi 12 Lite 5G (taoyao) has an additional property with ID 12 that
-> breaks the parsing in qcom_battmgr. Fix that by introducing separate
-> maps for lookups properties in both directions.
-> 
-> The other approach that I tried is manual shifting properties:
-> 
-> +	if (battmgr->variant == QCOM_BATTMGR_TAOYAO && prop > BATT_CHG_CTRL_LIM_MAX)
-> +		prop++;
-> ...
-> +		if (battmgr->variant == QCOM_BATTMGR_TAOYAO && property > BATT_CHG_CTRL_LIM_MAX + 1)
-> +			property--;
-> 
-> [...]
+On purpose. Because otherwise your resume mechanism which evaluates the
+next delta would miss the freezer expiries, unless I'm missing
+something. If so, we can happily keep it in next_delta().
 
-Applied, thanks!
+> However, I see that alarmtimer_suspend() can also run after
+> PM_HIBERNATION_PREPARE when using the "hybrid" HIBERNATION_SUSPEND
+> option. So alarmtimer_suspend() can see a stale freezer_expire from
+> the prior suspend/hibernate cycle.
 
-[3/3] arm64: dts: qcom: sm7325-xiaomi-taoyao: switch to device-specific pmic-glink compatible
-      commit: 348979786e230a783a08e98966b5833f2d291cfc
+What a mess.
 
-Best regards,
--- 
-Bjorn Andersson <andersson@kernel.org>
+> Some idea like this in alarmtimer_pm_notify() should do:
+>
+> if (mode =3D=3D PM_SUSPEND_PREPARE || mode =3D=3D PM_HIBERNATION_PREPARE)=
+ {
+
+I don't think that works because HIBERNATION_PREPARE runs early before
+hibernation freeze and then suspend_devices_and_enter() comes way after
+the freeze and therefore does not provide a valid=20
+
+But I'm way too tired to make sense of any of this convoluted maze.
+
+Thanks,
+
+        tglx
