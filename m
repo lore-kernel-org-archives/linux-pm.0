@@ -1,80 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796683088;
-	b=QLeHnWT/epyTeELxQWllGT0Cu1h3mt/5nMpKY4KHoSb/5EoIOr+/MQJ6GK56zepem8j2
-	 uO0+Aca81VM5VJMVF7trjI3tdxjTX6s6HXOCQ6xs+ieFFSy6+vjBJz8GMpUH8EJHyQJ3l
-	 zArBNii3fBV81pdwIPDxCIwyiXRqBE89TOAGGsttSAbaZrFSrACphEo9Job8tsCLIQLIg
-	 aEwvj1dvDCSDw/yJwS+nI1Uw31QRGasVpsShbBdbkUV/IDqLeJ5s0pGZWoEsw5Jwc6U5l
-	 5C/FT7x7FOIcS+0QqV9a4MKAbGFx6w9DuY42R9KUO2AN/tnbSi9N02aR81YJ4kIvIEg==
+	t=1796685152;
+	b=uqCCGtMOaStTx7EoH+h1a6/YUe7g2dvDmZxhleCk8UTFVGoQ8UX2exmuq8r8rXCnOUdd
+	 F85kOAD8KUM1TmwsyKZEqpC5nMIjZZfUaNWSE27fCFomGRrJfrGIS8P1ieWAYFTXxHITi
+	 j0593Md1RVhZu535IGQ6A8NQ6rRoOppnvDFqcQSWCbAOPCYbwRtVwmJPFIlYCvSWSgbpP
+	 zpe1NySA6U8kHpgdMKHvEdQkX7VIRBFsmIIH9aIbcc3SEyYvWzL9nnk+3dKWvj1uq4bHT
+	 QINWGTRWpPQx3l4rijblCe0IAUilascnwnX88nkdoxWkooknoNbi7yICHfJvjW5BR+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796683088;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=UFEnUNjPTA+jJ4YLzM9dhDqK3j3Fl0xIIeUPRmP/5s8=;
-	b=T6dY4fGcJYNKA3kWlgTR9MHYml6MIa8sNndoeWbtTrQ213/qpghz134UKv2baDK/Sv9y
-	 70hR5drvnJeEI0YBM9ezbprKDmPWiVk+bdANPR25Mef5PGSPhwY7ZWVImiZQNQPQR4L5k
-	 hWmbOkkVBk+j9XKUR/26wnfx6lBbM/Lan1I166N57yw/A2WKVjC/WGmOh6rIjTWaTR1Qp
-	 8lLTlqnFqgImpbhaOQGS9/z3sGBzcH2bxYiwkhbaX357oZ/0vW+J1U+xAgWnzx/+FZ3Yn
-	 pUGpYZJkVR+giSKDB9baU9P+/e23x1tBhKHhI8W6xM29QLKHo3DsVo7hjnuUGQjeHIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685152;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=gw58Og9d8Gk2nNqnjgAcx0i5Hv7GOLTmaH8p/aQWih8=;
+	b=UZkqQZRLgCrB4j+xb+K0FXFgDScZ0w+HnHCgX/3AnibC0VftRSRcbBVRUbN+eU3KygbO
+	 WNisldk5OdnA+xk7pjrqmS1AlGB3zbBPaTkUjFRnL0U/VoZYjCigHptDSPIuSaV6MHyW5
+	 7wCB9n8keQehXK9iT9BmS/0JxSg6TAiu6gHGrNEKFrzACUjdjpt/Pqsx0PgBK3u4Smuzs
+	 RlTH9FWpNuyuSsJ4V0FkY2bgMfyT5RgLzbwgJ21UhEO2malKXYHt9TDEGFZWqUPkJO2WH
+	 lNPFeJcfWNXwHT4M9/srNlMK2E14W/f6Dw4y0+TXkX1nEAwgxZ2TgmGoXcoF+uKKCwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hpNPk5ms;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=fail header.from=illinois.edu;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=74.125.231.138
+Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB07606A31D
-	for <linux-pm@vger.kernel.org>; Mon,  7 Dec 2026 22:38:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FB07606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hpNPk5ms
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796683087; x=1828219087;
-  h=message-id:subject:from:to:cc:date:in-reply-to:
-   references:content-transfer-encoding:mime-version;
-  bh=UFEnUNjPTA+jJ4YLzM9dhDqK3j3Fl0xIIeUPRmP/5s8=;
-  b=hpNPk5msj7k673tyYfs+GO6He2FuUqOGY2AJyKycbiMw+cZK3PROo4OU
-   nuUPDYhf3JebPwU3Z/jhKJocMwKeYLAZTjMCYOp0EkvIfg9PHev6IcNuq
-   BD3AtRKQRUB1RlUpoImu8BPZ9KA8RMROuvz/AD37slMPkZ42LGfxGi2oA
-   7qTNwrw2MSdsHx+N53LzosOFhpuQ1g/s7dGI2K2iW8f+C7IeY6cqnx3i0
-   WWzDO6dK5FWs+eWrtQx3mHZQVA8PvTSGs70wADhrSJU/3Wh4XAX68TlEF
-   OcM8Swwd0qx+MI29dZ7i+5Lb/nKoRFshQI8fEAQK51TpOpKhYxWLO4qqU
-   A==;
-X-CSE-ConnectionGUID: vLqeG0f4R3unRLIQdEseHg==
-X-CSE-MsgGUID: 3K8PHfZ+TlW/IZ3W0l0iPA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5495684"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5495684"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 14:38:06 -0800
-X-CSE-ConnectionGUID: 9Is2M5D9Rj+xZXNyhP1dSg==
-X-CSE-MsgGUID: B7cMC9DQRV6RsnjrbWUgrQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14736155"
-Received: from spandruv-mobl5.amr.corp.intel.com (HELO [10.124.220.129]) ([10.124.220.129])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 14:38:06 -0800
-Message-ID: <f245867124efc29f329be54519b9990d6e8a9d62.camel@linux.intel.com>
-Subject: Re: [PATCH] thermal: int340x: processor_thermal: Fix trip restore
- on resume
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-To: weidongw@illinois.edu, "Rafael J. Wysocki" <rafael@kernel.org>, Daniel
- Lezcano <daniel.lezcano@kernel.org>
-Cc: Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, 
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9423C606A31D
+	for <linux-pm@vger.kernel.org>; Mon,  7 Dec 2026 23:12:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9423C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=illinois.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-oo2-f10.google.com with SMTP id 006d021491bc7-71bd5cf535cso331512eaf.0
+        for <linux-pm@vger.kernel.org>; Mon, 07 Dec 2026 15:12:32 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796685151; x=1797289951;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gw58Og9d8Gk2nNqnjgAcx0i5Hv7GOLTmaH8p/aQWih8=;
+        b=tG4cZfLu43kmi49ymaJNXR6k7cbqiDJKQk3SS5XjO1ngYK7N6IaGU6vVB8JUurTJFf
+         yGfL98FueJEb4kIuMqSo3gZ0bpwx7RAjbQT7NRqWNrR2gHqEKafGyA2cAKvL9pXmKIkD
+         hqBFudrL9Jztjf1awVdDBQ0MeCtXgb2h6cpLnJtVd5K4/xDkrX7Lx3rd/ovH+u4rrxte
+         jW4wa5dL51o5Dor/nct0EY13dEZrpjNpLvWhGladcDkX/9tSe0oSaKbUC52J8WjBnpcR
+         CDetSsWhW54azSZIxS1dVEeWNuz19uItG0MurNMH9B5b8CB4upRMJuxIL83klTi6QHjd
+         pbYw==
+X-Forwarded-Encrypted: i=1; AL+hErG5B/F5j+9FHMf3jhK4Z8piRvbTfLYJxPF8QkRszjgfz9IbzmI2lkGp4X8MIRZhU7t9c7AH7Ob91A==@vger.kernel.org
+X-Gm-Message-State: APuU4Z91Mf9ykTMb1E1mCpmLsUhs8jkoQuLfJKVIMWYQUf4TVMp7filS
+	P4lo29xgqvkVAHj8fMGtExQLN+94NPsoqq+Etmr5oPD4EcpWGaKrLMup
+X-Gm-Gg: AZFdTZfjJGuaRuchx3Ahdnr+FYno41hgS2KraKebne7PcKd8AZIKss0olEX6bS2bTEA
+	ni2FopEzL+tlJljceQ2PG96tyzE9bNEnRLfY19vGO2GzTbqW8S47ien44ltu3lgadW3s4hSOF1o
+	3QWhZszMvI6acxdi/4ZaCdiDYna9K/OiDEZZ8EMBGPvHIkbUtE6PcTGJLJCWOz2q9FjeYHzGJrD
+	Hfh2bELSKUB6paNBif34n1j8aVrrunUBlH2x0oPxGEowIZl+ctBCVFuJiqMgr/JJpatmAp6ZITH
+	58ZwJdFZh7prpAYB/v6vPK7ZNnGlDF7GAKJHF7B9amIrvAX3nzJf8HWoF5GXz6/JcxlyGNbi502
+	N5KrE8R5C0CWGZd2efOOvoOwOS1VHxqwp8gBc7nz3Q5LJhoEYyRJUoWcnxOsjg6S6WJvW6ed5FM
+	mkuIJubENMcR3aP+gc7mrq17LwQQ+sUzz7yZc3bxJwVviBYewcOhY0VrIsQ2nk1oTfbMVD60SK6
+	2dbkeCiRjICDwCAUWfAQRpfaTz6SCkNevZqc9WqqWd3D/ATJgUhw4P05aLgUu1EO19EtAN4V6TT
+	n0RNgminlEXt9ZFbVJoP9c3LTg==
+X-Received: by 2002:a05:6830:4393:b0:861:5d56:bd27 with SMTP id 46e09a7af769-8642a2297f8mr873382a34.7.1796685151428;
+        Mon, 07 Dec 2026 15:12:31 -0800 (PST)
+Received: from ise-boba ([2620:0:e00:550a:eb33:cf13:bb60:3a33])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8312cdbsm12398393a34.15.2026.12.07.15.12.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 15:12:31 -0800 (PST)
+From: Weidong Wang <weidongw@illinois.edu>
+To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
 	linux-pm@vger.kernel.org
-Date: Mon, 07 Dec 2026 14:38:04 -0800
-In-Reply-To: <20261202-kbug-l2325-v1-1-94711d5ff6f6@illinois.edu>
-References: <20261202-kbug-l2325-v1-1-94711d5ff6f6@illinois.edu>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+Subject: Re: [PATCH] thermal: int340x: processor_thermal: Fix trip restore on resume
+Date: Mon,  7 Dec 2026 17:12:30 -0600
+Message-ID: <20261207231230.548380-1-weidongw@illinois.edu>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <f245867124efc29f329be54519b9990d6e8a9d62.camel@linux.intel.com>
+References: <f245867124efc29f329be54519b9990d6e8a9d62.camel@linux.intel.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,93 +86,16 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, 2026-12-02 at 20:24 -0600, Weidong Wang via B4 Relay wrote:
-> From: Weidong Wang <weidongw@illinois.edu>
->=20
-> sys_set_trip_temp() programs PROC_THERMAL_MMIO_THRES_0 with the trip
-> relative to TJ-max (tjmax - temp / 1000) and saves the absolute
-> temperature in millidegrees in stored_thres. get_trip_temp() decodes
-> the register the same way.
->=20
-> proc_thermal_pci_resume() however writes stored_thres / 1000, the
-> absolute temperature in degrees, to THRES_0. With TJ-max of 100 C and
-> a 90 C trip, 10 is programmed when the trip is set but 90 after
-> resume,
-> so the hardware thermal interrupt fires at a very different
-> temperature
-> than the configured trip until the trip is written again.
->=20
-> Read TJ-max in the resume path and write tjmax - stored_thres / 1000,
-> as sys_set_trip_temp() does.
->=20
-> Found by a static analysis tool.
->=20
-> The fix and this changelog were drafted with AI assistance (Claude
-> Code,
-> with a second review by OpenAI Codex), then reviewed by the
-> submitter.
->=20
-> Fixes: acd65d5d1cf4 ("thermal/drivers/int340x/processor_thermal: Add
-> PCI MMIO based thermal driver")
-> Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+On Mon, 2026-12-07 at 14:38 -0800, Srinivas Pandruvada wrote:
+> Acked-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+>
+> Need :
+>  Cc: stable@vger.kernel.org
 
-Acked-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Thanks, Srinivas. Rafael, could you add the Cc: stable tag when
+applying, or would you prefer a v2 with it?
 
-Need :=20
- Cc: stable@vger.kernel.org
-
-> ---
-> Testing:
-> - Compile-tested on x86_64 (allmodconfig, W=3D1):
-> =C2=A0
-> drivers/thermal/intel/int340x_thermal/processor_thermal_device_pci.o;
-> =C2=A0 no new warnings.
-> - checkpatch.pl --strict: no errors or warnings.
-> ---
-> =C2=A0drivers/thermal/intel/int340x_thermal/processor_thermal_device_pci.=
-c
-> | 5 ++++-
-> =C2=A01 file changed, 4 insertions(+), 1 deletion(-)
->=20
-> diff --git
-> a/drivers/thermal/intel/int340x_thermal/processor_thermal_device_pci.
-> c
-> b/drivers/thermal/intel/int340x_thermal/processor_thermal_device_pci.
-> c
-> index f218ee247ab4..6d884fb39455 100644
-> ---
-> a/drivers/thermal/intel/int340x_thermal/processor_thermal_device_pci.
-> c
-> +++
-> b/drivers/thermal/intel/int340x_thermal/processor_thermal_device_pci.
-> c
-> @@ -459,8 +459,11 @@ static int proc_thermal_pci_resume(struct device
-> *dev)
-> =C2=A0	pci_info =3D proc_priv->priv_data;
-> =C2=A0
-> =C2=A0	if (pci_info->stored_thres) {
-> +		int tjmax;
-> +
-> +		proc_thermal_mmio_read(pci_info,
-> PROC_THERMAL_MMIO_TJMAX, &tjmax);
-> =C2=A0		proc_thermal_mmio_write(pci_info,
-> PROC_THERMAL_MMIO_THRES_0,
-> -					 pci_info->stored_thres /
-> 1000);
-> +					tjmax - pci_info-
-> >stored_thres / 1000);
-> =C2=A0		proc_thermal_mmio_write(pci_info,
-> PROC_THERMAL_MMIO_INT_ENABLE_0, 1);
-> =C2=A0	}
-> =C2=A0
->=20
-> ---
-> base-commit: 52424a7805a05286743a5e9cb2dfe6548480b4af
-> change-id: 20261202-kbug-l2325-ed7789851a51
->=20
-> Best regards,
-> --=C2=A0=20
-> Weidong Wang <weidongw@illinois.edu>
->=20
->=20
+Weidong
