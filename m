@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796656967;
-	b=gYorhpAahLSHzEmgN2LeK8HotDr3dWcQqAMN6O7CDxuVeIoNMMyDjqrsZNrVnGZXfsUv
-	 xz5jSSVC/hjXdBwAZT7APPnJ0Uf31o1MIaKrEaowailP1B3Z1mlaNn1ckccjcp2I1RJLR
-	 BXfh7ukCXVAB6PkaPJBCUXe7k5dWlsK/j07k5P/ab81ER9lsItmXiLJBWxgsP+N+Cr8+p
-	 M0L5VMmNzYaK4n8sgPnXmOZv6d0SrAKEcvcOTaeSGlkj2q5//axWH6qbpYwf2JbZjHok5
-	 h3tAar8ciKJsE7GTH3dHJX5Yahkktbd70UhYyvgE7ZoD0nSi8dC5xyWE3XN+RobVhKw==
+	t=1796656968;
+	b=X99TF4EYQnMmJZtlbcbssWqgP+X90FLKAymsHoBU4Yd1fkS3jcJrLTC2uUlV3AbdG1EJ
+	 M74zDCaM/pd/ylA43sP9OtL/VtMHUReOqMV54GyC1Kk1UWqGs+0VmNH4A8rJJCTHttslj
+	 PsHF2feXjxsvnJVNMzXcdOEaewSo+OcS4jQjLGAA5NYiLUdtD9tEcxkXVvEfgE0aG3cTA
+	 6+lsfKUoQNvQDmK5v61L1I2CYdhG3jFyGEa9lDwz0h/ICK64bUGlm0wjvVLDpFhteFT/Z
+	 PqdnoBURlnPm9JD80jh05mbV8c0uPrXTStIHt4sxkh/BqOEmRTVbdo0956xWk0nrFfg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796656967;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=O5CqmsUME9E7SL3gS67tz6Wc3Y0rbJpv74D96qx6WZ0=;
-	b=TNlRK3rwFrMeGJq6pPfhfi8/1jOxqf4pN8czPXirg1W2bDQtdQxvZwG5UekeYZOLwnMw
-	 W9WzRccnyY+8spCQDWCnMtffahVdPNFvRIPVUm23GYhk3h9w6mBXn3ruep+Bv7kA6uOAY
-	 jlvf+hxzjO48Qa4H9hv3SRIGVOf1UpRvj7utL5MSs9K+GujeiarN5cMjVVjk+0pW4WidO
-	 7WnYlLhZVoe/kQ6rUHyCKY6lBnlvr3tDp8tOmiMtgXlUBZZ7vUqjdSpkOCRWya6RR0VwA
-	 5R1CIMjZ28Cd9U3robR+1DpN0U5ti18S54otz7YGPJBOt30fuamACY0R7LZGrVetZmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796656968;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=As6X0ikbcgVxJ7voGg+fT5ueuugfHK3xQTBIb7gvXqs=;
+	b=tLrZBl1fy7HxLkfudNwBOJrCZK1Qa2XBdLpre57sRXArAPRUPA4MMAd8Dddt2rPcOvmZ
+	 ClDGHY1E8Ut8Fnl5QZmi2PYwGG42SzreuVrPTJleykGwO6gvIppT1PfW+zNi0kGMykPhI
+	 2i2KGkuuFA5sU3lX9rnXIE3Kvzbo40r7mpUDVgMN3d/K83XWKfl4yev+HBVnzycs4Dixw
+	 56r2oYn9Cfy7SRsAAgH1jw8oklYZMPOqX0kMkeCQc6N5JrDWHbQ9LmtXKMleARut1hzLD
+	 lPavDg4+btcm5CfD0312vojAUFU2yJnTKKamcruGuSqp4Ba4s8m5UP/BwqgIpq5fuuA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AwVMFT/z";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MXgwZT0j;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE468606A6B8;
-	Mon,  7 Dec 2026 15:22:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A5F1606A6B5;
+	Mon,  7 Dec 2026 15:22:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AwVMFT/z
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MXgwZT0j
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796656967;
-	b=iZN/7hEUTs8Ytd8g/4lpCsNFPKkqjsSZQ1b9ctW5EQrKOgdP6bh0YT0mKiByrvhqOP5f
-	 otZAQyG4rxLM0QtMv9Dcx5fVfEuaSW3KUodyyj8jOaUecNR0V+OLIvzmlKoUgGJCu1hDa
-	 dj2Sx6eGV4K2TKog+H0XQ9LMF2CoOyjmHwxsZvfsXGe/s0b707Fj/xEE2TaN4sCRiqnoK
-	 ZyLKm0JEUoUUg4prNZk3zvRyCQOeoG4KvTkwmowTvqHROli4id8r8ZU3ZIb345ouBegzt
-	 LppSKEke3901uUZJD5LWFBj/D6qp3T/QVmqA0FNZFBa0WSojKtS9FE+r2EKPQTgOlUw==
+	t=1796656968;
+	b=SEtLdHEJBjHOQkdERWjuZOHhobtVk1bXMPw9YcHF7lp7Ryf3jnYay+k6zp7eMhr4PlFI
+	 FrleVXwJITAzP9ZOyXMaXCuddib8c3HlhJgDizcskc4TngDo4WvPDFdbuX9/iGNWmhgx+
+	 8IqK5mNSzMqc4bsERQolmE5WnV5cPu+xFUEZKA4jfzYs2Edd3wlpL1VKdZqxEBg8J0m3g
+	 Ik1kSXW+KrGABu0Olptw+gCn5J9lVsl23Uit87EJkyGi85d/r5clHWbVKG55ODlEUsn4Q
+	 q0QAecXvtusz7Ejo45wwAtoKsaE00vlASH0+km0SqDjPj9O6CDRP05c9mwZdkRTehGg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796656967;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=O5CqmsUME9E7SL3gS67tz6Wc3Y0rbJpv74D96qx6WZ0=;
-	b=MeGi3537rU6bCDT0fUix4A6Y3YDZcUAl18pI/joZsjWFDxG/HVM0O2Y74VEnX2OzBybS
-	 Kbs7MWHeG2tnp/GK+/3S9Sfz61sZtWgGX5JK4UZcX7rODSNzmdn/XVibeU57ANrm2ldAD
-	 FP4c968iLwdq9cU7JarOHzBKJQixB23MTEBosV/G57/ARyv+Wbv3MkCdZcQlY/C/NcLvq
-	 HA6oXMgNlaSKy61i8CvGYbp3WQS5IolMX2546hAgzzIz6sfan2b62p0ziVP6oiVeeWF7l
-	 qC/v0Q3kPjelQUIZBF+Ey37qh201h/nwXNjVqiYcerjWv9huq3PXoWievsjrXqQRp8Q==
+	c=relaxed/relaxed; t=1796656968;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=As6X0ikbcgVxJ7voGg+fT5ueuugfHK3xQTBIb7gvXqs=;
+	b=0tT2Mxfjj9ByZjq5fzAsiLfVEvJQro4+knZh5bzmY8IK1bMdYs2c1DPtTFaxDkg8hmOU
+	 UChog2FRfirR8lmoBfeykYtwHlpyI7wIBIeBJzdsV1+IJRacd0yyOEO5ZwmvxEWBCEh2D
+	 kL9Y5A9ax2eehJ79Xs2eDfcewAeOYlAoLqNmNTG4jZBQoH9pn0NJSbXqQtwIdXw4H6CBl
+	 hrLJvKtks69Ld02GtfGPRhe4AAn/6BrqWtg41QQdihIBUg7Ukkip/Gpyg2+ti2EMzk5Iq
+	 UduyiRAalnqO1lC/64MndCbTEQO1LZXzg7lTjf1uhZvmxiqyH8vMJFvAGBLuyGkYpCg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D10AD1F00936;
-	Mon,  7 Dec 2026 15:22:46 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 71A941F00A17;
+	Mon,  7 Dec 2026 15:22:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796656967;
-	bh=O5CqmsUME9E7SL3gS67tz6Wc3Y0rbJpv74D96qx6WZ0=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=AwVMFT/zZzbphjQkV38yfcZ3EugcS/oTa1Th2WsgZkkzwpvO0y0hUX5PERRzK9QwD
-	 V4Ts9JOAqOuWAKYEE5ANEyA2iNUGU4BTf63Xht7wzCNqZjGWcMYjS3wNSdwn7nemKr
-	 gZO9Z1x8D0ArGWXxjKoH1aAKHl6MhEfUYUL9oR9Uo/bvIk2fzDXlXb6cHSZOFInRRY
-	 yI6HargT9EK36c1tpY87oA9wV61UitQ5yWlhu5wQYQCjYMGPAzF3a24xebD8Fn3Thu
-	 0IrqnzWbqMj9/IV19WTCpI0MYyZqiDleAbL5XCWsAZ5oE2OjK5WqRFM6i1b5mnjQ9U
-	 5RuUTUfQjXxNA==
+	s=k20260515; t=1796656968;
+	bh=As6X0ikbcgVxJ7voGg+fT5ueuugfHK3xQTBIb7gvXqs=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=MXgwZT0j7DPGe+vosAr1bUui6ccegSqvoAeSSQ3g4dmqNM02w9bMwiKK/AnRb7dpd
+	 Kt8vnS6fhjGlDC7rMJJYxVDUT+7wzA5vdQWV0WnI3sI+pquhvn9qmrjTTulDQsk/uX
+	 +wkTjCGwQOwHYwlrQZuGbtj6lTswV3yqRZmtYAYi+AUjcmOFyBEN4xplyy0V2iSC5e
+	 +K0xvX3Q4pzyM1gBcMeYZ6/IIGkAKDLC8IxEUS6WbUBh7JLM5FoUiCQ2Q09a03wp53
+	 eokLpd8IT0CfHC85jBJIUp8DJaXNxUQBqUy07mg1PlETKxvT6zo6FTshKvdQv8RyMH
+	 Lwhc1hk1nXydQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2E5EE50DBB;
+	by lkml.kernel.org (Postfix) with ESMTP id EE97F50DBF;
 	Mon,  7 Dec 2026 15:22:46 +0000 (UTC)
 From: Lars Schellhas van Kisfeld via B4 Relay <devnull+lars.schellhas-van-kisfeld.schellhasconsulting.de@kernel.org>
-Subject: [PATCH 0/8] platform/surface: Surface Book 3 thermal sensors and
- fans, DPTF battery data
-Date: Mon, 07 Dec 2026 16:22:06 +0100
-Message-Id: <20261207-surface-sb3-dptf-v1-0-491025abc4f8@schellhasconsulting.de>
+Date: Mon, 07 Dec 2026 16:22:08 +0100
+Subject: [PATCH 2/8] hwmon: surface_temp: Add support for the KIP thermal
+ sensors
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -85,11 +84,9 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAB/PFmsC/yXMOQ6EMAxA0asg11gKYVjEVRBFFofxFIBiQEiIu
- 0+A8hX/nyAUmQS67IRIOwvPU0KRZ+C+ZhoJ2SeDVroutGpQthiMIxRbol/WgI0hZ6u2/qjSQ8q
- WSIGPZ9kPr2WzP3Lr/YHr+gOBUO47dAAAAA==
-X-Change-ID: 20261207-surface-sb3-dptf-7aecb586403d
+Message-Id: <20261207-surface-sb3-dptf-v1-2-491025abc4f8@schellhasconsulting.de>
+References: <20261207-surface-sb3-dptf-v1-0-491025abc4f8@schellhasconsulting.de>
+In-Reply-To: <20261207-surface-sb3-dptf-v1-0-491025abc4f8@schellhasconsulting.de>
 To: Hans de Goede <hansg@kernel.org>, 
  =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
  Maximilian Luz <luzmaximilian@gmail.com>, 
@@ -99,12 +96,12 @@ Cc: platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org,
  linux-pm@vger.kernel.org, 
  Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796656965; l=5322;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796656965; l=1559;
  i=lars.schellhas-van-kisfeld@schellhasconsulting.de; s=20261207;
  h=from:subject:message-id;
- bh=HR9j9vOxhpst0zROWiCXUG4TI+pl1vO4xnjzcr8GDM0=;
- b=bchB6oEO4VZL9ylx/Umx5Tn0WVBTwykdgNupW6pCGEB+30N+CmpWiGDs/lERlerf36nb9ZZ55
- NQFzBzwa9ObDJcflCRlLTSdZE5kH6Z+C8OlV6X6KF/T/sdhAOw5Tx6o
+ bh=sOehWZebrmcMy1e89MMFyLP6E7ECrPueyArxWRQhlAM=;
+ b=FjzAer7d5gXMvfXfhiHjPUz8eumiXStC7ryZxi12J0pJGx7KApzAy0hos391gTUxroZ4Ie1t6
+ mfxwKS0f4FLD05gtwvccmiuia3b76K7wDnzG2LY+5ieN+WHFTsnvOIB
 X-Developer-Key: i=lars.schellhas-van-kisfeld@schellhasconsulting.de;
  a=ed25519; pk=mSRCyYurZdwIu/eF39qDn4p3VlBLoMsUxko24cXSMck=
 X-Endpoint-Received: by B4 Relay for
@@ -112,103 +109,47 @@ X-Endpoint-Received: by B4 Relay for
  auth_id=1782
 X-Original-From: Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Reply-To: lars.schellhas-van-kisfeld@schellhasconsulting.de
+Content-Transfer-Encoding: 7bit
 
-This series adds two things for Surface devices with a Surface Aggregator
-Module (SSAM) EC:
+From: Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 
-1. Surface Book 3: the thermal sensors and fan speeds of the main
-   controller (SAM) and of the base (KIP: nine sensors, two fans) as
-   hwmon devices (patches 1-5).
+On the Surface Book 3, the base (keyboard and peripheral controller, KIP)
+has its own set of thermal sensors behind the same TMP interface as the
+ones on the main controller (SAM). Add a match entry for the KIP target
+so that the driver can bind to such a node.
 
-2. The DPTF data of the battery subsystem: the battery data (EC command
-   0x53, as request and event) and the adapter rating (command 0x0f), as
-   a "dptf" attribute group on the battery and AC devices (patches 6-8).
-   ECs that do not support these commands do not answer and the request
-   times out, so the drivers only use them on devices that have the new
-   "has_dptf" registry property. The commit message of patch 6 lists the
-   devices and the evidence for each of them.
+Devices only get a TMP node on the KIP target if the registry lists one
+for them, so this does not change anything for other devices.
 
-User space uses this to reproduce the Windows power management on Linux
-(for example the platform power limit from the available input power, or
-the base skin temperature that limits the dGPU on the Surface Book 3).
+Tested on a Surface Book 3 (15", i7-1065G7) with the registry node from
+the next patch, registered from an out-of-tree module: the driver binds
+and exposes the nine base sensors (I_RTS1 to I_RTS8 and I_VTS1, names
+reported by the EC).
 
-Routing: the registry patches (1, 3, 5, 6) are for platform-drivers-x86,
-patches 2 and 4 for hwmon and 7 and 8 for power-supply. There is no
-build-time dependency between the subsystems: the registry nodes stay
-unbound and the drivers send no new requests until both sides are
-present. The registry patches depend on each other textually, so 6
-applies on top of 1-5. If it is easier, the hwmon and power-supply
-patches could go through pdx86 with an ack; I am happy to split the
-series instead if you prefer.
+The analysis, the out-of-tree test module and this changelog were
+prepared with the help of an AI coding assistant (Claude, Anthropic).
+I reviewed the change and tested it on the device as described above.
 
-The series is based on pdx86/for-next. It was merged into the
-linux-surface downstream kernel in November 2026 after review by
-Maximilian Luz, and is part of its releases since 7.3.5-1:
-  https://github.com/linux-surface/kernel/pull/190
-  https://github.com/linux-surface/kernel/pull/195
-
-Changes compared to that version:
-- Patch 6: the Surface Pro 9/10/11 group gets the property in place, and
-  Surface Pro 12 (Intel) moves to a group of its own without it. The
-  device list includes measurements that testers reported since the
-  merge.
-- Patches 1 and 5: a note on the 13.5" Surface Book 3.
-- Patches 7 and 8: no "dptf" directory on devices without the property
-  (SYSFS_GROUP_VISIBLE), the description of the adapter rating without an
-  adapter corrected, and KernelVersion 7.5 in the ABI documentation.
-
-Testing:
-- On my Surface Book 3 (15", i7-1065G7), as described in the individual
-  commit messages, and in daily use with the released linux-surface
-  7.3.6-1 kernel: both sets of nine sensors, all three fans and the dptf
-  attributes of both batteries and the adapter are present.
-- The directory visibility of patches 7 and 8 is newer than that release.
-  I checked it with both drivers built for 7.3.6-1 and, for a device
-  without the property, with a build looking for another property name.
-- Testers reported answers to both DPTF commands on Surface Pro 9 and 10
-  through these drivers (linux-surface 7.3.6), and on Surface Pro 7+, 8
-  and Laptop 4 (15", Intel) with requests through the SSAM debug device:
-  https://github.com/larsschellhas/linux-surface-power/issues
-- On the base of this series (pdx86/for-next) it was only built, with
-  W=1 after each patch, and checked with checkpatch --strict. It has not
-  been booted or run there.
-- Not tested: the 13.5" Surface Book 3, which shares the ACPI ID
-  (MSHW0117) with the 15" model and therefore gets the same new nodes.
-  Its Windows power management configuration reads the same temperature
-  sensors. Whether every 13.5" variant has all three fans is not known;
-  surface_fan sends nothing at probe, so a missing fan would only affect
-  reading that fan1_input.
-
-The analysis, the patches and the changelogs were prepared with the help
-of an AI coding assistant (Claude, Anthropic). It also rebased the series
-onto pdx86/for-next, resolved the conflict in patch 6 and ran the build
-and checkpatch runs. I reviewed every change, and the device tests ran on
-my own machine.
-
+Link: https://github.com/linux-surface/kernel/issues/117
+Signed-off-by: Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 ---
-Lars Schellhas van Kisfeld (8):
-      platform/surface: aggregator_registry: Add thermal sensors and fan speed for Surface Book 3
-      hwmon: surface_temp: Add support for the KIP thermal sensors
-      platform/surface: aggregator_registry: Add base thermal sensors for Surface Book 3
-      hwmon: surface_fan: Add support for the KIP fans
-      platform/surface: aggregator_registry: Add base fans for Surface Book 3
-      platform/surface: aggregator_registry: Add has_dptf property for battery and AC
-      power: supply: surface_battery: Add DPTF battery data
-      power: supply: surface_charger: Add the adapter rating
+ drivers/hwmon/surface_temp.c | 1 +
+ 1 file changed, 1 insertion(+)
 
- .../ABI/testing/sysfs-class-power-surface          | 106 ++++++++++++
- drivers/hwmon/surface_fan.c                        |   2 +
- drivers/hwmon/surface_temp.c                       |   1 +
- .../platform/surface/surface_aggregator_registry.c | 139 +++++++++++++---
- drivers/power/supply/surface_battery.c             | 177 ++++++++++++++++++++-
- drivers/power/supply/surface_charger.c             |  67 ++++++++
- 6 files changed, 460 insertions(+), 32 deletions(-)
----
-base-commit: 651456dcd86b1c066076ab895490e8557e2dcf9e
-change-id: 20261207-surface-sb3-dptf-7aecb586403d
+diff --git a/drivers/hwmon/surface_temp.c b/drivers/hwmon/surface_temp.c
+index 8510bfa60..078c1adb2 100644
+--- a/drivers/hwmon/surface_temp.c
++++ b/drivers/hwmon/surface_temp.c
+@@ -216,6 +216,7 @@ static int ssam_temp_probe(struct ssam_device *sdev)
+ 
+ static const struct ssam_device_id ssam_temp_match[] = {
+ 	{ SSAM_SDEV(TMP, SAM, 0x00, 0x02) },
++	{ SSAM_SDEV(TMP, KIP, 0x00, 0x02) },
+ 	{ },
+ };
+ MODULE_DEVICE_TABLE(ssam, ssam_temp_match);
 
-Best regards,
---  
-Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+-- 
+2.43.0
 
 
