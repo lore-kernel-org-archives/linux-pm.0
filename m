@@ -1,126 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796656643;
-	b=lGgYG2dEy2zkyirtJFzSffZJFQaIA07NWgiNBxE7LuAziI8dFaWcxBbKS91OkAQ30QAu
-	 KCriuv1sipGoSWaorO6tg75JO6jnuDQ98uvWqzyxvAhe+2Kf8EjzNsH8NbVXnJOQE6XkW
-	 6MR1DlF3SCxPDFXJKhyOcryiqahpIMO1A6ioTW1z698OpdwzshtJmANIQpAIKXr/LToub
-	 CwHT1L4eda13ZX8k3N8MBwEV73tbM/MoGGUeTYttxQ8osKiXABCeKbH6ZHbw9cGloAF3d
-	 txzieXOxy/klIKBH1I0OE8TYOlFbln+PnuJop1WmZiyajl+9nqMPeDqyQ5H8fxcwmNQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796656643;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Hy1VMVgd+rShEQ+JQVDa0RDu4teg/V0mXHC5TJI90J4=;
-	b=bPGQxvqARCnwXOn6H9DtfBu5KhqAWboMRVNPFjML5RzkqSfJIqdxBhsbzuN7tvv5AqTG
-	 TkFlaackSTucvfj5PMGBZjBS7qy/VO9Nh/y8YSgLzQoG9OZ7C/4zvYe3C+R0shFp38GIF
-	 SGf0F6zTgsdnneSK5qslQ5zB7bHi+6YY2ZubrjV6R7ELw6j2pC5x5FQEKyhWbGQAJmwvr
-	 EhpNOVXlCdj6cBtXpnWlSnvUjDFfEK+QAdi3MS9sWLRMGDPAUO2QcfWgU3XwInyMQjcNA
-	 gyH1qXhIFF6LGGzLd4Wo7SSRl6nrtKTk/4F7l7KkAZfp5vNE6bTGz2ItJYyyAPC6Qhw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oFqDeXQK;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Iynlv+5x;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796656967;
+	b=gYorhpAahLSHzEmgN2LeK8HotDr3dWcQqAMN6O7CDxuVeIoNMMyDjqrsZNrVnGZXfsUv
+	 xz5jSSVC/hjXdBwAZT7APPnJ0Uf31o1MIaKrEaowailP1B3Z1mlaNn1ckccjcp2I1RJLR
+	 BXfh7ukCXVAB6PkaPJBCUXe7k5dWlsK/j07k5P/ab81ER9lsItmXiLJBWxgsP+N+Cr8+p
+	 M0L5VMmNzYaK4n8sgPnXmOZv6d0SrAKEcvcOTaeSGlkj2q5//axWH6qbpYwf2JbZjHok5
+	 h3tAar8ciKJsE7GTH3dHJX5Yahkktbd70UhYyvgE7ZoD0nSi8dC5xyWE3XN+RobVhKw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796656967;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=O5CqmsUME9E7SL3gS67tz6Wc3Y0rbJpv74D96qx6WZ0=;
+	b=TNlRK3rwFrMeGJq6pPfhfi8/1jOxqf4pN8czPXirg1W2bDQtdQxvZwG5UekeYZOLwnMw
+	 W9WzRccnyY+8spCQDWCnMtffahVdPNFvRIPVUm23GYhk3h9w6mBXn3ruep+Bv7kA6uOAY
+	 jlvf+hxzjO48Qa4H9hv3SRIGVOf1UpRvj7utL5MSs9K+GujeiarN5cMjVVjk+0pW4WidO
+	 7WnYlLhZVoe/kQ6rUHyCKY6lBnlvr3tDp8tOmiMtgXlUBZZ7vUqjdSpkOCRWya6RR0VwA
+	 5R1CIMjZ28Cd9U3robR+1DpN0U5ti18S54otz7YGPJBOt30fuamACY0R7LZGrVetZmw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AwVMFT/z";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE468606A6B8;
+	Mon,  7 Dec 2026 15:22:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AwVMFT/z
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796656967;
+	b=iZN/7hEUTs8Ytd8g/4lpCsNFPKkqjsSZQ1b9ctW5EQrKOgdP6bh0YT0mKiByrvhqOP5f
+	 otZAQyG4rxLM0QtMv9Dcx5fVfEuaSW3KUodyyj8jOaUecNR0V+OLIvzmlKoUgGJCu1hDa
+	 dj2Sx6eGV4K2TKog+H0XQ9LMF2CoOyjmHwxsZvfsXGe/s0b707Fj/xEE2TaN4sCRiqnoK
+	 ZyLKm0JEUoUUg4prNZk3zvRyCQOeoG4KvTkwmowTvqHROli4id8r8ZU3ZIb345ouBegzt
+	 LppSKEke3901uUZJD5LWFBj/D6qp3T/QVmqA0FNZFBa0WSojKtS9FE+r2EKPQTgOlUw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796656967;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=O5CqmsUME9E7SL3gS67tz6Wc3Y0rbJpv74D96qx6WZ0=;
+	b=MeGi3537rU6bCDT0fUix4A6Y3YDZcUAl18pI/joZsjWFDxG/HVM0O2Y74VEnX2OzBybS
+	 Kbs7MWHeG2tnp/GK+/3S9Sfz61sZtWgGX5JK4UZcX7rODSNzmdn/XVibeU57ANrm2ldAD
+	 FP4c968iLwdq9cU7JarOHzBKJQixB23MTEBosV/G57/ARyv+Wbv3MkCdZcQlY/C/NcLvq
+	 HA6oXMgNlaSKy61i8CvGYbp3WQS5IolMX2546hAgzzIz6sfan2b62p0ziVP6oiVeeWF7l
+	 qC/v0Q3kPjelQUIZBF+Ey37qh201h/nwXNjVqiYcerjWv9huq3PXoWievsjrXqQRp8Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89800606A6A5
-	for <linux-pm@vger.kernel.org>; Mon,  7 Dec 2026 15:17:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89800606A6A5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oFqDeXQK;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Iynlv+5x
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7CdNsD3642066
-	for <linux-pm@vger.kernel.org>; Mon, 7 Dec 2026 15:17:21 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Hy1VMVgd+rShEQ+JQVDa0RDu4teg/V0mXHC5TJI90J4=; b=oFqDeXQKj3ESdfLV
-	vu47IMBMb5Dpx2qwYyt7B/+1gqGyBl5nc/CuCm1L5ttFN9V9vlRClY3cjzEshcYZ
-	JqdJQWYCuO1YycI16Bc1Qq59G1F+T03MYDgxgdDTAbkd39L9h7cVtXZP61MZGAZy
-	mChi+ixrngI82RQ+eHo8su1tn2Z5uNwm/799PFw3l6rHANpNEeYQXxIptyHoGnor
-	tP+tz8TRNytk/kbjb+MJP0wUI4D4Us6FXJbd+oPx0oihcWFPy6YzlOlYsb8qaR73
-	yQxH3w6cOBxYo3p8+3d+2wFRxkovbURPJjUIiNK3CIpTR1YziNDLidkDw7Moo4bF
-	7AnFOg==
-Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com [209.85.217.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdw0e8m9f-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Mon, 07 Dec 2026 15:17:20 +0000 (GMT)
-Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7d2ca2a4489so325186137.3
-        for <linux-pm@vger.kernel.org>; Mon, 07 Dec 2026 07:17:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796656639; x=1797261439; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Hy1VMVgd+rShEQ+JQVDa0RDu4teg/V0mXHC5TJI90J4=;
-        b=Iynlv+5x0DcUGe/ilOJf0Zm8JwmBDJ+89/rh3UAp4ISPjjrm9ahy5PoFCdHYuoS6Vr
-         J7AruKe8MZkEVGBIVLQwPxBsBKNrHKtP1vHNdRIQT94rYEXANKr7Iak1D6cyKSWU/ZeA
-         bF6rdjjYm0qi6dhos/Zm3Yx/uaxVdtRUCHr6tkPqcljw9ffn+/NDUwXjc/IAEtYHMWD4
-         PQJ2x/hOVkm/oD4l61JhgpodNV34lMxZ2FQ74SEfXMm7//l4FxvJXY0y9RXpEnGqZNr8
-         E9GHyeUBSL1FUh/0Bu4gFa8m12A8/ORk9VvfcCIbOQRm5J92PEVW9UcylNlqmArU+ie8
-         ZVNg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796656639; x=1797261439;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Hy1VMVgd+rShEQ+JQVDa0RDu4teg/V0mXHC5TJI90J4=;
-        b=En2jKWEAWNuBaKK8dri9WA0l3yRkYveijonOiP9irVyhRda7g3uEfi7al2BstFnX0e
-         apjNSl4kpHam6kIK0rrux5cba1HUS6TF4+nNNuLrx7LqmzQn3LdLQRcCMklHO+oPm9F1
-         qGpBYnBX272yRYKnOc4dbc0xt5Hi+u/nmDZIRPFqsBPDLJN5xGyZZOJeRDe5l92eKQRt
-         /pwuscZcAd3hE67lUIE7PkKO7u+UTThk4JO/X+zUSoSaR5oFLcLsKJ6iKFwBk1o2U5jH
-         H5esQxP9RkwMKkd1oLPiQERRz3dTXegf3/VDLj4AQNdUUh8sTbGITJ1ZkCXCh28pXZwA
-         UD1Q==
-X-Forwarded-Encrypted: i=1; AL+hErHcfeJdOz/2BKFGiOjOFh46V1I93OXiB5VutyLAS/IOllsXw/0KBWkFGomKFmAa22dbFBD7UgPkOA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGfxLRaz4q7WHMJlgIrstSATsA01bLBn4Y7ezzmFKuFlc0kigEJ
-	YEorpWlqAcYkipeRXMiWJmgu6sA2No5pUsO9LUju0Hn2V8rtR8Kwqpndsd2N1NjeHr4cZJCZG/z
-	QMoHHQJzlvKaWBckY1EKCokifAk86tqaMTMV389efbyPS9DEQgo2dGnlLxXsuYw==
-X-Gm-Gg: AZFdTZf464IUyns66ny0PaebUAM4EmhR8uh/TLWyejFtwY4enFHm/RARsMLeWZhLP02
-	wbKdP33B4zhYw8lTZaBT1AivBi7gRbfhbGxpezLnbNTodiNRUqXp1QIl1l5KXNe4MC3IND4QZ0l
-	pKvKslk/l2KRCWCvJjJtAen0vJgaWWwAwErA8kYCqxDR9/ac//BRDfXLLn1hLxMrEjP+S/yInP3
-	3sINWvnUH4SgPKZYXtXxWJG2xZg00EKV3nq0u+1s+NZyrBADkSDlAzbYRWo3BFTNiv4Gyeb5hs3
-	iKjNgFB7nFeuQWSBQGUSAWxy6S7Ie7CDN6kNFYUCTiIrSIJea3QbsWCdDVYO8o44UqEScXrS6g+
-	jlCpiVBaKHSbdmNSAq+X73hlYcVQNZ79R9mz5kCPytio1EzTaH1QwNIcUxm0lijJDMIW+pooikF
-	ZLExoEiqs46tWCKn9YRAbNGTb3NGgZy1M2gZCTOZzPAECVkEyruSLX+0E7iN/LQg==
-X-Received: by 2002:a05:6102:3fa7:b0:7d9:36c7:2ba1 with SMTP id ada2fe7eead31-7daec810c10mr8081507137.23.1796656639515;
-        Mon, 07 Dec 2026 07:17:19 -0800 (PST)
-X-Received: by 2002:a05:6102:3fa7:b0:7d9:36c7:2ba1 with SMTP id ada2fe7eead31-7daec810c10mr8081475137.23.1796656638987;
-        Mon, 07 Dec 2026 07:17:18 -0800 (PST)
-Received: from brgl-qcom.home (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17426825csm23394091f8f.46.2026.12.07.07.17.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:17:18 -0800 (PST)
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-To: Bartosz Golaszewski <brgl@kernel.org>,
-        Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>,
-        Jonathan Cameron <jic23@kernel.org>,
-        David Lechner <dlechner@baylibre.com>,
-        =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-        Andy Shevchenko <andy@kernel.org>, Chen-Yu Tsai <wenst@chromium.org>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        linux-pm@vger.kernel.org, linux-iio@vger.kernel.org,
-        linux-renesas-soc@vger.kernel.org,
-        Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
-        Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: Re: (subset) [PATCH v2 0/2] iio: adc: rzt2h: Make POWER_SEQUENCING dependency optional
-Date: Mon,  7 Dec 2026 16:17:15 +0100
-Message-ID: <179665663201.71065.13161175594880949024.b4-ty@oss.qualcomm.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261126081155.501493-1-wenst@chromium.org>
-References: <20261126081155.501493-1-wenst@chromium.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id D10AD1F00936;
+	Mon,  7 Dec 2026 15:22:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796656967;
+	bh=O5CqmsUME9E7SL3gS67tz6Wc3Y0rbJpv74D96qx6WZ0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=AwVMFT/zZzbphjQkV38yfcZ3EugcS/oTa1Th2WsgZkkzwpvO0y0hUX5PERRzK9QwD
+	 V4Ts9JOAqOuWAKYEE5ANEyA2iNUGU4BTf63Xht7wzCNqZjGWcMYjS3wNSdwn7nemKr
+	 gZO9Z1x8D0ArGWXxjKoH1aAKHl6MhEfUYUL9oR9Uo/bvIk2fzDXlXb6cHSZOFInRRY
+	 yI6HargT9EK36c1tpY87oA9wV61UitQ5yWlhu5wQYQCjYMGPAzF3a24xebD8Fn3Thu
+	 0IrqnzWbqMj9/IV19WTCpI0MYyZqiDleAbL5XCWsAZ5oE2OjK5WqRFM6i1b5mnjQ9U
+	 5RuUTUfQjXxNA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2E5EE50DBB;
+	Mon,  7 Dec 2026 15:22:46 +0000 (UTC)
+From: Lars Schellhas van Kisfeld via B4 Relay <devnull+lars.schellhas-van-kisfeld.schellhasconsulting.de@kernel.org>
+Subject: [PATCH 0/8] platform/surface: Surface Book 3 thermal sensors and
+ fans, DPTF battery data
+Date: Mon, 07 Dec 2026 16:22:06 +0100
+Message-Id: <20261207-surface-sb3-dptf-v1-0-491025abc4f8@schellhasconsulting.de>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -131,53 +85,130 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: 8pHn9w6DgxJKbUHu2OgTH5kCJzg70T9a
-X-Authority-Analysis: v=2.4 cv=GOSdgeNK c=1 sm=1 tr=0 ts=6b16ce00 cx=c_pps
- a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=VwQbUJbxAAAA:8
- a=cm27Pg_UAAAA:8 a=EUspDBNiAAAA:8 a=YwRHuolzgfY85gwJZ54A:9 a=QEXdDO2ut3YA:10
- a=gYDTvv6II1OnSo0itH1n:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA1MCBTYWx0ZWRfX2nWd/aTBULms
- H6a++kr80GMpWA9/t4S1HfFmOTgQhAd5qfMHtmFpvqgNfga4QKjXfRS5Ig+Pl9o7SUgs1/FilRm
- 7mHPSjg0Zs+9BWV9nMGNWh3kyKK6ZxzhPJaTmRfia4Le8rfsuTWzX7xVBO8GStqk5jtie8Bp95R
- 6NO4inBS/Ko5veOXLte00hbXXg33lw8pBCAh/qS0UGRK6g9cEYeJnVJ1IJevZalWysgONJkyv6f
- Vsgr6COYHlUD75SpktIObgeNUMaxbnoLTsapvBHbOnR8rXVlgP8din0Nn+wH9zAs2u5TijLViEX
- T6RA8D3xukQFB5hVOi2w8WwN1spQ+fV41NDED3H3RKdJ/65NBqa2ntaCEQNa+0bbNJgubNV6OxL
- 6j+19fLcGHsBzqx84UD00cGb5/+q6Yd+OkUOCFRfxhluALTMQ00S+D91Mq/tqNypadVEFfKvesL
- TaXno9MDshUEnc/htjQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA1MCBTYWx0ZWRfX6gVDqOMEYQal
- qgMBJo6FXxl1yqTkQqJtUYSx1MgiJ4kcaxQ2XkSIdHrTi7SLHxiLXg0C347QnImu+qQdO9ZuLWd
- YXaCiOMbOoqcJyTSjk5Yt4+c9iWDv5k=
-X-Proofpoint-GUID: 8pHn9w6DgxJKbUHu2OgTH5kCJzg70T9a
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 impostorscore=0 spamscore=0 clxscore=1015
- lowpriorityscore=0 bulkscore=0 suspectscore=0 adultscore=0 phishscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070050
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAB/PFmsC/yXMOQ6EMAxA0asg11gKYVjEVRBFFofxFIBiQEiIu
+ 0+A8hX/nyAUmQS67IRIOwvPU0KRZ+C+ZhoJ2SeDVroutGpQthiMIxRbol/WgI0hZ6u2/qjSQ8q
+ WSIGPZ9kPr2WzP3Lr/YHr+gOBUO47dAAAAA==
+X-Change-ID: 20261207-surface-sb3-dptf-7aecb586403d
+To: Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Maximilian Luz <luzmaximilian@gmail.com>, 
+ Guenter Roeck <linux@roeck-us.net>, Sebastian Reichel <sre@kernel.org>, 
+ Ivor Wanders <ivor@iwanders.net>
+Cc: platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org, 
+ linux-pm@vger.kernel.org, 
+ Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796656965; l=5322;
+ i=lars.schellhas-van-kisfeld@schellhasconsulting.de; s=20261207;
+ h=from:subject:message-id;
+ bh=HR9j9vOxhpst0zROWiCXUG4TI+pl1vO4xnjzcr8GDM0=;
+ b=bchB6oEO4VZL9ylx/Umx5Tn0WVBTwykdgNupW6pCGEB+30N+CmpWiGDs/lERlerf36nb9ZZ55
+ NQFzBzwa9ObDJcflCRlLTSdZE5kH6Z+C8OlV6X6KF/T/sdhAOw5Tx6o
+X-Developer-Key: i=lars.schellhas-van-kisfeld@schellhasconsulting.de;
+ a=ed25519; pk=mSRCyYurZdwIu/eF39qDn4p3VlBLoMsUxko24cXSMck=
+X-Endpoint-Received: by B4 Relay for
+ lars.schellhas-van-kisfeld@schellhasconsulting.de/20261207 with
+ auth_id=1782
+X-Original-From: Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+Reply-To: lars.schellhas-van-kisfeld@schellhasconsulting.de
 
+This series adds two things for Surface devices with a Surface Aggregator
+Module (SSAM) EC:
 
-On Thu, 26 Nov 2026 16:11:52 +0800, Chen-Yu Tsai wrote:
-> This is v2 of making the POWER_SEQUENCING dependency for RZT2H_ADC optional.
-> 
-> Changes since v1:
-> - Added blank lines before return statements in patch 1 (Bartosz)
-> - Collected Biju's Reviewed-by tag on patch 1
-> - Link to v1:
->   https://lore.kernel.org/all/20261123113755.3033436-1-wenst@chromium.org/
-> 
-> [...]
+1. Surface Book 3: the thermal sensors and fan speeds of the main
+   controller (SAM) and of the base (KIP: nine sensors, two fans) as
+   hwmon devices (patches 1-5).
 
-Applied, thanks!
+2. The DPTF data of the battery subsystem: the battery data (EC command
+   0x53, as request and event) and the adapter rating (command 0x0f), as
+   a "dptf" attribute group on the battery and AC devices (patches 6-8).
+   ECs that do not support these commands do not answer and the request
+   times out, so the drivers only use them on devices that have the new
+   "has_dptf" registry property. The commit message of patch 6 lists the
+   devices and the evidence for each of them.
 
-[1/2] power: sequencing: Allow desc=NULL in enable/disable stub functions
-      https://git.kernel.org/brgl/c/1c045db66390d675dc595e7ec725e1e7bb116d75
+User space uses this to reproduce the Windows power management on Linux
+(for example the platform power limit from the available input power, or
+the base skin temperature that limits the dGPU on the Surface Book 3).
+
+Routing: the registry patches (1, 3, 5, 6) are for platform-drivers-x86,
+patches 2 and 4 for hwmon and 7 and 8 for power-supply. There is no
+build-time dependency between the subsystems: the registry nodes stay
+unbound and the drivers send no new requests until both sides are
+present. The registry patches depend on each other textually, so 6
+applies on top of 1-5. If it is easier, the hwmon and power-supply
+patches could go through pdx86 with an ack; I am happy to split the
+series instead if you prefer.
+
+The series is based on pdx86/for-next. It was merged into the
+linux-surface downstream kernel in November 2026 after review by
+Maximilian Luz, and is part of its releases since 7.3.5-1:
+  https://github.com/linux-surface/kernel/pull/190
+  https://github.com/linux-surface/kernel/pull/195
+
+Changes compared to that version:
+- Patch 6: the Surface Pro 9/10/11 group gets the property in place, and
+  Surface Pro 12 (Intel) moves to a group of its own without it. The
+  device list includes measurements that testers reported since the
+  merge.
+- Patches 1 and 5: a note on the 13.5" Surface Book 3.
+- Patches 7 and 8: no "dptf" directory on devices without the property
+  (SYSFS_GROUP_VISIBLE), the description of the adapter rating without an
+  adapter corrected, and KernelVersion 7.5 in the ABI documentation.
+
+Testing:
+- On my Surface Book 3 (15", i7-1065G7), as described in the individual
+  commit messages, and in daily use with the released linux-surface
+  7.3.6-1 kernel: both sets of nine sensors, all three fans and the dptf
+  attributes of both batteries and the adapter are present.
+- The directory visibility of patches 7 and 8 is newer than that release.
+  I checked it with both drivers built for 7.3.6-1 and, for a device
+  without the property, with a build looking for another property name.
+- Testers reported answers to both DPTF commands on Surface Pro 9 and 10
+  through these drivers (linux-surface 7.3.6), and on Surface Pro 7+, 8
+  and Laptop 4 (15", Intel) with requests through the SSAM debug device:
+  https://github.com/larsschellhas/linux-surface-power/issues
+- On the base of this series (pdx86/for-next) it was only built, with
+  W=1 after each patch, and checked with checkpatch --strict. It has not
+  been booted or run there.
+- Not tested: the 13.5" Surface Book 3, which shares the ACPI ID
+  (MSHW0117) with the 15" model and therefore gets the same new nodes.
+  Its Windows power management configuration reads the same temperature
+  sensors. Whether every 13.5" variant has all three fans is not known;
+  surface_fan sends nothing at probe, so a missing fan would only affect
+  reading that fan1_input.
+
+The analysis, the patches and the changelogs were prepared with the help
+of an AI coding assistant (Claude, Anthropic). It also rebased the series
+onto pdx86/for-next, resolved the conflict in patch 6 and ran the build
+and checkpatch runs. I reviewed every change, and the device tests ran on
+my own machine.
+
+---
+Lars Schellhas van Kisfeld (8):
+      platform/surface: aggregator_registry: Add thermal sensors and fan speed for Surface Book 3
+      hwmon: surface_temp: Add support for the KIP thermal sensors
+      platform/surface: aggregator_registry: Add base thermal sensors for Surface Book 3
+      hwmon: surface_fan: Add support for the KIP fans
+      platform/surface: aggregator_registry: Add base fans for Surface Book 3
+      platform/surface: aggregator_registry: Add has_dptf property for battery and AC
+      power: supply: surface_battery: Add DPTF battery data
+      power: supply: surface_charger: Add the adapter rating
+
+ .../ABI/testing/sysfs-class-power-surface          | 106 ++++++++++++
+ drivers/hwmon/surface_fan.c                        |   2 +
+ drivers/hwmon/surface_temp.c                       |   1 +
+ .../platform/surface/surface_aggregator_registry.c | 139 +++++++++++++---
+ drivers/power/supply/surface_battery.c             | 177 ++++++++++++++++++++-
+ drivers/power/supply/surface_charger.c             |  67 ++++++++
+ 6 files changed, 460 insertions(+), 32 deletions(-)
+---
+base-commit: 651456dcd86b1c066076ab895490e8557e2dcf9e
+change-id: 20261207-surface-sb3-dptf-7aecb586403d
 
 Best regards,
--- 
-Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+--  
+Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
+
+
