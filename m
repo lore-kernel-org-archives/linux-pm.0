@@ -1,90 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796666469;
-	b=oNpuGxoM5R/SlsPe5ai5eF8WmElituJ++FQUn9jdgmqTxPxhz+mefVLqKgIwJDd1tmHf
-	 hCjaAeD335N6PSeRWzeJ6UcizGox1g8TmxCYDfUT3ywqRTDwjBrQikXh9SV0S1MKk7Ch1
-	 lxjbzEO9tbEnaRoSTx0llwMSslXeW2GFs0rMf+yhYHL142/9g7flIqlBVl5yHAZ7aGe4A
-	 JXEaRj9Zcx6khiERMnWFxuMWlMOYRXkOFABBOrRaTjmm2vRRKuD4YgYL9JvP6t0FqEwbF
-	 BlRnSsr7jyCgxqHcapHIgJWYKnEiWhwotZSHetvc2RsxMlDeZkZmeRmHw1maDoLlKSg==
+	t=1796667103;
+	b=rNZAK8wj3tHklf+alveznJNqIETgrlEiMLksH7ZZmCcUIpsan3e+GawmrGFqwSCRUFKT
+	 B6l+AhIcNhN7glkc13wu0aPsD4zLDrx1cwLuod9g1WH96kHy4r9mBEop1ewUPEvFChulu
+	 2kdzDZ04mW9WW82UpTrK3YJAokU40zDwJog+/71iBXVhhLgJg/XMuhMc5F+r/xIKMvx+j
+	 awF3u34YbYE05wrgSOPYSsw4qxkEda1cqt72BZzykqpOQ7yizdO6QGKWdGKOHqMbD2Hr4
+	 cnyDNaNUdQ/DGEYAwMVzjemB84FDhy+bQQmH9jliKdGQ/5/PmWVFniL0q0uVHwkE6NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666469;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667103;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=2NSuTmR641efsFkxXbWcz2SN1Ly/WP9NDSh/A+Bvr1A=;
-	b=BGjHPmNp3sjYNcCcQTzp3pb1lclem0VhjrdMFN2rezNYSfnH9a+P6TGzQ5Y3GToKqLDP
-	 7VUMvymW264AgplkEYaNFlDtagZCFvLN4Z7OixrUpRHEiOXZ6cK9cRjZjJ/hAL9RCBpWM
-	 dimiQyHqRBbfo9MudmE2JIWt1SMG+FWjRQySmphEfC8q6TrCLm0BjmbMw6p3N8kD+Cd3I
-	 qWEZS7rk1AumVe9e8R0vn0gU1Y7UvhprD6RuMIVxK1FkJJ3ZvNAdDBIaF7oqFZNXKXG2n
-	 34ReXsw9jteu8EwH+hOPMphlAt7tvp4fr8/5WwQkdOv1Dd8b+Ep7L3K6ztcKHQjVmAA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=izN3IiE9RcVAZ+PRPX+ZVfPlP/mjfQJWMCVoIGgGmLY=;
+	b=HQlk3VMjzoo04/NOM/cS/D15HvQiyf8chi+fIsmdXmRve0kL9T0QvZ3tpvlJMGjipPho
+	 +o0T2Er0vZROdMD9wm87lzYaeBwUoZFEAPF0IZsHFtVDWuhjdGLLRxn/BAlC98qHu8qZw
+	 8N87XxGi1VvRDsjUGsVCuXF6SRQ1kAUPiMIj7H2hOEhIJH7fdbDzILcUZA1g0mFocqI1U
+	 f+ylQxDpsiF2f+Cr/tIAla/NM5j7poYvfg4qGrcVwpNBMLUyYvDcudPHfqMdZuBBwFpXr
+	 wV/L++SC+NCHKoyt0ndAa0GrMfnEnsQ81APlnOyHC0Tb7psMwHEHlyPnjOCxMJcHdeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ntW8aJj1;
-	arc=none smtp.remote-ip=209.85.161.48
-Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Q0sby5vQ;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 626FD606A336
-	for <linux-pm@vger.kernel.org>; Mon,  7 Dec 2026 18:01:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 626FD606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AA06606A32D
+	for <linux-pm@vger.kernel.org>; Mon,  7 Dec 2026 18:11:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AA06606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ntW8aJj1
-Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-70b875f6f13so3154515eaf.0
-        for <linux-pm@vger.kernel.org>; Mon, 07 Dec 2026 10:01:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Q0sby5vQ
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb606491faso22031625e9.3
+        for <linux-pm@vger.kernel.org>; Mon, 07 Dec 2026 10:11:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796666468; x=1797271268; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2NSuTmR641efsFkxXbWcz2SN1Ly/WP9NDSh/A+Bvr1A=;
-        b=ntW8aJj1cEgCQMpo8kO8dpSKG+dA598Qbp+tPz28M9PqpgGJSGWw8GF0I+hv4GYy+Z
-         PrN7oSnCM2HRkuL/6ucn6q5fYl6lgK+Dti9Rte4xg72HBsBA/rLchb3hbfDHWoAwOSiS
-         4xGDnYEwO+iiwXfTUcFOv0tGiA6neQIUz39G9WXXTgYdHJEJq1EnQP6OQu849IJOnIZS
-         JrSoxi2916BMkPs6/Rn53BlewG2YQ7eKe7ySLIG6PoOKBRujZgFb/cCc67kVBM91KutB
-         Y7SF4K4f+YjKGQjn/LZkvfhT7brznba1mHJ1I7KpmDDNHl08lW3QqfHZhpJkYxZfPJF1
-         09kw==
+        d=linaro.org; s=google; t=1796667100; x=1797271900; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=izN3IiE9RcVAZ+PRPX+ZVfPlP/mjfQJWMCVoIGgGmLY=;
+        b=Q0sby5vQzcrAt2RR2YioBXC8cYmMinHsg/Ipx28kvEUZwprUCZxpzrtItgmDGcLxiR
+         DRbzUiqjBYdGz0CIMfhZEt/e6d1bDVsoKb12p0kekmBfpEuaI3Kx1NBFExIpyqHum1I7
+         G+VCQhNKOooZsvFhqwFFsjeV6ymyT1FURrDCg2W9LNy1xCabht2zS72uAVTfrFJrryV/
+         /xBlfyL5WlJkPGMbjO1HJeU1G4VMCrsTLaXzvxpntaoFFW71AZ3UKrJgtAGEhwYwJ/Ot
+         e2gA1wj8oNEnAvN9qNP0evO4OthwvtjL/x1ApqnK48MwwZuLuIzUHVTbt/l8oaelK5/G
+         XzTA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796666468; x=1797271268;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2NSuTmR641efsFkxXbWcz2SN1Ly/WP9NDSh/A+Bvr1A=;
-        b=KaPRoqVAegxzayYAhl/y8tgJGwJ/qWLauBU+Upi1aSM/Ktfgb1YYZNE35IcUbkvidx
-         b8tpMSCZow289apm9CKYSUMFVyi2IHlusZGDIzCAZxWeKo95wVyE+XpZTDS7MxC/9FWt
-         HF/yR/BE0Y860pZj8zVIdA+1TkMZI/T98AUx8l4Y9/ZdQtutdoqGgLfNT63nQvXxheof
-         tQd1tTqIaeRcouZj1wh+54ezzY5jx6JIjD7TGvqBpsD8p8COLxvFYXcKRSPZImhLpFNr
-         Ac+fm+BD0dfxjQA5bRjsLjR1g6yRq69d+XUcMEhuB2u5ic23K2YuQus2hBoWwURjoe8A
-         aK0Q==
-X-Gm-Message-State: APuU4Z83/E5Fg5AnwlssEJGXyBVfTPrVeNet1DJ2cu81bn5Ofj719jiY
-	0qn8bnZAGunUyrdDRy09VK/IK+Eq4IvM9XYbqR5+jBQmjm2LRl1BB1IgGlV+LQ==
-X-Gm-Gg: AZFdTZc9xjuwzw/7GxBNGZ8YQzHG55dRLxJtUZC+Hny5StFrJxqfyL1Is7X614jlDHS
-	KMKnklCEYHJ5LeZAabYL9cIIAM0Byfz9FQBwcXfA05GUgcYMKs9kEFb4OiLx+VAwo3xmxXC8thx
-	5d4rU3wfUbtfd/lNOjOwH5ueR3dPgKAK/rap/YmYB+Ie9w/E6ghbxoaI7TbbwxtBenbTwF0Byvz
-	BqErxfeBzQyHf7ZWMz3UxXK0BoUX18LgRN+QQGAPD8/vpYZReT8rRmuQEHo0nkGJsOUwugeq1cB
-	63ofhZQudN/js9Dr/wOdfeMz7vTqSeBcW3KCkbpXddY/mFAPrDm33MYxfLeTkQ1hZ1tgDNimTqV
-	y9DtlRPHbXYrPz096+ga3WJNSsQdeu7Njgnk666LAUK0uEEoK26grkxsRuaMWoYwbdU/bWAej9I
-	S5xBYIU7TqgJUcnTRwSwJVU38PzXrpjME1WzUxdnavjyLqW2aVQm4A8fOF46rEtTeBF7BbZ0lwq
-	rQct3tvrxtfUtEidZYLNGje+IBO0iOgH2D7Z7irEFt4MmQh0ADe+vuKELVR1pRqmF/3ssvvSH/S
-	RRaZXLniNew52lnI0k45mShKnwrTyg==
-X-Received: by 2002:a05:6820:625:b0:715:1fca:76b with SMTP id 006d021491bc7-71bf207bcbcmr8267326eaf.49.1796666468097;
-        Mon, 07 Dec 2026 10:01:08 -0800 (PST)
-Received: from neuromancer ([75.28.21.198])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8331d0csm10773844a34.21.2026.12.07.10.01.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 10:01:07 -0800 (PST)
-From: Chris Morgan <macroalpha82@gmail.com>
-To: linux-pm@vger.kernel.org
-Cc: sre@kernel.org,
-	xsf@rock-chips.com,
-	jack@supremeoverlordjabs.co,
-	Chris Morgan <macromorgan@hotmail.com>
-Subject: [PATCH] Subject: power: supply: sgm41542: enable charging when VBUS is attached
-Date: Mon,  7 Dec 2026 12:01:03 -0600
-Message-ID: <20261207180103.3425398-1-macroalpha82@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1796667100; x=1797271900;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=izN3IiE9RcVAZ+PRPX+ZVfPlP/mjfQJWMCVoIGgGmLY=;
+        b=ZBciVGyA5lcOub7Zyn21PxabYzTqSYi5fEnqw0Q7ufquiLwzS3xjeLcteUE4UfT2Im
+         EzJgPDdJeXBw345ehh9WEtDj8fWo1FaYAfJ7fMPt7aXdBOWBJt3Q2j9/RFgkhI+xeO9m
+         XC9RggDrUixjTxgWP5BWXJMroaSR/yWx/ePc08vL7qbz84s41A1BymFebQZclBZ46hl7
+         5Di4gXQl7AFtnqJYJT1IoFLhYkv20HEfOh2tfIF5f+pB2SUfp0QdjzNbXqX/lmJr32Qj
+         dp9ovfElyyYseszXb0nOWfSEFKOev7/Sew0m8FZ8k8cyGLX+7MsRg1vriXpKonXw2imE
+         stHQ==
+X-Forwarded-Encrypted: i=1; AL+hErG9mP+hNyO8zkbieDX8jD7kjAW6zOw0Q2ba/npjoY8WGdoA17kCcwc9Ci5piWNk//DZw21PMi56gg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+OdkSMrQGC3nbwUcvgga9hMZyeSYcR6x72h/klgwYWfZmBgiCW
+	5JXe9DHKyoPkzFLIzlwzIxKe3hz1dQtxEksJIvfClGZE35h9fe9j6CHKmFPUF/zAJpQ=
+X-Gm-Gg: AZFdTZdnTt5Nn9OdzO2kxJOluHXv6ULH/OVHRMmUc5SM2ndTJH0joP4zHdTTamJt+M8
+	YSIxaK+i04AO63KBizeeve5hOthZNqkWgBEg8OnZVPlaJk4plXnQN2ZqMDZjttozJQEaNL+NSUK
+	Lz/lXnFTe2SBoCyUG0ScpNlIpUssDqrVAyGWHnu3Kc439FHFYmMf2fAycr7OGlk7sS6IWAjfL5j
+	jATYSsC7TgOsmogPJGCIlgNncgtnqfcOh1ltHnB5Evi68BeJEkx3eDAAcu7HWIn018a8vn3PKC6
+	6nFi1EyJ0kO2Y3FEiFKYdOaWckPP0hg7SToGwVctBQeTzL2cUTJfR9P6xDRORk8KkOa0g4njKOJ
+	Kuk24HfmGaT+Yw9S0c+DGZExyzYhSanQf9PHrhQUA+wIfVgfUnCvw3o6/dQWenXIIxrCu5lEs1/
+	aPqjBhARY1/dguSDnN5DWJeObazcsnNjrt3fi2LDNmlc4wHu5mTbLBwTwjCC5M3swSttT+AuEU5
+	bbETLvFxSyR6CKXcypbdLPIVpkEqsDEJKFBQ6Gf+X8VlP7bCPTZVrrnGBMbMrQ+CCVdHQXzQEjT
+	a4x+68hjYyNaHoy0ms+4gOfGTPT7WFjbBG6xVeyKawdRrNEewRctQnGp2ToWWjoRW3sV87p8ACi
+	I971H1Zrup8uoRqgEHJkkbXp0I92UOvY7jEaZj90R2lgOo9k3C0NT12idzU8lbrEYfyt/nVbkuV
+	n6fCKYIVw07oYrLCM21EEWmDoJZw==
+X-Received: by 2002:a05:600c:8b48:b0:4a1:dbdf:17a8 with SMTP id 5b1f17b1804b1-4bbeb6ee379mr259407765e9.2.1796667100530;
+        Mon, 07 Dec 2026 10:11:40 -0800 (PST)
+Received: from localhost (cmbg-19-b2-v4wan-170160-cust746.vm17.cable.virginm.net. [94.175.82.235])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c51f77sm8921675e9.12.2026.12.07.10.11.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 10:11:40 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -93,148 +89,143 @@ List-Subscribe: <mailto:linux-pm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 07 Dec 2026 18:11:39 +0000
+Message-Id: <DNEPBYTHMCUT.1MHINXXD4EL0M@linaro.org>
+Cc: "Christian Loehle" <christian.loehle@arm.com>,
+ <linux-samsung-soc@vger.kernel.org>,
+ <linux-arm-kernel@lists.infradead.org>, <linux-pm@vger.kernel.org>,
+ <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v3 7/7] thermal/drivers/samsung: acpm-tmu: add
+ .get_trend()
+From: "Alexey Klimov" <alexey.klimov@linaro.org>
+To: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, "Tudor
+ Ambarus" <tudor.ambarus@linaro.org>, "Krzysztof Kozlowski"
+ <krzk@kernel.org>, "Peter Griffin" <peter.griffin@linaro.org>, "Alim
+ Akhtar" <alim.akhtar@samsung.com>, "Bartlomiej Zolnierkiewicz"
+ <bzolnier@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, "Daniel
+ Lezcano" <daniel.lezcano@kernel.org>, "Zhang Rui" <rui.zhang@intel.com>,
+ "Lukasz Luba" <lukasz.luba@arm.com>, "Alexey Klimov"
+ <alexey.klimov@linaro.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>
+X-Mailer: aerc 0.21.0
+References: <20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org>
+ <20261207-b4-acpm-tmu-irq-storm-v3-7-cf7a288d17cb@linaro.org>
+In-Reply-To: <20261207-b4-acpm-tmu-irq-storm-v3-7-cf7a288d17cb@linaro.org>
 
-From: Chris Morgan <macromorgan@hotmail.com>
+On Mon Dec 7, 2026 at 4:53 PM GMT, Andr=C3=A9 Draszik wrote:
+> While a passive trip of a CPU zone is crossed, the falling comparator
+> is parked and the thermal core only samples the zone at its passive
+> polling period and when the zone reaches high. Because cluster
+> temperatures swing by 15 K or more within 15 ms (heating under load or
+> hardware-throttling at the hot trip), the core's two-sample trend lags
+> the zone and step_wise lets the big cluster run into the hot trip,
+> where the hardware throttles it.
+>
+> Add .get_trend() to report rising at or above the trip and dropping
+> below it, caching the last .get_temp() reading under tz->lock.
+>
+> Pixel 6, non-debug kernel, 250 ms polling, one boot, 2 to 3 runs per
+> cell, measured without
+> "thermal/drivers/samsung: acpm-tmu: honour low if unpolled". That patch
+> never arms the falling comparator with the trips used here, so it does
+> not change these runs. Columns are TMU interrupts, peak temperature of
+> the big cluster zone and the throughput of a busy loop on the two
+> Cortex-X1 cores in million iterations per second.
+>
+> Both Cortex-X1 cores loaded for 8 s:
+>
+>           step_wise                    power_allocator
+>   before  85-232 101-102 =C2=B0C 0.87-1.10  28 82-83 =C2=B0C 0.50-0.51
+>   after   4-6    98-100 =C2=B0C  1.03-1.06  28 83-85 =C2=B0C 0.46-0.49
+>
+> All eight cores loaded for 60 s under step_wise:
+>
+>   before  3700-4450 104-105 =C2=B0C 0.64-0.66
+>   after   9-95      100-101 =C2=B0C 0.72-0.77
 
-The driver only sets CHRG_EN when userspace writes 1 to "online". The
-bit is kept across reboots for as long as the battery powers the chip,
-so once it has been cleared the unit never charges again: with a
-charger attached "online" reads 1 but the status stays "Not charging".
+So, the advantage of adding this implementation of ->get_trend() is
+the lower temperatures, lesser number of irqs while maintaining the
+same or better throughput (except for power_allocator case),
+right?
+This should be added to commit description clearly.
 
-The input current limit is only written on the VBUS rising edge. Input
-source detection finishes after that and resets IINDPM, e.g. to 500 mA
-for a non-standard adapter, and nothing writes it back.
 
-Set the input current limit for the detected source and enable charging
-whenever VBUS comes up or the detected source type changes, and once at
-probe when VBUS is already present (a unit powered on by plugging in a
-charger gets no attach interrupt). The limits follow the BSP driver: a
-standard USB port (SDP) keeps 500 mA, CDP gets 1.5 A, anything else the
-configured input-current-limit-microamp.
+> "arm64: dts: exynos: gs101: tune CPU thermal zones" tunes DT polling and
+> sustainable-power for power_allocator.
+>
+> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+> ---
+>  drivers/thermal/samsung/acpm-tmu.c | 25 ++++++++++++++++++++++++-
+>  1 file changed, 24 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/thermal/samsung/acpm-tmu.c b/drivers/thermal/samsung=
+/acpm-tmu.c
+> index 6331bec60b43..c6dd81d529cb 100644
+> --- a/drivers/thermal/samsung/acpm-tmu.c
+> +++ b/drivers/thermal/samsung/acpm-tmu.c
+> @@ -80,9 +80,10 @@ struct acpm_tmu_sensor {
+>  	enum thermal_device_mode mode;
+>  	bool enabled;
+>  	int fall_low; /* -INT_MAX while FALL[0] is parked */
+> -	/* Last requested window, protected by the thermal zone lock */
+> +	/* Protected by the thermal zone lock */
+>  	int low;
+>  	int high;
+> +	int temp;
+>  };
+> =20
+>  struct acpm_tmu_priv {
+> @@ -235,6 +236,26 @@ static int acpm_tmu_get_temp(struct thermal_zone_dev=
+ice *tz, int *temp)
+>  		return ret;
+> =20
+>  	*temp =3D acpm_temp * MILLIDEGREE_PER_DEGREE;
+> +	sensor->temp =3D *temp;
+> +
+> +	return 0;
+> +}
+> +
+> +static int acpm_tmu_get_trend(struct thermal_zone_device *tz,
+> +			      const struct thermal_trip *trip,
+> +			      enum thermal_trend *trend)
+> +{
+> +	struct acpm_tmu_sensor *sensor =3D thermal_zone_device_priv(tz);
+> +
+> +	if (sensor->temp =3D=3D THERMAL_TEMP_INVALID)
+> +		return -EINVAL;
+> +
+> +	/*
+> +	 * Cluster temperatures swing faster than polling can track, so a
+> +	 * two-sample delta is unreliable.
+> +	 */
+> +	*trend =3D sensor->temp >=3D trip->temperature ? THERMAL_TREND_RAISING =
+:
+> +						      THERMAL_TREND_DROPPING;
 
-Detect those transitions against the state the IRQ handler saw last,
-not sgm->state: property reads refresh that too, so a read between the
-change and the interrupt would hide the transition.
 
-Seen on the Anbernic RG Vita Pro: 500 mA and no charge current until
-"online" was written by hand, then +2.2 A into the battery.
+1. Why THERMAL_TREND_STABLE is not used? Is it because you want to push
+the temp down below trip temperature explicitly?
 
-Fixes: 5584ad5706e5 ("power: supply: sgm41542: Add SG Micro sgm41542 charger")
-Co-developed-by: crackerjacques <jack@supremeoverlordjabs.co>
-Signed-off-by: crackerjacques <jack@supremeoverlordjabs.co>
-Signed-off-by: Chris Morgan <macromorgan@hotmail.com>
----
- drivers/power/supply/sgm41542_charger.c | 66 ++++++++++++++++++++-----
- 1 file changed, 53 insertions(+), 13 deletions(-)
+2. Example. If in physical reality the previous temperature is 82 C
+(let's say two second ago), the sensor->temp read one second ago contains
+81 C and trip temperature is 80 C, then this func will write
+THERMAL_TREND_RAISING, however in reality it very much could be
+THERMAL_TREND_DROPPING.
+Why THERMAL_TREND_RAISING is used for such case?
 
-diff --git a/drivers/power/supply/sgm41542_charger.c b/drivers/power/supply/sgm41542_charger.c
-index efdaa28f124e..40c819fe9c4f 100644
---- a/drivers/power/supply/sgm41542_charger.c
-+++ b/drivers/power/supply/sgm41542_charger.c
-@@ -163,6 +163,8 @@ struct sgm4154x_device {
- 	struct regmap *regmap;
- 	struct sgm4154x_init_data init_data;
- 	struct sgm4154x_state state;
-+	/* last state seen by the IRQ handler; property reads update ->state */
-+	struct sgm4154x_state irq_state;
- 	struct regulator_dev *otg_rdev;
- 	struct mutex lock;
- 	bool watchdog_enable;
-@@ -712,6 +714,39 @@ static int sgm4154x_charger_get_property(struct power_supply *psy,
- 	return ret;
- }
- 
-+/*
-+ * Nothing else enables charging: CHRG_EN keeps whatever was last written,
-+ * across reboots too, as long as the battery powers the chip. Set the
-+ * input current limit for the detected source and enable charging.
-+ */
-+static void sgm4154x_vbus_attached(struct sgm4154x_device *sgm,
-+				   const struct sgm4154x_state *state)
-+{
-+	int ilim;
-+
-+	switch (state->chrg_type) {
-+	case SGM4154X_OTG_MODE:
-+		return;
-+	case SGM4154X_USB_SDP:
-+		ilim = SGM4154X_DEFAULT_INPUT_CUR;
-+		break;
-+	case SGM4154X_USB_CDP:
-+		ilim = min(1500000, sgm->init_data.ilim);
-+		break;
-+	default:
-+		/* DCP, USB PD or another non-BC1.2 source */
-+		ilim = sgm->init_data.ilim;
-+		break;
-+	}
-+
-+	/*
-+	 * Reading IRQ clears interrupt, so carry on even if a write fails.
-+	 */
-+	if (sgm4154x_set_input_curr_lim(sgm, ilim))
-+		dev_err(sgm->dev, "set input current error!\n");
-+	sgm4154x_enable_charger(sgm);
-+}
-+
- static irqreturn_t sgm4154x_irq_handler_thread(int irq, void *private)
- {
- 	struct sgm4154x_device *sgm = private;
-@@ -720,7 +755,7 @@ static irqreturn_t sgm4154x_irq_handler_thread(int irq, void *private)
- 
- 	guard(mutex)(&sgm->lock);
- 
--	oldstate = sgm->state;
-+	oldstate = sgm->irq_state;
- 
- 	ret = sgm4154x_get_state(sgm, &state);
- 	if (ret) {
-@@ -729,19 +764,15 @@ static irqreturn_t sgm4154x_irq_handler_thread(int irq, void *private)
- 	}
- 
- 	sgm->state = state;
-+	sgm->irq_state = state;
- 
--	if (state.vbus_gd && !oldstate.vbus_gd) {
--		if (sgm->init_data.ilim >= SGM4154X_DEFAULT_INPUT_CUR) {
--			ret = sgm4154x_set_input_curr_lim(sgm, sgm->init_data.ilim);
--			if (ret) {
--				dev_err(sgm->dev, "set input current error!\n");
--				/*
--				 * Reading IRQ clears interrupt, so return handled
--				 * even if error.
--				 */
--			}
--		}
--	}
-+	/*
-+	 * Re-apply once input detection has finished as well: it changes
-+	 * chrg_type and resets IINDPM to its own (often 500 mA) value.
-+	 */
-+	if (state.vbus_gd && (!oldstate.vbus_gd ||
-+			      state.chrg_type != oldstate.chrg_type))
-+		sgm4154x_vbus_attached(sgm, &state);
- 
- 	power_supply_changed(sgm->charger);
- 
-@@ -1031,6 +1062,15 @@ static int sgm4154x_probe(struct i2c_client *client)
- 		return dev_err_probe(dev, PTR_ERR(sgm->charger),
- 				     "Failed to register power supply\n");
- 
-+	/* VBUS already present at probe: no attach interrupt will come */
-+	scoped_guard(mutex, &sgm->lock) {
-+		if (!sgm4154x_get_state(sgm, &sgm->state)) {
-+			sgm->irq_state = sgm->state;
-+			if (sgm->state.vbus_gd)
-+				sgm4154x_vbus_attached(sgm, &sgm->state);
-+		}
-+	}
-+
- 	if (client->irq) {
- 		ret = devm_request_threaded_irq(dev, client->irq, NULL,
- 						sgm4154x_irq_handler_thread,
--- 
-2.53.0
+3. FWIW, if you have base addr of TMU block, you can try to find registers,
+if they are present, for direct reads, that track so-called PAST
+temperatures. Their names might be P(0~15)_PAST_TEMP0_1 and so on.
+You can get up to 15 previous temperatures. I am afraid that some dancing
+with calibration and trim data might be needed to get meaningful data out
+of that.
+
+Is it worth to use them for getting the trend?
+Or maybe ACPM has a call for this?
+
+Thanks,
+Alexey
 
