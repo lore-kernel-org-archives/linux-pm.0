@@ -1,93 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663983;
-	b=Ks5HXHTNhn6XjVGpjsjswUjkA7of9s8kOTSf8Uen2uQThOt3BIWMHzuB+1rHgHaNXMAA
-	 y4ylhSBScTgGNvPl6RL9H60Sjo+ccx0ATTgXpb8FsFDjKLEDYE/aSI6IfSY/X4bPAV+X3
-	 ImINBabcxIlx1+rJNZeS+9CsAZn0cjOFonBQF6XmTBtl6fd6NnFPWL/oYlcw8UWA6gGlp
-	 lC0AtpACmOFmtx/KGfyhJ6IvFJsAHO/wWSy/Vj2DD9eQvOtSluBZnrgnmr7srgcnnn/qP
-	 EKZ4d/MiIEl7P6tVFZXuYOaoh5F8TxibNwF5vV/R6CgdG6MFboKHxfteIs0ID/WMM3Q==
+	t=1796664005;
+	b=ESKcI3i8E2wvaiKk95ZLIxJh3H5z7hQsRIGp1ZsNwqu3Kq5IgrzdF31DUDVh7gl7dc/H
+	 jC6co9QFrVX0AYPY0I+Mm+U72OhqkMGLw7Rj/JLhaQBR1SUCqi92VPd8iO7FbAf42e/Cs
+	 8b/dJa2/Pe0pYU0GQCXswYWVhlw8LfGlKJqjZt9dmtfXQa2ClNhNKdlw+yzXSMaEdGMxG
+	 QDvUQWrzHrFHWT/Ver07qPFXYk2F9pNZTLHuFGIO6UK/ztLRxBA91qv6zOhaIYX770WYI
+	 8J1ylwy7sSttJMaHAyIVBsxWLxy5efHtcEiKd8XYoU6lT90jx4zdDvvNKSyeeyL0B+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663983;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796664005;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=4UiafnInKvs4nUbjd/65zi+pMwe49vRDaV/o/PWEbMQ=;
-	b=obmeGZskHP7weO0Wb5px1lY69ybg0JpcLYZxfiSxauC8CqxA15NXFmObbiIhTZhUWMyV
-	 zghtfV1ivDzr5KAQkNtzjS/FqqixgkYATuC5oKzQnY4tIPDePRcgkfhIceG0XKggF71lU
-	 3hVbiqvmLFLtjH8hSXWDpL4MYEjFMZP3Qx2eLszQV+T2S2fptl+By2jup83XSf2Suxa5J
-	 RsM06Xs7yBbl6V8J53W8nqvsOEtnSMh9Cg2VITbxVk0OWVU4vNlPP7R3R2dGKnvutcTx2
-	 yx6jtqFfUcfdMCD2DYPQR8q80XzaUbLUfDVo3W9r24i5bc9SLG8XlLZZTOJe/9EGidQ==
+	bh=ZiogmC5tOv6UNj88xIPr9xlGD+sWjlAwlDz/PD4C3ws=;
+	b=aj0buhvA/NgAKYweJG9WNSOF7w1aLrsHx5TMH8ww0gbmrFaJU5DE+GcO/1SbwQvAwCFS
+	 qHqxqfPooD2Cpux+uixgWaH5fF6peYbAlBCHwfB54HI2O3x3NAP7AUTtEf0hg4sEBxHrM
+	 qz0tNjtfZBULRWdTYy2wcTmcxiqKaVgmIEUYfKU737EN0S7xHnkQVXg/7jIYtBOpuxqwb
+	 X3MMut56H5bG9kVwJcx+eMsgjxHI0WgYrE9lDwZanbCdNFSClblVzRRv+i/Ue3BfR4ypR
+	 w/hApP4RUo0Sf1nv000J3wLgUFor3UNGjvIb8dZ5nEkv02NdGRR+3IWj9TbT4gZdMNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J+WzZswi;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yBtgOCgm;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CBB3606A33D
-	for <linux-pm@vger.kernel.org>; Mon,  7 Dec 2026 17:19:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CBB3606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A89C6606A33B
+	for <linux-pm@vger.kernel.org>; Mon,  7 Dec 2026 17:20:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A89C6606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J+WzZswi
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so1941440a91.0
-        for <linux-pm@vger.kernel.org>; Mon, 07 Dec 2026 09:19:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yBtgOCgm
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b49a6e8212so2207721a91.2
+        for <linux-pm@vger.kernel.org>; Mon, 07 Dec 2026 09:20:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796663982; x=1797268782; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796664003; x=1797268803; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4UiafnInKvs4nUbjd/65zi+pMwe49vRDaV/o/PWEbMQ=;
-        b=J+WzZswiLi852HJj2Lxz8IRteLkOGjcuyzOl/DBbgyUiJeUobv/9I9y1ja5E9y/jLL
-         XNGqW8DpKo2+OGXOiQ+VI/xWnR6PKLb0kGEBccHSbH/K8TxPH5VFe9bWuHYVi7dJgVDd
-         n5Zb80opO7KG3FLL+qj895+6Q+sYBublV1s55B0HoG5vY9kob2bNyzNPn1Hs6gq1Grbs
-         w5Ec9AzbReNxdrvsfRI3O1sE7RmouWHs2JKxw6y12bPGccisWBn0p8OcYxRDv60/biZl
-         u+Fv85rn1FRGPBLnlZhcqzaT+v4oYGf3weiKfRIGiZDT8z1imoT4WiWa+YXSGYlhvJlc
-         YPdQ==
+        bh=ZiogmC5tOv6UNj88xIPr9xlGD+sWjlAwlDz/PD4C3ws=;
+        b=yBtgOCgmdgi8XUG6CJZ0cJm/xAimGftsYYaZr6rGslHZtgLAiHBmm2xorTaHlw7fXz
+         5BBwGSk7xxpT3Klch8u1cam7ybNfNb5wrvTVOYP+CGg/N+HNYKoQxUfLVFXNAaRew4Z+
+         OkHDf5+TK5DFlEfyLsyFL3B50TeA1E/c2NTlUO2tRlk8Kkp9tNNKy1dTLooOgwV4sSxT
+         n6pKgiPRyVWVS1g56Y19j/JbLBU298TIcGu0c4GqEL+Cabax3twutJvu7u3oOg68ouqq
+         83UnS787fiPNEJYr4cN4keKIcOgBmuPzlL7k1GXICwJgpqIkIDpLi3XYKRgvZPBPDRRI
+         JZHQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796663982; x=1797268782;
+        d=1e100.net; s=20260707; t=1796664003; x=1797268803;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4UiafnInKvs4nUbjd/65zi+pMwe49vRDaV/o/PWEbMQ=;
-        b=gssyCmG88yf975QQCOjuSt5rTSJli3sdvOSLpO4/HO8XEEj0GgbqV6jJLWxE4OnyfX
-         ExFXkf98krefPnGchXZe5/r68OlDwdxudJ8z0UnpMBhQiIj1lE3ZKIat/HTUzAknKrGn
-         Lgnqo2lf3IWkqeCZwVtYr45zExnPu4uE9Pzr3YUslHyWar06gwxcwXWsbXk+ventEc+T
-         iGDwRqqmszOogH1my+coTDuCPWbQsONWWbxo32A3vnjPLfZOZIV3E1Z1ArVXDRp/xwi/
-         BvCtDYvAiVBdfkf10HtJko23bijDXG3hDROujNLvDsCa/tQGN0tJ5RHmG+//pB4bfq7/
-         o9rQ==
-X-Gm-Message-State: AB4q+uGuS+1t5+q4/GfjHfp+RUDQLwMnXzbVoEBtqjwZ9q2W69oQUg1F
-	HxlWxtr4mvbcKGXUbzEANo7L7Qyg9NtrljOtunQUL9tXBKOMqIKb0Yes
-X-Gm-Gg: AZFdTZflyGdR0snDYoBKceA0PZpF9+Roekb4x+ovPmFFVf31J27cFJCzOjbDCnyrgqC
-	B+0j9GpHbMg3zcqP4NZpb2Noado6uRNEdQeTJO3QiovY7gCdlGyHtXofcNusUsqQgjCOuP4Gi36
-	tNJredHcHVmFVESktAsKFf+TTBOO0FCbwg6zQ/TRktsXTSV1nFqCbuSfxVBkEeU46F/hWlTb/az
-	Huqio+afOBdy2W2eHPgnFa1X0LJxurS79+c62zJH+oqFWklKuru8xQ09/atyjfFRddhmlaSnRhl
-	ngicC5SB49b9QMF666FLh0vv3muQpq4osF52uI5jJ1vCOGPzA+1PhVb51viS4gVq7UTAQpBIiME
-	QCPj6M4L3JJPhn2nbZPYnKudeBEIIAiTqgEEkCLuDEM5Pk+aVI5go0C4xeQ7knpaI4RBNPNbKlj
-	nNXnc8HlTQ87kSR0faQ8QiX1AxMv8CLf2WhGWiWCYFQlbReE4ezmqvOgBXVlsacO3LP9zDdpmMx
-	4jzs6nSAOb8yAzRMm2FHkQJdrj75BL2cqi9HxQZz4cXRoMIqPZjceCzaroLJfcaPqwZYzaI0Vq1
-	Evph7KZaVwh9+O5PdoGhry8pXEpY3Lz3lJM4h6XgTXoFtsdRMR5AwMIDsYX+SLvhWW0Ez5/Pqci
-	kCpjbLZcPePBbEs3YMGpomvOuqzmu4/sws496aqO1t5oHVtzBtZxmbPRKJVWWkNGW
-X-Received: by 2002:a17:90b:4c81:b0:3aa:f2c4:12e9 with SMTP id 98e67ed59e1d1-3b5e0567a58mr10005736a91.3.1796663982358;
-        Mon, 07 Dec 2026 09:19:42 -0800 (PST)
+        bh=ZiogmC5tOv6UNj88xIPr9xlGD+sWjlAwlDz/PD4C3ws=;
+        b=pHr80D2BspQoMY2T723vutloAFtfXIUYa42hf8cCSfQfyt8hESDb41OLGXa98YXSqb
+         TjfE6BJa2oQLJcCAp+l3gD3rGIbCaSaQDX2Ycn04ZOA8gZ673Gpy0+mH/uo6oHBBhKfK
+         4LZdlGlNYaVoTTT15berz6+dGai9PY4FH8JZthc0PyXiWlkmeqpREM6ky10ADTcBvU88
+         p7QxoEgLY+GNN7xE+BTLvjHM6cOwNz4qry8Gc24ItQTkruPzW/SL20ekEHyAtalwqCa0
+         h1mlAdWryqQO2ChvrKU50XbQLiidlokUjivK7Id57Kf963KqZ++1SPufJx5+UrwCZst4
+         RqkA==
+X-Gm-Message-State: AB4q+uFBYFb1Z64Kr6vJXKd4eJaligj63zmHqHQFO3SyUjrkei9QnkBm
+	cfNC+rl6QsnaPCiCsTFNCP4uPctQl8S42Wk8VCU1oVCiZnga+ZftfqNT
+X-Gm-Gg: AZFdTZdWcfBx95uUUiLzbRhTiChzIHy7CCd1JJm3QA9I/tPoT+B7Fi4z3qM0eYM4Pkp
+	X9zcj1H/r4z4b1BqHGmlazDdeJ7vMpV+9Bas9qYp+cnb8POHhubK3Asap62zHR4Jn2XBBZhQQoa
+	VRx0Lq2+abusdioIljb1KI9AMim2f1aHdEA3MVw0wdL7ZU2OPRkjWCIKygg+gS+z5yNanLyQKVY
+	uwUYJS7uPhQlmgMcDUdBKavPmTx6hbSEEHu+yCtOpiiiUi63gU0XB+K2zAe7SiY9FulLF76AILv
+	5efustcpk8Y+r3KrRicti8syO/XFhB1E8qSy4rTC0KFsiD1wSUokZpcnkZxtU7s1FJvP0KCwnF6
+	3mwVRU4Sc0pI4BgFX0M058vh1NQW49dOQfS3Zj9c/k8CB6YtRaVdAS827/XCgW2/ZVxJLgwoJ2F
+	v9teaWPv8Lyobo1mjC9OoblWhk1SfVEsNWOc8TX4cHWUaZgPtv1H9fPvwbi5L0rty/LEwASsQ0Q
+	KPyCAZfqu26aE0qBR4VvSeVhD5+qVUbTf+ej/UstEXrw66RHV4W6O4+HUNajp3DwE0TQ9Igjghx
+	ZiLYNIsXMNkPeSPH50RtDZdsIM6WY+K6goFwgdMk3kT9OqEHgeDSW2m8YVPdUoZURhz9r7BUxsk
+	Ze7IaDVKe0W29VhDPIwDdqXyx3SVow9AhkGta4ULQFmM=
+X-Received: by 2002:a17:90b:2b8f:b0:3b5:67cd:80a7 with SMTP id 98e67ed59e1d1-3b5e0653b5fmr10155159a91.17.1796664002812;
+        Mon, 07 Dec 2026 09:20:02 -0800 (PST)
 Received: from NV-9MNJ414.nvidia.com (2001-b011-2005-592e-19d3-d0b1-8e30-d4e5.dynamic-ip6.hinet.net. [2001:b011:2005:592e:19d3:d0b1:8e30:d4e5])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bdc7fd9sm141872a91.12.2026.12.07.09.19.39
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bd54d15sm157168a91.16.2026.12.07.09.20.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 09:19:41 -0800 (PST)
+        Mon, 07 Dec 2026 09:20:02 -0800 (PST)
 From: Yiwei Lin <s921975628@gmail.com>
-To: Ulf Hansson <ulfh@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>
 Cc: linux-pm@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] pmdomain: imx: imx8m-blk-ctrl: Fix runtime PM usage counter leak
-Date: Tue,  8 Dec 2026 01:19:26 +0800
-Message-Id: <20261207171927.59379-1-s921975628@gmail.com>
+	linux-remoteproc@vger.kernel.org
+Subject: [PATCH] remoteproc: wkup_m3: Fix runtime PM usage counter leak in probe
+Date: Tue,  8 Dec 2026 01:19:42 +0800
+Message-Id: <20261207171942.59500-1-s921975628@gmail.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
@@ -110,22 +106,25 @@ Found with a Coccinelle script that checks runtime PM get/put balance on
 error paths. The patch was prepared with the help of an AI coding
 assistant (Claude).
 
- drivers/pmdomain/imx/imx8m-blk-ctrl.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/remoteproc/wkup_m3_rproc.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/pmdomain/imx/imx8m-blk-ctrl.c b/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-index 9df933a7a2380..1d93bd6a62a01 100644
---- a/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-+++ b/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-@@ -132,7 +132,7 @@ static int imx8m_blk_ctrl_power_on(struct generic_pm_domain *genpd)
- 		regmap_set_bits(bc->regmap, BLK_CLK_EN, data->clk_mask);
- 
- 	/* power up upstream GPC domain */
--	ret = pm_runtime_get_sync(domain->power_dev);
-+	ret = pm_runtime_resume_and_get(domain->power_dev);
- 	if (ret < 0) {
- 		dev_err(bc->dev, "failed to power up peripheral domain\n");
- 		goto clk_disable;
+diff --git a/drivers/remoteproc/wkup_m3_rproc.c b/drivers/remoteproc/wkup_m3_rproc.c
+index 2d5bfbefcacc5..82c7311b499a2 100644
+--- a/drivers/remoteproc/wkup_m3_rproc.c
++++ b/drivers/remoteproc/wkup_m3_rproc.c
+@@ -158,9 +158,9 @@ static int wkup_m3_rproc_probe(struct platform_device *pdev)
+ 	ret = devm_pm_runtime_enable(dev);
+ 	if (ret < 0)
+ 		return dev_err_probe(dev, ret, "Failed to enable runtime PM\n");
+-	ret = pm_runtime_get_sync(&pdev->dev);
++	ret = pm_runtime_resume_and_get(&pdev->dev);
+ 	if (ret < 0)
+-		return dev_err_probe(dev, ret, "pm_runtime_get_sync() failed\n");
++		return dev_err_probe(dev, ret, "pm_runtime_resume_and_get() failed\n");
+ 	ret = devm_add_action_or_reset(dev, wkup_m3_rproc_pm_runtime_put, dev);
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "failed to add disable pm devm action\n");
 -- 
 2.34.1
 
