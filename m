@@ -1,88 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662398;
-	b=pERT2vfjGAwCVRsju/oTK2OhiOL+Y+wNyYZBsR5nAH+BAb0NTgri/41HlRUMUc3z3nNd
-	 Mm/JsG29nGNOuxxxo/gZ76Q0ZbCUC4xrpRDlaYvrEhIDaa0496s2y+fD6By5aVlYZvEvB
-	 /jMbDPH5H/2zLpurDhAXoVZBDdWQl9+Hb7MI5N7Go+8r9AHxCQvAiDXo/+2HWa1yPHEc1
-	 TnhinMLPua3I17XIUZXPS1n+2x6fwcTvMzif2cS0JURJSR73/D88oZZYnHPhoBKhJlX/6
-	 iW/MR1UB8Kq8IrbmtyMf8vXmgUuGSlGQQlFXckaso730zI/y7/+CrRuNERdDcyYVRYA==
+	t=1796663907;
+	b=e3kLzZPdPYcBIeZvz70br/TemtDuR4umjB1WjfVey3o54r/Kj9NZgZqyfiQCa7/l5RHj
+	 ruv/J4ZbWkckc+rE1z1sethWJ3Wg/Lixr2llORtx8hIfhobzb4xnbMjwY5m8imWgtKovL
+	 oKKJgxX9Cep5XkcKFqvrOUPGiQGUp83iBZhbOjzzst26smGDn4dZ4swtQNIwbxoJEIePv
+	 zJtB98c7QwOJkp37MZyHJIaLQeRpq8787S5AFe0On21WWVxqPT279tZEV6jRbgkshi47G
+	 38EG86Lfz3KGU6OvadCZcH+iDIg8zMyc8QjTx0BVnlrXVyxN0wmo7sxS1dqv/ytOeqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662398;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663907;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=1Hq1a44NOMvJJ8mmAm5HmTJZLROkfct3LrKLCLPuUks=;
-	b=Gmmcdoyg6L6WvK4HqeXDrIfY7XAlZkuHAdW0vuTZ0Wq3g8/8+GKOKXG75IS4OmzUyh0D
-	 ZeOOrYGpUQZCVkaKrIV4X1CcU17Pp9gua59hQEnRBxilzZHMBhC9OW0WrDdMQa0KG3crZ
-	 KEdQs6J8VVhURZY+pf8i7BRYOxZWnIbKjmg1Nvm28iGjbmrzENI25xbxR4HMuhhCI0c8V
-	 /ptNqlkCg7xfbFvLwN6PyrDQFhY0GMLo7gPuLxap/fhEmtJvwSZvOr47k62obBLXQDyG+
-	 cX20ZHfoBrJlxrxNeoFUISmIThpmykQ69AJ5UnRP2GoktAohKBlk7XJYdkkPJEaRsqQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=U3emBp6wPr+bmOBFlMlXagVY+yRfKnbG128e2JZDG1Y=;
+	b=t/Jj+/Yx0RIyMYl3HVc+IeWl9mIkpeGyfaDknV2LgCHXLlXx2e7FmbngL+sjje95r3+a
+	 dRw6JXOrdEWs8HkQWVRBIIysMWiiEx38ikBesmgJQQE9eb86jG8U4VcEC2hgHEzLpWOnN
+	 XN9NzAS3C+rozM1u8A8BL9yBHioQPq9A+VXG0O3zSWNnQmWQPWN1N1pybp/03n5vLEWUm
+	 Ek6BXdI4b9IgP7yy44bCARm42iwNeKsn6R51o6m1zRfYs8NrfZFPe1yLdi6hHNTDFUopZ
+	 H7UvwGx1zkFk/vIPOf8UJwF1HjDiRdE60qKRzr7hIw1m3Rzlv0J2DZzauOrSeHVJHxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=bx9boGUF;
-	arc=none smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pNJAA8Sg;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0D6C60A2619
-	for <linux-pm@vger.kernel.org>; Mon,  7 Dec 2026 16:53:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0D6C60A2619
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E72D606A31F
+	for <linux-pm@vger.kernel.org>; Mon,  7 Dec 2026 17:18:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E72D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=bx9boGUF
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b547d6c07bso4308515a12.1
-        for <linux-pm@vger.kernel.org>; Mon, 07 Dec 2026 08:53:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pNJAA8Sg
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e0aee413c2so699483b3a.2
+        for <linux-pm@vger.kernel.org>; Mon, 07 Dec 2026 09:18:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796662396; x=1797267196; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1Hq1a44NOMvJJ8mmAm5HmTJZLROkfct3LrKLCLPuUks=;
-        b=bx9boGUFBM1Xu3D513wBnkR+ND+gRNH56+zVQNe8+LA6CyBCz13I7yVVs53q80dQZt
-         OmRQVFXnjYTFa54GAM8BTbQwvv17f77zlHvJ3yDHEwliI57IFhcFXSPhPFX1YLfcHQiE
-         WWycjUW9AgvPUd1BIxzoKbHt0msGsGzHyzzQekx5Y6TO0YKIGK0cNq5FdrwZxKoIycfl
-         MaZ7v8NMAvJ5X/lO9b3REn9USQwOKCEPqe3gTRIKhOp2gRfCYAqf+1qZHMxOz+1EbDvp
-         6KKeF3mdUxghfVlP++STqp17zuUCR8yIc2w2Lz59HSI/3IUr4pbEwr0xuUHazTgVI/us
-         g4/g==
+        d=gmail.com; s=20260707; t=1796663906; x=1797268706; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=U3emBp6wPr+bmOBFlMlXagVY+yRfKnbG128e2JZDG1Y=;
+        b=pNJAA8SgxDvKb9FJE9K7dWHxudfpqp9d2hhiocNA3NGDjxY9Xe/A8h8k4B8Kn53elh
+         h1c9WYJPtW6vyr+25LBqfIY5qbAt2WJvJAknnQt38kB8H1UnpY1NaeRiWfjyKCuruM1F
+         NUvPekQ+qP9ewqg36v7+ROiPR4h0MoaPGeV+cxPkX/j6Fi4qY8uEzuQ9+Sg3oDk40t6m
+         lkrkISNuYAR8vq5yaL9GJfduBRcP5O/VhoWDA32T0BqZupOSfdS/nk3GdYXl6fMQhTUF
+         EqNgIMBOVR/sFCfX5nTSh0Qkjc4OprDJcy+DXHzFi+jQJGoDof5gNzLfi0WHWdhvKM0T
+         pMAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796662396; x=1797267196;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1Hq1a44NOMvJJ8mmAm5HmTJZLROkfct3LrKLCLPuUks=;
-        b=oV9yKnuvM5I4kv4atGsp/6OwVgvSUe4sgqXjX7dSLE9wlIGkcy98HCAde9GO8sh9S1
-         VHcvwL4ehZ5mds0gedZ9O5/L1ateiZhEcdIXIqdaBK3Zhr6rbkfMZx0A75RsLL+Gay28
-         bc4hd73kaxlevXX8pQju5VCT0qesDvaHS9ghcCz1834Dv8JhdcTOZ6KxugEsxI565ZBF
-         eTXrQ87/PQ83gE3vnrUXRwBMzb5LYFhtfScSs3nqgJN0mA3JGvJ554HDLockFPL183oq
-         GJmtDMuQEQMf87E2hmwaxF1aQO7C1bpKe5DCd/5OViyoWRfkARQSWeAZXHTkP+EcDhrJ
-         VzFQ==
-X-Forwarded-Encrypted: i=1; AL+hErEqsgHuqJvG1ADqLZ4Rq6jNxzxGdMKkTevD/H56MKDO28LzfqstFI9Hjs9Oou3b+pUUPoSg8Z8zjQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHuhN79Y4/mK0qFwKB3axoLREpEblqPSpRaW4TwcYrUEqaUTrXE
-	0/WM/5gXNWRn7ZXMcIHDH+HAnB+4huJjimqcupFKMNj8KARE4hW3rqFZjfZNGFL9lr0=
-X-Gm-Gg: AZFdTZdQBBPly0Ndp7dp8A4mae+DyTVvNyq1lqJYSAJjIfavuw2inZQs0HP/MbC1JYh
-	xnWbVitWof0nr5kSD7HACz3uFa3z9Yg+8cMm+TDPozGpS7Yw1RCdPSVBURuf5DqiUKeqgg6ltG2
-	vJYYUO4NXmzf7gF7XjnW76z1yISBheaHn/vsnJuLvn/9m5y6EjeK64o3zvTNVljxzqJyyYzaC3V
-	jzTnY2baPrX4mcef3KU4bnG0AmDN7MXpv86SjJz78RhYeMv6JBYD/WkMVAXEUTod0bvjVbo/DH4
-	3h/X+Y85jGghX43zFN5RaITgGUwezXpbhsDA6piQKzB9dRG7JL4QeUYCEscXu1sSGeUBLNJn/pL
-	MYgNTHwLcsewMCcFdP1+lkivRsnNqsXcXzbWO2BPFDsWgwdYg3fIrFLH5+S12E92K0VJtmeSTtB
-	zBVa5ZlHYoPx0vzJ5tHg1TIk5QJFr7VNg0/SCG26U89kdEB51Y2prlR0NYUr2y2T17uHE9HiGYd
-	n7NxJXCLXWpoW4P7aH3nZeXDefHn4ZDZ7rpKCfMlMuLXpO283vbw5tBc90oKc/JXxmMvSblJsvs
-	lmh4/BdtW7JdJGm3FJHSd3naQ6gJ0fDhHk/CIlvtLBsK4lz03K5KEMa9JCOg6l+S5ypkp4f8WL1
-	dz8R2ULOrbjTBw4F0mA==
-X-Received: by 2002:a05:6402:4515:b0:6b6:f5b0:88b3 with SMTP id 4fb4d7f45d1cf-6bcc04e3f0amr6369682a12.3.1796662396411;
-        Mon, 07 Dec 2026 08:53:16 -0800 (PST)
-Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbc00ed87sm3419771a12.34.2026.12.07.08.53.15
+        d=1e100.net; s=20260707; t=1796663906; x=1797268706;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=U3emBp6wPr+bmOBFlMlXagVY+yRfKnbG128e2JZDG1Y=;
+        b=JWAT/PCdPhDEFZXDqAZvPh7qM5G38SwOmI8sbpn9YVY5VBxZPQYRElKdUBFW8LO/3m
+         W7Kep7ES9cKRA29RyMmLULmVWIeuy4nAwZ/+VCk7BatKDk8mp/WnF+piDcd4Xwe8ZrfY
+         J71BUNE5OzqHCyoS6IRvhIC8YwBZJb8MOBu6InnkhhhXOgx6qHoH82oYPZO3omy8BzWt
+         fRHXei7ngV8BKwQ1VKUPO+eS4R/pTKd+mqQFsIxRuWjeLIy0rrymtNJymYS/BNsqXbcx
+         Of2HnbeiVCG+LE1/3QAqzFbPpDkfkLJjiImfXNCuCSQi2/PA8gVtehDlrU9EbK8dqbWp
+         ZwYg==
+X-Gm-Message-State: APuU4Z+lJU+kNlfP8E7Rm78a/KANk3UJCkb9yC8V4411jHL8rfhtVpef
+	5D62CldHpmTEucenMlaQ/6XIuGxmtbOgXu/JMx3jbSt7ydN6GH6SoitPAdG8yAc1
+X-Gm-Gg: AZFdTZeYfzgybCh3YmiAC8VtZ4mKU7kwjmmiCwCP2whfjx1f4LIl84wj5P+96V03h7u
+	xV7OSsQT1Jph7BnHRystokIIAWeU7YG44lN0sP6rjfrtmAbccvmH0Ic7XOr+eAncgjsmI4s4XNC
+	Fwn9MLasKzSY2M0JOCQpGyMyBd0YTT2zGmN/4VjbA+aYjA1BMGR8KUStp0tYFaF9gKSo9NBJ6gW
+	BKGQu36F5xKj0VyE6cY/ka6wW6INIwKSpwcZzQWJhngrFlcDyrpujATpqgJQ1Yxb174X+gkCkv+
+	OZSB7ikgNl9q2KCtbHX00EKl0m/Uw6yKan9lvegPt60Cq3UBT+FUzQjykQHlwwE5PvkhgK5HXWo
+	GtEC2cL1YnIwWMKv05Yznrn8nzkokNGRfH/SFnGp6JkjaGm2g9YKvveljtWp6D76lS+ujFaffUl
+	qcvffA+JODGZPljqnPH/CgB7MoBryByqfc/N6GZ2NVFWtE24XNZ++rIK3Squke6WAJzdAV5Ke1z
+	vbKzH1n2e4IUW29afeNsE8pYvD2WkeAyeHlfKdNrqtaxKPGmL6yfrRYHAu9L4OkT6Si7aKC3q+B
+	w+jTKPZo2GUAPj147BZJo+ZUY1vuEvUJ2izOLfBz8JsVvNs6k6YQq58ZZhAqSezZsfSj124tGvI
+	ColMQID3nJUayum9x1ULsEzzG3gC3zbKcg1KUytsscJs=
+X-Received: by 2002:a05:6a00:929d:b0:8e1:c350:dc87 with SMTP id d2e1a72fcca58-8e1c350ded5mr3532559b3a.55.1796663905730;
+        Mon, 07 Dec 2026 09:18:25 -0800 (PST)
+Received: from NV-9MNJ414.nvidia.com (2001-b011-2005-592e-19d3-d0b1-8e30-d4e5.dynamic-ip6.hinet.net. [2001:b011:2005:592e:19d3:d0b1:8e30:d4e5])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de128c407asm6326554b3a.30.2026.12.07.09.18.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:53:16 -0800 (PST)
-From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Mon, 07 Dec 2026 16:53:07 +0000
-Subject: [PATCH v3 7/7] thermal/drivers/samsung: acpm-tmu: add .get_trend()
+        Mon, 07 Dec 2026 09:18:25 -0800 (PST)
+From: Yiwei Lin <s921975628@gmail.com>
+To: Vinod Koul <vkoul@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>
+Cc: linux-pm@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	dmaengine@vger.kernel.org
+Subject: [PATCH] dmaengine: qcom: bam_dma: Fix runtime PM usage counter leak
+Date: Tue,  8 Dec 2026 01:17:40 +0800
+Message-Id: <20261207171741.58862-1-s921975628@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -92,126 +95,70 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261207-b4-acpm-tmu-irq-storm-v3-7-cf7a288d17cb@linaro.org>
-References: <20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org>
-In-Reply-To: <20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org>
-To: Tudor Ambarus <tudor.ambarus@linaro.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, 
- Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Alexey Klimov <alexey.klimov@linaro.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Christian Loehle <christian.loehle@arm.com>, 
- linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-X-Mailer: b4 0.14.3
 
-While a passive trip of a CPU zone is crossed, the falling comparator
-is parked and the thermal core only samples the zone at its passive
-polling period and when the zone reaches high. Because cluster
-temperatures swing by 15 K or more within 15 ms (heating under load or
-hardware-throttling at the hot trip), the core's two-sample trend lags
-the zone and step_wise lets the big cluster run into the hot trip,
-where the hardware throttles it.
+pm_runtime_get_sync() increments the usage counter even when it fails,
+and the error path here does not drop it. Use pm_runtime_resume_and_get()
+instead, which leaves the counter unchanged on failure.
 
-Add .get_trend() to report rising at or above the trip and dropping
-below it, caching the last .get_temp() reading under tz->lock.
-
-Pixel 6, non-debug kernel, 250 ms polling, one boot, 2 to 3 runs per
-cell, measured without
-"thermal/drivers/samsung: acpm-tmu: honour low if unpolled". That patch
-never arms the falling comparator with the trips used here, so it does
-not change these runs. Columns are TMU interrupts, peak temperature of
-the big cluster zone and the throughput of a busy loop on the two
-Cortex-X1 cores in million iterations per second.
-
-Both Cortex-X1 cores loaded for 8 s:
-
-          step_wise                    power_allocator
-  before  85-232 101-102 °C 0.87-1.10  28 82-83 °C 0.50-0.51
-  after   4-6    98-100 °C  1.03-1.06  28 83-85 °C 0.46-0.49
-
-All eight cores loaded for 60 s under step_wise:
-
-  before  3700-4450 104-105 °C 0.64-0.66
-  after   9-95      100-101 °C 0.72-0.77
-
-"arm64: dts: exynos: gs101: tune CPU thermal zones" tunes DT polling and
-sustainable-power for power_allocator.
-
-Signed-off-by: André Draszik <andre.draszik@linaro.org>
+Signed-off-by: Yiwei Lin <s921975628@gmail.com>
 ---
- drivers/thermal/samsung/acpm-tmu.c | 25 ++++++++++++++++++++++++-
- 1 file changed, 24 insertions(+), 1 deletion(-)
+Found with a Coccinelle script that checks runtime PM get/put balance on
+error paths. The patch was prepared with the help of an AI coding
+assistant (Claude).
 
-diff --git a/drivers/thermal/samsung/acpm-tmu.c b/drivers/thermal/samsung/acpm-tmu.c
-index 6331bec60b43..c6dd81d529cb 100644
---- a/drivers/thermal/samsung/acpm-tmu.c
-+++ b/drivers/thermal/samsung/acpm-tmu.c
-@@ -80,9 +80,10 @@ struct acpm_tmu_sensor {
- 	enum thermal_device_mode mode;
- 	bool enabled;
- 	int fall_low; /* -INT_MAX while FALL[0] is parked */
--	/* Last requested window, protected by the thermal zone lock */
-+	/* Protected by the thermal zone lock */
- 	int low;
- 	int high;
-+	int temp;
- };
+ drivers/dma/qcom/bam_dma.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
+index e62e411dc8f8b..20fa16dfe76f0 100644
+--- a/drivers/dma/qcom/bam_dma.c
++++ b/drivers/dma/qcom/bam_dma.c
+@@ -602,7 +602,7 @@ static void bam_free_chan(struct dma_chan *chan)
+ 	u32 val;
+ 	int ret;
  
- struct acpm_tmu_priv {
-@@ -235,6 +236,26 @@ static int acpm_tmu_get_temp(struct thermal_zone_device *tz, int *temp)
+-	ret = pm_runtime_get_sync(bdev->dev);
++	ret = pm_runtime_resume_and_get(bdev->dev);
+ 	if (ret < 0)
+ 		return;
+ 
+@@ -795,7 +795,7 @@ static int bam_pause(struct dma_chan *chan)
+ 	struct bam_device *bdev = bchan->bdev;
+ 	int ret;
+ 
+-	ret = pm_runtime_get_sync(bdev->dev);
++	ret = pm_runtime_resume_and_get(bdev->dev);
+ 	if (ret < 0)
  		return ret;
  
- 	*temp = acpm_temp * MILLIDEGREE_PER_DEGREE;
-+	sensor->temp = *temp;
-+
-+	return 0;
-+}
-+
-+static int acpm_tmu_get_trend(struct thermal_zone_device *tz,
-+			      const struct thermal_trip *trip,
-+			      enum thermal_trend *trend)
-+{
-+	struct acpm_tmu_sensor *sensor = thermal_zone_device_priv(tz);
-+
-+	if (sensor->temp == THERMAL_TEMP_INVALID)
-+		return -EINVAL;
-+
-+	/*
-+	 * Cluster temperatures swing faster than polling can track, so a
-+	 * two-sample delta is unreliable.
-+	 */
-+	*trend = sensor->temp >= trip->temperature ? THERMAL_TREND_RAISING :
-+						      THERMAL_TREND_DROPPING;
+@@ -820,7 +820,7 @@ static int bam_resume(struct dma_chan *chan)
+ 	struct bam_device *bdev = bchan->bdev;
+ 	int ret;
  
- 	return 0;
- }
-@@ -444,6 +465,7 @@ static int acpm_tmu_change_mode(struct thermal_zone_device *tz,
- static const struct thermal_zone_device_ops acpm_tmu_sensor_ops = {
- 	.change_mode = acpm_tmu_change_mode,
- 	.get_temp = acpm_tmu_get_temp,
-+	.get_trend = acpm_tmu_get_trend,
- 	.set_trips = acpm_tmu_set_trips,
- 	.set_trip_temp = acpm_tmu_set_trip_temp,
- };
-@@ -624,6 +646,7 @@ static int acpm_tmu_probe(struct platform_device *pdev)
- 		sensor->fall_low = -INT_MAX;
- 		sensor->low = -INT_MAX;
- 		sensor->high = INT_MAX;
-+		sensor->temp = THERMAL_TEMP_INVALID;
+-	ret = pm_runtime_get_sync(bdev->dev);
++	ret = pm_runtime_resume_and_get(bdev->dev);
+ 	if (ret < 0)
+ 		return ret;
  
- 		tzd = devm_thermal_of_zone_register(dev, i, sensor,
- 						    &acpm_tmu_sensor_ops);
-
+@@ -926,7 +926,7 @@ static irqreturn_t bam_dma_irq(int irq, void *data)
+ 	if (srcs & P_IRQ)
+ 		tasklet_schedule(&bdev->task);
+ 
+-	ret = pm_runtime_get_sync(bdev->dev);
++	ret = pm_runtime_resume_and_get(bdev->dev);
+ 	if (ret < 0)
+ 		return IRQ_NONE;
+ 
+@@ -1042,7 +1042,7 @@ static void bam_start_dma(struct bam_chan *bchan)
+ 	if (!vd)
+ 		return;
+ 
+-	ret = pm_runtime_get_sync(bdev->dev);
++	ret = pm_runtime_resume_and_get(bdev->dev);
+ 	if (ret < 0)
+ 		return;
+ 
 -- 
-2.56.1.915.g69d5ec7298-goog
+2.34.1
 
