@@ -1,67 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796656976;
-	b=UG86zVaPqGk0Cw98bpudfYkDoCpeJWsFEjw/y7ADF4pQJ3qlMzq6rUfq5i5pk8cVVVPY
-	 47pQSbfc4pevmju7RnxLzip++GssO/e2UHy0L/p5Ee3IOa84lDEkhwRbKm7jjwUXNA7rM
-	 dAQOO8zNJAs0X0Elso1NlSlj1AaRAASxooBB3oS9MzsqSTSRqZz2L6AnZRXYvj8PKhiY1
-	 Z10QlVuQdro/0Ez/2rj+rQcskpauVzdO+P3+EzJvcxF6YnnfimGiWdgA5etMzr3NHsHcQ
-	 7eDhDIyjDLyDfmKqEOEDYT5hNHPm3QwN4MZ6Ff/N/5RQ46A3/+eLRk710615gNukTBA==
+	t=1796657394;
+	b=uXdCrZ6LwvIBpdPHagxWuXAVOu/CiW0mQR6NqEbiVYsLpgBdmo5Vq3OPUvI87hgikJyM
+	 iimzt2WzOjFv3WN6As6IFZbj/5k7RyLT0pWuB6AN+jOfhhM96zy0zl9I8rp8KNyPJFiNK
+	 nOvxBhpAH7g0jiz5r4L6Qn28ZtNn4hvyMc9m4w5Ji9gQZhr3aOo9IwP7k2o0nUWvVsAOF
+	 jBT/xJnGl3kgyjAJPEvOYVEDAjQE6b2DCT8wzqP7PDECjaustq/WSjyEaazMbAFYr+fcW
+	 7jjxrIxB3nneUZ4FQOU4lPZB5ohaPsVsi7p48Fq01ePiuJ2rzEdUwTw350PNALv/07Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796656976;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657394;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7SAMB7wiFK/atdS7m+cpRNeXki1DH1ECosyFdSPwmJg=;
-	b=fn8Pu7RZu0mLf7du4bIs2hCEsOkavpjyZs/sPveR5UliLMai3SNDw9OAvQvFIL3FHURn
-	 9orcxHho0NHtzVSkp8ddYPYa/QlqRqEld2685OuF4arVYHxIUzsTrsV3v4kjtCTOYTZ8l
-	 tC19uJsuLZwY70VcntMXECGNrKNvstRmVFWQZUmduRwHZsj1Con7HvkLL/ltJTrUrKC4d
-	 k+sgqcUomxTzjjTwue20wI+VJteFAHHUHh3qD4vyV97wSM0IITx/+7F6W8Ah/kbZa954j
-	 5I9o9WmLvGvcnsZre0FiTu4uNS/2gyTi7ZeRD8YRu3bOWu/ClpGsYEL/ydJD/Myl0mA==
+	bh=c9kLIZtmvmiTyavCdRf6JCV2O29t+AvgVN7aQKOz2tg=;
+	b=XxeKanKY+JMnWeb8An8MlVcG/Ib7t40IxFB64Xfa57gJbxGBS0dxPMIh77hE9UaXdpnz
+	 KU2QDw3fgKFK8KVao8an8seKq6WAX3LMtbNd9B2KWOGTOwI3GltopBhfqcar50+N594ao
+	 xPQGeaIzlV6tQKekGd2z6W7ubv9xpM9h0GTBT4pkb8pbherwpFkW69seOHxaoqvoniZV5
+	 FQ/kXRjIqcaQZvKKduhJhh6RuOFMNyqIk7mJwTV5P/sy7hpmlj6hvjznhmdLibER4DoRK
+	 zjD6kMQlq9VwAY8XTEhKctljJFnp4d4XPhlsyu40yxw9he+nkrmcjjQ9e6f3kLXIBZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGTEnfNC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGOq8gwX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42188606A685;
-	Mon,  7 Dec 2026 15:22:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EEB6606A333;
+	Mon,  7 Dec 2026 15:29:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGTEnfNC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A234D1F00A2E;
-	Mon,  7 Dec 2026 15:22:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGOq8gwX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 323121F00A10;
+	Mon,  7 Dec 2026 15:29:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796656975;
-	bh=7SAMB7wiFK/atdS7m+cpRNeXki1DH1ECosyFdSPwmJg=;
+	s=k20260515; t=1796657394;
+	bh=c9kLIZtmvmiTyavCdRf6JCV2O29t+AvgVN7aQKOz2tg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cGTEnfNCLFzYk0lYfr+i9rZlOALHElujPLo1Nq4gViCWU0kUONqK6Bp3vD/nud1Kd
-	 hPKP6ZxP8TKlk0LWiuW/ZaWsASL44PSw6F0bRT8jhMrbEogPB6m5lE3Fo/6OQmX8rM
-	 Iyhio3pUaT0duYdJH8qyojaQ73l9lHnXZbat2DTD0+NDdaTjNk0rQuFp7JOCfwWk11
-	 tVymEBxiF3ExwOMn/XfOhMn2AFqi8+FF6uwmi3NJ4/aXm1NpqJX6D4t+qBKAgEorWk
-	 mnNjPHWeXfxIkYkKBRtr+8/nQeoJvck2nAkQoDyBMT7SR6XfnxNQ7HQ1LkFWfkOhn3
-	 0woedi9eGCOtQ==
-Date: Mon, 7 Dec 2026 09:22:53 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Brian Norris <briannorris@chromium.org>
-Cc: linux-pm@vger.kernel.org, Peter Griffin <peter.griffin@linaro.org>,
-	Jakub =?utf-8?B?R8WCb3dhY2tp?= <jglow@google.com>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-clk@vger.kernel.org,
-	google-soc@lists.linux.dev, Brian Masney <bmasney+clk@redhat.com>,
-	linux-kernel@vger.kernel.org,
-	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
-	Mariano Marciello <mmarciello@google.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
+	b=KGOq8gwXx8IHxcROGH+qBK0x6fLS5x2uFtbmGtRoBslhTnQxYk+7n8ln9EybGwLfG
+	 yWn7SXKUg4F2EXwWJm1Hgz6UYW23eD/CI3btkRArqbHscj+dPaNNKPXHSYgMCHyKnG
+	 CdDgvzRtpJLEIE2ys6jZl3XsT0v84e2A+bnhWrEhkK3Q6raFEb4S68INIGJWplmJye
+	 V1QiagptXS2CAkkz+DrgKPfYMoIQrNGmDlgo3s3dLtA/G2QeGCArVIINAUuqyOHDA6
+	 3ksKB7/Esr8AHM1GDKAMORR6x3c7/tJShb4sxk6sIdlLzF6L52mYIb9Tdcbii6mPM/
+	 vy+X/aOSJ13oQ==
+Date: Mon, 7 Dec 2026 09:29:49 -0600
+From: Rob Herring <robh@kernel.org>
+To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	Douglas Anderson <dianders@chromium.org>,
-	Radu Rendec <radu@rendec.net>, devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 1/9] dt-bindings: power: google: Add Google Tensor CPM
-Message-ID: <179665697343.20393.2474874551668736529.robh@kernel.org>
-References: <20261125000349.3385325-1-briannorris@chromium.org>
- <20261124160343.v2.1.Ib692ddd35c1dbea1757d9b1db6c1c7e938fc4ea6@changeid>
+	Conor Dooley <conor+dt@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	linux-pci@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 1/4] thermal/of: Add thermal_zone_get_zone_by_node() API
+Message-ID: <20261207152949.GA27187-robh@kernel.org>
+References: <20261125-glymur-thermal-fix-v1-0-b93a9feae156@oss.qualcomm.com>
+ <20261125-glymur-thermal-fix-v1-1-b93a9feae156@oss.qualcomm.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -73,85 +71,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261124160343.v2.1.Ib692ddd35c1dbea1757d9b1db6c1c7e938fc4ea6@changeid>
+In-Reply-To: <20261125-glymur-thermal-fix-v1-1-b93a9feae156@oss.qualcomm.com>
 
-
-On Tue, 24 Nov 2026 16:03:35 -0800, Brian Norris wrote:
-> The Central Power Manager (CPM) is a co-processor on the Google Tensor
-> SoCs, as used on Pixel phones. CPM supports power-management and a
-> number of other features.
+On Wed, Nov 25, 2026 at 11:17:41AM +0100, Manivannan Sadhasivam wrote:
+> Add an API to allow the drivers to get a registered thermal zone from OF
+> node.
 > 
-> The Application Processor communicates with CPM over a pair of mailbox
-> channels. CPM provides clock, power-domain, reset, and interrupt
-> services.
-> 
-> Notable features of this binding:
-> 
->  * Resets and interrupts have a naive mapping to their underlying
->    resource on the remote (firmware) end, so they directly utilize the
->    firmware indexing (LPCM ID + reset ID, #reset-cells = <2>; and
->    interrupt ID, #interrupt-cells = <1>)
-> 
->  * Clocks and power domains also map relatively directly to CPM firmware
->    IDs (LPCM ID and object ID), but they have a more complicated
->    hierarchy, non-uniform characteristics, and even covering multiple
->    service protocols (especially for power-domains). So these use a
->    1-cell identifier, leaving software to perform the DT-to-firmware
->    mapping.
-> 
-> Notably, CPM manages other services that are not yet included in this
-> binding -- some attached PMICs, an RTC, and more. For simplicity, we
-> don't try to describe and support all features all at once.
-> 
-> Because it may be useful both for reviewers familiar with the downstream
-> Linux support for these devices, or for future developers looking at
-> adapting/improving/adding further features later on, it's worth noting
-> some major deviations from downstream bindings:
-> 
->  * CPM does not sit on the soc bus, and does not have any IO/reg region
->    of its own. The downstream bindings included some not-quite-related
->    hardware resources in the same "device", to aid doing some similar
->    things in the same driver. For instance, some power domains
->    (specifically, the GPU) are not managed by CPM, and instead are left
->    for direct-register-access. Such a domain should be described
->    separately, and not within the CPM node.
-> 
->  * Downstream bindings tended to describe every CPM-using service as its
->    own node, with a (fake) mailbox-phandle back to the CPM node. We try
->    as much as possible here to avoid separate nodes if we can help it.
->    And see the next point:
-> 
->  * Downstream bindings tended to describe every individual clock, reset,
->    and power-domain as their own sub-node, with various
->    software-describing properties as part of each node. These properties
->    are inherent to the SoC, however, so we avoid sub-nodes and instead
->    just provide appropriate #{clock,power-domain,reset}-cells, and leave
->    the per-{power-domain,clock} properties to the driver.
-> 
-> Signed-off-by: Brian Norris <briannorris@chromium.org>
+> Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 > ---
+>  drivers/thermal/thermal_of.c | 21 +++++++++++++++++++++
+>  include/linux/thermal.h      |  8 ++++++++
+>  2 files changed, 29 insertions(+)
 > 
-> Changes in v2:
->  * Move bindings to power/, not soc/
->  * Make binding prefix/suffix pattern consistent (no LGA_*; put type
->    first (CLK_*, PD_*))
->  * Consistent naming for dt-bindings headers
->  * Drop unneeded IRQ number dt-binding header (these were simply naming
->    documentation, at best; I inline these into the DTS instead)
->  * Drop unneeded reset number dt-binding header (these were simply
->    naming documentation; I move the macro definitions directly into the
->    dts/ folder instead)
->  * List properties in alphabetical order
->  * Flatten clock IDs to 1 cell
-> 
->  .../bindings/power/google,lga-cpm.yaml        |  68 +++++++
->  include/dt-bindings/clock/google,lga-cpm.h    | 173 ++++++++++++++++++
->  include/dt-bindings/power/google,lga-cpm.h    |  79 ++++++++
->  3 files changed, 320 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/power/google,lga-cpm.yaml
->  create mode 100644 include/dt-bindings/clock/google,lga-cpm.h
->  create mode 100644 include/dt-bindings/power/google,lga-cpm.h
-> 
+> diff --git a/drivers/thermal/thermal_of.c b/drivers/thermal/thermal_of.c
+> index 9e96fb1b033e..e38f67c19c8e 100644
+> --- a/drivers/thermal/thermal_of.c
+> +++ b/drivers/thermal/thermal_of.c
+> @@ -530,6 +530,27 @@ void devm_thermal_of_zone_unregister(struct device *dev, struct thermal_zone_dev
+>  }
+>  EXPORT_SYMBOL_GPL(devm_thermal_of_zone_unregister);
+>  
+> +/**
+> + * thermal_zone_get_zone_by_node() - get a registered zone from its OF node
+> + * @np: device tree node of the thermal zone
+> + *
+> + * Thermal zones described in the device tree are registered using the name
+> + * of their device tree node, so resolve @np to its registered thermal zone
+> + * by that name.
+> + *
+> + * Return: a valid thermal zone on success, an ERR_PTR otherwise (-EINVAL for
+> + * an invalid argument, -ENODEV if no zone matches @np and -EEXIST if the name
+> + * is not unique).
+> + */
+> +struct thermal_zone_device *thermal_zone_get_zone_by_node(struct device_node *np)
+> +{
+> +	if (!np)
+> +		return ERR_PTR(-EINVAL);
+> +
+> +	return thermal_zone_get_zone_by_name(np->name);
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Don't use the name pointer directly. I want to get rid of it (we store 
+name with and without the unit-address currently).
 
+Rob
