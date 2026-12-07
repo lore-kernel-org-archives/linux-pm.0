@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796673455;
-	b=jXXuqgLQD6JOg86s6COsYLZJX9lJJUnyn3oRJXB0HMJ7jBq3Zt1IxHGoi83ZFq2vfGff
-	 SitGkmJd1GTO5Mb1ZqnUwlHzWxIbTuyPSQAHQ9NkC8dfsbygPVHIp2tLohJImt2Kce6Fj
-	 4M+khpjKLxZN3shL9CGZdun8j4FnX43v02vVyFsQOjQi7i98bUzpSh3YtXaWTBM5iHWV9
-	 NrQiMvG9l55W0cyHq4CKVbR78ydXfHlRK2SUsitkLlXQ4Idife6qngcOZSGXwKOaTvVe6
-	 no3DHrDS25XUsvQWCeFcj19r2C/SilR5RnFzQNULQCrhDqd9zAL2cjVN3jlL6kb/v0Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796673455;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Y+3S5vgyZi/LQwUX5Oubz+Fb77cTAd7cidBNP3L6a0c=;
-	b=5K2pRQjB43Ca1QIGiVthHPCutNhQuDD8VjZcv0jEo8gifyz25Z3C1zgx5zwJrBrAQg+9
-	 ZKU4XNCoPI4Ew4oD92l4nabWN4tHLVAd54hnsj1CJ8O0LhtdpLF1pO+zLtG3Io2k+nsMI
-	 TY3qQ4iNNlcMY5Ej52YI7aa23ilDjHI9OJnwNjzBfdibD0hYyhmMP85VsYrauYvQbI7qA
-	 rQaU2JezmPv30dXQdZKLjfkBBPuSaVsYMGbHoQLFjY0UnK3lYNhwb/vLvU0IoJfYm5Rk3
-	 g4/8yTHrYNAyv86Bs6iCLUqMraKbLYgcbzd/YDl0uLrxtz3R05Uu/JaMWDim0V3Zxvw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzkR91yk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796674232;
+	b=hUoGNUVRCcGzQ9gBC6U8ZDLGtNxUwHJh65je9VIYxP54gP/fSW6BZSJb7VFgZfdYtQd6
+	 bYkGdSag83tUPBm6QZUUvgZLZsnJleXkigGyLPoBkcKTmZUHA91emRA/pHpbleXErfcBX
+	 NYMi2jUPtN4XwAUw17qmDZsqXfNowewPTHmo2jOiaK2gqbnXVKoDi7S9nY5MwtnWpPObN
+	 e4rLvfpmFw7B0h1knbCBcaQACoZOoUnnJJRuEZ3MeOW+XoechxQqI2gOWqrx2qmZa983i
+	 hwDBNFYnAidGR2NABsGq9zwkzupvxunvwk4miARN1tq7j5yeE9ekR/CFTduxmPSP2lQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796674232;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=WPszm8oTgjjurOjvzpQrouZRMobJ4hXy/DpbBgknRfs=;
+	b=1CDVZEXGqF0ax4YH7ywmAv7BuI3kZLcwJZMmzVbLDGlIWArOBBnhcLEZBTImGkIT0aWs
+	 3t9WR0PfF1G/FvJPSFBjMSG9vzktZ7kZAdNDbsZWLtn/Y4+tiQpL2ipfopxLXmTZZ1xvH
+	 AwkEGx08RUcUCIXwty1Gw4PwnWaBWg9rKGpMJCCOj+OMiLOUFlEtXbD9dRKvvGtw35sgK
+	 tNJIuX6Eg4qju6g7UW8tYePNDW2ybF914moZF725eQcN93WvMHLNa8B2Xy1jGlZoAhz1e
+	 uo8D5E2mspGxMfX4HTBc9tK5W+b17fUGhGNbNcxxeYiOgNCn7DVcawtE4VqW/ItXlrw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cWxB91K1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 274A2606A335;
-	Mon,  7 Dec 2026 19:57:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 218AD606A31D
+	for <linux-pm@vger.kernel.org>; Mon,  7 Dec 2026 20:10:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 218AD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzkR91yk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C42D1F0093B;
-	Mon,  7 Dec 2026 19:57:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796673454;
-	bh=Y+3S5vgyZi/LQwUX5Oubz+Fb77cTAd7cidBNP3L6a0c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bzkR91ykSAJsbnBl4KqumaiXfWYVGSrR/TjTJ9ezQ3/5oXmxe4hpvsI/owA/THDBf
-	 VNyZT6ciG1g3XMj1u4iY3VH8scstXflKJvMgRCThYG5TLCdDzV0FX+QK/jIHDh7ZNX
-	 BP5GSbddhmzxDhs9ZsF34ao1Zhg8rJWwWFnUhkaSvU6D3gzNqfO8j2icnwvYW4dy37
-	 2hyiNEgxFGJpr3pRVYT9f/Q/zXta4cr2hywKv31TKGtUk0nHraxeWwILyEqkCqfMSl
-	 g8xsXCBxijWOdSijbsBRSWl9jZSTcgTOvBkrcR6Dhs7SWLgNhvWLEXVa+0GJVwW0xa
-	 E3opD4Z05Shww==
-Date: Mon, 7 Dec 2026 19:57:31 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Alexey Charkov <alchark@flipper.net>
-Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] dt-bindings: power: supply: battery: Add a
- charging temperature range
-Message-ID: <20261207-remake-retold-4851a17e16bd@spud>
-References: <20261207-battery-charge-temp-range-v2-0-63894c48af54@flipper.net>
- <20261207-battery-charge-temp-range-v2-1-63894c48af54@flipper.net>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cWxB91K1
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c553eed3da8so248551366b.1
+        for <linux-pm@vger.kernel.org>; Mon, 07 Dec 2026 12:10:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796674230; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hia05PDPat4Heqro1AyeTKBVENB4bqPaxFR0lUEoo6wyFFgQxVgIn+t2rxma0Mcznm
+         DabBL7PxR/o3/AsvJhARbMrl8UPSHx3B0RdZom7gNrGS3w81jT3JCzm2m8YZLkkQlNFR
+         YnM9VYnmGttMdMHWmd+rffPkiG266qzF9cJFy5hDHeIJmpRdEg8CDJeuBLGTBJI8Vwqg
+         u0jiypGG0p5Vc6McAcVvCsP7DlDGWsHM92ZEU6kNdnrkUw9vVxHOOMbURT47Mn4pObMf
+         kyTPGi8WT+/0kVHLmf8d+d3qp3HTWvLXw8oxA21UeBE3SZWSRtcQWpYHx11/Wl+gYmH7
+         C4Pw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=WPszm8oTgjjurOjvzpQrouZRMobJ4hXy/DpbBgknRfs=;
+        fh=I72H9/MAgWqIMFud3/cP94+X5aS+2DXJ3upDiMaDQxY=;
+        b=ofC8uMYx2ifNwHx4/mAeqSsUsWopDyYmlOYw5Gpk/Q1loCVxMZcWovoqPD2f+7YD6y
+         SysMYsCqyo3W5uc2PXRSdHGzRgwf3kaspuqHzdHpy9pO4BAqsJuKNX53CPQBvaBYfGXw
+         Kst+FaBVtXNIh/lL4fLk3BZElf0saGVnn0cOuIGj2UYpYhz6vPGNzZ/UruF8pFQbk41b
+         vaVi8ZjPNY2FElLsk3aLbE9DGGcPngY3LO7RaRoCwKvLtRww5ndCAlbsc5xt7XcsRWRZ
+         Hl0fHx1t+91vPYaJfEnXb4Ms9VW0BDBfM9+TMEsqIKE/nXzT7ch4OjbdbPFZltzW9W1r
+         uVHw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796674230; x=1797279030; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WPszm8oTgjjurOjvzpQrouZRMobJ4hXy/DpbBgknRfs=;
+        b=cWxB91K1E7D5z2NebcK1MULy8AiPmcI7BeZ3yNvJIghKlC/37Bh87HWO1TB20wXGee
+         khrXaC+1OCN+iU9gUZvOxMiY4LwBsQL6vy2jk9ICkRy3PcFIdYyhyt/m+s5TEwTVV/8M
+         6CucdN0IDVLgvvG6I4rN2t1JumeYbVW+j4FqD/whRGmVuN0Ldq+VvzkqFtUv72ee9QOz
+         I3cqqIBWwZJ10b+rW1IsvzmBldoNCJ5wZiivgF9dCl6fi/fIgWoxZ/6rmvjLIF/rhgt8
+         X+Qu04Jak5q7cYv+NVLvqBtZHHogfE7CBl56f/zSk9T53e/zb/fxnTU9S0qKzDvjKQ7s
+         Sywg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796674230; x=1797279030;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WPszm8oTgjjurOjvzpQrouZRMobJ4hXy/DpbBgknRfs=;
+        b=P/WdtHweSV3vJlxSzg3qiSOlYf2gupfW/dVX5TI92bKLTr4Ib1b1SSosNJi13/v6PS
+         g7844eKVrbMWiUhNAqYkcQmgjITcAgBGbkYYGtruGMr9FRnVR94xpUQqqIAZOMLPkuYo
+         apRTDynYd8G9QFQ5VvXKZCQqo85VZtZ4O/Bd1qxFqWRz5SCKZX3HXPGa78xrhqo/JCZk
+         z26bayWvf9vieEOmFrlxvNiDGOJt/79obZrdC3zLiyUFgN8HfuEMe5udabyhx+MzpYR3
+         GrUfZExOBuuLkIbL4MY7kBPdkYYIDk9OBbasrbL72KeUa8o6dhRxS2QQL44ZcWHkDnEU
+         QdLw==
+X-Forwarded-Encrypted: i=1; AL+hErGTo3vfcIIOrenq19lkQBNppJZ8qbAvSPXU2V7SHocU4p1cM/PVmczXRwPuIf6t30QGRqXFbvA0AA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/fAZQaEdLkCCpe7LgyhPg1OKaQeYat4alf+ab9AIjphl5tw0Xv
+	5OAD8dOWiWGuPD5EM5kMzrCpviP1lufTKAEiGsLlx0mnuOLnlS9flzcCO8bABZ89CPHi3h0Q+mt
+	QNLVJlklIpm/iobZdkciPrSNYkzQWxUUEmWLTfeLo
+X-Gm-Gg: AZFdTZfZLA9rTPz3pmnJOTwuOu9SlQIxU3EypbRIWAT8XVCdRXqFxrZTQwwtMmyVeMW
+	MTOjRMxeoZTaFS/5l/+XXHgSsNNQLj2I3Dr1MSY7m01KXbUPk/HJ4hRdAZYFTh9FixF0e17bXsK
+	tYC9O8HdiUn3Sv0zlXX1/qS63SToaJ4h8nuMwmgA9+4SrKwfsDYvKQmr4FslNdpKrFfRsNVKNrU
+	D1yRg0EtB9GZMptPeCLV12u9yXQdyuIIYrxFEr3vtOt1AeNhTXAxvTHmwEmeomeb9wnnfXSTFI1
+	/xCkkzhwQWuRaDZ54MDiAWHK1/V3TGFmEp+jFZdpBAKsEdYTg6fm9muQ5NPnX9GQLnnWQ5xOBuM
+	0l/IHEXN2pOjb4PdLHUtANtdmJxbdwQxiOYxqWFM6XwFYjsvX3OMaenR2yzE4wdoYZ10c1Ps=
+X-Received: by 2002:a17:906:9f8a:b0:c4d:31cd:9dec with SMTP id
+ a640c23a62f3a-c526246ae20mr688588066b.30.1796674230056; Mon, 07 Dec 2026
+ 12:10:30 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -60,160 +104,62 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="sbUue8qqp9OzbOyw"
-Content-Disposition: inline
-In-Reply-To: <20261207-battery-charge-temp-range-v2-1-63894c48af54@flipper.net>
-
---sbUue8qqp9OzbOyw
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+References: <20261201061304.2825419-6-wusamuel@google.com> <87ik16kzg0.ffs@fw13>
+In-Reply-To: <87ik16kzg0.ffs@fw13>
+From: Samuel Wu <wusamuel@google.com>
+Date: Mon, 7 Dec 2026 12:10:18 -0800
+X-Gm-Features: Aa3M54orT2txbU7WUBMGNbmXSHHG17YWlwpnnukzsGoQRiMBO8fz5Fj3GUYSWGo
+Message-ID: <CAG2Kctrb0jgLONPzxjFtpE0O-dBtLTxh88oj8HXhLFC6gMeKqQ@mail.gmail.com>
+Subject: Re: [PATCH 0/4] alarmtimer: Reject suspend earlier when alarm is imminent
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: John Stultz <jstultz@google.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Miroslav Lichvar <mlichvar@redhat.com>, linux-pm@vger.kernel.org, rafael@kernel.org, 
+	kernel-team@android.com, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 07, 2026 at 01:24:45PM +0400, Alexey Charkov wrote:
-> Describe batteries rated for separate charging and discharging
-> temperature ranges, such as 0-45C for charging and -20-60C for
-> discharging, often with a reduced charge current near the ends of the
-> charging range: operating-range-celsius holds a single range, and
-> existing users read it both as the limit for any use of the battery and
-> as the limit for charging.
->=20
-> Add charge-range-celsius for the charging range, falling back to
-> operating-range-celsius when absent, and state that
-> operating-range-celsius covers discharging. Add the charge current and
-> voltage to use between alert-celsius and the charging range limits, to
-> describe a reduced charge rate near those limits and none beyond them.
->=20
-> A missing half of an alert charge current and voltage pair falls back to
-> the matching constant-charge-* setting. alert-celsius is expected to fully
-> fall inside charge-range-celsius, but when it does not,
-> charge-range-celsius takes precedence to ensure no charge occurs outside
-> the allowed range.
->=20
-> Signed-off-by: Alexey Charkov <alchark@flipper.net>
-> ---
+On Sun, Dec 6, 2026 at 10:59=E2=80=AFAM Thomas Gleixner <tglx@kernel.org> w=
+rote:
+> On Mon, Nov 30 2026 at 22:13, Samuel Wu wrote:
+> >   alarmtimer: Bound wakeup source timeout on suspend abort
+> >   alarmtimer: Extract alarmtimer_get_next_delta() helper
+> >   alarmtimer: Reject imminent-alarm suspend in PM_SUSPEND_PREPARE
+> >   alarmtimer: Hold wakeup source on resume for imminent alarms
+>
+> I've applied the lot on top of other changes which fiddle in the same
+> area. So I had to adapt them. Can you please double check whether I got
+> that right?
 
-binding wise this seems okay, whether it makes sense in general I shall
-leave up to the power folks...
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+Thanks for rebasing and applying the patchset Thomas!
 
-Conor.
+tip/timers/core mostly looks good to me, except for how
+freezer_expires is cleared in commit 182ec6e98482 ("alarmtimer: Reject
+imminent-alarm suspend in PM_SUSPEND_PREPARE").
 
->  .../devicetree/bindings/power/supply/battery.yaml  | 44 ++++++++++++++++=
-+++++-
->  1 file changed, 42 insertions(+), 2 deletions(-)
->=20
-> diff --git a/Documentation/devicetree/bindings/power/supply/battery.yaml =
-b/Documentation/devicetree/bindings/power/supply/battery.yaml
-> index 9575ee1491bb..6c034609621f 100644
-> --- a/Documentation/devicetree/bindings/power/supply/battery.yaml
-> +++ b/Documentation/devicetree/bindings/power/supply/battery.yaml
-> @@ -111,11 +111,20 @@ properties:
->        for each of the battery capacity lookup table.
-> =20
->    operating-range-celsius:
-> -    description: operating temperature range of a battery
-> +    description: operating temperature range of a battery, in which it c=
-an be
-> +      discharged. Charging may be further restricted by charge-range-cel=
-sius.
->      items:
->        - description: minimum temperature at which battery can operate
->        - description: maximum temperature at which battery can operate
-> =20
-> +  charge-range-celsius:
-> +    description: temperature range in which the battery can be charged, =
-within
-> +      operating-range-celsius. If absent, the battery can be charged in =
-all of
-> +      operating-range-celsius. Outside this range the battery is not cha=
-rged.
-> +    items:
-> +      - description: minimum temperature at which battery can be charged
-> +      - description: maximum temperature at which battery can be charged
-> +
->    ambient-celsius:
->      description: safe range of ambient temperature
->      items:
-> @@ -123,11 +132,39 @@ properties:
->        - description: alert when ambient temperature is higher than this =
-value
-> =20
->    alert-celsius:
-> -    description: safe range of battery temperature
-> +    description: safe range of battery temperature. Where a limit of this
-> +      range lies within charge-range-celsius, the battery is charged
-> +      between the two limits with the alert-low-temp-charge-* or
-> +      alert-high-temp-charge-* settings. Each of those that is absent fa=
-lls
-> +      back to the corresponding constant-charge-* setting.
->      items:
->        - description: alert when battery temperature is lower than this v=
-alue
->        - description: alert when battery temperature is higher than this =
-value
-> =20
-> +  alert-low-temp-charge-current-microamp:
-> +    description: charge current in place of
-> +      constant-charge-current-max-microamp, while the battery temperatur=
-e is
-> +      between the lower limits of charge-range-celsius and alert-celsius
-> +    minimum: 1
-> +
-> +  alert-low-temp-charge-voltage-microvolt:
-> +    description: charge voltage in place of
-> +      constant-charge-voltage-max-microvolt, while the battery temperatu=
-re is
-> +      between the lower limits of charge-range-celsius and alert-celsius
-> +    minimum: 1
-> +
-> +  alert-high-temp-charge-current-microamp:
-> +    description: charge current in place of
-> +      constant-charge-current-max-microamp, while the battery temperatur=
-e is
-> +      between the upper limits of alert-celsius and charge-range-celsius
-> +    minimum: 1
-> +
-> +  alert-high-temp-charge-voltage-microvolt:
-> +    description: charge voltage in place of
-> +      constant-charge-voltage-max-microvolt, while the battery temperatu=
-re is
-> +      between the upper limits of alert-celsius and charge-range-celsius
-> +    minimum: 1
-> +
->    # The volt-drop* -properties describe voltage-drop for a battery, desc=
-ribed
->    # as VDROP in:
->    # https://patentimages.storage.googleapis.com/6c/f5/17/c1d901c220f6a9/=
-US20150032394A1.pdf
-> @@ -200,8 +237,11 @@ examples:
->          ocv-capacity-table-2 =3D <4250000 100>, <4200000 95>, <4185000 9=
-0>;
->          resistance-temp-table =3D <20 100>, <10 90>, <0 80>, <(-10) 60>;
->          operating-range-celsius =3D <(-30) 50>;
-> +        charge-range-celsius =3D <0 45>;
->          ambient-celsius =3D <(-5) 50>;
->          alert-celsius =3D <0 40>;
-> +        alert-high-temp-charge-current-microamp =3D <450000>;
-> +        alert-high-temp-charge-voltage-microvolt =3D <4100000>;
->        };
-> =20
->        charger@11 {
->=20
-> --=20
-> 2.56.1
->=20
+The clear moved from alarmtimer_get_next_delta() to
+alarmtimer_pm_notify(). However, I see that alarmtimer_suspend() can
+also run after PM_HIBERNATION_PREPARE when using the "hybrid"
+HIBERNATION_SUSPEND option. So alarmtimer_suspend() can see a stale
+freezer_expire from the prior suspend/hibernate cycle.
 
---sbUue8qqp9OzbOyw
-Content-Type: application/pgp-signature; name=signature.asc
+Some idea like this in alarmtimer_pm_notify() should do:
 
------BEGIN PGP SIGNATURE-----
+if (mode =3D=3D PM_SUSPEND_PREPARE || mode =3D=3D PM_HIBERNATION_PREPARE) {
+        /* Clear stale freezer expiries. The PM freezer has not yet run. */
+        for (int i =3D 0; i < ALARM_NUMTYPE; i++) {
+                guard(spinlock_irq)(&alarm_bases[i].lock);
+                alarm_bases[i].freezer_expires =3D KTIME_MAX;
+        }
+}
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcPqgAKCRB4tDGHoIJi
-0lveAQDBcT2vtsY+TiYwuPPUOKohULtGOacERhubvfuAoISjsAD+JGggtddykJBP
-QGchc+7ycPaFwtd1BXm9cGAJ8AE5KA0=
-=XH2r
------END PGP SIGNATURE-----
+if (mode !=3D PM_SUSPEND_PREPARE)
+        return NOTIFY_DONE;
+...
 
---sbUue8qqp9OzbOyw--
+And then the lock around freezer_expires would make it consistent with
+other usages.
+
+Please let me know if it's easier if I just send a follow up patch
+based on tip/timers/core. Thanks!
+
+-- Sam
