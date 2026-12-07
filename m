@@ -1,89 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796631638;
-	b=xmOc+MwIRgUGeZHyICPI5GW7inoFioZHeVQeTVpAhlby2gb4bOnD0VSZjRCeepyelSyM
-	 2HgdKCZont2tkUsGgyGXedDPDNx87qx+4qwdYokEbAg8bUVIj0WQbCCMe/w7zn90vf+nY
-	 YR0Zc6OearqGusAIG1M8vpwavaun0XWaGYfsRcPgmlU3WsRA8fsgDrVJ1ru61TMDCD6pG
-	 8jg4LBr0g0p0ZNgM++y0PDMFDy6X55NvWDWxsqoQFx0ov4yn1uOzhBe1frFfa/BE4Mb75
-	 CmDju1e8yJDd3RJF6L/acw+OkMrBZaL2MYRzQGmG/7Vw0L/wqZtYAjApeXBPpjwW+bQ==
+	t=1796632501;
+	b=WKOkkR4zf+fDbsLnpePAW8KrifU1FD//HG3hoeGYAK2bmvMLZA0bb8q5Ct+yct9OSgtA
+	 IQinFxbgkj0Z2eeOVG+hBnkoZ+23CvHYeWnMI9XmjyoFHxip7xMTY+WVwIs7895B8+3qu
+	 4UEqcOUwU8Pwq8hc9kcCMova+ijPHjfcLWM+g7neWNN7vpMHwOLQTWrVRQVuTRz8XumIw
+	 OPt8XIc3eVGCzIybpuE8x3VdPku1Ca7wrD1eYYNBb4QB5t1tc16z5NCpx2Zefy2jgToit
+	 LV8pZDwMc9UXSi8cRisyJS2MwjkJkB0nsozlZZXg4OWb9E/QuHWlB+Vf3pWgG5bDEvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796631638;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=hoKLd54iVs+x/NPKEfs3Sf0zVCM2KGXAgwoIkZzGDzM=;
-	b=k/AGTalCTKqcqmoSvmd2HV1U8rfwGZRjek4ay2BNDpBe8XRaVVoQCK++GYFVudW0Ll35
-	 FOh8aNmiM1JUzRgm3eCtsNk6Pbteua7M2dAuaQY/bFOa/zGd4R7zzEx4qQ5QTpwYNTKh7
-	 YDX0rAPo06e+MQZPjwz3SrdIgXqVaoFIXjwEAGWmwEZ4a3uLPwkhgNVEziXEcXQGT67Ep
-	 Cu8B16Ij03BS2+K5FHITI7W4z1It9FfFwFBemuHCMjs5sMDiDBm595vwPwG63Bx1xo8lr
-	 OZf5dAV8WgEuvbtMSu0eGdJfa2AqCImFfHvHOMIpqXp1JuZRZIKYNRVF2sTicMFPGWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796632501;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=eIi3tnzULuMlPFfChRng0luHZB16VrekS+2ePMd5Mc4=;
+	b=dIp+Wg/+4+tWMuz8t3qEV0Z0GcxLGFDeSNaOP00v8aVnetcsNUqsBjEAk32GmjKYxLS0
+	 2ZZ2D89OQLHm3ngUR8OL7kmMLkkhoqIL1wMSa16yDrdwzwQa1uc0SlPzYFSq60c+D8Aw0
+	 O0GLjBJM1SlESSQhV2d6QICGFmXiTg937Nx+t8moU+fJhavXSxotv7MZ13GeIS8qy9beL
+	 xc5wW0NKq9ss6aAzUmfrGTfOE4COjyKbeonj2n7+bMNcvlnufn0MX1mqxWteE4025nBNK
+	 DVycIz8qHjAq9Go4exvGfhhqdmaC7IZXhJLFtmFW5yQdTuiaOiRLtJ4vjeFUcCu0v6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qlkteQkj;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hIRmFR0U;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC50B606A321
-	for <linux-pm@vger.kernel.org>; Mon,  7 Dec 2026 08:20:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC50B606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D587B606A31D;
+	Mon,  7 Dec 2026 08:35:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qlkteQkj
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f02b9c1f6fso20081915ad.0
-        for <linux-pm@vger.kernel.org>; Mon, 07 Dec 2026 00:20:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796631637; x=1797236437; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hoKLd54iVs+x/NPKEfs3Sf0zVCM2KGXAgwoIkZzGDzM=;
-        b=qlkteQkj39ZDOBPuMLyJmU3HrQ0uzsDNwN3wh8auCoD/oAJohG/WdxSiRGWZOVdsYv
-         2jzM74ATCasc1iwugPvmv7BFJVpmPtPRJQjN9f7wiS/QQWFy5PtF0+60S9Mey+yN/eIn
-         OoUdaXbmPK7Vfrz1auZkFSlYQalarguE7N97qeI2uNL8NNo09rdTiVy7zhN333Q6LNhr
-         9T0AihdVy7rrZ220cP2dEh/XDlTzjONw6lCxFliqQlB5kS6OKfnAvrBuBCsJP11TuuGP
-         PzA16/LwZUsbkZzJqaZXW7uryNJYysSgPuLVrDXpMowRebzxKZaNlllzzcovw04or3Yq
-         GhNw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796631637; x=1797236437;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hoKLd54iVs+x/NPKEfs3Sf0zVCM2KGXAgwoIkZzGDzM=;
-        b=sb3KRzmEgsXdN2cbRzoD6bjQpBK36jEH05KzAMNiCo+Gs/bCcAgws4mkMoIqCTy0KE
-         fupYJ4ACrXYlGaNWPRoCO2uYW0DGpsoYA+rXMLPt2sPOUcDP8ytVi1mc8/QcG+ra7PyQ
-         IilkWsiIh8PWK0tY8Absa0ZmYYOzktuTUEB3uM5bBl4rsN4kenGTuORkl1s2ZKfft389
-         GbtVxLpB3JcLktjSwacstm34cablZVByZj2+SgEvw1YkCW0FGXU4Ag/Zxo73PUQ/YZ4e
-         AfhlZK4aXMaa1rFXQ9LzE7KY+Khbsm8NvPSnIHf2fjLGsm8fR9lnLoeMury70STyhU+F
-         ji5g==
-X-Forwarded-Encrypted: i=1; AL+hErGRIeACKmLA3Suun8geIOOXD3mbXdC1ESjvvTwn2jfLST6PLoqix37tkH9xJwDFhAnZgTimRAi8fg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE0s86537/qAfE9qN0wq/tT+AxFI+1AnlaNARSgapJcRdrP27YC
-	Y3W9dTfj8Z99FjFguoDTqCPp0CLMcZsxclaRR7w4Qq7zUI1E6c4R9LTs
-X-Gm-Gg: AZFdTZdbmELttROr9ntd1FYi5FVdV8X2mQIt6jV/I+SVISj3m/vIAEcwbJ9F30EpoRg
-	IScYqovuU8Jl53FvFaeq4GFMoGmd0aGJfEjOLGwCwIG9oCVZ3Yx6roxh4K8r67qprUoarqwvzeM
-	BYPF18imECUvrmzeoUDuYBFv8el1QnAhBbbWtgD7i1fgTiH3XnC1S4OGR1B3BBFRg1CyBa+2XUP
-	EOK12IIH8RoQipmJSuYpWKA5QW9xqoApKfFDXjQyP1hu6pikxyeg918Hx6ssDN3HhxaWEakfTzQ
-	D/t7W0eXspbtREEUR7EFO+TZnBQDvgm4B/HduzYVqJvlAbRrbsWtW+v1hzojP0cMExLjgl+sWwD
-	wIgSU5x6PAqY088g05SWTEXuUOU8r8AxTOtaAaRI5IMyriHucm14mu5nRsddi4NI1Krl69EFjPb
-	cTkgsx0rhfA+J4joFOctyAAVP6EbDCRpKu1dvk5/nSWMWdkeyqQqz1CPxo2Sp+j5KxPZVbwnX4L
-	NGkLRp/ZVEN3tOqaT4sRP6aeiHMSrCoicej6hwhnGIIVWnPSKZatdmEeiD65SBpQmRZKHoN6Au3
-	yjL5YQfWT6ONCG9dTJlb+cTvRyA9uJiNlJKrNA==
-X-Received: by 2002:a17:902:e80d:b0:2e2:d3ef:125 with SMTP id d9443c01a7336-2f1ba05c5cbmr68484005ad.5.1796631636894;
-        Mon, 07 Dec 2026 00:20:36 -0800 (PST)
-Received: from rcar_v3_final.eml ([177.2.22.192])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b7940772sm46004395ad.48.2026.12.07.00.20.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 00:20:36 -0800 (PST)
-From: Wang Haoran <haoranwangsec@gmail.com>
-To: =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v3] thermal/drivers/rcar_thermal: fail probe when no sensors are probed
-Date: Mon, 07 Dec 2026 16:20:27 +0800
-Message-ID: <179663162752.24100.13035726939700918674@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hIRmFR0U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 270931F00936;
+	Mon,  7 Dec 2026 08:34:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796632501;
+	bh=eIi3tnzULuMlPFfChRng0luHZB16VrekS+2ePMd5Mc4=;
+	h=From:Subject:Date:To:Cc;
+	b=hIRmFR0UsLVCxsdBIvY3yXsZ+rWuObp0wpTYqEjQcXWDgIRBSnmYREAYvJUJwsuja
+	 Wy/ssSPQ+v/dVTPRKNEaoQ7omMqQMVJRfLwlEyIuW5kTlm9cO89iqANsvW743ANXgY
+	 9VlL6lWCjHv9NNIblYqRdiU/CHFKCYqLiXlCFflXw6W0pNRzJY5wT6VMs/IDUqYmdz
+	 /QF+ogXWrKSFufTjvh0UrS1a12vnEWyL1Hb5GQO0qiOYQMmQQTWrChWt6M27YHVbQA
+	 70wN2cxWQMFJObLOp7Pz1QbMSaBSTESUQVXkmlt1DTQ2/84B2cL44b87G/sPMuL2zs
+	 ABKnmOTq0sRkQ==
+From: Joshua Crofts <crofts@kernel.org>
+Subject: [PATCH v5 0/2] PM: runtime: add new runtime metrics and summary
+Date: Mon, 07 Dec 2026 09:34:53 +0100
+Message-Id: <20261207-pm-runtime-summary-v5-0-c95472bcb19f@kernel.org>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -93,48 +53,129 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAK1vFmsC/33PQQ6CMBAF0KuYrq1hOqUUV97DuBjooI0CplWiM
+ dzd4gojcfknmffzXyJy8BzFdvUSgQcffd+lkK9Xoj5Rd2TpXcpCZcoAQCavrQz37uZblvHethS
+ e0jqnSgK0WNUiPV4DN/7xQfeHlE8+3vrw/HQMMF3/cgPITILiqlEWXVXY3ZlDx5dNH45i8gY1N
+ 8yioZJB6KzJdUWNbX4MnBkKFw1MhgUqjSlzJAs/hp4ZuLxFT1tyTbrOipKp+DLGcXwD9k67KYE
+ BAAA=
+X-Change-ID: 20261110-pm-runtime-summary-8dd29a1383bc
+To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
+ Pavel Machek <pavel@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
+ Samuel Wu <wusamuel@google.com>
+Cc: linux-pm@vger.kernel.org, driver-core@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, Joshua Crofts <crofts@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796632502; l=4894;
+ i=crofts@kernel.org; s=20260422; h=from:subject:message-id;
+ bh=eeh0eaOU54jPLJWycVqRxkkmlJliq/h4ccqhlCfvRao=;
+ b=DM8pcVeloYeQ3MtS5pDfFk1n7cQJ32bFN17D8/LCma8IIR427YHgzn4Fu7S9bm0vUlRa2yRhZ
+ EUIAptgkj29D/r33uu2CeTLhfunhTlvQnB6GWz8SkuagMGy6oqnxRHl
+X-Developer-Key: i=crofts@kernel.org; a=ed25519;
+ pk=Xd+UVoRPiiI0K3LHQ2XIcXmO0jvVuFTv9eTx3lgBphI=
 
-rcar_thermal_probe() returns success even when no sensor was probed,
-leaving common->head empty. suspend and resume then call
-list_first_entry() on the empty list, which returns a wild pointer into
-struct rcar_thermal_common rather than NULL and crashes on every
-suspend/resume cycle for a malformed DT node with no MEM resource.
+Add a new set additional PM runtime metrics to improve power management
+debugging and reporting (these metrics may be useful to userspace utilities
+such as Powertop).
 
-Fail probe with -ENODEV when common->head is empty, and count the
-sensors with list_count_nodes() instead of the loop variable.
+MOTIVATION:
+The current implementation only measures the duration a device spends in
+suspended or active mode, which is very limiting. We can't find out how many
+times a device changed state or what its shortest suspend cycle was.
 
-This was found by static analysis and is compile-tested only.
+This overview would be useful for detecting power "thrashing" and tuning
+autosuspend delays. Currently, sysfs only shows the total time a device spent
+in active and suspended mode; from an energy standpoint, a continuous 50
+second suspension is different from a device cycling 1000 times for 50ms each
+(these transitions can be pretty power-hungry). This could help userspace
+utilities like PowerTOP to more effectively determine what is causing an
+increased power consumption.
 
-Fixes: 1969d9dc2079e ("thermal: rcar_thermal: add r8a77995 support")
-Signed-off-by: Wang Haoran <haoranwangsec@gmail.com>
+NEW FEATURES:
+This series introduces the following new metrics:
+- resume_count : number of successful transitions to active
+- suspend_count: number of successful transitions to suspended
+- last_suspended_time: duration of the most recent sleep cycle (ns)
+- min_suspended_time / max_suspended_time: shortest and longest sleep
+  cycle durations to help detect power thrashing (ns)
+
+By reading the debugfs file /sys/kernel/debug/pm_runtime_summary, you get
+the following table describing the power stats of each device with
+runtime PM enabled:
+
+Device                           Status        Resumes Suspends   Active(ms)  Suspend(ms)   Last(ms)    Min(ms)    Max(ms)
+--------------------------------------------------------------------------------------------------------------------------
+0000:00:02.0                     active              1        0        45688            0          0          0          0
+0000:00:1f.0                     active              1        0        45687            0          0          0          0
+0000:00:1f.2                     active              1        0        45686            0          0          0          0
+0000:00:1f.3                     suspended           1        1         1658        44028          0          0          0
+00:03:0                          active             15       14        19627        25899         42          5      14811
+00:03:0.0                        active             14       13        19626        25900         42          5      14811
+
+TESTING:
+Tested with an x86_64 defconfig kernel and QEMU.
+
+AI ASSISTANCE:
+Gemini was used to prepare this series.
+
+Signed-off-by: Joshua Crofts <crofts@kernel.org>
 ---
-v1: https://lore.kernel.org/r/20261026115018.3227372-1-lixicaicai@gmail.com
-v2: completely rework the fix per Niklas Söderlund's review: fail probe
-with -ENODEV when no sensors are probed instead of guarding
-suspend/resume.
-v3: check common->head with list_empty() and count the sensors with
-list_count_nodes() instead of the loop variable.
+Changes in v5:
+- Skip metric updates on disable_depth > 0
+- Initialize active_sleep to true so devices enabled while already in
+  RPM_SUSPENDED track their initial sleep period
+- Guard min_suspended_time initialization with !resume_count so
+  legitimate 0-ns sleep durations are preserved
+- Only account suspends on transitions from RPM_SUSPENDING or RPM_ACTIVE
+  so failed resumes are ignored
+- Link to v4: https://patch.msgid.link/20261130-pm-runtime-summary-v4-0-154a4c079ea7@kernel.org
 
- drivers/thermal/renesas/rcar_thermal.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Changes in v4:
+- Extract #ifdef CONFIG_DEBUG_FS guarded logic into new functions and
+  add their stubs if debugfs isn't enabled (Rafael)
+- Fix timestamp calculations as pointed out by Sashiko
+- Link to v3: https://patch.msgid.link/20261123-pm-runtime-summary-v3-0-81a966953a81@kernel.org
 
-diff --git a/drivers/thermal/renesas/rcar_thermal.c b/drivers/thermal/renesas/rcar_thermal.c
-index af6d09a75bb6..d0695325703f 100644
---- a/drivers/thermal/renesas/rcar_thermal.c
-+++ b/drivers/thermal/renesas/rcar_thermal.c
-@@ -517,7 +517,13 @@ static int rcar_thermal_probe(struct platform_device *pdev)
- 	if (common->base && enr_bits)
- 		rcar_thermal_common_write(common, ENR, enr_bits);
+Changes in v3:
+- Guard new metrics with #ifdef CONFIG_DEBUG_FS to reduce overhead on
+  non-debugfs enabled systems (Rafael)
+- Fix runtime status transition fixes flagged by Sashiko
+- Link to v2: https://lore.kernel.org/r/20261116-pm-runtime-summary-v2-0-a3d8654baf8f@kernel.org
 
--	dev_info(dev, "%d sensor probed\n", i);
-+	if (list_empty(&common->head)) {
-+		dev_err(dev, "no thermal sensor probed\n");
-+		ret = -ENODEV;
-+		goto error_unregister;
-+	}
-+
-+	dev_info(dev, "%zu sensor probed\n", list_count_nodes(&common->head));
+Changes in v2:
+- Drop sysfs patch as it would have a non-negligible impact on boot times and
+  the debugfs summary is enough (Samuel Wu)
+- Expand cover letter
+- Fix Sashiko findings - typo in commit message, race condition, duplicate
+  function call
+- Link to v1: https://lore.kernel.org/r/20261110-pm-runtime-summary-v1-0-12ebf283db78@kernel.org
 
- 	return 0;
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+To: Pavel Machek <pavel@kernel.org>
+To: Len Brown <lenb@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Danilo Krummrich <dakr@kernel.org>
+To: Johan Hovold <johan@kernel.org>
+Cc: linux-pm@vger.kernel.org
+Cc: driver-core@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org
+
+---
+Joshua Crofts (2):
+      PM: runtime: add additional suspend/resume metrics
+      PM: runtime: add debugfs entry for pm_runtime_summary
+
+ drivers/base/power/runtime.c | 163 +++++++++++++++++++++++++++++++++++++++++++
+ include/linux/pm.h           |  18 ++++-
+ 2 files changed, 180 insertions(+), 1 deletion(-)
+---
+base-commit: d40cb8a12ed25789f39404c5f7968a65e98d89c3
+change-id: 20261110-pm-runtime-summary-8dd29a1383bc
+
+Best regards,
+--  
+Joshua Crofts <crofts@kernel.org>
+
