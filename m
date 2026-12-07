@@ -1,78 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796647166;
-	b=wQ/nvrLKNsHIBSIMTtgrJjkYNme30p8rMm3jMtYuduZ+5mUlKjSwmscIVfLMYfo/bsWa
-	 X9NZVvt35kr8RmcI5vp9GokCitl4UFDXP30xbfFyoultpsMWHPlsCB9G//+aqgq/Egdo9
-	 IrV75Bv9LjsUDe9QoLXNgF6WIy1QMA8NwtUfL++WvMCvlz4Uf2hB/Rw1foH1NkUyGJRft
-	 mZxZtLmP3Fuag9Zm9vXwkNuQb7dsVlfvs8cag0WsyMtj1oftJ+FFP6XIyBbdfXdgUb1gV
-	 AM63bIeBfXFbFu3+KhKXzLSQZ1Q9HcIzsznUqZacgi/JIibIkA/F75MZruFkm8nRXtg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796647166;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=aVOwc5j3/Ezn2cfZDeKB1MrqWjpNYFi30QjO9eqRkmI=;
-	b=VA/VXyAtq6w0oNMdui6sMftatM1wOK0ZtiOQsK1xQzNamK8bFWbFszQCd1hJOHEfufOi
-	 umYbeGjSyuGhS/65iwzV0jWQELf7Q+F53GHNNeFmppKxPU6AuzQlws2XtwW/5ZFfGCirU
-	 qTq6Bl9h0MgqPnIgAs8P0eUd+SzqoT/suMABaN0FGw8jkSWHlQOXhQPSCwbz/bBnzGTlE
-	 QSFxCVIp958DtKf04bmARAgJhm7wx+LTgZ6PzDI+Ml0JCk96NjRLRnfyt4VP2AJ70H/oD
-	 6cNwsUVsEwtSc7lgPOoBeYofkZ3NjlhFT6QtpEIABUBdePjamZ7qRaCnvomSn6JOELg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OChX1N65;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4028C606A6A7;
-	Mon,  7 Dec 2026 12:39:25 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OChX1N65
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796647165;
-	b=qF8d2MG8qV/uzQF8C61RicSx6x8RfRMG6OAxx+rdmxmSp0trKZ3dG4MVh6lZkb0OqXSx
-	 asrpZAbgnyQlypXNxKpF5sKONRdUkbfhIS45cgTBh8kQbHJN/6zANzjSDOkr8Fd4kJmah
-	 rRGPbHy6XGcx4Fn34Gfffzuok0IOROpkjazSWfr+lyAKxnf/4Ayrhqy0Eg+3huDEkyiRI
-	 cULC8h3ZCLNqqs5Y7RwS5PogphhGQ83vKL9iiprXPrsKid1/ig2Iw3WBNK+cG2b1LjL3L
-	 IpnLu3BAFOECXWdLweq+YFiT9r3omuj1A7JY0moy+6n3RoQlMmXu9l/038bDdkG+GLg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796647165;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=aVOwc5j3/Ezn2cfZDeKB1MrqWjpNYFi30QjO9eqRkmI=;
-	b=AThP5UzcxBcRNgMVpcMY4hcdL9D/cHgnFjS0oNGkIB6SiuRXoDauibq0prYNzf5vZLI0
-	 +Jpt8w920yMv9wW6zHfnUsLcUpvD+lXPh7SedQS91LqaGPMk31aqhhUb2vEie5XEzjUPj
-	 StRQMyIJrQzGXwcBOIRm6H3vd7Ce29zafwiENrylBxM67kAIOSK2Lr0bQxRinQqGxJXkv
-	 cE65TfTrZDg6XOT+rOnaAo4GaN710tYnXRcLLdOFBlGAVKrPGlqc6k1RyqSLscngDt/eC
-	 mJ6KIok4CmlTEET4k+N9Vp4smSYPGu5wZoVIes83cFs9Cn0oHslTA6A+LgBX50lLuUQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796647711;
+	b=EahzOSss8X9sHB6Q+I93sG8dAQvPF66NWx1qpgnTWDeCjv4HL76RsfK8JlnQFUWLanga
+	 3sT3X8agrdQYHCVxI4Dmljz0b+C/KRk+2HhfTskllbcBJ447v66I9oinbj9kPgUUG+Y6Z
+	 EW3XwuwiEAi4saQoEZFFqzxbShgvnpbsBw3pXr5v81d6YDKZNh9p0+RoJtufSLbt9iTzN
+	 8KMubPpuXVhDZZoVBU4uJskzTyjvXQPQAQ2egjMcf6C8y+eryh9CYi4unPH7np1JNT0Dx
+	 vXhr9f0ClR3MTCtSco2KVVa/N5Vd6q7D7JdxvUb7i7mdUeyucFx2EGfwrZRXmg1XU3g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647711;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=7080inmHBBDQqKExeQ+STT/OvtMFes2Gj73tv16HATE=;
+	b=JZFoAjV4xft7Jb9svlr4u0tLFt+fZ/Q9s8vx8bhs1RSgkmR4yHBG1fWAjtzu3jFGk4nB
+	 hWqnyvzH5q1fC913o4UWLf994IDFjYve1+TVtamyVsuNF/9WszczqrbuBk6/CqvvAB4Fi
+	 YH1nGyOkWLB3esq2lgjxgNkKYcCGsfBppU2T4ruYmkb3KmDRM7AllniaSlU3VEZXrQzVN
+	 H4nUCuM03KvKYy+3Wd+OOcJBkmNuSmICIW1G4acivjxuESJ5i2ePamFghIFZ2TSWJBOCP
+	 QAt3v5qzkZLzd9U2hmt1WxHXV6pzPsBGecPANpyL7lydoNdsMtMtQPKOD23gAH1DLnQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zriqHhen;
+	arc=none smtp.remote-ip=209.85.208.181
+Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9857F1F00A14;
-	Mon,  7 Dec 2026 12:39:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796647165;
-	bh=aVOwc5j3/Ezn2cfZDeKB1MrqWjpNYFi30QjO9eqRkmI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OChX1N65pWe2+I8ycZuaQVW/X6fwX5Pm3M/7RUxM0v2e5PxWZSK3kuznnuV5s4YCs
-	 c+ibFF63XAD3ULTb+10h6JZKvBASmHfMYgf2g505/qn/QoCuKS7ub9Cz4EgzdJAhmb
-	 mzoI65nMfFgVf0y2SPQsZfWITjpukkzTlF3Qzunb7cuoSs/bNvsfR7mAO2aqmyYxD7
-	 i4s9SG/q49NkhJsKHC19sTdAD3MC67+4wCQPpLW4zsyO8q43NSk94Zet72z0fK2Iz3
-	 go9k8pSvUMrzLf5x1ubMUFXNbIjoasMTXLQIHXp2DP4OWEz9Bsqru2DgiaK095kEM4
-	 M2pp1ZjfBkThg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 23E2450CFA;
-	Mon,  7 Dec 2026 12:39:24 +0000 (UTC)
-From: =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9_via_B4_Relay?= <devnull+r4nd3l8888.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 13:39:24 +0100
-Subject: [PATCH v8 04/10] regulator: axp20x: Add support for AXP192
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46A63606A33C
+	for <linux-pm@vger.kernel.org>; Mon,  7 Dec 2026 12:48:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46A63606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zriqHhen
+Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3b03082c3d9so3535241fa.0
+        for <linux-pm@vger.kernel.org>; Mon, 07 Dec 2026 04:48:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796647709; x=1797252509; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7080inmHBBDQqKExeQ+STT/OvtMFes2Gj73tv16HATE=;
+        b=zriqHhen0XlxnlzC3HNitiWT/OgIjE/8h16Qg1/hqImOHwi83s6WDMbNI+vsvZ4jGb
+         HJIVbcWjfiHdAkEjKKOxw4Gnh4QEmvqM4/fx50TGN2MeRAkED/KbncmfpZF9IsdpcPdL
+         D31nZJ077odgLm7EkgLbS78zw18jf3kDIGSQpmQWwt7qYWtLCp9cyaLP+tHc0zVP1Pi+
+         dYL7UzlyFkqprbLNy3HmDiA86/2xK4Q+AgHCi0JpWBOtdqu7B7pBokY9TVWOwHugQsJb
+         POWvFygcpZgvY2shyuml7j0RqfILD3ouXOj0DPAkJFPScAKHRcz0uhIFRgnSsUodij6P
+         UXhA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796647709; x=1797252509;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7080inmHBBDQqKExeQ+STT/OvtMFes2Gj73tv16HATE=;
+        b=f338jr1oGfggiYsf0A3xj/TxvyrRlP6QRWooRcYlZdya9BXFCMuyoc5oP3Xu0fdY2e
+         IajZlImardGmf7brC6L9xnhpm7ryEU/5ldCrmPgiyrWNvko9Vc7fb+5oY6MRlnyPrAc0
+         JdFnkiW9cSolr9FDI+t/lgI5OOEyCy8GXVl0pkS9iVFPXEQPdYPZucRRa+mHtPM1tpay
+         zMCeBsWKrqaD0LCj4uQT8coVbWFBmPe9/KfXcdS44vJxScARCZ7lUsH6jecJlqW3Q9Wz
+         jUg5T76rYIYqk1dbIto4aMLtVdKAPKVNLRaDx4YPWhOEoQC6j+ZTnCx/utFpTOqKJ1y8
+         EB3g==
+X-Forwarded-Encrypted: i=1; AL+hErHlrsqp4CY2oQAs/VS5UMDIBHKBIksqeOFdDZOUXbgG3ooIy6DhLtuCSppBA5KyfuOspXlzHDUHzQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGVOStf8jGpPC6U0sqGtgH45EeE57cnvzPk0tytqyK4YWCq1isd
+	QbIZzWxQOa5FjZ5KeweHai9HEFORLReUsKNpef9hD1zRYLezu2MhyFE0
+X-Gm-Gg: AZFdTZd1UtdJPanTRmD81BTFaQAct+sEM/IM1vyGus92L+VRigl35qxyROBAjq3S4eg
+	gkzHf+DGTSoU8O2vCpRdd8MEWr+D4ZhiYRVTgJG+WAL3cme/tuHyiIwfZaxW2QJAZHUsI1f9k7c
+	0er4an/bbVLkH1LQgXrmqPa2Hy+yW4WS4waNjH9wRHw/3vq3BXNq/UtYSwyl2nSF/SR2EqiJLB/
+	7DJ+YIwx3KJyzEVyGpTOhdxc1taey5xZKl0dQJB7JAwvjp3RGNVUr5sbyYipsCWnjZYY/weIEgR
+	S+CkGfCojemMLoEewzu2yON37W2536FQvQkcO45BJV+LtJ80HcuSssUqqinX/TRGuwRdLphb8Dc
+	OBsJkuhI65vmYWjYfJNq0f3fMinycc0Q2P5u3K30VYXFOl9ueKnjWJtdT8ooTSvxwXOfGFIsnT2
+	4Alu1EBpz84+/aM6VC2CbAH1As+HtNX+DMuPQUAt2sDTScYf6hrWJl7xHFcMR2xO6G0ZiL8c2QP
+	9EQZ/ms5BLX39wo0CjyikngvKJbyiT7T+BkLiF+xde7fp94Y74DKIlHwC2xUdFM1YPZFVlK/PYN
+	65jbttY9uEXZ7G28dP5LYj8Z9hQOtEtE4iDLIFrjAc6ZnIEWSJkvDaUr5DYdZwbUWPgYGFGETch
+	9XlZb5MDm
+X-Received: by 2002:a05:651c:31c8:b0:3b0:2810:8c45 with SMTP id 38308e7fff4ca-3b028108fbdmr6489151fa.10.1796647709264;
+        Mon, 07 Dec 2026 04:48:29 -0800 (PST)
+Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b03024acf3sm3533731fa.34.2026.12.07.04.48.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 04:48:28 -0800 (PST)
+Message-ID: <2df8f489-4749-4ceb-a60e-c50235cc1473@gmail.com>
+Date: Mon, 7 Dec 2026 14:48:27 +0200
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -82,214 +93,49 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261207-axp192-v8-4-26fc6a4890b4@gmail.com>
-References: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
-In-Reply-To: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
- Sebastian Reichel <sre@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
- Mark Brown <broonie@kernel.org>, 
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, Lee Jones <lee@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-pm@vger.kernel.org, linux-input@vger.kernel.org, mfd@lists.linux.dev, 
- Aidan MacDonald <aidanmacdonald.0x0@gmail.com>, 
- Alex Bee <knaerzche@gmail.com>, Andy Shevchenko <andy.shevchenko@gmail.com>, 
- =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9?= <r4nd3l8888@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796647162; l=6306;
- i=r4nd3l8888@gmail.com; s=20261206; h=from:subject:message-id;
- bh=6W0JQlhgr+fpfwSABZp12U0NENjFKQ2SuK2CAYeTb/4=;
- b=fe2Nzeh0l6vMFMdkCqqYYTKvuhJUAFFzYLauad4Ax+jlQ9l5M6G7lMqCGef/fuDGsGhFc/Tka
- 9my07Hw/rGDCM3XhweiiM3vcopkaa+PdmmawFNIKOhDU91dqrCP1SdT
-X-Developer-Key: i=r4nd3l8888@gmail.com; a=ed25519;
- pk=o0eaP3d+Tu4uOuWOIB+3z9PU2PVp44IJx39jgd4q4F4=
-X-Endpoint-Received: by B4 Relay for r4nd3l8888@gmail.com/20261206 with
- auth_id=1775
-X-Original-From: =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9?= <r4nd3l8888@gmail.com>
-Reply-To: r4nd3l8888@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH] devm-helpers: Disable work instead of cancelling it
+ on detach
+To: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>,
+ Hans de Goede <hansg@kernel.org>
+Cc: Sebastian Reichel <sre@kernel.org>, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261207005417.2257231-1-ericyunlinchiang@gmail.com>
+Content-Language: en-US, en-AU, en-GB, en-BW
+From: Matti Vaittinen <mazziesaccount@gmail.com>
+In-Reply-To: <20261207005417.2257231-1-ericyunlinchiang@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
+On 07/12/2026 02:54, Eric Yun Lin Chiang wrote:
+> devm_work_autocancel() and devm_delayed_work_autocancel() cancel the
+> work when the driver is detached, but nothing stops it from being
+> queued again afterwards. devres releases in reverse order, so whatever
+> was set up before the helper, an IRQ or a registered power supply, is
+> still live at that point. If it queues the work in that window, the
+> work runs after the driver's devm memory is freed. The comment at the
+> top of this header describes the same window for work cancelled in
+> remove(); the helpers leave it open when the source comes first.
 
-Add support for the AXP192 PMIC.
+The helpers were written to avoid problem which occurs when remove() 
+cleans something, while devm clears something else. Problems resulting 
+from this mixing-and-matching described in the top-of-file comment, is 
+present regardless of the ordering of initializations.
 
-Acked-by: Mark Brown <broonie@kernel.org>
-Reviewed-by: Andy Shevchenko <andy.shevchenko@gmail.com>
-Signed-off-by: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
-[Molnár Máté: start the LDO_IO0 range at 1800 mV, it has a 4-bit field]
-Signed-off-by: Molnár Máté <r4nd3l8888@gmail.com>
----
- drivers/regulator/axp20x-regulator.c | 100 +++++++++++++++++++++++++++++++----
- 1 file changed, 91 insertions(+), 9 deletions(-)
+Problems caused by wrong ordering of initialization(s) is another issue, 
+but it often causes also a race at the initialization time, not only at 
+the clean-up.
 
-diff --git a/drivers/regulator/axp20x-regulator.c b/drivers/regulator/axp20x-regulator.c
-index 53b1e0499..dd63baf48 100644
---- a/drivers/regulator/axp20x-regulator.c
-+++ b/drivers/regulator/axp20x-regulator.c
-@@ -26,6 +26,29 @@
- #include <linux/regulator/machine.h>
- #include <linux/regulator/of_regulator.h>
- 
-+#define AXP192_GPIO0_FUNC_MASK		GENMASK(2, 0)
-+
-+#define AXP192_IO_ENABLED		0x02
-+#define AXP192_IO_DISABLED		0x06
-+
-+#define AXP192_WORKMODE_DCDC1_MASK	BIT_MASK(3)
-+#define AXP192_WORKMODE_DCDC2_MASK	BIT_MASK(2)
-+#define AXP192_WORKMODE_DCDC3_MASK	BIT_MASK(1)
-+
-+#define AXP192_DCDC1_V_OUT_MASK		GENMASK(6, 0)
-+#define AXP192_DCDC2_V_OUT_MASK		GENMASK(5, 0)
-+#define AXP192_DCDC3_V_OUT_MASK		GENMASK(6, 0)
-+#define AXP192_LDO2_V_OUT_MASK		GENMASK(7, 4)
-+#define AXP192_LDO3_V_OUT_MASK		GENMASK(3, 0)
-+#define AXP192_LDO_IO0_V_OUT_MASK	GENMASK(7, 4)
-+
-+#define AXP192_PWR_OUT_EXTEN_MASK	BIT_MASK(6)
-+#define AXP192_PWR_OUT_DCDC2_MASK	BIT_MASK(4)
-+#define AXP192_PWR_OUT_LDO3_MASK	BIT_MASK(3)
-+#define AXP192_PWR_OUT_LDO2_MASK	BIT_MASK(2)
-+#define AXP192_PWR_OUT_DCDC3_MASK	BIT_MASK(1)
-+#define AXP192_PWR_OUT_DCDC1_MASK	BIT_MASK(0)
-+
- #define AXP20X_GPIO0_FUNC_MASK		GENMASK(3, 0)
- #define AXP20X_GPIO1_FUNC_MASK		GENMASK(3, 0)
- 
-@@ -460,25 +483,32 @@ static int axp20x_set_ramp_delay(struct regulator_dev *rdev, int ramp)
- 
- 	switch (axp20x->variant) {
- 	case AXP209_ID:
--		if (id == AXP20X_DCDC2) {
-+		if (id == AXP20X_LDO3) {
- 			slew_rates = axp209_dcdc2_ldo3_slew_rates;
- 			rate_count = ARRAY_SIZE(axp209_dcdc2_ldo3_slew_rates);
- 			reg = AXP20X_DCDC2_LDO3_V_RAMP;
--			mask = AXP20X_DCDC2_LDO3_V_RAMP_DCDC2_RATE_MASK |
--			       AXP20X_DCDC2_LDO3_V_RAMP_DCDC2_EN_MASK;
-+			mask = AXP20X_DCDC2_LDO3_V_RAMP_LDO3_RATE_MASK |
-+			       AXP20X_DCDC2_LDO3_V_RAMP_LDO3_EN_MASK;
- 			enable = (ramp > 0) ?
--				 AXP20X_DCDC2_LDO3_V_RAMP_DCDC2_EN : 0;
-+				 AXP20X_DCDC2_LDO3_V_RAMP_LDO3_EN : 0;
- 			break;
- 		}
- 
--		if (id == AXP20X_LDO3) {
-+		fallthrough;
-+
-+	case AXP192_ID:
-+		/*
-+		 * AXP192 and AXP209 share the same DCDC2 ramp configuration
-+		 */
-+		if ((axp20x->variant == AXP209_ID && id == AXP20X_DCDC2) ||
-+		    (axp20x->variant == AXP192_ID && id == AXP192_DCDC2)) {
- 			slew_rates = axp209_dcdc2_ldo3_slew_rates;
- 			rate_count = ARRAY_SIZE(axp209_dcdc2_ldo3_slew_rates);
- 			reg = AXP20X_DCDC2_LDO3_V_RAMP;
--			mask = AXP20X_DCDC2_LDO3_V_RAMP_LDO3_RATE_MASK |
--			       AXP20X_DCDC2_LDO3_V_RAMP_LDO3_EN_MASK;
-+			mask = AXP20X_DCDC2_LDO3_V_RAMP_DCDC2_RATE_MASK |
-+			       AXP20X_DCDC2_LDO3_V_RAMP_DCDC2_EN_MASK;
- 			enable = (ramp > 0) ?
--				 AXP20X_DCDC2_LDO3_V_RAMP_LDO3_EN : 0;
-+				 AXP20X_DCDC2_LDO3_V_RAMP_DCDC2_EN : 0;
- 			break;
- 		}
- 
-@@ -500,7 +530,8 @@ static int axp20x_set_ramp_delay(struct regulator_dev *rdev, int ramp)
- 			if (ramp > slew_rates[i])
- 				break;
- 
--			if (id == AXP20X_DCDC2)
-+			if ((axp20x->variant == AXP209_ID && id == AXP20X_DCDC2) ||
-+			    (axp20x->variant == AXP192_ID && id == AXP192_DCDC2))
- 				cfg = AXP20X_DCDC2_LDO3_V_RAMP_DCDC2_RATE(i);
- 			else
- 				cfg = AXP20X_DCDC2_LDO3_V_RAMP_LDO3_RATE(i);
-@@ -596,6 +627,29 @@ static const struct regulator_ops axp20x_ops_sw = {
- 	.is_enabled		= regulator_is_enabled_regmap,
- };
- 
-+static const struct regulator_desc axp192_regulators[] = {
-+	AXP_DESC(AXP192, DCDC1, "dcdc1", "vin1", 700, 3500, 25,
-+		 AXP192_DCDC1_V_OUT, AXP192_DCDC1_V_OUT_MASK,
-+		 AXP192_PWR_OUT_CTRL, AXP192_PWR_OUT_DCDC1_MASK),
-+	AXP_DESC(AXP192, DCDC2, "dcdc2", "vin2", 700, 2275, 25,
-+		 AXP192_DCDC2_V_OUT, AXP192_DCDC2_V_OUT_MASK,
-+		 AXP192_PWR_OUT_CTRL, AXP192_PWR_OUT_DCDC2_MASK),
-+	AXP_DESC(AXP192, DCDC3, "dcdc3", "vin3", 700, 3500, 25,
-+		 AXP192_DCDC3_V_OUT, AXP192_DCDC3_V_OUT_MASK,
-+		 AXP192_PWR_OUT_CTRL, AXP192_PWR_OUT_DCDC3_MASK),
-+	AXP_DESC_FIXED(AXP192, LDO1, "ldo1", "acin", 1250),
-+	AXP_DESC(AXP192, LDO2, "ldo2", "ldoin", 1800, 3300, 100,
-+		 AXP192_LDO2_3_V_OUT, AXP192_LDO2_V_OUT_MASK,
-+		 AXP192_PWR_OUT_CTRL, AXP192_PWR_OUT_LDO2_MASK),
-+	AXP_DESC(AXP192, LDO3, "ldo3", "ldoin", 1800, 3300, 100,
-+		 AXP192_LDO2_3_V_OUT, AXP192_LDO3_V_OUT_MASK,
-+		 AXP192_PWR_OUT_CTRL, AXP192_PWR_OUT_LDO3_MASK),
-+	AXP_DESC_IO(AXP192, LDO_IO0, "ldo_io0", "ips", 1800, 3300, 100,
-+		    AXP192_LDO_IO0_V_OUT, AXP192_LDO_IO0_V_OUT_MASK,
-+		    AXP192_GPIO0_CTRL, AXP192_GPIO0_FUNC_MASK,
-+		    AXP192_IO_ENABLED, AXP192_IO_DISABLED),
-+};
-+
- static const struct linear_range axp20x_ldo4_ranges[] = {
- 	REGULATOR_LINEAR_RANGE(1250000,
- 			       AXP20X_LDO4_V_OUT_1250mV_START,
-@@ -1314,6 +1368,12 @@ static int axp20x_set_dcdc_freq(struct platform_device *pdev, u32 dcdcfreq)
- 	u32 min, max, def, step;
- 
- 	switch (axp20x->variant) {
-+	case AXP192_ID:
-+		min = 900;
-+		max = 2025;
-+		def = 1500;
-+		step = 75;
-+		break;
- 	case AXP202_ID:
- 	case AXP209_ID:
- 		min = 750;
-@@ -1418,6 +1478,24 @@ static int axp20x_set_dcdc_workmode(struct regulator_dev *rdev, int id, u32 work
- 	unsigned int mask;
- 
- 	switch (axp20x->variant) {
-+	case AXP192_ID:
-+		switch (id) {
-+		case AXP192_DCDC1:
-+			mask = AXP192_WORKMODE_DCDC1_MASK;
-+			break;
-+		case AXP192_DCDC2:
-+			mask = AXP192_WORKMODE_DCDC2_MASK;
-+			break;
-+		case AXP192_DCDC3:
-+			mask = AXP192_WORKMODE_DCDC3_MASK;
-+			break;
-+		default:
-+			return -EINVAL;
-+		}
-+
-+		workmode <<= ffs(mask) - 1;
-+		break;
-+
- 	case AXP202_ID:
- 	case AXP209_ID:
- 		if ((id != AXP20X_DCDC2) && (id != AXP20X_DCDC3))
-@@ -1568,6 +1646,10 @@ static int axp20x_regulator_probe(struct platform_device *pdev)
- 	bool drivevbus = false;
- 
- 	switch (axp20x->variant) {
-+	case AXP192_ID:
-+		regulators = axp192_regulators;
-+		nregulators = AXP192_REG_ID_MAX;
-+		break;
- 	case AXP202_ID:
- 	case AXP209_ID:
- 		regulators = axp20x_regulators;
+> Use disable_work_sync() and disable_delayed_work_sync() instead. They
+
+I didn't know we had these :) Seems I learned something, so, thanks! :)
+
+Yours,
+	-- Matti
 
 -- 
-2.43.0
+Matti Vaittinen
+Linux kernel developer at ROHM Semiconductor
+Oulu Finland
 
-
+~~ When things go utterly wrong vim users can always type :help! ~~
