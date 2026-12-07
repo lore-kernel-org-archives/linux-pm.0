@@ -1,100 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648914;
-	b=NcHqxK/FwWeuXmkyXmsYCwUO3q76sgdAGi7zLeoQZ1witAg7l59ZcAQBOeQHBHolbNSm
-	 4IsHq7+vjggr4o8k/ArsrwpbkDsgCligLakZtKCrLOIMpHnqu1mpwsHNTT4CP4NeICil6
-	 8qJ+38q12OWRiEqLiG01dI4jQI0Wuv4K8Us21AmSTLYuNIMacbPSRVtSQdmbBXhhLVLad
-	 gBbm36/RjvQ+h+jYmvPqtm1Sy1mL4tavMbhYA69whL/PJKGvVqqPg+Chxg8qyu/+6brBY
-	 fsQ8Re5Ar1Et4kjzNm2bLdaFG1WJzVCpAMJ6wqQUcxxDz/711bLjkHQqbVAbu7WGHZQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648914;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=b0IuIk3IKXGeOfJvs/J86BBDs+bAqJwXS+NTNsLAXao=;
-	b=SYZQVgIZaCVSCaO/ORAuwsBIEQHywSkVnDesY16zlpBb/pVinLfaAl9SRD6jJjnbRs7A
-	 6hlXg3B9jMRLCq4GqEuIITzsHo9KwKxc4GS504vp1gC0HggTqiVSfEBWq1bidQ0dSF5sv
-	 NFCij9Q3u2HNplhhyRfUEPC03s7a+zld64ucnRAmKtrTnS6o5+pVZFi3w40UiBuBmL9HK
-	 ecqjjJipvRsW0cHtP2lbIVsAJ00wt3HBG2twusiAMJdr+sfmNALuZwTYmlU9el4ZL1BF2
-	 ZgMrJuGItpzNHKFEFJjwnA3iJDAPG8yaqh7PwjijO7j/sCrnQQ9QncZ0hc9NhnvvaZg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dkOszqII;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796648998;
+	b=XLrCLwAF0Q+SxkTWhTQ1C4JJm0qV8Z3pd/gBPkAwWH9vGR50woKjOLjffUzhfdCp3kOM
+	 WbuRCwK3mT6r95HjRcXxDShEmQ/lq9kj35MdBizPKxTWaSi1a9dbG2JuIVRIFbijClf2X
+	 x58Z46ISdxeBnO8UkwhECK4Nm0VHcT3U3QL4E2b15dF0WFJlQPKolh/+QRicpnHPnSWt4
+	 0dU3N5ZtpPFG1VdHS3Y4B9tgLYIfraQLSqtEIGNkvnxi7qNJhpSPdqhGa7RjKY36oe8qR
+	 afopoOFwwAqVEx8lWWHFYe7BjRfOrp/QkGK/jcDIIf0SYLlI/fI98HVS8+CNdvZ1jNA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648998;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=qBgJiJh214SlIWm53n5Oj3uE5r0j7gXV0gTWroS2nzk=;
+	b=WNLhyt3tJxy9kbOX/YT7slotnsw6kpFwATqfy2Haz2h4Kf9IFVPY4UlwIlyvp3dEdwYx
+	 H7L2qzQK46bNDnUgpXhwz/uDShJ4eatqhgO7PVkFI8/awSecNRD4c2n8BV78n4J2h1e0X
+	 VD9dbmiupOcJVayE64nv+b+IsdfF/Yze0L/Yy0F4MXdNFqM92Tro9YCSelFTEhlfo2pEE
+	 hP3NFjlGaapVLz9V2kHGiyFuNpw1ByOMwS11fjxwiGwtrww2AKmb/P680lpJbBgxoxIgl
+	 9bsiL4rVQcVt+tforgb+EX9r7AHI4G20yPg2+AjzZhXcm5IZBPGeDnFb51Phvw41GUQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=bcFKgIXJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
+Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC41C606A31F;
-	Mon,  7 Dec 2026 13:08:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC41C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 217A7606A32F
+	for <linux-pm@vger.kernel.org>; Mon,  7 Dec 2026 13:09:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 217A7606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dkOszqII
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=bcFKgIXJ
+Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b335eeb340so22797927b3.0
+        for <linux-pm@vger.kernel.org>; Mon, 07 Dec 2026 05:09:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796648997; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Yhb5smkw8/+/SLlzRnixLK50Fleo+eA+pR2YZ5xE+6aMBayjQtcQIocXenraAGWIlx
+         J9qb3LYFA7zPgzS2L3wagcSfTgE4PcsLfV1o4pIUe83C2Tk+Jzk6YjLQpop215MtmJ/p
+         vqtYeuFTMh89RVeN++1FXkBI+vch5Dtj1VpEinWnEKbS8Jl5vmKD2aq1h5hj0248cQk3
+         daC6B4jM5+X/h6MBISz1T7iNIvXmCgLu5xIeG/8Qf6RGUH4+z0zaMUnq6Y3mB0MVXfBm
+         nV2Co6INjJAUELWZV0HlTKp4x7gqzaVKzXVKtTfYAOCbT/0gHIHOPY+CnaE7forANAQa
+         1p/w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=qBgJiJh214SlIWm53n5Oj3uE5r0j7gXV0gTWroS2nzk=;
+        fh=yEs3i5zXWpYnFn/T6sHW4Z2sVwC5nD5Rh3Lv7vj+ilY=;
+        b=EpiJhoGBT0eVoWzv3zKE4rfaDZRl5+H/9YisYSQ4LeTcwv482zvL9PK67radzBNrbZ
+         PzDuI/W5RUVjuQLXiOjy3dIWfncMs+ulxHQXMx7hx350zi69pzFI0AwPtFE6NB15N6kJ
+         08smL6G5eIkPgA2BRXQdtxTM69PLjMhRtUGc911956LYNgOkQd0deIVkM4Q/2DVC94UW
+         20Kp45sfVyrUdSQW8BFaBGlXwy6AS23RrDwpjIPwWVUUy2ZggzbqEbuD+kX5wES8o8yQ
+         AH4onoIHNHLW/x4UDMWrMQ18npRRuKWc8AwGYLSRdPw//SNrlHMUWw+hw2x94vcsfssp
+         D3Sg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796648913; x=1828184913;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=b0IuIk3IKXGeOfJvs/J86BBDs+bAqJwXS+NTNsLAXao=;
-  b=dkOszqIIk5kZcy5htlYr3AAiSs0Mh+EOYxVGzBIP0wyLxsFNb6aSX7Lw
-   bFGUv48gjz0EkkaEEd8LcFfM5fSVFPMmD+Qs8o9BS0Sfiksrl2oqLqWbA
-   ALKFipCikPouy+PwHAc7ztX/wyuu0dkoU2FROgTtKafHP3Z8EwbjyRN+d
-   hnhPHmLAIFxhdISHUNir88ws1NoYU7ZfmFJL5crrCORdBk/uxp4t9fuv6
-   /SyA3cv9j2pR1w3oh93QJ6QLCZnynBYMIdwF7jMf+qzjM9U69m7OUEDXF
-   GqaKqaJecDwMXT+rhdv9gtX/VbIkdgKMjUE0dsGgALF8INrL41rWipukb
-   g==;
-X-CSE-ConnectionGUID: /L9WUVzNRM6aU5GRwILQ7Q==
-X-CSE-MsgGUID: jgsZ8i/gSzGck6PX5WyB0Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5540429"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5540429"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 05:08:32 -0800
-X-CSE-ConnectionGUID: YcChCduXSiCfhK/U0VtwSA==
-X-CSE-MsgGUID: Kt8pdeLjT668Fly6+hH/5A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="15165310"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa009.jf.intel.com with ESMTP; 07 Dec 2026 05:08:26 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xaYS6-00000001peb-21XS;
-	Mon, 07 Dec 2026 13:08:22 +0000
-Date: Mon, 7 Dec 2026 21:08:19 +0800
-From: kernel test robot <lkp@intel.com>
-To: Brian Masney <bmasney@redhat.com>, Ulf Hansson <ulfh@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Georgi Djakov <djakov@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Artur =?utf-8?B?xZp3aWdvxYQ=?= <a.swigon@samsung.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH v4 4/9] driver: core: add dev_shared_sync_state()
-Message-ID: <20261207210629.SSNzPyIB-lkp@intel.com>
-References: <20261206-clk-sync-state-v4-4-5990a685ecc6@redhat.com>
+        d=chromium.org; s=google; t=1796648997; x=1797253797; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qBgJiJh214SlIWm53n5Oj3uE5r0j7gXV0gTWroS2nzk=;
+        b=bcFKgIXJ+U/4ONXdjMGsh0FcmYrCBakhPEcvgYG6BglRrsg2Cr64GleK5J9he6bnWZ
+         xaFEA088mLMgZhP9BzpgGqsOwp2JehNpUPhgqR9njMUBXz8ozFzT5AWM0BzVTtefHbsf
+         f5OLyr9dSIxLPQXYrNPFTjBYV3T4VEWPMAiTw=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796648997; x=1797253797;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qBgJiJh214SlIWm53n5Oj3uE5r0j7gXV0gTWroS2nzk=;
+        b=NGwmzeAZm20paiwGRNpBR44mXgajfqfgP9jhnHJFfjiHLtNPDsytoJyetZLBLZw/0/
+         wt0jDGNd7droZ1atNkuZ7QCC6M6Sm/JjvSkH3y94rYR0+fYmGO9DMzfWNMzHv0hytPtJ
+         i/9d7FS4kPB2B+OggqFC4l4szEhHXEahZhkHE5GIiWH/e3v9Sbx1lmft3mvjlU/fCt6I
+         qhmjG166FlBAQ1YWsQATJmKWozd1L6zuuSuKyMt4iMqDIfNcZLHQUpZ+4yw41FCvFr6m
+         m+6rSolVMg4CWV7xyjgk3pIIFENimoAxTHgMu9mV1O8EKB6lekHkKTbD8hkoO8tEdHXn
+         /qXw==
+X-Forwarded-Encrypted: i=1; AL+hErEhpS0QThUST7mOPT2Z1jiFlbsvQQd+UKwNvv9//GnLzrOLBepTqmHIiZv9LvVmtXvxPz7aU8KAAA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGZY9aa4qFr9KACMjjxXLLaEau0kS3Dq1zLFR7RRvJ6LsktjREQ
+	tDWd2tvwhTe4q0M/BYf+An2u2Y0OIRgOsi0PvPAJ6T1vrlnZmlXqSx1WmgBozkpekOkJ7vSoujV
+	LH8A6AlI3VBdbashvpymHsOWQI3vQsbCyTDQeVQ8r
+X-Gm-Gg: AZFdTZcKcRD/OQMfrgOPaNSRrVnYalRNnAkcxUFeBUGYyBSVYXs1Z3DAHQqD8stYaVo
+	Csb4e6I1yL6dOhedQb6p30yrwwFeabyVqJckE+O7SacrNvbAIek3XQTbFM0aAvBWZmZgoJTR/hI
+	Ya4kyboUiKxjv3gpyhgMqNSKDlipyiWAr5tD259CxLf284TW5wCsuV4BPHo0PwfGwogpUpDz8Tf
+	vX2w2u/kXPYgo6H3dil3d4BHUoNzfgw1cRCOgThtI/CNcTKxmH2MswCRhto5VXfk2Es5JCLndhy
+	DKG9BXtpfRdvUB8dgRG73bjq26ha5ptToLcB8SsRdi6RoJGESTjQIvvMzdGnRIyTlR286JaBTT5
+	bO6kZWZA+4HbPyEL2APC+EJ1AI1+tiJU6U2d1o0Pf8fLLTu7W05JyO39tzXU=
+X-Received: by 2002:a05:690c:6b0b:b0:8ab:40c4:ed5 with SMTP id
+ 00721157ae682-8b660deb3e3mr37184927b3.111.1796648997158; Mon, 07 Dec 2026
+ 05:09:57 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -104,66 +101,59 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206-clk-sync-state-v4-4-5990a685ecc6@redhat.com>
+References: <20261126081155.501493-1-wenst@chromium.org> <20261126081155.501493-2-wenst@chromium.org>
+ <CA+V-a8tqzDTbMu5375vub=DBHmpJWW2TvUGKfsuPf_gjpSuC=w@mail.gmail.com>
+ <awgoaQTep07E_w6i@shikoro> <awhNqrbdy_pJ9r0T@ashevche-desk.local> <ujnzfnj666gkvu6zdpsqt7qovc65fnthxirlykeinjcgy6islj@ya35vuxrl4cp>
+In-Reply-To: <ujnzfnj666gkvu6zdpsqt7qovc65fnthxirlykeinjcgy6islj@ya35vuxrl4cp>
+From: Chen-Yu Tsai <wenst@chromium.org>
+Date: Mon, 7 Dec 2026 22:09:45 +0900
+X-Gm-Features: Aa3M54qhHjN2xJYxExT_5e_wx2X9_RL-O-7k6eGucJdkm_x1Jn9Xh-KSTUYqP0k
+Message-ID: <CAGXv+5HXS17bhQ5Jv5Bu7ctqYSETiZcq0vdGDewmDWgDxoka-A@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] power: sequencing: Allow desc=NULL in
+ enable/disable stub functions
+To: Bartosz Golaszewski <brgl@kernel.org>
+Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, 
+	Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+	"Lad, Prabhakar" <prabhakar.csengg@gmail.com>, 
+	Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>, 
+	Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
+	=?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>, linux-pm@vger.kernel.org, linux-iio@vger.kernel.org, 
+	linux-renesas-soc@vger.kernel.org, 
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
+	Geert Uytterhoeven <geert+renesas@glider.be>, Biju Das <biju.das.jz@bp.renesas.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Brian,
+On Fri, Nov 27, 2026 at 12:33=E2=80=AFAM Bartosz Golaszewski <brgl@kernel.o=
+rg> wrote:
+>
+> On Thu, Nov 26, 2026 at 05:18:02PM +0200, Andy Shevchenko wrote:
+> > On Thu, Nov 26, 2026 at 01:39:09PM +0100, Wolfram Sang wrote:
+> >
+> > ...
+> >
+> > > > >  static inline int pwrseq_enable(struct pwrseq_desc *desc)
+> > > > >  {
+> > > > > +       if (!desc)
+> > > > > +               return 0;
+> > > > > +
+> > > > >         return -ENOSYS;
+> > >
+> > > Bike-shedding alert: What about the ternary operator? It is nicely
+> > > concise here:
+> > >
+> > >     return desc ? -ENOSYS : 0;
+> >
+> > In long term this may grow to something else and ternary would be harde=
+r
+> > to read. (Gave a comment with my true love to ternary and Elvis in part=
+icular.)
+> >
+>
+> I prefer an explicit early return.
 
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Brian-Masney/clk-implement-sync_state-support/20261206-204934
-base:   6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-patch link:    https://lore.kernel.org/r/20261206-clk-sync-state-v4-4-5990a685ecc6%40redhat.com
-patch subject: [PATCH v4 4/9] driver: core: add dev_shared_sync_state()
-config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261207/20261207210629.SSNzPyIB-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261207/20261207210629.SSNzPyIB-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261207210629.SSNzPyIB-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   ld: vmlinux.o: in function `dev_shared_sync_state':
->> drivers/base/core.c:3279:(.text+0xb157e7): undefined reference to `genpd_sync_state'
+So I guess this is ready for you to pick?
 
 
-vim +3279 drivers/base/core.c
-
-  3256	
-  3257	/**
-  3258	 * dev_shared_sync_state - shared sync_state callback for multi-resource devices
-  3259	 * @dev: device whose consumers have all probed
-  3260	 *
-  3261	 * A single device node can be a provider for several kinds of resources at
-  3262	 * once (clocks, interconnects, power domains, ...), but the driver core only
-  3263	 * allows a single sync_state callback per device.  Rather than have each
-  3264	 * framework install its own (mutually exclusive) callback, the clk, icc and
-  3265	 * genpd subsystems all install this one shared callback via
-  3266	 * dev_set_drv_sync_state().  Because they install the same function pointer,
-  3267	 * there is no collision, and every relevant framework gets a chance to run its
-  3268	 * sync_state handling once all consumers of @dev have probed.
-  3269	 */
-  3270	void dev_shared_sync_state(struct device *dev)
-  3271	{
-  3272	#if IS_ENABLED(CONFIG_COMMON_CLK)
-  3273		clk_sync_state(dev);
-  3274	#endif
-  3275	#if IS_ENABLED(CONFIG_INTERCONNECT)
-  3276		icc_sync_state(dev);
-  3277	#endif
-  3278	#if IS_ENABLED(CONFIG_PM_GENERIC_DOMAINS)
-> 3279		genpd_sync_state(dev);
-  3280	#endif
-  3281	}
-  3282	EXPORT_SYMBOL_GPL(dev_shared_sync_state);
-  3283	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+ChenYu
