@@ -1,64 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796683015;
-	b=Cq3WJE26dv59yO0KThD6y4HLmIDhHDiPxzgW28rlIXghHpuNuQcIVkiTvSGWMWUZY2nK
-	 X4CJiYIRn20pL+KGHiTO+vu+IZ9af81MD6DxF/gxbMJGX+/s5SuFlWXczhhfTe63/LNKf
-	 +Eqq9gSDQcH5KkBIg32mS+gkXBzcZpvOz3QDQmQv7mO7r2y3ECzS3Ii8B/kQ0Qxp9P5FU
-	 +XH1S1SUGu5dm8EAo/cCxDTUV3O6B/YHyKhZZYG13rCsAnWN9Ci1yEY7EFzkj7blzs8b5
-	 3WWngmAenJ1Vz26SbzcEKivb617441tiL/g2nE+TEVYRCmtplTCcItjFqSpppXf36xQ==
+	t=1796683052;
+	b=SmsBzWkPsNGeLr5kIIDqOvhGx57hhwsACW95Ip0UnBLtvwYSmz9yZoIi71+BcZ7rnPNr
+	 eGlvftXnrL/Wc9sQUtYAKyVMjI0cgspcSLqR7o15b0SHRY1NGheNvYDnMI8hknLAvQaH9
+	 MVw1OPaxSQHtEGGwu47j4HOqWL91DLYgv2B6gKgQbF3KPG1mHlQXWBHNxXZxA7NzV6FxV
+	 Kdbkt+g44HAMcraQ5vcbah0001cIJDBmOrefetofREKyxSj67sQtJeTSEWNhjcG6LCd0G
+	 gYeekflqRIw0RlB9AWHemBkiABg/GptUrKK3XTjRBJLZ5VGYLkW5rwpsT0/qGH+hpXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796683015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796683052;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=nyM6lhIm5WYWbLfSK5KTCd3bnX85dKeSCFlPZrIFkHw=;
-	b=Yj2oq1tK67E+X25hM7klmnBMX8/Mq/ac2wodhTPaJHEn/fGoHTlOcFr2m0NaMj1gQQd4
-	 IjvqO7hjoIGFsfjXr3iRPME5djE73qvFR9yWPeEuhCk7H4rXFJBdTuqS17ep76IaiKwOc
-	 LfYurhdr11AFlWs7J9/gFpBd9YCUqZb7dIxZAchFuZ0Vguy7DzNPXmyf1yh/OoPrhfj3U
-	 AqwIT2DwUXGwNk/qSIqXdkyDgh4ylqxMHjujnPKcpKEDIG21ASire0xjA8lVOXCpYUQAJ
-	 BW72MQuWMfh5QFSsLagmvtgtaJm54dJ2rnoHmET2s9XKzE3TevjtjpC0yI6dqk8bBYQ==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=1yPGqAw1NPOGdYo5WnocIb873JCIP3n2FzWQu4QM2vQ=;
+	b=mOttm9VIdD4NQZFgohaeWpLiKzB1d+hqFv3hAWab6G+oKEKS6/xef6pW1i2lbKxLLI5k
+	 p1+i2JCUfiVBI8+T58oZzxEWlxsakx9Vb8XVAWTKXatqhKA2uhJJuLP85oXUrzOFHLUxN
+	 Z71FL3nUWV71egp2WByAzUuHUXKbfKW3r7x2npkuBATtvWKRih+h+AOISRrg1WZFb1cLA
+	 qfocNlrzljpNqVAc/urQJuoWkyyZ6XIyJObfx3XPNZIlDHdz+QJNagPJeCWeDMlKB/fsu
+	 rp/yxwEJDLZB8fdB4z6UQC67Q/yobTEnJ14EzbPontg+i2J9SVn8+m2usIcfrfg4K8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OI9zKY4f;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYaoztxo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25509606A334;
-	Mon,  7 Dec 2026 22:36:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF01D606A32F;
+	Mon,  7 Dec 2026 22:37:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OI9zKY4f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CA891F00936;
-	Mon,  7 Dec 2026 22:36:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYaoztxo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 134D21F00936;
+	Mon,  7 Dec 2026 22:37:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796683014;
-	bh=nyM6lhIm5WYWbLfSK5KTCd3bnX85dKeSCFlPZrIFkHw=;
+	s=k20260515; t=1796683052;
+	bh=1yPGqAw1NPOGdYo5WnocIb873JCIP3n2FzWQu4QM2vQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OI9zKY4fWAPm7CUy4rLzesWwPtpN5g9XidgGtt1BB4IbcivoggXW6y9s7hHSo5jGS
-	 VgElOlhbmN4VEI7FQA5e0iuNMIlTKfXMwENedfdQlmD3yGF17ve3LMYIwDNAJED6c0
-	 FRO3D35zJY6/GS6MCpBDQotAXy8sO8/flXw6wSJen04trOCKeyUHEH2DNjfyJlYGW6
-	 1SiKt+Ega3po7faVqxFEQ7tdY2tIFkGrp7ERFqevZ8g3E9lwEvGvRorKlohgQU3Yu7
-	 O80uWZwcYr96maWNw0IjmLuhHH6isZODS2foV3ygM6ukW7sARyDRQptMARiARv+AeN
-	 QC7JhEmU+fxLg==
-Date: Mon, 7 Dec 2026 16:36:52 -0600
+	b=CYaoztxocVX12xR/GD8nIHMLIwURC3cao0OPRuJ7x92IVUS3WJMwlwnYebo0fy7AU
+	 CaN01EFWnusfjpcFCMRIGNSMTyVrjf62zOrytqIFMfwGI/8PaUGdzH/XEr+YDAkwUT
+	 SwD/smsV3tmHD4EW8fY2IfAK0a7MBLsOY5OPYTJKf4ICTQxZdvtL/7SAahAfQ5MxIF
+	 lOsQHLerQuwv1ZotatmOhsiObTrHRiEpwONqWZDgQjM0YUBGa0m+mDt2hspRNDtdjz
+	 gc7y14IgPP5250MMSM/0dM0YGOFDqa8/W3yx0Rx5oU3OYWBlG+Zp9W+UG8HduB//2g
+	 Vhv5OVeMdjP3A==
+Date: Mon, 7 Dec 2026 16:37:30 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: =?iso-8859-1?B?TW9sbuFyIE3hdOk=?= <r4nd3l8888@gmail.com>
-Cc: Conor Dooley <conor+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
-	Chen-Yu Tsai <wens@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
-	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>, mfd@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	Aidan MacDonald <aidanmacdonald.0x0@gmail.com>,
-	Sebastian Reichel <sre@kernel.org>, linux-input@vger.kernel.org,
-	Alex Bee <knaerzche@gmail.com>, Mark Brown <broonie@kernel.org>,
-	Andy Shevchenko <andy@kernel.org>,
+To: Mikhail Kalashnikov <iuncuim@gmail.com>
+Cc: linux-pm@vger.kernel.org, Andre Przywara <andre.przywara@arm.com>,
+	linux-sunxi@lists.linux.dev, Vasily Khoruzhick <anarsoul@gmail.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Lee Jones <lee@kernel.org>
-Subject: Re: [PATCH v8 03/10] dt-bindings: mfd: x-powers,axp152: Describe
- AXP192 regulator properties
-Message-ID: <179668301223.3545887.8661990911935384095.robh@kernel.org>
-References: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
- <20261207-axp192-v8-3-26fc6a4890b4@gmail.com>
+	"Rafael J. Wysocki" <rafael@kernel.org>, devicetree@vger.kernel.org,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Juan Manuel =?iso-8859-1?Q?L=F3pez?= Carrillo <juanmanuellopezcarrillo@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Zhang Rui <rui.zhang@intel.com>, Conor Dooley <conor+dt@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	linux-kernel@vger.kernel.org, Yangtao Li <tiny.windzz@gmail.com>,
+	Chen-Yu Tsai <wens@kernel.org>
+Subject: Re: [PATCH v7 1/5] dt-bindings: thermal: sun8i: Add A523 THS0/1
+ controllers
+Message-ID: <179668304957.3546916.8459088302451954835.robh@kernel.org>
+References: <cover.1796378254.git.iuncuim@gmail.com>
+ <05f62012c04954682f3090459e680de14e6eea37.1796378254.git.iuncuim@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -68,30 +70,41 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261207-axp192-v8-3-26fc6a4890b4@gmail.com>
+In-Reply-To: <05f62012c04954682f3090459e680de14e6eea37.1796378254.git.iuncuim@gmail.com>
 
 
-On Mon, 07 Dec 2026 13:39:23 +0100, Molnár Máté wrote:
-> The AXP192 was added to the binding without its regulator specifics, so
-> AXP192 boards fail dtbs_check:
+On Fri, 04 Dec 2026 18:43:02 +0800, Mikhail Kalashnikov wrote:
+> The A523 has two thermal controllers built from the same register block,
+> but they are wired differently and are not interchangeable in the device
+> tree, so they need separate compatibles:
 > 
-> - x-powers,dcdc-freq falls into the 1800-4050 kHz branch meant for the
->   AXP22x and newer, but the AXP192 DC-DC runs at 900-2025 kHz with a
->   1500 kHz default.
-> - LDO2 and LDO3 share one input pin, LDOIN, which has no supply property.
-> - N_VBUSEN is an input on the AXP192, as on the AXP20x, so
->   x-powers,drive-vbus-en does not apply.
+>   * THS0 has a single sensor (DRAM) and is addressed without a sensor
+>     index, i.e. #thermal-sensor-cells = <0>. It uses CLK_GPADC0 and its
+>     own interrupt.
+>   * THS1 has four sensors (big CPU cluster, little CPU cluster, GPU and
+>     NPU) that are addressed by index, i.e. #thermal-sensor-cells = <1>.
+>     It uses CLK_GPADC1 and its own interrupt.
 > 
-> Also note that the AXP192 DCDC2 takes the same ramp delay values as the
-> AXP209.
+> A single compatible cannot describe both: #thermal-sensor-cells differs
+> between them, and the driver also needs the sensor count to tell which
+> calibration fields in the eFuse belong to which controller.
 > 
-> Signed-off-by: Molnár Máté <r4nd3l8888@gmail.com>
+> Both controllers share the bus clock and the reset line, and both take
+> their calibration data from the same two nvmem cells.
+> 
+> The calibration data for both thermal controllers (THS0, THS1) is split
+> across two nvmem cells at different offsets, requiring the two cells
+> to be read and merged. To maintain backward compatibility, the name of
+> the old cell remains "calibration" and the new cell is named
+> "calibration-second-part".
+> 
+> Signed-off-by: Mikhail Kalashnikov <iuncuim@gmail.com>
+> Reviewed-by: Chen-Yu Tsai <wens@kernel.org>
 > ---
->  .../devicetree/bindings/mfd/x-powers,axp152.yaml   | 35 ++++++++++++++++++++--
->  1 file changed, 33 insertions(+), 2 deletions(-)
+>  .../thermal/allwinner,sun8i-a83t-ths.yaml     | 34 +++++++++++++++++--
+>  1 file changed, 31 insertions(+), 3 deletions(-)
 > 
 
 Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
