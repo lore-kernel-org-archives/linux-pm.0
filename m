@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796747751;
-	b=ywEOxEN6hiKu8TE00ayYxGiSHloq5fdQJDCNTUrz0uxvkh32rCzjRtpaychNO5sIE7YT
-	 EN4veSstQExiblCoXb5XWTDivoimukwLvAqUDkj1hlVpaHHgQ+qRLlhsNcXZDH0+aQw/+
-	 jpuLv//zaqLmkUMf+k6EATxnsFx29m2FPbHx9TREomFx3684al4vXmAcYQZ0IpxhRcvg9
-	 hFdiOuAn1NEwpS7e8mV8B5rJgGantLY7HYdYczcXEMv76iILOfOt3367H9a3gTjyoF6fM
-	 3Z7j859ix/4Ku2YEdcDw+0xqV0pFBNe2YyTQme4mWvO7yz1bNAqxWYvCq1m4A+gbM1g==
+	b=onRdsXNxIr9g5COHYaXnZXzkdBBox6yDlxoVj8Thb0dXn8eJu2izQoo1ofgTupMa6AB7
+	 FYaJTPe6Znw/G8bIanEdE5gLDaSSvere0M/Kvw+j+LFyz2WrlH5yLWPGrvFD5xTVClIJ8
+	 R5HH243MgAPbyh2EFnttT6TFm2bVCZ6EenDGwn7ktVo6j96Nm6IjxCv4mlnAz2obxX5q2
+	 +RNy4KPGb7/mQZ24xg61OjLUqJVBHvk1VqKsgUulxKGf39tJQv/vbfQQaAfgAGgFeEYu1
+	 yhvb6GjNnfa6/vKm64PnaMNWLMo1weEvWTQPG8UEtX1eCuqTZjO/R5hOHgVWAMSukGg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796747751;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KztY4HQZ26UCbnGccPfdh9P+02vV6ai6aH5jffow6Lo=;
-	b=GbgIAhtgHBa7ybf0Zft4eR/l78YSNTJnDqJNNbjGKZ2Ka1RoMlgsIEkYIXsQ24x3yeRi
-	 X5suQtLjVGWjfNzZwi3hCNYPsuoMEjIIyAzw4OMCRhvoEjJK6p0yveOfDVrJRFRU48h6O
-	 Q5JwSCDMP0vtSGyZC7HA6tySGRuqYSIzWC0C3V3gkwb6UhXxWFUmqnqmPPee/DJdQgi9G
-	 qT3GQRZY/aPWY6llEanQbhaImcG6XV4N1frSc25cuzd6L5QKi8mfbAvlDfj8t4KY2S82l
-	 pK9f/wmoBXFq5gB8ONH3Jx4lK/pg4h5+M7hxaTbGnaqIoTdLib6IP8kVjspLv9j+MgQ==
+	bh=GECbc3PZDKPnNEf/6+FomFNIXL91yOhxgEsnuMoQDlg=;
+	b=QL0PeG2mopaHpzE67azJGFj/mtE/mDDLtsGJd5uUNi8T1GS7lpvb7pNMVB1SLllZEwK9
+	 TgvIKh5NL8OFkIIyOhGLn8qHCQXKp3Xy0Jkr5d3bZWYZg6pVTPlpx2XfZpmmNrOEuBOdr
+	 0TIFDhMUsWqDIfUBz+JSH+Da6BwrWau040ulPphZZZPZrrhcWh6h/AsvOp3EhYsC0tSXK
+	 ZWzJyj0ZoETB/lP86XyKiXMHUxnbn1aSAFPGSGfmvYlpvP4Z1lKILAT9lbEzLFaqwMmbc
+	 mxEHi9GqHOcIWFxRrSI0XkMW1Y9MA9VzJmIP5QrfkmKrdObi4XBXhyjjMbh3U/tFlJw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTFdcShD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpjZu2Ts;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AB01606A689;
-	Tue,  8 Dec 2026 16:35:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79BF6606A693;
+	Tue,  8 Dec 2026 16:35:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTFdcShD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpjZu2Ts
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796747750;
-	b=EmxSxTAXbnFgEDKPCMWo+dUN8XvocwWAjvqc09Yp4BcUMBZ4Mxs4aHZCu4K2mBREEnCm
-	 dfKF5CtXfVzOESY9mnfRBRwimv4NWJxEeZHsyqvFcqiJSLp9pHiuql5WZ7ZzdzDFlymKR
-	 yjUx0bLaviHRzW0ilrzLsNPMMnc5fgbVJrqRewCSn7AY1QNhpx2NzzOhiSvKm/ROTp3SA
-	 hqYJ5z27sz+BCB9Ew0S44AHZkis9XdHgl7mXe29Jl4A/orJSN8GrRHEWoIR26hGfZ/GL2
-	 Yg6DuQYGb7L7Sh4qDzZzn5R6yiI2H6NWfxrbtEsz2gC7qgiyOx+L3MhnQd6obzmI9gw==
+	t=1796747751;
+	b=ScRAWAHuaXLm6fr+pWeslcGqf03aQ2N+sGd66IaJ2jkttM/a9O4GHSrO99bBAdZ/m9GU
+	 bGBJDTPgoVdRtmX+6G/KBDiSdo1LrNNUgCdxRpyRWvQa18avQvYnYVNt24olQEryozQPE
+	 UoKXVFEZItvnpCM+Kx71N1NhdivOPG29nr+U+OltdyFIn3JvLWgVpZJSHZFXl3B6zwIoM
+	 Y+w43PJZ55TEM9cgctRCRwJj4y5YXcpI+tvU3rnE3qFn4HhNDcbJCU5E6Rme/lSSWHiOa
+	 uzb63NVVaPFgW57iKLx2ovOkux9LBkPqVOi6aD0CWCztQbCfE7G5Cd35fFT5UVEZUEw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796747750;
+	c=relaxed/relaxed; t=1796747751;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KztY4HQZ26UCbnGccPfdh9P+02vV6ai6aH5jffow6Lo=;
-	b=KMLOAGofgvU+RKmXTrx+50dCgmzSUGfhQcljPpjXLtJTC9ezQ5fAX47gN+5H2pnznXn7
-	 4RQQ1EJXh3S5NLysK7FS0ZD8LmjRSelt/jcJEJGuSmxH9xtUzy2kh0ZJswz8Wxhva9y+I
-	 8dAEjXZmChfanL1foIwiIvJYhQ6qkHfTRRP6LoFzVTwBWV/wlYYWjGw5LwgVqQOMa4JRp
-	 TP3xVuGgeVUWnmhDP+TI2TFShM3NwhL/WAFsqY3of30VTu26dG5o/DfjolXwnONuSuaHz
-	 TXmHKKJWeBXgia2Lb+ptOG7u6xGWPcXrtC7DItI8z8pwNvusA0Zo4IIY2KNFNbPHoDQ==
+	bh=GECbc3PZDKPnNEf/6+FomFNIXL91yOhxgEsnuMoQDlg=;
+	b=pDIsOdUy1B04SfVXC5r4yZqfaDuaRyihDqUW3jGROsUoQNtIQifwmRRoikihsv1X9yFl
+	 cgb9mBDPcAivl8zOrrClGSUQX3Pz0WMg6fwycDauKsF1J6h3YkT+ipd7GPZ1suxmOMyts
+	 fHBDT9vhTu+sGXIe0OCHYVuFxvZA+KG6D0JqUynSEwKPsmgT1VxYZMZqiOyfZzcwY6Ljl
+	 SOg6IGN9G0mrFH3M3fEa1y48YcnueADs3avjvRFoBNxADmAvEcDUESyWRE+Ef4AZuXpE/
+	 Mwc0ysujLj5NykwEa7i+gb2NqRjw1O3bp6AC9KgtEKUjwa7YPmken1YwE1keLfIB9zw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F13C41F00A06;
-	Tue,  8 Dec 2026 16:35:49 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4FB911F00A13;
+	Tue,  8 Dec 2026 16:35:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796747750;
-	bh=KztY4HQZ26UCbnGccPfdh9P+02vV6ai6aH5jffow6Lo=;
+	s=k20260515; t=1796747751;
+	bh=GECbc3PZDKPnNEf/6+FomFNIXL91yOhxgEsnuMoQDlg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dTFdcShDoHWDGboQ0l8+ineMmFHxd0l3zSqFnKj824DVFRHjdBJBrZXpqd6SPvp8J
-	 dMK4AuKDZam2u5JpzjqeEHe9I2/6OxjM02SRnzXcnn6RTV4lSQrO1FTglKTomj7CKu
-	 /MQXlEkEjdReJF8w7bq+CwASJ1s2+RNaPfCK4t3QWbz3iNiagh2oeNNhiC2e8KpMAi
-	 SQXR0OjxNHJlKh1YJp/cBzhek7s4hLhYdsQf3urcPjAiIX0jtqNxKedZQAkNqeZbET
-	 P1zAUGYKFQnARnzSBiczVMqt7T6yK0P2UVIWBCjK5or6W+3RNyIGwY+/TfypU8+6Y3
-	 ERm8p3NaK22sA==
+	b=jpjZu2Tsuw5cdWpiRR3cKypy4FzjCSNpRmH9lqPxL9OUo/ClDg5uzL0Ay1wHl1Jng
+	 IQ5h+Jv3xwxx5Uv5kpc5Xxi9onO+Q611TwIEN1NPAGPt2nClKTklAe2xtyyy2tVEE8
+	 lwPGOKZooBqqdXYbdchFTQQCYyQ5NTGCf7comXdBgL5ov2wrhdd418bd7jjbi1HrsH
+	 3lBVsZ0NC1YGnqkHbZwVGZLqPn6TFJY/JkHjb34FGPdIXzT3xSxHUjtYPu3/czT9G5
+	 h4TCsDDspzxKr5BRC4h+3rCnCglmasG+EDeowao5Ht/w6G+rhJMbV8lWMync3imdFX
+	 M56vr5C52Z0Lg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7CEF95140C;
+	by lkml.kernel.org (Postfix) with ESMTP id D05B85141A;
 	Tue,  8 Dec 2026 16:35:49 +0000 (UTC)
 From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Date: Tue, 08 Dec 2026 17:35:46 +0100
-Subject: [PATCH 1/5] power: supply: core: report simple-battery
- temperatures in 0.1 deg C
+Date: Tue, 08 Dec 2026 17:35:48 +0100
+Subject: [PATCH 3/5] power: supply: max1720x: return -ENODATA when TTE or
+ TTF is unavailable
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-max1720x-fixes-v1-1-8fd6760bc8dd@ixit.cz>
+Message-Id: <20261208-max1720x-fixes-v1-3-8fd6760bc8dd@ixit.cz>
 References: <20261208-max1720x-fixes-v1-0-8fd6760bc8dd@ixit.cz>
 In-Reply-To: <20261208-max1720x-fixes-v1-0-8fd6760bc8dd@ixit.cz>
 To: Sebastian Reichel <sre@kernel.org>, 
@@ -97,99 +97,96 @@ Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
  linux-pm@vger.kernel.org, stable@vger.kernel.org, 
  phone-devel@vger.kernel.org, David Heidelberg <david@ixit.cz>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2710; i=david@ixit.cz;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2358; i=david@ixit.cz;
  h=from:subject:message-id;
- bh=tSKhqzVD3KeAEDT7Yb57upMl+6/288IqLMqy8/jJe6E=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrGDHkV/yPVvmRWRXhBuzM/0xv1bPGkpQRacv+i
- 2MT7u2eSGmJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxgx5AAKCRBgAj/E00kg
- ciJDD/0VEhuAV+bDbrKwqyA8y2sHyxEIiKk81sKUe4vM7FbC0V4QqDCYfVHzOMEuyZVflV766/6
- S6vEa8ZD3HcnSQ5EEJyaoQHI4AWrtj8iEOgd7cDYukKUrgjnC1pwt8yV4jLm5PR1pgRp7GOG8F4
- 8Hzbl+2KqfvSLgCxcvDxAxJkvTJibA/tVWjVPfx7hv2DGO8n3XZBdsLR19Pn8NKsSITAFgkWVnL
- f53My4u9I036YWYd1DP2qQbd9J/64Ch3upWp2OAB1tghuzWv2ApaFCi858olGacsfgdWXPPKV1c
- dr243VhDcIs62Fi+J9mdzN+DBd8UP+e/VsPlO8sxbSzH+BWzf9FNVrkHf865w1VCV/shF/mpwPH
- U1BhREIgkis8ydLxdYqedZZZq5XxWtBSmw5XrRzMTZpZTRp94AkJoCyrqUNmUg9EzMH9mVX4cmu
- +9O0nS137dVcd1AkMWi/mqQEez6maaz6xzv59HOzypcM7gpgdl4xSL1wlk7fHtJQ0ejKh1Ek76k
- NCpeX0qxXyYkYM8jtQNn0wSimbeYVSAwbB0GvG7iX0ZM71VdE174SOa5smjQWLmRLUrAsZj0/yV
- y0n7s5fR9UtAENlsHBxS5H5ACtaY/UdF9OZQGt2gIR/Lr1WFlnKo5BSUoZc+TpSF/xZMMeylUbi
- IL5GVfGQkKiPDiQ==
+ bh=l2whWuCEzrrOdFb313RDqKaPk53PtNc5tcXlw/TDhNU=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrGDHk/62fu/OwK9Q4FCw4C1VtZ+/dBKnYzU3wN
+ Tx9RpHbAfKJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxgx5AAKCRBgAj/E00kg
+ cv8oD/43GAyEf3UKmdqYMHqIjyRN/VCy0Mxm1olJN8H30woBwQ62hMkkVwcS6HXhq/Uw5GHvtZr
+ caYcAUQpG52Nc45lBkvPAi30kd21guNI0OPqdm3Djq8K5jBq+kD6YJeP+0uWpyVUdsxR/sO51QN
+ monRH3CcsLYqRkRnQDVmlqB3rp79/pzw49yc7RFPBO2nUkWgoPxdUTQmAnLDOh70wDgA9rS8VPY
+ yHBEUqAEN4403UrqogaEIMaPr5tfB11nGW4tuGvJNM7BzrwJDD/MM6VlYRxOr6mnlqNBMFAEPjR
+ yQo1IL6l5olGxMiDgK33rfynUpUGSnKNYa1urvJWwDg3AQnEK1PhkIYLErPSZPF5BFqkEWUYHkR
+ DLvzLy1KYMesebuIE3OdZvBl+m7n104ybjqStgdLUgCCRRoE6DIPVjV1Gz6DTAWNQongDXDR8eM
+ JFyfc3W9pn6W6r7KDBPdEyHboAV28f0+V9OKjMIbKWeptQshzHJq0x+LHArhAp4/CU9V4/Z6i92
+ KvFraLz7Yns66yHgYDUYvZqkddiIEGack99F+GuCdIB47cnkmU5+FfN0niT22f5YKi7ZMI/CkBu
+ /kSD/RwWDYSsW8KxwGCHXhSu8/h5yDm7QUDCON7B2XF5uRVXQN5Lty7JYckEliH7R4MzOUmDCb7
+ 5XjUJMVhlgSWXYw==
 X-Developer-Key: i=david@ixit.cz; a=openpgp;
  fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
 X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
 X-Original-From: David Heidelberg <david@ixit.cz>
 Reply-To: david@ixit.cz
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
 From: David Heidelberg <david@ixit.cz>
 
-struct power_supply_battery_info stores the temperature limits parsed
-from simple-battery ("alert-celsius", "ambient-celsius" and
-"operating-range-celsius") in degrees Celsius.
-The power supply class ABI, however, defines all POWER_SUPPLY_PROP_TEMP*
-properties in tenths of a degree Celsius.
+The MAX1720x TTE (0x11) and TTF (0x20) registers report 0xFFFF when the
+estimate is not applicable (e.g., TTF while discharging or TTE while
+charging). Currently the driver converts 0xFFFF to 368634 seconds
+(~102.4 hours).
 
-The core serves these properties directly from the battery info when a
-driver does not implement them itself (e.g. max1720x for TEMP_MAX or
-TEMP_ALERT_MAX). The values are passed through unconverted, so with:
+Return -ENODATA when either register reads U16_MAX, matching other
+ModelGauge m5 drivers such as max17042_battery.
 
-  operating-range-celsius = <0 55>;
-
-userspace reads temp_max = 55, i.e. 5.5 °C, instead of 550.
-
-Convert from 1 °C to 0.1 °C in power_supply_battery_info_get_prop() for
-all six temperature properties. struct power_supply_battery_info keeps
-using degrees Celsius, so drivers consuming the fields directly are
-unaffected.
-
-Fixes: 27a2195efa8d ("power: supply: core: auto-exposure of simple-battery data")
+Fixes: 479b6d04964b ("power: supply: add support for MAX1720x standalone fuel gauge")
 Cc: stable@vger.kernel.org
 Signed-off-by: David Heidelberg <david@ixit.cz>
 ---
- drivers/power/supply/power_supply_core.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ drivers/power/supply/max1720x_battery.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/power_supply_core.c
-index 4e8657f06bd03..5f454ec6fbba3 100644
---- a/drivers/power/supply/power_supply_core.c
-+++ b/drivers/power/supply/power_supply_core.c
-@@ -1103,32 +1103,32 @@ int power_supply_battery_info_get_prop(struct power_supply_battery_info *info,
- 		return 0;
- 	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT_MAX:
- 		val->intval = info->constant_charge_current_max_ua;
- 		return 0;
- 	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX:
- 		val->intval = info->constant_charge_voltage_max_uv;
- 		return 0;
- 	case POWER_SUPPLY_PROP_TEMP_AMBIENT_ALERT_MIN:
--		val->intval = info->temp_ambient_alert_min;
-+		val->intval = info->temp_ambient_alert_min * 10;
- 		return 0;
- 	case POWER_SUPPLY_PROP_TEMP_AMBIENT_ALERT_MAX:
--		val->intval = info->temp_ambient_alert_max;
-+		val->intval = info->temp_ambient_alert_max * 10;
- 		return 0;
- 	case POWER_SUPPLY_PROP_TEMP_ALERT_MIN:
--		val->intval = info->temp_alert_min;
-+		val->intval = info->temp_alert_min * 10;
- 		return 0;
- 	case POWER_SUPPLY_PROP_TEMP_ALERT_MAX:
--		val->intval = info->temp_alert_max;
-+		val->intval = info->temp_alert_max * 10;
- 		return 0;
- 	case POWER_SUPPLY_PROP_TEMP_MIN:
--		val->intval = info->temp_min;
-+		val->intval = info->temp_min * 10;
- 		return 0;
- 	case POWER_SUPPLY_PROP_TEMP_MAX:
--		val->intval = info->temp_max;
-+		val->intval = info->temp_max * 10;
- 		return 0;
- 	default:
- 		return -EINVAL;
- 	}
- }
- EXPORT_SYMBOL_GPL(power_supply_battery_info_get_prop);
+diff --git a/drivers/power/supply/max1720x_battery.c b/drivers/power/supply/max1720x_battery.c
+index 7ce6aac5e4d55..8109c73c0433a 100644
+--- a/drivers/power/supply/max1720x_battery.c
++++ b/drivers/power/supply/max1720x_battery.c
+@@ -4,16 +4,17 @@
+  *
+  * based on max1721x_battery.c
+  *
+  * Copyright (C) 2024 Liebherr-Electronics and Drives GmbH
+  */
  
- /**
+ #include <linux/bitfield.h>
+ #include <linux/i2c.h>
++#include <linux/limits.h>
+ #include <linux/module.h>
+ #include <linux/nvmem-provider.h>
+ #include <linux/power_supply.h>
+ #include <linux/regmap.h>
+ 
+ #include <linux/unaligned.h>
+ 
+ /* SBS compliant registers */
+@@ -397,20 +398,28 @@ static int max1720x_battery_get_property(struct power_supply *psy,
+ 		val->intval = max172xx_capacity_to_ps(reg_val, info);
+ 		break;
+ 	case POWER_SUPPLY_PROP_CHARGE_AVG:
+ 		ret = regmap_read(info->regmap, MAX172XX_REPCAP, &reg_val);
+ 		val->intval = max172xx_capacity_to_ps(reg_val, info);
+ 		break;
+ 	case POWER_SUPPLY_PROP_TIME_TO_EMPTY_AVG:
+ 		ret = regmap_read(info->regmap, MAX172XX_TTE, &reg_val);
++		if (ret < 0)
++			return ret;
++		if (reg_val == U16_MAX)
++			return -ENODATA;
+ 		val->intval = max172xx_time_to_ps(reg_val);
+ 		break;
+ 	case POWER_SUPPLY_PROP_TIME_TO_FULL_AVG:
+ 		ret = regmap_read(info->regmap, MAX172XX_TTF, &reg_val);
++		if (ret < 0)
++			return ret;
++		if (reg_val == U16_MAX)
++			return -ENODATA;
+ 		val->intval = max172xx_time_to_ps(reg_val);
+ 		break;
+ 	case POWER_SUPPLY_PROP_TEMP:
+ 		ret = regmap_read(info->regmap, MAX172XX_TEMP, &reg_val);
+ 		val->intval = max172xx_temperature_to_ps(reg_val);
+ 		break;
+ 	case POWER_SUPPLY_PROP_CURRENT_NOW:
+ 		ret = regmap_read(info->regmap, MAX172XX_CURRENT, &reg_val);
 
 -- 
 2.55.0
