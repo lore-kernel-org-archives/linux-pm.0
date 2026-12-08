@@ -1,94 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796690278;
-	b=tu2FrwGMTxXYmWi20Nl3RhahpsWUgTIBli860qhE8lZ1Mbe/m8fnahA18VotrkFsbYdm
-	 KBS/bFDWUVM+FNj6YhEKZZ8qPdtvAT8Y9FDU8uSY8s1ADRDINNxc0NYkNIB0pV8yIw27S
-	 9G6vaImKcfqyY/cWW++vt9nC0+TfFleePmq6o7ASuzoXciEEKpdsNgqACYFhcaD04kpgT
-	 d2u7K5aL282KFSdD86P2h6fBuxNGBdLGVTLKvVWCujTi20uMhANoHgYaMixRicb3J/YZ2
-	 VPkZOO7HtcLg0X+TdOzriZQNU9G8ztHl/W56dbdEJTgZ6VKbjd1rXeYJOzycgZSBIpQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796690278;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796692850;
+	b=y9tmBKqd3Al3c2UDf+EbA8FUUjoycpRfEQ+BQY6S8ikHPbzkzFFTNdznqbjt09MoKm6s
+	 V3HGDOcU0ren1R80vIw5aB0NA21PYCR2Gc09uN5GC12KYfLu9az7Za0/5RjB44eMcK6Bf
+	 LarwKjK70mOqOrZl02Ttts6jw0hc6VNJOSP8kwPr7IjsbLiBwmN5vARGniHWCu0PZGiaz
+	 3swwsS5NzKf97Q8jd+WE/x9OKWRm9n5Hm99auv3HWVs6/ylvWJF2D40bcGy6rRi1fJlsY
+	 2REKPejyNWOwyEn66AtnZn6TZvgs8ADpAAXEp1j4G2hwiP58ecQLhthKaSe53RxqiEA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796692850;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=TkdynoazTWwOVXlK6AmcVb/Jt5Ll7sAJF1MUOeOr3GM=;
-	b=qXlF08q58rz5wrcWq43Cl/4xX/9uea9DLbMh7vAPPn/NrvRU0s27buhejQUhnD18d2gE
-	 EfWMrt/K/zBdI9T3pRGoejilgOcmvjKdFNfYpCwvqfuEd0DNAp/oFHsDQkmTJACvlYnI4
-	 dkOjzmDxg3Jror/ex56/2gpIDpd10ps44IDMs42fMTJx7C++Fh4eANmGocoujKIrkng/g
-	 rp7mzU/kGi9xgoLLip77qmcaOVy/qrCOjYtrM/nT+GXoORK9O9aJ7cvEq7tydbnK3fbn5
-	 Q9kAAojkchnHoRy6NLQraSWGKE1p8H4KwHOYAPBNV5aprc5UrDSkdfvgoUq2cgJ5w4g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iu27cgWI;
-	arc=none smtp.remote-ip=209.85.210.180
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ocHNtklOND1oPjQ0LSP/swaL1khDdM/2MIjjRjBD3fY=;
+	b=3tZC2aHbCTJaYJAZ6NTCeJJfm/MQtpDrLAgRgLGj33aWG12pLa4I6ieB1MXaU44A/4JE
+	 lT0QJ5wYJ26KqIYJ2gI9zOvHQ0yq5lPng8HJzMqkRQpIM+RcJuX5vqPd3ZjOq2Jn+rZY6
+	 fMb+RjwgfT660HeP7UEGMnYzMDgETxn0q5YSXX3pd+Sl88Xr630cpCJBXyRc4lWzUZqsU
+	 c0DEHkO5BrAC+MC/EU+5W1aUWoZ2km1WqHwTPB6B9Vlv7QG5x5EyD3DGNIPLOnxVxNBUr
+	 rycx9K013PHM4vK5H3S3+mGDdemxbEL41luroOWkQtesNlNLn5vsJ4RCIadywtHGVLQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IrxF7Xvj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11505606A33F
-	for <linux-pm@vger.kernel.org>; Tue,  8 Dec 2026 00:37:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11505606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B40606A330
+	for <linux-pm@vger.kernel.org>; Tue,  8 Dec 2026 01:20:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85B40606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iu27cgWI
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so2630046b3a.3
-        for <linux-pm@vger.kernel.org>; Mon, 07 Dec 2026 16:37:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IrxF7Xvj
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c5572d0ab22so91498966b.0
+        for <linux-pm@vger.kernel.org>; Mon, 07 Dec 2026 17:20:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796692849; cv=none;
+        d=google.com; s=arc-20260327;
+        b=k3XTNwnPMwl3gdLLXm6AQZOuMlvpmrn5aG+MdQrxXxqAQoYbHPVU72k6ciHO4pyJyM
+         e78yFTsPrzA4RrHjm2CA+C0lUbV6RueoKsuI0JXGvAjtxd4f4Icfxl/x8HO5rfZ6hqR9
+         XhUn5nA/pblhJIWGsFU5InKPglr1OpqZsZWKGssl4eoZh6mARLh5tA5JYyyzMTQ05+VR
+         z3/JfmfO5REe9rmAOO5x09vVaL3XoZXs+DdWDLIrYRaYJnbPXge90PEdM4f/GAPQcqVO
+         Nbz2oEqqnTZQWsapDC8Z/RTh6hHBXE9UZsgZv9sjO06GmK632UAKvhfoboo7teSFFWeb
+         Pspg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ocHNtklOND1oPjQ0LSP/swaL1khDdM/2MIjjRjBD3fY=;
+        fh=1uET3QTvDB30JStv//dcGFgd08kqXFTGLuM4ASMkquw=;
+        b=IgzkR/9X8aBDYktztj8R6dMcReL17dKoaLKrctv24hyyYh7NdzGVTmApsOmgZo2ke7
+         Q2+P+4Qgxs9mFTwNOEa/QgGBw69V9bZigE4DRXfqxyNWdm/ygun71n+SXhSaMwsV9ufI
+         JPz58OufoFDJ073bZAwtdoVp7dL9aXvXZa1ilSzFK49sdLHRUJm43joJWAyXj19rCc3X
+         WgjuxVg25mvirnnq6JTOX6VfKGIU2Hg18GM+u7wk1uO6W0jKAluJcn8dWiC+RkLujzTY
+         LoPR2rgsNQZ1+CNoT0XMBMQNbjx87lYWg0k6+dOIW1RQf6U0VCnx1Q9MazNEb14RLs67
+         McIw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796690277; x=1797295077; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TkdynoazTWwOVXlK6AmcVb/Jt5Ll7sAJF1MUOeOr3GM=;
-        b=iu27cgWIEOgcVmDO0aeCAlr8Xn9qZew29zCLk395wzXFiqwZhaLZCIOpxxpYEbhnwI
-         Wk2fecgDKE8t+o993UOWdbrWlwTZMiHrzc41kjrWOR49vAVcgt46RTV5b+x40759eR+l
-         EaGmoltmWp/yjS/3JC7naGXB0Dq4TJJt4Sd/WKigrHf9Aj5SqNjUCf4wTT6q1hB6aly7
-         ePqX48zigroUwyGhDJTV6vCMJe1Qm9WdpSphIcOgWsq9AckKl4+kzFvbXZ2ASNZxh35r
-         Znt/J9lRUzi4u1pWeMiR3sXgrHu/Z6Fv3kwQ64gaCor21ofQTRDxFgpg6cwLu7LOZg1Y
-         Xo5w==
+        d=google.com; s=20260707; t=1796692849; x=1797297649; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ocHNtklOND1oPjQ0LSP/swaL1khDdM/2MIjjRjBD3fY=;
+        b=IrxF7Xvj13Uu0ahzO1PKxpmWBPdVRK0ICfqbHpfZTwzr5pJsbhOtHOVIEhENNEG7W8
+         eF4UXekfWAEVAD4sPmZ68FX2A9Q27FieNyoVwIjPb6/YmM4I/MJHl5zGGMS38O0JZZhV
+         4z/o29J6vkvkXjQHYyLbKnf3tpqj+m+eB7pEl/sivjb5OO0ybYXd01nZwKpXIXh+Miod
+         VBTFUevoquYRpSx/G3oZBKSKJtBrMMaHQE5NBAnGyI/IJMVgABL7vpuKjknps7HF/4rR
+         msWP8x4dH9VmyrUXq0uDZfZ0DtoHiHrsNlIdfw82kpwAD53nvz2bfZeUbsJBnk0AHsx4
+         zY1Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796690277; x=1797295077;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TkdynoazTWwOVXlK6AmcVb/Jt5Ll7sAJF1MUOeOr3GM=;
-        b=26VTZOm8FRcTsVDFzoQM4S7C4/hEvFBETubAg1JBUBfthvXOXP5NumGSBEjyC/SFGc
-         hQU2ZgaPzL+AdBpsNjz2fwzzXjdobF4SxjbjwdJ0T3C82XIcibJMVpbYecGOYfsRbdF5
-         BB4JnwOM3Fta1W6nyiEVSt6FpbCSYxEtJ4kRCiRXGDJd7IwAhVchxoDDae0veFP/7An6
-         mvpmCxcUyH0HAqyERqeDn5ZrdUnU0oUZoi/TYDlivSH+dQz8Wi0cZr17yFSURAmov9lR
-         tE2PryxAZ1756MvgnMsLvNbP//gAfOrx5oQJeJAi8FK9yOsSbKrzoAdAQ1MRxjAK3XCl
-         k89A==
-X-Forwarded-Encrypted: i=1; AL+hErGsnVqxkkN+8948AZH6sjm03bMQhFOz8SQwYz/+QxrF0D5NiMsqBILxYgnb1Ny4dznSjzsBeJWJvA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+M3xS0adY10oerIiI9D+XwigFMq0KaOBJu7TyQyAcZPXq+V/xH
-	uZYlPTju+LGhkGK7VJEF09Yz6NNUsk73jhJgiTxrrfk8VLColRPV0XYh
-X-Gm-Gg: AZFdTZfa2bU0DWmDThS6F6w5InP9/m0CA1V8G/w9HUICOXR+/p3tUc2bcguyQFMMXfw
-	RRo6Q/ydmJMFdhAMTzUHtCOKrpdIJly1R14EJ4ID20dR8x7hhSzf2gBlGNWdvwCai8NhwnHx1+V
-	b0aJyr4r4HFLG7SUIwLAw6vk+wC8goNhtJmAxa/4M1iwc4bYow/pKN2qLFyHT0Ue+McKOIKaWNN
-	2Z3G3JWFr2V9I4CQ9ReGg6MXaozC7nt6wBLjJ/D6RP6lF/lTx0yrKnt0NALUYLOAKh822RoTJGg
-	PxkQQNCy2gxllDAcJBgKhegbmo8P4s+G0d3qZaEjDa5mzrQBECHsuTBZIMDm4cB6lQMQ3CtWdcA
-	/urUk57UNrlTv4UnySYVVPyK3P1YyhJRl4GmqMxluAdiUK6VNLokGMDtDkqeBq/wohxFDkR37kM
-	jw8uYn7mKkUxgvnBczqd3yvf8avY33WE97GiGzXoWMxclFZawPJzqrMw3LiOvULVVsvUgufzfRe
-	YsbuV0BUu3YoRxkYy6cFAJAqjjDtqBBoMC2ej4xXttChamin3llfofWJsbu92G8WiKMc5Gak243
-	gl1uBxeBFcb9HVm7t25S4k/DxBubPVXkfUwpt9z+eVNR/topBL3VquYdx5Zkqj3YOjClxw==
-X-Received: by 2002:a05:6a00:1391:b0:8e2:78ae:80dd with SMTP id d2e1a72fcca58-8e278ae826emr3409284b3a.3.1796690277304;
-        Mon, 07 Dec 2026 16:37:57 -0800 (PST)
-Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e227c88afdsm2294450b3a.32.2026.12.07.16.37.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 16:37:56 -0800 (PST)
-From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-To: Sebastian Reichel <sre@kernel.org>
-Cc: Hans de Goede <hansg@kernel.org>,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] power: supply: adc-battery-helper: Initialise work before psy registration
-Date: Tue,  8 Dec 2026 08:37:17 +0800
-Message-ID: <20261208003717.575670-2-ericyunlinchiang@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208003717.575670-1-ericyunlinchiang@gmail.com>
-References: <20261208003717.575670-1-ericyunlinchiang@gmail.com>
+        d=1e100.net; s=20260707; t=1796692849; x=1797297649;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ocHNtklOND1oPjQ0LSP/swaL1khDdM/2MIjjRjBD3fY=;
+        b=gPdsaV/fUuINd4h491ZzB6qswP76NMeYS9/7bO502vwGVwtl66JNa/OAeiqFQwFRWP
+         Zlu4DuYU8r4L9piwotRw7lnQYLGofRfJKhQMdviUFqhJYJ/3P+9py5i9VnvjMs6HZAf4
+         6TQdxFZT9XXaGoQM+HGw426uuGWzpMKp2Ved5SD9XZuBAdvt1O4yk7hCWGb71cB2mFa1
+         vLmneHhwZZ04qPOjqLtf9MpVJKMjq2+lXeXC422MFabW8Wgo5byN2Ob6WA1oQtkuJgbF
+         kjSg0ywoS67ahlMuJVnXPAdpA4sVZ0gU8omZXy6EkfGBWp2QZDhi/kv+VvMjMy6rPrpp
+         tVXA==
+X-Forwarded-Encrypted: i=1; AL+hErHI42aQ4gWafinM34Jjfao8lBQguaQCjlVpEoCadJ6AKCuN2ZRx1L4XJVFZVg4NpTX6KNyaabw7Kg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/OyLJjQ9bUEwz15WzMrwtiYBEuc1hyLXL8xklRCafdrxX1dcAD
+	650+/ZKXrzMVpSYShkXaKWNmEv7mqsHrwBLWZ8iPQaaPfSQKj300qq397UqaUae5XFksDbfhaxU
+	h0i4FxtthyYCmIIZOfmc5purQuLVtMRe8Uyr5YgCwTuMaOc4mR/FSqb7bRTk=
+X-Gm-Gg: AZFdTZdx0a/f58cD+SpqjvqvxrnjsYjXfyTC37hJs7u96GTYxh/G9LNI77fGlsrtPWa
+	GiTv+wGjedTyCC4wUhPkuImr95siMG+u99D5gWgHj/dBkjBdBlqw6xcwE1SOttIFOj+RlIKzqGf
+	AK/ZnKz0C4QGO8wR2UiDG0Ktra94KWsU0dbySebZl2dXFKQdPn1v+7ku3J7n1/JXt0JdJBhR6ox
+	JLfkV3fAGUmH9xCCIlzE6GUzPPYW6n+WsrFGp5s2brhXx3fcss2PljgZch+i0xnMyDtzzGV6KvL
+	zOzjK7Qe7fgS+HiN+jcZbboh3Gv/LAEDKZZpmjmUOZtFNyZYovMmL4cGD4VgEpJC6pRxMNmcKy4
+	RJ+kV7/4H6F7K/7d6k/IE6KW6SR9eKOQXZBF/4PCfIlfTsXZFfH9PubsQrJy1855Fw7Ca3Aw=
+X-Received: by 2002:a17:907:728f:b0:c55:678c:5cf0 with SMTP id
+ a640c23a62f3a-c55678c5ea5mr222531666b.13.1796692848584; Mon, 07 Dec 2026
+ 17:20:48 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -98,219 +104,83 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261201061304.2825419-6-wusamuel@google.com> <87ik16kzg0.ffs@fw13>
+ <CAG2Kctrb0jgLONPzxjFtpE0O-dBtLTxh88oj8HXhLFC6gMeKqQ@mail.gmail.com> <87a4mgk6km.ffs@fw13>
+In-Reply-To: <87a4mgk6km.ffs@fw13>
+From: Samuel Wu <wusamuel@google.com>
+Date: Mon, 7 Dec 2026 17:20:37 -0800
+X-Gm-Features: Aa3M54raGqk3JXg4X5kwYdPipUC7XnxU6Y5eSteZDOdNfwGCj5BHgpywf1PXAvU
+Message-ID: <CAG2KctomkCODFiqH9Q=c=p6Um-4UrHdr9YPkpcPhw-kS9KD5cg@mail.gmail.com>
+Subject: Re: [PATCH 0/4] alarmtimer: Reject suspend earlier when alarm is imminent
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: John Stultz <jstultz@google.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Miroslav Lichvar <mlichvar@redhat.com>, linux-pm@vger.kernel.org, rafael@kernel.org, 
+	kernel-team@android.com, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-adc_battery_helper_init() is documented to be called after registering
-the power supply, but it sets up what the power supply callbacks use.
-A supplier change in between makes external_power_changed() queue an
-uninitialised work, and a get_property() in between takes an
-uninitialised mutex and calls a NULL get_voltage_and_current_now(). On
-detach devres releases in reverse order, so the work is cancelled while
-the power supply is still registered, and a late supplier change can
-queue it again to run after the driver data has been freed.
+On Mon, Dec 7, 2026 at 3:35=E2=80=AFPM Thomas Gleixner <tglx@kernel.org> wr=
+ote:
+>
+> On Mon, Dec 07 2026 at 12:10, Samuel Wu wrote:
+> > On Sun, Dec 6, 2026 at 10:59=E2=80=AFAM Thomas Gleixner <tglx@kernel.or=
+g> wrote:
+> >> On Mon, Nov 30 2026 at 22:13, Samuel Wu wrote:
+> >> >   alarmtimer: Bound wakeup source timeout on suspend abort
+> >> >   alarmtimer: Extract alarmtimer_get_next_delta() helper
+> >> >   alarmtimer: Reject imminent-alarm suspend in PM_SUSPEND_PREPARE
+> >> >   alarmtimer: Hold wakeup source on resume for imminent alarms
+> >>
+> >> I've applied the lot on top of other changes which fiddle in the same
+> >> area. So I had to adapt them. Can you please double check whether I go=
+t
+> >> that right?
+> >
+> > Thanks for rebasing and applying the patchset Thomas!
+> >
+> > tip/timers/core mostly looks good to me, except for how
+> > freezer_expires is cleared in commit 182ec6e98482 ("alarmtimer: Reject
+> > imminent-alarm suspend in PM_SUSPEND_PREPARE").
+> >
+> > The clear moved from alarmtimer_get_next_delta() to
+> > alarmtimer_pm_notify().
+>
+> On purpose. Because otherwise your resume mechanism which evaluates the
+> next delta would miss the freezer expiries, unless I'm missing
+> something. If so, we can happily keep it in next_delta().
 
-Split the helper. adc_battery_helper_init() now takes the device, sets
-up the callback, lock and work, and is called before registering the
-power supply. The new adc_battery_helper_start() takes the registered
-power supply, checks its battery info and starts polling. init() leaves
-the work disabled and start() enables it once help->psy is set, so a
-supplier change before start() cannot run the work with a NULL psy;
-start() polls right away, so the dropped event loses nothing. Convert both
-users; ug3105_battery used this order before it switched to the helper.
-external_power_changed() now takes the device from its own psy argument,
-since help->psy is only set by adc_battery_helper_start().
+Agree. freezer_expires needs to be reset before the freezer phase sets
+freezer_expires, so pm_notify() is the natural place for that.
 
-Fixes: 6a93f5433397 ("power: supply: Add adc-battery-helper")
-Fixes: dcf1e7b73797 ("power: supply: ug3105_battery: Switch to adc-battery-helper")
-Fixes: 8c5795fe5527 ("power: supply: Add new Intel Dollar Cove TI battery driver")
-Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
----
-Hans, this follows your review of the devm-helpers change [1]. I kept
-the API change small: the existing init moves before registration and
-loses the psy argument, and the psy-dependent part becomes a new call.
-I also considered keeping adc_battery_helper_init() where it is and
-adding an early call for just the lock and work, but get_property() can
-run before init too and needs get_voltage_and_current_now(), so the
-early call would have taken most of init's arguments anyway. With the
-signature change, a caller still using the old order fails to build
-instead of silently keeping it.
+> > However, I see that alarmtimer_suspend() can also run after
+> > PM_HIBERNATION_PREPARE when using the "hybrid" HIBERNATION_SUSPEND
+> > option. So alarmtimer_suspend() can see a stale freezer_expire from
+> > the prior suspend/hibernate cycle.
+>
+> What a mess.
 
-Tested: built with allmodconfig W=1 for x86_64 (all three files) and
-ARM (adc-battery-helper and ug3105_battery; intel_dc_ti_battery is x86
-only), no new warnings. Not tested on hardware.
+It complicates things...
 
-[1] https://lore.kernel.org/r/7c433036-fb74-4428-974d-fe8ae3e7de8e@kernel.org
+> > Some idea like this in alarmtimer_pm_notify() should do:
+> >
+> > if (mode =3D=3D PM_SUSPEND_PREPARE || mode =3D=3D PM_HIBERNATION_PREPAR=
+E) {
+>
+> I don't think that works because HIBERNATION_PREPARE runs early before
+> hibernation freeze and then suspend_devices_and_enter() comes way after
+> the freeze and therefore does not provide a valid
 
-This change was prepared with the help of an AI coding assistant
-(Claude); I reviewed it and stand behind it.
+Admittedly, I'm not as familiar with hibernate as suspend, but these
+should be the relevant pieces:
+1. alarmtimer_pm_notify() =3D=3D> clear freezer_expire
+2. freeze_processes() =3D=3D> set freezer_expire
+3. hibernation_snapshot() =3D=3D> snapshots & write (takes seconds)
+4. suspend_devices_and_enter() =3D=3D> reads freezer_expire
 
- drivers/power/supply/adc-battery-helper.c  | 31 +++++++++++++++-------
- drivers/power/supply/adc-battery-helper.h  |  4 ++-
- drivers/power/supply/intel_dc_ti_battery.c | 10 ++++---
- drivers/power/supply/ug3105_battery.c      |  8 ++++--
- 4 files changed, 38 insertions(+), 15 deletions(-)
+  HIBERNATION_SUSPEND does steps 1, 2, 3, and 4
+  SUSPEND             does steps 1, 2, and 4
+  HIBERNATE           does steps 1, 2, and 3
 
-diff --git a/drivers/power/supply/adc-battery-helper.c b/drivers/power/supply/adc-battery-helper.c
-index 6e0f5b6d7..8cad8ca3f 100644
---- a/drivers/power/supply/adc-battery-helper.c
-+++ b/drivers/power/supply/adc-battery-helper.c
-@@ -34,8 +34,10 @@
-  *    the battery driver's data struct.
-  * 2. Use adc_battery_helper_props[] or add the above properties to
-  *    the list of properties in power_supply_desc
-- * 3. Call adc_battery_helper_init() after registering the power_supply and
-- *    before returning from the probe() function
-+ * 3. Call adc_battery_helper_init() before registering the power_supply and
-+ *    adc_battery_helper_start() after registering it, before returning from
-+ *    the probe() function. Until adc_battery_helper_start() the work is
-+ *    disabled; external_power_changed() calls before then do not queue it
-  * 4. Use adc_battery_helper_get_prop() as the power-supply's get_property()
-  *    method, or call it for the above properties.
-  * 5. Use adc_battery_helper_external_power_changed() as the power-supply's
-@@ -43,8 +45,8 @@
-  * 6. Use adc_battery_helper_[suspend|resume]() as suspend-resume methods or
-  *    call them from the driver's suspend-resume methods.
-  *
-- * The provided get_voltage_and_current_now() method will be called by this
-- * helper at adc_battery_helper_init() time and later.
-+ * The provided get_voltage_and_current_now() method may be called by this
-+ * helper as soon as the power_supply is registered.
-  *
-  * Copyright (c) 2021-2025 Hans de Goede <hansg@kernel.org>
-  */
-@@ -250,7 +252,7 @@ void adc_battery_helper_external_power_changed(struct power_supply *psy)
- {
- 	struct adc_battery_helper *help = power_supply_get_drvdata(psy);
- 
--	dev_dbg(help->psy->dev.parent, "external power changed\n");
-+	dev_dbg(psy->dev.parent, "external power changed\n");
- 	mod_delayed_work(system_percpu_wq, &help->work, SETTLE_TIME);
- }
- EXPORT_SYMBOL_GPL(adc_battery_helper_external_power_changed);
-@@ -264,14 +266,12 @@ static void adc_battery_helper_start_work(struct adc_battery_helper *help)
- 	flush_delayed_work(&help->work);
- }
- 
--int adc_battery_helper_init(struct adc_battery_helper *help, struct power_supply *psy,
-+int adc_battery_helper_init(struct adc_battery_helper *help, struct device *dev,
- 			    adc_battery_helper_get_func get_voltage_and_current_now,
- 			    struct gpio_desc *charge_finished_gpio)
- {
--	struct device *dev = psy->dev.parent;
- 	int ret;
- 
--	help->psy = psy;
- 	help->get_voltage_and_current_now = get_voltage_and_current_now;
- 	help->charge_finished = charge_finished_gpio;
- 
-@@ -283,6 +283,18 @@ int adc_battery_helper_init(struct adc_battery_helper *help, struct power_supply
- 	if (ret)
- 		return ret;
- 
-+	/* The work needs help->psy, adc_battery_helper_start() enables it */
-+	disable_delayed_work(&help->work);
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(adc_battery_helper_init);
-+
-+int adc_battery_helper_start(struct adc_battery_helper *help, struct power_supply *psy)
-+{
-+	struct device *dev = psy->dev.parent;
-+
-+	help->psy = psy;
-+
- 	if (!help->psy->battery_info ||
- 	    help->psy->battery_info->factory_internal_resistance_uohm == -EINVAL ||
- 	    help->psy->battery_info->constant_charge_voltage_max_uv == -EINVAL ||
-@@ -299,10 +311,11 @@ int adc_battery_helper_init(struct adc_battery_helper *help, struct power_supply
- 	help->intern_res_avg_index = 1;
- 	help->intern_res_poll_count = 1;
- 
-+	enable_delayed_work(&help->work);
- 	adc_battery_helper_start_work(help);
- 	return 0;
- }
--EXPORT_SYMBOL_GPL(adc_battery_helper_init);
-+EXPORT_SYMBOL_GPL(adc_battery_helper_start);
- 
- int adc_battery_helper_suspend(struct device *dev)
- {
-diff --git a/drivers/power/supply/adc-battery-helper.h b/drivers/power/supply/adc-battery-helper.h
-index 4e42181c8..37ef2f2c9 100644
---- a/drivers/power/supply/adc-battery-helper.h
-+++ b/drivers/power/supply/adc-battery-helper.h
-@@ -10,6 +10,7 @@
- 
- #define ADC_BAT_HELPER_MOV_AVG_WINDOW_SIZE		8
- 
-+struct device;
- struct power_supply;
- struct gpio_desc;
- 
-@@ -45,9 +46,10 @@ extern const enum power_supply_property adc_battery_helper_properties[];
- /* Must be const cannot be an external. Asserted in adc-battery-helper.c */
- #define ADC_HELPER_NUM_PROPERTIES 7
- 
--int adc_battery_helper_init(struct adc_battery_helper *help, struct power_supply *psy,
-+int adc_battery_helper_init(struct adc_battery_helper *help, struct device *dev,
- 			    adc_battery_helper_get_func get_voltage_and_current_now,
- 			    struct gpio_desc *charge_finished_gpio);
-+int adc_battery_helper_start(struct adc_battery_helper *help, struct power_supply *psy);
- /*
-  * The below functions can be directly used as power-supply / suspend-resume
-  * callbacks. They cast the power_supply_get_drvdata() / dev_get_drvdata() data
-diff --git a/drivers/power/supply/intel_dc_ti_battery.c b/drivers/power/supply/intel_dc_ti_battery.c
-index 5414e8ea4..405aba95e 100644
---- a/drivers/power/supply/intel_dc_ti_battery.c
-+++ b/drivers/power/supply/intel_dc_ti_battery.c
-@@ -363,14 +363,18 @@ static int dc_ti_battery_probe(struct platform_device *pdev)
- 
- 	platform_set_drvdata(pdev, chip);
- 
-+	ret = adc_battery_helper_init(&chip->helper, dev,
-+				      dc_ti_battery_get_voltage_and_current_now,
-+				      charge_finished);
-+	if (ret)
-+		return ret;
-+
- 	psy_cfg.drv_data = chip;
- 	chip->psy = devm_power_supply_register(dev, &dc_ti_battery_psy_desc, &psy_cfg);
- 	if (IS_ERR(chip->psy))
- 		return PTR_ERR(chip->psy);
- 
--	return adc_battery_helper_init(&chip->helper, chip->psy,
--				       dc_ti_battery_get_voltage_and_current_now,
--				       charge_finished);
-+	return adc_battery_helper_start(&chip->helper, chip->psy);
- }
- 
- static DEFINE_RUNTIME_DEV_PM_OPS(dc_ti_battery_pm_ops, adc_battery_helper_suspend,
-diff --git a/drivers/power/supply/ug3105_battery.c b/drivers/power/supply/ug3105_battery.c
-index ff29a3ab6..6eebfb0b1 100644
---- a/drivers/power/supply/ug3105_battery.c
-+++ b/drivers/power/supply/ug3105_battery.c
-@@ -152,6 +152,11 @@ static int ug3105_probe(struct i2c_client *client)
- 	/* Datasheet says 8.1 uV per unit for the current ADC */
- 	chip->ua_per_unit = 8100000 / curr_sense_res_uohm;
- 
-+	ret = adc_battery_helper_init(&chip->helper, dev,
-+				      ug3105_get_voltage_and_current_now, NULL);
-+	if (ret)
-+		goto stop;
-+
- 	psy_cfg.drv_data = chip;
- 	chip->psy = devm_power_supply_register(dev, &ug3105_psy_desc, &psy_cfg);
- 	if (IS_ERR(chip->psy)) {
-@@ -159,8 +164,7 @@ static int ug3105_probe(struct i2c_client *client)
- 		goto stop;
- 	}
- 
--	ret = adc_battery_helper_init(&chip->helper, chip->psy,
--				      ug3105_get_voltage_and_current_now, NULL);
-+	ret = adc_battery_helper_start(&chip->helper, chip->psy);
- 	if (ret)
- 		goto stop;
- 
--- 
-2.53.0
-
+Because userspace tasks stay frozen from step 2 onwards and
+freezer_expires is an absolute timestamp, I don't think the long gap
+in step 3 would invalidate freezer_expires.
