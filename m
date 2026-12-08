@@ -1,105 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.242.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796746309;
-	b=dk5dgFeG/Ly8UKrZcIy1uqo/nCq81rLFDWizT+2cXGLH6twdKMWVta24/nlslWQTBWON
-	 dy9kA3bjsvElFXhHkiEoC9moRtXjO/uG2LX5/MI/d/cfw5xrvSkEVAXOUkxEpYDXraSyS
-	 iXda0YhWbMkzkvaP9oRsXSiVaNvrm/mlcUxhXvgGl3SGNtG3HCjYJSJQLhE12Ne16iFgm
-	 3ZXFP56w9QQ+OC5YVk4TixzvlFpeUJKPcVOTXyKrPo1yl0ROC+v5o0tHzDS5vUSAUMJ+R
-	 GIw3ugM8uQ1AeyxK2Q2krAzK0KiTM+40ZfZLb627dUHB9g6yCfsa+lHs05HbLqVmo6g==
+	t=1796746656;
+	b=FTMa8VKVWZ0sV0ORNGaBkLjo6YueUXFExw+v95guM7JMGqFnPqHeHBy53FxHyQioKytR
+	 gW0B6MJcwU/kUvG9sTPeOsZN2ZDLxBA/jxEgIJwU8leZaUaoEyOtFe3pUrKNlLiU+iqIr
+	 0FLlEhFvodh3f1M4q9jNUG5QCIXq9php6YWlGLe3IVGc/q+/tWeF5Lz15dLvysP6glkZK
+	 W9LoQMAHnfgtSMOlq7NyyqcP4MiSNbVtK2fmog49UKg4TI20EusO+VoEgFh4x2X75b8Zo
+	 O3fgarHdGN4MsYI1WpBo8KkISwaNZM1AneiIgLAvAbHf5J54oWCGbtRb7/2XYN9nivg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746309;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=kKcgvTb/KQhqc3V4TbAi9OOY4O6Alr0Xip+fDZBY1Yk=;
-	b=VFk8R8sz0ng37pp+rWCxqh1ukbxQUZ9i+BAVKlkWxr3IFkKxX6FI5H1zI6fUsrJPTCYy
-	 fnAC8Y3uXrFnPp77mXygWWNal9T4EROvRUGQUq/x99RmwXAXOqhH35JIJrZNuq8slzqMe
-	 //JRxVRv7ZEdtTquCq7CRZCNm4gd0q4SQhHSPpuDHhl3U3s+cA40BZPWqko0I1ZvRUMM1
-	 Y8rVpI9l3QNuPPBe8vwY6bBoea2vckEau4had3+z89u6QoL2YT7uaurKQ+QBChAjY8npB
-	 XbomRKxguz+RcmlBR+B/3AryPzs/beWFPzEIp4dp6jWh+w9NW5FkxJTN9snIGIzuusQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746656;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=/sK5zzkdKagvDiQg4CZPjiWskQLlCfcj1saUYU2q4UQ=;
+	b=jfGLaCzYwQDEkbTiazZZJmjwzPgcOOzsMskgWjxZRz6lpdHdBcEvJKJedqEfi1uiaSD2
+	 wKo+EnvAkTsIC6vDI+cjbKR0rGKF6KKEjbfln3FrVCvobzh9xI1c9xEzjXNNxXeoASHhu
+	 6vCafxrWaqpZdFpvffmxvNSfr1D4axh9dDMlyq5n23xqQPIRbNiRzqwjTY0uA1yDnjP0b
+	 UhAGWiugCNrjG3dDdi9ca6FiHr6vEhG4nR0UHLyTyFf2gw3HIJr5GSLBTZ/iynJQwWeVF
+	 f70/NCQwqeawLmWPrEm/ReEnvT+62wFpYqCosq2Ydx8XTPfylV/jrYD2/fN33VqrzWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=eOJcu898;
-	arc=none smtp.remote-ip=106.10.242.210
-Received: from sonic304-20.consmr.mail.sg3.yahoo.com (sonic304-20.consmr.mail.sg3.yahoo.com [106.10.242.210])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VUghejef;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC874606A334
-	for <linux-pm@vger.kernel.org>; Tue,  8 Dec 2026 16:11:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC874606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66C63606A330
+	for <linux-pm@vger.kernel.org>; Tue,  8 Dec 2026 16:17:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66C63606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=eOJcu898
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1796746307; bh=kKcgvTb/KQhqc3V4TbAi9OOY4O6Alr0Xip+fDZBY1Yk=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
- b=eOJcu898CoV+b7A2XIkyxpGbPcM+yi/dOXXwrZqITy7jdFt+reLPEZ4FZzRcyXHmNVsNxocqHTV
- kojCDH+ftcSJhCTWnMH7Ft2fOq4CzubGOL/mvV7pRrzKfm/xgTrIDg15TzOcuFCaOskmZ1wF8oD7Q
- y78CLcSl47vxNsKVczflqbJxiCGiALatT5VD8/43s4hTscwHmXJDA8rxAqhOd7XmgQIt567UkS1bw
- s5wj2nzKOTdW2rhCGpedhNnYxqp7Pyjgvi92oKm4TlKSEC2Dk+Xe5//erOCJmcgeZffGS8LGnVOHe
- 5XSCFgkowyxMMNCGOKJKUWwJb/KnFFIaWvbw==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1796746307; bh=KF66zumzZCueg0o1Acejg1ywyqx1S4T/Ay9T/mHJfkp=;
- h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=CHVUdZ+ffn9bkxe2UT/cCudh2xF
- NRjBeFh0SaDjh2YqOP+vuQVXeZ5dCxxzFqSJ+R3hM+2cqOoq3RWru8trO/IphZ3jJbZXnMqs7gMOh
- yLOp/jxB/68zQ8Ncf240g8O7JfT70Sw/M0Ygzc7dmj0IqgrXFkLmoRszXI/u/G5YVmKAeS/DnwTbv
- qNIyh3dFKulg7jhfFMQvfy0DUd5AihDeVfIikHFDiEVfT0rezxPQuKybglPPWnfoHluBwB03sJq54
- xyhLn0CRFfP1g6kUFR5AALqQCwFTSZfbSHOD8yMZUraEWSGBoejIaCBqKMdh7lWE9z3sTQ0ni7sAN
- IJ/kmmA==
-X-YMail-OSG: 0vshkucVM1nys0MaEKHjEct2tNTp2AxPKSMapEtZLYyvsTWkE7m4VIAcjj89ZN_
- cIuQx.1SDE9b75KvvGnwPbuJh2kwcItPJeEykC6pCsVmhpX7LF_rU_hu4OqaUdTHanMe3POukR7q
- vTGxzWY7IcTndoX6JhUHz70aeG9Nu7Q84HnvNUYUGjIOYpBd2boAGIFFad2D0hxvEXprzoopfmCe
- zIbsm8nrBNTx5c2iiIuFrQvFd5qG0MoWMJKzJh7LxchN137eVGxce5lC0YGGXioe7LI_YfXLsnOe
- fARm52Uv_PiPaCeOQlVq.nMHK8vRHWY5prw0cyRXAlWp3j72ACrT3O0D9V6fHx0I79dgW6j3QXRw
- AVqRngvKjldljeu7B96GJrVHAge6G1UOAK8_N.qt2VbhOHOmVvOf1NaraVljKZxpkre8Hm8BoxBM
- LN3TpqRXEiaRvuZLm8.M17nh_KLkH.3kZl0oFLythKX8DnSbOpPX3Sqq1528NwBdrgc9qW_utyGW
- lRabeL8bzHqRAboJBsre6ci0HaRxt8KZaeXUr9U_Vbiz9hZjLPKKs5KcWZZa.FVm_w1gMcWzxina
- aHalPQtvn1JXnUgvMJYG1eHlykO3DadUMwUNQaTO8WRsdo4jEmP2SW0y4MauN5dbNHythNHz.S6W
- vjwL4YwSR8tc10x8pOAjaj61iiBjByLp.9eARmmR44UHBgmzeoKQnIyY4rwNcKHX95YtGxv3XSTm
- lLsxoh3eykpg4c3UXTACPCXglheQe7Zk4Cd_GaMP4y9.jMWo8JE0GvBVnDBc.XwgxhK6t0qhLtGa
- Ob0ze3IpXiZTZRx8i44GGGw27nkipNgccWYa7KzPH65ZOISSxfIK7oKrBaaKz960rcVj9vNe6BjP
- hZbFVfomy2BgCpTsaAmZ_cgz2mFZdwX6_Ga5jYyiHxjortUZ.20TqccJkZN69bjVUyu4dP6NKFJ3
- 8KGX8bg3UzyHd5eOyyZ9V8IK_cM_nVs_Hanx4305VSsBEsvWDhIM7aPjDvH4m8FZTz0tz9rzO5yZ
- e_Yi88_bcA9BlQYTeN22WogPXHMm7V1YVNovwlQJ1T42tZoulmfQxy3rCLC.h5jkuL.ekJwnDuz0
- B20zEGrjIf0iVKXKh4xaOaPKdYA.bYCLSMSNpgqckhi8yc0nt6cfE.on45FC2roP..5JQlfFr2zY
- wHgd2eTG_DgjZClLBMVrGQI69KiBuoiIyO.82QRamvHgDcDbbtY8NngM_zUU8GmKmvPqGZnoLt_E
- JhrU8G3VDjFTdipLHA7tG7fJNmT2WRJlfybQ.6RNj1nBTBPjN0IVmK4SA.LKKaZyRM6aR4tKtl7R
- r2rzD0DxZTe7mq88dGorMWnEWNeHlsBBqTA8RwmsL38Cmo9.KufpEghONxSeTQkTslAKzruNr46y
- xQK1Ek9h9DeizEyr0912aynNgbqbp3rVioRr7rusPfvSiPGbrNda.WrPa.1_UVTqel.zESKvBsrg
- Gf1B1YA69wrrumdbfrRwkemwM6vtg1zZpryXlhkZhcKFVTd7BmBpacP9JnkCt5ONKT4h0Jgw.VSh
- UD1DS083RYS1CrncE6WnpQDuF5f_BKYvcZ.g..ywlqOkBQK4m9MQUyaxDou7_qGRVksXPzCnaT8U
- vOYFBygk7YtTwVDI3.0wdMrS8NKAfC5zHutGXCTThtAK7vodnIvEzz8gZSnRM8OnxXqZxEvtTLmf
- HCCBxKBekh820jmToNG1N45mjaBj9jJ0LoO29n1QaMExcP056D9p5oyE3.H32R2CGwfOgOaToRfc
- pKNl_NATEXjU8145SkBOp1KEhD0_iGeqQExeqofiM9lsp54gbAXapte6lW2U9z_ff6pb3MO_Tpg3
- j0IblMRZBxhLkUWAuEc7yMQEbstdnWQl9AqEW_YGjqFA5dNX43cI17suZvdWDDDAjh4_Vg5Xkue.
- v1Xuy_xlCQskTAOb8csOLQRuCovrABQNNeksYUQ1c5hkWrkCM.VHvZk7TvPQP8XjTfhBXTZKMX09
- aR08Mjlrkolr_lOR9Dojey.UGGf3Ri5xiIMi5FLqeTK6hj0_rdRKX3lyeO8ey5_b3NJ7osKL3n73
- lnqrVF.2TZh.aJOzuZ7IGn_SWcfLXicizGagr3vluNrQaDsi9Nxc.xr4udq3FHz3W0DnbC_PrAGX
- s6jhYVr7FhGn0XCXPls8hobhwY.poamR4O9K4wXXcD.mD.9Af8ROO8QSfZkaOojc7.x85HZm4lw6
- 6QPgffOJjX0WiieYDSNPcxDG4tKk3Ckkgy4MVNDqOR.aj
-X-Sonic-MF: <venkat.yadlapati@yahoo.com>
-X-Sonic-ID: d0d5ccbd-3c01-4674-9b94-5c608c829aa9
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic304.consmr.mail.sg3.yahoo.com with HTTP; Tue, 8 Dec 2026 16:11:47 +0000
-Received: by hermes--production-sg3-5ff9d6888d-8v9g8 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 43e7064fcf62a2645ed02b15eaf1dd9b;
-          Tue, 08 Dec 2026 16:11:44 +0000 (UTC)
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-To: Sebastian Reichel <sebastian.reichel@collabora.com>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Joonhoe Kim <26rote@gmail.com>,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] power: supply: qcom_battmgr: Apply a USB input current limit set early
-Date: Tue,  8 Dec 2026 21:41:28 +0530
-Message-ID: <20261208161141.1393169-1-venkat.yadlapati@yahoo.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <axJAJouH51Rymx_f@venus>
-References: <20261123-vantage-battmgr-v2-0-03a419078d0a@yahoo.com> <20261123-vantage-battmgr-v2-1-03a419078d0a@yahoo.com> <axJAJouH51Rymx_f@venus>
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VUghejef
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so36759325e9.3
+        for <linux-pm@vger.kernel.org>; Tue, 08 Dec 2026 08:17:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796746655; x=1797351455; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/sK5zzkdKagvDiQg4CZPjiWskQLlCfcj1saUYU2q4UQ=;
+        b=VUghejef25GYbULR2a0E8QwhCeFKmiF0ZFgHnKviy1gR7fSG4NZyjT+vI5iANOEOyR
+         e1/L1SdPbYnO00B1JySvJ0r8YsskTGwwR8P7txS8vNlb8/yql2oTYdvMqwnu/c0Mzxvj
+         haeYTqsB4KsPeGNOpB3hJjyQhkD35M5vbBUgAZfsSpXNumv7LLo7SwzZdESWu+nm3OwG
+         qQLSDV8eN/2eg0jjpa1FqngIEJp7CIDJaeA4IO5CNr5ACwVDk0AtfbfKrA/qTOLrTqXK
+         1lLgHW39YCh2XR6OQbExtTeGBlarLCqEtRCXKsC3H95tunk9x5gotUd1hTtbRuavg7N3
+         +U0Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796746655; x=1797351455;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/sK5zzkdKagvDiQg4CZPjiWskQLlCfcj1saUYU2q4UQ=;
+        b=1LzaCrV7/a6VODWJq5an52jZPUoS0/5QYKKD3p6Zz51LjBumj3/hfoSScuF5L6gKjg
+         Tht3rJvBi8UwhaeSjJlpnV9Sq2BABIJ15U0cZ5FEf774ddRufO6boopm483A67AcPFWp
+         nzZ7pfX/ghlN5eTHjFa5W+zvEcrb2aGjnHK/5zF9pyYaVqjx8HC3cWtdeP263zqnaI7z
+         zoBG+qZW6zd5qkFyWhrDW2kbIzmgRpEjo4MI1GcxgO0Vc6my0o+WMNvT2EnzP3VDz8Da
+         Dqw4hd0VKOjVwFawm6IO8o2zBOdSvdyS7KzptN/OsrncPI4NVMR/Sw3jSMWeGgxC5Zm4
+         HZhw==
+X-Forwarded-Encrypted: i=1; AL+hErGjIw8mKa8+lFQWEerOGRqJlqG9wDz0XnJvOc/fsWpAJOXdbKbF1yEbnpNcFe8qPZD2nZ8n+erGXw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+rV4hfVj5btdaCtY2/bvJxLz5buYX+tgwxwCGmulqpdbJ3X51I
+	i8ixBAu+gnwFJoZvzV5a3tfZ6zjfoKI31cNdi4zc2qFtAMpWf9rXPpmI+7LlVCQCy6o=
+X-Gm-Gg: AZFdTZe8bxJTM9LIqDTRsijqjgeD0esQfyj51x+oNIccroRqvCWLws5nGbSzYsoiCW1
+	/FHBCkiUeSQQjXoZr4U1H6tAFVhnReRKmxmxeAK+8fXFs9LM0KjWzMRkpm7luRMH1AYMAUAGZng
+	YNLe+1bN3zm1enBPzF7iPPTMWn8zH+g0q77bjBt93/mBD6CeIAjaHnMR8gnCN5Seq6vkJEFl15e
+	+eCWmb7m5UlsYvBeN1t4LkWW2BNLiOnPb/llsni9/1UWbuD3y1sIxhj5WMQFv+v1YoSawsq22uO
+	i3QVnZIkQBHA7ewnxpYGGsJc3kehatNmCNEVPVIBQT2pUCVPHZul8Qn/GOwmTuyJ4NbEVeRqUMw
+	5h1Ac1WnuqE3pfCkzzXd8dNxCycsi+eaZLhvw2Yyf0E6kb55L4iOS6+AQExynFh2Hyg5H9+Sat0
+	9LA5Vi7DPkL+rd3H4DkPgZhgN6r6ZpHgDxsG6QEoicq2Kw+S3bv8daOH51nD4CKu7Xu+ErKQIr3
+	jJuiV+VFGExWa9nTsfdqLK15Ey+EJ5G9huFdYLHylf1nuzrN9ReDSFLdORREZ0HhbriZXcAtyyH
+	v7gWRRg/9v2DvMbUZd18bePNGagZiYK8O6ECAeAXsFxw6ChIViiuXi2Jiw==
+X-Received: by 2002:a05:600c:840d:b0:4a1:fbd2:f689 with SMTP id 5b1f17b1804b1-4bbeb8bc0f2mr345400195e9.7.1796746654622;
+        Tue, 08 Dec 2026 08:17:34 -0800 (PST)
+Received: from [10.11.12.111] ([79.115.63.240])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc078c209asm74705215e9.1.2026.12.08.08.17.33
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 08:17:34 -0800 (PST)
+Message-ID: <f89af442-982f-452b-ba09-ee7b1ed98a96@linaro.org>
+Date: Tue, 8 Dec 2026 18:17:30 +0200
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -109,67 +90,36 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+From: Tudor Ambarus <tudor.ambarus@linaro.org>
+Subject: Re: [PATCHv3] thermal/drivers/samsung/acpm-tmu: Fix spurious CPU
+ throttling
+To: Christian Loehle <christian.loehle@arm.com>,
+ Alexey Klimov <alexey.klimov@linaro.org>
+Cc: bzolnier@gmail.com, krzk@kernel.org, rafael@kernel.org,
+ daniel.lezcano@kernel.org, lukasz.luba@arm.com,
+ linux-kernel@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
+ linux-pm@vger.kernel.org, =?UTF-8?Q?Andr=C3=A9_Draszik?=
+ <andre.draszik@linaro.org>, Peter Griffin <peter.griffin@linaro.org>,
+ Juan Yescas <jyescas@google.com>
+References: <20261125173959.2198116-1-christian.loehle@arm.com>
+ <CANgGJDp02H7-wLv6DoaPMeiy4UvDUC2nvSR=+mngEZ+Z4Hqgog@mail.gmail.com>
+ <2162b02c-642a-446c-973e-ca80607da294@arm.com>
+ <CANgGJDrnH7R9aTXhH-nj710OjwNcUTfpxE7eWGSP=9a3eoUnug@mail.gmail.com>
+ <4adc1712-3608-4fd7-9eba-79b129c67b77@linaro.org>
+ <d5dc9289-12fd-4827-8d94-59e97b338f41@arm.com>
+Content-Language: en-US
+In-Reply-To: <d5dc9289-12fd-4827-8d94-59e97b338f41@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Sebastian,
 
-On Fri, Dec 04, 2026 at 05:39:35AM +0100, Sebastian Reichel wrote:
->> +	/* USB input current limit set before the service was up, in uA */
->> +	bool usb_icl_pending;
->
-> usb_icl_pending can be implied by usb_icl != 0.
 
-Agreed, I will drop it.
+On 12/8/26 5:36 PM, Christian Loehle wrote:
+> Do you want me to amend this? Or is fine as-is?
 
->> +	mutex_lock(&battmgr->lock);
->> +	ret = qcom_battmgr_request_property(battmgr, BATTMGR_USB_PROPERTY_SET,
->> +					    USB_INPUT_CURR_LIMIT, icl);
->> +	mutex_unlock(&battmgr->lock);
->
-> This function should just use:
->
-> guard(mutex)(battmgr->lock);
+fine as is, thanks! I gave my R-b and T-b tags.
+Daniel will consider it for next when he gets to it.
 
-Will do. Konrad asked for the same on v1.
-
-> battmgr->usb_icl = pval->intval;
->
-> /* cached value is written when service is brought up */
-> if (!battmgr->service_up)
->     return 0;
->
-> return qcom_battmgr_usb_set_icl(battmgr, battmgr->usb_icl);
-
-[...]
-
-> if (battmgr->usb_icl) {
->     ret = qcom_battmgr_usb_set_icl(battmgr, battmgr->usb_icl);
->     if (ret)
->         ...
-> }
-
-Thanks, that is simpler. Since the value is no longer cleared once it
-has been sent, the enable work also sends it again after the firmware
-restarts, which covers the replay I asked Konrad about on v1 [2] without
-any extra code. I will store and read usb_icl under battmgr->lock so a
-limit set while the service is coming up is not lost.
-
-On v1 Konrad suggested a different approach: register the power
-supplies only once the service first comes up, instead of keeping the
-value [1]. As far as I can tell, your version keeps the probe flow as
-it is and gives the replay after a firmware restart for free, so I
-would go with yours in v3 unless Konrad objects. Konrad, would that
-work for you?
-
-v3 will also make sure the charger type is known before 2/2 checks it
-when the stored limit is sent at service up, as noted in my reply to
-Konrad [2].
-
-v3 will take a while, as the phone is in repair and I don't want to
-send it untested.
-
-[1] https://lore.kernel.org/all/f86abf69-8e3c-47d1-ab73-b6847963142a@oss.qualcomm.com/
-[2] https://lore.kernel.org/all/20261201160910.169252-1-venkat.yadlapati@yahoo.com/
-
-Thanks,
-Venkat
+Cheers,
+ta
