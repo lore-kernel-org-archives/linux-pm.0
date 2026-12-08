@@ -1,100 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796757118;
-	b=v/9rBj4Sw7FFHP66YIGlwhJC8RYDWnGG0KLUlZhFS1+ftjTNFx7umeZWI78MeAizBBnV
-	 c6tBRzlSm6owEOQIeqflct9f+HauxrRq3VaHYRPNjDS5ohk084be6gDEzf9JF3ZDscun3
-	 XzPftJiHzUDDJvRVuI11LsWi3A0Q95cl3GXhuc67EjyWYRpZpfs3ps3Zto1bvVKnw5tKX
-	 Fb3VdKbsIFiLB6xM1bqFDhqzl2eNXNe4u6LMcXYO3CjbnNWC3rmcWg4gu5PKZfOfOUxZs
-	 8RTikzvi+1ZwYsb84ZwCTTljqmIZqblzgEg5WnNdf1s+kPbjIHC2l40zvPMUAEuj/AA==
+	t=1796758031;
+	b=nHwy4qT4ILSMLn2fa4ODpQcwlOr4EtW42tm9HQ4cRgJJa3lMF0CHepB2XqvRma+0wtMV
+	 B1aQaUPgdIFqToanZvi2zKYI7uFBfS4thMnlSIIEEMUC5QQo8/qHU12ilGBd/Bks+Rklp
+	 y/wXav6KF06tS9Gb14leBO3ivYrIjNtYw3gSt3gXe5cnMTkq09dz6Jy9jNB9ALNTYLPNZ
+	 esVWB88RXG7YiUrfy3LkB1p+oFo1pxYkCiqYCoJzGb5fZqjdROAZkp41E1g5oOIMONrno
+	 x1Yu90cMIfgPDZ5aYIgp/9O0RoJ7Chbh+CpRLmC1/FciDYHWjGEPsV5OT40ZsTH+zyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796757118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758031;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=4kzlg4n6Cf+3QovgnpdTtQTsocLtK62tFaJ3b5vXrIk=;
-	b=dTgQKcuYZ0cermp9p/2xg7/QAcZ4KjKlpcY/G3YpmCEFfyDN5B3+VSMs4oDTshOFWJ2q
-	 Fx2KweZeBKGJsIK6w73eiuVSpK568AFDDtIwhB8SehkyX/YUlg8aqzWL1DWD5hdKj88/Z
-	 mAMB5Mfp9BXumkKjUbBJd9KOjADnzUPM7k84q+cVTvgygWMuwVityyvHIza2yzA7nYJZu
-	 HuMP8trGN5FBp+A4otwArNSh5A8mRnNrHPpuSRRAfTCwYpJWnem4uTA2BYNmPOXLS+RDK
-	 s47TOtXJ6W+0i5s5bT1rqrH27wbBB+MjHYEsx0hBN6J3vgA0AqQBm84WaIiW8sNONyw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=PgsqaqhRBtmpxvPyxQr+T3A5ZcJQ2T9SuSkb7ari6oY=;
+	b=aAvcBE3RAocrvbhvguOSA2GabTg5u1XVZCPXamd7hsviNlgTYC6n7b9eaHSlWhF49CBt
+	 vIjEbHDygDH62f5QvsKThVIU2DAOlovjWrKQ5uXAxguewSQ8NSDo6KSIM3k2tud6LsyJg
+	 /eDWc4ze4b7Ouz4iaXQGSX9531YBYD3vulkLsUrdJnRYaCgnx8dYP4e0usrLhBiTvZQeS
+	 ZG8DFAXtJMM3RpFkV/HC1jTgmCprJvTdLB0s7r+ykSix6aDcWhCfm1UaYuUz78W+yKt2C
+	 jxTlMY5NXoJD5T966bO7CRtB7I2B8Ugnam2yQJkUVWUcieoUOQ1jicKbRCoICrG7wXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IaiEScTO;
-	arc=none smtp.remote-ip=74.125.224.53
-Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=SO75TO0T;
+	arc=none smtp.remote-ip=209.85.222.182
+Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C7AC606A32D
-	for <linux-pm@vger.kernel.org>; Tue,  8 Dec 2026 19:11:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C7AC606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EF08606A333
+	for <linux-pm@vger.kernel.org>; Tue,  8 Dec 2026 19:27:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EF08606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IaiEScTO
-Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-67db763cec7so180042d50.1
-        for <linux-pm@vger.kernel.org>; Tue, 08 Dec 2026 11:11:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=SO75TO0T
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-94958650b09so19484285a.1
+        for <linux-pm@vger.kernel.org>; Tue, 08 Dec 2026 11:27:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796757117; x=1797361917; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4kzlg4n6Cf+3QovgnpdTtQTsocLtK62tFaJ3b5vXrIk=;
-        b=IaiEScTOXL2NopvAtw1UIhpCK/XujD82ujkhr87OKq2uxWinVsv23k5P0deTIiqgUX
-         4KSomGuVEbav5veMQJlptebVQbespKXTjJjdWxvxSCuaPrQ4MevVfxMn3p10wyQKT01T
-         Y7MlJN4jevJRJIDsRuzyYqXjc9QjKsqSaMEbzzAHY3njRrC+mB5TX6q/u98lMlwLAoaJ
-         nESmtjLhul0bsROQQTmD6zvoFV0mSMrSqP1YWOgCSr7FW9KrVJnWw9kK+kfuNPRZKypc
-         gZ5OEidjpcm5wXYzC3cAQ11lxVQwn/x36rF4xprdUOMizPeTjxxOgNtFuKI5smno1axb
-         XbfA==
+        d=gourry.net; s=google; t=1796758029; x=1797362829; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=PgsqaqhRBtmpxvPyxQr+T3A5ZcJQ2T9SuSkb7ari6oY=;
+        b=SO75TO0TmnPdUfP6mWZIhz/3RnTaxKMiVT0u8NV1TXDb41IngRK4G7gY5/avMuhGGK
+         FrX+ZF5BoDLpDqX0sME4nUJBTLrv4Zp9fZcV5lcxnU1hhxH4SPWRJqKHGvE3kBOkjak3
+         E5QJJRGVN1Dg/qHfsZ58PivpF1JKnm/f4yw+Fpmfwmsi5X2lQeAmGGv+Cj96fSZ/zY/H
+         sbBdgAYYisHf39KsOLRozFRascKoMIZnZkPBcCNqPJEOKTjcHKQpPXC85oIK7rpD1qMT
+         pHUkpYejzpSmrCw8Nmvxc0evj/2aj3l2+upLAF2YU2xbANA/cN0LrcqjtmUYoVK5e5YI
+         uoLw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796757117; x=1797361917;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4kzlg4n6Cf+3QovgnpdTtQTsocLtK62tFaJ3b5vXrIk=;
-        b=CwKZoLWa56qwUyEn8ip72xmmnmSclS9S1Vkz9jka5dtUNDv9xKI3XA2DvlILIZSzPo
-         Y/rO3c7VDd7IHJtk3QvHJacs94nK5VW2Bs9RaVPeKkzqgDHzD9FcoF/kp4bwFXMFSiGF
-         OxVRfULXZ1tujxZssjHFZ/x4HKAWELDP2w0Yl5EpX8XBFQq8rpIsLtXo7C1LHBxqf6YK
-         6+iI4vh5fasm+xkWPJFAl2BgxuZGPOmge45EJM4p1SA6eD5c3ohDebI+ttvnkXQeyVhl
-         HsrnXPtwdHUZ8B0o5Q3xmrl2UWM7bJ+/aWBxNAIzbN0Psh2XQp65jUxkrzzNmA2IuDCk
-         fSIw==
-X-Forwarded-Encrypted: i=1; AL+hErF0gaKFjBJSSROrVHTTq0vLPKQ66RRyf+qnogt+DiVYj5QZhTW8QGT9akSgJ1bhiYELHe2TDM0acA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH7LTEKbPLOCGQ67FsJaDdg/vD9Ietpk05s6Nym8NYt74PWzqov
-	RPXQ3lksfPT6D/yCLNDbo33vVlEIdYA/S3eJYyRaMQBeS5hAOvqY4Od3
-X-Gm-Gg: AZFdTZc06y8hpXz/Q2Zdb57t8901pzouDw8NCqRxT+eMvcxwAfJEBkqDTrIh3Zi0Tmb
-	o1ytw1Mt9vj3VapkH4mVzx27gdeI7fnBofAz+PzQvvCK5okTs6owZigb261Z2Tk4VBi8P1j/c/i
-	/XAy9iKCGH8pMXYNvAS/vw+0Sg9xsyAWvR35K3LExc5IKSDqeV2s6bWLhg667XmSAumbRWy6i3K
-	F9VK5aoupyzZ3Q0Y8mVVwhkjvRJVFAQD0I7+w/wZFXAjPciYU3zydRocxJi6Hv0LTf0s1T+64aB
-	5tUdsUjjl6pAjg7CJqWknclqY+tOvbCodbp8XywGMOeO7kM61HhUqPNbh51LSRHT2U50PgryDQG
-	6/AURNltkoE3q05XlAtKhbCt4g5oLFi+BSVnGAU8KphW9tjD7Ecslp2Q4H2d45m/YQ8xYjZjLCz
-	7RStn7t0bcg6OoWDUZg0Vym/pb5Jl96JKhIm8LEWkmAZOrmAPGKUnx11sXKrrq7+zsHnj+0l1BJ
-	P3Fb8fNjeuROZMuQlUFmBPjGATpEMVzBehOKW5OsIuCEIUOmSPqJw5mWa1QVK2FuRyQLeRNzESf
-	kOc4EWHT7eZiN/fUOLUY2mHCybEiiK7LPWivZdh3b5kLvlTWqfYJyPQRoB8uzYQ3lCqqMqFVR/1
-	2ZUkwsrnehYa90bw+bgnIa5qocI6TKNJ7/VYgEAFUcdhGwJhsuWZ1qLRrO41y
-X-Received: by 2002:a05:690e:1509:b0:679:887f:a2af with SMTP id 956f58d0204a3-6802db14520mr11099d50.126.1796757117044;
-        Tue, 08 Dec 2026 11:11:57 -0800 (PST)
-Received: from zeppelin-x.sky.internal (dhcp-9-244-177-183.gobrightspeed.net. [9.244.177.183])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802cadb49esm216439d50.10.2026.12.08.11.11.55
+        d=1e100.net; s=20260707; t=1796758029; x=1797362829;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PgsqaqhRBtmpxvPyxQr+T3A5ZcJQ2T9SuSkb7ari6oY=;
+        b=HDUj6Ntzj2Sjba2mNb9iiNdRtgiaifjkXDycrbVjodt18aKgWDRkNR9XCp4PVKb8ik
+         34uR7nb4vO/MAMMUPIZsFtUtmyPnx7UxZvuT92gDig8QBHQVWoJdLqz/IDcy7IPxQDt7
+         xQ85THCOT6MSSLI0JlfFE5jEWo5jlyuH2J8zKhs8T3w7CPps3DP7LV2zgr4Zx3Jn3CWS
+         dKqxE1JdWU/oWNMuVpeoqLeNZxEjuTzpOoUcZQ9NW97ndPHiy3hQW4dEHgYrZisHm/+z
+         1YEIxWLAe6KOYGo0n1CnNWL6CpgMcaDmjOlkkY+cREohiglBGrJH2aRA0pYuXoNROQRd
+         ka+g==
+X-Forwarded-Encrypted: i=1; AL+hErFAHs1rXN7DtCknPLo/WuqSM1GbJuxi0xckD6Iu9QJcD/Db0My9VLDI5ErfzZh9OuXZbJXzBaTpDg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/6gKIg4iVkZeC0mncuzt35OtP/ztOrC4SbJbrWY6Jm6JcECirT
+	gpbYA9jtXrrwG0hdDGh5vZsV6MESRD+1dXvQKrlm9+fknHHJKNNVUc1dZOrbIdRgmGY=
+X-Gm-Gg: AZFdTZeqDoeMlmpeJUkyApqfQ4ZlYp1S7iGaYb6DbChYrGXDHBoMNe9VDAd9iUwliiY
+	0GtkHk+/pgu4UGqBAthNlw8PXQ67xrSOU1e0YrkZlOTJfWN0+HjBFHkAQvwFSMyfN366gARNx8P
+	kFKJmuj1ucBzFRvvVlmPAfrL9cVjqLt6dhFyTlL12p0gabt+Rhiats+w1EH9wC7TzWqb+zoHqo/
+	QXr/daphDpz/ZhBriioThfhLIf0X+m15l+txEJZ3dj2NpTiF+1TLP5hhs/gf8eBeftv9BF1uSBy
+	Ikq+gVDQ5y4YWivBGIXl4JsztDeCsaTXp/1lwLj6gMQXAdPMcvlL7DHOdOAjDRtYS7S5k3kmSK3
+	hQ/zfFoFXFWtNcjV68Rccnxc2vdFxz5doBO6ngHWVjYUX8rpRBeKqbCVcYUeP9yuK9NU7BokKmF
+	FNYcIbGkG2MBmfwJNzRMQpYuFmgtWDQEvkvHiIHYaxh8NGxcG9F7UjqdQqGqN6BD5NEsVdbo/K5
+	SZIDxvo1lG8t+4MO+Wk/BzF/4qg+FshSgG1HuAt+JxKiV+6Honbn20x+5NzR4C+twmfYdtrDq1T
+	V55Ojj7ZsFU7MChJpDhaEjgDz4Tpi6+QN0mU0PQp+fukSTFgVRSTscBP/Ow/PeqDriVehScQ1En
+	Us3ENmfk=
+X-Received: by 2002:a05:620a:2954:b0:94a:9a6f:a9d2 with SMTP id af79cd13be357-94ac2f44cb0mr94230185a.46.1796758029197;
+        Tue, 08 Dec 2026 11:27:09 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac43f82c7sm236885a.11.2026.12.08.11.27.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 11:11:56 -0800 (PST)
-From: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
-To: Cristian Marussi <cristian.marussi@arm.com>
-Cc: Sudeep Holla <sudeep.holla@kernel.org>,
-	Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
-	Pragnesh Papaniya <pragnesh.papaniya@oss.qualcomm.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	arm-scmi@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org
-Subject: Re: [BUG] x1e80100: SCMI perf fast-channel level requests closer than ~500 us are lost; CPUs stay at the lowest OPP
-Date: Tue,  8 Dec 2026 14:11:52 -0500
-Message-ID: <20261208191152.1085756-1-felipe.infante.de.castro@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <axhBw5Dn3V5I5dj3@pluto>
-References: <20261208040333.303678-1-felipe.infante.de.castro@gmail.com> <axhBw5Dn3V5I5dj3@pluto>
+        Tue, 08 Dec 2026 11:27:08 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -104,43 +89,123 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 18/60] mm/khugepaged: base the recommended
+ min_free_kbytes on common memory
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: Yury Norov <ynorov@nvidia.com>
+Cc: gourry@gourry.net, Yury Norov <yury.norov@gmail.com>, 
+ Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+ Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Juri Lelli <juri.lelli@redhat.com>, 
+ Vincent Guittot <vincent.guittot@linaro.org>, 
+ Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
+ K Prateek Nayak <kprateek.nayak@amd.com>, Kees Cook <kees@kernel.org>, 
+ Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Michal Hocko <mhocko@kernel.org>, David Rientjes <rientjes@google.com>, 
+ Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Chris Li <chrisl@kernel.org>, 
+ Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
+ Youngjun Park <youngjun.park@lge.com>, 
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
+ Waiman Long <longman@redhat.com>, Ridong Chen <ridong.chen@linux.dev>, 
+ Tejun Heo <tj@kernel.org>, 
+ =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+ Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
+ Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, 
+ Shuah Khan <shuah@kernel.org>, linux-kernel@vger.kernel.org, 
+ linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org, 
+ driver-core@lists.linux.dev, damon@lists.linux.dev, 
+ linux-pm@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
+ linux-kselftest@vger.kernel.org
+In-Reply-To: <awMbTMt2M876rTy9@yury>
+References: <20261120-private_nodes_v6-v1-0-74f5f9a115c2@gourry.net>
+ <20261120-private_nodes_v6-v1-18-74f5f9a115c2@gourry.net>
+ <awMbTMt2M876rTy9@yury>
+Date: Tue, 08 Dec 2026 14:27:03 -0500
+Message-Id: <179675802355.2841792.17344328811543103384.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-Hi Cristian,
+On 2026-11-22 11:41 -0500, Yury Norov wrote:
+> On Fri, Nov 20, 2026 at 01:09:09PM -0500, Gregory Price via B4 Relay wrote:
+> > From: "Gregory Price (Meta)" <gourry@gourry.net>
+> > 
+> > set_recommended_min_free_kbytes() reserves two pageblocks per populated
+> > zone to help THP allocations avoid fragmentation. The reserve serves
+> > ordinary allocations, which use only common memory, so count only the
+> > zones on N_MEMORY_COMMON nodes.
+> > 
+> > Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
+> > ---
+> >  mm/khugepaged.c | 3 +++
+> >  1 file changed, 3 insertions(+)
+> > 
+> > diff --git a/mm/khugepaged.c b/mm/khugepaged.c
+> > index 2dc4245814df..a930d99f89da 100644
+> > --- a/mm/khugepaged.c
+> > +++ b/mm/khugepaged.c
+> > @@ -3151,6 +3151,9 @@ void set_recommended_min_free_kbytes(void)
+> >  	}
+> >  
+> >  	for_each_populated_zone(zone) {
+> > +		if (!node_state(zone_to_nid(zone), N_MEMORY_COMMON))
+> > +			continue;
+> 
+> This is the 2nd time you add this check. Maybe fold it into the
+> for_each()? Assuming, you keep N_MEMORY meaning unchanged, that would
+> look like:
+> 
+>  #define for_each_populated_zone_state(zone, state)            \
+>          for (zone = (first_online_pgdat())->node_zones;       \
+>               zone;                                            \
+>               zone = next_zone(zone))                          \
+>                  if (!populated_zone(zone) ||                  \
+>                      !node_state(zone_to_nid(zone), state))    \
+>                          ; /* do nothing */                    \
+>                  else 
+>  
+>  #define for_each_populated_n_memory_zone(zone)                \
+>             for_each_populated_zone_state(zone, N_MEMORY)
+> 
+> 
 
-On Tue, Dec 08, 2026, Cristian Marussi wrote:
-> Nice analysis ! I have no clue if the FW has such a limitation on the
-> FCs minimum update interval (but it is plausible) and my guess is that
-> yes you will need most probably a Quirk at least up until this FW version
+After taking another look, we only seem to use this check 2 or 3 times,
+it may not be worth the additional generalization.
 
-Thanks for looking at it.
+I think i'm going to leave it for now, and if we decide the pattern is
+likely to repeat, we can add this cleanup on top - for now it's not
+much of a reduction.  Once things settle the patterns should be much
+clearer.
 
-I will send an RFC quirk then. What I have in mind is small: when the
-firmware reports no rate limit for the PERF_LEVEL_SET fast channel, set it
-to 1000 us in scmi_perf_domain_init_fc(), so that scmi-cpufreq passes it on
-as transition_delay_us the way it already does for a reported value. In my
-measurements 500 us still lost 1 request in about 1500 samples and 1000 us
-none.
+-- 
+~Gregory
 
-> I suppose such a Quirk will be probably be forever even if/when FW guys
-> will fix this and start reporting rate_limit_us.
-
-Understood. Since the quirk would only fill in a limit when the firmware
-reports none, a fixed firmware that starts reporting one would keep its own
-value, so matching "0x20000-" forever should do no harm in that case. A
-firmware that fixes the drop without reporting a limit would keep the 1000 us,
-which costs some responsiveness and nothing else.
-
-Two things I cannot answer from here, for the Qualcomm folks on Cc:
-
-  - Is there a known minimum interval between fast-channel level writes in
-    this CPUCP firmware, and is 1000 us a sensible value for it?
-
-  - Is it specific to X1E80100? I can only measure a Surface Laptop 7, so I
-    would limit the match to "qcom,x1e80100" unless you tell me X1P42100 or
-    others behave the same.
-
-I will test the patch on this laptop before sending it.
-
-Thanks,
-Felipe
