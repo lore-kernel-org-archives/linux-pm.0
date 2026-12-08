@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796747751;
-	b=onRdsXNxIr9g5COHYaXnZXzkdBBox6yDlxoVj8Thb0dXn8eJu2izQoo1ofgTupMa6AB7
-	 FYaJTPe6Znw/G8bIanEdE5gLDaSSvere0M/Kvw+j+LFyz2WrlH5yLWPGrvFD5xTVClIJ8
-	 R5HH243MgAPbyh2EFnttT6TFm2bVCZ6EenDGwn7ktVo6j96Nm6IjxCv4mlnAz2obxX5q2
-	 +RNy4KPGb7/mQZ24xg61OjLUqJVBHvk1VqKsgUulxKGf39tJQv/vbfQQaAfgAGgFeEYu1
-	 yhvb6GjNnfa6/vKm64PnaMNWLMo1weEvWTQPG8UEtX1eCuqTZjO/R5hOHgVWAMSukGg==
+	t=1796747752;
+	b=QhlH5BkRbHi0XxLCFeZDkpx/TY/OsdHLrfYjFQRgUYTQ5Cjha3llz0ZM6cbWUR6fafZo
+	 szwdl30gwb67Fj1sYjFqAWJ124A1GpblESNmNN7d1dRdwVsBZbYR9SaVm/pS73Sd/bHdJ
+	 aFPimcFbzTFYkA6rzhW6rupO2WEkUMKkpXUiuekNvviPv4O9C6HQqVTclWvVHYd89Dboc
+	 mYjJ9INuOvoQIsEoNmS3IThB8ngwg/S6QJx1pqPFueNR7g1YLoEruoo5jRClZalYi85p4
+	 WT1MI1i5TL1eAhHGnLY5b28+Kn8hdqQlh8Rjc+oACSKr7Tgn3Qg1USsZfVzXqlMaBGA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747751;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747752;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GECbc3PZDKPnNEf/6+FomFNIXL91yOhxgEsnuMoQDlg=;
-	b=QL0PeG2mopaHpzE67azJGFj/mtE/mDDLtsGJd5uUNi8T1GS7lpvb7pNMVB1SLllZEwK9
-	 TgvIKh5NL8OFkIIyOhGLn8qHCQXKp3Xy0Jkr5d3bZWYZg6pVTPlpx2XfZpmmNrOEuBOdr
-	 0TIFDhMUsWqDIfUBz+JSH+Da6BwrWau040ulPphZZZPZrrhcWh6h/AsvOp3EhYsC0tSXK
-	 ZWzJyj0ZoETB/lP86XyKiXMHUxnbn1aSAFPGSGfmvYlpvP4Z1lKILAT9lbEzLFaqwMmbc
-	 mxEHi9GqHOcIWFxRrSI0XkMW1Y9MA9VzJmIP5QrfkmKrdObi4XBXhyjjMbh3U/tFlJw==
+	bh=5dogTekjezZm/S5JD0qJBgkp3qoSkLsa/RV9RL8JejM=;
+	b=jJRlwV2eqSsBJsAIIwFqS3fRkUGOyifGQ4juIrrIuJxxVEfUarI2vt6DuCDF017lF09B
+	 QQZgG/qb7hx/MtFnaVc0T7exuo2WRfslUJrR2SBkbwsnBGVdLqfAHWRRrWr7m4c1+sxuT
+	 oeC1W2gjW3meyeXsDxgZKTbin2R0H5ugmvAZp4EvVsI1nxy5pF9zz4xaqpRaMZFmEU2HV
+	 di4e7njvuxG/JaFGCqoJNvMkc5krtyte10rBOjPs0sYAlL6saIxaZQGmhkaxf8PxIAKsB
+	 XUU8E1mcRrRLoafPvsH5OuV59csUQd23kNskRWfpP2qJHP+y1pKz5ceIVdEO3uFxjvg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpjZu2Ts;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=frk0Q31e;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79BF6606A693;
-	Tue,  8 Dec 2026 16:35:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7637E606A69B;
+	Tue,  8 Dec 2026 16:35:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpjZu2Ts
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=frk0Q31e
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796747751;
-	b=ScRAWAHuaXLm6fr+pWeslcGqf03aQ2N+sGd66IaJ2jkttM/a9O4GHSrO99bBAdZ/m9GU
-	 bGBJDTPgoVdRtmX+6G/KBDiSdo1LrNNUgCdxRpyRWvQa18avQvYnYVNt24olQEryozQPE
-	 UoKXVFEZItvnpCM+Kx71N1NhdivOPG29nr+U+OltdyFIn3JvLWgVpZJSHZFXl3B6zwIoM
-	 Y+w43PJZ55TEM9cgctRCRwJj4y5YXcpI+tvU3rnE3qFn4HhNDcbJCU5E6Rme/lSSWHiOa
-	 uzb63NVVaPFgW57iKLx2ovOkux9LBkPqVOi6aD0CWCztQbCfE7G5Cd35fFT5UVEZUEw==
+	t=1796747752;
+	b=tWI/ZPIouYu0eS7JHGKPqMuSL0wgcnmiBudm5kiGmWAdm9ViJ4bx7H4OKZDPfnS0dvWq
+	 idTwlFCIzREFGSmVU6cSA63dHMU7wgYzhZnFOzHCGRWCE81wrOlS/yrDUdC1PruM3b9IE
+	 ZBgIenbkJGjOE8vwnOQoJlyNYEl1yI997UOW8BNK+dJBonhZWcPrz9RYoZeq1U1sbnwwr
+	 sSUEl4k1yIFngQTxFyA1Ih9DAwuSMp+2HeBQvWf0uauB4yU5I0dfTOLcZDqnITWpK6FdX
+	 URNpICyIa6DdC6JyuF79rS9u5X4+5Ai9GmWDDvhSvPX0EvdvG+fgwHNhePodPA+om8w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796747751;
+	c=relaxed/relaxed; t=1796747752;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GECbc3PZDKPnNEf/6+FomFNIXL91yOhxgEsnuMoQDlg=;
-	b=pDIsOdUy1B04SfVXC5r4yZqfaDuaRyihDqUW3jGROsUoQNtIQifwmRRoikihsv1X9yFl
-	 cgb9mBDPcAivl8zOrrClGSUQX3Pz0WMg6fwycDauKsF1J6h3YkT+ipd7GPZ1suxmOMyts
-	 fHBDT9vhTu+sGXIe0OCHYVuFxvZA+KG6D0JqUynSEwKPsmgT1VxYZMZqiOyfZzcwY6Ljl
-	 SOg6IGN9G0mrFH3M3fEa1y48YcnueADs3avjvRFoBNxADmAvEcDUESyWRE+Ef4AZuXpE/
-	 Mwc0ysujLj5NykwEa7i+gb2NqRjw1O3bp6AC9KgtEKUjwa7YPmken1YwE1keLfIB9zw==
+	bh=5dogTekjezZm/S5JD0qJBgkp3qoSkLsa/RV9RL8JejM=;
+	b=Zs1VVdl2c5c5lrCyhRChiUb8NerX+kfHc70T8T6kCKrqAptF3PZhjNHG6++fuu0IGi0/
+	 YO4yb0Bg6sZ+xH06zDFm96FkiVgL4gEABw+RCIv3V1h3oI09V4+ZMKnxR8cGiiu7bTng/
+	 25XzwqJfBnPX1U4el6eZouvjDXyvZuVLNziF6/CEsje+WkF3WtFM/3jsq3X/PWpbKH2Xo
+	 /+7i6zbv6IGZojpBBaQsmTekdG61Ca/Hd5pQHeqnaCkD1UxSDkO9XLXa12IjbxCcsG6yp
+	 HMtnEik8xQSOzz4BanDYS3U6Pevo+vsKa6pC5GNCxX3o53xi4gvmIEgmASJUB+sZW4A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4FB911F00A13;
+	by smtp.kernel.org (Postfix) with ESMTPS id D1A4E1F00A17;
 	Tue,  8 Dec 2026 16:35:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796747751;
-	bh=GECbc3PZDKPnNEf/6+FomFNIXL91yOhxgEsnuMoQDlg=;
+	s=k20260515; t=1796747752;
+	bh=5dogTekjezZm/S5JD0qJBgkp3qoSkLsa/RV9RL8JejM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jpjZu2Tsuw5cdWpiRR3cKypy4FzjCSNpRmH9lqPxL9OUo/ClDg5uzL0Ay1wHl1Jng
-	 IQ5h+Jv3xwxx5Uv5kpc5Xxi9onO+Q611TwIEN1NPAGPt2nClKTklAe2xtyyy2tVEE8
-	 lwPGOKZooBqqdXYbdchFTQQCYyQ5NTGCf7comXdBgL5ov2wrhdd418bd7jjbi1HrsH
-	 3lBVsZ0NC1YGnqkHbZwVGZLqPn6TFJY/JkHjb34FGPdIXzT3xSxHUjtYPu3/czT9G5
-	 h4TCsDDspzxKr5BRC4h+3rCnCglmasG+EDeowao5Ht/w6G+rhJMbV8lWMync3imdFX
-	 M56vr5C52Z0Lg==
+	b=frk0Q31eY8KaF5mfAc/Sl9og1+4iPAmGL3teL9QTeWeJ4aK7p1PPckPk66CmCgJsJ
+	 6rCFZVgIwJjnEb1C50WeyLkuKKS/QQHCN8Yvy/UAhqXuKIeeRV/16XpHHC8IK9ZAp/
+	 tWPO6IWKyrC42GKoxeoZ950iEjUcu273bDI02OaX9dJzz3NHP6ErsQTe4r4tv/ncZ0
+	 snT2SQPTp4NBKP2Y2QCV0gRtZALDiaC+sN4b+XwtUyFVry08hYMayBa7oU5l7TK+zk
+	 Qw5ru6Z3s37AhNary/lW1euvaALQyQgdS/1+nia/3eKue8lNO7SYF81H/lKcVEdTxh
+	 ms0tb9ySKNl4w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D05B85141A;
-	Tue,  8 Dec 2026 16:35:49 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3BCAD51422;
+	Tue,  8 Dec 2026 16:35:50 +0000 (UTC)
 From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Date: Tue, 08 Dec 2026 17:35:48 +0100
-Subject: [PATCH 3/5] power: supply: max1720x: return -ENODATA when TTE or
- TTF is unavailable
+Date: Tue, 08 Dec 2026 17:35:50 +0100
+Subject: [PATCH 5/5] power: supply: max1720x: use FullCapRep register for
+ CHARGE_FULL
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-max1720x-fixes-v1-3-8fd6760bc8dd@ixit.cz>
+Message-Id: <20261208-max1720x-fixes-v1-5-8fd6760bc8dd@ixit.cz>
 References: <20261208-max1720x-fixes-v1-0-8fd6760bc8dd@ixit.cz>
 In-Reply-To: <20261208-max1720x-fixes-v1-0-8fd6760bc8dd@ixit.cz>
 To: Sebastian Reichel <sre@kernel.org>, 
@@ -97,21 +97,21 @@ Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
  linux-pm@vger.kernel.org, stable@vger.kernel.org, 
  phone-devel@vger.kernel.org, David Heidelberg <david@ixit.cz>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2358; i=david@ixit.cz;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2771; i=david@ixit.cz;
  h=from:subject:message-id;
- bh=l2whWuCEzrrOdFb313RDqKaPk53PtNc5tcXlw/TDhNU=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrGDHk/62fu/OwK9Q4FCw4C1VtZ+/dBKnYzU3wN
- Tx9RpHbAfKJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxgx5AAKCRBgAj/E00kg
- cv8oD/43GAyEf3UKmdqYMHqIjyRN/VCy0Mxm1olJN8H30woBwQ62hMkkVwcS6HXhq/Uw5GHvtZr
- caYcAUQpG52Nc45lBkvPAi30kd21guNI0OPqdm3Djq8K5jBq+kD6YJeP+0uWpyVUdsxR/sO51QN
- monRH3CcsLYqRkRnQDVmlqB3rp79/pzw49yc7RFPBO2nUkWgoPxdUTQmAnLDOh70wDgA9rS8VPY
- yHBEUqAEN4403UrqogaEIMaPr5tfB11nGW4tuGvJNM7BzrwJDD/MM6VlYRxOr6mnlqNBMFAEPjR
- yQo1IL6l5olGxMiDgK33rfynUpUGSnKNYa1urvJWwDg3AQnEK1PhkIYLErPSZPF5BFqkEWUYHkR
- DLvzLy1KYMesebuIE3OdZvBl+m7n104ybjqStgdLUgCCRRoE6DIPVjV1Gz6DTAWNQongDXDR8eM
- JFyfc3W9pn6W6r7KDBPdEyHboAV28f0+V9OKjMIbKWeptQshzHJq0x+LHArhAp4/CU9V4/Z6i92
- KvFraLz7Yns66yHgYDUYvZqkddiIEGack99F+GuCdIB47cnkmU5+FfN0niT22f5YKi7ZMI/CkBu
- /kSD/RwWDYSsW8KxwGCHXhSu8/h5yDm7QUDCON7B2XF5uRVXQN5Lty7JYckEliH7R4MzOUmDCb7
- 5XjUJMVhlgSWXYw==
+ bh=Smo1RZnLZch2Y7ncV3qgtsWqo9hxD1MLK8f7lRQN8Pg=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrGDHkflb+AQdloIwP4EVsFGnjgcIJFMBGiuA/7
+ 2/nVmLdSmOJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxgx5AAKCRBgAj/E00kg
+ cnWlD/44w15Qs22ELvZF9ivterV8v5rJwmR+K7fApEGoLFhaZB/1Vf78o0S7D1vZjspvg5q9p4B
+ dNt8xbyBX8z72CVo74eHF2kXv+LAXIeoRZLdLqeuY4b39TJMEStVtJ0YufEJCQb0nHyd1xj56f7
+ jpBg3jVmBMnh/gIrtF1TkkCG1mh6XcTqrf6YUbxzk2VN3AMyFfxTGmYaQS11IEKFCb94ZByWlFU
+ d3aPIJUvWVZe1+AWKKI4upex+P/dPNFQ8XpZPbU86b8NYmQ9nmKT6TzlaDs4u6lJj89IAe9mlhj
+ A9mCJiQWw4LwepNT3yTxNTdJG99njrMfAt0MgPVpiMHFQDdpxc3HML6IqZWtZIjma1EQZkHheQZ
+ hY0O3GjdnsfU0dbSbe2/tsFdVJ3kjPj3VI//026bUOjM8rvW/z1qxrrs7W4lmILCljVL2IvEdnd
+ +aUVxrxLCnaGLJpfnn59e9IIOjtUUlmiU84vfPAf5IyQasBocKNgD1LCztUSvm/PViwbThV9Wsi
+ MfnFXK6n6GWjor2jU8aSD+Ms6VsOMTILB839dga/5r8RKF9gCncf4snJNNY7F5rRGRKawervtLR
+ GTp9lrGsHPofhMxFT9U9VoeZsS5LPl4q9mN0iXqRiJV77fHIuuUR06g1GszhkCOmjRWufLvm4BJ
+ XpQKQeBwW42QQgA==
 X-Developer-Key: i=david@ixit.cz; a=openpgp;
  fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
 X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
@@ -121,72 +121,70 @@ Content-Transfer-Encoding: 7bit
 
 From: David Heidelberg <david@ixit.cz>
 
-The MAX1720x TTE (0x11) and TTF (0x20) registers report 0xFFFF when the
-estimate is not applicable (e.g., TTF while discharging or TTE while
-charging). Currently the driver converts 0xFFFF to 368634 seconds
-(~102.4 hours).
+The driver reports remaining capacity from RepCap (0x05) and state of
+charge from RepSOC (0x06), but currently reads CHARGE_FULL from
+FullCap (0x10).
 
-Return -ENODATA when either register reads U16_MAX, matching other
-ModelGauge m5 drivers such as max17042_battery.
+Per the MAX17201/MAX17205 datasheet, FullCap (0x10) holds the
+instantaneous empty-compensated full capacity, whereas FullCapRep
+(0x35) is the reported full capacity paired with RepCap and RepSOC
+(RepSOC = RepCap / FullCapRep * 100%). Reading FullCap (0x10) allows
+CHARGE_AVG (RepCap) to exceed CHARGE_FULL under varying load or
+temperature.
 
-Fixes: 479b6d04964b ("power: supply: add support for MAX1720x standalone fuel gauge")
+Read FullCapRep (0x35) for POWER_SUPPLY_PROP_CHARGE_FULL so reported
+remaining capacity, full capacity, and SOC remain consistent.
+
+Fixes: dc90aa3a72e6 ("power: supply: max1720x: add charge full property")
 Cc: stable@vger.kernel.org
 Signed-off-by: David Heidelberg <david@ixit.cz>
 ---
- drivers/power/supply/max1720x_battery.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/power/supply/max1720x_battery.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/power/supply/max1720x_battery.c b/drivers/power/supply/max1720x_battery.c
-index 7ce6aac5e4d55..8109c73c0433a 100644
+index 0e4bb44de1039..a76c6642f5291 100644
 --- a/drivers/power/supply/max1720x_battery.c
 +++ b/drivers/power/supply/max1720x_battery.c
-@@ -4,16 +4,17 @@
-  *
-  * based on max1721x_battery.c
-  *
-  * Copyright (C) 2024 Liebherr-Electronics and Drives GmbH
-  */
+@@ -48,16 +48,17 @@
+ #define MAX172XX_DESIGN_CAP		0x18	/* Design capacity */
+ #define MAX172XX_AVG_VCELL		0x19
+ #define MAX172XX_TTF			0x20	/* Time to full */
+ #define MAX172XX_DEV_NAME		0x21	/* Device name */
+ #define MAX172XX_DEV_NAME_TYPE_MASK	GENMASK(3, 0)
+ #define MAX172XX_DEV_NAME_TYPE_MAX17201	BIT(0)
+ #define MAX172XX_DEV_NAME_TYPE_MAX17205	(BIT(0) | BIT(2))
+ #define MAX172XX_QR_TABLE10		0x22
++#define MAX172XX_FULL_CAP_REP		0x35	/* Reported full capacity */
+ #define MAX172XX_BATT			0xDA	/* Battery voltage */
+ #define MAX172XX_ATAVCAP		0xDF
  
- #include <linux/bitfield.h>
- #include <linux/i2c.h>
-+#include <linux/limits.h>
- #include <linux/module.h>
- #include <linux/nvmem-provider.h>
- #include <linux/power_supply.h>
- #include <linux/regmap.h>
+ static const char *const max1720x_manufacturer = "Maxim Integrated";
+ static const char *const max17201_model = "MAX17201";
+ static const char *const max17205_model = "MAX17205";
  
- #include <linux/unaligned.h>
- 
- /* SBS compliant registers */
-@@ -397,20 +398,28 @@ static int max1720x_battery_get_property(struct power_supply *psy,
- 		val->intval = max172xx_capacity_to_ps(reg_val, info);
+ struct max1720x_device_info {
+@@ -427,17 +428,19 @@ static int max1720x_battery_get_property(struct power_supply *psy,
  		break;
- 	case POWER_SUPPLY_PROP_CHARGE_AVG:
- 		ret = regmap_read(info->regmap, MAX172XX_REPCAP, &reg_val);
- 		val->intval = max172xx_capacity_to_ps(reg_val, info);
+ 	case POWER_SUPPLY_PROP_CURRENT_AVG:
+ 		ret = regmap_read(info->regmap, MAX172XX_AVG_CURRENT, &reg_val);
+ 		if (ret < 0)
+ 			return ret;
+ 		val->intval = max172xx_current_to_ps(reg_val, info);
  		break;
- 	case POWER_SUPPLY_PROP_TIME_TO_EMPTY_AVG:
- 		ret = regmap_read(info->regmap, MAX172XX_TTE, &reg_val);
+ 	case POWER_SUPPLY_PROP_CHARGE_FULL:
+-		ret = regmap_read(info->regmap, MAX172XX_FULL_CAP, &reg_val);
++		ret = regmap_read(info->regmap, MAX172XX_FULL_CAP_REP, &reg_val);
 +		if (ret < 0)
 +			return ret;
-+		if (reg_val == U16_MAX)
-+			return -ENODATA;
- 		val->intval = max172xx_time_to_ps(reg_val);
+ 		val->intval = max172xx_capacity_to_ps(reg_val, info);
  		break;
- 	case POWER_SUPPLY_PROP_TIME_TO_FULL_AVG:
- 		ret = regmap_read(info->regmap, MAX172XX_TTF, &reg_val);
-+		if (ret < 0)
-+			return ret;
-+		if (reg_val == U16_MAX)
-+			return -ENODATA;
- 		val->intval = max172xx_time_to_ps(reg_val);
- 		break;
- 	case POWER_SUPPLY_PROP_TEMP:
- 		ret = regmap_read(info->regmap, MAX172XX_TEMP, &reg_val);
- 		val->intval = max172xx_temperature_to_ps(reg_val);
- 		break;
- 	case POWER_SUPPLY_PROP_CURRENT_NOW:
- 		ret = regmap_read(info->regmap, MAX172XX_CURRENT, &reg_val);
+ 	case POWER_SUPPLY_PROP_MODEL_NAME:
+ 		ret = regmap_read(info->regmap, MAX172XX_DEV_NAME, &reg_val);
+ 		if (ret)
+ 			return ret;
+ 		reg_val = FIELD_GET(MAX172XX_DEV_NAME_TYPE_MASK, reg_val);
+ 		if (reg_val == MAX172XX_DEV_NAME_TYPE_MAX17201)
 
 -- 
 2.55.0
