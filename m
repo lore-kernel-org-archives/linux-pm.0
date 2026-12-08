@@ -1,124 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796759819;
-	b=j+WO9YNH6vg7dnC51waTXHByAI2NZILSaTEyTL65NJMkwHYuGbpcAIGERPNTmYhNoU5y
-	 RkV/YOYa+7nOgGVfJ1uoOqJ7k/K3AnhYpfH3p1bxwKcxu6Nc+rutGywVA/lLsKQ4rFxDk
-	 Kk3wGQmYC2o0imJIEeE9Vq7WtfwGSSVa7AhM7VSfjJs1/qUVAXyR3e2U6OvbiLkyP+R1b
-	 yeOuSi1l7qUuwSsr19YoqKqJOVha9GfnNQGPz+kDxhZuBR37nYoE8b5GsyeG3nnhHTwug
-	 fIOyVeQH6FbRL7l3gQ43C1oTADNU3NVVptMjqdCfgEbs3yAeYTv/2W8gl0gF2c50lcQ==
+	t=1796760205;
+	b=xvNTYEV2wL6lR118uys6hvBXz9RCvyMQEoURFqdNDe/btZmZkmk8u6TgYeH0Q7nOu7Kv
+	 MTQmGlhLKvTlJJUboP7TnFCf9mxzOYfLghDkVIZ10oQZIMF1ijp1k9vJSexX8ZVMlhjZq
+	 vGzkoN+p0lhUhD12m6Qb5b1R8TaVhVmNmJDsrbgiAQAEKFBYdnGsuOvRLcaIZwWJ+Gyiq
+	 s6QgZWTdPeerVlU43lEAZ1NxigVBcJ+aBDqpkn+4JaIPo5c9Bu4sv5iMrU72nwecfyUpo
+	 ZgIsu2/eZm796lKyFqmW2jjsGp1nCP4eXQw48JXBhpLvbB5JmWPyX64fu+iLweBm6eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759819;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=yrecNQz4gSY9Ql4W8QTJ2fA35r8PQ3RDEQLWLshM6+A=;
-	b=ya6RafZUq4dpnNEYssCMPC2EpWETX/Kqr2XEMQbDbDXJco9HDPlbOSvlciC/hZ8uyEoM
-	 OT4Y3DSXsvNYGTB97BUMoMRBvpEqS2Bp1HiK7qJa5r7Prd+Pb//NgpOJHQRi6YB0v6Bic
-	 LVqYbHvc715ETOjTsXZaF9wuCNcuP0uvpCW/IQtKw225+VaDX0Ye1zWzzxjs11vyeQ3QZ
-	 v9kUlJtSkECxSRekaO5FNxvxuXv+QzGqv1nPj8xXoD4dcWFicooehp1IviE7v9bD502oB
-	 wnanO7KDSjzFSZXIL9gHxW32gm3ceTFvdstHXh6U/8UmpvaEQ2zk0c9pgMSY0MeYrnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796760205;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=EeeRaNyb/ntpp7xvza3oKCqSme59vwr9p473QsjNhfE=;
+	b=1bvjN82JdwbHw74vO5f/nu7RznKuzg7NfpC0utzL7MbVIZhPJ/Hi26hKTlVyQ2LDixwI
+	 zJLyJ6jgGQkbR4I0SUunfmgVNi25FhAWF1zdOM1P5ogGGW3SfaqopXrjd3tjQYU8aBVIv
+	 fG8EyKsSqSrVwRWx0vr1cbgukhwnfliJkQOjz4TmCSG1V225lCMaRiu9QlolkILBSdEM3
+	 73JmBF6m/uv50RUVE8LHtc+122Cy/CT+xCTVobiDj6A8xtwBfvecfgTmkLWYYUBcALjSb
+	 xBYzVvPf7k82dHRZoCwBMfZh0niOoqUmYSik+xPPC38ca5VZvWvWXT6JGRvmxstv1lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=G5BTjDeb;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jmrL4I27;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GPCxynAP;
+	arc=none smtp.remote-ip=95.215.58.147
+Received: from mta1.migadu.com (out-147.mta1.migadu.com [95.215.58.147])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EF70606A31D
-	for <linux-pm@vger.kernel.org>; Tue,  8 Dec 2026 19:56:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EF70606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B019B606A334
+	for <linux-pm@vger.kernel.org>; Tue,  8 Dec 2026 20:03:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B019B606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=G5BTjDeb;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jmrL4I27
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8IqIC33610186
-	for <linux-pm@vger.kernel.org>; Tue, 8 Dec 2026 19:56:57 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=yrecNQz4gSY
-	9Ql4W8QTJ2fA35r8PQ3RDEQLWLshM6+A=; b=G5BTjDebqnuP47Hb8nWD/in7YjM
-	dM/FzsQF4DI4M0RzlI6Z/L9YRHYgf69kzoIFaS0PSoyQmlAW/JafIKMegshq3I/3
-	j6nOPSjnBJP0zTjI/imb4iIcBK0x5c1ML6x6D4zj+EYo0pVD0WXpCbXvaVZIO20+
-	06GFhfY/SU+MY4KV9s4qkWTswTfM9wzUsfZGqLbNJAr+h9B0xeZBRrgWzv/W1fdj
-	3noASpsrxQWjYIKIImVCOZTpRQ2sygswjNKiRlj8wrWX8iWiiGK4CyNw0aQUxU4f
-	GqGbnTz9P+bpmybCRLEP3Bf8DUJEleLSvu0r5Ji05kBjeeq31p0kQhIaueQ==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jeqh1883g-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Tue, 08 Dec 2026 19:56:57 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f0651873abso2055605ad.2
-        for <linux-pm@vger.kernel.org>; Tue, 08 Dec 2026 11:56:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796759816; x=1797364616; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yrecNQz4gSY9Ql4W8QTJ2fA35r8PQ3RDEQLWLshM6+A=;
-        b=jmrL4I27NYMatmlQrFZRAEWiAFLuNBlXV3TuxhO6NWLmbiVUsij9R774mHBeIjCWza
-         9iyViFevjpYYs1VWDt7OYpxTBiHfoF5Z5382m+89IaSdjJXdDCGCdLeTJH4NFp7A4Oww
-         1+zpkciwMvy9pOioRPenEUXi0pDIcTtxRtRjhQwY+PXfeMH6Tu1YsOG0HZKxITBLTW2c
-         3liZzgVJcGYVu+KDXMKY5oxx/i1Bhnqr7O4dHyIsaeomkKoVK9ZDjuibzlPR9FBy7F8/
-         trTHG2ebzyf9CQ5iA9xkbjzdBdFZwWet9oa1dBxr8XgfRhvMIBUZkU594ALFUuOBmrid
-         3ufA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796759816; x=1797364616;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yrecNQz4gSY9Ql4W8QTJ2fA35r8PQ3RDEQLWLshM6+A=;
-        b=H5Q+hcs1rlKxxqifRucj3rKEA7Dj/7uHWpIYf8+XBJAgSYoC4WOMxcbieiVYyhYxPq
-         2DgqkmvxzC0JykBrh6MmQcfGpOlqBL9UJwHaggG2aWaugoZRmN6+keh+qt0YllVujmGR
-         yjCW5NA271iW2ojNlbyq5kcDdIwPNCtvvbuGcx8uLIXDMiuWvx/VlQ0RwN6M3tWLhHug
-         Cz1J69tKNWllrh70S5a3mY5xzsagdCT5RIKayvQx3HIBi/1+5Xki3QMGJA7CTzdA5wEE
-         ZqG+Bq0SuxKkmg4AOOLTu+P32Z4N00P1VdVTiKnh/GgkwD8n8PubGaT6Yc0A7Rk6ZcS9
-         OrDg==
-X-Forwarded-Encrypted: i=1; AL+hErFXFjiKeQ1iSw1DWyDhQR7B1dtJnOMBrvvmHxqZXbksdI7sW2mCtT6OEgijeR5ElasDK7PRHrK3ag==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEMzzOTPtlykAQAjypJQpN2GRO8s0C/n9qdsdmobs7ODX/fCnDQ
-	ZhWZqMHjuvOibijlbruZMrEi/GqqkwuQfNe+Yc0glRVxGjRNhTy+oFONrjvuqBLtVueTugO8oIx
-	Sx/ACKiTiCl073QW4wb3EYXjLEmRwtQQjo5vRjMxZxOkdmiVfWxBbKyiD9mo7hg==
-X-Gm-Gg: AZFdTZfup7VgDdV9AlDbkmFsGsDrRbuMZkVY1LccNKa+6DKFc6acHTWeLxlBCDEQi90
-	YOH5iJ3QpDRJFunRXA5w3d6BP4PjQHAJItWB9CHSJqVUyoxZsGLt4grVhsYJhbJJHN+/eqxSS4z
-	ug+rIps+25pnalVICruHXeAicPmCH8nxulAxPWRsJKdhcLYyM1egwHsRT8Kt09DqMKau8d6N7v3
-	8aXtPRdlpU0gcL7XU21g/NQv5yR/Pn0VnFjK9mJizcMXEuQLcNK7rhmIX4Nrz4sLaPW8lytXU91
-	TJ0akKTr7a9vIGpeuQRqT9AoizLjNmXBwbHp8off1sF8u5n6bizdM4YkFzq5yYU6+xCr+Ft42kL
-	j42J8iuBXd3xpzIr6KxG4zu/s36FvOAZxT7UTSgrIuEIzrmQwk351+l0dmX6N5XcjqjrA6Y37fP
-	zeVg1tTEJoOY5ZwOibT1vgDpQk1hGgpPEUcUZxJmCqe4LKl0iOu+Vb6eI=
-X-Received: by 2002:a17:902:e943:b0:2f1:8fcd:80d5 with SMTP id d9443c01a7336-2f42c34ab0bmr3402665ad.2.1796759816157;
-        Tue, 08 Dec 2026 11:56:56 -0800 (PST)
-X-Received: by 2002:a17:902:e943:b0:2f1:8fcd:80d5 with SMTP id d9443c01a7336-2f42c34ab0bmr3402515ad.2.1796759815715;
-        Tue, 08 Dec 2026 11:56:55 -0800 (PST)
-Received: from hu-ymg-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3347a3sm1491925ad.1.2026.12.08.11.56.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 11:56:55 -0800 (PST)
-From: Yadu M G <yadu.mg@oss.qualcomm.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Amit Kucheria <amitk@kernel.org>,
-        Thara Gopinath <thara.gopinath@gmail.com>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>, linux-arm-msm@vger.kernel.org,
-        linux-pm@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v2] dt-bindings: thermal: qcom-tsens: Document the Seca Temperature Sensor
-Date: Wed,  9 Dec 2026 01:26:42 +0530
-Message-ID: <20261208195642.929657-1-yadu.mg@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179630525743.127483.4498258982260539674.b4-reply@b4>
-References: <5eb53455418350f2f2a515ff39c95ab438eb2a05.1796213729.git.yadu.mg@oss.qualcomm.com> <179630525743.127483.4498258982260539674.b4-reply@b4>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GPCxynAP
+X-Envelope-To: linux-pm@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=07VJneDTi7CqMz5imlVnQrGeZDa6iWkLd4TBJdufzAQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796760201; v=1; x=1797365001;
+ b=GPCxynAP6eJf7BeN3nQgO+fsM50n0M/jdj5Za4aXY+Jmt3sVzfGzGaM43uuREhAoNhbP1wkw
+ 3BaeHQ0seZPZQNAX5CzXTIiMuUR+pFQJCszIeh18RaafYnE5FrTvc844j4jdWaDvbFbz/9vPeoT
+ yTUER81p5G2+CANyk9BlEP50=
+X-Envelope-To: linux-pm@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e93fba80d6fd912a;
+	Tue, 08 Dec 2026 20:03:21 +0000
+X-Mizu-Trace-ID: e93fba80d6fd912a
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 08 Dec 2026 20:03:18 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: Zak Brighton Knight <zakbrightonknight@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org
+CC: "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, linux-pm@vger.kernel.org,
+ Ahmad Fatoum <a.fatoum@pengutronix.de>,
+ Matti Vaittinen <mazziesaccount@gmail.com>
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v3=5D_reboot=3A_don=27t_rely_on_the_po?=
+ =?US-ASCII?Q?weroff/reboot_helper_before_init_has_started?=
+In-Reply-To: <20261208102404.3158615-1-zakbrightonknight@gmail.com>
+References: <20261208102404.3158615-1-zakbrightonknight@gmail.com>
+Message-ID: <203DACA0-CC4B-4B9E-8541-1DB84470EE56@linux.dev>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -128,47 +70,160 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain;
+ charset=utf-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: yvEd8dvfJqOR5pD0G-ZbxRRBw0Fh3ICU
-X-Authority-Analysis: v=2.4 cv=Wc2Z+EhX c=1 sm=1 tr=0 ts=6b186109 cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=TL66iaURr4ayr_qNRisA:9 a=324X-CrmTo6CU4MGRt3R:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA3MiBTYWx0ZWRfX1aYjUub5N2YQ
- EKvh3da4S8jxweLIgv1U1+cdP5sTHNCImYfe49lp5DH6ndtIxtPydvLZNPSWh3VAOt3/qFG3zDa
- jS2rDaykZRUdYO+PI0yaHwTCvRMNe9SCj5wibt9trRHrWN4EiUFV/B2Fm9+p5QTgJcDUCFw8B4l
- pE5bUdX1BdJdWTn3WWda+zlaV/D+GNnvnraXhh/H2nsjdPH0rJSkOO5yV8HntwQNh8AK07O9XUU
- kB4Oj9n1Q2YuapTH9H75KI6IAYhJ2eUiJLJuEhBmQn6JMXp9EUxHYUfm17uptOS8ZEi6X0VDT2E
- qURItAOLDWTvEqir4W8L38QMFCH1J238+l9XHAYYjfeaQRDG1mCyZg+mMCYM6firH5Rg4GH973C
- 2OyAYN0WI4RV5FkoYVcbxczCoNCfFX4T2a5eWkjve37mz89XS/xvmTAPYrZeXVjTLmLiKK1/T2o
- Nm3xv6oMqNwf4RgTCHA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA3MiBTYWx0ZWRfX7oRXYVX03vdt
- XwcSK5tEGGQZgzxDvbzmxluJ4wq3STBLkjc+Irx6RvBUIp33EZ1rCrwQABDybKoqNN1wiawTaV+
- F8AALPEVeD6jvatt+SuU0+2oCY/Mehw=
-X-Proofpoint-GUID: yvEd8dvfJqOR5pD0G-ZbxRRBw0Fh3ICU
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_03,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 suspectscore=0 bulkscore=0 impostorscore=0
- lowpriorityscore=0 phishscore=0 adultscore=0 spamscore=0 clxscore=1015
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612080072
 
-On Thu, Dec 03, 2026 at 02:40:57PM +0100, Krzysztof Kozlowski wrote:
-> On 2026-12-02 17:45 +0530, Yadu M G wrote:
-> > Seca is a Qualcomm automotive SoC.
-> >
-> > The Seca SoC device tree using this compatible will be posted
-> > separately, once the bindings are in place.
+On 8 December 2026 10:24:04 GMT, Zak Brighton Knight
+<zakbrightonknight@gmail.com> wrote:
+>__hw_protection_trigger() asks userspace to power off through
+>orderly_poweroff(true). The kernel forces the power-off only if
+>running poweroff_cmd fails, and run_cmd() waits for the exec only.
 >
-> Same questions.
+>Before init has started that exec can succeed and do nothing. Usermode
+>helpers work once the initramfs is unpacked, so a built-in driver that
+>triggers during device initcalls runs the initramfs /sbin/poweroff.
+>On a systemd initramfs that is systemctl, which exits 0 without doing
+>anything. The default CONFIG_THERMAL_EMERGENCY_POWEROFF_DELAY_MS=0
+>arms no backup timer and only the first request is acted on, so the
+>machine runs without critical temperature protection until the next
+>boot. A ThinkPad T520 booted while still hot hit this 0.29 s into boot
+>and ran on for 90 minutes.
+>
+>Skip the helper for a request made before system_state reaches
+>SYSTEM_RUNNING when the kernel can force the action itself. The
+>request only queues work, so record at request time that it was early.
+>The work then syncs and powers off or restarts even if it only runs
+>after SYSTEM_RUNNING. orderly_poweroff(false) has no fallback so it
+>runs the helper as before.
+>
+>SYSTEM_RUNNING is set before do_sysctl_args() and before init is
+>exec'd. From there until init can handle the request the helper can
+>still do nothing. A non-zero CONFIG_THERMAL_EMERGENCY_POWEROFF_DELAY_MS
+>covers that window.
+>
+>Fixes: 10a0a8d4e3f6 ("Add common orderly_poweroff()")
+>Suggested-by: Andrew Morton <akpm@linux-foundation.org>
+>Signed-off-by: Zak Brighton Knight <zakbrightonknight@gmail.com>
+>---
+>Changes in v3:
+>- Fold in the fix Andrew sent for an early request whose work only
+>  runs after SYSTEM_RUNNING. His review bot found that hole in v2 and
+>  suggested the fix.
+>- Commit message updated for that, and a bit shorter.
+>
+>v2: https://lore.kernel.org/all/20261117223050.1433943-1-zakbrightonknight@gmail.com/
+>v1: https://lore.kernel.org/all/20261107143129.875202-1-zakbrightonknight@gmail.com/
+>
+>An AI coding assistant (Claude by Anthropic) helped find the cause,
+>build the reproducer and draft this patch.
+>
+>Tested in QEMU only, not on the T520. An early trip powers off or
+>restarts within 25 ms. With a test-only hack that holds the work back
+>3 s, v2 lost the request and v3 still forces the action. A trip after
+>init and an early orderly_poweroff(false) still run the helper. I can
+>send the reproducer.
+>
+>Firmware that reports a bogus critical temperature only in early boot
+>will now power the machine off at boot.
+>
+> kernel/reboot.c | 30 +++++++++++++++++++++++++-----
+> 1 file changed, 25 insertions(+), 5 deletions(-)
+>
+>diff --git a/kernel/reboot.c b/kernel/reboot.c
+>index 9a84401adde5..152aeded461b 100644
+>--- a/kernel/reboot.c
+>+++ b/kernel/reboot.c
+>@@ -869,11 +869,19 @@ static int run_cmd(const char *cmd)
+> 	return ret;
+> }
+> 
+>+static atomic_t reboot_early = ATOMIC_INIT(0);
+>+
+> static int __orderly_reboot(void)
+> {
+>-	int ret;
+>+	bool early = atomic_xchg(&reboot_early, 0);
+>+	int ret = -EBUSY;
+> 
+>-	ret = run_cmd(reboot_cmd);
+>+	/*
+>+	 * Before init has started the command can exec from the initramfs
+>+	 * and do nothing. Don't rely on it then.
+>+	 */
+>+	if (!early && system_state >= SYSTEM_RUNNING)
+>+		ret = run_cmd(reboot_cmd);
+> 
+> 	if (ret) {
+> 		pr_warn("Failed to start orderly reboot: forcing the issue\n");
 
-The SoC and board DTS using this compatible was posted the same day:
-https://lore.kernel.org/r/20261202-seca-base-dts-v2-0-43d1951f68e7@oss.qualcomm.com
+ret is -EBUSY here because you deliberately skipped the helper, not
+because run_cmd failed. So the log will say failed to start on every
+early thermal trip, when nothing failed, you just never tried it.
+Same for the poweroff side. Can you make the warn match what
+happened, e.g. only warn like that when run_cmd actually ran and
+failed, and say something else for the early case, or something?
 
-Sorry, my note made it look like it would only come later.
 
-Yadu
+>@@ -884,11 +892,18 @@ static int __orderly_reboot(void)
+> 	return ret;
+> }
+> 
+>+static atomic_t poweroff_early = ATOMIC_INIT(0);
+>+
+> static int __orderly_poweroff(bool force)
+> {
+>-	int ret;
+>+	bool early = atomic_xchg(&poweroff_early, 0);
+>+	int ret = -EBUSY;
+> 
+>-	ret = run_cmd(poweroff_cmd);
+>+	force |= early;
+>+
+>+	/* As in __orderly_reboot(), but only if we can force the poweroff. */
+>+	if (!force || (!early && system_state >= SYSTEM_RUNNING))
+>+		ret = run_cmd(poweroff_cmd);
+
+Well, this one took me a minute. If someone drops the !early bit,
+thinking force |= early already covers it, they bring back the v2
+hole, because once the work runs after SYSTEM_RUNNING the
+system_state check alone would run the helper again. The comment
+says as in reboot but it doesnt say that. Can you spell it out,
+e.g. early stays sticky even if the work only runs after
+SYSTEM_RUNNING, or split it so the intent is obvious, say,
+
+	/* early stays sticky even if the work only runs after
+	 * SYSTEM_RUNNING, dont drop the !early check */
+	if (!early && (!force || system_state >= SYSTEM_RUNNING))
+		ret = run_cmd(poweroff_cmd);
+
+> 
+> 	if (ret && force) {
+> 		pr_warn("Failed to start orderly shutdown: forcing the issue\n");
+>@@ -923,8 +938,11 @@ static DECLARE_WORK(poweroff_work, poweroff_work_func);
+>  */
+> void orderly_poweroff(bool force)
+> {
+>-	if (force) /* do not override the pending "true" */
+>+	if (force) { /* do not override the pending "true" */
+> 		poweroff_force = true;
+>+		if (system_state < SYSTEM_RUNNING)
+>+			atomic_set(&poweroff_early, 1);
+>+	}
+> 	schedule_work(&poweroff_work);
+> }
+> EXPORT_SYMBOL_GPL(orderly_poweroff);
+>@@ -944,6 +962,8 @@ static DECLARE_WORK(reboot_work, reboot_work_func);
+>  */
+> void orderly_reboot(void)
+> {
+>+	if (system_state < SYSTEM_RUNNING)
+>+		atomic_set(&reboot_early, 1);
+> 	schedule_work(&reboot_work);
+> }
+> EXPORT_SYMBOL_GPL(orderly_reboot);
+>
+>base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+>
+
+--- Thanks!
