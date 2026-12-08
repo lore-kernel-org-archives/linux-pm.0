@@ -1,70 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796765004;
-	b=mVgw1TI6hn7UELB5zpY6wkqXYafutmWaLMxnwRQXTayAzPm6qfcaZkMacDWbm8jI2z9c
-	 /tfaHsvNsqpRFRt09dIF4xzTY2YgUcS898Gxgkzun8KUcFdtqBkrua1TQMvqIHqMyRday
-	 37wpwQlzkmYE+YC058hF2NVHH3r2TaXuXeBJ7LEjD/k1CTqiKxmIFu1lrjoh+4527iYCx
-	 9XFVGO8Iz7UDv8f4bKcU6SkEL3BXozSL7ir9KrDvcUMR5NfQbus4U12YDYmMCp6qCyTeJ
-	 kh6Lm8RtlAguJ+IBdeH7KTkIIiwL18sJYSS4rXk0oKf0UwpH8yeGIjjJZFrqtMpBhEg==
+	t=1796772811;
+	b=Ic75LNv7OrF6zHUm+FQ6BR9l3C2R10D/W6r4Y6Pu/V2UvpFv1Mo2Gu4whHIP3QnYDk2q
+	 UuL/3GMfdUdJRkiPIRMLU48ggVlZN1pPnvcKWgD+oPRu4RnctfuSBNMfQ+xzp0WHDno7f
+	 a4pa2dtf8CTA0BWc1rJjtH56Gj9Cv9o/RO7fAkra0lCYgR4LyUqY+TRmsVg6iaEg5GdEV
+	 0BWWxcloU8Q96RSewJEliI6qJdAkeK0BSldxYy7ndLfaZ8TSb06XUt0nF8IDba5fhA4zy
+	 Llp7CSaDdIIrqH34SJE1IiWgio7V+LCKmwadJ2jPBWOmhnQOfK/KW9nzv15RXBuu8vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765004;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=GK5Bv/gjWRQB3anaywiu2tcSsRZ287S09EOMI8Eb1x4=;
-	b=TfdUyxNbRkVwEO7RNTjIsvzK+keTw6XSL855jz04pCrMYz50K2T7rLyNft4nawniOr1N
-	 prBDLOVwZao6FHu64JjGW9mCGzWjIzhJcHltcFoEGIVcezXaKis6QhuSUnfNeKuII5zX0
-	 BO02ZpwD5ja0h1m0spIeuN/tjt0/YK2u8zEK0W2M4DTRbWiupn/9PHeuGLyW4m9IV2+XY
-	 ZA0UI5/gYg8rUyVxVEIUgYDguuoe9ki1g1ZMIwITUPM+ZHIxRP9rJTOoLMYNEzAVnhLqB
-	 DV1loDifEszXM64e0lDCxhXde95K9+5SXjCs5p8H6m1sGbuISBuVBqX85NDdCv/cueg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796772811;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=wMs34Xb7SlKb/nv+6Rwh9t4Z1ALwqoUGgqhQeLUgiTc=;
+	b=tvfSbH+qBeCcppzapapVWvCum9gAd7G8Ufc7SoB+klXnbMlgClJ+2dvywUA8rcUpF/99
+	 B+JzoVgRkN7hsdWadvDnuWuwBsz7UFUJtCvI8DpZ+RFTbMdpbg/NJKPuGcVjyU0OXF/7V
+	 djXfwM1Lf/z+sbUyEvXOIY01tpVOU/82aCxXejfuub94I4/EFJZLeYNb7dYirQ+nqfYNW
+	 JfKKl7iS1IcuVwoNe0OHG06df5Ya4hpIzkBZe9AGa87Sq1kvXuZvuq6PXL65K4vTJSBGP
+	 KcqtyzhPGlnCJhF0HW3RB8Dt/LPCHjMS6fl6CBxfsDb1QofVMxcH0XrEES2BUj632uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfKaHITD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=uci.edu;
+	spf=pass smtp.mailfrom=uci.edu;
+	dkim=pass header.d=uci.edu header.i=@uci.edu header.a=rsa-sha256 header.s=google header.b=J0cF8Bck;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3017F606A32F;
-	Tue,  8 Dec 2026 21:23:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A37DC606A32D
+	for <linux-pm@vger.kernel.org>; Tue,  8 Dec 2026 23:33:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A37DC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uci.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uci.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfKaHITD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 006C21F00A1B;
-	Tue,  8 Dec 2026 21:23:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796765003;
-	bh=GK5Bv/gjWRQB3anaywiu2tcSsRZ287S09EOMI8Eb1x4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YfKaHITDehE0VMRTeKQkZIWWkCEmOO7JgP8oFDhiTORRGyyzbtAZuSLo+PpfBvc+F
-	 zrK1+iDg7T1CWRp4OrLKY6SkBpxjqgGYogJLgoe/yZogJZ+KSmugCTAHrqq4bwwxnv
-	 pSf3OLKnoFr86Fz9b/CT1TiVtCrXqBgXAd2NW9O4FDr0OTPbxngw9xEhFdclhZgqS7
-	 m08TSJcbyFBh1rRfGFe2cT9CUI2AePc+ou5alQ0ryK0l81eB+FyMEO10ttEisUnIxe
-	 C6w88wL1ei8NyFgwEw5SLxgZ48331Xv9CnlZ5ezmsCOpxXOHt1FhSoxjrxTfeZyHbm
-	 5BTooZk8zA5rA==
-From: Song Liu <song@kernel.org>
-To: linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	live-patching@vger.kernel.org
-Cc: rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	mark.rutland@arm.com,
-	peterz@infradead.org,
+	dkim=pass (2048-bit key) header.d=uci.edu header.i=@uci.edu header.a=rsa-sha256 header.s=google header.b=J0cF8Bck
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1a2761c69fbso759876c88.0
+        for <linux-pm@vger.kernel.org>; Tue, 08 Dec 2026 15:33:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=uci.edu; s=google; t=1796772810; x=1797377610; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wMs34Xb7SlKb/nv+6Rwh9t4Z1ALwqoUGgqhQeLUgiTc=;
+        b=J0cF8BckwffdGazyUM6cXxH5lEcFfEmFNCK1MtN2Zgbr40MEH1t2aE/TMHscinbPCA
+         KpjE8D2gKsqvhIU/QouJuMOM80tesbsGhe8fh1mqn1kNPzohzSk+lCfzUPxj50ED+f92
+         1LffKEDnZJfyxuPe0GeIRVingSiNXbuZUg1EGV9iY5PajFYT8nHmZxV08IyfcT0hHPTE
+         bS0yPq5DOuIEgdDoar8pyJTFepVCxcg6mHyNqT8C9hVihjtOmHcG/XYymCEXEw0xjya/
+         AS/PQ1dyCtb9b4Tru0o2gSFNFeue9g8BNiagidfmBWhThis+8MeGLp/nRw+SBsa4Z44m
+         Trwg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796772810; x=1797377610;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wMs34Xb7SlKb/nv+6Rwh9t4Z1ALwqoUGgqhQeLUgiTc=;
+        b=nIqWZASa3HzKJmryI0+yd3H757kxQwgA1FK7LfXAyGsLZLXplWGG00VrUh5rwF8A3t
+         M936UvPlb54Jd95k1mW7qpVOSRA81ntLFftd0QypGyNrvRAb9LwFt5UHZLxWRntoIavi
+         e9RpNCDstWK32SG4bZCQ9sST4w1e7JFl0+eGgij6xuOAH5xximcp277J5RqkhoM3Vys6
+         22vF78vgm6C92g+Pwieu5TTnUkP0h6c53OeKJfjJ2W5yiPD27LPads4V5aQuV2RRypZq
+         5JkVF/ZwmvMJgH7B6OnA7MORjizW34EDVZSbAjUMQ7cSZvDM8RGtyV7zsqvhjMVisHH0
+         cLtA==
+X-Gm-Message-State: AB4q+uF9p/0EU3MTleT4okCjocEOgbgHDf86j0FzOyKI1bCH0QMGhBKF
+	iVI3KRwyM++Fo1A97fkT/syvs3noqST4IWfCWieEMjUKSNxn669orqx9nIgwICYBRHQ=
+X-Gm-Gg: AZFdTZfeZjGB3r+gGm1U9PedqhjtN1G7xQKfhXje+f/gpxuJ4RXOtZlCzwy6yiX2Yw3
+	bCJl8QMAiJ3GQ9pn5WzjOiyDLglaa45DCQvkTv/dRvw26DVTb5DbglYSmyDwQYQydP8YYYMILLS
+	1PfXb4/ndhtkJHrJraN5P8HeNrCLQoLaE0tGwt/d+TlFFp1Pcat8koz3l/LZWzYRhgz7GojeSbg
+	gFKsxRFcFEnSz3viEALsG/wbgxLvft6Kd4rxZlIgroM7igWTpC7PRRB2XQnhdI4o1OPr/BHKSKN
+	HxMGQ/KdUELofSRM9q013UNaPW2zhkMQegsN9E0lf+tNrzplB7wWuDQDV9XEj46cpAzEjs4fO1C
+	bQcV2KRtb3+/QYTltLpw9hy9WXavjSPAnxc9uoSpet2Khz5Alq6tcPYKbo7e2qj4xN3kenv2zTz
+	TrDJNbPd2YgDkhyl/O7GzlnfrITTvmi6uP0Bg4ly+hW7V4SyA/JX5FANSlVuhr90JO7ENlaEt8A
+	Pth2r0Q5Ivq42dHIuJAE2jeWnzHLZIq7IuDtQU17qRowD6ShunBMbvBUsYzUw46nPFVtj8fBSpP
+	L8iEIzJdoXfs3P35Li2SARXb5kkyy5vd2M3YPVPsBl0NabmqkF7Ywqi1xKGuOaHANUC8/H8UcdD
+	ha3Mv2kMDXc76pg==
+X-Received: by 2002:a05:7301:da86:b0:386:b089:3520 with SMTP id 5a478bee46e88-389bc52126cmr826713eec.19.1796772809614;
+        Tue, 08 Dec 2026 15:33:29 -0800 (PST)
+Received: from guest1.. (charm.ics.uci.edu. [128.195.4.118])
+        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-389bef2620dsm1373286eec.6.2026.12.08.15.33.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 15:33:29 -0800 (PST)
+From: Priya Bala Govindasamy <pgovind2@uci.edu>
+To: rafael@kernel.org,
+	viresh.kumar@linaro.org,
 	ojeda@kernel.org,
-	david.laight.linux@gmail.com,
-	kernel-team@meta.com,
-	Song Liu <song@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	linux-riscv@lists.infradead.org,
-	Anup Patel <anup@brainfault.org>,
-	linux-pm@vger.kernel.org
-Subject: [PATCH v4 30/31] riscv: Make helpers called from noinstr code __always_inline
-Date: Tue,  8 Dec 2026 13:20:22 -0800
-Message-ID: <20261208212023.2149318-31-song@kernel.org>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261208212023.2149318-1-song@kernel.org>
-References: <20261208212023.2149318-1-song@kernel.org>
+	boqun@kernel.org,
+	gary@garyguo.net,
+	bjorn3_gh@protonmail.com,
+	lossin@kernel.org,
+	a.hindborg@kernel.org,
+	aliceryhl@google.com,
+	tmgross@umich.edu,
+	dakr@kernel.org,
+	daniel.almeida@collabora.com,
+	tamird@kernel.org,
+	acourbot@nvidia.com,
+	work@onurozkan.dev,
+	nm@ti.com,
+	sboyd@kernel.org,
+	zhongqiu.han@oss.qualcomm.com
+Cc: linux-pm@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	ardalan@uci.edu,
+	zhiyunq@cs.ucr.edu,
+	dzueck@uci.edu,
+	pgovind2@uci.edu
+Subject: [PATCH v3 0/2] rust: cpufreq: Add `Send` and `Sync` bounds for `Driver::PData`
+Date: Tue,  8 Dec 2026 23:33:26 +0000
+Message-Id: <20261208233328.213037-1-pgovind2@uci.edu>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -76,151 +116,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Some noinstr code calls plain inline riscv helpers at points where
-tracing is not safe:
+Dear Linux kernel maintainers,
 
- - cpu_idle_poll() calls cpu_relax() between ct_cpuidle_enter() and
-   ct_cpuidle_exit(), while RCU is not watching.
+We are developing a tool called FerroLens to detect potential unsound
+behavior in Rust code in the Linux kernel. The tool internally uses an
+LLM to detect bugs. We then perform manual analysis to verify these
+reports. FerroLens reported the following bug in rust/kernel/cpufreq.rs:
 
- - arch_cpu_idle() calls cpu_do_idle() while RCU is not watching.
+`Driver::PData` can be moved between threads and shared across them, but
+it is not required to be `Send` or `Sync`. This is a soundness issue and
+no known failure is currently triggered by any in-tree users.
 
- - __sbi_enter_domain_idle_state() calls
-   sbi_is_domain_state_available() and sbi_get_domain_state() between
-   ct_cpuidle_enter() and ct_cpuidle_exit().
+Patch 2 adds `Send` and `Sync` bounds to `Driver::PData`.
+Patch 1 first removes an unused `CpumaskVar` field from the `PData` used
+in rcpufreq_dt, so the driver still builds once the bounds are added.
 
- - do_trap_ecall_u() calls riscv_v_vstate_discard() before
-   syscall_enter_from_user_mode_randomize_stack(), while RCU is not
-   watching.
-
-With clang, a riscv defconfig build has out-of-line copies of
-cpu_do_idle() and riscv_v_vstate_discard(), called from these
-functions. The copies are untraced only because inline implies notrace.
-
-Make these helpers __always_inline, which implies notrace, together
-with wait_for_interrupt(), which cpu_do_idle() calls, and the helpers
-that riscv_v_vstate_discard() calls. The riscv irqflags helpers, which
-ct_idle_exit() and cpu_idle_poll() also use while RCU is not watching,
-are made __always_inline by an earlier patch in this series. No
-functional change.
-
-Cc: Paul Walmsley <pjw@kernel.org>
-Cc: Palmer Dabbelt <palmer@dabbelt.com>
-Cc: Albert Ou <aou@eecs.berkeley.edu>
-Cc: Alexandre Ghiti <alex@ghiti.fr>
-Cc: linux-riscv@lists.infradead.org
-Cc: Anup Patel <anup@brainfault.org>
-Cc: linux-pm@vger.kernel.org
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Song Liu <song@kernel.org>
 ---
- arch/riscv/include/asm/cpuidle.h        | 2 +-
- arch/riscv/include/asm/processor.h      | 2 +-
- arch/riscv/include/asm/vdso/processor.h | 2 +-
- arch/riscv/include/asm/vector.h         | 8 ++++----
- drivers/cpuidle/cpuidle-riscv-sbi.c     | 4 ++--
- 5 files changed, 9 insertions(+), 9 deletions(-)
+Changes since v2:
+ - Split the rcpufreq_dt change into its own patch (patch 1).
+ - remove unnecessary copy of policy CPUs into `mask` in `init()` of 
+ rcpufreq_dt (patch 1).
 
-diff --git a/arch/riscv/include/asm/cpuidle.h b/arch/riscv/include/asm/cpuidle.h
-index 71fdc607d4bc..edb064a8d2e5 100644
---- a/arch/riscv/include/asm/cpuidle.h
-+++ b/arch/riscv/include/asm/cpuidle.h
-@@ -10,7 +10,7 @@
- #include <asm/barrier.h>
- #include <asm/processor.h>
- 
--static inline void cpu_do_idle(void)
-+static __always_inline void cpu_do_idle(void)
- {
- 	/*
- 	 * Add mb() here to ensure that all
-diff --git a/arch/riscv/include/asm/processor.h b/arch/riscv/include/asm/processor.h
-index e9d339bcb7e9..a921c6f2675a 100644
---- a/arch/riscv/include/asm/processor.h
-+++ b/arch/riscv/include/asm/processor.h
-@@ -186,7 +186,7 @@ extern void start_thread(struct pt_regs *regs,
- extern unsigned long __get_wchan(struct task_struct *p);
- 
- 
--static inline void wait_for_interrupt(void)
-+static __always_inline void wait_for_interrupt(void)
- {
- 	ALT_RISCV_WFI();
- }
-diff --git a/arch/riscv/include/asm/vdso/processor.h b/arch/riscv/include/asm/vdso/processor.h
-index c42f95dc8811..1752eccc8dd5 100644
---- a/arch/riscv/include/asm/vdso/processor.h
-+++ b/arch/riscv/include/asm/vdso/processor.h
-@@ -8,7 +8,7 @@
- #include <asm/errata_list.h>
- #include <asm/insn-def.h>
- 
--static inline void cpu_relax(void)
-+static __always_inline void cpu_relax(void)
- {
- #ifdef __riscv_muldiv
- 	int dummy;
-diff --git a/arch/riscv/include/asm/vector.h b/arch/riscv/include/asm/vector.h
-index 3381a535abb4..4132deed8954 100644
---- a/arch/riscv/include/asm/vector.h
-+++ b/arch/riscv/include/asm/vector.h
-@@ -90,7 +90,7 @@ static inline void __riscv_v_vstate_clean(struct pt_regs *regs)
- 	regs->status = __riscv_v_vstate_or(regs->status, CLEAN);
- }
- 
--static inline void __riscv_v_vstate_dirty(struct pt_regs *regs)
-+static __always_inline void __riscv_v_vstate_dirty(struct pt_regs *regs)
- {
- 	regs->status = __riscv_v_vstate_or(regs->status, DIRTY);
- }
-@@ -105,7 +105,7 @@ static inline void riscv_v_vstate_on(struct pt_regs *regs)
- 	regs->status = __riscv_v_vstate_or(regs->status, INITIAL);
- }
- 
--static inline bool riscv_v_vstate_query(struct pt_regs *regs)
-+static __always_inline bool riscv_v_vstate_query(struct pt_regs *regs)
- {
- 	return !__riscv_v_vstate_check(regs->status, OFF);
- }
-@@ -272,7 +272,7 @@ static inline void __riscv_v_vstate_restore(struct __riscv_v_ext_state *restore_
- 	riscv_v_disable();
- }
- 
--static inline void __riscv_v_vstate_discard(void)
-+static __always_inline void __riscv_v_vstate_discard(void)
- {
- 	unsigned long vl, vtype_inval = 1UL << (BITS_PER_LONG - 1);
- 
-@@ -300,7 +300,7 @@ static inline void __riscv_v_vstate_discard(void)
- 	riscv_v_disable();
- }
- 
--static inline void riscv_v_vstate_discard(struct pt_regs *regs)
-+static __always_inline void riscv_v_vstate_discard(struct pt_regs *regs)
- {
- 	if (riscv_v_vstate_query(regs)) {
- 		__riscv_v_vstate_discard();
-diff --git a/drivers/cpuidle/cpuidle-riscv-sbi.c b/drivers/cpuidle/cpuidle-riscv-sbi.c
-index eacffd4c02fe..36f088556a3d 100644
---- a/drivers/cpuidle/cpuidle-riscv-sbi.c
-+++ b/drivers/cpuidle/cpuidle-riscv-sbi.c
-@@ -54,7 +54,7 @@ static inline void sbi_set_domain_state(u32 state)
- 	data->state = state;
- }
- 
--static inline u32 sbi_get_domain_state(void)
-+static __always_inline u32 sbi_get_domain_state(void)
- {
- 	struct sbi_domain_state *data = this_cpu_ptr(&domain_state);
- 
-@@ -68,7 +68,7 @@ static inline void sbi_clear_domain_state(void)
- 	data->available = false;
- }
- 
--static inline bool sbi_is_domain_state_available(void)
-+static __always_inline bool sbi_is_domain_state_available(void)
- {
- 	struct sbi_domain_state *data = this_cpu_ptr(&domain_state);
- 
+Changes since v1:
+ - Add `Send` and `Sync` bounds for `Driver::PData` instead of just `Send`.
+ - Implement `Sync` for `FreqTable`.
+
+Link to v2: https://lore.kernel.org/all/20261204010823.10596-1-pgovind2@uci.edu/
+Link to v1: https://lore.kernel.org/all/10e19c83b81a221cfe2f01b3756e530b9742bf84.1796073594.git.pgovind2@uci.edu/
+
+Priya Bala Govindasamy (2):
+  rust: rcpufreq_dt: Remove unused `CpumaskVar` from `CPUFreqDTDevice`
+  rust: cpufreq: Add `Send` and `Sync` bounds for `Driver::PData`
+
+ drivers/cpufreq/rcpufreq_dt.rs |  4 ----
+ rust/kernel/cpufreq.rs         | 10 +++++++---
+ rust/kernel/opp.rs             |  9 +++++++++
+ 3 files changed, 16 insertions(+), 7 deletions(-)
+
+
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
 -- 
-2.53.1-Meta
+2.34.1
 
