@@ -1,66 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796737269;
-	b=qHlY+9Iuf3ZhS0GTHhZUnrWguzyYLYh2HUb8j3dU88W6iURfQyShNQ3AtznJVn1RYFDg
-	 A9ymyitM6C/CrfgzROWfPy/NZw3pMQhZn0JDspIW14yN+1SaxvzD6m2BwZwQ9eOoT8UTh
-	 C8iR/40SAAz2zrVGjYASHgpx62OsMi0Hhh2loeasacZSfLgiFZVxJqPTRLnmT8On9Jjos
-	 qFC1dhvn2Cp6QY8Fp+Qs98CsH+/mRx4XsvD8qF80csMTVaRXKzAy+Oa78sWTFL+mbVBtz
-	 vggm0UXH9IQ1Qf8gJXOHh5l7Q9npHbWEyx0glzflf/a69hFERq4ipFaDRfxjx9QRXWA==
+	t=1796737277;
+	b=xokG6MYpuAatOicNNOttnunwHArYXLhPKCzkwN3MXN2srPWBql2e+CW+kQcyayG7YvAL
+	 kSL9/Sb53uh5VLUnZTESdROakQkIRThIB8KaC+ouxQoiRiiTjdspl1xBaCB/6B5IsvhWf
+	 /iO7Z0D57D4bKGdJUMdWa2LMlO8rJLpLfbrKp8nIMcqfUUWroaS2ovXHbz9aGWJ52273u
+	 ou6x82/tazVQAgak/2KRzLfOVQuJd9t6mFYJQI1BRU/Q2WxBSbPjNKsBz9svNgIkO7OUD
+	 MjUC+a//ugaGb/Igggl3H/XsgmYBRMPYZd1+pCYcnBAJnPZARh0CJV1yiQwNzPsiEtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796737269;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796737277;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=vDIOkTUTf417UJcuxLw0E82u7/eanfdzUzjzhJndEU8=;
-	b=C1zoNoQZvEbM83b5y6KipnwbXSrua5Vrp90LEiXlhIFc527FEKHxyY4ImquTWsB80IA2
-	 CrOYKeo95LAAL/rJ+wejSPApfqd+iGWHD+FyCQL/BPJNsCC1x4Xah3UNiITQaXbAsDMhA
-	 Q4I71iVYr88AmBQKT5MwGs0WU+jjX28vlh8f+RzEd66hP4sphM2DwC4kvNC91wt+/Cu5C
-	 gnbskTrP3u0dtTR+z+qhuM4ALzBUQDXA9TLrVQXkjjrmiUyoJ/Z2yL8ayTMQWsgD66nfi
-	 JRAmWnGRCkhVvd2Oupo8q81SNEYRANkgewXKhP6ZMY5qGQq+kwqVssypzXYXi5r335w==
+	bh=MWL0PihCronPluvG51BWn4vhoSLW0BTE8ogrfP5ciAE=;
+	b=HwIGnbD/1PQXXiZv8rd4wWKbYRZzSnrRi43oY5a759Uc2Crbr5LHUlmQSi5VJ0odfJtg
+	 c6AeeES8+kmcYBVOHLgu+IWkvdZajvVW0U7MIk0q2ehLzz3o6k/PiDWpBd1JUjXrr3A6l
+	 A6MVjC9vbFpGUMeHA2SspgfliSLYxvZ4vzHCcLeTJgwg3n+9Ju/37lqKl6kinEV4Deakd
+	 XCoiG0f1DuZhl3I1wT5/zV5ka6tZBovqefRF9XKw9PSJsFg6DgceCKkmv2Xpj9u+Wqnnp
+	 spYPONBCJxQMKghwWCNCPjLoCEiADx3KRQgQhWRtcEC9QjVesYTOxzLblDIdf1tb8CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nmHMpu5n;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5Ia4TKh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADD40606A31D;
-	Tue,  8 Dec 2026 13:41:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76705606A32D;
+	Tue,  8 Dec 2026 13:41:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nmHMpu5n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75DEA1F0092B;
-	Tue,  8 Dec 2026 13:41:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5Ia4TKh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED4F31F00A14;
+	Tue,  8 Dec 2026 13:41:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796737269;
-	bh=vDIOkTUTf417UJcuxLw0E82u7/eanfdzUzjzhJndEU8=;
+	s=k20260515; t=1796737277;
+	bh=MWL0PihCronPluvG51BWn4vhoSLW0BTE8ogrfP5ciAE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nmHMpu5n0uRNP77Av6a8fKv6Sbg2vkIhBJg90qwQ1cBUJeWobfLT9IqcgL0E1a14l
-	 J+jWk7o8cyK5A6ddS90wy8hc9rxUCQo8FDxOkQJTtFXW38i0rW3iuvOJj/coyZXHMC
-	 Mmhiw9xqrTeXlv1UcG+BlUAZXPnV23JDvFfpEzOxPaIqu3yHysBGIXuaZg0dSah8zw
-	 i2jV3zo0u9/BvmiXkOHuRuvljIn6TFKNpApL66G/dovxQsW1NzU7u6whrtV9maUksn
-	 Ad6r8tVmLjizuIfdRPxzo675JQB87LtMQJMpBxlqYFG5x9iyuj9uB2aobW/NRy33iV
-	 Cc8fcwqNOTOhQ==
+	b=R5Ia4TKhv6S6PChhn+xYsSOfIVs4BDCvwZLRKY/9h/PA40iaAKpwtl6dcg2aLhEt1
+	 NZt1RJe/fUWsqKF4vAkARoTuQjbNe4ahoHdanXn1pfJMq8x3iu1l0ylboJEO7WECHb
+	 7YZAAHdb1Gx+q/wbmdqU42ylvVI4G0iNtGe/B9cJYCOwaEkS9+FXQrXZqTMPx3slfj
+	 mIgzodD/uPwp9awF8UZYpwfBxFzIHfFV1Ybd4mvUDBjN5p1lAZzzgt5YoG/veV7Qu2
+	 3RW/q2HDzWaq8nEtqcPdXdvfU9NkRyCheDC9/Yug9AKlv4Kum0TjAyhe/6GyQEBPg9
+	 +8Qx8TAl6mD3Q==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Amit Kucheria <amitk@kernel.org>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
+	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
 	Daniel Lezcano <daniel.lezcano@kernel.org>,
 	Zhang Rui <rui.zhang@intel.com>,
 	Lukasz Luba <lukasz.luba@arm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Muzaffer Kadir <muzafferkadir@mainlining.org>,
-	Priyansh Jain <priyansh.jain@oss.qualcomm.com>,
-	Eduardo Valentin <edubezval@gmail.com>,
-	Lina Iyer <lina.iyer@linaro.org>,
-	Rajendra Nayak <quic_rjendra@quicinc.com>,
-	linux-pm@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	linux-renesas-soc@vger.kernel.org,
+	linux-pm@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Julius Bairaktaris <julius@bairaktaris.de>
-Subject: [PATCH v2 4/7] thermal/drivers/qcom/tsens: Drop __init from ops init callbacks
-Date: Tue,  8 Dec 2026 13:39:05 +0000
-Message-ID: <20261208134006.225299-5-lee@kernel.org>
+	stable@vger.kernel.org
+Subject: [PATCH v2 5/7] thermal/drivers/rcar: Free IRQs before cancelling delayed work on remove
+Date: Tue,  8 Dec 2026 13:39:06 +0000
+Message-ID: <20261208134006.225299-6-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261208134006.225299-1-lee@kernel.org>
 References: <20261208134006.225299-1-lee@kernel.org>
@@ -75,127 +70,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The TSENS ops init callbacks (init_common and the per-SoC init helpers)
-are annotated with __init even though they are stored in const struct
-tsens_ops tables and invoked from non-__init tsens_probe().  When built
-into the kernel, deferred probe or driver rebind after free_initmem()
-jumps into freed init text.
+rcar_thermal_probe() requests shared IRQs via devm_request_irq(), so
+rcar_thermal_irq() remains active during rcar_thermal_remove() until
+devres teardown runs after the remove callback returns.  Because
+rcar_thermal_irq() drops common->lock before queueing priv->work, an
+in-flight interrupt can re-queue the delayed work after
+cancel_delayed_work_sync() has returned, triggering a use-after-free
+after devres frees priv.
 
-Remove __init from all nine init callbacks.
+Record the requested IRQ numbers in struct rcar_thermal_common and
+explicitly release them with devm_free_irq() in rcar_thermal_remove()
+before cancelling delayed work, disabling hardware interrupts, and
+dropping runtime PM.
 
-Fixes: 9066073c6c27 ("thermal: qcom: tsens: Add a skeletal TSENS drivers")
-Closes: https://sashiko.dev/#/bug/linux-efcbd818-b857-4c2b-831f-3fe62a3050ee
+Fixes: e0a5172e9eec ("thermal: rcar: add interrupt support")
+Closes: https://sashiko.dev/#/bug/linux-45588606-8892-47eb-8398-6b410ae17278
 Cc: stable@vger.kernel.org
-Tested-by: Julius Bairaktaris <julius@bairaktaris.de> # IPQ8074, backported to 7.3
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v1 => v2:
- - Collect Tested-by tag from Julius Bairaktaris
+ - Rebase onto thermal/linux-next (no functional change)
 
- drivers/thermal/qcom/tsens-v0_1.c | 8 ++++----
- drivers/thermal/qcom/tsens-v1.c   | 6 +++---
- drivers/thermal/qcom/tsens-v2.c   | 2 +-
- drivers/thermal/qcom/tsens.c      | 2 +-
- 4 files changed, 9 insertions(+), 9 deletions(-)
+ drivers/thermal/renesas/rcar_thermal.c | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/thermal/qcom/tsens-v0_1.c b/drivers/thermal/qcom/tsens-v0_1.c
-index 468da9e513e2..bcd3c0bf49dd 100644
---- a/drivers/thermal/qcom/tsens-v0_1.c
-+++ b/drivers/thermal/qcom/tsens-v0_1.c
-@@ -207,7 +207,7 @@ static int calibrate_8974(struct tsens_priv *priv)
- 	return 0;
- }
+diff --git a/drivers/thermal/renesas/rcar_thermal.c b/drivers/thermal/renesas/rcar_thermal.c
+index af6d09a75bb6..3e02b16084b4 100644
+--- a/drivers/thermal/renesas/rcar_thermal.c
++++ b/drivers/thermal/renesas/rcar_thermal.c
+@@ -39,11 +39,15 @@
+ /* THSSR */
+ #define CTEMP	0x3f
  
--static int __init init_8226(struct tsens_priv *priv)
-+static int init_8226(struct tsens_priv *priv)
- {
- 	static const u32 slopes[] = { 2901, 2846, 3038, 2955, 2901, 2846 };
- 
-@@ -217,7 +217,7 @@ static int __init init_8226(struct tsens_priv *priv)
- 	return init_common(priv);
- }
- 
--static int __init init_8909(struct tsens_priv *priv)
-+static int init_8909(struct tsens_priv *priv)
- {
- 	static const int p1_offsets[] = { 0, -10, 0, -9, -8 };
- 	static const int p2_offsets[] = { 0, -6, 0, -9, -10 };
-@@ -233,7 +233,7 @@ static int __init init_8909(struct tsens_priv *priv)
- 	return init_common(priv);
- }
- 
--static int __init init_8939(struct tsens_priv *priv)
-+static int init_8939(struct tsens_priv *priv)
- {
- 	static const u32 slopes[] = {
- 		2911, 2789, 2906, 2763, 2922, 2867, 2833, 2838, 2840,
-@@ -245,7 +245,7 @@ static int __init init_8939(struct tsens_priv *priv)
- 	return init_common(priv);
- }
- 
--static int __init init_9607(struct tsens_priv *priv)
-+static int init_9607(struct tsens_priv *priv)
- {
- 	static const int p1_offsets[] = { 1, -4, 4, -3, -4 };
- 	static const int p2_offsets[] = { 1, -2, 8, -5, -4 };
-diff --git a/drivers/thermal/qcom/tsens-v1.c b/drivers/thermal/qcom/tsens-v1.c
-index a43ccc4bda86..14c6c6c2c0d6 100644
---- a/drivers/thermal/qcom/tsens-v1.c
-+++ b/drivers/thermal/qcom/tsens-v1.c
-@@ -148,7 +148,7 @@ static const struct reg_field tsens_v1_regfields[MAX_REGFIELDS] = {
- 	[TRDY] = REG_FIELD(TM_TRDY_OFF, 0, 0),
++#define RCAR_THERMAL_MAX_IRQS	2
++
+ struct rcar_thermal_common {
+ 	void __iomem *base;
+ 	struct device *dev;
+ 	struct list_head head;
+ 	spinlock_t lock;
++	int irqs[RCAR_THERMAL_MAX_IRQS];
++	unsigned int nirqs;
  };
  
--static int __init init_8952(struct tsens_priv *priv)
-+static int init_8952(struct tsens_priv *priv)
- {
- 	static const int p1_offsets[] = { 2, -4, 4, 1, 2, -1, 0, 3, 2, 0, -3 };
- 	static const int p2_offsets[] = { -1, -4, 5, 1, 3, -1, -1, 4, 4, 0, -2 };
-@@ -161,7 +161,7 @@ static int __init init_8952(struct tsens_priv *priv)
- 	return init_common(priv);
- }
+ struct rcar_thermal_chip {
+@@ -377,9 +381,15 @@ static void rcar_thermal_remove(struct platform_device *pdev)
+ 	struct device *dev = &pdev->dev;
+ 	struct rcar_thermal_priv *priv;
  
--static int __init init_8956(struct tsens_priv *priv)
-+static int init_8956(struct tsens_priv *priv)
- {
- 	static const u32 slopes[] = {
- 		3313, 3275, 3320, 3246, 3279, 3257, 3234, 3269, 3255, 3239, 3286,
-@@ -173,7 +173,7 @@ static int __init init_8956(struct tsens_priv *priv)
- 	return init_common(priv);
- }
+-	rcar_thermal_for_each_priv(priv, common) {
++	rcar_thermal_for_each_priv(priv, common)
+ 		rcar_thermal_irq_disable(priv);
++
++	for (unsigned int i = 0; i < common->nirqs; i++)
++		devm_free_irq(dev, common->irqs[i], common);
++
++	rcar_thermal_for_each_priv(priv, common) {
+ 		cancel_delayed_work_sync(&priv->work);
++		rcar_thermal_irq_disable(priv);
+ 		if (priv->chip->use_of_thermal)
+ 			thermal_remove_hwmon_sysfs(priv->zone);
+ 		else
+@@ -444,10 +454,16 @@ static int rcar_thermal_probe(struct platform_device *pdev)
+ 			idle = 0; /* polling delay is not needed */
+ 		}
  
--static int __init init_tsens_v1_no_rpm(struct tsens_priv *priv)
-+static int init_tsens_v1_no_rpm(struct tsens_priv *priv)
- {
- 	int i, ret;
- 	u32 mask = 0;
-diff --git a/drivers/thermal/qcom/tsens-v2.c b/drivers/thermal/qcom/tsens-v2.c
-index 843dd29fad2e..22284973bb61 100644
---- a/drivers/thermal/qcom/tsens-v2.c
-+++ b/drivers/thermal/qcom/tsens-v2.c
-@@ -220,7 +220,7 @@ static int tsens_v2_calibration(struct tsens_priv *priv)
- 	return 0;
- }
++		if (common->nirqs >= RCAR_THERMAL_MAX_IRQS) {
++			ret = -EINVAL;
++			goto error_unregister;
++		}
++
+ 		ret = devm_request_irq(dev, irq, rcar_thermal_irq,
+ 				       IRQF_SHARED, dev_name(dev), common);
+ 		if (ret)
+ 			goto error_unregister;
++		common->irqs[common->nirqs++] = irq;
  
--static int __init init_tsens_v2_no_rpm(struct tsens_priv *priv)
-+static int init_tsens_v2_no_rpm(struct tsens_priv *priv)
- {
- 	struct device *dev = priv->dev;
- 	int i, ret;
-diff --git a/drivers/thermal/qcom/tsens.c b/drivers/thermal/qcom/tsens.c
-index ff7c573c6a21..6ea0581e9161 100644
---- a/drivers/thermal/qcom/tsens.c
-+++ b/drivers/thermal/qcom/tsens.c
-@@ -929,7 +929,7 @@ static const struct regmap_config tsens_srot_config = {
- 	.reg_stride	= 4,
- };
- 
--int __init init_common(struct tsens_priv *priv)
-+int init_common(struct tsens_priv *priv)
- {
- 	void __iomem *tm_base, *srot_base;
- 	struct device *dev = priv->dev;
+ 		/* update ENR bits */
+ 		if (chip->irq_per_ch)
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
