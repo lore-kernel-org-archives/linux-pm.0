@@ -1,92 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796711343;
-	b=kbnX7YIAVNTdSRhM/sSrLIQrqCxL7zIU0GOqq9m05v+BPtmaQSIgBv8oLcFZuMPyPAXp
-	 ASkKwLHgKGDZ+cGgkODg2GRRjMxhYm5pqfHNEWLpBvBQTvUiMxZRHfhvILM5NCrYh77Uy
-	 2cXOsuW1wZIuCBOZHhgMb/VNc86tAsbfolVQN43qZ5sJ46fxxuYtVAjNeJQfIyjAV2NMs
-	 rOkcHe03gvZZQ2tdvzDvGiT5t9eZP01niHzTSyoBIbsEER6oA19x7fBGlHD1+uhuwqFag
-	 V+55lF5t4QbrP9UUrY6KBcqkZavRcBChCK+OaGZACmFYPWT6zf8Crembruns/aSZdwg==
+	t=1796718565;
+	b=JFQvzOMfQQmIKgAcFBflzI/ZAyqJx2sFTjqHJi42rNvURWnKSDpH+hyF9+n9zNZvpQzX
+	 +LU+9uz0u6ZOOp+7WVoNJHbYz97T6xk2UOeLYX0wlufHjuDKRk2/u2K7LPYZsivbpJ5NM
+	 r0iNsVd3qbi42Cct+0o76vyCukk5T0gmUnyDQ18za7uD8MBsuhlDWGVvMHgIEM2SsaT1W
+	 6EnC6hF4+DiBBU9WdxXSxiy8+jlkkA/PcvmZhjHC0UhAUatr+HJ1wKcPpSOxJPmH0XlDo
+	 0CYL3AYS0bdRS8FtFoPC7/4030KJxr57SPF0ZlVpLoBSipUToTg97wV3tStfJOvmRYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796711343;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=HYL/w6cuEAl4hEe+gtn3TdWQqmBre0g0nhndz2kikww=;
-	b=T/0z//lXIKKrJpU8aADxjy2t3Pzwk3Fo99BsDul/5CaJ+jr50q3nTBlZvbpXNxig7c4l
-	 AXhtHqfkVITEXS+nNHj/VDZiG5hfGo5At0Y3fmVfzJHxc7bvLjZz+z7ihMiQJFINza58i
-	 9i/UECQXnqqX39APaVZiBT1RFQjCSMk36anbtNXYST23iyj1haI7ttS/NxADPL/xd/0+D
-	 KPefCGkexGqmznREduz+LaOIuQvI8568oTKYGpamlN03nyJz27kheZm/jlKsDCYPU9zfR
-	 p413DCAbVhJhr6Y6Xu4T6Lig7MQa9wtBWwZ4Q2nnWbaFRgzC8429yBaZKz4ZN874FAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718565;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer;
+	bh=6OsUt29iBcW272RbWrFxLV4yb7awhz8lz4z39bTbnbY=;
+	b=XaRSNsEDY5dXjIx+p6H3QyxJmjntnmOlpW403Er1LztMRS/uojrmvtNHvMiYapLTb4Vw
+	 NspxJWW/qCc5wsqQVTh9Acp4WYSAB6VUo44ehaFt+uvcbdCqMRphuOK5Hpb/MaAxy5LSA
+	 ABJ9pMCI5oMS8FPWuUD8nTLjVRoLv2MzEDvbwi7c+cHtuUdzxzSI6aPSv0A+FV6qVw0H9
+	 4QbNRBKqmtuwIEq2QpxEn2IJSG8LFTBSdvcLWcaALJhAUz83emF+Fnep/Xemyzz1JDhrN
+	 2lCTlgtlvrV3qoi5zsMXhSDA8LVkFqQ7lFgsBjjGB1u3aJKpkAXKoIgg8RP5z6ijjWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="FctpM7u/";
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=csail.mit.edu;
+	spf=pass smtp.mailfrom=csail.mit.edu;
+	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=glxieuS9;
+	arc=none smtp.remote-ip=128.30.2.78
+Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 292CB606A339
-	for <linux-pm@vger.kernel.org>; Tue,  8 Dec 2026 06:29:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 292CB606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCC81606A69E;
+	Tue,  8 Dec 2026 08:29:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCC81606A69E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FctpM7u/
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-3869f03af6aso804765eec.1
-        for <linux-pm@vger.kernel.org>; Mon, 07 Dec 2026 22:29:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796711342; x=1797316142; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HYL/w6cuEAl4hEe+gtn3TdWQqmBre0g0nhndz2kikww=;
-        b=FctpM7u//CZc/V6wMHZxOQ7aXZTeSyoYHzSpG7HqB5dusDOyBj3dFrQeINysisojd0
-         y2RTfbPyDlRXknD9Rfc0f1+Jav4aOQJdBQKEOaD6F/ErlKZ/7fivlj+HF/qhk4kp8VUE
-         ItfPLXmO5vj5P//XQm19knOeIYjR/ccdL6kPRoXqHswWLvXxa3zidmGVO19NX3edH9j8
-         5gWzCPej3WJDV2JecYCwCbA3a4rKW7+QlfLRgsqhBDgH7ONkQuKFXhFoIBKeumTXeBtW
-         YR3rjU+26ndtSPUViVKUgvK8bC7D0uxroIHf3jfgjRumDFT+FCcruqB/iewetwqJ+yfL
-         sIVw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796711342; x=1797316142;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HYL/w6cuEAl4hEe+gtn3TdWQqmBre0g0nhndz2kikww=;
-        b=f2KR0tlhcmL83PeDn/KoKtmzLgNzPv4VFnAGCFupslWgFL83zYTjLpSzNakpsn8M7X
-         /VozNI+o3zq9JZ0119YtG3bYgLLk6NVQFHCpUjBAsxkgPb49tZe4oS72LWhl1lUS+n7Q
-         a6PZlBD0aV+QjJxfC87rGAN7jq1fnL2Tywmkn+GEG7WpIAT/GUtYjq36IUrnAmFVwNgI
-         LCkWgWyrJT/HMdiVLS0K9GEz0+GcuMKm281NpwibNlvjzK31lltwoPwiFYn/01Y0miqu
-         DImN9JV4MDDS2iT1PL0op6zW94/oZn8r6O5iTxHBpY2kLUnEc5cecrhYXP3Lfci0NJsf
-         /WYw==
-X-Forwarded-Encrypted: i=1; AL+hErGgn8GQqKd4M/kngTZ/9FOuOZ8mhKMjS2Poi09d4iyvOBdu+rx0N8OgJrN3Uv751BAEs/L8IkaGxw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE155sZqYgzvhhnTshNkEEYtxkbc3Z3z6WqummfRtfEarxDDehH
-	c1i2X7xlZNrRWjZVHiRmlpDXC9rFJncDHu7JiavCefR5vVq7P6aCb1nY/7c7b1euLUE=
-X-Gm-Gg: AZFdTZf5V3KX0lqmHpYETmg91ClKSI6VtmVIdR00+ZC1SLsDRu9VcZzu2R/UcrXHRK4
-	Z4D3AF+FYKcXWtEHh3+rF+VsrmGrLjBcBPdEwpj4/ndimuhEfzrFiuzXgKULqSBWmJNNoBetd4Q
-	FZQslufy3CUXoALyjMpmrtduonqzQK9PyH/s5ZEWpUqbWYAAutp5O6gj0cd7H3m4g3c/wf9So5p
-	cqR4WrcM6RpFYtWJw98mMTmW/rLnkURubksciyjqyMUVrn+fv2E8wXVt2j/zQO9K/15Bv1M7zLe
-	JA5Vasju7exSFTYEkKCzhtrXhDonAzWxLm3Kkkcs0xoQ+wy9H67o7QLGJAZCmDUCUjjnKc2wphN
-	p8DloJHYbdXFFoj9t+NhzRPkaqZpn+siM9PX3w1Ekon4PHMkfTK4QRQHAZETu6A+Cr64md3f7QY
-	975M8MOUp1PC/5LAR0W7InRcN1OSK+Y4dDDDyQZOdD9WapmNqy2MEUWldxlGecXyXHn00kvioPC
-	2wXThRun1DPClnIGFmV1UPccz9nfAZcBF6wR78Ga/FfKNUHTed1SnEcmbaTEHfBuec1bppmJvX7
-	6hIlAYMERboFkeXBOOgxAzVsTfeIOKTKCZSLagCpGRBAOFuZwQ==
-X-Received: by 2002:a05:693c:65cd:b0:386:ac78:a2c4 with SMTP id 5a478bee46e88-389abfeabddmr1728230eec.17.1796711341841;
-        Mon, 07 Dec 2026 22:29:01 -0800 (PST)
-Received: from localhost ([122.172.83.31])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224895asm49208603eec.27.2026.12.07.22.29.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 22:29:00 -0800 (PST)
-Date: Tue, 8 Dec 2026 11:58:58 +0530
-From: Viresh Kumar <viresh.kumar@linaro.org>
-To: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Cc: rafael@kernel.org, linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] MAINTAINERS: Add myself as cpufreq reviewer
-Message-ID: <axejqgU72nVuYqCi@vireshk-B250M-D3H>
-References: <20261208061140.48723-1-zhongqiu.han@oss.qualcomm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=glxieuS9
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-Id:Date:Subject:From:Sender:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:List-Id:
+	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=6OsUt29iBcW272RbWrFxLV4yb7awhz8lz4z39bTbnbY=; t=1796718564; x=1797582564; 
+	b=glxieuS9vXZw2yb0B34cCJuootq95u0fwF/+XEfzabfuhVMRCSOfOg12h/GBpDSei83C/h7TYlc
+	WUCoqf6latkDw8l0PgCtdQkUUP+OLR1kVzxvBkiEkfh9DUHqD2CZL+b52iqWziIhIAaHiG664bmf3
+	CPhD5Cz+Hp7NqFO31Ss7ssoUSIY/miS3MVSM24YD7iKjbeX/NiCRry1eKgO52Dz53LecdOCv02ALb
+	zoqVGRxDUfAFjmoJPdKMVrAmwEIqyAIyKNO+ezp21NIzyiAT9UaRnjjd4+lV3OZXWkII0IwLV5lqH
+	In+No43YmccgUaWDjDQcOOmXOT6CtuYPBaTg==;
+Received: from [167.220.238.219] (helo=[127.0.1.1])
+	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.95)
+	(envelope-from <srivatsa@csail.mit.edu>)
+	id 1xaqZX-005w1B-QM;
+	Tue, 08 Dec 2026 03:29:16 -0500
+From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
+Subject: [PATCH v2 00/15] treewide, cpu/hotplug: Align state and callback
+ names with their sections
+Date: Tue, 08 Dec 2026 13:47:18 +0530
+Message-Id: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -96,33 +65,141 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208061140.48723-1-zhongqiu.han@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAA+9F2sC/4WNTQ6CMBCFr0Jm7RA6KCauvAdhUcook8hPOoVoS
+ O9u7QVM3uZ7eT8HKHthhVtxgOddVJY5AZ0KcKOdn4wyJAaqqDFUnfEhb3TrNq6owQbG2U6seOl
+ 7S1nXHlJ39ZyCebftEo+iYfGffLObn/tvcTdYYU3cUN0Yx2a4O7XyKicJJQ8bdDHGL/QyNuG+A
+ AAA
+To: Jassi Brar <jassisinghbrar@gmail.com>, 
+ Michal Simek <michal.simek@amd.com>, 
+ Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
+ Anup Patel <apatel@ventanamicro.com>, 
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Caleb James DeLisle <cjd@cjdns.fr>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Thomas Gleixner <tglx@kernel.org>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Herve Codina <herve.codina@bootlin.com>, 
+ Chris Packham <chris.packham@alliedtelesis.co.nz>, 
+ Markus Stockhausen <markus.stockhausen@gmx.de>, 
+ Sander Vanheule <sander@svanheule.net>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Christian Loehle <christian.loehle@arm.com>, 
+ Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, 
+ James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>, 
+ =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@rivosinc.com>, 
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>, 
+ Sumit Garg <sumit.garg@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+ Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, 
+ Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>, 
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
+ Alexander Gordeev <agordeev@linux.ibm.com>, 
+ Christian Borntraeger <borntraeger@linux.ibm.com>, 
+ Sven Schnelle <svens@linux.ibm.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, 
+ linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+ linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, 
+ coresight@lists.linaro.org, linux-leds@vger.kernel.org, 
+ op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, 
+ linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, 
+ "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>, 
+ Prasanna Kumar T S M <ptsm@linux.microsoft.com>, 
+ Saurabh Sengar <ssengar@linux.microsoft.com>, 
+ Thara Gopinath <tgopinath@linux.microsoft.com>
+X-Mailer: b4 0.13.0
 
-On 08-12-26, 14:11, Zhongqiu Han wrote:
-> I've been actively reviewing cpufreq changes across the core, governors
-> and drivers, and will continue to do so.
-> 
-> Signed-off-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-> ---
->  MAINTAINERS | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 0b3804f6b3a5..b9f86c425593 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -7085,6 +7085,7 @@ F:	drivers/cpufreq/virtual-cpufreq.c
->  CPU FREQUENCY SCALING FRAMEWORK
->  M:	"Rafael J. Wysocki" <rafael@kernel.org>
->  M:	Viresh Kumar <viresh.kumar@linaro.org>
-> +R:	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
->  L:	linux-pm@vger.kernel.org
->  S:	Maintained
->  B:	https://bugzilla.kernel.org
+CPU hotplug state names should identify the section in which their
+callbacks execute. Documentation/core-api/cpu_hotplug.rst distinguishes
+PREPARE callbacks on a control CPU, STARTING callbacks on the hotplugged
+CPU with interrupts disabled, and ONLINE callbacks in that CPU's hotplug
+thread with interrupts and preemption enabled.
 
-Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+Currently, several CPU hotplug state registrations use name suffixes
+that are mismatched from the sections where their callbacks actually
+run. For example, the ZynqMP IPI mailbox driver registers
+CPUHP_AP_ONLINE_DYN callbacks under "mailbox/sgi:starting". Hence, such
+names can be misleading (ex: as viewed from
+/sys/devices/system/cpu/hotplug/states) about the callbacks' execution
+context. Callback function names can be similarly misleading even when
+the registered state-name strings match with their hotplug state and
+section.
 
--- 
-viresh
+This series corrects state-name strings and related callback identifiers
+across the tree to fix mismatched instances.
+
+No functional change is intended, apart from the renamed strings and
+symbols appearing in sysfs output and instrumentation.
+
+Thank you very much!
+
+---
+Changes in v2:
+- Dropped the "Fixes" tag from all the patches (Prasanna, Rafael,
+  Thomas)
+- Split the cpuidle patch into two, for easier routing (Rafael)
+- Link to v1: https://lore.kernel.org/r/20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu
+
+---
+Srivatsa S. Bhat (Microsoft) (15):
+      mailbox/zynqmp, cpu/hotplug: Update name & callbacks to match their hotplug states
+      soc/xilinx, cpu/hotplug: Update name & callbacks to match their hotplug states
+      riscv, cpu/hotplug: Update name & callbacks to match their hotplug states
+      clocksource/drivers, hotplug: Update name & callbacks to match their hotplug states
+      cpuidle/psci, cpu/hotplug: Update name & callbacks to match their hotplug states
+      cpuidle/riscv, cpu/hotplug: Update name & callbacks to match their hotplug states
+      firmware/arm_ffa, cpu/hotplug: Update name to match the hotplug state
+      coresight, cpu/hotplug: Update name & callbacks to match their hotplug states
+      irqchip/riscv-aplic, hotplug: Update name & callbacks to match their hotplug states
+      leds/trigger/cpu, hotplug: Update name & callbacks to match their hotplug states
+      powercap/dtpm_cpu, hotplug: Update name & callback to match the hotplug state
+      optee, cpu/hotplug: Update name to match the CPU hotplug state
+      debugobjects, cpu/hotplug: Update name & callback to match the hotplug state
+      csky, cpu/hotplug: Update name & callbacks to match their hotplug state
+      cpuidle/s390, cpu/hotplug: Update teardown callback to match its hotplug state
+
+ arch/csky/kernel/perf_event.c                | 10 +++++-----
+ arch/riscv/kernel/cpu.c                      |  6 +++---
+ drivers/clocksource/timer-econet-en751221.c  |  6 +++---
+ drivers/clocksource/timer-nxp-pit.c          |  6 +++---
+ drivers/clocksource/timer-nxp-stm.c          |  6 +++---
+ drivers/clocksource/timer-rtl-otto.c         |  2 +-
+ drivers/clocksource/timer-rzn1.c             | 10 +++++-----
+ drivers/cpuidle/cpuidle-psci.c               | 10 +++++-----
+ drivers/cpuidle/cpuidle-riscv-sbi.c          | 10 +++++-----
+ drivers/cpuidle/cpuidle-s390.c               |  4 ++--
+ drivers/firmware/arm_ffa/driver.c            |  2 +-
+ drivers/hwtracing/coresight/coresight-core.c |  6 +++---
+ drivers/irqchip/irq-riscv-aplic-direct.c     | 10 +++++-----
+ drivers/leds/trigger/ledtrig-cpu.c           |  8 ++++----
+ drivers/mailbox/zynqmp-ipi-mailbox.c         |  8 ++++----
+ drivers/powercap/dtpm_cpu.c                  |  6 +++---
+ drivers/soc/xilinx/xlnx_event_manager.c      |  8 ++++----
+ drivers/tee/optee/smc_abi.c                  |  2 +-
+ lib/debugobjects.c                           |  6 +++---
+ 19 files changed, 63 insertions(+), 63 deletions(-)
+---
+base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
+change-id: 20261204-fix-cpuhp-state-names-5bba2ba2ba7b
+
+Regards,
+Srivatsa
+
