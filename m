@@ -1,154 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.171.90
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796720599;
-	b=Fih78SGvsERIxpxA6JnL/8dOVU5VVQGpIzveriCYxlmq5N7z2ko4WBnYjHK1m6x3JNKu
-	 f5IZ2hJ0t37vCbRHxBHd1qUAzTwUydKJ9uShtkPQubOuvaqecwGa3rnXRdimtvuTcJZwR
-	 GckLJYuT1F0WaHHb3gJDApIPBZKUAvUzVmD5iIivpSaEhf5qkh9+MY/Dr0rMtQAusrs88
-	 Mi7aGje/Xp8K5C7j1yOicDnbTJyeex3K+iAgkN2LCSwZsJA72hg95qX5aDdlIvEelOVRN
-	 6wx3muPcfFsvJQ2F7tCXPzchUesodCJPAs/t5sy/cvwLnu2fl9OpHTmkQ3UBJB+Rt2w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720599;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:
-	 x-ms-exchange-antispam-messagedata-1:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=GgHd/ziMWaov+VOK2QmmJ+wz0sQgG6/ktDXnMrvyuMk=;
-	b=nZO2jg2nlTO4iKV2V0weC8oqFw6+XeGSH1AT6QONScmyzcfTv/RablG4gKypzSeHh5x+
-	 nDKKPb6XoEPkTPNdcQdUretv4M9oawmxiRWKclgwURpPKhWv39hXFGxOJFLZlMuOqnA+q
-	 racUo6mwVoCN1ihc3/iCxXOExGa4y+vgcNxBXBL5lBv0GAVWJKPlPDJrMuWQwyZ56V2fR
-	 7ZHfSQkYYMwK8UWEvVJcSwPtmKx1ZYThBr9pDnG6uJuyCj/Zkx0nQ47JZr9p9ujOJrWFP
-	 djqF47d+PpyZe9FLaxL/qpfUPwCDFQZP83WVF6JGiJd3DVJpt6INAlpeKJ25A2qY+oQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=schellhasconsulting.de;
-	spf=pass smtp.mailfrom=schellhasconsulting.de;
-	dkim=pass header.d=schellhasconsulting.de header.i=@schellhasconsulting.de header.a=rsa-sha256 header.s=selector1 header.b=FzhyCjzC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.171.90
-Received: from FR6P281CU001.outbound.protection.outlook.com (mail-germanywestcentralazon11020090.outbound.protection.outlook.com [52.101.171.90])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796721352;
+	b=3UGymtfMZsHM2oTxd06022JE7ArlxBdylc33xzppcXi5M4eCCc10blBOBd3YIgegQolr
+	 qrcefP4F+RgKb5TF4BCVXttPMJl7rIDpziYJX6vZDZhs8eZEbexaQ75EmZISR3cTFrVC3
+	 01KdHiUO8tA+Eea3KYO17xfPIds87kODMBPi023cS6ghjH8W+aoT8prfDC59AN00DdnxB
+	 ortOkepKPCTW/Cfja8WXK19LyXTG3/dT/D3Qqd0uhqAJEPDg31a/z5ZlUaU/gPO0kkZmv
+	 PgplwNEsZtIHFhbCsFg8XzrRGa6WwYTdIhCCNbEpuHhYiVWg3QVV/8zLJxGiz0k5iLw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796721352;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=K1GTf89SoXJI176CMLaf9poxypeHVHadnp6xR4dK/1s=;
+	b=FuXbi9Rf2KSNVyEGDohmx+gwhBPm5K6k9/b2msHX8nFcJnsNhTm7kYxVdXuQOPiMG3qu
+	 srAbm9gaYuqYSYBJNOBI3pHxFuCen3PTZzMKWYqQR89xPVvlFDiCZSabgybXopwJtEjT8
+	 TUVQqc2u2l5zyDMUX3QSshwJYgpliqVEQRT1HRNYYi2op3tWmuv+lF8ol5qW7ixj6xrh7
+	 /kS3HfrTbTOwkdcXZGF94fOYre1ede2mUb8Px6hJi13NxFZN4RU/3ddY/YrUN7DcRfU2n
+	 BfW0LedbfstxIUvJYL6jIjW//WRRJGQssGYrZ/laFgt/IYxMbjpXSx3qL9JuAkd0YqQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pVdr7TWb;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF30E606A334;
-	Tue,  8 Dec 2026 09:03:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF30E606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=schellhasconsulting.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=schellhasconsulting.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EA5A606A32F
+	for <linux-pm@vger.kernel.org>; Tue,  8 Dec 2026 09:15:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EA5A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=schellhasconsulting.de header.i=@schellhasconsulting.de header.a=rsa-sha256 header.s=selector1 header.b=FzhyCjzC
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cbiR9GO3x5g9mKQIvjYTSXmKSFSXyltkHbIS+Uf8v+arFVa7qR1CGdwdlHSNYV5jB/T7Q61oLiNtqFRxVOMvlT/iCkeY8H28aLvj4jbafjxpib9ajHtN7NhcdtnjTOC0uIqKajh2sCk8NWxmTXnIVWOFkcEsIhZELVbdbiyTHuhhaf1ItIipD9+9DvxVgrqxdcI/ME5CM+9NjwGFO+pKRljcsQ4aIsZudd4p86Iz/oNcikqma5yShax81/N/Jzxgl+wjtKxAwOXBx8ZVP/W8L1jfs+1gB8WPI8jD4FYAyclxV8exGTbbGMznS9BTnIB5+jcVULeP5YGqBWO15v7ITg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=GgHd/ziMWaov+VOK2QmmJ+wz0sQgG6/ktDXnMrvyuMk=;
- b=zW6fLrqhnU0CoWLtbIijPK/RIFoxMrSsGA6+Dy2UffPj1cZbQUXgezg2WAOhFzVJV5lZDpVDOEyQ2PJBPay5wE5Jx3ktGUzxobtshkafQnn84V3KONUFwUJq9GI8MlQqixXNyb7Nys0Yw2AzB0T3aBa5gnsfRPUAdJusYtpQMFgMx7lw3bzEi7HseA716TFKf3iiQbqTUdJhjDvo8JEF22CpQvFRbVdR1JZBvIJsDb5Lx3nsx4cbSKdWwcDH+/smDSQ+g6ikzOslIAvlE3005URb8JJo5fAMHdcGZqcHBAOViFKdXtRp90y5YC6z8NsFSNBeDXZuRVTT/MZjHhkIpA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=schellhasconsulting.de; dmarc=pass action=none
- header.from=schellhasconsulting.de; dkim=pass
- header.d=schellhasconsulting.de; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pVdr7TWb
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-385c497bf94so4375518eec.1
+        for <linux-pm@vger.kernel.org>; Tue, 08 Dec 2026 01:15:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=schellhasconsulting.de; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=GgHd/ziMWaov+VOK2QmmJ+wz0sQgG6/ktDXnMrvyuMk=;
- b=FzhyCjzC72ueSQWe+IIkP7CBeevm8vabMqfvNxaIzE8vnD28tsFlks2Fu5Avd2h3OtawdQdnQG0XLQm0TgxiKbn/OlT9YnMZqqhPj+yOF1dBVfnwpCcNNumyF8IgMeZLJ7vRkMyqJgQ9XxNp9XR13IIOPDjbK3BmvbLJpJ7ODoyPudXIlZLOKivDUVb8Q/7+QkZq1+bU4C8+Ac+ujRhIl4WfvdC1JKmjWmpBD9oU7Ni4sBW2vnGcb+ZGrRH6e23iSZojP1OH209L8zl5YmZ/irp9PTwmgyKVYPNwFmQ/AQjtrgLfowUt9NuYGryGkPJKF6gmfXXvONIU66T/wgwQqw==
-Received: from BEZSPRMB0002.DEUP281.PROD.OUTLOOK.COM (2603:10a6:b10:29::7) by
- BE3P281MB6419.DEUP281.PROD.OUTLOOK.COM (2603:10a6:b10:127::10) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.9; Tue, 8 Dec 2026 09:03:16 +0000
-Received: from BEZSPRMB0002.DEUP281.PROD.OUTLOOK.COM
- ([fe80::58a9:6dd5:d6a6:4264]) by BEZSPRMB0002.DEUP281.PROD.OUTLOOK.COM
- ([fe80::58a9:6dd5:d6a6:4264%7]) with mapi id 15.21.0709.005; Tue, 8 Dec 2026
- 09:03:16 +0000
-From: Lars Schellhas van Kisfeld
-	<lars.schellhas-van-kisfeld@schellhasconsulting.de>
-To: Hans de Goede <hansg@kernel.org>, =?iso-8859-1?Q?Ilpo_J=E4rvinen?=
-	<ilpo.jarvinen@linux.intel.com>, Maximilian Luz <luzmaximilian@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>, Sebastian Reichel <sre@kernel.org>, Ivor
- Wanders <ivor@iwanders.net>
-CC: "platform-driver-x86@vger.kernel.org"
-	<platform-driver-x86@vger.kernel.org>, "linux-hwmon@vger.kernel.org"
-	<linux-hwmon@vger.kernel.org>, "linux-pm@vger.kernel.org"
-	<linux-pm@vger.kernel.org>
-Subject: Re: [PATCH 7/8] power: supply: surface_battery: Add DPTF battery data
-Thread-Topic: [PATCH 7/8] power: supply: surface_battery: Add DPTF battery
- data
-Thread-Index: AQHdhl7UD3W4CaFUTU6AX0MZLFrfN7dS2ORk
-Date: Tue, 8 Dec 2026 09:03:16 +0000
-Message-ID:
- <BEZSPRMB00026E8D5FFAD209855C5A87E8562@BEZSPRMB0002.DEUP281.PROD.OUTLOOK.COM>
-References:
- <20261207-surface-sb3-dptf-v1-0-491025abc4f8@schellhasconsulting.de>
- <20261207-surface-sb3-dptf-v1-7-491025abc4f8@schellhasconsulting.de>
-In-Reply-To:
- <20261207-surface-sb3-dptf-v1-7-491025abc4f8@schellhasconsulting.de>
-Accept-Language: de-DE, en-US
-Content-Language: de-DE
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=schellhasconsulting.de;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: BEZSPRMB0002:EE_|BE3P281MB6419:EE_
-x-ms-office365-filtering-correlation-id: 77f3cf80-a2e9-4a10-2e18-08df550a18f8
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|4143699003|18002099003|22082099003|7055299009|260925021911599003|260925021311599003|260925022911599003|10067099003|56012099006|261022105027099003|261026140227099003|261026121527099003|261028144727099003|261009223027099003|38070700021;
-x-microsoft-antispam-message-info:
- CgbvrOC5e/hbTvGNuBpPj/jDwVtsntQc658ez2l8c4XAJo0XQ6h6T7JA1dgAjip1d9eEdnEKGG7ujPgLTpYusmcKwTl43oSO9gGFkbLKbBEraX+GTMl/hvt41ajk5e3DeqgSYPcx7Bb4DQjaHvJhhC74OcnqWRuYpGcyKUVVGVlpJgLuwh8QNIghD0/fz7QbP78vjf2M0e7aBVPeJ6i3Tr/p7u1Cpicafr4d2cem3VhXSMpulPb14M99VsMZxzjppQfP9ukZD+21Qh1aqygZYyotgX6gHrIMEfslw2RCeigJtfgUo5tvxJx2D38MXprYB37ct3Mb9V2n1KsSuQh0vU+uPFbynLyY/M2iziipvmvU0RX8k8xsb7kVXNt0eDcwUz0kmkZee9DS/c3XyiA7k8R6AtRhk88bY8uk2V703AwzeCcqiNRuF639HJao1ofXobr78AlgDjeUumYLzCZ4vRcDb1F8nG5NiCm5oPXIbnU4iCIs/C6/dRO1EhN/AxKm8iHASCDqb2daQgqU/TymWTGqVi+a1WHw+YgLXbIKj3Zm+xUI0DWOzBXR30+E5LyBKQs1ly5nSXkh4EWRfdgjOfwgNNqkkJglKoza6I//jIUBO0b0CYk4JC1SoOIkYfJf9iu5ZGhiHykzP3zu5bo0sLXYwFQHXEtBLKWHefBOvDlG+VHubqdVoeCTwVgiTNsfx6GWG1oJ81yYOq71AQBTo2gEJ3xgXEXsF+gO7cpv+sRWaHmIZ2X1uRrO2audfqjD
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BEZSPRMB0002.DEUP281.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(4143699003)(18002099003)(22082099003)(7055299009)(260925021911599003)(260925021311599003)(260925022911599003)(10067099003)(56012099006)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(261009223027099003)(38070700021);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 2
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?aYCzO6iKUfRvYa0X1Rwqr++9v7czzT2ybIEGWpCn9av6tV7HYZN2tfuUDz?=
- =?iso-8859-1?Q?sYy3KgduNNPUV7Ifms9nbV+QtC0TA6rdYAhn8Ug9jerogfPduEsNnnWmrt?=
- =?iso-8859-1?Q?A55xZfCX6Q5EZ/fnoN5LTu4fGinjT9VNQHhSme1DdVwzC8ysrmSpsVpSkC?=
- =?iso-8859-1?Q?XxBW8UKoluTx1wx50We7LU/YMsqhJw0G9R0OymnlhuWYIIxMl7hFCnQwtd?=
- =?iso-8859-1?Q?dvfsrII+dks6JVWHRZYKk/bt7INv4r6H7FOWTUn3shVLQrl/6tY+khMM2X?=
- =?iso-8859-1?Q?I/dc7kyIGghkxM6xEC90GgvaraJw678KKLpXYZqj8Pql8TDwm8ZWBnaQ3C?=
- =?iso-8859-1?Q?Z/zD51RBRBdQgT3wIkjgx4SWZIGhQqkMM/yHvGL7w6Ia55UT/5il7LMpXf?=
- =?iso-8859-1?Q?dkluFY8WOb2QEjLivEN4JxkJN1eE5oWNlMuu+XGZ2oD04j7x1zjoqEJrsj?=
- =?iso-8859-1?Q?IzUClp44uklqMoNmHbmC9ZPzQGa0fnlS39tUTZ6ruBgjFQm1LFRfvRuQ/8?=
- =?iso-8859-1?Q?Jh0CGPmRrwIhJbo8R2rKFSkPpsAf2UJ4CB1u+s5xg3NaLWN3YilY8XXY6S?=
- =?iso-8859-1?Q?DUh2xb30VlrND+2mimWBztVEIhBfueS0MDj3X/mDFKIulhDajWv/Mi6YCm?=
- =?iso-8859-1?Q?SDz/3SU2n/CHW9cFx22XzkRRjRxIsFluHFE0J556xaptU5ncpLaL4BaM5P?=
- =?iso-8859-1?Q?yNdAkcMmZbEHgMG+FZnkZGHhy3O/76C2VjXbeZHqADojVpU0Vwjl8BE6ot?=
- =?iso-8859-1?Q?lM6XMAeBeywTF0BYAuF83krUx9bxN9yIoo4YvCtfj0kebhD9TbHSo0zUsJ?=
- =?iso-8859-1?Q?1VwlRXaf/EhxnDmX41KduV+mzPP4Lliso1nfmveE3pro9E3i/Ygh5LCjwX?=
- =?iso-8859-1?Q?RX7ZkQ/V4rhAMKyslM4/WRuTeCH/Q1Edcha5Hm06ejSYrpDzz0navVBda+?=
- =?iso-8859-1?Q?NdFiwSa6iFgoDwn/vYrqnK7ih5g8Vo2s88CcpeQpmncvKWlVav4ZqPEzXs?=
- =?iso-8859-1?Q?Uci9uvCvgkofiADkT6iHNzxYcQDyw7HLgrDgf52t1Xw1t6qKe4zeuQNuYU?=
- =?iso-8859-1?Q?l+stVzLX3wpCVWgoGPcN7Z3UYcaEcszAjD+fdUONpsH1nO6g2RZfqgall3?=
- =?iso-8859-1?Q?npFyOZRLxpQk0Ea8YXSb8NpT3qdV1y0iIZNKt/1MHmzbZMR/tHbQrQJMck?=
- =?iso-8859-1?Q?3fQxyHIHqYRatiPwcpREbxOYG+Gu+mE9r+0hR9/uwsLojU/Vqc2FoGaOQb?=
- =?iso-8859-1?Q?efYWeOBherVCmqWQfXQuxS+naqEYiyNGgemOv2r2jZ5orLYUSkH97KVMYm?=
- =?iso-8859-1?Q?+oJFU83Gi9rOdalkdOuVX4HC5ihPf6VKSMer1nUu8KTZjUK3stiQFEKRm1?=
- =?iso-8859-1?Q?y0jC4vp/ZivZEc4jPp/d+wWmeYc4eJ7SlXsr9MFJZ+PuVifVv80wC/OoUR?=
- =?iso-8859-1?Q?cJALbfJaQ0FD0scElkXS3jp1UXwmwi+19vS+8BSW/ud9lA/ivrMAZXP5IH?=
- =?iso-8859-1?Q?xUfASES89M2M4V4ztRvemyHYO06FkFZh3rI6aNLCkVcOWEQazTnkryd788?=
- =?iso-8859-1?Q?hFTBlh5hFR1Eog0hJvyJVtg+LiOknOvQINmwNUHkoBk7a3M046ueDO2G/T?=
- =?iso-8859-1?Q?8cGEbiVGJ30i9NSrdUSsrW1rLJMj1rV9DR0zC6nIqi5FIrbIvD+Vj5Q9vh?=
- =?iso-8859-1?Q?RTsZzdPdI+T9N1u7KZPfEmhZHepO2ns0l/PG/H8XDCP8sb+Di9ur9lwJ2S?=
- =?iso-8859-1?Q?SFUDsyCFayJgLx85kOFzpO5IL/+Q6C8mQcNHAbL3e7sAiwuux8osgm2UTL?=
- =?iso-8859-1?Q?EL94oVggxNgrvbysfe7F/6xcZsluOIrggKZn5SaoN214fMXG+lk8TS/J/X?=
- =?iso-8859-1?Q?eH?=
-x-ms-exchange-antispam-messagedata-1: /xFJdl4uywPgZA==
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+        d=gmail.com; s=20260707; t=1796721352; x=1797326152; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=K1GTf89SoXJI176CMLaf9poxypeHVHadnp6xR4dK/1s=;
+        b=pVdr7TWbtWXQqI2/muoe/hC1NmBDrtcX6N3w8WbkoVuGEHhXXHAfODuMnr7LS+c4kg
+         rI02arrb9u8BOVmMMiehcfRoVPqrQgCfp3BzQmXsxV2NWEckaehemdexgf7eXTOUgFak
+         6M0eh4RGmqFsK7dS3y0RkaQZndCmT+zUQaJSMl93yyNXH5kuGtS/tSFDxD85dxPUJr14
+         CG7CBBWB/G/8LRoSyOqB2EKsKk0d7kYtxZonRfdLbnAQW2zxmj2HNCSn7MxsD7/y/NP4
+         iXQcmtYYYTnqmlA976vEpjuL4cSUENbmMfnVkw4soEVuRFyTY67IkOsBinSIN23XlXlX
+         xA4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796721352; x=1797326152;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=K1GTf89SoXJI176CMLaf9poxypeHVHadnp6xR4dK/1s=;
+        b=Db5Movr51+ANPDtr8HwYY2XUTBac+dSfq9Qqhytg9tSiUfemldt71mnW+rBezS6+ji
+         +WZBQKJ/QXHcciiIdnBxJi5g79eCXxmaK8tEpUig6K1mwl9PmpWzVFdw7NfMroK2JXe5
+         ie0mnws2z0+JZBfr6hPmGRXUPKK/SJ6urdCGBtj2LiWhnKlVYAke5e4kT5UXDx6sgDXQ
+         Dbq/fvQM9b4Q26r9cNE1f9yAg+MYXEN7cIck8x4P1W+J89B8z/H8p/e0diz7WeX4Llj9
+         Hn+GxAZMrYR/MqByZqCBoVh3cRcmeW/b8RrHzRxNI13+uxc2KpMvGh976BCXJBAqCXPa
+         Q9xw==
+X-Forwarded-Encrypted: i=1; AL+hErE/kDRdsmzX8gYXxioImLxx7Xjk+1hYF/OLZ9A7vMqOkTb7V1aV+dZyGyYEs9chGQWhyaxlAz8AVw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHseR04U3JxEOCGLFjFQnmdKgjKoR2ODPdVjPGGWPnqw3U8iw92
+	3qNhMXA0s/NGUvdmn1FRF5wzSkA2J9PWPfGHJmRhwdql+6RB2XWQz6U=
+X-Gm-Gg: AZFdTZev4WR8fGSbZP6mRs8FQnotikNF0C3GsLGfH7acY4V/CihjkdxvgdYWT0IhQVW
+	A46HQPZ8DytUa7AfvWVRZmpO3UVnACaagdYKwVe6pz1JTOL0lP3R7oR/aahF7nJjHUfZmkqMlik
+	NC3haIYuGMVs2TY1C1qAq9jMzk4J35M1VD0blvjyNtTgn6k3H1OaDX15OUPfT1SB4REmzAUXdp9
+	LGSpKDEz9Og8BYDyTJNkCAutsi1xBsmOmJPnYe1LOq9AJSTFRrF2Vkqje6f30U7ehH7CPIqrTQT
+	65T/CBtdtI5ph4O2IWbdfXp9X9uOYvTmurPEIBC4RTnl7lF5BD1kpWqIxJKVZLS9AcA+YY/F2Em
+	3n8oOodS8M7NaDDawGx002XczXekFhvIFMpWpb2DaNm6JQP3NZTBdJtuzx0mYuw5KqLEOZxahw5
+	tsl3T6gTp2lAsQSr/Q3BN4O9bX1mqY3D7FFHNiVzRath5T3iymmOiKkWfky3oc3jVdMgnvgzd3X
+	BylUrDt6nrFVXkyOBTRECS8nIWaWLJs1juUzrB4Wd8l7JPDUk/5G0bwZ+i2bHPNO/+QcO+LKPh2
+	RAq1Woddjnxq7vuViPuhD7mL9OPsjN7R1oJGgJS5DfhpW3N0QQy2ej1pqLdtB6GSARPYIxVlSz2
+	J1Pm2W13mgI4=
+X-Received: by 2002:a05:7300:430b:b0:384:988d:6ec2 with SMTP id 5a478bee46e88-387521f68dfmr21539392eec.33.1796721351362;
+        Tue, 08 Dec 2026 01:15:51 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([106.221.69.127])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387522491dasm54172712eec.28.2026.12.08.01.15.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 01:15:50 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: jic23@kernel.org
+Cc: andy@kernel.org,
+	antoniu.miclaus@analog.com,
+	asahi@lists.linux.dev,
+	atharvatiwarilinuxdev@gmail.com,
+	bp@alien8.de,
+	brgl@kernel.org,
+	dave.hansen@linux.intel.com,
+	dlechner@baylibre.com,
+	j@jannau.net,
+	lenb@kernel.org,
+	linusw@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux@roeck-us.net,
+	mfd@lists.linux.dev,
+	neal@gompa.dev,
+	nuno.sa@analog.com,
+	pv4k@odayny.com,
+	rafael@kernel.org,
+	sven@kernel.org,
+	x86@kernel.org
+Subject: Re: [PATCH 05/14] iio/accel: add driver for apple SMS
+Date: Tue,  8 Dec 2026 04:15:38 -0500
+Message-ID: <20261208091538.5389-1-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261206230741.12ba0f93@jic23-hlaptop>
+References: <20261206230741.12ba0f93@jic23-hlaptop>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -158,53 +121,42 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: schellhasconsulting.de
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: BEZSPRMB0002.DEUP281.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: 77f3cf80-a2e9-4a10-2e18-08df550a18f8
-X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 09:03:16.6553
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: f2749c6d-a11c-4d42-b10b-9f24df02f86b
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: tahcmdTTiN8858Apg0aNfvpBt4RaOVNG3Arx3XpKJUqv5abAB4FrHs+x+KSZyMgY8bnPp0HbTciOE8DisKV6MmOpcTJ0bLCYwGGVHgrUEKTdLz7Xy3zmqaQV8q1/1N2qXzSd2u/r97nq4WVq8KdlGTn/UWs9cO4tyxs4LMIgXgQ=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BE3P281MB6419
+Content-Transfer-Encoding: 8bit
 
-Adding the maintainers and lists of the series, which I left out of=0A=
-my reply by mistake. The reply follows unchanged:=0A=
-=0A=
-> Can a short EC response leave bat->dptf partially overwritten?=0A=
-=0A=
-Yes. The response is copied before its length is checked. In v2 the=0A=
-request goes into a local struct, which is copied to bat->dptf only on=0A=
-success, so a failed request keeps the last complete data.=0A=
-=0A=
-> Should this driver create a private dptf/ sysfs subdirectory with=0A=
-> milli-unit attributes under /sys/class/power_supply/<supply_name>/?=0A=
-=0A=
-This becomes ABI, so I would like to settle it before v2. Some facts:=0A=
-=0A=
-- The review is right that rest_of_platform_power_mw is a name of the=0A=
-  power participant (INT3407) in drivers/acpi/dptf/dptf_power.c, not of=0A=
-  the battery participant (INT3532). Four of the six names are battery=0A=
-  participant names, available_input_power_mw has no counterpart. My=0A=
-  changelog is wrong there and will be corrected.=0A=
-- The values are per battery, not platform-wide. On the Surface Book 3=0A=
-  each part reports its own: with the 120 W Surface PSU, the display=0A=
-  part reported 72.7 W available input power and 9.7 W rest-of-platform=0A=
-  power, the base 119.25 W and 13.0 W. That is why the group sits on=0A=
-  each battery. The neutral group name was suggested in the=0A=
-  linux-surface review, because the data does not fit the=0A=
-  dptf_power/dptf_battery split:=0A=
-  https://github.com/linux-surface/kernel/pull/195#issuecomment-6927029485=
-=0A=
-- The no-load voltage would fit POWER_SUPPLY_PROP_VOLTAGE_OCV. For the=0A=
-  high-frequency impedance I am not sure it is the same quantity as=0A=
-  POWER_SUPPLY_PROP_INTERNAL_RESISTANCE.=0A=
-- For peak power, sustained power, available input power and=0A=
-  rest-of-platform power I found no matching property;=0A=
-  input_power_limit is a configured limit, not a reported one.=0A=
-=0A=
-Which form would the power supply side prefer: standard properties=0A=
-where they exist (in their units) and the remaining four values as=0A=
-driver attributes, or the group as sent?=
+> Orientation is a less obvious fit.
+       case SMC_INT_SMS_ORIENTATION:
+               code = IIO_MOD_EVENT_CODE(IIO_ACCEL, 0, IIO_MOD_X_OR_Y_OR_Z,
+                                         IIO_EV_TYPE_CHANGE, IIO_EV_DIR_NONE);
+               break;
+
+> Normally that's just a course threshold on a specific accelerometer axis and
+> so has a clean mapping.  Might as simple as whatever axis is normally down when
+> laptop is on the desk has a reduction in magnitude to the point that some other
+> axis must be 'more down'.
+> 
+> Do we have any info on what triggers it in this case?  A bit of experimentation
+> on moving the laptop through various orientation changes might allow it
+> to be figured out and perhaps we can map it to something simpler!
+> 
+> A directionless change event on 'something' is rather non obvious.
+> 
+> There are a few events that are really non obvious mappings due to complex
+> maths (double tap for example) for those we have no way to describe them
+> generically.
+> 
+> Here if we were to have an ORIENTATION event, it could mean radically different
+> things on different devices, hence we need a more precise definition if possible.
+> 
+> Jonathan
+
+I did not get any orientation interrupt at all, i am just as clueless as you are.
+It might be that the interrupt is only available on even older macs, But I can't really
+confirm, As I have no way to know.
+On macOS Any SMS interrupt just notifies the AHCI driver and prints the interrupt's name as debug info
+
+I have tried:
+	- Setting the mac upside down
+	- Setting the mac sideways
+	- Dropping it (Created a lot of DROP interrupts and a SHOCK interrupt)
+
+If you have any other idea's i can test that aswell.
