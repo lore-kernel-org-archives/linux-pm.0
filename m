@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796737285;
-	b=lRjhPZyEaLF6Rk1ZM3s9tRe84uuto7NCgKgc7elqzOp008EG/XXF4S6FLhjYqnQDmWOk
-	 s5xPP1AemsEH3JJyipTW5ihgQTVKOGCosDAkIsIQeB1jC6UvBIpHGoHX7nL4mNN478e3h
-	 1eYyfmk5MLfcbku8lLyEwYrD4+o23bV5tT26M7eEFMduCIC1f4z6H0O+lKelDzPSdvhow
-	 ggpteWibcwzIpQCblwe+fkSHK6ZFwKg5YsZhDvHnXMNt8o2TMY54mK5rKuFyGh0oE+E/N
-	 /UoXC1XKdikYwSofdurke6LDuhON1MOwbV2sge3B3MC8iercrGtSU0Qs6oi0N1NBd1g==
+	t=1796737293;
+	b=HzFyEBi3a0QToBLugvtZCu1Kpbb008lGBnaV4tfx1qxlesKIXDpQPQJ6HYY2bJdbvnuM
+	 +x2Yag0TKKaxSYj/LrO0506czs/Uxz6LAr729LWwVL9VmHCV+rMDevGbwMPq4F5SEjbfF
+	 M98raDXAZgDe/mKzwNAvDq2ph1it20AYpGLnp+pqlNjgjHlhHdK5CFZsB8kJ49Wq9oi1l
+	 ywBZudm0iWvRYnBYluPuiWqpoRC5XZuspwDGVer4e1oe46RILNg6mmD2h6QrusTvLlwsC
+	 qiyyDqod6LmZL0aBNTT8fzjNo+EGagqobpJ3lQwEn/QkmGuypA7+QOAcfOzZcZKgvtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796737285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796737293;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=HcctcQ9BkcQKDk6MSPDJy0GAGI/bIxzWOEkOIrJaLiA=;
-	b=2Jzq8y/fFzNKciw2rdlmkbVv9oZufKb15BM0Bls5DVPOjtHEuUpbYmEavxYbW7bSNVW4
-	 LuZNFTVH3pEJ7bZwVXtEEqSn+PXlsCNPHATIVNEWIGTfuwhK9lRrn1EG1fQmwPHPfs/Xl
-	 1abHdwxCIpAlxxBcvBII1XB6VF3lpCS8E6a6ZY2Z+L7jfkDTMLkX0075fbBC3eDP8Gk0+
-	 x8wDnOFd5XTgYPlIq2m1voztd63B4Zv1x5wrV2oh5mICErztYex7UXTOwyrWm3OnyhYMg
-	 uuustGkgIX7hyblXfVg3mZp4bQkPH/rkea1qYlTmVkwzRO/4NLLg1av2Nkl/V9gSeag==
+	bh=y3Pbi09M6fDhXOtTWwojfKjJBAVbC92hgCBiPVwNOWE=;
+	b=hnmwjxfrcvfPqqd9hWdNf56AVBURYdh47+JkFvU/9rOxUjJ7au1sdgjyPYGlwmh6RWFA
+	 0DCgBK7FxpZQ2I1CjsJ6WuqETTNKmbeTjrpr143/TaIlug3RE7IrcQn08It6YbxHaBoT2
+	 jfbz8XB+dlJPWAfR74meiwVwl0JqPx4N8kQ9y7l5lAM8HDmLB1GWdz6UCGJfdmA5rT+XA
+	 YN3lbEpJIM8YoPltIDTO0IQMLqrXzISyUkUFdzLz1MnawzNv5wqCQc77GVGa7aYOJ3Zkz
+	 PQlrmFs3KKU/n0rSdcdi37WozPA9XNPU2NXH047x+0DIV05/KWVfOY4ecwacngijhHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=maKoQjUO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXxXYXFj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97EEA606A32D;
-	Tue,  8 Dec 2026 13:41:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A14B606A33E;
+	Tue,  8 Dec 2026 13:41:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=maKoQjUO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B09261F0092B;
-	Tue,  8 Dec 2026 13:41:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXxXYXFj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E313A1F00936;
+	Tue,  8 Dec 2026 13:41:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796737285;
-	bh=HcctcQ9BkcQKDk6MSPDJy0GAGI/bIxzWOEkOIrJaLiA=;
+	s=k20260515; t=1796737293;
+	bh=y3Pbi09M6fDhXOtTWwojfKjJBAVbC92hgCBiPVwNOWE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=maKoQjUO8pOKJwBtSw5EIj1A4EfNrz+ANkR7WRcEaDJn/PGBPhSVuDz1wr/9k3wqR
-	 D0TER7itsjHeWf/ib7c072ruA+q3m0bOmYchTdM4etTfCBJh1XGTMVcnNFT12m0W3H
-	 NVIiok67VxyllWKbTi2eA0HUT3DmsVLa4fv+QpvczS9OdXt7NiTYz8Qy/jZiTrUo/X
-	 S4JBSzIzVnfsk/Bqt+/4zpAV6SZHImTzv93ENKWX0VeUwTUxckDsdEJumXbMe5Xk4f
-	 raqClAcRDlllCV1LQBCWpXzLgkw849yIS226pmfGetpq4tQHX9e+wWD2QAfuSh+YaV
-	 DRC35iRv3YHsg==
+	b=JXxXYXFjZI9ckkPJUDyMSqVkulFhdqc/f7bt+26copD+whkUn/7JsfdyksJb7mN/P
+	 lbPe/KgjqmV8fCreePojfkV10EDVCoJmqLyR7lf49aPA8g073HGQ2zD2F4mxjGTTf4
+	 5QprWvxBT9JlH6Y9aKmIuOc7PJl8w7CTzFDfhVoTfgTKk/LLz9SOW6S7Tdbm6fVSGF
+	 SrT1SYTk4x4C7++dh7hkHA+8wgSHPBaUwZZGcD+vwRjMLjeS252GwDOBOFSCiaK+J9
+	 4npDQ7g4w0WAeGPOYBuE/SywkIo+I8hvKKnczOw5EUoM2x9+0Ldbk+hzbxdQjt3UcS
+	 o1xUFokc/RHxQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
@@ -56,9 +56,9 @@ To: lee@kernel.org,
 	linux-arm-kernel@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 6/7] thermal/drivers/imx91: Use pm_runtime_resume_and_get() in imx91_tmu_change_mode()
-Date: Tue,  8 Dec 2026 13:39:07 +0000
-Message-ID: <20261208134006.225299-7-lee@kernel.org>
+Subject: [PATCH v2 7/7] thermal/drivers/imx91: Return -EAGAIN when disabled and hold runtime PM in imx91_tmu_get_temp()
+Date: Tue,  8 Dec 2026 13:39:08 +0000
+Message-ID: <20261208134006.225299-8-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261208134006.225299-1-lee@kernel.org>
 References: <20261208134006.225299-1-lee@kernel.org>
@@ -73,41 +73,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When enabling the thermal zone, imx91_tmu_change_mode() calls
-asynchronous pm_runtime_get() and immediately writes TMU control
-registers before the device has resumed and enabled its clock.  On
-error, it also returns without dropping the incremented runtime PM
-usage count.
+When the thermal zone is disabled via imx91_tmu_change_mode(), the TMU
+stops measurements and drops its runtime PM reference, gating the clock.
+A subsequent imx91_tmu_get_temp() call from sysfs or hwmon then reads
+IMX91_TMU_DATA0 while unclocked, causing a bus fault, or returns stale
+data if the device is resumed without active measurements.
 
-Use synchronous pm_runtime_resume_and_get() instead.
+Track the active thermal zone mode in struct imx91_tmu, return -EAGAIN
+from imx91_tmu_get_temp() when the zone is not enabled, and acquire a
+runtime PM reference across the IMX91_TMU_DATA0 read.
 
 Fixes: c411d8bf0699 ("thermal/drivers/imx91: Add support for i.MX91 thermal monitoring unit")
-Closes: https://sashiko.dev/#/bug/linux-c0418783-a24c-4ee1-a794-72b47eb4dfce
+Closes: https://sashiko.dev/#/bug/linux-366503cb-0dfd-43b0-9c97-f75af5382e66
 Cc: stable@vger.kernel.org
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Reviewed-by: Peng Fan <peng.fan@nxp.com>
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v1 => v2:
- - Collect Reviewed-by tags from Frank Li and Peng Fan
+ - Track tmu->mode and return -EAGAIN from imx91_tmu_get_temp() when the thermal zone is disabled
 
- drivers/thermal/imx91_thermal.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/thermal/imx91_thermal.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/drivers/thermal/imx91_thermal.c b/drivers/thermal/imx91_thermal.c
-index 6d0aba992244..081e9f812886 100644
+index 081e9f812886..872955198f07 100644
 --- a/drivers/thermal/imx91_thermal.c
 +++ b/drivers/thermal/imx91_thermal.c
-@@ -206,7 +206,7 @@ static int imx91_tmu_change_mode(struct thermal_zone_device *tz, enum thermal_de
- 	int ret;
+@@ -78,6 +78,7 @@ struct imx91_tmu {
+ 	struct clk *clk;
+ 	struct device *dev;
+ 	struct thermal_zone_device *tzd;
++	enum thermal_device_mode mode;
+ };
  
- 	if (mode == THERMAL_DEVICE_ENABLED) {
--		ret = pm_runtime_get(tmu->dev);
-+		ret = pm_runtime_resume_and_get(tmu->dev);
- 		if (ret < 0)
- 			return ret;
+ static void imx91_tmu_start(struct imx91_tmu *tmu, bool start)
+@@ -110,11 +111,21 @@ static int imx91_tmu_get_temp(struct thermal_zone_device *tz, int *temp)
+ {
+ 	struct imx91_tmu *tmu = thermal_zone_device_priv(tz);
+ 	s16 data;
++	int ret;
++
++	if (tmu->mode != THERMAL_DEVICE_ENABLED)
++		return -EAGAIN;
++
++	ret = pm_runtime_resume_and_get(tmu->dev);
++	if (ret < 0)
++		return ret;
  
+ 	/* DATA0 is 16bit signed number */
+ 	data = readw_relaxed(tmu->base + IMX91_TMU_DATA0);
+ 	*temp = imx91_tmu_to_mcelsius(data);
+ 
++	pm_runtime_put(tmu->dev);
++
+ 	return 0;
+ }
+ 
+@@ -222,6 +233,8 @@ static int imx91_tmu_change_mode(struct thermal_zone_device *tz, enum thermal_de
+ 		pm_runtime_put(tmu->dev);
+ 	}
+ 
++	tmu->mode = mode;
++
+ 	return 0;
+ }
+ 
+@@ -244,6 +257,7 @@ static int imx91_tmu_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 
+ 	tmu->dev = dev;
++	tmu->mode = THERMAL_DEVICE_DISABLED;
+ 
+ 	tmu->base = devm_platform_ioremap_resource(pdev, 0);
+ 	if (IS_ERR(tmu->base))
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
