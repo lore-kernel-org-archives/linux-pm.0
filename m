@@ -1,113 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796772812;
-	b=XjwWlC/AQGDNsrxjjCeLUqndnT50Pn2Hio7boc+lGc7j/b04Kq2DV9xBgVzEYeDHC6kL
-	 gq6If/YSQiBTNjBq5/q0fg7HgJP/NLojuQeWm24Hm3GaFNU0L/nH++xmhz/ckD6pWVS8K
-	 nw25c8T7VUkH+ZdAMl5nHWrfPABHJVg47+kgGZMTNUwK5NtB9Rfk9CkU9YVZ7Zx2CIkFr
-	 gXPreNvgCQT1KON52TSDv9Litc0x8dy4jgu4RcUlTb+pD0+jx9SCLJMcXK3gsEMtqPuqE
-	 WMw6vwnxW/gH49ae6wZH0aLlIuV83GTSfs+kLROMDTxVVRukY6t5kvfJdqv/tvoC6EQ==
+	t=1796773128;
+	b=re7Oat+5Le9lMIWCMlDUZ+sNHivaFuT+FJxJvkYoWt1vggeYn11Holx96owI1jS94BhF
+	 bePCVtzx2LK5ENUSKaRZOz6QrUb5r6FSJ3dbTKKmUHA4bNvOLwseBzY+g66XBPrs7RfTU
+	 v5OPOSO01qEcm3OTb8rweJffE8QhqUbp4D/1F8Rz590JW8v2PAhFguk4meXEAhkVhfdS0
+	 9DlcvrdKhKBYgLphgSH1vj0UYfox3PO7EL3UbuXok9MmtpcbUzauhtZqXVN33NL7E4Epv
+	 XAitfQQpd1DsrJUNtOL26ZjGIkZ3hbwmfjRQvom/HcQnHUKayBXfpebPyTPpeQCFCjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796772812;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=hoOUlILAUAibFCJmGGISxYQ9jeFl3ynzmv9Him4IV/U=;
-	b=paWpTFr3JweJAB0X6TAnS+Q1jPB4frDfaN7Im0tQWOgGT6MuGWYdzZsvp8tXjhCjeW0B
-	 VliIZx0h0wYbknIj1/Npb1nCdyMJZtAt19uXeHKJIzNdSMlEHhVFm3YEuUfWyrbWwXBcx
-	 dvcnmYdkrq7rXAJgLLrF7I0Kr1+2/PdH+7Bvs0EU1T4Q3lPen1LZ7BUWNKaPINkAKbcYr
-	 QD5nFpRicrpR116khKetPEjb3xRcNyz4TcR/z/Jm4DPjhoSkov8jSsIHp0PIygnPia243
-	 oYJs3W6mkOPqZ6APYkbzdYjnkVnTS7+B75zshe3uaKtdg6AHeZJPSFsrLHoLplPSomw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796773128;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=RYVJwsBJq+oEOfWjH/lk6x5gNB7veg2CBFH9juCpnTY=;
+	b=TdkRWNW+9LiwcHh5xXxy8/CkWP+PSCQsBgQ8fjRWwIqPkXGIt6mQue9rA7yHqi48rrmw
+	 OrYvtcWcYrmbPlB+tyFRoPD40Sb0cYmDjtYcHaiOXeJLrnBac6l+d8bvOet5Z19chEwbn
+	 Jl3wF/h2l9f8rcMl/GW5cpb0D/4hj1b5Ok3316Y6rMAlwQdBdGmQ8rl9ZL/FeyOJYfpVu
+	 JRCO9ggK4R7l10BiHwPaktUxdUa2EFtgCSjTNeauOjaPZLxXb9w5B2EL8pd4bOE8AxcWB
+	 1KyMSLJHas9BBFkMvVgw12733zfQuxQz06+2BYA6pXficrIc5B1oI3XVwab+zrAGwwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uci.edu;
-	spf=pass smtp.mailfrom=uci.edu;
-	dkim=pass header.d=uci.edu header.i=@uci.edu header.a=rsa-sha256 header.s=google header.b="C/u+tYXa";
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPqCA09Q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F85606A681
-	for <linux-pm@vger.kernel.org>; Tue,  8 Dec 2026 23:33:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47F85606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uci.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uci.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01F00606A32D
+	for <linux-pm@vger.kernel.org>; Tue,  8 Dec 2026 23:38:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=uci.edu header.i=@uci.edu header.a=rsa-sha256 header.s=google header.b=C/u+tYXa
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-386bd881d39so407039eec.1
-        for <linux-pm@vger.kernel.org>; Tue, 08 Dec 2026 15:33:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=uci.edu; s=google; t=1796772811; x=1797377611; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hoOUlILAUAibFCJmGGISxYQ9jeFl3ynzmv9Him4IV/U=;
-        b=C/u+tYXaS+urA+ERQRqZIb5LSuqkyeJnlrmsaPINZ9oMWI/fID3Kxx/Ft1LzTdR0FV
-         fx97Fmfsd4rRSWgIehB6aNaonWJah/op4dZzzPLdYD4O/DZuskejd5atavXq2GNxG57W
-         S5f1igZLunS7V7T3/mbLVaohAJmg4IBNbgVkIyXPZTnKKjzh82aSAoCLaZ/Ycc/YxKuS
-         /YsewJnvth3mcG2q3BaKP8U08uzc0YhQLhMjHfjfY4FerbVlRi11j0dAk3gRWpWC9L7A
-         fwBrgR1hxlTtcmDu9qJwtmG4Pi8n4Bq8IXcVlF8YeVInrxloaRbsRBfeibv0u1D81cHd
-         BpAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796772811; x=1797377611;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hoOUlILAUAibFCJmGGISxYQ9jeFl3ynzmv9Him4IV/U=;
-        b=1SPwNO/rjqzzeadGeD4zK6qQvkYQaoD/nkZsXZ3mUV4Z1hCRzaZrHWRIIcu+iBQcDP
-         S1Xf0h9mgtPAGcqIwQO0HVBcdINmRMlqUPpQuYAifYvVmFLM279mMo9X8FJOAIN1uKHl
-         rlLfixgG+ZNUVzPvZaVvqPli+4Zo+D2i/wyHRV7K/0oYnVT+UGmEuO2Alf+42BK+zW3o
-         eqWeR+5FCs/kkz1LdpcZoESF8ghnWkhtVQ1bAcjZIUWsccyvgHhepqEdSzGwwcXYEv+4
-         WGVNmiR87aTVIqqfEH/nA3avMjzBjEMLYJ/jP7dadqk0/H5tx39qithoT2dloe/7SNPk
-         0KPA==
-X-Gm-Message-State: AB4q+uG8VnoCx0bo1AUdxe3FKC3Ki1NCohlc9DgMo5Edk0sFh+xgN7je
-	GgZmN8oe78qQNNzgAa+vpMywiiqjtChCEFu7JY6DZaRYAqVXK/eBn83SNpyz3k4A/Cw=
-X-Gm-Gg: AZFdTZcPQsKomET9y36aBYMPbNAzsFFO2t/JaS7BdDFmVKXubWkdUuosVU3veuzUr+z
-	12VTapGbibA+tsJVS8PYSOZlIKHszFeCwYUYaajVB4ug6Dxh4f1/WpPCT+sa6bXfQvPF21f548u
-	ubRrVUA8H/AfPpZSzhJ3sRr6sesr1dnEAyKve/NEHSfIHR+rEYLqt6rlXxqp3yrehzPsdufkoG4
-	u4zmywbmIT37wVchGn23jEjTmpNbpe/G9BvYmL23D2rtFEEYtVI6PZSJ42Ip3QftWUp85mlRBvi
-	eLydL+74+ztDTbMFPqGoUVm+v4WH/6ctfqd10H8C2M15vSnbLCgMww/AZGsQcbg3wPBcdzvMCgO
-	OUigJlzZYcC4Umh0liumF76dSlZU9Ty+PnhIO0gdKBqE6yrSaFU06m1TCOJRKQDspnvFtTkT/Qz
-	dq4L+yCeGmgRp0HYW4VFSJ8o2r3YqIGltmOT/2/PFF3id7UmzNL79t8JeSfivC1xWbcCDzUhdVi
-	8iBrv4AvyXuB4uMV+KwODj8DLGEDb5og2fHwC4sptJcW+EHM4GDsrKa3msQ7xr1ONBZ73C0S5AW
-	kpzNi5dKtPRQCqwd8amjDSkC5nfaUGMlj61yYh/a6Z3HLi+CVnntfGAa7VDsE0U/L5cC
-X-Received: by 2002:a05:7300:7315:b0:387:27c3:7fae with SMTP id 5a478bee46e88-389bc5c2742mr1185713eec.30.1796772811262;
-        Tue, 08 Dec 2026 15:33:31 -0800 (PST)
-Received: from guest1.. (charm.ics.uci.edu. [128.195.4.118])
-        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-389bef2620dsm1373286eec.6.2026.12.08.15.33.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 15:33:30 -0800 (PST)
-From: Priya Bala Govindasamy <pgovind2@uci.edu>
-To: rafael@kernel.org,
-	viresh.kumar@linaro.org,
-	ojeda@kernel.org,
-	boqun@kernel.org,
-	gary@garyguo.net,
-	bjorn3_gh@protonmail.com,
-	lossin@kernel.org,
-	a.hindborg@kernel.org,
-	aliceryhl@google.com,
-	tmgross@umich.edu,
-	dakr@kernel.org,
-	daniel.almeida@collabora.com,
-	tamird@kernel.org,
-	acourbot@nvidia.com,
-	work@onurozkan.dev,
-	nm@ti.com,
-	sboyd@kernel.org,
-	zhongqiu.han@oss.qualcomm.com
-Cc: linux-pm@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	ardalan@uci.edu,
-	zhiyunq@cs.ucr.edu,
-	dzueck@uci.edu,
-	pgovind2@uci.edu
-Subject: [PATCH v3 2/2] rust: cpufreq: Add `Send` and `Sync` bounds for `Driver::PData`
-Date: Tue,  8 Dec 2026 23:33:28 +0000
-Message-Id: <20261208233328.213037-3-pgovind2@uci.edu>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261208233328.213037-1-pgovind2@uci.edu>
-References: <20261208233328.213037-1-pgovind2@uci.edu>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPqCA09Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 954851F00A07
+	for <linux-pm@vger.kernel.org>; Tue,  8 Dec 2026 23:38:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796773127;
+	bh=RYVJwsBJq+oEOfWjH/lk6x5gNB7veg2CBFH9juCpnTY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=gPqCA09QxMA8mcuoaYBqnQU+aKZmOPyfB7CQ3Wi1drK0quw94yVAKr4QjhTp6kERc
+	 PgwUZW2t/FOyMT67WXb/u6iWh/hotm5OgpIglV2LwW1NSW2hkdSSLRUc585f6cesh5
+	 NfmlwfiMFkml8E6kfbkx6/bXw6qWNH4LsjjQZ8wU1mhpQvHFVgxng9260yPZ6f37N4
+	 3F6NpP10zngFio5jjIkCMQx1IimFD8my8rDJ3n5rz9cGIZ5mIvg7hI6shCUy2wW9j+
+	 iP+HyA8vSQWFUDRbIgqUAavujN4r/B2PlrefXt1zEFB0xq7AJKYAMTd/bRjloZ5TVj
+	 0c4XQ80D4gCLQ==
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so189496e87.1
+        for <linux-pm@vger.kernel.org>; Tue, 08 Dec 2026 15:38:47 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFPLv2Z4VjfTMRNnmWpVJJp8OFfpwhNwbiruFME0zOPQzi1+tYXlO2wuSHny00jIzKA+rVkgVwp8Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uErSgaRVTahSXpNM1TLzmeogmmKKT38SAH4wDVj9DNtjo7A8ytJ
+	/1U78C7jeL3HPLwR4Q6BWGLlOxfKANNolGtRt35kQO9+lXdIFt3w/3g+Wy+mtSllF/OiZQ7kick
+	aSDYpYqrBAxP7vENWSJGmZbVhhmwX5WQ=
+X-Received: by 2002:a05:6512:3090:b0:5c1:53bc:cb65 with SMTP id
+ 2adb3069b0e04-5c3b4c7b5f2mr182349e87.52.1796773126388; Tue, 08 Dec 2026
+ 15:38:46 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -117,74 +59,57 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261208-max1720x-fixes-v1-0-8fd6760bc8dd@ixit.cz> <20261208-max1720x-fixes-v1-1-8fd6760bc8dd@ixit.cz>
+In-Reply-To: <20261208-max1720x-fixes-v1-1-8fd6760bc8dd@ixit.cz>
+From: Linus Walleij <linusw@kernel.org>
+Date: Wed, 9 Dec 2026 00:38:34 +0100
+X-Gmail-Original-Message-ID: <CAD++jLm-QVcpKDnXaf0d9CeJ+k0S+S0yN4vKUtnaR07RHREFgA@mail.gmail.com>
+X-Gm-Features: Aa3M54r-ABx-O_1sazu1lxkI16tcuc1x7mmdZO6l0MinbnWqDlufbW4SmqU1g9Y
+Message-ID: <CAD++jLm-QVcpKDnXaf0d9CeJ+k0S+S0yN4vKUtnaR07RHREFgA@mail.gmail.com>
+Subject: Re: [PATCH 1/5] power: supply: core: report simple-battery
+ temperatures in 0.1 deg C
+To: david@ixit.cz
+Cc: Sebastian Reichel <sre@kernel.org>, Dimitri Fedrau <dimitri.fedrau@liebherr.com>, 
+	Dimitri Fedrau <dima.fedrau@gmail.com>, Thomas Antoine <t.antoine@uclouvain.be>, 
+	Matti Vaittinen <mazziesaccount@gmail.com>, 
+	Sebastian Reichel <sebastian.reichel@collabora.com>, linux-pm@vger.kernel.org, 
+	stable@vger.kernel.org, phone-devel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-`Driver::PData` is required to implement `ForeignOwnable`, but
-currently is not required to implement `Send` and `Sync`. Driver
-callbacks can obtain shared references to `PData` via Policy::data()
-and these callbacks could occur concurrently on different threads.
-Additionally, `PData` can be moved across threads through `init_callback`
-and `exit_callback` which transfer ownership to and from the C cpufreq
-core. Therefore, `PData`, a type which may not implement `Send` or `Sync`,
-could be accessed from different threads.
+On Tue, Dec 8, 2026 at 5:35=E2=80=AFPM David Heidelberg via B4 Relay
+<devnull+david.ixit.cz@kernel.org> wrote:
 
-This is a soundness issue and no known failure is currently
-triggered by any in-tree users.
+> From: David Heidelberg <david@ixit.cz>
+>
+> struct power_supply_battery_info stores the temperature limits parsed
+> from simple-battery ("alert-celsius", "ambient-celsius" and
+> "operating-range-celsius") in degrees Celsius.
+> The power supply class ABI, however, defines all POWER_SUPPLY_PROP_TEMP*
+> properties in tenths of a degree Celsius.
+>
+> The core serves these properties directly from the battery info when a
+> driver does not implement them itself (e.g. max1720x for TEMP_MAX or
+> TEMP_ALERT_MAX). The values are passed through unconverted, so with:
+>
+>   operating-range-celsius =3D <0 55>;
+>
+> userspace reads temp_max =3D 55, i.e. 5.5 =C2=B0C, instead of 550.
+>
+> Convert from 1 =C2=B0C to 0.1 =C2=B0C in power_supply_battery_info_get_pr=
+op() for
+> all six temperature properties. struct power_supply_battery_info keeps
+> using degrees Celsius, so drivers consuming the fields directly are
+> unaffected.
+>
+> Fixes: 27a2195efa8d ("power: supply: core: auto-exposure of simple-batter=
+y data")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: David Heidelberg <david@ixit.cz>
 
-Fix this by requiring that `Driver::PData` implement `Send` and `Sync`.
-Additionally, implement `Send` and `Sync` for `FreqTable` so that
-the `PData` used in rcpufreq_dt can also be `Send` and `Sync`.
+First I thought "it can't be true", but of course it is true :/
 
-Fixes: 6ebdd7c93177 ("rust: cpufreq: Extend abstractions for policy and driver ops")
-Reported-by: Dylan Zueck <dzueck@uci.edu>
-Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Signed-off-by: Priya Bala Govindasamy <pgovind2@uci.edu>
----
- rust/kernel/cpufreq.rs | 10 +++++++---
- rust/kernel/opp.rs     |  9 +++++++++
- 2 files changed, 16 insertions(+), 3 deletions(-)
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
-diff --git a/rust/kernel/cpufreq.rs b/rust/kernel/cpufreq.rs
-index f31671129c98..2a65dafc5f23 100644
---- a/rust/kernel/cpufreq.rs
-+++ b/rust/kernel/cpufreq.rs
-@@ -746,9 +746,13 @@ pub trait Driver {
- 
-     /// Policy specific data.
-     ///
--    /// Require that `PData` implements `ForeignOwnable`. We guarantee to never move the underlying
--    /// wrapped data structure.
--    type PData: ForeignOwnable;
-+    /// Require that `PData` implements `ForeignOwnable` so that ownership can be transferred
-+    /// to the C `cpufreq_policy`.
-+    /// Require that `PData` implements `Send` and `Sync` because `PData` may be accessed
-+    /// from multiple threads concurrently.
-+    /// We guarantee to never move the underlying wrapped data structure while it is owned
-+    /// by the C `cpufreq_policy`.
-+    type PData: ForeignOwnable + Send + Sync;
- 
-     /// Driver's `init` callback.
-     fn init(policy: &mut Policy) -> Result<Self::PData>;
-diff --git a/rust/kernel/opp.rs b/rust/kernel/opp.rs
-index 62e44676125d..5d35a3433d1a 100644
---- a/rust/kernel/opp.rs
-+++ b/rust/kernel/opp.rs
-@@ -35,6 +35,15 @@ pub struct FreqTable {
-         ptr: *mut bindings::cpufreq_frequency_table,
-     }
- 
-+    // SAFETY: `FreqTable` owns the allocation referenced by `ptr`. The allocation
-+    // may be freed from any thread.
-+    // `dev` is an `ARef<Device>`, which is `Send`.
-+    unsafe impl Send for FreqTable {}
-+
-+    // SAFETY: The allocation referenced by `ptr` remains alive while `FreqTable` is borrowed.
-+    // `dev` is `Sync`. Safe access to shared references of `FreqTable` does not permit writes.
-+    unsafe impl Sync for FreqTable {}
-+
-     impl FreqTable {
-         /// Creates a new instance of [`FreqTable`] from [`Table`].
-         pub(crate) fn new(table: &Table) -> Result<Self> {
--- 
-2.34.1
-
+Yours,
+Linus Walleij
