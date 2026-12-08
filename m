@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796773607;
-	b=IxxshHTwK+FhvDF9m5rk/8ixxPvC8GAhz/cjK1nbh2eylQ9BaTUl82EXimgr2j205hAw
-	 dWJGfOJ/SSpByJxDeETcw0rTzRpnnyk+2mNBcQ9+6RnGxreWuwHK0tjqXZZ5kF9d8QdDB
-	 aU+GPg+ecUMn8cULcgZ1sPwxknvFv5fMpFVeoSnuetYjvAFy8/+ENqTcYN50H6y6HOmfg
-	 tpKOBFcUYgq6aS6W5podvj6V1anUMZrbkWdyQ+ifnYjoDom3uEukBpEDaxC04Y3RdD6tr
-	 qMWfUh4Dfkuk2YplbUdOfsKXYa8tXj1+X9pFeIXIUfW2kNH2Z34CGJNF1pa576Z1ZxA==
+	t=1796773611;
+	b=YKEY7f5uGCZ8ZR8+m0WhPaiWPpunWdQ5okgLbl0zePuw1jHGnCrIAKYzAsx/lUD7dcn3
+	 2gyzWiq2jyVzgyH7PmvEgIrmCExk8gLESxp85A4AzkD5nKb04lZOF82q2NG8UGD/gkIKS
+	 MzAuVHh7+nHmpjgPMhcpPT8An9wIxA208ugFTj33K26820IMZ5GjYDXuR2fOV/JcFH5HS
+	 MlEZ0GVHSdxG+kMHDFmfRlTl0FoSnSGxJtTo8ylzC9ybfCj3IGtL8w0zMlHa6eSe+l1Xh
+	 z+JCE8dRXquMsh8fwLwJv6KJX9ksjjQuuzUf+onYZR+l3ibrzQlUGfQO8PitV7QYgbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796773607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796773611;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=cmOQ+05LTbkJvrfMelAWzQLARKLok1SNHoPyrW/W68w=;
-	b=zxoae44LP2UQE7rswyQkaJgfE3Q1D9UnQKLMyUgPmhpaMhPjh1MAAqj6arAd5mnfVJTy
-	 wEleFZ23HFe2yrgBhXhr5SpT2YIou67HdFPJvLLwPOqExSRDOFQc0HYz86knMrSKBYUUg
-	 7di0VGAqVOL/5zAF7MLoRDnxhfS8kj2IVkSUSMF4+HgMahbVm7bZ8rCPIpM2ozEptL5vr
-	 bfT+KX05RKBorIk3e6QSNP+SL2bnyDEQSTlRL2bkKN/n2/W76UgJ1JIxkTTOhQIp0MZAu
-	 KMzydspCFKfX6CKPwkwNZ0pUkFgJYT6YV4tuHI8Oo0qh+2RfYo3n4UbO9PWqOPQnSWg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=UXlytYzfsSWFyFm2opORuQdSZp6DWtGkyeHS1beAzew=;
+	b=fPnoWNFgE0GYZNroi1k47IRMcHPoVOnM1mupzmN4hnCOxktvLmVGEiuv3vNzLQXHbhMQ
+	 yDAViC6rO483vTDljv/tJDNTeJ/cmeZcESrPKrFy68P/yVFwOMlob3ZtQWAgcZacv16Js
+	 TYZmqjBH1Ri6JoHP6gZL1plQY4oPz5syB00o+9sKdQOX0J8ScN+0q/PJcWQE+lgmvHJFQ
+	 DN+Q5PzhWCs9usAABNQBb9XCOfso+Wk1woji3JrG9rl8lryeo8L0K4ZJXj9DPcVtsLT9g
+	 2f7SdMwgfUfYkytgTNT0MZWPbS5kocRCAolWzdIuMzH073BIQfj9Ujf2U50ialscF7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pIvps0V3;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZZcXYVPr;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C01B6606A31D
-	for <linux-pm@vger.kernel.org>; Tue,  8 Dec 2026 23:46:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C01B6606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B28BA606A31D
+	for <linux-pm@vger.kernel.org>; Tue,  8 Dec 2026 23:46:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B28BA606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pIvps0V3
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386c3309469so633424eec.0
-        for <linux-pm@vger.kernel.org>; Tue, 08 Dec 2026 15:46:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZZcXYVPr
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-383ec96a7deso661280eec.1
+        for <linux-pm@vger.kernel.org>; Tue, 08 Dec 2026 15:46:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796773606; x=1797378406; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cmOQ+05LTbkJvrfMelAWzQLARKLok1SNHoPyrW/W68w=;
-        b=pIvps0V3w8lzoCpqQZJv282gcQKtrWnlGmbXPSHii4o8hgSoKyq8uCQsc5T+e5LBRY
-         ho91VGcZEe34GK1gjbpoltz6BZXrmDPu9uuvYArdbonsuuja/Uyycmg1gMxuobUXJzXZ
-         d+HR5BPWnoKl7tn2++e7pZX/Nys/6o8Uir9GpvDMCaszEtwlXCpF/mVp82nMMLKQjAa9
-         3kpPj8bKVRFNqQJCWQzv64vlrpF1NyqLqs0pXTdJRxIebdSLRlwtcy7rudQ8e7BOUJsl
-         0x71M/3BueptHO/M8aQIeyK+k7sylZZ42apoXzEIiptM7ehM+E7IVVfALarIQKNSVZ8y
-         fAJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796773606; x=1797378406;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796773610; x=1797378410; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cmOQ+05LTbkJvrfMelAWzQLARKLok1SNHoPyrW/W68w=;
-        b=G+mNmJjQCMKuUF8rEVPbxgnBgpy1X/ITen1StzSSAvkDymt0aAhDKwE5FMPopXNsb/
-         +lguhbjF3ZOk6iDDxmlTP/sUjSnmWmtkFFbdN0znskWELL0midKfrTD/QbC6SdyLbeup
-         0dE6ZMKCSRkxkumPx4bjx3Z7+WaF25GSHKT/let+Kh/x0ha9xEE8RZYRC7HePf6EDsYg
-         c61cDdiaifCj1JEak6GM6SjW5RfBORzDuKPvBFyuxR4CDZJbaP81yINnXspysbl43s4r
-         diVOqvGJoGZrSkwdwpkxD803EeMSFLepwxkyB1jwPHzFdbkRFY+J2md0S7CVi/CEtfkn
-         /xxA==
-X-Forwarded-Encrypted: i=1; AL+hErGo3zr8NNoJj8vsSWu8OBc/oxjhwC56YWSm20yFM/WZPzo+5jrNijxsG0g+PlCtNEeFE5NY88wIMA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjLPL5jC4T2o48jg/48k1R/bCN2VdNfAlZEjSNFDKu7jvnSARO
-	koQITjlJHnOVdZ978IaIwN5NjiXlihsb3ljMkjNGgYAtskl0kyKJZL7XNif4nQssOs91SR4IORE
-	E3onRAKskZdn+pw==
-X-Received: from dybms6.prod.google.com ([2002:a05:7300:d506:b0:387:59d3:9f0a])
+        bh=UXlytYzfsSWFyFm2opORuQdSZp6DWtGkyeHS1beAzew=;
+        b=ZZcXYVPrd6MGVDxXPd+6JeKs5+J+JAwGLH0J8wEp9ICB6yFV2pQL22LJ7XEggyy0Tm
+         wRCZcXz1JlT0hjmvXQhlG082dMeMJ7SUH+ZGvhRj2wImc/mtbLoaHpqfWnM7QSRcFa6L
+         2pxXvcRjIHLfUKr+4BmPVX0BRV8vRvjDXckCtHzVV6tnlToMAHzsHfvobdzY2c+8nk0A
+         zME/0dyS+ReagxKEeAfWUnR/YoCom2H5En+IQRP2QbUeZs6AoYVpH1dLYctuALge4ksX
+         kiQL6PhBU/zovwlA3a5CKFw5xNAmNg6ZWohhvnVdm5O1N2HtcC4tVPBsXn/xjDqObKaT
+         3DnQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796773610; x=1797378410;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UXlytYzfsSWFyFm2opORuQdSZp6DWtGkyeHS1beAzew=;
+        b=aidtYWYdcI86qRarPhygbqqZp2DZFmcYKGQTkqr6iLWTggMts9gTc3BZ0+ScQj+O8i
+         hiOWHF+IGM4pu/KKG2xTTTLaTAl3A6D2Cu3gk/7H2FJgml5xqduqamLupc/MuLMTtxVt
+         MwWpm2k0VnHAGNknXiVlOu5qNM6UQdounL/bKKP767lGvhNsnd2wqBcVJ2ahoIsAqFKM
+         vhDTaX94GhDX41q+ADEoN9g86S5JN9OBcSXbSksSAa4BvVfTI+WDabsMywzeeuUWw2ra
+         k/wHWhNpPHCNdiCkuZODAoBhy6M174Te7gnT/mMD1CwklryljegzgEMDHtERzHTxqdrv
+         vzeA==
+X-Forwarded-Encrypted: i=1; AL+hErGW8dAiZtoJ9fBa8d2w/3725DCHlJAPo+7rZM2+KE0aAbdpe7HAAkkDYYh2DOpUOpcbAc+HjIat/A==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/JX6qFYfElejCg13rxOV/zUapm+hLq6ian9BgoOtBBDsK8Up2D
+	I1wDJ2P7R9k7V+UBCP1NpG9FvBSFum/uesfrxuygvAujVd560hnkw15ASZkV/fs5cpm9hlCrJpm
+	B9NunwMqxyRbktw==
+X-Received: from dlgp4-n2.prod.google.com ([2002:a05:7022:b144:20b0:1a7:58c6:c957])
  (user=wusamuel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7301:1609:b0:386:c5b8:960b with SMTP id 5a478bee46e88-389bc355cefmr770544eec.17.1796773605507;
- Tue, 08 Dec 2026 15:46:45 -0800 (PST)
-Date: Tue,  8 Dec 2026 15:46:33 -0800
+ 2002:a05:7022:5f01:b0:1b5:25e:958d with SMTP id a92af1059eb24-1b5fe760ae3mr541309c88.5.1796773609376;
+ Tue, 08 Dec 2026 15:46:49 -0800 (PST)
+Date: Tue,  8 Dec 2026 15:46:34 -0800
+In-Reply-To: <20261208234632.1190357-4-wusamuel@google.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -76,9 +79,11 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261208234632.1190357-4-wusamuel@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208234632.1190357-4-wusamuel@google.com>
-Subject: [PATCH v2 0/2] PM: suspend: Clear events_check_enabled and unify cleanup
+Message-ID: <20261208234632.1190357-5-wusamuel@google.com>
+Subject: [PATCH v2 1/2] PM: suspend: Clear events_check_enabled on early
+ errors in enter_state()
 From: Samuel Wu <wusamuel@google.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Pavel Machek <pavel@kernel.org>, 
 	Rajat Jain <rajatja@google.com>
@@ -87,55 +92,95 @@ Cc: Samuel Wu <wusamuel@google.com>, kernel-team@android.com,
 Content-Type: text/plain; charset="UTF-8"
 
 enter_state() only clears events_check_enabled at Finish, so early
-errors before Finish leave it set and can cause bookkeeping errors with
-wakeup sources' wakeup_count. A stale events_check_enabled can also
-cause subsequent suspend attempts to spuriously abort.
+errors before Finish leave it set and can cause significant bookkeeping
+errors with wakeup sources' wakeup_count. Additionally, this can cause
+the subsequent suspend attempt to unintentionally abort.
 
-v1 cleared events_check_enabled at the Unlock label, which was
-insufficient in two ways:
-- Several early errors before system_transition_mutex still returned
-  without clearing events_check_enabled
-- On normal resume, Finish falls through to Unlock, clearing the flag a
-  second time after userspace has thawed, which could race with a new
-  /sys/power/wakeup_count write
+Move system_transition_mutex ahead of the pm_test_level and
+valid_state() checks so all early errors in enter_state() execute under
+the lock, and clear events_check_enabled before returning or unwinding
+in suspend_prepare() and enter_state(). Leaving Unlock untouched avoids
+clearing the flag after userspace thaws during a normal resume.
 
-This series splits the fix and cleanup into two patches:
-- Patch 1: Move system_transition_mutex ahead of the early checks in
-  enter_state() and clear events_check_enabled before jumping to Unlock,
-  leaving Unlock untouched on normal resume.
-- Patch 2: Make suspend_prepare() forward-only with new enum
-  suspend_stage, and extend suspend_finish() to unwind from the last
-  completed stage. events_check_enabled is cleared at one location. The
-  resulting call flow is:
+Fixes: 95b982b45122 ("PM / s2idle: Clear the events_check_enabled flag")
+Signed-off-by: Samuel Wu <wusamuel@google.com>
+---
+ kernel/power/suspend.c | 26 +++++++++++++++++++-------
+ 1 file changed, 19 insertions(+), 7 deletions(-)
 
-events_check_enabled = true
-enter_state()
- |- suspend_prepare()
- |   |- CONSOLE_PREPARED
- |   |- FS_FROZEN
- |   `- TASKS_FROZEN
- |- suspend_devices_and_enter()
- |- events_check_enabled = false
- `- suspend_finish()
-     |- TASKS_FROZEN
-     |- FS_FROZEN
-     `- CONSOLE_PREPARED
-
-Changes in v2:
-- Replace the clear at Unlock with clears on each early error path while
-  under system_transition_mutex
-- Add Patch 2 to unify unwind and cleanup at one boundary
-- v1 link: https://lore.kernel.org/all/20261129035220.1079109-2-wusamuel@google.com/
-
-Samuel Wu (2):
-  PM: suspend: Clear events_check_enabled on early errors in
-    enter_state()
-  PM: suspend: Unify cleanup in enter_state()
-
- kernel/power/suspend.c | 79 ++++++++++++++++++++++++++----------------
- 1 file changed, 50 insertions(+), 29 deletions(-)
-
-base-commit: 2be919e7ba510b63c0bdbf50b18dec8bb2568687
+diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
+index 32c055df02da..5ce3373b2923 100644
+--- a/kernel/power/suspend.c
++++ b/kernel/power/suspend.c
+@@ -377,14 +377,18 @@ static int suspend_prepare(suspend_state_t state)
+ {
+ 	int error;
+ 
+-	if (!sleep_state_supported(state))
++	if (!sleep_state_supported(state)) {
++		events_check_enabled = false;
+ 		return -EPERM;
++	}
+ 
+ 	pm_prepare_console();
+ 
+ 	error = pm_notifier_call_chain_robust(PM_SUSPEND_PREPARE, PM_POST_SUSPEND);
+-	if (error)
++	if (error) {
++		events_check_enabled = false;
+ 		goto Restore;
++	}
+ 
+ 	filesystems_freeze(filesystem_freeze_enabled);
+ 	trace_suspend_resume(TPS("freeze_processes"), 0, true);
+@@ -393,6 +397,7 @@ static int suspend_prepare(suspend_state_t state)
+ 	if (!error)
+ 		return 0;
+ 
++	events_check_enabled = false;
+ 	dpm_save_failed_step(SUSPEND_FREEZE);
+ 	filesystems_thaw();
+ 	pm_notifier_call_chain(PM_POST_SUSPEND);
+@@ -582,18 +587,23 @@ static int enter_state(suspend_state_t state)
+ 	int error;
+ 
+ 	trace_suspend_resume(TPS("suspend_enter"), state, true);
++	if (!mutex_trylock(&system_transition_mutex))
++		return -EBUSY;
++
+ 	if (state == PM_SUSPEND_TO_IDLE) {
+ #ifdef CONFIG_PM_DEBUG
+ 		if (pm_test_level != TEST_NONE && pm_test_level <= TEST_CPUS) {
+ 			pr_warn("Unsupported test mode for suspend to idle, please choose none/freezer/devices/platform.\n");
+-			return -EAGAIN;
++			events_check_enabled = false;
++			error = -EAGAIN;
++			goto Unlock;
+ 		}
+ #endif
+ 	} else if (!valid_state(state)) {
+-		return -EINVAL;
++		events_check_enabled = false;
++		error = -EINVAL;
++		goto Unlock;
+ 	}
+-	if (!mutex_trylock(&system_transition_mutex))
+-		return -EBUSY;
+ 
+ 	if (state == PM_SUSPEND_TO_IDLE)
+ 		s2idle_begin();
+@@ -602,8 +612,10 @@ static int enter_state(suspend_state_t state)
+ 		trace_suspend_resume(TPS("sync_filesystems"), 0, true);
+ 
+ 		error = pm_sleep_fs_sync();
+-		if (error)
++		if (error) {
++			events_check_enabled = false;
+ 			goto Unlock;
++		}
+ 
+ 		trace_suspend_resume(TPS("sync_filesystems"), 0, false);
+ 	}
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
