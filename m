@@ -1,47 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796722571;
-	b=0/M9KgxL2UgxJnkLPcgTd80Yj409Tc4u8WsUvXDPK25Tlbp+lrInfSlA/aTkoAgHwiyT
-	 1AWI12NNXFw9ZHdqYp26l9Yr1xSbahMfhfMfC1m9nvf5V0vyaYOQwtrk4WQm0On5kHh8L
-	 jqDQ+JTLY9L9OpI3A4huNN/U64TjlyXokYMehStKBv7U508m9CIs6yIUJbJBM0AvJJiSP
-	 lR/m55iRcqkxZ4pJjbb9RWp/AA4y9beZlHjqaRUMps51r0nzAXbiIw74z3DTK5/twOIXX
-	 FFBT8/ydUBVk8gmZNse92zbMRLmsBT4ZXeckW+MxxNhDNSYDwx4DhCENjc1rSqEyltQ==
+	t=1796722929;
+	b=j3KwvEg197KfulLo0ByoHHAkfhJQf8d+I/bMTHIu6hPRELBTx+v7IuWVTq83z9aC7CHs
+	 aWic8zI+VuNHqMXW9lmniPI7RlQ0bE0dt1qHAXUsAFBApoyUmz4XArzMcxEym2LBKeDzJ
+	 5ZhIJvBNxNZrbNB3d6CPVpVOyIZRyxYy7pCQiMpxfYFlwu1u9oFVmALQTdVbSfnmyDjs9
+	 7WBJQ7VkUmuQr1RF+MpXrceQEG7G8aVYZVn7xJuORxHLSUz33CJv+5JLm67OYDuah0fK1
+	 ntW73IkzncXYuICasxmVOjktJN6nhqfnSXJbhp3t7+Y5AdbPYO8QxDwourn8SVQ6PkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796722571;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=x0Muz1utoDCsWm1fSZv04n0VELDFcs5acTWlSsAuj70=;
-	b=Kc2ZrN9wvykbe43hPPfa0IPk6E1N0golpWsgkcmAle+OU+/wVe/dypxJ2dAY6CfsgV5A
-	 lWqkuHoaf4fq0DAMdOUmQ6RlR4sK4+TN2w9ts7wkuCwcGJIk0ma8EPGQ1M9v7tsrFPXhv
-	 SOtdj8OHEotiHkj/W6P+4yAiBJbcOU/9+Tv9k2vRgw+5trzt0wq6LWDkt+n2b4lCG9/1c
-	 /JfM0jSY/7cPyN5R0zmQ7IlopEGr8WgE0Q2n9PKRxKRewteDoDyUddGGRdWXcqr2pC4wT
-	 WF7DLOl2vMD+/nDBWK5S1NrgTrU69r7HeHUPADZD2xz2ihKroLEqNyIiOpvFaE1irjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796722929;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Jm/f96/jx3V8QuEdrPIZaHTdPuP2EPL+hDwjNA6OauM=;
+	b=hI8pe0rZrEYpqsRNab53Qec6N9ts3RQime5hQzmjw3fm/aOpGSV+l/0IwwzwbGWhqqzH
+	 FWA7YzMrAGl6XAVRzsXsOZEPY2lTLKyiHfKbb4JuvlzkNd+Z8dWrWm4sGuOrLbjFlEzZl
+	 TUIVB9cGUP67mbf53gLK/7mxuDlmLwmuu1mYJhRAjrbR8dNrihZSikccltpmcLuQu+vH5
+	 pYrZiOlb43LHKIR10iQsBb9v92UleVMuOdRFCRZre+P8px5eUqtAS6doFWN62CrGkKZm1
+	 lFUlTkOqyeNUBRCjyzs11Ys+ct8HPdrW9z+QZ0IEaKOZqZGVzI0ScfcoVPja29PeVRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9cx22Ra;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bT5AK0bL;
+	arc=none smtp.remote-ip=209.85.167.43
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC7FE606A31D;
-	Tue,  8 Dec 2026 09:36:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AFB9606A31D
+	for <linux-pm@vger.kernel.org>; Tue,  8 Dec 2026 09:42:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AFB9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9cx22Ra
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DA171F0092B;
-	Tue,  8 Dec 2026 09:36:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796722571;
-	bh=x0Muz1utoDCsWm1fSZv04n0VELDFcs5acTWlSsAuj70=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=c9cx22RaVufFC4D1DhDQY4XWhnNTfVL3pga2DNb74J3cNroPTnzt7PsXn5oSV9vbj
-	 G1hH4K8dxFUARsaDS69Zpzi7oFQBTz1L/7mGvsiGn/OmgfnhoRWYZRyxWfWCTWJvDX
-	 dRQpH6bVXa+H/WskjM4kJ9EbqmqXZHh7BPVqpldj780yBUaA93335Z7p5EMfCdd50G
-	 mm9zWL42LHR98rMjHs6OfylDFWl3mR+arKf2RrsJok1AvAghPD31kfllmHDc+pIYGB
-	 4Ma0GJ2yGABS6r6Y7gpJ4a2AdaZk8mGGciUY5Hx7Fi1rgzQ6F2+giFfTgTZTI6ofkO
-	 hI6bD2U44oaeQ==
-Message-ID: <5a97c037-8e74-4781-848c-37de5dd261b7@kernel.org>
-Date: Tue, 8 Dec 2026 10:36:08 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bT5AK0bL
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c3a20a4fe5so1513095e87.2
+        for <linux-pm@vger.kernel.org>; Tue, 08 Dec 2026 01:42:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796722927; x=1797327727; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Jm/f96/jx3V8QuEdrPIZaHTdPuP2EPL+hDwjNA6OauM=;
+        b=bT5AK0bLVJH9dorMNFoj4RsFA7VYa9S0TF3SiJWR/aB/7xxbqK3i2ar+G+9EXoKnKc
+         fPTWys54qZtqZUVOrRtzvML+UO8vd3y5CBoAbQUXSXOQjEFyGKN8F4EhoZE4cL1A9+Ky
+         SBbmEWs2GXS2miO0jCC6TlHhhuXa/FReZtQnRe3lFFvRFlWTryszOP3RADC9w2QM9wmh
+         uLOgVzhhG5XH5O+sbFxwsvk0fH1GX6Ibnkw5fRU81pALmRCGzqepLzWKVNTf6orqXlpD
+         stSD+hg/0VC1/QvyASu9Ik/S0zCEJzMH2cuIp/yPq25aB+adj1JdpkXmR8y8jw63qq8m
+         TDEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796722927; x=1797327727;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Jm/f96/jx3V8QuEdrPIZaHTdPuP2EPL+hDwjNA6OauM=;
+        b=dWYy5hMsh16OCfTvaeadiOXgPkuNRD3g68QxUaAagiHBzfWZKjuQsmV+oYH+L8SBCh
+         Vv/KpLlsk21YauTquTjouSgJ6lLX1CrBxV/zuILYkR1Mvk0TPPZY++sTRwkvL+BctBEx
+         4iMi3NdEzVCe8L+l8Z2GsK3B01T2uI8z8ROJl/6EKIBREQ0vyiqVDP36H3WcNTf71lnt
+         mTJIfaCzDrvFSltwhyK55Nky5JJ6pnzw0kF74aUi8HFZgxtla3EvSjY6hrLUbmOcywLM
+         2kysvaV2+tUTl/Cmxj1fDJDVUzwTOh6WwQYA7qoCJa/RhKXKCJEkNKfwZn3l7W2dDdE9
+         ivUQ==
+X-Forwarded-Encrypted: i=1; AL+hErGBMXoVmGOH8Near2XM1mCvtGyZz5o23OcLyuOXSggkW2onwHobtaQtKN3iXjS6FhE8YFoujH9D+g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEO5GHKHnaUEWBOSgYiOzZoGySsNduAkrSog0URtXX8zIpAYjSC
+	x3KbE5B3iyTM5S7V+cObB4FsccKTVIJgEOWJs0qvpTbqSVzzmo5wH+tU
+X-Gm-Gg: AZFdTZeQ9Wd8O6RRGMsOUm7MzWDFJdAVXhHANE7Y0zBQz/kuZp9FE2fnuvlOHGNXOvt
+	dU4cpU4rLKlUqSxP3LYiO9RHkxZZ83pEaDtd4f3ZxBYXE0pfsep3T1WKaxU9kgB0k7DmuA6OaG/
+	2ml46fhizkbuEBHb/UWGwehTN0nLXJklWMQCpoE6z6J7jq0NG3AweD6W02nYIizsUTb8jsycVrh
+	zSBchJDVgmpdmZMrN/+URXTrUSTO1BmiZmYMYPKX1pKLXpt3VcLj9DW58FODPfpHcWoTRFtTnnP
+	ZaE+O8v6OQzhLhkSbB9xy7HcJKowM+R2tISaZEfGHfQTZjyo89CHAoFKknV+lLGappdC7jSFJWe
+	UJp77FXsavWuGVFj+pVbCU+FwoUqgtfMekGJgWS3EWO5KLQOz4DJs4NjxAepfmFEEWuJhhr+lFm
+	KspQKaGea4rXsvcFcVwYBobV6hMytw9FWddBqu0JLd2+988P/zkDSPIUpKv1vi85BxdgbHZ+Wc7
+	G6NPsOFFjWmpJ9rhzQLkY8ALe5xGLJfal7/BaiUengj/vIqvaoAsvHYwUTq9FDuH91sACoSIwul
+	eWPajS60h0WuNtaBr+8+N3e0Xts7v+qeklWUyjo0yvZkuxYdpBvgWBKtGO3dgV326se79wD2zNG
+	5jhOMEu87cQ==
+X-Received: by 2002:a05:6512:2314:b0:5c3:a2dc:1712 with SMTP id 2adb3069b0e04-5c3a2dc18d3mr1362254e87.65.1796722927195;
+        Tue, 08 Dec 2026 01:42:07 -0800 (PST)
+Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b022ea8140sm17021361fa.6.2026.12.08.01.42.05
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 01:42:05 -0800 (PST)
+Message-ID: <466551a5-e7d3-446f-ba07-e4a257aa72af@gmail.com>
+Date: Tue, 8 Dec 2026 11:42:04 +0200
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -54,20 +96,18 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v2] devm-helpers: Disable work instead of cancelling it on
  detach
-To: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-Cc: Matti Vaittinen <mazziesaccount@gmail.com>,
- Sebastian Reichel <sre@kernel.org>, linux-pm@vger.kernel.org,
+To: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>,
+ Hans de Goede <hansg@kernel.org>
+Cc: Sebastian Reichel <sre@kernel.org>, linux-pm@vger.kernel.org,
  linux-kernel@vger.kernel.org
 References: <20261208003708.568232-1-ericyunlinchiang@gmail.com>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
+Content-Language: en-US, en-AU, en-GB, en-BW
+From: Matti Vaittinen <mazziesaccount@gmail.com>
 In-Reply-To: <20261208003708.568232-1-ericyunlinchiang@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Hi,
-
-On 8-Dec-26 01:37, Eric Yun Lin Chiang wrote:
+On 08/12/2026 02:37, Eric Yun Lin Chiang wrote:
 > A driver must set up a work with devm_(delayed_)work_autocancel() before
 > anything that can queue it, such as an IRQ or a power supply. Doing it
 > the other way around is a driver bug: the source can queue the work
@@ -84,108 +124,14 @@ On 8-Dec-26 01:37, Eric Yun Lin Chiang wrote:
 > 
 > Link: https://lore.kernel.org/r/7c433036-fb74-4428-974d-fe8ae3e7de8e@kernel.org
 > Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-> ---
-> Changes in v2:
-> - Not RFC any more.
-> - Reworded the commit message and kernel-doc as Hans asked: setting up
->   a source before the work is a driver bug, and disabling the work only
->   makes the helpers robust against it. The existing kernel-doc lines
->   are unchanged; each helper gets one new paragraph.
 
-Thanks, patch looks good to me. Also great to see the new kernel-doc
-paragraphs warning people about the potential bug.
+Reviewed-by: Matti Vaittinen <mazziesaccount@gmail.com>
 
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Thanks!
 
-Regards,
+-- 
+Matti Vaittinen
+Linux kernel developer at ROHM Semiconductor
+Oulu Finland
 
-Hans
-
-
-> - Dropped the comparison with the comment at the top of the header: as
->   Matti pointed out, that comment is about mixing remove() and devm
->   cleanup, which is a separate problem from the initialisation order.
-> - Dropped the list of affected drivers. They are fixed separately, and
->   neither side depends on the other:
->   regulator: qcom_spmi: Initialise OCP work before requesting its IRQ
->   power: supply: generic-adc-battery: Initialise work before psy registration
->   power: supply: adc-battery-helper: Initialise work before psy registration
-> - v1: https://lore.kernel.org/r/20261207005417.2257231-1-ericyunlinchiang@gmail.com
-> 
-> A queue attempt after detach is now dropped instead of run. None of the
-> 66 in-tree users queues and expects the work to run after its own
-> autocancel action; their flushes are all in probe, remove(), suspend,
-> resume or shutdown.
-> 
-> Tested: the local KUnit test from v1, rerun on v7.4-rc6 under UML with
-> KASAN. A device-managed timer that queues the work is set up before
-> devm_work_autocancel() and keeps queueing while the device is
-> unregistered. Without this patch KASAN reports slab-use-after-free in
-> 3 of 3 runs, with it in none. With the source set up after the helper
-> both are clean, and unbinding and binding again still lets the second
-> probe queue the work. Built all 66 users with allmodconfig W=1 on
-> x86_64, and the 61 of them that build on ARM: no new warnings.
-> 
-> Also run on an AST2600 BMC (Linux 6.18, no KASAN): an out-of-tree module
-> built once against each header, with the same source-before-helper
-> order and the work counted after the autocancel action. Old header: the
-> work was queued and ran after detach in 5 of 5 runs (40 times in all);
-> new header: 0. Re-probing ran the work normally with both.
-> 
-> This change was prepared with the help of an AI coding assistant
-> (Claude); I reviewed it and stand behind it.
-> 
->  include/linux/devm-helpers.h | 16 ++++++++++++++--
->  1 file changed, 14 insertions(+), 2 deletions(-)
-> 
-> diff --git a/include/linux/devm-helpers.h b/include/linux/devm-helpers.h
-> index 708ca9131..f79eca15d 100644
-> --- a/include/linux/devm-helpers.h
-> +++ b/include/linux/devm-helpers.h
-> @@ -28,7 +28,7 @@
->  
->  static inline void devm_delayed_work_drop(void *res)
->  {
-> -	cancel_delayed_work_sync(res);
-> +	disable_delayed_work_sync(res);
->  }
->  
->  /**
-> @@ -42,6 +42,12 @@ static inline void devm_delayed_work_drop(void *res)
->   * driver is detached to avoid accessing removed resources.
->   * devm_delayed_work_autocancel() can be used to omit the explicit
->   * cancellation when driver is detached.
-> + *
-> + * Call this before setting up anything that may queue the work, such as an
-> + * IRQ or a power supply. Setting such a source up first is a driver bug: it
-> + * can queue the work before it is initialized. The work is disabled rather
-> + * than only cancelled on detach, so that such a bug cannot also make the work
-> + * run after the driver's resources are released.
->   */
->  static inline int devm_delayed_work_autocancel(struct device *dev,
->  					       struct delayed_work *w,
-> @@ -53,7 +59,7 @@ static inline int devm_delayed_work_autocancel(struct device *dev,
->  
->  static inline void devm_work_drop(void *res)
->  {
-> -	cancel_work_sync(res);
-> +	disable_work_sync(res);
->  }
->  
->  /**
-> @@ -67,6 +73,12 @@ static inline void devm_work_drop(void *res)
->   * is detached to avoid accessing removed resources.
->   * devm_work_autocancel() can be used to omit the explicit
->   * cancellation when driver is detached.
-> + *
-> + * Call this before setting up anything that may queue the work, such as an
-> + * IRQ or a power supply. Setting such a source up first is a driver bug: it
-> + * can queue the work before it is initialized. The work is disabled rather
-> + * than only cancelled on detach, so that such a bug cannot also make the work
-> + * run after the driver's resources are released.
->   */
->  static inline int devm_work_autocancel(struct device *dev,
->  				       struct work_struct *w,
-> 
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-
+~~ When things go utterly wrong vim users can always type :help! ~~
