@@ -1,65 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.248.212
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796754357;
-	b=zblAM7ilWgTmQVaexz4QV1PFBsjtYmLlC7oQy2CNNkf5Z9ItxX1pd/9Bf1hfj4w/bpOB
-	 QRXdb1iLcFZrsy+HYEp12qbyNLQnbS3bXzNySGHqsAXz/29FRhOt9S4PvKaSq477TH0OE
-	 e8uTQVQv9wEcmcf5IRs9xOgLngEw6yuFQ8BBDN6mL4APGk+5gXZQvbpaeEfu7vVYvkd18
-	 ma/uxs389HccoebPA7vNM6wrGmJyRSqnGBMiAx4z1aNMkTIXvXNAIcgk/L/zWTTe9SCpY
-	 SMTSvficUiROiQpM5/1M4dFGUa71UdrzSJgWrPXWbwiPmcJII7CHGZHEio9Jaxphacw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796754357;
-	h=DMARC-Filter:Date:X-Lima-ML-UUID:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=3buFv26KLseWjou/2++W+6PgsjKr3hjqB5USAhPWhAs=;
-	b=uT0AL0qQ3KhOjnao0YOkUdnV11EWVbel878CmhCtuJlN3akdVQ2M539eL8uAC3XYYjNY
-	 eEu0pOomuH63QJNR2RZzOs+oa7TjolJIJ5roCnfHVTtvefZSD3mED6mP3xPPx49hJdJHH
-	 ajgLuEGDCcusdsTmHGbZ7xFaLhhZ1KRhPPONyQkHiHkZGeTrCUvZwL501FQffuK/xiN6v
-	 avJoTpFROpafhjt+bEkdHVFnz2k94lkxBcC+KDSw4/vK8eDFzBuIxbiwhdOdShFqBWEij
-	 ukpqh5R27j5F0C5uHFtyu9mMl7O9H0DPgiZs7IsPF9/nhJTdcxBgDWKf3wQnpaJ/ptg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=deq.rocks;
-	spf=none smtp.mailfrom=deq.rocks;
-	dkim=pass header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=kD7jkQmS;
-	arc=none smtp.remote-ip=91.216.248.212
-Received: from bulk0.mail-out.lima-city.de (bulk0.mail-out.lima-city.de [91.216.248.212])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796754999;
+	b=aS1kyuxJvPqtGXZNk4qKGKjefziXQYtxkSD+wtZhSZCPqNwu10W/ccXkStxRQnwzweHo
+	 JFeq5MJUoAGdOuF9sMfEwYbkG4YwNLyc9v7YsdWzjXesw7upWK8pJeNI7S9baizU7Zd2N
+	 dm+djdLrEQIPZIN3k+WEGqjEdgeQMcGOs/PrbM1io4uIyBv0piJ5RPwxAQ3VCb8gGMV7p
+	 RxAwnGNTlzTOS2B/MOMK27CyQ+5UG8UPTZAAS9JFXrPkwCpa+Rk+KU0Jz/FsqRyGAiiKt
+	 FaAAFV7olmffhQsAR6r4skhUDfyjj3rP3cLKpYJpIRskq2i10QSSPewqUohZp/jFSDw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754999;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Ee4gxaSBB+IalC2ei6UdDN8Mk9I+OSsCK4+Ka0vNUsg=;
+	b=Ae4wuVoF26839AqarM/gMr/p4IOn2ItbieicUn/238nj1XRX7aH2r3b+XnMhgiHbeCz+
+	 Y2QLFbIo53rat9IYnc7utR9MziK5VAMlWiPG8EoImQ2RlLn6jc8ZuKx2l5IUVFkVRHaA7
+	 o0kLVrVXTYDTVkGakyjTpkeHJtDdqdwMHiwa3Q2HmogxGL5rrlVMY+UYd6YrUS6B/Frg+
+	 S1EQIxw7roDxSQCE1ZeElDAivGR2SgeJc0wtq43n4nXtYldloj3VOB4nQOYfubEnuEZQn
+	 YcEsI5gF3VqIOBBd0TIi0aCcZjObeMqTwHk6Kuvrm09tZPp1lq4anHeqova4w672Ynw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=uci.edu;
+	spf=pass smtp.mailfrom=uci.edu;
+	dkim=pass header.d=uci.edu header.i=@uci.edu header.a=rsa-sha256 header.s=google header.b=QvvBmfOD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.172
+Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6FD2606A695;
-	Tue,  8 Dec 2026 18:25:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6FD2606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=deq.rocks
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=deq.rocks
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB48F606A334
+	for <linux-pm@vger.kernel.org>; Tue,  8 Dec 2026 18:36:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB48F606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uci.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uci.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=kD7jkQmS
-Date: Tue, 8 Dec 2026 19:25:46 +0100
-X-Lima-ML-UUID: aa68556d-2ab5-4ba7-9935-3a60fe1cae9a
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=deq.rocks;
-	s=securedbylima-20251205; t=1796754351;
-	bh=3buFv26KLseWjou/2++W+6PgsjKr3hjqB5USAhPWhAs=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=kD7jkQmSr7uRf+rZneTJ2raca5qEi7PxMZGfZgp4y8adsEq2iWA8aeBRaK2kCq7Sh
-	 kvOy/nKp0/dAiP16iiYSdUusPdFKhXOdAB7nfGImIdWEWdZKlaFI9Mx8t5/cvJ8Ngl
-	 ja0pkpx8DmUClCBIyVZqHvRpOQmVjiuVgYR9gtYoqUezW8dxsHUuJ0Lf296/r3ttKv
-	 y/ly7bzTjp3qk5TUB7G6vn82qrW3YsEXUadtsp5+63Akca0JMfLyu8AK1E5WCf0ESH
-	 r1f6dCdYwraGCwbWf9dYd6vBxP34AGt2LkmGSNSojScROXrcYNGFPf8COUrrCBwdHD
-	 /019LDhjoESJQ==
-From: =?UTF-8?B?QW5kcsOp?= Eikmeyer <dev@deq.rocks>
-To: Chris Paulson-Ellis <chris@paulson-ellis.org>
-Cc: tglx@kernel.org, mingo@redhat.com, bp@alien8.de,
- dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
- linux-kernel@vger.kernel.org, rafael@kernel.org, linux-pm@vger.kernel.org,
- lukas@wunner.de, yu.c.chen@intel.com, Juergen Gross <jgross@suse.com>
-Subject: Re: [PATCH v2] x86/cache: Restore AP cache state while bringing
- CPUs online on resume
-Message-ID: <20261208192546.41b29c47@kait2en-mbp15-1>
-In-Reply-To: <CAOo6X3_QfggPnw92NaGGm+bOhTpOkzHpLjqSK3wdEN=FvgxJcg@mail.gmail.com>
-References: <58e11487-296b-4c95-b2e3-fbe60886a971@intel.com>
-	<20261208104208.125856-1-dev@deq.rocks>
-	<CAOo6X3_QfggPnw92NaGGm+bOhTpOkzHpLjqSK3wdEN=FvgxJcg@mail.gmail.com>
-Organization: KaiT2en
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=uci.edu header.i=@uci.edu header.a=rsa-sha256 header.s=google header.b=QvvBmfOD
+Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-55d30c054dfso856061cf.0
+        for <linux-pm@vger.kernel.org>; Tue, 08 Dec 2026 10:36:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796754998; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KONbG0nrjxLiD9lvFppHqe0kQA8m1QJGa1uTbXyQmdzcphF8WKhXj23hG8OODqZqgj
+         yIwQCSAwJOrYxApIwHB0kZbuXro9DmEW/wGlvT7tKgmS7pEjBM5KJYrxBdbtThs7/P5N
+         /XMw9gBzD2+njP0RbFYtu8K0D/evjFU3n25SAny07GPZYS3ccvLuq+WWmDA6IvELFdAw
+         i/6ApXFRBW4rZ6ArWmLbLK4KReMvOz5SnTaB2imzXA3yytpmOMsFgHmcsznx0zBJbGx1
+         /9h9uzgTvuuDCG2aRQ1rT84NzIYkq0TmRL+qOdZPnygm5Wm6DGljNQBTmWnIiZm1/VoJ
+         7YIQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Ee4gxaSBB+IalC2ei6UdDN8Mk9I+OSsCK4+Ka0vNUsg=;
+        fh=S+9ojlBZfkvf0l+OJX2pB9dDDizpZkXszqQm83bLXwE=;
+        b=E5ioUZaWyvFiEOpwkpSejrobEvTPo0XDaGy+aBj82o1k6BLsKLZLrwrgy9iJHqcCKN
+         akZiPaJqEQCLs4CqQiWoCGoyfJj3D4Fm8S9xVgypK4R30ZGSWC9sYZLFaNW35yXUBG5z
+         5WvUMwaIvNB9Xrs0UxGcpcoVzYBSQffjw7wU4BBP4mI5xDu+UM/08P/8H9GsmsE9/O6j
+         9izVzUjZyBIAHXbZDJzRUChnqxK/LaWGjAwVBoGI6rkJiWu/Jvxi9pIoyWaExG6HhEdY
+         YpYPzbw8ke1KL+negX6CgYKvw51BrirUqhAAcC0KRqQdKQ38cCuenE2bSHJpUX5rLc3W
+         CtwQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=uci.edu; s=google; t=1796754998; x=1797359798; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Ee4gxaSBB+IalC2ei6UdDN8Mk9I+OSsCK4+Ka0vNUsg=;
+        b=QvvBmfODnjDyC8veq7qAHfRdJtd/Wd+/2Iv1Y9VjtpcwfxMwL3VQnL6jDNlvdzptKc
+         7YhE9iFNxxMXaWC4jRVFyBn40NluiTByEQi0ISk0qvGsjh2ID6UtA2ks9v1+s/oGQGkG
+         ogW4QKofTx9fzzMOEoo+J4c2xRyRlFJR+NQS4Agu73XZFq4ncxYgH4CY7yUCevo7XCga
+         zS/AA0+2bs8PuMH1SpXlwU2DGHpIbftyGgabpLifLtgAg7UN0g/1VENHBOOyplEHlVdV
+         TQCrDeDZ71oBh1H1SJxMxvbhweAgAt/KsW5URWoFYShc/4RvBA4lEXL+i/eB7pQXeVs4
+         Cp1Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796754998; x=1797359798;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ee4gxaSBB+IalC2ei6UdDN8Mk9I+OSsCK4+Ka0vNUsg=;
+        b=C0pomUq95JSn0G/h448oyk1Clw5Ed1IDAsVAFCQGqw9QqJTzOPHy4atl878Pn7qlGq
+         bvTkfeXxYDBnS8C25uhVEEER69oyrsCPMbqU+noISyOaYJpLJdfOlCEOZJB5BYMjWYae
+         P6BxLL+l3F9/NCa6cnQaGn+YrqgASK0YtTBLGyGlP7OkaKZZtP284JHKAj/C24ITA3jv
+         TPTnly193jxhC9OE1YULSUhXsf4vOKa+4Qie1p5HZcN/w3HDsPdCKz44Q+h0ChWnLL4O
+         WXT7D3Qqetyi0InEEZHyDTfkmYiVcSbAulUY8K59Ek7x10ApqmdP2je/9oeYH6N561a3
+         cJLw==
+X-Forwarded-Encrypted: i=1; AL+hErHaP8irajSTLdva7A/TmQ0jkvZHgldRVMthLSo816n8PkR1HQcOt6cWYs4wC4jqjFje1vwpqXCmWA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+U8lgZjrcZjC6G3PYudbUlLTzjuTtb7kXKibWprJp0y1VI6LD6
+	OQfzGlaZXrSy399eCXdmWgh2BRiIix4EefZBZqx4BleYOuo0iTO1nMFj9ANUQPjLTkV6SDHHQuN
+	HF+q/yLlhPq+EdGYJt8/wMt4dn3YfSjZevcdnv/6l0Q==
+X-Gm-Gg: AZFdTZflQsaY/Z/ZNO+uV6a3Typ8/G8Q0IVd6rE9f5u2fbNReE4BayJ411fK0ra3sAP
+	4VXzsmOomSfTG0Hy/97UbnUwWMdjIU3Fuoxt3OwaUgP5wZO2TytPIafni3c1eyvjQcKnt8ANwoT
+	b+WFpvSXFDH9Y6gltTtpRPrLXshda+vbGI+9d6llXK1FxJDaSAK4U7HB2n29zrk01Sdkc4C0caG
+	dLhc3WG606Q6pFvorwlKEfonUZHnoYEw+J+34LWeOHqVlqJKXn/CwOGo+VWTKUL4IryXngXlttR
+	wryiJg7789F9vROZ9tpaVd8u7dcfKuWeXZta2XIRRvBQUizPnDKJJ2xpDSouPwg6+G/Temg6d6K
+	33HwNmYqnKWwR/HKDmt3IXUkWo9maOB8U4bTSjyODI2anOXqmh4p2q+FdtUTfMhCwstDu
+X-Received: by 2002:ac8:5752:0:b0:55e:30f2:2795 with SMTP id
+ d75a77b69052e-55e38d765c6mr201639061cf.48.1796754997774; Tue, 08 Dec 2026
+ 10:36:37 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -69,39 +104,33 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261204010823.10596-1-pgovind2@uci.edu> <axZW3ovpIXECygX4@vireshk-B250M-D3H>
+In-Reply-To: <axZW3ovpIXECygX4@vireshk-B250M-D3H>
+From: Priya Bala Govindasamy <pgovind2@uci.edu>
+Date: Tue, 8 Dec 2026 10:36:26 -0800
+X-Gm-Features: Aa3M54oEM6laVsydQsW6gRPZBIus0DO051o4bsDPzoETPx4qODq6JWU_iiG2xU0
+Message-ID: <CAPPBnEY7QDUK=ZMAza4iqKNUMD=JatBxG-=z=C+4Zxb5pC3Mfw@mail.gmail.com>
+Subject: Re: [PATCH v2] rust: cpufreq: Add `Send` and `Sync` bounds for `Driver::PData`
+To: Viresh Kumar <viresh.kumar@linaro.org>
+Cc: rafael@kernel.org, ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net, 
+	bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, 
+	aliceryhl@google.com, tmgross@umich.edu, dakr@kernel.org, 
+	daniel.almeida@collabora.com, tamird@kernel.org, acourbot@nvidia.com, 
+	work@onurozkan.dev, nm@ti.com, sboyd@kernel.org, 
+	zhongqiu.han@oss.qualcomm.com, linux-pm@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, ardalan@uci.edu, zhiyunq@cs.ucr.edu, 
+	dzueck@uci.edu
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, 8 Dec 2026 17:45:22 +0000
-Chris Paulson-Ellis <chris@paulson-ellis.org> wrote:
+Hello,
 
-> I've tested your patch on my ancient MacBookPro11,4 and it works for
-> me too, as you would expect.
+On Sun, Dec 6, 2026 at 10:49=E2=80=AFPM Viresh Kumar <viresh.kumar@linaro.o=
+rg> wrote:
+>
+> Can this be done in a separate patch ?
 
-Hi Chris,
+Sure, I will split these changes up in the v3 patch. Thanks.
 
-thanks for testing!
-
-Re changing the MTRRs without disabling the cache. The hotplug path
-disables it. cache_ap_online() runs cache_rendezvous_handler().
-Which calls cache_cpu_init() on the incoming CPU. That wraps
-mtrr_generic_set_state() in cache_disable() and cache_enable():
-CR0.CD set, caches flushed, PGE cleared, TLB flushed, MTRRs disabled,
-then the reverse. This is the sequence from the SDM, the same the
-delayed path uses. Confusing, but this should be it.
-
-And re the mtrr_mutex comment in cache_ap_online(). It names two
-callers, "very early time of software resume, when there absolutely
-isn't MTRR entry changes" and CPU hotadd. So the resume case is
-covered from what I understand. User space ahould be frozen at that
-point so i don't see anything that could call mtrr_add() or mtrr_del().
-
-Re d0af9eed5aa9... I read it the same way. The commit message says boot
-and resume delay the AP init so that rendezvous at the end covers all
-APs, and the single CPU online case already did one rendezvous per
-CPU. It doesn't say the delay is needed for correctness.
-
-If you are fine with it, could you give your Tested-by?
-
-Thanks,
-Andre
+Best regards,
+Priya
