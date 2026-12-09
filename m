@@ -1,92 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796822504;
-	b=12DkVz7tWpdmmC3Z0TyuAVix9ks9+8BDN5OvxK/t54NtX8VbeA3C6SlEUmiO5daPyydd
-	 HQheh+r4F91gFwJc8EQe9/HAgyDsedGTHFDBjZDdfhwjGUicIXeqUHqh2fzEXN/PywMNQ
-	 Yp20pLWIdX4K/43BfhCDbWLNDwHk2Iqx9w2L6FBTd0/vmE8zUTfgmg609vKEKU97W2NDt
-	 fFEY3P64szesle8STfvSN8UP2CDDHCWuMCTxEmmPEBdALBALU8TcnDPHrdA7NuxOPhs11
-	 rLq1Gup/w1XjRPefp+m2W35fc2eioxj3PqNyhR7E3Tv5cKqeIK/xb6NYVYku84eLdDQ==
+	t=1796822745;
+	b=yljMXVUu/nN9SdE4PzAPvuhQ8tDALS7QtsmpgIEbui0XYTD2m0jFskn2uR//QTEAo/aZ
+	 NFfUKaSxc7m5x9dKjDDpQWsDGdsRyzAsRoLIix3mnAERZoyT5jUS2gbxcPJ7olVhG3JmF
+	 4iWnftSvFxWwUDBtIxqNfO5q48k6t6Luzn/uz+vOtyetrR7G+axVSZXaI1Qn1CwQB0/DH
+	 D/1b75cEtulQZOamPnCop/BGb0S3SEhFs4XJAR61mJ04WroGRjpVCjzJ9Haui29/IRsmF
+	 8Y+Wf8Gx7DrGSwb+R9C/P5/b6wgXJPw/yazCVR5GHEUIZzdNGuPBOD7uBA+zY3ZGxtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796822504;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/pb7gCJxFQiCYoB4EF74FZ/aTxbFu3Wluz9Fn2iLTAs=;
-	b=HjKv4r1QgaIN9ewTof/ap/U7WUJnCCL3xaaxMeX3skZf0XvAzJDqyN1EKf2UeG2q5G4m
-	 uczg4slYvWx+ImM6CDaUDfiRqAyjAvbaSAPz/cCoX6Ywpuhq+yDOjkBX0EuZgRWHvSN8O
-	 lQbgECt9gUHNa7jPd4Fdag/ko5zON/1bxJqCrTFSgU1gf5vD2sQjp6arS/2fkEczQFZGg
-	 EkrZ1/9g45we7GGs68Pq8yY0DV1EspUcQsOZgiPjZsFkXPRKfNh5JEdqx2lyx7Hl+0+in
-	 tVLvBNKm2whtQndGKS+PTkEPoFT88ozf/QYuFYRoHaLGjx27BBylWvO6g2Xm8flwN/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796822745;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=7AE/hwX9Rpjwsm6l8TCr+ZEGFFx0SRSuaak0OU2rTdM=;
+	b=jcwopHltjq10QevcEWvrBpLYUskrpvdlFlFuvGA0CBbUJeLcJHx6biW94z461nGUCQuC
+	 A0EPvzN47DDJ2bNcEBerdlLyh1aB8AofcIYF7KFs1aZf1fXtt0u7zDBjLUT1uc8tOzWuO
+	 uyXCLup0oueWKXPgWobi+o9VQE9QOR/G5x4tFTgvxxcXqpa6llA4KBrJ5V6KK2pi+XMUk
+	 8UsErhh6Ta/+zzogRr+1KpDIZwQrukdvPUKhRKCY0+CbCMYrhe+Mt0HsFK2AbkLa/lsjT
+	 F2wFV9Rn5F8NOjtTJdCPSwKn29+Jgh++9lK9xOf848d8gme0rTVIl+JighTLAEuu6Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B4X8lJ/t";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SMcbvUEr;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fAVC2DeI;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD51606A31D;
-	Wed,  9 Dec 2026 13:21:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3145D606A32D
+	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 13:25:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3145D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4X8lJ/t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E29F11F0092B;
-	Wed,  9 Dec 2026 13:21:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796822504;
-	bh=/pb7gCJxFQiCYoB4EF74FZ/aTxbFu3Wluz9Fn2iLTAs=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=B4X8lJ/tjpagycjvn8W7w3QBFxLP5iTbuHD9RdBiHq84JnbbbQ7/VU6nktEro8zuE
-	 e/tY0upcgZuyonKimV64fdYgV/+FhKts5bLnVfNZNyXmCGgY+p0khmmbGlgeTA1ZbR
-	 1LMXjL2BcBH9WdXyBDcKaOzD3FoDqbHegmATvPhVoWb68enMMU/lcfMJ0MAV4VYebR
-	 21KG0IHoAcnsiMXQ5riPcHp2oyha2PiYlIxmnjZa4q9pj3tE0CedkBdoGEDS4vOiFX
-	 p+nnsm6vFK5T3JYjEIKi98AYyXMxsh8x9tnNmSSeFHDpBBg1j+OulW5jbtKDvK0873
-	 DAjIbLI12+nbg==
-From: Andreas Hindborg <a.hindborg@kernel.org>
-To: Markus Probst <markus.probst@posteo.de>, Danilo Krummrich
- <dakr@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, Vlastimil Babka
- <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, Uladzislau
- Rezki <urezki@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng
- <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, =?utf-8?Q?Bj=C3=B6rn?=
- Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
- Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein
- <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, Onur
- =?utf-8?Q?=C3=96zkan?= <work@onurozkan.dev>, Lyude Paul <lyude@redhat.com>,
- Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>, Christian Brauner
- <brauner@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, Dave Ertman
- <david.m.ertman@intel.com>, Leon
- Romanovsky <leon@kernel.org>, Paul Moore <paul@paul-moore.com>, Serge
- Hallyn <sergeh@kernel.org>, David Airlie <airlied@gmail.com>, Simona
- Vetter <simona@ffwll.ch>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan
- Kara <jack@suse.cz>, Igor Korotin <igor.korotin@linux.dev>, Viresh Kumar
- <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>, Stephen Boyd
- <sboyd@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Krzysztof
- =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Pavel Tikhomirov
- <ptikhomirov@virtuozzo.com>, Michal Wilczynski <m.wilczynski@samsung.com>,
- Ira Weiny <iweiny@kernel.org>, Matthew Brost <matthew.brost@intel.com>,
- Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, Johan
- Hovold
- <johan@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>, Christian
- =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>, Dave Jiang
- <dave.jiang@intel.com>, Jason
- Gunthorpe <jgg@ziepe.ca>, Saeed Mahameed <saeedm@nvidia.com>, Zhi Wang
- <zhiw@nvidia.com>, Jonathan Cameron <jic23@kernel.org>
-Cc: Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- driver-core@lists.linux.dev, linux-block@vger.kernel.org,
- linux-security-module@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-fsdevel@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-pci@vger.kernel.org, linux-pwm@vger.kernel.org,
- linux-usb@vger.kernel.org, linux-media@vger.kernel.org,
- linaro-mm-sig@lists.linaro.org, linux-serial@vger.kernel.org, Oliver
- Mangold <oliver.mangold@pm.me>, Viresh Kumar <viresh.kumar@linaro.org>, Uwe
- =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-Subject: Re: [PATCH v22 4/5] rust: rename `AlwaysRefCounted` to `RefCounted`
-In-Reply-To: <e4c77581b1c09f8e0c8be570283f653a2a7e2147.camel@posteo.de>
-References: <20261116-unique-ref-v22-0-12029383206d@kernel.org>
- <20261116-unique-ref-v22-4-12029383206d@kernel.org>
- <e4c77581b1c09f8e0c8be570283f653a2a7e2147.camel@posteo.de>
-Date: Wed, 09 Dec 2026 14:21:23 +0100
-Message-ID: <87tskm4mjw.fsf@t14s.mail-host-address-is-not-set>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SMcbvUEr;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fAVC2DeI
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASRW72324725
+	for <linux-pm@vger.kernel.org>; Wed, 9 Dec 2026 13:25:43 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=7AE/hwX9Rpjwsm6l8TCr+ZEGFFx0SRSuaak
+	0OU2rTdM=; b=SMcbvUErDAc37/QA/2RKIup7brQP2EtyQhNIHJXlE4euZ7iZ+68
+	X7d4gay1a4TzNiDwGZDsMVLD/sE6xMKlnZcrtc5Aa2EmRE7BpdyVyV8IGNMZbHK2
+	THZFIsQDLIjYIKH4T4cTfh+0lahwp5CULk/JPqVSaIynqPVYFNpS5wJrGZOo3WZ0
+	uBimwJMpyYtLu9MfOpoItBwfaMtW0ziF7DJDMUbLMNuL4UnXV1AHIG2QiOWnPjpc
+	tQWfItJnR3n/69kOewBtk0eUKQdu938EkECKYPBWL4bcQbX85+2zE/BS47SXpb4b
+	v+k+rGbMKOnPLXfDc1DPA8Pb/kGx15rHiYA==
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf2amhf45-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-pm@vger.kernel.org>; Wed, 09 Dec 2026 13:25:43 +0000 (GMT)
+Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-921286add9fso19421126d6.3
+        for <linux-pm@vger.kernel.org>; Wed, 09 Dec 2026 05:25:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796822742; x=1797427542; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7AE/hwX9Rpjwsm6l8TCr+ZEGFFx0SRSuaak0OU2rTdM=;
+        b=fAVC2DeICO1oYxdXWuesfx2nZ7ydtawTHVhkXXOu3nB4THWoDMvOtdvAM5d3HLzDJq
+         AoRzBMoH8n0m0OZnd0aRCBf4wFY1P9U+zz9sj4VI4whtniS6OsPNBibwm0uB7NrKx86B
+         8pKnVDrQ1mSecIjbIYyqhmUam08fCKclt6oyFQMVGVmzc/DLnpn0vsldIVG69i0UobFC
+         P3bgwUz1kYgTQzZDUkFlwsES6nX66XT6ebkA+sTRh2gM3PRm0jF9zwQ8patnK25GKUyZ
+         ByTlOjWoIGnsF3ev8qaYQl+J1d8xmZfmd3lQs90sp/NkmW1da818Ca0C/p3tG3Xt+aV+
+         FlaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796822742; x=1797427542;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7AE/hwX9Rpjwsm6l8TCr+ZEGFFx0SRSuaak0OU2rTdM=;
+        b=aXxuD/CSJJ/D87oevnosDhNp3JkXB00IMkMpOlJCSHgiRGAoitxxObasgGNMEvMRwp
+         qsWOkXOcPQCAtVPaagCaIYjNs9C7JO8DfLeBtLsN1nWLvIfIV9eSaCb6spct4vuad6ey
+         GMrbgNSS3eg2K/ddTAilUWmZ8Xs5ItMcoyi5WhH4Uss+0jL4EYik4UK5eYyFhgpHs0Er
+         EboHSyDNUrUoYnvg2ip0cVGViXBsMaRoqDXaI9t6ZirRFMA2ap2Z6iLaWcG4hQ0TaUxT
+         h9ZRNLo7S5DXSx1cEBoD8xr8CnEVZjm3nQfBracyyQToENG5ZkjzsOK1HTdMKG8n2zRz
+         6wjA==
+X-Forwarded-Encrypted: i=1; AL+hErF2XRpjtqa5zmAwEWYG7LwduDet51drk5+60yx1P/UWWQGf9kk6M03FlwaJ3gFiVKY31mqbys41qg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8HfemYBeblpUg04lOIO2D821H/dtpKRW/1wpjSvnIUUSkDj1Yj
+	DyZBFwq/n+tE43vA9z1p5YOVxPy1AJnYlcELRdxhffy5/pTMxkdSQFgsf9uipgyXVohEyt6EFH+
+	obT2vwuHSw4au2VQpqoUynaS2K+yhgQzpuSOKrU1PYRl3/nwJpbMKHQ55y/FH+Q==
+X-Gm-Gg: AZFdTZcWzkPlveOgPcrsAWOTOkO5ATjCelrFiXj+3DlalrtjMb9zS5YYlVa21RUWC5p
+	C54NsCiWrPQAvQag2E2lLgk4J4J1kPHTDBWyFrSU/ulYRyzqQx8siC0P2FeyLmYocEyYYbZbsA9
+	hfBi1ZZw9Rig3CBkteJFYrek8TsvGq40jCtGSpsJVvqVtwuQOWcuzg5uO+yvYSU+hs5CZUpgDdO
+	KUtn8iNwAnPbsHb/VC0TEWnCDdtSmQsPX22HT1NPaLHLGnCrCXx0LjWNhULtalEA3bdagHsUZ17
+	TcrPbRujQJ9tqwGMy6sjpKDEhZxKJI50rbIMcIIbaexgh5O4Yp43AfnoHdT2au8Wm+UbUnehO5R
+	SsN/dNkmpONKUhGtXwB36JArhBA6aacE4Kft7pICYhTOZ3PYwhJvAlSais9E9izO8kVyCHryHJC
+	vMV/Trdkr59mhGAEdPsU9eGaduQGTseRk=
+X-Received: by 2002:a05:622a:258d:b0:535:84e7:59c9 with SMTP id d75a77b69052e-55e7d6dc859mr32860891cf.0.1796822742184;
+        Wed, 09 Dec 2026 05:25:42 -0800 (PST)
+X-Received: by 2002:a05:622a:258d:b0:535:84e7:59c9 with SMTP id d75a77b69052e-55e7d6dc859mr32860631cf.0.1796822741698;
+        Wed, 09 Dec 2026 05:25:41 -0800 (PST)
+Received: from uffe-tuxpro14.. (h-178-174-189-39.A498.priv.bahnhof.se. [178.174.189.39])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be66630454sm678873a12.7.2026.12.09.05.25.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 05:25:40 -0800 (PST)
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+To: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+        Saravana Kannan <saravanak@kernel.org>,
+        "Rafael J . Wysocki" <rafael@kernel.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        driver-core@lists.linux.dev
+Cc: Geert Uytterhoeven <geert@kernel.org>, Brian Masney <bmasney@redhat.com>,
+        Ulf Hansson <ulf.hansson@oss.qualcomm.com>, linux-pm@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] driver core: Fix a couple of bugs for sync_state
+Date: Wed,  9 Dec 2026 14:25:23 +0100
+Message-ID: <20261209132530.168320-1-ulf.hansson@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -96,69 +122,50 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: 1B8suifFZTMfWlEWQTFF4rwOQ2Ei-ZB8
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfX0DOyMUckXuJu
+ rqxZGTOaisXXPNFc/sI8bPeGli7XmY4+J2j/XmavCZeKtD4UpkUM9WCE6zUbip5AlG07FFQo6ww
+ 3bPV8mtLeXSaQm9ryg3ZUXFcYBpjG6PYSaSOJVvB9Ycu2iGTMyhxzLEUlm0aaUe4ZaTNrB6oOJq
+ IELu7ymoObxcKOD1UMo4umBqZAw+VeemHFKkAUvkqD2lfGURRWwkacJmJNq9jV/oGAyzh/smmC/
+ Yg/ISFOg6WpxobAVR8A2EsM1cZeb8iuw0GB9//f6vh5D142KsovDpC+4Scsh6aBgkVQ2AUsy3D4
+ 4ncwNzdPVLRdkSmjM1DbC331cEyUKtaxA2asulDI+cI/+FK5wl8Wua5bhM/3sr66TDFbUZiizkM
+ B+BB2a33Jfajg/1tMkUh8ep9NGQ7yidT9r7JmYqe/+liowzRvMjcdktqYgwmisDx9VKLnkU8ZQY
+ zUWTtGIKSVQ95i8/ODQ==
+X-Authority-Analysis: v=2.4 cv=QYTzLcbv c=1 sm=1 tr=0 ts=6b1956d7 cx=c_pps
+ a=wEM5vcRIz55oU/E2lInRtA==:117 a=h7aNHqOhPKB91FvYUefsSA==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=ewWVJuhxEyt0jBo2YUoA:9
+ a=OIgjcC2v60KrkQgK7BGD:22
+X-Proofpoint-GUID: 1B8suifFZTMfWlEWQTFF4rwOQ2Ei-ZB8
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfXxRA7iT86At+a
+ CXbkp5C/NlAUlb5VuWR2I8TMcggnQNPeG2HhpHWpJ95GVsUFy1ZMUuXeWgTuOemRdO4ZPQz/WuT
+ t6mXiFygMOATTNvsG+hrK3v2mjhAUqE=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 impostorscore=0 spamscore=0 clxscore=1015
+ priorityscore=1501 bulkscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090050
 
-Markus Probst <markus.probst@posteo.de> writes:
+While working on fine grained sync_state support for genpd I stumbled over a
+couple of related problems around how the driver core manages the devices and
+the corresponding lists for sync_state. This series addresses there problems.
 
-> On Mon, 2026-11-16 at 15:21 +0100, Andreas Hindborg wrote:
->> From: Oliver Mangold <oliver.mangold@pm.me>
->>=20
->> There are types where it may both be reference counted in some cases and
->> owned in others. For such types, obtaining an `ARef<T>` from a `&T` may =
-be
->> unsound, as it allows creation of an `ARef<T>` from a `&Owned<T>`.
->>=20
->> Therefore, we split `AlwaysRefCounted` into `RefCounted` (which `ARef<T>`
->> would require) and a marker trait to indicate that the `&T` -> `ARef<T>`
->> conversion is sound for the type. A type that implements `Ownable` may
->> only implement the marker trait if it allows an `ARef<T>` to exist
->> together with an `Owned<T>`.
->>=20
->> - Rename `AlwaysRefCounted` to `RefCounted`.
->> - Add a new unsafe trait `AlwaysRefCounted`.
->> - Implement the new trait `AlwaysRefCounted` for the newly renamed
->>   `RefCounted` implementations. This leaves functionality of existing
->>   implementers of `AlwaysRefCounted` intact.
->>=20
->> Suggested-by: Alice Ryhl <aliceryhl@google.com>
->> Signed-off-by: Oliver Mangold <oliver.mangold@pm.me>
->> [ Andreas: Updated commit message, rebased on v7.4-rc2, converted new
->>   implementers, relaxed the `ForeignOwnable` bound for `ARef<T>`, updated
->>   safety comments. ]
->> Acked-by: Igor Korotin <igor.korotin.linux@gmail.com>
->> Acked-by: Danilo Krummrich <dakr@kernel.org>
->> Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
->> Co-developed-by: Andreas Hindborg <a.hindborg@kernel.org>
->> Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
->> Acked-by: Uwe Kleine-K=C3=B6nig <ukleinek@kernel.org> # for pwm.rs
->
-> I haven't unterstood yet what use case this has, so I am trusting the
-> other ACKs here. Maybe a precise example would help?
+More details are available in the commit messages.
 
-There are types that may be both reference counted in some cases and
-owned in others. For such types, obtaining an `ARef<T>` from a `&T` may
-be unsound, as it allows creation of an `ARef<T>` from a `&Owned<T>`.
-
-For instance, in block we want to have both `Owned<Request<_>>` and
-`ARef<Request<_>>`. The `Owned<_>` variant represents unique ownership
-in this case, so it should not co-exist with the `ARef<_>` kind.
-
-Before applying this patch, it is always possible to obtain an `ARef<T>`
-when holding `&T`. As `Owned<T>` derefs to `&T`, without this change it
-would be possible to obtain an `ARef<Request<_>>` while holding an
-`Owned<Request<_>>` via the deref on the latter.
-
-So we split up the trait to allow types that opt in on the `&Foo` ->
-`ARef<Foo>` conversion, and types that do not. To do this, we rename
-`AlwaysRefCounted` to `RefCounted` and add a new trait
-`AlwaysRefCounted`. We then keep `impl<T: AlwaysRefCounted> From<&T> for
-ARef<T>` for the new trait so that only types that implement both the
-traits get the conversion.
-
-Does that make sense?
-
-Best regards,
-Andreas Hindborg
+Kind regards
+Ulf Hansson
 
 
+Ulf Hansson (2):
+  driver core: Fix race between sync_list flush and driver cleanup
+  driver core: Fix use-after-free for devs in the deferred_sync list
+
+ drivers/base/core.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+-- 
+2.43.0
