@@ -1,104 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796823802;
-	b=G/z/znTISWlgsxRO4dtL/32laJAdnWVkEufkjYPW+1gDOHzqQZOfabWSU80vMjTV5NHU
-	 bnIsSndFhFRX8rBDXZe1zmo5mugF1damFsHHT+eau7xCJpl+5joubWAu5o8CKFIRUxSHm
-	 fQEyk/2bFgfg6hn8rLy0cHAfNdPfo+HUU3DGZxjMJvNByQtdB4zhTvaG7/6Hxvi4/luXs
-	 jTCPdv/1Chg8WjLs6fimAfcZ2Z23i0SYijoR9H68ej1dGqeyIY011fq2f4x6y+WQJ+ca1
-	 Kbeo4ArA9jWE8X/pCfCxs4lRUmmSA/bMOn3K5Q/KlmDqRM3ZrB2Pq2Xr2radTOQQtlg==
+	t=1796825712;
+	b=WNofNAPB7frrW1a75CeMKh1hCbAUDcNjI8uZFKpzf45pr2GvGqXQcxI8C2z4n/gcjoiQ
+	 FlI40MFvtkKDC2qRJU6iw2iuJqAvFlhB8l5UYhRdk7oGEc8+srJugytx2ArlIJzTI206J
+	 dBBu2fhXkhCLrEabIRobj4a2s0ulB2iaKqIuIPtlDQqOoThcDES6syvn684kbjzGKqSyv
+	 QxTW6Ydf9Y2jWqN+WXTFImJ842+0gok/8gOmZdj8OfQiqnsKUtiT09w1YT2LG80WM2PKJ
+	 J+afREWWVfmhW8QLQnMM2kTRjApaDCSsypXnmGE9KMy3WflsZtyDQqNukW2kft0g28A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796823802;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825712;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=atNmt3CBEFmzkUldXes7gCukY9bLHXTjO4GcIhDdQpg=;
-	b=wTt+YBRhXAi2AIUC+Q7YvH8ufVF/ceJL+QkOEgyI2Ncs7RDlvubYRT8GIFxWV7jSivPS
-	 Ge1vPI9oOrbs7NyaLiWtDYtpogksIHNRbbWBzYSqF/RDb3wj51gRRhutDNjg6bb3DHtTQ
-	 IMLJPOc+AWq41uiJ0E7RQ4e3StPIujgu2LNJEnEzRJK+Q3itLlNI9cjf7/uO9fUtHI1EP
-	 n3TVSyKcTdnRbBHOqpOG2eLOeFFD01qgyPpW+MgEtRCLXo3xYWpnR/hoirrjuJltKpX8f
-	 +V80AVyzgB7B9t0BYN3Aail33l66jk3Vn9bcfyXhVZiH3JIc47W8/nmBM5ypc9iekkw==
+	bh=6YjseDbzEGWZuFGnhrEXL305gK3yscjt6vbMNdsWvOI=;
+	b=GrMRghQ+NYFJUv6UJ8i16eIEIBJnbVQRCBMUSHBZB6My/jCDmsq5O5XcbABPlq2tLXte
+	 UT13SmQWeDJDi05c9g93Oj8kLXAPClzPgryxSitSg9VfA+SvVmRfjHxkbRKcQ/yHxWlsi
+	 pfJoQtRnHRaamRJYYphiktxblKNBKy6Atuv8/AofU6ayAvmKsky1i/2WWYHABImjQwYBr
+	 BRor73wuCq9rJL7Q4nyWIC/fIwcJBre6XZ8iG/jCFCMma41pKw1iZj16GY+W9w1uGxJOB
+	 GJ9XSN3e6u0+Hue63YhtOLdy4hamTiLfaY//hvZWz510D2eQS4wjEDAALz0aflqoLVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mSZjo9oe;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PoDaj05d;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C19E6606A330
-	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 13:43:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C19E6606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 960D4606A682
+	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 14:15:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 960D4606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mSZjo9oe
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8c700d6cc0bso1134181b3a.1
-        for <linux-pm@vger.kernel.org>; Wed, 09 Dec 2026 05:43:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PoDaj05d
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8e0efd1bd5aso560884b3a.3
+        for <linux-pm@vger.kernel.org>; Wed, 09 Dec 2026 06:15:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796823801; x=1797428601; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796825711; x=1797430511; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=atNmt3CBEFmzkUldXes7gCukY9bLHXTjO4GcIhDdQpg=;
-        b=mSZjo9oeDMiGar3T1RQqPM0e1KPmpG3eSedSoecwxuA8lo39goeQjeSymMpU7FyxWW
-         H0lolychMA8ivlYDhd7qjRa+OsRluTBsPu+9cBqbDjOOebjr9VRZa2kYnTFIixWXdNRF
-         yK0iZWp+lCPU6/eqMiGOYK2VsSEF9F3Gx4ITU/vrsrHDC8y6TiolJFeh+1vlQScTv+0Q
-         ZRbKdy7VWgnB+MV9q9HR2Lmt6c/kq3wspnV2XGr1BSlS8Pi09spwN2PfcmOv64OrydsS
-         o6LAk3m0i9KaJd+FWrazqC7u/SkmL7wnJrnmIWV9JlsooDQLCXQa7GGw4eSgKnjkWPDz
-         46mA==
+        bh=6YjseDbzEGWZuFGnhrEXL305gK3yscjt6vbMNdsWvOI=;
+        b=PoDaj05d83HtoF5oJXLybY05A6zvLkVGXYL1PF4VbS8kiDkamKMKTTpeys82A/CMoV
+         nZU2not/SAZ/E8dJ+2pr2wDfgKQD93YRfjezlj/8WWLHplxm20A4lk/vtqesbTQeNEi/
+         QE+51i+WvdJuRlzYM9U3uLHK8BSNEdvHpfasygfz/qOqLv0NzT3N7re3IFVgZ5sqzrrj
+         AP9loW6X6cUqaGIwYGyfJW3k7lgd938tcbB+bIM1vHQ/JWAAHf6YfeerKYAMVv7l1ZaW
+         rL7efhIS5tV552PcGh/f2IDikhN0aSBULI16cef1OVr/A2JXAcSkt1XIuD6aphq+JHOB
+         KNmQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796823801; x=1797428601;
+        d=1e100.net; s=20260707; t=1796825711; x=1797430511;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=atNmt3CBEFmzkUldXes7gCukY9bLHXTjO4GcIhDdQpg=;
-        b=vMpZJGV2mh5M4+TCwCQEi23Fo7V6Gs+YgfsAUn4pz9ML3B+c9WAHEb+jaRIWybgrUL
-         +3ZkfJAKXaX2cgKn8XdcQv0+mu61W4B/puuFiBtLR2GLhGB2zaBcG0KxIIhQnIpE8qhk
-         7flqzoG7mKYtQ52dtM0gMugydMqFhlxiJz9GI+t7yQ+Er/sAml3wDkEBwMfHRwatMBn6
-         kjSfUvZ9MN90/8DM8To7+kFbs8AaBNzNjneBSACazMjbCUfiazXzD9VZhnQskrfvrYTZ
-         Dlja9Ga/vg3oacsSCMzSV13upsVSWmXaJSlOM401onUN+5FfifPuBJgdbcjPf4dzZIEk
-         Mckw==
-X-Forwarded-Encrypted: i=1; AL+hErHCYRxo+KSRum1iHpNuGKY/XPcMG0i6ecvqWHKAB5sJ+OE6A6PpkfKWb0cSaxMcSfLsVm3MjbLAyg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF7Epr5zbwnyYjamFnrnXFS6bkqWluwqSeVGX8B+aLjr2pKbPim
-	R5LmQX8a12xc6bKz/+g3pLCDJetGZvbm7iAX828E599CEcTKgfG+Hz1txYABgj2q
-X-Gm-Gg: AZFdTZekXKDlAZy1mzxQVy3VkxdYXHlMaKL2QqI2EyCA5YdYafssz0M6rwdu/RhfIOw
-	iBBypFeRHsWqC+5hTLtk00xrkLalNbJx4viQ8osxdi5NF5nZY2/QHzqeJ6Ak0uBRbXQ84TrI0JU
-	NwwTHOgY+GHYKWd27GT6SdBe3VNBt2CKPBMiKAxuQblcxCdcJ5Fw2mbwnyBA4x5npn+gfKkRjMR
-	MM2W8R6JNVo+eENqkm0jXuo09hzOZyz8pRqG1a0y+st6cFzU2gnlqMAsgkWBEsqk+Pbv0RDKaoJ
-	M5DGlIiJU3LoJYnhZPurFQE8f9IvnyaibdezHz/EjTOQMH+Hr9R/qn0Z9EFCqjIF9ZUu+lNQ6WX
-	A9gWpWKQuaJiNSdUAVI/PZLrvH1uTOuuYjQXmtSawde671ECM5NbovQhRnH64H+m5ohWiEqI0S3
-	MmGQQT8l83oY+xD+WXufact7ofdielL3HIjpXMOKAepDT3Md3sn1xvAsgYSl1VOHVGoAfurZEWj
-	fwQLDnhjcN6byDj5BmQq2INF+RcmKb0KTVCHISGN529RgJcZ3xy5An6jrw0lVAAeZLBW1EIbUUM
-	wXMtcDh+jIXbq2PazVpqruRrRyJ5Kyk+M2wcFnPFASwEetnVqWFvA0trYjRVw2iGDiCT3KgucNF
-	bMo2msJqacBQVi1QdypKH1D11QoNd3cAfJUy5r+SrBNk=
-X-Received: by 2002:a17:90b:52d0:b0:3b7:e593:e076 with SMTP id 98e67ed59e1d1-3b86f319842mr2232573a91.9.1796823801016;
-        Wed, 09 Dec 2026 05:43:21 -0800 (PST)
+        bh=6YjseDbzEGWZuFGnhrEXL305gK3yscjt6vbMNdsWvOI=;
+        b=1XkNdffaCB24ytK3sDv8qXYiIgcJtcqLPzHwBja4hbOHlTni7tNlPvQ9P2kldndRlO
+         hZiNSiCXInVWdSuqAcn++RiV7pGe/zVfdyp80Hkg11kfkQfVGBWRkX3LjjsW3gFyh6Ao
+         Bh/wDQpq/ZH7BXheWGb+9Vvzbt0yMlicK1H0cYy3fgno+v6AbCCLH6PeA0WMdm/YJLJh
+         j6yv508o+fIUl9VdY1Zh/1Kx1HCAJxwp1usFwwcGJpb8mwEJvQ8QpWj6JOVFObRhmcqR
+         f7gRdJSg5bO1mtysdFkZ7l1ZECAFAPAyY2o8WOAqnENDAJ++EbDQKi/iHJyLTlK1O0UN
+         cbZg==
+X-Forwarded-Encrypted: i=1; AL+hErGry9ly8GUHR2kDKW7MaRNHP400t6PcsTdT5rk9uHG6WiaIbqNjX/QcSeAX2KJ6LAaUiY0GewSpcg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFG3S6sQm1Y5nAYN1jclEqjl5RiBX+mjVKBZdpi1u328nsmsnEZ
+	V5Qmqh/yQdBmnVF2MgxnHk4RgDxjtnUdlMhtMB8Gv+t++7F+kdpMih/a
+X-Gm-Gg: AZFdTZfDD18Smcwnlfb4g3P1kYnnGlWLl2gOx29QlUcnmXg8phWwTN7u0lKjra9ohub
+	52CBtJmydPXlqB0onciQ3U1CDBZrbJm2ZyMmX6ynlRPrQ02jwZGS+na16CmbMftfAOvDS/0atY/
+	D3Kdi592kcaAkp9JmPmBtT9iqK7hOu/D39hssc3KGB1MTSp6/YcUHo5prCKQ7k4HgZZ5v0lEbBX
+	oGIu9Dz7X9P4D1vT2l3JA6u6IxhaL2PY0GXRkb7G+3fIEyHqPGYWLBqTpRwjkCvjv+zlTMKOgoj
+	eKRDHepVfJ9Gtnpl5xF4Dy3bRgtnSUg8OSMqsO7ONcZDuFCUrLNpV6OR6o4gyp+28VlZxkPN41J
+	PnxG9G6nImj26zRP5C7hJroUjlgv6BnFtEKAsbyCABsDOFr5RDel7y/kRnL60q8UCWH43UypUo+
+	od+Z4a/GU/UaQiRaO1xt99tSdOcP5r+tPE7AbyBThwU66ZUlUifDnh1o/7/4zqgzlGomcZWKOe4
+	M6ugiKCJROxKvwU3qmaijh39zcR6unYNIPgBkC9AsHhrKZv9nUpp7TdNhWaleeW9TF9cUhoODn7
+	MkMGaD95lV34xkkA9bNLaBZbTmOIXwokI24JQdluQ/Mi+nl2ICAyGq2GXk40Z5kPYF+MBO4Tgit
+	qRJ28nNJ8pTaoguH5mTEMehlXadaHSdTAXqAcSa24CcI=
+X-Received: by 2002:a17:90b:4c0d:b0:3a4:b0a1:c7ed with SMTP id 98e67ed59e1d1-3b86f596c33mr3046269a91.13.1796825710805;
+        Wed, 09 Dec 2026 06:15:10 -0800 (PST)
 Received: from NV-9MNJ414.nvidia.com (2001-b011-2005-7932-5069-162a-9c7d-6588.dynamic-ip6.hinet.net. [2001:b011:2005:7932:5069:162a:9c7d:6588])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8846513efsm2252415a91.11.2026.12.09.05.43.17
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fc864949sm1799680b3a.50.2026.12.09.06.15.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 05:43:20 -0800 (PST)
+        Wed, 09 Dec 2026 06:15:10 -0800 (PST)
 From: Yiwei Lin <s921975628@gmail.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Frank Li <Frank.Li@nxp.com>,
-	linux-spi@vger.kernel.org,
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Yiwei Lin <s921975628@gmail.com>,
+	Han Xu <han.xu@nxp.com>,
+	Haibo Chen <haibo.chen@nxp.com>,
+	Yogesh Gaur <yogeshgaur.83@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	linux-pm@vger.kernel.org,
-	Heiko Stuebner <heiko@sntech.de>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org
-Subject: [PATCH 3/3] spi: Handle runtime PM resume failures in setup
-Date: Wed,  9 Dec 2026 21:42:49 +0800
-Message-Id: <20261209134249.28957-4-s921975628@gmail.com>
+	linux-spi@vger.kernel.org,
+	imx@lists.linux.dev
+Subject: Re: [PATCH] spi: nxp-fspi: Fix runtime PM usage counter leak in exec_op
+Date: Wed,  9 Dec 2026 22:15:02 +0800
+Message-Id: <20261209141502.31465-1-s921975628@gmail.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261209134249.28957-1-s921975628@gmail.com>
-References: <20261209134249.28957-1-s921975628@gmail.com>
+In-Reply-To: <axcKiLF-Cu8Sm3Aj@SMW015318>
+References: 
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -110,110 +106,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-These setup callbacks call pm_runtime_get_sync() without checking its
-result and go on to access controller registers. If the resume fails,
-the controller may be unclocked or unpowered, so the register accesses
-are unreliable and setup still reports success.
+On 2026/12/08 03:35, Frank Li wrote:
 
-Use pm_runtime_resume_and_get() and return the error instead, which
-also leaves the usage counter unchanged on failure.
+> On Tue, Dec 08, 2026 at 01:48:05AM +0800, Yiwei Lin wrote:
+> > On 2026/12/08 01:30, Frank Li wrote:
+> >
+> > > On Tue, Dec 08, 2026 at 01:20:03AM +0800, Yiwei Lin wrote:
+> > >
+> > > Subject:  replace pm_runtime_get_sync() with pm_runtime_resume_and_get()
+> > >
+> > > >
+> > > > pm_runtime_get_sync() increments the usage counter even when it fails,
+> > > > and the error path here does not drop it. Use pm_runtime_resume_and_get()
+> > > > instead, which leaves the counter unchanged on failure.
+> > > >
+> > > > Signed-off-by: Yiwei Lin <s921975628@gmail.com>
+> > > > ---
+> > >
+> > > APIs pm_runtime_get_sync() should be removed after convert all. Can you
+> > > grep all for each subsystem to fix all instead fix one by one?
+> > >
+> >
+> > Hi Frank, for now, I have only addressed where `pm_runtime_get_sync()` was used
+> > without proper error handling(leaking the reference).
+> >
+> > While replacing all calls to `pm_runtime_get_sync()` with
+> > `pm_runtime_resume_and_get()` is a viable option, it would result in a many
+> > commits. Would you recommend applying these fixes on a subsystem-by-subsystem
+> > basis?
+>
+> One patch for one subsystem. at lease for one pattern.
+>
+> like this patch change.
+>
+> Some driver use
+>
+> if (pm_runtime_get_sync())
+> 	pm_runtime_put_noidle();
+>
+> Use another patch to simple codes with pm_runtime_resume_and_get().
+>
+> you may find other pattern, just group it and fix all.
+>
+> Frank
+>
 
-Signed-off-by: Yiwei Lin <s921975628@gmail.com>
----
- drivers/spi/spi-fsl-espi.c | 5 ++++-
- drivers/spi/spi-rockchip.c | 5 ++++-
- drivers/spi/spi-rspi.c     | 5 ++++-
- drivers/spi/spi-s3c64xx.c  | 5 ++++-
- 4 files changed, 16 insertions(+), 4 deletions(-)
+This patch is now patch 1 of the spi series, please ignore this one:
+https://lore.kernel.org/all/20261209134249.28957-1-s921975628@gmail.com/
 
-diff --git a/drivers/spi/spi-fsl-espi.c b/drivers/spi/spi-fsl-espi.c
-index 4ac8f9b067835..568c9ceb853f5 100644
---- a/drivers/spi/spi-fsl-espi.c
-+++ b/drivers/spi/spi-fsl-espi.c
-@@ -479,6 +479,7 @@ static int fsl_espi_setup(struct spi_device *spi)
- {
- 	struct fsl_espi *espi;
- 	u32 loop_mode;
-+	int ret;
- 	struct fsl_espi_cs *cs = spi_get_ctldata(spi);
- 
- 	if (!cs) {
-@@ -490,7 +491,9 @@ static int fsl_espi_setup(struct spi_device *spi)
- 
- 	espi = spi_controller_get_devdata(spi->controller);
- 
--	pm_runtime_get_sync(espi->dev);
-+	ret = pm_runtime_resume_and_get(espi->dev);
-+	if (ret < 0)
-+		return ret;
- 
- 	cs->hw_mode = fsl_espi_read_reg(espi, ESPI_SPMODEx(spi_get_chipselect(spi, 0)));
- 	/* mask out bits we are going to set */
-diff --git a/drivers/spi/spi-rockchip.c b/drivers/spi/spi-rockchip.c
-index 2cd2af3eb28fb..cfba4d712361b 100644
---- a/drivers/spi/spi-rockchip.c
-+++ b/drivers/spi/spi-rockchip.c
-@@ -809,13 +809,16 @@ static int rockchip_spi_setup(struct spi_device *spi)
- {
- 	struct rockchip_spi *rs = spi_controller_get_devdata(spi->controller);
- 	u32 cr0;
-+	int ret;
- 
- 	if (!spi_get_csgpiod(spi, 0) && (spi->mode & SPI_CS_HIGH) && !rs->cs_high_supported) {
- 		dev_warn(&spi->dev, "setup: non GPIO CS can't be active-high\n");
- 		return -EINVAL;
- 	}
- 
--	pm_runtime_get_sync(rs->dev);
-+	ret = pm_runtime_resume_and_get(rs->dev);
-+	if (ret < 0)
-+		return ret;
- 
- 	cr0 = readl_relaxed(rs->regs + ROCKCHIP_SPI_CTRLR0);
- 
-diff --git a/drivers/spi/spi-rspi.c b/drivers/spi/spi-rspi.c
-index a1e5fae8563fd..a11170ca0c46a 100644
---- a/drivers/spi/spi-rspi.c
-+++ b/drivers/spi/spi-rspi.c
-@@ -945,11 +945,14 @@ static int rspi_setup(struct spi_device *spi)
- {
- 	struct rspi_data *rspi = spi_controller_get_devdata(spi->controller);
- 	u8 sslp;
-+	int ret;
- 
- 	if (spi_get_csgpiod(spi, 0))
- 		return 0;
- 
--	pm_runtime_get_sync(&rspi->pdev->dev);
-+	ret = pm_runtime_resume_and_get(&rspi->pdev->dev);
-+	if (ret < 0)
-+		return ret;
- 	spin_lock_irq(&rspi->lock);
- 
- 	sslp = rspi_read8(rspi, RSPI_SSLP);
-diff --git a/drivers/spi/spi-s3c64xx.c b/drivers/spi/spi-s3c64xx.c
-index 46501ace39c3a..5946fa84a882d 100644
---- a/drivers/spi/spi-s3c64xx.c
-+++ b/drivers/spi/spi-s3c64xx.c
-@@ -1004,7 +1004,9 @@ static int s3c64xx_spi_setup(struct spi_device *spi)
- 	if (!spi_get_ctldata(spi))
- 		spi_set_ctldata(spi, cs);
- 
--	pm_runtime_get_sync(&sdd->pdev->dev);
-+	err = pm_runtime_resume_and_get(&sdd->pdev->dev);
-+	if (err < 0)
-+		goto free_cs;
- 
- 	div = sdd->port_conf->clk_div;
- 
-@@ -1054,6 +1056,7 @@ static int s3c64xx_spi_setup(struct spi_device *spi)
- 	/* setup() returns with device de-selected */
- 	s3c64xx_spi_set_cs(spi, false);
- 
-+free_cs:
- 	spi_set_ctldata(spi, NULL);
- 
- 	/* This was dynamically allocated on the DT path */
--- 
-2.34.1
+I didn't convert all pm_runtime_get_sync() callers. Some ignore the
+return value and put unconditionally later, so pm_runtime_get_sync() is
+what keeps the usage counter balanced there. I only converted the ones
+I think are worth changing.
 
+> > If you prefer this approach, I can follow up with the corresponding changes.
+> >
+> > > Frank
+> > >
+> > > > Found with a Coccinelle script that checks runtime PM get/put balance on
+> > > > error paths. The patch was prepared with the help of an AI coding
+> > > > assistant (Claude).
+> > > >
+> > > >  drivers/spi/spi-nxp-fspi.c | 2 +-
+> > > >  1 file changed, 1 insertion(+), 1 deletion(-)
+> > > >
+> > > > diff --git a/drivers/spi/spi-nxp-fspi.c b/drivers/spi/spi-nxp-fspi.c
+> > > > index 66cb58f95fdb1..814b4feefc8e6 100644
+> > > > --- a/drivers/spi/spi-nxp-fspi.c
+> > > > +++ b/drivers/spi/spi-nxp-fspi.c
+> > > > @@ -1136,7 +1136,7 @@ static int nxp_fspi_exec_op(struct spi_mem *mem, const struct spi_mem_op *op)
+> > > >
+> > > >         guard(mutex)(&f->lock);
+> > > >
+> > > > -       err = pm_runtime_get_sync(f->dev);
+> > > > +       err = pm_runtime_resume_and_get(f->dev);
+> > > >         if (err < 0) {
+> > > >                 dev_err(f->dev, "Failed to enable clock %d\n", __LINE__);
+> > > >                 return err;
+> > > > --
+> > > > 2.34.1
+> > > >
+> > > >
