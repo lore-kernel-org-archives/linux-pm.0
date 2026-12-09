@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826694;
-	b=GEVkkyWupTijLnaOAE03tqHgve7A+wY8pTmZEYONwX/osM8MaDVoucpX4BvLua8+A1i0
-	 O7D+1yWKYArx7CVywJ4GlA9jCL/h9kbBlcqqvnJ8Yy0zv5WG+INqbSz2OMrPZm75VKHHS
-	 WAG1EjBHFvPN9MsV/R6weaBXMWrmr8nUou1hBYA7J1DPC7CFAS+5+ff5xakC4PyTh2bRy
-	 p/6rm4hVpJHw+kvyBImwICHFZAGfOuAhxpCbabztd5WayCUsnGwmeX4tD8VqpT+5Qt3vk
-	 jOEcz5kPeTYqrXWN8tEf+kz3E6RY/fzkyo6/o/HJCgigvPT9YUSC8gh2R2JHGU3IAIQ==
+	t=1796827056;
+	b=N4kq73LV7XoGAVR8nnG5Povoqo+VuA03VIid3Ery9bHgVNLJv5l5pPMml/RFaN9IMqGO
+	 8w9yAOhU/7zRyqHTjxV5GVAuK4IBmHQffNiiY8LjCOapCTJ7hYkVj+laCIijWr+NssBCD
+	 Rc/UJRTsF90CNs+eaM91AXPbmeYpmhT5PP8KMtwtJfKDabvKeyXjLiMhZnbi+FMbIflJ6
+	 VEy942XTq1Sz0EVAbFghXdR+Iw0Vz9vPAb7mzq1fqPakFnCaDx41lfnuG1l+QhRz0BMlz
+	 i8XLfXKE6nE13U8wz/jvzIg2u+ZqaWc1hVzUnNhwdeXAOjaBqr8hi08epbs8M6zWBeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826694;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=QLI1yRJeeSj+nbz/Q8VRJs2wrsXMm/bhDu96VNu+/Cg=;
-	b=KVcKIhVJm1Vi0/lyI+toEDkajLESz2LU78n9CuduncVqZPD6ON+rRogLPv86cXwJffQ7
-	 +qZ1RcC5nX1lbrANkvEY9Bi1GluheePR8BFnfAT4yvNkEO3Jx3cpiU9uYB4H1pGKfLP2C
-	 pLriNpCDoMBwyADsxVqVWRszQpZKv6t+1xNMkz7z7aEdJVKWXXeJbYjZ2bwMKH66X5XIU
-	 Ut0HyheDSHYeBUSei0IspuHj1MOsvvVmHgNMkAGOOQDR6d2+CKtoPimCwZ/asNPD2z20K
-	 M01MCCPqIpquLO+6iQcR+ziTpJiKBH1GIX7I6Y+dWWy7KIZMTOgC5Adbs27Kduy+l9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827056;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=UTPZSdddn8M3GVs/7fTq6uCSVbaOB9kVHIod/nsRoN4=;
+	b=IjOUqgLPne+9VPHEdsQ1asNomQBhdP+whIYe8l1UnwRLWbR9N3we8Vyg+pSMMilsFZ1t
+	 5AADo9db7tN5C8Y5ILTU5uwyD/SxsaMgAI0MgLEHExtvpAS8xrkGOR/37wfiWwPJEeZ+m
+	 8Drwm7JD4mpPLPNeb4otpN7P44zN9YCam1TAVB14CpsvXsM5NE7yTKl9tZVLZTQb8aj4M
+	 tPS9PSMcAo5XoucXPWNAm1THKM0FiT4mqioTORzI5X5iHPoGdQlAZzYxj4NAZjhmys6YR
+	 Oje4w/Yu2bh1QuKDqPrJmpBkJk+pz5N/DMuHrBdHs+noebhCflXY12MMdXMLEyZhnmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Iq0/mHav";
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=lkUXloJB;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4799606A31D;
-	Wed,  9 Dec 2026 14:31:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4799606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BD4E606A330
+	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 14:37:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BD4E606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Iq0/mHav
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=lkUXloJB
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-49412eb1474so722885f8f.3
+        for <linux-pm@vger.kernel.org>; Wed, 09 Dec 2026 06:37:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796826694; x=1828362694;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=QLI1yRJeeSj+nbz/Q8VRJs2wrsXMm/bhDu96VNu+/Cg=;
-  b=Iq0/mHavtVT/yOTbz9Ct/zMqBZNryELQK2QPFRzpVAfxR4tCktccPGnA
-   u2fIjHA/hU6bd0FdmZE3/LIvGTZlnC4+yHlLarwXkISNzHcaMjI1ATp41
-   JJXRC4N/jfYGYEW9gkLNgxR7/68IKsKqqdEbhmEsi9MWCHhTC2b9qU78j
-   hx8arLEZy5Q7UDYXJ1bS6zgBVFB3JlehGvqOToyMaCVjN79ckQW04oJ3q
-   B1zI+pf9Gia7LPGAfSPQYSuut1orZpAI2kfaoAw6rkRdg2fhTeKYYSWFX
-   aJiawUS1yZnGBWgYIvwH8rm/uVsMRLrBZeBdqGlX0H2vmbMXQ9oiIiuA9
-   Q==;
-X-CSE-ConnectionGUID: r93blG7oT5mbTsAez/ZgDg==
-X-CSE-MsgGUID: hVlJLe8FTj2yGjNqWjMQZw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5803840"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5803840"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 06:31:33 -0800
-X-CSE-ConnectionGUID: 92bS7GL8QByZH+7AbSPaEw==
-X-CSE-MsgGUID: XMP/LGp5Q+WGzmUvxlzrQA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15687998"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa006.fm.intel.com with ESMTP; 09 Dec 2026 06:31:30 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xbIhb-0000000033Z-2k2z;
-	Wed, 09 Dec 2026 14:31:27 +0000
-Date: Wed, 9 Dec 2026 22:30:53 +0800
-From: kernel test robot <lkp@intel.com>
-To: Joshua Crofts <crofts@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Pavel Machek <pavel@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Samuel Wu <wusamuel@google.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-pm@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org,
-	Joshua Crofts <crofts@kernel.org>
-Subject: Re: [PATCH v5 1/2] PM: runtime: add additional suspend/resume metrics
-Message-ID: <20261209222119.68VR2BeZ-lkp@intel.com>
-References: <20261207-pm-runtime-summary-v5-1-c95472bcb19f@kernel.org>
+        d=baylibre.com; s=google; t=1796827054; x=1797431854; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=UTPZSdddn8M3GVs/7fTq6uCSVbaOB9kVHIod/nsRoN4=;
+        b=lkUXloJBXXQ/6DhfHhJ0rh9vEXCKdWK5D87isOTyuEkv7jz17PXs08pYvSSxmGKtf6
+         UDtq/TgrSK5FDtk2P74a9X3n/TT0u9CG0pI2WrQXIbQyQOW1jNn86wEu2w2ZXT2vTsmM
+         jaPjZd+3af1QsxqFYNxnQUycFBp4i+BPvtSLAHPOXUczlfSLlCPZVIrivPgjuiSyxZBH
+         nQxVWfg8Le76irLGgKdeKRU6EzD+zEdX5MkL4hAC08jrFyXkJd0mjvZn20qag+VSnF9M
+         KBbgCekUxd5f7gasVbceVK/ALx19RjesKRQrj2p3lbhIpO7My9aI+Q705N0ufhCjpzmm
+         xMCg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796827054; x=1797431854;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UTPZSdddn8M3GVs/7fTq6uCSVbaOB9kVHIod/nsRoN4=;
+        b=r7XMRAIoy2c0xG60hbaYT05/VhaurGdfMAware+8+WRsv8yXsC//jXqws0fCtWZuQI
+         kWcfojZkqsHdxbI5nfs2vWhRzpfDRMdH3NH0Z7pMrwIxrn+I9qLXKL+XI84Nj6GnnQDL
+         ozbMQvj3Z3CEJJ9mmpUzblbWrUX/0e1Fhb73nGVN0FspCRN8OBOwkU2Gj8RD8U3tT0WS
+         Yus1xsuHRQZRU4y9KgB18lsU27BIahKX8Y3gp409ekNQNkyiv4YY3Q1+e8qA69J8h6yU
+         dd8DZsquvif2G5weguT8fq5MO8wIobGMgq32L7FzJGPay3KA10yjvDA/xOnpkMAYNbB0
+         7VmA==
+X-Forwarded-Encrypted: i=1; AL+hErGJSPa/GMKnCXYjOMUeOTSgCNLEtGR0Q2FlKtW5VxaVfw+Z2iPjLUhPvxVIVoVbvtSr1Q2Xxym7aw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFytcJnGBbZPFAGi8yLlB8bKlEula8KJPO81w97CJ//ZkePJ0YZ
+	h7gwyddtsIQKfWoJnlAquMoPBxcFPUu1eL5qvJej7SA23UFf9LLvR/lcMIh4lyNh9sI=
+X-Gm-Gg: AZFdTZfPRz+VoLXwXIiT/oh2VTZ/Vk+kZhBQ1kPrdAO735WazqVrrHELrbgc0KqUpcS
+	RdM7XbGE+e1fPYtFHX6kHxrtRLcmzuhhDGmGp4aq1Nis2qjJMz5uXos7m6/kKWtpBfnYFUO6seh
+	6MwvigULqlXA1xyrhCPD9tLa43dfgFPBvgGKNCuTe7rDQqs6yhDXvOZJHt1E5kT90SgZrtVHUcQ
+	JfFLIN03aNDx6NHYNblHHf4tlUr9UltYkQYn0f+0cgFTM6nN4oHjfvmgTJbAb4GZcKhgUjZ9JQJ
+	XQ0G2iqFKSXO0IFt8XlrRZovj73jAJrVGp5HT5qKQdzOKBFFTijzU2K/p25aOoPVl+iWO2YJiWh
+	KtMDqM4shcsws/bAk43c0U/1H5GvjGjd34q8j4IOmVKr0aH8l00WeT7zFdG58g2MmLEtZ4gANS2
+	MjBy5h8YrbeaRhFEo9lWBxHoXmQwrHFfwdaWQDuHj7ny8wQ/2S4FB/U31zkLNGo9F8vsbU1jtiw
+	CVzC8oA5b8nEHGre4EdLAmXZwugD5G4vXx5X1bBk5qzpPyWkpbOaw7LFSJWwT6ynaJs3jE1/xU2
+	KKaE3+MnfN87nCRmDUGtIQwawxoz5/U1rXclE9B+bIiVMCWp
+X-Received: by 2002:a5d:5c84:0:b0:4a7:b8ab:df86 with SMTP id ffacd0b85a97d-4e04c9b4bcfmr5061938f8f.38.1796827053694;
+        Wed, 09 Dec 2026 06:37:33 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a521b70sm7080997f8f.58.2026.12.09.06.37.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 06:37:33 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -88,118 +89,90 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207-pm-runtime-summary-v5-1-c95472bcb19f@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v6 0/7] Clk improvements
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: Daniel Almeida <daniel.almeida@collabora.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Viresh Kumar <viresh.kumar@linaro.org>, Alice Ryhl <aliceryhl@google.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Michal Wilczynski <m.wilczynski@samsung.com>, 
+ Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, 
+ Fu Wei <wefu@redhat.com>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Trevor Gross <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, linux-pm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-riscv@lists.infradead.org, linux-pwm@vger.kernel.org, 
+ linux-clk@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Maurice Hieronymus <mhi@mailbox.org>, Jerome Brunet <jbrunet@baylibre.com>
+In-Reply-To: <DNB8D5A0ZM53.2164PNQMVDKD2@kernel.org>
+References: <20261013-clk-type-state-v6-0-a5e9977b3509@collabora.com>
+ <DNB8D5A0ZM53.2164PNQMVDKD2@kernel.org>
+Date: Wed, 09 Dec 2026 15:37:32 +0100
+Message-Id: <179682705202.3916230.191731446262150517.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1847; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=/uK84nH/wBunmLFWMTCL296BRpwQ3gLPJS0xc3Hg39I=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmS6WsmMVx+orbztPjOpA3B1+81HzLZlLZr9ocmxlV6J
+ 3R/iwjd6ihlYRDjYpAVU2Sp4a4Wfyep9WXWdJ3bMHNYmUCGMHBxCsBEzk9lZNgkelbwU1TX5IO2
+ szabzIzxmLll6QG7iYZZX/fOD5+5WX8BI8NhyYhd1b85hE/NDuJvOLP8rcUtl4C1GxVu5v6apur
+ T95UZAA==
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-Hi Joshua,
+On 2026-12-03 17:15 +0100, Danilo Krummrich wrote:
+> On Tue Oct 13, 2026 at 7:07 PM CEST, Daniel Almeida wrote:
+> > This series contains a few improvements that simplify clock handling for
+> > drivers.
+> >
+> > Patch 1 converts clk.rs to the kernel-vertical style for imports.
+> >
+> > Patch 2 replaces OptionalClk with Clk::get_optional(). There is no struct
+> > optional_clk in C, and Clk already allows a NULL pointer.
+> >
+> > Patch 3 implements the same typestate pattern that has been used
+> > successfully for Regulators. This is needed because otherwise drivers
+> > will be responsible for unpreparing and disabling clocks themselves and
+> > ultimately handling the reference counts on their own. This is
+> > undesirable. The patch automatically encodes this information using the
+> > type system so that no misuse can occur.
+> >
+> > Patch 4 adds guards that prepare and/or enable a clock for the lifetime
+> > of the guard without consuming the Clk, so that a driver can keep a
+> > long-lived Clk<Prepared> and enable it for scoped sections.
+> >
+> > Patch 5 makes things more convenient by offering devres-managed APIs. This
+> > lets drivers set clock parameters once and forget about lifetime
+> > management.
+> >
+> > Patch 6 adds ExclusiveClk<T>, which holds rate exclusivity over a Clk<T>
+> > in any state until it is dropped.
+> >
+> > Patch 7 uses it in pwm-th1520 to lock the clock rate for the lifetime of
+> > the driver data.
+> 
+> Except for the devres one,
+> 
+> Acked-by: Danilo Krummrich <dakr@kernel.org>
+> 
+> Constraining the driver facing types with the Device<Bound> lifetime is fine for
+> me to address in a follow up series.
+> 
 
-kernel test robot noticed the following build warnings:
-
-[auto build test WARNING on d40cb8a12ed25789f39404c5f7968a65e98d89c3]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Joshua-Crofts/PM-runtime-add-additional-suspend-resume-metrics/20261207-093454
-base:   d40cb8a12ed25789f39404c5f7968a65e98d89c3
-patch link:    https://lore.kernel.org/r/20261207-pm-runtime-summary-v5-1-c95472bcb19f%40kernel.org
-patch subject: [PATCH v5 1/2] PM: runtime: add additional suspend/resume metrics
-config: arm-allyesconfig (https://download.01.org/0day-ci/archive/20261209/20261209222119.68VR2BeZ-lkp@intel.com/config)
-compiler: arm-linux-gnueabi-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261209/20261209222119.68VR2BeZ-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261209222119.68VR2BeZ-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
-   drivers/rtc/rtc-sunplus.c: In function 'sp_rtc_probe':
->> drivers/rtc/rtc-sunplus.c:304:1: warning: the frame size of 1312 bytes is larger than 1280 bytes [-Wframe-larger-than=]
-     304 | }
-         | ^
-
-
-vim +304 drivers/rtc/rtc-sunplus.c
-
-fad6cbe9b2b413 Vincent Shih   2021-12-03  228  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  229  static int sp_rtc_probe(struct platform_device *plat_dev)
-fad6cbe9b2b413 Vincent Shih   2021-12-03  230  {
-fad6cbe9b2b413 Vincent Shih   2021-12-03  231  	struct sunplus_rtc *sp_rtc;
-fad6cbe9b2b413 Vincent Shih   2021-12-03  232  	int ret;
-fad6cbe9b2b413 Vincent Shih   2021-12-03  233  
-4dd10fbbeb9c33 Kees Cook      2026-10-28  234  	sp_rtc = devm_kzalloc_obj(&plat_dev->dev, *sp_rtc);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  235  	if (!sp_rtc)
-fad6cbe9b2b413 Vincent Shih   2021-12-03  236  		return -ENOMEM;
-fad6cbe9b2b413 Vincent Shih   2021-12-03  237  
-916890539bc8a5 Ye Xingchen    2023-03-22  238  	sp_rtc->reg_base = devm_platform_ioremap_resource_byname(plat_dev, RTC_REG_NAME);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  239  	if (IS_ERR(sp_rtc->reg_base))
-5ceee540fdc7f1 Yang Yingliang 2022-01-06  240  		return dev_err_probe(&plat_dev->dev, PTR_ERR(sp_rtc->reg_base),
-fad6cbe9b2b413 Vincent Shih   2021-12-03  241  					    "%s devm_ioremap_resource fail\n", RTC_REG_NAME);
-08279468a294d8 Arnd Bergmann  2023-01-17  242  	dev_dbg(&plat_dev->dev, "res = %pR, reg_base = %p\n",
-08279468a294d8 Arnd Bergmann  2023-01-17  243  		sp_rtc->res, sp_rtc->reg_base);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  244  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  245  	sp_rtc->irq = platform_get_irq(plat_dev, 0);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  246  	if (sp_rtc->irq < 0)
-df9c16b5ccc8e4 Chen Jiahao    2023-08-02  247  		return sp_rtc->irq;
-fad6cbe9b2b413 Vincent Shih   2021-12-03  248  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  249  	ret = devm_request_irq(&plat_dev->dev, sp_rtc->irq, sp_rtc_irq_handler,
-fad6cbe9b2b413 Vincent Shih   2021-12-03  250  			       IRQF_TRIGGER_RISING, "rtc irq", plat_dev);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  251  	if (ret)
-fad6cbe9b2b413 Vincent Shih   2021-12-03  252  		return dev_err_probe(&plat_dev->dev, ret, "devm_request_irq failed:\n");
-fad6cbe9b2b413 Vincent Shih   2021-12-03  253  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  254  	sp_rtc->rtcclk = devm_clk_get(&plat_dev->dev, NULL);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  255  	if (IS_ERR(sp_rtc->rtcclk))
-fad6cbe9b2b413 Vincent Shih   2021-12-03  256  		return dev_err_probe(&plat_dev->dev, PTR_ERR(sp_rtc->rtcclk),
-fad6cbe9b2b413 Vincent Shih   2021-12-03  257  					    "devm_clk_get fail\n");
-fad6cbe9b2b413 Vincent Shih   2021-12-03  258  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  259  	sp_rtc->rstc = devm_reset_control_get_exclusive(&plat_dev->dev, NULL);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  260  	if (IS_ERR(sp_rtc->rstc))
-fad6cbe9b2b413 Vincent Shih   2021-12-03  261  		return dev_err_probe(&plat_dev->dev, PTR_ERR(sp_rtc->rstc),
-fad6cbe9b2b413 Vincent Shih   2021-12-03  262  					    "failed to retrieve reset controller\n");
-fad6cbe9b2b413 Vincent Shih   2021-12-03  263  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  264  	ret = clk_prepare_enable(sp_rtc->rtcclk);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  265  	if (ret)
-fad6cbe9b2b413 Vincent Shih   2021-12-03  266  		goto free_clk;
-fad6cbe9b2b413 Vincent Shih   2021-12-03  267  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  268  	ret = reset_control_deassert(sp_rtc->rstc);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  269  	if (ret)
-fad6cbe9b2b413 Vincent Shih   2021-12-03  270  		goto free_reset_assert;
-fad6cbe9b2b413 Vincent Shih   2021-12-03  271  
-8c28c4993f117e Wolfram Sang   2024-12-17  272  	device_init_wakeup(&plat_dev->dev, true);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  273  	dev_set_drvdata(&plat_dev->dev, sp_rtc);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  274  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  275  	sp_rtc->rtc = devm_rtc_allocate_device(&plat_dev->dev);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  276  	if (IS_ERR(sp_rtc->rtc)) {
-fad6cbe9b2b413 Vincent Shih   2021-12-03  277  		ret = PTR_ERR(sp_rtc->rtc);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  278  		goto free_reset_assert;
-fad6cbe9b2b413 Vincent Shih   2021-12-03  279  	}
-fad6cbe9b2b413 Vincent Shih   2021-12-03  280  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  281  	sp_rtc->rtc->range_max = U32_MAX;
-fad6cbe9b2b413 Vincent Shih   2021-12-03  282  	sp_rtc->rtc->range_min = 0;
-fad6cbe9b2b413 Vincent Shih   2021-12-03  283  	sp_rtc->rtc->ops = &sp_rtc_ops;
-fad6cbe9b2b413 Vincent Shih   2021-12-03  284  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  285  	ret = devm_rtc_register_device(sp_rtc->rtc);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  286  	if (ret)
-fad6cbe9b2b413 Vincent Shih   2021-12-03  287  		goto free_reset_assert;
-fad6cbe9b2b413 Vincent Shih   2021-12-03  288  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  289  	/* Setup trickle charger */
-fad6cbe9b2b413 Vincent Shih   2021-12-03  290  	if (plat_dev->dev.of_node)
-fad6cbe9b2b413 Vincent Shih   2021-12-03  291  		sp_rtc_set_trickle_charger(plat_dev->dev);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  292  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  293  	/* Keep RTC from system reset */
-fad6cbe9b2b413 Vincent Shih   2021-12-03  294  	writel(DIS_SYS_RST_RTC_MASK_BIT | DIS_SYS_RST_RTC, sp_rtc->reg_base + RTC_CTRL);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  295  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  296  	return 0;
-fad6cbe9b2b413 Vincent Shih   2021-12-03  297  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  298  free_reset_assert:
-fad6cbe9b2b413 Vincent Shih   2021-12-03  299  	reset_control_assert(sp_rtc->rstc);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  300  free_clk:
-fad6cbe9b2b413 Vincent Shih   2021-12-03  301  	clk_disable_unprepare(sp_rtc->rtcclk);
-fad6cbe9b2b413 Vincent Shih   2021-12-03  302  
-fad6cbe9b2b413 Vincent Shih   2021-12-03  303  	return ret;
-fad6cbe9b2b413 Vincent Shih   2021-12-03 @304  }
-fad6cbe9b2b413 Vincent Shih   2021-12-03  305  
+Daniel, would you mind resending without devres and pwm change please ?
+I'd prefer to apply the series as whole, with its cover letter.
+Thanks
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Jerome
+
