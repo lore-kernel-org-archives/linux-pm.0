@@ -1,55 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796815709;
-	b=zPs/SKqPLoBPUd7GG3Kp/krJi1ZNk5BfOJEXgtih2sNhT1SwFooxDzTqpfQRNp8GK7/h
-	 NK9Pw2AnDCGyGdYSZvcxilebYMvHK12NlefJHc2CScq0uerJFGlhii5VCJoT7gePgSpY/
-	 ZU7ugrY+x9v3f8cwGQMqJsCGhSWAtDORYLiRemmiU4r75VcwTEsHQ//8z/+cBDMuavuNL
-	 4+iN/3PHiSxBtNEy9xXg6PZC0TMtxqCl78f31xM9NO1F2zJ56HJHr+/3zWJMUL2/2Eoyg
-	 m9pjT95dlJwrzszSLEDPJzsrZzkE6VpII1GlJTwnbnRErUChJL4lsU8eVdVQztVe0Jw==
+	t=1796817200;
+	b=vw462hAuLlZ38iG2ukJPYZA1IOf4rXqvO+o+7Ek71u6nJTeMbepIW99FsE2LYjxI/rU6
+	 wsZLYItBt4zho79xXQ+eHxF+In2DNJzli1Vfj9QKuUwhIJlR0G3bxuxkFenMuNUHjmRSF
+	 KEbQl7o9y0gZfpcKGConJkGWyOl1trO+ad1TwohcFTWuj1QH8YYQs4YU/4np5zD5cPXHW
+	 MXel8HdEVhan8f4XAMXCxDWMoa0UNwhSBUgtAKZv2wSaw8FfutWrVRKxaRfN1sE9G9v56
+	 Y8uaC4FRvOD9+RPmP7py3QMICfy9QXRxwO1raUR719BUpmtFfGATNwCw4PtWjc23XEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796815709;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zfWXK4MajwcqwwlrZpC76hb+qaFYKwqq+c2+3cMP5GQ=;
-	b=RjFVJz5fe64L/fc7Q7lUYEc5u6Is9u3OlNq0pe/luP20smHrcTishfig34iG0aqEFIsF
-	 abT5slP1IJS5S31kdy8mwhGwweZyEPg/A/1KnkYq1UHa3Yi6P+Eq0l2vQ9JopohalHF7c
-	 XDf6e/RybNLjQgQ/KDj24dVt/9ZiJHkMvzX4ua3ZuwBYNnn/8+453GdZDHpLxPMt6dFA9
-	 0L8LvIv1PRpEFkUgeviWuw23IeaoDPHsI6a1SMjSq/OA1HJUwAXXYQbjE2MbkpZkG9gMA
-	 XwlWud2KJKDN8l8tpgPQ2GOY6EeWsuS+V1dO0yWKx9XRfh3+w3yHb6a0Pun2SzT2VEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817200;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:Content-Type:
+	 X-RootMTR:X-EPHeader:X-CMS-RootMailID:References;
+	bh=Jw/Z8vWcYFtpMpFy5PN1/VPRqSTZq02Rhf07cI+9U8Y=;
+	b=QFIwWn4IxQMoL185f2JW/OmvKlrz3YahdHmtlPL2vV3dAr3Mf1212A8XZdgqsFvNjOJy
+	 HJNV2B1fhbTzBJF37t6BT5tCKDNNgmGOCgIwxEmSosgcMRL1G+EgoBZEaX9PDFHKNOZGP
+	 9aUNiDIumv087HUGBpwzOdoKHxbVHZeNrcNVfcdNfAK73g7TGRThSZePLNLlIkBJmqGvX
+	 S8h7MlLEaDRFPutkObBVWF3CSwYZ1SCv8+z5YnevyrWfPy9NnI/nQEWGBPkZx7mvy9fWh
+	 VD4RLd1tUsk126Kwpr1xPor4adeHUKo8wljyXUzp23ZFOUv5eKjqZ17gxL04s2QKLwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eepOkVW5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=RP0qlbCm;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A90606A334
-	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 11:28:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90C12606A32D
+	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 11:53:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90C12606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eepOkVW5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 412141F0092B
-	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 11:28:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796815709;
-	bh=zfWXK4MajwcqwwlrZpC76hb+qaFYKwqq+c2+3cMP5GQ=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=eepOkVW5qnSa9md/oLPBFtUQ8ZeOG9OPokShclfKrONSoM/3lGIX9d0ogEYyFuPFN
-	 rhR/eTMB4hfbv7AbGdXUm5eJRJropoV4UDCsqnGTqSrFIbHf3+FrfLAJDj35dmX6+f
-	 NFqMcvevUExaqE1I9yeCTT8gNj6wmPYIH9+yQOGOaBvl6Fns0XSIWdYi+y6KJpW35C
-	 USYUUl7963Gn5C/OVofZN2Bo7DkdWcKc4yz5u8j/D4TnG6g/tbtXMFmxPahAEXpSsw
-	 0sr61V7+sG8ZDXnHhHHde3P+QwVxxqrb4pNLBW+5U8EqUilrqWWFjEyp7wE+Kmi1GJ
-	 QAVGEeWTY7H3A==
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c3a381c84eso565691e87.3
-        for <linux-pm@vger.kernel.org>; Wed, 09 Dec 2026 03:28:29 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHFX9nf0osezCqBDxGADYjbQSleeybGo9KlNxoMwATSpILVVnEzM1DyVNV2dznUX+p+B2tdxPdUGQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG2ag8I/0zK/Cdixpq0QlmXQQMiEsJnn95HErE8qFYK7Vl6VQYB
-	3rd/+qPj7/GX5m8hBrvGYCI5dbbEjDaS/ED9loB3xaG9rw1B01dPTYscAo+F2HjmU0ZPTwQ+xwF
-	l6Yocp2+yseIbGqGKMoEnJKtTh9LoKnE=
-X-Received: by 2002:a05:6512:1245:b0:5c3:3b1a:1c9 with SMTP id
- 2adb3069b0e04-5c3b4bfbecdmr678541e87.50.1796815708068; Wed, 09 Dec 2026
- 03:28:28 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=RP0qlbCm
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261209115316euoutp0255de379d7e97c3434a037e737308fe7f~vk7hu5eU21287812878euoutp02y
+	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 11:53:16 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261209115316euoutp0255de379d7e97c3434a037e737308fe7f~vk7hu5eU21287812878euoutp02y
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796817196;
+	bh=Jw/Z8vWcYFtpMpFy5PN1/VPRqSTZq02Rhf07cI+9U8Y=;
+	h=From:To:Cc:Subject:Date:References:From;
+	b=RP0qlbCmsKVX1qgnD/wkxmcwIMSEiEWo7pLWeYXrbMrB91hzpCdfEOoFDnPW9sbSi
+	 O/G/eOAmdVWbCdDZ3bGIJ9ZcKNayA/cv6SUzLFJtzrh3UrgIIqeL9Ifv/LwI9HGcAV
+	 AtEb5Btf4TWIaJYvl33rtcnfrhq3VI9lt3xeNPgo=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261209115316eucas1p17802b5930d58b3d7ed02afba3ba86aef~vk7hcd43q2259422594eucas1p1a;
+	Wed,  9 Dec 2026 11:53:16 +0000 (GMT)
+Received: from AMDC4653.digital.local (unknown [106.120.51.32]) by
+	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261209115315eusmtip1d0fb9325a9d67beb23010f80ec1eb1a7~vk7guseNm2713927139eusmtip1J;
+	Wed,  9 Dec 2026 11:53:15 +0000 (GMT)
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+To: linux-samsung-soc@vger.kernel.org, linux-pm@vger.kernel.org
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Krzysztof Kozlowski
+	<krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar
+	<alim.akhtar@samsung.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>, Bartlomiej Zolnierkiewicz
+	<bzolnier@gmail.com>, Ingo Molnar <mingo@kernel.org>, Frederic Weisbecker
+	<frederic@kernel.org>, Ulf Hansson <ulfh@kernel.org>, Peter Zijlstra
+	<peterz@infradead.org>
+Subject: [PATCH v4 0/4] Fix long-standing issues in legacy exynos-cpuidle
+ driver
+Date: Wed,  9 Dec 2026 12:52:58 +0100
+Message-ID: <20261209115304.2507207-1-m.szyprowski@samsung.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,62 +75,101 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAD++jLnvvFTbeoLuX4-Pjjn8=weLJK0y1O6bC9MXZP7uSUSCKw@mail.gmail.com>
- <20261206021522.5225-1-atharvatiwarilinuxdev@gmail.com> <20261206230741.12ba0f93@jic23-hlaptop>
-In-Reply-To: <20261206230741.12ba0f93@jic23-hlaptop>
-From: Linus Walleij <linusw@kernel.org>
-Date: Wed, 9 Dec 2026 12:28:15 +0100
-X-Gmail-Original-Message-ID: <CAD++jLko-TGpAsXMb+U8MrGrYpJm7akVpp6JyGvZAxkYDWyzAg@mail.gmail.com>
-X-Gm-Features: Aa3M54qPHZmWAfwJSCKWflfuqRMeDbNuNUkPVneQlyhIe35M-zz2aROiaj2aUH0
-Message-ID: <CAD++jLko-TGpAsXMb+U8MrGrYpJm7akVpp6JyGvZAxkYDWyzAg@mail.gmail.com>
-Subject: Re: [PATCH 05/14] iio/accel: add driver for apple SMS
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>, andy@kernel.org, 
-	antoniu.miclaus@analog.com, asahi@lists.linux.dev, bp@alien8.de, 
-	brgl@kernel.org, dave.hansen@linux.intel.com, dlechner@baylibre.com, 
-	j@jannau.net, lenb@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, 
-	linux-iio@vger.kernel.org, linux-pm@vger.kernel.org, 
-	linux-rtc@vger.kernel.org, linux@roeck-us.net, mfd@lists.linux.dev, 
-	neal@gompa.dev, nuno.sa@analog.com, pv4k@odayny.com, rafael@kernel.org, 
-	sven@kernel.org, x86@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261209115316eucas1p17802b5930d58b3d7ed02afba3ba86aef
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261209115316eucas1p17802b5930d58b3d7ed02afba3ba86aef
+X-EPHeader: CA
+X-CMS-RootMailID: 20261209115316eucas1p17802b5930d58b3d7ed02afba3ba86aef
+References: <CGME20261209115316eucas1p17802b5930d58b3d7ed02afba3ba86aef@eucas1p1.samsung.com>
 
-On Mon, Dec 7, 2026 at 12:07=E2=80=AFAM Jonathan Cameron <jic23@kernel.org>=
- wrote:
-> Atharva Tiwari <atharvatiwarilinuxdev@gmail.com> wrote:
+Hi All,
 
-> > I did some variations of what you're suggesting in the previous version=
- of the driver:
-> >
-> > https://lore.kernel.org/all/20261029085504.3547-6-atharvatiwarilinuxdev=
-@gmail.com/
-> >
-> > But Jonathan said that I should use IIO_MOD_X_AND_Y_AND_Z instead of cu=
-stom interrupts, so I removed it.
->
-> This is how it tends to be implemented in practice though there are other
-> variants of impact detection. Freefall is always all axis acceleration ma=
-gnitudes
-> are simultaneously below some threshold.   Where possible I prefer to
-> describe what is actually being detected rather than the vague naming
-> of these events we get otherwise.  Given the conventions are old (go
-> all the way back to the first IIO accelerometer drivers) I'd hope
-> userspace figured it out by now. In practice,
+I had some spare LLM tokens to burn, so I decided to investigate the
+long-standing issues in the legacy Exynos CPU-idle code. This patchset
+is a result of that. Most issues were related to the Exynos AFTR (ARM
+Off, Top Running) handling. They lead to random memory corruption,
+crashes and RCU warnings on Exynos3250, Exynos4210, Exynos4212/4412 and
+Exynos5250 based boards. They show up mainly in CPU-idle stress tests,
+in CPU hotplug tests and after a system suspend/resume cycle.
 
-OK I believe you.
+Patch #1 fixes the coupled AFTR mode (Exynos3250 and Exynos4210). The
+CPU1 was powered down while its data cache and SMP coherency were still
+enabled, so dirty cache lines migrated to it were lost.
 
-Gnome's iio-sensor-proxy does not detect it, so that would be
-an authoritative reference if someone would implement it.
+Patch #2 restores the ARM_CORE_OPTION registers of the secondary CPUs after
+system suspend on Exynos4210. Without this the coupled AFTR mode stops
+working after resume.
 
-> the kernel is generally
-> too slow to do anything much with these anyway (as it was about parking
-> disk heads before the laptop hit the ground) so they are kind of there
-> because the data is there rather that because it is that useful.
+Patch #3 fixes the non-coupled AFTR mode (Exynos4212, Exynos4412 and
+Exynos5250). Checking num_online_cpus() is not enough to know that the
+other cores are really powered down during CPU hotplug, so the patch checks
+their power state in the PMU before entering AFTR.
 
-One usecase I've heard about is a phone making a sound if you drop
-it, so you don't loose it. It doesn't require very fast response.
+Patch #4 fixes the 'RCU not watching' warnings. These have been triggered
+since cpu_pm_enter()/cpu_pm_exit() stopped handling RCU on their own. The
+patch marks the AFTR states with CPUIDLE_FLAG_RCU_IDLE and calls
+ct_cpuidle_enter()/ct_cpuidle_exit() only around cpu_suspend().
 
-Yours,
-Linus Walleij
+The patches are ordered to ease backporting to the stable kernels.
+Patches #1-#3 fix issues that go back to v4.4 and don't depend on the
+RCU idle rework, so they apply to all the maintained stable trees. Patch
+#4 fixes an issue introduced in v6.3, so it comes last and is needed
+only in v6.3+ trees.
+
+Note: these patches have been developed with the help of an LLM-based
+coding assistant under author's supervision. All of them have been
+reviewed and tested on real hardware: Trats (Exynos4210), Trats2
+(Exynos4412), Rinato (Exynos3250) and Snow (Exynos5250).
+
+Best regards
+Marek Szyprowski
+
+
+Changelog:
+v4:
+- patch #1: also mark exynos_wfi_finisher() with __cpuidle, so it is not
+  instrumented (KCOV/GCOV/ftrace) while the D-cache is disabled (sashiko)
+- patch #4: mark exynos_enter_coupled_lowpower() with __cpuidle, as it
+  now switches off RCU on its own (sashiko)
+- added Cc: stable tags
+
+v3: https://lore.kernel.org/all/20261204111722.1354682-1-m.szyprowski@samsung.com/
+- fixed more issues pointed by sashiko review bot:
+  patch #1: enter WFI directly instead of cpu_do_idle(), which accesses
+  memory (cpu_vtable) while the D-cache is disabled, added '.arch armv7-a'
+  directive to fix build with mixed ARMv6/ARMv7 configs and a 'memory'
+  clobber to the inline asm restoring the D-cache
+  patch #3: fall back to WFI in the coupled driver when AFTR is rejected
+  to avoid busy-looping in the idle loop, fixed Fixes tags
+  patch #4: switch off RCU around the new WFI fallback in the coupled
+  driver
+
+v2: https://lore.kernel.org/all/20261203225013.4186872-1-m.szyprowski@samsung.com/
+- patch #3: propagate the result of exynos_enter_aftr() in
+  exynos_cpu0_enter_aftr() (coupled cpuidle driver), so the AFTR entry
+  rejected because CPU1 is still powered is no longer reported to the
+  cpuidle core as a successful C1 state transition (issue found by the
+  sashiko review bot), extended the commit message accordingly
+
+v1: https://lore.kernel.org/all/20261202121441.1707512-1-m.szyprowski@samsung.com/
+
+
+Patch summary:
+
+Marek Szyprowski (4):
+  ARM: exynos: Exit coherency before powering down CPU1 in coupled AFTR
+  ARM: exynos: Preserve ARM core options across suspend
+  ARM: exynos: Enter AFTR only when other cores are powered down
+  cpuidle: exynos: Let AFTR state handle RCU idle itself
+
+ arch/arm/mach-exynos/common.h    |  2 +-
+ arch/arm/mach-exynos/pm.c        | 84 ++++++++++++++++++++++++++++++++++++----
+ arch/arm/mach-exynos/suspend.c   | 29 ++++++++++++
+ drivers/cpuidle/cpuidle-exynos.c | 37 ++++++++++++------
+ 4 files changed, 132 insertions(+), 20 deletions(-)
+
+-- 
+2.43.0
+
