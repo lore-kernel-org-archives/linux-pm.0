@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796829592;
-	b=jWMcF7Bsk9h+TVfpqhaiBbbqHyA1hvCEdPrjEG3RGQNO63tQdYXLobgrnBXNnXJsxVv/
-	 rH0KKIbnMhXMYVedpjkJhdStoxlH1Sde9iL0x1RQJMf8ph0FBSNk0QC/1p5f+PVXXrFAY
-	 LixPVnxa4wkCZhukiS8XliPmXcsaUXX0M4rwOrsU3jv0ui2W4hph82PFOawPXmZwHORFP
-	 UXkVQPzQd0MlqO0Xz9Ta/mXu09GgCWH1TFhApOdCOLgqzt18i8TUdC3ic7KBUd5C7O1d9
-	 +k+XdnYa5HcZemzRS/NkwRyfEpbzHvLnanX4u8scTtEFxgSoF4hjM0kqFld2PYcC0BA==
+	t=1796829690;
+	b=KAebtknoNnK3w1Q6D/v6m+7tnp5XwLljnuET1f88+N8gjpl7dyYdN+pUg1sq/pJfwSOE
+	 SbwDa8BmrOkyiB/mUcvu5fxudJJnzu2B//9vo+hpzGlhkRFlX9iR4WLDS7qzBhwZXNf/6
+	 Wbe0DcWVWJk70ek4kMZ3gRW3tQjexWNmsop0PcFo8IwU9chWqrcMwkxyJCW9FUaHikJZS
+	 pun7TroeZpXocKUUqtWkBybGc+ARCj3WotM/GPOkAVPNi7vltRl7BNUlPBwXnBz0rj7ho
+	 vTZ0IJnNrsqarUsSWzl17tSmWb4wBmQ6oYFP4QIKqe13GCP5Cfx5bAjMpT64781xPZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829592;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=ndVD8bXQbBa3l7nw9nx0zRth0ClxMbkhMxPIyx7KZIA=;
-	b=evcWzcuY5RTU3usMe5P3IVQ1U8/mcab3xurHW688Cazrsp2f7q1WIeke6lpnOx2jPTKd
-	 8lkrylG+J2Vn7Rsqo5uhJvsvCwTAImdPefDNrYXB+c8mHsh0HfQUWDXhvPsop99/b5QaA
-	 XWk/9GglkT/biOts5+MKItswryz91WDs/b1AXq5gYVWy0rY3RzW6BH/etAtJKPxwkyZBx
-	 djmgtKvFG84nLiSAZDHQyIkNGisSUVbt8JUZx2Q4Ka2XJeNt+gvWcXplOXZ9D3w774nV3
-	 vwtbe/3R+922xsjAK3YiHVTwl3LQ1WnyixS+onYtvNqbh5uKL1o7B/sdZVH6dKju3gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796829690;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=8OAVyKWO8WqC5Fo9E4c6okGn1D41ZwRSix5nOX3w1YE=;
+	b=t6O2f/jnjHPZEGNc3na6BB3rgMZYKjk6lF87E26HpB90lcHNW5doWuVy/UYB49uQ6lco
+	 BJLYm1fYWJlxa45/RRMqtGWO042EL6e3QxD/VHRoUEINRE0s4MGTG+5M0zJmTsGiNY7yx
+	 OHfTwm7UKq38BwW9X6SLMKFIsDzdgPnISpVb8KLaeTt1xKUKHPC2FGOHkopaSz7ZNRPLj
+	 54dxvtqytwXhRUHOghhySjULRYOGtwS5ZtZbZAE7xMDMXz/EXhYArqnujGdG6SGb7c+XR
+	 6urT3O4T9GfZZCUmN23bMlLcMdCCvc16LW9wTlsV8ITVQQn+3hpNwN9YrZliCCQmCGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tan9JlZN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ciosgHYa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D26D606A31D;
-	Wed,  9 Dec 2026 15:19:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F1EE606A31D;
+	Wed,  9 Dec 2026 15:21:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tan9JlZN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ACFF1F00A07;
-	Wed,  9 Dec 2026 15:19:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ciosgHYa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB7861F00A1A;
+	Wed,  9 Dec 2026 15:21:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796829591;
-	bh=ndVD8bXQbBa3l7nw9nx0zRth0ClxMbkhMxPIyx7KZIA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Tan9JlZNQGPV9X942LnUFlUhCrS957gw9NUywYwvF0KahowGNDik27jowTIM5enub
-	 VIZgtRQv70F5Yz6HH6O9AH4sZe+yaNsrPAX5l/+6Idhl+cjoWkHiCt820m25TjqaSH
-	 +BYlcpza+H1TbF4Nxjr57S6ICUAAswaclgIH5ku2reLNWfTmDo+nSYcocV5M3QzA1p
-	 bzu4Gt6iRcPYfMykHZJTR8lT5kgdTaZ0MWeMSlU0i3h6D3NTnhUSPjPQJrgzE84u19
-	 1hKQWJPBal6hazFplDZmmJ5kTsQWdHmsV4wGVtlQhGq6E4clds6Sty/bJJ8XYGaK00
-	 FZP9No8oIWWzQ==
-Date: Wed, 9 Dec 2026 15:19:46 +0000
-From: Lee Jones <lee@kernel.org>
-To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-Cc: Amit Sunil Dhamne <amitsd@google.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Juan Yescas <jyescas@google.com>, kernel-team@android.com,
-	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
-	mfd@lists.linux.dev, stable@vger.kernel.org
-Subject: Re: [PATCH 3/6] power: supply: max77759: disable AUTOIBUS for
- CHGIN_ILIM
-Message-ID: <20261209151946.GM12361@kernel.org>
-References: <20261127-max77759-charger-fixes-v1-0-b364a0862d72@linaro.org>
- <20261127-max77759-charger-fixes-v1-3-b364a0862d72@linaro.org>
+	s=k20260515; t=1796829689;
+	bh=8OAVyKWO8WqC5Fo9E4c6okGn1D41ZwRSix5nOX3w1YE=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=ciosgHYai1306sZGEaOpPSOO7vEHJMTZi2za1vkB+AhjnofH1NeSobLGVsvR72zyN
+	 icSnmw+VHNQ2awPkBdfUUQjp+kpOuOdaZZ6c2tIklNN3Z/7YDvB+suCSrT2yIF1Fh/
+	 ZikRAPTKkLjcIT/CPi94qK7jJXjfXFA/sTdk4QYn2yqU7rkK7hB96/ianA3T4+stUM
+	 7fqWSJKM5E8dsDyNfEuMwasRpbXW9wxcbIJpG/fmnguRtoOIFbfZ1rEhMnxCHzUcz0
+	 OWgs19qpKfy1DJR2UCHBCeXQTGcfyTk7JJW+8mCCHpKugovOY0n5nT3Gvgj3KloO2s
+	 ZvdVQ8w6AETsw==
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, Birk Skyum <birk.skyum@pm.me>
+Cc: Rob Herring <robh@kernel.org>, Jingoo Han <jingoohan1@gmail.com>, 
+ linux-pci@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <179181074907.22199.10556821368232442334@pm.me>
+References: <179181074907.22199.10556821368232442334@pm.me>
+Subject: Re: [PATCH v2] PCI: qcom: Power the controller down when
+ hibernating
+Message-Id: <179682968636.651080.18341563160762614720.b4-ty@b4>
+Date: Wed, 09 Dec 2026 20:51:26 +0530
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -65,72 +63,32 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261127-max77759-charger-fixes-v1-3-b364a0862d72@linaro.org>
+X-Mailer: b4 0.16.0
 
-On Fri, 27 Nov 2026, Andr� Draszik wrote:
 
-> Programming CHGIN_ILIM in CHG_CNFG_09 leaves hardware automatic input
-> current limit selection (AUTOIBUS) in whatever state earlier firmware
-> left it, so the programmed input current limit depends on bootloader
-> setup. On Pixel 6 the bootloader already leaves CHG_CNFG_09 at 0xbb
-> with bit 7 set, so there is no behavioural change on the only in-tree
-> board, but boards whose firmware leaves AUTOIBUS enabled are not
-> guaranteed to honour CHGIN_ILIM.
+On Mon, 12 Oct 2026 13:12:31 +0000, Birk Skyum wrote:
+> qcom_pcie_suspend_noirq() leaves the controller powered when a device
+> below it cannot go to D3cold, and qcom_pcie_resume_noirq() then carries
+> on with the controller as it was.
 > 
-> set_input_current_limit() updates only CHGIN_ILIM (bits [6:0]) in
-> CHG_CNFG_09 and never sets bit 7 (NO_AUTOIBUS).
+> That is fine for suspend. The same two functions also run as
+> freeze_noirq and restore_noirq for hibernation. Devices are normally
+> still in D0 at freeze, so a controller with a device behind it is left
+> powered and the image records it as running. That image is resumed
+> after a power cycle, by a kernel that may never have brought the
+> controller up.
 > 
-> Define MAX77759_CHGR_REG_CHG_CNFG_09_NO_AUTOIBUS (BIT(7)) and set it
-> together with CHGIN_ILIM whenever programming the input current limit.
-> 
-> Fixes: 70d7dd27f6dc ("power: supply: max77759: add charger driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Andr� Draszik <andre.draszik@linaro.org>
-> ---
->  drivers/power/supply/max77759_charger.c | 5 ++++-
+> [...]
 
->  include/linux/mfd/max77759.h            | 1 +
+Applied, thanks!
 
-Acked-by: Lee Jones <lee@kernel.org>
+[1/1] PCI: qcom: Power the controller down when hibernating
+      (no commit info)
 
->  2 files changed, 5 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/power/supply/max77759_charger.c b/drivers/power/supply/max77759_charger.c
-> index 6876ae0a8188..49ab1766cc5d 100644
-> --- a/drivers/power/supply/max77759_charger.c
-> +++ b/drivers/power/supply/max77759_charger.c
-> @@ -355,8 +355,11 @@ static int set_input_current_limit(struct max77759_charger *chg, int ilim_ua)
->  	linear_range_get_selector_within(chgin_ilim_ranges, ilim_ua, &regval);
->  
->  	return regmap_update_bits(chg->regmap, MAX77759_CHGR_REG_CHG_CNFG_09,
-> +				  MAX77759_CHGR_REG_CHG_CNFG_09_NO_AUTOIBUS |
->  				  MAX77759_CHGR_REG_CHG_CNFG_09_CHGIN_ILIM,
-> -				  regval);
-> +				  MAX77759_CHGR_REG_CHG_CNFG_09_NO_AUTOIBUS |
-> +				  FIELD_PREP(MAX77759_CHGR_REG_CHG_CNFG_09_CHGIN_ILIM,
-> +					     regval));
->  }
->  
->  static const enum power_supply_property max77759_charger_props[] = {
-> diff --git a/include/linux/mfd/max77759.h b/include/linux/mfd/max77759.h
-> index 7c0b13219d51..79d248df4c9f 100644
-> --- a/include/linux/mfd/max77759.h
-> +++ b/include/linux/mfd/max77759.h
-> @@ -102,6 +102,7 @@
->  #define MAX77759_CHGR_REG_CHG_CNFG_07                  0xc0
->  #define MAX77759_CHGR_REG_CHG_CNFG_08                  0xc1
->  #define MAX77759_CHGR_REG_CHG_CNFG_09                  0xc2
-> +#define   MAX77759_CHGR_REG_CHG_CNFG_09_NO_AUTOIBUS    BIT(7)
->  #define   MAX77759_CHGR_REG_CHG_CNFG_09_CHGIN_ILIM     GENMASK(6, 0)
->  #define MAX77759_CHGR_REG_CHG_CNFG_10                  0xc3
->  #define MAX77759_CHGR_REG_CHG_CNFG_11                  0xc4
-> 
-> -- 
-> 2.56.1.839.g22a8290db9-goog
-> 
-
+Best regards,
 -- 
-Lee Jones
+மணிவண்ணன் சதாசிவம்
+
+
