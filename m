@@ -1,68 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796813575;
-	b=rAWRog1EfePqzQc0VyBXSPdytT1hdh/GT+vY6AHI7Q14j0bwSLlgBZVFexTEFR/zi007
-	 1mytNVRBY/L/pzpiN1lFqLwD+2ifHiplycTJpzafCHS7qtM6y9w7war2lf/AfHylr+wMG
-	 Z4tRyLyo7yElc7nruGC02sViYtpvuhGTD/LxMe4VnwXg6A2M3QLkoZm4WwxdSv7VyA2DP
-	 wSsjmuw4COvsN6XiUMTTGjApaoBlDIG9Q8hjYN5L3i0o3z3hBic4gyjD3x1BmU2TAk1bG
-	 hr5DMyQqW92IqlBw5EmQJzwmTY/X8voaoqnM0TfRPxaPJuFqmcbWYQUcDiAeV5UCWUQ==
+	t=1796814684;
+	b=CG4hnyJud4/SNV/5ll9LQM90R2XnPeDBKDhIvXgYXkpYZ9RnOJ5A9Z76XfsFLchFvMW4
+	 AuGVWui+LcinVKbVe0F1XNKUd71D7zW/UxXzMKIpDufvS3Az3U3E6w5MeU2mmfozlM2uB
+	 XbmvMSm/f6uAoQp5VdFZuSyMW22vCThUNmV0wHOy+ilV2uf9MsiPDzBPXSgVXMAC9yoVJ
+	 tdHF22nF8NYJmb6sh6wJEfpaDBAF3Q3wz+2ajeag8+lD/ZfQD1b58za3PrcTrUmORinsD
+	 PW0LR+omLVfxmdu37L6IPJp5omcpbsKDRMkC+/julnBYoeZVo45GJISk+ZG+cmLEs+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796813575;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=yqDIu59PwpKm+3Zq3rgxXAvrrg8xUtUew3eyi6Iw5yw=;
-	b=hQ+fvuvU2akRhQTHBwTXw05UC+WXJ2H0eW/aSjNm6z7OrG4i94IU4CQK2yhmtcyjQtZo
-	 u5MksfdFIj656tr6aLh5pmfzWBGNhNGr4J++8HMRYk3lXYzDEduo5BBchWBF8WW8M3gN4
-	 am1SMrjuuApyIvpm1Y463Gn0voVD+ffIrn4txWue6csfdoF+77sg2gdXEcLm6xmesSTNL
-	 c/pnXAnfnPAJoC5zBlroFHYIXiWsCPWMq0eM+V9w995nO52Wp9pUxS7NJaQVmFSPybpUZ
-	 OnVJaunbRGzpaiw3Ou2H5qs+OdNHwf8wUTUoHGbWX2nJ1lyYooUgNQvmE9168Q9rUlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796814684;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=2P5vnDcbK9CnqY0IUBQJY1Zi3hO0obprg5OwH8sskko=;
+	b=WtEpk0L2afoRBqq5VxGPrgK3PURF0WW3x7R22H2F8gG8nEpg3mpGEiV+kjGeJgjQbmzd
+	 9ACaJmGwKESGzjN7AexEXg862wF/1cIRG3o2BSL0QTqa6R82shPdMwv1s2NOL5T0OKS9p
+	 Plg/oH1o7tzddQWvcs7iXpFXNyqccYIMEzBSAvS2JDxORoQu2LoepaM2mIS9debtOw3DD
+	 14bHnirCWMB3p5offFpqPCjL3yZBSnSmxhoap3vzwqrjzUFf35oSYPYBITutlKoruWFX/
+	 vGpXaE1iiwT1ofkMwjcUfSBMbjq67DkBw3oEEtfCfIIez1uau5JX1YWK4FSmsRo+mAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nOqv4lFl;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=s5bhEnYd;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D181606A31D;
-	Wed,  9 Dec 2026 10:52:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D181606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F287A606A32D
+	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 11:11:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F287A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nOqv4lFl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796813574; x=1828349574;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=yqDIu59PwpKm+3Zq3rgxXAvrrg8xUtUew3eyi6Iw5yw=;
-  b=nOqv4lFleyNJs9KwK65zyvVG2SaooKNWarG6JQ4eR6TVyAU+bhTc+T7x
-   Eum4gBY+e3LskvjfjkQKZuticrVLp1v/5PwopOHGZtciOkfGE6vYrPunD
-   RJCovH4RcXJNwIpFQAfPPyMCepAlrYMKL4KTaYOkLQKx0L7oxLmj9WWD8
-   ZWja0mBs0i2VZsuCGj6IbIicRAbyLzmoJr37i3V7Lzqw3M3Xhj3P26Ez0
-   DtAfbErtsPyzvACYFZ1VxA3usWh1XzZVyvBtdUT1/F1h+l3f3WVSUzSfl
-   zXFewrcDy7eWtjLgRgYuHDbS2hQT2I1dXW8b6JLKGPzLbVyrSw3h37A+5
-   A==;
-X-CSE-ConnectionGUID: 9/2D3w3nRwCG+E1YV6ir3Q==
-X-CSE-MsgGUID: Pg82PE0EQ2i9PU/URqXiQw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5698580"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5698580"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 02:52:54 -0800
-X-CSE-ConnectionGUID: VrBwdqXiQseOpeLGXb4s5Q==
-X-CSE-MsgGUID: 9kcYi590SvuFPjkfSYK02g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15264429"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO [10.245.245.99]) ([10.245.245.99])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 02:52:53 -0800
-Message-ID: <30e30ee1-421f-42aa-9709-3a61e2378e8a@linux.intel.com>
-Date: Wed, 9 Dec 2026 12:52:50 +0200
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=s5bhEnYd
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261209111114euoutp0237bb92404e24e854012eeec524be4938~vkW0_jjQq3212532125euoutp02E
+	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 11:11:14 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261209111114euoutp0237bb92404e24e854012eeec524be4938~vkW0_jjQq3212532125euoutp02E
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796814674;
+	bh=2P5vnDcbK9CnqY0IUBQJY1Zi3hO0obprg5OwH8sskko=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=s5bhEnYd3lLnHsYOTz5MlNji5gpWWpFAvHPuZQZ2+Wx2FG4WAhkYzPBykG4n/LK/E
+	 rMohIixKfowIn/2QI2fytKj7OZVNMC03SFYgCghVTP7pWyOKvNQrtcdYmM67mefCgr
+	 ByDtGG+RMCdgZme7uTKT29vV2w2SHjyCK3+A//Ro=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261209111113eucas1p207888907bf05596c6ab6ff483431294b~vkW0Rc8E30180401804eucas1p2x;
+	Wed,  9 Dec 2026 11:11:13 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261209111112eusmtip22c2f16b24723debab60c50a33c36860c~vkWzMfroU0212802128eusmtip2g;
+	Wed,  9 Dec 2026 11:11:12 +0000 (GMT)
+Message-ID: <ad68f24a-6708-46d5-9ac6-976780b0b286@samsung.com>
+Date: Wed, 9 Dec 2026 12:11:12 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -72,29 +64,67 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] usb: xhci: Fix runtime PM usage counter leak in port
- bandwidth debugfs
-To: Yiwei Lin <s921975628@gmail.com>, Mathias Nyman
- <mathias.nyman@intel.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-pm@vger.kernel.org, linux-usb@vger.kernel.org
-References: <20261207172010.59643-1-s921975628@gmail.com>
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH v3 1/4] ARM: exynos: Exit coherency before powering down
+ CPU1 in coupled AFTR
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: linux-samsung-soc@vger.kernel.org, linux-pm@vger.kernel.org, Peter
+	Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>, "Rafael J. Wysocki"
+	<rafael@kernel.org>, Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, Ingo
+	Molnar <mingo@kernel.org>, Frederic Weisbecker <frederic@kernel.org>, Ulf
+	Hansson <ulfh@kernel.org>, Peter Zijlstra <peterz@infradead.org>
 Content-Language: en-US
-From: Mathias Nyman <mathias.nyman@linux.intel.com>
-In-Reply-To: <20261207172010.59643-1-s921975628@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <179680977840.66300.11775802871457648715.b4-review@b4>
 Content-Transfer-Encoding: 7bit
+X-CMS-MailID: 20261209111113eucas1p207888907bf05596c6ab6ff483431294b
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261204111730eucas1p221e55a40b55c52e499a56eb1d7a9a013
+X-EPHeader: CA
+X-CMS-RootMailID: 20261204111730eucas1p221e55a40b55c52e499a56eb1d7a9a013
+References: <20261204111722.1354682-1-m.szyprowski@samsung.com>
+	<CGME20261204111730eucas1p221e55a40b55c52e499a56eb1d7a9a013@eucas1p2.samsung.com>
+	<20261204111722.1354682-2-m.szyprowski@samsung.com>
+	<179680977840.66300.11775802871457648715.b4-review@b4>
 
-On 12/7/26 19:20, Yiwei Lin wrote:
-> pm_runtime_get_sync() increments the usage counter even when it fails,
-> and the error path here does not drop it. Use pm_runtime_resume_and_get()
-> instead, which leaves the counter unchanged on failure.
-> 
-> Signed-off-by: Yiwei Lin <s921975628@gmail.com>
+On 09.12.2026 10:49, Krzysztof Kozlowski wrote:
+>>  static int exynos_wfi_finisher(unsigned long flags)
+>>  {
+>> +	unsigned int v;
+>> +
+>> +	/*
+>> +	 * Disable D-cache and exit coherency before powering down, otherwise
+>> +	 * dirty cache lines migrated from the other cpu might get lost.
+>> +	 */
+>>  	if (soc_is_exynos3250())
+>> -		flush_cache_all();
+>> -	cpu_do_idle();
+>> +		v7_exit_coherency_flush(all);
+>> +	else
+>> +		v7_exit_coherency_flush(louis);
+>> +
+>> +	/*
+>> +	 * No memory access is allowed until the D-cache is enabled again,
+>> +	 * so don't use cpu_do_idle(), which goes through cpu_vtable on
+>> +	 * CONFIG_BIG_LITTLE kernels.
+>> +	 */
+>> +	wfi();
+> Hey Marek,
+>
+> Did you have time to look at Sashiko reports:
+> https://protect2.fireeye.com/v1/url?k=497514ff-289c3989-49749fb0-000babff9879-68aeaca482b7b6e8&q=1&e=d8ca6a4a-bae7-477b-805c-6e2c3c5e5ef0&u=https%3A%2F%2Fsashiko.dev%2F%23%2Fmessage%2F20261204111722.1354682-2-m.szyprowski%40samsung.com
+> ?
+>
+> The one here - "Can compiler instrumentation insert memory accesses
+> between..." looks like pre-existing issue, right?
+Yes, this is preexisting issue, also present in exynos hotplug and mcpm code
+paths. I will fix the part related to cpuidle in v4 and send separate patchet
+fixing the remaining paths.
 
-Added
-
-Thanks
-Mathias
-
+Best regards
+-- 
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
 
