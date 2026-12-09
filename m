@@ -1,96 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796842652;
-	b=rKMf3vKoAhCOZA3A5gk2/C243eVSgzxd3XAx6ySG8NgBQ3mry1wL2Egtvd8+qvj0Aagp
-	 A6DCzXc73Ggb4O2HtK19EGVO1X1zG4zsH6vlI+cUAzoPbwhMDKg1QbtuJtaQ3ISqmxOe2
-	 hsyMnfIzYvbYmq3YvtoBJXW3wpyZyyc+zCr+bkmIxuwkMzg061DR6OgLF5z9tWKxD2afK
-	 /sQTJ8qmORknhtOn9+kBFQeFhxrcpZdBI4YKycyoJLoHMVsq3Cz8k56+2zjPspHBLdnE7
-	 wS+zpM0ucRyFVjLHMtJkvwPVC1IBaQDLj6sFXXp+f55Ya01n4/51sdwGFniBgN+o09g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842652;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=pNNJsiKfXrx87gxnnKbscUo2XLBP5Vt9jeycnonlF4E=;
-	b=KM9+RJk6e8WX6Ss8UcRWE73YdSxsA45UYw9ysRWv5WGDh1VtTT23Qiyq9XMTL0Z38aCT
-	 dl1jsoaw1JdgM9IxvGOJivc6DpCqbj/3wQ5GFIgbM19JNrd9RFJM0VWXpz0BZXj2izVk4
-	 Y0wEuE2B1O5vxSi75MOhNrfNa+9EdjhfD3NMPYiAIpx/5JNx3yJIuMOPjnI0qHEAZrHUZ
-	 F+De8FlvktEbc5yPsGiSMOvz36Wj3fqaqaxhaemaFrWmt5t7qeZSmDgehtBdi6TL2dRbQ
-	 hp0j3uvxZPStkynaiK9K8cQjWbAGLiX5L6c3WDsayPL6C6f5mi7fGN06qhb5tS9bZ8Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d1IOyzHv;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796842820;
+	b=Sxzrsd9IpihW9rGEM4FTC28UK5a0Tjt2rxVRieEEefk90yJLS1P0n1UqnXhHnsOEwK9M
+	 8Ngh67tQy/K+9XM5bZZRtzEQBQ8+gMxRe++wvGkA4sc0Enjegnh2+jUXwLrxvP4vvQk7r
+	 R/OX2z6zgeWf3t8D0kAsFGT+/yk5z2PvIfv/1+SgzC6n6pU7+r2gMHf6tpUlaJL/cD32z
+	 J+my1Bn5NMCxus7DK0qlgcvqSp8yWv6hWl5pEqM/xxZfho00Nn2e9rGbtc3IzMMbvNqfW
+	 H5K05XSq9edif7vrrE5s287aJfbxlc1aLPaCe+uzofpDIWM6gFADUdEi0Otn2eaFiLw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796842820;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=H1sidIIm88EDvHWMpK5OHYbjJHTczqQbUTJByoydel0=;
+	b=ASj3LZt5iP935tmOtsYw+BaZEZWMTCFULVcgpELLs37nQbrYzfIzo/pC/AMUjGb2L7js
+	 Z0niW7MqtzHx77UDcKvWIW6Ktqwv1ScWgLsiXLR+BQSPQsztIVt/RlDqOpMHnMvBsz4L+
+	 yuZUhb9CyrmLLD3vAwaTOHEV0WsCoOnUGupWQ/niTfjnDW+ebA3F2K5dDLvUQ3m+R3t3+
+	 kVytxJcR5z7iqG2lmjZv/dFU+WxEtDIloYlAC5z4qqytG2FvfUEkfo/athevPbXaGCC6E
+	 4kyfGe9+VYonzvqYl1O/hePC1HcYKX5d3q1GLUlMaKFW7zuCUhaG9F2rF6NqrCPN3tw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=hI+N7NId;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47FB5606A31A
-	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 18:57:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47FB5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A4A6606A33A;
+	Wed,  9 Dec 2026 19:00:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A4A6606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d1IOyzHv
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-498f5fa5103so720604f8f.2
-        for <linux-pm@vger.kernel.org>; Wed, 09 Dec 2026 10:57:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796842651; x=1797447451; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pNNJsiKfXrx87gxnnKbscUo2XLBP5Vt9jeycnonlF4E=;
-        b=d1IOyzHvtbwGOwldqXpBFjvapvebhz8UzQY3f/FJeOQO8ZW82G3iACh3K/eV5OY8y+
-         htyu9zuAjuzF1rK5ibf8xNKOzf+0zxa7Wt1CTDSYLF17hyqD9md7h1tvmwIk85qQRHy+
-         rwtJhkrypjUVa4ZBUjhmMjqYEDLX6mvgiAxRNsXFn7/XAyYx/2wo92cDFrVkNJXVd6hg
-         oDJUNQ+MAdJOAQXuwnBN3YNET/g21rawUzmPh8XdV12f5njJFuSGlWi3jVm3UyAhcRNy
-         cvGTspX8quCUFsIBPA1zyV0ThZEwy2De+7VCgDOZccoWfKpDpwn9BipjB9rsojeaMHTT
-         hztQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796842651; x=1797447451;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pNNJsiKfXrx87gxnnKbscUo2XLBP5Vt9jeycnonlF4E=;
-        b=lYKB7uRxCUIkP3h3OzpgDYOypmFSTiISRsxyaF0ixNyqDHgyexsA0eMSNgu8D0ty0k
-         E6y3Bb5tuOXf08AYAax+1jJBUjEvybVV+dGmBz20ALwk0almOZoZ0dsXqGjuwd4xhbwc
-         GNYjlSyhMxXDQjjB4rI4gAJVo77YEr6eFV/o33V/k2S7AQ9bTT9FsHaYnllKwbsRYAG8
-         1z6tM6Hw4agd7IbpICeMLvjIklxFJAMPj9hrdIiJHiwXIiYXJ5lvNkqhqNeExxc5ca/P
-         HSmi2wd3951iV3ilbohlvtRB+0Ez+78iMZNYq0DDVxpAxouNqZHmvRu3qbYK3FLkupPU
-         +e4g==
-X-Gm-Message-State: AB4q+uGhrhVDKIqdLgWbhKwlKr3JVmHMNH2I0SAWec0Y2GwsgtSII4uV
-	HWGmgn62cIPvdh5azFzgfAQtjSjNNZDLOSXCpdw+9+Jtl5W5jgFYG00Q
-X-Gm-Gg: AZFdTZdTFLEVOYcg0EEfjY6P7GxBlgNeWH9bH1uDp7vrGk1nhx2zC1V/+NManJLVkGR
-	/J5iH2bkGI/8xSQdIcNwEKYCpOm2hrnr0wJmJGGBCNEzeqUkRbsLyDeLB/0qYUeMDadpvPG0djv
-	DBOyYY2ujoEwnU6eQI3woo/SRKtmswmBUBSceBg1TI71hmmFx/4t3cpQTzbiEOHGZhlZ98tKKT8
-	V66qhqHy268eIK14ID9wVlCs+kQAxXyhLZw+IBVcXeTifF4gYRJEZiWNkPEYr8DVXrhdP7rpK+v
-	61/yz9TGjDyzeJirTrcm0LHd4zzwdb7fQBUAS5BDXhtZ51pg0W5LUiUU//06Yv/DM+AWWO4j2Mt
-	UMAbUs7RSNrDNz8NqvUw5oBbITaxdzmxxrWWEH0ilXHqmC14ggvxVXUnXG5r8ccmjCbiLVGbxXd
-	QPMK+EDu/i74BEy0G4TVsVjf4vNX6T6qIvW0+rkKtpKAoC7jaxzzXYPk2e2q+oIOa1Ilvr/z1xb
-	wYEHXpipS7KdEP+SONt5IDkSHucmPsVKlp9m5VCnUr1Y1fPJPE1n1O93wBz0U1VIvHgjES6nnUr
-	gGMQJOyjD8AJzqMhqvtFyzQbTzmro9/0cIg+enlcMS+/Da8engJ4UYWzz4I9uDxf/OKbcZEAodF
-	sc/5zZKFnFyjzsmIUXUA8V1FOA2TkImtHYM3CbNr8k4vok1nVgl1tt/zEtyTSYsQlqQ==
-X-Received: by 2002:a5d:5589:0:b0:4a7:e4c7:2775 with SMTP id ffacd0b85a97d-4e04912d27fmr5185766f8f.45.1796842650473;
-        Wed, 09 Dec 2026 10:57:30 -0800 (PST)
-Received: from rumirand-microsoft-surfacepro.lan (233.red-83-61-65.dynamicip.rima-tde.net. [83.61.65.233])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be57c3sm7371487f8f.20.2026.12.09.10.57.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 10:57:30 -0800 (PST)
-From: =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
-To: Maximilian Luz <luzmaximilian@gmail.com>,
-	Sebastian Reichel <sre@kernel.org>
-Cc: linux-pm@vger.kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] power: supply: surface_battery: handle battery event 0x1a
-Date: Wed,  9 Dec 2026 19:57:06 +0100
-Message-ID: <20261209185708.361698-1-ramonjesusmiranda@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209183431.319317-1-ramonjesusmiranda@gmail.com>
-References: <20261209183431.319317-1-ramonjesusmiranda@gmail.com>
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=hI+N7NId
+ARC-Seal: i=1; a=rsa-sha256; t=1796842775; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=aUJK42Aaxl7zrBDABDV0OUDlA7y5RoqaXxENY4s58JN/9L9DkOExB97mZodBBhkki5iQWvXveSwAseIgzCBpnlYS6n9WPlICmckAe08tg/hZ3pRieHaykML6IWAenMpCIsN9Dr7c+qFL9pxnTiI5wuvRmfCms6/gn1jSaC8v8es=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796842775; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=H1sidIIm88EDvHWMpK5OHYbjJHTczqQbUTJByoydel0=; 
+	b=MmHcFRlhAk1iGOaZybwpno0DAHgqeZXxLZ6qbDazb6cG4uA1kljLUyV//mVJ47SHiQrZCM7ygIb+Poh/ThRzXWKgBvLLgncaNLYVR6DqDRkuOQUGv0O1BFnqXCBqMj5RL1TxiTACgsALh3Qy1YNPJkf76QFLb9XbGeYa62x2hSM=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=daniel.almeida@collabora.com;
+	dmarc=pass header.from=<daniel.almeida@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=hI+N7NIdKcwGE1JejdlsunT3EB10lEKSFtG6CbesSkt0WabJ7TEq4UZkZXdySIusin/h4DsSL2GtR0K1WCwcsokZNVqa6W2QIEYd0rN4DE4nIZl5AsLZFg1dhMYBrwOJNU95/qfpX6WpDKQIv7CXOjcKUC5jNl4kJHsdZalgG4A=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=H1sidIIm88EDvHWMpK5OHYbjJHTczqQbUTJByoydel0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796842774051783.3235393752756;
+	Wed, 9 Dec 2026 10:59:34 -0800 (PST)
+From: Daniel Almeida <daniel.almeida@collabora.com>
+Date: Wed, 09 Dec 2026 15:58:45 -0300
+Subject: [PATCH v7 1/5] rust: clk: use 'kernel vertical style' for imports
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -100,22 +59,107 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Message-Id: <20261209-clk-type-state-v7-1-98ad23e9dc4d@collabora.com>
+References: <20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com>
+In-Reply-To: <20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Viresh Kumar <viresh.kumar@linaro.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Michal Wilczynski <m.wilczynski@samsung.com>, 
+ Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, 
+ Fu Wei <wefu@redhat.com>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Trevor Gross <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linux-riscv@lists.infradead.org, 
+ linux-pwm@vger.kernel.org, linux-clk@vger.kernel.org, 
+ rust-for-linux@vger.kernel.org, 
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Maurice Hieronymus <mhi@mailbox.org>
+X-Mailer: b4 0.15.2
+X-ZohoMailClient: External
 
-Hi Max,
+Convert all imports to use the new import style. This will make it easier
+to land new changes in the future. Drop the `Result` import, which the
+prelude already provides.
 
-A quick follow-up on the point I left open: I have now logged the
-battery events while plugging and unplugging the charger, two cycles of
-each, with the system otherwise idle.
+No change of functionality implied.
 
-- Each transition gives one 0x17 (adapter), one or two 0x16 (BST) and a
-  few 0x53 (DPTF), all within about a second of the change.
-- Plugging in and unplugging give the same set.
-- 0x1a did not show up in any of the four transitions.
+Link: https://docs.kernel.org/rust/coding-guidelines.html#imports
+Reviewed-by: Alexandre Courbot <acourbot@nvidia.com>
+Reviewed-by: Onur Özkan <work@onurozkan.dev>
+Reviewed-by: Alice Ryhl <aliceryhl@google.com>
+Acked-by: Danilo Krummrich <dakr@kernel.org>
+Signed-off-by: Daniel Almeida <daniel.almeida@collabora.com>
+---
+ rust/kernel/clk.rs | 24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
 
-So far 0x1a has only appeared when the system draws more than a weak
-charger can supply, as described in my previous mail.
+diff --git a/rust/kernel/clk.rs b/rust/kernel/clk.rs
+index f04f5c4a03d6..c73fe7c57251 100644
+--- a/rust/kernel/clk.rs
++++ b/rust/kernel/clk.rs
+@@ -96,11 +96,17 @@ mod common_clk {
+     use super::Hertz;
+     use crate::{
+         device::Device,
+-        error::{from_err_ptr, to_result, Result},
+-        prelude::*,
++        error::{
++            from_err_ptr,
++            to_result, //
++        },
++        prelude::*, //
+     };
+ 
+-    use core::{ops::Deref, ptr};
++    use core::{
++        ops::Deref,
++        ptr, //
++    };
+ 
+     /// A reference-counted clock.
+     ///
+@@ -119,9 +125,11 @@ mod common_clk {
+     /// The following example demonstrates how to obtain and configure a clock for a device.
+     ///
+     /// ```
+-    /// use kernel::clk::{Clk, Hertz};
++    /// use kernel::clk::{
++    ///     Clk,
++    ///     Hertz,
++    /// };
+     /// use kernel::device::Device;
+-    /// use kernel::error::Result;
+     ///
+     /// fn configure_clk(dev: &Device) -> Result {
+     ///     let clk = Clk::get(dev, Some(c"apb_clk"))?;
+@@ -293,9 +301,11 @@ fn drop(&mut self) {
+     /// device. The code functions correctly whether or not the clock is available.
+     ///
+     /// ```
+-    /// use kernel::clk::{OptionalClk, Hertz};
++    /// use kernel::clk::{
++    ///     Hertz,
++    ///     OptionalClk,
++    /// };
+     /// use kernel::device::Device;
+-    /// use kernel::error::Result;
+     ///
+     /// fn configure_clk(dev: &Device) -> Result {
+     ///     let clk = OptionalClk::get(dev, Some(c"apb_clk"))?;
 
-Thanks,
-Ramón
+-- 
+2.56.1
+
