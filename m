@@ -1,105 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796812292;
-	b=2Xi2pfeu8dAHQFo+ZFRnlGtpIu4zM2uKoPS2VW4ts1DLtVmi15bJ88HmkAD3EPo0Xv0B
-	 c8JQAyiD+1ko1zZqI4TaQTMiLfJxJ5226lRC3kq4iCW5tKuD3+HSGAO/wdXazhDGa3CK8
-	 9Ufu3EKYR3ZcTPA1PHeokeQrenI/tqqndjr8AG3I0pg0WvjFYEpxCbdF075gRyULYyxVK
-	 j0+n33M3PXyFjmVigZmZN35jsXx4VxcibHRCIaKw4loITp7kHdMNhoB+3RPFK5mpX9PyV
-	 XNRi1fr35llcH3RUBnAWmEXmo39jdfOBq6JI/zLNMnezaraFOFRQel+sBqpcwmrQUIA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796812292;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=zZEp8I1tVqAP8m3ybs/mzIwP0qyv7Z+DScAWjPqSMN4=;
-	b=zwb6g4t9gBs1aalpsRw3lSu5Z6YILp1ZiLjjyBmOQH5roCiaLQwKeWbwb96Sgwj1dXii
-	 INWJ3yHuYXpS1Ektu3KPx2BJilXwN2bXelXotmWIOFTlDoPckbDObOBgeOCFQcjNZEO9X
-	 96Eu/vaAFqUcdnY3R+5UqBeA3396KW5QxPPMTbACuEbDzSNUxKFUIDy2zg5TSOfr67SVz
-	 HCYxoUhtbvQAx86iXX5exwc/JQd2PnEs+SZvtHxVg7JzceJ/DjqJZKovDsIVpJpcXSGnZ
-	 oeFP8kSdbKO+iwoPvRgCsnjdEdeAQpUTuUl5VXcLcrZ2YgiKY76QszmX2nXDRxe29Zg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=cPSBwCet;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796813433;
+	b=1wztBDpvuw4CWIxSWtY/fpJhpmyU+ESx+j1KC5rSqSURhCz+MILXxpbQtFI5LhfBFKZ+
+	 nsA0fMorUnr/X6TQGnXXhwMCeOrweYFfUsDO88t3K8asUpTvhGe0jt3l10M+6NJENW0Nw
+	 /DItTr4AynLKbNFS/1LE6SKhi/lHg9L6y4GvKcP+0QFR1ry9OXI8mkz1wXIc9Dhuq5QGq
+	 AIFwyJ3o8l1s102eC3wVF3DGZXBJAyEpauHzylslNPTnceUKUOQSAmKY4g+RkUSZvCSYr
+	 SmZphKzb0sKT8IjtAzXX5vJnW4An2wh48tJNdTTPXY2bFX+abNqsPvBDGl5ZVOxUWJg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796813433;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=9ltzj9JgYXLGFWm6/5Zo1G0bIMb+V/3cN6bDOxktkvY=;
+	b=aO43Pg+7i/BROevH4kSdP9dPoTzcTgnlWs/cuIvitHg/XQIqmz9wdfKx/bU55huMRYzh
+	 9mx+js2K9MgsgEf7lJxxJ8DkdQpS3t/rglf3nW1GwOtkGeoHJAn9lB4OJ09Un6nYoDvTb
+	 GoJaCMMnAVdF3XPpzNkDMYwR0WyqjXbhpVmGfBU6hGZV4bnboeIY0jNs0WeniKdGP9fsW
+	 Hrfg6uuQMS5mSl1xski7f8G+WfxUJW/FyuMiNCnDtL+Gm0S+RENI4wYuH71D2QhF2WlHm
+	 UTxjaJ7jBT+b/w2wHbeIJr2VoSQo8KnXm1Exjnoz+Wy5gcwfJmRmbec/SlbF8vxL7mw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BJwO2TYV;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=X3d2cQ+u;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5472606A33C;
-	Wed,  9 Dec 2026 10:31:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5472606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E4A7606A334
+	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 10:50:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E4A7606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=cPSBwCet
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9DDCD2001F6;
-	Wed, 09 Dec 2026 11:31:28 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796812288;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zZEp8I1tVqAP8m3ybs/mzIwP0qyv7Z+DScAWjPqSMN4=;
-	b=cPSBwCet7PCfwePOGa6LQ+do9E4cPa+nmUBQ1k+PPtzzRa1U2jWy/7OJ/6BZnmS/tF6LMI
-	lcqfcBGZXDr0kdPjF4UjkKdYsTOylpmJlRX2OIs17GGvg2KBUfZVbI9mZH/p5jN59ssc18
-	sXfDenWHZmn6Ii4z2e36PK4rBvlY3SfW7tG3jZMG0tIC3slm+z1cWOcmZIe7wqEV0VVHyE
-	bqGXxxDzqDfusvgYwVnCEkGUvQGluOAD643WEHmyVnketbFj4ifDqXGJB6CB1nJK4AWK37
-	0sVxjJPw+N7xD6dWlMXQaDd4bByue7VXxtVe1qHJ+JOI2BJHF8g+OqRp99hwvQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796812288;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zZEp8I1tVqAP8m3ybs/mzIwP0qyv7Z+DScAWjPqSMN4=;
-	b=d+d9ToxiY7FPfCdO5eNTtzqE0LTVT0l4oyGzwHBcqDz+bbEKJ0yQkzQcltgn6NvVqNT5vN
-	moTbkzuY6A5o1x/Z67OaUQL/1DzSXeug9mKKXbEsyfFUF2H0d/LEfqy92iIg60YKzcD0PX
-	rEeh0+VDS8iAeKke/KYSB7sd/GUOB5M4xdEKwNJIKh600LcAS5Yb0TsTj9U5UoucoixMSi
-	BuPxJ7zRSvjs44AfzGQM9+J1a/dQSfd6AAlLLT/7VcgiXo7OFEdSiassqqNtCNwSYpv4lg
-	WfMlwz5Pzr5w4XMVSeBRRYydqaBcr1147sl94NkVVG9M1jdgufQ5J8BI8qvyyw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796812288; a=rsa-sha256;
-	cv=none;
-	b=CueugkIaCjg3pL1IzFwTVN1DEedxxkDuj6F2XkubhBH6LNa6tRZzjk0swmTP8nvgA5zv15
-	4rseqXGL8M6ZBPH00cIBMK8A4Censm+xHsbj3IPEKPGcAZ/pJzS/gdi59E/01HMCTFg4zD
-	yC67JVNmO2I82oICW/BHuMwSRkcNBj5EMr9/FEp158bnTgqnYlYWF2mcdl0/DbP4Qcj/tx
-	vmlwV/UXDD90XZu3JGE4fdsTrjBjwKf1NMtpTFzm0dX7w3ObTNCn0SIyY+wHQg5K7kOEMT
-	o3buy/Au91FafCSpTIT9v6UPf1BV2/gOeF5kzYI+cbe3FjL1Oi/jC6U2gAAhHA==
-Message-ID: <a96fd94e13b6e0ae832fb0b0bbd8d3023321b969.camel@pengutronix.de>
-Subject: Re: [PATCH v4 10/18] media: verisilicon: Acquire the reset lines
- only while using them
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: aiyengar1990@gmail.com, Nicolas Dufresne
- <nicolas.dufresne@collabora.com>,  Benjamin Gaignard
- <benjamin.gaignard@collabora.com>, Mauro Carvalho Chehab
- <mchehab@kernel.org>, Rob Herring	 <robh@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Conor Dooley	 <conor+dt@kernel.org>, Heiko Stuebner
- <heiko@sntech.de>, Nicolas Frattaroli	 <frattaroli.nicolas@gmail.com>,
- Andrzej Pietrasiewicz <andrzej.p@collabora.com>,  Ezequiel Garcia
- <ezequiel@vanguardiasur.com.ar>, Hans Verkuil <hverkuil@kernel.org>, Boris
- Brezillon	 <boris.brezillon@collabora.com>, Jernej Skrabec
- <jernej.skrabec@gmail.com>,  "Joerg Roedel (AMD)"	 <joro@8bytes.org>, Will
- Deacon <will@kernel.org>, Robin Murphy	 <robin.murphy@arm.com>, Ulf Hansson
- <ulfh@kernel.org>
-Cc: linux-media@vger.kernel.org, iommu@lists.linux.dev, 
-	linux-rockchip@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Sergei Khomenkov <shomenkow@gmail.com>,
- Tharit Tangkijwanichakul <tharitt97@gmail.com>, Sascha Hauer
- <s.hauer@pengutronix.de>
-Date: Wed, 09 Dec 2026 11:31:28 +0100
-In-Reply-To: <20261206-hantro-robust-v4-10-b99d33a5ec6d@gmail.com>
-References: <20261206-hantro-robust-v4-0-b99d33a5ec6d@gmail.com>
-	 <20261206-hantro-robust-v4-10-b99d33a5ec6d@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BJwO2TYV;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=X3d2cQ+u
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASemW1407407
+	for <linux-pm@vger.kernel.org>; Wed, 9 Dec 2026 10:50:32 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	9ltzj9JgYXLGFWm6/5Zo1G0bIMb+V/3cN6bDOxktkvY=; b=BJwO2TYV+M0mO/5D
+	c/pNc5rqPzC2YpNu51LZHd6jR/wguU/UIXR5/BQypAwj3b7GSX5TymrHDYeY2/+D
+	bpQKcXpsoeoc46mLvY29qYh20flVUV1eIzYwYZCwEdPsdfoRSzxA15S6zjTo/veR
+	LLx9uJfiCfxEwVhKdgi/5JZ+dyeaD20BX9SYhyqsenLwV3QcuOFvITjgVEoDUChu
+	kp0tyWRfPLcaGIUVdkQJcx4OR5yE1ptbhpfkhfz9VB3dx9PnHrKyfTzVMYYE+CJz
+	gliFG+bqNWvJi3YXYpUXcO4xxGgApCeyL1z6X0sbfQ26QFnUpImsDbCaXmGj91M9
+	/B+bcA==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jeresb1fh-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-pm@vger.kernel.org>; Wed, 09 Dec 2026 10:50:32 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55dc507006bso1851861cf.1
+        for <linux-pm@vger.kernel.org>; Wed, 09 Dec 2026 02:50:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796813431; x=1797418231; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9ltzj9JgYXLGFWm6/5Zo1G0bIMb+V/3cN6bDOxktkvY=;
+        b=X3d2cQ+u8BcB4rA0S1vLU4akTsWtDdkfTYIJjSxzydiA9aC8kT3FxxISHgdPDaf/aA
+         GN3Vk3Dh8ilXeRk9zKVfD2SMmkMktlbOzz0nO8iEUWuo29KVVWe5Ae3nkhMjzy3H0dPg
+         1nC/8204w/cciJHlmxnL+G3+jBTnyGBHCwJW1tGX4dMktd16O2IN+b9AOtSRSOGMGi3c
+         qp5MWvGf9L2BdJ9H6TVhh8zrsZW4N4pu++gibwfB+q97TQnKWHMNafVDumms32l+WUhi
+         16S8mratCiS3uAUeuAjgyoHDwVoYgJaxiXxO7oVa9wlsXWgZS3h8LseLUtqzXuwcDCsW
+         hU0A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796813431; x=1797418231;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9ltzj9JgYXLGFWm6/5Zo1G0bIMb+V/3cN6bDOxktkvY=;
+        b=YcLQnai2TjoHtrrXan1d39aY9V33rCZtBNUO3TRGEz20wvAfF/H8CwYuglBp2TZNXz
+         gJhJ8Vv3iFUgHi7bnLwFn5fLYyThT66Hy3vfHQdKkeT8fHFPfHU8htRR8Z6+v25kDDQa
+         qK5Jxad8Eamih/pWmkhUBilV+ooE99g0UvfCcZagKHWIX1gK0692cPVMJ1zD2EUiWJRW
+         NSUoDVVMhKccZvMSxX/ebZuZVQVuxZbwG1EkGZfjUGysqq78R1i5x+oyQ++QXDDdvN+h
+         uO9fk6UPoxNjPb7e68/30yhxAhyIxzMu8vksyi/K+qIxa6weCEGp4cREIHmpQAOM6xsM
+         JxAw==
+X-Forwarded-Encrypted: i=1; AL+hErGOqXsVO8AVYwrlzYe73kB5QWFnCKa8CM6F1+Gsiu+tpCbmr45Y16565E63Kt1ya4gD8RDDuhCm2w==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+PT+lD9U8ZfB+CuIKZ/uAvg49WoRL8PTlUjy7hl3WUN/nXh8Y7
+	I4w6l6l6N2IUQEfq0nM0fWMIeNsju+WGSUi0cRfkDgIHBbxy3CkjrnoRUA/JmrCzSHJ9gCvzk6n
+	gQ777nXpw2gUhzmo+eDkGdfUkopbK7JbvXxQVWP4yj4Bq8l+xCzka6CS4PaPHKw==
+X-Gm-Gg: AZFdTZc8o8SFm61p8RWTtorv+uvVPpvNAV4F8FSUYZ4ApbotCMioP8rkZMY28WVOJpm
+	eAqfpr6IIUcvRDyjaPKVFs4e9KDismp6yJpNIURfhuv1XJIiodVThj51vLu5KZOexZ6xS2AjJBX
+	IjDMYNj1R1D9AxFIlFkBR/wIY3Xdy6wOuiBuHhwxsTgrjjO8OqKN4+G1dEDdtrlm2jNKQHWKCjK
+	XxgXUtUde1jMZwbnKjCutmlUS6KkC7KLn0g1+np1zLMEjzlI41IuemFpHo4yPAD6Xp46d0bNpss
+	nc4vvO2R8nHGLxadZgGcEKKztY3eJmJoQgG5AGURtOJXmVP2GIT3/pQ+edPa/tch8dk1H6hBNBe
+	xnrCbSOEwRkjTWmbN6HV5wG220LcG1nV8E6DmMdXHR9Sag2TWPjCFBQ4xrpFxrM/yLMSj9w==
+X-Received: by 2002:a05:622a:7a0c:b0:55d:37a8:9d96 with SMTP id d75a77b69052e-55e84fc5912mr11973751cf.2.1796813431171;
+        Wed, 09 Dec 2026 02:50:31 -0800 (PST)
+X-Received: by 2002:a05:622a:7a0c:b0:55d:37a8:9d96 with SMTP id d75a77b69052e-55e84fc5912mr11973521cf.2.1796813430734;
+        Wed, 09 Dec 2026 02:50:30 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597bc7a18sm68928066b.29.2026.12.09.02.50.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 02:50:29 -0800 (PST)
+Message-ID: <6f100f27-7307-4fba-af52-dc9e3b2f285b@oss.qualcomm.com>
+Date: Wed, 9 Dec 2026 11:50:25 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -109,57 +115,62 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/3] arm64: dts: qcom: sm8150: Add BWMON nodes
+To: Val Packett <val@packett.cool>, Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, Georgi Djakov <djakov@kernel.org>,
+        linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
+        devicetree@vger.kernel.org
+References: <20261207183918.284220-1-val@packett.cool>
+ <20261207183918.284220-3-val@packett.cool>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261207183918.284220-3-val@packett.cool>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzOSBTYWx0ZWRfX2E1KIntauZMl
+ sVrDKnIk+8pUN55IE1fHnlX1+W3ogdoHycpL9c0jhvkqEogPsAKxMc+Xs+7VI5+wuDA7m0+8nk4
+ hhTCI+6jWRzhxwDK1f0uOGqC3/P9ieQ=
+X-Proofpoint-ORIG-GUID: gCcunrIPjv4UktLOmb6j3YkvZQYP5y7g
+X-Authority-Analysis: v=2.4 cv=brvZl0ai c=1 sm=1 tr=0 ts=6b193278 cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=EUspDBNiAAAA:8 a=jTyTHdmRRXAO-zSSZMoA:9 a=QEXdDO2ut3YA:10
+ a=uxP6HrT_eTzRwkO_Te1X:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzOSBTYWx0ZWRfX1L2/JYjR6RDs
+ rVL4Kd8DbB68TfORU5AVZWfxtoNzJeDe2bR9oGNmg4viV6Mk65vmUXjvRKqAbTkb0ofGGT+Kp1N
+ MIPX3IlRynKrziLgjA8ICWKECNKBjs+5Em5pXOA/2lf82oGGO/gv5wxCqj+YHMoLeS64KY3RR3K
+ ALv4kJuLIkmrNJPLRHti9zn8y+O5C7sGr53vO1suxMTU9U5xxIhZEBpaQ35JA3rMDGMlQNWNtzh
+ X6iqafeF0hSL6WTGXfMyP9o48bvqZs7DIp52JA4UO10JQbKLOjuH/wsWG1s3cgx3vg2qNewdMH1
+ cvRqc+0EC9IdmTEHOw/pExrCp5k8Nt1+ZPx8Q3FdQx1/EtOqtzBvbSf0RHtv18IKFzBTWNCRvZT
+ /G1yzEf4lajOlqCCQq9ueDDYEHEeWudDOViGqXPD5UR9A+EoRJbx2gY0T1Fig6jNSYwDvdma9iF
+ 7LavslYomcdnQeJPeFA==
+X-Proofpoint-GUID: gCcunrIPjv4UktLOmb6j3YkvZQYP5y7g
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 suspectscore=0 phishscore=0 priorityscore=1501
+ lowpriorityscore=0 bulkscore=0 impostorscore=0 adultscore=0 spamscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090039
 
-On So, 2026-12-06 at 05:57 +0000, Arun Iyengar via B4 Relay wrote:
-> From: Arun Iyengar <aiyengar1990@gmail.com>
->=20
-> The RK3588 AV1 IOMMU has no reset lines of its own: it shares the four
-> AV1 resets with the decoder. Get them as released exclusive controls and
-> acquire them only around their use, so that the IOMMU driver can
-> deassert them too.
->=20
-> Suggested-by: Philipp Zabel <p.zabel@pengutronix.de>
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+On 12/7/26 7:39 PM, Val Packett wrote:
+> Add the CPU and LLCC BWMONs (skip the NPU ones for now) on sm8150.
+> 
+> The OPP table is derived from downstream sm8150.dtsi/sdmshrike.dtsi.
+> 
+> While here, fix sorting order on the LLCC itself.
+> 
+> Signed-off-by: Val Packett <val@packett.cool>
 > ---
->  drivers/media/platform/verisilicon/hantro_drv.c       | 10 ++++++++--
->  drivers/media/platform/verisilicon/rockchip_vpu_hw.c  | 12 ++++++++++--
->  drivers/media/platform/verisilicon/stm32mp25_vpu_hw.c |  4 ++++
->  drivers/media/platform/verisilicon/sunxi_vpu_hw.c     |  4 ++++
->  4 files changed, 26 insertions(+), 4 deletions(-)
->=20
-> diff --git a/drivers/media/platform/verisilicon/hantro_drv.c b/drivers/me=
-dia/platform/verisilicon/hantro_drv.c
-> index e268858269ff..26b273cd339d 100644
-> --- a/drivers/media/platform/verisilicon/hantro_drv.c
-> +++ b/drivers/media/platform/verisilicon/hantro_drv.c
-> @@ -1233,7 +1233,9 @@ static int hantro_probe(struct platform_device *pde=
-v)
->  			return PTR_ERR(vpu->clocks[0].clk);
->  	}
-> =20
-> -	vpu->resets =3D devm_reset_control_array_get_optional_exclusive(&pdev->=
-dev);
-> +	/* Released: the IOMMU of a core can share its reset lines. */
-> +	vpu->resets =3D devm_reset_control_array_get(&pdev->dev,
-> +						   RESET_CONTROL_OPTIONAL_EXCLUSIVE_RELEASED);
->  	if (IS_ERR(vpu->resets))
->  		return PTR_ERR(vpu->resets);
-> =20
-> @@ -1309,7 +1311,11 @@ static int hantro_probe(struct platform_device *pd=
-ev)
->  	pm_runtime_use_autosuspend(vpu->dev);
->  	pm_runtime_enable(vpu->dev);
-> =20
-> -	ret =3D reset_control_deassert(vpu->resets);
-> +	ret =3D reset_control_acquire(vpu->resets);
-> +	if (!ret) {
-> +		ret =3D reset_control_deassert(vpu->resets);
-> +		reset_control_release(vpu->resets);
-> +	}
 
-This doesn't seem right. The reset should stay acquired while the VPU
-is running, otherwise another driver could assert the reset at any
-point.
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-regards
-Philipp
+Konrad
