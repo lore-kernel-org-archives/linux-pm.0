@@ -1,98 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796786945;
-	b=SSx9P9CZxlSse43WGhTqzxqmtjFBFpAgQo9J1yIGSHv8vAUmv3enjZh6Y24Yje5tSq9m
-	 Q1gyOd6dUTut7tEgkc0HFCb6lQgC4ppMVbN81bCuHDFdhS7u5f8EeqnnQicqkrRBjSkxM
-	 py4EFUJuc4iZPkAIlBwQ6NyR6rof7m8n94mGLZL7SLjD7H7Jo/MCbGhJlr55s6nr17Ykp
-	 NV/e4WTcAJu38XIPdCY4fNlIwiq6tN0NbPoPNiZmZyohq4pzbOYXXH2VDqVL615t4kkDr
-	 zf67/ku+qqG7aB37PuHuouTiKmwmRQnUGF4bz/1rxHpTMJq33GoJmWGrcf8S6SP3Mrw==
+	t=1796790538;
+	b=1vY9lvRMWGS9bH8cLY6Ovs//RNC3M0RHVCTsMEaoroQc8IeDGEH833NJHcT/6rFB+4X0
+	 NvAHQXajHYtF7aDWI3JDI510cTv7M9B1+m7t1sQYp0U6OuAq64aClXmrWBMUROtIO8nFM
+	 TASOtSMlsSe+T3dscnUJ8pWO/tA8sxLMb9KdvsiVPeDOd5e8Al5a+bQHFc4Os1uDinKxG
+	 TfTTBiW5wWnVPNPJCLur8UklLbeuhi3dFsIqU5y5BZICmLtMReI44SIjPlsDRqrk/ZFW4
+	 jHTa3bkUzU1MW6vQNCHgNB7QaJI7uARZdl6r58ykQWcwmmrbI1OCR+3BsI5Sh9N2F+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796786945;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
-	 Content-Disposition:User-Agent;
-	bh=p5OrprEWqBXu1hUuBS7ruVhu14YRfa2sUHzCRXPjR08=;
-	b=mwhP9WPWTTfv1uNAGphs/HJRJSA7vhTI4FBZzpmhy6La0WZzqmHxEJsyDB2NUpZVqqt4
-	 +Lz5rivYO4/po63/YQHyaoJItVYG1PeqbtIBb9c48uU5Fd9idpt9Ni05hUOsiVPZrYvDL
-	 gMA6rmk/EMFQWSH2mWlWYU4BqX9NeKxtvyShGMiN6CLsN7bBBxVEvbhH59sboh9CkAlPM
-	 N94Lyga1qWTl7RkN5r5RMQog1k0seuEtBgRtdPCoO5LsInKwttXl6EG9U4ahr/0Hnuu1P
-	 X6LiXJHvTShJF7zSUWKOU4eFj6sPJoPp+lJCmKVVM2kpGcLa8CFM+PiKntsA1yc8XQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796790538;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=wgMXW3NxIFtVm6CXjdu6n6OSjxMLeaPoVbEVRjmqx2w=;
+	b=lx8jkS+P+BpvuDgo1F4wCnuuT+p+oBaNqi2Ych9XJi4aZ0Js2RdzfsawAGl/uViui0uQ
+	 DRK2CvjhegwiOgoWW5lgKVz88+3eBMuVYPpgBb4QAHbdodBaZM/yIhGe1pMvOXCUVPW3e
+	 mvKyV99P36Huyb3j10gfnvDkEywz3cgnpq1Jow3RgVXnUgLHc6fUpsyD6KI9ctd/x7zzo
+	 X0nyMrwRosuUfnsvHczf4P3WLt7hXmngWefkXaWa/2q+tKE6k+MA1Mf4ysH3wDmxZDQy1
+	 dnLlgeIfFT6x6ztT5ADZQEEN73v6ELG+/qnQdkcE+fwcbS8ihLQadzBXKrLj+I2Lr9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=QXWfnFjV;
-	arc=none smtp.remote-ip=74.125.224.43
-Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com [74.125.224.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bnR+KBum;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="TiPA8/SP";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23C25606A335
-	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 03:29:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23C25606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C4F2606A31D
+	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 04:28:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C4F2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=QXWfnFjV
-Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-67c24619b19so428363d50.2
-        for <linux-pm@vger.kernel.org>; Tue, 08 Dec 2026 19:29:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bnR+KBum;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TiPA8/SP
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8KjvFM3868097
+	for <linux-pm@vger.kernel.org>; Wed, 9 Dec 2026 04:28:56 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	wgMXW3NxIFtVm6CXjdu6n6OSjxMLeaPoVbEVRjmqx2w=; b=bnR+KBumCiuOXxyT
+	+Z76yYVBBvMtpM2p1j6Eyw86VfROTZqwQt1LhNAHys2UJ/QqMC7XrQF0Nt/ZDhyA
+	ptEOSF+g1Z1icJfDLrYo5MFWZa9UO3Ts6jVR+sS/2CqB9tllnLLPZf7wl9mjZykg
+	LKjqRxl8xxjNx1k8oVYVbpcm/+jPjjwMR9M7ciQPlwEsg4ebvfePKndEiuTheoq4
+	d/N3ydhEEdvFQINVkcFfbbwFWhKsNK9TRSjxsk/4c3qXAlmhxpkDnq4WQ8AASxAl
+	L9Xb5RC6RWDGXU/b/QmB93oV5Vm5yRiNp1Xa3oAoa0l2YHTwjl+YcGd5FhYIOUU6
+	6k/HLw==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jeqh19uby-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-pm@vger.kernel.org>; Wed, 09 Dec 2026 04:28:56 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b42ebf632cso470915a91.2
+        for <linux-pm@vger.kernel.org>; Tue, 08 Dec 2026 20:28:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796786944; x=1797391744; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=p5OrprEWqBXu1hUuBS7ruVhu14YRfa2sUHzCRXPjR08=;
-        b=QXWfnFjVZh5rYdkuGdAyOi2o4Zu9auVNv/x3kKszyfPzNYVThDhZsIXacvognokLrh
-         hbH7a/8ZzIXUdx5OKGlq/09pRxlDdcvpgGxjDIvwXXXvSPey3XB976Oa7VJ4IMpISbQk
-         yq7BpYtSR3G+clU/CRzb48Bx4ABM4zuezjqmw=
+        d=oss.qualcomm.com; s=google; t=1796790535; x=1797395335; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wgMXW3NxIFtVm6CXjdu6n6OSjxMLeaPoVbEVRjmqx2w=;
+        b=TiPA8/SPZqka5ZGiK7noNWlGWfQ6+VBfQtvL/bbDIiT1BkUB0wl846miWJ6K/gQKh9
+         HhRhSuqMGszb85zOpQ3MHhcgFM6U2kwELtUV8pRWJBukByySI8Vy+YGYMmuOJvLA/FEi
+         QrWIDrbxvq6fitD3p31lKoqJX1Dg/rG5fbszbx0jvrPpIFaxSYOuVlLRuK4l/OQO/bwC
+         JRzjQIhV+Ilmu2BJKPIWygdv1J8Q0Ez1Z2O+A0a7Kae4VR8stU2FbnKuUGApWVsJsVsP
+         ffADE/uePWexAljkQ98PJGKW/jWfHaT9qMxlRmSd4r/4kx4QEJmvWtbaTLYsnFjsml47
+         Zp6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796786944; x=1797391744;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=p5OrprEWqBXu1hUuBS7ruVhu14YRfa2sUHzCRXPjR08=;
-        b=QZHpO+HkSxFoOhh4nk3fRbcKuL3kb0y32e7lgAJnWCG+2cxTcZc1RvJjAGkn7VKOCi
-         U8QH5ezcRLgXMQC4XfaWUK9dp9OEXs/aMAxQikRgE2wolTOFgEiY1LGafpEGHhHxUWMq
-         v1Nl9Rcm+texDXXmSW75cbds3CTnPFtJpBXverPrvdR5h88ZWK3rx962JVr9z2931jSX
-         2zFTVeZfrYyKvo13sQebQdRgNtM7UPvYHXAnUmC2gwfbjFzkYktLXUXXIdTywerurn11
-         ftjlW6Kz/HzVIVxwLrHLck691f7Sbjf8pDu875aWWqCLw3yY4hY0GJ31qJ9CRm5Vjrbu
-         uPew==
-X-Forwarded-Encrypted: i=1; AL+hErGfesy2l+3nUEdbW0f/mZfOtiuSDafeDd93zmggpzMPG/pl44x4/xR53rOAKCz7DxuFFMi4pndntg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHEOjsY6NkJDuF4h246wCl/V1nUtTE6522oxQpJaDW34KBhpmwV
-	XY7OAP80YqwIFLWkLrwancjukYRR2E1rqude6Pz2aDU3z8XaraWE0Rqd+eZE5GGAwRA=
-X-Gm-Gg: AZFdTZdF+0PYV/9gbfga/NwyWpywCL0T/3uYWoyhZZk63+QCVZfAU+SQZwDYZXFQ8Vv
-	AgEbV5E8liisz3pIJWnhVU67UPwttzrQKqIJRtVMPJk5R7twb4Jpf7K/gbATd49oWVGPwpk6/Xb
-	+7h5YmpHDYHymmIyy8CjHePhG5GO+Zs7T8trXdODRcQZ7Keb98lcYuikxsj2HpOzMshdqPfIXu0
-	6uxomGSPowklL9hvr6/soh8ERuTGf2t7RbErvdasid5lPtn0uf+zLDVBh35XmQCytY0jsoaXmpN
-	VqSlMBdtvHAhfN0DC70dJZSUj9Zl4yZ1OQWHz4rZf033mQk167gsRXVzY6w8EIbtGZnttBPuQ0a
-	TDdpeb+Eq4y7BtAuJ5VYgWo6BnPo2dJm+z0xJG7xshcyZ3TB+gE/3vPj7beauOjiG77oHhJyn7i
-	hUBCmRu1+Jq5ITPVJ/wk82s1kZXIVudMFafLLI85HMjxIqdBObRak4kmzrugJLA/mv8Na9M/9fP
-	iUgzmEKRkAi6dOWLaE2aRiPiZjLlYUD0l1MvmZm4zsT8hMqMq5dNnxCqHrL1LpeZ110GXMa9gcb
-	nfpZscQ0+6pQDVTJCXHkE9a8g0czCHqu5f3o/doIMUK8RcekkztONUCTSo7uvGb9e5s/xSbU3Hf
-	WbIei0pbO6gdxouMG+hS9uy5atrfSeHTohosT4i2m9zYKZuSp8JpboACzecZ1FPIDRd2S0yqEDn
-	osWd4SCvDxS6KIZfJSwMDgBDSY3MJwxS1k5jlhdusul/pG1V+zYytY46s41yfgXBCUvsKOQY+Ah
-	uwOd0K234+AOfRksI4=
-X-Received: by 2002:a05:690e:12c7:b0:67e:64ae:914d with SMTP id 956f58d0204a3-6802da9b882mr694481d50.24.1796786943975;
-        Tue, 08 Dec 2026 19:29:03 -0800 (PST)
-Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802caf594fsm755757d50.18.2026.12.08.19.29.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 19:29:02 -0800 (PST)
-Date: Tue, 08 Dec 2026 22:29:00 -0500
-Message-ID: <9936677f69b616254b1dc216278de5b7165032b5.1796779323.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH] PM: wakeup: Stop wakeup_sources repeating/skipping when list
- changes
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-    "Rafael J. Wysocki" <rafael@kernel.org>,
-    Danilo Krummrich <dakr@kernel.org>,
-    Johan Hovold <johan@kernel.org>
-Cc: Pavel Machek <pavel@kernel.org>,
-    Len Brown <lenb@kernel.org>,
-    driver-core@lists.linux.dev,
-    linux-pm@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    kernel-team@meta.com
+        d=1e100.net; s=20260707; t=1796790535; x=1797395335;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wgMXW3NxIFtVm6CXjdu6n6OSjxMLeaPoVbEVRjmqx2w=;
+        b=tPzKW5vqCn0lpnVVIH7PIDr6miIYRZrStsg6DLNvC6vrPjCp5k2bEhIoEm7EIpnkPS
+         +dEo3gDBPbkCl35RNPmHZ0iVXQm2HifgXUdLoocv+zhwgqABoAHZR4H3tp2TcO9So59p
+         1qRY0VfDJoYntORQ3ztL2FJx7YQO7pjlziaC9BtWAYBIrmI65TUyB1Z5VWzNn+qz3gET
+         bisD3XntKGs1/iUfQEvF+VZ0UMGR+mPMtb/VHKhCFDCmvSmdWf1+53Z4Fmdg8FPrOYL+
+         5UIcgwXdnhPr9OtvLMIhTXphLWfRl8aESb4H0aQXHJcJcrBvWdzcq/66zRipXe9XN85k
+         oBhw==
+X-Gm-Message-State: AB4q+uFZgIB7GYVT2SKhOQ8BIg5IrAaSIu/cxKU5ZY/jtfnLfXIsjzzi
+	QNDK2XabPbKf09hAYktBTK5gmeSZCdv3POTRqC0XsuEhG48COAZ5kTWuhmZOsc0m7ZU7DaMbN7S
+	TqBD0INF5e6B51J09JRVHvcP4oEnqmFMFxKmaYUvGWuB6G7QX5sTGwT/wKcqNqQ==
+X-Gm-Gg: AZFdTZerAhowhnqjyCK3aebzEzBLoS8YIbZ1b0QyA+BZQ16VW0o7ykSn2/Fl3WScRu+
+	Z4fbBwwo72vsPaYf1BYAUkL9gLfnSgxrf4+czbnm8DsFTeUqhYP4bqwIZ3Fc05SPxPKm837+Yto
+	5GX4/KoZnm6//vaHShNe9GpxXgGbEe1Oqgc4vOEq3SNC8eIUihj9CpOUm6QXoyNwKbEoEPpnGww
+	51zglv/hQ1pNx+HnEPhbLd8fhCZG8R6lIoRpgpe4/Qi9a27e0joIe6yi+BxktWR3wphxxaDQhnV
+	9s8sGDiF6O0pb4aKoURvBjEup+DkOV8JKRoacT1JfRJ+iKEHRa4vrSEIKUYydyPdV8PhcuFFyNJ
+	+L67DO4NVp2+Ruzo8141qnR3QOAuEv+QmwJpV7PtULScPDh6pKyfMmqZeGzOCDPwH5kx2sZLsg8
+	X+YFZBUv7N2LPQPJ7bcRYG8kz5FP3JLD/JtN7QXuyMNg==
+X-Received: by 2002:a17:90b:380d:b0:3b4:22d:e066 with SMTP id 98e67ed59e1d1-3b86f38687cmr1778596a91.5.1796790535191;
+        Tue, 08 Dec 2026 20:28:55 -0800 (PST)
+X-Received: by 2002:a17:90b:380d:b0:3b4:22d:e066 with SMTP id 98e67ed59e1d1-3b86f38687cmr1778572a91.5.1796790534663;
+        Tue, 08 Dec 2026 20:28:54 -0800 (PST)
+Received: from [10.133.33.8] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b884ccde03sm155493a91.15.2026.12.08.20.28.49
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 20:28:54 -0800 (PST)
+Message-ID: <eb39f7ce-938e-481c-b9d7-c42644242b5a@oss.qualcomm.com>
+Date: Wed, 9 Dec 2026 12:28:47 +0800
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -102,168 +114,99 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/2] rust: rcpufreq_dt: Remove unused `CpumaskVar` from
+ `CPUFreqDTDevice`
+To: Priya Bala Govindasamy <pgovind2@uci.edu>, rafael@kernel.org,
+        viresh.kumar@linaro.org, ojeda@kernel.org, boqun@kernel.org,
+        gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org,
+        a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu,
+        dakr@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org,
+        acourbot@nvidia.com, work@onurozkan.dev, nm@ti.com, sboyd@kernel.org
+Cc: linux-pm@vger.kernel.org, rust-for-linux@vger.kernel.org, ardalan@uci.edu,
+        zhiyunq@cs.ucr.edu, dzueck@uci.edu,
+        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+References: <20261208233328.213037-1-pgovind2@uci.edu>
+ <20261208233328.213037-2-pgovind2@uci.edu>
+Content-Language: en-US
+From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+In-Reply-To: <20261208233328.213037-2-pgovind2@uci.edu>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: TYeG-b_T5r0pPYlaaF2ze8VdDnTqT97A
+X-Authority-Analysis: v=2.4 cv=Wc2Z+EhX c=1 sm=1 tr=0 ts=6b18d908 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=VvkyaSL2VutvUyaFQUUA:9 a=QEXdDO2ut3YA:10 a=uKXjsCUrEbL0IQVhDsJ9:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAxNCBTYWx0ZWRfX/9xTcZPweQot
+ DTJx/4mnxZCDOJabpXTe5m1Dp4qBwA5ZuQ1ajPAhvXKYUhc0TTesGvjNNz38nqd0rp/lQdNGYOc
+ KaPz8MtKLYln0iPiifBLtL5qjXhxrG5t939gB34+5GEUQFRdrIcJgBeA5QkIJxA57pvixbPqcbF
+ pxxErPwhPOATuMMjXpPCqB8Z6ZuIyEUMBwpZgB5Q8eRNMOWbuxUvHb/qYVl3cY4UyXz8jEiySH5
+ KLcr1zayhf6A7nfP0BzIr6cjXpgD9sfWOpFq3sIOLYTEft70yzycdwIwEKlkLkU5SI0Q2ziTed+
+ LoE0YWoY/SGgLUFiWxFEACQN73lHyzePdApxKGPBNtA1aTCdGEPzT3v2PKv44WOrGLb//vl7wOg
+ P7rdnWNA48AxAwsGh4erZly6k61UODf9iXEQQ/KJN4pGgypbca5PSR5NwcdEwTtud+JEUEQBTg3
+ gyneWbzcIXk7vtZFA2Q==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAxNCBTYWx0ZWRfX3Qj/jaT51Wi7
+ TXJxafeYpvwQFSt9zEl2fQ6q5iERcCi8uuEy3rw7bpcowh9nbgMsBtERg7fREJ+WiQrh5+6HBe2
+ TMrynOjG/RmIENuvhME9OgSgCnF6t6I=
+X-Proofpoint-GUID: TYeG-b_T5r0pPYlaaF2ze8VdDnTqT97A
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 suspectscore=0 bulkscore=0 impostorscore=0
+ lowpriorityscore=0 phishscore=0 adultscore=0 spamscore=0 clxscore=1015
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090014
 
-I noticed this while working on another patch [0].
+On 12/9/2026 7:33 AM, Priya Bala Govindasamy wrote:
+> `_mask` is never read after `init()` and does not need to be stored
+> in `CPUFreqDTDevice`. `CpumaskVar` does not implement `Sync` (or `Send`
+> with `CONFIG_CPUMASK_OFFSTACK`). Removing it is necessary to allow
+> `CPUFreqDTDevice` to implement `Send + Sync`.
+> 
+> Reported-by: Dylan Zueck <dzueck@uci.edu>
+> Signed-off-by: Priya Bala Govindasamy <pgovind2@uci.edu>
+> ---
+>   drivers/cpufreq/rcpufreq_dt.rs | 4 ----
+>   1 file changed, 4 deletions(-)
+> 
+> diff --git a/drivers/cpufreq/rcpufreq_dt.rs b/drivers/cpufreq/rcpufreq_dt.rs
+> index 2b1f18b7a1e7..69b1ad66f5ac 100644
+> --- a/drivers/cpufreq/rcpufreq_dt.rs
+> +++ b/drivers/cpufreq/rcpufreq_dt.rs
+> @@ -45,7 +45,6 @@ fn find_supply_names(dev: &Device, cpu: cpu::CpuId) -> Option<KVec<CString>> {
+>   struct CPUFreqDTDevice {
+>       opp_table: opp::Table,
+>       freq_table: opp::FreqTable,
+> -    _mask: CpumaskVar,
+>       _token: Option<opp::ConfigToken>,
+>       _clk: Clk,
+>   }
+> @@ -140,13 +139,10 @@ fn init(policy: &mut cpufreq::Policy) -> Result<Self::PData> {
+>           // SAFETY: The returned `clk` is not dropped while it is getting used by the C code.
+>           let clk = unsafe { policy.set_clk(dev, None)? };
+>   
+> -        mask.copy(policy.cpus());
 
-When a read() of /sys/kernel/debug/wakeup_sources needs more of the
-list, seq_read_iter() calls wakeup_sources_stats_seq_start() with the
-number of sources it has shown so far. But this is fragile, because
-wakeup_source_add() puts new sources at the head.
+mask.copy(policy.cpus()) copies mask into policy->cpus, just like
+cpumask_copy(policy->cpus, priv->cpus) in cpufreq-dt.c.
+Is there a reason to remove this copy?
 
-When a wakeup source is registered between two read() calls, the count
-then lands one entry earlier in the list, so the reader shows the last
-source it had already shown again. The new source is not shown in that
-read. When a source the reader has already shown is unregistered, the
-count lands one entry later, so a source it has not yet shown gets
-skipped.
 
-This doesn't even need a race:
+> -
+>           Ok(Arc::new(
+>               CPUFreqDTDevice {
+>                   opp_table,
+>                   freq_table,
+> -                _mask: mask,
+>                   _token: token,
+>                   _clk: clk,
+>               },
 
-    # { cat; echo enabled > /sys/class/tty/ttyS0/power/wakeup; cat; } \
-        < /sys/kernel/debug/wakeup_sources | cut -f1 | tail -4
-    PNP0A08:00
-    deleted
-    PNP0A08:00
-    deleted
 
-So instead, let's find the place again by a key rather than by counting.
-We can't use ws->id since it comes from an IDA and is reused. But
-sources are only ever added at the head, so we can just give each new
-one a higher list_id in wakeup_source_add(), which works nicely.
-
-Link: https://lore.kernel.org/lkml/16413db87c8b5e5a8b0f8e1002bb34c4287b7646.1796763728.git.chris@chrisdown.name/ [0]
-Fixes: 00ee22c28915 ("PM / wakeup: Use seq_open() to show wakeup stats")
-Signed-off-by: Chris Down <chris@chrisdown.name>
----
- drivers/base/power/wakeup.c | 35 ++++++++++++++++++++++++++---------
- include/linux/pm_wakeup.h   |  2 ++
- 2 files changed, 28 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/base/power/wakeup.c b/drivers/base/power/wakeup.c
-index 80b497de2deb..a470d0c61c3d 100644
---- a/drivers/base/power/wakeup.c
-+++ b/drivers/base/power/wakeup.c
-@@ -61,6 +61,7 @@ static DEFINE_RAW_SPINLOCK(events_lock);
- static void pm_wakeup_timer_fn(struct timer_list *t);
- 
- static LIST_HEAD(wakeup_sources);
-+static u64 wakeup_sources_list_id;
- 
- static DECLARE_WAIT_QUEUE_HEAD(wakeup_count_wait_queue);
- 
-@@ -174,6 +175,7 @@ static void wakeup_source_add(struct wakeup_source *ws)
- 	ws->active = false;
- 
- 	raw_spin_lock_irqsave(&events_lock, flags);
-+	ws->list_id = ++wakeup_sources_list_id;
- 	list_add_rcu(&ws->entry, &wakeup_sources);
- 	raw_spin_unlock_irqrestore(&events_lock, flags);
- }
-@@ -1086,22 +1088,31 @@ static int print_wakeup_source_stats(struct seq_file *m,
- 	return 0;
- }
- 
-+/*
-+ * Wakeup sources are only ever added at the head of the list, so the list is
-+ * in decreasing list_id order.
-+ */
-+struct wakeup_sources_stats_iter {
-+	int srcuidx;
-+	u64 bound;
-+};
-+
- static void *wakeup_sources_stats_seq_start(struct seq_file *m,
- 					loff_t *pos)
- {
-+	struct wakeup_sources_stats_iter *iter = m->private;
- 	struct wakeup_source *ws;
--	loff_t n = *pos;
--	int *srcuidx = m->private;
- 
--	if (n == 0) {
-+	if (*pos == 0) {
- 		seq_puts(m, "name\t\tactive_count\tevent_count\twakeup_count\t"
- 			"expire_count\tactive_since\ttotal_time\tmax_time\t"
- 			"last_change\tprevent_suspend_time\n");
-+		iter->bound = U64_MAX;
- 	}
- 
--	*srcuidx = srcu_read_lock(&wakeup_srcu);
-+	iter->srcuidx = srcu_read_lock(&wakeup_srcu);
- 	list_for_each_entry_rcu_locked(ws, &wakeup_sources, entry) {
--		if (n-- <= 0)
-+		if (ws->list_id < iter->bound)
- 			return ws;
- 	}
- 
-@@ -1111,6 +1122,7 @@ static void *wakeup_sources_stats_seq_start(struct seq_file *m,
- static void *wakeup_sources_stats_seq_next(struct seq_file *m,
- 					void *v, loff_t *pos)
- {
-+	struct wakeup_sources_stats_iter *iter = m->private;
- 	struct wakeup_source *ws = v;
- 	struct wakeup_source *next_ws = NULL;
- 
-@@ -1121,17 +1133,21 @@ static void *wakeup_sources_stats_seq_next(struct seq_file *m,
- 		break;
- 	}
- 
--	if (!next_ws)
-+	if (next_ws) {
-+		iter->bound = next_ws->list_id + 1;
-+	} else {
-+		iter->bound = 0;
- 		print_wakeup_source_stats(m, &deleted_ws);
-+	}
- 
- 	return next_ws;
- }
- 
- static void wakeup_sources_stats_seq_stop(struct seq_file *m, void *v)
- {
--	int *srcuidx = m->private;
-+	struct wakeup_sources_stats_iter *iter = m->private;
- 
--	srcu_read_unlock(&wakeup_srcu, *srcuidx);
-+	srcu_read_unlock(&wakeup_srcu, iter->srcuidx);
- }
- 
- /**
-@@ -1157,7 +1173,8 @@ static const struct seq_operations wakeup_sources_stats_seq_ops = {
- 
- static int wakeup_sources_stats_open(struct inode *inode, struct file *file)
- {
--	return seq_open_private(file, &wakeup_sources_stats_seq_ops, sizeof(int));
-+	return seq_open_private(file, &wakeup_sources_stats_seq_ops,
-+				sizeof(struct wakeup_sources_stats_iter));
- }
- 
- static const struct file_operations wakeup_sources_stats_fops = {
-diff --git a/include/linux/pm_wakeup.h b/include/linux/pm_wakeup.h
-index 41e8f344a205..d6d38b0529e2 100644
---- a/include/linux/pm_wakeup.h
-+++ b/include/linux/pm_wakeup.h
-@@ -23,6 +23,7 @@ struct wake_irq;
-  * @name: Name of the wakeup source
-  * @id: Wakeup source id
-  * @entry: Wakeup source list entry
-+ * @list_id: Orders the wakeup sources list, decreasing from the head
-  * @lock: Wakeup source lock
-  * @wakeirq: Optional device specific wakeirq
-  * @timer: Wakeup timer list
-@@ -44,6 +45,7 @@ struct wakeup_source {
- 	const char 		*name;
- 	int			id;
- 	struct list_head	entry;
-+	u64			list_id;
- 	spinlock_t		lock;
- 	struct wake_irq		*wakeirq;
- 	struct timer_list	timer;
-
-base-commit: 2be919e7ba510b63c0bdbf50b18dec8bb2568687
 -- 
-2.56.1
-
+Thx and BRs,
+Zhongqiu Han
