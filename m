@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796842851;
-	b=CvQR6GJUprnQMn1rfjRROpVCO/BIoUZGqzk0+jIdEcwKvX57tMMnxbTtK7GpODv72TvP
-	 CHS8+bna2K6XEbmcVOVJy3RMoEvXgFUmkEtSX5dPHtS2sVaDGq4fwu/5kIl6qhWtR5FsD
-	 C4BjBrpxMuQzoXKId8Tv4GTH7c/1jZmpt0xWN5cs/De9DMUh8LEh4vvIPOusfu2lkfAqx
-	 lOC4Dxs+D/qUdnDQ1V+BtCz8igqKNdQsRj8MzERWQGbMpgPGFrQYPNXlMdhK+MwE2dFgT
-	 e+Pz90CaPT3nTt927628Lsc2u6CCK+tsWnhBXgVabKTu8GVJh8567BjkYGoGai7K59A==
+	t=1796842846;
+	b=UQQjjzisXxLjGZR/fqSk9pwT1tmpc47zLe2Zv6uLFssIcsrGqRw9VIujFfEKbvGLbbjj
+	 /2isxL96NKKGorwDzCOwgvOxJdmy3AueY/3jLj3mUgCUP21RyN2pELGil7PT0PEgGJXCM
+	 aQOMuvEe0Oi5eHD29dmfSOrFD8Cr3WcdJcAD11z8o9xWxINN2ZS1LPBTFcpnYEzeo3JH+
+	 R350u6PgD3TgcoLXycvVVsmOk17ZLWthlrZW1gpD3d/bzRiyf+KtdvrP+T+dmtOpTSjR/
+	 YEhi7L6GyfXimkVWdh9LlBdyYoSelaBMSb0+oi/zvDfzBtQt1guSJkOadBIy6GTcKWA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842851;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796842846;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=3X1P56MXmTNDO8THK7+Y4CroaH3NPQCVGE7kKx5Qiqk=;
-	b=jnlSfNI2mGBdYjsFZqQjCbu5rsTGVif0zsXoZSdC+LcBysyD7EbbTmddzb/DOsLVXMdn
-	 /OfdxD3gghvST19KPcj+L/dlbbNVDnGgZkaOcGHOrSbVJX73yBBz8VSY9nhKKDZzq2MhX
-	 VX7AYwUln+U//ozDxZeB14PGp878lNSqNSPqxFVD6TgcQIsiTC4jopy1qRtdkh331t4/m
-	 GnGr5WURsrSKUOz/nz3m6+tXdG/lkfSjCdLUFaazAp4Pm9yWbCVI5LGA1xkua1w2JRdlA
-	 OxyEj71NEpKcTgGE3cC7fFKclV6gPQTAREThGAXQzGeOwtNEysKxWR2SSBjeEqNGcRg==
+	bh=8vpe+VanEKRtuBkt4ZcTNFw/k2yp/QXEtEq8vFUxNyY=;
+	b=L+4Ai5LVr5GQhUZ2y0ad9GbA6IuTmWlhFrjnGisyIDwjNDpC9L2+krOtVD66i7UczD2Q
+	 STEysxezdAQuPlwGkqXtYx07jiqBAFB3UY04CnBEuYFvDJYSEwZasiYfCZWwAkztm2K68
+	 S/k4zF3qzGkYDqgP1EqLtp4rIoIWyX+q4jr9MSlfxhMx9IYvBg1bQR/OhoMmRLp5guF/X
+	 HcUFEXn/jliJ3X0gA2QkYCLIk9Q69w2F70nXlvHjdDPI4BCk67oVXODndy7c56B9grL2y
+	 am9Y8l50cQ3aX42CQfpXq64nHL5YK46UQLIttwFXl974NejekhMCM+COCdW0B4XiVUQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=CwGYGh7A;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=eupCyExG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FBFF606A31A;
-	Wed,  9 Dec 2026 19:00:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FBFF606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13653606A330;
+	Wed,  9 Dec 2026 19:00:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13653606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=CwGYGh7A
-ARC-Seal: i=1; a=rsa-sha256; t=1796842801; cv=none; 
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=eupCyExG
+ARC-Seal: i=1; a=rsa-sha256; t=1796842793; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=LJe6mZGkNf41D+xi+9MNZx5uohGH4Tn0BBME4hJwufz0ckvkGZWfTXMTJiacIqNcLobQV32MFFx1jRgxYySm/sizeWkNE1Ge2IT7slmpkADXN/pxr9VhH5nL5DYrFQQK0rx8bdisUvd4kB84z/EAA+UrfiW3sr+nz0V7Z69fBQc=
+	b=fntoWz4Cx7AgVLEosW3NT2azOyPvdoUONZnHIuhWgZhDc+LECIYFMl6dJijyKps/UT9W+GJmxjSdZAuFTttXczfLTpEZ5Mor1QP+1S3Tc2LwYzk7l0kY73H3Ue2hkWQeWTjCEYVUcaD/uuZwvtQWGRilcKYJVEaR7EjIJI9/z7o=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796842801; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=3X1P56MXmTNDO8THK7+Y4CroaH3NPQCVGE7kKx5Qiqk=; 
-	b=XMPeWwBdM8S8CH3+p/Em/h4LNZEU3p22x4677CJe1sw0UmNg4ppNqut/vVqKqB1TBb1dOH8E4283sXejPmQtJYmfn5RG1HSnWCE9Zyd0rpXMHKhrgG1SyJlL+4zHXp880zyvRWJ4gDVnIH+h13fN+V9BCKgsQAfvIzyhtRyenIc=
+	t=1796842793; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=8vpe+VanEKRtuBkt4ZcTNFw/k2yp/QXEtEq8vFUxNyY=; 
+	b=KgLSUSzEtFv4A4oAZmkCLWkEb2D8pLcOH4mmJmrRNmnzYe75+j02vZFf+vaa1+JiPQo3gO5RjNKqFthtGz79CtyrVZK1aFImraogXrz36blrd5WmZXdSreegZ9BfflJHn/bfFsdUy5jx7IR0yWYbvW1pw1t5IUPdF7cyhO2A0h4=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=collabora.com;
 	spf=pass  smtp.mailfrom=daniel.almeida@collabora.com;
 	dmarc=pass header.from=<daniel.almeida@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=CwGYGh7AkMZSuZgX1IdFlkBpKnNAE6AA/wkOlLg9E0T8b1fawJHvabPDLnakNpNV7ivd27r0azcm+DGOiRW4y14nfOb1Wgl8oQVRhhMsTwr4rfs+AVGXE4mKOLmIo2RV/PTrZKpdpKyCDEpWsOHV+5ZUGWLjkg3rSreiYwwQeDA=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=3X1P56MXmTNDO8THK7+Y4CroaH3NPQCVGE7kKx5Qiqk=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796842798572647.8556743892667;
-	Wed, 9 Dec 2026 10:59:58 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=eupCyExGwDOJM1+nbFzVLj9aBPnZH008hYjOw27a0SQBtqBz6SCeqsaSPWETWQjD/W7Ywx+NBJ3/n/xmVmYLmW26ov9Izs7A76JLMUNrjdFPg7lhUod1IV2OBjGKuEAE6yT2PTn5fNkXB/ppK+OJacW8vX8Xxycq/U4qUsu44rY=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=8vpe+VanEKRtuBkt4ZcTNFw/k2yp/QXEtEq8vFUxNyY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 179684279045063.16151472713341;
+	Wed, 9 Dec 2026 10:59:50 -0800 (PST)
 From: Daniel Almeida <daniel.almeida@collabora.com>
-Date: Wed, 09 Dec 2026 15:58:48 -0300
-Subject: [PATCH v7 4/5] rust: clk: add guards for scoped prepare and enable
+Date: Wed, 09 Dec 2026 15:58:47 -0300
+Subject: [PATCH v7 3/5] rust: clk: use the type-state pattern
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -61,7 +61,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-clk-type-state-v7-4-98ad23e9dc4d@collabora.com>
+Message-Id: <20261209-clk-type-state-v7-3-98ad23e9dc4d@collabora.com>
 References: <20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com>
 In-Reply-To: <20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, 
@@ -90,295 +90,796 @@ Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
 X-Mailer: b4 0.15.2
 X-ZohoMailClient: External
 
-The state transitions consume the Clk, so a driver that keeps a
-Clk<Prepared> in its data cannot enable it for a short section without
-moving it out and back in. A clock handle also holds at most one count
-of clk_prepare() and one of clk_enable().
+The current Clk abstraction can still be improved on the following issues:
 
-Add EnabledGuard, PreparedGuard and PrepareEnabledGuard, returned by
-Clk::enable_guard(), Clk::prepare_guard() and
-Clk::prepare_enable_guard(). Each guard borrows the Clk, takes its count
-when it is created and releases it when it is dropped. It dereferences
-to the clock in the higher state, so a function that takes a
-&Clk<Enabled> also accepts an EnabledGuard. Several guards may borrow the
-same Clk, and the borrow keeps the Clk from being dropped or moved to
-another state while a guard is alive.
+a) It only keeps track of a count to clk_get(), which means that users have
+to manually call disable() and unprepare(), or a variation of those, like
+disable_unprepare().
 
-There are no users yet.
+b) It allows repeated calls to prepare() or enable(), but it keeps no track
+of how often these were called, i.e., it's currently legal to write the
+following:
 
-Suggested-by: Alexandre Courbot <acourbot@nvidia.com>
-Suggested-by: Gary Guo <gary@garyguo.net>
+clk.prepare();
+clk.prepare();
+clk.enable();
+clk.enable();
+
+And nothing gets undone on drop().
+
+c) It does not let a user express the state of the clk through the
+type system. For example, there is currently no way to encode that a Clk is
+enabled via the type system alone.
+
+Following the Regulator abstraction, switch this abstraction to use the
+type-state pattern instead. It solves both a) and b) by establishing a
+number of states and the valid ways to transition between them. It also
+automatically undoes any call to clk_get(), clk_prepare() and clk_enable()
+as applicable on drop(), so users do not have to do anything special
+before Clk goes out of scope.
+
+It solves c) by directly encoding the state of the Clk into the type, e.g.:
+Clk<Enabled> is now known to be a Clk that is enabled.
+
+The INVARIANTS section for Clk is expanded to highlight the relationship
+between the states and the respective reference counts that are owned by
+each of them.
+
+The examples are expanded to highlight how a user can transition between
+states, as well as highlight some of the shortcuts built into the API.
+
+The current implementation is also more flexible, in the sense that it
+allows for more states to be added in the future. This lets us implement
+different strategies for handling clocks, including one that mimics the
+current API, allowing for multiple calls to prepare() and enable().
+
+The users (cpufreq, rcpufreq_dt, tyr and pwm-th1520) are updated by this
+patch (and not a separate one) to reflect the new changes. This is needed,
+because otherwise this patch would break the build.
+
 Reviewed-by: Alice Ryhl <aliceryhl@google.com>
 Acked-by: Danilo Krummrich <dakr@kernel.org>
 Signed-off-by: Daniel Almeida <daniel.almeida@collabora.com>
 ---
- rust/kernel/clk.rs | 218 +++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 218 insertions(+)
+ drivers/cpufreq/rcpufreq_dt.rs |   7 +-
+ drivers/gpu/drm/tyr/driver.rs  |  35 ++--
+ drivers/pwm/pwm_th1520.rs      |  20 +-
+ rust/kernel/clk.rs             | 440 ++++++++++++++++++++++++++++++++++-------
+ rust/kernel/cpufreq.rs         |   8 +-
+ 5 files changed, 395 insertions(+), 115 deletions(-)
 
+diff --git a/drivers/cpufreq/rcpufreq_dt.rs b/drivers/cpufreq/rcpufreq_dt.rs
+index 2b1f18b7a1e7..4b60fb7fa869 100644
+--- a/drivers/cpufreq/rcpufreq_dt.rs
++++ b/drivers/cpufreq/rcpufreq_dt.rs
+@@ -3,7 +3,10 @@
+ //! Rust based implementation of the cpufreq-dt driver.
+ 
+ use kernel::{
+-    clk::Clk,
++    clk::{
++        Clk,
++        Unprepared, //
++    },
+     cpu,
+     cpufreq, //
+     cpumask::CpumaskVar,
+@@ -47,7 +50,7 @@ struct CPUFreqDTDevice {
+     freq_table: opp::FreqTable,
+     _mask: CpumaskVar,
+     _token: Option<opp::ConfigToken>,
+-    _clk: Clk,
++    _clk: Clk<Unprepared>,
+ }
+ 
+ #[derive(Default)]
+diff --git a/drivers/gpu/drm/tyr/driver.rs b/drivers/gpu/drm/tyr/driver.rs
+index aeda35b82322..c280f970383d 100644
+--- a/drivers/gpu/drm/tyr/driver.rs
++++ b/drivers/gpu/drm/tyr/driver.rs
+@@ -1,7 +1,10 @@
+ // SPDX-License-Identifier: GPL-2.0 or MIT
+ 
+ use kernel::{
+-    clk::Clk,
++    clk::{
++        Clk,
++        Enabled, //
++    },
+     device::{
+         Bound,
+         Core,
+@@ -116,13 +119,9 @@ fn probe<'bound>(
+         _info: Option<&'bound Self::IdInfo>,
+     ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
+         pin_init::pin_init_scope(move || {
+-            let core_clk = Clk::get(pdev.as_ref(), Some(c"core"))?;
+-            let stacks_clk = Clk::get_optional(pdev.as_ref(), Some(c"stacks"))?;
+-            let coregroup_clk = Clk::get_optional(pdev.as_ref(), Some(c"coregroup"))?;
+-
+-            core_clk.prepare_enable()?;
+-            stacks_clk.prepare_enable()?;
+-            coregroup_clk.prepare_enable()?;
++            let core_clk = Clk::<Enabled>::get(pdev.as_ref(), Some(c"core"))?;
++            let stacks_clk = Clk::<Enabled>::get_optional(pdev.as_ref(), Some(c"stacks"))?;
++            let coregroup_clk = Clk::<Enabled>::get_optional(pdev.as_ref(), Some(c"coregroup"))?;
+ 
+             let mali_regulator = Regulator::<regulator::Enabled>::get(pdev.as_ref(), c"mali")?;
+             let sram_regulator = Regulator::<regulator::Enabled>::get(pdev.as_ref(), c"sram")?;
+@@ -169,9 +168,9 @@ fn probe<'bound>(
+                         pdev,
+                         fw: firmware,
+                         clks <- new_mutex!(Clocks {
+-                            core: core_clk,
+-                            stacks: stacks_clk,
+-                            coregroup: coregroup_clk,
++                            _core: core_clk,
++                            _stacks: stacks_clk,
++                            _coregroup: coregroup_clk,
+                         }),
+                         regulators <- new_mutex!(Regulators {
+                             _mali: mali_regulator,
+@@ -219,17 +218,9 @@ impl drm::Driver for TyrDrmDriver {
+ }
+ 
+ struct Clocks {
+-    core: Clk,
+-    stacks: Clk,
+-    coregroup: Clk,
+-}
+-
+-impl Drop for Clocks {
+-    fn drop(&mut self) {
+-        self.core.disable_unprepare();
+-        self.stacks.disable_unprepare();
+-        self.coregroup.disable_unprepare();
+-    }
++    _core: Clk<Enabled>,
++    _stacks: Clk<Enabled>,
++    _coregroup: Clk<Enabled>,
+ }
+ 
+ struct Regulators {
+diff --git a/drivers/pwm/pwm_th1520.rs b/drivers/pwm/pwm_th1520.rs
+index 728993998446..5180b912efad 100644
+--- a/drivers/pwm/pwm_th1520.rs
++++ b/drivers/pwm/pwm_th1520.rs
+@@ -21,7 +21,10 @@
+ //!
+ 
+ use kernel::{
+-    clk::Clk,
++    clk::{
++        Clk,
++        Enabled, //
++    },
+     device::{
+         Bound,
+         Core,
+@@ -87,11 +90,11 @@ struct Th1520WfHw {
+ }
+ 
+ /// The driver's private data struct. It holds all necessary devres managed resources.
+-#[pin_data(PinnedDrop)]
++#[pin_data]
+ struct Th1520PwmDriverData {
+     #[pin]
+     iomem: DevresIoMem<TH1520_PWM_REG_SIZE>,
+-    clk: Clk,
++    clk: Clk<Enabled>,
+ }
+ 
+ impl pwm::PwmOps for Th1520PwmDriverData {
+@@ -294,13 +297,6 @@ fn write_waveform(
+     }
+ }
+ 
+-#[pinned_drop]
+-impl PinnedDrop for Th1520PwmDriverData {
+-    fn drop(self: Pin<&mut Self>) {
+-        self.clk.disable_unprepare();
+-    }
+-}
+-
+ struct Th1520PwmPlatformDriver;
+ 
+ kernel::of_device_table!(
+@@ -321,9 +317,7 @@ fn probe<'bound>(
+         let dev = pdev.as_ref();
+         let request = pdev.io_request_by_index(0).ok_or(ENODEV)?;
+ 
+-        let clk = Clk::get(dev, None)?;
+-
+-        clk.prepare_enable()?;
++        let clk = Clk::<Enabled>::get(dev, None)?;
+ 
+         // TODO: Get exclusive ownership of the clock to prevent rate changes.
+         // The Rust equivalent of `clk_rate_exclusive_get()` is not yet available.
 diff --git a/rust/kernel/clk.rs b/rust/kernel/clk.rs
-index 5ea2f04f8e6e..f4f2f8d046af 100644
+index a16bca9c1bb5..5ea2f04f8e6e 100644
 --- a/rust/kernel/clk.rs
 +++ b/rust/kernel/clk.rs
-@@ -109,6 +109,7 @@ mod common_clk {
-     use core::{
-         marker::PhantomData,
-         mem::ManuallyDrop,
-+        ops::Deref,
-         ptr, //
+@@ -95,7 +95,10 @@ fn from(freq: Hertz) -> Self {
+ mod common_clk {
+     use super::Hertz;
+     use crate::{
+-        device::Device,
++        device::{
++            Bound,
++            Device, //
++        },
+         error::{
+             from_err_ptr,
+             to_result, //
+@@ -103,12 +106,116 @@ mod common_clk {
+         prelude::*, //
      };
  
-@@ -228,6 +229,11 @@ fn from(err: Error<State>) -> Self {
-     /// `clk_prepare()`, and the [`Enabled`] state is associated with a single
-     /// count of both `clk_prepare()` and `clk_enable()`.
+-    use core::ptr;
++    use core::{
++        marker::PhantomData,
++        mem::ManuallyDrop,
++        ptr, //
++    };
++
++    mod private {
++        pub trait Sealed {}
++
++        impl Sealed for super::Unprepared {}
++        impl Sealed for super::Prepared {}
++        impl Sealed for super::Enabled {}
++    }
++
++    /// A trait representing the different states that a [`Clk`] can be in.
++    pub trait ClkState: private::Sealed {
++        /// Whether the clock is enabled in this state.
++        const ENABLED: bool;
++
++        /// Whether the clock is prepared in this state.
++        const PREPARED: bool;
++    }
++
++    /// A state where the [`Clk`] is not prepared and not enabled.
++    pub struct Unprepared;
++
++    /// A state where the [`Clk`] is prepared but not enabled.
++    pub struct Prepared;
++
++    /// A state where the [`Clk`] is both prepared and enabled.
++    pub struct Enabled;
++
++    impl ClkState for Unprepared {
++        const ENABLED: bool = false;
++        const PREPARED: bool = false;
++    }
++
++    impl ClkState for Prepared {
++        const ENABLED: bool = false;
++        const PREPARED: bool = true;
++    }
++
++    impl ClkState for Enabled {
++        const ENABLED: bool = true;
++        const PREPARED: bool = true;
++    }
++
++    /// An error that can occur when trying to convert a [`Clk`] between states.
++    pub struct Error<State: ClkState> {
++        /// The error that occurred.
++        pub error: kernel::error::Error,
++
++        /// The [`Clk`] that caused the error, so that the operation may be
++        /// retried.
++        pub clk: Clk<State>,
++    }
++
++    impl<State: ClkState> core::fmt::Debug for Error<State> {
++        fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
++            self.error.fmt(f)
++        }
++    }
++
++    impl<State: ClkState> From<Error<State>> for kernel::error::Error {
++        /// Discards the [`Clk`] and keeps only the error code.
++        ///
++        /// This makes the fallible state transitions usable with the `?`
++        /// operator when the caller does not need to retry the operation on the
++        /// original [`Clk`], e.g.:
++        ///
++        /// ```
++        /// use kernel::clk::{
++        ///     Clk,
++        ///     Enabled,
++        ///     Unprepared,
++        /// };
++        /// use kernel::device::{
++        ///     Bound,
++        ///     Device,
++        /// };
++        ///
++        /// fn get_enabled(dev: &Device<Bound>) -> Result<Clk<Enabled>> {
++        ///     let clk = Clk::<Unprepared>::get(dev, Some(c"apb_clk"))?
++        ///         .prepare()?
++        ///         .enable()?;
++        ///     Ok(clk)
++        /// }
++        /// ```
++        #[inline]
++        fn from(err: Error<State>) -> Self {
++            err.error
++        }
++    }
+ 
+     /// A reference-counted clock.
      ///
-+    /// A shared reference to a [`Clk<Prepared>`] or a [`Clk<Enabled>`] may also
-+    /// be obtained from a [`PreparedGuard`], an [`EnabledGuard`] or a
-+    /// [`PrepareEnabledGuard`]. In that case, the guard owns the counts of that
-+    /// state for as long as the reference is alive.
+     /// Rust abstraction for the C [`struct clk`].
+     ///
++    /// A [`Clk`] instance represents a clock that can be in one of several
++    /// states: [`Unprepared`], [`Prepared`], or [`Enabled`].
 +    ///
-     /// All states are associated with a single count of `clk_get()`.
++    /// No action needs to be taken when a [`Clk`] is dropped. The calls to
++    /// `clk_disable()` and `clk_unprepare()` will be made as applicable.
++    /// Since `clk_unprepare()` may sleep, a [`Clk<Prepared>`] or a
++    /// [`Clk<Enabled>`] must not be dropped in atomic context.
++    ///
++    /// An optional [`Clk`] is treated like a regular [`Clk`], but its
++    /// inner `struct clk` pointer is `NULL`. This interfaces correctly with the
++    /// C API and also exposes all the methods of a regular [`Clk`] to users.
++    ///
+     /// # Invariants
      ///
+     /// A [`Clk`] instance holds either a pointer to a valid [`struct clk`] created by the C
+@@ -117,6 +224,12 @@ mod common_clk {
+     /// Instances of this type are reference-counted. Calling [`Clk::get`] ensures that the
+     /// allocation remains valid for the lifetime of the [`Clk`].
+     ///
++    /// The [`Prepared`] state is associated with a single count of
++    /// `clk_prepare()`, and the [`Enabled`] state is associated with a single
++    /// count of both `clk_prepare()` and `clk_enable()`.
++    ///
++    /// All states are associated with a single count of `clk_get()`.
++    ///
      /// # Examples
-@@ -317,6 +323,43 @@ fn from(err: Error<State>) -> Self {
-     /// }
-     /// ```
      ///
-+    /// Drivers that keep a clock around in a lower state can take a guard
-+    /// instead of moving the clock through the states, e.g. to have it running
-+    /// for a short section:
-+    ///
-+    /// ```
-+    /// use kernel::clk::{
-+    ///     Clk,
-+    ///     Hertz,
+     /// The following example demonstrates how to obtain and configure a clock for a device.
+@@ -124,14 +237,30 @@ mod common_clk {
+     /// ```
+     /// use kernel::clk::{
+     ///     Clk,
++    ///     Enabled,
+     ///     Hertz,
 +    ///     Prepared,
 +    ///     Unprepared,
 +    /// };
++    /// use kernel::device::{
++    ///     Bound,
++    ///     Device,
+     /// };
+-    /// use kernel::device::Device;
+     ///
+-    /// fn configure_clk(dev: &Device) -> Result {
+-    ///     let clk = Clk::get(dev, Some(c"apb_clk"))?;
++    /// fn configure_clk(dev: &Device<Bound>) -> Result {
++    ///     // Each state has its own `Clk::get`, e.g.:
++    ///     let clk: Clk<Enabled> = Clk::<Enabled>::get(dev, Some(c"apb_clk"))?;
+     ///
+-    ///     clk.prepare_enable()?;
++    ///     // Any other state is also possible, e.g.:
++    ///     let clk: Clk<Prepared> = Clk::<Prepared>::get(dev, Some(c"bus_clk"))?;
 +    ///
-+    /// fn read_rate(clk: &Clk<Prepared>) -> Result<Hertz> {
-+    ///     let enabled = clk.enable_guard()?;
++    ///     // Later:
++    ///     //
++    ///     // `?` works directly thanks to `From<Error<State>>`. The failed
++    ///     // `Clk` is dropped on error. Match on the returned `Error<State>`
++    ///     // instead (its `clk` field is the original `Clk`) if you want to
++    ///     // retry the operation.
++    ///     let clk: Clk<Enabled> = clk.enable()?;
+     ///
+     ///     let expected_rate = Hertz::from_ghz(1);
+     ///
+@@ -139,37 +268,105 @@ mod common_clk {
+     ///         clk.set_rate(expected_rate)?;
+     ///     }
+     ///
+-    ///     clk.disable_unprepare();
++    ///     // Nothing is needed here. The drop implementation will undo any
++    ///     // operations as appropriate.
+     ///     Ok(())
+     /// }
 +    ///
-+    ///     // The clock is enabled until `enabled` goes out of scope.
-+    ///     Ok(enabled.rate())
-+    /// }
++    /// fn shutdown(clk: Clk<Enabled>) -> Result {
++    ///     // The states can also be traversed in reverse:
++    ///     let clk: Clk<Prepared> = clk.disable();
 +    ///
-+    /// fn touch_registers(clk: &Clk<Unprepared>) -> Result {
-+    ///     {
-+    ///         let prepared = clk.prepare_guard()?;
-+    ///         let _enabled = prepared.enable_guard()?;
-+    ///
-+    ///         // `_enabled` borrows `prepared`, so the clock is disabled before
-+    ///         // it is unprepared.
-+    ///     }
-+    ///
-+    ///     // Or, alternatively:
-+    ///     {
-+    ///         let _enabled = clk.prepare_enable_guard()?;
-+    ///     }
++    ///     // This is of type `Clk<Unprepared>`.
++    ///     let clk = clk.unprepare();
 +    ///
 +    ///     Ok(())
 +    /// }
 +    /// ```
 +    ///
++    /// Drivers that need to change a clock's state at runtime (for example to
++    /// enable it on resume and disable it on suspend) can keep it in an enum
++    /// and move between the variants:
++    ///
++    /// ```
++    /// use kernel::clk::{
++    ///     Clk,
++    ///     Enabled,
++    ///     Prepared,
++    /// };
++    ///
++    /// enum DeviceClk {
++    ///     Suspended(Clk<Prepared>),
++    ///     Resumed(Clk<Enabled>),
++    /// }
++    ///
++    /// impl DeviceClk {
++    ///     fn resume(self) -> Result<Self> {
++    ///         Ok(match self {
++    ///             DeviceClk::Suspended(clk) => DeviceClk::Resumed(clk.enable()?),
++    ///             resumed => resumed,
++    ///         })
++    ///     }
++    ///
++    ///     fn suspend(self) -> Result<Self> {
++    ///         Ok(match self {
++    ///             DeviceClk::Resumed(clk) => DeviceClk::Suspended(clk.disable()),
++    ///             suspended => suspended,
++    ///         })
++    ///     }
++    /// }
+     /// ```
+     ///
      /// [`struct clk`]: https://docs.kernel.org/driver-api/clk.html
      #[repr(transparent)]
-     pub struct Clk<T: ClkState> {
-@@ -416,6 +459,43 @@ pub fn prepare(self) -> Result<Clk<Prepared>, Error<Unprepared>> {
-                     clk: ManuallyDrop::into_inner(clk),
-                 })
-         }
+-    pub struct Clk(*mut bindings::clk);
++    pub struct Clk<T: ClkState> {
++        inner: *mut bindings::clk,
++        _phantom: core::marker::PhantomData<T>,
++    }
+ 
+     // SAFETY: It is safe to call `clk_put` on another thread than where `clk_get` was called.
+-    unsafe impl Send for Clk {}
++    unsafe impl<T: ClkState> Send for Clk<T> {}
+ 
+     // SAFETY: It is safe to call any combination of the `&self` methods in parallel, as the
+     // methods are synchronized internally.
+-    unsafe impl Sync for Clk {}
++    unsafe impl<T: ClkState> Sync for Clk<T> {}
+ 
+-    impl Clk {
+-        /// Gets [`Clk`] corresponding to a [`Device`] and a connection id.
++    impl Clk<Unprepared> {
++        /// Gets [`Clk`] corresponding to a bound [`Device`] and a connection
++        /// id.
+         ///
+         /// Equivalent to the kernel's [`clk_get`] API.
+         ///
+         /// [`clk_get`]: https://docs.kernel.org/core-api/kernel-api.html#c.clk_get
+-        pub fn get(dev: &Device, name: Option<&CStr>) -> Result<Self> {
++        #[inline]
++        pub fn get(dev: &Device<Bound>, name: Option<&CStr>) -> Result<Clk<Unprepared>> {
++            Self::get_unbound(dev, name)
++        }
 +
-+        /// Prepares the clock for the lifetime of the returned guard.
++        /// Gets [`Clk`] corresponding to a [`Device`] and a connection id,
++        /// without requiring the device to be bound.
 +        ///
-+        /// Unlike [`Clk::prepare`], this does not consume `self`. The guard
-+        /// dereferences to a [`Clk<Prepared>`].
++        /// This is sound because [`clk_get`] and [`clk_put`] do not depend on the
++        /// device being bound to a driver. It is `pub(crate)` because a driver
++        /// should obtain its clocks through a bound device (see [`Clk::get`]). It
++        /// is meant for the few in-tree abstractions that operate on a device
++        /// outside a bind scope, such as the generic DT cpufreq driver.
++        ///
++        /// [`clk_get`]: https://docs.kernel.org/core-api/kernel-api.html#c.clk_get
++        /// [`clk_put`]: https://docs.kernel.org/core-api/kernel-api.html#c.clk_put
++        #[inline]
++        pub(crate) fn get_unbound(dev: &Device, name: Option<&CStr>) -> Result<Clk<Unprepared>> {
+             let con_id = name.map_or(ptr::null(), |n| n.as_char_ptr());
+ 
+-            // SAFETY: It is safe to call [`clk_get`] for a valid device pointer.
+-            //
++            // SAFETY: It is safe to call `clk_get()` for a valid device pointer
++            // and any `con_id`, including NULL.
++            let inner = from_err_ptr(unsafe { bindings::clk_get(dev.as_raw(), con_id) })?;
++
+             // INVARIANT: The reference-count is decremented when [`Clk`] goes out of scope.
+-            Ok(Self(from_err_ptr(unsafe {
+-                bindings::clk_get(dev.as_raw(), con_id)
+-            })?))
++            Ok(Self {
++                inner,
++                _phantom: PhantomData,
++            })
+         }
+ 
+         /// Behaves the same as [`Self::get`], except when there is no clock
+@@ -180,100 +377,178 @@ pub fn get(dev: &Device, name: Option<&CStr>) -> Result<Self> {
+         ///
+         /// [`clk_get_optional`]: https://docs.kernel.org/core-api/kernel-api.html#c.clk_get_optional
+         #[inline]
+-        pub fn get_optional(dev: &Device, name: Option<&CStr>) -> Result<Self> {
++        pub fn get_optional(dev: &Device<Bound>, name: Option<&CStr>) -> Result<Clk<Unprepared>> {
+             let con_id = name.map_or(ptr::null(), |n| n.as_char_ptr());
+ 
+-            // SAFETY: It is safe to call [`clk_get_optional`] for a valid device pointer.
+-            //
++            // SAFETY: It is safe to call `clk_get_optional()` for a valid device
++            // pointer and any `con_id`, including NULL.
++            let inner = from_err_ptr(unsafe { bindings::clk_get_optional(dev.as_raw(), con_id) })?;
++
+             // INVARIANT: The reference-count is decremented when [`Clk`] goes out of scope.
+-            Ok(Self(from_err_ptr(unsafe {
+-                bindings::clk_get_optional(dev.as_raw(), con_id)
+-            })?))
++            Ok(Self {
++                inner,
++                _phantom: PhantomData,
++            })
+         }
+ 
+-        /// Obtain the raw [`struct clk`] pointer.
++        /// Attempts to convert the [`Clk`] to a [`Prepared`] state.
 +        ///
 +        /// Equivalent to the kernel's [`clk_prepare`] API.
 +        ///
 +        /// [`clk_prepare`]: https://docs.kernel.org/core-api/kernel-api.html#c.clk_prepare
-+        #[inline]
-+        pub fn prepare_guard(&self) -> Result<PreparedGuard<'_>> {
-+            // SAFETY: By the type invariants, `self.as_raw()` is a valid argument
+         #[inline]
+-        pub fn as_raw(&self) -> *mut bindings::clk {
+-            self.0
++        pub fn prepare(self) -> Result<Clk<Prepared>, Error<Unprepared>> {
++            // The `clk_get()` count moves to the returned `Clk<Prepared>`.
++            let clk = ManuallyDrop::new(self);
++
++            // SAFETY: By the type invariants, `clk.as_raw()` is a valid argument
 +            // for `clk_prepare()`.
-+            to_result(unsafe { bindings::clk_prepare(self.as_raw()) })?;
-+
-+            // INVARIANT: `clk_prepare()` succeeded, so the guard owns a single
-+            // count of it.
-+            Ok(PreparedGuard { clk: self })
-+        }
-+
-+        /// Prepares and enables the clock for the lifetime of the returned guard.
-+        ///
-+        /// Unlike [`Clk::prepare`] followed by [`Clk::enable`], this does not
-+        /// consume `self`. The guard dereferences to a [`Clk<Enabled>`].
-+        ///
-+        /// Equivalent to calling [`Clk::prepare_guard`] followed by
-+        /// [`Clk::enable_guard`], with a single guard holding both counts.
-+        #[inline]
-+        pub fn prepare_enable_guard(&self) -> Result<PrepareEnabledGuard<'_>> {
-+            // SAFETY: By the type invariants, `self.as_raw()` is a valid argument
-+            // for `clk_prepare_enable()`.
-+            to_result(unsafe { bindings::clk_prepare_enable(self.as_raw()) })?;
-+
-+            // INVARIANT: `clk_prepare_enable()` succeeded, so the guard owns a
-+            // single count of both `clk_prepare()` and `clk_enable()`.
-+            Ok(PrepareEnabledGuard { clk: self })
-+        }
-     }
- 
-     impl Clk<Prepared> {
-@@ -484,6 +564,27 @@ pub fn enable(self) -> Result<Clk<Enabled>, Error<Prepared>> {
-                     clk: ManuallyDrop::into_inner(clk),
-                 })
++            to_result(unsafe { bindings::clk_prepare(clk.as_raw()) })
++                // INVARIANT: `clk_prepare()` succeeded, so the returned
++                // `Clk<Prepared>` owns a single count of it, which is released
++                // when it leaves the [`Prepared`] state.
++                .map(|()| Clk {
++                    inner: clk.inner,
++                    _phantom: PhantomData,
++                })
++                .map_err(|error| Error {
++                    error,
++                    clk: ManuallyDrop::into_inner(clk),
++                })
          }
++    }
+ 
+-        /// Enable the clock.
+-        ///
+-        /// Equivalent to the kernel's [`clk_enable`] API.
++    impl Clk<Prepared> {
++        /// Obtains a [`Clk`] from a bound [`Device`] and a connection id and
++        /// prepares it.
+         ///
+-        /// [`clk_enable`]: https://docs.kernel.org/core-api/kernel-api.html#c.clk_enable
++        /// Equivalent to calling [`Clk::get`], followed by [`Clk::prepare`].
+         #[inline]
+-        pub fn enable(&self) -> Result {
+-            // SAFETY: By the type invariants, self.as_raw() is a valid argument for
+-            // [`clk_enable`].
+-            to_result(unsafe { bindings::clk_enable(self.as_raw()) })
++        pub fn get(dev: &Device<Bound>, name: Option<&CStr>) -> Result<Clk<Prepared>> {
++            Ok(Clk::<Unprepared>::get(dev, name)?.prepare()?)
+         }
+ 
+-        /// Disable the clock.
+-        ///
+-        /// Equivalent to the kernel's [`clk_disable`] API.
+-        ///
+-        /// [`clk_disable`]: https://docs.kernel.org/core-api/kernel-api.html#c.clk_disable
++        /// Behaves the same as [`Self::get`], except when there is no clock
++        /// producer. In this case, instead of returning [`ENOENT`], it returns
++        /// a dummy [`Clk`].
+         #[inline]
+-        pub fn disable(&self) {
+-            // SAFETY: By the type invariants, self.as_raw() is a valid argument for
+-            // [`clk_disable`].
+-            unsafe { bindings::clk_disable(self.as_raw()) };
++        pub fn get_optional(dev: &Device<Bound>, name: Option<&CStr>) -> Result<Clk<Prepared>> {
++            Ok(Clk::<Unprepared>::get_optional(dev, name)?.prepare()?)
+         }
+ 
+-        /// Prepare the clock.
++        /// Converts the [`Clk`] to an [`Unprepared`] state.
+         ///
+-        /// Equivalent to the kernel's [`clk_prepare`] API.
++        /// Equivalent to the kernel's [`clk_unprepare`] API.
+         ///
+-        /// [`clk_prepare`]: https://docs.kernel.org/core-api/kernel-api.html#c.clk_prepare
++        /// [`clk_unprepare`]: https://docs.kernel.org/core-api/kernel-api.html#c.clk_unprepare
+         #[inline]
+-        pub fn prepare(&self) -> Result {
+-            // SAFETY: By the type invariants, self.as_raw() is a valid argument for
+-            // [`clk_prepare`].
+-            to_result(unsafe { bindings::clk_prepare(self.as_raw()) })
++        pub fn unprepare(self) -> Clk<Unprepared> {
++            // The `clk_get()` count moves to the returned `Clk<Unprepared>`.
++            let clk = ManuallyDrop::new(self);
 +
-+        /// Enables the clock for the lifetime of the returned guard.
-+        ///
-+        /// Unlike [`Clk::enable`], this does not consume `self`, so it can be used
-+        /// on a [`Clk<Prepared>`] that is shared or stored in driver data. The
-+        /// clock stays [`Prepared`] through `self`, and the guard dereferences to
-+        /// a [`Clk<Enabled>`].
-+        ///
++            // SAFETY: By the type invariants, `clk.as_raw()` is a valid argument
++            // for `clk_unprepare()`.
++            unsafe { bindings::clk_unprepare(clk.as_raw()) }
++
++            // INVARIANT: The `clk_prepare()` count was released above, so the
++            // returned `Clk<Unprepared>` owns only the `clk_get()` count.
++            Clk {
++                inner: clk.inner,
++                _phantom: PhantomData,
++            }
+         }
+ 
+-        /// Unprepare the clock.
++        /// Attempts to convert the [`Clk`] to an [`Enabled`] state.
+         ///
+-        /// Equivalent to the kernel's [`clk_unprepare`] API.
 +        /// Equivalent to the kernel's [`clk_enable`] API.
-+        ///
+         ///
+-        /// [`clk_unprepare`]: https://docs.kernel.org/core-api/kernel-api.html#c.clk_unprepare
 +        /// [`clk_enable`]: https://docs.kernel.org/core-api/kernel-api.html#c.clk_enable
-+        #[inline]
-+        pub fn enable_guard(&self) -> Result<EnabledGuard<'_>> {
-+            // SAFETY: By the type invariants, `self.as_raw()` is a valid argument
-+            // for `clk_enable()`.
-+            to_result(unsafe { bindings::clk_enable(self.as_raw()) })?;
+         #[inline]
+-        pub fn unprepare(&self) {
+-            // SAFETY: By the type invariants, self.as_raw() is a valid argument for
+-            // [`clk_unprepare`].
+-            unsafe { bindings::clk_unprepare(self.as_raw()) };
++        pub fn enable(self) -> Result<Clk<Enabled>, Error<Prepared>> {
++            // The `clk_get()` and `clk_prepare()` counts move to the returned
++            // `Clk<Enabled>`.
++            let clk = ManuallyDrop::new(self);
 +
-+            // INVARIANT: `clk_enable()` succeeded, so the guard owns a single
-+            // count of it.
-+            Ok(EnabledGuard { clk: self })
++            // SAFETY: By the type invariants, `clk.as_raw()` is a valid argument
++            // for `clk_enable()`.
++            to_result(unsafe { bindings::clk_enable(clk.as_raw()) })
++                // INVARIANT: `clk_enable()` succeeded, so the returned
++                // `Clk<Enabled>` owns a single count of it, which is released
++                // when it leaves the [`Enabled`] state.
++                .map(|()| Clk {
++                    inner: clk.inner,
++                    _phantom: PhantomData,
++                })
++                .map_err(|error| Error {
++                    error,
++                    clk: ManuallyDrop::into_inner(clk),
++                })
+         }
++    }
+ 
+-        /// Prepare and enable the clock.
++    impl Clk<Enabled> {
++        /// Gets [`Clk`] corresponding to a bound [`Device`] and a connection id
++        /// and then prepares and enables it.
+         ///
+-        /// Equivalent to calling [`Clk::prepare`] followed by [`Clk::enable`].
++        /// Equivalent to calling [`Clk::get`], followed by [`Clk::prepare`],
++        /// followed by [`Clk::enable`].
+         #[inline]
+-        pub fn prepare_enable(&self) -> Result {
+-            // SAFETY: By the type invariants, self.as_raw() is a valid argument for
+-            // [`clk_prepare_enable`].
+-            to_result(unsafe { bindings::clk_prepare_enable(self.as_raw()) })
++        pub fn get(dev: &Device<Bound>, name: Option<&CStr>) -> Result<Clk<Enabled>> {
++            Ok(Clk::<Prepared>::get(dev, name)?.enable()?)
+         }
+ 
+-        /// Disable and unprepare the clock.
++        /// Behaves the same as [`Self::get`], except when there is no clock
++        /// producer. In this case, instead of returning [`ENOENT`], it returns
++        /// a dummy [`Clk`].
++        #[inline]
++        pub fn get_optional(dev: &Device<Bound>, name: Option<&CStr>) -> Result<Clk<Enabled>> {
++            Ok(Clk::<Prepared>::get_optional(dev, name)?.enable()?)
 +        }
++
++        /// Disables the [`Clk`] and converts it to the [`Prepared`] state.
+         ///
+-        /// Equivalent to calling [`Clk::disable`] followed by [`Clk::unprepare`].
++        /// Equivalent to the kernel's [`clk_disable`] API.
++        ///
++        /// [`clk_disable`]: https://docs.kernel.org/core-api/kernel-api.html#c.clk_disable
+         #[inline]
+-        pub fn disable_unprepare(&self) {
+-            // SAFETY: By the type invariants, self.as_raw() is a valid argument for
+-            // [`clk_disable_unprepare`].
+-            unsafe { bindings::clk_disable_unprepare(self.as_raw()) };
++        pub fn disable(self) -> Clk<Prepared> {
++            // The `clk_get()` and `clk_prepare()` counts move to the returned
++            // `Clk<Prepared>`.
++            let clk = ManuallyDrop::new(self);
++
++            // SAFETY: By the type invariants, `clk.as_raw()` is a valid argument
++            // for `clk_disable()`.
++            unsafe { bindings::clk_disable(clk.as_raw()) };
++
++            // INVARIANT: The `clk_enable()` count was released above, so the
++            // returned `Clk<Prepared>` owns the `clk_get()` and `clk_prepare()`
++            // counts.
++            Clk {
++                inner: clk.inner,
++                _phantom: PhantomData,
++            }
++        }
++    }
++
++    impl<T: ClkState> Clk<T> {
++        /// Obtain the raw [`struct clk`] pointer.
++        #[inline]
++        pub fn as_raw(&self) -> *mut bindings::clk {
++            self.inner
+         }
+ 
+         /// Get clock's rate.
+         ///
+         /// Equivalent to the kernel's [`clk_get_rate`] API.
+         ///
++        /// The returned rate is only guaranteed to reflect what the hardware is
++        /// doing once the clock is [`Enabled`].
++        ///
+         /// [`clk_get_rate`]: https://docs.kernel.org/core-api/kernel-api.html#c.clk_get_rate
+         #[inline]
+         pub fn rate(&self) -> Hertz {
+-            // SAFETY: By the type invariants, self.as_raw() is a valid argument for
+-            // [`clk_get_rate`].
++            // SAFETY: By the type invariants, `self.as_raw()` is a valid argument
++            // for `clk_get_rate()`.
+             Hertz(unsafe { bindings::clk_get_rate(self.as_raw()) })
+         }
+ 
+@@ -284,15 +559,28 @@ pub fn rate(&self) -> Hertz {
+         /// [`clk_set_rate`]: https://docs.kernel.org/core-api/kernel-api.html#c.clk_set_rate
+         #[inline]
+         pub fn set_rate(&self, rate: Hertz) -> Result {
+-            // SAFETY: By the type invariants, self.as_raw() is a valid argument for
+-            // [`clk_set_rate`].
++            // SAFETY: By the type invariants, `self.as_raw()` is a valid argument
++            // for `clk_set_rate()`.
+             to_result(unsafe { bindings::clk_set_rate(self.as_raw(), rate.as_hz()) })
+         }
      }
  
-     impl Clk<Enabled> {
-@@ -584,6 +685,123 @@ fn drop(&mut self) {
+-    impl Drop for Clk {
++    impl<T: ClkState> Drop for Clk<T> {
+         fn drop(&mut self) {
+-            // SAFETY: By the type invariants, self.as_raw() is a valid argument for [`clk_put`].
++            if T::ENABLED {
++                // SAFETY: By the type invariants, `self.as_raw()` is a valid
++                // argument for `clk_disable()`.
++                unsafe { bindings::clk_disable(self.as_raw()) };
++            }
++
++            if T::PREPARED {
++                // SAFETY: By the type invariants, `self.as_raw()` is a valid
++                // argument for `clk_unprepare()`.
++                unsafe { bindings::clk_unprepare(self.as_raw()) };
++            }
++
++            // SAFETY: By the type invariants, `self.as_raw()` is a valid
++            // argument for `clk_put()`.
              unsafe { bindings::clk_put(self.as_raw()) };
          }
      }
-+
-+    /// A guard that keeps a [`Clk`] enabled.
-+    ///
-+    /// Returned by [`Clk::enable_guard`]. Dropping it disables the clock again,
-+    /// while the borrowed [`Clk<Prepared>`] keeps it prepared. It dereferences to
-+    /// [`Clk<Enabled>`], so it can be passed wherever an enabled clock is
-+    /// expected.
-+    ///
-+    /// # Invariants
-+    ///
-+    /// The guard owns a single count of `clk_enable()` on `clk`, taken by
-+    /// [`Clk::enable_guard`].
-+    #[must_use = "if unused, the clock will be disabled immediately"]
-+    pub struct EnabledGuard<'a> {
-+        clk: &'a Clk<Prepared>,
-+    }
-+
-+    impl Deref for EnabledGuard<'_> {
-+        type Target = Clk<Enabled>;
-+
-+        #[inline]
-+        fn deref(&self) -> &Clk<Enabled> {
-+            // SAFETY: `Clk<T>` is `#[repr(transparent)]` over the `struct clk`
-+            // pointer for every `T`, so `Clk<Prepared>` and `Clk<Enabled>` have
-+            // the same layout. By the type invariants, the guard owns an enable
-+            // count for as long as the returned reference is alive, and a shared
-+            // reference cannot be used to drop the `Clk`.
-+            unsafe { &*ptr::from_ref(self.clk).cast::<Clk<Enabled>>() }
-+        }
-+    }
-+
-+    impl Drop for EnabledGuard<'_> {
-+        #[inline]
-+        fn drop(&mut self) {
-+            // SAFETY: By the type invariants, the guard owns a `clk_enable()`
-+            // count on `self.clk`, which this releases.
-+            unsafe { bindings::clk_disable(self.clk.as_raw()) };
-+        }
-+    }
-+
-+    /// A guard that keeps a [`Clk`] prepared.
-+    ///
-+    /// Returned by [`Clk::prepare_guard`]. Dropping it unprepares the clock
-+    /// again, which may sleep. It dereferences to [`Clk<Prepared>`], so it can be
-+    /// passed wherever a prepared clock is expected.
-+    ///
-+    /// # Invariants
-+    ///
-+    /// The guard owns a single count of `clk_prepare()` on `clk`, taken by
-+    /// [`Clk::prepare_guard`].
-+    #[must_use = "if unused, the clock will be unprepared immediately"]
-+    pub struct PreparedGuard<'a> {
-+        clk: &'a Clk<Unprepared>,
-+    }
-+
-+    impl Deref for PreparedGuard<'_> {
-+        type Target = Clk<Prepared>;
-+
-+        #[inline]
-+        fn deref(&self) -> &Clk<Prepared> {
-+            // SAFETY: `Clk<T>` is `#[repr(transparent)]` over the `struct clk`
-+            // pointer for every `T`, so `Clk<Unprepared>` and `Clk<Prepared>`
-+            // have the same layout. By the type invariants, the guard owns a
-+            // prepare count for as long as the returned reference is alive, and
-+            // a shared reference cannot be used to drop the `Clk`.
-+            unsafe { &*ptr::from_ref(self.clk).cast::<Clk<Prepared>>() }
-+        }
-+    }
-+
-+    impl Drop for PreparedGuard<'_> {
-+        #[inline]
-+        fn drop(&mut self) {
-+            // SAFETY: By the type invariants, the guard owns a `clk_prepare()`
-+            // count on `self.clk`, which this releases.
-+            unsafe { bindings::clk_unprepare(self.clk.as_raw()) };
-+        }
-+    }
-+
-+    /// A guard that keeps a [`Clk`] prepared and enabled.
-+    ///
-+    /// Returned by [`Clk::prepare_enable_guard`]. Dropping it disables and
-+    /// unprepares the clock again, which may sleep. It dereferences to
-+    /// [`Clk<Enabled>`], so it can be passed wherever an enabled clock is
-+    /// expected.
-+    ///
-+    /// # Invariants
-+    ///
-+    /// The guard owns a single count of both `clk_prepare()` and `clk_enable()`
-+    /// on `clk`, taken by [`Clk::prepare_enable_guard`].
-+    #[must_use = "if unused, the clock will be disabled and unprepared immediately"]
-+    pub struct PrepareEnabledGuard<'a> {
-+        clk: &'a Clk<Unprepared>,
-+    }
-+
-+    impl Deref for PrepareEnabledGuard<'_> {
-+        type Target = Clk<Enabled>;
-+
-+        #[inline]
-+        fn deref(&self) -> &Clk<Enabled> {
-+            // SAFETY: `Clk<T>` is `#[repr(transparent)]` over the `struct clk`
-+            // pointer for every `T`, so `Clk<Unprepared>` and `Clk<Enabled>`
-+            // have the same layout. By the type invariants, the guard owns a
-+            // prepare and an enable count for as long as the returned reference
-+            // is alive, and a shared reference cannot be used to drop the `Clk`.
-+            unsafe { &*ptr::from_ref(self.clk).cast::<Clk<Enabled>>() }
-+        }
-+    }
-+
-+    impl Drop for PrepareEnabledGuard<'_> {
-+        #[inline]
-+        fn drop(&mut self) {
-+            // SAFETY: By the type invariants, the guard owns a count of both
-+            // `clk_prepare()` and `clk_enable()` on `self.clk`, which this
-+            // releases.
-+            unsafe { bindings::clk_disable_unprepare(self.clk.as_raw()) };
-+        }
-+    }
- }
- 
- #[cfg(CONFIG_COMMON_CLK)]
+diff --git a/rust/kernel/cpufreq.rs b/rust/kernel/cpufreq.rs
+index f31671129c98..23558d2193ca 100644
+--- a/rust/kernel/cpufreq.rs
++++ b/rust/kernel/cpufreq.rs
+@@ -567,8 +567,12 @@ pub fn cpus(&mut self) -> &mut cpumask::Cpumask {
+     /// The caller must guarantee that the returned [`Clk`] is not dropped while it is getting used
+     /// by the C code.
+     #[cfg(CONFIG_COMMON_CLK)]
+-    pub unsafe fn set_clk(&mut self, dev: &Device, name: Option<&CStr>) -> Result<Clk> {
+-        let clk = Clk::get(dev, name)?;
++    pub unsafe fn set_clk(
++        &mut self,
++        dev: &Device,
++        name: Option<&CStr>,
++    ) -> Result<Clk<crate::clk::Unprepared>> {
++        let clk = Clk::<crate::clk::Unprepared>::get_unbound(dev, name)?;
+         self.as_mut_ref().clk = clk.as_raw();
+         Ok(clk)
+     }
 
 -- 
 2.56.1
