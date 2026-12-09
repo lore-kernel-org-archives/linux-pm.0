@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796778968;
-	b=mDAbXthJ35PNEJ9MuYSULgmVVb4bSgaWWBR5OA/zQbcJMSR109FYhan1jdTM0P0GQ3ow
-	 AegiQn1RglTE9gzTvrLA3PRvM4at800GTLViveYyum7ANQu+iBcrQjRnnLSZayYwn/C74
-	 XpHTVHwmsJu5jsqA025DKxU0tBACE0mLLKuqGAc+5f9mAD/kKclKE9Sz7XLTTX0gbtUVk
-	 W828utBp1Jq4pXqyBuFUxRD8+hSvzRGjYYgpEMbA2a6fj9VZA16dmq7MOah56F2RvDSgW
-	 FioqN/4ucYXO/ezGgh+jHuvSKSkIOMZrtZf0A9xWgte3UYV+SnGkq/m7RExiS5A1QpQ==
+	b=sjhMpV9fcTEm+WjV0/q+ZBDq8fJiX997n2Wo8xUIqiNs0eiqvzs66GcdxSD/mPh3q290
+	 ur1QpSCUeXZGD4dvI5sfYWcGxO38yrM/y6QgnuK+3KHgBesEYJ52FmKwL5WnBBFqnh08h
+	 6ixT8rW7EaMqZuitZvII1kIJzguHv6ynMRu1SbSPW3M9jmE7n29/9lvIJvuTNTbxCjLp8
+	 VVp7z5Y0VCIjYcMVd0ImCZPz5xfYOTHLsVzbxdibr6ssoaKYAntAHSm6JWHfQ8PwfAHe8
+	 aTNUysnT6HHyHrbum6KXxJfKnjQ7hLDmchE+zO2TsFbAVfCKIJD+VS85rZhdVeAztvw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796778968;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cY2VpYgeaiE3zwIOass81lRIHSywN/9ESPTb9YtJkHs=;
-	b=kqvHeiAfwr3aoIC87xTucLs5vH9KyTL89yFUeKKIhT1+etRMskOqThDqq7rdSdej3s3e
-	 DYwCf7OlO0BrxdcgT4XoJAdSY84fkMGgK0x8kZB8YErnQDC9VdoDTOsSrDMsO/57Jiu8y
-	 Tpwj4lbCZgEr2RVvsUHt0gil6FE5onhZiVORDx/Uto+5+VJeqzg7VdKe8K8TV1yi0CzxW
-	 oEf/esjk0ljokOVrpus9oQPVaV0USwUhTgBT64lC6ae9+gh7FiCu42L3EyelgyqJ7Caa/
-	 v1tcrg/sVpFwW89yUemavzDUvffR+gzpYS4wSYR+GE8tCR1Relx2VM9H9csbowfEgzA==
+	bh=ckWozXJQxRa0/zDBUGg5A7iRAuR2c8l5mCrnVEMGze4=;
+	b=xxwEYRmc2DpS6lbUOvCbktpyR8r3zNfKaJMakBL1rnAYzmNSXBG6sMcjXLN/ds5T6o1c
+	 XhyQLRhrMTtucnjdymNhLztkdlaeowE8GtBC/3ChbV3pTwDee8Y0lqkgHmPj9Nbv9FCJ9
+	 X4aXxEk3AowU9KvDwVFR4elMEuz4F9xJEMInnemysiNl5iO68XhWjMF6V+GynlSkzhPLd
+	 jrqFCsAlEDUOPgCNmzDhDfQMErvl64T7xOiEfTdSwcgjU5rQtlFoV+Z8jrb/u8OKU/hMt
+	 bvQBVSYlxAT2d3z3Rrcl+QZwx8WrYyN3KicGYgP/Wh4Jc1YR373bUeH6MzG0zFrPLCA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kblL605K;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKd4vxi+;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50333606A68D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D758606A691;
 	Wed,  9 Dec 2026 01:16:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kblL605K
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKd4vxi+
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796778968;
-	b=MscYatfA3vF26lCsL/tVlOZtaZtx6l6pY+Z9J6sm544OXdawJEyPPlOkffOEWw9tGKic
-	 iJL1On2CrZtLZDEhHntJCB4qwpMdzLmb6zjKzcLI6n5matETw0X6see2Knwn+wJ8vB+ca
-	 Xu8+TLTuoPI2G8ELzBLpTu/cFB22Ttf84YBccsH+jsxmsjc2wKbw30f9jlbuyOjmu/fLT
-	 cWjrzWpIR16q8Rb0NQ2NLHJvS6mxzmy2Hsu1xdVtcKiAmOqYvuSJdXIVnKHYIDKhQz+rP
-	 xlylilgvaNpaKB4c/YVgQ5IbsWfRiYhJcliu5+czsEzqpb41mJKLIL2eloivEwl+krA==
+	b=u1n88OTBZ/2s+phhI1LtiEhU9oV64V8Sd9llX40wxVhsV8kGG/uAlLtaBEARHxxUkfTs
+	 Oe4/pNRpjv3q23Sw9aPZEvs48qf1NJNJMLS2Q3x36ipG3CwOWM5zDtAse5ADCOVqkdcRv
+	 CFVF6j8qd+PpApOkBLPZd9uoCIk85kLsgMFKbhd8+5fyBNo2t4RvUvNsW9P95CoLhDbUW
+	 SfUYRkUEt4wxhHf1nb5a3vV70jwsoxVkuKcElchNkvIIRjqYnTHdP2zKMbErUDWJmVmPF
+	 +BMqcRzDZDS4fn96zDYio9QNQT7BnnL0y8sVBsDMPFioapdpN3MIzxcu6P+t8hi8ljA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796778968;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cY2VpYgeaiE3zwIOass81lRIHSywN/9ESPTb9YtJkHs=;
-	b=kuZWNJBrvrYWFtsuIt2cClBJov6NFyAZW+eLSYnvPGfk8aG96zPaooWFrL061o05a2qU
-	 91DgawSYYh9ZYvFl4b7l2m983xh56WPbVrWiyNadFW6488qI0NZ4Iu8q7BO1Nm7gNpdk2
-	 KwxLan2jpw5WGk66GALP4NZF2HjIm3H4fsD5AzSp87JvdawnpNqLwgRyJbmo37YKHmFx7
-	 HJk9VukAeHf3UBpgyYp1jwFfOztPbJScgesKDE9MmxpWgln/k3Nru95kcziBKEt3zoSPc
-	 OMa/HVXuTusWxoCLttOFkrNplCtb6w7ledyav82brFZgEVZkXQj9OEdfIRdmBpmeRNA==
+	bh=ckWozXJQxRa0/zDBUGg5A7iRAuR2c8l5mCrnVEMGze4=;
+	b=kZBW1AydChc6L1lKaS+ZXXbIc/gSJWzfY21ALG5BAxmCCZYZH+62ZlQ/kviOsI8P1f1U
+	 OwvWuW6UkB+vlkuBChfsED/5RZE7McMI8zX4BaVyfE32pGPqqxU4Py79UvWhgIa6vk8eb
+	 CtLNDmotVKRjOeQrS8V8d8XQIqNemo4Iw1HEMDk3WkAR3ddKTbjWdObmvq9MVBL7tuIrE
+	 r77TKRjBRwqKu8YB9x8EITwIfF7Fv/GVUzspNT3QPzZAsrhumZ7V2gymgvo0eJgrSDOXL
+	 OSbxFbDVOP87V2hCciVGwLr3ISD+rbecO6lFxEi0S10NRJjd/Cr4R2xhvVIb0NP3/ew==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 368F51F00A13;
+	by smtp.kernel.org (Postfix) with ESMTPS id B27671F00A1B;
 	Wed,  9 Dec 2026 01:16:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796778968;
-	bh=cY2VpYgeaiE3zwIOass81lRIHSywN/9ESPTb9YtJkHs=;
+	bh=ckWozXJQxRa0/zDBUGg5A7iRAuR2c8l5mCrnVEMGze4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kblL605KZ3A/Ezg9Ffuit7cGzQcE6McxWWfWO3yAYBWwsX98yYZQZJRlT1Tb5cZLu
-	 Qhpov9CLlsZZxjGuWmjyPjv1Zc/gGwUoXZTBxkkevT6h+IWZcTny0MWn4rVe/6C2UF
-	 Ki+rNZ3w++VwN8ftvyE9ldZlCFur1c0BHSeD8uuCcEbxR9XzaO8rvt0syV/n/WkiOy
-	 PgrM5EOAQffmUu4yaKxbSrdMOxKimO264MFPY3fbA7NYWfxEeKPoP2/RXYIGRQwCws
-	 zc/5K26DawNG/pJiSpiY0Ab0Wkyw9YSNqVxqyiOCFZhictg9GE4CEhs/HgAf3MyVTq
-	 tDc1yvYW4xNQA==
+	b=CKd4vxi+cpLfJB9uQ/OCnM1ju+DQFAknj9Qop52q6FVYnp8QTt80hYvOFxj40g5jj
+	 XXaZjiqahw2+8sYHV2EkP2th8RuY5z4S/HNS9Wq+O9hderZUiAQBL4VqEuy+35xNfD
+	 E0gIXULGJiSshO3+PSqm1ZlUY039Xd2/9/aCEdSoy++XRCj98yS+rmiNO8yUFOxZeD
+	 2DDRK32DF1grsO3S7A5c10c2i9IFbS3dLG907EpdznToebx+wy24QLQfJYmuy2iYnQ
+	 ElUs+loJcFlFIL4B3erwfL8NmCtMJUbCLaCPcleH7g+P3mdDMKmthN+o3IQ2GJfUKW
+	 9sgoDV2XKvY0w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E651151690;
-	Wed,  9 Dec 2026 01:16:04 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 795775169B;
+	Wed,  9 Dec 2026 01:16:05 +0000 (UTC)
 From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Date: Wed, 09 Dec 2026 02:15:56 +0100
-Subject: [PATCH 07/10] arm64: dts: qcom: sdm845-shift-axolotl: Enable fuel
- gauge
+Date: Wed, 09 Dec 2026 02:15:59 +0100
+Subject: [PATCH 10/10] arm64: dts: qcom: sdm670-google: Enable fuel gauge
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-qcom-ported-fuel-gauge-v1-7-44e9c345ec53@ixit.cz>
+Message-Id: <20261209-qcom-ported-fuel-gauge-v1-10-44e9c345ec53@ixit.cz>
 References: <20261209-qcom-ported-fuel-gauge-v1-0-44e9c345ec53@ixit.cz>
 In-Reply-To: <20261209-qcom-ported-fuel-gauge-v1-0-44e9c345ec53@ixit.cz>
 To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -98,21 +97,21 @@ Cc: Richard Acayan <mailingradian@gmail.com>,
  linux-kernel@vger.kernel.org, mfd@lists.linux.dev, 
  phone-devel@vger.kernel.org, David Heidelberg <david@ixit.cz>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1767; i=david@ixit.cz;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2989; i=david@ixit.cz;
  h=from:subject:message-id;
- bh=5l+rNZU1gxeH6UEdHke3EbAWjjlo8VaFujndrPFBSlo=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrGKvSX4F1KPnzen6W6lGBcL7X4WE9YbcjYORwj
- svVRB5mfgGJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxir0gAKCRBgAj/E00kg
- cvhOD/9uzf7cd0zAJZkJ71X3yPJ0tmxyTWhvyW9y+5g2wvCVSoNDUZaWzOJNkDkD4QF+Yhx1sO+
- wDC4XIp6TzAxvFxMfp57Mxtu3EjnSp6aktjUtod68DCr9kAwlengEegyQNAWDpGu0RtsAJ3HwAH
- AaHtrp2zlMBwBpNXZM0ebovYE2L0XTMBZfDqlnsGQoxrCR1f6gtnHIm5Ac6BkTgKYQoal6Qgosn
- lkIKAjBBezO3cJQnOQbOlNaZvJ4A3BbX/1P2HFuzRKSMCE2QysDDg1ZGh+HttZFOa+64AOHKUEN
- m72iRsLHbaAzR4Gse+mnujM4EdgzcOEzgPEipQ1M29fW2FiZZWwj848QFCuFqTUF+kPdm4hcSzN
- 4nTgjwBqFxksArc0poSbRFI+7WGZStlSSIUJDpvoGrG2Iy4Sl3YMxO/BPF2eQ7IX/sqghQwxa8h
- RIBufEYam+6td7EY0z1X/juBRMld0DV/KJDYoHJul//MOU/AQNZ21yhzfg2xRNdFj8omZKdQIJb
- BqoylgXI8rp2KtTpNjgTOlhv4hXqLnsTuxg35DhRZL4VEmyonFGbspq8mBCMzc5ym2pM3IWjbVy
- F3cfuc9LvldyatswA3GkhbGE7486y32EKhRyffE5kImBhtSY9auoJ/NgAnUsC1FJRfUTwTSEYot
- Q5Ghl5pAfmdTfeA==
+ bh=o4ZAVUCuMZrdUYYw9DuxlB8y2cjdNoRLT1NgummNZpA=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrGKvSYlJCJVKGUY2qNAK1BKVTAkNqfJ8I4FtvL
+ fnJG366QSCJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxir0gAKCRBgAj/E00kg
+ cvybD/91gLHsDIpSIINqmijN77CU6BiiQRtFPdH5vJhWjFkKUorhsiuEPbOY6CSIjLBL8DpUlF/
+ PBCNGY59PZCWtfcOR5Z+NAMbNLN+He1OrcyBaEOx9kTFJ6pvPo07qHyGS90glYyW21gGd/Gi2LA
+ gwHoRHwXISX/4BRwH3phIChgTBW4g5+unxrjqP1c/NGiuiMynJzr/ouWbc2P/wZoVI5oE+eEG+U
+ SLoPzubZ4Fc8i62ygdSwVQmB25g3HbWECeLfDFwrSc1FHbad3zzGgNOoFx//Y6ejbFEmeffPTRr
+ sNOXaTkLuY5ewLr1Gq8KT19uvzC11mTCis+p2wllHtyFO5DA6QXzzyPXotXhA3rQy2RPZFhoEiy
+ CXi4MiSHDeMmp4i7gueGnubrOMTdUsVmr5Kxp8Jb/2yhRS5/psPCJxZkse4/1BhbdS2j+Ii0c+k
+ Cc4PU9fwh2/u5WDWLhF8wEv8ZeYFtlOgPmCfeYusmFhYyhtPkKptlg0XY3B3DamPfCfy1x3S4X7
+ 1298hZKsF6xiPrka4c+Sq69O3JZdrsyz/Q07gtwmKiPAx5zIFNoS4qcHEC/EglNSWYSRPmFb4w6
+ Xc/7+gOs+PNxkX7x+2YpvJNvT3GY//6E/o8cGxT5cGHb5HnYMieuqmWAC+9o+IzbO5w6Jv9moiz
+ hTE/WyAkUre9RVQ==
 X-Developer-Key: i=david@ixit.cz; a=openpgp;
  fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
 X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
@@ -122,67 +121,111 @@ Content-Transfer-Encoding: 7bit
 
 From: David Heidelberg <david@ixit.cz>
 
-Enable the PMI8998 fuel gauge on SHIFT6mq (axolotl) with its battery NTC
-thermistor coefficients and populate charge termination current and JEITA
-temperature ranges in the simple-battery node.
+Enable the PM660 fuel gauge on Google Pixel 3a (sargo) and Pixel 3a XL
+(bonito) with their NTC thermistor coefficients, BATFET current-sensing
+configuration, per-board charge termination currents, and JEITA
+temperature ranges.
 
 Signed-off-by: David Heidelberg <david@ixit.cz>
 ---
- arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ arch/arm64/boot/dts/qcom/sdm670-google-bonito-tianma.dts |  1 +
+ arch/arm64/boot/dts/qcom/sdm670-google-common.dtsi       | 11 +++++++++++
+ arch/arm64/boot/dts/qcom/sdm670-google-sargo.dts         |  1 +
+ 3 files changed, 13 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts b/arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts
-index 45f63d361ea9f..afd3b12a0f02b 100644
---- a/arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts
-+++ b/arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts
-@@ -80,18 +80,21 @@ ramoops: ramoops@b0000000 {
- 			ecc-size = <0x0>;
- 		};
+diff --git a/arch/arm64/boot/dts/qcom/sdm670-google-bonito-tianma.dts b/arch/arm64/boot/dts/qcom/sdm670-google-bonito-tianma.dts
+index 42ddaf53d1503..dbc6e7e545d15 100644
+--- a/arch/arm64/boot/dts/qcom/sdm670-google-bonito-tianma.dts
++++ b/arch/arm64/boot/dts/qcom/sdm670-google-bonito-tianma.dts
+@@ -11,16 +11,17 @@
+ 
+ / {
+ 	model = "Google Pixel 3a XL (with Tianma panel)";
+ 	compatible = "google,bonito-tianma", "google,bonito", "qcom,sdm670";
+ };
+ 
+ &battery {
+ 	charge-full-design-microamp-hours = <3700000>;
++	charge-term-current-microamp = <185000>;
+ };
+ 
+ &framebuffer {
+ 	height = <2160>;
+ };
+ 
+ &panel {
+ 	compatible = "novatek,nt37700f";
+diff --git a/arch/arm64/boot/dts/qcom/sdm670-google-common.dtsi b/arch/arm64/boot/dts/qcom/sdm670-google-common.dtsi
+index 46853c94d5f6e..593539a505ed1 100644
+--- a/arch/arm64/boot/dts/qcom/sdm670-google-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/sdm670-google-common.dtsi
+@@ -34,16 +34,18 @@ aliases {
+ 		serial0 = &uart12;
  	};
  
  	battery: battery {
  		compatible = "simple-battery";
  
- 		charge-full-design-microamp-hours = <3850000>;
-+		charge-term-current-microamp = <200000>;
- 		voltage-min-design-microvolt = <3600000>;
+ 		voltage-min-design-microvolt = <3312000>;
  		voltage-max-design-microvolt = <4400000>;
-+		operating-range-celsius = <0 50>;
-+		alert-celsius = <5 40>;
++		operating-range-celsius = <0 55>;
++		alert-celsius = <0 55>;
  	};
  
- 	vph_pwr: vph-pwr-regulator {
- 		compatible = "regulator-fixed";
- 		regulator-name = "vph_pwr";
- 		regulator-min-microvolt = <3700000>;
- 		regulator-max-microvolt = <3700000>;
- 	};
-@@ -609,16 +612,25 @@ &pmi8998_charger {
+ 	chosen {
+ 		stdout-path = "serial0:115200n8";
+ 
+ 		#address-cells = <2>;
+ 		#size-cells = <2>;
+ 		ranges;
+@@ -684,16 +686,25 @@ &mdss_mdp {
  	status = "okay";
  };
  
- &pm8998_resin {
- 	linux,code = <KEY_VOLUMEDOWN>;
+ &pm660_charger {
+ 	monitored-battery = <&battery>;
  	status = "okay";
  };
  
-+&pmi8998_fg {
++&pm660_fg {
 +	monitored-battery = <&battery>;
-+	power-supplies = <&pmi8998_charger>;
-+	qcom,battery-thermal-coefficients = [9d 50 ff];
-+	qcom,ibatt-sensing-source = "batfet-smb";
++	power-supplies = <&pm660_charger>;
++	qcom,battery-thermal-coefficients = [d8 50 ff];
++	qcom,ibatt-sensing-source = "batfet";
 +
 +	status = "okay";
 +};
 +
- &pmi8998_lpg {
- 	status = "okay";
+ &pm660_gpios {
+ 	cam_vio_pin: cam-vio-state {
+ 		pins = "gpio13";
+ 		function = "normal";
+ 		power-source = <0>;
+ 	};
+ };
  
- 	multi-led {
- 		color = <LED_COLOR_ID_RGB>;
- 		function = LED_FUNCTION_STATUS;
+diff --git a/arch/arm64/boot/dts/qcom/sdm670-google-sargo.dts b/arch/arm64/boot/dts/qcom/sdm670-google-sargo.dts
+index c67a0396436b6..d57bf0a24e2d5 100644
+--- a/arch/arm64/boot/dts/qcom/sdm670-google-sargo.dts
++++ b/arch/arm64/boot/dts/qcom/sdm670-google-sargo.dts
+@@ -11,16 +11,17 @@
  
- 		#address-cells = <1>;
+ / {
+ 	model = "Google Pixel 3a";
+ 	compatible = "google,sargo", "qcom,sdm670";
+ };
+ 
+ &battery {
+ 	charge-full-design-microamp-hours = <3000000>;
++	charge-term-current-microamp = <150000>;
+ };
+ 
+ &framebuffer {
+ 	height = <2220>;
+ };
+ 
+ &panel {
+ 	compatible = "samsung,s6e3fa7-ams559nk06";
 
 -- 
 2.55.0
