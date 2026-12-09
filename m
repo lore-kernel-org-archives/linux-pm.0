@@ -1,95 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796837849;
-	b=rvs5ea5sFrgxj+iCB8cbtl/9UpDnMb+rHcO4ZDsLZVCxubSFtue4TARUAMtlWPqiSPdG
-	 oM7+oW5pAmwI0lW4R2HNa+TX36dS4OQyZK0qH+ImEmGPio2u4zKJ+l1vP93AvpLl/k4Hp
-	 mv0xbvkZ7sNM3rfA54hV/AWsPCd4B9Hxn62uon5UPqn0dTaJS2gsh9Q2rKa4JPih9VMQR
-	 u53nSpmlbO5/ESDrRaLfGTNXnTTkcxW2pL+qdQ6s7edKDHVq6T6Hz7S3/AN9LdpPHCFvD
-	 mVNjUkD+KD5ki2XjlpwZUs7LWD4ENnv6hvoPylxL+qSc1qtHeuwF/rTP6RrGdY3ZIfw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837849;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796838080;
+	b=aAaMAyf62gbGp5tm0jTKjTwonBt63P91wJAZ6k6f0CMxI1G9czaEBWSEBOsPJLxp55QB
+	 wQjNBZSUbAQscqs5s2C3hiRPt52krA9YEpTb32PFhzivC8m+7S9kHcOvZcJh145Xa3HAj
+	 wEUfCvKErCA4U/xolO7zH0Yw9aTBey+ekYTrR81Ph2qLH0qioRDsmO4zN1UW4fdgMvkMu
+	 zuWXQnEHlCQVozOFRAxvvqjT0/ODOonyjmwQw6ec2tGUifxJ92BXLe6w2nEVYTEI5KF01
+	 iwPJW82RC1ThG8bUJH1wtZQaynmqdtOiU2N8WvIvsZe/B+8X30nUmY+4/XXHaJx/f0A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796838080;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=1szxrliWrLh19Ogac3CPYKTtztOe45hFmB1bueqFF54=;
-	b=P1f3xks5fCm6MIDQUH61Hf+85P1hYBBdd0I6n2WqXidZXIE1/wtSjPNhngDAjVjPxzta
-	 uMvunwK8LrnzBVowl8/InJTdwHoBOT0Uh5AZ3lmbSPf9gtHHesT6SQyslEuac6d+/v4j0
-	 uP7d+oXc5iWVgH/1VtKralVPlh4H1q7Wl4YCHpyIjzh+3Js28GyMyizp4tW4zuBQX1Mik
-	 p8tnE0UNetSNhtJagfJBcOcmhWosDNnRBiv+22K940AR34Iyly7FVQl0Rrxxed4+enTif
-	 XuBsptZKI8fnh6oYVXYzxKS6xSi8e7ioiCDrJreYKZf7vUEs//mQpgDuQlvDL4MaV3g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eMdi4r0q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=n9X9xRRh4BE8haYxqfLm1gt1qjQsFuYgvylfEdkGBFk=;
+	b=jAjqc2A2p1oe3Xc0DsvkhituapmyLfYyHVUcnv+zMBHIxE2NCwUZfuTl+yCj2P5ijYUk
+	 li8/QTjuTsDN8IbKpk8UbAsQL08xPFwDDYbq5lgKp/5HB+JoinSYcxxP03aKUrK+228i5
+	 xM7AP/dCm76MoC1A9gprD0kJa/hH+RXM0DmAl0A2YPegeP8ysC4f+WZK1VTBworE6jkjC
+	 negltm1f9+/DFJSB53dv+Q8D5nC+u+eUUFH6LRGiYY2gBDyNNEfCmpaMI/xn2mH4rZIoM
+	 aJhDH35SaLZw4PG+Cp7qj/MYMsKwJ/Xl4PYrDfgZ0U84ZsWCCBxiG9CM/BkEVkeStBA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=E89SjbAU;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3368E606A32D
-	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 17:37:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3368E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C05D606A330
+	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 17:41:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C05D606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eMdi4r0q
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6a642495d81so1972339a12.2
-        for <linux-pm@vger.kernel.org>; Wed, 09 Dec 2026 09:37:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796837847; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BFw0GC4OmLR3NTBt8HMTIlegjNeP+oUF9ZvuWIc8lmeeYjHGtQ5xqu1uGmCC7rE/1a
-         dAi5Xu6lgW55zkYkPpsGjanNjHHkWsnjpQnIlrJjAuNMdX7c1hnfw/vNsthWpOjP8Eq0
-         qIJ9aOtH3psr6tFp/fa6nFghzjpMIP3A42E9j1oEPvOWx6L7XAVZmv2G7SgoIUY187gP
-         hcZLkDFViKVouxd8mzFJ6FUlBykGgeuAafylQ8jotHpG4fLmbwQV+m7zbKm17yio30ZW
-         liww7iOeRbF627yCaW9vv0HE5kshRBTRy7hTV454QQIYA5oRnBRZlX/4XkxwdSMk2m28
-         f8KQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=1szxrliWrLh19Ogac3CPYKTtztOe45hFmB1bueqFF54=;
-        fh=iV4Fi3PD8pcwtWLGhYsHjrslCsFN11onT53N9RLP8g8=;
-        b=bCrcdqNtNc+cJqPWiosmhMdy6TWdlGCNuH26yvUl2lpJV7ncvISk/2jSV8w/OLvfkP
-         Mc5Z87/r2A8vF+/ZMqdZ+h93ylVW8Bx7fyravvHLokAvvVmjnyy2qTLXML+N0kuo9igY
-         9ECGtbaOHBu4d42sHHLuiE5W0X4UlC8Xrq8SxV1gVhFMFdECoC2rtdPO9jPm9fvMFBlg
-         bBukJv6Y9SnhXrlMcdNlClQiliV2a8YXCpi1E/uvZdXeE3frUDxJJ2ntH2y2hwL1hVoJ
-         2ue/5dIR0pQGpNLJluTD7NoRvDP5AJLfq2aYuTNioFySQZMY6RB9cARMQ2b6gHaw9Iw3
-         Y9Pg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=E89SjbAU
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso12220815e9.1
+        for <linux-pm@vger.kernel.org>; Wed, 09 Dec 2026 09:41:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796837847; x=1797442647; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1szxrliWrLh19Ogac3CPYKTtztOe45hFmB1bueqFF54=;
-        b=eMdi4r0qMhyHdR/2R/o/qR3yiAd9Z0ZHFK/CEvnTFYfODqP4b1ljQYudfQjUj9smjz
-         K10kK7sIQ2IUb+XZIRt+6C8ryX3v5FxxceWvvyM5T7e5K2l5WFXSTGtRTcwVjs9v7LsT
-         /VBNJXryLMSWVxcA0rrswgQ0Zz0ONrpDMlzSoH4E9VGetey070dC45GlGbXJOY+Sa6KC
-         DydWHarI/TWp9e+GiDnT3O8bUNC2LsoLuJYN/LLD94TUiLEbQOQEEPI5DxjvNF0hZwjF
-         xnY6lY0UeoXbzj6wb+CFR/9sDzQD1GDV7bk338wvkxZJAxOEfQirSU6PLp3CU2RmzIFj
-         Y8qw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796837847; x=1797442647;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=baylibre.com; s=google; t=1796838077; x=1797442877; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=1szxrliWrLh19Ogac3CPYKTtztOe45hFmB1bueqFF54=;
-        b=cnM+Lvf6tTCXQLPAnw3Xxy4rRABqkruuI2kqV616zUsY3SHHxv8342G4zkKNmEUuEO
-         bvQe3PppfpzFLgJ0SFeOtr8TL2xvbsSZ250lnfVN9YUsQJ9AWgd0vG+/JghWpJVeVzif
-         lsmbxDiF9TX62ndaNtEfsWlylZnxKvAOdhYLBezyi7hfywpyhomsXwKLmgRhs8Rlg0Cy
-         N9w/tIuQ2FXM9aXcaa2BHQif84YaHGxpOSXNIWn9C/72D/+fGweE62TcWGdBV3SRPm2B
-         UDU4/EjqHEnm3nuxrEL6DQ8zsRaHnA77+OAq3W4wTIgyNGe5uTdmI5lXYZORfhMih0LI
-         n8SQ==
-X-Gm-Message-State: AB4q+uHlMGlQqLuJnXve7Ory9DR663b9m9xnHSch8viR8vl2HypigLmz
-	4T00D0To4pGoHKgV/G22uNHin2MHPAp/JvC8E8Xd7Gxa8/Irf+z3PPybszLo4H+7w/TI5nRdBvC
-	Xdu5DZys+uLIan9Z1R9xd9NMxWZkfVtlBc8NeQOY4Ow==
-X-Gm-Gg: AZFdTZesOuFjuKWLQBwNenubuEjiTMx9E9iK4tdlMM5VKUhQVORZ7I5UPMLdOhSuqi4
-	Qz1GaEKpLlt0iQlP4+hTvRK0z4EVJbZl5X3+5xHksuLXXnIboXkVmtXzJy/uF+3Glb21mOUtbV7
-	NBvOwE9sPr3rp5eywILFugrY2bIwA5VR0S4Nmu/4+n8Oh1r7Fth0B7VP3dFf9lyimNBpdpMsdHe
-	nNN9kjeql5U4jbpxSV/OWR+clVk1MfX3kjzD4nwNHCfMizr6OY5BgzJv5TpBuBHYCfEOAqt/Pck
-	kFS3stO6D/ko53wSaIzFGwcxq1AIKCVtLKWC/pJnSea68Z0K0YlVWs7tnNF2OthpuI5fFWJPcKr
-	EYQr5fFzlls4oFggfXDBTjxY/qro071XQiaF2
-X-Received: by 2002:a05:6402:51d0:b0:6bb:57f0:6912 with SMTP id
- 4fb4d7f45d1cf-6be65f765aamr2125993a12.41.1796837847248; Wed, 09 Dec 2026
- 09:37:27 -0800 (PST)
+        bh=n9X9xRRh4BE8haYxqfLm1gt1qjQsFuYgvylfEdkGBFk=;
+        b=E89SjbAUm8ApwM6m6+JSJrVycItuQpzdvCcu0+Z4W2oJIHPC2413jCKCWZcZztFYm7
+         WLhPI0Jtz5bNdFb4sI6Wm9458TjMLs/TrrwDhi8FM1ZEEQvmS7eZkerjNw4/AzOZrbgW
+         7FydhMKnRVFeLDh8jnAKi75HFNz48ic36+HrOIc1RI/4/ioDoBA6cjXsHmXgTC0enQ17
+         186NzZKgXk6DOcObZWRT+hGw0dJgD8F6/3ybSZ4EFWLc/pFY1n1CHbh1U02DAwcn5lvM
+         +/TlSSud1q8MD0WtTExYLsgAdtoYzVJmED6ACn9VR9//YvlyHbBFkGrwDRFhrNwxR16y
+         36wQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796838077; x=1797442877;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=n9X9xRRh4BE8haYxqfLm1gt1qjQsFuYgvylfEdkGBFk=;
+        b=s9QmdA+LSJbkE8pM1yT8L86x2FIha9Vkzyq/MuSCvmGwt/rlSRh86Z/N+3Ih3JYVXm
+         /JCIaHaib5ErFpw/ZKwyf0S7tHqk1vijmmgU7uB3WJwlNUAsbaxlqYcDUZQG3xvrAPtY
+         GCRTGmwJ+Ipv9DazVJ5qSa0s3vLXeegUiyDOCRGXdEJbwjBGUHXEABhoG9rRtcVa9r7i
+         O50VPcMxP5TSpxbE6QOhM9g3VyKnd4XofwroTOCaN/t/5KF1q5fYAg1AbRijYByPaoI0
+         nnmtaV3xbuQlUUak2Fj+A0ukQv5J95Eo3EgMCctHLZGs+uGPNrzDwQiyV++L8FEK7680
+         4+tA==
+X-Gm-Message-State: APuU4Z/jW0/SjrTwwEcIJzoLioY3FlAQlTDt6p1QCIDB1eamLGVsY/xp
+	pAqPKb3YGR3CwT2WTynzF2f1GaIvZEkLzaeL9mu5yYSuT4VTmAFhGdb1bWPCdBOVDdo=
+X-Gm-Gg: AZFdTZcZeYQjFhkmHums8sURM4YDHFAq6q0XCELlndGG/Aa14uAh5/YMwtP/YuiMpEU
+	Wy4l21hbOg+Tbc1L1MEuBDlx4BXyG9fZdSkDvbpGX5kQFHG2QauF/a217wl2QbjzkTkjaJpiEET
+	IwdAUHQ09PfMj19nnrf7bb0Abuq4URzzvf+VFN/6anR6fGe5wXrIvxzvUvfZlPcvPS6L/kFUt0P
+	mdgBh/GiHOy4QRPqnIT1AT+eETYR3fmDZ/ysj0M8/wxQViVGX3mV26P9C9HpvYFHFDR6ChjT5Eb
+	nDGHmnhguRxPg3aLuaoYeIJNBWz/5FznOkIuz/Uw9bD4Ex7WLdqBpfi13gvj0t2zOAraEcBqYvu
+	HGbDlTYtiDgeTd3VWRmfVhRXqIYMM4X19sZtgVXKJIIyAEdDNo0Nm44RVIALbLn+sh7odK2cLiR
+	U8HdMsXJlXTFTLPHFAqqKJRH9BaVULi0LiF7fm98h2MW5u2eElDy7t+Au6sV+oHVA0SSCoGlT4g
+	4KGAckctJBsmXGO3vfmjLHJcXjMIML/G7PEfArQRyCQ2QET4pakSvqODZ1eT93PXL80rb8SdcLq
+	TObMjc/stsB6drJWe9K5oiqa8W6i/o6UNncc+w==
+X-Received: by 2002:a05:600c:c4a4:b0:4bb:e306:b046 with SMTP id 5b1f17b1804b1-4bc0ed28519mr71805595e9.27.1796838077580;
+        Wed, 09 Dec 2026 09:41:17 -0800 (PST)
+Received: from [192.168.1.123] ([2001:8a0:d6cd:9000:86f4:4e71:9fc8:3183])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a02567esm2373735e9.9.2026.12.09.09.41.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 09:41:17 -0800 (PST)
+From: Daniel Drake <ddrake@baylibre.com>
+Date: Wed, 09 Dec 2026 17:41:11 +0000
+Subject: [PATCH] pmdomain: imx8mp-blk-ctrl: Fix HDMIMIX hang due to adb400
+ left out of reset
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -99,88 +90,136 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: James Owen <jstanthrguy@gmail.com>
-Date: Wed, 9 Dec 2026 09:37:15 -0800
-X-Gm-Features: Aa3M54oiNqIChmUIPn6XFK2lppAjVjVJGRsZg4t8Z3D2oHMc9deTWqLzi8BsAkk
-Message-ID: <CAPVOf4E0pY=8dOSxJcE2Xa=W_ETxMroE60F7xmVWtZX46NDB-w@mail.gmail.com>
-Subject: thermal: int3403: Coral Chromebook charger cooling-state feedback discrepancy
-To: linux-pm@vger.kernel.org
-Cc: daniel.lezcano@kernel.org, rui.zhang@intel.com, lukasz.luba@arm.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-imx8mp-hdmimix-adb400-reset-v1-1-48b55f32ae89@baylibre.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqDMBAF0KsMf+1AHESaXKV0Ec1YZxEriUhAv
+ LvQd4B3oWoxrQh0oehp1X4bAvUdYV7j9lW2hEAQJ2MvzrPl9so7rylbtsYxTYNzXLTqwSo+joO
+ XuOiEjrAXXaz99/fnvh+qQyZLbQAAAA==
+X-Change-ID: 20261209-imx8mp-hdmimix-adb400-reset-e29a6492afeb
+To: Ulf Hansson <ulfh@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Shawn Guo <shawnguo@kernel.org>, 
+ Lucas Stach <l.stach@pengutronix.de>
+Cc: linux-pm@vger.kernel.org, imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, Daniel Drake <ddrake@baylibre.com>
+X-Mailer: b4 0.14.3
 
-Hello,
+The i.MX8MP HDMI BLK-CTRL controls the HDMIMIX blocks reset lines
+including the ADB400 bus bridge. The BLK-CTRL bus power notifier takes
+the ADB400 out of reset for each power up, but nothing asserts the reset
+again. The resets also keep their state while the HDMIMIX power domain
+is off.
 
-I am seeking technical guidance concerning an ACPI charger
-cooling-state feedback discrepancy reproduced on an ASUS C423NA
-Chromebook running Linux.
+This means that on a subsequent power up, imx_pgc_power_up() runs with
+the ADB400 unexpectedly out of reset, which can hang the whole SoC.
 
-Tested environment:
+Move the reset to the PRE_ON stage, with the required clocks also
+enabled for register access, so that the GPC power on request operates
+from the expected state. This is consistent with the sequence in NXP's
+imx_gpc_pm_domain_enable() TF-A implementation.
 
-- Google Rabbid rev5 / Coral
-- coreboot MrChromebox-2609.3
-- Ubuntu 26.04.1 LTS
-- Linux 7.0.0-48-generic
-- thermald 2.5.11-0ubuntu1.1
+Fixes frequent hangs during boot and HDMIMIX runtime power management on
+FRDM-i.MX8MP.
 
-Following AC reconnection, the battery could remain subject to an
-approximately 512 mA charging restriction despite successful USB-PD
-negotiation and normal operating temperatures.
+Fixes: e3442022f543 ("soc: imx: add i.MX8MP HDMI blk-ctrl")
+Signed-off-by: Daniel Drake <ddrake@baylibre.com>
+---
+ drivers/pmdomain/imx/imx8mp-blk-ctrl.c | 32 ++++++++++++++++++++++++++++----
+ 1 file changed, 28 insertions(+), 4 deletions(-)
 
-Examination of the deployed ACPI implementation established that PPPC
-returns a state derived from ACEX, whereas SPPC applies a restriction
-through the EC CHGS method.
+diff --git a/drivers/pmdomain/imx/imx8mp-blk-ctrl.c b/drivers/pmdomain/imx/imx8mp-blk-ctrl.c
+index 212d491c75e4..7c8c855bc30f 100644
+--- a/drivers/pmdomain/imx/imx8mp-blk-ctrl.c
++++ b/drivers/pmdomain/imx/imx8mp-blk-ctrl.c
+@@ -35,6 +35,8 @@
+ 
+ struct imx8mp_blk_ctrl_domain;
+ 
++#define BUS_MAX_CLKS 2
++
+ struct imx8mp_blk_ctrl {
+ 	struct device *dev;
+ 	struct notifier_block power_nb;
+@@ -44,6 +46,8 @@ struct imx8mp_blk_ctrl {
+ 	struct genpd_onecell_data onecell_data;
+ 	void (*power_off) (struct imx8mp_blk_ctrl *bc, struct imx8mp_blk_ctrl_domain *domain);
+ 	void (*power_on) (struct imx8mp_blk_ctrl *bc, struct imx8mp_blk_ctrl_domain *domain);
++	struct clk_bulk_data bus_clks[BUS_MAX_CLKS];
++	int num_bus_clks;
+ };
+ 
+ struct imx8mp_blk_ctrl_domain_data {
+@@ -78,7 +82,9 @@ struct imx8mp_blk_ctrl_data {
+ 	void (*power_off) (struct imx8mp_blk_ctrl *bc, struct imx8mp_blk_ctrl_domain *domain);
+ 	void (*power_on) (struct imx8mp_blk_ctrl *bc, struct imx8mp_blk_ctrl_domain *domain);
+ 	const struct imx8mp_blk_ctrl_domain_data *domains;
++	const char * const *bus_clk_names;
+ 	int num_domains;
++	int num_bus_clks;
+ };
+ 
+ static inline struct imx8mp_blk_ctrl_domain *
+@@ -420,16 +426,24 @@ static int imx8mp_hdmi_power_notifier(struct notifier_block *nb,
+ 	struct imx8mp_blk_ctrl *bc = container_of(nb, struct imx8mp_blk_ctrl,
+ 						 power_nb);
+ 
++	if (action == GENPD_NOTIFY_PRE_ON) {
++		/* Ensure resets are asserted before GPC power up. */
++		if (clk_bulk_prepare_enable(bc->num_bus_clks, bc->bus_clks))
++			return NOTIFY_BAD;
++		regmap_write(bc->regmap, HDMI_RTX_RESET_CTL0, 0x0);
++		clk_bulk_disable_unprepare(bc->num_bus_clks, bc->bus_clks);
++		return NOTIFY_OK;
++	}
++
+ 	if (action != GENPD_NOTIFY_ON)
+ 		return NOTIFY_OK;
+ 
+ 	/*
+ 	 * Contrary to other blk-ctrls the reset and clock don't clear when the
+-	 * power domain is powered down. To ensure the proper reset pulsing,
+-	 * first clear them all to asserted state, then enable the bus clocks
+-	 * and then release the ADB reset.
++	 * power domain is powered down. To ensure proper reset pulsing,
++	 * the resets were asserted on PRE_ON, next we clear the clocks to gated
++	 * state, then enable the bus clocks and then release the ADB reset.
+ 	 */
+-	regmap_write(bc->regmap, HDMI_RTX_RESET_CTL0, 0x0);
+ 	regmap_write(bc->regmap, HDMI_RTX_CLK_CTL0, 0x0);
+ 	regmap_write(bc->regmap, HDMI_RTX_CLK_CTL1, 0x0);
+ 	regmap_set_bits(bc->regmap, HDMI_RTX_CLK_CTL0,
+@@ -514,6 +528,8 @@ static const struct imx8mp_blk_ctrl_data imx8mp_hdmi_blk_ctl_dev_data = {
+ 	.power_on = imx8mp_hdmi_blk_ctrl_power_on,
+ 	.power_off = imx8mp_hdmi_blk_ctrl_power_off,
+ 	.power_notifier_fn = imx8mp_hdmi_power_notifier,
++	.bus_clk_names = (const char *[]){ "apb", "axi" },
++	.num_bus_clks = 2,
+ 	.domains = imx8mp_hdmi_domain_data,
+ 	.num_domains = ARRAY_SIZE(imx8mp_hdmi_domain_data),
+ };
+@@ -652,6 +668,14 @@ static int imx8mp_blk_ctrl_probe(struct platform_device *pdev)
+ 	if (!bc->onecell_data.domains)
+ 		return -ENOMEM;
+ 
++	bc->num_bus_clks = bc_data->num_bus_clks;
++	for (i = 0; i < bc->num_bus_clks; i++)
++		bc->bus_clks[i].id = bc_data->bus_clk_names[i];
++
++	ret = devm_clk_bulk_get(dev, bc->num_bus_clks, bc->bus_clks);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to get bus clocks\n");
++
+ 	bc->bus_power_dev = dev_pm_domain_attach_by_name(dev, "bus");
+ 	if (IS_ERR(bc->bus_power_dev))
+ 		return dev_err_probe(dev, PTR_ERR(bc->bus_power_dev),
 
-During the reproduced failure:
+---
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+change-id: 20261209-imx8mp-hdmimix-adb400-reset-e29a6492afeb
 
-- PPPC returned state 0 on AC.
-- The EC CHGL field retained control value 8.
-- The native PPSS table maps control value 8 to cooling state 3.
-- thermald consequently received feedback inconsistent with the
-retained charging restriction.
+Best regards,
+-- 
+Daniel Drake <ddrake@baylibre.com>
 
-A narrowly platform-gated reference implementation obtains the actual
-restriction from CHGL and translates it through the native PPSS
-control mapping. The existing setter and thermal thresholds remain
-unchanged.
-
-Two temporary driver trials using stock thermald produced 400/400
-matching timed feedback observations. The existing controller
-autonomously released the retained restriction, restoring ordinary
-charging.
-
-A subsequent installed driver and companion thermald correction
-survived reboot, AC transitions and overnight operation.
-
-The PPPC/SPPC driver mechanism remains present in the inspected
-upstream source at commit:
-
-b83b037f934ea2bca81cc159e11e6814bb435ac7
-
-The reference patch applies to this source, but the newer kernel has
-not been physically tested.
-
-Technical report, source diffs and anonymized measurement data:
-
-https://github.com/Jstanthrguy/coral-charging-feedback
-
-Related discussions:
-
-https://forum.chrultrabook.com/t/9288
-
-https://github.com/MrChromebox/firmware/issues/417#issuecomment-7559222060
-
-https://github.com/intel/thermal_daemon/issues/651
-
-My principal question is whether the appropriate correction is a
-firmware-side adjustment to the ACPI interface or a narrowly scoped
-kernel compatibility correction.
-
-This is a request for technical guidance, not a merge-ready patch
-submission. Physical elevated-temperature behavior and other platforms
-remain unqualified.
-
-ChatGPT was used to assist with source investigation, implementation,
-offline test development and evidence analysis. Attended physical
-tests were conducted on my own hardware.
-
-Thank you for your consideration.
