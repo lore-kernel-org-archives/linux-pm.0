@@ -1,75 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796773613;
-	b=gblaWYuzK7RJKJy49VovBdzTGYUg3U6Ed4lG7Ccs2N/cQTlRUZ4BuCwUFAPT9o6fe9c1
-	 /ymXEt8frwW4YoP5ZBk70oQwG4MNBT346IRA/oqUSmpIkmO1lGh/INcKpnwtBWitEyo4t
-	 ztH9q093JO0E2xqp2qnYnTby5vd3t8QA0v7YWGo8WcQCCr5sU+G6e81VVvlwP7QbGLIax
-	 qvKiG6LYKDQIDSVpBpA5pXH3K3SYteNxuo1FIxsxj4iR8qlwbwZVP8NlE9KYeFx0I5hGZ
-	 3XKqHP+J46L0gf3afSXwyFHvDrrFPljv7oYtRJgVuEmkTIvjriTOR3MmKoRmXOuoG8g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796773613;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=jgNKjwmlOqoANHo3TBFDKED2eM+hIpjuIjBNJahWPhg=;
-	b=4OYM59W7MExEC21Ml29747XtRZlGcRZoAEoB5zNrvE/TnAIKOOCtBKg5DS737V/jSb+/
-	 9glfZXWjBmjWGejOz40KbLS8QpTEUlKKbLtatyXqNPY/yL53KzGi5Li4AIWyUDNnJ7vA9
-	 tXE1SaxHeVtGv2mY61HmU7Fy1iSjRhiMtOd2/Y3k1/jjhEHKq48RjBdNKl+HwiLc3btg1
-	 LRkibJmSVtNXaITdIuaMWsDBsfBU9rKnuf8YpxP9eBvrUP1BGGXQ/50Cc58I4xbupk70n
-	 E8qiuJ8OPUCyBNU5wCXJ7ycvav1hnHRBU2EXn3FC1viswYHvxaC32HycrI0Yzl5GvPA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aPYgOgUS;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796778965;
+	b=3iy2i5prpALzF62dC/2dkDYKOqv878J/Vl7U78vASeuYNAXi8Xybu9S1MxKaYwWG9Sib
+	 FxLJQz7K97OoGG9sEDT1ChlcHNjNSXcR7Ke2OSddntBAyexfVI8gnO+nZqJIa27pp8zhW
+	 gGVFVCzrMgOx9fUvi/DOrZVpTwGN35/tNlPBjZPr4PbkOiW9ioFIdbTDXXHFTjFMPosEm
+	 3ecamu4y9Pgs5dKMUKvZzDqO+3dfEkI/rP+4HrJ9nHKj5tDeSnWsl9Il8lE1h13lPukLa
+	 6HtkjvlHifY7ZnYoD7jFvTlClvuGh+eXHgwNUp1ufO1N8g1eGMUXNOZRUUK4RNsky/Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796778965;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=KVy4QTV2RPr6EJWJmT+XHfZ0oO1g0MiYcD2ikJswFio=;
+	b=5isFNb5JOprbRpq1fFURY8QFNpSA/GA6kWcVZ7qwUV3f6UWFX79FtqkJIsWFSCKp8Yd8
+	 5wcTBCeb3wb7KMyD7agROrGRZe1k0+52o0ilS+1c32Z+3dYsv4eI1nu8GOXxrKp9/zRRi
+	 h7lQgSwjhFpL5e2qkYjLCZ91cUBoKcz2HcXE1ImUraDwyv9BVkamyj/CuMrkOpeuXtdCh
+	 5FN2fx0hB8kf2mpUFmRqgqXqP2h84a7W2Nt8vwifvCT9x4B3izI3Ni4nkYzmxkvru0LHB
+	 JXU51P/nCto8H5Tgi3WQPx8SNXdkyMs8o98m5kfYaIw6rbyLRehnw0KhxyrPPpHEN1w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="luvTg/Ru";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6225D606A31D;
+	Wed,  9 Dec 2026 01:16:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=luvTg/Ru
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796778965;
+	b=A/yqd975prqJIwabQrrf8RhWCvV+2HlqWEShDgQFgtIM8a6pYDXaIZf9zeafsYDOth8u
+	 4VL94lZehcYyFBwmwO/MT5GOnKjKLZmq7nFKcHzsen81zCajxYDEzJ4h2KYxyzn6+Puvb
+	 NJD4jdTV9RnyMQv49vovDPNCbzDyhdravb27mA5afypAWc2YPotMtPY3bUmOW/v/CuDKL
+	 mLt6skQ8Z14Vs8l7OMM5XXiHEdQIFvqlW3QRTQ0zGWbsuL0QE1jq/p8yrf+9tSU+fBp4i
+	 uVN/KbPPatTXZZm+a+eI81HuBzNc7fH/nn5RdegbHzb8/ZCLDnfjQE7qU771j6b8Oag==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796778965;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=KVy4QTV2RPr6EJWJmT+XHfZ0oO1g0MiYcD2ikJswFio=;
+	b=O6bKmJ6Rh2zOmRPedq7Pk405FyzJi2xoOisb39Ry7OAI5dcGgAaLT+NoTTkcrUyq1yfJ
+	 h0a29COYSuYfaMLBaPfAXWa0+FT2Tmmrzvt7Iv6Gyjh98WKBQgxgE0o9hcEjsvjrETnjo
+	 wK1zN13toRh0PZBYt90+9/YA/6nwl71K0eVLKJOI6l8xaI3T5+rHZzOPRAZw7LMGXy3wF
+	 vmg5skbmUznHmxCuZGeFcpwSbZfUGmaDumCLW+ngDAyanrKhHzNQmp4++v72PztyOLyN7
+	 JGpgQtXNDaMj2heGlhY+rywaqdKvtCz3DKqc6y3YtESJq5Ghs0tYwp5v6B8vmp6MXtQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E247D606A31D
-	for <linux-pm@vger.kernel.org>; Tue,  8 Dec 2026 23:46:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E247D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aPYgOgUS
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-386c3309469so633634eec.0
-        for <linux-pm@vger.kernel.org>; Tue, 08 Dec 2026 15:46:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796773612; x=1797378412; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jgNKjwmlOqoANHo3TBFDKED2eM+hIpjuIjBNJahWPhg=;
-        b=aPYgOgUS8Q8Hn22kov3OQnQROu48AWXG91WHNB78oEMgwFBFnfZUP9vRcZve5ZQUiT
-         VjbXTqYtBUYhJBHcMcbGDkNRajT2XqTQfJfx0xgMnFoypwYQKT6nQkOHIcfhR4MKMcEC
-         5VBor1r5QjU8EknTs7H+Z+ALMrrAwzQAscw5y6Fk2n+nS3P5PlDvQFJnHBulXEIu+mJy
-         E/lFU6zpBQp6X3BO8vmo4FVVTcL3CY1rkg8r8tpMqxnnUoKKGPd6l8wFrirtDt43PnFN
-         PaM5tpFxZBlPi2hePMxgCMfU9/cPlxcCochCtcDVaMidFa/pmKwGrWX2v/qGbI78S8MG
-         EmNg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796773612; x=1797378412;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jgNKjwmlOqoANHo3TBFDKED2eM+hIpjuIjBNJahWPhg=;
-        b=0fyBcb57XsqPrMdaceA3D0SB/XIiRvRJ0UrFprQZpxMjR0q86UegTlP58nXSH2Chf4
-         5FxZzx1li9xgTJvycr2Z05snwEAdCmdxuSIrIu6oFHQ+dkK5iRG5feV2yY8ltSijKP67
-         JUnNXj8FSbaQAmd+1cLLUvWDX7Kx0SQo36g3EQr7z6dJRVZqnZUb+sOLplAxZgvKstAN
-         fmwYRu8rcoHgNa1i403klYBvnE5ELiSuCa4+I6ZEXCp1MfbwUi6VPwt4Y5s3GxpoRQY6
-         ai58fWU4KgP63K1iInihxwuhaahJbQ0PnOkiE1wX58ootjj8ianKws0aS168qeD2UzBq
-         rtRg==
-X-Forwarded-Encrypted: i=1; AL+hErHxLQSTONBqvcLWkm8Xbj5YqG1gxtxGw6JL4wAF3qVAPwXCygRj2qjuNKgrns73VNsOYMc3IzHuIw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEibsnm1u1c2fxspUcCQYh7xFFebU9rpz2IdA8+6KaDWyA7MbBZ
-	zOBvZptZXWagEe2PGvlO5i48SkZQRif75cnlZvAz6o/v1ls/sJh2YulreHb/VGvpyY84ibgOSz7
-	vUDaZiV4gOtPwUQ==
-X-Received: from dycpp8.prod.google.com ([2002:a05:7301:dd88:b0:387:4aa3:f8f4])
- (user=wusamuel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7300:8289:b0:389:aca0:ed41 with SMTP id 5a478bee46e88-389bc3771abmr889267eec.27.1796773611770;
- Tue, 08 Dec 2026 15:46:51 -0800 (PST)
-Date: Tue,  8 Dec 2026 15:46:35 -0800
-In-Reply-To: <20261208234632.1190357-4-wusamuel@google.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 232C91F00A04;
+	Wed,  9 Dec 2026 01:16:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796778965;
+	bh=KVy4QTV2RPr6EJWJmT+XHfZ0oO1g0MiYcD2ikJswFio=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=luvTg/Ru8T/hBsmGTH97IHUrvI4jVSCREFpiQ6NuWBE1fTpwvDEk07OkJRR1Sa19S
+	 tp6suWIZMzUjSrHsX0TBlP8VM6dc0y9MlT3uQDeIWDW/VEEH6OgYelWjWfYtRxo8pB
+	 O0p8qbh1OJkk0yjKuzB5Ukin22XTeixdFcH26uruilLoY8AjFBxD1yQpdkIC/TyNdX
+	 S/r6PNyl6Unc+q4lVSkczPNmoUq3N0NK2eP7dFV+CI+RRiA/5p4xW8AXmoStmLiQT6
+	 OIV/oFwGPDBeiIDm4Y1C8LjB0nYKTHPyDyWeLoXgA8q5jryRy6r8+L8qheGtyJoAA0
+	 6pOYT6zQxPOig==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A9D9E51672;
+	Wed,  9 Dec 2026 01:16:03 +0000 (UTC)
+From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
+Subject: [PATCH 00/10] Add Qualcomm Gen3 (PMI8998/PM660) SPMI PMIC fuel
+ gauge support
+Date: Wed, 09 Dec 2026 02:15:49 +0100
+Message-Id: <20261209-qcom-ported-fuel-gauge-v1-0-44e9c345ec53@ixit.cz>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -78,222 +83,107 @@ List-Subscribe: <mailto:linux-pm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261208234632.1190357-4-wusamuel@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208234632.1190357-6-wusamuel@google.com>
-Subject: [PATCH v2 2/2] PM: suspend: Unify cleanup in enter_state()
-From: Samuel Wu <wusamuel@google.com>
-To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Pavel Machek <pavel@kernel.org>, 
-	Rajat Jain <rajatja@google.com>
-Cc: Samuel Wu <wusamuel@google.com>, kernel-team@android.com, 
-	Pavel Machek <pavel@ucw.cz>, "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, linux-pm@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBCF4avIrB2IoVrsVYqLMU50ijU2MUUQ7
+ 27U5Qfv/RsE9sIBXtkGnv8SxE0JRZ6BGWjqGaVLBq10VWhV4s+4L87OL9yhjTxiTzGtHoqoqnX
+ 5tKQgnWfPVtYr/G5uh9h+2CxnDfb9AFmmOG96AAAA
+X-Change-ID: 20261205-qcom-ported-fuel-gauge-40aa69257fa0
+To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: Richard Acayan <mailingradian@gmail.com>, 
+ Alexey Minnekhanov <alexeymin@minlexx.ru>, linux-arm-msm@vger.kernel.org, 
+ linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, mfd@lists.linux.dev, 
+ phone-devel@vger.kernel.org, David Heidelberg <david@ixit.cz>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3107; i=david@ixit.cz;
+ h=from:subject:message-id;
+ bh=oTiXS7WDH5GFR5W2GT7xlKl/42giN02AOE2ZdHkNu7M=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrGKvRYavQtz8uPz5rhrk84UWGkSfYrYFpIoyYL
+ gpVCdct5OiJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxir0QAKCRBgAj/E00kg
+ cttKEADDY8dqI0s2wMno2xuuJVzMzN6WU0v/lfOC8EXRmwkPXZHAA10Fz4Np0gJ59Ksn+hJkehF
+ Hsf/2w15EJSI7wPE08a2hufOmHFbhNvc/c2uvMSSBQkOI0KZyH2g2FyRj3pSLJPeyJ1xeGHdUPH
+ IV/Eg5VG///bwbjasr3oHC8l/Vc5FDhwc/WX1z8PhZbQ67lMW/qQ9cvN3IWIysUt8jYB+iMBPic
+ UOar6NojybFLnjnQdyuzQqfFf3+BUOLOxbD76SinjETFSgZApX0KpLsp3YVdVi51VwvWzYG4+jl
+ wc/Jxz+hNl2fZy4A8CXcKbQqs7xDxz1sp56H082ZGc9vmAIGJVWOR+m1I8LI0fWhoLbxTV6Htxa
+ G7pBD1CJhsoFDW0quw+lOQWyfKHmp767dtV7DXLWhXKYxbvLjQr5mQBzfqWgzsnwsxNL4lQB3KD
+ qb6o6NNOdxufV7dBel5EDG2b41cHjFz9geOXQXhG6g9uvSDlTcoV7C4STM1B+nPfOAyM1ZllBz3
+ CO8RLTWS5baJcS2qLQX1EnUJkBzPW3zpDvi6II5Fob/CzWaihpTRBJuaXhppRsZNqBKL1t8LSDJ
+ 1l7PGl7eEWvFoYIfTGAi/BtqEuwGB1z4smJY4soe2Vp8y4ifAQxLDmfJoAUDN9tTi1ZXbDcfja6
+ YF9PbWYJl3Vrqbw==
+X-Developer-Key: i=david@ixit.cz; a=openpgp;
+ fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
+X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
+X-Original-From: David Heidelberg <david@ixit.cz>
+Reply-To: david@ixit.cz
 
-events_check_enabled is a flag that frames the window during which
-wakeup events are counted as aborting suspend. However, clearing
-events_check_enabled correctly is complicated, as early errors in
-enter_state() and suspend_prepare() need to clear it at multiple sites,
-and suspend_prepare() duplicates the unwind steps in suspend_finish().
-This makes future changes error-prone, as new early-exit paths must
-remember to both unwind and clear events_check_enabled.
+This series introduces a mainline port of the Qualcomm 3rd generation
+SPMI PMIC fuel gauge driver (qpnp-fg-gen3 -> qcom_fg_gen3) for PMI8998
+and PM660 PMICs, along with complete DT bindings, PMIC nodes,
+and board enablement for SDM845 and SDM670.
 
-Make suspend_prepare() forward-only and track the last completed stage
-in enum suspend_stage. Extend suspend_finish() to purely unwind suspend
-from the last completed stage. As a result, enter_state() clears
-events_check_enabled in one place.
+It's mostly port of existing Android driver, tested and cleaned up for
+mainline submission.
 
-The resulting call flow is:
+The kernel review-prompts found various issues after port, so these has
+been fixed in initial submission.
 
-events_check_enabled = true
-enter_state()
- |- suspend_prepare()
- |   |- CONSOLE_PREPARED
- |   |- FS_FROZEN
- |   `- TASKS_FROZEN
- |- suspend_devices_and_enter()
- |- events_check_enabled = false
- `- suspend_finish()
-     |- TASKS_FROZEN
-     |- FS_FROZEN
-     `- CONSOLE_PREPARED
+Highlights:
+- Full DT binding describing BATT_SOC, BATT_INFO, MEM_IF, PMI8998
+  DMA0-DMA2 partitions, all 16 interrupts, RRADC IIO channels, and
+  optional NTC thermistor/current-sensing hardware properties.
+- Clean MEMIF SRAM transport supporting both DMA (PMI8998) and IMA
+  single-word mode (PM660), fixing downstream DMA SEC_ACCESS and
+  partition-offset bugs.
+- Revision detection via qcom_pmic_get() covering PMI8998 v1/v2 and
+  PM660 (including PM660_TSMC_OSC_WA die-temperature calibration).
+- Safe hardware init from monitored-battery, hold-soc-while-full,
+  ESR clamping, PM suspend/resume/shutdown hooks, and read-only
+  debugfs SRAM diagnostics.
 
-No functional change intended.
-
-Signed-off-by: Samuel Wu <wusamuel@google.com>
+Signed-off-by: David Heidelberg <david@ixit.cz>
 ---
- kernel/power/suspend.c | 85 +++++++++++++++++++++++-------------------
- 1 file changed, 47 insertions(+), 38 deletions(-)
+David Heidelberg (10):
+      dt-bindings: power: supply: Add Qualcomm Gen3 fuel gauge
+      dt-bindings: mfd: qcom,spmi-pmic: Add fuel-gauge child node
+      power: supply: Add Qualcomm Gen3 fuel gauge driver
+      arm64: dts: qcom: pmi8998: Add fuel gauge node
+      arm64: dts: qcom: pm660: Add fuel gauge node
+      arm64: dts: qcom: sdm845-xiaomi-beryllium: Enable fuel gauge
+      arm64: dts: qcom: sdm845-shift-axolotl: Enable fuel gauge
+      arm64: dts: qcom: sdm845-lg-judyln: Enable fuel gauge
+      arm64: dts: qcom: sdm845-google: Enable 2nd fuel gauge
+      arm64: dts: qcom: sdm670-google: Enable fuel gauge
 
-diff --git a/kernel/power/suspend.c b/kernel/power/suspend.c
-index 5ce3373b2923..91bc72a0f75e 100644
---- a/kernel/power/suspend.c
-+++ b/kernel/power/suspend.c
-@@ -365,45 +365,50 @@ static int suspend_test(int level)
- 	return 0;
- }
- 
-+enum suspend_stage {
-+	SUSPEND_STAGE_NONE,
-+	SUSPEND_STAGE_CONSOLE_PREPARED,
-+	SUSPEND_STAGE_FS_FROZEN,
-+	SUSPEND_STAGE_TASKS_FROZEN,
-+};
-+
- /**
-  * suspend_prepare - Prepare for entering system sleep state.
-  * @state: Target system sleep state.
-+ * @stage: Updated with the last completed stage; caller must pass it to
-+ *         suspend_finish() even on error.
-  *
-  * Common code run for every system sleep state that can be entered (except for
-  * hibernation).  Run suspend notifiers, allocate the "suspend" console and
-  * freeze processes.
-  */
--static int suspend_prepare(suspend_state_t state)
-+static int suspend_prepare(suspend_state_t state, enum suspend_stage *stage)
- {
- 	int error;
- 
--	if (!sleep_state_supported(state)) {
--		events_check_enabled = false;
-+	if (!sleep_state_supported(state))
- 		return -EPERM;
--	}
- 
- 	pm_prepare_console();
-+	*stage = SUSPEND_STAGE_CONSOLE_PREPARED;
- 
- 	error = pm_notifier_call_chain_robust(PM_SUSPEND_PREPARE, PM_POST_SUSPEND);
--	if (error) {
--		events_check_enabled = false;
--		goto Restore;
--	}
-+	if (error)
-+		return error;
- 
- 	filesystems_freeze(filesystem_freeze_enabled);
-+	*stage = SUSPEND_STAGE_FS_FROZEN;
-+
- 	trace_suspend_resume(TPS("freeze_processes"), 0, true);
- 	error = suspend_freeze_processes();
- 	trace_suspend_resume(TPS("freeze_processes"), 0, false);
--	if (!error)
--		return 0;
-+	if (error) {
-+		dpm_save_failed_step(SUSPEND_FREEZE);
-+		return error;
-+	}
-+	*stage = SUSPEND_STAGE_TASKS_FROZEN;
- 
--	events_check_enabled = false;
--	dpm_save_failed_step(SUSPEND_FREEZE);
--	filesystems_thaw();
--	pm_notifier_call_chain(PM_POST_SUSPEND);
-- Restore:
--	pm_restore_console();
--	return error;
-+	return 0;
- }
- 
- /* default implementation */
-@@ -562,16 +567,28 @@ int suspend_devices_and_enter(suspend_state_t state)
- 
- /**
-  * suspend_finish - Clean up before finishing the suspend sequence.
-+ * @stage: Last completed suspend preparation stage to unwind.
-  *
-  * Call platform code to clean up, restart processes, and free the console that
-  * we've allocated. This routine is not called for hibernation.
-  */
--static void suspend_finish(void)
-+static void suspend_finish(enum suspend_stage stage)
- {
--	suspend_thaw_processes();
--	filesystems_thaw();
--	pm_notifier_call_chain(PM_POST_SUSPEND);
--	pm_restore_console();
-+	switch (stage) {
-+	case SUSPEND_STAGE_TASKS_FROZEN:
-+		pm_pr_dbg("Finishing wakeup.\n");
-+		suspend_thaw_processes();
-+		fallthrough;
-+	case SUSPEND_STAGE_FS_FROZEN:
-+		filesystems_thaw();
-+		pm_notifier_call_chain(PM_POST_SUSPEND);
-+		fallthrough;
-+	case SUSPEND_STAGE_CONSOLE_PREPARED:
-+		pm_restore_console();
-+		fallthrough;
-+	case SUSPEND_STAGE_NONE:
-+		break;
-+	}
- }
- 
- /**
-@@ -584,6 +601,7 @@ static void suspend_finish(void)
-  */
- static int enter_state(suspend_state_t state)
- {
-+	enum suspend_stage stage = SUSPEND_STAGE_NONE;
- 	int error;
- 
- 	trace_suspend_resume(TPS("suspend_enter"), state, true);
-@@ -594,15 +612,13 @@ static int enter_state(suspend_state_t state)
- #ifdef CONFIG_PM_DEBUG
- 		if (pm_test_level != TEST_NONE && pm_test_level <= TEST_CPUS) {
- 			pr_warn("Unsupported test mode for suspend to idle, please choose none/freezer/devices/platform.\n");
--			events_check_enabled = false;
- 			error = -EAGAIN;
--			goto Unlock;
-+			goto Finish;
- 		}
- #endif
- 	} else if (!valid_state(state)) {
--		events_check_enabled = false;
- 		error = -EINVAL;
--		goto Unlock;
-+		goto Finish;
- 	}
- 
- 	if (state == PM_SUSPEND_TO_IDLE)
-@@ -612,21 +628,16 @@ static int enter_state(suspend_state_t state)
- 		trace_suspend_resume(TPS("sync_filesystems"), 0, true);
- 
- 		error = pm_sleep_fs_sync();
--		if (error) {
--			events_check_enabled = false;
--			goto Unlock;
--		}
-+		if (error)
-+			goto Finish;
- 
- 		trace_suspend_resume(TPS("sync_filesystems"), 0, false);
- 	}
- 
- 	pm_pr_dbg("Preparing system for sleep (%s)\n", mem_sleep_labels[state]);
- 	pm_suspend_clear_flags();
--	error = suspend_prepare(state);
--	if (error)
--		goto Unlock;
--
--	if (suspend_test(TEST_FREEZER))
-+	error = suspend_prepare(state, &stage);
-+	if (error || suspend_test(TEST_FREEZER))
- 		goto Finish;
- 
- 	trace_suspend_resume(TPS("suspend_enter"), state, false);
-@@ -635,9 +646,7 @@ static int enter_state(suspend_state_t state)
- 
-  Finish:
- 	events_check_enabled = false;
--	pm_pr_dbg("Finishing wakeup.\n");
--	suspend_finish();
-- Unlock:
-+	suspend_finish(stage);
- 	mutex_unlock(&system_transition_mutex);
- 	return error;
- }
--- 
-2.56.1.987.g2ec0ab4260-goog
+ .../devicetree/bindings/mfd/qcom,spmi-pmic.yaml    |    5 +
+ .../bindings/power/supply/qcom,pmi8998-fg.yaml     |  219 ++
+ MAINTAINERS                                        |    8 +
+ arch/arm64/boot/dts/qcom/pm660.dtsi                |   37 +
+ arch/arm64/boot/dts/qcom/pmi8998.dtsi              |   38 +
+ .../boot/dts/qcom/sdm670-google-bonito-tianma.dts  |    1 +
+ arch/arm64/boot/dts/qcom/sdm670-google-common.dtsi |   11 +
+ arch/arm64/boot/dts/qcom/sdm670-google-sargo.dts   |    1 +
+ .../arm64/boot/dts/qcom/sdm845-google-blueline.dts |    1 +
+ arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi |   12 +
+ .../boot/dts/qcom/sdm845-google-crosshatch.dts     |    1 +
+ arch/arm64/boot/dts/qcom/sdm845-lg-judyln.dts      |    8 +
+ arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts  |   12 +
+ .../dts/qcom/sdm845-xiaomi-beryllium-common.dtsi   |   11 +
+ drivers/power/supply/Kconfig                       |   14 +
+ drivers/power/supply/Makefile                      |    1 +
+ drivers/power/supply/qcom_fg_gen3.c                | 3773 ++++++++++++++++++++
+ 17 files changed, 4153 insertions(+)
+---
+base-commit: 4270fb2ceda67bee93550a31235250223d39708f
+change-id: 20261205-qcom-ported-fuel-gauge-40aa69257fa0
+
+Best regards,
+--  
+David Heidelberg <david@ixit.cz>
+
 
