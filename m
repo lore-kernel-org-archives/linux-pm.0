@@ -1,52 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.162
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796821487;
-	b=uVOCi+3v11HTgujI7IplEYnKLUK2IbUdpnCQ6kmQNoVpmRL27f0ywa0YSizUgNKnZ2un
-	 uw264W7hVZSisX19BL41IinbS9VR8tbz7eun7FStOMAYX/n9z+nZIL+TWup+FwU1Jrr9I
-	 2plSWuLqq/BQv6lRsYJK0CZhFbSlVuvWkQ8U4PWhmiX+A4koq/zjx/5NwsFmpn1CbDrtp
-	 tMH1zIEQakqfk+MsxeNNdSqd2zXA6/XD8yxaC5LoGcUR+9Nmtlqe3C/wUR7BPgkjqxJux
-	 MlQ0jIWtBwVO9tD7yq+dzXSJnJKqVWVGGKA872OVC9vEdHnn7zjaYtT8pMmiE9UrjQA==
+	t=1796821931;
+	b=p9TNsw9ISfMYbQ1lN7tWEwsoJF7ptYoIAfjl2/9BO9ZodE7DwKUVqHhA1qqbFZPckjTX
+	 XoeXwjNiWE2EThV0VzokGZrwdHIEgdF37CbJG7P1RkUlg/YKPBmbQ21Sh7YftOyTmXwSt
+	 Qy47OCmooJ14+vCeawV0RcVtnIV6IKOTrkmXwg3tRVPygsDKidCjaen4qpY9FVpygmPum
+	 /gjIC/8UqexuLfZQEhWaC8K0ewu3nBIbljg8ZUZFWp5ULco8qfitigpS8OVuTzUlx2AH8
+	 v6p9whpRlYOvGthvksde39UJyWw172ESux/TRPfofIHMcxHxC61+J2yLVA4kSK0R1oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821487;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=/vB3HbdR2mU7U6v9JQxea9UgCfKiq4ycoAW7JscabGE=;
-	b=BKqTaTA0OFEdFMtkB8aP2XJKizsKjoMTxf/MsMI+BKuMRjQOc+qF+2PzRQzthT3TkxJy
-	 kcMdeMjy5Gz+q5YCaGimxpJ0qgqeHUJd+UAaRgE0a8ZahT/FvIa6EZfBp5kIpL4YVY61C
-	 OKd67of3Jq27DR5fjfKbbDP1fAeqKF7OryknaslGqLU0XuvI1uY+eB5KHR5lVG8kKi9Ur
-	 CL9ShQpbL9McDSnZlzhbM4xVnzeCP71HaoJM4RzQ77ifpglAHCi94xVPh3twUOhHDpX0E
-	 SMCNzRyvQpDGfRJ9svoHd1H9x0enR0Map6hjqgjwLqlIT6iKvu4TAHDn9S6r2ixCMYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821931;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
+	 References:From:Content-Language:Cc:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
+	bh=QGpOSRykaSk5IbNIWkVnd7vsOocANUQx1DxVjomycj4=;
+	b=DOACvwJYGb5UNmYQ0jLBNM9ctOGZItMzJNJzT8ObLKkRHWRY3xAHZDdlJrWeavyseaDt
+	 lLmOFy6cfipoeET19gEF5XH9n5rMgfKcEw0nth3IyMnErn0Hv68XXEOpYDlrLEC+EFWxA
+	 e15f61+YvrwyiddYoq5RKLs+d9+nXGzPR7K6yzhijdbfKjAGnjzIHkIxK+5gxDPHIcGx7
+	 iMwLW2ya+RL7P+EsrJSp/JhMy1vmQypn3F4/LESwrfm6hkUYcl6n9GzBaq6QNOAQjnTE8
+	 9cA4LEdh2GNGwEmfn6MLlvqDxst0aXeR8lB8JX/77vs+cNs7HjezgAPrXOjjiLVawfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=LDwDRB+4;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=e2MYg+Nz;
+	arc=none smtp.remote-ip=188.68.63.162
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.162])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD0B2606A334
-	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 13:04:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD0B2606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71E0A606A32F;
+	Wed,  9 Dec 2026 13:12:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71E0A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=LDwDRB+4
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7051213d6;
-	Wed, 9 Dec 2026 21:04:41 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: lee@kernel.org
-Cc: mfd@lists.linux.dev,
-	sre@kernel.org,
-	linux-pm@vger.kernel.org
-Subject: [PATCH 1/3] mfd: max8925: Release the IRQ domain on probe failure and removal
-Date: Wed,  9 Dec 2026 21:04:37 +0800
-Message-ID: <20261209130439.4178606-2-liguangshuo@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261209130439.4178606-1-liguangshuo@mail.sdu.edu.cn>
-References: <20261209130439.4178606-1-liguangshuo@mail.sdu.edu.cn>
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=e2MYg+Nz
+Received: from mors-relay-8201.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jkx5p4tmZz445C;
+	Wed,  9 Dec 2026 14:10:22 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796821822;
+	bh=YWZgB5LwR7BsAJEffi7wJppmCq8WdeXu8ifyFFB2Guk=;
+	h=Date:Subject:To:References:From:Cc:In-Reply-To:From;
+	b=e2MYg+NzjIUKQw0/DdZ2ttI2aDDctDgAp8vgM6FJSAaLnagQt6cOvO/gZIUI7UUAh
+	 5ztGW9SQFqO4eq7dRAfyeLwivf2OvSpQFt56hO1mbinipUjCfO8lzrlXmwZZALo3Lk
+	 bNNrqGXA5yvHvNlAUFWE3pSrC+AASaHp7QilR5Peqj3O5pUhdGTusbu0f58c6Y5FC0
+	 gWZwKCmffs+qFLmBKPCLl34QWMG70Tlz9sa9VLci7wAOFqqZKPGSZNSQOgjosZ1JSt
+	 AbsDH/NNuS45S0/aRaLIQB9gK3ekEnv2Fg/s+tePKohhOAr1Znt9MF+z3FNBsVt2k+
+	 yAEGHvmx/JXow==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jkx5p48wpz441Y;
+	Wed,  9 Dec 2026 14:10:22 +0100 (CET)
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jkx5n5Xlhz8tH0;
+	Wed,  9 Dec 2026 14:10:21 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 644195FC56;
+	Wed,  9 Dec 2026 14:10:01 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <6bf3c23d-b6a3-4932-8cdc-a6956191bb9e@leemhuis.info>
+Date: Wed, 9 Dec 2026 14:09:59 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -56,172 +73,41 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25ae7f89b03a1kunme981c2a548ca3
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQkkYVk5NGUpITUNOHU1KTlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
-	NDVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=LDwDRB+4vBhAao1Bmf/kpTeh5a+1qSKZwrCXbyUz/MPA1GR92oGKhU8gHwAg35jeaNq8tmXib6rZ2wouQ1XC++2RIXCHb+GUjcAKgIqpAIl87MB+a9mEEdWdV3znrFeQz4hZVTlJwOx3VaWJSNGKrjnYHXmZuKFxfIsRJts+8P4=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=/vB3HbdR2mU7U6v9JQxea9UgCfKiq4ycoAW7JscabGE=;
-	h=date:mime-version:subject:message-id:from;
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] PipeWire startup delay after d1706f9da9f4
+To: Joshua Crofts <joshua.crofts1@gmail.com>,
+ German Pacenza <germanp1982@gmail.com>
+References: 
+ <CAMkDn1mSpwRn8Aggg-rbDh+Ck8YC72g8LvkuMF5738nJBHurGA@mail.gmail.com>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+Cc: linux-pm@vger.kernel.org, driver-core@lists.linux.dev,
+ regressions@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>
+In-Reply-To: 
+ <CAMkDn1mSpwRn8Aggg-rbDh+Ck8YC72g8LvkuMF5738nJBHurGA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: 
+ <179682180195.2456707.13161757381939767110@mxe9fb.netcup.net>
+X-NC-CID: ehH2h37ki05NEBzHe/Xe4wilUmhu+5eZxLVMVi9ceJtlcJr9o1Q=
 
-The legacy IRQ domain and its mappings outlive the MAX8925 chip
-when the driver is unbound. Probe also ignores IRQ setup errors and
-can leave the domain registered after child registration fails.
+On 12/8/26 19:01, German Pacenza wrote:
+> I've encountered a regression in Linux kernel 7.4 affecting PipeWire
+> startup time.
+> After performing a kernel git bisect, I identified the following commit
+> d1706f9da9f40dffe8621cc0ee03b847f41f1d6d as the first bad commit.
+> 
+> The regression manifests as an increased PipeWire startup time (about 10
+> seconds) when booting with kernels containing this commit.
+> Reverting this commit restores the previous startup behavior.
+> 
+> I'm happy to provide additional debugging information and test potential fixes.
+Thx for the report; CCed author, commiter, and a few lists.
 
-Propagate setup errors and use the same cleanup on failure and
-removal. Dispose of the mappings after removing the children and
-before removing the domain. Allocate IRQs starting at one since
-irq_dispose_mapping() ignores IRQ zero.
+Not my area of expertise, but FWIW: There are various fixes floating
+around for that commit. I wonder if any of those fix your problem, maybe
+some sound like they will and thus might be worth trying:
+https://lore.kernel.org/all/?q=nq%3Ad1706f9da9*
 
-This issue was found by our static analysis tool under development.
-
-Fixes: 4e405ae256b7 ("mfd: max8925: Add irqdomain for dt")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
- drivers/mfd/max8925-core.c  | 33 +++++++++++++++++++++++----------
- drivers/mfd/max8925-i2c.c   | 18 +++++++++++++-----
- include/linux/mfd/max8925.h |  1 +
- 3 files changed, 37 insertions(+), 15 deletions(-)
-
-diff --git a/drivers/mfd/max8925-core.c b/drivers/mfd/max8925-core.c
-index 25377dcce60e..0b657d21977b 100644
---- a/drivers/mfd/max8925-core.c
-+++ b/drivers/mfd/max8925-core.c
-@@ -674,16 +674,20 @@ static int max8925_irq_init(struct max8925_chip *chip, int irq,
- 	max8925_reg_write(chip->rtc, MAX8925_RTC_IRQ_MASK, 0xff);
- 
- 	mutex_init(&chip->irq_lock);
--	chip->irq_base = irq_alloc_descs(-1, 0, MAX8925_NR_IRQS, 0);
-+	chip->irq_base = irq_alloc_descs(-1, 1, MAX8925_NR_IRQS, 0);
- 	if (chip->irq_base < 0) {
- 		dev_err(chip->dev, "Failed to allocate interrupts, ret:%d\n",
- 			chip->irq_base);
--		return -EBUSY;
-+		return chip->irq_base;
- 	}
- 
--	irq_domain_create_legacy(dev_fwnode(chip->dev), MAX8925_NR_IRQS,
--				 chip->irq_base, 0, &max8925_irq_domain_ops,
--				 chip);
-+	chip->irq_domain = irq_domain_create_legacy(dev_fwnode(chip->dev),
-+						    MAX8925_NR_IRQS, chip->irq_base,
-+						    0, &max8925_irq_domain_ops, chip);
-+	if (!chip->irq_domain) {
-+		irq_free_descs(chip->irq_base, MAX8925_NR_IRQS);
-+		return -ENOMEM;
-+	}
- 
- 	/* request irq handler for pmic main irq*/
- 	chip->core_irq = irq;
-@@ -694,7 +698,7 @@ static int max8925_irq_init(struct max8925_chip *chip, int irq,
- 	if (ret) {
- 		dev_err(chip->dev, "Failed to request core IRQ: %d\n", ret);
- 		chip->core_irq = 0;
--		return -EBUSY;
-+		return ret;
- 	}
- 
- 	/* request irq handler for pmic tsc irq*/
-@@ -828,7 +832,9 @@ int max8925_device_init(struct max8925_chip *chip,
- {
- 	int ret;
- 
--	max8925_irq_init(chip, chip->i2c->irq, pdata);
-+	ret = max8925_irq_init(chip, chip->i2c->irq, pdata);
-+	if (ret)
-+		goto out_dev;
- 
- 	if (pdata && (pdata->power || pdata->touch)) {
- 		/* enable ADC to control internal reference */
-@@ -851,7 +857,7 @@ int max8925_device_init(struct max8925_chip *chip,
- 			      NULL, chip->irq_base, NULL);
- 	if (ret < 0) {
- 		dev_err(chip->dev, "Failed to add rtc subdev\n");
--		goto out;
-+		goto out_dev;
- 	}
- 
- 	ret = mfd_add_devices(chip->dev, 0, &onkey_devs[0],
-@@ -896,16 +902,23 @@ int max8925_device_init(struct max8925_chip *chip,
- 
- 	return 0;
- out_dev:
--	mfd_remove_devices(chip->dev);
--out:
-+	max8925_device_exit(chip);
- 	return ret;
- }
- 
- void max8925_device_exit(struct max8925_chip *chip)
- {
-+	int i;
-+
- 	if (chip->core_irq)
- 		free_irq(chip->core_irq, chip);
- 	if (chip->tsc_irq)
- 		free_irq(chip->tsc_irq, chip);
- 	mfd_remove_devices(chip->dev);
-+
-+	if (chip->irq_domain) {
-+		for (i = 0; i < MAX8925_NR_IRQS; i++)
-+			irq_dispose_mapping(irq_find_mapping(chip->irq_domain, i));
-+		irq_domain_remove(chip->irq_domain);
-+	}
- }
-diff --git a/drivers/mfd/max8925-i2c.c b/drivers/mfd/max8925-i2c.c
-index 00aff8949cad..bbf6dc26697e 100644
---- a/drivers/mfd/max8925-i2c.c
-+++ b/drivers/mfd/max8925-i2c.c
-@@ -149,6 +149,7 @@ static int max8925_probe(struct i2c_client *client)
- 	struct max8925_platform_data *pdata = dev_get_platdata(&client->dev);
- 	struct max8925_chip *chip;
- 	struct device_node *node = client->dev.of_node;
-+	int ret;
- 
- 	if (node && !pdata) {
- 		/* parse DT to get platform data */
-@@ -182,16 +183,23 @@ static int max8925_probe(struct i2c_client *client)
- 	chip->adc = i2c_new_dummy_device(chip->i2c->adapter, ADC_I2C_ADDR);
- 	if (IS_ERR(chip->adc)) {
- 		dev_err(chip->dev, "Failed to allocate I2C device for ADC\n");
--		i2c_unregister_device(chip->rtc);
--		return PTR_ERR(chip->adc);
-+		ret = PTR_ERR(chip->adc);
-+		goto err_rtc;
- 	}
- 	i2c_set_clientdata(chip->adc, chip);
- 
--	device_init_wakeup(&client->dev, 1);
--
--	max8925_device_init(chip, pdata);
-+	ret = max8925_device_init(chip, pdata);
-+	if (ret)
-+		goto err_adc;
- 
-+	device_init_wakeup(&client->dev, 1);
- 	return 0;
-+
-+err_adc:
-+	i2c_unregister_device(chip->adc);
-+err_rtc:
-+	i2c_unregister_device(chip->rtc);
-+	return ret;
- }
- 
- static void max8925_remove(struct i2c_client *client)
-diff --git a/include/linux/mfd/max8925.h b/include/linux/mfd/max8925.h
-index 07f9af579fb9..e57695d5415e 100644
---- a/include/linux/mfd/max8925.h
-+++ b/include/linux/mfd/max8925.h
-@@ -197,6 +197,7 @@ struct max8925_chip {
- 	struct mutex		io_lock;
- 	struct mutex		irq_lock;
- 
-+	struct irq_domain	*irq_domain;
- 	int			irq_base;
- 	int			core_irq;
- 	int			tsc_irq;
+Ciao, Thorsten
