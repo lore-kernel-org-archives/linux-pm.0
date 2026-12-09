@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796817201;
-	b=gRzGnRjIohJdPAR4d8rrw5RHc9k0k/gp8n6Yh8tImxaPjeMNuuetol+M6S2aVAjL+/JE
-	 nmojn/ffPX89gog5xhUZNWT/4PU1MCWFUq+tTgdM3LGXWklmPBn35XMfK9vZB5M+j1/AB
-	 YachGiZf/xjGn6TzMY2lalf2dkleSnuTS9aFc9Qeepgs6aaYHnbQH31CA1xuGKzZG9hQ0
-	 knLG1hxGvhvNZSrihJ5YbZBWa1kl5BK4MHq5w285BcS/3pkOntxfXpE75qQZ3Qk4JHlHo
-	 hSRzeynHSB09BClpuJ4DifiX2W0gVxwNpLa3TzuzEbg2IrffJ0TFL0P2Ruzxr7g9AYw==
+	t=1796817200;
+	b=YxmMQjjiO4NoolKZiiPAhrlqVIAyEv39xtRUfZsnrw7ZkOuJ7F++2ocUkzvRFmzuiKSK
+	 m3pLX5rVlrIKH7/WkEThteofgeR3+TcAkIilJ3yu3P83J/bkdxlIC2Yh+rOH+TXXornVk
+	 pcy7JYKDZH1q8Q/cP7NfvnGd6K+TI0FGFTPJx+SFUqJqrxNIWpggBEF7+G8RaWHLQX0so
+	 PBcav+GHOel9O74HCQVTSrWmeYwy0jNtbpLT6KPhs/Y88aW5AfLyaaGW+uzjGdz2me94J
+	 Onx0GLnXz3U4KDH40rUITshvk6838/GowVw+N60z/e3BeNp6CCj+HriRgEQO06pbXpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817201;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817200;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:MIME-Version:
 	 Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:Content-Type:
 	 X-RootMTR:X-EPHeader:X-CMS-RootMailID:References;
-	bh=d0rDXwkUlgiUojgbuSBtvJNB92gTcQTN1tZ6zLS8r9o=;
-	b=3dV+To7JrWqg0/ghn64i8H9zFFP1CBikZdHTe8DEP6LPbOMb2yL57LYetkV+5BR8dNoS
-	 nqpWki8GaaFq07jdYfeB5q0tAyH0MuKSlyUlNDQ0wmRCwl0cjh9a846HPxCTNz4QRdcr1
-	 U9r1Fn903RCX3LRLRvfe3GvMftt2qeUQ6akrJ6s8oH6dvwkt23BjQyGevL/n6IlHK3iKg
-	 W/TxL0npsngXXB3r5gRQ1i4mgYFop12i5ma3OgzL/iy1T7g5kMTHosPbbP4MZ/GsiFdQ6
-	 b1oZ1AgFvVPgpfgJ2Yw4OjdVsWL/jzaRBtXYaLJJ2Sz993tKlQ0cPJzwEnINSaULwdA==
+	bh=lmhk93IRYMqVgkBe0UvMzHLnn6PkWVR6LVDYO9AZGNE=;
+	b=lKyFfrKVVuv254oQRQSan5XG34C//VjJvbo734gmj3rq73yFJYQngqX9B3D2AUyQ3ycl
+	 /k6Mh74HkUVvdqa3Q0b0w40VFLaXLYQQ/Qxz+jHvxeksrHXppFhatJHeH3kXWG8MNdaeK
+	 JCDy2VpupHGANLCf69QKnHwDUrR08bI1QNA9ibJH/aXkCl2Kql3Kg657QvWAoCIbjnNOe
+	 rh8q/aVN3mUZoFpyMLwNx3MYl3JOSHS5xfU4ILEhqZky47IEkJggjbphHMVpwtZLfKgvS
+	 gl3VzzYUI5K6trUOnSxiKPeuKIyYbWfbAYw321a6YzWyYeBvAzExqHiTzqjc7IVZB1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=D6ykBegD;
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=lux0ujJy;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22F5F606A682
-	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 11:53:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22F5F606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00248606A330
+	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 11:53:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00248606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=D6ykBegD
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261209115319euoutp01d0a4b1d1273c02aa7227edb4fd359d24~vk7kkp1fk2606226062euoutp01I
-	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 11:53:19 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261209115319euoutp01d0a4b1d1273c02aa7227edb4fd359d24~vk7kkp1fk2606226062euoutp01I
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=lux0ujJy
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261209115317euoutp02fc2dcba5a498f5fb88674e5a11816e56~vk7il2mdD1615316153euoutp02I
+	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 11:53:17 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261209115317euoutp02fc2dcba5a498f5fb88674e5a11816e56~vk7il2mdD1615316153euoutp02I
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796817199;
-	bh=d0rDXwkUlgiUojgbuSBtvJNB92gTcQTN1tZ6zLS8r9o=;
+	s=mail20170921; t=1796817197;
+	bh=lmhk93IRYMqVgkBe0UvMzHLnn6PkWVR6LVDYO9AZGNE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=D6ykBegD+6TXa9Ad7Npn5gqWcKr9v9acLxXA10WujwL85RFl7KLma/59cNDWCc8R+
-	 1Mbq/lUAiM03G+wGhFwgw8C+JKJBKCaPLK722FXW5yfnbfjX7+ekJd8Z13kMCKTyTV
-	 Do/vFLZBViTwR7jBAcSF3nlbx3TSAnc5W3jOSXVs=
+	b=lux0ujJyzwbF/CyDgVN1ATn/L1ed/k+IR7yuTr0hqTrPwX6V9LzphzETKc72+iHGH
+	 CwviGLM/O3fspu+yTf61l6yV6VVCrOauzHj064q77w47OhFlJSOPsKecbsRAt4I/E2
+	 XqY9uTKfO423goJW7Kh9k6Dt5eg2Go1iuXhsYX9E=
 Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
 	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261209115319eucas1p29c7733f2687ad14682e828d8cf4e3017~vk7kXuQZB2291122911eucas1p2i;
-	Wed,  9 Dec 2026 11:53:19 +0000 (GMT)
+	20261209115317eucas1p2af30ee2a0043dd6f23a5d8a8bb4a5730~vk7iK64Pq1084710847eucas1p2t;
+	Wed,  9 Dec 2026 11:53:17 +0000 (GMT)
 Received: from AMDC4653.digital.local (unknown [106.120.51.32]) by
 	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261209115318eusmtip19e34e743e0b1730852993e55a00c687a~vk7jtNNpK2743227432eusmtip1B;
-	Wed,  9 Dec 2026 11:53:18 +0000 (GMT)
+	20261209115316eusmtip1e7daf692073b7e7a7094a38d339c14e2~vk7hjHzNS2404824048eusmtip1z;
+	Wed,  9 Dec 2026 11:53:16 +0000 (GMT)
 From: Marek Szyprowski <m.szyprowski@samsung.com>
 To: linux-samsung-soc@vger.kernel.org, linux-pm@vger.kernel.org
 Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Krzysztof Kozlowski
@@ -61,10 +61,10 @@ Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Krzysztof Kozlowski
 	<bzolnier@gmail.com>, Ingo Molnar <mingo@kernel.org>, Frederic Weisbecker
 	<frederic@kernel.org>, Ulf Hansson <ulfh@kernel.org>, Peter Zijlstra
 	<peterz@infradead.org>
-Subject: [PATCH v4 4/4] cpuidle: exynos: Let AFTR state handle RCU idle
- itself
-Date: Wed,  9 Dec 2026 12:53:02 +0100
-Message-ID: <20261209115304.2507207-5-m.szyprowski@samsung.com>
+Subject: [PATCH v4 1/4] ARM: exynos: Exit coherency before powering down
+ CPU1 in coupled AFTR
+Date: Wed,  9 Dec 2026 12:52:59 +0100
+Message-ID: <20261209115304.2507207-2-m.szyprowski@samsung.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261209115304.2507207-1-m.szyprowski@samsung.com>
 X-Mailing-List: linux-pm@vger.kernel.org
@@ -77,167 +77,111 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261209115319eucas1p29c7733f2687ad14682e828d8cf4e3017
+X-CMS-MailID: 20261209115317eucas1p2af30ee2a0043dd6f23a5d8a8bb4a5730
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261209115319eucas1p29c7733f2687ad14682e828d8cf4e3017
+X-RootMTR: 20261209115317eucas1p2af30ee2a0043dd6f23a5d8a8bb4a5730
 X-EPHeader: CA
-X-CMS-RootMailID: 20261209115319eucas1p29c7733f2687ad14682e828d8cf4e3017
+X-CMS-RootMailID: 20261209115317eucas1p2af30ee2a0043dd6f23a5d8a8bb4a5730
 References: <20261209115304.2507207-1-m.szyprowski@samsung.com>
-	<CGME20261209115319eucas1p29c7733f2687ad14682e828d8cf4e3017@eucas1p2.samsung.com>
+	<CGME20261209115317eucas1p2af30ee2a0043dd6f23a5d8a8bb4a5730@eucas1p2.samsung.com>
 
-The cpuidle core calls ct_cpuidle_enter() before invoking the idle state
-enter() callback, unless the state sets CPUIDLE_FLAG_RCU_IDLE. Exynos AFTR
-callbacks call cpu_pm_enter()/cpu_pm_exit(), which take a lock and run the
-CPU PM notifier chain, so they end up being called with RCU not watching.
-This triggers the following warnings after offlining CPU1:
+In the coupled AFTR mode, CPU1 is powered down from exynos_wfi_finisher()
+with the data cache and the SMP coherency still enabled. Between the
+cache flush and the actual power down, dirty cache lines might be migrated
+from CPU0 to the CPU1 L1 cache by the coherency logic. Those lines are then
+lost together with the CPU1 power, what leads to random memory corruption,
+like the following crash observed on Exynos3250 based Rinato board during
+a cpuidle stress test:
 
-WARNING: ./include/trace/events/lock.h:23 at lock_acquire+0x2c4/0x3d8, CPU#0: swapper/0/0
-RCU not watching for tracepoint
+Unable to handle kernel NULL pointer dereference at virtual address 00000010 when read
 ...
- lock_acquire from _raw_spin_lock_irqsave+0x4c/0x68
- _raw_spin_lock_irqsave from cpu_pm_enter+0xc/0x50
- cpu_pm_enter from exynos_enter_aftr+0x18/0x150
- exynos_enter_aftr from exynos_enter_lowpower+0x34/0x60
- exynos_enter_lowpower from cpuidle_enter_state+0xa8/0x4ec
- cpuidle_enter_state from cpuidle_enter+0x50/0x54
- cpuidle_enter from do_idle+0x164/0x374
+PC is at __lock_acquire+0x4c/0x2a14
+LR is at lock_acquire+0x140/0x3d8
+...
+ lock_acquire from _raw_spin_lock+0x38/0x48
+ _raw_spin_lock from pte_offset_map_lock+0x74/0x134
+ pte_offset_map_lock from filemap_map_pages+0x1d4/0xa1c
  ...
 
-Fix this by marking the AFTR states (both regular and coupled) with
-CPUIDLE_FLAG_RCU_IDLE and calling ct_cpuidle_enter()/ct_cpuidle_exit()
-only around the cpu_suspend() calls, like the big.LITTLE cpuidle driver
-does. Also handle the WFI fallbacks in exynos_enter_lowpower() and
-exynos_enter_coupled_lowpower(), which now have to switch off RCU on
-their own. Mark exynos_enter_coupled_lowpower() with __cpuidle as well,
-so it is not instrumented while RCU is not watching.
+Fix this by disabling the data cache, flushing it and exiting coherency
+with v7_exit_coherency_flush() before entering WFI, like it is already
+done in the CPU hotplug code. Flush all cache levels on Exynos3250 like
+before, while on Exynos4210 flushing L1 is enough, as its L2 is the
+outer PL310 cache. Then enter WFI directly instead of calling
+cpu_do_idle(), as no memory access is allowed while the data cache is
+disabled. Restore the coherency and data cache if the power down is
+aborted.
 
-Fixes: 924aed1646bf ("cpuidle, cpu_pm: Remove RCU fiddling from cpu_pm_{enter,exit}()")
-Cc: stable@vger.kernel.org # 6.3+
+Mark exynos_wfi_finisher() with __cpuidle, which makes it not
+instrumentable and keeps it together with the other Exynos idle
+functions. Without it the compiler is free to add memory accesses
+between v7_exit_coherency_flush() and WFI.
+
+Fixes: 712eddf70225 ("cpuidle: exynos: add coupled cpuidle support for exynos4210")
+Cc: stable@vger.kernel.org # 4.4+
 Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
 ---
- arch/arm/mach-exynos/pm.c        |  9 +++++++--
- drivers/cpuidle/cpuidle-exynos.c | 20 +++++++++++++-------
- 2 files changed, 20 insertions(+), 9 deletions(-)
+ arch/arm/mach-exynos/pm.c | 37 ++++++++++++++++++++++++++++++++++---
+ 1 file changed, 34 insertions(+), 3 deletions(-)
 
 diff --git a/arch/arm/mach-exynos/pm.c b/arch/arm/mach-exynos/pm.c
-index 2ebf830db1f3..3837ed37681b 100644
+index 0019d21bff90..7689d3350212 100644
 --- a/arch/arm/mach-exynos/pm.c
 +++ b/arch/arm/mach-exynos/pm.c
-@@ -12,6 +12,7 @@
- #include <linux/init.h>
- #include <linux/suspend.h>
- #include <linux/cpu_pm.h>
-+#include <linux/cpuidle.h>
- #include <linux/io.h>
- #include <linux/of.h>
- #include <linux/soc/samsung/exynos-regs-pmu.h>
-@@ -176,7 +177,7 @@ static bool exynos_other_cores_powered(void)
- 	return false;
+@@ -21,6 +21,7 @@
+ #include <asm/smp_scu.h>
+ #include <asm/suspend.h>
+ #include <asm/cacheflush.h>
++#include <asm/cp15.h>
+ 
+ #include "common.h"
+ 
+@@ -276,11 +277,41 @@ static int exynos_cpu0_enter_aftr(void)
+ 	return ret;
  }
  
--int exynos_enter_aftr(void)
-+int __cpuidle exynos_enter_aftr(void)
+-static int exynos_wfi_finisher(unsigned long flags)
++static int __cpuidle exynos_wfi_finisher(unsigned long flags)
  {
- 	unsigned int cpuid = smp_processor_id();
++	unsigned int v;
++
++	/*
++	 * Disable D-cache and exit coherency before powering down, otherwise
++	 * dirty cache lines migrated from the other cpu might get lost.
++	 */
+ 	if (soc_is_exynos3250())
+-		flush_cache_all();
+-	cpu_do_idle();
++		v7_exit_coherency_flush(all);
++	else
++		v7_exit_coherency_flush(louis);
++
++	/*
++	 * No memory access is allowed until the D-cache is enabled again,
++	 * so don't use cpu_do_idle(), which goes through cpu_vtable on
++	 * CONFIG_BIG_LITTLE kernels. For the same reason this function must
++	 * not be instrumented (see __cpuidle).
++	 */
++	wfi();
++
++	/* Power down has been aborted, restore coherency and D-cache */
++	asm volatile(
++	"	.arch	armv7-a\n"
++	"	mrc	p15, 0, %0, c1, c0, 1\n"
++	"	orr	%0, %0, %2\n"
++	"	mcr	p15, 0, %0, c1, c0, 1\n"
++	"	isb\n"
++	"	mrc	p15, 0, %0, c1, c0, 0\n"
++	"	orr	%0, %0, %1\n"
++	"	mcr	p15, 0, %0, c1, c0, 0\n"
++	"	isb\n"
++	  : "=&r" (v)
++	  : "Ir" (CR_C), "Ir" (0x40)
++	  : "cc", "memory");
  
-@@ -196,7 +197,9 @@ int exynos_enter_aftr(void)
- 			       S5P_CENTRAL_SEQ_OPTION);
- 	}
- 
-+	ct_cpuidle_enter();
- 	cpu_suspend(0, exynos_aftr_finisher);
-+	ct_cpuidle_exit();
- 
- 	if (read_cpuid_part() == ARM_CPU_PART_CORTEX_A9) {
- 		exynos_scu_enable();
-@@ -350,7 +353,7 @@ static int __cpuidle exynos_wfi_finisher(unsigned long flags)
  	return -1;
  }
- 
--static int exynos_cpu1_powerdown(void)
-+static __cpuidle int exynos_cpu1_powerdown(void)
- {
- 	int ret = -1;
- 
-@@ -368,7 +371,9 @@ static int exynos_cpu1_powerdown(void)
- 	if (soc_is_exynos3250())
- 		pmu_raw_writel(0, S5P_PMU_SPARE2);
- 
-+	ct_cpuidle_enter();
- 	ret = cpu_suspend(0, exynos_wfi_finisher);
-+	ct_cpuidle_exit();
- 
- 	cpu_pm_exit();
- 
-diff --git a/drivers/cpuidle/cpuidle-exynos.c b/drivers/cpuidle/cpuidle-exynos.c
-index 3ee142ced666..53244c0cb3e3 100644
---- a/drivers/cpuidle/cpuidle-exynos.c
-+++ b/drivers/cpuidle/cpuidle-exynos.c
-@@ -24,9 +24,9 @@ static atomic_t exynos_idle_barrier;
- static struct cpuidle_exynos_data *exynos_cpuidle_pdata;
- static int (*exynos_enter_aftr)(void);
- 
--static int exynos_enter_coupled_lowpower(struct cpuidle_device *dev,
--					 struct cpuidle_driver *drv,
--					 int index)
-+static __cpuidle int exynos_enter_coupled_lowpower(struct cpuidle_device *dev,
-+						   struct cpuidle_driver *drv,
-+						   int index)
- {
- 	int ret;
- 
-@@ -45,7 +45,9 @@ static int exynos_enter_coupled_lowpower(struct cpuidle_device *dev,
- 	if (ret == -EBUSY) {
- 		/* CPU1 is offline, but not yet powered down, fall back to WFI */
- 		index = drv->safe_state_index;
-+		ct_cpuidle_enter();
- 		arm_cpuidle_simple_enter(dev, drv, index);
-+		ct_cpuidle_exit();
- 	} else if (ret) {
- 		index = ret;
- 	}
-@@ -60,9 +62,9 @@ static int exynos_enter_coupled_lowpower(struct cpuidle_device *dev,
- 	return index;
- }
- 
--static int exynos_enter_lowpower(struct cpuidle_device *dev,
--				struct cpuidle_driver *drv,
--				int index)
-+static __cpuidle int exynos_enter_lowpower(struct cpuidle_device *dev,
-+					   struct cpuidle_driver *drv,
-+					   int index)
- {
- 	int new_index = index;
- 
-@@ -75,7 +77,9 @@ static int exynos_enter_lowpower(struct cpuidle_device *dev,
- 		return new_index;
- 
- 	new_index = drv->safe_state_index;
-+	ct_cpuidle_enter();
- 	arm_cpuidle_simple_enter(dev, drv, new_index);
-+	ct_cpuidle_exit();
- 
- 	return new_index;
- }
-@@ -89,6 +93,7 @@ static struct cpuidle_driver exynos_idle_driver = {
- 			.enter			= exynos_enter_lowpower,
- 			.exit_latency		= 300,
- 			.target_residency	= 10000,
-+			.flags			= CPUIDLE_FLAG_RCU_IDLE,
- 			.name			= "C1",
- 			.desc			= "ARM power down",
- 		},
-@@ -107,7 +112,8 @@ static struct cpuidle_driver exynos_coupled_idle_driver = {
- 			.exit_latency		= 5000,
- 			.target_residency	= 10000,
- 			.flags			= CPUIDLE_FLAG_COUPLED |
--						  CPUIDLE_FLAG_TIMER_STOP,
-+						  CPUIDLE_FLAG_TIMER_STOP |
-+						  CPUIDLE_FLAG_RCU_IDLE,
- 			.name			= "C1",
- 			.desc			= "ARM power down",
- 		},
 -- 
 2.43.0
 
