@@ -1,60 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796814684;
-	b=CG4hnyJud4/SNV/5ll9LQM90R2XnPeDBKDhIvXgYXkpYZ9RnOJ5A9Z76XfsFLchFvMW4
-	 AuGVWui+LcinVKbVe0F1XNKUd71D7zW/UxXzMKIpDufvS3Az3U3E6w5MeU2mmfozlM2uB
-	 XbmvMSm/f6uAoQp5VdFZuSyMW22vCThUNmV0wHOy+ilV2uf9MsiPDzBPXSgVXMAC9yoVJ
-	 tdHF22nF8NYJmb6sh6wJEfpaDBAF3Q3wz+2ajeag8+lD/ZfQD1b58za3PrcTrUmORinsD
-	 PW0LR+omLVfxmdu37L6IPJp5omcpbsKDRMkC+/julnBYoeZVo45GJISk+ZG+cmLEs+w==
+	t=1796815709;
+	b=zPs/SKqPLoBPUd7GG3Kp/krJi1ZNk5BfOJEXgtih2sNhT1SwFooxDzTqpfQRNp8GK7/h
+	 NK9Pw2AnDCGyGdYSZvcxilebYMvHK12NlefJHc2CScq0uerJFGlhii5VCJoT7gePgSpY/
+	 ZU7ugrY+x9v3f8cwGQMqJsCGhSWAtDORYLiRemmiU4r75VcwTEsHQ//8z/+cBDMuavuNL
+	 4+iN/3PHiSxBtNEy9xXg6PZC0TMtxqCl78f31xM9NO1F2zJ56HJHr+/3zWJMUL2/2Eoyg
+	 m9pjT95dlJwrzszSLEDPJzsrZzkE6VpII1GlJTwnbnRErUChJL4lsU8eVdVQztVe0Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796814684;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=2P5vnDcbK9CnqY0IUBQJY1Zi3hO0obprg5OwH8sskko=;
-	b=WtEpk0L2afoRBqq5VxGPrgK3PURF0WW3x7R22H2F8gG8nEpg3mpGEiV+kjGeJgjQbmzd
-	 9ACaJmGwKESGzjN7AexEXg862wF/1cIRG3o2BSL0QTqa6R82shPdMwv1s2NOL5T0OKS9p
-	 Plg/oH1o7tzddQWvcs7iXpFXNyqccYIMEzBSAvS2JDxORoQu2LoepaM2mIS9debtOw3DD
-	 14bHnirCWMB3p5offFpqPCjL3yZBSnSmxhoap3vzwqrjzUFf35oSYPYBITutlKoruWFX/
-	 vGpXaE1iiwT1ofkMwjcUfSBMbjq67DkBw3oEEtfCfIIez1uau5JX1YWK4FSmsRo+mAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796815709;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=zfWXK4MajwcqwwlrZpC76hb+qaFYKwqq+c2+3cMP5GQ=;
+	b=RjFVJz5fe64L/fc7Q7lUYEc5u6Is9u3OlNq0pe/luP20smHrcTishfig34iG0aqEFIsF
+	 abT5slP1IJS5S31kdy8mwhGwweZyEPg/A/1KnkYq1UHa3Yi6P+Eq0l2vQ9JopohalHF7c
+	 XDf6e/RybNLjQgQ/KDj24dVt/9ZiJHkMvzX4ua3ZuwBYNnn/8+453GdZDHpLxPMt6dFA9
+	 0L8LvIv1PRpEFkUgeviWuw23IeaoDPHsI6a1SMjSq/OA1HJUwAXXYQbjE2MbkpZkG9gMA
+	 XwlWud2KJKDN8l8tpgPQ2GOY6EeWsuS+V1dO0yWKx9XRfh3+w3yHb6a0Pun2SzT2VEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=s5bhEnYd;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eepOkVW5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F287A606A32D
-	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 11:11:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F287A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A90606A334
+	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 11:28:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=s5bhEnYd
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261209111114euoutp0237bb92404e24e854012eeec524be4938~vkW0_jjQq3212532125euoutp02E
-	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 11:11:14 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261209111114euoutp0237bb92404e24e854012eeec524be4938~vkW0_jjQq3212532125euoutp02E
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796814674;
-	bh=2P5vnDcbK9CnqY0IUBQJY1Zi3hO0obprg5OwH8sskko=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=s5bhEnYd3lLnHsYOTz5MlNji5gpWWpFAvHPuZQZ2+Wx2FG4WAhkYzPBykG4n/LK/E
-	 rMohIixKfowIn/2QI2fytKj7OZVNMC03SFYgCghVTP7pWyOKvNQrtcdYmM67mefCgr
-	 ByDtGG+RMCdgZme7uTKT29vV2w2SHjyCK3+A//Ro=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261209111113eucas1p207888907bf05596c6ab6ff483431294b~vkW0Rc8E30180401804eucas1p2x;
-	Wed,  9 Dec 2026 11:11:13 +0000 (GMT)
-Received: from [106.210.134.192] (unknown [106.210.134.192]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261209111112eusmtip22c2f16b24723debab60c50a33c36860c~vkWzMfroU0212802128eusmtip2g;
-	Wed,  9 Dec 2026 11:11:12 +0000 (GMT)
-Message-ID: <ad68f24a-6708-46d5-9ac6-976780b0b286@samsung.com>
-Date: Wed, 9 Dec 2026 12:11:12 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eepOkVW5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 412141F0092B
+	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 11:28:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796815709;
+	bh=zfWXK4MajwcqwwlrZpC76hb+qaFYKwqq+c2+3cMP5GQ=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=eepOkVW5qnSa9md/oLPBFtUQ8ZeOG9OPokShclfKrONSoM/3lGIX9d0ogEYyFuPFN
+	 rhR/eTMB4hfbv7AbGdXUm5eJRJropoV4UDCsqnGTqSrFIbHf3+FrfLAJDj35dmX6+f
+	 NFqMcvevUExaqE1I9yeCTT8gNj6wmPYIH9+yQOGOaBvl6Fns0XSIWdYi+y6KJpW35C
+	 USYUUl7963Gn5C/OVofZN2Bo7DkdWcKc4yz5u8j/D4TnG6g/tbtXMFmxPahAEXpSsw
+	 0sr61V7+sG8ZDXnHhHHde3P+QwVxxqrb4pNLBW+5U8EqUilrqWWFjEyp7wE+Kmi1GJ
+	 QAVGEeWTY7H3A==
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c3a381c84eso565691e87.3
+        for <linux-pm@vger.kernel.org>; Wed, 09 Dec 2026 03:28:29 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHFX9nf0osezCqBDxGADYjbQSleeybGo9KlNxoMwATSpILVVnEzM1DyVNV2dznUX+p+B2tdxPdUGQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2ag8I/0zK/Cdixpq0QlmXQQMiEsJnn95HErE8qFYK7Vl6VQYB
+	3rd/+qPj7/GX5m8hBrvGYCI5dbbEjDaS/ED9loB3xaG9rw1B01dPTYscAo+F2HjmU0ZPTwQ+xwF
+	l6Yocp2+yseIbGqGKMoEnJKtTh9LoKnE=
+X-Received: by 2002:a05:6512:1245:b0:5c3:3b1a:1c9 with SMTP id
+ 2adb3069b0e04-5c3b4bfbecdmr678541e87.50.1796815708068; Wed, 09 Dec 2026
+ 03:28:28 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -64,67 +59,62 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH v3 1/4] ARM: exynos: Exit coherency before powering down
- CPU1 in coupled AFTR
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: linux-samsung-soc@vger.kernel.org, linux-pm@vger.kernel.org, Peter
-	Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>, "Rafael J. Wysocki"
-	<rafael@kernel.org>, Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, Ingo
-	Molnar <mingo@kernel.org>, Frederic Weisbecker <frederic@kernel.org>, Ulf
-	Hansson <ulfh@kernel.org>, Peter Zijlstra <peterz@infradead.org>
-Content-Language: en-US
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-In-Reply-To: <179680977840.66300.11775802871457648715.b4-review@b4>
-Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261209111113eucas1p207888907bf05596c6ab6ff483431294b
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261204111730eucas1p221e55a40b55c52e499a56eb1d7a9a013
-X-EPHeader: CA
-X-CMS-RootMailID: 20261204111730eucas1p221e55a40b55c52e499a56eb1d7a9a013
-References: <20261204111722.1354682-1-m.szyprowski@samsung.com>
-	<CGME20261204111730eucas1p221e55a40b55c52e499a56eb1d7a9a013@eucas1p2.samsung.com>
-	<20261204111722.1354682-2-m.szyprowski@samsung.com>
-	<179680977840.66300.11775802871457648715.b4-review@b4>
+References: <CAD++jLnvvFTbeoLuX4-Pjjn8=weLJK0y1O6bC9MXZP7uSUSCKw@mail.gmail.com>
+ <20261206021522.5225-1-atharvatiwarilinuxdev@gmail.com> <20261206230741.12ba0f93@jic23-hlaptop>
+In-Reply-To: <20261206230741.12ba0f93@jic23-hlaptop>
+From: Linus Walleij <linusw@kernel.org>
+Date: Wed, 9 Dec 2026 12:28:15 +0100
+X-Gmail-Original-Message-ID: <CAD++jLko-TGpAsXMb+U8MrGrYpJm7akVpp6JyGvZAxkYDWyzAg@mail.gmail.com>
+X-Gm-Features: Aa3M54qPHZmWAfwJSCKWflfuqRMeDbNuNUkPVneQlyhIe35M-zz2aROiaj2aUH0
+Message-ID: <CAD++jLko-TGpAsXMb+U8MrGrYpJm7akVpp6JyGvZAxkYDWyzAg@mail.gmail.com>
+Subject: Re: [PATCH 05/14] iio/accel: add driver for apple SMS
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>, andy@kernel.org, 
+	antoniu.miclaus@analog.com, asahi@lists.linux.dev, bp@alien8.de, 
+	brgl@kernel.org, dave.hansen@linux.intel.com, dlechner@baylibre.com, 
+	j@jannau.net, lenb@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, 
+	linux-iio@vger.kernel.org, linux-pm@vger.kernel.org, 
+	linux-rtc@vger.kernel.org, linux@roeck-us.net, mfd@lists.linux.dev, 
+	neal@gompa.dev, nuno.sa@analog.com, pv4k@odayny.com, rafael@kernel.org, 
+	sven@kernel.org, x86@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 09.12.2026 10:49, Krzysztof Kozlowski wrote:
->>  static int exynos_wfi_finisher(unsigned long flags)
->>  {
->> +	unsigned int v;
->> +
->> +	/*
->> +	 * Disable D-cache and exit coherency before powering down, otherwise
->> +	 * dirty cache lines migrated from the other cpu might get lost.
->> +	 */
->>  	if (soc_is_exynos3250())
->> -		flush_cache_all();
->> -	cpu_do_idle();
->> +		v7_exit_coherency_flush(all);
->> +	else
->> +		v7_exit_coherency_flush(louis);
->> +
->> +	/*
->> +	 * No memory access is allowed until the D-cache is enabled again,
->> +	 * so don't use cpu_do_idle(), which goes through cpu_vtable on
->> +	 * CONFIG_BIG_LITTLE kernels.
->> +	 */
->> +	wfi();
-> Hey Marek,
+On Mon, Dec 7, 2026 at 12:07=E2=80=AFAM Jonathan Cameron <jic23@kernel.org>=
+ wrote:
+> Atharva Tiwari <atharvatiwarilinuxdev@gmail.com> wrote:
+
+> > I did some variations of what you're suggesting in the previous version=
+ of the driver:
+> >
+> > https://lore.kernel.org/all/20261029085504.3547-6-atharvatiwarilinuxdev=
+@gmail.com/
+> >
+> > But Jonathan said that I should use IIO_MOD_X_AND_Y_AND_Z instead of cu=
+stom interrupts, so I removed it.
 >
-> Did you have time to look at Sashiko reports:
-> https://protect2.fireeye.com/v1/url?k=497514ff-289c3989-49749fb0-000babff9879-68aeaca482b7b6e8&q=1&e=d8ca6a4a-bae7-477b-805c-6e2c3c5e5ef0&u=https%3A%2F%2Fsashiko.dev%2F%23%2Fmessage%2F20261204111722.1354682-2-m.szyprowski%40samsung.com
-> ?
->
-> The one here - "Can compiler instrumentation insert memory accesses
-> between..." looks like pre-existing issue, right?
-Yes, this is preexisting issue, also present in exynos hotplug and mcpm code
-paths. I will fix the part related to cpuidle in v4 and send separate patchet
-fixing the remaining paths.
+> This is how it tends to be implemented in practice though there are other
+> variants of impact detection. Freefall is always all axis acceleration ma=
+gnitudes
+> are simultaneously below some threshold.   Where possible I prefer to
+> describe what is actually being detected rather than the vague naming
+> of these events we get otherwise.  Given the conventions are old (go
+> all the way back to the first IIO accelerometer drivers) I'd hope
+> userspace figured it out by now. In practice,
 
-Best regards
--- 
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
+OK I believe you.
 
+Gnome's iio-sensor-proxy does not detect it, so that would be
+an authoritative reference if someone would implement it.
+
+> the kernel is generally
+> too slow to do anything much with these anyway (as it was about parking
+> disk heads before the laptop hit the ground) so they are kind of there
+> because the data is there rather that because it is that useful.
+
+One usecase I've heard about is a phone making a sound if you drop
+it, so you don't loose it. It doesn't require very fast response.
+
+Yours,
+Linus Walleij
