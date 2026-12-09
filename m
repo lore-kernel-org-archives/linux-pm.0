@@ -1,47 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796850324;
-	b=IddoxfR0ktURVuPFp8cT5UDn+0WmZopwLWux6O48eG0nD92Z9L1VdzhO+S6ljkY43VS7
-	 H26TQUTEYcdwL8tVnVhrgCvUliW0y9Muzc/0UlMFcznanhq2MTNpAABqmTUTh5e7p64qL
-	 wgRsjdZ0W9riOH9vCVwAW9DFgPNTQwzg1xH+oc/mkXhlGm2BvkBivTZd5hKYPb6Z6wn8D
-	 tv7EbcNdhY3gD6+OLM7mQjrGwSx/HAUgh7DZbYO6R/U0mUhIA8auBZJPDA3IObWYeNuL0
-	 YDd4rJM+flI88FZtBSz5bx2AkJPtP44Kt/RpXpPeZHDabP6P5H8Y56xHvnJS/PNzMig==
+	t=1796851892;
+	b=IrThseJcx9J5FEEtdzSH4RuH7PQaZzWDSUwseqd9qkLuY7qaFD8wAf5S7Eimk1fhfA4L
+	 mHSd0rTv0cmrbCk4AIjTG321L4JaOcwua+Z0OQJwbHO19Ew2KEGL5g66EBR+XrNTyG4qS
+	 NHtScUu1KQ81tpVpx84XTc68uIz2qpsZzUJjDopdTHrSKrCKlzL8vb8TthcA8L52O2S4I
+	 UvsdiIHFOk37DJqGBfYu/qyzQIh6719m9zo9od/0SOKFTrCBKYYZNQEudE3cMd0rG++bG
+	 bZkUgEjJ5Iy8qDEdeuDmoaQX5P675FaxXTZf3Ejy8BihThSBywnNTCwZ8+9QYkBXhrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796850324;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=/3JEUYBmKfJYwXR8VImBLZdg6IQrUmgE7XgConzsQfU=;
-	b=QZI45OmwyeTOtAdFc9aHg0Mz21sJzcGQncrPxM/Wi3+zVmF1outcbRAWglEynxj65ElJ
-	 YLPMN0gLq5ZGC/ge793hTLYLC8blN9G1fFGcDXeI0JhvsyevOxm7s02QSLBtCst8v1nvh
-	 shbPq3LHjuRBf60e3ADR7BphNR7NQeL1KP1W4KXJSS7DkT90SK+s5XkRqr7ZpIx0ysYKi
-	 HjoEgFqgd2Bwy1AWIdrLZI0CSptae7tL0t8x4OAxUj/SDsPw+7MRdz1gsKGDIYW5852gm
-	 m7Y83m2If7yJ0oW1aMwxrwiLe0GPRTP3US2oTdxGyP+DfAecy8R6uvViVAV5EMJKtYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796851892;
+	h=DMARC-Filter:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=BqSYRs2f5VRXMpg2qRxJlvbydcpasncl2tpAsLuInbA=;
+	b=lQ/FAtUegzi4vhwam54EJt3qoz5G20RBN16tb5iaCieYxuwkC+KrCMMeSvOD1QIUxA6P
+	 ck7mmIPaTBWd372Vs8t1DUkzpFJMZAkK6bMZ4YAbmvtlHFYANcJzyFEIk34zdZZt1why7
+	 h71tTk5ecyLdpMRNpNZn0TtXUEdTFJOn4gepJyrURtNhyaMQ8zK2TR4yZ1DmhlvgS7BMz
+	 aqUXzXdavnkDTHxdmrObBBWhubNXIkPnna51jXILKCRCENoLbOVsfWac6FYa0HKIGRCmQ
+	 5zmowhwpRByMvBLMwC5G2T3gFlGzqkmuye/wZEk5v9y9CKKgdAND2HBlD8UseDu/kDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJyWB97G;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=kGBZ3uBx;
+	arc=none smtp.remote-ip=80.241.56.161
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E5E606A31A;
-	Wed,  9 Dec 2026 21:05:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2E1F606A31A;
+	Wed,  9 Dec 2026 21:31:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2E1F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJyWB97G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B301D1F00936;
-	Wed,  9 Dec 2026 21:05:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796850324;
-	bh=/3JEUYBmKfJYwXR8VImBLZdg6IQrUmgE7XgConzsQfU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=GJyWB97G8EGzD15QM+yegUBTC3V3YMVDq/c0CPVvotAHR2OUpUlDH/CssnzZfhXBj
-	 kiQXw84XvrKjfvVMqKI6NqlQaa807XmQ3Pm6wNurx2dZcwCw8GK3rR2+bvcoAQJmEM
-	 kXtKDG116hXqGfxhjSvKJidjIbnhxIBh8EEhzuiYm9knJ0YCe+zwn+lRu8jJ39Z203
-	 fCTClUsH5FMpI2JsuNEgT+uasRmC5xYeiEtVITsnLHma+hfTXibIEYZ+9lIC/wpiGH
-	 Xw1jKLk3vQJkvoC6kykiaocZHI3+6mfByfctbLyI5cD5q3cSG0X0/oqhhkKWYfTlmR
-	 8V2zIDIpp98fg==
-Message-ID: <5183fe3d-766f-43b5-aebd-e47b2358b1c1@kernel.org>
-Date: Wed, 9 Dec 2026 22:05:19 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=kGBZ3uBx
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jl8Cz0gMBzKmk7;
+	Wed, 09 Dec 2026 22:31:27 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796851887;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BqSYRs2f5VRXMpg2qRxJlvbydcpasncl2tpAsLuInbA=;
+	b=kGBZ3uBxMRjlluvlUIG7KgGQ1P/B277mMA/L/c6iw9WX7csiiQShkcHNg+JwY4Q9pHQhcr
+	0cAem4ybIcVxFn5DDloHJVOufUI+yPq7+hItdwgL1qRzQz3N/hIDKzU/gfyhjjlSaca5RZ
+	/Jg6Ypkz6S7EVgbAvpAz8Ld6QjAesn51TSTqxWcdQ1vsYfEEaqos52Y87Ip0lQJkeidyJK
+	MV4M911ojE+Rs8gB6pd1SDoDQ9G1uckfm6iBMiPPZ/rvs6ujDc19aS7/utqTZpVsXDCrMY
+	H09SP4jUU3SKPrQmpftB/Zg4DIUMogl0wEWM5hibGWf9mDBxqhEzpPtFb5Xqzw==
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -50,45 +59,52 @@ List-Subscribe: <mailto:linux-pm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] PipeWire startup delay after d1706f9da9f4
-To: Thorsten Leemhuis <regressions@leemhuis.info>,
- German Pacenza <germanp1982@gmail.com>
-Cc: linux-pm@vger.kernel.org, driver-core@lists.linux.dev,
- regressions@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>
-References: <CAMkDn1mSpwRn8Aggg-rbDh+Ck8YC72g8LvkuMF5738nJBHurGA@mail.gmail.com>
- <6bf3c23d-b6a3-4932-8cdc-a6956191bb9e@leemhuis.info>
-Content-Language: en-US
-From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <6bf3c23d-b6a3-4932-8cdc-a6956191bb9e@leemhuis.info>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Wed, 09 Dec 2026 22:31:21 +0100
+Message-Id: <DNGITYM44AOC.13HRWP5CDE3ZP@mailbox.org>
+Cc: <linux-pm@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <linux-riscv@lists.infradead.org>,
+ <linux-pwm@vger.kernel.org>, <linux-clk@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, "Boris Brezillon"
+ <boris.brezillon@collabora.com>, =?utf-8?q?Onur_=C3=96zkan?=
+ <work@onurozkan.dev>, "Maurice Hieronymus" <mhi@mailbox.org>
+Subject: Re: [PATCH v7 5/5] rust: clk: add `ExclusiveClk`
+From: "Maurice Hieronymus" <mhi@mailbox.org>
+To: "Daniel Almeida" <daniel.almeida@collabora.com>, "Rafael J. Wysocki"
+ <rafael@kernel.org>, "Viresh Kumar" <viresh.kumar@linaro.org>, "Danilo
+ Krummrich" <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David
+ Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Michal
+ Wilczynski" <m.wilczynski@samsung.com>, "Drew Fustini"
+ <fustini@kernel.org>, "Guo Ren" <guoren@kernel.org>, "Fu Wei"
+ <wefu@redhat.com>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+ "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>, "Miguel Ojeda"
+ <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
+ <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
+ "Tamir Duberstein" <tamird@kernel.org>, "Alexandre Courbot"
+ <acourbot@nvidia.com>
+X-Mailer: aerc 0.22.0
+References: <20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com>
+ <20261209-clk-type-state-v7-5-98ad23e9dc4d@collabora.com>
+In-Reply-To: <20261209-clk-type-state-v7-5-98ad23e9dc4d@collabora.com>
+X-MBO-RS-ID: 7e2778fc09fc7b3429c
+X-MBO-RS-META: 4hbewites4sgoqop1kckpp4rxz4zfqop
 
-On 09/12/2026 14:09, Thorsten Leemhuis wrote:
-> On 12/8/26 19:01, German Pacenza wrote:
->> I've encountered a regression in Linux kernel 7.4 affecting PipeWire
->> startup time.
->> After performing a kernel git bisect, I identified the following commit
->> d1706f9da9f40dffe8621cc0ee03b847f41f1d6d as the first bad commit.
->> 
->> The regression manifests as an increased PipeWire startup time (about 10
->> seconds) when booting with kernels containing this commit.
->> Reverting this commit restores the previous startup behavior.
->> 
->> I'm happy to provide additional debugging information and test potential fixes.
-> Thx for the report; CCed author, commiter, and a few lists.
-> 
-> Not my area of expertise, but FWIW: There are various fixes floating
-> around for that commit. I wonder if any of those fix your problem, maybe
-> some sound like they will and thus might be worth trying:
-> https://lore.kernel.org/all/?q=nq%3Ad1706f9da9*
-Hello German, thanks for bisecting,
+On Wed Dec 9, 2026 at 7:58 PM CET, Daniel Almeida wrote:
+> Based on a patch by Maurice Hieronymus.
 
-Any chance you could send the PipeWire messages from dmesg during boot?
+Sorry, your question on v6 got lost in my inbox. I'm happy with the
+Co-developed-by, so feel free to restore it:
 
--- 
-Kind regards,
-Joshua Crofts
+Co-developed-by: Maurice Hieronymus <mhi@mailbox.org>
+Signed-off-by: Maurice Hieronymus <mhi@mailbox.org>
 
+If it goes in as is, the "Based on a patch by" line is fine with me too.
+Thanks for carrying this forward.
+
+Best,
+Maurice
