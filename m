@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796817201;
-	b=WTyZ7W0gl802nC0WGTHqlm7k1bdNlYFfdPcUaOE3uO4kXN9ix5wzWgDb7N5CEAPsbL8V
-	 7Aq8n9+BAM+LjdMYnDKquBKahXWI8mesdrvOTEu59eUAVW3OjmjKWBvT1ITNirvzUcAz4
-	 XiCBlPg6ID4vsNcsIfcJQyLj46mpF03Sj3RH+jlyxx0Or+rHLGSKhga/6YzOvd22GuBDW
-	 g+AsMZjqA95FX+m1f3a461RoeaN/IHKzph/zavpRYPsb/DoCKiloejkf+tYzoFLMXBF4r
-	 jh6nTu3FcN7XgEIDE8uMBFAv+grVctKAUrhXAQWXDiGF928XXZYG+lI0WkjbycJu3NQ==
+	b=gRzGnRjIohJdPAR4d8rrw5RHc9k0k/gp8n6Yh8tImxaPjeMNuuetol+M6S2aVAjL+/JE
+	 nmojn/ffPX89gog5xhUZNWT/4PU1MCWFUq+tTgdM3LGXWklmPBn35XMfK9vZB5M+j1/AB
+	 YachGiZf/xjGn6TzMY2lalf2dkleSnuTS9aFc9Qeepgs6aaYHnbQH31CA1xuGKzZG9hQ0
+	 knLG1hxGvhvNZSrihJ5YbZBWa1kl5BK4MHq5w285BcS/3pkOntxfXpE75qQZ3Qk4JHlHo
+	 hSRzeynHSB09BClpuJ4DifiX2W0gVxwNpLa3TzuzEbg2IrffJ0TFL0P2Ruzxr7g9AYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796817201;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:MIME-Version:
 	 Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:Content-Type:
 	 X-RootMTR:X-EPHeader:X-CMS-RootMailID:References;
-	bh=8n8bsnnSY+qEabYHNomsLbjq4INSEFwH5szpNdGt7/4=;
-	b=grD+gmiKgy3RmeI3gaYm5Ic1R50Fnni5kL+RWUhqJfgMSBlAgHbj4+FBOdPFQAmDqxMm
-	 D/t1pVnTdXDdhO3zCpiZRsIJp27fXDWPQK6Ts3enIVoHowIq/FOf/gHbDxrkuuRkiFiUN
-	 85d4raADLdikdKltakk4+nwzXXEHzwuoi2VRQAje0b+4LV+t69E7oV/M6pi+DNcTlBZpE
-	 pGFI8F+HNqlkLlFXuYSUXkTkYB6NjsrqVA7ooUK7sNy74hgO0dCy4TtyPbAayJjMa0CPw
-	 WljmxSvmc04eBdUCyZevif3cbYe7DOHk7FWDs9bpeyUKcfea+WHaIGyVBmSmGxNKvYQ==
+	bh=d0rDXwkUlgiUojgbuSBtvJNB92gTcQTN1tZ6zLS8r9o=;
+	b=3dV+To7JrWqg0/ghn64i8H9zFFP1CBikZdHTe8DEP6LPbOMb2yL57LYetkV+5BR8dNoS
+	 nqpWki8GaaFq07jdYfeB5q0tAyH0MuKSlyUlNDQ0wmRCwl0cjh9a846HPxCTNz4QRdcr1
+	 U9r1Fn903RCX3LRLRvfe3GvMftt2qeUQ6akrJ6s8oH6dvwkt23BjQyGevL/n6IlHK3iKg
+	 W/TxL0npsngXXB3r5gRQ1i4mgYFop12i5ma3OgzL/iy1T7g5kMTHosPbbP4MZ/GsiFdQ6
+	 b1oZ1AgFvVPgpfgJ2Yw4OjdVsWL/jzaRBtXYaLJJ2Sz993tKlQ0cPJzwEnINSaULwdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Wfiuuw5K;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=D6ykBegD;
 	arc=none smtp.remote-ip=210.118.77.11
 Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B7D0606A32F
-	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 11:53:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B7D0606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22F5F606A682
+	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 11:53:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22F5F606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Wfiuuw5K
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=D6ykBegD
 Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261209115319euoutp011fdfddb78dc8ad52612b4486610b0b09~vk7kGz_Fv1984119841euoutp01i
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261209115319euoutp01d0a4b1d1273c02aa7227edb4fd359d24~vk7kkp1fk2606226062euoutp01I
 	for <linux-pm@vger.kernel.org>; Wed,  9 Dec 2026 11:53:19 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261209115319euoutp011fdfddb78dc8ad52612b4486610b0b09~vk7kGz_Fv1984119841euoutp01i
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261209115319euoutp01d0a4b1d1273c02aa7227edb4fd359d24~vk7kkp1fk2606226062euoutp01I
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
 	s=mail20170921; t=1796817199;
-	bh=8n8bsnnSY+qEabYHNomsLbjq4INSEFwH5szpNdGt7/4=;
+	bh=d0rDXwkUlgiUojgbuSBtvJNB92gTcQTN1tZ6zLS8r9o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Wfiuuw5KYL5wFfXfexmdNPXCL61W30EASTGpsRNamd7YqbuDjUQvVxaFmrZxcVjJ6
-	 KfzBRY1wI0Tg68UJ4eVRe0iKfazg3bPWUPRogh8aippuKTI085P5hFPOKYotrrBXVE
-	 WLjTi7QGEuQZRkLtG5L8OCl/vBV0/SHzMOeWCBds=
+	b=D6ykBegD+6TXa9Ad7Npn5gqWcKr9v9acLxXA10WujwL85RFl7KLma/59cNDWCc8R+
+	 1Mbq/lUAiM03G+wGhFwgw8C+JKJBKCaPLK722FXW5yfnbfjX7+ekJd8Z13kMCKTyTV
+	 Do/vFLZBViTwR7jBAcSF3nlbx3TSAnc5W3jOSXVs=
 Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
 	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261209115318eucas1p2d8cdbbee4adb30a712e99c660e37c901~vk7jkA9ZM2290422904eucas1p2t;
-	Wed,  9 Dec 2026 11:53:18 +0000 (GMT)
+	20261209115319eucas1p29c7733f2687ad14682e828d8cf4e3017~vk7kXuQZB2291122911eucas1p2i;
+	Wed,  9 Dec 2026 11:53:19 +0000 (GMT)
 Received: from AMDC4653.digital.local (unknown [106.120.51.32]) by
 	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261209115317eusmtip1ce0e6330b311050bf6cb528d5ef88ec0~vk7i8fXPX2403424034eusmtip11;
-	Wed,  9 Dec 2026 11:53:17 +0000 (GMT)
+	20261209115318eusmtip19e34e743e0b1730852993e55a00c687a~vk7jtNNpK2743227432eusmtip1B;
+	Wed,  9 Dec 2026 11:53:18 +0000 (GMT)
 From: Marek Szyprowski <m.szyprowski@samsung.com>
 To: linux-samsung-soc@vger.kernel.org, linux-pm@vger.kernel.org
 Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Krzysztof Kozlowski
@@ -61,10 +61,10 @@ Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Krzysztof Kozlowski
 	<bzolnier@gmail.com>, Ingo Molnar <mingo@kernel.org>, Frederic Weisbecker
 	<frederic@kernel.org>, Ulf Hansson <ulfh@kernel.org>, Peter Zijlstra
 	<peterz@infradead.org>
-Subject: [PATCH v4 3/4] ARM: exynos: Enter AFTR only when other cores are
- powered down
-Date: Wed,  9 Dec 2026 12:53:01 +0100
-Message-ID: <20261209115304.2507207-4-m.szyprowski@samsung.com>
+Subject: [PATCH v4 4/4] cpuidle: exynos: Let AFTR state handle RCU idle
+ itself
+Date: Wed,  9 Dec 2026 12:53:02 +0100
+Message-ID: <20261209115304.2507207-5-m.szyprowski@samsung.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261209115304.2507207-1-m.szyprowski@samsung.com>
 X-Mailing-List: linux-pm@vger.kernel.org
@@ -77,201 +77,167 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261209115318eucas1p2d8cdbbee4adb30a712e99c660e37c901
+X-CMS-MailID: 20261209115319eucas1p29c7733f2687ad14682e828d8cf4e3017
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261209115318eucas1p2d8cdbbee4adb30a712e99c660e37c901
+X-RootMTR: 20261209115319eucas1p29c7733f2687ad14682e828d8cf4e3017
 X-EPHeader: CA
-X-CMS-RootMailID: 20261209115318eucas1p2d8cdbbee4adb30a712e99c660e37c901
+X-CMS-RootMailID: 20261209115319eucas1p29c7733f2687ad14682e828d8cf4e3017
 References: <20261209115304.2507207-1-m.szyprowski@samsung.com>
-	<CGME20261209115318eucas1p2d8cdbbee4adb30a712e99c660e37c901@eucas1p2.samsung.com>
+	<CGME20261209115319eucas1p29c7733f2687ad14682e828d8cf4e3017@eucas1p2.samsung.com>
 
-The non-coupled Exynos cpuidle driver (used on Exynos4212, Exynos4412 and
-Exynos5250) lets CPU0 enter AFTR mode when num_online_cpus() == 1. This
-is not enough to ensure that the other cores are really powered down:
+The cpuidle core calls ct_cpuidle_enter() before invoking the idle state
+enter() callback, unless the state sets CPUIDLE_FLAG_RCU_IDLE. Exynos AFTR
+callbacks call cpu_pm_enter()/cpu_pm_exit(), which take a lock and run the
+CPU PM notifier chain, so they end up being called with RCU not watching.
+This triggers the following warnings after offlining CPU1:
 
-- during CPU hotplug-in, exynos_boot_secondary() returns as soon as the
-  secondary core leaves the holding pen, long before it marks itself
-  online, so CPU0 goes idle in __cpu_up() and enters AFTR while the
-  secondary core is already running with caches enabled,
-
-- during CPU hotplug-out, the core is marked offline long before it
-  reaches WFI in exynos_cpu_die() and there is no .cpu_kill callback to
-  wait for it, so CPU0 can enter AFTR while the dying core is still
-  flushing its caches.
-
-This leads to memory corruption or bus errors, like the following crash
-observed on Exynos4412-based Trats2 board with multi_v7_defconfig (with
-PL310_ERRATA_769419 enabled, arch_cpu_idle_enter() accesses the L2 cache
-controller) during the CPU hotplug test:
-
-Unhandled fault: imprecise external abort (0x1c06) at 0x00018000
-[00018000] *pgd=00000000
-Internal error: : 1c06 [#1] SMP ARM
+WARNING: ./include/trace/events/lock.h:23 at lock_acquire+0x2c4/0x3d8, CPU#0: swapper/0/0
+RCU not watching for tracepoint
 ...
-PC is at cpuidle_get_cpu_driver+0x0/0x28
-LR is at do_idle+0xc4/0x340
-...
- cpuidle_get_cpu_driver from do_idle+0xc4/0x340
- do_idle from cpu_startup_entry+0x28/0x2c
- cpu_startup_entry from secondary_start_kernel+0x114/0x11c
- secondary_start_kernel from 0x4031d0a4
+ lock_acquire from _raw_spin_lock_irqsave+0x4c/0x68
+ _raw_spin_lock_irqsave from cpu_pm_enter+0xc/0x50
+ cpu_pm_enter from exynos_enter_aftr+0x18/0x150
+ exynos_enter_aftr from exynos_enter_lowpower+0x34/0x60
+ exynos_enter_lowpower from cpuidle_enter_state+0xa8/0x4ec
+ cpuidle_enter_state from cpuidle_enter+0x50/0x54
+ cpuidle_enter from do_idle+0x164/0x374
+ ...
 
-Fix this by checking the power state of the other cores in the PMU before
-entering AFTR mode and falling back to WFI if any of them is still
-powered. Only the current CPU can power up a secondary core when it is
-the only online one, so the check is not racy.
+Fix this by marking the AFTR states (both regular and coupled) with
+CPUIDLE_FLAG_RCU_IDLE and calling ct_cpuidle_enter()/ct_cpuidle_exit()
+only around the cpu_suspend() calls, like the big.LITTLE cpuidle driver
+does. Also handle the WFI fallbacks in exynos_enter_lowpower() and
+exynos_enter_coupled_lowpower(), which now have to switch off RCU on
+their own. Mark exynos_enter_coupled_lowpower() with __cpuidle as well,
+so it is not instrumented while RCU is not watching.
 
-The same situation can happen in the coupled cpuidle driver (used on
-Exynos3250 and Exynos4210): when CPU1 is already marked offline but is
-still powered, exynos_cpu0_enter_aftr() skips waiting for it. Propagate
-the error returned by exynos_enter_aftr() there and fall back to WFI in
-exynos_enter_coupled_lowpower() like the non-coupled driver does, so the
-rejected AFTR entry is not accounted as a successful C1 state transition
-and CPU0 doesn't busy-loop in the idle loop.
-
-Fixes: 67173ca492ab ("ARM: EXYNOS: Add support AFTR mode on EXYNOS4210")
-Fixes: 712eddf70225 ("cpuidle: exynos: add coupled cpuidle support for exynos4210")
-Cc: stable@vger.kernel.org # 4.4+
+Fixes: 924aed1646bf ("cpuidle, cpu_pm: Remove RCU fiddling from cpu_pm_{enter,exit}()")
+Cc: stable@vger.kernel.org # 6.3+
 Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
 ---
- arch/arm/mach-exynos/common.h    |  2 +-
- arch/arm/mach-exynos/pm.c        | 40 +++++++++++++++++++++++++++++---
- drivers/cpuidle/cpuidle-exynos.c | 17 ++++++++++----
- 3 files changed, 50 insertions(+), 9 deletions(-)
+ arch/arm/mach-exynos/pm.c        |  9 +++++++--
+ drivers/cpuidle/cpuidle-exynos.c | 20 +++++++++++++-------
+ 2 files changed, 20 insertions(+), 9 deletions(-)
 
-diff --git a/arch/arm/mach-exynos/common.h b/arch/arm/mach-exynos/common.h
-index f4c0d33a29e2..30787e23b066 100644
---- a/arch/arm/mach-exynos/common.h
-+++ b/arch/arm/mach-exynos/common.h
-@@ -144,7 +144,7 @@ extern void exynos_cpu_save_register(void);
- extern void exynos_cpu_restore_register(void);
- extern void exynos_pm_central_suspend(void);
- extern int exynos_pm_central_resume(void);
--extern void exynos_enter_aftr(void);
-+extern int exynos_enter_aftr(void);
- #ifdef CONFIG_SMP
- extern void exynos_scu_enable(void);
- #else
 diff --git a/arch/arm/mach-exynos/pm.c b/arch/arm/mach-exynos/pm.c
-index 7689d3350212..2ebf830db1f3 100644
+index 2ebf830db1f3..3837ed37681b 100644
 --- a/arch/arm/mach-exynos/pm.c
 +++ b/arch/arm/mach-exynos/pm.c
-@@ -18,6 +18,7 @@
- #include <linux/soc/samsung/exynos-pmu.h>
- 
- #include <asm/firmware.h>
-+#include <asm/smp_plat.h>
- #include <asm/smp_scu.h>
- #include <asm/suspend.h>
- #include <asm/cacheflush.h>
-@@ -151,10 +152,37 @@ static int exynos_aftr_finisher(unsigned long flags)
- 	return 1;
+@@ -12,6 +12,7 @@
+ #include <linux/init.h>
+ #include <linux/suspend.h>
+ #include <linux/cpu_pm.h>
++#include <linux/cpuidle.h>
+ #include <linux/io.h>
+ #include <linux/of.h>
+ #include <linux/soc/samsung/exynos-regs-pmu.h>
+@@ -176,7 +177,7 @@ static bool exynos_other_cores_powered(void)
+ 	return false;
  }
  
--void exynos_enter_aftr(void)
-+/*
-+ * AFTR mode can be entered only when all other cores are powered down.
-+ * Checking the cpu online mask is not enough for that: a secondary core is
-+ * already running for a while before it is marked online (the boot cpu
-+ * waits for it in idle) and it is still running for a while after it has
-+ * been marked offline (until it reaches WFI in exynos_cpu_die()).
-+ */
-+static bool exynos_other_cores_powered(void)
-+{
-+	unsigned int cpu, this_cpu = smp_processor_id();
-+
-+	if (!IS_ENABLED(CONFIG_SMP))
-+		return false;
-+
-+	for_each_possible_cpu(cpu) {
-+		u32 core_id = MPIDR_AFFINITY_LEVEL(cpu_logical_map(cpu), 0);
-+
-+		if (cpu != this_cpu && exynos_cpu_power_state(core_id))
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
-+int exynos_enter_aftr(void)
+-int exynos_enter_aftr(void)
++int __cpuidle exynos_enter_aftr(void)
  {
  	unsigned int cpuid = smp_processor_id();
  
-+	if (exynos_other_cores_powered())
-+		return -EBUSY;
-+
- 	cpu_pm_enter();
- 
- 	if (soc_is_exynos3250())
-@@ -182,6 +210,8 @@ void exynos_enter_aftr(void)
- 		exynos_clear_boot_flag(cpuid, C2_STATE);
- 
- 	cpu_pm_exit();
-+
-+	return 0;
- }
- 
- #if defined(CONFIG_SMP) && defined(CONFIG_ARM_EXYNOS_CPUIDLE)
-@@ -227,8 +257,12 @@ static int exynos_cpu0_enter_aftr(void)
- 		}
+@@ -196,7 +197,9 @@ int exynos_enter_aftr(void)
+ 			       S5P_CENTRAL_SEQ_OPTION);
  	}
  
--	exynos_enter_aftr();
--	ret = 0;
-+	/*
-+	 * CPU1 might be already marked offline, but still not powered down
-+	 * (i.e. not yet reached WFI in exynos_cpu_die()), so AFTR has to be
-+	 * rejected in such case.
-+	 */
-+	ret = exynos_enter_aftr();
++	ct_cpuidle_enter();
+ 	cpu_suspend(0, exynos_aftr_finisher);
++	ct_cpuidle_exit();
  
- abort:
- 	if (cpu_online(1)) {
+ 	if (read_cpuid_part() == ARM_CPU_PART_CORTEX_A9) {
+ 		exynos_scu_enable();
+@@ -350,7 +353,7 @@ static int __cpuidle exynos_wfi_finisher(unsigned long flags)
+ 	return -1;
+ }
+ 
+-static int exynos_cpu1_powerdown(void)
++static __cpuidle int exynos_cpu1_powerdown(void)
+ {
+ 	int ret = -1;
+ 
+@@ -368,7 +371,9 @@ static int exynos_cpu1_powerdown(void)
+ 	if (soc_is_exynos3250())
+ 		pmu_raw_writel(0, S5P_PMU_SPARE2);
+ 
++	ct_cpuidle_enter();
+ 	ret = cpu_suspend(0, exynos_wfi_finisher);
++	ct_cpuidle_exit();
+ 
+ 	cpu_pm_exit();
+ 
 diff --git a/drivers/cpuidle/cpuidle-exynos.c b/drivers/cpuidle/cpuidle-exynos.c
-index b2b5666e0515..3ee142ced666 100644
+index 3ee142ced666..53244c0cb3e3 100644
 --- a/drivers/cpuidle/cpuidle-exynos.c
 +++ b/drivers/cpuidle/cpuidle-exynos.c
-@@ -22,7 +22,7 @@
- static atomic_t exynos_idle_barrier;
- 
+@@ -24,9 +24,9 @@ static atomic_t exynos_idle_barrier;
  static struct cpuidle_exynos_data *exynos_cpuidle_pdata;
--static void (*exynos_enter_aftr)(void);
-+static int (*exynos_enter_aftr)(void);
+ static int (*exynos_enter_aftr)(void);
  
- static int exynos_enter_coupled_lowpower(struct cpuidle_device *dev,
- 					 struct cpuidle_driver *drv,
-@@ -42,8 +42,13 @@ static int exynos_enter_coupled_lowpower(struct cpuidle_device *dev,
- 	 */
- 	ret = dev->cpu ? exynos_cpuidle_pdata->cpu1_powerdown()
- 		       : exynos_cpuidle_pdata->cpu0_enter_aftr();
--	if (ret)
-+	if (ret == -EBUSY) {
-+		/* CPU1 is offline, but not yet powered down, fall back to WFI */
-+		index = drv->safe_state_index;
-+		arm_cpuidle_simple_enter(dev, drv, index);
-+	} else if (ret) {
+-static int exynos_enter_coupled_lowpower(struct cpuidle_device *dev,
+-					 struct cpuidle_driver *drv,
+-					 int index)
++static __cpuidle int exynos_enter_coupled_lowpower(struct cpuidle_device *dev,
++						   struct cpuidle_driver *drv,
++						   int index)
+ {
+ 	int ret;
+ 
+@@ -45,7 +45,9 @@ static int exynos_enter_coupled_lowpower(struct cpuidle_device *dev,
+ 	if (ret == -EBUSY) {
+ 		/* CPU1 is offline, but not yet powered down, fall back to WFI */
+ 		index = drv->safe_state_index;
++		ct_cpuidle_enter();
+ 		arm_cpuidle_simple_enter(dev, drv, index);
++		ct_cpuidle_exit();
+ 	} else if (ret) {
  		index = ret;
-+	}
+ 	}
+@@ -60,9 +62,9 @@ static int exynos_enter_coupled_lowpower(struct cpuidle_device *dev,
+ 	return index;
+ }
  
- 	/*
- 	 * Waiting all cpus to finish the power sequence before going further
-@@ -65,10 +70,12 @@ static int exynos_enter_lowpower(struct cpuidle_device *dev,
- 	if (num_online_cpus() > 1 || dev->cpu != 0)
- 		new_index = drv->safe_state_index;
+-static int exynos_enter_lowpower(struct cpuidle_device *dev,
+-				struct cpuidle_driver *drv,
+-				int index)
++static __cpuidle int exynos_enter_lowpower(struct cpuidle_device *dev,
++					   struct cpuidle_driver *drv,
++					   int index)
+ {
+ 	int new_index = index;
  
--	if (new_index == 0)
--		return arm_cpuidle_simple_enter(dev, drv, new_index);
-+	/* Fall back to WFI if other cores have not been powered down yet */
-+	if (new_index != 0 && !exynos_enter_aftr())
-+		return new_index;
+@@ -75,7 +77,9 @@ static int exynos_enter_lowpower(struct cpuidle_device *dev,
+ 		return new_index;
  
--	exynos_enter_aftr();
-+	new_index = drv->safe_state_index;
-+	arm_cpuidle_simple_enter(dev, drv, new_index);
+ 	new_index = drv->safe_state_index;
++	ct_cpuidle_enter();
+ 	arm_cpuidle_simple_enter(dev, drv, new_index);
++	ct_cpuidle_exit();
  
  	return new_index;
  }
+@@ -89,6 +93,7 @@ static struct cpuidle_driver exynos_idle_driver = {
+ 			.enter			= exynos_enter_lowpower,
+ 			.exit_latency		= 300,
+ 			.target_residency	= 10000,
++			.flags			= CPUIDLE_FLAG_RCU_IDLE,
+ 			.name			= "C1",
+ 			.desc			= "ARM power down",
+ 		},
+@@ -107,7 +112,8 @@ static struct cpuidle_driver exynos_coupled_idle_driver = {
+ 			.exit_latency		= 5000,
+ 			.target_residency	= 10000,
+ 			.flags			= CPUIDLE_FLAG_COUPLED |
+-						  CPUIDLE_FLAG_TIMER_STOP,
++						  CPUIDLE_FLAG_TIMER_STOP |
++						  CPUIDLE_FLAG_RCU_IDLE,
+ 			.name			= "C1",
+ 			.desc			= "ARM power down",
+ 		},
 -- 
 2.43.0
 
