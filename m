@@ -1,78 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903951;
-	b=vpF6zrnptoaWLPFZJptM4v8CiUUG/FktPLCPazWeODrtwTiJI0Au6WF3PNp92hIPrTKW
-	 VQ7OwgOxLBZCFUuL+14lSrnHK1NDuslzWN6aMntvG80/tdJq01uQBmokbheXmYC35S5d5
-	 na3Sa/iRheJXdRSxDkA282CHDaj8sne2cbfuJRSmqFKNxFPyu4llvMLv6opVEp8KGenhP
-	 dIfZgmHx188nUWdHqSzbBC6qQE2aHm0aTLe5a8x5NlYW+12NQwM94cc3ItXgZ5PbT6WvH
-	 NWtYIDORsbOPLCK7ZleVdBZ+fyXyo6VKauYY8gnehBEe7VV8C+RUUSZunQ19UFVm46Q==
+	t=1796903953;
+	b=QLC9V5rZS08bLIyphlBj6UCEk2zIUlEDc88WQCS0Ao0WEcR3Yq4TFNJIJXSW8JdnYO4F
+	 H7lU0LFHlRc/NI0JmuwdNPH1C3EuyrHpXICI7HayD3jy+n7tLitd1H1buSE4jOfrPmWlx
+	 DddtsVtsG37V0yLFt5MX9G5+xelrsofj8yA7VvU4Jz0X/r5y/AQBaxsHORWN5NnpRzbVZ
+	 mb+VK79IAoaQ01j0fIJIliFlcakSdS0Qs0o+ISoH22pHlVLxgufI1z8hUf+N4bPlUvn0l
+	 4OhhtK07NcwxRAsS4+LzEnrk5VBnPxl81QEUlhIa3F/Sn/FvEIXa4Ku0gwtzo3XqWcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903951;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903953;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=J8iMqaqKMzy4kvBr34nDQX3giXibUF9OtninizhXk7g=;
-	b=GHVlwzEwreMrnZMa2QMWV1ROs+ju6rw+cUoY78aaZC2myzTWMYa9YOZZgDfBrUojbhSd
-	 kPlEEMrGHv5nTTkBN78fnEj+N7RN7gbT7DqwwU5bpw5ceWODMmyFvV7LQ51huGE3KYATD
-	 cNvlQv0Y+SsK8KxTcycjiepJPEEOOBo1ipN8jL4TqM5Nc2ZLqB5GOhNBrvueYQYxsTb+X
-	 Sskj13Fk2pa+3+JAWhMOrFCvaITXNznff7Hdm1C9BEn8IT8smoO8K2dA2Gukabm1b4tQR
-	 Tz919msZvIk8m9zO+oXuo3LtMZxOt3xadAqMeJKKc26UwOCUF3jbmqDmFqmyfduT8Cw==
+	bh=D7JwFg5knocgYAsoyg8pVGeKAYWWTMfZWR3A+JE59Oc=;
+	b=e4Sg7qP6l6BXm1lHgr56XNvI2IOoyjojQuJKWEblcE+ELARoRFbG6Q72LFRbbjNk+lVZ
+	 5w/KZ4iPl5elUJddtI0YU7Mi2uLhvNHhC4R8H5nvo0DseKxqklLDmjrXOZWfv7SKPN8L8
+	 RP7FHbfed47raocyKU9Wt44e37E1ri49354OyshVy4YyU4ne3mniL7xcnPO43rkbNQSYQ
+	 QVnbum32z+Jx4Gh/pgtM2VzeOZ5F7YhH0MnWia7JgkN/pcuzPNRSikwXFh+RGYdjtzi3i
+	 cpVY++ueQzma6lKi4hL4KqST15Q1TG786yfNPkaOYgI6CUSaUJfHM2ueDtA+unK80tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=EtpAE8Pj;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=plVRQ7al;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="BaTt6+4/";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="12wW3D/x";
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2DFC606A327
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 11:59:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2DFC606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A56D606A338
+	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 11:59:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A56D606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=EtpAE8Pj;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=plVRQ7al
-Date: Thu, 10 Dec 2026 11:59:07 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=BaTt6+4/;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=12wW3D/x
+Date: Thu, 10 Dec 2026 11:59:09 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796903949;
+	s=2020; t=1796903950;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=J8iMqaqKMzy4kvBr34nDQX3giXibUF9OtninizhXk7g=;
-	b=EtpAE8PjZSvccbH91Lt9wgQMCwctNOoUu4itEVcQctb2/lkOZ7DYHvUvYx0XEAI2E2/x2f
-	VNj+0p/GRfGjCT7qNFON+Ybi0/DP52mA7/D6g8M5i2n9W7UI828uS2FUKQuwgT+NgjSQiV
-	uNG9hsQzQWnKHEHjZPQ/WU2UKycwn+NFv6Jx/S/dtZodJ2ehOIjhDB0d6p+tkzMCoJ2pmH
-	6WXeSIJwoXXFfkg6gEwO7paaguMGqcmBzi70Mzar4Hm6KlecunyPeNqIZwhGJMWFM8Swc+
-	SuBHfKF6L9saPmHT9GnZdMXmEb1hgfPD3n/3nygOF42bcvOMpK94Q3/72UPSNw==
+	bh=D7JwFg5knocgYAsoyg8pVGeKAYWWTMfZWR3A+JE59Oc=;
+	b=BaTt6+4/HSd96X1G5Q1Ct3OoSKx2kHpVdqwOvRwXDwhSsxiU0FW83pn6vIo/wYUV6fw2f4
+	sgmj8Zz4ate+vdpFISYSncGKG0thANxMxbfOHdsDAAKARrFp5hxHId3hN99b1f92TWtw8a
+	7SlNAKwd9kCbvEnsPFNc+kHGngjyrGstWkxh9/p2kqXYmMq5wzQhjpPVLNs+OysZtcocQy
+	Moog4I68bx9mVSVm/ajPh8YKJM9cS9fYDT5YyZBBUxJDfVHenhOTjFqgXWHYn3mD12hXIh
+	eJFOVOIkMA/jQKT2w1E5jpZWfSC1/rHpSTTqlX15ZrMMMg5RvfjaWgby5/ZV8g==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796903949;
+	s=2020e; t=1796903950;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=J8iMqaqKMzy4kvBr34nDQX3giXibUF9OtninizhXk7g=;
-	b=plVRQ7alVTr81W1NyUHm6Tk4d9J/C1EczOKWhpBXABH+NArb72mk9pZvufW2ydBSEf+OK7
-	olDn5EnyM4iVTnAg==
-From: "thermal-bot for Mario Limonciello" <tip-bot2@linutronix.de>
+	bh=D7JwFg5knocgYAsoyg8pVGeKAYWWTMfZWR3A+JE59Oc=;
+	b=12wW3D/xnrjfYUoO/JD4wKbxx2s5YVcqxvRWk9WxHievslsZ3FUin4ofkofTF1zzCKbtMj
+	ui+jzi7lfwGr4sAA==
+From: "thermal-bot for Christian Loehle" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-pm@vger.kernel.org
 To: linux-pm@vger.kernel.org
-Subject: [thermal: thermal/linux-next] cpufreq: amd-pstate: Fix NULL
- dereference in amd_prefcore_param()
-Cc: Sashiko <sashiko-bot@kernel.org>,
- Mario Limonciello <mario.limonciello@amd.com>,
- K Prateek Nayak <kprateek.nayak@amd.com>,
- Mario Limonciello <superm1@kernel.org>, daniel.lezcano@kernel.org
-In-Reply-To: =?utf-8?q?=3C20261117-superm1-linux-fabc6bcb-984e-4ba7-bb57-02c?=
- =?utf-8?q?c3af08fa7-v2-1-2a0048f563c7=40amd=2Ecom=3E?=
-References: =?utf-8?q?=3C20261117-superm1-linux-fabc6bcb-984e-4ba7-bb57-02cc?=
- =?utf-8?q?3af08fa7-v2-1-2a0048f563c7=40amd=2Ecom=3E?=
+Subject: [thermal: thermal/linux-next] cpufreq/amd-pstate: Clamp desired perf
+ on resume
+Cc: Christian Loehle <christian.loehle@arm.com>,
+ "Mario Limociello (AMD)" <superm1@kernel.org>, daniel.lezcano@kernel.org
+In-Reply-To: <20261029121945.854675-3-christian.loehle@arm.com>
+References: <20261029121945.854675-3-christian.loehle@arm.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -82,7 +78,7 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179690394769.2286038.16876973768847985422.tip-bot2@tip-bot2>
+Message-ID: <179690394924.2286038.235609893519135069.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -93,49 +89,51 @@ Content-Transfer-Encoding: quoted-printable
 The following commit has been merged into the thermal/linux-next branch of th=
 ermal:
 
-Commit-ID:     23773e67dc3a0b581713ef9952844a041ec52946
+Commit-ID:     d2047ad9b525a822eb6bd8ec430ecc4586544bbd
 Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.=
-git//23773e67dc3a0b581713ef9952844a041ec52946
-Author:        Mario Limonciello <mario.limonciello@amd.com>
-AuthorDate:    Tue, 17 Nov 2026 21:27:47 -06:00
+git//d2047ad9b525a822eb6bd8ec430ecc4586544bbd
+Author:        Christian Loehle <christian.loehle@arm.com>
+AuthorDate:    Thu, 29 Oct 2026 12:19:45=20
 Committer:     Mario Limonciello <superm1@kernel.org>
-CommitterDate: Mon, 30 Nov 2026 07:55:30 -06:00
+CommitterDate: Mon, 30 Nov 2026 07:55:13 -06:00
 
-cpufreq: amd-pstate: Fix NULL dereference in amd_prefcore_param()
+cpufreq/amd-pstate: Clamp desired perf on resume
 
-amd_prefcore_param() is registered with early_param() and passes its
-argument straight to strcmp(). When "amd_prefcore" is given on the kernel
-command line without a value, do_early_param() calls the handler with a
-NULL string, causing a NULL pointer dereference and a panic during early
-boot.
+amd_pstate_resume() converts policy->cur to a performance level and
+writes it directly alongside the cached policy limits. Both
+frequency/performance conversions round up, so the converted value
+can exceed max_limit_perf even when the request before suspend was
+within the policy limits.
 
-Return -EINVAL for a NULL argument, as amd_pstate_param() already does.
+On a Ryzen 5 7430U with a fixed 1.2 GHz policy, a request with
+Desired=3D46 becomes policy->cur=3D1216621 kHz and converts back to
+Desired=3D47. Resume then writes MIN=3D46, Desired=3D47, MAX=3D46.
 
-Fixes: f3a052391822 ("cpufreq: amd-pstate: Enable amd-pstate preferred core s=
-upport")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-fabc6bcb-984e-4ba7-bb57-02cc3af08fa7
-Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
-Reviewed-by: K Prateek Nayak <kprateek.nayak@amd.com>
-Tested-by: K Prateek Nayak <kprateek.nayak@amd.com>
-Link: https://patch.msgid.link/20261117-superm1-linux-fabc6bcb-984e-4ba7-bb57=
--02cc3af08fa7-v2-1-2a0048f563c7@amd.com
+Clamp the converted Desired to the cached minimum and maximum before
+restoring the request.
+
+Fixes: 608a76b65288 ("cpufreq/amd-pstate: Add support for the "Requested CPU =
+Min frequency" BIOS option")
+Signed-off-by: Christian Loehle <christian.loehle@arm.com>
+Acked-by: Mario Limociello (AMD) <superm1@kernel.org>
+Link: https://patch.msgid.link/20261029121945.854675-3-christian.loehle@arm.c=
+om
 Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
- drivers/cpufreq/amd-pstate.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/cpufreq/amd-pstate.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/drivers/cpufreq/amd-pstate.c b/drivers/cpufreq/amd-pstate.c
-index 0b1b0e2..b8f0824 100644
+index 28df850..0b1b0e2 100644
 --- a/drivers/cpufreq/amd-pstate.c
 +++ b/drivers/cpufreq/amd-pstate.c
-@@ -2478,6 +2478,9 @@ static int __init amd_pstate_param(char *str)
+@@ -2211,6 +2211,7 @@ static int amd_pstate_resume(struct cpufreq_policy *pol=
+icy)
+ 	int ret;
 =20
- static int __init amd_prefcore_param(char *str)
- {
-+	if (!str)
-+		return -EINVAL;
-+
- 	if (!strcmp(str, "disable"))
- 		amd_pstate_prefcore =3D false;
-=20
+ 	/* Set CPPC_REQ to last sane value until the governor updates it */
++	cur_perf =3D clamp(cur_perf, perf.min_limit_perf, perf.max_limit_perf);
+ 	ret =3D amd_pstate_update_perf(policy, perf.min_limit_perf, cur_perf, perf.=
+max_limit_perf,
+ 				     0U, false);
+ 	if (ret)
