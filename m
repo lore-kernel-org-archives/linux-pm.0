@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903907;
-	b=hCGgFe8jTstKvuEPShP8txR8QUPlVZbfddKg883GxpgQb0zs9ZQZahg9UHHsTVhBEhE3
-	 VEywGWAEwBFQrBDqTNhvdho1nw0tsO3ehr/WsRZF0HbgM9lZV5XGPBvR/+mExhj0sKJF0
-	 RhdXVm7Pdpn2PuVYgS/jnskIQGSjGYuJ6+HiOTbrMpOz+OfRp3M5PiY48895XuM1caGtv
-	 seWR8nduSh1fYpmLKDO1ovlisUWln6SNUn6YoDNYW3qSMdZZrQunLjn1e4cHaKs6fk/VK
-	 r5IZpc8zy0NZMoRo3rx9jdm6WcwnAwQTCagfSUycx/itJNiTGGNY0Gg3ehUlKeGhYYA==
+	t=1796903908;
+	b=XK8+xjy3iSU17GW6d+AvNkz3a7bVbcu1xjX5SqabU39NGRX43/3IGX9BM1fybqVUW5IC
+	 pYBTtuLtjBhqrOFlRSKXh+g+8LPXRrqHNlegwi/DTKeqC/trdMdgi/YaSgOQZK4fLlQGA
+	 ns1hqzohShIMfd7cBQ59PSi/Ju1emP+fM6bkctt0iKF7Yq0SdT5drWIL3fV6Qr9X7CZvc
+	 Do/sL2zP2fXGJxEtFYmP7YNqEI5B9II9GflTbHIe62VnOZ0/5uL9fbVeY8yg/Ruk2ar5D
+	 vC8e4oybOK9MBhNLm6p/ijTFdt2HvFnwc1qAfe0pRV8EGwcQMqSqjNJ7L30TUw1IQVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903907;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903908;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=b4YgdTyecDkKVfvcYagQ3/KOkTZW6+UgbXpXrN0Rdpo=;
-	b=pdRo5iD4LBLKFLUl61xZUxX4/JdSyk9/E5Xdpix8ssuNF7IF4dr/FxsNTcy+wV35HEFd
-	 Mz3qKm3YrWySkq7HrAEDOUGKtSQ88+a8tBmvzmakZKQr6xZ/39zZdyG4bwb8QBK4Cpsaz
-	 efhqCc1BF9/XN27oKBoaSAfBQKd4Fe2gC3bAaaeFhHKdUeeKBRNWZuMB2AGj9VIvxzX8z
-	 Byuhwj0rx/W13n0OIGP/RICfYJOZOwCvJR2ryezjgqn96oCvcgmWEyDTn7znC7ZtlHEIZ
-	 MRwttCttQou55HfosCBBfnXEMtezRe66yHeFgDrHDCtkKaDnAHXyaLV3v73hBiM5C4w==
+	bh=Ou8AdGRQUh9bQN94SOzXsmQceg8okGJ3b99eTA1AEkI=;
+	b=ZViXlos6rrE2AiPnxgauZZKdV25vKQz4twYf298V5W5u7L4VbHXgkUsiZj/cpaVbpwnR
+	 VbjoUaD6jfEBhAV4ARD/8YtdDC1WovoQ7PZW6CFBYExJr2wWWw+O/ErZZ/lw8FHHpcCDn
+	 IMwukHutz2JfYPMSMnHZzvPq/BkIQ1KA+6Tw0biCK126J01Oj5M7lnv22YUVbcQdIyzoH
+	 enq6WVL4ytztHrkQVHuxkLbIVlMXZhM4n0GRiQ7Q8qNv2ACpao3bpDgI6gVYzUZ6tMLm8
+	 ePOmUZLHk+Q26jVn+i/ZrYqeq8mGasl/wTgcpV4dkNtZMJnQj+40zqBW7loAlxsZ3PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="Y1/TgfeP";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=1kNQj5A2;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="I/3A5CZD";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=WPXD0Xzi;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBF1D606A68F
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 11:58:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBF1D606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2864E606A323
+	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 11:58:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2864E606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Y1/TgfeP;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=1kNQj5A2
-Date: Thu, 10 Dec 2026 11:58:23 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=I/3A5CZD;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=WPXD0Xzi
+Date: Thu, 10 Dec 2026 11:58:25 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796903905;
+	s=2020; t=1796903906;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=b4YgdTyecDkKVfvcYagQ3/KOkTZW6+UgbXpXrN0Rdpo=;
-	b=Y1/TgfePeY/LiQjqsl6eR/fqSC0wjQq7MAJtOeCygqoGQBV6ZrObD/6o1KqDmVwO1gdYUS
-	HTSy9BQ1D8LReJt1G7dUGE3lsRV88wE5lz77BknCdaUvww5RZ/1b3GuzQowXckSZiyVzM8
-	badnBhHw6jK+HfidjiVI7ckNEwuquAR/pld65oaX28L4laDUicMWZFPfhhJzcxe6SydV2c
-	AmeqakfOFDF6slYqZ4kvcSHr7H36bbtQN0exo6mZxuQOnd4tYuWZCpa9nb9yR7M4uQQyy/
-	Zqwz/Gw1lfEO2mllZ8+40029LCDJFbxfewcU/qSgUdmghf7M/1eHtiXt2tkLzQ==
+	bh=Ou8AdGRQUh9bQN94SOzXsmQceg8okGJ3b99eTA1AEkI=;
+	b=I/3A5CZD1VNO+BD799whfdG+laivx9iPHTcQhH7uLXqTMKUEkqaO1L8dSORaLObquDhgYG
+	UqN9CUQZT4UYwNP4pz2kVFrbCmsYbVpoxmrevCnNzURdLL+0woIHbkSZlrpP8wgtHO/1Eb
+	ebyuwr53UEcxG27chyFpKLBx24gBzSNVcT/4MN49s9Nu8DQ+4+JiNiSK6ifT/cN4GtHjAS
+	raEtkHMBT04+i5rOmBf9oLf3sIe9PWeqMCtv54g0CllZ53VL0NvEUqzenMUq7GvpgGVuNa
+	JgHmIUPlGVX0BwMClmcGvjLxc2mmBf2jd6Hnvv/Tl7Inanx+OMyM83ZNYet6Yw==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796903905;
+	s=2020e; t=1796903906;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=b4YgdTyecDkKVfvcYagQ3/KOkTZW6+UgbXpXrN0Rdpo=;
-	b=1kNQj5A2bMg2Gnqoi09iQqNkYLPGhqvv3pyekCcy9pCT5pzCvcqB3VvSfwRuWv0+cF/Ktr
-	6W1vJLivzURD/hBw==
+	bh=Ou8AdGRQUh9bQN94SOzXsmQceg8okGJ3b99eTA1AEkI=;
+	b=WPXD0XziOco8FH+kwnpU0JWnRkLNxwcTkPdG0YQb7aQ4KGF3JEcxs51tgMeSiN/E2VLRkd
+	sT5FszR0Vz5dU/Cg==
 From: "thermal-bot for Haoxiang Li" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-pm@vger.kernel.org
 To: linux-pm@vger.kernel.org
-Subject: [thermal: thermal/linux-next] cpufreq: e_powersaver: Release ACPI
- data when BIOS limit lookup fails
-Cc: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
- Haoxiang Li <haoxiang_li2024@163.com>,
+Subject: [thermal: thermal/linux-next] cpufreq: speedstep: Drop the chipset
+ device reference on failure
+Cc: Haoxiang Li <haoxiang_li2024@163.com>,
+ Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
  "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, daniel.lezcano@kernel.org
-In-Reply-To: <20261130021916.2118880-1-haoxiang_li2024@163.com>
-References: <20261130021916.2118880-1-haoxiang_li2024@163.com>
+In-Reply-To: <20261130021043.2112758-1-haoxiang_li2024@163.com>
+References: <20261130021043.2112758-1-haoxiang_li2024@163.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -79,7 +79,7 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179690390362.2286038.17666623354903989915.tip-bot2@tip-bot2>
+Message-ID: <179690390517.2286038.8280668691992321212.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -90,49 +90,74 @@ Content-Transfer-Encoding: quoted-printable
 The following commit has been merged into the thermal/linux-next branch of th=
 ermal:
 
-Commit-ID:     3d105f337acc591e1af2b5bd9e16fc2a0fd7b863
+Commit-ID:     9ddaf44389dca1f999d1609a1833887e87c41224
 Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.=
-git//3d105f337acc591e1af2b5bd9e16fc2a0fd7b863
+git//9ddaf44389dca1f999d1609a1833887e87c41224
 Author:        Haoxiang Li <haoxiang_li2024@163.com>
-AuthorDate:    Mon, 30 Nov 2026 10:19:16 +08:00
+AuthorDate:    Mon, 30 Nov 2026 10:10:43 +08:00
 Committer:     Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-CommitterDate: Fri, 04 Dec 2026 20:26:24 +01:00
+CommitterDate: Fri, 04 Dec 2026 20:24:20 +01:00
 
-cpufreq: e_powersaver: Release ACPI data when BIOS limit lookup fails
+cpufreq: speedstep: Drop the chipset device reference on failure
 
-The resources allocated by eps_cpu_init() are freed only when
-acpi_processor_get_bios_limit() succeeds. Also release them
-when it fails.
+speedstep_detect_chipset() leaves a reference in speedstep_chipset_dev.
+Drop it if speedstep_find_register() or cpufreq_register_driver() fails
+as already done when speedstep_activate() fails. Add a goto error path
+to unify the error handling.
 
-Fixes: 27e954c24167 ("[CPUFREQ] e_powersaver: Check BIOS limit for CPU freque=
-ncy")
-Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 9a7d82a89a8b ("[CPUFREQ] Move PMBASE reading away and do it only once =
+at initialization time")
 Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
-Link: https://patch.msgid.link/20261130021916.2118880-1-haoxiang_li2024@163.c=
+Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261130021043.2112758-1-haoxiang_li2024@163.c=
 om
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 ---
- drivers/cpufreq/e_powersaver.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/cpufreq/speedstep-ich.c | 24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/cpufreq/e_powersaver.c b/drivers/cpufreq/e_powersaver.c
-index 54689eb..da2bb6d 100644
---- a/drivers/cpufreq/e_powersaver.c
-+++ b/drivers/cpufreq/e_powersaver.c
-@@ -284,11 +284,14 @@ static int eps_cpu_init(struct cpufreq_policy *policy)
- #if IS_ENABLED(CONFIG_ACPI_PROCESSOR)
- 	/* Check for ACPI processor speed limit */
- 	if (!ignore_acpi_limit && !eps_acpi_init()) {
--		if (!acpi_processor_get_bios_limit(policy->cpu, &limit)) {
-+		int ret =3D acpi_processor_get_bios_limit(policy->cpu, &limit);
+diff --git a/drivers/cpufreq/speedstep-ich.c b/drivers/cpufreq/speedstep-ich.c
+index 262cfbd..d327e6b 100644
+--- a/drivers/cpufreq/speedstep-ich.c
++++ b/drivers/cpufreq/speedstep-ich.c
+@@ -333,6 +333,8 @@ static const struct x86_cpu_id ss_smi_ids[] =3D {
+  */
+ static int __init speedstep_init(void)
+ {
++	int ret;
 +
-+		eps_acpi_exit(policy);
+ 	if (!x86_match_cpu(ss_smi_ids))
+ 		return -ENODEV;
+=20
+@@ -352,15 +354,23 @@ static int __init speedstep_init(void)
+ 	}
+=20
+ 	/* activate speedstep support */
+-	if (speedstep_activate()) {
+-		pci_dev_put(speedstep_chipset_dev);
+-		return -EINVAL;
+-	}
++	ret =3D speedstep_activate();
++	if (ret)
++		goto err_put;
+=20
+-	if (speedstep_find_register())
+-		return -ENODEV;
++	ret =3D speedstep_find_register();
++	if (ret)
++		goto err_put;
+=20
+-	return cpufreq_register_driver(&speedstep_driver);
++	ret =3D cpufreq_register_driver(&speedstep_driver);
++	if (ret)
++		goto err_put;
 +
-+		if (!ret) {
- 			pr_info("ACPI limit %u.%uGHz\n",
- 				limit/1000000,
- 				(limit%1000000)/10000);
--			eps_acpi_exit(policy);
- 			/* Check if max_multiplier is in BIOS limits */
- 			if (limit && max_multiplier * fsb > limit) {
- 				pr_info("Aborting\n");
++	return 0;
++
++err_put:
++	pci_dev_put(speedstep_chipset_dev);
++	return ret;
+ }
+=20
+=20
