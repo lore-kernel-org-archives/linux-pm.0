@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796936759;
-	b=F3iwesKGVr50iQRNMe/iFVA6WrcDvQrqVJaFvkGpDxIcHiderWlnLk5mrBJs9jkCu2A5
-	 F8qyi4KOIzh/KszLZha2c37pXPPzxlzaDwNTYCwabugZ4wZ6745N/6V/2QY0PiTeQWQ7e
-	 Cc0+LxfGe+A486PGiG2xyars3PvmZKLbJHTdmytgOH5EIaxkDtVPzJUvrUHBeUZdxUBbR
-	 tmn7K/bUS2zVph4ZUWJCRXhIYhN5FpqWGE4K8+P36teFf/IrmOpTWLED39e+hq34EiJpW
-	 i9PZ8+N/Ana80dgSLkEi/HfD7h3bwmPPPyjXtlUy2d27m0o1Y9G/WNGSf/ogdOW8dRg==
+	t=1796936972;
+	b=spOB62CKBGYpKxpfg3Y0Cx6fA+EVMvEEG1txjUhOsDM1NdkVfzfHFnGzUFeRca/3KnCg
+	 E+vQRE3cPqT0+HoHKvYHuc386p399HQKiwlVyF4VitXAVHIyHe5eGZyZ1TtTuOzPPmaYZ
+	 QCEYILyGCUxa/cQlhY+58J336KumyYiVdKtXp/wrRczQodUGJD2yOYmOiAL8vVw9ofuoA
+	 EPBtFjVVJX2JH+760KHjipWQz1hmFGDXxV/tp0oX8d1TBybcL4oAPgiu8UCyoR0TG40ws
+	 9RE1zI8yZNwjygyyiIwJMGS+/pgeXwTlHEJ5ozkARhX6pCz79SQwlSiV0Bkn1oM1scA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796936759;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=0qmJa48tONg7spHYds2szp5SPmOVlrQPYx2i/o+QcEk=;
-	b=typ/b00jhh+oBWXY2g7w7Sb+8NHAHJr47PQnk7G3kv0MEze/zdXgmyDJxi6PXr8JfMSz
-	 EzI27VvGz6Nyp9piI1e6IpZaNHvjHyUW1gnHDUyH5DmoND+DVpBqpmNCkfBgPAiRGGqQO
-	 zIqsCWr9hRGOvW1ZRJJb11h7McMxqv7VT3DgX8I0AHOCIOUG152e1CQ+puqgt9tLyNL5p
-	 bhRP1q3IvzHHGC5ubtKOdBnmIPuu9tzDGwR38lOsljmMkePqv0hffRGvtLCocGVX1ZWIT
-	 uNZYpClGineqqt0J2ONU4JSO3SP4j6VFXKGYmNktpjQh1tEPqK8Oq2BoVTMgrici/RA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796936972;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=F2Kh/s5W36XndOg7MGJIX0+euFplpA1LKV7DpAz0HOw=;
+	b=cMdqVWNHSim9WgBBwLvQhvD9GX/Xm73K3T9XNFp85MOn3fGBEh3I1mOaZ0KdWN71QqbA
+	 8yI8fyWRzNptzqLJIklitJnVLEk2Aq7peXDOErda7KmmLD20F2LCH6TEt2h/VXYv9LcMd
+	 LB5Gfvro8MMf0wKh8D2f5XTmLJ0PYNkUVRzEixR/LsDI4W9MdzR+84WXvickqZMmKRocF
+	 hVkSNSUMX0uU0sNGdM0mPxrAvYtKgrb53pxqRCUFq4VpAYiVADnb14rjTaP/2cMndtRv9
+	 A90GvUKVQrO2FQbMKYagw04abucVd46FRNw1iM1MPboZR/GDmxQo/oNtrSuyfoCHsrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SgQXKYXy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QV4rUjkQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADAF1606A69E
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 21:05:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70A6F606A336
+	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 21:09:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SgQXKYXy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 493841F00A07
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 21:05:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QV4rUjkQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DBCF1F00A06
+	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 21:09:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796936759;
-	bh=0qmJa48tONg7spHYds2szp5SPmOVlrQPYx2i/o+QcEk=;
+	s=k20260515; t=1796936972;
+	bh=F2Kh/s5W36XndOg7MGJIX0+euFplpA1LKV7DpAz0HOw=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=SgQXKYXy3Clge+D/0eHZ6kI6SF+ZW4PYxWMtnZBZzyqhx+1vf3enY8iC4stXd35ZZ
-	 zaMgUj8phaanS/dl9+7LyrsFz9Y2UnjgPM2LGdq50c2Vr0nEeYwrAOHaEiotH9niMz
-	 0TeVpmHKXvQWm7+ypjxhK/hj22aTnwf7EsUp8KxUQA46qva57bfAjuRiCeEbA03zSl
-	 oEwZlf5TJIh/1n70FKyvkedR70ZxToaYhj0XrD8fzoANn3ETa+Y2YbP5jNVLDjv3K+
-	 3q+Ey1Hj70+gRQtyhNe1qTjxSSIgmT5fGmKI+EsJZ0q3/tG95ieT0I/JO1JrSrmgJZ
-	 AO7kiFOp9comQ==
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3aff86b9d91so2707231fa.2
-        for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 13:05:59 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFAleba5BTV2vdS+3gQ4A+/qmBvySH9tITiv1I6DiuZEuqZ7nyUeZZLhRrufj8CW7AUipGZ2NC2cw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMBkgziBL5GJrV12Kqal7IIgbVfDCdOIsXKRCgsjBTGZmLCFk8
-	Tii0rZwghDkLZPqoq+hmsMBPG1QoZIGHfS+tLNVw71VyXuGyK4IVs9hTZMFH+J3oBm5dGvX839g
-	Kw9YvWG/KRnC5OL1uGTsSfKcb8aEckvc=
-X-Received: by 2002:a05:6512:3a87:b0:5bf:b7d8:dc0c with SMTP id
- 2adb3069b0e04-5c50556a003mr96581e87.56.1796936757712; Thu, 10 Dec 2026
- 13:05:57 -0800 (PST)
+	b=QV4rUjkQZRWbMuiB3lhxZLBv5l40FFEG2oZPa6aiMYj7dgxGPV9m2f2nQuVhu5Ykc
+	 Yo1jOQOSGZXfYnaNIyS9jaPO2K7aBQBxjCg86Tw+LSqfzllA9CdpQ6zVHF2TFnkB7E
+	 5gxoYq2VRJVpXstBqxjuRn37Mlzbq1jw7YFLRrRsdD7i6ZEtptdSX60eA0CEKq87px
+	 a2uvG3Wp5wjrSidKPTClEZLJUnAssktD6aCkOzXmb19wGtrOQSoeVSZiUJZwmO3AmB
+	 30Ar+2Zsp29zYP7dqYEIRvXH4WwwbnUVEDiCAeTLzIWqhul7SWKiaV5+487QEfgsFL
+	 hQw96hjcSvOPw==
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5bfbc67991cso116366e87.0
+        for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 13:09:32 -0800 (PST)
+X-Gm-Message-State: AB4q+uEMrvTPEdXIi8GupLTxbYtB/cABELAt9XlGSvcC8WUz5DYxoNYV
+	D8rIKoNtVacBHeHCiJ2Xdq6cFlOyiYbKKoauEzo184dezXYKhh6wk+AiVli2u5f5xR283lcinLo
+	Zne+njsuH3MmfrEKb1y5iE0sbZ0V9tc4=
+X-Received: by 2002:a05:6512:3e08:b0:5bf:cf80:dfd8 with SMTP id
+ 2adb3069b0e04-5c505524f39mr113622e87.23.1796936970750; Thu, 10 Dec 2026
+ 13:09:30 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,161 +58,44 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <9b41acfd-7e41-4327-b7b3-62c9db484feb@gmail.com>
-In-Reply-To: <9b41acfd-7e41-4327-b7b3-62c9db484feb@gmail.com>
+References: <20261208061140.48723-1-zhongqiu.han@oss.qualcomm.com> <axejqgU72nVuYqCi@vireshk-B250M-D3H>
+In-Reply-To: <axejqgU72nVuYqCi@vireshk-B250M-D3H>
 From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Thu, 10 Dec 2026 22:05:45 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0jhBH2cS67BKZOAxwREFpsEud1GZwYwXM-81GgHcSjYpQ@mail.gmail.com>
-X-Gm-Features: Aa3M54q5eE_GgEl4g_fNcX4tGOgma2tSiijM85hgx4yQUdhiDZMj4D16eCr-kCc
-Message-ID: <CAJZ5v0jhBH2cS67BKZOAxwREFpsEud1GZwYwXM-81GgHcSjYpQ@mail.gmail.com>
-Subject: Re: [GIT PULL] devfreq next for 7.5
-To: chanwoo@kernel.org
-Cc: rafael@kernel.org, 
-	"open list:MEMORY FREQUENCY SCALING DRIVERS FOR NVIDIA TEGRA" <linux-pm@vger.kernel.org>, open list <linux-kernel@vger.kernel.org>, 
-	Chanwoo Choi <cw00.choi@samsung.com>, Kyungmin Park <kyungmin.park@samsung.com>
+Date: Thu, 10 Dec 2026 22:09:15 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0gWrHQqhLym=obie5gXOv3b_QRhFR+aQp5xAAUdW2-LGQ@mail.gmail.com>
+X-Gm-Features: Aa3M54pCgicrgCVxnIcyMC7L6y9bfAXLGcOzlXjdqYP3bWIxV3s3T0eEO4VXznw
+Message-ID: <CAJZ5v0gWrHQqhLym=obie5gXOv3b_QRhFR+aQp5xAAUdW2-LGQ@mail.gmail.com>
+Subject: Re: [PATCH] MAINTAINERS: Add myself as cpufreq reviewer
+To: Viresh Kumar <viresh.kumar@linaro.org>, Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Chanwoo,
+On Tue, Dec 8, 2026 at 7:29=E2=80=AFAM Viresh Kumar <viresh.kumar@linaro.or=
+g> wrote:
+>
+> On 08-12-26, 14:11, Zhongqiu Han wrote:
+> > I've been actively reviewing cpufreq changes across the core, governors
+> > and drivers, and will continue to do so.
+> >
+> > Signed-off-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+> > ---
+> >  MAINTAINERS | 1 +
+> >  1 file changed, 1 insertion(+)
+> >
+> > diff --git a/MAINTAINERS b/MAINTAINERS
+> > index 0b3804f6b3a5..b9f86c425593 100644
+> > --- a/MAINTAINERS
+> > +++ b/MAINTAINERS
+> > @@ -7085,6 +7085,7 @@ F:      drivers/cpufreq/virtual-cpufreq.c
+> >  CPU FREQUENCY SCALING FRAMEWORK
+> >  M:   "Rafael J. Wysocki" <rafael@kernel.org>
+> >  M:   Viresh Kumar <viresh.kumar@linaro.org>
+> > +R:   Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+> >  L:   linux-pm@vger.kernel.org
+> >  S:   Maintained
+> >  B:   https://bugzilla.kernel.org
+>
+> Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
 
-On Thu, Dec 10, 2026 at 1:43=E2=80=AFPM Chanwoo Choi <cwchoi00@gmail.com> w=
-rote:
->
-> Dear Rafael,
->
-> This is devfreq-next pull request. I add detailed description of
-> this pull request on the following tag. Please pull devfreq with
-> following updates.
-
-Pulled and added to linux-pm.git/linux-next.
-
-Thanks!
-
-
-> The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63=
-fb:
->
->   Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
->
-> are available in the Git repository at:
->
->   git://git.kernel.org/pub/scm/linux/kernel/git/chanwoo/linux.git tags/de=
-vfreq-next-for-7.5
->
-> for you to fetch changes up to e7c25197980f6edcf38a8167996eb4626a0a5c0d:
->
->   PM / devfreq: Add more details to the get_cur_freq() comment (2026-11-2=
-7 16:57:22 +0900)
->
->
-> ----------------------------------------------------------------
-> Update devfreq next for v7.5
->
-> Detailed description for this pull request:
-> - Fix governor handling when the device has no current governor on devfre=
-q.c
->  : Fix NULL pointer dereference in devfreq_add_governor() when a governor
->    is registered again after the governor used by a device was removed
->  : Fix available_governors_show() and governor_store() which returned
->    -EINVAL when the device has no current governor
->  : Return -ENOENT instead of -EINVAL on governor_show() when no governor
->    is set
->
-> - Fix frequency handling on devfreq.c
->  : Keep the frequency from before the suspend transition as resume_freq
->    so that the device resumes at the frequency from before suspend
->  : Fall back to previous_freq when ->get_cur_freq() fails on
->    devfreq_set_target() so that an uninitialized value isn't passed
->    to the transition notifiers
->  : Add more details (unit, return value and @freq_table) to the comment
->    of ->get_cur_freq() on devfreq.h
->
-> - Fix memory leak in userspace_init() when sysfs_create_group() fails
->   on governor_userspace.c
->
-> - Use trace_call__##name() at guarded tracepoint call site on devfreq.c
->
-> - Add RK3576 support and fix issues on rockchip-dfi devfreq-event driver
->  : Add RK3576 support which uses the newer DDRMON controller (v0x40)
->  : Move the variant constants and register offsets to per-variant
->    const structs and prepare support for v4 DDRMON
->  : Use bulk clock APIs and make RK3588 use its per-channel pclks
->    with keeping the old device trees working
->  : Fix missing clk_disable_unprepare() on error path, drop the incorrect
->    double shift of LP5 bank mode and initialize dmc_count structs
->  : Add PERF_PMU_CAP_NO_INTERRUPT capability to the perf pmu
->
-> - Update rockchip,dfi dt-binding document
->  : Add rk3576 compatible and add the per-channel clocks to rk3588
->
-> - Clean up devfreq drivers
->  : Convert rk3399_dmc.c and sun8i-a33-mbus.c to DEFINE_SIMPLE_DEV_PM_OPS(=
-)
->  : Use %pe to print error pointers on imx-bus.c and imx8m-ddrc.c
->  : Remove redundant dev_err() after devm_request_threaded_irq()
->    on tegra30-devfreq.c
->
-> ----------------------------------------------------------------
-> Anas Iqbal (1):
->       PM / devfreq: event: rockchip-dfi: Fix missing clk_disable_unprepar=
-e() on error
->
-> Arun Iyengar (1):
->       PM / devfreq: Resume at the frequency from before suspend
->
-> Bean Huo (2):
->       PM / devfreq: Fall back to previous_freq when get_cur_freq() fails
->       PM / devfreq: Add more details to the get_cur_freq() comment
->
-> Malaya Kumar Rout (1):
->       PM / devfreq: userspace: Fix memory leak in userspace_init()
->
-> Nicolas Frattaroli (6):
->       dt-bindings: devfreq: event: rockchip,dfi: add clocks to rk3588
->       dt-bindings: devfreq: event: rockchip,dfi: add rk3576
->       PM / devfreq: rockchip-dfi: move to per-variant const structs
->       PM / devfreq: rockchip-dfi: add NO_INTERRUPT perf capability
->       PM / devfreq: rockchip-dfi: use bulk clock APIs
->       PM / devfreq: rockchip-dfi: make RK3588 use its clocks
->
-> Pan Chuang (1):
->       PM / devfreq: tegra30: Remove redundant dev_err()
->
-> Sebastian Reichel (5):
->       PM / devfreq: rockchip-dfi: drop incorrect shift of LP5 bank mode
->       PM / devfreq: rockchip-dfi: initialize dmc_count structs
->       PM / devfreq: rockchip-dfi: move register offsets to variant struct
->       PM / devfreq: rockchip-dfi: prepare support for v4 DDRMON
->       PM / devfreq: rockchip-dfi: add RK3576 support
->
-> Sumeet Pawnikar (1):
->       PM / devfreq: Use %pe to print error pointers symbolically
->
-> Triet Hoang (1):
->       PM / devfreq: Convert to DEFINE_SIMPLE_DEV_PM_OPS()
->
-> Vineeth Pillai (1):
->       PM / devfreq: Use trace_call__##name() at guarded tracepoint call s=
-ites
->
-> Yaxiong Tian (4):
->       PM / devfreq: Fix possible null pointer issue in devfreq_add_govern=
-or()
->       PM / devfreq: Fix available_governors_show() when no governor is se=
-t
->       PM / devfreq: Optimize error return value of governor_show()
->       PM / devfreq: Fix governor_store() failing when device has no curre=
-nt governor
->
->  .../bindings/devfreq/event/rockchip,dfi.yaml       |  89 +++++-
->  drivers/devfreq/devfreq.c                          |  68 ++---
->  drivers/devfreq/event/rockchip-dfi.c               | 299 +++++++++++++++=
-------
->  drivers/devfreq/governor_userspace.c               |  13 +-
->  drivers/devfreq/imx-bus.c                          |   4 +-
->  drivers/devfreq/imx8m-ddrc.c                       |   3 +-
->  drivers/devfreq/rk3399_dmc.c                       |   8 +-
->  drivers/devfreq/sun8i-a33-mbus.c                   |   8 +-
->  drivers/devfreq/tegra30-devfreq.c                  |   4 +-
->  include/linux/devfreq.h                            |   7 +-
->  10 files changed, 338 insertions(+), 165 deletions(-)
+Applied as 7.5 material, thanks!
