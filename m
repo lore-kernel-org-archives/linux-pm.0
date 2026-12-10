@@ -1,112 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933061;
-	b=48280pXdq2mb0mWnQiYgA3Mx3kiWq3vz7yP21Wtj/nn510N9GfrjHcvWkw46paABEJkx
-	 lHl5pRQy0uvHno7BCs/VzhcpsBikf5eRSWjq3BsepSJAF4MGXvlr5OAqmpp8hgXrIsV9L
-	 IyAeI5PxiQdO39vYJsR8fl5QS4LYzyd0aY5PHrve8FX6v+JlFtDUmsmivYnVStOhJiRYh
-	 5jlJYbVnsUn8nYfwPHztVAMhN28HONpgMAnz5P23Y+94xzgrbzmgl98/ppKbMpQ4mmnui
-	 oyfGbEarcrMqNVKXFuDBEj5j7xL2MoCbC0JFJW+STC7UuvSPnNBBkudn1RlDfjv7BLw==
+	t=1796936759;
+	b=F3iwesKGVr50iQRNMe/iFVA6WrcDvQrqVJaFvkGpDxIcHiderWlnLk5mrBJs9jkCu2A5
+	 F8qyi4KOIzh/KszLZha2c37pXPPzxlzaDwNTYCwabugZ4wZ6745N/6V/2QY0PiTeQWQ7e
+	 Cc0+LxfGe+A486PGiG2xyars3PvmZKLbJHTdmytgOH5EIaxkDtVPzJUvrUHBeUZdxUBbR
+	 tmn7K/bUS2zVph4ZUWJCRXhIYhN5FpqWGE4K8+P36teFf/IrmOpTWLED39e+hq34EiJpW
+	 i9PZ8+N/Ana80dgSLkEi/HfD7h3bwmPPPyjXtlUy2d27m0o1Y9G/WNGSf/ogdOW8dRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933061;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=uEvIyZeaG2ozLSUAkBhrmQtX4Tw/VTfhYGz3FJyHh3w=;
-	b=Ys8gYt8pxJ2OL6rR1Pd1eaoeo5qE0/EW48+ZyBK7FF/llKv3GrW4kGsMwMs8ESGFDFuy
-	 T5LDRqz0gR4P5+rhPp48XrkvpK06/VROgwQ/AkcuuKMTnOCtPZq4CdFdsYCA+5tsaNiT+
-	 PRLhzQNQqEF2OxK1S4YrWc4kakPzPTK11dekv+fK2opicHli+W3TH6M1ur58xrY7nLC8I
-	 pVS/hr1PXv3LJex9ioGIPr9dwe5e2cggRM8v881sOyyXJheXdUqTFC+7wJ8PUR9/UNZ48
-	 406+O1vYLHFklCs0SCSCOWvgt3pbVY1U6r0gkcugzVH1nsHJYbvWDoqBHp443e0pcJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796936759;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=0qmJa48tONg7spHYds2szp5SPmOVlrQPYx2i/o+QcEk=;
+	b=typ/b00jhh+oBWXY2g7w7Sb+8NHAHJr47PQnk7G3kv0MEze/zdXgmyDJxi6PXr8JfMSz
+	 EzI27VvGz6Nyp9piI1e6IpZaNHvjHyUW1gnHDUyH5DmoND+DVpBqpmNCkfBgPAiRGGqQO
+	 zIqsCWr9hRGOvW1ZRJJb11h7McMxqv7VT3DgX8I0AHOCIOUG152e1CQ+puqgt9tLyNL5p
+	 bhRP1q3IvzHHGC5ubtKOdBnmIPuu9tzDGwR38lOsljmMkePqv0hffRGvtLCocGVX1ZWIT
+	 uNZYpClGineqqt0J2ONU4JSO3SP4j6VFXKGYmNktpjQh1tEPqK8Oq2BoVTMgrici/RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YOb5ffQ9;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ReY7QMMx;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SgQXKYXy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9A95606A6A1
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 20:04:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9A95606A6A1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADAF1606A69E
+	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 21:05:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YOb5ffQ9;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ReY7QMMx
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAEvf231930853
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 20:04:13 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	uEvIyZeaG2ozLSUAkBhrmQtX4Tw/VTfhYGz3FJyHh3w=; b=YOb5ffQ9iur49UJV
-	dFFd0MT4waU6773fl6QQRT5vpZfiCp45p7tx6csJHINu632zDA024HDfkKbPPj8g
-	4eJaLJ028xJcxeIHaj9obzgniw5dM6CKY4KX/KSYLwbQjT577UonrUEwm3PC7mwF
-	UnaO4WvSZOlLkKZSPc6evOECECmEkWZ+zAkaQ7hRaWncomR5K5+MnY4dgDCtFrMk
-	JB3kW9nCbP1Rrl5d1qs9cLplfV0WbZfoYe+mcKo/+BMreFF3+cvVBMGVaJH6D/xx
-	NWCK8h1loGie2lsi7qcwwfqfNvlbnK+sQG5fik0Gqo10Y1RT1obplrsAyLOtUSzv
-	UXWPnA==
-Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com [209.85.221.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfxa39rac-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 20:04:12 +0000 (GMT)
-Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5f02305c383so58567e0c.2
-        for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 12:04:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796933052; x=1797537852; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uEvIyZeaG2ozLSUAkBhrmQtX4Tw/VTfhYGz3FJyHh3w=;
-        b=ReY7QMMxd0I7CyPXVQ1cXyNX4NlcLMMBpoOvbq2gbOjSoVJEPXa5n/WSY+ys1mJMsA
-         fwvrKPQoqKIiCkcN3CjTWLqkRw6i1ieDuKUrYjMTkBfTugnbySEOZKJUVrcUyuouB4zb
-         AOMGdmLP9ob2DIQM27gtGLAtcpP9bcIemxkGvN3U+YVwRYBcWUv1642OYOYCvFnHiEHL
-         JwcjPE9SMXHwBJr4ooNY2vMletJ1s6wBcncqsmFE60CKTc7wA8sgriWPYtVf7HVS2xt3
-         8J6dcWnUxVSrk1o951yjD2+bLqDPPcEQw8wYkVbo/WQyJd5fu/0DTlQV9krI5iR5GYGz
-         oi5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796933052; x=1797537852;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uEvIyZeaG2ozLSUAkBhrmQtX4Tw/VTfhYGz3FJyHh3w=;
-        b=sKA640bS0ryQnhJxTb1YNoY9XwYmm+Ywd6BbOZJVCUi6Zl8CVBbo5jy82ouctvLWSw
-         tHCj0qUpyNMm24fkF16cUB+tiubvU8++fLMk0hkEoyhH7FYRXVHJKnMin3AuWkhgrDWX
-         svmmm3xFg2gmV2oriDZBjglyBZeksnPtzRBjkK8JtJDasrHwXZbz/pbcrTGQkeOvd7uF
-         t9DmbV0BS34nAPuRnxBNSYbo92b5mvTuBU8F/ZRbmq0PW4FT7/7C0yyVMbxV0wwu2TGt
-         qsJeC4G56nXtM/kHxxmFHyu9v6czAH3z8a0HDFaBJHDedjVb7GL02qBTh/LHw6HV8nbK
-         8ytA==
-X-Forwarded-Encrypted: i=1; AL+hErFe+RjA67/3nau3bglDLhkLoHb/GTz2Gl+icnETD43B5KL/aSC9xkRHl2jYdKkZWu58WgKHLI9olQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF0t5oX/Q44wsKT19uF//4sAcPLUQuL+Qv/x9mjWevXTYE0fDgp
-	gd8VkVOChagjwlIWvCAR4K0f0XdPSJbV1B+KNSgioBQNTzfbIump/mifTJk+vyxm1H1/+LF6g8d
-	YQeFxmmGyGekaCTink6W5AmFM2zHz7KsfdTNxA4/e18piADJbgJsIgKUPJWQ+ZQ==
-X-Gm-Gg: AZFdTZcs4jzE32mVrQRaKpBNA34YXAFqRgrGX7xd+b0i/FVeLJZrUSbH1Tn2iQObAjF
-	vKNM4gSyIxwz1NAZ1OupYBTURXAToS/jL0i2yZqqegWLpKJpY+8teTBGnfHkxPtnG3qSRFWlOjT
-	vRDT4PVsZG0KBSuYhqOxrGeWaDlYu/l/DJJWZzG/NNo6MHyDb3FmJL08XWrhki4kSIxJs8PzDQ/
-	wIMnOga8kqVRQAVpWnM1j8jzviqjell8QrmFvkQMMLDGYZNrrSQfY4/+1aYVVEjXuVaz5/0PEXH
-	WfypGUGzHuWDlYbT0H+guvPJt4OgPJgjWNVUq+9AyVTB0O1oRGhVEwSrxguSOkSl5wvckwe3d9O
-	DX74mjCY22HUbyAryhzQylsOlEeFcCAuBnazQNXWO2J4jJCpuQ8Zu+EDjdR+i9t/nmCSzaPXCE7
-	VL3Ajc
-X-Received: by 2002:a05:6122:1b8d:b0:5f0:4f22:b3d1 with SMTP id 71dfb90a1353d-5f067627e29mr513263e0c.14.1796933051777;
-        Thu, 10 Dec 2026 12:04:11 -0800 (PST)
-X-Received: by 2002:a05:6122:1b8d:b0:5f0:4f22:b3d1 with SMTP id 71dfb90a1353d-5f067627e29mr513216e0c.14.1796933051271;
-        Thu, 10 Dec 2026 12:04:11 -0800 (PST)
-Received: from [192.168.1.73] ([92.247.57.178])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b33eesm493947f8f.9.2026.12.10.12.04.08
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 12:04:10 -0800 (PST)
-Message-ID: <1037dcaf-7882-4cb5-b657-74b78b60506e@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 22:04:08 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SgQXKYXy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 493841F00A07
+	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 21:05:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796936759;
+	bh=0qmJa48tONg7spHYds2szp5SPmOVlrQPYx2i/o+QcEk=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=SgQXKYXy3Clge+D/0eHZ6kI6SF+ZW4PYxWMtnZBZzyqhx+1vf3enY8iC4stXd35ZZ
+	 zaMgUj8phaanS/dl9+7LyrsFz9Y2UnjgPM2LGdq50c2Vr0nEeYwrAOHaEiotH9niMz
+	 0TeVpmHKXvQWm7+ypjxhK/hj22aTnwf7EsUp8KxUQA46qva57bfAjuRiCeEbA03zSl
+	 oEwZlf5TJIh/1n70FKyvkedR70ZxToaYhj0XrD8fzoANn3ETa+Y2YbP5jNVLDjv3K+
+	 3q+Ey1Hj70+gRQtyhNe1qTjxSSIgmT5fGmKI+EsJZ0q3/tG95ieT0I/JO1JrSrmgJZ
+	 AO7kiFOp9comQ==
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3aff86b9d91so2707231fa.2
+        for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 13:05:59 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFAleba5BTV2vdS+3gQ4A+/qmBvySH9tITiv1I6DiuZEuqZ7nyUeZZLhRrufj8CW7AUipGZ2NC2cw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHMBkgziBL5GJrV12Kqal7IIgbVfDCdOIsXKRCgsjBTGZmLCFk8
+	Tii0rZwghDkLZPqoq+hmsMBPG1QoZIGHfS+tLNVw71VyXuGyK4IVs9hTZMFH+J3oBm5dGvX839g
+	Kw9YvWG/KRnC5OL1uGTsSfKcb8aEckvc=
+X-Received: by 2002:a05:6512:3a87:b0:5bf:b7d8:dc0c with SMTP id
+ 2adb3069b0e04-5c50556a003mr96581e87.56.1796936757712; Thu, 10 Dec 2026
+ 13:05:57 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -116,136 +59,161 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 04/10] media: qcom: cam-icc: add the Titan camera NoC
- driver
-To: Bryan O'Donoghue <bod@kernel.org>, Georgi Djakov <djakov@kernel.org>,
-        linux-pm@vger.kernel.org, linux-media@vger.kernel.org
-Cc: mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
-        abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
-        conor+dt@kernel.org, loic.poulain@oss.qualcomm.com,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Prashant Shrotriya <pshrotri@qti.qualcomm.com>,
-        Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
-        Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
-References: <20261204075339.4077387-1-atanas.filipov@oss.qualcomm.com>
- <20261204075339.4077387-5-atanas.filipov@oss.qualcomm.com>
- <bf1acd88-83bf-4c33-aa81-d38ac66285b8@kernel.org>
- <VhaApUrTce8IjChhMNRVhH2euM4RlULBcJDzeapZYpBbqGBMbQ9DNe38EDmmJZsiPXlPv18KtXaF9lCjxCFMtQ==@protonmail.internalid>
- <e91858b1-0282-4165-8f51-b9e9e60ba1a8@oss.qualcomm.com>
- <9769e77a-2d00-424c-a131-b1295dc31f37@kernel.org>
-Content-Language: en-US
-From: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
-In-Reply-To: <9769e77a-2d00-424c-a131-b1295dc31f37@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA3OSBTYWx0ZWRfXw8rjUgV0AhTf
- bPUyyhPmDmx3sNcrt8CebRB6qkqcig8+f/UCv2ujVvXW38mubYRtgCjZmJX253OaIIQpKe5IzEK
- EFw0LMdKEgtINWKtnO6pK6P/pHts5PFsiAM6YfQuf8xBnFifLODzzdCz5XL/UqHzoXCKQE/HWtV
- Z5vqoeIeY4Dpu5+4mfbVFzoRynFP0wxn8xQcC0cjezB2QD9wpW7Ngc249AZikiWWLyJBxgeF5/m
- TXYFihKd7PwEUfPP5iMaP64W7HmmyVigPKVJn0s2+ZAJNMipQ1Hc+NLrdMlZ1RAaFVgkhoFQDbW
- To+OR96fF1/HQ5hTnzfOqYUtKFiYeYjcuk2Xtgq+1+pC8BvEN//dfU1nQGUBW2EP1s6j+2atjkC
- ZzFSKuZ8mjdDjhaVptdDZocbiK0ld2yl0qj0skh7t082pz3ZK0JzlUyaVRuo1kZkj5roxDjywcq
- /YCXpJgPXArxfmI41cQ==
-X-Proofpoint-ORIG-GUID: 1FCTQBcK-0KwPVXZtpc9FoZMHntZ-BSc
-X-Proofpoint-GUID: 1FCTQBcK-0KwPVXZtpc9FoZMHntZ-BSc
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA3OSBTYWx0ZWRfX2zhsvWxB8JD6
- tLRlyYThYrllJ0BmqqLUNI9zQZYQGQJsJ81kJ7kY9z3N62kqCMqOdDous/ROaidFST93Gk2+BFx
- eIgkzQqdcpDmYR5QlgzqA0UsFN9trlU=
-X-Authority-Analysis: v=2.4 cv=XZUcX455 c=1 sm=1 tr=0 ts=6b1b05bc cx=c_pps
- a=1Os3MKEOqt8YzSjcPV0cFA==:117 a=ybD9qRDIDfZaXNPQ7Ca20A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=gNg2H7namlsYTx3cWDQA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=hhpmQAJR8DioWGSBphRh:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 impostorscore=0 spamscore=0
- lowpriorityscore=0 malwarescore=0 phishscore=0 clxscore=1015 bulkscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612100079
+References: <9b41acfd-7e41-4327-b7b3-62c9db484feb@gmail.com>
+In-Reply-To: <9b41acfd-7e41-4327-b7b3-62c9db484feb@gmail.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Thu, 10 Dec 2026 22:05:45 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0jhBH2cS67BKZOAxwREFpsEud1GZwYwXM-81GgHcSjYpQ@mail.gmail.com>
+X-Gm-Features: Aa3M54q5eE_GgEl4g_fNcX4tGOgma2tSiijM85hgx4yQUdhiDZMj4D16eCr-kCc
+Message-ID: <CAJZ5v0jhBH2cS67BKZOAxwREFpsEud1GZwYwXM-81GgHcSjYpQ@mail.gmail.com>
+Subject: Re: [GIT PULL] devfreq next for 7.5
+To: chanwoo@kernel.org
+Cc: rafael@kernel.org, 
+	"open list:MEMORY FREQUENCY SCALING DRIVERS FOR NVIDIA TEGRA" <linux-pm@vger.kernel.org>, open list <linux-kernel@vger.kernel.org>, 
+	Chanwoo Choi <cw00.choi@samsung.com>, Kyungmin Park <kyungmin.park@samsung.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/10/2026 4:08 PM, Bryan O'Donoghue wrote:
-> On 10/12/2026 13:33, Atanas Filipov wrote:
->> On 12/4/2026 2:25 PM, Georgi Djakov wrote:
->>> Hi Atanas,
->>>
->>> On 12/4/26 9:53 AM, Atanas Filipov wrote:
->>>> Add an interconnect provider for the Titan camera NoC. CAMSS blocks
->>>> vote bandwidth on their camera NoC port to DDR and on the camera AHB
->>>> path. The driver sets the camera NoC AXI and AHB clock rates from the
->>>> aggregated votes, and the rail level through an OPP table.
->>>>
->>>> On every runtime resume the driver writes the static QoS settings and
->>>> enables the camera NoC error interrupt.
->>>>
->>>> Signed-off-by: Atanas Filipov<atanas.filipov@oss.qualcomm.com>
->>>> ---
->>>>    drivers/media/platform/qcom/Kconfig           |   1 +
->>>>    drivers/media/platform/qcom/Makefile          |   1 +
->>>>    drivers/media/platform/qcom/cam-icc/Kconfig   |  14 +
->>>>    drivers/media/platform/qcom/cam-icc/Makefile  |   4 +
->>>>    .../platform/qcom/cam-icc/qcom-cam-icc-core.c | 670 +++++++++++++ 
->>>> +++++
->>>>    .../platform/qcom/cam-icc/qcom-cam-icc-core.h | 127 ++++
->>>>    include/media/qcom-cam-icc.h                  |  26 +
->>>>    7 files changed, 843 insertions(+)
->>>>    create mode 100644 drivers/media/platform/qcom/cam-icc/Kconfig
->>>>    create mode 100644 drivers/media/platform/qcom/cam-icc/Makefile
->>>>    create mode 100644 drivers/media/platform/qcom/cam-icc/qcom-cam-icc-
->>>> core.c
->>>>    create mode 100644 drivers/media/platform/qcom/cam-icc/qcom-cam-icc-
->>>> core.h
->>>>    create mode 100644 include/media/qcom-cam-icc.h
->>>>
->>> This is an interconnect provider with bindings under bindings/
->>> interconnect/, but
->>> you put it in drivers/media/platform/qcom/, why? Maybe you should move
->>> it to
->>> drivers/interconnect/qcom/
->>>
->> Agreed. v3 will move the driver to drivers/interconnect/qcom/, with one
->> data file per SoC.
-> 
-> BTW what's the test metric for this driver ? I'll be testing it so I'm 
-> wondering what you're proposing a pass/fail criteria for it.
-> 
-> ---
-> bod
+Hi Chanwoo,
 
-Hi Bryan,
+On Thu, Dec 10, 2026 at 1:43=E2=80=AFPM Chanwoo Choi <cwchoi00@gmail.com> w=
+rote:
+>
+> Dear Rafael,
+>
+> This is devfreq-next pull request. I add detailed description of
+> this pull request on the following tag. Please pull devfreq with
+> following updates.
 
-With this series only, there is no camera client that votes. The driver
-can be tested with the ICC debugfs test client
-(drivers/interconnect/debugfs-client.c, build it with
-INTERCONNECT_ALLOW_WRITE_DEBUGFS defined). The camnoc node must be
-enabled in the board DTS.
+Pulled and added to linux-pm.git/linux-next.
 
-Pass criteria:
-- The driver probes and the camnoc nodes are listed in
-   /sys/kernel/debug/interconnect/interconnect_summary.
-- A vote from camnoc_jpeg_wr to camnoc_sf sets the camnoc_axi clock
-   to the matching OPP rate (clk_summary). A higher vote gives a higher
-   rate, and a zero vote brings it back to the lowest rate.
-- No camnoc error messages in dmesg.
+Thanks!
 
-Example:
-   cd /sys/kernel/debug/interconnect/test_client
-   echo camnoc_jpeg_wr > src_node
-   echo camnoc_sf > dst_node
-   echo 1 > get
-   echo 1000000 > avg_bw
-   echo 1000000 > peak_bw
-   echo 1 > commit
 
-A more solid test needs changes in the CAMSS and JPEG drivers, so that
-they vote on the camnoc paths. These changes are not part of this
-series.
-
-Thanks,
-Atanas
+> The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63=
+fb:
+>
+>   Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
+>
+> are available in the Git repository at:
+>
+>   git://git.kernel.org/pub/scm/linux/kernel/git/chanwoo/linux.git tags/de=
+vfreq-next-for-7.5
+>
+> for you to fetch changes up to e7c25197980f6edcf38a8167996eb4626a0a5c0d:
+>
+>   PM / devfreq: Add more details to the get_cur_freq() comment (2026-11-2=
+7 16:57:22 +0900)
+>
+>
+> ----------------------------------------------------------------
+> Update devfreq next for v7.5
+>
+> Detailed description for this pull request:
+> - Fix governor handling when the device has no current governor on devfre=
+q.c
+>  : Fix NULL pointer dereference in devfreq_add_governor() when a governor
+>    is registered again after the governor used by a device was removed
+>  : Fix available_governors_show() and governor_store() which returned
+>    -EINVAL when the device has no current governor
+>  : Return -ENOENT instead of -EINVAL on governor_show() when no governor
+>    is set
+>
+> - Fix frequency handling on devfreq.c
+>  : Keep the frequency from before the suspend transition as resume_freq
+>    so that the device resumes at the frequency from before suspend
+>  : Fall back to previous_freq when ->get_cur_freq() fails on
+>    devfreq_set_target() so that an uninitialized value isn't passed
+>    to the transition notifiers
+>  : Add more details (unit, return value and @freq_table) to the comment
+>    of ->get_cur_freq() on devfreq.h
+>
+> - Fix memory leak in userspace_init() when sysfs_create_group() fails
+>   on governor_userspace.c
+>
+> - Use trace_call__##name() at guarded tracepoint call site on devfreq.c
+>
+> - Add RK3576 support and fix issues on rockchip-dfi devfreq-event driver
+>  : Add RK3576 support which uses the newer DDRMON controller (v0x40)
+>  : Move the variant constants and register offsets to per-variant
+>    const structs and prepare support for v4 DDRMON
+>  : Use bulk clock APIs and make RK3588 use its per-channel pclks
+>    with keeping the old device trees working
+>  : Fix missing clk_disable_unprepare() on error path, drop the incorrect
+>    double shift of LP5 bank mode and initialize dmc_count structs
+>  : Add PERF_PMU_CAP_NO_INTERRUPT capability to the perf pmu
+>
+> - Update rockchip,dfi dt-binding document
+>  : Add rk3576 compatible and add the per-channel clocks to rk3588
+>
+> - Clean up devfreq drivers
+>  : Convert rk3399_dmc.c and sun8i-a33-mbus.c to DEFINE_SIMPLE_DEV_PM_OPS(=
+)
+>  : Use %pe to print error pointers on imx-bus.c and imx8m-ddrc.c
+>  : Remove redundant dev_err() after devm_request_threaded_irq()
+>    on tegra30-devfreq.c
+>
+> ----------------------------------------------------------------
+> Anas Iqbal (1):
+>       PM / devfreq: event: rockchip-dfi: Fix missing clk_disable_unprepar=
+e() on error
+>
+> Arun Iyengar (1):
+>       PM / devfreq: Resume at the frequency from before suspend
+>
+> Bean Huo (2):
+>       PM / devfreq: Fall back to previous_freq when get_cur_freq() fails
+>       PM / devfreq: Add more details to the get_cur_freq() comment
+>
+> Malaya Kumar Rout (1):
+>       PM / devfreq: userspace: Fix memory leak in userspace_init()
+>
+> Nicolas Frattaroli (6):
+>       dt-bindings: devfreq: event: rockchip,dfi: add clocks to rk3588
+>       dt-bindings: devfreq: event: rockchip,dfi: add rk3576
+>       PM / devfreq: rockchip-dfi: move to per-variant const structs
+>       PM / devfreq: rockchip-dfi: add NO_INTERRUPT perf capability
+>       PM / devfreq: rockchip-dfi: use bulk clock APIs
+>       PM / devfreq: rockchip-dfi: make RK3588 use its clocks
+>
+> Pan Chuang (1):
+>       PM / devfreq: tegra30: Remove redundant dev_err()
+>
+> Sebastian Reichel (5):
+>       PM / devfreq: rockchip-dfi: drop incorrect shift of LP5 bank mode
+>       PM / devfreq: rockchip-dfi: initialize dmc_count structs
+>       PM / devfreq: rockchip-dfi: move register offsets to variant struct
+>       PM / devfreq: rockchip-dfi: prepare support for v4 DDRMON
+>       PM / devfreq: rockchip-dfi: add RK3576 support
+>
+> Sumeet Pawnikar (1):
+>       PM / devfreq: Use %pe to print error pointers symbolically
+>
+> Triet Hoang (1):
+>       PM / devfreq: Convert to DEFINE_SIMPLE_DEV_PM_OPS()
+>
+> Vineeth Pillai (1):
+>       PM / devfreq: Use trace_call__##name() at guarded tracepoint call s=
+ites
+>
+> Yaxiong Tian (4):
+>       PM / devfreq: Fix possible null pointer issue in devfreq_add_govern=
+or()
+>       PM / devfreq: Fix available_governors_show() when no governor is se=
+t
+>       PM / devfreq: Optimize error return value of governor_show()
+>       PM / devfreq: Fix governor_store() failing when device has no curre=
+nt governor
+>
+>  .../bindings/devfreq/event/rockchip,dfi.yaml       |  89 +++++-
+>  drivers/devfreq/devfreq.c                          |  68 ++---
+>  drivers/devfreq/event/rockchip-dfi.c               | 299 +++++++++++++++=
+------
+>  drivers/devfreq/governor_userspace.c               |  13 +-
+>  drivers/devfreq/imx-bus.c                          |   4 +-
+>  drivers/devfreq/imx8m-ddrc.c                       |   3 +-
+>  drivers/devfreq/rk3399_dmc.c                       |   8 +-
+>  drivers/devfreq/sun8i-a33-mbus.c                   |   8 +-
+>  drivers/devfreq/tegra30-devfreq.c                  |   4 +-
+>  include/linux/devfreq.h                            |   7 +-
+>  10 files changed, 338 insertions(+), 165 deletions(-)
