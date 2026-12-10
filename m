@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918481;
-	b=jIFnRLzeeO+Ao2G8xNW9me3h9XtS4Q/CdwLee4rJ9bov3/Ij6004rcueKpmJktmq+nj9
-	 LbgtSkVkb4/1LmFP3lDqB9JgqGEl/j+bOnK8+47R8Vh8ENPMueiQDcI5Ord0twcDfzR70
-	 CYF8R0ILWXdl67PqZ7ntyN8CaoIWtUHiNaB2/kq/1hr/V0YKHIuFJiNMjlM4dGePL4Wt+
-	 J1naCkJVaKt0L9MlNFoj6EWs2Sff0NbhbIFKwvB2JK8T+V32CXXHyRlICJ6YPvHdpA77A
-	 zaKBWM8roGd22RcsXxfTa+ZwdQB/Bl8kV+7A8LpbidyXX/wGRsgV9X3hGfWUPCwii5Q==
+	t=1796918477;
+	b=fpSI3itC2qiCxJeUbXnLbDJxGEiHKR1enTtR8zOGlfCewC/Axr7blYmFYuhBLTyFebJ8
+	 bEoIXxJKIETHrQ5lATqyhWLhUXIoJwI/QxqwTcPcvKScYr8hkjmdy8Swo0bOTE/NjJw8e
+	 6tR8YYVkV1y1RB6mF5mfYgu1lFzLEAKNMz+QixxRU/zWOkPM2/8fH8mA0c/MCpd66wtP8
+	 49eL0OpINrsi68x3CxdCSgJXMzSL0XbD+Sgj39hRiAxrTN0OtR5c14NqNydc4EaXgaTxD
+	 4+M49jF5/I2emS2RIeVo+rlOf11P32EOiIAT0/zrwdKbiyAztRwDSdItWXDWkRSTZfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918481;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918477;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=trUCJCz0LZkoo/rhG8zzER4GWiftFnHhG8xow3tZiME=;
-	b=48OHPtW+rTriTPcxhmbzMItHwQMilmOJ+6AgtiPzaC85u0x725vk0P6x5HSzCbe7CEX/
-	 Hm1tMdIZRAheFfZX0t9z3UCGycf+qJegFwqjkFkdTKoSFvb61l6zgvDGd4xLpGHhZzwBg
-	 5BJw6kPsb/SKo9eeHE+cOuikMXXd2KzLTgecRYjM4tHfHHeo1XbWbUc549lx2L1qtuUke
-	 qzbuLbU2vWiXlqXPRfD2KyRtKUEZ6fS8bjvagjyPbjghD8rypPjGxJcurvbDmC0Citu2f
-	 +Sh1SAPTq3irjkoq8oXRXAAex+NTTdxBfZW28XtHCV1RJDSlqshqFGPEQ90QKIImNuA==
+	bh=oTsm3Z+YTbRN5cjDXWNgp4X59R8GhtocFlibslt8pz4=;
+	b=bxogH4r+hOf++Azk3DYtMfxV438WjbCUnwWRy+Qhca/HwAKWAqbiaGZiQjQ9WPw50fZ7
+	 teKHYROwWB9pJLlhLpI/Q+ccmP2XQrADRN83G5LpX06AWF6i6rwty+qyt6xPrgwjVgM0m
+	 ISBtuAQIIQ6bUtV1YDcicpHu38WI+7+HG7VUlI/kVct0UOE9T+z3/QZ1M0alXeF83rl6Y
+	 6LHGgHCQPjJssFzT9ER2DADshhayDY+AjrLbDm59+wAv6Vt7CbLEJLHx4XYBOrH7SULIa
+	 cvSGWgNvf85/rFJz84f8LTFOHYEwr1LgiZrnL67Sz3zZ5ouLYh3n+uvzk9P3r2goc9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=jOol3rQM;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=3hVnMSPj;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=cCAqsfI9;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=uBRSE1ut;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9324606A31D
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 16:01:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9324606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A69606A335;
+	Thu, 10 Dec 2026 16:01:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69A69606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=jOol3rQM;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=3hVnMSPj
-Date: Thu, 10 Dec 2026 16:01:17 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=cCAqsfI9;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=uBRSE1ut
+Date: Thu, 10 Dec 2026 16:01:14 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796918479;
+	s=2020; t=1796918476;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=trUCJCz0LZkoo/rhG8zzER4GWiftFnHhG8xow3tZiME=;
-	b=jOol3rQMusNRZBefjVlJAXIPFb4zHBXSOSP5Q/AIgTXsO7SUrtNUISIUqydghtpJM8mu4b
-	aFLCnXpgvGkzPhmo0hYL9aEa80az6eiGw98J0NK1cCzyi6cYFeLi57Gq8HMhmiNoHNA/4m
-	Z8Xvd37A6t9cfjUoZuTK5kJqUvl3Mk6yMahhwas3pcrTRs+fLi8QGxGRodyhLKyYpP1yaY
-	ZbgZUUrUfqnHaS3IFMlMeIgM9DaMj7fLn8jmdMavJmabQ5+I87QZPulpaQkPb+rOFalJQI
-	MQhw/8LFk11TPqZAM9bZKoZvf2rEkfpFV6kd6kCJ79ySeqDRSUbZx6ntCQ6TOw==
+	bh=oTsm3Z+YTbRN5cjDXWNgp4X59R8GhtocFlibslt8pz4=;
+	b=cCAqsfI9gWC8X7J775MmRMAE4CeuuO3ZXrcCeVdPq2T6wMkfEE6GB/l9GWPcNJeagB9PD7
+	ZnSlTesL8ECKn8tWPuA1X91jIsj+c+CXYV2KycvnqdqfJQ3z8l1gLYt5WOlbiHWJDs0XzC
+	ey2lPxzkrm+ktmhLp+Fs06KEAllPmo7INrWF7TUcXSal2ZaQzRjMmESrzo7O10Eas8ErBU
+	WJAhJ0+HNZN0iNrpavsqQQ1fofA0sfxGcQf9Gsv27Iq1Xll5AUb4Z31lmqDBskRijNcKpd
+	zv4ZCL7l3G+Wg5DH4P1YwFSdMGQMF6B/6oaCjDVgftpyAQJGluUMDFo8PV+3fg==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796918479;
+	s=2020e; t=1796918476;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=trUCJCz0LZkoo/rhG8zzER4GWiftFnHhG8xow3tZiME=;
-	b=3hVnMSPjss9/EEzmSnR5RDUUK841BwxQAU6vBt1w4lkvpbpOozrGNmAlEbP+448y6feLKL
-	lSv0UnQQ7WQIdZDw==
-From: "thermal-bot for Nhat-Trieu Huynh-Pham" <tip-bot2@linutronix.de>
+	bh=oTsm3Z+YTbRN5cjDXWNgp4X59R8GhtocFlibslt8pz4=;
+	b=uBRSE1utwlkJzM9aIdF+DAlwuiODDLLjfVas51+zKbP0qdyfWf9f92CDE3uYWIhwxW2vNd
+	Y7XFd1rferKqSYBQ==
+From: "thermal-bot for Wondertan" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-pm@vger.kernel.org
 To: linux-pm@vger.kernel.org
-Subject: [thermal: thermal/linux-next] PM: hibernate: exclude unusable free
- pages from image preallocation
-Cc: "Nhat-Trieu Huynh-Pham" <trieu2.huynh@lge.com>,
+Subject: [thermal: thermal/linux-next] cpuidle: Do not reinstall the idle
+ handler while paused
+Cc: stable@vger.kernel.org, Wondertan <hlibwondertan@gmail.com>,
  "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, daniel.lezcano@kernel.org
-In-Reply-To: <20261116084201.30092-1-trieu2.huynh@lge.com>
-References: <20261116084201.30092-1-trieu2.huynh@lge.com>
+In-Reply-To: <20261117-cpuidle-pause-fix-v1-1-b2789fce4c16@gmail.com>
+References: <20261117-cpuidle-pause-fix-v1-1-b2789fce4c16@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -78,7 +78,7 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179691847773.3153827.632798272936307143.tip-bot2@tip-bot2>
+Message-ID: <179691847423.3153827.17660630969974869296.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -89,130 +89,132 @@ Content-Transfer-Encoding: quoted-printable
 The following commit has been merged into the thermal/linux-next branch of th=
 ermal:
 
-Commit-ID:     7005136399e1848b6295b95a960bab486641c6aa
+Commit-ID:     e70bfb144a97be841d78d145b2a41b505a309c83
 Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.=
-git//7005136399e1848b6295b95a960bab486641c6aa
-Author:        Nhat-Trieu Huynh-Pham <trieu2.huynh@lge.com>
-AuthorDate:    Mon, 16 Nov 2026 17:42:01 +09:00
+git//e70bfb144a97be841d78d145b2a41b505a309c83
+Author:        Wondertan <hlibwondertan@gmail.com>
+AuthorDate:    Tue, 17 Nov 2026 23:00:03 +04:00
 Committer:     Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-CommitterDate: Fri, 20 Nov 2026 18:47:36 +01:00
+CommitterDate: Fri, 20 Nov 2026 19:09:36 +01:00
 
-PM: hibernate: exclude unusable free pages from image preallocation
+cpuidle: Do not reinstall the idle handler while paused
 
-hibernate_preallocate_memory() derives the number of page frames to
-preallocate for the image from the per-zone NR_FREE_PAGES counters.  Those
-counters count every free pageblock regardless of its migratetype,
-including MIGRATE_HIGHATOMIC and MIGRATE_CMA pageblocks. Such pages are
-free from the buddy allocator's point of view, but they cannot be used by
-the order-0, non-movable, non-reserve GFP_KERNEL allocations with which the
-image is preallocated (GFP_IMAGE =3D GFP_KERNEL|__GFP_NOWARN).
+The PM core pauses cpuidle before taking secondary CPUs offline during
+system-wide transitions and resumes it after bringing them back online
+(pm_sleep_disable_secondary_cpus()/pm_sleep_enable_secondary_cpus()), so
+that CPUs do not enter cpuidle-managed idle states in that window.
 
-(*) Reported free vs usable free:
+However, with acpi_idle, acpi_soft_cpu_online() calls
+acpi_processor_hotplug() for every CPU brought back online, and that
+function brackets its update with cpuidle_pause_and_lock() and
+cpuidle_resume_and_unlock().  The latter reinstalls the idle handler
+unconditionally, so cpuidle is effectively resumed as soon as the first
+secondary CPU is back online.  The remaining CPUs are then brought up,
+and cache_aps_init() runs stop_machine(), with idle CPUs entering deep
+ACPI C-states.  cpuidle_register_device() and cpuidle_switch_governor()
+can undo the pause in the same way.
 
-The mm subsystem already accounts for this in
-__zone_watermark_unusable_free() [1]. For order-0 GFP_KERNEL neither
-ALLOC_RESERVES nor ALLOC_CMA is set, so the allocator subtracts the free
-high-order atomic [2], and the free CMA pages from the free count before
-checking the watermarks. The hibernation preallocation, however, computes
-its target from the unadjusted NR_FREE_PAGES value, so it asks for about
-half of the unusable pages more than the allocator can deliver.  On arm64
-(no CONFIG_HIGHMEM) the highmem fallback in the failure path is a no-op,
-hence even a small shortfall aborts hibernation, see [4] for example.
+On a Framework Laptop 16 (AMD Ryzen AI 9 HX 370, BIOS 04.01), whose
+_CST exposes C2/C3 with the SystemIO entry method, this intermittently
+hangs hibernation after the image has been created: a CPU idling in
+io_idle() does not respond to an IPI and another CPU soft-locks waiting
+for it, either in smp_call_function_many_cond() (text poking from
+sched_cpu_activate() while an SMT sibling is onlined) or in
+multi_cpu_stop() (the MTRR rendezvous in cache_aps_init()).  The image is
+never written and the next boot reports "PM: Image not found (code -22)":
 
-(*) Why those pages are not usable by GFP_KERNEL:
+  watchdog: BUG: soft lockup - CPU#12 stuck for 22s! [cpuhp/12:89]
+  RIP: 0010:smp_call_function_many_cond+0x147/0x520
+   on_each_cpu_cond_mask+0x24/0x40
+   smp_text_poke_batch_finish+0xe2/0x380
+   arch_jump_label_transform_apply+0x1a/0x30
+   static_key_slow_inc_cpuslocked+0x4f/0xa0
+   sched_cpu_activate+0x13c/0x150
+  ...
+   thaw_secondary_cpus.cold+0x5e/0xd2
+   hibernation_snapshot+0x231/0x530
+  NMI backtrace for cpu 0 skipped: idling at io_idle+0x3/0x30
 
-(**) CMA is reserved for movable allocations, so GFP_KERNEL has no
-ALLOC_CMA, and MIGRATE_CMA is not in the unmovable fallback list. Free
-CMA pages are therefore never handed to these allocations.
+  watchdog: BUG: soft lockup - CPU#3 stuck for 22s! [migration/3:37]
+  Stopper: multi_cpu_stop+0x0/0x140 <- __stop_cpus.constprop.0+0x6d/0xb0
+  (23 CPUs in multi_cpu_stop)
+  NMI backtrace for cpu 2 skipped: idling at io_idle+0x3/0x30
 
-(**) The high-order atomic reserve is only handed out to atomic,
-order > 0, __GFP_HIGH allocations (ALLOC_HIGHATOMIC), which GFP_KERNEL
-order-0 is not. These pages can be unreserved under memory pressure [3],
-but only all but one pageblock per zone and only after an allocation has
-already failed, so counting them as available still overestimates what
-the preallocation can obtain without failing first. Excluding them is
-conservative.
+Online CPUs can only be in io_idle() via cpuidle, so cpuidle was not
+paused at that point.  Tracing power:cpu_idle across the transition on
+6.18.59 confirms it: while CPUs 1-23 were being brought online (between
+the first and the last CPU_ON "end" events, about 35 ms), idle CPUs
+entered C2 263 times and C3 305 times on all 24 CPUs, the first C3 entry
+coming 0.6 ms after CPU1 was onlined.  The failure rate was about one in
+four hibernations, higher on battery; disabling C2/C3 via sysfs around
+hibernation made it go away.
 
-(*) Consequence of not excluding the unusable pages:
+Fix this by recording that cpuidle has been paused by cpuidle_pause()
+and not reinstalling the idle handler until cpuidle_resume() is called.
+All callers of cpuidle_install_idle_handler() hold cpuidle_lock, which
+also protects the new flag.
 
-With M =3D managed, S =3D saveable, F =3D free, U =3D highatomic + CMA and
-R =3D reclaimable, count =3D S + F - totalreserve and alloc is about
-count / 2, while the allocator can actually provide about (F - U) + R
-pages. The shortfall is therefore inflated by exactly U compared with
-the usable memory.
+With this change on top of 6.18.62 and 7.3.4, the same trace across a
+real hibernation and resume with C2/C3 enabled shows no C2/C3 entries
+in that window (only C1), hibernation completes, and C2/C3 are used
+again once the transition is over.
 
->From [4], with U =3D 11430 unusable free pages (5120 highatomic + 6310 CMA),
-the preallocation target is inflated by about U / 2 =3D 5715 pages, while
-the allocator ends up 1247 pages short and hibernation is aborted even
-though the system is able to create the image.
+The root cause analysis, the fix, the tracing used to verify it and
+this changelog were produced with an AI coding assistant (Claude Code,
+model claude-opus-5-5), working from pstore dumps, ftrace captures and
+the kernel sources.  All builds and tests were run on the affected
+machine as described above.
 
-(*) What changes after excluding the unusable pages:
-
-Subtract U from the per-zone free accounting used to compute count and
-avail_normal. Then count' =3D count - U and, since max_size is roughly
-count / 2, max_size' =3D max_size - U / 2 and alloc' =3D alloc - U / 2.
-max_size' remains well above minimum_image_size() in practice, so the
-resulting image is effectively unchanged while hibernation no longer
-aborts unnecessarily.
-
-References
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-[1] commit f27ce0e14088 ("page_alloc: consider highatomic reserve in watermar=
-k fast")
-[2] commit c928807f6f6b ("mm/page_alloc: keep track of free highatomic")
-[3] commit ac3f3b0a5551 ("mm: page_alloc: unreserve highatomic page blocks be=
-fore oom")
-[4] Example of an abort:
-    Mem-Info:
-     free:344621 free_pcp:931 free_cma:6310
-    DMA32 free:973864kB reserved_highatomic:8192KB free_cma:25240kB
-    Normal free:404620kB reserved_highatomic:12288KB free_cma:0kB
-    PM: hibernation: Image allocation is 1247 pages short
-
-Signed-off-by: Nhat-Trieu Huynh-Pham <trieu2.huynh@lge.com>
-Link: https://patch.msgid.link/20261116084201.30092-1-trieu2.huynh@lge.com
+Fixes: 8651f97bd951 ("PM / cpuidle: System resume hang fix with cpuidle")
+Cc: stable@vger.kernel.org
+Signed-off-by: Wondertan <hlibwondertan@gmail.com>
+Link: https://patch.msgid.link/20261117-cpuidle-pause-fix-v1-1-b2789fce4c16@g=
+mail.com
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 ---
- kernel/power/snapshot.c | 26 ++++++++++++++++++++++++--
- 1 file changed, 24 insertions(+), 2 deletions(-)
+ drivers/cpuidle/cpuidle.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/power/snapshot.c b/kernel/power/snapshot.c
-index cbe0516..867fcaf 100644
---- a/kernel/power/snapshot.c
-+++ b/kernel/power/snapshot.c
-@@ -1867,11 +1867,33 @@ int hibernate_preallocate_memory(void)
- 	highmem =3D save_highmem;
- 	size =3D 0;
- 	for_each_populated_zone(zone) {
-+		unsigned long free, unusable;
-+
- 		size +=3D snapshot_additional_pages(zone);
-+
-+		/*
-+		 * Pages reserved for high-order atomic allocations
-+		 * (MIGRATE_HIGHATOMIC) and free CMA pages cannot be used by
-+		 * the order-0 non-movable GFP_KERNEL allocations that
-+		 * preallocate the image, so do not count them as available.
-+		 * This mirrors __zone_watermark_unusable_free().
-+		 */
-+		free =3D zone_page_state(zone, NR_FREE_PAGES);
-+		unusable =3D READ_ONCE(zone->nr_free_highatomic);
-+#ifdef CONFIG_CMA
-+		unusable +=3D zone_page_state(zone, NR_FREE_CMA_PAGES);
-+#endif
-+		/*
-+		 * free is a per-CPU vmstat approximation and is not
-+		 * sampled atomically with unusable, so free - unusable
-+		 * can transiently underflow.  Clamp unusable to free.
-+		 */
-+		unusable =3D min(unusable, free);
-+
- 		if (is_highmem(zone))
--			highmem +=3D zone_page_state(zone, NR_FREE_PAGES);
-+			highmem +=3D free - unusable;
- 		else
--			count +=3D zone_page_state(zone, NR_FREE_PAGES);
-+			count +=3D free - unusable;
- 	}
- 	avail_normal =3D count;
- 	count +=3D highmem;
+diff --git a/drivers/cpuidle/cpuidle.c b/drivers/cpuidle/cpuidle.c
+index 9af7044..2d588ab 100644
+--- a/drivers/cpuidle/cpuidle.c
++++ b/drivers/cpuidle/cpuidle.c
+@@ -39,6 +39,7 @@ LIST_HEAD(cpuidle_detected_devices);
+ static int enabled_devices;
+ static int off __read_mostly;
+ static int initialized __read_mostly;
++static bool paused;	/* Protected by cpuidle_lock */
+=20
+ int cpuidle_disabled(void)
+ {
+@@ -481,7 +482,12 @@ __cpuidle u64 cpuidle_poll_time(struct cpuidle_driver *d=
+rv,
+  */
+ void cpuidle_install_idle_handler(void)
+ {
+-	if (enabled_devices) {
++	/*
++	 * Do not reinstall the idle handler while cpuidle is paused for a
++	 * system transition, even if a nested cpuidle_resume_and_unlock()
++	 * (e.g. from the ACPI processor CPU online callback) asks for it.
++	 */
++	if (enabled_devices && !paused) {
+ 		/* Make sure all changes finished before we switch to new idle */
+ 		smp_wmb();
+ 		initialized =3D 1;
+@@ -531,6 +537,7 @@ EXPORT_SYMBOL_GPL(cpuidle_resume_and_unlock);
+ void cpuidle_pause(void)
+ {
+ 	mutex_lock(&cpuidle_lock);
++	paused =3D true;
+ 	cpuidle_uninstall_idle_handler();
+ 	mutex_unlock(&cpuidle_lock);
+ }
+@@ -539,6 +546,7 @@ void cpuidle_pause(void)
+ void cpuidle_resume(void)
+ {
+ 	mutex_lock(&cpuidle_lock);
++	paused =3D false;
+ 	cpuidle_install_idle_handler();
+ 	mutex_unlock(&cpuidle_lock);
+ }
