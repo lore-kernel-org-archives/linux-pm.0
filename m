@@ -1,74 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903959;
-	b=lxIdrbsvtAoyg8cXonKxv6aLau0IuFFajw5CRBepl0vdZYmbY0M+d8uREPmzdlsrXV2P
-	 zHpBVOe5etnDgEQtsk79SNVq3bxEJ+5u47j6pB858t0CKtXmZ1Sxxm9ofjnE4uXAzZDSz
-	 ZUEGmj0TKMv4Auh+2e7v94l4pibsau3/1kYpnPBoYmzZHbKcpwt8uQGIYlQkVgcKnDvze
-	 b9LpEDsQFY/BGlDU9cxdrQihD2GYCvGUk4LBSZQ+6IM5WaJ5IS2ITbNlylQ6qb0UAtZbp
-	 Gox+JuWuCybDPlZDZL+7BgA9b1kIyPttuhXt4zT+7OqgaLPUSSYnvNymUw9E+8WQKgQ==
+	t=1796903960;
+	b=F5rpB5bpX6OQXCZ8mLsmjWSVWWf8//lTxd45ezgsQT6hqoN+7QxnhNQi2BjlYRUroN3F
+	 F6CF7svp1loNBOd+j/Ie/+fq02FsjJp3NhZGTaXwXdqMC/Je+8330T9gr+4VfHljq9wSo
+	 X/CWbO3ydzqkR4yXeRaJHq4IKtFE3cSuV1Cn+1hb2VSYHTaEP6Thmt7G9gDE36Z58XN4B
+	 ubZItFCdqsFHwewN5Z1tIwbptBrz5koGcnuc+RAJ8RId8aXobDEflhCXVEBiEdOmxRUsL
+	 b9RrACPorvc9NQf5WDwzLGzq37JdwZNtKw325lXfKwvU5QKV4kDiH+3J0dAdilkgr+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903959;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903960;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=rtMwi6pfy/md7/aWoaRjdSkmgcnc+Pq+u01S3vE+K1s=;
-	b=j16rQ2eGbWYvv8ujFhsI28eIAK5OhdL+K4AC2amCtZtwS2k7G0F0tlhGtD9G30oWvrdl
-	 S7eg9QgSlM/vlz4obfNVn03RDxIIIA2eH8GF32eEjH2k0BL8MV/46rEbskhyatJuXJFrS
-	 2JGEw9EAKw+0uFuOot4Ury1VhobNlkD6OKfFHBUDhLb9KL5svbhIIgDJp6L5fOOfc8ra8
-	 I45W5JtFvwZ7eG3/9nAMoplkE4Pxgqh2SjbuJ1aLsKHNDOWk7XeB3R8ASqoWL4ZsDKbki
-	 QGovffiI0YULaUL4kZYcNow6G7Yc2oh9zk5kMerWyIa0nAO+U6S6V2XMN7RuzdLFvwg==
+	bh=n4TTlr/hHNANKEq3U4+t5SuR7kLPPfqk+dzhPnzKFz4=;
+	b=cAHe1FC4S2PW50DGMVSiC9fSEMi/gbFVQdwwU29KgflSuQYqHSFgKhba8Rsqt9uO/czL
+	 lAnMp0X3NF8JbvCLbTNckEa6E9Is8rO5ojmKncLVhHRMoubyV/sJp/VH2MxheanjU87XO
+	 OuKDo8Nydc46i5wTSj2WAw60mP4ghKoEwLgDDt+ueyXhpp2FNWSQN3fGpiCCTN/BgyM6d
+	 C4WACCNpQ8tZFT5BzKbKyvHzP/8E1wOq94rm5bP10cbeHHmie2a4yPISKXA7Ot0TI2yHN
+	 RE/J2FuaHCexGy8MUMV6jf+9FTxQocp5Rpq9/RGflwZFWhnN3SRMdHUPEefKMoYoj+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=EnYttTZj;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=DotCt7BH;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ImvNfmKu;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=RhXiUSYT;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FFC2606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE349606A31D
 	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 11:59:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FFC2606A327
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE349606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=EnYttTZj;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=DotCt7BH
-Date: Thu, 10 Dec 2026 11:59:15 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ImvNfmKu;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=RhXiUSYT
+Date: Thu, 10 Dec 2026 11:59:16 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796903956;
+	s=2020; t=1796903958;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=rtMwi6pfy/md7/aWoaRjdSkmgcnc+Pq+u01S3vE+K1s=;
-	b=EnYttTZjpnClOwK/JKY1Y/hTdsPt/7XKDhcFagZ7x2oG9OM25dJNmThGroUV08PjMZxGow
-	3HqNsGdmPzobk/WgmS8U+IS1bQC13yxFpwOSOaD08kSvj6s/4LoAU7+WEqh/YuLHJEln4x
-	W9tZNVoOKGDAoZdKiln/HTmqafSl16x2Zkw6565JDY3PB5SGFSU3da9ckkKoFoyu7NXSZ8
-	xjIr+/qke73s/3d8QXDhrgI38AGDFd7hn9i0KPQWnrk5DU+BYdUaWc6EwXlqh6rTb3xlRR
-	srQPdK7anenRIxBP28jJq6rNy49u0RLRDE2ua4LWUuPpHAgOiI/M3WNEw+3QCg==
+	bh=n4TTlr/hHNANKEq3U4+t5SuR7kLPPfqk+dzhPnzKFz4=;
+	b=ImvNfmKuNOByl9wNZqjTxte4/BpHaKuWu0xgNOXp4uyWtrmaBb1vIcgoB3yMKLiot6qiI4
+	9uO/X81pMAMy61pS1HzWZyHAZ52NRASXdGq9LYwwnHu3eJKY0lUHUMEP8MW/ojQTLqDPo1
+	3887WKy8fMQJ1AlMA1f/x/o1Ym+nvwGQwvpg80oWA7kbqMrwIWVU/lTH7KpBz8Fx/hWQjI
+	nnSar70jSZhgjXIovZX+PuTCy9eOA3Aizy4bAwJkwK7dQymPJaiSBcvUVjB8hCvk6Iikij
+	rNQXeMDX8JsFnAHbABzx9TUocsueHy5nMEpu8At/PAHtX/0v12n3OVk8w+XBLA==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796903956;
+	s=2020e; t=1796903958;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=rtMwi6pfy/md7/aWoaRjdSkmgcnc+Pq+u01S3vE+K1s=;
-	b=DotCt7BHi4226IcCI6Ti1Is0jpTeryOgN6NV7Twlrnf38/B3wTWAjODNNbGclcgv82P5oP
-	8K+/uaQHIrbPR1DQ==
+	bh=n4TTlr/hHNANKEq3U4+t5SuR7kLPPfqk+dzhPnzKFz4=;
+	b=RhXiUSYTdazXXPVa7ebpRo9IYno+HQF2ltk1sIvHcRXXtNcWyN2pZN4f7aoyPDC/Mc11ga
+	MsMQtwHIz+uHsWAA==
 From: "thermal-bot for Rafael J. Wysocki" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-pm@vger.kernel.org
 To: linux-pm@vger.kernel.org
-Subject: [thermal: thermal/linux-next] intel_idle: Update no_acpi and use_acpi
- module parameter descriptions
+Subject: [thermal: thermal/linux-next] ACPI: fan: Use acpi_handle_debug/err()
+ for diagnostic messages
 Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
- Artem Bityutskiy <artem.bityutskiy@intel.com>, daniel.lezcano@kernel.org
-In-Reply-To: <9711169.CDJkKcVGEf@rafael.j.wysocki>
-References: <9711169.CDJkKcVGEf@rafael.j.wysocki>
+ Armin Wolf <W_Armin@gmx.de>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ daniel.lezcano@kernel.org
+In-Reply-To: <2374022.iZASKD2KPV@rafael.j.wysocki>
+References: <2374022.iZASKD2KPV@rafael.j.wysocki>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -78,7 +80,7 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179690395518.2286038.15093216612452038920.tip-bot2@tip-bot2>
+Message-ID: <179690395674.2286038.17033229500076143317.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -89,51 +91,104 @@ Content-Transfer-Encoding: quoted-printable
 The following commit has been merged into the thermal/linux-next branch of th=
 ermal:
 
-Commit-ID:     4df13b3342940b8ae8deaf849711800e5e5c2989
+Commit-ID:     e357651a132e2369fc0c68a0227a621f302b706f
 Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.=
-git//4df13b3342940b8ae8deaf849711800e5e5c2989
+git//e357651a132e2369fc0c68a0227a621f302b706f
 Author:        Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-AuthorDate:    Wed, 25 Nov 2026 15:16:31 +01:00
+AuthorDate:    Wed, 25 Nov 2026 15:10:29 +01:00
 Committer:     Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-CommitterDate: Fri, 27 Nov 2026 15:57:39 +01:00
+CommitterDate: Thu, 26 Nov 2026 15:15:08 +01:00
 
-intel_idle: Update no_acpi and use_acpi module parameter descriptions
+ACPI: fan: Use acpi_handle_debug/err() for diagnostic messages
 
-The descriptions of the no_acpi and use_acpi module parameters of
-intel_idle only mention ACPI _CST which is inaccurate after adding
-ACPI _LPI support to the driver.
+Use acpi_handle_debug() or acpi_handle_err() for printing all of the
+remaining diagnostic messages in the ACPI fan driver core code that
+are still printed relative to the fan ACPI device object.
 
-Update them to mention ACPI in general to avoid confusion.
+It is better to print them relative the device object's path in the
+ACPI namespace because that's where the problems actually happen.
 
-Fixes: abc5c103c66d ("intel_idle: Add ACPI _LPI support")
+Also, add FW_BUG to error messages printed on errors that cause probe
+to fail.
+
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Reviewed-by: Artem Bityutskiy <artem.bityutskiy@intel.com>
-Link: https://patch.msgid.link/9711169.CDJkKcVGEf@rafael.j.wysocki
+Reviewed-by: Armin Wolf <W_Armin@gmx.de>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Link: https://patch.msgid.link/2374022.iZASKD2KPV@rafael.j.wysocki
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 ---
- drivers/idle/intel_idle.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/acpi/fan_core.c | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/idle/intel_idle.c b/drivers/idle/intel_idle.c
-index 9f5e1c4..b8f58da 100644
---- a/drivers/idle/intel_idle.c
-+++ b/drivers/idle/intel_idle.c
-@@ -1769,11 +1769,11 @@ static bool __init intel_idle_state_needs_timer_stop(=
-struct cpuidle_state *state
+diff --git a/drivers/acpi/fan_core.c b/drivers/acpi/fan_core.c
+index f1efa0d..95ffacf 100644
+--- a/drivers/acpi/fan_core.c
++++ b/drivers/acpi/fan_core.c
+@@ -109,7 +109,8 @@ static int fan_get_state_acpi4(struct acpi_fan *fan, unsi=
+gned long *state)
+ 	if (fan->fif.fine_grain_ctrl) {
+ 		/* This control should be same what we set using _FSL by spec */
+ 		if (fst.control > 100) {
+-			dev_dbg(&device->dev, "Invalid control value returned\n");
++			acpi_handle_debug(device->handle,
++					  "Invalid control value returned\n");
+ 			goto match_fps;
+ 		}
 =20
- static bool no_acpi __read_mostly;
- module_param(no_acpi, bool, 0444);
--MODULE_PARM_DESC(no_acpi, "Do not use ACPI _CST for building the idle states=
- list");
-+MODULE_PARM_DESC(no_acpi, "Do not use ACPI for building the idle state list"=
-);
+@@ -123,7 +124,7 @@ match_fps:
+ 			break;
+ 	}
+ 	if (i =3D=3D fan->fps_count) {
+-		dev_dbg(&device->dev, "No matching fps control value\n");
++		acpi_handle_debug(device->handle, "No matching fps control value\n");
+ 		return -EINVAL;
+ 	}
 =20
- static bool force_use_acpi __read_mostly; /* No effect if no_acpi is set. */
- module_param_named(use_acpi, force_use_acpi, bool, 0444);
--MODULE_PARM_DESC(use_acpi, "Use ACPI _CST for building the idle states list"=
-);
-+MODULE_PARM_DESC(use_acpi, "Force using ACPI for building the idle state lis=
-t");
+@@ -193,7 +194,7 @@ static int fan_set_state_acpi4(struct acpi_fan *fan, unsi=
+gned long state)
 =20
- static bool no_native __read_mostly; /* No effect if no_acpi is set. */
- module_param_named(no_native, no_native, bool, 0444);
+ 	status =3D acpi_execute_simple_method(device->handle, "_FSL", value);
+ 	if (ACPI_FAILURE(status)) {
+-		dev_dbg(&device->dev, "Failed to set state by _FSL\n");
++		acpi_handle_debug(device->handle, "Failed to set state by _FSL\n");
+ 		return -ENODEV;
+ 	}
+=20
+@@ -236,13 +237,13 @@ static int acpi_fan_get_fif(struct acpi_fan *fan, struc=
+t acpi_device *device)
+=20
+ 	union acpi_object *obj __free(acpi_object_free) =3D buffer.pointer;
+ 	if (!obj || obj->type !=3D ACPI_TYPE_PACKAGE) {
+-		dev_err(&device->dev, "Invalid _FIF data\n");
++		acpi_handle_err(device->handle, FW_BUG "Invalid _FIF data\n");
+ 		return -ENODATA;
+ 	}
+=20
+ 	status =3D acpi_extract_package(obj, &format, &fif);
+ 	if (ACPI_FAILURE(status)) {
+-		dev_err(&device->dev, "Invalid _FIF element\n");
++		acpi_handle_err(device->handle, FW_BUG "Invalid _FIF element\n");
+ 		return -ENODATA;
+ 	}
+=20
+@@ -281,7 +282,7 @@ static int acpi_fan_get_fps(struct acpi_fan *fan, struct =
+device *dev,
+=20
+ 	union acpi_object *obj __free(acpi_object_free) =3D buffer.pointer;
+ 	if (!obj || obj->type !=3D ACPI_TYPE_PACKAGE || obj->package.count < 2) {
+-		dev_err(&device->dev, "Invalid _FPS data\n");
++		acpi_handle_err(device->handle, FW_BUG "Invalid _FPS data\n");
+ 		return -ENODATA;
+ 	}
+=20
+@@ -297,7 +298,8 @@ static int acpi_fan_get_fps(struct acpi_fan *fan, struct =
+device *dev,
+ 		status =3D acpi_extract_package(&obj->package.elements[i + 1],
+ 					      &format, &fps);
+ 		if (ACPI_FAILURE(status)) {
+-			dev_err(&device->dev, "Invalid _FPS element\n");
++			acpi_handle_err(device->handle,
++					FW_BUG "Invalid _FPS element\n");
+ 			return -ENODATA;
+ 		}
+ 	}
