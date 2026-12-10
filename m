@@ -1,93 +1,93 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.61
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916855;
-	b=nxNp7EosLXi1Bjb5JdVOffOjykqkNtstmKhgi5XC0BVzVWZZucdgb2/TFK9SjdJXFmyr
-	 Pm9Zxp7TMWVmbVCngywoKib1XaBtBa/RjahZgJNSDA63HiMBpNamGwufqQREqwKAYEigb
-	 ijnONToX3idcR7t5rl7a48WKpbHba1PGlzjXDF0EBU0KuVaHW2GDuYrsgZYKFoD87BuPq
-	 xMAHH0eWD79Y5xwPu9phduzvQvhQyZe0xD85WEjJkQqfLtKkiEn0NMkwjBJVx91QnFqQC
-	 IQl0ON/gc/N553zTe4GGv+lASDx2gvWtItvXncCTa2ywA6HB8i43firh5W880bgHHPQ==
+	t=1796916901;
+	b=evPBWHguj6HogqsE3pXlgzY2wQJDAGW0/c2+O1P5XiF0HCe7yFMCEuc/oVtjWlnnc25v
+	 LbkGU1RnruowpscDdL4ejjyNU5FSCOngT9GsPdM61bbpWYUPdxG6tRg3NAulnF3RLbOwF
+	 n8AFPmXfjINCLvtY545pODSerL/i4h3v9DWIhUSBoetNCx1wp6JP2VP89G8qLCDSl6MOa
+	 Pi+yMRAOEiSbxo9LnwO5vI3elAnCj5/uVarAFszcATlrS/336zBaAzRUpEUDpaZw3+mDn
+	 ZdExVgEfTMetHxTE9ygxJqLVSMGmIYGQPIIrGj4S3pePZwmpJPUM2qw/H2KKBZr/qxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916855;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916901;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=TFTmR8HLdOFwtdY7PvhYhyFPjs/+GBtPE2+CLybOwFQ=;
-	b=0HYbxcHoYIO04S2GF9zAxyGDzkME94LBz5rtRDU8UAnScM6Qft0rcBYw/6Nzl62pOc+2
-	 a1cyid/uWOWHzU4MsR29nGqt7BpNhsPTCGjYlDwOiWrHzXZQbAk3nopLh05SzRq9iwjes
-	 brm2JkwjeCJsbfvrvRRlDYVEKuKXw3J6h/PTHOlu5bqzKoK/bA+NireXILLO59SPnvhN7
-	 Wb9EhrpBKPPEY8iUO9FwX2rbeWgrIh82SDDTdfkwLvBzWfMUxEiKIFIg3clUz1J1bOSVV
-	 uLx3Zm7JiyLIKZW00sTyweLirQerUPZCwvtRM+BYkjOyuL53RJmFdBBgCFY+hHDuesQ==
+	bh=X5TzvtryNqzJIUw9EerXgQqUrlxznlYbOfwxJECQoVc=;
+	b=Qd6DCQidGZKWXRFfQ+SW3iE0OZh62YZAQ1S6t4h0JynCFPdBZ/iHi4j595BK0GK1XdxU
+	 xlaSOM5vP5pDOPqLVk1IiaN34jySXoVEFXwOcaB8Gj9eJWKrCbQjW9oRGbz1sDR9IzQYJ
+	 ALd7Jm2L8ZskD/Kig1EceGXro04yPZqlN4m9fCrsDb7E2ZEdojO2AwC8kh98ZnIA0vNRk
+	 vPoFv3xjnOchj2kSjlS9xul3j/woOi/yiPN1qKFt109zzAnDI9JQgOcvsWVIIiLroTTJC
+	 p1iZva+9UoRV4PjqA2ZpsGSqeHOmABXFDJBP6sprrboD7y8pcq7reWqpYpaVxP/hSNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=PkxFqsTD;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=sP8DL2Wa;
 	arc=none smtp.remote-ip=195.10.208.61
 Received: from mout-b-201.mailbox.org (mout-b-201.mailbox.org [195.10.208.61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A45A8606A32F;
-	Thu, 10 Dec 2026 15:34:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A45A8606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4137606A336;
+	Thu, 10 Dec 2026 15:35:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4137606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=PkxFqsTD
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=sP8DL2Wa
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-201.mailbox.org (Postfix) with ESMTPS id 4jlcF909nvzLlTh;
-	Thu, 10 Dec 2026 16:34:05 +0100 (CET)
+	by mout-b-201.mailbox.org (Postfix) with ESMTPS id 4jlcG872r4zLlTh;
+	Thu, 10 Dec 2026 16:34:56 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796916845;
+	s=MBO0001; t=1796916897;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=TFTmR8HLdOFwtdY7PvhYhyFPjs/+GBtPE2+CLybOwFQ=;
-	b=PkxFqsTDeqAzU268X8D70bmyKdeMV9Wass9CYEKNLrD+WwDN7kzCQqloJJpB4tH7kDdhG/
-	p43Na2XuS5KGEqdZ13/2pfoc6IT/AA3PXG2kqBJ+K9P5ox3vDPbBKVChPQAjWXG91N63mz
-	TIat6o9zTh2iT679W6ir2LTz285lbsWEzKV5qbd/lmAZYayE6irPskkeUU/0i0ZwbeQMxZ
-	R5OejVhCx4N28GfcrtFxGis4hKqCYTI2RD8Z7ER4Ga9nzhFJckPqCKQTcDGZflmSB+zUNF
-	5Yk5/M91TPykVJQsGUX3GGc+MJjSP4ZOAlw4eatLMZcJtcYl6ZjT4jScBs2weQ==
+	bh=X5TzvtryNqzJIUw9EerXgQqUrlxznlYbOfwxJECQoVc=;
+	b=sP8DL2WaGXZNOKIfB4Sf4KM1Jc1PSEZe6oXHVqryUyaDHaKaxTREv4umjfJTGI90oh3SlB
+	ehSXPsqPgVmdIZbTpZwlmN0vza3CXglxTySJThvf5MSkub/mvrAa/VhHXoucmFKAdCEgF9
+	6WE9oQ5ETnikfYiE742VQjZUQxfvX5DS02WgGuB6KBl6OaeoZkDEyrz0Deff+HYWF22xm5
+	AqvCLnlq2Tm/rM4wpzK3Pv0bk4EoeT0u9tQH56ZyJCKu6rX9C9QceTzQaVeO3MJ7EM80FX
+	nGQ/8wUoEAEku8AEOlrX2kOem7cGLt5VWNir5VjDpjsJZMvXCjhlgaGgoTnsFg==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
 From: Antonio Quartulli <antonio@mandelbit.com>
 To: intel-wired-lan@lists.osuosl.org
 Cc: Antonio Quartulli <antonio@mandelbit.com>,
-	anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	janislacis06@gmail.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	hawk@kernel.org,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	sriram.yagnaraman@ericsson.com,
-	kurt@linutronix.de,
-	maciej.fijalkowski@intel.com,
-	hkallweit1@gmail.com,
-	joe@dama.to,
-	rafael@kernel.org,
-	sven.auhagen@voleatech.de,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Janis Edvarts Lacis <janislacis06@gmail.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
+	Kurt Kanzenbach <kurt@linutronix.de>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Joe Damato <joe@dama.to>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Sven Auhagen <sven.auhagen@voleatech.de>,
 	netdev@vger.kernel.org,
 	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	bpf@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH net v7 3/7] igb: fix RTNL assertion when resuming from runtime suspend
-Date: Thu, 10 Dec 2026 16:33:51 +0100
-Message-ID: <20261210153355.1911412-3-antonio@mandelbit.com>
+Subject: [PATCH net v8 2/6] igb: don't touch rings that don't exist when disabling an XSK pool
+Date: Thu, 10 Dec 2026 16:34:44 +0100
+Message-ID: <20261210153450.1913294-3-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179625985176.3146.14979962176226526203@kernel.org>
-References: <20261202002317.3140591-4-antonio@mandelbit.com> <179625985176.3146.14979962176226526203@kernel.org>
+In-Reply-To: <20261210153450.1913294-1-antonio@mandelbit.com>
+References: <20261210153450.1913294-1-antonio@mandelbit.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -98,22 +98,128 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jlcF909nvzLlTh
+X-Rspamd-Queue-Id: 4jlcG872r4zLlTh
 
-> This isn't a bug introduced by this patch, but the commit message relies
-> on the MSI-X to MSI fallback in igb_request_irq(). Is that fallback safe
-> for the hardware queues that igb_configure() has already enabled?
+xsk_get_pool_from_qid() checks the queue id against the stack's real
+queue counts, which can be higher than the number of rings the device
+has: on 82576, enabling VFs leaves a single Tx queue while keeping two
+Rx queues, and a runtime suspend frees all rings. Disabling the pool of
+such a queue, e.g. one bound to queue 1 before enabling VFs, then passes
+a NULL Tx ring to igb_txrx_ring_disable(), and a NULL Rx ring too if the
+socket is closed while the device is runtime suspended.
 
-Pre-existing and not related to runtime PM; it will be fixed
-separately.
+Only disable and re-enable the rings the device has: skip the queue if
+it has no Rx ring, and only the Tx part if it has no Tx ring, so that
+an Rx ring using the pool still stops using it.
 
-> Does this fully cover the RTNL assertion on runtime resume? A few lines
+Tested with the 82576 emulated by QEMU and a zero-copy AF_XDP socket on
+queue 1: closing it after enabling a VF no longer oopses and the Rx ring
+no longer references the pool afterwards (checked with a debug print, as
+QEMU doesn't spread traffic over the PF queues with VFs), and without
+VFs queue 1 keeps receiving after the close. Not run under KASAN.
 
-Merged with "igb: link queues to NAPIs under RTNL after runtime resume"
-in v8.
+Fixes: 80f6ccf9f116 ("igb: Introduce XSK data structures and helpers")
+Cc: stable@vger.kernel.org # 6.14+
+Link: https://lore.kernel.org/netdev/20261116153041.3002666-2-antonio@mandelbit.com/
+Reviewed-by: Janis Edvarts Lacis <janislacis06@gmail.com>
+Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
+---
+v8: no changes
+v7: no changes
+v6: the message and comment name the runtime suspended case instead of
+the MSI fallback, which only reaches this check with patch 4 (Sashiko);
+no code changes
+v5: the message also mentions the runtime suspended case (no code
+changes)
+v4: also handle queues with an Rx but no Tx ring, as with VFs (Sashiko):
+tear down the Rx ring and skip only the Tx part; tested with a
+zero-copy AF_XDP socket; subject was "don't disable rings that don't exist
+..."
+v3: new patch.
 
-> This isn't a bug introduced by this patch, but this check uses >=, while
-> igb_save_cbs_params() and igb_save_txtime_params() use >:
+ drivers/net/ethernet/intel/igb/igb_xsk.c | 38 +++++++++++++++++-------
+ 1 file changed, 27 insertions(+), 11 deletions(-)
 
-Right, pre-existing and not related to runtime PM; I'll send a separate
-fix for igb_save_cbs_params() and igb_save_txtime_params().
+diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
+index ce4a7b5..b6234e3 100644
+--- a/drivers/net/ethernet/intel/igb/igb_xsk.c
++++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
+@@ -31,15 +31,22 @@ static int igb_realloc_rx_buffer_info(struct igb_ring *ring, bool pool_present)
+ 	return 0;
+ }
+ 
++/* With VFs, the device has a single Tx queue but can have more Rx queues */
++static struct igb_ring *igb_xsk_tx_ring(struct igb_adapter *adapter, u16 qid)
++{
++	return qid < adapter->num_tx_queues ? adapter->tx_ring[qid] : NULL;
++}
++
+ static void igb_txrx_ring_disable(struct igb_adapter *adapter, u16 qid)
+ {
+-	struct igb_ring *tx_ring = adapter->tx_ring[qid];
++	struct igb_ring *tx_ring = igb_xsk_tx_ring(adapter, qid);
+ 	struct igb_ring *rx_ring = adapter->rx_ring[qid];
+ 	struct e1000_hw *hw = &adapter->hw;
+ 
+-	set_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
+-
+-	wr32(E1000_TXDCTL(tx_ring->reg_idx), 0);
++	if (tx_ring) {
++		set_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
++		wr32(E1000_TXDCTL(tx_ring->reg_idx), 0);
++	}
+ 	wr32(E1000_RXDCTL(rx_ring->reg_idx), 0);
+ 
+ 	synchronize_net();
+@@ -47,24 +54,27 @@ static void igb_txrx_ring_disable(struct igb_adapter *adapter, u16 qid)
+ 	/* Rx/Tx share the same napi context. */
+ 	napi_disable(&rx_ring->q_vector->napi);
+ 
+-	igb_clean_tx_ring(tx_ring);
++	if (tx_ring) {
++		igb_clean_tx_ring(tx_ring);
++		memset(&tx_ring->tx_stats, 0, sizeof(tx_ring->tx_stats));
++	}
+ 	igb_clean_rx_ring(rx_ring);
+-
+ 	memset(&rx_ring->rx_stats, 0, sizeof(rx_ring->rx_stats));
+-	memset(&tx_ring->tx_stats, 0, sizeof(tx_ring->tx_stats));
+ }
+ 
+ static void igb_txrx_ring_enable(struct igb_adapter *adapter, u16 qid)
+ {
+-	struct igb_ring *tx_ring = adapter->tx_ring[qid];
++	struct igb_ring *tx_ring = igb_xsk_tx_ring(adapter, qid);
+ 	struct igb_ring *rx_ring = adapter->rx_ring[qid];
+ 
+-	igb_configure_tx_ring(adapter, tx_ring);
++	if (tx_ring)
++		igb_configure_tx_ring(adapter, tx_ring);
+ 	igb_configure_rx_ring(adapter, rx_ring);
+ 
+ 	synchronize_net();
+ 
+-	clear_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
++	if (tx_ring)
++		clear_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
+ 
+ 	/* call igb_desc_unused which always leaves
+ 	 * at least 1 descriptor unused to make sure
+@@ -148,7 +158,13 @@ static int igb_xsk_pool_disable(struct igb_adapter *adapter, u16 qid)
+ 		return -EINVAL;
+ 
+ 	rx_ring = adapter->rx_ring[qid];
+-	if_running = netif_running(adapter->netdev) && igb_xdp_is_enabled(adapter);
++	/* The stack can know more queues than the device has, e.g. while
++	 * runtime suspended, which frees the rings: skip the rings it
++	 * doesn't have.
++	 */
++	if_running = netif_running(adapter->netdev) &&
++		     igb_xdp_is_enabled(adapter) &&
++		     qid < adapter->num_rx_queues;
+ 	if (if_running)
+ 		igb_txrx_ring_disable(adapter, qid);
+ 
+-- 
+2.56.1
+
