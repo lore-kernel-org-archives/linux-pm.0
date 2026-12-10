@@ -1,77 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918473;
-	b=OF/NWsONKEwtNE0oOF0KJ6vEjI02uc8xnu2PxMmrp2H6xnV7O+XIorDMRaQKXJdMZBSg
-	 /uq8PxgYW55Db0mF2g7HcEzmxLjjRLTyqrCjIin/1qzztPx7GtD1b+QRPNqFoELjwAmLJ
-	 1u0Cv0fifpc/PQCO7tvrAerKGNGfCAQnba0KT7iCXkcVxZ/JOk4U1Y6wowCcn8qOBheUd
-	 quVk0YZn56oiwwsQyJpZ0EtOUTwuzuM8ClgJ+Y9FZS+aojA+zjDGGPbuCx1BIedGlMGWk
-	 m+nW5eCrTY2/v8bfG0QWedva7UXNPhQNr4ZVM462069bii+XDpp2rfxdhepltcYcu4A==
+	t=1796918474;
+	b=ccginscM75wvGU1tDFRJF+tm5wJxC80arVyGLXRgjhw+Nv/+zBqmJOV/2KyhvGsvFVDs
+	 OCqhEzI6KyF0R16FLZaAO2IG1O6YJh0fz6nQS+20TS+9oAJVfr80yjdC+hY8fSAqH8PbI
+	 JnsSO3fHYhoyWTrYhUjyh+SSXH5BNBIRLoZ4PSh+Q5qa2o3J5s9ODZOQvbnDW6tnI6PYl
+	 BU9IBLuW5hYI0Zdh7myPkbJ0mjV8wr/DLPLAUGbieeBiwIfEkwiDZsCLgdKAxWegh/08+
+	 +tUI5OdfEbl3cSpsieoTkQbqLYqNFVx/RAzArFOUkaB1QM5P+HLxb9InOB868vwEMsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918473;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918474;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=W6bybqQMyUlyQ6vt3UocnExmIR0lAHfJYlSobCcy2R0=;
-	b=oHgR4hoLuyHjjNbK4b1ywVdao8po/1WCao2WylPNtRSHePG9sJUMFw5fIIrOReYtQ3av
-	 r3WxiyKFVPdj2budyCBlPzrAiVw0O1ylamvIeLn60UAbVicSv2L62wFbUBaokGU1mQqLL
-	 AjRIdmITk5ChyP3EjxTjobf218hQxhEKGGoTbTf4YX/y+AU8tZHMDPhKraODy8hx826Uk
-	 oaV+ik9maiELLCOMdBDfbYlw/kYnBeS4Ks7hKrB5b+F7BeGoKqVtY2jsDS6hMP8j4XrRk
-	 o6W6cQ05+nQ0dg9DTl5xf82NI1a/NLiS0SYZodzJQxfIfShN3mo4Yi6SJXJDGTNOmPQ==
+	bh=4lpNIV7XR7RXwNu5eOGxW8QldWRrMUod0EsFaykuX2Y=;
+	b=ImYZ/h7YhpZuBpJvpMfJj3Ollmu83ur9Muc0oAmtjEpM1ijcXsQKDMkbWZ9AdJHJ/lt8
+	 +kBDQV2On1CNYlaj/6Gj276NCxTwO347x/atmSkhyfTzBCKO9rQ/q7MzdHZVxRo3S9m12
+	 u0XJLKj6SRhZ1fEaqejUppU3Q/fd6BemMzd3eM3kRdjGJ6uqdNvmpsuOqUZ4uEfPVsLnV
+	 v18doHZBLf7nQWc/IHqtX8JYTB4lNIUXHtwH8FnHwnXVehM9ySnTTUhhM6hiwOKKTBnjW
+	 d0qqdzpZNOEo0bQ/ETNGwrbhwkwWrxph9JUW94CbkUQjo7CGdhR3uG8T7tmWmjldIYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=PM1ONiSs;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+J+RbMlD;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Uee6rk9E;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=6I1vKD6d;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B08BE606A31A
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 16:01:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B08BE606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9A08606A335
+	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 16:01:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9A08606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=PM1ONiSs;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+J+RbMlD
-Date: Thu, 10 Dec 2026 16:01:07 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Uee6rk9E;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=6I1vKD6d
+Date: Thu, 10 Dec 2026 16:01:10 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796918470;
+	s=2020; t=1796918472;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=W6bybqQMyUlyQ6vt3UocnExmIR0lAHfJYlSobCcy2R0=;
-	b=PM1ONiSsefRsmeqgXzUYU6kD/TuJW7KLiPIXietVXOPdKk9LOWZ1gq9JnFeTuCxKpnSgqt
-	OKXFMP9AC4ahp/MULr2vqDCmdPoQwB1G0gsqcfUxaxbbnBaChszr7aiN3qtrXNESnY9SSy
-	wBOJ42SMKeREGty8okfi0+FZxVXd03OtuHhRV0V9TnklhAY/ruvREhBhHeycEzpjD/vh5X
-	QUXJLU2oqzQNkxxz6wdEmg/frM+/ONuAIbgKBU5/Byxi/p/1Zbx8jLGUsD/BO33h9MnXVo
-	OnNs+cCwrNtLByfFk9Or2cI1OSg05zOYXnk9+CeZ3KygByCJdx4t8j8s3lxyBA==
+	bh=4lpNIV7XR7RXwNu5eOGxW8QldWRrMUod0EsFaykuX2Y=;
+	b=Uee6rk9E8JMCu9q4UwhTo6F2cw45QRSlJHWZ/kQYuMsHgcFudpU0y3kFMLNdKJ/3F38Blb
+	Zk+sEJSNa82hJ3OLUCzHG4AlXF4ETN5S/b6UAJC4ih7R7QKeVHur5trHGhI3aTcywgANmw
+	ssZPTmY5fbJH8oXv8hHB8Z7IviaQPIRS/82+WF3kEYYyetyBmoLKtO4DjxHp+z58EyYjBH
+	tuFkrAnoo+vF8Sfy5arWftsWi2xGNudXHVELfzkqEXrF+2YGtRhuUTZwjT6G1ZqbZKIiD6
+	GL8Tw1wVJpiigDQk/RMEgmPpScG1+PR0b9R0XB0IgNTI1VCFjI182GpcFA59mg==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796918470;
+	s=2020e; t=1796918472;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=W6bybqQMyUlyQ6vt3UocnExmIR0lAHfJYlSobCcy2R0=;
-	b=+J+RbMlDmR1yFZZnxlHYs11NbEpNJBj5mgxrMvhPEwpcAkmEf9jHsbVcgCulqaoMoHJ0XE
-	Eh8Ipwwu+gELisBw==
+	bh=4lpNIV7XR7RXwNu5eOGxW8QldWRrMUod0EsFaykuX2Y=;
+	b=6I1vKD6dWnx05cfwYLmeL6zJB2dAq0/1pxBAk9unPTppWDqdWMny8GXQDrYxbwzPyhJdTi
+	fKUPzMUovHXMrwCg==
 From: "thermal-bot for Daniel Lezcano" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-pm@vger.kernel.org
 To: linux-pm@vger.kernel.org
-Subject: [thermal: thermal/linux-next] powercap: idle_inject: Create per-CPU
- threads on registration
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
- Bradley Morgan <brads@mainlining.org>,
+Subject: [thermal: thermal/linux-next] smpboot: Allow restricting per-CPU
+ threads to a CPU mask
+Cc: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
+ Bradley Morgan <bradley.morgan@linux.dev>,
  "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, daniel.lezcano@kernel.org
-In-Reply-To: =?utf-8?q?=3C0fd0b28b29f6d9ad38bc91f3582bfee511fbf4f8=2E1794992?=
+In-Reply-To: =?utf-8?q?=3C7a1e55d24c39d70caa157e6e2c823d9be5db07e7=2E1794992?=
  =?utf-8?q?905=2Egit=2Edaniel=2Elezcano=40oss=2Equalcomm=2Ecom=3E?=
-References: =?utf-8?q?=3C0fd0b28b29f6d9ad38bc91f3582bfee511fbf4f8=2E17949929?=
+References: =?utf-8?q?=3C7a1e55d24c39d70caa157e6e2c823d9be5db07e7=2E17949929?=
  =?utf-8?q?05=2Egit=2Edaniel=2Elezcano=40oss=2Equalcomm=2Ecom=3E?=
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
@@ -82,7 +81,7 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179691846758.3153827.17881917090311336476.tip-bot2@tip-bot2>
+Message-ID: <179691847024.3153827.5873336945721218614.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -93,222 +92,203 @@ Content-Transfer-Encoding: quoted-printable
 The following commit has been merged into the thermal/linux-next branch of th=
 ermal:
 
-Commit-ID:     35fcc94e90bc84960351d1bcb60c237eaea40914
+Commit-ID:     28d0d40c57d1907dd7ca476fe21ce6adf382897b
 Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.=
-git//35fcc94e90bc84960351d1bcb60c237eaea40914
+git//28d0d40c57d1907dd7ca476fe21ce6adf382897b
 Author:        Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
-AuthorDate:    Wed, 18 Nov 2026 11:33:49 +01:00
+AuthorDate:    Wed, 18 Nov 2026 17:15:26 +01:00
 Committer:     Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-CommitterDate: Fri, 20 Nov 2026 20:11:19 +01:00
+CommitterDate: Fri, 20 Nov 2026 20:06:22 +01:00
 
-powercap: idle_inject: Create per-CPU threads on registration
+smpboot: Allow restricting per-CPU threads to a CPU mask
 
-Create idle injection threads when a device registers instead of
-creating them unconditionally during early initialization. Destroy the
-threads when the device unregisters.
+smpboot_register_percpu_thread() creates a thread for every online CPU
+and registers the descriptor for subsequent CPU hotplug operations.
+There is currently no way to restrict these threads to a subset of
+CPUs, even when the user only needs work performed on that subset.
 
-Use a per-device smpboot descriptor with the device's CPU mask so thread
-creation and CPU hotplug handling are limited to the CPUs registered by
-that device. Allow stopping devices whose offline CPUs have not yet had
-a thread created, and update the registration documentation to describe
-the thread lifecycle and possible failures.
+For example, an idle injection device targets a specific CPU mask.
+Creating threads outside that mask consumes resources unnecessarily.
+Supporting multiple such devices also requires each descriptor to
+manage only the threads associated with its own CPUs.
 
-Serialize CPU ownership checks and claims with a framework-wide mutex.
-Without serialization, registrations with overlapping masks can both
-observe an unclaimed CPU and overwrite each other's device pointer.
-Their smpboot descriptors can then share the same per-CPU task, allowing
-one device's teardown to destroy a thread belonging to another device.
-Registration rollback can also clear another caller's ownership.
+Add an optional CPU mask to struct smp_hotplug_thread and apply it
+throughout the thread lifecycle. Registration creates threads only for
+online CPUs in the mask. CPU bring-up creates threads for selected
+CPUs that were offline at registration, while parking and unparking
+are restricted to the same mask.
 
-Hold the mutex through smpboot registration and failure rollback, and
-during thread unregistration through ownership release. This prevents a
-CPU from being claimed again until its previous thread is destroyed.
+Apply the restriction to thread destruction as well, both during
+unregistration and registration failure cleanup. This is necessary
+when descriptors with disjoint masks share the same per-CPU task
+storage: tearing down one descriptor must not stop or clear threads
+owned by another descriptor.
 
-Stop idle injection before acquiring the mutex, keeping timer callback
-cancellation and stop-side hotplug exclusion outside the ownership
-critical section. Neither the idle injection threads nor their smpboot
-hotplug paths acquire this mutex. The existing caller-side lifecycle
-synchronization requirement remains in effect.
+Reject registrations that share task storage with an existing
+descriptor and have overlapping CPU masks. Check for overlaps under
+smpboot_threads_lock before creating any threads, warn once and return
+-EBUSY on a conflict. Checking the masks also covers offline CPUs,
+whose task pointers may not yet be populated. This prevents descriptors
+from sharing a thread and interfering with each other's teardown.
 
-Reported-by: Andrew Morton <akpm@linux-foundation.org>
+Default a NULL mask to cpu_possible_mask at registration, preserving
+the existing all-CPU behavior and allowing the lifecycle helpers to
+use the mask unconditionally. Use scoped guards for the registration
+locks so all error returns release them in the correct order.
+
+The caller must keep the mask valid and unchanged until the descriptor
+is unregistered. smpboot serializes the overlap check and descriptor
+registration against other registration and unregistration operations.
+
 Signed-off-by: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
-Reviewed-by: Bradley Morgan <brads@mainlining.org>
-Link: https://patch.msgid.link/0fd0b28b29f6d9ad38bc91f3582bfee511fbf4f8.17949=
+Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+Link: https://patch.msgid.link/7a1e55d24c39d70caa157e6e2c823d9be5db07e7.17949=
 92905.git.daniel.lezcano@oss.qualcomm.com
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 ---
- drivers/powercap/idle_inject.c | 69 ++++++++++++++++++++-------------
- 1 file changed, 42 insertions(+), 27 deletions(-)
+ include/linux/smpboot.h |  6 +++++-
+ kernel/smpboot.c        | 45 +++++++++++++++++++++++++++++++---------
+ 2 files changed, 41 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/powercap/idle_inject.c b/drivers/powercap/idle_inject.c
-index a25eb20..24646b8 100644
---- a/drivers/powercap/idle_inject.c
-+++ b/drivers/powercap/idle_inject.c
-@@ -10,11 +10,9 @@
-  * It relies on the smpboot kthreads feature providing common code for CPU
-  * hotplug and thread [un]parking.
-  *
-- * All of the kthreads used for idle injection are created at init time.
-- *
-- * Next, the users of the idle injection framework provide a cpumask via
-- * its register function. The kthreads will be synchronized with respect to
-- * this cpumask.
-+ * Users of the idle injection framework provide a cpumask via its register
-+ * function. The kthreads are created on demand for CPUs in this mask and
-+ * will be synchronized with respect to it.
-  *
-  * The idle + run duration is specified via separate helpers and that allows
-  * idle injection to be started.
-@@ -40,6 +38,7 @@
- #include <linux/cpu.h>
- #include <linux/hrtimer.h>
- #include <linux/kthread.h>
-+#include <linux/mutex.h>
- #include <linux/sched.h>
- #include <linux/slab.h>
- #include <linux/smpboot.h>
-@@ -60,6 +59,7 @@ struct idle_inject_thread {
- /**
-  * struct idle_inject_device - idle injection data
-  * @timer: idle injection period timer
-+ * @threads: per-device CPU hotplug thread descriptor
-  * @idle_duration_us: duration of CPU idle time to inject
-  * @run_duration_us: duration of CPU run time to allow
-  * @latency_us: max allowed latency
-@@ -82,6 +82,7 @@ struct idle_inject_thread {
+diff --git a/include/linux/smpboot.h b/include/linux/smpboot.h
+index 9d1bc65..57b945d 100644
+--- a/include/linux/smpboot.h
++++ b/include/linux/smpboot.h
+@@ -5,6 +5,7 @@
+ #include <linux/types.h>
+=20
+ struct task_struct;
++struct cpumask;
+ /* Cookie handed to the thread_fn*/
+ struct smpboot_thread_data;
+=20
+@@ -27,6 +28,10 @@ struct smpboot_thread_data;
+  *			unparked (cpu online)
+  * @selfparking:	Thread is not parked by the park function.
+  * @thread_comm:	The base name of the thread
++ * @cpumask:		Optional mask of CPUs on which to create threads. Must remain
++ *			valid and unchanged until the descriptor is unregistered.
++ *			Registration defaults NULL to cpu_possible_mask. Descriptors
++ *			sharing @store must have disjoint masks.
   */
- struct idle_inject_device {
- 	struct hrtimer timer;
-+	struct smp_hotplug_thread threads;
- 	unsigned int idle_duration_us;
- 	unsigned int run_duration_us;
- 	unsigned int latency_us;
-@@ -92,6 +93,9 @@ struct idle_inject_device {
- static DEFINE_PER_CPU(struct idle_inject_thread, idle_inject_thread);
- static DEFINE_PER_CPU(struct idle_inject_device *, idle_inject_device);
+ struct smp_hotplug_thread {
+ 	struct task_struct		* __percpu *store;
+@@ -40,6 +45,7 @@ struct smp_hotplug_thread {
+ 	void				(*unpark)(unsigned int cpu);
+ 	bool				selfparking;
+ 	const char			*thread_comm;
++	const struct cpumask		*cpumask;
+ };
 =20
-+/* Serialize CPU ownership changes and the associated thread lifecycle. */
-+static DEFINE_MUTEX(idle_inject_lock);
+ int smpboot_register_percpu_thread(struct smp_hotplug_thread *plug_thread);
+diff --git a/kernel/smpboot.c b/kernel/smpboot.c
+index 3f60e8c..c618534 100644
+--- a/kernel/smpboot.c
++++ b/kernel/smpboot.c
+@@ -170,6 +170,9 @@ __smpboot_create_thread(struct smp_hotplug_thread *ht, un=
+signed int cpu)
+ 	struct task_struct *tsk =3D *per_cpu_ptr(ht->store, cpu);
+ 	struct smpboot_thread_data *td;
+=20
++	if (!cpumask_test_cpu(cpu, ht->cpumask))
++		return 0;
 +
- /**
-  * idle_inject_wakeup - Wake up idle injection threads
-  * @ii_dev: target idle injection device
-@@ -279,7 +283,8 @@ void idle_inject_stop(struct idle_inject_device *ii_dev)
- 		iit =3D per_cpu_ptr(&idle_inject_thread, cpu);
- 		iit->should_run =3D 0;
+ 	if (tsk)
+ 		return 0;
 =20
--		wait_task_inactive(iit->tsk, TASK_ANY);
-+		if (iit->tsk)
-+			wait_task_inactive(iit->tsk, TASK_ANY);
- 	}
-=20
- 	cpu_hotplug_enable();
-@@ -319,12 +324,12 @@ static int idle_inject_should_run(unsigned int cpu)
-  * idle
-  *
-  * This function creates an idle injection control device structure for the
-- * given set of CPUs and initializes the timer associated with it. This
-+ * given set of CPUs, registers their kthreads and initializes the timer. Th=
-is
-  * function also allows to register update()callback.
-  * It does not start any injection cycles.
-  *
-- * Return: NULL if memory allocation fails, idle injection control device
-- * pointer on success.
-+ * Return: NULL if allocation or thread registration fails, or a CPU is alre=
-ady
-+ * registered; idle injection control device pointer on success.
-  */
-=20
- struct idle_inject_device *idle_inject_register_full(struct cpumask *cpumask,
-@@ -342,6 +347,8 @@ struct idle_inject_device *idle_inject_register_full(stru=
-ct cpumask *cpumask,
- 	ii_dev->latency_us =3D UINT_MAX;
- 	ii_dev->update =3D update;
-=20
-+	mutex_lock(&idle_inject_lock);
-+
- 	for_each_cpu(cpu, to_cpumask(ii_dev->cpumask)) {
-=20
- 		if (per_cpu(idle_inject_device, cpu)) {
-@@ -352,6 +359,20 @@ struct idle_inject_device *idle_inject_register_full(str=
-uct cpumask *cpumask,
- 		per_cpu(idle_inject_device, cpu) =3D ii_dev;
- 	}
-=20
-+	ii_dev->threads =3D (struct smp_hotplug_thread) {
-+		.store =3D &idle_inject_thread.tsk,
-+		.setup =3D idle_inject_setup,
-+		.thread_fn =3D idle_inject_fn,
-+		.thread_comm =3D "idle_inject/%u",
-+		.thread_should_run =3D idle_inject_should_run,
-+		.cpumask =3D to_cpumask(ii_dev->cpumask),
-+	};
-+
-+	if (smpboot_register_percpu_thread(&ii_dev->threads))
-+		goto out_rollback;
-+
-+	mutex_unlock(&idle_inject_lock);
-+
- 	return ii_dev;
-=20
- out_rollback:
-@@ -361,6 +382,8 @@ out_rollback:
- 		per_cpu(idle_inject_device, cpu_rb) =3D NULL;
- 	}
-=20
-+	mutex_unlock(&idle_inject_lock);
-+
- 	kfree(ii_dev);
-=20
- 	return NULL;
-@@ -372,11 +395,11 @@ EXPORT_SYMBOL_NS_GPL(idle_inject_register_full, "IDLE_I=
-NJECT");
-  * @cpumask: CPUs to be affected by idle injection
-  *
-  * This function creates an idle injection control device structure for the
-- * given set of CPUs and initializes the timer associated with it.  It does =
-not
-- * start any injection cycles.
-+ * given set of CPUs, registers their kthreads and initializes the timer. It
-+ * does not start any injection cycles.
-  *
-- * Return: NULL if memory allocation fails, idle injection control device
-- * pointer on success.
-+ * Return: NULL if allocation or thread registration fails, or a CPU is alre=
-ady
-+ * registered; idle injection control device pointer on success.
-  */
- struct idle_inject_device *idle_inject_register(struct cpumask *cpumask)
+@@ -227,6 +230,9 @@ static void smpboot_unpark_thread(struct smp_hotplug_thre=
+ad *ht, unsigned int cp
  {
-@@ -398,23 +421,15 @@ void idle_inject_unregister(struct idle_inject_device *=
-ii_dev)
+ 	struct task_struct *tsk =3D *per_cpu_ptr(ht->store, cpu);
 =20
- 	idle_inject_stop(ii_dev);
-=20
-+	mutex_lock(&idle_inject_lock);
++	if (!cpumask_test_cpu(cpu, ht->cpumask))
++		return;
 +
-+	smpboot_unregister_percpu_thread(&ii_dev->threads);
-+
- 	for_each_cpu(cpu, to_cpumask(ii_dev->cpumask))
- 		per_cpu(idle_inject_device, cpu) =3D NULL;
-=20
-+	mutex_unlock(&idle_inject_lock);
-+
- 	kfree(ii_dev);
+ 	if (!ht->selfparking)
+ 		kthread_unpark(tsk);
  }
- EXPORT_SYMBOL_NS_GPL(idle_inject_unregister, "IDLE_INJECT");
--
--static struct smp_hotplug_thread idle_inject_threads =3D {
--	.store =3D &idle_inject_thread.tsk,
--	.setup =3D idle_inject_setup,
--	.thread_fn =3D idle_inject_fn,
--	.thread_comm =3D "idle_inject/%u",
--	.thread_should_run =3D idle_inject_should_run,
--};
--
--static int __init idle_inject_init(void)
--{
--	return smpboot_register_percpu_thread(&idle_inject_threads);
--}
--early_initcall(idle_inject_init);
+@@ -246,6 +252,9 @@ static void smpboot_park_thread(struct smp_hotplug_thread=
+ *ht, unsigned int cpu)
+ {
+ 	struct task_struct *tsk =3D *per_cpu_ptr(ht->store, cpu);
+=20
++	if (!cpumask_test_cpu(cpu, ht->cpumask))
++		return;
++
+ 	if (tsk && !ht->selfparking)
+ 		kthread_park(tsk);
+ }
+@@ -269,6 +278,9 @@ static void smpboot_destroy_threads(struct smp_hotplug_th=
+read *ht)
+ 	for_each_possible_cpu(cpu) {
+ 		struct task_struct *tsk =3D *per_cpu_ptr(ht->store, cpu);
+=20
++		if (!cpumask_test_cpu(cpu, ht->cpumask))
++			continue;
++
+ 		if (tsk) {
+ 			kthread_stop_put(tsk);
+ 			*per_cpu_ptr(ht->store, cpu) =3D NULL;
+@@ -281,28 +293,41 @@ static void smpboot_destroy_threads(struct smp_hotplug_=
+thread *ht)
+  * 					    to hotplug
+  * @plug_thread:	Hotplug thread descriptor
+  *
+- * Creates and starts the threads on all online cpus.
++ * Creates and starts the threads on online CPUs selected by the descriptor's
++ * cpumask, or all online CPUs if no mask is specified.
++ *
++ * Return: 0 on success, -EBUSY if a registered descriptor shares the same t=
+ask
++ * storage and has an overlapping CPU mask, or a thread creation error.
+  */
+ int smpboot_register_percpu_thread(struct smp_hotplug_thread *plug_thread)
+ {
++	struct smp_hotplug_thread *ht;
+ 	unsigned int cpu;
+-	int ret =3D 0;
++	int ret;
++
++	if (!plug_thread->cpumask)
++		plug_thread->cpumask =3D cpu_possible_mask;
++
++	guard(cpus_read_lock)();
++	guard(mutex)(&smpboot_threads_lock);
++
++	list_for_each_entry(ht, &hotplug_threads, list) {
++		if (ht->store !=3D plug_thread->store)
++			continue;
++		if (WARN_ON_ONCE(cpumask_intersects(ht->cpumask, plug_thread->cpumask)))
++			return -EBUSY;
++	}
+=20
+-	cpus_read_lock();
+-	mutex_lock(&smpboot_threads_lock);
+ 	for_each_online_cpu(cpu) {
+ 		ret =3D __smpboot_create_thread(plug_thread, cpu);
+ 		if (ret) {
+ 			smpboot_destroy_threads(plug_thread);
+-			goto out;
++			return ret;
+ 		}
+ 		smpboot_unpark_thread(plug_thread, cpu);
+ 	}
+ 	list_add(&plug_thread->list, &hotplug_threads);
+-out:
+-	mutex_unlock(&smpboot_threads_lock);
+-	cpus_read_unlock();
+-	return ret;
++	return 0;
+ }
+ EXPORT_SYMBOL_GPL(smpboot_register_percpu_thread);
+=20
+@@ -310,7 +335,7 @@ EXPORT_SYMBOL_GPL(smpboot_register_percpu_thread);
+  * smpboot_unregister_percpu_thread - Unregister a per_cpu thread related to=
+ hotplug
+  * @plug_thread:	Hotplug thread descriptor
+  *
+- * Stops all threads on all possible cpus.
++ * Stops all threads associated with the descriptor, including offline CPUs.
+  */
+ void smpboot_unregister_percpu_thread(struct smp_hotplug_thread *plug_thread)
+ {
