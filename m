@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796903972;
-	b=NmY7BMXukB00bF4YmJYVoSWjMMJQoz6J1gBGD/qw8hYGEEJeoHjpdxUaDFPsgxQk1oGy
-	 RJY1/0443INyVRIuA/y78rw1lS4fc+IsO6CciNa5YNiqy3quZMJ688ldf6thzBCGhvD1d
-	 AHXz7qmwaSr3LVA1U9/I/cRR0QcoEmTn8sXGyEYhRQ1/CiZNGLw+f1pVYsUMtiGqDVcJc
-	 oH0Egq+FrmgJSvkTfHwUdMnZnyEQRbwDjsY/Oi14D9SNco4RLJubxm3/HgERgMvTzoYbx
-	 f9/taeyDuZzv9/4F3UE80AOm5yeJyE2PqdV/ABuhOr22qop+cm2NJNbVGkF4BHM+3kw==
+	b=FwYVpevcseSO1QqWB+sqHsciRJwAKTrheg1hCA6MV3f2TbiFwcMAClQb7eka/hosCOY2
+	 KeTBOABSO+ZbsRs1QsO/CgICpVs0fBbxCAmCroOpzBR3xsTlmoYHBXCddgOElUySudDNT
+	 eIjd5XJtzy4M0rK+XL+yR4z4ANbRgMv8Ov9QJxPFvQiVr3sjffTGITPmoKtp/aOON50Ao
+	 rZtBTEHqaEqx4W0aOU5gGhhyDsUw96CSis4wmwkw334gTir2BL6TpdLTGJ/b6ZiuI/hFk
+	 rCHJip6anvLq6WaJkYUNTzEqapj39MIH4Q9sDXeCm7v08BqOQQRHvzhAihFsBjajQzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796903972;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=VxHbH/4/2XFF5UAs/knUs8rCK0XW2CsLNT0kZtJvPPU=;
-	b=rpuRgWHKGfRmj/OzcmeGNFhpUrsuLL79uURsLtLGFt+S2Zab6yCBfasVoVKKCeXCW0Sm
-	 TqaYsz68LurGCV1aWRsEgOaJSYISUVUQrkKMZp4x+jz7txV4XiyTVhxpWAXl2OMVmTk8t
-	 GSCgbecWvev9tBXidtuv6h2AoTK79PGBaUF9//TtBCY1S5OremSKJuYWSmVdD+0OYl0LO
-	 fhQwhhBI/cEduLdXDB+xgbY8PkGh+nD0pUw1tygifFtX0Mw64uWVw5kI2tDgGry+vgomm
-	 mt8kggAawtM1pAc+lbYCBZV5C7uqj7exV+aXI9KbTEu7OCCWhxFBN7QSWKMrZj81YXQ==
+	bh=F3MvFrvEev4Efx4NXkfXOM2cof7w7EWZkU7mzTEXum0=;
+	b=YA+4sKSbw7QEiWeCjQGZ/Ub09apcYwBoH6IYaM0bQFBeD1qCNcifXEQiBQRgySeclg8N
+	 bPn5Me3pA4kXwxBrClpM+IKAHJDy/OFMxOMRJPR9IrRBcSEUeVoGYeDLWmK7yb6oG0Q1S
+	 xPNnke52FXzsBJOljzY4sxM5juHVKpZ65AkOQlHDjfugYPBpXrTwPAqCFjfgV8A9IiqpH
+	 MvUeU2ShtlSPr9OjZUqOfLXy5fims/v7QBchw98yqMra4AmCmdochPnklPs72sK5dYf3L
+	 XP73eYtLu+HocYN6QqD6en0eOCG0Y2Zteho/00Vn9rXIkyZXhzqfBLDDO+UX1PVa2rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=JzHfKxQt;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=6SMA+kLb;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=MlZNqNJ4;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=qqsGUx0H;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B8E606A33A
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 11:59:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0B8E606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71A3F606A31A
+	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 11:59:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71A3F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=JzHfKxQt;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=6SMA+kLb
-Date: Thu, 10 Dec 2026 11:59:27 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=MlZNqNJ4;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=qqsGUx0H
+Date: Thu, 10 Dec 2026 11:59:29 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796903969;
+	s=2020; t=1796903970;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=VxHbH/4/2XFF5UAs/knUs8rCK0XW2CsLNT0kZtJvPPU=;
-	b=JzHfKxQtdaWqdl//+COYbZ2dWfVWo+QO0WDQjrfH3KXvtW0/2d6EZ4T6wRA1+Ei4ysVeVH
-	3Sbw73lkY9GBXXNYWSvHv+kDVuJoVnVRjjVXowdhoC3DwqloZSxWYYZomrVi6J2ADb5RKn
-	6akIb9+vcrUzEQHuqpoSB+w75pdyL/BTWp9LYRVeeUbKxIMtWzScmBhVUOWpaaOkqbt8h3
-	H5DXuFiW0/HYdBCpjf/dAvbRs8f24gj6pUeXrN8GuHbw9oSM8j2HB5WGjLrFiQbpkt6Kgi
-	M8m49MnkrLs+bN+QXO0YMzR6lv2wr7g5hmqw7Y2ojRs030eHGpBUBjg3naUvQw==
+	bh=F3MvFrvEev4Efx4NXkfXOM2cof7w7EWZkU7mzTEXum0=;
+	b=MlZNqNJ4IwoDF/QtB7HaQP8ygy3qoGnfpxOeBbNK0oi0/N9xj4SZXnhSfjwG04J8YY3oWz
+	TmHQx/P611q4MaCWlVXN2Xd7u83OZYUVijrpbQQbmoY6nyLwTljW/XIZcDBiwKL+Ca0t3A
+	zrmBc3gE2N6bpGJh5wMdRPwhnL3MIUQMIvb7s8KGFOQLGszvD8WCqpFiAN07UK7vuZUiYz
+	qAQyA13iBaKLP5fGjv8r1EsSDH4Q48fw2KAaleNvPOuOkjWeE47+Er12v9BQqfzgWtn0GV
+	hfdhf6FQ+XGvErUGdiuysWT/zorEAgPbteJ17oraY/z3Gi8lzFgB1zAtxJODfw==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796903969;
+	s=2020e; t=1796903970;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=VxHbH/4/2XFF5UAs/knUs8rCK0XW2CsLNT0kZtJvPPU=;
-	b=6SMA+kLbMgq9I/Kc1RBRwce04zMQQ7zRyJkkAeh0NNAd+T+3vtDa1V4H4p7sO/1QULqWpN
-	zHFBTzIRK/mqrODA==
+	bh=F3MvFrvEev4Efx4NXkfXOM2cof7w7EWZkU7mzTEXum0=;
+	b=qqsGUx0H0w7I75S1BqD7yEyhXiADljEZfze+zA36W1JXnEw9L3qOIf0+CctGGb5Xrz6rg5
+	a7j7vy3RUT9sqTCw==
 From: "thermal-bot for Maciej Wieczor-Retman" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-pm@vger.kernel.org
 To: linux-pm@vger.kernel.org
-Subject: [thermal: thermal/linux-next] ACPICA: utilities: Clear NextObject so
- the outer loop doesn't read it
+Subject: [thermal: thermal/linux-next] ACPICA: dispatcher: Fix zero size
+ non-NULL PCC buffer pointer
 Cc: "Maciej Wieczor-Retman" <maciej.wieczor-retman@intel.com>,
  "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, daniel.lezcano@kernel.org
-In-Reply-To: =?utf-8?q?=3C1c2723e61e00079e653cb072076c8fa0d0ad2db0=2E1795194?=
+In-Reply-To: =?utf-8?q?=3C2747c1067c076700bb55a4e9f76a30905ce400ed=2E1795194?=
  =?utf-8?q?329=2Egit=2Emaciej=2Ewieczor-retman=40intel=2Ecom=3E?=
-References: =?utf-8?q?=3C1c2723e61e00079e653cb072076c8fa0d0ad2db0=2E17951943?=
+References: =?utf-8?q?=3C2747c1067c076700bb55a4e9f76a30905ce400ed=2E17951943?=
  =?utf-8?q?29=2Egit=2Emaciej=2Ewieczor-retman=40intel=2Ecom=3E?=
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
@@ -80,7 +80,7 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179690396765.2286038.13225810209174021756.tip-bot2@tip-bot2>
+Message-ID: <179690396917.2286038.7218870912342951531.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -91,42 +91,54 @@ Content-Transfer-Encoding: quoted-printable
 The following commit has been merged into the thermal/linux-next branch of th=
 ermal:
 
-Commit-ID:     c155b2ccca7532260f3aa0b67cf1b1f10c5746b8
+Commit-ID:     4f3610c40196693b13b6fd5bb99b17d81b8b5223
 Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.=
-git//c155b2ccca7532260f3aa0b67cf1b1f10c5746b8
+git//4f3610c40196693b13b6fd5bb99b17d81b8b5223
 Author:        Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>
-AuthorDate:    Fri, 20 Nov 2026 18:19:01 +01:00
+AuthorDate:    Fri, 20 Nov 2026 18:19:00 +01:00
 Committer:     Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 CommitterDate: Thu, 26 Nov 2026 14:41:37 +01:00
 
-ACPICA: utilities: Clear NextObject so the outer loop doesn't read it
+ACPICA: dispatcher: Fix zero size non-NULL PCC buffer pointer
 
-If the inner 'while (PrevObject)' loop exits after NextObject was
-already set to the PrevObject->Notify.Next[i], then at the end of the
-outer loop, 'if (NextObject)' check will save that discarded object.
+Zero sized PCC buffers still get allocated, so they pass the null checks
+and can cause writes to unallocated memory.
 
-Set the unwanted NextObject to NULL before breaking the inner loop so it
-doesn't get saved for the next iteration of the outer loop.
+Skip the allocation if the region length is zero or the
+AOPOBJ_DATA_VALID flag is not set as otherwise the disassembler will
+emit warnings on every PCC Field().
 
-Link: https://github.com/acpica/acpica/commit/942f4fcfb1ce
+Link: https://github.com/acpica/acpica/commit/0f58983617c2
+Fixes: aa6ec56b574d ("ACPICA: ACPI 6.3: add PCC operation region support for =
+AML interpreter")
 Signed-off-by: Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>
-Link: https://patch.msgid.link/1c2723e61e00079e653cb072076c8fa0d0ad2db0.17951=
+Link: https://patch.msgid.link/2747c1067c076700bb55a4e9f76a30905ce400ed.17951=
 94329.git.maciej.wieczor-retman@intel.com
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 ---
- drivers/acpi/acpica/utdelete.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/acpi/acpica/dsfield.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/drivers/acpi/acpica/utdelete.c b/drivers/acpi/acpica/utdelete.c
-index 57a0de6..7645c14 100644
---- a/drivers/acpi/acpica/utdelete.c
-+++ b/drivers/acpi/acpica/utdelete.c
-@@ -519,6 +519,7 @@ acpi_ut_update_object_reference(union acpi_operand_object=
- *object, u16 action)
- 				while (prev_object) {
- 					if (prev_object->common.type !=3D
- 					    ACPI_TYPE_LOCAL_NOTIFY) {
-+						next_object =3D NULL;
- 						break;
- 					}
- 					next_object =3D
+diff --git a/drivers/acpi/acpica/dsfield.c b/drivers/acpi/acpica/dsfield.c
+index 5d0dfe4..d091453 100644
+--- a/drivers/acpi/acpica/dsfield.c
++++ b/drivers/acpi/acpica/dsfield.c
+@@ -530,6 +530,18 @@ acpi_ds_create_field(union acpi_parse_object *op,
+ 	if (info.region_node->object->region.space_id =3D=3D
+ 	    ACPI_ADR_SPACE_PLATFORM_COMM &&
+ 	    !region_node->object->field.internal_pcc_buffer) {
++		/*
++	   * If AOPOBJ_DATA_VALID flag is not set the region operands is not
++	   * evaluated (e.g. disassembler), nothing to allocate.
++	   * Also avoid a zero-size allocation which may yield a non-NULL pointer
++	   */
++
++		if (!(info.region_node->object->common.flags &
++		      AOPOBJ_DATA_VALID) ||
++		    (!info.region_node->object->region.length)) {
++			return_ACPI_STATUS(AE_OK);
++		}
++
+ 		region_node->object->field.internal_pcc_buffer =3D
+ 		    ACPI_ALLOCATE_ZEROED(info.region_node->object->region.
+ 					 length);
