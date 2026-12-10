@@ -1,76 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903932;
-	b=JsyBO8DZFqIV076aC0WQfBK1ZQTo7yxYuBDldf+Vm2jwT9/etidXKgyjv3hHtTCiiYaJ
-	 5KNSKHSt7BQWaRIzCmrLXBZHWkn3B/3fB72NKGpo1eZ2MRCKDUo1QQGAs6VdZPoA5xl9b
-	 Phq6HaQMNun8GbdKyqeMs1plIRo/ZTj07/QdiJ3/Un+vR0+3gb7NX15dz/c7QVf+sgr+J
-	 gCd0XUKBnrmOI6rk681M7CrXcfUzNWp+qW0q5cAYSLpiVoWBCeqrCRfeILmfhXcoWiSjS
-	 wdGL+DIAjmV9NvGMRSOuBNniwMc3+WQvdGQ4YcEaAiGSPqB1ktt2MiD71hNoiBpmTTA==
+	t=1796903934;
+	b=2W7WJGlAHijCbFd2wDPPrOgH8oWRKAQz1O0r1Qmh322ToRek4rczvjebAz0Bm0XVaDzv
+	 anvsSynMRnMkQzs1MPGo/pUiFTyTAJkqm7+OQbY9ra5yzJSu6L+dFP3oiu5CyAweHiRzn
+	 51obv2DcTyP5swmzeZwoseNaiJAsk5rl/y1ih6x8nhsryoitUlMvoxOuuNCDOruKSHcwJ
+	 2JbsrIb82PDWkTVTIskUHiOwAcBtJxmihukMikoPUQy4ZGMbCr2TC3vOawIbpYBuKdyLB
+	 HLFHjtDO353Ff8hsny0Ek+e+3fuLRSvYYudxmoqnPzkTziUVfdhwzSF699PKtXmyO5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903934;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=wPelcRNQoW1NsOcluadJGb2RNbdJYhD2jT+0O8R7DBU=;
-	b=DhdqHaJZll5SqOMZ2wY+d8XlgNk2hfiynOaB2LDFMnaMgFMA5OkSy9TtyCpgp/483J6F
-	 5qqnblOlLF974PcErO8o1oxrGO/6Vog/VeNQXfOLxahbHGKsYVHoqs19ncY9GWjrE8ps6
-	 Hv3o6HhmJnGyFN0qmMqP9+DZXvGEg1/mE2CGZgEgrfU2tihMBGs9tRn7Xipx+F6v2Fw0E
-	 cE1nBHqbchXEQntaWvbkzkiAZtMX345P4QdKwREG1HGF87EdeO9mxB4awzQyBNgDr8Nkj
-	 befndU3F3MveaigvbUQv8MhlQ3kE/cCov8ZWe4oRFHTpVf3z5i4vvt6Ftz6rcw7uqoQ==
+	bh=OL6uvadBb+piUCdvaGWuoks4WXE7iWG0bIawTNBWRG0=;
+	b=F8TaGI28cvLwX+GEFKn7LFj3p8CIvD7Mj4zwg2mAV1RX3hHNUTz67TVwjh3/BC05M+QB
+	 Rz98kSBjKZCXASqknBT1ZQGCQmUjNF09c7O3M202GfHAk7zH8o1T5zVBwocZikvsfotOS
+	 iED0KQTpRNiqS90MuXLPu7p44GyZTXLd0+fBX9oV3qJfz/43kCtNVm4n0iytPqDHM8Izw
+	 ZQFOCvBRm/c4CEEVsFrZqALJe8iNFyLLHUoqHn0fbnK/7JwsUkqQRRQO45uRyhCB3eOJN
+	 AGR/r+UUrUTwVgv1iWaNZ45EUwjo+nyFhGu/oxLmA5p+apObiJeh+dhceI4LBz+p4kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=j3kESD69;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=fwtd4TAc;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=LXm3ELFR;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=hPNlFD2h;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68465606A323
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 11:58:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68465606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAD98606A31D;
+	Thu, 10 Dec 2026 11:58:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAD98606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=j3kESD69;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=fwtd4TAc
-Date: Thu, 10 Dec 2026 11:58:49 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=LXm3ELFR;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=hPNlFD2h
+Date: Thu, 10 Dec 2026 11:58:50 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796903930;
+	s=2020; t=1796903932;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=wPelcRNQoW1NsOcluadJGb2RNbdJYhD2jT+0O8R7DBU=;
-	b=j3kESD69hxxVnT+qAb3Be3ZfXF007nv3lS7RDGwLkbVXOhYwJ/MsoRChYbI/rUwHrmOilE
-	Cq+u1J745Kvs/4nV+RxQpTWSHdCT5LFbFa9CITGMzBoGro7UH4jzPC0N/iYNWbKbGR0RKG
-	2vrP8nNRutAG7E9FhBBjLDPVTB2JRax9jpQhSEUM+OHexzKomrM3ukh6OP+rlSEN69sMH6
-	E6GkipovhIz+17ujkahWXZFvcW4bEMUafR3kJkFbnJjysmCjgnBsmGQye7nKIJZVHjqvLi
-	sIVFxUKwQZdv6qBFOLc6M6T4mtBSA2y+TUmOOGtXSgSTamxKXs2JUMSkBOOR0A==
+	bh=OL6uvadBb+piUCdvaGWuoks4WXE7iWG0bIawTNBWRG0=;
+	b=LXm3ELFRIJ3WrC3SdUaduoEr6ukJNmB3SlHvyrxTT2i+mK4fN3RQLRvt6UHGE5a8XotUzF
+	ASSU8s5WQNyHp2iZ85S8DiK6GIMTKwX9LTRUbvHeVoxkkbdEIPXi26fAvvKN75th3NL3Cc
+	BBN5Vd3rAgG6TCkpnOYaDQOpNbU5QCuA0hxva6F+zRAZ0fEAvWeys3ho4UWqvvDSzaRSwf
+	O3aon4rnC4koZ/mfK4D6QEXsX/qP6jBtb8mJfDBktGJ4EAXryPvDVM5jyG9qZUlPS4n0lF
+	rOaNR3EyIaOEt5jwP7p0R0NyYxMaJu/2rfZlIi3XMvUYp6fMNH+lyqJzW3F0vQ==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796903930;
+	s=2020e; t=1796903932;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=wPelcRNQoW1NsOcluadJGb2RNbdJYhD2jT+0O8R7DBU=;
-	b=fwtd4TAcg3mdOllnIcQefR96g0eAtgN2o+KqYUVTTFzLnBgG3WwjpCIoGnJ1AuR2rBw+PQ
-	VzV4/yWtCBADxRAw==
-From: "thermal-bot for Moncef Mechri" <tip-bot2@linutronix.de>
+	bh=OL6uvadBb+piUCdvaGWuoks4WXE7iWG0bIawTNBWRG0=;
+	b=hPNlFD2hlFDb/ZcUZ3mkmaMJtFQmKeCCz9Ag/hxBBvaXOkDfKN2nxlGe47Hbl10DdFwxur
+	ujesiig6Ss9EeiCw==
+From: "thermal-bot for Xiuqi Xu" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-pm@vger.kernel.org
 To: linux-pm@vger.kernel.org
-Subject: [thermal: thermal/linux-next] ACPI: LPIT: Avoid u64 multiplication
- overflow in residency counters
-Cc: Moncef Mechri <moncef.mechri@gmail.com>,
+Subject: [thermal: thermal/linux-next] ACPI: resource: Do IRQ override on
+ MECHREVO GM6XG0X
+Cc: stable@vger.kernel.org, Xiuqi Xu <cagedbird043@gmail.com>,
  "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, daniel.lezcano@kernel.org
-In-Reply-To:
- <20261130-acpi-lpit-residency-overflow-v1-1-baa9d8b085ce@gmail.com>
-References:
- <20261130-acpi-lpit-residency-overflow-v1-1-baa9d8b085ce@gmail.com>
+In-Reply-To: <20261123-acpi-mechrevo-gm6xg0x-v1-1-8ad76455267e@gmail.com>
+References: <20261123-acpi-mechrevo-gm6xg0x-v1-1-8ad76455267e@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -80,7 +78,7 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179690392918.2286038.8957414574977559138.tip-bot2@tip-bot2>
+Message-ID: <179690393075.2286038.14472353298139022068.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -91,118 +89,54 @@ Content-Transfer-Encoding: quoted-printable
 The following commit has been merged into the thermal/linux-next branch of th=
 ermal:
 
-Commit-ID:     06911ab63c9ce1d93753d992367481b0e94e2eea
+Commit-ID:     78abd53eeb28aa7fbef548bc74fc64bd7568a08e
 Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.=
-git//06911ab63c9ce1d93753d992367481b0e94e2eea
-Author:        Moncef Mechri <moncef.mechri@gmail.com>
-AuthorDate:    Mon, 30 Nov 2026 02:06:05 -03:00
+git//78abd53eeb28aa7fbef548bc74fc64bd7568a08e
+Author:        Xiuqi Xu <cagedbird043@gmail.com>
+AuthorDate:    Mon, 23 Nov 2026 15:51:57 +08:00
 Committer:     Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-CommitterDate: Wed, 02 Dec 2026 20:45:35 +01:00
+CommitterDate: Wed, 02 Dec 2026 20:12:22 +01:00
 
-ACPI: LPIT: Avoid u64 multiplication overflow in residency counters
+ACPI: resource: Do IRQ override on MECHREVO GM6XG0X
 
-lpit_read_residency_counter_us() converts a raw residency counter to
-microseconds as div64_u64(counter * 1000000ULL, frequency). The
-multiplication overflows u64 once the counter exceeds U64_MAX / 1000000,
-about 1.8e13 ticks, so a wide counter can wrap in the conversion long
-before the hardware counter rolls over.
+The MECHREVO Jiaolong16S Series laptop (board name GM6XG0X) has the
+same problem as the Jiaolong17KS (GM7XG0M) already listed: the DSDT
+describes the keyboard IRQ as Edge, ActiveLow, Shared, so the internal
+keyboard does not work.
 
-On a Dell XPS 13 7390 (i7-10710U), the LPIT CPU residency counter is
-MSR 0x632, 64 bits wide, with a counter frequency of 0, so
-lpit_update_residency() uses tsc_khz (1,599,960 kHz at that point). The
-exported low_power_idle_cpu_residency_us therefore wraps after about
-11,529 s (3.2 hours) of total residency. On that laptop, MSR 0x632 read
-36462035739024 while the sysfs file showed 11259838786 us, which is
-exactly ((36462035739024 * 1000000) mod 2^64) / 1599960000. The
-correct value is 22789342070 us. Across a 20,995 s suspend-to-idle the
-sysfs value went up by only 9,464 s, which made the package look as if
-it had been in C10 for less than half of the suspend.
+Add it to irq1_edge_low_force_override[] to make the internal keyboard
+work.
 
-The memory-mapped system residency counter on this laptop is 32 bits
-wide at 9580 Hz, so its conversion cannot overflow there.
+Tested on a GM6XG0X (AMD Ryzen 7 7840H, BIOS N.1.24MRO14) with a DSDT
+override that changes the PS2K IRQ descriptor to Edge, ActiveHigh, which
+is what this override does. The keyboard works with no other kernel
+parameters.
 
-Convert whole seconds and the remainder separately. The remainder is
-smaller than the frequency, so mul_u64_u64_div_u64() can scale it
-without overflowing, and its quotient always fits in u64. Applied to
-the full counter instead, that helper would raise #DE on x86-64 when the
-quotient does not fit, which the frequency =3D 1 fallback in
-lpit_update_residency() could cause. Use the new helper for both the
-FFH and the memory-mapped counters.
-
-The result is now exact whenever it fits in u64. One that does not,
-which takes a frequency below 1 MHz, still wraps modulo 2^64.
-
-Checked in userspace against an exact 128-bit computation, including
-frequencies up to U64_MAX and 2 million pseudorandom inputs. On the
-same laptop, a test module containing the same helper ran it in kernel
-context on boundary inputs and on the live MSR value, and matched the
-expected u64 results, including the wrap when the quotient exceeded
-U64_MAX. The patched file was compile-tested with W=3D1 against
-Fedora 7.3.6 x86-64 headers; a kernel with this patch has not been
-booted.
-
-Fixes: eeb2d80d502a ("ACPI / LPIT: Add Low Power Idle Table (LPIT) support")
-Signed-off-by: Moncef Mechri <moncef.mechri@gmail.com>
-[ rjw: Moved the new comment inside the new function and trimmed it ]
-Link: https://patch.msgid.link/20261130-acpi-lpit-residency-overflow-v1-1-baa=
-9d8b085ce@gmail.com
+Fixes: 9946e39fe8d0 ("ACPI: resource: skip IRQ override on AMD Zen platforms")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xiuqi Xu <cagedbird043@gmail.com>
+Link: https://patch.msgid.link/20261123-acpi-mechrevo-gm6xg0x-v1-1-8ad7645526=
+7e@gmail.com
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 ---
- drivers/acpi/acpi_lpit.c | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+ drivers/acpi/resource.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/acpi/acpi_lpit.c b/drivers/acpi/acpi_lpit.c
-index b8d98b1..89912b3 100644
---- a/drivers/acpi/acpi_lpit.c
-+++ b/drivers/acpi/acpi_lpit.c
-@@ -8,6 +8,7 @@
-=20
- #include <linux/cpu.h>
- #include <linux/acpi.h>
-+#include <linux/math64.h>
- #include <asm/msr.h>
- #include <asm/tsc.h>
- #include "internal.h"
-@@ -22,6 +23,21 @@ struct lpit_residency_info {
- static struct lpit_residency_info residency_info_mem;
- static struct lpit_residency_info residency_info_ffh;
-=20
-+static u64 lpit_residency_us(u64 count, u64 frequency)
-+{
-+	u64 rem, sec;
-+
-+	/*
-+	 * Multiplying the full counter by 1000000 overflows u64 once it exceeds
-+	 * about 1.8e13 ticks (about 3.2 hours at 1.6 GHz), so convert whole
-+	 * seconds and the remainder separately. The remainder is below the
-+	 * frequency, so its scaled quotient is below 1000000 and cannot
-+	 * overflow.
-+	 */
-+	sec =3D div64_u64_rem(count, frequency, &rem);
-+	return sec * 1000000ULL + mul_u64_u64_div_u64(rem, 1000000ULL, frequency);
-+}
-+
- static int lpit_read_residency_counter_us(u64 *counter, bool io_mem)
- {
- 	int err;
-@@ -35,7 +51,7 @@ static int lpit_read_residency_counter_us(u64 *counter, boo=
-l io_mem)
- 		if (error)
- 			return error;
-=20
--		*counter =3D div64_u64(count * 1000000ULL, residency_info_mem.frequency);
-+		*counter =3D lpit_residency_us(count, residency_info_mem.frequency);
- 		return 0;
- 	}
-=20
-@@ -47,7 +63,7 @@ static int lpit_read_residency_counter_us(u64 *counter, boo=
-l io_mem)
-=20
- 		*counter &=3D mask;
- 		*counter >>=3D residency_info_ffh.gaddr.bit_offset;
--		*counter =3D div64_u64(*counter * 1000000ULL, residency_info_ffh.frequency=
-);
-+		*counter =3D lpit_residency_us(*counter, residency_info_ffh.frequency);
- 		return 0;
- 	}
-=20
+diff --git a/drivers/acpi/resource.c b/drivers/acpi/resource.c
+index 0a944ba..e6cf910 100644
+--- a/drivers/acpi/resource.c
++++ b/drivers/acpi/resource.c
+@@ -560,6 +560,12 @@ static const struct dmi_system_id irq1_edge_low_force_ov=
+erride[] =3D {
+ 		},
+ 	},
+ 	{
++		/* MECHREVO Jiaolong16S Series GM6XG0X */
++		.matches =3D {
++			DMI_MATCH(DMI_BOARD_NAME, "GM6XG0X"),
++		},
++	},
++	{
+ 		/* XMG APEX 17 (M23) */
+ 		.matches =3D {
+ 			DMI_MATCH(DMI_BOARD_NAME, "GMxBGxx"),
