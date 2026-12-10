@@ -1,74 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918458;
-	b=cfSk61G2uRVgF70ONIQ6bmLrd38W8+ZXoEkRSpGw2h7PvNnfVA2gXFe8lVfwzQ55Nd9h
-	 4rL8AuLjiDzX3FO0nBlPSspP+xMKluxd9vrRhjDCgC/Ik9aBdWRe17vTAlFHD+/nZuHt2
-	 fec5PgTPc864uXz3gXgLi7rrsTbxlG82s17sh9cOGxaOPbOCs3cpxnc6WHKZSQSANEA2Q
-	 ZzUa7zxchpZX6STs7APIc8xqeK0eQ8+mDChnjyoxNipErD6kcm+1tDV+uw/Y8vBqOE9Pi
-	 HvP2ItCuGOR3/Z3EkKdBENbGBFiWWD8R+yQNKpE/Rg9us0FpefjlznDUcl3egYfV1Xg==
+	t=1796918464;
+	b=I/QV9/8EGUNZc4JA0fChfZ0+5xyj5bAcQv5gt78pFT95JdZgpxK87NtP9M8Ac0DKmwj/
+	 yR7ES7wHjzAq5OwF8k8UdHBAPlvHuvcyJ5NBmiVL2zDeyGIlcrHugeEne38FW/Sm7JpTM
+	 4dUcGsrxMpm6ZFuLnrmF7yiNbPHQPcmCFTujJAlbtFnK8/hVWwCUu82+nBU61YhYz6H9E
+	 jHBFWuWFi8b8TwQiEjyq+oUrYciqYAOLhI19fbjY5JSm2uMp3NfCm13ic+hRUg8t1ZF49
+	 PfXLRegGl3aNJLExVQOEvopet4W9FNIUR42+Cjh08tfy6iBKs9WzHOSGqheLbac3+Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918458;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918464;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=CKOVt6/aT2tfL8lJvaaqomHviQQ2bNGot5vuMVioINI=;
-	b=GrrhYuTe3Z2NDe3X6UbYW2tThPn9jUk1JoG+qySI48aW0g8tvsSw0ls2NV+MWxLI0t0Y
-	 I1qEDAjxDdH1iKKDrNE+W6Ir+qRtP3ryHHYUO+1PmmhRUBfyWjoblP9fxHwEqS49b1wCR
-	 wFLs0mg4d2WdGkCpWiuxgIuPKHKNB51qdsDvhh872pwHy//YhyKPgcf+Kh/YX7d9WWuY6
-	 U/uk/+BuDnHncYYMgx0aOJngx+AQoP2ItjUHz9XwrtBKVSS/J2fpOwRF0cYV5dhkk7hFf
-	 ToP06TYa/8Ui8q/fYFfkz/qcmDM8Useh9219yI8DLMoSZalosa9tmnrR+nE4TvBCI+A==
+	 To:Subject:Cc:MIME-Version:Message-ID:Robot-ID:Robot-Unsubscribe:
+	 Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=3k0Dhp/TWuSRdUb4IT4izrPezHfL3me517jefGdVC7k=;
+	b=ihxcQPEi+KqLMJ++THG0KazHAePeIZkyrt6tRSkP9KCNcYkmmDUH8qccYX8Yjsl/Zkow
+	 MUzU8ZVxxHQd4NoNiQYJXOf7htxgikwO41rn2MZ0+Bw47wt3BEjLPUzczUKCaLzCPIgbg
+	 7ar55a1yewy/tcI1byoMguQnRd7ou9Zw9kyrmbThCAXz69UlQ7pXjklCjugKoZfA3sc46
+	 sL9WxPtnkW4r9E3bcPATkQQA9GRtHo8VZhqid58JG4H8BVk2/+vn1T+unZtC1Csoab9J4
+	 vbERRVVpzkF/IQSrjKuZHbZjb5j1RpwSABWU1clzIVlGfYM+1VjPYqX3JiQ003WJjgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=mpNPlfnA;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=QnKdp8vb;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=bcjPPEW+;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=cRun63ZN;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F0D7606A31D
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 16:00:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F0D7606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8997D606A31A;
+	Thu, 10 Dec 2026 16:01:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8997D606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=mpNPlfnA;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=QnKdp8vb
-Date: Thu, 10 Dec 2026 16:00:55 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=bcjPPEW+;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=cRun63ZN
+Date: Thu, 10 Dec 2026 16:01:00 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796918457;
+	s=2020; t=1796918462;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=CKOVt6/aT2tfL8lJvaaqomHviQQ2bNGot5vuMVioINI=;
-	b=mpNPlfnAyKGGwJ889b4mFjxCLFn4ZBNwKvfnR1lFEcoE5gKqaDvqngiVPCYbyRJXvugFOu
-	FNmNdyCXpam14mbr6hSHJuurtH9iD4jPRXzXng6WXxKFbXu1fT1xKJcsBLO1VMA/03p893
-	lo3ZT/cSrLa4jYYI8pwKzFcczDsVtw8I+Y2n+3nqGX0flxuVXMASYxr/JLykxOfYiwOpcT
-	2RZVPOigbUi6z7mQ8tD3b+Aq6Y2r1+Y5NNlatsPSzz8oDduHuL6tCYamHK5VDQEDJUWvBn
-	k7R5bjRRHOAGSOlSQMEo4YUZJSGEo9vZ24IMyVni3825OC7Uqk8vYh2juXh+9A==
+	 content-type:content-type:  content-transfer-encoding:content-transfer-encoding;
+	bh=3k0Dhp/TWuSRdUb4IT4izrPezHfL3me517jefGdVC7k=;
+	b=bcjPPEW+iVTXT/EFSi1aTsiDgRgzPs6xEh7anrmAryN3IoR37D/sDPr2oZnEPJZgoazUz1
+	piprF8ByiT3JWYTVJpQqI9A6AVYFVLa7jDK0sbf81NmSEstSxf/JRJdkNjs2/4W5xl8Kbt
+	x87ROW0hDrp4QAYCThu1VOGABagBcn1f4PHIZuFEbLVfYhtYRH4BLZR4s+H/hG/WaRoY6+
+	kJUQbf53UTl3o1fPGe7AjB9n75Qkqz9l2xmbMnQbXu1lyl5SKH7uAELkQ3gV+tFnKkEsze
+	kp3T9m6+qd2ogRxEgiJzmcuUutrGgqwl623d3n0O5PabVSpXDXJQkxrhGaXdjw==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796918457;
+	s=2020e; t=1796918462;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=CKOVt6/aT2tfL8lJvaaqomHviQQ2bNGot5vuMVioINI=;
-	b=QnKdp8vbzu/GYfWKxv6GdGzlcLz9po1fSgpmPkXQ2uI9rif56gsFlFD293I0E6gY4A0ybW
-	jZNe7NGR0/qDFlDg==
-From: "thermal-bot for Sumeet Pawnikar" <tip-bot2@linutronix.de>
+	 content-type:content-type:  content-transfer-encoding:content-transfer-encoding;
+	bh=3k0Dhp/TWuSRdUb4IT4izrPezHfL3me517jefGdVC7k=;
+	b=cRun63ZN1FQX+lwmhXQEpWo/5AjZOZUxlUzxLmp+EnBL3cAy39eCMF1IMt1vGWWmRFbNzE
+	qFGaV5rKTlXQ99DA==
+From: "thermal-bot for Lukas Beckmann" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-pm@vger.kernel.org
 To: linux-pm@vger.kernel.org
-Subject: [thermal: thermal/linux-next] thermal/debugfs: Fix truncated cooling
- state transition labels
-Cc: Sumeet Pawnikar <sumeet4linux@gmail.com>,
- "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, daniel.lezcano@kernel.org
-In-Reply-To: <20261120181620.12648-1-sumeet4linux@gmail.com>
-References: <20261120181620.12648-1-sumeet4linux@gmail.com>
+Subject: [thermal: thermal/linux-next] cpupower: fix use-after-free and stale
+ limits in frequency-set
+Cc: stable@vger.kernel.org, Lukas Beckmann <lbckmnn@mailbox.org>,
+ Shuah Khan <skhan@linuxfoundation.org>, daniel.lezcano@kernel.org
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -78,7 +72,7 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179691845531.3153827.1097107494727794255.tip-bot2@tip-bot2>
+Message-ID: <179691846004.3153827.9452529497586267137.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -89,64 +83,75 @@ Content-Transfer-Encoding: quoted-printable
 The following commit has been merged into the thermal/linux-next branch of th=
 ermal:
 
-Commit-ID:     2d4e237821a91fc66d0122bc0bf5ce9bdae7a38b
+Commit-ID:     9d1b92dc09af206256382c45f92de9952134c1c4
 Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.=
-git//2d4e237821a91fc66d0122bc0bf5ce9bdae7a38b
-Author:        Sumeet Pawnikar <sumeet4linux@gmail.com>
-AuthorDate:    Fri, 20 Nov 2026 23:46:20 +05:30
-Committer:     Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-CommitterDate: Wed, 25 Nov 2026 14:07:07 +01:00
+git//9d1b92dc09af206256382c45f92de9952134c1c4
+Author:        Lukas Beckmann <lbckmnn@mailbox.org>
+AuthorDate:    Fri, 20 Nov 2026 23:17:57 +01:00
+Committer:     Shuah Khan <skhan@linuxfoundation.org>
+CommitterDate: Mon, 23 Nov 2026 13:59:23 -07:00
 
-thermal/debugfs: Fix truncated cooling state transition labels
+cpupower: fix use-after-free and stale limits in frequency-set
 
-cdev_tt_seq_show() can truncate cooling device transition labels
-in the trans_table debugfs output. The largest packed label,
-"65535->65535" needs 13 bytes including the terminator. A W=3D1
-build exposes this problem as a format-truncation error.
+do_new_policy() directly fills the unset fields of new_pol from the
+current CPU's policy. This is problematic because do_new_policy() is
+called with the same new_pol for multiple CPUs by do_one_cpu() in the
+slow path. This results in stale values in new_pol being applied
+(starting from the second CPU that should be changed), and even a
+use-after-free (for the governor string).
 
-The buffer was sized for an assumed maximum cooling state of 1024,
-but the transition identifier reserves 16 bits for each state and
-does not enforce that assumption. The signed identifier was also
-shifted directly, which can sign-extend the upper state when bit
-number 31 is set.
+Fix this by building the target policy from new_pol and the current
+policy in do_new_policy() instead of filling the missing values into
+new_pol.
 
-Decode the packed identifier through a u32 and size the buffer
-from the largest representable transition string. This prevents
-truncation and prints both state fields as unsigned values.
-
-Issue reproduced and verified with a W=3D1 build.
-
-Fixes: 755113d76786 ("thermal/debugfs: Add thermal cooling device debugfs inf=
-ormation")
-Signed-off-by: Sumeet Pawnikar <sumeet4linux@gmail.com>
-[ rjw: Subject tweak, changed ordering of local var definitions ]
-Link: https://patch.msgid.link/20261120181620.12648-1-sumeet4linux@gmail.com
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Link: https://lore.kernel.org/r/20261120-cpupower-freq-set-use-after-free-v4-=
+1-928675d53a23@mailbox.org
+Fixes: 7fe2f6399a84 ("cpupowerutils - cpufrequtils extended with quite some f=
+eatures")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lukas Beckmann <lbckmnn@mailbox.org>
+Signed-off-by: Shuah Khan <skhan@linuxfoundation.org>
 ---
- drivers/thermal/thermal_debugfs.c | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ tools/power/cpupower/utils/cpufreq-set.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/thermal/thermal_debugfs.c b/drivers/thermal/thermal_debu=
-gfs.c
-index da02d8f..0f7614e 100644
---- a/drivers/thermal/thermal_debugfs.c
-+++ b/drivers/thermal/thermal_debugfs.c
-@@ -322,14 +322,11 @@ static int cdev_tt_seq_show(struct seq_file *s, void *v)
- 		seq_puts(s, "Transition\tOccurrences\n");
+diff --git a/tools/power/cpupower/utils/cpufreq-set.c b/tools/power/cpupower/=
+utils/cpufreq-set.c
+index 06cd4b2..0808f1f 100644
+--- a/tools/power/cpupower/utils/cpufreq-set.c
++++ b/tools/power/cpupower/utils/cpufreq-set.c
+@@ -144,6 +144,7 @@ static unsigned long string_to_frequency(const char *str)
+ static int do_new_policy(unsigned int cpu, struct cpufreq_policy *new_pol)
+ {
+ 	struct cpufreq_policy *cur_pol =3D cpufreq_get_policy(cpu);
++	struct cpufreq_policy temp_pol;
+ 	int ret;
 =20
- 	list_for_each_entry(entry, &transitions[i], node) {
--		/*
--		 * Assuming maximum cdev states is 1024, the longer
--		 * string for a transition would be "1024->1024\0"
--		 */
--		char buffer[11];
-+		char buffer[sizeof("65535->65535")];
-+		u32 transition =3D entry->id;
-=20
--		snprintf(buffer, ARRAY_SIZE(buffer), "%d->%d",
--			 entry->id >> 16, entry->id & 0xFFFF);
-+		snprintf(buffer, sizeof(buffer), "%u->%u",
-+			 transition >> 16, transition & 0xffff);
-=20
- 		seq_printf(s, "%-10s\t%-10llu\n", buffer, entry->count);
+ 	if (!cur_pol) {
+@@ -152,15 +153,21 @@ static int do_new_policy(unsigned int cpu, struct cpufr=
+eq_policy *new_pol)
  	}
+=20
+ 	if (!new_pol->min)
+-		new_pol->min =3D cur_pol->min;
++		temp_pol.min =3D cur_pol->min;
++	else
++		temp_pol.min =3D new_pol->min;
+=20
+ 	if (!new_pol->max)
+-		new_pol->max =3D cur_pol->max;
++		temp_pol.max =3D cur_pol->max;
++	else
++		temp_pol.max =3D new_pol->max;
+=20
+ 	if (!new_pol->governor)
+-		new_pol->governor =3D cur_pol->governor;
++		temp_pol.governor =3D cur_pol->governor;
++	else
++		temp_pol.governor =3D new_pol->governor;
+=20
+-	ret =3D cpufreq_set_policy(cpu, new_pol);
++	ret =3D cpufreq_set_policy(cpu, &temp_pol);
+=20
+ 	cpufreq_put_policy(cur_pol);
+=20
