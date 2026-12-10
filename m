@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918413;
-	b=MjvYXS706cLtWjlpkOlv1HMRNxFHk8v//zwbHtCzTr5/G6BgkFICZUnRJFYwgc6cx4Fj
-	 pMuMhGN8DA9dhAR6o7XXbRIPPzZ0g4tG6z9WYSHRDtlQcn48ESetopcSeKfmW1aQmPHFn
-	 63sE6FQOUkmcipjjpdJqI9BaXqGvjqJ/fUgGnm1KydZdRvldGTyETQtqpLcWUCE4XIJWR
-	 KDeW1mVueE11nSxnopXOkFwZFkavvWSF4wuJ4gIlhGJirjWF1+i6Bv//gn8HDzgP+vJiP
-	 LfhaqbNiSFbhBmwYI104+eeGwcyp8uCUOZB76RRa4Bh5LuInHBZCNTB3eAlAly6KNBg==
+	t=1796918416;
+	b=xoqe3EO8Ukny/jDywvcGlTkgE7MaKxbcGge82GPCbJkZ/0PqpaPBmOynkvafuB56mLPn
+	 Vc3zxbH/Iz7hyBw4ye2/g1uFOl6qBwOK1zVhH5kvyBCcVjvYgHlsCIUz4HAZqjA59Tvld
+	 OrtvhZZbVB6coWTCj3D0f9pJeW/nGiX7fvXZZlzouiz2Bf4hvB4sIk4CEDCDHTCXiIGq9
+	 Yt0qMkwTwoiTHFpnaKvFM0Jg3WPWRpSslCmVsjZxt/HoZ59Oasp7V38+7qT2LNTRzA4lk
+	 tL4JNrHLAP8XeS0A1C1CSlAxnipMobslUPKYWaI1eXRI7TVSz/jAoDQX2tJI/pJchSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918416;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=wUlAvLHUs9rpr1PUlBw34iKxxu2jz9/WBn6IIo+A2/Y=;
-	b=bYABYmrYh3dxQ4m9A/sR1G3LRWjLmXgXQI5fcSXiI8lyzgbk+p148TOX05NT44Ltmfmn
-	 egTevC1f4VFlduHUhTs/yIclykJJu4YPcPfTXVJuCZvDUIm0FRVNiwywMrl1D+bz9zfYt
-	 zs8dUjQeopbiazWh42JpnSbLSj/ji/gHOB4O4bAIKP/OBVWJfDnOT+/fiWAkE2fp5cS+w
-	 Gzm9+RRZ5KqVeLxGYUxhX7MeJ9WxTZXqfIaid5UdzkeEjZk3KI0tHRS6CFUEZcxUv4zbg
-	 CxTe5lxiiDF05gpLc+++SFSB0+tkE4EXhGkpdYsraanlqKfEYAOdDU8zUY/OSYXoj/g==
+	bh=5+iIrRJXWRuYtoviO5vpl8RCetjNqItlRlRUQNfihsM=;
+	b=IJsqIyPxVsnOdDKds8q4MkhDezuRpAXPZM0dA/HVU8M/18XXGTdKD1GH4ikCeJwwRPcp
+	 rTBrUrOXJ+B8nmJW/cYXc7Hn1lwCkHcHL68GE+29CHlpo2TgYWeTf4wXx73akhoh9M4FZ
+	 XaIUbzwF5/7F5xpJJIqQlQTjs1fQ+9isHNB1j153OcOYfo2CQ2VbZw0Y11yLtVsefYwJw
+	 pDN1larHMRr2Yr4ZtIcGdqQQnETr4kUazwCyVB11np51yBalB7ldAFdzZ0E71Q0Z0YzU4
+	 w7JQk7H0hRUH9ofsFbXA7IFNISidfsVDwQI8rX/ODmkMVVOoYaA5aQrmYYpuK7dDDPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=25uECt1G;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="2jOf/BNm";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=B+3i9eZW;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=N1iR1qdS;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5524F606A6A0
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 16:00:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5524F606A6A0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ADFC60A2622
+	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 16:00:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ADFC60A2622
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=25uECt1G;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=2jOf/BNm
-Date: Thu, 10 Dec 2026 16:00:09 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=B+3i9eZW;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=N1iR1qdS
+Date: Thu, 10 Dec 2026 16:00:11 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796918411;
+	s=2020; t=1796918413;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=wUlAvLHUs9rpr1PUlBw34iKxxu2jz9/WBn6IIo+A2/Y=;
-	b=25uECt1GVHGDO9aVRnCcvUelohkBjyqbXd5s0of0aHxnCY7al59jyUE79Q9LOZO+STIfVi
-	w3iy7GU2jXjjseA7ZUPy5vRnRb2I7TCrsF3ylbRU6gN//VoPSVC2cK3UNuyqkKJwvjwL/k
-	zgeDesaC/iA8seiedd1huC/jQ8vkK7RCVyATWmQsrXamdnX6t9B9p+nmFMxOSV+HO+SjUS
-	YUBOtuea0d5cZYSp5TEL9IOiSif2e2H8/9vprj3DAP4yfyZrYoSn0w+Y1esS7hKGtqS20q
-	vnMDx6MHaijlh6jnJz/HRuXhO23Wr3QpXoEYE9xp8FGRAA8T7tU6HOgUh7atzw==
+	bh=5+iIrRJXWRuYtoviO5vpl8RCetjNqItlRlRUQNfihsM=;
+	b=B+3i9eZW8DwsSogC14aNIAwL1Mjc9BZ7HlMrw9XBsGePy6QvL8rwwPdwK95sn2mLqV7VG6
+	OBXgHr65rQ9rsgCbWRPMyjzaSdulpxMTOFGMMLirvhORhp5wvuqxig2nP0KWsL4ve4rAe7
+	ZebOeZAmxcyxsk4Ei3NcoAzi/e+2Z0f7bg1V+wIAUVe2UUwc9/+ob3qObm7EmGgp9iMjqv
+	ySkdSpTRhqf7xFtg4GBAuj9PvKSGuO9C3ZaGqc+W4cKlp6nSKEQEzsePevmNsl/Fc9GMHk
+	1MFO7bW0AIeBmT4RjxnbaXLHqGsydmzOsUf48oKq8F1UZs+RYaHxMi6pjeqE+Q==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796918411;
+	s=2020e; t=1796918413;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=wUlAvLHUs9rpr1PUlBw34iKxxu2jz9/WBn6IIo+A2/Y=;
-	b=2jOf/BNm3zE67y4y51gFxNgaORvQ62gWXLWCOT9oRj0+QeFSi42QSdZta+8AmksYGTdbxL
-	Ihh1Gm/8eilhGPCw==
-From: "thermal-bot for Pawel Chmielewski" <tip-bot2@linutronix.de>
+	bh=5+iIrRJXWRuYtoviO5vpl8RCetjNqItlRlRUQNfihsM=;
+	b=N1iR1qdSBuQ+zS7IeVR7mDI6ks+Jkp9PnbwqXT1jKxYb3wQG9u5SX3SK0ROUieL/SzKPOU
+	ccXIEM4EqGSbDwDA==
+From: "thermal-bot for Mario Limonciello (AMD)" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-pm@vger.kernel.org
 To: linux-pm@vger.kernel.org
-Subject:
- [thermal: thermal/linux-next] ACPICA: ACPI 6.5 Add support for the MISC table
-Cc: Pawel Chmielewski <pawel.chmielewski@intel.com>,
+Subject: [thermal: thermal/linux-next] ACPICA: Add ACPI_MSG_DEBUG to set
+ KERN_DEBUG for debug output
+Cc: "Mario Limonciello (AMD)" <superm1@kernel.org>,
  "Maciej Wieczor-Retman" <maciej.wieczor-retman@intel.com>,
  "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, daniel.lezcano@kernel.org
-In-Reply-To: =?utf-8?q?=3Ce9cc7ab5219926220c7af1e968548bb033366f00=2E1795194?=
+In-Reply-To: =?utf-8?q?=3Cf8a7b2b9416e1de4675bd5867472641c51fc13e0=2E1795194?=
  =?utf-8?q?329=2Egit=2Emaciej=2Ewieczor-retman=40intel=2Ecom=3E?=
-References: =?utf-8?q?=3Ce9cc7ab5219926220c7af1e968548bb033366f00=2E17951943?=
+References: =?utf-8?q?=3Cf8a7b2b9416e1de4675bd5867472641c51fc13e0=2E17951943?=
  =?utf-8?q?29=2Egit=2Emaciej=2Ewieczor-retman=40intel=2Ecom=3E?=
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
@@ -81,7 +81,7 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179691840944.3153827.10533039998787178649.tip-bot2@tip-bot2>
+Message-ID: <179691841132.3153827.15302070916901127542.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -92,86 +92,95 @@ Content-Transfer-Encoding: quoted-printable
 The following commit has been merged into the thermal/linux-next branch of th=
 ermal:
 
-Commit-ID:     186848ba8a9465abc1239be8e6b8ed8a159992d6
+Commit-ID:     b28986ac994fc0205832c3c46257cf9ffeabe99c
 Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.=
-git//186848ba8a9465abc1239be8e6b8ed8a159992d6
-Author:        Pawel Chmielewski <pawel.chmielewski@intel.com>
-AuthorDate:    Fri, 20 Nov 2026 18:18:43 +01:00
+git//b28986ac994fc0205832c3c46257cf9ffeabe99c
+Author:        Mario Limonciello (AMD) <superm1@kernel.org>
+AuthorDate:    Fri, 20 Nov 2026 18:18:42 +01:00
 Committer:     Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 CommitterDate: Wed, 25 Nov 2026 15:28:58 +01:00
 
-ACPICA: ACPI 6.5 Add support for the MISC table
+ACPICA: Add ACPI_MSG_DEBUG to set KERN_DEBUG for debug output
 
-ACPI 6.5 Introduces MISC table and the definition for Miscellaneous GUIDed
-Table Entries. This commit adds support for this table, specifically in
-compiler, disassembler and template generator.
-Refer to section 5.2.33. "Miscellaneous GUIDed Table Entries" of ACPI
-6.5 specification for further information.
+acpi_debug_print() emits ACPI debug output using multi-part
+acpi_os_printf() and acpi_os_vprintf() calls without any loglevel
+prefix.
 
-Link: https://github.com/acpica/acpica/commit/727cd62d95fc
-Link: https://github.com/open-acpica/acpica/pull/1199
-Signed-off-by: Pawel Chmielewski <pawel.chmielewski@intel.com>
+When acpi_os_vprintf() processes a chunk without a loglevel prefix
+(printk_get_level() returns 0), it prepends KERN_CONT. Because the initial
+header chunk lacks a loglevel prefix, it either attaches to a preceding
+unfinalized log message (inheriting its level) or, when split across
+printk buffer records, falls back to the default message loglevel rather
+than KERN_DEBUG. This can cause dmesg to misinterpret and colorize debug
+messages as errors.
+
+Define ACPI_MSG_DEBUG as KERN_DEBUG in aclinux.h (with an empty fallback
+in acutils.h for ACPICA OS-independence) and prefix debug message headers
+and context switch output in acpi_debug_print() with ACPI_MSG_DEBUG so
+that printk records are properly tagged with KERN_DEBUG.
+
+Link: https://github.com/acpica/acpica/commit/802446cd7816
+Signed-off-by: Mario Limonciello (AMD) <superm1@kernel.org>
 Signed-off-by: Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>
-Link: https://patch.msgid.link/e9cc7ab5219926220c7af1e968548bb033366f00.17951=
+Link: https://patch.msgid.link/f8a7b2b9416e1de4675bd5867472641c51fc13e0.17951=
 94329.git.maciej.wieczor-retman@intel.com
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 ---
- include/acpi/actbl2.h | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+ drivers/acpi/acpica/acutils.h   |  3 +++
+ drivers/acpi/acpica/utdebug.c   |  9 +++++----
+ include/acpi/platform/aclinux.h |  1 +
+ 3 files changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/include/acpi/actbl2.h b/include/acpi/actbl2.h
-index dbfea7c..3f6e093 100644
---- a/include/acpi/actbl2.h
-+++ b/include/acpi/actbl2.h
-@@ -38,6 +38,7 @@
- #define ACPI_SIG_MADT           "APIC"	/* Multiple APIC Description Table */
- #define ACPI_SIG_MCFG           "MCFG"	/* PCI Memory Mapped Configuration ta=
-ble */
- #define ACPI_SIG_MCHI           "MCHI"	/* Management Controller Host Interfa=
-ce table */
-+#define ACPI_SIG_MISC           "MISC"	/* Miscellaneous GUIDed Table */
- #define ACPI_SIG_MPAM           "MPAM"	/* Memory System Resource Partitionin=
-g and Monitoring Table */
- #define ACPI_SIG_MPST           "MPST"	/* Memory Power State Table */
- #define ACPI_SIG_MRRM           "MRRM"	/* Memory Range and Region Mapping ta=
-ble */
-@@ -1878,6 +1879,35 @@ struct acpi_table_mchi {
+diff --git a/drivers/acpi/acpica/acutils.h b/drivers/acpi/acpica/acutils.h
+index 9049bfe..6b06f12 100644
+--- a/drivers/acpi/acpica/acutils.h
++++ b/drivers/acpi/acpica/acutils.h
+@@ -100,6 +100,9 @@ extern const char *acpi_gbl_clock_input_scale[];
+ #ifndef ACPI_MSG_BIOS_WARNING
+ #define ACPI_MSG_BIOS_WARNING   "Firmware Warning (ACPI): "
+ #endif
++#ifndef ACPI_MSG_DEBUG
++#define ACPI_MSG_DEBUG ""
++#endif
 =20
- /***************************************************************************=
-****
-  *
-+ * MISC - Miscellaneous GUIDed Table
-+ *
-+ * Conforms to section "Miscellaneous GUIDed Table Entries" of ACPI
-+ * Specification v6.5
-+ *
-+ ***************************************************************************=
-***/
-+
-+struct acpi_misc_guid_entry {
-+	u8 entry_guid[16];
-+	u32 entry_length;
-+	u32 revision;
-+	char producer_id[ACPI_NAMESEG_SIZE] ACPI_NONSTRING; /* ACPI Vendor ID */
-+	u8 data[];
-+};
-+
-+/* Minimum length of a MISC entry (the header fields, without any Data) */
-+
-+#define ACPI_MISC_MIN_ENTRY_LENGTH 28
-+
-+struct acpi_table_misc {
-+	struct acpi_table_header header; /* Common ACPI table header */
-+	/*
-+	 * Immediately followed by one or more variable-length entries:
-+	 * struct acpi_misc_guid_entry Entries[];
-+	 */
-+};
-+
-+/***************************************************************************=
-****
-+ *
-  * MPAM - Memory System Resource Partitioning and Monitoring
-  *
-  * Conforms to "ACPI for Memory System Resource Partitioning and Monitoring =
-2.0"
+ /*
+  * Common message suffix
+diff --git a/drivers/acpi/acpica/utdebug.c b/drivers/acpi/acpica/utdebug.c
+index a31e074..d031c5a 100644
+--- a/drivers/acpi/acpica/utdebug.c
++++ b/drivers/acpi/acpica/utdebug.c
+@@ -155,9 +155,10 @@ acpi_debug_print(u32 requested_debug_level,
+ 	thread_id =3D acpi_os_get_thread_id();
+ 	if (thread_id !=3D acpi_gbl_previous_thread_id) {
+ 		if (ACPI_LV_THREADS & acpi_dbg_level) {
+-			acpi_os_printf
+-			    ("\n**** Context Switch from TID %u to TID %u ****\n\n",
+-			     (u32)acpi_gbl_previous_thread_id, (u32)thread_id);
++			acpi_os_printf(ACPI_MSG_DEBUG
++				       "\n**** Context Switch from TID %u to TID %u ****\n\n",
++				       (u32)acpi_gbl_previous_thread_id,
++				       (u32)thread_id);
+ 		}
+=20
+ 		acpi_gbl_previous_thread_id =3D thread_id;
+@@ -168,7 +169,7 @@ acpi_debug_print(u32 requested_debug_level,
+ 	 * Display the module name, current line number, thread ID (if requested),
+ 	 * current procedure nesting level, and the current procedure name
+ 	 */
+-	acpi_os_printf("%9s-%04d ", module_name, line_number);
++	acpi_os_printf(ACPI_MSG_DEBUG "%9s-%04d ", module_name, line_number);
+=20
+ #ifdef ACPI_APPLICATION
+ 	/*
+diff --git a/include/acpi/platform/aclinux.h b/include/acpi/platform/aclinux.h
+index 9b30bb9..5e2ed5e 100644
+--- a/include/acpi/platform/aclinux.h
++++ b/include/acpi/platform/aclinux.h
+@@ -169,6 +169,7 @@
+=20
+ #define ACPI_MSG_BIOS_ERROR     KERN_ERR "ACPI BIOS Error (bug): "
+ #define ACPI_MSG_BIOS_WARNING   KERN_WARNING "ACPI BIOS Warning (bug): "
++#define ACPI_MSG_DEBUG          KERN_DEBUG
+=20
+ /*
+  * Linux wants to use designated initializers for function pointer structs.
