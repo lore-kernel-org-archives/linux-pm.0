@@ -1,75 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903832;
-	b=hwyNKXYJKKG6gntAJcUdcYOw4sV+YRgaIdvBWy2GKbhRnfEUd7YbyQRT9r1CnZ5wrAJQ
-	 b634vr8DHg8pBnLqeYS5S5WRuLnhFfEU8LS8zF7D5JWaYCnG6nbbZ4mZdUQACgheILzGb
-	 JWLJ3d1Ralme1JJxf1avtjl3dAqu3txlKWSTl82iuwfglJJIHJTCZrj+VspHxt/TSemyg
-	 TftoLvfNv7mlNreVw6XawUAHhAm6vyOPIqsrzke4WXNJ7SnY1cgON+CKe6y/oCnIHJGJx
-	 J3ScfaQVmkUKBqrxkWXnFNnNMQE6QGyfIPQVpxxT5Va5esQa1W7VMPq1pvew/3m83Og==
+	t=1796903834;
+	b=NIbm/GqlvCxVhsYxJI84OgfAx/mzsyduOw4eJEt7Rnl/Y0ZiVI7yDNSzh74c0CPgv8Rv
+	 qe2cATVGkm+JqbQvwxmnFEQ0xWcLi1gB2y3yneD1Ru/aKtDUCopP5LIMeJWRcGoEtOgLZ
+	 mEG0G2lj0hTCAWgoPdKyh3nn//F3nWg7fM0b9UpjDnP5Q7XsHYao2E434Qe/EgivA9y/e
+	 0m+K0wneNy2H3DLs+0DuYyjWg+OM0mkKaX678vL/ia/BCrMfNZgAsio9S/pSv6w0HT1pS
+	 v+3gR6Xu7olsqHC5IVNy1CLyIQp3/3xfqLMdWAkrvHnvykzrG/ltWCaLeocKxEecSSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903834;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=rrbd5nar2B7c4KipOwOlhjgIW7Oop8mvKF1rh5RJzGw=;
-	b=VHyJKYGiGtziLkDOEI1T+1GoMFkUeCO1FbVq6cQ6UBaUHAhU9V2qemxkUT+7gU6dEclD
-	 WUL2bW0nn1zkJWQKzowOLYTLuohH1TBZie5zVazaWArlndVXglPgGHnIi6qPfL1JNMM72
-	 WvnDicKsXXzrwZLkKINfHAn14O9NdDMIFLHU4/+lf7PB/R1poXNHznjkuYAi1kzXC/P+j
-	 +Ag7ftrBMcqzavXqx74890N7+ZyhgAzRAF8+i9Yib5OiJ4jXUg1qB71k9iS3EOIeWpg2G
-	 vUVz1n7A1Dj5iDV72+/qvo1QhDNBihxcINzYgR5DGiIvP15tbcitqDRSlD8N1LJgIQQ==
+	bh=jo2bj111LjdWla82VOvBIwInk9UUNksRSrku2+O8o9c=;
+	b=wL6/ccxW4YOq8yLZmIh+ngwr85y9tYaflBOpYg4PH6xrWW4PoUDyUJEfmngZCN0BtLPi
+	 KdBLkWS7bBMtHDGKJBdSDOugxfKCLvAqYi99ZCnEum+jGY6UDmRP+Wc8h45FOlLlmpp3K
+	 WVu7V8bsXp9nP5b/Z8hdTZFKIqsBEE23Bhti4YuGXhLMSM98coUhBhekdMLlTNymTGkfE
+	 3k3JgSY+FBUcvX41VaIhRbJoR1I+tgBZeXXQxHCjKcTEqYVLKjLIfXZ6lNOXs77AMw6GO
+	 5OhRcaDBlcf+iSnSkLm+MTVlFZoGwuXvzhnVAinxJ6pheI3ivsGg8Nz7ay13YUYI6PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=qRJrF+yp;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=wUbe9X5v;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=GcCSmGcl;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="rSA/W9zj";
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DE8960A383A
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 11:57:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DE8960A383A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6837606A6A9
+	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 11:57:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6837606A6A9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=qRJrF+yp;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=wUbe9X5v
-Date: Thu, 10 Dec 2026 11:57:09 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=GcCSmGcl;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=rSA/W9zj
+Date: Thu, 10 Dec 2026 11:57:10 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796903830;
+	s=2020; t=1796903832;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=rrbd5nar2B7c4KipOwOlhjgIW7Oop8mvKF1rh5RJzGw=;
-	b=qRJrF+ypkfM0RBglPyVIS/lWpqieeSOUnP8fFHrZBVsxduwy5u+D1JYrUsxqSeFNIQl3um
-	AgKDPb0s7gwwQIlI6jYkdBydndHFoEE3EP2qT+GmYY0pUfr6W3qVHF3tRvaTOGcZGoY7n/
-	98Qr1V2SWsctnG2TuDrPaD57MWT84X6GGiDebPgU0/rtQycIq6NZgBFocg0RO2BL7ZO+0P
-	iTM/InHpBjv88CUppXnj3wAwV2Qx4GGnDqXiCq3jnnwfDN3ijFNlAqsUeywxr6AvYMUfWn
-	vlCCbL0zSTF1d6nHcQYWCk6Pq3cxkWA0yGae2G21SkLf4Zy3GMG4thwmycJ0AA==
+	bh=jo2bj111LjdWla82VOvBIwInk9UUNksRSrku2+O8o9c=;
+	b=GcCSmGclz6wTHrUIAq27eklAAdRRhtzt20lRrUrcgw/eubjsqIhkm3ecCilcGoWWyTzm4V
+	1JeZmN9sO9ZRoAsek5VLjhk7tcopTmGVia6YT5JWnZRHqV68/wx19uhEBuRGB5d+sNP+lQ
+	REZuOATkclmGadQDlr24Wez9LtQoWhmTc2KxJkk5tcDsJxv14i+qpsqOlEr3AmMwsQSBEZ
+	fkPjJsiH2K3Psdf4syFocR8kt7gUiRCPqQ4WkXJORpTq8wa70L90lySTAneQeAqVL4KIXm
+	dY1pTPFABsSrgMkGxkk3MNid00JV4PeJTVzTgcNvO0TeoPLcXhJ3oN6wsPlVmg==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796903830;
+	s=2020e; t=1796903832;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=rrbd5nar2B7c4KipOwOlhjgIW7Oop8mvKF1rh5RJzGw=;
-	b=wUbe9X5vEOBCrOpt2JshjwY/5f/F1UXzHUmATQWcumi4ZpPnQ5OZDGhfro4GmBMAYHMJfj
-	8XmvnGLvI6tYQFAw==
-From: "thermal-bot for Stanislav Aleksandrov" <tip-bot2@linutronix.de>
+	bh=jo2bj111LjdWla82VOvBIwInk9UUNksRSrku2+O8o9c=;
+	b=rSA/W9zj2G44sR5vbkgJS/uTLg4BIe4/hBWRwHWDQpXZJ6Spz9VpyyFiBq0szO+585hD98
+	bNMLLe0rqEjx5GAw==
+From: "thermal-bot for Ilia Snezhkov" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-pm@vger.kernel.org
 To: linux-pm@vger.kernel.org
-Subject: [thermal: thermal/linux-next] dt-bindings: thermal: qcom-tsens:
- Document the Halliday Temperature Sensor
-Cc: Stanislav Aleksandrov <lightofmysoul@gmail.com>,
- Daniel Lezcano <daniel.lezcano@kernel.org>,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-In-Reply-To: <20261130-halliday-dts-v4-7-8bd36ef89b74@gmail.com>
-References: <20261130-halliday-dts-v4-7-8bd36ef89b74@gmail.com>
+Subject: [thermal: thermal/linux-next] thermal/drivers/mediatek/lvts: Skip
+ sensors without thermal zone in IRQ handler
+Cc: Ilia Snezhkov <iasnezhkov@gmail.com>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>
+In-Reply-To: <20261203021956.43607-6-iasnezhkov@gmail.com>
+References: <20261203021956.43607-6-iasnezhkov@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -79,7 +78,7 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179690382921.2286038.11053366400984781796.tip-bot2@tip-bot2>
+Message-ID: <179690383069.2286038.2105072001765649882.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -90,37 +89,54 @@ Content-Transfer-Encoding: quoted-printable
 The following commit has been merged into the thermal/linux-next branch of th=
 ermal:
 
-Commit-ID:     07e4cb69582e3c5831b931f87b97568a7c43998e
+Commit-ID:     c70ba853ad6485f27546f1485c4cb125a85b11fd
 Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.=
-git//07e4cb69582e3c5831b931f87b97568a7c43998e
-Author:        Stanislav Aleksandrov <lightofmysoul@gmail.com>
-AuthorDate:    Mon, 30 Nov 2026 13:46:21=20
+git//c70ba853ad6485f27546f1485c4cb125a85b11fd
+Author:        Ilia Snezhkov <iasnezhkov@gmail.com>
+AuthorDate:    Thu, 03 Dec 2026 02:20:01=20
 Committer:     Daniel Lezcano <daniel.lezcano@kernel.org>
-CommitterDate: Wed, 09 Dec 2026 16:44:54 +01:00
+CommitterDate: Wed, 09 Dec 2026 16:39:38 +01:00
 
-dt-bindings: thermal: qcom-tsens: Document the Halliday Temperature Sensor
+thermal/drivers/mediatek/lvts: Skip sensors without thermal zone in IRQ handl=
+er
 
-Document the Temperature Sensor (TSENS) on the Qualcomm Halliday SoC.
+lvts_ctrl_start() skips sensors absent from valid_sensor_mask as well
+as sensors whose thermal zone is not present in the device tree
+(-ENODEV), leaving lvts_ctrl->sensors[i].tz as NULL.
 
-Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
+lvts_ctrl_irq_handler(), however, loops over all four sensor slots and
+passes lvts_ctrl->sensors[i].tz unconditionally to
+thermal_zone_device_update(), which dereferences tz immediately if a
+status bit for an unpopulated sensor slot is set in LVTS_MONINTSTS.
+
+Check lvts_ctrl->sensors[i].tz before calling
+thermal_zone_device_update() while still acknowledging the status bit
+with W1C.
+
+Fixes: f5f633b18234 ("thermal/drivers/mediatek: Add the Low Voltage Thermal S=
+ensor driver")
+Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
 Signed-off-by: Daniel Lezcano <daniel.lezcano@kernel.org>
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261130-halliday-dts-v4-7-8bd36ef89b74@gmail.=
-com
+Link: https://patch.msgid.link/20261203021956.43607-6-iasnezhkov@gmail.com
 ---
- Documentation/devicetree/bindings/thermal/qcom-tsens.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/thermal/mediatek/lvts_thermal.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/thermal/qcom-tsens.yaml b/Docu=
-mentation/devicetree/bindings/thermal/qcom-tsens.yaml
-index c78074f..3b440f3 100644
---- a/Documentation/devicetree/bindings/thermal/qcom-tsens.yaml
-+++ b/Documentation/devicetree/bindings/thermal/qcom-tsens.yaml
-@@ -57,6 +57,7 @@ properties:
-           - enum:
-               - qcom,eliza-tsens
-               - qcom,glymur-tsens
-+              - qcom,halliday-tsens
-               - qcom,hawi-tsens
-               - qcom,kaanapali-tsens
-               - qcom,maili-tsens
+diff --git a/drivers/thermal/mediatek/lvts_thermal.c b/drivers/thermal/mediat=
+ek/lvts_thermal.c
+index 7b4ede8..82707be 100644
+--- a/drivers/thermal/mediatek/lvts_thermal.c
++++ b/drivers/thermal/mediatek/lvts_thermal.c
+@@ -642,8 +642,9 @@ static irqreturn_t lvts_ctrl_irq_handler(struct lvts_ctrl=
+ *lvts_ctrl)
+ 		if (!(value & masks[i]))
+ 			continue;
+=20
+-		thermal_zone_device_update(lvts_ctrl->sensors[i].tz,
+-					   THERMAL_TRIP_VIOLATED);
++		if (lvts_ctrl->sensors[i].tz)
++			thermal_zone_device_update(lvts_ctrl->sensors[i].tz,
++						   THERMAL_TRIP_VIOLATED);
+ 		iret =3D IRQ_HANDLED;
+ 	}
+=20
