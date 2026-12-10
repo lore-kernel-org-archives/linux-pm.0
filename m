@@ -1,56 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893816;
-	b=tWxAOTtrzVAGtomc0jo3036uBgzJTQr5Wb3Z4I4x1vFkk8MKGdq1KAVec5WUIhyUqGgC
-	 fFbWuWxpVCYrPFn1lpcOImqBLzdHYfkXP/Fsx1uuVkVbgook0ZC+l4NtHKdNl1AP1K9HE
-	 xA7j+8VytMPhWoqoPZDGtGgyA/yat8XyCZIcOEAPXdG9ub/lNXXQzdguqraaucb7g+OOa
-	 okG6t6dABfrpahz8NDLMEu5xA1W9t9bJoJbtmY19hpRTW245kmZzSxnrlcbvuU0+tHoQY
-	 pHWgr92dg/Ej50m9biGqzYwWJ2hPcsCUc8GERFi+5tuo6NVetH1fcvP9YRbudA4BToA==
+	t=1796893869;
+	b=aquQXALKtfp4HWwOViP4Q0GvD6Vf/INKaXvdSvJijS8KlOhSWNsDQ6NeJvYKyI2qglio
+	 jRNGnfQzS2UU/KQH62nlqW+7TF1pri9vJOFEFWF2eLtXCmkhDEkBnGsqGapSXRgflg8Tn
+	 yKMjdz37NS+t2XEc9WwncNl/5e1RdEui9v51CaiLPd+z8OchrPbxeqIr7gW7kN4GqtA4M
+	 iOW9D/EIl1+qbs3B4qVJ5sIn3PRsipQIoXnm5zQ5IjslbvuY6S+ts7D/nYSKIXGd8Ulte
+	 +YCsL66cnR2CohZnaOFvAnqJlfs440JbSlBsWVO11e8vfsNFOtPsa/oJgqNT+Iq4igA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893816;
-	h=DMARC-Filter:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
-	 Subject:X-Mailer:References:In-Reply-To:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=wq8wrFlBqrD2A/WoUtk7KKKoT4gLGRAUgSYWo+4MXlc=;
-	b=vsf/LRHIKOyQztDBK2/JoES+XmbWtDrY5beGYKd6CEuvrTYNpU2mbOEsUO+jtBD5BBIj
-	 ugCgoLSY37zm3bF6pt47BkarNQH3qW0uyahDmG1gCceZNEZzGTtvZ5PG/iE+Q40281WtM
-	 QTQMY7COWDcq87LKt3AtrVredHe6L3wTfdLS5W4yPjAK5SY6Gw/LEXXTDkuWDLtyuZxF8
-	 h3czCmaWHH0KTxg2agxD0a2Na8VIOIPH8Sd+Km7S2QZ3Ws3NRS/rmmwbFpzyL0IjYlx4T
-	 BGTLG1N73ZzESG7mzvLWF1fM6VAiYGDbENuPiJPCh1+MVHTK7KfqD5FoanDJp1EspPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893869;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=a+JBcNj4U9H8cix9DjfIiElwCPIB0tEPrlRqlDfz9Ag=;
+	b=tPaaH9RXJdAcq8lFR6McyaQl59EGCX9X3lnKJZCXmkNPZGgGPucf/ZmmOzgLRwG/EvvD
+	 dyk8hRyqpVZ2u52pRj+Udgack+sQmKzE4kasDFqJGHksLqldDidDiI6hqcdJGzOB7InNk
+	 KUu34w4w1iRxaGw5ASbaAjn1xmQI082YCMkW9Y/5azh9HeGEr/+HNyK2p2+GSjVWQDLLF
+	 76i88NT3rVIAEGtPa31C+mdxnZ9pV8Bmhhy1Oug9lfFzre+DbNo1WHcUU56jvcI7BjgLN
+	 sG0p3zHqqdHl0fZVADfomYdOWEaGn8EQ+HWjou0BnNc4+6MCYQLNrFwH9ztu/3t4mlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=bYFgRkx4;
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0099606A329;
-	Thu, 10 Dec 2026 09:10:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0099606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tQz7honh;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 624A4606A31A;
+	Thu, 10 Dec 2026 09:11:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 624A4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=bYFgRkx4
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jlRk33XVGzKpB2;
-	Thu, 10 Dec 2026 10:10:03 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796893804;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wq8wrFlBqrD2A/WoUtk7KKKoT4gLGRAUgSYWo+4MXlc=;
-	b=bYFgRkx4sKwaCEB4mSRUTlvXwcUUOuFHA6jzNziE2p5omj/VfteQD7JzL5hNssRIWQ4De6
-	ZsMxkPeniNoebTb3F5GFab/sl1LB4F1SeRk6mysE/K/9Q8chfUlSEKeSVAZbUuus2wSFOT
-	2IcbmmrSo01uPbn1tZQ3ZWk3nNccxXsRmi+edJqQcpxK/20rlexofOZB/4w2wW8/lIrOqa
-	eS2tYHch/HqPapkKqzoPeoMAswyNrLuw40QhMZTVR+3CpzrrAjE+WXYqRoPVeFIn00OAK8
-	uoaNRlMvMbZ1pkMvLIxudZW8Y0gdf09bW3Ohu7f3RuJhU3nUExcxZDoPEpK8cQ==
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tQz7honh
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 073D2143D;
+	Thu, 10 Dec 2026 01:11:06 -0800 (PST)
+Received: from [10.57.18.105] (unknown [10.57.18.105])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5BBDE3F86F;
+	Thu, 10 Dec 2026 01:11:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796893868; bh=o5pyJ9/dxl7jWcB9J7WK9Nz4MjcchF6ScaZH1BGfQRg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=tQz7honh25mNQ/6Fd7DmIzf+ZiJyRa001b6QecCYUKTpspe7h49u8NUEz5VI4R9Wl
+	 q5jgWSRENwjrvhYn5KxPGzzutLu3dwad4beYnVhAa6QgNdOcSN3aSrYMYkueTjA8cn
+	 YCj0Dr2jSz+YkyJCELmdXMiDdZzD558691IF4uWo=
+Message-ID: <1aeb3696-49cf-4ad4-b94c-c3cb9cd57576@arm.com>
+Date: Thu, 10 Dec 2026 09:11:41 +0000
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,107 +52,74 @@ List-Subscribe: <mailto:linux-pm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 17:09:36 +0800
-Message-Id: <DNGXOL48GUTL.120GOBLLD2STI@mailbox.org>
-From: "Shuwei Wu" <shuwei.wu@mailbox.org>
-To: "Jiayu Du" <duge1256@gmail.com>, <daniel.lezcano@kernel.org>,
- <rafael@kernel.org>
-Cc: <rui.zhang@intel.com>, <lukasz.luba@arm.com>, <robh@kernel.org>,
- <krzk+dt@kernel.org>, <conor+dt@kernel.org>, <dlan@kernel.org>,
- <troy.mitchell@linux.spacemit.com>, <pjw@kernel.org>, <palmer@dabbelt.com>,
- <aou@eecs.berkeley.edu>, <alex@ghiti.fr>, <p.zabel@pengutronix.de>,
- <me@ziyao.cc>, <linux.amoon@gmail.com>, <shuwei.wu@mailbox.org>,
- <linux-pm@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <linux-riscv@lists.infradead.org>, <spacemit@lists.linux.dev>,
- <linux-kernel@vger.kernel.org>, <ipedrosa@redhat.com>,
- <aurelien@aurel32.net>, <srini@kernel.org>
-Subject: Re: [RFC PATCH 0/3] Add polling temperature monitoring for SpacemiT
- K3
-X-Mailer: aerc 0.21.0
-References: <20261204142313.137015-1-duge1256@gmail.com>
-In-Reply-To: <20261204142313.137015-1-duge1256@gmail.com>
-X-MBO-RS-ID: 8810c2b880dae3aa584
-X-MBO-RS-META: brs7os6ac4ekdzo8tb4dh6g15ectsqkx
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/4] Fix long-standing issues in legacy exynos-cpuidle
+ driver
+To: Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, linux-pm@vger.kernel.org,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>,
+ Ingo Molnar <mingo@kernel.org>, Frederic Weisbecker <frederic@kernel.org>,
+ Ulf Hansson <ulfh@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ linux-samsung-soc@vger.kernel.org
+References: <CGME20261209115316eucas1p17802b5930d58b3d7ed02afba3ba86aef@eucas1p1.samsung.com>
+ <20261209115304.2507207-1-m.szyprowski@samsung.com>
+Content-Language: en-US
+From: Lukasz Luba <lukasz.luba@arm.com>
+In-Reply-To: <20261209115304.2507207-1-m.szyprowski@samsung.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Jiayu,
+Hi Marek,
 
-On Fri Dec 4, 2026 at 10:23 PM CST, Jiayu Du wrote:
-> This series adds polling temperature monitoring for the SpacemiT K3 SoC.
-> It exposes seven on-die sensors for the SoC, VPU, GPU and four CPU
-> clusters through the thermal and hwmon interfaces. It does not add
-> thermal trips, cooling maps or interrupt-driven updates.
->
-> This series depends on the K3 eFuse v4 series [1], which provides the
-> NVMEM driver and the primary and backup voltage reference calibration
-> cells.
->
-> Tested on a SpacemiT K3 COM260 Kit after a cold boot. All seven channels
-> reported temperatures through both the thermal and hwmon interfaces.
-> The test kernel also included the separate SoC information patches,
-> which are not required by this series.
->
-> TSEN CFG bits 25/26 still need clarification. After enabling the sensors,
-> the downstream driver [2] sets both bits, reads back CFG, clears both
-> bits and reads it back again. This RFC leaves those bits unchanged.
-> I have asked SpacemiT what these bits control, whether this sequence is
-> required, and whether there are any timing or readback requirements.
-> I am waiting for their reply.
->
-> Feedback on the initialization sequence and testing on other K3 boards,
-> including the Pico-ITX, would be welcome.
->
-> [1] https://lore.kernel.org/all/20261129144250.3212056-1-duge1256@gmail.c=
-om/
-> [2] https://github.com/spacemit-com/linux-6.18/blob/k3-br-v1.0.y/drivers/=
-thermal/k3-thermal.c#L242-L251
->
-> Jiayu Du (3):
->   dt-bindings: thermal: Add SpacemiT K3 temperature sensor
->   thermal/drivers/spacemit/k3: Add temperature sensor support
->   riscv: dts: spacemit: Describe K3 temperature monitoring
->
->  .../bindings/thermal/spacemit,k3-tsensor.yaml |  82 +++++++
->  MAINTAINERS                                   |   6 +
->  arch/riscv/boot/dts/spacemit/k3.dtsi          |  51 ++++
->  drivers/thermal/spacemit/Kconfig              |  11 +
->  drivers/thermal/spacemit/Makefile             |   1 +
->  drivers/thermal/spacemit/k3_tsensor.c         | 224 ++++++++++++++++++
->  6 files changed, 375 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/thermal/spacemit,k3=
--tsensor.yaml
->  create mode 100644 drivers/thermal/spacemit/k3_tsensor.c
->
->
-> base-commit: d6bcfc94eb4da6e089c5473970cd96727292fd97
-> prerequisite-patch-id: 46efc135593cf02c0fe0e4ecee64414c6a0bf4ae
-> prerequisite-patch-id: 90781adce6b9f5e27c5460e3e49b0fa28455fcd9
-> prerequisite-patch-id: 54588ceef7a5671170d430e464d41ea2cb1cca01
+On 12/9/26 11:52, Marek Szyprowski wrote:
+> Hi All,
+> 
+> I had some spare LLM tokens to burn, so I decided to investigate the
+> long-standing issues in the legacy Exynos CPU-idle code. This patchset
+> is a result of that. Most issues were related to the Exynos AFTR (ARM
+> Off, Top Running) handling. They lead to random memory corruption,
+> crashes and RCU warnings on Exynos3250, Exynos4210, Exynos4212/4412 and
+> Exynos5250 based boards. They show up mainly in CPU-idle stress tests,
+> in CPU hotplug tests and after a system suspend/resume cycle.
+> 
+> Patch #1 fixes the coupled AFTR mode (Exynos3250 and Exynos4210). The
+> CPU1 was powered down while its data cache and SMP coherency were still
+> enabled, so dirty cache lines migrated to it were lost.
+> 
+> Patch #2 restores the ARM_CORE_OPTION registers of the secondary CPUs after
+> system suspend on Exynos4210. Without this the coupled AFTR mode stops
+> working after resume.
+> 
+> Patch #3 fixes the non-coupled AFTR mode (Exynos4212, Exynos4412 and
+> Exynos5250). Checking num_online_cpus() is not enough to know that the
+> other cores are really powered down during CPU hotplug, so the patch checks
+> their power state in the PMU before entering AFTR.
+> 
+> Patch #4 fixes the 'RCU not watching' warnings. These have been triggered
+> since cpu_pm_enter()/cpu_pm_exit() stopped handling RCU on their own. The
+> patch marks the AFTR states with CPUIDLE_FLAG_RCU_IDLE and calls
+> ct_cpuidle_enter()/ct_cpuidle_exit() only around cpu_suspend().
+> 
+> The patches are ordered to ease backporting to the stable kernels.
+> Patches #1-#3 fix issues that go back to v4.4 and don't depend on the
+> RCU idle rework, so they apply to all the maintained stable trees. Patch
+> #4 fixes an issue introduced in v6.3, so it comes last and is needed
+> only in v6.3+ trees.
+> 
+> Note: these patches have been developed with the help of an LLM-based
+> coding assistant under author's supervision. All of them have been
+> reviewed and tested on real hardware: Trats (Exynos4210), Trats2
+> (Exynos4412), Rinato (Exynos3250) and Snow (Exynos5250).
 
-Tested on SpacemiT K3 Pico-ITX board running mainline kernel 7.4.0-rc6.
-All seven thermal zones reported temperatures between 22.5 and 26.4 =C2=B0C=
-.
+Would that also fix my Exynos5422 devboard or that SoC is not affected?
+I would give it a try in such case.
 
-~ # grep -H . /sys/class/thermal/thermal_zone*/type
-/sys/class/thermal/thermal_zone0/type:soc-thermal
-/sys/class/thermal/thermal_zone1/type:vpu-thermal
-/sys/class/thermal/thermal_zone2/type:gpu-thermal
-/sys/class/thermal/thermal_zone3/type:cluster0-thermal
-/sys/class/thermal/thermal_zone4/type:cluster1-thermal
-/sys/class/thermal/thermal_zone5/type:cluster2-thermal
-/sys/class/thermal/thermal_zone6/type:cluster3-thermal
+Regards,
+Lukasz
 
-~ # grep -H . /sys/class/thermal/thermal_zone*/temp
-/sys/class/thermal/thermal_zone0/temp:24750
-/sys/class/thermal/thermal_zone1/temp:22500
-/sys/class/thermal/thermal_zone2/temp:25750
-/sys/class/thermal/thermal_zone3/temp:26375
-/sys/class/thermal/thermal_zone4/temp:23125
-/sys/class/thermal/thermal_zone5/temp:24750
-/sys/class/thermal/thermal_zone6/temp:23375
 
-Thanks!
-
-Tested-by: Shuwei Wu <shuwei.wu@mailbox.org>
