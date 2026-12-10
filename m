@@ -1,74 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918477;
-	b=fpSI3itC2qiCxJeUbXnLbDJxGEiHKR1enTtR8zOGlfCewC/Axr7blYmFYuhBLTyFebJ8
-	 bEoIXxJKIETHrQ5lATqyhWLhUXIoJwI/QxqwTcPcvKScYr8hkjmdy8Swo0bOTE/NjJw8e
-	 6tR8YYVkV1y1RB6mF5mfYgu1lFzLEAKNMz+QixxRU/zWOkPM2/8fH8mA0c/MCpd66wtP8
-	 49eL0OpINrsi68x3CxdCSgJXMzSL0XbD+Sgj39hRiAxrTN0OtR5c14NqNydc4EaXgaTxD
-	 4+M49jF5/I2emS2RIeVo+rlOf11P32EOiIAT0/zrwdKbiyAztRwDSdItWXDWkRSTZfA==
+	t=1796918483;
+	b=eFxXZ7Z2dpVyw7CMNAIaauSNJmo8WArjNUiRoU03ebSLTlSbmE6zTN1uLjIbaQ7Z+Fvw
+	 YXoIMOfRburjXRbKP5nA5KEukQo5W1J7OsIVbQ6pqZpGVw6EHjbS4yl0zxvSgG9ozNMKD
+	 0keMt0h3rAkT3BBA3zLeLaudXXj+Lq6n1pA2xDhQAus36REnlaPneWZLkfgKQ7/ja+YTN
+	 0x1J4ap4nQZlOdYt9rcWeCfAmHVn8YowPY/HQAsgrRXcHvElH3nHFxi52DbUVpKIIRZDt
+	 ETfsk5nfI298Bn7bfEKesP7ipQrZyBvhbaikpXmvahonN0bfjyIrWsDENC+4l8HW/fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918477;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918483;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=oTsm3Z+YTbRN5cjDXWNgp4X59R8GhtocFlibslt8pz4=;
-	b=bxogH4r+hOf++Azk3DYtMfxV438WjbCUnwWRy+Qhca/HwAKWAqbiaGZiQjQ9WPw50fZ7
-	 teKHYROwWB9pJLlhLpI/Q+ccmP2XQrADRN83G5LpX06AWF6i6rwty+qyt6xPrgwjVgM0m
-	 ISBtuAQIIQ6bUtV1YDcicpHu38WI+7+HG7VUlI/kVct0UOE9T+z3/QZ1M0alXeF83rl6Y
-	 6LHGgHCQPjJssFzT9ER2DADshhayDY+AjrLbDm59+wAv6Vt7CbLEJLHx4XYBOrH7SULIa
-	 cvSGWgNvf85/rFJz84f8LTFOHYEwr1LgiZrnL67Sz3zZ5ouLYh3n+uvzk9P3r2goc9A==
+	bh=GM1PAPshG+ceuSvyyqJpjBHuNbioKHyYZKfE9KXkg9o=;
+	b=T6XkHFnnml3vPkEjiRwsqK4tU1Bd0ymWsmvg6cfiGVps8G2qayg6qgU/lvO9Q0M7igsA
+	 nkyMJ8iBpx73LNHHyW3R3j6NVoGDGBqXmC6fHFr5RCnQ0D/KCcFr4KfDGvUqH0gi/S91Q
+	 IYgqIXpcOa+IYPFsupQPVgDJm1OPq3FkZebMdDiTrqYC60bSbCh5SZmY+7Nz6p5AArRkY
+	 jnKFtR4JrkzOdplTySrcxhSjHMo8ZxXEkBJ7mnnc3azx4AgxsdVrPzmNRyuMJr3Ash4Sq
+	 VEVQkBgVoIqAvl91M5b/pZlwOKUuN2UADQVqOPgVKzS1u6y15ILVdZUUJrSz0Z2EoDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=cCAqsfI9;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=uBRSE1ut;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=XI1l0r0W;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=iIebXcJE;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A69606A335;
-	Thu, 10 Dec 2026 16:01:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69A69606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DD42606A684
+	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 16:01:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DD42606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=cCAqsfI9;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=uBRSE1ut
-Date: Thu, 10 Dec 2026 16:01:14 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=XI1l0r0W;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=iIebXcJE
+Date: Thu, 10 Dec 2026 16:01:19 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796918476;
+	s=2020; t=1796918481;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=oTsm3Z+YTbRN5cjDXWNgp4X59R8GhtocFlibslt8pz4=;
-	b=cCAqsfI9gWC8X7J775MmRMAE4CeuuO3ZXrcCeVdPq2T6wMkfEE6GB/l9GWPcNJeagB9PD7
-	ZnSlTesL8ECKn8tWPuA1X91jIsj+c+CXYV2KycvnqdqfJQ3z8l1gLYt5WOlbiHWJDs0XzC
-	ey2lPxzkrm+ktmhLp+Fs06KEAllPmo7INrWF7TUcXSal2ZaQzRjMmESrzo7O10Eas8ErBU
-	WJAhJ0+HNZN0iNrpavsqQQ1fofA0sfxGcQf9Gsv27Iq1Xll5AUb4Z31lmqDBskRijNcKpd
-	zv4ZCL7l3G+Wg5DH4P1YwFSdMGQMF6B/6oaCjDVgftpyAQJGluUMDFo8PV+3fg==
+	bh=GM1PAPshG+ceuSvyyqJpjBHuNbioKHyYZKfE9KXkg9o=;
+	b=XI1l0r0WkgUfn3j5FzvOXFUllFSokGBdRKTSnVKR3SL+DtzCiu/jebpiDfs2VzNBxRvLyK
+	HbwAiQIAp0uC71G+RByEXmoM3gxtC/sjjTSS+4DtLpMhT9BrrqWd/exnbfoei0KdpQJdcg
+	oQIcm4uGFCbB70XMlmydWL7Emm1dzbcfzrEddixoFjzMmKe1h12gve5hhJ6dSJ3Diy2fNT
+	LVTUS1idXneUjamAHxTusG1QtAop0Hxus54vuwdlfhDccWyDCNXObZicl5WeqA/DzjqaLD
+	wCBAcabXLkzMMoaINzBr1iKPOWnZbwe4gdzqvx8mXhNpTJoJ2dsRlMy9YDZAog==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796918476;
+	s=2020e; t=1796918481;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=oTsm3Z+YTbRN5cjDXWNgp4X59R8GhtocFlibslt8pz4=;
-	b=uBRSE1utwlkJzM9aIdF+DAlwuiODDLLjfVas51+zKbP0qdyfWf9f92CDE3uYWIhwxW2vNd
-	Y7XFd1rferKqSYBQ==
-From: "thermal-bot for Wondertan" <tip-bot2@linutronix.de>
+	bh=GM1PAPshG+ceuSvyyqJpjBHuNbioKHyYZKfE9KXkg9o=;
+	b=iIebXcJEOv4/1UmySdITijIUTrYQ1zV2wkfy7qVGCBvfMSriv6T8KQ+mow8uZ9Rys8M7km
+	U7LFWL7oFblOyQCQ==
+From: "thermal-bot for Xiong Xin" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-pm@vger.kernel.org
 To: linux-pm@vger.kernel.org
-Subject: [thermal: thermal/linux-next] cpuidle: Do not reinstall the idle
- handler while paused
-Cc: stable@vger.kernel.org, Wondertan <hlibwondertan@gmail.com>,
+Subject: [thermal: thermal/linux-next] PM: hibernate: flush icache for
+ restored pages from task context
+Cc: Sashiko <sashiko-bot@kernel.org>, Riwen Lu <luriwen@kylinos.cn>,
+ Xiong Xin <xiongxin@kylinos.cn>,
  "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, daniel.lezcano@kernel.org
-In-Reply-To: <20261117-cpuidle-pause-fix-v1-1-b2789fce4c16@gmail.com>
-References: <20261117-cpuidle-pause-fix-v1-1-b2789fce4c16@gmail.com>
+In-Reply-To: <20261116034619.36218-5-xiongxin@kylinos.cn>
+References: <20261116034619.36218-5-xiongxin@kylinos.cn>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -78,7 +79,7 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179691847423.3153827.17660630969974869296.tip-bot2@tip-bot2>
+Message-ID: <179691847946.3153827.9110272087909115043.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -89,132 +90,156 @@ Content-Transfer-Encoding: quoted-printable
 The following commit has been merged into the thermal/linux-next branch of th=
 ermal:
 
-Commit-ID:     e70bfb144a97be841d78d145b2a41b505a309c83
+Commit-ID:     f69bc59a69de7e4d58a189d4f33b7a0e5ba58dca
 Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.=
-git//e70bfb144a97be841d78d145b2a41b505a309c83
-Author:        Wondertan <hlibwondertan@gmail.com>
-AuthorDate:    Tue, 17 Nov 2026 23:00:03 +04:00
+git//f69bc59a69de7e4d58a189d4f33b7a0e5ba58dca
+Author:        Xiong Xin <xiongxin@kylinos.cn>
+AuthorDate:    Mon, 16 Nov 2026 11:46:19 +08:00
 Committer:     Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-CommitterDate: Fri, 20 Nov 2026 19:09:36 +01:00
+CommitterDate: Fri, 20 Nov 2026 18:39:16 +01:00
 
-cpuidle: Do not reinstall the idle handler while paused
+PM: hibernate: flush icache for restored pages from task context
 
-The PM core pauses cpuidle before taking secondary CPUs offline during
-system-wide transitions and resumes it after bringing them back online
-(pm_sleep_disable_secondary_cpus()/pm_sleep_enable_secondary_cpus()), so
-that CPUs do not enter cpuidle-managed idle states in that window.
+With `hibernate=3Dnocompress`, load_image() submits read bios asynchronously
+and hib_end_io() completes them from hardirq/softirq context.  The
+commit f6cf0545ec69 ("PM / Hibernate: Call flush_icache_range() on pages
+restored in-place") calls flush_icache_range() there, which on ARM64 ends
+kick_all_cpus_sync() and so triggers
 
-However, with acpi_idle, acpi_soft_cpu_online() calls
-acpi_processor_hotplug() for every CPU brought back online, and that
-function brackets its update with cpuidle_pause_and_lock() and
-cpuidle_resume_and_unlock().  The latter reinstalls the idle handler
-unconditionally, so cpuidle is effectively resumed as soon as the first
-secondary CPU is back online.  The remaining CPUs are then brought up,
-and cache_aps_init() runs stop_machine(), with idle CPUs entering deep
-ACPI C-states.  cpuidle_register_device() and cpuidle_switch_governor()
-can undo the pause in the same way.
+    WARN_ON_ONCE(!in_task());
 
-On a Framework Laptop 16 (AMD Ryzen AI 9 HX 370, BIOS 04.01), whose
-_CST exposes C2/C3 with the SystemIO entry method, this intermittently
-hangs hibernation after the image has been created: a CPU idling in
-io_idle() does not respond to an IPI and another CPU soft-locks waiting
-for it, either in smp_call_function_many_cond() (text poking from
-sched_cpu_activate() while an SMT sibling is onlined) or in
-multi_cpu_stop() (the MTRR rendezvous in cache_aps_init()).  The image is
-never written and the next boot reports "PM: Image not found (code -22)":
+in smp_call_function(), as in_task() is always false in interrupt context.
 
-  watchdog: BUG: soft lockup - CPU#12 stuck for 22s! [cpuhp/12:89]
-  RIP: 0010:smp_call_function_many_cond+0x147/0x520
-   on_each_cpu_cond_mask+0x24/0x40
-   smp_text_poke_batch_finish+0xe2/0x380
-   arch_jump_label_transform_apply+0x1a/0x30
-   static_key_slow_inc_cpuslocked+0x4f/0xa0
-   sched_cpu_activate+0x13c/0x150
-  ...
-   thaw_secondary_cpus.cold+0x5e/0xd2
-   hibernation_snapshot+0x231/0x530
-  NMI backtrace for cpu 0 skipped: idling at io_idle+0x3/0x30
+Only the nocompress path is affected: load_compressed_image() flushes from
+the decompression kthread, in task context.
 
-  watchdog: BUG: soft lockup - CPU#3 stuck for 22s! [migration/3:37]
-  Stopper: multi_cpu_stop+0x0/0x140 <- __stop_cpus.constprop.0+0x6d/0xb0
-  (23 CPUs in multi_cpu_stop)
-  NMI backtrace for cpu 2 skipped: idling at io_idle+0x3/0x30
+Defer the flush to task context.  hib_end_io() now only records the
+restored page on a per-batch list (page->lru is free to use, as safe
+in-place pages are on no LRU).  Once hib_wait_io() returns to load_image(),
+hib_flush_icache_pages() walks the list and flushes each page, preserving
+the asynchronous batched I/O throughput.
 
-Online CPUs can only be in io_idle() via cpuidle, so cpuidle was not
-paused at that point.  Tracing power:cpu_idle across the transition on
-6.18.59 confirms it: while CPUs 1-23 were being brought online (between
-the first and the last CPU_ON "end" events, about 35 ms), idle CPUs
-entered C2 263 times and C3 305 times on all 24 CPUs, the first C3 entry
-coming 0.6 ms after CPU1 was onlined.  The failure rate was about one in
-four hibernations, higher on battery; disabling C2/C3 via sysfs around
-hibernation made it go away.
-
-Fix this by recording that cpuidle has been paused by cpuidle_pause()
-and not reinstalling the idle handler until cpuidle_resume() is called.
-All callers of cpuidle_install_idle_handler() hold cpuidle_lock, which
-also protects the new flag.
-
-With this change on top of 6.18.62 and 7.3.4, the same trace across a
-real hibernation and resume with C2/C3 enabled shows no C2/C3 entries
-in that window (only C1), hibernation completes, and C2/C3 are used
-again once the transition is over.
-
-The root cause analysis, the fix, the tracing used to verify it and
-this changelog were produced with an AI coding assistant (Claude Code,
-model claude-opus-5-5), working from pstore dumps, ftrace captures and
-the kernel sources.  All builds and tests were run on the affected
-machine as described above.
-
-Fixes: 8651f97bd951 ("PM / cpuidle: System resume hang fix with cpuidle")
-Cc: stable@vger.kernel.org
-Signed-off-by: Wondertan <hlibwondertan@gmail.com>
-Link: https://patch.msgid.link/20261117-cpuidle-pause-fix-v1-1-b2789fce4c16@g=
-mail.com
+Fixes: f6cf0545ec69 ("PM / Hibernate: Call flush_icache_range() on pages rest=
+ored in-place")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/patchset/20260926032416.467937-1-xiongxin%40kylin=
+os.cn
+Acked-by: Riwen Lu <luriwen@kylinos.cn>
+Signed-off-by: Xiong Xin <xiongxin@kylinos.cn>
+Link: https://patch.msgid.link/20261116034619.36218-5-xiongxin@kylinos.cn
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 ---
- drivers/cpuidle/cpuidle.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ kernel/power/swap.c | 49 +++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 42 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/cpuidle/cpuidle.c b/drivers/cpuidle/cpuidle.c
-index 9af7044..2d588ab 100644
---- a/drivers/cpuidle/cpuidle.c
-+++ b/drivers/cpuidle/cpuidle.c
-@@ -39,6 +39,7 @@ LIST_HEAD(cpuidle_detected_devices);
- static int enabled_devices;
- static int off __read_mostly;
- static int initialized __read_mostly;
-+static bool paused;	/* Protected by cpuidle_lock */
+diff --git a/kernel/power/swap.c b/kernel/power/swap.c
+index 63dc6ff..7e43731 100644
+--- a/kernel/power/swap.c
++++ b/kernel/power/swap.c
+@@ -23,6 +23,7 @@
+ #include <linux/swap.h>
+ #include <linux/swapops.h>
+ #include <linux/pm.h>
++#include <linux/sched.h>
+ #include <linux/slab.h>
+ #include <linux/vmalloc.h>
+ #include <linux/cpumask.h>
+@@ -223,6 +224,8 @@ struct hib_bio_batch {
+ 	wait_queue_head_t	wait;
+ 	blk_status_t		error;
+ 	struct blk_plug		plug;
++	struct list_head	icache_pages;
++	spinlock_t		icache_lock;
+ };
 =20
- int cpuidle_disabled(void)
+ static void hib_init_batch(struct hib_bio_batch *hb)
+@@ -230,6 +233,8 @@ static void hib_init_batch(struct hib_bio_batch *hb)
+ 	atomic_set(&hb->count, 0);
+ 	init_waitqueue_head(&hb->wait);
+ 	hb->error =3D BLK_STS_OK;
++	INIT_LIST_HEAD(&hb->icache_pages);
++	spin_lock_init(&hb->icache_lock);
+ 	blk_start_plug(&hb->plug);
+ }
+=20
+@@ -242,6 +247,7 @@ static void hib_end_io(struct bio *bio)
  {
-@@ -481,7 +482,12 @@ __cpuidle u64 cpuidle_poll_time(struct cpuidle_driver *d=
-rv,
+ 	struct hib_bio_batch *hb =3D bio->bi_private;
+ 	struct page *page =3D bio_first_page_all(bio);
++	unsigned long flags;
+=20
+ 	if (bio->bi_status) {
+ 		pr_alert("Read-error on swap-device (%u:%u:%Lu)\n",
+@@ -249,11 +255,19 @@ static void hib_end_io(struct bio *bio)
+ 			 (unsigned long long)bio->bi_iter.bi_sector);
+ 	}
+=20
+-	if (bio_data_dir(bio) =3D=3D WRITE)
++	if (bio_data_dir(bio) =3D=3D WRITE) {
+ 		put_page(page);
+-	else if (clean_pages_on_read)
+-		flush_icache_range((unsigned long)page_address(page),
+-				   (unsigned long)page_address(page) + PAGE_SIZE);
++	} else if (clean_pages_on_read) {
++		/*
++		 * Stash the page on the batch list, load_image()
++		 * will flush it once hib_wait_io() has returned to task
++		 * context. The page is neither on an LRU nor in the page
++		 * cache, so its lru member is free to use as link node.
++		 */
++		spin_lock_irqsave(&hb->icache_lock, flags);
++		list_add(&page->lru, &hb->icache_pages);
++		spin_unlock_irqrestore(&hb->icache_lock, flags);
++	}
+=20
+ 	if (bio->bi_status && !hb->error)
+ 		hb->error =3D bio->bi_status;
+@@ -296,6 +310,24 @@ static int hib_wait_io(struct hib_bio_batch *hb)
+ }
+=20
+ /*
++ * Flush the icache for pages restored since the last hib_wait_io().
++ * Must be called from task context (after hib_wait_io() returned): all
++ * bios of the batch have completed, so the icache_pages list is no longer
++ * touched by hib_end_io() and can be walked without the lock.
++ */
++static void hib_flush_icache_pages(struct hib_bio_batch *hb)
++{
++	struct page *page, *tmp;
++
++	list_for_each_entry_safe(page, tmp, &hb->icache_pages, lru) {
++		list_del_init(&page->lru);
++		flush_icache_range((unsigned long)page_address(page),
++				   (unsigned long)page_address(page) + PAGE_SIZE);
++		cond_resched();
++	}
++}
++
++/*
+  * Saving part
   */
- void cpuidle_install_idle_handler(void)
- {
--	if (enabled_devices) {
-+	/*
-+	 * Do not reinstall the idle handler while cpuidle is paused for a
-+	 * system transition, even if a nested cpuidle_resume_and_unlock()
-+	 * (e.g. from the ACPI processor CPU online callback) asks for it.
-+	 */
-+	if (enabled_devices && !paused) {
- 		/* Make sure all changes finished before we switch to new idle */
- 		smp_wmb();
- 		initialized =3D 1;
-@@ -531,6 +537,7 @@ EXPORT_SYMBOL_GPL(cpuidle_resume_and_unlock);
- void cpuidle_pause(void)
- {
- 	mutex_lock(&cpuidle_lock);
-+	paused =3D true;
- 	cpuidle_uninstall_idle_handler();
- 	mutex_unlock(&cpuidle_lock);
- }
-@@ -539,6 +546,7 @@ void cpuidle_pause(void)
- void cpuidle_resume(void)
- {
- 	mutex_lock(&cpuidle_lock);
-+	paused =3D false;
- 	cpuidle_install_idle_handler();
- 	mutex_unlock(&cpuidle_lock);
- }
+=20
+@@ -1116,10 +1148,12 @@ static int load_image(struct swap_map_handle *handle,
+ 		ret =3D swap_read_page(handle, data_of(*snapshot), &hb);
+ 		if (ret)
+ 			break;
+-		if (snapshot->sync_read)
++		if (snapshot->sync_read) {
+ 			ret =3D hib_wait_io(&hb);
+-		if (ret)
+-			break;
++			if (ret)
++				break;
++			hib_flush_icache_pages(&hb);
++		}
+ 		if (!(nr_pages % m))
+ 			pr_info("Image loading progress: %3d%%\n",
+ 				nr_pages / m * 10);
+@@ -1134,6 +1168,7 @@ static int load_image(struct swap_map_handle *handle,
+ 	if (!ret)
+ 		ret =3D err2;
+ 	if (!ret) {
++		hib_flush_icache_pages(&hb);
+ 		pr_info("Image loading done\n");
+ 		ret =3D snapshot_write_finalize(snapshot);
+ 		if (!ret && !snapshot_image_loaded(snapshot))
