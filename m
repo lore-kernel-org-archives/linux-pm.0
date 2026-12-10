@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796918515;
-	b=WpuBfYqKnKw9mI8B36qwP9xoJSk+4+g6pLDfLAAMSBYbctn99ueQiOu/ywuLGRgGfXE5
-	 Eao6lcE0fFX1ltxwsd+aHbw+Rmgv+SfDwfrfiiRpfnTFcs8Jgtkv0KvnZ8mAJvpUs5H0M
-	 +cdX418qjR1idU0ye9yNBF4hciT4hEpnsdP0gWHVpIXbyS60PAgK6Xwt2o/ODo+O8tbFz
-	 7lh0B+mlc0R0BX/askebJPpsexyFE7ZJSLRQHa9puq9vxypnizeetTjCVN+6dm51vtgft
-	 wyOOdGBszjSSKBIZfSvF5cijEEyAudZms6jflqb+X9Yaa6SpnJBNcoQ1XqlJF/f6SIA==
+	b=vkU+dovZwiwDx1e+Dix0x06HEyhDmrgplxJb+GWh/Y41BvnNHBOIhG3hj3dFXY4v//xy
+	 Tz+z5OqDd/oJ4vUIVGSCat6USRo+U2OdtavijMMATgC9+jmmk5BztMswnx3AQ7CcNgAm1
+	 ZZVNbCQFtT8tqOsEabLn3phtqWE7q/Dl545HAp4Ol5ehK4GT4hgFOBz/QSVCI7R+tOSFN
+	 DsC0eS3eCqEb7QA1h6bnNPzDN7SWgzRj+IdubvFiSFTLJiX/j+qRzxca9Q5IH2p+iNSsV
+	 gpm2KuKMwNIzxPY/JLpO6tKTxxc7KRKpmVX+Yv73ZsD6mykeNwoP36A367uM7wKY7Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796918515;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=Ri/Db9QuaFNHqi2X6prSGFx+Di54XTi9Z+8KStPjnp0=;
-	b=NJayHvL4sevxrybrXRnPFTqUunesb6TBxMK5fT6kFQWWJx3747JtJhmG4O8DmZ68E3G8
-	 M5N+nfJjFSQ+kj0iviC30umac0OF4VDr5ZV891XM2zPhNYwMEL/wiitz9KgY0i+KQ2d2h
-	 7lgbBFNMKBEP293O8vi3ugZXIYNJ9JFqB8P4VMnYVEpa6/Yti7/cV1SOkoNeSmunwesTk
-	 pypcyhr4K5qeW0wj1Igj5nZpQs+1Cig26b1qZi5EN1dHhxmfwGW9kfTM0Jdazz54jgBee
-	 oMBYcG9S4F1ip/VPVLh1OX1tD/9GfiOlQwWHU6HnRWdnqtLUFzKfcR67TvOxTA6f+JA==
+	bh=TFR0GN/QGbWpMFUSxuYFXnTIihVuky7PTJC8rb265ag=;
+	b=xaE4t3o6e8pn7CFRY6TrETQKYisWpBzuKldlg07HETbBm9GBo0nY4lEpQZqvFJqqZAKk
+	 4mVEoxiEZL4P3kdFaXFql0iT/I+2bCp20A3njpWBS17EjEEhtXMD6yAwc5BS/2afck2Ug
+	 g1ezKnutNruQFoRb+8YO3IJdTLLJgU25wkTm58kxMj92rDBu7TFY+a1Psthf6RNvJlhxR
+	 aPgwGMbxBLDvtWGWpK9IiZmqDKpQOdrVSUKikEpNucnkOU30ioQGoAIsuv8OCHTp8q7OF
+	 jv6rmzG7rnLT5F/5ufyQsj43HQqniw13HzRciII/irapibcaLJMYAKryxoKCxTNPLQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="F7BsPsZ/";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=o1jfaJtr;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=WBRGfEou;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=YK0A7O+R;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E2C6606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37D2D606A335
 	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 16:01:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E2C6606A325
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37D2D606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=F7BsPsZ/;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=o1jfaJtr
-Date: Thu, 10 Dec 2026 16:01:50 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=WBRGfEou;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=YK0A7O+R
+Date: Thu, 10 Dec 2026 16:01:51 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796918512;
+	s=2020; t=1796918513;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Ri/Db9QuaFNHqi2X6prSGFx+Di54XTi9Z+8KStPjnp0=;
-	b=F7BsPsZ/ma4BqSFWP48QL7v+ZhGM/qTnoKOpPruryjpnix/ghH6WDzXuAc93GhzQ4ZFWO4
-	MKiOBnZp5Db3+ZnmiQ1XNNsXhRBCNTlt4VGhK+aoRMTVLrhtp8wwanoUFlnBRnmtoFX8o+
-	qwcCY0L7/zRXDfY5nzMxaMf5KQ1MQc/S7IXFgJCr0fBUKBW+X4RONjqVJEfcPw4Wyh93un
-	TJwRzFt9GO2y7qsUfUGp/gubWB/3nmWUMXqu0XztIn7W6/qmfG5GSflXoxHtR2Kx4iaEpi
-	BPLkUtA0v+OPChaZNRia+bVtmWf1Z5U7ZFH4KKjuNjEErJdZfCotCn0yCbehXg==
+	bh=TFR0GN/QGbWpMFUSxuYFXnTIihVuky7PTJC8rb265ag=;
+	b=WBRGfEouGjvDJjgVWsoBGSAyV32tnKiKAj8Ytis9Aniia3Am2Arae5LXYPH+EOIbyNIPnv
+	O6f8ooRlU5U2fXGhCFKJ0JpFt8ZJjMsdXFWZddREzt7HQgiYXHxWuMF/eZpHWvh6hXDfJA
+	/Pru381wZ+9vDhnrSOyEeZk54bDXkw5H1ENka9CaAAtfXk2O/pjKS70iRK5R/8KWAek97w
+	l98CGZ13Rn9zaGsHNZOE807V8MWQimrQ2blyqVgDdlH0NonO0PpSDvXtRgQauUFLHGF/M4
+	gzuith51JFaPDUMiKprAKe66YM2iDT7PGFIxA0feLQdj1hxDdaJd1KKtQbrTYg==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796918512;
+	s=2020e; t=1796918513;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Ri/Db9QuaFNHqi2X6prSGFx+Di54XTi9Z+8KStPjnp0=;
-	b=o1jfaJtrafnXyi1R1Mj0Gu1MXTdkZEjyPdYObIj9AAySmK7rRHcqG1weTG9yzbw36yA85J
-	W1mDZ7Iw5/hXlfCA==
+	bh=TFR0GN/QGbWpMFUSxuYFXnTIihVuky7PTJC8rb265ag=;
+	b=YK0A7O+R/qP3BJapqBvuKkbZ3ic//Svk4y4Txi7UoaTOIA5pk3dRbqencjG2JccG4ju/7p
+	eC5YxfUsHd1bB6AA==
 From: "thermal-bot for Ricardo Neri" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-pm@vger.kernel.org
 To: linux-pm@vger.kernel.org
-Subject: [thermal: thermal/linux-next] thermal: intel: dpti: Factor the
- programming sequence out into a helper
+Subject: [thermal: thermal/linux-next] thermal: intel: dpti: Configure the
+ local CPU by value
 Cc: Ricardo Neri <ricardo.neri-calderon@linux.intel.com>,
  "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, daniel.lezcano@kernel.org
-In-Reply-To: <20261109-dpti-custom-cpu-v1-8-ead8e2d2067e@linux.intel.com>
-References: <20261109-dpti-custom-cpu-v1-8-ead8e2d2067e@linux.intel.com>
+In-Reply-To: <20261109-dpti-custom-cpu-v1-7-ead8e2d2067e@linux.intel.com>
+References: <20261109-dpti-custom-cpu-v1-7-ead8e2d2067e@linux.intel.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -78,7 +78,7 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179691851025.3153827.3952713381056866053.tip-bot2@tip-bot2>
+Message-ID: <179691851185.3153827.11665313979027406786.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -89,179 +89,131 @@ Content-Transfer-Encoding: quoted-printable
 The following commit has been merged into the thermal/linux-next branch of th=
 ermal:
 
-Commit-ID:     0c38321f6b3c2ed4080e7e125027ceb71fcd4f23
+Commit-ID:     91a568157da2e4c87f6ef2389ca76273df4bec42
 Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.=
-git//0c38321f6b3c2ed4080e7e125027ceb71fcd4f23
+git//91a568157da2e4c87f6ef2389ca76273df4bec42
 Author:        Ricardo Neri <ricardo.neri-calderon@linux.intel.com>
-AuthorDate:    Mon, 09 Nov 2026 19:36:35 -08:00
+AuthorDate:    Mon, 09 Nov 2026 19:36:34 -08:00
 Committer:     Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 CommitterDate: Fri, 20 Nov 2026 17:32:51 +01:00
 
-thermal: intel: dpti: Factor the programming sequence out into a helper
+thermal: intel: dpti: Configure the local CPU by value
 
-The hardware programming sequence for the directed package-level thermal
-interrupt (DPTI) is embedded in dpti_online(): clear the acknowledgment
-status, enable the interrupt, wait for the hardware to acknowledge, and
-roll back on failure. The syscore resume callback reuses it to
-unconditionally restore the DPTI on CPU0.
+dpti_config() enables or disables the directed package-level thermal
+interrupt (DPTI) on the CPU that runs it. It takes its argument by
+pointer because it also serves as an smp_call_function_single()
+callback. A caller that only programs its own CPU therefore has to
+declare a scratch bool and track which value it holds at each call site.
 
-The programming sequence will have to run on a selected owner CPU. CPU0
-will no longer always be the boot package's owner. The syscore resume
-callback then cannot reuse dpti_online().
+Rename it to dpti_config_this_cpu() and let it take the setting by value.
+Only the callers that reach another CPU need the callback signature;
+unmarshal the argument for them in a thin dpti_config_ipi() trampoline.
+The scratch bool then exists only where an SMP function call is made.
 
-Factor the sequence out into dpti_program_this_cpu() and call it from both
-the online callback and syscore resume. Its unused argument gives it the
-callback signature, so that it can run on a remote CPU via
-smp_call_on_cpu(). The syscore callbacks now act only if CPU0 owns the
-DPTI.
+This also prepares for factoring the hardware programming sequence into a
+helper that runs on the local CPU and configures the interrupt the same
+way.
 
-Add dpti_lookup_pkg_id() to check, at entry points, that a CPU's package
-has per-package state, and dpti_pkg_of_cpu_nocheck() for code that runs
-after that check. Owner selection and the sysfs interface will reuse them.
-
-No locking is needed in the syscore path: interrupts are disabled and
-only the boot CPU is online at this point.
-
-A suspend and resume cycle leaves the same state as before: the DPTI
-directed to CPU0, or broadcasting if the hardware does not acknowledge.
+No functional change intended: the MSR read-modify-write is unchanged, and
+the scratch bools held a known value at every converted call site.
 
 Signed-off-by: Ricardo Neri <ricardo.neri-calderon@linux.intel.com>
-Link: https://patch.msgid.link/20261109-dpti-custom-cpu-v1-8-ead8e2d2067e@lin=
+Link: https://patch.msgid.link/20261109-dpti-custom-cpu-v1-7-ead8e2d2067e@lin=
 ux.intel.com
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 ---
- drivers/thermal/intel/therm_throt.c | 83 ++++++++++++++++++++++------
- 1 file changed, 68 insertions(+), 15 deletions(-)
+ drivers/thermal/intel/therm_throt.c | 24 ++++++++++++++----------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/thermal/intel/therm_throt.c b/drivers/thermal/intel/ther=
 m_throt.c
-index 36cdbe0..72dabff 100644
+index a0a3842..36cdbe0 100644
 --- a/drivers/thermal/intel/therm_throt.c
 +++ b/drivers/thermal/intel/therm_throt.c
-@@ -519,6 +519,25 @@ static void dpti_config_ipi(void *info)
- 	dpti_config_this_cpu(*((bool *)info));
+@@ -500,9 +500,8 @@ static int dpti_wait_for_ack(void)
+ 	return 0;
  }
 =20
-+/* The unused argument matches the smp_call_on_cpu() callback signature. */
-+static int dpti_program_this_cpu(void *unused)
+-static void dpti_config(void *info)
++static void dpti_config_this_cpu(bool enable)
+ {
+-	bool enable =3D *((bool *)info);
+ 	u64 msr_val;
+=20
+ 	rdmsrq(MSR_IA32_THERM_INTERRUPT, msr_val);
+@@ -515,6 +514,11 @@ static void dpti_config(void *info)
+ 	wrmsrq(MSR_IA32_THERM_INTERRUPT, msr_val);
+ }
+=20
++static void dpti_config_ipi(void *info)
 +{
-+	int ret;
-+
-+	thermal_clear_package_intr_status(PACKAGE_LEVEL,
-+					  PACKAGE_THERM_STATUS_DPTI_ACK);
-+
-+	dpti_config_this_cpu(true);
-+	ret =3D dpti_wait_for_ack();
-+	if (!ret)
-+		return 0;
-+
-+	/* Undo the enable on failure, leaving the package as it was before. */
-+	dpti_config_this_cpu(false);
-+
-+	return ret;
++	dpti_config_this_cpu(*((bool *)info));
 +}
 +
  /**
   * struct dpti_pkg - Per-package DPTI state
   * @owner:	CPU currently programmed to receive the package-level
-@@ -560,6 +579,38 @@ static bool dpti_supported(void)
- 	return true;
+@@ -578,14 +582,13 @@ static void dpti_clear_all(void)
+ 		if (dpti_pkgs[i].owner =3D=3D nr_cpu_ids)
+ 			continue;
+=20
+-		smp_call_function_single(dpti_pkgs[i].owner, dpti_config,
++		smp_call_function_single(dpti_pkgs[i].owner, dpti_config_ipi,
+ 					 &enable, true);
+ 	}
  }
 =20
-+static int dpti_lookup_pkg_id(unsigned int cpu, u16 *pkg_id)
-+{
-+	u16 id;
-+
-+	if (!dpti_supported())
-+		return -ENODEV;
-+
-+	id =3D topology_logical_package_id(cpu);
-+	if (id >=3D topology_max_packages())
-+		return -ENODEV;
-+
-+	*pkg_id =3D id;
-+
-+	return 0;
-+}
-+
-+/* For callers already past dpti_lookup_pkg_id(). */
-+static struct dpti_pkg *dpti_pkg_of_cpu_nocheck(unsigned int cpu)
-+{
-+	return &dpti_pkgs[topology_logical_package_id(cpu)];
-+}
-+
-+static bool dpti_cpu_is_owner(unsigned int cpu)
-+{
-+	u16 pkg_id;
-+
-+	if (dpti_lookup_pkg_id(cpu, &pkg_id))
-+		return false;
-+
-+	return dpti_pkgs[pkg_id].owner =3D=3D cpu;
-+}
-+
- /*
-  * Must be called with cpu_hotplug_lock held to prevent CPUs from going offl=
-ine
-  * while iterating through packages and interrupts must be enabled to avoid
-@@ -590,6 +641,7 @@ static void dpti_clear_all(void)
  static int dpti_online(unsigned int cpu)
  {
+-	bool enable =3D true;
  	u16 pkg_id;
-+	int ret;
 =20
  	if (!dpti_supported())
+@@ -605,15 +608,14 @@ static int dpti_online(unsigned int cpu)
+ 	thermal_clear_package_intr_status(PACKAGE_LEVEL,
+ 					  PACKAGE_THERM_STATUS_DPTI_ACK);
+=20
+-	dpti_config(&enable);
++	dpti_config_this_cpu(true);
+ 	if (!dpti_wait_for_ack()) {
+ 		dpti_pkgs[pkg_id].owner =3D cpu;
  		return 0;
-@@ -605,19 +657,13 @@ static int dpti_online(unsigned int cpu)
- 	if (dpti_pkgs[pkg_id].owner !=3D nr_cpu_ids)
- 		return 0;
+ 	}
 =20
--	thermal_clear_package_intr_status(PACKAGE_LEVEL,
--					  PACKAGE_THERM_STATUS_DPTI_ACK);
--
--	dpti_config_this_cpu(true);
--	if (!dpti_wait_for_ack()) {
--		dpti_pkgs[pkg_id].owner =3D cpu;
--		return 0;
--	}
-+	ret =3D dpti_program_this_cpu(NULL);
-+	if (ret)
-+		return ret;
+ 	/* Roll back on failure so the package reverts to broadcasting mode. */
+-	enable =3D false;
+-	dpti_config(&enable);
++	dpti_config_this_cpu(false);
 =20
--	/* Roll back on failure so the package reverts to broadcasting mode. */
--	dpti_config_this_cpu(false);
-+	dpti_pkgs[pkg_id].owner =3D cpu;
-=20
--	return -ETIMEDOUT;
-+	return 0;
+ 	return -ETIMEDOUT;
  }
+@@ -657,7 +659,8 @@ static void dpti_offline(unsigned int cpu)
+ 		 * but it does not reach this path because all the secondary
+ 		 * CPUs are offline.
+ 		 */
+-		smp_call_function_single(new_cpu, dpti_config, &enable, true);
++		smp_call_function_single(new_cpu, dpti_config_ipi, &enable,
++					 true);
+ 	}
 =20
- static void dpti_offline(unsigned int cpu)
-@@ -695,16 +741,23 @@ static void dpti_offline(unsigned int cpu)
-  */
- static void dpti_syscore_resume(void *data)
- {
-+	if (!dpti_cpu_is_owner(0))
-+		return;
-+
-+	if (!dpti_program_this_cpu(NULL))
-+		return;
-+
  	/*
--	 * We can't do anything to handle errors. If direction fails for CPU0,
--	 * another CPU will take over during CPU hotplug.
-+	 * Let another CPU take over via CPU hotplug. No lock is needed here:
-+	 * only CPU0 is online and interrupts are disabled.
+@@ -668,7 +671,8 @@ static void dpti_offline(unsigned int cpu)
  	 */
--	dpti_online(0);
-+	dpti_pkg_of_cpu_nocheck(0)->owner =3D nr_cpu_ids;
- }
+ 	enable =3D false;
+ 	if (new_cpu < nr_cpu_ids && dpti_wait_for_ack()) {
+-		smp_call_function_single(new_cpu, dpti_config, &enable, true);
++		smp_call_function_single(new_cpu, dpti_config_ipi, &enable,
++					 true);
 =20
- static int dpti_syscore_suspend(void *data)
- {
--	dpti_offline(0);
-+	if (dpti_cpu_is_owner(0))
-+		dpti_config_this_cpu(false);
+ 		pr_warn_once("Failed to redirect package thermal interrupt from CPU%u to C=
+PU%u; reverting to broadcast\n",
+ 			     cpu, new_cpu);
+@@ -680,7 +684,7 @@ static void dpti_offline(unsigned int cpu)
+ 	 * Clear the directed interrupt on @cpu. Hardware acknowledgment can be
+ 	 * ignored since @cpu is going offline.
+ 	 */
+-	dpti_config(&enable);
++	dpti_config_this_cpu(false);
 =20
- 	return 0;
+ 	dpti_pkgs[pkg_id].owner =3D (new_cpu < nr_cpu_ids) ? new_cpu : nr_cpu_ids;
  }
