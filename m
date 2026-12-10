@@ -1,75 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796918424;
-	b=gMRch4Z/ou4t999wS95xayLLZvcaduRHldszDnVSiFfJMQC+j34YOzb3HEw2pvqWxhYE
-	 bzv2n1BVR+vQdc3bLqEvguhm/a0/OEh3MfbsPs8jipe+9Cl7D3uMj7cINwoyHaTRkWtbj
-	 yda3+IPJx2Ly/XwfFjGF/MLf8mhfdlgL3hIIWnXxq7hNLPjBSfz+OO+gsb5PJIWA5Otfm
-	 lCMxcJSW/SEjBrmzmPcX2WoYcqJGOtXX2UhQGF4cIxveOf2VmPFkj0s7IP8+v5HTSvBrX
-	 EvnbMjmx2A6xO4dhpVTLUs5WEDXi6hdWi96MoWpA/fNXXrfZ+0o2AuDf5IL4ZVH3qxA==
+	b=pleqAhN8RdcLxM00SBcsyjS3TV/8R6xY77O/+3wKArfJTWTDKsJKq/W7Ayc2tQ3yThWE
+	 wreGmySxA8d4+UL/8TVwLJNp2LENF05Ta04J4FvrQQUxBKY/SBVtu/gyUi/r0n2ykmaiM
+	 d1Qd4mHbEVMx2fK8vwLyrNoocfcdSx5HhR+OMTJSep3PMT/qjfirHhw1MACP6IJwK60AN
+	 JhIO+IYut+MzERGDnbZENwpP4n2wJafNbO421ldwuQYEDYAbOI9Y+WrlIgWaWPI6AraeJ
+	 HOCGve37jpUPpZzG3TS1GHZf1f2xka1Nax16xDQ5IlHR/nP1RQH53a7TeSBaPf6B1fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796918424;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=ttliyXouLNTlv7AWrRQhTqPn9LzzEEM85h62GYKzhoQ=;
-	b=kvI7T2PT35ZMHWVzWeIH+n86/lVDlfOl1xSiKBu5jPkKP6CAdPLZk/tjmkxOGthTzud/
-	 2EXoFWdU8Ucgj4g23c0L6kyEMwafynqIv/g7YU+mtlb9KjooO5w9bSRBDqj5Q68mcUXpW
-	 BJG2ALazH9uHgm00cxTnUObHK0Zj1oVLOC22xGDl/8/waXk2uFg8jaqc7B8fWxk+w8+u/
-	 RelxDI9hKuoNRWJR9f8XgcJdLn0iFc91OC5Mm2Bg2ND9iBo2U7TsY29DcOAgnixClQ18m
-	 H0XqqEvtODze/VCIY6NJffRBgv8OujLTVZfQs109y8BLu9Pe9zKoIhjtXUgxyMp/+ng==
+	bh=W627ocVyG9wdE4BoGQ200oQobWS7LGeQ9UxZvqBwbvg=;
+	b=b3V2Dbpa4EHl3gg5YD8bEks3AWQ2DCSrDz70V7Y6V2zWOvd0XkGjtTNpIvANQamqiDHi
+	 EW9Mk5RSv1kwuTMM5QH4/6a9gA5IEqg2fJUyvQBnCrqo/Y8MKB2ladNZcOp7vtgNfvsaB
+	 spgEqWazRGdtzHrCH60NtdpShnU/n7JZDRPn3kSpbNr0aCMJWiHApJnWYIhvnfj8ekAW4
+	 o5Lz9pl4+3VpnH8Wk3KB9lwD07+MwMZS01P/F36po0ADePJxHm/m0VUOHPQXglf6IF2pB
+	 nPrBk9KDgQZAjv6nFgo9nU3QP6ufAKOy6QNzFvCkhVdNnYivMF1TxBuv3+d4wkKK4cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="0b5V/Cqa";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="X8hW/h99";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=3ENC6x2C;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=esLhAbVx;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEDDF606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEDFD606A6AA
 	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 16:00:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEDDF606A697
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEDFD606A6AA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0b5V/Cqa;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=X8hW/h99
-Date: Thu, 10 Dec 2026 16:00:14 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=3ENC6x2C;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=esLhAbVx
+Date: Thu, 10 Dec 2026 16:00:18 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796918417;
+	s=2020; t=1796918421;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ttliyXouLNTlv7AWrRQhTqPn9LzzEEM85h62GYKzhoQ=;
-	b=0b5V/CqagtBF2oLI/Dpjb2ei1FUUUUZjZA+qgjoYNTsu2vbOABy6Tkn9XzgvOBJ82FpJfw
-	0GLkwfUfmoDu7kE7OKTqGp8JHdTTpp8cFM/ZxP2yFXL5/skQSFXWhl6NB33seRt9j+/72x
-	wfH7kw4i+rutq+cJ2xPubQcaKe7wl3HeL26QtXwsyidnx27/QrlrjuFl7+NTztdV3+gEME
-	w8/AdSLlodRTmjr+KFPfxkrVt/TZ3AIKLFUoSPL4RuvtzMY0cb9/jhTAmp6q2NTKS7Sojg
-	XmVprIbSlIMjHmBduugbeTzCdm/NiSx6pZyTqohDSI7rwkyGnSdoYV/+gg9qJw==
+	bh=W627ocVyG9wdE4BoGQ200oQobWS7LGeQ9UxZvqBwbvg=;
+	b=3ENC6x2C3GSQPdnUl/e1lJvO8cwVl4B6NIraec5R1dBxvJgiiD35BjqqGPT6+Xk9yD3awI
+	YQyXda0TR09Sex4E46raZhKTbqU9O9kMLDbzW3kCeoyr/ugL15R647uS4ucPNAXmAo/Pfh
+	d2e/M4vgskxaPs3NPE5Xi5+kccFJuZ5D/eFcxrJD/LpMatc3XVvliAT0i+bLsjePlOJ6az
+	ZfhpTUc9Ai+eO+6RrYQUa67vaukw+fS8JR8f+EN6BRk3x+bYAT7QRcKbvGn/g7s6TeaLMF
+	o44Qtf8AheQDG4zaJIQLXOzIyLR3KfPEacxRpojfaUHanNC6IyBsKO2bs/mORw==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796918417;
+	s=2020e; t=1796918421;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ttliyXouLNTlv7AWrRQhTqPn9LzzEEM85h62GYKzhoQ=;
-	b=X8hW/h996hFWF5x/r3pfYwMhhlrjl5XVu1T+PCDK3869RlfjSnQ4DAT+AVjw3hoAjFeSbT
-	l06m8fA+g2h7QECA==
+	bh=W627ocVyG9wdE4BoGQ200oQobWS7LGeQ9UxZvqBwbvg=;
+	b=esLhAbVxVuxgcOCvfeSUppKXoCa360NulVlDvoU/lPKUaVmc8UjRab0tZWLa9nd/V+zxII
+	PymJLHhg/7cKTiDA==
 From: "thermal-bot for Maciej Wieczor-Retman" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-pm@vger.kernel.org
 To: linux-pm@vger.kernel.org
-Subject: [thermal: thermal/linux-next] ACPICA: namespace: Fix possible
- underflow and NULL pointer dereference
-Cc: "Maciej Wieczor-Retman" <maciej.wieczor-retman@intel.com>,
+Subject: [thermal: thermal/linux-next] ACPICA: executer: Fix NULL pointer
+ dereference in AcpiExStoreObjectToIndex()
+Cc: Dot Slash <jyjuykuytweg@gmail.com>,
+ "Maciej Wieczor-Retman" <maciej.wieczor-retman@intel.com>,
  "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, daniel.lezcano@kernel.org
-In-Reply-To: =?utf-8?q?=3C06aed38d0201b7ff7c088058e7b1625660279327=2E1795194?=
+In-Reply-To: =?utf-8?q?=3Cba9799356cbdc872dc0436a0ff03567637bca801=2E1795194?=
  =?utf-8?q?329=2Egit=2Emaciej=2Ewieczor-retman=40intel=2Ecom=3E?=
-References: =?utf-8?q?=3C06aed38d0201b7ff7c088058e7b1625660279327=2E17951943?=
+References: =?utf-8?q?=3Cba9799356cbdc872dc0436a0ff03567637bca801=2E17951943?=
  =?utf-8?q?29=2Egit=2Emaciej=2Ewieczor-retman=40intel=2Ecom=3E?=
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
@@ -80,7 +81,7 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179691841499.3153827.1978587690688779280.tip-bot2@tip-bot2>
+Message-ID: <179691841883.3153827.10154712110982252101.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -91,49 +92,68 @@ Content-Transfer-Encoding: quoted-printable
 The following commit has been merged into the thermal/linux-next branch of th=
 ermal:
 
-Commit-ID:     9d72a1b6fca265f402aafc6219e619aef620026f
+Commit-ID:     036c50152fc9460b10da92d3ccba25054c4c6a85
 Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.=
-git//9d72a1b6fca265f402aafc6219e619aef620026f
+git//036c50152fc9460b10da92d3ccba25054c4c6a85
 Author:        Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>
-AuthorDate:    Fri, 20 Nov 2026 18:18:40 +01:00
+AuthorDate:    Fri, 20 Nov 2026 18:18:38 +01:00
 Committer:     Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 CommitterDate: Wed, 25 Nov 2026 15:28:58 +01:00
 
-ACPICA: namespace: Fix possible underflow and NULL pointer dereference
+ACPICA: executer: Fix NULL pointer dereference in AcpiExStoreObjectToIndex()
 
-AcpiPsGetNextNamestring modifies ParserState.Aml. Since it can take on
-the AmlEnd value, further instruction that do Aml++ can cause underflows
-on pointer arithmetic that's done to calculate AmlLength. Also the
-return value can be NULL which is not checked currently.
+Fix a possible NULL pointer dereference when trying to store an empty
+buffer into an indexed string or buffer. Source-buffers are only
+allocated if the Length is non-zero.
 
-Verify that return value is not NULL and check if ParserState.Aml can be
-incremented safely.
+Similarly to AcpiExConvertToInteger() reject empty buffers with an
+error.
 
-Link: https://github.com/acpica/acpica/commit/ff5efd5d4ee3
+Link: https://github.com/acpica/acpica/commit/077d74a42549
+Reported-by: Dot Slash <jyjuykuytweg@gmail.com>
+Closes: https://github.com/open-acpica/acpica/issues/1193
 Signed-off-by: Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>
-Link: https://patch.msgid.link/06aed38d0201b7ff7c088058e7b1625660279327.17951=
+Link: https://patch.msgid.link/ba9799356cbdc872dc0436a0ff03567637bca801.17951=
 94329.git.maciej.wieczor-retman@intel.com
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 ---
- drivers/acpi/acpica/nsxfname.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/acpi/acpica/exstore.c | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/acpi/acpica/nsxfname.c b/drivers/acpi/acpica/nsxfname.c
-index fcd9494..c046613 100644
---- a/drivers/acpi/acpica/nsxfname.c
-+++ b/drivers/acpi/acpica/nsxfname.c
-@@ -519,6 +519,14 @@ acpi_status acpi_install_method(u8 *buffer)
- 	}
- 	path =3D acpi_ps_get_next_namestring(&parser_state);
+diff --git a/drivers/acpi/acpica/exstore.c b/drivers/acpi/acpica/exstore.c
+index 86be6bc..cd60fc3 100644
+--- a/drivers/acpi/acpica/exstore.c
++++ b/drivers/acpi/acpica/exstore.c
+@@ -295,13 +295,29 @@ acpi_ex_store_object_to_index(union acpi_operand_object=
+ *source_desc,
+ 			break;
 =20
-+	/*
-+	 * Path can be NULL, and Aml can be pkg_end which combined with the Aml++
-+	 * a few lines below will cause aml_length to underflow.
-+	 */
-+	if (!path || (parser_state.aml >=3D parser_state.pkg_end)) {
-+		return (AE_AML_PACKAGE_LIMIT);
-+	}
+ 		case ACPI_TYPE_BUFFER:
+-		case ACPI_TYPE_STRING:
+=20
+-			/* Note: Takes advantage of common string/buffer fields */
++			/*
++			 * A zero-length buffer has no first element and a NULL
++			 * Pointer (see acpi_ut_create_buffer_object). Reject it, as is
++			 * done for the buffer-to-integer conversion.
++			 */
++			if (!source_desc->buffer.length) {
++				ACPI_BIOS_EXCEPTION((
++					AE_INFO, AE_AML_BUFFER_LIMIT,
++					"Source is a zero-length buffer, no data to store"));
++				return_ACPI_STATUS(AE_AML_BUFFER_LIMIT);
++			}
+=20
+ 			value =3D source_desc->buffer.pointer[0];
+ 			break;
+=20
++		case ACPI_TYPE_STRING:
 +
- 	method_flags =3D *parser_state.aml++;
- 	aml_start =3D parser_state.aml;
- 	aml_length =3D (u32)ACPI_PTR_DIFF(parser_state.pkg_end, aml_start);
++			/* A String always has a pointer; a null string stores a zero */
++
++			value =3D (u8)source_desc->string.pointer[0];
++			break;
++
+ 		default:
+=20
+ 			/* All other types are invalid */
