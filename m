@@ -1,123 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796914714;
-	b=PI0wtwu4QfAxHukeQ+u+yDEDazkHYjfUKMfac3R/2a8nCNENSH1eJeKeFb3El+BhGioF
-	 cQ2cIfyZ5brLBWfYmjU60eAlzLJHwckPiiZOojyoKqHhMyggKR+PieRHsK5ihJTBmwdSp
-	 /trhtTrtJQ/boQYbiiLidlOYH+O2acONIxWIMG/vMt6PeKhB4y8wLM/WgMyDvZScAftxh
-	 bnpO2eeLsR68sjpOfdlC5ioiGN/FJzxzr0lF/Fo2PRo2UQAFqOesJi1hM49o/zkFRmB1E
-	 9quOu7rM6VFx3OIt83174izp+nNw7tPAMS2OQMz5p92BLouNTHYXON0Ye/lExO1gK7Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914714;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=nBRct1mlc4+fwABGlyZ8cjjJI+Kff3UuApaSGp27BHc=;
-	b=da1VgWX7PiIYWMIeP+DfYSxfC1cwpRc5mzlv6ShZ2YMeeq8geFXge3vjFVw9F5DSKBRC
-	 p5nFL/qM94L5k1ictdtnk0caAsocdWW8sqh9StSbIBRNG///PVHdFv3hkJ16p4wvqXVba
-	 I7RZ55KZ0nunNxTj7FFIU4vwSolvlKFMn92wnWa/0ZEA8aFOw5P1i6jVXxnnHqWdMRArI
-	 PArW142IFPJjdP8uSN+3Ca/LTFOF4t2cJLaehVwe+q3kzWxEsOImtQh70joo/V2aTdqLC
-	 U6JNdwYQe1R79uJ2W+SMXkKUsXmdD7KkaFocJzRdempv/NLNzVyqkPJ2WDVrIirli8Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ajCPhWEL;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EBvJw9Ac;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796914819;
+	b=bWxzBtfNe11TQa0G/UehOWzhksPbiAUsIufgV9nCcivpthJ49dC4ICw490fRjkVEmwvk
+	 q7byRLDF9JMopGv1LlQACcjl5+YdowecBWDrTF4N/x9x1k0QsvCcyisrD8KOFbmpqtPJv
+	 n4uaJuArsVTDpDxO6ETUzsuntIVJI8YXk8RE7Jlozzk3nZZiF86/i/SNYayQqRPv4w7YD
+	 jbADDySoY/oH15EXs83Ubn0E1IBZW/ip49AtdusUQvQcxoT7EQJb0rt0UUDRrmJ9QSsEd
+	 jSUaHkYDmAyr/PT0lQAj8GW1uecEqK6opDtHDVO1jN6Kpue9O1kbf7Ll4pD/FvRKqQg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914819;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sHIobdeydt8PgoghMbKPPgneSG7MJ0tgnE61eXHOxWc=;
+	b=MEHpcCLXYlegc96LDe8VlDsVcVX1HZ6lugMHIB8/WmQVHLpXuDMlcBNMSnFvN23+d7La
+	 jvE7NKOg3KkR6Yv8HVawNEnpHi0WpNdkpyAFzXTIZpyI2o/OzWs+YkrZZyycDZWJ3yOjA
+	 bSV/wYPTK07H08fQMDaCtjkQ2c5e1JqB4LlPQXIM36yN/g7qFSJH+Vj5demfzaAswQGV4
+	 JC3VkHpuLJn0txwF3sgcPFjlaG0uLTCvvQvDjXHGSYe067z3dgxpL7UigTwcOPUMfoSJg
+	 htDW/cCiQ22XI57sAHUbkQ6kzBOmtyJc2oKgcOW2jwpQrlfZqYd2E/g3NQFv+MiPcqg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zVEvDnTc;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E9AD60A2611
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 14:58:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E9AD60A2611
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF86060A3815
+	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 15:00:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF86060A3815
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ajCPhWEL;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EBvJw9Ac
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAA0G552397033
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 14:58:33 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	nBRct1mlc4+fwABGlyZ8cjjJI+Kff3UuApaSGp27BHc=; b=ajCPhWELOTQaWJyi
-	AIQ+8gsBkn0llzS1H3839pJ/PZNpwG69wyJbhXdeZSGShj/OkpcB/xfC+9QYVyfy
-	GqopbgtjQjGroQebPSe2s5v8Ae4XChRI9+piZTYyyGErPgshOaxx0EtET58x6zEB
-	0QoDZx99DVQe6qA+/VlaL7BayQr6RE55gWmm3i0F+4cbBQG2nXjaUJyLF8sce+a8
-	SG0PVXdVH3qEwWfN1H9Ok+YWRcY9jyhx5XTLOeda6KOz7vkuVbv/ywN0u97GUgen
-	Fq7QSn0heXUR5uXhvuqdJtvyekrH7NukUJ/aKy4fiOEhikt8UlucHoFnPcK6U5kL
-	wybALw==
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfn2na8e2-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 14:58:33 +0000 (GMT)
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e009724a28so2412498b3a.0
-        for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 06:58:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796914713; cv=none;
-        d=google.com; s=arc-20260327;
-        b=FYOhjxcdJ4mvmvjTmGyuEiSICvXczox4rG5g1aQE3kXWzhs0RSSxPOKc62CUYPI/9x
-         c/UfIsw8dagSJ/dLGsJsUBOZuvQrgEoQxl7fgkcBAHZcJ6Y7hA+J/hrA92BUM/ZBUAJE
-         UWmUXHQaLjfXg+96LlHNdEIo8GmmVM7W8M5BoOTi4Davk87ZTNr8OFm+sX+YoF13EUpi
-         TLjLR1OlwN8GPT1god0ImbxWO22WlJcOsHAxup9lxYye205VCLX112mUv0iQwxjsRQOk
-         8KWnNL52ZGeZQwRH2TyNAH5uoFN3h8YOxuW3txyjGf5D2UUyNRaIemndOFEVvQsaitxe
-         Hr2A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=nBRct1mlc4+fwABGlyZ8cjjJI+Kff3UuApaSGp27BHc=;
-        fh=LZYC1DEyN/36vyCoUhUv7yaXzpl4rx9p68hK0bEdFAY=;
-        b=mPFZfFXfTmxIIQw+/RuaCKZONZP2cvjoU0dkBdA0UMzta76wEXb7EZgewiDjpeGDv7
-         BM0HLi7IlL59p7e68y7Ha23ZLE8/HjneYec+T7h0yW5BW/73J5NdRLp1PILe68I7K2pu
-         lw+9IlyylLuqjojw7gaxs8tx4NcBeAeA2el8VRKYPmj51zl8jXtyinFDVxhW0cFMBCXT
-         Op3iAHDZpmCwHZYNicvtiGP3to1IsG+SkZTmyPChxVcuaqLarOiaMMd2iVpjGkVTWaVa
-         oxXQ0MVYCBn9IEgmP3XI3juUnyLb1/E4WkkeTBZxcJFLPdhYPW80cWJqWyS+AxCr6DuZ
-         NDog==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zVEvDnTc
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so636573b3a.0
+        for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 07:00:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796914713; x=1797519513; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nBRct1mlc4+fwABGlyZ8cjjJI+Kff3UuApaSGp27BHc=;
-        b=EBvJw9Acp6pC7JVV0RuHbIUY7zWxPBKvNQD/eloimYmywY4NZIF7VMYQ9bm6zFJ9F3
-         CymjyWXMy+hSzXrK5yuRHvpUmJQ5n3knV5bd3iwF97YBMRunaUs3xvvswM1bdgwTvk2g
-         oEsvh856XE+iCofpRqiqlYd7MQ15RpNRCxviMfArjpBNCABxm/1lgW9F0MBs7Kdgnaow
-         pf+wdWRxVIHHz+KBcV9V67oLqEXZPcWVP9gS78+KfeVkGQzkEZoFM/utQt9PbUyTCJum
-         ex8rC35WoKadR3NRvJmAcVeMYu6sLPaIdILDnfFxdF9vDzehK108qeF38M/Psu44KQaG
-         l5rQ==
+        d=gmail.com; s=20260707; t=1796914818; x=1797519618; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sHIobdeydt8PgoghMbKPPgneSG7MJ0tgnE61eXHOxWc=;
+        b=zVEvDnTcTZjlyUH5OGBhrxnCksrlMjH9AmUXRvKKQb2vFnK5h+cBj9v6WI0PYH0AnR
+         QPTYGAWLTxWjXKouDE15kZo21JehVxmAcUrBf9qXxTdMjgQg3OH/3bXi6Vx2RG4QcMd2
+         a4GKrVpwmGr/oWPEDapLVurvaT+KYxiNJOWMn17kc0XeZQsQSladUbn1RcU8ip8+OUI9
+         y12UK065j7yLDgiZm6mvvAjAijrj+sLWSuF+Qi4aAUTZMCttC6LLGrclc8HH8xPYeTM5
+         mybAelbwWhZE19V4T7nwRmlAe3/hNZnBHp0UYZq58ZmgYurW1au5x/204TrzEvDhm5Y5
+         PNaA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796914713; x=1797519513;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nBRct1mlc4+fwABGlyZ8cjjJI+Kff3UuApaSGp27BHc=;
-        b=zwaowLY69WxRDKyWY71SUOKdsMO61jcmpC/WAGR8myGUbWNINfhLNHjWkGMM7AaFwB
-         KYiga0gYAEUu63gLR/3mEHbuRdLQJ5BKz95Tzm9YiMnlEr/RS6g0ylsCsAbn1j3RLwpJ
-         Be4PvviINz3mXnLJh3VNHP9SLk86ip5ZP1vfgIdDj5xrkXbCutzyL4UHf8Kc3y1bkFeU
-         +GNbNLShDITOJ7cfeJk3X764ZsksG+e6iawKDwMqkITd26z8hewipo3MtZfiz3ipnA1l
-         JvGgkG8Ekrby2k4wi22AySeKNNrdg691nCKRoWZYGEkDAWUd/u8+fVDPaUBRD4GuLPE4
-         587Q==
-X-Forwarded-Encrypted: i=1; AL+hErHOw7EJtGvTjrtbQ0bfVxor1JKUGf27ZyvneUNQ0Y4Kk6MWPhO1QFt44IqOnKNXURaRoOogmqXMWg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGB0sM/eAASI09wrc0f7Js7ABTrl6vDoYAa7oMr2zuWVHuNpeyr
-	BX6spoxhooQ+Ot7JLIqeFG0hzWwaZFagD1N/aF9nkO2vbyYTUUvZsngviBquRBUsLcYiRZQs710
-	KCYkqCcB7jyskcTRuQinV4Inom3uAYyBvSHj9VIkb3Y7CvVkUtzoq7zAXHeQWLdthDdXIe2ockJ
-	f5KJ/LnXKYPIJSPBQidhV7RPOVaLTptMr/0QQINeiQFi1eUzI=
-X-Gm-Gg: AZFdTZdFtRqKaLPXtmMHJeb8OxmRyJ06UPA6yeoDnNjmFZ4KVYH1KVyUoU4iUTBAKN4
-	Bur8hHdhnjBjmQSIpQYDIugHDzewAlIiRKc4Fh/k7GOpZTsL8FlIT+BVUrGT4VmptF3yNf/4ZUa
-	/jKyLRRyB+9YoNOAjSpCO7SEcBWfe95O1UEkloNUXpuHVlntROFweLX/G1HA==
-X-Received: by 2002:a05:6a00:2383:b0:8e1:851a:3c97 with SMTP id d2e1a72fcca58-8e5003a27fdmr6997253b3a.46.1796914712463;
-        Thu, 10 Dec 2026 06:58:32 -0800 (PST)
-X-Received: by 2002:a05:6a00:2383:b0:8e1:851a:3c97 with SMTP id
- d2e1a72fcca58-8e5003a27fdmr6997211b3a.46.1796914711838; Thu, 10 Dec 2026
- 06:58:31 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796914818; x=1797519618;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sHIobdeydt8PgoghMbKPPgneSG7MJ0tgnE61eXHOxWc=;
+        b=M0B69uEIxdni9MSWbewse0m9/wF/8zjhMKJdCt/Kz5V/i3oXbiuP1TqHysCixmazfo
+         08DMwQ8MO9uyVeLrsJYHfdF9YgYZwvJDrDq8tHEVCUuNQ+2CGHCdSGfU+dL+hH9O56QM
+         y7RIIUTUxzU6y5cAaFR9yPfkzI0bBZT3CWUcsPxE6Bzgzu1zqWTuwPnw9fqUfJY8OkCn
+         6EIkb5+lRpOzEHo17co+ymz/Iqe4rWpKHdJvuILomF8etPtN1urHDr5CIoBMB2AFcakA
+         +CrYrcX73uqICOPgWQf/ZRcx0z9634l7cvxESMeA5QOwnabG8WxmusIt/gc5f2rgDI5y
+         D84w==
+X-Forwarded-Encrypted: i=1; AL+hErFcjeacAujuLlTa+ZlBOF6Bwhgt9WGyJTbp/p0FJ5WxoQs/pjQDkivVVrsUY4Mtw9omCPGI1hF1sQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEVT8dld8EEbfDGMoLJp+Iy8wHBBCp9khpZwTuDGjcn8nQ6/Nb/
+	zJPe//gxVNgD4LfMZWnF7hwxup2kDBvbypheqdSpMAP/j+51vobe4R9y
+X-Gm-Gg: AZFdTZfVzp6xx/ksee2JaEqitpMY9feUxsHCtUdxM03yt8Ku0Dk8uAMyMVMt9jFE+DH
+	MmeR1gH/JL+bBCrGWY3iTgey4TH4MNTY7VqIO8Cv5ZWOEWAGjGXDY1+hw1UzQtFIokBLuBOK10C
+	v/DDsHbv7jYexKl+ll+MrSj/fNbrNWy7yT2GLd6/2+NHsJkpuvvbN+Ck8Rk/3TNhEn+tAmfHG/D
+	VuSOIDyZZ+5ydTd+y+DI8eMWXIhaKo4IHHSYwu9EsH0TXXcmMXSZrgypH3TOSlZjIpKTvRNcqJY
+	Tvyf52Ebd/pN+2x5pU4BnMME8rXcYmbf7i+1thQ0XKh7Tg7pZ54XAKWExpgySo9U95E0U6+za1s
+	YhT9twXksPTi0wtsy9rm9KMvI8UM0bV1gBdu90fZCRFRb125BM8Dejh5dVDfbxwATq1Lnt5A1km
+	K0uD5/IC5yozAojPr9TAR9QTiyizUb3EJOrUq41YHHtQikgEl+YmduSLXJpQPuSmjDV7t7FMi1U
+	0jYN5yvtE1S1Xu0yqHo1FMYLLAXWEf1s1zVIXw5jhs3HZ7EfYZ82IJeRf35lHyLjQSODd0+BYtT
+	IoorgJPuDd8KdPOGWzXUWK5dxfGrAtnQuEO4aPPo50djdL5xTbYMIbUGc1TLM59za1WvX4dqEHp
+	p5p+15+kj2E+VdoSITcC0KI6mu7IvfXQVvQlYnweG
+X-Received: by 2002:a17:90b:5646:b0:3b0:99f8:eba8 with SMTP id 98e67ed59e1d1-3b86f3b71famr6790900a91.66.1796914816624;
+        Thu, 10 Dec 2026 07:00:16 -0800 (PST)
+Received: from arch.localdomain (ec2-18-162-110-22.ap-east-1.compute.amazonaws.com. [18.162.110.22])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8a05273b4sm3782502a91.6.2026.12.10.07.00.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 07:00:16 -0800 (PST)
+From: Jun Yan <jerrysteve1101@gmail.com>
+To: Lee Jones <lee@kernel.org>,
+	Sebastian Reichel <sre@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: mfd@lists.linux.dev,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jun Yan <jerrysteve1101@gmail.com>
+Subject: [PATCH v2 0/8] mfd: bq257xx: Add support for the Southchip SC8886S
+Date: Thu, 10 Dec 2026 22:59:55 +0800
+Message-ID: <20261210150003.853955-1-jerrysteve1101@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -127,244 +104,48 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125000349.3385325-1-briannorris@chromium.org> <20261124160343.v2.3.I42273470eab028b2ae2e128d338783b5bdcb4e55@changeid>
-In-Reply-To: <20261124160343.v2.3.I42273470eab028b2ae2e128d338783b5bdcb4e55@changeid>
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 15:58:20 +0100
-X-Gm-Features: Aa3M54qMXw4shmL32EhtQ8-PBYzSJcYcrtjHE-43a0XAbyAlTssH9950dh2T_JM
-Message-ID: <CAPx+jO_Pjjqu3usy1XczyvMOH-Q+tgkZZF5xfTBpxFDJsAAgiA@mail.gmail.com>
-Subject: Re: [PATCH v2 3/9] pmdomain: google: Add CPM power-domain driver
-To: Brian Norris <briannorris@chromium.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Thomas Gleixner <tglx@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
-        Philipp Zabel <p.zabel@pengutronix.de>,
-        Peter Griffin <peter.griffin@linaro.org>,
-        Tudor Ambarus <tudor.ambarus@linaro.org>,
-        =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
-        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-        Radu Rendec <radu@rendec.net>,
-        =?UTF-8?Q?Jakub_G=C5=82owacki?= <jglow@google.com>,
-        linux-clk@vger.kernel.org, Douglas Anderson <dianders@chromium.org>,
-        devicetree@vger.kernel.org, linux-pm@vger.kernel.org,
-        Mariano Marciello <mmarciello@google.com>, google-soc@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA1OSBTYWx0ZWRfXwqvZoqGVE29j
- Uk+m68BwPB551BMfY0QXT587BI+lMe8VFtDhI25juCso8qhYy8MN7XMVq1po5whL9ESgDRFzztX
- psgCcUqIuotdVG7hz9O9iBt9dvTgvQ2NxXoqW0Ga0Rje8jJjmO2B7lrHjrwGBVklEJl5vHnN/Tv
- ncmSzgFp420jh9da3jy49LCwnmzE2n+0Eib3f8xtVwtCBiohFoEMOD/dEqLC/5ELZQ7j3k2h4Xb
- WJZOmuoRAnXzVv+GIcjziZbGYwyay9kwP1MWidczsu2cAVkqfeMGF61nNUHpmvQw4Q9Tr5atAlF
- GP5aCbSVlcPfUhKWxXQGxRpiTWsmdWvtUs8ZG43nr1CSGYXAWDe4MoWtDWVv98Dy1urjcIxnuoK
- ntktPNzCk9dg4Ewc4XXdJqhmOKGTtE1DUYeJy9AB1RkW1KD47iVL+yFYiy+A6uMX6hsQSqZTe0W
- akrJk7MMzx/444JyxOA==
-X-Proofpoint-ORIG-GUID: go8gCm-y8GIGEPcW_KslgZAYN_GDTGOb
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA1OSBTYWx0ZWRfX4M4S41prWOug
- WNRMzfu89Ng/VrXyICceZV704Bpu+9jNLDIertLgHmviSDv7LQSz//riclU0R1bVT1HvzMCg8Sz
- R/Qv7hkC7aCL+zRMGeHfAFs9DvKoBnI=
-X-Authority-Analysis: v=2.4 cv=dd4VTnXe c=1 sm=1 tr=0 ts=6b1abe19 cx=c_pps
- a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=_K5XuSEh1TEqbUxoQ0s3:22 a=cm27Pg_UAAAA:8 a=tD_RTJTfoGpxSQ6_fQ0A:9
- a=QEXdDO2ut3YA:10 a=IoOABgeZipijB_acs4fv:22
-X-Proofpoint-GUID: go8gCm-y8GIGEPcW_KslgZAYN_GDTGOb
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 phishscore=0 adultscore=0 lowpriorityscore=0
- malwarescore=0 impostorscore=0 priorityscore=1501 clxscore=1015 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100059
+Content-Transfer-Encoding: 8bit
 
-On Wed, Nov 25, 2026 at 1:07=E2=80=AFAM Brian Norris <briannorris@chromium.=
-org> wrote:
->
-> The Central Power Manager (CPM) is a co-processor on the Google Tensor
-> SoCs, as used on Pixel phones. Among other features, CPM manages most of
-> the power domains on these SoCs. We talk to the CPM over a pair of
-> mailboxes, and we hide many of these details beneath a
-> cpm_send_message() API.
->
-> Tensor SoCs consist of various regions called Subsystem Wrappers
-> (SSWRP). SSWRPs and their sub-domains can be powered on and off by
-> interfacing with the Local Power and Clock Manager (LPCM) associated
-> with each SSWRP. Thus, the power-domain mapping tends to consist of a
-> "LPCM ID" (the SSWRP) and a "subdomain ID", although the mappings are
-> complicated enough we simply expose a single "power domain ID" in the
-> device tree binding, and figure out the rest of the details by per-SoC
-> tables.
->
-> Most of the complexity in this driver is in the hardware tables, and the
-> mappings between domains.
->
-> Because it may be useful both for reviewers familiar with the downstream
-> Linux support for these devices, or for future developers looking at
-> adapting/improving/adding further features later on, it's worth noting
-> some major deviations from the downstream drivers:
->
->  * Use auxiliary_bus. The whole CPM-interface structure was reworked for
->    upstream Linux, so rather than a bunch of DT nodes and platform
->    devices, most/all CPM services are simply instantiated as auxiliary
->    devices from the CPM driver, and share the same CPM DT node.
->
->  * As a corollary to the DT restructuring: we eliminate the use of
->    per-domain DT nodes. Downstream DTs would describe each power domain
->    as its own node (with #power-domain-cells =3D <0>), and a variety of
->    custom DT properties ("irq-safe", "always-on"). These are all encoded
->    in the driver's per-SoC tables instead, and devices simply use a
->    single cell (power domain ID) to refer to which domain they use.
->
->  * Use devm more heavily
->
->  * Drop 'no-auto-resume' feature. This was a Pixel optimization to avoid
->    excessive power-on latency during system resume. It required unsound
->    overrides to basic genpd functionality. I assume it should be
->    replaced by more aggressive use of direct-complete eventually.
->
->  * Drop CPM_LGA_LSIO_S_CLI_GPIO_IRQ_SAFE_ID,
->    CPM_LGA_LSIO_N_CLI_GPIO_IRQ_SAFE_ID, and
->    CPM_LGA_LSIO_E_CLI_GPIO_IRQ_SAFE_ID. They were not actually used
->    downstream.
->
->  * Drop debugfs test helpers
->
->  * Replace a downstream "GENPD_FLAG_ALWAYS_ON" (but only during system
->    suspend) feature with simply applying GENPD_FLAG_ACTIVE_WAKEUP to the
->    SSWRP_AOC domain. This domain is for an "Always On Compute" subsystem
->    on the SoC, but it also can be powered off temporarily for reset or
->    similar. Any drivers for this component should simply manage its
->    wakeup status properly, to ensure it stays "on" in the appropriate
->    system suspend states.
->
-> Signed-off-by: Brian Norris <briannorris@chromium.org>
-> ---
->
-> Changes in v2:
->  * Move pmdomain per-SoC info from .h to .c file
->  * Remove custom pmdomain debugfs 'state' (get/set on/off) file
->  * Restructure pmdomain SoC tables for simplicity and readability
->  * adapt to cpm_* interface changes (devm_cpm_register_rx_callback(),
->    ...)
->
->  drivers/pmdomain/Kconfig                  |   1 +
->  drivers/pmdomain/Makefile                 |   1 +
->  drivers/pmdomain/google/Kconfig           |  14 +
->  drivers/pmdomain/google/Makefile          |   3 +
->  drivers/pmdomain/google/cpm-power-lga.c   | 365 +++++++++++++++++
->  drivers/pmdomain/google/cpm-power-trace.h |  80 ++++
->  drivers/pmdomain/google/cpm-power.c       | 458 ++++++++++++++++++++++
->  drivers/pmdomain/google/cpm-power.h       |  42 ++
->  8 files changed, 964 insertions(+)
->  create mode 100644 drivers/pmdomain/google/Kconfig
->  create mode 100644 drivers/pmdomain/google/Makefile
->  create mode 100644 drivers/pmdomain/google/cpm-power-lga.c
->  create mode 100644 drivers/pmdomain/google/cpm-power-trace.h
->  create mode 100644 drivers/pmdomain/google/cpm-power.c
->  create mode 100644 drivers/pmdomain/google/cpm-power.h
->
-> diff --git a/drivers/pmdomain/Kconfig b/drivers/pmdomain/Kconfig
-> index 5341dff669be..aeda621411df 100644
-> --- a/drivers/pmdomain/Kconfig
-> +++ b/drivers/pmdomain/Kconfig
-> @@ -6,6 +6,7 @@ source "drivers/pmdomain/amlogic/Kconfig"
->  source "drivers/pmdomain/apple/Kconfig"
->  source "drivers/pmdomain/arm/Kconfig"
->  source "drivers/pmdomain/bcm/Kconfig"
-> +source "drivers/pmdomain/google/Kconfig"
->  source "drivers/pmdomain/imx/Kconfig"
->  source "drivers/pmdomain/marvell/Kconfig"
->  source "drivers/pmdomain/mediatek/Kconfig"
-> diff --git a/drivers/pmdomain/Makefile b/drivers/pmdomain/Makefile
-> index d7aee13ae571..608555ba5990 100644
-> --- a/drivers/pmdomain/Makefile
-> +++ b/drivers/pmdomain/Makefile
-> @@ -4,6 +4,7 @@ obj-y                                   +=3D amlogic/
->  obj-y                                  +=3D apple/
->  obj-y                                  +=3D arm/
->  obj-y                                  +=3D bcm/
-> +obj-y                                  +=3D google/
->  obj-y                                  +=3D imx/
->  obj-y                                  +=3D marvell/
->  obj-y                                  +=3D mediatek/
-> diff --git a/drivers/pmdomain/google/Kconfig b/drivers/pmdomain/google/Kc=
-onfig
-> new file mode 100644
-> index 000000000000..e2a9bf0a7c82
-> --- /dev/null
-> +++ b/drivers/pmdomain/google/Kconfig
-> @@ -0,0 +1,14 @@
-> +# SPDX-License-Identifier: GPL-2.0-only
-> +
-> +config GOOGLE_CPM_POWER
-> +       tristate "Google Tensor CPM power controller driver"
-> +       depends on ARCH_GOOGLE || COMPILE_TEST
-> +       depends on GOOGLE_CPM_MBA
-> +       select PM_GENERIC_DOMAINS
-> +       default ARCH_GOOGLE
-> +       help
-> +         This driver allows clients to power on/off power domains on Goo=
-gle
-> +         Tensor SoCs via the generic power domain framework. It uses SMC=
- or
-> +         CPM mailbox array to request toggling the power domains.
-> +
-> +         Say Y or M here to support CPM power domains.
-> diff --git a/drivers/pmdomain/google/Makefile b/drivers/pmdomain/google/M=
-akefile
-> new file mode 100644
-> index 000000000000..5e6a0530122d
-> --- /dev/null
-> +++ b/drivers/pmdomain/google/Makefile
-> @@ -0,0 +1,3 @@
-> +# SPDX-License-Identifier: GPL-2.0-only
-> +obj-$(CONFIG_GOOGLE_CPM_POWER) +=3D google-cpm-power.o
-> +google-cpm-power-y :=3D cpm-power.o cpm-power-lga.o
-> diff --git a/drivers/pmdomain/google/cpm-power-lga.c b/drivers/pmdomain/g=
-oogle/cpm-power-lga.c
-> new file mode 100644
+The SC8886S is register-compatible with the TI BQ25703A battery charger,
+though some registers differ. Its charge voltage DAC is 12 bits at 8 mV
+per LSB instead of 11 bits at 16 mV, and its OTG voltage DAC has a wider
+range with an extra range-select bit.
 
-[...]
+The first two patches add the Southchip vendor prefix and the DT binding.
+Patch 3 adds the register and type definitions shared by the sub-drivers.
+Patches 4 and 5 add the part-specific charger and regulator support.
+Patch 6 adds the MFD support, including a manufacturer/device ID check so
+the SC8886S can be told apart from the BQ25703A. The last two patches add
+platform device ID tables so the sub-devices are auto-loaded.
 
-> +static const struct cpm_power_domain_desc lga_pm_domains[] =3D {
-> +       [PD_SSWRP_AOC] =3D {
-> +               .name =3D "sswrp-aoc-pd",
-> +               .type =3D CPM_PD_LPB,
-> +               .lpb_id =3D LPB_ID_AOC,
-> +               .flags =3D GENPD_FLAG_ACTIVE_WAKEUP,
-> +               .on_at_init =3D true,
-> +       },
-> +       [PD_AOC_CORE] =3D {
-> +               .name =3D "aoc-core-pd",
-> +               .type =3D CPM_PD_LPCM,
-> +               .lpcm_id =3D LPCM_GENPD_SSWRP_AOC,
-> +               .subdomain_id =3D SUB_AOC_CORE,
-> +               .on_at_init =3D true,
-> +               .parent_id =3D PD_SSWRP_AOC,
+Changes in v2:
+- Report the OTG output voltage through .get_voltage instead of mapping
+  it to a regulator selector.
+- Keep the current OTG voltage range where possible, and order the range
+  and DAC writes so changing it cannot overshoot VBUS.
+- Document that raising the shared maximum voltage does not affect the
+  other devices, as each supported compatible defines its own range.
+- Add the Acked-by tags from Conor Dooley to the dt-bindings patches.
+- Add Fixes and Cc: stable tags to the platform device ID table patches.
+- Link to v1: https://lore.kernel.org/all/20261208150146.591931-1-jerrysteve1101@gmail.com/
 
-I think it's better to model the PM domain hierarchy properly with
-separate PM domains/genpds. Moreover, we have generic power domain DT
-bindings to use to describe parent/childs domains, I think it would be
-better to use them rather than hard coding them here.
+Link: https://www.southchip.com/next/tool-file/0b4d6e2e-4867-4dde-bba7-4eb980a4929f?filename=SC8886S_datasheet_v1.2.0_en.pdf
 
-Please see the power-domains-child-ids DT property along with the
-genpd of helper function of_genpd_add_child_ids().
+Jun Yan (8):
+  dt-bindings: vendor-prefixes: Add Southchip prefix
+  dt-bindings: mfd: bq25703a: Add Southchip SC8886S
+  mfd: bq257xx: Add SC8886S register and type definitions
+  power: supply: bq257xx: Add SC8886S support
+  regulator: bq257xx: Add SC8886S OTG voltage range support
+  mfd: bq257xx: Add support for Southchip SC8886S
+  power: supply: bq257xx: Add platform device ID table
+  regulator: bq257xx: Add platform device ID table
 
-[...]
+ .../devicetree/bindings/mfd/ti,bq25703a.yaml  |  31 ++-
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ drivers/mfd/bq257xx.c                         |  42 ++++
+ drivers/power/supply/bq257xx_charger.c        |  74 ++++++-
+ drivers/regulator/bq257xx-regulator.c         | 183 +++++++++++++++++-
+ include/linux/mfd/bq257xx.h                   |  23 +++
+ 6 files changed, 351 insertions(+), 4 deletions(-)
 
-> diff --git a/drivers/pmdomain/google/cpm-power.c b/drivers/pmdomain/googl=
-e/cpm-power.c
-> new file mode 100644
-> index 000000000000..e93013188aa2
-> --- /dev/null
-> +++ b/drivers/pmdomain/google/cpm-power.c
-> @@ -0,0 +1,458 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-
-[...]
-
-Kind regards
-Uffe
