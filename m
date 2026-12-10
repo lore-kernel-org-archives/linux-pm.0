@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903917;
-	b=HRClVrH9ddMHSGRPW3ChVkXA5uG520G9D+B2WXH3g0kkCE5v6y7puQ+X7xavJk0bAie7
-	 KM5PbL5rsDW5rW35vRUED2VaetTFF+oH0nwntv3Gq+/QA+BKL4BVjLzRgarPBH28s1lBk
-	 xnBVZlB73Whgdlv4bHYNhVPXj5NwRRp7Viu8js6SSsCy+K5FaM81T2cMfEXiZU1Is+gaM
-	 +l1wDSZ+2Lieb2Ym0h3+nUgN9dLtFZkPvWQ7aETj0z7qktUWRbPM6fe+G4/KMDvDTiiQi
-	 jF6E4ENo89lQQpppFlDm5k7Aqwa3qWYIv4diOqmvYS8VmRTgJcl047HlsKOIL7x339w==
+	t=1796903918;
+	b=AiOAb7SAYzHMq2Briy57NyMRZ2Z8RsI2OzzG5frQ8UxGoe5YA1swsCAu/KkmrAg3FqHH
+	 1yWu/7arhjp7pC9LcovHl196E5aZB3AoGXUDlgVUJgEUYmkVTr37QuKkWQFxE1yXDEGbk
+	 miawcRnxpulIy/gueTsWx0sZ5e9wMiy40mw2CyJN1KGxLw0YcWp/1mg1r4m2hMPkC4slV
+	 QA/tn9tZxH0dy1Ei4SijPV9LhGjedq6JdO4UF0Wmvh3g+hiD9B9Oyf+mXFm1fa234wU2t
+	 jTo/uDS56W2M5W0CIBeLL4HVfM2ePvNkTLNrkWDvGhpnwn5Ggb/K3S1Pz/+9DK12HRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903917;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903918;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=qbZ9trZQDT21TrmEygm/6jdr9JjbJscFYg58s4Mg/rE=;
-	b=HZ5VFAUnZQM06mBv3MAqrpTGjSO/QkTf3bnU43E+rz/997zcq7zw2OmWCuMRwCjwZu7p
-	 JKhuC5IPZPqj8F4fy/X+VbJR1vBL+s7IHsjimGuoV6gtN21YUaPfAJpXooN0UZt0e18MN
-	 gRAUAtM7WWVgPLmxRxjuvz1gLAqNtX/xYlkFmGl6nXGUji0ItLAbkGFpJImyxSedrY81V
-	 XFQyNsdvTg4g3h2bMgkYMCPpRLcM1gAkTbikxq9tqGBOHqpdcQNY0T748hL3CYZKoRtZY
-	 XADGncZn1UxK87VtM6E+jASEwPxteUumEfe+wxMFblv7dBLzaJQBTRVXsdMxva0UGyg==
+	bh=3YheMq4NechwmiXcACQMcVIAhbQnwJaxAD+gpbKoKnM=;
+	b=tgRiPGa8zDc++umrYEUHT7zxUMCN+WRKC1elsOrdPtf9MGUuACvQSB2pA3TOOSmwCXVf
+	 ZTIm35sLgVFv+qWz2DLGK1uRQXun21AqS5MmzETI0Vj6pGWyrwzWt3AdLv/pfgU/RglYq
+	 9IzQrCHUFh1YNr1op7Q3nPECk/o15/LjksY/QpqaLVUoJeN88I+Z3B2ElQxyQePHuWU/W
+	 wugVS56imIEweQhToJJwiqjqIcAhDsPyzLatTu6lTLT1yrOkZ0ZrYB54clpe+2kCUkA7U
+	 6G6a7lMPp4nhfKI57sj7t9sB4HVp97tAg9HAGcc0jlA9LCrZizpQnBbLC4zKDcQ1tpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=HPe32aMK;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=YvXFA+gn;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=3MGwAPBF;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=8wi3UYAv;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A451B606A336
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 11:58:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A451B606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F004D606A31A
+	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 11:58:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F004D606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=HPe32aMK;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=YvXFA+gn
-Date: Thu, 10 Dec 2026 11:58:33 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=3MGwAPBF;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=8wi3UYAv
+Date: Thu, 10 Dec 2026 11:58:34 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796903915;
+	s=2020; t=1796903916;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=qbZ9trZQDT21TrmEygm/6jdr9JjbJscFYg58s4Mg/rE=;
-	b=HPe32aMKaGciNN1dQ802hTyTJZfRyaDBoWZoH/670q/EkD3y7VmK0wqx1UhDrvs4NCpM9D
-	bPqxbcYU5J2ALqIREEQf9cOQOW7iUb6UGqDWLuBY+huFSziLULsKeDh3kMrrCuKzUTsm40
-	258u476gOpECMOcG4HEpl0vGFzBmMuhTSv1/8shOgNseRIe1HXzN0Q5Sbfa6XGyqDxXrkK
-	ByAej7aEHID0CZ39eDkPLtcBE0yOgaN4aBG6ZrDTUJe3lRFPc/A1CDeaYYTqA6tiV8SnUf
-	F5shtCk1nTMVqj1XIsxII6jnGB7mb/ANPW7twTEvxOWx0uZMDdAHyJ3/Zsa3sg==
+	bh=3YheMq4NechwmiXcACQMcVIAhbQnwJaxAD+gpbKoKnM=;
+	b=3MGwAPBFaLvPSc+RYhAKpvqE4xfOXI+SmZx1m7kFx62ZKsIBMYNCpCcany7yiREL6pDpwP
+	StQHdM0Z+rAuIisSBfGex6Kt+bihVrDZKNkQo79Rx+G0AnioTk6YqAUmUtWlugBOKCsZwl
+	++hxQ6VAV8OGJfcb4BjnLXRdP5bx6kOfy7O1gO65enzelA03x6PxKu9isp6R/F4ZNBrI+E
+	dXYRiDc9WOwE//wASR4xwOQG94EeCtZdulFh+eTiBdR9Nm+3eOWBFLuuSFTJsGlBa/tFUf
+	zAvEjw5lUw1LKh/kaAbvuVaeKYyPvNPopg2Uq52zsz9M/a9ONnGEVi3aLMWggQ==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796903915;
+	s=2020e; t=1796903916;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=qbZ9trZQDT21TrmEygm/6jdr9JjbJscFYg58s4Mg/rE=;
-	b=YvXFA+gn7Z/8JSZq+/JOyLgRr037yPnBFyNBKqIUi1rZTlowKVTcWCehO2OKVu9hNOAJT8
-	udsmg1M1nPycX8BQ==
-From: "thermal-bot for kagaminehaku" <tip-bot2@linutronix.de>
+	bh=3YheMq4NechwmiXcACQMcVIAhbQnwJaxAD+gpbKoKnM=;
+	b=8wi3UYAv2Ig4GlRatNSmlz+OTq6I9kzI2RzQS+uYvkAbLcYsA58w2TjyeRV3o3Of7ZZbOx
+	tBm41x6aqrbZaeCw==
+From: "thermal-bot for Guanghui Feng" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-pm@vger.kernel.org
 To: linux-pm@vger.kernel.org
-Subject: [thermal: thermal/linux-next] ACPI: resource: Add IRQ1 override quirk
- for MECHREVO Jiaolong15 GM5RGEE
-Cc: kagaminehaku <blomaway@gmail.com>,
+Subject: [thermal: thermal/linux-next] ACPI: FPDT: Fix ioremap leak in
+ fpdt_process_subtable() error path
+Cc: Guanghui Feng <guanghuifeng@linux.alibaba.com>,
  "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, daniel.lezcano@kernel.org
-In-Reply-To: <20261203123607.10945-1-blomaway@gmail.com>
-References: <20261203123607.10945-1-blomaway@gmail.com>
+In-Reply-To: <20261203122817.2151291-1-guanghuifeng@linux.alibaba.com>
+References: <20261203122817.2151291-1-guanghuifeng@linux.alibaba.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -78,7 +78,7 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179690391337.2286038.13099883009553110656.tip-bot2@tip-bot2>
+Message-ID: <179690391495.2286038.7115804835481311320.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -89,60 +89,64 @@ Content-Transfer-Encoding: quoted-printable
 The following commit has been merged into the thermal/linux-next branch of th=
 ermal:
 
-Commit-ID:     b167597f38d5df7a39851a6a0208245995ea38b1
+Commit-ID:     cddc532a0fedfa0b93d8c50e94b9c61870d914cc
 Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.=
-git//b167597f38d5df7a39851a6a0208245995ea38b1
-Author:        kagaminehaku <blomaway@gmail.com>
-AuthorDate:    Thu, 03 Dec 2026 19:36:07 +07:00
+git//cddc532a0fedfa0b93d8c50e94b9c61870d914cc
+Author:        Guanghui Feng <guanghuifeng@linux.alibaba.com>
+AuthorDate:    Thu, 03 Dec 2026 20:28:17 +08:00
 Committer:     Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-CommitterDate: Fri, 04 Dec 2026 19:48:08 +01:00
+CommitterDate: Fri, 04 Dec 2026 19:43:44 +01:00
 
-ACPI: resource: Add IRQ1 override quirk for MECHREVO Jiaolong15 GM5RGEE
+ACPI: FPDT: Fix ioremap leak in fpdt_process_subtable() error path
 
-The MECHREVO Jiaolong15 Series (board name GM5RGEE, AMD Ryzen 5 6600H)
-has a DSDT that describes the keyboard IRQ1 as Edge, ActiveLow, Shared.
-Since the kernel skips the IRQ1 override on AMD Zen, this setting is
-used as-is and the built-in keyboard does not work: atkbd reports
-"Failed to deactivate keyboard" / "Failed to enable keyboard" and IRQ1
-receives no interrupts.
+fpdt_process_subtable() maps the entire FPDT subtable with
+acpi_os_map_memory() in order to walk the records it contains and to
+hand the mapping over to the FBPT/S3PT sysfs binary attributes
+afterwards.
 
-Add the laptop to irq1_edge_low_force_override, like the similar
-MECHREVO Jiaolong17KS and Infinity E15-5A305-1M (GM5RGEE0016COM)
-boards. The sys_vendor match keeps the plain "GM5RGEE" substring from
-matching other GM5RGEE-based boards.
+Every error exit from the record walking loop jumps to the err label,
+which only removes the sysfs attributes and groups created so far and
+never drops that mapping.  All of the error paths are taken before the
+mapping is stored in bin_attr_*.private, so it is still owned by
+fpdt_process_subtable() alone at that point and leaks, wasting kernel
+address space on every boot of a system with a malformed FPDT.
 
-Tested with a patched DSDT (IRQ1 changed to Edge, ActiveHigh) loaded via
-ACPI table upgrade, which makes the internal keyboard work.
+Fix this by releasing the mapping in the error path, after the sysfs
+attributes and groups that may point into it have been removed.  The
+mapping is published in bin_attr_*.private only once the whole record
+list has been walked successfully, so it can never be equal to a
+pointer stored there when the error path is reached and no double
+unmap is possible.
 
-DMI info:
-  sys_vendor:    MECHREVO
-  product_name:  Jiaolong15 Series GM5RGEE
-  board_name:    GM5RGEE
-  bios_version:  N.1.21MRO18
+The success path is intentionally left untouched: it keeps the mapping
+alive for the sysfs binary attributes by design.
 
-Signed-off-by: kagaminehaku <blomaway@gmail.com>
-Link: https://patch.msgid.link/20261203123607.10945-1-blomaway@gmail.com
+Fixes: d1eb86e59be0 ("ACPI: tables: introduce support for FPDT table")
+Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+[ rjw: Corrected the Fixes: tag ]
+Link: https://patch.msgid.link/20261203122817.2151291-1-guanghuifeng@linux.al=
+ibaba.com
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 ---
- drivers/acpi/resource.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/acpi/acpi_fpdt.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/acpi/resource.c b/drivers/acpi/resource.c
-index e6cf910..2df9940 100644
---- a/drivers/acpi/resource.c
-+++ b/drivers/acpi/resource.c
-@@ -653,6 +653,13 @@ static const struct dmi_system_id irq1_edge_low_force_ov=
-erride[] =3D {
- 		},
- 	},
- 	{
-+		/* MECHREVO Jiaolong15 Series GM5RGEE */
-+		.matches =3D {
-+			DMI_MATCH(DMI_SYS_VENDOR, "MECHREVO"),
-+			DMI_MATCH(DMI_BOARD_NAME, "GM5RGEE"),
-+		},
-+	},
-+	{
- 		/* Lunnen Ground 15 / AMD Ryzen 5 5500U */
- 		.matches =3D {
- 			DMI_MATCH(DMI_SYS_VENDOR, "Lunnen"),
+diff --git a/drivers/acpi/acpi_fpdt.c b/drivers/acpi/acpi_fpdt.c
+index 79191ed..f7d3e42 100644
+--- a/drivers/acpi/acpi_fpdt.c
++++ b/drivers/acpi/acpi_fpdt.c
+@@ -321,6 +321,14 @@ err:
+ 	if (record_resume)
+ 		sysfs_remove_group(fpdt_kobj, &resume_attr_group);
+=20
++	/*
++	 * The subtable mapping is handed over to the sysfs binary attributes
++	 * only after all the records have been walked successfully, so it is
++	 * still owned by this function here.  Drop it once the attributes
++	 * that may point into it are gone.
++	 */
++	acpi_os_unmap_memory(subtable_header, length);
++
+ 	return result;
+ }
+=20
