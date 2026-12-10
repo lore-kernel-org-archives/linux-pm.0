@@ -1,75 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903929;
-	b=5KCf3t+3iI0ElUq2I5AhBinPzWWRXrmb/WyaXrO3WGZSMgb0yF4xMpzquK6JuQcgFkd8
-	 38RDMz+15AAurMkxuPULd/WtKksQV4aVppt+Q7C3YcSa3xygCNrQUiZqi+14Ny/kEsqy+
-	 ULpIGw2U3L0rZcL51C4t5P6Th25Z8HOVxeWHRgWCpHs2qaF8Nzb6vVwz3PUyFdup4wip0
-	 T+uvXXvnuXjvBzCBwhX/pvsfqLyc62sfXTBcCZ8bNW+bh8A5+jWFhpgFi9eBLMEhimwRA
-	 krjo/YUYJC9nmEWm7Kxklqw+9MExaXCPNxoraxqhrzGTLVOgSX8VKeYBHIKha/7WzgQ==
+	t=1796903931;
+	b=H+d3W1AWV/ENt813+BRDzzw7XHkuqTfCsBchlMN6cmv0e+IO0bN0+Huhea+d5ritPaG3
+	 vbvK7bKxLZy7SupNuUTyqndSSMCW3RdY3s1nxx+8E1VKB+5oBBAMSjLm1TtAx5T/TuU+S
+	 QHTDLyN58FtwuAZPqS0XDmW77f03BXXf36n/Q+eG17dWv5SGz0GEdooCXqnyHgVIPyolX
+	 qdAtI6LiM40UOkQlDjnDDhjhZHU2F4/6ivyXj94UmFO+jjVsBVFSgcQI21guPQnMUVmjT
+	 8+N9kRIuA3RzDZDFYs95KZw2MCdwGCPKDWn3asBNdQ9WKEDBXHJKkgy+xohtE7+hYbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903929;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903931;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=OwDwR6BKdQB6zx+Dv2VkoUR6+yIVpnzjC8DuFNA29S0=;
-	b=GKFZBAcXWHWMTIxaPykjcUUIcXNea7osuXvcidLJNfBdhhpiJqsLgh1dAKS2Qbt7k70/
-	 JOEJApkros189BiVzubkwo/yK8lDSeXvpnmVKkdkoEOmiU2A32iTvdptjs2J1qJLpoa2W
-	 3wIbrtdC/NIPpJJ1m30qhlFdw9aZdZvaYMKy2I5KOBreAGGKb8tUv1mfgrw/3mO1A4pD3
-	 ICsACAcjWlUD+sZiEdNquTmwsK9sYDhJeHjHwczHx5kK+ObObmhoCSeKH7juqeVqURxGp
-	 48HQhdlCiVbeaTpRXsQAF+BTyLXzE2Lk9ZppSr0h5a2Dnovq+CCfWqoIXLQuK2g4CaA==
+	bh=krRTnAlf9uIq7IzEADOUsBv/xGSkEimviOO/vP7gjo4=;
+	b=p/GyBPs0XZq+cJ0p5TqiKwx5DSvl6vT+mYpWtwNhZ4PMIUnVFV67ZS2Z64bJjXHZ/VbS
+	 sJCuL63tPihHp9xcyzMjjv6mHiguVJ2zKBqmEVUigxMFM7y3R4GLR032f+HyyiUqTInSB
+	 efnz40xaUofzhfn7QwUPK3r75ooBaC3yngOgGlEtrAoNpHjZ/mra4Vk8+J/syN3yoDpTo
+	 0bb9oAQ9EF/qlq62QLzz/0vwV4JhL30P8SfsoOCwao2Asz65+j2quT8FHUEaFU3QlNCea
+	 s8FEqamiGGqRz5pR8pzDxBwHHarA4L4pURHIFRiX/YQtnS65qYzPAUnq+S0ulXlhbWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=iJ77ouYl;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=S2aW5W4v;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Mh2X4Sl+;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=69xXK7XI;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F88D606A327
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 11:58:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F88D606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0616606A32F
+	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 11:58:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0616606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=iJ77ouYl;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=S2aW5W4v
-Date: Thu, 10 Dec 2026 11:58:46 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Mh2X4Sl+;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=69xXK7XI
+Date: Thu, 10 Dec 2026 11:58:47 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796903927;
+	s=2020; t=1796903929;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=OwDwR6BKdQB6zx+Dv2VkoUR6+yIVpnzjC8DuFNA29S0=;
-	b=iJ77ouYlCRHjlJaYqS6Tf90BaKd/WT5d9L7upRs5BgUMHMoQ5/MOtEF5fLxSKg/+Ov8cYx
-	O8tGGM0pGV3YOS6UtXGfRmDl8qphGAKsipe1B91k7UG95NUQ9Eu/eIYn73HmsLBqUaq5lR
-	C9IfLfPjiCI291+olRDpg9FZcdTsQa477YYOymsZFma9iZE7pfDlMPr3SoGL6n4ot3FURS
-	NhQ1VA6ocf9VV0moaB8W6qvmjq0cJ1PcdeoyurjJXGPnezIxdJrmbRsMdvKJJTOr4BCWk9
-	yarSTqB1TSTQMXO4dtsouDCtqbNAM7RCstuMHRW9hQgpSjr5hIBe4bUWZiqaAA==
+	bh=krRTnAlf9uIq7IzEADOUsBv/xGSkEimviOO/vP7gjo4=;
+	b=Mh2X4Sl+VQeCRxP6rZ25GpoGQGTbIRxT36qhHj8GnjQbin6ggNH316BfA/SjzbT/RkHDbm
+	MgTps/X6il5cG7Xre/qllNKS1mQAKRiBxfDddByAj2M1kI35CkDvGc0ZltmTHwAG8zdF4n
+	jJuV1OPxlDEGpjolKNZoKFGRktJ06XuQanJWTdFbFsiXWlIKDR551xt1UmR8tc9qh+1ESI
+	veBiyOS84yvyd3Lb/FxDEEscL0YW90O27hxgxvSOiIJKRUygKg64Cwi42NHt9iuc+R5KGO
+	L0w/BI5bGLO9w1Gw0TA8F3uOgWpyMQzTfSF/Wa6NmZEMTmndW+By7e72DJ57vQ==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796903927;
+	s=2020e; t=1796903929;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=OwDwR6BKdQB6zx+Dv2VkoUR6+yIVpnzjC8DuFNA29S0=;
-	b=S2aW5W4vqI46hOeNjIllNqsTAQW+nPxg894zzQGc8fz5H2LVc7qxf2HHqGPVu/KPa/TpJJ
-	PvC7ij54VgygGiCQ==
+	bh=krRTnAlf9uIq7IzEADOUsBv/xGSkEimviOO/vP7gjo4=;
+	b=69xXK7XI2dv/3bNwbYNXsFnaIuVGNAalm94zK4/omMTToKySYlwVOBfyn9b2pzfNy8l+jG
+	DD9FZ5XUHcHnlUDQ==
 From: "thermal-bot for Rafael J. Wysocki" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-pm@vger.kernel.org
 To: linux-pm@vger.kernel.org
-Subject: [thermal: thermal/linux-next] PM: runtime: Drop redundant last_busy
- update from rpm_resume()
+Subject: [thermal: thermal/linux-next] ACPI: TAD: Remove redundant
+ pm_runtime_suspend() from probe
 Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
- Ulf Hansson <ulfh@kernel.org>, Brian Norris <briannorris@chromium.org>,
- daniel.lezcano@kernel.org
-In-Reply-To: <2294698.irdbgypaU6@rafael.j.wysocki>
-References: <2294698.irdbgypaU6@rafael.j.wysocki>
+ Brian Norris <briannorris@chromium.org>, daniel.lezcano@kernel.org
+In-Reply-To: <8773776.T7Z3S40VBb@rafael.j.wysocki>
+References: <8773776.T7Z3S40VBb@rafael.j.wysocki>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -79,7 +78,7 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179690392618.2286038.12385654295495900057.tip-bot2@tip-bot2>
+Message-ID: <179690392770.2286038.17420174332476886886.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -90,43 +89,37 @@ Content-Transfer-Encoding: quoted-printable
 The following commit has been merged into the thermal/linux-next branch of th=
 ermal:
 
-Commit-ID:     8fab8039553f29766867297d79ab772bdec8c7de
+Commit-ID:     17487803a5fd1a13300fc9a809a9a2fc1ebe6799
 Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.=
-git//8fab8039553f29766867297d79ab772bdec8c7de
+git//17487803a5fd1a13300fc9a809a9a2fc1ebe6799
 Author:        Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-AuthorDate:    Mon, 30 Nov 2026 16:04:55 +01:00
+AuthorDate:    Mon, 30 Nov 2026 16:09:33 +01:00
 Committer:     Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-CommitterDate: Wed, 02 Dec 2026 21:30:17 +01:00
+CommitterDate: Wed, 02 Dec 2026 20:50:01 +01:00
 
-PM: runtime: Drop redundant last_busy update from rpm_resume()
+ACPI: TAD: Remove redundant pm_runtime_suspend() from probe
 
-Since rpm_idle() updates the last_busy timestamp of the device
-unconditionally and rpm_resume() calls it after resuming the
-device successfully, the direct last_busy update after changing
-the runtime PM status of the device to RPM_ACTIVE is redundant.
-
-Drop it.
-
-No intentional functional impact.
+The pm_runtime_suspend() call in acpi_tad_probe() is redundant
+because __driver_probe_device() calls pm_request_idle() after
+running the probe callback, so drop it.
 
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Reviewed-by: Ulf Hansson <ulfh@kernel.org>
 Reviewed-by: Brian Norris <briannorris@chromium.org>
-Link: https://patch.msgid.link/2294698.irdbgypaU6@rafael.j.wysocki
+Link: https://patch.msgid.link/8773776.T7Z3S40VBb@rafael.j.wysocki
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 ---
- drivers/base/power/runtime.c | 1 -
+ drivers/acpi/acpi_tad.c | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/drivers/base/power/runtime.c b/drivers/base/power/runtime.c
-index bdcf1f1..148a2b5 100644
---- a/drivers/base/power/runtime.c
-+++ b/drivers/base/power/runtime.c
-@@ -1004,7 +1004,6 @@ static int rpm_resume(struct device *dev, int rpmflags)
- 	} else {
-  no_callback:
- 		__update_runtime_status(dev, RPM_ACTIVE);
--		pm_runtime_mark_last_busy(dev);
- 		if (parent)
- 			atomic_inc(&parent->power.child_count);
- 	}
+diff --git a/drivers/acpi/acpi_tad.c b/drivers/acpi/acpi_tad.c
+index 9c29355..642eecd 100644
+--- a/drivers/acpi/acpi_tad.c
++++ b/drivers/acpi/acpi_tad.c
+@@ -923,7 +923,6 @@ static int acpi_tad_probe(struct platform_device *pdev)
+ 	 */
+ 	pm_runtime_set_active(dev);
+ 	pm_runtime_enable(dev);
+-	pm_runtime_suspend(dev);
+=20
+ 	/*
+ 	 * acpi_tad_remove() needs to run after unregistering the RTC class
