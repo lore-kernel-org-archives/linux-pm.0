@@ -1,49 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903711;
-	b=bxN6HvKECB4txdRsbvMAAaP1J4NCg7YvIlIbMH5vXivKoZTR/l4r2G7+hmsrt2uzDxhu
-	 t/WmHVoOoBzC6AGaxhjR1zWhKRGnCkTzi84etwWJaLfCTTfE3+FHY75Qds2xhqEv8NQlJ
-	 8S/VMcZs5poO3P+xPFbqMZdBvBacI/2zj/prtVlebCqFgX5g3cTYTTEe2bdB4UP4VBqC7
-	 OaEbc4ztksa8TYeW84ANb9KfaSqkFXUBI9oW/gmoNhqUbcWyTU5GoC+396FKS2HP4q0Pi
-	 HxxdiPckD6bWkxyAE4l3h8bZhtkChXqY0F31PD1t6yPs67ibAwA0brxYDVoIKoaR+jA==
+	t=1796903792;
+	b=0SD0SL/g0VE4xu3EUFpWKCGyXPKXG2Jwo4diCwf3CTtMnPzIi+1JcAcomNe48iY9DYkT
+	 phtJQVy/5rVcF4rghzxBOU+n2uDpC82g8AEYYQxNGwYqUu8GgnR9UU9K9AoMkbWClza4+
+	 AWGNoJL0M0JeCKV5pTx7aRu+Ct2iaJTfv3VqzbI5zZjasvleBl7+7Tit9N+ylaOEFrvJC
+	 6QlJgYpl6DJQ9DaXOr/FStg32zsJR4zr0DMNzuttteWBh6uRZIqXIJMg+ERz6s/LIAxC6
+	 JVH+1rGZAOilQXAL6WD2gqH5JIyq5+cmDOqkI04zLF2wSoKMqxnpByqIYl4AiJmUnHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903711;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=JgHL3Ez/15FMOZ56cfNuYRyqC7WD/ZS24Qg0lqfr8jY=;
-	b=V56nP63wbCZol8BJYOWxyvDxXlFc6bkmh1JTxzoDB9ERIs0dp1kq+xJ8jMCTw1XSB53D
-	 upahaGa6+LBh1yKSudSCQEUG1HyF/CxVunaifluSqnF/o66DWSMoRGwbJiB69qSx37swT
-	 2EhXenTJqmAFsBj/+4sqLLKchbULikNNiI4dwyMcfg6Jt8eHrg57STUjghdY9LIpWJUdk
-	 le3fu7pgn3tpL4y0yzDfRMECwN/6rsoyWbUYZv/oeYckEgkwRyyQIq0c7ZcWMNoQCSG7F
-	 EGvPe1HcZKtwe+YJPE4ep92cGvP3skcIbsb4z5n6D7hDrrDXZ9f5lBgtj2PnTl6vKkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903792;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=GWlT0/5lT01QIro/vtrc8wwtJ41rrTArg8XI/otXfNY=;
+	b=MZ2VzHcFnFZX3JUPeQ9T2n9zb7NJjjWBxyoC8WsIOrWkERVnfvX9WMISYQ9m42iMIJz5
+	 3/7TQRxdontUWR/3K/G/zSGtcNxw2aVKyX1oGGHyLc7vx/ThJBdEIijsfM4SyfYdDvmmL
+	 idet66QTySeDOHSGIxJ76XqxNUpfTZCNkPY6tNDgQ9oNkAyIj8BREJK/D05yOV5oLkmwh
+	 xGJqlLrbyHge6r/XYJG4raYqpZsK98XkyfWVzqWWi6O15Xj1VcLbIna2CuxRM8MEoRezi
+	 vQhhovnGOaMkUvXBQfBo/4+Mqt5WX38SEM+fAu2QVhkvfBgzXINhr1p9SVCFG03r3Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hRTOPEzI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=IG8CcgCl;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FEDC606A31D;
-	Thu, 10 Dec 2026 11:55:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC590606A33A
+	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 11:56:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC590606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hRTOPEzI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2818E1F00936;
-	Thu, 10 Dec 2026 11:55:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903711;
-	bh=JgHL3Ez/15FMOZ56cfNuYRyqC7WD/ZS24Qg0lqfr8jY=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=hRTOPEzIs4d9f4JtNyv8lgY3Jwxu2+0RNSI8JxM6AsRd28WQVFhTPX5vu5irgPwLg
-	 hS5QbY432UCI3qmuxcJF7kB7NopNRj/SZGaUtNbG12oXLVs8jrv+xIQj8sJpUbZ0yY
-	 PGvNGClbo935b3HYfZQ0tbIzo2Hozb15fGYoHXRTPHunLpPzPycaavIBJdWsp8T2M6
-	 NE0DxOkzRRowmHYqIJpZ19U23taMYiIA4Q5McarnTD0HRL5APJVit9VPkZn5jf7Mi8
-	 Qy+sclDIFU+W6RkAFDi2EV+4bkPso3Hq3O1IhAnAUyTfylzU3fFk/fSepjpmNaOlxj
-	 1pVuNQSe5Cdvw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CB633811966;
-	Thu, 10 Dec 2026 11:55:11 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=IG8CcgCl
+Received: from user.localdomain (unknown [223.80.110.101])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70758dcf4;
+	Thu, 10 Dec 2026 19:56:26 +0800 (GMT+08:00)
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+To: ulfh@kernel.org
+Cc: sven@kernel.org,
+	j@jannau.net,
+	neal@gompa.dev,
+	florian.fainelli@broadcom.com,
+	ray.jui@broadcom.com,
+	scott.branden@broadcom.com,
+	bcm-kernel-feedback-list@broadcom.com,
+	duje@dujemihanovic.xyz,
+	asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-pm@vger.kernel.org,
+	linux-rpi-kernel@lists.infradead.org
+Subject: [PATCH 1/3] pmdomain: apple: Unregister the PMGR power domain on unbind
+Date: Thu, 10 Dec 2026 19:56:18 +0800
+Message-Id: <20261210115620.123676-2-202300460064@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -54,49 +64,94 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next 1/2] r8169: hold runtime PM reference while link
- is
- up
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179690370953.3049574.16861810022023827960.git-patchwork-notify@kernel.org>
-Date: Thu, 10 Dec 2026 11:55:09 +0000
-References: 
- <20261201115920.net-next.1.Idb20d02896f15f4a79b68a9fee4f3bed1ea49543@changeid>
-In-Reply-To: 
- <20261201115920.net-next.1.Idb20d02896f15f4a79b68a9fee4f3bed1ea49543@changeid>
-To: Brian Norris <briannorris@chromium.org>
-Cc: hkallweit1@gmail.com, nic_swsd@realtek.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, netdev@vger.kernel.org, pabeni@redhat.com,
- kuba@kernel.org, linux@armlinux.org.uk, edumazet@kernel.org,
- linux-pm@vger.kernel.org, javen_xu@realsil.com.cn, rafael@kernel.org
+X-HM-Tid: 0aa25fcfd8ae03a2kunm8cd6c27a8083c
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGR5NVhgaTUtNSUweQhlOS1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlLVUtVS1VLWQ
+	Y+
+DKIM-Signature: a=rsa-sha256;
+	b=IG8CcgCl2i9b+cV6u7EeyZ6/aQgRIvhfFhqGzGMqEXRvTjKybz8AAajwCfxXzyJNxaBCq+MPrv6Qm8QZt4oSpr5sx1bGERII7tjXOmkGFSSC+xV5Xh5WDnt1Wev4d6dMgCO8CAFrxEehcCnX/jQKAjsNB2Ct+YkN8VN8qwYZp+0=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=GWlT0/5lT01QIro/vtrc8wwtJ41rrTArg8XI/otXfNY=;
+	h=date:mime-version:subject:message-id:from;
 
-Hello:
+The OF provider and its domain survive unbind even though the driver
+releases the storage backing both. Install a cleanup action after
+registering the provider so teardown follows the reset controller
+cleanup. Also undo domain initialization if provider registration fails.
 
-This series was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+We found this issue with a static analyzer we are developing to track
+memory objects that escape to kernel frameworks.
 
-On Tue,  1 Dec 2026 11:59:19 -0800 you wrote:
-> Commit 8a3c76523e44 ("r8169: add support for phylink") moved link
-> handling from phylib to phylink. Unlike phylib, which calls
-> netif_carrier_on() before adjust_link(), phylink_link_up() calls
-> .mac_link_up() before netif_carrier_on(). This can cause problems in the
-> following scenario:
-> 
-> 1) phylink_link_up() -> rtl_mac_link_up() -> pm_request_resume()
->    (no runtime PM reference held)
-> 
-> [...]
+Fixes: 6df9d38f9146 ("soc: apple: Add driver for Apple PMGR power state controls")
+Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+---
+ drivers/pmdomain/apple/pmgr-pwrstate.c | 27 +++++++++++++++-----------
+ 1 file changed, 16 insertions(+), 11 deletions(-)
 
-Here is the summary with links:
-  - [net-next,1/2] r8169: hold runtime PM reference while link is up
-    https://git.kernel.org/netdev/net-next/c/4b1a661697a3
-  - [net-next,2/2] r8169: convert to runtime PM autosuspend and drop runtime_idle
-    https://git.kernel.org/netdev/net-next/c/b297340771f7
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+diff --git a/drivers/pmdomain/apple/pmgr-pwrstate.c b/drivers/pmdomain/apple/pmgr-pwrstate.c
+index 1f6c88481152..abb03b3c0b8b 100644
+--- a/drivers/pmdomain/apple/pmgr-pwrstate.c
++++ b/drivers/pmdomain/apple/pmgr-pwrstate.c
+@@ -190,6 +190,14 @@ static int apple_pmgr_reset_xlate(struct reset_controller_dev *rcdev,
+ 	return 0;
+ }
+ 
++static void apple_pmgr_ps_remove_domain(void *data)
++{
++	struct apple_pmgr_ps *ps = data;
++
++	of_genpd_del_provider(ps->dev->of_node);
++	pm_genpd_remove(&ps->genpd);
++}
++
+ static int apple_pmgr_ps_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+@@ -258,9 +266,14 @@ static int apple_pmgr_ps_probe(struct platform_device *pdev)
+ 	ret = of_genpd_add_provider_simple(node, &ps->genpd);
+ 	if (ret < 0) {
+ 		dev_err(dev, "of_genpd_add_provider_simple failed\n");
++		pm_genpd_remove(&ps->genpd);
+ 		return ret;
+ 	}
+ 
++	ret = devm_add_action_or_reset(dev, apple_pmgr_ps_remove_domain, ps);
++	if (ret)
++		return ret;
++
+ 	of_for_each_phandle(&it, ret, node, "power-domains", "#power-domain-cells", -1) {
+ 		struct of_phandle_args parent, child;
+ 
+@@ -272,12 +285,12 @@ static int apple_pmgr_ps_probe(struct platform_device *pdev)
+ 
+ 		if (ret == -EPROBE_DEFER) {
+ 			of_node_put(parent.np);
+-			goto err_remove;
++			return ret;
+ 		} else if (ret < 0) {
+ 			dev_err(dev, "failed to add to parent domain: %d (%s -> %s)\n",
+ 				ret, it.node->name, node->name);
+ 			of_node_put(parent.np);
+-			goto err_remove;
++			return ret;
+ 		}
+ 	}
+ 
+@@ -294,15 +307,7 @@ static int apple_pmgr_ps_probe(struct platform_device *pdev)
+ 	ps->rcdev.of_reset_n_cells = 0;
+ 	ps->rcdev.of_xlate = apple_pmgr_reset_xlate;
+ 
+-	ret = devm_reset_controller_register(dev, &ps->rcdev);
+-	if (ret < 0)
+-		goto err_remove;
+-
+-	return 0;
+-err_remove:
+-	of_genpd_del_provider(node);
+-	pm_genpd_remove(&ps->genpd);
+-	return ret;
++	return devm_reset_controller_register(dev, &ps->rcdev);
+ }
+ 
+ static const struct of_device_id apple_pmgr_ps_of_match[] = {
