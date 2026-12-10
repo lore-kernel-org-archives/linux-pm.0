@@ -1,75 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903888;
-	b=Jh08cOj6XvB1RdITrn/FRDgA8Dr+zg3jWnyBpdjxW6drpT4Wb2K+B66capKquNDhIltW
-	 Qjq8UrKFpjMHANt5Cn1RiwiWcdZi5HUmY8efXCMn+PG/t1YIRPGhS3aU7Wr1x7yzs250X
-	 F3LVqmLdgN7aRNHxk2hiKWO3MtGp1AG3jryiDRsw1WykUzR/8WsO76JDCyGj/O+RY9PiC
-	 ixxj1U8m1+fFVHmw0su7SucjIQOSXJsaCP4S/SgV6rQ9/GJbGMDnpLsMcRw1xBvJCqJ9U
-	 PcK322xuKUWIpEtQCSmWLB+GDYtGsg3ekEVsXe7IZrBnTKXUzrucvtenJV8YljY1gfQ==
+	t=1796903890;
+	b=r38QcscarYkAMFwH8LcXom4kJENgotGO5GXBhF1Si7pB1NZA5b+9LNlOIHTneE5t1DTh
+	 AOgEPa6qg0T5UYfLRwiZkb80x7PouYaM5jgFA48KYGTARh48UpTbRzaiI0qlZatzpG2WF
+	 SZ9kVAysA8eEnuYCghjGjQgdVyqnfjDYh0pI9Z2EQwZq8A9DKVy0sCJ8qEaAyyrFFBTba
+	 ZsmLlyKNTvJF0Og3EADla/BSIOMkSbsYIrCiulw/qf2yrpgHtzSSeW2AAgZEHhPtNjNn7
+	 WBlPrZqYYUFR9/XlBiFDRY2AFr1u+gjTE/RPuqN/fONTICq4XXq1uWGWQothT+lxBXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903888;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903890;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=uCvqotzckxqN7g1xhvjloFGtK9o0adLExEXbNTIkXgk=;
-	b=nR9Mw2rmg2XvvbtmZOgZfpt0XuYjoTyS2BtBORRWxXJltiz9I+ICvCQODHJ2sXE+Lepl
-	 wzjQBd+/4zoOkMK64ZyEWh6vpp66C/AmjyABzprOwx7xZtNgDZchM8LuHX8gjcq//jPUN
-	 YKpW7jivyYaSPFdy0rZnjMp/fOh0Il3+oc0z2tgnv69JHJTQHRURT/NiwdqPTCKReWAV0
-	 PbBJ0o+CBKLpAZ8oJ3Lurf9+HEv8K5s6hdUn4036WL/j87MuDsl+GrWmCmrNsviyZ4Uuu
-	 Vjh+fenchquIl86+PK4tvo/lo4fAsmJaTwwSh28W8J3Lq8X7niJIxWDqqgXgRKffWMw==
+	bh=HQTJBkiQOkLMJwA59L70r+vQHPuIFByFryMQm1j79PU=;
+	b=XIl4rx8rjrSraMAj6bk5P6wNFoKKAj2cPXrD7OKtj8MYhkZ/APtKRosJnASe9pxor6dQ
+	 SLZqRkHY9nS1R0zdiWzCihqmOZsiR3eDcyKJH0xmUgN6ZCvxCoNASqjQigxXDlM+jP7qv
+	 XGtywfZZSR2eohg2jJPuc/EmYaC17XTISBqUKu7ZwhYo/BjqfiSo3QX4njVlOfg0aOhqp
+	 9h3XcOUl8MToY6TwmRwlwbTGXYwBumVaTNA86bcBsQVGLFOQIXoYOBMlUiMcyZzyFLN6A
+	 Zt/lPbIsl4hk+E1sHjb0jSDYgp0xIv+FUVw2JedtdqbnfunEaw4BTxWwTKGlUFICfvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=CODAsiPP;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=es5LFPhH;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=L4Lif8xg;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=XzCB9MO3;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 110B8606A325
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 11:58:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 110B8606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A38A4606A31A
+	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 11:58:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A38A4606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=CODAsiPP;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=es5LFPhH
-Date: Thu, 10 Dec 2026 11:58:04 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=L4Lif8xg;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=XzCB9MO3
+Date: Thu, 10 Dec 2026 11:58:06 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796903886;
+	s=2020; t=1796903888;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=uCvqotzckxqN7g1xhvjloFGtK9o0adLExEXbNTIkXgk=;
-	b=CODAsiPPqulfkRfTWoJXrkTERa8UWe5VOEx9DiCOG9srIKTmlHB8Ur1z0opBtbg1O0M3gf
-	X2uLExb4f2talYxiCst/UBIGHEqyx0H1FeA6d6asYQjrMLX6xYDPPqyV2sZoVCUUDSJK3L
-	B7HC1ix3E7cx9EIsBeYnQ/l79zvG0/KofXwLMifgrfRebmQZv7DfQp6vyqRmZdk2JYxJrz
-	0X1tw3k3keVJvuzHP+fgrsGBNCOfYkOmQAzsVoCZyhn9QETMusEspxVx7/OHaOSLPMcAQw
-	YvMeDwHcuajxCPRYjfrDb5Pza0bHo4oO8+ZgZhGOhl3DL61/r/oSL2msuhlcmg==
+	bh=HQTJBkiQOkLMJwA59L70r+vQHPuIFByFryMQm1j79PU=;
+	b=L4Lif8xgfoKrIt+/EWn+X0y71Wd/Ll9boZ23JjtvYo/cBQOw/SZEVtib10xEAr5akz9Nlk
+	5Ys4caad6Iy/Ghh84Hk6hwT6u+ff7f6NxF3MIX+v7oaFFUp2pyWnfU85/F/wnNJphjOToy
+	2bUI7HZPRg8vKp3sTAn0HBP5N4P38CqdKChKMSl4X5n+jy/tpBd1HLBn2DmQVHO5ng1B6z
+	PYDmH3Xko8HS+0ohWq8ZnZ2GZdf2mLLzkhoUSveJzNmTAaUIcgsvtQlPS19ExoerkhSXf+
+	hWA1zx4rxy9wK6p9nH0V2y2BV2levyn7EG7zI1VUHNhUDoXjyXxAOpypzdZnSA==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796903886;
+	s=2020e; t=1796903888;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=uCvqotzckxqN7g1xhvjloFGtK9o0adLExEXbNTIkXgk=;
-	b=es5LFPhH2eo3Grqbnpwa9w/mWu9aUC+qE0QhnTSghxjV00vVviZB+PER68gwh7nMPqn+Az
-	qHOGzlOJbrX9MaCA==
+	bh=HQTJBkiQOkLMJwA59L70r+vQHPuIFByFryMQm1j79PU=;
+	b=XzCB9MO3ZA6QFNNJmOPulakaF9U9eZM6mOjAycpvKtQ+VFlBSCo8TqaTEMenZzD88COeZX
+	FXP6ieG7ijNPpaAg==
 From: "thermal-bot for Rafael J. Wysocki" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-pm@vger.kernel.org
 To: linux-pm@vger.kernel.org
-Subject: [thermal: thermal/linux-next] ACPI: sysfs: Fix acpi_object_path()
- return value
+Subject: [thermal: thermal/linux-next] PM: runtime: Check refcount value in
+ pm_runtime_release_supplier()
 Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- daniel.lezcano@kernel.org
-In-Reply-To: <3078664.e9J7NaK4W3@rafael.j.wysocki>
-References: <3078664.e9J7NaK4W3@rafael.j.wysocki>
+ Brian Norris <briannorris@chromium.org>, daniel.lezcano@kernel.org
+In-Reply-To: <6056379.DvuYhMxLoT@rafael.j.wysocki>
+References: <6056379.DvuYhMxLoT@rafael.j.wysocki>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -79,7 +78,7 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179690388477.2286038.13635525821343418069.tip-bot2@tip-bot2>
+Message-ID: <179690388639.2286038.10691704450409146300.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -90,45 +89,57 @@ Content-Transfer-Encoding: quoted-printable
 The following commit has been merged into the thermal/linux-next branch of th=
 ermal:
 
-Commit-ID:     3a8fa26fe0f10af17c6771f9b66a9d8d45d166d0
+Commit-ID:     9f3289531b9f7ed2c47436f8cc047558f2f04029
 Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.=
-git//3a8fa26fe0f10af17c6771f9b66a9d8d45d166d0
+git//9f3289531b9f7ed2c47436f8cc047558f2f04029
 Author:        Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-AuthorDate:    Fri, 04 Dec 2026 17:18:22 +01:00
+AuthorDate:    Fri, 04 Dec 2026 17:05:44 +01:00
 Committer:     Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-CommitterDate: Fri, 04 Dec 2026 21:47:16 +01:00
+CommitterDate: Fri, 04 Dec 2026 21:43:46 +01:00
 
-ACPI: sysfs: Fix acpi_object_path() return value
+PM: runtime: Check refcount value in pm_runtime_release_supplier()
 
-Since acpi_get_name() returns an acpi_status which is a positive
-number on failure, its return value should not be returned to the
-caller by acpi_object_path().
+If the device link's rpm_active refcount becomes saturated or
+underflows, the loop in pm_runtime_release_supplier() will continue
+until the supplier's usage_count goes down to 0, but that may allow
+the supplier to suspend when it is in use for reasons other than the
+consumer dependency.
 
-Make acpi_object_path() return -ENODATA if acpi_get_name() fails.
+To avoid that, check the refcount value, expected to always be greater
+than 0 when read as an int, and break out of the loop immediately when
+it becomes invalid, instead of checking the supplier's usage counter.
 
-Fixes: e49bd2dd5a50 ("ACPI: use PNPID:instance_no as bus_id of ACPI device")
+Fixes: d1579e61192e ("PM: runtime: Add safety net to supplier device release")
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Link: https://patch.msgid.link/3078664.e9J7NaK4W3@rafael.j.wysocki
+Reviewed-by: Brian Norris <briannorris@chromium.org>
+[ rjw: Fixes tag added ]
+Link: https://patch.msgid.link/6056379.DvuYhMxLoT@rafael.j.wysocki
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 ---
- drivers/acpi/device_sysfs.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ drivers/base/power/runtime.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/acpi/device_sysfs.c b/drivers/acpi/device_sysfs.c
-index c5434b9..adc2d79 100644
---- a/drivers/acpi/device_sysfs.c
-+++ b/drivers/acpi/device_sysfs.c
-@@ -23,9 +23,8 @@ static ssize_t acpi_object_path(acpi_handle handle, char *b=
-uf)
- 	struct acpi_buffer path =3D {ACPI_ALLOCATE_BUFFER, NULL};
- 	int result;
+diff --git a/drivers/base/power/runtime.c b/drivers/base/power/runtime.c
+index 963b2e3..344e0c4 100644
+--- a/drivers/base/power/runtime.c
++++ b/drivers/base/power/runtime.c
+@@ -347,13 +347,13 @@ void pm_runtime_release_supplier(struct device_link *li=
+nk)
+ 	pm_runtime_mark_last_busy(supplier);
 =20
--	result =3D acpi_get_name(handle, ACPI_FULL_PATHNAME, &path);
--	if (result)
--		return result;
-+	if (ACPI_FAILURE(acpi_get_name(handle, ACPI_FULL_PATHNAME, &path)))
-+		return -ENODATA;
+ 	/*
+-	 * The additional power.usage_count check is a safety net in case
+-	 * the rpm_active refcount becomes saturated, in which case
+-	 * refcount_dec_not_one() would return true forever, but it is not
+-	 * strictly necessary.
++	 * The rpm_active refcount value check is a safety net in
++	 * case it becomes saturated or underflows, which would cause
++	 * refcount_dec_not_one() to return true forever.  A valid
++	 * rpm_active value cast to an int is always greater than 0.
+ 	 */
+ 	while (refcount_dec_not_one(&link->rpm_active) &&
+-	       atomic_read(&supplier->power.usage_count) > 0)
++	       (int)refcount_read(&link->rpm_active) > 0)
+ 		pm_runtime_put_noidle(supplier);
+ }
 =20
- 	result =3D sysfs_emit(buf, "%s\n", (char *)path.pointer);
- 	kfree(path.pointer);
