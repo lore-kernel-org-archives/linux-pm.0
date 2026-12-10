@@ -1,77 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903987;
-	b=DYmR7g/5TlilL/fpNo2HGD+UrofDc5ER51hYX93fhWFCwU3S00ofFKJKzWj58mXJ7GGt
-	 /GrkYVdtkRzIgL9lf5OK3Lm3ObgbJclNl33q5/KxQZZKe+cWWTkOi+VgKZAYeqkSn7i6D
-	 AaFA6X07x/z4uue+n5NmJTWGS3ZZYgeARkW6vahufaxQlMn83WlxS6Vz3Sv7H01FOEFwP
-	 Bxw27vjAVNez9sHtZECZTIq4JSttxE/nLI0lQZUE6Daio+IxODsI/FxsFVyu3Iy+mKKTS
-	 fJI13XD7F16lefzFq6ktZjBnf8uxQp/FX6L0SkNwKD3lxKgqVjbar/nHs/3/v7u5Oww==
+	t=1796903988;
+	b=Sx7iJeTUP5JfSCx8EX8zN4S6yFoBRXCyBykwmUk/CN4TZVoSgUJNO1M2MRyyMPlBIvMg
+	 hqwIzJ8GFkl59lrJ9oNh5PMsckY1nFRCytk9/NfMwjXEOEo3RKUPnDoHMUMP/1d3VgL9t
+	 09RwlwsIB1FE6DtpkTNtTi3nfCYxIzOGFj2DvlYcv+eyD3R5FcgUvxs/WTz0UtS5JI4Sn
+	 ZJwgwO49IyuhputhfRi+8DWcayVUlofhKRuNGBDBKGbowYyLwDRBrSUX4JdzFFcYCChnJ
+	 F1Lx/23OL49PFxUbymWFhnX6eXLCe/Hav2aE4ONk1Gc69njo7IPUZkE9KUXvrBx27DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903987;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903988;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=8a873dqnry1q7JzJZEb1VptyJ/l3b1kZqan9vEZNdIE=;
-	b=odTUVkL29E1CpjbAFLFT89YGWGu1qI0YrmHgkqgHSXHGEHpHUzrruONeEm95rmIXfc8L
-	 z1aTRq8F7ECExCEhtp/rHfsn5eukPfCDZZJBZEbJuvUtMPKYGHLlxmdZa0Bm9/oVKLpIF
-	 cJJTxL8L7t45wqx3avyr8UiJsppNG4opzp4yxXPCAXlYKsfIhFbjjJAuFtZe9kfc5hMDb
-	 /4wrmuk1X5cV43iJ/iRqqlYG7FZK2dTzLyerYE83iPANFx/9QUtDUJDJAzd6wZEs9znwA
-	 RDa++3eGTgVliaaU2k5urunIquFOGXYAj0K1PZHJDy7yKCRbPuNyTqgIqNyUndS8z4g==
+	bh=tTC1g3AAQpFW6h8iO/fB2YGOgejFHBpwbzQn3FbpTEU=;
+	b=5jQKt5nSD/83AWmyqkJnEVPGsHf8YCCnHsf4cX2pprEhEq9Vjo/AkiFWNeG/461Je3I3
+	 G9KM4YQ4YBSC4n+BC1pvVDQxpzT0XOHVQ+olafedHz2fXDFDE7zU+fcUqWRJtnAo13TuP
+	 qU56Dku0FrhAEVvq7nWtwOiCLtTqCBO6zHmC2attTnDM3m+6T6frFVwDLNanol2gGyi2U
+	 K0CG4F5UDPgIc0n368fX54674Qd23YRPxmH4tYPaDyY5gxQWg11OXf/H7H8E32hVPmQIC
+	 FmacNrpMSzc3Toq6rM/eAHoivwoMsHZ+rAVfEYAjquxFhBvcBlxyNZ6/0Y2yqEsPhyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=iEU57L6Z;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=GQyuXPMW;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=uoCiQi3V;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Mp0MRW1u;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45699606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E14D3606A329
 	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 11:59:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45699606A336
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E14D3606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=iEU57L6Z;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=GQyuXPMW
-Date: Thu, 10 Dec 2026 11:59:43 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=uoCiQi3V;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Mp0MRW1u
+Date: Thu, 10 Dec 2026 11:59:44 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796903985;
+	s=2020; t=1796903986;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=8a873dqnry1q7JzJZEb1VptyJ/l3b1kZqan9vEZNdIE=;
-	b=iEU57L6Z304pAzOhqbKb12VbrtzFLTALFGuzJ+YtmBkXWauRDS9tYLBOUdrFXEfZRScBgg
-	KCydTsv+dL1IUoU/RzoFSbvAW2MrFu17YuY+1t+Ek6yEpCsp9AHsbQdvs1zJwzcP9VGSLe
-	liSIi4SRKV/dm1wY/fyjujdIhIY7OdNYv8HR7zjOIHl5aKNUbbB4/bXsmITWiEqbD4IzIx
-	0Xz3DpG1MqzDu3asL+TeXBAXDCWFx+40Ag8/bUEz54skmY+dhJGdR6yk4v/foK1I9LBrO6
-	nkvRedh+W1b+nho5UD3KYVgXJXzde5VktWivkxANa0bYUqHXpre26cX1kyNnxg==
+	bh=tTC1g3AAQpFW6h8iO/fB2YGOgejFHBpwbzQn3FbpTEU=;
+	b=uoCiQi3VmnL/us+j4j61JMimKFa331nj6HXJ5x+RK7W5dBRTITscqGdRx4RESUGxeJJ37E
+	rcEU8a+vPJyJPFSOJpN/v3xgspdC2Yc/udJkMQmCoaX0XuKtUkanpcYKESH4rlWCvr0jjs
+	skbO6akeDVCbfMzLX+O8yxZJnvHxpMQ5v0kLfcMR4ye2JegFBr9ZSn2y9ciZ1yi3Lljis6
+	rkD3cnaVKRqLl2KdfIrXPPm0oU27HSZczt0Q19CzLKx4g9kDDAl6bOUmj/DY2cpzeaivh0
+	COHKUHLGrLbb6nEo5qU/8GrKkljgiMvVE4KfbSK4twg68FuzQUIudd9osN1jrg==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796903985;
+	s=2020e; t=1796903986;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=8a873dqnry1q7JzJZEb1VptyJ/l3b1kZqan9vEZNdIE=;
-	b=GQyuXPMWXVwhN08O2AKJjzdiCaCwNjw9LhJfE296Wq4DyNTiJQYthIOdBWc9GsRfUUVwF7
-	hZR2mD4d5/fUq6Cg==
-From: "thermal-bot for Ahmed Abdelfattah" <tip-bot2@linutronix.de>
+	bh=tTC1g3AAQpFW6h8iO/fB2YGOgejFHBpwbzQn3FbpTEU=;
+	b=Mp0MRW1ugkfoCJUxv/jOhNih9Mfkii9/JKZYRw3ar6hC1CeJFsW2dqjbjyPWS1JgYzFg19
+	AiZBa7byX9Psf4Dg==
+From: "thermal-bot for Maciej Wieczor-Retman" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-pm@vger.kernel.org
 To: linux-pm@vger.kernel.org
-Subject: [thermal: thermal/linux-next] ACPI: APEI: GHES: Poll error sources at
- their poll interval
-Cc: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>,
- Andi Kleen <ak@linux.intel.com>, Shuai Xue <xueshuai@linux.alibaba.com>,
+Subject: [thermal: thermal/linux-next] ACPICA: events: Fix
+ AcpiEvClearGpeDispatchByOwner handler type processing
+Cc: "Maciej Wieczor-Retman" <maciej.wieczor-retman@intel.com>,
  "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, daniel.lezcano@kernel.org
-In-Reply-To:
- <20261119-acpi-ghes-poll-interval-v1-1-6f45cc65fd62@ahmedabdelfattah.dev>
-References:
- <20261119-acpi-ghes-poll-interval-v1-1-6f45cc65fd62@ahmedabdelfattah.dev>
+In-Reply-To: =?utf-8?q?=3C36e3df265cf6a5e85d108268c28eb4d7c4e7ab38=2E1795194?=
+ =?utf-8?q?329=2Egit=2Emaciej=2Ewieczor-retman=40intel=2Ecom=3E?=
+References: =?utf-8?q?=3C36e3df265cf6a5e85d108268c28eb4d7c4e7ab38=2E17951943?=
+ =?utf-8?q?29=2Egit=2Emaciej=2Ewieczor-retman=40intel=2Ecom=3E?=
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -81,7 +80,7 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179690398324.2286038.8263495605902393467.tip-bot2@tip-bot2>
+Message-ID: <179690398492.2286038.3595887638418835691.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -92,56 +91,175 @@ Content-Transfer-Encoding: quoted-printable
 The following commit has been merged into the thermal/linux-next branch of th=
 ermal:
 
-Commit-ID:     62d02bfcda6903c6d439c4d9194f3368d93bd594
+Commit-ID:     6ee1202890b74c667aaf3a2ad48db9aef9129c29
 Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.=
-git//62d02bfcda6903c6d439c4d9194f3368d93bd594
-Author:        Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
-AuthorDate:    Thu, 19 Nov 2026 20:36:51 +02:00
+git//6ee1202890b74c667aaf3a2ad48db9aef9129c29
+Author:        Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>
+AuthorDate:    Fri, 20 Nov 2026 18:18:54 +01:00
 Committer:     Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-CommitterDate: Wed, 25 Nov 2026 19:46:37 +01:00
+CommitterDate: Wed, 25 Nov 2026 15:28:59 +01:00
 
-ACPI: APEI: GHES: Poll error sources at their poll interval
+ACPICA: events: Fix AcpiEvClearGpeDispatchByOwner handler type processing
 
-ghes_add_timer() passes an absolute time to round_jiffies_relative(),
-which takes a delay:
+GPEs can have different callbacks tied to them - methods, notifies and
+handlers. Handlers, usually being functions called from C drivers,
+override methods, but they save the pointer to them and restore them
+later when handlers are unloaded.
 
-	expire =3D jiffies + msecs_to_jiffies(g->notify.poll_interval);
-	ghes->timer.expires =3D round_jiffies_relative(expire);
+Check and clear the methods hidden under the handler.
 
-round_jiffies_relative(j) rounds jiffies + j to a whole second and
-subtracts jiffies again, so what gets rounded here is 2 * jiffies plus
-the interval, and the timer fires up to a second away from the Poll
-Interval in the HEST. With a 1000 ms interval, on some boots the polls
-come every 1.5 s on average, for seconds or for minutes, and the rest
-of the time they are anywhere from 0.75 s to 1.95 s apart. A 250 ms
-source settles at one poll a second.
-
-Rounding the delay instead would still move every interval that is not
-a whole number of seconds; a 250 ms source would still be polled once a
-second. Drop the rounding and use the interval as it is.
-
-Fixes: 81e88fdc432a ("ACPI, APEI, Generic Hardware Error Source POLL/IRQ/NMI =
-notification type support")
-Signed-off-by: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
-Reviewed-by: Andi Kleen <ak@linux.intel.com>
-Reviewed-by: Shuai Xue <xueshuai@linux.alibaba.com>
-Link: https://patch.msgid.link/20261119-acpi-ghes-poll-interval-v1-1-6f45cc65=
-fd62@ahmedabdelfattah.dev
+Link: https://github.com/acpica/acpica/commit/578d52b5d1f4
+Signed-off-by: Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>
+Link: https://patch.msgid.link/36e3df265cf6a5e85d108268c28eb4d7c4e7ab38.17951=
+94329.git.maciej.wieczor-retman@intel.com
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 ---
- drivers/acpi/apei/ghes.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/acpi/acpica/evgpe.c | 103 ++++++++++++++++++++++++++++++++---
+ 1 file changed, 96 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
-index 5d888c8..92d54c6 100644
---- a/drivers/acpi/apei/ghes.c
-+++ b/drivers/acpi/apei/ghes.c
-@@ -1276,7 +1276,7 @@ static void ghes_add_timer(struct ghes *ghes)
- 		return;
- 	}
- 	expire =3D jiffies + msecs_to_jiffies(g->notify.poll_interval);
--	ghes->timer.expires =3D round_jiffies_relative(expire);
-+	ghes->timer.expires =3D expire;
- 	add_timer(&ghes->timer);
- }
+diff --git a/drivers/acpi/acpica/evgpe.c b/drivers/acpi/acpica/evgpe.c
+index 578651c..d45926a 100644
+--- a/drivers/acpi/acpica/evgpe.c
++++ b/drivers/acpi/acpica/evgpe.c
+@@ -537,6 +537,67 @@ error_exit:
+=20
+ /***************************************************************************=
+****
+  *
++ * FUNCTION:    acpi_ev_dispatch_type_hidden_handler
++ *
++ * PARAMETERS:  gpe_event_info  - Struct where GPE dispatch type is stored
++ *              owner_id        - Table owner_id being unloaded that should =
+match
++ *                                the gpe_event_info
++ *
++ * RETURN:      Return the dispatch type if it is either explicitly present =
+or
++ *              hidden behind the handler saved method_node. The GPE has to =
+also
++ *              match the table ID passed through owner_id to this function.
++ *              Return 0 if the above criteria aren't matched.
++ *
++ * DESCRIPTION: Check whether a passed GPE event info is of either DISPATCH,
++ *              NOTIFY or HANDLER type. Then verify it belongs to the table
++ *              ID passed as an argument and that it has a Method Node. Help=
+er
++ *              is used for example with cleaning up after table unloading.
++ *
++ ***************************************************************************=
+***/
++static u8
++acpi_ev_dispatch_type_hidden_handler(struct acpi_gpe_event_info *gpe_event_i=
+nfo,
++				     acpi_owner_id owner_id)
++{
++	u8 gpe_dispatch_type =3D ACPI_GPE_DISPATCH_TYPE(gpe_event_info->flags);
++	struct acpi_gpe_handler_info *handler;
++
++	switch (gpe_dispatch_type) {
++	case ACPI_GPE_DISPATCH_METHOD:
++		if (!(gpe_event_info->dispatch.method_node) ||
++		    (gpe_event_info->dispatch.method_node->owner_id !=3D
++		     owner_id)) {
++			return 0;
++		}
++		break;
++
++	/* Method or Notify can be saved if the handler is present */
++	case ACPI_GPE_DISPATCH_HANDLER:
++	case ACPI_GPE_DISPATCH_RAW_HANDLER:
++		handler =3D gpe_event_info->dispatch.handler;
++		if (!(handler->method_node)) {
++			return 0;
++		}
++
++		switch (ACPI_GPE_DISPATCH_TYPE(handler->original_flags)) {
++		case ACPI_GPE_DISPATCH_METHOD:
++			if (handler->method_node->owner_id !=3D owner_id) {
++				return 0;
++			}
++			break;
++		default:
++			return 0;
++		}
++
++		break;
++
++	default:
++		return 0;
++	}
++	return gpe_dispatch_type;
++}
++
++/***************************************************************************=
+****
++ *
+  * FUNCTION:    acpi_ev_clear_gpe_dispatch_by_owner
+  *
+  * PARAMETERS:  owner_id        - Table owner_id being unloaded
+@@ -557,6 +618,8 @@ acpi_status acpi_ev_clear_gpe_dispatch_by_owner(acpi_owne=
+r_id owner_id)
+ 	u32 gpe_number;
+ 	acpi_cpu_flags flags;
+ 	acpi_status status =3D AE_OK;
++	u32 gpe_dispatch_type;
++	struct acpi_gpe_handler_info *handler;
+=20
+ 	ACPI_FUNCTION_TRACE_U32(ev_clear_gpe_dispatch_by_owner, owner_id);
+=20
+@@ -584,13 +647,15 @@ acpi_status acpi_ev_clear_gpe_dispatch_by_owner(acpi_ow=
+ner_id owner_id)
+ 				gpe_event_info =3D
+ 					&gpe_block->event_info[gpe_number];
+=20
+-				if ((ACPI_GPE_DISPATCH_TYPE(
+-					     gpe_event_info->flags) =3D=3D
+-				     ACPI_GPE_DISPATCH_METHOD) &&
+-				    (gpe_event_info->dispatch.method_node) &&
+-				    (gpe_event_info->dispatch.method_node
+-					     ->owner_id =3D=3D owner_id)) {
+-					/* GPE method belongs to table being unloaded */
++				gpe_dispatch_type =3D
++					acpi_ev_dispatch_type_hidden_handler(
++						gpe_event_info, owner_id);
++				switch (gpe_dispatch_type) {
++				case ACPI_GPE_DISPATCH_METHOD:
++					/*
++					 * GPE method belongs to table being unloaded. Clear
++					 * only the dispatch type, preserve other flags.
++					 */
+=20
+ 					if (gpe_event_info
+ 						    ->disable_for_dispatch) {
+@@ -612,6 +677,30 @@ acpi_status acpi_ev_clear_gpe_dispatch_by_owner(acpi_own=
+er_id owner_id)
+ 							gpe_event_info,
+ 							ACPI_GPE_DISABLE);
+ 					}
++					break;
++
++				case ACPI_GPE_DISPATCH_HANDLER:
++				case ACPI_GPE_DISPATCH_RAW_HANDLER:
++
++					handler =3D
++						gpe_event_info->dispatch.handler;
++					gpe_dispatch_type =3D
++						ACPI_GPE_DISPATCH_TYPE(
++							handler->original_flags);
++
++					/* Forget the hidden method so handler removal can't restore it */
++					if (gpe_dispatch_type =3D=3D
++					    ACPI_GPE_DISPATCH_METHOD) {
++						handler->method_node =3D NULL;
++						handler->original_flags &=3D
++							~ACPI_GPE_DISPATCH_MASK; /* -> NONE */
++						handler->originally_enabled =3D
++							FALSE;
++					}
++					break;
++
++				default:
++					break;
+ 				}
+ 			}
 =20
