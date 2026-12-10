@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918455;
-	b=Pjb4/WMid9igiULTwQzG+GEXNnA6y2RKHKVMw5lVwzoBFiYH+pKSNnJDkuTGctTVXuS3
-	 R75f1pOuWteHHFth59iYqCu/KpVgcuQAukzxOqS2cIto78mxNkyO3hNSlITIzFxhbwXg0
-	 c9AAdW8E8sMG0B3CXQtwpnDHXo51sQuILN007vBYJHfIq84zcoG/EsEMJ7OxqLjFkUvUI
-	 ajN//ZvNMyr9Lu84UshwX+U7F8rPi2RIJ91jBPNjDZzehHmL+6AN9hFv23iJB9tm+M233
-	 t4CnLYoLhOK5dcgRgJWOiOk8Oh76QS3AD7Rfjanj7vqcmgMkCeT+XfjWd1afCobIClQ==
+	t=1796918457;
+	b=nPoJJV3B88tx52+6HYzpFznKTFFfKdOai9T+0Y78Miziuk5p0WrXOGOGPpRnj2kIEBAb
+	 FbzdRrdu0tGNa7AS0yeO5Xd/KKFHCHtV3uyDokjnzXsZ5dVa6NPlSp8c7kTwgOgk/s73t
+	 TIuUTfT2a78j8OGSfoIjv2nVW/ZHd0FLV7aslOjv8Y08pAxPW+2VkrzzuDL3Nf23gLJQ5
+	 VY458NBm97IGfsrlUd3KWb7ojKAKTZaMSYPi9/7nEoU2XXztBplbNwWdHldIv8szwZzGK
+	 EmvElWoIOYRTplfiwjiFfcXS8j7L7uDbceHgCa/9YUHPNrp59OxjfwQ0XiSoQRxD1uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918455;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918457;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=OTxMdpuHfyv4cevwdYS5FJota5lHpC9thCIkLLreia4=;
-	b=VmDQACNzuipjJy1WYG+091vXLdn7Eo6tWv5XUDw7F12f7vqcWy2ENtsHhIGbRXl9jJvi
-	 UThQ59eLPgt2GSQ9WhJc6VKsNwKndXRJOGrp35dPzZRRtYKTWrFHT/tKIC0VrzNjXiMmb
-	 q/El6JNtbTnVGcvNyDzTs1b1QKxXjah8YtPsgMO1bB82NbDJFoLIGUlfy77B0qrqs7xxS
-	 XkyUGgUGiQjH8DoYzNlMW6hdZ35NrnrjsNC0ogQuRDGQk13EqW/FiRMPo/QnLb+QXRcWa
-	 6BzQ3SAjgRUun1gB1OaXIjiF1/+1M+8iCe4o/BJ/uOCSgTcQksOq0Ug1SXiUth18QFA==
+	bh=fL3n+/tVmBrCRTO+2bYFrGMbVRTgi9ejL0PGTrMPooQ=;
+	b=5Qtg24SZSscRk+8wPFuviBF0Mqd/UOhHr29D8YYOHXfbL7B+kKF8D809g61keT1tD4ZG
+	 DTHpKKpAqmSXd7YxvFQjGpXK5ay5yo8eHi2ARYIu1C363d2shN5YC/ksphiy2+i8Jj3p+
+	 x4knLSB7Wp6XjR1QzEtpMQ6+4SEpWKeDTF6qBbCf/RpgxgYnRUcO2sNOVXiEsZhqsSLZD
+	 h+wtwZi5/4x9hUOhKURgzUvAishimXER4GfKnJt8/1/ByNl3oCynJaq774vMTGzQboAsO
+	 63QeOCyRehwR2e5FoD16hcHyP4W9prUb3VdK3g+U3v92f3/d/lPCO/TfUVUN9LuB1rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="ZUfq2/AU";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=t0RVdhg2;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=HUAPhSSu;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=slsLFHqV;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D986606A68C
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 16:00:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D986606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B58E4606A32E
+	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 16:00:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B58E4606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ZUfq2/AU;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=t0RVdhg2
-Date: Thu, 10 Dec 2026 16:00:51 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=HUAPhSSu;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=slsLFHqV
+Date: Thu, 10 Dec 2026 16:00:53 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796918453;
+	s=2020; t=1796918455;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=OTxMdpuHfyv4cevwdYS5FJota5lHpC9thCIkLLreia4=;
-	b=ZUfq2/AUX1YAspl9c8tLky7isuZ9KTKFpm8Dp7RraaHvK8c6FmiM2LwjBU1YwFIvBnZnOw
-	1x3Bw5GIRs/PTyrcBqwh1AbS+SiSDCPY9J8t1Uy7mDiDtetb7Wwj5RzxW5deDT/I5Q8GJ7
-	jJ6/GKzTgZS08cDKLeD3KJ2Zw8LdRCO554xGhuSBKzANJLLqotHyVWU8P6f1vRrn241fNA
-	Jzys+jn0Pmu4gSODHoXEK7uS9lHCCAenM711l5a9VVZ9QwHBEcorC3EfWh2YZKVKZ4ttlh
-	9K5g1uy+27Sq252o+qAKvAlybK9TIyjwW9o6CV6TDF9Z7BhQtQ8EAaedTjGhIQ==
+	bh=fL3n+/tVmBrCRTO+2bYFrGMbVRTgi9ejL0PGTrMPooQ=;
+	b=HUAPhSSuY6LpBx5SJMIQgwJEFNpR9qbBkjyym5+ry81sP360KICy6qOoCIIkM1MeqSSKvz
+	kSW6y3zuMtibxfI8ii3swONZPwO2AykeHOyy5GivYxkiEwk33JUxyZ+3R9TuXaaN3prnAn
+	iWxgXPLHTOaaG8xbU52QhmeiciO0Le23/rFvvou6G9hFx4uveqEg4O+fmxUljSVMpx01Ph
+	uK6WoDmcar0A2jW1A9Nra7Z17x5mXV45pC4gxECUUNCaEw8XA00OpGdw29Grcv90B8zy8k
+	VXqlVSjPK9OXXtyzL8Va8pGBs1H2czUZ8UGgkbrZC+YkT1wg1rcpfnmUsyt+Rg==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796918453;
+	s=2020e; t=1796918455;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=OTxMdpuHfyv4cevwdYS5FJota5lHpC9thCIkLLreia4=;
-	b=t0RVdhg20teYOMoOEbWNXEaqjlf3r1vQvJkm0AITGBoY3wkMPUzHusbRpWeqkVkhGiwcdq
-	JYu9t8PM8ZusZ8Dw==
-From: "thermal-bot for Zhongqiu Han" <tip-bot2@linutronix.de>
+	bh=fL3n+/tVmBrCRTO+2bYFrGMbVRTgi9ejL0PGTrMPooQ=;
+	b=slsLFHqV9S6Wio+X/1xVQTnB4p3lKYV8w4hbyuPR9XT5W9WOjfGGByE5XXnf5cO3YirFdz
+	9tpqvlyI2TEp4gAQ==
+From: "thermal-bot for Haowen Tu" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-pm@vger.kernel.org
 To: linux-pm@vger.kernel.org
-Subject: [thermal: thermal/linux-next] cpufreq: schedutil: Run irq_work in
- hardirq context on PREEMPT_RT
-Cc: Christian Loehle <christian.loehle@arm.com>,
- Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+Subject: [thermal: thermal/linux-next] PM: hibernate: Restore PM notifiers on
+ snapshot open failure
+Cc: Haowen Tu <tuhaowen@uniontech.com>,
  "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, daniel.lezcano@kernel.org
-In-Reply-To: <20261125103451.1385246-1-zhongqiu.han@oss.qualcomm.com>
-References: <20261125103451.1385246-1-zhongqiu.han@oss.qualcomm.com>
+In-Reply-To:
+ <7E32B0BA837D5BD3+20261123014431.1413620-1-tuhaowen@uniontech.com>
+References: <7E32B0BA837D5BD3+20261123014431.1413620-1-tuhaowen@uniontech.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -79,7 +79,7 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179691845150.3153827.7627389958706104680.tip-bot2@tip-bot2>
+Message-ID: <179691845316.3153827.13978527905466354122.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -90,75 +90,57 @@ Content-Transfer-Encoding: quoted-printable
 The following commit has been merged into the thermal/linux-next branch of th=
 ermal:
 
-Commit-ID:     4de12ac8db74c2d0a3d519b9f8bcb1a0c9d0af26
+Commit-ID:     8726d8213d975ac4a3a48044ea328b92893054e9
 Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.=
-git//4de12ac8db74c2d0a3d519b9f8bcb1a0c9d0af26
-Author:        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-AuthorDate:    Wed, 25 Nov 2026 18:34:51 +08:00
+git//8726d8213d975ac4a3a48044ea328b92893054e9
+Author:        Haowen Tu <tuhaowen@uniontech.com>
+AuthorDate:    Mon, 23 Nov 2026 09:44:31 +08:00
 Committer:     Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-CommitterDate: Wed, 25 Nov 2026 14:15:02 +01:00
+CommitterDate: Wed, 25 Nov 2026 14:10:18 +01:00
 
-cpufreq: schedutil: Run irq_work in hardirq context on PREEMPT_RT
+PM: hibernate: Restore PM notifiers on snapshot open failure
 
-On PREEMPT_RT, an irq_work not marked IRQ_WORK_HARD_IRQ runs in the
-per-CPU irq_work/N thread at SCHED_FIFO priority 1. The schedutil slow
-path queues its irq_work on the local CPU, so the wakeup of the
-SCHED_DEADLINE sugov thread is delayed until no other RT or DL task is
-runnable on that CPU.
+Opening /dev/snapshot for writing calls the PM_RESTORE_PREPARE
+notifiers before allocating the basic memory bitmaps. If the allocation
+fails, snapshot_open() returns an error without sending PM_POST_RESTORE.
+The release callback is not called after a failed open, so it cannot undo
+the preparation either.
 
-Meanwhile work_in_progress stays set, so no new frequency update is
-queued for any CPU of the policy: one busy RT task can freeze the
-frequency of its whole policy.
+In particular, the firmware loader enables firmware caching during
+PM_RESTORE_PREPARE and relies on PM_POST_RESTORE to reset the cache state
+and schedule the cached firmware for release. An allocation failure can
+therefore leave firmware caching enabled after the restore attempt has
+already failed.
 
-sugov_irq_work() only calls kthread_queue_work(), which only takes raw
-spinlocks and is safe in hard interrupt context on PREEMPT_RT, so mark
-the irq_work IRQ_WORK_HARD_IRQ, as commit f8d958880933 ("srcu: Use
-IRQ_WORK_INIT_HARD for srcu's irq_work") did for srcu.
+The robust notifier call only rolls back failures within the notifier
+chain. It does not cover a subsequent failure to allocate the bitmaps.
+Send PM_POST_RESTORE for that failure, after a successful prepare call,
+so that the notifiers can undo their preparation without being called
+twice when the prepare notification itself fails.
 
-Tested on a Qualcomm SM8850 board running PREEMPT_RT, with SCMI cpufreq
-forced into the slow path. With a SCHED_FIFO 10 stress-ng worker on CPU1
-(30% load, 50 ms slices, 15 runs of 5 s each), sugov_irq_work() now runs
-within 15 us of irq_work_queue() instead of waiting for the RT burst to
-end (up to 212 ms), and the policy frequency is no longer frozen. The
-irq_work latency below is measured from irq_work_queue() to the entry of
-sugov_irq_work(). The cost is that the kthread wakeup now runs in the
-irq_work IPI handler, as it does on !PREEMPT_RT. In a separate cpufreq
-stress test with cyclictest (SCHED_FIFO 90) on all CPUs, this raises the
-average IRQ work IPI time from ~0.5 us to ~1.3 us, with no change in the
-number of IPIs, and the cyclictest per-CPU worst case by ~2 us.
-
-  PREEMPT_RT                           before              after
-  ---------------------------------    -------------       ----------
-  irq_work latency on CPU1, max        130 - 212 ms        <=3D 14.5 us
-  policy0 frozen, total per 5 s run    0.57 - 1.25 s       none
-  cyclictest max, CPU1-5               13 - 16 us          14 - 18 us
-
-On !PREEMPT_RT, cyclictest and IRQ work IPI duration are unchanged. No
-lockdep or DEBUG_ATOMIC_SLEEP splat on either PREEMPT_RT or !PREEMPT_RT.
-
-Fixes: b4c6f86ec2f6 ("irq_work: Handle some irq_work in a per-CPU thread on P=
-REEMPT_RT")
-Reviewed-by: Christian Loehle <christian.loehle@arm.com>
-Signed-off-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261125103451.1385246-1-zhongqiu.han@oss.qual=
-comm.com
+Fixes: 70d932985757 ("notifier: Fix broken error handling pattern")
+Signed-off-by: Haowen Tu <tuhaowen@uniontech.com>
+[ rjw: Added empty line after the new conditional ]
+Link: https://patch.msgid.link/7E32B0BA837D5BD3+20261123014431.1413620-1-tuha=
+owen@uniontech.com
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 ---
- kernel/sched/cpufreq_schedutil.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/power/user.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/kernel/sched/cpufreq_schedutil.c b/kernel/sched/cpufreq_scheduti=
-l.c
-index 50249cc..e9b6228 100644
---- a/kernel/sched/cpufreq_schedutil.c
-+++ b/kernel/sched/cpufreq_schedutil.c
-@@ -729,7 +729,7 @@ static int sugov_kthread_create(struct sugov_policy *sg_p=
-olicy)
- 	else
- 		kthread_bind_mask(thread, policy->related_cpus);
-=20
--	init_irq_work(&sg_policy->irq_work, sugov_irq_work);
-+	sg_policy->irq_work =3D IRQ_WORK_INIT_HARD(sugov_irq_work);
- 	mutex_init(&sg_policy->work_lock);
-=20
- 	wake_up_process(thread);
+diff --git a/kernel/power/user.c b/kernel/power/user.c
+index d5e2b8d..264c048 100644
+--- a/kernel/power/user.c
++++ b/kernel/power/user.c
+@@ -87,6 +87,9 @@ static int snapshot_open(struct inode *inode, struct file *=
+filp)
+ 		error =3D pm_notifier_call_chain_robust(PM_RESTORE_PREPARE, PM_POST_RESTOR=
+E);
+ 		if (!error) {
+ 			error =3D create_basic_memory_bitmaps();
++			if (error)
++				pm_notifier_call_chain(PM_POST_RESTORE);
++
+ 			data->free_bitmaps =3D !error;
+ 		}
+ 	}
