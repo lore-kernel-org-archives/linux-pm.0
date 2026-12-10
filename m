@@ -1,49 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893400;
-	b=TpNsINWgJEtc0vp8BSARDH1rLi2yz+hZ+9PzAMA0wOiyvaON7dOAAK1rfdrjaX5VnYeO
-	 pjAHGRASQnT8uVcmVNxu81i9NlV3Dm3ciiHJKNAKG9+9MVPVghomBiEBEIPfn/X7mQg1F
-	 4FoBIEgOHh4/mHqpY1qxjnZ+r61RWMHsTLFFbX14vUzghUcyjPdBHtI+vTR6/wG5FPEVP
-	 Y3iwx2vYXW5gN8/gYkNmUne+X//rc8Pj2y0FG6OoI0Dy15Ij76fqAPUpxTtQjJmqMOeoy
-	 q6+3wIi+pdEjxD1nkJSb42+LFwRj/wtNc76yIHnrwqH8da1SpHYFxBiMBD/+pHUh+Ow==
+	t=1796893590;
+	b=dJBUATTktyUsB3o328MowC6aIDg36MEpBCWNU+lmp7bqR6sZQqkw50GENiKDij64HoRm
+	 7pM5giBgwe+9nHFPjb5wEcbkfWdTTcRcvAgZMDBYT0bNJTolcoVyXm9e6NfQcSxUxMfof
+	 H4FT2+1QwfrsP3Y+BbKBozVMynsyrbHPPU5UHVS+PZDuoq6kJgKU7zic98FrFiFFZOJLw
+	 8wNumpbjzPGTV8cJZYK8ZnoJt+78rh+LG4AvnMkvtxDaspPY4X6yxm/Z5CcSHoUTh69e6
+	 TOkAict+slCCUAmhnqQKCluupi52BsXbdOSW3zuu0Ggfdn9fkVAWKRKDWCbOdbYSMBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893400;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=WZSyKlALcVqYDPXlSYts+mm0ca7TzfFPrpYtnXTJy80=;
-	b=YLth09S3nKYVk6bxsFMsHfm5okRngSGlS0Mdu5qUKerWrHjrGvlSv0ZS6GrQAo155JPj
-	 Dszb8hR4vuAGW4LEWD+wdosKxLJp/OEezpcvXMu0syJqBoav61qpstamlPX3t0I5bPfLq
-	 1U7/uGqJ6legxHOTiLSJQX3oiVAnBTvTefVA3oadL5fERFTx9qDGoX5OjPN2rEzk6hZJ8
-	 XEz2n8k2/WkTzaAHeS+9jqUvq7VIkU3tOZl1UEoCHOgt5dzx7BNseJtEh/ZFIPeg0kxth
-	 ckfZ3HRAIVUMEljXRrYkmb40+gjXYS5httzo4AtlXyMzTKBuP8/LU/AYSRSEFGny3ZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893590;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:
+	 Feedback-ID:X-SES-Outgoing;
+	bh=LFUp8KI60ss+VEwn7XmPPijexwXvbpUGPlzNVgjdBNE=;
+	b=2wKTVvEI/AlgUKOBPRlAgoWlWmBhszaIm0KqPLyNePPdLqYsFUt1lDt+DHH2wHl5hdmm
+	 EefbUzF2OfSx5CCTwgL+zqo4oqc2OFEgbLbSDNRPfnZ1uQ5eaJbDXRmNO8saMSWmDDzhZ
+	 8kSxWELJRsSYFwxpj+WeCuZjY5F6w5BnwfPdKJlXzKM14KMkC+N310B7OScGViPgTZSEJ
+	 dtcS+ZCXDBni6RJOi4v+t4AHMAVXiWDteabyz33y4VrU0tlhp7p/8S3FRwkBE2Ghr77xv
+	 +jtBAyJWpMkxuKwF35hmCgc6uWzIcqkAQTKqfyWAeG+GQC4y84OjtcK0eyRhrzvKGEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=W2PdgDs0;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CFC27606A31A;
-	Thu, 10 Dec 2026 09:03:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFC27606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=none header.from=chinamailservice.com;
+	spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com;
+	dkim=pass header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=6CxXgkOG;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=fwHfLvuk;
+	arc=none smtp.remote-ip=23.251.234.100
+Received: from e234-100.smtp-out.ap-northeast-1.amazonses.com (e234-100.smtp-out.ap-northeast-1.amazonses.com [23.251.234.100])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D88AC606A31A
+	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 09:06:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D88AC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=chinamailservice.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=W2PdgDs0
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 430E1143D;
-	Thu, 10 Dec 2026 01:03:15 -0800 (PST)
-Received: from [10.57.18.105] (unknown [10.57.18.105])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 872103F86F;
-	Thu, 10 Dec 2026 01:03:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796893398; bh=9p3uc2w+qEDIDA+xQkF2WmJiL9EL16TKWSHj0Kd+wlo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=W2PdgDs0DFmXA5XgRY6xZCKmJZ/aj9ykz5Y/4svST3XZSxtS4u/2Wr0uMb62xURx9
-	 GBfPojr6R+DMDFdJKnFfJfu/YIPRfWpBLSE1nwlVWjIAsYGUdCXSLogHLii5Tdv+6D
-	 72+kvRmSyzuR/r+6/J2cN97UdUpOi9PAWQTK5I1s=
-Message-ID: <bd4bc37c-56c4-4d9b-ad43-3ca233bb88b2@arm.com>
-Date: Thu, 10 Dec 2026 09:03:49 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=6CxXgkOG;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=fwHfLvuk
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n; d=chinamailservice.com;
+	t=1796893588;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
+	bh=LFUp8KI60ss+VEwn7XmPPijexwXvbpUGPlzNVgjdBNE=;
+	b=6CxXgkOGXlQJhRkQpEsGlOcl9MjujVjLeb4BtE2ZlFUD0cK9CuvzTiiXxEr4wr24
+	tgNmgqZR8ygwLweuKpD7LcHJ4EwIkimXiLdSIwLD+lfkRB+p2+ydavJ6MeISC9nSceO
+	yvkRGsE0P3sBh2SAZZZJmsvBudnxuBOaRZZ91LK/tsrKhSJMK70bNIwBSDpaMSPTeGH
+	Gk/ZdRo+j9CZU6GQU40ST8AZdKefst4xxjizBMj8XmWx1ViQqtxmFpC4s9CRytH0N3P
+	j/mA1XbLOSDHcx+p3mV31TkrlvPY18CqkPLn2K05LkmqGV4MTPSOHubiJM/8h4k2Ngs
+	71X+G4zLrQ==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796893588;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
+	bh=LFUp8KI60ss+VEwn7XmPPijexwXvbpUGPlzNVgjdBNE=;
+	b=fwHfLvuki7GUSceOdbgvS9GdL5lRi43UORSPtUaGTyU36X4332Z8FdtS5JG1HoQ8
+	Uh8PlpiLc+lxDm+6r+8wKIwTa3kOEBWQUbA+lEofHrLzQXMVFBJuUaj0v4G+qn9w+Mz
+	NZ/9GEAYde6IaNTmX2KVlmCefFs6UTxYam8dlhjQ=
+From: Customer Care <care@chinamailservice.com>
+To: linux-pm@vger.kernel.org
+Subject: =?UTF-8?Q?Scheduled_suspension_of_your_AWS_account=E2=80=8C=E2=80=8B?=
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -53,81 +65,24 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] thermal: Use dev_err_probe() for direct probe errors
-To: Sumeet Pawnikar <sumeet4linux@gmail.com>
-Cc: linux-kernel@vger.kernel.org, rafael@kernel.org, mhiramat@kernel.org,
- daniel.lezcano@kernel.org, linux-pm@vger.kernel.org,
- hayashi.kunihiko@socionext.com
-References: <20261205173151.725935-1-sumeet4linux@gmail.com>
-Content-Language: en-US
-From: Lukasz Luba <lukasz.luba@arm.com>
-In-Reply-To: <20261205173151.725935-1-sumeet4linux@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Message-ID: <010601a25f343c8e-28bc7e49-3ce0-4172-81f8-05eb4dc812e8-000000@ap-northeast-1.amazonses.com>
+Date: Thu, 10 Dec 2026 09:06:28 +0000
+Feedback-ID: ::1.ap-northeast-1.Ft7eluOYmSKQUkTcnI8PM+9Xat6Asi8qc1bS/8WgUkQ=:AmazonSES
+X-SES-Outgoing: 2026.12.10-23.251.234.100
 
-Hi Sumeet,
+Hello,
 
-On 12/5/26 17:31, Sumeet Pawnikar wrote:
-> Replace the open-coded dev_err() and PTR_ERR() return sequences in
-> the thermal MMIO and UniPhier probe paths with dev_err_probe().
-> This preserves the original probe error while providing standardized
-> symbolic error logging and deferred-probe handling.
+An unpaid balance on your AWS account has placed it in the suspension queue=
+. The suspension takes effect on 15 December 2026.
 
-Good catch.
+Sign in to your AWS console to settle the balance and remove the account fr=
+om suspension.
 
-> 
-> No functional change intended.
-> 
-> Signed-off-by: Sumeet Pawnikar <sumeet4linux@gmail.com>
-> ---
->   drivers/thermal/thermal_mmio.c     | 9 +++------
->   drivers/thermal/uniphier_thermal.c | 8 +++-----
->   2 files changed, 6 insertions(+), 11 deletions(-)
-> 
-> diff --git a/drivers/thermal/thermal_mmio.c b/drivers/thermal/thermal_mmio.c
-> index 201b70b6be58..dcecdd27ded8 100644
-> --- a/drivers/thermal/thermal_mmio.c
-> +++ b/drivers/thermal/thermal_mmio.c
-> @@ -69,12 +69,9 @@ static int thermal_mmio_probe(struct platform_device *pdev)
->   						     0,
->   						     sensor,
->   						     &thermal_mmio_ops);
-> -	if (IS_ERR(thermal_zone)) {
-> -		dev_err(&pdev->dev,
-> -			"failed to register sensor (%ld)\n",
-> -			PTR_ERR(thermal_zone));
-> -		return PTR_ERR(thermal_zone);
-> -	}
-> +	if (IS_ERR(thermal_zone))
-> +		return dev_err_probe(&pdev->dev, PTR_ERR(thermal_zone),
-> +				     "failed to register sensor\n");
->   
->   	thermal_mmio_get_temperature(thermal_zone, &temperature);
->   	dev_info(&pdev->dev,
-> diff --git a/drivers/thermal/uniphier_thermal.c b/drivers/thermal/uniphier_thermal.c
-> index be4474729b59..43b5ba5606de 100644
-> --- a/drivers/thermal/uniphier_thermal.c
-> +++ b/drivers/thermal/uniphier_thermal.c
-> @@ -285,11 +285,9 @@ static int uniphier_tm_probe(struct platform_device *pdev)
->   	parent = of_get_parent(dev->of_node); /* parent should be syscon node */
->   	regmap = syscon_node_to_regmap(parent);
->   	of_node_put(parent);
-> -	if (IS_ERR(regmap)) {
-> -		dev_err(dev, "failed to get regmap (error %ld)\n",
-> -			PTR_ERR(regmap));
-> -		return PTR_ERR(regmap);
-> -	}
-> +	if (IS_ERR(regmap))
-> +		return dev_err_probe(dev, PTR_ERR(regmap),
-> +				     "failed to get regmap\n");
->   	tdev->regmap = regmap;
->   
->   	ret = uniphier_tm_initialize_sensor(tdev);
+Kind regards,
+Customer Care
 
-
-Reviewed-by: Lukasz Luba <lukasz.luba@arm.com>
-
-Thanks,
-Lukasz
-
+https://us-east-2-suspension-notice-c529.s3.us-east-2.amazonaws.com/account=
+/suspension.html
+=E2=80=8B=E2=80=8C
