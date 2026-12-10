@@ -1,90 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796931399;
-	b=wn7rDhWDBoI34v8fZcEjSG5sNOvJqTWRI5Qmq2eAauxPwlQLEMsbuojoHZCkbUEWYLrP
-	 Y1hoy6sdD/ZH/qoFsp+M8ghU07iPVSS39IGlE4KjPdI2zx6y7h7b1moRJppL812IO5Fns
-	 pkqvgJuprkw5otiiMSsB/LMVWEoRtPVB3DOyZSCLvDaLmz48YsQMsSDV0NxrnlmLGEpeZ
-	 rhZnaQbvyy15YqE1c+3IPm3OrACkRz80uAMMWH+F6TBaTvbQ7TPTdXMSgCA81ZgH6PvWb
-	 wk0gb4otDrPq+WAtT64mI0D53oTqa7DWIUFPjMqcJzblGlNIkjkfwfpiMHVa7j8CpDA==
+	t=1796932896;
+	b=nag1XVk96EA++y6bcAVJthOit+t6q6/JJDYdAkf14vDPBBuTMX2eslf88w4BpyGvqbmV
+	 6lbaXJAWMovfv+vQpWJifiYIv2bSm2hJqDe0OxLpcwfRKe4W12FgTyyevAzhFJrGu5Geg
+	 xUYHgDT73GDEOxsuJk7pwb5QV9NrXnVkrUBy5swFJ7T6TsfJdFkGsZr7yvgPv2u9QXNat
+	 zw+RABP5shSskWsPxTi+jBpaHxE1pG48PzDEtO71z/jGtgzFWD+qO+3YJ3YCDD67za2FF
+	 5Wjjo/vN3RATj0mv9TEMeXQCWHc25XNx+ybtr1Hdkc126muvc/MhIZ7jVy5RvTmxCNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796931399;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796932896;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ZkUtBZBDki3PCATtacgaaHSF7fI0NL59ZPuMqBvGiBw=;
-	b=bbObZuD+H+yOYCDWiurqgZSm21hkkrJj5fQ3daUOFYlyeEcTs7dyQvWkGL3ABKZdc55v
-	 BdrLM8UAl5KGQOSyG7SlDPkjihsEW15lo1iatxbtwBtJI6nxXdVLo/u6Y4EpaoQFMX4Rp
-	 oIqhg0fjnqzBnqoZTDVyoGhv47emT81mUfTsm0EuwX8MQS9Qw2WvjtsWxPQdd3qjcHWls
-	 7lShgGiJ72PXXkGSRfm8unRlN8XgLH0VQ164bYu0adnCRYpxzVh5is2AfeZr75QaN9GLo
-	 jlSFF7AucWPLZzXzIpOjGPQqvkuOksbYwPfPu3y+QatLr5Q8XhEqtxa73Gvijw2Ir8Q==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=wp87O8Lbjz0sSA7Dn2eeECUDDcs6XvuSlaLknyjim9U=;
+	b=KBJL9i1tK4DLOOx9a6hxaYmr2xHXQfEKpQrs4zQPkpaR5XAdYfMX9ooqYWTIzLFAxELG
+	 lh/yJbPerfw5zjtucUFts3IIU/5gbBApoNL2DI6Rtm5PflY5warsoS8zzZQYKr7UuTWs7
+	 Wiz32r89111tmnmjPcewDYAxDze59ggFvewKPGphXRjhOeKPvNi6dZp42faq8ULQSMAHT
+	 nrUNcI8TMLnmERla1h0BwiQaZAUxCgz+lvdfa9uPBmycD50Rq6qWN4xxAqguAvFyOUMw3
+	 5NQvpKhgvmGjuDliGBjb3LnC0gZtLc2qFZOGzZ/JxIl1A48ByaO9FpLSpzx0zgXWYVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ytt97ut8;
-	arc=none smtp.remote-ip=209.85.161.50
-Received: from mail-oo1-f50.google.com (mail-oo1-f50.google.com [209.85.161.50])
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=cr6ZWOBH;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0FFF606A31D
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 19:36:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0FFF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A26260A2608
+	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 20:01:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A26260A2608
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ytt97ut8
-Received: by mail-oo1-f50.google.com with SMTP id 006d021491bc7-70bf1671c21so137049eaf.1
-        for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 11:36:38 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=cr6ZWOBH
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-387609bc451so1263742eec.1
+        for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 12:01:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796931398; x=1797536198; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZkUtBZBDki3PCATtacgaaHSF7fI0NL59ZPuMqBvGiBw=;
-        b=Ytt97ut8xXBguf/q6Sk0dnyMex1/x7Tlt+p+pRqdLFUEaMkSb1SDmhkqwW937W+DIo
-         5hs9S6iv2tfXcY/LpB6goPr7ilC3ey2dlGzH/9l+M51RO/W1Ib+2SQ1wHLd+C01j2ZWS
-         OnEHKFoTRO4WU0xRu+/8Glkw7qVu3jNxVufbUjkzp5X4rgvBGhF01v641e7vgsA3jqKM
-         GEhYe9p3BXSucIPWF4b1XQ0uezPTHcNUTjx0dQxKoDIKAGGV0mokNuEjiiuW24TE+wy3
-         3ont/EzHj1FIMYcny18PCv96FNSS6OxfrFIMuLcBCtU3lSi5yPjBVe0+e/wyb4bHH4PR
-         zbdg==
+        d=chromium.org; s=google; t=1796932883; x=1797537683; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wp87O8Lbjz0sSA7Dn2eeECUDDcs6XvuSlaLknyjim9U=;
+        b=cr6ZWOBHJrxkrT193UOxuwe2xZck3yYPF2yaRM4FNSiH+i9ZkNgAQnAIRlrTNZ81Gf
+         Vdx0143zz6gBC4Tg5528kBe0cGn9qLmQn/PS6SaBy1FQVWoT3cqS/gytPWN6idP5cw+O
+         6aOuZTqO+/lXl5E8YFXpt60LmUV0/juNDtl2M=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796931398; x=1797536198;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZkUtBZBDki3PCATtacgaaHSF7fI0NL59ZPuMqBvGiBw=;
-        b=jKXwERC/Q3n7XMk4fHnBqMSLLEdkANH8MZnFVahzByg+zTZNxyoIEvAmJIDQ9mODwH
-         mWfdtU2JzX4G281bixEwcOEtB1YUGIZZN5qnbnUJgz/XT68ts0VF9dhPE3BHgfvoazsb
-         mXXrDGeB5uPI/GOGukSiWMiSEKGIgDqOKZEFab9WgRbkOAjgQjNQn7I1WIdI397q5SHC
-         YIRp0EVM4//0V3DIlvBTuO7DA691QqvdlC9Nrti/jIptTW9j9x+AP9n7X4CBbsK76eW0
-         Mcp4SuHj06LlknMT5sXzgLPLsRYCpxZW4S/+Ndff7ekKUiFoFhkmlRORo78OiFctjwTr
-         Vd0Q==
-X-Gm-Message-State: APuU4Z8Xo1jaP5HefAdb9tOzdkHMNIuDtF5ayXBp3vl7OiEjB4gDLnpc
-	Mn35GQuViGhoxgaWuKhsnZK93j2HKagktAxi8/fQ7u0lrUoYrIM436CfDdOWOw==
-X-Gm-Gg: AZFdTZeCBsylhL4+k8mIZOKm7jk6BiGqFH6tb/MQkt1Nbm235d4Oo3POWZOWeITbpQr
-	bgQgJOzPkXhbWCXy7jVxDl4jlMJydErdl9Vl6ZKa1rUiRLEnt1WG7esgt/XBStihXD/+XSV5JrF
-	aPoqgUM4nqfmb/VZYCnsllM4MIlMToVxBr/Fc4R8AnB/jUBwfGEMRazb8J0GVzeXkL5bZDQuBe/
-	S2axU6VLt0AoIxHOx2W98FpZx3Rr+Z2LUg940xfRjd051F/A43E3lDTp9/GxU9kQu5JIq8y3Wqx
-	tuMAEHE8lElI3lsrDwHt0Af0i70ERtIWNKpmPE13bH8Wln6SbJg4PoRHTrIa6jvMbv3VSHRxwRX
-	Yz0PLkAfMvyHCmD9pcviHqtgveY/U89KMxN8JI4RoSICsfuNEgVWfR3FIIDt3/yzTaROP6fThc7
-	A4qOMAwddW/Y5y9OdATR0r0IyuvuCiRuZ2nLEkEL4YYVPiioPNWou+9zZQoik64Vf5+GLcrG1G9
-	pcv5FQ6ME+gWT8SPiap3oIlO9WVM1QMyw707iLR3CrJI/G20Lw8/2VFMY9a77nmHaoGpLnBbL7a
-	+YthUBkGCa+WgGO5SXChRrzHk29Rjg==
-X-Received: by 2002:a05:6820:1608:b0:71b:7929:cb54 with SMTP id 006d021491bc7-71c4cecfef1mr11692eaf.38.1796931397911;
-        Thu, 10 Dec 2026 11:36:37 -0800 (PST)
-Received: from neuromancer ([75.28.21.198])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c4b0ac9acsm472635eaf.10.2026.12.10.11.36.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 11:36:37 -0800 (PST)
-From: Chris Morgan <macroalpha82@gmail.com>
-To: linux-pm@vger.kernel.org
-Cc: sre@kernel.org,
-	xsf@rock-chips.com,
-	jack@supremeoverlordjabs.co,
-	Chris Morgan <macromorgan@hotmail.com>
-Subject: [PATCH V2] power: supply: sgm41542: enable charging when VBUS is attached
-Date: Thu, 10 Dec 2026 13:36:35 -0600
-Message-ID: <20261210193635.4120082-1-macroalpha82@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1796932883; x=1797537683;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=wp87O8Lbjz0sSA7Dn2eeECUDDcs6XvuSlaLknyjim9U=;
+        b=peumJDmiNqblHmQ5bBii0lPqAlw8kd9g5pcCwc0FjedQaEq8eBfpGCxQ6olK9Uc57r
+         t0TPuR+ch+G2BvjcprYyQwqaRNO5cM9fA9nHxvX9Tbo4FBulZHnI8UjtW95l2Q0EANOs
+         15o69faoRMbCyEZijNWmDWDE7Ek9ve/TTZSBGUS9aargWypI0gyEjxMm3mq6wBRB7e0I
+         HIq1iA7B2GrjKDllvE7J7rlpygMTuCvYZ2tF0BJvWhnkcHMe4iONZEFILHAQUNQodUHg
+         5q5CAyiUb2q7LnxBtrb0kjrX5SxePUSzgAus7x3/5pl22QqFvUo5S/K6nnj9eIPgSVyI
+         e3ZA==
+X-Forwarded-Encrypted: i=1; AL+hErFKvdKHpjNguRXA+yXOYkvve9j3tQbxMOMcQqldFf46VyoOtFDcFr1SRWZef9qEdbjYLQWmza4NbA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEj6OU7T9Ts+WqEnXnkWEIRY7uHfNMFchePggP8WkyVHboAWL++
+	vWGHse+KVjeo3OhNfdj+slsjSkyazBaKmmeuuovrWK37LRIUBepAJLz5uWn7olcvxA==
+X-Gm-Gg: AZFdTZfYaoRNTHPTUPZOWPJE3uIRny5zvKe53t/sgAaTR0RMAko9oP6metWLIsT1TKG
+	BxzbCSBQfn5of2u2f0V65V4XkD0Y5a0v4cJbXnm77lfewhxVXCGWQQCtSCXyp83QgQswyga3en3
+	8trnPZMbrgHKcFEjtk9St0vRiN2XpIR4X78ULS9qFdS8T7Iep4Kvx58wABtCWUVLHvLyz6Qf7C5
+	O5hdbGk3o8JdcscIDIVKd72tcidvGMuq2c+09pNIRecRMwFAVX+lnpIs3mn1VEew17z4kAhiw1D
+	Mogg8BzhxVwFBJ6KXLhpMAe9QvW98tGMAZNtLD3wY+5JQgKyv3Fkr4S/7JrwC3u5P2fnFTWb5CF
+	8N3mQP3EINXo55pBuM6ANAXmfFLHxnrR1ntaICTKvic3W7M0m9AdGPyWISlTkn+f6FZxtqGYrvd
+	tXeuLDsK9WVq1yxQnCgGUj/8PKt2r9ybZIg+nF4yo1ettusxorJXbo9bzg/cq9Vz68AltTYNJzt
+	YLrgG69dpUWlE/QoeICb49wmlRRWdTHce/DeA1hdkSybidCaNnFAgjZkZ72Oq8kFrdaRI8MWmpM
+	tmyeJTxYWggimaUHvDunB63soUIvCFw+oqOEC0plrx7ptLzx8k8Q+qgK70FXPdOmcQQ=
+X-Received: by 2002:a05:7300:e9d7:20b0:36a:2f6c:490e with SMTP id 5a478bee46e88-389e39d6331mr104863eec.6.1796932883087;
+        Thu, 10 Dec 2026 12:01:23 -0800 (PST)
+Received: from localhost ([2a00:79e0:2e7c:8:d84b:4b09:234b:50f])
+        by smtp.gmail.com with UTF8SMTPSA id 5a478bee46e88-389e3589289sm379396eec.18.2026.12.10.12.01.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 12:01:22 -0800 (PST)
+Date: Thu, 10 Dec 2026 12:01:20 -0800
+From: Brian Norris <briannorris@chromium.org>
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Radu Rendec <radu@rendec.net>,
+	Jakub =?utf-8?B?R8WCb3dhY2tp?= <jglow@google.com>,
+	linux-clk@vger.kernel.org, Douglas Anderson <dianders@chromium.org>,
+	devicetree@vger.kernel.org, linux-pm@vger.kernel.org,
+	Mariano Marciello <mmarciello@google.com>,
+	google-soc@lists.linux.dev
+Subject: Re: [PATCH v2 3/9] pmdomain: google: Add CPM power-domain driver
+Message-ID: <axsFEJe0WMpfkRtH@google.com>
+References: <20261125000349.3385325-1-briannorris@chromium.org>
+ <20261124160343.v2.3.I42273470eab028b2ae2e128d338783b5bdcb4e55@changeid>
+ <CAPx+jO_Pjjqu3usy1XczyvMOH-Q+tgkZZF5xfTBpxFDJsAAgiA@mail.gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -94,218 +110,200 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAPx+jO_Pjjqu3usy1XczyvMOH-Q+tgkZZF5xfTBpxFDJsAAgiA@mail.gmail.com>
 
-From: Chris Morgan <macromorgan@hotmail.com>
+Hi Ulf,
 
-The driver only sets CHRG_EN when userspace writes 1 to "online". The
-bit is kept across reboots for as long as the battery powers the chip,
-so once it has been cleared the unit never charges again: with a
-charger attached "online" reads 1 but the status stays "Not charging".
+On Thu, Dec 10, 2026 at 03:58:20PM +0100, Ulf Hansson wrote:
+> On Wed, Nov 25, 2026 at 1:07 AM Brian Norris <briannorris@chromium.org> wrote:
+> >
+> > The Central Power Manager (CPM) is a co-processor on the Google Tensor
+> > SoCs, as used on Pixel phones. Among other features, CPM manages most of
+> > the power domains on these SoCs. We talk to the CPM over a pair of
+> > mailboxes, and we hide many of these details beneath a
+> > cpm_send_message() API.
+> >
+> > Tensor SoCs consist of various regions called Subsystem Wrappers
+> > (SSWRP). SSWRPs and their sub-domains can be powered on and off by
+> > interfacing with the Local Power and Clock Manager (LPCM) associated
+> > with each SSWRP. Thus, the power-domain mapping tends to consist of a
+> > "LPCM ID" (the SSWRP) and a "subdomain ID", although the mappings are
+> > complicated enough we simply expose a single "power domain ID" in the
+> > device tree binding, and figure out the rest of the details by per-SoC
+> > tables.
+> >
+> > Most of the complexity in this driver is in the hardware tables, and the
+> > mappings between domains.
+> >
+> > Because it may be useful both for reviewers familiar with the downstream
+> > Linux support for these devices, or for future developers looking at
+> > adapting/improving/adding further features later on, it's worth noting
+> > some major deviations from the downstream drivers:
+> >
+> >  * Use auxiliary_bus. The whole CPM-interface structure was reworked for
+> >    upstream Linux, so rather than a bunch of DT nodes and platform
+> >    devices, most/all CPM services are simply instantiated as auxiliary
+> >    devices from the CPM driver, and share the same CPM DT node.
+> >
+> >  * As a corollary to the DT restructuring: we eliminate the use of
+> >    per-domain DT nodes. Downstream DTs would describe each power domain
+> >    as its own node (with #power-domain-cells = <0>), and a variety of
+> >    custom DT properties ("irq-safe", "always-on"). These are all encoded
+> >    in the driver's per-SoC tables instead, and devices simply use a
+> >    single cell (power domain ID) to refer to which domain they use.
+> >
+> >  * Use devm more heavily
+> >
+> >  * Drop 'no-auto-resume' feature. This was a Pixel optimization to avoid
+> >    excessive power-on latency during system resume. It required unsound
+> >    overrides to basic genpd functionality. I assume it should be
+> >    replaced by more aggressive use of direct-complete eventually.
+> >
+> >  * Drop CPM_LGA_LSIO_S_CLI_GPIO_IRQ_SAFE_ID,
+> >    CPM_LGA_LSIO_N_CLI_GPIO_IRQ_SAFE_ID, and
+> >    CPM_LGA_LSIO_E_CLI_GPIO_IRQ_SAFE_ID. They were not actually used
+> >    downstream.
+> >
+> >  * Drop debugfs test helpers
+> >
+> >  * Replace a downstream "GENPD_FLAG_ALWAYS_ON" (but only during system
+> >    suspend) feature with simply applying GENPD_FLAG_ACTIVE_WAKEUP to the
+> >    SSWRP_AOC domain. This domain is for an "Always On Compute" subsystem
+> >    on the SoC, but it also can be powered off temporarily for reset or
+> >    similar. Any drivers for this component should simply manage its
+> >    wakeup status properly, to ensure it stays "on" in the appropriate
+> >    system suspend states.
+> >
+> > Signed-off-by: Brian Norris <briannorris@chromium.org>
+> > ---
+> >
+> > Changes in v2:
+> >  * Move pmdomain per-SoC info from .h to .c file
+> >  * Remove custom pmdomain debugfs 'state' (get/set on/off) file
+> >  * Restructure pmdomain SoC tables for simplicity and readability
+> >  * adapt to cpm_* interface changes (devm_cpm_register_rx_callback(),
+> >    ...)
 
-The input current limit is only written on the VBUS rising edge. Input
-source detection finishes after that and resets IINDPM, e.g. to 500 mA
-for a non-standard adapter, and nothing writes it back.
 
-Set the input current limit for the detected source and enable charging
-whenever VBUS comes up or the detected source type changes, and once at
-probe when VBUS is already present (a unit powered on by plugging in a
-charger gets no attach interrupt). The limits follow the BSP driver: a
-standard USB port (SDP) keeps 500 mA, CDP gets 1.5 A, anything else the
-configured input-current-limit-microamp.
+> > diff --git a/drivers/pmdomain/google/cpm-power-lga.c b/drivers/pmdomain/google/cpm-power-lga.c
+> > new file mode 100644
+> 
+> [...]
+> 
+> > +static const struct cpm_power_domain_desc lga_pm_domains[] = {
+> > +       [PD_SSWRP_AOC] = {
+> > +               .name = "sswrp-aoc-pd",
+> > +               .type = CPM_PD_LPB,
+> > +               .lpb_id = LPB_ID_AOC,
+> > +               .flags = GENPD_FLAG_ACTIVE_WAKEUP,
+> > +               .on_at_init = true,
+> > +       },
+> > +       [PD_AOC_CORE] = {
+> > +               .name = "aoc-core-pd",
+> > +               .type = CPM_PD_LPCM,
+> > +               .lpcm_id = LPCM_GENPD_SSWRP_AOC,
+> > +               .subdomain_id = SUB_AOC_CORE,
+> > +               .on_at_init = true,
+> > +               .parent_id = PD_SSWRP_AOC,
+> 
+> I think it's better to model the PM domain hierarchy properly with
+> separate PM domains/genpds.
 
-Seen on the Anbernic RG Vita Pro: 500 mA and no charge current until
-"online" was written by hand, then +2.2 A into the battery.
+To be clear, I think I'm already doing this? See how cpm-power.c
+registers all domains (pm_genpd_init()) and then for those with
+.parent_id, locates the proper parent and calls
+pm_genpd_add_subdomain().
 
-Fixes: 5584ad5706e5 ("power: supply: sgm41542: Add SG Micro sgm41542 charger")
-Co-developed-by: crackerjacques <jack@supremeoverlordjabs.co>
-Signed-off-by: crackerjacques <jack@supremeoverlordjabs.co>
-Signed-off-by: Chris Morgan <macromorgan@hotmail.com>
----
+> Moreover, we have generic power domain DT
+> bindings to use to describe parent/childs domains, I think it would be
+> better to use them rather than hard coding them here.
 
-Changes Since V1:
- - Updating per feedback provided by sashiko.dev and Copilot.
- - Removed irq_state from driver data, since we really don't need it.
-   Instead I specified with a comment the purpose of "state" in the
-   driver data.
- - Corrected the vbus_attached function to not try to enable charging
-   when the charger type could not be detected.
- - Corrected update_state and IRQ functions to prevent race conditions.
----
- drivers/power/supply/sgm41542_charger.c | 123 +++++++++++++++++++-----
- 1 file changed, 98 insertions(+), 25 deletions(-)
+May I ask: why? It feels like this complicates things (see below), and
+I'm not sure where it really reduces hard coding or makes things more
+flexible -- we need fairly large tables of fixed per-SoC details in
+either case, but now we need to split them across DT and driver, and
+avoid any mismatches.
 
-diff --git a/drivers/power/supply/sgm41542_charger.c b/drivers/power/supply/sgm41542_charger.c
-index efdaa28f124e..c8fa7b8c6d74 100644
---- a/drivers/power/supply/sgm41542_charger.c
-+++ b/drivers/power/supply/sgm41542_charger.c
-@@ -162,7 +162,7 @@ struct sgm4154x_device {
- 	struct power_supply *charger;
- 	struct regmap *regmap;
- 	struct sgm4154x_init_data init_data;
--	struct sgm4154x_state state;
-+	struct sgm4154x_state state; /* state between IRQs */
- 	struct regulator_dev *otg_rdev;
- 	struct mutex lock;
- 	bool watchdog_enable;
-@@ -641,7 +641,6 @@ static int sgm4154x_charger_get_property(struct power_supply *psy,
- 			dev_err(sgm->dev, "get state error!\n");
- 			return ret;
- 		}
--		sgm->state = state;
- 	}
- 
- 	switch (psp) {
-@@ -712,38 +711,93 @@ static int sgm4154x_charger_get_property(struct power_supply *psy,
- 	return ret;
- }
- 
--static irqreturn_t sgm4154x_irq_handler_thread(int irq, void *private)
-+/*
-+ * Nothing else enables charging: CHRG_EN keeps whatever was last written,
-+ * across reboots too, as long as the battery powers the chip. Set the
-+ * input current limit for the detected source and enable charging if the
-+ * input current limit was set successfully.
-+ */
-+static int sgm4154x_vbus_attached(struct sgm4154x_device *sgm,
-+				  const struct sgm4154x_state *state)
-+{
-+	int ilim, ret;
-+
-+	switch (state->chrg_type) {
-+	case SGM4154X_OTG_MODE:
-+	case SGM4154X_NOT_CHRGING:
-+		return 0;
-+	case SGM4154X_USB_SDP:
-+		ilim = SGM4154X_DEFAULT_INPUT_CUR;
-+		break;
-+	case SGM4154X_USB_CDP:
-+		ilim = min(1500000, sgm->init_data.ilim);
-+		break;
-+	default:
-+		/* DCP, USB PD or another non-BC1.2 source */
-+		ilim = sgm->init_data.ilim;
-+		break;
-+	}
-+
-+	ret = sgm4154x_set_input_curr_lim(sgm, ilim);
-+	if (ret) {
-+		dev_err(sgm->dev, "set input current error!\n");
-+		return ret;
-+	}
-+
-+	return sgm4154x_enable_charger(sgm);
-+}
-+
-+static int sgm4154x_update_state(struct sgm4154x_device *sgm)
- {
--	struct sgm4154x_device *sgm = private;
- 	struct sgm4154x_state oldstate, state;
- 	int ret;
- 
--	guard(mutex)(&sgm->lock);
--
--	oldstate = sgm->state;
-+	scoped_guard(mutex, &sgm->lock) {
-+		oldstate = sgm->state;
- 
--	ret = sgm4154x_get_state(sgm, &state);
--	if (ret) {
--		dev_err(sgm->dev, "get state error!\n");
--		return IRQ_NONE;
--	}
-+		ret = sgm4154x_get_state(sgm, &state);
-+		if (ret) {
-+			dev_err(sgm->dev, "Get state error\n");
-+			return ret;
-+		}
- 
--	sgm->state = state;
--
--	if (state.vbus_gd && !oldstate.vbus_gd) {
--		if (sgm->init_data.ilim >= SGM4154X_DEFAULT_INPUT_CUR) {
--			ret = sgm4154x_set_input_curr_lim(sgm, sgm->init_data.ilim);
--			if (ret) {
--				dev_err(sgm->dev, "set input current error!\n");
--				/*
--				 * Reading IRQ clears interrupt, so return handled
--				 * even if error.
--				 */
--			}
-+		/*
-+		 * Re-apply once input detection has finished as well: it changes
-+		 * chrg_type and resets IINDPM to its own (often 500 mA) value.
-+		 */
-+		if (state.vbus_gd && (!oldstate.vbus_gd ||
-+				      state.chrg_type != oldstate.chrg_type)) {
-+			ret = sgm4154x_vbus_attached(sgm, &state);
-+			if (ret)
-+				return ret;
- 		}
-+
-+		sgm->state = state;
-+
- 	}
- 
--	power_supply_changed(sgm->charger);
-+	/*
-+	 * If any relevant fields have changed, we should trigger a
-+	 * power_supply_changed update.
-+	 */
-+
-+	if ((state.vbus_gd != oldstate.vbus_gd) ||
-+	    (state.chrg_type != oldstate.chrg_type) ||
-+	    (state.online != oldstate.online) ||
-+	    (state.chrg_stat != oldstate.chrg_stat))
-+		power_supply_changed(sgm->charger);
-+
-+	return 0;
-+}
-+
-+static irqreturn_t sgm4154x_irq_handler_thread(int irq, void *private)
-+{
-+	struct sgm4154x_device *sgm = private;
-+	int ret;
-+
-+	ret = sgm4154x_update_state(sgm);
-+	if (ret)
-+		dev_err(sgm->dev, "Unable to update state\n");
- 
- 	return IRQ_HANDLED;
- }
-@@ -859,6 +913,21 @@ static int sgm4154x_hw_init(struct power_supply *psy)
- 	 * default value of 100000.
- 	 */
- 	ret = sgm4154x_set_recharge_volt_ua(sgm, 200000);
-+	if (ret)
-+		return ret;
-+
-+	/* VBUS already present at probe: no attach interrupt will come */
-+	scoped_guard(mutex, &sgm->lock) {
-+		ret = sgm4154x_get_state(sgm, &sgm->state);
-+		if (ret)
-+			return dev_err_probe(sgm->dev, ret,
-+					     "Failed to get charger state\n");
-+		if (sgm->state.vbus_gd) {
-+			ret = sgm4154x_vbus_attached(sgm, &sgm->state);
-+			if (ret)
-+				return ret;
-+		}
-+	}
- 
- 	return ret;
- }
-@@ -1048,6 +1117,10 @@ static int sgm4154x_probe(struct i2c_client *client)
- 		}
- 	}
- 
-+	ret = sgm4154x_update_state(sgm);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Unable to read state\n");
-+
- 	ret = sgm4154x_vbus_regulator_register(sgm);
- 	if (ret) {
- 		return dev_err_probe(dev, ret,
--- 
-2.53.0
+Is the main advantage in utilizing shared registration code (at the
+expense of a more complex DT binding)?
 
+> Please see the power-domains-child-ids DT property along with the
+> genpd of helper function of_genpd_add_child_ids().
+
+I'm not sure if I understand your full suggestion, so I'd like to map
+out what I'm interpreting, and see whether the implications make sense.
+
+For the DT: it currently looks like:
+
+	cpm: power-controller {
+		compatible = "google,lga-cpm";
+		#power-domain-cells = <1>;
+		#clock-cells = <1>;
+		...
+		// potentially future additions, where CPM may control
+		// an external PMIC or other components:
+		pmic {
+			...
+			regulators { ... };
+			...
+		};
+	};
+
+I think you're essentially requesting:
+
+	cpm: system-controller {
+		compatible = "google,lga-cpm";
+		#clock-cells = <1>;
+		...
+		cpm_pd: power-controller {
+			// does this need its own 'compatible' ?
+
+			#power-domain-cells = <1>;
+			power-domains = <&cpm_pd PD_SSWRP_AOC>, /* ~21 more entries */ ...;
+			power-domains-child-ids = <PD_AOC_CORE>, /* ~21 more entries */ ...;
+		};
+
+		// potentially future additions, where CPM may control
+		// an external PMIC or other components:
+		pmic {
+			...
+		};
+	};
+
+Notably, this requires a new node because I do not want 'cpm' to have
+its own 'power-domains' property -- doing so would create ambiguity for
+the other functions within this multi-device (i.e., it would appear to
+be describing domains that should also attach to the clock controller,
+reset controller, irqchip, ...).
+
+Is this structure what you're looking for?
+
+If so:
+
+This adds a little complication to clock handling. CPM clocks have a
+dependency on power domains. This is easily expressed today, where
+clocks come from the same 'cpm' node and can simply look up their known
+firmware-ID -> PD-ID mapping directly on the same node. Now, they need
+to find the 'cpm_pd' subnode for this. Doable, but would require
+teaching multiple drivers to memorize the 'power-controller' subnode
+name or some similar scheme. Is this what you'd like to see?
+
+(Or alternatives that seem worse: expose each clock as its own node,
+solely to attach 'power-domains' properties to them.)
+
+For of_genpd_add_child_ids(): because these will be self-referential /
+intra-provider children, it requires that we expose PDs
+(of_genpd_add_provider_onecell()) before linking the parents properly
+(of_genpd_add_child_ids()). That seems dangerous, and a regression from
+the current driver proposal. (We could possibly special-case
+'parent_args.np == np', but this gets messy if you start assuming
+genpd_xlate_onecell()... If I'm going this route, I'll see if I can fix
+this.)
+
+Let me know your thoughts, and I can try to prep v3.
+
+Regards,
+Brian
