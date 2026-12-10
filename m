@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903948;
-	b=tyFosumaa5mxO0oel3ipAE0ctInS+exUu7kiCwsTWyQWwsxWS3QrVFbOyDFickZ5R88b
-	 JZ8LiB0Zh5J0JzCQP7dP34DC8w/9Hg3CH9uZ9UDkJqWI4red1vL9t2lrER70xqe5L6SYR
-	 2at8rjptsQUfxPR9Hj8/ez2VdluCpUFfyCVaYVBibgCLseFXxHgbvsUpUzmNPNs6m8+9m
-	 zKhqUDckHjWnS4sT1bAWktiH6iKKvtlkGbIpXIur1yGFG9Y5ClETmgTcSbzSLWhS/88ib
-	 xRl+e9wKIICWTctMQ574GtpPiaQx+Kd0psmCKSwWTNgXWaZNWToNairVQpgyIqx9UGA==
+	t=1796903949;
+	b=SkgGB+zgByHlQg4e2SjOWqzsq9O5pWvJmx+ADji6k8S5L9IcoWU8dx4T0q17TYrxPZsD
+	 ckrvXHJ/fYQvqRHZEojRavNR0cZz9ANI3D12Hry7MQokSz/a9BKmsjwdTH8M6/MhP/+xS
+	 JfMYy+L87yGbtSTSVuKC7uYMlGHGjf+jRo87o4dMx3P9h1IfpLHe0mff4bezzJSA33kwP
+	 Uu7VndehfUiPSTN5LKyx+0UfK4cASWGjyE7qrJD3llw0scr49I+GK9jCqEvZxAqgmcqjy
+	 L0diWnN+TiBVx1+VKNazoytCHF/A9sw8b6G/Bka3DX1zSNABrB8y29rphuh2Sw5/3wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903948;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903949;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=6xXBPzuf46o7AHQmpwOMCSb8RV8s5UE8sp97YKkKm9s=;
-	b=cU/YAmV1s/87VIhDu5JPjYo7jdCKa5/H9fUfaxibwKeGYXZlkg4Yz71xLAhRvADpBT+V
-	 RZipj3VHciTUfmKqu1RZjjVGovfs7uwoabWnWKAf1ibfcMOrGL8GE5sxp8D0yPzmGS7PF
-	 s9Jvn8b9eaosScwGVtN/petXgjEilAzuRj3ykWEAaVTM0hSN4odCaY4rWO6hdCJl3qfTd
-	 R9yQOl5dzKIwqLWHjP4A36YzmJoXB/q0QlhhNMw1O7YuUV01N+u/KOZGCElHpSD3DbTf2
-	 cvlDkYVevxBknrqriosNIIgQk89q4zqX1KTCwBvwl8w7BYBy+sYhXpu+PDGyXv11q+A==
+	bh=1mk+B3Gbx7ftwJ36+vlkbb4fTpwb+a7uUPFhF0nyMv0=;
+	b=N6SFRhqXCUOW2FQzqZbfS6XkQHRMCVreeLEQ+H4SlK/5bcLIz8T91niZy4uHse6J2AcR
+	 S8tx085NHTBQwoezkpgj1eJ8MKkCR96WBzrfmSsk9Xgp2oqSPePWeQfIriCoyTKQXQlfs
+	 gp5iy4gBVtK6dutsb1u5JSc0W6cJQS/pyfslh7DwQ02Jemjx14fhpoNxizhygdQ1KzO1t
+	 g2Qpxt7lGBN4SHNpCHWQUA8S5s1I2aVHktRGdjcGGZ5IiVhl0qvNN+0sEnuDMB4OolPBM
+	 ewGdrfNGcQiJsc9AdJaP7SkqhTQA9GUHCNSJ2vkuYejB52WBfiIz4yL5KvQPYwSHb6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=J3ORg9ZS;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=HPX7G+5j;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=wnkv42Nx;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=n85IABEx;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90A3A606A327
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 11:59:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90A3A606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30FCD606A330
+	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 11:59:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30FCD606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=J3ORg9ZS;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=HPX7G+5j
-Date: Thu, 10 Dec 2026 11:59:04 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=wnkv42Nx;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=n85IABEx
+Date: Thu, 10 Dec 2026 11:59:06 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796903946;
+	s=2020; t=1796903947;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=6xXBPzuf46o7AHQmpwOMCSb8RV8s5UE8sp97YKkKm9s=;
-	b=J3ORg9ZSGw3aJoBlyJRU/qPkpKFdtupOO3ZAPSOOfgm7RqJfKTex+KqRb5zxJv1LKbkIjh
-	iKAfPEdz3qCmycuKLfmTLFzpCypur8Yu/BzM7EXR1n97YIpAFG1/yD5r8kt70M5Wfr1Rn4
-	UuPwVr6yG5b7qf2HYHnDqY1U98JXerbf2+t4dbyMTHTrVWGw6qrturVlMaETBPnNBtegvv
-	ocfO1IcjJ4ik3+TC/HloP5HNhX4C/iBOMEJpnkFOemOC00ojRCFueQmUVxenn0Lxun9x0P
-	o6hRO/fXL+gYb6HH9SXs8xm0WdUeazQ32BpV2zUhpWNhjeaRY5NB/tbh8m8T2Q==
+	bh=1mk+B3Gbx7ftwJ36+vlkbb4fTpwb+a7uUPFhF0nyMv0=;
+	b=wnkv42Nxi9d1fnzf4F+AZaDy97mYkUj5f3LtBAF5zSeVF6d63Kf3FKMxrYrp01X3Zhoh7W
+	tN2ZvPOsFgdrOvM78+MU+h7WFf4+Y1HTjvcWD7STOrg90V98ZjVvb36X5SWumN7YALKCYX
+	HJPOhwtblYrN9K1Bmi7pwodp7scMoSuFfvRxL28ByoDXp30VzKGpEUy1T1JZe0/KuSTgP6
+	TXTeA/yKH2Q68ST3flTOEOdn6DIk/DGiEHs3dhPNozOgVc5jFt0aeja9+Mm/1MjC1Vru+a
+	Lip/Jvpvk2ZhOovrai5svShlGVMr5E9awNuFKuy/cmGbj+kIl2OwLMlhW8OtCA==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796903946;
+	s=2020e; t=1796903947;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=6xXBPzuf46o7AHQmpwOMCSb8RV8s5UE8sp97YKkKm9s=;
-	b=HPX7G+5jOv6dNB4hhnCWItvFlvJnoSJN7a6ByZWIjLUi5t2tRlRC4XKheGkRTv7UxGO1GT
-	hJo8dQtW7/S3n1Dg==
+	bh=1mk+B3Gbx7ftwJ36+vlkbb4fTpwb+a7uUPFhF0nyMv0=;
+	b=n85IABExk6fJ1mL4xDuNpDTzi10cwrzN3WagVAqYx4IxahHwob4OV6CNtwJiWHevHkNAnZ
+	DwfLvDuz0NCe8/DQ==
 From: "thermal-bot for Mario Limonciello" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-pm@vger.kernel.org
 To: linux-pm@vger.kernel.org
-Subject: [thermal: thermal/linux-next] cpufreq/amd-pstate: Fix unit mismatch
- in amd_pstate_init_freq()
+Subject: [thermal: thermal/linux-next] cpufreq/amd-pstate: Fix EPP extraction
+ in shmem_get_epp()
 Cc: Sashiko <sashiko-bot@kernel.org>,
  Mario Limonciello <mario.limonciello@amd.com>,
  K Prateek Nayak <kprateek.nayak@amd.com>,
  Mario Limonciello <superm1@kernel.org>, daniel.lezcano@kernel.org
 In-Reply-To: =?utf-8?q?=3C20261117-superm1-linux-fabc6bcb-984e-4ba7-bb57-02c?=
- =?utf-8?q?c3af08fa7-v2-3-2a0048f563c7=40amd=2Ecom=3E?=
+ =?utf-8?q?c3af08fa7-v2-2-2a0048f563c7=40amd=2Ecom=3E?=
 References: =?utf-8?q?=3C20261117-superm1-linux-fabc6bcb-984e-4ba7-bb57-02cc?=
- =?utf-8?q?3af08fa7-v2-3-2a0048f563c7=40amd=2Ecom=3E?=
+ =?utf-8?q?3af08fa7-v2-2-2a0048f563c7=40amd=2Ecom=3E?=
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -82,7 +82,7 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179690394462.2286038.5929046704773201861.tip-bot2@tip-bot2>
+Message-ID: <179690394614.2286038.13121866689767050689.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -93,60 +93,52 @@ Content-Transfer-Encoding: quoted-printable
 The following commit has been merged into the thermal/linux-next branch of th=
 ermal:
 
-Commit-ID:     93126e87a44aa72624af64335e175dbc40a748c2
+Commit-ID:     75671705cd2ba39a28435508c3b358cbea92e30f
 Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.=
-git//93126e87a44aa72624af64335e175dbc40a748c2
+git//75671705cd2ba39a28435508c3b358cbea92e30f
 Author:        Mario Limonciello <mario.limonciello@amd.com>
-AuthorDate:    Tue, 17 Nov 2026 21:27:49 -06:00
+AuthorDate:    Tue, 17 Nov 2026 21:27:48 -06:00
 Committer:     Mario Limonciello <superm1@kernel.org>
 CommitterDate: Mon, 30 Nov 2026 07:55:30 -06:00
 
-cpufreq/amd-pstate: Fix unit mismatch in amd_pstate_init_freq()
+cpufreq/amd-pstate: Fix EPP extraction in shmem_get_epp()
 
-When cpufreq quirks are present, amd_pstate_init_freq() loads
-quirks->lowest_freq in MHz and passes it to freq_to_perf() together with
-nominal_freq, which has already been converted to kHz. The conversion of
-min_freq to kHz only happens after the call.
+On shared-memory CPPC systems, cppc_get_epp_perf() returns the EPP value
+unshifted in bits 7:0. shmem_get_epp() applies
+FIELD_GET(AMD_CPPC_EPP_PERF_MASK, ...), which extracts bits 31:24, so it
+always returns 0.
 
-freq_to_perf() divides the requested frequency by nominal_freq, so the
-off-by-1000 mismatch yields a near-zero value that gets clamped up to 1
-and overwrites perf.lowest_perf. This defeats the purpose of the lowest
-frequency quirk and exposes an invalid minimum to the cpufreq core.
+If firmware initializes the ENERGY_PERF register to a non-zero value,
+amd_pstate_epp_cpu_init() then caches 0 in cpudata->cppc_req_cached. A
+later shmem_set_epp() call with EPP 0 (performance) sees
+epp =3D=3D epp_cached, skips the write, and leaves the hardware at the
+firmware-programmed EPP.
 
-Convert min_freq to kHz before calling freq_to_perf() in the quirk path,
-and do the same for the non-quirk path so both end up in kHz.
+Return the 8-bit register value directly.
 
-Fixes: 009d1c29a451 ("cpufreq/amd-pstate: Move perf values into a union")
+Fixes: 555bbe67a622 ("cpufreq/amd-pstate: Convert all perf values to u8")
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-515ed05d-eed1-45b5-82cd-41b86ca2ee88
+Link: https://sashiko.dev/#/bug/linux-bfeec24a-9e2b-4c78-bad6-a4f5dc0273ab
 Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
 Reviewed-by: K Prateek Nayak <kprateek.nayak@amd.com>
 Tested-by: K Prateek Nayak <kprateek.nayak@amd.com>
 Link: https://patch.msgid.link/20261117-superm1-linux-fabc6bcb-984e-4ba7-bb57=
--02cc3af08fa7-v2-3-2a0048f563c7@amd.com
+-02cc3af08fa7-v2-2-2a0048f563c7@amd.com
 Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
- drivers/cpufreq/amd-pstate.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ drivers/cpufreq/amd-pstate.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/cpufreq/amd-pstate.c b/drivers/cpufreq/amd-pstate.c
-index 6585300..8c0c13c 100644
+index b8f0824..6585300 100644
 --- a/drivers/cpufreq/amd-pstate.c
 +++ b/drivers/cpufreq/amd-pstate.c
-@@ -1056,13 +1056,11 @@ static int amd_pstate_init_freq(struct amd_cpudata *c=
-pudata)
- 	nominal_freq *=3D 1000;
+@@ -278,7 +278,7 @@ static int shmem_get_epp(struct amd_cpudata *cpudata)
+ 		return ret;
+ 	}
 =20
- 	if (quirks && quirks->lowest_freq) {
--		min_freq =3D quirks->lowest_freq;
-+		min_freq =3D quirks->lowest_freq * 1000;
- 		perf.lowest_perf =3D freq_to_perf(perf, nominal_freq, min_freq);
- 		WRITE_ONCE(cpudata->perf, perf);
- 	} else
--		min_freq =3D cppc_perf.lowest_freq;
--
--	min_freq *=3D 1000;
-+		min_freq =3D cppc_perf.lowest_freq * 1000;
+-	return FIELD_GET(AMD_CPPC_EPP_PERF_MASK, epp);
++	return (u8)epp;
+ }
 =20
- 	WRITE_ONCE(cpudata->nominal_freq, nominal_freq);
-=20
+ static int msr_update_perf(struct cpufreq_policy *policy, u8 min_perf,
