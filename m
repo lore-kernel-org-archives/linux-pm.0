@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796882410;
-	b=I21U2FBVFTCjlxKWWM4UpL+tCD4x5FIYvuE6TL2jxcZZVKZ3HbsFKLg6tCILcD8DfunP
-	 VtiQAnYE5XFM6yqDSZS2UPRmLhUpA8wnNJFzFcJg4033nFbeY5Vi5tTdMUJ4SiGsRc6Nv
-	 yhFhnRm3Qv/GibF4BP3ZttuAQMiqlOJ48OUVK/75/t1P+iUk1XxZGWJENhNui2P3S8c/9
-	 yzpygXwtmQP7FqJrIe1AZIRcxTdwaOPTxl55OHFhzwNxYmIWYXJ9Excnhw7NASaYzIbZP
-	 YaFlb9VhB9ZcosQT1IjvN4dyRDlLD2li8cYu/1MlBq3jOikPisoBhvOu39qYZk+3X8w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796882410;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wEfBG4r7Ld57LrkUQqHqMkQKXK0Ho63nkRwKwD7X8Po=;
-	b=hoS114I5PabhvViDryPgRKkTDCsrIADDBrCj0Ey/QIjGTeiG1nTaHic0+xp7fLnv02IX
-	 57AgKHrkwo9nCUA4CNYkSf8ja9uolkRJVHoOIEzgHTJ2DrWUNrz3mXLY3DbWB0bRTgHUC
-	 Pu7hwLtKruXnqtJD0SDGEW8QYjdfokokSSZMk3+0p0THYzSz5oiXTnO7/5wlA6AdMYU1l
-	 +Yadqc1VY8ZNEEZ+tbFDHyY8exqNvd41h6nqn5EiuTfIet1gUc89bXsJtI5gk3lXXKowT
-	 xe5bGAgiY8IiYfJpuvbunD+Qhp2DjRJiOY39d1FMbXUiYV97WLqBpkqp3OqL0aprNGA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAjEF7Pi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43D0B606A330;
-	Thu, 10 Dec 2026 06:00:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAjEF7Pi
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796882409;
-	b=n4L701SmBeehQK3uL3DqtHEubMG4mq0guyRoj4quaLTLXwXi5odoYlD4GGNRa7teoGWn
-	 y5ZE/JeIwu7onV5EIb3UcEA1SJxvAXi2q63fN6RHty53xaBtAk6b2b+Dr8JeMlfF87nVX
-	 djPqynNHW0C7HlZqs/UVSvsHSH0nrVNrS/V/b6QOu4M5WAqovWIh/vVxeW1s0iLGGYgEg
-	 ZLk6bCMfeEYUq5rw0QFBWD9Gjdi904xiMEbm9wZyQ/jwVDVb+pp/3tGxF6ytmKRCcR42g
-	 oM6IY5aJO5bpymhckNw0+olQVsuDnnNZVIT1obUrl2y1lyepKEHvwE1QnEqw9R22JUw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796882409;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wEfBG4r7Ld57LrkUQqHqMkQKXK0Ho63nkRwKwD7X8Po=;
-	b=ft7Z/447PtvDI0dVgd0bZeUC/XARpnXyfWaopU6WcaFGBd4EIFSOu+RotqIqqFmNK2qz
-	 xABPMfgKWAioxfCCCKS3fwf68JBDKVQAH6YO3d2E3YySzuLgoZtqxTwHAwAmOTh+WZ26s
-	 IWOuBWte/7TF/27fl3OIXQnc4h0McAiBhHHAZ3A8+frjV8Kh6ANTuFXVG2O+CAcYH1jrE
-	 gqgOvuOd7aLY8j7gxSQw1ymKMXGJ1y3afSbuta4QTEnHhmM62WjK8PUjM9owDlM2ON/BC
-	 mEmBd5Etfm9Jn5Dh79nb9U9SY95BdXDZFeD/MVxU3VScPodiN5amuXnetKoz90mRkEg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796885343;
+	b=T2Zd/Qik/Igyzt6w6YQYgovuKs757Sm4tRoM9jHyN+kaifCACFha3QFRT552kdMDGHS0
+	 qy7CK8ZgZFVazFCkyvuKgP1acIFQNYXQj1LUuXPn+EQcKaeV4WhNNVxUxjNoUwXEhdIGE
+	 Cig8KATayjz0pgLA/AiSEksiwTX7+vMEQHXhwup+J7ovwaFp7jHmbGXLyMvlFtCHEM1u0
+	 Nz3ESp+caenh26BWtgi94B6fjr6X/NZM+OoVFfNW+csTQ2qWW9IksimZlHlHG1/FRN9aK
+	 PYzMs4nCyRSmxgi6yh/Y03XtLO6O6WgQtvej8cG/fO41Go6LL7PAl/MYmAfG5uTr+Rw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796885343;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=DW5sRZCZTF96jVNIkWY/PLViqoSm6d6xH9/bniQ3sG8=;
+	b=qSx27jLCYWPBDw35KQGLYsbl3Mu4KNTJFHrVNFk7nY7LVZnAMG79fpO5ihU79NcwQGBL
+	 Yj5HljEXQgjsr/Nu/g9HX8Cdy6pyqQUtQI/T42sMfvuFEhaADcIBH3YJZZbAqsmZO4CNc
+	 ZYBqVvKZHTBDBQ1ksD8jY73ibcux1AJzokKvmBl7Jpm+ZWHSwyPov5QEbl6vCsqHZbJA2
+	 nJxTzoPW/ieYS5KoBRShOjYb4JKUMeJHOZd7oIzGMtRvDCFR1Rl846+hVkoF8vrW0hzic
+	 jLY5z08XsWoSUvn1stUF5SAbMZraR0eprnStBp7TXfukcrDfR64YtfxKNxjc0ouniyg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cixtech.com;
+	spf=pass smtp.mailfrom=cixtech.com;
+	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=ei9rCCCS;
+	arc=none smtp.remote-ip=140.207.15.114
+Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E02A11F00A04;
-	Thu, 10 Dec 2026 06:00:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796882409;
-	bh=wEfBG4r7Ld57LrkUQqHqMkQKXK0Ho63nkRwKwD7X8Po=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=AAjEF7PiwiCiJbgIZywXGUGkJOa1gA4Nre1qtvGH2tQSaefY30Viev1gDmtRsIT1C
-	 oGPoyFfUIAwgkdQfjRf/xZn/bUH6pRIDaxmskh4V5dIwgh/VG0c0KqffG46Rr0fIAL
-	 xh2L+W5tsxSDnXr5nixU1tA4F/hmrVdgFOz0Qv3b/eUrlrOl5tppQRWI5b4kY6xB2S
-	 eY54dZnGfKEe7dRnkCXLVIJrroVA7eI4fmDN/dcNsDIBblnJSJqGsVsHTjfRpvZQBc
-	 U/ScecQ/OE1OF/Icv09bg2JHlpyq+/OfPsp4pX58vyIeMq122VNwEkp4Xd8+c1mSOv
-	 QvKZrP6kitPTg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6629851DF8;
-	Thu, 10 Dec 2026 06:00:08 +0000 (UTC)
-From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
-Date: Thu, 10 Dec 2026 05:59:50 +0000
-Subject: [PATCH v4 2/2] arm64: dts: amlogic: c3: Add tempsensor controller
- node
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56B08606A31D;
+	Thu, 10 Dec 2026 06:49:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56B08606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=ei9rCCCS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
+	s=smtp-int; t=1796885445;
+	bh=DW5sRZCZTF96jVNIkWY/PLViqoSm6d6xH9/bniQ3sG8=;
+	h=Date:From:To:Cc:Subject:From;
+	b=ei9rCCCSQbYXGhko81mPmJd3yl5lvVEcOsaewYbZ8cHV5tRYJcGdM3D20lf/DXVV4
+	 jiow8l5OV1L4i/glE4jUun5tqFQomYbFvMdh1LD1Q3rfozYLUbVYknvbfIRySFBihh
+	 Tx0gElkaApK9kyvNh4/attS/V3KMA/8s/8jA6GX1jhJ3xiJN6ODy4W7tQSbMAvNTau
+	 7lSSbtxmsxR/bDhQOjAXdoK6K1T0jbxGXskYl3LtSQnGkoeckNzoO1Kc0x/QHCof0a
+	 s7yTNEhtKeJTd04CFmbUdZghfSOMYU4XwLQoj3JL3VYmIu26cGhuExocnnC2XFXCT1
+	 39D/8ysOnVdKQ==
+Date: Thu, 10 Dec 2026 14:48:48 +0800
+From: Jelly Jia <jelly.jia@cixtech.com>
+To: Petr Mladek <pmladek@suse.com>, John Ogness <john.ogness@linutronix.de>
+Cc: Steven Rostedt <rostedt@goodmis.org>, cix-kernel-upstream@cixtech.com,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Cristian Marussi <cristian.marussi@arm.com>, printk@lists.linux.dev,
+	linux-pm@vger.kernel.org, arm-scmi@vger.kernel.org,
+	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [BUG] printk/nbcon: IRQ-side console flushing causes SCMI timeouts
+ during resume
+Message-ID: <axkojoXFqfR6LI0f@ubuntu>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,79 +64,99 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-c3-thermal-v4-2-ed58dd074bd0@amlogic.com>
-References: <20261210-c3-thermal-v4-0-ed58dd074bd0@amlogic.com>
-In-Reply-To: <20261210-c3-thermal-v4-0-ed58dd074bd0@amlogic.com>
-To: Guillaume La Roque <glaroque@baylibre.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>
-Cc: linux-pm@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, 
- Xianwei Zhao <xianwei.zhao@amlogic.com>, 
- Liming Xue <liming.xue@amlogic.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796882404; l=1409;
- i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
- bh=3aTZk4U1QXxxuVcKTJjaRFP23YhDUFuWtSImD6kWl9g=;
- b=DCJtrHoJMiWp18M0ST/lD3EwDpQkZ4jaibKC9+DQN5Rwx0MsVcQnhkq2w3iBM9DAs41m2tp6t
- 6gLjB/RECdjCXFA3GPKiY66wNxHjNrk7lfEPeE9AfEMxlXgdn9XdPVc
-X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
- pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
-X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
- auth_id=578
-X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
-Reply-To: xianwei.zhao@amlogic.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+Hi,
 
-Add the CPU temperature sensor node for the C3 SoC.
+We encounter SCMI clock request timeouts during suspend-to-RAM resume
+on CIX Sky1 arm64 with a PL011 nbcon console at 115200 bps. The kernel
+is vendor Linux 6.18.50 with both of these upstream fixes backported,
+and the issue still reproduces:
 
-Use amlogic,c3-cpu-thermal with amlogic,t7-thermal as a fallback
-compatible, allowing the existing T7 thermal driver implementation to
-support C3 without additional driver changes.
+  d5d399efff65 printk/nbcon: Release nbcon consoles ownership in atomic flush after each emitted record
+  9bd18e1262c0 printk/nbcon: Restore IRQ in atomic flush after each emitted record
 
-Signed-off-by: Liming Xue <liming.xue@amlogic.com>
-Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
----
- arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+The issue occurs with console suspension disabled and verbose PM logs:
 
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi
-index 4e6757a57fb9..7535c7dd4aa9 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi
-@@ -757,6 +757,19 @@ clkc_pll: clock-controller@8000 {
- 					      "fix";
- 			};
- 
-+			temperature-sensor@20000 {
-+				compatible = "amlogic,c3-cpu-thermal",
-+					     "amlogic,t7-thermal";
-+				reg = <0x0 0x20000 0x0 0x50>;
-+				interrupts = <GIC_SPI 30 IRQ_TYPE_LEVEL_HIGH>;
-+				clocks = <&clkc_periphs CLKID_SYS_TS_PLL>, <&clkc_periphs CLKID_TS>;
-+				clock-names = "bus", "core";
-+				assigned-clocks = <&clkc_periphs CLKID_TS>;
-+				assigned-clock-rates = <500000>;
-+				amlogic,secure-monitor = <&sm 1>;
-+				#thermal-sensor-cells = <0>;
-+			};
-+
- 			eth_phy: mdio-multiplexer@28000 {
- 				compatible = "amlogic,g12a-mdio-mux";
- 				reg = <0x0 0x28000 0x0 0xa4>;
+  echo N > /sys/module/printk/parameters/console_suspend
+  echo 1 > /sys/power/pm_debug_messages
+  echo 1 > /sys/power/pm_print_times
+  echo "7 7 7 7" > /proc/sys/kernel/printk
 
--- 
-2.52.0
+The following snapshot is from 2026-11-26 16:16:03, running
+6.18.50-cix-build-generic #261125 (built November 25). An SCMI clock
+request on CPU5 timed out at 326 ms against its 300 ms limit:
 
+  Interrupted PC: __nbcon_atomic_flush_pending_con+0xc0/0x134
+  Saved SPSR: 0x61400009, saved I-bit=0 (IRQs enabled)
+  GPIO parent INTID404: ACTIVE, 317 ms since its recorded entry
+  SCMI response INTID395: enabled=1, pending=1, active=0, routed to CPU0
+  PM response ready at the snapshot: chfree=1, cherror=0
 
+Captured CPU0 per-CPU IRQ-stack unwind (ichain, dispatch to deepest
+frame; original frame indices, stack offsets and symbol offsets):
+
+  ichain[0] (+0x3fd0): call_on_irq_stack+0x30/0x48   <- entered via call_on_irq_stack(): fp links back to the task-stack switch frame
+  ichain[1] (+0x3fc0): gic_handle_irq+0x58/0x260
+  ichain[2] (+0x3fb0): generic_handle_domain_irq+0x1c/0x28
+  ichain[3] (+0x3f70): handle_irq_desc+0x40/0x58
+  ichain[4] (+0x3f60): cdns_gpio_irq_handler+0xa0/0x138
+  ichain[5] (+0x3f50): generic_handle_domain_irq+0x1c/0x28
+  ichain[6] (+0x3f20): handle_irq_desc+0x40/0x58
+  ichain[7] (+0x3f00): handle_level_irq+0x54/0x17c
+  ichain[8] (+0x3ee0): irq_can_handle_pm+0xa4/0xf0
+  ichain[9] (+0x3eb0): irq_pm_handle_wakeup+0x44/0x54
+  ichain[10] (+0x3e10): pm_system_irq_wakeup+0xe0/0xec
+  ichain[11] (+0x3de0): _printk+0x5c/0x84
+  ichain[12] (+0x3db0): vprintk+0x28/0x34
+  ichain[13] (+0x3d30): vprintk_default+0x38/0x44
+  ichain[14] (+0x3d20): vprintk_emit+0x1c8/0x2bc
+  ichain[15] (+0x3cc0): nbcon_atomic_flush_pending+0x20/0x2c
+  ichain[16] (+0x3c50): __nbcon_atomic_flush_pending+0x144/0x154
+  ichain[17] (+0x3be0): __nbcon_atomic_flush_pending_con+0xac/0x134
+  ichain[18] (+0x3b00): nbcon_emit_next_record+0xc8/0x29c
+  ichain[19] (+0x3a70): printk_get_next_message+0x218/0x224
+  ichain[20] (+0x3a40): record_print_text+0x64/0x1a4
+  ichain[21] (+0x39b0): info_print_prefix+0xc4/0xf0
+  ichain[22] (+0x3920): sprintf+0x60/0x88
+  ichain[23] (+0x38a0): vsnprintf+0x20c/0x59c
+
+At T0 the active chain was formatting a record in vsnprintf(). These
+UART output frames were only in the unordered raw stack scan (iraw),
+not the active ichain:
+
+  iraw[+0x3b88] pl011_console_write_atomic+0x84/0x174
+  iraw[+0x3b78] uart_console_write+0x50/0x6c
+
+This captured the IRQ handler inside printk record formatting, rather
+than in PL011's fr_busy wait loop.
+
+Thus the task was interrupted with IRQs enabled, consistent with the
+per-record IRQ restore fix. The wakeup IRQ then entered printk and
+atomic console flushing with IRQs disabled. Its handler had not finished
+at the timeout snapshot, leaving the SCMI response interrupt pending
+on the same CPU.
+
+During PM, console_suspend_all() sets console_irqwork_blocked even with
+no_console_suspend, so normal nbcon output falls back to atomic flushing.
+The IRQ-side pm_pr_dbg() can flush the existing console backlog, not
+just its own message. Restoring IRQ flags between records restores the
+IRQ-disabled state of this hardirq caller.
+
+Other CPUs also generate PM logs through async_resume_noirq(). With
+!ft.nbcon_offload, nbcon_atomic_flush_pending_con() can take goto again
+to flush newly appended records as well. At 115200 bps, 8N1, a roughly
+90-byte line takes about 8 ms on the wire; about 40 such lines already
+exceed 300 ms. Repeatedly picking up new records can extend this further.
+
+Code inspection shows the same relevant PM blocking, flush-selection
+and retry logic in current mainline: console_irqwork_blocked,
+printk_get_console_flush_type(), and nbcon_atomic_flush_pending_con().
+
+Is this normal-priority PM case already known? What is the recommended
+way to avoid draining the console backlog from hardirq callers while
+retaining no_console_suspend?
+
+Thanks,
+Jelly.Jia
