@@ -1,75 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903829;
-	b=FFdJuhgJIYU2ewQzPi2gEl6stTBb9SpPKmUH6d5Dgz1gJD6pEJTJ5J4m0txriuBjxpvx
-	 SfYxzJ4jgsXIojHHbqVPrg/r9XiE85qHickpVfpjOKa07FnPAWCPcbenRhmv5XTxaTBdO
-	 /NvtOHlbTjGbKrxnji+R7zfEI/Jqc0fzQLP3kuDZVgEcxA439mskCBI8gCEU11qSf8sA0
-	 NVgYJYO5YsYQ1vfGxw9pQ6pKac/oXGv4lWq9tvS05N7JTbd6vxdXOig/cNLa3oVoGeTcy
-	 EU+F66gHfGKATyl+WRjpCW7kqyQeEkH5WimqdyiY40jRhtAptb0fdnDIBJWtmbS29+A==
+	t=1796903831;
+	b=iJeJMt+eXd0Gl4kpUSWOE47q09KCURqUI1zw47PKaTU9ICTB1SVnUgidqvnZIVvxy2/W
+	 zupoZuk/q1oNnzxtC8weobfll1VEyI8OVJcSA40y3xqP0h0oWLXvLzDb1+GNQXFgHWeeS
+	 QXNlQSGM2nfPrX7VgXNn2e24npkVV8jecjsC/8ghn5NGjEBik6N7fGg1mWI4WEQpNVU/7
+	 uIPudmkFqAlEDi1JKhuVSaVfB2oc1qCQVzCwBfXQXBHPjkL47Qh6Pd2oBP2jzHLSk3xRP
+	 0sXxLBi/CZLFucLU2n2Shr4uemQfg3K6ypyzXPNLz40/Xdz6nMGL3+1bDV2jnIbynhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903829;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903831;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=kkFYTewkR7xXSCWcSc3hY1AUcR8jdT+5tYAlLkP4xek=;
-	b=gwMJr12mJ7fDuYedk5B8FXCKTcxz8AOcnSfComzmffcOaQfg0B/emXap96POpVNhT/vz
-	 KnRaShC+LeJYfGUn5/BVvVrDyq5irRiVjiqHoJyfCZ76FYatDvFzOT20f7n1J06fuuScd
-	 D5NcUeS7eo+J9pj+YvmdAWKZ5T4AGiyp7UzYP3lOqYTVnebqS//S+JHHjXOij+jO2lWF4
-	 rZnhkLGGcpUzLdQ9PZRUs4o4vu8nsx6X4FonPh4qXYVuBOeKY/goOT0jDrlo955JhEabK
-	 BzvxTAmbZG9YXWWZVZec4NA0237p7e3eTeHqRb/NWwBXj3foAZU2qH4EHJVfDCGTqMQ==
+	bh=XrLRnbCSGAqGX6SXTHmMS50caqubjsQetcXwuOQ4qAI=;
+	b=K7A3X0uE1DDeV75SW8ch419mGMkTAcLxn8KPyOW2iL1q/MqqN0/wG+KK0A0wkVbmDNKO
+	 trnl7FE7r/EQaTo1YQELjFjhS/dyOv38uGQqAod7pCN6Jp3nTn4LbYv057sSu/kHU1FQS
+	 p7OkjY+JnC/f6gYQorqbH9FRrMI1Ju03OaJbrZAgG95cdkMgZ7NanenXkPD4swF8aDphI
+	 tnfWb6O478z5nxEAOJ+SHAJkPF0oovSdvXSFYc+x4UWB950fzyvngW/38zSoRZl03s8Jc
+	 rBo9YLuGlfSspFGH3ZYbKBUx1zWKggxEVrKUj/qIaEXVKCchN7QfH9ij/B2l1rb4XgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="D3I/znzK";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="7zXK/36u";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=eo5fGkgA;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=uyXb7LPT;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FFBC606A31A
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 11:57:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FFBC606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25E47606A6B2
+	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 11:57:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25E47606A6B2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=D3I/znzK;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=7zXK/36u
-Date: Thu, 10 Dec 2026 11:57:06 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=eo5fGkgA;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=uyXb7LPT
+Date: Thu, 10 Dec 2026 11:57:07 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796903827;
+	s=2020; t=1796903829;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=kkFYTewkR7xXSCWcSc3hY1AUcR8jdT+5tYAlLkP4xek=;
-	b=D3I/znzKLK6JsQRhbfNxvmblSCF9pEGc5BPHIYrXEcY/GbH66pFQSXgYW6Dcn2B07yX4sO
-	k4KkcUlKKUNQJk0A9II2tvdKLMjLaWsB0Y3iiARXxqYvHZ84g8Vy8OEKS88Ya/8Fvy3V0u
-	QE0zLt9HhH6am7XUZjbWzkFi5gLv5fYXVw2bYHTBtk+CHg3SseXW0PO/mlWG4oCmO8RGsg
-	LEMQJYFxVTep2SnXnPK2OXbBHHywlSOU66e92m5IjBPeK+8GqfzkH1otFkizANl9PBaPOp
-	DGn9hI9YDmDXdIz8Me7MGvYE14LhfABFLXGtxcaSvdGkkd2wN4qi3+5yAAoLEg==
+	bh=XrLRnbCSGAqGX6SXTHmMS50caqubjsQetcXwuOQ4qAI=;
+	b=eo5fGkgA+p77ijydEfZ2TuW8nKbfn05bOE1d2dq3oxRCRZZpcfe9SbqRU63C9utFqoI/Ac
+	1BEls4igymYwLzm30c8x5GFxiDsm1YZNoTLnuRB7/dTeY1oCheWk7oqvSKTp9S/Jo2mGEP
+	HfiXmHk1rcvbICUneu2hJgWZU0/Y0zCNRHv0pRjUW6qhfA2SD6QChwR1wMKbRoMxc9ptPk
+	kyXPY+Nempd5gjmsku6HwXHMBMH531twZrd7E0sE4gk4vW2GLG0J0Fg87sODit26QYzq/m
+	lcQ7ZNJyz+aEnDsvuZ/moZlqj6JTrKFHu0V0Or7TFNwdR1Otd49UAewpNyxs6Q==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796903827;
+	s=2020e; t=1796903829;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=kkFYTewkR7xXSCWcSc3hY1AUcR8jdT+5tYAlLkP4xek=;
-	b=7zXK/36ur83gpTmtMYInMm2FNMtPGFrodGZSbOf/A5g3GmlcyfFla5fhYtgihslpd0zuhu
-	YevIEOlny0MJN5Ag==
+	bh=XrLRnbCSGAqGX6SXTHmMS50caqubjsQetcXwuOQ4qAI=;
+	b=uyXb7LPTctPWJdlc47uJlAgIDw+aNQFAJD7hBrLCP6pnHDNPhO06xmzh3IegcizIm5zqih
+	6phGEWzqr8M0CtBw==
 From: "thermal-bot for Pengpeng Hou" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-pm@vger.kernel.org
 To: linux-pm@vger.kernel.org
 Subject:
- [thermal: thermal/linux-next] thermal/drivers/qcom/tsens: Select REGMAP_MMIO
-Cc: Pengpeng Hou <hppiscas@163.com>,
- Daniel Lezcano <daniel.lezcano@kernel.org>,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261130131553.81434-1-hppiscas@163.com>
-References: <20261130131553.81434-1-hppiscas@163.com>
+ [thermal: thermal/linux-next] thermal/drivers/sun8i: Select REGMAP_MMIO
+Cc:
+ Pengpeng Hou <hppiscas@163.com>, Daniel Lezcano <daniel.lezcano@kernel.org>
+In-Reply-To: <20261130132741.84221-1-hppiscas@163.com>
+References: <20261130132741.84221-1-hppiscas@163.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -79,7 +78,7 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179690382606.2286038.6872336759327236929.tip-bot2@tip-bot2>
+Message-ID: <179690382760.2286038.16782400711114507468.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -90,20 +89,20 @@ Content-Transfer-Encoding: quoted-printable
 The following commit has been merged into the thermal/linux-next branch of th=
 ermal:
 
-Commit-ID:     7ccb99fcad59c2f29d0a68c00301674e12fbbd03
+Commit-ID:     6a9147dfa431ff9a571eff608eca2759b26963dd
 Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.=
-git//7ccb99fcad59c2f29d0a68c00301674e12fbbd03
+git//6a9147dfa431ff9a571eff608eca2759b26963dd
 Author:        Pengpeng Hou <hppiscas@163.com>
-AuthorDate:    Mon, 30 Nov 2026 21:15:53 +08:00
+AuthorDate:    Mon, 30 Nov 2026 21:27:41 +08:00
 Committer:     Daniel Lezcano <daniel.lezcano@kernel.org>
-CommitterDate: Wed, 09 Dec 2026 16:48:41 +01:00
+CommitterDate: Wed, 09 Dec 2026 16:47:08 +01:00
 
-thermal/drivers/qcom/tsens: Select REGMAP_MMIO
+thermal/drivers/sun8i: Select REGMAP_MMIO
 
-tsens.c initializes an MMIO regmap using devm_regmap_init_mmio(),
-but QCOM_TSENS does not select REGMAP_MMIO. The driver can therefore
-be enabled without the required register-transport implementation
-and fail to build.
+sun8i_thermal.c initializes an MMIO regmap using
+devm_regmap_init_mmio(), but SUN8I_THERMAL does not select
+REGMAP_MMIO. The driver can therefore be enabled without the
+required register-transport implementation and fail to build.
 
 Select REGMAP_MMIO so the backend is enabled at the linkage level
 required by this consumer, rather than relying on another driver to
@@ -111,24 +110,24 @@ pull it in.
 
 The issue was found by our static-analysis tool and manually reviewed.
 
-Fixes: 9066073c6c27 ("thermal: qcom: tsens: Add a skeletal TSENS drivers")
+Fixes: dccc5c3b6f30 ("thermal/drivers/sun8i: Add thermal driver for H6/H5/H3/=
+A64/A83T/R40")
 Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 Signed-off-by: Daniel Lezcano <daniel.lezcano@kernel.org>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261130131553.81434-1-hppiscas@163.com
+Link: https://patch.msgid.link/20261130132741.84221-1-hppiscas@163.com
 ---
- drivers/thermal/qcom/Kconfig | 1 +
+ drivers/thermal/Kconfig | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/thermal/qcom/Kconfig b/drivers/thermal/qcom/Kconfig
-index a8cf7e2..2b9a7bd 100644
---- a/drivers/thermal/qcom/Kconfig
-+++ b/drivers/thermal/qcom/Kconfig
-@@ -3,6 +3,7 @@ config QCOM_TSENS
- 	tristate "Qualcomm TSENS Temperature Alarm"
- 	depends on NVMEM_QCOM_QFPROM
- 	depends on ARCH_QCOM || COMPILE_TEST
+diff --git a/drivers/thermal/Kconfig b/drivers/thermal/Kconfig
+index 810eecc..10c9d70 100644
+--- a/drivers/thermal/Kconfig
++++ b/drivers/thermal/Kconfig
+@@ -362,6 +362,7 @@ config SUN8I_THERMAL
+ 	depends on NVMEM
+ 	depends on OF
+ 	depends on RESET_CONTROLLER
 +	select REGMAP_MMIO
  	help
- 	  This enables the thermal sysfs driver for the TSENS device. It shows
- 	  up in Sysfs as a thermal zone with multiple trip points. Disabling the
+ 	  Support for the sun8i thermal sensor driver into the Linux thermal
+ 	  framework.
