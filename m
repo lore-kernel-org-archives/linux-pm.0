@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903844;
-	b=i8Kuf6RPXcJ7ijDNEj3BYVxIpmyFiqaqg556TD1JsPzj03fOJSxHg7EnDABc2exccgGp
-	 7NSAsOr0Jiwt3uiPi6fF6U1DHfDZKIhPV6u1RszFk7ChemU1U8dJvlw2hlc9jZ7YQgbWc
-	 C6IVs2zMsxsVYHQnnlZQrsCh8yLmo4W1Tr+rEryXQKwc5gzcwLlzGIPHmOPDCktuAo88f
-	 ToMBR8KEUUod2KQKEbPwOCPiyzsC/YIFHoZ6+tf5Rg+O2ov/QXZRNO9roZbjXUt0wADCo
-	 xET6WZ2Vh34cyHqq026NnHvlLMiOukXOTyv+Fu09V2xdA+PI5Mkq/MZP7JMNabMo/ew==
+	t=1796903846;
+	b=W3IGBFt5WuGW2PbRCOJP5zBxDKKHqHKK7DCQw0wW+2e6u/9jKW3OPiJ7SGWln5AneKFU
+	 zc8tJVKxYAk3TjyTw39NUVKT5tIOjdVa5W2Fhu/0Dc6hcNkYxaAkjeYjVQWfJhMHoO2Rg
+	 z3BQkZYPv6bRRgAFAbffXwGRh8T4khvCwS/pMTfGIPFBupCbbCk3WIeVbPeoX35mXkYq5
+	 /zIKiWGqMG4EfkHiFbLnpNliAWcXxZQgJx/CfWvw86QEu/dOmtjfhlxviDoxPJABQDIR6
+	 uoQ5478VcYoelnMvNnbxn5dwyP6bjMhMWrVuG8+oDtyCMPL5JtCux2lDgsw7hx4CZVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903844;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903846;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=HvlQUjqoi/l0FALGPUUWbU/haSlDQ6kkqxXFTn/khLE=;
-	b=bWrX+VR6FTjD/tOo4JNiaJw5cLwi4TshLQAXBCU5mowMNvGQVOkNDiNpx4u/SuMxaBH8
-	 kGHUWkuDaB8n0z4GlReK7Tl2F424coEk3ioZIHGl4+pXkN/+TnWGOyzM/Q+Gel/Pafagj
-	 SfXV3vh6YBxep7gFrchukl0tcljIbdbPksa0yC4LgxgEdcPDGixa/I1Fpyw/7B0jqD0MA
-	 pZTWnyV4D+JHeKKKigu5+QIlAk/EZP8JfSlI4KiE2pWAqvjqdHGLguEJ1HrkHYkE3MwDD
-	 5fbh+EXNymSp8wrNsfMOddzE5gyaHdwHacTmtKe+MvONLbbkxNGuzmhPQgza3z6UxQw==
+	bh=Rk66U3l0nNUbOpxigrElkRxibwaqKlZ00UvZAcmU+Rg=;
+	b=vR7UVbG6AlLdzr7YQUbXok8LGaeAckhcAtiSHzg8mEDVKBMO+hveK9GCN15XqUM2/CxD
+	 qWRV54BP5aeFgCFwbqRkI4uj3qNcPOnV3gPtq9awWQPUpTk25WLEP6Atu9R0AMCGiU+8h
+	 Xyj78rOTMoOImNWxT24P/2Xzd5moheQ6LjD3nI4rRQU3uW2TLqdY8EUrCvd2Q1z5Vfkb5
+	 Wx4iRwCYucjhHUMMDv7SMluAc0sYN1leSdANVCiOPkVDaq/3o88z4kO5zGJ0BxbJdqa7G
+	 6t7WU30VeYMrAwkBQRZT3pzpl2TBo46b2yPnPjVxeqsz0x+TQ10sHs16AsBpl3OIn/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=OeIeEOt5;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="bPz/3Ule";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=aATGV0uM;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ZSq+8k74;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F426606A33B
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 11:57:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F426606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B798F606A69E
+	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 11:57:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B798F606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=OeIeEOt5;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=bPz/3Ule
-Date: Thu, 10 Dec 2026 11:57:21 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=aATGV0uM;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ZSq+8k74
+Date: Thu, 10 Dec 2026 11:57:22 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796903842;
+	s=2020; t=1796903844;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=HvlQUjqoi/l0FALGPUUWbU/haSlDQ6kkqxXFTn/khLE=;
-	b=OeIeEOt5Qo2mjpQKKDwlEem3wiSQr9NlDOjY1beVLugdqzbhXyVFQceZJ1RSnE0GcOkeDn
-	92Siqp0Y0Z2mqBd4FKXW/uCm2CoS7IgX2mo3l8lMQi4cQUJsXOCKcJG8BtIscsnz5FUsCB
-	2DOdf9T+5KBdewFE7wI9tKmukIdGWLjDxah4dnzuLkZh+q5ViyGcHNdRsXo/K6sN/T/1P9
-	u5YWFWTYZ/gBfcJsug2RkQs7JjpZV44PsNcSwJEJkXpCC6P3dXJ3sHGxuxaNxBfLn4kTYs
-	9rQgcxAitPE85jvYbfp80wqKg0PJM0jSx0TNh9Qr4qMK2z4dB/f0Ko2f1a6Teg==
+	bh=Rk66U3l0nNUbOpxigrElkRxibwaqKlZ00UvZAcmU+Rg=;
+	b=aATGV0uMB3Aik8Q+kA8ppD6umF149C7EpYpT2b4T5YROTbQlSqVU8Ut4oP+QGBNZ8vPaNl
+	hET9B0YIjHZBDvJuIH6ivrdbUH1FCoqKaHys0uyTwAEuxg5KZF6H4qd3CwmCx7DuTyrwc5
+	0cKeEYyPGiDSrTCdVDWt8g9O8jAZvgroFctGbXGYxsUfczrB52qiK3JpXhHgYUg7d6dVFi
+	nV6bpowGKo2zLtFpnluVbXoXMsPfn7KyLgwwS6ECvzyzedN+QhWGaVYuaJh11sxE+O2t30
+	zfaqTHtjqoZZyaUVx3QZ6UdPnjZoWFg1OuNSYw+qBz/paGcDQ1NKhAaDUoWMIA==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796903842;
+	s=2020e; t=1796903844;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=HvlQUjqoi/l0FALGPUUWbU/haSlDQ6kkqxXFTn/khLE=;
-	b=bPz/3UleqKhYEmWbDeCBUqUEuncKuEQb07W6AEGWO6FLF1Hg+tzypX3Miqv9DYZAYh77A8
-	wOB8L4z/ztOxrWBg==
-From: "thermal-bot for Cunhao Lu" <tip-bot2@linutronix.de>
+	bh=Rk66U3l0nNUbOpxigrElkRxibwaqKlZ00UvZAcmU+Rg=;
+	b=ZSq+8k749V+3R3aisEdBP2T/X69zyRZ++MRdB08/1e282kkVkZNwTklSvxMA4XnjyADO1c
+	JikcopeXDxRrRMCA==
+From: "thermal-bot for Christopher Hoover" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-pm@vger.kernel.org
 To: linux-pm@vger.kernel.org
-Subject:
- [thermal: thermal/linux-next] dt-bindings: thermal: rockchip: Add RK3572
-Cc: Cunhao Lu <1579567540@qq.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Heiko Stuebner <heiko@sntech.de>, "Rob Herring (Arm)" <robh@kernel.org>
-In-Reply-To: <20261203-add-board-ok3572-c-thermal-v2-1-2f1032e09890@qq.com>
-References: <20261203-add-board-ok3572-c-thermal-v2-1-2f1032e09890@qq.com>
+Subject: [thermal: thermal/linux-next] thermal/drivers/rockchip: Support
+ RK3308 SoC in the thermal driver
+Cc: Christopher Hoover <ch@murgatroid.com>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Heiko Stuebner <heiko@sntech.de>
+In-Reply-To: <20261130060147.4048953-3-ch@murgatroid.com>
+References: <20261130060147.4048953-3-ch@murgatroid.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -78,7 +78,7 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179690384124.2286038.12064604706382578582.tip-bot2@tip-bot2>
+Message-ID: <179690384274.2286038.909523815070776530.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -89,47 +89,74 @@ Content-Transfer-Encoding: quoted-printable
 The following commit has been merged into the thermal/linux-next branch of th=
 ermal:
 
-Commit-ID:     5900e24d691767523ecf480f118dc2cd8ecb34c6
+Commit-ID:     94fa2ac3495813d0b592a71ba5691fb1894e57bc
 Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.=
-git//5900e24d691767523ecf480f118dc2cd8ecb34c6
-Author:        Cunhao Lu <1579567540@qq.com>
-AuthorDate:    Thu, 03 Dec 2026 15:10:26 +08:00
+git//94fa2ac3495813d0b592a71ba5691fb1894e57bc
+Author:        Christopher Hoover <ch@murgatroid.com>
+AuthorDate:    Sun, 29 Nov 2026 22:01:45 -08:00
 Committer:     Daniel Lezcano <daniel.lezcano@kernel.org>
 CommitterDate: Wed, 09 Dec 2026 15:19:02 +01:00
 
-dt-bindings: thermal: rockchip: Add RK3572
+thermal/drivers/rockchip: Support RK3308 SoC in the thermal driver
 
-Document the rockchip,rk3572-tsadc compatible and include RK3572 among
-the TSADC variants that allow per-sensor child nodes.
+The RK3308 TSADC has two channels: channel 0 senses the logic domain
+and channel 1 the CPU, as used by the Rockchip vendor kernel.  It uses
+the same register layout and code table as the RK3328 TSADC.
 
-Signed-off-by: Cunhao Lu <1579567540@qq.com>
+Add the RK3308 data, based on the RK3328 data with two channels.
+
+Signed-off-by: Christopher Hoover <ch@murgatroid.com>
 Signed-off-by: Daniel Lezcano <daniel.lezcano@kernel.org>
 Reviewed-by: Heiko Stuebner <heiko@sntech.de>
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
-Link: https://patch.msgid.link/20261203-add-board-ok3572-c-thermal-v2-1-2f103=
-2e09890@qq.com
+Link: https://patch.msgid.link/20261130060147.4048953-3-ch@murgatroid.com
 ---
- Documentation/devicetree/bindings/thermal/rockchip-thermal.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/thermal/rockchip_thermal.c | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/thermal/rockchip-thermal.yaml =
-b/Documentation/devicetree/bindings/thermal/rockchip-thermal.yaml
-index f623f1f..f9c009e 100644
---- a/Documentation/devicetree/bindings/thermal/rockchip-thermal.yaml
-+++ b/Documentation/devicetree/bindings/thermal/rockchip-thermal.yaml
-@@ -22,6 +22,7 @@ properties:
-       - rockchip,rk3368-tsadc
-       - rockchip,rk3399-tsadc
-       - rockchip,rk3568-tsadc
-+      - rockchip,rk3572-tsadc
-       - rockchip,rk3576-tsadc
-       - rockchip,rk3588-tsadc
-       - rockchip,rv1108-tsadc
-@@ -152,6 +153,7 @@ allOf:
-             contains:
-               enum:
-                 - rockchip,rk3568-tsadc
-+                - rockchip,rk3572-tsadc
-                 - rockchip,rk3576-tsadc
-     then:
-       patternProperties:
+diff --git a/drivers/thermal/rockchip_thermal.c b/drivers/thermal/rockchip_th=
+ermal.c
+index 5e32703..c161572 100644
+--- a/drivers/thermal/rockchip_thermal.c
++++ b/drivers/thermal/rockchip_thermal.c
+@@ -1189,6 +1189,28 @@ static const struct rockchip_tsadc_chip rk3288_tsadc_d=
+ata =3D {
+ 	},
+ };
+=20
++static const struct rockchip_tsadc_chip rk3308_tsadc_data =3D {
++	/* logic, cpu */
++	.chn_offset =3D 0,
++	.chn_num =3D 2, /* two channels for tsadc */
++	.grf_required =3D false,
++	.tshut_mode =3D TSHUT_MODE_CRU, /* default TSHUT via CRU */
++	.tshut_temp =3D 95000,
++	.initialize =3D rk_tsadcv2_initialize,
++	.irq_ack =3D rk_tsadcv3_irq_ack,
++	.control =3D rk_tsadcv3_control,
++	.get_temp =3D rk_tsadcv2_get_temp,
++	.set_alarm_temp =3D rk_tsadcv2_alarm_temp,
++	.set_tshut_temp =3D rk_tsadcv2_tshut_temp,
++	.set_tshut_mode =3D rk_tsadcv2_tshut_mode,
++	.table =3D {
++		.id =3D rk3328_code_table,
++		.length =3D ARRAY_SIZE(rk3328_code_table),
++		.data_mask =3D TSADCV2_DATA_MASK,
++		.mode =3D ADC_INCREMENT,
++	},
++};
++
+ static const struct rockchip_tsadc_chip rk3328_tsadc_data =3D {
+ 	/* cpu */
+ 	.chn_offset =3D 0,
+@@ -1368,6 +1390,10 @@ static const struct of_device_id of_rockchip_thermal_m=
+atch[] =3D {
+ 		.data =3D (void *)&rk3288_tsadc_data,
+ 	},
+ 	{
++		.compatible =3D "rockchip,rk3308-tsadc",
++		.data =3D (void *)&rk3308_tsadc_data,
++	},
++	{
+ 		.compatible =3D "rockchip,rk3328-tsadc",
+ 		.data =3D (void *)&rk3328_tsadc_data,
+ 	},
