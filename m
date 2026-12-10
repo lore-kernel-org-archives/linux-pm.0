@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918505;
-	b=ll+a6oXHpPwp9esqIQq/Ujxs7z0rRDDmSF604jW5CB+D4OWFRIzDghnT0xoQa3noSEPs
-	 KjtFpJq1b3CUDZrndU0j+x9ZSuQK2W3SpGuvdnEn09FPG3+QePUi8gkORWXsUi2TcKouR
-	 l0Ujx/KdxORhwNpQazVlHydbkNh3K+nQeFBuhRR1usk53FJlyD89HhTiUYSXRDi9rs240
-	 IKtlhn2BZI+diUo7tSYibQMbJWqoc4hygreeKqvsgELt+xzRpCD4IoUDB0NuesHckfvnc
-	 yPG1/SGQmsu2x+gJ9soI5g4zMe3X4n4OZB9yZ1Lv4WR4QvF9LOVojZpwZ/Hdf5C5rUA==
+	t=1796918507;
+	b=30Xgh3pfpVKlBqK6VDnSvVCgds1D1CGT+z97r5t/i6idM7idgp5IWcsyB739I7QpFl99
+	 m0ZlZgoe+ItUqaUKT30U8piYC+ewilEOUO9aTxJBtauiHBX5BwkV+r6AWjhb94ba6murG
+	 BdzCsqIKCuftHIAZomWfnUh6vRV2Wvfcw3infO/QFRlVEyRl1eWCvTY93FAl8rRlGtBhw
+	 beWNCNYBe0WOC6MIzixSk2xdvWTfoNcg6XFNqbZxqmgPzghPxMKNrpi37mqWfOiT/UFVg
+	 g+v0lHb0tr/Tzq3qZ7ENEQU6dqfo3tA5VS+nLx8OKJC3qOM0NvJ9lAmc8dvhHJznOUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918505;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918507;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=3ZYg2/MFNzSxr3e3/fDnALEs4DNp/Fu2UeL2NpO9cxM=;
-	b=XgkzzQVMahQa9ztNqMIZBkE+WpLLL8FKXtArVIFG7Glo5O/WBMVPznvJ3f88npYzhz+D
-	 E5TbLZx5zaWUQwPBhWDsbPzb0LOoEfi1zB8jDFuJizSTTieyWstKzLyjCxch01qKGOBb7
-	 jof4HI9G+SIkQu1imp8Qd6h6Qu36QYD+e/ZbnQk6xwmBETkPL7qFoEs3aEwlaP/HXeNB7
-	 LZbiSb7kTdISS1KhdhZiv3U4RvpqvB86gTpPff4lIiKg4xu7VpMKW3FInMnrgXZJ3VZtB
-	 r5WtYSV/BZmdDuUNGE/3yB+wkKI2kKw64pkYVzN4mme6xaqkxHVuCwovGp9xSkJobLw==
+	bh=Wv7hp50+rsB7VuMA9lsuvRdkZhewf7VL8iw8+g71ywE=;
+	b=12tnNSWWecFJ5djNX1KF3a48xiwRdXL/4GWRUVwTaU8SQ4j+yDMEX/fnmJ9e/mwv5n54
+	 oUy5NIaqFztzmp1dgFdA0SmhoDhAZTRg2YFfPK62ys1MFWokm7YAn0xXcAq6JAGNMkV26
+	 U1x+mxP7sH9BqG690Wl9YDKccg8elUFKTXjHsXo6UuWRV6Zn9uDyJZeFayctMh5tSDrkx
+	 VFYPxFgjY3CDgJ3y2q8lsjkT2DjA8hFM3ROTa5xk8O1bYnIV3u3kJtuQpyujseC8svHRS
+	 Yddwvext99bfsIRWP46JoU1KfoEM4hxxuwC0CyAU8PxFVaTwwDS+b92vApezEtru1aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=45AvyNlz;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=b49HVsHp;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fwZXSUMA;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=B66fu8fB;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99BF6606A331
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 16:01:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99BF6606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85C19606A31D
+	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 16:01:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85C19606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=45AvyNlz;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=b49HVsHp
-Date: Thu, 10 Dec 2026 16:01:41 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fwZXSUMA;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=B66fu8fB
+Date: Thu, 10 Dec 2026 16:01:43 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796918503;
+	s=2020; t=1796918505;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=3ZYg2/MFNzSxr3e3/fDnALEs4DNp/Fu2UeL2NpO9cxM=;
-	b=45AvyNlzIR7b1Xhl1S8OtpI+GGaAyXdpXVnkIEJssAxyCVwy0GhO+b7qCB0KRcZixPx2z0
-	WlrGhBv5ObfL328kKeIwgLYTVKp97YEsZMsFn8QiGy7E6q+Jep/5+HYG8OHjqUHOOQGigh
-	Uj/vUtVlbIB/R/ZTVReJmcKQBfB0JX+IBX/EKD2kmdUKTkg9THW0Jrm+U0hJFA87qZkDGv
-	LV4MGYJadbppnAYou5MzlzXKGKyu400ngQYvydoJyXLwyZ0EAWb5yuxrzCoSKmqBo9r0Cu
-	XTOQc8SLzNbBdbMqxoIDErS9J0WiZ2CeLbzSMlLvJ/sBidhaSfL8FeLDqch2OQ==
+	bh=Wv7hp50+rsB7VuMA9lsuvRdkZhewf7VL8iw8+g71ywE=;
+	b=fwZXSUMA/krDZl0k+ggjNveomIvoTvhfho13yWgKM7rGO4FiXCxLKxnQjpM/BEFbx1hYiJ
+	/YHBDIp0XXJesAtEBgII6Mf/Q+1TRyq6s4HQ5eCwvcFgLDQ8zqoMeHfilTxtH/qg4PMyu2
+	UumzGAj0hY1o0JsKERJ15B7OctfH8f0oHTKhlZp1O/gHWQHiOZDEEp4rxF7BOQSgtFQh0N
+	rITAVHUxtl0pLGskwoDqh7/kc8NuMcyYYWRuIG0jOIIPE/Rw/kWAey4b3MXXqoXBc2QXSY
+	zNzCoIXVJebbb+LZcBf3uz8yCovQhgmfPArtm/pIpCocfGZmgu5SDXDJK1mj9Q==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796918503;
+	s=2020e; t=1796918505;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=3ZYg2/MFNzSxr3e3/fDnALEs4DNp/Fu2UeL2NpO9cxM=;
-	b=b49HVsHpQvzQrxLK0oC7PiCwHfOa80l0nHhQ7lKzmon6biS7yVGYrrI4z8xh4sxB0mByp2
-	g0MbOwafXDOLtRCA==
+	bh=Wv7hp50+rsB7VuMA9lsuvRdkZhewf7VL8iw8+g71ywE=;
+	b=B66fu8fBDJsul+yviA8mApBT8cfIf8oLM2ODG3yKxqIUUdItMR+qpekyLmWi0Fo09G2THO
+	5DjNBE+WYS8ZmmDQ==
 From: "thermal-bot for Ricardo Neri" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-pm@vger.kernel.org
 To: linux-pm@vger.kernel.org
-Subject: [thermal: thermal/linux-next] thermal: intel: dpti: Add sysfs control
- of interrupt owner
+Subject: [thermal: thermal/linux-next] thermal: intel: dpti: Avoid nohz_full
+ CPUs when possible
 Cc: Ricardo Neri <ricardo.neri-calderon@linux.intel.com>,
  "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, daniel.lezcano@kernel.org
-In-Reply-To: <20261109-dpti-custom-cpu-v1-13-ead8e2d2067e@linux.intel.com>
-References: <20261109-dpti-custom-cpu-v1-13-ead8e2d2067e@linux.intel.com>
+In-Reply-To: <20261109-dpti-custom-cpu-v1-12-ead8e2d2067e@linux.intel.com>
+References: <20261109-dpti-custom-cpu-v1-12-ead8e2d2067e@linux.intel.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -78,7 +78,7 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179691850145.3153827.14675587106778957006.tip-bot2@tip-bot2>
+Message-ID: <179691850322.3153827.4058445363419839982.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -89,290 +89,178 @@ Content-Transfer-Encoding: quoted-printable
 The following commit has been merged into the thermal/linux-next branch of th=
 ermal:
 
-Commit-ID:     d40e64b86250cbe134ccf2182a4ccb70409e9bbf
+Commit-ID:     5a3721a21e5bd95079d1bc9e5148f5cb3715b870
 Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.=
-git//d40e64b86250cbe134ccf2182a4ccb70409e9bbf
+git//5a3721a21e5bd95079d1bc9e5148f5cb3715b870
 Author:        Ricardo Neri <ricardo.neri-calderon@linux.intel.com>
-AuthorDate:    Mon, 09 Nov 2026 19:36:40 -08:00
+AuthorDate:    Mon, 09 Nov 2026 19:36:39 -08:00
 Committer:     Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 CommitterDate: Fri, 20 Nov 2026 17:32:52 +01:00
 
-thermal: intel: dpti: Add sysfs control of interrupt owner
+thermal: intel: dpti: Avoid nohz_full CPUs when possible
 
-Override automatic selection and let the user choose a CPU to own a
-package's directed package-level thermal interrupt (DPTI). Add a boolean
-attribute:
+A single CPU of each package owns the directed package-level thermal
+interrupt (DPTI). Automatic selection ranks every online CPU of the
+package equally. Consequently, the package thermal interrupt could be
+directed to a CPU isolated via the nohz_full=3D or isolcpus=3Dnohz
+command-line parameters.
 
-  /sys/devices/system/cpu/cpuX/thermal_throttle/package_interrupt_owner
+Directing the interrupt to a nohz_full CPU degrades its tickless isolation.
+Make the automatic ranking isolation-aware: split DPTI_RANK_ONLINE into
+DPTI_RANK_HOUSEKEEPING for CPUs in the HK_TYPE_KERNEL_NOISE mask and
+DPTI_RANK_ISOLATED for the nohz_full-isolated ones.
 
-Reading it reports whether the CPU owns its package's interrupt. Writing 1
-migrates the interrupt to the CPU and pins it there. Writing 0 releases the
-pin. Documentation/ABI/testing describes the semantics in full.
+The CPU hotplug online callback reselects and migrates the DPTI on rank
+improvement: a housekeeping CPU that comes online later takes over from an
+isolated one that claimed the package earlier in boot.
 
-The read format matches the other boolean attributes under
-/sys/devices/system/cpu. The write side uses kstrtobool(), as
-umwait_control/enable_c02 does.
+A migration that the hardware does not acknowledge leaves the current owner
+in place. Warn once about it rather than failing the online callback, whose
+message would report the package as broadcasting. This cannot happen during
+boot, so the boot-time teardown is unaffected.
 
-A user who isolates a CPU at runtime, through a cpuset isolated partition,
-can move the interrupt away with this attribute. A pin to a
-nohz_full-isolated CPU is honored with a warning, rate-limited because the
-write is repeatable.
+Warn once when a package has to fall back to an isolated CPU.
 
-The attribute is created before the hardware is programmed, and a
-programming failure during boot tears DPTI down for good. Remove the
-attribute from the CPUs that already got it: otherwise it outlives the
-feature it controls, failing every access with -ENODEV, while CPUs coming
-online later get no such file at all. A failure after boot is different:
-DPTI stays up, and the attribute keeps reporting hardware state truthfully.
-The other thermal_throttle attributes need no equivalent teardown, as the
-CPUID features and boot parameter gating them cannot be withdrawn at
-runtime.
-
-Although the owner is a per-package property, keep the implementation
-simple and report ownership through the per-CPU thermal_throttle directory.
-A CPU's file is a stateless view onto the same per-package state. This
-mirrors the package_throttle_count attribute.
+Isolation changes at runtime via cpuset isolated partitions are not
+tracked.
 
 Signed-off-by: Ricardo Neri <ricardo.neri-calderon@linux.intel.com>
-Link: https://patch.msgid.link/20261109-dpti-custom-cpu-v1-13-ead8e2d2067e@li=
+Link: https://patch.msgid.link/20261109-dpti-custom-cpu-v1-12-ead8e2d2067e@li=
 nux.intel.com
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 ---
- Documentation/ABI/testing/sysfs-devices-system-cpu |  40 +++-
- drivers/thermal/intel/therm_throt.c                | 139 ++++++++++++-
- 2 files changed, 179 insertions(+)
+ drivers/thermal/intel/therm_throt.c | 47 ++++++++++++++++++++++------
+ 1 file changed, 38 insertions(+), 9 deletions(-)
 
-diff --git a/Documentation/ABI/testing/sysfs-devices-system-cpu b/Documentati=
-on/ABI/testing/sysfs-devices-system-cpu
-index 545687e..73dd75c 100644
---- a/Documentation/ABI/testing/sysfs-devices-system-cpu
-+++ b/Documentation/ABI/testing/sysfs-devices-system-cpu
-@@ -830,3 +830,43 @@ Description:
- 		degradations due to underlying physical CPU contention.
-=20
- 		See Documentation/scheduler/sched-paravirt.rst for more details.
-+
-+What:		/sys/devices/system/cpu/cpuX/thermal_throttle/package_interrupt_owner
-+Date:		November 2026
-+Contact:	Linux power management list <linux-pm@vger.kernel.org>
-+Description:
-+		(RW) Boolean. On CPUs supporting the directed package-level
-+		thermal interrupt, a single CPU per package is programmed to
-+		receive it. This attribute reports and controls whether cpuX is
-+		that CPU.
-+
-+		Reading returns 1 if cpuX currently owns the package thermal
-+		interrupt, 0 otherwise. The owner is per package: at most one
-+		CPU of a package reads 1, and every CPU of the package reads 0
-+		while the package has no owner. A package has no owner until one
-+		is programmed, and none if the hardware does not acknowledge
-+		one. On Intel processors, a package without an owner broadcasts
-+		the thermal interrupt to all of its CPUs. If such a failure
-+		happens while the kernel boots, the attribute does not exist on
-+		any CPU.
-+
-+		Writing 1 (also 'y' or 'on') migrates the interrupt to cpuX and
-+		pins it there, overriding automatic selection. The request is
-+		honored even if cpuX is nohz_full-isolated; a warning is logged
-+		in that case, since a directed interrupt disturbs the isolated
-+		CPU. The write fails if the hardware does not acknowledge the
-+		new owner.
-+
-+		Writing 0 (also 'n' or 'off') releases a pin on cpuX and returns
-+		the package to automatic selection, which prefers CPUs that are
-+		not nohz_full-isolated. If cpuX is nohz_full-isolated and such a
-+		preferred CPU of the package is online, the interrupt moves
-+		there, provided the hardware acknowledges the new owner.
-+		Otherwise cpuX remains the owner and keeps reading 1. Writing 0
-+		to a CPU that is not pinned has no effect.
-+
-+		The pin survives offlining. While a pinned CPU is offline this
-+		attribute does not exist for it, and automatic selection hands
-+		the interrupt to another CPU of the package, which reads 1 in
-+		the meantime. The interrupt returns to the pinned CPU as soon as
-+		it comes back online.
 diff --git a/drivers/thermal/intel/therm_throt.c b/drivers/thermal/intel/ther=
 m_throt.c
-index c8c91a6..1688f63 100644
+index c418471..c8c91a6 100644
 --- a/drivers/thermal/intel/therm_throt.c
 +++ b/drivers/thermal/intel/therm_throt.c
-@@ -18,6 +18,7 @@
+@@ -17,6 +17,7 @@
+=20
  #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
 =20
- #include <linux/sched/isolation.h>
-+#include <linux/sched/signal.h>
++#include <linux/sched/isolation.h>
  #include <linux/syscore_ops.h>
  #include <linux/interrupt.h>
  #include <linux/notifier.h>
-@@ -760,6 +761,13 @@ static void dpti_warn_if_isolated(unsigned int cpu, enum=
- dpti_rank rank)
- 			     topology_logical_package_id(cpu), cpu);
+@@ -672,7 +673,8 @@ static void dpti_clear_all(void)
+ /**
+  * enum dpti_rank - How suitable a CPU is as a DPTI owner
+  * @DPTI_RANK_NONE:		No eligible CPU.
+- * @DPTI_RANK_ONLINE:		An online CPU of the package (automatic choice).
++ * @DPTI_RANK_ISOLATED:		nohz_full-isolated (last resort).
++ * @DPTI_RANK_HOUSEKEEPING:	Not isolated (ideal automatic choice).
+  * @DPTI_RANK_PINNED:		Explicitly requested by the user; overrides any
+  *				automatic choice.
+  *
+@@ -681,14 +683,21 @@ static void dpti_clear_all(void)
+  */
+ enum dpti_rank {
+ 	DPTI_RANK_NONE,
+-	DPTI_RANK_ONLINE,
++	DPTI_RANK_ISOLATED,
++	DPTI_RANK_HOUSEKEEPING,
+ 	DPTI_RANK_PINNED,
+ };
+=20
+ static enum dpti_rank dpti_cpu_rank(unsigned int cpu)
+ {
+-	/* No concept of isolation yet: every online CPU ranks the same. */
+-	return DPTI_RANK_ONLINE;
++	/*
++	 * Prefer a HK_TYPE_KERNEL_NOISE CPU to avoid disturbing nohz_full
++	 * isolated CPUs. The mask is boot-static. No locking needed.
++	 */
++	if (housekeeping_cpu(cpu, HK_TYPE_KERNEL_NOISE))
++		return DPTI_RANK_HOUSEKEEPING;
++
++	return DPTI_RANK_ISOLATED;
  }
 =20
-+static void dpti_warn_if_pinned_isolated(unsigned int cpu)
+ /*
+@@ -731,9 +740,10 @@ static unsigned int dpti_select_cpu(unsigned int pkg_cpu=
+, unsigned int skip,
+ 			best_rank =3D cpu_rank;
+ 			best =3D cpu;
+ 			/*
+-			 * Nothing outranks an online CPU in automatic selection.
++			 * Nothing outranks a housekeeping CPU in automatic
++			 * selection.
+ 			 */
+-			if (best_rank =3D=3D DPTI_RANK_ONLINE)
++			if (best_rank =3D=3D DPTI_RANK_HOUSEKEEPING)
+ 				break;
+ 		}
+ 	}
+@@ -743,6 +753,13 @@ static unsigned int dpti_select_cpu(unsigned int pkg_cpu=
+, unsigned int skip,
+ 	return best;
+ }
+=20
++static void dpti_warn_if_isolated(unsigned int cpu, enum dpti_rank rank)
 +{
-+	if (dpti_cpu_rank(cpu) =3D=3D DPTI_RANK_ISOLATED)
-+		pr_warn_ratelimited("Package %u thermal interrupt pinned to nohz_full-isol=
-ated CPU%u\n",
-+				    topology_logical_package_id(cpu), cpu);
++	if (rank =3D=3D DPTI_RANK_ISOLATED)
++		pr_warn_once("Package %u thermal interrupt directed to nohz_full-isolated =
+CPU%u; no housekeeping CPU available\n",
++			     topology_logical_package_id(cpu), cpu);
 +}
 +
  /*
   * Reselect the owner for @cpu's package and migrate to it, but only on a
   * strict rank improvement.
-@@ -882,6 +890,121 @@ static void dpti_offline(unsigned int cpu)
+@@ -771,13 +788,18 @@ static int dpti_update_owner(unsigned int cpu)
+ 		return 0;
+=20
+ 	ret =3D dpti_program_on_cpu(new_cpu);
+-	if (ret)
++	if (ret) {
++		if (old_cpu < nr_cpu_ids)
++			pr_warn_once("Failed to redirect package thermal interrupt from CPU%u to =
+CPU%u; keeping CPU%u\n",
++				     old_cpu, new_cpu, old_cpu);
+ 		return ret;
++	}
+=20
+ 	if (old_cpu < nr_cpu_ids)
+ 		dpti_clear_on_cpu(old_cpu);
+=20
+ 	pkg->owner =3D new_cpu;
++	dpti_warn_if_isolated(new_cpu, new_rank);
+=20
+ 	return 0;
+ }
+@@ -801,9 +823,14 @@ static int dpti_online(unsigned int cpu)
+=20
+ 	/*
+ 	 * A CPU coming online may be a better owner than the one currently
+-	 * programmed.
++	 * programmed. If the hardware does not acknowledge it, the current
++	 * owner keeps the interrupt: a valid outcome, already reported.
+ 	 */
+-	return dpti_update_owner(cpu);
++	ret =3D dpti_update_owner(cpu);
++	if (ret && dpti_pkg_of_cpu_nocheck(cpu)->owner < nr_cpu_ids)
++		return 0;
++
++	return ret;
+ }
+=20
+ static void dpti_offline(unsigned int cpu)
+@@ -841,6 +868,7 @@ static void dpti_offline(unsigned int cpu)
+ 			     cpu, new_cpu);
+=20
+ 		new_cpu =3D nr_cpu_ids;
++		new_rank =3D DPTI_RANK_NONE;
+ 	}
+=20
+ 	/*
+@@ -850,6 +878,7 @@ static void dpti_offline(unsigned int cpu)
+ 	dpti_config_this_cpu(false);
+=20
+ 	dpti_pkgs[pkg_id].owner =3D new_cpu;
++	dpti_warn_if_isolated(new_cpu, new_rank);
  }
 =20
  /*
-+ * The DPTI owner is a per-package property, but it is exposed through the
-+ * existing per-CPU thermal_throttle sysfs group.
-+ *
-+ * Reading reports whether @cpu is the owner programmed in hardware, not
-+ * whether it is pinned. A released pin therefore still reads 1 until the
-+ * placement changes, and while a pinned CPU is offline the remaining CPUs
-+ * report the automatically chosen fallback.
-+ */
-+static ssize_t package_interrupt_owner_show(struct device *dev,
-+					    struct device_attribute *attr,
-+					    char *buf)
-+{
-+	unsigned int cpu =3D dev->id;
-+	bool is_owner;
-+	u16 pkg_id;
-+	int ret;
-+
-+	ret =3D dpti_lookup_pkg_id(cpu, &pkg_id);
-+	if (ret)
-+		return ret;
-+
-+	scoped_guard(mutex, &dpti_mutex)
-+		is_owner =3D dpti_pkgs[pkg_id].owner =3D=3D cpu;
-+
-+	return sysfs_emit(buf, "%u\n", is_owner);
-+}
-+
-+static int dpti_pin_owner(unsigned int cpu)
-+{
-+	struct dpti_pkg *pkg =3D dpti_pkg_of_cpu_nocheck(cpu);
-+	unsigned int old_pin;
-+	int ret;
-+
-+	guard(mutex)(&dpti_mutex);
-+
-+	/* The pin outranks every automatic choice, so it always migrates. */
-+	old_pin =3D pkg->pin;
-+	pkg->pin =3D cpu;
-+
-+	/*
-+	 * A failed write must not change policy or get silently retried on the
-+	 * next hotplug event.
-+	 */
-+	ret =3D dpti_update_owner(cpu);
-+	if (ret)
-+		pkg->pin =3D old_pin;
-+	else
-+		dpti_warn_if_pinned_isolated(cpu);
-+
-+	return ret;
-+}
-+
-+static void dpti_unpin_owner(unsigned int cpu)
-+{
-+	struct dpti_pkg *pkg =3D dpti_pkg_of_cpu_nocheck(cpu);
-+
-+	guard(mutex)(&dpti_mutex);
-+
-+	if (pkg->pin !=3D cpu)
-+		return;
-+
-+	pkg->pin =3D nr_cpu_ids;
-+
-+	/*
-+	 * Without the pin, a housekeeping CPU of the package outranks an
-+	 * isolated owner. Migrate rather than wait for a re-evaluation that may
-+	 * never come. A hardware acknowledgment failure leaves the interrupt in
-+	 * place, which is still a valid outcome of releasing a pin.
-+	 */
-+	dpti_update_owner(cpu);
-+}
-+
-+static ssize_t package_interrupt_owner_store(struct device *dev,
-+					     struct device_attribute *attr,
-+					     const char *buf, size_t count)
-+{
-+	unsigned int cpu =3D dev->id;
-+	bool want_pin;
-+	int ret;
-+
-+	ret =3D dpti_lookup_pkg_id(cpu, NULL);
-+	if (ret)
-+		return ret;
-+
-+	ret =3D kstrtobool(buf, &want_pin);
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * The selection reads the package's online CPUs; the programming runs
-+	 * remotely on the CPU it picks. Both need the CPU hotplug lock, which
-+	 * this write cannot block on: offlining @cpu holds it while
-+	 * sysfs_remove_group() waits for this write to release its reference on
-+	 * the attribute. Restart the syscall instead, which drops that
-+	 * reference and lets the offline proceed. Avoid busy looping with a 5ms
-+	 * sleep between tries. lock_device_hotplug_sysfs() follows the same
-+	 * approach.
-+	 */
-+	if (!cpus_read_trylock()) {
-+		msleep(5);
-+		return restart_syscall();
-+	}
-+
-+	if (want_pin)
-+		ret =3D dpti_pin_owner(cpu);
-+	else
-+		dpti_unpin_owner(cpu);
-+
-+	cpus_read_unlock();
-+
-+	return ret ? ret : count;
-+}
-+static DEVICE_ATTR_RW(package_interrupt_owner);
-+
-+/*
-  * CPU0 may own the directed interrupt, but the CPU hotplug callbacks are not
-  * called for CPU0 during suspend and resume.
-  */
-@@ -947,9 +1070,17 @@ static __init void dpti_init(void)
-=20
- static void dpti_cleanup(void)
- {
-+	unsigned int cpu;
-+
- 	if (!dpti_supported())
- 		return;
-=20
-+	/* The attribute must not outlive the per-package state. */
-+	for_each_online_cpu(cpu)
-+		sysfs_remove_file_from_group(&get_cpu_device(cpu)->kobj,
-+					     &dev_attr_package_interrupt_owner.attr,
-+					     thermal_attr_group.name);
-+
- 	unregister_syscore(&dpti_syscore);
- 	dpti_clear_all();
- 	kfree(dpti_pkgs);
-@@ -966,6 +1097,14 @@ static int thermal_throttle_add_dev(struct device *dev,=
- unsigned int cpu)
- 	if (err)
- 		return err;
-=20
-+	if (dpti_supported()) {
-+		err =3D sysfs_add_file_to_group(&dev->kobj,
-+					      &dev_attr_package_interrupt_owner.attr,
-+					      thermal_attr_group.name);
-+		if (err)
-+			goto del_group;
-+	}
-+
- 	if (cpu_has(c, X86_FEATURE_PLN) && int_pln_enable) {
- 		err =3D sysfs_add_file_to_group(&dev->kobj,
- 					      &dev_attr_core_power_limit_count.attr,
