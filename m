@@ -1,61 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893590;
-	b=dJBUATTktyUsB3o328MowC6aIDg36MEpBCWNU+lmp7bqR6sZQqkw50GENiKDij64HoRm
-	 7pM5giBgwe+9nHFPjb5wEcbkfWdTTcRcvAgZMDBYT0bNJTolcoVyXm9e6NfQcSxUxMfof
-	 H4FT2+1QwfrsP3Y+BbKBozVMynsyrbHPPU5UHVS+PZDuoq6kJgKU7zic98FrFiFFZOJLw
-	 8wNumpbjzPGTV8cJZYK8ZnoJt+78rh+LG4AvnMkvtxDaspPY4X6yxm/Z5CcSHoUTh69e6
-	 TOkAict+slCCUAmhnqQKCluupi52BsXbdOSW3zuu0Ggfdn9fkVAWKRKDWCbOdbYSMBA==
+	t=1796893816;
+	b=tWxAOTtrzVAGtomc0jo3036uBgzJTQr5Wb3Z4I4x1vFkk8MKGdq1KAVec5WUIhyUqGgC
+	 fFbWuWxpVCYrPFn1lpcOImqBLzdHYfkXP/Fsx1uuVkVbgook0ZC+l4NtHKdNl1AP1K9HE
+	 xA7j+8VytMPhWoqoPZDGtGgyA/yat8XyCZIcOEAPXdG9ub/lNXXQzdguqraaucb7g+OOa
+	 okG6t6dABfrpahz8NDLMEu5xA1W9t9bJoJbtmY19hpRTW245kmZzSxnrlcbvuU0+tHoQY
+	 pHWgr92dg/Ej50m9biGqzYwWJ2hPcsCUc8GERFi+5tuo6NVetH1fcvP9YRbudA4BToA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893590;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:
-	 Feedback-ID:X-SES-Outgoing;
-	bh=LFUp8KI60ss+VEwn7XmPPijexwXvbpUGPlzNVgjdBNE=;
-	b=2wKTVvEI/AlgUKOBPRlAgoWlWmBhszaIm0KqPLyNePPdLqYsFUt1lDt+DHH2wHl5hdmm
-	 EefbUzF2OfSx5CCTwgL+zqo4oqc2OFEgbLbSDNRPfnZ1uQ5eaJbDXRmNO8saMSWmDDzhZ
-	 8kSxWELJRsSYFwxpj+WeCuZjY5F6w5BnwfPdKJlXzKM14KMkC+N310B7OScGViPgTZSEJ
-	 dtcS+ZCXDBni6RJOi4v+t4AHMAVXiWDteabyz33y4VrU0tlhp7p/8S3FRwkBE2Ghr77xv
-	 +jtBAyJWpMkxuKwF35hmCgc6uWzIcqkAQTKqfyWAeG+GQC4y84OjtcK0eyRhrzvKGEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893816;
+	h=DMARC-Filter:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
+	 Subject:X-Mailer:References:In-Reply-To:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=wq8wrFlBqrD2A/WoUtk7KKKoT4gLGRAUgSYWo+4MXlc=;
+	b=vsf/LRHIKOyQztDBK2/JoES+XmbWtDrY5beGYKd6CEuvrTYNpU2mbOEsUO+jtBD5BBIj
+	 ugCgoLSY37zm3bF6pt47BkarNQH3qW0uyahDmG1gCceZNEZzGTtvZ5PG/iE+Q40281WtM
+	 QTQMY7COWDcq87LKt3AtrVredHe6L3wTfdLS5W4yPjAK5SY6Gw/LEXXTDkuWDLtyuZxF8
+	 h3czCmaWHH0KTxg2agxD0a2Na8VIOIPH8Sd+Km7S2QZ3Ws3NRS/rmmwbFpzyL0IjYlx4T
+	 BGTLG1N73ZzESG7mzvLWF1fM6VAiYGDbENuPiJPCh1+MVHTK7KfqD5FoanDJp1EspPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=chinamailservice.com;
-	spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com;
-	dkim=pass header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=6CxXgkOG;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=fwHfLvuk;
-	arc=none smtp.remote-ip=23.251.234.100
-Received: from e234-100.smtp-out.ap-northeast-1.amazonses.com (e234-100.smtp-out.ap-northeast-1.amazonses.com [23.251.234.100])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=bYFgRkx4;
+	arc=none smtp.remote-ip=80.241.56.161
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D88AC606A31A
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 09:06:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D88AC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=chinamailservice.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0099606A329;
+	Thu, 10 Dec 2026 09:10:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0099606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=6CxXgkOG;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=fwHfLvuk
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n; d=chinamailservice.com;
-	t=1796893588;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
-	bh=LFUp8KI60ss+VEwn7XmPPijexwXvbpUGPlzNVgjdBNE=;
-	b=6CxXgkOGXlQJhRkQpEsGlOcl9MjujVjLeb4BtE2ZlFUD0cK9CuvzTiiXxEr4wr24
-	tgNmgqZR8ygwLweuKpD7LcHJ4EwIkimXiLdSIwLD+lfkRB+p2+ydavJ6MeISC9nSceO
-	yvkRGsE0P3sBh2SAZZZJmsvBudnxuBOaRZZ91LK/tsrKhSJMK70bNIwBSDpaMSPTeGH
-	Gk/ZdRo+j9CZU6GQU40ST8AZdKefst4xxjizBMj8XmWx1ViQqtxmFpC4s9CRytH0N3P
-	j/mA1XbLOSDHcx+p3mV31TkrlvPY18CqkPLn2K05LkmqGV4MTPSOHubiJM/8h4k2Ngs
-	71X+G4zLrQ==
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796893588;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
-	bh=LFUp8KI60ss+VEwn7XmPPijexwXvbpUGPlzNVgjdBNE=;
-	b=fwHfLvuki7GUSceOdbgvS9GdL5lRi43UORSPtUaGTyU36X4332Z8FdtS5JG1HoQ8
-	Uh8PlpiLc+lxDm+6r+8wKIwTa3kOEBWQUbA+lEofHrLzQXMVFBJuUaj0v4G+qn9w+Mz
-	NZ/9GEAYde6IaNTmX2KVlmCefFs6UTxYam8dlhjQ=
-From: Customer Care <care@chinamailservice.com>
-To: linux-pm@vger.kernel.org
-Subject: =?UTF-8?Q?Scheduled_suspension_of_your_AWS_account=E2=80=8C=E2=80=8B?=
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=bYFgRkx4
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jlRk33XVGzKpB2;
+	Thu, 10 Dec 2026 10:10:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796893804;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=wq8wrFlBqrD2A/WoUtk7KKKoT4gLGRAUgSYWo+4MXlc=;
+	b=bYFgRkx4sKwaCEB4mSRUTlvXwcUUOuFHA6jzNziE2p5omj/VfteQD7JzL5hNssRIWQ4De6
+	ZsMxkPeniNoebTb3F5GFab/sl1LB4F1SeRk6mysE/K/9Q8chfUlSEKeSVAZbUuus2wSFOT
+	2IcbmmrSo01uPbn1tZQ3ZWk3nNccxXsRmi+edJqQcpxK/20rlexofOZB/4w2wW8/lIrOqa
+	eS2tYHch/HqPapkKqzoPeoMAswyNrLuw40QhMZTVR+3CpzrrAjE+WXYqRoPVeFIn00OAK8
+	uoaNRlMvMbZ1pkMvLIxudZW8Y0gdf09bW3Ohu7f3RuJhU3nUExcxZDoPEpK8cQ==
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -64,25 +59,107 @@ List-Subscribe: <mailto:linux-pm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-Message-ID: <010601a25f343c8e-28bc7e49-3ce0-4172-81f8-05eb4dc812e8-000000@ap-northeast-1.amazonses.com>
-Date: Thu, 10 Dec 2026 09:06:28 +0000
-Feedback-ID: ::1.ap-northeast-1.Ft7eluOYmSKQUkTcnI8PM+9Xat6Asi8qc1bS/8WgUkQ=:AmazonSES
-X-SES-Outgoing: 2026.12.10-23.251.234.100
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 10 Dec 2026 17:09:36 +0800
+Message-Id: <DNGXOL48GUTL.120GOBLLD2STI@mailbox.org>
+From: "Shuwei Wu" <shuwei.wu@mailbox.org>
+To: "Jiayu Du" <duge1256@gmail.com>, <daniel.lezcano@kernel.org>,
+ <rafael@kernel.org>
+Cc: <rui.zhang@intel.com>, <lukasz.luba@arm.com>, <robh@kernel.org>,
+ <krzk+dt@kernel.org>, <conor+dt@kernel.org>, <dlan@kernel.org>,
+ <troy.mitchell@linux.spacemit.com>, <pjw@kernel.org>, <palmer@dabbelt.com>,
+ <aou@eecs.berkeley.edu>, <alex@ghiti.fr>, <p.zabel@pengutronix.de>,
+ <me@ziyao.cc>, <linux.amoon@gmail.com>, <shuwei.wu@mailbox.org>,
+ <linux-pm@vger.kernel.org>, <devicetree@vger.kernel.org>,
+ <linux-riscv@lists.infradead.org>, <spacemit@lists.linux.dev>,
+ <linux-kernel@vger.kernel.org>, <ipedrosa@redhat.com>,
+ <aurelien@aurel32.net>, <srini@kernel.org>
+Subject: Re: [RFC PATCH 0/3] Add polling temperature monitoring for SpacemiT
+ K3
+X-Mailer: aerc 0.21.0
+References: <20261204142313.137015-1-duge1256@gmail.com>
+In-Reply-To: <20261204142313.137015-1-duge1256@gmail.com>
+X-MBO-RS-ID: 8810c2b880dae3aa584
+X-MBO-RS-META: brs7os6ac4ekdzo8tb4dh6g15ectsqkx
 
-Hello,
+Hi Jiayu,
 
-An unpaid balance on your AWS account has placed it in the suspension queue=
-. The suspension takes effect on 15 December 2026.
+On Fri Dec 4, 2026 at 10:23 PM CST, Jiayu Du wrote:
+> This series adds polling temperature monitoring for the SpacemiT K3 SoC.
+> It exposes seven on-die sensors for the SoC, VPU, GPU and four CPU
+> clusters through the thermal and hwmon interfaces. It does not add
+> thermal trips, cooling maps or interrupt-driven updates.
+>
+> This series depends on the K3 eFuse v4 series [1], which provides the
+> NVMEM driver and the primary and backup voltage reference calibration
+> cells.
+>
+> Tested on a SpacemiT K3 COM260 Kit after a cold boot. All seven channels
+> reported temperatures through both the thermal and hwmon interfaces.
+> The test kernel also included the separate SoC information patches,
+> which are not required by this series.
+>
+> TSEN CFG bits 25/26 still need clarification. After enabling the sensors,
+> the downstream driver [2] sets both bits, reads back CFG, clears both
+> bits and reads it back again. This RFC leaves those bits unchanged.
+> I have asked SpacemiT what these bits control, whether this sequence is
+> required, and whether there are any timing or readback requirements.
+> I am waiting for their reply.
+>
+> Feedback on the initialization sequence and testing on other K3 boards,
+> including the Pico-ITX, would be welcome.
+>
+> [1] https://lore.kernel.org/all/20261129144250.3212056-1-duge1256@gmail.c=
+om/
+> [2] https://github.com/spacemit-com/linux-6.18/blob/k3-br-v1.0.y/drivers/=
+thermal/k3-thermal.c#L242-L251
+>
+> Jiayu Du (3):
+>   dt-bindings: thermal: Add SpacemiT K3 temperature sensor
+>   thermal/drivers/spacemit/k3: Add temperature sensor support
+>   riscv: dts: spacemit: Describe K3 temperature monitoring
+>
+>  .../bindings/thermal/spacemit,k3-tsensor.yaml |  82 +++++++
+>  MAINTAINERS                                   |   6 +
+>  arch/riscv/boot/dts/spacemit/k3.dtsi          |  51 ++++
+>  drivers/thermal/spacemit/Kconfig              |  11 +
+>  drivers/thermal/spacemit/Makefile             |   1 +
+>  drivers/thermal/spacemit/k3_tsensor.c         | 224 ++++++++++++++++++
+>  6 files changed, 375 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/thermal/spacemit,k3=
+-tsensor.yaml
+>  create mode 100644 drivers/thermal/spacemit/k3_tsensor.c
+>
+>
+> base-commit: d6bcfc94eb4da6e089c5473970cd96727292fd97
+> prerequisite-patch-id: 46efc135593cf02c0fe0e4ecee64414c6a0bf4ae
+> prerequisite-patch-id: 90781adce6b9f5e27c5460e3e49b0fa28455fcd9
+> prerequisite-patch-id: 54588ceef7a5671170d430e464d41ea2cb1cca01
 
-Sign in to your AWS console to settle the balance and remove the account fr=
-om suspension.
+Tested on SpacemiT K3 Pico-ITX board running mainline kernel 7.4.0-rc6.
+All seven thermal zones reported temperatures between 22.5 and 26.4 =C2=B0C=
+.
 
-Kind regards,
-Customer Care
+~ # grep -H . /sys/class/thermal/thermal_zone*/type
+/sys/class/thermal/thermal_zone0/type:soc-thermal
+/sys/class/thermal/thermal_zone1/type:vpu-thermal
+/sys/class/thermal/thermal_zone2/type:gpu-thermal
+/sys/class/thermal/thermal_zone3/type:cluster0-thermal
+/sys/class/thermal/thermal_zone4/type:cluster1-thermal
+/sys/class/thermal/thermal_zone5/type:cluster2-thermal
+/sys/class/thermal/thermal_zone6/type:cluster3-thermal
 
-https://us-east-2-suspension-notice-c529.s3.us-east-2.amazonaws.com/account=
-/suspension.html
-=E2=80=8B=E2=80=8C
+~ # grep -H . /sys/class/thermal/thermal_zone*/temp
+/sys/class/thermal/thermal_zone0/temp:24750
+/sys/class/thermal/thermal_zone1/temp:22500
+/sys/class/thermal/thermal_zone2/temp:25750
+/sys/class/thermal/thermal_zone3/temp:26375
+/sys/class/thermal/thermal_zone4/temp:23125
+/sys/class/thermal/thermal_zone5/temp:24750
+/sys/class/thermal/thermal_zone6/temp:23375
+
+Thanks!
+
+Tested-by: Shuwei Wu <shuwei.wu@mailbox.org>
