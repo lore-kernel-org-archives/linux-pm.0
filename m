@@ -1,78 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796914878;
-	b=v4vUQf20pPjJHFCb0Ihktrj6YkoKe6qX52EytUBfIEgwu/Tu2yLfjGsRF+uNUzcdE9GS
-	 SExd/vSd7wPSPRuD/qWxDvyjCvImVqIh9QIsRIp2uPi2R7t3DeFGZPYeEg4zdRf5sMUBG
-	 uV4ZsoDUCwB+HiVptb4QucBK18MSIY9krNVM8sVj9h7kiSBz1vYcv/QuIXntLY9B2uX/t
-	 pra/giOJRuf+VbWpXip4aNPmuwPK1afXLCh+NolnYx4YtXhAbLRNL/+Nq8jeoCcTv3sfo
-	 WKhG4ZOoH87FQkeacI8/I41pi57qXh0+vn3+c0fLV/iSWfC/AU+Efn5eNfXMQkLaEvw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914878;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LW5OIb8VthWpnEcNJKN/M2bRZAsSNGKb74DLV+atibI=;
-	b=jqJlKJjv581BhpTZ3lzxaTz7TbocSI/ovtD2rdIwNf+bU+ixP0pqO8ukD0YaRLXoz4sk
-	 vqr7BkR1mffnounoprXNUZUWAnw02hv1L7fXWx87GsVcrg8JgDuan0bGMA4KQ5txaNj3x
-	 bqnZjkgFexKYGs2SLbcpE56MLy9tKrmKgCClaCc6BvvZU7r467WqR3hs3u7nK1RjmYjKS
-	 COJqtzWehtQzPyYR7syzYik4RJylEkVXJiSe5TQtBdrrBx1rwBDI1q+C7cw2nR0nbtxTl
-	 xa5PR2IQBpphlfvcpIkGTW00CKj/rWlslZy6P2TuDMYNv/gnxqty25Sm5tp7ep/s6rA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NaerUCoJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C807606A69F;
-	Thu, 10 Dec 2026 15:01:18 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NaerUCoJ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796914878;
-	b=JgvF5saSYbwVvKABgCCQO7+EXreneUfduwBpaF5EFkeaLybPiHon7OTEWiuBm6tuETwR
-	 n+44zHc7CwTUE63aXW9PghO00aoWTxVlQus6KlXDaRjpNE0/Hlp/F6XETqDyC+492A2+n
-	 3qUzgqWruooKtxhzFCera5aGVcZIsLYaOhCSAJyoNOQxMSiddTmXPp6fRgiGyjbgVPH56
-	 jfHwIsDAR5O7c1YZOOemg+7Vq1/YMAGePweR3lQX++8KDKeyxKz/qMhl5M7KHFrd+Faxi
-	 mSe4POIzYJO2/ao04DG1i2iC18sAgyxzRPxlcjjCoZlSBwznSce+p8+HlnxOUkAjVAg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796914878;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LW5OIb8VthWpnEcNJKN/M2bRZAsSNGKb74DLV+atibI=;
-	b=Sy8bumPgIn9zrC9rb7N7SnOIMqwvDYhQu2OfK4adOaxqentRFoKYHAgimoPFXpg4rtZQ
-	 UGr0vvT+fGxwWOs/vHQbcOgfx2CyOyyakbhJsOtKTd73QsmpheQ9tAmVrnqRPfUiRHzU4
-	 AuVMXmbVLe/xGdipn4MsQYjd01CjVLz6zf6/cm+Wi6nT9WHMkfwoRCC1d38mfVaLnqeyY
-	 qo6W/yv0q4fgElYkQdfCvhJf7ifnWZkR6MMeGaHxFcusSaTn/nuY6BTXbb8YhlYx9osph
-	 QwTiWBEdOG63RBaUucF6/6m37XLEBUZv7IxAYfthwwzULgeeKan/K4xltRX64zJ51vA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796916098;
+	b=uuESFpZAKiHOV5QcolyW85RgH6QE/8RdCOS5mjRpRFemwDsb6SUVby+c265yTp8GAId8
+	 BYYpo3/qVZpp08nPzJfHV4U3ak4CRPt+A7DazcmDZwRZbma20O1yXNRbJIBLoReAv4eUx
+	 SJ3lcLxUbS0DoIpfIn/M0mnQHtjtCMulNEWluHTA71hbGi6XisvkuDWywOxFGqEXiHA+k
+	 4x+qxXrIPc4iBe991eDWET5NfkguNEeRUuJfNrtbRhYY23/+uQ3ZEu/vXrFeVU1ps5W7Q
+	 QA47Q3aOtF3o2n4JbtxBLmdVp/aZivMHrAoFbJFvxRVRqmINPtrs8fC3x22oiA4N63w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916098;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=+vD1YDkeljXJEPHNwwHeA8YhIU/whfoD42opZ/lTr7k=;
+	b=1kTSgTcavM1jH8Ecq+84U1bqKpp75qo9TLQy/V5D/ypVpjHPPQkr1CFkCkoRQ7ECLqGA
+	 MPZOAtqnMMdXQT9u5XNtIYO/8xVRob0ZnjMVbBt9wBX8JgQI7VYopprQqsQ/lNtq1jXWt
+	 +xDd8oqc7t9StBRDG1gLr7KDsC0w8se1bwHoFxRDoJRxO30f88kiXMHnEfuRjzePwx3g/
+	 8m0ve+VGM5YwOYan03jMxHXCipA1lRWnDBHrU6U8c3IGB1ZU6MIw+EvD03tNM2NbRRTFf
+	 zEH/M+F86RfXpveDcsCgzn05bjfJX972B7WUa887/5Ol6gaOj3KEV1z750K0fYhq+KA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=LytB1BTZ;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=36eYenzF;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A992F1F00A11;
-	Thu, 10 Dec 2026 15:01:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796914878;
-	bh=LW5OIb8VthWpnEcNJKN/M2bRZAsSNGKb74DLV+atibI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=NaerUCoJ19sEStG7ws2MM4CDa0/GkKTICqqzoH+w1KdvL7IlxiipeLueSlBb4lTjf
-	 /Qxd6tYuV9vPPfus4Uz2VEOxXKMhbYd1QpzwpwMp0oH+vnQgOjF7Btx9zUkmAbvkfI
-	 YPXV+VnMqtdmoZ7q8R3V1/O/F2VBOygqo34QZ/lAh6J+YEQBrDrhYWokO4Rn68In27
-	 XMGSpruURJDRKPh2RlXokLtuK5P2ZJmCLB/qZnC1epSAqbZVXgEKWd8TIiv1XrUQz6
-	 OqLcHufeSu3in+hatkq31C+JcqssJ0XejrjxDI9yVxqQpO5pTA/myJ32Q2xN2pJ6CK
-	 RGtWEB8a8yRwQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 364D35211E;
-	Thu, 10 Dec 2026 15:01:17 +0000 (UTC)
-From: Chuan Liu via B4 Relay <devnull+chuan.liu.amlogic.com@kernel.org>
-Date: Thu, 10 Dec 2026 23:01:01 +0800
-Subject: [PATCH v2 3/3] cpufreq: dt: Support multi-clock OPP tables
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EA94606A327;
+	Thu, 10 Dec 2026 15:21:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EA94606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=LytB1BTZ;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=36eYenzF
+From: John Ogness <john.ogness@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796916095;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+vD1YDkeljXJEPHNwwHeA8YhIU/whfoD42opZ/lTr7k=;
+	b=LytB1BTZ2KVx+dh8tz1DibI1hlhog9j0ks79lDPDRLeLZnN/Kj05W6VxSX4h4H9bVkxI1x
+	j/BIq/J1KtaCDHaBHPynpqMR9pxkT9JidwWHEy8ABeeKQU8vfEmJt8bHa6P6ScmZn/st3T
+	IqcdLyUa2QT75scE2sgmoH/kcUYiUTDgISCpImGe5SwE2GFv+ENKNLFNaw9h7ywyyMirEE
+	sf4bW8tfo901+1CWy863f/b8JL/P/vhVsRwHSd50iV9g7KbtfbVsMxKNpqtAMYq6tw/gT0
+	6DJrpqnUV5T3K0b7kWujhdz83nm7VNyXzT2lJFI11hwLm/krc33KP7dWRk7PLg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796916095;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+vD1YDkeljXJEPHNwwHeA8YhIU/whfoD42opZ/lTr7k=;
+	b=36eYenzFr1rrGvsxqHhEa1qgoaJx3OYXZDv3i7kudoG0gEunnFp5z64j/Cjn9CQJcJlj32
+	vR6T379jyZc0HJBQ==
+To: Jelly Jia <jelly.jia@cixtech.com>
+Cc: Petr Mladek <pmladek@suse.com>, Steven Rostedt <rostedt@goodmis.org>,
+ cix-kernel-upstream@cixtech.com, Sergey Senozhatsky
+ <senozhatsky@chromium.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Sudeep Holla <sudeep.holla@kernel.org>, Cristian Marussi
+ <cristian.marussi@arm.com>, printk@lists.linux.dev,
+ linux-pm@vger.kernel.org, arm-scmi@vger.kernel.org,
+ linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [BUG] printk/nbcon: IRQ-side console flushing causes SCMI
+ timeouts during resume
+In-Reply-To: <axp768dsfhNBI0vf@ubuntu>
+References: <axkojoXFqfR6LI0f@ubuntu> <874iclzceu.fsf@jogness.linutronix.de>
+ <axp768dsfhNBI0vf@ubuntu>
+Date: Thu, 10 Dec 2026 16:27:34 +0106
+Message-ID: <87y09xxitd.fsf@jogness.linutronix.de>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -82,103 +78,108 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-opp_core-v2-3-ee08f482ac24@amlogic.com>
-References: <20261210-opp_core-v2-0-ee08f482ac24@amlogic.com>
-In-Reply-To: <20261210-opp_core-v2-0-ee08f482ac24@amlogic.com>
-To: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>, 
- Stephen Boyd <sboyd@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
- Viresh Kumar <viresh.kumar@linaro.org>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Chuan Liu <chuan.liu@amlogic.com>
-X-Mailer: b4 0.14.1
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796914875; l=2479;
- i=chuan.liu@amlogic.com; s=20240902; h=from:subject:message-id;
- bh=kDGr5keUDktcpoLe5KBsDt8tdt0gGiQ6GaeZwxIpTqs=;
- b=2K87jPSQJ/I0rhjjfvE+AovzZyJFnx4DbYw/tQize/JBpAC1+jEQOWvagfj7tEyFnMDRAtt5i
- IilifC6+ExgD6+cK5yl4QFhcX0aWC/yW8ibPnpWpDGK7K27PM0APdb/
-X-Developer-Key: i=chuan.liu@amlogic.com; a=ed25519;
- pk=fnKDB+81SoWGKW2GJNFkKy/ULvsDmJZRGBE7pR5Xcpo=
-X-Endpoint-Received: by B4 Relay for chuan.liu@amlogic.com/20240902 with
- auth_id=203
-X-Original-From: Chuan Liu <chuan.liu@amlogic.com>
-Reply-To: chuan.liu@amlogic.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
-From: Chuan Liu <chuan.liu@amlogic.com>
+On 2026-12-10, Jelly Jia <jelly.jia@cixtech.com> wrote:
+> We need no_console_suspend to keep the console available while debugging
+> STR problems. We enable PM logging to observe callback timings and
+> wakeup information throughout suspend and resume, including the stages
+> before normal console output is restored.
 
-The cpufreq-dt driver currently changes frequency through
-dev_pm_opp_set_rate(), which is intended for single-clock OPP tables.
+But no_console_suspend is only interesting if you are trying to debug a
+hang during the suspend/resume process. If you can successfully
+suspend/resume, you are better off investigating the timing without
+no_console_suspend. All printk's are still logged and timestamped. They
+are just not sychronously output. In fact, you can use loglevel=0 and
+just look at the recorded timings with dmesg.
 
-For multi-clock OPP tables, use the primary clock frequency to
-find the target OPP, and pass the complete OPP to
-dev_pm_opp_set_opp(). This lets the OPP core configure all clocks
-through the table's config_clks callback.
+>> Are you trying to debug a particular suspend problem?
+>
+> Yes. We are investigating problems encountered during STR testing on
+> this platform. The reported SCMI timeout shows that the diagnostic
+> output can itself introduce an additional failure: printk in a wakeup
+> IRQ handler drains the console backlog with IRQs disabled, delaying
+> SCMI response interrupt handling. This interferes with our debugging
+> and makes it difficult to distinguish the original STR problem from
+> failures introduced by console logging.
 
-Keep the existing dev_pm_opp_set_rate() path for single-clock OPP
-tables. Use dev_pm_opp_get_clk_count() to select between the two
-paths.
-Signed-off-by: Chuan Liu <chuan.liu@amlogic.com>
----
- drivers/cpufreq/cpufreq-dt.c | 27 +++++++++++++++++++++++++--
- 1 file changed, 25 insertions(+), 2 deletions(-)
+Yes, it will certainly interfere. Synchronous printing focusses on
+message printing reliability. That is why I am suggesting not to use
+synchronous serial console output to debug your timing problem during
+suspend.
 
-diff --git a/drivers/cpufreq/cpufreq-dt.c b/drivers/cpufreq/cpufreq-dt.c
-index 7d5079fd1688..feda57a81ad4 100644
---- a/drivers/cpufreq/cpufreq-dt.c
-+++ b/drivers/cpufreq/cpufreq-dt.c
-@@ -31,6 +31,7 @@ struct private_data {
- 	struct device *cpu_dev;
- 	struct cpufreq_frequency_table *freq_table;
- 	bool have_static_opps;
-+	bool have_multi_clks;
- 	int opp_token;
- };
+If I understand you correctly, you want the IRQ disabling in
+__nbcon_atomic_flush_pending_con[0] to instead only disable the IRQ for
+the serial driver. Although technically possible, there is nothing in
+place that could provide this functionality.
+
+Below I have a horrible (untested) hack that should accomplish this. But
+it will only work if the pl011 is the _only_ nbcon driver you have
+registered.
+
+Is this the kind of thing you are expecting or am I missing the point?
+
+John Ogness
+
+[0] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/kernel/printk/nbcon.c?h=v7.4-rc6#n1583
+
+diff --git a/drivers/tty/serial/amba-pl011.c b/drivers/tty/serial/amba-pl011.c
+index c5e3b120060f9..339555e993167 100644
+--- a/drivers/tty/serial/amba-pl011.c
++++ b/drivers/tty/serial/amba-pl011.c
+@@ -3131,6 +3131,10 @@ static int pl011_suspend(struct device *dev)
+ 	if (console_suspend_enabled && uap->port.suspended &&
+ 	    uart_console_registered(&uap->port))
+ 		clk_disable_unprepare(uap->clk);
++	else if (uart_console_registered(&uap->port)) {
++		pl011_write(0, uap, REG_IMSC);
++		pl011_write(0xffff, uap, REG_ICR);
++	}
  
-@@ -51,9 +52,23 @@ static struct private_data *cpufreq_dt_find_data(int cpu)
- static int set_target(struct cpufreq_policy *policy, unsigned int index)
- {
- 	struct private_data *priv = policy->driver_data;
--	unsigned long freq = policy->freq_table[index].frequency;
-+	struct dev_pm_opp *opp __free(put_opp) = NULL;
-+	unsigned long freq = policy->freq_table[index].frequency * 1000UL;
- 
--	return dev_pm_opp_set_rate(priv->cpu_dev, freq * 1000);
-+	if (!priv->have_multi_clks)
-+		return dev_pm_opp_set_rate(priv->cpu_dev, freq);
-+
-+	/*
-+	 * The cpufreq frequency table is based on the OPP key, which
-+	 * corresponds to the primary clock's rate. Use it to find the
-+	 * target OPP, then let the OPP core configure all clocks through
-+	 * the config_clks callback.
-+	 */
-+	opp = dev_pm_opp_find_freq_ceil_indexed(priv->cpu_dev, &freq, 0);
-+	if (IS_ERR(opp))
-+		return PTR_ERR(opp);
-+
-+	return dev_pm_opp_set_opp(priv->cpu_dev, opp);
+ 	return 0;
  }
- 
- /*
-@@ -245,6 +260,14 @@ static int dt_cpufreq_early_init(struct device *dev, int cpu)
- 				__func__, ret);
+@@ -3151,6 +3155,8 @@ static int pl011_resume(struct device *dev)
+ 		ret = clk_prepare_enable(uap->clk);
+ 		if (ret)
+ 			return ret;
++	} else if (uart_console_registered(&uap->port)) {
++		pl011_write(uap->im, uap, REG_IMSC);
  	}
  
-+	ret = dev_pm_opp_get_clk_count(cpu_dev);
-+	if (ret < 0) {
-+		dev_err(cpu_dev, "failed to get OPP clock count: %d\n", ret);
-+		goto out;
-+	}
+ 	ret = uart_resume_port(&amba_reg, &uap->port);
+diff --git a/kernel/printk/nbcon.c b/kernel/printk/nbcon.c
+index 5f8afaca88665..150868e713b23 100644
+--- a/kernel/printk/nbcon.c
++++ b/kernel/printk/nbcon.c
+@@ -1565,6 +1565,7 @@ static int __nbcon_atomic_flush_pending_con(struct console *con, u64 stop_seq)
+ {
+ 	struct nbcon_write_context wctxt = { };
+ 	struct nbcon_context *ctxt = &ACCESS_PRIVATE(&wctxt, ctxt);
++	unsigned long flags;
+ 	int err = 0;
+ 
+ 	ctxt->console			= con;
+@@ -1580,7 +1581,11 @@ static int __nbcon_atomic_flush_pending_con(struct console *con, u64 stop_seq)
+ 		 * and then calling into a driver that will deadlock trying
+ 		 * to acquire console ownership.
+ 		 */
+-		scoped_guard(irqsave) {
 +
-+	priv->have_multi_clks = ret > 1;
++		/* HACK: For suspend, rely on drivers to have disabled their interrupts. */
++		if (!console_irqwork_blocked)
++			local_irq_save(flags);
 +
- 	ret = dev_pm_opp_init_cpufreq_table(cpu_dev, &priv->freq_table);
- 	if (ret) {
- 		dev_err(cpu_dev, "failed to init cpufreq table: %d\n", ret);
-
--- 
-2.42.0
-
-
+ 			if (!nbcon_context_try_acquire(ctxt, false))
+ 				return -EPERM;
+ 
+@@ -1593,7 +1598,9 @@ static int __nbcon_atomic_flush_pending_con(struct console *con, u64 stop_seq)
+ 				return -EAGAIN;
+ 
+ 			nbcon_context_release(ctxt);
+-		}
++
++		if (!console_irqwork_blocked)
++			local_irq_restore(flags);
+ 
+ 		if (!ctxt->backlog) {
+ 			/* Are there reserved but not yet finalized records? */
