@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918507;
-	b=30Xgh3pfpVKlBqK6VDnSvVCgds1D1CGT+z97r5t/i6idM7idgp5IWcsyB739I7QpFl99
-	 m0ZlZgoe+ItUqaUKT30U8piYC+ewilEOUO9aTxJBtauiHBX5BwkV+r6AWjhb94ba6murG
-	 BdzCsqIKCuftHIAZomWfnUh6vRV2Wvfcw3infO/QFRlVEyRl1eWCvTY93FAl8rRlGtBhw
-	 beWNCNYBe0WOC6MIzixSk2xdvWTfoNcg6XFNqbZxqmgPzghPxMKNrpi37mqWfOiT/UFVg
-	 g+v0lHb0tr/Tzq3qZ7ENEQU6dqfo3tA5VS+nLx8OKJC3qOM0NvJ9lAmc8dvhHJznOUw==
+	t=1796918509;
+	b=gHdCEGaq1tx1ftu023muIfY3EY02L1D2TgjADNCBAELx8FUMPbK4z/kB1wGKhps2W/zj
+	 h0iNBSIgE6KDPfmV+U5Nmnzn8ggod45kEbihQDZRlAtYJ20BBIrNSwjQZCJsYcI5EBMGT
+	 nKKYOV6IgezxnpPPirdOhnKQ+HhBLw8emA3leBkKit4uRO1a9skWHhjV/TZ5NUwuA8x2W
+	 IojJHBtgqsCoigXYZB2sccRqWNQ1DIMt/sw4QaVtCcerrUe/3YMvU471UlcoTIMmMM4Bw
+	 bTr4h0WI4qV61kg6KjM10EV/+bhc3vfQ14eJExDp8PJE2g38oWcd4luwL6Uy3y07qjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918507;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918509;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=Wv7hp50+rsB7VuMA9lsuvRdkZhewf7VL8iw8+g71ywE=;
-	b=12tnNSWWecFJ5djNX1KF3a48xiwRdXL/4GWRUVwTaU8SQ4j+yDMEX/fnmJ9e/mwv5n54
-	 oUy5NIaqFztzmp1dgFdA0SmhoDhAZTRg2YFfPK62ys1MFWokm7YAn0xXcAq6JAGNMkV26
-	 U1x+mxP7sH9BqG690Wl9YDKccg8elUFKTXjHsXo6UuWRV6Zn9uDyJZeFayctMh5tSDrkx
-	 VFYPxFgjY3CDgJ3y2q8lsjkT2DjA8hFM3ROTa5xk8O1bYnIV3u3kJtuQpyujseC8svHRS
-	 Yddwvext99bfsIRWP46JoU1KfoEM4hxxuwC0CyAU8PxFVaTwwDS+b92vApezEtru1aQ==
+	bh=/XGMIsDMIqS66nYIdkjEF9aYRBjj4Hv4ZppogNboTN4=;
+	b=bUXVIzdoRYLIe5jn6lBQh/rSEfXN6Q9PoT6gbRZdaCWJE/J6S/DkzFDSZRi9wM6VLbGH
+	 G3/nHIuJVv8wdMa4TrH9Jr3uOl+XtHjPUDazDUKw7br74ydM3unuUIu0R5CUKnXubudDS
+	 UdrM5W8XqhaoDvmpLA0zMn1vtWXD/Haxg4ChvEdESejTCwTmTvf9GYQned/Cm+lrXcuG9
+	 Fooucx2asKXX0mdW62i5sTDHuOFIPIQP/6O2sAkBFXmSVXFonT5NdM5E81DuekBWV+VGy
+	 rs/emRKsD1joLsHtif79JC/doi83yFStoK0GxUXsgwjeJxLFl+mUhUYToou2k60HrnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fwZXSUMA;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=B66fu8fB;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=KEV8uELq;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="8rb/1zk9";
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85C19606A31D
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 16:01:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85C19606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84113606A31A
+	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 16:01:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84113606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fwZXSUMA;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=B66fu8fB
-Date: Thu, 10 Dec 2026 16:01:43 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=KEV8uELq;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=8rb/1zk9
+Date: Thu, 10 Dec 2026 16:01:45 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796918505;
+	s=2020; t=1796918507;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Wv7hp50+rsB7VuMA9lsuvRdkZhewf7VL8iw8+g71ywE=;
-	b=fwZXSUMA/krDZl0k+ggjNveomIvoTvhfho13yWgKM7rGO4FiXCxLKxnQjpM/BEFbx1hYiJ
-	/YHBDIp0XXJesAtEBgII6Mf/Q+1TRyq6s4HQ5eCwvcFgLDQ8zqoMeHfilTxtH/qg4PMyu2
-	UumzGAj0hY1o0JsKERJ15B7OctfH8f0oHTKhlZp1O/gHWQHiOZDEEp4rxF7BOQSgtFQh0N
-	rITAVHUxtl0pLGskwoDqh7/kc8NuMcyYYWRuIG0jOIIPE/Rw/kWAey4b3MXXqoXBc2QXSY
-	zNzCoIXVJebbb+LZcBf3uz8yCovQhgmfPArtm/pIpCocfGZmgu5SDXDJK1mj9Q==
+	bh=/XGMIsDMIqS66nYIdkjEF9aYRBjj4Hv4ZppogNboTN4=;
+	b=KEV8uELqP97d45VgUkwUW7E/L4lZy6xXgVN/ClYBM52O2f9n04i3dRVHt0xbc9qTJ6WpSG
+	UFc+QrMOJNDvHJ345aXe/wZz/LoVsyraMjjSPXCBJjcgW3PxokjpjJL8xPfowXvVJX7X02
+	e2SFZnnP/0bvvuwvWCko05Gfp9Y2Ny1Q8+bvmuIobhI/7Z690EotlpxGlbiuqBVFSxweTp
+	MKn2M12ArlrKDsT8qbTsSDOZa62IQ9hSjW2ZjV2UZVz4MmzQGQf78y77qiV118sVPQFDJp
+	aLzONXr8ZH6lev/UPwi2KxYx7hGw1/qXUEhu7n/6wmfKp8kRK+tJVqpzyTw6Dg==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796918505;
+	s=2020e; t=1796918507;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Wv7hp50+rsB7VuMA9lsuvRdkZhewf7VL8iw8+g71ywE=;
-	b=B66fu8fBDJsul+yviA8mApBT8cfIf8oLM2ODG3yKxqIUUdItMR+qpekyLmWi0Fo09G2THO
-	5DjNBE+WYS8ZmmDQ==
+	bh=/XGMIsDMIqS66nYIdkjEF9aYRBjj4Hv4ZppogNboTN4=;
+	b=8rb/1zk9HyN+bD+JNrPL6a87G3ZdIgJIJ93ksMTeAzykhn8+BSS4aP3SJlRI8+kmER/y/v
+	uQSt+4JzfPw8fIDA==
 From: "thermal-bot for Ricardo Neri" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-pm@vger.kernel.org
 To: linux-pm@vger.kernel.org
-Subject: [thermal: thermal/linux-next] thermal: intel: dpti: Avoid nohz_full
- CPUs when possible
+Subject: [thermal: thermal/linux-next] thermal: intel: dpti: Serialize updates
+ to the directed interrupt state
 Cc: Ricardo Neri <ricardo.neri-calderon@linux.intel.com>,
  "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, daniel.lezcano@kernel.org
-In-Reply-To: <20261109-dpti-custom-cpu-v1-12-ead8e2d2067e@linux.intel.com>
-References: <20261109-dpti-custom-cpu-v1-12-ead8e2d2067e@linux.intel.com>
+In-Reply-To: <20261109-dpti-custom-cpu-v1-11-ead8e2d2067e@linux.intel.com>
+References: <20261109-dpti-custom-cpu-v1-11-ead8e2d2067e@linux.intel.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -78,7 +78,7 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179691850322.3153827.4058445363419839982.tip-bot2@tip-bot2>
+Message-ID: <179691850514.3153827.2225246632185364914.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -89,178 +89,142 @@ Content-Transfer-Encoding: quoted-printable
 The following commit has been merged into the thermal/linux-next branch of th=
 ermal:
 
-Commit-ID:     5a3721a21e5bd95079d1bc9e5148f5cb3715b870
+Commit-ID:     7e7b697a3943da9d2f0508e694c75269838d2b4e
 Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.=
-git//5a3721a21e5bd95079d1bc9e5148f5cb3715b870
+git//7e7b697a3943da9d2f0508e694c75269838d2b4e
 Author:        Ricardo Neri <ricardo.neri-calderon@linux.intel.com>
-AuthorDate:    Mon, 09 Nov 2026 19:36:39 -08:00
+AuthorDate:    Mon, 09 Nov 2026 19:36:38 -08:00
 Committer:     Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-CommitterDate: Fri, 20 Nov 2026 17:32:52 +01:00
+CommitterDate: Fri, 20 Nov 2026 17:32:51 +01:00
 
-thermal: intel: dpti: Avoid nohz_full CPUs when possible
+thermal: intel: dpti: Serialize updates to the directed interrupt state
 
-A single CPU of each package owns the directed package-level thermal
-interrupt (DPTI). Automatic selection ranks every online CPU of the
-package equally. Consequently, the package thermal interrupt could be
-directed to a CPU isolated via the nohz_full=3D or isolcpus=3Dnohz
-command-line parameters.
+dpti_pkgs[] is written from the CPU hotplug callbacks, from the init and
+cleanup paths, and from the syscore callbacks. None of those can run
+concurrently with one another: the array needs no lock of its own today.
 
-Directing the interrupt to a nohz_full CPU degrades its tickless isolation.
-Make the automatic ranking isolation-aware: split DPTI_RANK_ONLINE into
-DPTI_RANK_HOUSEKEEPING for CPUs in the HK_TYPE_KERNEL_NOISE mask and
-DPTI_RANK_ISOLATED for the nohz_full-isolated ones.
+A sysfs interface to select the owner will access dpti_pkgs[] concurrently
+with the CPU hotplug callbacks. Introduce dpti_mutex to serialize them. The
+mutex is always taken inside the CPU hotplug lock, never the other way
+around.
 
-The CPU hotplug online callback reselects and migrates the DPTI on rank
-improvement: a housekeeping CPU that comes online later takes over from an
-isolated one that claimed the package earlier in boot.
+dpti_shut_down needs the same protection. The syscore shutdown callback
+sets it with CPU hotplug disabled, which keeps out the CPU hotplug
+callbacks but not a sysfs writer. Set it under the mutex too.
 
-A migration that the hardware does not acknowledge leaves the current owner
-in place. Warn once about it rather than failing the online callback, whose
-message would report the package as broadcasting. This cannot happen during
-boot, so the boot-time teardown is unaffected.
-
-Warn once when a package has to fall back to an isolated CPU.
-
-Isolation changes at runtime via cpuset isolated partitions are not
-tracked.
+No functional change intended: until the sysfs writer lands, there is only
+one class of writer, so the mutex is never contended.
 
 Signed-off-by: Ricardo Neri <ricardo.neri-calderon@linux.intel.com>
-Link: https://patch.msgid.link/20261109-dpti-custom-cpu-v1-12-ead8e2d2067e@li=
+Link: https://patch.msgid.link/20261109-dpti-custom-cpu-v1-11-ead8e2d2067e@li=
 nux.intel.com
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 ---
- drivers/thermal/intel/therm_throt.c | 47 ++++++++++++++++++++++------
- 1 file changed, 38 insertions(+), 9 deletions(-)
+ drivers/thermal/intel/therm_throt.c | 30 +++++++++++++++++++++-------
+ 1 file changed, 23 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/thermal/intel/therm_throt.c b/drivers/thermal/intel/ther=
 m_throt.c
-index c418471..c8c91a6 100644
+index 97c205d..c418471 100644
 --- a/drivers/thermal/intel/therm_throt.c
 +++ b/drivers/thermal/intel/therm_throt.c
-@@ -17,6 +17,7 @@
-=20
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
-=20
-+#include <linux/sched/isolation.h>
- #include <linux/syscore_ops.h>
- #include <linux/interrupt.h>
- #include <linux/notifier.h>
-@@ -672,7 +673,8 @@ static void dpti_clear_all(void)
- /**
-  * enum dpti_rank - How suitable a CPU is as a DPTI owner
-  * @DPTI_RANK_NONE:		No eligible CPU.
-- * @DPTI_RANK_ONLINE:		An online CPU of the package (automatic choice).
-+ * @DPTI_RANK_ISOLATED:		nohz_full-isolated (last resort).
-+ * @DPTI_RANK_HOUSEKEEPING:	Not isolated (ideal automatic choice).
-  * @DPTI_RANK_PINNED:		Explicitly requested by the user; overrides any
-  *				automatic choice.
-  *
-@@ -681,14 +683,21 @@ static void dpti_clear_all(void)
-  */
- enum dpti_rank {
- 	DPTI_RANK_NONE,
--	DPTI_RANK_ONLINE,
-+	DPTI_RANK_ISOLATED,
-+	DPTI_RANK_HOUSEKEEPING,
- 	DPTI_RANK_PINNED,
+@@ -26,6 +26,7 @@
+ #include <linux/export.h>
+ #include <linux/delay.h>
+ #include <linux/types.h>
++#include <linux/mutex.h>
+ #include <linux/init.h>
+ #include <linux/smp.h>
+ #include <linux/sysfs.h>
+@@ -569,16 +570,17 @@ struct dpti_pkg {
  };
 =20
- static enum dpti_rank dpti_cpu_rank(unsigned int cpu)
+ /*
+- * Accessed from CPU hotplug callbacks and from code that runs while CPU
+- * hotplug is inactive: the init and cleanup paths as well as syscore callba=
+cks.
+- * No extra locking needed.
++ * Serializes updates to dpti_pkgs[] and dpti_shut_down. To avoid deadlock, a
++ * path that needs both this mutex and the CPU hotplug lock always takes the
++ * hotplug lock first.
+  */
++static DEFINE_MUTEX(dpti_mutex);
++
+ static struct dpti_pkg *dpti_pkgs;
+=20
+ /*
+- * Set by the syscore shutdown callback before it disables the directed
+- * interrupt, so that no CPU hotplug operation enables it again on the way to
+- * kexec.
++ * Set under dpti_mutex by the syscore shutdown callback before it disables
++ * DPTI, so that no owner update enables it again on the way to kexec.
+  */
+ static bool dpti_shut_down;
+=20
+@@ -624,6 +626,10 @@ static struct dpti_pkg *dpti_pkg_of_cpu_nocheck(unsigned=
+ int cpu)
+ 	return &dpti_pkgs[topology_logical_package_id(cpu)];
+ }
+=20
++/*
++ * Reads dpti_pkgs[] without dpti_mutex: the syscore callers run with
++ * interrupts disabled on the only online CPU.
++ */
+ static bool dpti_cpu_is_owner(unsigned int cpu)
  {
--	/* No concept of isolation yet: every online CPU ranks the same. */
--	return DPTI_RANK_ONLINE;
-+	/*
-+	 * Prefer a HK_TYPE_KERNEL_NOISE CPU to avoid disturbing nohz_full
-+	 * isolated CPUs. The mask is boot-static. No locking needed.
-+	 */
-+	if (housekeeping_cpu(cpu, HK_TYPE_KERNEL_NOISE))
-+		return DPTI_RANK_HOUSEKEEPING;
-+
-+	return DPTI_RANK_ISOLATED;
- }
+ 	u16 pkg_id;
+@@ -647,6 +653,8 @@ static void dpti_clear_all(void)
+ 	if (!dpti_supported())
+ 		return;
 =20
- /*
-@@ -731,9 +740,10 @@ static unsigned int dpti_select_cpu(unsigned int pkg_cpu=
-, unsigned int skip,
- 			best_rank =3D cpu_rank;
- 			best =3D cpu;
- 			/*
--			 * Nothing outranks an online CPU in automatic selection.
-+			 * Nothing outranks a housekeeping CPU in automatic
-+			 * selection.
- 			 */
--			if (best_rank =3D=3D DPTI_RANK_ONLINE)
-+			if (best_rank =3D=3D DPTI_RANK_HOUSEKEEPING)
- 				break;
- 		}
- 	}
-@@ -743,6 +753,13 @@ static unsigned int dpti_select_cpu(unsigned int pkg_cpu=
-, unsigned int skip,
- 	return best;
- }
-=20
-+static void dpti_warn_if_isolated(unsigned int cpu, enum dpti_rank rank)
-+{
-+	if (rank =3D=3D DPTI_RANK_ISOLATED)
-+		pr_warn_once("Package %u thermal interrupt directed to nohz_full-isolated =
-CPU%u; no housekeeping CPU available\n",
-+			     topology_logical_package_id(cpu), cpu);
-+}
++	guard(mutex)(&dpti_mutex);
 +
- /*
-  * Reselect the owner for @cpu's package and migrate to it, but only on a
-  * strict rank improvement.
-@@ -771,13 +788,18 @@ static int dpti_update_owner(unsigned int cpu)
+ 	/*
+ 	 * No need to reset the owners: callers free dpti_pkgs[] or have shut
+ 	 * DPTI down.
+@@ -699,6 +707,7 @@ static unsigned int dpti_select_cpu(unsigned int pkg_cpu,=
+ unsigned int skip,
+ 	unsigned int cpu, pin, best =3D nr_cpu_ids;
+=20
+ 	lockdep_assert_cpus_held();
++	lockdep_assert_held(&dpti_mutex);
+=20
+ 	/*
+ 	 * Choose the user-pinned CPU if available: it is online and not going
+@@ -745,6 +754,8 @@ static int dpti_update_owner(unsigned int cpu)
+ 	unsigned int new_cpu, old_cpu;
+ 	int ret;
+=20
++	lockdep_assert_held(&dpti_mutex);
++
+ 	if (dpti_shut_down)
  		return 0;
 =20
- 	ret =3D dpti_program_on_cpu(new_cpu);
--	if (ret)
-+	if (ret) {
-+		if (old_cpu < nr_cpu_ids)
-+			pr_warn_once("Failed to redirect package thermal interrupt from CPU%u to =
-CPU%u; keeping CPU%u\n",
-+				     old_cpu, new_cpu, old_cpu);
+@@ -786,6 +797,8 @@ static int dpti_online(unsigned int cpu)
+ 	if (ret)
  		return ret;
-+	}
 =20
- 	if (old_cpu < nr_cpu_ids)
- 		dpti_clear_on_cpu(old_cpu);
-=20
- 	pkg->owner =3D new_cpu;
-+	dpti_warn_if_isolated(new_cpu, new_rank);
-=20
- 	return 0;
- }
-@@ -801,9 +823,14 @@ static int dpti_online(unsigned int cpu)
-=20
++	guard(mutex)(&dpti_mutex);
++
  	/*
  	 * A CPU coming online may be a better owner than the one currently
--	 * programmed.
-+	 * programmed. If the hardware does not acknowledge it, the current
-+	 * owner keeps the interrupt: a valid outcome, already reported.
- 	 */
--	return dpti_update_owner(cpu);
-+	ret =3D dpti_update_owner(cpu);
-+	if (ret && dpti_pkg_of_cpu_nocheck(cpu)->owner < nr_cpu_ids)
-+		return 0;
+ 	 * programmed.
+@@ -802,6 +815,8 @@ static void dpti_offline(unsigned int cpu)
+ 	if (dpti_lookup_pkg_id(cpu, &pkg_id))
+ 		return;
+=20
++	guard(mutex)(&dpti_mutex);
 +
-+	return ret;
+ 	if (dpti_shut_down)
+ 		return;
+=20
+@@ -866,7 +881,8 @@ static int dpti_syscore_suspend(void *data)
+=20
+ static void dpti_syscore_shutdown(void *data)
+ {
+-	dpti_shut_down =3D true;
++	scoped_guard(mutex, &dpti_mutex)
++		dpti_shut_down =3D true;
+=20
+ 	dpti_clear_all();
  }
-=20
- static void dpti_offline(unsigned int cpu)
-@@ -841,6 +868,7 @@ static void dpti_offline(unsigned int cpu)
- 			     cpu, new_cpu);
-=20
- 		new_cpu =3D nr_cpu_ids;
-+		new_rank =3D DPTI_RANK_NONE;
- 	}
-=20
- 	/*
-@@ -850,6 +878,7 @@ static void dpti_offline(unsigned int cpu)
- 	dpti_config_this_cpu(false);
-=20
- 	dpti_pkgs[pkg_id].owner =3D new_cpu;
-+	dpti_warn_if_isolated(new_cpu, new_rank);
- }
-=20
- /*
