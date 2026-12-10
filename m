@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918476;
-	b=wf04nOFwADqRezMhWLF2QcT30+e7HIib1s3GKUHAB4mEU9MNujb4dUXNeaBk+ks5mfS/
-	 lhoWTU5cNUJnrcfw9gHRWQi5cbgyywC8UQ8BePZB9KsO4gDSiHX9BUtHh8FGfV27Bkcew
-	 Q3xvD0zRzarfc8lpSG9/NaNT5MbHCPU+Kw3b2gZzdBf0fND567f8OjVKOjAlcmZPK+N6A
-	 dAulJgYC8rUzM50idmCdshjn5V5cUlDeX8ncYv++En3fn6PpVR9pFk79kA9n9y3LFF0jE
-	 h6UTlkuI+6DJurqEIhzGOil81b02DcRi3TYO1NuQR6YDoMclB7fOyhABLjIdVnYhihw==
+	t=1796918479;
+	b=Ja3I7qrBoayBOIl/GJWK6TlnUGN39WAvFqEpJljHA4JxLK270kU1ZvhKknRrsXTJLwQ0
+	 bGomE159PAIwMwXSrmQd0Du6Mwkzwr9U6AaLU6tf6YA4Hu8siS/JyYv48BD56z4+5RMra
+	 WgypoZ2I2BhCNcLtwlQzMku+CDsdecn4cdQ4oP5IdVyz0LZNdmnQ7AGr8/ov3RDcGiC+E
+	 /CBR6ZHJrl/dSHlvITlwIglmuJFj7+xGINIwUa27YvExk4fn5T2i9FXxAD0pGazFHnM12
+	 /Ey/ESUf7av17U+3Wv2UaCPGUZSwfzi4Adb8aRiTHl7NZOliivRzKMOilqz98bBeE9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918476;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918479;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=FTKo0tnwU5EQ/sOcWS7t2XKm1Jlc7FaIisg4PORy+Zs=;
-	b=tTeXskV+lXEhSbbP1QmVy7xxjH59mayqY3bhW+m6L+6YNI7gAOTp8TIX9j9Ew33x8tmL
-	 dF2ygDVsAl0eZLfQeIK5VoH1Vo+FKtKRNvCXjpDf6QCYrzHuVlatzzH6P9osH0Y8PUfDD
-	 voKmI19/7ZtOo+cjOzL3HNE7AY9ubrIk0oDSX1EdDS70Aj+TQ9eEFu2DCrj6IjBSpQHXI
-	 HUKppeeJYJCI29mjUsP8erhH9Wv1Co9B/maIiOmsAB8MmbXKPx88mNLWiB8RxzP1aU0CL
-	 Uixxfkf/iLIo2fTjQMD4m9tTvdov/nN7ZG8s9TIgP6QXRXHH/V59VdH7KuctaKpKCnw==
+	bh=zyqs9V7yA0Qb1aLIWnmbd1ddzwli8cw+hvCK9IOpJiw=;
+	b=vZHEQqQJ8Cus6JfGipSig6ruCEMFfUxoNwpuJNN/cMkGp/2Jg9gUHhNREnt2YhcTKyKJ
+	 sbpWMf069weFrg+25vj19yNYhohin8p9vMdZLVsEYll0saigoWqDBATfpr3k7lNBVHyB5
+	 DTDq2xNx9wvZYgguGP4Kpd6NAjrXuy5TCGxVbPVtsqhsUxaU1KcVbIL1D5rJzC8gCFx3/
+	 YxHGMlfKcgKm86GvGC5TFfHYFfSuXnzpQA9Go5i0vBT5/k8/5Hsq3RQqwLkxyrKre6Rvp
+	 +nOR7cKpWv3SBY2uclzdwaROsDvCpmgXeAxJT9DXBZC+4HX4/H2NSsHEmFm8JNUVtJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ek9LNhiV;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=EkfpdwSO;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=nziQ6fSD;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=O1JcuMe7;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E314C606A329
-	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 16:01:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E314C606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C679606A330
+	for <linux-pm@vger.kernel.org>; Thu, 10 Dec 2026 16:01:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C679606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ek9LNhiV;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=EkfpdwSO
-Date: Thu, 10 Dec 2026 16:01:11 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=nziQ6fSD;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=O1JcuMe7
+Date: Thu, 10 Dec 2026 16:01:16 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796918474;
+	s=2020; t=1796918478;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=FTKo0tnwU5EQ/sOcWS7t2XKm1Jlc7FaIisg4PORy+Zs=;
-	b=ek9LNhiVElVbtGXu5sLKE4WO9EAKe01NE/wZrc2IHXTQmcaveMRvBpz+jTy1zPlhJRh5PZ
-	QBOnlNoj9jhYDmnFnHguhboqJAD2CBVEoiLIhl4GzDfDBN2KVvJLTaHCu47DAUHM4ZiI7W
-	SCQWYafz5YdwRPjlX8WT+mpS+28CzSXOmyl2zWxVkZeMLjQ3OQuLylTNtZh5GfmOCBrbS2
-	zufO3zp8Gwofd+OIgTz+L3GXp7FNWlJl6s57FtlUYyhl6mcGa9g57bCOv1ipp4YzKkEPYX
-	mzKy8R2GibABb3hfW8W9O56fhFC9ZJdPhBIzxhv8ZFjYhVw6dZvE42jrrI/vBg==
+	bh=zyqs9V7yA0Qb1aLIWnmbd1ddzwli8cw+hvCK9IOpJiw=;
+	b=nziQ6fSDLlnKbocVLX0zgE7DNm2RsGA1mLlfEhZ+CXdrBO19g7LytQYK/KYWPgqAy/G5Rp
+	2ebf7HK+JXWokOWIlgvAzGloJXhLuAA0wo/DBk4hFfcQXy3Us7f/SVa274lQdtK/5hu/oC
+	hsEBBUHFV5AIybeLY6sz2DIHisNBG3kuKxZvjAj9c3UfQrB1PfrEdYHXP9288EOLN+qGAh
+	y+s/BjsWUZpFV5OL58KDOGf3wYf6jxpT4vGZz95mWt422upFB1QiZSjWp85GFPUaf+enbb
+	4ses10H6AwdR3bV1i47Wpc5T+4f/UHD0v6JY6ai0JFU1UWji33uzUMivtMcDAg==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796918474;
+	s=2020e; t=1796918478;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=FTKo0tnwU5EQ/sOcWS7t2XKm1Jlc7FaIisg4PORy+Zs=;
-	b=EkfpdwSOrQY74zV9AsfXuu2q4E8x62bJ4bc2Aje9c8HIoHK9k3fSxUY57eeQ5M6EfMoRt7
-	T5EUTPwAqnJDxCBA==
-From: "thermal-bot for Pengjie Zhang" <tip-bot2@linutronix.de>
+	bh=zyqs9V7yA0Qb1aLIWnmbd1ddzwli8cw+hvCK9IOpJiw=;
+	b=O1JcuMe7PMKoqWlEVdtPwCJgeg4J/lh7SUISXocYQogqWEETiscBn6E86Hbkdzgh/CaMZY
+	AZBsunQPemInUqCA==
+From: "thermal-bot for Shrikanth Hegde" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-pm@vger.kernel.org
 To: linux-pm@vger.kernel.org
-Subject: [thermal: thermal/linux-next] cpufreq: CPPC: Enable boost by default
-Cc: Christian Loehle <christian.loehle@arm.com>,
- Pengjie Zhang <zhangpengjie2@huawei.com>,
+Subject: [thermal: thermal/linux-next] cpuidle: Use cpumask_intersects_and()
+ where applicable
+Cc: Yury Norov <ynorov@nvidia.com>, Shrikanth Hegde <sshegde@linux.ibm.com>,
  "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, daniel.lezcano@kernel.org
-In-Reply-To: <20261118013558.3075038-1-zhangpengjie2@huawei.com>
-References: <20261118013558.3075038-1-zhangpengjie2@huawei.com>
+In-Reply-To: <20261117151218.731219-1-sshegde@linux.ibm.com>
+References: <20261117151218.731219-1-sshegde@linux.ibm.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -78,7 +78,7 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179691847194.3153827.15876233223596263483.tip-bot2@tip-bot2>
+Message-ID: <179691847601.3153827.268081472038419867.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -89,43 +89,54 @@ Content-Transfer-Encoding: quoted-printable
 The following commit has been merged into the thermal/linux-next branch of th=
 ermal:
 
-Commit-ID:     5785772fe9e6a553e8bd7d7f0fad7f9c4c0a18c1
+Commit-ID:     6b856344b3c7691b2a514d9319e9010245fde1e5
 Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.=
-git//5785772fe9e6a553e8bd7d7f0fad7f9c4c0a18c1
-Author:        Pengjie Zhang <zhangpengjie2@huawei.com>
-AuthorDate:    Wed, 18 Nov 2026 09:35:58 +08:00
+git//6b856344b3c7691b2a514d9319e9010245fde1e5
+Author:        Shrikanth Hegde <sshegde@linux.ibm.com>
+AuthorDate:    Tue, 17 Nov 2026 20:42:18 +05:30
 Committer:     Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-CommitterDate: Fri, 20 Nov 2026 19:25:06 +01:00
+CommitterDate: Fri, 20 Nov 2026 19:01:57 +01:00
 
-cpufreq: CPPC: Enable boost by default
+cpuidle: Use cpumask_intersects_and() where applicable
 
-The CPPC driver leaves boost disabled by default when Highest Performance
-exceeds Nominal Performance. Userspace must explicitly enable boost
-before governors can use the full advertised performance range.
+Usually, cpumask_first_and_and() returns the first CPU in the
+intersection of the three cpumasks. However, if the returned CPU
+is not used or only to check it against nr_cpu_ids, that implies
+to check whether the three cpumasks have a bit in common. I.e use
+cpumask_intersects_and().
 
-For user convenience, set .boost_enabled =3D true in cppc_cpufreq_driver.
-Since cppc_cpufreq_cpu_init() sets policy->boost_supported when
-highest_perf > nominal_perf, the cpufreq core will enable boost by
-default only for policies that support it.
+cpumask_first_and_and() uses ffs on
 
-Reviewed-by: Christian Loehle <christian.loehle@arm.com>
-Signed-off-by: Pengjie Zhang <zhangpengjie2@huawei.com>
-Link: https://patch.msgid.link/20261118013558.3075038-1-zhangpengjie2@huawei.=
-com
+ (addr1[idx] & addr2[idx] & addr3[idx])
+
+whereas cpumask_intersects_and() checks only
+
+ (addr1[idx] & addr2[idx] & addr3[idx])
+
+so replace such an occurrence.
+
+Reviewed-by: Yury Norov <ynorov@nvidia.com>
+Signed-off-by: Shrikanth Hegde <sshegde@linux.ibm.com>
+[ rjw: Subject tweak, changelog edits ]
+Link: https://patch.msgid.link/20261117151218.731219-1-sshegde@linux.ibm.com
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 ---
- drivers/cpufreq/cppc_cpufreq.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/cpuidle/coupled.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/cpufreq/cppc_cpufreq.c b/drivers/cpufreq/cppc_cpufreq.c
-index f61f555..24ad6d6 100644
---- a/drivers/cpufreq/cppc_cpufreq.c
-+++ b/drivers/cpufreq/cppc_cpufreq.c
-@@ -1762,6 +1762,7 @@ static struct cpufreq_driver cppc_cpufreq_driver =3D {
- 	.offline =3D cppc_cpufreq_cpu_offline,
- 	.suspend =3D cppc_cpufreq_cpu_suspend,
- 	.resume =3D cppc_cpufreq_cpu_resume,
-+	.boost_enabled =3D true,
- 	.set_boost =3D cppc_cpufreq_set_boost,
- 	.attr =3D cppc_cpufreq_attr,
- 	.name =3D "cppc_cpufreq",
+diff --git a/drivers/cpuidle/coupled.c b/drivers/cpuidle/coupled.c
+index fb91a9e..40db5c8 100644
+--- a/drivers/cpuidle/coupled.c
++++ b/drivers/cpuidle/coupled.c
+@@ -439,8 +439,8 @@ static int cpuidle_coupled_clear_pokes(int cpu)
+=20
+ static bool cpuidle_coupled_any_pokes_pending(struct cpuidle_coupled *couple=
+d)
+ {
+-	return cpumask_first_and_and(cpu_online_mask, &coupled->coupled_cpus,
+-				     &cpuidle_coupled_poke_pending) < nr_cpu_ids;
++	return cpumask_intersects_and(cpu_online_mask, &coupled->coupled_cpus,
++				      &cpuidle_coupled_poke_pending);
+ }
+=20
+ /**
