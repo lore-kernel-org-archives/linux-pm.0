@@ -1,128 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010341;
-	b=N7ZIiF9eQVJM/ON2nmxevN1PQbcru4UaqBv2Mo/TYkeS7xBA3ZMy7322Xmq5bZXFjOv3
-	 pWflzmoVeHuvz1UGcTFGmzdLpCzxrfDj6xgL/EGe7T2XAbbWPnszi4LbRzCNOmbTbvSYu
-	 XwWLiip84Lwph6GA4u7uX64EMP2ZfTVL3NwdFXE1hI/2CJt57E8N/ulNZIlPMYCLfXwFZ
-	 otClkhT5ZjajioFkHrbz0Iz9zmI9uHdJG+wf3In/1aCQmEHCrNiRuNJj8mnSXwngoMPi+
-	 EqsRs7mKCZWMThmV4XhOtmyXvsqxErbqXvvZ9d8qIC7HWgtumXRrqhH2BmtxdBr1opg==
+	t=1797011083;
+	b=d4RLdkLMd5jBEyDQWAfA3McExQs3/V4/R0mWIoJzf7R6waK2SLG/yqWraLmw6crlTVVg
+	 bvxpeNsx/wn4zOy2eixJyphXTNafNegUItQPUDSDedtuWrESQnt4ox5fpFeqJjNu4evB7
+	 P2YfCBfxHM/WS2cUyEQ7GQWj/qryGKv63OQtZgBWrPzUq2STn9LIKJZYwB1yOW/ZU1FiQ
+	 LFTc23fqAqiLlij2RT2B47Ivwwp6EgRHOQvGREZ8/8bmg99arsXW+br7iCp/H5VjtUDt0
+	 BzjIksZOIjSmHOBdipp3fUCLhpBgIt2apbcxHISfJixwxZS22Bis8Q5x5F2ga8ffh9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010341;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=wRVuYhDB58YZNUBbK67k+Ec413OsAGJWYkw5G9b+XM4=;
-	b=RyEKlixDaSdd/dBTLrR5dJrnZ2NXFl8vwjr8/wRkGxZ9G3/oRwHaZQyx1p7DDB2576Ic
-	 8QRzs6NKannUHzw32J2S7QZFTIEPdVZpNazCUjUvTQYWjqfGyGr99krQzkyY5cWiuS6V/
-	 B1s2K628kVY+9XqWVIbyfSACNX2yr5xlrP1IJY+h/bO6QzkVQDRdUxzqDmfSqPsHTIC1b
-	 7YQdujnzTRJyJiN/H/jF6xr/eCcPr6zrcd/dwU+V05rsYayFRXfXuU1gDTqTooxrSdJDX
-	 Ai+4RoP6avmbZOrE72DOYraB4kmif9YBG1vSQFml0aQaJtInV9KE4GwiYFf+oJB6Vog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011083;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=ljzEvr4jjo6hj32Bwjtv3w+JG7nXXx87TNBxLnn60iA=;
+	b=4Oj/q1L84mKzlOYHpOmLBqJRsF5Ucz7xfIAQdFgtToqRQ2rw3XwND9FBk5JDv8+iVPIL
+	 LksOs0AZ4hVeaXqW8j55+5Kewj6HUZ6WyZtWBHODLrpQzHtkF/XTegn4zydk1TZ2GcpxH
+	 ZKt/gkP9Rp/GfBEFLtN/HM/aIxnbOqe79Uc0LpJUsyp32htvqPIKKlbMNTfeTNqi77Xgj
+	 T1dM3vQCYYkaTaEFU4h4iR+RyV7nR21qJ4XptjnZeTI524uoTis3xD2ZmqjiycYvGci38
+	 y+TcCsfdH0pW0qcP94q6uO4xhntZyeT6NBbu5WmiBrDxZjQiKpJIyWkXURdyUsI+JzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ragnatech.se;
-	spf=pass smtp.mailfrom=ragnatech.se;
-	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=Ly7PhnLP;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=f2iiCOZx;
-	arc=none smtp.remote-ip=103.168.172.144
-Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="a3J/kzHH";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JgLqzMab;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72BBB606A31A
-	for <linux-pm@vger.kernel.org>; Fri, 11 Dec 2026 17:32:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72BBB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFDCC606A32E
+	for <linux-pm@vger.kernel.org>; Fri, 11 Dec 2026 17:44:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFDCC606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=Ly7PhnLP;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=f2iiCOZx
-Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
-	by mailfout.phl.internal (Postfix) with ESMTP id 9DDE6EC02F1
-	for <linux-pm@vger.kernel.org>; Fri, 11 Dec 2026 12:32:19 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-09.internal (MEProxy); Fri, 11 Dec 2026 12:32:19 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797010339;
-	 x=1797096739; bh=wRVuYhDB58YZNUBbK67k+Ec413OsAGJWYkw5G9b+XM4=; b=
-	Ly7PhnLPrSAysqxOs35kxZEZ9CsCmwUI4OVWo21aEhfBMXKZRqDEuEhnGS8/hEPW
-	sINIhoLRWpHC5zlRoDy/wJzbFj77cig+jP8aLoXeGvuCuFQmV/f3Rja/HI7pxCuE
-	FDjFy9+JgQNGX3xBdhRGpOkabqDeIQ9x3Xod5RKsdw7eSjshLck4nyQQcLywXw3W
-	HCJmdhQrYJ37VLN3FAsuPm4hztJjmSe0AeFb9lydoawMEaJpy0+ahK4GVelcjFHz
-	UhbAuRLmYIldm+xt1oJT/r9WboO/Omr+PV8ew4rHzbXHEhP4j9VQq/a5ed2NFxoQ
-	rlOj8H+f2S0xsok52SbprA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797010339; x=
-	1797096739; bh=wRVuYhDB58YZNUBbK67k+Ec413OsAGJWYkw5G9b+XM4=; b=f
-	2iiCOZxyzJvn+zHMjjhOp8fpOWuMT3VqJPmUbZJSd9M7DUlNote1irkQTDc+BZLt
-	iuXxHgd5vx3tLhOdGpCPkgR+Ez0xIrB16IELY9YXIQbffHmdNrQUWYj9ipMjsV3B
-	CwPC/oobLRelTNgVijfhqhblRZq3LcKk1+Q1Y55kjNnfEseMG2DNYaWCmpLW9j0x
-	3XvoRFCim6wv18rPTY0pndCSXJxqjUXDeLEW6HGwlA2Bv8vr9hO2W7NyF+vN8/ji
-	S/DfVpqoPwmZlgLA7lL3bz7zmX7ip01o3MsKJle2LowflR/e6O70TYC/2sL9SiHL
-	l1kmh5dDvy9RcfTTpir0w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ragnatech.se a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797010339; d=ragnatech.se;
-	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
-	rt=PGxpbnV4LXBtQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm3:rsa-sha256:1xCZQ+sbkd7kIns5yaT8KMJuXpW1N3UP89Ukv9nNXK44D73
-	ATkRFB540gBeD1PVP0xAJ+Q8uJJM4nODPq/iRNTpx7jkJtIjCS+VKs+py6PY9NOW
-	0FEoM/GNFIzQHFatXCwJViZwn6EuAdtVubDHmVtbxuW7WLibTyGRhH8AoPgOTGDo
-	g2AFQknqqamw7J0tn7R6de/eTkCrthaHcoao17//+NfTlMeaOhroKb446o1OOZQi
-	8luJX4NMKrB+r297ZnsGlDr98tDMwQ+/iK2awk01LSe9VLjYHrR+eTD1G/1pydAe
-	tSX03YEl4nfdQ4e5f/NXD9EtXSgXZaTPxLd4JLg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:hjZ2aO2DovnEuXrvdjIbaf6maa9XNh1LdFrmYY+HRWk=:F8+dnhAteZtvsteLicShqeMxTLDhWzxmAJ8GUQLzbFE=;
-X-ME-Sender: <xms:ojMca1aFRf0S1AZqUte4dD5Y_g0XfrSf7qtx5DzyN5yEs78gJUknnA>
-    <xme:ojMca99GW_4zouHOYfDBm5yd1PZJM5RVFA4OiUez7zhDhR_FG0l46vryKSmKwuzQA
-    cIsFHC7pKxLBRTSb88eRPb3KZ3O3TcMhZKqVwerS4WUgfbDNwQ1Sn6cDQ>
-X-ME-Received: <xmr:ojMca3MdqEyYVAECaQyimQdt1Qlvw09SWzaJjsAueR5JcwItuEmJSh2-MUk9f5ACihQjKxx0p90kdWrvolan1BE640kCzFA>
-X-ME-Proxy-Cause: dmFkZTF/FfEvMuuxzC3+od2NQKObR5X1WKOQ8XjnvHKv9VdSToCq1kpbTDfu0ldBTDrVix
-    DEtu7u6sZJ71IluKZOtURBLwhxnMNOhrpGpgybOOo1d8q4wKMVzxk5W59Zz4NCNUespryG
-    glJgLuUHy/r2qEZOCetuP63AG0EOlYaq6jgWOL3VLtAAZtglSz1XFO29t+A7hm6/ofqBlN
-    1ktO33vZFslQUzB5mEEyv6jrXTlPxwP/Nq9wxlK10PJnTsm96LHSPAGgj0Ve17RKfKAgoo
-    eZl2vUQi+/ka2ZKql2K7aELw8lPj+oQXENDCqG/hVdyTSpeSnzOPe95gEDUtrbZOH+PkD/
-    G9Nj16VQdJZd9PT9BKAyLtx8M3140joP5J5XAVUqkY0Bg+BALWwjXQmTJEmpXumwAhiq7a
-    /ULPlwMd2IDg0vcJEJHq4W6DBkPbnNrzDhyU2m0s2WWah/11Omp0WqKcXc+z88DlStbgJ+
-    pOfGWSKkbfJnHB57f1+KSIGcFFTCUmGQl3Fr+OXTdHqmHCvCfNJhhabTMCfp502gURqQLI
-    IsRjeMtv3xFetVY95mYiSVpBlh/uIzFbbWj6UDU2vOLtNNEDoLmb8rhv0lXjf7laDjLij3
-    8dk7Z1RtOf/eSLSXiByiKYgrj1YFAxd+oC994+E3KA1wdl8GNWP7X4q4wHwA
-X-ME-Proxy: <xmx:ojMca6GtDLlFiSBEyMiVy2lC2A9ZlB6ZW1cowcN0eTJiw_9RQnPFpw>
-    <xmx:ojMca1yhaaalSY8vWSy46LOSCjqDmzATOocRrz987uCTeu7Y9VlICA>
-    <xmx:ojMca7raLJ3AoBJu2ne6bG_ffzOHv-QQofYJmM8_TfPzZdVEHGqvEg>
-    <xmx:ojMca7leBKXSQ2GirBwfogWiEL0lxcyf3ih9GlDl16ujqvc3dqwytQ>
-    <xmx:ozMca9muw7WxT2D6LGHWot4mxeMmh_QhZb6jxvglXjFay_Jpix6tcWh8>
-Feedback-ID: i80c9496c:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 11 Dec 2026 12:32:17 -0500 (EST)
-Date: Fri, 11 Dec 2026 18:32:16 +0100
-From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.com>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
-Subject: Re: [PATCH] thermal: rcar_thermal: release the IRQs before the
- sensors in ->remove()
-Message-ID: <20261211173216.GC2981378@ragnatech.se>
-References: <96ACCE72-CF79-4C6F-91CB-60C57EB0B3C4@stu.pku.edu.cn>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=a3J/kzHH;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JgLqzMab
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBGuXqm3463869
+	for <linux-pm@vger.kernel.org>; Fri, 11 Dec 2026 17:44:42 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=ljzEvr4jjo6hj32Bwjtv3w
+	+JG7nXXx87TNBxLnn60iA=; b=a3J/kzHH5ekqc7+7NVmlkwIJLUq/4eAmeRa8sk
+	PVvykEUogzYaH+d6xl4NK6nNzOOpB+veLX3mAEyZGo4gFF8r9xnCIMEZFDLoLGRH
+	064tE9TCl6tkEDxNUz9vcAGxedA7kZCJ7p7teNfgPA7UoTovRkCeRRTwPWyqBcyE
+	TJo1+Wzhd3EhcrXWkb1sBSxCWoDYlT852p8EU6Nh7JU14hUHFgHWOCjwoMr0f6ET
+	AqnKtdW1wqrDjn1b8t3L/z4iJIYwvY2GS8RGT9b0jgiJK1+59Vh8FPuBK8LuWlOZ
+	vQ4J4ivqLKaRm90ZMmDaoLmaPcbBpAu8iSy7e9cpFAOqEo0A==
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg6fbbnt6-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-pm@vger.kernel.org>; Fri, 11 Dec 2026 17:44:41 +0000 (GMT)
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e09abcc92aso789550b3a.2
+        for <linux-pm@vger.kernel.org>; Fri, 11 Dec 2026 09:44:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797011081; x=1797615881; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ljzEvr4jjo6hj32Bwjtv3w+JG7nXXx87TNBxLnn60iA=;
+        b=JgLqzMabkoYpxFEo/7+0QNGairwQi+YxmnS5WfhUPoYL0rzuX83M3PAyiCkTxzn43Q
+         YzsDOqGfvXBy03BOmAnLMtE2/v4nNuU+ljOIgncVyOVeKkrU6tKreVNRSEF8DZJJYc5F
+         7HPx9+JWdQ/MxG72mCMFClz9KDVojUDZ7npJcfKfrMBWmhYKhdRMbxmEV3f/KX/nNP2h
+         LwPMPPgwOQQ2X8ca9AHv82YkVdENfg4yzHsI7VsFjxwikCpgs6pXyge2cmN0Psxdcd3Q
+         ZHLvyT+hqXYfCHtL3Q9AytzUaWhNiZ1M7XwVZL6ROEfF9IPE6556s/rN4zBQmbTJTkD9
+         aBaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797011081; x=1797615881;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ljzEvr4jjo6hj32Bwjtv3w+JG7nXXx87TNBxLnn60iA=;
+        b=TuVszwztJiFbj7PXhkfD45Pucv/s1y9i2Jx7RgrID7PRke6KjdKNjtojUbt1VBloPG
+         ZIltyj0oXj+0UbL2i8ll+YTqvuPCQdj9nSjlfQyxJ1uNR6HjGMbt5FUaOfT6ohsuEk3s
+         bimY3C/NOxY3pzhGb1MqncC2ayKhvKbNjD/0/0nVbh9veEIc6/RISUG+nLFhK/emK0l9
+         vYNwEraw2k0SwxvNAUZ8GsjF/yUcrSTgDHEtnn934iQE41LmlDiaGniBfpYvaJ74ePIO
+         Ma0iBtAtRMXIKE49oRiKFNZ1UuKSLbAkAUaC95TOBA/vcecVokmSXDx8Or605MQ2GN8U
+         vXEw==
+X-Forwarded-Encrypted: i=1; AL+hErFZe9uzEJn3ei4TkSH0LqvmYmQhxP8LnvZbsauaFwNJXcgWENzazLwBVq4a8dZOG35kfe1t01cYLg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEzRFBQhEStSULvbpyxUivq0Awm5TshDnVWAIjFSg+xDznIZbvg
+	nrtaGeT4VWoITjKJ0Bl5UozjOYtPEU1Tveolhz9ZTZTHDdoJtE4Pr0F1ICNSRPrq+/O41Nwm06f
+	CsYCRlfrh7OP0r4xLh0oknRbEEqu/wyqlhGFcdIJK6L92kSajBMEZ1NlQZrzuZQ==
+X-Gm-Gg: AZFdTZd8mINrvoNHAyV9c+qgR55Ib5QzbiUhTm7jQQGxhW2+opQrTLE6LZgmjiY7/wU
+	jZa9SLu4dQISQfC4voJYsW/hcg5mDiGyA2y2ibLf70yYU6o+FFbqPVU5T0/SccIaGmYjIHB0sos
+	XS0stNuIjmVXv08QV3bAOs5JudZ2WHXpr1fWfTLZCYK9oV6TQebNR8zkyzx/iDomKJWFZnU+HjU
+	emogkpJYJvWSPLnDvyFLH7ov6cSXUB/yzJxA7HK2BwxKYfsMK8mQ3R9TjL0K7SLscaeyvsmIkWU
+	eiZwU064F9TY0mw+RHa9hmZxTZvs4IbLtA7njY5agHuU+8y2DmR+CvVJ7aEG539Mv9UbSsaGI5Z
+	8kOolFvYm6vZAe/MQiNXJjMZo8xMRyBr4jWFf6OJejt4mYzDdjUarTusOvUNpPqe+QWx7O5OUdG
+	nx/aZHMZk=
+X-Received: by 2002:a05:6a00:9519:b0:874:705d:f649 with SMTP id d2e1a72fcca58-8e7c876a9abmr3314374b3a.43.1797011081071;
+        Fri, 11 Dec 2026 09:44:41 -0800 (PST)
+X-Received: by 2002:a05:6a00:9519:b0:874:705d:f649 with SMTP id d2e1a72fcca58-8e7c876a9abmr3314355b3a.43.1797011080489;
+        Fri, 11 Dec 2026 09:44:40 -0800 (PST)
+Received: from hu-ptalari-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f25506c7sm2236549b3a.42.2026.12.11.09.44.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 09:44:40 -0800 (PST)
+From: Praveen Talari <praveen.talari@oss.qualcomm.com>
+Subject: [PATCH v4 0/8] soc: qcom: geni: Derive SE clock configuration from
+ OPP table on SA8255P
+Date: Fri, 11 Dec 2026 23:14:28 +0530
+Message-Id: <20261211-derive_clk_perf_tbl_from_perf_domain_opp_table-v4-0-7b44d4c13aec@oss.qualcomm.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -132,166 +116,146 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <96ACCE72-CF79-4C6F-91CB-60C57EB0B3C4@stu.pku.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAH02HGsC/53PTU7DMBAF4KtUXuPKM2kdzIp7oMryz4QakjjYq
+ VVU5e44rYRYwKJsRnrS03wzF5YpBcrsaXNhiUrIIY417B42zB3N+Eo8+JoZCpTiUey5r/1C2vX
+ veqLU6dn2uktxuCUfBxNGHadJz8b2xLFDZXyDiNKwunRK1IXzFXw53HI+2Tdy86qsjWPIc0yf1
+ 4sKrL1/4wW44BKgBWPBeUfPMeftx8n0Lg7Dtg623lDwh4Lt3QpWRSiQqvWWrMA/lOZbAQH3/9J
+ UZe8NCCVx1zj1i7IsyxcCaA0N0QEAAA==
+X-Change-ID: 20260805-derive_clk_perf_tbl_from_perf_domain_opp_table-2f29ad32226a
+To: konrad.dybcio@oss.qualcomm.com, Sudeep Holla <sudeep.holla@kernel.org>,
+        Cristian Marussi <cristian.marussi@arm.com>,
+        Ulf Hansson <ulfh@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Jiri Slaby <jirislaby@kernel.org>, Mark Brown <broonie@kernel.org>,
+        Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>,
+        Andi Shyti <andi.shyti@kernel.org>
+Cc: mukesh.savaliya@oss.qualcomm.com, chandana.chiluveru@oss.qualcomm.com,
+        arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-serial@vger.kernel.org,
+        linux-spi@vger.kernel.org, linux-i2c@vger.kernel.org,
+        Praveen Talari <praveen.talari@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797011074; l=4526;
+ i=praveen.talari@oss.qualcomm.com; s=20251114; h=from:subject:message-id;
+ bh=gwFOukTbqSk4rQUGeg8lL2ReyOCY4GDupNpX0LxBeXs=;
+ b=LJp59xTqoUmw6pi0uqJ07Jb/KuKV2KJnN0t7KYXMGiXGfJe5BJOEtUVVZo+1prZjYZPtwOCGx
+ JeXIX1SXeVeCtB5YmxUfZJhWfhh3iGii6PanZaooNRYCeWt4A5vqe/E
+X-Developer-Key: i=praveen.talari@oss.qualcomm.com; a=ed25519;
+ pk=NGK/88fjyHXgfhIKwag7+uIytOmyOypvZ/hDFaYPEss=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA3MCBTYWx0ZWRfX30rrQP5Hu/t9
+ xghh30mAac7IoKH6bSTnoDlQ3Hczth8vqzYFsn27dOgN9zlU41DUeowlDRNbiPJ6O/2cEI8ByaZ
+ 3wwvqmcZHlvOSkFt5VWjdIU8C3k+LVc=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA3MCBTYWx0ZWRfX2CXVUyq5zD9x
+ vXVizkXsCyPUzaceWdFCjdC7RNYeTsuKXvFKvkU425RiZ9cjMQfoUCSS0U96iGNrcPlldOeep3h
+ 9VBdiUg7bRzgr25OzjWXKPnoG/MmvhzzNl8rurdt9our7ZE7ol/sZmiz2/S0pqaVcY+JbOU3bak
+ YG8xLUU0cmr8kV6Wgz03tEMzZDzWBAo4JUuolKhPwBiJoEaQRgjm1exJhokg6IGwJMcquWk3Nnf
+ O3tfpF8lDO3d7VDFGGy3yp0Iuru25X5NKERIyy32+vh8ezRNMNVz7JoHHZ0k1tubpHPIl0zmp6W
+ 9T5MInCi+HzLJdc4H4Z5wUQykXlIrIT5yRv1CRLmt/inP6k2W+J8flu3uNXnCxoDBf1QHYeJQiE
+ zMcRUmaXTDZMH1yYx1FIDS8+zsCGyFC8hOUfm3IeWUc36vIQ2Ia66/alKILA4oow576LV/zeovc
+ N+9PQD01NdsxYc4h97g==
+X-Proofpoint-ORIG-GUID: dii0UybBovROjsKeFx62zBjYzhEsLMAw
+X-Proofpoint-GUID: dii0UybBovROjsKeFx62zBjYzhEsLMAw
+X-Authority-Analysis: v=2.4 cv=BvoIUoX5 c=1 sm=1 tr=0 ts=6b1c3689 cx=c_pps
+ a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=2LTROXezBIF7KgQVBLEA:9 a=QEXdDO2ut3YA:10
+ a=2VI0MkxyNR6bbpdq8BZq:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_04,2026-12-11_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 phishscore=0 impostorscore=0 lowpriorityscore=0 adultscore=0
+ malwarescore=0 suspectscore=0 clxscore=1015 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110070
 
-Hi Yuanfu,
+On firmware-managed platforms such as SA8255P, there is no Linux clock
+handler available to determine the appropriate SE source clock, source
+clock index, and divider values for a requested protocol frequency.
+However, these parameters are required when programming GSI TREs, where
+the hardware expects an explicit clock source selection and divider
+configuration for the serial engine.
 
-Thanks for your work.
+In contrast, platforms using Linux-managed clocks derive these
+parameters through geni_se_clk_freq_match() using the source clock
+information stored in clk_perf_tbl. Since the firmware-managed path
+lacks equivalent clock information, protocol drivers cannot reuse the
+existing frequency matching logic and instead rely on a direct mapping
+between protocol-requested frequencies and performance levels. This
+creates a separate clock configuration flow and prevents
+firmware-managed platforms from deriving the actual SE clock parameters
+required for GSI TRE programming.
 
-This is a duplicate of already posted work see,
+To address this limitation, the performance-domain OPP table is treated
+as the representation of SE-supported source clock frequencies. During
+geni_se_domain_attach(), the OPP entries are used to populate
+clk_perf_tbl and related clock performance data, allowing
+firmware-managed platforms to leverage the same clock frequency matching
+infrastructure used by Linux-managed platforms.
 
-20261124022219.1834499-1-shunsheng1218@gmail.com
+With this change, protocol drivers can use geni_se_clk_freq_match() to
+select the closest supported source clock frequency for a requested
+protocol rate, derive the corresponding source clock index and divider
+values required for GSI TRE programming, and apply the matched clock
+through the OPP framework. This removes the dependency on direct
+protocol-frequency-to-performance-level mappings and provides a common
+clock selection and configuration mechanism across both firmware-managed
+and Linux-managed GENI deployments.
 
-or
+Signed-off-by: Praveen Talari <praveen.talari@oss.qualcomm.com>
+---
+Changes in v4:
+- Collect Reviewed-by tags from Mukesh Kumar Savaliya on the geni-se
+  clk_perf_tbl and I2C OPP vote patches.
+- Rebase onto next-20261211.
+- Link to v3: https://patch.msgid.link/20261015-derive_clk_perf_tbl_from_perf_domain_opp_table-v3-0-5da1096243c9@oss.qualcomm.com
 
-20261208134006.225299-6-lee@kernel.org
+Changes in v3:
+- Added a return check for set_rate.
+- Remove redundant source-frequency fields from clock tables.
+- Store the validated frequency in gi2c->src_freq.
+- Use it for OPP configuration and runtime resume.
+- Preserve exact source-frequency validation.
+- Simplify OPP level iteration in geni_se_domain_attach().
+- Keep level initialisation outside the loop.
+- Increment level explicitly after processing each OPP.
+- Link to v2: https://patch.msgid.link/20260827-derive_clk_perf_tbl_from_perf_domain_opp_table-v2-0-091697dbeb02@oss.qualcomm.com
 
-And please check the comments on those they apply here. I think we can 
-avoid devm_free_irq() call by stopping the work queue and disabling the 
-interrupts.
+Changes in v2:
+- Add new patch to remove OPP rate reset from resource deactivation
+- Add new patch to vote source frequency via OPP for I2C
+- Compress the SPI, I2C and serial commit messages per review feedback
+- Drop a stray blank line before trace_geni_i2c_bus_setup() in the
+  I2C resource-initialization helper commit.
+- Link to v1: https://patch.msgid.link/20260805-derive_clk_perf_tbl_from_perf_domain_opp_table-v1-0-61171ab1cdce@oss.qualcomm.com
 
-For this patch,
+---
+Praveen Talari (8):
+      soc: qcom: geni-se: Populate clk_perf_tbl with SE source clock frequencies from perf OPP table
+      soc: qcom: geni-se: Add helper to set SE clock rate via OPP
+      soc: qcom: geni-se: Remove OPP rate reset from resource deactivation
+      serial: qcom-geni: Use geni_se_set_rate() for source clock configuration
+      spi: qcom-geni: Use geni_se_set_rate() for setting source clock frequency
+      i2c: qcom-geni: Vote for SE clock rate using OPP
+      i2c: qcom-geni: Use common GENI resource initialization helper
+      i2c: qcom-geni: Use geni_se_set_rate() for setting source clock frequency
 
-Nacked-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
+ drivers/i2c/busses/i2c-qcom-geni.c    | 58 ++++++++++++++++----------------
+ drivers/soc/qcom/qcom-geni-se.c       | 63 +++++++++++++++++++++++++++++++----
+ drivers/spi/spi-geni-qcom.c           | 24 ++++++-------
+ drivers/tty/serial/qcom_geni_serial.c | 26 ++++++++-------
+ include/linux/soc/qcom/geni-se.h      |  2 ++
+ 5 files changed, 113 insertions(+), 60 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20260805-derive_clk_perf_tbl_from_perf_domain_opp_table-2f29ad32226a
 
-On 2026-12-09 17:07:07 +0800, Yuanfu Xie wrote:
-> rcar_thermal_remove() only masks the interrupts and cancels the work;
-> the IRQs stay requested until the devres list is released after ->remove()
-> returns.  That list is torn down in reverse order, so the per-sensor
-> structs (allocated after the IRQs) are freed before devm_irq_release()
-> drops the handler.  rcar_thermal_irq() walks common->head without any
-> guard, so an interrupt arriving in that window - and, with
-> CONFIG_DEBUG_SHIRQ, the synchronous call made by free_irq() itself -
-> reads the freed sensor structs.
-> 
-> KASAN reports a slab-use-after-free in rcar_thermal_irq+0xbb/0x120 (read
-> of size 4, priv->id in rcar_thermal_had_changed), reached from free_irq()
-> via release_nodes(), devres_release_all() and device_unbind_cleanup().
-> An excerpt of the report is included below the --- line.  It was
-> reproduced by unbinding the driver in a QEMU VM running 7.4-rc6 with
-> CONFIG_KASAN=y and CONFIG_DEBUG_SHIRQ=y.
-> 
-> Remember the IRQ numbers that were requested successfully and release
-> them with devm_free_irq() at the start of ->remove(), while the sensors
-> are still alive.  Disable the channels (ENR = 0) before that, guarding
-> the MMIO against the error pointer that common->base holds when the
-> probe fails early, because ->remove() is reused for the probe rollback.
-> 
-> Fixes: e0a5172e9eec ("thermal: rcar: add interrupt support")
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
-> Tested in QEMU on 7.4-rc6 (KASAN, CONFIG_DEBUG_SHIRQ=y) with the in-tree
-> rcar_thermal module and a stub device-tree node.  Unbinding the driver
-> gives the report below in 3 of 3 boots of the unmodified driver; with
-> this patch applied, the same unbind produces no warning or KASAN report
-> (1 boot).  With a device node that makes the probe fail, so that the
-> probe error path calls ->remove(), the probe returns -EINVAL before and
-> with the patch (1 boot each).
-> 
-> A reproducer is available privately on request.
-> 
-> [    5.089536] BUG: KASAN: slab-use-after-free in rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
-> [    5.089541] Read of size 4 at addr ffff88800b765198 by task init.sh/76
-> [    5.089543] 
-> [    5.089546] CPU: 1 UID: 0 PID: 76 Comm: init.sh Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy) 
-> [    5.089550] Tainted: [O]=OOT_MODULE
-> [    5.089551] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-> [    5.089553] Call Trace:
-> [    5.089554]  <TASK>
-> [    5.089555]  dump_stack_lvl+0x68/0xa0
-> [    5.089564]  print_report+0xcb/0x5f0
-> [    5.089569]  ? __virt_addr_valid+0x19b/0x300
-> [    5.089574]  ? rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
-> [    5.089577]  kasan_report+0x96/0xd0
-> [    5.089580]  ? rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
-> [    5.089585]  rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
-> [    5.089589]  free_irq+0x350/0x4c0
-> [    5.089595]  release_nodes+0x5a/0x90
-> [    5.089600]  devres_release_all+0xec/0x140
-> [    5.089604]  ? __pfx_devres_release_all+0x10/0x10
-> [    5.089609]  device_unbind_cleanup+0x4d/0x120
-> [    5.089613]  device_release_driver_internal+0x25a/0x2f0
-> [    5.089617]  unbind_store+0xb1/0xc0
->  ...
-> [    5.089745] Freed by task 76:
-> [    5.089746]  kasan_save_stack+0x24/0x50
-> [    5.089748]  kasan_save_track+0x14/0x40
-> [    5.089750]  kasan_save_free_info+0x3b/0x60
-> [    5.089753]  __kasan_slab_free+0x57/0x80
-> [    5.089755]  kfree+0x324/0x510
-> [    5.089757]  release_nodes+0x72/0x90
-> [    5.089759]  devres_release_all+0xec/0x140
-> [    5.089762]  device_unbind_cleanup+0x4d/0x120
-> [    5.089764]  device_release_driver_internal+0x25a/0x2f0
-> [    5.089767]  unbind_store+0xb1/0xc0
-> [    5.089769]  kernfs_fop_write_iter+0x1f3/0x2b0
-> [    5.089773]  vfs_write+0x5fd/0x7d0
-> [    5.089776]  ksys_write+0xc9/0x160
-> [    5.089777]  do_syscall_64+0x11a/0x610
-> [    5.089780]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-> ---
->  drivers/thermal/renesas/rcar_thermal.c | 19 ++++++++++++++++++-
->  1 file changed, 18 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/thermal/renesas/rcar_thermal.c b/drivers/thermal/renesas/rcar_thermal.c
-> index af6d09a75bb6..afe967e4c61d 100644
-> --- a/drivers/thermal/renesas/rcar_thermal.c
-> +++ b/drivers/thermal/renesas/rcar_thermal.c
-> @@ -39,11 +39,14 @@
->  /* THSSR */
->  #define CTEMP	0x3f
->  
-> +#define RCAR_THERMAL_MAX_IRQS	2
-> +
->  struct rcar_thermal_common {
->  	void __iomem *base;
->  	struct device *dev;
->  	struct list_head head;
->  	spinlock_t lock;
-> +	int irqs[RCAR_THERMAL_MAX_IRQS];
->  };
->  
->  struct rcar_thermal_chip {
-> @@ -376,9 +379,22 @@ static void rcar_thermal_remove(struct platform_device *pdev)
->  	struct rcar_thermal_common *common = platform_get_drvdata(pdev);
->  	struct device *dev = &pdev->dev;
->  	struct rcar_thermal_priv *priv;
-> +	int i;
->  
-> -	rcar_thermal_for_each_priv(priv, common) {
-> +	if (!IS_ERR_OR_NULL(common->base))
-> +		rcar_thermal_common_write(common, ENR, 0);
-> +
-> +	rcar_thermal_for_each_priv(priv, common)
->  		rcar_thermal_irq_disable(priv);
-> +
-> +	for (i = 0; i < RCAR_THERMAL_MAX_IRQS; i++) {
-> +		if (common->irqs[i] > 0) {
-> +			devm_free_irq(dev, common->irqs[i], common);
-> +			common->irqs[i] = 0;
-> +		}
-> +	}
-> +
-> +	rcar_thermal_for_each_priv(priv, common) {
->  		cancel_delayed_work_sync(&priv->work);
->  		if (priv->chip->use_of_thermal)
->  			thermal_remove_hwmon_sysfs(priv->zone);
-> @@ -448,6 +464,7 @@ static int rcar_thermal_probe(struct platform_device *pdev)
->  				       IRQF_SHARED, dev_name(dev), common);
->  		if (ret)
->  			goto error_unregister;
-> +		common->irqs[i] = irq;
->  
->  		/* update ENR bits */
->  		if (chip->irq_per_ch)
-> -- 
-> 2.43.0
-> 
-> 
+Best regards,
+--  
+Praveen Talari <praveen.talari@oss.qualcomm.com>
 
--- 
-Kind Regards,
-Niklas Söderlund
