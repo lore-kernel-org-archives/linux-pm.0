@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998292;
-	b=R436iXWQRw7gU8IvgxhVpfun5Djlm3QEYM2cmchLpDcHyX5SgZ0PMUlNGO+msfW3qSmO
-	 jM812MgFezdGVj2l4deDMgg1WvXzlx3TydOhnpwaN+uoH1E5aM3busoAtk2PQIUQiNdpR
-	 5nVkdXh/dRKzYb0bKsawai4IXFtoKbn2m4c4X0Bq6MAKXi6doWKl/ogl9BPaEPSITrnoL
-	 z5H5SHNVPufbELH08y8ZDqBOqOwFuUeHC46ujuC3N/Y6yZKuTxgbKGnhmrqCoFdpHNqNn
-	 3VTDvHJzIb+GcP/M4oX97MJ9uNdMRz1Q4M6dSf0rXqLc0zDcGL5L/aO7hg6ii1h6z+w==
+	t=1796998294;
+	b=XcbJ5J6Bv/J59S8Z5DpJS+gTaEM/F4Rl+BXC3bgkDfV+qtyZUW6csFtq9mn7dR8UFLww
+	 jKgPR/pbZzMxOmWU/7orfo1+m6sHHdGX8oF9IpwOP2TbrOVKVuKxIWB4sOcJhESbaDxF8
+	 TZy+/NmTevPhiG3oGYN5NbNbLpOOO4plqqchRAQHMFMfDX9PpacZAcQLzhDT2jPwmmWqX
+	 0kze5AB6UiDLIHHdLkW/tNLXdJqJ3sTf5rJUOZ5xw8ibn8IruCy5LRixXMFottEiGTcp+
+	 eC4Gy8qmwjXY8PgbRnDUSH6vc0ui3ym+//wtD6yx1XMyVS/cgx1lQ+9YuwwRnEGuG9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998294;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9DCg8hhjEiMLC2i0f/iN+dnw0QXNhmKGPfphHIGyvxQ=;
-	b=5AA9JrR4rxL7P8unuq+9BQUl4tE+N8TkPyoaCJBuAZ3yi5y2mYA+fDuArddmiX6c/Ydz
-	 EKdedD01YPB5O3Eq/GGtUyr1FKZ6dboU8CH50Z9pGVwQIP7mR/2kZ9EPU2I0oDrEakr9g
-	 lJz+Z8H2A6mEkWqo6mLN8M0CGuVeGCG0isIRd5Jsna+Opf4mmJUSQkigC/3ucmKpeCUkv
-	 04TK9W68J5LovejMgzENKOMqvXcSULYKX+I5bqyzSbNPBso9+Cab9jrWva5VWwpBcAfhF
-	 0i82Imwxpd1K5NKLB0M2du4NAEZCOF9FjPgbDtxA1m1c5rP0A/AG9brsWvD98tJaUGQ==
+	bh=GnbCz2cnY8XAAVRvMT5RPXqqYxVozTR0MoNIdxYL7tQ=;
+	b=aCcfxEEpZcHTQcvs7HrxaoWUNXfUkTMwfmbfKlxkGZJp3Cbtl9wIkLX9rQAoL4eb8YVA
+	 m4AeS8+jWdKoXN0W6yUp5103nqEduF7JzvNWOUqLM6ALxONdmoMzLbk0bUMXHXqIYx5TE
+	 Jux+ykRhwykDVhKa0vnsya1KNJ+64UY9hZfTpz/r7hPDQzAn2cS3FdlX9ZVbmLOg/Iwmn
+	 +KyQq+rWCWamvpgMPx4OZeDQB8WVGaGQFbTY+aDsx92RzHcKIvvwsHpi076JkfdM9cl5k
+	 mgmcHSDRVh1dBzqM/Q+SjRMNkb/uw0vjLZkRoncp+RtWOU0vX05tg6x4PpMSaDxVbsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=leHfbjFb;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Tc5IyFsB;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6699C606A31D
-	for <linux-pm@vger.kernel.org>; Fri, 11 Dec 2026 14:11:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6699C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F08DB606A688
+	for <linux-pm@vger.kernel.org>; Fri, 11 Dec 2026 14:11:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F08DB606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=leHfbjFb
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso572278f8f.1
-        for <linux-pm@vger.kernel.org>; Fri, 11 Dec 2026 06:11:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Tc5IyFsB
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-492f0a1b685so492681f8f.0
+        for <linux-pm@vger.kernel.org>; Fri, 11 Dec 2026 06:11:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796998291; x=1797603091; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796998292; x=1797603092; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9DCg8hhjEiMLC2i0f/iN+dnw0QXNhmKGPfphHIGyvxQ=;
-        b=leHfbjFbZQwqzw5s8fJfk439LnISYytqVdvOfZVl6njRPtWSOHWiG2Cn4szdBN6yGy
-         TKc4Ml7coE65gT/jJhKtFKq32kKISQQZn+Dh7MMe7srdJI6z5X36UJdIQsz+dlOBy+aS
-         aByrrzwZ8Ew1s12KsnM/ATEkhKd38yZHbzJQRprm7ZvXIHZNaSWV32EvBPxjGNkZOyKg
-         crUCuv1AQ5mjaJ0VGkRFo3Szfttx906i+15cJnz7Gn4RAYOOk3hOpYD+yNxb2Yd9+4t8
-         jh0zqbu6yhGbcmkKC/rakhYHWqTevrb4pAzlpFQ81sn9MHOFI86AQPrRZ2yWzo9XZiee
-         7cQw==
+        bh=GnbCz2cnY8XAAVRvMT5RPXqqYxVozTR0MoNIdxYL7tQ=;
+        b=Tc5IyFsBFAdhFwiRS/gXtoXF2rkeymMUit+TPzxvTap/+sv07ywfRZMRuUWZfoo2DF
+         +2wCbCWM6s4d48k3wV8s7tEOEO5brJPm6urJ/OyQHMlPz6UaFZxZz7yOX9JE0OhxNgZQ
+         A22fdGGdbQPEji2nzWZWWV5RkhUZck35AynMvbmws90yAh7v0yqtKyea/YRfswyUI5tc
+         drMhmv/yImwEVvNxhInJtsgTeuZu9lhsMm7N9+JkcvtHG/wTgUkmNHSwLN36g3oR3/aJ
+         ZUy4z43LXENzhVsJIQaYU8uBLKhisuOQ6DszCLy+RNEv+bLQT0nW958h557H1vaNdxgZ
+         po9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796998291; x=1797603091;
+        d=1e100.net; s=20260707; t=1796998292; x=1797603092;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9DCg8hhjEiMLC2i0f/iN+dnw0QXNhmKGPfphHIGyvxQ=;
-        b=cq14E5a8IRtHAkECuL/zuObByv8XlSp8KKc8ugwmQHMhzjPu3JWYSOQHwLB6GePq+P
-         xgWsPmScXVCYFD3evI67SlSevB7Uxx4eMvwqUYFFDKVonumzh9Q/1WZzZlI952XE/zjY
-         7sacICqsySaQQUPtxrBu9U4eTVILAdEwLwb9RmVE8ar2vGC1r7XhP5JaVryg6nhaLNyt
-         FIpnOPM94h9uTj2vwU7B7lmb82XnspQRy9wMrHoOLt17sb9I5bn0P9oVIOwHa5tb9o4t
-         Q1XoRs0gjaedCjVwJlQrT9ueXXJqU3756EVaENKrBgIY9VJqgm6lrvDbIHjdoWBBNpDa
-         cTTw==
-X-Forwarded-Encrypted: i=1; AL+hErFUO90fH6B+8f0AYuIsIzAkbxrFtT6cdwdCWhlMmSs976yqQtdtKQzLoFrLGOOXLOZdPPuWxY5Mfg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFtirAHko/MbMD72ceueyt6fj4mcAS219f5sAQpWFfq48bYRzko
-	6rFEAMrX/1p8R/wZ+cU0KKYHKgf/ixX458GryTP8+7X4+UlleCRLvPdNLnfNJnE0eOA=
-X-Gm-Gg: AZFdTZfT+xnFOIadEwu+9nQJbB2z7z53kchvgw4eVTPKl3W0QVp9z9gaAe8eQL5qSS9
-	usVGtfomQ7owt/Zk/rj1cDzl3tqZoVskCayf+e2Mkqr8aUBKokooBA1oL4BLQdsDjqDiTBVGylh
-	BIxJvzFAmLu50qRE2cfw+mu5xu+ZerGz+tLbLME0Ll/1PS2sdXCrqxZJghIQi41FwjbUtZF24gW
-	AnCGj+xjY7nFbfEGDRfVZZj0vY6VGjRROqkiGpGoW4pzdmeTgTH4JEIZLgxPYr3T75ECINgE351
-	CfhwQQq41JDNLfHZ8tCn5/Uxm4agR3kHyyhWV55nmfJkcIgyR0YxfVnwycKaNFUmDKtWTyXgJ7I
-	bz9nszQESuyi95XoH4Uc2t5qwl28JdOyGoaR+DvvYEIbxZKBGvJ3wdHDlpo4jvnjbrhzgpESfLG
-	wBW3GKKjdUkjPb3JFPDlR5cXgBddtALMc5RHsnleoh7EDNuAO2VgrCHpSik174gfxX9dpDf9vff
-	TZKJ4hZaoJSMzfBXxX+1saVdaW4Qfg4rSar9F2Y+Ar3AgIBSIxwcsK7cjidlKDPVoPWCyO61D+p
-	uDOCv7TJsiM/clWhbFpr3w87/8hNkX4dveTXJDd6KHjyAXOxuHNg1FscNW+Q3mQk4SY=
-X-Received: by 2002:a05:6000:454f:b0:4a4:6f81:ca15 with SMTP id ffacd0b85a97d-4e33cca1122mr3835640f8f.15.1796998290561;
-        Fri, 11 Dec 2026 06:11:30 -0800 (PST)
+        bh=GnbCz2cnY8XAAVRvMT5RPXqqYxVozTR0MoNIdxYL7tQ=;
+        b=nFMHt6U6Ab3iqdKNevNoN0fdJk6yGVT6lGKYbV9t/ct7vVtJNbk42RWTNN2xbOuzgq
+         rZ3dAyFpx8IAYHyCZ4p2pBgC5YuVwA30tANWUBKX2tHn/wgGmks2O4UTC0xymLu1TzAY
+         jwHj+zttYoGXOJkH9ymRNSuSB3jdh3J5w3c6WWCr1LNFyLr3Juy1FjcQumJ3wNMjTQ0o
+         X8e/n0AlyevjcDHYxVi8k5tDNC9nxNc9DsVyP76w/rLIo/kDbXIV8YAtsEqhP6y2jkPJ
+         8dmLQe2bUO8bDeKp9aUAPwY4qatzyAhM6J0JsNl/HVA13RXjFFeiAx2diB+4UTAmbVS+
+         Hifw==
+X-Forwarded-Encrypted: i=1; AL+hErGDbK9OATt8WkMep/w4UAMxJkeqOcAa719iJGqkuLNRANE+jH8ACROfoiPjl9xlaYFPVd5ggY66/A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFtpI/WvvlKhImtW3fcZcLGqBegIqerqBd2vjAhnus4vE4Yw9Ak
+	vgPOZKrIH/kuzRYe8IoXwhH370LToibvJQf3V3kczP+Jvoz5IPaRlatkuq9fe3QYRUE=
+X-Gm-Gg: AZFdTZc//FkeOcTDWoU5Q9FCzHhwMgp/wV/nrerqhREohHmtV+80T+O046lqsT7Q+YM
+	P6vDKa+pI9PclMudPZjpWJQLbQKjQ1QKOJpAMp9j/y4cRc4LihOA1vxJnVmT+bzCzXIGKybvBLy
+	T+vegrBLxfAELsrgRxZKwBpY0Jnd7au2tNQMzAj+5RRvx//AEgE9B0Ms/utn5VtS+z/yBLnbDbC
+	jiCzWvstSoEeduvS1V2HKy8GjJv1wKEWCPW5Thqmjw2lxJY74EgZ4RYMhA0/9ADv4ckCcZtpvSM
+	+/Yb6aFLemp8XSj8kB/CPiVsrQYEOJ9oabCNeKOTCkutD/bZfPXaF71yd7zWiiozxdXSNnDf7Os
+	72hyreIgnB7/4uNsx3DL6RqSgxKOTTPTOjopj9Wul8WelZMExyic90RTm4VEHISdLaF5/b+cMNk
+	J/urqpTd+r1mXBa8JpcPnxLshuk3r4pt8StGCxCxqT7W4rpVUwIfwQmGccVlRiiDmkaEgeHwgny
+	arRYB9bBv4Bm4z+F9Pc2cGF0MK0Payr7mK6sacRTe+ZQtknp9Pt6uyMcM9pK6h7iO3Bf4UaP1aP
+	K2vebEs2EVCaaHKeA8mylYQdOFKlLHbg/UUp3o3yfv69bA==
+X-Received: by 2002:a05:6000:290d:b0:4a7:b8ab:df75 with SMTP id ffacd0b85a97d-4e33e0d3352mr4396059f8f.44.1796998292286;
+        Fri, 11 Dec 2026 06:11:32 -0800 (PST)
 Received: from vingu-cube.home ([2a01:e0a:11f4:3020:cfab:4b3d:a47c:18de])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342af5fd1sm6160443f8f.49.2026.12.11.06.11.29
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342af5fd1sm6160443f8f.49.2026.12.11.06.11.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 06:11:29 -0800 (PST)
+        Fri, 11 Dec 2026 06:11:31 -0800 (PST)
 From: Vincent Guittot <vincent.guittot@linaro.org>
 To: mingo@redhat.com,
 	peterz@infradead.org,
@@ -106,9 +106,9 @@ Cc: qyousef@layalina.io,
 	elif.topuz@arm.com,
 	qiliang.yuan@linux.dev,
 	Vincent Guittot <vincent.guittot@linaro.org>
-Subject: [PATCH 04/20 v4] sched/eevdf: Reset lag at wakeup when migrating and prev has been idle
-Date: Fri, 11 Dec 2026 15:11:02 +0100
-Message-ID: <20261211141119.1442608-5-vincent.guittot@linaro.org>
+Subject: [PATCH 05/20 v4] sched/eevdf: Reset lag when waking up on idle cpu
+Date: Fri, 11 Dec 2026 15:11:03 +0100
+Message-ID: <20261211141119.1442608-6-vincent.guittot@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211141119.1442608-1-vincent.guittot@linaro.org>
 References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
@@ -123,62 +123,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When prev CPU entered idle while a task was sleeping, we assume that the
-latter received enough running time and the lag can be cleared similarly to
-what happens for a negative lag.
-While migrating the waking task to a new cpu, Check if prev CPU entered
-idle in the meantime.
+When several tasks wake up simultaneously on an idle CPU but their prev
+CPUs were not idle, their final vlag will depend on the enqueue ordering
+as the first one will lose its lag but not the next ones.
+
+Reset the lag during the enqueue if no fair task has already been picked
+and set as the running task.
+
+As a typical example:
+- CPU0 is idle
+- TA with vlag 0ms and TB with vlag 5ms wake up on CPU0 simultaneously.
+
+Depending which task grabs the lock 1st, the behavior will be different:
+ - If TA is enqueued 1st, TB will be enqueued with a positive lag and will
+be picked 1st.
+ - If TB is enqueued 1st, it will lose its positive vlag and both TA and
+TB will have 0 vlag when eevdf picks next task.
 
 Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
+Reviewed-by: Kayra Cizmeci <kayracizmeci@gmail.com>
 ---
- kernel/sched/fair.c | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+ kernel/sched/fair.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 6a7c7f1ce772..b0bfa5d98760 100644
+index b0bfa5d98760..be48bca84081 100644
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
-@@ -914,6 +914,27 @@ bool update_entity_lag(struct cfs_rq *cfs_rq, struct sched_entity *se)
- 	return avruntime - vlag != se->vruntime;
- }
- 
-+static __always_inline
-+void clear_entity_remote_lag(struct task_struct *p)
-+{
-+	struct sched_entity *se;
-+	struct cfs_rq *cfs_rq;
-+
-+	if (READ_ONCE(p->__state) != TASK_WAKING)
-+		return;
-+
-+	se = &p->se;
-+
-+	if (unlikely(se->vlag == 0))
-+		return;
-+
-+	cfs_rq = &task_rq(p)->cfs;
-+
-+	/* CPU has been idle in between so the lag has been removed */
-+	if (se->vlag_seq != READ_ONCE(cfs_rq->idle_seq))
-+		se->vlag = 0;
-+}
-+
- static __always_inline
+@@ -939,12 +939,21 @@ static __always_inline
  void clear_entity_local_lag(struct cfs_rq *cfs_rq, struct task_struct *p, int flags)
  {
-@@ -10098,6 +10119,12 @@ static void migrate_task_rq_fair(struct task_struct *p, int new_cpu)
  	struct sched_entity *se = &p->se;
++	struct rq *rq;
  
- 	if (!task_on_rq_migrating(p)) {
-+		/*
-+		 * Clear the positive lag of a waking task before migrating to
-+		 * the new cpu.
-+		 */
-+		clear_entity_remote_lag(p);
+ 	WARN_ON_ONCE(se->on_rq);
+ 
+ 	if (unlikely(se->vlag == 0))
+ 		return;
+ 
++	rq = rq_of(cfs_rq);
 +
- 		remove_entity_load_avg(se);
- 
- 		/*
++	/* You can't claim any lag when waking on idle CPU */
++	if (rq->curr == rq->idle) {
++		se->vlag = 0;
++		return;
++	}
++
+ 	/* Lag of migrating task is handled during migration */
+ 	if (flags & ENQUEUE_MIGRATED)
+ 		return;
 -- 
 2.53.0
 
