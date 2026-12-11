@@ -1,123 +1,152 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796987443;
-	b=Ee47fzOzELOME6Zl+XXcEUqXYTx6G2iQmA5UGb6ckrBRwNIQGJx9tbf1eEhQF3BzmJro
-	 4w+K7va749oVMJ8qv8OqQsk7zPOMNP4z9937ADZK4K/L6ScjMWWty2uWZ9sYEhdEyaHl+
-	 uG+LGnH26Qt5ihPZMx3jpfZVtrLC+tJSC8ok8saCn/NigXS77b0l+Xc22C0nMPwXjfPii
-	 lTRcFxVwHEHaDhEmhd5S5GY9n2drle32Yf/DESdJMzlmBjH7U8DrwqdSS0kAh0Hvn24qh
-	 bIJ0SxxpgcmghoypZa2xSbghPBaKuAwXjbtSZRz8GrCrq4hUjbrHm/qn9knLy3G7tLg==
+	t=1796987565;
+	b=Nyn2oMORqOAL/9Vqw+4rR8Vd+5Qom28ZmpuSppYVxxw1DR1xJWbeYhxAaGUmtiE1RPwP
+	 aDqt/TI8jT6wM0jTZ7rEYVSCRn+ZRQWWsJMHsacCQazQfYjBkNvn9QwssXQBPBnaLOPgR
+	 OU+G6eAkKBTZidNMpU4uiY/UUodKGSoCn4Keo53lnRNQ8T6q+KwY8Xt10w44LMuta88Y3
+	 7/1/QSfi9HyH4f8ZDNQdF5DgPFl85JnjyzhacwzroE5RkG9MDbHpnK16cCZ0xsV35lyoh
+	 JFil3pSeQ8hXmElsROEUssxAG64pSnXoIaAw6CL7wwtT2yXhcngKgLRVjrhMghNA66A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796987443;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Q1viXWYjHYQ3RfMjRfk32Cwt8uLOhaDHSv/qdlyocok=;
-	b=VDgJn+JtoUYk+5rUBpcbVku/r+B1pszIUvD2z4UNDKsr+ab0MGHuw+0K+DaBGkJpg2DA
-	 dBeDBBFqSqYJm6qBDuHjLwYcVmeC3Zl48WyWL5mmd1GpUkbn2jGFZdkhFQO9LdL8Qk0xG
-	 KT4yk2ukC6tmJTq6XtsZE2wD4c5MD8PUSQOHsN2bmaS0f2raGtK6OI74myxxogZS4bcxP
-	 txcQWZJBnVoksjN2sCjY0t0T5UrGLiK4YOPQVWZyekglRQFvzPGBW8LsLwqixvhINCuBR
-	 wvN+Q236HJoRwraCHUi2h0HsiwJQ5G69GdWmcQcvWxRJ5Rc5F3WgeSUUyz67AacGVzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796987565;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=C9bIGEVwTbCGXjS8Xib8Pc9yUAPZYfe3XII5iNg8RIM=;
+	b=OA3NvbOdgTLGn4nZO8aZMhr0yNGKSkiG9ubO1VvLzYp45+rU0P8e32DC44eZzw1dVBL0
+	 DOObgeODPUyRbL7mNvkV9p83fD11i0dbfmHBcxJVbFg9oKOEwDYFoFGxcgZcg5Y1N3yOP
+	 8EOffdBu8RFGJy44KS2rIa0PZ2krl/XOI6tWCD8f0MWliSXcvtIKcE90osKHKzoCjxF2O
+	 GQt/XR07QJuVmvcW537SI1i9DDXFUoEEmPKhAVKcnQOR4lr1wjm60dJudy0nmbc+tjU6I
+	 raDhkhVeGH6AZGM4j/esZE/i4i6Q0mlNXLQVHKkHpKE+xEKXqx1viWRFiWWk4kO15FQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=K4hHqFhM;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Z6nZbTWL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=nokia.com;
+	spf=fail smtp.mailfrom=nokia.com;
+	dkim=pass header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=Ie2UCSco;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.47
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011047.outbound.protection.outlook.com [52.101.65.47])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77F84606A325
-	for <linux-pm@vger.kernel.org>; Fri, 11 Dec 2026 11:10:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77F84606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C872B606A31A
+	for <linux-pm@vger.kernel.org>; Fri, 11 Dec 2026 11:12:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C872B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nokia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nokia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=K4hHqFhM;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Z6nZbTWL
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8p4UH1473653
-	for <linux-pm@vger.kernel.org>; Fri, 11 Dec 2026 11:10:42 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Q1viXWYjHYQ3RfMjRfk32Cwt8uLOhaDHSv/qdlyocok=; b=K4hHqFhMEgVJ/wCy
-	58fE2bI5u7Me4/xNcvLEz5EDYJYQ+eENrUSXq3nY/8SbyzuIhC6J8YATa2SO8mVH
-	dpt9xh8voqyquECrsuNYD5IXFNaFaIHRugGimiI6uzTuqHjUWKKfiezwTurCCVXS
-	othE6cHTMDXxJYbZIxIQifwYU0OYFn6orgsjLjdZ3tZD0VV+ibomjcrS5CV73f+e
-	VafvVlL6+L2BL9eIRdgvidw6LZ2wdz4qyr39WmvY2GKMevBZp54i9AxCn2xt5AUl
-	jfqdomE72fl61/lPFhw409mYfet89AmyDZ6HoKkc4YC0oC9Wne+s6ov7vKvgHd5s
-	3CqL1w==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbtf10mr-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Fri, 11 Dec 2026 11:10:42 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2edd25534afso9987505ad.2
-        for <linux-pm@vger.kernel.org>; Fri, 11 Dec 2026 03:10:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796987442; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kvzh24fSXdKJxz1wEO/PD4NBII/SyBqVKylWAm+qcdNbsyNjkR/BnXUnkLE9n2+p4H
-         OVpkKT3Q0l4QJVuehRxw5bDgnN5+thO0p+nYYUgXJvFU6sDFzhiGL904NRlDGsAFJWqY
-         4gO8RE5svCtALU6udupTQtRha/MycXicU34p0EGoRrOtytgBFwoe9hEQ76vTynQ6Fn2Y
-         HHOdslcARNYDnF2a/GYhPyX1+n1tNk4fkWYclMM00GoGKew03V+c3Jtxd3EU7OucslE5
-         SfwvIa/3NLtHlVR6UKi2NcMIauUdev7Riq+mI+Oafqmu2MymyITuETrGXUJ0Z9WziuP3
-         D+SA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Q1viXWYjHYQ3RfMjRfk32Cwt8uLOhaDHSv/qdlyocok=;
-        fh=2ANwdRRc63jgfhMoWqTeDumhG5kZIWFKFzBsJLqAGbY=;
-        b=hGQndpP62jY2PWuyXcf0pH77Bad9eu4OLX+9sOT3F5KZg9W9lNybgWR/OLqM/FZ2x5
-         dESQ67hThUZmKx/UXkGxqTbRheGe4pe1H6JZHo6YovQuCHEr/xzQljGA3DsJNJWAiqRj
-         fS9aa2Cl+1BjyYQIa+5m2RsjhhY67L7FLVWRrjw0VFmc8sm+UJwKDd0+8eeycLyq3JV3
-         bcFdRYDPJa0nU/5A7VyAiD+TwTTsVixsOR5iuSOdeZ+yCavcjOqAZX4oESpfHPRZrJd6
-         hc5Q01batWXErBkbIj5AHNlxR8I46fE5VE4bmjpO7rru+KABmLSi6hPhM956sD0dUGR4
-         NPeQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796987442; x=1797592242; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Q1viXWYjHYQ3RfMjRfk32Cwt8uLOhaDHSv/qdlyocok=;
-        b=Z6nZbTWLphhSAN3nsqPfG/S5qjf48CBB/0KFNB/m9IIottw+ugDOP54TcKrGimCgC8
-         tgnMLFYbIzBgKo5kclPd9hGvYuyJTd27//JMtT5G6uIGUxChkbuLuiFyoNuQb6HI2Vt1
-         gKPDiq6SuFXkdzP7DwtSWyA9/s4OTAT9HJd09vwcgVtixMykXfTN7gAbg3UdjmLOptA8
-         xekP+btSQZwjR5Nzz6AQCdVJH8m0V1uvs4ujlCSJyJoXJRT75GGMB4SeLJ6LzB2muNQg
-         0EWJXOdJAWrLP1B1H8jFoUS2j8alKRcYru1mhNcw+fqkhZM7FA8K224g3/hgWSaetOpn
-         lx2w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796987442; x=1797592242;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Q1viXWYjHYQ3RfMjRfk32Cwt8uLOhaDHSv/qdlyocok=;
-        b=i4c1M6PtyDarzjFRSbg6yPg7SRRinA7O2H9zCEWAdZk5SSGubhRGeiaP7pvJQ1CIWN
-         f+C6Rmzxwny1DkIKIOn8DeP23i0uNZ1JAExyUXdKALeMG08rt13e0ZbWcKKeNtS+CFwb
-         cRTYCKIG5GH4lSkOfZOEJeXQqpVGOWq7zYzuGRAh4W+fNF8dpsTAkpj32ol58PKE7H0A
-         OKvROsEW6kDKUl4KP0tGLrbo5nRMCliNjqK1p/BUA9L2ywQ9jgmUYQv6JDwJ5v74dQLW
-         z4wCiOQ2WOi1f7zvb+YJlZWm6avcasva9yeohZsT+VxT/LBzJyQwsLUKJ4k7KfXcfYZd
-         cIuA==
-X-Forwarded-Encrypted: i=1; AL+hErE78CR4KHBIM1VpOHqRSgZzSP9Ji0Vw4jbfZgYl0HAW2qHbvecT2vpCjqQIUD6HLL1etWBwUxFLsg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFyN8fCaTWyGTZ645p/m2RiXHOndPXGHpiB51MCyO+WZ11rAhvD
-	9dj8ydCYE3QCsEWJOH83k6UO744c9k2asW4LflH5OkdMRF2f572sIWo57cVSXwwHN0V+1ZmHfGu
-	3K/xsM7cBDcqy2t2tYlgJrQRWgf+UqcNHmfurZgSKFj+0c5dPzPX4ogAH6IH9JDIEzLFnJX7j0g
-	HnAZJXIe/j7GD2INKN0k3gK6TxEDz/RFjyPM38
-X-Gm-Gg: AZFdTZe6o9FPpOV66IxhKxlRxCGx01Bx1pvNzoPEhgqjB5mUBKGGiXO3V6hZpJYT0tr
-	aef5p77SZhYUXjIo1LlEJ0LtRqB6sgoYN4IRkI9wIcyAjhfkvznnPPKzQS7DrFoaJ5q04swuQF3
-	gft+2+xZtwCjG2H/Nb56DEu4donf3my7UoGYbspwotRTjfvpVb2aSp2BHXLgQV5yvRKmmQ
-X-Received: by 2002:a17:902:d4c9:b0:2e6:7c6:8d40 with SMTP id d9443c01a7336-2f47bc508f2mr23828195ad.27.1796987441887;
-        Fri, 11 Dec 2026 03:10:41 -0800 (PST)
-X-Received: by 2002:a17:902:d4c9:b0:2e6:7c6:8d40 with SMTP id
- d9443c01a7336-2f47bc508f2mr23827985ad.27.1796987441447; Fri, 11 Dec 2026
- 03:10:41 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=Ie2UCSco
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=QGiaDiAnb8qRlu0rABGCkAXWvyRZd550Dq3lNkdReyd49F3HqeveGTsh+1zmsLCcaTq3GyxTREB2Nxppw/GneHWdNxFv7zfVRmr8bmMbfhN1Dv4+7hc+HtUlmao8P+Ym5uxYS6ScJ032OyLAqwm7bAvwANgSZBok0xZdmLM265wmvMUIWDOmHnLCLHcVkCL9YbAC1ktZvzhyh/ygCP0kS1yaHNmqgQLfXJ3YvfLc+3bcBqGlI8iXFiMjuQuN0p5PnY1a/rtcLuVCAV3EApkR7DzJpg+NafM7+lATyFiYTijrIB7uG+kf1KFsilycnia9myB8HhY1yBii0jg1yegehQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=C9bIGEVwTbCGXjS8Xib8Pc9yUAPZYfe3XII5iNg8RIM=;
+ b=jaX1N337dRFjd/RsFfW6GD/I+rph2LTeVkB81NF4VBHgDpom59xMiRF/7uku6WgGzuR7hl0KYD+NNmaBI/f1XFEL2M0n6Pfxp5IhRn4RTgUe7iGGGwsyzP2MQLuVDs6B6VQeDc8li8+kvZeLIOHJ7uwMpJ9+wSFF1W504LMrKycwrcV69yrpt0KVfrLocPPFz2e4tQ3xJp/G5zyz9OLIcZqdI8MuHKhYeMA6XXuHgkv7Hkt8yJpNYDSXkZZuP6JNuQvNc8IIICpf6qFK+N+KuAgBdsMAHE72K6EPzn6ldzN7/RughV2Ub2ts5IK1cL5+r6+tx2fvZQFdtpy7+1Kw5A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nokia.com; dmarc=pass action=none header.from=nokia.com;
+ dkim=pass header.d=nokia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nokia.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=C9bIGEVwTbCGXjS8Xib8Pc9yUAPZYfe3XII5iNg8RIM=;
+ b=Ie2UCScoEU9Vb0AhvLhrZ35LTwKKhFfy5kLKPamR22e5kdewJD1+VU5hh2yDSOiLeY+1H3j1PDlBgYgg/+9n/DCAYXUq0Az2fI4/zrKl7Xhv4eUmyPH+/MC6hd4TUHyuh7r01qgQQZLH+DTg/FPRs5ixnfOT3ynyEXRo9my+knHpD80mipl0jdm8/aMPQvoLKf+/uCrbzbv3rbv/hf1iRGGRW/U70lWpi1HsKZyytLQ+0hRPI3P1oYsoC4IeQJ/6FX31bH+jHndY7/R7BdlAEj6j6v8rr77ctSGcPXMLCc4sAorJVz+2mZ/KoLnWO7xrM9Pk1e3xtmZCfDUfUVlXoA==
+Received: from AMBPR07MB10688.eurprd07.prod.outlook.com
+ (2603:10a6:20b:6a7::16) by VI1PR07MB6333.eurprd07.prod.outlook.com with HTTP
+ via P2P; Fri, 11 Dec 2026 11:12:41 +0000
+Received: from AMBPR07MB10688.eurprd07.prod.outlook.com
+ ([fe80::893:3b00:dc0b:78b0]) by AMBPR07MB10688.eurprd07.prod.outlook.com
+ ([fe80::893:3b00:dc0b:78b0%5]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
+ 11:12:41 +0000
+From: "Xiaoping Yan (Nokia)" <xiaoping.yan@nokia.com>
+To: "rafael@kernel.org" <rafael@kernel.org>, "daniel.lezcano@kernel.org"
+	<daniel.lezcano@kernel.org>, "linux-pm@vger.kernel.org"
+	<linux-pm@vger.kernel.org>, "leitao@debian.org" <leitao@debian.org>,
+	"luoxueqin@kylinos.cn" <luoxueqin@kylinos.cn>,
+	"artem.bityutskiy@linux.intel.com" <artem.bityutskiy@linux.intel.com>,
+	"lenb@kernel.org" <lenb@kernel.org>
+Subject:
+ =?iso-8859-1?Q?Fw:_CPUidle:_menu_governor_selects_C6_when_thread_is_block?=
+ =?iso-8859-1?Q?ed_in_ppoll(100_=B5s)?=
+Thread-Topic:
+ =?iso-8859-1?Q?CPUidle:_menu_governor_selects_C6_when_thread_is_blocked_i?=
+ =?iso-8859-1?Q?n_ppoll(100_=B5s)?=
+Thread-Index: AQHdh/Cq/6jPUADIH0q7/Yi3KwdHc7dXk/+KgAAbB54=
+Date: Fri, 11 Dec 2026 11:12:41 +0000
+Message-ID:
+ <AMBPR07MB106881137FE00BA8596ABF07180532@AMBPR07MB10688.eurprd07.prod.outlook.com>
+References:
+ <AMBPR07MB106881077316358CE2FC01C9180552@AMBPR07MB10688.eurprd07.prod.outlook.com>
+ <AMBPR07MB106882739B13EF32FE384FC0280532@AMBPR07MB10688.eurprd07.prod.outlook.com>
+In-Reply-To:
+ <AMBPR07MB106882739B13EF32FE384FC0280532@AMBPR07MB10688.eurprd07.prod.outlook.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nokia.com;
+x-ms-traffictypediagnostic: AMBPR07MB10688:EE_|VI1PR07MB6333:EE_
+x-ms-publictraffictype: Email
+client-request-id: f44a3f3e-35d8-432f-96b4-bffc620bc218
+request-id: 3a8d3393-89ad-4238-da9e-08df5777ac6d
+x-ms-office365-filtering-correlation-id: 3a8d3393-89ad-4238-da9e-08df5777ac6d
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|4143699003|11063799006|261009223027099003|38070700021|22082099003|18002099003|56012099006|261102123227099003|261026140227099003|10067099003|261022075727099003|261026121527099003|261028144727099003|261021121427099003|261021123027099003|261021135927099003|261022105027099003;
+x-microsoft-antispam-message-info:
+ N39ryGBXzyqSTm7Lmjf1fgb2Jqy8GMihs1rKFGIgS0iRga+K5WuXfydwh+sKVPRzke3cdw5GuwVd0NyB8iuKk9X14uLA34bEd07I4Ci1TWtE9R3laUpNG1ucuDFZ+wQ7Y59Lsgh0SOS8QOJ8+MVb8o+q0oBiJdQz35e8+3ViRpCLTTfMWe7Oec535vHXU1Zm6ia3YX9QV/Oq9reLXML/zq8RgIq18jh+HOScJHYkiBh1kkNS3aQHjEbZ3ACwYJGEZKZ64MLEvEumbeI0YYrrJJePoSs8N94/KAtNLbPemqxv98RV5wfjlC4CM596eFdRT8zoMe6FgV2fm7TkdEJOJgEIZx0wAD6i1vOuouIT9HWV53ofO5hb4b0nXzXabTcyZvKqaCuYw/wYQntONcODwwu9BEB9fSSklKzj9YnZ+trZ3leHHaIGD+yW+J0R3VfQHnFttwxWCHv9F3UQpdUKZdxikh3XyRMzs+3Ry0tZU7t6DUMRnaG1aMsLl3cBuWnyagAbhBebmSIWmxBPaY4EqXeHk6LfiQdWQKlhD01i4qNgpE1KEDfS/mfrmd2mSw0RVYQp1zfK2Fg+bWDFBdjh1/EBP0le5/FP2CJZUJDSCjk6OJZMwLgreco5ytIyZck/h6qHix9gvvJOYXVh9rCjEz/f9sYhvDHyn+PowlC41B+ma8WYjOTBudysbLR+o1/jpdT2Fp248GG7pLMrtl6kEfTMAtMDF5NH7Vg/L1XJiNc=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(4143699003)(11063799006)(261009223027099003)(38070700021)(22082099003)(18002099003)(56012099006)(261102123227099003)(261026140227099003)(10067099003)(261022075727099003)(261026121527099003)(261028144727099003)(261021121427099003)(261021123027099003)(261021135927099003)(261022105027099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?9dLQ34x6yhqlW7AhMg1qs8kMTVwtDSdQWn3sm86LodqNhbgdF7v1fcGr8c?=
+ =?iso-8859-1?Q?FJZc7tYwMebTU2WVqtQamxhWLAmRnVjp0BhnJEdoYP8HRci7DqLf4wcLXE?=
+ =?iso-8859-1?Q?ft78aaYX4vPeiyOepnRomrLWGOdztXdOPvUFEnRXz76Qv9Gb3lkQdQ5sTX?=
+ =?iso-8859-1?Q?ZFeh1UQMgAEGvtroVShOIFzLQCkFBRPtZNyZ4lFrCw5uLUiOVkD/lVCAFw?=
+ =?iso-8859-1?Q?VWSzK4cLa0c3nwGG1z4f0gEJAGs7Rp06442YmdihQ4V29H7M4GZG6vKyaG?=
+ =?iso-8859-1?Q?58sHaqpOPAOQ8pxW0A4ypANQSA8XbfdGls0iCSBUfy4xvu0BUgvRGtDZsK?=
+ =?iso-8859-1?Q?5xKjy8bcWeK4WfeX/sztash3LCmAgsrdxocBX+/JoKxQlRSjYDHE3llF2v?=
+ =?iso-8859-1?Q?YeFme9P7gj8IhFjSPGM9pFCggHhwIGwxWiVNlPcTDQ49klz5NjPiXPHVvO?=
+ =?iso-8859-1?Q?aaH3kVY5BUBWtem/T7pJX3aKV8e4rHXJoFxSJ3XZ+nXWcCbMyLf7VSHzaG?=
+ =?iso-8859-1?Q?rg0+nY3QfV3T0fRpCi8aDManGGMdh7yr8wbvwunnlamBzhtDZukXvptkD0?=
+ =?iso-8859-1?Q?zHHJWswU0VWb1V2A0hPPWKh/e6j5lo0Hq6XEL82+yz9wCvEwYVHaC6uBNv?=
+ =?iso-8859-1?Q?z9vS0DqNyG9nBTygPzJg1lhkaPdPY211cTyGsgrbgc6ysuedX/9hg+HuhH?=
+ =?iso-8859-1?Q?8eqbjL2vxRc0TP6MzthYAEX5I0dOcsjyOBvxrCYMx2UbREefZr7Er3ynii?=
+ =?iso-8859-1?Q?ol1rlYZTG/DGRc2fICFqN9OmJHCvCGoxR8xzumV+nPOY9md2OnzDfO/RXB?=
+ =?iso-8859-1?Q?9GkA0a3osXq1yqazBCDLq1d6pSgLe/BuFDL6/nGQBWToKa3CJxxnuoz3Pa?=
+ =?iso-8859-1?Q?M3KfMkr5iV/ycWqb4dYg1wRJg+/PCT3+jb5sbLe/4vHaCZM8gjLND1uoyk?=
+ =?iso-8859-1?Q?XOMs0zpZRLv0R2sRkfQYId/uXAp9SmvTFIvOV3jow3YKJGYaFfeQgtoFAZ?=
+ =?iso-8859-1?Q?jtZWPJhKMYrH5LhmOt4MO2Q4e9xpCs/kq4Cbh8XNaWvrCCa40T3HdYdhnv?=
+ =?iso-8859-1?Q?RqUtAuhoDLtUzmSwzmRFxf1FJzfD4dUfZXxj8OqWbfRUX7FEPm9vROmWjt?=
+ =?iso-8859-1?Q?bEbafU3THyvdHD7WtBoCy6mY32r7uJxgc+d9jOH0hxS5hAVFzIRYPz+ikH?=
+ =?iso-8859-1?Q?k36KzpmYEyfUw6zVckOCUT5pSY7IvIW5aLi0r97Wu4d4E9KfOMto1AAchf?=
+ =?iso-8859-1?Q?0xLd9PA4PlaQZbCru07aSFliEMcanDjN/d6nHd2MozFboBG7dKI+TcyjoR?=
+ =?iso-8859-1?Q?fEAs8PXiXc3zQjhN5z5OU3OuNcG28B7erjp2BZXgva+4cRFZilkspJzdgs?=
+ =?iso-8859-1?Q?0ZoNor2Wq+5LelUHzQf6RORKr/NLxUXCy/SbxfUSYb1Iaq3rDKJiDbsn0K?=
+ =?iso-8859-1?Q?KR162cOE5KTPukXhx+Rjx0G5cUQNZeyf2/RYibiabv8OM2tc+wXBSRfxUx?=
+ =?iso-8859-1?Q?4KamntvpM38ydg9Tt0TqjUsMME2uOwzC7GPNBOxep9SDX9pIqpphuR/7Mi?=
+ =?iso-8859-1?Q?goEaNxRyWo0naXarq0AsKzU4vWE9F0MPIddKrXv0CNTIYtRVK0B3JApyZK?=
+ =?iso-8859-1?Q?hTHJmTUrz10LYIG6IwAIUCEHwh2oqXRMKzwO8JsEyhlMUqoNiD+q7F2dZJ?=
+ =?iso-8859-1?Q?MKeugMf7U3N5+GTNCgqNJrQ1EQ+HW2bkMQbzesIwbJtaKreHpepyc5qUPt?=
+ =?iso-8859-1?Q?nuqZQBnsjneLKIQ0fjeKNc/tPZuPLDwkczMIqdXn3Zy0qyIBwLk87YqtjT?=
+ =?iso-8859-1?Q?FspSMMy+rSID+wqg0C+0hWk4itldBC8=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -127,78 +156,119 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CA+m4KrBkbTK9CrQXQ5Oci0LoSJ+LisLhnRh8qj5dh=zDkOUSLw@mail.gmail.com>
- <CAPx+jO-14ZagX-mjrR26nnxmVT33gk1z_Pq_e8n_QofNWrmPag@mail.gmail.com> <179696968787.51584.15403150573113214875@gmail.com>
-In-Reply-To: <179696968787.51584.15403150573113214875@gmail.com>
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 12:10:30 +0100
-X-Gm-Features: Aa3M54rEsTQupQepP-G8mlK2yxvvScDVk3_P5NOPnZXNQN9RaqNnAiiMM9_upcQ
-Message-ID: <CAPx+jO9eaUsyKuohm=zj_R1cZvPE7g3qXQJKtK8ePtz2i06BXw@mail.gmail.com>
-Subject: Re: [PATCH v3] cpuidle: psci: Skip Gaokun3 cluster power-down in s2idle
-To: Lee Youngjoon <getfeus@gmail.com>
-Cc: ulfh@kernel.org, rafael@kernel.org, daniel.lezcano@linaro.org,
-        christian.loehle@arm.com, krzk@kernel.org, linux-pm@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0NCBTYWx0ZWRfX8J2AvxC1/m4j
- nHwmq7ku8nQrcZjNEnyoNtbnSlJD6yQo9pTM/XcTbXOvlwtVPXgHS+rNGZ8pdfvwOmEy89qjHqQ
- yzv4whdd8dWPcqTI0qw6ITWmz2lWCh8=
-X-Proofpoint-ORIG-GUID: Qf_ulfx8QPmEuifAddYuILEzlqqmuEMc
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0NCBTYWx0ZWRfX1kYSVDDvn+F2
- M289gyAiIw3fijYmZudvIfB62oW6Yj+Dk8U9FmS3jhwKn2qNiSYV73oXaUaRdd9U6j+TEqxdNQS
- J2g1d/ygbUS18fBYNoJcEliHvdhBa6aMfBT/Pm9s+5OkgmIMNeWi2snZjiNfxzVcVVOtgEdH2z9
- vJei9Yw/5pb41ttiKCiK53JbHRmX9lvUzKNVANNw0NxG28CwEpACFXYu9EO6UitphGWuewiIHKi
- CTdR+T2dPXXwhg3eJfSq/o2uBRnGMibhXJJ6evi3xQ5Gn042tgOCzFmfwBrq69gFv2pxiqFlw6C
- Yz5qxkMHvLv0+/lu5fmj4v1SZJg+Wu9LKxSy4H0cWboUpNVuXsqRi2+uQZLc9mRdJOZYrQJysrU
- uIuoJ6SKnpsZpIyWkjXcFAt1FwHKJ3cBYffo3sBKdkKlpRexcSYuPIwx3e2sSNB41S5n45d2t3A
- 8yrdjMODNgEbyiF9xmQ==
-X-Proofpoint-GUID: Qf_ulfx8QPmEuifAddYuILEzlqqmuEMc
-X-Authority-Analysis: v=2.4 cv=AOscPQt4 c=1 sm=1 tr=0 ts=6b1bda32 cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=DJpcGTmdVt4CTyJn9g5Z:22 a=pGLkceISAAAA:8 a=RGzIOliKFIMUO2UW4zAA:9
- a=QEXdDO2ut3YA:10 a=uG9DUKGECoFWVXl0Dc02:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 phishscore=0 priorityscore=1501 impostorscore=0
- lowpriorityscore=0 malwarescore=0 adultscore=0 clxscore=1015 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110044
+X-OriginatorOrg: nokia.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AMBPR07MB10688.eurprd07.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3a8d3393-89ad-4238-da9e-08df5777ac6d
+X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 11:12:41.4939
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 5d471751-9675-428d-917b-70f44f9630b0
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: eA17enb9OAVauhYW/o7N9FpSBCs23IPalICjjhJTsRpb5//7AA905yV8YHlflk0w3PCGQS8tLLvlyCrXNO6Fmg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR07MB6333
 
-On Fri, Dec 11, 2026 at 7:14=E2=80=AFAM Lee Youngjoon <getfeus@gmail.com> w=
-rote:
->
-> Hi Ulf,
->
-> With the cluster idle state enabled, pressing the power button to wake
-> the machine brought up the boot menu. After Linux started, its boot ID
-> had changed. The previous boot's journal shows "PM: suspend entry
-> (s2idle)" and no corresponding suspend exit.
->
-> I compared two runs on the GK-W7X (firmware 2.18) with the same kernel
-> Image and initramfs, no RTC alarm, and about 30 seconds between the
-> two power-button presses. With the original DTB I saw the boot menu as
-> described above. With only the cluster idle-state reference removed
-> from the DTB, the login screen came back and the boot ID was unchanged.
->
-> In a separate instrumented run I kept the cluster state in the DT.
-> CPU 6 selected 0x4100c344, and the diagnostic code substituted
-> 0x40000004 just before the PSCI CPU_SUSPEND call. The Linux suspend
-> path returned 0, the journal recorded suspend exit, and a power-button
-> wake brought back the login screen in the same boot.
->
-> This narrows the trigger to the cluster-state request path. In the
-> failed run I have no surviving trace of the argument passed to PSCI
-> or of wake delivery, so I cannot tell where the reset occurred.
-> Attributing the failure to firmware in the v3 comment was too strong.
-
-Okay, so it sounds like this needs even further debugging.
-
-BTW, is this a problem that has been there in the past as well or is
-this a new regression?
-
-Kind regards
-Uffe
+Hi,=0A=
+=0A=
+Sorry, resend this with plain text.=0A=
+due to this error:=0A=
+Your message to <linux-pm@vger.kernel.org> was not delivered to the list=0A=
+because it contained a HTML part. Only text/plain messages are allowed on=
+=0A=
+this list.=0A=
+=0A=
+Br, Xiaoping=0A=
+________________________________________=0A=
+From: Xiaoping Yan (Nokia) <xiaoping.yan@nokia.com>=0A=
+Sent: Friday, December 11, 2026 11:29=0A=
+To: rafael@kernel.org <rafael@kernel.org>; daniel.lezcano@kernel.org <danie=
+l.lezcano@kernel.org>; linux-pm@vger.kernel.org <linux-pm@vger.kernel.org>;=
+ leitao@debian.org <leitao@debian.org>; luoxueqin@kylinos.cn <luoxueqin@kyl=
+inos.cn>; artem.bityutskiy@linux.intel.com <artem.bityutskiy@linux.intel.co=
+m>; lenb@kernel.org <lenb@kernel.org>=0A=
+Subject: Re: CPUidle: menu governor selects C6 when thread is blocked in pp=
+oll(100 =B5s)=0A=
+=0A=
+=0A=
+Hi,=0A=
+=0A=
+Add C6 info from the test env:=0A=
+[core@master0 ~]$ cat /sys/devices/system/cpu/cpu0/cpuidle/state3/name=0A=
+C6=0A=
+[core@master0 ~]$ cat /sys/devices/system/cpu/cpu0/cpuidle/state3/residency=
+=0A=
+650=0A=
+[core@master0 ~]$ cat /sys/devices/system/cpu/cpu0/cpuidle/state3/latency=
+=0A=
+170=0A=
+=0A=
+=0A=
+=0A=
+Br, Xiaoping=0A=
+=0A=
+=0A=
+________________________________________=0A=
+From: Xiaoping Yan (Nokia) <xiaoping.yan@nokia.com>=0A=
+Sent: Thursday, December 10, 2026 17:42=0A=
+To: rafael@kernel.org <rafael@kernel.org>; daniel.lezcano@kernel.org <danie=
+l.lezcano@kernel.org>; linux-pm@vger.kernel.org <linux-pm@vger.kernel.org>;=
+ leitao@debian.org <leitao@debian.org>; luoxueqin@kylinos.cn <luoxueqin@kyl=
+inos.cn>; artem.bityutskiy@linux.intel.com <artem.bityutskiy@linux.intel.co=
+m>; lenb@kernel.org <lenb@kernel.org>=0A=
+Subject: CPUidle: menu governor selects C6 when thread is blocked in ppoll(=
+100 =B5s)=0A=
+=0A=
+Hi,=0A=
+=0A=
+I have one application which can handle 4500 application events/second when=
+ system has C6 disabled, and handle ~3000 events/second when system has C6 =
+enabled.=0A=
+Now I'm trying to modify the application in such a way that it disables C6 =
+when load is high, and enables C6 when load is low.=0A=
+The application is aware of its load already, and the question is how to en=
+able/disable C6 from the application at runtime.=0A=
+One way is to set PM QOS by using /dev/cpu_dma_latency file, but this requi=
+res root privilege.=0A=
+To avoid the privilege, I'm experimenting another way by setting a short ti=
+me out (shorter then the C6 target residency) when application is waiting o=
+n socket message. My theory is because the timeout is shorter then C6 targe=
+t residency, cpuidle would not select C6, and application will suffer less =
+exit latency in such case.=0A=
+=0A=
+I wrote a test program to test this, it does not work as expected: latency =
+is indeed lower, but the CPU core enters C6 even more times compared to not=
+ setting timeout, and every C6 enter (usage in cpuidle sysfs ) is too short=
+ (above in cpuidle sysfs) to match its target residency.=0A=
+Is CPUidle making bad decision here, or have I overlooked something?=0A=
+Any idea?=0A=
+=0A=
+=0A=
+Test env: Red Hat OCP 4.22, kernel version 5.14.0-687.65.1.el9_8.x86_64, wi=
+th Intel(R) Xeon(R) 6781P CPU=0A=
+=0A=
+Test program:=A0=0A=
+The test consists of one sender thread pinned to one core and one receiver =
+thread pinned to another core communicating over a Unix domain socket. Send=
+er sends 1 message in=A0 every 1 millisecond.=0A=
+The sender timestamps each message with its TSC immediately before sending =
+it. Upon receiving the message, the receiver reads its own TSC and calculat=
+es the latency.=0A=
+Test (both run 10 seconds, sender pinned to core 4, receiver pinned to core=
+ 5):=0A=
+Test case 1:=A0 receiver ppoll on the socket with timeout_ts=A0=3D NULL. Ex=
+pectation: the receiver core always enters C6 and gets high latency due to =
+C6 wakeup latency.=A0=0A=
+Test case 2: receiver ppoll on the socket with timeout_ts=A0=3D 100 us. Exp=
+ectation: the receiver core does NOT enter C6 and gets lower latency due to=
+ smaller C1E wakeup latency.=A0=0A=
+Test result: Case 1 passed: 8984 messages received, core 5 enters C6 8990 t=
+imes, most message latency > 100us=0A=
+Case 2 failed: 8981 messages received, core 5 enters C6 12195 times, and al=
+l of them are too short for C6 residency. (latency is indeed lower)=0A=
+=0A=
+Attached test log and source file for your reference.=0A=
+=0A=
+Thank you very much!=0A=
+=0A=
+=0A=
+Br, Xiaoping=0A=
