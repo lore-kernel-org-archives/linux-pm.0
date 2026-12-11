@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796953885;
-	b=RR1zXSYx0L0J2wmqt/8H3XKTbnI3IaS3ldHy0Osk98XxBMszFu8AVPNwgUgxDuZdajba
-	 9Js7HerTaTfTQKA52hacTY3TqmRkP6Azu3xJyBHt9EPMHAAAuRykNnH/AYn2QnSAoXLfT
-	 mAWnHyJAkFEoyM4Xo8Dj4CYP+8WDGJgTQdcRFEXSOU2AY2UtiZObvY6aZTmLu9DmreZMv
-	 2QmNW5cUqo2yyzLZpLRWoHj0Bq8e0spy1ltfpJk8bwQcwheyB0dBkDDD2iuqVA4n5JQcm
-	 D/PfG0foKDSjjE96ahm0EMs2jkh1+/nBfPCX8sUuQUM19vKrbScJfbhXBegJlFeiKpw==
+	t=1796953881;
+	b=txqmxIABTemQ8I9rT9rvPSm966o2yPkabWkkZWi17eyOQbiw+bnGh2FWfkYVffDS5aaa
+	 1EEpaT1Too08Co4SonZ4S7p2bBKTOcgVaD9w7ujDMQ57xNb08Fpj6io/dF9UCTHT2ua8u
+	 UgV31g9sR5X4sruAHwSiuEyY/vRqqIEwyXDP7Sv4Lx0rgjJgjXMP4cYLRTYeeh8s9JlFg
+	 fcDUOgGDcM3/KUbJ4NycFNaC88liX8BGbRjfZ2MTkJdESL9XiQweu7BxKXjBf316cId6g
+	 cvI0etwi44JjIXL6j1i5I/2Rcsrqz4HfqQv7WXNF3U8/JfwfqPtx6FourKG28B2Itew==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796953885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796953881;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vuDH+GgnJRpaouw/8iQMLmAOOb8sZh3Y6m7A1uFuMRI=;
-	b=Bkirj4lFhgYpf01G09efYtB/ZYTv4cFnwXodkW6F9FVCbf0Y5s3YaCgLV63lg/R/xwUl
-	 kE0uZ3inck00vNF7RsaBZvlGxw511/KfvfpOiQH29beypsoRNUv1CxoXSXP3dfQU6KWWs
-	 8F5gM1kZQhEvP1oQr5dvUJa47tuvhmPCoynMx9fwL1bh7RZI66pZO/Ewm2rgwAFwQiMj1
-	 zFhkYfPlWpewzLsZoYIlAUTU5mvT5RXBmgqpLxVBOsiJaTHFC2SI2a/2VkujBlbPZOE5g
-	 DlC9aKPDKkTD/a29QrfrimtVWTWcgmRk3QTokCDpuqIg96mZ5KuIs56VyE5A99Ny1Xg==
+	bh=AoSvaf3yA+X+lrxvstf6gPdpvMULiz8HW0SFNWuT1q8=;
+	b=PJM35Fkymp5Mz2RN5KVPYeoQbpk7b87afukGZ7O4NhaMUmWdwN+FWw8iSSopP6uGtAfK
+	 652bm2u0wkwc/lbgXkpBDygtMdTyOYovo28sw5xu9z58mXh8IBwmV+5FGr15Pdt4ZZ0X4
+	 tvM357vfQ1/o2tPVUIghEReMmPMunM4oaXBKpZD8g90ELg27V7Q7EQKHwNPsBCqHGhGgW
+	 jXuxzjUnb5tMBtbZpIemA95koN1wkFgPbOLAnIUWygBTsKCl62G1dVidQpgdmbQgqwY9h
+	 joQdMjKjpXswGz8u1CSKQiL47WYH9wsaJS0gr5EdguWmhI2UtyPG/tORh8oEe10g5HA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y15oDC+c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Jt/9LWrs";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5131360A2633;
-	Fri, 11 Dec 2026 01:51:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78057606A325;
+	Fri, 11 Dec 2026 01:51:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y15oDC+c
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jt/9LWrs
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796953884;
-	b=qphV5kb/JBOh1MTy5xLVix4gyK3rI6VKbC6usCt2YPrACgxyURfe79Zh+ku1K2S1IXz5
-	 4BAYw7t2nIHAfxrfvkwLWQrUhoONNIUiTvGG/8R6PH5AZc/zRIw1b5pLe2LF9x/qvr0Td
-	 n84P9hV/mb9LJVpl+72dXsc5cn9STZdzKN4AOtggKQrsxMk/TOR3NxUSVH7ecpPaC/Nyz
-	 6zrLQA13vAzaw7WdMu42qZqtwSIdZIGHTPOcrMJRbj3b0k70Ct6pc3v7+IkHTs3MpA1z0
-	 QRlfKOBWw3d5GHMsmdPrnyvGzCCqxjW+Byoum94P809aZB5VLMbutUXuIGZpJBJ51AQ==
+	t=1796953881;
+	b=IQAUODNBOImpSSZhMHIWFYWhABhoAffeX0CvAjWro+YJTCoNVRAe6kO1jxV39PwuIzWZ
+	 zKEkSNiAhmCtFFTXaIM8L3BQw5Z6Yq99fdVoPgCe9t+1LLXVJwQPLIuFsSl4aFlLhaiml
+	 GWwffTedHjnXHHOCoLF55sa6Ky6yxt1VKAZeuc5V64B7O0NVHGS353xZxqT19CUjHrEOc
+	 QYqnAJQlbZzgdiL1DsHnOomN4RyxTHCbDWPp/wUi0PrpjcWjYHxLiV/NNK45Fon0ikj5s
+	 FxWmfwIUQkoFnkghkJCT7B0QMce07QQSz/2pzdOt3luQFC9nAj4U9FbxwrZJkWPp88Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796953884;
+	c=relaxed/relaxed; t=1796953881;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vuDH+GgnJRpaouw/8iQMLmAOOb8sZh3Y6m7A1uFuMRI=;
-	b=KSupyNR3RnJg76/Bm0BRyNVuIKce+mErxI0hCoRlKA/5kunPrJf9KGeZsRP74r2iENzy
-	 SZIIcqXS53wXEWwca0jT+LjTcyMP7Wrdv/GRry+83+QfK0lwF4qxtf2cAyCXdR8thTzuC
-	 4GMtCSSBm0Bpx0k7w1mGgag+aPqNovN8lVGZhAKFp4KEciiXVG3350g2PM1RWu9vLtPXi
-	 lNiLt5vRX6jueskg7SWco4Ez0SFZaHC56UN0uHoq6q7fzhuwlrPBKeQrgLzqDPfOHSY6y
-	 oa2G1MwEOmORUDwXeQ/kW0D++2gC1ewJNooMo2t17WQYL18oO25/xNTRqpmdaR95k+Q==
+	bh=AoSvaf3yA+X+lrxvstf6gPdpvMULiz8HW0SFNWuT1q8=;
+	b=nXcKh9hNVM6Rp1fF6stXyiXwR7sno2eEop8amc5CuEeZ3QyFldECS/fWsBTT4Jm+6roc
+	 TPooz1IrMh/JXYK7mEkay5+ntY7dpEvDtE+/gBfN1JczelVBXcn3AvKevtCealqHldoYd
+	 ldwdaK+Mu270lVDttuZlpjPeW3qsH6Vi1BDAhnEcX8fkuXddxvTEZ1cmhikoh1qqppFvj
+	 CFoJCim/zyZ2W8yyNnajXms/8zgB1MMV5Lxl8SY48+BqTbx3yB7REYR6fw8bZLVHadGik
+	 nDYSeTBpCJmDFeCMZwhiwLXrba77+tl6MTkj3RMYrvcPGJZZOxlSzW0CJVV3NoOAzbA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D0DE91F00A18;
-	Fri, 11 Dec 2026 01:51:22 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7D3E71F00A06;
+	Fri, 11 Dec 2026 01:51:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796953884;
-	bh=vuDH+GgnJRpaouw/8iQMLmAOOb8sZh3Y6m7A1uFuMRI=;
+	s=k20260515; t=1796953881;
+	bh=AoSvaf3yA+X+lrxvstf6gPdpvMULiz8HW0SFNWuT1q8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Y15oDC+cNG0qYp7w7fio9PKbw5lNDYMMA7BtA/3tiI2Tg2h+xPaFHXuZMcgfKCVoa
-	 6HUx3sMb1ogmXppePziqR5sp+0y4v68IYbhCD2P6BJNNd4fqWEh2NUhCz1W4zw35ZS
-	 tGEtAd0+36dkamq7T0JuK+gdgsWRyWEvCXpJd3KODIOzAKmjAAD/DLTadu4aIjpJdS
-	 o826gzrnYFBYmmfQ1SIankl01187LLUL83uINjVze0Dnc3SU29Zii2NsOngghfSfI3
-	 0Q4vmGy4NbmHvjOZV9je0H8kpzo7Jgm9ZungQya8OsPtGWfpB4MfKqzEpFeykZLuXU
-	 MPO3vxw05+hXA==
+	b=Jt/9LWrsROsAxN4pX0JV7rdLgbM6iUl64O77KxknndY4hsE7P3N/esWcAxjGNohuH
+	 QyawD+dfS0IYgrxMgJgjl+sXnTIAF5zEYk2kS2rn9JSGZH0FMZeZPHQWlGnNgR2lMt
+	 GGd2NeyhBSJOGzqaG1sJUhut4dDYhTs7qWrXq40qiKhth0NI9U1sdam3T2oQ02abdz
+	 Pw4txZFDzNwPhCyazjydtlPwQUQ4Bsgls+joRMl4woQNUqWOTlnlbjVo+vtI9kHsgR
+	 tkYClznNvCjrBs3YaUHkY+fP0gzJccivoVSVUGNrglAZjMoGa0gjujC9PPCtljLiL6
+	 +x8/38tMDJ//w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 10CCC52435;
-	Fri, 11 Dec 2026 01:51:21 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 03EF75240A;
+	Fri, 11 Dec 2026 01:51:20 +0000 (UTC)
 From: =?utf-8?q?Dawid_Wr=C3=B3bel_via_B4_Relay?= <devnull+me.dawidwrobel.com@kernel.org>
-Date: Fri, 11 Dec 2026 02:51:18 +0100
-Subject: [PATCH RFC 7/7] arm64: dts: qcom: sm8250-xiaomi-enuma: add the
- SDX55M modem
+Date: Fri, 11 Dec 2026 02:51:12 +0100
+Subject: [PATCH RFC 1/7] dt-bindings: net: wwan: add Qualcomm SDX55M
+ flashless modem
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-work-sdx55m-rfc-b4-v1-7-760486466777@dawidwrobel.com>
+Message-Id: <20261211-work-sdx55m-rfc-b4-v1-1-760486466777@dawidwrobel.com>
 References: <20261211-work-sdx55m-rfc-b4-v1-0-760486466777@dawidwrobel.com>
 In-Reply-To: <20261211-work-sdx55m-rfc-b4-v1-0-760486466777@dawidwrobel.com>
 To: Manivannan Sadhasivam <mani@kernel.org>, 
@@ -111,13 +111,13 @@ Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>,
  linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2212; i=me@dawidwrobel.com;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2065; i=me@dawidwrobel.com;
  h=from:subject:message-id;
- bh=5dGgXIkJl83EHBH7ULcRAPHnX0tTAvur2gJpJfUr3e8=;
- b=owGbwMvMwCV2qrTGfeXVd28ZT6slMWRLh4u51rYKWE443vvvpHZzXXncreqXQhnl01wi//BPr
- vV3O/Ooo5SFQYyLQVZMkUUvLWiPVfDL7+9e/A6HmcPKBDKEgYtTACay7STDb/ZvLxbfeq9VZ2n7
- Mca8+GRt7D7G47fLGf1ysvYtir49bQXD/9CorI+N3AJNEkK3RDfwsrX2++llye2TuzL3+4JslRh
- ZDgA=
+ bh=kIJCkODyQJ/Xqp22G1Bn0a4xijj1OPYXhoq0+l+J81k=;
+ b=owGbwMvMwCV2qrTGfeXVd28ZT6slMWRLh4veK04yOmLdtnDlWraDm13mxcv+0u8qv7dm96rTc
+ U9zjWP3dZSyMIhxMciKKbLopQXtsQp++f3di9/hMHNYmUCGMHBxCsBEpgUz/C/dbbq1yejmgsdX
+ fafKsc/V1uK94Tu5n/3upd6u15Yv7A8xMvx0lylgFnJdts3O/uf6uwf0MzOehFY23Vy0ZeqiU7O
+ qLrEBAA==
 X-Developer-Key: i=me@dawidwrobel.com; a=openpgp;
  fpr=B64A778E0E64049A70C831C8B7B81FA12B282A92
 X-Endpoint-Received: by B4 Relay for me@dawidwrobel.com/default with
@@ -128,84 +128,79 @@ Content-Transfer-Encoding: 8bit
 
 From: Dawid Wróbel <me@dawidwrobel.com>
 
-The Xiaomi Pad 5 Pro 5G carries a flashless SDX55M modem on PCIe2.
+The PCI IDs of an SDX55M modem do not tell whether it has flash of its
+own, so they cannot select how the host must drive it.
 
-- Enable PCIe2 and its PHY, and describe the modem on the root port as
-  flashless.
-- Route the controller's MSIs through the GIC, because the modem's
-  writes to the DesignWare iMSI-RX address are not terminated in the
-  controller: they reach the SMMU, which faults them, so every MHI
-  event is lost.
-- Drive AP2MDM_STATUS (gpio56) high, as downstream does; the modem
-  stays in SBL unless AP2MDM_STATUS is high.
-- Drive AP2MDM_ERRFATAL (gpio57) low, as downstream does.
-- Configure the MDM2AP lines (gpio1, gpio3) as inputs.
+Document the PCIe endpoint node, with a "qcom,flashless" property for a
+modem without flash.
 
 Signed-off-by: Dawid Wróbel <me@dawidwrobel.com>
 ---
- arch/arm64/boot/dts/qcom/sm8250-xiaomi-enuma.dts | 49 ++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
+ .../devicetree/bindings/net/wwan/qcom,sdx55m.yaml  | 56 ++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/sm8250-xiaomi-enuma.dts b/arch/arm64/boot/dts/qcom/sm8250-xiaomi-enuma.dts
-index 45bcc0438138..a91988cf6d8b 100644
---- a/arch/arm64/boot/dts/qcom/sm8250-xiaomi-enuma.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8250-xiaomi-enuma.dts
-@@ -22,6 +22,55 @@ &display_panel {
- 	status = "okay";
- };
- 
-+&pcie2 {
-+	msi-map = <0x0 &intc 0x0 0x1000>;
-+	pinctrl-0 = <&pcie2_default_state>, <&mdm2ap_default>,
-+		    <&mdm_ap2mdm_status_active>, <&mdm_ap2mdm_errfatal_active>;
-+	pinctrl-names = "default";
+diff --git a/Documentation/devicetree/bindings/net/wwan/qcom,sdx55m.yaml b/Documentation/devicetree/bindings/net/wwan/qcom,sdx55m.yaml
+new file mode 100644
+index 000000000000..baf0b7342260
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/wwan/qcom,sdx55m.yaml
+@@ -0,0 +1,56 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/wwan/qcom,sdx55m.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+	status = "okay";
++title: Qualcomm SDX55M modem (PCIe)
 +
-+	pcie@0 {
-+		wwan@0 {
-+			compatible = "pci17cb,0306";
-+			reg = <0x10000 0x0 0x0 0x0 0x0>;
-+			qcom,flashless;
-+		};
-+	};
-+};
++maintainers:
++  - Dawid Wróbel <me@dawidwrobel.com>
 +
-+&pcie2_phy {
-+	vdda-phy-supply = <&vreg_l5a_0p88>;
-+	vdda-pll-supply = <&vreg_l9a_1p2>;
++description:
++  SDX55M modem attached over PCIe. Its PCI IDs do not tell whether it has
++  flash of its own, so the qcom,flashless property marks a modem without
++  flash.
 +
-+	status = "okay";
-+};
++properties:
++  compatible:
++    const: pci17cb,0306
 +
-+&tlmm {
-+	mdm2ap_default: mdm2ap-default-state {
-+		pins = "gpio1", "gpio3";
-+		function = "gpio";
-+		drive-strength = <8>;
-+		bias-disable;
-+	};
++  reg:
++    maxItems: 1
 +
-+	mdm_ap2mdm_status_active: mdm-ap2mdm-status-active-state {
-+		pins = "gpio56";
-+		function = "gpio";
-+		drive-strength = <16>;
-+		bias-disable;
-+		output-high;
-+	};
++  qcom,flashless:
++    type: boolean
++    description:
++      The modem has no flash attached. The host loads its images over MHI
++      and the Sahara protocol and serves its EFS.
 +
-+	mdm_ap2mdm_errfatal_active: mdm-ap2mdm-errfatal-active-state {
-+		pins = "gpio57";
-+		function = "gpio";
-+		drive-strength = <16>;
-+		bias-disable;
-+		output-low;
-+	};
-+};
++required:
++  - compatible
++  - reg
 +
- &wifi_0 {
- 	qcom,calibration-variant = "Xiaomi_Pad_5Pro_5G";
- };
++additionalProperties: false
++
++examples:
++  - |
++    pcie {
++        #address-cells = <3>;
++        #size-cells = <2>;
++
++        pcie@0 {
++            device_type = "pci";
++            reg = <0x0 0x0 0x0 0x0 0x0>;
++            #address-cells = <3>;
++            #size-cells = <2>;
++            ranges;
++            bus-range = <0x01 0xff>;
++
++            wwan@0 {
++                compatible = "pci17cb,0306";
++                reg = <0x10000 0x0 0x0 0x0 0x0>;
++                qcom,flashless;
++            };
++        };
++    };
 
 -- 
 2.56.1
