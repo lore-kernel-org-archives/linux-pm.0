@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972776;
-	b=Dt5i+Tsp/eG27Tsqqf8+MIBR1cYyuIgMry9sZ2kNfGXOqn+2JbHa2HWdqcDSudxK+P0s
-	 DXfLRjHnFMbfcuwZNzX/GkbieiVcoe7chVF0q0l8YizW+8aE6R9JoeVTtriq9bU9P/umD
-	 kPj61ei/S25QLF6OuaBkNleUV04hMtIHxG8wIbVbQJ3+sNQivKHOkdGje1SwK5gGmdZMC
-	 09vsij2gNY3VLkRLA/gE8hPphlxjqEx9tEpevjzhHsER5DxFuQiohZYwQokSyePwHyLON
-	 oDX+peOygPjVsEYQ1coMToqYwrOGPFiUbklIJUEgoAx+iYd2cbAd9qcp7Y44P7/uSOQ==
+	t=1796972782;
+	b=SW+kFImzDnRiugzDbFuJA08BBAasuRfX2tUHAS99RUx3QpToiNaL3mdHmnSUifyztO/9
+	 Ty1C9Qpqgp5A6gxsk59zQthMNGImHIVu8x+pHinz5HhOShsVFG2PAP1uvBp+kam3wX8OU
+	 HMaoWRKe/vpcQKwBzGoWVvxZovE7zXCFiUT0+fXT1ET4k8SvKNVPyKk6Owkc8RCI+tBG4
+	 t+tf6aQpPfu3IOM1JHFT5m3Ji5oK9W3RvhX8V/qGY2yiF32FA6za/vpwwVqkB2K6t53dV
+	 fyFJtOFKrUs43fSz6aR7mfWtdOOWrUkVvA6/C6sWPGgboXbyil3cdU8T/DnbUaEM8Ng==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972776;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972782;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=AoEzeuCktlAkNG75urhzmgGfWZpnsis3Ywi+TMeEWts=;
-	b=Itthrg4ecGQjrXQs/WD47fiEOguKSxRReVOtEmh7RFs4BBQl0aGiRFZT4n6yaHeaKmJX
-	 JakOOc0BNqEccEkqhQFI03IPT7fzv6250vajLY5oGPGYoFtu37I3IIsSHTEEbniH2KKZL
-	 Mf1vPTOvUNSe/RfmpvfIhtTiwx/PCcctQVhfqJCqBFhKaGc0jAf6pkrY/YzcIljRnJ6D0
-	 VHf+l1ExI7L6VKAx8IDahAuJJLbgY8fmGxUtJZiw6lgKjo787oR+8EdKzZCOQYLG64N8S
-	 Xj5UWp8wJssId7uXTYdRVYl2cYhlJmIwtOtuu99YuM39XO+YoNcyOZJCePIkcxhb8/A==
+	bh=SSaCKLxjTISEXSIid4jd8Dau/u++6Hd93+JWdIxWk9Y=;
+	b=rk616w7QeTbkrV3Sc1Nv/Fu6DUthlIjJh66rzjEUClJLebWE7UDD36A1J7dyduXNjYtU
+	 C57D7tIo8RQ8OvG11nNhNENH2muK2MDSxlw9XkDw81sQ4J83MtwB4ghhkMvx8E2+SD6Vt
+	 yc+dcUZFMVHx5vgZVbLSswxZ639dUX0RVjjXnmB6HDLfdmvXkjEOWBojy4AAR1RtP/pzq
+	 +0MiYZv2HCE+tOOFG3C/B4/1mc+OqKrjEzyD5n5345SHv8Da7wG+uz+qjiAhl3TM/vGBV
+	 z8mLZbUVq6rjgUCszfbZvddaRsHFIU5JCt9a26uzbgzLIZX6IQT8W1Zimq3WQEoRItQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRiK20v6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6YC7W53;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E65A26076689;
-	Fri, 11 Dec 2026 07:06:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0678860785CF;
+	Fri, 11 Dec 2026 07:06:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRiK20v6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6YC7W53
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972775;
-	b=jtC3DGlZvOUvJ3JO7k/P3wU0t9UL15fDDuJ38zqAm73ACyuqkdObc2WzGRD7BmRbRIx9
-	 nctx7Jr0hWBVpznNy7jCFyUaa/o4sX+jwnxmf9UHM4886PuNF3oOF+zknEGoV1w6L3GuS
-	 Z9Hou0M4eWkrqez4HI8VMDMiMmjcpkn0D3xWGL0TtcaM0pFkWpV7FYuZSlK2fyfWbU9Yi
-	 tUkBw5GOv3Pl5zCXrAtqzdCGaZIWRjR+yV3f23S66+hiW+43bVbAidB0x0tx3kmopghWs
-	 dWW4jh2+yuufVRbX37ns9+IW3XEQNerRRxTvpBkh3flzBs1dWODC4xC/AutFr6T3qNw==
+	t=1796972781;
+	b=hikxVe9xQ7qXR4r1oC3TR3RPS7uaOr4qF2E2ep7iAS90YdkqfgsV5m4Gm2RXWFp/vJWx
+	 sANKjOVyolUcTbvRWKOMzXoNNV71xKPpl59MK8bEQ8puUC7zgNvJG9U2hMfwq1AxzYczx
+	 I+gyRL03PH42vYNePBG7+mCtpnZTbepo1hJ2E1qHz0JEPOdK3lQxXtzResxZtoxe8a1D3
+	 NbbVx/lENlJX0BEb/HEuIkZLh79BE7hlFI1dM1as/6Iw8Qo5aT/prhnQQZh7shnGrnPkl
+	 KaimMNaonljcd/PhJEksjDqxjMO/46EqSj97gnq6ZVItdZ5bZXySi/9X/J6s7Y19pFA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972775;
+	c=relaxed/relaxed; t=1796972781;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=AoEzeuCktlAkNG75urhzmgGfWZpnsis3Ywi+TMeEWts=;
-	b=P+qRM9s2fIKAZNFkCQlyeFaJOnCWJ1oza7f4E7f6PNitAKUVB/BZVESAzkTVIhx9VDzz
-	 5f8if4/MGAVogJNmdAhgqaO5H2HNeasfKa85rlEth2o1t20SEQxMwniFgyZ5+Er9hRjE+
-	 bGk6Dj7V+WbBjXbzYZYvGIhVNXu8lHYpkfGcMXUmC3Bh2uTzwAcju8AZm3KYYhNlglh7Q
-	 cGglFTQmo9FS4i/YZoKP1D+ZyzTQnIHetRft+Ip/lyLQ5iCoIa3gD8KqzCBK1VE3kiXiX
-	 e9ACRn8deIVyjftRD/TXDAlcI9aCfyM49l8jAVwScEaRGcQ6MkfPBUugIjy4w0VATSQ==
+	bh=SSaCKLxjTISEXSIid4jd8Dau/u++6Hd93+JWdIxWk9Y=;
+	b=jzKN9X/Xj/Af3fadtM0zNywCFj/H09lSetiEOdzgVaxsCFiXEL8OsIGbNr4OMqP/QZLR
+	 YOHZJrX7BsG+s7tdGj3nhgMkbPZ3CnXA64IGkufZjGDrkE5reyC06qCG1E6aib4fX+MP0
+	 49/TOAIvJWV/BBCK2t9qYodJkgN9t+HXyPCT+wiIjr6NjLS6bQ1bE0DegRe+PSs7BeRdQ
+	 M/fOzD/gnCsrK58y27ibBGHz6JDDtnF5oBQFRKLkZvaxlgid9TCpUXBGKGetN/jvH1DwZ
+	 C+Kp9ZM0vRUMh4M9fgSmoS6lXCI/IIq/bn2Vk+026S3Q4KxsOWnnhhYeM5qKHL1VcKA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id ACC4E1F00AD8;
-	Fri, 11 Dec 2026 07:06:06 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5630B1F0181A;
+	Fri, 11 Dec 2026 07:06:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972775;
-	bh=AoEzeuCktlAkNG75urhzmgGfWZpnsis3Ywi+TMeEWts=;
+	s=k20260515; t=1796972781;
+	bh=SSaCKLxjTISEXSIid4jd8Dau/u++6Hd93+JWdIxWk9Y=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dRiK20v6yJgmgUgFpGsT2nD7FQ8m02sxdm/VDDteN7LrIhUmgNUXKoixlkDITlvYC
-	 6UT7xXfz/TWMPvS8LZIS+ayEEtjg87ZytB7hfrrRDmWYAuFFmcjBe4tdsywryfOhA0
-	 Y1AR9DO9/b+aNIQ+oCWHmbfjy7V8R08e0TR045OJsRH2ldLj8vNZg3c+6s8ynuMpXm
-	 2kkcI8Vs9/WWyUl4Vts+hj6rUsxP7jjm9GoIyFluv/yoCa3KkYoIUEaYLkk8vxuS4n
-	 fpFexhZVJ7v86bZDo6yjVR2/TCHMoCN74bI4xlSR2pr7R0Y3pTt0JmszcjLVws6A9k
-	 4vkcJVNzK+Wug==
+	b=n6YC7W53/eJw3OkrRmutLe7c8Qs9VleMT/tfjERkEdXTZboXmTdgaWi1wHee8UbQl
+	 /CoVj1WrdAX0xLjcgsDvnWgRepTdACcg2cd8GHJmiEhm1EajYXTdqSPCtJsQh6wDQF
+	 pQE7rNnVLxWTTNY9zxlO1JMS20FSEQGDAYv7Ls0sqWf90lC4tdc6h4kzaOEFWTK1MP
+	 x4EdbzvyyLFNYIlQiU5a4iN2/Pp/PLa/T30+0EWqqIKpuKmYlUfPDyKnsdzAKvNBwH
+	 hMLWno4fiJibWVqbJaR9wpwnMpiNR9GdBzg599K1ulBmOfWtpSY45UOZZCc5iK8uJk
+	 Bjw6F2O5BKiNQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3622252690;
-	Fri, 11 Dec 2026 07:05:31 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0CDD15269F;
+	Fri, 11 Dec 2026 07:05:32 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:34 -0500
-Subject: [PATCH v7 48/65] mm: add N_MEMORY_RECLAIM node state
+Date: Fri, 11 Dec 2026 02:05:38 -0500
+Subject: [PATCH v7 52/65] mm/page_alloc: give reclaim-capable private nodes
+ watermarks
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-48-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-52-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -144,11 +145,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=4233;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=3143;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=pw0upsOiZ4SaZBrgx1HNWlQ6iXkeRmxWkA8sOtOvsE8=;
- b=Vc7SmpMOZJRevLSd+XoDFe0u/TZkMDkhkvpJAyEE11w058xRGA/aYZooDCvgfrdkJaXbmKjUZ
- mHq/pCvQQEsBHkBGm2pPyHVZSE5tIxjzg0805oRcWW2fu0T5ZD9K4KF
+ bh=JTClHhcZ8IitUMCjD2WFS3/y1Y9NxWOOOpXifzfdnWg=;
+ b=R79biW9Km3E/f5/4H70yns8myxtoVrD3UxXnm9FkzYXN43BOYlSA1KpqDXERWrgqwQ2WeE9F8
+ 3nymr5I17UiAUfGN2y3hTM+/2bkzikaWqeX3bFFW2h/FA0+Ics0rTme
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -159,109 +160,86 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-Add N_MEMORY_RECLAIM as an internal state for the nodes page reclaim
-may operate on, and NODE_MEMORY_FEAT_RECLAIM for memory providers to
-select it.
+Private zones have zero watermarks, because no kswapd ran to restore
+them. Private nodes that permit reclaim now run kswapd, so give their
+zones low and high watermarks again, as kswapd thresholds.
 
-Reclaim frees order-0 pages and leaves high-order requests to
-compaction, so a private node that permits reclaim must permit
-compaction too.
+Their minimum watermark stays 0, because private memory holds no
+emergency reserve.
+
+A non-zero minimum would only be a band that private __GFP_HIGH or
+realtime requests could dip into, and it would throttle direct reclaim
+on a private ZONE_NORMAL node to protect a reserve that no one can use.
+
+Private nodes without N_MEMORY_RECLAIM keep zero watermarks.
+
+Leave private zones out of si_mem_available()'s low watermark sum,
+which bounds the common page cache and slab that must stay.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- Documentation/mm/physical_memory.rst |  4 ++++
- include/linux/nodemask.h             | 11 +++++++++--
- mm/page_alloc.c                      |  4 ++++
- 3 files changed, 17 insertions(+), 2 deletions(-)
+ mm/page_alloc.c | 15 +++++++++++----
+ mm/show_mem.c   |  7 +++++--
+ 2 files changed, 16 insertions(+), 6 deletions(-)
 
-diff --git a/Documentation/mm/physical_memory.rst b/Documentation/mm/physical_memory.rst
-index 5d0a69f6c23c..1bafe8c085a3 100644
---- a/Documentation/mm/physical_memory.rst
-+++ b/Documentation/mm/physical_memory.rst
-@@ -187,6 +187,9 @@ The following states are internal and not exported through sysfs:
- ``N_MEMORY_COMPACTION``
-   The kernel compacts the node on its own initiative (kcompactd, proactive
-   and explicit compaction).
-+``N_MEMORY_RECLAIM``
-+  The kernel reclaims the node on its own initiative (kswapd, memcg and
-+  explicit reclaim).
- 
- For each node that has a property described above, the bit corresponding to the
- node ID in the ``node_states[<property>]`` bitmask is set.
-@@ -201,6 +204,7 @@ For example, for node 2 with normal memory and CPUs, bit 2 will be set in ::
-   node_states[N_MEMORY_COMMON]
-   node_states[N_CPU]
-   node_states[N_MEMORY_COMPACTION]
-+  node_states[N_MEMORY_RECLAIM]
- 
- For various operations possible with nodemasks please refer to
- ``include/linux/nodemask.h``.
-diff --git a/include/linux/nodemask.h b/include/linux/nodemask.h
-index 2757acffff2b..be5edbee2b22 100644
---- a/include/linux/nodemask.h
-+++ b/include/linux/nodemask.h
-@@ -413,6 +413,7 @@ enum node_states {
- 	N_GENERIC_INITIATOR,	/* The node has one or more Generic Initiators */
- 	/* Internal states, not exported through sysfs */
- 	N_MEMORY_COMPACTION,	/* mm compaction may operate on the node */
-+	N_MEMORY_RECLAIM,	/* mm reclaim may operate on the node */
- 	NR_NODE_STATES
- };
- 
-@@ -550,12 +551,15 @@ static __always_inline int node_random(const nodemask_t *maskp)
-  */
- #define NODE_MEMORY_FEAT_COMMON		BIT(0) /* add to fallback zonelist */
- #define NODE_MEMORY_FEAT_COMPACTION	BIT(1) /* mm compaction */
-+#define NODE_MEMORY_FEAT_RECLAIM	BIT(2) /* mm reclaim */
- #define NODE_MEMORY_FEAT_ALL		(NODE_MEMORY_FEAT_COMMON | \
--					 NODE_MEMORY_FEAT_COMPACTION)
-+					 NODE_MEMORY_FEAT_COMPACTION | \
-+					 NODE_MEMORY_FEAT_RECLAIM)
- 
- /*
-  * Common memory carries every feature. Private memory needs NUMA: node 0
-- * holds all memory without it.
-+ * holds all memory without it. Reclaim leaves high-order requests to
-+ * compaction, so it requires compaction.
-  */
- static inline bool node_memory_features_valid(unsigned long features)
- {
-@@ -563,6 +567,9 @@ static inline bool node_memory_features_valid(unsigned long features)
- 		return false;
- 	if (features & NODE_MEMORY_FEAT_COMMON)
- 		return features == NODE_MEMORY_FEAT_ALL;
-+	if ((features & NODE_MEMORY_FEAT_RECLAIM) &&
-+	    !(features & NODE_MEMORY_FEAT_COMPACTION))
-+		return false;
- 	return IS_ENABLED(CONFIG_NUMA);
- }
- 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 42059a257fef..a70fe2961d21 100644
+index a70fe2961d21..a092b719bb70 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -205,6 +205,7 @@ nodemask_t node_states[NR_NODE_STATES] __read_mostly = {
- 	[N_MEMORY] = { { [0] = 1UL } },
- 	[N_MEMORY_COMMON] = { { [0] = 1UL } },
- 	[N_MEMORY_COMPACTION] = { { [0] = 1UL } },
-+	[N_MEMORY_RECLAIM] = { { [0] = 1UL } },
- 	[N_CPU] = { { [0] = 1UL } },
- #endif	/* NUMA */
- };
-@@ -221,10 +222,13 @@ void __meminit node_set_memory_state(int nid, unsigned long features)
- 		node_set_state(nid, N_MEMORY_PRIVATE);
- 	if (features & NODE_MEMORY_FEAT_COMPACTION)
- 		node_set_state(nid, N_MEMORY_COMPACTION);
-+	if (features & NODE_MEMORY_FEAT_RECLAIM)
-+		node_set_state(nid, N_MEMORY_RECLAIM);
- }
+@@ -6809,7 +6809,7 @@ static void __setup_per_zone_wmarks(void)
+ 	 */
+ 	for_each_zone(zone) {
+ 		if (!is_highmem(zone) && zone_idx(zone) != ZONE_MOVABLE &&
+-		    !node_state(zone_to_nid(zone), N_MEMORY_PRIVATE))
++		    node_state(zone_to_nid(zone), N_MEMORY_COMMON))
+ 			lowmem_pages += zone_managed_pages(zone);
+ 	}
  
- void __meminit node_clear_memory_state(int nid)
- {
-+	node_clear_state(nid, N_MEMORY_RECLAIM);
- 	node_clear_state(nid, N_MEMORY_COMPACTION);
- 	node_clear_state(nid, N_MEMORY_PRIVATE);
- 	node_clear_state(nid, N_MEMORY_COMMON);
+@@ -6817,8 +6817,8 @@ static void __setup_per_zone_wmarks(void)
+ 		u64 tmp;
+ 
+ 		spin_lock_irqsave(&zone->lock, flags);
+-		/* No kswapd runs for a private node to restore watermarks. */
+-		if (node_state(zone_to_nid(zone), N_MEMORY_PRIVATE)) {
++		/* Nodes that reclaim does not serve carry no watermarks. */
++		if (!node_state(zone_to_nid(zone), N_MEMORY_RECLAIM)) {
+ 			zone->_watermark[WMARK_MIN] = 0;
+ 			zone->_watermark[WMARK_LOW] = 0;
+ 			zone->_watermark[WMARK_HIGH] = 0;
+@@ -6829,7 +6829,14 @@ static void __setup_per_zone_wmarks(void)
+ 		}
+ 		tmp = (u64)pages_min * zone_managed_pages(zone);
+ 		tmp = div64_ul(tmp, lowmem_pages);
+-		if (is_highmem(zone) || zone_idx(zone) == ZONE_MOVABLE) {
++		if (!node_state(zone_to_nid(zone), N_MEMORY_COMMON)) {
++			/*
++			 * Private memory holds no emergency reserve: only
++			 * private requests reach it, and they are denied
++			 * reserves. LOW and HIGH remain as kswapd thresholds.
++			 */
++			zone->_watermark[WMARK_MIN] = 0;
++		} else if (is_highmem(zone) || zone_idx(zone) == ZONE_MOVABLE) {
+ 			/*
+ 			 * __GFP_HIGH and PF_MEMALLOC allocations usually don't
+ 			 * need highmem and movable zones pages, so cap pages_min
+diff --git a/mm/show_mem.c b/mm/show_mem.c
+index 1ff750df3df3..218877a0dbf1 100644
+--- a/mm/show_mem.c
++++ b/mm/show_mem.c
+@@ -56,8 +56,11 @@ long si_mem_available(void)
+ 	unsigned long reclaimable;
+ 	struct zone *zone;
+ 
+-	for_each_zone(zone)
+-		wmark_low += low_wmark_pages(zone);
++	/* Only common zones bound the page cache and slab that must stay. */
++	for_each_zone(zone) {
++		if (node_state(zone_to_nid(zone), N_MEMORY_COMMON))
++			wmark_low += low_wmark_pages(zone);
++	}
+ 
+ 	/*
+ 	 * Estimate the amount of memory available for userspace allocations,
 
 -- 
 2.56.1
