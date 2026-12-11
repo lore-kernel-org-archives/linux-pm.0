@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972793;
-	b=4xlivkMpMVhJ/ZInxkqMRRHrCTSsGlrwCJw+YtG0b6BIUL+AtUq27+nAXPDQiWbqvwS5
-	 QaLLuLcC29LsYsCqqw0lAgXswr1LrVMLmBYt7/eLA/PJND3yqYG1li33BZ84ubwzco+St
-	 AgeHjV3dnJIkup1puz45lMeT1Qb4v4yBvOGdGx+7ycPi/Y8EvUUyLeRmYsgq+yFJC48Sv
-	 rdhxEtv7LCLxvqrsbVP7p3D8E0wvPRvuSmBqz8E3dWgOZeA8L/dvAUXOyWttcmIt8loS2
-	 uDYwuyAoodJctDOm90lLzcetNpNutSjkyos7ApadO7cWiHAwNlqNCrBKlg4qfYQE17Q==
+	t=1796972783;
+	b=qJhsR1elgztYGxDjX7fVkcYpCehVidlJAj1StiRU3QAK3Q1jRBD2SNw4/kDorNaRf44+
+	 WpYQSZk5INyXvpc6EPa4enPbjJY178g9XEbGUkV7GThTNfXj/Y1S5PHXrsJ5PprY6zuxP
+	 3a8Z14yoNXZvGJ+N1K7MtgftsEvnO7HvjV+mtqwmpiHVGh3FYnBSrTH5rq2ZUbhzG49q/
+	 ycddvswQEgLw58eAISNOIvx50tRi/V6naspQ1PjwtXPycss8KNxUQKTNiZnW9h1R+2Jjl
+	 yZIX3Nl/MJB2oLNPZol0/ex3TDhJlDSy/cQpxb0Ks3wq6pwhLqb7N35wh3Lz46cYD0Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972793;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972783;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PQB5MIjojh+n2CmOGW/lMs/VUaTWBOKAR2hr6kdJSPw=;
-	b=qu5nPLPRLdns+ddTpy0BKQWdMRDNRggQ6OtVZ5QKLOZGrXon/sFzXn0eJxaPvxb8Nzu+
-	 sy9cMUYGmOj4uuNuK40AiukwtJykjMDCFoJQWGxNu3ufOiMgBPqeXNDuOZkfNpvC3MC9M
-	 kZL66L0gNXnoD0Gtx9oXquYcHKxMPVCGDXb9lCgdybc87XqlhmHCapAoLfNcupMINEw2u
-	 ZFC57K7WNfjEOj+QZ1JjAxkqk8tMYn2RcsM9+extW8aKNFbcJZqCZgf/Ucx7R758RYrWe
-	 /JkNE5thtgG3EAG3t8oCKW9noHK4hVr517eIyVczS77+U2LzQvx0SscAOS02Weas/Ug==
+	bh=g0yX3H3YP6tVnzgPPMrd/wvj9YMomJdujbGUevkr68Q=;
+	b=jms+N0C9+wQ6VfJFY2J2q75X/+4GePs7E1KS0QsoRZISlY8w2N+eLjF0y1v53Q0ueYMn
+	 +Gb99ipx/XnxcvezdsOIvlv1HzFgZ9rgUq6y2NbxWMgqFfSZrEy1W7RGiPyaUgZC8M1dv
+	 rtaF436Nlax/h8t+42p6kGqdh1LgW/gkpcIA76inHj6iowY1UdwazmLI7yYP4oCjd6JHh
+	 XS7B4kYEgtAAbocML7I013N1JOEHBvYGIumXVQMG+cNs0vdCi2fT0tRQv2SvrHVjLcmlC
+	 jPBkE/64F0U+kmglXeMpk7E0yMIb/ehbnTj6Al2K+rHDUjxYIegGqLsdYGdeJMHMI7g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2xOBGWc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acB7eOX9;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5658606DAC1;
-	Fri, 11 Dec 2026 07:06:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD46606A6AC;
+	Fri, 11 Dec 2026 07:06:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2xOBGWc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acB7eOX9
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972792;
-	b=XpJEUYl8M9txxTyn8XIJO6nTiFvrzUMwgHEOrYdc+v9ZSARhMzOFCEGl/3HhBrawUY0d
-	 4OEJTrHr7sgWn5AlUOyj/bjYI36bdaYs/YmoN+PjdX8sINFRCJ7jI6T7sfKHqe6j4y3fw
-	 snIYA5Kgfk/IwaE4ariT7QqJ6FdOkDUMTSy6PXuMErn/NLHpmKobkTdlFaL/kTn7juQQh
-	 Whuqesy9MQflBXDpTkpyOFFzT+qzn3ssxmc4BZAJoFrUoZVy8oGyz8hWHcEW6AYY4iuDG
-	 MheLdP63kqGlRvURWHC5LLpz+l8VLoGb3gmDSRMmuVM20m1Yf1LnvLWabd2UnTabOgw==
+	t=1796972783;
+	b=A0/HaZuhm6kl1djp3KmwshnKiLP93ct9dxMjtCB4O4FWH6oIFbWAxqcuBDDDARd7VnXi
+	 IDigLZNpd0Ep5tIFxBEma+YxFmbUH5RVkd1X/ovDCnNpqVltFchANqanN2uYMVjVJ5mBO
+	 r3Jw4v+Q9D3YEqCsCMGjfmx5ZDRtVmWDIr9g1fcGppPR2sPnO08wQ+E6HEqXi0+/gQGSE
+	 5U1IRf014txEJ1E4ZWsF+IqzKI0I329nffIKxJJtxts5t73KleG6ogY+XsbB6ID2MiA0N
+	 wKUeSc4H3sC5g3J2whjrfk2Lh8eEiiiaoo8BMh1M6m9eWMAwGYC1V1UPHbMBs5W0P6A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972792;
+	c=relaxed/relaxed; t=1796972783;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PQB5MIjojh+n2CmOGW/lMs/VUaTWBOKAR2hr6kdJSPw=;
-	b=r0ot2j5rb5xNkN7TfkytBfN5DhppOKwVh7YuLZBlRrNSm0tFSKgbanaKVUxQvN6++IQ2
-	 j+57nQK8w0KPVXuRHUlzhIC6yfEzHJV5jvUgt6xT0d/ZPcbQ2ZHNF4xFZy2zUVdhX2G/W
-	 BE1Pq30oTPnky40xYwcyIA9dnMAVxqYzDELNLqDyQyn207IshoRgk5P18KsgzxW0KckYi
-	 6sG2kraay34aFEESB4p/9JjEVQXqLpmsOK1tGjTyxBa6WUgiK4BtksV/cWpedQ009ht4u
-	 aEe1KSp1RtXKO6qXde2HNcQRZBqrIAg85V9qLXwoMhBG8Go+4m1nfoGeX3VWkAsCQ+Q==
+	bh=g0yX3H3YP6tVnzgPPMrd/wvj9YMomJdujbGUevkr68Q=;
+	b=Yu6nRet2rgjKnsfu4aXkYoTwDvMiw9+FF/91wu2z0cpYuaDqi+AHbaKCHSiAe0051xhh
+	 XQpbLKe0E829ZCxnEyn0cvRLkSVvw5ajvRmQLaA62Z1bLObDajrbJsLs8+Pg7DE0OBFgd
+	 h6OZ5ihcLBIDdyq8ev5XLehbXbNPd2HFTB5oQSwM3wkT2aP/UaTMFnvJ8FHfuu3T0AnRQ
+	 MQcqP4lGh3Gze6RqBL95oD726Uyu++UH4GRwtNzSray7cMd9z4YSiQSqOXhLCyGyGRcwk
+	 3YK6oTYIdjdEldKGhUg2FMJQq/PSt/KVNyArZAOOmQc2jS5Aj0WrnGfiguVG71GcsZA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E53E41F00A18;
-	Fri, 11 Dec 2026 07:06:17 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3C5A11F00A10;
+	Fri, 11 Dec 2026 07:06:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972792;
-	bh=PQB5MIjojh+n2CmOGW/lMs/VUaTWBOKAR2hr6kdJSPw=;
+	s=k20260515; t=1796972782;
+	bh=g0yX3H3YP6tVnzgPPMrd/wvj9YMomJdujbGUevkr68Q=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=E2xOBGWcb/AAllEYDPqiYtqrbGLiLK78jf1qw1DKGINOl1Aa8U4z+9Globpqe5cdj
-	 EWx3hgq5xCqKTtxRiilk7SsZxEFqSNcl9g1cN77go9wrUw7FYdKpmK9VZR0CvPXh89
-	 jh3qkv648/49lZZb/FRYyuJ19mzy4xPlB0A8nZee2NxP2Yta3p3oc/RKUly1IYlAsf
-	 sVPOhbZ9UQ3wdpGxY/tItU6OdxZlrl6mTHkWEFyrM4lVZTuOr+TpSBH0YKVYiLKrGj
-	 wPERpR5DMYstLibFCzGJOnp/Abeqh0ta0pfj1VnG1TE1Zf0aJR9oW0CZotWdamNBzk
-	 U2K6V8rwBEiUw==
+	b=acB7eOX9a3/pN+Te1rHIDEYrOmYLJIET/PMcyeP8CvqMS0sO3MKyT2GamYo73s02K
+	 JwTIep9TtAobqHgQ3NmObZff0gap1kdNwhwf0eqgZA+c2xMNAvWqtyPIpi5gcvgTcv
+	 HNSTEVMEuD6DjIg0gaFHARK7+DwxHX5xzmuQPjpWgwGQEruX8DdyuPuJcvt0cWiqrk
+	 Uk8jitC5BPFyAbIFGFeVigcb8zPCn5/2C/QxcjkdmMurG9pH21OZwR8NWTgMUAkDpz
+	 XrMtFkCnbyObgx6rbg6819dkWczq6Odxlg1qHmgvZwDDOYWUlZrOEhHjopxwqAlSlg
+	 ILIfkqDRAUb7w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id ACB88526BF;
-	Fri, 11 Dec 2026 07:05:33 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id CE8E85269B;
+	Fri, 11 Dec 2026 07:05:31 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:46 -0500
-Subject: [PATCH v7 60/65] mm/memory_hotplug: online and offline private
- memory nodes
+Date: Fri, 11 Dec 2026 02:05:37 -0500
+Subject: [PATCH v7 51/65] mm/vmscan: run kswapd on N_MEMORY_RECLAIM nodes
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-60-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-51-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -145,11 +144,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=8795;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=1500;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=0dLim2hpjTo7Y29XO7jXHCgJ3ub637mszxOl3pT/f1o=;
- b=s9En8TG1HMHxWTYEz2o37rYJ3v3Duv7KXzZY3XLDpjLTTMMSqTayJ3LwTh+UppHyul2yLnFQ1
- fviK7HprQLzD2JwNN0kabZvksJJ8N1ewkfKhj2KdNthtcprbqrPynuG
+ bh=RqDhLPjf8fiHehmv/b5Y6oR/MuP0NE871nNlCHyi4Kk=;
+ b=w4nL82RFJk8EbphesU/kzbL837VNYa4ND2yzk4TV+dYKUC44r7KODNVyh0evgBeY0RphIs0QX
+ vRfCQsyDqeyCo+ovwWtwMyejOZr4UkATT9JiS9QlHs5lAKxROjZoKx+
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -160,245 +159,48 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-Allow a driver to hotplug memory onto a private node at runtime.
+kswapd serves only common memory. A private node that opts into reclaim
+should get one too, so start kswapd on N_MEMORY_RECLAIM nodes, at boot
+and when memory is onlined.
 
-Pass a feature mask through driver-managed hotplug, and reject masks
-that node_memory_features_valid() refuses.
+A private node's zones carry no watermarks yet, so its kswapd finds the
+node balanced and sleeps.
 
-Memory joins a node only with the same feature mask. The node's features
-hold while any System RAM block remains (including offline blocks), and
-are reset after the last one is removed, even when ZONE_DEVICE memory
-keeps the node alive.
-
-dax/kmem and the other hotplug callers pass NODE_MEMORY_FEAT_ALL, which
-registers the node as N_MEMORY_COMMON.
+Which zones direct reclaim visits is unchanged: an allocation reclaims
+the zones on its zonelist, and a private node's zones are only on its
+private zonelist.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- drivers/dax/kmem.c             |  2 +-
- include/linux/memory_hotplug.h |  2 +-
- mm/memory_hotplug.c            | 94 +++++++++++++++++++++++++++++++-----------
- 3 files changed, 71 insertions(+), 27 deletions(-)
+ mm/memory_hotplug.c | 2 +-
+ mm/vmscan.c         | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/dax/kmem.c b/drivers/dax/kmem.c
-index a48d699cf344..5ec653bc88f0 100644
---- a/drivers/dax/kmem.c
-+++ b/drivers/dax/kmem.c
-@@ -126,7 +126,7 @@ static int dax_kmem_do_hotplug(struct dev_dax *dev_dax,
- 		 */
- 		rc = __add_memory_driver_managed(data->mgid, range.start,
- 				range_len(&range), kmem_name, mhp_flags,
--				online_type);
-+				online_type, NODE_MEMORY_FEAT_ALL);
- 
- 		if (rc) {
- 			dev_warn(dev, "mapping%d: %#llx-%#llx memory add failed\n",
-diff --git a/include/linux/memory_hotplug.h b/include/linux/memory_hotplug.h
-index ec71debc0673..ae6046510958 100644
---- a/include/linux/memory_hotplug.h
-+++ b/include/linux/memory_hotplug.h
-@@ -304,7 +304,7 @@ extern int add_memory_resource(int nid, struct resource *resource,
- 			       mhp_t mhp_flags);
- int __add_memory_driver_managed(int nid, u64 start, u64 size,
- 				const char *resource_name, mhp_t mhp_flags,
--				enum mmop online_type);
-+				enum mmop online_type, unsigned long features);
- extern int add_memory_driver_managed(int nid, u64 start, u64 size,
- 				     const char *resource_name,
- 				     mhp_t mhp_flags);
 diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
-index 3bed04b5f1de..ba6ad6ff3d92 100644
+index b21b8aa9a3ec..3bed04b5f1de 100644
 --- a/mm/memory_hotplug.c
 +++ b/mm/memory_hotplug.c
-@@ -1499,6 +1499,43 @@ static int create_altmaps_and_memory_blocks(int nid, struct memory_group *group,
- 	return ret;
- }
+@@ -1235,7 +1235,7 @@ int online_pages(unsigned long pfn, unsigned long nr_pages,
+ 	/* reinitialise watermarks and update pcp limits */
+ 	init_per_zone_wmark_min();
  
-+static int check_no_memblock_for_node_cb(struct memory_block *mem, void *arg)
-+{
-+	int nid = *(int *)arg;
-+
-+	/*
-+	 * If a memory block belongs to multiple nodes, the stored nid is not
-+	 * reliable. However, such blocks are always online (e.g., cannot get
-+	 * offlined) and, therefore, are still spanned by the node.
-+	 */
-+	return mem->nid == nid ? -EEXIST : 0;
-+}
-+
-+/* Caller must hold the memory hotplug lock for these checks. */
-+static bool node_has_memory_blocks(int nid)
-+{
-+	return for_each_memory_block(&nid, check_no_memblock_for_node_cb);
-+}
-+
-+static bool node_has_system_ram(int nid)
-+{
-+	/* Mixed-node memory blocks are always online and covered by N_MEMORY. */
-+	return node_state(nid, N_MEMORY) || node_has_memory_blocks(nid);
-+}
-+
-+/*
-+ * Whether memory with @features may join @nid. Offline System RAM blocks keep
-+ * the node's features until the last block is removed.
-+ */
-+static bool can_claim_node_memory(int nid, unsigned long features)
-+{
-+	pg_data_t *pgdat = NODE_DATA(nid);
-+
-+	if (pgdat->memory_features == features)
-+		return true;
-+	return !node_has_system_ram(nid);
-+}
-+
- /*
-  * NOTE: The caller must call lock_device_hotplug() to serialize hotplug
-  * and online/offline operations (triggered e.g. by sysfs).
-@@ -1506,11 +1543,12 @@ static int create_altmaps_and_memory_blocks(int nid, struct memory_group *group,
-  * we are OK calling __meminit stuff here - we have CONFIG_MEMORY_HOTPLUG
-  */
- static int __add_memory_resource(int nid, struct resource *res, mhp_t mhp_flags,
--				 enum mmop online_type)
-+				 enum mmop online_type, unsigned long features)
+-	if (node_state(nid, N_MEMORY_COMMON))
++	if (node_state(nid, N_MEMORY_RECLAIM))
+ 		kswapd_run(nid);
+ 	if (node_state(nid, N_MEMORY_COMPACTION))
+ 		kcompactd_run(nid);
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 86c9589fa08f..857d6a66a5d1 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -8282,7 +8282,7 @@ static int __init kswapd_init(void)
  {
- 	struct mhp_params params = { .pgprot = pgprot_mhp(PAGE_KERNEL) };
- 	enum memblock_flags memblock_flags = MEMBLOCK_NONE;
- 	struct memory_group *group = NULL;
-+	unsigned long old_features;
- 	u64 start, size;
- 	bool new_node = false;
- 	int ret;
-@@ -1533,6 +1571,8 @@ static int __add_memory_resource(int nid, struct resource *res, mhp_t mhp_flags,
- 		WARN(1, "node %d was absent from the node_possible_map\n", nid);
- 		return -EINVAL;
- 	}
-+	if (!node_memory_features_valid(features))
-+		return -EINVAL;
+ 	int nid;
  
- 	mem_hotplug_begin();
- 
-@@ -1557,6 +1597,14 @@ static int __add_memory_resource(int nid, struct resource *res, mhp_t mhp_flags,
- 		new_node = true;
- 	}
- 
-+	old_features = NODE_DATA(nid)->memory_features;
-+	if (!can_claim_node_memory(nid, features)) {
-+		ret = -EBUSY;
-+		goto error;
-+	}
-+	/* Set the node's features before onlining its memory. */
-+	WRITE_ONCE(NODE_DATA(nid)->memory_features, features);
-+
- 	/*
- 	 * Self hosted memmap array
- 	 */
-@@ -1602,6 +1650,8 @@ static int __add_memory_resource(int nid, struct resource *res, mhp_t mhp_flags,
- 
- 	return ret;
- error:
-+	/* Restore the previous features while holding the lock. */
-+	WRITE_ONCE(NODE_DATA(nid)->memory_features, old_features);
- 	if (new_node) {
- 		node_set_offline(nid);
- 		unregister_node(nid);
-@@ -1617,7 +1667,8 @@ static int __add_memory_resource(int nid, struct resource *res, mhp_t mhp_flags,
- int add_memory_resource(int nid, struct resource *res, mhp_t mhp_flags)
- {
- 	return __add_memory_resource(nid, res, mhp_flags,
--				     mhp_get_default_online_type());
-+				     mhp_get_default_online_type(),
-+				     NODE_MEMORY_FEAT_ALL);
- }
- 
- /* requires device_hotplug_lock, see __add_memory_resource() */
-@@ -1656,6 +1707,9 @@ EXPORT_SYMBOL_GPL(add_memory);
-  * @resource_name: Resource name in format "System RAM ($DRIVER)"
-  * @mhp_flags: Memory hotplug flags
-  * @online_type: Auto-Online behavior (offline, online, kernel, movable)
-+ * @features: NODE_MEMORY_FEAT_* services the memory opts into;
-+ *            %NODE_MEMORY_FEAT_ALL adds it as ordinary common system RAM,
-+ *            and a mask without %NODE_MEMORY_FEAT_COMMON as private memory.
-  *
-  * Add special, driver-managed memory to the system as system RAM. Such
-  * memory is not exposed via the raw firmware-provided memmap as system
-@@ -1682,7 +1736,7 @@ EXPORT_SYMBOL_GPL(add_memory);
-  */
- int __add_memory_driver_managed(int nid, u64 start, u64 size,
- 		const char *resource_name, mhp_t mhp_flags,
--		enum mmop online_type)
-+		enum mmop online_type, unsigned long features)
- {
- 	struct resource *res;
- 	int rc;
-@@ -1703,7 +1757,7 @@ int __add_memory_driver_managed(int nid, u64 start, u64 size,
- 		goto out_unlock;
- 	}
- 
--	rc = __add_memory_resource(nid, res, mhp_flags, online_type);
-+	rc = __add_memory_resource(nid, res, mhp_flags, online_type, features);
- 	if (rc < 0)
- 		release_memory_resource(res);
- 
-@@ -1732,8 +1786,8 @@ int add_memory_driver_managed(int nid, u64 start, u64 size,
- 			      const char *resource_name, mhp_t mhp_flags)
- {
- 	return __add_memory_driver_managed(nid, start, size, resource_name,
--			mhp_flags,
--			mhp_get_default_online_type());
-+			mhp_flags, mhp_get_default_online_type(),
-+			NODE_MEMORY_FEAT_ALL);
- }
- EXPORT_SYMBOL_GPL(add_memory_driver_managed);
- 
-@@ -1794,18 +1848,6 @@ bool mhp_range_allowed(u64 start, u64 size, bool need_mapping)
- 
- #ifdef CONFIG_MEMORY_HOTREMOVE
- 
--static int check_no_memblock_for_node_cb(struct memory_block *mem, void *arg)
--{
--	int nid = *(int *)arg;
--
--	/*
--	 * If a memory block belongs to multiple nodes, the stored nid is not
--	 * reliable. However, such blocks are always online (e.g., cannot get
--	 * offlined) and, therefore, are still spanned by the node.
--	 */
--	return mem->nid == nid ? -EEXIST : 0;
--}
--
- /* Caller must hold the memory hotplug lock for this check. */
- static bool node_is_memoryless(int nid)
- {
-@@ -1816,12 +1858,9 @@ static bool node_is_memoryless(int nid)
- 	 */
- 	if (node_spanned_pages(nid))
- 		return false;
--	/*
--	 * Offline memory blocks may not be spanned by the node yet, but they
--	 * link to it in sysfs and can be onlined later, so the node is not
--	 * memoryless while any remain.
--	 */
--	return !for_each_memory_block(&nid, check_no_memblock_for_node_cb);
-+
-+	/* Offline memory blocks keep the node alive so they can be onlined. */
-+	return !node_has_memory_blocks(nid);
- }
- 
- /*
-@@ -2352,8 +2391,13 @@ static int try_remove_memory(u64 start, u64 size)
- 
- 	release_mem_region_adjustable(start, size);
- 
--	if (nid != NUMA_NO_NODE)
-+	if (nid != NUMA_NO_NODE) {
-+		/* No System RAM left: reset the node's features. */
-+		if (!node_has_system_ram(nid))
-+			WRITE_ONCE(NODE_DATA(nid)->memory_features,
-+				   NODE_MEMORY_FEAT_ALL);
- 		try_offline_node(nid);
-+	}
- 
- 	mem_hotplug_done();
+-	for_each_node_state(nid, N_MEMORY_COMMON)
++	for_each_node_state(nid, N_MEMORY_RECLAIM)
+  		kswapd_run(nid);
+ 	register_sysctl_init("vm", vmscan_sysctl_table);
  	return 0;
 
 -- 
