@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796998314;
-	b=FXLMqq2Gigjgb5k2k5P/6jTNaE43OsoRMNXwtdjhIIuEtJ6JXKKNc63dKIyJC9gB91P1
-	 7j0EmDd5hz5qKM+U41m5VjrLTTzuMvpFw08SJYaWKvaurK5p2L3J93FBzZwe6LWmv4/V9
-	 0tjmkM7D4OG+k01f9/iC2h0N2hUq8MIFm+389tvGGkaNIuhnlxm1jkAJiIuCP5zWsAmMk
-	 +HtXfgp0XI7SpCWd3XaypOW2UUrmjhghEnRhzvz2OlDk7ZI7x2U4Vvu85lAIhmlOIPh5r
-	 JEJvvilTPckqhEhYfhn0qYJCj+vRO05hVVE6N6mHTDuO7SwuygPHU3ex+YIz9H0nhcg==
+	b=h5RQolro1OPa3xLBOs0Een5ASej5XSok2qIMkc1x2u3NPaYSeBkI8wneRqCh1rci+6BU
+	 3wQcCeqVPM+r+UlK2IlxZVzuAmdVou6LUP6IvVq2ek/l0p5jimebVRmUxxvwGgfQZcLUx
+	 MR/sTIFlwkKKn+14vVBIIGRCWxjpnCfmMNuLysEsEXbewjedfUwa/FAzHYoetdeVftV/g
+	 j0BQAIh/xZkWLfY3x4ktih8ciADXJYXR3L48vQFIl1vsSlGJNB9BVuIdTN7zqXHEcfcgo
+	 6EC+h+kum6tJYvS/M3x57Jk0LkL022H1Pn/c79lmQgkXQ50xxzqd6DpeFM1m/zU5bDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796998314;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=X79JIj7LVOIu0cN0OajkH7SoCoh/Hir8ARNITntmmHc=;
-	b=JsB75fXlbxW0Y7PJ+LDfS82P25pVS4RzPx+dysEpyPhRfO/YTyZaVLtBZqXjtv7Y5jME
-	 c6dVrz5wU0ZnDteixw96QhZAJagnpLRMFuOl3YmN0IIeO/xnM05QltT9sCsUHfSsEH7iH
-	 kBqbN68IsheIUIaV9E9vKKLrgCEuJRMXI9XrTR8CvhDazAlEPqwBVxiZ7fHJSGNAIaEQq
-	 OTVbGVbouAagQxpYfz5k5/+PsTNsASD5NQrUo6Kbo+UzSPM5CHYOcR6E2r0zF4dGKFPU0
-	 3pKdrSnespzHvH/cwiCpqwP/n8Gd7Nuo2xbUKX63Nqn4lc3W00iTNP2lJ7x+ehZTOFg==
+	bh=xexEqK5TmELmUSBbhB/Y7GmvYJCbmM2O+Mw8UreMeuU=;
+	b=B+aAvoNUQAd8//xS2vZvsoICTE3cFjIO10KabPXRakGG7XqhptcP+dVKUZUIgglwvXQV
+	 hWPKd62qBucxrc5MR7G85MDU/wlCHtaeACWNNUa5dIi/uf1kHEyfQrQ1nApEmRQqNvVS8
+	 kruj7ZLnCWb9BE61pV2oOB3WocrDtLlYjFXD4Sn5O5+DPoO8rR3w6OEoK1JtiFRRYzT26
+	 wQvZqO+z4E9PFPBZ3SkLCP7CeEQ2stX5E4O040PUNbSmUlT9YZeJ9nq49xprflUeFEZU3
+	 X2t9m/Rg6SpQeaFmQHKCfATwQDed/HiJ0KvxbRjyvznRkcg9r1myH5tMkVmFrKsPNXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=lUtfmBCx;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KoKqx+WG;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A190760A2602
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D0960A2608
 	for <linux-pm@vger.kernel.org>; Fri, 11 Dec 2026 14:11:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A190760A2602
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4D0960A2608
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=lUtfmBCx
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a42b34e930so547174f8f.2
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KoKqx+WG
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a32576da88so527316f8f.3
         for <linux-pm@vger.kernel.org>; Fri, 11 Dec 2026 06:11:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=linaro.org; s=google; t=1796998312; x=1797603112; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=X79JIj7LVOIu0cN0OajkH7SoCoh/Hir8ARNITntmmHc=;
-        b=lUtfmBCxrO70ZQUdswoKnqGulRJWROocgwb4dZBnRKMUdcvC0aUvLNTLFx0NuX+897
-         okwcTsOLj+LUm0hWFklVYlaWFusfCk7/5V9iKRaDvUEwd9ajnVMJeGMATaB9v3qqD3tq
-         bHglBQt8Sqo8CizT4NWdYc+dTd08tmRybj/cwmQoggvPLAwnXl88uomGR5YmeJ2KE416
-         1E31e3y/9QDRmuMruyu++ZhJsscp5nSWJChjw7Lep+9cz56tjZcIA95Qv+qQhKRPauXt
-         cga6J/lTdF80HooMKRqLtWdYPQBwvJq/y2Q0AgLne22uqoogdNLjy5ljQtbtgJfoijLE
-         Qk2Q==
+        bh=xexEqK5TmELmUSBbhB/Y7GmvYJCbmM2O+Mw8UreMeuU=;
+        b=KoKqx+WGLUDygbFx9Pb3pMhRTOobP0Q3Gf3jC05enKw4oUA/vZacsnW6DdkJABiBjv
+         G/VDGcREqlxKgeI/RuN1dwIQPtEY7ZXYu6P6TQ/Podmxk+BsQGRa8WBHIbibbdcdNLP0
+         /vtioCHzPIt2nhr+eYuSE8YcMaXxYVQawqr5yOgQ39kYmQVtaPkoxunBpaMDOukDMQsb
+         pWcWhRiJtL/T40qFYUvkfxUYuCQTNrtdvasXU8Z8gIKkNXOpulUYuuCmfM67OAtnzbAg
+         GjjIphBesvG0oK9vhPNLvUOeuq5HVoL5s4il1petvnFiWAVE98+laVL+JtowJ+IjSPIT
+         wbng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796998312; x=1797603112;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=X79JIj7LVOIu0cN0OajkH7SoCoh/Hir8ARNITntmmHc=;
-        b=1Od5IFE1HBaoAanBKD4EmH5+xwlhiwhVHQbXtreGti4e+70uP3Rvc+aOud3EFR2X4J
-         FNNteA46NyruF8OgQ9dXNtqvHXcPFzoLomdw7xiCsxFQmTNM3JJXI53v33E1CSFOGDsq
-         F11aRAfKKFQNLqlJ0bW56Piqao9B0SGxs87oojVXJ/s3yHjxR9T2J88AzMszyHxIZyT2
-         T6J0dObYu0cH/xLRYPg0+fPwbKY7zjENDkwn9y8SEyuFMXtxrJSbcQN+XRRFbaPv3mR+
-         O0KbP7TxmAWLnBfmxm2KZeC6hq3Bku6/5eX/dY65lwTJWv/nz35zWJ1HG/lmyCxjpNTC
-         nwGg==
-X-Forwarded-Encrypted: i=1; AL+hErESDHsAZoZjnw1TzqmAhZ0217Cm4/GQ/Bg8oKXB5yQnASH8ZU5X42HIvd1wA3WvWoZPGhB7xoJ7Uw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG+tkFZXsJmU5bbBjwO9FqnxxGeIRd4SHTjM1JOUUIIVsVtPK5w
-	hj5kcay33HlcJW5qMfzTG1zofIcsIjzAqp3A6S328LH2QXniqlXoPS+cXMzUjx0f6NQ=
-X-Gm-Gg: AZFdTZd3la/nriuhwH0bnzPrYGpml5WIEXZWFWQk/KV3B6LsovA99akqlWjort1q87S
-	BpHYwZ85FFd0OWWhGqjSIPcYTCrAvE4gvL4mJU/WWdqDpsG5llbU4G1YKoQhwgiuJdDP2cXhMev
-	5lwYA5n766dpeZeUt4Y/fnmlj4/E+JZbmEYIErWXbkhXTYtxzmkgTLt45Yv+LtKh4LRcb2Owxux
-	ZXxqfagS5zp5IOKr/e3yeYF5mWf70EnBhcV1pHFMvqTyzwMQVneHGuVRhhfMZILoIrmgeNRI5wD
-	eSJeCxi2WCQn5dFJO49fjkm9TuacWint38Un0JLTXtc0O3YI4zsatZ/xo/jboLm6NStn+O6OCf9
-	58HVFw1J+vGx6HSsm0r7S6aYY22ElOqAMnXSFfbnQxbxFXImYH5sI5orw3kAwdG+0UsteWr1SX3
-	CMEP7lr7GH4hzrt5rzF/TtsEOO9yGxKfDp+euBjG6SkmDo3Jm00frWsOu/P9yRkn4jQdPRUbvAI
-	/ZlEg+tGH+7KlvsehjS0PqXA+OkKUEX9nJlNpNFA1i4Hu6NqXbYFJDyA3hQiQPUiAY4u2Fi7tjD
-	fSosii8lfks54y9fvlRMhzMNm+bB4z/GHK9DKf4qJJpcQYE=
-X-Received: by 2002:a5d:4bc7:0:b0:4a6:4ac6:d952 with SMTP id ffacd0b85a97d-4e33d64061bmr3752870f8f.31.1796998311998;
-        Fri, 11 Dec 2026 06:11:51 -0800 (PST)
+        bh=xexEqK5TmELmUSBbhB/Y7GmvYJCbmM2O+Mw8UreMeuU=;
+        b=IBBdKFws93wrabba6jziSr+l7otn+m0Sfv9pnCrPH6OZ2UJWn4w+/a64Wm/JqYgjaX
+         oDfJfQIo/aOFjRBVFD80aNVEYTWMCqNt0+iW9sF+7s/AEb/Ks4OYgwd5Gjna7NnPk2gF
+         4CPrCj9kf7zvEIJPOHOns44hbb7ZGdOBsZye80qaYQ7vP1Yx+n20ojklWhgmRQ/0a5lT
+         NdGZoJ4GEBExlIwsnFCes0ySqrHj0xiU6bplWvZzSZnchHpyOD3drGbfNI8dWvVvs0I8
+         qjIE6i1Ne7YZ9X5tFXsBmQAK/mWlCqyffjbqOxxwO76gKkVUYUhT/2PtjlIaDcNdz1cA
+         WJIA==
+X-Forwarded-Encrypted: i=1; AL+hErH1kJiFHuHRnpKjK6SyWMZS4H2AQyYLHreYYmvzHV1rmqyWOeKF/8ERoBdRGGQA1gW6qRMFIAHiLw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFkvv8GPe0JFQyf/jU7JKXmHD6W2n5TZ5A+z56v9xBlpuLiSLYR
+	P8vIp2X9PbUiDI7418OX2UJstBZ6O+rl8ywO83b0nEAr93frAUnp221Mn2rqlt5iuY0=
+X-Gm-Gg: AZFdTZd4KgWF99mGtAKMLcQqEDK2oQwfSxrmEiBB96ntR6qw4+68tpKDIAGYWtSS9ik
+	ZI33EFo6Y4YDpsnoE63CMQ4z7lJp4oWFMaX70KbWNIotfVf3eaQImMXIEnTZqwZyW0BPe2rB6Qh
+	TtrELudGOc+mNUuAZcIiWkl4EvGjHToaCa96bppTBHD3erpV58BupPF3G0ljjgUrCbUj+Qu7kKM
+	Gbvz3LVgyAIEx1T2E6ivQRMMQOPcMuk4516c/i2gmDQ7BVdGMVezuXcuIUlTOfN0lglWftmV7SW
+	OkYUzRbW+++I7KzNQxwDxwj4y9uerRVn/w+lRexVWgTNaa5p3ztOPTuyScTOoQ3xN8af2SLsrdq
+	sc8AUTJ12jYBqEFdt/vUN4LsoF1cdjWABwwYn03eJygls0tQhpyP+xkGMbJ8I3FpQKHzv8Il8zO
+	ii96W71b8IE81YiG1Q0ovO/8hkKOEhZK2XtXxN2Y7mXyVB+tYF0DJLbLIcjlej9qTumM1K1PTvV
+	ukGztS+AX/dhBWDZ7Y5uw4kM+WxpLV3FBG+rsDYrM5VmGgzPvUizdSS/P+hMb/MHyjGFnZuyBlJ
+	Te6HdlEHUpqFljdzMJJBjg25Ae97Nx+0G1Bj5QXEpq/DiQ==
+X-Received: by 2002:a05:6000:1a86:b0:49d:78ad:a2ec with SMTP id ffacd0b85a97d-4e33f0346edmr4559691f8f.25.1796998310048;
+        Fri, 11 Dec 2026 06:11:50 -0800 (PST)
 Received: from vingu-cube.home ([2a01:e0a:11f4:3020:cfab:4b3d:a47c:18de])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342af5fd1sm6160443f8f.49.2026.12.11.06.11.50
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342af5fd1sm6160443f8f.49.2026.12.11.06.11.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 06:11:51 -0800 (PST)
+        Fri, 11 Dec 2026 06:11:48 -0800 (PST)
 From: Vincent Guittot <vincent.guittot@linaro.org>
 To: mingo@redhat.com,
 	peterz@infradead.org,
@@ -106,9 +106,9 @@ Cc: qyousef@layalina.io,
 	elif.topuz@arm.com,
 	qiliang.yuan@linux.dev,
 	Vincent Guittot <vincent.guittot@linaro.org>
-Subject: [PATCH 17/20 v4] energy model: Add a get previous state function
-Date: Fri, 11 Dec 2026 15:11:15 +0100
-Message-ID: <20261211141119.1442608-18-vincent.guittot@linaro.org>
+Subject: [PATCH 16/20 v4] sched/eevdf: Try to push misfit task on a better CPU
+Date: Fri, 11 Dec 2026 15:11:14 +0100
+Message-ID: <20261211141119.1442608-17-vincent.guittot@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211141119.1442608-1-vincent.guittot@linaro.org>
 References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
@@ -123,67 +123,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Instead of parsing the entire EM table everytime, add a function to get the
-previous state.
-
-Will be used in the scheduler feec() function.
+When a task is put back in the runnable list, we check if we should try to
+push it on a better CPU, i.e. when fair is preempted by a higher class or
+the task is preempted by another fair task.
 
 Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
-Acked-by: Rafael J. Wysocki (Intel) <rafael@kernel.org>
 ---
- include/linux/energy_model.h | 32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+ kernel/sched/fair.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/include/linux/energy_model.h b/include/linux/energy_model.h
-index c909a8ba22e8..89cf109cbca6 100644
---- a/include/linux/energy_model.h
-+++ b/include/linux/energy_model.h
-@@ -224,6 +224,26 @@ em_pd_get_efficient_state(struct em_perf_state *table,
- 	return max_ps;
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index 9599645b8cb5..1272226c7c3e 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -10180,11 +10180,28 @@ static inline bool check_pushable_short_task(struct rq *rq, struct task_struct *
+ 	return false;
  }
  
-+static inline int
-+em_pd_get_previous_state(struct em_perf_state *table,
-+			 struct em_perf_domain *pd, int idx)
++static inline bool check_pushable_misfit_task(struct rq *rq, struct task_struct *p)
 +{
-+	unsigned long pd_flags = pd->flags;
-+	int min_ps = pd->min_perf_state;
-+	struct em_perf_state *ps;
-+	int i;
++	int cpu = cpu_of(rq);
 +
-+	for (i = idx - 1; i >= min_ps; i--) {
-+		ps = &table[i];
-+		if (pd_flags & EM_PERF_DOMAIN_SKIP_INEFFICIENCIES &&
-+		    ps->flags & EM_PERF_STATE_INEFFICIENT)
-+			continue;
-+		return i;
-+	}
++	if (!sched_asym_cpucap_active())
++		return false;
 +
-+	return -1;
++	if (arch_scale_cpu_capacity(cpu) != p->max_allowed_capacity &&
++	    !task_fits_cpu(p, cpu))
++		return true;
++
++	return false;
 +}
 +
- /**
-  * em_cpu_energy() - Estimates the energy consumed by the CPUs of a
-  *		performance domain
-@@ -375,6 +395,18 @@ static inline struct em_perf_domain *em_pd_get(struct device *dev)
+ static bool fair_check_pushable_task(struct rq *rq, struct task_struct *p)
  {
- 	return NULL;
+ 	if (check_pushable_short_task(rq, p))
+ 		return true;
+ 
++	if (check_pushable_misfit_task(rq, p))
++		return true;
++
+ 	return false;
  }
-+static inline int
-+em_pd_get_efficient_state(struct em_perf_state *table,
-+			  struct em_perf_domain *pd, unsigned long max_util)
-+{
-+	return 0;
-+}
-+static inline int
-+em_pd_get_previous_state(struct em_perf_state *table,
-+			 struct em_perf_domain *pd, int idx)
-+{
-+	return -1;
-+}
- static inline unsigned long em_cpu_energy(struct em_perf_domain *pd,
- 			unsigned long max_util, unsigned long sum_util,
- 			unsigned long allowed_cpu_cap)
+ 
 -- 
 2.53.0
 
