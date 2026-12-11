@@ -1,47 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796987649;
-	b=28m8l2VGcxQqQ1+VEDzW3kp3QNK80iwvNWSs3ym+MP7UjBM6Pp+RwKPHEhdqTeKT6ZDN
-	 Pnp77HLVOV9hNa9pfgH95keDrWPwUDjrF1m1DbzzgEb2aWTPJAm/xtLtqqmpF88vQqXuq
-	 /0myc+mcy7YqCcWzNAf59ahzKUD9Fuj4zx4IcAlX/YFfU8WLS0SNuSspO1rLrZpnVEneS
-	 DFyWNfBpTzM/dRhfdzKXdV06up3CHG6/OnacD9MsP+5s+HRYR6J+IWMydTgJf79ZhisDN
-	 rykJf3AYJ5uMDKAoodPyEwzNrfgqIPuR9lKqMMpCBNj9Ru3XBxtprI57ldvSyrECevw==
+	t=1796987926;
+	b=fsiN0nW/IQ4PDrUhelCgPDx6Im4c5VnB29CHTDelV3Q8zuCb/+mdtkrOF2y6OxqW1elh
+	 ARcR5a+idCCsgzvqCm4AgRyjHaIUCSsmCSFKI83Hol33XfB57MvBMSTQc3Wsxk/nDFM5K
+	 2pFmLHuhiQw/q+SOxaEueYvsCVIN5udJh4PhFUzz8c3CmdGKlI0968vYF2odDxuBvOF25
+	 WAr8hZFsRcpDDcsoMkcd4R676B1TJn+zu+FhRkZmndpe8/OR11XjYzD2M04dw0/dYMJeM
+	 27ObHeYvudUnUixco7wbU4GEeOOP14sZqkq9QhesWaf1i4YMyNgXjCnxnYEj6S4MG1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796987649;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=TpTJf94NqVdn5n3uLcaTV/sXYLTzCvQKMri2RHhQuhA=;
-	b=XjnRajud8oeLYV1Q1KxyRU38X289/jd4beIwEutDeOSQk/8twrF7kE904NoqUam95Mbt
-	 NeWOSJcPN1vGBkvE/uYXtstRdfFc/4aymd4YxX+T6+dkDkKRviI71jEA0+IV8mMVrdXaU
-	 XaNbkrFxCE6kGIzNLK9zRPLPOOPODRskKGmuxA7qAVcYZ8nN4HQlN4PJGHefDSnZY1peZ
-	 uoq5R2mqA+dj7vmju/LZRlxA98MV+JN6BUu3mF0Z9qX8SNnJjZJxTrmG0+ZOrf2ZpgLkx
-	 g7ec3HgUaWqaqX8FnnHcF8atlGKIU8HL0OujamavEUK/O7q7MJnPitvxqcyzbwued/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796987926;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:References:From:Content-Language:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=crkNGYXbRP4Gj9i0LK2siPkGPiUf5a/hmewRDKU/7WE=;
+	b=Rr8xoAc7IJuH6mr2Yf85ebV4Zy6c/n6hLoXUeDn0PKqXhhwSAf+U7FolKmwQliIhwFvD
+	 bj8MAhBhP6P2jzSvucllGJWiWhigBC+cbp0xVOYUC/nHM+WfMhQxTJQ12HQUYG8Ca9us+
+	 OcB0SuReObKnJYYTM6wEfwz+pYgG6ueobjN12xNjOU1HAUO0BKj9EyOhG0oJ7MqZIe1bt
+	 hyVsv2zLEXArWEqD39biPRzdY0B+NSpI8BI3nIk24ODlQvVrZcFRUm0/++L5qx2bDAAjC
+	 NlMiDXMy1KF2CBEwMYg0AwBtsIjgGbVAxCZcUQpqW6XhItTpv7/uWkerYATwrRdgiew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jq3W8auE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4850D606A329;
-	Fri, 11 Dec 2026 11:14:09 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=UOsM02ho;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32BD3606A31A
+	for <linux-pm@vger.kernel.org>; Fri, 11 Dec 2026 11:18:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32BD3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jq3W8auE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4DB41F0092B;
-	Fri, 11 Dec 2026 11:14:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796987648;
-	bh=TpTJf94NqVdn5n3uLcaTV/sXYLTzCvQKMri2RHhQuhA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=jq3W8auE1nqJQFSbtA/eIdTGzrHKzPhubjJqvRwhxpEb8y9JIASaOw32By6jcmxXf
-	 Ykaf7FncIvX0gR25lXSnx01LVT08R7uGu1DV6o5mtomeYgeRN6M3gCgx/OVwi26Ix7
-	 D/VjZVV9FGFng6yMnmO2hE4gLYck01vZu9XcbRzD90gaMoiL9vY3RrCQ93kmqwWXx+
-	 tiF9Io54r2Sio980ZMp+ftjcanzSSDsgPfKA0BWoHgUoSRPxlMBrnuCgZSZ+eStAd9
-	 bRnEiYaGuanUDSwXhY8/R1aG9qHtLFMmEW8M9bctL7JYUt6U3eJ01AJyIK0lgg+9ls
-	 fCEhYIz/mPllw==
-Message-ID: <2a230259-ff1e-4fda-9f50-09255431aba5@kernel.org>
-Date: Fri, 11 Dec 2026 13:14:02 +0200
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=UOsM02ho
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7C6F61682;
+	Fri, 11 Dec 2026 03:18:42 -0800 (PST)
+Received: from [10.0.130.226] (e127648.arm.com [10.0.130.226])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8A2CD3F99C;
+	Fri, 11 Dec 2026 03:18:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796987925; bh=QjipMuV3WdIWplR1VhIbNCwJDvOPMnvL+XvEB+Vfvf0=;
+	h=Date:Subject:To:References:From:In-Reply-To:From;
+	b=UOsM02hon5FRe1bwoyIWJ6msEAuhGAuw2LZocJTXAFydBjjE63HyW2sT8zuoX3zoD
+	 I2cgMiJc8ZBomXGcX4rGZcyt73Hh3huueSJBfQ2PuYv8Ze8MhZHRCQtNwfT3JTEbUM
+	 ZDtc5dYaCMF/ZKlGt8xhQxJNL0ZTMhGNs3Gff3Fw=
+Message-ID: <f5473bf8-0499-4bd6-8f15-6b1cf04af2e3@arm.com>
+Date: Fri, 11 Dec 2026 11:18:41 +0000
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -52,136 +54,103 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 04/10] media: qcom: cam-icc: add the Titan camera NoC
- driver
-To: "Gjorgji Rosikopulos (Consultant)"
- <gjorgji.rosikopulos@oss.qualcomm.com>,
- Atanas Filipov <atanas.filipov@oss.qualcomm.com>, bod@kernel.org,
- linux-pm@vger.kernel.org, linux-media@vger.kernel.org
-Cc: mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
- abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, loic.poulain@oss.qualcomm.com,
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Prashant Shrotriya <pshrotri@qti.qualcomm.com>,
- Vikram Sharma <vikram.sharma@oss.qualcomm.com>
-References: <20261204075339.4077387-1-atanas.filipov@oss.qualcomm.com>
- <20261204075339.4077387-5-atanas.filipov@oss.qualcomm.com>
- <bf1acd88-83bf-4c33-aa81-d38ac66285b8@kernel.org>
- <e91858b1-0282-4165-8f51-b9e9e60ba1a8@oss.qualcomm.com>
- <271b316f-d99e-4030-b2f7-f5bef880cae0@kernel.org>
- <72dee93a-ee97-41bd-93aa-a6a423e322bd@oss.qualcomm.com>
-From: Georgi Djakov <djakov@kernel.org>
+Subject: =?UTF-8?Q?Re=3A_Fw=3A_CPUidle=3A_menu_governor_selects_C6_when_thre?=
+ =?UTF-8?Q?ad_is_blocked_in_ppoll=28100_=C2=B5s=29?=
+To: "Xiaoping Yan (Nokia)" <xiaoping.yan@nokia.com>,
+ "rafael@kernel.org" <rafael@kernel.org>,
+ "daniel.lezcano@kernel.org" <daniel.lezcano@kernel.org>,
+ "linux-pm@vger.kernel.org" <linux-pm@vger.kernel.org>,
+ "leitao@debian.org" <leitao@debian.org>,
+ "luoxueqin@kylinos.cn" <luoxueqin@kylinos.cn>,
+ "artem.bityutskiy@linux.intel.com" <artem.bityutskiy@linux.intel.com>,
+ "lenb@kernel.org" <lenb@kernel.org>
+References: <AMBPR07MB106881077316358CE2FC01C9180552@AMBPR07MB10688.eurprd07.prod.outlook.com>
+ <AMBPR07MB106882739B13EF32FE384FC0280532@AMBPR07MB10688.eurprd07.prod.outlook.com>
+ <AMBPR07MB106881137FE00BA8596ABF07180532@AMBPR07MB10688.eurprd07.prod.outlook.com>
+From: Christian Loehle <christian.loehle@arm.com>
 Content-Language: en-US
-In-Reply-To: <72dee93a-ee97-41bd-93aa-a6a423e322bd@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+In-Reply-To: <AMBPR07MB106881137FE00BA8596ABF07180532@AMBPR07MB10688.eurprd07.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 12/11/26 11:31 AM, Gjorgji Rosikopulos (Consultant) wrote:
-> Hi Georgi,
+On 12/11/26 11:12, Xiaoping Yan (Nokia) wrote:
+> Hi,
 > 
-> On 12/11/2026 11:12 AM, Georgi Djakov wrote:
->> On 12/10/26 3:33 PM, Atanas Filipov wrote:
->>> On 12/4/2026 2:25 PM, Georgi Djakov wrote:
->>>> Hi Atanas,
->>>>
->>>> On 12/4/26 9:53 AM, Atanas Filipov wrote:
->>>>> Add an interconnect provider for the Titan camera NoC. CAMSS blocks
->>>>> vote bandwidth on their camera NoC port to DDR and on the camera AHB
->>>>> path. The driver sets the camera NoC AXI and AHB clock rates from the
->>>>> aggregated votes, and the rail level through an OPP table.
->>>>>
->>>>> On every runtime resume the driver writes the static QoS settings and
->>>>> enables the camera NoC error interrupt.
->>>>>
->>>>> Signed-off-by: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
->> [..]
->>>>> +
->>>>> +static int qcom_cam_icc_set_axi_rate(struct qcom_cam_icc *camnoc, u64 rate)
->>>>> +{
->>>>> +    unsigned long freq = min_t(u64, rate, ULONG_MAX);
->>>>> +    struct dev_pm_opp *opp;
->>>>> +    int ret;
->>>>> +
->>>>> +    if (!rate) {
->>>>> +        ret = clk_set_min_rate(camnoc->axi_clk, 0);
->>>>> +        if (ret)
->>>>> +            return ret;
->>>>> +
->>>>> +        ret = clk_set_rate(camnoc->axi_clk, 0);
->>>>> +        if (ret)
->>>>> +            return ret;
->>>>> +
->>>>> +        return dev_pm_opp_set_opp(camnoc->dev, NULL);
->>>>> +    }
->>>>> +
->>>>> +    opp = dev_pm_opp_find_freq_ceil(camnoc->dev, &freq);
->>>>> +    if (IS_ERR(opp))
->>>>> +        opp = dev_pm_opp_find_freq_floor(camnoc->dev, &freq);
->>>>> +    if (IS_ERR(opp))
->>>>> +        return PTR_ERR(opp);
->>>>> +
->>>>> +    ret = dev_pm_opp_set_opp(camnoc->dev, opp);
->>>>> +    dev_pm_opp_put(opp);
->>>>> +
->>>>> +    return ret;
->>>>> +}
->>>>
->>>> Have you tried to run this with a real client and PROVE_LOCKING enabled?
->>>>
->>>
->>> Thanks, good point. With PROVE_LOCKING on RB3 Gen2 (SC7280) and CAMSS
->>> as the client, lockdep reports this chain:
->>> icc_bw_lock -> prepare_lock (clock calls in set()),
->>> prepare_lock -> fs_reclaim (clock registration),
->>> fs_reclaim -> icc_bw_lock (icc_init()).
->>
->> Right, this is what i am expecting. And there is also an OPP call that makes it
->> wider than just the clock lock. The dev_pm_opp_set_opp() under icc_bw_lock also
->> takes the OPP table and genpd locks for the rail performance state etc.
->>
->> Probably the best would be a commit step in the core, outside the icc_bw_lock,
->> if all this can't be handled in the OPP layer. But actually can it?
+> Sorry, resend this with plain text.
+> due to this error:
+> Your message to <linux-pm@vger.kernel.org> was not delivered to the list
+> because it contained a HTML part. Only text/plain messages are allowed on
+> this list.
 > 
-> It seems we have more general issue :/
-> The camnoc is real hw block within the camera subsystem and as such it
-> shares gdsc, axi and ahb clocks with other camss cores.
-> So per my understanding it holds the requirements for an interconnect
-> provider.
-
-Yes
-
-> However with the current icc framework and the things you have mentioned
-> it seems we have an architecture issue.
+> Br, Xiaoping
+> ________________________________________
+> From: Xiaoping Yan (Nokia) <xiaoping.yan@nokia.com>
+> Sent: Friday, December 11, 2026 11:29
+> To: rafael@kernel.org <rafael@kernel.org>; daniel.lezcano@kernel.org <daniel.lezcano@kernel.org>; linux-pm@vger.kernel.org <linux-pm@vger.kernel.org>; leitao@debian.org <leitao@debian.org>; luoxueqin@kylinos.cn <luoxueqin@kylinos.cn>; artem.bityutskiy@linux.intel.com <artem.bityutskiy@linux.intel.com>; lenb@kernel.org <lenb@kernel.org>
+> Subject: Re: CPUidle: menu governor selects C6 when thread is blocked in ppoll(100 µs)
 > 
-> Maybe the main question to be answered is:
 > 
-> Can we have icc provider with his own clocks and his own opp as of today.
+> Hi,
+> 
+> Add C6 info from the test env:
+> [core@master0 ~]$ cat /sys/devices/system/cpu/cpu0/cpuidle/state3/name
+> C6
+> [core@master0 ~]$ cat /sys/devices/system/cpu/cpu0/cpuidle/state3/residency
+> 650
+> [core@master0 ~]$ cat /sys/devices/system/cpu/cpu0/cpuidle/state3/latency
+> 170
+> 
+> 
+> 
+> Br, Xiaoping
+> 
+> 
+> ________________________________________
+> From: Xiaoping Yan (Nokia) <xiaoping.yan@nokia.com>
+> Sent: Thursday, December 10, 2026 17:42
+> To: rafael@kernel.org <rafael@kernel.org>; daniel.lezcano@kernel.org <daniel.lezcano@kernel.org>; linux-pm@vger.kernel.org <linux-pm@vger.kernel.org>; leitao@debian.org <leitao@debian.org>; luoxueqin@kylinos.cn <luoxueqin@kylinos.cn>; artem.bityutskiy@linux.intel.com <artem.bityutskiy@linux.intel.com>; lenb@kernel.org <lenb@kernel.org>
+> Subject: CPUidle: menu governor selects C6 when thread is blocked in ppoll(100 µs)
+> 
+> Hi,
+> 
+> I have one application which can handle 4500 application events/second when system has C6 disabled, and handle ~3000 events/second when system has C6 enabled.
+> Now I'm trying to modify the application in such a way that it disables C6 when load is high, and enables C6 when load is low.
+> The application is aware of its load already, and the question is how to enable/disable C6 from the application at runtime.
+> One way is to set PM QOS by using /dev/cpu_dma_latency file, but this requires root privilege.
+> To avoid the privilege, I'm experimenting another way by setting a short time out (shorter then the C6 target residency) when application is waiting on socket message. My theory is because the timeout is shorter then C6 target residency, cpuidle would not select C6, and application will suffer less exit latency in such case.
 
-Functionally yes, but it's not very clean because of the above issue and
-a possible recursion - the provider in theory can have it's own OPP table that
-itself also has opp-peak-kBps which will be picked by the OPP core etc. So
-today it is possible but might be fragile as it trips lockdep and depends on
-what's there in the DT.
+Does the /dev/cpu_dma_latency work though? Or have you not tested it?
 
-> And the next question will be: shall we support such an internal interconnects
-> in the ICC framework.
+> 
+> I wrote a test program to test this, it does not work as expected: latency is indeed lower, but the CPU core enters C6 even more times compared to not setting timeout, and every C6 enter (usage in cpuidle sysfs ) is too short (above in cpuidle sysfs) to match its target residency.
+> Is CPUidle making bad decision here, or have I overlooked something?
+> Any idea?
 
-I think yes, but we need to address also the issue in icc-clk.
+Hard to judge without seeing the test program but the 'above' accounting would indicate
+it's working correctly. I'd still be curious if 'setting a TCP timeout' actually does
+what you're implying it does here. The idle governor might not necessarily see it?
 
-Thanks,
-Georgi
+> 
+> 
+> Test env: Red Hat OCP 4.22, kernel version 5.14.0-687.65.1.el9_8.x86_64, with Intel(R) Xeon(R) 6781P CPU
 
-> ~Gjorgji
->>
->> Thanks,
->> Georgi
->>
->>> In v3 set() will only store the target rates and queue a work on a
->>> kthread worker with SCHED_FIFO. The worker will set the clock rates
->>> and the OPP outside of icc_bw_lock.
->>>
->>
+That's quite an old kernel, could you also test it on something more recent?
+
+> 
+> Test program: 
+> The test consists of one sender thread pinned to one core and one receiver thread pinned to another core communicating over a Unix domain socket. Sender sends 1 message in  every 1 millisecond.
+> The sender timestamps each message with its TSC immediately before sending it. Upon receiving the message, the receiver reads its own TSC and calculates the latency.
+> Test (both run 10 seconds, sender pinned to core 4, receiver pinned to core 5):
+> Test case 1:  receiver ppoll on the socket with timeout_ts = NULL. Expectation: the receiver core always enters C6 and gets high latency due to C6 wakeup latency. 
+> Test case 2: receiver ppoll on the socket with timeout_ts = 100 us. Expectation: the receiver core does NOT enter C6 and gets lower latency due to smaller C1E wakeup latency. 
+> Test result: Case 1 passed: 8984 messages received, core 5 enters C6 8990 times, most message latency > 100us
+> Case 2 failed: 8981 messages received, core 5 enters C6 12195 times, and all of them are too short for C6 residency. (latency is indeed lower)
+> 
+> Attached test log and source file for your reference.
+> 
+> Thank you very much!
+> 
+> 
+> Br, Xiaoping
 > 
 
