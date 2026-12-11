@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998316;
-	b=hd79EsOrAFdEYYnS0JjzXkvVF/7svVkUYtInh0YLCZbdOl/b3HqPcN89YAVZo7zpKxei
-	 NeTPGLKGwZCXonyT05zI9NnAj6UCKL2p3A7qtTXk4bE+1UfYd/uLQx9JcDup5nJv+zYuX
-	 o2v3VmVG0AlqpSK21orb5GeKTQ3QYxKnkLGt71Gm5hnXQOK2E2PG6pLZejA9iu9TIGt7O
-	 6szpetnMkkh0lkSv9//zJ7smu9elheGWL7u4EYAKZQmJ0+J89yIFTnzg35yeIK8rEuCO6
-	 Tsp3OxwOH/AOQnsjvsI2UkAOop3p+5WgYzGSa7rMNkgIrB2yp2w4hDgjTxSZj+I5U7A==
+	t=1796998317;
+	b=lcFaqV6PD7unIIcT/TzwtED41QYciLlbCZiSnNMnnzMHy/Lwiarl6j8jsxZjl2tCzOMh
+	 jK5S4K70LfAhsbVGYdAcytD0ya/0iQlfTeo8PZsrE36SuK5/7qi01G/UvUJEf70zFhDE3
+	 3UZBkbtFD2yX1xkGFCc6HiONjBjhNnVlAh2HWcEQ8BkREu/m89i7rsyfX8LVINzYOJqlq
+	 vUzBHIntgJyPrOObfL2GFCnTGzk3C2mkJyBQQdDz47DjnSXrN2l7zDdE9A6p8JMpgrFQM
+	 7/T+JKGcIT2+H+yLqi/Gjjjdil6+QX9aGfRnakEVDPEIKdBlAMYXCsDdKCJARp8mgNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998316;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998317;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1AczkvEVMwyiADmz9Aen/RP9scTy6HPzxTwLuS0NkCE=;
-	b=XqugexY0nWciJ9mPOGTFCk8qb4ouGObI7n4lMsBh+BreH1GQWfWPJTyg1Tw9Uq7QUITl
-	 ussf+ohcJOFXFhD1JDq5/K0lNOUSgRdRbUYUGB87CbbFRavIkRV4X2TGvEsiHPPavK7bY
-	 RIfZXYXtHA3xE24BHkAiOQD9j6KKetgyvXozKU2KfDUrWukYZmllfcW3PoY4SxdZbmok3
-	 gIPJp6m+UfE7KxquIbFtKQF5UjGzM1xMokXxiDXFI52kKOe/g9omLaI1RkWJh7273lugB
-	 LgpBCSJPQeENT24jyD8hE8QPB18ltMkuq0ujY9lSe/yUytAxnpksTqQlWSlQ/CT1gXA==
+	bh=Fr8L1WhA3meJGxw/zsMHjG/BYEscwXGUp2JUjmOx8Gk=;
+	b=KcC4L0pNUYh6HveDKbvQ7e/E0t0uRI5OxgaWzlMLTwly9+YdcD0KLnNTM6j4TPW9f80J
+	 jdwXlCuZWSCW7SjOduNnjjDckCc+9nKCgXoVGRLi535CrephWttQoLJx/1rwo2Fswyfhc
+	 +5Fq/eC+ZOnLncproWD+GRAbnES1/hDXOP8nik1Z5drtYUxeYJJ7uIwYq1C6D7nred70m
+	 zHXR0TCvQOkvgPnu0noLr70mra1iZQiByDu1id65PoPDgMCENNRzjnrdG5gBrwR7gmYJX
+	 LuGZqrIiwYML+NKIDg9cQJwkbrH8RtL3fB3cAVPH28rO1h3EBrBcaSypFMdU6Km+fqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FV8rfAfn;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=D1fvyMSE;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBBEA60A3811
-	for <linux-pm@vger.kernel.org>; Fri, 11 Dec 2026 14:11:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBBEA60A3811
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3012606A33E
+	for <linux-pm@vger.kernel.org>; Fri, 11 Dec 2026 14:11:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3012606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FV8rfAfn
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-490d59c3edaso483611f8f.1
-        for <linux-pm@vger.kernel.org>; Fri, 11 Dec 2026 06:11:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=D1fvyMSE
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-491971ac844so734254f8f.2
+        for <linux-pm@vger.kernel.org>; Fri, 11 Dec 2026 06:11:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796998314; x=1797603114; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796998315; x=1797603115; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1AczkvEVMwyiADmz9Aen/RP9scTy6HPzxTwLuS0NkCE=;
-        b=FV8rfAfnVG1FL+Rdca3CHQZc0VvkVigXNBJHBQpCH8QG4g9dguGQZvbgZ6cvlC3FVO
-         nivkm8ynHhaolMMfbNnOW+jjcpYZjPnzbxOuRuU8jg0jaPJnXlfr5En67nddOO+Q4sIz
-         jGc7OuwE2S3XEKgSMvoaL9fQP+riyVVwb7BUjfFrylinAmJplMhWLnRwJ5K9mHeNOwT2
-         rGbHgDByoQeZbdOo03zBDB8aNrTn4vdoqr/hN/URymev5AE+PF7CcGpJa9UxPnBXkzjB
-         cWSe1wrYiZm6jKuhstAF+CPXYlhHvNkPtYxxJd46CNyr2x4ahFrh1gpQDcPFpvq3g6FM
-         Q0Ew==
+        bh=Fr8L1WhA3meJGxw/zsMHjG/BYEscwXGUp2JUjmOx8Gk=;
+        b=D1fvyMSEvKeoq9bJkFTT+SeEXG7fGZkHL/817LoUlXYTnCA5wFJ3Buc+SidfLWO+mx
+         kdX+xqLDd4RyLiJZsBhBMVbI4IjAvA51F9cBuHvluSMe1Hys4sYX4ecYmHDudgyCExcg
+         8DmkEMnPUh4UTmt3rQGfWWCeOIq0eqlu6i5Ss06vW6oro2jMh0mawb12oEGlXdRUSH6B
+         A+71FI+7RFu+BKcQ1MCpC+WtOlb5hHTSwv7cvV0h19A0a1klP7fRRca37To6l7kT7WBz
+         AP7BQtgChJ/I2FaskE5Faq/CmtH5ULsC/73gsfficA3DqkIdNwxg0t/fEr0A7ERsIAqx
+         OAHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796998314; x=1797603114;
+        d=1e100.net; s=20260707; t=1796998315; x=1797603115;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1AczkvEVMwyiADmz9Aen/RP9scTy6HPzxTwLuS0NkCE=;
-        b=B3jimF13MjWj58tQlLiO6cv2qFW85l8QgkKrvtuBJpQ0JFNJIuxoZwgqUsBRkCvQJg
-         U4Pd6r/YgUABFjaqSKT1EjOriEkAaVbLCXn/yfPsx0m9sBxOVfuZsatQf3ffwjWg5sTR
-         ST2xgudEoj2PprN9xEW4eXMqR+XNqX2VnyWLvQ1+eRuJRx2Z5CPKBTHO2SS7MEyP4nN8
-         p5pltrH6GXEOLO6K9bt29YBFiFmkEb08LEpFYmojc+pSISkHiieKTQlRjVTtF2XXxXBF
-         ZfrMDXbzAkQQXO3lBe1r8/XCN5I/p9xl4TTgpPR5LqjhQR2yvK9nmt0Hb/BX3KYUEkfH
-         RH3A==
-X-Forwarded-Encrypted: i=1; AL+hErExQTvWW3sH7zLLc0NqO/sALNHSkSVh87x1FIQiomBp+CTSvDa77ks83zCLOfIK+VrgbMzHlTjEZA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEc0aa88a8VcdIfgncJ52pNctadZcJxcwy9InMfLsDtYlO6Vy62
-	EGpZs6u7Zkn7K974bWyVM8Avul7DCf62w+k5JcJPZ8hYzqwHfjP5PRYfY/O0le+wWVs=
-X-Gm-Gg: AZFdTZe/U/egfrif/Zewa+BQR/jyHvk7oNkdhHzOqkl4ZgfcdDXCJ3JwJWSLLa5D7HX
-	FZQtMUsnmZ9tbtOQxqaoozo/r+ukQxtUkZj42WljkisiEKcQydpwWf++htlNL8gKjoy4NCqKGHO
-	opCkOGGzWcnuFGi0Y6FIC6vRGekpulKrErWB8jXluDiB5hn91L+cGxlAkRx9L60MRz+U7+FKBGO
-	QtqVVq6R0C8ULK8HUf0skP6ir20scVnu+rHr7ZFihWjFnaEoQAs9RhpYduinhg8n6Ib1UXEKIuh
-	qSfMRRk9t14eMRq24W/YDLHlFaC3zl0zhLvc8jqOSQNy+oZmYR1tRD2zP9ZDXf13QWAvs5ueFwv
-	ULuCzUPkTVPb87u5qoPwtsbakpeBp0hhPkcfcrBnyqimpga/AH0+/WrqR7ugPLOb9fE6JPbI+3m
-	FV8WQBR7BzmVR8bOXuOXX1uYzN7hGBdQypokUrIxUBHW2calY/ltq4QXlypBU3XWYmNRS5W+pHv
-	Dv/+hXH3aqMfjpBb14WDZ9PfKJcOdvRAWJ07lga6M6fgUN5znPn0fJo+w6M8gq3321/eGG/zKdq
-	EYSyRuhgfE6Yew13uGaOub7ZjUEt/oPP1bQbPC1DeQ3x7w==
-X-Received: by 2002:a05:6000:2389:b0:49d:f98f:4666 with SMTP id ffacd0b85a97d-4e399546fabmr4147372f8f.11.1796998314156;
-        Fri, 11 Dec 2026 06:11:54 -0800 (PST)
+        bh=Fr8L1WhA3meJGxw/zsMHjG/BYEscwXGUp2JUjmOx8Gk=;
+        b=AUFy8LoKKkySXtNTPbuF/BvdHSqlpr6eOoxFNvWzkrZThMVF34M4z2Ja4ECzAJgGsm
+         DqLzq8lrtBBcpSuSvwU/keflzOWpLqrz841lY7SwgBBM5b6gACV56lmHXU98dXGSv03T
+         5voM30vNXwKcHOsUXcdX1IpbhT82knvFN0+5ui/sSlk2IyLUtMlkBhqoY0iCxGdzOJQA
+         IjLOmKFjqsvCMNvtG4ghfumy4CSfPNzoMGWYAjXcqngZdLEfE14NevI+qPMFY0SbYHK9
+         FRfIkF8Z8bCHdDxtfScAv3tyq+M+u9QsaqewbqCOP+OhTZvYEdszGnZ+zXCJBciZVwfz
+         DlwQ==
+X-Forwarded-Encrypted: i=1; AL+hErF079bZXrFSWja23kvRyMIapGCoBCJ/kjuiIUY/diNsyVrWNdwhw1DVym49sMtG4qmyUkfIgy/qZQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG66geRc3YgS8G3BhAdWEhbqhyIRU70/vUM6EC2T+6F0zBRhngR
+	mZs0/6Dl+2v4D0OZWkhn6R9mRUUXuqrxyW6wYAx+pOcBlEjKWmrjOAKU/s9BjhtBff4=
+X-Gm-Gg: AZFdTZdoluPo9obNQbXddimJUzqRYPipaWYGLcQ99IkJOdtvW6cK+ccY+f9Jm3lc10a
+	jECJ8L/14dG2q+oD/kvFnFlC0N93B1uwVmHa+7pvLONYAFbApTxgXnBe4kvoUuM/H3D9eLL8ZdH
+	3v9zLdN4K1LvdoNNbavObxX+rc6F7AaTPcpEKa5qMCqpMhAflioJeeJkbW1Kj+zgFfNMDvy5xRA
+	LMoNBm69bKabzPHN0ZQhSd0RpktpuK9cUa5ZEIUhsqdNDYcfqJuwCbtZTvH4MjE36Fo/gV7mDSU
+	Tm2oDKZO5eZETgq/XrWbgKgd3oD3h4vAkVGVKB2Zicjtn8GG7LPdw+QeVwk50XPRL8uW5NO3miO
+	6yQm1gEMvLX21Us+JmZLreGW0Glkvaow0A6yhDgAILRnSRwJZxFnrIIUMyAmroc8hz3c9QiY1VP
+	76OQM/mQv8LjLDDBhbynkBqD+pJzDdKvXYWuw5LJ/BbFI63yFdHFhBy+6s8+hcz5+bPhnvOfSCx
+	nhrTgDEq6ZqgfvpsKLiI1ymNu1kC9rHUIVUwPkQwn2CsWpjDJ+X8Hrog931qlunsk1euv6hHUoy
+	jRxfMmuQ/05RTzzxX4MhafbeyJcq96Y=
+X-Received: by 2002:a5d:488e:0:b0:4e1:7006:35d1 with SMTP id ffacd0b85a97d-4e33fac9f50mr3177607f8f.53.1796998315218;
+        Fri, 11 Dec 2026 06:11:55 -0800 (PST)
 Received: from vingu-cube.home ([2a01:e0a:11f4:3020:cfab:4b3d:a47c:18de])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342af5fd1sm6160443f8f.49.2026.12.11.06.11.53
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342af5fd1sm6160443f8f.49.2026.12.11.06.11.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 06:11:53 -0800 (PST)
+        Fri, 11 Dec 2026 06:11:54 -0800 (PST)
 From: Vincent Guittot <vincent.guittot@linaro.org>
 To: mingo@redhat.com,
 	peterz@infradead.org,
@@ -106,9 +106,9 @@ Cc: qyousef@layalina.io,
 	elif.topuz@arm.com,
 	qiliang.yuan@linux.dev,
 	Vincent Guittot <vincent.guittot@linaro.org>
-Subject: [PATCH 19/20 v4] energy model: Remove unused em_cpu_energy()
-Date: Fri, 11 Dec 2026 15:11:17 +0100
-Message-ID: <20261211141119.1442608-20-vincent.guittot@linaro.org>
+Subject: [PATCH 20/20 v4] sched/fair: Take slice into account in EAS
+Date: Fri, 11 Dec 2026 15:11:18 +0100
+Message-ID: <20261211141119.1442608-21-vincent.guittot@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211141119.1442608-1-vincent.guittot@linaro.org>
 References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
@@ -123,128 +123,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Remove the unused function em_cpu_energy()
+When the cost is the same, take into account the slice of a task when
+selecting a CPU to favor the one where it will run first.
 
 Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
 ---
- include/linux/energy_model.h | 97 ------------------------------------
- 1 file changed, 97 deletions(-)
+ kernel/sched/fair.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/include/linux/energy_model.h b/include/linux/energy_model.h
-index 89cf109cbca6..c4f9558b58d1 100644
---- a/include/linux/energy_model.h
-+++ b/include/linux/energy_model.h
-@@ -244,97 +244,6 @@ em_pd_get_previous_state(struct em_perf_state *table,
- 	return -1;
- }
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index a2992dd75fef..2f9cbc2005d9 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -9931,13 +9931,22 @@ static bool update_best_cpu(struct energy_cpu_stat *target,
+ 			    int prev, struct sched_domain *sd,
+ 			    struct task_struct *p)
+ {
++	unsigned long task_slice = p->se.slice;
+ 	bool target_idle = choose_idle_cpu(target->cpu, p);
+ 	bool min_idle = choose_idle_cpu(min->cpu, p);
++	bool target_first, min_first;
  
--/**
-- * em_cpu_energy() - Estimates the energy consumed by the CPUs of a
-- *		performance domain
-- * @pd		: performance domain for which energy has to be estimated
-- * @max_util	: highest utilization among CPUs of the domain
-- * @sum_util	: sum of the utilization of all CPUs in the domain
-- * @allowed_cpu_cap	: maximum allowed CPU capacity for the @pd, which
-- *			  might reflect reduced frequency (due to thermal)
-- *
-- * This function must be used only for CPU devices. There is no validation,
-- * i.e. if the EM is a CPU type and has cpumask allocated. It is called from
-- * the scheduler code quite frequently and that is why there is not checks.
-- *
-- * Return: the sum of the energy consumed by the CPUs of the domain assuming
-- * a capacity state satisfying the max utilization of the domain.
-- */
--static inline unsigned long em_cpu_energy(struct em_perf_domain *pd,
--				unsigned long max_util, unsigned long sum_util,
--				unsigned long allowed_cpu_cap)
--{
--	struct em_perf_table *em_table;
--	struct em_perf_state *ps;
--	int i;
--
--	lockdep_assert(rcu_read_lock_any_held());
--
--	if (!sum_util)
--		return 0;
--
--	/*
--	 * In order to predict the performance state, map the utilization of
--	 * the most utilized CPU of the performance domain to a requested
--	 * performance, like schedutil. Take also into account that the real
--	 * performance might be set lower (due to thermal capping). Thus, clamp
--	 * max utilization to the allowed CPU capacity before calculating
--	 * effective performance.
--	 */
--	max_util = min(max_util, allowed_cpu_cap);
--
--	/*
--	 * Find the lowest performance state of the Energy Model above the
--	 * requested performance.
--	 */
--	em_table = rcu_dereference_all(pd->em_table);
--	i = em_pd_get_efficient_state(em_table->state, pd, max_util);
--	ps = &em_table->state[i];
--
--	/*
--	 * The performance (capacity) of a CPU in the domain at the performance
--	 * state (ps) can be computed as:
--	 *
--	 *                     ps->freq * scale_cpu
--	 *   ps->performance = --------------------                  (1)
--	 *                         cpu_max_freq
--	 *
--	 * So, ignoring the costs of idle states (which are not available in
--	 * the EM), the energy consumed by this CPU at that performance state
--	 * is estimated as:
--	 *
--	 *             ps->power * cpu_util
--	 *   cpu_nrg = --------------------                          (2)
--	 *               ps->performance
--	 *
--	 * since 'cpu_util / ps->performance' represents its percentage of busy
--	 * time.
--	 *
--	 *   NOTE: Although the result of this computation actually is in
--	 *         units of power, it can be manipulated as an energy value
--	 *         over a scheduling period, since it is assumed to be
--	 *         constant during that interval.
--	 *
--	 * By injecting (1) in (2), 'cpu_nrg' can be re-expressed as a product
--	 * of two terms:
--	 *
--	 *             ps->power * cpu_max_freq
--	 *   cpu_nrg = ------------------------ * cpu_util           (3)
--	 *               ps->freq * scale_cpu
--	 *
--	 * The first term is static, and is stored in the em_perf_state struct
--	 * as 'ps->cost'.
--	 *
--	 * Since all CPUs of the domain have the same micro-architecture, they
--	 * share the same 'ps->cost', and the same CPU capacity. Hence, the
--	 * total energy of the domain (which is the simple sum of the energy of
--	 * all of its CPUs) can be factorized as:
--	 *
--	 *   pd_nrg = ps->cost * \Sum cpu_util                       (4)
--	 */
--	return ps->cost * sum_util;
--}
--
- /**
-  * em_pd_nr_perf_states() - Get the number of performance states of a perf.
-  *				domain
-@@ -407,12 +316,6 @@ em_pd_get_previous_state(struct em_perf_state *table,
- {
- 	return -1;
- }
--static inline unsigned long em_cpu_energy(struct em_perf_domain *pd,
--			unsigned long max_util, unsigned long sum_util,
--			unsigned long allowed_cpu_cap)
--{
--	return 0;
--}
- static inline int em_pd_nr_perf_states(struct em_perf_domain *pd)
- {
- 	return 0;
+ 	/*  Select the one which is idle */
+ 	if (target_idle != min_idle)
+ 		return target_idle;
+ 
++	target_first = task_slice < get_rq_min_slice(cpu_rq(target->cpu));
++	min_first = task_slice < get_rq_min_slice(cpu_rq(min->cpu));
++
++	/*  Select the one where you can run first */
++	if (target_first != min_first)
++		return target_first;
++
+ 	/* Favor previous CPU */
+ 	if (target->cpu == prev)
+ 		return true;
 -- 
 2.53.0
 
