@@ -1,104 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797062837;
-	b=YnF8zEYKrfFS5RMoie5GXgiorJg5cdD5kjVoBzw9Go51dMDSIA0yeprfLt9sDGdTVL6A
-	 91vFfxkb+a6HMndP0YrlYhEbVYutttGMTkuOhWmyLkhXqB4KSw8alIfdb92MPq//AuEr+
-	 vzc2hWXtnUR3mDZRKRwRzgOaF9mvoA2EhICNCJIOsSokoNCjQWC8ZCG6AQ8UxZh2YA6d5
-	 9zfDSP90169l5K95ia+PoUTg7qG60qf5wRFWNUvJkSF78XptmuK7VqtwbL2YgAFI72Lm/
-	 DiVPDqfcuM36kgLMUOP/+w8ulhuyS4k//bRpKO4JjR7Ft+7H+87/hyISHdm3ViiH3hw==
+	t=1797067713;
+	b=IHuBn71wgB+EqRgiBiHx3C43QACpr895O/OJLkIhw6yKgL4rALdrCTPqpRJJymWWW/Is
+	 OTYa9przqS56AlFgGZyZINy+Jy0XVXvcii16dh8V6QqSX2bZT4lkdLyKwrP9rbTNspSTV
+	 mIXAazxAOjtJB0Kir3OUzrbG4Xc53Dh2kmB+6GoP2iQ1YVfgsJyZpCncGwSawpylLBs0C
+	 xj9UXZ3xIe067xtTGLtfPHHpxWjcL/6sekwcnp7mZc3h4NgcLjA021MnncbposrxURcxs
+	 Kx+Zzqwzo9D/nSu5AB0veDF7VFe0y8OVAiamXc5ereCCV1IDXPdpDluThrF/pXoO7Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797062837;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=G6k+DZQKCvTEWiztQ2FW1i7BTnzeGi0vS2w7r85CXXY=;
-	b=DM1qgtSGQb4X0dlZENX1RDhuHEUTo/W0FejMtQlQE8r6FcT/tO3++4LfRxn2VrPsjYvl
-	 z0rkaC5KyZPCloEppKwii+3P2gyaaUwWBFxJV7dKhypkPp9OugKJL3pLdHlwfAQ//TAW8
-	 cSIBhkvBLXb6ofNGcuxQi28I3NUJU+EewWBw9FQXMLSj9muFjJPhnhOF3KYj5MbiBctSz
-	 DN46pU4ckBFfzhv2i9HKPtgeiwim++86c9INArsgx1b3qTMqaMAYlG5tzG9TPkAdHfKj+
-	 Z14qE+k2kquyXomX0uH1eXl9xn3rWAE5xrVJ/8u4HxHrsIKRxQ83QtZRBQQvAgeArPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067713;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=VoTh18URVLcjeG6ggO1hnMLmjc20G+l8k2Ir0Ljs+Jo=;
+	b=Xq6P1VJCxk8Pz2jh9FE8Psd7lWiwDDNhRrXqfsJCMHDIIU7OCCqaD9j9tU+HrRaZzSvd
+	 7t3HE+zbb53GK7HbHd56fFCQrk8Q6lZnyzXsAgQ+NGk4TJgnrsnQw7pnYl32TPhETgKZy
+	 X8ggWAoBpTcyMFHkfkf0lQalQbk4plaudpMOhJkgETjnc4d7QzK3VF/PzpdQ8Hr97D+JR
+	 vlNvTPkCouc1S38W4wXkb7fdo3kJauZkezrsb4VqvZ27kdpKtiAfGNFgmTW28+tdkBk2i
+	 IeBd3RDYciEAEVxm7Mo596fh3zDvHqrgj2xqeMDxv56MiwJYmRt0aIis0NRUG6KxE1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ATpt663j;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=azN9tLAF;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1285606A325
-	for <linux-pm@vger.kernel.org>; Sat, 12 Dec 2026 08:07:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1285606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F35A7606A327;
+	Sat, 12 Dec 2026 09:28:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F35A7606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ATpt663j
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c55ae474103so267478666b.3
-        for <linux-pm@vger.kernel.org>; Sat, 12 Dec 2026 00:07:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797062835; x=1797667635; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=G6k+DZQKCvTEWiztQ2FW1i7BTnzeGi0vS2w7r85CXXY=;
-        b=ATpt663j52bxds6v5nXbp/Pm6bX1PG9e6nwpT8qNU1Hhl/mbftMRJ6LMAb+KquqhMG
-         19W14PdEHmFgXz8oe7kpBMMk/fiQWWFSnCMPJ4xbiIzIXsd4gZXGEdTGhqr4SxLC7JEQ
-         dNxwsuoimLo8euYJzDx1/LCbUm1UdfEF7EJgtYNp63g0QG35u3AuvA3peLRaX0VfLPji
-         NWftdLHCQmEFqHw9ck2D+gc2d/KSATD8cRu7UreZNLvxVoMD4nmW1LEXHR1TujciJqZU
-         O323YXzkF716qU/kaLgdDfN0Sh90SnUrJRDvmaiDTLKlqhrHNxVbKzEG6jjKE8yoAOzz
-         X2bw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797062835; x=1797667635;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=G6k+DZQKCvTEWiztQ2FW1i7BTnzeGi0vS2w7r85CXXY=;
-        b=ylfLCH6gGCbZF4+anEmEA5+5IYn6QIjcK3LDfWquvDPQ7ACrJPFavohapOCbMmNFSi
-         NoPZlAZc8nr1/2qeanvBv5292GJcj9p9PDFeiduN7WEpyo+3G4QxPt+VWsCaRjTfOu8D
-         bTS5tcfBx8H4gyQWxFEmyxB/swg6ph5aVu53HQVWELR3I9yWst+W6bxvQx6e9fsTflfy
-         a6NcsHrthPLAUmF7lOaKcExbzDz3JKNlw6s+xWN0CQ6LEk0IGKUv8DmTCqS29xSLc2ci
-         NAaKrRzWFuHWeEyDDZGru8l8f0APXM5wxll8W6xTUqRVVZFXUyWmQi8ySFxPUUe6Ng42
-         TOXA==
-X-Forwarded-Encrypted: i=1; AL+hErHzYe0G7/553yrcm9aSL3kioBN5YIVvF61zSGpqf4Eq34OHACnzNbhcBTew1bIrmVRI7AfBCXB96A==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9b6yZN6WdeRvmCKbPuAnGJ8UrtooBVif/3avTSku8a9ib4Qvdc
-	twBFrAuANk1kkn4Om30s3p3SREM/HFbvZF+0NXwNozrh1Or25/RGn8w=
-X-Gm-Gg: AZFdTZdoHq4v2RQaklUh+UmGjsHks3IodrJZWujTa5Icx+lxMvqIVNqwK+z1HILPvwh
-	t0mBhoHIa/9pJ5o8kWp5CeT3zSa3AfQzx1eAez4e6Gwczmd+BsxK7fUjTHzpe3RELx10n5SADW6
-	l7wHYBHGmT/WNZlu66lV5RysVtkNS+75rTd8z0q6paW/wJqRhjaZZ3sdONX4D7JNfz9VdrcXpCf
-	svsS322mWQuSpVtlziih7OB/Ri/NIWNwMYMH1XDIGSB2ShKnD5W4jriZLyxzwDjYnxqpSVj0KPB
-	ZKJ6Ucwaf0K/n0vhiYcKxf/HUAdbJSLL8L4+dcD0LQPGhODi+nm5NXSK0l11iWQeZ3eBSaVXGW4
-	EAdn+6wqpDMNqxuhIsdZCpNK8vob0huhGRyOwJmUN/AjrNOrx7zlfUrbxr5WIUYpIl5+nX+viV0
-	ToS39gCEenaqjLDbX7NLdzhujXH2rKbzqjaUtTP9MSuUzvzjzmI8qMZ9zhzlSzLMWc7btM03ckv
-	Nm8MQEzPlhfoNarg66nTgyVxckrcxmgAb1fOEDIlRLz8eLp+Zojh53BNtwkzTdEchelF3YVP9wW
-	8msodYmhBbeQWuhqlgWTKWqu3qOJEQaSRydxNV3JSSV1bOYiKbdB5kYDBSbg3t1iLEZwcc9TiN3
-	sv9qJxXenGgaqyMFEU7e/w9KfNlv/s9bVrZToxF22VqvbqKsUJ787yfSx
-X-Received: by 2002:a17:907:961e:b0:c29:3c97:c994 with SMTP id a640c23a62f3a-c55f3982dd0mr24169366b.35.1797062835107;
-        Sat, 12 Dec 2026 00:07:15 -0800 (PST)
-Received: from sohrab-omarchy.taila18b31.ts.net (2a02-a44e-4ae7-1-c0e-6d5a-8ae2-915.fixed6.kpn.net. [2a02:a44e:4ae7:1:c0e:6d5a:8ae2:915])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d096f0c7sm177191366b.34.2026.12.12.00.07.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 00:07:14 -0800 (PST)
-From: Majid Hajiheidari <majidhhdri@gmail.com>
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	=?UTF-8?q?Barnab=C3=A1s=20Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>,
-	Roman Linev <admin@mswin.me>,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=azN9tLAF
+Received: from PKU.. (unknown [61.148.245.227])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad91da3;
+	Sat, 12 Dec 2026 17:28:28 +0800 (GMT+08:00)
+From: Hao Jiang <haojiang@stu.pku.edu.cn>
+To: Sebastian Reichel <sre@kernel.org>
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Hao Jiang <haojiang@stu.pku.edu.cn>,
 	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: sm6125: Add CPU idle states
-Date: Sat, 12 Dec 2026 09:07:13 +0100
-Message-ID: <20261212080713.27366-1-majidhhdri@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <4c592ccf-1842-48e8-8f3f-e5c65402377d@oss.qualcomm.com>
-References: <20261125215550.1834075-1-majidhhdri@gmail.com> <20261125215550.1834075-3-majidhhdri@gmail.com> <4c592ccf-1842-48e8-8f3f-e5c65402377d@oss.qualcomm.com>
+Subject: [PATCH] power: supply: ds2760: disable work before destroying its wq
+Date: Sat, 12 Dec 2026 17:28:26 +0800
+Message-Id: <20261212092826.2752938-1-haojiang@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -109,17 +56,89 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26995185103a1kunm8f25714c1110b3
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZS0xNVkMeGUgaQ0hIHR8dSlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
+	9ITFVKS0tVSkJLS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=azN9tLAFJgls3qZqaQMeVOqcsRbwjdj/WQAKhYi9OyY5jr1vQ8dKxzGCstTeeDnniepwDcZdgnMKg1flpFT2uDqD0l16nMH2z/siDt5VGbqzcfS2jZVJtK9hlVA2gvJCLYcbA41CihX9M4ofHZbBRd1jP5IaEV3/NJiK6So1Wzs=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=VoTh18URVLcjeG6ggO1hnMLmjc20G+l8k2Ir0Ljs+Jo=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Konrad,
+w1_ds2760_remove_slave() cancels di->monitor_work and destroys
+di->monitor_wqueue (drivers/power/supply/ds2760_battery.c:727-728) while the
+power supply registered by devm_power_supply_register() (ds2760_battery.c:695)
+is still registered.  It is unregistered later from devres_release_all(),
+after device_unregister(&sl->dev) (drivers/w1/w1.c:807-808).  Until
+power_supply_unregister() sets psy->removing (power_supply_core.c:1959),
+power_supply_external_power_changed() can still call
+ds2760_battery_external_power_changed(), which runs
+mod_delayed_work(di->monitor_wqueue, &di->monitor_work, HZ/10)
+(ds2760_battery.c:487).  destroy_workqueue() frees the workqueue through RCU,
+so the delayed timer armed inside that window fires on a freed workqueue and
+__queue_work() dereferences it.  The callback has to arrive between
+destroy_workqueue() and psy->removing = true, so the window is short.
 
-On 2026-12-11 17:00, Konrad Dybcio wrote:
-> You might want to add the remaining ones (you can ask an LLM to
-> translate trinket-pm.dtsi into arm states) in a follow-up
->
-> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+The KASAN report below was captured on 7.4-rc6 (292ac9b693fa) with the
+unmodified ds2760_battery module, and the same report reproduces on current
+mainline (07aa4b02beee).
 
-Thanks for reviewing both patches! I'll follow up with the remaining
-idle states from trinket-pm.dtsi once I test them on the Mi A3.
+Replace cancel_delayed_work_sync() with disable_delayed_work_sync() before
+destroy_workqueue().  disable_delayed_work_sync() disables, cancels and
+drains the work item: once the disable count is set, later mod_delayed_work()
+calls from ds2760_battery_external_power_changed() are dropped by the
+workqueue core, including one that races with the removal.  The monitor work
+is only queued from that callback, from the tail of ds2760_battery_work() and
+from the PM notifier, which is unregistered just above, so no path can queue
+it after the disable.  destroy_workqueue() stays where it is and cannot be
+reached by a work item any more.  disable_delayed_work_sync() is already
+declared in include/linux/workqueue.h and exported by kernel/workqueue.c, so
+the change is self-contained.
 
-Thanks,
-Majid
+Fixes: fe0e3153acfe ("[BATTERY] 1-Wire ds2760 chip battery driver")
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+---
+Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) and on current mainline
+(07aa4b02beee) with CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y and
+kasan_multi_shot=1.  A stub w1 master registers a ds2760 slave, and a helper
+calls power_supply_external_power_changed() for it while the slave is being
+removed; a sleeping release action on the slave device's devres list keeps
+the teardown window open.  Without this patch the report below appears in
+3/3 runs on 7.4-rc6 and in 1/1 run on mainline.  With this patch it does not
+appear, and the helper is seen entering the window before it closes.
+A reproducer is available privately on request.
+
+[    8.268846] workqueue: cannot queue ds2760_battery_work [ds2760_battery] on wq ds2760-battery.0
+[   10.706725] BUG: KASAN: slab-use-after-free in __queue_work+0x91/0xaa0
+[   10.706748] Read of size 4 at addr ffff88800be8f1c0 by task swapper/1/0
+[   10.706973]  __queue_work+0x91/0xaa0
+[   10.707071]  ? __pfx_delayed_work_timer_fn+0x10/0x10
+[   10.707085]  call_timer_fn+0x120/0x3a0
+[   10.707179]  __run_timers+0x30f/0x560
+[   10.707981] Allocated by task 73:
+[   10.708036]  __alloc_workqueue+0x78/0xb40
+[   10.708061]  w1_ds2760_add_slave+0x43d/0x5c0 [ds2760_battery]
+[   10.708218] Freed by task 0:
+[   10.708270]  kfree+0x31f/0x500
+[   10.708281]  rcu_core+0x3f8/0xdc0
+
+ drivers/power/supply/ds2760_battery.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/drivers/power/supply/ds2760_battery.c b/drivers/power/supply/ds2760_battery.c
+--- a/drivers/power/supply/ds2760_battery.c
++++ b/drivers/power/supply/ds2760_battery.c
+@@ -724,7 +724,7 @@
+ 	struct ds2760_device_info *di = sl->family_data;
+ 
+ 	unregister_pm_notifier(&di->pm_notifier);
+-	cancel_delayed_work_sync(&di->monitor_work);
++	disable_delayed_work_sync(&di->monitor_work);
+ 	destroy_workqueue(di->monitor_wqueue);
+ }
+ 
+
+-- 
+2.43.0
