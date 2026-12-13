@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797161688;
-	b=R48vtA5XtnpIGGRFRVG2QlRS28H5W/n4eMrysMi/HbzS7vWsiRPJohamEqDH8jvoDNEn
-	 GxXa5gKnTtEz80zLeRilPHB+72boo6iHWQWc4pRYrFXeeCH7CyZ63dl6FSHNgP96SahiH
-	 TGZrp+4ViZeBVepiOfam6rrDH1Vethj3JLvcuLQGzVRfiQqbptLi4/ICbYl6HXofohR82
-	 Qcq+6ftMLV9kIR0Q9/IMrpDoDMvcZKvAXGdS9TYBNjsomt7y81AqE7WUCaXellWHkfyiP
-	 xhlZgYsSIPGjgU+sBueRL9RfSUJ6RpR9ej60V2wBur5sRIXPWZEIVqnInLq+brjlRiw==
+	t=1797161689;
+	b=p1Jlb9gZK/yA3j2BTwG67QeqElAIUQqCvcgNKpS/Z6Gf4vKrW4Mmsr4jdMws+1BjgzSw
+	 lsSfon0FwfFgZb6QPoBP22Vfs7iV9MrUWC8anct7RXQgnuyshKjo0aF8pf3ys6uqY/ar/
+	 XUpr+GPGKV4AyyyN4WsRCGSUsd+DpqYVm7Fchx0Ov33lpCvzSp14hoVXDBFzLfpn2qG4O
+	 xgMg5BTBb6ObmUaIHrvIIiDvPMIAJv8DkxNQD9WKMjbqroZiv2nDJO4Yy8437h4/fMdDk
+	 4qAyvT0UIHgZDbdfPYRztCvfhSvLZ+n0Ed1XVO4sWlPc2ZRYC3U3EWnicw32H0DrGWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797161688;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797161689;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Dpcsx0/pRUxfiq+NA8FFY7HAVD6BffUCACwxjDOfF0E=;
-	b=g7y7HmIznS+PsppOyuLVgPqRk7gnEcM2iIFyR03/upp2jCyQR4sAG9LrCODAatn5Ateh
-	 xl/TMU3Ha044KTEUjVt+NZn+HceC5K50u9lCWZMsY+D3QfBFyjVt+x8kmGuMa0xaKc5VW
-	 /QM4Gim0tlWs8wLWoTLmQwZ1Ahus41eauAbwfmqUyQhaw0JeA9nmjIEz4YyuuWxNL7IoZ
-	 wA+eAE9p1NG9moZO3lJC/3J0UG0n2WadhZjfbovpgP1XJlPdErs9vxrWW2zBRBDxSOIic
-	 hHRImoGupLpDnw3NPLd85tYFTfoRyzTlYZNx0wiRUSsyGyrAT7uHGFhz/Y3Pdxi2Q1g==
+	bh=88FMjcmDxP/hmDOQUgIio0iqerjrJdQEYQp4WdIxM7Q=;
+	b=3107Q/BA5wJnF6j/mvuvW5lT5hhoySCdY+uo1AchIUEvTTx0qCtqMvyS5tWtR6jjhpk7
+	 CROwHMXmG/RaLlk//Zkt7THq3pW6G4NKMIQwjTgevUQMWn5gtRTuOsgSY3nTA0SyCz2Tk
+	 TIty+lXy9yxlYP/mFSHtj+auRc7X7+MU67XfQ7pNHs8vHvNq2PN89sGY9d2PpSghyVjcF
+	 8No/FFf5Z2VYz0VnSY9HRqgh7i2iu/FORfD+fwCQtEtS8a3XQGrBqOXFanbQAjGRD5344
+	 hH9z3RV7S7nWomCIjsfzofcA8fjcs9jbbosqpIqD1UZ9AURXX4wdIr3wcWqwi96/raA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xbwyAtdQ;
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=so8nG5mP;
+	arc=none smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 235AC60A380C
-	for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 11:34:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 235AC60A380C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A254060A261F
+	for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 11:34:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A254060A261F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xbwyAtdQ
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c50aaad19fbso228082066b.0
-        for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 03:34:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=so8nG5mP
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b4bd3d98bfso2795444a12.1
+        for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 03:34:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797161685; x=1797766485; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797161687; x=1797766487; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Dpcsx0/pRUxfiq+NA8FFY7HAVD6BffUCACwxjDOfF0E=;
-        b=xbwyAtdQN6dHnycWgTgVyTCQ/gnMlkoA5+TE3MniFMIy5Lax31jhJGusmZeU1ktpci
-         eZJEI8AiEUwW6B724enpVbjOxShymN4FA8xAcVoFc6+2GIOeGca7rK7ECnSSVv7DXrt3
-         4IrAA2JTpIriL7Hucqs1VkjCerkAxtzAQegnJpX2Taxv24HgDyh1SAhGPNRhzCXALpsk
-         kNM6ACB1m+6o8XrH/drzoJU3bLOF5mqv1E2snKBH4HWwLrSACJEk9NF2rgF/D3r7YV5N
-         nCUoo8IkP3Cw54pkurImRmrN5wtaV5lqjiWqbOrpvhGQ7MGKd1HBf6iy5s4hePmB34hO
-         0ZBg==
+        bh=88FMjcmDxP/hmDOQUgIio0iqerjrJdQEYQp4WdIxM7Q=;
+        b=so8nG5mPJU5E1bTelM4L1OQslSuo8S0Z1CDSzlblfHf8qx+v7iEJyLLBwEKAQ/QO2Z
+         8vDPNyKaa0ogPJ/T/QhBFPevDqs9xTC1uPpRD547OX78vvdAz3ZKiu9D1v2qdE2YRfQE
+         j7ib+im+q2DDtzgyPmnD1w3u9k9Te7UVQngERtJHzKNFlom18mRohMKnAq5k6CzMmPUg
+         5nfhulSI3jbbuNjn6oGgktP15vgX7uXyiAMGwCsYr8COgM+Su6eKqP/erElOrF/0j8qq
+         TvFI6Scj7KLW3wb3TPGmLF0dB0Aaslcff5wxFp7uGaYZCXrXjrvfF1N4Gp1apw1iHXHl
+         wQNQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797161685; x=1797766485;
+        d=1e100.net; s=20260707; t=1797161687; x=1797766487;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Dpcsx0/pRUxfiq+NA8FFY7HAVD6BffUCACwxjDOfF0E=;
-        b=Yc3xiTy8CwSd0PPbV1sIIU8gq/Ip6BgAkbZepbdCz0D0rBZdXL8jCB/12FIi1EQWip
-         LGiEhVgpEhz9MxW9x8LrZ8INzBoVfBx6Bx1Scbyno/BPmFI9QW4zaGPH3IzDDuze0840
-         zU2ieedPkxMJ1eLMSr60GbjIuUWVnxPo8t7jhTU68W3wFmbGByGXx1a0w6pIakXuxBsr
-         sMHOHMyMuOvBnxKOzW5CVH1mkDKQIaC7IpB5AfqCm+nACKcfXjsdWeu4u/RcmBkJJPj8
-         Kiv+HesvN+YrgY57/UpQHkCoKZ6BzjsLt75BfFIWpAH2E0nOMPWIlf9xXo3WMZ0QqnI5
-         f6Wg==
-X-Forwarded-Encrypted: i=1; AL+hErGkI5nbxeRJ9nhtEHli1hcs+CsVTNGq0HHxokIXgxasNoM4RZrraZsE72bvfgg9ubj0ZYRwewx5aA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/6m6X5LUMm1Fm1hBAgyOT/JkHOEzV35JdPJc9T5vOvKHqNxA+6
-	kMNxwMNwwuCX1mNZXfedyBNA8cDqKSB8gnPEv62OXfVY6mZUcIk+9ri7
-X-Gm-Gg: AZFdTZdvfKMK9LdK95E70wcQ4mxKza4Aeyd4JjkdGZrkiT7j0/5CI2bRG1gfp7BmvxU
-	s5nZzZvuXN83so+IWd66aZmRmuSkq9cqQK5/+IIXjPV4ko/6EJtKRttNzNIG0KL7OthA1vbes4X
-	b9zM1sbr8JmkIU59i49attspXtxPXK8JCzO1lu4Q3UKiNtiu7dOgKaAVVjg4CxRrvk0j7vHdU+w
-	NWMexziwLxF4Toe/m+QMYznZ/LUNvK100NYuWY3Okev8aV8nPo/q0Fo7Oh0kdm98ma8/BSrxqLP
-	nETwGcXsKmvVcT4K5K6zBGPiBAM9T6zRg/sh7nMnCsej7Z2bBCdzVpApJFtp3mWcS7hQ1QliVUc
-	E7dE/yLOd0mhXy5xOI+rJnZgyy6tJQHW2QZiQKO02EOeDMS4imWyFths1aIvH7MEVYt9Zy7Q7bf
-	k8DmnpF32vFPmHPB912fyVzX/XKdzZYjBYY8lxhnzigU0bX0SSYQA0VpsjFO4+bCkaJIYcRTWkF
-	t/D722yC1s6y2Q8VfJvOh8seyYJT/GifTPjv+rG6efsdt8Yne8fysEHKJpM6lYw3KQmHKtADoCA
-	ogXGJFhVPzOMoxt0dWgP0uFVfw==
-X-Received: by 2002:a17:907:6611:b0:c55:8a32:26ec with SMTP id a640c23a62f3a-c55eddf01e2mr229430766b.49.1797161685290;
-        Sun, 13 Dec 2026 03:34:45 -0800 (PST)
+        bh=88FMjcmDxP/hmDOQUgIio0iqerjrJdQEYQp4WdIxM7Q=;
+        b=iGdm1GtW//on9J5R36OhDU23maL2OV/5Kzm8EAJEkQq6J7+InnXJGgnuROP82ZmuSe
+         7y0CEVeEN9hFi5836lYKxrE4zzP/77/VfITHKapxNkMgm4ENLN0q+Ki9lJun3wL9anoL
+         Jfa042XMy7iwyt8z5ZYh9rf+CbljxpCxdhFbGXju09/ReRU795MNeNegAAvt+daw29bD
+         GavfDSX9SU3S4l+1A3WYhI93v4PU7bvclKTBTHvhu9Bolk1y08nnxxPpHvECL/8TZ5R8
+         y63y2QWBiwkqVJU7004tyhY9/B5I3P59DztsePWjIJZHIGTOhhVB1+BNT0AvJz50szTd
+         vAuw==
+X-Forwarded-Encrypted: i=1; AL+hErGDMDtqtQwiv2WC0k+oZ8qNIQ6R/UX+wxsH1/clzXS+lPy6TIJ7EdQSL9ugajMSWE+3vobpWmgHig==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH8DcEhf4/BxuMW+dUAwRepuVXzenFKg0q5gf3hlkn/4CGXHTm6
+	EB3n7fsI3kn1QEqun7KWxwkevcmGM8AIAJYeS1ELHIeAdRi32cCu2Xjv
+X-Gm-Gg: AZFdTZeVMr8fAlt1rW2MS6dlqwNvSMSYigjZykhDZ8vj5r8rpd+8t2tA/ynx30ml+yb
+	5Z34YpYK806YRsI6o2ACtbisOCcrSgFqDVLfvtfkHitm9jgOEdeh5B7wqYs0ACPXMR+TyVPnNGL
+	vBu0YnxOq4PRUvGb4XKowVCHh2iGDo/jrciGXM6E8YNMTEIMHuyeDxV+Aqf4NMxLyRKkzLkN2+9
+	DbURWiW+DhnKl+9HjwNOGXkXoql0UQzdKbm4qD/Y4IAEvehYysDLe4ftI/A2Ol01xSP3j5N037g
+	qCbQzz/Q3RsytioYSI8q6Ui87uexE9+riFgI6PI7B4W/XLCp4+jMwHa+g6w5VNTFsH3eIaGfBtk
+	1Cn19wVNyQlbHd8FTl8G6jgjcr5A5ROllvl+yRyhmTK/JLNZXC7eWVVTeQR4XIv+WaXRJpPf/rA
+	nP3mQ8ciI88A2pviDVfUG3leoLFx5GRJZ3Xpk/wmHYGDBZTb5UNqlqvo1vkeZfqG8bVvfHfsxcv
+	fVUFgVvIWzWmAwU6GrHzdU+7SXTAt/BJNbUXeCKzqiOp7RFPqo/GViG5hlwegPuTAop/8l6dq1m
+	ASIQIXuor61mm5P8J4v9YwaqRXXPsgICVAT25PwZB0bducwJ
+X-Received: by 2002:a05:6402:2742:b0:6bc:a8dc:54d9 with SMTP id 4fb4d7f45d1cf-6c3c5ddd163mr1501670a12.22.1797161686859;
+        Sun, 13 Dec 2026 03:34:46 -0800 (PST)
 Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017b68c3sm57971166b.55.2026.12.13.03.34.44
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40e0fa309sm1031576a12.31.2026.12.13.03.34.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 03:34:44 -0800 (PST)
+        Sun, 13 Dec 2026 03:34:46 -0800 (PST)
 From: Wadim Mueller <wafgo01@gmail.com>
 To: linux-wireless@vger.kernel.org,
 	Arend van Spriel <arend.vanspriel@broadcom.com>,
@@ -99,9 +99,9 @@ Cc: Ulf Hansson <ulfh@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Wadim Mueller <wafgo01@gmail.com>
-Subject: [RFC PATCH 16/25] wifi: brcmax: add headers for the BCM47622 802.11ax driver
-Date: Sun, 13 Dec 2026 12:33:51 +0100
-Message-ID: <20261213113411.2139181-17-wafgo01@gmail.com>
+Subject: [RFC PATCH 17/25] wifi: brcmax: add core, firmware and microcode loading
+Date: Sun, 13 Dec 2026 12:33:52 +0100
+Message-ID: <20261213113411.2139181-18-wafgo01@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213113411.2139181-1-wafgo01@gmail.com>
 References: <20261213113411.2139181-1-wafgo01@gmail.com>
@@ -116,760 +116,823 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-brcmax is a new SoftMAC driver for the two d11 cores (rev 130) inside
-the Broadcom BCM47622 family SoCs, for example BCM6755. Slice 0 is the
-2.4 GHz core, slice 1 the 5 GHz core. Both have an ACPHY rev 51 with a
-20704 radio and sit on an embedded bcma bus.
+Add the bcma driver, the firmware file parser, the microcode and SMC
+download and the PHY op lists from the firmware file.
 
-This patch adds the shared structures and the register definitions.
-The driver is split by file to make the review easier, it builds with
-the last patch of the series.
+The firmware file brcm/bcm47622-d11.bin holds the microcode, the
+initvals and the PHY and radio init data of the vendor driver. It has
+a small header and typed sections, see ucode.c.
 
 Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
 ---
- .../broadcom/brcm80211/brcmax/brcmax.h        | 441 ++++++++++++++++++
- .../wireless/broadcom/brcm80211/brcmax/regs.h | 222 +++++++++
- .../broadcom/brcm80211/brcmax/rxhdr.h         |  54 +++
- 3 files changed, 717 insertions(+)
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/brcmax.h
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/regs.h
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/rxhdr.h
+ .../wireless/broadcom/brcm80211/brcmax/core.c | 233 +++++++++++++
+ .../wireless/broadcom/brcm80211/brcmax/seq.c  | 313 ++++++++++++++++++
+ .../wireless/broadcom/brcm80211/brcmax/shm.c  |  24 ++
+ .../broadcom/brcm80211/brcmax/ucode.c         | 204 ++++++++++++
+ 4 files changed, 774 insertions(+)
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/core.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/seq.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/shm.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/ucode.c
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmax/brcmax.h b/drivers/net/wireless/broadcom/brcm80211/brcmax/brcmax.h
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmax/core.c b/drivers/net/wireless/broadcom/brcm80211/brcmax/core.c
 new file mode 100644
-index 000000000000..66513ea77a86
+index 000000000000..9657718b9c80
 --- /dev/null
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmax/brcmax.h
-@@ -0,0 +1,441 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+#ifndef BRCMAX_H
-+#define BRCMAX_H
-+
-+#include <linux/bcma/bcma.h>
-+#include <linux/bitfield.h>
-+#include <linux/completion.h>
-+#include <linux/firmware.h>
-+#include <linux/workqueue.h>
-+#include <linux/mutex.h>
-+#include <linux/netdevice.h>
-+#include <linux/spinlock.h>
-+#include <net/mac80211.h>
-+
-+#define BRCMAX_FW_NAME "brcm/bcm47622-d11.bin"
-+
-+#define BRCMAX_SLICE0_ADDR	0x85001000
-+#define BRCMAX_SLICE1_ADDR	0x86001000
-+
-+struct brcmax_fw_sect {
-+	const u8 *data;
-+	size_t len;
-+};
-+
-+enum brcmax_fw_type {
-+	BRCMAX_FW_UCODE = 1,
-+	BRCMAX_FW_UCODEX,
-+	BRCMAX_FW_INITVALS,
-+	BRCMAX_FW_INITVALSX,
-+	BRCMAX_FW_BSINITVALS,
-+	BRCMAX_FW_BSINITVALSX,
-+	BRCMAX_FW_SMC,
-+	BRCMAX_FW_SEQ_TBL,	/* static PHY tables from wl.ko */
-+	BRCMAX_FW_SEQ_S0,	/* PHY state of slice 0 (channel 6/20) */
-+	BRCMAX_FW_SEQ_S1,	/* PHY state of slice 1 (channel 36/20) */
-+	BRCMAX_FW_SEQ_PWRON,	/* radio power-on defaults */
-+	BRCMAX_FW_SEQ_RX_S0,	/* RX init lists, slice 0 */
-+	BRCMAX_FW_SEQ_RX_S1,	/* RX init lists, slice 1 */
-+	BRCMAX_FW_SEQ_IQ_S0,	/* RX IQ cal loopback setup, slice 0 */
-+	BRCMAX_FW_SEQ_IQ_S1,	/* RX IQ cal loopback setup, slice 1 */
-+	/* optional: slice 1 at 80 MHz */
-+	BRCMAX_FW_SEQ_S1_80,	/* PHY state of slice 1 (channel 42/80) */
-+	/* optional: radio tune tables, without them the channel is fixed */
-+	BRCMAX_FW_CHAN_S0,	/* 16 byte entries, slice 0 */
-+	BRCMAX_FW_CHAN_S1,	/* 16 byte entries, slice 1 */
-+	/* optional: board PA parameters, without them the TX gain is fixed */
-+	BRCMAX_FW_PAPARAMS,
-+	BRCMAX_FW_NUM,
-+};
-+
-+#define BRCMAX_NCORES	2		/* RX/TX cores per slice */
-+#define BRCMAX_MAX_CHANS	32
-+
-+/* chanspecs: channel, bandwidth, band */
-+#define BRCMAX_CS_2G_6		0x1006
-+#define BRCMAX_CS_5G_36		0xd024
-+#define BRCMAX_CS_5G_42_80	0xe02a	/* control channel 36 */
-+#define CS_CHAN			GENMASK(7, 0)	/* center channel */
-+#define CS_SB			GENMASK(10, 8)	/* control 20 MHz part */
-+#define CS_BW			GENMASK(13, 11)	/* BRCMAX_BW_* + 2 */
-+#define CS_BAND_5G		0xc000
-+
-+/* bandwidth codes of the hardware (rate block PhyCtl1, cflags) */
-+#define BRCMAX_BW_20	0
-+#define BRCMAX_BW_40	1
-+#define BRCMAX_BW_80	2
-+
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmax/core.c
+@@ -0,0 +1,233 @@
++// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * TX PhyCtl1: bw code and the position of the primary 20 MHz channel
-+ * inside a frame of that bw
++ * Broadcom 802.11ax SoftMAC driver for the embedded d11 core of BCM47622.
 + */
-+#define PC1_SB			GENMASK(4, 2)
 +
-+static inline u8 brcmax_phyctl1(u16 cs, u8 bw)
++#include <linux/bitops.h>
++#include <linux/interrupt.h>
++#include <linux/module.h>
++#include <linux/slab.h>
++
++#include "brcmax.h"
++#include "regs.h"
++
++/* handled in NAPI, masked while it runs */
++#define BRCMAX_MI_NAPI	(MI_DMAINT | MI_TFS)
++
++u32 brcmax_r32(struct brcmax *bx, u16 off)
 +{
-+	return bw | FIELD_PREP(PC1_SB, FIELD_GET(CS_SB, cs) >> bw);
++	return bcma_read32(bx->core, off);
 +}
 +
-+struct brcmax_rssi {
-+	s8 avg[BRCMAX_NCORES];
-+	s8 max[BRCMAX_NCORES];
-+	u32 rxstrt, rxbeaconobss;	/* guessed MACSTAT, increase */
++void brcmax_w32(struct brcmax *bx, u16 off, u32 val)
++{
++	bcma_write32(bx->core, off, val);
++}
++
++u16 brcmax_r16(struct brcmax *bx, u16 off)
++{
++	return bcma_read16(bx->core, off);
++}
++
++void brcmax_w16(struct brcmax *bx, u16 off, u16 val)
++{
++	bcma_write16(bx->core, off, val);
++}
++
++void brcmax_cflags(struct brcmax *bx, u32 mask, u32 val)
++{
++	u32 v = bcma_aread32(bx->core, BCMA_IOCTL);
++
++	bcma_awrite32(bx->core, BCMA_IOCTL, (v & ~mask) | (val & mask));
++}
++
++static void brcmax_rx_mask(struct brcmax *bx, bool mask)
++{
++	unsigned long flags;
++
++	spin_lock_irqsave(&bx->irq_lock, flags);
++	bx->rx_masked = mask;
++	brcmax_w32(bx, D11_MACINTMASK,
++		   mask ? bx->intmask & ~BRCMAX_MI_NAPI : bx->intmask);
++	spin_unlock_irqrestore(&bx->irq_lock, flags);
++}
++
++static irqreturn_t brcmax_isr(int irq, void *data)
++{
++	struct brcmax *bx = data;
++	unsigned long st;
++	unsigned int bit;
++
++	st = brcmax_r32(bx, D11_MACINTSTATUS) & bx->intmask;
++	if (!st)
++		return IRQ_NONE;
++	brcmax_w32(bx, D11_MACINTSTATUS, st);
++	for_each_set_bit(bit, &st, 32)
++		bx->irq_count[bit]++;
++	if (st & MI_MACSSPNDD)
++		complete(&bx->suspended);
++	if (st & MI_BG_NOISE)
++		brcmax_noise_irq(bx);
++	if (st & MI_DTIM_TBTT)
++		queue_work(system_highpri_wq, &bx->dtim_work);
++	if (st & MI_GP0) {
++		/* PSM watchdog: the ucode is dead until the next probe */
++		dev_err(&bx->core->dev, "ucode fatal error, pc %#x\n",
++			brcmax_r16(bx, D11_PSM_PC));
++		spin_lock(&bx->irq_lock);
++		bx->intmask &= ~MI_GP0;
++		brcmax_w32(bx, D11_MACINTMASK, bx->intmask);
++		spin_unlock(&bx->irq_lock);
++	}
++	if (st & MI_DMAINT) {
++		unsigned long fst = brcmax_r32(bx, D11_INTSTAT_FIFO0);
++
++		brcmax_w32(bx, D11_INTSTAT_FIFO0, fst);
++		for_each_set_bit(bit, &fst, 32)
++			bx->fifo0_count[bit]++;
++	}
++	if (st & BRCMAX_MI_NAPI) {
++		if (napi_schedule_prep(&bx->napi)) {
++			brcmax_rx_mask(bx, true);
++			__napi_schedule(&bx->napi);
++		}
++	}
++	return IRQ_HANDLED;
++}
++
++static void brcmax_irq_off(struct brcmax *bx)
++{
++	unsigned long flags;
++
++	spin_lock_irqsave(&bx->irq_lock, flags);
++	bx->intmask = 0;
++	brcmax_w32(bx, D11_MACINTMASK, 0);
++	spin_unlock_irqrestore(&bx->irq_lock, flags);
++	free_irq(bx->core->irq, bx);
++	cancel_work_sync(&bx->dtim_work);
++}
++
++static int brcmax_napi_poll(struct napi_struct *napi, int budget)
++{
++	struct brcmax *bx = container_of(napi, struct brcmax, napi);
++	int n;
++
++	brcmax_tx_status_poll(bx);
++	n = brcmax_dma_rx_poll(bx, budget);
++	if (n < budget && napi_complete_done(napi, n))
++		brcmax_rx_mask(bx, false);
++	return n;
++}
++
++static int brcmax_probe(struct bcma_device *core)
++{
++	struct brcmax *bx;
++	int ret;
++
++	if (core->id.rev != 130) {
++		dev_err(&core->dev, "d11 rev %u not supported\n", core->id.rev);
++		return -ENODEV;
++	}
++
++	bx = brcmax_mac80211_alloc(&core->dev);
++	if (!bx)
++		return -ENOMEM;
++	bx->core = core;
++	mutex_init(&bx->lock);
++	spin_lock_init(&bx->irq_lock);
++	init_completion(&bx->suspended);
++	init_completion(&bx->noise_done);
++	bcma_set_drvdata(core, bx);
++
++	bx->napi_dev = alloc_netdev_dummy(0);
++	if (!bx->napi_dev) {
++		ret = -ENOMEM;
++		goto err_free;
++	}
++	netif_napi_add(bx->napi_dev, &bx->napi, brcmax_napi_poll);
++	napi_enable(&bx->napi);
++
++	ret = brcmax_hw_up(bx);
++	if (ret)
++		goto err_napi;
++
++	ret = brcmax_sts_init(bx);
++	if (ret)
++		dev_warn(&core->dev, "no PHY RX status (%d), no signal\n", ret);
++
++	ret = request_irq(core->irq, brcmax_isr, 0, dev_name(&core->dev), bx);
++	if (ret)
++		goto err_hw;
++	bx->intmask = MI_MACSSPNDD | MI_DMAINT | MI_TFS | MI_BG_NOISE | MI_GP0 |
++		      MI_DTIM_TBTT;
++	brcmax_w32(bx, D11_MACINTMASK, bx->intmask);
++	brcmax_debugfs_init(bx);
++
++	ret = brcmax_mac80211_register(bx);
++	if (ret) {
++		dev_err(&core->dev, "mac80211 register failed: %d\n", ret);
++		goto err_irq;
++	}
++	return 0;
++
++err_irq:
++	brcmax_debugfs_exit(bx);
++	brcmax_irq_off(bx);
++err_hw:
++	napi_disable(&bx->napi);
++	brcmax_sts_exit(bx);
++	brcmax_hw_down(bx);
++	goto err_del;
++err_napi:
++	napi_disable(&bx->napi);
++err_del:
++	netif_napi_del(&bx->napi);
++	free_netdev(bx->napi_dev);
++err_free:
++	brcmax_mac80211_free(bx);
++	return ret;
++}
++
++static void brcmax_remove(struct bcma_device *core)
++{
++	struct brcmax *bx = bcma_get_drvdata(core);
++
++	brcmax_mac80211_unregister(bx);
++	brcmax_debugfs_exit(bx);
++	brcmax_irq_off(bx);
++	napi_disable(&bx->napi);
++	brcmax_sts_exit(bx);
++	brcmax_hw_down(bx);
++	netif_napi_del(&bx->napi);
++	free_netdev(bx->napi_dev);
++	brcmax_mac80211_free(bx);
++}
++
++static const struct bcma_device_id brcmax_tbl[] = {
++	BCMA_CORE(BCMA_MANUF_BCM, BCMA_CORE_80211, 130, BCMA_ANY_CLASS),
++	{},
++};
++MODULE_DEVICE_TABLE(bcma, brcmax_tbl);
++
++static struct bcma_driver brcmax_driver = {
++	.name = KBUILD_MODNAME,
++	.id_table = brcmax_tbl,
++	.probe = brcmax_probe,
++	.remove = brcmax_remove,
 +};
 +
-+struct brcmax_iq_est {
-+	s32 iq;				/* sum of I * Q */
-+	u32 ii;				/* sum of I * I */
-+	u32 qq;				/* sum of Q * Q */
++static int __init brcmax_init(void)
++{
++	return bcma_driver_register(&brcmax_driver);
++}
++module_init(brcmax_init);
++
++static void __exit brcmax_exit(void)
++{
++	bcma_driver_unregister(&brcmax_driver);
++	brcmax_debugfs_cleanup();
++}
++module_exit(brcmax_exit);
++
++MODULE_DESCRIPTION("Broadcom 802.11ax SoftMAC driver for BCM47622");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmax/seq.c b/drivers/net/wireless/broadcom/brcm80211/brcmax/seq.c
+new file mode 100644
+index 000000000000..4490f662f707
+--- /dev/null
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmax/seq.c
+@@ -0,0 +1,313 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Interpreter for PHY/radio op lists. One op is 16 bytes, little endian:
++ * u8 op, u8 width, u16 a, u16 b, u16 reserved (0), u64 val.
++ *
++ * A mark op splits a list into parts: the driver does a native step
++ * (cal start, pulse, poll) at each mark and runs the parts one by one.
++ */
++
++#include <linux/delay.h>
++#include <linux/unaligned.h>
++
++#include "brcmax.h"
++#include "regs.h"
++
++enum brcmax_op {
++	BRCMAX_OP_PHY_WRITE = 1,
++	BRCMAX_OP_PHY_MOD,
++	BRCMAX_OP_RADIO_WRITE,
++	BRCMAX_OP_RADIO_MOD,
++	BRCMAX_OP_TBL_WRITE,
++	BRCMAX_OP_DELAY,
++	BRCMAX_OP_MARK,
 +};
 +
-+#define BRCMAX_NRXD	256		/* RX ring size, power of 2 */
-+#define BRCMAX_RXBUFSZ	2048
++#define BRCMAX_OP_DELAY_MAX	10000
++#define BRCMAX_SEQ_DELAY_MAX	100000		/* per list, in us */
++#define BRCMAX_TBL_HANG		0x2e
 +
-+struct brcmax_dma64dd {
-+	__le32 ctrl1;
-+	__le32 ctrl2;
-+	__le32 addrlo;
-+	__le32 addrhi;
++struct brcmax_seq_op {
++	u8 op;
++	u8 width;
++	u16 a;
++	u16 b;
++	u64 val;
 +};
 +
-+struct brcmax_dma_rx {
-+	struct brcmax_dma64dd *ring;	/* dma_alloc_coherent */
-+	dma_addr_t ring_pa;
-+	void *buf[BRCMAX_NRXD];		/* kzalloc, dma_map_single */
-+	dma_addr_t buf_pa[BRCMAX_NRXD];
-+	unsigned int rxin;		/* next completed descriptor */
-+	unsigned int skip;		/* buffers left of a too long frame */
++static bool brcmax_seq_parse(const u8 *p, struct brcmax_seq_op *o)
++{
++	o->op = p[0];
++	o->width = p[1];
++	o->a = get_unaligned_le16(p + 2);
++	o->b = get_unaligned_le16(p + 4);
++	o->val = get_unaligned_le64(p + 8);
++
++	if (get_unaligned_le16(p + 6))
++		return false;
++
++	switch (o->op) {
++	case BRCMAX_OP_PHY_WRITE:
++	case BRCMAX_OP_RADIO_WRITE:
++		return o->width == 16 && !o->b && o->val <= U16_MAX;
++	case BRCMAX_OP_PHY_MOD:
++	case BRCMAX_OP_RADIO_MOD:
++		return o->width == 16 && o->val <= U16_MAX;
++	case BRCMAX_OP_TBL_WRITE:
++		return brcmax_tbl_width_ok(o->width) &&
++		       !(o->val >> (o->width - 1) >> 1);
++	case BRCMAX_OP_DELAY:
++		return !o->width && !o->a && !o->b &&
++		       o->val <= BRCMAX_OP_DELAY_MAX;
++	case BRCMAX_OP_MARK:
++		return !o->width && !o->a && !o->b && !o->val;
++	default:
++		return false;
++	}
++}
++
++/*
++ * Safety net for op lists: no access to registers that hang the bus
++ * (bits 0) and no bits that start a sequence or a cal.
++ */
++static const struct {
++	u8 op;
++	u16 addr;
++	u16 bits;
++} brcmax_seq_deny[] = {
++	{ BRCMAX_OP_PHY_WRITE, 0x400f, 0 },
++	{ BRCMAX_OP_PHY_WRITE, 0x1202, 0 },
++	{ BRCMAX_OP_PHY_WRITE, 0x4011, 0 },
++	{ BRCMAX_OP_PHY_WRITE, 0x5202, 0 },
++	/* RFSeq, TX-IQ/LO cal, RX-IQ estimate, PAPD cal, sample play */
++	{ BRCMAX_OP_PHY_WRITE, 0x0402, 0xffff },
++	{ BRCMAX_OP_PHY_WRITE, 0x0380, 0xffff },
++	{ BRCMAX_OP_PHY_WRITE, 0x0270, BIT(0) },
++	{ BRCMAX_OP_PHY_WRITE, 0x0124, 0xffff },
++	{ BRCMAX_OP_PHY_WRITE, 0x0460, BIT(1) | BIT(0) },
++	/* SMC reset and run, only in brcmax_smc_download() */
++	{ BRCMAX_OP_PHY_WRITE, ACPHY_SMC_CTL0, BIT(15) },
++	{ BRCMAX_OP_PHY_WRITE, ACPHY_SMC_CTL1, BIT(1) | BIT(0) },
++	{ BRCMAX_OP_PHY_WRITE, ACPHY_SMC_CTL2, BIT(1) },
++	/* AFE cal (both cores), VCO-Cal, R-Cal and RC-Cal start */
++	{ BRCMAX_OP_RADIO_WRITE, 0x0a2, BIT(3) | BIT(2) },
++	{ BRCMAX_OP_RADIO_WRITE, 0x2a2, BIT(3) | BIT(2) },
++	{ BRCMAX_OP_RADIO_WRITE, 0x82a, BIT(0) },
++	{ BRCMAX_OP_RADIO_WRITE, 0x87c, BIT(0) },
++	{ BRCMAX_OP_RADIO_WRITE, 0x2ee, BIT(0) },
++	{ BRCMAX_OP_RADIO_WRITE, 0x2f0, BIT(0) },
++	/* DC cal start, idacc and dcoe pulses (core 0 and 1) */
++	{ BRCMAX_OP_PHY_WRITE, 0x0164, BIT(15) },
++	{ BRCMAX_OP_PHY_WRITE, 0x0754, BIT(0) },
++	{ BRCMAX_OP_PHY_WRITE, 0x0954, BIT(0) },
++	{ BRCMAX_OP_PHY_WRITE, 0x07cd, BIT(15) },
++	{ BRCMAX_OP_PHY_WRITE, 0x09cd, BIT(15) },
 +};
 +
-+#define BRCMAX_NTXD	256		/* TX ring size, power of 2 */
-+#define BRCMAX_NFIFO	4		/* AC fifos: BK, BE, VI, VO */
-+#define BRCMAX_FIFO_BCMC 4		/* multicast after the DTIM beacon */
-+#define BRCMAX_NTXFIFO	5
-+#define BRCMAX_FID_NONE	0xffff
-+#define BRCMAX_TX_QUEUE(fifo)	(32 + (fifo))	/* DMA queue of a fifo */
-+#define BRCMAX_TXHDR	36		/* TOE prefix + TX header */
++static bool brcmax_seq_denied(const struct brcmax_seq_op *o)
++{
++	u16 bits = o->val;
++	unsigned int i;
++	u8 op;
 +
-+struct brcmax_tx_ring {
-+	struct brcmax_dma64dd *ring;	/* dma_alloc_coherent */
-+	dma_addr_t ring_pa;
-+};
++	switch (o->op) {
++	case BRCMAX_OP_PHY_MOD:
++		bits &= o->b;
++		op = BRCMAX_OP_PHY_WRITE;
++		break;
++	case BRCMAX_OP_RADIO_MOD:
++		bits &= o->b;
++		op = BRCMAX_OP_RADIO_WRITE;
++		break;
++	case BRCMAX_OP_PHY_WRITE:
++	case BRCMAX_OP_RADIO_WRITE:
++		op = o->op;
++		break;
++	case BRCMAX_OP_TBL_WRITE:
++		return o->a == BRCMAX_TBL_HANG;
++	default:
++		return false;
++	}
++	for (i = 0; i < ARRAY_SIZE(brcmax_seq_deny); i++)
++		if (brcmax_seq_deny[i].op == op &&
++		    brcmax_seq_deny[i].addr == o->a &&
++		    (!brcmax_seq_deny[i].bits || bits & brcmax_seq_deny[i].bits))
++			return true;
++	return false;
++}
 +
-+struct brcmax_txq {
-+	struct brcmax_tx_ring data, aqm;
-+	struct sk_buff *skb[BRCMAX_NTXD];
-+	dma_addr_t skb_pa[BRCMAX_NTXD];
-+	unsigned int txin;		/* oldest frame without status */
-+	unsigned int txout;		/* next free entry */
-+	unsigned int sfbl;		/* tries per rate block */
-+	/* A-MPDU: the ucode joins frames with the same epoch bit */
-+	bool epoch, last_ampdu;
-+	u16 last_key, last_seq;
-+	u64 frames;
-+};
++static void brcmax_seq_exec(struct brcmax *bx, const struct brcmax_seq_op *o)
++{
++	switch (o->op) {
++	case BRCMAX_OP_PHY_WRITE:
++		brcmax_phy_write(bx, o->a, o->val);
++		break;
++	case BRCMAX_OP_PHY_MOD:
++		brcmax_phy_mod(bx, o->a, o->b, o->val);
++		break;
++	case BRCMAX_OP_RADIO_WRITE:
++		brcmax_radio_write(bx, o->a, o->val);
++		break;
++	case BRCMAX_OP_RADIO_MOD:
++		brcmax_radio_mod(bx, o->a, o->b, o->val);
++		break;
++	case BRCMAX_OP_TBL_WRITE:
++		brcmax_tbl_write(bx, o->a, o->b, o->width, o->val);
++		break;
++	case BRCMAX_OP_DELAY:
++		fsleep(o->val);
++		break;
++	}
++}
 +
-+struct brcmax_tx {
-+	spinlock_t lock;		/* rings, D11_INDQSEL */
-+	void __iomem *rlm;		/* rate/link memory */
-+	struct bcma_device *m2m;	/* BME copies to the rate memory */
-+	u8 *bme_buf;
-+	dma_addr_t bme_pa;
-+	struct brcmax_txq q[BRCMAX_NTXFIFO];
-+	u16 bcmc_fid;			/* last frame on the BCMC fifo */
-+	u16 link63_key;			/* group key word of link 63 */
-+	u8 rate63_cnt;			/* change counter of rate 63 */
-+	u64 decrypted, decrypt_err;
-+	u64 frames, acked, suppressed, bad_status, noack;
-+	u32 supr[16];			/* per suppress reason */
-+	u32 tries[8];			/* unicast, by tx count */
-+	u64 ampdu_status, ampdu_mpdus, ampdu_acked;
-+	u32 last_status[4];
-+};
++/* value of the register an op writes, for brcmax_seq_run_save() */
++static u16 brcmax_seq_read(struct brcmax *bx, const struct brcmax_seq_op *o)
++{
++	if (o->op == BRCMAX_OP_PHY_WRITE || o->op == BRCMAX_OP_PHY_MOD)
++		return brcmax_phy_read(bx, o->a);
++	return brcmax_radio_read(bx, o->a);
++}
 +
-+/* rate memory: entry idx at idx * 256, 4 byte header + 32 byte blocks */
-+#define BRCMAX_RATE_MEM		0x0
-+#define BRCMAX_RATE_LEN		256
-+#define BRCMAX_RATE_BLK		32
-+#define BRCMAX_RATE_USED	168	/* header and 4 blocks + spare, as vendor */
-+#define BRCMAX_NRATES		4
-+#define BRCMAX_NSTA		32	/* index 0 unused */
-+/* normal and probe entry of station sid, below the fixed entry 63 */
-+#define BRCMAX_STA_RIDX(sid, k)	((sid) + ((k) ? 64 : 0))
-+#define BRCMAX_LINK_MEM		0x10000
-+#define BRCMAX_LINK_LEN		64
-+#define BRCMAX_RLM_IDX		63	/* entry for frames without station */
-+#define BRCMAX_AMPDU_MAX	64	/* MPDUs per A-MPDU */
++/* put back the bits an op changed */
++static void brcmax_seq_undo(struct brcmax *bx, const struct brcmax_seq_op *o,
++			    u16 val)
++{
++	u16 mask = U16_MAX;
 +
-+struct brcmax_rentry {
-+	struct ieee80211_tx_rate r[BRCMAX_NRATES];
-+	u8 n;				/* blocks in the entry */
-+	bool he;			/* VHT rates sent as HE */
-+	u8 cnt;				/* header update counter */
-+};
++	if (o->op == BRCMAX_OP_PHY_MOD || o->op == BRCMAX_OP_RADIO_MOD)
++		mask = o->b;
++	if (o->op == BRCMAX_OP_PHY_WRITE || o->op == BRCMAX_OP_PHY_MOD)
++		brcmax_phy_mod(bx, o->a, mask, val);
++	else
++		brcmax_radio_mod(bx, o->a, mask, val);
++}
 +
-+/* ieee80211_sta drv_priv */
-+struct brcmax_sta {
-+	u8 sid;				/* AMT, link and rate index */
-+	bool linked;			/* link entry valid, tx->lock */
-+	struct brcmax_rentry ent[2];	/* normal, probe */
-+	u8 ba_win[IEEE80211_NUM_TIDS];	/* TX block ack window, 0 = none */
-+	u16 key_le;			/* link entry key word, 0 = none */
-+	bool he;			/* HE station */
-+};
++static bool brcmax_seq_saveable(const struct brcmax_seq_op *o)
++{
++	switch (o->op) {
++	case BRCMAX_OP_PHY_WRITE:
++	case BRCMAX_OP_PHY_MOD:
++	case BRCMAX_OP_RADIO_WRITE:
++	case BRCMAX_OP_RADIO_MOD:
++	case BRCMAX_OP_MARK:
++		return true;
++	default:
++		return false;
++	}
++}
 +
-+#define BRCMAX_NSTS	2048		/* PHY RX status ring, as vendor */
-+#define BRCMAX_STS_LEN	160
++/*
++ * All ops are checked first, so a bad list does not run half way.
++ * part < 0 runs the whole list (marks do nothing), else only the ops
++ * after mark number part (part 0: before the first mark).
++ * With save, the list may only have PHY/radio ops and save[i] gets the
++ * register value before op i. With undo, the ops of the part are undone
++ * from undo[] in reverse order instead.
++ */
++static int __brcmax_seq_run(struct brcmax *bx, const u8 *ops, size_t len,
++			    int part, u16 *save, const u16 *undo)
++{
++	size_t i, n = len / BRCMAX_OP_LEN;
++	struct brcmax_seq_op o;
++	int marks = 0;
++	u64 delay = 0;
 +
-+struct brcmax_sts_seq {
-+	s8 rssi[BRCMAX_NCORES];
-+	bool valid;
-+	u32 stamp;			/* sts.entries when stored */
-+};
++	if (len % BRCMAX_OP_LEN) {
++		dev_err(&bx->core->dev, "seq length %zu invalid\n", len);
++		return -EINVAL;
++	}
++	for (i = 0; i < n; i++) {
++		if (!brcmax_seq_parse(ops + i * BRCMAX_OP_LEN, &o)) {
++			dev_err(&bx->core->dev, "seq op %zu invalid\n", i);
++			return -EINVAL;
++		}
++		if (brcmax_seq_denied(&o)) {
++			dev_err(&bx->core->dev, "seq op %zu: %#x not allowed\n",
++				i, o.a);
++			return -EPERM;
++		}
++		if ((save || undo) && !brcmax_seq_saveable(&o)) {
++			dev_err(&bx->core->dev, "seq op %zu: no undo\n", i);
++			return -EINVAL;
++		}
++		if (o.op == BRCMAX_OP_DELAY)
++			delay += o.val;
++		if (o.op == BRCMAX_OP_MARK)
++			marks++;
++	}
++	if (delay > BRCMAX_SEQ_DELAY_MAX) {
++		dev_err(&bx->core->dev, "seq delay %llu us too long\n", delay);
++		return -EINVAL;
++	}
++	if (part > marks) {
++		dev_err(&bx->core->dev, "seq part %d missing\n", part);
++		return -EINVAL;
++	}
++	if (undo) {
++		for (i = n; i-- > 0;) {
++			brcmax_seq_parse(ops + i * BRCMAX_OP_LEN, &o);
++			if (o.op == BRCMAX_OP_MARK)
++				marks--;
++			else if (marks == part)
++				brcmax_seq_undo(bx, &o, undo[i]);
++		}
++		return 0;
++	}
++	for (i = 0, marks = 0; i < n; i++) {
++		brcmax_seq_parse(ops + i * BRCMAX_OP_LEN, &o);
++		if (o.op == BRCMAX_OP_MARK) {
++			marks++;
++			continue;
++		}
++		if (part >= 0 && marks != part)
++			continue;
++		if (save)
++			save[i] = brcmax_seq_read(bx, &o);
++		brcmax_seq_exec(bx, &o);
++	}
++	return 0;
++}
 +
-+struct brcmax_sts {
-+	struct bcma_device *m2m;	/* NULL: no STS, no signal */
-+	void *ring;			/* dma_alloc_coherent */
-+	dma_addr_t ring_pa;
-+	unsigned int rd, last_wr;
-+	u64 entries, invalid, bad_wr, matched, unmatched;
-+	u8 last[32];			/* start of the last entry */
-+	struct brcmax_sts_seq seq[4096];	/* by 12 bit sequence */
-+};
-+
-+struct brcmax {
-+	struct bcma_device *core;
-+	struct ieee80211_hw *hw;	/* bx is hw->priv */
-+	struct ieee80211_supported_band sband;
-+	struct ieee80211_sband_iftype_data he_data;
-+	struct ieee80211_channel chan[BRCMAX_MAX_CHANS];
-+	u8 bw;				/* BRCMAX_BW_*, fixed at probe */
-+	u16 chanspec;			/* current chanspec, TxD and SHM */
-+	int txpower;			/* mac80211 limit, dBm, bx->lock */
-+	bool tpc_on;			/* hardware TX power loop, bx->lock */
-+	s16 tpc_ag;			/* antenna gain of the band, qdB */
-+	int tpc_target;			/* per chain, qdBm */
-+	s16 idle_tssi[BRCMAX_NCORES];
-+	u16 freq;			/* control channel, MHz */
-+	u8 he_color;			/* HE BSS color, PLCP and link */
-+	struct net_device *napi_dev;	/* dummy, only for NAPI */
-+	struct napi_struct napi;
-+	spinlock_t irq_lock;		/* MACINTMASK vs. NAPI */
-+	bool rx_masked;			/* MI_DMAINT off while NAPI runs */
-+	bool started;			/* mac80211 start() .. stop() */
-+	struct ieee80211_vif *vif;	/* the one AP interface */
-+	DECLARE_BITMAP(sta_map, BRCMAX_NSTA);	/* bx->lock */
-+	struct delayed_work bcn_work;	/* beacon refresh after TIM change */
-+	struct work_struct dtim_work;	/* BCMC frame ID at the DTIM TBTT */
-+	u32 dtim_cnt;
-+	bool bcn_on;			/* bx->lock */
-+	u64 bcn_sent;
-+	u64 txdrop, rxdrop_short, rxdrop_multi, rxdrop_phy;
-+	struct mutex lock;		/* indirect access, maccontrol shadow */
-+	u8 minor;
-+	u32 maccontrol;			/* shadow of D11_MACCONTROL */
-+	u32 psmx_maccontrol;		/* shadow of D11_PSMX_MACCONTROL */
-+	const struct firmware *blob;
-+	struct brcmax_fw_sect fw[BRCMAX_FW_NUM];
-+	u32 intmask;
-+	unsigned long irq_count[32];
-+	unsigned long fifo0_count[32];	/* D11_INTSTAT_FIFO0 bits */
-+	struct brcmax_dma_rx rx;
-+	struct brcmax_tx tx;
-+	struct brcmax_sts sts;
-+	u64 rxframes, rxbytes, rxerr;
-+	struct completion suspended;
-+	struct completion noise_done;	/* MI_BG_NOISE */
-+	u16 macstat_rxstrt;		/* last read, for brcmax_rssi */
-+	u16 macstat_rxbeaconobss;
-+	struct dentry *dbg;
-+	u8 slice;			/* 0: 2.4 GHz, 1: 5 GHz */
-+	u16 radio_id;
-+	u8 radio_rev;
-+	u16 rcal;			/* R-Cal code */
-+	u16 rccal;			/* RC-Cal code */
-+	unsigned int cs_count;		/* stay_in_cs() nesting */
-+	u16 cs_save;			/* PHY 0x339 while in carrier search */
-+	bool tone_on;			/* sample play running */
-+	u16 tone_pwrctl;		/* PHY 0x70 before the tone */
-+};
-+
-+u32 brcmax_r32(struct brcmax *bx, u16 off);
-+void brcmax_w32(struct brcmax *bx, u16 off, u32 val);
-+u16 brcmax_r16(struct brcmax *bx, u16 off);
-+void brcmax_w16(struct brcmax *bx, u16 off, u16 val);
-+void brcmax_cflags(struct brcmax *bx, u32 mask, u32 val);
-+
-+/* ucode.c */
-+int brcmax_fw_load(struct brcmax *bx);
-+void brcmax_fw_release(struct brcmax *bx);
-+void brcmax_ucode_write(struct brcmax *bx, u32 sel,
-+			const struct brcmax_fw_sect *s);
-+int brcmax_ucode_verify(struct brcmax *bx, u32 sel,
-+			const struct brcmax_fw_sect *s);
-+void brcmax_write_inits(struct brcmax *bx, const struct brcmax_fw_sect *s);
-+
-+/* phy.c, PHY clock must be on, caller holds bx->lock */
-+void brcmax_phy_write(struct brcmax *bx, u16 reg, u16 val);
-+u16 brcmax_phy_read(struct brcmax *bx, u16 reg);
-+void brcmax_phy_mod(struct brcmax *bx, u16 reg, u16 mask, u16 val);
-+u16 brcmax_radio_read(struct brcmax *bx, u16 reg);
-+void brcmax_radio_write(struct brcmax *bx, u16 reg, u16 val);
-+void brcmax_radio_mod(struct brcmax *bx, u16 reg, u16 mask, u16 val);
-+bool brcmax_tbl_width_ok(u8 width);
-+u64 brcmax_tbl_read(struct brcmax *bx, u16 id, u16 off, u8 width);
-+void brcmax_tbl_write(struct brcmax *bx, u16 id, u16 off, u8 width, u64 val);
-+void brcmax_smc_download(struct brcmax *bx);
-+
-+/* phy_ac.c, caller holds bx->lock */
-+int brcmax_phy_attach(struct brcmax *bx);
-+int brcmax_phy_init(struct brcmax *bx);
-+int brcmax_set_chanspec(struct brcmax *bx, u16 cs);		/* bx->lock */
-+
-+/* radio20704.c, caller holds bx->lock */
-+int brcmax_radio_pwron(struct brcmax *bx);
-+int brcmax_radio_rccal(struct brcmax *bx);
-+void brcmax_radio_pll_pu(struct brcmax *bx);
-+void brcmax_radio_cal_apply(struct brcmax *bx);
-+int brcmax_radio_vcocal(struct brcmax *bx);
-+int brcmax_radio_tune(struct brcmax *bx, unsigned int ch, u32 freq);
-+
-+/* seq.c, caller holds bx->lock */
-+#define BRCMAX_OP_LEN	16
-+#define BRCMAX_TXPOWER_MAX	28	/* dBm, board limit, regdb clamps */
-+#define BRCMAX_TXPOWER_DEF	14	/* dBm, until mac80211 sets the limit */
-+#define BRCMAX_CHAN_LEN	16		/* radio tune table entry */
-+#define BRCMAX_PAPARAMS_LEN	292	/* 146 x s16, see tpc.c */
-+int brcmax_seq_run(struct brcmax *bx, const u8 *ops, size_t len);
++/* value of the last table write to id/off in a list, -ENOENT if none */
 +int brcmax_seq_find_tbl(const struct brcmax_fw_sect *s, u16 id, u16 off,
-+			u64 *val);
-+int brcmax_seq_run_part(struct brcmax *bx, const struct brcmax_fw_sect *s,
-+			unsigned int part);
-+int brcmax_seq_run_save(struct brcmax *bx, const struct brcmax_fw_sect *s,
-+			unsigned int part, u16 *save);
-+int brcmax_seq_undo_part(struct brcmax *bx, const struct brcmax_fw_sect *s,
-+			 unsigned int part, const u16 *save);
++			u64 *val)
++{
++	struct brcmax_seq_op o;
++	int ret = -ENOENT;
++	size_t i;
 +
-+/* cal.c, MAC suspended, caller holds bx->lock */
-+enum brcmax_rfseq {
-+	BRCMAX_RFSEQ_RX2TX,
-+	BRCMAX_RFSEQ_TX2RX,
-+	BRCMAX_RFSEQ_RESET2RX,
++	for (i = 0; i + BRCMAX_OP_LEN <= s->len; i += BRCMAX_OP_LEN) {
++		if (!brcmax_seq_parse(s->data + i, &o))
++			return -EINVAL;
++		if (o.op == BRCMAX_OP_TBL_WRITE && o.a == id && o.b == off) {
++			*val = o.val;
++			ret = 0;
++		}
++	}
++	return ret;
++}
++
++int brcmax_seq_run(struct brcmax *bx, const u8 *ops, size_t len)
++{
++	return __brcmax_seq_run(bx, ops, len, -1, NULL, NULL);
++}
++
++int brcmax_seq_run_part(struct brcmax *bx, const struct brcmax_fw_sect *s,
++			unsigned int part)
++{
++	return __brcmax_seq_run(bx, s->data, s->len, part, NULL, NULL);
++}
++
++/* like brcmax_seq_run_part(), save has s->len / BRCMAX_OP_LEN entries */
++int brcmax_seq_run_save(struct brcmax *bx, const struct brcmax_fw_sect *s,
++			unsigned int part, u16 *save)
++{
++	return __brcmax_seq_run(bx, s->data, s->len, part, save, NULL);
++}
++
++/* undo a brcmax_seq_run_save() of the same part */
++int brcmax_seq_undo_part(struct brcmax *bx, const struct brcmax_fw_sect *s,
++			 unsigned int part, const u16 *save)
++{
++	return __brcmax_seq_run(bx, s->data, s->len, part, NULL, save);
++}
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmax/shm.c b/drivers/net/wireless/broadcom/brcm80211/brcmax/shm.c
+new file mode 100644
+index 000000000000..37723750a863
+--- /dev/null
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmax/shm.c
+@@ -0,0 +1,24 @@
++// SPDX-License-Identifier: GPL-2.0-only
++
++#include "brcmax.h"
++#include "regs.h"
++
++static void brcmax_objaddr(struct brcmax *bx, u32 sel, u16 off)
++{
++	brcmax_w32(bx, D11_OBJADDR, sel | (off >> 2));
++	brcmax_r32(bx, D11_OBJADDR);
++}
++
++u16 brcmax_shm_read(struct brcmax *bx, u32 sel, u16 off)
++{
++	lockdep_assert_held(&bx->lock);
++	brcmax_objaddr(bx, sel, off);
++	return brcmax_r16(bx, D11_OBJDATA + (off & 2));
++}
++
++void brcmax_shm_write(struct brcmax *bx, u32 sel, u16 off, u16 val)
++{
++	lockdep_assert_held(&bx->lock);
++	brcmax_objaddr(bx, sel, off);
++	brcmax_w16(bx, D11_OBJDATA + (off & 2), val);
++}
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmax/ucode.c b/drivers/net/wireless/broadcom/brcm80211/brcmax/ucode.c
+new file mode 100644
+index 000000000000..129bf6624aa4
+--- /dev/null
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmax/ucode.c
+@@ -0,0 +1,204 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Firmware file, all values little endian:
++ *
++ * header (48 bytes): u32 magic "BAXF", u16 format version, u16 number of
++ * sections, u16 d11 core rev, u16 minor rev, u32 reserved, 32 bytes
++ * SHA-256 of the vendor wl.ko the data comes from.
++ *
++ * section: u16 type (enum brcmax_fw_type), u16 reserved, u32 length,
++ * data, padded to 4 bytes. Ucode and SMC are raw words, initvals are
++ * {u16 addr, u16 size, u32 val} up to addr 0xffff, the PHY lists are
++ * ops for seq.c, the tune tables 16 byte entries, the PA parameters
++ * s16 values from the board NVRAM.
++ */
++
++#include <linux/firmware.h>
++#include <linux/unaligned.h>
++
++#include "brcmax.h"
++#include "regs.h"
++
++#define BRCMAX_FW_MAGIC		0x46584142	/* "BAXF" */
++#define BRCMAX_FW_VERSION	5
++#define BRCMAX_FW_HDR_LEN	48
++#define BRCMAX_SECT_HDR_LEN	8
++
++static int brcmax_inits_check(const struct brcmax_fw_sect *s)
++{
++	size_t i;
++
++	if (s->len % 8)
++		return -EINVAL;
++	for (i = 0; i + 8 <= s->len; i += 8) {
++		u16 addr = get_unaligned_le16(s->data + i);
++		u16 size = get_unaligned_le16(s->data + i + 2);
++
++		if (addr == 0xffff)
++			return 0;
++		if (addr >= 0x1000 || addr == 0x0 || addr == 0x4 ||
++		    addr == 0xc || (size != 2 && size != 4) || addr % size)
++			return -EINVAL;
++	}
++	return -EINVAL;		/* no terminator */
++}
++
++static const char * const brcmax_seq_names[] = {
++	[BRCMAX_FW_SEQ_TBL] = "seq_tbl",
++	[BRCMAX_FW_SEQ_S0] = "seq_s0",
++	[BRCMAX_FW_SEQ_S1] = "seq_s1",
++	[BRCMAX_FW_SEQ_PWRON] = "seq_pwron",
++	[BRCMAX_FW_SEQ_RX_S0] = "seq_rx_s0",
++	[BRCMAX_FW_SEQ_RX_S1] = "seq_rx_s1",
++	[BRCMAX_FW_SEQ_IQ_S0] = "seq_iq_s0",
++	[BRCMAX_FW_SEQ_IQ_S1] = "seq_iq_s1",
++	[BRCMAX_FW_SEQ_S1_80] = "seq_s1_80",
++	[BRCMAX_FW_CHAN_S0] = "chan_s0",
++	[BRCMAX_FW_CHAN_S1] = "chan_s1",
 +};
 +
-+int brcmax_rfseq(struct brcmax *bx, enum brcmax_rfseq cmd);
-+void brcmax_resetcca(struct brcmax *bx);
-+int brcmax_c2c_sync(struct brcmax *bx);
-+void brcmax_stay_in_cs(struct brcmax *bx, bool on);
-+void brcmax_rfctrl_rx(struct brcmax *bx);
-+int brcmax_afecal(struct brcmax *bx);
-+int brcmax_dccal(struct brcmax *bx);
-+int brcmax_rx_init(struct brcmax *bx);
++static int brcmax_fw_parse(struct brcmax *bx, const u8 *d, size_t size)
++{
++	size_t off = BRCMAX_FW_HDR_LEN;
++	unsigned int i, nsect;
++	u16 ver;
++	int t;
 +
-+/* iqcal.c, MAC suspended, caller holds bx->lock */
-+#define BRCMAX_TONE_MS_MAX	1000		/* longest tone */
-+int brcmax_tx_tone(struct brcmax *bx, int freq_khz, u16 amp);
-+int brcmax_tx_tone_stop(struct brcmax *bx);
-+void brcmax_tpc_chanspec(struct brcmax *bx, u16 cs, u16 idx);
-+void brcmax_tpc_target(struct brcmax *bx);
-+u16 brcmax_tpc_index(struct brcmax *bx, unsigned int c);
-+int brcmax_rxiqcal(struct brcmax *bx);
++	if (size < BRCMAX_FW_HDR_LEN ||
++	    get_unaligned_le32(d) != BRCMAX_FW_MAGIC)
++		return -EINVAL;
++	ver = get_unaligned_le16(d + 4);
++	if (ver != BRCMAX_FW_VERSION) {
++		dev_err(&bx->core->dev, "firmware format %u, need %u\n",
++			ver, BRCMAX_FW_VERSION);
++		return -EINVAL;
++	}
++	if (get_unaligned_le16(d + 8) != bx->core->id.rev ||
++	    get_unaligned_le16(d + 10) != bx->minor)
++		return -EINVAL;
 +
-+/* shm.c, caller holds bx->lock */
-+u16 brcmax_shm_read(struct brcmax *bx, u32 sel, u16 off);
-+void brcmax_shm_write(struct brcmax *bx, u32 sel, u16 off, u16 val);
++	nsect = get_unaligned_le16(d + 6);
++	for (i = 0; i < nsect; i++) {
++		u16 type;
++		u32 len;
 +
-+/* bmc.c */
-+int brcmax_bmc_init(struct brcmax *bx);
++		if (size - off < BRCMAX_SECT_HDR_LEN)
++			return -EINVAL;
++		type = get_unaligned_le16(d + off);
++		len = get_unaligned_le32(d + off + 4);
++		off += BRCMAX_SECT_HDR_LEN;
++		if (len > size - off || !type || type >= BRCMAX_FW_NUM ||
++		    bx->fw[type].data)
++			return -EINVAL;
++		bx->fw[type].data = d + off;
++		bx->fw[type].len = len;
++		off += ALIGN(len, 4);
++		if (off > size)
++			return -EINVAL;
++	}
 +
-+/* dma.c */
-+int brcmax_dma_rx_alloc(struct brcmax *bx);
-+void brcmax_dma_rx_free(struct brcmax *bx);		/* DMA stopped */
-+int brcmax_dma_rx_init(struct brcmax *bx);
-+int brcmax_dma_rx_reset(struct brcmax *bx);
-+int brcmax_dma_rx_poll(struct brcmax *bx, int budget);	/* NAPI only */
++	for (t = BRCMAX_FW_UCODE; t < BRCMAX_FW_SEQ_S1_80; t++)
++		if (!bx->fw[t].data)
++			return -EINVAL;
++	if (!bx->fw[BRCMAX_FW_UCODE].len || bx->fw[BRCMAX_FW_UCODE].len % 4 ||
++	    !bx->fw[BRCMAX_FW_UCODEX].len || bx->fw[BRCMAX_FW_UCODEX].len % 4 ||
++	    !bx->fw[BRCMAX_FW_SMC].len || bx->fw[BRCMAX_FW_SMC].len % 6)
++		return -EINVAL;
++	for (t = BRCMAX_FW_INITVALS; t <= BRCMAX_FW_BSINITVALSX; t++)
++		if (brcmax_inits_check(&bx->fw[t]))
++			return -EINVAL;
++	if (bx->fw[BRCMAX_FW_PAPARAMS].data &&
++	    bx->fw[BRCMAX_FW_PAPARAMS].len != BRCMAX_PAPARAMS_LEN) {
++		dev_err(&bx->core->dev, "paparams length %zu invalid\n",
++			bx->fw[BRCMAX_FW_PAPARAMS].len);
++		return -EINVAL;
++	}
++	for (t = BRCMAX_FW_SEQ_TBL; t < BRCMAX_FW_PAPARAMS; t++) {
++		size_t n = t >= BRCMAX_FW_CHAN_S0 ? BRCMAX_CHAN_LEN :
++			   BRCMAX_OP_LEN;
 +
-+/* tx.c */
-+int brcmax_tx_alloc(struct brcmax *bx);
-+void brcmax_tx_free(struct brcmax *bx);			/* DMA stopped */
-+void brcmax_tx_flush(struct brcmax *bx);		/* DMA stopped */
-+void brcmax_tx_init(struct brcmax *bx);			/* bx->lock */
-+void brcmax_tx_chanspec(struct brcmax *bx);
-+void brcmax_tx_rate63(struct brcmax *bx);
-+void brcmax_tx_reset(struct brcmax *bx);
-+void brcmax_tx_frame(struct brcmax *bx, struct ieee80211_sta *sta,
-+		     struct sk_buff *skb);
-+int brcmax_tx_conf(struct brcmax *bx, unsigned int ac,
-+		   const struct ieee80211_tx_queue_params *params);
-+int brcmax_bme_copy(struct brcmax *bx, u32 off, unsigned int len);
-+int brcmax_rate_sel(struct brcmax *bx, struct ieee80211_sta *sta,
-+		    struct ieee80211_tx_info *info, bool *vht);
-+int brcmax_sta_add(struct brcmax *bx, struct ieee80211_sta *sta);
-+int brcmax_sta_link_upd(struct brcmax *bx, struct ieee80211_vif *vif,
-+			struct ieee80211_sta *sta);	/* MAC suspended */
-+void brcmax_link63_key(struct brcmax *bx, u16 le);	/* MAC suspended */
++		if (t >= BRCMAX_FW_SEQ_S1_80 && !bx->fw[t].data)
++			continue;
++		if (!bx->fw[t].len || bx->fw[t].len % n) {
++			dev_err(&bx->core->dev, "%s length %zu invalid\n",
++				brcmax_seq_names[t], bx->fw[t].len);
++			return -EINVAL;
++		}
++	}
++	return 0;
++}
 +
-+/* key.c */
-+int brcmax_set_key(struct brcmax *bx, enum set_key_cmd cmd,
-+		   struct ieee80211_vif *vif, struct ieee80211_sta *sta,
-+		   struct ieee80211_key_conf *key);
-+void brcmax_sta_remove(struct brcmax *bx, struct ieee80211_sta *sta);
-+int brcmax_sta_ba(struct brcmax *bx, struct ieee80211_vif *vif,
-+		  struct ieee80211_sta *sta, u8 tid, u8 win);
-+int brcmax_sta_link(struct brcmax *bx, struct ieee80211_vif *vif,
-+		    struct ieee80211_sta *sta, bool on);
-+void brcmax_amt_write(struct brcmax *bx, unsigned int idx, const u8 *addr,
-+		      u16 attr);
-+void brcmax_tx_status_poll(struct brcmax *bx);		/* NAPI only */
++int brcmax_fw_load(struct brcmax *bx)
++{
++	struct device *dev = &bx->core->dev;
++	int ret;
 +
-+/* noise.c, caller holds bx->lock */
-+void brcmax_noise_irq(struct brcmax *bx);			/* ISR */
-+int brcmax_noise_sample(struct brcmax *bx, s8 core[BRCMAX_NCORES], s8 *noise);
-+int brcmax_rx_iq_est_raw(struct brcmax *bx, u16 nsamp,
-+			 struct brcmax_iq_est est[BRCMAX_NCORES]);
-+int brcmax_rx_iq_est(struct brcmax *bx, u16 nsamp, u32 pwr[BRCMAX_NCORES]);
-+int brcmax_rssi_get(struct brcmax *bx, struct brcmax_rssi *r);
++	ret = request_firmware(&bx->blob, BRCMAX_FW_NAME, dev);
++	if (ret) {
++		dev_err(dev, "cannot load %s: %d\n", BRCMAX_FW_NAME, ret);
++		return ret;
++	}
++	ret = brcmax_fw_parse(bx, bx->blob->data, bx->blob->size);
++	if (ret) {
++		dev_err(dev, "invalid %s\n", BRCMAX_FW_NAME);
++		brcmax_fw_release(bx);
++	}
++	return ret;
++}
 +
-+/* mac.c */
-+void brcmax_mctrl(struct brcmax *bx, u32 mask, u32 val);	/* bx->lock */
-+int brcmax_vif_hw_set(struct brcmax *bx, const u8 *addr, bool ap, bool on);
-+int brcmax_bssid_set(struct brcmax *bx, const u8 *bssid);
++void brcmax_fw_release(struct brcmax *bx)
++{
++	release_firmware(bx->blob);
++	bx->blob = NULL;
++	memset(bx->fw, 0, sizeof(bx->fw));
++}
++MODULE_FIRMWARE(BRCMAX_FW_NAME);
 +
-+/* beacon.c, bx->lock held */
-+int brcmax_bcn_write(struct brcmax *bx, struct ieee80211_vif *vif);
-+int brcmax_bcn_start(struct brcmax *bx, struct ieee80211_vif *vif,
-+		     u16 bi, u8 dtim);
-+void brcmax_bcn_stop(struct brcmax *bx);
-+void brcmax_bcn_work(struct work_struct *work);
-+void brcmax_bcn_dtim_work(struct work_struct *work);
-+bool brcmax_tx_bcmc_take(struct brcmax *bx, u16 *fid);
-+int brcmax_mac_enable(struct brcmax *bx);			/* bx->lock */
-+int brcmax_mac_suspend(struct brcmax *bx);			/* bx->lock */
-+int brcmax_hw_up(struct brcmax *bx);
-+void brcmax_hw_down(struct brcmax *bx);
++void brcmax_ucode_write(struct brcmax *bx, u32 sel,
++			const struct brcmax_fw_sect *s)
++{
++	size_t i;
 +
-+/* sts.c */
-+int brcmax_sts_init(struct brcmax *bx);
-+void brcmax_sts_exit(struct brcmax *bx);
-+void brcmax_sts_poll(struct brcmax *bx);			/* NAPI */
-+bool brcmax_sts_signal(struct brcmax *bx, u16 seq, s8 *signal,
-+		       s8 chain[BRCMAX_NCORES]);		/* NAPI */
-+void brcmax_sts_skip(struct brcmax *bx, const void *rxh);	/* NAPI */
++	brcmax_w32(bx, D11_OBJADDR, OBJADDR_AUTOINC | sel);
++	brcmax_r32(bx, D11_OBJADDR);
++	for (i = 0; i < s->len; i += 4)
++		brcmax_w32(bx, D11_OBJDATA, get_unaligned_le32(s->data + i));
++}
 +
-+/* mac80211.c */
-+struct brcmax *brcmax_mac80211_alloc(struct device *dev);
-+void brcmax_mac80211_free(struct brcmax *bx);
-+int brcmax_mac80211_register(struct brcmax *bx);
-+void brcmax_mac80211_unregister(struct brcmax *bx);
-+void brcmax_rx_frame(struct brcmax *bx, const u8 *buf, u32 len);	/* NAPI */
++int brcmax_ucode_verify(struct brcmax *bx, u32 sel,
++			const struct brcmax_fw_sect *s)
++{
++	size_t i;
++	u32 v;
 +
-+/* debugfs.c */
-+#ifdef CONFIG_DEBUG_FS
-+void brcmax_debugfs_init(struct brcmax *bx);
-+void brcmax_debugfs_exit(struct brcmax *bx);
-+void brcmax_debugfs_cleanup(void);
-+#else
-+static inline void brcmax_debugfs_init(struct brcmax *bx) {}
-+static inline void brcmax_debugfs_exit(struct brcmax *bx) {}
-+static inline void brcmax_debugfs_cleanup(void) {}
-+#endif
++	brcmax_w32(bx, D11_OBJADDR, OBJADDR_AUTOINC | sel);
++	brcmax_r32(bx, D11_OBJADDR);
++	for (i = 0; i < s->len; i += 4) {
++		v = brcmax_r32(bx, D11_OBJDATA);
++		if (v != get_unaligned_le32(s->data + i)) {
++			dev_err(&bx->core->dev,
++				"ucode %#x mismatch at word %zu: %#x\n",
++				sel, i / 4, v);
++			return -EIO;
++		}
++	}
++	return 0;
++}
 +
-+#endif
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmax/regs.h b/drivers/net/wireless/broadcom/brcm80211/brcmax/regs.h
-new file mode 100644
-index 000000000000..50c2880d1913
---- /dev/null
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmax/regs.h
-@@ -0,0 +1,222 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+#ifndef BRCMAX_REGS_H
-+#define BRCMAX_REGS_H
++void brcmax_write_inits(struct brcmax *bx, const struct brcmax_fw_sect *s)
++{
++	size_t i;
 +
-+#include <linux/bits.h>
++	for (i = 0; i + 8 <= s->len; i += 8) {
++		u16 addr = get_unaligned_le16(s->data + i);
++		u16 size = get_unaligned_le16(s->data + i + 2);
++		u32 val = get_unaligned_le32(s->data + i + 4);
 +
-+/* d11 core registers, corerev 130 */
-+#define D11_INTSTAT_FIFO0	0x020		/* W1C */
-+#define D11_INTMASK_FIFO0	0x024
-+#define D11_INTMASK_FIFO(i)	(0x024 + 8 * (i))
-+#define D11_INTMASK2_FIFO(i)	(0x060 + 4 * (i))
-+#define D11_XMT_DATA		0x080		/* data ring of D11_INDQSEL */
-+#define D11_XMT_AQM		0x0a0		/* AQM ring of D11_INDQSEL */
-+#define D11_XMT_INTMASK		0x0bc
-+#define D11_INDQSEL		0x0c0
-+#define D11_MACCONTROL		0x120
-+#define D11_MACCOMMAND		0x124
-+#define D11_MACINTSTATUS	0x128
-+#define D11_MACINTMASK		0x12c
-+#define D11_PSM_PC		0x154
-+#define D11_TPL_WRPTR		0x130		/* template RAM byte offset */
-+#define D11_TPL_WRDATA		0x134		/* auto increment */
-+#define D11_OBJADDR		0x160
-+#define D11_OBJDATA		0x164
-+#define D11_TXSTATUS		0x170		/* 4 words, read pops */
-+#define D11_TSF_TIMERLOW	0x180
-+#define D11_TSF_TIMERHIGH	0x184
-+#define D11_TSF_CFPREP		0x188
-+#define D11_TSF_CFPSTART	0x18c
-+#define D11_PSMX_MACCONTROL	0x1b4
-+#define D11_PSMX_MACREQ		0x1bc	/* MAC request to the PSMx */
-+#define  MACREQ_BUSY		BIT(8)
-+#define D11_PRETBTT		0x712
-+#define D11_PSM_MACCMD		0x78c
-+#define D11_PSMX_MACINTSTATUS	0x1c0
-+#define D11_CLK_CTL_ST		0x1e0
-+#define D11_MINOR_REV		0x1e4
-+#define D11_RCV_CONTROL		0x220		/* RX fifo 0, dma64 */
-+#define D11_RCV_PTR		0x224
-+#define D11_RCV_ADDRLOW		0x228
-+#define D11_RCV_ADDRHIGH	0x22c
-+#define D11_RCV_STATUS0		0x230
-+#define D11_RCV_STATUS1		0x234
-+#define D11_RADIOREGADDR	0x3d8
-+#define D11_RADIOREGDATA	0x3da
-+#define D11_PHYVERSION		0x3e0
-+#define D11_PHYREGADDR		0x3fc
-+#define D11_PHYREGDATA		0x3fe
-+#define D11_TX_69C		0x69c
-+#define D11_FASTPWRUP_DLY	0x6c8
-+#define D11_TSF_CLK_FRAC_L	0x72e
-+#define D11_TSF_CLK_FRAC_H	0x730
-+#define D11_PHY_CTL		0x7c0
-+#define D11_RLM_874		0x874	/* link index | 0x5000 */
-+#define  RLM_874_INIT		0x5000
-+#define D11_RLM_878		0x878
-+#define D11_RLM_87E		0x87e
-+#define D11_TX_940		0x940
-+#define D11_BMC_CTL		0x9cc
-+#define D11_BMC_MEMSZ		0x15c	/* fifo memory size, bits 17:7 */
-+#define D11_BMC_LINK_CMD	0x9c0
-+#define D11_BMC_LINK_CNT	0x9c2
-+#define D11_BMC_LINK_FIRST	0x9c4
-+#define D11_BMC_LINK_LAST	0x9c6
-+#define D11_BMC_CMD		0x9d2
-+#define D11_BMC_MAXBUFS		0x9d4
-+#define D11_BMC_MINBUFS		0x9d6
-+#define D11_BMC_DESC		0x9d8
-+#define D11_BMC_CONFIG		0x9da
-+#define D11_BMC_9E0		0x9e0
-+#define D11_BMC_MAXBUF		0x9ee
-+#define D11_BMC_TPL_STAT0	0x9f2
-+#define D11_BMC_TPL_STAT1	0x9f4
-+#define D11_BMC_A12		0xa12
-+#define D11_BMC_B60		0xb60
-+#define D11_BMC_RXQ_SEL		0xb9e
-+#define D11_BMC_CD6		0xcd6
-+#define BRCMAX_BMC_CONFIG	0x7418
-+
-+#define MCTL_EN_MAC		BIT(0)
-+#define MCTL_PSM_RUN		BIT(1)
-+#define MCTL_PSM_JMP_0		BIT(2)
-+#define MCTL_IHR_EN		BIT(10)
-+#define MCTL_INFRA		BIT(17)
-+#define MCTL_AP			BIT(18)
-+#define MCTL_BCNS_PROMISC	BIT(20)
-+#define MCTL_KEEPBADFCS		BIT(23)
-+#define MCTL_PROMISC		BIT(24)
-+#define MCTL_WAKE		BIT(26)
-+#define MCTL_TBTTHOLD		BIT(28)
-+#define MCTL_DISCARD_PMQ	BIT(30)
-+/* maccontrol bits the PSMx also needs, from vendor wlc_bmac_mctrl() */
-+#define MCTL_PSMX_MASK		0xcfc72706
-+
-+#define MI_MACSSPNDD		BIT(0)
-+#define MI_GP0			BIT(13)
-+#define MI_GP1			BIT(14)
-+#define MI_DMAINT		BIT(15)
-+#define MI_BG_NOISE		BIT(18)
-+#define MI_DTIM_TBTT		BIT(19)
-+#define MI_TFS			BIT(29)		/* TX status */
-+
-+#define MCMD_BG_NOISE		BIT(4)
-+
-+#define I_RI			BIT(16)		/* fifo intstatus: RX done */
-+
-+/* dma64 register block: +0 control */
-+#define D64_PTR			0x04
-+#define D64_ADDRLOW		0x08
-+#define D64_ADDRHIGH		0x0c
-+#define D64_STATUS0		0x10
-+
-+/* dma64 RX control/status and descriptor */
-+#define D64_RC_RE		BIT(0)
-+#define D64_RS0_CD		GENMASK(15, 0)
-+#define D64_RS0_RS		GENMASK(31, 28)
-+#define D64_RS_DISABLED		0
-+#define D64_CTRL1_EOT		BIT(28)
-+#define D64_CTRL2_BC		GENMASK(14, 0)
-+/* RE | rxoffset 40 | parity off | burst 3 | prefetch ctl 3 | thresh 3 */
-+#define BRCMAX_RCV_CONTROL	0x036c0851
-+#define BRCMAX_HWRXOFF		40
-+#define D64_RXST_LEN		GENMASK(15, 0)
-+#define D64_RXST_DSCRCNT	GENMASK(27, 24)	/* descriptors - 1 */
-+
-+#define CCS_FORCEHT		BIT(1)
-+#define CCS_HTAVAIL		BIT(17)
-+
-+#define OBJADDR_UCM		0x00000
-+#define OBJADDR_SHM		0x10000
-+#define OBJADDR_AMT		0x40000	/* address match table, 8 B/entry */
-+#define OBJADDR_PSMX		0x80000
-+#define OBJADDR_SHMX		0x90000
-+#define OBJADDR_AUTOINC		0x03000000
-+
-+#define PHY_CTL_CLK_EN		BIT(1)
-+#define PHY_CTL_FORCE_CLK	BIT(2)
-+#define PHY_CTL_SMC_PULSE	BIT(7)
-+
-+/* core specific ioctl flags (wrapper ioctl) */
-+#define SICF_FGC		0x0002
-+#define SICF_PCLKE		0x0004
-+#define SICF_PRST		0x0008
-+#define SICF_MPCLKE		0x0010
-+#define SICF_FREF		0x0020
-+#define SICF_BW20		0x0040	/* x 2 for 40, x 3 for 80 MHz */
-+#define SICF_GMODE		0x2000
-+
-+/* SHM byte offsets */
-+#define M_BOM_REV_MAJOR		0x00
-+#define M_BOM_REV_MINOR		0x02
-+#define M_MACHW_VER		0x16
-+#define M_UCODE_DBGST		0x40
-+#define M_SHM_5C		0x5c
-+#define M_SHM_80		0x80
-+#define M_CUR_CHANSPEC		0x8c
-+#define M_PHY_CHANSPEC		0xa0
-+#define M_MYADDR		0x388	/* own MAC, 3 words */
-+#define M_BSSID			0x456	/* 3 words */
-+#define M_HOST_FLAGS2		0x60
-+#define MHF2_NO_PRB_RESP	BIT(0)
-+
-+/* beacons, ucode in MBSS mode (HF1 bit 2): one template per BSS index */
-+#define T_BCN_TPL(i)		(0x200 + 640 * (i))
-+#define BCN_TPL_MAX		640
-+#define BCN_TPL_END		0x2a00
-+#define BCN_PLCP_LEN		12
-+#define M_DTIM_PERIOD		0x12
-+#define M_BCN_TXTSF_OFF		0x1c
-+#define M_TIMBPOS		0x1e	/* TIM offset - SSID length */
-+#define M_TPL_SIZE		0x3a
-+#define M_PRETBTT		0x96
-+#define M_BCN_PHYCTL0		0xcc
-+#define M_BCN_PHYCTL1		0xce
-+#define M_BCN_TXANT		0xd0
-+#define M_BCN_PHYCTL0_X		0x98
-+#define M_BCN_PHYCTL1_X		0x9a
-+#define M_BCN_LEN(i)		(0x160 + 2 * (i))
-+#define M_BCN_PWR_OFF		0x190
-+#define M_MBSS_BASE		0x308	/* base MAC, 3 words */
-+#define M_MBSS_NBCN		0x30e	/* BSSes with beacons, 0xffff: busy */
-+#define M_MBSS_IDXMASK		0x314
-+#define M_MBSS_PRETBTT		0x31a	/* us */
-+#define M_MBSS_NBCN2		0x320
-+#define M_MBSS_BCMC_MAP		0x322	/* BSSes with BCMC frames */
-+#define M_MBSS_TPL_END		0x324
-+#define M_MBSS_BCMC_FID(i)	(0x348 + 2 * (i))
-+#define M_MBSS_SSIDLEN(i)	(0x368 + ((i) & ~1))
-+#define MBSS_PRETBTT_US		5000
-+#define BCN_PHYCTL_CCK1		0x0a40
-+#define BCN_PHYCTL_OFDM6	0x0b41
-+#define CFPREP_CBI_SHIFT	6
-+
-+#define BRCMAX_NAMT		64
-+#define AMT_IDX_BSSID		62
-+#define AMT_IDX_MAC		63
-+#define AMT_VALID		BIT(15)
-+#define AMT_A1			BIT(3)
-+#define AMT_A2			BIT(2)
-+#define AMT_A3			BIT(1)
-+#define M_EDCF_BLK(ac)		(0x240 + (ac) * 0x20)
-+
-+#define DBGST_ACTIVE		2
-+#define DBGST_SUSPENDED		3
-+
-+/* AC-PHY registers */
-+#define ACPHY_TBL_ID		0x00d
-+#define ACPHY_TBL_OFFSET	0x00e
-+#define ACPHY_TBL_DATA_LO	0x00f
-+#define ACPHY_TBL_DATA_HI	0x010
-+#define ACPHY_TBL_DATA_WIDE	0x011
-+#define ACPHY_TXPWRCTRL		0x070
-+#define  TXPWRCTRL_EN		GENMASK(15, 13)
-+#define ACPHY_STALL_CTL		0x19e
-+#define ACPHY_STALL_DIS		BIT(1)
-+#define ACPHY_TDSFO		0x1278
-+#define ACPHY_SMC_CTL0		0x1409
-+#define ACPHY_SMC_CTL1		0x140b
-+#define ACPHY_SMC_CTL2		0x1410
-+#define ACPHY_TBL_SMC		0x2f
-+
-+#endif
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmax/rxhdr.h b/drivers/net/wireless/broadcom/brcm80211/brcmax/rxhdr.h
-new file mode 100644
-index 000000000000..6de3368a8e3e
---- /dev/null
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmax/rxhdr.h
-@@ -0,0 +1,54 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/* d11 rev 130 RX header, in front of every received frame */
-+#ifndef BRCMAX_RXHDR_H
-+#define BRCMAX_RXHDR_H
-+
-+#define RXH_LEN			0	/* pad + PLCP area + MPDU with FCS */
-+#define RXH_MRXS		4
-+#define  MRXS_PAD		BIT(3)	/* 2 byte pad before the PLCP area */
-+#define RXH_STATUS1		20
-+#define  RXS1_FCSERR		BIT(0)
-+#define  RXS1_DECATT		BIT(3)	/* HW decrypt attempted */
-+#define  RXS1_DECERR		BIT(4)
-+#define RXH_STATUS2		22
-+#define  RXS2_FT		GENMASK(10, 8)	/* frame type */
-+#define   RXS2_FT_CCK		0
-+#define   RXS2_FT_OFDM		1
-+#define   RXS2_FT_HT		2
-+#define   RXS2_FT_VHT		3
-+#define   RXS2_FT_HE		4
-+#define  RXS2_HEFMT		GENMASK(12, 11)	/* 0 SU, 1 ER SU, 2 MU, 3 TB */
-+
-+#define RXH_SEQ			34	/* bits 11:0, match with the STS */
-+
-+#define RXH_PLCP_AREA		14	/* in front of the MPDU */
-+#define RXH_PLCP_OFF		4	/* PHY PLCP header in the PLCP area */
-+#define RXH_PAD			2
-+
-+/* HT-SIG in the PLCP */
-+#define HTSIG0_MCS		GENMASK(6, 0)
-+#define HTSIG0_40		BIT(7)
-+#define HTSIG3_AGG		BIT(3)
-+#define HTSIG3_STBC		GENMASK(5, 4)
-+#define HTSIG3_LDPC		BIT(6)
-+#define HTSIG3_SGI		BIT(7)
-+
-+/* VHT-SIG-A1 (16 bits) and A2 byte 3 */
-+#define VHTA1_BW		GENMASK(1, 0)
-+#define VHTA1_STBC		BIT(3)
-+#define VHTA1_NSTS		GENMASK(12, 10)
-+#define VHTA2_SGI		BIT(0)
-+#define VHTA2_LDPC		BIT(2)
-+#define VHTA2_MCS		GENMASK(7, 4)
-+
-+/* HE-SIG-A (32 bits) and byte 4 */
-+#define HESIGA_MCS		GENMASK(6, 3)
-+#define HESIGA_DCM		BIT(7)
-+#define HESIGA_BW		GENMASK(20, 19)
-+#define HESIGA_GI		GENMASK(22, 21)
-+#define HESIGA_NSTS		GENMASK(25, 23)
-+#define HESIG4_LDPC		BIT(1)
-+#define HESIG4_STBC		BIT(3)
-+#define RXH_MIN_MPDU		14	/* ACK with FCS */
-+
-+#endif
++		if (addr == 0xffff)
++			break;
++		if (size == 2)
++			brcmax_w16(bx, addr, val);
++		else
++			brcmax_w32(bx, addr, val);
++	}
++}
 -- 
 2.56.1
 
