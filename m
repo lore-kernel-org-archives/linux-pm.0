@@ -1,104 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797143478;
-	b=BgTpKgkx9lG6uLhGVDzhxHeOKcZJFEdhBgdzw1NP8+ZMH/mQ4iuU3J1+7DLcROkjVapK
-	 CbqfTALByzlCqJETLBEg9seLIhnS3XqXNuC1bocmm2XpCwWRppjZgUO7YrjR3d8VoBGzt
-	 g0sdm48SSdVYrnRHxb1mSrJG1VYAYK7bXIYkpWdkX9l5DnSO3DJyhZUwDWEIUoD3Z/Y2+
-	 COpV1OyIUqG6m23Qaad15EyF/oz2eFfY1cM7xEP5mu0MZrc5f9ryxT0GXbRGtKc2aDkLG
-	 heTjjrJevjaIge66KmvEy35raw8JkEKmvLhr7gJFd0zyp1MuCaqFzI6WNX1CLj3RoLA==
+	t=1797148069;
+	b=G9TJnvNXRhsnRH76Y+dTdvnB7fn7aHrTD48RN7cCQ6tAbxCKEwzPai967j70LdpGndaa
+	 p0w7hh8hGE5A2lCcXRgjCmDuHdLH8QAooLsTAuxSLGs1Ijc6LkxKvmOg+wMAmZ65Bey2l
+	 gINDRtVs5fWbVrw41CzpZIEC/OUfd40qGQgNWnra6/ldMWG3UhabifmRM3CtDTc//asYi
+	 SS14wDjwCk1lJ4svnsqFHL3KRmqg6OgohwTgrK+hwt/M/uOCcqGdqQ5vs1VOkVfjEbCVw
+	 HrdambfFHVaKqMQJreNq1d33UNLkg2Zka0SLoi97gVQh2lCgEkEaJK/8qi/Ahgb9tYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797143478;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=8MLrEHFBU58UnF+3MNOfvf+Ej4yORahafY64ncuRRCE=;
-	b=z9hUVAyteHoTuhMxM+alVpIZzxnZPMMfzrEzUCEw9cMk1/ns3tVVSySNtCTPywLnvwXP
-	 7LMLT/cLPjOsUektuVpV/F3deOHP6C+xEcbm1quHFr5QX9F0YB4ExBTyDW9w9WWQ2KqqZ
-	 pAmaNhEg/55eRHE+1JkS/w9JOiF7vFmxCy8Fny3sQi6Qi3pr5waXd7bPSRdYqut7ljQHj
-	 Eq/S/zaNeUW7hgRPEiCoi8hupRxtXy874JanuIlFJkUiJi0VeX1ba0V7t+Rg+2bsXsznF
-	 THoreZArtm2UA6wHV8jfvbyx7RMPD1qmRTyZrjDgKfm6AWGb+OC6Cagxy1yVJRTFY+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797148069;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=FR2hr1tjO4kMuZ77syAqZq+Xhdt/SJvb8gww4qT24xo=;
+	b=dJUReLZmO5Q6ODnz92zrs7kVdg02wYDH/svWN98xxEs7oQxKRcBER9iJXih5fkwG+TBF
+	 P2tEE8T/YdPfeYuLSKg2Wp3VA3TwloFFhC+cRcLTpZosVLXGrwU7vaIWZ/0aZpvcblWvr
+	 IQ8Tcj2P/kkCADPQ7+JxndoNoTa/F9/ZlvlNfMiVYL/MUfFBqVIhTruvDsN88+qAy/ccZ
+	 WAwRgiekL+Ch5JF6TcKGH4yq0x7rnoRNLpM5rEEgg5A8JC7A1269E5jd+JRNG79IzzVuu
+	 1AS1tnPhvThSElKagzlBLpIg2Z+hhzq3w6zVJqRrzujId454PxMNcBlymgKxcIFe1kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v2AClZnx;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=omErpMrI;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EE6D606A31D
-	for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 06:31:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EE6D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5132B606A330;
+	Sun, 13 Dec 2026 07:47:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5132B606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v2AClZnx
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-3874cf36e63so3451457eec.0
-        for <linux-pm@vger.kernel.org>; Sat, 12 Dec 2026 22:31:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797143477; x=1797748277; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8MLrEHFBU58UnF+3MNOfvf+Ej4yORahafY64ncuRRCE=;
-        b=v2AClZnxf/ZW961iJrYinCbe3elqGQ164zLVfIHjdKpJDDk/1f90N9JQRZk2qQwmj9
-         MNKZDkErrcto38Ci33b7JWCaJ4qXzwAVPwADYM1frbNzhUrVHnv8Fn1vAhut6ALnGdGR
-         kzhdE5/MWOeo+w+nOf6RXA9VnjSp8T0/5aPwtf6xe4/9pIh60IXyG611Qm8q0j6aP4er
-         9FMXmtGz7fCC5iJAynWOZe1XDSnK093oJcw12NHzG7Ecnj82YVy8W1KP0AtwtReFeQCH
-         pI+rj5a2Ko9ExyYLctVuGXVBSem7voeb8HbtbFtYGTQJSOPjr6AetNbV6whsTKHhePKn
-         DrGg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797143477; x=1797748277;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8MLrEHFBU58UnF+3MNOfvf+Ej4yORahafY64ncuRRCE=;
-        b=Od09YuFzQFnxtEpbCGDykCUvVjHVHIMFK5fM89VcytYj1fbYqVbAy9mIcH1tbadaRB
-         OG/ckfX9r2gbKck+ALcURgVZqJ+f6iaDFA7MS8D9RN4q5ENDLwDTV9EfEOlhfJ7pmfqv
-         YZKwYPMot+dl/dEOjDfadTk9tf24HWkFBChajRAqd1dAIZrHOZiWxrLfO1DgUIv3Shm5
-         VSsgKJt6LwtFBmeiwbY//jYfOfQAokqnVR2x3I8nrLXLzYzODn1Jpx4Phuw+a2kYClY9
-         v6zMyNnrRHRVHMq0Ch3cmzKX5C9sMLiIPhFqQZsnsuLvKBB/CEpUXO47yOHHJ+ccWpL/
-         kukA==
-X-Forwarded-Encrypted: i=1; AL+hErH/f32nFkip1WE0HEMUERWvAQD9YBAb5vTHnIwGZWS0L8V9UwXfR+S3IwbcDSS2xMi9HL6n7xO1Pw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE1gpj0vmBcX0IVN7krBg+LSQYq86nA/wkGzNMQrRx7t/UdmQLq
-	0HtyTSHb4HhiaMZOSF/9z1OiUggC+21BHq7ut3ruhTnnucOkHUrU1v1RWXorRdYB
-X-Gm-Gg: AZFdTZepQjnUZpbcc7y1ICdbdhkZ/Ncyn3u4xQqI2CRE8ik4iHkWxS68P6RiuSk/ApB
-	Y8gVMtybS3OtdPIO3CHeJzvs1qb1gkYx7tgcwrgY2LDJP1Xcy1P5L6JsG0WZ/KYA8jBcUfTi5mP
-	CRyS0plJz+LYczwCO++7ShbaFB/DlwctP3t57ELyp9dCvgGUf2LC9XvjXCydxaZubJi5bvh1j22
-	iz6Sn0zo2zC5zstH/Ee3M6f71CbMr1zDF8mfYmP/NpspB7H97F7Ao6cafzI8EDsZ4i6tMc3ICAb
-	ZuTF8Ed0lJsKl2lYrMI94rMJh3SXRBLZMZxZnNcqDfIp5eQf8IAj3q+5DtSMcNVWh2NartHmoFR
-	iID7HERqbdwYjfu3dAgpHP4PUDLrqXTXF7Ixiq57MneO3kkCsXIny7LjnGtFR0BQCJVPI3dCbZy
-	ro9jGz0Acs5W0G3eto2vR9lsQSkczhlHmpKigjkGCcj6krn9hPk6mINvlPFTv76GSiTINluG9rz
-	/c1Xh3oYYfvWHdJaClR3gs9EZZ/mBf4F7KRBYPbo3EBr4As12yirWvgfeGArtakeTWUxQ6iQREH
-	NIxTNwc0gDbflx5oTBMsllMHueY39W2vY/GqghtlDikaw3gg7nZ3A2g+5ED434nhHWk9214JAvX
-	JVmBQ2ByBDa6opGqYw0Ea
-X-Received: by 2002:a05:7301:6787:b0:389:b843:d67d with SMTP id 5a478bee46e88-389fc804e23mr2865546eec.4.1797143477157;
-        Sat, 12 Dec 2026 22:31:17 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f7aesm25165238eec.6.2026.12.12.22.31.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 22:31:16 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Jun Yan <jerrysteve1101@gmail.com>
-Cc: Weihong Guan <weihong.guan@gmail.com>,
-	Lee Jones <lee@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	mfd@lists.linux.dev,
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=omErpMrI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=FR
+	2hr1tjO4kMuZ77syAqZq+Xhdt/SJvb8gww4qT24xo=; b=omErpMrIhpsLDkNACQ
+	Q2IUF6bB2cNum2TT6n08cmR31fPtx9XHYOKst6kPiVNJMMy6SXzwgRRueQIWSu40
+	ITfh8ylnj+pGRjSpstzuV+LfRiebN3cnG9W1pXV6V3ugKcV5+qLdX9nTgZY9AYGL
+	Y1uJiqklpVODMixa9Ky7z+7C8=
+Received: from DESKTOP-8BCJEBG.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wBnRSJ0TR5rdrS3OQ--.11308S2;
+	Sun, 13 Dec 2026 15:47:01 +0800 (CST)
+From: Yi Lu <cod2643377464@163.com>
+To: Ulf Hansson <ulfh@kernel.org>
+Cc: Yi Lu <amatri@whu.edu.cn>,
+	Jing Chen <chenjing@whu.edu.cn>,
+	Cong Wu <cnacwu@whu.edu.cn>,
+	Ruichao Liang <ruichao.liang@ntu.edu.sg>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
 	linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 6/8] mfd: bq257xx: Add support for Southchip SC8886S
-Date: Sun, 13 Dec 2026 06:31:00 +0000
-Message-ID: <20261213063102.1815983-1-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <CADOC9A9oS45dPRraMxDZWtPi=DeH70de+cMdAhCSRQ2dc+usVA@mail.gmail.com>
-References: <20261210150003.853955-1-jerrysteve1101@gmail.com> <20261210150003.853955-7-jerrysteve1101@gmail.com> <20261210163450.1573095-1-weihong.guan@gmail.com> <CADOC9A9oS45dPRraMxDZWtPi=DeH70de+cMdAhCSRQ2dc+usVA@mail.gmail.com>
+Subject: [PATCH] pmdomain: imx8m-blk-ctrl: Fix PM reference leak on power-on failure
+Date: Sun, 13 Dec 2026 15:47:01 +0800
+Message-ID: <20261213074701.421-1-cod2643377464@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -109,23 +70,58 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wBnRSJ0TR5rdrS3OQ--.11308S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Cw45ArWxCw18Xr47Wr4xCrg_yoW8ury8pa
+	1Dtr92yayxXa1IyFWqkr12vF98G34UAFW8Jw1rK3Wavr1rJFyDK34rWrn29Fs0yr95ZFWj
+	vF4fGw13CFnI9FJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jztC7UUUUU=
+X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC8xXSwGseTXXShQAA3u
 
-Hi Jun,
+From: Yi Lu <amatri@whu.edu.cn>
 
-On Sunday, 13 December 2026, Jun Yan wrote:
-> I'm happy to add support for sc8886. Based on the datasheet,
-> this should only require adding the chip definition and
-> updating the dt-bindings on top of the existing sc8886s code.
+In imx8m_blk_ctrl_power_on(), after waking the bus domain, the driver
+calls pm_runtime_get_sync(domain->power_dev) to power up the upstream
+GPC peripheral domain.
 
-Thanks for the datasheets and for going through the differences.
+Because pm_runtime_get_sync() increments the runtime PM usage counter
+even on error, jumping to clk_disable when it fails leaves
+domain->power_dev's usage count elevated by one and prevents the
+peripheral domain from suspending. Commit 3d4f1d7bbd4b ("pmdomain:
+imx8m-blk-ctrl: Use pm_runtime_resume_and_get()") converted the other
+three pm_runtime_get_sync() sites in this driver, leaving this call
+unconverted because it lacked pm_runtime_put_noidle().
 
-That explains why charging has been fine with "ti,bq25703a" here. This
-laptop doesn't use the OTG output: no regulators node,
-REGULATOR_BQ257XX isn't built, and EN_OTG (0x34 bit 12) reads clear.
-So the OTG register mismatch doesn't bite us today, but a proper SC8886
-entry would let us drop the bq25703a compatible.
+Use pm_runtime_resume_and_get() for domain->power_dev as well so that
+the runtime PM usage reference is dropped on failure, matching the rest
+of the driver.
 
-I'll test it on the laptop when you post it.
+Found by static analysis and cross-compile tested for arm64 with
+CONFIG_ARCH_MXC=y, CONFIG_SOC_IMX8M=y, CONFIG_IMX_GPCV2_PM_DOMAINS=y,
+and CONFIG_IMX8M_BLK_CTRL=y.
 
-Thanks,
-Weihong
+Fixes: 2684ac05a8c4 ("soc: imx: add i.MX8M blk-ctrl driver")
+Cc: stable@vger.kernel.org
+Reported-by: Jing Chen <chenjing@whu.edu.cn>
+Reported-by: Cong Wu <cnacwu@whu.edu.cn>
+Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
+Signed-off-by: Yi Lu <amatri@whu.edu.cn>
+---
+ drivers/pmdomain/imx/imx8m-blk-ctrl.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/pmdomain/imx/imx8m-blk-ctrl.c b/drivers/pmdomain/imx/imx8m-blk-ctrl.c
+index 7d67357..7d37316 100644
+--- a/drivers/pmdomain/imx/imx8m-blk-ctrl.c
++++ b/drivers/pmdomain/imx/imx8m-blk-ctrl.c
+@@ -132,7 +132,7 @@ static int imx8m_blk_ctrl_power_on(struct generic_pm_domain *genpd)
+ 		regmap_set_bits(bc->regmap, BLK_CLK_EN, data->clk_mask);
+ 
+ 	/* power up upstream GPC domain */
+-	ret = pm_runtime_get_sync(domain->power_dev);
++	ret = pm_runtime_resume_and_get(domain->power_dev);
+ 	if (ret < 0) {
+ 		dev_err(bc->dev, "failed to power up peripheral domain\n");
+ 		goto clk_disable;
+-- 
+2.43.0
+
