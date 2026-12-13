@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797150827;
-	b=YQvAwTPVsvH6rXEIGGB1CqgalVp6C/fTSXU/zkzppJmPAFmUNN5K6qsq2rCojmxt6Bls
-	 jBNLkVN3uH+CwesW9aDNM/L1ttHt9YcXBXSFs3xROr+z/YotMxRKO4Xl2tJRW4Mn3JIgm
-	 DZBo5SNJVAsYX2H3qMwOqwEb6TErKShTe8R7ew0c3Dni7WQbz8Xv3nYN+3xWuP+NH90kk
-	 +zLQN431E8PmX/s4cfOiwIb4bYe8DnTPhIcKRcBV765n0Zp3XGsmAAFgpak/TEdjQ5mN8
-	 /Xo5OxQp5mj5eDZbzEu9oq3XhSpaWAn6J15YDjH9qNQERifwUPyStwJ6v4GfK0h5Mhg==
+	b=Snqkg7g6swPfwHuR19pdCl3eDgJQuvwRfdDqXI80mczH6+sTsAeB6+nlcWfM74RjqnkQ
+	 xJFIlifwqq7pObsLdWMFdLOgO9wW9FBB2HQ/EL97+84jrTGfGh0j1Ps7xyio7NDYOyBXn
+	 AST4oc+heygz1VscKlz5YT895dLF2eqAb02QDsLQ6GXjak3wj7uzuB7jAJoqaKun7Ebrt
+	 eFO/ecgLBLcmsH6ff67lIKd49GRAOaA3F5nfXFICEvuTdQWzzuErGtfHHfMRXdvQXsZWB
+	 imSZTpFNvANSWXgLb1Ceob311Jb5UsWacQu2oc+kHsm3NTkjl9QNi2ODXzd/4lz3L4g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797150827;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TMFRLpd5xyOr8hQ343qyFANQGu7ur304u1rKPu3W+2E=;
-	b=t8PXRCUIit+vuwqNLXDd/byEVzANMUwQ2Y5JsjXNzxFsXmnr78sfd2IDbVmtU9MYu3Qs
-	 HU+qDdEG7JUcEIG82ii+0fuDbBtRlvyqSkgfmXcjS5rq2gQg1YBf9mwxaG5w6lAwzvDMx
-	 IGYwRPtOqqIi8zKsltuwPbUzgf383DfUUX1nklS+dZSC4wUCR9Y6WZ1n7Lhf+EmfzmhM0
-	 CViuZ8cqrbImeATnqtJ+/SXT1OuDgV7igvSWms5hQFFSN1pTGZpQP/uSKgb1k/x6VZrVr
-	 GBh30lHaOPvdwTobrJoALHpQnASaHijqcSaxWkqKSWAcufYnG8UX6qk4UmjAg/hCL2w==
+	bh=t2OU44UCvk4jx32lbJ2l6vsV7I5TD9ZpBIKikp0fOus=;
+	b=gR83es1vGqaAMEchWS0FrmrUVDyt7UFvxIBAY96vRdubN2F9fB7xw96k36JWxEOsEeDu
+	 2Z92xGOtakQy7hO+Kb0DtkEQxIhdB9/MNQXDY461f+jHmXU4HWd60oWActU6qQ6oVdk1V
+	 KCoQTGpHIqjfOuXwVe1PBYrK75Pq8vb547/SkQ9bt4OXg0lq1UBgy8iJ/JmKWpHwnZz1P
+	 XcNuXO/2WYhJX9/RUDOjz/v/kLmSC8YnL+vd8/+bd6jc/pskEWTDybPHQbMu7firbsunJ
+	 RxMC2D0LOEAqps0yXBLwuECs4fs5hYTlvas5/+0DtnPLipP0B0st0eaPB6nA6gMl/jw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzpfI76Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UhKozQHd;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB03660A5BC9;
-	Sun, 13 Dec 2026 08:33:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80025606E40A;
+	Sun, 13 Dec 2026 08:33:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzpfI76Q
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UhKozQHd
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150826;
-	b=xnhgj6DKcvwe5N7ycHPVxSW97PbmHAx/fGEUQwgj0hiJUgjoUGDc8ojWQyF/nWAJ0OAL
-	 kIxTLUoTg8kp4zcUjzbt3MV9DQIiUG3lnX6KUGOtlkfP/BFV4iDmfdEn+pPYIIUtQFA4N
-	 95Eaw5qM77tLcAJvhl04/+mYgZkq7i8ErtjQS1S861TVOyNJOsXT+WOAGWFKHV++Vf4Ly
-	 kayAhLFgVoqWP39vs6PtMjUKL6niRR4dumRxKx+YNt0rE0r/u+fjil24c5QS8xottqnbN
-	 tBbsq7U0/z8O/Yk1DNId8cCF7MozJ+5372AlwDl/NwKv9EZgH37Fep15v3VCUoA1pdw==
+	t=1797150827;
+	b=KYB4QOboxwJCUGE4PLdEoBIqHDTd5/jDXgrko4vUtG9BkRMtw0E9s2zE7lnSCrYpDHWj
+	 xDbTY7mLEgsmvQSr21laosJpFyFEZGIDtIkcWj0zKB5a4N97A/tElykVjHAGoXG4NUAN9
+	 2KvbOX9vbcM1BEUdstNjpsXR36KLabue4dLra8Hh9X/KifQaJKKl9IVb5Vfe+P0pRxVeT
+	 3xunTj5seb1ycLLdQ5BMivUdF1aAI6i93cryB9WAo4rv3r+bGMi6qb2qfB6rOtDmNXue/
+	 7d0xB36px67R/N+IEo+Z0W2mkA8T426N1LWgHHVdqqm3phJZPGQ8Zoef8iaeVOaRVdg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150826;
+	c=relaxed/relaxed; t=1797150827;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TMFRLpd5xyOr8hQ343qyFANQGu7ur304u1rKPu3W+2E=;
-	b=cMb10OKxjLjvvBYqaW51MztbWG0VWauTEwlDP348C9i+EHs+2YETbRdKGbEQqs81k+U/
-	 cocO18BtR3R/Olt2DBYIeI+p8l6IKVG+M/mtoD5gMJ8U91wCn8bF3WcmScstGAssmtqYH
-	 MSziVnWneLBiJj4ayzUNmcdD+wrXvcUSzZVJe9YQWW65+2TK/6bNkt8WFMukc8SygYY2O
-	 iZNpGsj7+2BPQPu5eT5b+iBnzBI4t+dNBfj/1a0c4njLhlNY82Y82IsOUzpu+JMcgyH9r
-	 WTMyNmJ4lqqTWHnwd0EEATwfl3NMEnNI0qEQ/WpQ4kqtP8EKFvrhxiqXQ3elqnUxNxg==
+	bh=t2OU44UCvk4jx32lbJ2l6vsV7I5TD9ZpBIKikp0fOus=;
+	b=0eNdEIlJXCdq+Fm08c7m4L+lGau8mOQflJ5+PAvFr5DBjPAQOWkqZTg//EaBBj7EaB4r
+	 afY/SFVwz+aHGcGfjbBKDvSZXQu4kIlCJYk+lrumsGoqpXFookzqg/1GcRzR0cOkL9MQI
+	 qCmchwnU2XSsT1zgoc/NuhUBzMCnB/1LIJ5xyOFm9f/ZZ8E3RBirL2RH+jo0e32wKIwEL
+	 lFapUTXnilRxbk8ESAIxIkSze55L2HCAjHTC7Wu0yT9i5jFDle/5Bk1pf+61WeM6Dfl+M
+	 5YuIDzwmvjmQE3XePbhWFccsO4dbOUvVb+x4ekYdUgJ9fk03v/YLHKUnbEbHdXqNcFg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7E12A1F0157F;
+	by smtp.kernel.org (Postfix) with ESMTPS id B0E2A1F0180D;
 	Sun, 13 Dec 2026 08:33:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150826;
-	bh=TMFRLpd5xyOr8hQ343qyFANQGu7ur304u1rKPu3W+2E=;
+	s=k20260515; t=1797150827;
+	bh=t2OU44UCvk4jx32lbJ2l6vsV7I5TD9ZpBIKikp0fOus=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kzpfI76QA/npMhew/ZLPbTpl7q7yV6T6neLGk2SrEq+XJ1tk+Qnrm7DJTq5H0+CeJ
-	 RmdC3oLNIHjd3kLmOPgJwiDmMAK9p2QYoubeoqNgIEn0pSuna1w3t1FzRZq8BhX8+V
-	 vBZoup/BbxbtG3txMsPh2uy0G5CBSWNOI4MV877GeRTeCZ3NZQ28unrLOtGX4DZoEd
-	 kyna8wRlmoEucVSjZqp/B3r9Vngpn08Hl+hhlAa2WmVUIUcEAPBy4uxR9kGl7wfKau
-	 IKdNh0WAiCbmKQmIp1INpeADjWKVrptWhSHFCkyk71lsVPtjwkc9hmoHk9S5sCGqXg
-	 Y1uYEj8AA1IQw==
+	b=UhKozQHd3D8Dw4/+BQ+Gs2ubKH0ElbkQQ+rzhK7IIPmj28NfMaGfqLnUWO9BYBvdc
+	 B4TNpVoG1hH6/aH7Giwz92vWaidLcdoVFp9iUtRMW7xsjkG7CJLMTHi8ajNnWiei5l
+	 A7hbTV8MZ5WGn0Nkc0aZr3IYNIAYaXeKO5kKkf586RkcnOtPkawFMamLW70R1dN/lf
+	 hjA+vXuq+461ofADlcUNVcSVURxqcE43RJoLxjXBFzT7C9yLHNufOVMlO15CmVIM6H
+	 XCrgXz+T62bUFklSam8knny4qelynxVkooqp70unNp5F4tqPQBCdA4mzK6b/Cg9f3e
+	 iYVVb3hnhAjOQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0C6D0532E5;
+	by lkml.kernel.org (Postfix) with ESMTP id 3E782532E9;
 	Sun, 13 Dec 2026 08:33:45 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:03:45 +0530
-Subject: [PATCH 3/6] pmdomain: mediatek: Undo the bus protection of a
- failed power off
+Date: Sun, 13 Dec 2026 14:03:46 +0530
+Subject: [PATCH 4/6] pmdomain: mediatek: Allow optional bus protection
+ blocks
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-pmdomain-v1-3-325880e0685d@yahoo.com>
+Message-Id: <20261213-aries-pmdomain-v1-4-325880e0685d@yahoo.com>
 References: <20261213-aries-pmdomain-v1-0-325880e0685d@yahoo.com>
 In-Reply-To: <20261213-aries-pmdomain-v1-0-325880e0685d@yahoo.com>
 To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -98,11 +98,11 @@ Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org,
  linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org, 
  phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150822; l=4313;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150822; l=4024;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=PSlxfrskfLNu/IGUEY/0QMLPe2Fwk1GPhEgGwtw9sZM=;
- b=FWvRm1MQP/P4g6m01+0fWu4A3L8AM4u1ohJVfpXKgKZyuSdLA8DXg8wJJ92GuVsVPVWegozIk
- iHAuFeHIfwKBF5wyfEtowoIic8BFlzR2h9PqU0xf8zBxwxSV75QNNLw
+ bh=cJQpehd2GAUO1H6dACwhmxlPjGbcbbrhKolKjpbRhBQ=;
+ b=NBqpzarkBBsU5qyiZ5FJcBbX6sQ6fvQKnbgudh87SLd35Yp08TKr6mtTG1iSsOh8G1fjT/uBz
+ UsS4hePIpXMC8Ho3B1KLJbe5NFLN4V7s03suvIs3ggKf+SNBpaKvt5D
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -113,112 +113,106 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-When enabling one of the bus protection steps of a domain times out
-during power off, scpsys_power_off_internal() returns the error and
-genpd keeps the domain on, but the bus protection steps that were already
-enabled stay so. The domain is then on, but with part of its bus
-isolated from the rest of the system.
+On MT6983 the bus protection registers of the VCP domain are in VLPCFG,
+which is taken through the mediatek,vlpcfg phandle rather than
+access-controllers (see the binding).
 
-That happens on MT6983 when the VDE1 video decoder domain is powered off
-while its SMI arbiter can't acknowledge the protection request:
-
-  vdec1: bus protection 0x100000 at 0xc1c failed: -110 (rollback 0)
-
-Disable the protection steps already enabled when a later one fails,
-in reverse order, so the domain stays usable.
+Let the SoC data declare a number of trailing bus protection blocks as
+optional in access-controllers, fill a missing VLP block from the
+mediatek,vlpcfg phandle, and check at domain creation that every block
+a domain uses was found, instead of failing at its first power on.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/pmdomain/mediatek/mtk-pm-domains.c | 27 +++++++++++++++++++--------
- 1 file changed, 19 insertions(+), 8 deletions(-)
+ drivers/pmdomain/mediatek/mtk-pm-domains.c | 38 +++++++++++++++++++++++-------
+ drivers/pmdomain/mediatek/mtk-pm-domains.h |  1 +
+ 2 files changed, 31 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.c b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-index 29759aee5107..ae2119949e1d 100644
+index ae2119949e1d..663490a58b4d 100644
 --- a/drivers/pmdomain/mediatek/mtk-pm-domains.c
 +++ b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-@@ -271,7 +271,9 @@ static int scpsys_bus_protect_set(struct scpsys_domain *pd,
- 					MTK_POLL_DELAY_US, MTK_POLL_TIMEOUT);
- }
+@@ -926,6 +926,20 @@ generic_pm_domain *scpsys_add_one_domain(struct scpsys *scpsys, struct device_no
+ 	pd->hwv_data = hwv_domain_data;
+ 	pd->scpsys = scpsys;
  
--static int scpsys_bus_protect_enable(struct scpsys_domain *pd, u8 flags)
-+static int scpsys_bus_protect_disable(struct scpsys_domain *pd, u8 flags, int last);
++	if (domain_data && scpsys->soc_data->num_optional_bus_prot_blocks) {
++		for (i = 0; i < SPM_MAX_BUS_PROT_DATA; i++) {
++			const struct scpsys_bus_prot_data *bpd = &domain_data->bp_cfg[i];
 +
-+static int scpsys_bus_protect_enable(struct scpsys_domain *pd, u8 flags, bool rollback)
- {
- 	for (int i = 0; i < SPM_MAX_BUS_PROT_DATA; i++) {
- 		const struct scpsys_bus_prot_data *bpd = &pd->data->bp_cfg[i];
-@@ -288,6 +290,14 @@ static int scpsys_bus_protect_enable(struct scpsys_domain *pd, u8 flags)
- 			ret = scpsys_bus_protect_clear(pd, bpd);
- 		else
- 			ret = scpsys_bus_protect_set(pd, bpd);
-+		if (ret && rollback) {
-+			int undo = scpsys_bus_protect_disable(pd, flags, i);
-+
-+			dev_warn_ratelimited(pd->scpsys->dev,
-+					     "%s: bus protection %#x at %#x failed: %d (rollback %d)\n",
-+					     pd->genpd.name, bpd->bus_prot_set_clr_mask,
-+					     bpd->bus_prot_sta, ret, undo);
++			if (!bpd->bus_prot_set_clr_mask)
++				break;
++			if (!scpsys_bus_protect_get_regmap(pd, bpd) ||
++			    !scpsys_bus_protect_get_sta_regmap(pd, bpd))
++				return dev_err_ptr_probe(scpsys->dev, -EINVAL,
++							 "%pOF: missing bus protection controller\n",
++							 node);
 +		}
- 		if (ret)
- 			return ret;
- 	}
-@@ -295,9 +305,9 @@ static int scpsys_bus_protect_enable(struct scpsys_domain *pd, u8 flags)
- 	return 0;
- }
++	}
++
+ 	if (MTK_SCPD_CAPS(pd, MTK_SCPD_DOMAIN_SUPPLY)) {
+ 		pd->supply = devm_of_regulator_get_optional(scpsys->dev, node, "domain");
+ 		if (IS_ERR(pd->supply))
+@@ -1269,32 +1283,40 @@ static int scpsys_get_bus_protection(struct device *dev, struct scpsys *scpsys)
+ 	int i, num_handles;
  
--static int scpsys_bus_protect_disable(struct scpsys_domain *pd, u8 flags)
-+static int scpsys_bus_protect_disable(struct scpsys_domain *pd, u8 flags, int last)
- {
--	for (int i = SPM_MAX_BUS_PROT_DATA - 1; i >= 0; i--) {
-+	for (int i = last; i >= 0; i--) {
- 		const struct scpsys_bus_prot_data *bpd = &pd->data->bp_cfg[i];
- 		int ret;
+ 	num_handles = of_count_phandle_with_args(np, "access-controllers", NULL);
+-	if (num_handles < 0 || num_handles != soc->num_bus_prot_blocks)
++	if (num_handles < 0 ||
++	    num_handles < soc->num_bus_prot_blocks - soc->num_optional_bus_prot_blocks ||
++	    num_handles > soc->num_bus_prot_blocks)
+ 		return dev_err_probe(dev, -EINVAL,
+ 				     "Cannot get access controllers: expected %u, got %d\n",
+ 				     soc->num_bus_prot_blocks, num_handles);
  
-@@ -743,7 +753,7 @@ static int scpsys_power_on(struct generic_pm_domain *genpd)
- 	 * into two parts, one is set before subsys clocks enabled, and another
- 	 * need to enable after subsys clocks enable.
- 	 */
--	ret = scpsys_bus_protect_disable(pd, BUS_PROT_IGNORE_SUBCLK);
-+	ret = scpsys_bus_protect_disable(pd, BUS_PROT_IGNORE_SUBCLK, SPM_MAX_BUS_PROT_DATA - 1);
- 	if (ret < 0)
- 		goto err_pwr_ack;
+-	scpsys->bus_prot = devm_kmalloc_objs(dev, *scpsys->bus_prot,
++	scpsys->bus_prot = devm_kzalloc_objs(dev, *scpsys->bus_prot,
+ 					     soc->num_bus_prot_blocks);
+ 	if (!scpsys->bus_prot)
+ 		return -ENOMEM;
  
-@@ -766,7 +776,7 @@ static int scpsys_power_on(struct generic_pm_domain *genpd)
- 			goto err_disable_subsys_clks;
- 	}
+ 	for (i = 0; i < soc->num_bus_prot_blocks; i++) {
+-		enum scpsys_bus_prot_block bp_type;
++		enum scpsys_bus_prot_block bp_type = soc->bus_prot_blocks[i];
+ 		struct device_node *node;
  
--	ret = scpsys_bus_protect_disable(pd, 0);
-+	ret = scpsys_bus_protect_disable(pd, 0, SPM_MAX_BUS_PROT_DATA - 1);
- 	if (ret < 0)
- 		goto err_disable_sram;
+-		node = of_parse_phandle(np, "access-controllers", i);
+-		if (!node)
+-			return -EINVAL;
+-
+ 		/*
+ 		 * Index the bus protection regmaps so that we don't have to
+ 		 * find the right one by type with a loop at every execution
+ 		 * of power sequence(s).
+ 		 */
+-		bp_type = soc->bus_prot_blocks[i];
+ 		scpsys->bus_prot_index[bp_type] = i;
++		if (i < num_handles)
++			node = of_parse_phandle(np, "access-controllers", i);
++		else if (bp_type == BUS_PROT_BLOCK_VLP)
++			node = of_parse_phandle(np, "mediatek,vlpcfg", 0);
++		else
++			continue;
  
-@@ -780,7 +790,7 @@ static int scpsys_power_on(struct generic_pm_domain *genpd)
- 	return 0;
- 
- err_enable_bus_protect:
--	scpsys_bus_protect_enable(pd, 0);
-+	scpsys_bus_protect_enable(pd, 0, false);
- err_disable_sram:
- 	if (!MTK_SCPD_CAPS(pd, MTK_SCPD_SIMPLE_PWRSEQ) &&
- 	    !MTK_SCPD_CAPS(pd, MTK_SCPD_MODEM_SECURE_PWRSEQ))
-@@ -801,7 +811,8 @@ static int scpsys_power_off_internal(struct scpsys_domain *pd)
- 	struct scpsys *scpsys = pd->scpsys;
- 	int ret;
- 
--	ret = scpsys_bus_protect_enable(pd, 0);
-+	/* genpd leaves an unsuccessful power-off domain on. Restore its bus. */
-+	ret = scpsys_bus_protect_enable(pd, 0, true);
- 	if (ret < 0)
- 		return ret;
- 
-@@ -821,7 +832,7 @@ static int scpsys_power_off_internal(struct scpsys_domain *pd)
- 
- 	clk_bulk_disable_unprepare(pd->num_subsys_clks, pd->subsys_clks);
- 
--	ret = scpsys_bus_protect_enable(pd, BUS_PROT_IGNORE_SUBCLK);
-+	ret = scpsys_bus_protect_enable(pd, BUS_PROT_IGNORE_SUBCLK, false);
- 	if (ret < 0)
- 		return ret;
++		if (!node) {
++			if (i < num_handles)
++				return -EINVAL;
++			continue;
++		}
+ 		scpsys->bus_prot[i] = device_node_to_regmap(node);
+ 		of_node_put(node);
+ 		if (IS_ERR_OR_NULL(scpsys->bus_prot[i]))
+diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.h b/drivers/pmdomain/mediatek/mtk-pm-domains.h
+index a6ea5b343bf7..1abc49a9bab5 100644
+--- a/drivers/pmdomain/mediatek/mtk-pm-domains.h
++++ b/drivers/pmdomain/mediatek/mtk-pm-domains.h
+@@ -219,6 +219,7 @@ struct scpsys_soc_data {
+ 	int num_hwv_domains;
+ 	enum scpsys_bus_prot_block *bus_prot_blocks;
+ 	int num_bus_prot_blocks;
++	int num_optional_bus_prot_blocks;
+ 	enum scpsys_mtcmos_type type;
+ };
  
 
 -- 
