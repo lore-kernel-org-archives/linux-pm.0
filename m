@@ -1,106 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797156291;
-	b=fz41aqNDuyvaJAXNuPFgCrUBj7MeDLeR84aLFlcyLdptOLwH6pNu6Az5X0r0TxYItUZ3
-	 CTT2gdwiQszTzFt2iNk3Qqm4X/7REcjxJCw9g989Z0hrpLWnyX4vlj1YO2ho74+k35mdy
-	 82oIKv/f6OHy/nNwcM8Phu0UEjycQRltR+opRaKDlBTond/lnJBwZv8rLQ2eF2TCIkwdP
-	 hUqIQbN9V32MrqZ0EqD1S+qtnFJ1izLVkM5ZzRXfq7BLjeeTRBNolwHIVkLZX+2pC2EHw
-	 XzqE46a/TGF1yketKd93C8UfJbrvDgt7kV4e48cKXibuspjHhjQqLHH9jXUmc/MIAsg==
+	t=1797157141;
+	b=WvX6atTkx+xaBtm/zuSDJ+SOBs/LfFNEXDhgPesfQZghh3OCOQvfIHRy0h0aEKDSgtBr
+	 qOlk7DIHbRaYpyYKx2eNxIQvdtUNuM6Pu7W9AXlzS+PXlbV36T3q1KBUBvnoUV0hYy6v5
+	 HRriy17EmQSdT56GaYC9SE/980B1M1jrl8F5bRlOScS4IafrmUQ5AKqi9gnJAbO2GqoFu
+	 A6XpVdKOO3T4RmJ8lyyG84wLLXqsdg85AvsJyXuGz7SRuZhJYwcdcr0ona8uYDT7ACOOh
+	 rzXaumA4f27xXzlyZW18yO/MiAHQeiZCoI8RHHBxAQe2fI8PDsZqHt5TiCOrpMwC+KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797156291;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=n27E12vnKtOepGhvFZOLf9QmjE0TPp2ddT/hxgjdDsI=;
-	b=sQ9ATj9cwZ2NHyIQLlhPJC91jR3ZvpddkxOmBUKRauqR4+k6SPaPbHfCZ7oQm/+IuiQ0
-	 UoKm5lznke/IKNWsrrgeY7U66pXalhKI9spajGJH9UAuwe5PySZxtwjfv/Ei7awss6d99
-	 DSAofP4gViH7hUOaf8eNdgCecF6uyENr82hr1PNFq/J35poFxktqBaJ3jA9zRpG2+CUd8
-	 UPxaRjj2HXZHLdhI9JJGGWhOke1TDDgL26LpqP/tKVaCXBjnEln9f2is932QNCNlHScN7
-	 7JjYLcFN0PMgCFrxPfuENHtoQmLeCDeTl//0Eb+P7yk+PSmmMDm+Xa1wyMNpy/nMxww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797157141;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=IVy7JkuUem7qdGn/tLwe6UXl10PoiL41bAiAQFuVsUM=;
+	b=rjk1ghSgNx7l+ELl8CsPymBmeeUAk2Iw93BF9mmly1+xrdATxoaZej36jFNRHCo+CvWA
+	 b22xOFFcuWSqbLBkrcGeYg5towkkDyyxOPutTs59LM8BDF4QNlmg4EYe3bGEKMVnw7leZ
+	 z1ZfAq8LtFq7s2kxxdcefMSdRvA50OX9ZNAV0GkRZPE1FtVrGcnFUgLOqLemQDaYoAt+l
+	 9TOhQ9SYXUNMQ6Da9A8Ay81pFt+UuS5HQzbIeROUuSKeEgui/W3ACY9Gj44Sblh+06NBZ
+	 6nH2Sx28SMKCF2xHXRPtn029ZEFa5aFyckh3GvxkALR6/9+zU8r/ofAOUCC2vvWaGuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux.com;
+	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hwrlQaiA;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE4A2606BF03
-	for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 10:04:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE4A2606BF03
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35505606A682
+	for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 10:19:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35505606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so27727245e9.1
-        for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 02:04:50 -0800 (PST)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hwrlQaiA
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc373b57c8so379325e9.3
+        for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 02:19:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797157139; x=1797761939; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IVy7JkuUem7qdGn/tLwe6UXl10PoiL41bAiAQFuVsUM=;
+        b=hwrlQaiAp5VtvJ6zk+92YpnYt9fpLryUVclJAzP5+Rq56T0m3aV9SaBjHP8ek8loxK
+         lx7jc7vRAju7eGdV0zPIsHHoAPRpW7js4BLcq6Q7xYZOtwJC5K8fnYvcYnVNPDZG/kbg
+         ysyahSzYjY+eJYpY947CUENAsbIPjwN8qN4Y84EUIG3/GEeAVutiTllg4n9mmLeCIyh0
+         HF2ckJI6z0g8oWJey3lvujuVupEPMnEddelQ3ky5QHcEp6f4YiAMe9UyBHjdBT948+eg
+         0zteW7lPSYYR6RaVwBiofwN+RADQwYpfmoMhmnla6d7t9mQW0P+KCi7sygRIUKweR6sR
+         UzFA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797156289; x=1797761089;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=n27E12vnKtOepGhvFZOLf9QmjE0TPp2ddT/hxgjdDsI=;
-        b=ytOTBMOr71iLbX9hMHzYeEAjANBLa1BpYFjveLPe4wCCBFmnnKxWsJnBFkG6hGPSfS
-         c+SVYjhDm9okP963SXI8IAuwFqdaFU2T055g4p6sItgYhEUFG+pfsu7253RV/TgAYQvu
-         zmDpoecCIHANAhC2aPxZ7/XHrPXRMjaZO74/qq/LA1heJkd1HitFvO1+FtQxBowytjNT
-         szQO7JUBfY5GtjBDDVQ6UjI6eLaMMaPMEOvutAO8uZgomKlfdI6GIg6JJVyZmJNjMacR
-         dQxT9WMPiYFwKcZXYRsbElCKr/hFUpNE1Sb1BdJjRcPRifI0YHWQ7Qqs6/bLA52uqM7d
-         fHCg==
-X-Forwarded-Encrypted: i=1; AL+hErHMyiPKAn2/duTAGLfO5p5No0hxKe/GTL0ufWXdjla/C/haxB30lV0M204B743ZRAq6poHcdBGBuQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9WK78WIPewbCjpNVOAPQZEP0l6eCLlrkdlfVgTEs4tJaJp2zXD
-	jpc2Z5KNT6kunwLqd/7dSoKU2B0uWBWXmr5jlc+eOypmOQLcTspSMXvG
-X-Gm-Gg: AZFdTZfxhYLFIhCaC0ZVoUjJfuvzXFz9n9Z74Xsdxp4QZCrPebdikx8DRd7LthvNTU2
-	4Dm8/tT9bGLgNxcuhJU2Px+ToV4ehuAYLZmeX48O/DYyMTIqAobvFycTLhAzvrV6HOQUaKF0jzS
-	poN9ZdV321DJR76zvIHuOziilQfoGpDYGSqIwD3VbYD5Dw0prUW3puEN+JbrAODi3aGGykxR9B3
-	MFEUa8Hfjh7LDmhidd3cGjcBaEstPJVqnJsm4BOIeLDvbYhoqaIH8iXgaBRcD8WJCCE8yI/5aeA
-	wxXwA5R3BWtFyYjPa6HQQFhw0QH+1R4OU/+b9dcMUCxOcLDljR5VAF/3buyswzLvbt0VKIIGaD6
-	jSpficFk+LNL0CuD8sGHQbAKbcIIVhoTC306NTr7OblLMO5KeuWOF+1QhTGBLCL54HQ2Qqacqfg
-	kz4wy/BN46ZHyjzjSSTZajqs3hEE87+nRWLZRNNCdqR+lXR8DUJDADK+QjaJMnHdg+35IHxwsci
-	xNttUEMYAgeTzd3OHqGFrGFG2fbNyPdf37WTG9ePw0+t0IK8FJ3rmzZ6xd2bHo3w+UO08WmRXh9
-	qX5x/N3s2oyntvUg4ItX263u2Pfrc5cCAUgHGguxn+n+xqtbkYFNnJ8t9aZkxpoCJ9iICJr6XpJ
-	VB4/KP0E5LiB3J6lekdQPa3FO7xMYLLs3ahO8b455yTocMw==
-X-Received: by 2002:a05:600c:470d:b0:4bc:2b82:cf2c with SMTP id 5b1f17b1804b1-4bc368c8ddcmr55293805e9.28.1797156289052;
-        Sun, 13 Dec 2026 02:04:49 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.48
+        d=1e100.net; s=20260707; t=1797157139; x=1797761939;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IVy7JkuUem7qdGn/tLwe6UXl10PoiL41bAiAQFuVsUM=;
+        b=EhMOyZybqq37oPV6nMwEFEY6gY7ecHnxt17AcskGaPR004YvI1foFzDGrBXFJmUa2A
+         S2yfVcgciM7l1YjPGbsrfnE28hJOqOY+iN/rK2Z0EY8wZrZRnG4/Jpm2xPlQ7miBUoLz
+         DtAp89ggQW33HowQpPOAUfuuYlhAlnNE9VFzCHf31ik7cE3/ruTp3wJdZW0PBlpbqgBf
+         LyaaKzeVZ/l2DWVicHpQ+ip5Gp5KhcEFyvLjeRA+ARcDUeuZF0HH3CokGdQUMqs14i3j
+         jHBOksHopZrCBZYzTFSugV1RYwNUCsYfBpNb2fmkTHBwIIHsnZalJQYvCqGUSic5Gdhl
+         9yww==
+X-Forwarded-Encrypted: i=1; AL+hErGG0qd//q05/o9O0hwPT3CueH7Y9mGW2qFXoc7476t0Db1H1YdMQ0rVKVUYk2zUBi1TwfxT+V3hrw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z91twjxwegdhC15UXpow2/a8uObrYVnUrttnldMkQ86YVdIW4zp
+	ABvrDywU/AhyAqd4PjpWLUtnW4EEtBKmH3dLRguCwECouI2rRSqhpVrO
+X-Gm-Gg: AZFdTZfkEvdUmcI+J3YLpovCfqARH4rU1ltcLywa0hqazhaIqoGsJzMPUoMwN5FU/Hs
+	fQQeUnA9zG/lzDGj9+lPHLZeTrtjMbYtjXTGMCPqP1plIFbKi96Xj8cvYjlmeA6dGf9e2Oo18UC
+	3uBOkSydPteTDpQQQG6q4u9Zs+kIC3H65vAMzFLKp8hSe4g6dnET+OhBQ4OQJoLo0Jqf+7dThc6
+	Shmj5XeI805wcxbnXxqIwdb7VFz2fwbJyAq0jCRm8VZ5TpP4+EOfNXLXwGA5Duq7B8EQIXuCuPp
+	0rh+eVTFD7eZmEp+7XFelo6ogQtxcxX3IPRXqzn3/GakaYTeOM7wDhq2f0nfUpsJ8hz6RnEZVWQ
+	LWq4NP9B5qqKDpnK8oWtOIe4I4wcWbopTR9CGgphi/KxDBa1Gw3/n6RMoiR61h0wdTpUMZvhLnB
+	eNmNMMVT80PoBdJTEsOR4HHwVo5D3GYv27HYlvYmr7bwbhTSNLq7uVC7UQtmUOwnD5MZFccKW4O
+	PIZpuYVj2HBgznJST3aX67SLrM8qKB/0jSK7N8DYm5gNskLTDdAdFW8vry0/AoJH+fFpm+yUOlg
+	cHRboQPFVxiXZkT+YpiFi5EXGjdxHftvT6gHpw7WxprxLiCI9kBQ1JTFfcV+VbRxVVpCnKeW357
+	oND8=
+X-Received: by 2002:a05:600d:8641:20b0:4bc:3a46:f6f2 with SMTP id 5b1f17b1804b1-4bc3a46fa13mr21844455e9.1.1797157139437;
+        Sun, 13 Dec 2026 02:18:59 -0800 (PST)
+Received: from scheduler.schedules ([85.100.68.193])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4b80e4sm172577305e9.12.2026.12.13.02.18.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:04:48 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Lee Jones <lee@kernel.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>
-Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Xianwei Zhao <xianwei.zhao@amlogic.com>,
-	Jian Hu <jian.hu@amlogic.com>,
-	Jianxin Pan <jianxin.pan@amlogic.com>,
-	linux-amlogic@lists.infradead.org,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	mfd@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-phy@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org
-Subject: [RFC PATCH 22/22] arm64: dts: amlogic: t7: khadas-vim4: enable the GPU
-Date: Sun, 13 Dec 2026 10:04:21 +0000
-Message-ID: <20261213100421.907799-23-tanure@linux.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
-References: <20261213100421.907799-1-tanure@linux.com>
+        Sun, 13 Dec 2026 02:18:58 -0800 (PST)
+Date: Sun, 13 Dec 2026 13:18:55 +0300
+From: Kayra Cizmeci <kayracizmeci@gmail.com>
+To: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
+	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, 
+	vschneid@redhat.com, kprateek.nayak@amd.com, linux-kernel@vger.kernel.org, 
+	lukasz.luba@arm.com, rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org, 
+	void@manifault.com, arighi@nvidia.com, changwoo@igalia.com, 
+	sched-ext@lists.linux.dev, qyousef@layalina.io, christian.loehle@arm.com, 
+	pierre.gondois@arm.com, sshegde@linux.ibm.com, tim.c.chen@linux.intel.com, 
+	elif.topuz@arm.com, qiliang.yuan@linux.dev
+Subject: Re: [PATCH 00/20 v4] Improving latency of short slice tasks
+Message-ID: <ax5vASLVp2oLRar7@scheduler.schedules>
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -110,31 +103,56 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261211141119.1442608-1-vincent.guittot@linaro.org>
 
-Enable the Mali GPU and give it its supply.
 
-Signed-off-by: Lucas Tanure <tanure@linux.com>
----
- .../arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts | 5 +++++
- 1 file changed, 5 insertions(+)
+Hi Vincent,
 
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-index 7409f3b51d89..f69a3158c4d6 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-@@ -299,6 +299,11 @@ map {
- 	};
- };
- 
-+&mali {
-+	mali-supply = <&vdd_gpu>;
-+	status = "okay";
-+};
-+
- &gpu_thermal {
- 	trips {
- 		gpu_active: gpu-active {
--- 
-2.56.1
+On Fri, Dec 11, 2026 at 03:10:58PM +0100, Vincent Guittot wrote:
+> This is another round of scheduling latency improvements which fix
+> some remaining corner cases and start to fix somes cases when multi
+> short slice tasks are running simultaneously on the system.
+> 
+> This patchset gathers 5 different parts:
+> - Patch 1-2 are small cleanups
+> - Patch 3-5 implement reset of positive lag
+> - Patch 6-7 take into account slice when selecting CPU
+> - Patch 8-12 add push callback for fair
+> - Patch 13 pushes misplaced short slice tasks
+> - Patch 14-15 add active push of running task
+> - Patch 16 pushes misfit task alone on a CPU
+> - Patch 18-19 rework feec to take into more inputs when selecting CPU
+> - Patch 20 adds short slice support to EAS
+> 
+> More details changes are available on the Change section below
+> 
 
+[snip...]
+
+> Changes since v3:
+> - Use the current cfs linked list instead of a dedicated plist for
+>   checking the tasks to be pushed.
+>   I haven't ordered this list as also suggested by Peter because the
+>   periodic load balance moves tasks in the list to try to not always check
+>   the same tasks. This might be considered later on if needs arose.
+>   I also use a max loop number to not overload sched_switch.
+> - Removed the decay which was applied only on local wakeup as it was
+>   creating an unfainess compared to task migrating at wakeup.
+>   It might be considered later when both can be decayed.
+> - Cleared not only positive but also negative lag at wakeup as a task w/ a
+>   negative lag at wakeup when it prev cpu has been idle means that it has
+>   been dequeued before the end of its delayed dequeue and its lag would
+>   have been cleared otherwise.
+> - Fixed some cases for taking into account slice in select_idle_sibling
+> - Fixed support with SCHED_PROXY_EXEC
+
+Well the crash that I reported on hackbench is gone. I ran the same commands
+as on v3. I just wanted to check that first before running more tests.
+The series also applied smoothly so it's really easier for me to play around.
+
+
+Cheers,
+
+Kayra
