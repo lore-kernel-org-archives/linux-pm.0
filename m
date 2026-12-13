@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797180666;
-	b=SDx8S/C6unT3Op2Hi670SEv6VTIX3CQbA7JKre2jCE3pzYsjOWaq1lDIhh/HDhZazCDh
-	 FLnuMKU4sSdmE+b+V239LALmJFV+UOQqfB+PX50Uvbxt1kIIR8MR/c2foQbu7kgi64G3o
-	 2QrxAFsP09xa72bvoRL0lpvIc8sdUUSdcyTr+ldgeX6DAR4q4ZnIiEqDQARy7WREggkoq
-	 etzUbGhm8AFhByFIjEUv6nAQnolevq5k0nluJ0zG3qGDoRb4oGw39IeyZ/g8+kxbPEyf/
-	 L0U7IXi1Ojfxpjwg+YHTEr8aVreAJioE9KLg0J9xihjoZZSsXKEHp91OSjTfWqvwApg==
+	t=1797180664;
+	b=cTaAwbYBT13xX9eC3XPq5N/eK0NnwYVeM4uwBle05dDIOCxro784TB0bpTzXMQXx8GfF
+	 xXWnrTIQX68/UTkVFfYMRkmg/9XojN3Bj0CB//tXc1cStn4eI6g0Ho2PkklGiCvI1WYIJ
+	 i9u3V3FupQ571t2ICpoiafE5vfC2LxJ7S5QFW0OPSO4RgrLuN8s6eQ2vvy6Ml3z/hPZgx
+	 5tFVlo2HgsyZfLT6JbJTnwEzxRR15RJsiXuehVPw8/N8nyI2h3I2ykX6F65HkDnxaYCBA
+	 YTckigv8R4+JPyXAlVypJ+DgKjcirRZvAqB2DJz9gCwnp6tEucx0lBC59nFDbRB0KUA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797180666;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797180664;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ba5iDDQH9TCSdmLcd+Gtauj33J4Ps5V7JtWDqUI8oiY=;
-	b=hkVCVBYa5Zc8YaNv0bTNEAtOCayZ32GGvjFt7sx/DF3ZOhI0GXySB5bB0T0Ly4H83EUH
-	 A+dEKptribLjOh/27CyziyIUNHNlEb6qIqz8gt3VZY9OpD30pzBQSQ5SveYbCZvhRFR3n
-	 TFikcI/WrGI5bC+dlIgSRDkdweEmUAaAkGf30bjZMFeyPLJobwYkTHaUVjIN8S+itOhDl
-	 04VTJ/+ESwjAeO5JuDNS3vatYAioKQallUBpnzgsW8DUbJHTNn33reMUaeEFbsYCe+rfn
-	 wKLwX8PtDskjt2z3rbVo1ta0MqHOxRAtC847EMNKP9kdYjp6JgcDPdo8UvaOhXgfqxw==
+	bh=PdMWWANWkUB6csptu0oayhrqeQy+3wO0qNeDXY2ZYY8=;
+	b=nYU7shz+1hg8IUcXv1Y0JapZf/JijPR2b9plYx3cGG9kmj6arHVNAg/9XY5+ZGdaow0b
+	 fUVq1LFmR6bX7IcFDdK3OQRN/y0VRhKSao/xpHRhR8WPI+Nsm7dmFA15jH6pk+1fQhXc8
+	 jvGoqpNSenPx0ffDcZuZfvkHlz8c1MOOdtxg+BTsrz9BI1JyGAXUe+tZekUdRplO52/A9
+	 tm3RLb1bFsS3E86aRv/1TTCzKNuJm/wKt4YNR/kCG8VH3QgxI/1YGoYI/RaVAYZpnzTRB
+	 Wd4NZOBqskFKh8XkYek9N2eku9Wrmt+KJTr1/K/QEW5v7O/l/yxtpTUlvcfvoXvTEGw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBDxqgS1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8iBxzOC;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61414606E084;
-	Sun, 13 Dec 2026 16:51:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 280C760A2628;
+	Sun, 13 Dec 2026 16:51:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBDxqgS1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8iBxzOC
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797180666;
-	b=eIIxSqlspL/aIDxBZX4LmMcW8fHJ2BerPz6+Mz0/IJB2rwnSYAgA30KhSQ3LfwX3+0gy
-	 SiK/9bi5S3TePVUShE2GyiRXt7nT3XWcdXHFmVgW6buJkkED43OElEK8lF0LutScbAdMs
-	 AtdVIVG1Vaz70At321ACy+BqOg5SkcdwTXVFXjo13NN40vkzLwWxRcy/gTPuLoPIpPalR
-	 OTqrB7vXtn1DpXQBD6V2Z/zYhoknuKJglGhs3v9iMnWO8bGTLgWHiByw6WH1wICjdUj6s
-	 5j8k645XM/Hblz/6hkAzI87Nhif5ACvi80qb1vEFFmIYoQmjW8Lv9RMlLgpJT+Tz8VA==
+	t=1797180664;
+	b=gW1Op3Bj/cespLs58IPGF0nVRWBjd4Ju8qddMecF+EKItVUv1kLIZZ1wCFP+nOtWSkg8
+	 P7VmpWKIB+/BO39WmYpINYp1c1WXTmLTLxhcgan2WBeAM3ANb4xxyoGUby4TqsLgnwZjU
+	 +P7F1FGOnN+Ub0wsKJ2xhc8JEw9qM1sfOY1rdH8JX8u86+q3KF0k3HKE7/LFZcowqLQ7s
+	 gWr3UteI2De7uT+IviF8yRt0UHmpjGXifdA/QcAQI20zKNNnYzv/3J0QyadM09SykTUUq
+	 4IthG7aeRRrYUnYAvi0aJlsLbDLcpuLdQ6uMpmKglG42q4kfWE6spw/cRZwZ//BaApQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797180666;
+	c=relaxed/relaxed; t=1797180664;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ba5iDDQH9TCSdmLcd+Gtauj33J4Ps5V7JtWDqUI8oiY=;
-	b=V2Hu9pk2/DcY7SxRMUOJKX0531ZvyvsX025wsz4zhXOEMt5zYlOIX17HabLOvAsw/FNu
-	 +loUY0ADh5orT/u8XPH5e/4mDLDN3FTjZSmtdD9wB5zWs7rfjj1oWOG/uRa6H+UN+Q+lF
-	 KiHq95j/XPQYLprC5xnRWypiz+riuzqe/RqekbenGZ0+qr4lRmOmB+pTHKIysmsYqj0fD
-	 cwItIB4MCFh2TbZrb78g7Rwdj7t5S/nXLhHgN0TdRrFdRxkcEY3aiTZnWhNeDQgmrA3cN
-	 vHLGH9XczVZstQ3xwaMsakJuSM4mtGqpWUHrb8LtAwvS1o7DJl3pmIlIySm7XVjD/wQ==
+	bh=PdMWWANWkUB6csptu0oayhrqeQy+3wO0qNeDXY2ZYY8=;
+	b=Joc34hkyGBtNuo516eQKoZAjTfhHxKIdiEIA4zBvKbArec3FNEvDn2yCGWfaM1EYtx66
+	 T0M05tTr6Wy3l6Hoek3WLcZFQBny8K7KJUdoQinyQM1IRIR6/3W0QVkqTF/A3VDIPxBcW
+	 tL+KT9LanRwrEVrxnt6bXZxAZCbq6DsOinqNpu3/vc4HUpWhD+5SSENQsgLTfY9rdml73
+	 uIdq4mR6q9FzfwytO68VtzxZqqVcSk7UuU4xvKv/8Sq3Wl7B78isfn5o4CI7h5Qm7VMoh
+	 eISVbqIBEdzsVUrd4dafochIDy/WS8GmBUZm4MV7MYuoTPoKzWzCDMUp0Wqz0ydcb2w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6DEC41F01562;
-	Sun, 13 Dec 2026 16:50:58 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D6D911F01824;
+	Sun, 13 Dec 2026 16:50:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797180665;
-	bh=ba5iDDQH9TCSdmLcd+Gtauj33J4Ps5V7JtWDqUI8oiY=;
+	s=k20260515; t=1797180664;
+	bh=PdMWWANWkUB6csptu0oayhrqeQy+3wO0qNeDXY2ZYY8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=iBDxqgS1tdqgb+s2CrCIrNOC1B3i6yoDt7AsTKKh1s3mRQ4zCYJ8NbZMg5Q1bgqQf
-	 v6c+ThzFgnUqGwF95cBuaFgCcmZ2FVFLxPrPDLUGkKcROkJ/lBUZ0vLFbNvRDPUOAn
-	 Ocd8q7BY9ipNX0jzZ/i/hgGHjcWZoCM7fgtS4Sf56K7DhcFTam3UzezmssyfTJzY3k
-	 dzDdf2Ra0bxJIA2OBpPVFvWPBaBjG3Rjjq8zGC7Zl54ipqbtQpUlt5WJ8aXbhZ2nMZ
-	 dE3fTOxbcEpK19bs/4Y4MyhY24e/0kiVWYgv0k653tgENHTHjEya3sLXeM1BLypYB2
-	 +odlg57kD0/pQ==
+	b=S8iBxzOCh3AuVYhXTTopsyScCahs5FB4fqjB4k0lsNx56LyZhg+iozOfQ1c+lP8L1
+	 CUQn7GWe49dpYjJ0UQnbNFoxD8ysQJ8rNSHA26pnRqkGwDuRWF6GKL2UYLFLQIot9a
+	 FZNtGT/TosE0kX/ZdhL0VHazNgcqa/8jl5gV9y0DMeNETBnEv6wyqsinjTO2stMCHD
+	 xs6GXyuVD2fxAKKYHhi1JaPZFfAFUyMVPff6I/ZX9IEfO3NsKDqNgjXMx6tN85KqKH
+	 u/JW9+rvIoV7f/oYiEycX45wQe0smp+fmlO7UElKtVbXpANwRJbAJourqSa3k9MZhg
+	 C0eEu22cYUHBw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 85F16535E3;
-	Sun, 13 Dec 2026 16:50:56 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E3914535D7;
+	Sun, 13 Dec 2026 16:50:55 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 22:20:59 +0530
-Subject: [PATCH v2 08/12] power: supply: Add MediaTek MT6375 fuel gauge
+Date: Sun, 13 Dec 2026 22:20:56 +0530
+Subject: [PATCH v2 05/12] mfd: mt6375: Add MediaTek MT6375 SubPMIC
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-mt6375-v2-8-622da5156ad6@yahoo.com>
+Message-Id: <20261213-aries-mt6375-v2-5-622da5156ad6@yahoo.com>
 References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
 In-Reply-To: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
 To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -105,11 +105,11 @@ Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
  mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180652; l=25343;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180652; l=11490;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=myF5ktF4fDAFIHuChqTraxU3PO8QYe8yETGAjpJ8bQU=;
- b=tGCkS9gyQ5JNad9sRDaSPYIavATmv0nZy43uPdbc3cHF0nv2mvvJL98/x23qXRQ9X28HnkCtN
- wGCdVKDUinQA4EsfOKw48QMV3ZAvzede3sqFp9dMf1GM/U/prKYd6vK
+ bh=cKlhIR8GuAGdhtrNh65yxUP6JUet5NCFTZcENeul+x0=;
+ b=womf2MHRRMAfJOU1CKoKrWZHKDVT5YXkadMhWACSxp/4oG/oGV77J1ygQHQllQAoDxqNTCcDF
+ cNNWPInH3bSC8pKjxhbVqcuIlFt1xmbdi5FpI5DSTrCjW/FKt+prZ33
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -120,777 +120,363 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add a driver for the GM30 fuel gauge of the MediaTek MT6375 SubPMIC.
+The MediaTek MT6375 SubPMIC answers on six I2C addresses, one per
+register bank. Register addresses are 16 bit for its function drivers:
+the high byte selects the bank and the low byte the register in it, and
+bank 0xf2 is the second page of the Type-C controller registers, which
+take a 16 bit address on the Type-C client.
 
-The bootloader enables the gauge and sets its gain for a sense resistor;
-the driver scales the current and the coulomb counter from that resistor
-to the one of the board, with an optional calibration.
-
-The state of charge is estimated from the open circuit voltage at probe,
-or restored from an NVMEM cell when the board keeps it across reboots,
-then followed by coulomb counting, and set to full when the charger
-terminates. The battery temperature comes from the NTC, through the ADC
-and the resistance curve of the board.
+Add the core driver, which provides that regmap, and the interrupt
+controller for the charger, ADC and Type-C interrupts, and registers the
+ADC, charger, fuel gauge and Type-C functions.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- MAINTAINERS                         |   1 +
- drivers/power/supply/Kconfig        |   9 +
- drivers/power/supply/Makefile       |   1 +
- drivers/power/supply/mt6375-gauge.c | 702 ++++++++++++++++++++++++++++++++++++
- 4 files changed, 713 insertions(+)
+ MAINTAINERS          |   9 ++
+ drivers/mfd/Kconfig  |  12 +++
+ drivers/mfd/Makefile |   1 +
+ drivers/mfd/mt6375.c | 279 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 301 insertions(+)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 023c005daba2..8427679fdf20 100644
+index a6474e59d1e5..5b682bcd2b94 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -17370,6 +17370,7 @@ F:	Documentation/devicetree/bindings/usb/mediatek,mt6375-tcpc.yaml
- F:	drivers/iio/adc/mt6375-adc.c
- F:	drivers/mfd/mt6375.c
- F:	drivers/power/supply/mt6375-charger.*
-+F:	drivers/power/supply/mt6375-gauge.c
- F:	include/dt-bindings/iio/adc/mediatek,mt6375-adc.h
+@@ -17361,6 +17361,15 @@ M:	Roman Vivchar <rva333@protonmail.com>
+ S:	Maintained
+ F:	drivers/nvmem/mt6323-efuse.c
  
- MEDIATEK MT6397 PMIC AUXADC DRIVER
-diff --git a/drivers/power/supply/Kconfig b/drivers/power/supply/Kconfig
-index c72f44e6d5b3..7642b55e7490 100644
---- a/drivers/power/supply/Kconfig
-+++ b/drivers/power/supply/Kconfig
-@@ -779,6 +779,15 @@ config CHARGER_MT6375
- 	  current and voltage limits of the battery and the USB port, and
- 	  provides the USB OTG VBUS boost regulator.
- 
-+config BATTERY_MT6375
-+	tristate "MediaTek MT6375 battery"
-+	depends on MFD_MT6375 && IIO
-+	help
-+	  Say Y or M here to support the fuel gauge of the MediaTek MT6375
-+	  SubPMIC. It reports the battery voltage, current, temperature and
-+	  state of charge, which it tracks by coulomb counting from a shunt
-+	  resistor.
++MEDIATEK MT6375 SUBPMIC DRIVERS
++M:	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
++S:	Maintained
++F:	Documentation/devicetree/bindings/mfd/mediatek,mt6375.yaml
++F:	Documentation/devicetree/bindings/power/supply/mediatek,mt6375-*.yaml
++F:	Documentation/devicetree/bindings/usb/mediatek,mt6375-tcpc.yaml
++F:	drivers/mfd/mt6375.c
++F:	include/dt-bindings/iio/adc/mediatek,mt6375-adc.h
 +
- config CHARGER_MT6370
- 	tristate "MediaTek MT6370 Charger Driver"
- 	depends on MFD_MT6370
-diff --git a/drivers/power/supply/Makefile b/drivers/power/supply/Makefile
-index 00859ea40a6e..17e1c48aa8e7 100644
---- a/drivers/power/supply/Makefile
-+++ b/drivers/power/supply/Makefile
-@@ -100,6 +100,7 @@ obj-$(CONFIG_CHARGER_MAX8998)	+= max8998_charger.o
- obj-$(CONFIG_CHARGER_MP2629)	+= mp2629_charger.o
- obj-$(CONFIG_CHARGER_MT6360)	+= mt6360_charger.o
- obj-$(CONFIG_CHARGER_MT6370)	+= mt6370-charger.o
-+obj-$(CONFIG_BATTERY_MT6375)	+= mt6375-gauge.o
- obj-$(CONFIG_CHARGER_MT6375)	+= mt6375-charger.o
- obj-$(CONFIG_CHARGER_QCOM_SMBB)	+= qcom_smbb.o
- obj-$(CONFIG_BATTERY_PM8916_BMS_VM)	+= pm8916_bms_vm.o
-diff --git a/drivers/power/supply/mt6375-gauge.c b/drivers/power/supply/mt6375-gauge.c
+ MEDIATEK MT6397 PMIC AUXADC DRIVER
+ M:	Ryan Brue <ryanbrue.dev@gmail.com>
+ L:	linux-iio@vger.kernel.org
+diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+index 86da51203dc1..d6998dabb88f 100644
+--- a/drivers/mfd/Kconfig
++++ b/drivers/mfd/Kconfig
+@@ -1179,6 +1179,18 @@ config MFD_MT6360
+ 	  PMIC part includes 2-channel BUCKs and 2-channel LDOs
+ 	  LDO part includes 4-channel LDOs
+ 
++config MFD_MT6375
++	tristate "MediaTek MT6375 SubPMIC"
++	select MFD_CORE
++	select REGMAP
++	select REGMAP_IRQ
++	depends on I2C
++	help
++	  Say Y or M here to support the MediaTek MT6375 SubPMIC, an I2C power
++	  management IC with a battery charger, a fuel gauge, a USB Type-C
++	  port controller and an ADC. This driver provides the register
++	  access and the interrupt controller shared by its function drivers.
++
+ config MFD_MT6370
+ 	tristate "MediaTek MT6370 SubPMIC"
+ 	select MFD_CORE
+diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
+index 75c337797125..c2400245ee56 100644
+--- a/drivers/mfd/Makefile
++++ b/drivers/mfd/Makefile
+@@ -191,6 +191,7 @@ obj-$(CONFIG_MFD_MP2629)	+= mp2629.o
+ 
+ obj-$(CONFIG_MFD_MT6360)	+= mt6360-core.o
+ obj-$(CONFIG_MFD_MT6370)	+= mt6370.o
++obj-$(CONFIG_MFD_MT6375)	+= mt6375.o
+ mt6397-objs			:= mt6397-core.o mt6397-irq.o mt6358-irq.o
+ obj-$(CONFIG_MFD_MT6397)	+= mt6397.o
+ 
+diff --git a/drivers/mfd/mt6375.c b/drivers/mfd/mt6375.c
 new file mode 100644
-index 000000000000..014feff3c1c5
+index 000000000000..f8fd878b25dd
 --- /dev/null
-+++ b/drivers/power/supply/mt6375-gauge.c
-@@ -0,0 +1,702 @@
++++ b/drivers/mfd/mt6375.c
+@@ -0,0 +1,279 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * MediaTek MT6375 fuel gauge: GM30 current sense and coulomb counter
++ * MediaTek MT6375 SubPMIC: charger, Type-C port controller, ADC, fuel gauge
 + *
-+ * The bootloader turns the GM30 fuel gauge on and programs its gain for
-+ * the board's sense resistor; this driver only reads it:
-+ *  - current: FGADC_CUR (16 bit, signed, positive while charging)
-+ *  - charge:  FGADC_CAR coulomb counter (32 bit, signed)
-+ * Both are scaled from the resistor the gain is set for (FGADC_ANA_ELR4) to
-+ * the board's resistor (shunt-resistor-micro-ohms, by default the same), and
-+ * by the board's calibration.
-+ *
-+ * Capacity: an initial estimate from the open circuit voltage (battery voltage
-+ * minus I*R) at probe, then coulomb counting, resynced to 100% when the
-+ * charger reports the end of charge. A periodic update keeps the capacity,
-+ * its copy in battery backed memory and the end of charge resync current.
++ * The chip answers on several I2C addresses, one per register bank. Register
++ * addresses are 16 bit: the high byte selects the bank (I2C client), the low
++ * byte is the register in that bank. Bank 0xf2 is the second (16 bit
++ * addressed) page of the Type-C controller.
 + */
 +
++#include <linux/array_size.h>
 +#include <linux/bitfield.h>
-+#include <linux/delay.h>
-+#include <linux/iio/consumer.h>
-+#include <linux/math64.h>
-+#include <linux/minmax.h>
++#include <linux/bits.h>
++#include <linux/dev_printk.h>
++#include <linux/device.h>
++#include <linux/err.h>
++#include <linux/i2c.h>
++#include <linux/interrupt.h>
++#include <linux/mfd/core.h>
++#include <linux/mod_devicetable.h>
 +#include <linux/module.h>
-+#include <linux/nvmem-consumer.h>
-+#include <linux/platform_device.h>
-+#include <linux/power_supply.h>
-+#include <linux/property.h>
 +#include <linux/regmap.h>
-+#include <linux/slab.h>
-+#include <linux/workqueue.h>
++#include <linux/types.h>
 +
-+#define MT6375_REG_CHG_STAT	0x134
-+#define MT6375_IC_STAT_MASK	GENMASK(3, 0)
-+#define MT6375_REG_CHG_STAT0	0x1e0
-+#define MT6375_PWR_RDY_MASK	BIT(0)
-+
-+/* GM30 fuel gauge (BM bank) */
-+#define MT6375_REG_FGADC_ANA_ELR4	0x263
-+#define MT6375_FG_GAINERR_SEL		GENMASK(1, 0)
-+#define MT6375_REG_FGADC_CON2	0x26f
-+#define MT6375_FG_LATCHDATA_ST	BIT(7)
-+#define MT6375_REG_FGADC_CON3	0x270
-+#define MT6375_FG_SW_CLEAR	BIT(3)
-+#define MT6375_FG_SW_READ_PRE	BIT(0)
-+#define MT6375_REG_FGADC_CAR0	0x278
-+#define MT6375_REG_FGADC_CUR0	0x2e7
-+
-+/* Units at the resistor the gain is set for */
-+#define MT6375_FG_CUR_NA_PER_LSB	610352
-+#define MT6375_FG_CAR_NAH_PER_LSB	85
-+/* Battery + path resistance for the OCV estimate if the battery has none */
-+#define MT6375_DEFAULT_RBAT_UOHM	110000
-+/* Largest gap between the stored capacity and the OCV estimate to trust it */
-+#define MT6375_STORED_CAP_MAX_DIFF	15
-+#define MT6375_UPDATE_PERIOD		(60 * HZ)
-+/* The charger takes a moment to start or stop after its input changes */
-+#define MT6375_SUPPLY_SETTLE		(2 * HZ)
-+#define MT6375_SHUNT_MAX_UOHM		100000
-+#define MT6375_CAL_MIN_PERMILLE		500
-+#define MT6375_CAL_MAX_PERMILLE		1500
-+
-+/* Sense resistor the gain error selection is calibrated for */
-+static const u32 mt6375_fg_gain_uohm[] = { 5000, 2000, 1000, 500 };
++#define MT6375_REG_DEV_INFO	0x100
++#define MT6375_VENID_MASK	GENMASK(7, 4)
++#define MT6375_VENID		0x7
++#define MT6375_REG_CHG_IRQ0	0x1d0
++#define MT6375_REG_CHG_MSK0	0x1f0
++#define MT6375_NUM_IRQ_REGS	16
++#define MT6375_BANK_TCPC_RT2	0xf2
++#define MT6375_REG_MAX		0xf2ff
 +
 +enum {
-+	CHG_STAT_SLEEP,
-+	CHG_STAT_VBUS_RDY,
-+	CHG_STAT_TRICKLE,
-+	CHG_STAT_PRE,
-+	CHG_STAT_FAST,
-+	CHG_STAT_EOC,
-+	CHG_STAT_BKGND,
-+	CHG_STAT_DONE,
-+	CHG_STAT_FAULT,
-+	CHG_STAT_OTG = 15,
++	MT6375_BANK_TCPC,
++	MT6375_BANK_PMU,
++	MT6375_BANK_BM,
++	MT6375_BANK_HK1,
++	MT6375_BANK_HK2,
++	MT6375_BANK_TM,
++	MT6375_NUM_BANKS
 +};
 +
-+struct mt6375_ntc_point {
-+	s32 temp;
-+	u32 ohms;
++static const u8 mt6375_bank_addr[MT6375_NUM_BANKS] = {
++	[MT6375_BANK_TCPC] = 0x4e,
++	[MT6375_BANK_PMU]  = 0x34,
++	[MT6375_BANK_BM]   = 0x1a,
++	[MT6375_BANK_HK1]  = 0x4a,
++	[MT6375_BANK_HK2]  = 0x64,
++	[MT6375_BANK_TM]   = 0x3f,
 +};
 +
-+struct mt6375_gauge {
-+	struct device *dev;
-+	struct regmap *regmap;
-+	struct iio_channel *vbat;
-+	struct iio_channel *baton;
-+	struct iio_channel *bif_vref;
-+	struct power_supply *psy;
-+	struct power_supply_desc desc;
-+	struct power_supply_battery_info *info;
-+	struct delayed_work work;
-+	struct mutex lock;	/* gauge latch + capacity state */
-+	u32 gain_uohm;		/* resistor the GM30 gain is set for */
-+	u32 shunt_uohm;		/* board sense resistor */
-+	u32 cal_permille;	/* board calibration of current and charge */
-+	struct mt6375_ntc_point *ntc_table;
-+	unsigned int ntc_points;
-+	u32 pullup_ohms;
-+	u32 parallel_ohms;
-+	u32 thermistor_ground_uohms;
-+	struct nvmem_cell *soc_cell;	/* battery backed capacity, optional */
-+	int saved_capacity;	/* last capacity (%) written to it */
-+	u32 ref_car;		/* raw coulomb counter at the reference point */
-+	int ref_capacity_uah;	/* capacity at the reference point */
-+	int last_capacity;	/* last capacity (%) reported by the update */
-+	int last_status;	/* last status reported by the update */
++struct mt6375_ddata {
++	struct i2c_client *i2c[MT6375_NUM_BANKS];
++	struct regmap_irq_chip_data *irq_data;
 +};
 +
-+/* Scale a value at the gain resistor to the board, both bounded at probe */
-+static s64 mt6375_gauge_scale(struct mt6375_gauge *gauge, s64 val)
++static struct i2c_client *mt6375_bank_client(struct mt6375_ddata *ddata, u8 bank)
 +{
-+	return div64_s64(val * gauge->gain_uohm * gauge->cal_permille,
-+			 (s64)gauge->shunt_uohm * 1000);
++	if (bank == MT6375_BANK_TCPC_RT2)
++		return ddata->i2c[MT6375_BANK_TCPC];
++	if (bank >= MT6375_NUM_BANKS)
++		return NULL;
++	return ddata->i2c[bank];
 +}
 +
-+/* Charge (uAh) of a number of coulomb counter steps */
-+static s64 mt6375_gauge_car_to_uah(struct mt6375_gauge *gauge, s64 car)
++static int mt6375_regmap_read(void *context, const void *reg_buf, size_t reg_size,
++			      void *val_buf, size_t val_size)
 +{
-+	return mt6375_gauge_scale(gauge,
-+				  div_s64(car * MT6375_FG_CAR_NAH_PER_LSB, 1000));
-+}
-+
-+static int mt6375_gauge_release_latch(struct mt6375_gauge *gauge)
-+{
-+	unsigned int st;
-+	int ret, ret2;
-+
-+	ret = regmap_update_bits(gauge->regmap, MT6375_REG_FGADC_CON3,
-+				 MT6375_FG_SW_READ_PRE | MT6375_FG_SW_CLEAR,
-+				 MT6375_FG_SW_CLEAR);
-+	if (!ret)
-+		ret = regmap_read_poll_timeout(gauge->regmap, MT6375_REG_FGADC_CON2,
-+					       st, !(st & MT6375_FG_LATCHDATA_ST),
-+					       50, 1000);
-+	ret2 = regmap_clear_bits(gauge->regmap, MT6375_REG_FGADC_CON3,
-+				 MT6375_FG_SW_CLEAR);
-+
-+	return ret ?: ret2;
-+}
-+
-+/* Latch and read the current (uA) and the raw coulomb counter */
-+static int mt6375_gauge_read(struct mt6375_gauge *gauge, int *ua, u32 *raw_car)
-+{
-+	unsigned int st;
-+	__le32 car;
-+	__le16 cur;
-+	int ret, ret2;
-+
-+	lockdep_assert_held(&gauge->lock);
-+
-+	/* Data still latched from an earlier failed read would be stale */
-+	ret = regmap_read(gauge->regmap, MT6375_REG_FGADC_CON2, &st);
-+	if (!ret && (st & MT6375_FG_LATCHDATA_ST))
-+		ret = mt6375_gauge_release_latch(gauge);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_update_bits(gauge->regmap, MT6375_REG_FGADC_CON3,
-+				 MT6375_FG_SW_READ_PRE | MT6375_FG_SW_CLEAR,
-+				 MT6375_FG_SW_READ_PRE);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_read_poll_timeout(gauge->regmap, MT6375_REG_FGADC_CON2, st,
-+				       st & MT6375_FG_LATCHDATA_ST, 50, 1000);
-+	if (!ret)
-+		ret = regmap_raw_read(gauge->regmap, MT6375_REG_FGADC_CUR0,
-+				      &cur, sizeof(cur));
-+	if (!ret)
-+		ret = regmap_raw_read(gauge->regmap, MT6375_REG_FGADC_CAR0,
-+				      &car, sizeof(car));
-+
-+	ret2 = mt6375_gauge_release_latch(gauge);
-+	if (ret)
-+		return ret;
-+
-+	/* Both positive while charging */
-+	if (ua) {
-+		s64 na = (s64)(s16)le16_to_cpu(cur) * MT6375_FG_CUR_NA_PER_LSB;
-+
-+		*ua = clamp_t(s64, mt6375_gauge_scale(gauge, div_s64(na, 1000)),
-+			      INT_MIN, INT_MAX);
-+	}
-+	if (raw_car)
-+		*raw_car = le32_to_cpu(car);
-+	return ret2;
-+}
-+
-+static int mt6375_gauge_status(struct mt6375_gauge *gauge, int *status)
-+{
-+	unsigned int stat0, stat;
++	struct mt6375_ddata *ddata = context;
++	struct i2c_client *client;
++	const u8 *reg = reg_buf;
++	struct i2c_msg msgs[2];
 +	int ret;
 +
-+	ret = regmap_read(gauge->regmap, MT6375_REG_CHG_STAT0, &stat0);
-+	if (ret)
-+		return ret;
-+	if (!(stat0 & MT6375_PWR_RDY_MASK)) {
-+		*status = POWER_SUPPLY_STATUS_DISCHARGING;
-+		return 0;
-+	}
++	client = mt6375_bank_client(ddata, reg[0]);
++	if (!client)
++		return -EINVAL;
 +
-+	ret = regmap_read(gauge->regmap, MT6375_REG_CHG_STAT, &stat);
-+	if (ret)
-+		return ret;
-+
-+	switch (FIELD_GET(MT6375_IC_STAT_MASK, stat)) {
-+	case CHG_STAT_TRICKLE:
-+	case CHG_STAT_PRE:
-+	case CHG_STAT_FAST:
-+	case CHG_STAT_EOC:
-+	case CHG_STAT_BKGND:
-+		*status = POWER_SUPPLY_STATUS_CHARGING;
-+		break;
-+	case CHG_STAT_DONE:
-+		*status = POWER_SUPPLY_STATUS_FULL;
-+		break;
-+	case CHG_STAT_OTG:
-+		*status = POWER_SUPPLY_STATUS_DISCHARGING;
-+		break;
-+	default:
-+		*status = POWER_SUPPLY_STATUS_NOT_CHARGING;
-+		break;
-+	}
-+
-+	return 0;
-+}
-+
-+/* Open circuit voltage: battery voltage minus I*R (I positive while charging) */
-+static int mt6375_gauge_ocv(struct mt6375_gauge *gauge, int ua, int *ocv_uv)
-+{
-+	int uv, rbat, ret;
-+
-+	ret = iio_read_channel_processed_scale(gauge->vbat, &uv, 1000);
-+	if (ret < 0)
-+		return ret;
-+
-+	rbat = gauge->info->factory_internal_resistance_uohm;
-+	if (rbat <= 0)
-+		rbat = MT6375_DEFAULT_RBAT_UOHM;
-+
-+	*ocv_uv = uv - div_s64((s64)ua * rbat, 1000000);
-+	return 0;
-+}
-+
-+/* Keep the capacity in the battery backed byte for the next boot */
-+static void mt6375_gauge_save_capacity(struct mt6375_gauge *gauge, int cap)
-+{
-+	u8 val = cap;
-+	int ret;
-+
-+	if (!gauge->soc_cell || cap == gauge->saved_capacity)
-+		return;
-+
-+	ret = nvmem_cell_write(gauge->soc_cell, &val, sizeof(val));
-+	if (ret < 0) {
-+		dev_warn_once(gauge->dev, "Failed to store the capacity: %d\n", ret);
-+		return;
-+	}
-+	gauge->saved_capacity = cap;
-+}
-+
-+/* Remaining charge (uAh) from the coulomb counter since the reference */
-+static int mt6375_gauge_charge_now(struct mt6375_gauge *gauge, int *uah)
-+{
-+	int full = gauge->info->charge_full_design_uah;
-+	int status, ret;
-+	s64 now;
-+	u32 car;
-+
-+	guard(mutex)(&gauge->lock);
-+
-+	ret = mt6375_gauge_read(gauge, NULL, &car);
-+	if (ret)
-+		return ret;
-+
-+	/* End of charge: resync the reference to full */
-+	ret = mt6375_gauge_status(gauge, &status);
-+	if (!ret && status == POWER_SUPPLY_STATUS_FULL) {
-+		gauge->ref_car = car;
-+		gauge->ref_capacity_uah = full;
-+	}
-+
-+	/* The counter wraps around: count the steps modulo 2^32 */
-+	now = gauge->ref_capacity_uah +
-+	      mt6375_gauge_car_to_uah(gauge, (s32)(car - gauge->ref_car));
-+	/* Clamp, and move the reference so it does not run away */
-+	if (now > full || now < 0) {
-+		now = clamp_t(s64, now, 0, full);
-+		gauge->ref_car = car;
-+		gauge->ref_capacity_uah = now;
-+	}
-+
-+	*uah = now;
-+	mt6375_gauge_save_capacity(gauge, DIV_ROUND_CLOSEST_ULL((u64)now * 100, full));
-+	return 0;
-+}
-+
-+static int mt6375_gauge_read_temp(struct mt6375_gauge *gauge, int *temp)
-+{
-+	const struct mt6375_ntc_point *table = gauge->ntc_table;
-+	int baton_uv, ref_uv, current_ua = 0, ret;
-+	s64 sense_uv;
-+	u64 ohms;
-+	unsigned int i;
-+
-+	if (!table)
-+		return -ENODATA;
-+
-+	ret = iio_read_channel_processed_scale(gauge->baton, &baton_uv, 1000);
-+	if (ret < 0)
-+		return ret;
-+	ret = iio_read_channel_processed_scale(gauge->bif_vref, &ref_uv, 1000);
-+	if (ret < 0)
-+		return ret;
-+
-+	if (gauge->thermistor_ground_uohms) {
-+		scoped_guard(mutex, &gauge->lock)
-+			ret = mt6375_gauge_read(gauge, &current_ua, NULL);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	/* The ground offset affects BATON and the measured reference equally. */
-+	sense_uv = baton_uv - div_s64((s64)current_ua * gauge->thermistor_ground_uohms,
-+				     1000000);
-+	if (baton_uv <= 0 || baton_uv >= ref_uv ||
-+	    sense_uv <= 0 || sense_uv > INT_MAX)
-+		return -ENODATA;
-+
-+	ohms = div_u64((u64)sense_uv * gauge->pullup_ohms, ref_uv - baton_uv);
-+	if (gauge->parallel_ohms) {
-+		if (ohms >= gauge->parallel_ohms)
-+			return -ENODATA;
-+		ohms = div_u64(ohms * gauge->parallel_ohms,
-+			       gauge->parallel_ohms - ohms);
-+	}
-+
-+	if (ohms > table[0].ohms || ohms < table[gauge->ntc_points - 1].ohms)
-+		return -ENODATA;
-+
-+	for (i = 1; ohms < table[i].ohms; i++)
-+		;
-+
-+	*temp = table[i - 1].temp +
-+		(s64)div_u64(((s64)table[i].temp - table[i - 1].temp) *
-+			     (table[i - 1].ohms - ohms),
-+			     table[i - 1].ohms - table[i].ohms);
-+
-+	return 0;
-+}
-+
-+static int mt6375_gauge_get_property(struct power_supply *psy,
-+				     enum power_supply_property psp,
-+				     union power_supply_propval *val)
-+{
-+	struct mt6375_gauge *gauge = power_supply_get_drvdata(psy);
-+	int ret, uv, ua, uah;
-+	u32 car;
-+
-+	switch (psp) {
-+	case POWER_SUPPLY_PROP_STATUS:
-+		return mt6375_gauge_status(gauge, &val->intval);
-+	case POWER_SUPPLY_PROP_PRESENT:
-+		val->intval = 1;
-+		return 0;
-+	case POWER_SUPPLY_PROP_VOLTAGE_NOW:
-+		ret = iio_read_channel_processed_scale(gauge->vbat, &uv, 1000);
++	if (reg[0] != MT6375_BANK_TCPC_RT2) {
++		ret = i2c_smbus_read_i2c_block_data(client, reg[1], val_size, val_buf);
 +		if (ret < 0)
 +			return ret;
-+		val->intval = uv;
++		if (ret != val_size)
++			return -EIO;
 +		return 0;
-+	case POWER_SUPPLY_PROP_VOLTAGE_OCV:
-+		scoped_guard(mutex, &gauge->lock)
-+			ret = mt6375_gauge_read(gauge, &ua, NULL);
-+		if (ret)
-+			return ret;
-+		return mt6375_gauge_ocv(gauge, ua, &val->intval);
-+	case POWER_SUPPLY_PROP_CURRENT_NOW:
-+		scoped_guard(mutex, &gauge->lock)
-+			ret = mt6375_gauge_read(gauge, &val->intval, NULL);
-+		return ret;
-+	case POWER_SUPPLY_PROP_CHARGE_COUNTER:
-+		scoped_guard(mutex, &gauge->lock)
-+			ret = mt6375_gauge_read(gauge, NULL, &car);
-+		if (ret)
-+			return ret;
-+		val->intval = clamp_t(s64,
-+				      mt6375_gauge_car_to_uah(gauge, (s32)car),
-+				      INT_MIN, INT_MAX);
-+		return 0;
-+	case POWER_SUPPLY_PROP_CHARGE_NOW:
-+		return mt6375_gauge_charge_now(gauge, &val->intval);
-+	case POWER_SUPPLY_PROP_CAPACITY:
-+		ret = mt6375_gauge_charge_now(gauge, &uah);
-+		if (ret)
-+			return ret;
-+		val->intval = DIV_ROUND_CLOSEST_ULL((u64)uah * 100,
-+						    gauge->info->charge_full_design_uah);
-+		return 0;
-+	case POWER_SUPPLY_PROP_CHARGE_FULL:
-+		val->intval = gauge->info->charge_full_design_uah;
-+		return 0;
-+	case POWER_SUPPLY_PROP_TEMP:
-+		return mt6375_gauge_read_temp(gauge, &val->intval);
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static const enum power_supply_property mt6375_gauge_props[] = {
-+	POWER_SUPPLY_PROP_STATUS,
-+	POWER_SUPPLY_PROP_PRESENT,
-+	POWER_SUPPLY_PROP_VOLTAGE_NOW,
-+	POWER_SUPPLY_PROP_VOLTAGE_OCV,
-+	POWER_SUPPLY_PROP_CURRENT_NOW,
-+	POWER_SUPPLY_PROP_CHARGE_COUNTER,
-+	POWER_SUPPLY_PROP_CHARGE_NOW,
-+	POWER_SUPPLY_PROP_CHARGE_FULL,
-+	POWER_SUPPLY_PROP_CAPACITY,
-+	/* Last: only with the thermistor data of the board */
-+	POWER_SUPPLY_PROP_TEMP,
-+};
-+
-+/* Initial reference: capacity from the OCV, charge from the counter */
-+static int mt6375_gauge_init_capacity(struct mt6375_gauge *gauge)
-+{
-+	int ua, ocv, cap, ret;
-+	u32 car;
-+
-+	guard(mutex)(&gauge->lock);
-+
-+	ret = mt6375_gauge_read(gauge, &ua, &car);
-+	if (ret)
-+		return ret;
-+
-+	ret = mt6375_gauge_ocv(gauge, ua, &ocv);
-+	if (ret)
-+		return ret;
-+
-+	cap = power_supply_batinfo_ocv2cap(gauge->info, ocv, 25);
-+	if (cap < 0)
-+		return cap;
-+
-+	/* The capacity of the last boot, unless the battery changed meanwhile */
-+	if (gauge->soc_cell) {
-+		size_t len;
-+		u8 *buf = nvmem_cell_read(gauge->soc_cell, &len);
-+
-+		if (!IS_ERR(buf)) {
-+			int stored = len ? buf[0] : 0;
-+
-+			kfree(buf);
-+			dev_dbg(gauge->dev, "stored capacity %d%%, OCV estimate %d%%\n",
-+				stored, cap);
-+			if (stored > 0 && stored <= 100 &&
-+			    abs(stored - cap) <= MT6375_STORED_CAP_MAX_DIFF)
-+				cap = stored;
-+		}
 +	}
 +
-+	gauge->ref_car = car;
-+	gauge->ref_capacity_uah = div_u64((u64)gauge->info->charge_full_design_uah *
-+					  cap, 100);
-+	gauge->saved_capacity = -1;
-+	mt6375_gauge_save_capacity(gauge, cap);
-+	dev_dbg(gauge->dev, "initial capacity %d%% (OCV %d uV, I %d uA, gain %u uOhm, shunt %u uOhm, cal %u)\n",
-+		cap, ocv, ua, gauge->gain_uohm, gauge->shunt_uohm,
-+		gauge->cal_permille);
++	/* The second Type-C page takes the full 16 bit address */
++	msgs[0].addr = client->addr;
++	msgs[0].flags = 0;
++	msgs[0].len = 2;
++	msgs[0].buf = (u8 *)reg;
++	msgs[1].addr = client->addr;
++	msgs[1].flags = I2C_M_RD;
++	msgs[1].len = val_size;
++	msgs[1].buf = val_buf;
++
++	ret = i2c_transfer(client->adapter, msgs, ARRAY_SIZE(msgs));
++	if (ret < 0)
++		return ret;
++	if (ret != ARRAY_SIZE(msgs))
++		return -EIO;
 +	return 0;
 +}
++
++static int mt6375_regmap_write(void *context, const void *data, size_t count)
++{
++	struct mt6375_ddata *ddata = context;
++	struct i2c_client *client;
++	const u8 *buf = data;
++	int ret;
++
++	client = mt6375_bank_client(ddata, buf[0]);
++	if (!client)
++		return -EINVAL;
++
++	if (buf[0] == MT6375_BANK_TCPC_RT2) {
++		ret = i2c_master_send(client, data, count);
++		if (ret < 0)
++			return ret;
++		if (ret != count)
++			return -EIO;
++		return 0;
++	}
++
++	return i2c_smbus_write_i2c_block_data(client, buf[1], count - 2, buf + 2);
++}
++
++static const struct regmap_bus mt6375_regmap_bus = {
++	.read = mt6375_regmap_read,
++	.write = mt6375_regmap_write,
++};
 +
 +/*
-+ * Track the end of charge, keep the stored capacity current and tell user
-+ * space about changes, even when nobody reads the capacity.
++ * No register cache: most registers the function drivers use are status, data
++ * or interrupt registers (Type-C alerts, ADC results, gauge counters), and the
++ * few control ones are rarely written.
 + */
-+static void mt6375_gauge_update(struct work_struct *work)
-+{
-+	struct mt6375_gauge *gauge = container_of(to_delayed_work(work),
-+						  struct mt6375_gauge, work);
-+	int full = gauge->info->charge_full_design_uah;
-+	int uah, cap, status;
-+
-+	if (!mt6375_gauge_charge_now(gauge, &uah) &&
-+	    !mt6375_gauge_status(gauge, &status)) {
-+		cap = DIV_ROUND_CLOSEST_ULL((u64)uah * 100, full);
-+		if (cap != gauge->last_capacity || status != gauge->last_status) {
-+			gauge->last_capacity = cap;
-+			gauge->last_status = status;
-+			power_supply_changed(gauge->psy);
-+		}
-+	}
-+
-+	schedule_delayed_work(&gauge->work, MT6375_UPDATE_PERIOD);
-+}
-+
-+/* Report the new charging status soon after the charger input changes */
-+static void mt6375_gauge_external_power_changed(struct power_supply *psy)
-+{
-+	struct mt6375_gauge *gauge = power_supply_get_drvdata(psy);
-+
-+	mod_delayed_work(system_wq, &gauge->work, MT6375_SUPPLY_SETTLE);
-+}
-+
-+static void mt6375_gauge_stop_update(void *data)
-+{
-+	struct mt6375_gauge *gauge = data;
-+
-+	disable_delayed_work_sync(&gauge->work);
-+}
-+
-+/* Battery data and initial capacity, before the battery is visible */
-+static int mt6375_gauge_init(struct power_supply *psy)
-+{
-+	struct mt6375_gauge *gauge = power_supply_get_drvdata(psy);
-+	struct power_supply_battery_info *info = psy->battery_info;
-+	int ret;
-+
-+	if (!info)
-+		return dev_err_probe(gauge->dev, -ENODEV, "No monitored-battery\n");
-+	if (info->ocv_table_size[0] <= 0 || !info->ocv_table[0])
-+		return dev_err_probe(gauge->dev, -EINVAL, "Battery has no OCV table\n");
-+	if (info->charge_full_design_uah <= 0)
-+		return dev_err_probe(gauge->dev, -EINVAL, "Battery has no design capacity\n");
-+	gauge->info = info;
-+
-+	ret = mt6375_gauge_init_capacity(gauge);
-+	if (ret)
-+		return dev_err_probe(gauge->dev, ret, "Failed to estimate the capacity\n");
-+
-+	return 0;
-+}
-+
-+static const struct power_supply_desc mt6375_gauge_desc = {
-+	.name = "mt6375-battery",
-+	.type = POWER_SUPPLY_TYPE_BATTERY,
-+	.properties = mt6375_gauge_props,
-+	.num_properties = ARRAY_SIZE(mt6375_gauge_props),
-+	.get_property = mt6375_gauge_get_property,
-+	.external_power_changed = mt6375_gauge_external_power_changed,
-+	.init = mt6375_gauge_init,
++static const struct regmap_config mt6375_regmap_config = {
++	.reg_bits = 16,
++	.val_bits = 8,
++	.reg_format_endian = REGMAP_ENDIAN_BIG,
++	.max_register = MT6375_REG_MAX,
 +};
 +
-+static int mt6375_gauge_get_thermistor(struct mt6375_gauge *gauge)
++#define MT6375_IRQ(_n)	REGMAP_IRQ_REG_LINE(_n, 8)
++
++/* hwirq = 8 * (register - 0x1d0) + bit */
++static const struct regmap_irq mt6375_irqs[MT6375_NUM_IRQ_REGS * 8] = {
++	MT6375_IRQ(0),   /* fl_pwr_rdy */
++	MT6375_IRQ(1),   /* fl_detach */
++	MT6375_IRQ(2),   /* fl_rechg */
++	MT6375_IRQ(3),   /* fl_chg_done */
++	MT6375_IRQ(4),   /* fl_bk_chg */
++	MT6375_IRQ(5),   /* fl_ieoc */
++	MT6375_IRQ(6),   /* fl_chg_rdy */
++	MT6375_IRQ(7),   /* fl_vbus_gd */
++	MT6375_IRQ(8),   /* fl_vbus_ov */
++	MT6375_IRQ(9),   /* fl_chg_batov */
++	MT6375_IRQ(10),  /* fl_chg_sysov */
++	MT6375_IRQ(11),  /* fl_chg_tout */
++	MT6375_IRQ(12),  /* fl_chg_busuv */
++	MT6375_IRQ(13),  /* fl_chg_threg */
++	MT6375_IRQ(14),  /* fl_chg_aicr */
++	MT6375_IRQ(15),  /* fl_chg_mivr */
++	MT6375_IRQ(16),  /* fl_sys_short */
++	MT6375_IRQ(17),  /* fl_sys_min */
++	MT6375_IRQ(18),  /* fl_aicc_done */
++	MT6375_IRQ(19),  /* fl_pe_done */
++	MT6375_IRQ(21),  /* pp_pgb_evt */
++	MT6375_IRQ(22),  /* ft_dig_thr */
++	MT6375_IRQ(23),  /* fl_wdt */
++	MT6375_IRQ(24),  /* fl_otg_fault */
++	MT6375_IRQ(25),  /* fl_otg_bat_lbp */
++	MT6375_IRQ(26),  /* fl_otg_cc */
++	MT6375_IRQ(27),  /* fl_batpro_done */
++	MT6375_IRQ(29),  /* fl_dcd_done */
++	MT6375_IRQ(30),  /* fl_bc12_hvdcp */
++	MT6375_IRQ(31),  /* fl_bc12_dn */
++	MT6375_IRQ(32),  /* int_chrdet_uv */
++	MT6375_IRQ(33),  /* int_chrdet_ov */
++	MT6375_IRQ(34),  /* int_chrdet_ext */
++	MT6375_IRQ(43),  /* adc_vbat_mon_ov */
++	MT6375_IRQ(44),  /* adc_donei */
++	MT6375_IRQ(64),  /* otp0 */
++	MT6375_IRQ(65),  /* otp1 */
++	MT6375_IRQ(67),  /* qonb_rst */
++	MT6375_IRQ(68),  /* mrstb */
++	MT6375_IRQ(70),  /* vddaov */
++	MT6375_IRQ(104), /* gm30 (fuel gauge) */
++	MT6375_IRQ(112), /* usbid */
++	MT6375_IRQ(120), /* pd (Type-C controller) */
++};
++
++static const struct regmap_irq_chip mt6375_irq_chip = {
++	.name = "mt6375-irqs",
++	.status_base = MT6375_REG_CHG_IRQ0,
++	.ack_base = MT6375_REG_CHG_IRQ0,
++	.mask_base = MT6375_REG_CHG_MSK0,
++	.num_regs = MT6375_NUM_IRQ_REGS,
++	.irqs = mt6375_irqs,
++	.num_irqs = MT6375_NUM_IRQ_REGS * 8,
++	/* The status bits are write-1-to-clear */
++	.init_ack_masked = true,
++};
++
++static const struct mfd_cell mt6375_devices[] = {
++	MFD_CELL_OF("mt6375-adc", NULL, NULL, 0, 0, "mediatek,mt6375-adc"),
++	MFD_CELL_OF("mt6375-charger", NULL, NULL, 0, 0, "mediatek,mt6375-charger"),
++	MFD_CELL_OF("mt6375-tcpc", NULL, NULL, 0, 0, "mediatek,mt6375-tcpc"),
++	MFD_CELL_OF("mt6375-gauge", NULL, NULL, 0, 0, "mediatek,mt6375-gauge"),
++};
++
++static int mt6375_probe(struct i2c_client *i2c)
 +{
-+	const char *table = "mediatek,thermistor-resistance-table";
-+	struct device *dev = gauge->dev;
-+	int count, i, ret;
++	struct device *dev = &i2c->dev;
++	struct mt6375_ddata *ddata;
++	struct regmap *regmap;
++	unsigned int devinfo;
++	int i, ret;
 +
-+	if (!device_property_present(dev, table))
-+		return 0;
-+
-+	count = device_property_count_u32(dev, table);
-+	if (count < 4 || count % 2)
-+		return -EINVAL;
-+
-+	gauge->ntc_points = count / 2;
-+	gauge->ntc_table = devm_kcalloc(dev, gauge->ntc_points,
-+					sizeof(*gauge->ntc_table), GFP_KERNEL);
-+	if (!gauge->ntc_table)
++	ddata = devm_kzalloc(dev, sizeof(*ddata), GFP_KERNEL);
++	if (!ddata)
 +		return -ENOMEM;
 +
-+	ret = device_property_read_u32_array(dev, table, (u32 *)gauge->ntc_table,
-+					     count);
-+	if (ret)
-+		return ret;
-+
-+	for (i = 1; i < gauge->ntc_points; i++) {
-+		if (gauge->ntc_table[i].ohms >= gauge->ntc_table[i - 1].ohms ||
-+		    gauge->ntc_table[i].temp <= gauge->ntc_table[i - 1].temp)
-+			return -EINVAL;
++	for (i = 0; i < MT6375_NUM_BANKS; i++) {
++		if (i == MT6375_BANK_PMU) {
++			ddata->i2c[i] = i2c;
++			continue;
++		}
++		ddata->i2c[i] = devm_i2c_new_dummy_device(dev, i2c->adapter,
++							  mt6375_bank_addr[i]);
++		if (IS_ERR(ddata->i2c[i]))
++			return dev_err_probe(dev, PTR_ERR(ddata->i2c[i]),
++					     "Failed to add I2C client 0x%02x\n",
++					     mt6375_bank_addr[i]);
 +	}
 +
-+	ret = device_property_read_u32(dev, "mediatek,thermistor-pullup-ohms", &gauge->pullup_ohms);
-+	if (ret || !gauge->pullup_ohms)
-+		return ret ?: -EINVAL;
-+	device_property_read_u32(dev, "mediatek,thermistor-parallel-ohms", &gauge->parallel_ohms);
-+	device_property_read_u32(dev, "mediatek,thermistor-ground-micro-ohms",
-+				 &gauge->thermistor_ground_uohms);
++	regmap = devm_regmap_init(dev, &mt6375_regmap_bus, ddata,
++				  &mt6375_regmap_config);
++	if (IS_ERR(regmap))
++		return dev_err_probe(dev, PTR_ERR(regmap), "Failed to init regmap\n");
 +
-+	gauge->baton = devm_iio_channel_get(dev, "baton");
-+	if (IS_ERR(gauge->baton))
-+		return PTR_ERR(gauge->baton);
-+	gauge->bif_vref = devm_iio_channel_get(dev, "bif-vref");
-+	return PTR_ERR_OR_ZERO(gauge->bif_vref);
++	ret = regmap_read(regmap, MT6375_REG_DEV_INFO, &devinfo);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to read device info\n");
++	if (FIELD_GET(MT6375_VENID_MASK, devinfo) != MT6375_VENID)
++		return dev_err_probe(dev, -ENODEV, "Unknown device 0x%02x\n", devinfo);
++
++	dev_info(dev, "MT6375 rev %u\n", devinfo & 0xf);
++
++	ret = devm_regmap_add_irq_chip(dev, regmap, i2c->irq, IRQF_ONESHOT, 0,
++				       &mt6375_irq_chip, &ddata->irq_data);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to add IRQ chip\n");
++
++	return devm_mfd_add_devices(dev, PLATFORM_DEVID_AUTO, mt6375_devices,
++				    ARRAY_SIZE(mt6375_devices), NULL, 0,
++				    regmap_irq_get_domain(ddata->irq_data));
 +}
 +
-+static int mt6375_gauge_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct power_supply_config cfg = {};
-+	struct mt6375_gauge *gauge;
-+	unsigned int sel;
-+	int ret;
-+
-+	gauge = devm_kzalloc(dev, sizeof(*gauge), GFP_KERNEL);
-+	if (!gauge)
-+		return -ENOMEM;
-+
-+	gauge->dev = dev;
-+	gauge->regmap = dev_get_regmap(dev->parent, NULL);
-+	if (!gauge->regmap)
-+		return dev_err_probe(dev, -ENODEV, "No parent regmap\n");
-+
-+	ret = devm_mutex_init(dev, &gauge->lock);
-+	if (ret)
-+		return ret;
-+
-+	gauge->vbat = devm_iio_channel_get(dev, "vbat");
-+	if (IS_ERR(gauge->vbat))
-+		return dev_err_probe(dev, PTR_ERR(gauge->vbat),
-+				     "Failed to get the VBAT ADC channel\n");
-+
-+	/* The bootloader sets the gain for the board's sense resistor */
-+	ret = regmap_read(gauge->regmap, MT6375_REG_FGADC_ANA_ELR4, &sel);
-+	if (ret)
-+		return ret;
-+	gauge->gain_uohm = mt6375_fg_gain_uohm[FIELD_GET(MT6375_FG_GAINERR_SEL, sel)];
-+	/* By default the board's resistor is the one the gain is set for */
-+	gauge->shunt_uohm = gauge->gain_uohm;
-+	device_property_read_u32(dev, "shunt-resistor-micro-ohms",
-+				 &gauge->shunt_uohm);
-+	if (!gauge->shunt_uohm || gauge->shunt_uohm > MT6375_SHUNT_MAX_UOHM)
-+		return dev_err_probe(dev, -EINVAL, "Invalid sense resistor\n");
-+
-+	gauge->cal_permille = 1000;
-+	device_property_read_u32(dev, "mediatek,current-calibration-permille",
-+				 &gauge->cal_permille);
-+	if (gauge->cal_permille < MT6375_CAL_MIN_PERMILLE ||
-+	    gauge->cal_permille > MT6375_CAL_MAX_PERMILLE)
-+		return dev_err_probe(dev, -EINVAL, "Invalid calibration\n");
-+
-+	ret = mt6375_gauge_get_thermistor(gauge);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to configure the battery thermistor\n");
-+
-+	gauge->soc_cell = devm_nvmem_cell_get(dev, "state-of-charge");
-+	if (IS_ERR(gauge->soc_cell)) {
-+		ret = PTR_ERR(gauge->soc_cell);
-+		/* Optional, and so is NVMEM support */
-+		if (ret != -ENOENT && ret != -EOPNOTSUPP)
-+			return dev_err_probe(dev, ret, "Failed to get the capacity storage\n");
-+		gauge->soc_cell = NULL;
-+	}
-+
-+	cfg.drv_data = gauge;
-+	cfg.fwnode = dev_fwnode(dev);
-+
-+	gauge->desc = mt6375_gauge_desc;
-+	/* Temperature is the last property and requires the board's divider data. */
-+	if (!gauge->ntc_table)
-+		gauge->desc.num_properties--;
-+
-+	/* The supply may report changes as soon as it is registered */
-+	gauge->last_capacity = -1;
-+	INIT_DELAYED_WORK(&gauge->work, mt6375_gauge_update);
-+
-+	gauge->psy = devm_power_supply_register(dev, &gauge->desc, &cfg);
-+	if (IS_ERR(gauge->psy))
-+		return dev_err_probe(dev, PTR_ERR(gauge->psy),
-+				     "Failed to register the battery\n");
-+
-+	/* Stopped before the supply goes away, and kept from being requeued */
-+	ret = devm_add_action_or_reset(dev, mt6375_gauge_stop_update, gauge);
-+	if (ret)
-+		return ret;
-+	schedule_delayed_work(&gauge->work, MT6375_UPDATE_PERIOD);
-+
-+	platform_set_drvdata(pdev, gauge);
-+
-+	return 0;
-+}
-+
-+/* Keep the latest capacity for the next boot */
-+static void mt6375_gauge_shutdown(struct platform_device *pdev)
-+{
-+	struct mt6375_gauge *gauge = platform_get_drvdata(pdev);
-+	int uah;
-+
-+	if (gauge)
-+		mt6375_gauge_charge_now(gauge, &uah);
-+}
-+
-+static const struct of_device_id mt6375_gauge_of_match[] = {
-+	{ .compatible = "mediatek,mt6375-gauge" },
++static const struct of_device_id mt6375_of_match[] = {
++	{ .compatible = "mediatek,mt6375" },
 +	{ }
 +};
-+MODULE_DEVICE_TABLE(of, mt6375_gauge_of_match);
++MODULE_DEVICE_TABLE(of, mt6375_of_match);
 +
-+static struct platform_driver mt6375_gauge_driver = {
++static struct i2c_driver mt6375_driver = {
 +	.driver = {
-+		.name = "mt6375-gauge",
-+		.of_match_table = mt6375_gauge_of_match,
++		.name = "mt6375",
++		.of_match_table = mt6375_of_match,
 +	},
-+	.probe = mt6375_gauge_probe,
-+	.shutdown = mt6375_gauge_shutdown,
++	.probe = mt6375_probe,
 +};
-+module_platform_driver(mt6375_gauge_driver);
++module_i2c_driver(mt6375_driver);
 +
-+MODULE_DESCRIPTION("MediaTek MT6375 fuel gauge driver");
++MODULE_DESCRIPTION("MediaTek MT6375 SubPMIC driver");
 +MODULE_LICENSE("GPL");
 
 -- 
