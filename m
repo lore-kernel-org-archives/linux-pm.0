@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150828;
-	b=FGv7pArD8+zncJ5gQ+8qifxDvMmCoQWx5IJdWCoSxAmbiNYzVjImcOp76WBBBa3ZcUgF
-	 Bq+MKoRJsxCR2tv5BZIQNUvq9Wm/6mFJH9IIh7JUpznJ/CC5aO5Z+4DYLMT8KAxo7Au5V
-	 NE1y/K5mi+8wMQJAVSZGmFusttyRZfSjaCwIeSSJJfsNNuOmahGaIYDl+cAA9NVQ6iguL
-	 5bz5SvOiQ4L+FyzacGuDKGMemrRRZ9qRlKeX/IDBjQgg9KIngYKbc9Ec9JXSBqhwAEd8I
-	 Z899LZaJ1JDdfxLKllapXoSVCtFlsfl6S9iJ5QpFIv8O7AbqbXs/3BRJvxbrVqqZ/RA==
+	t=1797150826;
+	b=mZpsPdL6ptm1MszFp9UIa4V5Rk6+IzVEo8M8eVE64trE90X7cC9Etih5exvmRvDKpE/B
+	 vK56Z3qT4PiOl6sVitOn0sHgJe6O5cxTmGHll2aszR+Qsvm0v9RTsaNN7VlevaLWw+2JF
+	 /Lzwp4meN8huAy3fuwU8dnN7auDxUckZk6yhpvXBpbRsVsdUygyHCOJFSqmTVxK3Jw/fS
+	 ZoZkjskdaugpyek1mnUG8imdvzg08GIPUGwz+AoRPULx0wgMgU9ba8TgK4Fbr4P1c0JSI
+	 b/rVgS7a5Rnoz78pY8KY1x53ZXg1b54847IjBVUBpmR1zSWf7ENmr0hvVnG1kIesDog==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150828;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150826;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PNTFxfERiDkHGSPMJcDSQ3qQpl1C8DHsDi5PwswRlsY=;
-	b=EokFYYeCUD+yEItUXfVMiKpSasXZiPL61K0pZOuig+eFsvIG8VkaO6tFwguNduacNbpq
-	 oR3NXBfGRo0GmtD3q3GKvJgoO09WFCbd49krrmRI0fpf9ghtFn8zGXd31mFZAWdZ5VVA8
-	 U78CPSvMsT6frPYKCJIUprpi8vxye1HwYeQ8//faNxi/5Gfr/VnEFMgkusGbBhQf7wQ0G
-	 4AxivJXXTt18rdI9RlE3rHBUauDfW9iiozRMl4bt33Fcb8S5RSU/goFZp0dh8FT2YsZmN
-	 JYuFKbltmUItCVmHn6J/0eHkfl5RP+xYxdVWKYg4l/xSPcEwfxxc3sM+zrjR4bRJmUQ==
+	bh=nEgVw7S+sMjI7oG1Ln3qoSffftFUN6lSA+jN/yHUutM=;
+	b=bLcUzjqHaM8PiOC4pUkM126Y2kX9ymxwr0NqJPtul/t0Wp6IPSqgyLjF8UxEf44tCA/k
+	 tXyw+SD+2rTm8nzIehR5DtSusIWCqQu89VZsTVMMPQZwvGzSyXDNjdHT2XNjwpPiUkoiO
+	 fD0zG6ibLsc8swFZSubF/jwJdrmo5VE4Gt//xKCwV34CPqq1v4wmlaT/vA+Is3geYR1sM
+	 ABjbqABPx8qc+Jea6FMklunbFifLI5OmKHfGUirq5Y3iL7dCFAOPmn/eZ7HC+fsaea14d
+	 USXp+cytgwRau+/l9nrNXmMonISJf8sjDEQzjY8hxcK1q9foIgYNohv849x1LkoCITg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpbxAil9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZiCFerHc;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A517606E43A;
-	Sun, 13 Dec 2026 08:33:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5597060A3819;
+	Sun, 13 Dec 2026 08:33:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpbxAil9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZiCFerHc
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150827;
-	b=UGjbCsgzqF7j1y3AG0ZRgN5GC7yVoZioejpAT6RVL5r1hAA+98p33yNoZI3mDVSK6yX/
-	 vHjtZaSmIe+xvqlQLFlVSuxmp7GhHhndeiRfH8BabHzUkTxQLuRYlX6r5MNaqWULTD9Tb
-	 1wAY3Ncmfsn8VAzHgXsit+24WMby18EBRuJRXpifg4dfcYurddKOSwPlCKUew55B9Edb0
-	 Gx45ZEi4XHEryFXytxwdx9jZBRQTf48ujF4T0pnsh9FkPY2ywXTKerzsczK40HfOW2gMR
-	 wVuLFYZww//zUt7W1myzs1utNCerXNCC7wNErQepsCqMRzEm0zZC1cGL9MUD/ve4n7A==
+	t=1797150826;
+	b=aw1nfH4JSgHyEKOFWdk//po4p5KDPqt9wHTPeyXD9UaMihtZGI2R8/tW8pYZyaSBI5mA
+	 zuN7x0NKuE5+aDdjoiUBGiq8o4mrNcoGIlooa0ABQu7QNwdpcv83MVNNswxcIMi6eT6Ad
+	 LMrpd3FH8/Kf+6OdJr3n+MKgCy3yMSA3qqqjUXQCqELP3IJXiHAGHM0ro1GFSeY9WKAOJ
+	 golD7NDzdvvoq/FpcHkrQmYC4aG8YvQaNwboR2zdrKP9Cv/z47jIrdTydZG87tH8AYhK5
+	 ++lPdY1oKOEAteI/ROslWwXBg5JNBySsBLV3KwQtgK3JpQeTtOFaMNz2FMzQIyhrq0w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150827;
+	c=relaxed/relaxed; t=1797150826;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PNTFxfERiDkHGSPMJcDSQ3qQpl1C8DHsDi5PwswRlsY=;
-	b=Md8aTxWEhH7yFCckWb9uyFxFoWyppQwMvzBxFxQ+3uexEgcOYMZoX/qjE3SedArL9OLq
-	 wx+IdFY/oZdz9n93P1GrjKzkRAaKEgpVbnpyVp1kGjc4apXrTaHRjmeP418iwoKsZsHCq
-	 h8t8FJXqWMMleCZQr22YQcEeBaG9ozzrNCmrtgRucYayoXFnbLnTusgUuRtjpJz/xZyxZ
-	 fMxM953ifR3XOL/KwNR44VRnH8oFz6l6iX3EL3Qslw9b33ZFM+T7QaaHv/qvzaZe0Hk7i
-	 VoegHD1+8DdEMQ1WvOIFui/hb0mlAjbfO9dsItikpgelU09qf+Mn3LwvK2D4X7EsW8A==
+	bh=nEgVw7S+sMjI7oG1Ln3qoSffftFUN6lSA+jN/yHUutM=;
+	b=bMuuLLy9P+FXRTFkGoxJqRzJQqCbiaKgHSzpyvNx3Wp2N1ctxnsHy+Z6LrDhqv+otqnQ
+	 mzoIyuTRdHzmtmBI7C9rU9565BcFOunY2CQDsKt9gZVMyYSLHkFoLYnvjrn4VFLnTuNzw
+	 qI07bPQZK4aAYovB/B9fxiW+2zsMLaMp3BFkp59T9bRMeqO9aqLfrMbnvOQFmfSIgEk1s
+	 UdyL/ef+mP0BAaDrc1B3mJ3XFXGpVJoHvTekqFa126GXJs8mvciDXQn6hddKmxpaHmSne
+	 mYeK9c93P2fDIlB5R+X9mHXlMEG8VQI4+05rFueYbES2Fp8ci0BLrfwqantnv2pI62g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2C43F1F0180F;
-	Sun, 13 Dec 2026 08:33:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150827;
-	bh=PNTFxfERiDkHGSPMJcDSQ3qQpl1C8DHsDi5PwswRlsY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=UpbxAil9+zLY1dU9/kcnI8uwYYF73N+64TaIgfVSQbTB9IZESVICvZqgnAuDTlxlL
-	 WJyKnQt5ZJQkH8Dnuoppl7S3QHoQdmNxm0cnLsOxFc9E51hHNf5RuBdKHZ5VJRzLtf
-	 5Nl2/E/wTm8d6eMrVzUHifKgrG5JoxUa0v85/K9kmAqNOQDA6HVoqF72Z8G7aIFFyZ
-	 TABz/08dJgEMkfsWFKVx82xIlrub9qoAleOCTUQrF6SKdGKfLqyRoHTjdR9wHt65dG
-	 ZROjhcl0smQU0ZA1yTQuJfU6EH3DvYB1VGgizCE9w8jc67VJYMYrqANyfQPnUcm2bm
-	 AEiaE3eqmM/Ew==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A5624532F1;
+	by smtp.kernel.org (Postfix) with ESMTPS id 50C951F0157E;
 	Sun, 13 Dec 2026 08:33:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797150826;
+	bh=nEgVw7S+sMjI7oG1Ln3qoSffftFUN6lSA+jN/yHUutM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ZiCFerHczK+uQ0fPeKgKKsAgWhSpnb6ttLCK01dBnKFb+l0YVT9LcoYmjzEHuk3NN
+	 7velR4zY/6Ct/E2YqurjZegLWXpzl+2SS9dWsfX4Gb49Px/oR4+u6NAm8lAN7cd35A
+	 kSc3ytpEKKUuvJeM4REq2cw3a8HnRPxZoRjgQNN4j2bpHAYXLnkcawdKHqe0Yi5/qT
+	 MmX50/iLU1z0fhxCOpmiL9B7RY/LiTnrEUFHSK1VO2uopJFqptCmCRW3FToZ89vNax
+	 V0wQ9AwMKS9jfrrsIK2+In1SnFUpOnDas/Nlb3m23EKxB60Uz2ia0/5Kio2OyQr0Dt
+	 3EbIbVvYpICvw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D2216532DA;
+	Sun, 13 Dec 2026 08:33:44 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:03:48 +0530
-Subject: [PATCH 6/6] pmdomain: mediatek: Add MT6983 power domains
+Date: Sun, 13 Dec 2026 14:03:44 +0530
+Subject: [PATCH 2/6] pmdomain: mediatek: Support extra SRAM bank enable
+ bits
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-pmdomain-v1-6-325880e0685d@yahoo.com>
+Message-Id: <20261213-aries-pmdomain-v1-2-325880e0685d@yahoo.com>
 References: <20261213-aries-pmdomain-v1-0-325880e0685d@yahoo.com>
 In-Reply-To: <20261213-aries-pmdomain-v1-0-325880e0685d@yahoo.com>
 To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -97,11 +98,11 @@ Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org,
  linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org, 
  phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150822; l=14648;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150822; l=2777;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=IHHdZBArhEi4ctyxo6r/StovnSfd4DoKOIp74BBDr6I=;
- b=bfy4hoj3QIQIAEfIcPy5knyjth7Qi4mIz27Bo3u1hJDzct+qDvenBJsQjslBCMcKOLxMg59Gu
- q3CqTHVEM4SBgpFnl3Tqf08eDpUOgIAnJzHXt4mP8BDR9TMBUJFOvfP
+ bh=il2XhknnyZYMk97rXTkDTYnw7j6WRODZgSH4Qy2xBg0=;
+ b=Lmn/FlpEhKGUHr+auxlSoUqVXKTkFHeLJkseIjtvqrERuwkQHN/l3dQoMvSyHsZf5Zab3Jppn
+ WHS6ow1NdjFBhaj9rKno/bVgzc4OvdW8cg4Je/pdXMvEfbXFe0/fg+R
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -112,404 +113,74 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add the power domain data of the MediaTek MT6983 (Dimensity 9000):
-modem, connectivity, the multimedia infrastructure (MM_INFRA), the two
-display domains (DIS0, DIS1), the audio DSP infrastructure and audio,
-the VCP multimedia processor, camera, and the two video decoder and two
-video encoder domains.
+The SRAM of the MT6983 VCP domain is split into banks, which have their
+own enable bits in a separate SPM register in addition to the usual
+SRAM_PDN bits of the domain.
 
-The register layout and the bus protection steps are based on the
-MediaTek downstream driver. The hierarchy is described in the device
-tree: MM_INFRA feeds the display, camera and VCP domains, the video
-decoder and encoder domains sit below the display ones, and audio below
-the audio DSP infrastructure.
-
-MM_INFRA, DIS0 and DIS1 are kept on. Nothing restores the state of the
-SMI and IOMMU blocks in MM_INFRA yet, and the display path is set up
-once: with DIS0 turned off during s2idle, the CRTC times out waiting for
-a vblank on resume and the next suspend hangs.
+Add an optional register offset and mask for them, set before the SRAM
+is powered on and cleared before it is powered off.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/pmdomain/mediatek/mt6983-pm-domains.h | 346 ++++++++++++++++++++++++++
- drivers/pmdomain/mediatek/mtk-pm-domains.c    |   5 +
- 2 files changed, 351 insertions(+)
+ drivers/pmdomain/mediatek/mtk-pm-domains.c | 15 +++++++++++++++
+ drivers/pmdomain/mediatek/mtk-pm-domains.h |  4 ++++
+ 2 files changed, 19 insertions(+)
 
-diff --git a/drivers/pmdomain/mediatek/mt6983-pm-domains.h b/drivers/pmdomain/mediatek/mt6983-pm-domains.h
-new file mode 100644
-index 000000000000..66a7baca3dcc
---- /dev/null
-+++ b/drivers/pmdomain/mediatek/mt6983-pm-domains.h
-@@ -0,0 +1,346 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+
-+#ifndef __PMDOMAIN_MEDIATEK_MT6983_PM_DOMAINS_H
-+#define __PMDOMAIN_MEDIATEK_MT6983_PM_DOMAINS_H
-+
-+#include <dt-bindings/power/mediatek,mt6983-power.h>
-+#include "mtk-pm-domains.h"
-+
-+#define MT6983_SPM_PWR_STATUS				0x0f34
-+#define MT6983_SPM_PWR_STATUS_2ND			0x0f38
-+
-+#define MT6983_SPM_VDE0_PWR_CON				0x0e34
-+#define MT6983_SPM_VDE1_PWR_CON				0x0e38
-+#define MT6983_SPM_VEN0_PWR_CON				0x0e3c
-+#define MT6983_SPM_VEN1_PWR_CON				0x0e40
-+#define MT6983_SPM_MM_PROC_DORMANT_PWR_CON		0x0e70
-+#define MT6983_SPM_MM_PROC_SRAM_CTRL			0x0f08
-+
-+#define MT6983_VLP_PROT_EN_SET				0x0214
-+#define MT6983_VLP_PROT_EN_CLR				0x0218
-+#define MT6983_VLP_PROT_EN_RDY				0x0220
-+
-+#define MT6983_SPM_CAM_MAIN_PWR_CON		0x0e44
-+#define MT6983_SPM_CAM_VCORE_PWR_CON		0x0e58
-+#define MT6983_SPM_AUDIO_PWR_CON		0x0e14
-+#define MT6983_SPM_ADSP_INFRA_PWR_CON		0x0e1c
-+#define MT6983_SPM_DIS0_PWR_CON			0x0e64
-+#define MT6983_SPM_DIS1_PWR_CON			0x0e68
-+#define MT6983_SPM_MM_INFRA_PWR_CON		0x0e6c
-+
-+#define MT6983_PROT_EN_MM_0_SET				0x0c14
-+#define MT6983_PROT_EN_MM_0_CLR				0x0c18
-+#define MT6983_PROT_EN_MM_0_RDY				0x0c1c
-+#define MT6983_PROT_EN_MM_1_SET				0x0c24
-+#define MT6983_PROT_EN_MM_1_CLR				0x0c28
-+#define MT6983_PROT_EN_MM_1_RDY				0x0c2c
-+#define MT6983_PROT_EN_MM_2_SET			0x0c34
-+#define MT6983_PROT_EN_MM_2_CLR			0x0c38
-+#define MT6983_PROT_EN_MM_2_RDY			0x0c3c
-+#define MT6983_PROT_EN_INFRASYS_STA_0_SET		0x0c44
-+#define MT6983_PROT_EN_INFRASYS_STA_0_CLR		0x0c48
-+#define MT6983_PROT_EN_INFRASYS_STA_0_RDY		0x0c4c
-+#define MT6983_PROT_EN_INFRASYS_STA_1_SET		0x0c54
-+#define MT6983_PROT_EN_INFRASYS_STA_1_CLR		0x0c58
-+#define MT6983_PROT_EN_INFRASYS_STA_1_RDY		0x0c5c
-+#define MT6983_PROT_EN_MCU_STA_0_SET			0x0c94
-+#define MT6983_PROT_EN_MCU_STA_0_CLR			0x0c98
-+#define MT6983_PROT_EN_MCU_STA_0_RDY			0x0c9c
-+
-+#define MT6983_PROT_EN_SUB_INFRA_VDNR_SET	0x0cc4
-+#define MT6983_PROT_EN_SUB_INFRA_VDNR_CLR	0x0cc8
-+#define MT6983_PROT_EN_SUB_INFRA_VDNR_RDY	0x0ccc
-+
-+#define MT6983_PROT_EN_EMISYS_STA_0_SET		0x0c64
-+#define MT6983_PROT_EN_EMISYS_STA_0_CLR		0x0c68
-+#define MT6983_PROT_EN_EMISYS_STA_0_RDY		0x0c6c
-+#define MT6983_PROT_EN_EMISYS_STA_1_SET		0x0c74
-+#define MT6983_PROT_EN_EMISYS_STA_1_CLR		0x0c78
-+#define MT6983_PROT_EN_EMISYS_STA_1_RDY		0x0c7c
-+
-+#define MT6983_PROT_EN_MCU_STA_0_CONN			BIT(1)
-+#define MT6983_PROT_EN_INFRASYS_STA_1_CONN		BIT(12)
-+#define MT6983_PROT_EN_MCU_STA_0_CONN_2ND		BIT(0)
-+#define MT6983_PROT_EN_INFRASYS_STA_0_CONN		BIT(8)
-+
-+#define MT6983_MM_BUS_PROT(_bank, _mask)				\
-+	BUS_PROT_WR_IGN(INFRA, (_mask), MT6983_PROT_EN_MM_##_bank##_SET,	\
-+			MT6983_PROT_EN_MM_##_bank##_CLR,			\
-+			MT6983_PROT_EN_MM_##_bank##_RDY)
-+
-+#define MT6983_VLP_BUS_PROT(_mask)					\
-+	BUS_PROT_WR_IGN(VLP, (_mask), MT6983_VLP_PROT_EN_SET,		\
-+			MT6983_VLP_PROT_EN_CLR, MT6983_VLP_PROT_EN_RDY)
-+
-+#define MT6983_IFR_BUS_PROT(_bank, _mask) \
-+	BUS_PROT_WR_IGN(INFRA, (_mask), MT6983_PROT_EN_##_bank##_SET, \
-+			MT6983_PROT_EN_##_bank##_CLR, MT6983_PROT_EN_##_bank##_RDY)
-+
-+static enum scpsys_bus_prot_block scpsys_bus_prot_blocks_mt6983[] = {
-+	BUS_PROT_BLOCK_INFRA,
-+	BUS_PROT_BLOCK_VLP,
-+};
-+
-+static const struct scpsys_domain_data scpsys_domain_data_mt6983[] = {
-+	[MT6983_POWER_DOMAIN_CONN] = {
-+		.name = "conn",
-+		.sta_mask = BIT(1),
-+		.ctl_offs = 0xe04,
-+		.pwr_sta_offs = MT6983_SPM_PWR_STATUS,
-+		.pwr_sta2nd_offs = MT6983_SPM_PWR_STATUS_2ND,
-+		.bp_cfg = {
-+			BUS_PROT_WR_IGN(INFRA,
-+					MT6983_PROT_EN_MCU_STA_0_CONN,
-+					MT6983_PROT_EN_MCU_STA_0_SET,
-+					MT6983_PROT_EN_MCU_STA_0_CLR,
-+					MT6983_PROT_EN_MCU_STA_0_RDY),
-+			BUS_PROT_WR_IGN(INFRA,
-+					MT6983_PROT_EN_INFRASYS_STA_1_CONN,
-+					MT6983_PROT_EN_INFRASYS_STA_1_SET,
-+					MT6983_PROT_EN_INFRASYS_STA_1_CLR,
-+					MT6983_PROT_EN_INFRASYS_STA_1_RDY),
-+			BUS_PROT_WR_IGN(INFRA,
-+					MT6983_PROT_EN_MCU_STA_0_CONN_2ND,
-+					MT6983_PROT_EN_MCU_STA_0_SET,
-+					MT6983_PROT_EN_MCU_STA_0_CLR,
-+					MT6983_PROT_EN_MCU_STA_0_RDY),
-+			BUS_PROT_WR_IGN(INFRA,
-+					MT6983_PROT_EN_INFRASYS_STA_0_CONN,
-+					MT6983_PROT_EN_INFRASYS_STA_0_SET,
-+					MT6983_PROT_EN_INFRASYS_STA_0_CLR,
-+					MT6983_PROT_EN_INFRASYS_STA_0_RDY),
-+		},
-+		.caps = MTK_SCPD_KEEP_DEFAULT_OFF | MTK_SCPD_ACTIVE_WAKEUP,
-+	},
-+	[MT6983_POWER_DOMAIN_MM_INFRA] = {
-+		.name = "mm_infra",
-+		.sta_mask = BIT(30),
-+		.sta2nd_mask = BIT(31),
-+		.ctl_offs = MT6983_SPM_MM_INFRA_PWR_CON,
-+		.pwr_sta_offs = MT6983_SPM_MM_INFRA_PWR_CON,
-+		.pwr_sta2nd_offs = MT6983_SPM_MM_INFRA_PWR_CON,
-+		.sram_pdn_bits = BIT(8),
-+		.sram_pdn_ack_bits = BIT(12),
-+		.bp_cfg = {
-+			MT6983_MM_BUS_PROT(0, BIT(0) | BIT(2) | BIT(4) | BIT(6)),
-+			MT6983_MM_BUS_PROT(1, BIT(4) | BIT(6)),
-+			MT6983_MM_BUS_PROT(2, BIT(12)),
-+			MT6983_IFR_BUS_PROT(INFRASYS_STA_1, BIT(11)),
-+			MT6983_MM_BUS_PROT(0, BIT(9) | BIT(11) | BIT(13) | BIT(15) |
-+					   BIT(17) | BIT(19) | BIT(21) | BIT(23) |
-+					   BIT(25) | BIT(27) | BIT(29) | BIT(31)),
-+			MT6983_MM_BUS_PROT(1, BIT(1) | BIT(3) | BIT(9) | BIT(11) |
-+					   BIT(13) | BIT(15) | BIT(17) | BIT(19) |
-+					   BIT(21) | BIT(23) | BIT(25) | BIT(27) |
-+					   BIT(29) | BIT(31)),
-+			MT6983_MM_BUS_PROT(2, BIT(15) | BIT(17)),
-+			MT6983_IFR_BUS_PROT(INFRASYS_STA_0, BIT(14) | BIT(15)),
-+			MT6983_IFR_BUS_PROT(EMISYS_STA_0, BIT(20) | BIT(21)),
-+			MT6983_IFR_BUS_PROT(EMISYS_STA_1, BIT(20) | BIT(21)),
-+		},
-+		/*
-+		 * The SMI common and IOMMU state of the multimedia subsystem is
-+		 * lost when this domain is off, and nothing restores it yet.
-+		 */
-+		.caps = MTK_SCPD_ALWAYS_ON,
-+	},
-+	[MT6983_POWER_DOMAIN_ADSP_INFRA] = {
-+		.name = "adsp_infra",
-+		.sta_mask = BIT(30),
-+		.sta2nd_mask = BIT(31),
-+		.ctl_offs = MT6983_SPM_ADSP_INFRA_PWR_CON,
-+		.pwr_sta_offs = MT6983_SPM_ADSP_INFRA_PWR_CON,
-+		.pwr_sta2nd_offs = MT6983_SPM_ADSP_INFRA_PWR_CON,
-+		.bp_cfg = {
-+			MT6983_VLP_BUS_PROT(BIT(18) | BIT(19) | GENMASK(30, 26)),
-+			MT6983_IFR_BUS_PROT(INFRASYS_STA_1, BIT(8)),
-+			MT6983_VLP_BUS_PROT(BIT(21) | BIT(25) | BIT(31)),
-+			MT6983_IFR_BUS_PROT(INFRASYS_STA_0, BIT(4) | BIT(5)),
-+		},
-+	},
-+	[MT6983_POWER_DOMAIN_DIS0] = {
-+		.name = "dis0",
-+		.sta_mask = BIT(30),
-+		.sta2nd_mask = BIT(31),
-+		.ctl_offs = MT6983_SPM_DIS0_PWR_CON,
-+		.pwr_sta_offs = MT6983_SPM_DIS0_PWR_CON,
-+		.pwr_sta2nd_offs = MT6983_SPM_DIS0_PWR_CON,
-+		.sram_pdn_bits = BIT(8),
-+		.sram_pdn_ack_bits = BIT(12),
-+		.bp_cfg = {
-+			MT6983_MM_BUS_PROT(0, BIT(8) | BIT(30)),
-+			MT6983_MM_BUS_PROT(1, BIT(10)),
-+			MT6983_MM_BUS_PROT(0, BIT(9) | BIT(31)),
-+			MT6983_MM_BUS_PROT(1, BIT(11)),
-+		},
-+		/*
-+		 * The display path (mmsys routing, PQ chain) is configured once
-+		 * and not restored after a power cycle: keep it on for now.
-+		 */
-+		.caps = MTK_SCPD_ALWAYS_ON,
-+	},
-+	[MT6983_POWER_DOMAIN_DIS1] = {
-+		.name = "dis1",
-+		.sta_mask = BIT(30),
-+		.sta2nd_mask = BIT(31),
-+		.ctl_offs = MT6983_SPM_DIS1_PWR_CON,
-+		.pwr_sta_offs = MT6983_SPM_DIS1_PWR_CON,
-+		.pwr_sta2nd_offs = MT6983_SPM_DIS1_PWR_CON,
-+		.bp_cfg = {
-+			MT6983_MM_BUS_PROT(1, BIT(0) | BIT(2) | BIT(12)),
-+			MT6983_MM_BUS_PROT(1, BIT(1) | BIT(3) | BIT(13)),
-+		},
-+		/*
-+		 * The display path (mmsys routing, PQ chain) is configured once
-+		 * and not restored after a power cycle: keep it on for now.
-+		 */
-+		.caps = MTK_SCPD_ALWAYS_ON,
-+	},
-+	[MT6983_POWER_DOMAIN_AUDIO] = {
-+		.name = "audio",
-+		.sta_mask = BIT(30),
-+		.sta2nd_mask = BIT(31),
-+		.ctl_offs = MT6983_SPM_AUDIO_PWR_CON,
-+		.pwr_sta_offs = MT6983_SPM_AUDIO_PWR_CON,
-+		.pwr_sta2nd_offs = MT6983_SPM_AUDIO_PWR_CON,
-+		.sram_pdn_bits = BIT(8),
-+		.sram_pdn_ack_bits = BIT(12),
-+		.bp_cfg = {
-+			MT6983_VLP_BUS_PROT(BIT(20) | BIT(22)),
-+		},
-+	},
-+	[MT6983_POWER_DOMAIN_MM_PROC_DORMANT] = {
-+		.name = "mm-proc-dormant",
-+		.sta_mask = BIT(30),
-+		.sta2nd_mask = BIT(31),
-+		.ctl_offs = MT6983_SPM_MM_PROC_DORMANT_PWR_CON,
-+		.pwr_sta_offs = MT6983_SPM_MM_PROC_DORMANT_PWR_CON,
-+		.pwr_sta2nd_offs = MT6983_SPM_MM_PROC_DORMANT_PWR_CON,
-+		.sram_pdn_bits = BIT(9),
-+		.sram_pdn_ack_bits = BIT(13),
-+		.sram_bank_offs = MT6983_SPM_MM_PROC_SRAM_CTRL,
-+		.sram_bank_bits = GENMASK(11, 8),
-+		.bp_cfg = {
-+			BUS_PROT_WR_IGN(VLP, GENMASK(11, 10),
-+					MT6983_VLP_PROT_EN_SET,
-+					MT6983_VLP_PROT_EN_CLR, MT6983_VLP_PROT_EN_RDY),
-+			BUS_PROT_WR_IGN(VLP, GENMASK(13, 12),
-+					MT6983_VLP_PROT_EN_SET,
-+					MT6983_VLP_PROT_EN_CLR, MT6983_VLP_PROT_EN_RDY),
-+		},
-+		.caps = MTK_SCPD_KEEP_DEFAULT_OFF | MTK_SCPD_SRAM_ISO |
-+			MTK_SCPD_SRAM_PDN_INVERTED,
-+	},
-+	[MT6983_POWER_DOMAIN_VDE0] = {
-+		.name = "vdec0",
-+		.sta_mask = BIT(30),
-+		.sta2nd_mask = BIT(31),
-+		.ctl_offs = MT6983_SPM_VDE0_PWR_CON,
-+		.pwr_sta_offs = MT6983_SPM_VDE0_PWR_CON,
-+		.pwr_sta2nd_offs = MT6983_SPM_VDE0_PWR_CON,
-+		.sram_pdn_bits = BIT(8),
-+		.sram_pdn_ack_bits = BIT(12),
-+		.bp_cfg = {
-+			MT6983_MM_BUS_PROT(0, BIT(10)),
-+			MT6983_MM_BUS_PROT(1, BIT(26) | BIT(30)),
-+			MT6983_MM_BUS_PROT(0, BIT(11)),
-+			MT6983_MM_BUS_PROT(1, BIT(27) | BIT(31)),
-+		},
-+		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
-+	},
-+	[MT6983_POWER_DOMAIN_VDE1] = {
-+		.name = "vdec1",
-+		.sta_mask = BIT(30),
-+		.sta2nd_mask = BIT(31),
-+		.ctl_offs = MT6983_SPM_VDE1_PWR_CON,
-+		.pwr_sta_offs = MT6983_SPM_VDE1_PWR_CON,
-+		.pwr_sta2nd_offs = MT6983_SPM_VDE1_PWR_CON,
-+		.sram_pdn_bits = BIT(8),
-+		.sram_pdn_ack_bits = BIT(12),
-+		.bp_cfg = {
-+			MT6983_MM_BUS_PROT(0, BIT(20)),
-+			MT6983_MM_BUS_PROT(1, BIT(24)),
-+			MT6983_MM_BUS_PROT(0, BIT(21)),
-+			MT6983_MM_BUS_PROT(1, BIT(25)),
-+		},
-+		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
-+	},
-+	[MT6983_POWER_DOMAIN_CAM_VCORE] = {
-+		.name = "cam_vcore",
-+		.sta_mask = BIT(30),
-+		.sta2nd_mask = BIT(31),
-+		.ctl_offs = MT6983_SPM_CAM_VCORE_PWR_CON,
-+		.pwr_sta_offs = MT6983_SPM_CAM_VCORE_PWR_CON,
-+		.pwr_sta2nd_offs = MT6983_SPM_CAM_VCORE_PWR_CON,
-+		.bp_cfg = {
-+			MT6983_IFR_BUS_PROT(MM_2, BIT(4) | BIT(6) | BIT(8)),
-+			MT6983_IFR_BUS_PROT(SUB_INFRA_VDNR, BIT(12)),
-+			MT6983_IFR_BUS_PROT(MM_0, BIT(17) | BIT(27)),
-+			MT6983_IFR_BUS_PROT(MM_1, BIT(19)),
-+			MT6983_IFR_BUS_PROT(INFRASYS_STA_0, BIT(13)),
-+		},
-+		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
-+	},
-+	[MT6983_POWER_DOMAIN_CAM_MAIN] = {
-+		.name = "cam_main",
-+		.sta_mask = BIT(30),
-+		.sta2nd_mask = BIT(31),
-+		.ctl_offs = MT6983_SPM_CAM_MAIN_PWR_CON,
-+		.pwr_sta_offs = MT6983_SPM_CAM_MAIN_PWR_CON,
-+		.pwr_sta2nd_offs = MT6983_SPM_CAM_MAIN_PWR_CON,
-+		.sram_pdn_bits = BIT(8),
-+		.sram_pdn_ack_bits = BIT(12),
-+		.bp_cfg = {
-+			MT6983_IFR_BUS_PROT(MM_0, BIT(16) | BIT(26)),
-+			MT6983_IFR_BUS_PROT(MM_1, BIT(18)),
-+			MT6983_IFR_BUS_PROT(SUB_INFRA_VDNR, BIT(10)),
-+			MT6983_IFR_BUS_PROT(MM_2, BIT(5) | BIT(7) | BIT(9)),
-+			MT6983_IFR_BUS_PROT(SUB_INFRA_VDNR, BIT(11)),
-+		},
-+		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
-+	},
-+	[MT6983_POWER_DOMAIN_VEN0] = {
-+		.name = "venc0",
-+		.sta_mask = BIT(30),
-+		.sta2nd_mask = BIT(31),
-+		.ctl_offs = MT6983_SPM_VEN0_PWR_CON,
-+		.pwr_sta_offs = MT6983_SPM_VEN0_PWR_CON,
-+		.pwr_sta2nd_offs = MT6983_SPM_VEN0_PWR_CON,
-+		.sram_pdn_bits = BIT(8),
-+		.sram_pdn_ack_bits = BIT(12),
-+		.bp_cfg = {
-+			MT6983_MM_BUS_PROT(0, BIT(12)),
-+			MT6983_MM_BUS_PROT(1, BIT(14)),
-+			MT6983_MM_BUS_PROT(0, BIT(13)),
-+			MT6983_MM_BUS_PROT(1, BIT(15)),
-+		},
-+		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
-+	},
-+	[MT6983_POWER_DOMAIN_VEN1] = {
-+		.name = "venc1",
-+		.sta_mask = BIT(30),
-+		.sta2nd_mask = BIT(31),
-+		.ctl_offs = MT6983_SPM_VEN1_PWR_CON,
-+		.pwr_sta_offs = MT6983_SPM_VEN1_PWR_CON,
-+		.pwr_sta2nd_offs = MT6983_SPM_VEN1_PWR_CON,
-+		.sram_pdn_bits = BIT(8),
-+		.sram_pdn_ack_bits = BIT(12),
-+		.bp_cfg = {
-+			MT6983_MM_BUS_PROT(0, BIT(22)),
-+			MT6983_MM_BUS_PROT(1, BIT(16)),
-+			MT6983_MM_BUS_PROT(0, BIT(23)),
-+			MT6983_MM_BUS_PROT(1, BIT(17)),
-+		},
-+		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
-+	},
-+};
-+
-+static const struct scpsys_soc_data mt6983_scpsys_data = {
-+	.domains_data = scpsys_domain_data_mt6983,
-+	.num_domains = ARRAY_SIZE(scpsys_domain_data_mt6983),
-+	.bus_prot_blocks = scpsys_bus_prot_blocks_mt6983,
-+	.num_bus_prot_blocks = ARRAY_SIZE(scpsys_bus_prot_blocks_mt6983),
-+	.num_optional_bus_prot_blocks = 1,
-+};
-+
-+#endif /* __PMDOMAIN_MEDIATEK_MT6983_PM_DOMAINS_H */
 diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.c b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-index 663490a58b4d..ce38966be82e 100644
+index 6ec77ed0dd66..29759aee5107 100644
 --- a/drivers/pmdomain/mediatek/mtk-pm-domains.c
 +++ b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-@@ -22,6 +22,7 @@
- #include "mt6795-pm-domains.h"
- #include "mt6858-pm-domains.h"
- #include "mt6893-pm-domains.h"
-+#include "mt6983-pm-domains.h"
- #include "mt8167-pm-domains.h"
- #include "mt8173-pm-domains.h"
- #include "mt8183-pm-domains.h"
-@@ -1345,6 +1346,10 @@ static const struct of_device_id scpsys_of_match[] = {
- 		.compatible = "mediatek,mt6893-power-controller",
- 		.data = &mt6893_scpsys_data,
- 	},
-+	{
-+		.compatible = "mediatek,mt6983-power-controller",
-+		.data = &mt6983_scpsys_data,
-+	},
- 	{
- 		.compatible = "mediatek,mt8167-power-controller",
- 		.data = &mt8167_scpsys_data,
+@@ -146,6 +146,13 @@ static int scpsys_sram_enable(struct scpsys_domain *pd)
+ 	unsigned int tmp;
+ 	int ret;
+ 
++	if (pd->data->sram_bank_bits) {
++		ret = regmap_set_bits(scpsys->base, pd->data->sram_bank_offs,
++				      pd->data->sram_bank_bits);
++		if (ret)
++			return ret;
++	}
++
+ 	if (MTK_SCPD_CAPS(pd, MTK_SCPD_SRAM_PDN_INVERTED)) {
+ 		regmap_set_bits(scpsys->base, pd->data->ctl_offs, pd->data->sram_pdn_bits);
+ 		expected_ack = pdn_ack;
+@@ -175,6 +182,14 @@ static int scpsys_sram_disable(struct scpsys_domain *pd)
+ 	u32 expected_ack, pdn_ack = pd->data->sram_pdn_ack_bits;
+ 	struct scpsys *scpsys = pd->scpsys;
+ 	unsigned int tmp;
++	int ret;
++
++	if (pd->data->sram_bank_bits) {
++		ret = regmap_clear_bits(scpsys->base, pd->data->sram_bank_offs,
++					pd->data->sram_bank_bits);
++		if (ret)
++			return ret;
++	}
+ 
+ 	if (MTK_SCPD_CAPS(pd, MTK_SCPD_SRAM_ISO)) {
+ 		regmap_set_bits(scpsys->base, pd->data->ctl_offs, PWR_SRAM_CLKISO_BIT);
+diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.h b/drivers/pmdomain/mediatek/mtk-pm-domains.h
+index 45da83e9d649..a6ea5b343bf7 100644
+--- a/drivers/pmdomain/mediatek/mtk-pm-domains.h
++++ b/drivers/pmdomain/mediatek/mtk-pm-domains.h
+@@ -160,6 +160,8 @@ enum scpsys_mtcmos_type {
+  * @ctl_offs: The offset for main power control register.
+  * @sram_pdn_bits: The mask for sram power control bits.
+  * @sram_pdn_ack_bits: The mask for sram power control acked bits.
++ * @sram_bank_offs: Offset of the additional SRAM bank enable register.
++ * @sram_bank_bits: Active-high enable bits for additional SRAM banks.
+  * @ext_buck_iso_offs: The offset for external buck isolation
+  * @ext_buck_iso_mask: The mask for external buck isolation
+  * @caps: The flag for active wake-up action.
+@@ -173,6 +175,8 @@ struct scpsys_domain_data {
+ 	int ctl_offs;
+ 	u32 sram_pdn_bits;
+ 	u32 sram_pdn_ack_bits;
++	u32 sram_bank_offs;
++	u32 sram_bank_bits;
+ 	int ext_buck_iso_offs;
+ 	u32 ext_buck_iso_mask;
+ 	u16 caps;
 
 -- 
 2.56.1
