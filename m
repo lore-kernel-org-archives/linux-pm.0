@@ -1,98 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797168800;
-	b=CoPVsw789LPZNG/6Y+otQTW8sU+0Ro1JSoj3CXA/QQrUn9tT912gjgFwHiJCdgE9b5+q
-	 IJtHM3j0eHMM+5l7zC6MSGol8XfaI2kG1EFn6ZC2k1j15sFORcie1h0tMGDoRwjvwtOyr
-	 wYojB8pmCcH557bq144twcC2L1Sjaa7fk3tDJhrzUOcilTdCn0KKvfNPZfYY229IY3exc
-	 cRbz/PHhUJOig9EXs3gqUUUI9WnuJDonunpXAM+zxE0vNFxgLr5OlTOPH2KajCn+qgT7G
-	 dHjBMjRkP7zEotM/X3urxH+ZXNYwD5d8/rjfBwoZ6OJe0JkkBuY1q0obeCCgJtfLrKA==
+	t=1797169687;
+	b=IaehyNwnNb7SKn8ZgE/ZDssXoDFRhtHNXlhtgj7PLdxzrFCDglLNSCjkFQkYgPOkH5hn
+	 ax9h+II4G8ogN7s+lz0nJk6itQZbIbaIAGONEb6sf+BgKX/wgKny1C74uSJ8vYceLTM5/
+	 3YzF882pYe3ifP1FlEW/WFRMCUmWNWZZdcsm8+cCllWqKm7ntgOOHovX39z3tDkpICOow
+	 K+21g0SBM86DDO2aYplfvjI0LXSH7c6CDUcbCR6sIVcmj56QG+Szrsrx+K/dWWTtW08ZQ
+	 wINMAyK5P/Yeuzb1drKSQHLE/Oxcuz4bHFL6po3WBNJZERqBb6OPXyJebWiWc+DbP/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797168800;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=zAzL0Pr5nVRo15nr7H2ZWR1eoMR+RXI+oobx6dXuhCs=;
-	b=Gw9pfGJwl9GQY+QLTqAh7RGUk+eGmjjyTLVzhVxV1m6N4zWf31QfCRdvKTd5IaDbibVK
-	 fmK/yxNjNCJij0CNZLQ7RERF86JAKvAdBZvWtdi391uCiUplwiAwxSnc0XurRtlKkY7XX
-	 BXJLkL941WM8NfIagcN+gAEadIGbhlXZ5HmBTUI3OsJOxecrpjBcsjEu032aSevENgFeU
-	 gzepKglWSBNGpAaz3ILsLQ7cCFsQEhhlPyoh1wh2BM0LqBPx9d53VzMNIcNpSeQ5EJn39
-	 9K/ts1SHZDLu9L8TCjKlkJDD/X7CQ7usCUyeGjcCTplO5ALdg+F/ZF1wWLO69TRN1mA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797169687;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=GaBZXQaeu9e9hide2b2A1V0VtWYI+ek9DrEa2mZt16Q=;
+	b=LbvyxgdxtySEzNlxqlAMcyYBsVEkHSUHGaDQoQiJxQtqrkzjNiO/UF1E3sO4FmVD2PWh
+	 eUBU1e8RPc+J0uFQa0hl+hreThvb+tHVA4qb8m2ZgAs814OgoCou5xlhMQBMoFtmXHdaL
+	 xcwhkkwmjdBx/aIW0wxWvbt4VoUNtx7Xjgf8BB7jg3BlXJOHRubCuExtbT9rZUBwiARCM
+	 PTG9xJZ3NvSW81lX6N1wRU8a/s4e+BDqeavJqk0VeXXG9KMohijEcQefylNujnEfsxb4p
+	 3KUBDXwACPiXd8LE0+fhWMPz4vmJKNmu/Ju1yr8iBCT1isOL8oGAgIsratj+7w4NaUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uXJK8XJE;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SfLcFaUh;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NTD3jdjd;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7110F606A31D
-	for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 13:33:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7110F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4804D606A32C
+	for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 13:48:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4804D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uXJK8XJE
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b9070d53a7so39341a91.2
-        for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 05:33:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SfLcFaUh;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NTD3jdjd
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCIbdDv2777559
+	for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 13:48:05 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	GaBZXQaeu9e9hide2b2A1V0VtWYI+ek9DrEa2mZt16Q=; b=SfLcFaUhOqFmkwhI
+	Od8JL33IMP5UAnO6rXxKaGhEIj6fY0mBmS/du/0L8jE+s9+aF1Jmx9U3p1YfShNY
+	eMW2lxgwvyB41xobenXYAymX8NMMrPoi0FicaUjIVArMSjZniEkehjPTp3AAW71k
+	BOSu7WnL0FavsnXC1b2CAnDjxwzL1lpAEs+4ht0WTmYIi+F7b1CMkVtyOUh8qD52
+	JtS25SOZSIQJUedEjlLyQUIN8x68hioieO3ABR/7HolfDViPzcCX2u+5GDhx6QBT
+	oo5cWcfjkZg+3Vk3GMtfbzI080uOVbw9S1AcW9JapsvPFJYja/XPv4bwAdvjAqn1
+	T6oFIA==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyfqtr6r-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 13:48:05 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b4ca90ed93so1263308a91.3
+        for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 05:48:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797168800; x=1797773600; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zAzL0Pr5nVRo15nr7H2ZWR1eoMR+RXI+oobx6dXuhCs=;
-        b=uXJK8XJE2Bttn4zBYifPdu6drxUvFCnscO3alPseBip04arPAD8fusQpFqEuOKvDHV
-         j8PJJMTx+fIoO8Em2q+JUmSn7hEys1rW5oxb2uVaxMQfEcBTxvtepouCethMisSbwGjY
-         AXiqoZsIkd6oxaf1i/LSfd5mD37SApJLvGgxwHqCDkI0qxobwtXz1jm5xQ81iB0O6bYI
-         FZF76qRjZER+uIGin3ew0J9ujuDqjbUv/XUxITtabdmvJwomsUW8YM3QE9J4zsL2cUFw
-         MwYX0n3qwrq6wRRUlbJ/nX00N+NHu5Dw4r8Px6Fk0N7oDLvxhblrDZ96N6h7OTDGeQYl
-         n00Q==
+        d=oss.qualcomm.com; s=google; t=1797169685; x=1797774485; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GaBZXQaeu9e9hide2b2A1V0VtWYI+ek9DrEa2mZt16Q=;
+        b=NTD3jdjdP2V/3GFcPdZ6hto1PtGM8dsIShQgcevrXF14s7fUmRm2TE9es11ZF5xIAh
+         45kJLuiRb4kmTAEqR6Bme9FCzzwH0mQAUGw+CqLkRe/SbX4mh3D9CQtd3WH74yd0ageQ
+         PbBQaI0BqRud2rbKJAkLXyOihrpJqp7TbzADITU+WPBxmSJLDhtevWSVYnqeAIzP+cZr
+         MUqZP/e+em+y09klPiqEN8Nv1l/WZoE9O6MyKOHEWptvPtBB3jC0vqVrlhtEKoKLQJHu
+         1KCd1I48zVdkAQpBPgwbwE+2SMSxNhY5yt0C7hfgdqefjMngwv+sy2n88ctoUkb9fdih
+         dB6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797168800; x=1797773600;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zAzL0Pr5nVRo15nr7H2ZWR1eoMR+RXI+oobx6dXuhCs=;
-        b=gdNUIFKSWYoJ+nmG4UY/nv+SZChjxhqhohhReh8aLKzlI2/YrdGDSikUh1RzwhZnX5
-         ayu804cHv/YChIhu7bzo2Tq3gDThGu/uxzA7xkEjNKCSDWBYoMxdmeu7efqlp87SKztp
-         acUdlSm5SqNjkAyhy6oFi/qyy+DwzRrGZeidk02vWkvJmE3hB8C/ZCDnL7+LAAU6AZu+
-         dr6iVYyeIne58KCbRtHK9p2e3X0Tjl0zSowhn028zS5HdiN1z9+4Tp4V1Ijkh0tyzKhM
-         kZglA2u9ePjBU5bNPCwXZHbTuZohxwPw2w/KP/sxqjYocXZHjZTf5oaiTVG8/vQ06gey
-         4pEw==
-X-Forwarded-Encrypted: i=1; AL+hErEl9WjKtcQj6IOBZNMAkjdiomLtGYfJAFRMH6UfodnINWnM4qJYBJWiinwauekbEDC71s+7ys1LNg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFRI8ROz/7tLouDrdCD07L6dVlhHmK+qOlPQmzc3vGTspovh+tw
-	aFrNWFNzu5Z/X8vOc/1k83HQTx20FlqHM6UdaQrwcNyj+WcLYD05kdNoV6zLlWxQaCY=
-X-Gm-Gg: AZFdTZepb8x6/gqFCpWL+UYNcv472u4nTAKogEPdiJlY0l6Xfyt+de1pgTAUvci/a2M
-	lz3d/zJviIhvbz8Qu2hLgtu8wnPJePzYTQJd4JGHg2lZp04nnE0TvKC43Y6Z86TJtwRlDM/fqMi
-	gKa6ECP5DktnXMxkFyGA3vnxqO2scp9yCE/qWfxWRi4AJKUHXKvq44WHHsD1fVdsH7JiGdIAy7R
-	mhPK5VgtOEe7Kb6xPtj5CfMaWLAO9cEGoe/gEBvwZfzt3WG+YPicsZN0M+BxxbxNOPPOihP6sJJ
-	BqdUTGOvuf6Afz5lFQ0Y04qLsxBeXqqE6waq6RBr8fSIYor6mQ+jhbEjrYO5IJDEbSRvCK7uH6Y
-	QOL/CtUpbgwq/+ipIdlBqcrNGVzCSCjCYHhGeRlxKIOfz7FWP7TgKX+22CZ8JpfxlbH3dtvldSz
-	gkp6uc0ritGxQ4KpmWH+55FVdn4x0vp/Ia08qhln2sWI6OQuDcWNwsFE4oW4/k84128YmTkbFvY
-	1mSLAZv/y5ysajx1i41vj4i4c3qVjtzIVfMTLYBXeXEZLqOqOmaHNP60el8t2Q7x4wEWJeewONX
-	dWx6+J/O9G1L5tCzGDZekZbi3P6LFuE7GfBT7ywgWQTQWObL1Y9i2uS99ocI/Akgvt55wJyvW4P
-	GGmE6iyrsyS1bVbcMycSV3tUkq6STO+PFxhJQKW37czX1cBXbh228NJzTjYWOBOnrEFduh/hJQx
-	Nh2cNK9mjYRhvgGW0AofSZTes=
-X-Received: by 2002:a17:90b:314c:b0:3b7:dc53:d76c with SMTP id 98e67ed59e1d1-3b8e9fee66dmr2504591a91.30.1797168799621;
-        Sun, 13 Dec 2026 05:33:19 -0800 (PST)
-Received: from localhost (d206-75-30-114.abhsia.telus.net. [206.75.30.114])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b30b4b05sm18088405ad.37.2026.12.13.05.33.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 05:33:19 -0800 (PST)
-From: Brett Tegart <bretttegart@gmail.com>
-To: "Rafael J . Wysocki" <rafael@kernel.org>,
-	Artem Bityutskiy <artem.bityutskiy@linux.intel.com>
-Cc: Len Brown <lenb@kernel.org>,
-	linux-pm@vger.kernel.org,
-	Karan Shukla <karzshukla@gmail.com>,
-	Brett Tegart <bretttegart@gmail.com>
-Subject: [PATCH] intel_idle: Add a C-states table for Wildcat Lake
-Date: Sun, 13 Dec 2026 07:33:05 -0600
-Message-ID: <20261213133305.14439-1-bretttegart@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <CABoscTJgNio4fR60EBOONzxDrq5Ve+8NhqUVa5Z=Nh-DJ=JOxA@mail.gmail.com>
-References: <CABoscTJgNio4fR60EBOONzxDrq5Ve+8NhqUVa5Z=Nh-DJ=JOxA@mail.gmail.com>
+        d=1e100.net; s=20260707; t=1797169685; x=1797774485;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GaBZXQaeu9e9hide2b2A1V0VtWYI+ek9DrEa2mZt16Q=;
+        b=OC3aJ9GrjexK7gy1zNH7plYtq7+6tms2T8k4+uhnUU6ox4qoZQvuKwHSA/K4pCS+dR
+         fcG0TUAtO9b30GvmroQujMHv6rtzFg1J/zW4LGltHXgEmdzz/i2WC3tOIyubWoBp6A7Q
+         l/rUaX/cmkHGDRw/pWY796T0848oP9Ll4AbrEtc5uiFlOpgHoqFjfoCubV9j1GSlt/OU
+         iAR5+oUtFlbB8k7Dyy1sLTKSQz6G/C5nTx2RnmD0mNxUEDh+MHsRZ7QswvwzoNeJr1DN
+         sSnFQ76SAxUoE3mhoDXMN+B8P1heGQ3zFtTOmO1TwDwmqN1ITdhS1Z7/CwGfe6XitlmF
+         MR3Q==
+X-Forwarded-Encrypted: i=1; AL+hErFLbWvI14XElCAD9J8u1x7reRxgSzjN0spBYB2M/TGbWJRO1GPH5jJQmJNy2JmxBb5yj+TQjnHmqw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFsywOiJCwTttl+zSifVlwsw/PRfspvmwHHkVZhas9kz0wGsQ9K
+	fe9OFzlSkLIrqgJXEb6FwVx0dJOaq8+KPWZnu4KLoIOnCppOPS36gd4bhupUN0BQGW6UitIn/bd
+	Y03AVoWYqsSG6iQAHUgZkeawecLL9mjJnzyOLrqNUrjJgSUy/kMbLLYnAawkrWA==
+X-Gm-Gg: AZFdTZckzLgmGc33OJ1vMvr0nc4cG7EuD0hk7Qy+Q/ePVjmyhGNy01YASio1rFUYPsv
+	M+f3cxfzoKXh3bOioH2GRYzUhdUIs5MVWlxspFE51xNUSxKVVy7GfJC03t3phTtLiTqvOJ7J+4s
+	vgYEVjTEsoFiQxs9+UV3/6ClWXtrv/78c93qpEiPe2U2oQf8p14B36avlZpicUgMXqB6HMlhphU
+	5FE7gr2uiYcEa14F+rgubhdlbW93zlFnPVRNaqijO6RXc6IJuKBsLgVLzwrQ8s/pMhZSl/9IFmq
+	PzRZ1mfMsxMUk/QYRAHl030wfZwvIzyWgEcDz+Ml8zDGL+9LC2PL7t6BAdVX+t6l3ho5PoEjM5Q
+	jT8f4hWP3pO38wmcqvY7LMoVua7uMfCYeNQIL8vCJVhtUsxEkp//ndic9bpbUvUHPyqO2qpvaYL
+	SkwhEUyHV0CLhTopr0XOw9hhursfj+sIs=
+X-Received: by 2002:a17:90b:33c5:b0:3b4:eb3:a34e with SMTP id 98e67ed59e1d1-3b8ea00fa36mr2527377a91.21.1797169684716;
+        Sun, 13 Dec 2026 05:48:04 -0800 (PST)
+X-Received: by 2002:a17:90b:33c5:b0:3b4:eb3:a34e with SMTP id 98e67ed59e1d1-3b8ea00fa36mr2527361a91.21.1797169684283;
+        Sun, 13 Dec 2026 05:48:04 -0800 (PST)
+Received: from [10.133.33.27] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf508c5dsm12169409a91.15.2026.12.13.05.48.00
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 13 Dec 2026 05:48:03 -0800 (PST)
+Message-ID: <43677024-a156-4aab-a069-0b058302f02f@oss.qualcomm.com>
+Date: Sun, 13 Dec 2026 21:47:58 +0800
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -102,180 +116,104 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] cpufreq: apple-soc: release args.np after of_iomap()
+To: Junlin Li <junlin_0118@163.com>, Sven Peter <sven@kernel.org>,
+        Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+        "Rafael J . Wysocki" <rafael@kernel.org>,
+        Viresh Kumar <viresh.kumar@linaro.org>
+Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+        linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        stable@vger.kernel.org, Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+References: <20261212105501.82997-1-junlin_0118@163.com>
+Content-Language: en-US
+From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+In-Reply-To: <20261212105501.82997-1-junlin_0118@163.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: gr6Xqg5aFm9uVcRnzwE-Rd0hQkRsxrcZ
+X-Proofpoint-ORIG-GUID: gr6Xqg5aFm9uVcRnzwE-Rd0hQkRsxrcZ
+X-Authority-Analysis: v=2.4 cv=Yuya1IYX c=1 sm=1 tr=0 ts=6b1ea215 cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=VwQbUJbxAAAA:8 a=Byx-y9mGAAAA:8 a=EUspDBNiAAAA:8 a=exTuIojHiOOF71P7otcA:9
+ a=QEXdDO2ut3YA:10 a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDA1MyBTYWx0ZWRfX8uQ/JkcLhym+
+ hbdRt+PudmlzfQYUMBqMJODg0VWqXC3k4KWppfuL7YaGp84jv0irL/Clwxpv4JVCc3RSz0y9Mei
+ hXVk4vAAgtOMDB0HodM6KbdZ0UT5JrQ=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDA1MyBTYWx0ZWRfX0A91gd6/kWbw
+ qVqJEhTChnOPaomSrRHZP8dODtviejTah4cu4sCY8iU84zAWPZm5YtCgTOiTMgsEBSx0K5ITBie
+ ICFx9PJlKsm1bOYlekU2jNXhVSkK3ojrPdTFu9lBQOkShgZnwgiYvcn6LCI8TUGSopEUKlVP6Jc
+ I5IMhCH/a/pbSIRMe9ossh5EKmmpQ7aWULZfBacKKNBhkIlWZrwNw+HisDWXusshyyb/vZYcmij
+ db3rXWzpJXncqYCG5Yyqd+AG5UXGHCeuP4Pm53KLfr1mMKsxjuoAgSWZCjURjPhj1sSr2DV8fhd
+ +jhGiMK7LcRFpB7O9aGhJnM0T4ZCyLi9KPtRMhi4rjStU5g8wwZmm8VRDCvtI2Cq/hjHhXlfpoB
+ sksn4eitBzCCqjW094pHgMYbFlHdgb7500n7dkgpwcFyux0vbN9AJZKXpfaEKrXzJpcSvE3QKq+
+ X82py56o+TonWrV7vYQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 suspectscore=0 bulkscore=0 malwarescore=0 adultscore=0
+ clxscore=1015 lowpriorityscore=0 phishscore=0 spamscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612130053
 
-Wildcat Lake (family 6, model 0xD5) has no entry in the intel_idle
-match table, so the driver enumerates C-states from ACPI _CST. On the
-Dell XPS 13 DX13260 (Intel Core 5 320, BIOS 1.6.0) that fallback
-enumerates C1 (1 us), C2 (127 us) and C3 (1048 us); the firmware
-supplies the latencies, and the ACPI-fallback path derives the target
-residencies with a 3x heuristic for non-C1 types (381 us and
-3144 us). C1E is not enumerated at all. With those numbers the menu
-governor reaches the deepest state only for predicted idles above
-roughly 3 ms.
+On 12/12/2026 6:55 PM, Junlin Li wrote:
+> apple_soc_cpufreq_find_cluster() drops its reference to args.np via
+> of_node_put() right after of_match_node(), then passes the same node
+> pointer to of_iomap(args.np, 0).
+> 
+> Keep the reference until after of_iomap() returns, releasing it on both
+> the !match error path and after mapping.
+> 
+> LLM assistance was used for code review.
+> Runtime testing was not performed due to lack of the required hardware.
+> 
+> Fixes: 6286bbb40576 ("cpufreq: apple-soc: Add new driver to control Apple SoC CPU P-states")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Junlin Li <junlin_0118@163.com>
 
-Measurements below put the worst observed C10 wake at about a seventh
-of the firmware-advertised latency (152.8 vs 1048 us), core-side and
-timer-originated, and show that C1E-class execution already happens on
-this platform through hardware promotion. Add a measured table:
+Looks right to me.
 
-  State  MWAIT  Measured p50/p99/max (us)       exit/res (us)  Current
-  C1     0x00   executed as C1E (see notes)      1/1           1/1
-  C1E    0x01   1.85 / 3.04 / 6.37               10/10         absent
-  C6S    0x21   deep-cluster max 89.75           90/381        127/381
-  C10    0x60   47.5 / 95.4 / 152.8              160/3144      1048/3144
+Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
 
-Published latencies round the worst observed wake up to the nearest
-10 us (89.75 -> 90, 152.8 -> 160). Target residencies are deliberately
-left at today's effective values until power-break-even (pbe)
-measurements exist; nothing here chooses a residency.
+Just a note:
+The node should come from the boot DT and stay in
+the live tree, so the early put cannot free it and there is no
+user-visible effect today.
 
-Holding the residencies constant leaves residency-driven election of
-deep states unchanged, but not all election: the menu governor also
-skips a state whose exit_latency exceeds the active latency
-constraint, so a PM QoS requirement between 160 us and 1048 us used to
-exclude C10 and will not once this table lands (likewise for C6S
-constraints between 90 and 127 us). That is the behavioral change this
-patch makes beyond exposing C1E, and it rests on the published figures
-bounding the states' exit costs - see the caveats below.
 
-Setup: wult 1.12.71, hrt delayed-event device (the tdt backend
-rejects every event on this platform), kernel 7.3.6, CPU0 (P-core),
-launch distances 1-4 ms, one cpuidle state enabled per run via sysfs,
-C1E autopromotion active, zero SMIs/NMIs recorded. Each phase
-collected ~300k datapoints; in the C10 phase the governor logged
-257,290 POLL selections besides, leaving the 42,710 deep entries
-cited below. The C10 figures reproduce across two independent runs
-(p50 47.5 vs 47.7 us).
+> ---
+>   drivers/cpufreq/apple-soc-cpufreq.c | 6 ++++--
+>   1 file changed, 4 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/cpufreq/apple-soc-cpufreq.c b/drivers/cpufreq/apple-soc-cpufreq.c
+> index 7c50ce74f..63332f8bf 100644
+> --- a/drivers/cpufreq/apple-soc-cpufreq.c
+> +++ b/drivers/cpufreq/apple-soc-cpufreq.c
+> @@ -220,13 +220,15 @@ static int apple_soc_cpufreq_find_cluster(struct cpufreq_policy *policy,
+>   		return ret;
+>   
+>   	match = of_match_node(apple_soc_cpufreq_of_match, args.np);
+> -	of_node_put(args.np);
+> -	if (!match)
+> +	if (!match) {
+> +		of_node_put(args.np);
+>   		return -ENODEV;
+> +	}
+>   
+>   	*info = match->data;
+>   
+>   	*reg_base = of_iomap(args.np, 0);
+> +	of_node_put(args.np);
+>   	if (!*reg_base)
+>   		return -ENOMEM;
+>   
+> 
+> base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 
-Evidence per state:
 
-- C1E: clean unimodal distribution. Hardware promotes every C1
-  request to C1E here, so unpromoted C1 could not be isolated; the
-  C1 row stays at 1/1, copied rather than measured.
-- C6S: bimodal. 94% of requests (n=224,694) woke below 5 us with
-  CC6% ~ 0.01 despite SilentTime/LaunchDistance median 0.97: the core
-  did not reach a deep state in those cycles although the window
-  allowed it. The deep cluster (n=13,974) carries CC6% ~ 98.6 with
-  SilentTime/LaunchDistance median 1.00 and wake max 89.75 us; the
-  published latency comes from that cluster alone. Why most requests
-  degrade to shallow entry is unknown (hint demotion? package-side
-  agents?) and merits investigation.
-- C10: unimodal; SilentTime/LaunchDistance median 0.96; wake max
-  152.8 us over 42,710 deep entries. This platform has no CC10
-  counter; CC7 is the deepest core-residency counter and includes
-  MWAIT 0x60 time, so C10 residency is attributed through CC7, whose
-  mean across those 42,710 deep entries is 99.1%.
-- Package-side counters are unreadable on this platform (PC2/PC6/PC10
-  are zero throughout; the reporter separately notes turbostat cannot
-  read package residency on this model). All wake figures are core-
-  side hrt timer wakes and may not include a device wake from package
-  C10; ACPI's 1048 us is itself a padded firmware latency, which is
-  why replacing it with the measured core-side figure is still
-  reasonable.
-
-Limitations:
-
-- CPU0 only; the LP E-cores were not measured.
-- No pbe break-even measurements; residencies are current effective
-  values held constant, not chosen.
-- Published latencies bound the sampled timer-wake exits, not
-  guaranteed upper bounds for device-originated wakes.
-- The table has not been booted natively. The latency/residency
-  semantics were smoke-tested by retuning the enumerated ACPI states
-  (C2_ACPI, C3_ACPI) via intel_idle.table= on the same machine, which
-  exercises the governor with these numbers but not the match entry,
-  the static table replacing _CST enumeration, or C1E.
-- CPUIDLE_FLAG_ALWAYS_ENABLE is kept for parity with the Panther Lake
-  table; it only takes effect where _CST is consulted, which a native
-  table does not (use_acpi unset).
-
-This is a different DX13260 unit than the reporter's: his report names
-BIOS 1.3.0 under Fedora, this machine runs BIOS 1.6.0 under Omarchy,
-yet both enumerate identical _CST values, so the fallback behavior
-looks stable across BIOS versions for this SKU.
-
-The table values and this changelog were drafted with AI assistance (an
-OpenCode CLI session); the inputs were the wult datasets summarized
-above and the adjacent Panther Lake table as the structural model. The
-submitter collected the measurements on the hardware named above,
-reviewed the resulting code, and takes responsibility for the
-submission per Documentation/process/coding-assistants.rst.
-
-Reported-by: Karan Shukla <karzshukla@gmail.com>
-Link: https://lore.kernel.org/all/CABoscTJgNio4fR60EBOONzxDrq5Ve+8NhqUVa5Z=Nh-DJ=JOxA@mail.gmail.com/
-Signed-off-by: Brett Tegart <bretttegart@gmail.com>
----
- drivers/idle/intel_idle.c | 42 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
-
-diff --git a/drivers/idle/intel_idle.c b/drivers/idle/intel_idle.c
-index 9f5e1c4..673ea08 100644
---- a/drivers/idle/intel_idle.c
-+++ b/drivers/idle/intel_idle.c
-@@ -1026,6 +1026,43 @@ static struct cpuidle_state ptl_cstates[] __initdata = {
- 		.enter = NULL }
- };
- 
-+static struct cpuidle_state wcl_cstates[] __initdata = {
-+	{
-+		.name = "C1",
-+		.desc = "MWAIT 0x00",
-+		.flags = MWAIT2flg(0x00),
-+		.exit_latency = 1,
-+		.target_residency = 1,
-+		.enter = &intel_idle,
-+		.enter_s2idle = intel_idle_s2idle, },
-+	{
-+		.name = "C1E",
-+		.desc = "MWAIT 0x01",
-+		.flags = MWAIT2flg(0x01) | CPUIDLE_FLAG_ALWAYS_ENABLE,
-+		.exit_latency = 10,
-+		.target_residency = 10,
-+		.enter = &intel_idle,
-+		.enter_s2idle = intel_idle_s2idle, },
-+	{
-+		.name = "C6S",
-+		.desc = "MWAIT 0x21",
-+		.flags = MWAIT2flg(0x21) | CPUIDLE_FLAG_TLB_FLUSHED,
-+		.exit_latency = 90,
-+		.target_residency = 381,
-+		.enter = &intel_idle,
-+		.enter_s2idle = intel_idle_s2idle, },
-+	{
-+		.name = "C10",
-+		.desc = "MWAIT 0x60",
-+		.flags = MWAIT2flg(0x60) | CPUIDLE_FLAG_TLB_FLUSHED,
-+		.exit_latency = 160,
-+		.target_residency = 3144,
-+		.enter = &intel_idle,
-+		.enter_s2idle = intel_idle_s2idle, },
-+	{
-+		.enter = NULL }
-+};
-+
- static struct cpuidle_state gmt_cstates[] __initdata = {
- 	{
- 		.name = "C1",
-@@ -1608,6 +1645,10 @@ static const struct idle_cpu idle_cpu_ptl __initconst = {
- 	.state_table = ptl_cstates,
- };
- 
-+static const struct idle_cpu idle_cpu_wcl __initconst = {
-+	.state_table = wcl_cstates,
-+};
-+
- static const struct idle_cpu idle_cpu_gmt __initconst = {
- 	.state_table = gmt_cstates,
- };
-@@ -1717,6 +1758,7 @@ static const struct x86_cpu_id intel_idle_ids[] __initconst = {
- 	X86_MATCH_VFM(INTEL_ALDERLAKE_L,	&idle_cpu_adl_l),
- 	X86_MATCH_VFM(INTEL_METEORLAKE_L,	&idle_cpu_mtl_l),
- 	X86_MATCH_VFM(INTEL_PANTHERLAKE_L,	&idle_cpu_ptl),
-+	X86_MATCH_VFM(INTEL_WILDCATLAKE_L,	&idle_cpu_wcl),
- 	X86_MATCH_VFM(INTEL_ATOM_GRACEMONT,	&idle_cpu_gmt),
- 	X86_MATCH_VFM(INTEL_SAPPHIRERAPIDS_X,	&idle_cpu_spr),
- 	X86_MATCH_VFM(INTEL_EMERALDRAPIDS_X,	&idle_cpu_spr),
 -- 
-2.56.1
-
+Thx and BRs,
+Zhongqiu Han
