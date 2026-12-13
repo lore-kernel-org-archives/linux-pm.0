@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797156278;
-	b=q4zLHu7M66/4HHxYgIOr6wx1X5hkJaj5MGsdNVX5/GKq4mjQy2pBtHK5Mq/4LoaKwILk
-	 KRCu7lIAEESYPBm/LqlaHysgy6dSM6uFlMMmDbmR1b4yV0/6leISfrJgeum/69PPqScLy
-	 0wfUYCZibV8nK3djGrIxOIT3KhswoxSKqDMYon4S+a3aI28No6y7cJV4Dl1qfcKWjQ1Qh
-	 IOwXeTF9hBW+K9sQFn7bGrS8RJ/2HTTB5mDFu0ul0XuOxZZv6UReLorlWclfWCndKkgrB
-	 wHQJ7jtMWQAIwoyUjESrzQIDEB//9jeQ1UQf381d/2gEssD/rB9219HF/RRDGsIgB2A==
+	t=1797156279;
+	b=WQfwSIvoHI9dQte1xqyUPonfvU61ikYm9H9vYys94tSkto1ApxwMcsiMfGGa+P4a6HKO
+	 L1N3ybJwXpA3hUTsri9wHRS1g1ts27Zc8fjr0KVP025Bp48KD0OyriEJYkk1EEDuaQtmE
+	 c1GhWAHlfQSDPYMl3k0yvkHrtMbLf1723Z+qbcUmQqebJim1ntO+7lTS+mkH0kUYHV72t
+	 rlu3AafbAPq70L6JgW7SczlrVxg69XZy52ZMoHRDs9ZcHCEqNxnNb1XUERsS85aPBppe5
+	 s7c/3FU4EosnJLtv8y4YxZ75GxCAguXzCj2Ttr/FG1JWi9QxM4vJiALMA/CsPBDApGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797156278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797156279;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=zB/HNAwbf/vm5jbPgOqQxc6EotB7zRtI2lcFKxoKMpE=;
-	b=EDDpHLKFvkK2yqJQuvKotetR1pUCwsJcgFs43ipNeQRHlhokYxinT9WaBnPIPtxnQtTL
-	 n+92MRr4Vd2tPcen7KMOGQNEw5/QKegc7Gj+1rWDPBSv7EmCUYuY8bQmxHwzc8WcUdQzI
-	 GJxws688zHvumu+q1AnP02ZZwg3LJwKVRceGtS6FYjcDM45rLtL7nET7EPPI5rhz0c582
-	 1/+FCogG7qg1NoofwKkQMGhqGZ/fcze/4jbvx4KPbaJcIJUe94OyOxAXVI6dZ4pAOl6MZ
-	 Nezm1UeHORMUSOHiefNvZ8q5KQh7FUXJBZz/3oYjKY9oXQ6h7mPldlhfxV8sZjVF/+g==
+	bh=t+Qpk1dtAgAhwhFNonRwqVGT5IoADahoiY8sa2Ede9s=;
+	b=RaudvktqOCGezG3Q62cIoXYmTsNQ/dnxKfIa4yUI5DyIDLV3WouB6g58204gIzB+eIyE
+	 X/b58V3m78MuPEZvK4P5bH8xVX+zurGzuEP8B5izsvFxZvlWRmTa82P6os612eFFPc8Va
+	 DAYGNIyqCHncLJQlmzisOxb4Ia4zlR+UNRgWV90gcDvpHBZeP4G9aN90HbPR2TtIdNyMF
+	 TLMrMmBhApflEuQ9nXoTig9PKEtoUBU9vP82ay68LAdWKjEgtuA03xBUFh356y5RjPuvf
+	 5b+lXvZcGJ2fd9N7tAIyIBMcF9gHVdvvn823jlwROUitBTbzxbSZWYgEROokYTV36rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F29EA60A5BE1
-	for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 10:04:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F29EA60A5BE1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECB4560A5BD7
+	for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 10:04:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECB4560A5BD7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so3330325e9.0
-        for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 02:04:37 -0800 (PST)
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc36c77d2cso5764935e9.2
+        for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 02:04:38 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797156276; x=1797761076;
+        d=1e100.net; s=20260707; t=1797156277; x=1797761077;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zB/HNAwbf/vm5jbPgOqQxc6EotB7zRtI2lcFKxoKMpE=;
-        b=qzT4rmgTf7RxFwfPv3cg5+bbuMVSIEYNWf+zsqx0ZabI6UbDahrsFYwQDPEQmoL3mj
-         BM50vCeYADDN9koAXcChN1WMoklQuKVgalf/1Q+iWAsEouhVZBhoylb5ayNUFpyJIECB
-         T0M6fN+RTGkbIBgUoQzlbVyu0aK5fKsS0Kx7CEMWfchn1M0vYUBRHbtOLhoyWkPguUDo
-         gWJwViGi+Geh3pVc1cNcCiV/UTpeIx974UTuuLwFEm1jFfEoKnGTubOV2fZECp6Wwd9A
-         lB1YHnD2sDxdGagnuRjQNqlpvkrWg9bAwOPbqpNJ0AvhjKGs6Dr+vm2/Sf0jom+VBe1X
-         Dguw==
-X-Forwarded-Encrypted: i=1; AL+hErGoRRb0xv06O4UzrIIsVy+n3/ldYbFcSBdnLcQwecMdnxasWp3M/9OKrV1SOfKtH9qejBvBAuJJVw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+LBKYFVxS4W3R/2Uj0lNTey52V2jP4/J0YKFpq8r1yWqXgcbpc
-	/8XPhFRiFbw10kHuJxPAaSd7KUnTGlBmt0L50wSlXWnaSPcMonf4ucf4
-X-Gm-Gg: AZFdTZfe4XrwT9VLh6Rv48Cg3LkCCHY3JXtCz2NslUDBeAhPZzPwQBMAX1+D9puZpj6
-	OKHgLTs8JzpA5SZTtPs4Ergv/5s/VxEVujsQf7CAvEOMzo3pGwl+h7LK3+0Y4V4l+VagLuVfZQm
-	HPBmN5MrbZ3S/hZigEHRJ92TFwszt3kt1AE/v0AoB8rANcQ/1vZ+qm6v0hgKfBCpggLoIGAQTq/
-	p0uCxSZ5djrqIT5rDq8R5XjcKBU6/i+Si6Z8nwar5P8mkU6iLYrwcuaFi8EKtVF1aCOrsooLipJ
-	i4ZgVsO58HTpefe3jc0vsqLNQCOV4xVuRzj0xiiHWWn7+cTLdJ1TRAuwzYJcWzgSdwJ2pCdDXT1
-	KsEucImi7wY0WOkuXB9x5mRZkt1kPcZwoG+D8cRqPNrw4eg7e7J+d3dDXuwtkpnBEdoSlyghldS
-	2wxMyb+2GD2xirJ0393+At2PMMq295YxVtiBf5gT+BeZWu83Uzd/mq6r9CPWSq57AIVhEosGAmK
-	1/S8LVejd4cgvLXY0EqYmQ0mXL/z7kg0NyoYyYxNkuyVUeq4tpydKjzof5fKP4MeM1HO35EQQmO
-	vfKupQJITkJQc8XpNDQkftcqZEgz7OuqjNQV3II7grvOxLKImUEpqCWgLauXesROdv98C9JMrXQ
-	6VEMgkahs9JLiykYiJ/CFJ7Ij
-X-Received: by 2002:a05:600c:540e:b0:4bb:9457:3c93 with SMTP id 5b1f17b1804b1-4bc31c1a524mr85458505e9.2.1797156276360;
-        Sun, 13 Dec 2026 02:04:36 -0800 (PST)
+        bh=t+Qpk1dtAgAhwhFNonRwqVGT5IoADahoiY8sa2Ede9s=;
+        b=i4GY6XZL7WtrHOapk50jRBa6xriGb+dFbgtlGBid/tO/pe5oFCZ0X6Aux7Log/gmQw
+         N8ji1dLA1dpL8B6QznroCeOJQzwTi7pteo0JHmbapj7pElKMG3I2Vpu481NURDAni0+m
+         Z9kRoYOaV2PMEKzsNOKZCeSo0X+JrVgLqnQ0PlVag6r8aZWWe0PMba7YiFuO9qNPEZtR
+         O4tAaA91hoYEDhMGtmWRCHncaCon3ZKnkSt5NvQvFjyKVv/mF81eFom+jJ0nNCWIlaNQ
+         2k5ma0kdHKsqZY9CDeuq+CCQ+e2Lj9njIwuU+YrCJhrIvPEAjTdd9y9o5MaJRYw9/qvs
+         /ENg==
+X-Forwarded-Encrypted: i=1; AL+hErH5n7Sx/1pIU+59dOaa9S034H0P1BagYs44p7ladeUjPnS+YgYt2ZExLEK4eb10rZlilv2/76SYkA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9zyoTgifN1x0PhGrZn1rfpe32NCaddQNp5/dlYFUhgfFX0ToML
+	5y1jRb92QFyA3c12kyU71I63Gua5wF2WCd9kJyKac3K7B7sElDQHRV1E
+X-Gm-Gg: AZFdTZdobZomoZHk5VvHhiCa6sBgZWklOnH1+MyAsKzVHa0/PKDBsf3xeRkEE0lEkum
+	rI2dSM/lBtkvRsUm/35UcHd1nO6kjThTOMbYLPSXH5/DcDVSqo1wMp/vMGUhxzp0oaoIsIrUeOj
+	d+v+8kuEjzd1Fjmih86HoMMJfeGyDsTxMGyde67mkxWzsA9480ZsrOmRGHNIliQYF2GPLtWhvLi
+	FViGasdv03FdvXXC10vDoeRLQazP6vsFV53ZUXdw3IrYi2MykBMFUd8GZH3+TEyMNnh3WJgM19K
+	YEvejiQZd+g8q6UKF3qsc4smET83xDxZ0bLwncT+85tqBUQPr+vy1pRDDPc5sYwTexysIibt3vW
+	x8ylfqi42bWu1Qpx/SPPP7E6y8W2XIxqAQueVBi7sRav0ux4BhS2GpNjbGMcMh1n/TgaMk25VXg
+	Y44SW+bFtIHqpyi6qpq/2/PdAhUWdE+if07xZzSIho1ZXHH/gBaYeEzzUYVY+sbhzZu3QVZSsrB
+	NvESMhg9KuZHo/ciZtYoFbacEDMLtWUmIrP5JXGZ4O4lJBb59z4+MEhW3aOZQVufrJiTBR+9UMY
+	4xSPVSDTP255yylM0fw1BS3vUugSFIzH4gxtELigMcLzIBYyuJX8em5sn66nAyQiq9MJgLz/3e8
+	6TafOqIhTlhrtxMjs07cd/RZk
+X-Received: by 2002:a05:600c:c0c8:b0:4bc:3aff:57b5 with SMTP id 5b1f17b1804b1-4bc3aff58d4mr23793915e9.6.1797156277357;
+        Sun, 13 Dec 2026 02:04:37 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.35
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:04:35 -0800 (PST)
+        Sun, 13 Dec 2026 02:04:36 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Jerome Brunet <jbrunet@baylibre.com>,
@@ -95,9 +95,9 @@ Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
 	linux-phy@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-pm@vger.kernel.org
-Subject: [RFC PATCH 10/22] dt-bindings: clock: amlogic,t7-peripherals-clkc: add the video and HDMI TX clocks
-Date: Sun, 13 Dec 2026 10:04:09 +0000
-Message-ID: <20261213100421.907799-11-tanure@linux.com>
+Subject: [RFC PATCH 11/22] clk: meson: vid-pll-div: add rate setting
+Date: Sun, 13 Dec 2026 10:04:10 +0000
+Message-ID: <20261213100421.907799-12-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
 References: <20261213100421.907799-1-tanure@linux.com>
@@ -112,111 +112,119 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The T7 peripheral clock controller holds the video clock tree, the VPU
-and VAPB clocks and the HDMI transmitter clocks, but the binding has no
-IDs for them, and no input for the HDMI PLL that feeds the video clock
-tree. A display driver then has to write these clock registers behind
-the clock driver that owns them.
+The video PLL divider only has read-only clock operations. The clock
+framework cannot change it, so a display that needs another divider for
+a new pixel clock keeps the one the bootloader set, and gets a wrong
+pixel clock.
 
-Add the clock IDs and the optional HDMI PLL input.
+Add operations that pick the closest divider from the table and program
+it. The current read-only users do not change.
 
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- .../clock/amlogic,t7-peripherals-clkc.yaml    |  2 +
- .../clock/amlogic,t7-peripherals-clkc.h       | 61 +++++++++++++++++++
- 2 files changed, 63 insertions(+)
+ drivers/clk/meson/vid-pll-div.c | 66 +++++++++++++++++++++++++++++++++
+ drivers/clk/meson/vid-pll-div.h |  2 +
+ 2 files changed, 68 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/clock/amlogic,t7-peripherals-clkc.yaml b/Documentation/devicetree/bindings/clock/amlogic,t7-peripherals-clkc.yaml
-index a4b214a941ea..71c0094f7d7a 100644
---- a/Documentation/devicetree/bindings/clock/amlogic,t7-peripherals-clkc.yaml
-+++ b/Documentation/devicetree/bindings/clock/amlogic,t7-peripherals-clkc.yaml
-@@ -44,6 +44,7 @@ properties:
-       - description: external input rmii oscillator (optional)
-       - description: input video pll0 (optional)
-       - description: external pad input for rtc (optional)
-+      - description: input HDMI pll (optional)
+diff --git a/drivers/clk/meson/vid-pll-div.c b/drivers/clk/meson/vid-pll-div.c
+index 2a3cdbe6d86a..be36d04d6cf2 100644
+--- a/drivers/clk/meson/vid-pll-div.c
++++ b/drivers/clk/meson/vid-pll-div.c
+@@ -5,6 +5,7 @@
+  */
  
-   clock-names:
-     minItems: 15
-@@ -66,6 +67,7 @@ properties:
-       - const: ext_rmii
-       - const: vid_pll0
-       - const: ext_rtc
-+      - const: hdmi_pll
+ #include <linux/clk-provider.h>
++#include <linux/math.h>
+ #include <linux/module.h>
  
- required:
-   - compatible
-diff --git a/include/dt-bindings/clock/amlogic,t7-peripherals-clkc.h b/include/dt-bindings/clock/amlogic,t7-peripherals-clkc.h
-index 32c4b62037de..b88eabc5f35d 100644
---- a/include/dt-bindings/clock/amlogic,t7-peripherals-clkc.h
-+++ b/include/dt-bindings/clock/amlogic,t7-peripherals-clkc.h
-@@ -224,5 +224,66 @@
- #define CLKID_SYS_PWM_AO_CD		215
- #define CLKID_SYS_PWM_AO_EF		216
- #define CLKID_SYS_PWM_AO_GH		217
-+#define CLKID_HDMI_VID_PLL_DIV		218
-+#define CLKID_HDMI_VID_PLL_SEL		219
-+#define CLKID_HDMI_VID_PLL		220
-+#define CLKID_VID_PLL_SEL		221
-+#define CLKID_VCLK_SEL			222
-+#define CLKID_VCLK_DIV			223
-+#define CLKID_VCLK			224
-+#define CLKID_VCLK_DIV1			225
-+#define CLKID_VCLK_DIV2_EN		226
-+#define CLKID_VCLK_DIV4_EN		227
-+#define CLKID_VCLK_DIV6_EN		228
-+#define CLKID_VCLK_DIV12_EN		229
-+#define CLKID_VCLK_DIV2			230
-+#define CLKID_VCLK_DIV4			231
-+#define CLKID_VCLK_DIV6			232
-+#define CLKID_VCLK_DIV12		233
-+#define CLKID_CTS_ENCP_SEL		234
-+#define CLKID_CTS_ENCP			235
-+#define CLKID_HDMI_TX_SEL		236
-+#define CLKID_HDMI_TX			237
-+#define CLKID_HDMI_TX_FE_SEL		238
-+#define CLKID_HDMI_TX_FE		239
-+#define CLKID_HDMITX_SYS_SEL		240
-+#define CLKID_HDMITX_SYS_DIV		241
-+#define CLKID_HDMITX_SYS		242
-+#define CLKID_HDMITX_PRIF_SEL		243
-+#define CLKID_HDMITX_PRIF_DIV		244
-+#define CLKID_HDMITX_PRIF		245
-+#define CLKID_HDMITX_200M_SEL		246
-+#define CLKID_HDMITX_200M_DIV		247
-+#define CLKID_HDMITX_200M		248
-+#define CLKID_HDMITX_AUD_SEL		249
-+#define CLKID_HDMITX_AUD_DIV		250
-+#define CLKID_HDMITX_AUD		251
-+#define CLKID_VPU_0_SEL			252
-+#define CLKID_VPU_0_DIV			253
-+#define CLKID_VPU_0			254
-+#define CLKID_VPU_1_SEL			255
-+#define CLKID_VPU_1_DIV			256
-+#define CLKID_VPU_1			257
-+#define CLKID_VPU			258
-+#define CLKID_VAPB_0_SEL		259
-+#define CLKID_VAPB_0_DIV		260
-+#define CLKID_VAPB_0			261
-+#define CLKID_VAPB_1_SEL		262
-+#define CLKID_VAPB_1_DIV		263
-+#define CLKID_VAPB_1			264
-+#define CLKID_VAPB			265
-+#define CLKID_CTS_ENCL_SEL		266
-+#define CLKID_CTS_ENCL			267
-+#define CLKID_HDMI_TX_PNX_SEL		268
-+#define CLKID_HDMI_TX_PNX		269
-+#define CLKID_HDMITX_PIXEL_SEL		270
-+#define CLKID_HDMITX_PIXEL_DIV		271
-+#define CLKID_HDMITX_PIXEL		272
-+#define CLKID_HDMITX_FE_SEL		273
-+#define CLKID_HDMITX_FE_DIV		274
-+#define CLKID_HDMITX_FE			275
-+#define CLKID_HDMITX_PNX_SEL		276
-+#define CLKID_HDMITX_PNX_DIV		277
-+#define CLKID_HDMITX_PNX		278
+ #include "clk-regmap.h"
+@@ -95,6 +96,71 @@ const struct clk_ops meson_vid_pll_div_ro_ops = {
+ };
+ EXPORT_SYMBOL_NS_GPL(meson_vid_pll_div_ro_ops, "CLK_MESON");
  
- #endif /* __T7_PERIPHERALS_CLKC_H */
++static const struct vid_pll_div *
++meson_vid_pll_div_best(unsigned long rate, unsigned long parent_rate)
++{
++	const struct vid_pll_div *best = NULL;
++	unsigned long best_diff = ULONG_MAX;
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(vid_pll_div_table); i++) {
++		const struct vid_pll_div *div = &vid_pll_div_table[i];
++		unsigned long r = DIV_ROUND_UP_ULL((u64)parent_rate * div->multiplier,
++						   div->divider);
++		unsigned long diff = abs_diff(r, rate);
++
++		if (diff < best_diff) {
++			best_diff = diff;
++			best = div;
++		}
++	}
++
++	return best;
++}
++
++static int meson_vid_pll_div_determine_rate(struct clk_hw *hw,
++					    struct clk_rate_request *req)
++{
++	const struct vid_pll_div *div;
++
++	div = meson_vid_pll_div_best(req->rate, req->best_parent_rate);
++	if (!div)
++		return -EINVAL;
++
++	req->rate = DIV_ROUND_UP_ULL((u64)req->best_parent_rate * div->multiplier,
++				     div->divider);
++
++	return 0;
++}
++
++static int meson_vid_pll_div_set_rate(struct clk_hw *hw, unsigned long rate,
++				      unsigned long parent_rate)
++{
++	struct clk_regmap *clk = to_clk_regmap(hw);
++	struct meson_vid_pll_div_data *pll_div = meson_vid_pll_div_data(clk);
++	const struct vid_pll_div *div;
++
++	div = meson_vid_pll_div_best(rate, parent_rate);
++	if (!div)
++		return -EINVAL;
++
++	meson_parm_write(clk->map, &pll_div->preset, 0);
++	meson_parm_write(clk->map, &pll_div->val, div->shift_val);
++	meson_parm_write(clk->map, &pll_div->preset, 1);
++	meson_parm_write(clk->map, &pll_div->sel, div->shift_sel);
++	meson_parm_write(clk->map, &pll_div->preset, 0);
++
++	return 0;
++}
++
++const struct clk_ops meson_vid_pll_div_ops = {
++	.init		= clk_regmap_init,
++	.recalc_rate	= meson_vid_pll_div_recalc_rate,
++	.determine_rate	= meson_vid_pll_div_determine_rate,
++	.set_rate	= meson_vid_pll_div_set_rate,
++};
++EXPORT_SYMBOL_NS_GPL(meson_vid_pll_div_ops, "CLK_MESON");
++
+ MODULE_DESCRIPTION("Amlogic video pll divider driver");
+ MODULE_AUTHOR("Neil Armstrong <narmstrong@baylibre.com>");
+ MODULE_LICENSE("GPL");
+diff --git a/drivers/clk/meson/vid-pll-div.h b/drivers/clk/meson/vid-pll-div.h
+index c0128e33ccf9..d6f0313e5791 100644
+--- a/drivers/clk/meson/vid-pll-div.h
++++ b/drivers/clk/meson/vid-pll-div.h
+@@ -13,8 +13,10 @@
+ struct meson_vid_pll_div_data {
+ 	struct parm val;
+ 	struct parm sel;
++	struct parm preset;
+ };
+ 
+ extern const struct clk_ops meson_vid_pll_div_ro_ops;
++extern const struct clk_ops meson_vid_pll_div_ops;
+ 
+ #endif /* __MESON_VID_PLL_DIV_H */
 -- 
 2.56.1
 
