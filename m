@@ -1,96 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797148627;
-	b=kmfE27qnfKyVOSAsivn2XWZRDE5eugifPTW135+A5Ew82HcYaNKcgh3JOkzlwV1SF+Bg
-	 61kwm9FpBT/oHUurp5h+n7z5o8Xl6fKgTYUEPOCnuO1yRt235DID/CjG+SgdQrBKCJsx3
-	 LByOmekKaBqXfjZEvZl1e2ZVNLqwJEHKSIJfF6yZTDdXAoAo/qefb/UA/+UTWirGFrmSL
-	 epUc7MSlhYK5eHztPE+7UHEp5pri6GP4beImEG43ln2z7arGAWgrQaqjFiT2udplR3UVO
-	 +AwNn2UKGFpIv6SDhTwgCYQjp3P2nfizBK5phMBSrMDEXhfBpzIlkDvqoioLVdpSrdQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797148627;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Z+r1ZTnx7Oo2sjpH0jGDVLBhqDcojksrpbY8w5PB914=;
-	b=bjLEyK7VWwzMguhWfpMBW6CvhO1cWspwQpxXGc9I91V2zbOYYdQUsLR850O2IoNXPOdF
-	 4upGi1L+NqYvr5znaBrRaP4oaw5Sr+ZFdGrH4MFjTSNIRWDNLrj1j/0tDygAiwgVwTQNL
-	 r91lDWrI01RMecvwXUtchl/tNJSYboa5Nv/WE/ZZHgxpmpyHm/NIWev60sQvA6aCtNZMv
-	 Oti1WXafOEWYfpK3rmU+xa3WJFbz7PHHss+sBD9lpHqheIrqyXeh9HBKcvIhPUmmCPFZq
-	 rj8r8QxCltWUvQU30NLO2zQpqhW7UIzAHVadoI7Zzgd4orSjziY7chvFqQUVyYKAlxg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DMq6vlqI;
-	arc=none smtp.remote-ip=209.85.208.180
-Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797150770;
+	b=R5jDXGpokqbdbPDBLL51J6oUtrbsbp4djQLrwER9V7/tdbIZ8qzYHK/8H+vUYdUwV1sz
+	 cmpKbSEqpLxsAwhXA7JTc6x2PGlvs6vYNv2usGyKOWpNLFJLAkfjaiKldrpBEJqJpedOT
+	 b09EUQpoB+U0E8oABETstvq8Z40Ih5E8Pb8aY9KQG+K9zh4aiN9AFLp8Qz6mPrsHccWyL
+	 VIiKTulZTpxoPZYL/DcQH8z9wTnn/5MCXN5NLHlv5Zfzkv82SzssUbqYBPeDnhGP4hdrY
+	 lDayZJPHvT6w1fwci/jtlP54c8fJdj10F10L+PMtHq2/D+XckpU9k4dzBl0Yet1lhcQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150770;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PGmjEjIt2BpIplyLWR4EgGLuDrYZG7Kkip7QrqdcJtE=;
+	b=4e4/GxylXqhBv3WSjxP4HHERHx46Huod7Gp8rDGxqmU/qk4tA6TCdPQh3pcxz33cnG9s
+	 k7wkYUc5sLBVq08gOBSKCEzOcfEvzptUkYFH0Ta/A5FBZnQfBmGCiWqd0EDzRdNIESgjY
+	 iwU8NIynBGVDgnBhGbOpYlLFTdVHDBTSRfaE8AzVrys05Xs2xq3FTTwUf785V79rOdeft
+	 MqH51KLTtBmvCNLyHqDfJ0sq0M4yaLpEfVQCjhkO9r11lPvq14Jj7kfBBq9nFHcOBM9GA
+	 /U1Bu5Z9ZCFrLnTUYlb9bQ58uPdll4VEtpzPzKb1eMQOaZFdDugClB2wL6UuIEUMXZQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yz465NZ1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68A31606A31D;
+	Sun, 13 Dec 2026 08:32:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yz465NZ1
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797150770;
+	b=cR/vLSnQGTn6Uww6vuXoxhEWnzi7QqLcd3eK9eRXFHZrWOtmwoktNGl95mVXEflM9m6s
+	 cCzteFAQYDyn5w4ySInH4u4aP0V+xZi9iGrNq2TV1HKMO2pOaIvrvwbGOwLB8Hc5XAyuj
+	 oY7eEfN3Ix46Lquere+/0dLnn5rkgAw4xEmxwwNTd2abwHIzsb5d0R1I+jJN4LmgA4cdO
+	 lTyAW7hRMh4yz/nz6qi1pnxGJdzVR/Z34qvMwr0AWCja0974nFATP6lIJSd/28mPepPJI
+	 ZbOwierCPiVw97dcwZicb04UAwPtEEVGlQTuMBJqdZfOcxqLoMFncrNxBCXKxTdhPEQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797150770;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PGmjEjIt2BpIplyLWR4EgGLuDrYZG7Kkip7QrqdcJtE=;
+	b=e6V17+eZlcSL9nMRw6+Jce5KlS1wS/tgkeo1YjrvJQQNawH1JmqkjPC6XzqqFNozqjeR
+	 jhk/1+pfIBW/nIPFovUw3yldkPPqrJqUrEPClAb1uz1X/KblYOHCxLRVFb16WPX5DX9fm
+	 k6/vZXSQ/f0MFY0RQIb7RVheoZFokb4SVP/vIiNiNb57QZaxt+6rG5hi13TY/e2BVjWxY
+	 ExWJB+VYwDU3zxE72HREjLTvHNh5oxoEXYxs0jqbFk/pPXXn/VrAMKGIhZ4GYBuZ4enlg
+	 fkDAPkRpxN+71513n4QtfCCJelpBcoUphcmyla2Y/lmwQhwGcSq/R9+G3fiiX06Mxig==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA60606A31D
-	for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 07:57:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAA60606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DMq6vlqI
-Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3b0399a8e99so18868791fa.3
-        for <linux-pm@vger.kernel.org>; Sat, 12 Dec 2026 23:57:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797148625; x=1797753425; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Z+r1ZTnx7Oo2sjpH0jGDVLBhqDcojksrpbY8w5PB914=;
-        b=DMq6vlqI5Ioz9Z7bORqyk1M/od35XZNzJSCeqsoJRYpTP4BpqXKlbmW3tAufvpLiPP
-         /HOGsOx+3UUDY5BgzKYcSFL8fwNl2VJgEMnw+T0HFnwhehiU9Li09vHMYJVXLRqfZHjB
-         avAsMfZE3y7JrJLsdy8Odzm+3/8ZnUn52Eu0oHy/ThPYtio3X/g3xp18Cqultd81tP2y
-         DN9trw9WR1IgVUi4URf5OqhQzVmxzruj0BTSvbiPL2dvTIGHtCIMeCjalb+2hL28srsP
-         B1tic19wzw51P2QEEz9gM5eQtfvvXsfsQrsxeCUtIb1x/OQU1pzbsMQ2X7q8L+K06Xcc
-         ZwMw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797148625; x=1797753425;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Z+r1ZTnx7Oo2sjpH0jGDVLBhqDcojksrpbY8w5PB914=;
-        b=Gz7Sl2EZhvrGlQ5DVcdX4gmLz7A0Le3FEzfm9L36ClUQvJOMy8qceQEZz4Jlz90j/U
-         vxPfvQvOEA+x3kAn6wXV3ohuci859vAngJHUB6YK2lej7wUgJueWVIOWTOflUALN5uNo
-         woV8DoHLrTX8RO/atJHYeZB6dVIoF7XvQTSwS3tC2EH2+AZZxOHYyKRtEzlHEIwEU1GM
-         CIWyYCMCkZvJ6AfrZ/lP9Xc6ZOAbzMk7w92ykzS5EnPpRGDkjHtbswmC+wmPj0rNV1pZ
-         ooOQXy6BL+WWGuF4rZMfO5UUMNB12ZZ+8IYOBwf8XMfXncXax3oEyQcfNF/lJ5ARV5gL
-         t5wQ==
-X-Forwarded-Encrypted: i=1; AL+hErEAtU50wC3jrfYVe/OyZpC5ur781eJQTZwUdO5PihAj5DUakbWfAz6AA52XpH1L1ndahvZ22rkOvQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHiRcWGhHjb9VmxJegy3J5yqNXxZBmomDvEPozfGb54P/d1i5Gv
-	JP6fvfpVM97goZh6wlyQRUzKmyapwjBRYG1YBTyAJuos84+X6qq1kvJI
-X-Gm-Gg: AZFdTZcKyMs1TnseYS9iYpFiU6UQkSixYkk3VcCbFx2C9G1Anut0toswwRzakCwzjuJ
-	64eLRrh6I6BV2wSZHWXqXVCbvDYau0TLjrEMfxeX9J2oZ0tL8RR1hFBohKBaAVTjSIDCVm4sOoa
-	FPGbqwOZUR5QHWyggCmGOhN8Ts7Mye2d6czJtcuIufMkbCvo1hsu5oKmCagi1bqld5WdaXTihkQ
-	oF7Ss/51RoXSBpB2cPE4BzHHzCi/6tLP0Hu5Cdn07OlDvvZnEE4A7Mnt2UJ0K+COJ0z14jWMqTz
-	QAvTUy4rwl8ppsTHEZ8Y82xHnj0nZBXAeDerdwOBQiq5pIhFHwS5aJYSa+kHxGq0l8zgnoe2Fnr
-	E1ozIRiM/C1KtHi6mt0lsTovVqJjLiC38m+kTqcCwyKRNUu5ySHqy5ZcnbTEW/hJB+sxi9dLzfG
-	95l7pkdnqL8Y7eJn5Tjvpekle2ubrI96eDMdZGrXCnyG/UiTYnfeQLJRmCdeF5E3876o4mfk6V/
-	UtGzfiZ+3rSo+/CtwO2bHn4V5r0CpSNa8GFbZFOYxtccfLm8bzvkUXsHcQm/fDb9+RdtYRFpEWX
-	1y5YJTHrGcpL0E4C3Nfr6kkvhRSQv6q588GS3Lsj4MtLjUILxtIWPpi7dc0szdlALsK77do=
-X-Received: by 2002:a05:6512:3d92:b0:5c3:9b2e:745 with SMTP id 2adb3069b0e04-5c5160f23d4mr580833e87.49.1797148624667;
-        Sat, 12 Dec 2026 23:57:04 -0800 (PST)
-Received: from hekasnap.home.hekalab.eu ([2a00:fd01:82a4:d100:34c4:da37:4e1c:e424])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b5bfb6b2d2sm2390031fa.32.2026.12.12.23.57.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 23:57:04 -0800 (PST)
-Date: Sun, 13 Dec 2026 08:57:03 +0100
-From: Troels Vognbjerg <hekatombe@gmail.com>
-To: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>, 
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-pm@vger.kernel.org, Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v5 0/3] Add Qualcomm SPEL powercap driver
-Message-ID: <ax5K6IAd_gZAVVxU@hekasnap.home.hekalab.eu>
-References: <20261211-qcom_spel_driver_upstream-v5-0-0224cd457550@oss.qualcomm.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 81E451F00936;
+	Sun, 13 Dec 2026 08:32:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797150770;
+	bh=PGmjEjIt2BpIplyLWR4EgGLuDrYZG7Kkip7QrqdcJtE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Yz465NZ1PUtMBpOdflvXXNuEIhrDcgCkf9vE945yWeNhBGpPUPOJinIdSqVN80syV
+	 G6HKoWN+tw2iLky9RZhhbuV0KAQo4tCdBiFDoOTYCLHUVwHFB24Dg53rlmQrPcqTKm
+	 ksGy5quUUCG3Mbr6NxDihofZFKPi+zEaEZq8Tloz2DCSci+N7WISI/nPCHwWR8Bpoo
+	 DIaCsY9N8pkThDn+xWJQn6gAG3hi+vPGia0lkCa9xIRVMvK9rnjKIZpXzreGlI8zxu
+	 dVYVBWJ5mud7QxpfR5s7uENUmFls8oWZ18NLeV/mzzBLhoqkDSoh2Wla+X+NrufuyA
+	 xKuHFB4Le+xvA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D374453277;
+	Sun, 13 Dec 2026 08:32:48 +0000 (UTC)
+From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
+Date: Sun, 13 Dec 2026 14:02:48 +0530
+Subject: [PATCH] pmdomain: mediatek: mtk-mfg: Fix the size of the nvmem
+ device
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -100,72 +83,76 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211-qcom_spel_driver_upstream-v5-0-0224cd457550@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-aries-mfg-nvmem-v1-1-9d0f6072312f@yahoo.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM0QpAMBTG8VfRuXZqG5O8ilwYB0dttCEl7264/
+ NX3/S8I5JkCVMkFng4OvLgImSbQTa0bCbmPBiVUIZXMsH3naIcR3WHJopFaCy1MKfoc4mv1NPD
+ 5Fevmd9jNTN32ZuC+H53BtVFzAAAA
+X-Change-ID: 20261213-aries-mfg-nvmem-b155050b80d4
+To: Ulf Hansson <ulfh@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150767; l=1605;
+ i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
+ bh=yTFVyAgwDqf1IiMSwgKACLt8KvhMYXQJDOHnSIqc+38=;
+ b=h+r1s1/8nyg8DY5+DFuE2eQ3Jfvtyr/RrTnqcyh8cT8XSs5/QVqtF0tyo29AzNQxUlrTG5Sct
+ 3EVn+hvMjeHCHYmnbsEdGV9THZ4S8rbsMv9ZK0iRt6G92CHI9eByc0a
+X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
+ pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
+X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
+ with auth_id=1303
+X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Reply-To: venkat.yadlapati@yahoo.com
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026 at 19:48:46 +0530, Manaf Meethalavalappu Pallikunhi wrote:
-> This patch series introduces support for Qualcomm's SPEL (SoC Power
-> and Electrical Limits) hardware, which provides power monitoring and
-> limiting capabilities for various power domains in Qualcomm SoCs.
-> 
-> The SPEL hardware enables:
-> - Real-time energy consumption monitoring across multiple power domains
-> - Hardware-enforced power limits with configurable time windows
-> - Support for up to 4 power limits (PL1-PL4) per domain
-> - Hierarchical power domain organization (SYS -> SOC -> subsystems)
-> 
-> The driver integrates with the Linux powercap framework, exposing SPEL
-> capabilities through standard sysfs interfaces. This allows userspace
-> applications and thermal management daemons to monitor energy consumption
-> and configure power limits for optimal power/performance balance.
-> 
-> This series is based on top of the powercap hierarchy patchset [1], which
-> is already part of linux-next.
-> 
-> [1] https://lore.kernel.org/all/cover.1793666444.git.daniel.lezcano@oss.qualcomm.com
-> 
-> Signed-off-by: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Hi,
-I was trying out this patch set on Asus Zenbook A16 laptop (UX3607OA - Glymur) and the
-wlan power readings seems high to me.
-What is covered by the "wlan" power zone?
-Are the numbers I am seeing expected?
+The nvmem device is registered with a size of 4 bytes, but its only cell,
+the shader present mask, is at offset 0xd8 of the shared memory. The
+nvmem core then refuses to read the cell with -ERANGE.
 
-Measurements  and calculations:
-	# for d in /sys/class/powercap/qcom-spel:*; do printf "%s - %s - %d \n" \
-	"$(cat $d/name)" "$(date +%s.%N)" "$(cat $d/energy_uj)"; done
-	sys - 1797146497.399841265 - 1574556640
-	soc - 1797146497.403290791 - 416479492
-	cl0 - 1797146497.406641410 - 38297851
-	cl1 - 1797146497.409338061 - 128548828
-	cl2 - 1797146497.412391228 - 144178710
-	igpu - 1797146497.415738461 - 13119140
-	nsp - 1797146497.418881837 - 475585
-	infra - 1797146497.422992987 - 86732421
-	mmcx - 1797146497.425857661 - 5271484
-	dram - 1797146497.429378074 - 55445312
-	wlan - 1797146497.432394156 - 836980468
-	mdm - 1797146497.435532064 - 0
-	dgpu - 1797146497.439200864 - 0
-	# for d in /sys/class/powercap/qcom-spel:*; do printf "%s - %s - %d \n" "$(cat $d/name)" \
-	"$(date +%s.%N)" "$(cat $d/energy_uj)"; done
-	sys - 1797146508.899871381 - 1931773437
-	soc - 1797146508.902295060 - 527566406
-	cl0 - 1797146508.904701186 - 40932617
-	cl1 - 1797146508.907538777 - 171462890
-	cl2 - 1797146508.909714640 - 188040039
-	igpu - 1797146508.912117120 - 16180664
-	nsp - 1797146508.914704291 - 475585
-	infra - 1797146508.917318285 - 104117187
-	mmcx - 1797146508.919815611 - 6354492
-	dram - 1797146508.921845378 - 68367187
-	wlan - 1797146508.923840874 - 1009947265
-	mdm - 1797146508.926073561 - 0
-	dgpu - 1797146508.928714065 - 0
+Make the nvmem device cover the shared memory, as its read callback
+already expects.
 
-Time delta for wlan readings: 11.491 s
-Energy delta (uJ) for wlan: 172966797uJ = 172.966797 J
-Effect: 172.966797 J / 11.491 s = 15W.
-Wifi card: Qualcomm Technologies, Inc QCC2072 Wi-Fi 7(802.11be) 320MHz [FastConnect C7700] (rev 01)
+Fixes: aeb6d7c676f9 ("pmdomain: mediatek: mtk-mfg: Expose shader_present as nvmem cell")
+Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+---
+The shader-present nvmem cell is at offset 0xd8 of a 4 byte nvmem device,
+so panthor's read of it fails with -ERANGE.
+
+Found while adding the MT6983 (Dimensity 9000) GPU of the OnePlus Pad.
+
+I used an LLM-based coding assistant to help write and split this patch.
+I reviewed every change and tested it on the OnePlus Pad.
+---
+ drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+index a52e71b3912a..e6e4be81016c 100644
+--- a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
++++ b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+@@ -888,7 +888,7 @@ static int mtk_mfg_init_nvmem_provider(struct mtk_mfg *mfg)
+ 	config.dev = dev;
+ 	config.read_only = true;
+ 	config.priv = mfg;
+-	config.size = 4;
++	config.size = mfg->shared_mem_size;
+ 	config.word_size = 4;
+ 
+ 	nvdev = devm_nvmem_register(dev, &config);
+
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261213-aries-mfg-nvmem-b155050b80d4
+
+Best regards,
+--  
+Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+
+
