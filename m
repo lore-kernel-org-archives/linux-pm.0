@@ -1,110 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797170706;
-	b=pDh4NLatODgZ3DC2MtoRUUOPlbttJi5pfOedfen1oTcw3ym/pDBCHs2KYHLdYnYWP2CO
-	 NSGRUCN8XcxwmcGL32/fUEjnAIqQaSuvAUkRzvP9qX86EACvHQScjzOo+YkIAF8ZnG8GX
-	 5C93LeRjOkoleqRcKj9fzUIM6FyScQisQZK0dk+x0z6v/MbLQa0hWAd1oGDSyy72ih91e
-	 LdF/b3Gr1agHGaCCBwPpBxqU6n9Dc1FrrcTDJ3VHmwXMfOpwjWwOx3NRSePkGQdfcO05o
-	 9LdHawzpD0H9oMiCl90GR8cHYXPSEPDyMQYcA2/nwyIDmSg5LmVMbmXOLQJLWzNV0Qw==
+	t=1797171168;
+	b=WXbZrDj+CeHYZ+h1WC1OW33WePnvZFO7zIYIYOjaVo3NOUkFHFUSCzBjn/OutK5Mn28H
+	 qrMN7P/XjkLUoAgSqNH4NvQnTFsghVpYLYMLyDnkjgZoedmFw/ND++MO9zrzA1YkGPuVk
+	 Hlr0mKbjY2YzvuXawrTo1knPcnYOCRTe5Fg438AYv2oaRlOIKrjSnT+Nt2xsWrJsGhkDi
+	 bmaqsMSe3xp5xwXHksHAHWA5gQbwkwV8u4Oyw2/PJaqJCAldlfjmh+XSa3DaVc27WgFH+
+	 yUZ/1JjHLn7yGeOxwj3ocHeTZh5yHe4yvvH2oHWCoFUovN28nkQYnAIIGAZh1ySiSIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797170706;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=x8UGDaM5jidxX3W4kYqSJOWdgccBSA4B30VFJEU9exQ=;
-	b=zDhN4fgLd013JUjoWnBK67Gyz7Kmao6cV3p0c+wldtXB24ZIIUBgzb++xMDkl1H9S1+q
-	 6i2AGvPcNRQ0O3mQQZ2Y2qcQD017t++Q/Hd6XLe8rUItB3CdtnyJ/vsEeqVqHcEcG/GIX
-	 hrkR6qlKldnjXXqoOcPGprhyx7pN6h3frpSnxPn9q911h7iPmQ393w4xxL9peM0ltU5r7
-	 /e5F0l7ZVaavopWa4PZwtOBnR6//28RnIrXw9L4vjlGRpQ5UAcP9QPx6NRcRGTJBs3XXT
-	 beS7N4fWSVMFi7dIzgWZPBhu1P0YIxY3o/PrfgNZ26IViHU9+BI9lTYh745Ttooy9vA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797171168;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=3QjokmJGYzBClkH/JPSF2ZWFPT4vhxwOR5rstZEIWk0=;
+	b=FpH/MI2XHUKFsokjC/NOqFP6XUu3Ai8g3PdGFsrnIywmP60GVSvViH52KcvRnl0+0Dla
+	 yu9JwhS087sGRZy08IRCWQWtseELZlzvr/aMJJaJXbpDqPMB+Cc9rGqPxOj5N/6DDWcda
+	 CSQNsGxmf5FYLrJlyS5nBqV/j2q5Drmhkc6g7kCBe4477XIaM3okwpLmO8IPALI0JQmwT
+	 1IiLDrEw2jUt+ifS0rMfPpCJ8UA2YgbLoLUYwnu04Ls2a6Xdn9pQOvavpvYfR6kq/Iobe
+	 zumGNUUxAYY+NVmS6aLKP5Z/Qn7wInqZzPbJ8clpzD7hZ9CNSkicDJG2ks1cfs2+hrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OU5FrwkO;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WujZBGrg;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mALlSU6T;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CFA9606A327
-	for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 14:05:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CFA9606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0785A606A31D;
+	Sun, 13 Dec 2026 14:12:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0785A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OU5FrwkO;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WujZBGrg
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCLj2Pc140470
-	for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 14:05:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	x8UGDaM5jidxX3W4kYqSJOWdgccBSA4B30VFJEU9exQ=; b=OU5FrwkOyQIAkOSm
-	VW3pawCePlpX3FuGj4ZLiM4RgYse5wOSHLexpH0Suz/i+xXuLN3lZX28vmRdEL+N
-	NUPQ15LF8HgXsQ1J886chWQp+WtZTg5P2U6tmb3VU1v7jpEurk505ysvP3PdchKH
-	sfVZEOwCo8DGBmkx97r0M7X+T/MGu265I51VPw8A+PHUzGDbJ2ZXUOZdZu4I7G0B
-	CnGfvSVd6DAk2JtzCQt6q6cizXIJtj2gjrJEDjoZP1QB67OGsFV+zJVm3zWBVHzr
-	du1ZwOvSbzLpn6iY1wHNifscyqbNvp4dvJuaGegSDsrOuvVjmdFvBAiibwAfYLC5
-	UjE/zQ==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgygdarxu-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 14:05:04 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f1a5506329so15484035ad.0
-        for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 06:05:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mALlSU6T
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797170703; x=1797775503; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=x8UGDaM5jidxX3W4kYqSJOWdgccBSA4B30VFJEU9exQ=;
-        b=WujZBGrgrOeE5tKGGMLl3c7NTui6aocwVIhbaji3N89xDeM8XoIriqovWfxCraOkMm
-         v/BqnLuZGeMlVhjIJ5ZT5pTFewzEbGnvznnCBHGUJQQZQqOLVNAAopexsz1lehV/VFw7
-         cLkiDAnDeNXdVaPSJgAHnfh0LYjeHq7y95n4FHIuBlHTEqCA6tOWaRqrKLPmyJ8OTHau
-         /1DlRagRrSAuns1wLlvkveW7DPuI6/QUgNJKhNy83PSgOhp9wGHdxutQfX+hpSR55FLt
-         zjgIrcBscAbinfrL5Rnc1BugtP5f/FnnIP7XqMLPFMYz4cv7hde848e613JxAvTzsJPx
-         yEMg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797170703; x=1797775503;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=x8UGDaM5jidxX3W4kYqSJOWdgccBSA4B30VFJEU9exQ=;
-        b=jjc30JDkOnooUpLAA8P78w6P0YBwMyA06Huj9IZ4q0f5eU2EeZZZy5PrqbjK1wonEv
-         lD90EUAVSzM+r3NAGrgPymmv+mBZjw5aT9T0ANf9FV+HLtsjjkSicK/rYh5HuNOY4xGr
-         t8tAUiiip/TVJ38mKCQcI2tu8mIsa+XO2fRjgOtgUNg5YiaVhQj0esXbcav/gciviHz0
-         ftt5BJKHzUVII+3/+9O1Kp05HSNWJG0yxI6Na9AncaJxUAPs8Bw4rgwgw4nb1d/qs/0w
-         r1u7yb9qTqKVobHY0RubrRi6MdxgDki8jWommaNi925JiBXGEbRqolAs/gmj5Tk6Oyvt
-         S6Yg==
-X-Gm-Message-State: AB4q+uGXEvR9a7/NrvFFPP7oeMQtoqfmUA4pRRw37ouRMhDmqPWvYM7N
-	paC3mYBP/p1mEUVZFCsrBIf6JAlI+gZ0cgTXHDINScI2EcpRb8KHl7eXYaGclFeZB8CQT+7g4sX
-	6cMVibJJ49iHPQjZ7RtAnLdsUnVFpGkV7uKc/zRpVMPG3jilWBOqTbYADxGz1Lw==
-X-Gm-Gg: AZFdTZex1Ux+TD3dwdZvVfG0ew1ks/f4q2MqIOcCae1Th+z6lWefWZTLQfAhkzhpfKS
-	n3QsOQNZPw6zqC8IoKyymJM+kMUo2le/wYCIrn+U+GaZE+FJoCiDpWjLsVJE6qCKaCi4MaoBQHU
-	wPm7ytsS3L3DcTEj1w5mMPhyDbN076KUhH9IyGInfuc6dzUic6w7PPTDhWre5uQeghluCuRUxq5
-	X21on84uaC1OFAeAbl/6KDwcB+63U315mCyEVVvodNey0tFM3d/GAUO79bglvoMKyZ2DCRSbllY
-	UVfJhvxhg0g7OiKiivkUkjDzGBQM66cCWp1DJucgd+EQGNpDZJOMx4GJr+9dr5LGqEPXUHf41Ep
-	vg1B0MvoIt8dSPYvU4iLtCEylzD8kOPhz1wzvPd8IQHRLtmi5wQfWyJiR2r/4XkSaOFzpmx8YyB
-	GhIYifinaljUvI58+Km4TTHEOhHS9EoDg=
-X-Received: by 2002:a17:90b:528e:b0:3ac:36c7:c144 with SMTP id 98e67ed59e1d1-3b8dd7821b3mr2639318a91.28.1797170703207;
-        Sun, 13 Dec 2026 06:05:03 -0800 (PST)
-X-Received: by 2002:a17:90b:528e:b0:3ac:36c7:c144 with SMTP id 98e67ed59e1d1-3b8dd7821b3mr2639293a91.28.1797170702723;
-        Sun, 13 Dec 2026 06:05:02 -0800 (PST)
-Received: from [10.133.33.27] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc40ce49sm7225011a91.3.2026.12.13.06.04.58
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 06:05:02 -0800 (PST)
-Message-ID: <0b7991b8-cfb0-4c90-8cb1-65c4b379bcb5@oss.qualcomm.com>
-Date: Sun, 13 Dec 2026 22:04:56 +0800
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797171169; x=1828707169;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=3QjokmJGYzBClkH/JPSF2ZWFPT4vhxwOR5rstZEIWk0=;
+  b=mALlSU6TarNDnWxTqEiYGAAQtgwRG/m15oLrAO9HbmyNRzd+R+PUE9hT
+   v5IPDdsLiYwj4hGXBxOhXMujPIvExk8CeRYAYkfRPMprSzzw7ksD49kNW
+   GOTZUWDcP/VCI67pNi4bKamljhk4CYDfizXOpogmM++aMc+QlmtaMc0y7
+   Zalm012PBv38qrKP/YwLJnn2muW1liSySjwGk6exWzo1f5KT67zjJEOZQ
+   2LzRcymE45Ug/weTrSWSilyy1/2NIlE1aMvFDlkP/QAbQmNCD1AVXukeI
+   XzsWBsSTUgKgCuD4CgfXFnUNeBpswJR/sQ+vvpeHpnCcIeQlzeneNcZJc
+   w==;
+X-CSE-ConnectionGUID: ceEe9fW8RGCD0U8vI9swzQ==
+X-CSE-MsgGUID: JLnb8u/QSciNhDO5IHB+gg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6218607"
+X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
+   d="scan'208";a="6218607"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 06:12:48 -0800
+X-CSE-ConnectionGUID: 1XMdm4EuR3u4kOvSF8rHHg==
+X-CSE-MsgGUID: WBebZDAzR++VFbkzoSjhHw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
+   d="scan'208";a="16271649"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 06:12:41 -0800
+Date: Sun, 13 Dec 2026 16:12:39 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: venkat.yadlapati@yahoo.com
+Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Chunfeng Yun <chunfeng.yun@mediatek.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Badhri Jagan Sridharan <badhri@google.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>, linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org,
+	mfd@lists.linux.dev, linux-iio@vger.kernel.org,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH 05/11] mfd: Add MediaTek MT6375 SubPMIC
+Message-ID: <ax6n1xr5QT8N3IYC@ashevche-desk.local>
+References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
+ <20261213-aries-mt6375-v1-5-ec9d2d66f980@yahoo.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -114,101 +97,153 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] dt-bindings: cpufreq: mediatek-hw: Allow three
- performance domains
-To: venkat.yadlapati@yahoo.com, "Rafael J. Wysocki" <rafael@kernel.org>,
-        Viresh Kumar <viresh.kumar@linaro.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Matthias Brugger <matthias.bgg@gmail.com>,
-        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-        Hector Yuan <hector.yuan@mediatek.com>
-Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org,
-        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-References: <20261213-aries-cpufreq-v1-1-301f6418863a@yahoo.com>
-Content-Language: en-US
-From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-In-Reply-To: <20261213-aries-cpufreq-v1-1-301f6418863a@yahoo.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDA1NCBTYWx0ZWRfX5yETVdWFFCkh
- oJrH70wvVEns0BJ6CUjbtyNNaoUz9+pIPQNK07iaO9yZkT+Xd/rwT1afpycRrGKiANmi8gtmZtE
- /YwYl576wbifG7k6x41Krzo+rx8JhtG72O1k5jnsditwsijL3S/jVAYVa377OeAmiiweHfTUSxH
- i2FqxVP14PAy7rYtOp57AbaPgA8I07ixxhFbYcdtT6ebgHxDESjg9lhnbco0WXtU8e99CmDrK4F
- DEYbTTdM4K0pvdhW9cYZt4bwFSWU6g05Ez8l5pbrmILR/Z9YL/zHbXZY7sB99p5jHjQSbM1GfOi
- JHdKVnJ3/Ip1exQDHStUyk+cma7Em5wN6F4N3cldJEwyDcsnq7v1FKU13IsSrDHc0cdcfVRgYD1
- tz63lL7bjK0D0375cMnaRwkdui6BFDjTTzs8QrhQGGWoDHoRdupY34FTcE+WUz8oizSzETh/xar
- hkgv0QP/pB7Upq4INcw==
-X-Proofpoint-ORIG-GUID: KrRfBITO_HJJIg6TWZvfxD7Rxlcy0GRZ
-X-Proofpoint-GUID: KrRfBITO_HJJIg6TWZvfxD7Rxlcy0GRZ
-X-Authority-Analysis: v=2.4 cv=FYCiV5+6 c=1 sm=1 tr=0 ts=6b1ea610 cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=c92rfblmAAAA:8 a=CjxXgO3LAAAA:8 a=z_KsGiDwOmaPx3t-o38A:9 a=QEXdDO2ut3YA:10
- a=uG9DUKGECoFWVXl0Dc02:22 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDA1NCBTYWx0ZWRfX2mK6OFUU6OIE
- VKIEMJDiI5q3fAOyG30kSRJk6/esPvd+rF6L/S7PrMea5eiL1hA5isIZMQqxjHhvR4EiZw2iaLV
- e3dxVScbnkzykX6DB+1XHlMg6juf9x4=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 spamscore=0 lowpriorityscore=0 suspectscore=0
- bulkscore=0 malwarescore=0 phishscore=0 clxscore=1015 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612130054
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213-aries-mt6375-v1-5-ec9d2d66f980@yahoo.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On 12/13/2026 4:33 PM, Venkat Yadlapati via B4 Relay wrote:
-> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+On Sun, Dec 13, 2026 at 02:04:28PM +0530, Venkat Yadlapati via B4 Relay wrote:
 > 
-> The MT6983 (Dimensity 9000) has three CPU clusters, Cortex-A510,
-> Cortex-A710 and Cortex-X2, each with its own frequency domain and its
-> own register range in the CPUFREQ hardware.
+> The MediaTek MT6375 SubPMIC answers on six I2C addresses, one per
+> register bank. Register addresses are 16 bit for its function drivers:
+> the high byte selects the bank and the low byte the register in it, and
+> bank 0xf2 is the second page of the Type-C controller registers, which
+> take a 16 bit address on the Type-C client.
 > 
-> Raise the maximum number of register ranges to three.
-> 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> ---
->   Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek-hw.yaml | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek-hw.yaml b/Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek-hw.yaml
-> index d0aecde2b89b..3cb32c1a84b8 100644
-> --- a/Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek-hw.yaml
-> +++ b/Documentation/devicetree/bindings/cpufreq/cpufreq-mediatek-hw.yaml
-> @@ -20,7 +20,7 @@ properties:
->   
->     reg:
->       minItems: 1
-> -    maxItems: 2
-> +    maxItems: 3
+> Add the core driver, which provides that regmap, and the interrupt
+> controller for the charger, ADC and Type-C interrupts, and registers the
+> ADC, charger, fuel gauge and Type-C functions.
 
-Sashiko's comment on the compatible makes sense to me; could you
-please take a look?
+...
 
-https://sashiko.dev/#/patchset/20261213-aries-cpufreq-v1-1-301f6418863a%40yahoo.com
+> +config MFD_MT6375
+> +	tristate "MediaTek MT6375 SubPMIC"
+> +	select MFD_CORE
+> +	select REGMAP
+> +	select REGMAP_IRQ
+> +	depends on I2C && OF
 
+Is OF used anyhow? Then why not in conjunction with COMPILE_TEST?
 
->       description:
->         Addresses and sizes for the memory of the HW bases in
->         each frequency domain. Each entry corresponds to
-> 
-> ---
-> base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-> change-id: 20261213-aries-cpufreq-f682ba45381c
-> 
-> Best regards,
-> --
-> Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> 
-> 
+> +	help
+> +	  Say Y or M here to support the MediaTek MT6375 SubPMIC, an I2C power
+> +	  management IC with a battery charger, a fuel gauge, a USB Type-C
+> +	  port controller and an ADC. This driver provides the register
+> +	  access and the interrupt controller shared by its function drivers.
 
+...
+
+> +#include <linux/bitfield.h>
+> +#include <linux/i2c.h>
+> +#include <linux/interrupt.h>
+> +#include <linux/mfd/core.h>
+> +#include <linux/module.h>
+
+> +#include <linux/of.h>
+
+Not used?
+
+> +#include <linux/regmap.h>
+
+The above doesn't follow IWYU principle. The code uses bits.g
+
+...
+
+> +enum {
+> +	MT6375_BANK_TCPC,
+> +	MT6375_BANK_PMU,
+> +	MT6375_BANK_BM,
+> +	MT6375_BANK_HK1,
+> +	MT6375_BANK_HK2,
+> +	MT6375_BANK_TM,
+
+> +	MT6375_NUM_BANKS,
+
+No trailing comma for a terminator.
+
+> +};
+
+...
+
+> +static int mt6375_regmap_read(void *context, const void *reg_buf,
+> +			      size_t reg_size, void *val_buf, size_t val_size)
+
+Wrap logically
+
+static int mt6375_regmap_read(void *context, const void *reg_buf, size_t reg_size,
+			      void *val_buf, size_t val_size)
+
+> +{
+> +	struct mt6375_info *info = context;
+> +	const u8 *reg = reg_buf;
+> +	struct i2c_client *client = mt6375_bank_client(info, reg[0]);
+
+Split assignment. This type is hard to maintain. Always split assignments that
+are validated later on.
+
+> +	struct i2c_msg msgs[2];
+
+Reversed xmas tree order?
+
+> +	int ret;
+> +
+> +	if (!client)
+> +		return -EINVAL;
+> +
+> +	if (reg[0] != MT6375_BANK_TCPC_RT2) {
+> +		ret = i2c_smbus_read_i2c_block_data(client, reg[1], val_size,
+> +						    val_buf);
+
+Make it a single line, it's fine.
+
+> +		if (ret < 0)
+> +			return ret;
+> +		return ret == val_size ? 0 : -EIO;
+
+Unroll this ternary.
+
+> +	}
+> +
+> +	/* The second Type-C page takes the full 16 bit address */
+> +	msgs[0].addr = client->addr;
+> +	msgs[0].flags = 0;
+> +	msgs[0].len = 2;
+> +	msgs[0].buf = (u8 *)reg;
+> +	msgs[1].addr = client->addr;
+> +	msgs[1].flags = I2C_M_RD;
+> +	msgs[1].len = val_size;
+> +	msgs[1].buf = val_buf;
+> +
+> +	ret = i2c_transfer(client->adapter, msgs, ARRAY_SIZE(msgs));
+> +	if (ret < 0)
+> +		return ret;
+> +	return ret == ARRAY_SIZE(msgs) ? 0 : -EIO;
+
+Ditto.
+
+> +}
+
+...
+
+> +static int mt6375_regmap_write(void *context, const void *data, size_t count)
+
+Same comments as per above.
+
+...
+
+> +static const struct regmap_config mt6375_regmap_config = {
+> +	.reg_bits = 16,
+> +	.val_bits = 8,
+> +	.reg_format_endian = REGMAP_ENDIAN_BIG,
+> +	.max_register = MT6375_REG_MAX,
+
+No cache? Why?
+
+> +};
 
 -- 
-Thx and BRs,
-Zhongqiu Han
+With Best Regards,
+Andy Shevchenko
+
+
