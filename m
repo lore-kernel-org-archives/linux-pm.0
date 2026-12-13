@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797161662;
-	b=VamAFijY/UfNx7zT77SzIAK3BA87n6nDA/6/uJ5HmT2Z20B4iHLLLhr879X7mKqXmdfi
-	 eR9rTSkE5EyItxmU/ilgA8av4PcSZn4XH1yfuZ+MSCdi+8Vujp2ySBZxCtPi7/Hn2Qrv4
-	 IILLdSrNDIZ/wdEJrM3zDMzz1dZZ1yOylfGsYfG/SxLFIPtp3goi6q2lQX6C9YS3wJqrS
-	 3nzY+FaBGqzbr823X2o8dzXvlvNtoY6RtbA5H8eTlYRPFxTtSMdg3UtM4ow8CnAPsvqxi
-	 CszdqHGuq+RHpslSLvizeyi/eov1nWhdZXikoB5uGn8bpe1+pbc4KO9DXe/7TqMSU9A==
+	t=1797161664;
+	b=uXWycl1wmlYGTXbX4yK29OM9Iyj2fQHI3Pc8Q7LlVZA8D3MyZI5yaVtBnoJoHe7Hqc2N
+	 zwAOag1TgNSEM2E54dT7i3jmMN0/s6cl0lWTB1DMqwt6Tc8QjVwi+YqChxlT9KIxa8LUP
+	 WlTE+H1qQ3fFSKS5TYjjfFAssiOoGN+tFn3MTQMhT0FLo/7nQ4rvxCarxUW16NaYoPDvU
+	 2KM24V/sb6y03txS+afsfc5bXYpn+TJVje7XTWmq/SaFdX6/MnnQf+P3D82Fa0qf7nG8K
+	 CKwopg1w+L4MixE/iuWMEYkDD+qw0tkPvvHZvMKSYQ8PxaWq0sgHvDAtK//Mk5qncVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797161662;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797161664;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=GErLkXABkW2d9aicota1gXFAnz2H6VRWG31eP4p0lDc=;
-	b=MOncmb4SRwIDpyXI71PzHJb5T/Pq4r084VSCyO0ehKgpbdXmrel9MMkwr/gQT/pdl2/5
-	 FGqHlK8ZwDfQ5HrrhxkEYV4yko+pS/NZDAgELtrzYswWf3dRrXqbQqqrSgcuSTpRHDATv
-	 JKl3jnR1lUHW/aF72NQcFrfccu+i9iupFt9kORf6JpgEf6EuU0p8AqWvWZYSgwjTNAZRz
-	 BaKTpKJAKCzJ/lwEAYilgRxbLUtHFBlHiH0JTkcG+lnD6uEkE3DUsQjlrLsG570uOTgwJ
-	 OgOQfn7EMoN51VlrQiT65DKqrrxZK7IjE9MCvSIPvvgUMb99Nw46FU7L3cKmNrChQYA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=nBq/3+69ZRwN1mfpBodNrjpIu7vzTwwXR7ZVw5jCMrY=;
+	b=Eskt0tuRiCLfPjIuMDGoPMEHhRzJVrH+gKcL21L0Dgj5qeYJpR+tWVYX9+M6+ucMRwro
+	 6IQxDmPia6w4VNPch7PUDIGPtIhyIQpip98ZBZiMQ7Y0L70vV0NASTIp4fXD6FUZuIZ0k
+	 mHcSpVtOBHztQCnJXUUBmrkRmNtQ45XOIMy4ZLnXJZHD5yTWMAiwOXmUulSvoiFaqXuL0
+	 9ntvg6idFTxZ8aWuRryydEaFL1wlpyvhH4RACMARNiB9EnAaQeJzoREuygXvyNds7o3aP
+	 cR0h5lMPk9A48q6Tqsegq+40ys5BBbfXHg8skBCTQpkzuFu5a5U5Q7TqyLlYDvl2lyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lR4xZk6r;
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bRffmCRK;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFBA5606A32C
-	for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 11:34:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFBA5606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20D69606A32D
+	for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 11:34:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20D69606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lR4xZk6r
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c55d67e5a29so339401466b.3
-        for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 03:34:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bRffmCRK
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c55b2b09e44so367238166b.0
+        for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 03:34:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797161660; x=1797766460; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GErLkXABkW2d9aicota1gXFAnz2H6VRWG31eP4p0lDc=;
-        b=lR4xZk6rh3H5gVAU5+xtfoEEQy98fo0sX/gjDAW46if4USU0RT3yEhs4E4xGfMsIRx
-         NJPQbPMey8YwMjiZdJkXa6Bx3BP/jCGPakbHgolZv/iquDl3+tELoztOefYXC+CgFJ8/
-         jxD3bIqhOUBGNoq0pdRs7pVkdk7qpN5gOMRE8Dp7i+nMx483Z4mD56A+88jBpZ63qalI
-         bP74d2JFkd7SFFk67LJectksimInZDFCZqRZX1YZC+9qjuMuIUlE5Wr99+T52gFi5c3Q
-         1HhZzRK+Pv4rTIDwl+O91H2w2j/5pxf08L1gbgH1HkHjtquhbhCLj7o8RCFDnQYH7rmL
-         VX8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797161660; x=1797766460;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797161661; x=1797766461; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GErLkXABkW2d9aicota1gXFAnz2H6VRWG31eP4p0lDc=;
-        b=b+VVPD2K+DVD2qjc7MsUPbFEYySUuObKixyA4WQ9KLA1CThu9vetjpUI58vIlFEGil
-         M82xsIsGx20o1De19gPYuh7xt3NXr//sx181y19WngtJ5M/bWIxXiV89lRXvXvv4kxDB
-         eCnrmxcwf86o2vgBBtBP//Tk8pr4+U6dOTCc9q/YQKFl32O77ut2HErUt1VzOxmbX3wL
-         OcE63jguQKGl1BLJKB6G09rb+Fnjnfw3UmNcpSnViT7F4YNKzqJRtONdEcqOpLKNNVWL
-         VlrVLOV3uLiDFJ0Ha8UOfTgy7ClHe+pMryIyE3NC9oGxDOGnihRFHOsyS76wXSETcrPl
-         /LRA==
-X-Forwarded-Encrypted: i=1; AL+hErGIy5NzW7LmUJr/TZUSpgMi7dsok+o12lmvQpuN9D6+oibnf3ozpyPMMBvhXle0gmxnJDWBOoqj4A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFYv/uVImpwKCdCLfEffFgL8hlJusGlGsDbOkK1eTjOp7S0os0A
-	vh63NxUNpuJ/sVHj+M25GZCfqu2q6E0761Ou4QVn1ZiQH4mBWqM8Tk7Y
-X-Gm-Gg: AZFdTZfhr+dGPkAM/Y/hG9RgM78U+n28553UHjpsUsa3670R/0RiflW43awmRiEZQ8N
-	cx9PBwe/KDK0XM/wTcHdcfCbppg+pyoXMjyfU5RXCUAgR8A22BNrOhs7BHfIhAECsgSoiTvbXhp
-	Ay6Me9AvD6+MyLaT+NEBQwZxStEjpMRxI5VLsCPQYswhiH3DP9ApE8+Qr98Vtnrrc5SDe2LKwME
-	vaskUquFIO1OftBjn75+yariObqeYjTjMHS1beL/71XUeJmBAdXnpknJ/cW1p35phziymdTLXm9
-	psARItMMOQzy4xDDDCD9syK88fCd3QBYRXdeqwTGoy1B0KPgI3lM5TDv+whzI2jnW0kMgoee+HG
-	fYOHtxnAfKwTucdwLGLrB6OIKBJXf59qWguy2erds8qVo5AEwoyaubJFne1so4/J5AHCAbqWEN3
-	d1QBF+W2kGjTZWOjKjQ1yNr6aFfcXmV0XBvQ40YLb0GN/66moXqfnmwWaGQJji9FIXVNqRMLb1h
-	jMtJlHwROyDt3tFb1k7uK3W7mRUaIS2KDPjMWvxuEx1hbk6iO6YZFMihLGAdWNmyvEBKdDEUrre
-	NW8Rt9qM9Gxerw9qCQnmHc9aC7obr0AozfQQVmXKIaQ93ys=
-X-Received: by 2002:a17:907:9494:b0:c55:a19e:e2b8 with SMTP id a640c23a62f3a-c55edd851f6mr235775066b.40.1797161660131;
-        Sun, 13 Dec 2026 03:34:20 -0800 (PST)
+        bh=nBq/3+69ZRwN1mfpBodNrjpIu7vzTwwXR7ZVw5jCMrY=;
+        b=bRffmCRK0jwoxBu+uA11r0g5M4Doh73T3vwSVo+dR0/JLRAGOeXIIxqeKrY3cSvYNn
+         UcALVgCkvVtGgeHBwIFTidT14ec6050U51KDo1cJKFL+mZzKx/DjVdjrSAWS5hfqea7W
+         ojKx0xKpZcDQDeu7/Um81Z/LnyWxXdn5OvA3TSOow7HYSRbCID69hdFlUbpE4aYZ5jBQ
+         0ooACuMnvE9Q+Lz3TnQX8KbTkeAerXmw3f6wbOmmwvOeKIRmcmSqGAMfxJc0iVn9qqET
+         5ZWJ9r4llwWuJut9ek1st2/GZyfmOriAVQse9ycSD6Y8URTXDnX+FHWCyDicD7wCjcnI
+         QfaQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797161661; x=1797766461;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nBq/3+69ZRwN1mfpBodNrjpIu7vzTwwXR7ZVw5jCMrY=;
+        b=Y5LPAqb3vcUYekF/DnBC2WW6Zk0E+iSA3Cx7l08dSryW3H/d5s9hBSPda4EPYihvAT
+         llmJg9B5qCWRyC1MmnbsMl5BjhN0QzfrL7SC+xj4S+k7CK1dmtoXBbFaM1nXNEejRv04
+         szXqRl4USYqapxSbrFIL59J8ol+lhpTwD0D8uWBvvsGQykpEKVN70lcKugL/+TN8ReZA
+         9J2SrzuJ2UVXd+Tr093oE8vx++/PgrNxGZxVA2Z+081mER3dSAdzRUJcxNUN/6UT43Qm
+         0a9/lnwbgk9uvn4ILUcMgL6NkjLzbARPqpOWeGmhOYy6URPGmg1bh7v2GPujv59houAO
+         oQyQ==
+X-Forwarded-Encrypted: i=1; AL+hErEpKzFjnKPX66ZqD/K8wwpSQFSQkq93k8d6W5UEWltMhBpSbAIPPz4YaC0MYt9ByU0KhWUoIFSU+g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFCM2onufniIBhl9LEkfs3tZtdkDRCJWr+rxEx3Hy81LGD/iCBl
+	s2qNZZodjtaqOieTGLsF8779OEOc7RNYHKUNK+XQE5goHqNzgxqRyDhj
+X-Gm-Gg: AZFdTZdiY9Y7sgucX46n2Hj8VRO9QfBCmT9Rk9x9XPSgFb3+DZmOu7wNX6UGhlMfqer
+	qm9CvRPmUKDPMotV4B6e2hy9InmK+SFcfJbDGaUmsv5ea5vFPjWlRjX4yNlJa46bsF+TQwG8Qrn
+	kMZeOoZbMesyY362skOzHN3Ht2iuapvMhT7fVxoUax3Qwg66Os9SuESLf+FtPh3zryzXhDMmA74
+	GdH4ngEZhVLRJy+qwNOB7neMQJpyWQcUWj3ses0sc9/SdJgVC1lox7q/rZugrfRxtERx/6ShY10
+	G7oC5ftMZuJ7lyq8tmK4v0/3DboW+Gkpm08cffLw+wGlHjzx3mfOUK61PnV/6YzdP7cA/v7YWop
+	rcOQ7mIHQMWbiGxFm7x7I4WdXr7mqGkw8Hj/vAeQvZxttEpDjh21QQgsGgz+CZlsTcXg6yytqrK
+	u/mx5BjFY08G9K7pbZgwgSlQ28Ns6lK4X1wApDxHlk5y/jgoa9hyPEJOnPqO7QW3PDNgXEr0ZXt
+	iBIpmoh4yfC4AMXsaTfxmZtXUwgeap/xuD8olMiduwaKjet9kYd7fDGjz2V3r9ND105U3KYKaSW
+	I/fhb0oC9jOgVhTZoddM4t4RyTO2
+X-Received: by 2002:a17:906:ef0b:b0:c3f:dce3:20c5 with SMTP id a640c23a62f3a-c55f3c00073mr197011966b.44.1797161661371;
+        Sun, 13 Dec 2026 03:34:21 -0800 (PST)
 Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5601788edfsm58122666b.13.2026.12.13.03.34.19
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017a3d83sm58355066b.35.2026.12.13.03.34.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 03:34:19 -0800 (PST)
+        Sun, 13 Dec 2026 03:34:21 -0800 (PST)
 From: Wadim Mueller <wafgo01@gmail.com>
 To: linux-wireless@vger.kernel.org,
 	Arend van Spriel <arend.vanspriel@broadcom.com>,
@@ -98,10 +99,12 @@ Cc: Ulf Hansson <ulfh@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Wadim Mueller <wafgo01@gmail.com>
-Subject: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622 802.11ax MAC
-Date: Sun, 13 Dec 2026 12:33:35 +0100
-Message-ID: <20261213113411.2139181-1-wafgo01@gmail.com>
+Subject: [RFC PATCH 01/25] pmdomain: bcm: bcm-pmb: Move SoC specific data into a struct
+Date: Sun, 13 Dec 2026 12:33:36 +0100
+Message-ID: <20261213113411.2139181-2-wafgo01@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261213113411.2139181-1-wafgo01@gmail.com>
+References: <20261213113411.2139181-1-wafgo01@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -113,161 +116,232 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This RFC adds brcmax, a new SoftMAC driver for the two 802.11ax d11
-cores (rev 130) inside the Broadcom BCM47622 family. I use the BCM6755
-in the ASUS RT-AX56U. Slice 0 is a 2x2 2.4 GHz core, slice 1 a 2x2
-5 GHz core. Both have an ACPHY rev 51 with a 20704 radio and sit on an
-embedded bcma bus. There is no firmware CPU, the host runs the MAC
-like brcmsmac does. The vendor uses the closed wl.ko.
-I wrote the driver from reverse engineering of the vendor wl.ko
-(disassembly) and from register dumps of the running vendor driver on
-the same board. No vendor source code was used.
+Newer SoCs like the BCM47622 use a different PMB access path and a
+different BPCM register layout. Put the domain table, the access
+functions and the layout offsets into one match data struct, so a
+second backend can be added.
 
-What works on both slices:
-- AP mode with hardware beacons and station mode (one interface per
-  slice)
-- HT, VHT and HE-SU (AP only) rates with minstrel_ht, 80 MHz on 5 GHz
-- A-MPDU TX, RX block ack, one TX fifo per access category
-- hardware CCMP keys, multicast after the DTIM beacon
-- channel change inside the band
-- hardware TX power control with the mac80211 power limit
-- monitor mode with the signal per frame
+No functional change.
 
-Not done: HE and power save as a station, MU-MIMO, OFDMA,
-beamforming, radar detection, scan of the other band (each slice has
-one fixed band).
+Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
+---
+ drivers/pmdomain/bcm/bcm-pmb.c | 98 ++++++++++++++++++++++++----------
+ 1 file changed, 70 insertions(+), 28 deletions(-)
 
-I tested it on the RT-AX56U against an OpenWrt station (MT7981) with
-WPA2. TCP through the router: 5 GHz HE80 2x2 about 375 Mbit/s up and
-275 Mbit/s down, 2.4 GHz HT20 about 98 / 85 Mbit/s. AP up/down,
-rebind and kmemleak loops are clean.
-
-Firmware: the driver needs brcm/bcm47622-d11.bin. It holds the
-microcode and initvals from the vendor wl.ko and the PHY and radio
-init data of the vendor driver (as op lists for a small interpreter,
-not as C tables). The format is described in ucode.c. I build the
-file with my own scripts from the RT-AX56U firmware, but I can not
-share it. Arend, would Broadcom be open to put it into linux-firmware?
-
-Questions for this RFC:
-- Is a new driver below brcm80211/ fine, and the name brcmax?
-- Is it ok to keep the PHY init data in the firmware file?
-
-Structure:
-- 1-3: bcm-pmb power domains for the two WLAN slices
-- 4-5: brcm,bus-axi binding to DT schema, BCM47622 WLAN subsystem
-- 6-13: bcma support for the embedded WLAN bus and d11 rev 130
-- 14-15: DT nodes. They apply on top of my series "ARM: bcmbca: Add
-  BCM47622 and ASUS RT-AX56U" (v4), see the prerequisite IDs below.
-  The other patches also apply to net-next.
-- 16-25: the driver, split by file to make the review easier. It
-  builds with the last patch.
-
-Wadim Mueller (25):
-  pmdomain: bcm: bcm-pmb: Move SoC specific data into a struct
-  dt-bindings: power: brcm,bcm-pmb: Add BCM47622
-  pmdomain: bcm: bcm-pmb: Add BCM47622 WLAN domains
-  dt-bindings: bus: Convert brcm,bus-axi to DT schema
-  dt-bindings: bus: brcm,bus-axi: Add BCM47622 WLAN subsystem
-  bcma: host_soc: Add support for an embedded WLAN bus
-  bcma: Translate core addresses through the bus ranges
-  bcma: scan: Fix core revisions of 128 and above
-  bcma: scan: Skip cores with slave port at address 0
-  bcma: Add BCM63178 chip ID
-  bcma: Reset the second master wrapper
-  bcma: core: Pulse FGC after reset on d11 rev 128 to 132
-  bcma: host_soc: Add BCM47622 WLAN bus
-  ARM: dts: broadcom: bcm47622: Add #address-cells to the GIC
-  ARM: dts: broadcom: bcm47622: Add PMB and WLAN buses
-  wifi: brcmax: add headers for the BCM47622 802.11ax driver
-  wifi: brcmax: add core, firmware and microcode loading
-  wifi: brcmax: add PHY and 20704 radio init
-  wifi: brcmax: add RX calibrations and noise measurement
-  wifi: brcmax: add TX power control
-  wifi: brcmax: add DMA, buffer memory and RX status ring
-  wifi: brcmax: add MAC control, beacons and keys
-  wifi: brcmax: add TX path and rate entries
-  wifi: brcmax: add mac80211 support and debugfs
-  wifi: brcmax: add Kconfig, Makefile and MAINTAINERS entry
-
- .../devicetree/bindings/bus/brcm,bus-axi.txt  |  53 -
- .../devicetree/bindings/bus/brcm,bus-axi.yaml | 161 +++
- .../bindings/power/brcm,bcm-pmb.yaml          |  11 +
- MAINTAINERS                                   |   7 +
- arch/arm/boot/dts/broadcom/bcm47622.dtsi      |  38 +
- .../dts/broadcom/bcm6755-asus-rt-ax56u.dts    |   8 +
- drivers/bcma/Kconfig                          |   4 +-
- drivers/bcma/core.c                           |  91 +-
- drivers/bcma/driver_chipcommon.c              |   7 +-
- drivers/bcma/driver_chipcommon_pmu.c          |   3 +
- drivers/bcma/host_soc.c                       |  50 +
- drivers/bcma/main.c                           |  30 +-
- drivers/bcma/scan.c                           |  79 +-
- drivers/net/wireless/broadcom/Makefile        |   1 +
- .../net/wireless/broadcom/brcm80211/Kconfig   |  14 +
- .../net/wireless/broadcom/brcm80211/Makefile  |   1 +
- .../broadcom/brcm80211/brcmax/Makefile        |   6 +
- .../broadcom/brcm80211/brcmax/beacon.c        | 214 ++++
- .../wireless/broadcom/brcm80211/brcmax/bmc.c  | 177 ++++
- .../broadcom/brcm80211/brcmax/brcmax.h        | 441 ++++++++
- .../wireless/broadcom/brcm80211/brcmax/cal.c  | 705 +++++++++++++
- .../wireless/broadcom/brcm80211/brcmax/core.c | 233 +++++
- .../broadcom/brcm80211/brcmax/debugfs.c       | 269 +++++
- .../wireless/broadcom/brcm80211/brcmax/dma.c  | 219 ++++
- .../broadcom/brcm80211/brcmax/iqcal.c         | 396 +++++++
- .../wireless/broadcom/brcm80211/brcmax/key.c  | 122 +++
- .../wireless/broadcom/brcm80211/brcmax/mac.c  | 390 +++++++
- .../broadcom/brcm80211/brcmax/mac80211.c      | 737 +++++++++++++
- .../broadcom/brcm80211/brcmax/noise.c         | 316 ++++++
- .../wireless/broadcom/brcm80211/brcmax/phy.c  | 176 ++++
- .../broadcom/brcm80211/brcmax/phy_ac.c        | 321 ++++++
- .../broadcom/brcm80211/brcmax/radio20704.c    | 636 +++++++++++
- .../wireless/broadcom/brcm80211/brcmax/rate.c | 552 ++++++++++
- .../wireless/broadcom/brcm80211/brcmax/regs.h | 222 ++++
- .../broadcom/brcm80211/brcmax/rxhdr.h         |  54 +
- .../wireless/broadcom/brcm80211/brcmax/seq.c  | 313 ++++++
- .../wireless/broadcom/brcm80211/brcmax/shm.c  |  24 +
- .../wireless/broadcom/brcm80211/brcmax/sts.c  | 199 ++++
- .../wireless/broadcom/brcm80211/brcmax/tpc.c  | 457 ++++++++
- .../wireless/broadcom/brcm80211/brcmax/tx.c   | 987 ++++++++++++++++++
- .../broadcom/brcm80211/brcmax/ucode.c         | 204 ++++
- drivers/pmdomain/bcm/bcm-pmb.c                | 270 ++++-
- include/dt-bindings/soc/bcm-pmb.h             |   2 +
- include/linux/bcma/bcma.h                     |  15 +
- 44 files changed, 9097 insertions(+), 118 deletions(-)
- delete mode 100644 Documentation/devicetree/bindings/bus/brcm,bus-axi.txt
- create mode 100644 Documentation/devicetree/bindings/bus/brcm,bus-axi.yaml
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/Makefile
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/beacon.c
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/bmc.c
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/brcmax.h
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/cal.c
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/core.c
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/debugfs.c
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/dma.c
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/iqcal.c
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/key.c
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/mac.c
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/mac80211.c
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/noise.c
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/phy.c
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/phy_ac.c
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/radio20704.c
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/rate.c
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/regs.h
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/rxhdr.h
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/seq.c
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/shm.c
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/sts.c
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/tpc.c
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/tx.c
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/ucode.c
-
-
-base-commit: 7e987df82b4e02d4c742dfdf4185593cc0536302
-prerequisite-patch-id: fa57f49dce9a06e296351ad8cd6a8276cb335e6f
-prerequisite-patch-id: 778e52b5260b8115cff2ab3ac419b666c9557a61
-prerequisite-patch-id: 8fe12b26c9f4e791154653fe2a8549b65e7944ad
+diff --git a/drivers/pmdomain/bcm/bcm-pmb.c b/drivers/pmdomain/bcm/bcm-pmb.c
+index a72ba26ecf9d..7d6b73e7514b 100644
+--- a/drivers/pmdomain/bcm/bcm-pmb.c
++++ b/drivers/pmdomain/bcm/bcm-pmb.c
+@@ -66,13 +66,7 @@
+ #define  BPCM_ZONE_FREQ_SCALAR_CONTROL			0x0c
+ #define  BPCM_ZONE_SIZE					0x10
+ 
+-struct bcm_pmb {
+-	struct device *dev;
+-	void __iomem *base;
+-	spinlock_t lock;
+-	bool little_endian;
+-	struct genpd_onecell_data genpd_onecell_data;
+-};
++struct bcm_pmb;
+ 
+ struct bcm_pmb_pd_data {
+ 	const char * const name;
+@@ -81,40 +75,71 @@ struct bcm_pmb_pd_data {
+ 	u8 device;
+ };
+ 
++struct bcm_pmb_data {
++	const struct bcm_pmb_pd_data *domains;
++	int (*read)(struct bcm_pmb *pmb, int bus, u8 device, int offset, u32 *val);
++	int (*write)(struct bcm_pmb *pmb, int bus, u8 device, int offset, u32 val);
++	u16 zone0;		/* byte offset of zone 0 control */
++	u16 zone_size;		/* bytes per zone */
++	u16 sr_control;		/* byte offset of SR control */
++};
++
++struct bcm_pmb {
++	struct device *dev;
++	void __iomem *base;
++	spinlock_t lock;
++	bool little_endian;
++	const struct bcm_pmb_data *data;
++	struct genpd_onecell_data genpd_onecell_data;
++};
++
+ struct bcm_pmb_pm_domain {
+ 	struct bcm_pmb *pmb;
+ 	const struct bcm_pmb_pd_data *data;
+ 	struct generic_pm_domain genpd;
+ };
+ 
++static int bcm_pmb_legacy_read(struct bcm_pmb *pmb, int bus, u8 device,
++			       int offset, u32 *val)
++{
++	int err;
++
++	err = bpcm_rd(pmb->base + bus * 0x20, device, offset, val);
++	if (!err)
++		*val = pmb->little_endian ? le32_to_cpu(*val) : be32_to_cpu(*val);
++
++	return err;
++}
++
++static int bcm_pmb_legacy_write(struct bcm_pmb *pmb, int bus, u8 device,
++				int offset, u32 val)
++{
++	val = pmb->little_endian ? cpu_to_le32(val) : cpu_to_be32(val);
++
++	return bpcm_wr(pmb->base + bus * 0x20, device, offset, val);
++}
++
+ static int bcm_pmb_bpcm_read(struct bcm_pmb *pmb, int bus, u8 device,
+ 			     int offset, u32 *val)
+ {
+-	void __iomem *base = pmb->base + bus * 0x20;
+ 	unsigned long flags;
+ 	int err;
+ 
+ 	spin_lock_irqsave(&pmb->lock, flags);
+-	err = bpcm_rd(base, device, offset, val);
++	err = pmb->data->read(pmb, bus, device, offset, val);
+ 	spin_unlock_irqrestore(&pmb->lock, flags);
+ 
+-	if (!err)
+-		*val = pmb->little_endian ? le32_to_cpu(*val) : be32_to_cpu(*val);
+-
+ 	return err;
+ }
+ 
+ static int bcm_pmb_bpcm_write(struct bcm_pmb *pmb, int bus, u8 device,
+ 			      int offset, u32 val)
+ {
+-	void __iomem *base = pmb->base + bus * 0x20;
+ 	unsigned long flags;
+ 	int err;
+ 
+-	val = pmb->little_endian ? cpu_to_le32(val) : cpu_to_be32(val);
+-
+ 	spin_lock_irqsave(&pmb->lock, flags);
+-	err = bpcm_wr(base, device, offset, val);
++	err = pmb->data->write(pmb, bus, device, offset, val);
+ 	spin_unlock_irqrestore(&pmb->lock, flags);
+ 
+ 	return err;
+@@ -127,7 +152,7 @@ static int bcm_pmb_power_off_zone(struct bcm_pmb *pmb, int bus, u8 device,
+ 	u32 val;
+ 	int err;
+ 
+-	offset = BPCM_ZONE0 + zone * BPCM_ZONE_SIZE + BPCM_ZONE_CONTROL;
++	offset = pmb->data->zone0 + zone * pmb->data->zone_size + BPCM_ZONE_CONTROL;
+ 
+ 	err = bcm_pmb_bpcm_read(pmb, bus, device, offset, &val);
+ 	if (err)
+@@ -148,7 +173,7 @@ static int bcm_pmb_power_on_zone(struct bcm_pmb *pmb, int bus, u8 device,
+ 	u32 val;
+ 	int err;
+ 
+-	offset = BPCM_ZONE0 + zone * BPCM_ZONE_SIZE + BPCM_ZONE_CONTROL;
++	offset = pmb->data->zone0 + zone * pmb->data->zone_size + BPCM_ZONE_CONTROL;
+ 
+ 	err = bcm_pmb_bpcm_read(pmb, bus, device, offset, &val);
+ 	if (err)
+@@ -174,7 +199,7 @@ static int bcm_pmb_power_off_device(struct bcm_pmb *pmb, int bus, u8 device)
+ 	int err;
+ 
+ 	/* Entire device can be powered off by powering off the 0th zone */
+-	offset = BPCM_ZONE0 + BPCM_ZONE_CONTROL;
++	offset = pmb->data->zone0 + BPCM_ZONE_CONTROL;
+ 
+ 	err = bcm_pmb_bpcm_read(pmb, bus, device, offset, &val);
+ 	if (err)
+@@ -221,11 +246,11 @@ static int bcm_pmb_power_on_sata(struct bcm_pmb *pmb, int bus, u8 device)
+ 	if (err)
+ 		return err;
+ 
+-	err = bcm_pmb_bpcm_write(pmb, bus, device, BPCM_SR_CONTROL, 0xffffffff);
++	err = bcm_pmb_bpcm_write(pmb, bus, device, pmb->data->sr_control, 0xffffffff);
+ 	if (err)
+ 		return err;
+ 
+-	err = bcm_pmb_bpcm_write(pmb, bus, device, BPCM_SR_CONTROL, 0);
++	err = bcm_pmb_bpcm_write(pmb, bus, device, pmb->data->sr_control, 0);
+ 
+ 	return err;
+ }
+@@ -273,7 +298,6 @@ static int bcm_pmb_power_off(struct generic_pm_domain *genpd)
+ static int bcm_pmb_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+-	const struct bcm_pmb_pd_data *table;
+ 	const struct bcm_pmb_pd_data *e;
+ 	struct bcm_pmb *pmb;
+ 	int max_id;
+@@ -293,12 +317,12 @@ static int bcm_pmb_probe(struct platform_device *pdev)
+ 
+ 	pmb->little_endian = !of_device_is_big_endian(dev->of_node);
+ 
+-	table = of_device_get_match_data(dev);
+-	if (!table)
++	pmb->data = of_device_get_match_data(dev);
++	if (!pmb->data)
+ 		return -EINVAL;
+ 
+ 	max_id = 0;
+-	for (e = table; e->name; e++)
++	for (e = pmb->data->domains; e->name; e++)
+ 		max_id = max(max_id, e->id);
+ 
+ 	pmb->genpd_onecell_data.num_domains = max_id + 1;
+@@ -308,7 +332,7 @@ static int bcm_pmb_probe(struct platform_device *pdev)
+ 	if (!pmb->genpd_onecell_data.domains)
+ 		return -ENOMEM;
+ 
+-	for (e = table; e->name; e++) {
++	for (e = pmb->data->domains; e->name; e++) {
+ 		struct bcm_pmb_pm_domain *pd = devm_kzalloc(dev, sizeof(*pd), GFP_KERNEL);
+ 
+ 		if (!pd)
+@@ -333,7 +357,7 @@ static int bcm_pmb_probe(struct platform_device *pdev)
+ 	return 0;
+ }
+ 
+-static const struct bcm_pmb_pd_data bcm_pmb_bcm4908_data[] = {
++static const struct bcm_pmb_pd_data bcm_pmb_bcm4908_domains[] = {
+ 	{ .name = "pcie2", .id = BCM_PMB_PCIE2, .bus = 0, .device = 2, },
+ 	{ .name = "pcie0", .id = BCM_PMB_PCIE0, .bus = 1, .device = 14, },
+ 	{ .name = "pcie1", .id = BCM_PMB_PCIE1, .bus = 1, .device = 15, },
+@@ -341,11 +365,29 @@ static const struct bcm_pmb_pd_data bcm_pmb_bcm4908_data[] = {
+ 	{ },
+ };
+ 
+-static const struct bcm_pmb_pd_data bcm_pmb_bcm63138_data[] = {
++static const struct bcm_pmb_pd_data bcm_pmb_bcm63138_domains[] = {
+ 	{ .name = "sata", .id = BCM_PMB_SATA, .bus = 0, .device = 3, },
+ 	{ },
+ };
+ 
++static const struct bcm_pmb_data bcm_pmb_bcm4908_data = {
++	.domains = bcm_pmb_bcm4908_domains,
++	.read = bcm_pmb_legacy_read,
++	.write = bcm_pmb_legacy_write,
++	.zone0 = BPCM_ZONE0,
++	.zone_size = BPCM_ZONE_SIZE,
++	.sr_control = BPCM_SR_CONTROL,
++};
++
++static const struct bcm_pmb_data bcm_pmb_bcm63138_data = {
++	.domains = bcm_pmb_bcm63138_domains,
++	.read = bcm_pmb_legacy_read,
++	.write = bcm_pmb_legacy_write,
++	.zone0 = BPCM_ZONE0,
++	.zone_size = BPCM_ZONE_SIZE,
++	.sr_control = BPCM_SR_CONTROL,
++};
++
+ static const struct of_device_id bcm_pmb_of_match[] = {
+ 	{ .compatible = "brcm,bcm4908-pmb", .data = &bcm_pmb_bcm4908_data, },
+ 	{ .compatible = "brcm,bcm63138-pmb", .data = &bcm_pmb_bcm63138_data, },
 -- 
 2.56.1
 
