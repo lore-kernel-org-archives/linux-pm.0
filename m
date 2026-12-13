@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150880;
-	b=yO7CKYUXd6Bfd0VjzumA1LmgYDLC33LAUtp9S+bOTj58dGzSdgZx01EDF8svTAYKEunp
-	 ai0JPXGbmHMm+hJnE+mWmro/r2F+vkt2GQEomHPiXtXpQ9N6+85HmhJkH8uRFm5osuIYj
-	 gv8nAW6mIQxcOT6plmMmorX70sBjwZdViMPpBBlTdeimAMc3HM4rJ8w16WQ2nNlemQojt
-	 D7FFIfqKBoJ2VqcNkxz06yV+RnNqHr+8Vg+jJJcza9eqHRFm9+BVaHIcOCx5BYFTrDpZ5
-	 jvwb92iJU51ZQ2F2TNLI55IKT2huuIxSKpjcxQ4cCi+i8mb52pmKaWBWXpSu63X+ipg==
+	t=1797150886;
+	b=WEAYyJfP3E7MbZJEGRuORip+ndXLBwgOyfLpjb/LNUk7kLKu2QaCxbs91LiD3veXqnTi
+	 rRspfNmJH8nCGYvtpBpqTIGwPExU2KZu3E8rz1q+QNUxW5QoW3ULpN0Gllks6Y9q+CDgv
+	 Ah0CQRjWNNafY5RiQDk2b8DKQsWLvjS+NsFkyMz+SAfc7ff82DbQSmAhuzay6zugxmBPx
+	 Uk0AhXEZY7Ps5ujNsArgwTlNkwBgH5kbImVTTaJcfB4fRxOvn8LMQW5O67qTL5ta2ex6e
+	 /uHBr6TyPwmIeuIEtRVe/zTaSOO+qZH418pgTPemKmpbO+OpCRhyp/iod8QsnQNHvPg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150880;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150886;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2upssKPXQqguBHPXCchALA7sYIiLmVUX/7TbUI7GAF8=;
-	b=R6lIVxAo0lDB7hNghsa23yD3SP//VyNhSJGoJMn913aCHfPRAQjN+ogFy2G/VmIj9K4n
-	 179gSzcizsgy8WRlZ7/nNY33jfp+VXDIg33wh2ikHxUkngPIJheiynYKNE5ow//6xgREq
-	 crhP+LGFhnncjDOgCNXjRmDv84CKv4b0JqbVIDWlX5gu4QzHElJC4BVqTK2rejSQ/XCbu
-	 3QjztVd89yIhr+ymxG7JQEFUXi7OyUlNtvS1ySywPX9iw5wtuO4ho/3eSUdGQ3GHtqjBR
-	 9yv7MyepdeFhlNmNL/7Ijn3D/LbKWgRJ3CpWHMN2lJbkEwwTBkqW9Bjo9RlIeOqwqcA==
+	bh=izRYKNvCykzKiFq4DDl8YcfQCNe1dB8NMKrAs0/CMfc=;
+	b=SSgTIKfgxnLbsatWMAeKn4rI7TjdHyCn3b88CTcWlcK5kaNL3fh60yHf1ot8aB472suD
+	 DTokp+zM5nNc2Sr/PtFEL4cWnJjx1AfkEJcI8tP9Zc42r5Pi31KRVM7bRhPpIYNbziddw
+	 8PQa5occt4xvGBSE3mmW8MIp8N0KrpvAYbrxg/nvuu06OQ2E3j4vhHCnNKAQ9NTeUxLxT
+	 vuaS6LsNv8YU8WonV+vjRmjvpUjL77f6j4vjwbLLnH+dmsb8P7f1B5n5thfi1k3wcQb6c
+	 Ry/lnzestSguHeqyIvI1mVRHZJZFOu/gDXplRe284HWNsDOuH2BYOMulvsJkVl/CgSw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+e0gDGP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKOiYha8;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE07A606B561;
-	Sun, 13 Dec 2026 08:34:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67C69606D3AB;
+	Sun, 13 Dec 2026 08:34:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+e0gDGP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKOiYha8
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150880;
-	b=2EB9kCDpbT9OrI7BuOQOuf/hZJvBMDzFyYWPf2meIUK2khhYbhVG/PDOQ5cvnIxOHxe8
-	 fswbHW6miV/7NEciiIxWlbccpl3JR8DEaR1RlGK7E68vB9jCd+VHbxY+wPnJKguCmP2ex
-	 67A824Vb4SF8QKPFzR98y42iCGVb5Ikd8oqUl8Nyj40clYzpOn0aOLimhNzZVIOmd6NMR
-	 uRzuo/qg8y7qlzTLlaloFzZtcWHd2qpv6MSegHy50TQ6rnu+abFejVzGqmG9HLSRoJMcg
-	 g5EH9K68RP8WmOgMVTgG3uKdt/tPnPXw7nVpip/x/tj90EOiCtp8lA2GiXIjnyQJHew==
+	t=1797150886;
+	b=YNNo+7zeL10ftsy8MVW2cGXHYtE4rPQisqRaB+F2Vy9/ct4FDMacbjq/3gJz45ZupSu2
+	 dusEpq6IciI1uW9Rz7SjuoGUGiT+WINoLOaTm9ES/jy+WfcuMEc8AWkNY6JvcaTG/1Nsm
+	 iQ5IEd64d4vbHsSUGBHGJH85o6PvGlwtro1dRosltb1ROHllkiWFW42R15x6HTzviBQf5
+	 dc9hGOhqpmcJLf+XoG427G+Ttn9n4WrlE69IKEW5thIQgaSm5pi2V16lTZDmiIaR7QXv2
+	 1S5G6++cxL3Yq9welIGbkOQHWKt9xQgg8PaWN538KruXG+I1OWhFBA72OhGRlFLTtGA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150880;
+	c=relaxed/relaxed; t=1797150886;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2upssKPXQqguBHPXCchALA7sYIiLmVUX/7TbUI7GAF8=;
-	b=NSFSQl7ZEhizTFNgMUeB+e50moVqjLJbWq5BCJehnCCE6/DOmt5BwiOkRIoyZBhCwRBE
-	 PuRYQnCpn9z2gARGVDSjixuO7b0G6gvBtRuhqP18bs5dPNScwf4TekIQXExWQw99YYCRj
-	 aRQxavQkTyLlwN6ivai2LkusGBrphrdrAeA7BYhw3VAC0zXdvOJycYqCbCH7jT9JdI/X5
-	 IUtYGYBgszd5m2Eud7tiyGM+Tw5fQd7unqqUMvlOlIOq6/MIxLxzXe/yehOjuW1LY3PAd
-	 CptS1Qlp5eT8lfVTpH3J7UYDome+Kw4uxzViHb+iI6uiRm72izjmV2OZx60S6ro1vWA==
+	bh=izRYKNvCykzKiFq4DDl8YcfQCNe1dB8NMKrAs0/CMfc=;
+	b=nMHPBcbs8+4DZ3NzooXqrCavfBTrR3b3Qcs0tJovUlDJxeEPTRsz+FXYgkhk8BVeBt0G
+	 NUy/yhw++QaWGXAA2Ry9La/b215om3+BY9lWxTrmbnvmo9YNkmWsdxSfhnfcWNr9/QR9Y
+	 M0rnj6QZjkRSNXOgKGvJsc5SAors0LrwviVzKlwahLKWabZRhSroNTR+Poi8inQlqqiZm
+	 qZej7QYj7wA7YKmBSwC3pn+Nx314GFQVSk+9uAeLrcn04ozXVp6BoLzUp8/X/ztmZpdTp
+	 KXfv7yk5G6bmhbfNrdCOIOTU1OEriAv7fWhwcZQdjqiamAZwTDPWiUN9Emgs7+dKAVg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D21851F0156D;
-	Sun, 13 Dec 2026 08:34:35 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E5D131F01566;
+	Sun, 13 Dec 2026 08:34:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150880;
-	bh=2upssKPXQqguBHPXCchALA7sYIiLmVUX/7TbUI7GAF8=;
+	s=k20260515; t=1797150886;
+	bh=izRYKNvCykzKiFq4DDl8YcfQCNe1dB8NMKrAs0/CMfc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=M+e0gDGPxH0GeEKT2MKD4xeCxGU+utrLAnLOcRmBqQBk4ebOsAbB6KEJZfUi7OL2C
-	 rgEa0/oMpOF+XqqLw1L1eMowv5yszivEoM2DmTWjL2UESWgYPcBnISBq3wN1H4bY/E
-	 gWLFTf/zO+bz6+l58s2XyIqqUxrO855i6bdGn3jFT7BbzYUlpQn+9KCvJ8rdxKIsNu
-	 aTJ8CfhJyOmOsQlJjo47bI3ZW0HJSyAXtfb0beMBnfDw+V9jBehZlz029P8bRqaSiV
-	 cRSJW23fmNx8MmdWVJaQEMfNK6m0qtmMJn8/PlY5bHUvfadMy4qZczKo1eZw3MmUb3
-	 u0q5AUuDk432g==
+	b=UKOiYha8ecS1YjpZIZbYWU5+CQVfidZ5DqtQZcuQeshuKlE1StWenl60eeJpUER0D
+	 SaSNj1wAdP1I/t4ohweS6tiT+Ry9/zkyQglvdCmk4FWf1ZVSgpd6Z9+nTGDNF2pU/f
+	 +tFyi3pFAyvKTIo63bl82okSMxZkG3SvmCToHo6IxvFMp/Mlf5bHhubMmo+PMMZOIx
+	 uUq/6AnKm0Gb/D4cHzlqpEs9PpTJNjtA7NWmZkHE119+Q6Jzg4txEfi++fp0AZsN59
+	 3QMJL8+nAFZihE48PJvDNPtK4NvSYr2lhHC2/zY1VhV26Z7E7rNDFi45XG1vq+picj
+	 D9R+bJYXDyeOA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 045015337F;
-	Sun, 13 Dec 2026 08:34:34 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 396A35338E;
+	Sun, 13 Dec 2026 08:34:40 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:33 +0530
-Subject: [PATCH 10/11] usb: typec: tcpci: Pass the BC1.2 operations through
+Date: Sun, 13 Dec 2026 14:04:40 +0530
+Subject: [PATCH 3/6] dt-bindings: power: mediatek,mt8196-gpufreq: Add
+ MT6983
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,33 +84,37 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-mt6375-v1-10-ec9d2d66f980@yahoo.com>
-References: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
-In-Reply-To: <20261213-aries-mt6375-v1-0-ec9d2d66f980@yahoo.com>
-To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+Message-Id: <20261213-aries-gpu-v1-3-dce6149d3a96@yahoo.com>
+References: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
+In-Reply-To: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
+To: Daniel Almeida <daniel.almeida@collabora.com>, 
+ Alice Ryhl <aliceryhl@google.com>, 
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, 
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, 
+ Lukas Zapolskas <lukas.zapolskas@arm.com>, 
+ Chris Diamand <chris.diamand@arm.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Chunfeng Yun <chunfeng.yun@mediatek.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Lee Jones <lee@kernel.org>, 
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, 
- Badhri Jagan Sridharan <badhri@google.com>, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
-Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org, 
- mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org, 
+ Jassi Brar <jassisinghbrar@gmail.com>, 
+ Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
+ Ulf Hansson <ulfh@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ linux-pm@vger.kernel.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150863; l=2644;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150878; l=3853;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=QEQq1l/Fkl2Dhg80UcwWNG+Wf13CVn9hdigPoxEMJSg=;
- b=JNEJPbiaX0B4jk82gmnQ5Cbq6uxyVoQwnLeLeaeeBSJUXz5Gac+72+jjKnERja//DSUSbAr21
- 27WXTvq9c2bBdWv2levPHTnItPjio6m9XsbFw7jbZSyzGVB+yzkAc7+
+ bh=FeJQ53tQV68NmWX92P0YrArZASba1JVeUb7lj4rtCpI=;
+ b=+DaDwcrRKObgyszlvSB6APqkufQRUp/itHOCcqPfBgpEFlISmnaVBW9s0OURualxWHRZDdgZB
+ KuqBNiwD4ZiAg0m2T8yiwSqKwvZVP1AfNBa8yeKEWlm/unz8U4EK+DX
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -120,75 +125,144 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Let TCPCI drivers provide the BC1.2 detection operations of TCPM.
+The MT6983 (Dimensity 9000) runs an older GPUEB firmware: the GPUEB is
+always on and manages its own clocks, there is no SoC variant register,
+and only the frequency and sleep control mailbox channels are used.
+
+Add its compatible, and move the MT8196 specific constraints under a
+condition.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- drivers/usb/typec/tcpm/tcpci.c | 19 +++++++++++++++++++
- include/linux/usb/tcpci.h      |  6 ++++++
- 2 files changed, 25 insertions(+)
+ .../bindings/power/mediatek,mt8196-gpufreq.yaml    | 84 +++++++++++++++++-----
+ 1 file changed, 66 insertions(+), 18 deletions(-)
 
-diff --git a/drivers/usb/typec/tcpm/tcpci.c b/drivers/usb/typec/tcpm/tcpci.c
-index 94277de40843..1c2238fbadde 100644
---- a/drivers/usb/typec/tcpm/tcpci.c
-+++ b/drivers/usb/typec/tcpm/tcpci.c
-@@ -379,6 +379,20 @@ static int tcpci_set_pd_rx(struct tcpc_dev *tcpc, bool enable)
- 	return 0;
- }
+diff --git a/Documentation/devicetree/bindings/power/mediatek,mt8196-gpufreq.yaml b/Documentation/devicetree/bindings/power/mediatek,mt8196-gpufreq.yaml
+index 66fc59b3c8b4..0d53e8e41061 100644
+--- a/Documentation/devicetree/bindings/power/mediatek,mt8196-gpufreq.yaml
++++ b/Documentation/devicetree/bindings/power/mediatek,mt8196-gpufreq.yaml
+@@ -19,15 +19,18 @@ properties:
  
-+static int tcpci_start_bc12(struct tcpc_dev *tcpc)
-+{
-+	struct tcpci *tcpci = tcpc_to_tcpci(tcpc);
-+
-+	return tcpci->data->start_bc12(tcpci, tcpci->data);
-+}
-+
-+static int tcpci_stop_bc12(struct tcpc_dev *tcpc)
-+{
-+	struct tcpci *tcpci = tcpc_to_tcpci(tcpc);
-+
-+	return tcpci->data->stop_bc12(tcpci, tcpci->data);
-+}
-+
- static int tcpci_set_vconn(struct tcpc_dev *tcpc, bool enable)
- {
- 	struct tcpci *tcpci = tcpc_to_tcpci(tcpc);
-@@ -929,6 +943,11 @@ struct tcpci *tcpci_register_port(struct device *dev, struct tcpci_data *data)
- 	tcpci->tcpc.cable_comm_capable = tcpci_cable_comm_capable;
- 	tcpci->tcpc.attempt_vconn_swap_discovery = tcpci_attempt_vconn_swap_discovery;
+   compatible:
+     enum:
++      - mediatek,mt6983-gpufreq
+       - mediatek,mt8196-gpufreq
  
-+	if (data->start_bc12 && data->stop_bc12) {
-+		tcpci->tcpc.start_bc12 = tcpci_start_bc12;
-+		tcpci->tcpc.stop_bc12 = tcpci_stop_bc12;
-+	}
-+
- 	if (tcpci->data->check_contaminant)
- 		tcpci->tcpc.check_contaminant = tcpci_check_contaminant;
+   reg:
++    minItems: 2
+     items:
+       - description: GPR memory area
+       - description: RPC memory area
+       - description: SoC variant ID register
  
-diff --git a/include/linux/usb/tcpci.h b/include/linux/usb/tcpci.h
-index 580fbdac7ede..6f273966e557 100644
---- a/include/linux/usb/tcpci.h
-+++ b/include/linux/usb/tcpci.h
-@@ -213,6 +213,10 @@ struct tcpci;
-  * @set_orientation:
-  *		Optional; Enable setting the connector orientation
-  *		CONFIG_STANDARD_OUTPUT (0x18) bit0.
-+ * @start_bc12:
-+ *		Optional; TCPC-specific BC1.2 start callback.
-+ * @stop_bc12:
-+ *		Required with start_bc12; stops BC1.2 and returns the result.
-  */
- struct tcpci_data {
- 	struct regmap *regmap;
-@@ -228,6 +232,8 @@ struct tcpci_data {
- 	int (*start_drp_toggling)(struct tcpci *tcpci, struct tcpci_data *data,
- 				  enum typec_cc_status cc);
- 	int (*set_vbus)(struct tcpci *tcpci, struct tcpci_data *data, bool source, bool sink);
-+	int (*start_bc12)(struct tcpci *tcpci, struct tcpci_data *data);
-+	int (*stop_bc12)(struct tcpci *tcpci, struct tcpci_data *data);
- 	void (*frs_sourcing_vbus)(struct tcpci *tcpci, struct tcpci_data *data);
- 	void (*set_partner_usb_comm_capable)(struct tcpci *tcpci, struct tcpci_data *data,
- 					     bool capable);
+   reg-names:
++    minItems: 2
+     items:
+       - const: gpr
+       - const: rpc
+@@ -48,24 +51,12 @@ properties:
+       - const: stack1
+ 
+   mboxes:
+-    items:
+-      - description: FastDVFS events
+-      - description: frequency control
+-      - description: sleep control
+-      - description: timer control
+-      - description: frequency hopping control
+-      - description: hardware voter control
+-      - description: FastDVFS control
++    minItems: 2
++    maxItems: 7
+ 
+   mbox-names:
+-    items:
+-      - const: fast-dvfs-event
+-      - const: gpufreq
+-      - const: sleep
+-      - const: timer
+-      - const: fhctl
+-      - const: ccf
+-      - const: fast-dvfs
++    minItems: 2
++    maxItems: 7
+ 
+   memory-region:
+     items:
+@@ -90,14 +81,71 @@ required:
+   - compatible
+   - reg
+   - reg-names
+-  - clocks
+-  - clock-names
+   - mboxes
+   - mbox-names
+   - memory-region
+   - "#clock-cells"
+   - "#power-domain-cells"
+ 
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: mediatek,mt6983-gpufreq
++    then:
++      description:
++        The MT6983 GPUEB is always on and manages its own clocks; it runs an
++        older gpufreq firmware that only uses the frequency and sleep control
++        mailbox channels.
++      properties:
++        reg:
++          maxItems: 2
++        reg-names:
++          maxItems: 2
++        clocks: false
++        clock-names: false
++        mboxes:
++          items:
++            - description: frequency control
++            - description: sleep control
++        mbox-names:
++          items:
++            - const: gpufreq
++            - const: sleep
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: mediatek,mt8196-gpufreq
++    then:
++      properties:
++        reg:
++          minItems: 3
++        reg-names:
++          minItems: 3
++        mboxes:
++          items:
++            - description: FastDVFS events
++            - description: frequency control
++            - description: sleep control
++            - description: timer control
++            - description: frequency hopping control
++            - description: hardware voter control
++            - description: FastDVFS control
++        mbox-names:
++          items:
++            - const: fast-dvfs-event
++            - const: gpufreq
++            - const: sleep
++            - const: timer
++            - const: fhctl
++            - const: ccf
++            - const: fast-dvfs
++      required:
++        - clocks
++        - clock-names
++
+ additionalProperties: false
+ 
+ examples:
 
 -- 
 2.56.1
