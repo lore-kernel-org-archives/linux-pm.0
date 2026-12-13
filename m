@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797161684;
-	b=Z5ZYzWH6Eh7albCH9dyPCnjC0ATm4ut1Dkz+5XQQKSlWsy4Swd9kiA1GmjCIcMWkLnxs
-	 1IQ4c8NU3D29XbY/Ber/yHLdn7F65bVqIZkUyphZeyH/mpiPcE4Y+LxRqWr874eJlbnuW
-	 dA4aW2vBLkT+vXRZXBh0lHgcVbMZQyaiE5GtRY4Lk7x6kl9jbrOibBmdjWHnxSsmCswTU
-	 VlloayqEGfUhbhmMh8yC5BWmJkofoMvUKKuPl3MCpjSSbTv8ubGcMJuYIr4x7UCRXf4X9
-	 q1Z3glxcNJRgVxYpQ0ucH51axt7R6unRfBYV14LIDC2bEmwYKJULVoQplR7YckjgN8g==
+	t=1797161686;
+	b=pXoF4oA4U2X4z0JASKs5ooqsR1GLux7GWeyGy9serQ0fL4roDJBcFLW/D8FSiVDTI1fK
+	 XMKg39B6BV82EEnDzfhlXCVJwEGMY+A7DkbCAMaHONp7nzUVT38mIBodRY6x4xa3vMSgP
+	 KSPJHJE/Ttr2SqI7bdzU85OFrgSSJRzJBo1tZ5uPS+beGxiKTVA3zjgrtBtIR0WfSdlTw
+	 6u2rG7sp7uLKcstWpOTFCKKqj0vlbCY4n3cG1dPpaXGq8QSlBH7EB6e8yjQXYCSvD6rfT
+	 vFNyfmHnGzDmBPPYgwYpcQ8z7XVBRtuAkCZs5zIcxk22euBINDFz4cH4ZEyqWBuDypA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797161684;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797161686;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Rm2vUZYUbbDq0xIdEa9a5cZPLdakHwk1IPtw8k63DHw=;
-	b=GjOE+MQDOq7LtWDvgxz9uf3+rcZ3/WQNsGSxJDAXJ6msyWehpPHwjyN6o3WSnG7sLkf1
-	 nfj0GfXrFXDKAdjAq0lilkERNfQoCRE7zMuLP1tqVQ+ReHPhqk44SSO5nZggBGZgF0D6r
-	 4VwJCcbFf8Gs5spCe7dfHKUpSngOW/KE2VBaZHAc5oD5ApSdL3rqiCV95aTMnPvQFDwiI
-	 Lt9qeQ5umCHkQWgT/svYcNAfaA6uFMPdwVSE4sgABLAa77lLj1a/pSbEqz+yoCswQXsJ4
-	 9n/6HucbABmcLXun+OWhvmpNMQd2+XeZy7QaQWT6yyMoAr/z9+208cZZNmuXG7Qjv/A==
+	bh=rTwN9D6UrYX2Ho2MOiEkOK0yuVITso+708wSL8It6rs=;
+	b=npDV7lLipOvyQixfd8KM+KkQKnRdbLWzEDSMaWtuo+15+eqE63Z58TvkOD2MMXNacNiy
+	 LW6uSkqPZiVAS0rEI5zFzye6HXl5JWkkDNbNbQn9O4V3IYL3lt2Upnul7iuTLNnja13f0
+	 t1MvAM92jgB6/J2yqpXG+oV5Xx2zzY9dFnvpTOhQ7fFI+V3jRjTGW57F/KeqAu6OLK8DC
+	 MeWvV2QMEPQ3coInuji6UvtIhrkAcD9GG0d09QUxh2+iZqcjHS+xYLbvqj3G8MkMA7yyB
+	 LclxnWkM4eJVh7XzwVIAttNLDsGPtqH+S0J/dfWugpqgeJOfQCFNYwdvVF/1bvIp07Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UV2s3YS4;
-	arc=none smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="NWU4G/Vz";
+	arc=none smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EF1760A2635
-	for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 11:34:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EF1760A2635
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD32C60A5BC5
+	for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 11:34:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD32C60A5BC5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UV2s3YS4
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fffso2650611a12.3
-        for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 03:34:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NWU4G/Vz
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b88d143160so2468141a12.1
+        for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 03:34:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797161683; x=1797766483; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797161684; x=1797766484; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Rm2vUZYUbbDq0xIdEa9a5cZPLdakHwk1IPtw8k63DHw=;
-        b=UV2s3YS4LhU1pFv2O/t+9Yze3kE+VcuiO/ypcWsZgTs9sj3rcQNp05nNSXVllgJ5OE
-         AhZGzyGr8f+klqmnwkJx7nNWHh+XdiDzEvHXMvC6+M4Fxo6GiRIDRvcCqzBbku+4n93Z
-         y0QjLQWZhtG8KgQP5UK4h8paPD3K555+PYqN8PmAFc27PEw5/rxtObnYrb35s1FmAH4B
-         xdR5dgZ1QgXdnIL1QJCD8N6mPESqJ+dR3ft3ghW2KSCthniW7scwuxcWof4bQGBX/lSw
-         gBnusD3akLOuZzogCFZvTpwrBNn6LmJ0mchR9pCRnG9oSOyQylM3SFAkVZoBJxUV9rf4
-         Q9Vg==
+        bh=rTwN9D6UrYX2Ho2MOiEkOK0yuVITso+708wSL8It6rs=;
+        b=NWU4G/VzLfuyIPDBA6i7v4q4Uf/8ysUSmeeRaJmNMK+Et4zlC9n7WqBBdBEVALsQ0y
+         RSLKM1h7FeP1AVWsXGW9KiFCVG4NKWXRnhznfmmmIzpESmqpUCRWWZXqcjk5zVJYcBXL
+         ldtsVIFYwuqkLag4IQAL0YyJXEcPZvbny8Y8gZW2Qw0lwyGObdb4wfv1SaTHLWEY0h0G
+         wBdhheVuEoWLyD+mRXBBx2dz7N3Vti9ZqAjgtUDdRn9RFUzvFrgmOpeO5zA5UAJmh1eE
+         UP7BX0XT6PEV7mcRNwDIt2YrXKx8CzCRo/dLxdaWEKg2sANgXgvFHdlKM63fRJ2pNx6R
+         loeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797161683; x=1797766483;
+        d=1e100.net; s=20260707; t=1797161684; x=1797766484;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Rm2vUZYUbbDq0xIdEa9a5cZPLdakHwk1IPtw8k63DHw=;
-        b=l6F5AUoDVzvLDxjRDneoMseJaqv91FrMYnLqDLnpVsm1sgYICgV72PtS4fgLzM2cKc
-         NfruDO2Updj7icdCizrrcVz80Mpu9TIFJ0QQE77DuHz3JVxi5xAqiSD9Bcj47pE3/Kyv
-         Rs2ygO8ClJoJrjq+Wfu+aCyIsmkX5Z/SCx7W4Y8WN6iNZvMBPF3ATW3EXXXuTC7XV1cX
-         4HGMqfTEiwySQPImK7gOFTibSOYqtDMk4+84gXV/Ok6WH/JpF5rgF0d1gGTYKA7AjZyM
-         6JId8TkPhUf5J5D9VLCQlnK9WEn91YdVTI2JqcVDGTYkQtJPrw8L8w8iAIscZfFoHHnE
-         xjGg==
-X-Forwarded-Encrypted: i=1; AL+hErFMN2nCvbBM1rahF+xzqAhV0LSMW3TcDd9S3f9pVd8/ilIHULKtxnyZxvk9l03/qpBJolo1jSZ7HQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHyB7PgD8QR/eiNCsiUWF2Ke2kh8cXGxb4aYy6w3ckEojAiQyGT
-	3O/NAPTIDV6uBfzToz8nQsqTBXuXiWMXbmtfNpmwrPiVOfftINyBXKZ6
-X-Gm-Gg: AZFdTZfVSzKJEQFBIKgGh5idaooHFmbmUkh5/Vi7wH/fWDpL17RukT+3qUk59EE7uCF
-	5jYcr3B4uSsmryqP/nCsm1OJnXr2wXHouoKC55XfxIWYyE2pv2PGjMO60eIZIps7vi+u1mighCJ
-	8BiRYjqjw4EiwincKdVX4w0+veLjMlyTEZ5lx1607HYTHU9VdHGJlCSiT4v373YwHuUZgys7ETO
-	3NdGTQz1K2ojOs3LZP+iUrX0pVl30oyxjk9s+ZlYIGK9fK9RC5div8M6YWTs2IZB0Lz32OTNG2S
-	vgW/J2tNHXhjI1VmZnpZJiXC2rGUSwLmYOE/L8QjCfIIiPjhP2zh6eLNB9EcHll+ga6m2i7EVoW
-	jRsjrPQKpZMbXgKedsetlhGbAsL++nmaHR6IHm4H8L00/KX83GstKsXsn5ZSQMvfeWuIeZDabPb
-	Z7kH7hiTFBmbxTmjilDRg9uW1BXmHI6MqqSzbu8SKZbA6iA0XS4kRV6unsK9+yuZoUBm7wSsDOj
-	IiwtEQK3uHM1XWPgMfN6IbmNzsqeB6zaOvAGfuXwWp1Jkt7ix2PwSJyzMq9ZyLIJsR+rVTIdNqz
-	X2xRh/E0JIJYfFTxFQpJ8cDhaJrTJeE/QaeTn2uBwH0uJGU=
-X-Received: by 2002:a05:6402:4596:b0:6bc:5423:2976 with SMTP id 4fb4d7f45d1cf-6c36887845amr1723780a12.2.1797161682496;
-        Sun, 13 Dec 2026 03:34:42 -0800 (PST)
+        bh=rTwN9D6UrYX2Ho2MOiEkOK0yuVITso+708wSL8It6rs=;
+        b=wmFDeLmXc16RceXGByYNAnaBWbUuzNXueuwSRA4p6h7K7vcyCJsPX03QiSO644bBjn
+         n0GCuduqnfiLbROW01KJD6txOB5Yyl28T+C6TzKDtY3CnAWsfbGSSZXpvx7bSHdTfqbx
+         LEEmpV7pmU5r1oGjwJhAFkb87IaiJY0tSqPS/NE4BVNfPTaYoYV9iDBR1f/xddewqQ2s
+         4AAvvnI0jQ3Ei78MLdh13X7HqIAoXVuXv8xvL9ZAtlHJaQy1PYz48UrpdF5bSrfL4av1
+         tuD97GYzfROUvSSHoemUxWWpxWDdHEHuaeoOqjTzT+UgEOJWhlC5BySSpuG1nOwAYoMP
+         ocwQ==
+X-Forwarded-Encrypted: i=1; AL+hErGfpvkkQueJX15B8fsyRejiuByg+auD7kBbQ+5WK58eb2BNQ2KRPNJhVBnl81SBbf1ZaWmhr1Scow==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGIq4+9YUJ5151O5pjrh3zc5XKoDuJDjvpsXEwVQVVwL+DS68mO
+	HNG9hmA05NsXVg9hYZCc0W6hYwTpN/IdJn3WGTEHHhlYCAVE+DtgGkC5
+X-Gm-Gg: AZFdTZd0qE8C+IUDSNcQA4CM4RBN+nMdrmV4YD80D1GuMW3QdKVmmMyNQvPU1ycsb9E
+	NtyEtQJU1OptKrS8ShsjbC4eCrmJj5c+0TAac/z9g9EVEGcUNVf2Ih8iWQVyPrafYyYJpRw3Dq9
+	uNl134VC3+oYMMzOYqJVwELXTGRV2m/heRwK62m25MUD7Y11N5MEdWRHs2Qc9tBPd7BkYmRfiQx
+	1eYWkY5z1IEnxwzP8QA2fpYVIJCjSSqJv05BK20MhmDWCV5juNLxbGt8exZ7G1+AA2NscQhFSzu
+	tRLkwQdjWfmgR8Toik4S9EQNUoHtMQO1FPsrmGezz0xH/6xnkkd2p6cKz4oPfuG4rr01XBAKzVg
+	GxiOOwM/1gjEk2d+lTlaRjH+KHHFRitGdaKjB60KkNFMYL/cbMrewhsicgwVY7/OmwB++Tr9MzJ
+	Wi4CpN4iH7pr2eHLWOqZx3qnlsvJBejNeWnIslzZ9LlM/fa8WXfQu+JZKxQqCeHglC1VCugHKHT
+	RgrYO1pyM7/DlNbxRpAJ5mPAcsxtHFZoOlcTF3sBoPuVu2H+vcbfL7I7VptItLX6oBXgP6WJdQR
+	r5487zSw6cAYxTx5oaz/wssnuQ==
+X-Received: by 2002:a05:6402:440b:b0:6c4:4db9:1310 with SMTP id 4fb4d7f45d1cf-6c44db914damr1080769a12.18.1797161684007;
+        Sun, 13 Dec 2026 03:34:44 -0800 (PST)
 Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40d5331cesm1036535a12.19.2026.12.13.03.34.41
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40acba171sm1032954a12.1.2026.12.13.03.34.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 03:34:41 -0800 (PST)
+        Sun, 13 Dec 2026 03:34:43 -0800 (PST)
 From: Wadim Mueller <wafgo01@gmail.com>
 To: linux-wireless@vger.kernel.org,
 	Arend van Spriel <arend.vanspriel@broadcom.com>,
@@ -99,9 +99,9 @@ Cc: Ulf Hansson <ulfh@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Wadim Mueller <wafgo01@gmail.com>
-Subject: [RFC PATCH 14/25] ARM: dts: broadcom: bcm47622: Add #address-cells to the GIC
-Date: Sun, 13 Dec 2026 12:33:49 +0100
-Message-ID: <20261213113411.2139181-15-wafgo01@gmail.com>
+Subject: [RFC PATCH 15/25] ARM: dts: broadcom: bcm47622: Add PMB and WLAN buses
+Date: Sun, 13 Dec 2026 12:33:50 +0100
+Message-ID: <20261213113411.2139181-16-wafgo01@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213113411.2139181-1-wafgo01@gmail.com>
 References: <20261213113411.2139181-1-wafgo01@gmail.com>
@@ -116,27 +116,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An interrupt-map that points to the GIC needs #address-cells in the
-GIC node. Set it to 0, as the other GIC nodes do. A following patch
-adds the first interrupt-map on this SoC.
+Add the PMB power controller and the two WLAN slices as bcma buses,
+with their power domain and the D11 MAC interrupt. Enable both on the
+RT-AX56U.
 
 Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
 ---
- arch/arm/boot/dts/broadcom/bcm47622.dtsi | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm/boot/dts/broadcom/bcm47622.dtsi      | 37 +++++++++++++++++++
+ .../dts/broadcom/bcm6755-asus-rt-ax56u.dts    |  8 ++++
+ 2 files changed, 45 insertions(+)
 
 diff --git a/arch/arm/boot/dts/broadcom/bcm47622.dtsi b/arch/arm/boot/dts/broadcom/bcm47622.dtsi
-index acaa19bc858d..4e9fc2a85b26 100644
+index 4e9fc2a85b26..760cf136e084 100644
 --- a/arch/arm/boot/dts/broadcom/bcm47622.dtsi
 +++ b/arch/arm/boot/dts/broadcom/bcm47622.dtsi
-@@ -119,6 +119,7 @@ axi@81000000 {
- 		gic: interrupt-controller@1000 {
- 			compatible = "arm,cortex-a7-gic";
- 			#interrupt-cells = <3>;
-+			#address-cells = <0>;
- 			interrupt-controller;
- 			interrupts = <GIC_PPI 9 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_HIGH)>;
- 			reg = <0x1000 0x1000>,
+@@ -5,6 +5,7 @@
+ 
+ #include <dt-bindings/interrupt-controller/arm-gic.h>
+ #include <dt-bindings/interrupt-controller/irq.h>
++#include <dt-bindings/soc/bcm-pmb.h>
+ 
+ / {
+ 	compatible = "brcm,bcm47622", "brcm,bcmbca";
+@@ -102,6 +103,12 @@ psci {
+ 		method = "smc";
+ 	};
+ 
++	pmb: power-controller@80320100 {
++		compatible = "brcm,bcm47622-pmb";
++		reg = <0x80320100 0x20>;
++		#power-domain-cells = <1>;
++	};
++
+ 	mdio: mdio@80411300 {
+ 		compatible = "brcm,unimac-mdio";
+ 		reg = <0x80411300 0x10>;
+@@ -129,6 +136,36 @@ gic: interrupt-controller@1000 {
+ 		};
+ 	};
+ 
++	wlan0_axi: axi@85000000 {
++		compatible = "brcm,bcm47622-wlan-axi";
++		reg = <0x85000000 0x1000>;
++		ranges = <0x84000000 0x85000000 0x1000000>;
++		#address-cells = <1>;
++		#size-cells = <1>;
++		#interrupt-cells = <1>;
++		interrupt-map-mask = <0x00ffffff 0>;
++		interrupt-map =
++			/* IEEE 802.11 (D11MAC) */
++			<0x00001000 0 &gic GIC_SPI 47 IRQ_TYPE_LEVEL_HIGH>;
++		power-domains = <&pmb BCM_PMB_WLAN0>;
++		status = "disabled";
++	};
++
++	wlan1_axi: axi@86000000 {
++		compatible = "brcm,bcm47622-wlan-axi";
++		reg = <0x86000000 0x1000>;
++		ranges = <0x84000000 0x86000000 0x1000000>;
++		#address-cells = <1>;
++		#size-cells = <1>;
++		#interrupt-cells = <1>;
++		interrupt-map-mask = <0x00ffffff 0>;
++		interrupt-map =
++			/* IEEE 802.11 (D11MAC) */
++			<0x00001000 0 &gic GIC_SPI 51 IRQ_TYPE_LEVEL_HIGH>;
++		power-domains = <&pmb BCM_PMB_WLAN1>;
++		status = "disabled";
++	};
++
+ 	bus@ff800000 {
+ 		compatible = "simple-bus";
+ 		#address-cells = <1>;
+diff --git a/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts b/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
+index 329b79bbcb1c..d36a574d6b1a 100644
+--- a/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
++++ b/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
+@@ -148,3 +148,11 @@ partition@f700000 {
+ 		};
+ 	};
+ };
++
++&wlan0_axi {
++	status = "okay";
++};
++
++&wlan1_axi {
++	status = "okay";
++};
 -- 
 2.56.1
 
