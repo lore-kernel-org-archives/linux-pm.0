@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797156286;
-	b=3+PR1QIQuRxdvL8MaYtYGmCwWUWDBryd2cm7tLX2ODT2KgfFe1O0ZLzE6IRGwamv+ihC
-	 /FewXdt5BheRlDnirv5BXXsRatPh6cM4Uy7sVCzBbE7S5CNhR8DdzOw3Sz89g23FbBaFa
-	 FRQXMTsQ99D55TDtvjfS3B5ASgrS6JzNs0Qt9i8AUVa8liWsEPqclE32yY1caxI1q038T
-	 UwgKTWBh2B9pPU9wnbrPlhsPfM1N8IpmjFXrYIXw4B5I/wlTtO5Cw3dmhUja+rOLgvqgU
-	 /J7gB63yCnVaqkUjRJnvk17XsQCQeGO2TH6Lki/ktz81AyOl/xd/zgv5sg2l6V+dMGw==
+	t=1797156287;
+	b=Kt+OTrdZ1T4M5FcFvpUk0RMUpWGIXBcc/WyD2Q4Zliy6e2UkrzaO9WGQtHw60S97Y/Tz
+	 RZ14SGEjDcUJNFyjbxhXuC/nA0qoDnr2JuXMyvPmHF3l+QUlZuydeX9qwB4wJrrkH8uBc
+	 mU0dCw8MXfnr0qMnwt7lvgcIj99AdWlL327Mgg3M6NhNb6ZWX1XI4sxoh+9JN30rbDogK
+	 XwwgUSOBS/3vrqlKKeR4ag4lOFQN6znU3+Vo4r0V3EK0XIjNvUot5r62Hc7EBKe0fa3Ba
+	 d+cawxErsWwGDMwd9gAKOGb9bEuE5ExNFwgpTavvf4tc8hOjYzqRUp3CN2SS1mSR2MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797156286;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797156287;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=v+kR2qnNxLT1aoW0eongongq3PsthQbYu/MNujujT48=;
-	b=3F7PnVR3P7hljPakkJ+wxKHnaC19e/uz7awUtPcH+3RZ7wa7fMhqhk9iXx69wZcmxa/z
-	 XouaLs4smWtgX4obLvxc3I3xguM+0QOSq7l2aYibFbzcEfV7ENEsnlCq4BCaSOeJyJ2yZ
-	 C5P5WMpZ5jQVjvfCEVE8FYUZVI79H2c4P5H8zUAazBBdHpxEQxyZ9HI48XguB+7fzh3ff
-	 zFXYk7zXjOaNgbrAhyAwKg2Mhkp1zv6/H0ZQCZr6AZpQfG97ALuki3kebWb20UjZoeLqB
-	 LkSNY/CHEGMmW9XcBZZ56A4A8PO0P5q5X1tNDRwS5XooM6nerADNNnhfkxm/l5iJSiQ==
+	bh=r48xEZKkDA9Hc9FpyWW9a9tmbEcaNJgGropUxLn44mI=;
+	b=5e0algJD//IZe/lA1b+MlN33kzOFA3/6O1EHkNzHRRXswCpQnCliMSOC8gUh1UhaxJoO
+	 wbx8aXp0zSJ9X81kE75uVRTyqQUmF0z808gNhyqgTsH/yK0k9SKdWOAppLD8q0ANfYG1u
+	 iwc5rKJ9mcPv5BYIfNeM6pvmQfaxuYsAkZk9ZqaCh/ArcdXWoUyIx95Iwoq6acJgciYCJ
+	 4RWbcscTt2FilgYuxm62ev4Ey8GbiZUJELCLu/f/UmaBFf9/rhZrKGleog/1Ri9p/VGvR
+	 FYlMykVsmxkZPo661I1I2rC7eS08tkiXaTyLvYiAy8bu27dHFAiO4do9ysrMaD8PHeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99C8B6086927
-	for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 10:04:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99C8B6086927
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 711DB60A262E
+	for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 10:04:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 711DB60A262E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd813865a0so783315e9.2
-        for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 02:04:46 -0800 (PST)
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc368896a1so7773215e9.0
+        for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 02:04:47 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797156285; x=1797761085;
+        d=1e100.net; s=20260707; t=1797156286; x=1797761086;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=v+kR2qnNxLT1aoW0eongongq3PsthQbYu/MNujujT48=;
-        b=XqpsuOZExThk8VGk/McRSXROyZjwEtMu7fbD/rlV/xN1vryjSi8/uKIXOBCuPRNXbL
-         enPcdJakkiMa1NizV9AA9ZG81Xc1s4mYL9SXMjm5SNcAYJ7FQtC82qpTX390ZEoeLKGM
-         /MMKzZfcqyAHP4/491IvFEGhPf2jvSAaLSM5BPgQMG0dXGfcfHgnFhAaYA17FkCZeZYF
-         GAoLL6KVnH2MzpB7Yen4a5rUVicjmspOSX+AtlQ/t+z/mIG0O0H3UbwbjMA0Yk7kRzqw
-         qnHrzQoCYjWonY+ADcuPOHjypMYRCrML3RMAJKZqqzYOKWotHp21n3FLoaslChBu2djx
-         eZgg==
-X-Forwarded-Encrypted: i=1; AL+hErHIXGA/G1wAKFrfanl7rJEMmeXm7Lwg+Fja8Cf7LeMtzlAFMfInZyTXXqL6mQIA2nruKvRZShICDQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z89/tU7Cu9deWyHFsdTlOpILgu2QUEb1IM5S2FQD0bVOMXXn6xy
-	abJZDavxZh89Xqt816XrlAlmqAbbxTNniRih+uHJxYFj3Y858vTQUG7Q
-X-Gm-Gg: AZFdTZfZpntzqopBpfNqj0pX71VCM9LGDaKYIq22BxnwG+5N2LNkXntBMb/th1gmnMj
-	9qfqmGW9+5z+/exczcoBLSvkfOsgw3WxO8sWDzkkyzVrocwAot99MvQabQ88UiT38Cbl1Xnbv0T
-	5nSeK7NTUWrKKDHO0CV2EkoHIrJpW0CXcQ3WzIAGg9TivcVYqa827iV3qsls4rZKoxrVfLdUR0Y
-	vC7daYjEEmIyu+tgTJGi3A8zvreSHSaFNAISEWc/L7Dx369qkT7sdy9N2KNMLRYlsVSA4/pszYm
-	JoZ+HxQVu/8cTjlmZTUO761nvNiQxwYsiJnlXDbCJmIhgWql4xz8ILEHF7GL+Qto6cwECcYOHzH
-	miSUeoQHGVGuzKe2PEdf60jKiifX1Xx6WrS7HLRwPQfO0q7PQe9zH1zpjJ+5sF67//Ni0CJR3Lu
-	5CUebFNrCo3fQ+mj6xXo991/VR3Hs8NozhC/sjJuV7tMvJzyn24vdlPo8snI7JopS8Qm0hzyRzV
-	vAOvfUTHRdHT9ubZn6AiLmiNMW3/JK25z+Ll/uXwsOA/VnZqI6KQ9nyLIJKdBUMKvZr6+v0vVjr
-	3ie6oZSE9J2rMgzTJmWCg6m3F85SYjjq/yyzHNWTMi+JgA4Ilfh2vYRriGpi6rmHzhVuR+K2m+X
-	2VIFP/dzQZmQSWTlRxI027sAz
-X-Received: by 2002:a05:600c:3b09:b0:4a6:eca1:7d5c with SMTP id 5b1f17b1804b1-4bc368d1299mr57301385e9.32.1797156284932;
-        Sun, 13 Dec 2026 02:04:44 -0800 (PST)
+        bh=r48xEZKkDA9Hc9FpyWW9a9tmbEcaNJgGropUxLn44mI=;
+        b=zbN2ac8UeIuzFWxgK3YuCicGFwyVpfWNVdShnmpbrVj47hBoAOc7Pw8Zn+uklWsQJu
+         lK1QFw/CVX9Q4NHetRSGM8Z067f35Tw3miYeXs7ojsiIfP+5l4LxOEmg9bgm0YTzTx2G
+         mlaVPT9d+DFuiVYDRvMi9nwafTDajrQb/z/g7Djs6sZ+TqyTgTZv2jENt/FZTMYz3gdj
+         dz6PPSkDK+411Y4cJJF4v8ra0jGmmhlZ4OJ4YWyHnhHjPtfTZiN8mO5jGPV579/vXEEq
+         8af5wBE+E0eY/F9FtkWEHP6L/LXn0DvmjP/G/DQFvH9zqPpImkNgIDVbDztOU5CGlqta
+         mvEQ==
+X-Forwarded-Encrypted: i=1; AL+hErHG/d7Pkmaoa1AdG2SEtCUnoO2pZ0smeImWns9MOr5JWzA+V2o+Sn99fAw6EpSqHdI6Msyru2MAjw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Sr7PiafWJW3OWJr1wI2/OXClGFxGK/Pz7mOvLKyg73BcfmD4s
+	iSaWoCrBKSy9UTtjXJ0envkNZpVsXuqEuD03zEwTj/Au9FNaWwWhTXZy
+X-Gm-Gg: AZFdTZe5Bix3a7DGvKuDC6a9H1CpJVxmlDWaHvfEp1xNauswSBJFzA3aukogevcXbnV
+	godgowxyYnH4fxPOTUHepuRSqs5lDi3nL8Lmf9+xCwFDJsDid5BIN+CN4NMvzmqhVMwN1pEq0/H
+	n5pZ6DlkdIw55VPJVII0Vth3Us2jm0hzPBPjzSwlrkIefqDj22JV/eszDkhhxsqxjh0i4BEU+eT
+	in7PQfKdJY+A7WWS8zJxPYKfF4pSHhOiEu+pgITwia7GxvYDDD17qNKsWbVeU49jdvcZSTbNzpW
+	Zub4vmNsb0cEYq4cIXkwTPi/AjhITadO4KE2DSX37w4V2ktp8HI3PMa14Xk9XprsOwglozeu/BB
+	dTFhgNjGXVAgjnSfamy989d5S7tFk86f6Wu6lOyMdjuR/vLyLeTB08KD3WVVCFivXs6Pqee9KTK
+	qPPg0iHkqtoXS4EXRZMdRW+COSuojwH6UXT1GaDLOgnrFpyc3bO3Q9zA2rwDaiQRF459wwTXp8l
+	c1tMYHrKa2Ups0i3O7SnWL8I8rmaydgaBZaG45+75nLtLvxpx0+9yPebgNSn8gn7EMtwJ1bdTH7
+	RFXqPmRiNSoE7GjINmmH9cOnGcp2r2a6WuRTXPa8QMi10lw9R1EXJTjMNRAUWy54SESWOUwX3zD
+	6OUgsEGL8saQobclYM++/cVCg
+X-Received: by 2002:a05:600c:5397:b0:4bc:9068:fc5a with SMTP id 5b1f17b1804b1-4bc9068fde4mr24910885e9.19.1797156285892;
+        Sun, 13 Dec 2026 02:04:45 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.44
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:04:44 -0800 (PST)
+        Sun, 13 Dec 2026 02:04:45 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Jerome Brunet <jbrunet@baylibre.com>,
@@ -95,9 +95,9 @@ Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
 	linux-phy@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-pm@vger.kernel.org
-Subject: [RFC PATCH 18/22] arm64: dts: amlogic: t7: khadas-vim4: enable HDMI
-Date: Sun, 13 Dec 2026 10:04:17 +0000
-Message-ID: <20261213100421.907799-19-tanure@linux.com>
+Subject: [RFC PATCH 19/22] arm64: defconfig: enable the Amlogic T7 display driver
+Date: Sun, 13 Dec 2026 10:04:18 +0000
+Message-ID: <20261213100421.907799-20-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
 References: <20261213100421.907799-1-tanure@linux.com>
@@ -112,47 +112,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Enable the HDMI output. The display allocates its buffers from CMA,
-and the default 32 MB is not enough for a desktop, so reserve 256 MB.
-Keep the pool below 4 GB, where the default CMA area also is, so that
-devices with 32-bit DMA masks can still use it.
+Build the T7 VPU and HDMI TX driver and its HDMI TX PHY driver as
+modules, for the HDMI output of the Khadas VIM4.
 
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- .../dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts   | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ arch/arm64/configs/defconfig | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-index 91f81f7949bf..7409f3b51d89 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-@@ -43,6 +43,15 @@ secmon_reserved_bl32: secmon@5300000 {
- 			reg = <0x0 0x05300000 0x0 0x2000000>;
- 			no-map;
- 		};
-+
-+		linux,cma {
-+			compatible = "shared-dma-pool";
-+			reusable;
-+			size = <0x0 0x10000000>;
-+			alignment = <0x0 0x400000>;
-+			alloc-ranges = <0x0 0x0 0x0 0xe0000000>;
-+			linux,cma-default;
-+		};
- 	};
- 
- 	dc_in: regulator-dc-in {
-@@ -475,6 +484,10 @@ &uart_a {
- 	clock-names = "xtal", "pclk", "baud";
- };
- 
-+&vpu_hdmi {
-+	status = "okay";
-+};
-+
- &vpu_thermal {
- 	trips {
- 		vpu_active: vpu-active {
+diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
+index 2b815cdf0b63..ab5d84911fd3 100644
+--- a/arch/arm64/configs/defconfig
++++ b/arch/arm64/configs/defconfig
+@@ -1027,6 +1027,7 @@ CONFIG_DRM_MEDIATEK_DP=m
+ CONFIG_DRM_MEDIATEK_HDMI=m
+ CONFIG_DRM_MEDIATEK_HDMI_V2=m
+ CONFIG_DRM_MESON=m
++CONFIG_DRM_MESON_T7=m
+ CONFIG_DRM_MSM=m
+ CONFIG_DRM_MXSFB=m
+ CONFIG_DRM_IMX_LCDIF=m
+@@ -1654,6 +1655,7 @@ CONFIG_PHY_NXP_PTN3222=m
+ CONFIG_PHY_SNPS_EUSB2=m
+ CONFIG_PHY_XGENE=y
+ CONFIG_PHY_SUN4I_USB=y
++CONFIG_PHY_MESON_T7_HDMI_TX=m
+ CONFIG_PHY_CADENCE_TORRENT=m
+ CONFIG_PHY_CADENCE_DPHY=m
+ CONFIG_PHY_CADENCE_DPHY_RX=m
 -- 
 2.56.1
 
