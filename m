@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797180665;
-	b=gvFqc2oTy43dnm2bA8iDF21ZNqCk4QaXU4fCfyKPnzpaJKE0BqBTLf/Y3l9uTi5xGDtN
-	 gfDhn+KV3kgtwC0Ie7w6IJdL26szy/0viUMZ6POSJyHHpd0GZHS+1fbX3H1WPLJ1OtBuM
-	 zDoMdq7hgcfDQ2nucX5WQOaaASfOANyuYo7hgZAgrpDlZnHMy4J/z/5PyxObVnpqmGsNk
-	 JMIiZYxMIaFa8O6e3alA1dkoAn++jLO4LNCJKFv319LNgHxu294CyDn6RqMEBGgeQYiPI
-	 vs1hXv2e24JUDBjsVNT2rpvhNzL9sPNDpWqYo8vBEA93IKH9w55Fz5IZXUUZhsCJP8Q==
+	b=mnVLbHUOlmOk+VZFbwldylJeNvQLoA+9v9fF5f9IszGpcSSPS0BxP7VAF/4n8e+EtgAC
+	 viFONnpfowr3+GrNtIu+D6I3J6lSR6NGt8Xnf6QvMjg0j4NdcUcnybmLBMf5AaTxPM+TG
+	 obv+7xQaBHgIeaN9Eg7RUtkquJHL0lCEPY1foV+MiX7BvrAeZpboxnkqJQ4Im/G0DMIkn
+	 qJxG4m/98Mn8OjagSYcQbtHnrKeLsSd1We/eY/QiiDG46jWmaoN77vW/SG34OMVoCfRvI
+	 uQdAuDrfJLrB5juJh+Q9R988V/0Y0b9Brflka5w2d+VaPjf6EPlvB8UPw5Nm5Yd2Aew==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797180665;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/Ljdt2s+lwnICI8BurfK0VlS2okxXr5nexR0K9AtQM4=;
-	b=olOV2eWxWdbhYdyGB9Cr40CN5zgcOO+AXHf58aBCXrHkncNtmo2En1vv8elh6QnVMQt+
-	 6lMgnu8qhOpe6Ud28hTo2v/59t69+AcqYHAEpAe9Iqk5PGNITkNntdNe1Z36cwuCLFjo5
-	 jqZxsefXDeWDrHIs6v8vEzP+yjz4scOwewH0h/W830Bc4aIM1H4fd1kJuuXbA+tr0EqzX
-	 +xCzbYiTXuuGHfqveZXzJ+wh1MnLEvYxEWOTWYNOOZMjMAVtjeAvFqfTeOOdPOyvZTs+O
-	 z4DxOj6ZF0nJHk5ZnUVUcDdEwUzkZOjHTMwe9dg6+y/IRkVpm+OPfebkOrY8eq/U8+w==
+	bh=oem56SvajIHRNuioIvV+IQl6p7mZdfKuQIwKxttFCsM=;
+	b=Cn7c0uDM9TfRxGxlYMSbLZuNDZuyg204DUOMn4Vgqk2kSPZL/Yy+AkGp5PIYQNpwyEoA
+	 aMZfpS7aKRWZPo655S2ctRHsbQWa9/flZaQwq5UbJE6LfEXhMjVnOXs5awqR/OyPDX2a2
+	 6P7NJONHMMyFq++3KjpStjW47M9cyxstTQh3BvCESzxSoz/5cSbGbDeZXKLJoqrJNete3
+	 A6eYPVNiEU0IIWyqHqQG5pdB7SN63XQZca76Yma4wzFaY9HGaNCkEzDM/Zv8qeJEeMuOu
+	 u5WqeO53fbY/nuSMnYMrZ0g4+vIIufobuWB+LKzG36EtUuEy/fy4c/tNC4TiP8zAtbA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hFDSrhhb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B6XBxKnw;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 711CF606AC53;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71E62606AC54;
 	Sun, 13 Dec 2026 16:51:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hFDSrhhb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B6XBxKnw
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797180664;
-	b=O3PhTD9oG8D/wy92wXH9TK+8zMRk+3UyGpbVeQu2wRfD4HFNUtQ3UkgZOoOyItBpBjOw
-	 kv68iXaz7vFz/RT2MPsRS2XtOJ5ksdpvn1WLdWYaJFTTz9DFsur0GcKSoTliVNJJQH9lm
-	 qvIX7yz2S7Fw8/UFIrPa6gum//ptwyQPe83tY/KetS5CQsuHHLD5VArOuNUk3057Ha+4W
-	 LCVdn5kcumHp5ZdgcHiKEvD2E/MYVusgC02FAxrDDEJ8Gqk63g+TsQswGQ1sd8InL896b
-	 oFCKogXCNgWkelRTJYI6UcMDRRM/zqbUO0btRGBnIMpEZKgBLrWNgxK4IEex81JgCSQ==
+	t=1797180665;
+	b=hggjn9Yftm95F0UC3qR8AjBYUnX1d3TVFRDCLBlDpJu+xfCUbur8at9VltSZXspQEZTB
+	 SVanTlQpmYMyEHXO2kl5VHTGaAGMoDcY/FsuiKQv3dwBsbaeHCKbJ49HOpw2E60tgXGVG
+	 Mgnxn5t3KLdKXTsFSWmKeF3W+3TQsD2cC3mzXGKIObCC8zj2ybw/I7sTgKxyNc8guOXW3
+	 fhAPWm0Yjj9eg1r+thVX7x4b+aOGeAqvE6gvZb2q6Sb4T9Jzso9jfZ0Cu5fTadr3woGlP
+	 FJ6FgSgMFDVjDYFGKSxN39/dBi4YsIp9daB8CfmcWnUcC8uUNHDrxlQL1GTwqCAqgiQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797180664;
+	c=relaxed/relaxed; t=1797180665;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/Ljdt2s+lwnICI8BurfK0VlS2okxXr5nexR0K9AtQM4=;
-	b=FSjVvRESzZ5vBpq/Y2dkKu9BMVPsxRiPLa5EYPUCl7O1vWpLTp974d60Rq3WKZIMjWJy
-	 JQ+SaXuyBZU0b5HBZFuA3VgSJ0TT1m6EzhsUHGE+uUNV+HC63hP60IJFGlejQHl5ochg1
-	 f48h6zMO+yOvO5dP1JiLwXEwi4pqIPAzBwProlTqRNOIifAcKsbLl7iKqptuxozjsslhu
-	 iASgn8EnLajynU8GUVeDlcMT64KItabPPqeTdK1VQPcs1rszRBJ2rdkJCCS+8hgr3cJdU
-	 Ub4QknZgUEQ2pfTzUS22SLnwJDN5JkAY6xv5Sm0G66jRNHkPHx2ZMPv8/C3yPpozfIg==
+	bh=oem56SvajIHRNuioIvV+IQl6p7mZdfKuQIwKxttFCsM=;
+	b=RdXThccHGIfnFx3abbXwi9BcQIeN1+xTIAOHgZhGzJzDRqTbAXMx6Jz9rJmAElnEVl3U
+	 RZN4pYWpTkpYw+Skg/FWpuo9OYIu3frarDTlQ6BbE7vXJgnNmu1jmIVYps3lPhrMo9lln
+	 NptxQfhzpcYbV7sJFULvUjdJkP74R7kTkanUvoN88gdtXUMLTRcYYAqL6bGprs+UlNnmn
+	 rMYws858bOp/JFKSwmMVY82qi7uzDAvmwE3o/0Wv5xURkgswwsGzoXftcAphNfblec/Pj
+	 /eLI7R/CP69zaSLvXOEV+dRANIs2eJfHw4sNXlijt+ts1Ye/xiaJyxqh8RTdDfyYEkw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5CC2E1F0156A;
-	Sun, 13 Dec 2026 16:51:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797180664;
-	bh=/Ljdt2s+lwnICI8BurfK0VlS2okxXr5nexR0K9AtQM4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hFDSrhhbiJcnQG1PPD/jTncNOt3VhwNGv4ENoz5FHCl6+MF0L2D0NqwaeYj15zE5L
-	 9FnQCpSrGTWeMP2hRQ8AHqmpgDdzYoJqxNmf4Fe0G//TvKw3EgmLDygWUC67gxBgdI
-	 mvnJ3eHOs4jR0V9DlBCqOB5itxbgmrtQ+IW0dS0evL9hWawX5KLSSrWUHuVGNIC/88
-	 cUI9lpau8THyX0Cdf79qyGlzsuZM8xUJ9VnK26lDuVp4CYW/IAppC6lUDxIewYqb5d
-	 aoluA+Zog1Nf5qqWfyLGawLjfWq5H/JPLK/LyMPc9u11NTvxwSnesYkAycxsOcJXp4
-	 Tq6zgoNQprVbg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6EB33535F3;
+	by smtp.kernel.org (Postfix) with ESMTPS id D33001F01565;
 	Sun, 13 Dec 2026 16:50:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797180665;
+	bh=oem56SvajIHRNuioIvV+IQl6p7mZdfKuQIwKxttFCsM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=B6XBxKnw85DJUBNvkMbn7C+7EyMEt4bkdZaeL8J79f/fk3+uy4b+VmIASmozWSLNQ
+	 z6yJQ+U0QQFIOC63KnYztH/kiBm2gDXEMHdnS041aPyXwr1gxcOGL+gWLx8+KpjMCU
+	 ipYN5YSEGdlxsijGKb0Zu4w6Ho9orYwMeJp3TzIajuTAeMQEZlbMXKzP9W6zTYujP8
+	 pJnWU8L+IdkqCnj8B66J++PmnADHHZOdXPNOGcVuzRdS4WbtIm5l5yooGY/mbQZsOt
+	 GY5jUm0jqkh+AqJWG9wG/sWjbQ1l9dK0zwUXUvIE3Jc/+ujUKeAMpXejzuRY+yqLG4
+	 5hp1beXmKQjdA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1F19E535DB;
+	Sun, 13 Dec 2026 16:50:56 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 22:21:03 +0530
-Subject: [PATCH v2 12/12] usb: typec: tcpci: Add MediaTek MT6375 driver
+Date: Sun, 13 Dec 2026 22:20:57 +0530
+Subject: [PATCH v2 06/12] iio: adc: Add MediaTek MT6375 ADC
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-mt6375-v2-12-622da5156ad6@yahoo.com>
+Message-Id: <20261213-aries-mt6375-v2-6-622da5156ad6@yahoo.com>
 References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
 In-Reply-To: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
 To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -105,11 +105,11 @@ Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
  mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180652; l=14454;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797180652; l=11620;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=YPtzzQaBMBCterAlrvpLwIX7xSMByq0rwydTwNPmIS8=;
- b=mTVTr03jImFQCAw4FrSDVVy39F92Xh/H/XY24P1ZX7tLUPIw7LEnMXG/cJyvFQnu0tlLGH+GT
- BjDJL860QfQARKcui7g1UtnGrDHeSM2Fu49PpjWwmyRf9Qf3NBxZ1NH
+ bh=UgN9kY5LYC5Eobs0UH6CPTIW4s6qsl47dWiV/H6v2us=;
+ b=4njBRLerIVl3vVXabGfRxV96ZwQk1gMXtUVrQltrrq7+4xIWMbrKQzr9RzBtpg/AmLARCw0zj
+ iYz/9T/xSKFCUSfhhIJa/rvgsfnQWNt0Gl3SvoBeVNLRMJmU/MySaD+
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -120,464 +120,383 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add a driver for the TCPCI compliant USB Type-C port controller of the
-MediaTek MT6375 SubPMIC, based on the MT6370 one, with the vendor
-register setup of the MediaTek downstream driver.
+Add a driver for the ADC of the MediaTek MT6375 SubPMIC, which measures
+the charger input, battery and system voltages, the input and battery
+currents, the USB Type-C pin voltages, the battery NTC and the die
+temperature.
 
-It also implements the BC1.2 detection of TCPM with the detector of the
-MT6375, during which the USB2 PHY hands it the data lines.
+The scales are the ones of the MediaTek downstream driver.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- MAINTAINERS                           |   1 +
- drivers/usb/typec/tcpm/Kconfig        |   9 +
- drivers/usb/typec/tcpm/Makefile       |   1 +
- drivers/usb/typec/tcpm/tcpci_mt6375.c | 394 ++++++++++++++++++++++++++++++++++
- 4 files changed, 405 insertions(+)
+ MAINTAINERS                  |   1 +
+ drivers/iio/adc/Kconfig      |   9 ++
+ drivers/iio/adc/Makefile     |   1 +
+ drivers/iio/adc/mt6375-adc.c | 313 +++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 324 insertions(+)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 8427679fdf20..9c5d4dfe398e 100644
+index 5b682bcd2b94..c22e6cb934cf 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -17371,6 +17371,7 @@ F:	drivers/iio/adc/mt6375-adc.c
+@@ -17367,6 +17367,7 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/mfd/mediatek,mt6375.yaml
+ F:	Documentation/devicetree/bindings/power/supply/mediatek,mt6375-*.yaml
+ F:	Documentation/devicetree/bindings/usb/mediatek,mt6375-tcpc.yaml
++F:	drivers/iio/adc/mt6375-adc.c
  F:	drivers/mfd/mt6375.c
- F:	drivers/power/supply/mt6375-charger.*
- F:	drivers/power/supply/mt6375-gauge.c
-+F:	drivers/usb/typec/tcpm/tcpci_mt6375.c
  F:	include/dt-bindings/iio/adc/mediatek,mt6375-adc.h
  
- MEDIATEK MT6397 PMIC AUXADC DRIVER
-diff --git a/drivers/usb/typec/tcpm/Kconfig b/drivers/usb/typec/tcpm/Kconfig
-index 00baa7503d45..5f3a3c4a590e 100644
---- a/drivers/usb/typec/tcpm/Kconfig
-+++ b/drivers/usb/typec/tcpm/Kconfig
-@@ -35,6 +35,15 @@ config TYPEC_MT6360
- 	  USB Type-C. It works with Type-C Port Controller Manager
- 	  to provide USB PD and USB Type-C functionalities.
+diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
+index 560f7c16d84f..160d947dd28a 100644
+--- a/drivers/iio/adc/Kconfig
++++ b/drivers/iio/adc/Kconfig
+@@ -1312,6 +1312,15 @@ config MEDIATEK_MT6360_ADC
+ 	  is used in smartphones and tablets and supports a 11 channel
+ 	  general purpose ADC.
  
-+config TYPEC_TCPCI_MT6375
-+	tristate "MediaTek MT6375 Type-C driver"
++config MEDIATEK_MT6375_ADC
++	tristate "MediaTek MT6375 SubPMIC ADC"
 +	depends on MFD_MT6375
 +	help
-+	  Say Y or M here to support the USB Type-C and Power Delivery port
-+	  controller of the MediaTek MT6375 SubPMIC, including its BC1.2
-+	  charger detection. It is a TCPCI compliant controller which works
-+	  with the TCPM framework.
++	  Say Y or M here to support the ADC of the MediaTek MT6375 SubPMIC,
++	  which measures the charger input, battery and system voltages, the
++	  input and battery currents, the USB Type-C pin voltages and the
++	  battery and die temperatures.
 +
- config TYPEC_TCPCI_MT6370
- 	tristate "MediaTek MT6370 Type-C driver"
+ config MEDIATEK_MT6370_ADC
+ 	tristate "MediaTek MT6370 ADC driver"
  	depends on MFD_MT6370
-diff --git a/drivers/usb/typec/tcpm/Makefile b/drivers/usb/typec/tcpm/Makefile
-index 7a8cad0c0bdb..860dd95d74be 100644
---- a/drivers/usb/typec/tcpm/Makefile
-+++ b/drivers/usb/typec/tcpm/Makefile
-@@ -7,6 +7,7 @@ obj-$(CONFIG_TYPEC_TCPCI)		+= tcpci.o
- obj-$(CONFIG_TYPEC_RT1711H)		+= tcpci_rt1711h.o
- obj-$(CONFIG_TYPEC_MT6360)		+= tcpci_mt6360.o
- obj-$(CONFIG_TYPEC_TCPCI_MT6370)	+= tcpci_mt6370.o
-+obj-$(CONFIG_TYPEC_TCPCI_MT6375)	+= tcpci_mt6375.o
- obj-$(CONFIG_TYPEC_TCPCI_MAXIM)		+= tcpci_maxim.o
- tcpci_maxim-y				+= tcpci_maxim_core.o maxim_contaminant.o
- obj-$(CONFIG_TYPEC_QCOM_PMIC)		+= qcom/
-diff --git a/drivers/usb/typec/tcpm/tcpci_mt6375.c b/drivers/usb/typec/tcpm/tcpci_mt6375.c
+diff --git a/drivers/iio/adc/Makefile b/drivers/iio/adc/Makefile
+index 341b78eff65c..0de90918f27a 100644
+--- a/drivers/iio/adc/Makefile
++++ b/drivers/iio/adc/Makefile
+@@ -111,6 +111,7 @@ obj-$(CONFIG_MEDIATEK_MT6323_AUXADC) += mt6323-auxadc.o
+ obj-$(CONFIG_MEDIATEK_MT6359_AUXADC) += mt6359-auxadc.o
+ obj-$(CONFIG_MEDIATEK_MT6360_ADC) += mt6360-adc.o
+ obj-$(CONFIG_MEDIATEK_MT6370_ADC) += mt6370-adc.o
++obj-$(CONFIG_MEDIATEK_MT6375_ADC) += mt6375-adc.o
+ obj-$(CONFIG_MEDIATEK_MT6397_AUXADC) += mt6397-auxadc.o
+ obj-$(CONFIG_MEDIATEK_MT6577_AUXADC) += mt6577_auxadc.o
+ obj-$(CONFIG_MEN_Z188_ADC) += men_z188_adc.o
+diff --git a/drivers/iio/adc/mt6375-adc.c b/drivers/iio/adc/mt6375-adc.c
 new file mode 100644
-index 000000000000..298557b1031e
+index 000000000000..732a75518998
 --- /dev/null
-+++ b/drivers/usb/typec/tcpm/tcpci_mt6375.c
-@@ -0,0 +1,394 @@
++++ b/drivers/iio/adc/mt6375-adc.c
+@@ -0,0 +1,313 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * MediaTek MT6375 Type-C port controller (TCPCI compliant)
-+ *
-+ * Based on the MT6370 driver; vendor register setup from the MediaTek
-+ * downstream MT6375 TCPC driver.
++ * MediaTek MT6375 SubPMIC ADC (charger side: VBUS, VBAT, VSYS, IBUS, IBAT,
++ * Type-C pins, die temperature), battery thermistor and reference voltages.
 + */
 +
++#include <linux/array_size.h>
 +#include <linux/bitfield.h>
 +#include <linux/bits.h>
++#include <linux/cleanup.h>
 +#include <linux/delay.h>
-+#include <linux/interrupt.h>
++#include <linux/dev_printk.h>
++#include <linux/device.h>
++#include <linux/errno.h>
++#include <linux/fwnode.h>
++#include <linux/iio/iio.h>
++#include <linux/mod_devicetable.h>
 +#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/phy/phy.h>
++#include <linux/mutex.h>
 +#include <linux/platform_device.h>
-+#include <linux/pm_wakeirq.h>
-+#include <linux/power_supply.h>
 +#include <linux/regmap.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/usb/tcpci.h>
-+#include <linux/usb/tcpm.h>
++#include <linux/types.h>
++#include <linux/units.h>
 +
-+#define MT6375_REG_PHYCTRL1	0x80
-+#define MT6375_REG_PHYCTRL2	0x81
-+#define MT6375_REG_PHYCTRL3	0x82
-+#define MT6375_REG_PHYCTRL7	0x86
-+#define MT6375_REG_VCONCTRL3	0x8c
-+#define MT6375_REG_SYSCTRL1	0x8f
-+#define MT6375_AUTOIDLE_MASK	BIT(3)
-+#define MT6375_REG_PHYCTRL9	0xac
-+#define MT6375_REG_TCPCCTRL1	0xb1
-+#define MT6375_REG_TCPCCTRL2	0xb2
-+#define MT6375_REG_TCPCCTRL3	0xb3
-+#define MT6375_REG_LPWRCTRL5	0xbd
-+#define MT6375_REG_WATCHDOGCTRL	0xbe
-+#define MT6375_REG_HILOCTRL9	0xc8
-+#define MT6375_REG_SHIELDCTRL1	0xca
++#include <asm/byteorder.h>
 +
-+/* The alerts tcpci_irq() handles for this controller */
-+#define MT6375_ALERT_MASK	(TCPC_ALERT_TX_SUCCESS | TCPC_ALERT_TX_FAILED | \
-+				 TCPC_ALERT_TX_DISCARDED | TCPC_ALERT_RX_STATUS | \
-+				 TCPC_ALERT_RX_HARD_RST | TCPC_ALERT_CC_STATUS | \
-+				 TCPC_ALERT_FAULT | TCPC_ALERT_POWER_STATUS)
++#include <dt-bindings/iio/adc/mediatek,mt6375-adc.h>
 +
-+#define MT6375_VENDOR_ID	0x29cf
-+#define MT6375_PRODUCT_ID	0x6375
++#define MT6375_REG_ADC_MONRPTH	0x19c
++#define MT6375_REG_ADC_CFG1	0x1a4
++#define MT6375_REG_ADC_CFG3	0x1a6
++#define MT6375_REG_ADC_CHEN	0x1a7
++#define MT6375_REG_ADC_CH1RPTH	0x1aa
++#define MT6375_REG_AUXADC_BATON	0x408
++#define MT6375_REG_AUXADC_VREF	0x40a
++#define MT6375_REG_AUXADC_RQST0	0x438
 +
-+#define MT6375_REG_BC12_CTRL	0x150
-+#define MT6375_BC12_ENABLE	BIT(7)
-+#define MT6375_BC12_DCD_MASK	GENMASK(5, 4)
-+#define MT6375_BC12_DCD_600MS	2
-+#define MT6375_REG_BC12_STATUS	0x151
-+#define MT6375_BC12_PORT_MASK	GENMASK(3, 0)
-+#define MT6375_BC12_SDP		0xd
-+#define MT6375_BC12_CDP		0xe
-+#define MT6375_BC12_DCP		0xf
-+#define MT6375_REG_BC12_IRQ	0x1d3
-+#define MT6375_BC12_IRQ_DONE	BIT(7)
-+#define MT6375_BC12_TIMEOUT_MS	850
++#define MT6375_ADCEN_MASK	BIT(7)
++#define MT6375_ZCVEN_MASK	BIT(6)
++#define MT6375_VBATMON_EN_MASK	BIT(5)
++#define MT6375_ONESHOT_MASK	GENMASK(7, 4)
++#define MT6375_BATON_REQUEST	BIT(3)
++#define MT6375_VREF_REQUEST	BIT(4)
++#define MT6375_AUXADC_READY	BIT(7)
++#define MT6375_AUXADC_RAW_MASK	GENMASK(11, 0)
 +
-+struct mt6375_tcpc {
-+	struct device *dev;
-+	struct regulator *vbus;
-+	struct phy *usb2_phy;
-+	int bc12_irq;
-+	bool bc12_done;
-+	struct tcpci *tcpci;
-+	struct tcpci_data tcpci_data;
-+	bool sourcing_vbus;
++#define MT6375_ADC_CONV_US	4400
++#define MT6375_ADC_POLL_US	100
++#define MT6375_ADC_TIMEOUT_US	1000
++
++struct mt6375_adc {
++	struct regmap *regmap;
++	struct mutex lock;	/* one conversion at a time */
 +};
 +
-+static const struct reg_sequence mt6375_tcpc_init_seq[] = {
-+	REG_SEQ0(MT6375_REG_TCPCCTRL1, 0x14),	/* tTCPCFilter 500 us */
-+	REG_SEQ0(MT6375_REG_TCPCCTRL2, 0x00),	/* DRP toggle cycle 51.2 ms */
-+	REG_SEQ0(MT6375_REG_TCPCCTRL3, 0x34),	/* DRP duty 308/1024 (LSB) */
-+	REG_SEQ0(MT6375_REG_TCPCCTRL3 + 1, 0x01),	/* (MSB) */
-+	REG_SEQ0(MT6375_REG_PHYCTRL1, 0x74),
-+	REG_SEQ0(MT6375_REG_PHYCTRL2, 0x3a),
-+	REG_SEQ0(MT6375_REG_PHYCTRL3, 0x82),
-+	REG_SEQ0(MT6375_REG_PHYCTRL7, 0x36),
-+	REG_SEQ0(MT6375_REG_PHYCTRL9, 0x3c),
-+	REG_SEQ0(MT6375_REG_VCONCTRL3, 0x11),	/* VCONN current limit, OVP */
-+	REG_SEQ0(MT6375_REG_LPWRCTRL5, 0x2f),	/* VBUS valid debounce 375 us */
-+	REG_SEQ0(MT6375_REG_HILOCTRL9, 0xaa),	/* CC filter 250 us */
-+	REG_SEQ(MT6375_REG_SYSCTRL1, 0xb8, 1000),	/* shipping off, autoidle */
-+};
-+
-+static int mt6375_tcpc_init(struct tcpci *tcpci, struct tcpci_data *data)
++static int mt6375_adc_read_aux(struct mt6375_adc *adc, unsigned int addr,
++			       unsigned int request, int *val)
 +{
++	unsigned int msb;
++	__le16 raw;
 +	int ret;
 +
-+	ret = regmap_multi_reg_write(data->regmap, mt6375_tcpc_init_seq,
-+				     ARRAY_SIZE(mt6375_tcpc_init_seq));
++	ret = regmap_write(adc->regmap, MT6375_REG_AUXADC_RQST0, request);
 +	if (ret)
 +		return ret;
 +
-+	/* CC open for 40 ms on PMIC system undervoltage */
-+	ret = regmap_set_bits(data->regmap, MT6375_REG_SHIELDCTRL1, BIT(4));
++	fsleep(1000);
++	ret = regmap_read_poll_timeout(adc->regmap, addr + 1,
++				       msb, msb & MT6375_AUXADC_READY, 500, 11000);
 +	if (ret)
 +		return ret;
 +
-+	/* Auto discharge timer */
-+	return regmap_set_bits(data->regmap, MT6375_REG_WATCHDOGCTRL, BIT(6));
++	ret = regmap_raw_read(adc->regmap, addr, &raw, sizeof(raw));
++	if (ret)
++		return ret;
++
++	*val = le16_to_cpu(raw) & MT6375_AUXADC_RAW_MASK;
++	return IIO_VAL_INT;
 +}
 +
-+static int mt6375_tcpc_set_vconn(struct tcpci *tcpci, struct tcpci_data *data,
-+				 bool enable)
++static int mt6375_adc_read_channel(struct mt6375_adc *adc, int chan, int *val)
 +{
-+	return regmap_update_bits(data->regmap, MT6375_REG_SYSCTRL1,
-+				  MT6375_AUTOIDLE_MASK,
-+				  enable ? 0 : MT6375_AUTOIDLE_MASK);
++	unsigned int addr, regval;
++	__be16 be_val;
++	int ret, err;
++
++	guard(mutex)(&adc->lock);
++
++	if (chan == MT6375_ADC_BATON)
++		return mt6375_adc_read_aux(adc, MT6375_REG_AUXADC_BATON,
++					   MT6375_BATON_REQUEST, val);
++
++	if (chan == MT6375_ADC_BIF_VREF)
++		return mt6375_adc_read_aux(adc, MT6375_REG_AUXADC_VREF,
++					   MT6375_VREF_REQUEST, val);
++
++	if (chan == MT6375_ADC_VBATMON) {
++		/* The battery voltage monitor runs on its own, not one-shot */
++		ret = regmap_set_bits(adc->regmap, MT6375_REG_ADC_CFG1,
++				      MT6375_VBATMON_EN_MASK);
++		if (ret)
++			return ret;
++		fsleep(2 * MT6375_ADC_CONV_US);
++		ret = regmap_raw_read(adc->regmap, MT6375_REG_ADC_MONRPTH,
++				      &be_val, sizeof(be_val));
++		err = regmap_clear_bits(adc->regmap, MT6375_REG_ADC_CFG1,
++					MT6375_VBATMON_EN_MASK);
++		if (ret || err)
++			return ret ?: err;
++	} else {
++		ret = regmap_update_bits(adc->regmap, MT6375_REG_ADC_CFG3,
++					 MT6375_ONESHOT_MASK,
++					 FIELD_PREP(MT6375_ONESHOT_MASK, chan));
++		if (ret)
++			return ret;
++		fsleep(MT6375_ADC_CONV_US);
++
++		ret = regmap_read_poll_timeout(adc->regmap, MT6375_REG_ADC_CFG3,
++					       regval,
++					       !(regval & MT6375_ONESHOT_MASK),
++					       MT6375_ADC_POLL_US,
++					       MT6375_ADC_TIMEOUT_US);
++		if (ret)
++			return ret;
++
++		addr = MT6375_REG_ADC_CH1RPTH + (chan - 1) * 2;
++		ret = regmap_raw_read(adc->regmap, addr, &be_val, sizeof(be_val));
++		if (ret)
++			return ret;
++	}
++
++	*val = be16_to_cpu(be_val);
++	return IIO_VAL_INT;
 +}
 +
-+static int mt6375_tcpc_set_vbus(struct tcpci *tcpci, struct tcpci_data *data,
-+				bool source, bool sink)
++/* LSB size in uV / uA, as the vendor driver reports it */
++static int mt6375_adc_scale(int chan)
 +{
-+	struct mt6375_tcpc *priv = container_of(data, struct mt6375_tcpc,
-+						tcpci_data);
-+	int ret;
++	switch (chan) {
++	case MT6375_ADC_VBATMON:
++	case MT6375_ADC_VSYS:
++	case MT6375_ADC_VBAT:
++	case MT6375_ADC_VREFTS:
++	case MT6375_ADC_TS:
++		return 1250;
++	case MT6375_ADC_CHGVIN:
++		return 6250;
++	case MT6375_ADC_USBDP:
++	case MT6375_ADC_IBUS:
++	case MT6375_ADC_IBAT:
++	case MT6375_ADC_USBDM:
++	case MT6375_ADC_CC1:
++	case MT6375_ADC_CC2:
++	case MT6375_ADC_SBU1:
++	case MT6375_ADC_SBU2:
++		return 2500;
++	case MT6375_ADC_PDVBUS:
++		return 25000;
++	default:
++		return 1;
++	}
++}
 +
-+	if (source == priv->sourcing_vbus)
++static int mt6375_adc_read_raw(struct iio_dev *indio_dev,
++			       struct iio_chan_spec const *chan,
++			       int *val, int *val2, long mask)
++{
++	struct mt6375_adc *adc = iio_priv(indio_dev);
++
++	switch (mask) {
++	case IIO_CHAN_INFO_RAW:
++		return mt6375_adc_read_channel(adc, chan->channel, val);
++	case IIO_CHAN_INFO_SCALE:
++		/* IIO wants mV / mA (and milli degrees C) */
++		if (chan->type == IIO_TEMP) {
++			*val = MILLI;
++			return IIO_VAL_INT;
++		}
++		if (chan->channel == MT6375_ADC_BATON ||
++		    chan->channel == MT6375_ADC_BIF_VREF) {
++			*val = 2760;
++			*val2 = BIT(12);
++			return IIO_VAL_FRACTIONAL;
++		}
++		*val = mt6375_adc_scale(chan->channel);
++		*val2 = MILLI;
++		return IIO_VAL_FRACTIONAL;
++	case IIO_CHAN_INFO_OFFSET:
++		*val = -56;	/* die temperature: raw - 56 = degrees C */
++		return IIO_VAL_INT;
++	}
++
++	return -EINVAL;
++}
++
++static int mt6375_adc_xlate(struct iio_dev *indio_dev,
++			    const struct fwnode_reference_args *iiospec)
++{
++	if (!iiospec->nargs)
 +		return 0;
 +
-+	if (source)
-+		ret = regulator_enable(priv->vbus);
-+	else
-+		ret = regulator_disable(priv->vbus);
-+	if (ret)
-+		return ret;
++	for (unsigned int i = 0; i < indio_dev->num_channels; i++)
++		if (indio_dev->channels[i].channel == iiospec->args[0])
++			return i;
 +
-+	priv->sourcing_vbus = source;
-+	return 0;
++	return -EINVAL;
 +}
 +
-+static irqreturn_t mt6375_tcpc_bc12_irq(int irq, void *dev_id)
++static const struct iio_info mt6375_adc_info = {
++	.read_raw = mt6375_adc_read_raw,
++	.fwnode_xlate = mt6375_adc_xlate,
++};
++
++#define MT6375_ADC_CHAN(_idx, _type, _extra) {			\
++	.type = _type,						\
++	.channel = MT6375_ADC_##_idx,				\
++	.datasheet_name = #_idx,				\
++	.indexed = 1,						\
++	.info_mask_separate = (_extra) |			\
++		BIT(IIO_CHAN_INFO_SCALE) |			\
++		BIT(IIO_CHAN_INFO_RAW),				\
++}
++
++static const struct iio_chan_spec mt6375_adc_channels[] = {
++	MT6375_ADC_CHAN(VBATMON, IIO_VOLTAGE, 0),
++	MT6375_ADC_CHAN(CHGVIN, IIO_VOLTAGE, 0),
++	MT6375_ADC_CHAN(USBDP, IIO_VOLTAGE, 0),
++	MT6375_ADC_CHAN(VSYS, IIO_VOLTAGE, 0),
++	MT6375_ADC_CHAN(VBAT, IIO_VOLTAGE, 0),
++	MT6375_ADC_CHAN(IBUS, IIO_CURRENT, 0),
++	MT6375_ADC_CHAN(IBAT, IIO_CURRENT, 0),
++	MT6375_ADC_CHAN(USBDM, IIO_VOLTAGE, 0),
++	MT6375_ADC_CHAN(TEMPJC, IIO_TEMP, BIT(IIO_CHAN_INFO_OFFSET)),
++	MT6375_ADC_CHAN(VREFTS, IIO_VOLTAGE, 0),
++	MT6375_ADC_CHAN(TS, IIO_VOLTAGE, 0),
++	MT6375_ADC_CHAN(PDVBUS, IIO_VOLTAGE, 0),
++	MT6375_ADC_CHAN(CC1, IIO_VOLTAGE, 0),
++	MT6375_ADC_CHAN(CC2, IIO_VOLTAGE, 0),
++	MT6375_ADC_CHAN(SBU1, IIO_VOLTAGE, 0),
++	MT6375_ADC_CHAN(SBU2, IIO_VOLTAGE, 0),
++	MT6375_ADC_CHAN(BATON, IIO_VOLTAGE, 0),
++	MT6375_ADC_CHAN(BIF_VREF, IIO_VOLTAGE, 0),
++};
++
++static void mt6375_adc_disable(void *data)
 +{
-+	struct mt6375_tcpc *priv = dev_id;
++	struct mt6375_adc *adc = data;
 +
-+	WRITE_ONCE(priv->bc12_done, true);
-+
-+	return IRQ_HANDLED;
++	regmap_clear_bits(adc->regmap, MT6375_REG_ADC_CFG1, MT6375_ADCEN_MASK);
 +}
 +
-+static int mt6375_tcpc_start_bc12(struct tcpci *tcpci, struct tcpci_data *data)
-+{
-+	struct mt6375_tcpc *priv = container_of(data, struct mt6375_tcpc,
-+						tcpci_data);
-+	struct regmap *regmap = data->regmap;
-+	int ret;
-+
-+	ret = regmap_clear_bits(regmap, MT6375_REG_BC12_CTRL,
-+				MT6375_BC12_ENABLE);
-+	if (ret)
-+		return ret;
-+
-+	/* Ignore a result left by the previous attachment or bootloader. */
-+	ret = regmap_write(regmap, MT6375_REG_BC12_IRQ, MT6375_BC12_IRQ_DONE);
-+	if (ret)
-+		return ret;
-+
-+	/* The PHY may not be in use by the USB controller yet */
-+	ret = phy_init(priv->usb2_phy);
-+	if (ret)
-+		return ret;
-+
-+	ret = phy_set_mode_ext(priv->usb2_phy, PHY_MODE_USB_DEVICE,
-+			       PHY_USB_DEVICE_BC12);
-+	if (ret) {
-+		phy_exit(priv->usb2_phy);
-+		return ret;
-+	}
-+
-+	WRITE_ONCE(priv->bc12_done, false);
-+	enable_irq(priv->bc12_irq);
-+	ret = regmap_update_bits(regmap, MT6375_REG_BC12_CTRL,
-+				 MT6375_BC12_ENABLE | MT6375_BC12_DCD_MASK,
-+				 MT6375_BC12_ENABLE |
-+				 FIELD_PREP(MT6375_BC12_DCD_MASK, MT6375_BC12_DCD_600MS));
-+	if (ret) {
-+		disable_irq(priv->bc12_irq);
-+		regmap_clear_bits(regmap, MT6375_REG_BC12_CTRL, MT6375_BC12_ENABLE);
-+		phy_exit(priv->usb2_phy);
-+		return ret;
-+	}
-+
-+	/* Allow for data contact detection and primary/secondary detection. */
-+	return MT6375_BC12_TIMEOUT_MS;
-+}
-+
-+static int mt6375_tcpc_stop_bc12(struct tcpci *tcpci, struct tcpci_data *data)
-+{
-+	struct mt6375_tcpc *priv = container_of(data, struct mt6375_tcpc,
-+						tcpci_data);
-+	struct regmap *regmap = data->regmap;
-+	unsigned int status = 0;
-+	int ret;
-+
-+	disable_irq(priv->bc12_irq);
-+	if (READ_ONCE(priv->bc12_done) &&
-+	    !regmap_read(regmap, MT6375_REG_BC12_STATUS, &status))
-+		status = FIELD_GET(MT6375_BC12_PORT_MASK, status);
-+
-+	ret = regmap_clear_bits(regmap, MT6375_REG_BC12_CTRL,
-+				MT6375_BC12_ENABLE);
-+	/* The PHY gives D+/D- back to USB once the controller gets a role */
-+	phy_exit(priv->usb2_phy);
-+	if (ret) {
-+		dev_warn(priv->dev, "Failed to stop BC1.2: %d\n", ret);
-+		return ret;
-+	}
-+
-+	switch (status) {
-+	case MT6375_BC12_DCP:
-+		return POWER_SUPPLY_USB_TYPE_DCP;
-+	case MT6375_BC12_CDP:
-+		return POWER_SUPPLY_USB_TYPE_CDP;
-+	case MT6375_BC12_SDP:
-+		return POWER_SUPPLY_USB_TYPE_SDP;
-+	default:
-+		return POWER_SUPPLY_USB_TYPE_UNKNOWN;
-+	}
-+}
-+
-+static irqreturn_t mt6375_tcpc_irq(int irq, void *dev_id)
-+{
-+	struct mt6375_tcpc *priv = dev_id;
-+
-+	return tcpci_irq(priv->tcpci);
-+}
-+
-+static int mt6375_tcpc_write_alert_mask(struct mt6375_tcpc *priv, u16 mask)
-+{
-+	__le16 val = cpu_to_le16(mask);
-+
-+	return regmap_raw_write(priv->tcpci_data.regmap, TCPC_ALERT_MASK,
-+				&val, sizeof(val));
-+}
-+
-+static int mt6375_tcpc_check_ids(struct mt6375_tcpc *priv)
-+{
-+	struct regmap *regmap = priv->tcpci_data.regmap;
-+	__le16 vid, pid;
-+	int ret;
-+
-+	ret = regmap_raw_read(regmap, TCPC_VENDOR_ID, &vid, sizeof(vid));
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_raw_read(regmap, TCPC_PRODUCT_ID, &pid, sizeof(pid));
-+	if (ret)
-+		return ret;
-+
-+	if (le16_to_cpu(vid) != MT6375_VENDOR_ID ||
-+	    le16_to_cpu(pid) != MT6375_PRODUCT_ID)
-+		return dev_err_probe(priv->dev, -ENODEV,
-+				     "Unexpected TCPC ID %04x:%04x\n",
-+				     le16_to_cpu(vid), le16_to_cpu(pid));
-+
-+	return 0;
-+}
-+
-+static void mt6375_tcpc_unregister(void *data)
-+{
-+	tcpci_unregister_port(data);
-+}
-+
-+static int mt6375_tcpc_probe(struct platform_device *pdev)
++static int mt6375_adc_probe(struct platform_device *pdev)
 +{
 +	struct device *dev = &pdev->dev;
-+	struct mt6375_tcpc *priv;
-+	int irq, ret;
++	struct iio_dev *indio_dev;
++	struct mt6375_adc *adc;
++	int ret;
 +
-+	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
-+	if (!priv)
++	indio_dev = devm_iio_device_alloc(dev, sizeof(*adc));
++	if (!indio_dev)
 +		return -ENOMEM;
 +
-+	priv->dev = dev;
-+	platform_set_drvdata(pdev, priv);
-+	priv->tcpci_data.regmap = dev_get_regmap(dev->parent, NULL);
-+	if (!priv->tcpci_data.regmap)
++	adc = iio_priv(indio_dev);
++	adc->regmap = dev_get_regmap(dev->parent, NULL);
++	if (!adc->regmap)
 +		return dev_err_probe(dev, -ENODEV, "No parent regmap\n");
 +
-+	ret = mt6375_tcpc_check_ids(priv);
++	ret = devm_mutex_init(dev, &adc->lock);
 +	if (ret)
 +		return ret;
 +
-+	irq = platform_get_irq(pdev, 0);
-+	if (irq < 0)
-+		return irq;
-+
-+	/* Write the PD byte count, header and payload as one transaction. */
-+	priv->tcpci_data.TX_BUF_BYTE_x_hidden = 1;
-+	priv->tcpci_data.auto_discharge_disconnect = 1;
-+	priv->tcpci_data.init = mt6375_tcpc_init;
-+	priv->tcpci_data.set_vconn = mt6375_tcpc_set_vconn;
-+
-+	priv->usb2_phy = devm_phy_optional_get(dev, "usb2");
-+	if (IS_ERR(priv->usb2_phy))
-+		return dev_err_probe(dev, PTR_ERR(priv->usb2_phy), "Failed to get USB2 PHY\n");
-+
-+	if (priv->usb2_phy) {
-+		priv->bc12_irq = platform_get_irq_byname(pdev, "bc12-done");
-+		if (priv->bc12_irq < 0)
-+			return priv->bc12_irq;
-+
-+		ret = devm_request_threaded_irq(dev, priv->bc12_irq, NULL,
-+						mt6375_tcpc_bc12_irq,
-+						IRQF_ONESHOT | IRQF_NO_AUTOEN,
-+						"mt6375-bc12-done", priv);
-+		if (ret)
-+			return ret;
-+
-+		ret = regmap_clear_bits(priv->tcpci_data.regmap, MT6375_REG_BC12_CTRL,
-+					MT6375_BC12_ENABLE);
-+		if (ret)
-+			return ret;
-+
-+		priv->tcpci_data.start_bc12 = mt6375_tcpc_start_bc12;
-+		priv->tcpci_data.stop_bc12 = mt6375_tcpc_stop_bc12;
-+	}
-+
-+	struct device_node *connector __free(device_node) =
-+		of_get_child_by_name(dev->of_node, "connector");
-+
-+	if (!connector)
-+		return dev_err_probe(dev, -EINVAL, "No connector node\n");
-+
-+	priv->vbus = devm_of_regulator_get_optional(dev, connector, "vbus");
-+	if (IS_ERR(priv->vbus)) {
-+		if (PTR_ERR(priv->vbus) != -ENODEV)
-+			return dev_err_probe(dev, PTR_ERR(priv->vbus),
-+					     "Failed to get the OTG regulator\n");
-+	} else {
-+		priv->tcpci_data.set_vbus = mt6375_tcpc_set_vbus;
-+	}
-+
-+	/* Keep the alerts masked until the handler is in place */
-+	ret = mt6375_tcpc_write_alert_mask(priv, 0);
++	/* Enable the ADC with only one-shot conversions */
++	ret = regmap_update_bits(adc->regmap, MT6375_REG_ADC_CFG1,
++				 MT6375_ADCEN_MASK | MT6375_ZCVEN_MASK |
++				 MT6375_VBATMON_EN_MASK, MT6375_ADCEN_MASK);
 +	if (ret)
 +		return ret;
 +
-+	priv->tcpci = tcpci_register_port(dev, &priv->tcpci_data);
-+	if (IS_ERR(priv->tcpci))
-+		return dev_err_probe(dev, PTR_ERR(priv->tcpci),
-+				     "Failed to register the TCPCI port\n");
-+
-+	ret = devm_add_action_or_reset(dev, mt6375_tcpc_unregister, priv->tcpci);
++	ret = regmap_raw_write(adc->regmap, MT6375_REG_ADC_CHEN,
++			       &(__le16){ 0 }, sizeof(__le16));
 +	if (ret)
 +		return ret;
 +
-+	ret = devm_request_threaded_irq(dev, irq, NULL, mt6375_tcpc_irq,
-+					IRQF_ONESHOT, dev_name(dev), priv);
++	ret = devm_add_action_or_reset(dev, mt6375_adc_disable, adc);
 +	if (ret)
 +		return ret;
 +
-+	ret = mt6375_tcpc_write_alert_mask(priv, MT6375_ALERT_MASK);
-+	if (ret)
-+		return ret;
++	indio_dev->name = "mt6375-adc";
++	indio_dev->info = &mt6375_adc_info;
++	indio_dev->modes = INDIO_DIRECT_MODE;
++	indio_dev->channels = mt6375_adc_channels;
++	indio_dev->num_channels = ARRAY_SIZE(mt6375_adc_channels);
 +
-+	device_init_wakeup(dev, true);
-+	dev_pm_set_wake_irq(dev, irq);
-+
-+	return 0;
++	return devm_iio_device_register(dev, indio_dev);
 +}
 +
-+static void mt6375_tcpc_remove(struct platform_device *pdev)
-+{
-+	struct mt6375_tcpc *priv = platform_get_drvdata(pdev);
-+
-+	/* Stop the alerts before the handler and port go away */
-+	mt6375_tcpc_write_alert_mask(priv, 0);
-+	dev_pm_clear_wake_irq(&pdev->dev);
-+	device_init_wakeup(&pdev->dev, false);
-+}
-+
-+static const struct of_device_id mt6375_tcpc_of_match[] = {
-+	{ .compatible = "mediatek,mt6375-tcpc" },
++static const struct of_device_id mt6375_adc_of_match[] = {
++	{ .compatible = "mediatek,mt6375-adc" },
 +	{ }
 +};
-+MODULE_DEVICE_TABLE(of, mt6375_tcpc_of_match);
++MODULE_DEVICE_TABLE(of, mt6375_adc_of_match);
 +
-+static struct platform_driver mt6375_tcpc_driver = {
++static struct platform_driver mt6375_adc_driver = {
 +	.driver = {
-+		.name = "mt6375-tcpc",
-+		.of_match_table = mt6375_tcpc_of_match,
++		.name = "mt6375-adc",
++		.of_match_table = mt6375_adc_of_match,
 +	},
-+	.probe = mt6375_tcpc_probe,
-+	.remove = mt6375_tcpc_remove,
++	.probe = mt6375_adc_probe,
 +};
-+module_platform_driver(mt6375_tcpc_driver);
++module_platform_driver(mt6375_adc_driver);
 +
-+MODULE_DESCRIPTION("MediaTek MT6375 Type-C port controller driver");
++MODULE_DESCRIPTION("MediaTek MT6375 SubPMIC ADC driver");
 +MODULE_LICENSE("GPL");
 
 -- 
