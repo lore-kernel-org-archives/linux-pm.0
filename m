@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797161673;
-	b=sDv2R7kZL/+GD3pOXOr9NyQdTBRT9F5gYjXBBnWZTc7cWDuDgHgVpzMiGecbFK3rOXNg
-	 xSi+3uaCNXMcUdKwWSqBJ4EDHXtsdZXSGjvjFe4SuT1XCLlJBkLx/KTgT2W36dn3VmOqC
-	 Xptx+XdC1oEkERvxwRSDPH5rasNS+PoJ8OeoEomPl53nLpZ5LR7l3yo0eXY/WtqdUJUe9
-	 fTZADHS2pbG5bbngpqHDAakQP8mgpdxc1nf+CT9H5UV3wzcGPy9R2KqmQ+rjlGn+auLy1
-	 2s1pvszkueZjW0qc3gJO0Cb5K2DLJtSSL/iDnzwm6VsuOt5nwqjZZoAsmEtRDBVJQsQ==
+	t=1797161675;
+	b=hB5uqv9zPi8gqf2r/W2bVnxApdQpezMUuV8y+AA5TTPnqmIzmBbpxIS3DI0MCW1fLp5y
+	 c0gs1E1kiJit1z1FJQXGfaIUF8DaXtUEnFYN7GceZkbOU7snblxO6t/1dJNZAJBhMTBWy
+	 KK4xBkPXaPBftRWl0bmerIwlkdepRtvqb7xfU6HDP2Nlk3ScqtX+Z6N/TVBN4bpKndf6t
+	 MPoO4Rv7/E34TnWV1DLywhFB3KyD6trOaRB1Jr1//8nYTXn4Up5tWL/eHVuKM8FlkeYhu
+	 43Dlb2JD+BsZzBWXjMlAloBKUCqPPLyDboab8ehdw6xWpS1bq4SayjbGB5hAGfWZIhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797161673;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797161675;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Sz4WKOFkkE4bJF2lK7/hVoXFVC1hLUdVjgzpoJphSJM=;
-	b=FGrVNhAY/uadW6vkk6uAMWO3nwitwU34BcFHUxMLIB0gtyssUxjWl5ku+98Z15Z4aqs0
-	 pL3Pqc+39lng65DvBOK10C8XShSkm67J4dSR6pFSdMpHBdM8gVQ0R/vpW6zdALhfq5WZ0
-	 NOMmnjd6wjibHaGb7h65gjFXWdvc5Fdi3dwhcEVKMVx1gvhePj/JjveoucK/Nj3OehP7F
-	 nthvbPvbQjVfORwh3PT1dt5MueSmfjbXPw/LDGbCmFk0gp6Qgnuuz5blpfVQhjynI0zDD
-	 MR3kv+Z7Rd94BR0RXUQN3q63HgZmNHJpkyXdXYPqPIg4GFQgHskQ7YxwNR1GNDu75SA==
+	bh=tT9T6eh4gLvWCuZTE/WEcz3iIxcJ+K3MwO/CxhuzkL0=;
+	b=RAw57y3rIyiQGbpm1FwIMyYGJBmaBaHOYlbQ1RnO7ADZ+jImjjMn+E5eRNyTVgTnBL74
+	 qUFbr14sdxD36Cs2lxNRWnJwfW7B7gHQwxfHUdwHL2dpzpa2zEY2sBpXEWesIs7MMecA7
+	 Bf9yzsAPKCaZ7cJ8sE8vxoOa1c5tWEVgqZhk4au8F5G6EEUP36lz0QH1+rMg55AmQ6NxK
+	 YRGTR3pNbpGvSk+68LkwMfOMI7HWm6Uatl5QjNqT3bYHXbeFF2xZ+WXvqY16c+tMyHnQX
+	 kAYkj5SvAAd8/oYYkYNFhJr0+7fcTES7hSnJMEw8L6Mo4k2oCWNRvQAwvQSHHVE2rxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g4k362P3;
-	arc=none smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qJaN5T38;
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51F37606A330
-	for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 11:34:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51F37606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 509A6606A6B9
+	for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 11:34:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 509A6606A6B9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g4k362P3
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b4bd3d98bfso2795368a12.1
-        for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 03:34:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qJaN5T38
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c55435ba668so377452466b.0
+        for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 03:34:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797161672; x=1797766472; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Sz4WKOFkkE4bJF2lK7/hVoXFVC1hLUdVjgzpoJphSJM=;
-        b=g4k362P3ATh4/rwIAERAVjpyOFWwUP9mUBYQ1hrJ4UsEomoTvHSmqwTr85QN0h2+I4
-         g4pKm3mgTjMEIEiy3jop1G1Fdt6SaBvyi/E1RXIY6oh37KmHgg8FCDBeIMUK0KDseva9
-         pgSeeg3YE406WkZaVk92NQTPVCzRa8WAjk/W37wgzPXxBIBXerG62grfFZmjvnoy/KMj
-         j26jGevak0sjVGJpF5M4uF4nZJiHFdh6+nwya7IjsXlf3hxde314HpTBIj1sHVLwSN89
-         /JAUjz90OjHblRRiW43JJi+q0f75s5/AKF5dfcnyI+KfOeKax3xAaw3SVNxI+MxFbDKe
-         9xow==
+        bh=tT9T6eh4gLvWCuZTE/WEcz3iIxcJ+K3MwO/CxhuzkL0=;
+        b=qJaN5T3898fhLaxUQNZhONMRazlww699UppHTxCIZtwqeNNILcYIawDy0pPyJ7eVRX
+         dSIC/RJkOv+khlY5UxIr4eO5Lwh8V5OW/81uDRbH/SkFfpIw6yL+5PDda1gbRbRntSSC
+         poOofZod/zrxvyIqYEgtMetv2uOL57Iluvv3yRcjXinW2Y9jsfUhpuDryl0/s9YnTyho
+         UnmBNoNkOUVZ6JdoHuiWHE21UCWvV5hrA3aWAMQCYA0Wp1yQuA1xjLqsOtYOIPYA/8+T
+         rIPMyEW30t2NWv+CN9fKBxcB8ZBz2Sk/e9Vfmgo2As90hs/LlFheP+zKbVvWfL3OFjHk
+         cAog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797161672; x=1797766472;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Sz4WKOFkkE4bJF2lK7/hVoXFVC1hLUdVjgzpoJphSJM=;
-        b=X1fxxFU5IW0YlqJ+iByeOBpunKCcSoPkhFwunB5u2H+lY6xx0/MU1dPcLSvUm5jWKe
-         moKl4gZQzD7d4DIfjUCnKBkxbiChlMURwSXAhAcEfeTse+oZc37gLr98CMsXL91dO5Id
-         xbIQH5gckbCtS6y20LsWuUjCfh4GkUyOpu0My12kYJsMgVBtdJD6hTZVxpF3itHw/rmZ
-         xxdRBFe008LMAMRwSDE14WM2Z8CZBSIXGmkSV9zMhIJBS7zPXfuItqPtQ3p15zq2R7+x
-         DCzGhamN9I/BFWqAJ0Sz+/9cV651oS19qxDEFeMZX2w3ZDTkfs62mvfMMZdvQZIvYPGP
-         XCkQ==
-X-Forwarded-Encrypted: i=1; AL+hErGlQ4t4Ap2NLK/UZVp8qNix2LVZtwGFChtYcYOkr3+SE3FDXF6FxWxKp6XolgMq/jydGfO9Rre4Dw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE/fQXlpit09L3u611mecvI7x2ZiLI8mG8qJ2J+Lu/O9bBJFeJ5
-	zqzUBeCWdQXV0m3BykCUl24Wb0wP62We3tjEvry0jYhtUCj63T6mXaSm
-X-Gm-Gg: AZFdTZfEqBwNfix/nTZOqgBK3xL4a9BZGbxfH4XUSnOMc8CUb/kOqyKJ+8RRuJRa8Ox
-	SR/DiTV/E+qOYYP1+rqpaN/L3nrV5NIueFSpuOe/SG2TLVkc8XluhrY2+WIl2dzUEUCCkUYrej4
-	Lq+w1dBfoVKgCGiTVvamI18LXjSBKRig4LjXHXNurU0gHjB2ZahpG3+IcIsW2fHQqyseaw62vjo
-	/Rydv6A/j41BqNmoz2gfZ9DUXXc3AVi8DrezkyzEUYzWGStI+mOBmr0n8jUNZDWe7Sf+ZVajqwn
-	t7CKeRWvLcdpMRQTU5Q348wUt2vTepwmVrpWFLAEp1s0gJXsN0asVqnVVef89EPYvrP0cDUR1KS
-	DaOyCXdFEjMGQ8u6RaQuyMLcXXjQ9Qg9hGMzYWvuy/jpjtNuUEKmn/HuLhOZr+hY7jp65ivNx1w
-	RM0Lpcg9J7N9hOE3AmV8gD1CnXrYjECgUAvwTS8HtiEaEZHqsvdZv+xCJFRq6zrFv902fC1iewe
-	ESR1/87m32hNJpXDEvUvmBWEU1b9T5ToAkJd77GUJudRmF/5C5Y3UgpnwLwchu1DtWjYPZ+e0qK
-	qu/t9vVA8PYINW2z2kN95b3P8QY=
-X-Received: by 2002:a05:6402:3711:b0:6bb:d63d:e312 with SMTP id 4fb4d7f45d1cf-6c3c58f11aemr1532113a12.10.1797161671509;
-        Sun, 13 Dec 2026 03:34:31 -0800 (PST)
+        bh=tT9T6eh4gLvWCuZTE/WEcz3iIxcJ+K3MwO/CxhuzkL0=;
+        b=Ai8bli+48nVM5Odwj68DU8B3RsANMUSG+PhRuW9bAr5belgXsTNSQykmVBaHzdXyvb
+         LDwwFhLdfE2uSwv/TgQ5fnXTr4en+xMBHVhmL1Hw9/LSR6+t17La8Xx8qOAi04Zo9NBf
+         rB8HxXIDBClGLQS/UlsokGNX6KGmPVYgGZms1bv1eb3R27JpDBljrGMSQWSYEq8XA/Tl
+         lZ2zgCMLbRJbSayUng7b11AN7vjmUSTXKu3B2SUF1YlfFN4t4N0rq6DSw9QUxrbWBfWM
+         LpEGLC9BpKHmUrEmu4nd7OcMSrhNwrzTCCXn3ZYZuJmBBxrR/JhwwbK8eEY0VLIAXZoF
+         Sy1w==
+X-Forwarded-Encrypted: i=1; AL+hErG4GmtMAibzxrrvzDo2gjysrZK4CGsh93CtjoWJhxHy3NO77bxFKC6qhiXZiluLbMSG7GR2gjNvBQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE4AiuSCvFNAk1h8BklD03qoeGGg/sxiHpIBjI6O+IiwO/jeNI/
+	NU2XqeFRbd7YRkzQkFeLRGOhyXL7iPxgYelNd4kn271kd4YUoodfOVqj
+X-Gm-Gg: AZFdTZdKVh4v8y2h4KIUa1OD3HjdYwUiRnuGwuaGbZb7FKXZ27ELgpsof9KawsomsxS
+	GboguxHXvlkaTlx+tsp2mIAKPIlyLeTn3niMDIAFnThpjmzXlv5WUj++POw2vfiL3IyYmm7MIMl
+	UcyjNAd3FghPjX7xqY1qFCP+00Xrt5iobvvJhTv0tDGpRKMOV2cbxGiIkjvkcANT+3FcTYx6fd9
+	GizVdJM9i+XzXWOzOQkXyDGp5zabETO7rMwkmNeu0suzcaS6w5DSShuOKwKZ7oyzmyid/anXM7v
+	RxLgxema7JhLM0U2ibcn+mALCIFAVcuIL4aCzrlwBWjGMOC+lAECLT8Uk+tJfK3C2dAg2kwXta/
+	EkiG7otJNtjqlvfVG39AAfRc3c6MkD6XvyXhsugGwWPeMNhrjMqHvoMqgwMDx3QrlydJq/Srjq5
+	N9Ujat+D5zzhm2uzV2yUUjSFjqMDXH1luvRqrY+cSV9+Gmx+MW1E6eLE5ixY7h712U8BKoqee3o
+	wmdPLG8niE+vvbwcJ8kRHs2yhMfU8cVEibItErErJQMOnFzELctlOie76UlTZUw6+TUjTQYyUyt
+	CND6TxjNcToqpQelGEx6w4wpqw==
+X-Received: by 2002:a17:907:944c:b0:c55:8c17:379f with SMTP id a640c23a62f3a-c55ed956a3amr211557766b.2.1797161672482;
+        Sun, 13 Dec 2026 03:34:32 -0800 (PST)
 Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40d5331cesm1036398a12.19.2026.12.13.03.34.30
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017a5a71sm57297766b.47.2026.12.13.03.34.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 03:34:30 -0800 (PST)
+        Sun, 13 Dec 2026 03:34:32 -0800 (PST)
 From: Wadim Mueller <wafgo01@gmail.com>
 To: linux-wireless@vger.kernel.org,
 	Arend van Spriel <arend.vanspriel@broadcom.com>,
@@ -99,9 +99,9 @@ Cc: Ulf Hansson <ulfh@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Wadim Mueller <wafgo01@gmail.com>
-Subject: [RFC PATCH 08/25] bcma: scan: Fix core revisions of 128 and above
-Date: Sun, 13 Dec 2026 12:33:43 +0100
-Message-ID: <20261213113411.2139181-9-wafgo01@gmail.com>
+Subject: [RFC PATCH 09/25] bcma: scan: Skip cores with slave port at address 0
+Date: Sun, 13 Dec 2026 12:33:44 +0100
+Message-ID: <20261213113411.2139181-10-wafgo01@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213113411.2139181-1-wafgo01@gmail.com>
 References: <20261213113411.2139181-1-wafgo01@gmail.com>
@@ -116,38 +116,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The EROM parser used the signed return value of bcma_erom_get_ci()
-to detect errors. A CIB with a core revision of 0x80 or more has bit 31
-set and looks like an error. The BCM47622 WLAN cores have revision 0x80
-or higher, so the scan failed with -EILSEQ on the first core. Compare
-with -ENOENT instead, which is the only error value.
+On the BCM47622 WLAN bus core 0x090 (UBUS bridge) has slave port 0 at
+address 0 with size 0x84000000. This is the path into the SoC address
+space, not a register block, and no bridge descriptor follows. bcma
+stopped the whole scan with -EILSEQ there. Skip such a core instead.
 
 Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
 ---
- drivers/bcma/scan.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/bcma/scan.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/drivers/bcma/scan.c b/drivers/bcma/scan.c
-index a351c808f4d0..f764e7d1c573 100644
+index f764e7d1c573..7c4dbac4206d 100644
 --- a/drivers/bcma/scan.c
 +++ b/drivers/bcma/scan.c
-@@ -318,14 +318,14 @@ static int bcma_get_next_core(struct bcma_bus *bus, u32 __iomem **eromptr,
- 
- 	/* get CIs */
- 	cia = bcma_erom_get_ci(bus, eromptr);
--	if (cia < 0) {
-+	if (cia == -ENOENT) {
- 		bcma_erom_push_ent(eromptr);
- 		if (bcma_erom_is_end(bus, eromptr))
- 			return -ESPIPE;
- 		return -EILSEQ;
- 	}
- 	cib = bcma_erom_get_ci(bus, eromptr);
--	if (cib < 0)
-+	if (cib == -ENOENT)
- 		return -EILSEQ;
- 
- 	/* parse CIs */
+@@ -393,10 +393,20 @@ static int bcma_get_next_core(struct bcma_bus *bus, u32 __iomem **eromptr,
+ 	 */
+ 	tmp = bcma_erom_get_addr_desc(bus, eromptr, SCAN_ADDR_TYPE_SLAVE, 0);
+ 	if (tmp == 0 || IS_ERR_VALUE_U32(tmp)) {
++		bool zero = tmp == 0;
++
+ 		/* Try again to see if it is a bridge */
+ 		tmp = bcma_erom_get_addr_desc(bus, eromptr,
+ 					      SCAN_ADDR_TYPE_BRIDGE, 0);
+ 		if (tmp == 0 || IS_ERR_VALUE_U32(tmp)) {
++			/*
++			 * A slave port at address 0 is not a register
++			 * block (e.g. the BCM47622 UBUS bridge), skip it.
++			 */
++			if (zero) {
++				bcma_erom_skip_component(bus, eromptr);
++				return -ENXIO;
++			}
+ 			return -EILSEQ;
+ 		} else {
+ 			bcma_info(bus, "Bridge found\n");
 -- 
 2.56.1
 
