@@ -1,100 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797259670;
-	b=OEbDc6WjdQV+clTa5oHOCPASFKVvYx7T/uukNtHmxenhmAASrJwC+8INUSSZAccGogkO
-	 QJxU6ZLSFlghvbmLw67JOvZOLb21sT3xDHeYUNjS57nhDU42I+H4JdPSvzsB6RCnH8qje
-	 wjSCrIFdt5uy1yB4b71XkpX2ldrfkpG4k2KprZlHFmH1fxX2hCZoucpt82gz0X/PQYp4t
-	 I28ZTOXYnTOQC8Jd380Q/WdNQHjkNY0ksoFTkrXbXnt5+sbtQrmrjLw737T940gD4KjlG
-	 0WyVF8aTv6NmMVRXKhLa2AIoTskHYVlCaRjwGhegurE3Zwlf8U8DNM10gNFBJiQxJSA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259670;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=0VWs9cMD3dM1h1t9lwWEInwhRJyHNFRoht2iN5GKdq0=;
-	b=SwVlD5V40ypMAZKXgHeXDXv7ajQZVNXkvXCeAccNIJgKhmaS0qVYJJ4wFHkYKc4e29Y6
-	 ounhp0jy1wa6AVWHmIKvGNk1e2TooAH6i0C0x9D5/rWHYeic5rIYaMLcGj01IQOID2X8D
-	 ZSOgiwRZfhLhCp6b4+RmZFrcMPoAgh8HE2MhdoWA/5YOZIpPVqay6h9s2omJfm/AsZija
-	 5uvitPgIsg5mmW7Q/+xoxAaBzWg6GjE5xs6xaE1myrW4DqXehj1sj/Z5oOsm+T6F1KG9Y
-	 VVMg21Uk8w2Ja6tWVQ826yZUA7BBkDia8+4SBuTk50vwMhlres3LMiYTPNWAvdA/xmQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=mEFXdw1K;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797260379;
+	b=g84WkLR/tu1VNXs1yFKBmVULYk+F0NNTIdbXKKxBQb8ddskRT+1vxosjSBYBHHZf8rtJ
+	 n1XOQVaVUN8wm+K8FprB/gVKUBMHe3hKwEYxgnaCxMzYOlmRWj4lQW1QzKd9bMhc4NlS9
+	 w9JL73VG4m8XaFzHzyOio/V/iFuc6A4O+X34JvxU2sgH2+HlYfoMKAiHzvBY6mGApSIwZ
+	 n7CdOvcaeV3FgL6NZjZcRQk+EWxQ1ipX51OBX9vG4lIRyvenf5TxQL0N5bDVB/ZX+Y9L8
+	 Q+zopL6bPv2+nTD/kEBLHjyWwxT1vmweiYsf+EHQnk6/L+3xD0wZlNllGTLJ3pkLw9Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260379;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=BYF7MzLo7lE1NkuGw1dV/SyQyOgolfu675LOxndg33s=;
+	b=uDvQWYTFKiEr7B4NR8VJPLnxZCIaBzN8l48if65qhx/x/dzPqwegECyQ1tll2YX9Oa0z
+	 ZZJQEFu+Xp2+dpBsqsbv1sDmK0LuS9I5VkWoQhf39vNw44WPHhiQP0UvFQJOp4ET6cN9Z
+	 pg9Ekye8nngemOz0URWPhalhXM4OQUuWbQN5MHyw/nuJGgQc8klR2feyBPTlVkb7rk+jc
+	 DCwr+IlXdP8yIoEtdmA1CcNWYVaNgV0eHAW/yG1xYyaU9Wolb8hHR9xrxlyuW2GBMWebN
+	 w0CMmCqdSCJkCR/o+Jl3jLjGo8GMlHXgGzCTyRqel2J4vNg4tBtyGxCaAnWAvAPI99w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=linux-m68k.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.221.176
+Received: from mail-vk1-f176.google.com (mail-vk1-f176.google.com [209.85.221.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BA71606B882
-	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 14:47:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BA71606B882
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=mEFXdw1K
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b167ffd132so5782130a12.1
-        for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 06:47:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797259669; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Vmtm32I+U0XfgjjZDRTNgoC5DaCIBnKBgMbzbZA7NJl/A15oFimJmLCdV71r0L3hYk
-         2CxTtDQ0AQYRGTAlJzdj+D0rnX/NTlwxXLyp+dtMqcf5zmw+/UwCOzOzrJiaOrQ1a9hI
-         3kjw4992ev7DSXGnvw4UAYVNEmEyHf8BWei9r6KQ5Xwgnuwj1q2dtrqQihTAVfTbsQfB
-         O/ZxYqtdgwiHh26KAfPSLw8Y9usT4/MD6gUBe3K6p6OkWtPAA2M0nzvf3PlYtpW/OsiR
-         d18ynyjZF5svSd5NrQ4/I1YwUGMTcySn5GwSVOaFXny6/+KzfpdLfyjq/uC1NBkSmDh4
-         L8jA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=0VWs9cMD3dM1h1t9lwWEInwhRJyHNFRoht2iN5GKdq0=;
-        fh=GJQ9H5iIEl7lD3D6sOoqJYOPe/Q6NFf66nYvKhjqdO8=;
-        b=DRBfzQftNRkQiAqTHtSMPd/m6gpLhFxelgOFpc7MLIrsmE3JG/rfGfYwPlA1NasI1E
-         3BDY+Oukrn/+QeSTqMVf3KEFL2/26sXXlG6Q/LcQyH2qhHwZ1lJeOz4ri+p3Fc1qScFx
-         Jaq8AZaIaMQJyZGKBf/G5IX5aherL+nhGhl5pic/vQzAgRZMl9NZ13lQblQ9CxYM2eNt
-         R1aGsrhqz9lzywrWFXv1BMP0YE8Flu2yklWyw0taDOg+pxo+zEHXClbU/RDyflbx/UDa
-         nAj8JB2to+qr129totrspCxV2Ig/0u/YLZSt+902b6BiJ2QeSLuxp3aCKHbMyYWK+YCd
-         ffKg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797259669; x=1797864469; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0VWs9cMD3dM1h1t9lwWEInwhRJyHNFRoht2iN5GKdq0=;
-        b=mEFXdw1K7IPbRqrBZh2aZ7Wn+piKVLDdgiG7T7hNozYZrz+dul9lnyV9B+KORZ/eJo
-         B9N+1vV72LWUoWuvaPkUqVnO8CnDVpqxX2dPC3f95v/0PP5fFPMnTaQeZUCTcCWFztKc
-         fZmE7qHjvtxH4usLSzYKyPVn/V3vd061Ji0IId8van8hjFN0DnsfsZzoSkRKbW1rISZe
-         E8UBpQyUkl/eDv5BHKx9dH/ydjlkWG9gv6gtv44xj0ZS8MvphzEmLXL+bIYa5q/qBZKL
-         ti1NGmLq91UUGtMWMqw1zjOJTlCek0/6XN06jRpn0RwGTk5mM/WUULUtCqh9Za31GMrZ
-         t+Zw==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B83F3606A31D
+	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 14:59:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B83F3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-vk1-f176.google.com with SMTP id 71dfb90a1353d-5f01ca4b3d9so1153949e0c.0
+        for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 06:59:38 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797259669; x=1797864469;
+        d=1e100.net; s=20260707; t=1797260378; x=1797865178;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=0VWs9cMD3dM1h1t9lwWEInwhRJyHNFRoht2iN5GKdq0=;
-        b=Ox2dtnZXfWqtkUQ8ErrIQ2vBjYK2Ey7HAGsXcEYE/t/kh45Mkt4CFLlbXG9gCLOXwS
-         9FlGj5OlBLtMMnm0XRYvxDz/v6AD7UAS0FqIbXIbjmtkzuIaSoyBBRMiJtJGaqKO0rtP
-         cTQjotFKiag4PQYmfi7xZE+jlGe08u+eYWb0A5fDp3wF7fLVqT4bGrEy2DJU2OnIfofJ
-         1gtisDSi2CqvGBOBsKujRhWGoXvUrkW1djqQRsBpSaG7VwSj+8FKbWiqJCW6z2MpKCeq
-         XFPgzXi9sMuh6TaVqke1h/rxT2xVVv37p1S2/74igJdEewdaTGYoRMg9QHpsdBf5z3zJ
-         viBA==
-X-Forwarded-Encrypted: i=1; AL+hErFQNeRwvKxzG9J14Gal/lLvRJ26p3saydWEKcYeVZtfgv9wplx8vRJCJ2fppxe5E/y85keLe5pSsA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFLcOFFzJ3dJPasxuzOYxjz6QqtaoD6YmCz2SBHdwwmmMOzQuh4
-	BenJkVTisgGOOO0xWjHtopIzq4zngnLLc0hijzuRvJs4vWFCpI6TtP2cCHU856KdPuR69sAUR5t
-	gvhnYjoIOkk9wN9yUubLzwuT9jlmiqL+Jqi1lQjloTA==
-X-Gm-Gg: AZFdTZcpa1Vv2IyqVipMaRLh6lxY519HH+nLEaa2tpr+M2iPsjrVQLcekLYzTqmDWLd
-	Eqlx1ZRb7zTrdEy5SMQ9k9fCL5GqmnbQI42abr0aaCzq5nt5RIwf4lBMyfP64UMEMz5gOBrCs70
-	gCRvsTHlgL2k4E7oPf/zBhq/rG3qkXl+0rK6AUBEPElkPgFQXj2ugan6GNjK73OewPy5jOcS7Lv
-	A1Dwbp3P15rj75I7rzKwwailp705IuMVzZ8CiPjBOFiSbXiqEkJSKkNgTW12U8UM+K5T3R6+dvd
-	Su0zkYPUss1arg3z6ee/OML0Xk4In9yIolsJNpWTTkuJrSo8vNPdAqsBAQpTDiKS5EM1VWC4y6B
-	jp3A1R2mzTVYMCnS6OicpKSrZ1B5x/1Zt2XkiVMG1XOsF3JUxJBZCYxyMNDuexDiftLepilNlSH
-	cJHb+hIgRPGMAGp5Q=
-X-Received: by 2002:a05:6402:c4c9:20b0:6b7:d22b:c3ed with SMTP id
- 4fb4d7f45d1cf-6c36c952f28mr2689832a12.27.1797259668664; Mon, 14 Dec 2026
- 06:47:48 -0800 (PST)
+        bh=BYF7MzLo7lE1NkuGw1dV/SyQyOgolfu675LOxndg33s=;
+        b=aLcrrb5x/T/GaENcH/vZTRRj/PZOsSG57gb7NTkDZ89EZBnx3WPuJbd8x/Gyioc8pK
+         xydSHKR2FfJUqYqzp2lmAmvptv5V7BzhZPpc/LdDMOWWT0R+ULoDJMUQDLvMBMr9yZgD
+         0XKw67USmTpIedOqKE8yzRBgB4sGoWVFtELmaZXi0cJbu29CUhtCmMTiewuJ/a3A8su0
+         T53TYbS2dbY3gSgP33opohKQCXzxzbJS2Mq1rtCyVjTfbJ2kcWx6jn8IsW7cHlVXnkOg
+         mLScQbap7Pi+CZXkewHiZTGuVs3uBksDSxSoR0k920F4WzJ9wsWCDkhLCyl1PmIsVT09
+         zNkQ==
+X-Forwarded-Encrypted: i=1; AL+hErF6bHYYSrlIWCkxFGsUVcvbp1zTHBq+K1MeCKDQChwscl/iLc/rpDoqHlbyjZpBN5ulambfpl4y5g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE7Rwh6/RFRQ1A0TotkFj9FbVd/Qu9FDsOOLy3mOepQcCOn4l7H
+	gSz1rHXQnDeir+gum+Y//203WBLY8Xcy3/TQeR6z1w3qSXC4DkRzwr3xWsFEjC11
+X-Gm-Gg: AZFdTZfqX4OzNCv7ZmIDLOj4Rq80pJw6d2kkHqXfUzUsV6hcxuttyaoq8/fqDuzPUe/
+	LdQuliVsdcJa7i9ys6BWCImKcm5C2I6gUiFzn8z3lM5NE7bAtsm92F1PkuaGeS4g8p/vEqEM48a
+	4kFBfSGe/KU04HnXpDNMuAXstIf6FSBv6bjo4OWLitGM1ww/ZO/WnCAku+Q2kRqYp7XJC0tr0xf
+	XAvks7UBf+C/KpqN1/J/0QphVJLQK64+isrEbDRT+IiSHPQQWzjI8sn5CWtKL3S6gE1wpP/zXOV
+	3sGS0hUznKS5LSnjV+6stCOhFsOK7UtFo9UQQY4+9ZbGGxbxEmu9PzSzg0t4ywASkfzFzjfJj6C
+	R7WOqNJqCt/nuXGj9WNYa1UGKpUGbR0i4PB7LaeGKv8bxDNueA0c1OMjmqtVQ5nX80uVzMJkrU3
+	ztJEcn6WYGx4Dhv4lgvVl4VVpqsN/Di30cHwmmb7L1fjrLoczCJ4zrJ24eAb7L049TZBO8H59fB
+	q3+1hmiGWgJfVw8YTyVPb/u3aVLHZLC0au/IMy67YrJAtwj0kud+zbJsDVTbHkT/g4RVm6NC2R9
+	dFb4PERo9x8eJDIVk5BOSVZIZN+lRktwHY2Wqby9R2LQX+bI/0z9vWIs4Db0NCyHJC4idxz/Eh2
+	2Cso2Ub3LzabT
+X-Received: by 2002:a05:6123:2c5:b0:5f0:4195:1677 with SMTP id 71dfb90a1353d-5f180228e7emr3019579e0c.16.1797260377601;
+        Mon, 14 Dec 2026 06:59:37 -0800 (PST)
+Received: from mail-vs1-f41.google.com (mail-vs1-f41.google.com. [209.85.217.41])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f17df55010sm1978327e0c.12.2026.12.14.06.59.35
+        for <linux-pm@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 06:59:36 -0800 (PST)
+Received: by mail-vs1-f41.google.com with SMTP id ada2fe7eead31-7cc91ddf447so925860137.2
+        for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 06:59:35 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFJcIrCsKiqvgtxb3KqUL4k47vVNLovewzE1+45Ae/Cf4CNavMFLZ4iyNPPp4XyH2YWE328jVRuqQ==@vger.kernel.org
+X-Received: by 2002:a05:6102:161f:b0:7db:13da:e31c with SMTP id
+ ada2fe7eead31-7db8e184f4emr2582471137.35.1797260375599; Mon, 14 Dec 2026
+ 06:59:35 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -104,62 +81,87 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-13-vincent.guittot@linaro.org> <179706986197.2893341.108827878066098104@mi-HP-ProDesk-680-G6-PCI-Microtower-PC>
-In-Reply-To: <179706986197.2893341.108827878066098104@mi-HP-ProDesk-680-G6-PCI-Microtower-PC>
-From: Vincent Guittot <vincent.guittot@linaro.org>
-Date: Mon, 14 Dec 2026 15:47:36 +0100
-X-Gm-Features: Aa3M54rQ-u0SuLScCwYCmmJOS_NdyLHdfrvz1rm5XU9BbaQhRQI8DpRrF18ukEU
-Message-ID: <CAKfTPtD3otskBWYMVgQMFTNnQNnXxc=niyAJE6+AznKkvyDEyA@mail.gmail.com>
-Subject: Re: [PATCH 12/20 v4] sched/fair: Optimize push task mechanism for fair
-To: zhidao su <soolaugust@gmail.com>
-Cc: mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
-	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, 
-	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, 
-	linux-kernel@vger.kernel.org, lukasz.luba@arm.com, rafael@kernel.org, 
-	linux-pm@vger.kernel.org, tj@kernel.org, void@manifault.com, 
-	arighi@nvidia.com, changwoo@igalia.com, sched-ext@lists.linux.dev, 
-	qyousef@layalina.io, christian.loehle@arm.com, pierre.gondois@arm.com, 
-	sshegde@linux.ibm.com, kayracizmeci@gmail.com, tim.c.chen@linux.intel.com, 
-	elif.topuz@arm.com, qiliang.yuan@linux.dev
+References: <20260508123910.114273-1-ulf.hansson@linaro.org>
+In-Reply-To: <20260508123910.114273-1-ulf.hansson@linaro.org>
+From: Geert Uytterhoeven <geert@linux-m68k.org>
+Date: Mon, 14 Dec 2026 15:59:23 +0100
+X-Gmail-Original-Message-ID: <CAMuHMdU4mrUrsw2MhtpRspgroUD0+5QmYAwPBivWyz0pVXEN6Q@mail.gmail.com>
+X-Gm-Features: Aa3M54qcHqbyMgKnC6PlCIu3GY1K6Es7q_VM3RKNx88Jyh-jpf4nzcK0BdZs5Fo
+Message-ID: <CAMuHMdU4mrUrsw2MhtpRspgroUD0+5QmYAwPBivWyz0pVXEN6Q@mail.gmail.com>
+Subject: Re: [PATCH v3 00/13] driver core / pmdomain: Add support for fined
+ grained sync_state
+To: Ulf Hansson <ulf.hansson@linaro.org>
+Cc: Danilo Krummrich <dakr@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
+	"Rafael J . Wysocki" <rafael@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	driver-core@lists.linux.dev, linux-pm@vger.kernel.org, 
+	Sudeep Holla <sudeep.holla@kernel.org>, Cristian Marussi <cristian.marussi@arm.com>, 
+	Kevin Hilman <khilman@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Marek Szyprowski <m.szyprowski@samsung.com>, Bjorn Andersson <andersson@kernel.org>, 
+	Abel Vesa <abel.vesa@oss.qualcomm.com>, Peng Fan <peng.fan@oss.nxp.com>, 
+	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
+	Maulik Shah <maulik.shah@oss.qualcomm.com>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Thierry Reding <thierry.reding@gmail.com>, Jonathan Hunter <jonathanh@nvidia.com>, 
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-On Sat, 12 Dec 2026 at 11:04, zhidao su <soolaugust@gmail.com> wrote:
->
-> >       new_cpu = select_task_rq_fair(next_task, prev_cpu, 0);
-> >
-> >       /* Task doesn't need to migrate */
-> >       if (new_cpu == prev_cpu)
-> >               goto no_push;
-> >
-> >       new_rq = cpu_rq(new_cpu);
-> >
-> >       deactivate_task(rq, next_task, 0);
-> >       set_task_cpu(next_task, new_cpu);
-> >       raw_spin_rq_unlock(rq);
-> > ...
-> >       rq_lock(new_rq, &rf);
-> >       WARN_ON_ONCE(task_cpu(next_task) != new_cpu);
->
-> p->pi_lock keeps the affinity mask stable across this window, but it
-> does not cover cpu_active. Hotplug can clear cpu_active after
-> select_task_rq_fair() picked the CPU, and set_task_cpu() only warns on
-> !cpu_online, so __set_task_cpu() commits it and the task is activated
-> on an rq that sched_cpu_deactivate() has already drained and
-> balance_push'ed.
->
-> Check cpu_active before committing:
->
->         if (unlikely(!cpu_active(new_cpu)))
->                 goto no_push;
+Hi Ulf,
 
-Good catch
+On Fri, 8 May 2026 at 14:39, Ulf Hansson <ulf.hansson@linaro.org> wrote:
+> Changes in v3:
+>         - Dropped tested-by tags from Geert, due to changes in patch2.
 
+FTR, I had this series in my local tree for the last half year, so
+Tested-by: Geert Uytterhoeven <geert+renesas@glider.be>
+
+Unforunuately I have to drop it, as it conflicts with
+"[PATCH 1/2] driver core: Fix race between sync_list flush and driver cleanup"
+https://lore.kernel.org/20261209132530.168320-2-ulf.hansson@oss.qualcomm.com
+
+>         - Addressed the comments from Danilo and Geert, more information in the
+>         changelog for each patch.
 >
-> is_cpu_allowed() would also do, but it is a static inline in core.c;
-> either move it to sched.h or use the check above.
+> Assuming this is accepted, the best merge strategy would be for Danilo to pick
+> up the driver core patches (1 to 4) and host a branch that I can pull into my
+> pmdomain tree so I can take the rest of the series. Danilo, please let me know
+> what you prefer.
 >
-> The check above builds on tip/master with the series applied, 0
-> warnings. 100 hotplug rounds with 100us slices on 4 vCPUs did reach
-> fair_push_task(); no warning was hit. Code argument, not a crash
-> report.
+> Since the introduction [1] of the common sync_state support for pmdomains
+> (genpd), we have encountered a lot of various interesting problems. In most
+> cases the new behaviour of genpd triggered some weird platform specific bugs.
+>
+> That said, in LPC in Tokyo me and Saravana hosted a session to walk through the
+> remaining limitations that we have found for genpd's sync state support. In
+> particular, we discussed the problems we have for the so-called onecell power
+> domain providers, where a single provider typically provides multiple
+> independent power domains, all with their own set of consumers.
+>
+> Note that, onecell power domain providers are very common. It's being used by
+> many SoCs/platforms/technologies. To name a few:
+> SCMI, Qualcomm, NXP, Mediatek, Renesas, TI, etc.
+>
+> Anyway, in these cases, the generic sync_state mechanism with fw_devlink isn't
+> fine grained enough, as we end up waiting for all consumers for all power
+> domains before the ->sync_callback gets called for the supplier/provider. In
+> other words, we may end up keeping unused power domains powered-on, for no good
+> reasons.
+>
+> The series intends to fix this problem. Please have a look at the commit
+> messages for more details and help review/test!
+>
+> Kind regards
+> Ulf Hansson
+>
+> [1]
+> https://lore.kernel.org/all/20250701114733.636510-1-ulf.hansson@linaro.org/
+
+Gr{oetje,eeting}s,
+
+                        Geert
+
+-- 
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                -- Linus Torvalds
