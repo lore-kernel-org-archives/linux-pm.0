@@ -1,109 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246469;
-	b=j1OHMN5J/eXVpcBeePe2vsH+jeVEGZE8yORUIf9yrWMutA84raKgYiqafUyU79uMaBdQ
-	 nMkWlZMLjL+rognFoUr+N2zU5nDWSH/dLyTwXAEVlVBb3lbb1E9vfuZjqt1+b72IUGuYy
-	 hyaTAA7ZEFbdppdDu6kgG7F5sr33UqLqMsCOUbP7AMz1Wz3KOHkqV26WEqwvtCl4xxno3
-	 D9dHf+MO8q3m1tc2eFtOZVZF2bLL1wDUSOV2czYzdytA/nnA/yzw8tjawD6fziI9O8NIv
-	 RHH+xROOCVlbvDi3K1QS+EmH6qG7+b2qQI9FjLS4v+bHMGIU9XDa/loPYC5K5bWBP3Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246469;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=5c+YQXi5laPqqsCQdqfhisiIN23K8TL4lI0kH5U4ccE=;
-	b=qBKfhSXJt5DyUWU4ry0GYlhP95zbaXvnwdVgfyhCdGj2A81xWhGefQsBUu1uW+WF40nc
-	 yZz+7P/4++usMa4iom0I9vajng4wm+QP2j97J9pDErjVVwhVYkoe2KDo6mUgdYsKGNMCh
-	 Bny5dQhpWA3skTWQqJoSvvaIdVdwPN24f/ziSDfN+OwAAtV/r7Ptm8XVaYdQ5b1HuT2N8
-	 W3n9hX8YuYu9CVx5pbtNsDWRXMHZRZ/9NO8/FwC3bPaFBs+vVfyWe7eQE+lvxcuTxsq4g
-	 lWFLXZKruX3/7aqqnK0KU61MRbWE7Gh0EYbgIApX1QkSDeZRR5n/1MLJbdC3afNLsDg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Y0qKcRRj;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=M1pxBGxI;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797246497;
+	b=oaKfCevfFCZC6K5kziJyOlQM7UkWEdjVEga9HAkjb72PSlBtP1Tq7bcYXvbcwsQJwjYT
+	 NqpzqYWsBCNljmp1arAdRvyMpPH5KkIiBVc9w/3y86vJCmtOrMqflE5gmUcmv/iD1sr1R
+	 jC2NTeMXG6V+oUFg6/vjs2f64aMTvsdn+2bs8YgS8t5HcOagdjHFwKbe+Ra6Vg/95LOXU
+	 o09Bsg2esxRVQYJgCqJSgdDXznZb/Hovir4peNOk/U4cAzrb1/V8MCVOuuBtCkyjUjG77
+	 3IXToSNwV5bAI6JIdXB5zfk2SquDnEgesbP3kvY4XdsRu/tH78gj4ic+3VLtAT3/Ujw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246497;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=k1LcseV6QqT2f8jUt3d00fLrCTFGIz7lgfluivzuUzw=;
+	b=flhs0nYioy5V9K6nXG/jQ2RU94wZsnXqK2U2wMuAFphzi2eIyftJfnhjVYkv2ZuH4Tf/
+	 RqQ5oU8wwgoMOPkVYZNcQtkT9eVEVpZMEVa1XFS2L3AkomBAqDgCP2y4UA+/8vSetEYVp
+	 fDoLynBErEhcuRB3BhUOJb076vy/OLVNavhOx5fQNgF0obcnH6TlfhUBILu4b55+/HhQH
+	 ts1xt+1ewb4jUlX+C9in4eNZVMdw4zXSvvOyBKSgVKKF3MQU1aQAnU0kBZy8PdeRW+WA4
+	 lYiKQEosy+ADUl4pfNTxlSxWkU+2lgS0pnWE9TLh2/gZdYECqWu/Gv4SH1IR/4akxqw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=NUMXHQSc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+Received: from sender-of-o53.zoho.in (sender-of-o53.zoho.in [103.117.158.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88EE9606A330
-	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 11:07:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88EE9606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2EBB606A32C;
+	Mon, 14 Dec 2026 11:08:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2EBB606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Y0qKcRRj;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=M1pxBGxI
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEAhZ521890304
-	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 11:07:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	5c+YQXi5laPqqsCQdqfhisiIN23K8TL4lI0kH5U4ccE=; b=Y0qKcRRjzaMdanqw
-	Dhd3XSu3uBiEtibRVVVouCP6XhEVheUbLlcR0Lpc0I96Q/r/MxFEG3K4n8YRGOdW
-	WAZQyfozJWx+GOVGp94tOGM21WEH3yDtbIFQb+fc4zL1Bow7XZnzDtUqt0ISRBmZ
-	67TIpMZQp7K9ljKAlNJykLoS+x1MKhxUxtz93GdWxab1pAhqUbXk/xUsMwNX/0ee
-	2oGZe1arjjFudzG17ZJrlTHkFo1HP+K4bCgUsRHUAA4u1S8xbeCZh8NX7vxdtuIL
-	UXXCjPbl7WhbUPyvCcjIySw+d4GDeylxckQZyFBRG1Ymk9+otVMd8uV0Gi/yPFib
-	ErPR5A==
-Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com [209.85.217.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjdnu8dun-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 11:07:47 +0000 (GMT)
-Received: by mail-vs1-f71.google.com with SMTP id ada2fe7eead31-7cc450e6e1aso116127137.2
-        for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 03:07:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797246467; x=1797851267; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5c+YQXi5laPqqsCQdqfhisiIN23K8TL4lI0kH5U4ccE=;
-        b=M1pxBGxIoFNdPYA75kyq1BaL7rW1CZ2VTzVXDxDV5ZDl2O2XqNUIqHLL6NKqJiMb7l
-         j0yVCdQ6F6xAJFcLe3HA9XWY+5DlaiUoLTEBhxN/c1KpBRuVoskUGYi0LbbHTX7PdM/A
-         LodIwuFwwOGvX7CEKESElNyTqKaXEquzccP78xXj+HoG+AxsTvd16Lga/GCD0D7afEFC
-         oxRTuWK7+feHeTB06ZZDgH0sqQ7g/1iQPLewYIaouAcfilcv6jnxvPagI/7yOV8DmXvq
-         inQWLwAlQmnZ2ra5I270V2i6SkyvsDd0zx7cd44JEJ3e7o4NrfnQdYubpqSJ1Ei9zkgx
-         aBUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797246467; x=1797851267;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5c+YQXi5laPqqsCQdqfhisiIN23K8TL4lI0kH5U4ccE=;
-        b=S47V+S3FW+ylqXRXXVTHWe6PtVb1k6y9C2YxfIHtM68ETDqF4Z6AGA/+PB+HE38NAY
-         Mvi0jmv9IW6sxZ67SHZ3IMhOcikGFwCbhWgerNICoqDwZ9fgnN1ETDHtOxZAQEZxHJw1
-         rx2uCFM7aolqBIl0p8SZZj5z9xhC60b++gt8mkPe4mwlSZO9nls+CwOuyskALbaojhSU
-         Qaioqreig7JkGfzVslrd6WYfvkpk1LLWfZXnGDwvAaz0Ru7nFJAaMjB7cD68Y567eX4W
-         MmKrPSgTiaqTyU/efmKUivI8/kvjjuaRxkYg/aQjgZTXCOKmaMUFgGrrBpX5vuX38eEt
-         17oA==
-X-Gm-Message-State: AB4q+uEYeNo6NE99v1Z5QHgwcBNjEQq4RA8VjQ6EN3X4729bDsVYgsQD
-	fvFFV2r5EEn3HIotp0bL4jp30Cqv3nsj4JnO8RwZIsBdN1wukArok1obHLnV5oD6XQ1TmUkkvOT
-	KHS2XhQ70e6tjIOURLgHZP5Gu2nDmoiHl4QdYusZ8VDA7f0WkGijxpsFf8opTrA==
-X-Gm-Gg: AZFdTZfhTA/xPHQXLR++1V3RCm+FPw3kcy0vMSIQh8q7tHbGWQ3lXJqJO0ITuCJm4nM
-	t71fiJ9L5om2UnK9/rgrSNZHCeQRvM1XrJaojVXykfosbX3XH1QJAvpbH2IQ0jCfHYbCPjoQkOz
-	AolXv79z5rMkYHlw78G8JabNTt6kkbgdejnDvz69qaNMsCPbdegxvG/d7m2HYE6D5n0hj0ep4f5
-	7mbC4cjOX65C3tzq0cZbdpfrMglq/T60tyV1a/c28RPJv5T5EeifQN0Mnub18GdwrkNqdHtXtKH
-	IblW6JrvaKzIbpr0T17pd7tTsjHhk1DncJmrj/Hp6lndGq3xQIPQ17lkb1FF4DjN4gWxf1lhBpt
-	IkU+psFCbq/ZPEaTNoC6qdLGEpD+GeC0Y3/XnELisDVOcx/NhJNYdl1GR0b/tNXEJ8wVzfds=
-X-Received: by 2002:a05:6102:1677:b0:7d8:d919:d151 with SMTP id ada2fe7eead31-7db87251126mr3273066137.2.1797246466870;
-        Mon, 14 Dec 2026 03:07:46 -0800 (PST)
-X-Received: by 2002:a05:6102:1677:b0:7d8:d919:d151 with SMTP id ada2fe7eead31-7db87251126mr3273051137.2.1797246466367;
-        Mon, 14 Dec 2026 03:07:46 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40d04ada7sm1881875a12.11.2026.12.14.03.07.44
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 03:07:45 -0800 (PST)
-Message-ID: <ed3328cf-132a-4aaf-bb13-58f8e2cbb931@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 12:07:43 +0100
+	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=NUMXHQSc
+ARC-Seal: i=1; a=rsa-sha256; t=1797246391; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=Rv3b3EKgG2dEthMAYngYWZYrJPXjgIsn5GzeGQ4KY6vNVZkO9rmUjZOj5yhbQsck7iKBqqFZVo8xPq/edHyvT4V03f3+tEcbJMh2iJk91tkMCxOarl+BE0ShpkqJSg9KcNilo/kUOz/nysnSbAMJs68FPoQ88LUpi3H9jsXkW5g=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797246391; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=k1LcseV6QqT2f8jUt3d00fLrCTFGIz7lgfluivzuUzw=; 
+	b=OCsbqfBBiAVwUNpZfn6hRr8Mw3aU8BZBp4jl4TnOsPQ+PqyQCJiwGU25/NiTtHGok+9khoDhQKvf8b+5df1ynLadHNA8eBgtJMcU1B0LocblBnoD/vyRULYI53tt3LbQZmj/d4N64RqRqARWOP8sA9gNZBMOcxoWuOehNFwwGFI=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=NUMXHQSc63a6eS4e3/xM4Ml/ffejiu8GpkeaCoQdYOENjOD8IDGuSXmjx3Lek04OBAJHeCcf4qo+CM3mOuOfxLe+h0JQYNCWXfSl4AmcCT9u48KDgn5+woMUR8/iSbOoyVLj7fvUTN0zeNpFM5bbY7nTTnIS7T82yGmt/wnIPv8=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=k1LcseV6QqT2f8jUt3d00fLrCTFGIz7lgfluivzuUzw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797246388836483.58502259263526;
+	Mon, 14 Dec 2026 16:36:28 +0530 (IST)
+From: Aditya Choudhury <mail@inferno0230.in>
+Subject: [PATCH v2 00/22] arm64: dts: qcom: Add initial support for Camano
+ and the OnePlus Nord CE 4
+Date: Mon, 14 Dec 2026 11:06:18 +0000
+Message-Id: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -113,68 +61,138 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] pmdomain: qcom: cpr: avoid 32-bit overflow in
- cpr_interpolate()
-To: Jingyi Sun <1045704958@qq.com>, Ulf Hansson <ulfh@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>
-Cc: linux-pm@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <tencent_69A770EE44BA7F15E94255F0D968242DA608@qq.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <tencent_69A770EE44BA7F15E94255F0D968242DA608@qq.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0NCBTYWx0ZWRfX78VTUq2Bv0K2
- yauPeWohYWQyuz5EGmI6xJJQKDEhIAsDkVlAax9WBd54Rz3wRr71IBDMz5e/JbyJWSZ86XiUZfZ
- PPmT0jHJ3xzX+535xxnvRcTJkFRF9N5+KmDIM2BHC26BNylCLt+bey7dA4VMCQ3xpEhkObyWriH
- lwq7oFalDcs3zr5b/ryH3R1GfZ7MU9doBpWvWnhw+Lza0+nHxLkM0fvoVfztUgEzYK9SyH4cZaX
- 5lgfcBqMmKqD/+OzMM+MuBOt94r7vg1MssBvJyViB9virTIDOfH4AGcmG6htyC/B8Ih/c4JRlcL
- VKXU5qhA/7CLUNSfW+8A6/eGxXI2KgB4XtGGAKr0Gpz+oRlnIAnJZMxeQavPXk5WWhpC/UV9798
- QXqWIVuphIK1tYvmPWb98ZE2KDje+lBUJ7PHJA4l8o8OlV7dgs7c6PLEkkZMJKOAuxFIr/J3w3I
- uZFvnSnsk5GLwkW5HKw==
-X-Authority-Analysis: v=2.4 cv=KqzYSmWN c=1 sm=1 tr=0 ts=6b1fce03 cx=c_pps
- a=P2rfLEam3zuxRRdjJWA2cw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=VwQbUJbxAAAA:8 a=dZbOZ2KzAAAA:8 a=EUspDBNiAAAA:8 a=RMfEcbvsf8JM0JnZggEA:9
- a=QEXdDO2ut3YA:10 a=ODZdjJIeia2B_SHc_B0f:22
-X-Proofpoint-ORIG-GUID: ADCLOVDcOtsnGYOi2p6xNU2LqAW5uESZ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0NCBTYWx0ZWRfXzR1AgoEwJrf2
- gREtbCkK0Jc4xPuqspKNWHycFDnE2PyseFmySVegbq8n4TBd/TcCukNgg2+KeAuxIu66l6WgJMU
- uIuWVylMgqVtJWKWiGSyef+ARJtgFBY=
-X-Proofpoint-GUID: ADCLOVDcOtsnGYOi2p6xNU2LqAW5uESZ
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 phishscore=0 impostorscore=0 priorityscore=1501
- bulkscore=0 lowpriorityscore=0 clxscore=1015 malwarescore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140044
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WOy07DMBBFfyXyGiOPnZcjVPEfqIvxdAYMxKFxW
+ iFV/XechB0Llldz75lzU5nnyFkN1U3NfI05TqkE+1ApesP0yjqeSlbW2BYArM5j1zRG54nKRV9
+ Bkxc+NY49hFqV2dfMEr835Mtxz/kS3pmWlfPbmPl8Kb+WvaYCZtY0jWNchsoQStc7EXDSdbWVH
+ lrjO/GBMfTOFBNsfO9W1Mg54yY5VE+bo4VaE46YJk2fH6ug0XXbgycCaSQ8xyQ8p8lYZx5jOvx
+ LiUQ7hYxz6NAAoPlDOd7vP14015VMAQAA
+X-Change-ID: 20261112-sm7550-soc-id-v1-c9fed53e91b4
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+ Jassi Brar <jassisinghbrar@gmail.com>, 
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
+ Thara Gopinath <thara.gopinath@gmail.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
+ "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
+ Guru Das Srinagesh <linux@gurudas.dev>, 
+ Viresh Kumar <viresh.kumar@linaro.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, Georgi Djakov <djakov@kernel.org>, 
+ Ulf Hansson <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, 
+ linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org, 
+ linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
+ linux-mmc@vger.kernel.org, Aditya Choudhury <mail@inferno0230.in>
+X-Mailer: b4 0.15.2
+X-ZohoMailClient: External
 
-On 12/14/26 11:14 AM, Jingyi Sun wrote:
-> In cpr_interpolate(), temp and temp_limit are declared as u64 and
-> divided via div64_ul() and do_div(), but f_diff is unsigned long (in
-> Hz) and both (uV_high - uV_low) and fdata->max_volt_scale are int.
-> 
-> On 32-bit architectures where unsigned long is 32 bits, both products
-> are evaluated in 32-bit arithmetic before widening to u64 and overflow
-> whenever f_diff exceeds ~2.15 MHz (e.g. with f_diff = 100 MHz,
-> uV_high - uV_low = 100,000 uV, and max_volt_scale = 2,000 uV/MHz,
-> temp wraps to 4 uV instead of 33,967 uV and temp_limit wraps to
-> 2,431 uV instead of 200,000 uV).
-> 
-> Cast f_diff to u64 before multiplying so both intermediate products
-> are computed in 64-bit arithmetic.
-> 
-> Fixes: bf6910abf548 ("power: avs: Add support for CPR (Core Power Reduction)")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jingyi Sun <1045704958@qq.com>
-> ---
+This series adds initial support for the Qualcomm Camano SoC (SM7550,
+Snapdragon 7 Gen 3) and its first board, the OnePlus Nord CE 4 (benz).
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+It adds the SoC ID, the pd-mapper entry, the remaining bindings, the SoC
+dtsi and the board dts. With it the phone boots to a shell, and UFS, USB
+(peripheral), the keys, the vibrator, the flash LED, the SD card,
+battery reporting and the ADSP, CDSP, MPSS and WPSS all work.
 
-Konrad
+I sent the drivers as separate series. The dtsi includes the GCC and
+interconnect headers from the clock and interconnect series, so those two
+are listed below as dependencies. The pinctrl, power domain, remoteproc
+and UFS series only add the compatibles used here:
+https://lore.kernel.org/r/20261214-camano-pinctrl-v1-0-f73c206b7553@inferno0230.in
+https://lore.kernel.org/r/20261214-camano-rpmhpd-v1-0-1bb34ea7914a@inferno0230.in
+https://lore.kernel.org/r/20261214-camano-remoteproc-v1-0-baa2d65934cd@inferno0230.in
+https://lore.kernel.org/r/20261214-camano-ufs-v1-0-aed11c84f7ec@inferno0230.in
+
+Changes in v2:
+- Send the SoC ID together with the SoC support, as Krzysztof asked.
+- Use the Camano codename, as Konrad asked.
+- Drop the qcom,ids.h patch. New SoC IDs go in
+  include/linux/soc/qcom/socinfo.h now (commit d7875a9f4dbb), so the
+  socinfo patch adds the define there.
+- Krzysztof, I dropped your Reviewed-by from the socinfo patch because it
+  changed. Please take another look. Konrad's Reviewed-by was on the
+  qcom,ids.h patch, which is gone.
+- Add the bindings, the SoC dtsi and the board dts.
+
+---
+Aditya Choudhury (22):
+      soc: qcom: socinfo: Add SoC ID for SM7550
+      soc: qcom: pd-mapper: Add support for Camano
+      dt-bindings: phy: qcom,sc8280xp-qmp-ufs-phy: document the Camano QMP UFS PHY
+      dt-bindings: qcom,pdc: document the Camano Power Domain Controller
+      dt-bindings: arm-smmu: document the support on Camano
+      dt-bindings: mailbox: qcom-ipcc: document the Camano Inter-Processor Communication Controller
+      dt-bindings: nvmem: qfprom: Add Camano compatible
+      dt-bindings: thermal: qcom-tsens: document the Camano Temperature Sensor
+      dt-bindings: crypto: qcom,prng: document Camano
+      dt-bindings: firmware: qcom,scm: document Camano SCM Firmware Interface
+      dt-bindings: soc: qcom,aoss-qmp: document the Camano Always-On Subsystem side channel
+      dt-bindings: soc: qcom: qcom,pmic-glink: document Camano compatible
+      dt-bindings: cpufreq: qcom-hw: document Camano CPUFREQ Hardware
+      dt-bindings: usb: qcom,snps-dwc3: Add Camano compatible
+      dt-bindings: crypto: qcom,inline-crypto-engine: document the Camano ICE
+      dt-bindings: dma: qcom,gpi: document the Camano GPI DMA Engine
+      dt-bindings: crypto: qcom-qce: Document the Camano crypto engine
+      dt-bindings: interconnect: qcom-bwmon: Document Camano BWMONs
+      dt-bindings: mmc: sdhci-msm: document the Camano SDHCI Controller
+      dt-bindings: arm: qcom: Add Camano and the OnePlus Nord CE 4
+      arm64: dts: qcom: Add initial Camano dtsi
+      arm64: dts: qcom: Add OnePlus Nord CE 4
+
+ .../devicetree/bindings/arm/qcom-soc.yaml          |    4 +-
+ Documentation/devicetree/bindings/arm/qcom.yaml    |    5 +
+ .../bindings/cpufreq/cpufreq-qcom-hw.yaml          |    2 +
+ .../bindings/crypto/qcom,inline-crypto-engine.yaml |    1 +
+ .../devicetree/bindings/crypto/qcom,prng.yaml      |    1 +
+ .../devicetree/bindings/crypto/qcom-qce.yaml       |    1 +
+ .../devicetree/bindings/dma/qcom,gpi.yaml          |    1 +
+ .../devicetree/bindings/firmware/qcom,scm.yaml     |    1 +
+ .../bindings/interconnect/qcom,msm8998-bwmon.yaml  |    2 +
+ .../bindings/interrupt-controller/qcom,pdc.yaml    |    1 +
+ .../devicetree/bindings/iommu/arm,smmu.yaml        |    2 +
+ .../devicetree/bindings/mailbox/qcom-ipcc.yaml     |    1 +
+ .../devicetree/bindings/mmc/qcom,sdhci-msm.yaml    |    1 +
+ .../devicetree/bindings/nvmem/qcom,qfprom.yaml     |    1 +
+ .../bindings/phy/qcom,sc8280xp-qmp-ufs-phy.yaml    |    4 +
+ .../bindings/soc/qcom/qcom,aoss-qmp.yaml           |    1 +
+ .../bindings/soc/qcom/qcom,pmic-glink.yaml         |    1 +
+ .../devicetree/bindings/thermal/qcom-tsens.yaml    |    1 +
+ .../devicetree/bindings/usb/qcom,snps-dwc3.yaml    |    3 +
+ arch/arm64/boot/dts/qcom/Makefile                  |    1 +
+ arch/arm64/boot/dts/qcom/camano-oneplus-benz.dts   |  678 ++++
+ arch/arm64/boot/dts/qcom/camano.dtsi               | 3943 ++++++++++++++++++++
+ drivers/soc/qcom/qcom_pd_mapper.c                  |    1 +
+ drivers/soc/qcom/socinfo.c                         |    1 +
+ include/linux/soc/qcom/socinfo.h                   |    1 +
+ 25 files changed, 4657 insertions(+), 2 deletions(-)
+---
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+change-id: 20261112-sm7550-soc-id-v1-c9fed53e91b4
+prerequisite-message-id: <20261214-camano-clk-v1-0-46819cc1f5fb@inferno0230.in>
+prerequisite-patch-id: 6b773a8c720213a48612200afca8e92bc2a54f45
+prerequisite-patch-id: e269bd21662f9796ef2d3efb5e2ddd69fc9e4d8a
+prerequisite-patch-id: 99651a92d22fbaa9a913a30bbba04ffb05634467
+prerequisite-patch-id: e5ec8e65ea24ad699acd4908fee857694d78dfd7
+prerequisite-patch-id: 93c14a6e995fd728c4c2cf7538ff815981fd7d89
+prerequisite-message-id: <20261214-camano-icc-v1-0-c033a3a011a0@inferno0230.in>
+prerequisite-patch-id: 452041fc56228c23cbbb7c0db4a1782c6cdd8b37
+prerequisite-patch-id: 801e2bc8e97312983014e014ab61d580ef269d52
+
+Best regards,
+--  
+Aditya Choudhury <mail@inferno0230.in>
+
