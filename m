@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253904;
-	b=lxcR0h0KNDjjjLuYukv1+xvmx/NJ/cbhvSM2NPhLyl5m+EfVCdCSMDBULiuqh8H3NP71
-	 8RGvgIHO1Ks7FtesvQE8HfzshvDW8woF+YRCdGXXKYFpSTSruq5QIGD6DUskkb76l/tCk
-	 jAIWFv0jgoUNuWPa4asZnRgn+rWPXHio0JwNGyLU4whO6TDsYjcf6/BJoJgNnX1qRVQKh
-	 zRf+XT6XacrvB1ZVGpTk+6lyIXZdMassOTomAJpMjpVTBjFFDv9q/xpj6bSyXDY+QKTP+
-	 niHckkjcnrR2EtWfB3WFqbMP8RzISsH4cV9yBHdUrRPPx6zqmXtAsLPQUk+X/aYLwCw==
+	t=1797253911;
+	b=Iq658tTeIjXIKzF1krX9psblB85hhTfShfmsMrqSVK5PLOJawF72Ly9DuaBr5f8th22P
+	 st0TzaS3/TjAFFBmEqxF8GGlVyoFVze/+XaHLAJtxgUsqOMAgwKoAMpibWS89PiC9vE2E
+	 9aapUFUcjZrYy6QlvKlsI3uKW4S0m4JOerc3SB08/bmEv7Miv+Nu49OdJNrVVOzaQ6z6O
+	 LDfnKaDTCvVFjNASPc9EL1mQ41v6QDM9Nv6c+qz+XvQ81D8NmXtefrfp9jBl4OHySZyz4
+	 lPkWPzmhqU3kKSp5e4i1vy7AtXwbLhbHpU9aoJg9V9yI6R8dDHbOVR+QpCXW8czjdgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253904;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253911;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=xii6Gv81XqGzDStsNH7lsgY0150Bp5HfHkUHDHDfk/M=;
-	b=OH4CVheGSACBCUVtYto5a2Mscb8fKuJylvOzaui/clThDRGAR3R7IUOmQfJlg1ESXvhI
-	 l9dKG642SfUck+it4xhSmD1EzjnAbijQ2IW412PSPLGc++L1TG7SRCLgIQ51ocEHYgVm4
-	 YYdSikgdO0cxgc5VHdq9RHSrfx1ISa9vZ3kqr+0n2n9bxtW5jFK8BcJKaQRmgnXO7LaMI
-	 Q4fb4HMsttUuNKBMmhNqRw1Gf4rWILKCL9h48v/y0+InUJaOlsQHFWiYJCD+jMlh4/8XK
-	 GC8cIpPSUyd5/VLV9iG6nl/Hm2vajyHqHWONy4AdVlbRnIGY0/dhMxPpsx7r8uRE4HQ==
+	bh=fnNOy87k2ugD3s6RDrOoaZCcIV22tIEaaPvsTeHeJUY=;
+	b=1wEDBt+SrWXQtKKt6xSV0epWFuPfEjbVbcIwYJOvSjSkAA2s1VRd3T9lf1gogCujzqzL
+	 RJMPCSXdq2e8QdEmXJQJSmVY2mg3hh4QNaxXGw26Favg5LBJMRoloC2DAJOhZjk0CNgBa
+	 ZP3LuGpDPQVoBNrV8S13zWQGXPWRVBgpUiJXxu41qE1AdUxvy5J+6qqbE0IaMxAq+3nF7
+	 QXvvlVfYf00NV7S4sYwjBM8T+zi92EhbRj+2mUSAvNTW0kiyQl9Jsof04LgyYbzCvshvM
+	 3IZbfeeZdNy4zMwkAEkrpFc+t2Sq44yU7o9F2s+H7Q4PsuECo/LrbnaYOt/9HDetWAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="BU/QMyrJ";
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=M8I2bf+W;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D1B84606A33E;
-	Mon, 14 Dec 2026 13:11:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1B84606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 64623606A32F;
+	Mon, 14 Dec 2026 13:11:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64623606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BU/QMyrJ
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=M8I2bf+W
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 905391476;
-	Mon, 14 Dec 2026 05:11:40 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9766E143D;
+	Mon, 14 Dec 2026 05:11:46 -0800 (PST)
 Received: from e121740.manchester.arm.com (e121740.arm.com [10.33.8.69])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 50B763F9A2;
-	Mon, 14 Dec 2026 05:11:40 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A177B3F632;
+	Mon, 14 Dec 2026 05:11:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797253903; bh=pYe8qNvaw2oSBvK/N1uc3erwtYNxvlJR0H0mpYhksV8=;
+	t=1797253909; bh=QFdF6kTKfMpRz4FlaXF0bqdd3Ansi+pDS91tNFc+m74=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=BU/QMyrJ+WVpM7G/hAplj4/lPv8xnr+zFNddmtB+JpiVQyrdA5qwHlWzC3hGPnR7m
-	 37Yi5gmq1VqGei8B99Nmva3OsxQc4qiCOp2/0SOrPkkfyiVvkqWDrSk48AeQLyjaX2
-	 VqNGxhf7xiVglLlLf+Mh4FB+1YNmW/f8DKAfDTf4=
+	b=M8I2bf+WnYF4oXtJIU/0i1o4wdXSF49KZo4nz0fVOp/sbRiyh4BlLkMKIYJJ/p4L9
+	 DLdvSXD4cMIXpIDowYqbAqmaB9BYgJjeXEIhejlICed+zBdXomLm7DW4gib7e58g/t
+	 dC+PJkpSRVcjEZJTE1OQRZMlNqMPNI3tE+gIFpsA=
 From: Philip Radford <philip.radford@arm.com>
 To: linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
@@ -58,12 +58,10 @@ Cc: sudeep.holla@arm.com,
 	dan.carpenter@linaro.org,
 	d-gole@ti.com,
 	souvik.chakravarty@arm.com,
-	Cristian Marussi <cristian.marussi@arm.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
 	Philip Radford <philip.radford@arm.com>
-Subject: [PATCH v11 10/14] powercap: arm_scmi: Enable multiple constraints support
-Date: Mon, 14 Dec 2026 13:10:48 +0000
-Message-Id: <20261214131052.272954-11-philip.radford@arm.com>
+Subject: [PATCH v11 12/14] powercap: arm_scmi: Create synthetic parent node for multi-instance
+Date: Mon, 14 Dec 2026 13:10:50 +0000
+Message-Id: <20261214131052.272954-13-philip.radford@arm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261214131052.272954-1-philip.radford@arm.com>
 References: <20261214131052.272954-1-philip.radford@arm.com>
@@ -78,63 +76,242 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Cristian Marussi <cristian.marussi@arm.com>
+An SCMI powercap instance may expose a hierarchy of domains, or even a
+forest of multiple domain trees rooted at SCMI_POWERCAP_ROOT_ZONE_ID.
+Those hierarchies are valid within the namespace of a single SCMI instance.
 
-Initialize the domains with all the discovered available constraints,
-making available multiple per-domain constraints when the platform has
-advertised support for multiple concurrent power limits.
+Currently, the powercap framework has no notion of SCMI instances. If root
+domains from multiple SCMI instances are registered directly under the same
+Linux powercap control type, the per-instance boundaries are lost and the
+resulting Linux hierarchy becomes a merge of otherwise independent SCMI
+topologies.
 
-CC: "Rafael J. Wysocki" <rafael@kernel.org>
-CC: linux-pm@vger.kernel.org
-Signed-off-by: Cristian Marussi <cristian.marussi@arm.com>
-[Philip: Amended Copyright]
+Add a synthetic top-level powercap zone per SCMI instance and register that
+instance's SCMI root domains beneath it. This keeps each instance's SCMI
+hierarchy grouped together.
+
 Signed-off-by: Philip Radford <philip.radford@arm.com>
 ---
 V10->V11
-- clamp exposed constraints to MAX_CONSTRAINTS_PER_ZONE instead of failing probe
-- warn when firmware advertises more CPLs than the powercap core can expose
+- integrated synthetic root with explicit kref lifetime handling
+- allocates registered_zones with an extra level for synthetic root
+- unregisterds synthetic root after child zones
+- fixed synthetic-root probe error paths
+- updated zone height calculation for synthetic parent
 ---
- drivers/powercap/arm_scmi_powercap.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ drivers/powercap/arm_scmi_powercap.c | 104 ++++++++++++++++++++++++---
+ 1 file changed, 93 insertions(+), 11 deletions(-)
 
 diff --git a/drivers/powercap/arm_scmi_powercap.c b/drivers/powercap/arm_scmi_powercap.c
-index bbd02800e8a6..0b72ddc689aa 100644
+index 0b72ddc689aa..b3c9c7247910 100644
 --- a/drivers/powercap/arm_scmi_powercap.c
 +++ b/drivers/powercap/arm_scmi_powercap.c
-@@ -2,7 +2,7 @@
- /*
-  * SCMI Powercap support.
-  *
-- * Copyright (C) 2022 ARM Ltd.
-+ * Copyright (C) 2022-2026 ARM Ltd.
-  */
+@@ -19,6 +19,9 @@
+ #define to_scmi_powercap_zone(z)		\
+ 	container_of(z, struct scmi_powercap_zone, zone)
  
- #include <linux/cleanup.h>
-@@ -474,15 +474,23 @@ static int scmi_powercap_register_zone(struct scmi_powercap_root *pr,
++#define to_scmi_powercap_root(z)		\
++	container_of(z, struct scmi_powercap_root, instance_root.zone)
++
+ static const struct scmi_powercap_proto_ops *powercap_ops;
+ 
+ struct scmi_powercap_zone {
+@@ -42,6 +45,7 @@ struct scmi_powercap_root {
+ 	struct scmi_powercap_zone *spzones;
+ 	struct list_head *registered_zones;
+ 	struct list_head scmi_zones;
++	struct scmi_powercap_zone instance_root;
+ };
+ 
+ static void scmi_powercap_root_release(struct kref *kref)
+@@ -430,18 +434,60 @@ static const struct powercap_zone_constraint_ops constraint_ops  = {
+ 	.get_name = scmi_powercap_get_name,
+ };
+ 
++/*
++ * Multi-instance constraints to meet driver requirements due to the fact
++ * that full zone semantics aren't available for the synthetic zone.
++ */
++static int instance_root_release(struct powercap_zone *pz)
++{
++	struct scmi_powercap_root *pr = to_scmi_powercap_root(pz);
++
++	kref_put(&pr->kref, scmi_powercap_root_release);
++	return 0;
++}
++
++static int instance_root_get_power_uw(struct powercap_zone *pz, u64 *v)
++{
++	*v = 0;
++	return 0;
++}
++
++static int instance_root_set_constraint(struct powercap_zone *pz, int cid, u64 v)
++{
++	return -EOPNOTSUPP;
++}
++
++static int instance_root_get_constraint(struct powercap_zone *pz, int cid, u64 *v)
++{
++	return -EOPNOTSUPP;
++}
++
++static const struct powercap_zone_ops instance_root_ops = {
++	.get_max_power_range_uw = scmi_powercap_get_max_power_range_uw,
++	.get_power_uw = instance_root_get_power_uw,
++	.release = instance_root_release,
++};
++
++static const struct powercap_zone_constraint_ops instance_root_const_ops = {
++	.set_power_limit_uw = instance_root_set_constraint,
++	.get_power_limit_uw = instance_root_get_constraint,
++	.set_time_window_us = instance_root_set_constraint,
++	.get_time_window_us = instance_root_get_constraint,
++};
++
+ static void scmi_powercap_unregister_all_zones(struct scmi_powercap_root *pr)
  {
- 	int ret = 0;
- 	struct powercap_zone *z;
-+	unsigned int nr_constraints;
+ 	int i;
  
- 	if (spz->invalid) {
- 		list_del(&spz->node);
- 		return -EINVAL;
+ 	/* Un-register children zones first starting from the leaves */
+-	for (i = pr->num_zones - 1; i >= 0; i--) {
++	for (i = pr->num_zones; i >= 0; i--) {
+ 		if (!list_empty(&pr->registered_zones[i])) {
+ 			struct scmi_powercap_zone *spz;
+ 
+ 			list_for_each_entry(spz, &pr->registered_zones[i], node) {
+ 				if (!spz->registered)
+ 					continue;
++
+ 				spz->registered = false;
+ 				powercap_unregister_zone(scmi_top_pcntrl,
+ 							 &spz->zone);
+@@ -450,13 +496,16 @@ static void scmi_powercap_unregister_all_zones(struct scmi_powercap_root *pr)
  	}
+ }
  
-+	nr_constraints = min_t(unsigned int, spz->info->num_cpli,
-+			       MAX_CONSTRAINTS_PER_ZONE);
+-static inline unsigned int
+-scmi_powercap_get_zone_height(struct scmi_powercap_zone *spz)
++static const char *scmi_powercap_parent_name(struct scmi_powercap_root *pr,
++					     struct scmi_powercap_zone *parent)
+ {
+-	if (spz->info->parent_id == SCMI_POWERCAP_ROOT_ZONE_ID)
+-		return 0;
++	if (!parent)
++		return "ROOT";
+ 
+-	return spz->spzones[spz->info->parent_id].height + 1;
++	if (parent == &pr->instance_root)
++		return "INSTANCE ROOT";
 +
-+	if (spz->info->num_cpli > MAX_CONSTRAINTS_PER_ZONE)
-+		dev_warn(spz->dev, "Powercap domain %s advertises %u CPLs, exposing only %u constraints\n",
-+			 spz->info->name, spz->info->num_cpli, nr_constraints);
-+
- 	z = powercap_register_zone(&spz->zone, scmi_top_pcntrl, spz->info->name,
- 				   parent ? &parent->zone : NULL,
--				   &zone_ops, 1, &constraint_ops);
-+				   &zone_ops, nr_constraints, &constraint_ops);
++	return parent->info->name;
+ }
+ 
+ static inline struct scmi_powercap_zone *
+@@ -493,11 +542,11 @@ static int scmi_powercap_register_zone(struct scmi_powercap_root *pr,
+ 				   &zone_ops, nr_constraints, &constraint_ops);
  	if (!IS_ERR(z)) {
  		kref_get(&pr->kref);
- 		spz->height = scmi_powercap_get_zone_height(spz);
+-		spz->height = scmi_powercap_get_zone_height(spz);
++		spz->height = parent ? parent->height + 1 : 0;
+ 		spz->registered = true;
+ 		list_move(&spz->node, &pr->registered_zones[spz->height]);
+ 		dev_dbg(spz->dev, "Registered node %s - parent %s - height:%d\n",
+-			spz->info->name, parent ? parent->info->name : "ROOT",
++			spz->info->name, scmi_powercap_parent_name(pr, parent),
+ 			spz->height);
+ 	} else {
+ 		list_del(&spz->node);
+@@ -505,7 +554,7 @@ static int scmi_powercap_register_zone(struct scmi_powercap_root *pr,
+ 		dev_err(spz->dev,
+ 			"Error registering node:%s - parent:%s - h:%d - ret:%d\n",
+ 			spz->info->name,
+-			parent ? parent->info->name : "ROOT",
++			scmi_powercap_parent_name(pr, parent),
+ 			spz->height, ret);
+ 	}
+ 
+@@ -564,6 +613,8 @@ static int scmi_zones_register(struct device *dev,
+ 		struct scmi_powercap_zone *parent;
+ 
+ 		parent = scmi_powercap_get_parent_zone(spz);
++		if (!parent)
++			parent = &pr->instance_root;
+ 		if (parent && !parent->registered) {
+ 			zones_stack[sp++] = spz;
+ 			spz = parent;
+@@ -604,8 +655,11 @@ static int scmi_powercap_probe(struct scmi_device *sdev)
+ 	int ret, i;
+ 	struct scmi_powercap_root *pr;
+ 	struct scmi_powercap_zone *spz;
++	struct scmi_powercap_zone *ir;
+ 	struct scmi_protocol_handle *ph;
+ 	struct device *dev = &sdev->dev;
++	char *instance_name;
++	struct powercap_zone *z;
+ 
+ 	if (!sdev->handle)
+ 		return -ENODEV;
+@@ -636,7 +690,7 @@ static int scmi_powercap_probe(struct scmi_device *sdev)
+ 	}
+ 
+ 	/* Allocate for worst possible scenario of maximum tree height. */
+-	pr->registered_zones = kcalloc(pr->num_zones,
++	pr->registered_zones = kcalloc(pr->num_zones + 1,
+ 				       sizeof(*pr->registered_zones),
+ 				       GFP_KERNEL);
+ 	if (!pr->registered_zones) {
+@@ -644,6 +698,9 @@ static int scmi_powercap_probe(struct scmi_device *sdev)
+ 		goto err_put_root;
+ 	}
+ 
++	for (i = 0; i <= pr->num_zones; i++)
++		INIT_LIST_HEAD(&pr->registered_zones[i]);
++
+ 	INIT_LIST_HEAD(&pr->scmi_zones);
+ 
+ 	for (i = 0, spz = pr->spzones; i < pr->num_zones; i++, spz++) {
+@@ -659,7 +716,6 @@ static int scmi_powercap_probe(struct scmi_device *sdev)
+ 		spz->root = pr;
+ 		spz->spzones = pr->spzones;
+ 		INIT_LIST_HEAD(&spz->node);
+-		INIT_LIST_HEAD(&pr->registered_zones[i]);
+ 
+ 		list_add_tail(&spz->node, &pr->scmi_zones);
+ 		/*
+@@ -677,6 +733,32 @@ static int scmi_powercap_probe(struct scmi_device *sdev)
+ 		}
+ 	}
+ 
++	ir = &pr->instance_root;
++	ir->dev = dev;
++	ir->root = pr;
++	ir->spzones = pr->spzones;
++	INIT_LIST_HEAD(&ir->node);
++	instance_name = devm_kasprintf(dev, GFP_KERNEL, "instance_%s", dev_name(dev));
++	if (!instance_name) {
++		ret = -ENOMEM;
++		goto err_put_root;
++	}
++
++	z = powercap_register_zone(&ir->zone, scmi_top_pcntrl,
++				   instance_name, NULL, &instance_root_ops, 0,
++				   &instance_root_const_ops);
++
++	if (IS_ERR(z)) {
++		ret = PTR_ERR(z);
++		dev_err(dev, "Failed to register synthetic instance root: %d\n", ret);
++		goto err_put_root;
++	}
++
++	kref_get(&pr->kref);
++	ir->registered = true;
++	ir->height = 0;
++	list_add_tail(&ir->node, &pr->registered_zones[0]);
++
+ 	/*
+ 	 * Scan array of retrieved SCMI powercap domains and register them
+ 	 * recursively starting from the root domains.
 -- 
 2.34.1
 
