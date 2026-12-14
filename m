@@ -1,87 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797264900;
-	b=DSIEiaQOW5hueWphZVLodwWwK6XbGKSdOmcoClS26W7BK2WzhpLGlkJFUqFyo7wjPuzS
-	 FLhbZJ0VIbKERWLoXhit8JHMKZxGPgnpFprtK8Hw+vjFoQQSdmdlBx6I0pW0aKfwLA3Qt
-	 63rfwNEFG2skOkJ7pB+JKaMRo0cmbOP1AxRbrwYFS5G49EFeJjF3plPOlPcv4qS+kDF/o
-	 0m6ZLaFSnNk7fDR4gH0wB29fri/WXi0LP2CxnhO2skaSvUPcJbP6DS7uRxrVE5lZGVcF9
-	 xxkzzZJJ142PSnNN+52zfyzxGFcnHUZz/++2UF+FhpRawbgXvsKM4paAi56AeuC4FRg==
+	t=1797264916;
+	b=JwUbVOiqOAHDDPBrAXVuNriyXH6+uA8z5/Ou/1+AN3smQTeL9y3DxmzDkvKNslxdzGE7
+	 G5e7VEdU1yZ9gHrSEmTqF3hJ+H53WVG3z+xI/ZLTP8Wlw5LWOwAZdjVDxx7j5nPpbGz0k
+	 2pwuBuzMj7YYSrY5wJfaU4QND3WQ5IuuWIvDQ7QmsFQnbR8Frqb8ALFkHl7cEpXqSNeHQ
+	 X8S9SZWpMPtaM7VRM6oiKyY0ccgRtsNiINvq7YfUQsAFcANUDNgUqL/fBC1uyxQQq8kAN
+	 W5LPeULK7yuKJ3M5ipXd0BsKGnFzgq++qUTaSLvIoryw1rdaC4mPIJ04X43fABBeTwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264900;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=2iePVs7W/UFbek5YzPTPzW18MzlfAS9mI0C1QZEPF1A=;
-	b=B7TnGFcvX16aVdt0IICR2IPG9+u5nqzo2vKvIO6lo9jn4N2cdwThC+QXj8ffQJ2EImBi
-	 48iZbhG5nfnbPOP8jodHsZJ6giBWU4oneEyvt8ps6NPOHttWLODzO7EhPxoVN2Km2WA7p
-	 MjdI5/qXrlDtLuTIN30ctD3bPvpY221YTSLK3UjygaPuI6wagh3tsgSXIq8DRtTMnqzBB
-	 CrTmrfRK5/pNkjv9JGso7FihVC4oDsPe2lfF333FvzG1bJJkz3deqf0S9xphqVep0bqiX
-	 pnQHOnrC2YCoUm5cxozw+zD9BNTM648udV99OmB7uFiJCMTQFh2RtauLosX2aWON1ZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264916;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=9AplJFhwh8yvExqDsbdjFCF3+FHHiTDydjtEcWd0Ds0=;
+	b=LTcBl/81RoFw289HqYqvD7F2uKMZRfQSTUXrC4ojtwOUGX2eHuRYKiNlrNDoOZ8/oBrY
+	 uK5HfvtSXQTF3ODFTslxmO6mbETrSbkZIQEf0qJcXf38EFXpgOKIV1jLgNbYAFsKiyXEZ
+	 ecXQqzrnTvkQ26YJ+iilDeYaJmuFfPVVEbzT3fltTVaD11Apm5KhzmbZPy1swcEli7IMG
+	 tiOF387Y6qDQ1gXsbruSVw8K363PF5ZAFIyBP0lJHzBZLYflexS4cbKVgTaaA7Jd6Jorr
+	 zm7/OgfB43fD5qFwHDZiuKww5LCk9KIqOdmogNGo1X0xPxGdWBj2se4J1QXG27BFe7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=aeHspYaX;
-	arc=none smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gNvybTrA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB8A0606A32E
-	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 16:14:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB8A0606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B86A2606A32C;
+	Mon, 14 Dec 2026 16:15:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=aeHspYaX
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c55b2b09e44so534442966b.0
-        for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 08:14:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797264898; x=1797869698; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=2iePVs7W/UFbek5YzPTPzW18MzlfAS9mI0C1QZEPF1A=;
-        b=aeHspYaXXiYNL3OFG6YjtVgNGwpIQjFH1uSad5Ltejg21QV3EbM2xR7AyE8/JZN5vh
-         22b4YqkbCN3tdkiZmK3ShoUV9on+YM0m2f0TBTx80u9llcb4ERBTTmIlcjKEtYo5mnTU
-         rHiE4sapzDbiJUH7iaTjrf/KbZFy1vF6vNOzDg8ATYLM9aWrWHgi38mCtK/FPpmESlKx
-         Y9E++Y+9U8COwKgpLnq3mkyKh+3BR26Uszoo7z75oxV5Fw7EUIgfvFJ0YDED1hnzokQx
-         oRt2hQr/xXEkyf9JjE96yG30S1SHp4qyvXX4sTsxOAcBzUQ5SQF9K8Zxy1wngc/pwwbb
-         v73A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797264898; x=1797869698;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=2iePVs7W/UFbek5YzPTPzW18MzlfAS9mI0C1QZEPF1A=;
-        b=wRh/5UNnBu6ee4QUQwYujG2gCHyHNP18GqlA6v5IAjSwMXGqYWEJtkgkjxJcSmAMdK
-         ulaeQPNe6NM0CiTzszRk0lGBAAWXCnLxJB6pHmmxiitOonBqaak8qLIaT7s639XlDajx
-         ttOhAy+LwIdL+ixeDuR+J7wOYi+RWRqFoghX3B2prtt04eIXuU5ZaRoUFt3hZ2D3JiHS
-         bOUGUtrOJsznivL6nKlk4oBSxIdChdG7vqcxOVlsKHKepapQLh2gbdq/Np+yJOa48Sdj
-         lOmL357/V22KJd5LvZX4HIDF9AeSFiEZf6Sew0WQ1hs+AVAshUW5ET2axRA7X9j8VSa1
-         t6uQ==
-X-Forwarded-Encrypted: i=1; AL+hErFqhi1coO6Uoa3gnCcxCRevKdu7uheOFN/4U/saoIZm2Ect5kWOViPruwpbduB3J02PnS96CjylTw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8MvD1XKUOPysFzxIJHLEx5aAoo7Oitn+0C6iKutxWKeXojE00N
-	AvSopvLTbvkWfXNbj9rvEA0l1yNf71H5Bb/q9dYY6Jqy1MQzJebD3/6JCMDEd4KMlZs=
-X-Gm-Gg: AZFdTZex6AOc30FTGAyglmFohB4v5YKuMQ8r4AeB3eV8q6cb9ToOO+vCJtBXZo9VD6h
-	F9YkqMBJpnEs8s/ii3f7GicskjmpOqmmMIMrFxigCdRHEwnOfYz2Zu+6CtXiaukOOikq9ZjaGsW
-	AeBGkBBnh6FN3bbj4ivUKYWG233EYjYFH5c0pLxG+S9QnXnAaqOqI3IP52tUkVj5aKTTytVJBC5
-	GETkvUOD1/kyilHGLQovbgPw1aRrGpF9a32V4MCIZP5Mt5nH9Sz+Ba5IuEnnkNfYqrXG/ig/6+h
-	BlUKhdo5dsL4ZNW3wCafWJ2CrpsIbrbuWYOgz3MqHWbDPRM8VZwD7z/n5sQ8IpqR144yqMQVTZh
-	NnGHUkIlxXQa9eAK3zIOZzm8lO00SKJAIMWssDCuxFpe7+UU1l0Gfz+0DrLsWaNTVxqp1dcu14w
-	u2RK/6L3HOu9EoPsoYpUWL+yFDTbeA2qZLYbEZoGhuxv3JPfByHFzCipjf2Qsb6klsyjfNR1ZyG
-	0V6zvxqP/wD8Yef2jkXj/XCvma257C4npBvyIOqGEScSxmC/SbnB6pfCdrUGArZxBo1Q8rfyeyd
-	LU0fazjXjI7o0ro77x6Rc+S/36ij8UDBXPqB41gXANalbjcY3mqxB7MRjqhz/3Fdv+H8OJ5GAaS
-	wyiZhy6gN/N88CzTJSA==
-X-Received: by 2002:a17:907:3d89:b0:c55:5609:405d with SMTP id a640c23a62f3a-c55f3bede6emr418913366b.40.1797264898163;
-        Mon, 14 Dec 2026 08:14:58 -0800 (PST)
-Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56016814absm197006866b.7.2026.12.14.08.14.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 08:14:57 -0800 (PST)
-From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Mon, 14 Dec 2026 16:14:56 +0000
-Subject: [PATCH] thermal: gov_step_wise: avoid cur_state underflow
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gNvybTrA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28BF21F00936;
+	Mon, 14 Dec 2026 16:15:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797264916;
+	bh=9AplJFhwh8yvExqDsbdjFCF3+FHHiTDydjtEcWd0Ds0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=gNvybTrAX01Ju9kPxZMwoA/DV+DrGM+bp2vgSn8xC8O0fJkXetOmI55YLPrwzuU9C
+	 UStqzh/IN8V5/ykE5MZROFJACnADkPDRG9TmM1aOvyrDcz/4FBKI6L4SU+zd8zThFd
+	 uS4YUb2GX8F5vtdnacnJYx0KJks4xLRUdptmhR809Ln2dd71iwyu+7ImxPkG/qrl0X
+	 i+HCjR3rvNDWo1Tw2VHeHOoTAi62r0HZbvMLClCWL+MFXgOrKsIWq4/ktKmzsPSRrD
+	 8xThKcpCo+uYhIeYlA6Ye/ji+ohapsqvAJ2ZaOvjVDu8C8cuf6VFX9/XbVE8UlcTYl
+	 /954Dt45OXnbA==
+Subject:
+ Re: [PATCH net v8 1/6] igb: don't wait for RTNL when runtime suspending
+From: netdev-bot+sashiko@kernel.org
+To: antonio@mandelbit.com
+Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
+ przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ janislacis06@gmail.com, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, sriram.yagnaraman@ericsson.com,
+ kurt@linutronix.de, maciej.fijalkowski@intel.com, hkallweit1@gmail.com,
+ joe@dama.to, rafael@kernel.org, sven.auhagen@voleatech.de,
+ netdev@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, bpf@vger.kernel.org, stable@vger.kernel.org
+Date: Mon, 14 Dec 2026 16:15:14 +0000
+Message-ID: <179726491466.3136.1758559415457845252@kernel.org>
+In-Reply-To: <20261210153450.1913294-2-antonio@mandelbit.com>
+References: <20261210153450.1913294-2-antonio@mandelbit.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -91,86 +69,133 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261214-b4-thermal-step-wise-underflow-v1-1-c2b546bb29bc@linaro.org>
-X-B4-Tracking: v=1; b=H4sIAAAWIGsC/0WNSw7CIBQAr9KwlgQoYJ9XMS74PCxJfwK1Jk3vL
- urC5cxiZicZU8RMLs1OEj5jjvNUgZ8a4noz3ZFGX5kIJjQXDKiVtPSYRjPQXHChW8xI18ljCsO
- 8UYXibDsvHQdGamRJGOLrO7jefpzwsdZP+UtrasPN4xjL5wWKaVBgfWdbDkKjAI8g0Ur0xgcZg
- rBcq5Ycxxtk+j5GwAAAAA==
-X-Change-ID: 20261209-b4-thermal-step-wise-underflow-5e27b8d4c190
-To: "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>
-Cc: Peter Griffin <peter.griffin@linaro.org>, 
- Tudor Ambarus <tudor.ambarus@linaro.org>, Juan Yescas <jyescas@google.com>, 
- kernel-team@android.com, linux-pm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-X-Mailer: b4 0.14.3
 
-When a thermal zone is at or above a trip threshold with a cooling
-device still at state 0 (throttle == true, cur_state == 0), reducing
-the cooling level on THERMAL_TREND_DROPPING jumps the cooling device
-straight to instance->upper (maximum throttling).
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-cur_state is an unsigned long, so evaluating cur_state - 1 in
-get_target_state() when cur_state == 0 underflows to ULONG_MAX, which
-clamp(..., min(instance->lower + 1, instance->upper), instance->upper)
-then clamps to instance->upper instead of the lower bound.
+Low priority / nit picks for your consideration:
 
-An already-initialized thermal instance can reach the
-THERMAL_TREND_DROPPING branch with cur_state == 0 when a trip is entered
-on THERMAL_TREND_STABLE (leaving instance->target inactive) and a later
-update reports THERMAL_TREND_DROPPING while the zone temperature stays
-at or above the trip's hysteresis threshold, or when a trip threshold is
-lowered while the zone is cooling.
+- [Low] igb: igb_rpm_retry_task() can wake an already runtime-suspended
+  device
 
-Only decrement cur_state when it is non-zero before passing it to
-clamp().
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but igc (the
+  driver derived from igb) has the same runtime-suspend/RTNL ABBA…
 
-Fixes: 2e82368359f6 ("thermal: gov_step_wise: Allow cooling level to be reduced earlier")
-Cc: stable@vger.kernel.org
-Signed-off-by: André Draszik <andre.draszik@linaro.org>
----
-Seen on Pixel 6 with a .get_trend() callback that reports
-THERMAL_TREND_STABLE at the trip temperature: with all eight cores
-loaded for 60 s and 250 ms polling, the cooling device of the mid
-cluster spent about 11 s and 14 s of two runs at its highest state
-(400 MHz).
+--
 
-Based on next-20261208.
----
- drivers/thermal/gov_step_wise.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+igb: don't wait for RTNL when runtime suspending
 
-diff --git a/drivers/thermal/gov_step_wise.c b/drivers/thermal/gov_step_wise.c
-index 4fa4377f0d42..8723a2724188 100644
---- a/drivers/thermal/gov_step_wise.c
-+++ b/drivers/thermal/gov_step_wise.c
-@@ -60,10 +60,14 @@ static unsigned long get_target_state(struct thermal_instance *instance,
- 		 * the given thermal instance to pull the temperature further
- 		 * down.
- 		 */
--		if (trend == THERMAL_TREND_DROPPING)
--			return clamp(cur_state - 1,
-+		if (trend == THERMAL_TREND_DROPPING) {
-+			if (cur_state)
-+				cur_state--;
-+
-+			return clamp(cur_state,
- 				     min(instance->lower + 1, instance->upper),
- 				     instance->upper);
-+		}
- 	} else if (trend == THERMAL_TREND_DROPPING) {
- 		/*
- 		 * If 'throttle' is false, no mitigation is necessary and
+When runtime suspending, __igb_shutdown() now uses rtnl_trylock() instead
+of rtnl_lock(). If RTNL is already held, it returns -EBUSY and schedules
+a work item that resumes and releases the device so a new suspend is
+attempted. This avoids a deadlock between an RTNL holder waiting for an
+in-progress suspend and the suspend waiting for RTNL.
 
----
-base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
-change-id: 20261209-b4-thermal-step-wise-underflow-5e27b8d4c190
+> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+> index 131df3e09ba14..2fb9615d3bab3 100644
+> --- a/drivers/net/ethernet/intel/igb/igb_main.c
+> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
 
-Best regards,
+[ ... ]
+
+> @@ -9500,7 +9503,18 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
+>  	u32 wufc = runtime ? E1000_WUFC_LNKC : adapter->wol;
+>  	bool wake;
+>  
+> -	rtnl_lock();
+> +	/* The PM core marks the device as suspending before a runtime
+> +	 * suspend, and an RTNL holder resuming it meanwhile (e.g. ethtool)
+> +	 * waits for the suspend to end: waiting for RTNL here would deadlock.
+> +	 * Only try to take it: -EBUSY keeps the device active, and
+> +	 * igb_rpm_retry_task() schedules a new suspend.
+> +	 */
+> +	if (!runtime) {
+> +		rtnl_lock();
+> +	} else if (!rtnl_trylock()) {
+> +		schedule_work(&adapter->rpm_retry_task);
+> +		return -EBUSY;
+> +	}
+
+[Severity: Low]
+Can igb_rpm_retry_task() end up waking a device that has already been
+runtime suspended again?
+
+When rtnl_trylock() fails, __igb_shutdown() queues rpm_retry_task with
+schedule_work() and returns -EBUSY, and rpm_suspend() puts the device
+back to RPM_ACTIVE. If the RTNL holder is one of the paths that took a
+runtime PM reference (ethtool, igb_open(), igb_close()), its
+pm_runtime_put() runs igb_runtime_idle(). That arms a new suspend
+via pm_schedule_suspend() 5 seconds later. The new suspend runs from
+pm_wq, independently of the system workqueue the retry was queued on.
+
+If the retry work is delayed past that point, the second suspend can
+already be in RPM_SUSPENDING or RPM_SUSPENDED by the time
+igb_rpm_retry_task() runs. pm_runtime_get_sync() then waits for the
+suspend to complete and calls igb_runtime_resume() ->
+__igb_resume(dev, true). That brings the PCI device back to D0,
+reallocates the interrupt scheme and rings and resets the hardware,
+only for pm_runtime_put() to schedule yet another suspend. The resume
+also runs without RTNL, so it reopens the existing RTNL-less
+__igb_resume() window for no reason.
+
+The timing is unlikely, and the end result is only a spurious
+wake/suspend cycle. Still, the retry seems to only need to kick the
+idle check while the device is still active. Would something like
+pm_runtime_barrier() followed by pm_request_idle() work here?
+pm_request_idle() only queues an idle request when the device is
+RPM_ACTIVE, so it would never resume an already suspended device.
+
+[Severity: High]
+This isn't a bug introduced by this patch, but does igc have the same
+runtime suspend vs RTNL deadlock? Nothing in this series touches
+drivers/net/ethernet/intel/igc/.
+
+igc_runtime_suspend() calls __igc_shutdown(pdev, NULL, 1), which takes
+RTNL unconditionally while the PM core has the device marked
+RPM_SUSPENDING:
+
+drivers/net/ethernet/intel/igc/igc_main.c:__igc_shutdown() {
+    ...
+	rtnl_lock();
+	netif_device_detach(netdev);
+    ...
+}
+
+Meanwhile, RTNL holders can resume the device synchronously. One example
+is dev_ethtool()->__dev_ethtool():
+
+	if (dev->dev.parent)
+		pm_runtime_get_sync(dev->dev.parent);
+
+Another is __igc_open() with resuming == false:
+
+	if (!resuming)
+		pm_runtime_get_sync(&pdev->dev);
+
+__igc_close() does the same when suspending is false, and
+ethnl_ops_begin() follows the same pattern for ethtool netlink.
+
+Because the status is RPM_SUSPENDING, rpm_resume() waits for the suspend
+to finish, and igc_runtime_suspend() waits for RTNL. Wouldn't both
+threads hang with RTNL held, as in igb before this patch?
+
+The suspend is scheduled via pm_schedule_suspend() from
+igc_runtime_idle() and from the watchdog when the link is down and
+runtime PM is enabled. Local users can issue the ethtool queries.
+
+igc already has the matching resume-side handling, since __igc_resume()
+only takes RTNL when !rpm. That suggests igc shares this history with igb.
+
+Should igc get the same rtnl_trylock() handling? If not, could the commit
+message say whether igc is affected?
+
+>  	netif_device_detach(netdev);
+>  
+>  	if (netif_running(netdev))
+
+[ ... ]
+
 -- 
-André Draszik <andre.draszik@linaro.org>
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210153450.1913294-1-antonio%40mandelbit.com
