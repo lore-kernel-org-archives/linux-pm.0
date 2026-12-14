@@ -1,77 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260379;
-	b=g84WkLR/tu1VNXs1yFKBmVULYk+F0NNTIdbXKKxBQb8ddskRT+1vxosjSBYBHHZf8rtJ
-	 n1XOQVaVUN8wm+K8FprB/gVKUBMHe3hKwEYxgnaCxMzYOlmRWj4lQW1QzKd9bMhc4NlS9
-	 w9JL73VG4m8XaFzHzyOio/V/iFuc6A4O+X34JvxU2sgH2+HlYfoMKAiHzvBY6mGApSIwZ
-	 n7CdOvcaeV3FgL6NZjZcRQk+EWxQ1ipX51OBX9vG4lIRyvenf5TxQL0N5bDVB/ZX+Y9L8
-	 Q+zopL6bPv2+nTD/kEBLHjyWwxT1vmweiYsf+EHQnk6/L+3xD0wZlNllGTLJ3pkLw9Q==
+	t=1797261122;
+	b=wkJTKneOqnYV8v69iilX0alPe0AC7PbqinE9bx7Ci1KaZpanYbqjdjeChul7hNYt8ssO
+	 CQQlKTmw/AyUqCjls2bYR29bzBItodNY3uOSA9OjC5Hya5Iaiew7iV+4TrZJZNhrwaeQJ
+	 ZCCPWAI49WeHIoTKBiP/bHpaFLWLLjItVtGFTog9ehrlKzOQBlQMtyc1hEtQfdXYV3wNB
+	 A39xUtlIagUc08UwsDGQ/MrR5vbv8rPdQLpeiBR43ysCk2D7aVxzi0qEjA2xVyvVwpii3
+	 2vQeGVcPtmRmpkK69n4YySXvBi2YKgqgqD+/tS/FJ8FoVybNq9a2Zf/ZH27OXoJo50w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260379;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=BYF7MzLo7lE1NkuGw1dV/SyQyOgolfu675LOxndg33s=;
-	b=uDvQWYTFKiEr7B4NR8VJPLnxZCIaBzN8l48if65qhx/x/dzPqwegECyQ1tll2YX9Oa0z
-	 ZZJQEFu+Xp2+dpBsqsbv1sDmK0LuS9I5VkWoQhf39vNw44WPHhiQP0UvFQJOp4ET6cN9Z
-	 pg9Ekye8nngemOz0URWPhalhXM4OQUuWbQN5MHyw/nuJGgQc8klR2feyBPTlVkb7rk+jc
-	 DCwr+IlXdP8yIoEtdmA1CcNWYVaNgV0eHAW/yG1xYyaU9Wolb8hHR9xrxlyuW2GBMWebN
-	 w0CMmCqdSCJkCR/o+Jl3jLjGo8GMlHXgGzCTyRqel2J4vNg4tBtyGxCaAnWAvAPI99w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261122;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=2wYVkuq/h9jR16IQW5gFygbiolSqvmHd5w2AKMW+vzk=;
+	b=V9UxX/Ypy9P8tqofj7flJM6R/Hu7RJM4oRWvS/6qtlgA7Xdo1eh+Oux4CA2lXK/WSQx9
+	 mU37GD4cKNv8DQrtLDJT8xse03nfoTN7uBBcCb8PPywjIwdN28DKOJzw9IKBXlCUG2Ny2
+	 gVNEaOjf7oVAyxUuTzvARQmueenOjeW3S4luY5k3JGx/Wdc1zJAZxsKcTEZJovyWfALr/
+	 wT3nwZECY9KlShcxpcnqia/YHBrmo6ueax93CGFzKwqKxAZK9A6l+6fuVYiTAkJbj+Md0
+	 +X5fXJw+5SdMTH8qmvYZGBHpbCEnwEvT/S0+FtIItL8e1VmhO7n53tGE6/7DJ1IbHzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.221.176
-Received: from mail-vk1-f176.google.com (mail-vk1-f176.google.com [209.85.221.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jfycPcZz;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A3nxmkiL;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B83F3606A31D
-	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 14:59:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B83F3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-vk1-f176.google.com with SMTP id 71dfb90a1353d-5f01ca4b3d9so1153949e0c.0
-        for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 06:59:38 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FDF1606A327
+	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 15:12:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FDF1606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jfycPcZz;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A3nxmkiL
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEDk1Lm1919362
+	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 15:12:00 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	2wYVkuq/h9jR16IQW5gFygbiolSqvmHd5w2AKMW+vzk=; b=jfycPcZzma6PZvNL
+	HYcnq1CVKbLEXYi5AcKlsavOh2apIuCqwqtFdTd/eByVnL/2wxfA6H1qaVy93Pyk
+	3QreTHZd9Lm9XRPyTencpGSAboP/QM+fvce6KFfAWEPzjDmdOyfJ+s0UpKjzjfAQ
+	0JIeKfnqQH06v2lB6nO1eD6JS6fCk0Kfi3tCPMp3Grs2lcur3NHCTSQcQPJdanYk
+	ZdXust+vTA5pHr+D5J5UiVXy5h9OAJtfahyZdX5WMC/crJPNW2fAA1uEfYpua6Yq
+	NRZc6ZEWC83eXcUWtd+eBNNSId+zJSkdwDGrTh12xGXCTYmlZ4GUibfyHn3EBsMt
+	mlqRRQ==
+Received: from mail-vk1-f197.google.com (mail-vk1-f197.google.com [209.85.221.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jje98952u-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 15:12:00 +0000 (GMT)
+Received: by mail-vk1-f197.google.com with SMTP id 71dfb90a1353d-5f01662579cso177234e0c.1
+        for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 07:12:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797261119; x=1797865919; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2wYVkuq/h9jR16IQW5gFygbiolSqvmHd5w2AKMW+vzk=;
+        b=A3nxmkiL6afWdTM7qn4P1rTAXxPY3xLykpyxydVPJB1ofFLrwDGWHe5r6pKhUhDDBP
+         bRAY9q3A/XFcmKtDXKZr3e/IZUkulIPDRNUkS5ALht/7OhmMsnFwIFuLshs9ArNVDclx
+         7IJG0nTTmRlIFUcrEBg/cRJ2dNSklJ4LoGbSp1wbO1ngh1BqinxaflrB79iyPoQaa+dM
+         DGAVHcV6ynkMj+0KKYq5I/4OVwkIDHkACXKrVKuje4kv0FTROwqJaiYLC04IgFCzhH3n
+         d7WhCYb68Y7MbmGs2ZhDtwr9f0IyB+yUoRadUK0DFwl5t6qNVer+ZvhS67zUrg5Yugqq
+         pZug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797260378; x=1797865178;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=BYF7MzLo7lE1NkuGw1dV/SyQyOgolfu675LOxndg33s=;
-        b=aLcrrb5x/T/GaENcH/vZTRRj/PZOsSG57gb7NTkDZ89EZBnx3WPuJbd8x/Gyioc8pK
-         xydSHKR2FfJUqYqzp2lmAmvptv5V7BzhZPpc/LdDMOWWT0R+ULoDJMUQDLvMBMr9yZgD
-         0XKw67USmTpIedOqKE8yzRBgB4sGoWVFtELmaZXi0cJbu29CUhtCmMTiewuJ/a3A8su0
-         T53TYbS2dbY3gSgP33opohKQCXzxzbJS2Mq1rtCyVjTfbJ2kcWx6jn8IsW7cHlVXnkOg
-         mLScQbap7Pi+CZXkewHiZTGuVs3uBksDSxSoR0k920F4WzJ9wsWCDkhLCyl1PmIsVT09
-         zNkQ==
-X-Forwarded-Encrypted: i=1; AL+hErF6bHYYSrlIWCkxFGsUVcvbp1zTHBq+K1MeCKDQChwscl/iLc/rpDoqHlbyjZpBN5ulambfpl4y5g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE7Rwh6/RFRQ1A0TotkFj9FbVd/Qu9FDsOOLy3mOepQcCOn4l7H
-	gSz1rHXQnDeir+gum+Y//203WBLY8Xcy3/TQeR6z1w3qSXC4DkRzwr3xWsFEjC11
-X-Gm-Gg: AZFdTZfqX4OzNCv7ZmIDLOj4Rq80pJw6d2kkHqXfUzUsV6hcxuttyaoq8/fqDuzPUe/
-	LdQuliVsdcJa7i9ys6BWCImKcm5C2I6gUiFzn8z3lM5NE7bAtsm92F1PkuaGeS4g8p/vEqEM48a
-	4kFBfSGe/KU04HnXpDNMuAXstIf6FSBv6bjo4OWLitGM1ww/ZO/WnCAku+Q2kRqYp7XJC0tr0xf
-	XAvks7UBf+C/KpqN1/J/0QphVJLQK64+isrEbDRT+IiSHPQQWzjI8sn5CWtKL3S6gE1wpP/zXOV
-	3sGS0hUznKS5LSnjV+6stCOhFsOK7UtFo9UQQY4+9ZbGGxbxEmu9PzSzg0t4ywASkfzFzjfJj6C
-	R7WOqNJqCt/nuXGj9WNYa1UGKpUGbR0i4PB7LaeGKv8bxDNueA0c1OMjmqtVQ5nX80uVzMJkrU3
-	ztJEcn6WYGx4Dhv4lgvVl4VVpqsN/Di30cHwmmb7L1fjrLoczCJ4zrJ24eAb7L049TZBO8H59fB
-	q3+1hmiGWgJfVw8YTyVPb/u3aVLHZLC0au/IMy67YrJAtwj0kud+zbJsDVTbHkT/g4RVm6NC2R9
-	dFb4PERo9x8eJDIVk5BOSVZIZN+lRktwHY2Wqby9R2LQX+bI/0z9vWIs4Db0NCyHJC4idxz/Eh2
-	2Cso2Ub3LzabT
-X-Received: by 2002:a05:6123:2c5:b0:5f0:4195:1677 with SMTP id 71dfb90a1353d-5f180228e7emr3019579e0c.16.1797260377601;
-        Mon, 14 Dec 2026 06:59:37 -0800 (PST)
-Received: from mail-vs1-f41.google.com (mail-vs1-f41.google.com. [209.85.217.41])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f17df55010sm1978327e0c.12.2026.12.14.06.59.35
-        for <linux-pm@vger.kernel.org>
+        d=1e100.net; s=20260707; t=1797261119; x=1797865919;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2wYVkuq/h9jR16IQW5gFygbiolSqvmHd5w2AKMW+vzk=;
+        b=SHRfd0psEL6hgwh0fk04M5Dusb4mEQooZ2RYXvFGCA2rcPA5O0ZJtnG53amwgM77xJ
+         yVPDw/SnSvUxUpxo+54zGrRdOQpgMe52yYEVaw5b7yy9e+9CJYamS8WQ5PE9EEwp8aQj
+         ahqowuHu1aif31y94qOcRybpxqS6idqH7nWQoiLBq1Z+KUra2sbf35eMgZUYafxPx3cW
+         sMHqnud3JhP4UhI5FHytfn1sv/buZHoDUZOaMgaWubbrgn/C93Xt0x25S0OyN+3R9LaD
+         4RjaV2KVItnm5F+kAlkWJPGbLypuOCVHhgUK1Js4+aN5Ji5ENefWg89GmJnCV+RTQRRu
+         e6FA==
+X-Forwarded-Encrypted: i=1; AL+hErH3IDZ23Zk3qJ10A6Vf1t4a7SVOB1mq5zWBCV9ch1ASdDE8iNlLvxoknv44HcYr59C09nHwN/HnHw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGloIYeqUvcUUk0KokgpEU3g9pp6v9oPXKCe4ahXDy78o1e80mw
+	Vz74lohTwUevpFr8+kjYJNHUU49z58yqSYUlB8W75jk2UihrFu2UEfmYqlnDDxRD20JlY6Ui8Bx
+	Ln0cqTcDCGESSov6e+nCvJOqmjbkT4FBi368VT8khSnMYDekqWmXcARNEfaffXw==
+X-Gm-Gg: AZFdTZdOvOashrb5ZjAuairclUj29Ltj1KDEm1bCb9DNzNayXwkbue5KuZcGQmc1JAV
+	6uQtQCzJCCirGk0EPM8VIFrjmpohNCFikUSgYf4ldeG2r66NguCafXzHHdzCHKM4B7HWpP1/hCH
+	4Z5iPnuNi2wHvqqXqbUi9qpDbFJKJ/M/+7Ji5uOyHshr292+N4PtZ6H0/k9l9YoskrBExzi7teq
+	6N10CeggaGbR2zxjUeCzlYpuJZrUbXZjuPjRlmMpGquNpRcLcRbwnFsYIGW65RVSeNLXfSAOcE+
+	FjN7RCZ5+oC3G+Hhz4MwhmlluXxuwn2/dobWg46ZyWisxsL4ct9swjru0RXiyFKHYaq5fR0sQpG
+	XR4YKC+nUvikDWVgPiwsYTsquvLDNTHJ6joWlVwQEtxxJj7bMgACmWfBQIHDgQsQTSfdCm/w=
+X-Received: by 2002:a05:6122:28:b0:5ea:b7b5:454 with SMTP id 71dfb90a1353d-5f06bfb35bfmr5146668e0c.1.1797261119437;
+        Mon, 14 Dec 2026 07:11:59 -0800 (PST)
+X-Received: by 2002:a05:6122:28:b0:5ea:b7b5:454 with SMTP id 71dfb90a1353d-5f06bfb35bfmr5146610e0c.1.1797261118851;
+        Mon, 14 Dec 2026 07:11:58 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5601788eacsm191210466b.27.2026.12.14.07.11.56
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 06:59:36 -0800 (PST)
-Received: by mail-vs1-f41.google.com with SMTP id ada2fe7eead31-7cc91ddf447so925860137.2
-        for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 06:59:35 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFJcIrCsKiqvgtxb3KqUL4k47vVNLovewzE1+45Ae/Cf4CNavMFLZ4iyNPPp4XyH2YWE328jVRuqQ==@vger.kernel.org
-X-Received: by 2002:a05:6102:161f:b0:7db:13da:e31c with SMTP id
- ada2fe7eead31-7db8e184f4emr2582471137.35.1797260375599; Mon, 14 Dec 2026
- 06:59:35 -0800 (PST)
+        Mon, 14 Dec 2026 07:11:58 -0800 (PST)
+Message-ID: <45dc50c6-cde9-4b66-ac9d-a0c73100426a@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 16:11:54 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -81,87 +115,74 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260508123910.114273-1-ulf.hansson@linaro.org>
-In-Reply-To: <20260508123910.114273-1-ulf.hansson@linaro.org>
-From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Mon, 14 Dec 2026 15:59:23 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdU4mrUrsw2MhtpRspgroUD0+5QmYAwPBivWyz0pVXEN6Q@mail.gmail.com>
-X-Gm-Features: Aa3M54qcHqbyMgKnC6PlCIu3GY1K6Es7q_VM3RKNx88Jyh-jpf4nzcK0BdZs5Fo
-Message-ID: <CAMuHMdU4mrUrsw2MhtpRspgroUD0+5QmYAwPBivWyz0pVXEN6Q@mail.gmail.com>
-Subject: Re: [PATCH v3 00/13] driver core / pmdomain: Add support for fined
- grained sync_state
-To: Ulf Hansson <ulf.hansson@linaro.org>
-Cc: Danilo Krummrich <dakr@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
-	"Rafael J . Wysocki" <rafael@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	driver-core@lists.linux.dev, linux-pm@vger.kernel.org, 
-	Sudeep Holla <sudeep.holla@kernel.org>, Cristian Marussi <cristian.marussi@arm.com>, 
-	Kevin Hilman <khilman@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Marek Szyprowski <m.szyprowski@samsung.com>, Bjorn Andersson <andersson@kernel.org>, 
-	Abel Vesa <abel.vesa@oss.qualcomm.com>, Peng Fan <peng.fan@oss.nxp.com>, 
-	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
-	Maulik Shah <maulik.shah@oss.qualcomm.com>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Thierry Reding <thierry.reding@gmail.com>, Jonathan Hunter <jonathanh@nvidia.com>, 
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 3/7] usb: typec: ucsi: glink: Handle a restart of the
+ remote before the work runs
+To: Vladyslav Tymoshchuk <tvlad744@gmail.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Sebastian Reichel <sre@kernel.org>,
+        Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>,
+        Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>,
+        Joonhoe Kim <26rote@gmail.com>, Zhendong Liu <yzddmr6@gmail.com>,
+        Jameson Thies <jthies@google.com>,
+        Ivan Ezequiel Rodriguez <ivanrwcm25@gmail.com>,
+        linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
+        linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261211161608.1773-1-tvlad744@gmail.com>
+ <20261211161608.1773-4-tvlad744@gmail.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261211161608.1773-4-tvlad744@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=b9gncdGx c=1 sm=1 tr=0 ts=6b200740 cx=c_pps
+ a=JIY1xp/sjQ9K5JH4t62bdg==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=8g8cvIIJr64e1QiM:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=_PGWNOzAHssHZ3qkpO4A:9 a=QEXdDO2ut3YA:10
+ a=tNoRWFLymzeba-QzToBc:22
+X-Proofpoint-GUID: jKBBj4njFk-8KEOXblNtjSLpzbdVgyXQ
+X-Proofpoint-ORIG-GUID: jKBBj4njFk-8KEOXblNtjSLpzbdVgyXQ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA2MCBTYWx0ZWRfX0i7IKWB0k4cO
+ UznSsZoHWcRmY9y7dUIuYJ4TQhTjrNt01vNrRTB2syOb3N+8JdHhoMSFeJwvnIRI1L2T/J4e88d
+ G6+CNJ3ZIYtHSKn4mMVimPzj01Y9ZhzjW52mb9JtA8nykWE3YEyav9FxJGJ7xcuhh9AG/+FugKh
+ 8X/HCanmQol/xha5rD2cPTu2OdQj+qU/M60LqL+F9NozccWl6QmaiDsBEx5soJPU/C83AEXbzK5
+ MpoOdhDBKNgn2bvv4RK8DqbwX+m3DRMxtBekhOTNcCwAsouN+DFiIKW3KErltnsCkLfnbT7Wgon
+ tgXbmcLAzroBzq0WM2pUBGALtAr20qOcbHcOazwzvZn+qQWdubNXWHlVHz4LFbco53SLyLkio0J
+ P9IrE2FQUTQfAPZzg1fOtEsVKKm/nrhm1XpHvhnryn7ac/j0M8ONi+kbd/LBxrW7J+uIwC56fWt
+ oJ1eksYjuP5JQZJi2AA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA2MCBTYWx0ZWRfX+3z8AIf7mxrZ
+ yG6P6fjd6k/qKLVCSQewgRavo5HO0qUIFwnPku0JMwqlY0Bkk165INOPC7YPzA4sEbSyqTGc6YY
+ /7K6/K/b6aXSwdi//1UosoKqrmXlROg=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 adultscore=0 bulkscore=0 spamscore=0 clxscore=1015
+ lowpriorityscore=0 malwarescore=0 priorityscore=1501 impostorscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612140060
 
-Hi Ulf,
+On 12/11/26 5:16 PM, Vladyslav Tymoshchuk wrote:
+> When the remote service goes down and comes back up before
+> register_work runs, the work sees the service running and UCSI already
+> registered, and does nothing, leaving the restarted firmware
+> uninitialized.
+> 
+> Record that the service went down so register_work unregisters and
+> registers UCSI anew. Re-read the service state and clear pd_restarted
+> after ucsi_unregister(), and only mark UCSI registered if
+> ucsi_register() succeeds.
+> 
+> Fixes: 11bb2ffb6793 ("usb: typec: ucsi: Move unregister out of atomic section")
+> Signed-off-by: Vladyslav Tymoshchuk <tvlad744@gmail.com>
+> ---
 
-On Fri, 8 May 2026 at 14:39, Ulf Hansson <ulf.hansson@linaro.org> wrote:
-> Changes in v3:
->         - Dropped tested-by tags from Geert, due to changes in patch2.
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-FTR, I had this series in my local tree for the last half year, so
-Tested-by: Geert Uytterhoeven <geert+renesas@glider.be>
-
-Unforunuately I have to drop it, as it conflicts with
-"[PATCH 1/2] driver core: Fix race between sync_list flush and driver cleanup"
-https://lore.kernel.org/20261209132530.168320-2-ulf.hansson@oss.qualcomm.com
-
->         - Addressed the comments from Danilo and Geert, more information in the
->         changelog for each patch.
->
-> Assuming this is accepted, the best merge strategy would be for Danilo to pick
-> up the driver core patches (1 to 4) and host a branch that I can pull into my
-> pmdomain tree so I can take the rest of the series. Danilo, please let me know
-> what you prefer.
->
-> Since the introduction [1] of the common sync_state support for pmdomains
-> (genpd), we have encountered a lot of various interesting problems. In most
-> cases the new behaviour of genpd triggered some weird platform specific bugs.
->
-> That said, in LPC in Tokyo me and Saravana hosted a session to walk through the
-> remaining limitations that we have found for genpd's sync state support. In
-> particular, we discussed the problems we have for the so-called onecell power
-> domain providers, where a single provider typically provides multiple
-> independent power domains, all with their own set of consumers.
->
-> Note that, onecell power domain providers are very common. It's being used by
-> many SoCs/platforms/technologies. To name a few:
-> SCMI, Qualcomm, NXP, Mediatek, Renesas, TI, etc.
->
-> Anyway, in these cases, the generic sync_state mechanism with fw_devlink isn't
-> fine grained enough, as we end up waiting for all consumers for all power
-> domains before the ->sync_callback gets called for the supplier/provider. In
-> other words, we may end up keeping unused power domains powered-on, for no good
-> reasons.
->
-> The series intends to fix this problem. Please have a look at the commit
-> messages for more details and help review/test!
->
-> Kind regards
-> Ulf Hansson
->
-> [1]
-> https://lore.kernel.org/all/20250701114733.636510-1-ulf.hansson@linaro.org/
-
-Gr{oetje,eeting}s,
-
-                        Geert
-
--- 
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                -- Linus Torvalds
+Konrad
