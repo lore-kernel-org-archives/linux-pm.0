@@ -1,111 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242341;
-	b=zKiq3XeMN7XiX8wOn4RG4FztQLbumquPrcNBqIPd4qaUoYHqY/XqvS83gx94oDSQzVly
-	 XpiW1l5jikD/Cdw1yKDvQRP/v7bmxDkIEPpoGQodMIH2kAZmjdMlOanbHgoEuKHjS5O2N
-	 DyB339KDpIFzyljEhySsCddXgo039T3seUlKttMyC3RJqqCUgiZPFNQjrHXFpOS+YjP0k
-	 0MAouq5fRPX4Yj9Ttko+59DdqqLobPafWOJ/fKp2oWTkv1oecj/YvrM/hubnEjvXnhxTe
-	 NWo/fdpX71BEGfRS++KPPaFYhNldOBLu9rdRYqTzxhisBG/lhD2/BXlfAn/xyCZTHZw==
+	t=1797242351;
+	b=uHD4Lib95JvVPemH4u5RGNUOZHGKYF78MLPLW5A4GpDEXCoiDO1mxyhXoZh1LhHoWNTH
+	 KvGHtgDm6XaRY1t6YQKXf3MbLlKqVxo69mIbiip0Jw3D154iNbUwvHfdT1A0IbJFi5VpC
+	 /u1KL2OrWLCmg3HTQr1PC4hqOkenRSXkocKxePlyvczp9YlG02IKbMO5vjC5lFBlWu25P
+	 UFvuEuX6S+ldxqn9yJO9sZ/WrDcdZqjjf8d841cO8OorGdwVTFVl5p2JW9m7LAut5q/zw
+	 Nk9qKB/qhrKUT5r+RjQx3aisIDAJ3eOI8e6Mst7t5REitn4vflg7RUA5tXTJodmM24w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242341;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=xRm1apselSj+mbCULi9a3L/ZU5BSqwY/bMEK+ooTnf4=;
-	b=EIiqmwuqUkyos+FhC0wlprEMeFa+rA8BUsEJsqXcvphG5MBnSKnZdT7/RH02JhkOF1Ck
-	 U2MHQdwRq8OjOjvsTK65mjgb16R2lSrqCwGsMC13Xi0jhhVUOGf2cxp3gP5iauTSLIA1o
-	 TI/Q9pd6dhTuTEluFbnjDp/3Vv6I9Aod3/cNwXWDZPDMmCT27diUx1rB9X4jDrXTi5V/I
-	 ZWXRH2s6W8Dbf1EfqGSBSCZmAVYOwE+yYxR4AcHPGQhCTwsnDthTgukPwfm+YeDiRaGW6
-	 Aav2unNfUEZwhuXX+EAN7AG3zfn3Nu3RR43Tx+IHwi8lon4dacSpPbrHCypCKgr8laQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242351;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=HcuzSiGIZIzMz1kxvEhP4qgQwRGNg4/CGjcxLJOtbL8=;
+	b=3G4TpggdiGODa1MHaZErDcYlzBowarKQSNLTLJuIyrRiLMrTyDmTiS++TTgDhP6yU5/I
+	 /KZuSqT9ujntX9juNqgyOwJWReuscCgs0Z079plj1DbAjGs81Nox8yMOZJd88UwWS683A
+	 DL/pBWQtXt0fM+cZb1wcuLGcDFCcVxQMlnQvAEav81svM9ODETX28bbZNYkHKFODRAkjU
+	 gAKeQFHxqocLN1C5bQc/wD/Q2tAU77fHOpK8d4YvmKCvlx8AljbJvtON8SkyzJEyRVFBc
+	 PV64tiu+E6iB0WQxFI7P7c/5o7GlgSd0kBSc3OWhuPVjI9cOAG2MmPvSHP1XNYIBUaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LBALFhhn;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BIwckOns;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=v-m.hu;
+	spf=pass smtp.mailfrom=v-m.hu;
+	dkim=pass header.d=v-m.hu header.i=@v-m.hu header.a=rsa-sha256 header.s=google header.b=URwrpiNn;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1D17606A327
-	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 09:59:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1D17606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6067C60A2612
+	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 09:59:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6067C60A2612
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=v-m.hu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=v-m.hu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LBALFhhn;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BIwckOns
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE8vbv62988359
-	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 09:59:00 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	xRm1apselSj+mbCULi9a3L/ZU5BSqwY/bMEK+ooTnf4=; b=LBALFhhn2e3DjVkL
-	2rov/8rtC2J4Zecm40crAsNKY7Uut+8QixggKOpddua1l1SjbwzunuZ8jXq099KG
-	g8awKTvBaI68dE9yP2DuQMd3woaHvlyGOfMQgoo67gJjUVpGEpmACmoJ7+uO5GDf
-	vFHjj82hYYc9Yk86uU+HkWkrYP63DrBWbvxAeFIma2DtmRMQhgc5iLv3XzhkTIOg
-	gZyv87hE8u6jW0cMuhb0tg2kkNmBcyzYODQWVUlXyTV1tmrwG1J466tbPcqP2vhs
-	gjVluehICA+Zu1CpyS3m64leaYauyTODsZYXFPvw/z/WMrUcB+Ylt91I3HJjRRuJ
-	Q2wABg==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjdd987yv-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 09:59:00 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-5360b8cf8f5so8554471cf.3
-        for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 01:59:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=v-m.hu header.i=@v-m.hu header.a=rsa-sha256 header.s=google header.b=URwrpiNn
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a357b1c649so1739693f8f.3
+        for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 01:59:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797242339; x=1797847139; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=v-m.hu; s=google; t=1797242350; x=1797847150; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xRm1apselSj+mbCULi9a3L/ZU5BSqwY/bMEK+ooTnf4=;
-        b=BIwckOnswpr4asgAEyf/RbZ2v+aryZkbVIptkn83lbAB33ccHZsrQyCfTghYY+CVAO
-         4wdTd8x/EnHcGb9XMfl5qT1NM1oFhOvHl0TGGSUOLdf2JmueRmPulzaMyuicZtEDJ2EF
-         5Yrzr2+Tp7MHWuAvZkd3DI0tx5jPjF7qhr52Zn2znb0/BTDVRC0jGqqLlCTfKtMJYoEE
-         qwDeplEVG45wGiddkotEPKmnE8ffsAiOImRLTzMFJbUnjJB3JLC0MKgV63VGhOqq8iZc
-         GEoK4RQA1QZ30g88jjPfnrh/e+Li+wkrTBqZe06QAiNETA+LzSlUiuyG69IwQKr1fCWd
-         Vl0w==
+        bh=HcuzSiGIZIzMz1kxvEhP4qgQwRGNg4/CGjcxLJOtbL8=;
+        b=URwrpiNnXPnJalLY6+GNQIzeQAIYCt5rrsy/E1sq5/2iB9EleUqg8sNFzebrhhGXMa
+         cA3eU4yEm9A9jyHoOlq20grC7BSVAdh+RsvmqmvFkSP2iAThfKVQIZCyxVV1V6AA7JNg
+         GvNB54H4xdDoytUEYVNQ31sKifxAnzfcRJZ29CNUoIgo70oPbXzGNggj+WLLleWzms0b
+         bfT0CbAF8MM0SWC/4+NF9jN1RXDC5qEmn4tNKznpNNBUK6RAr7/e2aRIxQAIC3wExOeW
+         JYiFyxkBfpAgUPWZ8GGI76KWlEWR57OJ/njJJeGQV7wUyFWscHUISJVGowEI0n43jaX4
+         O2BQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797242339; x=1797847139;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xRm1apselSj+mbCULi9a3L/ZU5BSqwY/bMEK+ooTnf4=;
-        b=jNlT+UzhcKlPWl2O12Y0nZFHZDzvh77qKZRwUZ12i6L8UWQlqXL4vmMF3matpGBrO5
-         w3t4cei+UZh1X+RvDAu1G7lB5FDpRaRkVEoCKXvO43QxALj+pTs/yaN+9beYDEKKfbRx
-         MH0zBpSz/VaJ76WrF/mvzsWYZ01Cn/jFRYb61RRveoDQFdW98O6jHTgzOLOA7Ifn0NnU
-         qRvBXzqPmVlyohB9TRVWRQAOm404Tu6xHEMUNSA3WCcyVah0vzZnSebxkWJxm+AL3NW5
-         u/bU8CVzdFl4PYW1k6zr+KPQoOMtNfalQsObu3myjGlHI3V5qEGbo7S7LaRpK9hQs1MP
-         Kc4Q==
-X-Forwarded-Encrypted: i=1; AL+hErF8fiqhR+TabVLr9zgA08L1v7oTOvKvoLe23NK3BqOkyYitjJbK79DM6MvinbqwFf7wThMgNNlOuw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9yIhcVSIj6XDTs9mFrK42GbNEsXATClT3VIGc4t8JHiCrcl7IW
-	pNFQ4hfQ/asj4hWAFcov0V4/rxoAkvuvhoNxbiFe5OZwmEGyH+EnuUvFAPk4/KO1F/whVswrW7I
-	nN7zfI9ky2LcuE0FaKfPGWp5Gtr/ok0W6mH6m2qfFVEMfoQiAdI7NH1wzrofLIQ==
-X-Gm-Gg: AZFdTZe/eemL41gqgvlmAP+bi8RHXeQQPdIfWH/fPnvvey0n4k1w5pLyuryGZwSNDmj
-	/9eUyKPze4PNPp9qjEkUrVJm6FEQ8XHRB7eOUKCnr4+fvbjHZYut0ReB/TLLUm0WdorqOJmpYwp
-	uSPSIKzxhgWoKbM8sK0LyXT7dXCwbJzZmE1099h98RJArPuO7lh7H1fUL+peWHJYiz8yT7X6x30
-	v3n6yrhtPaqUcc6Z4VaWWe+CZ7oYG/dWldvSQ7rSSYuYCIVw5z4y7BPQYDQXND4JS0xDUWjVgiS
-	Cp9IqpEhR6kYJtmGkzq3s9nGIdZf7VBN4Js3rlOSpe6tTx4Kdjlu4BbgC+dDjyOIgPXjZKu99LZ
-	+kIJA7cVjKnWDhNoIEJ1vo27A3sHzfodU/cGreCoaGPvdlUvVJTsbxqzvdSa62vyFo/rPszk=
-X-Received: by 2002:a05:622a:aa8c:10b0:55d:37a8:9d96 with SMTP id d75a77b69052e-55ea6aa3ce4mr125524481cf.2.1797242339144;
-        Mon, 14 Dec 2026 01:58:59 -0800 (PST)
-X-Received: by 2002:a05:622a:aa8c:10b0:55d:37a8:9d96 with SMTP id d75a77b69052e-55ea6aa3ce4mr125524231cf.2.1797242338572;
-        Mon, 14 Dec 2026 01:58:58 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c560178b06fsm158505666b.16.2026.12.14.01.58.57
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 01:58:57 -0800 (PST)
-Message-ID: <0b56497b-64d6-44bb-a739-9939ee75f8e7@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 10:58:56 +0100
+        d=1e100.net; s=20260707; t=1797242350; x=1797847150;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HcuzSiGIZIzMz1kxvEhP4qgQwRGNg4/CGjcxLJOtbL8=;
+        b=vawFjH/GEv0NadiCD91x3o3z6/NZz9jYUnaGFuLJx+v9DIoKBRcpP0jtDWzJn2++3K
+         GCT7mflgasWFUwATLFoVoBawB3ny4NEu60W22U2xI3x9t8mNygigWhWeg5N7Z+cpWiVQ
+         Goi1pL+DwXJCApilvOsO6lylukKpPyTi7pmJhHN4r1fLBL6jygig5UkvzRrYClIU/pWu
+         x8bd4XB/4Xol1nnjPCQK7zfKq68POei3YfQM2jVzaPUXKVbImgBUngR02+gAZgKtbgei
+         OpjnORN7qey6AIZhV6ePAE3GkDxEQBrZ/HEH4B2bRxRAMMqHPyvNO8Bg9ppituAfBJDz
+         VffQ==
+X-Forwarded-Encrypted: i=1; AL+hErFEitYxd9FTe8YZOru1M6ttWLksYih0mmmH4B+4wn/JSyMEEbgn9pVAHAg2Qsm9qBggtI6NX3RtOQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEaje7uHGKHdaZZhmj3Jl+mokeBiDa0XGzerum1FHlrQeMbi6Ba
+	WcdRKK77tWv91qZJ+1eTDorFYmufINmOvBlj13/lj+eb7gvRD5ftwPLGr96OGrux9RTyyyPnngq
+	LxLijvAZysQ==
+X-Gm-Gg: AZFdTZe1rI2CGGx6yk0hInMbYT+KMtc/bqceJ8GeEheGsnG4ibXa5adCWQZ956lRmm6
+	/cqV50Ytu3ZBm9AFQ5LD7EIPHlyC9pAgvgO6Msvt0s+idGQLsYFI/HKYe/i9DU09ExX9/tDAuIi
+	4BHfTxpe/tWEk0Aboz4Wny1/QAvR2yQ9EEww6SqxnvolXKc+bstCg/ZiutCcW3UcidF6sx7ZNLI
+	/ybILzUBFW26dLHtDflV5yaswuEEOarYTxDEiGT0aFekXZs9MMCfTq+xP6C2FQBO0WMqt9plfqG
+	Z7AnE03FUA+DnjW8OlJJAPt9D4+B7GLaSDjc9rUYlemusrp9b5mYR4+8lpZPmq9BXQ4DCiKAUkU
+	zjSUhodXDNVgVGozeJpm3w7yvTz14XQlIrdZwD0MTgcMl0NWbxhuwHBbm2y3FJLLYL5R3npImKA
+	SR5tOOW5njL3TCNX3QpQGIoA9JOYRxMuI392q8c5ZACfeTSnn7WHqxV8VMx2FNSHeS4ccLZ/u6I
+	JjRy5/aNsLZRxmQkgk+keYG7As7JDIPMdvGsFAKizVpHWspJiGHWJMqbpe54zgBA48EGZl3LFhp
+	wy0ufySWce6EXDER4rWnimz6UvaUCfHKp0EsUuZ/R5+3Sl98rro/I8S3Ji8Il+x9b9ndxyJnziP
+	+s7XZQWQsZ0Mww7KIi1l9XPZDwPk=
+X-Received: by 2002:adf:e00e:0:10b0:4a6:bc53:246c with SMTP id ffacd0b85a97d-4e4e837f047mr7997621f8f.42.1797242349649;
+        Mon, 14 Dec 2026 01:59:09 -0800 (PST)
+Received: from localhost.localdomain (adslc3e4e722.fixip.t-online.hu. [195.228.231.34])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c209425sm8999327f8f.10.2026.12.14.01.59.08
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 14 Dec 2026 01:59:09 -0800 (PST)
+From: =?UTF-8?q?Imre=20V=C3=A1radi?= <varadi@v-m.hu>
+To: Yixun Lan <dlan@kernel.org>
+Cc: Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+	Shuwei Wu <shuwei.wu@mailbox.org>,
+	Andre Heider <a.heider@gmail.com>,
+	Vincent Legoll <vincent.legoll@gmail.com>,
+	spacemit@lists.linux.dev,
+	linux-riscv@lists.infradead.org,
+	linux-pm@vger.kernel.org,
+	linux-clk@vger.kernel.org
+Subject: [BUG] SpacemiT K1 (Orange Pi RV2): crashes and hangs with cpufreq-dt DVFS, stable with a single OPP
+Date: Mon, 14 Dec 2026 10:59:08 +0100
+Message-ID: <20261214095908.40719-1-varadi@v-m.hu>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -115,80 +103,100 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] interconnect: qcom: Add Camano interconnect provider
- driver
-To: Aditya Choudhury <mail@inferno0230.in>, Georgi Djakov
- <djakov@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261214-camano-icc-v1-0-c033a3a011a0@inferno0230.in>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261214-camano-icc-v1-0-c033a3a011a0@inferno0230.in>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=ApN7T+9P c=1 sm=1 tr=0 ts=6b1fbde4 cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=e-Z8dJKQpeDxRt6LrD4A:9 a=QEXdDO2ut3YA:10 a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-GUID: 4klUeRyBW3rkJW3RdNK0Lg-xKUf01XBT
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAzOSBTYWx0ZWRfX6Qs7jDYeRR9L
- W1BcJhmxbILzzloEPpLcMRnSEjp9ky9xyXyha6epq0WpqyIS+Zo5Ia1U2up9JCtnUKdo7IOg76F
- 0at+UyzXTOETYNhOIfldUxb0hqxJFn6e+9NdGeDemhZq6nimZ85uXpj1EUdXnKQ2YC30alNnQf8
- am+nHxoGwRR4f/3BmYx4k2ZWAhY/kJJ9hAD19PD8Btjkr6jYDT3W2WOuiW+Krcp/+p2WKr9XLEf
- gsxdTv3H1DO8h6gsYBM8xnh17Z6kYfg+cnGocQ4Hp8uPJGk80lxo5YduUwE4fNWqqHCJIEDT3XT
- dUCwN6gzrHtDXfVrpj9jO3oqpHtZN6St7O6RPLsYZAEP1dv3c2J6Xemz/dQ84eMXPPTIj+pJH46
- eBp5CHp0bepeA+zGNdJK1iJzAveeMhXbU0ltQhVaOA/deTuLizB97CQ7BO9au0eLN7R4cEAVZI4
- 1hj47CFdrVonrr/rEFg==
-X-Proofpoint-ORIG-GUID: 4klUeRyBW3rkJW3RdNK0Lg-xKUf01XBT
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAzOSBTYWx0ZWRfX/tIt2vHUyg05
- 3F+JeZhIOVX8QbnuQ61p5LTBoQUOuhq63l1mkeC0p0MgX01m7snqu8uNOs48ufyQLx4+8Js5T9D
- KIyWw7GvLGs9ljRcvMwtMf3rSqtLfOQ=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 priorityscore=1501 phishscore=0 impostorscore=0
- lowpriorityscore=0 adultscore=0 suspectscore=0 bulkscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140039
+Content-Transfer-Encoding: 8bit
 
-On 12/14/26 8:46 AM, Aditya Choudhury wrote:
-> Add the RPMh Network-On-Chip interconnect binding and provider driver for
-> the Qualcomm Camano SoC (e.g. SM7550).
-> 
-> The binding example uses the GCC header from the Camano clock series.
-> 
-> Tested on the OnePlus Nord CE 4.
-> 
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
-> ---
-> Aditya Choudhury (2):
->       dt-bindings: interconnect: document the RPMh Network-On-Chip Interconnect in Qualcomm Camano SoC
->       interconnect: qcom: Add Camano interconnect provider driver
-> 
->  .../bindings/interconnect/qcom,camano-rpmh.yaml    |  136 ++
->  drivers/interconnect/qcom/Kconfig                  |   11 +
->  drivers/interconnect/qcom/Makefile                 |    2 +
->  drivers/interconnect/qcom/camano.c                 | 1860 ++++++++++++++++++++
->  .../dt-bindings/interconnect/qcom,camano-rpmh.h    |  143 ++
->  5 files changed, 2152 insertions(+)
-> ---
-> base-commit: 0caf783ff13f7742f816097f9beab830026a5983
-> change-id: 20261214-camano-icc-917a4835fde4
-> prerequisite-message-id: <20261214-camano-clk-v1-0-46819cc1f5fb@inferno0230.in>
-> prerequisite-patch-id: 6b773a8c720213a48612200afca8e92bc2a54f45
-> prerequisite-patch-id: e269bd21662f9796ef2d3efb5e2ddd69fc9e4d8a
-> prerequisite-patch-id: 99651a92d22fbaa9a913a30bbba04ffb05634467
-> prerequisite-patch-id: e5ec8e65ea24ad699acd4908fee857694d78dfd7
-> prerequisite-patch-id: 93c14a6e995fd728c4c2cf7538ff815981fd7d89
+Hi,
 
-None of these are required for this series to be applied, claiming
-fake dependencies will delay the process
+I am reporting crashes and silent hangs on an Orange Pi RV2 (SpacemiT K1)
+that go away when the CPU frequency is fixed. Since the CPU scaling for
+this board is now in mainline (k1-opp.dtsi + cpu-supply in
+k1-orangepi-rv2.dts), this probably affects mainline users as well.
 
-Konrad
+Caveats first:
+- One board only (Orange Pi RV2, 4 GB).
+- The kernel was 7.3.5 with Armbian's SpacemiT patches plus some
+  out-of-tree additions (watchdog driver, Wi-Fi/BT DT nodes). However, the
+  K1 clock and OPP sources were identical to current mainline (v7.4-rc6):
+  drivers/clk/spacemit/{ccu-k1.c,ccu_mix.c,ccu_pll.c,ccu_ddn.c,
+  ccu_common.h} and arch/riscv/boot/dts/spacemit/k1-opp.dtsi, compared
+  file by file. cpufreq driver: cpufreq-dt (dt-platdev, "spacemit,k1").
+  None of the Armbian patches touch drivers/clk or drivers/cpufreq.
+- I have not reproduced this on v7.4-rc yet.
+- Firmware: OpenSBI v1.3 (SBI implementation version 0x10003) and U-Boot
+  from the Armbian image.
+
+Symptoms (with the stock OPP table, schedutil governor):
+- At boot, ~19-22 s, shortly after userspace switches the governor from
+  performance to schedutil: "Unable to handle kernel paging request" on
+  valid linear-map addresses (a 2M RW leaf mapping that is present),
+  several CPUs faulting on their own per-CPU data, often on IRQ entry
+  (add_interrupt_randomness); then "failed to stop secondary CPUs".
+  Also SIGILL on a plain "bge" instruction and random userspace segfaults.
+- Later, under fork/exec load or just the normal workload, a silent
+  hang after 37 minutes to ~26 hours: no oops in the console log or the
+  ramoops record, only the hardware watchdog resets the board.
+
+Load used ("churn"): two loops of
+  while :; do dd if=/dev/zero of=/dev/null bs=4k count=1; sleep 0.01; done
+(the second with sleep 0.05), roughly 100-200 fork/exec per second; no
+disk I/O.
+
+Results (measured, same board; boot series reboot the board and check
+for kernel faults ~5 min after boot; numbers are failed boots / total):
+
+  configuration                                  failed boots  load test
+  ---------------------------------------------  ------------  ---------------------
+  stock OPPs, schedutil                          6/13          hang after 14.6 h (a)
+  stock OPPs, schedutil, max freq 1228.8 MHz,
+    buck1 fixed at 0.95 V                        -             hang after 8.2 h (b)
+  stock OPPs, schedutil, all OPPs at 1.05 V      0/12          hang after 37 min
+  stock OPPs, performance governor (1.6 GHz)     0/12          52 h clean
+  single OPP (1.6 GHz) in the DT                 0/97          48 h clean
+  single OPP, later build (c)                    0/36          24 h clean (d)
+
+  Variations under schedutil that did NOT help (failed boots / total):
+  ASID allocator disabled 5/10 (4 kernel crashes, 1 userspace segfault),
+  4K-only linear map 2/4 (series stopped), CLK_IS_CRITICAL on the CPU
+  clock parents 9/12, reserved-memory changes 7/12, delaying the start of
+  tailscaled 8/12, removing zicbop from the DT 7/12.
+
+(a) an earlier build of the same tree, churn load.
+(b) normal workload of the board, without the synthetic load.
+(c) adds an unrelated 8250 patch; same kernel config.
+(d) churn load, with the Wi-Fi and Bluetooth drivers loaded.
+
+What I infer (not proven): the problems are tied to the use of DVFS, not
+to the 1.6 GHz OPP or to the voltage alone: a constant 1.05 V fixed the
+boot-time faults but not the hang under load. Note that every stable
+configuration ran at 1.6 GHz; I have not tested a fixed low frequency, so
+frequency transitions and the low-frequency clock configuration itself
+are not yet separated. I can run that test (e.g. a single 1228.8 MHz
+OPP) if useful.
+
+For comparison, the vendor kernel on the same board (Armbian "current"
+6.18 SpacemiT build; its config has both CPUFREQ_DT and
+SPACEMIT_K1X_CPUFREQ, I have not checked which one binds) has run the
+schedutil governor with a 614.4 MHz - 1.8 GHz range since mid-November
+without these faults (it has an unrelated NVMe problem after warm
+reboots).
+
+Questions:
+- Is there a required sequence or errata for changing the K1 CPU cluster
+  clock (the ccu_mix frequency-change/FC path) that the mainline clock
+  driver does not follow yet, e.g. switching through a safe parent or
+  extra delays as in the vendor driver?
+- Has anyone seen this on other K1 boards (BPI-F3, Jupiter, Muse Pi)?
+
+I can test patches on this board. Logs (boot oopses from ramoops, the
+series results) are available on request.
+
+Workaround in use: a single opp-1600000000 entry in both cluster OPP
+tables (deleting the 614.4/819/1000/1228.8 MHz entries).
+
+This investigation (running the boot series, log analysis, and drafting
+this report) was done with the help of an AI coding assistant (Claude,
+Anthropic); I have reviewed the content.
+
+Thanks,
+Imre
