@@ -1,98 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797231308;
-	b=z0XZYoJbl9KotJyIqRDmoOl2zF2MnxSWaZ2A16+LApPgiCwg5LG2QQehdO8GmOjL0OME
-	 9QajjI8bfb9I0fEvy82Oc+97o6QCA5ERqBF3GWQaD3lvtBXcl6WVuW39dwoWLPX47nBHP
-	 jnUpexXu12DpGoNTgXh0Qy6dbJF093abNK3Uzri2OT4nuhWz+9nRpznYUMKqNyvlrfyKv
-	 zxfMYQKnqWcRipCTxi2adF/LlY0EWwurIO0RifXSYejiwUFELkQm6YHR0v4Rj+mhWlHkI
-	 /0uZCdHu7nCZSKxaifuv9bE1TFiHGXUTJzljgFZSTH7Zyo6K8pPHiPZ2+/jE/2fpMBw==
+	t=1797232675;
+	b=uErGYsMGKRbceN6OpfebECjVJxxOIuE/01VKP5mr2yqKuPpQ7RRtXMeZt2VLkQMc3hnm
+	 vCAV1iJMUPxwbKhqj5Y4cgMyZ8rzhp+t2NzcZNKwL6HbKhJrzCGcJNAVFkEYL8QRz2lkM
+	 UDntShymhh3y+yzXzoEg38UoZq+BBnjAhXo0Q0u60EWOuyBQ5DhwStN7LZdvvN4tnmalN
+	 eQ1oBoKL/FKT8nQ+Z7sfEJF80FNBMj7J+huhf0zpkk1W8jgkfqz0DSQueIZUI6HinyIng
+	 EtgbI7/Pt2eV8D6RvwqN0tihpnmQ65krHLcQ72aUDnoYVs9S2/m77T3fxOPScUECt9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797231308;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797232675;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=1GB3pKFpOH97crxjyuufNDjOrc4/mWxNLjiPqxfUT1A=;
-	b=EYlQx/jabPzWS3jIimiU9W+JmT915kTNHUGXf8U/6NPNiRc4fMxoEJ7OfBw29aUTNTIa
-	 S5V70ojnoUmBxShpLo9UPFYwDDlMhe7x+qL41w3HnrH1q5WGY5UrLVarUQDYr54CEW3No
-	 ep2j6mbf+EqthjblooyfQJ6lMt+g000h4EkvBI4oi6yMMeTYncB03XXnjpkrhRryITfOL
-	 edRktHRrZu4WFrIjSSUQDFwnLVw+cpo7IsxoxV8Ns87rFIl4o/IHALERTHWueGcM1P28H
-	 ZlFc4f0Ef+WqWUU9NnFo5QU4cx5I4SNCEIes6ni3tCFpdouS+Tqk6lKTIj6T6o7fUFA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=n8R81ZE+bhJ4+XPpBAvUEe8Ddyu6ZekZJ6NNXw0C3nE=;
+	b=15YkyaZKJoN6ByDF1Q+Q27QiLos4GSYIayfg9nRfunkPrBFxYbQtqg293BVW3/CeRojh
+	 7WpTI6neCpD9f7OR0Q0u2omeT2Xwwk+7OaeCC30rJq8qeMjYWJZ8Eu+gOsJNvB/+EGmuw
+	 q98F/HD/A0BwTRenXf7JbhquMBiEu7v+MWQSYykdy0CgKxBJoX9U3sjVgaQp54Iv5/vvJ
+	 LhUh/Wozigb4vGF6jvmtxNy8JwZEG8X8vfNDX1/2eg9/iJ3bQHtdx6cJOD4MTOjUw6gfA
+	 sjTggbqeSornoUP0xB0s9bbRog1CyX7QUq6HEYH+dSm3wgM5AQ2uh6Py6gkUH2/fu4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KDK8ulZx;
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XyS5KPBF;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01649606A327
-	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 06:55:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01649606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0395606A32D
+	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 07:17:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0395606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KDK8ulZx
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b5e1644e2fso1397672a91.2
-        for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 22:55:07 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XyS5KPBF
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e292a53ff5so1389004b3a.0
+        for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 23:17:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797231307; x=1797836107; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1GB3pKFpOH97crxjyuufNDjOrc4/mWxNLjiPqxfUT1A=;
-        b=KDK8ulZx4kmMH2nIKf+drttDMWW18pFmL+uujjKp4EAoxaBb4H0N1mPx4omM9aWxiy
-         xSGgYhY0CSRFX0+ejrmu0VZNXXCAKtPCiXYOXJPQxAazR6gkULhtGb8ZReBzo3+xllYl
-         g2896wQXXzcTw7hVtq1d+B0xjOJnysdmUBU2FXOKf+LPp+YGyN5LnoMAlPYHdclFw503
-         oiWHIoWwM+V9cbJA0JO15xSJa75mEB5K4qirG1SPZ77Nw/KSiHrQoSAzC94Legig1xbL
-         si8XaVwHL5I40Oc4ZWbcokwEUbkoOMTDYarpJJvE152cgn/nDku9yDSeWJd0x89ErvfM
-         p7QA==
+        d=linaro.org; s=google; t=1797232674; x=1797837474; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=n8R81ZE+bhJ4+XPpBAvUEe8Ddyu6ZekZJ6NNXw0C3nE=;
+        b=XyS5KPBFsFjeAF8tBWzVT8VzuIMkJ7X8qR/1WqspYvl6frlQO9IFaiguRn9xgjZL3C
+         z99k6cFhZSER/1mjxPDhxyyQkLfiUclt8MRnHot9OfHXygFSP8J3HiejrgMIZxIJ2EKu
+         TrlrncQ9lb0sbHInl2u04qlWpNRNXzl2Inx/xkCMNDFIEXQyw1PdXrbUW+8OmQbGvFmq
+         aEkc1EYWhUEXpikOIupgCmkSeFklhxxL3FoUR54gU+vgLKoymrP4DXLF2AbCwXFxlW6D
+         KClyAVEq1gpVNXSeYvLjbx+QtExJmiLZ/nD7Ryg6NKwu2Mui+IOOwAEM5UD38ozMakPG
+         Z9sQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797231307; x=1797836107;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=1GB3pKFpOH97crxjyuufNDjOrc4/mWxNLjiPqxfUT1A=;
-        b=sS65a/iqLGeh05BpZKT7ddYtv35sMGrAGaax5g6e00QbITiHh1avXkur5DGZJHzOHk
-         fQ72ndji6AU42fxQ/F5tWz95Hlw6hMEGPrUCiZJCGW4kc+Nb3M0IesgpnYTC4SgiZEFs
-         LwFro7awu9K2p2fH6paIoV5NHIiK0lqiWKFVgIqdaL+PiiBeOZfuPvw7kSpQxeWAGQgs
-         k56bdsnHiJ7xXlGWrj/t9l7I1D4nqzP6enuNcHdTyFzbGFSDYPeNL1BLlWa6gaB53Gb5
-         342YqD5cHPfLtCB0RwDGdVdV83JkKkf+GT0D7RxyinI/G5edeJY04d5/w8V97b6EZIH/
-         +zmg==
-X-Forwarded-Encrypted: i=1; AL+hErFPY1IZi0Gm/zF/fIZgXFWHFEMFIsJSyVpcqEIlWxZuz7HV8339xXe1tWXdpN6pqba0VKp+FH7ntA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGPJS2bhx6rpPAm6ukKOppatQL+ra6l3FAqgR6KunU929vAeBuq
-	x6C74IVONuD1UMnqm09B3zpccjRsg6jsLx/bRVDhDLHsD837XuyHM9lQyHMBcdBoMSw=
-X-Gm-Gg: AZFdTZfuR3LXA+qTvYGsMVUcOrTWl13K6L6wzmUEuJ4Bgz6fZ0/zWTTM9G5LKaHiojI
-	nW5Lt3jTR91Rj5U/KOpj8j/Nz6bElVZbLKssOIbQ6xi9swLc800hBTbirxDG4q7xspnAXmzRRKu
-	sLizrPTGg3giDAotGJWi579esIFaD1VE78chaS+7fbPlLtPAJ42SGk2/FzocZLRzOwX4g0GBknl
-	qbrzPTfbNV+rZRC4U9xS8DAyK7ibVpVot0yj6oqtdA9cJL4n34MErJ8WTeyhF/13LDxZaVrAmWU
-	Mv+/I/mXFc9HbTxCT2nJ07A++HlLeITqj77I95b7PhDOy1RkJN2BgVcyvCs9Tzp6kI7b5JqNaIe
-	Q5Sp/MjzhpGcKIKIu5571tM322F0Chm1Qvt7F3jo9HSl0QuGIkEvjl+DY1TUNwEaoRzxTFofVPr
-	RzPh+3zK6naARA4xNSrWntZLMikFiOxmh3Dz8JUgNNvxWcLeNmG3nRiLNWr7JfQdwLt7cDbJiI8
-	QDMZ4P6iACgs21lY9b7JNNTp3u195yNJfGY2cKXF0syIDwzKlF/VsfOWs721Z8vNGvVlurmT7v+
-	zHxL0d8pLxYIJo9mdvZFNesZRh4fGHg=
-X-Received: by 2002:a17:90b:2550:b0:3b8:b7c8:a867 with SMTP id 98e67ed59e1d1-3b8ea025870mr4009665a91.35.1797231307178;
-        Sun, 13 Dec 2026 22:55:07 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797232674; x=1797837474;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=n8R81ZE+bhJ4+XPpBAvUEe8Ddyu6ZekZJ6NNXw0C3nE=;
+        b=otQP25D4ysYt1S1L9f/u26ieXLsFFSBrSIRcW0j66U8EOz3U+wrJbB5bZG33BeeIAO
+         V9diEz8GwrdQNfktRqaZQdhRR94KVd6OxAHywVhFrPRusYU7gnbjHuJiM08+LSe1VeaR
+         6PDLoqYT6t5CXTQfPYYnyP14leJRg50OmHFN+5J4yLssP3TSQ2uvhM9q0NDWDRsXh/Sx
+         rzxUGAWHiP4Pnhpj3fxkocYTWCHtOWXfRvgJ43w76JgPDT87ji9Qrb5UEWimr/+pkX/j
+         labXwo+dOGbD5nLm5KQ7nJPDLO3JlF83jiHbWic6xr4Pi+0TtHcV3g4+15ebDSLwkZmo
+         REXQ==
+X-Gm-Message-State: AB4q+uGfdpGC2xaRy37gmOmU07WMo1ulvs99Ne9c12TGvSHm00fmk/eX
+	46lph8mnnpqW7hprBOKNxf2i7E2l7XWIHZ71B/gMK4R0zhe7BVO5jjHEt9J0Z5itsmU=
+X-Gm-Gg: AZFdTZecXZglqSliw9ZGFy11d6WVQTLu0gYNTgNiQTEJG0qH4hQfVld5Ml4KvlMgPgh
+	I7UPREuId0DSwzkVlIB5TKXlr/uLojcUVpMSa+hWqVPMWBByDFrqYqEzp9dgvJeaEyKB1S5rj3X
+	grCL1S0RA8zcS0dBOvrbOG3P1LZ4kH5RgnJpxTeFYhimQ0q5jOdme534SEDVRfgFkC/R3Za9jqR
+	NSutJzubRdmCpbByUjd0Fyaedt5kMHqKjW+bFI30zAJlDdMxurSlItvzeT5Iu4kdwvSq6egtANY
+	uWUJeOnMe9usIe30as0sT3P3vIq4L8Ibmee2MUczvU54ajGrVEOxKRFXplQKg7WAz8koAOkXyUW
+	99+GiJCsGhRi5YdkMIU3h1aluE8TtXhimeBT67ipBdo/a609UHR5dtDxu7rQfxX0FpbBI4zB1su
+	z0QgcmnlW0gRnAOTEaJW8cLX7KArp0lpTW6DHWAaHqeiYPmktleh9Gi1JU0JrSjQLImaJZisVbm
+	GAN3FNq+5Ye9zc401+r+DtyL1pB8hPeffTmidC0/n67HpQ51I2QJpoO/s7ZTvbvKcjaiBCIyZeG
+	ZV9DHM0xMGlYBu1DBza2IArXUjHSWH9t3J1WIniFFX0AlUi0VxI=
+X-Received: by 2002:a05:6a00:338f:b0:8e3:8df6:2d88 with SMTP id d2e1a72fcca58-8e9e6bf36a1mr3699559b3a.5.1797232673775;
+        Sun, 13 Dec 2026 23:17:53 -0800 (PST)
 Received: from localhost ([122.172.83.31])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4d577csm15371329a91.9.2026.12.13.22.55.05
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ec129b812asm1151685b3a.32.2026.12.13.23.17.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 22:55:06 -0800 (PST)
-Date: Mon, 14 Dec 2026 12:25:03 +0530
+        Sun, 13 Dec 2026 23:17:53 -0800 (PST)
+Date: Mon, 14 Dec 2026 12:47:50 +0530
 From: Viresh Kumar <viresh.kumar@linaro.org>
-To: =?iso-8859-1?Q?Ram=F3n_Jes=FAs?= Miranda <ramonjesusmiranda@gmail.com>,
-	Ulf Hansson <ulfh@kernel.org>
-Cc: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	linux-pm@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] OPP: Don't let opp-level override the required OPP of
- the same domain
-Message-ID: <ax-Sx1f9yqGH-Tjh@vireshk-B250M-D3H>
-References: <20261210223715.3899989-1-ramonjesusmiranda@gmail.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Linux PM <linux-pm@vger.kernel.org>
+Subject: [GIT PULL] cpufreq/arm updates for 7.5
+Message-ID: <ax-YHnxVZhb-WLoi@vireshk-B250M-D3H>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -102,59 +91,107 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261210223715.3899989-1-ramonjesusmiranda@gmail.com>
 
-On 10-12-26, 22:37, Ramón Jesús Miranda wrote:
-> From: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
-> 
-> Since commit e130ca9d4873 ("pmdomain: core: Set the required dev for a
-> required OPP during genpd attach"), a device with a single PM domain and
-> required-opps in its OPP table is its own required device. _set_opp() then
-> programs that PM domain twice: _set_required_opps() sets the level of the
-> required OPP and _set_opp_level() sets the opp-level of the device's own
-> OPP. Whichever runs last wins: the opp-level when scaling up, the required
-> OPP when scaling down.
-> 
-> Before that series, _link_required_opps() handled this case itself: with a
-> single genpd as required OPP it copied the required OPP's level into
-> opp->level and warned if the DT also had an opp-level, since both would
-> end up in dev_pm_domain_set_performance_state() for the same device. That
-> code went away in commit 0880d087c98a ("OPP: Drop redundant code in
-> _link_required_opps()"), and nothing replaced the "required OPP wins"
-> rule.
-> 
-> That became visible when the Qualcomm PCIe OPP tables got an opp-level that
-> holds the link generation (1-4), which pcie-qcom only uses as a lookup key
-> (sm8450, sm8550, sm8650 and x1e80100, plus the hamoa pcie4/5/6a tables in
-> linux-next). After link training the GDSC of the controller is left at
-> performance state 1-4 instead of the RPMh corner from required-opps, so
-> the controller has no effective vote on CX.
-> 
-> Seen on X1E80100 (Microsoft Surface Pro 11): pm_genpd_summary showed 4 for
-> gcc_pcie_6a_gdsc (NVMe, 16 GT/s x4) and 3 for gcc_pcie_4_gdsc (Wi-Fi,
-> 8 GT/s x2). CX only stayed at its corner because of other voters: with the
-> two USB controllers runtime suspended it dropped from NOM to SVS with the
-> NVMe link still at 16 GT/s. With this change the GDSCs report the levels of
-> their required OPPs (256 and 128; the DT of that kernel asks for NOM at
-> 16 GT/s on pcie6a) and CX stays at NOM with USB suspended.
-> 
-> Skip _set_opp_level() when the device is one of its own required devices,
-> as the required OPP already sets the performance state of that domain.
-> This restores the old behaviour without touching the DTs. Devices that
-> use opp-level without required-opps are not affected.
-> 
-> The problem was found, and this patch and changelog were written, with an
-> AI coding assistant (Claude, Anthropic) while debugging the CX corner on
-> that machine; the measurements above come from the device.
-> 
-> Fixes: e130ca9d4873 ("pmdomain: core: Set the required dev for a required OPP during genpd attach")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
 
-Lets see if Ulf has some comments on this.
+  Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/vireshk/pm.git tags/cpufreq-arm-updates-7.5
+
+for you to fetch changes up to 579ff0cb0937741c6cc2202f0bd5372ec4389865:
+
+  rust: cpufreq: Add `Send` and `Sync` bounds for `Driver::PData` (2026-12-14 11:35:10 +0530)
+
+----------------------------------------------------------------
+CPUFreq arm updates for 7.5
+
+- Generic cpufreq rust cleanups and improvements (Bilal Hashim, Priya
+  Bala Govindasamy, and Poil Zero).
+
+- Miscellaneous driver cleaups / fixes (Haoxiang Li, Junlin Li,
+  Krzysztof Kozlowski, Majid Hajiheidari, Manuel Ebner, Rajan Yadav,
+  Stanislav Aleksandrov, Suyuan Wang, and Tian Xuechen).
+
+- Add support for Tegra264 and other cleanups (Sumit Gupta).
+
+----------------------------------------------------------------
+Bilal Hashim (1):
+      rust: cpufreq: mark Policy::data() as unsafe
+
+Haoxiang Li (3):
+      cpufreq: mediatek-hw: Release resources when hardware enable fails
+      cpufreq: mediatek-hw: Clean up on frequency table creation failure
+      cpufreq: spear: Fix clock reference leak in spear_cpufreq_target()
+
+Junlin Li (1):
+      cpufreq: apple-soc: release args.np after of_iomap()
+
+Krzysztof Kozlowski (1):
+      dt-bindings: cpufreq: qcom-cpufreq-nvmem: Simplify bindings
+
+Majid Hajiheidari (1):
+      dt-bindings: cpufreq: cpufreq-qcom-hw: Add SM6125 compatible
+
+Manuel Ebner (2):
+      cpufreq: longrun: fix typo in kernel-doc
+      cpufreq: longrun: fix kernel-doc warning
+
+Poil Zero (1):
+      cpufreq: rcpufreq_dt: implement software boost support
+
+Priya Bala Govindasamy (2):
+      rust: rcpufreq_dt: Remove unused `CpumaskVar` from `CPUFreqDTDevice`
+      rust: cpufreq: Add `Send` and `Sync` bounds for `Driver::PData`
+
+Rajan Yadav (1):
+      cpufreq: sun50i: Handle boards with the allwinner,sun50i-a133 compatible
+
+Stanislav Aleksandrov (2):
+      dt-bindings: cpufreq: qcom-hw: Document Halliday CPUFREQ hardware
+      cpufreq: dt-platdev: Add Halliday to blocklist
+
+Sumit Gupta (9):
+      cpufreq: tegra194: move MPIDR read to CPU hotplug callback
+      cpufreq: tegra194: remove duplicate counter sampling loops
+      cpufreq: tegra194: add tegra_counter_delta helper
+      cpufreq: tegra194: add per-SoC counter mask
+      cpufreq: tegra194: split MMIO mapping from ACTMON offset
+      dt-bindings: arm: nvidia: Document the Tegra264 CCPLEX cluster
+      cpufreq: tegra194: derive frequency domain from device tree
+      cpufreq: tegra194: Add support for Tegra264
+      arm64: tegra: Add CCPLEX cluster node for Tegra264
+
+Suyuan Wang (3):
+      cpufreq: highbank: Put cpu clock if clk notifier registration fails
+      cpufreq: kirkwood: Put clocks on error and in remove
+      cpufreq: s5pv210: Fix resource leaks on probe error paths
+
+Tian Xuechen (1):
+      cpufreq: s5pv210: Release clock references on policy exit
+
+ Documentation/devicetree/bindings/arm/tegra/nvidia,tegra-ccplex-cluster.yaml |  27 ++++++++-
+ Documentation/devicetree/bindings/cpufreq/cpufreq-qcom-hw.yaml               |   4 ++
+ Documentation/devicetree/bindings/cpufreq/qcom-cpufreq-nvmem.yaml            |  78 ++++++++----------------
+ arch/arm64/boot/dts/nvidia/tegra264.dtsi                                     |  21 +++++++
+ drivers/cpufreq/Kconfig.arm                                                  |   4 +-
+ drivers/cpufreq/apple-soc-cpufreq.c                                          |   6 +-
+ drivers/cpufreq/cpufreq-dt-platdev.c                                         |   2 +
+ drivers/cpufreq/highbank-cpufreq.c                                           |   1 +
+ drivers/cpufreq/kirkwood-cpufreq.c                                           |  15 ++++-
+ drivers/cpufreq/longrun.c                                                    |   4 +-
+ drivers/cpufreq/mediatek-cpufreq-hw.c                                        |  31 ++++++----
+ drivers/cpufreq/rcpufreq_dt.rs                                               |  13 ++--
+ drivers/cpufreq/s5pv210-cpufreq.c                                            |  20 ++++++-
+ drivers/cpufreq/spear-cpufreq.c                                              |   6 +-
+ drivers/cpufreq/sun50i-cpufreq-nvmem.c                                       |   1 +
+ drivers/cpufreq/tegra194-cpufreq.c                                           | 456 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-------------------------------------
+ rust/kernel/cpufreq.rs                                                       |  35 +++++++++--
+ rust/kernel/opp.rs                                                           |   9 +++
+ 18 files changed, 522 insertions(+), 211 deletions(-)
 
 -- 
 viresh
