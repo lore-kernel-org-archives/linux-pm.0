@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.19.206
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245679;
-	b=MTf+0HBS/tLTZhNCMoiM1OSAP0JQwpoIsYQk4DQ8Hxa4o9FkTP4+S8c1Ocx7T4epyGyV
-	 zfK3It5PoKgyxJ5LXKHxCoiHJIEyrMfaEjzXUCEKeXeMOxFnVlymcskO6u25n67gP7waJ
-	 FQOpwzwFibxUbtsq1+OnwxqYj/WhuahOmPwMAXNnyP5kENT+aurcanzhdecEJULOA7a0v
-	 0lGUz4b34vYUEmuCMvkRyxarn7R6Jvnj+DFvHQOsDgWt5G6wIUqxr3zerg5VR18xRcEAt
-	 IN2WYoxuKeUDUIz2uONd9I93/M4alfobsMnBB8MZJYR7wQrkTeQEM1XnzcSPoT96l+g==
+	t=1797245685;
+	b=1vc07/wX7waWhgaJFFmHdo45kFg8MBrHo8xb6tGe3AzivynpW8/dA+rJCsPoex3PodpB
+	 qW0F0fqFAByaNAA5hMQBYxb2nuHijeVUGmYOGOt7sIYhvZfEZLrH+7dW6JgFR9E2SgO3F
+	 I8j/CcHide7g+yMwAGEnMbBsA/l+rS+kAdPkQ+tiWYd5Iw2bhx98MlakiwQLnxatLFHB3
+	 ZEHNuRpXUjn06fyh6rGyvnTdgAFcBBQu31NHIBzrPASUmlulm2B9jp/dTQNL0iX57G72Q
+	 ZTk31HNXVkw1vMcOft+QpYGNwCNhMNHbHSipr6YG8kJbR+NPVfhDBDFUVeW1uokZ/5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245679;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245685;
 	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
 	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
 	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=RaDo6bs41N3isUBJsgv3JOvVAfqmdvx13bu73dWlh5Q=;
-	b=xI2w6THfaucSL5y7GJhJkUX7enLkKpqe03O6Pjt9S8P9JAFHCAt6aCteojAV+K4pU0ti
-	 3IXOFAyJkGKQxHmMxEWOznp9jIVc7JPMTxIlsOx2yRjgPnPNWYaUeqvU51Wew+hxiGkvP
-	 2F6aFyWtqLISQ4b76pQb1kT3FGkFSYyWtlQMXJixQGPqZExdc7pG8QG9Qu2VlkGmTETMi
-	 HjcER6gF7x9oK3tQ1aNb0BLjlFWTTqExGTrytQqej09yL3m+sHnOviH7r6I07XxD2JAwo
-	 zIpjWrFerkw21Tpw3fxyydp9ByHELCbVnklviI1wenGcY2Fsjuotud/3/RCcj4itTtw==
+	bh=PHehhX4yeUBWaEn/JBu+rdG9cbi2mLysU1LnVXzjQT4=;
+	b=jJmdJjlK2/KxLgNjgw2BTKqLifmIK3NR/yx2TxEnVZws/9i9fgA60Z2ltzExuyquJd8M
+	 NvVSsl1mbfQ1cAkXwZvc4T62vgYHM/HaSYriQhVMsR3AEMimMFvsXXa3cgIz3o6NMkzBQ
+	 dYMh9tTCu45P8kXJJBgC0tWOdqV3VW3OBvaOT5ghjcoVeZ7dg1znsRfghNNG0h2JFh1V2
+	 VO9pYjuGrsHheN9a2NwpKnw81cE6DeCwMyjPl41vQ6x2wLZ8zxNyxlU7T/3X15KS47Q6G
+	 59PeLqvvAe/jUUF7PG8GaCVP84SZ9Np6SlDIsOJMf/akzT0vHlC2+iubCKvyIVDYhHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=uniontech.com;
 	spf=pass smtp.mailfrom=uniontech.com;
-	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=VcMc38jc;
-	arc=none smtp.remote-ip=54.204.34.130
-Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=EYYqOTyf;
+	arc=none smtp.remote-ip=54.207.19.206
+Received: from smtpbgbr1.qq.com (smtpbgbr1.qq.com [54.207.19.206])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A39E606A6AA;
-	Mon, 14 Dec 2026 10:54:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A39E606A6AA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6012C606A31D;
+	Mon, 14 Dec 2026 10:54:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6012C606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=VcMc38jc
+	dkim=pass (1024-bit key) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=EYYqOTyf
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
-	s=onoh2408; t=1797245625;
-	bh=RaDo6bs41N3isUBJsgv3JOvVAfqmdvx13bu73dWlh5Q=;
+	s=onoh2408; t=1797245635;
+	bh=PHehhX4yeUBWaEn/JBu+rdG9cbi2mLysU1LnVXzjQT4=;
 	h=From:To:Subject:Date:Message-Id:MIME-Version;
-	b=VcMc38jcDmV2xCeWx6rSvFy5F7p7TD5N/tmmkZXzLKnDVyz+WKt3aTIWVRhyFH4bM
-	 f0qPXe7a9NW4LGkUU+8g1He9LvoJtuxKqbbdhhit8CDi6A8dCh3MhYYlIR6vA4hIbE
-	 fEGoucQ5aDzb9QDx8Ca7rP42F8Jtuj9Uhq8I/VUE=
-X-QQ-mid: zesmtpsz1t1797245613t883e2e94
-X-QQ-Originating-IP: +LaNurilP6AX8RQjDFoJMVlD2Jl3Cwt/FoiF173E45M=
+	b=EYYqOTyfIiOOgcn6aXa8fYoO2k7yDmA4bT1xvH1TRw/HL5noV2qZpFeZRtduO6iDi
+	 1ljGxaTRPkSQoLnwvpPUHFwyDcNcBo1rEdCqrwpz+zq7AexS9B4i1kZ4IqSkLALQEc
+	 XxCB0gLcdRlAZigbDjjE04xX2vyFc2ccllSH88FQ=
+X-QQ-mid: zesmtpsz1t1797245624t75d75afa
+X-QQ-Originating-IP: 0osbGQr2k4Mv/ZdTcfi5Ql6g/KaIFGD3d0YM7detQ1Y=
 Received: from localhost.localdomain ( [113.57.152.160])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Mon, 14 Dec 2026 18:53:24 +0800 (CST)
+	id ; Mon, 14 Dec 2026 18:53:42 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 1
-X-BIZMAIL-ID: 4006696859840308834
+X-BIZMAIL-ID: 8745609092574754491
 EX-QQ-RecipientCnt: 10
 From: Jiangtao Liu <liujiangtao@uniontech.com>
 To: Marc Zyngier <maz@kernel.org>,
@@ -61,10 +61,12 @@ Cc: Radu Rendec <radu@rendec.net>,
 	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	kernel@uniontech.com
-Subject: [RFC PATCH v1 0/4] irqchip/gic-v3-its: Restore LPI tables after hibernation
-Date: Mon, 14 Dec 2026 18:52:06 +0800
-Message-Id: <20261214105210.669966-1-liujiangtao@uniontech.com>
+Subject: [RFC PATCH v1 3/4] PM: hibernate: Identify syscore resume in the restored image
+Date: Mon, 14 Dec 2026 18:52:09 +0800
+Message-Id: <20261214105210.669966-4-liujiangtao@uniontech.com>
 X-Mailer: git-send-email 2.20.1
+In-Reply-To: <20261214105210.669966-1-liujiangtao@uniontech.com>
+References: <20261214105210.669966-1-liujiangtao@uniontech.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -77,99 +79,92 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpsz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz5b-1
-X-QQ-XMAILINFO: M9AquE43KVihLHwCfPzfXL997DvmsyBXUMiXaDwk7jfQ5vfUDXSlW3Zr
-	2RjSJZ3VDQrai7QuefFY1dyJYlEh6QpfKRzotDxCjN0tsZweiW1GoCfK0amE2L1QaJjArUh
-	eo6DeTl5DhNA+VbIPi8LDLIV4XaTRHTHz0zOjz+H24cjYqQIpyvNIuBL9cdWgjzovEBY4AY
-	U3zt4csG+QNjeMBwxsZ2M5BPKrfBqgkYOxHFwdFPnoyvrcu8XEXXY9iXNR7URuQUpq4vi8G
-	vcxqE82UIaZry00YqQr1EE8OsJLt+ZJus6keTE+uOY0q80kDm3t7KAXZTw6pfADqaQuZjx+
-	S09EeH0X3/4ZfZD3y8HlWNisLAN3uEfhODP/4PA/VvjpzTXbcOm+/0BTnWF1p/mR32c/kRW
-	CRpn+mlcbgtC920nXw11rBuDx41d84CGIQv2dJACuhoQLzee6a5iHOWJ4/OLq3paR6rJ9Le
-	DIgDaPEg+NIlumZgcqfRaH9LiBpv75PQS+m8Z2MlUTRDA4x/OeZvd7gVcmZAZz+kay0ZGhX
-	TL+WlXB2al7twt7xUcqa6JTxPXuaQ+S+vHeFDCJOVaq7j4Z4Weu+y1NIGQmpMW/0jSW1ApH
-	VFPh93CJD8RoO7qORW39WICSc61Fzk7/aebL92y6t6ImZMW3wKjbzLd22zwLfZFVIGQgjVJ
-	AHXEOWrFayKflNna694nfkOC/GOPqVgBC7wncIBiDtWCwPtQZU1EbBxe2JPCUML9VqIxo3l
-	QgQVKIlqBFRwGKC2JjO00GHwLFxO+lasvENdYpo0znMzoc+bjsTb8DoVRDAzKlEPr9rNQkY
-	7sOa6BqOVE6DGecEQI1R7ZhmJsjBZl9RLoRL0doRDA50ZRZbApOxFYyZth9ypL7uAd77W59
-	3AY5Acuz5G33bdb0V6W3xLVCylrQfX/TRaUvTqGvR2R7uE6dUM0qFoZF6/zxue6TpbN8Fb4
-	5K4nrTCIafDfGyM5rDLHRcqVneDLiPbgDclqtlJfLs8zVuM3ifPVAbY9slXNrenIkbH6su0
-	uRmYKaNnBMLTaKoQlEOz5UoExz5Qo9BdxGxZw0XkhTYhrecRCffkogaJ5HmGzZb3MrjGLX3
-	pFHa+ObMxLxxCmhPjh1IPlRoON2dR6ZjYzNGzzKyseCKgZoJnJnDPASa+59kD3dUw==
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+X-QQ-XMAILINFO: Oe7TB2hVfwKul0YZrXxeNHHzI3rIva0bqG/y8LjBrMAi4/8DoqjBFlBG
+	cFPKC5Eq8uW9K0cBVKyEBq+g9B8TgCJ6FRPJFpNDxiamRiu+GMGCv1MSwhukr5yBVax80s6
+	V3iyp6ncSBSlfoR5afvFEz34fSDWa27521qLcmCsZ8nnmTrKNvPCyRL6utUBs/x/dlCZEKG
+	xKZFy7jzKuD70cEs0lepqi9gTt7/NC8zTL1cLDOW6p3V3r9ObawOhlJa3vcVq4xBU6pYUuv
+	5y4JeI3gFQLP7ZR68WxlynIQJHcjIxtEZKlostC1FuYKgBxBeyD/mxnkiDaAMmJ9NqDU5r1
+	nruSGOjna03arRRN5BflfygbHrud2Y/EkOvuaUQ+VCiPVnj7GkCBUmHzieQECljZAuv/HS0
+	CI1n+qHGTioyMKIWVyJLeGye/s73fXKMstYbNvLmmRr/oy2RBEE0IHMxmYjQz4BIEwUfPG+
+	BpqHidapUN57RGDFFDnjCyGipO1iKgmDdGgIjk+NKfshZ8RCG7XD3HCLhUayfMqpd6D9kcU
+	VD+ipIsXHXoMRlrcIsKAt3/s1GWA4o8xo2z8GkfDKowobKaBWDpR2G5AxJng4gmsg6DihJ6
+	/Jp9O8QNYygKWHTJwA9UTX56zAzivufnHiABF5uWP/+R+NN0TLA+pxOvequAKN4XHOoH3sQ
+	hWSOs03TEPznBu6vO60akyO9M4KrD5DgSGaWNZ0Upgqy9/34z5+kALmJs27G2PYhD+KhkRX
+	Fp+FsMbzb/KXaCZiaDqz0B8JfPOQmL5+HYLTefvXMtJnogQ10+j+JTqGZNFAMFaFD50zebv
+	EkXJk0JmRDthRrH3IC6vjcrlgIanXUIBVOON7kYubhIbHzvQ8HpIijQ9h4CvMBNmEX24Zng
+	n+O2GywZQFmKRxqKoE408zTsecIKDHiDoxl5kvyDi/TnNwKM+V1kL/SlqEtIQpWFmBed9Po
+	gB3uf67RRE10r1dFz2D4kOzCZU/pBw3xTq2OCSj4E6GEj817ElyjEdRkxg3996tL+2iQdhw
+	USPnJHjPLdPMVNTgSgUJ8jcZasOu7RoE1KZ3llWtHfU0gZXW8YeDsMoAlt/eAIdj3MGsxZ6
+	2qtxQwjC1Gpk2G3bPyM+8N+PyipT39tw65cEhk6txdO1/6YadwrJ3BUzXp8Efybv5V1XaYl
+	1KiP
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
 X-QQ-RECHKSPAM: 0
 
-Intermittent NVMe I/O timeouts after hibernation were observed on an
-arm64 M90F (Phytium D3000) running Linux 6.6, without forcing kernel
-placement. In a failing run, the restored kernel updated the LPI
-property table at 0x2000270000, but GICR_PROPBASER still pointed at
-the resume kernel's table at 0x2004a70000.
+Syscore callbacks run both when returning from snapshot creation and
+when resuming a restored image. Only the latter may have hardware state
+programmed by a different kernel. Testing in_suspend alone also catches
+ordinary suspend and early aborts.
 
-This mismatch can occur even if firmware initializes the GIC correctly.
-Before reading the hibernation image, the resume kernel programs the
-redistributors with its own LPI tables, which may be at different
-physical addresses. Restoring the image brings back the original
-kernel's table pointers and per-CPU LPI initialization flags, but the
-ITS resume path does not restore GICR_PROPBASER or GICR_PENDBASER.
+Expose a predicate scoped to syscore_resume() after a successful return
+into the restored image. Leave it false on the early Power_up path.
+The GIC ITS driver will use it to reconcile redistributor table bases.
 
-This RFC addresses mismatches on redistributors where software can
-clear GICR_CTLR.EnableLPIs. On the M90F, the bit remained set after
-an attempted clear. This series would panic on that mismatch rather
-than resume with the wrong tables. It is not a fix for the M90F.
+The OpenCode AI assistant helped draft the implementation and changelog.
 
-The first two patches factor out the RWP wait and table programming
-helpers. Patch 3 identifies syscore resume in a restored image. Patch 4
-quiesces all ITS instances before restoring initialized redistributors
-and re-enabling the ITS. On the resume CPU, it remaps internal
-collections and issues INVALL for valid external collections without
-another MAPC. Secondary CPUs follow the existing startup sequence.
+Signed-off-by: Jiangtao Liu <liujiangtao@uniontech.com>
+---
+ include/linux/suspend.h  |  2 ++
+ kernel/power/hibernate.c | 10 ++++++++++
+ 2 files changed, 12 insertions(+)
 
-This covers dynamically allocated tables only. It assumes initialized
-redistributors remain accessible while secondary CPUs are offline.
-Matching live pending tables are left untouched; cached pending bits
-and non-coherent systems need further analysis. Is GICR_INVALLR also
-needed on DirectLPI systems? Feedback on the PM predicate and stopping
-resume when the tables cannot be restored safely is welcome.
-
-I tested on arm64 QEMU 8.2.0 virt (TCG, GICv3 ITS, four Cortex-A72
-CPUs, 6 GiB RAM) with swap on NVMe. Both kernels used the same base,
-configuration and test-only EFI stub change to control resume kernel
-placement. That change is not part of this series.
-
-Each kernel wrote its own hibernation image. I resumed one copy with
-normal placement and another with zboot_image_base=0x100000000.
-Each result below is from one run. A pass required a matching SHA256
-checksum for the data disk after resume and a normal guest shutdown.
-
-                         Normal placement    Forced placement
-  Without this series          PASS                FAIL
-  With this series             PASS                PASS
-
-For both kernels, normal placement kept the LPI property table at
-0x1000a0000. Forced placement moved it to 0x1034a0000 and changed all
-four pending table addresses.
-
-Without this series, the forced run reached hibernation exit but
-stalled while reading the data disk. The guest reported:
-
-  nvme nvme0: I/O tag 24 (9018) QID 0 timeout, completion polled
-  nvme nvme0: I/O tag 0 (1000) QID 0 timeout, completion polled
-
-The host stopped the guest after 155 seconds. With this series, both
-runs completed with matching checksums and no NVMe timeouts.
-
-The original diagnosis came from the M90F investigation. I used the
-OpenCode AI assistant to review the series, draft the PM and ITS
-changes in patches 3 and 4, automate the QEMU comparisons and help
-write the cover letter and patch descriptions.
-
-Jiangtao Liu (4):
-  irqchip/gic-v3-its: factor out RWP wait helper
-  irqchip/gic-v3-its: factor out per-RD LPI table programming
-  PM: hibernate: Identify syscore resume in the restored image
-  irqchip/gic-v3-its: Restore LPI tables after hibernation
-
- drivers/irqchip/irq-gic-v3-its.c | 215 +++++++++++++++++++++++--------
- include/linux/suspend.h          |   2 +
- kernel/power/hibernate.c         |  10 ++
- 3 files changed, 175 insertions(+), 52 deletions(-)
-
-base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
+diff --git a/include/linux/suspend.h b/include/linux/suspend.h
+index a381502..aeb2b2c 100644
+--- a/include/linux/suspend.h
++++ b/include/linux/suspend.h
+@@ -392,6 +392,7 @@ extern u32 swsusp_hardware_signature;
+ extern void hibernation_set_ops(const struct platform_hibernation_ops *ops);
+ extern int hibernate(void);
+ extern bool system_entering_hibernation(void);
++bool hibernation_syscore_restoring(void);
+ extern bool hibernation_available(void);
+ asmlinkage int swsusp_save(void);
+ extern struct pbe *restore_pblist;
+@@ -412,6 +413,7 @@ static inline void swsusp_unset_page_free(struct page *p) {}
+ static inline void hibernation_set_ops(const struct platform_hibernation_ops *ops) {}
+ static inline int hibernate(void) { return -ENOSYS; }
+ static inline bool system_entering_hibernation(void) { return false; }
++static inline bool hibernation_syscore_restoring(void) { return false; }
+ static inline bool hibernation_available(void) { return false; }
+ 
+ static inline int hibernate_quiet_exec(int (*func)(void *data), void *data) {
+diff --git a/kernel/power/hibernate.c b/kernel/power/hibernate.c
+index e365e44..e61f2e3 100644
+--- a/kernel/power/hibernate.c
++++ b/kernel/power/hibernate.c
+@@ -48,6 +48,14 @@ dev_t swsusp_resume_device;
+ sector_t swsusp_resume_block;
+ __visible int in_suspend __nosavedata;
+ 
++static bool restoring_syscore;
++
++/* True only for syscore callbacks running in the restored image. */
++bool hibernation_syscore_restoring(void)
++{
++	return restoring_syscore;
++}
++
+ static char hibernate_compressor[CRYPTO_MAX_ALG_NAME] = CONFIG_HIBERNATION_DEF_COMP;
+ 
+ /*
+@@ -374,9 +382,11 @@ static int create_image(int platform_mode)
+ 	}
+ 
+ 	platform_leave(platform_mode);
++	restoring_syscore = !error && !in_suspend;
+ 
+  Power_up:
+ 	syscore_resume();
++	restoring_syscore = false;
+ 
+  Enable_irqs:
+ 	system_state = SYSTEM_RUNNING;
