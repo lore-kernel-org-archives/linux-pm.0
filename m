@@ -1,73 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797334010;
-	b=cfMEi988OTRTML1HsU+cDBGbWQp5vV5EZvabPKvorStjI4ptPlbgI5lnXWk4Ev9QtDXI
-	 VbPSm9WGuVRvjGLLOw4CofaIhb1Qtwyc8ehGtNwYiNN8uJJLKG1UrXwsQBduuevpvNx3C
-	 Gkt9WfRXu7Oc4gOwhaboZBaK9VDI3BPwOh3bfgkvxv92wa6/lIavap2xe4oTs7Bd7bMFU
-	 H6BigfGL1XKyLedHBE399mbWUrXYq+guurcGeGaF4VWxld3HGcUlkAprzamxshOYdFSm5
-	 QRyluqzbVsfSezSgIVGU1jRlg9JEc0OM8oW4CnylCXmu0+WL3nA+71zVtM1vgDfqreA==
+	t=1797334069;
+	b=Yef5mUVYFRBb63IAxBSTS6v1MN15QJ2b14omw5WbBAM42h0LF4FlueAnZYnnbcceOgxn
+	 x8ekqCYeMputYpFBGZevXepazv8KmvXtfgCG2FQ46F4YY+mdz32Lg+z+udNmQ5Wrt0L3N
+	 TIKJXZhoMan58qokRfKczOEClJ89g7vbpMCOHrkTYXlJWi3xV1mGEE8FzyAxnrxGQmahF
+	 vz3fRVGUT8nEpsHl0EHX0WlesgCeNK9sq8lgJW0lrkYTh8ofio3hY9wK+U4TCRV2vCUmN
+	 ZyIH/TnR9zuxEVMY8CVCeIvJM8InZF2d928J3l1E9kVz9/7wDgRN885ScOrnxX+UWdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797334010;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=VXHG7XCiT9mot0tZKFlEU7jHJTOuSaxj4+HuSyIKErQ=;
-	b=iVDWUdKABgXVsQBMQAcmjOIVPYD1oBv75C6GF4QZAKqca/l+O6pjGCg/56zAS7XTlnkq
-	 C5pk6NnrmGDy9CBVNIRKhgauRX4BWDh6YW2PPyDnjyIONS+VsIFcRzbOOgpsEcBB9KtzR
-	 V1/p98ZnhmQ2YtWW3mKrNxOCP3S8HuKNv+azBh6NSUjZegGQtZ5VbZQnTeBVwOY1B7Y+7
-	 0tL0zOZLapZzsaLJpcmvErGd4ZuD4TuxQASHEmFYhKo/8cCOZ20Ye0X0OKcU1nUEJASfs
-	 RnHJ1Nqb/z5jx5v4PgYQIP5K+T+goEnXiFJrgqICRnNg9ze9nPwbUy6ubgX+lFbmO/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797334069;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=UQChGEI4pPMsq0c7nETqbqLkPmK07rb9NDGCMNC3KJc=;
+	b=wA5Ea8+buC9xXWFtKpop9cax4Mz1bG6+BUyyDr4EK5iiQFCbrjORF1hrEYxCbbhxJ+rx
+	 Gi0OcwzGOSBQV1BbBHST7NI31nNjbdGafVr3BLMUpXO2fVlphV0+YB2ZFjf6pJPGJFiyS
+	 /jjzG6R78QuetY746rob0haCCR5au+/fxiUeHEzl9MCmkwuoxJuY/exK5saDbcYoh9MTp
+	 vhidfGNZjE1zsUcO8u+b5SGE2LCzbErTiU92rL7n880zuRaYFlEp8zK1P/rS+l68mWeI+
+	 +XNCJUjGnG+KYTCWFclq3pDW7/QlUHl2LkZfvI9pwIGjgnW33foJ2uF5c/z7oOZOjZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=VqxWhrMh;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OF7jpy8D;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8AAB606A31D;
-	Tue, 15 Dec 2026 11:26:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8AAB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCB36606A31D;
+	Tue, 15 Dec 2026 11:27:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=VqxWhrMh
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=VXHG7XCiT9mot0tZKFlEU7jHJTOuSaxj4+HuSyIKErQ=; b=VqxWhrMha3So83x5jwxDDVnziT
-	5xbUeGJuhtgzvF6boqPF9tHlYEbS/LPeea/IBWnfzJ6zzC2LJEgW6OvPGOE0lKkxb/CDFA6bo9AhG
-	hiiMrOMMLxlxArNzpWeNG4sj6XH0rSYt3ZPeXv8bSGA5XufhqQ7Ha6fvs6HqihkvqH728DIMi3PiG
-	00rX/lU6MLygBEyXaT+8PN9jLgNpcitviFUP+alpO5WWVawZ4qGGbF3OHYLcS0ddZDLdpGhTdnA8U
-	dnB/PXelTIvZ3i6DDiCR/ujes2hIbgV8WvjyNkYsEF4KqLAgbuzGnizBHR9uy/OWk0iWgANE207/F
-	QiXG4LrA==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdQg9-0000000GNUE-0Nga;
-	Tue, 15 Dec 2026 11:26:45 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 931B8300754; Tue, 15 Dec 2026 12:26:44 +0100 (CET)
-Date: Tue, 15 Dec 2026 12:26:44 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Vincent Guittot <vincent.guittot@linaro.org>
-Cc: mingo@redhat.com, juri.lelli@redhat.com, dietmar.eggemann@arm.com,
-	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
-	vschneid@redhat.com, kprateek.nayak@amd.com,
-	linux-kernel@vger.kernel.org, lukasz.luba@arm.com,
-	rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org,
-	void@manifault.com, arighi@nvidia.com, changwoo@igalia.com,
-	sched-ext@lists.linux.dev, qyousef@layalina.io,
-	christian.loehle@arm.com, pierre.gondois@arm.com,
-	sshegde@linux.ibm.com, kayracizmeci@gmail.com,
-	tim.c.chen@linux.intel.com, elif.topuz@arm.com,
-	qiliang.yuan@linux.dev
-Subject: Re: [PATCH 13/20 v4] sched/eevdf: Try to push short slice task on a
- better CPU
-Message-ID: <20261215112644.GF1925483@noisy.programming.kicks-ass.net>
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-14-vincent.guittot@linaro.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OF7jpy8D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0093B1F00936;
+	Tue, 15 Dec 2026 11:27:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797334069;
+	bh=UQChGEI4pPMsq0c7nETqbqLkPmK07rb9NDGCMNC3KJc=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=OF7jpy8DDHy0qvYkXhQCHX+XBEWWNWD36tbJn69O3nM/mTGlbfO+8MVwbE996Vr4Z
+	 zgV2QaEw1klwGVs7jB55fLIm5gxK5BGvofzfxgOMGX1+UJhjrLp022J70VtjHjjLLu
+	 lH2RnZehtt3e/hupQYjqYidZHklrf1VsmsGfCLC8EbdcInJb37azshw8ZnE4wg6GNe
+	 6HQrA4nLhfmNJq50hmD6OFfk6QDCaDiilaW9/MwEErGAejRi/0SxJpXDcs50qFo4aa
+	 nxXa6JTs6Mkd+4GpZAVXbsHDSZib2gTdHR27szeP8jzQDmEtJ92CHAdWfxK7yV3VM0
+	 4ZoQCmUbRh/0Q==
+From: Mark Brown <broonie@kernel.org>
+To: Han Xu <han.xu@nxp.com>, Haibo Chen <haibo.chen@nxp.com>, 
+ Yogesh Gaur <yogeshgaur.83@gmail.com>, Yiwei Lin <s921975628@gmail.com>
+Cc: linux-pm@vger.kernel.org, linux-spi@vger.kernel.org, 
+ imx@lists.linux.dev
+In-Reply-To: <20261207172003.59613-1-s921975628@gmail.com>
+References: <20261207172003.59613-1-s921975628@gmail.com>
+Subject: Re: [PATCH] spi: nxp-fspi: Fix runtime PM usage counter leak in
+ exec_op
+Message-Id: <179727562631.34690.10526555590884148993.b4-ty@b4>
+Date: Mon, 14 Dec 2026 19:13:46 +0000
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -77,47 +60,38 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211141119.1442608-14-vincent.guittot@linaro.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
 
-On Fri, Dec 11, 2026 at 03:11:11PM +0100, Vincent Guittot wrote:
-> When a task is put back in the runnable list, we check if we should try to
-> push it on a better CPU, i.e. when fair is preempted by a higher class or
-> the task is preempted by another fair task.
-> 
-> Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
-> ---
->  kernel/sched/fair.c | 20 ++++++++++++++++++++
->  1 file changed, 20 insertions(+)
-> 
-> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> index cd29f0dc9be1..94f43faefee6 100644
-> --- a/kernel/sched/fair.c
-> +++ b/kernel/sched/fair.c
-> @@ -10163,8 +10163,28 @@ static inline bool  __check_pushable_fair_task(struct rq *rq, struct task_struct
->  	return true;
->  }
->  
-> +static inline bool check_pushable_short_task(struct rq *rq, struct task_struct *p)
-> +{
-> +	struct sched_entity *pse = &p->se;
-> +	struct cfs_rq *cfs_rq = &rq->cfs;
-> +
-> +	if (cfs_rq->h_nr_runnable <= 1)
-> +		return false;
-> +
-> +	if (!entity_eligible(cfs_rq, pse))
-> +		return false;
-> +
-> +	if (pse->slice < cfs_rq_max_slice(cfs_rq))
-> +		return true;
-> +
-> +	return false;
-> +}
+On Tue, 08 Dec 2026 01:20:03 +0800, Yiwei Lin wrote:
+> spi: nxp-fspi: Fix runtime PM usage counter leak in exec_op
 
-nit:
+Applied to
 
-	return pse->slice < cfs_rq_max_slice(cfs_rq);
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
+Thanks!
+
+[1/1] spi: nxp-fspi: Fix runtime PM usage counter leak in exec_op
+      https://git.kernel.org/broonie/spi/c/fea2c41e4504
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
