@@ -1,60 +1,133 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247611;
-	b=2ZIEjjgXctotGWPbP+uAYGpQr5MhnYhgTo2LqiFv5lulZRD4dbwy9dgXfJMt7pqQIEzR
-	 mDnz49u68VqbX3C4jgKqG+sPB4q6n4FXGJqG5IalH4diNXtsqw9p2Jypvv4bAXxLWYsf0
-	 4s1GgSTPg4BUtKuQHAju9kqPrBBCF1XS/4V7nBwYjp1WDY6kPpO8MwmYvtb3tioOFBymb
-	 cKge5nKI69SPZUWIkPULu8j4HJBkI+6pSbe571fs2MliJh25q7/tugR+TeFrqjCczHA+w
-	 e5lNnIGsR2lzHJ/Ia30LoiN3GvjfvC351JaEX1K+39MXuhvZZqbD3278Jyvkntqoi1g==
+	t=1797247643;
+	b=vSKx8h58Pc07jcuHbJFGjPFpk1tUxcCSnjtHNR8f/KbOOPObVYnCFugrqvis8DEy/uIB
+	 UN4wNCCm4WgL6qLl32fsIL0WvlznNVnlaUwwbvkKTI3/MKp6SkXeiaB6wUnI+4lAZaH1P
+	 nW9gc+nZEkvcpPUuP7Nmlm66W1eKX8PMGqem9rDrZxh0FYbLGfVZNYfRSuPYJE3UfrNeN
+	 yX7ReQGwLTXOqj9jI+MgUYqXYMBhZGTyvalPLQIco4Q1yhoak/Jizfyx14FkKtbdh4Rd1
+	 ZsvcBdYowrNX1DkAk3yfjjXegB7TlEIKWIvPwb45pm/hXAqGl46EZY9YdyPRgYJMDBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247611;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=IxOVKIGn/o/WSo5+olfVUS1oHEm3JWd1Gs8UoHr0ngs=;
-	b=BVG17T6u2VKjMo0Wx05HKjw6klhh2WaR/8FHH7FjyVcdgGP8A8QMzuQZZTpDYbeyq5n2
-	 /budxENFbUZEpPk62mnLz8KQNl6orwr3gJbDMMJQjBDyOOCYYA/cFQvAxZ4mjYcll/ySn
-	 8ZyMp/cMTM+cRSLNw11xh/lzYGDY0fXujXxCrycpwtKm6VbzYVO1LjDUSwGqP6GGsRqW6
-	 0FPbjNojzqoVgxKtsnHCOpMoNC9j+0gRWUuFXxUf0SGEMLxY8NZCJlRfgLmSbulVDbVw8
-	 O/7dSGUN2jTs+8G0XF1+yZgl+9BjdvHbEM/T2HyPNW4D2pGWrN6n6hi5EusX+zZfazA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247643;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=o1HV8WwshfPmfEMUdqMW731bxxKDFaBSDBAbWkB0hBA=;
+	b=WFHGoGyZofnzpJyKpoljREDwRDHOW441XR9XcS5+t4V8FtaMVQmP0WL74KkmzSRPmmUP
+	 /nnDQ19kXs3usNskFn6hxlg4wI4935ew/Xoox7Hjk1lvF+omM6qu3boHQFH6oxpk47dwA
+	 UR0IVkL9piBy6EkZBpdOOJAAXmMalODTKX6Tpm4KwxLPPGFvGXYI4YBJxtWZ64mXTGooE
+	 L/ZSmSqh//ZbADt5m52CyP27fmjpTDWayDqmkPwlPv494O2iuOKrO2/3VIFGI098G7NAn
+	 b2XC8wqYbTWv52GjAELIYfEei2IR3rP2jorbYtuG13PnnoWNEyWVwT7wDXilS2tSQAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=dCj3ovKx;
-	arc=none smtp.remote-ip=109.224.244.17
-Received: from mail-24417.protonmail.ch (mail-24417.protonmail.ch [109.224.244.17])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Nd4gGUJk;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=f4eHmOQs;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE028606A33E
-	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 11:26:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE028606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56443606A68A
+	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 11:27:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56443606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=dCj3ovKx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797247608; x=1797506808;
-	bh=IxOVKIGn/o/WSo5+olfVUS1oHEm3JWd1Gs8UoHr0ngs=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=dCj3ovKxjGHLJrtT387nENA5Nj3hwR7mANiyw7rZWjiKXqpJBGmM/JlmKwlK2iVW2
-	 UapF8VCzXu3ccjhvZiszedc2jB8i7hHLj2zRRGDNlm+k0pfdqtSIRlaNJAAu5seMSa
-	 tdMRXLEKU10Wj+qhb2+kf7AX+Qe8JxSG7LQqhrb0SpRCSGUHWg+EwgjT6Lm4OYVEpI
-	 gEFtMRHwzFBSRYK1emjvk3RZqocqPL6wp3ay5nhMtkPhq9xYVGpOcM1eThLnY8pBB7
-	 KScJTET61+gxoCavLSFo00Onu2aOGFJpq1BATp4k1uq/yjJTZkF1/FlxD2iVGMqEDo
-	 5qMCJfc5Zrh4g==
-Date: Mon, 14 Dec 2026 11:26:43 +0000
-To: bengris32@protonmail.ch
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Lee Jones <lee@kernel.org>, Ulf Hansson <ulfh@kernel.org>, Matthias Brugger <mbrugger@suse.com>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, mfd@lists.linux.dev, linux-pm@vger.kernel.org
-Subject: Re: [PATCH 5/5] arm64: dts: mediatek: mt6797: Switch to the new power domain binding
-Message-ID: <xSF10JLXrXxVNk-xtdmeRgfdSOBJRAYFH2Dbld9OTeUpzCyoImTNX-SIZ_nrBFxBwWShPJOTuP_LXORrN2W9OF7im2ds471idO5EjIKfBy4=@protonmail.com>
-In-Reply-To: <20261213-mt6797-power-domains-v1-5-2bb5854f6ed2@protonmail.ch>
-References: <20261213-mt6797-power-domains-v1-0-2bb5854f6ed2@protonmail.ch> <20261213-mt6797-power-domains-v1-5-2bb5854f6ed2@protonmail.ch>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: c81042f25cc911ef8b25b801b0275f889396d94d
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Nd4gGUJk;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=f4eHmOQs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797247643;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=o1HV8WwshfPmfEMUdqMW731bxxKDFaBSDBAbWkB0hBA=;
+	b=Nd4gGUJkcg7w/pY7KvCCEWkLHKQlDGYVOHylPGUeFUFa97mhpS0HsjpybM3kRnk2HsjUqT
+	XTI5p+O9YdvsOgJ0qRNPPUj2Vtlcm9ptWTEUzzUu8TIHzJSV+QPR6bUE/Gf2+w6JkCKmFk
+	57w/sdnVSfsWdPmnjYAMXCSRqbHVjsY=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-148-SP-7TICFPWGVtMwzcZ3Hfw-1; Mon, 14 Dec 2026 11:27:18 +0000
+X-MC-Unique: SP-7TICFPWGVtMwzcZ3Hfw-1
+X-Mimecast-MFC-AGG-ID: SP-7TICFPWGVtMwzcZ3Hfw_1797247637
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-48e011829easo1922318f8f.3
+        for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 03:27:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797247637; x=1797852437; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=o1HV8WwshfPmfEMUdqMW731bxxKDFaBSDBAbWkB0hBA=;
+        b=f4eHmOQshWLxVp4bH24OeZMTYykoXMYFKIezpUcwf0i6nYqZ79l2zk7Qn3co8uDmZ0
+         fBm/qCfXvX6lBaYTVB4qND/d9QPg+6VFthA3Zztiu0FFR9+m9j0ZJU+HZFOpjwOsXEG2
+         oNUT8z7M1LpdylNVUHTgnltVhCGrih0PIdcRIaBYufQCCMipQ5KcG0u4gp+1q+E/vo/w
+         KBvO2czuuSVXwafr7RKLyhY8dAvaOO1hWZagFiqKAjRcugfB3dNcMTo0goduUtX1bNns
+         ur6UQd4v/mbdGJdwNwxfgiDDrnoJeqxTie5yH1P8WZkOZ8LIAb75PXJil+1x5troD//K
+         s8Aw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797247637; x=1797852437;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=o1HV8WwshfPmfEMUdqMW731bxxKDFaBSDBAbWkB0hBA=;
+        b=0NkUHrBkSiUhs8Yg9YvfnwgIgpYFBV8xhLqtpd8LoEZd958gdM2aloIuHb9KmvAH8r
+         cnefaNa4EDMWFI3lNnLX+PuZ0rYPH0U04fR1x3e7iUzfU36+qFO6o/8PAqeQ6/joejDf
+         kqw1eoqwwWY2ixaH44+lq5Fpbn/2pTMPw53BH56g++Yllsj4TmoGP7JlAhMV6rrpHj+g
+         r6tCzpqJzvKEfgX+Iixbh8WaVt9LB0cD//ff4ptuItM7CQwa3CcZ9opDlPzIAzpAwMYh
+         gsn0TK6nlyg5YI42zleHJeH9iqAWrerCmH3qEUoHkEgW3ZpZJ+rDvwSyss+JUQbEqaGY
+         GFcg==
+X-Forwarded-Encrypted: i=1; AL+hErFB7OjQT7ccYTiLm0jIddqvwB2yNU0W4vCRbsT6nYvA/rCKar5Px1EYGKeou2GgQKyiqYO974MCnw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHDCHIm67a7BIS+aaCMqFU9HF9qfCOgW1WW8wIR8JfuqtLw2/s2
+	7/mHH/IPgTchzkQX5wu3Y7JpwM+wkjMEr/N/5luLbPWYSH0Lsa2s2Ox+9VJbohEAbG+8MRrjZLc
+	m4eKnKzTNcTXpLRp36HMrrgq9F8kANoPxG3W+ACBWt7AlFXHD6hXG4zWFR6Ol
+X-Gm-Gg: AZFdTZc/L2aZ4jARX4wpfsC9AMxKUiUoKdNlKbya3OSVqbYwBwFTAJXQzia4+/H462F
+	sH+BXwQMW/J0+mbRYwDUy8No3bgD9ZE41a+Q+XO0pshXjv3F45brBig3XndrDxpABi1qZYSMiCa
+	dFCSUuRziIiBES0gjfsnjz+WBJljy89OK48poy2vwQpLwEee/V/2+m/uT+JUqclOLyqd6X7coS1
+	Qhc5ZXIKr1KzvBUuRhCXAzj8WJbLfhcGVWf9M+mfcyqVJ0jZ0DQW8HqzxVX6sMp2biwpK9DVVxa
+	+pSCH3FrGgw5Q1rlT2xtzz5dUr3HfER2nQr5qOI/FKczDfs/2iqthJtsuv/Ur3A6v4tg/d3pmc4
+	NZ/UhyitbA9dkQilTdGQSy0WhT862IAORQeCLfogPBQ==
+X-Received: by 2002:a5d:5d0c:0:b0:4a8:b60c:e129 with SMTP id ffacd0b85a97d-4e55a8ce71amr9767439f8f.11.1797247637156;
+        Mon, 14 Dec 2026 03:27:17 -0800 (PST)
+X-Received: by 2002:a5d:5d0c:0:b0:4a8:b60c:e129 with SMTP id ffacd0b85a97d-4e55a8ce71amr9767352f8f.11.1797247636553;
+        Mon, 14 Dec 2026 03:27:16 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9c235sm9558346f8f.33.2026.12.14.03.27.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 03:27:15 -0800 (PST)
+Date: Mon, 14 Dec 2026 06:27:11 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, linux-mm@kvack.org,
+	Andrea Arcangeli <aarcange@redhat.com>,
+	Dan Williams <dan.j.williams@intel.com>,
+	Dave Hansen <dave.hansen@intel.com>,
+	Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>,
+	Luiz Capitulino <lcapitulino@redhat.com>,
+	Matthew Wilcox <willy@infradead.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Nitesh Narayan Lal <nitesh@redhat.com>,
+	Oscar Salvador <osalvador@suse.de>,
+	Pankaj Gupta <pagupta@redhat.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@suse.cz>,
+	Wei Wang <wei.w.wang@intel.com>,
+	Yang Zhang <yang.zhang.wz@gmail.com>, wei qi <weiqi4@huawei.com>,
+	Len Brown <lenb@kernel.org>, Pavel Machek <pavel@kernel.org>,
+	Mel Gorman <mgorman@techsingularity.net>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	linux-pm@vger.kernel.org
+Subject: Re: [PATCH] hibernation: clear PG_reported before saving image
+Message-ID: <20261214062615-mutt-send-email-mst@kernel.org>
+References: <ffe1dcb7e4c7975e072295af646c69d08f89090d.1796058103.git.mst@redhat.com>
+ <CAJZ5v0jRD-KAFeH_RSneS9+hbm8K5h9koN7v8wbUG7-34f4f2Q@mail.gmail.com>
+ <20261130155348-mutt-send-email-mst@kernel.org>
+ <7b6ada93-5fc6-41d7-a6d5-afde4b0b550f@kernel.org>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -65,24 +138,36 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <7b6ada93-5fc6-41d7-a6d5-afde4b0b550f@kernel.org>
 
-On Sunday, December 13th, 2026 at 5:26 PM, Ben Grisdale via B4 Relay <devnu=
-ll+bengris32.protonmail.ch@kernel.org> wrote:
+On Tue, Dec 01, 2026 at 10:37:10AM +0100, David Hildenbrand (Arm) wrote:
+> On 11/30/26 21:54, Michael S. Tsirkin wrote:
+> > On Mon, Nov 30, 2026 at 07:48:25PM +0100, Rafael J. Wysocki (Intel) wrote:
+> >> On Mon, Nov 30, 2026 at 6:03 PM Michael S. Tsirkin <mst@redhat.com> wrote:
+> >>>
+> >>> Free buddy pages are excluded from the hibernation image, but the struct
+> >>> page entries containing their PG_reported flags are saved.  If
+> >>> PG_reported is set, then after resume, page reporting will never report
+> >>> these pages. But this is wrong: the restore kernel may have written to
+> >>> these free pages while loading the image.
+> >>
+> >> Why would that matter?
+> >>
+> >> The image kernel will still regard those pages as free, won't it?
+> > 
+> > Well there's presumably a point to reporting right?  Specifically, I'm
+> > using it to free up host memory.  Currently, the host will not free this
+> > memory, and it could.
+> 
+> Hibernation in VMs is uncommon. Was this found by AI/code inspection or did
+> someone run into an actual problem with this?
 
-> From: Ben Grisdale <bengris32@protonmail.ch>
->=20
-> Describe SCPSYS as a syscon with the SPM power controller as a child
-> node, so that the power domains are handled by the new mtk-pm-domains
-> driver. MM is the parent of the VDEC, VENC, ISP and MJC domains, as in
-> the legacy driver, and MFG_ASYNC is the parent of MFG, which is in turn
-> the parent of the four MFG cores.
->=20
-> Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
-> ---
+Inspection, from some code review. I think it's from sashiko, actually,
+though I don't remember.
 
-Tested-by: Roman Vivchar <rva333@protonmail.com> # Xiaomi Redmi Note 4 (MTK=
-)
-
-Best regards,
-Roman
+> -- 
+> Cheers,
+> 
+> David
