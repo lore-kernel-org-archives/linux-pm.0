@@ -1,96 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797217083;
-	b=SA7eauYQma2kA7EXlvNq9jC5xWtXNiSYsjI3zWEAMiMK/ZM2IItEt0vBQW096B758qL5
-	 ilUiRmkmRnn/FJsOCbgY8lV6T3OYnjvg+KCBsUIxDwqIBAnWRMPf4B9m32gpKWHVT2QW6
-	 GASQkSTwEaTAVvfJXHTd1+1MchTX+9/JTPeqg93PQ+d7X+zBoV1/6UPRPnUsWo/d5C6C6
-	 dIGjCslItmVAlnLuzBFsTEOLFuHfzlBQ5vrh033cgy8SJnPtxMyiWS4VYRhhN/zeCdXfo
-	 8S1fRgr/vPFILNvJ/st6fo+NaGIEX2ttvNIiXxQbULqMTahRp2Un1EfTfmlHHqVHIYg==
+	t=1797218887;
+	b=dHXUc5gwpcPC9Vzdq+NvAmYGRlGZo1Yby3mM8jsvY39DCNEmOMlI5QkTNydpW7wEFcX5
+	 qgp1fegelhpFrrnV+U13V7DU4P4JvMmDyU7v1am5xJiIoH075XQoMhHBx6dG6zb4KngPD
+	 OjWqFozyGzPrTj0mrhMgdw2NoaH7qVA75l0EX6e+PrK3zqxl2mokeKKuXKviZrulL9Ek1
+	 Bef0ZLS6ZWaFDVjA+aI/+62rqOhsbYfL0c+Ly/ySaZUjhwRLI0945qK5QRV5DOg4T5Kcb
+	 7JzA4xvh1N7iDcy6tju1POkss70Rym48Kc+0Lz+Hq36uCY5PfAPA+pA6q4gT+B2zV1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797217083;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797218887;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jOvpyK9hTRtM5Krj3uFVJFebEkzR+Q3HouJ/PLyB/WM=;
-	b=jXzsxlTt7M9tu3B79+mFFRRv5ClRYfAIzouRO8Huo2fCridDW3KiOvOwfdoRJjsbWCYD
-	 Xj+XN/+5cVvC/EQrhMeRyLtG3i9vs6yee7yxIZbjuYCmxvQzuERpQUqzhd87y/lvb+3Xu
-	 xyuqqoQVjjH9t3wvPeZe/no18xjyKlLuwPPVSU30WetnzCQMSoUJQfceJjJvkFM486uP8
-	 8WoyGdTectyZU5xcQb/yf7a4PNn2ZsTAUwCt6QHri9ApmKY2FrUoQpR6t0j3QIMpA02ka
-	 gZSS1Y5uCmAUH99Q5hu96sH0R9ee2BmhS3MSQNNpogjIFQjygrt73D40l37I30uWp5g==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=uCbxhtEFsJMI6BrmSDXH74hg69CtLSdRZrl0OZ/VriI=;
+	b=L2RMVeAZdxWrgrnBeVNMRfN7w3HmW7Oe1Ld2I1l3EHOczEfCdWpu8VFK+NVH1GxoYPA+
+	 ftFiUFX8BhXG+K7IWOFAJrbXaHyGb/41ZzUppOOeaNAZvwO0AJ+/OemsbZGU29GsY+Gwk
+	 0zPKHKf8LJ26WnFokQRlCOX79OKE/vcGnGUhcTdQFCK4ffopxNIuwC/6L/qoINK1HYkiX
+	 aPrc8WCNoJigX9KGEmh2yvEXp9oKPqvirMDAwBFpzwH/7GrOZMXWn+ih9PJxwAKmJ/4iP
+	 k7xRH6bJeMFiSJNWkwNFpMeQui4uYQTxrdcX9r//rtbnu60QpncxOXbkSLDsYdDz7Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H2u098zf;
-	arc=none smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="WTlP/Md9";
+	arc=none smtp.remote-ip=209.85.219.50
+Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C6EF606A32E
-	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 02:58:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C6EF606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F79E606A327
+	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 03:28:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F79E606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H2u098zf
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce1a838a5b6so433272a12.1
-        for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 18:58:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WTlP/Md9
+Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-921d1820958so31300726d6.1
+        for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 19:28:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797217082; x=1797821882; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jOvpyK9hTRtM5Krj3uFVJFebEkzR+Q3HouJ/PLyB/WM=;
-        b=H2u098zfcDHvzoiHW+1yCQR0NQfncxazuo3ilnRnk2wmu0cX28rjxOQNpfCVwTuCSy
-         PU+w7DbVGqEL+2e7PB0DoKD14sVgRNVFBGfny3B74jTEQr92pCl49S7MhW9sIokYH5QD
-         g8SFkxYIw5conYWpn7dOKCxxHG+0r0AkL7tTnq0Z70Kcmmz3Kkk6+xassF+iYCAi/S0X
-         2TQMN7QuD1QG7HGKSZqf9EMZ2M8gmaI3CgJ8b4f1p4Gy4Sjo0sJiIFqzKZK+elIAL4YL
-         wAh6BYqVItZ/byIurQHU2ICSq8/kbIByVAc/SuPGIVq5jO31LxY4w1c7ANjQYFXUAEkG
-         Ouug==
+        d=gmail.com; s=20260707; t=1797218886; x=1797823686; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uCbxhtEFsJMI6BrmSDXH74hg69CtLSdRZrl0OZ/VriI=;
+        b=WTlP/Md9pfzbfMklhk0jvoM4qWheMof+JP81RCFQ7RcpwpEcvqXtkgi7lb92CxUNa6
+         4nLFOpd5vDvcAgVwiqoTodjTaNkENJvRh3PC58mG9mY61PtdTMeBUA3DFKP6WPYScBKj
+         okU8DC0HxGijn6AlgU5mWfpH5l2ve+WgOljjCyKDaKx+N/RJHv+23Kgk2RSYpV9THckk
+         eICOPar6AD6AisFPZVuwgoFAkbqRlkKDufknqgXbYgfNS8qvDZns82XdyVWbgTZ0cc3J
+         KG8Gvm7fp486DBELHdYVGtda/LQnG6vfxM/R/55XNTh2XtKezAI48sPM4EcAMjZyvAjt
+         hSeg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797217082; x=1797821882;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jOvpyK9hTRtM5Krj3uFVJFebEkzR+Q3HouJ/PLyB/WM=;
-        b=vODQ6MGf4FuOcrue9glUvLk6al5Ir2IDVcAYIQsLM8dorT38ySvq1gtysF1KL+ZCqh
-         OjZ99jbQQg4sJQycrX7B5lzk/CUn3GdXVzkhR2ZgXbmGtOr+wEx1GxmaKhDIAIXhz6Dv
-         1MnDpND9nHxS4whRy1eaPtew0KTbMj9p7c6aJ8IT+W0OO8aHpwbeCeL95Eu5F+cRXZ5S
-         2Aipux95F7+OC5BbXocjzx6V/421oOlFuj4Qydl3OZXFo3PS1k1ocnu9r9IgVzdDhCRg
-         jg1Zm0m9ucauc48F73TLZXM6CWR/8y3Ght0Z7N/vSVRWvZMhmyxuOPoiP9wHLyA8r3Mf
-         yy0Q==
-X-Forwarded-Encrypted: i=1; AL+hErFNq0UoaQWdTRl3pQrNpbcgppUJIUphE/4/tIRAuyRPLqBCvjOnLfu/7EDJaevDwVOXU4HNRUHo8Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGh+8L+bOT1z2du/kzdUMs0J7wOuOFECCi4Hx9G0hkgBchcdnsb
-	JXYQWog2/KfYArKDbRgg3NL6QtQEXO23zaYWyZhXeRkqlMpfeklI20DZ
-X-Gm-Gg: AZFdTZemTqsZuxBCUZCZaVnO8xStWOl+4t7CFWPab6B3MczGjvdIPaEqk3tMfMSVQJO
-	WwM7RQCAhL9o+113TsC5jJajD6kKXUx1xApAOz6Za75wkA8gDg15owqQOw2THjthldDp0fCjAoA
-	nJaTFPz6FF3VT4DlXqVh9fiPgSTOv4e5AuMz5H7mci3W3IYC+4jBLpY3F0qtzheEdD43PMAL3KH
-	uZWBX1aNor3O7KSIDL9KzYs9M01W7DkPuNyupoaT4+la3gifxPsTAgzkQwxxia60PxBxEkV7Gq4
-	WyusiFl8wQ5DQ8SYLbpyMaJi77cHlR3SLEBpaRWLKLVBtLy8AOvS97bLiapbNik7AWKSJ9cSx5S
-	bLVYlec279dR9hp8ymO/B9T365t5vzjMkcggU9rCUIXbLw4KmMm2DY8jToDEoAASDu0zwsKAfdH
-	c7gdoLVomNeo/ACexy0ZhMRvbtuHDjvDitP++vVke7beNRehdqyQsr82aAONlHljE2MAlK8sYkK
-	dqkYQsn9r6qawW/nG4OT9GALz0mW1OKe1I+AMI9XV9P8EuoEQ+o3qawFoYRuYkBYklTuqWKzvhT
-	0+KQO7Klbc9k7RVsbpzg8YXHQXnUruDrM+ANT6L8x5J7bZQs9QuM4ADmGbcF32POweFXgmQdo/Y
-	07nJbJ0Vsfng6PRyMYDXGthDqqWOr1te4Mpy6vMHaEGyxFk9vpbdTP08LViuOGc36cqhks6ovEb
-	csNODIhyzsUUjH2VKY20ZmXmg=
-X-Received: by 2002:a17:90b:254b:b0:3b3:c998:6d6e with SMTP id 98e67ed59e1d1-3b8e06bf333mr3727856a91.37.1797217082213;
-        Sun, 13 Dec 2026 18:58:02 -0800 (PST)
-Received: from localhost (d206-75-30-114.abhsia.telus.net. [206.75.30.114])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf508c5dsm14320774a91.15.2026.12.13.18.58.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 18:58:01 -0800 (PST)
-From: Brett Tegart <bretttegart@gmail.com>
-To: Karan Shukla <karzshukla@gmail.com>
-Cc: Artem Bityutskiy <artem.bityutskiy@linux.intel.com>,
-	linux-pm@vger.kernel.org,
-	Brett Tegart <bretttegart@gmail.com>
-Subject: Re: [PATCH] intel_idle: Add a C-states table for Wildcat Lake
-Date: Sun, 13 Dec 2026 20:57:53 -0600
-Message-ID: <20261214025753.142999-1-bretttegart@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: CABoscT+f=sumYO9meVX4b0R6+DO0L6AhQ9OR0jdBUcsAqFtwGA@mail.gmail.com
-References: <194df922f197e738bf19e86be4e4ecd25c141f74.camel@linux.intel.com> <CABoscTJgNio4fR60EBOONzxDrq5Ve+8NhqUVa5Z=Nh-DJ=JOxA@mail.gmail.com> <20261213133305.14439-1-bretttegart@gmail.com> <CABoscT+f=sumYO9meVX4b0R6+DO0L6AhQ9OR0jdBUcsAqFtwGA@mail.gmail.com>
+        d=1e100.net; s=20260707; t=1797218886; x=1797823686;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uCbxhtEFsJMI6BrmSDXH74hg69CtLSdRZrl0OZ/VriI=;
+        b=C4h7tM5LmMxBm+dd0Tx2h/2lk5VBW1SBXTnnnPFQdtbWOyOX32TzXN2AopsO6eGxQg
+         cAwmaOe/RyeoZQeJzv95pPd9YPWXFlujuNjCw88wrGPEAsagJBd0goqLLQGcb3smfhXW
+         I7uCpsI9xtPdEIFcBrlEPQhAD+cwnds3nXwxmI9NfjNZOoIc9juFljeFrz7c9EInz7pT
+         b1OyA8kBAmYpTp2Xkt01KVM5tCjAOjaVAGUbrXoDQaVNGwZdKCcI/0QmW6Pk9ST7b9VG
+         9RZpfxhFTI5fYMYpz8FitEiry0J+GGrcgssHiVI/aPu8h/DuAwioLj/0aPEuzOLZcVp2
+         sP4w==
+X-Gm-Message-State: AB4q+uGdfaCCitJ0qmBCxDbY9V/qre6lNcFHX3WiJJ76dWyxfOUAIMvC
+	PAsaF7W5qD2dGbF0G/AkNr4vJPnBJowkQIvbKPdiUMippwCLOx/5DAog
+X-Gm-Gg: AZFdTZdEP6rqMnXWBWQtUD0I4+Fy6xzkUmMPZiW20D53jc8mqbYX9VC8+UfnwlG3cBB
+	Lv/SJYVdvODaGRVsB5uHshZxjyv8F5FolbkQO6G38Rncc8cVReNMOKCbY3NhbfQd1jNnpecHtah
+	2jyyd4JK79jLAehlAFK3972CYyXc/VrQ2NGOKA5UcbuGPyh4omcn4t2+cMo6qJL6zFp16KWyqiw
+	+s7/j6VNE1xBhZTlhA7aqn1+E+KiuJgLfB3eQowqe250PAYXH4setsMS0oJ6XSdhRtYXkUBnyTV
+	+3u4vAAwDZjU9tvwou3NzKZmpF7GSmCWPkSCdQs3vB8myXTXnogDH1FgUXOMAg2AhQhuMVQWiy7
+	ACWQR5x6lEf/lzaccv4YMIKys+Uu+M5jCc6hClWLYgiEQ47iawxFpmybhOFBmgqWboxKWN9QDRs
+	bIoP9BAHXJGeQB+1krEt7aJ2ESszQyKzJXW7wILfc1yqwCZDCS4+KlXnvRrgqFNX9TANr2HTV7N
+	Jucx6VTQ+vgYuhkusSbJ0ewVjXpKUTTBnHm9t9ASAuO806dEgT2pS3ydnQ3i1GatoXpL1HLBFhm
+	+q2NitpOz3X7oIf5uwYcHcEOIG3y+IEPZwEl+8I299oWAFqO7Ohbs2bBb7jmDPs+5jI9N6lWGvh
+	KEHrxHEtTR6k/ZV3KEbwetr16vGWf9wOGviS9pF2LdiGApn6Ux3CzMA==
+X-Received: by 2002:a05:6214:3003:b0:921:4321:f5d6 with SMTP id 6a1803df08f44-923f3e5931emr110257006d6.34.1797218885790;
+        Sun, 13 Dec 2026 19:28:05 -0800 (PST)
+Received: from ?IPV6:2600:4040:5abf:f200::9dd? ([2600:4040:5abf:f200::9dd])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9240795af58sm26776976d6.2.2026.12.13.19.28.05
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 13 Dec 2026 19:28:05 -0800 (PST)
+Message-ID: <bf94b11c-e901-41b0-9026-a7f6fd1a30bd@gmail.com>
+Date: Sun, 13 Dec 2026 22:28:04 -0500
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -100,44 +91,178 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] power: supply: surface_battery: report the UEFI
+ battery limit
+To: Emfox Zhou <emfox@debian.org>, Sebastian Reichel <sre@kernel.org>,
+ Maximilian Luz <luzmaximilian@gmail.com>
+Cc: linux-pm@vger.kernel.org, platform-driver-x86@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261214023745.1772069-1-emfox@debian.org>
+Content-Language: en-US
+From: Haipeng Lin <jimmie.lin@gmail.com>
+In-Reply-To: <20261214023745.1772069-1-emfox@debian.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Karan,
+On 12/13/26 9:37 PM, Emfox Zhou wrote:
+> The Surface UEFI battery limit is a firmware setting: when it is enabled
+> the EC stops charging at 50%, when it is disabled it charges to 100%.  The
+> setting can only be changed in UEFI setup; the OS cannot change it.
+> 
+> Read the enable flag once at probe and report the state as a read-only
+> charge type: Long Life when enabled and Standard when disabled.  Do not
+> advertise charge_types, which UPower would interpret as a writable charge
+> threshold.  If the UEFI variable is absent or cannot be read, return
+> -ENODATA from the property so the battery uevent is not failed.
+> 
+> Tested on a Surface Pro 8 (disabled: Standard; the EC discharges to 50%)
+> and a Surface Pro 11 (Snapdragon, X1P-64) test reports both states as
+> Standard/Long Life.
+> 
+> Signed-off-by: Emfox Zhou <emfox@debian.org>
+> ---
+> 
+> Changes in v2:
+> - Read the UEFI variable once at probe instead of on each property access.
+> - Return only 0, -ENODATA, or -ENODEV, so a missing variable cannot fail the battery uevent.
+> - Drop charge_types/CHARGE_TYPES so UPower does not treat it as a writable threshold.
+> - Drop the unrelated BAT_PROT event change.
+> Link: https://lore.kernel.org/all/20261212093809.505987-1-emfox@debian.org/
+> 
+>  drivers/power/supply/Kconfig           |  1 +
+>  drivers/power/supply/surface_battery.c | 56 ++++++++++++++++++++++++++
+>  2 files changed, 57 insertions(+)
+> 
+> diff --git a/drivers/power/supply/Kconfig b/drivers/power/supply/Kconfig
+> index ee7dc5f26..49b34e118 100644
+> --- a/drivers/power/supply/Kconfig
+> +++ b/drivers/power/supply/Kconfig
+> @@ -1117,6 +1117,7 @@ config BATTERY_ACER_A500
+>  config BATTERY_SURFACE
+>  	tristate "Battery driver for 7th-generation Microsoft Surface devices"
+>  	depends on SURFACE_AGGREGATOR_REGISTRY
+> +	depends on EFI
+>  	help
+>  	  Driver for battery devices connected via/managed by the Surface System
+>  	  Aggregator Module (SSAM).
+> diff --git a/drivers/power/supply/surface_battery.c b/drivers/power/supply/surface_battery.c
+> index dac19932c..b64590dc1 100644
+> --- a/drivers/power/supply/surface_battery.c
+> +++ b/drivers/power/supply/surface_battery.c
+> @@ -7,6 +7,7 @@
+>   */
+>  
+>  #include <linux/unaligned.h>
+> +#include <linux/efi.h>
+>  #include <linux/jiffies.h>
+>  #include <linux/kernel.h>
+>  #include <linux/module.h>
+> @@ -108,6 +109,41 @@ SSAM_DEFINE_SYNC_REQUEST_CL_W(ssam_bat_set_btp, __le32, {
+>  	.command_id      = 0x04,
+>  });
+>  
+> +/*
+> + * The Surface UEFI battery limit is a UEFI variable, not an SSAM request: the
+> + * EC only implements the policy and exposes the resulting state through the
+> + * protection event.  The variable holds a single enable flag; the limit itself
+> + * is fixed at 50% by the firmware.
+> + */
+> +#define SPWR_BATTERY_LIMIT_GUID \
+> +	EFI_GUID(0x41d9f172, 0xa9e9, 0x4f9f, 0x81, 0xa9, 0x13, 0x3e, 0x2d, \
+> +		 0x59, 0x02, 0xd4)
+> +#define SPWR_BATTERY_LIMIT_NAME	u"BatteryLimitEnable"
+> +
+> +static int spwr_battery_get_uefi_limit(bool *enabled)
+> +{
+> +	efi_guid_t guid = SPWR_BATTERY_LIMIT_GUID;
+> +	efi_char16_t name[] = SPWR_BATTERY_LIMIT_NAME;
+> +	unsigned long size = 16;
+> +	u32 attr;
+> +	u8 data[16];
+> +	efi_status_t status;
+> +	int ret;
+> +
+> +	ret = efivar_lock();
+> +	if (ret)
+> +		return -ENODATA;
+> +
+> +	status = efivar_get_variable(name, &guid, &attr, &size, data);
+> +	efivar_unlock();
+> +
+> +	if (status != EFI_SUCCESS || size < sizeof(u64))
+> +		return -ENODATA;
+> +
+> +	*enabled = get_unaligned_le64(data) != 0;
+> +	return 0;
+> +}
+> +
+>  
+>  /* -- Device structures. ---------------------------------------------------- */
+>  
+> @@ -134,6 +170,9 @@ struct spwr_battery_device {
+>  	struct spwr_bix bix;
+>  	struct spwr_bst bst;
+>  	u32 alarm;
+> +
+> +	bool limit_supported;
+> +	bool limit_enabled;
+>  };
+>  
+>  
+> @@ -438,6 +477,7 @@ static const enum power_supply_property spwr_battery_props_chg[] = {
+>  	POWER_SUPPLY_PROP_CHARGE_NOW,
+>  	POWER_SUPPLY_PROP_CAPACITY,
+>  	POWER_SUPPLY_PROP_CAPACITY_LEVEL,
+> +	POWER_SUPPLY_PROP_CHARGE_TYPE,
+>  	POWER_SUPPLY_PROP_MODEL_NAME,
+>  	POWER_SUPPLY_PROP_MANUFACTURER,
+>  	POWER_SUPPLY_PROP_SERIAL_NUMBER,
+> @@ -456,6 +496,7 @@ static const enum power_supply_property spwr_battery_props_eng[] = {
+>  	POWER_SUPPLY_PROP_ENERGY_NOW,
+>  	POWER_SUPPLY_PROP_CAPACITY,
+>  	POWER_SUPPLY_PROP_CAPACITY_LEVEL,
+> +	POWER_SUPPLY_PROP_CHARGE_TYPE,
+>  	POWER_SUPPLY_PROP_MODEL_NAME,
+>  	POWER_SUPPLY_PROP_MANUFACTURER,
+>  	POWER_SUPPLY_PROP_SERIAL_NUMBER,
+> @@ -580,6 +621,15 @@ static int spwr_battery_get_property(struct power_supply *psy, enum power_supply
+>  			status = -ENODATA;
+>  		break;
+>  
+> +	case POWER_SUPPLY_PROP_CHARGE_TYPE:
+> +		if (!bat->limit_supported) {
+> +			status = -ENODATA;
+> +			break;
+> +		}
+> +		val->intval = bat->limit_enabled ? POWER_SUPPLY_CHARGE_TYPE_LONGLIFE
+> +						 : POWER_SUPPLY_CHARGE_TYPE_STANDARD;
+> +		break;
+> +
+>  	case POWER_SUPPLY_PROP_VOLTAGE_MIN_DESIGN:
+>  		value = get_unaligned_le32(&bat->bix.design_voltage);
+>  		if (value != SPWR_BATTERY_VALUE_UNKNOWN)
+> @@ -776,6 +826,10 @@ static int spwr_battery_register(struct spwr_battery_device *bat)
+>  
+>  	mutex_unlock(&bat->lock);
+>  
+> +	bat->limit_supported = !spwr_battery_get_uefi_limit(&bat->limit_enabled);
+> +	if (!bat->limit_supported)
+> +		dev_dbg(&bat->sdev->dev, "UEFI battery limit not available\n");
+> +
+>  	bat->psy_desc.external_power_changed = spwr_external_power_changed;
+>  
+>  	switch (get_unaligned_le32(&bat->bix.power_unit)) {
+> @@ -875,6 +929,8 @@ static struct ssam_device_driver surface_battery_driver = {
+>  };
+>  module_ssam_device_driver(surface_battery_driver);
+>  
+> +MODULE_IMPORT_NS("EFIVAR");
+> +
+>  MODULE_AUTHOR("Maximilian Luz <luzmaximilian@gmail.com>");
+>  MODULE_DESCRIPTION("Battery driver for Surface System Aggregator Module");
+>  MODULE_LICENSE("GPL");
+> 
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 
-Thank you for the new measurements. Your updated BIOS (1.6.0) shows the same _CST values as our unit. Your P-core results also agree with our measurements: most C10 requests reach a deep state, and CC7 counts most of that time.
-
-We tested your two explanations on one LP E-core (CPU4) of our unit. We used the same method as the patch: enable one cpuidle state at a time, use hrt delayed events, and force launch distances beyond the target residency of the tested state.
-
-Result for 0x60 only (n=6,928 deep entries):
-
-  - Wake latency: p50 60.3 us, p99 76.4 us, maximum 122.7 us.
-  - Only 0.6 percent of the wakes were below 5 us.
-  - Median CC6% of the deep entries: 99.3.
-
-Result for 0x21 only (n=7,073):
-
-  - Wake latency: p50 58.5 us, p99 84.7 us, maximum 128.3 us.
-  - Only 2.0 percent of the wakes were below 5 us.
-  - Median CC6% of the deep entries: 96.1.
-
-These results show that neither explanation is correct:
-
-  - The deep requests on the E-cores do reach a deep state. The wake latency is in the tens of microseconds, as on the P-cores.
-  - The residency does accumulate. On the E-cores, this time appears in the CC6 counter for both hints. In our CPU4 data, the CC7 column does not appear at all. On the P-cores, the relation is inverted: C10 time appears in CC7 (mean 99.1 percent; CC6 about 0).
-
-Your turbostat results fit this attribution difference. The reading "%c7 = 0.00 with partial %c6 (15-40%)" is what real depth in CC6 looks like when the reader expects CC7. Please re-examine your natural-operation E-core numbers with this split in mind. The remaining difference from the ~90 percent requested may come from interruptions outside the controlled test windows. We cannot confirm this from our data.
-
-The P-core result raises another question. On CPU0, 94 percent of the 0x21 requests woke in less than 5 us, with CC6 near 0. On CPU4, about 90 percent of the same-hint requests reached a deep state. The behavior therefore depends on the core type. The kernel currently uses one state table for all cores, so this one table must describe two behaviors. The maintainers should decide how to handle this.
-
-We can run any configuration on this unit. The probe script is ready to share. You offered in August to run configurations on your unit; we can send you the method.
-
-We must also correct two statements in our patch changelog. The new data shows both statements need qualification:
-
-1. The changelog says that package-side counters cannot be read on this platform. This statement is too strong. In quieter test windows, the PC10 counter did accumulate (median about 51 percent across the CPU4 C3 deep entries). The zeros in the main runs happened because desktop activity kept the package from going idle. Direct MSR reads work. Only turbostat's WCL support is defective. We apologize for the incorrect statement.
-
-2. The maximum E-core 0x21 wake (128.3 us) is higher than the published C6S exit_latency of 90 us. We derived 90 us from CPU0 samples only, and we disclosed this limitation. The rounding rule of the patch gives 130 us for the combined worst case. We therefore plan a follow-up patch that changes C6S from 90 to 130. If the maintainers want to discuss per-core-type tables first, we can wait for that discussion. The C10 value of 160 still covers both cores (maxima 152.8 us and 122.7 us).
-
-Thank you also for the "above" counter baseline. About three quarters of the C10 entries end before the target residency. The pbe follow-up will select residencies from break-even measurements, not from ratios.
-
-Thank you again,
-Brett
+Tested-by: Haipeng Lin <jimmie.lin@gmail.com> # Surface Pro 11 (Snapdragon)
