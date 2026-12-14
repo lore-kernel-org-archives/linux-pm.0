@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239281;
-	b=hkn6TF/2AR536lt33QqWiVKnlnFLcLcxSFCv2CrQ2NRJhbH2EvpeejCUbA7U23EqeOOC
-	 7Ki+BelDrchUz3tNTZCEZ+aTXtRtU2Lvn1CMFEIwwEsy/56M9RIrywFFL6UA8RdcQyjOE
-	 3XmeqhGPKWo0FfB6coHiIwGY4XxKou01RRBvXgqODsQVnTAFTomq0rKnNTGFp+gGrAtMI
-	 r5kIZQF1AY9CiVJEf8hMsWd682nfMrvIyrqyuPQ1C+jrMqqSLv2+sPuf8EkvQ6VrRPb07
-	 oPXO+je4lWcsO+2lUrCc08qhSZig6KHJAuVOSVaYdUl4uh0N8xwu2iciEGMJDxrJwjQ==
+	t=1797239283;
+	b=P+GPxMmiMix9EqHcbDPeSjmfwxrOnh5SPBEMIG58rnmHGj9OSwZTSGcHDUuk4rC0ZJ7A
+	 0zSwh4O0u6yz0vho4a+oVmKKt4R3Oa9T9klD4kLUBMwGzyvq/OconeHRObDtkr8ogsJYB
+	 UskvR5wxf8gh9zksA/ZS4T4Z25eKJktqGbkIf6j5Kzb6imFeBHKbblAd8KRDuo8OTMpKg
+	 Jt6qiM8L/vGSjBUDmGF8bAka3X5q54yTtK0+L8RLe6HoKaBlTGjlby465YCdtAB4uyoru
+	 02/f3Nb81WiGfwvcP6Z/4z5G+aJY8umiryyoRuqYD6Ud1fwCel4JznGBSCjf6w108bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239283;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=f8oi0fC0htlZTk4tTxwXrBwDOOwLwmsVD9qmnvfZpvQ=;
-	b=UJZF7PFbu9cVX+hDqTDDCbe1Hbq8HQl+P7n0YFqp29UnbqDJGsSE4Sw+29TnR3uerATs
-	 xQ99viHujSh2CO728AvVUDFxkt0gXHLGrYys9Jvok/Z9gQvtNfzBgZH/AZFopafDMNbnR
-	 vbZ58WboBrfInAQUnGJz7C+VBRTZbvMoGpiI1Ud5Ap6wKXsWC91S7ll19I/DG+HFfJ9YO
-	 BcRKYNmPBHquQK9UForNS0H+uXh26CBt6JEpECY2f8lwYp5WpIqgwc2wqTQW71Wkir+Ec
-	 Pwsx4VETU5ZfwpGpRCHDfEMpa3udgyathunOYg7wbHtRn8qZL3SyA7kHPAYL1EvrVvQ==
+	bh=tiL1s6nAHOtpq/Tl67DR/sQyruPWhjZmbA0SPz68SG4=;
+	b=qHPWFIbNTwPJXZN6aE9/uiks0OkAopofcryB8wf9kO1iMJUCakxh0AmqZIyTZdOkhgtH
+	 QOGr9+UCWmmAZh21AjjSHNWXx7WuXBVcg8zoaKzZ9GBeZnuwjpT6lVA6VQJNjjLa+LZgt
+	 xmd3i7NV0xZE95Zlj+ihL/W0b0wdiCf210dSw3ANTRIjKD57vf8x+eINylwIMPY/IS5ER
+	 qxynImHzbvCrUJSaNTQaVSkcbPrWUJzyr1aM0FmkydepBmmee+yd8B7kj/HhwEyc9Th3G
+	 94MZ81PEV2VL9dHpJ1PXFwK+Z4G1m2wORtHBsw9r5eLhmGV0QX9eDgM+1+TyHJmL9Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wx3K49SC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=napr3eWk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCD826070DAB;
-	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E69376072398;
+	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wx3K49SC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F237C1F02821;
-	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=napr3eWk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2870B1F02828;
+	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239281;
-	bh=f8oi0fC0htlZTk4tTxwXrBwDOOwLwmsVD9qmnvfZpvQ=;
+	s=k20260515; t=1797239282;
+	bh=tiL1s6nAHOtpq/Tl67DR/sQyruPWhjZmbA0SPz68SG4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Wx3K49SCiNukRb9kkisBoUHCwmC+Ny+uXuWEr+4McRfnccpn3b5HZ0Cr5gTGS27Oi
-	 eYcAJo8+093p+Vh+DyrTaoJJ4hNFUf7dfn/gLa6df8CE3+IvJroKknY64fWL0N2twe
-	 BlpPGPSoAAuwReMtDqHSeonA/xYmgerYeFr2b2gkyHBq1YOQqS/3bWhM/bJnvHI0PX
-	 HTUGufei/qp/UyIhezVSYuRB5FMywtQVkVAX4jJBT3LOTHNsWDP9OPYqfCq3bmI4Ic
-	 nQSgZfhxn++e72dEFyeLDZUnfnw9mV+raAn4xd1QMaAqAILul0eoF7ACT5cwIaZeFM
-	 7iiaX9Vo3st5g==
-Date: Mon, 14 Dec 2026 10:07:58 +0100
+	b=napr3eWk8gAaDWBwIDnUphGir/ghqX84/7JzFvA99mr8uP1twBjuTaHViQAluk+2y
+	 E0L5A+czr3p47bWDvsbbfnkJaL35al3FSOFiacqgTs1jomcTsa6kU0g6AGtteZmiG0
+	 EYc9/92g1sIEKRlDZRxbziU+rathCua6VPTFcPXHR4IDqecFo4nT9POvbQKYos80R2
+	 B2lfrIcn0ZVrcTzna3NQch+gqwzmyArTn7jyWQwGr0/suVmRAkbFBJ2yV8ocTbo8Hm
+	 r/xjyyy42q6pqKlW0jp+H2I31fFu9VNWhSDUdrMsPEz3c15R6CMRjs3dUUTvgRI5H+
+	 5zej/TP6RNS2g==
+Date: Mon, 14 Dec 2026 10:07:59 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-kernel@vger.kernel.org, 
-	Sebastian Reichel <sre@kernel.org>, linux-pm@vger.kernel.org
-Subject: Re: [PATCH] power: supply: ds2760: disable work before destroying
- its wq
-Message-ID: <20261214-chirpy-beluga-of-purring-dfcabf@quoll>
-References: <20261212092826.2752938-1-haojiang@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: sre@kernel.org, linux-kernel@vger.kernel.org, 
+	andy.shevchenko@gmail.com, linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org, 
+	matthias.bgg@gmail.com, linux-mediatek@lists.infradead.org, 
+	angelogioacchino.delregno@collabora.com, stable@vger.kernel.org, chiaen_wu@richtek.com
+Subject: Re: [PATCH] power: supply: mt6370-charger: Init attach_lock before
+ registering psy
+Message-ID: <20261214-russet-oriole-from-saturn-64ced2@quoll>
+References: <20261212074113.3138834-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,70 +61,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212092826.2752938-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212074113.3138834-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:28:26 +0800, Hao Jiang wrote:
-> w1_ds2760_remove_slave() cancels di->monitor_work and destroys
-> di->monitor_wqueue (drivers/power/supply/ds2760_battery.c:727-728) while the
-> power supply registered by devm_power_supply_register() (ds2760_battery.c:695)
-> is still registered.  It is unregistered later from devres_release_all(),
-> after device_unregister(&sl->dev) (drivers/w1/w1.c:807-808).  Until
-> power_supply_unregister() sets psy->removing (power_supply_core.c:1959),
-> power_supply_external_power_changed() can still call
-> ds2760_battery_external_power_changed(), which runs
-> mod_delayed_work(di->monitor_wqueue, &di->monitor_work, HZ/10)
-> (ds2760_battery.c:487).  destroy_workqueue() frees the workqueue through RCU,
-> so the delayed timer armed inside that window fires on a freed workqueue and
-> __queue_work() dereferences it.  The callback has to arrive between
-> destroy_workqueue() and psy->removing = true, so the window is short.
+On Sat, 12 Dec 2026 15:41:12 +0800, Yuanfu Xie wrote:
+> mt6370_chg_probe() calls mt6370_chg_init_psy(), which registers the
+> power supply device, before devm_mutex_init() initializes
+> priv->attach_lock. Once devm_power_supply_register() returns, the psy
+> device is visible in /sys/class/power_supply/ and psy->use_cnt > 0, so
+> a read of the "online" attribute reaches mt6370_chg_get_online(), which
+> executes mutex_lock(&priv->attach_lock) on a mutex that is still all
+> zeroes from the devm_kzalloc_obj() allocation. With CONFIG_DEBUG_MUTEXES
+> this triggers DEBUG_LOCKS_WARN_ON(lock->magic != lock) in
+> __mutex_lock(). On a kernel without the debug options the read is
+> silently unlocked, and a write to "online" (root-writable) in the same
+> window calls queue_work(priv->wq, ...) while priv->wq is still NULL.
 > 
-> The KASAN report below was captured on 7.4-rc6 (292ac9b693fa) with the
-> unmodified ds2760_battery module, and the same report reproduces on current
-> mainline (07aa4b02beee).
+> The warning below is from a Linux 7.4.0-rc6 QEMU guest with
+> CONFIG_DEBUG_MUTEXES=y, CONFIG_PROVE_LOCKING=y and KASAN, with the
+> driver built unchanged as a module and the device created by a stub
+> platform device; a helper module held the window open for 1 s by
+> pausing the return of devm_power_supply_register() while an
+> unprivileged read of the "online" attribute landed inside it:
 > 
-> Replace cancel_delayed_work_sync() with disable_delayed_work_sync() before
-> destroy_workqueue().  disable_delayed_work_sync() disables, cancels and
-> drains the work item: once the disable count is set, later mod_delayed_work()
-> calls from ds2760_battery_external_power_changed() are dropped by the
-> workqueue core, including one that races with the removal.  The monitor work
-> is only queued from that callback, from the tail of ds2760_battery_work() and
-> from the PM notifier, which is unregistered just above, so no path can queue
-> it after the disable.  destroy_workqueue() stays where it is and cannot be
-> reached by a work item any more.  disable_delayed_work_sync() is already
-> declared in include/linux/workqueue.h and exported by kernel/workqueue.c, so
-> the change is self-contained.
+>  DEBUG_LOCKS_WARN_ON(lock->magic != lock)
+>  WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0xa5d/0x1510, CPU#1: cat/87
+>  Call Trace:
+>   <TASK>
+>   mt6370_chg_get_property+0xbc/0x500 [mt6370_charger]
+>   ? __power_supply_get_property.part.0+0x87/0x260
+>   power_supply_get_property+0x78/0xc0
+>   power_supply_format_property+0x165/0x570
+>   dev_attr_show+0x3b/0x90
+>   sysfs_kf_seq_show+0x129/0x1b0
+>   seq_read_iter+0x2a3/0x7d0
+>   </TASK>
 > 
-> Fixes: fe0e3153acfe ("[BATTERY] 1-Wire ds2760 chip battery driver")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> Move the psy registration after the attach_lock, workqueue and delayed
+> work initialization so that the lock and the workqueue are ready before
+> the device becomes visible. Registering the psy last would also make
+> devres unregister it first on the failure and unbind paths, while
+> devm_work_autocancel() cancels bc12_work later, and bc12_work calls
+> power_supply_changed(priv->psy). Add a devm action after the psy
+> registration that cancels bc12_work, so the work is quiesced before the
+> psy is unregistered. The moved block only depends on priv, and on the
+> failure exits between the old and the new position the psy has not been
+> registered yet, so no other error path changes.
+> 
+> Fixes: 233cb8a47d65 ("power: supply: mt6370: Add MediaTek MT6370 charger driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) and on current mainline
-> (07aa4b02beee) with CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y and
-> kasan_multi_shot=1.  A stub w1 master registers a ds2760 slave, and a helper
-> calls power_supply_external_power_changed() for it while the slave is being
-> removed; a sleeping release action on the slave device's devres list keeps
-> the teardown window open.  Without this patch the report below appears in
-> 3/3 runs on 7.4-rc6 and in 1/1 run on mainline.  With this patch it does not
-> appear, and the helper is seen entering the window before it closes.
-> A reproducer is available privately on request.
+>  drivers/power/supply/mt6370-charger.c | 19 +++++++++++++++----
+>  1 file changed, 15 insertions(+), 4 deletions(-)
 > 
-> [    8.268846] workqueue: cannot queue ds2760_battery_work [ds2760_battery] on wq ds2760-battery.0
-> [   10.706725] BUG: KASAN: slab-use-after-free in __queue_work+0x91/0xaa0
-> [   10.706748] Read of size 4 at addr ffff88800be8f1c0 by task swapper/1/0
-> [   10.706973]  __queue_work+0x91/0xaa0
-> [   10.707071]  ? __pfx_delayed_work_timer_fn+0x10/0x10
-> [   10.707085]  call_timer_fn+0x120/0x3a0
-> [   10.707179]  __run_timers+0x30f/0x560
-> [   10.707981] Allocated by task 73:
-> [   10.708036]  __alloc_workqueue+0x78/0xb40
-> [   10.708061]  w1_ds2760_add_slave+0x43d/0x5c0 [ds2760_battery]
-> [   10.708218] Freed by task 0:
-> [   10.708270]  kfree+0x31f/0x500
-> [   10.708281]  rcu_core+0x3f8/0xdc0
+> Tested on a Linux 7.4-rc6 kernel with CONFIG_DEBUG_MUTEXES=y,
+> CONFIG_PROVE_LOCKING=y and KASAN, with the driver built unchanged as a
+> module and the device created by a stub platform device. Reading the
+> "online" attribute inside the window after devm_power_supply_register()
+> returned produced the warning shown above in 4/4 runs without this
+> patch; with this patch applied, the same run produced no warning 1/1.
+> These runs used a kprobe_widen helper module to hold the window open
+> for 1 s; the natural window is the few instructions between
+> devm_power_supply_register() returning and devm_mutex_init(), and the
+> unwidened case was not demonstrated. On torvalds/master this patch was
+> only applied with git am and checked with checkpatch.pl --strict.
 > 
->  drivers/power/supply/ds2760_battery.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
