@@ -1,111 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797233252;
-	b=HfqsPG/w1qGUU51fSR+1ok/07sWldXod0uuJBeIeuIZGIB712ZEDr2aFkeIfUgI+1beq
-	 Kb2csOu4poVWqlfKhoPIEm/pdtsfyneCuGQ+oMuBpeQbO6HTuTJEVeItPwk8ZBV8aUf1M
-	 kuViMUofzJRbhdyyierxsewZ8ck9Hv9GXGvku0FYbSJDFNuEHKKt7ATvCfu2VQ76o6LDs
-	 gCF1VMh49136xhUAFkpjSi16AVGz/ovUZCPAKO0JqQ+hUJ2xk88sqtvfc2K7BjFll882A
-	 cUVAhYrSD/NtpkFYqpXuHudz1UwOBg3iZy+uEt2iFWDLnjgp9jcJR796ymBojVoA+Tg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797233252;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=BKO2oKikH5OGmbyNOw3G2kkqazKZx2eytpm30qg/bHI=;
-	b=RtCA1/Jx6bplmT3QKbRMlqPxm1M67bj36+FahY3OscJmjaru+AdBGukAfdUnPEyKalMq
-	 V+wDUH6rz2K/Dn894GxZv+8wfqDJMAvACc81QJ+yN5XqC0ByXTy7OyxaR0cvSDYuwt6vk
-	 ZCb50KZEqkGAQov3GEZRhKIEWgCmlYabK1yd46sC7hEjJmybzoklBx4GOz2FGn8zD00Kd
-	 sVCdZE1MqJYpO3vypx+q2bC8z6DVMZ/3YbM27ytRjSFAzSYsMeMEN25gEy6UrnCKv9PeB
-	 p0oUxR+f35KWAVAb738iJMBc54jHCYqiIzk7SxFtN0Ddiq1poWxoum1LGpXKSdljtpw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aQXsbT+M;
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797234383;
+	b=vjsZuU0F83S4O5vLEDXwGM1DswTdIqrpH4z5xXcH7Tb0tiQNAWGmBxZUEoL2c+Jppfph
+	 NNjOnNb2WYSjNjA7GljX2MmIN+C3poB+tRzn3ri/ftQ0GcVxbR06vwHi2qma3YtbK2jhg
+	 s5+szB/ZQSVOYe1mXnvX2Nv76Ww8d+plCWyVdIKOdi43H7xtddCorjsH1qit4G96SqpBm
+	 OOltFaXGsPEh0yRZBW8BrEUtlGH79FJnV1T5rJXwzDOqlxf8YUaRgQL8A1xINhS5r/JPG
+	 g8lohMVM1gcxhgJLyKC0BTqen9k+wk9TxuEZkAy2PPi1LpueL6bIAVlJrS6fH2ohyvA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234383;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=EQEYUl96QmMBAr3NUPQyfh2vJqsx5uY84ivRv3mlbCg=;
+	b=e8eYPRGiCxrA1FTAyGaq+8I9PZ5v6B0wpKVs51YHGUfUdrr/rfNSnOO/T8rI055SdGmm
+	 lHbNf5xoQPtcxUTrUrdX7Inb8VVTus5UM1O9Xct1WwlUOj1iDXyImgreVN6S04asziCPj
+	 5YJfjm/zrYCZwLgWG45lQHil8sO/2uIoCzY3Y//Lrr/Xx0mDSzOIMEPWQg2h77CxX4wUc
+	 mZ67MxcKJwc4TNK6mu/WGBNoN8qgahrCYI48c1Dnn6vmTaHVSxeybCrHOdUy0/Wu41uSd
+	 St06bVISLDmtnGYIUA2Ov1mcLcje4CRQjDg13TknCcslBBuDUEaJAMpOeej4whxOFNg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=QOYVimxL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+Received: from sender-of-o53.zoho.in (sender-of-o53.zoho.in [103.117.158.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEE9A606A696
-	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 07:27:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEE9A606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9018E606A327;
+	Mon, 14 Dec 2026 07:46:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9018E606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aQXsbT+M
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c55e785b41fso332421466b.2
-        for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 23:27:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797233250; x=1797838050; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=BKO2oKikH5OGmbyNOw3G2kkqazKZx2eytpm30qg/bHI=;
-        b=aQXsbT+Md6UoZEjxjIrJyZQrvAww9b5nfEYC7aSz5UQWEI2dcTWYWFU7X3wNenZh4M
-         E/6Wd0ADWG70nSGbfs+0uTWLkWKRhQ5lwV2BmwwuwSNSdpsAV+vM8EXQZsWVAQjlLpaP
-         UWtBHr+6P/fzzgFWsv1n6faYHjmjRkyO6nBAuAqH8RKePdJeUVHwQgzqPnfJz0VM9QBD
-         b3WVhGoFSK49bSvaRZZ4XUeeis2Nbf3G6n2L0OD9sK/IsV/IQfLKTEoG1cbBq0OBj0HJ
-         lxygNXLxi5vAWKTbm0gnPSyo6Ll82cnDhQ4tk6JDm/dOei8a25Ea4Tq/82EBaFQKJaXY
-         vjaA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797233250; x=1797838050;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BKO2oKikH5OGmbyNOw3G2kkqazKZx2eytpm30qg/bHI=;
-        b=onbShJCn6qarDrCKZLGOZn3BA6ps+AuKSNQENeo3iw8w5ErWNiqfbuw55RHm12M+ri
-         xMFi+Dsj0AWS7wSvzyEX2ypjl1zbhaqQEiM6LEPkpikQd3zXIhooaCkxZoCFaOhZvZOX
-         Bhk0x9+VLihfbiV6PanHZQ453RxniMUnzkMU85WYocrOUAFo3MXsm+fOCrc7PVbgDSHR
-         3A9WzgCqAPHBp3aoy3y8vJkfPKmFTfQVENazTiSnL3BczELZGB9SDYKZH/4n2iVe3/xc
-         5mJGFIrm7WH4PZVnT9aBpzk8ebawMFGon/DDKjOUOrk/klyJxcGPKn5jD7iIPOmqUtiY
-         nGrg==
-X-Forwarded-Encrypted: i=1; AL+hErHDOZFiExX4Pww4KWg8YWLggls+5L+hHZz8NyeTHZ1wEH2Ie/dnNNEKeUgelRyFK4F4G/fJk0CPjg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFzn8mjB665HC8u/4QwAPeTTbrUGRP3SvO0ZhtB1pwVbDRqBhBY
-	05+n/qcnLdNzsTVhT7S3tU05e0KTC/wc8iW88T2AyS+ZAn2rK+5+pnzc
-X-Gm-Gg: AZFdTZeNUQpqAWNcvDKyLMwUcik7fAumEzyWKHoM/BTAiU+hzPnbG9Ng/Q5B7zaGExi
-	Mn3VhGVxjqVzJCcx9/u8jF2vE+TbgXqooHFQcTYuLLXm1IDfzhJi16jYyVutFP4hQdf8ww6ro0K
-	6SxGMFFLZjwi9PcxipbCohj2e9C3mez7Qtuq2dTHS2zHZZfcg6Wq8fc/KNwRuk3MT1MZLYZAhp1
-	3QWardXmNpJ5JIZtcDKIX++LM1dDTDmK49yGuaxh/GUuhtebn+UVMNmgxFPKykZjFYbNWFA8S9y
-	nIEtWkz/cr8rRVh5zNqhaWtDGZEjJo4kucnUCUel8ptA3wb1a7gWVXqbv435X5Ramej8ZaIqTCi
-	BFkwroQX0YDmONA/IscHDji+oMDlcRG3fF6x+w82QtRdMDzM1ywBJHVZxGiaf/AO8Te6ICdF5F2
-	qYUEghcBuo8QB7QD88lij+4p0hKxcp4wPcLtHQGYxZurTs5+omBJaGhl5yVoJ0snfZDS8ta1FS8
-	FXLm/6YvGKVC/iTala78zCN2ZChRRpGgt3qIgV4U68VYCyRueKgTNxEEkKNCMtBw4ilzevY00ex
-	3oi+dP2wR8WR/2wn/pY+p4+S8g==
-X-Received: by 2002:a17:907:9408:b0:c55:8b99:e60b with SMTP id a640c23a62f3a-c55eddb114dmr365688666b.48.1797233249609;
-        Sun, 13 Dec 2026 23:27:29 -0800 (PST)
-Received: from localhost ([2a02:8071:50c4:c600:bfe9:2afd:b7e0:2df])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017fe359sm145637666b.75.2026.12.13.23.27.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 23:27:29 -0800 (PST)
-From: Wadim Mueller <wafgo01@gmail.com>
-To: Alessio Ferri <alessio.ferri@mythread.it>
-Cc: anand.gore@broadcom.com,
-	arend.vanspriel@broadcom.com,
-	bcm-kernel-feedback-list@broadcom.com,
-	brcm80211-dev-list.pdl@broadcom.com,
-	brcm80211@lists.linux.dev,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	florian.fainelli@broadcom.com,
-	johannes@sipsolutions.net,
-	krzk+dt@kernel.org,
-	kursad.oney@broadcom.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-wireless@vger.kernel.org,
-	robh@kernel.org,
-	ulfh@kernel.org,
-	william.zhang@broadcom.com,
-	zajec5@gmail.com
-Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622 802.11ax MAC
-Date: Mon, 14 Dec 2026 08:27:21 +0100
-Message-ID: <20261214072724.2754410-1-wafgo01@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213165920.492db17b@fedora>
-References: <20261213113411.2139181-1-wafgo01@gmail.com> <20261213165920.492db17b@fedora>
+	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=QOYVimxL
+ARC-Seal: i=1; a=rsa-sha256; t=1797234372; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=WSP1fcOBd97HdRbw6BaWuNRcrR9T/06isdEbv/VdjrzvCAEtVvPhjA4pKEzAyNmh6tZr9IyNg7YNfLtreq6owwycrDMNgyix64QtO5REQGi4bRcly5bxmRsOYzw66RsxAk4pHAB1Ka4BmzE/con4g/hhjRyBQyxjB0iJZ6wY/rc=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797234372; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=EQEYUl96QmMBAr3NUPQyfh2vJqsx5uY84ivRv3mlbCg=; 
+	b=DZ98e2ERt5qeQMOxNPDYRVGRLtj183WeMvuOblIw3TMfjpiO2L7syq4MM0J+V1Eu2KGAxukgmeVfryKko5CnPi/a9AcFPLSoUdioQht6W4pgASSxxd4esTUNDZERrZvuPTCZNtWGCDOX03XlUDmaU/97QgagZoTfJPnfe1Zyhqs=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=QOYVimxLua9oqC1CnLaE64p7H5aMuihFYM3+V/wRSIKDL0xkWzpKfIxFvaD/lKUunNHzujD8+30/C1eRGUmKhMZ6EfYxEq0UDazaF/DZlYKwT0aTyD3GdeZEOVB3zHbuoGBoZN0pN06MaYYE5qjXax15/8S/6heCnoVXzruxiIg=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=EQEYUl96QmMBAr3NUPQyfh2vJqsx5uY84ivRv3mlbCg=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797234372173276.7262633421078;
+	Mon, 14 Dec 2026 13:16:12 +0530 (IST)
+From: Aditya Choudhury <mail@inferno0230.in>
+Date: Mon, 14 Dec 2026 07:46:02 +0000
+Subject: [PATCH 1/2] dt-bindings: interconnect: document the RPMh
+ Network-On-Chip Interconnect in Qualcomm Camano SoC
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -115,35 +60,321 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-camano-icc-v1-1-c033a3a011a0@inferno0230.in>
+References: <20261214-camano-icc-v1-0-c033a3a011a0@inferno0230.in>
+In-Reply-To: <20261214-camano-icc-v1-0-c033a3a011a0@inferno0230.in>
+To: Georgi Djakov <djakov@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Aditya Choudhury <mail@inferno0230.in>
+X-Mailer: b4 0.15.2
+X-ZohoMailClient: External
 
-Hi Alessio,
+Document the RPMh Network-On-Chip Interconnect of the Camano (e.g.
+SM7550) SoC.
 
-On Sun, 13 Dec 2026 16:59:20 +0100, Alessio Ferri wrote:
-> if you share a mmio trace (or a mmio-like trace) from the proprietary
-> wl with me plus your nvram, I can try to generate the proper
-> calibration code, so it will actually works on other devices.
+Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+---
+ .../bindings/interconnect/qcom,camano-rpmh.yaml    | 136 ++++++++++++++++++++
+ .../dt-bindings/interconnect/qcom,camano-rpmh.h    | 143 +++++++++++++++++++++
+ 2 files changed, 279 insertions(+)
 
-Thanks, this sounds very useful. Before I collect data, some questions:
+diff --git a/Documentation/devicetree/bindings/interconnect/qcom,camano-rpmh.yaml b/Documentation/devicetree/bindings/interconnect/qcom,camano-rpmh.yaml
+new file mode 100644
+index 000000000000..d5f3682b3d09
+--- /dev/null
++++ b/Documentation/devicetree/bindings/interconnect/qcom,camano-rpmh.yaml
+@@ -0,0 +1,136 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/interconnect/qcom,camano-rpmh.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm RPMh Network-On-Chip Interconnect on Camano SoC
++
++maintainers:
++  - Aditya Choudhury <mail@inferno0230.in>
++
++description: |
++  RPMh interconnect providers support system bandwidth requirements through
++  RPMh hardware accelerators known as Bus Clock Manager (BCM). The provider is
++  able to communicate with the BCM through the Resource State Coordinator (RSC)
++  associated with each execution environment. Provider nodes must point to at
++  least one RPMh device child node pertaining to their RSC and each provider
++  can map to multiple RPMh resources.
++
++  See also: include/dt-bindings/interconnect/qcom,camano-rpmh.h
++
++properties:
++  compatible:
++    enum:
++      - qcom,camano-aggre1-noc
++      - qcom,camano-aggre2-noc
++      - qcom,camano-clk-virt
++      - qcom,camano-cnoc-cfg
++      - qcom,camano-cnoc-main
++      - qcom,camano-gem-noc
++      - qcom,camano-lpass-ag-noc
++      - qcom,camano-mc-virt
++      - qcom,camano-mmss-noc
++      - qcom,camano-nsp-noc
++      - qcom,camano-pcie-anoc
++      - qcom,camano-system-noc
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    minItems: 1
++    maxItems: 2
++
++required:
++  - compatible
++
++allOf:
++  - $ref: qcom,rpmh-common.yaml#
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,camano-clk-virt
++              - qcom,camano-mc-virt
++    then:
++      properties:
++        reg: false
++    else:
++      required:
++        - reg
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,camano-pcie-anoc
++    then:
++      properties:
++        clocks:
++          items:
++            - description: aggre-NOC PCIe AXI clock
++            - description: cfg-NOC PCIe a-NOC AHB clock
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,camano-aggre1-noc
++    then:
++      properties:
++        clocks:
++          items:
++            - description: aggre USB3 PRIM AXI clock
++            - description: aggre UFS PHY AXI clock
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,camano-aggre2-noc
++    then:
++      properties:
++        clocks:
++          items:
++            - description: RPMH CC IPA clock
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,camano-aggre1-noc
++              - qcom,camano-aggre2-noc
++              - qcom,camano-pcie-anoc
++    then:
++      required:
++        - clocks
++    else:
++      properties:
++        clocks: false
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/qcom,camano-gcc.h>
++
++    interconnect-0 {
++        compatible = "qcom,camano-clk-virt";
++        #interconnect-cells = <2>;
++        qcom,bcm-voters = <&apps_bcm_voter>;
++    };
++
++    interconnect@16e0000 {
++        compatible = "qcom,camano-aggre1-noc";
++        reg = <0x016e0000 0x14400>;
++        #interconnect-cells = <2>;
++        clocks = <&gcc GCC_AGGRE_USB3_PRIM_AXI_CLK>,
++                 <&gcc GCC_AGGRE_UFS_PHY_AXI_CLK>;
++        qcom,bcm-voters = <&apps_bcm_voter>;
++    };
+diff --git a/include/dt-bindings/interconnect/qcom,camano-rpmh.h b/include/dt-bindings/interconnect/qcom,camano-rpmh.h
+new file mode 100644
+index 000000000000..a4a4e69425bd
+--- /dev/null
++++ b/include/dt-bindings/interconnect/qcom,camano-rpmh.h
+@@ -0,0 +1,143 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++/*
++ * Copyright (c) 2023, Qualcomm Innovation Center, Inc. All rights reserved.
++ * Copyright (c) 2026, Aditya Choudhury <mail@inferno0230.in>
++ */
++
++#ifndef __DT_BINDINGS_INTERCONNECT_QCOM_CAMANO_H
++#define __DT_BINDINGS_INTERCONNECT_QCOM_CAMANO_H
++
++#define MASTER_QUP_1				0
++#define MASTER_SDCC_1				1
++#define MASTER_UFS_MEM				2
++#define MASTER_USB3_0				3
++#define SLAVE_A1NOC_SNOC			4
++
++#define MASTER_QDSS_BAM				0
++#define MASTER_QSPI_0				1
++#define MASTER_QUP_0				2
++#define MASTER_CNOC_A2NOC			3
++#define MASTER_CRYPTO				4
++#define MASTER_IPA				5
++#define MASTER_QDSS_ETR				6
++#define MASTER_QDSS_ETR_1			7
++#define MASTER_SDCC_2				8
++#define SLAVE_A2NOC_SNOC			9
++
++#define MASTER_QUP_CORE_0			0
++#define MASTER_QUP_CORE_1			1
++#define SLAVE_QUP_CORE_0			2
++#define SLAVE_QUP_CORE_1			3
++
++#define MASTER_CNOC_CFG				0
++#define SLAVE_AHB2PHY_SOUTH			1
++#define SLAVE_AHB2PHY_NORTH			2
++#define SLAVE_CAMERA_CFG			3
++#define SLAVE_CLK_CTL				4
++#define SLAVE_CDSP_CFG				5
++#define SLAVE_RBCPR_CX_CFG			6
++#define SLAVE_RBCPR_MXA_CFG			7
++#define SLAVE_RBCPR_MXC_CFG			8
++#define SLAVE_CRYPTO_0_CFG			9
++#define SLAVE_CX_RDPM				10
++#define SLAVE_DISPLAY_CFG			11
++#define SLAVE_GFX3D_CFG				12
++#define SLAVE_IMEM_CFG				13
++#define SLAVE_CNOC_MSS				14
++#define SLAVE_MX_RDPM				15
++#define SLAVE_PCIE_0_CFG			16
++#define SLAVE_PDM				17
++#define SLAVE_PRNG				18
++#define SLAVE_QDSS_CFG				19
++#define SLAVE_QSPI_0				20
++#define SLAVE_QUP_0				21
++#define SLAVE_QUP_1				22
++#define SLAVE_SDC1				23
++#define SLAVE_SDCC_2				24
++#define SLAVE_TCSR				25
++#define SLAVE_TLMM				26
++#define SLAVE_UFS_MEM_CFG			27
++#define SLAVE_USB3_0				28
++#define SLAVE_VENUS_CFG				29
++#define SLAVE_VSENSE_CTRL_CFG			30
++#define SLAVE_LPASS_QTB_CFG			31
++#define SLAVE_CNOC_MNOC_CFG			32
++#define SLAVE_NSP_QTB_CFG			33
++#define SLAVE_PCIE_ANOC_CFG			34
++#define SLAVE_QDSS_STM				35
++#define SLAVE_TCU				36
++
++#define MASTER_GEM_NOC_CNOC			0
++#define MASTER_GEM_NOC_PCIE_SNOC		1
++#define SLAVE_AOSS				2
++#define SLAVE_APPSS				3
++#define SLAVE_IPA_CFG				4
++#define SLAVE_IPC_ROUTER_CFG			5
++#define SLAVE_LPASS				6
++#define SLAVE_TME_CFG				7
++#define SLAVE_CNOC_CFG				8
++#define SLAVE_DDRSS_CFG				9
++#define SLAVE_BOOT_IMEM				10
++#define SLAVE_BOOT_IMEM_2			11
++#define SLAVE_IMEM				12
++#define SLAVE_PCIE_0				13
++
++#define MASTER_GPU_TCU				0
++#define MASTER_SYS_TCU				1
++#define MASTER_APPSS_PROC			2
++#define MASTER_GFX3D				3
++#define MASTER_LPASS_GEM_NOC			4
++#define MASTER_MSS_PROC				5
++#define MASTER_MNOC_HF_MEM_NOC			6
++#define MASTER_MNOC_SF_MEM_NOC			7
++#define MASTER_COMPUTE_NOC			8
++#define MASTER_ANOC_PCIE_GEM_NOC		9
++#define MASTER_SNOC_GC_MEM_NOC			10
++#define MASTER_SNOC_SF_MEM_NOC			11
++#define MASTER_WLAN_Q6				12
++#define SLAVE_GEM_NOC_CNOC			13
++#define SLAVE_LLCC				14
++#define SLAVE_MEM_NOC_PCIE_SNOC			15
++
++#define MASTER_CNOC_LPASS_AG_NOC		0
++#define MASTER_LPASS_PROC			1
++#define SLAVE_LPASS_CORE_CFG			2
++#define SLAVE_LPASS_LPI_CFG			3
++#define SLAVE_LPASS_MPU_CFG			4
++#define SLAVE_LPASS_TOP_CFG			5
++#define SLAVE_LPASS_ANOC			6
++#define SLAVE_SERVICES_LPASS_AML_NOC		7
++#define SLAVE_SERVICE_LPASS_AG_NOC		8
++
++#define MASTER_LLCC				0
++#define SLAVE_EBI1				1
++
++#define MASTER_CAMNOC_HF			0
++#define MASTER_CAMNOC_ICP			1
++#define MASTER_CAMNOC_SF			2
++#define MASTER_MDP				3
++#define MASTER_VIDEO				4
++#define MASTER_VIDEO_PROC			5
++#define MASTER_CNOC_MNOC_CFG			6
++#define SLAVE_MNOC_HF_MEM_NOC			7
++#define SLAVE_MNOC_SF_MEM_NOC			8
++#define SLAVE_SERVICE_MNOC			9
++
++#define MASTER_CDSP_NOC_CFG			0
++#define MASTER_CDSP_PROC			1
++#define SLAVE_CDSP_MEM_NOC			2
++#define SLAVE_SERVICE_NSP_NOC			3
++
++#define MASTER_PCIE_ANOC_CFG			0
++#define MASTER_PCIE_0				1
++#define SLAVE_ANOC_PCIE_GEM_NOC			2
++#define SLAVE_SERVICE_PCIE_ANOC			3
++
++#define MASTER_GIC_AHB				0
++#define MASTER_A1NOC_SNOC			1
++#define MASTER_A2NOC_SNOC			2
++#define MASTER_GIC				3
++#define SLAVE_SNOC_GEM_NOC_GC			4
++#define SLAVE_SNOC_GEM_NOC_SF			5
++
++#endif
 
-- What exactly do you need in the trace? Every register write in order
-  (addr, value, read or write) from wl load up to "radio up", and again
-  for one channel change? Or also the PHY table and radio accesses
-  (they go through indirect address/data registers)?
-- How did you trace on bcm4352/4360? I guess mmiotrace on x86 with
-  PCIe. Here the d11 cores are inside an ARM SoC and wl.ko is a closed
-  module for a 4.1 kernel, so there is no mmiotrace. I would need to
-  hook the vendor register accessors myself. If you have a tool for
-  this, please tell me.
-- Today I have register, PHY table and radio dumps of the running
-  vendor driver after init and per channel, not a write trace. Is this
-  already enough for a first step?
-- Which NVRAM values do you use? I can send the WLAN related part
-  (pa*, rxgains, tssi, etc.) off-list, without secrets.
+-- 
+2.56.1
 
-And where is your code for bcm4352/4360, so I can see how you turn
-the trace into calibration code?
-
-Thanks,
-Wadim
