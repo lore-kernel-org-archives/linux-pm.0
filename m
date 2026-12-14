@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259487;
-	b=CGyy+nd0ejd5hw5vT0Wx4xMtFiLzuvk3r0rGeFskeZxJUgJ4ozCCSMKFJN/9OmT8vz1K
-	 IDFRVsPjz0hInwiQKer+f54QM75qODnmiZDAM9UJOWvL47tLr5j1TZg7yR4p8mBhe2KE9
-	 jmPunJM+rqbpD3IeYlwWF+3VEq/GNO1IVAFVwS7CtyrzqqsWrhrg3G0PyqdgBn+qkTSAt
-	 FfD3D6D8n9sfuU3AiZJ0AsDcoWKo6jyyx1aDNg7SOGZKsRd+gUMGycmCFKZqeOINeaaUd
-	 nImoTrH+KPFXJBgwv0DQwECcoxGsnIf9hM7l19sURzGwr91S9ZkPYODYqx7Re9YiZ2Q==
+	t=1797259495;
+	b=keFvHZEO1iLgBosDubolIfQgXkWrgVvYqfTCLk8p27nsjOtyjE+//X4lF2Ki7HsSJtCi
+	 LG/XkUcBvYTZWbTZhM9qA8rAWqfCjBYXIsaTGMKK03Xlbgo8BkMcHjr6O+wBd+QU7Al8n
+	 yNU/gBEFh/4KmTVXXoS74B1YNzgNHsTEjfKo1iI7JD3C5s/G2b3GAiwGnVYfESHTIx/4c
+	 zBYWCKqON7FN1Wt9pwxMkly+D5UDQqyuXfBOlX1+I9oIwaVllHqe6ajPZSFtjWHmK2WS9
+	 RHNJAUu50pB1csSIZ9Ld8DbqSe7CCbc5nIXeppfU8kyyFnstmjAgkpJiMC0fpdIoJjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259487;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259495;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=56ELcE58x/yh1R/AjqYxnu/zOOPNZWaER22GrRAPg4o=;
-	b=T53eWPVmkU+8wW0fhrnV+m/DFBkF6n9NPc6nmU5GylMpjysKl+eFDGGWkHfYSv05VrAV
-	 246M2boKgFmDqbt53RiObOt529dltjYXZlf/hBnq+OZOfbFjZ51yVtVnmLhpeEKNsWDxS
-	 pyOJ8i1/cjsYssQvYGZHqwDgQPI18WmMbiSzhDOae0kftxtpcVmVIt9HkM3yUzvOxk8Gb
-	 RGkJDDqeCjw04Lzg320o3XtdfXRG+zLMw5baRX+ctNy7mdEoGAQQx6ib1rzmA4rkjjCkw
-	 Oq5Xtlohwtej56sr7YZv+MsC8UVEXcIz5VX6zn+fXdKaXK4/aP5Ij8vsVNZBjL6wHIw==
+	bh=Xbx0lkyEH1jdcxoxNWiUBHwzx5Nfc6UsYeAtIegNYWU=;
+	b=4IykNQSt8KytPJizkMldvNMxZ5dycJlDUMz5GjGGBfBj0fCStJKJTgMAcNVDPo9YUz4o
+	 NwaSpyvkls7gwnZV7DVy5J6aTl+Q8vLT7M9wkoQ2CsZRSAjhV2qQpsv2vNRUl5rNb/49r
+	 MxrnsBeaTyjdDSbQ5HiHJkanuvafgezbJeAn0UuS388ni4l1k11/uGfdeeviKS7VimIiF
+	 G1Otj1yfjbbaBBbv4tv2UpUvh0c4O5Xr0rBWNpsPwyYGIS+NcUeG6z/+ct8goW3rUgNQF
+	 d/uP8B2M3rTW/I86fJY/fbzGkV2ztrid2tyq6bq1dP8BNC56P8fsSTKWmFauN/RMsOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RgoOscuD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CXTQamFD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60145606A31D;
-	Mon, 14 Dec 2026 14:44:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4579606A31D;
+	Mon, 14 Dec 2026 14:44:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RgoOscuD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36D381F00936;
-	Mon, 14 Dec 2026 14:44:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CXTQamFD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8ADD51F00936;
+	Mon, 14 Dec 2026 14:44:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797259487;
-	bh=56ELcE58x/yh1R/AjqYxnu/zOOPNZWaER22GrRAPg4o=;
+	s=k20260515; t=1797259495;
+	bh=Xbx0lkyEH1jdcxoxNWiUBHwzx5Nfc6UsYeAtIegNYWU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=RgoOscuD14Q0CuHe18nwDw0O/jBSlJAhKyQDbL9k9f55EkjjS5B0TRN32JlWFYTge
-	 dZT19cXbk5J310hCCpKNwkgyZb7LiDYFreqLnCAObWDxwfcFeBdFCj9apZrDd8aoJi
-	 oDPFl0VLhCvLNxQxkXDiBzv/lh26n+TgF9O9TzlfTL24Gv+8acgInsK3J0AfUy24G5
-	 8DC1O6ZZ1T/tzv8vmrTNEDH+NAiJLvvl6G+lmncwwewuTK6RQeOOinlY29EX+QCVXN
-	 67OYcvNQ+BSEb2czaR+kIsLHW3SRq8r8XsJdDkn0M1hO4GmhyxVW0OKtUZDsbTQUg3
-	 xHdNb/tasT2Eg==
+	b=CXTQamFDfunuhnnio4Yhb7RJqbxvPRxcnnZL8H6wn/kVE2/XJkXV4zZmBtEl5ZQ/O
+	 GELPk0lqSMbHucPvo9JIz5idZ3FXoftWmag/NrFtDdrsMOlsZoWNtW82RwOQSpRzma
+	 YoZMN22Xb0i6E9B6EqkvWpuERDLz6RtKcNM6B7Wf7hx5Pb7NpZ4y9agBTdnhgpHwCb
+	 L7tZ2PThx+nVBjBXzUp4R9wpjsRIXi0j/jZf1/40btQJ7Q5RtkFOgTs+dkNw+JPDqg
+	 lW7c+g0SjnJi8S+pHoTQZqFBD8ZF81//M7psyDs3WRuxtdpxAdMxa2StcD4vc0lpcg
+	 qjwN7R4XJ+BxQ==
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Date: Mon, 14 Dec 2026 14:43:55 +0000
-Subject: [PATCH v8 5/7] kbuild: batch module finalisation
+Date: Mon, 14 Dec 2026 14:43:56 +0000
+Subject: [PATCH v8 6/7] rust: make exports.o depend on the headers
+ generated for it
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-build-speedup-v8-5-166975741d62@kernel.org>
+Message-Id: <20261214-build-speedup-v8-6-166975741d62@kernel.org>
 References: <20261214-build-speedup-v8-0-166975741d62@kernel.org>
 In-Reply-To: <20261214-build-speedup-v8-0-166975741d62@kernel.org>
 To: Linus Torvalds <torvalds@linux-foundation.org>, 
@@ -83,144 +84,48 @@ Cc: ljs@kernel.org, linux-kbuild@vger.kernel.org,
  linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org, 
  rust-for-linux@vger.kernel.org, linux-pm@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5084; i=ljs@kernel.org;
- h=from:subject:message-id; bh=/jQJfvz+/X9SVEEa5a+R1z020enFPuKiZ0roE5B23U0=;
- b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLIVGNZoT8u4bHB7panJzLa8V6k3yy10H9y7s+RG3g1up
- eQZf4J9OkpZGMS4GGTFFFmefxHfHyQSNq/zgr8bzBxWJpAhDFycAjCRhzmMDC8XzZi67s/9O26n
- v2Ty/W4VarT+35LqpCA+if145+/XfrYM/7PjBL4eF/zeUiUpsV+D80tomXFVWPDXO58TvFmnyXL
- pMQEA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1360; i=ljs@kernel.org;
+ h=from:subject:message-id; bh=19Xc0y+KWUOL2pPe/Y3BojjXrN9DHW/cJgclSTiky2k=;
+ b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLIVGNYsKQzXK5e2vuXRmJSjtfiH/fZ/3nMs3xznldbqf
+ cEla6nTUcrCIMbFICumyPL8i/j+IJGweZ0X/N1g5rAygQxh4OIUgIls/8jwTznA55fdL81ZX2+9
+ Wb9wmouCy/0nq4I6zn3cZ2/Ndr530z5GhqN8ffXOf+vL6w7KZHpfO7b6c2bu/Lla0Q1ruzt75rh
+ N5QcA
 X-Developer-Key: i=ljs@kernel.org; a=openpgp;
  fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
 
-With the .mod.S change in place, module finalisation on allmodconfig builds
-consists of a large number of very short-lived jobs.
+rust/exports.c includes the exports_*_generated.h listing the symbols of
+the core, bindings, kernel and helpers objects, but this is not expressed
+in its Makefile.
 
-For allmodconfig x86-64 this can be on the order of ~22,000 jobs of a few
-milliseconds in duration each.
+This worked previously because the headers are always-y targets, and make
+prepare built all of the rust crates first, which is an implicit
+dependency.
 
-Each job entails processing ~22k .cmd files, so the combination of heavy
-overhead and small individual job results in a lot of unnecessary and
-repeated work even with all cores being utilised.
+Fix this as it is a dependency of the subsequent commit.
 
-The solution is to batch by a number of jobs. Determining which value makes
-sense was done empirically.
-
-On a 128-thread threadripper box doing an allmodconfig build, best of
-2, *.ko, *.mod.o deleted each time:
-
-    modules per chunk    instances    wall
-    -----------------    ---------    ------
-                    1        11171    10.22s
-                    2         5586     6.72s
-                    4         2793     4.97s
-                    8         1397     4.26s
-                   16          699     4.05s
-                   32          350     4.05s
-                   64          175     4.07s
-                  128           88     4.05s
-                  256           44     4.03s
-                  512           22     4.18s
-
-Wall time flattens for 16-256 module batches.
-
-A slower/lower core machine will do better with fewer modules-per-batch, a
-faster/higher core machine will do better with more modules-per-batch.
-
-Therefore, take the midpoint which works in the most margin in either
-direction - 128 modules per batch.
-
-This naturally scales with module count too as the optimum gains are
-obtained with higher module count, so fewer batches in this case costs less
-overhead.
-
-Each instance holds only its own modules' variables and the top-level one
-reads no per-module .cmd files at all, the same rules serve both levels,
-and an instance is told its chunk with modfinal-first=<index>.
-
-Only the top-level instance builds .module-common.o, to the chunks it is a
-plain prerequisite, so no two instances ever write it.
-
-"make modules" with every *.mod.o and *.ko deleted goes from 28.9s to 15.9s
-with clang 22. No-op "make modules" goes from 5.6s to 4.8s, as checking the
-22,000 targets is spread over the chunks too.
-
-Whole build, 128-thread Threadripper 9980X, best of N runs:
-
-                                         before   after     delta
-                                         -------------------------------
-  x86 allmodconfig, no-op make, gcc         2.3s     1.4s    -0.85s (-38%)
-  x86 allmodconfig, no-op make, clang       2.8s     1.8s    -0.94s (-34%)
-  x86 allmodconfig, clean, gcc            306.6s   294.1s     -12.6s (-4%)
-  x86 allmodconfig, clean, clang          290.2s   283.9s     -6.4s (-2%)
-
-Reviewed-by: Kees Cook <kees@kernel.org>
-Reviewed-by: Nathan Chancellor <nathan@kernel.org>
 Reviewed-by: Nicolas Schier <n.schier@fritz.com>
+Reviewed-by: Gary Guo <gary@garyguo.net>
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 ---
- scripts/Makefile.modfinal | 30 +++++++++++++++++++++++++++++-
- 1 file changed, 29 insertions(+), 1 deletion(-)
+ rust/Makefile | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
-index 75e9effdf02c..a02c317e0645 100644
---- a/scripts/Makefile.modfinal
-+++ b/scripts/Makefile.modfinal
-@@ -13,9 +13,30 @@ include $(srctree)/scripts/Makefile.lib
- # find all modules listed in modules.order
- modules := $(call read-file, modules.order)
+diff --git a/rust/Makefile b/rust/Makefile
+index 0ac9ab28cc2b..cee016cd8d32 100644
+--- a/rust/Makefile
++++ b/rust/Makefile
+@@ -728,6 +728,11 @@ endef
+ $(obj)/helpers/helpers.o: $(src)/helpers/helpers.c $(recordmcount_source) FORCE
+ 	+$(call if_changed_rule,rust_cc_library)
  
-+modfinal-chunk-size := 128
++# The exported symbol lists are generated from the crates' objects.
++$(obj)/exports.o: $(obj)/exports_core_generated.h \
++    $(obj)/exports_bindings_generated.h $(obj)/exports_kernel_generated.h \
++    $(if $(CONFIG_RUST_INLINE_HELPERS),,$(obj)/exports_helpers_generated.h)
 +
-+ifdef modfinal-first
-+
-+# this instance handles the chunk of modules.order starting at $(modfinal-first)
-+modules := $(wordlist $(modfinal-first), $(words $(modules)), $(modules))
-+modules := $(wordlist 1, $(modfinal-chunk-size), $(modules))
-+
- __modfinal: $(modules:%.o=%.ko)
- 	@:
- 
-+else
-+
-+modfinal-chunks := $(addprefix chunk-, $(shell seq 1 $(modfinal-chunk-size) $(words $(modules))))
-+
-+PHONY += $(modfinal-chunks)
-+$(modfinal-chunks): chunk-%: .module-common.o
-+	$(Q)$(MAKE) -f $(srctree)/scripts/Makefile.modfinal modfinal-first=$*
-+
-+__modfinal: $(modfinal-chunks)
-+	@:
-+
-+endif
-+
- # modname and part-of-module are set to make c_flags define proper module flags
- modname = $(notdir $(@:.mod.o=))
- part-of-module = y
-@@ -29,8 +50,11 @@ quiet_cmd_as_mod_o = AS [M]  $@
- %.mod.o: %.mod.S FORCE
- 	$(call if_changed,as_mod_o)
- 
-+# Built by the top-level instance alone, the chunks take it as a plain file.
-+ifndef modfinal-first
- .module-common.o: $(srctree)/scripts/module-common.c FORCE
- 	$(call if_changed_rule,cc_o_c)
-+endif
- 
- ifneq ($(WARN_ON_UNUSED_TRACEPOINTS),)
- cmd_check_tracepoint = $(objtree)/scripts/tracepoint-update --module $<;
-@@ -58,7 +82,11 @@ ifdef CONFIG_DEBUG_INFO_BTF_MODULES
- endif
- 	+$(call cmd,check_tracepoint)
- 
--targets += $(modules:%.o=%.ko) $(modules:%.o=%.mod.o) .module-common.o
-+ifdef modfinal-first
-+targets += $(modules:%.o=%.ko) $(modules:%.o=%.mod.o)
-+else
-+targets += .module-common.o
-+endif
- 
- # Add FORCE to the prerequisites of a target to force it to be always rebuilt.
- # ---------------------------------------------------------------------------
+ # Disable symbol versioning for exports.o to avoid conflicts with the actual
+ # symbol versions generated from Rust objects.
+ $(obj)/exports.o: private skip_gendwarfksyms = 1
 
 -- 
 2.56.1
