@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797277172;
-	b=CCaRHdRq9nHOk55OagqgtpUS7j9R5KUNUKh1pKeOPg8J4Qq0VVGQZKjXJYqOMLPQ+60u
-	 0R7q0ts6P5f+lgqUkBWXIK2e6Khn7d53DmVDl8izQnT63wcL7IQpJvAybxNijP9PIbpXs
-	 5HRT+yGLI0RTdBHRMG+oTVWAynjTkMbB3dB7IAtbGuWiPaZy/uN6toZpew9K3aXY+A+eO
-	 7yJSHV8ANsqKf0nwMRvGUeyEwfRAcCHp7TVLXE4ZugngyORei4BPE9WWm483GtFwnxiPG
-	 lAYt2qmf155gM9AKAbmO4wqnWzOVm/Dzc+GhShztdn3KA88KktebF6zxxtcJObNHEkQ==
+	t=1797278136;
+	b=jCUxBBSnqmmOFQs1OBNIyjGC84ZUHN1wOyl5SXH3/aZyPgerQSpo7eeM45sxHXmc6UI+
+	 xhihLdNmU3UaiSTxeV1h7gdnyVyoUe1sFt2Ir04xNEHVDhVmoX/YJ+YkhhxPTxQ6pWjCL
+	 xU7NctiA6EtzwDm1JAzAPp+KrYyTKJnZ6K7r/vJ8skb20OgMN6bFmQqAJHADJ3zGIKZUZ
+	 78P3u8yCl/3xqh1E30QTuMO+q6n92AU1yGNZEN8V2NKQVToJDZF7aIyi7ah2MJtbcjFEs
+	 PdrnMX/9PGvevSuzXTZa/gwgx8ZwOwZ2K6SpO+p8Zpm+TfY4pTK8dlkilwT6GI1zZRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797277172;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278136;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=MSIFAxYkY6Z4rTnlpt95/TlHCzPxAp5/TfrP9oab7kA=;
-	b=ynBfc6fKTN4T6YIpT0ZwuxQ5KGtSaNgsC+vsBDxqeC2TGm8Igtgov4U+/U3jW2JvjJKT
-	 8sywp1eBi/hdcyMfL7UgInpG8Ucjt+Y0bloDmNJXG/ka1teBUTacl4ZeHboPyBGDIao6t
-	 e0n+3Ywbt+MkDWzYHpODYPE4SHqVQSHywuCl5YVqefFP1cOd6TCkUuc8jguW52z2NkX+9
-	 sz2ZUHaXQyh0MXYspSP4WcvacKcK10NW3V1IEqaVBiRSTN4cuUrBgKim/gynfgfHIPQTU
-	 YqcKfjhMAcBaDGSyLPtFakJXsZ+j4qcrLtLoGsUT5WrLqaSR4ByzTQf6CxvkUd2X7Yg==
+	bh=E/iryiwyw83Dr7mcJs41g+FhDCpxDP//krSKOTKuVnE=;
+	b=OHzzjGCCc2tKdelautAKkd/xsWG4jcco9KY1Qu8wNmfjqzDh/LYhF7dqZNT0NOlOkTJY
+	 KDLYTWDhC0c2or51Rx8ntf0bM/2saCyrjYYCrdGjqkxgvZews7V/E27QUwyfzjAI1mfde
+	 4QEKXB07ECb18TeAVU8YDvQSjaMprmC1BrTiD0SeUM6JbqpXr2noqL1IDiYWjxmIwRTwW
+	 OWsBOQwy6We2kpL77wQmFh1RiZmr2Lbp4Gr7EhOBR4H/1d9PcDq/28SCUrYKO5CjQFHXN
+	 Z/lgfFRHm/4B2d+G2PKNXlbMk86Mz6pPYNpJ77m5yA8hbf9eFQKK2Ti2eNmojDQnJLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AOmJ/cX7";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NGHg0j7j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7965606A327
-	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 19:39:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EC52606A31F
+	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 19:55:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOmJ/cX7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F197C1F01569;
-	Mon, 14 Dec 2026 19:39:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NGHg0j7j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 593F51F00936;
+	Mon, 14 Dec 2026 19:55:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797277172;
-	bh=MSIFAxYkY6Z4rTnlpt95/TlHCzPxAp5/TfrP9oab7kA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=AOmJ/cX7BD18CWsl2dfXj7YcVkrFlVsy4jSceM8Rl9TWJspqSjEV3xPM55D3ablFg
-	 rHauU4l/3VXBy4qFlPEqZmrZ1RUgbr19zOJ8SJMhbWjQFbJ7/hQ4FxsbNVLG8up5C1
-	 QFMofBbeXWifTycob55DbOGjM976L8ICToRqAn22AziRPDTMKtWqmztTbRUswhHSqQ
-	 lNqszbsmiUOZPxpQ1rdKy0MFqRt4go1aju7Q5Fcj1yD/OXOE9UAkvrjSjK9vBbxxYF
-	 y500lBlOUwku7N8sW3iLLxFSJ4+M+SbVHm5bw4da/2prz6W8xNI+RdOBTwTr0YVLfo
-	 kLh+PTqWfSDXg==
-Message-ID: <632c8f66-d614-4f62-90fd-4563bf48c4fb@kernel.org>
-Date: Mon, 14 Dec 2026 20:39:23 +0100
+	s=k20260515; t=1797278136;
+	bh=E/iryiwyw83Dr7mcJs41g+FhDCpxDP//krSKOTKuVnE=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=NGHg0j7jCqirRrL1MBqeEfUkbjOqYVhBMfs/eG/wd5VXgi+Ty9o7SAvqQTPN21xw6
+	 vHO+yV7PNWm7cLUbPlLyv1tjYbTEZGPaITZLPYwmn+ToVPM1C5aZTysg7Eyub8tjaN
+	 USIXlnK67ew8Mwr2eC9gGdBY/5PXsBf+QpXCCe1W0nJgcwNkmK/1IVgvddGljlxW9l
+	 qew77mRycVk+IPL8LYlBHqOjzI8wukz1zsNeYRp9PNXoxKvEwXoF+sKeIolezClrWI
+	 HIsu7Wdtp9VzGhwy4gfBZE8vlAnn99o6XKgPbmy4dv5QrNZl7sExfasJtA7IRm+8lw
+	 tXI/lcYkihbTA==
+Message-ID: <93b8f781-b259-4fd2-a1e4-73d5367411d7@kernel.org>
+Date: Mon, 14 Dec 2026 20:55:27 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -53,6 +53,7 @@ Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH] hibernation: clear PG_reported before saving image
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 To: "Michael S. Tsirkin" <mst@redhat.com>
 Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, linux-mm@kvack.org,
  Andrea Arcangeli <aarcange@redhat.com>,
@@ -75,7 +76,7 @@ References: <ffe1dcb7e4c7975e072295af646c69d08f89090d.1796058103.git.mst@redhat.
  <20261214062615-mutt-send-email-mst@kernel.org>
  <edd4b732-9aef-4342-a2d7-53b76a7ec716@kernel.org>
  <20261214125230-mutt-send-email-mst@kernel.org>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+ <632c8f66-d614-4f62-90fd-4563bf48c4fb@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
  xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
@@ -121,34 +122,37 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261214125230-mutt-send-email-mst@kernel.org>
+In-Reply-To: <632c8f66-d614-4f62-90fd-4563bf48c4fb@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/14/26 18:53, Michael S. Tsirkin wrote:
-> On Mon, Dec 14, 2026 at 03:10:16PM +0100, David Hildenbrand (Arm) wrote:
->> On 12/14/26 12:27, Michael S. Tsirkin wrote:
+On 12/14/26 20:39, David Hildenbrand (Arm) wrote:
+> On 12/14/26 18:53, Michael S. Tsirkin wrote:
+>> On Mon, Dec 14, 2026 at 03:10:16PM +0100, David Hildenbrand (Arm) wrote:
 >>>
->>> Inspection, from some code review. I think it's from sashiko, actually,
->>> though I don't remember.
+>>> Okay, then there is no need to mess with this for now.
+>>>
+>>> -- 
+>>> Cheers,
+>>>
+>>> David
 >>
->> Okay, then there is no need to mess with this for now.
 >>
->> -- 
->> Cheers,
->>
->> David
+>> Sorry what does for now mean? Users are unlikely to
+>> discover the bug root cause, things are just a bit
+>> slower for them. I'm not saying we need to
+>> merge this urgently before the merge window, but I'd like
+>> to see the fix in next.
 > 
+> Let's fix it when somebody reports this as a real problem.
 > 
-> Sorry what does for now mean? Users are unlikely to
-> discover the bug root cause, things are just a bit
-> slower for them. I'm not saying we need to
-> merge this urgently before the merge window, but I'd like
-> to see the fix in next.
+> NAK
 
-Let's fix it when somebody reports this as a real problem.
+And just to clarify: primarily because I hate this fix and I don't have the
+capacity to think of something that would be clean. It's just not worth it.
 
-NAK
+PageReported is stuff for the page allocator to handle, not some random other
+subsystems hacking around in page allocator metadata.
 
 -- 
 Cheers,
