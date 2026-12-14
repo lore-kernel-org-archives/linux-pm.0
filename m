@@ -1,48 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259471;
-	b=01ZS1C55QT6PUspYfSrtfgUTPg91TGluu8bJFNUd5E33/xYEUZPNOojI+Kjjlo1Lg8+6
-	 /2kKCXqvi7JC+msl6whcizrxXNey1zSlBlnUq356W3Hu9gK9DC1UEWCDF/xiQdHGTlsrt
-	 Bew5ciJmyEZ4R/YoElavm6Dy9GNXeg8B/xrEIk/T+C/vrdA0wB0qDPslmRMXxPg3dHouh
-	 w2MJQdauVT+Vk8Sh3cpxDYvau3aKnst0GwvFrFpkiPEiFrxcvEg2UIktkqBxcj4vz9qzR
-	 eCORt/dizmy4v+JbFuAXL29Tkrcbbq4+2jA0rOISR0QFc5R4Wv/DKu+yEQn6qXnoeWQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259471;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=uTlZD21NgIw9fqpbCTJmWAR+DJrosiqgJNUe8ZQi01s=;
-	b=D/2uRPBGjjj21aubgkgStG3aNKi3bvQ/IFMvW11dg0l2zMJ6zahC/XuYk3HcRKHd5lfo
-	 baeo6Yj6/0g3jAYHfnvUG51BR4Z53iPEpZ0jwMJtd0sYsTPbU0ZNKi4wfMev4e6ZpoE8+
-	 RVNnajufPXTy5Bvg2oXFdrZYtlCrOh93UqMdV7VLZ4NnkDgkshHQoItfR+eo6xGZpjyUz
-	 zEWOnuhAOwqik0Jmgi0L1KIGDPpVyobH0sf4IXe3chlRdPHNxBBbF7GcCwPtrIOewvUss
-	 6te3HwHd9T1wJVjNGezq2KAgul0iLrGeG0+fu5365l6sNbwNI5XlyznviRK0wzoUoOg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJ4yfr42;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797259473;
+	b=4j0osyHswyWva/c0aOM3jadnkP46YLjzn0jyZhUBkZspVcaE2e/VFi711vBHKv00cxxy
+	 TobfnFIPyOrlw/zg3DIeRBiSKvHJbIbHVfR0X4fjFDhqXPgCHl8spkuUzYCScb9o7MvTq
+	 vhj3P0opz6lhRA1PQ0yC3ojYM0ytHBGyBQfOH1UjddcTyD5toX31wZJ+Tc97SQVknH4c3
+	 4FUSLDZ19ze+iPwrM/0HT2Iqj1IjOEu4fUqm0FoFJWN48zdrzyzuPH4hAgq9WnFg45eU9
+	 AsM1e0sxiIURXsj0z7PzbOM3KzQwAxbUjK5L2DXNi6q7sKgsZXSx0D4glVPHUld8dLQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259473;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=FQwJFCHykX5i1mt+zkYfj14+GlD6ZsD3M/36/G46Veo=;
+	b=m3mxyrIUF97b9YThAOUOtT2NqRqe6GTgUj/7mM+FAaSk8qBRE5iaEbMBTuSKKBo9LXhJ
+	 gYko+BFsltrTIw+gzJ1owx/LIUOkzJqWd/E6FUZ3LtF4mu0qv5TkS354JMyOMdEg5kEvn
+	 Gz1fq/HU7nT1t1gYt7pprsIEThFbLCk2LxZHJad8yt7Iz5E3TdkwyBe7dZ4txKx2OPA0O
+	 /1Tq4BCCy018aIE1kZ4EvQqTfbgBxDch1ZSa2iVNUFsvuxCQKg9YJzfxdxBO9cR7H0g3r
+	 /r5lNV18g68CdZ3+ewdupgFJvolxkFtIV6fpqD7AflGF5fBeWxsPllpGSW+lLv2OAdw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=OzpnDfpd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7541606A31D;
-	Mon, 14 Dec 2026 14:44:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14088606A334
+	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 14:44:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14088606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJ4yfr42
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B7551F0156D;
-	Mon, 14 Dec 2026 14:44:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797259470;
-	bh=uTlZD21NgIw9fqpbCTJmWAR+DJrosiqgJNUe8ZQi01s=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=AJ4yfr42UXXb+jVYFaJ/4yAVCg4aKlowcyspGKCrXS5zebYJJCzS7KZLDzTzt3OIA
-	 W/i1YCHZcaoWwSd4jCZnpomAvjs05h0GsQZUb8It1mX7dVMddnA/TzaOkghmNOR5QC
-	 HAuPPhEFxlja+t9keboVDWtbxz1BHapS5SkNwAj9/EYw1c86o1ciFMQAaAxvd96PT8
-	 xGuI9/bUpuksA1NASmBfcJ5oABz4IUTWa4tTNXyxINMaOLRJE27biVcwRQPZaX9dh2
-	 vYREGTECi0ofopYcqcbLUjp9d+g9WTp2bacZkLTpVTp5ERJ28557s+BVqxvpYLf+GY
-	 b62ZXjaD0zKQA==
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Date: Mon, 14 Dec 2026 14:43:53 +0000
-Subject: [PATCH v8 3/7] modpost: cache section relocation mismatch state
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=OzpnDfpd
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fffso3912211a12.3
+        for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 06:44:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797259471; cv=none;
+        d=google.com; s=arc-20260327;
+        b=kkZxK/UEUx3yAo1SayZI98io98bSm0x6p9lrjhknu2K/mlCJ5b09K/9A9E38iiU+ea
+         tA9Gd8WYK6uxaEfE4E1sk+HYoYDMbP/gFnzkmvmcnn8OP6h+ukx9V34L1DfzmldIvKlU
+         PaOHy9Ih2wEw9FXxBdv1PiZGD+2sgZuML8+NrgwDWOCO3qu2yCaWXZZK5/ujUzbYzBjj
+         10Af6tOziZoKAKgAKXVsgM5W/4TXuK+WDGM+yW2RQmHr/00Pq8lHx0CyxSxQIGtxbGwg
+         vVyYrMLpwr/cv8oLoeSAvdC52TdLk8L+36ILV27WYFTRb6uAqzPow5AeO45KxD4oYmGr
+         YEdg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=FQwJFCHykX5i1mt+zkYfj14+GlD6ZsD3M/36/G46Veo=;
+        fh=ifS4+iiN2qQAE6/VGoLj+tFbosxvR324e4tgYLN5jPs=;
+        b=gAvIqPnv9QGYFe6+cSYnB/i3psyoxaHCJeRtJOhnYdsy2JRmPWI499XdYx21UF/ai4
+         hJVVspwT/s6RKkwU7/P5VvpWxx7j4/DDgaaxvfgnvFLyxBDWX9YKLRwXLM8dqnGGIZPk
+         DUgmYIXueMNc1jvevPXiaZ5HEgoB+DA8WQvc1IP8mco1lZiAWjiLL4eHx1c4HA3r0bL+
+         6uWShv9ODwGc5P9isZdTZYb8AlU7yjjFI1wQUnL7LnBRMxYe87oXpJwOQqFzeDqx049A
+         UoTZn1o6E2di+EVksoibGVSrN3vBSuFC/b/cXPPfedBn6dY0ezPZi4oeRwKrxETovjrV
+         Q0rA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797259471; x=1797864271; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FQwJFCHykX5i1mt+zkYfj14+GlD6ZsD3M/36/G46Veo=;
+        b=OzpnDfpd2k3GR+pydIaps+EuhvMhrtjmyh2ervr2nCfSiCbIeKbyGNEiu3a6nX8oi1
+         p9bxrayTbJlPqV2Pil+CmMd4+VyDSzHV4iRKyAHz9UQ+wFQHYsWXn1D7CUNbhcBd5Yn+
+         FEDgakLjGjk8RQKWQvicYHgGaKBJLJEgU3FVBhOCzkPdckml8Kf09764GsZH31VJYLh9
+         x1jNfGMOt12TcFkMZ+OiLilZ1ES2HqIfLbCW2PCNtoHBfrCb1ypvf/NMNzLFR86Vl7yo
+         XE6Y9U5xGCh10XPTljV3Ov2Y2ZXtF8g/ItxMBZyXMw9K6jvJyHZacpSkP2eYcbRRZSnl
+         MfVQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797259471; x=1797864271;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=FQwJFCHykX5i1mt+zkYfj14+GlD6ZsD3M/36/G46Veo=;
+        b=mDxGnYYeg9I7dL5Cwnlxps5jsK4UslVGuD4qVowEYRjLCpVehUDMg+kHbKE3hdckrA
+         +Dg6WZdSEGz2AJGayVbJCjPBDn7l72C91i2ThMiwDMO7+5gLH5Kt/gUBJ8PyTfWvZNkE
+         lWVq+jcvrLgn2z7sDUisHBFqb64KBHZBxvg020OQR7p7jNRPq0oKlNl6fvYXmU3vTTJN
+         NdnEeRpmhk/2o8wjlUAKkammGdLolwuSuUQjaix/5Tu6dMWj0jv1z+8Rgf1AZu4iz4Hl
+         NJmf+4p0qZUuPhkTNXlq4SymTQcjjDzesdFSw9XAoo52zJRtzc3lrSiwqChJE1YznZng
+         Uapg==
+X-Forwarded-Encrypted: i=1; AL+hErFLFknD5aWKRU5YSueWAD0w35kuB0sWKc7Q+vZsVEggANOcW3gIXK7RLQqNSsuLuTbwJ6o4/TWaMw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFlj3MTlmwGaH4Xhq1er/S5xbh4iS0fEpAPKsVhGzWiNwzlFPbN
+	iGQ/Rg7Z8gCWA2lSHVpQsPIytq5KdclTOmsRrWNXV2MVo1OvXi/qaDeAbJuldG6LgDo4WPwZaCp
+	CBUtdNfckWA5tQaU20xVuDEM9StO1xhwbDzEx+rBtQw==
+X-Gm-Gg: AZFdTZf2tNJ2Hnp2IQAsCJ8hNFRzWcOHLlBtiYFFeY1VpqMQKvwHOffVZdj7oP/Ab4H
+	33+k1NXm7/iskK4zHlOULIkgipJBoAKU4OSbbL3AS/b6mWVG+EeROOPDVWKLC3m7YMNVy2DXTpK
+	eWIv798OT81oQDdr73JmqPVImFXMS9COQ3XUSKGZ6i6MMBoQTGVxf3ceqVwwAteYiwLIs5KdHC0
+	7FCYe5UyAjp92rFq9k+y9cKmT/Z0+IlByLSVSP3ZM2Epl9zEfjMRs3JebD+l7l5HB7XuubXjH4Q
+	r7vge21w0HqdVizHyKkQyPbvSOkaGovBI19wQgqKUi2cpKpQqcjGkIh3MDiFQsaS10N5t/nlUdh
+	380//qBRID6L6MNJDFZ6tDPvVXr6hg4ph/H9QtmIO9rDEBoCsUK1KEmdMJCXYHcLNLkQkjlEg/M
+	6/sXxyiI7NX9iXC28=
+X-Received: by 2002:a05:6402:a6c4:20b0:6bc:ba10:5130 with SMTP id
+ 4fb4d7f45d1cf-6c36d401179mr2532642a12.39.1797259471476; Mon, 14 Dec 2026
+ 06:44:31 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -52,294 +104,128 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-build-speedup-v8-3-166975741d62@kernel.org>
-References: <20261214-build-speedup-v8-0-166975741d62@kernel.org>
-In-Reply-To: <20261214-build-speedup-v8-0-166975741d62@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>, 
- Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
- Nick Desaulniers <ndesaulniers@google.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
- Geert Uytterhoeven <geert@linux-m68k.org>, 
- Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
- Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
- Aaron Tomlin <atomlin@atomlin.com>, Josh Poimboeuf <jpoimboe@kernel.org>, 
- Peter Zijlstra <peterz@infradead.org>, Miguel Ojeda <ojeda@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Nicolas Schier <n.schier@fritz.com>, Kees Cook <kees@kernel.org>, 
- Thomas Renninger <trenn@suse.com>, Shuah Khan <shuah@kernel.org>, 
- "John B. Wyatt IV" <jwyatt@redhat.com>, John Kacur <jkacur@redhat.com>
-Cc: ljs@kernel.org, linux-kbuild@vger.kernel.org, 
- linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
- linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org, 
- rust-for-linux@vger.kernel.org, linux-pm@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7899; i=ljs@kernel.org;
- h=from:subject:message-id; bh=GGLRJjm3mJGzLV9RD1MCYuAWcFHwMsOG9L7/JK+flis=;
- b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLIVGNaYzv+8YG7pVN3pe7jX8oXvbPxhVvx3dV6hihvjq
- VNrVvBLd5SyMIhxMciKKbI8/yK+P0gkbF7nBX83mDmsTCBDGLg4BWAin+4z/I+M+2sn6/HqdpjB
- 7se/9FXEbVrsThR/C35yftOfC3qurs8Y/sqyFDbJ2SsdePBHzsww8F71LTvrReFXLGSTd6hJvDz
- /hBsA
-X-Developer-Key: i=ljs@kernel.org; a=openpgp;
- fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
+ <20261211141119.1442608-2-vincent.guittot@linaro.org> <ax1iOMho4R5xnBeW@scheduler.schedules>
+ <ax66W5CFWDkNcVSA@scheduler.schedules>
+In-Reply-To: <ax66W5CFWDkNcVSA@scheduler.schedules>
+From: Vincent Guittot <vincent.guittot@linaro.org>
+Date: Mon, 14 Dec 2026 15:44:18 +0100
+X-Gm-Features: Aa3M54o-slcGhgrNywKgOMbcrv4ZkV4Bcymt8LYDZMe545DeX9PBuG1Vk36e9Pc
+Message-ID: <CAKfTPtACNNpmqH0fyJ-rC7Hqk1QqqhDOUWNRdWfX5e3-b=TfSg@mail.gmail.com>
+Subject: Re: [PATCH 01/20 v4] sched/fair: Always clear se->exec_start when migrated
+To: Kayra Cizmeci <kayracizmeci@gmail.com>
+Cc: mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
+	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, 
+	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, 
+	linux-kernel@vger.kernel.org, lukasz.luba@arm.com, rafael@kernel.org, 
+	linux-pm@vger.kernel.org, tj@kernel.org, void@manifault.com, 
+	arighi@nvidia.com, changwoo@igalia.com, sched-ext@lists.linux.dev, 
+	qyousef@layalina.io, christian.loehle@arm.com, pierre.gondois@arm.com, 
+	sshegde@linux.ibm.com, tim.c.chen@linux.intel.com, elif.topuz@arm.com, 
+	qiliang.yuan@linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-For every relocation modpost invokes check_section_mismatch() to determine
-whether there is any kind of mismatch between the source and destination,
-and if so which classification applies.
+On Sun, 13 Dec 2026 at 17:05, Kayra Cizmeci <kayracizmeci@gmail.com> wrote:
+>
+> On Sat, Dec 12, 2026 at 06:22:22PM +0300, Kayra Cizmeci wrote:
+> > Hi Vincent,
+> >
+> > On Fri, Dec 11, 2026 at 03:10:59PM +0100, Vincent Guittot wrote:
+> > > Make sure that se->exec_start is always cleared when task migrates even
+> > > when migrating on a throttled cfs.
+> > >
+> > > Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
+> >
+> >
+> > Well this needs a Fixes tag, no?
+> >
+> > I already told this at the old version, here:
+> > https://lore.kernel.org/all/awAajVOu5t80Z0QM@scheduler.schedules/
+> >
+> >
+> > > ---
+> > >  kernel/sched/fair.c | 8 ++++----
+> > >  1 file changed, 4 insertions(+), 4 deletions(-)
+> > >
+> > > diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+> > > index ea90e0c3d0ce..f36aa3f31ddf 100644
+> > > --- a/kernel/sched/fair.c
+> > > +++ b/kernel/sched/fair.c
+> > > @@ -6589,10 +6589,6 @@ enqueue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
+> > >
+> > >     account_entity_enqueue(cfs_rq, se);
+> > >
+> > > -   /* Entity has migrated, no longer consider this task hot */
+> > > -   if (flags & ENQUEUE_MIGRATED)
+> > > -           se->exec_start = 0;
+> > > -
+> > >     check_schedstat_required();
+> > >     update_stats_enqueue_fair(cfs_rq, se, flags);
+> > >     se->on_rq = 1;
+> > > @@ -8248,6 +8244,10 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
+> > >     unsigned long weight;
+> > >     bool curr;
+> > >
+> > > +   /* Always clear exec_start when task migrated even for throttled one */
+> > > +   if (flags & ENQUEUE_MIGRATED)
+> > > +           se->exec_start = 0;
+> > > +
+> > >     if (task_is_throttled(p) && enqueue_throttled_task(p))
+> > >             return;
+> > >
+> > > --
+> > > 2.53.0
+> > >
+> >
+> > Yeah. Well something like this happens:
+> >
+> > We have TA on CPU0 that is restricted to only CPU0 and CPU1. And we have
+> > TB in CPU1. They are in the same cgroup.
+> >
+> > Both TA and TB get throttled and then we pin TA to CPU1. So now TA is
+> > throtteld, and it's going to CPU1 which is again, throttled for it's
+> > cgroup.
+> >
+> > So we enter the fast path in enqueue_task_fair() and leave without
+> > resetting exec_start.
+> >
+> > So later when TA gets unthrottled and unpinned we have a window. From
+> > the point that it got unthrottled to the point that it gets picked again
+> > and works.
+> >
+> > And if in that window, we try to migrate TA task_hot() could read the
+> > old and wrong exec_start for TA, resulting in bad 'n wrong results for
+> > it.
+> >
+> > I was normally going to test this, but I have a fever. So, I'll just
+> > trust my reading skills. And test later if I can...
+> >
+> > Reviewed-by: Kayra Cizmeci <kayracizmeci@gmail.com>
+> >
+> >
+>
+>
+> Yeah well, my fever finally went down today. So
+> I ran the tests for the above scenario. To make it happen more often,
+> I changed TB's class to RT after TA moves to its CPU.
+> So that TA doesn't work. And exec_start stays untouched
+> *most* of the time.
+>
+> I added 2 traces. One of them to the end of task_hot() and the other
+> one in the early return at enqueue_task_fair().
+>
+> So. In my base TA's exec_start never got reset or overwritten. To the point
+> from enqueue_task_fair() to task_hot()'s end. In any of my runs.
+>
+> While with the patch, well. It got reset.
+>
+>
+> Tested-by: Kayra Cizmeci <kayracizmeci@gmail.com>
 
-Each time it does this it invokes section_mismatch() which iterates
-through the sectioncheck[] array every time it's called.
+Thanks for the test
 
-When walked a relocation section the source is fixed and there aren't many
-targets, so the same names are looked up over and over again.
-
-Therefore cache not only mismatch categorisation but also whether a
-mismatch even exists for a given section and look up the sections in the
-cache.
-
-Only one sectioncheck[] entry can apply to a source section, as their
-source patterns are disjoint, so keep one cache per entry rather than
-clearing a single cache for every relocation section. Each cache takes a
-byte per destination section.
-
-Reserved indices (absolute, common) take the uncached path as before.
-
-This results in very significant speed ups for allmodconfig incremental
-builds.
-
-modpost is on the serial tail of every build that links vmlinux.
-
-Whole build, 128-thread Threadripper 9980X, best of N runs:
-
-                                         before   after     delta
-                                         -------------------------------
-  x86 defconfig, touch mm/vma.c, gcc        8.5s     8.3s    -0.14s (-2%)
-  x86 defconfig, touch mm/vma.c, clang      7.7s     7.6s    -0.13s (-2%)
-  x86 allmodconfig, touch mm/vma.c, gcc    33.9s    29.4s     -4.5s (-13%)
-  x86 allmodconfig, touch mm/vma.c, clang  31.9s    27.9s     -4.0s (-13%)
-
-Reviewed-by: Nathan Chancellor <nathan@kernel.org>
-Reviewed-by: Petr Pavlu <petr.pavlu@suse.com>
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
----
- scripts/mod/modpost.c | 111 +++++++++++++++++++++++++++++++++++++++++++-------
- scripts/mod/modpost.h |  12 ++++++
- 2 files changed, 108 insertions(+), 15 deletions(-)
-
-diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
-index 75374c64b8cc..d2a8388a6c1b 100644
---- a/scripts/mod/modpost.c
-+++ b/scripts/mod/modpost.c
-@@ -886,11 +886,25 @@ static const struct sectioncheck sectioncheck[] = {
- }
- };
- 
--static const struct sectioncheck *section_mismatch(
--		const char *fromsec, const char *tosec)
-+#define NR_SECTION_CHECKS	ARRAY_SIZE(sectioncheck)
-+
-+/* The entries' source sections are disjoint, so at most one applies. */
-+static const struct sectioncheck *section_check(const char *fromsec)
- {
- 	int i;
- 
-+	for (i = 0; i < NR_SECTION_CHECKS; i++) {
-+		if (match(fromsec, sectioncheck[i].fromsec))
-+			return &sectioncheck[i];
-+	}
-+
-+	return NULL;
-+}
-+
-+/* Does the check forbid a relocation into the destination section? */
-+static bool section_check_fails(const struct sectioncheck *check,
-+				const char *tosec)
-+{
- 	/*
- 	 * The target section could be the SHT_NUL section when we're
- 	 * handling relocations to un-resolved symbols, trying to match it
-@@ -898,19 +912,14 @@ static const struct sectioncheck *section_mismatch(
- 	 * architectures.
- 	 */
- 	if (*tosec == '\0')
--		return NULL;
-+		return false;
- 
--	for (i = 0; i < ARRAY_SIZE(sectioncheck); i++) {
--		const struct sectioncheck *check = &sectioncheck[i];
-+	if (check->bad_tosec[0] && match(tosec, check->bad_tosec))
-+		return true;
-+	if (check->good_tosec[0] && !match(tosec, check->good_tosec))
-+		return true;
- 
--		if (match(fromsec, check->fromsec)) {
--			if (check->bad_tosec[0] && match(tosec, check->bad_tosec))
--				return check;
--			if (check->good_tosec[0] && !match(tosec, check->good_tosec))
--				return check;
--		}
--	}
--	return NULL;
-+	return false;
- }
- 
- /**
-@@ -1155,12 +1164,78 @@ static void check_export_symbol(struct module *mod, struct elf_info *elf,
- 			 name);
- }
- 
-+/* What a section mismatch cache entry holds. */
-+enum {
-+	MISMATCH_UNCACHED,
-+	MISMATCH_NONE,
-+	MISMATCH_FOUND,
-+};
-+
-+static void init_mismatch_caches(struct elf_info *elf)
-+{
-+	elf->mismatch_caches = xcalloc(NR_SECTION_CHECKS * elf->num_sections,
-+				       sizeof(*elf->mismatch_caches));
-+}
-+
-+/* Use the check that applies to the source section and its cache, if any. */
-+static void select_mismatch_cache(struct elf_info *elf, const char *fromsec)
-+{
-+	const struct sectioncheck *check = section_check(fromsec);
-+	size_t row;
-+
-+	elf->mismatch_check = check;
-+	elf->mismatch_cache = NULL;
-+	if (!check)
-+		return;
-+
-+	row = check - sectioncheck;
-+	elf->mismatch_cache = &elf->mismatch_caches[row * elf->num_sections];
-+}
-+
-+static void free_mismatch_caches(struct elf_info *elf)
-+{
-+	free(elf->mismatch_caches);
-+	elf->mismatch_caches = NULL;
-+	elf->mismatch_cache = NULL;
-+	elf->mismatch_check = NULL;
-+}
-+
-+static const struct sectioncheck *get_section_mismatch(const struct elf_info *elf,
-+		unsigned int to_secndx)
-+{
-+	const struct sectioncheck *check = elf->mismatch_check;
-+	unsigned char *cached;
-+
-+	if (!check)
-+		return NULL;
-+
-+	/* Reserved indices (absolute, common) lie beyond the cache. */
-+	if (to_secndx >= elf->num_sections) {
-+		if (section_check_fails(check, sec_name(elf, to_secndx)))
-+			return check;
-+		return NULL;
-+	}
-+
-+	cached = &elf->mismatch_cache[to_secndx];
-+	if (*cached == MISMATCH_UNCACHED) {
-+		if (section_check_fails(check, sec_name(elf, to_secndx)))
-+			*cached = MISMATCH_FOUND;
-+		else
-+			*cached = MISMATCH_NONE;
-+	}
-+
-+	if (*cached == MISMATCH_FOUND)
-+		return check;
-+	return NULL;
-+}
-+
- static void check_section_mismatch(struct module *mod, struct elf_info *elf,
- 				   Elf_Sym *sym,
- 				   unsigned int fsecndx, const char *fromsec,
- 				   Elf_Addr faddr, Elf_Addr taddr)
- {
--	const char *tosec = sec_name(elf, get_secindex(elf, sym));
-+	unsigned int to_secndx = get_secindex(elf, sym);
-+	const char *tosec = sec_name(elf, to_secndx);
- 	const struct sectioncheck *mismatch;
- 
- 	if (module_enabled && elf->export_symbol_secndx == fsecndx) {
-@@ -1168,7 +1243,7 @@ static void check_section_mismatch(struct module *mod, struct elf_info *elf,
- 		return;
- 	}
- 
--	mismatch = section_mismatch(fromsec, tosec);
-+	mismatch = get_section_mismatch(elf, to_secndx);
- 	if (!mismatch)
- 		return;
- 
-@@ -1445,6 +1520,8 @@ static void check_sec_ref(struct module *mod, struct elf_info *elf)
- {
- 	int i;
- 
-+	init_mismatch_caches(elf);
-+
- 	/* Walk through all sections */
- 	for (i = 0; i < elf->num_sections; i++) {
- 		Elf_Shdr *sechdr = &elf->sechdrs[i];
-@@ -1461,6 +1538,8 @@ static void check_sec_ref(struct module *mod, struct elf_info *elf)
- 			if (match(secname, section_white_list))
- 				continue;
- 
-+			select_mismatch_cache(elf, secname);
-+
- 			start = sym_get_data_by_offset(elf, i, 0);
- 			stop = start + sechdr->sh_size;
- 
-@@ -1472,6 +1551,8 @@ static void check_sec_ref(struct module *mod, struct elf_info *elf)
- 					    start, stop);
- 		}
- 	}
-+
-+	free_mismatch_caches(elf);
- }
- 
- static char *remove_dot(char *s)
-diff --git a/scripts/mod/modpost.h b/scripts/mod/modpost.h
-index 666beca685e4..2ed2096cc1dd 100644
---- a/scripts/mod/modpost.h
-+++ b/scripts/mod/modpost.h
-@@ -137,6 +137,8 @@ struct module {
- 	char name[];
- };
- 
-+struct sectioncheck;
-+
- struct elf_info {
- 	size_t size;
- 	Elf_Ehdr     *hdr;
-@@ -160,6 +162,16 @@ struct elf_info {
- 	Elf32_Word   *symtab_shndx_stop;
- 
- 	struct symsearch *symsearch;
-+
-+	/*
-+	 * Section mismatch caches, one per sectioncheck[] entry, indexed by
-+	 * destination section and holding MISMATCH_UNCACHED, MISMATCH_NONE or
-+	 * MISMATCH_FOUND. mismatch_check and mismatch_cache are the entry that
-+	 * applies to the section being checked and its cache, NULL if none.
-+	 */
-+	unsigned char *mismatch_caches;
-+	unsigned char *mismatch_cache;
-+	const struct sectioncheck *mismatch_check;
- };
- 
- /* Accessor for sym->st_shndx, hides ugliness of "64k sections" */
-
--- 
-2.56.1
-
+>
+>
+> Thanks,
+>
+> Kayra
