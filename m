@@ -1,49 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797252534;
-	b=C1ybYywIRKsMg8ul09Y+OaHMv0B2fJ/UmvDjxVYot5ASh6yE0mKSOVcErhM2ot4gWkVV
-	 Zqicw/AJ67SXLPEo9wOB2a/ZsSSXMuZ52N2c7odJC2elVsn32mNOV4Lb7OaFsJycBsqoC
-	 Ll4QIgqo904GKU2XIBOlg0+mUNYVWcrERI78Tiai/H+gwbQQzQ/h33TMdDYtdieE0QYwB
-	 c0TLSJaELBz/NesMBs5wnJSXZqgP8tOi9KtZSWi1P1jqoIPuquNisn8ZsihILrvN88CL6
-	 bib1e2QwmV74zva3dGXhG6JXj9ZPN5N9ZVQqQKYcVwJU9S8YEV3edygCTsOZL+Dysmw==
+	t=1797252663;
+	b=ZYZQRVogKKVNRwAITAEozAsrxtxH8enqBqJbZJBy3O2HAgGApKNsStnx/n5VNAN2+NKI
+	 4YO0jOQAFAoIXzkAUhkvqG7N9fBNJgNfNfdafIwWA9mz6fhwaX6NBJCSQmxQzuKzuhVsR
+	 wz+dNR7y0NEiMbdc078kUBv6u2pa+jhNNzPRXLzCRqlU+7Uj6NEokqxv/A4Jk9b8y2fio
+	 u0i5oa+0a3bOdYTVlbMyRcnTcA6sjtie25VQlV85ThYBhuPXZ8UTiAWCmpMUszNy18Shd
+	 zKROobgNeq0O8UbyC7bFbSb0DHV1RiGqc/xfJXjql5FkqYEsxz9wfB0nsC0k1W1le3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797252534;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=KUuLx6e3rzGEJZG68c2IJC7be8VQSZ2GlP9z2ThR8GI=;
-	b=FCxmUxsAM05wvDZexp9OE/m/lUKFu8gb0shS5sF8wKMf7/mlc41ikQT7AnMV5bZelZbU
-	 6mjeHHyJz5rYOuEo5cUQ8nshRZhShJlzEB+ElK9vREABc4yDhohGUCEjp66NhPRuxRNu6
-	 MiANiT4mXSj8/S27vDP4p9diaUdsHQ0FwcHsQVz2xcBkTl1vDb8XqhV5XVB9vwzyU3wGT
-	 4EPX/6BXzlByiprctSmxxL+dgN/qOS+J0fTAjvDPHY5yFKs4MtDRsCk0H5Jvph9yH3Ktp
-	 L/nKnXr32RwPbNovydYPtxX2Y0vMd+6RIaYjlqtq7cr0GO0kUzfJ3h56XWGWsug+d6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797252663;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=lEmPKY4Ai0ZIGU43Gz4A5cAv0LZLR32G/28MfZg5hbY=;
+	b=HCmAelUaSP8UACoplITRPTqnU2Mp++Syrw7J2SL2LYOGQ2hAV7AoES9XQnNDp3cy0ido
+	 25MfsGmw/nQ/S1GzQnOQC48qErN6+OuFiMF0npYhEnYuaee17JMHuHXaPFoW4+xh3uwGP
+	 Z2XxrzM+AfNJmDNt96U9WPp5f6/aXKhmFT2krYpQoN+6Q+ID2Gbm8RDhs5fSzy6IszAbw
+	 Ei8mjSCBvJN9ZoirzB5ElFdAf8Rza3JlJ76KyJCj5NA6jE0aPN3KbIw34Aw2rMd664+m3
+	 nU5OOz8M05Nav5IcjnwUBdbVog/UmYNgH/Y1NnHlhTjOyyktzJZ9W7LbrjiIGQWG5DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kgwZ0RQV;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5831B606A31D;
-	Mon, 14 Dec 2026 12:48:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5831B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=R6UWayha;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WklWMXgV;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F937606A329
+	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 12:51:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F937606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kgwZ0RQV
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0347E143D;
-	Mon, 14 Dec 2026 04:48:49 -0800 (PST)
-Received: from [10.57.20.196] (unknown [10.57.20.196])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0DE033F628;
-	Mon, 14 Dec 2026 04:48:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797252531; bh=kzrZW60kqeOXCA08WU0Y9nK3/DFRXWocAnnQkFXn490=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=kgwZ0RQVwpDqUY7AgREv5GgwVMxuB0qRuHDL7PwWW7ApPke7cn/H1HFGiw3P+9oBx
-	 WX08Ox9uJJBQXqheWnbuMJIKpSgL/lliMpB3UtBuffDkvsGb+Xmc6mTtE1Ci8QrxVo
-	 tDyScmHwFTfq8kMnjtGTH24HMd8DrVdbQ1zS4cNU=
-Message-ID: <e21b4201-5727-4f96-85e5-d7661ffbd78b@arm.com>
-Date: Mon, 14 Dec 2026 12:48:44 +0000
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=R6UWayha;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WklWMXgV
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEBHGTv1994961
+	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 12:51:02 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	lEmPKY4Ai0ZIGU43Gz4A5cAv0LZLR32G/28MfZg5hbY=; b=R6UWayha+zoEFmZ1
+	g0NFrR2Z3cGc5zMwryiQ8NE/12n9snMK7lK3E9SmNzMhqX6yBBZbNcG1aphkr1BM
+	TKZZC4weBelVKfi87TFcPetn7l4TyqSDjtZ2aFLsiLB1QbPFVpz6uAJ08dpR2WUZ
+	WtYZibEQv7uyraCZUft/L19XAjhMh7QRjSUs0/x3YTSzV5fpE4jONDs/+1nFJCSd
+	31nFam3+JjP9QnMovJacMoom21kbDpN8BuTaQzw2eHba7zeU0+B//P56q97y9NOU
+	mqGqx3SsO2wi9wnRaReS9xs4zuhnXpVdEqe3MN4rMbMfFXRXcKQfZAXhFptpWy/U
+	XD2duw==
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjcqw11v4-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 12:51:02 +0000 (GMT)
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-5363763b556so54933521cf.3
+        for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 04:51:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797252661; x=1797857461; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lEmPKY4Ai0ZIGU43Gz4A5cAv0LZLR32G/28MfZg5hbY=;
+        b=WklWMXgVvk6BVfZSMJObezZ5H0E4AyC7qx6V0DTsncTNHMvpOdp28MeaOvutddX3v9
+         No5wOgUPE1fnowsaCUlN489DJ59omeN641q9y0YyYbR64YNlwdsgYhnqWXGN/vWwOwTv
+         4ouWwQAA3AIOvrHqopN6HY/xTSHycyGnKCTEWpXT+RqQSF8HP5JH/nnq7s2RPNanUZd7
+         6SeAeEqJZRFm2+wJSiq9t1xG8cxpo+2ULgXMGWLpGw9FWOhkBblS9pc1Sh55KMB46yd9
+         sEqLL1uoM684a1UnbDrovlCLUCrDdxSDxL90guw++cTWZRER1AxTHjyWAdCpQJDr9O2u
+         5ZTA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797252661; x=1797857461;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=lEmPKY4Ai0ZIGU43Gz4A5cAv0LZLR32G/28MfZg5hbY=;
+        b=rBd0GdTY3b3EsVZWRaLTLSboNqrV3URKb/wVetdOWJmib9bKKLLFS2I45l16e9XsuI
+         LpUd2xU89Tpg3Jxh47Hy6IhX7PUQ3uqch51KNZ9HwFOdNXrbJ4MzynsQI1eCQZsrJyK9
+         Y3+VOxJ8m5uABe/Ye6a+oYW8LIo4qQvKNhNbhigmwAEzBpucEc+G92mBUKsqV8+gD+uY
+         0pyTlS7U+hUSr2HMoyV+d+aGB93/vCcx9HeG5v5ljdN3X8x2qrwrByH9LlRfkiOICS61
+         yRrL1/a1obrKq1LVl8YZrjM6mrmA6qNkQ7U6qHRQM4nHGqm4O7oEs7cPY2nrasSnPcu+
+         0Leg==
+X-Forwarded-Encrypted: i=1; AL+hErFvTeg2N1jnt2CjleFHa1nJTEpoaf7Vw6ai84sH9foUa4IC4ZJzHPy2GBOJ0SiiQnJtxKtmsPGz+A==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ocOnXdS8Fu33Ip4w4siWJQTClyPjhWNwIH7zPlq+PCTACbjt8
+	SA4r5EOuQtmuLjcvXPoJaLBgl6reOFwRVmeazSXl2tYUNkP8HwZZxOJNdmgDyaFDxqTrcojrsr2
+	RcyltRGGEhvG6A4FbgjCQYi4hylO3dHPKVOgIlUgByFpiQaoWSsWB4E9WGA5CcA==
+X-Gm-Gg: AZFdTZe7X/NF8HCdKllEvjCNkIMp0btcXBZLFjjKt4iJyvjy5VUFXl222H7Z+QnKMKd
+	t1snbfu0yaaGMgUvH6B+/h7obhM7VmmY8UAgtuZzEHpWrkBnY7Y3bKxVcJsJKQ/127XRVifiP0V
+	1ebSYkqtUJ/vSGQNu/MwkeLTu4EbIVDhvf9ScW7cPsZzaIweHAYLh8TEfEkFP2CaGqm/Uojpu79
+	PuX/bXlSj3ykv9azjugNITBhymY5uhmUqfQWaxPnphuqJ/DscnPyQcg9/65iJetSGhGkQDPnobc
+	tuO2cLFr6QdSsDwv24cmMwPAki/T0luRoOEsTGRallD+bkoMCQeeg8s0qDI56N2fDRnvZU2Y3Nf
+	tkGuwjtGvaHjIrzvlfrn/HytcyxnhHQQGAAyr6tjO0Ys3ygxo0QRIw2u7mjIt5NxWNGK8Goji
+X-Received: by 2002:ac8:6549:0:b0:535:84e7:59c9 with SMTP id d75a77b69052e-55eab407379mr115708601cf.0.1797252660862;
+        Mon, 14 Dec 2026 04:51:00 -0800 (PST)
+X-Received: by 2002:ac8:6549:0:b0:535:84e7:59c9 with SMTP id d75a77b69052e-55eab407379mr115707951cf.0.1797252660236;
+        Mon, 14 Dec 2026 04:51:00 -0800 (PST)
+Received: from oss.qualcomm.com ([82.77.161.26])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc393c6576sm86495005e9.0.2026.12.14.04.50.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 04:50:59 -0800 (PST)
+Date: Mon, 14 Dec 2026 14:50:57 +0200
+From: Abel Vesa <abel.vesa@oss.qualcomm.com>
+To: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v5 0/3] Add Qualcomm SPEL powercap driver
+Message-ID: <ob3igj6zwau4ktbae5sdmxb5b4rx73bdhbafevaeovfd5vs6tc@e7npn6muwroh>
+References: <20261211-qcom_spel_driver_upstream-v5-0-0224cd457550@oss.qualcomm.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -53,112 +127,81 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 17/20 v4] energy model: Add a get previous state function
-To: Vincent Guittot <vincent.guittot@linaro.org>
-Cc: qyousef@layalina.io, christian.loehle@arm.com, peterz@infradead.org,
- kprateek.nayak@amd.com, sched-ext@lists.linux.dev, changwoo@igalia.com,
- bsegall@google.com, rostedt@goodmis.org, dietmar.eggemann@arm.com,
- arighi@nvidia.com, void@manifault.com, linux-pm@vger.kernel.org,
- vschneid@redhat.com, mgorman@suse.de, mingo@redhat.com,
- pierre.gondois@arm.com, sshegde@linux.ibm.com, kayracizmeci@gmail.com,
- tim.c.chen@linux.intel.com, elif.topuz@arm.com, qiliang.yuan@linux.dev,
- tj@kernel.org, linux-kernel@vger.kernel.org, rafael@kernel.org,
- juri.lelli@redhat.com
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-18-vincent.guittot@linaro.org>
-Content-Language: en-US
-From: Lukasz Luba <lukasz.luba@arm.com>
-In-Reply-To: <20261211141119.1442608-18-vincent.guittot@linaro.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261211-qcom_spel_driver_upstream-v5-0-0224cd457550@oss.qualcomm.com>
+X-Proofpoint-GUID: xFo0cYxGFv_tQHPDw98yc8Aq5uF05vHS
+X-Authority-Analysis: v=2.4 cv=LvoHWXdc c=1 sm=1 tr=0 ts=6b1fe636 cx=c_pps
+ a=WeENfcodrlLV9YRTxbY/uA==:117 a=SpMlU7X97J/MInrigadoqw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=ZRyPzsjdNf8icVi3EJYA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=kacYvNCVWA4VmyqE58fU:22
+X-Proofpoint-ORIG-GUID: xFo0cYxGFv_tQHPDw98yc8Aq5uF05vHS
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1MSBTYWx0ZWRfX7r8xXEFkBz35
+ SA1A5trCtujjE6NqL6ioL4rgbQyem4pbJFBJlYPIZE8OKNRFwmR4c1QR9kzUH2DT26mgldVI/nN
+ TKWD27rctOBrR41EmIOpwUF087htCS7iw7ThoWMaFShJsRTH7KlaMWOWwSEq62NFGwWMmCFogda
+ qYuIU+vyZc8UMFFpyUMvesL4HG3VQZZW3X/RKPggCu5YKqcGgjB46OwTCV0Fg6IskjzPq0yAjHk
+ rKD47FUjKYXzq4IcJeqqhl1N9dBgbm8cFK0l34bO9tTlgyx9wm+ZoRDU+GaXJ0uJsjBkBfARdQI
+ uBhx6xXZdVSYh5P0w9+pgCgtk2QmAJX1Y1yff4C0N23IJYM3YLpdKbEBoIqi93NCgLjmmic+Sks
+ qUVODyrafWSdvPh8Yxw/aenrZemaRHR1G2F1vlbgQe+3JFdxLjeORGmCifmAVTrRL43+v6Nt4WQ
+ 7fT8D9sVTmTcKHfZtTA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1MSBTYWx0ZWRfX3f3D0aTnEunM
+ Z7POcCjvBqvO3RhoLiSSzRX7XfDc5X40HICILvbqeT4twpVSEY+MRkQqT1MnV8cZHhsLuIGYWtt
+ hL059ixWAVVmxVax5B0UUZLyFnMaWKM=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_03,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1015 phishscore=0 spamscore=0 lowpriorityscore=0
+ impostorscore=0 priorityscore=1501 malwarescore=0 bulkscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140051
 
-Hi Vincent,
-
-On 12/11/26 14:11, Vincent Guittot wrote:
-> Instead of parsing the entire EM table everytime, add a function to get the
-> previous state.
+On 26-12-11 19:48:46, Manaf Meethalavalappu Pallikunhi wrote:
+> This patch series introduces support for Qualcomm's SPEL (SoC Power
+> and Electrical Limits) hardware, which provides power monitoring and
+> limiting capabilities for various power domains in Qualcomm SoCs.
 > 
-> Will be used in the scheduler feec() function.
+> The SPEL hardware enables:
+> - Real-time energy consumption monitoring across multiple power domains
+> - Hardware-enforced power limits with configurable time windows
+> - Support for up to 4 power limits (PL1-PL4) per domain
+> - Hierarchical power domain organization (SYS -> SOC -> subsystems)
 > 
-> Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
-> Acked-by: Rafael J. Wysocki (Intel) <rafael@kernel.org>
-> ---
->   include/linux/energy_model.h | 32 ++++++++++++++++++++++++++++++++
->   1 file changed, 32 insertions(+)
+> The driver integrates with the Linux powercap framework, exposing SPEL
+> capabilities through standard sysfs interfaces. This allows userspace
+> applications and thermal management daemons to monitor energy consumption
+> and configure power limits for optimal power/performance balance.
 > 
-> diff --git a/include/linux/energy_model.h b/include/linux/energy_model.h
-> index c909a8ba22e8..89cf109cbca6 100644
-> --- a/include/linux/energy_model.h
-> +++ b/include/linux/energy_model.h
-> @@ -224,6 +224,26 @@ em_pd_get_efficient_state(struct em_perf_state *table,
->   	return max_ps;
->   }
->   
-> +static inline int
-> +em_pd_get_previous_state(struct em_perf_state *table,
-> +			 struct em_perf_domain *pd, int idx)
+> This series is based on top of the powercap hierarchy patchset [1], which
+> is already part of linux-next.
+> 
+> [1] https://lore.kernel.org/all/cover.1793666444.git.daniel.lezcano@oss.qualcomm.com
+> 
+> Signed-off-by: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
 
-Please generate the comment with description of these fields.
-We have that style for our API in the header.
+Tested on Lenovo ThinkPad T14s Gen 7 (X2 Elite, Mahua, 22A8S0070W), v7.4-rc6 based, SPEL as
+module. All 13 zones register and read fine; cl2/nsp/mdm/dgpu read 0 as expected on Mahua.
 
-> +{
-> +	unsigned long pd_flags = pd->flags;
-> +	int min_ps = pd->min_perf_state;
-> +	struct em_perf_state *ps;
-> +	int i;
-> +
-> +	for (i = idx - 1; i >= min_ps; i--) {
-> +		ps = &table[i];
+Same wlan observation as Troels/Daniel, idle, Wi-Fi associated @5.5 GHz (10x 1 s averages):
 
-This one is a bit dangerous, since we always use our
-internal stuff to avoid some mistakes in API.
+┌──────┬───────┬─────────┐
+│      │ AC    │ battery │
+├──────┼───────┼─────────┤
+│ sys  │ 9.7 W │ 6.7 W   │
+├──────┼───────┼─────────┤
+│ soc  │ 2.2 W │ 1.4 W   │
+├──────┼───────┼─────────┤
+│ wlan │ 5.0 W │ 3.4 W   │
+└──────┴───────┴─────────┘
 
-I would recommend to compare 'idx' with the 'pd->max_perf_state'
-before the loop, just to make sure...
+On battery, qcom-battmgr power_now reports 5.8–6.1 W for the whole laptop (display included),
+which is less than SPEL's sys alone, so the wlan (and sys) energy looks overestimated rather
+than real WCN785x consumption.
 
-> +		if (pd_flags & EM_PERF_DOMAIN_SKIP_INEFFICIENCIES &&
-> +		    ps->flags & EM_PERF_STATE_INEFFICIENT)
-> +			continue;
-> +		return i;
-> +	}
-> +
-> +	return -1;
+Also: max_energy_range_uj reads -1 on all zones, and reading wlan's constraint_0_power_limit_uw
+returns -ENODATA.
 
-Hmm in the scheduler code we would check against 'i<0'
-error, so I would suggest to keep the style for this header
-and 'return -EINVAL;'
-
-> +}
-> +
->   /**
->    * em_cpu_energy() - Estimates the energy consumed by the CPUs of a
->    *		performance domain
-> @@ -375,6 +395,18 @@ static inline struct em_perf_domain *em_pd_get(struct device *dev)
->   {
->   	return NULL;
->   }
-> +static inline int
-> +em_pd_get_efficient_state(struct em_perf_state *table,
-> +			  struct em_perf_domain *pd, unsigned long max_util)
-> +{
-> +	return 0;
-> +}
-
-That is odd, since 0 would the valid state for existing EM.
-Why we cannot return the -EINVAL ?
-Do you need this in fair.c even if there is no CONFIG_ENERGY_MODEL?
-
-> +static inline int
-> +em_pd_get_previous_state(struct em_perf_state *table,
-> +			 struct em_perf_domain *pd, int idx)
-> +{
-> +	return -1;
-
-I would prefer to align with other functions there, so:
-return -EINVAL
-I can see you check 'if (i < 0)' so should be OK with this
-error code.
-
-Regards,
-Lukasz
+Tested-by: Abel Vesa abel.vesa@oss.qualcomm.com # ThinkPad T14s Gen 7
