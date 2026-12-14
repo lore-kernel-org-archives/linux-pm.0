@@ -1,71 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797280671;
-	b=Vsni43CglZymBNg6h3CnWyvR/HCgPMX1+WZccXdayoCMFlJWmzPKQ4Lj1F6HxKVhVbiN
-	 f2P/iC1AuLby1pBUi3SrFln2LTdjsBRqle5l7fM6FaVnmP/nWKOuUvzlY/u8ScKVNt6xz
-	 ZZPoqjBP7bd1JSZKr57QQLpEox083aXijfeJgggYHP4zpjLjcTBZMF7mLIYMCjRt2q7vQ
-	 6IeN9Kd6f4Y/ftbbu4QBoO7DI/GbK1u4KrYsiJRGhorzm8ABxTEThSs2yrfd5ON8p7hVK
-	 VW17zdmicx2FpkUz6nLd/u3Cjz1UIXSodwvC7JP/DsffSEAKnm7w8lNVE5YQ5AY+9LA==
+	t=1797281739;
+	b=qAhAgWECq6hl1Av1P5prr4Df7OM58tROJ7VXFehEWpnkmF+BBdfbAEy1k9dA4S+IQe3N
+	 0P+fcJWUpNqOFl+OoOv3Z9C7NFMFlpSio7wzBm6ZMsz509D8LFAJmSe7PfWvnBP77Hrsh
+	 mdog7NsDQc5HkN32LW4AmLw3uRkt6P1VIA5Bm/BobTvHDQovn0ef4JaST5YUs9roZcy1+
+	 ZIrxmITxvSivXGT8Ux5CAclbrUDjDr8q6ktNQBKcaBv0qh5C1gYHHN0GvabpqP4gGkCA3
+	 qXx/jEEdTsd/yBBIDEGysPL9xhw+STx2WosOdOiov1VSShreIL3uy4BatG+veHnjSpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280671;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KrSgAuoCvjzc3XYfZ5oEhBOl12PJIdFgL3Z46U4ycek=;
-	b=VmMcEdv2zmQnRiKL4McnY59cjr0QSZSUAcNd8Nwe0YtNpT/u75QA8MnklNOE1RRRFGGV
-	 xLJeiX7gUD4tBpFAur6Q2QV8ZiDtnbzYEN6pVFDI77b08I8RR8MQE2wkwnc1Pytwuh92J
-	 kvP2yXIIoTZfCD7wR/SZc+poibLLPeWEimrJcbEGiklG3s/2QezQeoLm4wLOlLDqeQEck
-	 nJ6j3U6hPSJVAfrIwGyUD9YSZsBcshXwg7hM8B7a/UVJpkNqkRVBzIl002TVUy42EEZOv
-	 Mf+y/aNx9QecElKgShjnG7Krj9k5wXkXLDNYlGu2RufR/piqtCMX29OV9MnkEqOjcuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797281739;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=TfwtN6gBSYvIe/Ng4j9w0Pb615A3lRHXTFWNeOgAQB0=;
+	b=ub27op7eiOZNjUlc5+87BpzoOm5jzx58fBOEWl35wU+VQWUbGu0jWRWt8lL7yzlRG3Kw
+	 tCnm26q2y8Fi8XDbhoQo9BQby40tX0GWm/VIrTeH/5Fm1ez+U3oClzLnHp0tvpjFtpCb2
+	 YOEfzS+0p2JIGXQ6l6uSAbHS6y9wCxisJAtaB3xbgKwr769tFYvKtHFm7eWHVBvTd+fGu
+	 1cFo3LfLfpaHqTN9N0DT80uerI1YZRYVRg6Ru5qXhY44b4Bp2RaaCOXIPFm/N0ed8tFjT
+	 JUy32q+m/xhYV/njpIPmJMO+0arqR6YEr8EnDmUw/CcVeMiFP09VnJZFYzinrpoDlFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8A60IBV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CVSXlhbG;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E33CF606A31D;
-	Mon, 14 Dec 2026 20:37:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81210606A33D;
+	Mon, 14 Dec 2026 20:55:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81210606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8A60IBV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 093541F01568;
-	Mon, 14 Dec 2026 20:37:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797280670;
-	bh=KrSgAuoCvjzc3XYfZ5oEhBOl12PJIdFgL3Z46U4ycek=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C8A60IBVjtz0St3OFU3Kwnywd+dblEwWz13TMw59IxCmkIUiB3AJDozsclJJzlHHX
-	 Jml9T1yRNK8eGuQ/pJk/pQJZOMZv2gDLTmWkaJe6mnDFioGoug3GXvk0YGajkv7q+g
-	 +A87vyYNAR+9WHsBpES0eFPUE9mwOtl0T+DiZ0gwB8v7EyTyKgQvdULY1Uwm22Ijdi
-	 fTxanEmMM5voTaIpmMx+gzqPGeMMt7/n9/eyemggLiYjxIG0mU2+uC1jBcTz2Q+uiz
-	 d8bMod9UT9uXibIlom6AICk8I6cOSszPjxz2yem1FRLRPBJbv23q0s/TKZxbnKlPnQ
-	 LO19XLnZnwmew==
-From: Will Deacon <will@kernel.org>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Ben Cressey <ben@cressey.dev>
-Cc: kernel-team@android.com,
-	Will Deacon <will@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	Kees Cook <kees@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	kexec@lists.infradead.org,
-	llvm@lists.linux.dev,
-	Nathan Chancellor <nathan@kernel.org>,
-	Zhaoyang Huang <zhaoyang.huang@unisoc.com>,
-	Jeson Gao <jeson.gao@unisoc.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] arm64: use typed entries into copied code for kCFI
-Date: Mon, 14 Dec 2026 20:37:25 +0000
-Message-ID: <179727125263.4171692.6889828823123459426.b4-ty@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261111-arm64-kexec-nocfi-v2-0-ddf0c4aa326f@cressey.dev>
-References: <20261111-arm64-kexec-nocfi-v2-0-ddf0c4aa326f@cressey.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CVSXlhbG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797281738; x=1828817738;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=TfwtN6gBSYvIe/Ng4j9w0Pb615A3lRHXTFWNeOgAQB0=;
+  b=CVSXlhbGWoXvsiqyf1/wACKf9O2k2DLWujLYWpth6wI9c77a2PrU78a+
+   Y0lKaDXNCB7Ska6rytN9p7r20atFNlCo3aC8KMM8JsjBW5hQIANQJatfa
+   igmmKiee4xZy480zENrY0w+3nXItVzObdp0TdupQTvvy1pkc4UDul/V4m
+   7zq9FJLZqFByO1UIQYwwVlCMVzSgkI2jc4vsax3KK9efuBN2fu4titzJQ
+   5WU2mz06CJFLnLHx384yc7Vd71C634FaH134ftB8MyXfb8sW/N0fKkpmN
+   7I5+d10UbX8iutUHoJnr7VGJVXIXiNB7DcBx4BPO2Hlzj9wQ1fOHzarQF
+   w==;
+X-CSE-ConnectionGUID: EaVAaU8AQNaRE+pleP8BLw==
+X-CSE-MsgGUID: EPSuE2QdTCa72997TBriYA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6346079"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="6346079"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 12:55:37 -0800
+X-CSE-ConnectionGUID: zbrGrTO1QNSnYUbozYFFDA==
+X-CSE-MsgGUID: mj5RJRgqSOKTLxeFrVe2VQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="18484965"
+Received: from spandruv-desk.jf.intel.com ([10.54.55.20])
+  by fmviesa011.fm.intel.com with ESMTP; 14 Dec 2026 12:55:36 -0800
+From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+To: rafael@kernel.org,
+	daniel.lezcano@kernel.org,
+	rui.zhang@intel.com,
+	lukasz.luba@arm.com
+Cc: linux-pm@vger.kernel.org,
+	david@hey.com,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	stable@vger.kernel.org,
+	Karan Shukla <karan_shukla@live.com>
+Subject: [PATCH] thermal: intel: int340x: soc_slider: Apply balanced params while balanced is active
+Date: Mon, 14 Dec 2026 12:55:21 -0800
+Message-ID: <20261214205521.2341330-1-srinivas.pandruvada@linux.intel.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -75,29 +83,165 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Wed, 11 Nov 2026 15:26:03 -0800, Ben Cressey wrote:
-> An arm64 kernel built with CONFIG_CFI=y oopses after "Bye!" on every
-> kexec that relocates the image. v1 [1] marked machine_kexec() __nocfi.
-> This version types the copied relocation code instead, as Kees Cook
-> suggested [2], and does the same for hibernate, as Mark Rutland asked
-> [3], so that swsusp_arch_resume() loses its __nocfi. Only kexec faults
-> today, and its fix does not depend on the hibernate patch. x86 follows
-> as a separate patch.
-> 
-> [...]
+The slider_balance and slider_offset module params only take effect on
+the next platform profile change. To apply a new value while the
+balanced profile is already active, user space has to write "balanced"
+to the platform profile again.
 
-Applied last patch to arm64 (for-next/stragglers), thanks!
+That write notifies every platform profile listener. Profile daemons
+such as power-profiles-daemon and tuned-ppd treat a change they did not
+make as a firmware hotkey and switch to it. When the write races with a
+switch to another profile, the daemon ends up back in balanced, and the
+user's choice is lost.
 
-[2/2] arm64: hibernate: use a typed entry to drop __nocfi
-      https://git.kernel.org/arm64/c/4418fef96505
+When either param is updated while the balanced profile is active,
+program the new value into the slider register at once. The profile does
+not change, so no notification is sent and user space has no reason to
+rewrite it. In other profiles the update is still kept for the next
+switch to balanced, as before. Also use the slider_balance param at
+probe, so that a value given when the module is loaded is used from the
+start, and report the param value when slider_balance is read, so that
+it reads back the value written in every profile.
 
-Cheers,
+The param callbacks have no device, so keep a pointer to the bound one
+and the profile last set on it, under slider_param_lock, and clear the
+pointer when that device goes away. As the param callbacks now change
+slider_values and the slider register without the platform profile lock,
+also take slider_param_lock in the profile get callback.
+
+Fixes: 4a64a748e45c ("thermal: intel: int340x: Add module parameter for balanced Slider")
+Cc: stable@vger.kernel.org
+Reported-by: Karan Shukla <karan_shukla@live.com>
+Closes: https://github.com/intel/intel-lpmd/pull/163
+Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+---
+ .../processor_thermal_soc_slider.c            | 58 ++++++++++++++++++-
+ 1 file changed, 55 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/thermal/intel/int340x_thermal/processor_thermal_soc_slider.c b/drivers/thermal/intel/int340x_thermal/processor_thermal_soc_slider.c
+index e161b95828e8..2602972d2837 100644
+--- a/drivers/thermal/intel/int340x_thermal/processor_thermal_soc_slider.c
++++ b/drivers/thermal/intel/int340x_thermal/processor_thermal_soc_slider.c
+@@ -58,6 +58,16 @@ static DEFINE_MUTEX(slider_param_lock);
+ 
+ static int slider_balanced_param = SOC_SLIDER_VALUE_BALANCE;
+ 
++/*
++ * The bound device and the profile last set on it, so that a module param
++ * update can be applied at once while the balanced profile is active.
++ * Protected by slider_param_lock.
++ */
++static struct proc_thermal_device *slider_proc_priv;
++static enum platform_profile_option slider_profile = PLATFORM_PROFILE_BALANCED;
++
++static void apply_balanced_params(void);
++
+ static int slider_def_balance_set(const char *arg, const struct kernel_param *kp)
+ {
+ 	u8 slider_val;
+@@ -74,6 +84,7 @@ static int slider_def_balance_set(const char *arg, const struct kernel_param *kp
+ 		return -EINVAL;
+ 
+ 	slider_balanced_param = slider_val;
++	apply_balanced_params();
+ 
+ 	return 0;
+ }
+@@ -81,7 +92,7 @@ static int slider_def_balance_set(const char *arg, const struct kernel_param *kp
+ static int slider_def_balance_get(char *buf, const struct kernel_param *kp)
+ {
+ 	guard(mutex)(&slider_param_lock);
+-	return sysfs_emit(buf, "%02x\n", slider_values[SOC_POWER_SLIDER_BALANCE]);
++	return sysfs_emit(buf, "%02x\n", slider_balanced_param);
+ }
+ 
+ static const struct kernel_param_ops slider_def_balance_ops = {
+@@ -109,6 +120,7 @@ static int slider_def_offset_set(const char *arg, const struct kernel_param *kp)
+ 		return -EINVAL;
+ 
+ 	slider_offset = offset;
++	apply_balanced_params();
+ 
+ 	return 0;
+ }
+@@ -197,7 +209,27 @@ static void set_soc_power_profile(struct proc_thermal_device *proc_priv, int sli
+ 	write_soc_slider(proc_priv, val);
+ }
+ 
+-/* profile get/set callbacks are called with a profile lock, so no need for local locks */
++/*
++ * The balanced slider value and the offset are used only in the balanced
++ * profile. Apply an update to them at once while it is active, instead of
++ * waiting for the next profile change. The profile itself does not change,
++ * so no platform profile notification is sent. Called with
++ * slider_param_lock held.
++ */
++static void apply_balanced_params(void)
++{
++	if (!slider_proc_priv || slider_profile != PLATFORM_PROFILE_BALANCED)
++		return;
++
++	slider_values[SOC_POWER_SLIDER_BALANCE] = slider_balanced_param;
++	set_soc_power_profile(slider_proc_priv, slider_balanced_param);
++}
++
++/*
++ * The profile get/set callbacks are called with the platform profile lock
++ * held. They also take slider_param_lock, because the module param callbacks
++ * update slider_values and the slider register without the profile lock.
++ */
+ 
+ static int power_slider_platform_profile_set(struct device *dev,
+ 					     enum platform_profile_option profile)
+@@ -218,6 +250,7 @@ static int power_slider_platform_profile_set(struct device *dev,
+ 		return slider;
+ 
+ 	set_soc_power_profile(proc_priv, slider);
++	slider_profile = profile;
+ 
+ 	return 0;
+ }
+@@ -233,6 +266,8 @@ static int power_slider_platform_profile_get(struct device *dev,
+ 	if (!proc_priv)
+ 		return -EOPNOTSUPP;
+ 
++	guard(mutex)(&slider_param_lock);
++
+ 	val = read_soc_slider(proc_priv);
+ 	slider = FIELD_GET(SLIDER_MASK, val);
+ 
+@@ -260,11 +295,28 @@ static const struct platform_profile_ops power_slider_platform_profile_ops = {
+ 	.profile_set = power_slider_platform_profile_set,
+ };
+ 
++static void power_slider_clear_device(void *data)
++{
++	guard(mutex)(&slider_param_lock);
++	if (slider_proc_priv == data)
++		slider_proc_priv = NULL;
++}
++
+ int proc_thermal_soc_power_slider_add(struct pci_dev *pdev, struct proc_thermal_device *proc_priv)
+ {
+ 	struct device *ppdev;
++	int ret;
++
++	scoped_guard(mutex, &slider_param_lock) {
++		slider_values[SOC_POWER_SLIDER_BALANCE] = slider_balanced_param;
++		set_soc_power_profile(proc_priv, slider_values[SOC_POWER_SLIDER_BALANCE]);
++		slider_proc_priv = proc_priv;
++		slider_profile = PLATFORM_PROFILE_BALANCED;
++	}
+ 
+-	set_soc_power_profile(proc_priv, slider_values[SOC_POWER_SLIDER_BALANCE]);
++	ret = devm_add_action_or_reset(&pdev->dev, power_slider_clear_device, proc_priv);
++	if (ret)
++		return ret;
+ 
+ 	ppdev = devm_platform_profile_register(&pdev->dev, "SoC Power Slider", proc_priv,
+ 					       &power_slider_platform_profile_ops);
 -- 
-Will
+2.56.0
 
-https://fixes.arm64.dev
-https://next.arm64.dev
-https://will.arm64.dev
