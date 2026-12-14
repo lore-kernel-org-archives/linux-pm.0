@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239280;
-	b=dYZ0ew8X7FyvcvFNeHEu/wzlUsA9FG2hQuN3hee67eeD0LNuuUa1WMmO1HtS9DyBDrgX
-	 wSyGE0I16IcrfdMiefiAgYbC+M49BtrkbrXeL3tMD8Z6JyKFSBkqIJPgR/k22YJW7pxB1
-	 yFkjO39e9/uoI2jagwD6YsVZohAXWJt4awnaV+Iseayucf5T9OP8POyQ3QHs0g7lRZiY6
-	 B2pG0h1/LNbm0ZWDCMrIShZRKqeyI7a9njOY9XjWHq4t+0841mkkc705zYwQoHqb0bFFd
-	 6F9UQH5owCXziLwKCsXF/KkGmhVStIS0907tWelp+OJNVhSA1Q+QcAslbtk+Atift+Q==
+	t=1797239281;
+	b=hkn6TF/2AR536lt33QqWiVKnlnFLcLcxSFCv2CrQ2NRJhbH2EvpeejCUbA7U23EqeOOC
+	 7Ki+BelDrchUz3tNTZCEZ+aTXtRtU2Lvn1CMFEIwwEsy/56M9RIrywFFL6UA8RdcQyjOE
+	 3XmeqhGPKWo0FfB6coHiIwGY4XxKou01RRBvXgqODsQVnTAFTomq0rKnNTGFp+gGrAtMI
+	 r5kIZQF1AY9CiVJEf8hMsWd682nfMrvIyrqyuPQ1C+jrMqqSLv2+sPuf8EkvQ6VrRPb07
+	 oPXO+je4lWcsO+2lUrCc08qhSZig6KHJAuVOSVaYdUl4uh0N8xwu2iciEGMJDxrJwjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239280;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239281;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=w4SO88jaQEcHph6b4omMI4QubSsjy34jhrmpOYjZJLE=;
-	b=0ODYDpMAoB6ap1Mj15lL3Zx/GNdTGe2hNx7bvPXDq/pbQ0B2QpShbXLt9uDoj1CWr5cN
-	 uADM6ILWFxAQ75GFyQn6Njx8tcRBfnE+ZHdHHgGYJ2R1bGyJhUo1GEihHPuePFL/QZeYE
-	 usrbj0HK6Lbk7NApGcw8dAkAtUhDmo2l5kYCKfYB6+inxChsvIsqr7pltG0MKnrG++1Rs
-	 g4yhlAf4kxPEGmJaRjaGdzkyrNLgrWuuddd4ENSg7W/AnvGyZ2LMccRKLTZXsAi962Adp
-	 BriQRVsaL35eJeM0PfRbHuVTRqe6qpCi8KTC8SOml/kPAeFGgcOaNouJDwIdLwpmfag==
+	bh=f8oi0fC0htlZTk4tTxwXrBwDOOwLwmsVD9qmnvfZpvQ=;
+	b=UJZF7PFbu9cVX+hDqTDDCbe1Hbq8HQl+P7n0YFqp29UnbqDJGsSE4Sw+29TnR3uerATs
+	 xQ99viHujSh2CO728AvVUDFxkt0gXHLGrYys9Jvok/Z9gQvtNfzBgZH/AZFopafDMNbnR
+	 vbZ58WboBrfInAQUnGJz7C+VBRTZbvMoGpiI1Ud5Ap6wKXsWC91S7ll19I/DG+HFfJ9YO
+	 BcRKYNmPBHquQK9UForNS0H+uXh26CBt6JEpECY2f8lwYp5WpIqgwc2wqTQW71Wkir+Ec
+	 Pwsx4VETU5ZfwpGpRCHDfEMpa3udgyathunOYg7wbHtRn8qZL3SyA7kHPAYL1EvrVvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNvNnt27;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wx3K49SC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1376606FA30;
-	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCD826070DAB;
+	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNvNnt27
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1F911F02821;
-	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wx3K49SC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F237C1F02821;
+	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239280;
-	bh=w4SO88jaQEcHph6b4omMI4QubSsjy34jhrmpOYjZJLE=;
+	s=k20260515; t=1797239281;
+	bh=f8oi0fC0htlZTk4tTxwXrBwDOOwLwmsVD9qmnvfZpvQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lNvNnt27NAm7L2B7hJGVqQtazhm7gZZqJbs8ooPKCK2X0oufaCaTHSDEGyrB1AFkP
-	 Cuk4T76w7NMCcZNpoMeS8SEyoChkKZ6X7ZswAzkKczzBEt6uQnCqpjca5zzA8rvMh7
-	 bvFTKYseS4SCQx48Jmadkpzuw2qKnYNCdI+KCnyLSjAlFU5c7g1bbCah4Uv8YMtzhz
-	 wcCowtVtVGh5k4fmtu+WWTVn5LWJfBLlZuMiblXQXgp7CQ3FgoyzAp3IokxEXRdsOl
-	 zkUbsKqLsp0sv8nfJfJrW7eJAxYqGqJrLJGWKBYu0OOPHqTA1YnR8+rXcbtr6RXP3d
-	 BYidphsIWgEPA==
-Date: Mon, 14 Dec 2026 10:07:57 +0100
+	b=Wx3K49SCiNukRb9kkisBoUHCwmC+Ny+uXuWEr+4McRfnccpn3b5HZ0Cr5gTGS27Oi
+	 eYcAJo8+093p+Vh+DyrTaoJJ4hNFUf7dfn/gLa6df8CE3+IvJroKknY64fWL0N2twe
+	 BlpPGPSoAAuwReMtDqHSeonA/xYmgerYeFr2b2gkyHBq1YOQqS/3bWhM/bJnvHI0PX
+	 HTUGufei/qp/UyIhezVSYuRB5FMywtQVkVAX4jJBT3LOTHNsWDP9OPYqfCq3bmI4Ic
+	 nQSgZfhxn++e72dEFyeLDZUnfnw9mV+raAn4xd1QMaAqAILul0eoF7ACT5cwIaZeFM
+	 7iiaX9Vo3st5g==
+Date: Mon, 14 Dec 2026 10:07:58 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Sebastian Reichel <sre@kernel.org>, linux-pm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Subject: Re: [PATCH] power: supply: charger-manager: unregister before
- destroying wq
-Message-ID: <20261214-polite-bullfinch-of-temperance-a95040@quoll>
-References: <20261212093146.2754757-1-haojiang@stu.pku.edu.cn>
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-kernel@vger.kernel.org, 
+	Sebastian Reichel <sre@kernel.org>, linux-pm@vger.kernel.org
+Subject: Re: [PATCH] power: supply: ds2760: disable work before destroying
+ its wq
+Message-ID: <20261214-chirpy-beluga-of-purring-dfcabf@quoll>
+References: <20261212092826.2752938-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,66 +59,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212093146.2754757-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212092826.2752938-1-haojiang@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:31:46 +0800, Hao Jiang wrote:
-> charger_manager_cleanup() destroys cm_wq and sets it to NULL before
-> platform_driver_unregister()
-> (drivers/power/supply/charger-manager.c:1775-1778). The platform device is
-> still bound at that point, and the extcon notifier of the driver is
-> registered with devm_extcon_register_notifier() (charger-manager.c:1006),
-> so it is unregistered later, from devres_release_all() during the unbind
-> that platform_driver_unregister() triggers. An extcon event that arrives
-> in that window runs charger_extcon_work(), which calls
-> queue_delayed_work(cm_wq, &cm_monitor_work, 0) (charger-manager.c:932-933)
-> with cm_wq already NULL, and __queue_work() dereferences the NULL
-> workqueue. The window stays open until the device is unbound and the devm
-> notifier is released, so a periodic extcon source such as USB cable state
-> changes reaches it.
+On Sat, 12 Dec 2026 17:28:26 +0800, Hao Jiang wrote:
+> w1_ds2760_remove_slave() cancels di->monitor_work and destroys
+> di->monitor_wqueue (drivers/power/supply/ds2760_battery.c:727-728) while the
+> power supply registered by devm_power_supply_register() (ds2760_battery.c:695)
+> is still registered.  It is unregistered later from devres_release_all(),
+> after device_unregister(&sl->dev) (drivers/w1/w1.c:807-808).  Until
+> power_supply_unregister() sets psy->removing (power_supply_core.c:1959),
+> power_supply_external_power_changed() can still call
+> ds2760_battery_external_power_changed(), which runs
+> mod_delayed_work(di->monitor_wqueue, &di->monitor_work, HZ/10)
+> (ds2760_battery.c:487).  destroy_workqueue() frees the workqueue through RCU,
+> so the delayed timer armed inside that window fires on a freed workqueue and
+> __queue_work() dereferences it.  The callback has to arrive between
+> destroy_workqueue() and psy->removing = true, so the window is short.
 > 
 > The KASAN report below was captured on 7.4-rc6 (292ac9b693fa) with the
-> unmodified charger-manager module, and the same report reproduces on
-> current mainline (07aa4b02beee).
+> unmodified ds2760_battery module, and the same report reproduces on current
+> mainline (07aa4b02beee).
 > 
-> Unregister the platform driver before destroying the workqueue.
-> platform_driver_unregister() synchronously unbinds the bound device:
-> charger_manager_remove() runs, and devres_release_all() unregisters the
-> devm extcon notifier, so no new charger_extcon_work() can be queued once
-> it returns. destroy_workqueue() afterwards still drains any work that was
-> queued earlier. This order also removes a secondary problem:
-> charger_manager_remove() calls cancel_work_sync(&setup_polling) and
-> cancel_delayed_work_sync(&cm_monitor_work) on an already destroyed
-> workqueue with the old order. Only the two existing statements are
-> reordered.
+> Replace cancel_delayed_work_sync() with disable_delayed_work_sync() before
+> destroy_workqueue().  disable_delayed_work_sync() disables, cancels and
+> drains the work item: once the disable count is set, later mod_delayed_work()
+> calls from ds2760_battery_external_power_changed() are dropped by the
+> workqueue core, including one that races with the removal.  The monitor work
+> is only queued from that callback, from the tail of ds2760_battery_work() and
+> from the PM notifier, which is unregistered just above, so no path can queue
+> it after the disable.  destroy_workqueue() stays where it is and cannot be
+> reached by a work item any more.  disable_delayed_work_sync() is already
+> declared in include/linux/workqueue.h and exported by kernel/workqueue.c, so
+> the change is self-contained.
 > 
-> Fixes: d829dc75bafb ("charger-manager: Poll battery health in normal state")
+> Fixes: fe0e3153acfe ("[BATTERY] 1-Wire ds2760 chip battery driver")
 > Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
 > Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) and on current mainline
-> (07aa4b02beee) with CONFIG_KASAN=y, CONFIG_KASAN_OUTLINE=y,
-> CONFIG_DEBUG_SHIRQ=y and a stub platform environment (fake regulator,
-> power supplies and extcon provider) for the unmodified driver. A helper
-> toggles the extcon cable state while the bound device is being unbound by
-> rmmod, and a sleeping devres action keeps the teardown path open. Without
-> this patch the report below appears in 3/3 runs on 7.4-rc6 and in 1/1 run
-> on mainline. With this patch it does not appear in 2/2 runs, while the
-> same helper is seen entering the window. A reproducer is available
-> privately on request.
+> (07aa4b02beee) with CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y and
+> kasan_multi_shot=1.  A stub w1 master registers a ds2760 slave, and a helper
+> calls power_supply_external_power_changed() for it while the slave is being
+> removed; a sleeping release action on the slave device's devres list keeps
+> the teardown window open.  Without this patch the report below appears in
+> 3/3 runs on 7.4-rc6 and in 1/1 run on mainline.  With this patch it does not
+> appear, and the helper is seen entering the window before it closes.
+> A reproducer is available privately on request.
 > 
-> [    8.723822] BUG: KASAN: null-ptr-deref in __queue_work+0x91/0xaa0
-> [    8.723840] Read of size 4 at addr 00000000000001c0 by task kworker/1:2/33
-> [    8.723860] Workqueue: events charger_extcon_work [charger_manager]
-> [    8.723900]  __queue_work+0x91/0xaa0
-> [    8.723923]  queue_delayed_work_on+0x7b/0x90
-> [    8.723951]  ? __pfx_charger_extcon_work+0x10/0x10 [charger_manager]
-> [    8.724018] BUG: kernel NULL pointer dereference, address: 00000000000001c0
-> [    8.747015] RIP: 0010:__queue_work+0x91/0xaa0
-> [    8.749513] RBX: 0000000000000000
+> [    8.268846] workqueue: cannot queue ds2760_battery_work [ds2760_battery] on wq ds2760-battery.0
+> [   10.706725] BUG: KASAN: slab-use-after-free in __queue_work+0x91/0xaa0
+> [   10.706748] Read of size 4 at addr ffff88800be8f1c0 by task swapper/1/0
+> [   10.706973]  __queue_work+0x91/0xaa0
+> [   10.707071]  ? __pfx_delayed_work_timer_fn+0x10/0x10
+> [   10.707085]  call_timer_fn+0x120/0x3a0
+> [   10.707179]  __run_timers+0x30f/0x560
+> [   10.707981] Allocated by task 73:
+> [   10.708036]  __alloc_workqueue+0x78/0xb40
+> [   10.708061]  w1_ds2760_add_slave+0x43d/0x5c0 [ds2760_battery]
+> [   10.708218] Freed by task 0:
+> [   10.708270]  kfree+0x31f/0x500
+> [   10.708281]  rcu_core+0x3f8/0xdc0
 > 
->  drivers/power/supply/charger-manager.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+>  drivers/power/supply/ds2760_battery.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was
