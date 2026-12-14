@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797283898;
-	b=ZEVZqRKd0RKrDRKRjuado4Type/HK4zEnQPR+pO614mPOlwv3hg6S4qFbH4OrVB9ZGSy
-	 xxSKGNuf/SDgGR44ZbGeNz73b7fnucarcpHgtYjKH4PXUsHsUB+zGoqK10PEPrho0uchB
-	 jcrcMUnScgoOZ2moPaiceqhgVS7W4Cl83jIaHLXPtNI4/+9tb4GXwxSF+Utne97gJt7/1
-	 C6QnZq516ZCOQwNEzbvM7izCJL8dVJ0pjnFIRLJ0Lyym6QKt7FSPSNe26t6qXXyytJkzK
-	 1uUmfKfruhcFuv3xwLnPazA0GSblPDi/HadRq14/7xrS51ofYPOmcuppXkCTci83mNA==
+	t=1797284123;
+	b=yTBWCpRHsESB1m6+XpyqzY/CFL5qjoXirE64viRK4bt9Fo5MCWl/AE/iPilEaAbq6IQL
+	 qYfqsCG4MvGgJfp/N+8Oj0yy9i+5lnT4A5kQIqNVb1UUrU1+95s0DTsKLLC/VEEaTdYBp
+	 GxktAnQaFCIpIikQ2wF/9o3L8NVPG1/pE84YvxIMWSEEaCTIHzbVPNEUtG4KuEzJEYmhG
+	 r0JtTS4Kh3MCgfJZdLmySgEOjndsEeUnpQtip1COGCmi18dZx/WdOQUpTSSGc4DQ/n/0w
+	 mnJS2bJKvMF81gef7oIr0PGUbFdyaqwqqbgqwgWRvEdo1mPYtO3EepMSfVhQwHbvwnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797283898;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797284123;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=GhBbaVdUC+B/Sgft7WaDZaO3ozvO+8QwS+IPlkIy0PY=;
-	b=KE9f5wujM4pYCNB1Q1RT7j27SQKISXjKJZhzMHupH1ydvPnV8iuN7On75nYtQ+5QYkXK
-	 oOyf7XCba21vU/bYhzoWPko7QO4y1mBHuxDS5+vmLoybLtEMiuryCbIKHq0/OqSCDSrUA
-	 MYhW7Mv9Vv0nW7X90XqAE0EyeCk6pE0RNh6K528T8ox3xxVLAv6PH9p+knWu9WpjlLxaw
-	 ObucgY+eU9te96CY9S2abnRcTY6Muu2O3CTJzPVQ7VunDXlefnSE6H5n1Y598H3wVAlO9
-	 MToBJ8ciyDEzi++OlJRxVvGVTjYXRucAAd4uKn/fNFwQvQYkS6h92Z82rVEPWDepN0w==
+	bh=J0RvDV4jj/T2bCaSlZvD8Yo6dGTg9zqEBY5KOGkhDcg=;
+	b=p0S3ISpvlbh1btKvbP3KwZR+mO47za2l6vGUDLzt8ffW5DN3XRr70zcsp9Q1H0n/ITVS
+	 zYYTxi5+sl+BmFEKBSWZbRJXMPV4RwU5gp8oF/3PyHgsnqeIpnCMdItxknUhEwKVxW7oP
+	 bvbV3bUgDB1h3mOKSJoIC5zx1bXymsKjfj8cV/lZT5YCgH13xMjADsT/IeK7SAg0DR1X+
+	 +LrVM3rUgCDZnRTyfBYfR3yX+IINOFEcV3VzIWo2lYTYy2nsHGLewzA3QQ9VV+HeVOgPk
+	 ECAxcFLChej7xs7wD3E4ZfwuhtknrwWJoAQXN3rkc/05hgesrtS/wrisEBi4d0FgAzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fi2SdUEY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cdx/eidd";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CCB9606A31D
-	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 21:31:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D222B606A687
+	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 21:35:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fi2SdUEY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ECEB1F00936
-	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 21:31:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cdx/eidd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF51C1F01565
+	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 21:35:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797283898;
-	bh=GhBbaVdUC+B/Sgft7WaDZaO3ozvO+8QwS+IPlkIy0PY=;
+	s=k20260515; t=1797284123;
+	bh=J0RvDV4jj/T2bCaSlZvD8Yo6dGTg9zqEBY5KOGkhDcg=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Fi2SdUEY3W130dMjRga67au39QP3ajJGW8GaIzTGZNU3dGL1K6mSHqIeuGG4f27Wi
-	 kAHGyJgQ0ft5VqohKxpO+1EJPEXCayUUOukq479NE+OQ5cCUEGLVUAv6hE9ONgKtWs
-	 1w18X367OneltjxBmF4IAiD2hgBWOPL9kuznqepOzzUn+Dtuwmfh436dU3/BLTf+B9
-	 4xO33XhGhknIGjscPrtiYditDozLwgQ4vMJgVIJINRlNxFQsQbnOQo56nmjpJfzaNH
-	 rXaowY7ZyazSe+f0VlXnKMz7ohpe16KsU6EZNQzia53mAiRFR8Sc9GEazSWVvC9zFr
-	 SIl0dGp/fZKjQ==
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so4093664e87.1
-        for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 13:31:38 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFMzpxCNE06VKBOFU5O67KMmrTzL9rO+BQeSJkbAax8axTMT3Rt96obcDeJ9FZvntm0jpvf8tMhiQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEQ8cz9XBqWKX88/Xjj/2S9xmC9YKs8/rgmoff3VjaZSipRdwJY
-	XClmbbASQitOOu1kEuuc2yJZf4fE/fqqAp+9/BptIjiG9u1gSuaT2LMgCQ3KCt/BZwCvCnXG+2C
-	thaTKf0AUu3ekh+VMbwHghxVpUbkExHc=
-X-Received: by 2002:a05:6512:124d:b0:5c3:4a63:c4ac with SMTP id
- 2adb3069b0e04-5c51894cfafmr1958513e87.21.1797283896654; Mon, 14 Dec 2026
- 13:31:36 -0800 (PST)
+	b=cdx/eidd4uuQWiyklxCmHMxlU8IziU+BUCkIdpTe/mbHrxMI21ohSCNd4FV47yT0H
+	 f0WL5n5szmE7by7Q9O8eK7TCpPRSIhSpEGhq/jp3M633z1L4iZL5kczXtBAHFWu0sj
+	 UMNtFT0J8VrGwnT/98Mt3pfQUrPxpF7UVZn93KBTAWgLNnKyxHOMoy0lrs6BNWN1XU
+	 O34d0qjzsglo8x9Gyyfj5v6JzKNBzN0hRlUCpc+sB/DmSxFAJZfK7MCsLWzlxRqJLJ
+	 VEtUl+RGWZ9Wg9+uEA+/llON3vnuIyf9GpnUxun+bR5mRJvufMd/AaNMh8ej31CqNn
+	 ddYQ77mmKZ+MA==
+Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3b22635df33so1370011fa.1
+        for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 13:35:23 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFfQnuecFXjBZRYYq1GKwlAQXIhhtxvOiWpRfJ5RWHd4ciDrKav/86L2N0u2WpVMWcNui+P3q3jgA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEBSwzXUYoA8yRibwXMB5db/D3VHVkVCrefy/ZkR53vJRkTEkg9
+	fpJfsZ4L179cu+NyaICrdQvcuCw4nSAbczYZJlPqnoOxX/0tWYy8ZfxTJeEuIb10OTuwLuXQ3/9
+	q/BPr2AlIt/yRsBSPS1zzXI4HHDRE4eM=
+X-Received: by 2002:a05:6512:3406:b0:5c0:46a:af07 with SMTP id
+ 2adb3069b0e04-5c53f02f080mr85453e87.24.1797284122187; Mon, 14 Dec 2026
+ 13:35:22 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,216 +59,90 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214205521.2341330-1-srinivas.pandruvada@linux.intel.com>
-In-Reply-To: <20261214205521.2341330-1-srinivas.pandruvada@linux.intel.com>
+References: <20261214-b4-thermal-step-wise-underflow-v1-1-c2b546bb29bc@linaro.org>
+In-Reply-To: <20261214-b4-thermal-step-wise-underflow-v1-1-c2b546bb29bc@linaro.org>
 From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Mon, 14 Dec 2026 22:31:24 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gJcoczAkAxNu2VQgsVoHb6w4ZmfZQ1UUeh9uiDgiRkDA@mail.gmail.com>
-X-Gm-Features: Aa3M54o6KSFo-1GxlqxxtDca-5AO2-3-Pz9JdOqbBLV-dmFtbpR1UGFYTDZcWf8
-Message-ID: <CAJZ5v0gJcoczAkAxNu2VQgsVoHb6w4ZmfZQ1UUeh9uiDgiRkDA@mail.gmail.com>
-Subject: Re: [PATCH] thermal: intel: int340x: soc_slider: Apply balanced
- params while balanced is active
-To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Cc: rafael@kernel.org, daniel.lezcano@kernel.org, rui.zhang@intel.com, 
-	lukasz.luba@arm.com, linux-pm@vger.kernel.org, david@hey.com, 
-	stable@vger.kernel.org, Karan Shukla <karan_shukla@live.com>
+Date: Mon, 14 Dec 2026 22:35:08 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0jvxTB3T=njwN3waMpKE7Gzp9zqRq+sFibpTPzhbf5wEw@mail.gmail.com>
+X-Gm-Features: Aa3M54rahcnJEYyDYwRlI8MfzlVHS7UKxH3JjSYbUkHXh13SIjK4nol9dSDnoxU
+Message-ID: <CAJZ5v0jvxTB3T=njwN3waMpKE7Gzp9zqRq+sFibpTPzhbf5wEw@mail.gmail.com>
+Subject: Re: [PATCH] thermal: gov_step_wise: avoid cur_state underflow
+To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, 
+	Peter Griffin <peter.griffin@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
+	Juan Yescas <jyescas@google.com>, kernel-team@android.com, linux-pm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14, 2026 at 9:55=E2=80=AFPM Srinivas Pandruvada
-<srinivas.pandruvada@linux.intel.com> wrote:
+On Mon, Dec 14, 2026 at 5:15=E2=80=AFPM Andr=C3=A9 Draszik <andre.draszik@l=
+inaro.org> wrote:
 >
-> The slider_balance and slider_offset module params only take effect on
-> the next platform profile change. To apply a new value while the
-> balanced profile is already active, user space has to write "balanced"
-> to the platform profile again.
+> When a thermal zone is at or above a trip threshold with a cooling
+> device still at state 0 (throttle =3D=3D true, cur_state =3D=3D 0), reduc=
+ing
+> the cooling level on THERMAL_TREND_DROPPING jumps the cooling device
+> straight to instance->upper (maximum throttling).
 >
-> That write notifies every platform profile listener. Profile daemons
-> such as power-profiles-daemon and tuned-ppd treat a change they did not
-> make as a firmware hotkey and switch to it. When the write races with a
-> switch to another profile, the daemon ends up back in balanced, and the
-> user's choice is lost.
+> cur_state is an unsigned long, so evaluating cur_state - 1 in
+> get_target_state() when cur_state =3D=3D 0 underflows to ULONG_MAX, which
+> clamp(..., min(instance->lower + 1, instance->upper), instance->upper)
+> then clamps to instance->upper instead of the lower bound.
 >
-> When either param is updated while the balanced profile is active,
-> program the new value into the slider register at once. The profile does
-> not change, so no notification is sent and user space has no reason to
-> rewrite it. In other profiles the update is still kept for the next
-> switch to balanced, as before. Also use the slider_balance param at
-> probe, so that a value given when the module is loaded is used from the
-> start, and report the param value when slider_balance is read, so that
-> it reads back the value written in every profile.
+> An already-initialized thermal instance can reach the
+> THERMAL_TREND_DROPPING branch with cur_state =3D=3D 0 when a trip is ente=
+red
+> on THERMAL_TREND_STABLE (leaving instance->target inactive) and a later
+> update reports THERMAL_TREND_DROPPING while the zone temperature stays
+> at or above the trip's hysteresis threshold, or when a trip threshold is
+> lowered while the zone is cooling.
 >
-> The param callbacks have no device, so keep a pointer to the bound one
-> and the profile last set on it, under slider_param_lock, and clear the
-> pointer when that device goes away. As the param callbacks now change
-> slider_values and the slider register without the platform profile lock,
-> also take slider_param_lock in the profile get callback.
+> Only decrement cur_state when it is non-zero before passing it to
+> clamp().
 >
-> Fixes: 4a64a748e45c ("thermal: intel: int340x: Add module parameter for b=
-alanced Slider")
+> Fixes: 2e82368359f6 ("thermal: gov_step_wise: Allow cooling level to be r=
+educed earlier")
 > Cc: stable@vger.kernel.org
-> Reported-by: Karan Shukla <karan_shukla@live.com>
-> Closes: https://github.com/intel/intel-lpmd/pull/163
-> Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
 > ---
->  .../processor_thermal_soc_slider.c            | 58 ++++++++++++++++++-
->  1 file changed, 55 insertions(+), 3 deletions(-)
+> Seen on Pixel 6 with a .get_trend() callback that reports
+> THERMAL_TREND_STABLE at the trip temperature: with all eight cores
+> loaded for 60 s and 250 ms polling, the cooling device of the mid
+> cluster spent about 11 s and 14 s of two runs at its highest state
+> (400 MHz).
 >
-> diff --git a/drivers/thermal/intel/int340x_thermal/processor_thermal_soc_=
-slider.c b/drivers/thermal/intel/int340x_thermal/processor_thermal_soc_slid=
-er.c
-> index e161b95828e8..2602972d2837 100644
-> --- a/drivers/thermal/intel/int340x_thermal/processor_thermal_soc_slider.=
-c
-> +++ b/drivers/thermal/intel/int340x_thermal/processor_thermal_soc_slider.=
-c
-> @@ -58,6 +58,16 @@ static DEFINE_MUTEX(slider_param_lock);
+> Based on next-20261208.
+> ---
+>  drivers/thermal/gov_step_wise.c | 8 ++++++--
+>  1 file changed, 6 insertions(+), 2 deletions(-)
 >
->  static int slider_balanced_param =3D SOC_SLIDER_VALUE_BALANCE;
->
-> +/*
-> + * The bound device and the profile last set on it, so that a module par=
-am
-> + * update can be applied at once while the balanced profile is active.
-> + * Protected by slider_param_lock.
-> + */
-> +static struct proc_thermal_device *slider_proc_priv;
-> +static enum platform_profile_option slider_profile =3D PLATFORM_PROFILE_=
-BALANCED;
+> diff --git a/drivers/thermal/gov_step_wise.c b/drivers/thermal/gov_step_w=
+ise.c
+> index 4fa4377f0d42..8723a2724188 100644
+> --- a/drivers/thermal/gov_step_wise.c
+> +++ b/drivers/thermal/gov_step_wise.c
+> @@ -60,10 +60,14 @@ static unsigned long get_target_state(struct thermal_=
+instance *instance,
+>                  * the given thermal instance to pull the temperature fur=
+ther
+>                  * down.
+>                  */
+> -               if (trend =3D=3D THERMAL_TREND_DROPPING)
+> -                       return clamp(cur_state - 1,
+> +               if (trend =3D=3D THERMAL_TREND_DROPPING) {
+> +                       if (cur_state)
+> +                               cur_state--;
 > +
-> +static void apply_balanced_params(void);
-> +
->  static int slider_def_balance_set(const char *arg, const struct kernel_p=
-aram *kp)
->  {
->         u8 slider_val;
-> @@ -74,6 +84,7 @@ static int slider_def_balance_set(const char *arg, cons=
-t struct kernel_param *kp
->                 return -EINVAL;
+> +                       return clamp(cur_state,
+>                                      min(instance->lower + 1, instance->u=
+pper),
+>                                      instance->upper);
+> +               }
+>         } else if (trend =3D=3D THERMAL_TREND_DROPPING) {
+>                 /*
+>                  * If 'throttle' is false, no mitigation is necessary and
 >
->         slider_balanced_param =3D slider_val;
-> +       apply_balanced_params();
->
->         return 0;
->  }
-> @@ -81,7 +92,7 @@ static int slider_def_balance_set(const char *arg, cons=
-t struct kernel_param *kp
->  static int slider_def_balance_get(char *buf, const struct kernel_param *=
-kp)
->  {
->         guard(mutex)(&slider_param_lock);
-> -       return sysfs_emit(buf, "%02x\n", slider_values[SOC_POWER_SLIDER_B=
-ALANCE]);
-> +       return sysfs_emit(buf, "%02x\n", slider_balanced_param);
->  }
->
->  static const struct kernel_param_ops slider_def_balance_ops =3D {
-> @@ -109,6 +120,7 @@ static int slider_def_offset_set(const char *arg, con=
-st struct kernel_param *kp)
->                 return -EINVAL;
->
->         slider_offset =3D offset;
-> +       apply_balanced_params();
->
->         return 0;
->  }
-> @@ -197,7 +209,27 @@ static void set_soc_power_profile(struct proc_therma=
-l_device *proc_priv, int sli
->         write_soc_slider(proc_priv, val);
->  }
->
-> -/* profile get/set callbacks are called with a profile lock, so no need =
-for local locks */
-> +/*
-> + * The balanced slider value and the offset are used only in the balance=
-d
-> + * profile. Apply an update to them at once while it is active, instead =
-of
-> + * waiting for the next profile change. The profile itself does not chan=
-ge,
-> + * so no platform profile notification is sent. Called with
-> + * slider_param_lock held.
-> + */
-> +static void apply_balanced_params(void)
-> +{
-> +       if (!slider_proc_priv || slider_profile !=3D PLATFORM_PROFILE_BAL=
-ANCED)
-> +               return;
-> +
-> +       slider_values[SOC_POWER_SLIDER_BALANCE] =3D slider_balanced_param=
-;
-> +       set_soc_power_profile(slider_proc_priv, slider_balanced_param);
-> +}
-> +
-> +/*
-> + * The profile get/set callbacks are called with the platform profile lo=
-ck
-> + * held. They also take slider_param_lock, because the module param call=
-backs
-> + * update slider_values and the slider register without the profile lock=
-.
-> + */
->
->  static int power_slider_platform_profile_set(struct device *dev,
->                                              enum platform_profile_option=
- profile)
-> @@ -218,6 +250,7 @@ static int power_slider_platform_profile_set(struct d=
-evice *dev,
->                 return slider;
->
->         set_soc_power_profile(proc_priv, slider);
-> +       slider_profile =3D profile;
->
->         return 0;
->  }
-> @@ -233,6 +266,8 @@ static int power_slider_platform_profile_get(struct d=
-evice *dev,
->         if (!proc_priv)
->                 return -EOPNOTSUPP;
->
-> +       guard(mutex)(&slider_param_lock);
-> +
->         val =3D read_soc_slider(proc_priv);
->         slider =3D FIELD_GET(SLIDER_MASK, val);
->
-> @@ -260,11 +295,28 @@ static const struct platform_profile_ops power_slid=
-er_platform_profile_ops =3D {
->         .profile_set =3D power_slider_platform_profile_set,
->  };
->
-> +static void power_slider_clear_device(void *data)
-> +{
-> +       guard(mutex)(&slider_param_lock);
-> +       if (slider_proc_priv =3D=3D data)
-> +               slider_proc_priv =3D NULL;
-> +}
-> +
->  int proc_thermal_soc_power_slider_add(struct pci_dev *pdev, struct proc_=
-thermal_device *proc_priv)
->  {
->         struct device *ppdev;
-> +       int ret;
-> +
-> +       scoped_guard(mutex, &slider_param_lock) {
-> +               slider_values[SOC_POWER_SLIDER_BALANCE] =3D slider_balanc=
-ed_param;
-> +               set_soc_power_profile(proc_priv, slider_values[SOC_POWER_=
-SLIDER_BALANCE]);
-> +               slider_proc_priv =3D proc_priv;
-> +               slider_profile =3D PLATFORM_PROFILE_BALANCED;
-> +       }
->
-> -       set_soc_power_profile(proc_priv, slider_values[SOC_POWER_SLIDER_B=
-ALANCE]);
-> +       ret =3D devm_add_action_or_reset(&pdev->dev, power_slider_clear_d=
-evice, proc_priv);
-> +       if (ret)
-> +               return ret;
->
->         ppdev =3D devm_platform_profile_register(&pdev->dev, "SoC Power S=
-lider", proc_priv,
->                                                &power_slider_platform_pro=
-file_ops);
-> --
+> ---
 
 Applied as 7.5 material, thanks!
