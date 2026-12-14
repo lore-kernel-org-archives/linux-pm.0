@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797220113;
-	b=ciuDBeunalhroH7Lu/xfM6BFGq3lcfwUku+2ljdvOpVS6rYdb/pnK/o2Je6/ZOKM7avC
-	 FjebVkZP5AbAbEjDtDiyjkBtgeOJit2Gm6h4GJ5XBXJfOVSNNQHgC2NM8Dx2Ew3+pwMiZ
-	 fTAU3JCWm//70GqXw95bQvYQXt5rYmOE8IR6bK5l8RW7yB3Eu9hoxk+VOSIu0phtzOxoS
-	 9NFroj8agsAhD6Qx6xYtAQ1LBbVs88DZU2To1x96y1X+4dSOoDzoM/Kc+x/WouiE9Kljs
-	 0EqR+VeXIuzeeYmIYd3ePpCV3BOYX2xAjaVKuuPctX2YT5ThFZq9l6RxoMV/qtM0DlQ==
+	t=1797220175;
+	b=BrDHrpOHj5bR3mY+KI6SqeMlpBqWDCTuTe/D6jiBs9XcvS9sv5TOjmrpDA9HneXgXiru
+	 qrdzwlJDyYgoajh23aTaAn/jZhGYQ3cw1cnk6+kZvZvdTaiCaZtAvaNOIxgFaoGGhcKrT
+	 qR24375U8hh4WbiRLgZE61mCeVRa3H2CWR3VHlZL5aUvG1gpSK4X6JykoRz2SJa9/UKYS
+	 nW+tsCx+Wu7yBIqHiV9+pvQfOyEMw6R/rUGrM7ufxV2bIbGYc/Fm5IzVGRIvi7G62dPx1
+	 uotlfrXxTOyxAUBTbUSMBTDUlyJoMldN4h/io8AviBBkcISKOK/cdkY0dtLDYD2lI1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797220113;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797220175;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=lByVjveOql5v5SG6dgtPGuF5jc9Bw5ISSU09Ie6KEA8=;
-	b=Hf/CNsa+UnLSR075lPnpc+VDsqtPXxjNFrRVB231uVVsAWgFTz47K78jqfX7UOlbl62T
-	 r7HLV6+lIDvyf4il+kixsE6qoYFa+ovzqIm8DOZIutRmM9oeG2OTpjDy//qb9rO/7YHq+
-	 x0DyT5f3PcsPBGy89rTYEVXM07PCokdfV2OCFkom8SlHBxgzkPeWntx74xYACiq+Dljcu
-	 UoE6cGsqqTDuPdadeAyldFsWdqCkr8Ui2u/sMSJu2OZ6EjThBC1rNjsmYUQ3GVp62K3db
-	 hU18i7Vjz+3yEXTASlI3xiAKHADxzZqLma5JEqSuPpGH1uHa8YpICIjWip7JZcb2xiw==
+	bh=Nsb0fnZlDkvSKMkQhlaXk+Sd/6enClWvySf77khP4GU=;
+	b=thbG65toJ8VG8rA4eJiY4Mjo/C9JqbuHhnWRANtxxu+F7O9W2OIaC+AOuiFwxfq0cYg4
+	 nvT7KvN6/Klck6gozh3AM+b9cMNYhDH46dLAUMY8+ZoOW8/AWIiOMiXjy3eMX/tkupsvf
+	 a867ROrI9LLkAVC/PtOj5EHHWwS6GikozDbNyevZaNorpM64ylJFZXsxtUf7e6LoCXuMF
+	 3wQS//5ByLrySK+oR2Nyrge62TRYDGP5elxzOer60HX1EhC6NEobDDpkwxKtLCCcx/JXz
+	 kJp8yeC+y5If77eN5p49Tt02ydG1MLMW8/b9tFjJXSRvR2FMFaX6FhuiWwT3yLFSkTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBF2vXUB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f7V/jx+1";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1259606A31D;
-	Mon, 14 Dec 2026 03:48:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CCBF606A31D;
+	Mon, 14 Dec 2026 03:49:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBF2vXUB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D8481F00936;
-	Mon, 14 Dec 2026 03:48:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f7V/jx+1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E7771F01563;
+	Mon, 14 Dec 2026 03:49:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797220113;
-	bh=lByVjveOql5v5SG6dgtPGuF5jc9Bw5ISSU09Ie6KEA8=;
+	s=k20260515; t=1797220175;
+	bh=Nsb0fnZlDkvSKMkQhlaXk+Sd/6enClWvySf77khP4GU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mBF2vXUBKLtiF1Rjr5VIZpdKLnyaMzE/ogLTpFhFKWtFPyLu1bEwmac77QG3PN283
-	 aPReHfJg67DXW8qyICnziVxdmsgdS/BwLb8lyImqyFD+zWEf2FV+LTVxh+ezm/t/yC
-	 UE3Z9rwvzpMQUAQNuYVIMcGYBaLzyuGK/g3S2Q1QEGLL6ssipIXfqO76p1izE4nmTH
-	 ZCRI9DhqZtXPbd93rvFqyRVriZFUQw4mvG7dI8ZXGQxN2x8G/+sLTAk9q9UtJKFEkm
-	 oUuna4wF6qFNhvVSfZBjjFrJ6SEatVwrpuaUUlCAxzZ8o+GRomb+ooIm1XvAGsa45Y
-	 pn+AznbpICELQ==
+	b=f7V/jx+1oR2Gfyic3qvBQ0LjIOD4KOy4lFstxiq+Yqx+g18CbWQUVHuQyZ7MgwRfB
+	 aZznoPiSoZ/3myqgNfkRHxqYOq2quaNuIfQpqd21oIQDOF5rHubTAr8Wmq45E3FJMY
+	 8MSLftgHcwsJjokn9VPfo4yPdg5ElYxQBGlIHHu08fZxwkRLYEcHXaGicpeDUq0F7X
+	 wMzsgR+vwzk8seqS2CKzGdesWmBwx8+2OKaMNJtmN5JRDn3koEH9oXset8LJK4SAh9
+	 28rM/zgBLCQ8JVpl4eS/WWNC2CbQ9QKTb6Qxks5Wk6PulDxP5MOe8a7/LnDUOh6XDo
+	 EiZUNc6NpFYRA==
 From: Bjorn Andersson <andersson@kernel.org>
 To: Taniya Das <taniya.das@oss.qualcomm.com>,
 	Abel Vesa <abelvesa@kernel.org>,
@@ -70,8 +70,8 @@ Cc: linux-arm-msm@vger.kernel.org,
 	Petr Vorel <pvorel@suse.cz>,
 	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Subject: Re: (subset) [PATCH v18 0/8] Add initial support for Qualcomm SM7250 SoC
-Date: Sun, 13 Dec 2026 21:48:27 -0600
-Message-ID: <179722005695.1366814.4337619772375882019.b4-ty@b4>
+Date: Sun, 13 Dec 2026 21:49:29 -0600
+Message-ID: <179722016189.1367844.8269469647512611580.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261206-sm7250-v18-0-954befb935bb@gmail.com>
 References: <20261206-sm7250-v18-0-954befb935bb@gmail.com>
@@ -100,11 +100,8 @@ On Sun, 06 Dec 2026 05:15:11 +0000, Sreeshankar K wrote:
 
 Applied, thanks!
 
-
-[1/8] dt-bindings: clock: Add SM7250 global clock controller                                                                                                          ▕
-      commit: e0c8b7ba8cdac9cfd28a96139d2061d70c28726b
-[2/8] clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
-      commit: ed1e900a76e022c96be0cbd9254bec998db1fdd3
+[6/8] dt-bindings: firmware: qcom,scm: Document SM7250 SCM
+      commit: 6a303ed5f5d03d367491956d2c0cc996df75ef0a
 
 Best regards,
 -- 
