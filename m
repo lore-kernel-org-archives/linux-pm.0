@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797235924;
-	b=Pg8mTRnPd3AIHrdR+IIzNgwTJipobkyCA5zWobI+chcEHuFwrsXntn5p49LIJxA6V2mY
-	 M7d+HJzCvQGHDe/74196ZBobGM/nYt/n5qcf5vhpE1HBTNGgpQR2ok17EkznXlnXzi8pQ
-	 RaWuQadW8OCcXjHMdJx6cchOKj5zfrxvmYrKw6KZfDZntWGYhew6hIxw+3NuTGjOu8oSD
-	 3gjfnQV81HsRNFDajrUoKlsVzt2p5cJaoGwvy5EaqibQt5BBGnxll8+DUGnr89N8hBzHX
-	 Xk1VEG0GfpX9T0fAuHZhY/mksm+jla9XUk6d7+6llPmii/78rSqJKcNhsUsDxl4+CUw==
+	t=1797235922;
+	b=lBfemNO1lkNBZwLAeXFsPF2sr+hd+MDP8g6d7HodIMZc9Tj7zzWRcUaWgDi9HsUaOQTe
+	 fZOvsXL3RO9wcXpc2rvlKjpmZ8NSwoyAckKjRubHtWFg5J8m9KNGDccs1jlcbmk/AADO1
+	 gAWbr6MjNV+fh/AnYRverlVKRTnOCXdUqOZ2DqyBWFjnHrpHCxowMbVMMVse6lVRrHpGc
+	 FkEF9WBTLR7kTv/WjuE0rCq+1w/EQPjRMhBWAtRuIvGSnVo3i/US/3QcvKIpN0UW4/HJN
+	 n+vBLrZxqugW6Z3UdCZeld/6Dq38dEnAf1rRNDxaPQN9oL/44H6jiQhNVtmFYiwEGOw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797235924;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797235922;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=f8krO7ZvW4xkrpNwKp5/lXGU61aIuaZmImuj3HBO3WE=;
-	b=JSBv87ailaujV4s0IuP0q6DMDXrMJQsSWijpk02yo2LVmtzr2TFPxGEBrcKmf7QGr7hm
-	 bq5w7K1BumeZ2BlY/1tvaGc5Vz/GKrb5aEQHbuMCv1NW6lVmlcO71YeUqGHyccOLys9Fe
-	 a9HS/FAuTbiDPeHVpIpoA1eInxMNGdX6nY6b5Gc4+93srrCTQxa7XZcRonesMgzNImLHF
-	 w0h//OKIqM93sZ14NqAhQCxJT+Nz/huyHSWqfUtHHYYX6Z/IRPAxLMezfFHqqEL61v6ZN
-	 cNL95d0TY+Ha4TWMo2+hcjlYaVeg5vUdirfTyxnBXU3m4oNvA1JvrK/UbCy+eXT2nCA==
+	bh=/56q+2yIHTUULCBZW5GI28urSXjQCKqWQ71D/84tYnE=;
+	b=ipO3GGrEgNORaFMzgDOkCf6kkMkdcCFrWE8JCxPUuT4ihdSdbzo2d3yg/eiHYxHznNzW
+	 L6e/lws+IXYVPie2Nd4HF27v+usJw03IHcYob5L0sHSoJgB/8A8cUcn04oL4Q9wTYeqqW
+	 6A+vB2T9ZRACqE0b8uTzhfV6xJ56bzf+UdV+2wTw0XGmXNuliU1x7GR1VbloLYuFzSdkg
+	 pHefNI/Vm3517GnYyuaqLeyVuRLGAyZj9o67eMJFLIUG0lBFuBMQ/GFvHPr/61PwRw7Jk
+	 mwltMUkDwO47Rs5x/28t0FD+JXbTPz6ZxH7tF2sh7pXRz3CGtd24EVMJQUdPjrMNJzA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a++l7udF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q1iKi1+B;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9580E606A68F;
-	Mon, 14 Dec 2026 08:12:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D7DC606A33E;
+	Mon, 14 Dec 2026 08:12:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a++l7udF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q1iKi1+B
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797235924;
-	b=eT/44kcYe1oj18x27w9j8eBeF/RoKEIbAQnNLV/o81KzjUpVOb/yWEJibRWx8lLmtFRT
-	 aocdJkOMiZWjYMgPftx2YA+8CwVnVWf+47SKbjw2guUgSEjEOLoxSMycO0A62OMCxlGC3
-	 Al6NGQ7ZKPqQEUNtsxuD2o+s0ialN8Om6whhWd/IuixPRJ+gSfEx4WjkVKwRkCI0qeqH4
-	 c5bU3tugSj9a29IYFpe5GshtXOBV+yieOSuD2120lFgc47euUkXaiOg59DtUkyrBNXGGS
-	 XcHBq1Q+aWyjwXchYuyIyaB4YQgs50djjxG1YIBWYSx+CzuMSECzNwF/6+2acqKn9Vw==
+	t=1797235922;
+	b=vLpJCaWWK/Pl/88lOiuYxDLL5go7V0Bc0Zd521lPilCppGFeegwg95i9u5Ogg5PD38RC
+	 0GanlCFECuBvTTa5UCB/JNc4RO/jlaFLdIVN2VKajjUiDFJxxIA7SfHZbQcg/F0qxoEMG
+	 Bq6HSmuwBqt0hpQKxfHD6neQo6q45FEy0RanWPMJtiJkCLaofwSJbh4xnLk4ZnRmJtnMg
+	 EVxR2xAsHviimcCXli3YbiEst+vcyAaYxvkBbLxOsrsoarJlo2b27Kw87bLNVOu1evAiS
+	 4D4z0JqP0jfutV6vD1dHMNyi64V9h6wFXykXesPQmgBCcWI67EIpszQFKiR+a53GGjg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797235924;
+	c=relaxed/relaxed; t=1797235922;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=f8krO7ZvW4xkrpNwKp5/lXGU61aIuaZmImuj3HBO3WE=;
-	b=slqDsCvo4poTYNf7KN5WLqxolAZ9Qzlb9j2Ql7m25WuUL5NrPHjC0/7hFIOmH2mX3BDC
-	 UryDrCVF6uYNwdqrATt11o1N/9ssWcm1mCOeArYNLHnf5S0MZYZNdOKzenocuZ+tqHNGB
-	 NrA8DgBlIN1MAaBEbQJmjn+J1+Gx+C30MOamFPRPkEFFONEyppIvqG7oFaQuPBcmExpMG
-	 v/3x5weP88VW46o8UFnN75jBqu7NJs79I9Pw/hsENR4ebe6Cl7yrf8RrCog59IB6Yp+VT
-	 J9Ozmm3M1AeamJD6xwglllp4uLEBp3ytRMRi2z9g6Q+aR1RjSWeC6XHZhLOfjou0GLg==
+	bh=/56q+2yIHTUULCBZW5GI28urSXjQCKqWQ71D/84tYnE=;
+	b=iwmbobxk63GhV0258eZcHdqIJePSVCZDxVN5uUrj84HRlp3Zu1ljMQ+rysjUyqtKnqEe
+	 tQuTLqnG3+JrsJ8m4PxbBMR84qBw9TBoR8u6w9bfDPz+hqqJu1v4KvcTeF2oONGZ2FgJF
+	 dIOtPLeACYvzhKAZ46bMpdao3cv/F6vGQwa8SUWk6j7NX+WEDiHPQSdggmzCuter/ArM3
+	 IxSgA9dSfyjZPuDIInHQQ6yM1cveMIBsw/2g88yAlbs38EB8DnD2NgbnDLZj7lW7QQmqz
+	 hAAYV4ZXtm0G+AYyY975wKUS50AfTeQBJef+RaU+4IJmIz7mj/2suGuiViXC9nxtbTw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7F8261F01570;
-	Mon, 14 Dec 2026 08:12:02 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id AD8F11F01565;
+	Mon, 14 Dec 2026 08:12:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797235924;
-	bh=f8krO7ZvW4xkrpNwKp5/lXGU61aIuaZmImuj3HBO3WE=;
+	s=k20260515; t=1797235922;
+	bh=/56q+2yIHTUULCBZW5GI28urSXjQCKqWQ71D/84tYnE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=a++l7udFrPpRRJFp6AxrkJjs3FcYYE6KjHFnm83pY4GlyKNj9SBvHmEEt+p5iwEiG
-	 6aAWmSI95BkEgIaXxy80GbFhnzSFiMCJehVtzB/iUnbSPbJPzGb7J99QpYZOrkm57Z
-	 FeM38oknfJrp5e8jmU6Yh2ZxY8jEL1Gdgd/dU/qHITynTLjPPWzE0rdOby+bs2yUUq
-	 X0oyXvo+sU4qJobc5L4BfAeSIpIMSC3At73cXOBBvaFxCY+uTQCdxaB+ryXHaqtp2Q
-	 MummAVkplOiLkf6ud1Fn7R5Btdjb41nQAcahabzOlYlkRaJSHm+KKkopj9cEwo5xFn
-	 7O2GN1FRqhCgw==
+	b=Q1iKi1+BjO7/No6xr+VL8vdXsDPdghYBAK99kpMt4GOh2GNKUeBuWCi0HpW1N31u1
+	 eoJUiaaTpuKu5ThcT++jEB2Ok7bxQUpoLToozbgQ2Qz4z4rKNj19yUsZFurvlURGGe
+	 5K5tD5/RAL2s7p+J7ugwf2wReCrXP+9qPKTr/OZB6IAlzAalORAPY9a7kj2xTgoC9y
+	 nLs2emH8q5Op2zk447eo1i1OkPY6GSRU7kFhWwuqZtyOtOZl9tuQSG8zK5tX8BSeeg
+	 z565uBQk01Nkz6pDBk4w311ydCQm4fmGGQoUuaL/nafLJfeEH/8V3Um8gjgVev1m3P
+	 WFI44XIvLMIHg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0FA3853A8B;
-	Mon, 14 Dec 2026 08:12:02 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3C94A53A7C;
+	Mon, 14 Dec 2026 08:12:01 +0000 (UTC)
 From: Lars Schellhas van Kisfeld via B4 Relay <devnull+lars.schellhas-van-kisfeld.schellhasconsulting.de@kernel.org>
-Date: Mon, 14 Dec 2026 09:11:57 +0100
-Subject: [PATCH v2 7/8] power: supply: surface_battery: Add DPTF battery
- data
+Date: Mon, 14 Dec 2026 09:11:53 +0100
+Subject: [PATCH v2 3/8] platform/surface: aggregator_registry: Add base
+ thermal sensors for Surface Book 3
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-surface-sb3-dptf-v2-7-7d845d21032c@schellhasconsulting.de>
+Message-Id: <20261214-surface-sb3-dptf-v2-3-7d845d21032c@schellhasconsulting.de>
 References: <20261214-surface-sb3-dptf-v2-0-7d845d21032c@schellhasconsulting.de>
 In-Reply-To: <20261214-surface-sb3-dptf-v2-0-7d845d21032c@schellhasconsulting.de>
 To: Hans de Goede <hansg@kernel.org>, 
@@ -96,12 +96,12 @@ Cc: platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org,
  linux-pm@vger.kernel.org, 
  Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797235919; l=17354;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797235919; l=2299;
  i=lars.schellhas-van-kisfeld@schellhasconsulting.de; s=20261207;
  h=from:subject:message-id;
- bh=Ceeq08sv4Lz1yz2Rf8WiHECl/8NS4QY+ODIwRD48oq0=;
- b=EBtr2cOZpbe+5Eesh1A0BoRXaW2R1yaL/tg3YJtJRd5R2D6FT774+ww0ltjyQHGgruNc1Dgwi
- vQCj/UhIeXxAachz9dJ2926dVTl78D+ud9vvFBhDPhsPbEO0x+/v7Li
+ bh=JupYrAal7knWx9EgCi3PIOR/tHJidD/ITHGikygHlIw=;
+ b=e2HR6OlTSsyn4UwxjfOifpY+6TPh5uigw6R+ra9lBFBPPn7FREJueAV2cUIxHyrG0AcmPoBDC
+ vrhSMdE7bC2AlY2axHc+fwESrCjpfrwU4d7a3poxwbb0I4mGk0azuo7
 X-Developer-Key: i=lars.schellhas-van-kisfeld@schellhasconsulting.de;
  a=ed25519; pk=mSRCyYurZdwIu/eF39qDn4p3VlBLoMsUxko24cXSMck=
 X-Endpoint-Received: by B4 Relay for
@@ -113,456 +113,56 @@ Content-Transfer-Encoding: 7bit
 
 From: Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 
-The battery subsystem of the Surface Aggregator Module EC provides the
-data that platform power management (DPTF) uses: the battery's peak and
-sustained power, its impedance and no-load voltage, the power available
-from the connected sources and the rest-of-platform power. The EC sends
-it as event 0x53 when the power source changes, and answers a request
-with the same command ID. The driver already receives the event, but
-drops it ("TODO: Implement support for DPTF event").
+The Surface Book 3 base provides a second set of thermal sensors on the
+KIP target. Add the node below the base hub, like the other base
+devices, so that it is removed when the clipboard is detached and added
+again on attach, and so that surface_temp can bind to it.
 
-Request the data at probe time, when the external power changes and after
-resume from suspend (it can be stale then, for example if the power was
-disconnected while suspended), update it from the event, and expose it in
-a "dptf" attribute group on the battery. A failed request keeps the last
-complete data.
+On Windows, the skin temperature of the base (I_VTS1 on KIP) is the
+input of the power management loop that limits the dGPU.
 
-The attribute names and units are those of the DPTF participant
-attributes in drivers/acpi/dptf/dptf_power.c where one exists: four come
-from the battery participant (INT3532), rest_of_platform_power_mw from
-the power participant (INT3407), and available_input_power_mw has no
-counterpart there. The group name is neutral on purpose: the driver does
-not implement either participant's interface, and the values belong to
-one battery. On the Surface Book 3, each part reports its own values
-(for example 72.7 W available input power and 9.7 W rest-of-platform
-power for the display part, 119.25 W and 13.0 W for the base, with the
-Surface PSU, whose adapter rating reads 120 W).
+Tested on a Surface Book 3 (15", i7-1065G7) by registering the same node
+below the base hub from an out-of-tree module, together with the
+surface_temp match entry from the previous patch: a second
+surface_thermal hwmon device appears with the nine base sensors. Both
+hwmon devices report the same sensor names, as provided by the EC; they
+can be told apart by their device path.
 
-An EC that does not support the command does not answer the request and
-the request runs into a timeout, so the driver cannot use the request to
-find out about the support. It handles the data only on devices that
-have the "has_dptf" device property, which the Surface Aggregator
-registry sets for the devices that support it. Everywhere else the
-driver sends no request, ignores the event and does not create the
-attribute group. If the request fails on a device with the property,
-the driver logs a warning and goes on without the data.
+The analysis, the out-of-tree test module and this changelog were
+prepared with the help of an AI coding assistant (Claude, Anthropic).
+I reviewed the change and tested it on the device as described above.
 
-The first byte of the data is a version, which is 1 on the Surface Book 3.
-The driver warns once per device about any other value but still exposes
-the data, since the layout is checked by its length.
-
-User space uses this to reproduce the Windows power management, which
-sets, for example, the platform power limit (psys) from the available
-input power. On Linux it otherwise stays at its boot value.
-
-Tested on a Surface Book 3 (15", i7-1065G7, 7.3.4-1-surface) with the
-three DPTF patches of this series built out of tree: the values for both
-batteries match the raw EC data read through the SSAM debug device, and
-unplugging and replugging the Surface PSU (with a USB-C charger
-connected) updated the base battery's available input power within a few
-seconds (119.25 W -> 65 W -> 119.25 W). Over 60 s at idle the driver
-sent no 0x53 request and no SAM request timed out.
-
-This version was tested again on the same device, with the driver
-built for linux-surface 7.3.6-1: both batteries show the six values,
-and after unplugging the Surface PSU the available input power of both
-went to 0 and after plugging it back in returned to 72.7 W and
-119.25 W, with no kernel messages.
-
-The visibility of the group was checked with the driver built for
-linux-surface 7.3.6-1: both batteries show the six attributes, and a
-test build looking for another property name creates no "dptf"
-directory.
-
-The analysis, the patch and this changelog were prepared with the help
-of an AI coding assistant (Claude, Anthropic). I reviewed the change.
-
-Link: https://github.com/linux-surface/surface-aggregator-module/issues/29
-Link: https://github.com/linux-surface/linux-surface/issues/2383
+Link: https://github.com/linux-surface/kernel/issues/117
 Signed-off-by: Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 ---
- .../ABI/testing/sysfs-class-power-surface          |  96 +++++++++++
- drivers/power/supply/surface_battery.c             | 186 ++++++++++++++++++++-
- 2 files changed, 276 insertions(+), 6 deletions(-)
+ drivers/platform/surface/surface_aggregator_registry.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/Documentation/ABI/testing/sysfs-class-power-surface b/Documentation/ABI/testing/sysfs-class-power-surface
-index 79cde4dcf..1014ea1f2 100644
---- a/Documentation/ABI/testing/sysfs-class-power-surface
-+++ b/Documentation/ABI/testing/sysfs-class-power-surface
-@@ -13,3 +13,99 @@ Description:
- 
- 		Valid values: In micro-Wh or micro-Ah, depending on the power unit
- 		of the battery
-+
-+What:		/sys/class/power_supply/<supply_name>/dptf/max_platform_power_mw
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
-+Description:
-+		Maximum peak power the battery can deliver, in mW (DPTF PMAX).
-+
-+		The embedded controller provides this value for platform power
-+		management (DPTF) and updates it when the power source changes
-+		and on resume from suspend.
-+		The attribute is only present on devices whose embedded
-+		controller is known to provide the data.
-+
-+		Access: Read
-+
-+What:		/sys/class/power_supply/<supply_name>/dptf/max_steady_state_power_mw
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
-+Description:
-+		Maximum sustained power the battery can deliver, in mW (DPTF PBSS).
-+
-+		The embedded controller provides this value for platform power
-+		management (DPTF) and updates it when the power source changes
-+		and on resume from suspend.
-+		The attribute is only present on devices whose embedded
-+		controller is known to provide the data.
-+
-+		Access: Read
-+
-+What:		/sys/class/power_supply/<supply_name>/dptf/high_freq_impedance_mohm
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
-+Description:
-+		High-frequency impedance of the battery, in mOhm (DPTF RBHF).
-+
-+		The embedded controller provides this value for platform power
-+		management (DPTF) and updates it when the power source changes
-+		and on resume from suspend.
-+		The attribute is only present on devices whose embedded
-+		controller is known to provide the data.
-+
-+		Access: Read
-+
-+What:		/sys/class/power_supply/<supply_name>/dptf/no_load_voltage_mv
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
-+Description:
-+		No-load voltage of the battery, in mV (DPTF VBNL).
-+
-+		The embedded controller provides this value for platform power
-+		management (DPTF) and updates it when the power source changes
-+		and on resume from suspend.
-+		The attribute is only present on devices whose embedded
-+		controller is known to provide the data.
-+
-+		Access: Read
-+
-+What:		/sys/class/power_supply/<supply_name>/dptf/available_input_power_mw
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
-+Description:
-+		Power available from the connected power sources, in mW, as
-+		reported by the embedded controller with this battery's data.
-+		On a device with two batteries each one has its own value; on
-+		the Surface Book 3 the two values differ.
-+
-+		The embedded controller provides this value for platform power
-+		management (DPTF) and updates it when the power source changes
-+		and on resume from suspend.
-+		The attribute is only present on devices whose embedded
-+		controller is known to provide the data.
-+
-+		Access: Read
-+
-+What:		/sys/class/power_supply/<supply_name>/dptf/rest_of_platform_power_mw
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhasconsulting.de>
-+Description:
-+		Power of the rest of the platform, in mW (DPTF PROP), as reported
-+		by the embedded controller with this battery's data. On a device
-+		with two batteries each one has its own value; on the Surface
-+		Book 3 the two values differ.
-+
-+		The embedded controller provides this value for platform power
-+		management (DPTF) and updates it when the power source changes
-+		and on resume from suspend.
-+		The attribute is only present on devices whose embedded
-+		controller is known to provide the data.
-+
-+		Access: Read
-diff --git a/drivers/power/supply/surface_battery.c b/drivers/power/supply/surface_battery.c
-index dac19932c..3de02532b 100644
---- a/drivers/power/supply/surface_battery.c
-+++ b/drivers/power/supply/surface_battery.c
-@@ -12,6 +12,7 @@
- #include <linux/module.h>
- #include <linux/mutex.h>
- #include <linux/power_supply.h>
-+#include <linux/property.h>
- #include <linux/sysfs.h>
- #include <linux/types.h>
- #include <linux/workqueue.h>
-@@ -81,6 +82,27 @@ struct spwr_bst {
- 
- static_assert(sizeof(struct spwr_bst) == 16);
- 
-+/*
-+ * Battery data for platform power management (DPTF), command 0x53. The EC
-+ * also sends it as an event when the power source changes. The names of the
-+ * DPTF objects (PMAX, PBSS, RBHF, VBNL, PROP) are those used by
-+ * drivers/acpi/dptf/dptf_power.c.
-+ */
-+struct spwr_dptf {
-+	u8 version;
-+	__le32 max_platform_power;	/* mW, peak power the battery can deliver (PMAX) */
-+	__le32 max_steady_state_power;	/* mW, sustained battery power (PBSS) */
-+	__le16 high_freq_impedance;	/* mOhm (RBHF) */
-+	__le16 no_load_voltage;		/* mV (VBNL) */
-+	__le32 available_input_power;	/* mW, power available from all sources */
-+	__le32 rest_of_platform_power;	/* mW (PROP) */
-+} __packed;
-+
-+static_assert(sizeof(struct spwr_dptf) == 21);
-+
-+/* The only DPTF data version seen on devices so far (Surface Book 3). */
-+#define SPWR_DPTF_VERSION		1
-+
- #define SPWR_BIX_REVISION		0
- #define SPWR_BATTERY_VALUE_UNKNOWN	0xffffffff
- 
-@@ -102,6 +124,12 @@ SSAM_DEFINE_SYNC_REQUEST_CL_R(ssam_bat_get_bst, struct spwr_bst, {
- 	.command_id      = 0x03,
- });
- 
-+/* Get battery data for platform power management (DPTF). */
-+SSAM_DEFINE_SYNC_REQUEST_CL_R(ssam_bat_get_dptf, struct spwr_dptf, {
-+	.target_category = SSAM_SSH_TC_BAT,
-+	.command_id      = 0x53,
-+});
-+
- /* Set battery trip point (_BTP). */
- SSAM_DEFINE_SYNC_REQUEST_CL_W(ssam_bat_set_btp, __le32, {
- 	.target_category = SSAM_SSH_TC_BAT,
-@@ -134,6 +162,10 @@ struct spwr_battery_device {
- 	struct spwr_bix bix;
- 	struct spwr_bst bst;
- 	u32 alarm;
-+
-+	bool has_dptf;		/* the device supports the DPTF request (device property) */
-+	bool dptf_version_warned;
-+	struct spwr_dptf dptf;
+diff --git a/drivers/platform/surface/surface_aggregator_registry.c b/drivers/platform/surface/surface_aggregator_registry.c
+index 606615047..9bfe40b8c 100644
+--- a/drivers/platform/surface/surface_aggregator_registry.c
++++ b/drivers/platform/surface/surface_aggregator_registry.c
+@@ -95,6 +95,12 @@ static const struct software_node ssam_node_tmp_sensors = {
+ 	.parent = &ssam_node_root,
  };
  
- 
-@@ -196,6 +228,55 @@ static int spwr_battery_load_bst(struct spwr_battery_device *bat)
- 	return ssam_retry(ssam_bat_get_bst, bat->sdev, &bat->bst);
- }
- 
-+static void spwr_battery_check_dptf_version(struct spwr_battery_device *bat)
-+{
-+	lockdep_assert_held(&bat->lock);
-+
-+	if (bat->dptf.version == SPWR_DPTF_VERSION || bat->dptf_version_warned)
-+		return;
-+
-+	bat->dptf_version_warned = true;
-+	dev_warn(&bat->sdev->dev, "unexpected DPTF data version %u, the values may be wrong\n",
-+		 bat->dptf.version);
-+}
-+
-+static int spwr_battery_load_dptf_unlocked(struct spwr_battery_device *bat)
-+{
-+	struct spwr_dptf dptf;
-+	int status;
-+
-+	lockdep_assert_held(&bat->lock);
-+
-+	/*
-+	 * A short response is copied before its length is checked, so receive
-+	 * into a local buffer to keep the last complete data on failure.
-+	 */
-+	status = ssam_retry(ssam_bat_get_dptf, bat->sdev, &dptf);
-+	if (status)
-+		return status;
-+
-+	bat->dptf = dptf;
-+	spwr_battery_check_dptf_version(bat);
-+
-+	return 0;
-+}
-+
-+/* Reload the DPTF data, which can go stale while the driver is not notified. */
-+static void spwr_battery_reload_dptf(struct spwr_battery_device *bat)
-+{
-+	int status;
-+
-+	if (!bat->has_dptf)
-+		return;
-+
-+	mutex_lock(&bat->lock);
-+	status = spwr_battery_load_dptf_unlocked(bat);
-+	mutex_unlock(&bat->lock);
-+
-+	if (status)
-+		dev_warn(&bat->sdev->dev, "failed to update DPTF data: %d\n", status);
-+}
-+
- static int spwr_battery_set_alarm_unlocked(struct spwr_battery_device *bat, u32 value)
- {
- 	__le32 value_le = cpu_to_le32(value);
-@@ -340,6 +421,23 @@ static int spwr_battery_recheck_status(struct spwr_battery_device *bat)
- 	return status;
- }
- 
-+static int spwr_battery_update_dptf(struct spwr_battery_device *bat, const struct ssam_event *event)
-+{
-+	if (!bat->has_dptf)
-+		return 0;
-+
-+	if (event->length < sizeof(bat->dptf))
-+		return -EPROTO;
-+
-+	mutex_lock(&bat->lock);
-+	memcpy(&bat->dptf, event->data, sizeof(bat->dptf));
-+	spwr_battery_check_dptf_version(bat);
-+	mutex_unlock(&bat->lock);
-+
-+	power_supply_changed(bat->psy);
-+	return 0;
-+}
-+
- static u32 spwr_notify_bat(struct ssam_event_notifier *nf, const struct ssam_event *event)
- {
- 	struct spwr_battery_device *bat = container_of(nf, struct spwr_battery_device, notif);
-@@ -376,10 +474,7 @@ static u32 spwr_notify_bat(struct ssam_event_notifier *nf, const struct ssam_eve
- 		break;
- 
- 	case SAM_EVENT_CID_BAT_DPTF:
--		/*
--		 * TODO: Implement support for DPTF event.
--		 */
--		status = 0;
-+		status = spwr_battery_update_dptf(bat, event);
- 		break;
- 
- 	default:
-@@ -397,6 +492,9 @@ static void spwr_battery_update_bst_workfn(struct work_struct *work)
- 
- 	bat = container_of(dwork, struct spwr_battery_device, update_work);
- 
-+	/* The EC does not send the DPTF event for every power source change. */
-+	spwr_battery_reload_dptf(bat);
-+
- 	status = spwr_battery_update_bst(bat, false);
- 	if (status) {
- 		dev_err(&bat->sdev->dev, "failed to update battery state: %d\n", status);
-@@ -713,7 +811,64 @@ static struct attribute *spwr_battery_attrs[] = {
- 	&dev_attr_alarm.attr,
- 	NULL,
- };
--ATTRIBUTE_GROUPS(spwr_battery);
-+
-+static const struct attribute_group spwr_battery_group = {
-+	.attrs = spwr_battery_attrs,
++/* Thermal sensors of the Surface Book 3 base (KIP). */
++static const struct software_node ssam_node_tmp_sensors_sb3base = {
++	.name = "ssam:01:03:02:00:02",
++	.parent = &ssam_node_hub_base,
 +};
 +
-+/* -- DPTF attributes. ------------------------------------------------------ */
-+
-+#define SPWR_DPTF_SHOW(_name, _field, _get)						\
-+static ssize_t _name##_show(struct device *dev, struct device_attribute *attr, char *buf)	\
-+{											\
-+	struct spwr_battery_device *bat = power_supply_get_drvdata(dev_to_psy(dev));	\
-+	u32 value;									\
-+											\
-+	mutex_lock(&bat->lock);								\
-+	value = _get(&bat->dptf._field);						\
-+	mutex_unlock(&bat->lock);							\
-+											\
-+	return sysfs_emit(buf, "%u\n", value);						\
-+}											\
-+static DEVICE_ATTR_RO(_name)
-+
-+SPWR_DPTF_SHOW(max_platform_power_mw, max_platform_power, get_unaligned_le32);
-+SPWR_DPTF_SHOW(max_steady_state_power_mw, max_steady_state_power, get_unaligned_le32);
-+SPWR_DPTF_SHOW(high_freq_impedance_mohm, high_freq_impedance, get_unaligned_le16);
-+SPWR_DPTF_SHOW(no_load_voltage_mv, no_load_voltage, get_unaligned_le16);
-+SPWR_DPTF_SHOW(available_input_power_mw, available_input_power, get_unaligned_le32);
-+SPWR_DPTF_SHOW(rest_of_platform_power_mw, rest_of_platform_power, get_unaligned_le32);
-+
-+static struct attribute *spwr_dptf_attrs[] = {
-+	&dev_attr_max_platform_power_mw.attr,
-+	&dev_attr_max_steady_state_power_mw.attr,
-+	&dev_attr_high_freq_impedance_mohm.attr,
-+	&dev_attr_no_load_voltage_mv.attr,
-+	&dev_attr_available_input_power_mw.attr,
-+	&dev_attr_rest_of_platform_power_mw.attr,
-+	NULL,
-+};
-+
-+static bool spwr_dptf_group_visible(struct kobject *kobj)
-+{
-+	struct spwr_battery_device *bat = power_supply_get_drvdata(dev_to_psy(kobj_to_dev(kobj)));
-+
-+	return bat->has_dptf;
-+}
-+
-+DEFINE_SIMPLE_SYSFS_GROUP_VISIBLE(spwr_dptf);
-+
-+static const struct attribute_group spwr_dptf_group = {
-+	.name = "dptf",
-+	.attrs = spwr_dptf_attrs,
-+	.is_visible = SYSFS_GROUP_VISIBLE(spwr_dptf),
-+};
-+
-+static const struct attribute_group *spwr_battery_groups[] = {
-+	&spwr_battery_group,
-+	&spwr_dptf_group,
-+	NULL,
-+};
- 
- 
- /* -- Device setup. --------------------------------------------------------- */
-@@ -755,6 +910,12 @@ static int spwr_battery_register(struct spwr_battery_device *bat)
- 	if ((le32_to_cpu(sta) & SAM_BATTERY_STA_OK) != SAM_BATTERY_STA_OK)
- 		return -ENODEV;
- 
-+	/*
-+	 * The EC does not answer the DPTF request if it does not support it,
-+	 * so only send it if the device is marked as supporting it.
-+	 */
-+	bat->has_dptf = device_property_read_bool(&bat->sdev->dev, "has_dptf");
-+
- 	/* Satisfy lockdep although we are in an exclusive context here. */
- 	mutex_lock(&bat->lock);
- 
-@@ -764,6 +925,14 @@ static int spwr_battery_register(struct spwr_battery_device *bat)
- 		return status;
- 	}
- 
-+	if (bat->has_dptf) {
-+		status = spwr_battery_load_dptf_unlocked(bat);
-+		if (status) {
-+			dev_warn(&bat->sdev->dev, "failed to load DPTF data: %d\n", status);
-+			bat->has_dptf = false;
-+		}
-+	}
-+
- 	if (spwr_battery_present(bat)) {
- 		u32 cap_warn = get_unaligned_le32(&bat->bix.design_cap_warn);
- 
-@@ -810,7 +979,12 @@ static int spwr_battery_register(struct spwr_battery_device *bat)
- 
- static int __maybe_unused surface_battery_resume(struct device *dev)
- {
--	return spwr_battery_recheck_full(dev_get_drvdata(dev));
-+	struct spwr_battery_device *bat = dev_get_drvdata(dev);
-+
-+	/* The power source can have changed while suspended. */
-+	spwr_battery_reload_dptf(bat);
-+
-+	return spwr_battery_recheck_full(bat);
- }
- static SIMPLE_DEV_PM_OPS(surface_battery_pm_ops, NULL, surface_battery_resume);
- 
+ /* Fan speed function. */
+ static const struct software_node ssam_node_fan_speed = {
+ 	.name = "ssam:01:05:01:01:01",
+@@ -242,6 +248,7 @@ static const struct software_node *ssam_node_group_sb3[] = {
+ 	&ssam_node_bat_sb3base,
+ 	&ssam_node_tmp_perf_profile,
+ 	&ssam_node_tmp_sensors,
++	&ssam_node_tmp_sensors_sb3base,
+ 	&ssam_node_bas_dtx,
+ 	&ssam_node_hid_base_keyboard,
+ 	&ssam_node_hid_base_touchpad,
 
 -- 
 2.43.0
