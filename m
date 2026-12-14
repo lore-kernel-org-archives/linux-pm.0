@@ -1,100 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797222762;
-	b=MLjj/vrbuh/ioQHNZGi9Gezv426PpWQaXCJ3A7eCT9ViIs7Ru7XkjwBFSxOiHZqDXDE8
-	 jbHgNptcxMfdT2pzcrDESLcuzexPShTeBnltW4IorkzxqDQ+WER84a6tZaDHhPrkdbLtL
-	 Ikdnrhavy7JJRaB4qZIo09XcH6T4nwt/TRYV1Oxf77ZuNMVbCQm+pSum4ST5B0YHlWIx4
-	 25FW8fEL3s6437YbnpOywNsh2UNRdzForX6Fku0oP30xdIECuN2l5hkIm+FpiqL5S8FO2
-	 AWFzNp/22W20ohQqBnIaWpZiyBIagPD58b1xIWebdc95vHqrGO5/i/mtCtqgrc6laCg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797222762;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797227271;
+	b=YcyoVqPQG+RCdiDal96t/AxVu/cPMTGMeikQfxzCRPjJqHSN5hYBELt6knjRsu4qDYOo
+	 sibABZ6QrEjo+CKwIoFt9iN21qYZJLUf1dKpIQprUhkVgRREUlLe1oDgMJTuXUubSuGLe
+	 OMtUN2LdFlRhbRCbDl2ACRpd/3tJhl7jzv0HmNLTUWd0akeWwUiEv0rg+IYy7e12Uj6Ab
+	 euB15bw2tWL0HuKPqdDJzFrpdjSrl15nnmSPSoDt6xXa+c7kBR3FcGtKmmN8fZLca65Zi
+	 v7kL5drfe9o69URh8YYBO1ExhDfnrSo/ePICWh56x1bkhLmHJry3gdULyaX3MemwMGw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797227271;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=yPYkgCmr9OLpsTtc6vxPAx5R6k7IxEFJP9jRCF5hnUA=;
-	b=M97fbGtWhmqOTJ31sLz4xPYe8f3X16MmeIjnID5CQZGBb1c97jP/YpTTvf5WOKwTj+kl
-	 tjmLynCn5USkcOEE0Dqbq5NT0Ugi9eFzNZrFEVOqQV0A/4o4aIYsb5JZmIv3nnAr8B7ce
-	 nZpJiPTn9leVgt2coeIzaYYbuwTyDhQAyjyYB8VGkiCMAcIi02Ftc6IxIJuxezT5XVYc1
-	 sH2a1MSwKtU6Gh6djcVZfJfjBQAS3vZDxXiDyqT8yqnw6K8wJDf+0gD2H3lPmYEfVoGV1
-	 fZswbXf7uCkSHlz9Z2BJfrIVyqJYkV4ek/yODCUOU8GM2lbTlx2fClnwcHEPdH1K2eA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DndAeBOK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=9bx/1AIvqkT71CYHmZhXcNkItGXILQ3szRxA5qBd2VU=;
+	b=l/g7zwIF5o62KPf/H4HPou+XGdNNUfMRGcx7jCI72MKi0QOfqY63TtjgHHQ2nhOY5Er7
+	 SdXKW71LTI/Ew1+9KFqEiqDFA46N9qzx1k83kIqKDG+Firtxgibw7fCYztFOUowxqyxix
+	 47VnJE2ohC/N0hITubmiWO/+k3J387a5gJy6U93JO1Cp2lYzFt4O4YwYYt36x8Jbn27Kk
+	 9rBxK9e+9E+kyzsc8A+/zruDVxLo4oO30xj0piY5eqIKwhrW9KJKM5w2DCIH5qTvYdvrn
+	 T5BLitjz8xMMV2FnXMozuKVk7X/6i3AMGBRQldsLQ1vZLjRl3U5V96FAWHrW8/wn94g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=X8DM9faK;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA519606A327
-	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 04:32:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA519606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E88C3606A32C
+	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 05:47:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E88C3606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DndAeBOK
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1e8so2820309a12.3
-        for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 20:32:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797222760; cv=none;
-        d=google.com; s=arc-20260327;
-        b=sYsHM+2bczu0Nc22BIgrY1Lv5DNQjb4klH2HJ+/DI5VTQB2NJAgUOmyJ1lOH597mVs
-         F5PhtQyVs2YavxVxYdqSi4aqOFd0U1G9YucAmpWZpobpwAQJuPvFd4wiL6EvxHMlvJz8
-         1pXGqowbg71T0/w0iVDtN0+D/KlVm98EMpHesssRjuIYIGnYahhHI7rNMXdfJ+ASgQe1
-         PadcCYRwINS7cqS+J2fqtWuFDt/Ims+MX5dSbVjBUbhPM344tu8wHDDguwzqVmCr5Vuf
-         4c5zPEy29AGebjcAyw6CynPcdlL6UsbQZWGi8C6JI3E9L+EO7rLHQv3Vg/Y8iJ9N4DYN
-         qEMg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=yPYkgCmr9OLpsTtc6vxPAx5R6k7IxEFJP9jRCF5hnUA=;
-        fh=cipffNkGHopY9RjIxMGgoMVOvB2dsuS4PxGgdyWVhkU=;
-        b=PADzAqj4Yf24I6j72rE6JqI2v7FvYuR6Skcxdzz8xzASLQQEmMT9F1mLI0eg7L0DSh
-         4Cs9nd+oQAfBsRIDJn08gFMrDia2GOeGMt+c4DZPzjQ+W/L0b+155Kt9yrGivvkvcGGW
-         D6bPXH8B+yzyP+gxLJCHsTer2mZ7hsbDUjasHIHqZlltTiWDsYgVKGULjZ2q8iOImTWy
-         eM+uc53WznfDQNbLZ9k3+CC7t2nBqhTTXdsBcE4MNIsLVqGaP0PdR4ehgmWdZll60jtA
-         LWMXeLMYQP/R1AMxC7igXIgXeeBsCHFzbsMqUhk6c85WX2fBm1jcl7Z5XPYzHnqVIavP
-         Gtgw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=X8DM9faK
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8dfd285e3b9so1505996b3a.1
+        for <linux-pm@vger.kernel.org>; Sun, 13 Dec 2026 21:47:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797222760; x=1797827560; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yPYkgCmr9OLpsTtc6vxPAx5R6k7IxEFJP9jRCF5hnUA=;
-        b=DndAeBOKhEB1CEgG//sqc2f6bKbQY1ALPqKrIexwV4YN6LixG0OWLZ13LYjaMm/cOz
-         gsllAB4Oa09lW34JARRySEBzw7v2ShkUl1zy+j1lH+KQp707K/0ZpQcb3TKVwVaBGt3V
-         E0RKRLsD8Ca3UY49w34e1MGsyLzJDKY2lN8ufYURWJ2SFGbYVXhSOuWxLT2e/Xmf59OO
-         Y/ioBJ7RPcd+FLvKluZWF4f/wJCRJfZTX8q/lbk7+IFtWOiXvJegrbkS2kirsX8g9ynL
-         U5T8900UCJE+mSsqYMzeMS3rbtIXbvzywjaEyeM56H2Ezj+ct+GYH8Te+ZCAxpiMSqTN
-         Ettw==
+        d=linaro.org; s=google; t=1797227270; x=1797832070; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9bx/1AIvqkT71CYHmZhXcNkItGXILQ3szRxA5qBd2VU=;
+        b=X8DM9faK+2JfR9M7IwYr0I9zkHnsvXedjp9ZyAUHUop6AjxqkphD9H6072i6/GBraQ
+         KWTtXPFga6XNh01gSaZ5dSmff5p6zQ8opvp/bxa+DCnzMoQj/1ehMrk0hoZtlVuAa63E
+         TMJO25/z65wd6nV0DfpxFeTw9b1S756g4LMgtf/HAOFknEwVM384tJFvWksu7pBjaYY3
+         DCT1HFRCA3oZQPlnmde9o0NivK/OrbzeKZWNQxlVX7unmRTfxBshNYGWgQhuwT3kzM2l
+         fUd/L+W3cPzEo/zZviN2NyDKqbG9l2MK3PGavbKjbJktlPhVsjqCPt+OAxgVBiMJSLBB
+         Jk4w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797222760; x=1797827560;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=yPYkgCmr9OLpsTtc6vxPAx5R6k7IxEFJP9jRCF5hnUA=;
-        b=o4fdZyAadc1xOrccXgUh2I5YkWrWFfchNqQlUsouguLb6G7ypZ7RVO+jPyfzuGyKzp
-         vFyIWO+Av3zgJAfAgJirPhHJtJHUdrzdQxTPR3tuHL6bkvNFrq5jPQ3YN/HbIpmH8P7t
-         dZw4Rx/k0X+y/qDPmccUXgPONnz4+ZTUNbBIRysIq+zkHLk6kFq7Jv2QasoIk9rw3tkD
-         GZ6GyxauCASp16kcWKU2Xlm+an7PfhNtcF7SiUHxyCtpXx/itoXd5YTSRp9nAP1E2hZS
-         jzX1CWl1TosLJE23epiuXO6Kho7MZa3SFKX7PM2AGXy08FwFPsAw6m93LXeQvqDPzjfs
-         iMvQ==
-X-Forwarded-Encrypted: i=1; AL+hErH8yM8sdnx0S/k2SyobTl4amRgIRjJpRVe9keVcprE9qhHesnsFij9IUX0e4hDOsOAJXTgC8ybD4g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHI60wuJlJ3hhvwvamXDxrkeDZ51M6tmLwRQM7jbbGKDk8viny0
-	8MFFtkgZHmccSWdPJGBZ1Bu1PgmnVehmsd09V95l0/DKVM1usOcUgJGvPoD3PwUFMYJHikTtc+x
-	/0jkkE7wwrhPd+EV8MhgSd+h83QqFUjk=
-X-Gm-Gg: AZFdTZeq5K8dW9KYoxRHE+De4x9mCxpxekqd6j1f8GZYdsUYZ9iiqGlyt9gWrP5tNKI
-	p64cMR0L7tJ4JOw7XuqDUSvR00+FWU+DCfJfawLXa3Z/2H39AlSwj9bKThPfXkihs7p7pJJbXli
-	7yto8JYBUpPwGqMaYocAuSxW6cNpS9F/2Ljk3MFrDq9mwuDHGHKDC9+Oab95RGAL41nC5uVyUjz
-	f01GRJYnnwfmbGOkntjgbnH/L9sUwrKbsU9Z1kOgxaU+/7aK0K+AgM7+aFoCm2Mr0f4ugfO3Ca5
-	H7N5q4ipLIF5/6H++TLFXEJFX7hFFknb+BhK5h2DhZrRSqqSS53VvH/Bh1cFn+qIey8zKFk6gNM
-	PdO7pyc62+Fga/4ywuAaAYydiGRwSPlBDe0qDt+mYmltJOe1xhE0q+MnZkPeeTWApkl6B+ml5N+
-	Mm30ZJaOjh2GEbhSRCJaBSsocd5FJL
-X-Received: by 2002:a05:6402:551a:b0:6ba:728e:2d1f with SMTP id
- 4fb4d7f45d1cf-6c3c61b3764mr2265731a12.19.1797222760471; Sun, 13 Dec 2026
- 20:32:40 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797227270; x=1797832070;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9bx/1AIvqkT71CYHmZhXcNkItGXILQ3szRxA5qBd2VU=;
+        b=OTxyCYwac0UvqNE9w843Wcv/kky4EGO8f2UrM8dCQ5SIyynvE1a2dS+XAR7rRNnto6
+         fCS9YF1Mo8x/n3zxrwBzW0a2FCsFzU7MP4mHb9bqQ/5RjD02rWex2n+8Z7T0bNN53b0D
+         PwQnc3/YUl7HT77fTC88Og8YInUsj5L5x5bYtBhY+2SxuSgm+ITaBxTL0s6fA+0eQ8cR
+         o48xMii0i48ZuD0dQCD7w92LUG9vRjbTUU70rHSonmiawFtIYvb8QkgJMThgI7i0YwHM
+         l4fbCRlP6xxOQtuPoyekKfJYuDqNZWZhhDwrVgJ+9W2STPfO1jNal0B4hVJHfv7JI+YO
+         Kw/w==
+X-Forwarded-Encrypted: i=1; AL+hErExE2CDdK/okhUw5mM9qKsXtGPxKb/AfJa8KNuq6PnlTd15BYGtbSSghPl+Qn6M8E6q/NXbWBxWtA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF6P1T3DUIIsIsHlzLqUJKeX6nAmsKtUpgtzysHMnTtAgQKPSfL
+	9eQJm0nP2eI2jyA24BZx3lv2XoG56VQEoYNoTB/2H2jh9ddfZzbKGdDEeJCX7JFfras=
+X-Gm-Gg: AZFdTZes0BAUHJV0ESdmlhFLLt9pJrGLzUz62B9YmTRK0+tfyGZMwGGAMNHya4DchWb
+	YTX61uzNUNHl33pBWRlStliT2N5g7RpFImjwzmFLFWt6Fl6qdKp8cVmEDhQnYFD5+U9y979jZBX
+	O3pzDkzu4x+tEoLLRIh5ChslOng4FbhLthxd3bBvGe/vVvTW3CRm6m3UZ14hKsshEvJIup9k4Kr
+	CWAQhD88p91PPYr5pQ0H30/S3lXFq2ioKRmTv/txqwS2DQ/6aCBE0VLP/n+bGKfJflMWzDM5Jg8
+	a9nw7NPovlfRxIExT7muXE0z30hQiNg2F4KNxH6JSYUfn1ubpcczhMuUqhcUmqAdcHVDGprHZmE
+	+mbqxRMYtBIiZZrEZ8XE9Q4GWABjaT5J0gERFKi+s25zaIkqLJ//j92x2H3Yvcyb6TB0pbQNfOC
+	si+LK/U3j5SybxWUbIuM+aq668UHqBfaXh0qcSipRfpS/X9GgXngQWgssf35xGvl82JUA4g5zHM
+	baQSEHqhMIG1Qrl712zAO9OpmFAJWX0fBszGWDwdqAaQUED9Hj5YgdEwRBv+I0qOHs3dvH/kI1B
+	CgugwZhxvIVUTaVdAit+ISZrF0751Vh8H9hfjOWlsYG7mQIBwZg=
+X-Received: by 2002:a17:90b:314e:b0:3b4:f260:72c7 with SMTP id 98e67ed59e1d1-3b8e06a150emr4493359a91.31.1797227270237;
+        Sun, 13 Dec 2026 21:47:50 -0800 (PST)
+Received: from localhost ([122.172.83.31])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8d710a0f4sm11321152a91.11.2026.12.13.21.47.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 21:47:49 -0800 (PST)
+Date: Mon, 14 Dec 2026 11:17:47 +0530
+From: Viresh Kumar <viresh.kumar@linaro.org>
+To: Junlin Li <junlin_0118@163.com>
+Cc: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>,
+	"Rafael J . Wysocki" <rafael@kernel.org>, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] cpufreq: apple-soc: release args.np after of_iomap()
+Message-ID: <ax-DA-jZkpQHTfIw@vireshk-B250M-D3H>
+References: <20261212105501.82997-1-junlin_0118@163.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -104,51 +99,29 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206-sm7250-v18-0-954befb935bb@gmail.com> <179722016189.1367844.8269469647512611580.b4-ty@b4>
-In-Reply-To: <179722016189.1367844.8269469647512611580.b4-ty@b4>
-From: Sreeshankar K <sreeshankar0910@gmail.com>
-Date: Mon, 14 Dec 2026 10:02:29 +0530
-X-Gm-Features: Aa3M54rlS-moqTEHX9UxwAvuSgz2a6LXYtuojqhKRxA67wPNxSmVe3Zd3wfWtQs
-Message-ID: <CAA-+ukJ3WN_jCmra_CN2SOoZi8Uv-kneSAbVeo55Y1D3dALEHg@mail.gmail.com>
-Subject: Re: (subset) [PATCH v18 0/8] Add initial support for Qualcomm SM7250 SoC
-To: Bjorn Andersson <andersson@kernel.org>
-Cc: Taniya Das <taniya.das@oss.qualcomm.com>, Abel Vesa <abelvesa@kernel.org>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
-	Thara Gopinath <thara.gopinath@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
-	Lukasz Luba <lukasz.luba@arm.com>, Robert Marko <robimarko@gmail.com>, 
-	Guru Das Srinagesh <linux@gurudas.dev>, Viresh Kumar <viresh.kumar@linaro.org>, 
-	Manivannan Sadhasivam <mani@kernel.org>, linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-pm@vger.kernel.org, 
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, Petr Vorel <pvorel@suse.cz>, 
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212105501.82997-1-junlin_0118@163.com>
 
-On Mon, 14 Dec 2026 at 09:19, Bjorn Andersson <andersson@kernel.org> wrote:
->
->
-> On Sun, 06 Dec 2026 05:15:11 +0000, Sreeshankar K wrote:
-> > This patchset introduces foundational upstream support for the Qualcomm SM7250
-> > SoC (internally codenamed Lito).
-> >
-> > SM7250 is an ARMv8.2-A platform manufactured on a 7nm process, featuring an
-> > octa-core Kryo 475 CPU configuration (1x Prime Cortex-A76, 1x Gold Cortex-A76,
-> > and 6x Silver Cortex-A55) and Adreno 620 GPU.
-> >
-> > [...]
->
-> Applied, thanks!
->
-> [6/8] dt-bindings: firmware: qcom,scm: Document SM7250 SCM
->       commit: 6a303ed5f5d03d367491956d2c0cc996df75ef0a
->
-> Best regards,
-> --
-> Bjorn Andersson <andersson@kernel.org>
+On 12-12-26, 18:55, Junlin Li wrote:
+> apple_soc_cpufreq_find_cluster() drops its reference to args.np via
+> of_node_put() right after of_match_node(), then passes the same node
+> pointer to of_iomap(args.np, 0).
+> 
+> Keep the reference until after of_iomap() returns, releasing it on both
+> the !match error path and after mapping.
+> 
+> LLM assistance was used for code review.
+> Runtime testing was not performed due to lack of the required hardware.
+> 
+> Fixes: 6286bbb40576 ("cpufreq: apple-soc: Add new driver to control Apple SoC CPU P-states")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Junlin Li <junlin_0118@163.com>
+> ---
+>  drivers/cpufreq/apple-soc-cpufreq.c | 6 ++++--
+>  1 file changed, 4 insertions(+), 2 deletions(-)
 
-Thanks,
-Sreeshankar K
+Applied. Thanks.
+
+-- 
+viresh
