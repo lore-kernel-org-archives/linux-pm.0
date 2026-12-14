@@ -1,47 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797257427;
-	b=G4C1ygpaeGxZ1N7SkZv/wxow7WBwAOZWJ+1Yg7Pt3eDNlVBQdD3wKsO96OjaOLFUkSGO
-	 3DRowco6nB2iCG37qGnOcFp0NHn0LDxtbdaoEhraH24yym8pOEzPh5XeLyuHPCHc5j7fw
-	 c4yNmRSduxumSF6bu+O2mOQalLyWF3QZRFB228C40ntyM9fmCS9PkRFC9rrqlMkyLgmMw
-	 /mgo/BmAqsmdFQ69ZBWWSggzJcleqSyyf/yAZ44vM0lO3DX3SyKYNI6JkgdH+NrTbuuBZ
-	 ldPIVtZ31+1P20Hh/VKaHUzlOo/NQrwQwDXhRudZSLn6CEydZ0rPifaghG47Com6QEg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797257427;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=5RaZ4aTSN5OW2yWFGS352P1DvFF1ANw3qPRz9QEgFBY=;
-	b=H0/eQDk8yhHsxPksE/IAXbynDAVxTCYgkZ3tw8cKkxe5td4qZy4zQABlRhXrBcHlftL5
-	 ZqvLMh3TGlUT3lcCYn2MG6gSjkdg7OC2MTXMZDs/5Mb536Tps1xb352QChCNaKu/8doSg
-	 Nc2adtHdW2b+uPZj3MnDRDKoz8DpLJbSbGe+frk/4vfCAsyD3EoKlWRuZjN9KoTi9dfmp
-	 ubVVWlmvdwjKlUPPp1B3gEvS/mdraRMV5d8sOYrQqKqG1S3NUDYSisiYtrCkVolRdocM3
-	 zIdf78gOFxLpttXQpxBUnyYKv4H3vRHPI7S+W86I2o2R7Pd5C06H74qku3qWceTQvKQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ACWdfMiB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797257531;
+	b=GddZGcLJctTK0KuWe90zAVnpLWmUo8AHbRQGm1pwaDxGQe6PVl3Nj0eJ5oUNWcld9lR3
+	 ap+vJFH4Cgg6NU/FbtW9nc72z/Wj9a3xeqFt+0+0OXUqXWl592jBG30X+Ofxl4OiZ0vco
+	 DrfA2UfYno5HiGwroKoEf4U3UH3En7npnpaGpqt1c/NErTjp/k1RgGpWh+uykG7ewjsS0
+	 nqARmx0n/u+VHVP2v6BuZfzZifSGjRQWU5gxFsCXehgokXy/rnPtGR4z+H+sEyayb3ThD
+	 q5n/wQCQtpyOGjDIsNvhJSSoBppLZEAjovBNFN673jWwClX6U/Xpj06F5Q7L1EzmJ8Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257531;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=v8EozZFtTMnxwINqBDneYK0jjcFiL5FD5yjOAoYwsOo=;
+	b=m9D46k2znOnQz3m2Ir8E8ljWutwLAd+lTqjKtRg5wYyty7w0W8ixiRj4AMm6N+zbxDF7
+	 9qx9Sphan83ZUyPiBMirvuSYUxvqFclwhNqP1I7kLLLcUno8vCHXMviJIKPCjLAeKP8Xo
+	 GGzPTRsEij7yCIhDpqlmyseAIn6HKzMZuhbPRtYLLtCyr55wjdt2AN6n5X8zqpdiBMaXQ
+	 V2El/3vnMbRiBJGjemE6palotXDY9gst1uRJBKXAeCf5RQhZKz9Jo2xZ7u7HjxgNmBrRY
+	 6QKMjHe5Qj/CObrl0ts6utCxjJRqhwPt8QJbKQjQ70Wrzniv/9fm33bbnJRov65IotA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=SB5vfwAe;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 381BA606A31D
-	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 14:10:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D90606A339
+	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 14:12:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94D90606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ACWdfMiB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37F931F00936;
-	Mon, 14 Dec 2026 14:10:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797257426;
-	bh=5RaZ4aTSN5OW2yWFGS352P1DvFF1ANw3qPRz9QEgFBY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ACWdfMiB4WICDGnN6FoTJa86rKigdmal35On7FCu983RrzUuYe1velpGW3Qagyo4n
-	 ADmrH8egspeynYTbdJnToNgbX3vMQWkT3pqG0tSOcm4jOlmlVpe3nK+mfMVVwL2Vdj
-	 pqOvllnIUcPAlqf1oGiUxZFVEph2k40rib02S6c8hXOY/c5z1x4LjzfZ4mtC1X6ASq
-	 hF4mTjAR0u75Xm06fJ13V6uCQHqG59BdvFHvuOreSTFTdBQTiglw24Sfr/SoY3mXEW
-	 Pho+gTw8koZlmbXSFvY5Zx4fl+mtT+RczabrRAU7GfziQa7jjn0SV93hx+CsOUjwFY
-	 oexJnQQiZO9Pg==
-Message-ID: <edd4b732-9aef-4342-a2d7-53b76a7ec716@kernel.org>
-Date: Mon, 14 Dec 2026 15:10:16 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=SB5vfwAe
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6c2fa8129ccso3271601a12.3
+        for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 06:12:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797257529; cv=none;
+        d=google.com; s=arc-20260327;
+        b=DtsOwWMiAf5JbppuIwbanp1zgpJLeUKBwoeAHeCgBrQWujU2LgJn5UhwIwNFD+A5pg
+         1z4E8gIyXTcig9vhwCEZro2PEmwNm2dp6ipzDyqSiydHjWB9pCN3GM1concDB3Yrqnp5
+         PtSeytu061meGw/imkdUfChwr254nFiyhj0KIpM3vatYSq7KkcPVJ8yke7ilgnRMkzGT
+         fjdx+jv2JtR3FpKPMglADQtUVr7qv2/5VQoesJ7f9CTQncDeeZRFZv7ZNEHiN2qA4sCM
+         FWDhMBwlp9kn4YvKWZgpyyXiGpVe7JFutf8fmuxvdNviQKdqP1+QOw3ysZlzLLEAXwLD
+         m83Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=v8EozZFtTMnxwINqBDneYK0jjcFiL5FD5yjOAoYwsOo=;
+        fh=KLnmm3LqG+grxhG/i0OXTXAMenZqeO9X97ED6an4nDI=;
+        b=oG93qH4aalFJssaMctjU9Wvw7JDPO9u4xpEIkcLX2dnQy8qVwLWKzVLfmmX11D0MAT
+         BjlldF4GYnle64KgdB30UKN60c/IFcPN3QgXPqUuGd9cwO+BuSKoEzeiSG3Y6uuAmf0X
+         WH0aZkjO9x/7PZaZJINSiIoDK6Tz4LMjsh4WIo3DmDsfehTrjT+wNthhKNjM3r7s0CJZ
+         ZIBk/BCa4PLUf9iwHdbtU26Wh4IpNDsGZylGBG9HyUpHdc2Ck3yYHe+gfKS/I0w1npRm
+         ixYcc99NJIqWMIL475cHqa9KO/Ae3uEH8jfb+JgHc+Li0s6G9jdB+iNevdneD8cDhG/+
+         6gSQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797257529; x=1797862329; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=v8EozZFtTMnxwINqBDneYK0jjcFiL5FD5yjOAoYwsOo=;
+        b=SB5vfwAeUntLSDDPwYnPaesv4I088euwyDCBfKYLdvkkMuKjEAYFztyX6Lv7O2GHcB
+         DtLXM8XbaF9/6mAXyj1+1aD2ed608+t3ikPSa/mqQg2b5w/0+NoAt1cKz23whz4vOng7
+         5Pm6R3sYp8DLjNKjtBbfn2s+AVRwSAu4EUsvM/gNpLFDSfJZoH7RTpN/uJ/yz+nJRyLi
+         pq8GVpbJPCKjJWUb7k34Ihn/lUqO9NgUxWNWDrNiZOqQb2FwYRJdJP2t8Q9NtMOsH2ud
+         vRDjuyznKiZb1b6ZXpxPKxsotQ309FqtgAVvDkfc2OQV61CW3MVLjA4TlHppp/65rbQc
+         GW9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797257529; x=1797862329;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=v8EozZFtTMnxwINqBDneYK0jjcFiL5FD5yjOAoYwsOo=;
+        b=KDNoyap1gFBUSzBV43fGDklusBrotcd2E2xqM65KUpaLLkwoPrem8SZa1p+Rn6vGEX
+         1XQ7PGb3GwRByXDwq5Ex+Kf6lr4ovgqUHe88Pr1UadS0goC2Mv2dc4eKbDhnX4799ctU
+         J8zzBLvl/YflLAZTP9/nkDiTw41aWINfly02LrVcDHUWFhlzKTl8JG0Y4/6itMj7FA7o
+         8EGXAIF5EtU6vQRjPOFT8FUkCq9a/a7Awn1hmllQIoCYJCP67NiuTAWKZh50TsHN8aDL
+         A3utBoCMIrFBdXbVrsLIsK0SHbJ9qPqQiW/FxZVAC/Imf5bwvUcQ4czQ+gznRnT3urGZ
+         WO5g==
+X-Forwarded-Encrypted: i=1; AL+hErGXHt+A0SQA45OTToAASZ8ARH9I/k3PZWO2ELSW3SgHHZFdLnUDkz31hJzv5BeqHg1e7yAf1MLtFw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFovyz58XZ+p3/V3V4f0c44fRyCnk2CBE2D2z2ZjcxrSWpbeAUE
+	u/bSirqx1s/nbD18gzXWITwelzDJM8CeYJaTcQDuopotqYjPp2y/ThIm/YTHAOi96lJDgnnpuVl
+	HwukSOKjbmG7N/sJdPwZ+LTCmRRJmjXZyexBRBITv2A==
+X-Gm-Gg: AZFdTZc4oIMt7P1K+KTvJ/hh8Oy8eQgcDF8Kcw3rX/rewmy82bX1jpOltXXeiU+LNV6
+	N/EiTc9/1evvS4r9zSiMMgG4ShVPF5hGNrW3rBYJAlLaB4CHvXClvbzxGGcEEzS/TcJ6mHqm/W5
+	gxSXLDQt8zP9KJLK0uKKhrZDqMpO13l67e8xzenSkZYGrXUC/HmAGzGyW+mD0yMDmMsE9TmXaY6
+	KlAhDtTHmGhnhHhrbvyH/dJePUBGo4Wb6ZKcnFbXiYC2VG3IBARQiImBN5ckQsfdrNirPpU/0fT
+	YtnTYYsBcbrXbuoW90n3LCmp1JnF9T6eoryIIAFygTe97wPlNQ3OhEg19P+5HR2BagU6gQO8B2g
+	utuTNZ5wcRHYfuZx4Hnv98gU+yYc4mRXZMt8SooKFhaxLZZ5TxYsWucEm9+aaQMjY3ois7g==
+X-Received: by 2002:a05:6402:210b:b0:6bc:786e:7cfb with SMTP id
+ 4fb4d7f45d1cf-6c36ce33cbdmr3411751a12.33.1797257528636; Mon, 14 Dec 2026
+ 06:12:08 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -51,95 +103,136 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] hibernation: clear PG_reported before saving image
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, linux-mm@kvack.org,
- Andrea Arcangeli <aarcange@redhat.com>,
- Dan Williams <dan.j.williams@intel.com>, Dave Hansen
- <dave.hansen@intel.com>, Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>,
- Luiz Capitulino <lcapitulino@redhat.com>,
- Matthew Wilcox <willy@infradead.org>, Michal Hocko <mhocko@kernel.org>,
- Nitesh Narayan Lal <nitesh@redhat.com>, Oscar Salvador <osalvador@suse.de>,
- Pankaj Gupta <pagupta@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
- Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@suse.cz>,
- Wei Wang <wei.w.wang@intel.com>, Yang Zhang <yang.zhang.wz@gmail.com>,
- wei qi <weiqi4@huawei.com>, Len Brown <lenb@kernel.org>,
- Pavel Machek <pavel@kernel.org>, Mel Gorman <mgorman@techsingularity.net>,
- Andrew Morton <akpm@linux-foundation.org>,
- Alexander Duyck <alexander.h.duyck@linux.intel.com>, linux-pm@vger.kernel.org
-References: <ffe1dcb7e4c7975e072295af646c69d08f89090d.1796058103.git.mst@redhat.com>
- <CAJZ5v0jRD-KAFeH_RSneS9+hbm8K5h9koN7v8wbUG7-34f4f2Q@mail.gmail.com>
- <20261130155348-mutt-send-email-mst@kernel.org>
- <7b6ada93-5fc6-41d7-a6d5-afde4b0b550f@kernel.org>
- <20261214062615-mutt-send-email-mst@kernel.org>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261214062615-mutt-send-email-mst@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
+ <20261211141119.1442608-18-vincent.guittot@linaro.org> <e21b4201-5727-4f96-85e5-d7661ffbd78b@arm.com>
+In-Reply-To: <e21b4201-5727-4f96-85e5-d7661ffbd78b@arm.com>
+From: Vincent Guittot <vincent.guittot@linaro.org>
+Date: Mon, 14 Dec 2026 15:11:55 +0100
+X-Gm-Features: Aa3M54qmxKSqJwBOIWku1nhXSpcRT7k7dahZpmOQP9_wNN65GOxRFeptnnCZ9kI
+Message-ID: <CAKfTPtA9sASa8Cp2dBkcER9Vu+Ptt+jafuoSSLWKH0f9XW1NpQ@mail.gmail.com>
+Subject: Re: [PATCH 17/20 v4] energy model: Add a get previous state function
+To: Lukasz Luba <lukasz.luba@arm.com>
+Cc: qyousef@layalina.io, christian.loehle@arm.com, peterz@infradead.org, 
+	kprateek.nayak@amd.com, sched-ext@lists.linux.dev, changwoo@igalia.com, 
+	bsegall@google.com, rostedt@goodmis.org, dietmar.eggemann@arm.com, 
+	arighi@nvidia.com, void@manifault.com, linux-pm@vger.kernel.org, 
+	vschneid@redhat.com, mgorman@suse.de, mingo@redhat.com, 
+	pierre.gondois@arm.com, sshegde@linux.ibm.com, kayracizmeci@gmail.com, 
+	tim.c.chen@linux.intel.com, elif.topuz@arm.com, qiliang.yuan@linux.dev, 
+	tj@kernel.org, linux-kernel@vger.kernel.org, rafael@kernel.org, 
+	juri.lelli@redhat.com
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/14/26 12:27, Michael S. Tsirkin wrote:
-> On Tue, Dec 01, 2026 at 10:37:10AM +0100, David Hildenbrand (Arm) wrote:
->> On 11/30/26 21:54, Michael S. Tsirkin wrote:
->>>
->>> Well there's presumably a point to reporting right?  Specifically, I'm
->>> using it to free up host memory.  Currently, the host will not free this
->>> memory, and it could.
->>
->> Hibernation in VMs is uncommon. Was this found by AI/code inspection or did
->> someone run into an actual problem with this?
-> 
-> Inspection, from some code review. I think it's from sashiko, actually,
-> though I don't remember.
+On Mon, 14 Dec 2026 at 13:48, Lukasz Luba <lukasz.luba@arm.com> wrote:
+>
+> Hi Vincent,
+>
+> On 12/11/26 14:11, Vincent Guittot wrote:
+> > Instead of parsing the entire EM table everytime, add a function to get the
+> > previous state.
+> >
+> > Will be used in the scheduler feec() function.
+> >
+> > Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
+> > Acked-by: Rafael J. Wysocki (Intel) <rafael@kernel.org>
+> > ---
+> >   include/linux/energy_model.h | 32 ++++++++++++++++++++++++++++++++
+> >   1 file changed, 32 insertions(+)
+> >
+> > diff --git a/include/linux/energy_model.h b/include/linux/energy_model.h
+> > index c909a8ba22e8..89cf109cbca6 100644
+> > --- a/include/linux/energy_model.h
+> > +++ b/include/linux/energy_model.h
+> > @@ -224,6 +224,26 @@ em_pd_get_efficient_state(struct em_perf_state *table,
+> >       return max_ps;
+> >   }
+> >
+> > +static inline int
+> > +em_pd_get_previous_state(struct em_perf_state *table,
+> > +                      struct em_perf_domain *pd, int idx)
+>
+> Please generate the comment with description of these fields.
+> We have that style for our API in the header.
 
-Okay, then there is no need to mess with this for now.
+Ok
 
--- 
-Cheers,
+>
+> > +{
+> > +     unsigned long pd_flags = pd->flags;
+> > +     int min_ps = pd->min_perf_state;
+> > +     struct em_perf_state *ps;
+> > +     int i;
+> > +
+> > +     for (i = idx - 1; i >= min_ps; i--) {
+> > +             ps = &table[i];
+>
+> This one is a bit dangerous, since we always use our
+> internal stuff to avoid some mistakes in API.
+>
+> I would recommend to compare 'idx' with the 'pd->max_perf_state'
+> before the loop, just to make sure...
 
-David
+Fair enough
+
+>
+> > +             if (pd_flags & EM_PERF_DOMAIN_SKIP_INEFFICIENCIES &&
+> > +                 ps->flags & EM_PERF_STATE_INEFFICIENT)
+> > +                     continue;
+> > +             return i;
+> > +     }
+> > +
+> > +     return -1;
+>
+> Hmm in the scheduler code we would check against 'i<0'
+> error, so I would suggest to keep the style for this header
+> and 'return -EINVAL;'
+
+Ok
+
+>
+> > +}
+> > +
+> >   /**
+> >    * em_cpu_energy() - Estimates the energy consumed by the CPUs of a
+> >    *          performance domain
+> > @@ -375,6 +395,18 @@ static inline struct em_perf_domain *em_pd_get(struct device *dev)
+> >   {
+> >       return NULL;
+> >   }
+> > +static inline int
+> > +em_pd_get_efficient_state(struct em_perf_state *table,
+> > +                       struct em_perf_domain *pd, unsigned long max_util)
+> > +{
+> > +     return 0;
+> > +}
+>
+> That is odd, since 0 would the valid state for existing EM.
+> Why we cannot return the -EINVAL ?
+
+Yes probably
+
+> Do you need this in fair.c even if there is no CONFIG_ENERGY_MODEL?
+
+find_energy_efficient_cpu() ->
+find_pd_cost()->em_pd_get_efficient_state();
+em_pd_get_previous_state()
+and find_energy_efficient_cpu() -> find_pd_cost() are always compiled
+but behind the static key sched_energy_present
+
+>
+> > +static inline int
+> > +em_pd_get_previous_state(struct em_perf_state *table,
+> > +                      struct em_perf_domain *pd, int idx)
+> > +{
+> > +     return -1;
+>
+> I would prefer to align with other functions there, so:
+> return -EINVAL
+
+ok
+
+> I can see you check 'if (i < 0)' so should be OK with this
+> error code.
+>
+> Regards,
+> Lukasz
