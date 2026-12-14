@@ -1,99 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797259455;
-	b=wLjpNCqUtbDV0DqtD/DMLT+A8/bYWiw3o/fZRiKTB+vKTP/2xW77uF2U3IVjF+m4dTHz
-	 KOf4oU4fjSRgA/ZnYOLdMgqmAdQlycUWcTALD71Gz4K6nK60zvqZy/YPB8e2IWYEWeJLz
-	 GkFCn2mILuQD/Svr5yOwAXWp017cXpBHClMGKUmBP1HVMuYGnxQrrlNtqT9d5ThlGbeT/
-	 0OEami6ej3R9mopL3rI4HowWJLEU15onUnBBq0EBO9NgJBEw67Rz6lkj84GECNdvPfyk1
-	 ggpQK/NkPkrmbwr9k7TKmA85gn7n12ouVDiySwTpQj8upzkHNfcUxIMkm53epm27bLg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259455;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=OlOna1raaW9TeAL4ey687wq4FiXfykX1XyOzpdicjns=;
-	b=JR3gHO0bwaSshpMMdZXDOsTEvnSvZGNvoF3zIBOo4j1COBzm13HxmSnBEq59hY0HAd9n
-	 d1PB7pcuShhb7kVlrnHziye9W0+RHgCWc3ZL6SGZ6GX0UelluuiPEFU3++mTuAA9XdfIf
-	 SZhtIZok6bQs9KwcLxzp82BOKpd5K20lwMiYbmDVj92T+D7lyrAoz68VZflwoVvu7LB7w
-	 5n9hG/jC+my9A3rV2t7jLOP6J6ge2Pf7g3T4NPzcTe8PR6orZF2ZtWzfI0coTEfAv6SBg
-	 pxlKRADSuzAUEFqHlNERICusGzacPzsFbfxAyNElOj0Xib540XkvbCg3lE0VVgFS75Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=kixBl62H;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797259462;
+	b=XykV5q2UCQILwRRvlju1nKVRiLWN4/LimvjErkc61oYrkTSbry8KKjXRpG8u6L36gtor
+	 mgi4FU9prtQksdAKgeUvcXq4wwwbX58Q9zSJC4FxARQ3hT5bLvk81Kg0lEszrZlrXVjmc
+	 LJqirG4W1na5fph2XiY73CHmGaboveawGwaor4nEnP5c8k7tPNqGbJ/Gnx/rV+pyXv3C0
+	 C+3FnvZxlRHfMDo2o7RkUTJ4072LyGWt3h8gCtzNh8f2NEhrHpqqnKinbaRzsWHy/uBZ9
+	 A3wVHuW1DvKFAuC9mMjIJ91kooU3cPvyWYQa1gsiYKdGHmTDl3zCl3qfewEmp2sh5kg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259462;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=5QRZapyxuDfChPzh37BXWJPJJ9nc/7z75bK17LhHB0I=;
+	b=LXGkGm/WmW427EcvyuPKoys0BKHvEHOrlJxmJVJH3S+5Tfyju47gyB9jRdhnOuE6i4E4
+	 CV5xx5r02XLIpI5ScM/nwsLwFmxwDzfdgz+v/Qn9kdqbpqZf3Izh4VygeamV+pnP5rKaY
+	 XlkORtye5H0YYajiXsvJuOgPxN3MyVgRt1WOQ7VRBn8YCnZsgqXgz9qfN+LG1iDo2bRXP
+	 ya1x9vW4PDkMqaxaIBH0GTQ/7w+is15bvlmq7/xJ8/Q9UrIF7z41tglsk33dlVDFqHceF
+	 Vm83NiTEarqjQv1J0p38BPiHELo7jphTPBRiTnGKzPNsY4/XF9caLUX5IoivgXlBHjg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=blKN2NVl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06F69606A682
-	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 14:44:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06F69606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8202C606A31D;
+	Mon, 14 Dec 2026 14:44:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=kixBl62H
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so3665308a12.1
-        for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 06:44:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797259453; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AC4onD524yfLPMIk+237YZNsYJZ8rTx6UOHw1hkTw+uW9dgJbILzeP5p2vnSrHm9V2
-         rHAsh+BDVOPgmkPvUlWfyu2jvk6vTKWDXkTQlBqpDxabY0vUG+lFjG3vaTf8v10Y3gJk
-         SO1Wfnq696XrjKu+a9WGV3fGJxZ+gzSCPgAz07iAS6nQ9P4fVDmryb6xzDJwJp9d8cYP
-         SCBjT4qaHc69Kedkwu+mLe7mUtHuI116b78SzspzNVqK1cVaQJQJ+UosPY2Src2Dlf/6
-         A4bWCNRz35GvNNoovH3vDjdUN7dOEjidmo8kaORqNBYCIgpoBESYbuwSsLTyirZ2TBW6
-         4noA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=OlOna1raaW9TeAL4ey687wq4FiXfykX1XyOzpdicjns=;
-        fh=1uJCPv3R93ysGfxphDGeffRhb7JAWLmAY4v8K5sRIZU=;
-        b=qF5jj9HZMRhLesccr9iJE/rVOaIs0BjG/j3LwT1aTEU+WQ0ciLaIqsUXFnoetHzNFh
-         mqbKTC45SOhyoU3q434tBjTlswuThwNSPSDWz4HG8bbxtlCoieM+Wq51TqqaMu0ewCO6
-         3q8VCXJs6Np8eU2Cl3hkS4F1MGJ6Cb6z4kPRqB5+VTYad5GY0JZ73AFOWQNzfkyqgEuR
-         iWmPosOPWOv9uboTHTKbIwpUhMGaFlbkY1nuqYBaHc1jEblShUrk4zeBfqb659yn/gLd
-         JFyIeN5Z2HpYOXsPlwRYng/1kKmyAArKwuIwsD7VZP5LAcmIkZd162bKD69ycLMa89hq
-         55Gg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797259453; x=1797864253; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OlOna1raaW9TeAL4ey687wq4FiXfykX1XyOzpdicjns=;
-        b=kixBl62HA312TkxU2d4fTfj2IY5Fh1XOo0jgZGONPyO7h2oQfpP4FqMbdmgu5FyEPG
-         qPn/pq6UYvkY2A8BUhmtkyzdQRGG8LyS09gDGxybm4ZV+vF4AjHh3zGXnqWdhQA/XZk3
-         fQXL/zMUUDxi1CmF1K/GeogHiBivooUMJcHr2qgc5Ed0xKji8FyqbWS7R1rPhg3oIVH3
-         aN1UABkXynx2DIq3fpSRAJNqcJobLpumXCit4vI2TriPRG7EXcB05GHNu3UUBxL57XUm
-         8w+8HM/6QX4MHjSDWJmeR9cobePI1llJdzJAtx7AvI2GRHlAaPNVYFJDYUEQhkYCDlcS
-         Ftrw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797259453; x=1797864253;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=OlOna1raaW9TeAL4ey687wq4FiXfykX1XyOzpdicjns=;
-        b=QTev+nUNYsystjWEJF4xZTCMrsD5SoOe/4NRxdsdJsgLXRL+7dxiYHIJ56kCgV5/p0
-         w7UldrIa5MYRHDy3kKHaHt0J5AYCq0ERvRBZXPuKyGXpMGWNpbwdlEo9AQqLUIQhfYEX
-         TesFalROwr7J6injbdw4VCxSA1JKZGofoMXptvC/nRTzuaEWl7fqFGWUEzARiqxf3BRk
-         LziGP7A+FBMw9OGCf2Mzv06m3Dab51AAmzfuZJxcLAnokHLPGVyMQJJ3x+g/J08uYYXe
-         +g6bmaBeACChvzvzFhssMc70Z106t68otj6VkpcNNs3DO1COUCjO8ICXDkORj9iLJOk8
-         jwuA==
-X-Forwarded-Encrypted: i=1; AL+hErGBPnGwxVF3R7yTWfKQ5+gfCFexizoEMdm7HMVmNZRyxICOaQ4Wq+GljuBn1zb/5H/Qb8+dVHpVyA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEovwcByz+LwUOFaz+5jeO91YQ1J66b212wibzbzWXenQE0FUxX
-	2t1sYn6L3LPT36jRX/ZA3IUkH+8qeIpBiJbD3yyq84lBbyyr+RCT+MS9JW8rGDl7lsWQByjYbgV
-	sgqeveJXUeoMSzMbDe7XbTFhvfXH7Qo4sQdByL0KuWg==
-X-Gm-Gg: AZFdTZes8eMA+8nRTSGyRydBdNsdRYJnZbXsQZgCB81R3D1DlPsopahVKmugixwHONJ
-	RXBlnxPz+C6amXgAXamnT3tRKIVKLDUhGkqx43r5zN9xAKssccrzMXmSktHssK18bI3IKbvS4Dg
-	7XUxMRVBGyk2MJZAbDbAYpt8Y01wPfaYj77gxjOEux9Onh92j7yxwukMI6IlcHjdnQD/424h+bg
-	StFz10fsZQ4elxN5DJwqz04xl9U7XgPSeUbS6fMjj4ADHl+67LFnWtm/Las96M3MZNruYnPwrrS
-	BNtNPIVZK05h/4YeRmA48L5jD3C4Suaz1EJ9HCFqZEm223xuaEQ+aJN7lOFtKgrCu8EFHKg3NzU
-	gpWWkA4ClZL6Nm5iqfDTU99IseR79clUT72ClxbtQvAlKXR8H5a46ZLZDz/bW/EbOzdiB4g==
-X-Received: by 2002:a05:6402:ce51:20b0:6c0:d552:d02e with SMTP id
- 4fb4d7f45d1cf-6c36ce31f56mr2682509a12.32.1797259453285; Mon, 14 Dec 2026
- 06:44:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=blKN2NVl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A5011F01565;
+	Mon, 14 Dec 2026 14:44:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797259462;
+	bh=5QRZapyxuDfChPzh37BXWJPJJ9nc/7z75bK17LhHB0I=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=blKN2NVl6fMkynw6PgI8nenHwSfvzVv1US3Uz5B5uZWL9xjg5wqMDA7aY3cNiYLTJ
+	 lzqGjqEZMxdKwU11g9SK/Y6p4E4AUe5YH5g4yLnX91DfkqGsb94+s+/pmjh1WDgbNk
+	 x5uE9EQ9zfG6vnRIrML+3UnyZvbUHNzpT99Us5qmPVtgHxqkZBkJm2xrc8tr0cTrQj
+	 OgFxAaX9xaPJDu/PPlxGziEUNqaZ3GyDzvvY1SnuRmGdE3x++OjV3HD00zBTWJgGnE
+	 BCcR/TGGv7BXAEOcu2Ltb59rXe3LyRlw+8ever5voffuWoDZXVQheBAN0ANqzhTwCJ
+	 1sIP37uagFrSw==
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Date: Mon, 14 Dec 2026 14:43:52 +0000
+Subject: [PATCH v8 2/7] kbuild: implement and use depcheck to check
+ dependency timestamps
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -103,107 +53,756 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-2-vincent.guittot@linaro.org> <ax1iOMho4R5xnBeW@scheduler.schedules>
-In-Reply-To: <ax1iOMho4R5xnBeW@scheduler.schedules>
-From: Vincent Guittot <vincent.guittot@linaro.org>
-Date: Mon, 14 Dec 2026 15:44:01 +0100
-X-Gm-Features: Aa3M54prDqXru9BgOKpZodRfPTBC9ejllBD8cIeThF7gkKkbJGZJe-PuUz9XasY
-Message-ID: <CAKfTPtAMswVyGjtJKSLUyNeDQgdpFYqKE1rmTY0bcev9X1v2mw@mail.gmail.com>
-Subject: Re: [PATCH 01/20 v4] sched/fair: Always clear se->exec_start when migrated
-To: Kayra Cizmeci <kayracizmeci@gmail.com>
-Cc: mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
-	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, 
-	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, 
-	linux-kernel@vger.kernel.org, lukasz.luba@arm.com, rafael@kernel.org, 
-	linux-pm@vger.kernel.org, tj@kernel.org, void@manifault.com, 
-	arighi@nvidia.com, changwoo@igalia.com, sched-ext@lists.linux.dev, 
-	qyousef@layalina.io, christian.loehle@arm.com, pierre.gondois@arm.com, 
-	sshegde@linux.ibm.com, tim.c.chen@linux.intel.com, elif.topuz@arm.com, 
-	qiliang.yuan@linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-build-speedup-v8-2-166975741d62@kernel.org>
+References: <20261214-build-speedup-v8-0-166975741d62@kernel.org>
+In-Reply-To: <20261214-build-speedup-v8-0-166975741d62@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>, 
+ Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
+ Nick Desaulniers <ndesaulniers@google.com>, 
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+ Geert Uytterhoeven <geert@linux-m68k.org>, 
+ Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
+ Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
+ Aaron Tomlin <atomlin@atomlin.com>, Josh Poimboeuf <jpoimboe@kernel.org>, 
+ Peter Zijlstra <peterz@infradead.org>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Nicolas Schier <n.schier@fritz.com>, Kees Cook <kees@kernel.org>, 
+ Thomas Renninger <trenn@suse.com>, Shuah Khan <shuah@kernel.org>, 
+ "John B. Wyatt IV" <jwyatt@redhat.com>, John Kacur <jkacur@redhat.com>
+Cc: ljs@kernel.org, linux-kbuild@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
+ linux-m68k@lists.linux-m68k.org, linux-modules@vger.kernel.org, 
+ rust-for-linux@vger.kernel.org, linux-pm@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=21216; i=ljs@kernel.org;
+ h=from:subject:message-id; bh=+OV0jbmhAII5CWRd/3HO9YJ74ihJfxasLw39XAAkH4Q=;
+ b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLIVGFZPrpJZLv9PaIkbw+7eDQd7N5gIFCttC9EJnsmzx
+ LHP7odwRykLgxgXg6yYIsvzL+L7g0TC5nVe8HeDmcPKBDKEgYtTACayYg8jw+prm1wXzLgjsMwg
+ 49epo4IeUkvEbx7bue9B6/H6ixESrxsZGSb471DrnKx9JPCkms+ehJ7VzS9aD36e9LS3J1rj/0L
+ 5mXwA
+X-Developer-Key: i=ljs@kernel.org; a=openpgp;
+ fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
 
-On Sat, 12 Dec 2026 at 16:22, Kayra Cizmeci <kayracizmeci@gmail.com> wrote:
->
-> Hi Vincent,
->
-> On Fri, Dec 11, 2026 at 03:10:59PM +0100, Vincent Guittot wrote:
-> > Make sure that se->exec_start is always cleared when task migrates even
-> > when migrating on a throttled cfs.
-> >
-> > Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
->
->
-> Well this needs a Fixes tag, no?
->
-> I already told this at the old version, here:
-> https://lore.kernel.org/all/awAajVOu5t80Z0QM@scheduler.schedules/
+Each object's .cmd file lists its header dependencies, which often
+consists of over a thousand dependencies.
 
-Fair enough.
-Fixes: e1fad12dcb66 ("sched/fair: Switch to task based throttle model")
+When little has changed in the tree, this is what make spends most of its
+time doing, spending over a second, single-threaded when parsing larger
+directory trees.
 
->
->
-> > ---
-> >  kernel/sched/fair.c | 8 ++++----
-> >  1 file changed, 4 insertions(+), 4 deletions(-)
-> >
-> > diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> > index ea90e0c3d0ce..f36aa3f31ddf 100644
-> > --- a/kernel/sched/fair.c
-> > +++ b/kernel/sched/fair.c
-> > @@ -6589,10 +6589,6 @@ enqueue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
-> >
-> >       account_entity_enqueue(cfs_rq, se);
-> >
-> > -     /* Entity has migrated, no longer consider this task hot */
-> > -     if (flags & ENQUEUE_MIGRATED)
-> > -             se->exec_start = 0;
-> > -
-> >       check_schedstat_required();
-> >       update_stats_enqueue_fair(cfs_rq, se, flags);
-> >       se->on_rq = 1;
-> > @@ -8248,6 +8244,10 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
-> >       unsigned long weight;
-> >       bool curr;
-> >
-> > +     /* Always clear exec_start when task migrated even for throttled one */
-> > +     if (flags & ENQUEUE_MIGRATED)
-> > +             se->exec_start = 0;
-> > +
-> >       if (task_is_throttled(p) && enqueue_throttled_task(p))
-> >               return;
-> >
-> > --
-> > 2.53.0
-> >
->
-> Yeah. Well something like this happens:
->
-> We have TA on CPU0 that is restricted to only CPU0 and CPU1. And we have
-> TB in CPU1. They are in the same cgroup.
->
-> Both TA and TB get throttled and then we pin TA to CPU1. So now TA is
-> throtteld, and it's going to CPU1 which is again, throttled for it's
-> cgroup.
->
-> So we enter the fast path in enqueue_task_fair() and leave without
-> resetting exec_start.
->
-> So later when TA gets unthrottled and unpinned we have a window. From
-> the point that it got unthrottled to the point that it gets picked again
-> and works.
->
-> And if in that window, we try to migrate TA task_hot() could read the
-> old and wrong exec_start for TA, resulting in bad 'n wrong results for
-> it.
->
-> I was normally going to test this, but I have a fever. So, I'll just
-> trust my reading skills. And test later if I can...
->
-> Reviewed-by: Kayra Cizmeci <kayracizmeci@gmail.com>
->
->
-> Thanks,
->
-> Kayra
+It performs considerably more work that is actually necessary to get the
+job done.
+
+This can be done faster in C, so implement scripts/basic/depcheck to do so.
+
+It does as little work as possible, reading the .cmd files from a
+directory's targets and running stat on each dependency only a single time.
+
+It generates a fragment holding only the saved command line for a target
+whose dependencies all exist and are older than it, and the entire .cmd
+file for any other.
+
+A dependency that is also a target of the same directory (e.g. header
+generated by an if_changed rule) may get remade later in the same make run,
+so do not treat a target as fresh.
+
+A header generated without a .cmd file (e.g. by filechk) is invisible to
+depcheck. Objects have explicit Makefile dependencies on such headers, but
+a single target such as foo.s reaches them only through its .cmd file, so
+don't use depcheck for single-target builds.
+
+If a .cmd file cannot be read, or is incomplete because it is still being
+written, make sees the original .cmd files. depcheck prints "ok" when its
+fragment is in place so that make can tell without a shell, which also
+keeps the .cmd paths out of a single argument and its 128KiB limit.
+
+Dry runs (-n, -q) and -L, which compares the timestamps of symlinks
+themselves, are left to make as well.
+
+That way, Makefile.build simply includes the fragment and the amount of
+work make has to do is significantly reduced when there is not much work to
+do.
+
+If the operation fails, kbuild falls back to using .cmd files.
+
+Multiple make instances can concurrently run Makefile.build for the same
+directory at once (e.g. 'make rustdoc rusttest' both entering rust/), so
+depcheck writes its fragment to a uniquely named temporary file before
+renaming into place atomically.
+
+depcheck is built by the same rule as fixdep, which runs fixdep on its
+output, so it is ordered after it.
+
+As a result, whichever fragment an instance then includes is complete, and
+one made for a different set of targets, at worst, invokes a target rebuild
+once.
+
+The result is exactly the same as before.
+
+For drivers/gpu/drm/amd/amdgpu in an allmodconfig tree the fragment is a
+fifth of the size of the .cmd files, make reads it in 10ms instead of
+380ms, and the instance goes from 2.2s to 0.4s.
+
+Whole build, 128-thread Threadripper 9980X, best of N runs:
+
+                                         before   after     delta
+                                         -------------------------------
+  x86 defconfig, no-op make, gcc            1.1s    0.78s    -0.30s (-28%)
+  x86 defconfig, no-op make, clang          1.3s    0.94s    -0.34s (-27%)
+  x86 allmodconfig, no-op make, gcc        14.5s    12.9s     -1.6s (-11%)
+  x86 allmodconfig, no-op make, clang      15.5s    14.2s     -1.3s (-9%)
+  x86 allmodconfig, touch mm/vma.c, gcc    34.3s    33.9s    -0.33s (-1%)
+  x86 allmodconfig, touch mm/vma.c, clang  33.2s    32.2s    -0.98s (-3%)
+
+Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+---
+ Makefile                             |   1 +
+ scripts/Makefile.build               |  22 +-
+ scripts/basic/.gitignore             |   1 +
+ scripts/basic/Makefile               |   5 +-
+ scripts/basic/depcheck.c             | 542 +++++++++++++++++++++++++++++++++++
+ scripts/package/install-extmod-build |   2 +-
+ 6 files changed, 570 insertions(+), 3 deletions(-)
+
+diff --git a/Makefile b/Makefile
+index f895752d4b05..809ae80d5d70 100644
+--- a/Makefile
++++ b/Makefile
+@@ -2252,6 +2252,7 @@ clean: $(clean-dirs)
+ 	$(call cmd,rmfiles)
+ 	@find . $(RCS_FIND_IGNORE) \
+ 		\( -name '*.[aios]' -o -name '*.rsi' -o -name '*.ko' -o -name '.*.cmd' \
++		-o -name '.depcheck.mk*' \
+ 		-o -name '*.ko.*' -o -name '*.o.thinlto.bc' \
+ 		-o -name '*.dtb' -o -name '*.dtbo' \
+ 		-o -name '*.dtb.S' -o -name '*.dtbo.S' \
+diff --git a/scripts/Makefile.build b/scripts/Makefile.build
+index bbe9555c47a8..696b86d764a2 100644
+--- a/scripts/Makefile.build
++++ b/scripts/Makefile.build
+@@ -613,7 +613,27 @@ $(obj)/: $(if $(KBUILD_BUILTIN), $(targets-for-builtin)) \
+ 
+ existing-targets := $(wildcard $(sort $(targets)))
+ 
+--include $(foreach f,$(existing-targets),$(dir $(f)).$(notdir $(f)).cmd)
++cmd-files := $(wildcard $(foreach f,$(existing-targets),$(dir $(f)).$(notdir $(f)).cmd))
++
++# depcheck checks timestamps first and outputs only saved command lines of
++# up-to-date targets, falling back to .cmd files if it fails. A directory
++# whose targets all lie elsewhere may not exist in the output tree.
++depcheck := $(wildcard $(objtree)/scripts/basic/depcheck)
++
++# A single target such as foo.s may depend on a header depcheck cannot see
++# being remade, a dry run (-n, -q) must not write files and -L compares the
++# timestamps of symlinks themselves, so leave all of those to make.
++make-flags := $(firstword -$(MAKEFLAGS))
++depcheck-skip := $(MAKECMDGOALS) $(foreach f, n q L, $(findstring $f,$(make-flags)))
++ifeq ($(strip $(depcheck-skip)),)
++ifneq ($(and $(depcheck),$(cmd-files),$(wildcard $(obj))),)
++ifeq ($(shell $(depcheck) $(obj)/.depcheck.mk $(cmd-files)),ok)
++cmd-files := $(obj)/.depcheck.mk
++endif
++endif
++endif
++
++-include $(cmd-files)
+ 
+ # Create directories for object files if they do not exist
+ obj-dirs := $(sort $(patsubst %/,%, $(dir $(targets))))
+diff --git a/scripts/basic/.gitignore b/scripts/basic/.gitignore
+index 07c195f605a1..761ee14f9477 100644
+--- a/scripts/basic/.gitignore
++++ b/scripts/basic/.gitignore
+@@ -1,3 +1,4 @@
+ # SPDX-License-Identifier: GPL-2.0-only
++/depcheck
+ /fixdep
+ /randstruct.seed
+diff --git a/scripts/basic/Makefile b/scripts/basic/Makefile
+index fb8e2c38fbc7..f301f794dbb1 100644
+--- a/scripts/basic/Makefile
++++ b/scripts/basic/Makefile
+@@ -2,7 +2,10 @@
+ #
+ # fixdep: used to generate dependency information during build process
+ 
+-hostprogs-always-y	+= fixdep
++hostprogs-always-y	+= fixdep depcheck
++
++# Both are built by the same rule, which runs fixdep on its own output.
++$(obj)/depcheck: | $(obj)/fixdep
+ 
+ # randstruct: the seed is needed before building the gcc-plugin or
+ # before running a Clang kernel build.
+diff --git a/scripts/basic/depcheck.c b/scripts/basic/depcheck.c
+new file mode 100644
+index 000000000000..0e66c4a870fd
+--- /dev/null
++++ b/scripts/basic/depcheck.c
+@@ -0,0 +1,542 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * depcheck - check the dependency timestamps of a directory's targets so that
++ * make reads only what it needs from their .cmd files.
++ *
++ * fixdep writes a .cmd file as:
++ *
++ *	savedcmd_dir/foo.o := <command line>
++ *
++ *	source_dir/foo.o := dir/foo.c
++ *
++ *	deps_dir/foo.o := \
++ *	  include/linux/bar.h \
++ *	    $(wildcard include/config/BAZ) \
++ *
++ *	dir/foo.o: $(deps_dir/foo.o)
++ *
++ *	$(deps_dir/foo.o):
++ *
++ * and kbuild may append rules of its own after that, such as one making the
++ * target depend on objtool.
++ *
++ * For a target that exists and is newer than every dependency listed, make can
++ * have nothing to do with the list, so it is left out and only what precedes
++ * and follows it is passed on; for anything else the .cmd file is passed on in
++ * full.
++ *
++ * Usage: depcheck <output> <.cmd files...>
++ *
++ * The output is a makefile fragment to include in place of the .cmd files, and
++ * "ok" is printed once it is in place. Otherwise, as when a .cmd file is cut
++ * off because it is still being written, the caller should include those
++ * instead.
++ */
++#include <limits.h>
++#include <stdbool.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/stat.h>
++#include <time.h>
++#include <unistd.h>
++
++#include <hash.h>
++#include <hashtable.h>
++#include <xalloc.h>
++
++/* What fixdep writes, see above. */
++#define DEPS_PREFIX		"deps_"
++#define DEPS_RULE_PREFIX	"$(" DEPS_PREFIX
++#define RULE_SUFFIX		":"
++#define LINE_CONTINUATION	" \\"
++#define WILDCARD_OPEN		"$(wildcard "
++#define WILDCARD_CLOSE		")"
++#define CMD_SUFFIX		".cmd"
++
++/* A line of a .cmd file, without its newline. */
++struct line {
++	const char *text;
++	size_t len;
++};
++
++static bool is_blank(char chr)
++{
++	return chr == ' ' || chr == '\t';
++}
++
++static bool str_ends_with(const char *str, const char *suffix)
++{
++	const size_t len = strlen(str), suffix_len = strlen(suffix);
++
++	return len >= suffix_len && !strcmp(str + len - suffix_len, suffix);
++}
++
++static bool line_starts_with(const struct line *line, const char *prefix)
++{
++	const size_t len = strlen(prefix);
++
++	return line->len >= len && !memcmp(line->text, prefix, len);
++}
++
++static bool line_ends_with(const struct line *line, const char *suffix)
++{
++	const size_t len = strlen(suffix);
++
++	return line->len >= len &&
++	       !memcmp(line->text + line->len - len, suffix, len);
++}
++
++static bool line_is_blank(const struct line *line)
++{
++	size_t i;
++
++	for (i = 0; i < line->len; i++)
++		if (!is_blank(line->text[i]))
++			return false;
++
++	return true;
++}
++
++/* Whether the line ends in " \", continuing the list on the next line. */
++static bool line_is_continued(const struct line *line)
++{
++	return line_ends_with(line, LINE_CONTINUATION);
++}
++
++static void line_strip_continuation(struct line *line)
++{
++	if (line_is_continued(line))
++		line->len -= strlen(LINE_CONTINUATION);
++}
++
++static void line_trim(struct line *line)
++{
++	while (line->len && is_blank(line->text[0])) {
++		line->text++;
++		line->len--;
++	}
++	while (line->len && is_blank(line->text[line->len - 1]))
++		line->len--;
++}
++
++/* Take the next line out of [*pos, end); false once there are none left. */
++static bool next_line(const char **pos, const char *end, struct line *line)
++{
++	const char *newline;
++
++	if (*pos >= end)
++		return false;
++
++	newline = memchr(*pos, '\n', end - *pos);
++	line->text = *pos;
++	line->len = (newline ? newline : end) - *pos;
++	*pos = newline ? newline + 1 : end;
++
++	return true;
++}
++
++/* Describes a dependency file. */
++struct dep {
++	struct hlist_node hnode;
++	struct timespec mtime;
++	bool exists;
++	char path[];
++};
++
++static HASHTABLE_DEFINE(dep_table, 1U << 16);
++
++/* The targets of this run's .cmd files: anything make may remake this time. */
++struct target {
++	struct hlist_node hnode;
++	char path[];
++};
++
++static HASHTABLE_DEFINE(target_table, 1U << 12);
++
++/* rustc writes dependencies as ./dir/file, so compare paths without that. */
++static const char *strip_relative_path(const char *path)
++{
++	while (!strncmp(path, "./", 2))
++		path += 2;
++
++	return path;
++}
++
++static void add_target(const char *path)
++{
++	struct target *target;
++
++	path = strip_relative_path(path);
++	target = xmalloc(sizeof(*target) + strlen(path) + 1);
++	strcpy(target->path, path);
++	hash_add(target_table, &target->hnode, hash_str(path));
++}
++
++static bool is_target(const char *path)
++{
++	unsigned int key;
++	struct target *target;
++
++	path = strip_relative_path(path);
++	key = hash_str(path);
++	hash_for_each_possible(target_table, target, hnode, key) {
++		if (!strcmp(target->path, path))
++			return true;
++	}
++
++	return false;
++}
++
++static const struct dep *lookup_dep(const char *path)
++{
++	const unsigned int key = hash_str(path);
++	struct dep *dep;
++	struct stat st;
++
++	hash_for_each_possible(dep_table, dep, hnode, key) {
++		if (!strcmp(dep->path, path))
++			return dep;
++	}
++
++	dep = xcalloc(1, sizeof(*dep) + strlen(path) + 1);
++	strcpy(dep->path, path);
++	dep->exists = !stat(path, &st);
++	if (dep->exists)
++		dep->mtime = st.st_mtim;
++	hash_add(dep_table, &dep->hnode, key);
++
++	return dep;
++}
++
++/* Strictly newer, as make compares timestamps. */
++static bool newer(const struct timespec *time_a, const struct timespec *time_b)
++{
++	if (time_a->tv_sec != time_b->tv_sec)
++		return time_a->tv_sec > time_b->tv_sec;
++
++	return time_a->tv_nsec > time_b->tv_nsec;
++}
++
++/*
++ * $(wildcard include/config/FOO) is a prerequisite only while FOO is set:
++ * unwrap it and say that it is optional.
++ */
++static bool line_unwrap_wildcard(struct line *line)
++{
++	if (!line_starts_with(line, WILDCARD_OPEN) ||
++	    !line_ends_with(line, WILDCARD_CLOSE))
++		return false;
++
++	line->text += strlen(WILDCARD_OPEN);
++	line->len -= strlen(WILDCARD_OPEN) + strlen(WILDCARD_CLOSE);
++
++	return true;
++}
++
++/* fixdep doubles '$' and escapes '#' in a path: undo that into path[]. */
++static bool unescape_path(const struct line *line, char *path, size_t size)
++{
++	size_t i, out_len = 0;
++
++	if (line->len >= size)
++		return false;
++
++	for (i = 0; i < line->len; i++) {
++		const char chr = line->text[i];
++		const char next_chr = i + 1 < line->len ? line->text[i + 1] : '\0';
++
++		if ((chr == '$' && next_chr == '$') || (chr == '\\' && next_chr == '#'))
++			i++;
++		path[out_len++] = line->text[i];
++	}
++	path[out_len] = '\0';
++
++	return true;
++}
++
++/* Is the path contained in line older than the target? */
++static bool dep_is_fresh(struct line line, const struct timespec *target)
++{
++	char path[PATH_MAX];
++	const struct dep *dep;
++	bool optional;
++
++	line_strip_continuation(&line);
++	line_trim(&line);
++	if (!line.len)
++		return false;
++
++	optional = line_unwrap_wildcard(&line);
++	if (!line.len || !unescape_path(&line, path, sizeof(path)))
++		return false;
++
++	/* A target can get 'remade' so its timestamp is meaningless. */
++	if (is_target(path))
++		return false;
++
++	dep = lookup_dep(path);
++	if (!dep->exists)
++		return optional;
++
++	return !newer(&dep->mtime, target);
++}
++
++/* Are the dependencies listed one per line in [pos, end) older than the target? */
++static bool deps_are_fresh(const char *pos, const char *end,
++			   const struct timespec *target)
++{
++	struct line line;
++
++	while (next_line(&pos, end, &line)) {
++		if (!dep_is_fresh(line, target))
++			return false;
++	}
++
++	return true;
++}
++
++/* Find the "deps_" line; false if there is none. */
++static bool find_deps(const char *buf, size_t len, size_t *deps_off)
++{
++	const char *pos = buf, *end = buf + len;
++	struct line line;
++
++	while (next_line(&pos, end, &line)) {
++		if (line_starts_with(&line, DEPS_PREFIX)) {
++			*deps_off = line.text - buf;
++			return true;
++		}
++	}
++
++	return false;
++}
++
++/*
++ * Check that the dependency block is complete, which one cut off mid-write is
++ * not, and find the list within it and the end of its closing "$(deps_x):"
++ * line. Anything after that was appended by kbuild and is not for us to judge.
++ */
++static bool find_deps_block(const char *buf, size_t len, size_t deps_off,
++			    const char **list, const char **list_end,
++			    size_t *tail_off)
++{
++	const char *pos = buf + deps_off, *end = buf + len;
++	struct line line;
++
++	/* The header continues onto the list. */
++	if (!next_line(&pos, end, &line) || !line_is_continued(&line))
++		return false;
++	*list = pos;
++
++	/* Every entry continues onto the next; a blank line ends the list. */
++	for (;;) {
++		if (!next_line(&pos, end, &line))
++			return false;
++		if (line_is_blank(&line))
++			break;
++		if (!line_is_continued(&line))
++			return false;
++	}
++	*list_end = line.text;
++
++	while (next_line(&pos, end, &line)) {
++		if (line_starts_with(&line, DEPS_RULE_PREFIX) &&
++		    line_ends_with(&line, RULE_SUFFIX)) {
++			*tail_off = pos - buf;
++			return true;
++		}
++	}
++
++	return false;
++}
++
++/* What becomes of a .cmd file. */
++enum cmd_fate {
++	CMD_WHOLE,	/* Passed on in full. */
++	CMD_NO_DEPS,	/* Passed on without its list, the target being fresh. */
++	CMD_MALFORMED,	/* Cut off mid-write, so give up on the directory. */
++};
++
++/*
++ * Is this the target of a .cmd file, i.e. 'dir/.name.cmd names dir/name.'?
++ */
++static bool target_of(const char *cmd_path, char *target, size_t size)
++{
++	const char *slash = strrchr(cmd_path, '/');
++	const char *base = slash ? slash + 1 : cmd_path;
++	const size_t dir_len = base - cmd_path;
++	const size_t affix_len = strlen(".") + strlen(CMD_SUFFIX);
++	const size_t base_len = strlen(base);
++
++	if (base[0] != '.' || !str_ends_with(base, CMD_SUFFIX) ||
++	    base_len <= affix_len)
++		return false;
++
++	return snprintf(target, size, "%.*s%.*s", (int)dir_len, cmd_path,
++			(int)(base_len - affix_len), base + 1) < (int)size;
++}
++
++/*
++ * Decide what to do with a .cmd file: whether its dependency block is complete
++ * and whether its target exists and is newer than everything in the list. Sets
++ * *deps_off and *tail_off to the bounds of the block if there is one.
++ */
++static enum cmd_fate check_cmd(const char *cmd_path, const char *buf,
++			       size_t len, size_t *deps_off, size_t *tail_off)
++{
++	char target[PATH_MAX];
++	struct stat st;
++	const char *list, *list_end;
++
++	/* A partial last line means the file is still being written. */
++	if (len && buf[len - 1] != '\n')
++		return CMD_MALFORMED;
++	if (!find_deps(buf, len, deps_off))
++		return CMD_WHOLE;
++	if (!find_deps_block(buf, len, *deps_off, &list, &list_end, tail_off))
++		return CMD_MALFORMED;
++	if (!target_of(cmd_path, target, sizeof(target)) || stat(target, &st))
++		return CMD_WHOLE;
++	if (!deps_are_fresh(list, list_end, &st.st_mtim))
++		return CMD_WHOLE;
++
++	return CMD_NO_DEPS;
++}
++
++static char *read_file(const char *path, size_t *len)
++{
++	FILE *file = fopen(path, "r");
++	struct stat st;
++	char *buf;
++	size_t nr_read = 0;
++
++	if (!file)
++		return NULL;
++	if (fstat(fileno(file), &st)) {
++		fclose(file);
++		return NULL;
++	}
++
++	buf = xmalloc(st.st_size + 1);
++	while (nr_read < (size_t)st.st_size) {
++		const size_t chunk = fread(buf + nr_read, 1, st.st_size - nr_read, file);
++
++		if (!chunk)
++			break;
++		nr_read += chunk;
++	}
++	if (ferror(file)) {
++		fclose(file);
++		free(buf);
++		return NULL;
++	}
++	fclose(file);
++
++	buf[nr_read] = '\0';
++	*len = nr_read;
++	return buf;
++}
++
++/* The target is fresh: pass on everything but the dependency block. */
++static void write_without_deps(FILE *out, const char *buf, size_t len,
++			       size_t deps_off, size_t tail_off)
++{
++	fwrite(buf, 1, deps_off, out);
++	fputc('\n', out);
++	fwrite(buf + tail_off, 1, len - tail_off, out);
++}
++
++/*
++ * Generate a fragment for make from one .cmd file - without the dependency
++ * block if the target is fresh, otherwise all of it. Returns false if the file
++ * cannot be read or is incomplete.
++ */
++static bool process(FILE *out, const char *cmd_path)
++{
++	size_t len, deps_off, tail_off;
++	char *buf;
++	bool ok = true;
++
++	buf = read_file(cmd_path, &len);
++	if (!buf) {
++		perror(cmd_path);
++		return false;
++	}
++
++	switch (check_cmd(cmd_path, buf, len, &deps_off, &tail_off)) {
++	case CMD_WHOLE:
++		fwrite(buf, 1, len, out);
++		break;
++	case CMD_NO_DEPS:
++		write_without_deps(out, buf, len, deps_off, tail_off);
++		break;
++	case CMD_MALFORMED:
++		ok = false;
++		break;
++	}
++
++	free(buf);
++	return ok;
++}
++
++int main(int argc, char **argv)
++{
++	char tmp_path[PATH_MAX];
++	FILE *out;
++	int fd, i;
++
++	if (argc < 2) {
++		fprintf(stderr, "usage: %s <output> <.cmd files...>\n", argv[0]);
++		return 1;
++	}
++
++	/*
++	 * Concurrent make instances can process the same directory at once so
++	 * use distinct temporary files and rename into place atomically.
++	 */
++	if (snprintf(tmp_path, sizeof(tmp_path), "%s.XXXXXX", argv[1]) >=
++	    (int)sizeof(tmp_path)) {
++		fprintf(stderr, "%s: path too long\n", argv[1]);
++		return 1;
++	}
++
++	fd = mkstemp(tmp_path);
++	if (fd < 0) {
++		perror(argv[1]);
++		return 1;
++	}
++	out = fdopen(fd, "w");
++	if (!out) {
++		perror(argv[1]);
++		close(fd);
++		unlink(tmp_path);
++		return 1;
++	}
++
++	for (i = 2; i < argc; i++) {
++		char target[PATH_MAX];
++
++		if (target_of(argv[i], target, sizeof(target)))
++			add_target(target);
++	}
++
++	for (i = 2; i < argc; i++) {
++		if (!process(out, argv[i])) {
++			fclose(out);
++			unlink(tmp_path);
++			return 1;
++		}
++	}
++
++	/* Write errors are latched in the stream, so one check at the end covers them all. */
++	if (ferror(out) || fclose(out) || rename(tmp_path, argv[1])) {
++		perror(argv[1]);
++		unlink(tmp_path);
++		return 1;
++	}
++
++	/* Tell make, which need not involve a shell to find out. */
++	puts("ok");
++	return 0;
++}
+diff --git a/scripts/package/install-extmod-build b/scripts/package/install-extmod-build
+index f12e1ffe409e..f33bd3f270c5 100755
+--- a/scripts/package/install-extmod-build
++++ b/scripts/package/install-extmod-build
+@@ -72,4 +72,4 @@ if [ "${CC}" != "${HOSTCC}" ]; then
+ 	rm -f "${destdir}/scripts/Kbuild"
+ fi
+ 
+-find "${destdir}" \( -name '.*.cmd' -o -name '*.o' \) -delete
++find "${destdir}" \( -name '.*.cmd' -o -name '.depcheck.mk*' -o -name '*.o' \) -delete
+
+-- 
+2.56.1
+
