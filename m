@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258165;
-	b=tfqBSDRH7PyoYg+0X+C06TyHK7/RCyG6AnLprNS/VEDUdOF+6ZXJigv8a5cvQvQ3Uyuu
-	 g4hiR3LSdossNnRtFs98sXYIPQ8YkHueAvW5nMBlhSbkUHMOEU3+nuZ/ZSSoKDAEml9dF
-	 iNVoNOyA0c2uSRpdtcNEDbvruF8rD88oZ9zyiJrf8N2AVRE9pDt4V6LrAQaSYcublOqsS
-	 /gthUN04aevKdrvZrICAbpQ98PbScc5qkR6UKJPQ9sJZ/vNAiERAUfcovY0j38fEKBoya
-	 jNckUOECg6miQW/59uvhBRNofvtDEoMOjB17UakdaArfplVtW3nhDueXz/DC59ASz5Q==
+	t=1797258641;
+	b=o0EqrWiN+u1JSdWR1Tjqt7EtYxmxiNiRg7GDMiaL836itRrahREPzJzDIlLZjp6+ehQU
+	 UqlC0YipUjDEenVwzhl/6OL09NQguwibBUvTwV1vEIucr+3cEUGNngXuZWJ+h49lWBLU/
+	 gncxlGkEZshlmenB5h3OaIiEebs16BMltuZpkTO2BZDvAOCbe76QYAqogByiEmJqNsBl4
+	 69QlIe4quuCatTLGtmXetYUrYWgwDLw9+lOHk3B3LIlGdhP11Ojcw2+MuDIV6T+MHe4iA
+	 bsIWLaMWFj0EJknUZk0GKZL/ONnrTOffvG3JVz4MgQwODDs52cIlT+2kXYepamo9b+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258165;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 Organization:MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=KTiR+kc0HnHIMcPkxASfbQUmnnBeRdz+S4IjVzdXWk4=;
-	b=pieesBhtjcPkPnFCqlT/RRTa6cPU8u3JaI5AmGCyan/aD9fVLfeeOdmDWCrnoXBvzziR
-	 kvQhYpHtzRE0VMGxQKm1sLHv1cYpBalrAxDY89bNiGCBmbAxj3K02kpOFeOmJlpVNPApI
-	 pdJSjMFBJrMugnKFq9aEo0oCIr10romfPluAFHlCs5CqtdmXa0LMuKb8RRHmqYpsJwUoj
-	 hfH3GexkaiQGwlaNxReoadVsjSOqN0nqGTt8l7pPp5WvQY9BW2xGLGVoiFaN8xh6M1reU
-	 iS1XwZvGn+4Kx6BO4YNfhZ/65H2NjUJJfccSeKCvBi5w/lMUiX0Tyk0d8tCZbMX0/ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258641;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=XB31uBBc3c4v/NajtgiyCpVa2fHzJEEr56/TZGCj58U=;
+	b=SMZtVvl/GV2KcCCY9tiHjqYE1JdtMlFoQTlRpYVpk1pJQPMiR7IRqzpQPBzmFilteKH8
+	 gKt2gKf+FqcDGNMTmVj0/Ng7bLOyvQd+QMiTj0jsGrKFef+Lup8dxB0oj8cmvfCIN5dRu
+	 NZQ0Vn75cVSFNUToOjIky5Mkfti00iN5SaPYYtE9JCuwQokgo9AGRHajY1Cl9fnHp/rop
+	 3GhmqvNdVHYCiAZZDZOh8c3j/yzkIjATt3qp9CAYoiljncTdrYTKMyhshla1KDaUEdw2s
+	 yaPYRFOfrSuGQA3Fek9HS/t9FootAythaAS7WjlQDFT36Iin3odGH4ufJ+0hGcWV9Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksC8v7e6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49B7E606A31D;
-	Mon, 14 Dec 2026 14:22:45 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=URQFK9Bo;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 683B2606A329;
+	Mon, 14 Dec 2026 14:30:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 683B2606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksC8v7e6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F44C1F00936;
-	Mon, 14 Dec 2026 14:22:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797258164;
-	bh=KTiR+kc0HnHIMcPkxASfbQUmnnBeRdz+S4IjVzdXWk4=;
-	h=From:To:Cc:Subject:Date;
-	b=ksC8v7e6FdtpFkgl8WOyx9pjX8ER55/xS9k6RyYfD8UleaKXhgpHLAGyIVOzcucfW
-	 2wOSYeGoBiP4lFdKJ2vjY7Z9ohEpkqa5Msc+2KmIR/oh/uPIRfwFF5snpoXrDRM4Jb
-	 BD8vH8k2aYtCpEfBEGiNDkKXER2GHbEJizfunkNdG5Ixs1NJu+KYmvT78B8t48fvHi
-	 l4v63X1ITuCWt6B2Xu/aBmfwi9z4SG4P57/dEqLKLYR6HBcsj/En6O6LxwyrATaEgq
-	 nr6LzqxDFX/MaRnMSF5RYBi8ZHBKkCMStXk/U2PfYLiJFG9toIWm+net5EvVL8cK9E
-	 fA9l9ncK60deg==
-From: "Rafael J. Wysocki" <rafael@kernel.org>
-To: Linux PM <linux-pm@vger.kernel.org>
-Cc: Linux Driver Core Development <driver-core@lists.linux.dev>,
- Ulf Hansson <ulf.hansson@oss.qualcomm.com>,
- Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject:
- [PATCH v1] PM: sleep: Avoid setting smart_suspend for driverless devices
-Date: Mon, 14 Dec 2026 15:22:42 +0100
-Message-ID: <13040759.O9o76ZdvQC@rafael.j.wysocki>
-Organization: Linux Kernel Development - Intel
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=URQFK9Bo
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 632C1143D;
+	Mon, 14 Dec 2026 06:30:36 -0800 (PST)
+Received: from [10.57.20.196] (unknown [10.57.20.196])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2A4BD3F628;
+	Mon, 14 Dec 2026 06:30:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797258639; bh=aX58nyW/bBhbbdu1JKVeTmd+8lcchl9hblLDeOE4UN4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=URQFK9Bo+JR9lNTEvh20vOMBIANVTx3SrQ+CQ7lYIN+PP+xPhO85Z6GzUPuqmfpG9
+	 cenv9WFWcu2smhACpB+d8UeiUYM7jA2e9CMeIFJr4TBJSTWZW2qjmTvbpcoQsAXVSH
+	 1H/Lxma5kRumLELX8tn62DyrBHFPxs1ulSibgkxs=
+Message-ID: <7d23f67b-603c-408d-a987-68b66daa4139@arm.com>
+Date: Mon, 14 Dec 2026 14:30:30 +0000
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -58,75 +53,72 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"
-
-From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-
-The dev->power.no_pm_callbacks check in device_prepare_smart_suspend()
-is supposed to catch devices without any PM callbacks, but it only
-catches devices without syste-wide PM callbacks.  As a result,
-smart_suspend can be set for a device that has runtime PM callbacks
-even though it does not have system-wide PM callbacks which then
-leads to problems during system resume [1].
-
-Extend that check to also look for runtime PM callbacks of the device.
-
-Fixes: bca84a7b93fd ("PM: sleep: Use DPM_FLAG_SMART_SUSPEND conditionally")
-Link: https://lore.kernel.org/linux-pm/20261102-b4-pm-sleep-hibernation-fixes-v1-1-51fac96d080d@oss.qualcomm.com/ [1]
-Link: https://github.com/raspberrypi/linux/pull/7853
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
----
- drivers/base/power/main.c    |    7 ++++---
- drivers/base/power/power.h   |    2 ++
- drivers/base/power/runtime.c |    6 ++++++
- 3 files changed, 12 insertions(+), 3 deletions(-)
-
---- a/drivers/base/power/main.c
-+++ b/drivers/base/power/main.c
-@@ -2179,14 +2179,15 @@ static bool device_prepare_smart_suspend
- 
- 	/*
- 	 * The "smart suspend" feature is enabled for devices whose drivers ask
--	 * for it and for devices without PM callbacks.
-+	 * for it and for devices without any PM callbacks (including runtime PM
-+	 * callbacks).
- 	 *
- 	 * However, if "smart suspend" is not enabled for the device's parent
- 	 * or any of its suppliers that take runtime PM into account, it cannot
- 	 * be enabled for the device either.
- 	 */
--	if (!dev->power.no_pm_callbacks &&
--	    !dev_pm_test_driver_flags(dev, DPM_FLAG_SMART_SUSPEND))
-+	if (!dev_pm_test_driver_flags(dev, DPM_FLAG_SMART_SUSPEND) &&
-+	    (!dev->power.no_pm_callbacks || pm_runtime_callbacks_exist(dev)))
- 		return false;
- 
- 	if (dev->parent && !dev_pm_smart_suspend(dev->parent) &&
---- a/drivers/base/power/power.h
-+++ b/drivers/base/power/power.h
-@@ -134,6 +134,8 @@ extern void wakeup_source_sysfs_remove(s
- 
- extern int pm_wakeup_source_sysfs_add(struct device *parent);
- 
-+extern bool pm_runtime_callbacks_exist(struct device *dev);
-+
- #else /* !CONFIG_PM_SLEEP */
- 
- static inline void device_pm_sleep_init(struct device *dev) {}
---- a/drivers/base/power/runtime.c
-+++ b/drivers/base/power/runtime.c
-@@ -2195,4 +2195,10 @@ bool pm_runtime_need_not_resume(struct d
- 		 dev->power.ignore_children);
- }
- 
-+bool pm_runtime_callbacks_exist(struct device *dev)
-+{
-+	return !dev->power.no_callbacks && (GET_CALLBACK(dev, runtime_resume) ||
-+		GET_CALLBACK(dev, runtime_suspend));
-+}
-+
- #endif /* CONFIG_PM_SLEEP */
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 17/20 v4] energy model: Add a get previous state function
+To: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: qyousef@layalina.io, christian.loehle@arm.com, peterz@infradead.org,
+ kprateek.nayak@amd.com, sched-ext@lists.linux.dev, changwoo@igalia.com,
+ bsegall@google.com, rostedt@goodmis.org, dietmar.eggemann@arm.com,
+ arighi@nvidia.com, void@manifault.com, linux-pm@vger.kernel.org,
+ vschneid@redhat.com, mgorman@suse.de, mingo@redhat.com,
+ pierre.gondois@arm.com, sshegde@linux.ibm.com, kayracizmeci@gmail.com,
+ tim.c.chen@linux.intel.com, elif.topuz@arm.com, qiliang.yuan@linux.dev,
+ tj@kernel.org, linux-kernel@vger.kernel.org, rafael@kernel.org,
+ juri.lelli@redhat.com
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
+ <20261211141119.1442608-18-vincent.guittot@linaro.org>
+ <e21b4201-5727-4f96-85e5-d7661ffbd78b@arm.com>
+ <CAKfTPtA9sASa8Cp2dBkcER9Vu+Ptt+jafuoSSLWKH0f9XW1NpQ@mail.gmail.com>
+Content-Language: en-US
+From: Lukasz Luba <lukasz.luba@arm.com>
+In-Reply-To: <CAKfTPtA9sASa8Cp2dBkcER9Vu+Ptt+jafuoSSLWKH0f9XW1NpQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
 
 
+On 12/14/26 14:11, Vincent Guittot wrote:
+> On Mon, 14 Dec 2026 at 13:48, Lukasz Luba <lukasz.luba@arm.com> wrote:
+>>
+>> Hi Vincent,
+>>
+>> On 12/11/26 14:11, Vincent Guittot wrote:
+>>> Instead of parsing the entire EM table everytime, add a function to get the
+>>> previous state.
+>>>
+>>> Will be used in the scheduler feec() function.
+>>>
+>>> Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
+>>> Acked-by: Rafael J. Wysocki (Intel) <rafael@kernel.org>
+
+[snip]
+
+>>> +static inline int
+>>> +em_pd_get_efficient_state(struct em_perf_state *table,
+>>> +                       struct em_perf_domain *pd, unsigned long max_util)
+>>> +{
+>>> +     return 0;
+>>> +}
+>>
+>> That is odd, since 0 would the valid state for existing EM.
+>> Why we cannot return the -EINVAL ?
+> 
+> Yes probably
+> 
+>> Do you need this in fair.c even if there is no CONFIG_ENERGY_MODEL?
+> 
+> find_energy_efficient_cpu() ->
+> find_pd_cost()->em_pd_get_efficient_state();
+> em_pd_get_previous_state()
+> and find_energy_efficient_cpu() -> find_pd_cost() are always compiled
+> but behind the static key sched_energy_present
+> 
+
+Thanks for the confirmation.
+Yes, I have seen that code, but wasn't sure if that would
+be always compiled. Let me review that code.
+
+BTW, in general I'm supporting your idea from the patch set,
+to look a bit more deeply for a better CPU candidate in EAS,
+not only the one with highest spare capacity in the PD.
+I will try to do experiments with the power meters.
