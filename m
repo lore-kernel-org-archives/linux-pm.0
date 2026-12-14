@@ -1,133 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247643;
-	b=vSKx8h58Pc07jcuHbJFGjPFpk1tUxcCSnjtHNR8f/KbOOPObVYnCFugrqvis8DEy/uIB
-	 UN4wNCCm4WgL6qLl32fsIL0WvlznNVnlaUwwbvkKTI3/MKp6SkXeiaB6wUnI+4lAZaH1P
-	 nW9gc+nZEkvcpPUuP7Nmlm66W1eKX8PMGqem9rDrZxh0FYbLGfVZNYfRSuPYJE3UfrNeN
-	 yX7ReQGwLTXOqj9jI+MgUYqXYMBhZGTyvalPLQIco4Q1yhoak/Jizfyx14FkKtbdh4Rd1
-	 ZsvcBdYowrNX1DkAk3yfjjXegB7TlEIKWIvPwb45pm/hXAqGl46EZY9YdyPRgYJMDBw==
+	t=1797250913;
+	b=lJj7feMWZr4GYpdwacHAA31Fd7KvKsGU8FJabAHg/90HLAz3WekGKtnvZqoORIG81I75
+	 FDxehdOxb7k1/Gns+djhs5BpSE44BXWkU7c2nnhCeaCT4GKfXLcYpZ4Jx3JHMWN3ErKu5
+	 Z093w7fW1dAFNJiL34LS3DI/x6pu06EmezDmlFkKCYYpu+DgLOPvdMhJXF3akgHhqKkxk
+	 JfgRSEgAQLqZLzqvq/ROlGKL7AnE99q6IAcqSHbBQv1+7CSCWR5f5bdbofhEyCZwpEAI5
+	 QIyRrmCYE5qpmQ28qUZNWOlCV5tX7s5wpeI+nijGhegBzECuNUzUtTEn/KPJoRIGJDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247643;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=o1HV8WwshfPmfEMUdqMW731bxxKDFaBSDBAbWkB0hBA=;
-	b=WFHGoGyZofnzpJyKpoljREDwRDHOW441XR9XcS5+t4V8FtaMVQmP0WL74KkmzSRPmmUP
-	 /nnDQ19kXs3usNskFn6hxlg4wI4935ew/Xoox7Hjk1lvF+omM6qu3boHQFH6oxpk47dwA
-	 UR0IVkL9piBy6EkZBpdOOJAAXmMalODTKX6Tpm4KwxLPPGFvGXYI4YBJxtWZ64mXTGooE
-	 L/ZSmSqh//ZbADt5m52CyP27fmjpTDWayDqmkPwlPv494O2iuOKrO2/3VIFGI098G7NAn
-	 b2XC8wqYbTWv52GjAELIYfEei2IR3rP2jorbYtuG13PnnoWNEyWVwT7wDXilS2tSQAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797250913;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=NPHQNyI7eE3eLTQJBhX0rpS7aM8wvQBEBOdVXuDjRZw=;
+	b=TjtM55FWLX9byqM6f/85MS5eaBPafB9BB2E4HFNX6vhQD0UZyAbT4S84998XJff2YKBk
+	 FszUDehM0PMeJedwMzhRgmeSWdRzrfQDmcthLSREeLimX9u8PZWdvafYICBiIEbKUcuHY
+	 riiNwf9AzQ0DulGeSkPtRrTMiS3WjYm7NGZ+KpMfYCWYszZdg+boywqj6Zg+JS3pVJeFg
+	 eiAyzAeHiv7l2tX/Q/IyTWM3ENqvp5HlAAink8hiACwAZSGdnFxtp3uAVPU0Ib7QIWcRA
+	 P6JUuP5qFZuWRaZ1Er0UsD2vXbcAvW7M0RbVnW2ZKzUJ1A8HKsT9BTqhekvkKtF+M7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Nd4gGUJk;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=f4eHmOQs;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DPyXIr/f";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56443606A68A
-	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 11:27:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56443606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD2F8606A327;
+	Mon, 14 Dec 2026 12:21:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Nd4gGUJk;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=f4eHmOQs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797247643;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=o1HV8WwshfPmfEMUdqMW731bxxKDFaBSDBAbWkB0hBA=;
-	b=Nd4gGUJkcg7w/pY7KvCCEWkLHKQlDGYVOHylPGUeFUFa97mhpS0HsjpybM3kRnk2HsjUqT
-	XTI5p+O9YdvsOgJ0qRNPPUj2Vtlcm9ptWTEUzzUu8TIHzJSV+QPR6bUE/Gf2+w6JkCKmFk
-	57w/sdnVSfsWdPmnjYAMXCSRqbHVjsY=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-148-SP-7TICFPWGVtMwzcZ3Hfw-1; Mon, 14 Dec 2026 11:27:18 +0000
-X-MC-Unique: SP-7TICFPWGVtMwzcZ3Hfw-1
-X-Mimecast-MFC-AGG-ID: SP-7TICFPWGVtMwzcZ3Hfw_1797247637
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-48e011829easo1922318f8f.3
-        for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 03:27:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797247637; x=1797852437; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=o1HV8WwshfPmfEMUdqMW731bxxKDFaBSDBAbWkB0hBA=;
-        b=f4eHmOQshWLxVp4bH24OeZMTYykoXMYFKIezpUcwf0i6nYqZ79l2zk7Qn3co8uDmZ0
-         fBm/qCfXvX6lBaYTVB4qND/d9QPg+6VFthA3Zztiu0FFR9+m9j0ZJU+HZFOpjwOsXEG2
-         oNUT8z7M1LpdylNVUHTgnltVhCGrih0PIdcRIaBYufQCCMipQ5KcG0u4gp+1q+E/vo/w
-         KBvO2czuuSVXwafr7RKLyhY8dAvaOO1hWZagFiqKAjRcugfB3dNcMTo0goduUtX1bNns
-         ur6UQd4v/mbdGJdwNwxfgiDDrnoJeqxTie5yH1P8WZkOZ8LIAb75PXJil+1x5troD//K
-         s8Aw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797247637; x=1797852437;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=o1HV8WwshfPmfEMUdqMW731bxxKDFaBSDBAbWkB0hBA=;
-        b=0NkUHrBkSiUhs8Yg9YvfnwgIgpYFBV8xhLqtpd8LoEZd958gdM2aloIuHb9KmvAH8r
-         cnefaNa4EDMWFI3lNnLX+PuZ0rYPH0U04fR1x3e7iUzfU36+qFO6o/8PAqeQ6/joejDf
-         kqw1eoqwwWY2ixaH44+lq5Fpbn/2pTMPw53BH56g++Yllsj4TmoGP7JlAhMV6rrpHj+g
-         r6tCzpqJzvKEfgX+Iixbh8WaVt9LB0cD//ff4ptuItM7CQwa3CcZ9opDlPzIAzpAwMYh
-         gsn0TK6nlyg5YI42zleHJeH9iqAWrerCmH3qEUoHkEgW3ZpZJ+rDvwSyss+JUQbEqaGY
-         GFcg==
-X-Forwarded-Encrypted: i=1; AL+hErFB7OjQT7ccYTiLm0jIddqvwB2yNU0W4vCRbsT6nYvA/rCKar5Px1EYGKeou2GgQKyiqYO974MCnw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHDCHIm67a7BIS+aaCMqFU9HF9qfCOgW1WW8wIR8JfuqtLw2/s2
-	7/mHH/IPgTchzkQX5wu3Y7JpwM+wkjMEr/N/5luLbPWYSH0Lsa2s2Ox+9VJbohEAbG+8MRrjZLc
-	m4eKnKzTNcTXpLRp36HMrrgq9F8kANoPxG3W+ACBWt7AlFXHD6hXG4zWFR6Ol
-X-Gm-Gg: AZFdTZc/L2aZ4jARX4wpfsC9AMxKUiUoKdNlKbya3OSVqbYwBwFTAJXQzia4+/H462F
-	sH+BXwQMW/J0+mbRYwDUy8No3bgD9ZE41a+Q+XO0pshXjv3F45brBig3XndrDxpABi1qZYSMiCa
-	dFCSUuRziIiBES0gjfsnjz+WBJljy89OK48poy2vwQpLwEee/V/2+m/uT+JUqclOLyqd6X7coS1
-	Qhc5ZXIKr1KzvBUuRhCXAzj8WJbLfhcGVWf9M+mfcyqVJ0jZ0DQW8HqzxVX6sMp2biwpK9DVVxa
-	+pSCH3FrGgw5Q1rlT2xtzz5dUr3HfER2nQr5qOI/FKczDfs/2iqthJtsuv/Ur3A6v4tg/d3pmc4
-	NZ/UhyitbA9dkQilTdGQSy0WhT862IAORQeCLfogPBQ==
-X-Received: by 2002:a5d:5d0c:0:b0:4a8:b60c:e129 with SMTP id ffacd0b85a97d-4e55a8ce71amr9767439f8f.11.1797247637156;
-        Mon, 14 Dec 2026 03:27:17 -0800 (PST)
-X-Received: by 2002:a5d:5d0c:0:b0:4a8:b60c:e129 with SMTP id ffacd0b85a97d-4e55a8ce71amr9767352f8f.11.1797247636553;
-        Mon, 14 Dec 2026 03:27:16 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9c235sm9558346f8f.33.2026.12.14.03.27.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 03:27:15 -0800 (PST)
-Date: Mon, 14 Dec 2026 06:27:11 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, linux-mm@kvack.org,
-	Andrea Arcangeli <aarcange@redhat.com>,
-	Dan Williams <dan.j.williams@intel.com>,
-	Dave Hansen <dave.hansen@intel.com>,
-	Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>,
-	Luiz Capitulino <lcapitulino@redhat.com>,
-	Matthew Wilcox <willy@infradead.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Nitesh Narayan Lal <nitesh@redhat.com>,
-	Oscar Salvador <osalvador@suse.de>,
-	Pankaj Gupta <pagupta@redhat.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@suse.cz>,
-	Wei Wang <wei.w.wang@intel.com>,
-	Yang Zhang <yang.zhang.wz@gmail.com>, wei qi <weiqi4@huawei.com>,
-	Len Brown <lenb@kernel.org>, Pavel Machek <pavel@kernel.org>,
-	Mel Gorman <mgorman@techsingularity.net>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	linux-pm@vger.kernel.org
-Subject: Re: [PATCH] hibernation: clear PG_reported before saving image
-Message-ID: <20261214062615-mutt-send-email-mst@kernel.org>
-References: <ffe1dcb7e4c7975e072295af646c69d08f89090d.1796058103.git.mst@redhat.com>
- <CAJZ5v0jRD-KAFeH_RSneS9+hbm8K5h9koN7v8wbUG7-34f4f2Q@mail.gmail.com>
- <20261130155348-mutt-send-email-mst@kernel.org>
- <7b6ada93-5fc6-41d7-a6d5-afde4b0b550f@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPyXIr/f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B2861F00936;
+	Mon, 14 Dec 2026 12:21:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797250913;
+	bh=NPHQNyI7eE3eLTQJBhX0rpS7aM8wvQBEBOdVXuDjRZw=;
+	h=From:To:Cc:Subject:Date;
+	b=DPyXIr/fbXQQ/44OGO0qr+XBpyEybr+2VbvnNA93sj0K5EXrkRzY/GROR/P6f4qWh
+	 TXioGbwZhKIEqhlOyUcR/sA9NKmDAlh717/FH+ZhZoYLTK4zInl238TyS08HXvj35k
+	 073T94uA6XUN7t32xD2H3S6pUJonfZGN51NO/Pc6NmUHqXE/hJxZ5jUVi16eb2scNg
+	 U7L9HBQL3tqmL9CPz71OWC4fokXLG9UdAWEVhAdMRs3p6JWSEvCdgu2QZ4nW1adeSi
+	 NxVzXLqPw4ImYofDPKKgopaMxi3Wh+44ZhVQ09u/grBnzBAnuGzmcVXqpKMBxtdYCm
+	 lnkYbVMw3WkWw==
+From: Georgi Djakov <djakov@kernel.org>
+To: gregkh@linuxfoundation.org
+Cc: linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	djakov@kernel.org
+Subject: [GIT PULL] interconnect changes for 7.5
+Date: Mon, 14 Dec 2026 14:20:58 +0200
+Message-Id: <20261214122058.191380-1-djakov@kernel.org>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -137,37 +57,103 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <7b6ada93-5fc6-41d7-a6d5-afde4b0b550f@kernel.org>
 
-On Tue, Dec 01, 2026 at 10:37:10AM +0100, David Hildenbrand (Arm) wrote:
-> On 11/30/26 21:54, Michael S. Tsirkin wrote:
-> > On Mon, Nov 30, 2026 at 07:48:25PM +0100, Rafael J. Wysocki (Intel) wrote:
-> >> On Mon, Nov 30, 2026 at 6:03 PM Michael S. Tsirkin <mst@redhat.com> wrote:
-> >>>
-> >>> Free buddy pages are excluded from the hibernation image, but the struct
-> >>> page entries containing their PG_reported flags are saved.  If
-> >>> PG_reported is set, then after resume, page reporting will never report
-> >>> these pages. But this is wrong: the restore kernel may have written to
-> >>> these free pages while loading the image.
-> >>
-> >> Why would that matter?
-> >>
-> >> The image kernel will still regard those pages as free, won't it?
-> > 
-> > Well there's presumably a point to reporting right?  Specifically, I'm
-> > using it to free up host memory.  Currently, the host will not free this
-> > memory, and it could.
-> 
-> Hibernation in VMs is uncommon. Was this found by AI/code inspection or did
-> someone run into an actual problem with this?
+Hello Greg,
 
-Inspection, from some code review. I think it's from sashiko, actually,
-though I don't remember.
+This is the pull request with interconnect changes for the v7.5-rc1
+merge window. As always, the short summary is in the signed tag.
 
-> -- 
-> Cheers,
-> 
-> David
+All patches have been in linux-next for a while. There are no reported
+issues. Please pull into char-misc-next when possible.
+
+Thanks,
+Georgi
+
+
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/djakov/icc.git tags/icc-7.5-rc1
+
+for you to fetch changes up to 4a1eb268ff80d23373f122e416a3cac318933ed6:
+
+  Merge branch 'icc-misc' into icc-next (2026-12-09 09:05:09 +0200)
+
+----------------------------------------------------------------
+interconnect changes for 7.5
+
+This pull request contains the interconnect changes for the 7.5-rc1 merge
+window. It adds two new drivers and a few small fixes and cleanups.
+
+Driver changes:
+- New driver for the Qualcomm SM7250 (Snapdragon 765/765G/768G) SoC
+- New driver for the Qualcomm Halliday (SXR2250P) SoC, including the
+  EPSS L3 compatible
+- qcom: Make the Kconfig defaults consistent for MSM89xx platforms
+- qcom: Propagate BCM vote commit errors
+- qcom: Select REGMAP_MMIO for RPM and RPMh
+- qcom: icc-rpm: Skip duplicate SMD RPM node votes
+- mediatek: Assign .num_nodes before accessing .nodes
+- imx: Hold a device reference for main NoC QoS
+
+Signed-off-by: Georgi Djakov <djakov@kernel.org>
+
+----------------------------------------------------------------
+Aamir Ahmed (1):
+      interconnect: mediatek: Assign .num_nodes before accessing .nodes
+
+Georgi Djakov (4):
+      Merge branch 'icc-halliday' into icc-next
+      Merge branch 'icc-sm7250' into icc-next
+      Merge branch 'qcom-kconfig-unify' into icc-next
+      Merge branch 'icc-misc' into icc-next
+
+Ishu Brar (2):
+      dt-bindings: interconnect: qcom: Add SM7250 RPMh NoC
+      interconnect: qcom: Add SM7250 interconnect provider driver
+
+Konrad Dybcio (1):
+      interconnect: qcom: icc-rpm: skip duplicate SMD RPM node votes
+
+Krzysztof Kozlowski (2):
+      interconnect: qcom: Consistently enable MSM8916, MSM8939 and SDX65
+      interconnect: qcom: Consistently handle MSM8953, MSM8976 and others
+
+Lee Youngjoon (1):
+      interconnect: qcom: Propagate BCM vote commit errors
+
+Pengpeng Hou (1):
+      interconnect: qcom: select REGMAP_MMIO for RPM and RPMh
+
+Stanislav Aleksandrov (3):
+      dt-bindings: interconnect: OSM L3: Add Halliday EPSS L3 compatible
+      dt-bindings: interconnect: document the RPMh Network-On-Chip interconnect in Halliday SoC
+      interconnect: qcom: Add Halliday interconnect provider driver
+
+Yige Jiang (1):
+      interconnect: imx: Hold a device reference for main NoC QoS
+
+ .../devicetree/bindings/interconnect/qcom,halliday-rpmh.yaml   |  131 +
+ .../devicetree/bindings/interconnect/qcom,osm-l3.yaml          |    1 +
+ .../devicetree/bindings/interconnect/qcom,sm7250-rpmh.yaml     |  176 +
+ drivers/interconnect/imx/imx.c                                 |    2 +-
+ drivers/interconnect/mediatek/icc-emi.c                        |    3 +-
+ drivers/interconnect/qcom/Kconfig                              |   44 +-
+ drivers/interconnect/qcom/Makefile                             |    4 +
+ drivers/interconnect/qcom/halliday.c                           | 1781 ++++++++
+ drivers/interconnect/qcom/icc-rpm.c                            |    2 +-
+ drivers/interconnect/qcom/icc-rpmh.c                           |    4 +-
+ drivers/interconnect/qcom/sm7250.c                             | 1489 ++++++
+ include/dt-bindings/interconnect/qcom,halliday-rpmh.h          |  158 +
+ include/dt-bindings/interconnect/qcom,sm7250-rpmh.h            |  148 +
+ 13 files changed, 3929 insertions(+), 14 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/interconnect/qcom,halliday-rpmh.yaml
+ create mode 100644 Documentation/devicetree/bindings/interconnect/qcom,sm7250-rpmh.yaml
+ create mode 100644 drivers/interconnect/qcom/halliday.c
+ create mode 100644 drivers/interconnect/qcom/sm7250.c
+ create mode 100644 include/dt-bindings/interconnect/qcom,halliday-rpmh.h
+ create mode 100644 include/dt-bindings/interconnect/qcom,sm7250-rpmh.h
