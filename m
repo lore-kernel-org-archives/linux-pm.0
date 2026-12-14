@@ -1,112 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244911;
-	b=o08kkAvEVTJeiwLJsatoDXTNogqJ6sjzQPJ3fI1owYI9DkCstVAYnZmjl+lj/nIFtK5P
-	 ntRWqtvitZUpWMvzyfUE02MuMfIBv4J+cJF2en1fFQB/pqbcAxxXeoHbL6mm2FvZ19MHC
-	 3qaNSnUKqoDpZQYxEOYqdQ3vCpxMZM2WBZhIn52ZLxQteW29JP0YRG0C16/OYtDu7hobO
-	 ZqIsLCK/e9ZXIvE5uoHwQ46CjMHh8fmptZM1umBqgp8HE+Sbzqhi3nHKdhauyaVkVKbgT
-	 ArViTmWwfQsdtFFzG5zUud9orlnZmEBxPod46L8eNPTQlbhU0mBlWRUJ+vfxsqR4ktg==
+	t=1797245274;
+	b=a5wQ2Nn7R1d/RyWbgq0Vcr67Bc5od9QJdT0095Q7F+k2LLIodPT8+5L8kQcI45YPaw0H
+	 +TNasN+o/qNZIrWHCvsTIjbiPAciYlMKTRmKOMTLRg74yjFyxKxJSEtM176R+r9aJuSW7
+	 POD8DEPsLel/6pZfCpUjFG3hyFNYGqn4tUCGvYzrZ/rqPheNBUbt/Aytyy7LCIUdWXQWs
+	 LremhwN64qb8iP+D+/5/1ozgvsmnHnWnmsLo75gB4cdlhS8GV+ImaPDudU1TAuN0QaAut
+	 5+vBMQN8hM/Hctt6Nbp4GhcD9ICGbpgC4Gh2StPP+AnI53XPEqJBFIrYynLNPPeQzuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244911;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=RQakMLyq1JcndsgfnT98vWEPYdxaD1tx8fYTzRi6pvU=;
-	b=KtIxfmYnogSYi5c5vIXysPEdMzADhB+sHNqOGF4sTWFKF+UDWeziRSDMPcuOSqvdnuK/
-	 wtqCVZ8+M3uMYi9JM/9sdjbSz+4fSqSFDW5pbk9WT9Mz8+DqwZF6PENqXo9WlWKUOztRI
-	 OpYqqvjhX+bSsb+ExWCrsbkxOz7Q5Xhwf0OaCvzwSGUA+eUTP1HPF6Dz6TGojXcBTsrea
-	 8Eywo/clVvJhrU0tHXQ+recbdza1TMYLq8lAvbpzqrBaQjVxrbuXsAv24jaraJDRI1bnW
-	 PnHRqpcukIrtNbFWb5JPD+hDYSm5qdcMohfdJA5VUWoKyoCEPdtPZDixAGYj2f2DOqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245274;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=29Ziq0TfQ28iPaWJizRU3ZxUl9oJUZ3uwhMmg/yev4U=;
+	b=ytqO17Egi4FsLm0Dhk4DoOHFS9b2QNBTiEICQ+tjijjGz6PBj3Ry/MU5my79giWEFQd6
+	 ZdSOlRIQuDpEmdSnmJ8yCwH/DRwvtkn5cOwaNhZh1n52sb1ZNnIhXqe1oBd4dhuX2pXIX
+	 WA80eRzssYIYdb0jpVX5IhAP3WugXmlqsniSGYyY0Xxnl41Y40DjfiYkmGIU5FKDpuZob
+	 iPJ4+OAaFpMfxgVMQEMGG5xIZ2HwOimkjfzr/+o37Kg5w+5lV89X5z56PohvebKqNtdkB
+	 K6iy+jfbEPIQ7SPjmziDcJZ2TgYYe8rvAsDBs7XeAvZloAwp5ZRnarVll5ucnceHV2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Z1Hxnk/O";
-	arc=none smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZZdTydKr;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C604606A33C
-	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 10:41:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C604606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80BC6606A32F;
+	Mon, 14 Dec 2026 10:47:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80BC6606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z1Hxnk/O
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b8b20b2538so3332791a12.3
-        for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 02:41:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZZdTydKr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797244910; x=1797849710; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RQakMLyq1JcndsgfnT98vWEPYdxaD1tx8fYTzRi6pvU=;
-        b=Z1Hxnk/O5bpF7K+rpRtZyxjXBQxI9pRcIkObgp6ZrWZB6y8JqtKiTtgX2jK/2FUq/U
-         sUPzlEMfNDyHiconRuzztUcdOzq+B3qHh9ncqJ5Io5QD5gMbqimjEtSuwOTPI2ENYic6
-         NE6o/nx+0hIdXi6J+1qMcYuXgD14DBdg7+TK1IxIWtQJ5k6FpK9gEpteGAnFqWNoIGe+
-         5r8WGDlMPa+Rpk2tYWdrlX6BeWzRsfn8bIaKA5v8toVbt90ZEVdbmo0tuq4f/LclgP2D
-         unzJ9e/LaOx2ujsY8wwKnkwC+3I/mwlGRk+ULP9MR1PwibwvUbH90jmneqgik34TChCW
-         BC7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797244910; x=1797849710;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RQakMLyq1JcndsgfnT98vWEPYdxaD1tx8fYTzRi6pvU=;
-        b=R7QkYqbOGecqUbBqnDOe0BUKAVLjPGC6dwdlKmTQSxBt4oyh6KIWAea1i84ehQbK3R
-         6ZmsMuNnJ6dJfaApYHqOhCRmJwUPx2XuM3nw0Owr8UIbmHOmNYwS6xEbkEP8w1xpwHsh
-         8eieils6rl8qMsNl7P/MCFoaMNHJLmsybvJ1/6h7FZcA8zDgP77pVosOEvncpL6o+7Y0
-         fywabM+laxbUeuCW6hsOawKj6/GP5245PtMiNXXk8K9a8HxXESn4cApLi7JwLSnqk8Lr
-         QEc0HZYXgDzrmRcOHr1Sl6IBfZC9s0TPEWv6u9aNzL/rxDmBi5aXvhZWRTCMkRB9DTi3
-         qrJg==
-X-Forwarded-Encrypted: i=1; AL+hErGtgZ+uZavj7T1cuSnIjhKkdURRolfmGoSAcBpn7igwk32e2H5YCMDyqABKbV9M4vupjQbLiBavEA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEdWufpgcimpmUpkzvmhjXXJ2TP+gQa7EQWmloORKfs97SOOF0f
-	i2AN8PBYJCmfS6I0sNFECRjrhV/HH7foqoZIAno24pCRoy2OC6XmhWNz
-X-Gm-Gg: AZFdTZdo87HIlMZpXBpEcIA8wAx2pg/NF7SRjHxt9LiBKaOG+vzgR69c2Kzdihand/l
-	DJ4+MfmM7nYVIYXUsne5NrgmdKl0t5TE7xbDoNS6/EqZbEzmY2PndN02j832qYaK/XTOS4spdUF
-	ML/wxkBTE/gmzXVsvE07mkMJ72EVqlRQNpf9BsXUxkFzQPWz2tipJ0qgv7kddaj3GECYM/gldk8
-	aseqnvTV4fqOnkeWhf3mT0wokUpdmWLqxknRVS9o7PzaLZGUyEawxJV2P1/19ZoK4WnOgFU1wAI
-	H6CcqPG/WZON/+v9kDeCKjTnRekKBpyg+/n9QGfEgkLGx/e1DbpbVhH0jLa+O0wlX2a7LgPvKm4
-	2MPPXK9KyMJV8ab3+7hWMfMFHLdS83vF8YNXgaup1VieXMzdhCGvteJJp/+y6HP1IIQHZ0jVnp9
-	bsbz8mqb8YUlMwMop/50556yfqV1dTsLE04EcGtJk/cFbl0JQ2/Wdm6QMYXaUMENgJtvDLLaIGf
-	0dSCPVRX0kcqvFw43vBg3AOqWY6puKOn2B276H5Ooi3QL0B+T751ViTfyv1jW6n0kv2HZR7r3i2
-	h9u5JVYhXD4cNEunDLqc+UjzhUnAjxxc5Uqhlj41H1geiWQ8fw==
-X-Received: by 2002:a05:6402:d0b:b0:6b7:9ced:824 with SMTP id 4fb4d7f45d1cf-6c3c5ed295fmr2814000a12.26.1797244909291;
-        Mon, 14 Dec 2026 02:41:49 -0800 (PST)
-Received: from localhost ([2a02:8071:50c4:c600:bfe9:2afd:b7e0:2df])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c71ce25a8fsm87805a12.37.2026.12.14.02.41.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 02:41:48 -0800 (PST)
-From: Wadim Mueller <wafgo01@gmail.com>
-To: Alessio Ferri <alessio.ferri@mythread.it>
-Cc: Jie Feng <hjf3108@gmail.com>,
-	anand.gore@broadcom.com,
-	arend.vanspriel@broadcom.com,
-	bcm-kernel-feedback-list@broadcom.com,
-	brcm80211-dev-list.pdl@broadcom.com,
-	brcm80211@lists.linux.dev,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	florian.fainelli@broadcom.com,
-	johannes@sipsolutions.net,
-	krzk+dt@kernel.org,
-	kursad.oney@broadcom.com,
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797245273; x=1828781273;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=29Ziq0TfQ28iPaWJizRU3ZxUl9oJUZ3uwhMmg/yev4U=;
+  b=ZZdTydKrHMO+OfkwPvbibZJylxcZGDpTFQfqLEl96lTjKY0IpBxXjjW9
+   FdpKBTwzvZyCqd38H1aGbYdx6Y+UBv8WvV4kDCG1NaV+DaxTkfo07hWAQ
+   BYYjyZg5W5aBjnn7jt7orTvmoxFba91q3jYop9/OdgbF/SNEflHRCXS1H
+   Htg8wTrinq6ncdaoriu9C8yXqSNF1izkuaDbZGBBFDoV6XPlHYXUChoVc
+   7pUd5K+wRTBMKeQaJ58szpvrzrq0dD8j4HEBrUCpPnRpVa8lJwV2K93H8
+   +0eNZTD2A/PR2rk8tXAYCKdiKQShFjNWABnltLIh7w9Ilj+S9FrhXWs/C
+   w==;
+X-CSE-ConnectionGUID: y5TW7kjvQyq+QhNI0q+lzA==
+X-CSE-MsgGUID: iqAZozCrQ82E3LB3Ze/AwA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6272956"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6272956"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 02:47:52 -0800
+X-CSE-ConnectionGUID: WYhQkYvcR1Ch4SV6cephkA==
+X-CSE-MsgGUID: 2eE02kCBQAOIYngzSgh1mQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="16519812"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 02:47:47 -0800
+Date: Mon, 14 Dec 2026 12:47:44 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: venkat.yadlapati@yahoo.com
+Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Chunfeng Yun <chunfeng.yun@mediatek.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Badhri Jagan Sridharan <badhri@google.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>, linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-wireless@vger.kernel.org,
-	robh@kernel.org,
-	ulfh@kernel.org,
-	william.zhang@broadcom.com,
-	zajec5@gmail.com
-Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622 802.11ax MAC
-Date: Mon, 14 Dec 2026 11:41:48 +0100
-Message-ID: <20261214104148.2958113-1-wafgo01@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214091328.22ab859c@DELL-MOBILE03.ad.smart.it>
-References: <20261213113411.2139181-1-wafgo01@gmail.com> <20261213165920.492db17b@fedora> <20261214072724.2754410-1-wafgo01@gmail.com> <20261214091328.22ab859c@DELL-MOBILE03.ad.smart.it>
+	linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org,
+	mfd@lists.linux.dev, linux-iio@vger.kernel.org,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH v2 00/12] Add the MediaTek MT6375 subPMIC
+Message-ID: <ax_JUGQk1zLVn8lR@ashevche-desk.local>
+References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -116,62 +96,78 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi Alessio,
+On Sun, Dec 13, 2026 at 10:20:51PM +0530, Venkat Yadlapati via B4 Relay wrote:
+> The MT6375 is the charger and USB Type-C companion PMIC of MediaTek
+> MT6983 boards such as the OnePlus Pad: buck charger, fuel gauge, ADC and
+> TCPC with BC1.2 detection. Add bindings and drivers for them, the BC1.2
+> detection submode of the MediaTek XS-PHY that the TCPC uses, and let
+> TCPM run BC1.2 detection through the port controller.
+> 
+> On the OnePlus Pad the TCPC sits on an I2C bus whose controller has a
+> vbus-supply child property for the connector. It needs Roman's patch
+> "i2c: mediatek: fix probe when vbus supply exists in subnode":
+> https://lore.kernel.org/r/20261121-6768-i2c-v1-1-98d51691fd8d@protonmail.com
+> 
+> Tested on the OnePlus Pad: charging from a PC (SDP, 500 mA) and from a
+> wall charger (DCP, 1.5 A), the battery level and status, OTG host and
+> gadget mode.
+> 
+> I used an LLM-based coding assistant to help write and split these
+> patches. I reviewed every change and tested them on the OnePlus Pad.
 
-(Cc Jie, see the b67 question at the end.)
+> ---
+> Changes in v2:
+> - mfd: drop the OF dependency, only the of_device_id table is needed;
+>   mod_devicetable.h instead of of.h, and include what is used (Andy).
 
-On Mon, 14 Dec 2026 09:13:28 +0100, Alessio Ferri wrote:
-> From insmod wl to wl up with bss out, some rounds of perical, and wl
-> down.
+No, this is wrong. You are not supposed to include mod_devicetable.h.
+The respective bus header should bring it to you.
 
-Ok.
+> - mfd: terminator, wrapping and error message fixes in the read and
+>   write paths, irq_base 0, interrupts acked before they are unmasked
+>   (Andy, Sashiko).
+> - mfd: no regmap cache, with a comment why: most registers the function
+>   drivers use are volatile (Type-C alert and status, ADC results, gauge
+>   counters, interrupt status), and the few control registers are rarely
+>   written, so a cache would mostly be a long volatile list over the six
+>   banks (Andy). I can switch to a maple cache with a volatile table if
+>   that is preferred.
 
-> https://github.com/aleferri/b43-next-trace-tools/tree/main/device/wl-mmio-trap
->
-> Probably need some adapting for kernel 4.1, because I did it for kernel
-> 4.4, but I can help you.
+This is up to you and others, I'm fine with the comment.
 
-Thanks, I will try the ARM build. What I see in the vendor 4.1 config
-for this SoC: no LPAE, KALLSYMS=y but no KALLSYMS_ALL, no MODVERSIONS,
-no module signing, and STRICT_DEVMEM=y. So I can not read do_DataAbort
-through /dev/mem, but the module can read it from the kernel itself
-and find fsr_info and init_mm there. The CPU is a Cortex-A7, so the
-A32 emulator should fit. The d11 cores are not behind PCI, both slices
-sit on an embedded backplane, so I will use win_phys= with the two
-slice windows. I will report back when the self-test passes.
+> - adc: includes fixed (array_size.h, device.h, dev_printk.h, errno.h,
+>   mod_devicetable.h, types.h; fwnode.h instead of the unused
 
-> Not enough, I need to recreate a virtual chip that wl can drive.
+See about mod_devicetable.h above.
 
-Understood. Your QEMU boards are all PCI(e) today. Here wl drives the
-cores directly on the SoC (BCM6755, kernel 4.1, wl with core rev 130
-ucode). Would you model the SoC like your bcm4708 machine, or put the
-cores behind a fake PCI device? And does the PSM interpreter already
-handle the rev 130 ucode?
+>   property.h), MILLI, Kconfig text (Andy).
+> - adc: the VBAT monitor is read through its own enable bit and report
+>   register instead of a one-shot conversion, and timeouts are returned
+>   for all other channels. The ignored timeout came from the downstream
+>   driver, where it returned stale results after a real timeout (Andy).
+> - charger: OTG boost and online state under a lock, limits from the
+>   monitored battery at registration, AICR updates from TCPM (Sashiko).
+> - gauge: battery data set before registration, optional shunt resistor
+>   with a 1.0 default, thermistor properties renamed
+>   mediatek,thermistor-*-ohms, status refreshed when the charger input
+>   changes (Sashiko, testing).
+> - tcpci: VBUS from the connector vbus-supply; the workaround for the I2C
+>   controller taking that regulator is dropped in favour of Roman's I2C
+>   fix (see the dependency above) (Roman).
+> - tcpci: ALERT_MASK cleared until the interrupt is requested and on
+>   remove (Sashiko).
+> - tcpm: BC1.2 result applied once PD is done or found absent.
+> - New 9/12: "phy: mediatek: xsphy: Add a BC1.2 detection submode",
+>   moved here from the MT6983 USB series (Sashiko).
 
-> Which kind of secrets your nvram contains? I plant all values on the
-> fake router board for wl to read them.
+-- 
+With Best Regards,
+Andy Shevchenko
 
-MAC addresses, the WPS PIN, the admin password and the old SSIDs with
-passphrases. I will replace these with dummy values and send you the
-rest as it is, off-list.
 
-> Fixed LP, N rev16, HT, added LCN, LCN40, AC rev1. Jie Feng added
-> initial AX support, using some of the tools I described.
-
-I saw b67-next in your b43-next repo, added by Jie on Dec 13. It is for
-the same chip (BCM63178/BCM6755, d11 rev 130, radio 20704) and has
-much more than mine (OFDMA, VASIP, radar). Jie, is this the "something
-similar" you wrote about? On which board did you test it, and how does
-it work today?
-
-Upstream will not take two drivers for the same core, and I do not
-want to compete with you. I would prefer to work on one driver
-together. I can test b67 on my RT-AX56U and compare with brcmax, if
-you tell me where the b67-bcma tree is. Then we can see what to keep
-from each.
-
-Thanks,
-Wadim
