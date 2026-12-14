@@ -1,69 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797208339;
-	b=1jsfXtgqkoRVluGtB7fyUDlwCWB4iCEPAJ1w0n6xPKiBUjfetRDKCiKl78WWYcqiWBWf
-	 KUVdpUX68GB4HmH8ARbRBBB5SfyWgkIfXlL9Yqu3FYik/MusQiTDRPfMLObnPcyze3l3k
-	 llTwkju/DF1QfzlowoZFb6NYVsW8kkrnxrwueshHJMmo+qmuwDhXsH1sgW1vFz2zsQ7t7
-	 2Y4Xr4U/RSGAEJAEtlUSxpDiQtMjZEPDMeQF0pOAtDgv2NzHYs5Gdfes0QGTfxX8KJRib
-	 pth8b3OckJmPNFvFZsIdEWE6Jp4dcHczOAV2+uEYK0KHFe8Agbg27ciy8L0nFpbLiFw==
+	t=1797215875;
+	b=0UocVUmj0wlAxDu8vMypXwe+4uzQs0Cvlu+E0CWoM1b37MwaVOkpalvKfvIavEdJ1Lbq
+	 Fe/GbaC2SyWKmwwajkDMwf9/9mPRfYAL1x7ZlcL22d7UvZ039LkBXjj/bx5XbhrHbPRd1
+	 hKn3xlj6N9QlehwhfjOmZyMhmD895A+PGe59xqAXKbqOzW+ecKuK45djPRDL+v+IJVYlE
+	 H/5tISsk87gLZF+999ymhtwVckYETIAyjPJXY9h59tDVgMnK7sIbiRx2gWglJ4J2gzPlu
+	 uvE0QGktoyaMADtosxvChuHilpBASwVoisFizKsASy9K0V6xYXJHEHxgh9A/peVTDhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797208339;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+/zLIVStFgs9kMTlkTuGpwb7IU2im4ecjY7jylIdybg=;
-	b=I7VmSVNG/4a5p7dGGu0Unl+8H7eGb3CMkgUjXnJX8uMIWA6bd7ZfVgp9Of1Tg5b1dagO
-	 Izc9MG/9Z2ToYc1oiYoNM1NAcTONWb/BGtau2k6mDygy+w2mKvkkUY0sfBJh8IK4GqKTb
-	 /WGxHI8JPmnXUJ0nCMjWIOiILhH2XHfrHZN9z2rqe7auDgWBigwW6zjzAV09sdkFf61io
-	 4kNkrvyRugGkgSwzYf6hnCBzpyWkvttAPRaFSTHbimMJ9KOjUzSo1jKgMH6hYRgrG8cF4
-	 bVg+q/OMtlvuZod0bX3zPYOXYcDN+iTHLDa6vO88jFmmrCOq1S300lHSrg6f1W2UzHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797215875;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Debian-User;
+	bh=G3tz4HZMdzu2o9XcmHKpvpgzcye8OZuGYbh8gVsCfco=;
+	b=tttbBRCKf2thUsc4M8d4oOaIXOyaozDEVU34KoQrx8YVxwsVkvobcnHcdAeSncja793l
+	 mSfJwgfDn7orBN8Pox2FeDfBnaj+BLisXfsPxkQpwo+8GUiQjX42G/6Vlr0vRYmP4jFaw
+	 C1P9PV/rwgEHMrY4qMjywy5F/bhRKR33Z/NKsZ2Wua/8wA8RXx3NbBBYpFto946wDDa+w
+	 5CqaSTwBZHzQsbf0CCqZcvOHitJLozjQ5tw0gBN1mMv7Tib8qCfHdU/7OlDey0hUvsHPK
+	 cqw8i1pwuECabszSfjDiF6F64LyXSgmBLzXuXCWDYYx0GPbf5Nxb3hNe9PpT3DQ+CYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAS1TlnA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b="jFxt/KBe";
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E569F606A327;
-	Mon, 14 Dec 2026 00:32:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BB92606A31D;
+	Mon, 14 Dec 2026 02:37:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BB92606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAS1TlnA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5461D1F00936;
-	Mon, 14 Dec 2026 00:32:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797208338;
-	bh=+/zLIVStFgs9kMTlkTuGpwb7IU2im4ecjY7jylIdybg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=IAS1TlnAihHA/JXiO7hvzG2lwEgbEhzjbt2cJ1aLsF6DhqKqQZPLTf1N1cT7Uo6M7
-	 MRclVeY5+f6CAn/xMyP4N0U5KE/qJ9JJoJQ3mYoqw56a4JqW15KKrR30jDwrmOsdxh
-	 u1ZTuttk6JWCKYkKvgN6pc4L9O+mDOqU0KSdy5yzVG1ab9BQgPaH3EDzL8SDO0ciU7
-	 onM/px3DViMJnqqA3ou5ZPjIcngtMLplXCasxzdx6UzLdA5JlOihVl9eSWpBjEWlJC
-	 IQYisDPRv1k9Kc5lt9jl0FPCb7XBB5SEsY5aQvFKkU8/c/TuKbvQlGJpz1z09LgAVW
-	 w7HIvybT6CeTw==
-Date: Mon, 14 Dec 2026 00:32:09 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Venkat Yadlapati via B4 Relay
- <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Cc: venkat.yadlapati@yahoo.com, Sebastian Reichel <sre@kernel.org>, Rob
- Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor
- Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Chunfeng Yun <chunfeng.yun@mediatek.com>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, Lee Jones <lee@kernel.org>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, Badhri Jagan Sridharan <badhri@google.com>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, Liam Girdwood
- <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org,
- mfd@lists.linux.dev, linux-iio@vger.kernel.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH v2 06/12] iio: adc: Add MediaTek MT6375 ADC
-Message-ID: <20261214003209.09a93a98@jic23-hlaptop>
-In-Reply-To: <20261213-aries-mt6375-v2-6-622da5156ad6@yahoo.com>
-References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
-	<20261213-aries-mt6375-v2-6-622da5156ad6@yahoo.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=jFxt/KBe
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
+	:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=G3tz4HZMdzu2o9XcmHKpvpgzcye8OZuGYbh8gVsCfco=; b=jFxt/KBeG6VoETujjQiax+FL1i
+	A07aWs/jaFxAe5Lt2RTZqypGPNTEBFqMTO3OQ4sS7cpSdO0+/Pwal80Qa5Tj5Syv8dG6n2b/KpaXw
+	AdkhzpH3AYo0NO4z8i8lez8wA8XT2fpmWRnLM+X9ngPYDQHqU7fMT1wlVJ1F9hhyWlnGK/b1+cEoB
+	XSDzx67epZJkiLvcHzluFv2tRou7+FtB99T72xnj0981dTJi6X2PAAgAC6Rz2nb/WTnhnXQ4ewewr
+	CUuX6L8MJaDkRXtGfCEyCe53owM4F9hrDH/pl7qDn72stzpY3NA5mra78yP9anCPkvVLEmVWd4f1H
+	IQjFnkhQ==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <emfox@debian.org>)
+	id 1xcvwk-003MUG-2V;
+	Mon, 14 Dec 2026 02:37:51 +0000
+From: Emfox Zhou <emfox@debian.org>
+To: Sebastian Reichel <sre@kernel.org>,
+	Maximilian Luz <luzmaximilian@gmail.com>
+Cc: Haipeng Lin <jimmie.lin@gmail.com>,
+	linux-pm@vger.kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] power: supply: surface_battery: report the UEFI battery limit
+Date: Mon, 14 Dec 2026 10:37:45 +0800
+Message-ID: <20261214023745.1772069-1-emfox@debian.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -73,202 +69,164 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Debian-User: emfox
 
-On Sun, 13 Dec 2026 22:20:57 +0530
-Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
+The Surface UEFI battery limit is a firmware setting: when it is enabled
+the EC stops charging at 50%, when it is disabled it charges to 100%.  The
+setting can only be changed in UEFI setup; the OS cannot change it.
 
-> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> 
-> Add a driver for the ADC of the MediaTek MT6375 SubPMIC, which measures
-> the charger input, battery and system voltages, the input and battery
-> currents, the USB Type-C pin voltages, the battery NTC and the die
-> temperature.
-> 
-> The scales are the ones of the MediaTek downstream driver.
+Read the enable flag once at probe and report the state as a read-only
+charge type: Long Life when enabled and Standard when disabled.  Do not
+advertise charge_types, which UPower would interpret as a writable charge
+threshold.  If the UEFI variable is absent or cannot be read, return
+-ENODATA from the property so the battery uevent is not failed.
 
-Ideally have a Link tag for that downstream driver source if it
-is somewhere you an point at.
+Tested on a Surface Pro 8 (disabled: Standard; the EC discharges to 50%)
+and a Surface Pro 11 (Snapdragon, X1P-64) test reports both states as
+Standard/Long Life.
 
-> 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Signed-off-by: Emfox Zhou <emfox@debian.org>
+---
 
-Just a few comments. In general this seems to be in a good state.
+Changes in v2:
+- Read the UEFI variable once at probe instead of on each property access.
+- Return only 0, -ENODATA, or -ENODEV, so a missing variable cannot fail the battery uevent.
+- Drop charge_types/CHARGE_TYPES so UPower does not treat it as a writable threshold.
+- Drop the unrelated BAT_PROT event change.
+Link: https://lore.kernel.org/all/20261212093809.505987-1-emfox@debian.org/
 
-> diff --git a/drivers/iio/adc/mt6375-adc.c b/drivers/iio/adc/mt6375-adc.c
-> new file mode 100644
-> index 000000000000..732a75518998
-> --- /dev/null
-> +++ b/drivers/iio/adc/mt6375-adc.c
-> @@ -0,0 +1,313 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * MediaTek MT6375 SubPMIC ADC (charger side: VBUS, VBAT, VSYS, IBUS, IBAT,
-> + * Type-C pins, die temperature), battery thermistor and reference voltages.
-> + */
-> +
-> +#include <linux/array_size.h>
-> +#include <linux/bitfield.h>
-> +#include <linux/bits.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/delay.h>
-> +#include <linux/dev_printk.h>
-> +#include <linux/device.h>
-> +#include <linux/errno.h>
-> +#include <linux/fwnode.h>
-> +#include <linux/iio/iio.h>
-> +#include <linux/mod_devicetable.h>
+ drivers/power/supply/Kconfig           |  1 +
+ drivers/power/supply/surface_battery.c | 56 ++++++++++++++++++++++++++
+ 2 files changed, 57 insertions(+)
 
-The platform_device header should contain includes that mean we don't
-need this.  If we do there are more specific includes now and this
-file is going away.
+diff --git a/drivers/power/supply/Kconfig b/drivers/power/supply/Kconfig
+index ee7dc5f26..49b34e118 100644
+--- a/drivers/power/supply/Kconfig
++++ b/drivers/power/supply/Kconfig
+@@ -1117,6 +1117,7 @@ config BATTERY_ACER_A500
+ config BATTERY_SURFACE
+ 	tristate "Battery driver for 7th-generation Microsoft Surface devices"
+ 	depends on SURFACE_AGGREGATOR_REGISTRY
++	depends on EFI
+ 	help
+ 	  Driver for battery devices connected via/managed by the Surface System
+ 	  Aggregator Module (SSAM).
+diff --git a/drivers/power/supply/surface_battery.c b/drivers/power/supply/surface_battery.c
+index dac19932c..b64590dc1 100644
+--- a/drivers/power/supply/surface_battery.c
++++ b/drivers/power/supply/surface_battery.c
+@@ -7,6 +7,7 @@
+  */
+ 
+ #include <linux/unaligned.h>
++#include <linux/efi.h>
+ #include <linux/jiffies.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+@@ -108,6 +109,41 @@ SSAM_DEFINE_SYNC_REQUEST_CL_W(ssam_bat_set_btp, __le32, {
+ 	.command_id      = 0x04,
+ });
+ 
++/*
++ * The Surface UEFI battery limit is a UEFI variable, not an SSAM request: the
++ * EC only implements the policy and exposes the resulting state through the
++ * protection event.  The variable holds a single enable flag; the limit itself
++ * is fixed at 50% by the firmware.
++ */
++#define SPWR_BATTERY_LIMIT_GUID \
++	EFI_GUID(0x41d9f172, 0xa9e9, 0x4f9f, 0x81, 0xa9, 0x13, 0x3e, 0x2d, \
++		 0x59, 0x02, 0xd4)
++#define SPWR_BATTERY_LIMIT_NAME	u"BatteryLimitEnable"
++
++static int spwr_battery_get_uefi_limit(bool *enabled)
++{
++	efi_guid_t guid = SPWR_BATTERY_LIMIT_GUID;
++	efi_char16_t name[] = SPWR_BATTERY_LIMIT_NAME;
++	unsigned long size = 16;
++	u32 attr;
++	u8 data[16];
++	efi_status_t status;
++	int ret;
++
++	ret = efivar_lock();
++	if (ret)
++		return -ENODATA;
++
++	status = efivar_get_variable(name, &guid, &attr, &size, data);
++	efivar_unlock();
++
++	if (status != EFI_SUCCESS || size < sizeof(u64))
++		return -ENODATA;
++
++	*enabled = get_unaligned_le64(data) != 0;
++	return 0;
++}
++
+ 
+ /* -- Device structures. ---------------------------------------------------- */
+ 
+@@ -134,6 +170,9 @@ struct spwr_battery_device {
+ 	struct spwr_bix bix;
+ 	struct spwr_bst bst;
+ 	u32 alarm;
++
++	bool limit_supported;
++	bool limit_enabled;
+ };
+ 
+ 
+@@ -438,6 +477,7 @@ static const enum power_supply_property spwr_battery_props_chg[] = {
+ 	POWER_SUPPLY_PROP_CHARGE_NOW,
+ 	POWER_SUPPLY_PROP_CAPACITY,
+ 	POWER_SUPPLY_PROP_CAPACITY_LEVEL,
++	POWER_SUPPLY_PROP_CHARGE_TYPE,
+ 	POWER_SUPPLY_PROP_MODEL_NAME,
+ 	POWER_SUPPLY_PROP_MANUFACTURER,
+ 	POWER_SUPPLY_PROP_SERIAL_NUMBER,
+@@ -456,6 +496,7 @@ static const enum power_supply_property spwr_battery_props_eng[] = {
+ 	POWER_SUPPLY_PROP_ENERGY_NOW,
+ 	POWER_SUPPLY_PROP_CAPACITY,
+ 	POWER_SUPPLY_PROP_CAPACITY_LEVEL,
++	POWER_SUPPLY_PROP_CHARGE_TYPE,
+ 	POWER_SUPPLY_PROP_MODEL_NAME,
+ 	POWER_SUPPLY_PROP_MANUFACTURER,
+ 	POWER_SUPPLY_PROP_SERIAL_NUMBER,
+@@ -580,6 +621,15 @@ static int spwr_battery_get_property(struct power_supply *psy, enum power_supply
+ 			status = -ENODATA;
+ 		break;
+ 
++	case POWER_SUPPLY_PROP_CHARGE_TYPE:
++		if (!bat->limit_supported) {
++			status = -ENODATA;
++			break;
++		}
++		val->intval = bat->limit_enabled ? POWER_SUPPLY_CHARGE_TYPE_LONGLIFE
++						 : POWER_SUPPLY_CHARGE_TYPE_STANDARD;
++		break;
++
+ 	case POWER_SUPPLY_PROP_VOLTAGE_MIN_DESIGN:
+ 		value = get_unaligned_le32(&bat->bix.design_voltage);
+ 		if (value != SPWR_BATTERY_VALUE_UNKNOWN)
+@@ -776,6 +826,10 @@ static int spwr_battery_register(struct spwr_battery_device *bat)
+ 
+ 	mutex_unlock(&bat->lock);
+ 
++	bat->limit_supported = !spwr_battery_get_uefi_limit(&bat->limit_enabled);
++	if (!bat->limit_supported)
++		dev_dbg(&bat->sdev->dev, "UEFI battery limit not available\n");
++
+ 	bat->psy_desc.external_power_changed = spwr_external_power_changed;
+ 
+ 	switch (get_unaligned_le32(&bat->bix.power_unit)) {
+@@ -875,6 +929,8 @@ static struct ssam_device_driver surface_battery_driver = {
+ };
+ module_ssam_device_driver(surface_battery_driver);
+ 
++MODULE_IMPORT_NS("EFIVAR");
++
+ MODULE_AUTHOR("Maximilian Luz <luzmaximilian@gmail.com>");
+ MODULE_DESCRIPTION("Battery driver for Surface System Aggregator Module");
+ MODULE_LICENSE("GPL");
 
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/regmap.h>
-> +#include <linux/types.h>
-> +#include <linux/units.h>
-
-> +static int mt6375_adc_read_aux(struct mt6375_adc *adc, unsigned int addr,
-> +			       unsigned int request, int *val)
-> +{
-> +	unsigned int msb;
-> +	__le16 raw;
-> +	int ret;
-> +
-> +	ret = regmap_write(adc->regmap, MT6375_REG_AUXADC_RQST0, request);
-> +	if (ret)
-> +		return ret;
-> +
-> +	fsleep(1000);
-> +	ret = regmap_read_poll_timeout(adc->regmap, addr + 1,
-> +				       msb, msb & MT6375_AUXADC_READY, 500, 11000);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_raw_read(adc->regmap, addr, &raw, sizeof(raw));
-> +	if (ret)
-> +		return ret;
-> +
-> +	*val = le16_to_cpu(raw) & MT6375_AUXADC_RAW_MASK;
-> +	return IIO_VAL_INT;
-> +}
-> +
-> +static int mt6375_adc_read_channel(struct mt6375_adc *adc, int chan, int *val)
-> +{
-> +	unsigned int addr, regval;
-> +	__be16 be_val;
-> +	int ret, err;
-> +
-> +	guard(mutex)(&adc->lock);
-> +
-> +	if (chan == MT6375_ADC_BATON)
-Seems like a switch statement might be more natural way of expressing
-the various paths in here.
-
-> +		return mt6375_adc_read_aux(adc, MT6375_REG_AUXADC_BATON,
-> +					   MT6375_BATON_REQUEST, val);
-> +
-> +	if (chan == MT6375_ADC_BIF_VREF)
-> +		return mt6375_adc_read_aux(adc, MT6375_REG_AUXADC_VREF,
-> +					   MT6375_VREF_REQUEST, val);
-> +
-> +	if (chan == MT6375_ADC_VBATMON) {
-> +		/* The battery voltage monitor runs on its own, not one-shot */
-> +		ret = regmap_set_bits(adc->regmap, MT6375_REG_ADC_CFG1,
-> +				      MT6375_VBATMON_EN_MASK);
-> +		if (ret)
-> +			return ret;
-> +		fsleep(2 * MT6375_ADC_CONV_US);
-> +		ret = regmap_raw_read(adc->regmap, MT6375_REG_ADC_MONRPTH,
-> +				      &be_val, sizeof(be_val));
-> +		err = regmap_clear_bits(adc->regmap, MT6375_REG_ADC_CFG1,
-> +					MT6375_VBATMON_EN_MASK);
-> +		if (ret || err)
-> +			return ret ?: err;
-> +	} else {
-> +		ret = regmap_update_bits(adc->regmap, MT6375_REG_ADC_CFG3,
-> +					 MT6375_ONESHOT_MASK,
-> +					 FIELD_PREP(MT6375_ONESHOT_MASK, chan));
-> +		if (ret)
-> +			return ret;
-> +		fsleep(MT6375_ADC_CONV_US);
-> +
-> +		ret = regmap_read_poll_timeout(adc->regmap, MT6375_REG_ADC_CFG3,
-> +					       regval,
-> +					       !(regval & MT6375_ONESHOT_MASK),
-> +					       MT6375_ADC_POLL_US,
-> +					       MT6375_ADC_TIMEOUT_US);
-> +		if (ret)
-> +			return ret;
-> +
-> +		addr = MT6375_REG_ADC_CH1RPTH + (chan - 1) * 2;
-> +		ret = regmap_raw_read(adc->regmap, addr, &be_val, sizeof(be_val));
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	*val = be16_to_cpu(be_val);
-> +	return IIO_VAL_INT;
-> +}
-
-
-> +
-> +static void mt6375_adc_disable(void *data)
-> +{
-> +	struct mt6375_adc *adc = data;
-> +
-> +	regmap_clear_bits(adc->regmap, MT6375_REG_ADC_CFG1, MT6375_ADCEN_MASK);
-> +}
-> +
-> +static int mt6375_adc_probe(struct platform_device *pdev)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	struct iio_dev *indio_dev;
-> +	struct mt6375_adc *adc;
-> +	int ret;
-> +
-> +	indio_dev = devm_iio_device_alloc(dev, sizeof(*adc));
-> +	if (!indio_dev)
-> +		return -ENOMEM;
-> +
-> +	adc = iio_priv(indio_dev);
-> +	adc->regmap = dev_get_regmap(dev->parent, NULL);
-> +	if (!adc->regmap)
-> +		return dev_err_probe(dev, -ENODEV, "No parent regmap\n");
-> +
-> +	ret = devm_mutex_init(dev, &adc->lock);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Enable the ADC with only one-shot conversions */
-> +	ret = regmap_update_bits(adc->regmap, MT6375_REG_ADC_CFG1,
-> +				 MT6375_ADCEN_MASK | MT6375_ZCVEN_MASK |
-> +				 MT6375_VBATMON_EN_MASK, MT6375_ADCEN_MASK);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_raw_write(adc->regmap, MT6375_REG_ADC_CHEN,
-> +			       &(__le16){ 0 }, sizeof(__le16));
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = devm_add_action_or_reset(dev, mt6375_adc_disable, adc);
-This only seems to undo the effect of the first of the two calls above.
-Would it make more sense a few lines up, so immediately after that?
-
-> +	if (ret)
-> +		return ret;
-> +
-> +	indio_dev->name = "mt6375-adc";
-> +	indio_dev->info = &mt6375_adc_info;
-> +	indio_dev->modes = INDIO_DIRECT_MODE;
-> +	indio_dev->channels = mt6375_adc_channels;
-> +	indio_dev->num_channels = ARRAY_SIZE(mt6375_adc_channels);
-> +
-> +	return devm_iio_device_register(dev, indio_dev);
-> +}
-
-
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
