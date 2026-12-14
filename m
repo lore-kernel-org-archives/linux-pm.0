@@ -1,101 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797282051;
-	b=CTCyQgKYBMkYBFh2x66PpUvwIvqxvj9wD7EVbgulKuD9r+SbxglL0frYEfD/An0T9S+0
-	 1c82ecnKaoo8t9jmGiO6BwpctHscXolCY8WuQLsWvww4wN1xMZtFwj21pLVywWrj8asRv
-	 jSoPVm4WxsSa4d1UTepRFR6RF3zgfBY0v3QvTqZcTfZKi4ANafmSwfdxp42Fs3gT4cA63
-	 Zm5I+nPWR3qsZQIwfhXBBGtveReeWvX5EMY6o1CDez5VPGhiA3MUAi3tMAiQhPdXdRkaI
-	 R3zK9kSG0UkWVPc/tlRI9AZrh/TveUD+p+PWJ7/k1tmeLfp7j8bGkAZD6CvmysK9HDQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797282051;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=VlyihQVBrNQpKdWMe3W5UQZbnHNavMognqKCMzyzcZQ=;
-	b=qiDtDdOyZx0fsgAGALIhT9a/P7mra7dhU+2tjAk4mPXLXOLbUaxFFLm1rU4gCZC9L86s
-	 Z6rg6U1d0AU6lLgzRSJ6WoQ8SEPH+WyUP1Lsm627MsgsDy59MLQHPn3B/GG5RWgEkQZ6b
-	 TDq49obWuAf+YarRV40Y1fOuS3DK49XpMNTh2nEJVRyARa5Qz8nDAzlErSgQQj0DC43ea
-	 nHbjKaINDuUtfmmwa2qx4KWzBVb/OUOZiQT0XnUwjjxAhU/uuHm2RTKj30TLdBqMD7CXn
-	 rQZvBjNHnVmKYs27jxnb+DmHcPQbiiVktcK/2epFf6mUpEqEaWoYRR/UrtipK/+dgPQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JiUx9q0A;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797282415;
+	b=lNwJ/yDPUh4N6radUPdlW7MLmZOA0JjrX50d9QOYYx2YIvEzghUVaG+4CKq0DiZ2Xp91
+	 kd0yTXVFg5k5ph/Z47tzIk+06qV23igfSLPC3gcaVc9QmrO5HjsoBTLs5QnFpMPqeGW1L
+	 GhfFs1ZBnxShIN4OJ8IpSxY6ocY7fQNC5p1DDK8hY7BM8rCVlYTA/gAl2dv8js2qXpylH
+	 HtU2hA2U/4WPYCXCO+5F1V1DSyOsFC9wuol6vmZxlBv8By/9p5kA7Cx+1SUHI1meNAAJJ
+	 03w67LMz4D+6/gvMV7w5089ferQWXVFWZR9rioAFYSQiyCz7Iw5zonuGStox3Iq3SUA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797282415;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=GcrFEvJT22i8DD1SN6JOsRzcGDDyc/jlGYO0hTQRq4c=;
+	b=AJ532sTNsWB7v3cDyrc59xEahRWMJbXp0JLxox1khPsuB81d/B19gGGoVtajeFJMTl9+
+	 bgOOfjgexxvDEnj0p5ZmwtTowEx9pQ2XKVTsT5vkutZA9lXh+FI28zpeH8ikzwZBZoTg6
+	 xE6fExIX/VNVK1FIXqhptHaApQ+X0TL6moI9PzLMqJCAIO/E9nkXUrzIMJHyRrfKt9LfM
+	 qmfKVIMoo1s6UB45HuuohAAWUzC5MMsBU3BVKRjPNUQ7vhPg17zfE21qtDKJcNi7n0iQE
+	 FErHDVNWpRlMUEzBTlAxihTZKpvsdnksuH4NLj+RppOiowynv3nU/hwdeavpFY48oYQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1GIZka9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5ACA606A31D;
+	Mon, 14 Dec 2026 21:06:55 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1GIZka9
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797282415;
+	b=jj5f50DBrCIGzby+LZ24X6eq/JnDMcsBxaxy8YXfwuSQ+XooW1hjwI1GOiVo2kRGYtQv
+	 ZbzMlGWWtQ0q5ymk6KxYBTwEmwZexieIn8OcjEMAGkwcm4LV3yPjuhhvAVbfE/UCF5KwK
+	 ikrTjvjfHOhtL0APi9Zq5c5ygj0yf5Zd+YSU2yWeH+3LAht42MlwulvSZqiR4JHdbNeJ2
+	 H4a8kpgwtIvdrpv1rH3b5tEZZ1uXzwpZVEnHtPrvF+EKe3Rr9r0T0Q/AKYesecWD1D/I5
+	 /FzqAbGc7Rlhzn/rPDUDchES3lChF1C3uhSrFWsOHSLAwsKRP0+eOd/DuUQwGc4mvyw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797282415;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=GcrFEvJT22i8DD1SN6JOsRzcGDDyc/jlGYO0hTQRq4c=;
+	b=IeCoBsq6yG8Xxh6S8ecwpkZhhp5B4WKWWY0+oNBF6innpgsTydJSS5ul7+eHac5JYna4
+	 qcSNBVkkoj3rFG/Fs/xt3GJgHbfSsb2W6TogyYTkvs/+BQivPgSy1li7A5R/PJ29wHPIc
+	 +iZAcY8tL/pzWwp/f6sgRw231/Y/s7wb9dy8TVkh4/xZa9mqQ0WVtSaOqkj9UzgO4Bnhi
+	 +A7KD0cpjC3uonsgpmmeOi3rWlHqQ7PUQGJa1JqKW7qvns1rtmtHZ+RIuTEyuJfywovWT
+	 k1AEdbmBgUpsShCXZJ5OZfRzv1DVPtzpwNMhwpMZjKatqExc3dxMgSuMRQARspyzglQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E38B606A680
-	for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 21:00:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E38B606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JiUx9q0A
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd87fca09dso111205e9.0
-        for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 13:00:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797282049; x=1797886849; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VlyihQVBrNQpKdWMe3W5UQZbnHNavMognqKCMzyzcZQ=;
-        b=JiUx9q0AwbPl7pvkyD9x3gJT6Gt1oF3ASKqZGcZd8lXJlCQFkOZfQvDturqfRVLpCz
-         UdjmYbqp5u4GxJlSfQ+0pjiTezC3UAextlXjvqzXCYiFMW7vdqJ1B7id+1Ah/V+Dzc9K
-         HRJCeI6mUC66AD3FnPySTcb4Wimdm2Os/KIDwAzZpqUr3l7jX1QVS5Qf2HGoHh8wRSFS
-         yW0wNH8NqRF67hgA2728nKU38ugx078cdvYCiu7/b2eGePpSKNEFqIVdCL/hjPicau6x
-         jliXA3aaww41Y2wkDyh3HSW7jR7LFRX3nRD4GxrR76ujyzGOc6Q0LkAOwxU9gW2gFySj
-         dJOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797282049; x=1797886849;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VlyihQVBrNQpKdWMe3W5UQZbnHNavMognqKCMzyzcZQ=;
-        b=ksr7afz2qJbfwvbxHhPMHkhN1A0hDdbecxmXvD9bjwdpvfKotL2jKUHMM63L479Ws0
-         Ba+GAe/ZkDANtxSZ9uHYF7lXscnSQxIOS5DWSbtZW/beSdFKKnjHqZ7xFjQiOakNtJlq
-         dXYyo6YmSTcwKxkxfcRQsHGWndtuLVv5plXcAZq6AHT6rmBWB3JwvjaM56KfOv/LkQHK
-         qjRRg8ufu97pU2kFc2YquSAtdk4KEyfqZ/G3wfw0pzmx0aos3qdHTTfNvrAj3OKfqPN1
-         fkFDoLUzuAJXJxA5kS3HxbzclAPzRtpLiqbnIhPZ4T0rEeC7bymb5PlerL3D0szM7NSI
-         Daig==
-X-Forwarded-Encrypted: i=1; AL+hErHsIV+dlREij6xNUc5a686bZNK6j1N4g0buxpmSRU7TQOvkFonhuhN+crnxa6H5WRx9g2NwdLicwg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+UJPmTCqP3XnDcb8QuMMeHYwjD/tBGY8rlYmxH/JiOe8fhpbO7
-	8pvmGU6XjpDBHXzALCDk5LtwDbzy2m0kkq/Dq/fnUUP9PXf0krAWpY2w
-X-Gm-Gg: AZFdTZeu/tuavv7CuMgxADPdt6AgATOC8zMZlYO8ontl8OznLeikYMINOK93kZf99s0
-	z652HtxQhwYJXOMiXJGsFLwZ1JkCTalnHY396YgGl7vvQ+1oWw1X45SpFP4xkhx3xv2DbUI81QH
-	gb9lwrdk4RridKiYaN36gilyD5aX8xTJEYJ9MmqKWohJCrFN2vKnhEs0f7NdqBWqM60CHh3kVkd
-	sIdM1nWV55ZQjxhkClGHt4QWhoOgqIe/zLamB+LlpVZcrxPB1eXEnphDAgB0CQn0KOMsb9h9oem
-	VVcEWB+His6ze8STqCzaoOLK23Nj7QrS6b7yDnCRbQVzcas5w0Tn5gIGkPqN0oc4pw12lxB0TUg
-	H9hsf/MCpNlaq9KD2ci4hMEwwQ5eKBsHAT63755rpoyutYZof3drbPtDzG026gvcsh1klWw1h/O
-	Ai/4VJ9VPYlRr4eeAWjWUoODBiWkMVSaOTfxtasBYCVe2sz4szoIxxxV8QzQztNNpc6Q/DaDJMP
-	h8gpPEmb57AjBHPGJXtQ1V9Fh6xmi4+mhyEhGcdo9Bae/ifZxE5tRj8eeCH98keKg8NiIa9Tf6j
-	73oCrYRs62MmeXnPHd8DkN32822TABn+e6MsB2qquG0+KIWyzKAiOM9MLKiYmE14e4wrDTMPMzb
-	05w==
-X-Received: by 2002:a05:600c:5397:b0:4bb:a9f6:8bbe with SMTP id 5b1f17b1804b1-4bc318500f5mr162273605e9.0.1797282048737;
-        Mon, 14 Dec 2026 13:00:48 -0800 (PST)
-Received: from scheduler.schedules ([85.100.68.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8972966asm20624255e9.6.2026.12.14.13.00.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 13:00:48 -0800 (PST)
-Date: Tue, 15 Dec 2026 00:00:44 +0300
-From: Kayra Cizmeci <kayracizmeci@gmail.com>
-To: Vincent Guittot <vincent.guittot@linaro.org>
-Cc: mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
-	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, 
-	vschneid@redhat.com, kprateek.nayak@amd.com, linux-kernel@vger.kernel.org, 
-	lukasz.luba@arm.com, rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org, 
-	void@manifault.com, arighi@nvidia.com, changwoo@igalia.com, 
-	sched-ext@lists.linux.dev, qyousef@layalina.io, christian.loehle@arm.com, 
-	pierre.gondois@arm.com, sshegde@linux.ibm.com, tim.c.chen@linux.intel.com, 
-	elif.topuz@arm.com, qiliang.yuan@linux.dev
-Subject: Re: [PATCH 03/20 v4] sched/eevdf: Reset lag at wakeup when prev CPU
- has been idle
-Message-ID: <ayAUZrRcVaOU1I3L@scheduler.schedules>
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-4-vincent.guittot@linaro.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id ACA9B1F01565;
+	Mon, 14 Dec 2026 21:06:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797282415;
+	bh=GcrFEvJT22i8DD1SN6JOsRzcGDDyc/jlGYO0hTQRq4c=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=X1GIZka9/9umD28QacYRUJ56anRcSmqei3YY8JcOJpueY5Zu0xsqA8vKmUURzNsNV
+	 xDEiRAbdSKMrjyVN/mtT/JCMrAcheoyiSx6raIQkiMicFfkiCAvWNxI6MDB217pNin
+	 +AbvDwleH4cn93XSjVIJz2iieOEjjTCw6AgOAg+MwePAKTmaDJB+5pAOYPgBrAAh+q
+	 JqC7j0eGKOpKWisVelcSaEOTNL3hbuEMDhBbCjqzgUE6Re2+hGyFZ4PognXP/ZH30j
+	 TaRoWUNZdWb2gc4/OOn4GXeg2bHdazkq/M5CJLDKpLMaGIlN4enhIfxjd9RW+YAGS+
+	 7QDppL7Dy+ktQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 397F453D27;
+	Mon, 14 Dec 2026 21:06:54 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Subject: [PATCH net-next v12 0/5] net: phy: postpone PHY interrupts during
+ sleep with MAC-managed PM
+Date: Mon, 14 Dec 2026 21:06:46 +0000
+Message-Id: <20261214-b4-phylib-mac-pm-irq-v3-v12-0-8fef3c4163a2@iav.lv>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -105,101 +84,126 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261211141119.1442608-4-vincent.guittot@linaro.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XS22rEIBAG4FdZvK5FHQ+xV32P0guPXWE3myZBd
+ lny7p3mJkkhqYigg5/Dj08ypL6kgbydnqRPtQzl1uKGi5cTCWfXfiVaIh4QwYTmTFjqJe3Oj0v
+ x9OoC7a609N+0As1a6SgTD1pmgre7PuVyn+kP0qaRtuk+kk+snMsw3vrH/GaFuf6vjpNRZZlhU
+ mUQnL0XV18vdQarXCHA9xH5i3gnwEPO1skNohYExz6iEPE+R69c9ibCBtFrBPYRjQhDQCgGwYs
+ tYtbIQSYGkdj4JkvAZrTYIM0KEQedNIgkmw3TyVjNt5nYFQJsH7GIGG8DBOsCYhuEs0XBZV/hm
+ AkV2UITpYHM/zB8zZgDhs9/xaZGRTDMLrlM0/QDRpen7vICAAA=
+X-Change-ID: 20261029-b4-phylib-mac-pm-irq-v3-f656d4e1c64f
+To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, linux-pm@vger.kernel.org, 
+ Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Lukas Wunner <lukas@wunner.de>, 
+ "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, 
+ Wei Fang <wei.fang@nxp.com>, 
+ =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
+ Paul Barker <paul@pbarker.dev>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Doug Berger <opendmb@gmail.com>, 
+ Thangaraj Samynathan <Thangaraj.S@microchip.com>, 
+ Shenwei Wang <shenwei.wang@nxp.com>, 
+ Haoning Cheng <Haoning.CHENG@cn.bosch.com>, 
+ Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4004; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=5T8+nf89wPlx18SCHTKFaJAQ28VTkZRNTfECV2EJ0qI=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNkKUVnrTPVTSzw/Hw+4rXI7pJeZxSd5fv5ducpF9eeOz
+ oisbPzUUcrCIMbFICumyDLhkMatjCVX//p7mD+AmcPKBDKEgYtTACYyL4+R4e3TOoGql6YuwQHq
+ PM49nbZPNEy/ejU9zlT6uPOBsXr8LYb/vqGsRZ5ruKxiX2yzvV2VoXoheOv56yVz32Xf1Dhe+52
+ bBQA=
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
+Reply-To: iav@iav.lv
 
-Hi Vincent,
+When the MAC driver manages PHY PM, phylib does not postpone PHY
+interrupts during a sleep transition, and the PHY driver's handler can
+read the MDIO bus while the MAC has it powered down. On Helios64
+(dwmac-rk, RTL8211F) s2idle without Wake-on-LAN hung or reset the board
+10 of 10 times:
 
-On Fri, Dec 11, 2026 at 03:11:01PM +0100, Vincent Guittot wrote:
+  watchdog: CPU0: Watchdog detected hard LOCKUP on cpu 1
 
-[snip..]
+Patches 1-4 fix the existing postponing: a lost flag update, three
+paths that unbalance the line, a failed phy_suspend(), and a lost rerun
+behind a nested threaded irqchip. They come from code inspection and
+Sashiko review; none was reproduced. Patch 5 postpones the interrupts
+of MAC-managed PHYs and keeps a wake line that a postponed interrupt
+disabled usable in the noirq phase.
 
-> @@ -8258,7 +8280,7 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
->  	}
->  
->  	/* Wakeup of delayed tasks must be handled above. */
-> -	WARN_ON_ONCE(!task_new && se->sched_delayed);
-> +	WARN_ON_ONCE(task_wake && se->sched_delayed);
->  
->  	/*
->  	 * If in_iowait is set, the code below may not trigger any cpufreq
-> @@ -8268,6 +8290,9 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
->  	if (p->in_iowait)
->  		cpufreq_update_util(rq, SCHED_CPUFREQ_IOWAIT);
->  
-> +	if (task_wake)
-> +		clear_entity_local_lag(cfs_rq, p, flags);
+Thomas, patch 5 reads irqd_irq_disabled() and irqd_is_wakeup_armed()
+from phylib. Would you rather have a helper in the irq core?
 
+Tested with v11 on net-next d61ae230f2f0; v10 on 7.4-rc5 gave the same
+results in longer series:
+- Helios64: without Wake-on-LAN, 5 of 5 s2idle cycles suspended and
+  resumed; with it, a magic packet woke the board 2 of 2, and under a
+  flood of magic packets a postponed packet aborted the suspend 5 of 5,
+  2 of them after the interface went down and up.
+- ODROID-HC4 (dwmac-meson8b, RTL8211F behind mdio-mux-meson-g12a):
+  under the flood a postponed packet aborted the suspend and was
+  replayed after stmmac_resume() 5 of 5, 2 of them after down and up;
+  without packets 2 of 2 slept until the RTC alarm. Hibernation: under
+  the flood 1 of 1 aborted, without it 1 of 1 restored.
+- Without the series, Helios64 hung or reset 10 of 10, and ODROID-HC4
+  slept through the packets 5 of 5.
+Haoning Cheng tested v5 on i.MX6 (fec).
 
-nit: Wouldn't this be better as clear_task_local_lag()?
-I would be ashamed of myself if I didn't tell you this nit.
+Not covered: closing or opening the interface while the MDIO bus is
+powered down; races with other users requesting or freeing a shared
+line; a MAC-managed PHY behind a nested threaded irqchip cannot wake
+the system after a postponed interrupt. On a level-triggered wake line,
+a PHY that keeps a link interrupt asserted aborts every suspend unless
+its driver masks it in its suspend callback; on an edge-triggered line,
+a magic packet during the transition does not abort it.
 
-[snip..]
+Changes in v12:
+- patch 5 commit message: phy_interrupt() reports no wakeup only while
+  it postpones; a level-triggered wake line still asserted wakes the
+  system, an edge consumed during the transition may not; a shared line
+  gives its other users no interrupts until the complete callback
+  (Sashiko on v11)
+- patch 5 comments: the noirq wake line "can" wake the system
+- rebased on net-next 5522001ea087: PM ops in the style of
+  f1c42c4dd54f ("net: phy: convert mdio_bus_phy_pm_ops to
+  DEFINE_SIMPLE_DEV_PM_OPS()"), without __maybe_unused (patches 2, 5)
+- Link to v11: https://lore.kernel.org/r/20261207-b4-phylib-mac-pm-irq-v3-v11-0-599e85d37092@iav.lv
 
-Now. I already covered a similar case on 1/20. Here, it is the same
-case:
+Changes in v11:
+- net-next instead of net (Maxime)
+- shorter commit messages, with how each bug was found and tested
+- comments on irq_pm_lock, the direct handler call and MAC-managed
+  postponing (Sashiko on v10)
+- Link to v10: https://lore.kernel.org/r/20261202-b4-phylib-mac-pm-irq-v3-v10-0-2f938d473f17@iav.lv
 
-We have 2 tasks in our cgroup TA and TB. TA is on CPU0 while TB is on
-CPU1. Then they get throttled and TA gets pinned to CPU1 so it early
-returns in enqueue_task_fair() when it migrates. So
-this clear_entity_local_lag() thingie does not work.
+---
+Igor Velkov (5):
+      net: phy: move irq_suspended and irq_rerun out of the bitfield
+      net: phy: fix three paths that unbalance a postponed PHY interrupt line
+      net: phy: stop postponing PHY interrupts when phy_suspend() fails
+      net: phy: run a postponed PHY interrupt handler directly on resume
+      net: phy: postpone PHY interrupts during sleep with MAC-managed PM
 
-Then both TA and TB get unthrottled in CPU1, we
-call enqueue_task_fair() but this time there is no migration flag. So
-clear_entity_local_lag() just look at the vlag_seq value of TA from CPU0,
-and compares it to the idle_seq value of CPU1. And that is a bug.
+ drivers/net/phy/phy.c        |  38 +++++++++--
+ drivers/net/phy/phy_device.c | 150 ++++++++++++++++++++++++++++++++++++-------
+ include/linux/phy.h          |  33 ++++++++--
+ 3 files changed, 187 insertions(+), 34 deletions(-)
+---
+base-commit: 5522001ea087422dccd05018e1b7ec9dc1060cd7
+change-id: 20261029-b4-phylib-mac-pm-irq-v3-f656d4e1c64f
 
-If I'm not missing anything tho.
-
-I thought I found this first until I looked at Sashiko's review and
-well got pretty annoyed. Ugh.
-
-Prateek had a similar issue with this throttling stuff too.
-About when every task on a cfs_rq gets throttled, we count that as the
-cfs_rq going idle.
-
-So I had some solutions in mind for both of them.
-
-The one that I chose is to reset the tasks vlag_seq in tg_unthrottle_up()
-so that we don't reset the lag of the unthrottled task for the time that
-it was throttled. This fixes both issues in the same time.
-
-So maybe we could do something like so:
-
-diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index b9394d6e270c..4a74b8de6fe6 100644
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -7236,6 +7236,12 @@ static int tg_unthrottle_up(struct task_group *tg, void *data)
- 
- 		list_del_init(&p->throttle_node);
- 		p->throttled = false;
-+		/*
-+		 * Do not clear lag in clear_entity_local_lag() for
-+		 * an unthrottled task. It was throttled so it was
-+		 * waiting for CPU even when the CPU was idle.
-+		 */
-+		p->se.vlag_seq = rq->cfs.idle_seq;
- 		enqueue_task_fair(rq, p, ENQUEUE_WAKEUP);
- 	}
-
-
-So I decided to run some tests. This review is getting too long. Hope ya
-didn't get bored reading :-).
-
-I'll again use the same thing that I used on 1/20 for migrating TA. But
-this time I'll watch idle_seq and vlag_seq.
-
-Well yeah the bug happens. The fix seems to work. Although I didn't
-prove it. I could run more tests tho.
-
-What y'all think about this? (Prateek, Vincent)
-
-Now I'm gonna sleep. I'm probably going to worry about 90% of the things that I
-wrote when I wake up.
+Best regards,
+-- 
+Igor Velkov <iav@iav.lv>
 
 
-Cheers,
-
-Kayra
