@@ -1,69 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797294425;
-	b=qD2ODKHnashq8cosH2dHFOL84K0FDi1B8G/RJFCzMw6XTV9wIqegk2Ko5mxY0WgfzBK6
-	 9ZC6iLWc2XE6a8eBYi1JG1HLqF0Qtj4X1veN9wnmAhaOxLfYhNRL5mCN3BxzoyBzB8QVY
-	 JCmY5jN+1K7ReqMqufP7H+WhKEDRbkampbmveDaz95ojsqLSVfBiAA+hoDF/Lh7CB2uTC
-	 /lH/mkrASQGWdWS+kXChSqlpZaOq7ikX68yffDFpM8UAJ3frl2GU3C2hddJMX2VPo0Fl4
-	 74LGaf+ekxa5NhB3kIc2ZdhqvpAy5owAAX1WcRIo6Yini4Ch2VROIyHs1hF4wA9dR+g==
+	t=1797295258;
+	b=ADG+WtC1jLDijxLRh3YG5IEH7zZJK+5EXy9w7wN/ro4JX39I6E/++FZtyjZ3TeP1Rk9l
+	 7pmcYwta810oIGUBFKpmkJ0MOEbLsXEYA/3pSh8BqAI+S39AleB67mc/lWX7mwHNTZico
+	 2RhvJeXIBoenuow6ZkKW2EhXmV/RU9nauiKdCYoAJFGPBlASfexGrIhbBKO4FDSACHk2K
+	 /Oh70+KDs2b0+Yf4bYwYOfX8W/s8Lcf7yTNwU1kwynn+VneMpepfh57krcLD/37Soz1IN
+	 ldkL7k2u6CkRXwKHeS7xwoEMQ/THJQ+cu/HzDGUTvn7qprEuVGwuyE5TauNl++LYc5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797294425;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=PZy3AP1ToDB5YVHJ72fAMocBe6oX8cBX7FQ7RIQZePg=;
-	b=GUhBMRbkt4qS8+mXPWltPDpHzLUYT0JSbLXbTkPGUpH9s5htdI27YaXC3nf91zMpJ/2p
-	 H8EzB7bF5b8jHpbasW07DGVROhtH9AyxwLJW/BAOMwk0A5/+5tMjI3kuE+uIMIeZRn+oQ
-	 S234a2PpMpPmsaq9np+W0XEqjL5Us4cj19QD/j2uHXzW5i6Zclh3xQEe/Nl48VhBjlqI4
-	 Mn+UbT3dtCyiu+J6V9vGVD49QUlB+F0nr/njxEsepd12x2dcxbnkU50z896NCZyxjysVP
-	 GSWCFEIDNWTzN0G9bXuiEy7zUl/YiOrJrhCatk7k8aYBzqC//yLl+EYjBQh6YDuTmCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797295258;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=WqOdyocQjKh9fDMO9nA781EbXTEH/YfBlU2+vCMuZqs=;
+	b=UX6mYY0K1w7Mq3Vo8qHSt1LK8cZ/edLuKHi7a9PATidcLuohHZALU9a+iGXlXZgUalyw
+	 UVTDpPOKUrt5x2zGFyHWMlaNmHvaU5N6x+gp6OiRDiSujPuQP234Quh9Jol1EY5DbVNmG
+	 TiZAw4pg3yz0gosNJ5BggwoqlYDOmMCTL4D+wWtB/FCCUfmsuFH94m+dutGIeQx1kQG5z
+	 m2Mo3GZLKXNFHnwR13FSA1GFfnqAk32uXXpMUlxvdb/9v/fSylY8zb2CEnXOSW91uDXBz
+	 wuBxlyk6ZXIkrCKQDPnjtro8Yk5eozBHRmqybEcBNdlfExtpoRH9vhosWrpUCSQUB4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDkVJ0gn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMcGMzR2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A010606A31F;
-	Tue, 15 Dec 2026 00:27:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA9C9606A339
+	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 00:40:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDkVJ0gn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5ACC1F00936;
-	Tue, 15 Dec 2026 00:27:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMcGMzR2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 939401F0156D
+	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 00:40:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797294425;
-	bh=PZy3AP1ToDB5YVHJ72fAMocBe6oX8cBX7FQ7RIQZePg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TDkVJ0gnYUUBvhqwD2oV8uWxWq1Otnky2HG2iiLp3E5CDHrFsbAQ8IlhFO3xu6Keu
-	 yWvbHdJMRInoOeBYQ1zQYhCZNclHEJCY6UE22sWIK2gYI7Hbkz202Da7ryjqx8veHl
-	 o8gfTG5M7BzZBe9LsNunbXRTsCn7rPp8lO6XgUUS5lF9mHZ6ivXuqefppFwUTvoSUz
-	 EdCsb5q6/JZ2ovYgZNjhOYhTW3j6tM0cNS4XbQ7Xntmux2XKlFqtKyehIPY/6LSTJQ
-	 4DrqQxwRwVcAIW3CHkm0wX608gr3pTxpilbOSOwjElOazV9dANyTlm1odIgOd4Obn1
-	 5zKoT0Ap/ZUxA==
-Date: Tue, 15 Dec 2026 00:26:59 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Xianwei Zhao <xianwei.zhao@amlogic.com>
-Cc: Guillaume La Roque <glaroque@baylibre.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	linux-pm@vger.kernel.org, linux-amlogic@lists.infradead.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Liming Xue <liming.xue@amlogic.com>
-Subject: Re: [PATCH v4 1/2] dt-bindings: thermal: amlogic: Add C3 CPU thermal
- compatible
-Message-ID: <20261215-spousal-shucking-a631a800c8d3@spud>
-References: <20261210-c3-thermal-v4-0-ed58dd074bd0@amlogic.com>
- <20261210-c3-thermal-v4-1-ed58dd074bd0@amlogic.com>
- <20261210-transpose-preachy-279a708743c6@spud>
- <2dae9610-0b8b-402d-b7d5-bba9598ed906@amlogic.com>
+	s=k20260515; t=1797295258;
+	bh=WqOdyocQjKh9fDMO9nA781EbXTEH/YfBlU2+vCMuZqs=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=mMcGMzR2JI9051xJoaW5MnXBVidqN3EiuNmWkKok7aIxJYDMNg9ygGqLInH+09zH8
+	 Jw8JkrCuoB8s7edX4z3RlZBKWRkJ65z0UrMQVlKSVbmfy/F5kd8F9CODCsd0v3xeF8
+	 Fv3Cc3x0l3sH3lskrS49VnxYfsDUi08UeYB91b0557OECzFCxk5O1irD7WZSM3dU8E
+	 vL7vfWbuBBbh1zcZ+Xw/Je4YwUnMPl7iXil6mgZGeowCbzXzwwHdBKoBmeSkaohuIR
+	 y64sTsTx4s5GDbkuSH2k5L6gT+GoOhdeXVVOAIU1kWKCRMkPcVqnEEArvqS8h1K7J6
+	 2XD8pH77Zkf1Q==
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-93f3c616c84so16203185a.1
+        for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 16:40:58 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEMrv4NYCU/8hfPlJJhCf0k+Ox28yfCGXTS0Gl3LUc3kmZiEpPtWYEoVxpMrRjMnrMwXRX5ow7FBA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9mepjtJm8cHIThsltBd2AZwpJhz24r98JStxyYF9ky6yNnh2ls
+	K2/7E/WYfubfnqz5d2jWTL7GhvbpEU39GWcWRdieTwuNXh4Pnk5R0+U9RvGuP0BhyA/R2Q1C0Kx
+	UXBa2hlu8OnRdbNIy/en0UOTO61YBx90=
+X-Received: by 2002:a05:620a:44d4:b0:949:bcc0:d05c with SMTP id
+ af79cd13be357-94caea9f512mr105055085a.51.1797295257144; Mon, 14 Dec 2026
+ 16:40:57 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -73,108 +59,81 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="V3WJndeXco59GnAt"
-Content-Disposition: inline
-In-Reply-To: <2dae9610-0b8b-402d-b7d5-bba9598ed906@amlogic.com>
-
---V3WJndeXco59GnAt
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+References: <20261208212023.2149318-1-song@kernel.org> <CAPhsuW6FLmAtYBzUWWJ71UeqPR1wn4jHF88cUOvPisU++74GzA@mail.gmail.com>
+ <CAPhsuW6G_AH7ShP5Q+M9p=-9vHAU0pTSkVOM4rv02sXVbDo8uQ@mail.gmail.com> <20261214152708.56270e66@gandalf.local.home>
+In-Reply-To: <20261214152708.56270e66@gandalf.local.home>
+From: Song Liu <song@kernel.org>
+Date: Mon, 14 Dec 2026 16:40:45 -0800
+X-Gmail-Original-Message-ID: <CAPhsuW7txohrcxJchv4SR6Kioy=s13=4XBi37+9e3Jnsnif2Ag@mail.gmail.com>
+X-Gm-Features: Aa3M54rbNiZCEQQQaUMllq_CYC6ksXeJZkoH3G58Izpif5TFpS3kc3YktOCgX3I
+Message-ID: <CAPhsuW7txohrcxJchv4SR6Kioy=s13=4XBi37+9e3Jnsnif2Ag@mail.gmail.com>
+Subject: Re: [PATCH v4 00/31] Move notrace from inline to __always_inline
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	linux-arch@vger.kernel.org, live-patching@vger.kernel.org, 
+	mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
+	ojeda@kernel.org, david.laight.linux@gmail.com, kernel-team@meta.com, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, x86@kernel.org, 
+	Juergen Gross <jgross@suse.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, bpf@vger.kernel.org, 
+	"Paul E. McKenney" <paulmck@kernel.org>, Frederic Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org, 
+	Tejun Heo <tj@kernel.org>, Dennis Zhou <dennis@kernel.org>, Will Deacon <will@kernel.org>, 
+	Boqun Feng <boqun@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	linux-arm-kernel@lists.infradead.org, 
+	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
+	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, loongarch@lists.linux.dev, 
+	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	linux-mips@vger.kernel.org, Yoshinori Sato <ysato@users.sourceforge.jp>, 
+	Rich Felker <dalias@libc.org>, John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, linux-sh@vger.kernel.org, 
+	Arnd Bergmann <arnd@arndb.de>, Guo Ren <guoren@kernel.org>, linux-csky@vger.kernel.org, 
+	Michal Simek <monstr@monstr.eu>, 
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, 
+	linux-parisc@vger.kernel.org, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org, 
+	Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, 
+	David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, Marc Zyngier <maz@kernel.org>, 
+	Anup Patel <anup@brainfault.org>, linux-pm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 11:37:43AM +0800, Xianwei Zhao wrote:
-> Hi Conor,
->    Thanks for your review.
->=20
-> On 2026/12/11 02:57, Conor Dooley wrote:
-> > Subject:
-> > Re: [PATCH v4 1/2] dt-bindings: thermal: amlogic: Add C3 CPU thermal
-> > compatible
-> > From:
-> > Conor Dooley <conor@kernel.org>
-> > Date:
-> > 2026/12/11 02:57
-> >=20
-> > To:
-> > xianwei.zhao@amlogic.com
-> > CC:
-> > Guillaume La Roque <glaroque@baylibre.com>, "Rafael J. Wysocki"
-> > <rafael@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
-> > <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, Krzysztof
-> > Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Neil
-> > Armstrong <neil.armstrong@linaro.org>, Kevin Hilman
-> > <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, Martin
-> > Blumenstingl <martin.blumenstingl@googlemail.com>, Daniel Lezcano
-> > <daniel.lezcano@kernel.org>, linux-pm@vger.kernel.org,
-> > linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org,
-> > linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-> > Liming Xue <liming.xue@amlogic.com>
-> >=20
-> >=20
-> > On Thu, Dec 10, 2026 at 05:59:49AM +0000, Xianwei Zhao via B4 Relay wro=
-te:
-> > > From: Xianwei Zhao<xianwei.zhao@amlogic.com>
-> > >=20
-> > > Add amlogic,c3-cpu-thermal as a variant of amlogic,t7-thermal in the
-> > > thermal binding.
-> > >=20
-> > > C3 follows the same thermal data access method as T7, allowing it to =
-reuse
-> > > the existing driver implementation without additional driver changes.
-> > >=20
-> > > Signed-off-by: Liming Xue<liming.xue@amlogic.com>
-> > What did Liming Xue do? You're submitter and author, are you missing a
-> > co-developed-by?
-> >=20
->=20
-> Will add co-developed-by.
->=20
-> > > Signed-off-by: Xianwei Zhao<xianwei.zhao@amlogic.com>
-> > > ---
-> > >   Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml | 4 =
-++++
-> > >   1 file changed, 4 insertions(+)
-> > >=20
-> > > diff --git a/Documentation/devicetree/bindings/thermal/amlogic,therma=
-l.yaml b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
-> > > index e72cb39ac635..d125e92742a0 100644
-> > > --- a/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
-> > > +++ b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
-> > > @@ -21,6 +21,10 @@ properties:
-> > >                 - amlogic,g12a-cpu-thermal
-> > >                 - amlogic,g12a-ddr-thermal
-> > >             - const: amlogic,g12a-thermal
-> > > +      - items:
-> > > +          - enum:
-> > > +              - amlogic,c3-cpu-thermal
-> > > +          - const: amlogic,t7-thermal
-> > >         - enum:
-> > >             - amlogic,a1-cpu-thermal
-> > >             - amlogic,t7-thermal
-> > The a1 falls back to t7 too, so please combine the entries.
-> >=20
->=20
-> A1 cannot obtain the temperature value via SMC. A1 is an earlier chip, and
-> BL31 does not implement this functionality, so the temperature value can
-> only be obtained via registers. Therefore, it cannot fall back to T7 here
-> and must remain as is.
+On Mon, Dec 14, 2026 at 12:27=E2=80=AFPM Steven Rostedt <rostedt@goodmis.or=
+g> wrote:
+>
+> On Mon, 14 Dec 2026 10:48:15 -0800
+> Song Liu <song@kernel.org> wrote:
+>
+> > On Wed, Dec 9, 2026 at 11:24=E2=80=AFAM Song Liu <song@kernel.org> wrot=
+e:
+> > >
+> > > Hi Masami,
+> > >
+> > > Could you please review this version?
+> > >
+> > > Hi Steven,
+> > >
+> > > How should we proceed from here? We are already at 7.4-rc6. Shall
+> > > we add this to linux-next soon?
+> >
+> > Hi Steven and Masami,
+> >
+> > Could you please share your thoughts on the plan for this work? If we
+> > decide to delay the set, maybe we should land some of these
+> > s/inline/__always_inline/ changes soon?
+>
+> I would rather have each of the subsystem maintainers pull in their own
+> changes. I could take the ftrace ones now too.
+>
+> If they do not and they have no objection, I could get this ready for aft=
+er
+> the merge window and make a release shortly after -rc1 or -rc2 comes out.
+> Then we can give the maintainers the rest of the release cycle to complai=
+n
+> about it.
 
-Oh I screwed up here sorry. Obviously the enum is not something this can
-be folded into, I am not sure why I thought it could.
+Sounds good. Let's try to land some changes via subsystem trees.
 
-Sorry,
-Conor.
-
---V3WJndeXco59GnAt
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayCJUwAKCRB4tDGHoIJi
-0iSYAP4iYkMKy2SF5TkB9sXNzHBDL8GuNdt8yo4VFN3mUfwE1QEAgIBMIsgqkThj
-TeMpMkdTrzrCUojWZfxhAX9VqdoQUAY=
-=eIAW
------END PGP SIGNATURE-----
-
---V3WJndeXco59GnAt--
+Thanks,
+Song
