@@ -1,103 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797366091;
-	b=Cl0AVfHqbCnGlJnmZAoea/7IOD4qJqTqrp4OaP5hSbqMiXloERZcgDLGIQ5c3ncRlFVR
-	 PXghMUqNNqvIMLkHbiQFMaOmUoVCevPVb6ZfmlT9AmAhFSE/vq9Be5J4ox+QoRGlDW6xs
-	 TCXPxbEcO9alU1w+zuyyv12ZkPfGPcy1jS6ud3q1xdLfvc/VpQ1ZKFB9T90sk02u2NNHW
-	 IsxTI6ov2Pz/oqgTryKZVN2a17ZFgQF5va8amtsejA3yUnheI9lYp99fLuWLrk6/pd9sM
-	 LR3NgJ73gpJg1WjBB+wgmgwDWn6Hhc8BQ8wZLkXIPjhmHF2gbarhUsx0hWjio4GT/2A==
+	t=1797367257;
+	b=w58JQhkyjTSautodjSmsVEnFJwPDGTmzJObfhnutBtPjeK4q1efrDSOQ7ii6B7oj9AG1
+	 IBJneOr8wviDkSHdja1skQG5ewtoUeXjWEHNxKbXKA97A1bfSX1t1rSBRxoIWR8xO9x2R
+	 JYl3J7uXYoQSq/7kKOsMXQNyxRjNKV0MKWzeAVqCYnuVWZenqZL4BFXO1HeHlIhyidlfm
+	 27DkRr8zKy5M5eUpsztQayp8hUd1UeQNri16gRq/JxDU6HaFJ+9MAipxVuiKRAWQV0H/R
+	 GBRMAhoSh5W/yJaaNjvdL8MNGG60yEMVnU5cv38bYtvzTki0ETj63NL26GvSQ6J45Rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797366091;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=QBNDKaYA79i4awbeOxLv7kEgbZgiM+U3+qzYO+Y+0dI=;
-	b=j3lFXgihyooMBjVCOrb5usFpXwJKiUI1TwkSqqChO3NFdd3dbc3DMjEeL27B0fjIjS3M
-	 z9u7Y74oL/rqe25IHitOU0aiL90NOPfGsG9KA7Hif1KanPHaOXjDyAPfyiRukPtGn8HW7
-	 SBkR++sPBiLhNB4T5m92UMblzN7UhxrqZu6cDRg1rZL4lnifnCTiwOkLtBaSklldVr5jB
-	 NsRfsHrDz8Py3odN82MambP0OlU3JMCrUqD3LHlvvjZez/KyNJ8gGqfN/DMjPmtOHryQ5
-	 +XlPjFFEHYkAGBy9S65355qHPFxAZkkdiSjahoo6G08B6Fsd2G1kNkKVpjonuo01iFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797367257;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=jLEipj5LLcPBKwkGhZQGxBr2vpSrXM+RhM2Mjqv2f6A=;
+	b=CYBvt9v9l9Ir8KL8zxI2IC94k8kUEdCRxkGkg87UhmmVIqajaJUKnjpVUMwaMDbURipG
+	 Lr/QjLtI6+ueJ7T6IMzoFMQldZz17utezi+BXlcTO2uk5EtLZKhQmdrhrtwfCN9yjAOi8
+	 evKUYZV6/JBB/mdaFEq33smTh9AvV0V3FkTtqPUWcgKeZPX30pgMBn/4gkl1mS+hYEXZP
+	 PA7MkBo6HoPLFzTX7WC39BfroxbVutI4Ujm6KK8zlNqne86tG3Qh0z0e3X+BUS15TE/lG
+	 9lIsg7R4IUAF2/yV+YZQxiUq+EVhBgAv8MD/NHV5cIiEKUEXqeaMEjQ9Be+/U5EC7IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="nCM/FgqH";
-	arc=none smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOsKixhQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4846A606A31D
-	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 20:21:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4846A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE369606A31D
+	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 20:40:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=nCM/FgqH
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce146f2b8f9so596907a12.2
-        for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 12:21:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797366090; x=1797970890; darn=vger.kernel.org;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QBNDKaYA79i4awbeOxLv7kEgbZgiM+U3+qzYO+Y+0dI=;
-        b=nCM/FgqHR39zGawGNQZlx1xFJCGujsI7UdtDMFwAp/QV10MCBT7AZwjORlkTaqIWqL
-         b5XliUQ01Ybft/QR2KjmJ0zh5SOLlW9Fpa0hBXxpRMaLo0JQTUhpcdELkI9kLfTozF6Y
-         bUSvhZB9M44oE0I2OvXp8YHmcuCjwYZKW0P4/EWwLnyV4SsayUp34mh5c2WVOPUSgZUk
-         VOphDi1m0Avu/SOJ2vwHLH1G1rJ2IyJh9TV5RtGVCYtZ0fGk3TdwRT0T64WbAZvtZyRe
-         HbITO22dFOTrvmsZ5Eq3Og74MxtqHcza1rA3nBqptzliKZejvUBsFL3T6afcfcaLYbji
-         oDYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797366090; x=1797970890;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=QBNDKaYA79i4awbeOxLv7kEgbZgiM+U3+qzYO+Y+0dI=;
-        b=fJvF6bamUm9jjDRSm5tVbFTdtizQxUnUUzKJxqFGdNOnpC2WnxUDLcswWAz4tIzmWL
-         obqCTmr46r7JeEfZpUKpcyZXK8KLrzCPfYmkj2k7DRoGKI4wUwT2WB9QbDFAPw3cgcg0
-         s34VKq3j3t/eRTmcDic+VXcPyXxSOvb5ilC/dYTEoplv2TnAtKIstDngj/UhMK8ymVwE
-         63/4F4pytpNkkExEiuqt4v5S4a1lgMesHpFk8jZpf1i5COX5Kqp8oNj5WHF4n6EDvrda
-         M2SLgQphevFUyWUIrLDzrPXoYA1Z5vzDhuMaTjrbx7w78z0AaEaGBuH9z6Uj8BVtYzMf
-         F0PA==
-X-Forwarded-Encrypted: i=1; AL+hErFD/dNLJZPZVpoRioTjwhbCbpjPxICoiD9r8zZJpg1I54CZfCzgvMzov7XXi7DUlKuSx5q1Ut2ZYQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFuEdv9Pk3jY0ZtbSkAe0ZoJHgG0RSp1GhZdECD8+eHPT5HDWqU
-	6IAlvh/2B+N6PViDeR4nexP4xapiZjxeF3TZzqfx0zohxjrhpqEg+s4zBhkZGZzXwcU=
-X-Gm-Gg: AZFdTZd8ZXwn39+8ow494TmvfJkUETAv+VF7fLqFTugBF+w4OYbiDXcm0vPbL17K5pe
-	dYyDRhr7S+mVImsSCbY4TkCr/1ZTl8E/RKEBOCnp5ONNCwOBNlZNML7N2glmMVR6lwGBFRokRpR
-	L1P0BFSLFkwCoOxxqHJmvdL//YinYyRRSGqMEnWIMHeLHTcDkbJoyutTnlXQvBZkBt7R1iAky91
-	EGbgACj/wa4+eRycPx+7lW0/U90NHh7VvnZUqjA/5YDEPyPZPpOe4k+RLruPO1Xd5lXLN3UpG5K
-	tMqeNPb4OQz3XnyfuorcOCfsQ84iJkYijCE/yTl4HL2XW/6VHhU4NUM3TQegzjD9z3B5P9SuoOA
-	sWKPSOC0OD8fazSvRNyzxK0K+jXY1de3OdUiUKxoMaHWaon9cSOHhYPvAEEzmGV37xnaIVrB7zM
-	MBcBX/7MuZXppVhZLO1rmCitvCHvPt2UEqIh/IR2Iei9GiKqrGawZneoPqw48U920+rpbTvcMo1
-	0kVmfMKinQb9I6knbNBe+vt8sFM8QNXc5mKx+s0yOWqVM70wmVa+aChhPaGZZDHQXl7TQnMN9x3
-	vzbBlaDzdGOgCBRf1iPGplQoof8qupDw9pWSvM7jj1ptYuI=
-X-Received: by 2002:a05:6372:4584:b0:3eb:affa:32c9 with SMTP id adf61e73a8af0-428585ff141mr48200637.0.1797366089648;
-        Tue, 15 Dec 2026 12:21:29 -0800 (PST)
-Received: from localhost ([71.212.200.170])
-        by smtp.gmail.com with UTF8SMTPSA id 41be03b00d2f7-ce3dae66eaesm244496a12.8.2026.12.15.12.21.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 12:21:29 -0800 (PST)
-From: Kevin Hilman <khilman@baylibre.com>
-To: Ulf Hansson <ulfh@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Sudeep Holla <sudeep.holla@kernel.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.org>,
- Christian Loehle <christian.loehle@arm.com>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>
-Cc: Scaria Kochidanadu <s-kochidanadu@ti.com>,
- Maulik Shah <maulik.shah@oss.qualcomm.com>, linux-pm@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH v2] cpuidle: psci: Allow domain idle states in s2idle for
- all CPU idle states
-In-Reply-To: 
- <20261117-topic-lpm-psci-domain-callbacks-v2-1-744884105846@baylibre.com>
-References: 
- <20261117-topic-lpm-psci-domain-callbacks-v2-1-744884105846@baylibre.com>
-Date: Tue, 15 Dec 2026 12:21:28 -0800
-Message-ID: <7h7bhal2gn.fsf@baylibre.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOsKixhQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB47D1F01564
+	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 20:40:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797367257;
+	bh=jLEipj5LLcPBKwkGhZQGxBr2vpSrXM+RhM2Mjqv2f6A=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=cOsKixhQo8Zp3ex0BnXvfpeIDceIdgVtw06VCHHLypbB+SFSLlEF35E30kfNpc1QV
+	 Bo3YG2pcnjxnd0uWmR3bEocP/KzOwWFUj+74QhhVMCAqZwEZTEuhq1UewcPTFK4fo8
+	 IXAxwAVtl8tvH1dEFAtZbN0yuB+ZzTUJu2OiS62xkJ7H9uflj8YtCR9/AmSmMkGydi
+	 hn7WvZx/rS6CNty3llS4e0ngGnm0hcCDoKYk2Ja0MKgPjO/cx+z2Lc/LtQ84lWsJt8
+	 z7heGqSsrAxdHSdtXuQu3puKvSU2TIEHzvtm/BSMzmD79A2vXLXVCLCAf7eNjRYVFT
+	 V47FV+uYzf7jQ==
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c51c54a17eso1130906e87.2
+        for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 12:40:57 -0800 (PST)
+X-Gm-Message-State: AB4q+uEyckALXr9KKEYUqhF2osjP0Xjl0SKIBtRqoHwYFXka9O3rhGhG
+	adhaM7Qm3EiROmPACju9dW3F1aq+OedEqe7Dk1TkmEXdi765KEoKpNcSNjtPUc5foe+Tnx+ZLz0
+	2bCdz4ny3+a2DgEguGY/kIv9ijidG0UU=
+X-Received: by 2002:a05:6512:3d12:b0:5c3:a6fa:4f27 with SMTP id
+ 2adb3069b0e04-5c54bca410emr160092e87.8.1797367256187; Tue, 15 Dec 2026
+ 12:40:56 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -107,38 +58,124 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+References: <5127992.GXAFRqVoOG@rafael.j.wysocki> <3457133.44csPzL39Z@rafael.j.wysocki>
+In-Reply-To: <3457133.44csPzL39Z@rafael.j.wysocki>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Tue, 15 Dec 2026 21:40:44 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0gO+_4rxs7e2HbOTpkzdmkTpTD2sn+fauVy1fV-CdL0pg@mail.gmail.com>
+X-Gm-Features: Aa3M54rlE_BX_S6EQhf7dVA3EsxEveyeKqHtzeyaQGl8Q2rEVdYbpwC_O9wIkwc
+Message-ID: <CAJZ5v0gO+_4rxs7e2HbOTpkzdmkTpTD2sn+fauVy1fV-CdL0pg@mail.gmail.com>
+Subject: Re: [PATCH v1 03/14] ACPI: PM: Make acpi_power_transition() check power_resources
+To: Linux ACPI <linux-acpi@vger.kernel.org>
+Cc: Linux PM <linux-pm@vger.kernel.org>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Elijah Mock <elijah@elijahmock.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Ulf,
+On Tue, Dec 15, 2026 at 8:44=E2=80=AFPM Rafael J. Wysocki <rafael@kernel.or=
+g> wrote:
+>
+> From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+>
+> Since the majority of acpi_power_transition() callers check
+> power.flags.power_resources before calling it, add that check to
+> acpi_power_transition() itself and remove it from those callers.
+>
+> No intentional functional impact.
+>
+> Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 
-In the v1 discussion, you pointed out that genpd needs to know about the
-per-CPU idle states, since it can otherwise select a domain idle state
-that doesn't fit the state of the CPUs below it.
+Sashiko wants me to modify this specific patch:
 
-While testing this v2 on a TI AM62L, I was able to reproduce that. When
-the CPU's power-down state is disabled through sysfs, or excluded by the
-QoS limit while a domain state is not, the CPUs only enter a retention
-state in s2idle, but genpd still selects a power-off domain state above
-them.
+https://sashiko.dev/#/patchset/5127992.GXAFRqVoOG%40rafael.j.wysocki
 
-In OSI mode, the TI firmware rejects this state, so this series still
-works as expected.  However, s2idle keeps retrying it until wakeup so
-there is lots of wasted cycles repeatedly attemping a PSCI state that
-the firmware rejects.
+and I'll do it later.
 
-To address that, I've posted a separate series that lets genpd know
-which domain idle states keep the power, and which devices (here, CPUs)
-are suspended in retention, and limits the domains above them to
-retention states:
+The series is targeting 7.6 anyway.
 
-  https://lore.kernel.org/r/20261215-topic-lpm-genpd-retention-v1-0-733b7cdacbd2@baylibre.com
-
-There's no build dependency between the two, but the new series keeps
-this patch from hitting the case above. It's also a first step towards
-making genpd aware of the per-CPU idle states, limited to s2idle for
-now, like this patch.
-
-Feedback on both would be appreciated.
-
-Kevin
-
+> ---
+>  drivers/acpi/device_pm.c | 28 ++++++++++++----------------
+>  drivers/acpi/power.c     |  3 ++-
+>  2 files changed, 14 insertions(+), 17 deletions(-)
+>
+> diff --git a/drivers/acpi/device_pm.c b/drivers/acpi/device_pm.c
+> index d975700936e8..b931716a7e99 100644
+> --- a/drivers/acpi/device_pm.c
+> +++ b/drivers/acpi/device_pm.c
+> @@ -227,16 +227,13 @@ int acpi_device_set_power(struct acpi_device *devic=
+e, int state)
+>                                 goto end;
+>                 }
+>
+> -               if (device->power.flags.power_resources)
+> -                       result =3D acpi_power_transition(device, target_s=
+tate);
+> +               result =3D acpi_power_transition(device, target_state);
+>         } else {
+>                 int cur_state =3D device->power.state;
+>
+> -               if (device->power.flags.power_resources) {
+> -                       result =3D acpi_power_transition(device, ACPI_STA=
+TE_D0);
+> -                       if (result)
+> -                               goto end;
+> -               }
+> +               result =3D acpi_power_transition(device, ACPI_STATE_D0);
+> +               if (result)
+> +                       goto end;
+>
+>                 if (cur_state =3D=3D ACPI_STATE_D0) {
+>                         int psc;
+> @@ -466,15 +463,14 @@ int acpi_device_update_power(struct acpi_device *de=
+vice, int *state_p)
+>                 if (result)
+>                         return result;
+>         } else {
+> -               if (device->power.flags.power_resources) {
+> -                       /*
+> -                        * We don't need to really switch the state, bu w=
+e need
+> -                        * to update the power resources' reference count=
+ers.
+> -                        */
+> -                       result =3D acpi_power_transition(device, state);
+> -                       if (result)
+> -                               return result;
+> -               }
+> +               /*
+> +                * We don't need to really switch the state, but we need =
+to
+> +                * update the power resources' reference counters.
+> +                */
+> +               result =3D acpi_power_transition(device, state);
+> +               if (result)
+> +                       return result;
+> +
+>                 device->power.state =3D state;
+>         }
+>         if (state_p)
+> diff --git a/drivers/acpi/power.c b/drivers/acpi/power.c
+> index c77342a584f0..c70e415dafed 100644
+> --- a/drivers/acpi/power.c
+> +++ b/drivers/acpi/power.c
+> @@ -854,7 +854,8 @@ int acpi_power_transition(struct acpi_device *device,=
+ int state)
+>         if (!device || (state < ACPI_STATE_D0) || (state > ACPI_STATE_D3_=
+COLD))
+>                 return -EINVAL;
+>
+> -       if (device->power.state =3D=3D state || !device->flags.power_mana=
+geable)
+> +       if (device->power.state =3D=3D state || !device->flags.power_mana=
+geable ||
+> +           !device->power.flags.power_resources)
+>                 return 0;
+>
+>         if ((device->power.state < ACPI_STATE_D0)
+> --
+> 2.51.3
+>
+>
+>
+>
+>
