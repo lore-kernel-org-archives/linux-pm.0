@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797363863;
-	b=4rWcIWClTW3iYIgG8AQfmH1ErosB/ULBP5z9pH/lw4zjfSWGE4PP98cxIjxPDR3i/3VX
-	 KQoKovD15G3f1nzmaW0sbcKGk0cW0Jn44p6vUTBpSrQZcKIlrtMHaVZakZG0nY99qjc9z
-	 jP6cbPKC/1lKmuemEi2pn1Vstcdzw3MJUti4JqwPjVMIvYMwUxZIu3sbykGmrqeVZ0eIT
-	 UFRKMDi7JcS7AFzeR/G4oaaw37+Faut/2tUHPzNWUV51BZkEMWtr01QBlODGZRYb9h8NR
-	 r5ZuXBKzSER8n9efAS4LKZ0yRhhDlC/sxEwNHBxWiQmFjkdg9iAVn/pArG3fN4vc/Yg==
+	t=1797363866;
+	b=D2DQ6wnP7pg7fu00ij/fhiOYKr0XlNTrfAu9+PlKnd20hd5mtkcqrAAQ//Cijf7tDoBU
+	 Gb4lxFXUgZB/MTny+lGwqab6rAawpS6lnxjnsrcClnVFImQGY+/yFNXRycUcIb2V7Pr55
+	 J47HPvlPLDXDlfuZtDD2eaza/5iEujW+3jlgown+gPf5GQhFS2qAV9Id+kQFawZO78yej
+	 6kOuygyNjGsQ5ebNh6OCWnY0hOsDxANY22r5FhzxzBxqsM8/YqPXLHFBUl8H3J5FlU9gP
+	 VKQeXAfapu2C2/DKSazhJGdAQGd3CpDjXQ/X9TbKXbqcHgm4SkifKCv8nSBgCn3klNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363863;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797363866;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 Organization:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type;
-	bh=Gp7+J5+PnoHHTfXRwoJAGOVRodUbTdnrnmNEyxzLTSE=;
-	b=nAKhETFa1cTSRYfWk+ftRQzIcN4/mRaCxiqAfEufdNo6lxDIgXn/sNjXfjXpFihLXEz6
-	 /Nd1SJaOkYzKnl+0VJm0l36ls+XCujhyUW2aTqcVasBq1r5z0ZlKjhnsUIdJhVLtMhIrT
-	 3romHKWS0dPrzI8PmhRPbXuPtUU9oSvmXV0LN1P+OMOeTd6TcOXev3gBFa5RBEl0j8+p0
-	 X89YuJuOOQ+0qkyaiIjDgC2TOyBnT4YOkcryKDtmpysu8vC7fXk86oFln7TBLzKnssLps
-	 vLjB+owNQEb4D1Q/vEsrVNNMsD58ej9I95ytP+VqizbuS1j6B7SvXQEwbaKc19p1suA==
+	bh=tXiI2UTj9LL3OZQfaZylYXIn+6pK90BgGJnslzEnrtc=;
+	b=GLcNQh18TQWUHVGZ+T5w7htuNBSaVamIeZzQeYJ8NRLGKUFb4IJZF/BA3mIyRmEMxv4P
+	 eKaG5+BqWxH7+lG4fcI7uF2sNUhvm0y9Bjt7ThrgpT/hx0C8cMGLGOwsPJidLR0mlVoia
+	 IV3tPuydS4CnS+qsqbtyhDAVfmiGCjWT/S3ZOITJE9FFJFbHi937xcvC6S0IzdYZiuZFM
+	 aY1GHFVCMfqL7fq2JoH9oR0ASKSm47MS75PVg9MgEzJ26MrebzbZk1C2/1yoDa7GBIeO6
+	 wmSE+bz/7SvmUhBAZYPV0H5e0CPv3NKtCtE5VjsF0MV1eyggBM5BZ6M3hTQQuAMcvTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IXTuzlRR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SP/rZc7X";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAAB2606A338;
-	Tue, 15 Dec 2026 19:44:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2271606A6AB;
+	Tue, 15 Dec 2026 19:44:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IXTuzlRR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0192E1F01566;
-	Tue, 15 Dec 2026 19:44:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SP/rZc7X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95CF71F01564;
+	Tue, 15 Dec 2026 19:44:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797363863;
-	bh=Gp7+J5+PnoHHTfXRwoJAGOVRodUbTdnrnmNEyxzLTSE=;
+	s=k20260515; t=1797363866;
+	bh=tXiI2UTj9LL3OZQfaZylYXIn+6pK90BgGJnslzEnrtc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IXTuzlRRzVzjSh8tRMZLEG+5sJ0yx7z8L7WgFOe+rwtb9y26DBuRZ0MU0OwtQmn0F
-	 /SBRwkYK3rPtGGNYLfiYh94SIZME/uPIGBiFpa2Eldb+6VNqQxzgzJaducawACyPjQ
-	 FW2VzIEJmsRMsSn+T7jPDCguCVBEBbLAwSO453Q7VubCbldKs1N79CkNAmMWxqTgud
-	 f++G7uPW7w44mtaonYkFQWMAMWSWC5TODrOgwjNBIWRwZCwZS+uLJa56PadDHtTBv3
-	 FfSfvE86AnMGmPagJnunrPksvptyoJVc00eNFrIi270+gZEIjdVVipvxdSoXpeMr2j
-	 5PRWwMJqCGWbw==
+	b=SP/rZc7XXVDbMi7admxO56PlWetTMXusi5HiUf0NARlmiDqvZTnbsW5a4Dbw88jnn
+	 /soy7wq5q5QZ6dB2k9oxgzaycYgtlnwVTSULHa9pHNb9UiB/zwYrO8bhFx/gCePMWW
+	 N3TWmUrDkM/6XH2v+XmdNbxdWEqti7K52CM7zIMmyu8efOA6g1/FOyIlpXDpYFdwbE
+	 avjDUIRclxp3cb12UoWPrsqGuYPtAxud4GCneJjH5W7WBSJN7FoKmNCCR6KL9QwA4a
+	 sXjCflUXpCnJz/7Uma2pY6nT3LTFJhnyhHuj9MtD/I9dp0SWBsfkggMndACq3xbqKS
+	 TWFzK150G2//A==
 From: "Rafael J. Wysocki" <rafael@kernel.org>
 To: Linux ACPI <linux-acpi@vger.kernel.org>
 Cc: Linux PM <linux-pm@vger.kernel.org>,
  Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
  Elijah Mock <elijah@elijahmock.com>
 Subject:
- [PATCH v1 13/14] ACPI: PM: Clean up local variables in
- acpi_power_get_inferred_state()
-Date: Tue, 15 Dec 2026 20:38:58 +0100
-Message-ID: <2299855.Mh6RI2rZIc@rafael.j.wysocki>
+ [PATCH v1 12/14] ACPI: PM: Fold __get_state() into acpi_power_update_state()
+Date: Tue, 15 Dec 2026 20:38:19 +0100
+Message-ID: <2734710.Lt9SDvczpP@rafael.j.wysocki>
 Organization: Linux Kernel Development - Intel
 In-Reply-To: <5127992.GXAFRqVoOG@rafael.j.wysocki>
 References: <5127992.GXAFRqVoOG@rafael.j.wysocki>
@@ -67,41 +66,63 @@ Content-Type: text/plain; charset="utf-8"
 
 From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 
-Move declarations of two local variables in acpi_power_get_inferred_state()
-to the code block in which they are used and drop unnecessary local
-variable initializations.
+Since acpi_power_update_state() is the only caller of and effectively
+a wrapper around __get_state(), fold the latter into the former to
+simplify the code and reduce its size.
 
 No intentional functional impact.
 
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 ---
- drivers/acpi/power.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/acpi/power.c | 22 ++++++++--------------
+ 1 file changed, 8 insertions(+), 14 deletions(-)
 
 diff --git a/drivers/acpi/power.c b/drivers/acpi/power.c
-index 362a483ffd04..9b250edb8dd9 100644
+index d5d43ef64d1e..362a483ffd04 100644
 --- a/drivers/acpi/power.c
 +++ b/drivers/acpi/power.c
-@@ -772,9 +772,7 @@ int acpi_disable_wakeup_device_power(struct acpi_device *dev)
+@@ -189,33 +189,27 @@ int acpi_extract_power_resources(union acpi_object *package, unsigned int start,
+ 	return err;
+ }
  
- int acpi_power_get_inferred_state(struct acpi_device *device, int *state)
+-static int __get_state(acpi_handle handle, u8 *state)
++static int acpi_power_update_state(struct acpi_power_resource *resource)
  {
--	u8 list_state = ACPI_POWER_RESOURCE_STATE_OFF;
--	int result = 0;
--	int i = 0;
-+	int i;
+-	acpi_status status = AE_OK;
++	acpi_handle handle = resource->device.handle;
+ 	unsigned long long sta = 0;
+-	u8 cur_state;
++	acpi_status status;
++
++	if (resource->state != ACPI_POWER_RESOURCE_STATE_UNKNOWN)
++		return 0;
  
- 	if (!device || !state)
- 		return -EINVAL;
-@@ -785,6 +783,8 @@ int acpi_power_get_inferred_state(struct acpi_device *device, int *state)
- 	 */
- 	for (i = ACPI_STATE_D0; i <= ACPI_STATE_D3_HOT; i++) {
- 		struct list_head *list = &device->power.states[i].resources;
-+		u8 list_state;
-+		int result;
+ 	status = acpi_evaluate_integer(handle, "_STA", NULL, &sta);
+ 	if (ACPI_FAILURE(status))
+ 		return -ENODEV;
  
- 		if (list_empty(list))
- 			continue;
+-	cur_state = sta & ACPI_POWER_RESOURCE_STATE_ON;
++	resource->state = sta & ACPI_POWER_RESOURCE_STATE_ON;
+ 
+ 	acpi_handle_debug(handle, "Power resource is %s\n",
+-			  str_on_off(cur_state));
++			  str_on_off(resource->state));
+ 
+-	*state = cur_state;
+ 	return 0;
+ }
+ 
+-static int acpi_power_update_state(struct acpi_power_resource *resource)
+-{
+-	if (resource->state != ACPI_POWER_RESOURCE_STATE_UNKNOWN)
+-		return 0;
+-
+-	return __get_state(resource->device.handle, &resource->state);
+-}
+-
+ static int acpi_power_get_list_state(struct list_head *list, u8 *state)
+ {
+ 	struct acpi_power_resource_entry *entry;
 -- 
 2.51.3
 
