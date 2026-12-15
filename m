@@ -1,56 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338292;
-	b=2hcSS9/SwkIMN7RqUg+ODF7VVV9SD4BbOHr4R9p74Hz/F2OgGcjq5FX0FSKZBOchbI4F
-	 ADgYErmTfUfuX0+4lZSyzcTsh3+Ij4NDgjjx9xwxRsqRLJ98T32yNzKhO8Uu1NO1ZOhIK
-	 Fgz70AQxC6BFQwzIubBnnF6re+jj5T+0ig/GTFiqCqlpiSNYUuiX5GZpgnWINMLqzwZep
-	 1rI9mME3LjzvKO1Pa+1p5I6+49DiJ0VtgMrCCNR/MpYAnDifJgecRDpHcZK0m+4Z0MVjb
-	 jhyuiXSLQFopEiSKBAZf6Y+Zs8ZuOPngJQpY2QfZH2M/guiO0R8ZiqDAkqisaNf65dA==
+	t=1797338676;
+	b=saZZgH+KOt6I/yVlsoXxRocZIuCOZvppdn2RmzYMFSfUhHZauytck4KbYNISwOLKARXY
+	 wL/WV94NDA/hlbPkMgr+WgwLPnsE4yoI5HAGRbD6RdsHY/X1SA3Gg7nwAiNT8mW9aitzp
+	 neekpQqI/+daFFJpGBwaZ4ZWkd/EAZZWCN2AgKALMYoEr6EJ5Uipju3hR7yf4yecfeg00
+	 ohD7I+YudpeYUoHLj8ENn/b+f8dn/Ws2Us9D543OoWl0D+xPmGBXdbqQxwBDIzjG6HHCT
+	 8ubYIUTI64OuOYZ2adnJcpqBEDQdX8740bF4J33xLg+vpP+csmjHtpGJcJZXE0cblhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338292;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=G4v/U9uGL3wtVzz7Wn3C1clHUlI5LLQquOZAwbg66YI=;
-	b=uZ9BGXAIFkCcntrm9EMS26Q8olj2c5pyEzdlpRz/dS8MKuT9t9kmbCTd3R55AkiUgSWU
-	 0tu7K2mmFRG/FWdj9/gikq42+M8zi4iqntCDEwOb9X6grNHF3SN+hKLJ1rLdTAFo/xq5D
-	 jCU7XFws7mIZWuLilxNCrqBKZ342KnwzmniSb7kbI1F+c6X6m3vxnTT4OfrWsZXyqv2jg
-	 UD1S7zKNUM2nox3FRVm7AEgMyFBFGJCdMURgjtnwSz+z3NDMkc3ymRZ6yc0iTzm+2eui8
-	 rivnKRu4AJOt/VqPHtqpIY2jiKIw00Qjj7XXkqjmZcsLpUfFZGN30VZ/PgEAT051YsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338676;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=fjCWg/5+O/GoagU2/voSM/r6QWQ5G13G5t1Thj4Bvx0=;
+	b=PjdXoYCAUUHzCGm+0ktne+781ib+TnOZFQvHb4v60dfi6Ad5arY78hGRGefiGHQwEA5p
+	 Ci95oqVhiWBqICbPU3hbzbKd6QDFQofcqqhvHDcEKrqfjseuQktrcWuDCeyWvb10cXE6h
+	 5fd601ah8tkBwYLWg/4m2znTkcbhrHUjyHVz44QgSHzSJLPCFn/VfL3Yup8UWorKjHXDH
+	 lV0QqLwqRcL6sL0mWUF3EoL9n4T39w0ebsQqZqb1hF6OVScQaw+HL/flTeLWMDNCHJY2B
+	 nnkrKRQocEQ9Ej/LBvhY1hPh/cFmidfEdt8oy+oXDacHCvicoDEDjRTkI4SHPyhBkfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FlhTr7Qu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Cjht6ywx;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D264606A31F;
-	Tue, 15 Dec 2026 12:38:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 998CF606A31D;
+	Tue, 15 Dec 2026 12:44:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 998CF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FlhTr7Qu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F9761F00936;
-	Tue, 15 Dec 2026 12:38:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797338292;
-	bh=G4v/U9uGL3wtVzz7Wn3C1clHUlI5LLQquOZAwbg66YI=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=FlhTr7Qubjj3UZCVdbvLrQWsb6kYr57u/8OKFN9HOn+z7Qr1Hslq9Gnj0VITvHEwS
-	 QwzLCdqnE0373HLcopFipg3jIpZ9yFnxtLES/XO9jTFMqTY6FbhDEU8LD8mgaYHc5W
-	 QUO4eF1NxyoWTEP/tGrBUUpA9tbyfTCWVizhXyQCoiASYLBxLKZCA1qeZPuzIBXFK3
-	 /Dmfd8SCXxb34wIiblJwgmZk5MWy6gb3dtzL0hAQOTBXwGtmTix7sq0XIDI/9T8WIB
-	 kBLQtivrFWE7UJaBTy6bcHooyjtSEy6WAddNQa/ed+5ErRy9sJwpxHbw4PFEOHei59
-	 S7hLS/aypQ6xw==
-From: Vinod Koul <vkoul@kernel.org>
-To: Frank Li <Frank.Li@kernel.org>, Linus Walleij <linusw@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, dmaengine@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Ulf Hansson <ulfh@kernel.org>, 
- linux-pm@vger.kernel.org, Frank Li <Frank.li@oss.nxp.com>
-In-Reply-To: <20261123-ux500-dma40-powerdomain-v3-1-823bd3879d2c@kernel.org>
-References: <20261123-ux500-dma40-powerdomain-v3-1-823bd3879d2c@kernel.org>
-Subject: Re: [PATCH v3] dmaengine: ste_dma40: Use power domain for LCLA
- SRAM
-Message-Id: <179733828921.276377.12272167782682864671.b4-ty@kernel.org>
-Date: Tue, 15 Dec 2026 18:08:09 +0530
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Cjht6ywx
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=fjCWg/5+O/GoagU2/voSM/r6QWQ5G13G5t1Thj4Bvx0=; b=Cjht6ywx4bzP1ozlO5NaDSorgf
+	dVOppj8v8kcFeBH6jBtGj8caVn+AVjvEOLqd+02qFEgKAoizmlRLoY+iC5t9je/iIVqK2NHR9BzEB
+	JCQIQZuVxeZlt/Q1Gqqa214p5vQOTyl/kTmPfuRi/BDvmj3s5555DUF4RzsO/+R+hTKwxENN0Ay2K
+	WmNE60+TyyqZrA4Yk1AnpTpD92pRmGUXQNuEFFXOXYQVP6DWGIkmNtrxzVbURVHZfr7kbBXoVEva8
+	4FSnnU7NHsy9NQKwdQiK0CUJHmmCHmAS6ftFxTJiLlpBiRjY4m1zdJT3lIWzhIddQCB7uIc0/ym8E
+	GYb8kg1Q==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdRtF-00000005b5t-1qxU;
+	Tue, 15 Dec 2026 12:44:21 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 6411330024A; Tue, 15 Dec 2026 13:44:19 +0100 (CET)
+Date: Tue, 15 Dec 2026 13:44:19 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: mingo@redhat.com, juri.lelli@redhat.com, dietmar.eggemann@arm.com,
+	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+	vschneid@redhat.com, kprateek.nayak@amd.com,
+	linux-kernel@vger.kernel.org, lukasz.luba@arm.com,
+	rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org,
+	void@manifault.com, arighi@nvidia.com, changwoo@igalia.com,
+	sched-ext@lists.linux.dev, qyousef@layalina.io,
+	christian.loehle@arm.com, pierre.gondois@arm.com,
+	sshegde@linux.ibm.com, kayracizmeci@gmail.com,
+	tim.c.chen@linux.intel.com, elif.topuz@arm.com,
+	qiliang.yuan@linux.dev
+Subject: Re: [PATCH 16/20 v4] sched/eevdf: Try to push misfit task on a
+ better CPU
+Message-ID: <20261215124419.GA2160990@noisy.programming.kicks-ass.net>
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
+ <20261211141119.1442608-17-vincent.guittot@linaro.org>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -60,29 +77,41 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.14.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211141119.1442608-17-vincent.guittot@linaro.org>
 
-
-On Mon, 23 Nov 2026 01:01:58 +0100, Linus Walleij wrote:
-> Replace the LCLA ESRAM regulator with runtime PM of the SRAM device
-> owning the ESRAM34 power domain.
+On Fri, Dec 11, 2026 at 03:11:14PM +0100, Vincent Guittot wrote:
+> When a task is put back in the runnable list, we check if we should try to
+> push it on a better CPU, i.e. when fair is preempted by a higher class or
+> the task is preempted by another fair task.
 > 
-> Use the existing LCLA SRAM phandle instead of the never-set
-> use_esram_lcla flag and the obsolete named memory resource.
-> The bool indicating if we use LCLA SRAM seems pointless, let's just
-> check if it's NULL or not. Simpler.
+> Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
+> ---
+>  kernel/sched/fair.c | 17 +++++++++++++++++
+>  1 file changed, 17 insertions(+)
 > 
-> [...]
+> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+> index 9599645b8cb5..1272226c7c3e 100644
+> --- a/kernel/sched/fair.c
+> +++ b/kernel/sched/fair.c
+> @@ -10180,11 +10180,28 @@ static inline bool check_pushable_short_task(struct rq *rq, struct task_struct *
+>  	return false;
+>  }
+>  
+> +static inline bool check_pushable_misfit_task(struct rq *rq, struct task_struct *p)
+> +{
+> +	int cpu = cpu_of(rq);
+> +
+> +	if (!sched_asym_cpucap_active())
+> +		return false;
+> +
+> +	if (arch_scale_cpu_capacity(cpu) != p->max_allowed_capacity &&
+> +	    !task_fits_cpu(p, cpu))
+> +		return true;
+> +
+> +	return false;
+> +}
 
-Applied, thanks!
-
-[1/1] dmaengine: ste_dma40: Use power domain for LCLA SRAM
-      commit: 3c6c0122346bdabc517453a595af2a90338d7ecf
-
-Best regards,
--- 
-~Vinod
-
-
+Ah, this is misfit stuff. But doesn't this wholly duplicate the the
+existing misfit thing?
