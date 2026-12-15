@@ -1,100 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797340874;
-	b=vTsSxVNKoCRPNsB19xFE8PzqdquGJbL95hUvcBgtFFScFYp2Kztcgb576BF8fMoWQdlE
-	 SAHDi1WlIn340vN4TVRWKrIVB23X0ifJM8nxqPhVqZ6xUB+B6TL4TOExNvpNC6L/ib5we
-	 r1BGTP5KsI3LDHOzdOd6YfHInLTbdj3w53Q3m6eQ8jrG+cmrZJW3fUFUxsv5Kfa6UVHEY
-	 17yr6UX4a0/8Yzq5df8SqePfl2sRf5ZWsQ+DzvUJEIaX129p+M4obPayWK1MKTg+x9h0r
-	 g5KC8hEM8odSMQGmfFEPXnEVN7WuaEtxSupcjEb1ePkAU8G3Db1SYe6Eo6SFySDUAUg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340874;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=UcelHYti4vEtVDIxbqmlMFFQTAuNd+Jut/BlocYEQb4=;
-	b=tqEVPEydzGOCM2oublj2LhHQ+8V0ctKQvJU/WBRqe+BtHvhG67t1HoftUc4EGdcf0jQI
-	 bFYpSpWdGZo+a1f4fFfUschcJIqcecds/miwWaH+6d7NntM1UORrhD03bY8TFKwWrGndg
-	 urgg1xQ54778+EWn+rpaS+dWqxBX6Lx0tdYHOe+v4A/Uc2jd+2FhYCGc9XosHQJnqohcH
-	 k0BiF29rynBg64uIAOZKZQX9FROMLMBBaOjhfO4MHiAdMmb/i1ODKBNOpLbX7nIZJMWrj
-	 frQWCoB+LrjPehvnYMZ2g5W205TNkENEMy1sN42bzXedJ3eRZ51F+PefDRTq9n94zmA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=d8aMAC6+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797340920;
+	b=XqafcrXn/4IDuQq0ReluEEHnwAe/Zc9HS3GFpiboatZ4bzzDSZOHfs3EHRRBi3W5a9NL
+	 N8+u1wryYTsVyskxWgXla4BJ8g39TAR+xACVfHVCBlRzirF4XnX2OzN9ttofB7gOmNHNd
+	 64w3FY7DwikbOo7BDDgoLIHlO2A/F7IBVIRDzcmc4JWPNknhSTLpHY7mOndnFfP3238VJ
+	 jczKgkAKgwLqJvg8X/574SUBymlPf/Fk/akwPwxWNcAXpbyJ5WBUGqM2LdGui6+5TbUFR
+	 N2qxviUvpzGlR7JsGMo9Q2vHIV1NH7a+zV7wVs/ytZAuq3CSp/GVf8coZfhiRHfYJEQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340920;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=B/x5LeJ3ui0WaKQp2GrcKfyn3ZBEjbhZi/PLzLD8Dbw=;
+	b=4bRZ9p1D9LDUneIzDVnqh6pr9I3mLAL8URnBnYRFtpwDo8QzzGYb7GqLSYiS6IEd5Lr1
+	 CgUt6ITHfAaEWSTTm98McX9BC4138pEk0d+GGZgMdxNzfAv4qYYNUB89L1vmsLcog7V5A
+	 ekfrgfMSYoE/Vmr9UmI6hsFahdfxv9T9GtR+zblyxx9KwftBSwwWfWqWIXLsBQ5Oaw2Sk
+	 62mmyWhcD0bik88GKRgnOmYjM2ytTiLH4FsbpPt/q7D64RGJ/8yyu07+FyEJAieKBRGmb
+	 tUDcYxVhu/vCxJiqn5WoR+Q9xBktPIOMpguP+4u1pEy9ToN76oWjwHVWi1dVEEqsBtA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ll/VjsG+";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 052B2606A31F
-	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 13:21:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 052B2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC9F5606A31D
+	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 13:22:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=d8aMAC6+
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so758226a12.1
-        for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 05:21:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797340872; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ClBjkQTd/3my/RoEJVp6mWg3dNS1oPho8uXjAEllC/HtZAPHMwtcuHrGbprzqKTqXk
-         NHiv9t6D5DBIXZ6sjF5HYfyPhsYgy8To4hCyFvUVX3UN7el8WI6xvBdnCuX0vxGnCf5W
-         0LsGvckf/p2RXKdeUg8XrR6tG+hi10PCXT7ldTXDrOrbPa+bWdByQaUHfe3SQstUJhKh
-         yZccoC1TLLQOMCvMW7c3UdzuHMrqGe/hPmXHDe2NU7IgKjsezZgSWrAxXO5qEzO8PuBJ
-         0UxJpx42JkR/L7cMSQktYmlqyzDOXB5b9J7b6Opj3TziMdlD62ZqxfGKgA7gDCSsSAzR
-         9T0A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=UcelHYti4vEtVDIxbqmlMFFQTAuNd+Jut/BlocYEQb4=;
-        fh=k0L6RgFfwNiwqy2zx9Qi150xmPfiyRHdfjuOrWlxmBA=;
-        b=B+13Skz4D8dQFkHq+yxhLY3m1zv681S5WdGekqkoiuQ9D9+uD6OLFlbhZxrVLyeGlz
-         FPhfJtKCcZ9Kezfi4NfHp3J1jYBRR71VKzmMS0NQTx1LgZEfZyR8S51b11D4B30gtPi0
-         M4xoORlZePAQMwXc3PZ0H/eaq5T3P7lepPLu/TsfLVE7KIXq8XFGUyX0f+In4yPxor1J
-         5lJIvWy8cCGM6apWjv2LEDauYwHbTfPXi0jss/F+MmGJrBz1Qp6cxEfwnF4g9sCSZHlu
-         c2+HvxeRekO7QS0Qdp1swhAY/0py248z7Vf93BHnn415rTIIZXRYlxTOiqqHvaDlO7gz
-         kFTA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797340872; x=1797945672; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UcelHYti4vEtVDIxbqmlMFFQTAuNd+Jut/BlocYEQb4=;
-        b=d8aMAC6+L6CZ2ndtzVo8LrC5EMv2DstJYHUO2JuA0ekluGYyCVhWu+dGS6eZFlinwp
-         R7ayGsR5z3QZ3wwsYhMb6mSOnoa6f3hnjnFckLUULW5OrYcXrjwAYlmIBGb16UH/3BVh
-         tQiXjRdwlPlA8lTm+RHNlYhXY01mdL1/L2xIoFMKQ2GCAMjnSKqZC5hPvcBo5Z+5bmBl
-         n0tvBHVETZZKCz4CodVtXcTDEmAenrqwt/sX6+VH/ARHMhWABR73A+w+50G8xIv2QMKj
-         Ip0ZWs2LIDs6edo4QtaZrL02FgFhoZIGsUp5UMR/b8j9gWtjI09TBcTt3a/s7lsm7zwP
-         oQOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797340872; x=1797945672;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=UcelHYti4vEtVDIxbqmlMFFQTAuNd+Jut/BlocYEQb4=;
-        b=21VsrlCbSSn6Zs+/lo3T3f+dtqKjT0oumbsgN1VZCv2pRtIa7BhIpimE627PB6qj1p
-         ba6CKcFUL4NrEO3ijAxakkJSxvSvuFsO9PmHa9B0LCIMc3AFcda0PG2IvBUpNuIfZIgS
-         SOupDh7PtVqVDzUQCuRebB8sNLOUQT1MTA0AiRrZMP5K7ZW79vw29XLE6oRWNufJPHMG
-         4eHZUpPP3vHfESnLgqmKJ6zMwBt6qN5zwkqu16MgNeQH+hlWfzrPR2iqayrkOhRL33lR
-         e5+ckzzSg5MIUxx7Eo4BOnRCc2modV+AjRHbp/gpADKxSlfZQxybHsE1UNKyFVN14C4V
-         H27w==
-X-Forwarded-Encrypted: i=1; AL+hErH5dVLSipymzvolWcpMmMveqnXyoWQzCP12XDhSm9THMH9irjnKEwawcLbEuQl0mfOMAsKR+Sr6/w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHlT5+HBIsFmFR5LALD0cl1KrDsAqKqraj8a1AekXH1mR/DB2dc
-	BWZLi0q+wNwg5exLoa49+pNEoBB3XNYbt8/qAyC6SobFgMqgZv1vPsNYUUSDp4LuIuLQ688r5EX
-	xY35//KcpKKbZIQ5NYVcBxeZFi1jaFjtNGhwIqFzJjQ==
-X-Gm-Gg: AZFdTZdfr3pEVbAqtNXXogp+dYIUz3j6pfQJMBucVyTR/MM1Ex8TGp70pj6tZZVvw1/
-	iuuFBOVVvQJwuOwCBQ2bEBLn2U7T7kMa8EGG4ERdn/MwIU+/bYH6qM/vTxJXPO7867sf4L9z7t2
-	wnFu+mQXxft6VRjbYwdSzb2BqeEJPz+4CPBsENhW8MNc62oBhWk3Jsa0PCjVeele5mmP3SW/vWN
-	n6VPAXK7l5CNlE0n2Bn2UWRryncBRyjzo31F8z/JJ8kDXGSy5enwSkySf+5jN4zZ327PEuTMSR4
-	+daLdRHA+YtbpQg9kjS1NI6dYWjemBHjbjfMlqGcbEmAtD4RMXi9w8RGGKaSeBMIAuaAjJ2U8Q+
-	ybTLaNUOKo7t8qRx8F/YWqE8k5zOK4qlZ0DAKv2DkzgEjVB3UcZSN1qzKYmNv0RztvQTPqwClKi
-	dud6XUdBk+MEmIRQ==
-X-Received: by 2002:a05:6402:c4d1:20b0:6bd:2ed4:d0fd with SMTP id
- 4fb4d7f45d1cf-6c7fa4b8d76mr1051832a12.26.1797340872190; Tue, 15 Dec 2026
- 05:21:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ll/VjsG+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F4221F01566
+	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 13:22:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797340920;
+	bh=B/x5LeJ3ui0WaKQp2GrcKfyn3ZBEjbhZi/PLzLD8Dbw=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=ll/VjsG+rA18sobHijibymP+suaQygU4Yu5qe30IGcqXQPGDzVB/Lxn+kxMh/yP4o
+	 YtNoL60arkK8L2ukytrj6LupHielciTnBtEGmAPEf2NXeB7RJNrOGN6zJa8hryflFe
+	 001gz/CxL+EsO4BzlpCybzZX01Ey4TKfyldFIgtLI1S5mZkPblEuD46EYF8RBaTZCX
+	 yV777MQIDJRKgHTeetU0H9dFeCAtSTnOlrycSCUj4zypeWXoUU3R8ERZVec6Ww3FdK
+	 Rg+rsk4e1hEGvvylRlGi2e7ty+DWpB3W6xOP8jHJLlh0/SalVKExnx2GWFRP7QSeXR
+	 miLRveR0UYXRg==
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c39f13dde3so406271e87.1
+        for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 05:22:00 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEmV43CkPBfyZ10SKWVnwSeNxSeB1MPsKFWuoXxEwElxnTLgMx5Tit2/AB/lJUsbRgW5UDMUG7L5Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHUgU+PEOkoZzSPAKyi5Ig3YhGJ47ubhBY4Z4dUPC9eWAvX8mjD
+	Y/jvnmSRztPn8wc6pvjkAN+KlGXHjeYuvAOJPUyK2QHLiOGqzOc4+NpL9oAYtT8UYEKd9d6trm7
+	hcgeEtBRhrAPAguXewMFcfZ3wqZunZQg=
+X-Received: by 2002:a05:6512:33d1:b0:5c3:9ff8:3eb4 with SMTP id
+ 2adb3069b0e04-5c53f063d54mr705286e87.41.1797340918947; Tue, 15 Dec 2026
+ 05:21:58 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -104,35 +59,71 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-15-vincent.guittot@linaro.org> <20261215112830.GH1925483@noisy.programming.kicks-ass.net>
-In-Reply-To: <20261215112830.GH1925483@noisy.programming.kicks-ass.net>
-From: Vincent Guittot <vincent.guittot@linaro.org>
-Date: Tue, 15 Dec 2026 14:20:59 +0100
-X-Gm-Features: Aa3M54p2VHsKMtyu_Q9jgZwXfnq0GqFn2wVtxUJ3eYq7OkwyL-EU9MRZZ0e6JNU
-Message-ID: <CAKfTPtDC36_di-dOsiK20KcRJG4cp=oCXkZVx+fWq9+Z1byFJg@mail.gmail.com>
-Subject: Re: [PATCH 14/20 v4] sched/core: Add rq flag to tick parameters
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: mingo@redhat.com, juri.lelli@redhat.com, dietmar.eggemann@arm.com, 
-	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, 
-	kprateek.nayak@amd.com, linux-kernel@vger.kernel.org, lukasz.luba@arm.com, 
-	rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org, 
-	void@manifault.com, arighi@nvidia.com, changwoo@igalia.com, 
-	sched-ext@lists.linux.dev, qyousef@layalina.io, christian.loehle@arm.com, 
-	pierre.gondois@arm.com, sshegde@linux.ibm.com, kayracizmeci@gmail.com, 
-	tim.c.chen@linux.intel.com, elif.topuz@arm.com, qiliang.yuan@linux.dev
+References: <20261215113135.1983020-1-zhangpengjie2@huawei.com> <92d3aa06-706b-4959-9b60-10460fa914cd@arm.com>
+In-Reply-To: <92d3aa06-706b-4959-9b60-10460fa914cd@arm.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Tue, 15 Dec 2026 14:21:46 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0hcrbZ4wCNs+zQ34xwF-c2K6FeidJ-BsDFTmJTVOzTP3g@mail.gmail.com>
+X-Gm-Features: Aa3M54ogKGE6_dpdJQ3C5nd0sNyHIpqqKf7deuvEAQNV59cBXzqtIatclIXFBno
+Message-ID: <CAJZ5v0hcrbZ4wCNs+zQ34xwF-c2K6FeidJ-BsDFTmJTVOzTP3g@mail.gmail.com>
+Subject: Re: [PATCH v2] ACPI: CPPC: Tolerate a zero Guaranteed Performance value
+To: Christian Loehle <christian.loehle@arm.com>, Pengjie Zhang <zhangpengjie2@huawei.com>
+Cc: linux-acpi@vger.kernel.org, linux-pm@vger.kernel.org, linuxarm@huawei.com, 
+	zhanjie9@hisilicon.com, prime.zeng@hisilicon.com, wanghuiqiang@huawei.com, 
+	xuwei5@huawei.com, zhenglifeng1@huawei.com, yubowen8@huawei.com, 
+	wangzhi12@huawei.com, mojunjun4@huawei.com
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, 15 Dec 2026 at 12:28, Peter Zijlstra <peterz@infradead.org> wrote:
+On Tue, Dec 15, 2026 at 12:50=E2=80=AFPM Christian Loehle
+<christian.loehle@arm.com> wrote:
 >
-> On Fri, Dec 11, 2026 at 03:11:12PM +0100, Vincent Guittot wrote:
-> > In order to force migration in tick, we need to unlock the rq
+> On 12/15/26 11:31, Pengjie Zhang wrote:
+> > Commit 32299b29a887 ("ACPI: CPPC: Validate _CPC entry and control
+> > semantics") added a range check for Guaranteed Performance when the
+> > corresponding register is present.
 > >
+> > On Huawei Kunpeng servers, _CPC provides a non-NULL SystemMemory
+> > descriptor for the Guaranteed Performance register. Firmware leaves
+> > the register uninitialized. It reads as zero, which is below
+> > Lowest Performance. As a result, cppc_get_perf_caps() returns -EFAULT
+> > and the cppc_cpufreq driver fails to initialize.
+> >
+> > Since cppc_get_perf_caps() already reports zero for Guaranteed
+> > Performance when the register is absent, treat a zero readback the
+> > same way and only validate nonzero values.
+> >
+> > Fixes: 32299b29a887 ("ACPI: CPPC: Validate _CPC entry and control seman=
+tics")
+> > Signed-off-by: Pengjie Zhang <zhangpengjie2@huawei.com>
 >
-> This is a bit sparse :-) Why do we want to go do this?
+> Reviewed-by: Christian Loehle <christian.loehle@arm.com>
 
-When a task is alone on a CPU and misplaced, like a misfit task, it
-will never get a chance to be pushed during the scheduler callback.
-Instead of waiting for a periodic load balance, we push the task
-immediately. The other advantage for EAS case is that you don't set
-overutlized that disable the EAS mode
+Applied as 7.5 material, thanks!
+
+> > ---
+> > Changes in v2:
+> > - Describe the firmware behavior on Huawei Kunpeng servers in the
+> >   commit message.
+> > v1: https://lore.kernel.org/r/20261214130401.2124360-1-zhangpengjie2@hu=
+awei.com
+> > ---
+> >  drivers/acpi/cppc_acpi.c | 3 +--
+> >  1 file changed, 1 insertion(+), 2 deletions(-)
+> >
+> > diff --git a/drivers/acpi/cppc_acpi.c b/drivers/acpi/cppc_acpi.c
+> > index f6b457c21b25..d2395023bbf9 100644
+> > --- a/drivers/acpi/cppc_acpi.c
+> > +++ b/drivers/acpi/cppc_acpi.c
+> > @@ -2963,8 +2963,7 @@ int cppc_get_perf_caps(int cpunum, struct cppc_pe=
+rf_caps *perf_caps)
+> >           high > U32_MAX || low > U32_MAX || guaranteed > U32_MAX ||
+> >           nom > U32_MAX || ref > U32_MAX || min_nonlinear > U32_MAX ||
+> >           high < min_nonlinear || min_nonlinear < low ||
+> > -         (CPC_SUPPORTED(guaranteed_reg) &&
+> > -          (guaranteed < low || guaranteed > high))) {
+> > +         (guaranteed && (guaranteed < low || guaranteed > high))) {
+> >               ret =3D -EFAULT;
+> >               goto out_err;
+> >       }
+>
