@@ -1,49 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353045;
-	b=W+tTbvBE0rR87WwpVprTcjVX8IQyBZQrWeMcH3C++GJ+GMUgFkfROIDCIRYdz0ouWCGS
-	 e2vXyRYqakRDgQnYq5XDpboa/EEOJ2XLAr7thBiIeMVGCMhocsEdFqO+yRtBQcB4KBzjv
-	 hPrC1rHhpZJAy2S6lLiIijkIT4c4GF6/nX+66ObNUkuXPjGHGHZ9e5XtJsfWDDHmD8uoe
-	 eApFF0Bi0XJ4rtJ2Awp/MVtdHn7vV7Q606T8gkyZioRKyTaxzbvfuhgf4fXwpQXYM+LOC
-	 sRR6BQUba5kKw1yxQc4ZZ/+FapoyKA3VFqaL+c+XTlf48jEFZdAJ6jsxzGWxq3CxAFg==
+	t=1797353368;
+	b=AZGv3c/Rflm738rexAfdWCQr/0vu+8RYGEEoAg1NgboTpyX7bXGUPUE/IDbhsazAzALW
+	 mm10NlN3Jfh1iJtwr46mDt00KvWY58XwTtOrSQqjpRuzzGrcAGBaaDT0C9/CSb+1w8Cb0
+	 vHm6QiQX72IRs7o245p5K0cdf23nfiutpf7Y1naxjtlVgryOlkpxFgWfmjGJu5zq9nEFZ
+	 QLbYrgMvAA6yDyiqFMxQopUvc4U8G4f98ImVsCOuUUsRfzbxc7fgcU0Kp6/wl0nRdpL89
+	 dT8sSS4Jk5H5ChV7OFaZv7w7pVbA8nNeKx8vljtXi7MC34LtRgwC6sl99S6CqzoT/AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353045;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=+HGLo2clsUi7J90m+UZ5haUJmOuu51MVjFT2O7CIQJU=;
-	b=qhWJKfb65W+lh6zGSYPMRxttu+0wWCqu81zlRx7xFe8oS+IOlOCUOLWiVL4iyFW6CkiY
-	 Yl9zQaL9nU4hauqizDCJng0jV89TCAoS0POCCwtvu7QdFXF+GclxCBexlQS6t9/fPm3Ly
-	 jeEvhXm9zqf72yFXhx/hb0emhPcC/l1cDR8euqUhx/N/4oEiiuEMsY9aeK90d40F3di8s
-	 O5E/DJqaSSf1qNwLrSHqjnebsmLAOBBDoxBE4/I7JcpqLVHxqMPxF/xTay5KAck0rfsCK
-	 mqYdRbkTuRYrsAB20XmWvjwpRwGe7xcbzdmOzT0kiciw3EbjgI41k83Emszj8pB+txQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353368;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=6RXwqaMoY6Kqz+zFFyqHI3RGF/old6OURPvtPGvPKxU=;
+	b=SVdTmuwPZbxMtOBCzRkQGMGTuwGfcto9J2nBBtGQJGgUyyAvj27a9XiRcgSE4ZtkRFPf
+	 7p/TifXbJoI+HbwUrRXlj2FR5mHYH4ZyCCS0Z7weekwTJYikJmpslJUP6BYteDe1dYKkZ
+	 Uvw4W1mjGefdYh3vUOy2oG7kMRJQNQUzKAps/jatKbpDFWOlZYPKCDcjj5DpxXfy2S5V3
+	 ba5Qd2fj+Az2TUexWpg1GQWfEACP5K+2OSZkOJawf6/h0f6LsOGkQvS/PA+puzAIezd2A
+	 F+jRkYyKOCAfK+jv5Yt0FAL7b9SREyeRaNMkIrUfceb1uH4RZ3fnEMIdXGiT3Ss+Z5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="WYuE/aVT";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 16F0F606A31D;
-	Tue, 15 Dec 2026 16:44:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16F0F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouCTrSwS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD9F606A31D;
+	Tue, 15 Dec 2026 16:49:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WYuE/aVT
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 84F67497;
-	Tue, 15 Dec 2026 08:44:01 -0800 (PST)
-Received: from [10.57.22.48] (unknown [10.57.22.48])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 93B193F632;
-	Tue, 15 Dec 2026 08:44:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797353044; bh=Fu33jsmQpK7Di7t9X3HxLJ3TQ5mDXr/ErEkkbDGgyLM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=WYuE/aVTdaC1jr6+On3y7vrZweeDsG/U85Hcc2ju7a/rM3e2y3dCVlXZkIK9eulhS
-	 /kWMTue2IBsdf0OEcP/RDzGemxVo+9A5cR1CN475MnXHOIAlSRsPmxGU74bRWVTdJC
-	 22Sw50fU0hk8ybJEmgdBFrJ3Ygv0TAGzjEIuTuIo=
-Message-ID: <eb04d8a4-4b5a-4359-8a11-f154fb94f587@arm.com>
-Date: Tue, 15 Dec 2026 16:43:59 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouCTrSwS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C36DE1F01564;
+	Tue, 15 Dec 2026 16:49:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797353368;
+	bh=6RXwqaMoY6Kqz+zFFyqHI3RGF/old6OURPvtPGvPKxU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ouCTrSwSpOZAoiukPERPukd1iX0B4xdua46rdKNyWirT0Q8DhGUgywDm6BIS0vLZL
+	 YyR3LAFyqFWHz4rcTe7BykjFvoIx5R+X3jmxkYtbU0dR11+yLHcMfl3LxwnkwSq8CB
+	 7scTHkM9KkP8Cdf2KmgeDmwH55c8fYT6D4ypKoYE5ipjgdu1Ys00rr6y+MkRwWosOp
+	 4D/Oeby4/s8g5BLyhBFGEHOSRO1GmFuogTWAp1DxOulTQS+FN7RCg3yDK3hRbGrEqJ
+	 bxWdgkyb9jyCvDEGz3LM6ZRnKcK6SBBZLGyVzKG99uZc6qSCtMZKlyukukPYVqjJAo
+	 yX8klmcek5JBg==
+Date: Tue, 15 Dec 2026 16:49:23 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Weihong Guan <weihong.guan@gmail.com>
+Cc: Jun Yan <jerrysteve1101@gmail.com>, Lee Jones <lee@kernel.org>,
+	Sebastian Reichel <sre@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, mfd@lists.linux.dev,
+	linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 5/8] regulator: bq257xx: Add SC8886/SC8886S OTG
+ voltage range support
+Message-ID: <4ee1cd44-2ecf-4ebf-ba65-61ecfc3f5d0c@sirena.org.uk>
+References: <20261215141210.617139-1-jerrysteve1101@gmail.com>
+ <20261215141210.617139-6-jerrysteve1101@gmail.com>
+ <20261215161023.2055073-3-weihong.guan@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -53,66 +65,41 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] sched/fair: Use one EM table per performance domain
- in EAS
-To: Christian Loehle <christian.loehle@arm.com>
-Cc: dietmar.eggemann@arm.com, rostedt@goodmis.org, juri.lelli@redhat.com,
- peterz@infradead.org, mingo@redhat.com, bsegall@google.com, mgorman@suse.de,
- vschneid@redhat.com, kprateek.nayak@amd.com, linux-pm@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, rafael@kernel.org,
- vincent.guittot@linaro.org
-References: <20261215150529.304774-1-lukasz.luba@arm.com>
- <20261215150529.304774-2-lukasz.luba@arm.com>
- <3f50d8e7-5071-4dbc-82f3-87c16b000d2a@arm.com>
-Content-Language: en-US
-From: Lukasz Luba <lukasz.luba@arm.com>
-In-Reply-To: <3f50d8e7-5071-4dbc-82f3-87c16b000d2a@arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="K7QZ/4KBiXbbFG03"
+Content-Disposition: inline
+In-Reply-To: <20261215161023.2055073-3-weihong.guan@gmail.com>
+X-Cookie: Slow day.  Practice crawling.
 
 
+--K7QZ/4KBiXbbFG03
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-On 12/15/26 16:22, Christian Loehle wrote:
-> On 12/15/26 15:05, Lukasz Luba wrote:
->> Energy Aware Scheduling (EAS) estimates the energy cost of placing a
->> waking task on a CPU by comparing the energy of the performance domain
->> (PD) with and without the task.
->>
->> Each call to em_cpu_energy() looks up the Energy Model (EM) table
->> independently. RCU keeps the table alive, but a concurrent EM update
->> can replace it between the baseline and candidate estimates.
->>
->> If the update lowers the cost of a performance state, the estimated
->> energy with the task can fall below the baseline without the task.
->> find_energy_efficient_cpu() interprets this as a change in CPU
->> utilization and stops evaluating candidates.
->>
->> Use em_perf_state_from_pd_all() in find_energy_efficient_cpu() to
->> look up the EM table once per PD. Pass the same table through
->> compute_energy() to em_cpu_energy() for the baseline and all candidate
->> placements in that PD. The existing RCU read-side critical section in
->> the wakeup path keeps the table valid throughout the comparison.
->>
->> Fixes: 977230d5d503 ("PM: EM: Introduce em_dev_update_perf_domain() for EM updates")
->> Cc: <stable@vger.kernel.org>
->> Signed-off-by: Lukasz Luba <lukasz.luba@arm.com>
->> ---
->>   include/linux/energy_model.h | 43 +++++++++++++++++++++++++++++++-----
->>   kernel/sched/fair.c          | 20 +++++++++++------
->>   2 files changed, 50 insertions(+), 13 deletions(-)
+On Tue, Dec 15, 2026 at 04:10:17PM +0000, Weihong Guan wrote:
+> Hi Jun,
+>=20
+> One thing from the SC8886 here (RK3588 laptop, 7.4-rc6, no regulators
+> node, OTG never used): with nothing in Linux writing the OTG registers,
 
-[snip]
+Please include at least text from the original mail when replying.
+Doing this provides context for people reading your mail, making it much
+easier to understand what you are talking about.
 
->> +
->> +		/* Get snapshot of EM table data for computing energy */
->> +		em_table = em_perf_state_from_pd_all(pd->em_pd);
-> 
-> Given that we still may end up comparing deltas of different EMs across pds and therefore
-> the result not being reasonable, we could also just bail-out (i.e. return prev_cpu?) in
-> case the EM changed within our feec() call.
-> 
+--K7QZ/4KBiXbbFG03
+Content-Type: application/pgp-signature; name="signature.asc"
 
-No, we cannot make such assumption. EMs for different PDs are not
-guarantied to be updated/modified one after another. It can be that
-only one EM PD is updated. Let's not over-complicate this.
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmshb5IACgkQJNaLcl1U
+h9D9rQf6A34c7ROqdDkyaDKGSVirnQ/xWh99YanQW2YyTl6ZDRESzovQnfPJOudl
+xvZHBC3C5hdcSmvMCJqIxQQND9zuuGmfxiKMyl4bUin9elVJ01PzLZ5SQen1q1zx
+c/Qk0gck3I9Gh5Aydp1c78scC9stFf8u/onO10z73lfpZXxnWpTK/eOD9m0T4LmM
+b/qtVvCsmTJybMGshRoTSujBnMXiR1+hxfTXvcuV6yS1MHF1drA6v8weUxJtZj/i
+IeR/X0fje+jNTtgNuSvI5Gwbc8tF1BIrHSu7tVMllwdcdv6QFb4LFTJK4vp40n/W
+yJSLYEA9JX7O/vsYsVhr3W14ij6rnw==
+=uNq/
+-----END PGP SIGNATURE-----
+
+--K7QZ/4KBiXbbFG03--
