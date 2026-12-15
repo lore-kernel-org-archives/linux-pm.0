@@ -1,58 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797372792;
-	b=VGAi5RtEqvEnnVWY9Jb6PEKQL04erRkBUloIzF5XySh5OXf6rNwTuhmzLpzXQjRFgcQs
-	 Z5FRowK5L8cap3ZvBFKUAeW7hdWbMqxnoZLlHpAmcQ8pOYViojENM1+IVEaND7m14NSj3
-	 egcL1vqPwhJjRCRRuC4uK3+qfq0CfY2uNnATL1S/hr7FkMU6snI6vvabSNxuMzc1LWXbW
-	 N9eAU2Zlaub67YzIJkibbFgJmr2oov7Dlill72aRsKPzn0Glt+Y1u3i1jpE+ag5gFiYg7
-	 aIWKvI6bwT7l+WdxHMHiV5WmawoUZkK8V6Vo2soD1mq1zGyvQt6oaHbqcmNwZi2rZVw==
+	t=1797373430;
+	b=vJrBXiHzmxD5sDHLszTeo2xaq6NM8NU5FvFznAVrU2dfUpkAZZPW5pEw8r6qG4m9feS4
+	 LUWk2izr3gwPY3DCZ9vR/ocbCig93hbxV96fm0KEqcjdGNjJqRFIv544wZlNffe2xLa7s
+	 A3tyElcu8KUO4BsLcxuB2umr3RPI27+6l80jJAtkLZ4VvOPABkaOsiJb4Xvq/Hhluo3dP
+	 ZpjeZ6VAdC7bHe+TRzQKU+SlZI7wVoeixZb/qQ5iz55IglgeI/tulYJbpnLYKi+NDLEJC
+	 TvRP7/OhPP1TpTg8hFh9OPkzpQ9OfPX8lnnsBhw9KjGYhR7eqPDfBXbOeisvpDW+NSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797372792;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hMHmXOxL+6GuZ1yJHzHx3wFYFbrGnX+9iTNKHe2tkAM=;
-	b=iuK3mP1gUdhSGyTiJjOCqT2XuCVD5AM75zFQrUZ5NFPZ+qBj4Dy3pPsU6e3+99xuVoFF
-	 U/Fv6uiuDND8ir0Y44YFeIh3q4Nnjd7RpQYeNHAn7m+bicXoD7xvuHsLLiFAFqkjYiY23
-	 wAFuouuWNs7OaQHjh0nxmBvwfFDyrJ+65zWCWRWXBvGo2J/I/K+56ukLL+tKSo1RHi8aI
-	 lyoAIHiibxVD2Ip9+u6j2SAztVyMRg0zJBexTNIl0X888OPFbHvyTmxbOTUPe08pSR5pH
-	 2lrUXigAH2AWNgfdorJi3F9m5q7qq1fJLnLFd3xl6OoiHglh88aX+n7MvINzJE4GcMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797373430;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=fnkqgVKoZkfbidkTXbN9fanyYbVMmBsBORKY470u/m0=;
+	b=A0JHvmvNwBMAg4/Zky0eSTotcZyJSC9q+tjh1rnDkKyxYlIqYTEqaU4OW+SU5zI+LSam
+	 07rx0mBs0KZj3iCKT7hAEHdt2H7wwzs6eoXfsZ+UG+Vl5/03enwZCTkEXGBoJwkBpRE0o
+	 ktwDktmo0FqUZ1Kdk9Uu7GcptGwKovdQrLxeUzqOG5yaL3mISp7Oa7gktm93ugYAtG/1o
+	 RzmCHInTwQ5PjEKIpeLXKr4gIWhgJNF7ZnXPbBGq8kZQBZf4ysOXk4xiY7kpwzmjvYqII
+	 4Rw/4I5FRPA7XlRv3AypPY00vzO5w4cg5TO1vr4YNuLLmhRd4uCynfGvneKliZ2FDiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzX77rkg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=v-m.hu;
+	spf=pass smtp.mailfrom=v-m.hu;
+	dkim=pass header.d=v-m.hu header.i=@v-m.hu header.a=rsa-sha256 header.s=google header.b=LP5FcNf4;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1618606A329;
-	Tue, 15 Dec 2026 22:13:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA82C606A321
+	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 22:23:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA82C606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=v-m.hu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=v-m.hu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzX77rkg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B46591F01566;
-	Tue, 15 Dec 2026 22:13:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797372792;
-	bh=hMHmXOxL+6GuZ1yJHzHx3wFYFbrGnX+9iTNKHe2tkAM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bzX77rkgyNmmpyT9CIWMRPn69LYyeCianftdBYyJLgphSHzigLs6wcNVIlIsXpKvZ
-	 MramTtExBei3BL/NI7/Z9eJCVSKXStJPJ4BIPS5FW2GnjDRPgnEmGrfQsCegkH9lHq
-	 8V+CV88mXFYz0SKL5Z/RRRiMAZJFCNFlDf6CzXph+ExEZv1aKAmluJhIvvFipKA3H4
-	 o8lvKVQhtMd2zQ0Fql7WU789F7h0oQ1oeLB7NtDk2iGXfj9/HRzrNVGHfAv8Fy1IBA
-	 i37gh9anubiv0+/ap3gJtC9M1fMkyO57XtvbK7ebKFUUl/klgMKt2CUFVRS1X+fM5S
-	 KnqJi+CVJc+mw==
-Date: Tue, 15 Dec 2026 22:13:10 +0000
-From: Yixun Lan <dlan@kernel.org>
+	dkim=pass (2048-bit key) header.d=v-m.hu header.i=@v-m.hu header.a=rsa-sha256 header.s=google header.b=LP5FcNf4
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a358881793so808448f8f.0
+        for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 14:23:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=v-m.hu; s=google; t=1797373428; x=1797978228; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fnkqgVKoZkfbidkTXbN9fanyYbVMmBsBORKY470u/m0=;
+        b=LP5FcNf47PjIHmuJT0x4zzbnhCVdXTQW1xATy5hos/p0gRWyKi/NUmjKLWhKhVJCnu
+         Y+aG3WhHVhhJXuAwSAQCpX0bLgbqjnuKg/jFp2SiPJGqXfaaaIcSEWGlaL73NvfxgogJ
+         FmfPCRR0FmJ06S4jTLz7kMX/Qz04n5cFB+eOKSQ7kBSBARicVvogo78EG3BTjK1+9Hic
+         RAp0wBsD/Pehp7FtYdWeiejatNPrWuVZxv5gQM3Ddv4RUjkR+Urf/X93h2SGqyVPdhbc
+         DqKMj67rgCV3nYFMi1nV2ZmmVxbanY8k9wnkM5t5WL/qrnSwgfIUdMWLC6Yw64d2jMwJ
+         I3yg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797373428; x=1797978228;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fnkqgVKoZkfbidkTXbN9fanyYbVMmBsBORKY470u/m0=;
+        b=k8lcMAU2SF1KBEhpLpvOwSyekIo6A4O2AyB18KdlXcvU9yh8kvlQrg41QB7Ey2JYAg
+         2PqZb5HfjF95AZ9+P0bkfxFtlsdEL4PJLFY8v+m1P/f/2PcZXuJ3pop1aQv5BWFb4CyJ
+         LwRemrRraPMNXRFh34KO2NgWPGcCJq5t28i3dXcmz6HRjFN3BCf+lCxaIm13kuo7tvaD
+         PMw7AE5FTZKs4E8ba3axZtI8ot7lkNxc2fNG2YE7IA0P1pAbEWXAcULh2dsnSoNKvjY3
+         v+EMLi7eN3Efrc4A3HXAFHlJWDefFzlNZakvet7IJgn0b2Gk+49x0JVFxtywYx+HoSXQ
+         pgRA==
+X-Forwarded-Encrypted: i=1; AL+hErEemlZ0l92vZyyp+osuQjlA6Xc7uyHCoX7e76sQ2A9PteqL1b1pFUaS/CYj5rZiYKQrBvw3zIAAZA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFliNt4tdpy/4QZUTjRAUdEFPGoZ7oIk2dDgDM2o063Jx3pJGru
+	XBAo50Q/PBlyk19bulEZEJehpEpqSHVPcXfs+WO/1cWwecD6nIDP9UAOQiFjd9NMlKE=
+X-Gm-Gg: AZFdTZdHKYYB556H4Aa/qp8oEQCeLNiV/BvfFONWIhGDzCoVjwVA73yxpUkvRYOYPtZ
+	nYzRb3dakOhJ+0XrwaoNm/hdj/Y3AlJIwT56CSzjB9J4J2MkW4bAKXS6kkV0s6vUX3w8nBfQWRv
+	V1J0Wwo1tudrFK0LjEuLZ0gH66Qe6NvHL9xHMCMzZgYKjCY9Q73gqWMxVzvm1RBNfIW3WSuVj/2
+	eWBZtmglAhdn8kiovErw/r7rQIHraWRbBFChZAYUiMfu2qswv+jforiUSZg3+yDi/ZHd5pWXdBY
+	16U2lUNQDUfhPYidxJOB9OxbRyqKkQDXJf0tPmGx7Ae2/a+GJnEQHpkJs02iK8qPIbjsHh0F0m6
+	J2y8vPBPqdLof5uTeUhCxrvYUkHhPs6OVewGWK+o/LsCVLmrGhy10JzrdY7KhpmOjayM/wDLKkw
+	VIuL3sGAyUDDFPQuh75Jg77MLd1t9PSXXMZOHA3CJwmnxyzHWRv5I8I40gocHy0Eg/+IDgEAZYW
+	28HcPGgjI7s0wdafArv/4/vnOnZC6mE9kQcjQJp239TDg58FFdO68lq85MQ4juuTNeeBF2yB+rM
+	k8lAZt+IvVEQkJEr1HPGzNWhlKdS21Yl7fonxA0Ut4bjn2KVFwn6sWfytNmQel5UOZmArroT3Bc
+	momMtg9262Rmm8Ga4C9ypaU46Dk4=
+X-Received: by 2002:a5d:588b:0:b0:4c8:802e:4300 with SMTP id ffacd0b85a97d-4ea5c41f2bbmr1301508f8f.33.1797373427535;
+        Tue, 15 Dec 2026 14:23:47 -0800 (PST)
+Received: from localhost.localdomain (adslc3e4e722.fixip.t-online.hu. [195.228.231.34])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e60bsm1222338f8f.11.2026.12.15.14.23.46
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 15 Dec 2026 14:23:47 -0800 (PST)
+From: =?UTF-8?q?Imre=20V=C3=A1radi?= <varadi@v-m.hu>
 To: Shuwei Wu <shuwei.wu@mailbox.org>
-Cc: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
+Cc: Yixun Lan <dlan@kernel.org>,
 	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-	Aurelien Jarno <aurelien@aurel32.net>, linux-pm@vger.kernel.org,
-	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev
-Subject: Re: [PATCH 2/3] cpufreq: dt: Support initial OPP synchronization
-Message-ID: <20261215221310-GKD253862@kernel.org>
-References: <20261215-k1-cpufreq-fix-v7-4-rc6-v1-0-a0a03cd70564@mailbox.org>
- <20261215-k1-cpufreq-fix-v7-4-rc6-v1-2-a0a03cd70564@mailbox.org>
+	Andre Heider <a.heider@gmail.com>,
+	Vincent Legoll <vincent.legoll@gmail.com>,
+	=?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>,
+	Natanael Copa <ncopa@alpinelinux.org>,
+	spacemit@lists.linux.dev,
+	linux-riscv@lists.infradead.org,
+	linux-pm@vger.kernel.org,
+	linux-clk@vger.kernel.org
+Subject: Re: [BUG] SpacemiT K1 (Orange Pi RV2): crashes and hangs with cpufreq-dt DVFS, stable with a single OPP
+Date: Tue, 15 Dec 2026 23:23:41 +0100
+Message-ID: <20261215222341.64978-1-varadi@v-m.hu>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <DNLBSXQNSW9X.LKB8L9DCKZ8P@mailbox.org>
+References: <DNLBSXQNSW9X.LKB8L9DCKZ8P@mailbox.org>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -62,82 +107,59 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261215-k1-cpufreq-fix-v7-4-rc6-v1-2-a0a03cd70564@mailbox.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
 Hi Shuwei,
 
-On 20:24 Tue 15 Dec     , Shuwei Wu wrote:
-> Add a sync_initial_opp flag for platforms where multiple policies
+Thanks for the quick reproduction and the series.
 
-I'm just wondering if introducing the flag is really necessary?
-If possible to do the sync on condition of a) multiple policies +
-b) with shared regulator (probably doesn't hurt? even is false)
+The mechanism in your cover letter matches the boot-time part of my
+report: with every OPP at 1.05 V, the faults at ~19-22 s went away
+(0/12 failed boots, against 6/13 with the stock table).
 
-BTW, if the flag is still needed, suggest name to 'need_sync_initial_opp'
-which more readable for the goal..
+I am less sure it explains the silent hang. Two of my runs hung even
+though BUCK1 could not have dropped below what either cluster needed:
 
-> share a regulator. When set, apply each policy's initial OPP before
-> calling cpufreq_register_driver().
-> 
-> Signed-off-by: Shuwei Wu <shuwei.wu@mailbox.org>
-> ---
->  drivers/cpufreq/cpufreq-dt.c | 13 +++++++++++++
->  drivers/cpufreq/cpufreq-dt.h |  1 +
->  2 files changed, 14 insertions(+)
-> 
-> diff --git a/drivers/cpufreq/cpufreq-dt.c b/drivers/cpufreq/cpufreq-dt.c
-> index eb15650f99bf..f4a861bc88dd 100644
-> --- a/drivers/cpufreq/cpufreq-dt.c
-> +++ b/drivers/cpufreq/cpufreq-dt.c
-> @@ -280,6 +280,7 @@ static void dt_cpufreq_release(void)
->  static int dt_cpufreq_probe(struct platform_device *pdev)
->  {
->  	struct cpufreq_dt_platform_data *data = dev_get_platdata(&pdev->dev);
-> +	struct private_data *priv;
->  	int ret, cpu;
->  
->  	/* Request resources early so we can return in case of -EPROBE_DEFER */
-> @@ -293,6 +294,18 @@ static int dt_cpufreq_probe(struct platform_device *pdev)
->  		if (data->have_governor_per_policy)
->  			dt_cpufreq_driver.flags |= CPUFREQ_HAVE_GOVERNOR_PER_POLICY;
->  
-..
-> +		if (data->sync_initial_opp) {
-see above, can drop this 'if'? which mean no need to add compatible data
+- "all OPPs at 1.05 V": in that DTB every OPP of both clusters has
+  opp-microvolt = <1050000 1050000 1050000>, so no cpufreq request can
+  lower BUCK1. Under schedutil with the churn load it hung after
+  37 minutes (one run). I did not read back the regulator during that
+  run.
+- "max freq 1228.8 MHz, buck1 fixed at 0.95 V": scaling_max_freq was
+  capped at 1228.8 MHz on both policies shortly after boot, so from then
+  on neither cluster needed 1.05 V. It hung after 8.2 h.
 
-> +			list_for_each_entry(priv, &priv_list, node) {
-> +				ret = dev_pm_opp_sync(priv->cpu_dev);
-> +				if (ret) {
-> +					dev_err(priv->cpu_dev,
-> +						"failed to sync initial OPP: %d\n",
-> +						ret);
-> +					goto err;
-> +				}
-> +			}
-> +		}
-> +
->  		dt_cpufreq_driver.resume = data->resume;
->  		if (data->suspend)
->  			dt_cpufreq_driver.suspend = data->suspend;
-> diff --git a/drivers/cpufreq/cpufreq-dt.h b/drivers/cpufreq/cpufreq-dt.h
-> index fc1889aeb4f1..e926298520fa 100644
-> --- a/drivers/cpufreq/cpufreq-dt.h
-> +++ b/drivers/cpufreq/cpufreq-dt.h
-> @@ -13,6 +13,7 @@ struct cpufreq_policy;
->  
->  struct cpufreq_dt_platform_data {
->  	bool have_governor_per_policy;
-> +	bool sync_initial_opp;
->  
->  	unsigned int	(*get_intermediate)(struct cpufreq_policy *policy,
->  					    unsigned int index);
-> 
-> -- 
-> 2.55.0
-> 
-> 
+A correction to footnote (b) of my report: that 8.2 h run was not the
+normal workload. It used an earlier variant of the churn load, the same
+dd loops writing 4 KiB to a file on the NVMe disk (oflag=direct,dsync)
+instead of /dev/null.
 
--- 
-Yixun Lan (dlan)
+So the hang may be a second problem. My only stable configurations so
+far kept the CPUs at a fixed 1.6 GHz.
+
+Frédéric's BPI-F3 result (12 h of schedutil + churn on v7.4-rc6, ~10.5M
+transitions, no fault) suggests that the hang depends on something in
+my setup: the board, its 4 GB of RAM, or my 7.3.5-based tree. Thanks,
+Frédéric, for running it.
+
+For your long run, the churn load reproduced the hang most reliably for
+me (stock table + schedutil: 14.6 h; all OPPs at 1.05 V: 37 min):
+
+  while :; do dd if=/dev/zero of=/dev/null bs=4k count=1; sleep 0.01; done &
+  while :; do dd if=/dev/zero of=/dev/null bs=4k count=1; sleep 0.05; done &
+
+Since the hang took up to ~26 h, I would treat a run as clean only
+after about 48 h.
+
+I will test your series on my board, on my 7.3.5-based tree (your
+patches apply cleanly there): your reproducer first, then the stock OPP
+table with schedutil, a boot series and 48 h with the churn load. I
+will also run a single 1228.8 MHz OPP to separate frequency transitions
+from the low-frequency clock setup itself. I will report the results here.
+
+This reply was drafted with the help of an AI coding assistant (Claude,
+Anthropic); I have reviewed the content.
+
+Thanks,
+Imre
