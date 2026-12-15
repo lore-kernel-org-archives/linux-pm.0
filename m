@@ -1,57 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797363890;
-	b=ASZwzxMwv6snS0fm2F8vsqusJ/+xuKGpZCcqb25NNApM0ct1Ft6h71xRdt/bEbDD/iBk
-	 TUzS+//GJPem4byKrVp0BBkktWs1orrvjYVcavhF0aYBLy2/ljG7qHMeDDPCvmM1xWN1x
-	 tmbGZx61+xzPN19gpd5we30Bb2wMT2F/BnnL60bgzZNSaYd24/aSgTuHh/CS8Heqb+Dxn
-	 cAhhDnG48zrknlQD4jdpPylPvOzgysTV2Uvy6BqAjTlOIUjEvPlF6pJ7AptJxlxIQWl22
-	 UlMANWOYa9MFo6gnffZFQZdXhbxgy1XoJ4yEdqf//c+zD4V2L9ubP73QIZDAtLejdiQ==
+	t=1797363898;
+	b=Lwbk6XJKJP32qnsUxrIM5M4G/0/mwny5nJ4DoOqQv4ZddL16vXl76kbNvdZR6xCjHQwc
+	 ffnGuWlPAY3dwb597xTb9F2PIsvY0nyTuGXwxV0xqs03I4z5MAWgcOnNL9uGzo+KdOzSq
+	 QPOiw0tc40HTgtPRdkBBN3Ih1CQ//IG/IS6aAaIUV/o1JdMEQDbvtvWrmSdc0IC047Nwr
+	 N4+BMylqW5+poehPMbe5r7z/H+yZIQr6oqsWdAip54V2Dim2GSZkFifH1Gvb3q6kirNT1
+	 952+v5AU7hnH0sAc3t2p348Z+aQrw3b4QYp09hxGDv9lgT6tT0f6rszjFxh0OfKhhSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363890;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797363898;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 Organization:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=a+Yw9Ekzc0/hKC3rzlyOns9+/3mEH+veDafqHKnZC/M=;
-	b=U27xN7IsHngBoZ0vcM9iCP71bUiWRquLOGYSHqaSBqInzIMNdmBpnCv1zfRmfjxEDXOV
-	 E5ktEbxZaFhfLBD0+stD7IhOCFfwMEt2V4I94eUObjK2EeWVUb2qbg1AVntQg9iQZduxs
-	 1URGCiYeM0pwcOnN4gGUBirFIjbrs6ffzOAfrwLqWzDSiSEV3mjXXOFPpOwxfnvSTljyZ
-	 KWTy1f8x8T+hSLz/aB7eC/pHHtT5F4F6APQ78O31rd1PrVeBYgxYrveDSC4r3vS8yGgZS
-	 hCFpEDz2QwJ+GiEwUjDtIarTyQcHjBB3M5OYlZDLT2M9a2QMGO0lZBIFb9zrH8rbyFg==
+	 Organization:MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=DSo+QhcWDCXHvD2/f7LLsZLpdjj+BodPwzB8KdszqyI=;
+	b=naa6R7XnWBa+561/8Sog3/dSIcQ3NMTzbeXmMKvojrzisn+JIib2k9ktyxbXXLz+WduR
+	 wXJxuvHkkFAP20d0qYi5cCzvZ4yyJ+9k3g4YYR9KtTW/bM/oC8Bvw+tZhjpoxYmnw+dTx
+	 xHgvqPf/xClT2dnVTWnl4rOuAD9UjaDCawbLxLCpSJc7QuQ47kQbx3o/el6VA0YgzMJI+
+	 mV3N7f+RDpzPMFJgOxOogeK9jhY4+4TFl9HxheGIp/woMZmxjAzDvlEyZhvj5Su8seU6B
+	 RPZ1gjtYq0lYza7JOD/NxqhtbVBvjNngcUlNsnJmsXErDGt/05vRIpHV6HLBzhl8TQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H7L/vNof";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cS7sjpGb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD40606A33D;
-	Tue, 15 Dec 2026 19:44:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 187E7606A324;
+	Tue, 15 Dec 2026 19:44:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7L/vNof
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 771D01F0156F;
-	Tue, 15 Dec 2026 19:44:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cS7sjpGb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30B711F0156A;
+	Tue, 15 Dec 2026 19:44:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797363890;
-	bh=a+Yw9Ekzc0/hKC3rzlyOns9+/3mEH+veDafqHKnZC/M=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H7L/vNof+ntrHa63x/E8x3T0bq53XZPXKW7D4LYSdxTLn/eoPzZFUvsdGap5oFqyC
-	 gQzUxVfkpIBu+ir80iNlD9UlM57BrxhwnQjshE/zLUAokLZaW7LxieuHkbIWZPFsUJ
-	 9MF9WFbjYXZhO97svPlvji3ZC3iCz7tz7zzWeqqI538v+mzjZA1Kl6xersE6Oa4TJB
-	 QijZgeRBw0N05YhARMy5iDg4w9j8h0X4E48+JkFIwuuuJEQ3QvPzpARv6/0k3EJv22
-	 rmAPUJ8P7JMOrT68OO/buWz8pWqotXzIvkFJd4arAqq4IuLG9Z4JBG56pX9+ThuSQn
-	 Xmy+UzIFAom4g==
+	s=k20260515; t=1797363898;
+	bh=DSo+QhcWDCXHvD2/f7LLsZLpdjj+BodPwzB8KdszqyI=;
+	h=From:To:Cc:Subject:Date;
+	b=cS7sjpGbEI7F9jUwT7yFzReqyo5J0n4daeqMuHobiJQJ8Urd5gB1hpcQMU92GpDyF
+	 EO2DXwRIh6pXJc9x7Wrn/u/8BFygDxXlUZtPZkNnhc7FA4lvWjUngXKyamo6vwQ5mI
+	 51GO7bRxUKMrv/HKuAhoHYfQZtRJlQkwLU5wv9SW4H3TGVsP9cnS4Lxy2vgwxbNbi0
+	 6zccqfUNw+JQBqnI4E1gpRJ/PM54iir53XM6KSvPzLaBP9lE9MWhhLp6RbABFIker/
+	 YCMq7N9vC8JIqQ94Wsj1YRtxtGZRttkm8Gt23lR0W70y9pujuZuCI7JHmE0mq6yvlG
+	 OVL9eofOhWILA==
 From: "Rafael J. Wysocki" <rafael@kernel.org>
 To: Linux ACPI <linux-acpi@vger.kernel.org>
 Cc: Linux PM <linux-pm@vger.kernel.org>,
  Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
  Elijah Mock <elijah@elijahmock.com>
 Subject:
- [PATCH v1 03/14] ACPI: PM: Make acpi_power_transition() check power_resources
-Date: Tue, 15 Dec 2026 20:32:09 +0100
-Message-ID: <3457133.44csPzL39Z@rafael.j.wysocki>
+ [PATCH v1 00/14] ACPI: PM: Fixes and cleanups related to power resources
+Date: Tue, 15 Dec 2026 20:29:20 +0100
+Message-ID: <5127992.GXAFRqVoOG@rafael.j.wysocki>
 Organization: Linux Kernel Development - Intel
-In-Reply-To: <5127992.GXAFRqVoOG@rafael.j.wysocki>
-References: <5127992.GXAFRqVoOG@rafael.j.wysocki>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -64,86 +61,35 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 7Bit
 Content-Type: text/plain; charset="utf-8"
 
-From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+Hi All,
 
-Since the majority of acpi_power_transition() callers check
-power.flags.power_resources before calling it, add that check to
-acpi_power_transition() itself and remove it from those callers.
+This series fixes several issues, mostly related to processing
+malformed ACPI objects and handling other AML defects, and cleans up
+some dusty pieces of the power resource handling code.
 
-No intentional functional impact.
+It was inspired by a problem in 6.12.y that resulted from backporting
+an ACPI device enumeration fix that uncovered an ordering dependency
+between wakeup initialization and power management initialization of
+devices on some systems:
 
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
----
- drivers/acpi/device_pm.c | 28 ++++++++++++----------------
- drivers/acpi/power.c     |  3 ++-
- 2 files changed, 14 insertions(+), 17 deletions(-)
+https://lore.kernel.org/linux-acpi/CAJZ5v0jWJev99c7XEZfJ9owsLdaPAfKGsqfCaRw7ptF=e1zyFQ@mail.gmail.com/
 
-diff --git a/drivers/acpi/device_pm.c b/drivers/acpi/device_pm.c
-index d975700936e8..b931716a7e99 100644
---- a/drivers/acpi/device_pm.c
-+++ b/drivers/acpi/device_pm.c
-@@ -227,16 +227,13 @@ int acpi_device_set_power(struct acpi_device *device, int state)
- 				goto end;
- 		}
- 
--		if (device->power.flags.power_resources)
--			result = acpi_power_transition(device, target_state);
-+		result = acpi_power_transition(device, target_state);
- 	} else {
- 		int cur_state = device->power.state;
- 
--		if (device->power.flags.power_resources) {
--			result = acpi_power_transition(device, ACPI_STATE_D0);
--			if (result)
--				goto end;
--		}
-+		result = acpi_power_transition(device, ACPI_STATE_D0);
-+		if (result)
-+			goto end;
- 
- 		if (cur_state == ACPI_STATE_D0) {
- 			int psc;
-@@ -466,15 +463,14 @@ int acpi_device_update_power(struct acpi_device *device, int *state_p)
- 		if (result)
- 			return result;
- 	} else {
--		if (device->power.flags.power_resources) {
--			/*
--			 * We don't need to really switch the state, bu we need
--			 * to update the power resources' reference counters.
--			 */
--			result = acpi_power_transition(device, state);
--			if (result)
--				return result;
--		}
-+		/*
-+		 * We don't need to really switch the state, but we need to
-+		 * update the power resources' reference counters.
-+		 */
-+		result = acpi_power_transition(device, state);
-+		if (result)
-+			return result;
-+
- 		device->power.state = state;
- 	}
- 	if (state_p)
-diff --git a/drivers/acpi/power.c b/drivers/acpi/power.c
-index c77342a584f0..c70e415dafed 100644
---- a/drivers/acpi/power.c
-+++ b/drivers/acpi/power.c
-@@ -854,7 +854,8 @@ int acpi_power_transition(struct acpi_device *device, int state)
- 	if (!device || (state < ACPI_STATE_D0) || (state > ACPI_STATE_D3_COLD))
- 		return -EINVAL;
- 
--	if (device->power.state == state || !device->flags.power_manageable)
-+	if (device->power.state == state || !device->flags.power_manageable ||
-+	    !device->power.flags.power_resources)
- 		return 0;
- 
- 	if ((device->power.state < ACPI_STATE_D0)
--- 
-2.51.3
+and had to be reverted from 6.12.y.  That ordering dependency is
+addressed by patch [06/14] in this series by postponing the adjustment
+of unused wakeup power resources to a later point during device enumeration.
 
+I employed an internal Sashiko instance to review some preliminary
+versions of that patch for me and it did find a few issues and
+dutifully reported a bunch of pre-existing problems that are mostly
+addressed by patches [01-05/14].  Patch [03/14] is an opportunistic
+simplification based on the first two fixes.
+
+The rest of the series (patches [06-14/14]) consists of cleanups on top
+the first 6 patches.
+
+Please see patch changelogs for details.
+
+Thanks!
 
 
 
