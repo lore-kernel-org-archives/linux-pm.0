@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797363308;
-	b=ira9t6ly/fDqOcRczksKBwqVcpDZ1UDsyTcrI2v2dOA74NjT//TtQ7uIhJRT/06e2SHD
-	 lNAdcS5CByxs9CClIVomHembkYOEwgU7uOA7m64JlNTd5lY9i3Duyu9TnM5uIwJiPwrFy
-	 JJUvsSqQWLIMTLRAJopoKXOWtNndnDDVzNlygJTCcZDrUHHXIJZ5vpgRVJ/YLwS+aiTPd
-	 hQurXR0/rVkJcWJHx/e2oE5C04DOmHAckN/Do9BWRAGL5Ee6ns7X4Nzckny0VlGP7pRfV
-	 Rd/+fF1ocrz7gjJCHrJhV9qUuDgMLaqR2GEpERTNyyTePGueSC/eJk3r5G3O5y7r1xw==
+	b=oF9xZQq5AUiEa/qji5SqrJeUGXqB4aHLTnJ5WRPGnQL7vhqXGR4fgwZWDWuLMphiUcuV
+	 VvEWHwUUBodbbuteh2AuH3sg7DZdevOiZJnBF8RI2FgD9PTWH8bXeVbfxf2xQ5V7e8Wnw
+	 DFnxsZZ5cwUhEtdEzIQYWQTXUVdPYzhJA7V7nl9sSlzGUk7Fd2SY0MK89Oeu3ke4DPwaf
+	 WVw9D9JJWVSk442hQueIH/uJcL8/cQdzoauoKI/4U7YVCbE1BDq4xj6Lud1/hNUDiPPJf
+	 GqsFWwxShppfmj5o8YJXIFGaUmPmJvuTkQKvcwXymDD6C64lqUA3lZssgWZ2xfri4WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797363308;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
@@ -13,77 +13,77 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=d+IDxoVSGYqqrrL4RZOmbeKDICe3o9i2bBcbPsUKLvQ=;
-	b=Dljo81JY44uZEkGkv1Qkzw3z04gpEI0j7u/ZYzcVNNtNvFcoB4Qobl1e4q5taF+BmpxN
-	 VuoYh/ThtbKCSOqvL58LITQgfPemS2Y4clGNGQQRXo8Lnzvqj2M9+45oCII763rCBpu8O
-	 eDoPqYiT2W6l3yCx/EuIP+0sc4kLlhJc5NEzYIBPzH7GPqq/wOre48h8CQKrU2MY3sjuA
-	 rXnltcL4RGeGEJvUwyTH65RMUJYTNHFyHuKp8yccIH0iKz91pNWELUtkak3ei1oLyjFp5
-	 m5SXLChxMvm3x/+3oyQr3orpEQjPNBP97ETRvd2NP+DFQn05w5ezO7RWEQizHQy9LUw==
+	bh=YRHRk7GnGcMt0730NQ2xvWhy7mInfjvjHdxhUl75IEU=;
+	b=F/gW2X6ou0RSDqBSruFjS4n5tIo+K332lLvKVmgc7Al9II3NGgvL2XY+istEPksx0Rz5
+	 aBQpQtTfMJO3aFe+9HRs3jK5mtnSr1U2UEu54lVz602bkzdUbYBTa8niwQH1bI5vLplSN
+	 81RKpRvyLy3nhxaV4YPhQEw48YsRVsYBbl5QLbdPJCgpzAkSPlD8QxAZEDCFNO80GV+1u
+	 KIZlpeEYVkBzXqzLYs0zXjhWraxoli2+yV78nvev3XzkxDFEWilhBND4hxawPIo0xNw4I
+	 NveiiD08wvF43J2/wMAZt6JelDvkeWS64e2yFjLC2x581D/eXTvSpWaFuNb1x7bRHew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=RCwpd5vf;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Ebmrgb1z;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABA0E606A322
-	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 19:35:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABA0E606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71669606A337
+	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 19:35:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71669606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=RCwpd5vf
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f11330e550so7338185ad.0
-        for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 11:35:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Ebmrgb1z
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f1d18fbb98so8969055ad.3
+        for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 11:35:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797363307; x=1797968107; darn=vger.kernel.org;
+        d=baylibre.com; s=google; t=1797363308; x=1797968108; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=d+IDxoVSGYqqrrL4RZOmbeKDICe3o9i2bBcbPsUKLvQ=;
-        b=RCwpd5vffjVcDgVf17u+tQzDr3nv/vVP3ruCb/r2LhEKC5wgG0I9i5UZ/ilZlWTIoO
-         IZi+ZBFyASPYSR33dtekapEsLKRt3g22iqesUwqWJZWeQHqNYyKvzF1E/krIxuzfIS6K
-         RJGUFI3DmFIZisE7NnDBYRka/Wk3vQrzPYikj2ie3nt9abZcGfmWJf+bRlLKL5Syh2mb
-         eTCOiomLoj/2vygDMfn+FaJyotiWSEkyYG+9x9z7zBwFHBVxDrnJYLWdh23ByKlafxav
-         pHpqao40cEC6rzCoHQHVXTHWnrDfZrecXoZfOvzEqHuaicfI9H/wQgi6nK7N0ew9Wjw/
-         lJ7w==
+        bh=YRHRk7GnGcMt0730NQ2xvWhy7mInfjvjHdxhUl75IEU=;
+        b=Ebmrgb1zin3STRhL0J6ZXBwDaiSrtNS1PsPLYDzVggRg5RULMZIzfImOzhIK/MaoeO
+         yFGAW10QEQMDr0ZiPNcqnSetDoaUPwr8I6m0fm0mGvtH6bvlPRKrh+EMK6z/k4+BW64b
+         tIj2JKNScXjva8jCGG/ti4JCwW2cXeereJj2TOHF5OCbYqnmxHllegRsl9EUTWtYB1fA
+         xxI30enQDiMET9etYb8huxFJBrSWAQDaMJlFMo41TOhYraCGFOs+nPYNvSaEBskljERI
+         AAPvocM5OFn7t/pInj6x47WUrJMmxBLyENNXQw0qOXsKYOZO4Xx4h1+ok46cI0erqjc+
+         MzMA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797363307; x=1797968107;
+        d=1e100.net; s=20260707; t=1797363308; x=1797968108;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=d+IDxoVSGYqqrrL4RZOmbeKDICe3o9i2bBcbPsUKLvQ=;
-        b=EtoNLT96wcWoAdlxjCjsqF9G4jhv2fl/YI+bjqXmzHJ++9/O/RAz8BW89mN6o7W9Xo
-         l5WxQ+neFPxZpbj9FpS8qxuTnxz50V4xEbrX7wE7cc1oJwOKY1ugqbAqBM2hJlsZA4rX
-         nq/sSWxafOvT2awq2hwlcaqnjpbWD+QY40x8F58dGLzfdsBByFL8oWsrrOHVgsw3CIiA
-         TeuCl6+7nGZP6WrK9ST+96w7qjvRjTEUt//FhnTEmd/jdg74FiT9QACHk3JFDNbDc/u7
-         gc4MP4Q6MAuTdk7qdcPZlJn6N4GqQlNEPcTRS+6husyjGJkpeatay2l8Dl4DuhPOs2xQ
-         QbSg==
-X-Forwarded-Encrypted: i=1; AL+hErFuwBDnhrFqsZyNJEkC6d5xJ15mtXcNNS/9ceruwKa61i2RpHIswddP4JT6tVSNOeSVnvgoQmy/eQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGb6wGSw/OqHFuSQMtRk7GBxDACeSwnvxAFNcuCaWddz+g7UIaq
-	tCJLllkkK9KP5wGXpLvWXKue+b8bb6bjm/VBnIbTcH8UOG747k6fwk8YbtTpKo9H9mk=
-X-Gm-Gg: AZFdTZdVJQTn7cbVdo9TfU590/rno505zsnvI8tuMEP57WsA1hJQrkARqKx+60rlJen
-	0B5ovJb2ArR8t5OJueqZ9nYR2Yaa/TffIVH7aI5gUVnsiLpzEzVvUbpaEMrAA2wYb9kgTPoKrnn
-	Rd9nMNRw1C8shhXDk+ezyk8It7n6AMWQh64CkxGLreraKe8Rm3i3sfpbbytNmtttigkuo2Yvd0X
-	r59T2a4dpl07G0DBvQUeYrLa2aahrb5EQOWOs69lKQSHwg4wsdIPvPVJjzgfW7zHTcUncSnqJ51
-	auohWIPlYCLwzfnPtphHasX87/RBJE+KRd9VFX/XOYiCUi83T92cK3HhpTE76zbe0fpmnK3iLw5
-	oBPicGRD0B2gHxLZ5Q3bdkNp2gXA+GbO8UzHM/6MsnORRH+JrZ4egYLw04YaSbaskRZqzgQFJMw
-	NLjlfuK5d9maEuuM4Bhq9RBAEqU3boToysr2abGSQcD6s4LSJENQyVO+T8IyeEDrw7SPlqlk9k/
-	m3Sy105huhJYrD3fQ34iOPQeNBDZPK/V9q8FsyadRr7/3q+IlOVWBMszNkJUyLB8WZUisUAZO2u
-	frab2CNUyu+OpoSyfklr5k8J9U2pqjaRvChCKMjYlEjpoKc=
-X-Received: by 2002:a17:902:e891:b0:2ed:3eeb:b0db with SMTP id d9443c01a7336-2f51f41693emr2539285ad.17.1797363306891;
-        Tue, 15 Dec 2026 11:35:06 -0800 (PST)
+        bh=YRHRk7GnGcMt0730NQ2xvWhy7mInfjvjHdxhUl75IEU=;
+        b=BGUFfjl7ZRoNvz0k0Rq8bkSTWn5f0e5BQtQiLxa89PTOs/9WWQjY1Z2FGfsIVAL7lc
+         8+VBVyD2g+N0Zba4CdLSHttTbjKeeZVQoVduGmoNbOWX+7M9kGvUHrs8uMhD7CxVbqa6
+         PHMvhtwvIslY3c+sxmxS7H6atr4wbOwoXVvEQQyL8ptUrf6hmmuNeCyb1ec5nCGaHw1R
+         6TARZdC1VtTbbcIEWyllXEr+mZRxsM/iqlx+JLf2nXpKHhqQkiKsTHZLCL8E5IzUvd3/
+         zFvRA7WJKQqP7FsXiq9vVSAvRdVMAVytu/TIQ5Im+FBe6+FTbBvhEDEd/yXp5RFb5j6N
+         Th7w==
+X-Forwarded-Encrypted: i=1; AL+hErF7XV8Rz2buxzFx0sJouNih3nhNJkx/VUilBtRQsA8JthlQ2V6MBrin7GSKpzWvlGKJw68+VsnNhw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHZS9fWwlAWXALRD4VtJXmxRVdi67YPx9yFKPtYBH6CiI76lmm7
+	5E/MKNVyOj837MLPmk9MdYo07FLx8samAxPXQHeDIU/LOXEX2Es69fQkDv0eoBF/0NM=
+X-Gm-Gg: AZFdTZc/+Ukbd5+XBtW48Z4uFOMZxVU67vELOd09AHPLVzM4cJLm8r/q89PU1LIZntO
+	HEwI+0wF/xDQg932/OCKAaXPco2fOpYjHOBHkvsD/2IB5eG1dqR92RQAdNpZVjgjlDaMPbVUAjB
+	IZZRp6xLopCrmvg85rmzFBoWgj+6TkXg9H9VSjTPzVAR/idXzDlgTh23M1sInjpuikdR/jTuFj9
+	1KaFfrrFr+6zEg2oMXzz6i8EZf15uYAutY6UwuYjehX1ho5NjB4PyfTgi+xRWbu0d0CpbL+Pp5m
+	FTvfxsZhM/gI5PYeNRkiua4l/dDc70szj8+KdEg9k7W8ey4hPF2dvVPRd8bl+dowbJ1I+Sq4Y9z
+	ZD/xfs1TcL80FsikKUDanWAs/jTLmH/KAcT4G3GO7TLJzYccDYcpslDo+DQyi59DmmFOYP8fd6g
+	ftmCyoQRCgOdtAdIbtelndblkqqVQyjGYDy64R61JLf4xh070Hkci5ovEnJiIzZ7PwUy/ZBu60g
+	qEAO29Wzq7yQ/RQGawoNg92+Mh/mYEsp5Qnz/Zi/AiA5eI5PCpaptlTSz5B72h45ZAnJuwgkXAo
+	hfmwXFkyZmzFkUd0GEd5+jUSMF4uGF26Vu4a8BT5UlE91RK4LsMEIwD1couige9rNqwg
+X-Received: by 2002:a17:903:3d10:b0:2ed:379:159f with SMTP id d9443c01a7336-2f52122e684mr135555ad.20.1797363307796;
+        Tue, 15 Dec 2026 11:35:07 -0800 (PST)
 Received: from localhost ([71.212.200.170])
-        by smtp.gmail.com with UTF8SMTPSA id d9443c01a7336-2f509a288e3sm26817705ad.17.2026.12.15.11.35.06
+        by smtp.gmail.com with UTF8SMTPSA id d9443c01a7336-2f509b998d3sm27177435ad.41.2026.12.15.11.35.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 11:35:06 -0800 (PST)
+        Tue, 15 Dec 2026 11:35:07 -0800 (PST)
 From: "Kevin Hilman (TI)" <khilman@baylibre.com>
-Date: Tue, 15 Dec 2026 11:34:53 -0800
-Subject: [PATCH 1/3] pmdomain: core: Add support for devices suspended in
- retention
+Date: Tue, 15 Dec 2026 11:34:54 -0800
+Subject: [PATCH 2/3] firmware: psci: Make psci_power_state_loses_context()
+ available
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-topic-lpm-genpd-retention-v1-1-733b7cdacbd2@baylibre.com>
+Message-Id: <20261215-topic-lpm-genpd-retention-v1-2-733b7cdacbd2@baylibre.com>
 References: <20261215-topic-lpm-genpd-retention-v1-0-733b7cdacbd2@baylibre.com>
 In-Reply-To: <20261215-topic-lpm-genpd-retention-v1-0-733b7cdacbd2@baylibre.com>
 To: Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
@@ -106,255 +106,56 @@ Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
  linux-arm-kernel@lists.infradead.org, 
  Daniel Lezcano <daniel.lezcano@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8699; i=khilman@baylibre.com;
- h=from:subject:message-id; bh=ckIQLzHM5TZ7C+EohEvah9nS2/oh3+Jd8ye0EqoSjj4=;
- b=owEBbQKS/ZANAwAIAVk3GJrT+8ZlAcsmYgBrIZZpaR2EPz+BhvHZB6np7UYQtt71BokvOPI7U
- JpvLshlyhWJAjMEAAEIAB0WIQR7h0YOFpJ/qfW/8QxZNxia0/vGZQUCayGWaQAKCRBZNxia0/vG
- ZWxaD/wNuXTrn3N+WNn34n6Uz5umi1T1Sm2bJdnOk3sweK/fIVhH0GTrl9w3SnbcothNYQJ1hvX
- 51odKX/SJRzPsvu69woPZHCS7pRcmGFnb/FnFA9M5Tvbz4LX/3+o7v3BFbqMC7yGfe5auNnxvQj
- aCbsFZoBMmjK6mF/EYyHecZ1II3WyXRGh1wYaAoUplM5D1vGK+8gcdtvPkckj3sUU/GGjjItt4Q
- xwzjTmZGZ2ewR21ufybH5j6k8+jaHNMliZI8pmVYCWy54Ko2i6fTlsbvdHc19m4rsgjUiqQw4Oo
- /3j+Pnn/CjaENTOEepHtk7i/0PNj6p2TCP2Bv1XwwhT1/U1zGmtOFeyfuSeS0aB/GkGRG2mNLdn
- lDeQG1Td8qo7UxD/eakOrNYZPC//DvHhTXEJDwYPSu6v3tCBhFOkTS6ZXqIhJCE3c28c4IfLsN1
- Irej3cQWtsyfV6kiEPzvW3JKV0eby0MQo0S8sQRvxBFQrt8uvrTmHGX+e+/PXGe4IJFEvPlNeuW
- yBk7TVtu9J6XXOhZWrK0Dyuv9xKFkxjI40XwuKkjpvlKwW4wzeAAA3gGZMdp5FGYPP/h3u6D0aH
- LgyNOX5XYdsO+9il8/OSGtpsS0OGucEC7M9PRduqdBJFDQ/TeTN6BUl/y4rtS0KRM+E10lM/e3d
- 9vVt/eywr2yrEag==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1236; i=khilman@baylibre.com;
+ h=from:subject:message-id; bh=FvRCM22Ooc7xjKX7CcGcz+C1zoPNH1UR8B3Bt+nNZpo=;
+ b=owEBbQKS/ZANAwAIAVk3GJrT+8ZlAcsmYgBrIZZpZrt9iJqi3eeuPUrc6zO3c09MKNxmWq/C0
+ F4E0jtY4gGJAjMEAAEIAB0WIQR7h0YOFpJ/qfW/8QxZNxia0/vGZQUCayGWaQAKCRBZNxia0/vG
+ ZYuUEACPfdEZc/W2QlaIdwm+PTuZ76fdW7qeQVmOEKvbP0wJxPIrgE+Qt5bUvI5mVkMuanoQua6
+ nTlpTd2GQVR6K9svorKNfP4dHE+OsG1/NBVVstbI36+XtODPSmivOYOmg4/YjhPGqWrcun3Yh1+
+ dEMqoCUYnZ772PP5KbjPydHakcgJmCxLwResggbUlJjhIkmncLXgeuyfq4ZaAF3VWmoeZaWfwpE
+ AtWKQLj5oEx2MyP7bUUWUNrckkl8hFP5cOSrmSEcnoWJ2hbZAXAoLb5kCC04YQxXNa6m/UnWGHn
+ yY6DXNVW3757rW2XPSh+94KDu+FchtW4BtSL+6CfUgzit8lIf9wbdMs+U2VVzMCX28GULGwcwzz
+ A1HzUGlI/6dJYX90FOFvI8TGbw48Wcqqck8gI6tDm31RJL4x8gcZqwFq4H+XO81sJ4mmW6eIbqB
+ JXpesl5QEzr+PCU8RVqV+xtTJxoBZboELkItAcmSMWGNhQsS87vvAumcJ6urIlj03C76tAM7jo4
+ JuI6HcRsgJxAa4N/y6D+GA19QZqqK2JjK39+7cGNhtDccp4TShP43bfDneNHxczwf17EixzW53i
+ rOF6klSzjR/qKmTDMyuGflyXW5yW663kYGqmKy9Z4lcJzVHKpcMroLfPQ5DPTcDVCj3Vlfg+Ytu
+ 3ZPPkGk531yCKYg==
 X-Developer-Key: i=khilman@baylibre.com; a=openpgp;
  fpr=7B87460E16927FA9F5BFF10C5937189AD3FBC665
 
-A device suspended with dev_pm_genpd_suspend() counts as off for genpd,
-even if it only entered a retention state, as a CPU in s2idle may do.
-genpd may then select a power-off state for the domain or its parents,
-which the firmware can't enter while a device below still has power.
-
-Add GENPD_STATE_FLAG_RETENTION for domain states that keep the power,
-and dev_pm_genpd_suspend_retention() for a device that suspends in
-retention. While such a device is suspended below a domain,
-genpd_sync_power_off() limits the domain to its retention states, or
-keeps it on if it has none. Domains record this when powering off, so
-their parents follow it too.
-
-Existing users are not affected: states without the flag are power-off
-states, and dev_pm_genpd_suspend() is unchanged.
+Let cpuidle-psci use it to tell genpd which CPU and domain idle states
+keep their power.
 
 Signed-off-by: Kevin Hilman (TI) <khilman@baylibre.com>
 ---
- drivers/pmdomain/core.c   | 64 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++----
- include/linux/pm_domain.h | 17 +++++++++++++++++
- 2 files changed, 77 insertions(+), 4 deletions(-)
+ drivers/firmware/psci/psci.c | 2 +-
+ include/linux/psci.h         | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/pmdomain/core.c b/drivers/pmdomain/core.c
-index 964e44c2f78f..9a4609f522ab 100644
---- a/drivers/pmdomain/core.c
-+++ b/drivers/pmdomain/core.c
-@@ -1511,6 +1511,11 @@ late_initcall_sync(genpd_power_off_unused);
-  * Check if the given PM domain can be powered off (during system suspend or
-  * hibernation) and do that if so.  Also, in that case propagate to its parents.
-  *
-+ * If a device of the domain, or of a domain below it, is suspended in retention
-+ * (dev_pm_genpd_suspend_retention()), the domain may only enter a retention
-+ * state: a power-off state can't be entered while a device below it still has
-+ * its power.
-+ *
-  * This function is only called in "noirq" and "syscore" stages of system power
-  * transitions. The "noirq" callbacks may be executed asynchronously, thus in
-  * these cases the lock must be held.
-@@ -1518,7 +1523,9 @@ late_initcall_sync(genpd_power_off_unused);
- static void genpd_sync_power_off(struct generic_pm_domain *genpd, bool use_lock,
- 				 unsigned int depth)
- {
-+	bool retention = genpd->retention_count > 0;
- 	struct gpd_link *link;
-+	int state_idx;
- 
- 	if (!genpd_status_on_unlocked(genpd) || genpd_is_always_on(genpd))
- 		return;
-@@ -1527,11 +1534,16 @@ static void genpd_sync_power_off(struct generic_pm_domain *genpd, bool use_lock,
- 	    || atomic_read(&genpd->sd_count) > 0)
- 		return;
- 
--	/* Check that the children are in their deepest (powered-off) state. */
-+	/*
-+	 * Check that the children are in their deepest state, and whether any
-+	 * has a device in retention below it.
-+	 */
- 	list_for_each_entry(link, &genpd->parent_links, parent_node) {
- 		struct generic_pm_domain *child = link->child;
- 		if (child->state_idx < child->state_count - 1)
- 			return;
-+		if (child->retention_below)
-+			retention = true;
- 	}
- 
- 	if (genpd->gov && genpd->gov->system_power_down_ok) {
-@@ -1542,6 +1554,20 @@ static void genpd_sync_power_off(struct generic_pm_domain *genpd, bool use_lock,
- 		genpd->state_idx = genpd->state_count - 1;
- 	}
- 
-+	/*
-+	 * Above a device in retention, use the deepest retention state that is
-+	 * no deeper than the selected one, or stay on if there is none.
-+	 */
-+	if (retention) {
-+		for (state_idx = genpd->state_idx; state_idx >= 0; state_idx--)
-+			if (genpd->states[state_idx].flags &
-+			    GENPD_STATE_FLAG_RETENTION)
-+				break;
-+		if (state_idx < 0)
-+			return;
-+		genpd->state_idx = state_idx;
-+	}
-+
- 	if (_genpd_power_off(genpd, false)) {
- 		genpd->states[genpd->state_idx].rejected++;
- 		return;
-@@ -1557,6 +1583,7 @@ static void genpd_sync_power_off(struct generic_pm_domain *genpd, bool use_lock,
- 	}
- 
- 	genpd->status = GENPD_STATE_OFF;
-+	genpd->retention_below = retention;
- 
- 	list_for_each_entry(link, &genpd->child_links, child_node) {
- 		genpd_sd_counter_dec(link->parent);
-@@ -1603,6 +1630,7 @@ static void genpd_sync_power_on(struct generic_pm_domain *genpd, bool use_lock,
- 
- 	_genpd_power_on(genpd, false);
- 	genpd->status = GENPD_STATE_ON;
-+	genpd->retention_below = false;
+diff --git a/drivers/firmware/psci/psci.c b/drivers/firmware/psci/psci.c
+index e73bae6cb23a..8dd6e328d1c2 100644
+--- a/drivers/firmware/psci/psci.c
++++ b/drivers/firmware/psci/psci.c
+@@ -91,7 +91,7 @@ bool psci_has_osi_support(void)
+ 	return psci_cpu_suspend_feature & PSCI_1_0_OS_INITIATED;
  }
  
- /**
-@@ -1848,8 +1876,10 @@ static void genpd_complete(struct device *dev)
- 	genpd_unlock(genpd);
- }
- 
--static void genpd_switch_state(struct device *dev, bool suspend)
-+static void genpd_switch_state(struct device *dev, bool suspend,
-+			       bool retention)
+-static inline bool psci_power_state_loses_context(u32 state)
++bool psci_power_state_loses_context(u32 state)
  {
-+	struct generic_pm_domain_data *gpd_data;
- 	struct generic_pm_domain *genpd;
- 	bool use_lock;
+ 	const u32 mask = psci_has_ext_power_state() ?
+ 					PSCI_1_0_EXT_POWER_STATE_TYPE_MASK :
+diff --git a/include/linux/psci.h b/include/linux/psci.h
+index 4ca0060a3fc4..26779e016548 100644
+--- a/include/linux/psci.h
++++ b/include/linux/psci.h
+@@ -18,6 +18,7 @@ bool psci_tos_resident_on(int cpu);
  
-@@ -1857,6 +1887,7 @@ static void genpd_switch_state(struct device *dev, bool suspend)
- 	if (!genpd)
- 		return;
- 
-+	gpd_data = dev_gpd_data(dev);
- 	use_lock = genpd_is_irq_safe(genpd);
- 
- 	if (use_lock)
-@@ -1864,10 +1895,18 @@ static void genpd_switch_state(struct device *dev, bool suspend)
- 
- 	if (suspend) {
- 		genpd->suspended_count++;
-+		if (retention) {
-+			gpd_data->suspended_retention = true;
-+			genpd->retention_count++;
-+		}
- 		genpd_sync_power_off(genpd, use_lock, 0);
- 	} else {
- 		genpd_sync_power_on(genpd, use_lock, 0);
- 		genpd->suspended_count--;
-+		if (gpd_data->suspended_retention) {
-+			gpd_data->suspended_retention = false;
-+			genpd->retention_count--;
-+		}
- 	}
- 
- 	if (use_lock)
-@@ -1885,10 +1924,27 @@ static void genpd_switch_state(struct device *dev, bool suspend)
-  */
- void dev_pm_genpd_suspend(struct device *dev)
- {
--	genpd_switch_state(dev, true);
-+	genpd_switch_state(dev, true, false);
- }
- EXPORT_SYMBOL_GPL(dev_pm_genpd_suspend);
- 
-+/**
-+ * dev_pm_genpd_suspend_retention - Synchronously try to suspend the genpd for
-+ *				    @dev, which keeps its power
-+ * @dev: The device that is attached to the genpd, that can be suspended.
-+ *
-+ * Like dev_pm_genpd_suspend(), for a device that enters a retention state: it
-+ * is idle but keeps its power and context, as a CPU in a retention idle state
-+ * during suspend-to-idle. Until the device is resumed, its genpd, and through
-+ * it the genpd's parents, may then only enter a state flagged with
-+ * GENPD_STATE_FLAG_RETENTION.
-+ */
-+void dev_pm_genpd_suspend_retention(struct device *dev)
-+{
-+	genpd_switch_state(dev, true, true);
-+}
-+EXPORT_SYMBOL_GPL(dev_pm_genpd_suspend_retention);
-+
- /**
-  * dev_pm_genpd_resume - Synchronously try to resume the genpd for @dev
-  * @dev: The device that is attached to the genpd, which needs to be resumed.
-@@ -1899,7 +1955,7 @@ EXPORT_SYMBOL_GPL(dev_pm_genpd_suspend);
-  */
- void dev_pm_genpd_resume(struct device *dev)
- {
--	genpd_switch_state(dev, false);
-+	genpd_switch_state(dev, false, false);
- }
- EXPORT_SYMBOL_GPL(dev_pm_genpd_resume);
- 
-diff --git a/include/linux/pm_domain.h b/include/linux/pm_domain.h
-index 14e0e346c610..3767ade60b77 100644
---- a/include/linux/pm_domain.h
-+++ b/include/linux/pm_domain.h
-@@ -183,8 +183,20 @@ struct genpd_governor_data {
- 	bool cached_power_down_state_idx;
- };
- 
-+/*
-+ * Flags for a genpd_power_state:
-+ *
-+ * GENPD_STATE_FLAG_RETENTION:	The domain keeps its power and context in this
-+ *				state: it may be entered while a device below
-+ *				it is only in retention. States without the
-+ *				flag are power-off states, which need the
-+ *				devices below them off.
-+ */
-+#define GENPD_STATE_FLAG_RETENTION	(1U << 0)
-+
- struct genpd_power_state {
- 	const char *name;
-+	unsigned int flags;
- 	s64 power_off_latency_ns;
- 	s64 power_on_latency_ns;
- 	s64 residency_ns;
-@@ -219,6 +231,8 @@ struct generic_pm_domain {
- 	unsigned int device_count;	/* Number of devices */
- 	unsigned int device_id;		/* unique device id */
- 	unsigned int suspended_count;	/* System suspend device counter */
-+	unsigned int retention_count;	/* Of those, suspended in retention */
-+	bool retention_below;		/* Off, with a device in retention below */
- 	unsigned int prepared_count;	/* Suspend counter of prepared devices */
- 	unsigned int performance_state;	/* Aggregated max performance state */
- 	cpumask_var_t cpus;		/* A cpumask of the attached CPUs */
-@@ -304,6 +318,7 @@ struct generic_pm_domain_data {
- 	unsigned int opp_token;
- 	bool hw_mode;
- 	bool rpm_always_on;
-+	bool suspended_retention;
- 	void *data;
- };
- 
-@@ -443,9 +458,11 @@ static inline bool dev_pm_genpd_is_on(struct device *dev)
- 
- #ifdef CONFIG_PM_GENERIC_DOMAINS_SLEEP
- void dev_pm_genpd_suspend(struct device *dev);
-+void dev_pm_genpd_suspend_retention(struct device *dev);
- void dev_pm_genpd_resume(struct device *dev);
- #else
- static inline void dev_pm_genpd_suspend(struct device *dev) {}
-+static inline void dev_pm_genpd_suspend_retention(struct device *dev) {}
- static inline void dev_pm_genpd_resume(struct device *dev) {}
- #endif
+ int psci_cpu_suspend_enter(u32 state);
+ bool psci_power_state_is_valid(u32 state);
++bool psci_power_state_loses_context(u32 state);
+ int psci_set_osi_mode(bool enable);
+ bool psci_has_osi_support(void);
  
 
 -- 
