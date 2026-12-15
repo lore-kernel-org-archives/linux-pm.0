@@ -1,47 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797302859;
-	b=izM0SSmt7LDOzK+qkeU3nY1rt4AcxjzrDqll10vCML0svIANWMXWJn3QCmCcHq4NI/ut
-	 4WXDf7tDMAM6cMlfUPtH1bcamaXtr9eaF9ZNJ3qsamD41PcpowNEDZ9ww0bJdEex1qxnC
-	 IhbooHWcq6DsWK1tm1Qww4r4J6dZxQCvnoVw55nhSN60bLIG4p2vESj8MgbwFGGxPKexS
-	 pafWuqo8t9RwNGsUDsdUAOCALm/GaNUR5mR2Rdd70SNzRXFJ4U4/K4GOGWwkmmOdrF+0G
-	 /DpMao0akKpxJ7Hg/ykTpfopvtCwxAhhp7E8hPdZGnN5H8WamffRTp+8NDUyBoRJuaQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797302859;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=452c9us1x1WwjeHf48Tzay43SXidFEpTHRokg/D/DyQ=;
-	b=hi0aIYk5/77col2RzZQJdkJaLVJVWatf025s1AO3AsJQMasPl9T9re1e3SzwKi7erEPS
-	 Pkm6t837VndsDYYkBphpi2QHESNZ+fBAxOkcEJ3N628LzpE3UYOEDtC9nbWvqgFwAqcAM
-	 xVVEC/ckQR0XT3trGmIqf34nRedADd0sdBpQmPwx29SHM0umHKZIVfrf4CDkTPQgiczNq
-	 uWQv8dEXgaDQJkZWvH6la0nckUGIqZrSpuP6Vba1O4Znzl9r7LBvZxy0CQxY/w3+8Y2P9
-	 pRYGPanlrc7Tuafb9o20GvxAigoTKxndrjVVL345MEIscsCmYgOPmEdys/vUtHGlXUg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpM2WifJ;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797304850;
+	b=N5fPdzcT4kAn3kPrpS5JrSQ1g+1pc1Wv9y+eg0vbaRMkPwRai2JM4yxbQ7vURPgvhSKt
+	 DnIRRJ+ljVYyKWLqBC+ZHs65Jt9XKmC7FZ/u15GhvynNGSBWLAf2II5KidVqs2ZB6kuz3
+	 7AVuYXrI8FWz94pNWYkUVFpMap5LcShHBKJUBUtGM0ZIFM86tazSsjRa64lD7q6YGzYLi
+	 6YrG9dCd5UyO0TxKTsUSAJJwYIR8MCMArTiT2aHqnsUEGU6mU/XImfFEvO2wq68dMG/Kr
+	 rt5FX+jC18Uq+Dd4X8y6i40p+TuDuR4GmGfaIxcZ+bUzrbL77T78L976hLjE/3TqCIg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797304850;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bEQo7osyExlRVwxLwZcjJJvfXlKqCHz/NE3mxLDW1ns=;
+	b=BlbyS+WGr4+2Xm19SzPFgaCfny0GizQGaG2EPlFRED5yINYbKJmWLumZxyuZfngBzlT4
+	 qWFICjc0rlhZLbauszP7NiNcbsyyAViQxeb/E8beDnbzIFeW+EE5T85O2MdEGDagSf8tJ
+	 gRofiklr5whMVKyAHRHiVWu4VivVKmVTi7N/EaXsm7cFYDjrOULHX9o635GsGsDp1Z8LC
+	 r2mBI++ZiYH6p4wrXW4dtiNpd4C2mGpN7+JKRxx9C+3i6ZOg+Qirc2p79hFi3kDmPZqWE
+	 Mp8mM2iY+JbHw6KvBUXvsTd46ZH/sA2iDACgCzNczG7AWJBr+03vn7v/mgszZtaylmw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKBCMkMD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5568F606A31D;
-	Tue, 15 Dec 2026 02:47:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D21E9606A31F;
+	Tue, 15 Dec 2026 03:20:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpM2WifJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F35C41F00936;
-	Tue, 15 Dec 2026 02:47:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKBCMkMD
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797304850;
+	b=XJdjJS/dMMocMh3L8tvmsPRdh0egmycGqlUF4v2BP5kF7mdgotKoysB3CaP2M36YAgR6
+	 alO8qthnFn9OUdx0f+Z8wMcveai5t8VHPwHzvBJfImzhLqEKLR9WCuQPYYLbegBLJzKnh
+	 nWyIqlKjpBGJ4usxCx+uQzlxgX8ltCP3HPlmwu9ElZt1lzzjvqCH9MC8J2EvuAm1mf7iN
+	 tCEVyhlMHYWX5tDxKHuEdRvnaGxF6ncF0LbPfeIzmc0cVDm+jcrBWdriyEMedtxodYi0P
+	 +zQUVu5IZ/ivGyuE5G+A4oApq+9LdxcUu3j1nuxt2a3+/FseSjC7/DlECt+OVj99wYw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797304850;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bEQo7osyExlRVwxLwZcjJJvfXlKqCHz/NE3mxLDW1ns=;
+	b=GWfrKc14Jyg88DhoduKnaQ0ZgzIBjnyZknmGquMwXphgEVywyw+U2PxMutihQEuFSnft
+	 MTIO3VJT3V4FuUobUIkcznPW0MRKSoD6PogYMILaGzPtHPo+gbslhHlJ8/FKq5ZqnPBi/
+	 nrUN4Jd+c6rTnKmYpgo+zQab2TReftASqCrVqoxWwO66YqpE/Cug1CbwoqyJB5QlerbXh
+	 2F3LhLfvjgU81ZXRQJsDBsZv1AyvGCuhO7xiYfHE8TLNRE0GuTc4JphhlAXnnaS68nWvI
+	 rUUneSYH3K3cwZJynOlmFOlL9PeZ136suGT3ClhgYmsXhEu0pCpXopWUJKQzNrT/1VQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B1FB51F01565;
+	Tue, 15 Dec 2026 03:20:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797302858;
-	bh=452c9us1x1WwjeHf48Tzay43SXidFEpTHRokg/D/DyQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=OpM2WifJjzmLlZiLIgCV3/9431uU2ScWXepUpHNIQr6VGd2C3lA9u9WhinZnKqOmV
-	 T0iUlIEwO82+2xYKKKBlTavxu6uXBlegBIsJjVLhHZZVlBuQ8Ivf3t3J2R6i/nA6Cm
-	 BsZNEuWKKTOUMBa1bZiaxdKOvuPm56vUsdnROTXcZnX9lf6BlHTiA1/SnaquH3dRs6
-	 sOfiJaM0RCux3DzIyola1kFVwkLXgUowZTwVQx4ViUJ92vMyPCTQiNh7uIy1O2Hq7T
-	 sDVNBsri2AMdjtpsh1Fgh+aXqWflyf215G2KSUOiiwhbDsiJ4sN4FLhIqrP/kQmroX
-	 rJhc9w8NE+XVw==
-Message-ID: <df0ddc64-45d5-4de2-90bc-d8a66bfb742f@kernel.org>
-Date: Tue, 15 Dec 2026 03:47:26 +0100
+	s=k20260515; t=1797304850;
+	bh=bEQo7osyExlRVwxLwZcjJJvfXlKqCHz/NE3mxLDW1ns=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=LKBCMkMDHSle8hkSSWprTlBeRjYCWkTvF5EXHEHWaf4iGGCnFR5jaZLkLZetw8mTG
+	 jsgigZ6gPmL16uHBGdRPnq0mzKzZ2Vm1lTK8s4yj8SS5Mxo2nNq98b7+77TvRRbK2n
+	 DpvbLtIrsOqqQYCr0qtBh+RRnVPFL1nkS6OHPKHSZP/9gqEyRHcrIlmlmMLdEDGxsm
+	 itHqWliaaM0x//vrgmbPv6Cy4qgwzgxPDyiPdGP6QslC+77ZtPTSoXwrmpA7Aimvvo
+	 UnjH7By15Vmai219d11b3Xlz75wnQAAJs2xu4Itl5lz3VsNb7dgKi11rkkfHOEGIbR
+	 37K4rfLXtyU1g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1178E53F43;
+	Tue, 15 Dec 2026 03:20:49 +0000 (UTC)
+From: Juha Jeon via B4 Relay <devnull+jjuha.vt.edu@kernel.org>
+Date: Tue, 15 Dec 2026 03:18:32 +0000
+Subject: [PATCH] rust: opp: hold the required device in ConfigToken to fix
+ a use-after-free
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -51,93 +83,166 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 19/22] arm64: defconfig: enable the Amlogic T7 display
- driver
-To: Lucas Tanure <tanure@linux.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Lee Jones <lee@kernel.org>,
- Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
- Ulf Hansson <ulfh@kernel.org>
-Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Manivannan Sadhasivam <mani@kernel.org>,
- Xianwei Zhao <xianwei.zhao@amlogic.com>, Jian Hu <jian.hu@amlogic.com>,
- Jianxin Pan <jianxin.pan@amlogic.com>, linux-amlogic@lists.infradead.org,
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
- dri-devel@lists.freedesktop.org, mfd@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
-References: <20261213100421.907799-1-tanure@linux.com>
- <20261213100421.907799-20-tanure@linux.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261213100421.907799-20-tanure@linux.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-opp-required-dev-v1-1-a50d8108b663@vt.edu>
+X-B4-Tracking: v=1; b=H4sIAIexIGsC/yXMQQqDMBBG4avIrDuQBCzaqxQXmvza6ULjpIog3
+ t1Yl9/ivZ0SVJDoVeykWCXJNGbYR0H+044DWEI2OeOe1tmSpxhZMS+iCBywctXCmzrUVWl6yll
+ U9LL9l+/mdlq6L/zv+tBxnKmShex0AAAA
+X-Change-ID: 20261215-opp-required-dev-8aec09d9850f
+To: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>, 
+ Stephen Boyd <sboyd@kernel.org>
+Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, linux-pm@vger.kernel.org, 
+ rust-for-linux@vger.kernel.org, Juha Jeon <jjuha@vt.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797304848; l=6033;
+ i=jjuha@vt.edu; s=mir6; h=from:subject:message-id;
+ bh=FxfkBSy3j9fmuNQ56oMB5yZt88lHCzKI33JImYCLZQg=;
+ b=W1bqoTJjSYx6qSHCs0sUt2cRSAchKGFnHWadjBrJXIykkn4dW2/n6x0XCIKMHbliG8wQ9lJF2
+ BA7zuvLLPMRCd550xxfI3vFOxiowLSi1/KoJfG0CROp4Cuhcuir6qCS
+X-Developer-Key: i=jjuha@vt.edu; a=ed25519;
+ pk=+Su1nHA9TVNSDwJn1gukeF/8lCMOto+hEOEZR8XHrvU=
+X-Endpoint-Received: by B4 Relay for jjuha@vt.edu/mir6 with auth_id=1882
+X-Original-From: Juha Jeon <jjuha@vt.edu>
+Reply-To: jjuha@vt.edu
 Content-Transfer-Encoding: 7bit
 
-On 13/12/2026 11:04, Lucas Tanure wrote:
-> Build the T7 VPU and HDMI TX driver and its HDMI TX PHY driver as
+From: Juha Jeon <jjuha@vt.edu>
 
-"Amlogic Meson T7 VPU" or something similar. You are adding to
-kernel-wide defconfig, so be explicit which products are you enabling
-here. I have no clue what is T7 and whether I should search for it in
-Qualcomm (and commit msg is not enough).
+Config::set() passes the raw pointer of the device stored by
+Config::set_required_dev() to dev_pm_opp_set_config() and then drops
+the Config, and with it the ARef it holds to that device. The OPP core
+takes no reference either: _opp_set_required_dev() stores the pointer
+in opp_table->required_devs[], and _set_required_opps() uses it on
+every OPP change until the configuration is cleared. If the required
+device is freed before that, the next OPP change reads freed memory.
+Safe Rust code can get there. So, the abstraction is unsound and the
+SAFETY comment on the dev_pm_opp_set_config() call is wrong for the
+required device.
 
-> modules, for the HDMI output of the Khadas VIM4.
-> 
-> Signed-off-by: Lucas Tanure <tanure@linux.com>
-> ---
->  arch/arm64/configs/defconfig | 2 ++
->  1 file changed, 2 insertions(+)
-> 
+Keep a clone of the ARef in ConfigToken. Fields are dropped after
+Drop::drop() returns, so the reference is released after
+dev_pm_opp_clear_config(). Update the SAFETY comment to match.
+
+No in-tree driver calls set_required_dev() today. In a test, a module
+with no unsafe code calls set_opp() after the required device has been
+removed. On v7.4-rc5 (arm64 QEMU virt, KASAN), every iteration gave
+this report:
+
+  BUG: KASAN: slab-use-after-free in dev_pm_domain_set_performance_state+0x3c/0x8c
+  Read of size 8
+  Call trace:
+   dev_pm_domain_set_performance_state
+   _set_opp
+   dev_pm_opp_set_opp
+
+With this change, none did.
+
+Fixes: ce32e2d47ce6 ("rust: opp: Add abstractions for the configuration options")
+Signed-off-by: Juha Jeon <jjuha@vt.edu>
+---
+The fix could instead go in the OPP core with get_device() in
+_opp_set_required_dev() and put_device() in _opp_put_required_dev().
+That would cover every user of required_dev, but the C users today
+(genpd and dev_pm_domain_attach_list()) clear the configuration before
+the required device goes away, so they do not need it. I can send the
+C version instead if you prefer it.
+
+With either fix the removed device stays allocated until the
+configuration is cleared. genpd has taken it off the domain and set its
+pm_domain to NULL by then, so later OPP changes skip it.
+
+ConfigToken does not hold the device passed to set() either. The OPP
+core keeps bare pointers to it in four places. The clocks named in the
+configuration and the table's own clock keep a pointer to its name,
+which clk_summary in debugfs prints. The table's interconnect paths
+keep the device, and interconnect_summary and the icc_set_bw
+tracepoints read its name. The tracepoints also read it when the paths
+are put as the table is freed, which can happen inside
+dev_pm_opp_clear_config(). The table's device list keeps the device
+until the table is freed, and debugfs reads it there when a table
+shared by several devices is released. So, a ConfigToken kept after its
+device is freed can lead to reads of freed memory, but only through
+debugfs or tracing. None of these is reproduced. C callers have the
+same rule. Holding a reference to the device in ConfigToken the same
+way as the required device would cover the usual case where only one
+device uses the table. I can send that as a separate patch.
+
+Tested on v7.4-rc5 (arm64 QEMU virt, KASAN) with a test module that has
+no unsafe code and test-only scaffolding, a genpd provider without
+hardware and a bus whose unbind removes the required device. The
+control keeps its own reference to the required device. Each case ran
+15 times, 2000 iterations per run. Iterations with a KASAN report, the
+same in every run:
+
+    v7.4-rc5               test      2000
+    v7.4-rc5               control      0
+    v7.4-rc5 + this patch  test         0
+    v7.4-rc5 + this patch  control      0
+
+rust/kernel/opp.rs and drivers/opp/core.c are the same in v7.4-rc7. The
+patch builds on v7.4-rc7 and applies to next-20261211. The test module
+is at https://github.com/jjuha0/rust-opp-required-dev-test/tree/v1.
+---
+ rust/kernel/opp.rs | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/rust/kernel/opp.rs b/rust/kernel/opp.rs
+index 62e44676125d..e49c820f92ee 100644
+--- a/rust/kernel/opp.rs
++++ b/rust/kernel/opp.rs
+@@ -314,12 +314,17 @@ fn config_regulators(
+ ///
+ /// Returned by the OPP core when configuration is applied to a [`Device`]. The associated
+ /// configuration is automatically cleared when the token is dropped.
+-pub struct ConfigToken(i32);
++pub struct ConfigToken {
++    token: i32,
++    // The OPP core keeps the required device's pointer until the configuration is cleared, and
++    // takes no reference to it. Keep one here; it is dropped after `dev_pm_opp_clear_config`.
++    _required_dev: Option<ARef<Device>>,
++}
+ 
+ impl Drop for ConfigToken {
+     fn drop(&mut self) {
+         // SAFETY: This is the same token value returned by the C code via `dev_pm_opp_set_config`.
+-        unsafe { bindings::dev_pm_opp_clear_config(self.0) };
++        unsafe { bindings::dev_pm_opp_clear_config(self.token) };
+     }
+ }
+ 
+@@ -492,10 +497,14 @@ pub fn set(self, dev: &Device) -> Result<ConfigToken> {
+ 
+             // SAFETY: The requirements are satisfied by the existence of [`Device`] and its safety
+             // requirements. The OPP core guarantees not to access fields of [`Config`] after this
+-            // call and so we don't need to save a copy of them for future use.
++            // call, except the required device, which it uses until the configuration is cleared.
++            // The returned [`ConfigToken`] keeps a reference to it until then.
+             let ret = unsafe { bindings::dev_pm_opp_set_config(dev.as_raw(), &mut config) };
+ 
+-            to_result(ret).map(|()| ConfigToken(ret))
++            to_result(ret).map(|()| ConfigToken {
++                token: ret,
++                _required_dev: self.required_dev.as_ref().map(|(req, _)| req.clone()),
++            })
+         };
+ 
+         // Ensure the closure does not accidentally drop owned data; if violated, the compiler
+
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261215-opp-required-dev-8aec09d9850f
+
 Best regards,
-Krzysztof
+--  
+Juha Jeon <jjuha@vt.edu>
+
+
