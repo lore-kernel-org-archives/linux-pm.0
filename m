@@ -1,79 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797304850;
-	b=N5fPdzcT4kAn3kPrpS5JrSQ1g+1pc1Wv9y+eg0vbaRMkPwRai2JM4yxbQ7vURPgvhSKt
-	 DnIRRJ+ljVYyKWLqBC+ZHs65Jt9XKmC7FZ/u15GhvynNGSBWLAf2II5KidVqs2ZB6kuz3
-	 7AVuYXrI8FWz94pNWYkUVFpMap5LcShHBKJUBUtGM0ZIFM86tazSsjRa64lD7q6YGzYLi
-	 6YrG9dCd5UyO0TxKTsUSAJJwYIR8MCMArTiT2aHqnsUEGU6mU/XImfFEvO2wq68dMG/Kr
-	 rt5FX+jC18Uq+Dd4X8y6i40p+TuDuR4GmGfaIxcZ+bUzrbL77T78L976hLjE/3TqCIg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797304850;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bEQo7osyExlRVwxLwZcjJJvfXlKqCHz/NE3mxLDW1ns=;
-	b=BlbyS+WGr4+2Xm19SzPFgaCfny0GizQGaG2EPlFRED5yINYbKJmWLumZxyuZfngBzlT4
-	 qWFICjc0rlhZLbauszP7NiNcbsyyAViQxeb/E8beDnbzIFeW+EE5T85O2MdEGDagSf8tJ
-	 gRofiklr5whMVKyAHRHiVWu4VivVKmVTi7N/EaXsm7cFYDjrOULHX9o635GsGsDp1Z8LC
-	 r2mBI++ZiYH6p4wrXW4dtiNpd4C2mGpN7+JKRxx9C+3i6ZOg+Qirc2p79hFi3kDmPZqWE
-	 Mp8mM2iY+JbHw6KvBUXvsTd46ZH/sA2iDACgCzNczG7AWJBr+03vn7v/mgszZtaylmw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKBCMkMD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D21E9606A31F;
-	Tue, 15 Dec 2026 03:20:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKBCMkMD
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797304850;
-	b=XJdjJS/dMMocMh3L8tvmsPRdh0egmycGqlUF4v2BP5kF7mdgotKoysB3CaP2M36YAgR6
-	 alO8qthnFn9OUdx0f+Z8wMcveai5t8VHPwHzvBJfImzhLqEKLR9WCuQPYYLbegBLJzKnh
-	 nWyIqlKjpBGJ4usxCx+uQzlxgX8ltCP3HPlmwu9ElZt1lzzjvqCH9MC8J2EvuAm1mf7iN
-	 tCEVyhlMHYWX5tDxKHuEdRvnaGxF6ncF0LbPfeIzmc0cVDm+jcrBWdriyEMedtxodYi0P
-	 +zQUVu5IZ/ivGyuE5G+A4oApq+9LdxcUu3j1nuxt2a3+/FseSjC7/DlECt+OVj99wYw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797304850;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bEQo7osyExlRVwxLwZcjJJvfXlKqCHz/NE3mxLDW1ns=;
-	b=GWfrKc14Jyg88DhoduKnaQ0ZgzIBjnyZknmGquMwXphgEVywyw+U2PxMutihQEuFSnft
-	 MTIO3VJT3V4FuUobUIkcznPW0MRKSoD6PogYMILaGzPtHPo+gbslhHlJ8/FKq5ZqnPBi/
-	 nrUN4Jd+c6rTnKmYpgo+zQab2TReftASqCrVqoxWwO66YqpE/Cug1CbwoqyJB5QlerbXh
-	 2F3LhLfvjgU81ZXRQJsDBsZv1AyvGCuhO7xiYfHE8TLNRE0GuTc4JphhlAXnnaS68nWvI
-	 rUUneSYH3K3cwZJynOlmFOlL9PeZ136suGT3ClhgYmsXhEu0pCpXopWUJKQzNrT/1VQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797307935;
+	b=HmywMxdomTptroluLTN6+EzbfpseFwOxtuihLTyFkrVQ+ep/92QmkUb/D/2H0zgGUium
+	 9RtirsjD/RGDj4I/jIFBOfWLkbKKqBMzVYl8OiyG9w85edGDfZtBqyBXHfMP870Ef7OCI
+	 COEA49Q4h57sWtTfQrv84249Nwwgy6s3wfvFanuEGFued4dW3ticvTQudW22b+JOsPKo3
+	 sVPvhphKCyMVqkpBxCJIw513YrTyP8IS0WSNax/MGeftIPabnMd1vS0yYy8/paKV6Bb68
+	 jPQtuu99dIe6O0uWxKuESsnIrbO+kzd00pKcGvyGJuC0Kt1xcaBzgbnbe1ER0Emj22Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797307935;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=EbJWnD69kHaUfDBhIwwSHINrqyuFqzTX3oP9slgkENE=;
+	b=l/2qzKWhN18UlWL5URqDBvO9iDZUQd68h3i5OqW6ENbGpTkiHVFYX41CLA5oS3g2AKKY
+	 moKyLi3zG/8kVZnPWO575uy8Vt3loMVpaqdVJtMmHPFY91k80Xf8xRewbqE04JaJez4He
+	 zHux6yEy3Ff+IVhgl9hlmFqbbyNVAB3HRJBcwglZHlIRnqZJx+afWneP4BF+zwxxTzJpX
+	 rvBGP6Ag/ufbO63JQNgCxxOye/wlPqBNQNMDNQFPPHQp5CU224rp3NX8gayxZCNsNb2WK
+	 hDOA86EdbagB9veK7ykVHZF5tOVO5Jiv/87dlDJyPdz2CVWe0d2SIXyPOoCPIUaUNAQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XP8nXfLH;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B1FB51F01565;
-	Tue, 15 Dec 2026 03:20:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797304850;
-	bh=bEQo7osyExlRVwxLwZcjJJvfXlKqCHz/NE3mxLDW1ns=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=LKBCMkMDHSle8hkSSWprTlBeRjYCWkTvF5EXHEHWaf4iGGCnFR5jaZLkLZetw8mTG
-	 jsgigZ6gPmL16uHBGdRPnq0mzKzZ2Vm1lTK8s4yj8SS5Mxo2nNq98b7+77TvRRbK2n
-	 DpvbLtIrsOqqQYCr0qtBh+RRnVPFL1nkS6OHPKHSZP/9gqEyRHcrIlmlmMLdEDGxsm
-	 itHqWliaaM0x//vrgmbPv6Cy4qgwzgxPDyiPdGP6QslC+77ZtPTSoXwrmpA7Aimvvo
-	 UnjH7By15Vmai219d11b3Xlz75wnQAAJs2xu4Itl5lz3VsNb7dgKi11rkkfHOEGIbR
-	 37K4rfLXtyU1g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1178E53F43;
-	Tue, 15 Dec 2026 03:20:49 +0000 (UTC)
-From: Juha Jeon via B4 Relay <devnull+jjuha.vt.edu@kernel.org>
-Date: Tue, 15 Dec 2026 03:18:32 +0000
-Subject: [PATCH] rust: opp: hold the required device in ConfigToken to fix
- a use-after-free
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 044B2606A31D
+	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 04:12:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 044B2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XP8nXfLH
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f1d18fbb98so2678805ad.3
+        for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 20:12:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797307934; x=1797912734; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EbJWnD69kHaUfDBhIwwSHINrqyuFqzTX3oP9slgkENE=;
+        b=XP8nXfLHV6iY/rVquspJOARzTv/mb+d3ky4Hra/r7FGe+2czvsg+hRQHuDaOj9YZjD
+         kgLc660DRsXVqILITK1Ohvmoo+5fW4e01lfIPpwBLHBCQ3YUCv0Xa4Jzi5+4XXdJlzup
+         DjOuQ5ZxAiTst5+62HmY4APMf0KJMB2tShfBtJdYSnb2cC6EC4Tq21Ui3S7lAWw5sQV8
+         Gb7M8Wc+Be3VULBMuHDzCgHOIx+rQ2JCZNP6ITwDb4cdhSg19taM4t5GEoPg6g150Tnf
+         61W1Nd9cRxo7WIQRSyc86JSuMDRTVuxU8wXnudzDWYAEaWn0xNFCLFmXx9PJWc4VG7BY
+         WB6Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797307934; x=1797912734;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EbJWnD69kHaUfDBhIwwSHINrqyuFqzTX3oP9slgkENE=;
+        b=MXzCGGGdp3zlO0N3IsgWTt6p2bUjfDSiWXvygnTBE8Qf1EKR1LyBlFGLNJDNS7Yd4b
+         0oFs3iyzPuXeaAlFMVL2IlQ0RyYEG/GVl50HJSUAYkVwp1yU/o6BPtmUSejPibc/lGfL
+         ygvFPUPChSNUKUPqLEFL+4M2Sfhhd2f8/8A+HP6rBuCmCABNGMCr0MOvykD6MqeX3bPg
+         MyRceQFOK+7UsvjJWpvN5SP4W0aDyMDUpqkr5rW4bDERuM7NmZpZLnA0I4E7fmTWP8BO
+         g2LOwApmtf+tL5N2uTbNmeyyhhZHAOwWnGnO3GxIVszSnBXhulco1ZPXVvYzVPiRn7Ml
+         kb1Q==
+X-Forwarded-Encrypted: i=1; AL+hErFJPIwiOppyXZfmV4AJ/Q+paibttn8XdhPKF19POABpNAMYDpHZgCUdIj1NL7huYr4LbnA9ikCfDQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGNV6lDOn09TR/SCWmvts/1CI+BTNUaaXdCPGaQg+0d5P1Kwfvd
+	aGCfbphK9LIs4LvUlw3x7QIE/lEv/SoqyvT161W7NI+qBUUYjfhyRmSv
+X-Gm-Gg: AZFdTZdJsv3yLtRrDrkWRKjTfGHYvTUvI2NDhQlCH/g1tYp5s1hUSW/vkooBqAbPjjN
+	X9nhRxJ1CHOgbmzV7/D+Jh+jjR1MDVgGUclJet99oX+OEe2BvcvdcADGgS/nyxsk8WE6An+CZ96
+	CDtmzwSVNGaoZDtIRR4StWT4Tfj1UOiwG9vPGrM3BQ7Gh1GuXG/VMnC24tnpIr9sip2p4UdsyI8
+	ccNT9qkGBgaojn/5pEIwV+DUBIdhBQx/NglKjRtffQd64SG21y7EZDzm762hOIAq4uPnY82RbU8
+	1W6uZ1fv9LCvn22WDJbFnqi2BOHdux5a51/M5afBHXkqPl/fcK9VbDOPhhLJr74uphNe3NKXhnx
+	dz+CYn/G46mmjOSGyhVC1d4KAo6hwepDhy3dzq2fjlhgJkQJukSmDF3sWPONqBfh5+hH8qq0Nh4
+	t/UfCoRDBfBz0ytKB3goMQ6lkASFTD/ysCYNangNjChpR9wYK1V9dV3pc3xbL+tgL6Wt87ZGU+W
+	tLsoSROz1qiH0wYEgqlEUAIWdHKR4qITeM30OJm9Q4hcOp+g0zU4OsLtlQV+vT9fgymG7fOBdSS
+	U5hN5iSWzWXahG6xvB3xQ8O4IXmsSke+1XBkirpDabfWBqdelo91by+q1Z4RDDJ/ocFo68/5FqD
+	zln+IZhhFSd25tq2d+nNz5E4TN7D75CT70T0IT5SGxRnn+uT2w6hi81fXht3833QmehQMa/xeTm
+	6sLC8Vv313OkcB38TmP/NlsfU=
+X-Received: by 2002:a17:902:db09:b0:2f4:9a7e:58f3 with SMTP id d9443c01a7336-2f4a93e3402mr75777515ad.58.1797307934024;
+        Mon, 14 Dec 2026 20:12:14 -0800 (PST)
+Received: from localhost (d206-75-30-114.abhsia.telus.net. [206.75.30.114])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cfbd50sm4285505ad.73.2026.12.14.20.12.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 20:12:13 -0800 (PST)
+From: Brett Tegart <bretttegart@gmail.com>
+To: rafael@kernel.org,
+	artem.bityutskiy@linux.intel.com
+Cc: lenb@kernel.org,
+	linux-pm@vger.kernel.org,
+	karzshukla@gmail.com,
+	bretttegart@gmail.com
+Subject: [PATCH v2] intel_idle: Add a C-states table for Wildcat Lake
+Date: Mon, 14 Dec 2026 22:12:10 -0600
+Message-ID: <20261215041210.21502-1-bretttegart@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261213133305.14439-1-bretttegart@gmail.com>
+References: <20261213133305.14439-1-bretttegart@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,166 +102,240 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-opp-required-dev-v1-1-a50d8108b663@vt.edu>
-X-B4-Tracking: v=1; b=H4sIAIexIGsC/yXMQQqDMBBG4avIrDuQBCzaqxQXmvza6ULjpIog3
- t1Yl9/ivZ0SVJDoVeykWCXJNGbYR0H+044DWEI2OeOe1tmSpxhZMS+iCBywctXCmzrUVWl6yll
- U9LL9l+/mdlq6L/zv+tBxnKmShex0AAAA
-X-Change-ID: 20261215-opp-required-dev-8aec09d9850f
-To: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>, 
- Stephen Boyd <sboyd@kernel.org>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
- Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, linux-pm@vger.kernel.org, 
- rust-for-linux@vger.kernel.org, Juha Jeon <jjuha@vt.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797304848; l=6033;
- i=jjuha@vt.edu; s=mir6; h=from:subject:message-id;
- bh=FxfkBSy3j9fmuNQ56oMB5yZt88lHCzKI33JImYCLZQg=;
- b=W1bqoTJjSYx6qSHCs0sUt2cRSAchKGFnHWadjBrJXIykkn4dW2/n6x0XCIKMHbliG8wQ9lJF2
- BA7zuvLLPMRCd550xxfI3vFOxiowLSi1/KoJfG0CROp4Cuhcuir6qCS
-X-Developer-Key: i=jjuha@vt.edu; a=ed25519;
- pk=+Su1nHA9TVNSDwJn1gukeF/8lCMOto+hEOEZR8XHrvU=
-X-Endpoint-Received: by B4 Relay for jjuha@vt.edu/mir6 with auth_id=1882
-X-Original-From: Juha Jeon <jjuha@vt.edu>
-Reply-To: jjuha@vt.edu
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Juha Jeon <jjuha@vt.edu>
+Wildcat Lake (family 6, model 0xD5) has no entry in the intel_idle
+match table, so the driver enumerates C-states from ACPI _CST. On the
+Dell XPS 13 DX13260 (Intel Core 5 320, BIOS 1.6.0) that fallback
+enumerates C1 (1 us), C2 (127 us) and C3 (1048 us); the firmware
+supplies the latencies, and the ACPI-fallback path derives the target
+residencies with a 3x heuristic for non-C1 types (381 us and
+3144 us). C1E is not enumerated at all. With those numbers the menu
+governor reaches the deepest state only for predicted idles above
+roughly 3 ms.
 
-Config::set() passes the raw pointer of the device stored by
-Config::set_required_dev() to dev_pm_opp_set_config() and then drops
-the Config, and with it the ARef it holds to that device. The OPP core
-takes no reference either: _opp_set_required_dev() stores the pointer
-in opp_table->required_devs[], and _set_required_opps() uses it on
-every OPP change until the configuration is cleared. If the required
-device is freed before that, the next OPP change reads freed memory.
-Safe Rust code can get there. So, the abstraction is unsound and the
-SAFETY comment on the dev_pm_opp_set_config() call is wrong for the
-required device.
+Measurements put the worst observed C10 wake at about a seventh of the
+firmware-advertised latency (152.8 vs 1048 us, core-side and
+timer-originated) and show that C1E-class execution already happens on
+this platform through hardware promotion. Add a measured table:
 
-Keep a clone of the ARef in ConfigToken. Fields are dropped after
-Drop::drop() returns, so the reference is released after
-dev_pm_opp_clear_config(). Update the SAFETY comment to match.
+  State  MWAIT  Measured p50/p99/max (us)       exit/res (us)  Current
+  C1     0x00   executed as C1E (see notes)      1/1           1/1
+  C1E    0x01   1.85 / 3.04 / 6.37               10/10         absent
+  C6S    0x21   89.75 max (P-core),             130/381        127/381
+                128.3 max (LP E-core)
+  C10    0x60   47.5 / 95.4 / 152.8              160/3144      1048/3144
 
-No in-tree driver calls set_required_dev() today. In a test, a module
-with no unsafe code calls set_opp() after the required device has been
-removed. On v7.4-rc5 (arm64 QEMU virt, KASAN), every iteration gave
-this report:
+Published latencies round the worst observed wake up to the nearest
+10 us, over the combined worst case of both core types: C6S 128.3 ->
+130, C10 152.8 -> 160. The rounded C6S figure lands just above the
+127 us the firmware advertises; its purpose is to bound the exit cost
+on every core type, not to beat the firmware figure. Target
+residencies are deliberately left at today's effective values until
+power-break-even (pbe) measurements exist; nothing here chooses a
+residency.
 
-  BUG: KASAN: slab-use-after-free in dev_pm_domain_set_performance_state+0x3c/0x8c
-  Read of size 8
-  Call trace:
-   dev_pm_domain_set_performance_state
-   _set_opp
-   dev_pm_opp_set_opp
+Holding the residencies constant leaves residency-driven election of
+deep states unchanged, but not all election: the menu governor also
+skips a state whose exit_latency exceeds the active latency
+constraint, so a PM QoS requirement between 160 us and 1048 us used to
+exclude C10 and will not once this table lands. That is the behavioral
+change this patch makes beyond exposing C1E, and it rests on the
+published figures bounding the states' exit costs - see the caveats
+below.
 
-With this change, none did.
+Setup: wult 1.12.71, hrt delayed-event device (the tdt backend
+rejects every event on this platform), kernel 7.3.6, launch distances
+1-4 ms, one cpuidle state enabled per run via sysfs, C1E autopromotion
+active, zero SMIs/NMIs recorded. The P-core phases ran on CPU0 and
+collected ~300k datapoints each; in the C10 phase the governor logged
+257,290 POLL selections besides, leaving the 42,710 deep entries cited
+below. The C10 figures reproduce across two independent runs (p50 47.5
+vs 47.7 us). The LP E-core (CPU4) figures come from isolated
+single-state runs of the same protocol (n=7,073 deep entries for 0x21,
+n=6,928 for 0x60), collected after v1.
 
-Fixes: ce32e2d47ce6 ("rust: opp: Add abstractions for the configuration options")
-Signed-off-by: Juha Jeon <jjuha@vt.edu>
+Evidence per state:
+
+- C1E: clean unimodal distribution. Hardware promotes every C1
+  request to C1E here, so unpromoted C1 could not be isolated; the
+  C1 row stays at 1/1, copied rather than measured.
+- C6S: bimodal on the P-core. 94% of requests (n=224,694) woke below
+  5 us with CC6% ~ 0.01 despite SilentTime/LaunchDistance median 0.97:
+  the core did not reach a deep state in those cycles although the
+  window allowed it. The deep cluster (n=13,974) carries CC6% ~ 98.6
+  with SilentTime/LaunchDistance median 1.00 and wake max 89.75 us.
+  On the LP E-core the same hint behaves differently: only 2.0% of
+  wakes fall below 5 us (p50 58.5, p99 84.7, max 128.3 us; CC6 median
+  96.1% of the deep entries). Why most P-core requests degrade to
+  shallow entry is unknown (hint demotion? package-side agents?) and
+  merits investigation.
+- C10: unimodal; SilentTime/LaunchDistance median 0.96; wake max
+  152.8 us over 42,710 deep entries on the P-core, 122.7 us max over
+  6,928 deep entries on the LP E-core. This platform has no CC10
+  counter; CC7 is the deepest core-residency counter and includes
+  MWAIT 0x60 time on the P-cores (mean 99.1% across the deep entries).
+  On the LP E-cores the same deep time appears in CC6 and the CC7
+  column does not appear at all; readers comparing %c7 across core
+  types must know this split.
+- Package-side counters accrue only during quiet windows: PC10 did
+  accumulate (median about 51% of the deep-entry samples on CPU4) when
+  the package reached idle, while desktop activity kept it out of
+  package C10 in the main runs, which is why those runs read zero.
+  Direct MSR reads work on this platform; the defective layer is
+  turbostat's Wildcat Lake support. All wake figures are core-side hrt
+  timer wakes and may not include a device wake from package C10;
+  ACPI's 1048 us is itself a padded firmware latency, which is why
+  replacing it with the measured core-side figure is still reasonable.
+
+Verification:
+
+The table was booted natively on the machine above (vanilla 7.3.6 plus
+the distribution patches plus this table; CONFIG_RUST disabled,
+unsigned kernel, Secure Boot disabled for the test period). The driver
+binds natively: all six CPUs enumerate C1, C1E, C6S and C10 at the
+posted values under the menu governor; a 60-second idle sample puts C10
+at 77-84% of wall time per core with monotonic usage/time counters; two
+s2idle cycles (software trigger and lid-edge trigger) resumed cleanly
+with zero error-level log entries in the cycle windows. The boot ran
+the v1 figures (C6S 90/381); this version changes only the C6S exit
+latency, to the value the rounding rule gives for the combined worst
+case. These findings retire the v1 changelog limitation that the table
+had not been booted natively.
+
+Limitations:
+
+- The LP E-core figures come from isolated single-state runs (~7k deep
+  entries per hint), not the ~300k-point full runs behind the P-core
+  numbers.
+- No pbe break-even measurements; residencies are current effective
+  values held constant, not chosen.
+- Published latencies bound the sampled timer-wake exits, not
+  guaranteed upper bounds for device-originated wakes.
+- CPUIDLE_FLAG_ALWAYS_ENABLE is kept for parity with the Panther Lake
+  table; it only takes effect where _CST is consulted, which a native
+  table does not (use_acpi unset).
+
+Changes since v1:
+
+- C6S exit latency 90 -> 130 us. The isolated LP E-core probe added
+  below measured a 128.3 us maximum wake against the CPU0-derived
+  90 us that v1 published; the rounding rule over the combined worst
+  case of both core types gives 130 us. Residency unchanged. Keeping
+  90 would leave a latency-constraint band (90 to 128 us) through
+  which the governor admits C6S on the E-cores whose exits the table
+  does not bound.
+- Package-counter statement corrected (corrected publicly on Dec 13):
+  PC* counters do accrue during quiet windows; direct MSR reads work;
+  the defective layer is turbostat's Wildcat Lake support.
+- Attribution split recorded: deep-state time appears in CC7 on the
+  P-cores and in CC6 on the LP E-cores, where the CC7 column does not
+  appear.
+- Verification section added: the v1 table booted natively on the
+  measuring machine. The boot ran the v1 figures; this version changes
+  only the C6S latency field.
+
+Open question and next steps:
+
+This driver keeps one table per model, and the adjacent Panther Lake
+table does too. Wildcat Lake is hybrid: the two core types showed
+different shallow-entry behavior under the same hint, and different
+residency-counter attribution (CC7 on the P-cores, CC6 on the LP
+E-cores). Whether hybrid parts should eventually grow per-core-type
+tables is a fair question for the maintainers. It does not block the
+latency fix above: leaving a published latency below the measured
+worst wake reopens exactly the constraint band this version closes.
+
+The pbe break-even residency measurements are the next step on my
+side. The probe scripts and the raw datasets are available on request.
+
+This is a different DX13260 unit than the reporter's: his report names
+BIOS 1.3.0 under Fedora, this machine runs BIOS 1.6.0 under Omarchy,
+yet both enumerate identical _CST values, so the fallback behavior
+looks stable across BIOS versions for this SKU.
+
+The table values and this changelog were drafted with AI assistance (an
+OpenCode CLI session); the inputs were the wult datasets summarized
+above, the adjacent Panther Lake table as the structural model, and the
+submitter's review feedback on v1. The submitter collected the
+measurements on the hardware named above, reviewed the resulting code,
+and takes responsibility for the submission per
+Documentation/process/coding-assistants.rst.
+
+Reported-by: Karan Shukla <karzshukla@gmail.com>
+Link: https://lore.kernel.org/all/CABoscTJgNio4fR60EBOONzxDrq5Ve+8NhqUVa5Z=Nh-DJ=JOxA@mail.gmail.com/
+Signed-off-by: Brett Tegart <bretttegart@gmail.com>
 ---
-The fix could instead go in the OPP core with get_device() in
-_opp_set_required_dev() and put_device() in _opp_put_required_dev().
-That would cover every user of required_dev, but the C users today
-(genpd and dev_pm_domain_attach_list()) clear the configuration before
-the required device goes away, so they do not need it. I can send the
-C version instead if you prefer it.
+ drivers/idle/intel_idle.c | 42 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
 
-With either fix the removed device stays allocated until the
-configuration is cleared. genpd has taken it off the domain and set its
-pm_domain to NULL by then, so later OPP changes skip it.
-
-ConfigToken does not hold the device passed to set() either. The OPP
-core keeps bare pointers to it in four places. The clocks named in the
-configuration and the table's own clock keep a pointer to its name,
-which clk_summary in debugfs prints. The table's interconnect paths
-keep the device, and interconnect_summary and the icc_set_bw
-tracepoints read its name. The tracepoints also read it when the paths
-are put as the table is freed, which can happen inside
-dev_pm_opp_clear_config(). The table's device list keeps the device
-until the table is freed, and debugfs reads it there when a table
-shared by several devices is released. So, a ConfigToken kept after its
-device is freed can lead to reads of freed memory, but only through
-debugfs or tracing. None of these is reproduced. C callers have the
-same rule. Holding a reference to the device in ConfigToken the same
-way as the required device would cover the usual case where only one
-device uses the table. I can send that as a separate patch.
-
-Tested on v7.4-rc5 (arm64 QEMU virt, KASAN) with a test module that has
-no unsafe code and test-only scaffolding, a genpd provider without
-hardware and a bus whose unbind removes the required device. The
-control keeps its own reference to the required device. Each case ran
-15 times, 2000 iterations per run. Iterations with a KASAN report, the
-same in every run:
-
-    v7.4-rc5               test      2000
-    v7.4-rc5               control      0
-    v7.4-rc5 + this patch  test         0
-    v7.4-rc5 + this patch  control      0
-
-rust/kernel/opp.rs and drivers/opp/core.c are the same in v7.4-rc7. The
-patch builds on v7.4-rc7 and applies to next-20261211. The test module
-is at https://github.com/jjuha0/rust-opp-required-dev-test/tree/v1.
----
- rust/kernel/opp.rs | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
-
-diff --git a/rust/kernel/opp.rs b/rust/kernel/opp.rs
-index 62e44676125d..e49c820f92ee 100644
---- a/rust/kernel/opp.rs
-+++ b/rust/kernel/opp.rs
-@@ -314,12 +314,17 @@ fn config_regulators(
- ///
- /// Returned by the OPP core when configuration is applied to a [`Device`]. The associated
- /// configuration is automatically cleared when the token is dropped.
--pub struct ConfigToken(i32);
-+pub struct ConfigToken {
-+    token: i32,
-+    // The OPP core keeps the required device's pointer until the configuration is cleared, and
-+    // takes no reference to it. Keep one here; it is dropped after `dev_pm_opp_clear_config`.
-+    _required_dev: Option<ARef<Device>>,
-+}
+diff --git a/drivers/idle/intel_idle.c b/drivers/idle/intel_idle.c
+index 9f5e1c4..2621f9f 100644
+--- a/drivers/idle/intel_idle.c
++++ b/drivers/idle/intel_idle.c
+@@ -1026,6 +1026,43 @@ static struct cpuidle_state ptl_cstates[] __initdata = {
+ 		.enter = NULL }
+ };
  
- impl Drop for ConfigToken {
-     fn drop(&mut self) {
-         // SAFETY: This is the same token value returned by the C code via `dev_pm_opp_set_config`.
--        unsafe { bindings::dev_pm_opp_clear_config(self.0) };
-+        unsafe { bindings::dev_pm_opp_clear_config(self.token) };
-     }
- }
++static struct cpuidle_state wcl_cstates[] __initdata = {
++	{
++		.name = "C1",
++		.desc = "MWAIT 0x00",
++		.flags = MWAIT2flg(0x00),
++		.exit_latency = 1,
++		.target_residency = 1,
++		.enter = &intel_idle,
++		.enter_s2idle = intel_idle_s2idle, },
++	{
++		.name = "C1E",
++		.desc = "MWAIT 0x01",
++		.flags = MWAIT2flg(0x01) | CPUIDLE_FLAG_ALWAYS_ENABLE,
++		.exit_latency = 10,
++		.target_residency = 10,
++		.enter = &intel_idle,
++		.enter_s2idle = intel_idle_s2idle, },
++	{
++		.name = "C6S",
++		.desc = "MWAIT 0x21",
++		.flags = MWAIT2flg(0x21) | CPUIDLE_FLAG_TLB_FLUSHED,
++		.exit_latency = 130,
++		.target_residency = 381,
++		.enter = &intel_idle,
++		.enter_s2idle = intel_idle_s2idle, },
++	{
++		.name = "C10",
++		.desc = "MWAIT 0x60",
++		.flags = MWAIT2flg(0x60) | CPUIDLE_FLAG_TLB_FLUSHED,
++		.exit_latency = 160,
++		.target_residency = 3144,
++		.enter = &intel_idle,
++		.enter_s2idle = intel_idle_s2idle, },
++	{
++		.enter = NULL }
++};
++
+ static struct cpuidle_state gmt_cstates[] __initdata = {
+ 	{
+ 		.name = "C1",
+@@ -1608,6 +1645,10 @@ static const struct idle_cpu idle_cpu_ptl __initconst = {
+ 	.state_table = ptl_cstates,
+ };
  
-@@ -492,10 +497,14 @@ pub fn set(self, dev: &Device) -> Result<ConfigToken> {
- 
-             // SAFETY: The requirements are satisfied by the existence of [`Device`] and its safety
-             // requirements. The OPP core guarantees not to access fields of [`Config`] after this
--            // call and so we don't need to save a copy of them for future use.
-+            // call, except the required device, which it uses until the configuration is cleared.
-+            // The returned [`ConfigToken`] keeps a reference to it until then.
-             let ret = unsafe { bindings::dev_pm_opp_set_config(dev.as_raw(), &mut config) };
- 
--            to_result(ret).map(|()| ConfigToken(ret))
-+            to_result(ret).map(|()| ConfigToken {
-+                token: ret,
-+                _required_dev: self.required_dev.as_ref().map(|(req, _)| req.clone()),
-+            })
-         };
- 
-         // Ensure the closure does not accidentally drop owned data; if violated, the compiler
-
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261215-opp-required-dev-8aec09d9850f
-
-Best regards,
---  
-Juha Jeon <jjuha@vt.edu>
-
++static const struct idle_cpu idle_cpu_wcl __initconst = {
++	.state_table = wcl_cstates,
++};
++
+ static const struct idle_cpu idle_cpu_gmt __initconst = {
+ 	.state_table = gmt_cstates,
+ };
+@@ -1717,6 +1758,7 @@ static const struct x86_cpu_id intel_idle_ids[] __initconst = {
+ 	X86_MATCH_VFM(INTEL_ALDERLAKE_L,	&idle_cpu_adl_l),
+ 	X86_MATCH_VFM(INTEL_METEORLAKE_L,	&idle_cpu_mtl_l),
+ 	X86_MATCH_VFM(INTEL_PANTHERLAKE_L,	&idle_cpu_ptl),
++	X86_MATCH_VFM(INTEL_WILDCATLAKE_L,	&idle_cpu_wcl),
+ 	X86_MATCH_VFM(INTEL_ATOM_GRACEMONT,	&idle_cpu_gmt),
+ 	X86_MATCH_VFM(INTEL_SAPPHIRERAPIDS_X,	&idle_cpu_spr),
+ 	X86_MATCH_VFM(INTEL_EMERALDRAPIDS_X,	&idle_cpu_spr),
+-- 
+2.56.1
 
