@@ -1,104 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354266;
-	b=TrZNppI7uPtHI9IbyyKGjUGog+UnNSvZa+d96tN5dwtB6+3jtHa6lwbRMlKYiySW6gvi
-	 8A3+rsZbJc15BbkfTeuSam68ITpjeA8tX2cgUEK93vzOf+cOVfCGuBiEqwcQB4IR9NrHP
-	 cwW4bc7XNWsSErgcG3z6xTPuYEDW46tmdpNOKOAd88D+S6/5H4aTmpF15N8orTXlNlmKy
-	 9oSK575gQ51Cn6iTtb84AM9+B43kBGEz1/6E7CrENYQaUPiJA1EOx2xyprYMFK6SsYmeM
-	 z2t0xkMv+YwF5Ib/QC5zXrSFa+t/m6NwR60VEGURkN0G8Q3SjORcnMS7clK5WpGH0gA==
+	t=1797354288;
+	b=URPQw3Az17he37oBGG3MFo1fSZQOg1YYZ6W5xzqPwpY6FKkSG7eBuG+5Bb1XrFpSke56
+	 2vWswdA3tZzNsCrbu4ZIOgheZp3fKftnIL2tAWN7W26FS0jN9fNUovydt/0exhjOo3L7S
+	 M7AN7YD9FCTEG1/dXeXjeiQXiXiutAVlBzehZp2vkPm8jt7DOQ4Cg6ELC+4kg7oEDGADy
+	 qvNF8GpaZznq8YSY7qJg9POhDSv0T6Gs7KpZD07T6IGRt/hwjau9ksFwnGRtSY84dPMYb
+	 gY8TRMKjBMiTxtgix4193oIKIU7eUQbI1TKQnyaL0bacJiAUvddEphOkV3VS8mLj53w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354266;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354288;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+GoCF0XKVUKOoROktKPwtPEvT+5mgQm2Ucd7UECcddY=;
-	b=xCGKIZ1Y02Q1P4VEWdMhQeLMovLxldECY2FE7uWecZKFRvXfutRW5c9Xa39G0ri829KX
-	 dN+kXYLllHE56G5A8islNwseKFvqGPz89QeB3DKpPYOqXYOhbdgatU4UZH4aWalbJpGMq
-	 K5ukwP1ytc/EWFDKn92I4W6ACrJg44411nDVv94dof7EtPMXTegRZgi6H4OQHKAflnnw3
-	 dCaxXhid7cc0Jt5SxlQdtFbnmQdbtbR4aGoDPzLI4GPDNVtraolUuxWpzekYiRlpW68rk
-	 +v3FbjA16UXdHBuSvvvL3QbEExJIbOllsliYWly10p3nGIv0Mz5KY8H8AvueP+bDoDg==
+	 Date:From:To:CC:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=xWtgPfaIiobPzUByqDzVWkmqo/JPXMhQV0KB3Kvf8BE=;
+	b=eWlCb7bn58nOzr3DmsY3vyZJOxncw3YRZ7nLN/+dpUL22x9PHnQiKrbHNnsaA3aMnEHO
+	 VX+QXUwGrUTHE36sWUltUZe0+QnSHCGu9aN6uNNTD1cDLpAWJChbWV06cIdv8zBuNw8jj
+	 nrdwIFX0FECIQ6O3FJ+9z2e8MQ4DxpDLtOHHYZGy8YYQdsLFTATJ9aL/1479Re23qr3aE
+	 0JJBfSGn6iBz4MiXcfPeZuxWdyc4tUr8nRuq4b/EnLbMAcj9OBjwwEEyUrU/b4CyIiGl6
+	 XpBT3OfMSzHWXQD1xcHl3HyEBQPHZopsf6v1dRsgglrzNeTFlaTkW59WtDuZwBcurzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="n9/0eiuG";
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dmarc=none header.from=layalina.io;
+	spf=pass smtp.mailfrom=layalina.io;
+	dkim=pass header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="gZzM/G5S";
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8DB5606A321
-	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 17:04:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8DB5606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7F83606A31F
+	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 17:04:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7F83606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=layalina.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=layalina.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n9/0eiuG
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38a2dca7d39so1544240eec.0
-        for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 09:04:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=gZzM/G5S
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a42b34e930so791453f8f.2
+        for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 09:04:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797354265; x=1797959065; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+GoCF0XKVUKOoROktKPwtPEvT+5mgQm2Ucd7UECcddY=;
-        b=n9/0eiuGvmMF5yEw9N6mIzBet8/hBwCyLcYlJ4m17+pL749U2AcrgvIfo4u/7q5VoC
-         nIzTXVqTQXcW22EvIavGzy5YOJTrZy18myO9JsonxeTn+akMAK5Ij+UWq5j5fXOyKTvO
-         Bvz9VJLO8kf50yfLj4dLsv/LKzrVUXgrqcLU4xRBhV1eKFW4LzpkyaeQwQHyxeePV7uT
-         9OUd429QLskU/l0qhuHgFwIqCBepXeD+RlknXILbkrk4Ks6hVHFk7O7EaH9FcLFhvSFB
-         Ll+kKVFYUU5Bw6YSLj7HmBZOfd2onGOqcPX7ego9bgoT/lvemi6FMwGuxjBT1kGnDdVp
-         STqQ==
+        d=layalina-io.20260707.gappssmtp.com; s=20260707; t=1797354285; x=1797959085; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xWtgPfaIiobPzUByqDzVWkmqo/JPXMhQV0KB3Kvf8BE=;
+        b=gZzM/G5SCIO6/n3VLtF/hSaipS29p652tStwQoXUzXtnHMQwhClDPVVcoTy1iSq9Hz
+         9uKTw6MKa5FEXO7ALcnNsK4wtnOEhuRtwHu/10tS5TXOf3Teq3NYgpCBaDrXDGoEQBHI
+         jV8+OMqJrBoEejKZ/hewTbLx6DvSy1pqGOys97LTRWmzqjowYHF34/7J75ZGdIRU6dqN
+         I4qVY1ULk6lvs/TLRuFs3g62DK5Ck/oPAHAe5j+NDtcMb3CoHz7Xk1iqXIiu1j/U9HUw
+         LHr+9C2LiQk6VkW3NGl/4D68InNr29GR3q05kM+hVEOaT5LHugwpzve3eQjit5RwObzY
+         Uomg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797354265; x=1797959065;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+GoCF0XKVUKOoROktKPwtPEvT+5mgQm2Ucd7UECcddY=;
-        b=fFNKkN5zNRT7PrAUdpDEkNtVEqRqsEA/s9LSy9o8t9Za4E59UEeRTwQ1wykPt67J9r
-         XyAo7nOc7VoPVlSaQvH8dIn0eHdRqRhDn9PR6Ps07ejA0m27S/AKfjkNnQ54xUYNqUC7
-         JLtNcVrdumt4I0kZR6iV2ZdZlyd746ZzGgv94fbXy+bfv748+kfwYOnRi7lgrvfJ9YSv
-         3v0D+pVbRmYF71Pugx3ABJscikcCaxSqTDiLI8R7Sdnmdy+222CDI7ckdGBfqTbGoCSs
-         kqEvY1g/2HaXDtVGXvGNRajVfJqr58+/4hosma1mnoZyhkqk/UxTNLH8sMLHYzOxtxHk
-         VVLQ==
-X-Forwarded-Encrypted: i=1; AL+hErGmXg5MndJuS9QjXMtQUm5GPGEgV/flTynVdOZ6NP4vUkngjU4vRNgWUQaMopsiAlv6ACsl2mT4/g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEkvzMP8rdeKpygVGIGBUx2lZhnO5DWBa8T5uylF5UdeHzkuz1g
-	up8JhzuAafaT4x4OaikF4DDvivSAD3RrYzOFeB7v5R9F/3WHdgx/dWcl
-X-Gm-Gg: AZFdTZdMJZM8W83mxDCzm4f/tiqiJOJY/SBtfcd1QYc38yAwnzljRZkhfBQJH59CaCa
-	nEJH9en4sLZIdvH4DaLTfAJyKuWDqztA1EyG6OsrxrDI7Ooila46KNcbPxsILRcgRjDipSUl1fr
-	A2fFI0zBj+y6Kk1C+uJqDGVlWz+KQOyOHJQpaAaHjGmbxruRhQ5zyptb9DyZx5OJx12clC33pIE
-	hFhSeaQZT4DriRUAe2pFGpmnB4Q1TmhmkfearxcszpwB8NezSGRoHlfc9etkMYTDgkAiQXStcIF
-	QrJ/2NwmEyHLBQrjtzvb9cqX+psSU9sE+C+Kezw3N9yhoutPlZOy1N8K73AvDdulYJjyYjhG0MG
-	zL3hZH16QlKqW+F3PQpfAxVXXANLR7MMurHtm8TgmeYCdcEccRSCZw6xxR6Z76hwGmEVKSKoEOF
-	g++/uQ09y9RAp/78ZCnHoT78uBOG9ZV0zNrbaHpRWvRp8dxF/+vj/WNi/52EsqW3sW9pe9VDfwJ
-	7fhVuLWxh/bb1Oyn+Q+ZnRO2xw9DXSm7v6DKX+2SXG6yC3YVRap5uK+Tz648LA8Vtbrz795Scmd
-	d1f+6pAXP4Xk7y/Kj6noOSSAT2DSOHYNiWnVDqpc/UM6MKX2EocLU8tZlz75qRrSYoIGnKFx4q5
-	TDVfFpXvUSLnLrb/E1+Tl
-X-Received: by 2002:a05:7300:b599:b0:387:474a:c46c with SMTP id 5a478bee46e88-389fc92dc25mr12616651eec.12.1797354264756;
-        Tue, 15 Dec 2026 09:04:24 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a4d8e370csm2430984eec.24.2026.12.15.09.04.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 09:04:23 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Jun Yan <jerrysteve1101@gmail.com>
-Cc: Weihong Guan <weihong.guan@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	mfd@lists.linux.dev,
-	linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 5/8] regulator: bq257xx: Add SC8886/SC8886S OTG voltage range support
-Date: Tue, 15 Dec 2026 17:04:03 +0000
-Message-ID: <20261215170405.2073856-1-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <4ee1cd44-2ecf-4ebf-ba65-61ecfc3f5d0c@sirena.org.uk>
-References: <20261215141210.617139-1-jerrysteve1101@gmail.com> <20261215141210.617139-6-jerrysteve1101@gmail.com> <20261215161023.2055073-3-weihong.guan@gmail.com> <4ee1cd44-2ecf-4ebf-ba65-61ecfc3f5d0c@sirena.org.uk>
+        d=1e100.net; s=20260707; t=1797354285; x=1797959085;
+        h=content-transfer-encoding:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xWtgPfaIiobPzUByqDzVWkmqo/JPXMhQV0KB3Kvf8BE=;
+        b=ENPDrN20hX1B9RGwP4bdDoaY/fFcnly/sOe47s/WDigJnoS61XcHyMEPrgOob2XgNN
+         +G8RtCcnsWJXvKrTpKZyp+H8g+AuubZQx43qh+Ugqj/gr79fNUUjxnwqSUTtuHSZi/xa
+         FEQQXK5aZey6KMwAo20WZ/nRl5NKHSG6vOfjROGWcwBGn1YC2F+WYGcUQU3nmi8hCrim
+         55b0p6tfqux4gsAdXi2sk/GkeJjWYKXWa4equkcXdjkIy0Dq7TRjKG4Hka3EYma2dG/q
+         exWhFxKj6xgY9ay2bKC1KtTonkQ/iAVoxVsAvKOfJktabkZwRcDV9P+C/BK4vbA69g9H
+         yj4Q==
+X-Forwarded-Encrypted: i=1; AL+hErFiNksFEX0rKGyU1/U9UHslaV02Erw3kkdFhivgf5PJdohhri/or2ymS09MDjQ5U3tgyGUdB7y5VA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFzxTq7Q3rOR9VQuVJOXyKL12V6zx1DJijO+1LL9LaHNN7xtA4J
+	UODKCKDHeQlhhmHrXOULH2OcgNGbGwYN9kuN6c8M4fEkQGlOr0e0C7AjAQDdy0R1PKY=
+X-Gm-Gg: AZFdTZdIUGlI1ZatmcC2knlgYYKcTd2dwFWt8x6BYDsYOvfyrYwMFAq70Jy80m/UpDd
+	ksj+EfGWk0NU2D74pTKjiR5EDFwPakRik1GfDFvr4haWtMWUpd1e4VFJoWEZl36qsNNCm3628o4
+	WdsfMBiQS4CuTYUEzPcVJfNDpU5bz/MPdqIN80mXZ2YMf+wWovZBFKt1UQxNOJ7PrBAp0r4dmJk
+	wfnZgxcYowrExZLMfFIYcW2FUBRwjR6hcUgu4FC1vITGy+6UYsMmObQGQ+pqZBkbCIicktTUHZ2
+	1jhjSchoW2tmcSoSmWv/XLPmRFGb/IMiEaOSmHLi4bsmKL5idPshdQTpKpQpG+Ml/eK5QBDSZJ+
+	k9TjccXqRQwxcA/VohOjXsfym4iwkv8WNL0wjjWl8+l5klWS1uIW8vhRLeCm8r4sJBDV1m/RXsz
+	5BMiruszqg4bDcWBeAxxJsHP4gEmw/FCJhrx/FBe7x4rsfwcrip/cgRJUvqYvwoqf0ATulDNbfF
+	8yWV0v00gv6eQokYZ5HtCUVpdhyOc1bIfJ17nyDbrsIrSxelnI43yCUDdJF5Di/olSTdId6yTgV
+	Dl/AxLAsvmlid4vJK8sYTww0tDFxmnR9U0HiInPxyFalprcHegA/GsdkLknX
+X-Received: by 2002:a05:6000:2789:b0:48f:d7cd:a5af with SMTP id ffacd0b85a97d-4e91d723fe3mr3762199f8f.0.1797354284591;
+        Tue, 15 Dec 2026 09:04:44 -0800 (PST)
+Received: from ehlo.thunderbird.net ([149.40.48.249])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e8f592bsm4516608f8f.25.2026.12.15.09.04.43
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 09:04:44 -0800 (PST)
+Date: Tue, 15 Dec 2026 17:04:39 +0000
+From: Qais Yousef <qyousef@layalina.io>
+To: Vincent Guittot <vincent.guittot@linaro.org>,
+ Peter Zijlstra <peterz@infradead.org>
+CC: mingo@redhat.com, juri.lelli@redhat.com, dietmar.eggemann@arm.com,
+ rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+ vschneid@redhat.com, kprateek.nayak@amd.com, linux-kernel@vger.kernel.org,
+ lukasz.luba@arm.com, rafael@kernel.org, linux-pm@vger.kernel.org,
+ tj@kernel.org, void@manifault.com, arighi@nvidia.com, changwoo@igalia.com,
+ sched-ext@lists.linux.dev, christian.loehle@arm.com, pierre.gondois@arm.com,
+ sshegde@linux.ibm.com, kayracizmeci@gmail.com, tim.c.chen@linux.intel.com,
+ elif.topuz@arm.com, qiliang.yuan@linux.dev
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_16/20_v4=5D_sched/eevdf=3A_Tr?=
+ =?US-ASCII?Q?y_to_push_misfit_task_on_a_better_CPU?=
+In-Reply-To: <CAKfTPtAMO629GOrWFRoSKoBh41-qW6Bmh3nXaVo=B1Z5Q2Kmpw@mail.gmail.com>
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org> <20261211141119.1442608-17-vincent.guittot@linaro.org> <20261215124419.GA2160990@noisy.programming.kicks-ass.net> <CAKfTPtB9xinMP+0EZEcKVDbt9m7u6Ge+q79Fvpi1pzcjs5OK7w@mail.gmail.com> <20261215135657.GC2160990@noisy.programming.kicks-ass.net> <CAKfTPtAMO629GOrWFRoSKoBh41-qW6Bmh3nXaVo=B1Z5Q2Kmpw@mail.gmail.com>
+Message-ID: <834A744C-981D-4625-8E8F-4F1F2B7B5569@layalina.io>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -108,30 +105,85 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 15, 2026 at 10:12:06PM +0800, Jun Yan wrote:
-> +	if (option3 & SC8886_OTG_RANGE_LOW)
-> +		return field * SC8886_OTG_VOLT_STEP_UV;
-> +
-> +	return SC8886_OTG_VOLT_OFFSET_UV +
-> +	       field * SC8886_OTG_VOLT_STEP_UV;
+On December 15, 2026 2:05:27 PM UTC, Vincent Guittot <vincent=2Eguittot@lin=
+aro=2Eorg> wrote:
+>On Tue, 15 Dec 2026 at 14:57, Peter Zijlstra <peterz@infradead=2Eorg> wro=
+te:
+>>
+>> On Tue, Dec 15, 2026 at 02:30:49PM +0100, Vincent Guittot wrote:
+>> > On Tue, 15 Dec 2026 at 13:44, Peter Zijlstra <peterz@infradead=2Eorg>=
+ wrote:
+>> > >
+>> > > On Fri, Dec 11, 2026 at 03:11:14PM +0100, Vincent Guittot wrote:
+>> > > > When a task is put back in the runnable list, we check if we shou=
+ld try to
+>> > > > push it on a better CPU, i=2Ee=2E when fair is preempted by a hig=
+her class or
+>> > > > the task is preempted by another fair task=2E
+>> > > >
+>> > > > Signed-off-by: Vincent Guittot <vincent=2Eguittot@linaro=2Eorg>
+>> > > > ---
+>> > > >  kernel/sched/fair=2Ec | 17 +++++++++++++++++
+>> > > >  1 file changed, 17 insertions(+)
+>> > > >
+>> > > > diff --git a/kernel/sched/fair=2Ec b/kernel/sched/fair=2Ec
+>> > > > index 9599645b8cb5=2E=2E1272226c7c3e 100644
+>> > > > --- a/kernel/sched/fair=2Ec
+>> > > > +++ b/kernel/sched/fair=2Ec
+>> > > > @@ -10180,11 +10180,28 @@ static inline bool check_pushable_short=
+_task(struct rq *rq, struct task_struct *
+>> > > >       return false;
+>> > > >  }
+>> > > >
+>> > > > +static inline bool check_pushable_misfit_task(struct rq *rq, str=
+uct task_struct *p)
+>> > > > +{
+>> > > > +     int cpu =3D cpu_of(rq);
+>> > > > +
+>> > > > +     if (!sched_asym_cpucap_active())
+>> > > > +             return false;
+>> > > > +
+>> > > > +     if (arch_scale_cpu_capacity(cpu) !=3D p->max_allowed_capaci=
+ty &&
+>> > > > +         !task_fits_cpu(p, cpu))
+>> > > > +             return true;
+>> > > > +
+>> > > > +     return false;
+>> > > > +}
+>> > >
+>> > > Ah, this is misfit stuff=2E But doesn't this wholly duplicate the t=
+he
+>> > > existing misfit thing?
+>> >
+>> > It's faster than the current misfit because it doesn't need to wait
+>> > for a periodic load balance and it prevents cpu from being set to
+>> > overutilized=2E We might even consider that the one in periodic load
+>> > balance would be not needed anymore but we are not yet there
+>>
+>> The only 'problem' is that we're building a new CONFIG_HZ dependency
+>> again=2E Because now people who run HZ=3D1000 will get more frequent
+>> balancing over those that run HZ=3D100 and we're back at that game=2E
+>>
+>> That is, I thought we wanted to remove things from the tick=2E We spoke
+>> about moving load-balance softirq trigger into a (hr)timer as well=2E
+>
+>Qais raised this while we were discussing moving arm64 to HZ=3D1000 by de=
+fault=2E
 
-Hi Jun,
+I still have to review Vincent patches, but yes the check is important and=
+ I managed to drop the need for overutilized with push lb=2E
 
-On the SC8886 here (RK3588 laptop, 7.4-rc6, no regulators node, OTG
-never used), with nothing in Linux writing the OTG registers, OTG_VOLT
-(0x06) is 0x0000 and ChargeOption3 (0x34) is 0x0030. The range bit is
-clear, so this returns SC8886_OTG_VOLT_OFFSET_UV + 0 steps, and
-microvolts reads 1.28 V (1280000).
+I have these patches by the way to decouple from CONFIG_HZ=2E I think I fo=
+und some bugs against hotplug, but if I get feedback it is sensible I can p=
+ost v2 with fixes so that we are forever consistent ;-)
 
-That is below both SC8886 ranges (minimums 3.00 V low, 4.28 V high).
-With "ti,bq25703a" the same register reads as 4.48 V, the bq25703a
-minimum. What does the datasheet say the output is for OTG_VOLT values
-below the selected range's minimum? If it clamps, the getter could
-report that; if not, probe may want to program a valid value. I haven't
-enabled OTG to measure it. Here it only shows in sysfs: no consumer, no
-constraints.
+<https://lore=2Ekernel=2Eorg/all/20260517040740=2E444729-1-qyousef@layalin=
+a=2Eio/>
 
-Thanks,
-Weihong
+
+--
+Qais Yousef
