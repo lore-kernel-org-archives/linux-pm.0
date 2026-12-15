@@ -1,103 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797373430;
-	b=vJrBXiHzmxD5sDHLszTeo2xaq6NM8NU5FvFznAVrU2dfUpkAZZPW5pEw8r6qG4m9feS4
-	 LUWk2izr3gwPY3DCZ9vR/ocbCig93hbxV96fm0KEqcjdGNjJqRFIv544wZlNffe2xLa7s
-	 A3tyElcu8KUO4BsLcxuB2umr3RPI27+6l80jJAtkLZ4VvOPABkaOsiJb4Xvq/Hhluo3dP
-	 ZpjeZ6VAdC7bHe+TRzQKU+SlZI7wVoeixZb/qQ5iz55IglgeI/tulYJbpnLYKi+NDLEJC
-	 TvRP7/OhPP1TpTg8hFh9OPkzpQ9OfPX8lnnsBhw9KjGYhR7eqPDfBXbOeisvpDW+NSQ==
+	t=1797374340;
+	b=LsDDqh4bYRXt6JR0yPgFWUHBd78po/n+ecFeba9rOzvX9XI+N5G8FXGysBeUsIN2tyNh
+	 1TXY7yxedjvKffq0maPwJCD4AfdNwLnYQm91a1EUhAO6lPNzIz4wghcThYbLkXZOiwdFn
+	 0qgmPd2PgrvQHUaSoSNzL0heL9NPTReryecrkMXlcu3jqh4YUwTJEw1oy8i1iv8it+Rvz
+	 +O0BASJVV9zbCEDsWl+Ropez96ghMKpZx1izm5VE3oalyMzghCdV+oSvqg9EUA5ibPDJq
+	 +/EbbNFEGypKWDjS/cPcuxGGo4GnvuEO/DxqLtf6NxUnJVarrKRjqkQ9MU9rGoGt50Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797373430;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374340;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=fnkqgVKoZkfbidkTXbN9fanyYbVMmBsBORKY470u/m0=;
-	b=A0JHvmvNwBMAg4/Zky0eSTotcZyJSC9q+tjh1rnDkKyxYlIqYTEqaU4OW+SU5zI+LSam
-	 07rx0mBs0KZj3iCKT7hAEHdt2H7wwzs6eoXfsZ+UG+Vl5/03enwZCTkEXGBoJwkBpRE0o
-	 ktwDktmo0FqUZ1Kdk9Uu7GcptGwKovdQrLxeUzqOG5yaL3mISp7Oa7gktm93ugYAtG/1o
-	 RzmCHInTwQ5PjEKIpeLXKr4gIWhgJNF7ZnXPbBGq8kZQBZf4ysOXk4xiY7kpwzmjvYqII
-	 4Rw/4I5FRPA7XlRv3AypPY00vzO5w4cg5TO1vr4YNuLLmhRd4uCynfGvneKliZ2FDiQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=rxbTUOpuuhEtRj4itxGhMMA8Op/5HodInVXtsa3GxmQ=;
+	b=06zMRarsJ856V31ME0hk4nEd5x0cOGSfnBzdfP5scNYItBYnap34JeQYTX6PxcsbIjwo
+	 6/bPLgj8LuNJhuZowHI9tm4z8TdZTg8xyL0L8K1OaUC0uvmcFvGpHlm+cu2k0rDhULzo5
+	 iTbjys1nrFEAwchnPioiWY0TDx98kfkKfuLSBGsauVzBhOMBhWESakmmY3xts7SiyYjc6
+	 HZHNftT7viVmunf0WIQySgx5dNZJg+BtXUISYHTb9xd+WrElBKzNAsHKRgsIb3eJ9b+Wu
+	 UsrxoR+mhWOP2LJldlQfbJly+pKwSdgX5/AM2yZnyVNWh0w6FPXBE7sT516/jh5DB5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=v-m.hu;
-	spf=pass smtp.mailfrom=v-m.hu;
-	dkim=pass header.d=v-m.hu header.i=@v-m.hu header.a=rsa-sha256 header.s=google header.b=LP5FcNf4;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=By86fEUK;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA82C606A321
-	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 22:23:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA82C606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=v-m.hu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=v-m.hu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDF94606A31F
+	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 22:38:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDF94606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=v-m.hu header.i=@v-m.hu header.a=rsa-sha256 header.s=google header.b=LP5FcNf4
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a358881793so808448f8f.0
-        for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 14:23:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=By86fEUK
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc36889656so9677185e9.0
+        for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 14:38:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=v-m.hu; s=google; t=1797373428; x=1797978228; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fnkqgVKoZkfbidkTXbN9fanyYbVMmBsBORKY470u/m0=;
-        b=LP5FcNf47PjIHmuJT0x4zzbnhCVdXTQW1xATy5hos/p0gRWyKi/NUmjKLWhKhVJCnu
-         Y+aG3WhHVhhJXuAwSAQCpX0bLgbqjnuKg/jFp2SiPJGqXfaaaIcSEWGlaL73NvfxgogJ
-         FmfPCRR0FmJ06S4jTLz7kMX/Qz04n5cFB+eOKSQ7kBSBARicVvogo78EG3BTjK1+9Hic
-         RAp0wBsD/Pehp7FtYdWeiejatNPrWuVZxv5gQM3Ddv4RUjkR+Urf/X93h2SGqyVPdhbc
-         DqKMj67rgCV3nYFMi1nV2ZmmVxbanY8k9wnkM5t5WL/qrnSwgfIUdMWLC6Yw64d2jMwJ
-         I3yg==
+        d=gmail.com; s=20260707; t=1797374338; x=1797979138; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rxbTUOpuuhEtRj4itxGhMMA8Op/5HodInVXtsa3GxmQ=;
+        b=By86fEUK70vyWnRmKOeJG6KTPi6HaeqcdusXgZhJpBWVA4+ijaoRE20fkwoE5JUKdx
+         TPWZdFFcm4xYmEToU4WOXerQ6LAc9u021lundcqVzorzf0Y7Rsi6jN3pdi+4L+GMX730
+         havma9DWDGk5iC+KPrp4os3kFZ1YX9Ktf4zqirmItrDwZ7VdqPaEmXetW7bcLkQLBCvu
+         TaOV5tTJ/r+YsrdHGBs3SPsDWP9ZIxVZJi6T/vOx1BwsI9Qwafcf7Gl253BORc2lvlhr
+         05BAXR6ghdsGDB/AI9zmBxc1pgvMbWo6pMZHhrqONOlgVG4MgCAktGlkxd49lY6EMTn/
+         WQFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797373428; x=1797978228;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fnkqgVKoZkfbidkTXbN9fanyYbVMmBsBORKY470u/m0=;
-        b=k8lcMAU2SF1KBEhpLpvOwSyekIo6A4O2AyB18KdlXcvU9yh8kvlQrg41QB7Ey2JYAg
-         2PqZb5HfjF95AZ9+P0bkfxFtlsdEL4PJLFY8v+m1P/f/2PcZXuJ3pop1aQv5BWFb4CyJ
-         LwRemrRraPMNXRFh34KO2NgWPGcCJq5t28i3dXcmz6HRjFN3BCf+lCxaIm13kuo7tvaD
-         PMw7AE5FTZKs4E8ba3axZtI8ot7lkNxc2fNG2YE7IA0P1pAbEWXAcULh2dsnSoNKvjY3
-         v+EMLi7eN3Efrc4A3HXAFHlJWDefFzlNZakvet7IJgn0b2Gk+49x0JVFxtywYx+HoSXQ
-         pgRA==
-X-Forwarded-Encrypted: i=1; AL+hErEemlZ0l92vZyyp+osuQjlA6Xc7uyHCoX7e76sQ2A9PteqL1b1pFUaS/CYj5rZiYKQrBvw3zIAAZA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFliNt4tdpy/4QZUTjRAUdEFPGoZ7oIk2dDgDM2o063Jx3pJGru
-	XBAo50Q/PBlyk19bulEZEJehpEpqSHVPcXfs+WO/1cWwecD6nIDP9UAOQiFjd9NMlKE=
-X-Gm-Gg: AZFdTZdHKYYB556H4Aa/qp8oEQCeLNiV/BvfFONWIhGDzCoVjwVA73yxpUkvRYOYPtZ
-	nYzRb3dakOhJ+0XrwaoNm/hdj/Y3AlJIwT56CSzjB9J4J2MkW4bAKXS6kkV0s6vUX3w8nBfQWRv
-	V1J0Wwo1tudrFK0LjEuLZ0gH66Qe6NvHL9xHMCMzZgYKjCY9Q73gqWMxVzvm1RBNfIW3WSuVj/2
-	eWBZtmglAhdn8kiovErw/r7rQIHraWRbBFChZAYUiMfu2qswv+jforiUSZg3+yDi/ZHd5pWXdBY
-	16U2lUNQDUfhPYidxJOB9OxbRyqKkQDXJf0tPmGx7Ae2/a+GJnEQHpkJs02iK8qPIbjsHh0F0m6
-	J2y8vPBPqdLof5uTeUhCxrvYUkHhPs6OVewGWK+o/LsCVLmrGhy10JzrdY7KhpmOjayM/wDLKkw
-	VIuL3sGAyUDDFPQuh75Jg77MLd1t9PSXXMZOHA3CJwmnxyzHWRv5I8I40gocHy0Eg/+IDgEAZYW
-	28HcPGgjI7s0wdafArv/4/vnOnZC6mE9kQcjQJp239TDg58FFdO68lq85MQ4juuTNeeBF2yB+rM
-	k8lAZt+IvVEQkJEr1HPGzNWhlKdS21Yl7fonxA0Ut4bjn2KVFwn6sWfytNmQel5UOZmArroT3Bc
-	momMtg9262Rmm8Ga4C9ypaU46Dk4=
-X-Received: by 2002:a5d:588b:0:b0:4c8:802e:4300 with SMTP id ffacd0b85a97d-4ea5c41f2bbmr1301508f8f.33.1797373427535;
-        Tue, 15 Dec 2026 14:23:47 -0800 (PST)
-Received: from localhost.localdomain (adslc3e4e722.fixip.t-online.hu. [195.228.231.34])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e60bsm1222338f8f.11.2026.12.15.14.23.46
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 15 Dec 2026 14:23:47 -0800 (PST)
-From: =?UTF-8?q?Imre=20V=C3=A1radi?= <varadi@v-m.hu>
-To: Shuwei Wu <shuwei.wu@mailbox.org>
-Cc: Yixun Lan <dlan@kernel.org>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-	Andre Heider <a.heider@gmail.com>,
-	Vincent Legoll <vincent.legoll@gmail.com>,
-	=?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>,
-	Natanael Copa <ncopa@alpinelinux.org>,
-	spacemit@lists.linux.dev,
-	linux-riscv@lists.infradead.org,
+        d=1e100.net; s=20260707; t=1797374338; x=1797979138;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rxbTUOpuuhEtRj4itxGhMMA8Op/5HodInVXtsa3GxmQ=;
+        b=ZTXC0bLxf3HLYhHh3BaOP7OShVciXm5mKKFGpFEIXZqG25fNOwsmMUuZic14+GGW2V
+         ZN543YGx/J+FZ8OgSFfkh4YpkVcaJE43dK/noUvqrsQNVyZ87F9/Q5TF/Eb3ewQfTXht
+         cSuiewjlz0PcVQfg343A2ouVXZrcilv3eI+kq2v6jUU/VQ2I/qtgfGJyhff9soTrIDPK
+         JrdKlaDchXIClbKGQ4Gr3gbOs5YXH1Y7e0Q7FF7d43vqiVLLaOQzfVbCjspl+SckUZW5
+         4bY5MCHaACZKQ6MvLk+7QrU/37YGdG8avqqbHWNZRA/NE678H5xJYxdVdYHfsVKN6MZQ
+         s8Kw==
+X-Forwarded-Encrypted: i=1; AL+hErFdpnBgKm8SkhTRKY4QqLWWnJbJnWRLoBfo4BXYgyq4CbyceQY5N2P6LRfvi9tKpI/5N8g1pJKrJA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEiHl0ppOs2cVryCL/LKvD1Z7ARajheU4MYlV3pikTJnEKH/Dz1
+	tRhV7kC3l7044MhP7WoYvhmAz5+Va/hw68iK1hlx9zPie38RpUv3XRHe
+X-Gm-Gg: AZFdTZfbragZ37jIq/Y1uEttLHDRGQ8NbbZwsuEvtRN+lcA1wZpigZny/Xxi5eKb+NM
+	cyWMfh41txMgdFG3S9gVFOU9BJgRFdYZMUubk+yvBfq1LcCCWFYAtF1wm2bZuqVj2tkLauk8cEl
+	4bZ9buxxGR7FuDzGOmXs55N1orlUztqPvvrTjSR2BgoBvKA/32/BJij8qszlRV6cjjBqcreVPng
+	rsdZbGNijVLzla17pYrBphYBda32gQZMalBCyyOZXDtEifECU5pozJdHxe9td7chRNT2kqsTd5X
+	yEzAl/p5zQfBDEUmseCjdx4Wft5d59InpjUek7EYwUaL5y26KDxcPN5OmMlX1qBlenMWpIr+OIs
+	T+zul1tv7J1+BLYuVFKDer1LbCeAiwBxEj/i3Wc9TpZ2XOoqDlae20NIFC0P/r3V194G8LUHCW5
+	1eSF2bZnC5+AefzGohnjkCdT81ZuNBo/xhFFX+b9l+6h9aoZeMvzcD5wgz3dn8kDkfKneLsUajA
+	fqIV1u+qjVacYtzZwdt6OQtmxTpKEYwY/IUHrKJCuvZ35I4SF+8iee1qLkvvIYjHe/rqsg5xl2l
+	gJ+8idIckLJ+LrrzJUcPlogMCC0=
+X-Received: by 2002:a05:600c:1d2a:b0:4bc:366c:3a34 with SMTP id 5b1f17b1804b1-4bd936aa02dmr6723025e9.14.1797374337771;
+        Tue, 15 Dec 2026 14:38:57 -0800 (PST)
+Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327cc2sm1230157f8f.37.2026.12.15.14.38.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 14:38:57 -0800 (PST)
+From: Wadim Mueller <wafgo01@gmail.com>
+To: Ulf Hansson <ulfh@kernel.org>,
 	linux-pm@vger.kernel.org,
-	linux-clk@vger.kernel.org
-Subject: Re: [BUG] SpacemiT K1 (Orange Pi RV2): crashes and hangs with cpufreq-dt DVFS, stable with a single OPP
-Date: Tue, 15 Dec 2026 23:23:41 +0100
-Message-ID: <20261215222341.64978-1-varadi@v-m.hu>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <DNLBSXQNSW9X.LKB8L9DCKZ8P@mailbox.org>
-References: <DNLBSXQNSW9X.LKB8L9DCKZ8P@mailbox.org>
+	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
+	Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jie Feng <hjf3108@gmail.com>,
+	William Zhang <william.zhang@broadcom.com>,
+	bcm-kernel-feedback-list@broadcom.com,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Wadim Mueller <wafgo01@gmail.com>
+Subject: [PATCH v2 0/3] pmdomain: bcm: bcm-pmb: Add BCM47622 WLAN domains
+Date: Tue, 15 Dec 2026 23:38:53 +0100
+Message-ID: <20261215223856.177803-1-wafgo01@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -107,59 +104,39 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Shuwei,
+The BCM47622 has two WLAN slices, each needs its power zones on before
+the bus can be read. The PMB there is reached through the PMC3 keyhole
+registers, not like on BCM4908. This series moves the SoC specific
+data into a struct and adds the two WLAN domains. They are always-on
+for now, because a power-off needs the PMC firmware.
 
-Thanks for the quick reproduction and the series.
+I tested it on the ASUS RT-AX56U (BCM6755): both slices power up and
+bcma finds the cores, unbind/bind of the WLAN driver works.
 
-The mechanism in your cover letter matches the boot-time part of my
-report: with every OPP at 1.05 V, the faults at ~19-22 s went away
-(0/12 failed boots, against 6/13 with the stock table).
+v1 was part of the RFC "wifi: brcmax: Add driver for the BCM47622
+802.11ax MAC". Jie asked to split it, so the PMB part is alone now.
 
-I am less sure it explains the silent hang. Two of my runs hung even
-though BUCK1 could not have dropped below what either cluster needed:
+Changes in v2:
+- check the pm_genpd_init() return value and unwind on all errors
+- poll the keyhole with 1 us delay instead of a busy loop
+- split out of the WLAN RFC
 
-- "all OPPs at 1.05 V": in that DTB every OPP of both clusters has
-  opp-microvolt = <1050000 1050000 1050000>, so no cpufreq request can
-  lower BUCK1. Under schedutil with the churn load it hung after
-  37 minutes (one run). I did not read back the regulator during that
-  run.
-- "max freq 1228.8 MHz, buck1 fixed at 0.95 V": scaling_max_freq was
-  capped at 1228.8 MHz on both policies shortly after boot, so from then
-  on neither cluster needed 1.05 V. It hung after 8.2 h.
+v1: https://lore.kernel.org/r/20261213113411.2139181-1-wafgo01@gmail.com
 
-A correction to footnote (b) of my report: that 8.2 h run was not the
-normal workload. It used an earlier variant of the churn load, the same
-dd loops writing 4 KiB to a file on the NVMe disk (oflag=direct,dsync)
-instead of /dev/null.
+Wadim Mueller (3):
+  pmdomain: bcm: bcm-pmb: Move SoC specific data into a struct
+  dt-bindings: power: brcm,bcm-pmb: Add BCM47622
+  pmdomain: bcm: bcm-pmb: Add BCM47622 WLAN domains
 
-So the hang may be a second problem. My only stable configurations so
-far kept the CPUs at a fixed 1.6 GHz.
+ .../bindings/power/brcm,bcm-pmb.yaml          |  11 +
+ drivers/pmdomain/bcm/bcm-pmb.c                | 278 ++++++++++++++++--
+ include/dt-bindings/soc/bcm-pmb.h             |   2 +
+ 3 files changed, 259 insertions(+), 32 deletions(-)
 
-Frédéric's BPI-F3 result (12 h of schedutil + churn on v7.4-rc6, ~10.5M
-transitions, no fault) suggests that the hang depends on something in
-my setup: the board, its 4 GB of RAM, or my 7.3.5-based tree. Thanks,
-Frédéric, for running it.
 
-For your long run, the churn load reproduced the hang most reliably for
-me (stock table + schedutil: 14.6 h; all OPPs at 1.05 V: 37 min):
+base-commit: c27fbf5a02c3b0fb7834cc0561a9764e283b67e9
+-- 
+2.56.1
 
-  while :; do dd if=/dev/zero of=/dev/null bs=4k count=1; sleep 0.01; done &
-  while :; do dd if=/dev/zero of=/dev/null bs=4k count=1; sleep 0.05; done &
-
-Since the hang took up to ~26 h, I would treat a run as clean only
-after about 48 h.
-
-I will test your series on my board, on my 7.3.5-based tree (your
-patches apply cleanly there): your reproducer first, then the stock OPP
-table with schedutil, a boot series and 48 h with the churn load. I
-will also run a single 1228.8 MHz OPP to separate frequency transitions
-from the low-frequency clock setup itself. I will report the results here.
-
-This reply was drafted with the help of an AI coding assistant (Claude,
-Anthropic); I have reviewed the content.
-
-Thanks,
-Imre
