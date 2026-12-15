@@ -1,104 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351061;
-	b=wSn9fC9gHzFeNa27PB6EFNKHAztAk3P7YoFpjGGxN1pxcJ1l6OJenRFiTAQ8t3Nthh7p
-	 mRCyew/RDBUN/6E6hP6bwygf8D7lf4ymoYmh1dE1G5wTQvdTY4xwQN2+DnwTgq5zZGamU
-	 60YCfADOV5LnGqaMV2dLyzu9DVTe+mqIQO2shlDl3djtDYq9lm3+lK4HH9nlZR+QjiXMi
-	 6U1XtK99sOU6rgIZDXKKCyi93BgbwzQDYovHqKm4taeA5wfq5tk5N0QKFZd7C9O7R3Jtk
-	 gd7Nwe/ZJ+QFhOIIav6ryl3gaNci7EI9Y53eixHfO6mvFOWVANTGdoMFwGqTjIHAyFQ==
+	t=1797351747;
+	b=SAPYdy0TIbVBTeu5Ic83UW9wQCH+51Nrjnvy75ZwwDQMnvZ5AjgcI9PFh3v5SEpw5J4c
+	 rmkr2+q+shRXxqNa7wSKA+nzF5o18fJJjHlFgyl/Eo7v9EqjuJguPfE44yxiAS5n/29nY
+	 ZNFqsV4cddDcB1bJ7NCrIeHSq9tKIMfo77hT9Q9gB8MxxGD7Yn4agARsHQNgLvkGk8T3j
+	 up8Qv0Bec0CDjjqU8Ufb5yU0hZcbxIMzhumUSJX/VP6/IfOCI3BkhA/+C0t0ouJzzXRqc
+	 GwBZ/wY1BkETTNIdw8Ax9cFk9gs0DczsAJiRmE/2UIN6GD8WUzUhUutcosSvNm6iZ4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351061;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=W3jfKerRnJTrKX/96NheOQaHsK6WIt54mECVRR/4Q6A=;
-	b=Ac/A5oLEzqjRaLHXMaiR5KORxrxolCvxam1VEfM0Aol8Iag2ux0eel77veAhAUoX2hYF
-	 b3zbAqXg7gcH63NHOAeC1Y2zJVPBCjpOJBwg2CgiPiHqnONZTEANSXkCEQDhvbfVlyHcI
-	 tdbwmEjyLCR6uLsLsksFVPPz493jQGCE3OPsoexNrHWRluxbI/FW2fhkWjMbogFdECcUG
-	 8xGtPqcmgtUR4MAxpcOLjW/bSdny1cV90xEADiiCZTCUCyNASfW82rP9F0bTj0JFxOeWk
-	 nOq/dgKCIc45CpTGFoXVjWzrRPWz8SL4CUpPLDbwfzYCtuFXBSm+Vrhj6KaQEspoUFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351747;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=iXe8TI+WqJ1h0x0Fj4Ue9yuNvcJo1NO1y6fIl7J6Dco=;
+	b=m13CKhE3f3VNbESvzsmqydejE+y2xkeioytR3l17F0sawdDMGotGet+0kDfL8Cqu9FeR
+	 hhXFhvsTC92shHKjYvErwPotxMNQ8kay9gySzDdQhNo+xkyuaYahahvHLiwiJE7a39ict
+	 0avEvX/JUSbUnbtVqoKpQ0lZjWgPqHTP6l/5acB8hWz//YLK3zbxtsFR1WrAJ6sCssI3q
+	 Er/daBu3U9x2SYZy10U0qDXDVpcXrCwcGVZeTn7WSjDwTmJ7MkjS/d4RY0wzLZbYfdsnG
+	 cItlFZpdLGB0shH9D4Wux0PhujFftZazW0SlPpEqYUzpGFsk5p7uKcAMt0XTA+hagrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mfq2Z+kJ;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5727F606A332
-	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 16:11:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5727F606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Qcf60UYZ;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3DFDD606A32F;
+	Tue, 15 Dec 2026 16:22:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DFDD606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mfq2Z+kJ
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-3874cf7625cso1278919eec.0
-        for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 08:11:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797351060; x=1797955860; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=W3jfKerRnJTrKX/96NheOQaHsK6WIt54mECVRR/4Q6A=;
-        b=Mfq2Z+kJxtDcd7ZFZU74RFCje5YvHcRiGAaZ2MasQVWD/XwlIphiRTvEt5XvB1l7Pb
-         qO1umdTDWMfSmRLKg1OTroouFHNxspfoN744FXrm1D3oUzt94ZT+ECdQR7Mx0jmPQC3X
-         8z6KrJzcYafEBg5mZSbFqfzyS7JJ4ikTN/9C+3h4InO8Di5n4IOqQu9k4v/XMTVmlBpe
-         9Hd3uFPsIgWa0gsjOxswMjZ1eAJqWG6l5J6qJY3ccTxOaxwv0VgsDU40W6jiwyWu/nfA
-         wRWiur37W/jLIrHDfXXdx8aMgvt4PHHQQPbaFZuAr+20ofSLAQRl1NEVvrlRCSkOX6pd
-         X/Pg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797351060; x=1797955860;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=W3jfKerRnJTrKX/96NheOQaHsK6WIt54mECVRR/4Q6A=;
-        b=2EwXBbolw2dYM8kPJOu3X+MoFIc1aZY8mW/RHiH18IVh1x8qaoLg999a7VWcZwhKlm
-         wLRAXZZlrJu+FJyUazUgCaQFoPYYhqIqmUnPXzkqhkecMjkeQC5SYud9kPGlAnCF2CyW
-         9idAu0GsQFA95PbEjJ6c/pZ5Wug9fbzBeYtfKnicIBV8r5+DqRgmQSxyLinTpJ0r7DUd
-         S9SFeSu2dHjT1NHW4Pqh9ozayO/if/Swu/ZOGvTqZ6Lszw3CEAVJH3ih6L069xK+mieJ
-         M1E+ZaBaRnX26yB0EEzbDtxHdWfEl5WkziYnk7/ODe0xh+e+4bxr0oRxcwPYQzNMIAUU
-         k+EQ==
-X-Forwarded-Encrypted: i=1; AL+hErHo+LvBN2YDivgm4/6t7xGZTtY6mCdF0ePbF+3htbRh8kw0I5noUXXga4Yjc+uQto8xhGtHLYvfpw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG8GUmpJhjU73pLM5da2yypAnnjA576QTuTqZHW+9xxtt4lSqMI
-	UfNv0jGCSJ20oLFGqvWDMSvdmhAwiiWxwMY9DvH+R1Sx1sIRT7LlNbgI
-X-Gm-Gg: AZFdTZcvpEURp/79PqnNX9JDfLyKp2QzzZeRolG2qv0Nar4EuoF0wJOJBiV1ZqO+M4Z
-	1caFiimSMu9E9ZHH1L753KnP/jxq8ptL9XydyHaaCMZO6XLAewTWJL0PMcV1DrVkFZQbSSD2vj7
-	6RXU79FI6Ey2H3bn2RulQr149huaTCVxu/ET/3caYqfHInAU2RwGF26Z/ENNG8+cUmi1sINabNJ
-	Sodr1mz36WutiqQt75/fyVwBvVa/5OzXQymFp9WbrOyw/U3nYcbwhup5IZ8DKupDOg25lhlXj2F
-	2WI2yfiAbvxoHSzQyuI+5CWNXteweiQcUX+2rCrI5ZIJIuvl8xwSG2rJ1rd3frw/8kJilJpuD/S
-	WRVApyKW9woDfbb8sjUm/MjSe8LLbIr8BUaADjV+VSWLtIPNXywadAv1Y6oBqGdj/SgxlIRBlct
-	gFuySIfDHdDT33b6Fa2XY4juhZ9/t52WesVfalA/EEjCILFqd4UIxw8+0TypZRCLhgUxSSMIJw8
-	52+U9j2OvWohasCeOMkVBy4v4iEpjXn32NE1k0h6dAgPa5yf9J/AqNXKOsRjk7EcpDwVbmc8J5e
-	8CWFrKks4kflFOQ5klMHDfHUtWiY3ZlPFkSGzV8kzj9tiMNnS7AHAg3lSYAEsbgaLd3PKg5u2cs
-	=
-X-Received: by 2002:a05:7300:6da0:b0:389:abd8:9f74 with SMTP id 5a478bee46e88-389fc946b20mr14019120eec.21.1797351060483;
-        Tue, 15 Dec 2026 08:11:00 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a4bf343b5sm2060113eec.15.2026.12.15.08.10.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 08:10:57 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Jun Yan <jerrysteve1101@gmail.com>
-Cc: Weihong Guan <weihong.guan@gmail.com>,
-	Lee Jones <lee@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	mfd@lists.linux.dev,
-	linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 6/8] mfd: bq257xx: Add support for Southchip SC8886/SC8886S
-Date: Tue, 15 Dec 2026 16:10:18 +0000
-Message-ID: <20261215161023.2055073-4-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261215141210.617139-7-jerrysteve1101@gmail.com>
-References: <20261215141210.617139-1-jerrysteve1101@gmail.com> <20261215141210.617139-7-jerrysteve1101@gmail.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Qcf60UYZ
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9EFD2497;
+	Tue, 15 Dec 2026 08:22:23 -0800 (PST)
+Received: from [10.0.130.226] (e127648.arm.com [10.0.130.226])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 70F563F632;
+	Tue, 15 Dec 2026 08:22:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797351746; bh=okufaTKLWJ49Jq/TqDVCe5jLQhUVxlQCc7Tbckso4aw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Qcf60UYZESNB+G2I00RZAW4zQSCyGuknhPyZSQ7duytdubHSiBr95BlVzwLnyPp9E
+	 LGbZDOlNjOUvYLBiaS7QopJxNpsP+8Za0hhtIMbMYEVx91RkuUHb5trhHAPSVn5rLa
+	 OHZnklCfvcS2G9pQ0AH1aAdAYm2Dsy4G8vogveSA=
+Message-ID: <3f50d8e7-5071-4dbc-82f3-87c16b000d2a@arm.com>
+Date: Tue, 15 Dec 2026 16:22:21 +0000
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -108,35 +53,203 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] sched/fair: Use one EM table per performance domain
+ in EAS
+To: Lukasz Luba <lukasz.luba@arm.com>, rafael@kernel.org, mingo@redhat.com,
+ peterz@infradead.org, juri.lelli@redhat.com, vincent.guittot@linaro.org
+Cc: dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
+ mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
+ linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261215150529.304774-1-lukasz.luba@arm.com>
+ <20261215150529.304774-2-lukasz.luba@arm.com>
+From: Christian Loehle <christian.loehle@arm.com>
+Content-Language: en-US
+In-Reply-To: <20261215150529.304774-2-lukasz.luba@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Jun,
+On 12/15/26 15:05, Lukasz Luba wrote:
+> Energy Aware Scheduling (EAS) estimates the energy cost of placing a
+> waking task on a CPU by comparing the energy of the performance domain
+> (PD) with and without the task.
+> 
+> Each call to em_cpu_energy() looks up the Energy Model (EM) table
+> independently. RCU keeps the table alive, but a concurrent EM update
+> can replace it between the baseline and candidate estimates.
+> 
+> If the update lowers the cost of a performance state, the estimated
+> energy with the task can fall below the baseline without the task.
+> find_energy_efficient_cpu() interprets this as a change in CPU
+> utilization and stops evaluating candidates.
+> 
+> Use em_perf_state_from_pd_all() in find_energy_efficient_cpu() to
+> look up the EM table once per PD. Pass the same table through
+> compute_energy() to em_cpu_energy() for the baseline and all candidate
+> placements in that PD. The existing RCU read-side critical section in
+> the wakeup path keeps the table valid throughout the comparison.
+> 
+> Fixes: 977230d5d503 ("PM: EM: Introduce em_dev_update_perf_domain() for EM updates")
+> Cc: <stable@vger.kernel.org>
+> Signed-off-by: Lukasz Luba <lukasz.luba@arm.com>
+> ---
+>  include/linux/energy_model.h | 43 +++++++++++++++++++++++++++++++-----
+>  kernel/sched/fair.c          | 20 +++++++++++------
+>  2 files changed, 50 insertions(+), 13 deletions(-)
+> 
+> diff --git a/include/linux/energy_model.h b/include/linux/energy_model.h
+> index c909a8ba22e8..e7117b617dac 100644
+> --- a/include/linux/energy_model.h
+> +++ b/include/linux/energy_model.h
+> @@ -224,10 +224,38 @@ em_pd_get_efficient_state(struct em_perf_state *table,
+>  	return max_ps;
+>  }
+>  
+> +/**
+> + * em_perf_state_from_pd_all() - Get the performance states of a PD
+> + * @pd: Performance domain for which the states are requested
+> + *
+> + * Similar to em_perf_state_from_pd(), but accepts any RCU read-side
+> + * critical section. An explicit rcu_read_lock() is not required when
+> + * preemption or interrupts are already disabled, as in the scheduler
+> + * wakeup path.
+> + * This function must be used only for CPU devices. There is no validation.
+> + * It is called from the scheduler code quite frequently.
+> + *
+> + * The caller must remain in the RCU read-side critical section for
+> + * the entire duration of the performance states table access.
+> + *
+> + * Return: A pointer to the array of performance states of @pd.
+> + */
+> +static inline struct em_perf_state *
+> +em_perf_state_from_pd_all(struct em_perf_domain *pd)
+> +{
+> +	struct em_perf_table *table;
+> +
+> +	lockdep_assert(rcu_read_lock_any_held());
+> +
+> +	table = rcu_dereference_all(pd->em_table);
+> +	return table->state;
+> +}
+> +
+>  /**
+>   * em_cpu_energy() - Estimates the energy consumed by the CPUs of a
+>   *		performance domain
+>   * @pd		: performance domain for which energy has to be estimated
+> + * @table	: pointer to the performance states table
+>   * @max_util	: highest utilization among CPUs of the domain
+>   * @sum_util	: sum of the utilization of all CPUs in the domain
+>   * @allowed_cpu_cap	: maximum allowed CPU capacity for the @pd, which
+> @@ -241,15 +269,13 @@ em_pd_get_efficient_state(struct em_perf_state *table,
+>   * a capacity state satisfying the max utilization of the domain.
+>   */
+>  static inline unsigned long em_cpu_energy(struct em_perf_domain *pd,
+> +				struct em_perf_state *table,
+>  				unsigned long max_util, unsigned long sum_util,
+>  				unsigned long allowed_cpu_cap)
+>  {
+> -	struct em_perf_table *em_table;
+>  	struct em_perf_state *ps;
+>  	int i;
+>  
+> -	lockdep_assert(rcu_read_lock_any_held());
+> -
+>  	if (!sum_util)
+>  		return 0;
+>  
+> @@ -267,9 +293,8 @@ static inline unsigned long em_cpu_energy(struct em_perf_domain *pd,
+>  	 * Find the lowest performance state of the Energy Model above the
+>  	 * requested performance.
+>  	 */
+> -	em_table = rcu_dereference_all(pd->em_table);
+> -	i = em_pd_get_efficient_state(em_table->state, pd, max_util);
+> -	ps = &em_table->state[i];
+> +	i = em_pd_get_efficient_state(table, pd, max_util);
+> +	ps = &table[i];
+>  
+>  	/*
+>  	 * The performance (capacity) of a CPU in the domain at the performance
+> @@ -375,7 +400,13 @@ static inline struct em_perf_domain *em_pd_get(struct device *dev)
+>  {
+>  	return NULL;
+>  }
+> +static inline struct em_perf_state *
+> +em_perf_state_from_pd_all(struct em_perf_domain *pd)
+> +{
+> +	return NULL;
+> +}
+>  static inline unsigned long em_cpu_energy(struct em_perf_domain *pd,
+> +			struct em_perf_state *table,
+>  			unsigned long max_util, unsigned long sum_util,
+>  			unsigned long allowed_cpu_cap)
+>  {
+> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+> index ea90e0c3d0ce..40e0629e9075 100644
+> --- a/kernel/sched/fair.c
+> +++ b/kernel/sched/fair.c
+> @@ -9755,7 +9755,8 @@ eenv_pd_max_util(struct energy_env *eenv, struct cpumask *pd_cpus,
+>   */
+>  static inline unsigned long
+>  compute_energy(struct energy_env *eenv, struct perf_domain *pd,
+> -	       struct cpumask *pd_cpus, struct task_struct *p, int dst_cpu)
+> +	       struct em_perf_state *table, struct cpumask *pd_cpus,
+> +	       struct task_struct *p, int dst_cpu)
+>  {
+>  	unsigned long max_util = eenv_pd_max_util(eenv, pd_cpus, p, dst_cpu);
+>  	unsigned long busy_time = eenv->pd_busy_time;
+> @@ -9764,7 +9765,8 @@ compute_energy(struct energy_env *eenv, struct perf_domain *pd,
+>  	if (dst_cpu >= 0)
+>  		busy_time = min(eenv->pd_cap, busy_time + eenv->task_busy_time);
+>  
+> -	energy = em_cpu_energy(pd->em_pd, max_util, busy_time, eenv->cpu_cap);
+> +	energy = em_cpu_energy(pd->em_pd, table, max_util, busy_time,
+> +			       eenv->cpu_cap);
+>  
+>  	trace_sched_compute_energy_tp(p, dst_cpu, energy, max_util, busy_time);
+>  
+> @@ -9853,6 +9855,7 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
+>  		long prev_spare_cap = -1, max_spare_cap = -1;
+>  		unsigned long rq_util_min, rq_util_max;
+>  		unsigned long cur_delta, base_energy;
+> +		struct em_perf_state *em_table;
+>  		int max_spare_cap_cpu = -1;
+>  		int fits, max_fits = -1;
+>  
+> @@ -9929,13 +9932,16 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
+>  			continue;
+>  
+>  		eenv_pd_busy_time(&eenv, cpus, p);
+> +
+> +		/* Get snapshot of EM table data for computing energy */
+> +		em_table = em_perf_state_from_pd_all(pd->em_pd);
 
-Tested v3 on the RK3588 laptop with the SC8886 (manufacturer ID 0x01,
-device ID 0x66), on 7.4-rc6 plus the laptop's own patches. 6/8 needed
-its context fixed by hand: 7.4-rc6 still has positional i2c_device_id
-entries and {} terminators in both tables, where your base has
-designated initializers and { }. Your + lines applied unchanged.
-Our own module-alias patch for bq257xx_charger, which 7/8 replaces, was
-reverted. REGULATOR_BQ257XX built as a module; the devicetree has no
-regulators node.
+Given that we still may end up comparing deltas of different EMs across pds and therefore
+the result not being reasonable, we could also just bail-out (i.e. return prev_cpu?) in
+case the EM changed within our feec() call.
 
-With "southchip,sc8886":
-- The new ID check passes (0x01/0x66), bq257xx binds, and the charger
-  reports "Southchip Semiconductor".
-- Charging works as before. Power came from a 5 V USB-C port (no PD
-  contract) with the DC jack unplugged: online, Charging, 0.19-0.26 A
-  into the battery. The limits read as before (2.496 A charge, 3 A
-  input), but charging at those currents was not tried.
-- The charge voltage register went from 0x21f0 to 0x21f8: 8696 mV,
-  the nearest step below the battery's 8.70 V, where the bq25703a
-  layout stopped at 8688 mV.
-- The charger and regulator modules autoload.
+>  		/* Compute the 'base' energy of the pd, without @p */
+> -		base_energy = compute_energy(&eenv, pd, cpus, p, -1);
+> +		base_energy = compute_energy(&eenv, pd, em_table, cpus, p, -1);
+>  
+>  		/* Evaluate the energy impact of using prev_cpu. */
+>  		if (prev_spare_cap > -1) {
+> -			prev_delta = compute_energy(&eenv, pd, cpus, p,
+> -						    prev_cpu);
+> +			prev_delta = compute_energy(&eenv, pd, em_table, cpus,
+> +						    p, prev_cpu);
+>  			/* CPU utilization has changed */
+>  			if (prev_delta < base_energy)
+>  				return target;
+> @@ -9958,8 +9964,8 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
+>  			    (cpu_actual_cap <= best_actual_cap))
+>  				continue;
+>  
+> -			cur_delta = compute_energy(&eenv, pd, cpus, p,
+> -						   max_spare_cap_cpu);
+> +			cur_delta = compute_energy(&eenv, pd, em_table, cpus,
+> +						   p, max_spare_cap_cpu);
+>  			/* CPU utilization has changed */
+>  			if (cur_delta < base_energy)
+>  				return target;
 
-With "ti,bq25703a" the charger reads the same values as before the
-series (Texas Instruments, 8688 mV).
-
-Tested-by: Weihong Guan <weihong.guan@gmail.com> # SC8886, RK3588 laptop
-
-Thanks,
-Weihong
