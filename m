@@ -1,68 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374558;
-	b=sZ3jzWRQJplRqPhT7u5OtJfp5v5zcWbxbW2nCxXEXyxJL712GexZp+s4B95raymyshqZ
-	 IFWNXVStrNVffiKXSk2NKXMF7i3mfrLf5BiVpD637T0zoll/h8esRmUPvNzOuWKEFjVeN
-	 zDKfyDxtMMULaIOBo8g0N1eCoVHyYLWV1iUPjyBfnnDae1p6I7iydCMSan9FDfcxxrgzq
-	 tUW/xYb85bhqYiqXXcSS3WSnU0c3jkDGCRNxK9/wXFRq/12Tp8KHwt8kdVHbEXnyxaof/
-	 D5STzwYp/xJc0jRGKf0wAuGf8ijTdxfsu5ie3biY4a+tEcy006xqlX2R56aPaEa3g4Q==
+	t=1797374560;
+	b=RLNyM4+8hvpuVI4quOLVMYjFPfV7h5RnR86uBkX8Pj0bhYNSJ5QgDWk4nlM0Czg91864
+	 itEQcP7mvSUdYWpePYl/cYg/eR8J8FEVSzHMAwF3Ckl9hF71jQftvKHDiBPRXtQ6ZkeGj
+	 /jNGil+ZfCfasIPCitCuY1voJluumdDhLW2kLUty+P2e36IwBtzJTQm+uTgyjTxcLNPWA
+	 d3wnNHoWbKQl/6MC9ap1EIwJGsYvf3glb60fiCFmBcXu9+PC5qgwNfIqC++ti6gBmC2TM
+	 IQE0b0ZxTfcy3u6Xpr4ZXC1t8AC2q3AzUPNG2ckWY6Bv1flg0JK80gMhORwqtFV5hSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374558;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374560;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=kKul4c3LHxGtdDJwbF4gerO2O5FWNmZAG0W2fDxuinY=;
-	b=HHSOt7fK7ESAh/Es6gvki1g8Nw3z4zGmhOjmUs6MVl3m14E6l3ZkR9TDXu06K3YO51RT
-	 WNYMMep0HLYzG93aFW826V/2pQjX8J36ERWpW4PXhhTNnnrnDgJxDa9CEDfAvbZnWxUcx
-	 4d0mE3eJz3JZwjaNebYLGCxZSy4tOzTOsbR+uQ5P3S9Z+V/R6BbQwOk6790Cobo9YijdD
-	 NB0R0wU2PQBB0giYuenOmCyF9arzq7a4ZGo6qVBeeTyNFM1CPJlvXam1dbxPaDrmlq3TH
-	 2TC3EhU9Lcdg3t6JR3yB2rOZov9H3hjlN1ycom10s0Tjm9nQ3Am9FURKHsdnK1aRTpQ==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GTQH4LQSNR5L1IPafW1zmjvsgKxAR5iakANS/WFl9L4=;
+	b=hV5oG6KEOfY2FYIn5GuWjIVeIbHNTPt5kwxpvm0X8p1uejDixfpYNb6WGP5+CmCpf0ar
+	 Xw4nz+hnnq6AWv4TkxtARzHcgtEaeAUzZHXjPV0Q2acQJiTncX49PXgWXxUJQw29HaYBj
+	 x+ZxHzvOUIVqg2URaTdriC+s3cHhVzSarKHHX5BalFGSa28Vuz676B9dVkuFs/TXwRkGE
+	 g5HXQRKjxqp+tHyEvPGYfCRou6kpQfhOkqY8E+0jsqzNBKHB7yIYVvioWrEacq2QMGytd
+	 5vRNR+DjHIDZ4E5tIJK45VMghk/VGLQxg25tqUiS/daD9Y9DDMQYZ8v1PIs5op0iyYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5432606A31D
-	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 22:42:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5432606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B173606A31D
+	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 22:42:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B173606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd8494aa62so11595155e9.2
-        for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 14:42:37 -0800 (PST)
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so12499295e9.3
+        for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 14:42:39 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797374556; x=1797979356;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kKul4c3LHxGtdDJwbF4gerO2O5FWNmZAG0W2fDxuinY=;
-        b=uyAJaMEXwXOXHR88OP6tvaebYcSI0LNc7BxHmFDKxqxITHqeK8sc3ppKFrYFI61aBR
-         9GUAlC9BPRdVbKY6F54W8qRl1mYaFBjmzSYZTYwNQ2a9Ul3U/r4Ys3j4WzZXM7m1wczM
-         KZ/wh9rwNfetiLM0JXuYBG0hPcSd/D9SKVpK0TP9WH+/jpJm5d01qfO+JEQaJpcq5yAo
-         iPDRRp3IC2yh5zc3Xh2Bv8oTpDrK6XcZqnL5UG/YMdDYD92uHDbK+wJs1rxjsgzXhE7V
-         12bFNi5zWK9beO59+56JWQwxcP8Ee1l21odAVIPaKvf0SkbdNRcfbYmCnBqKmbo9mAcu
-         7pPw==
-X-Forwarded-Encrypted: i=1; AL+hErFOasONXWMg2IBNfxN8JbDWHKPnW5N+g6GtFei2bmf2YnJ/yyyPACfqzDxN0FpVppBjnO4RPf7ULw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGej+9kpXt/tk/d8V0HafGf+lu4yHMDbe8+c1ELlY7K1hE9et6V
-	wlaWYfQ17e1lk+zpVjUvopVobd2Y5EQAmmsTCPzjGvgA6vZf81TM2F2u
-X-Gm-Gg: AZFdTZdWZb5X5LfpRGgqAbUgO+GVC+uTwPqbY1peQ+Di4tlADVuMavtbtMeQBIGJ/sw
-	43nDublwnzcoZBjPG4q6339R8HZVxqykCsY7C5gLgOcXrJGZDtRKpUi178PznDLTnezsyYCt1oz
-	3EEXyIiWutmHEkpjWpWbeQ6wIuOpE4UXB4lzdMKdgvPbn7VV1SjnnAEimFl4BL3Q620llSOQNwn
-	U8Tgfl0AW8UfYYwqPq244PcUmdeYg4bTfXRIVRHiQUrRGVTkYCu0CatmbUNICKLwdc6xBxMvpqQ
-	xQEC07pIYohRK5R0uAiX5vP25/d+8vskGPxgd9iS8cxPgyqXLfBxKWnIP5LNwYCnK5apvrSxQTY
-	TOdXOn652/cbbJrCslhVLo3oBh0f/3kPMeoa8WD2hwL37K6VA8OQtj/FvaEtnl8bUv6UsjKxLlH
-	k8A+7QKy3gG+MOeOw2+CLq9Icq+j6Yyu2j8ZT3hblyKx/PksTJ9WpwiEZxre0cQZY+ywAGcdrEE
-	wEqQpj0+vziyykBGpaz57qb07CQwtQBIy9/os05wAgyLAaYp/sl0QxOFUG4vukA0Sk5Qza+iDeH
-	3PZRdXhnhyxzrVaCudraryeaJatAV/nyNnTvLDn5g84i5EMY5ElN42AVh35Et1sb1PSJjqjV2Gh
-	wHUfZNL1DripR1wx7ZXMpbpqa
-X-Received: by 2002:a05:600c:620b:b0:4bb:6a2d:b438 with SMTP id 5b1f17b1804b1-4bd9324d786mr8642115e9.0.1797374556336;
-        Tue, 15 Dec 2026 14:42:36 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797374558; x=1797979358;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GTQH4LQSNR5L1IPafW1zmjvsgKxAR5iakANS/WFl9L4=;
+        b=eIzEhwr3tMrfDWUfJfn0ss6L1jeUoNgwSTUnhTR7e2odhqPQ7WIVAdHbAPuNSj+Uvn
+         GkZLX6wLWI66+TezfNLh38iFCAWzG5IS2g/RE3G+P1bozFSF3NeMVHnZ678beGGWB1hD
+         WHr6YpmtjJ2nmwWkW5cdcjODTcc1158d4mwJDxJhLIZbQp8plW4n/peI7m6I/lfzvbkn
+         Jpav4yMdqpFNB6Yfo0ieq4ychN5DUOvC6dRTamUWGzVxnlEIM3psR79g2Kyt4fZgZzRe
+         DSTbVWXxCemsa073k/kKvv+AB+t1eeSK7hAcsx45qKFau/qhI9JJUl13Un5PylgEu57w
+         sjWA==
+X-Forwarded-Encrypted: i=1; AL+hErFUGRG4wGegwumtkPnTmbP774jcTwpotdcGtMPB/ctpZR2eFYpbgVZP3KonBZspChNJIoLsvMBn1Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE6jPntx5gSpk2c4XUM8oXT45SYC/xUm8xV+fBrtoco+nGLitK5
+	CKv64CXoA22EdxFoTu8ozK/queHuYUw3m+ZVRm6kHPsc/bJPzK+JcNvD
+X-Gm-Gg: AZFdTZedGnrytYiQQVaBBSxGp/1Om06XKTgkI+317IlkTwB9pbznh+C9/Rcf4ZrzjLu
+	UohOIga7uYiBv+FOWZdVzy6YQucNZYwM1VUJu0/qohQYA6pYxfrONj7ZFaBDITHxEzA0tXVOVtu
+	FAclT32iFWKseDzUHxxVKHwZEguSguxMrhpgckkMRfDtXW2/3+DQhZ3B8skvSkXcqC/JoqwVxwT
+	4FoUOOloFsrwi8iPMpNhHzj8+Vln5NSNls0+6nZEvijPM7hhWDST7atDUEKaL1OK4lbcEKtMVZH
+	12pVrAkpE9riKj/L3tOR4Jwvhsuua7VuyZXbPVkGTzmVehGZrEIYl0WM6DbueaZsRo7Da0+55Hc
+	QI43QxTRCjlylP9ed+N2JdiGkPrvJ9POqoZlRxkQ3U4CqT7KPH7PdTtwWHLl0e8IduKGgkAyRxn
+	CLePBi5ggsrJWY7UgmKt1PnMlPOM76nUkWUeBOJh1rzUK/EmEBH3m7HmLSgTR5R8g0MOZCxmwpK
+	kaMqEBmA30fuNBbyU2+upI3Z1fWTPvvtBLQXrb/UyTEoGszULlDh4yvr/j757S5YIUJq3Wm9EaT
+	A6rf8yXqb6PjeX2nIVjQU+tM+MCw9GtcrO3oycCEJd+c/Mf8qQNLHLzBy/Un0czGnSrlCbVa6n6
+	Xd6LfNHxYEwKs+p4IsyVurEkY
+X-Received: by 2002:a05:600c:3f16:b0:4bd:8192:6e4c with SMTP id 5b1f17b1804b1-4bd936b2565mr7626425e9.13.1797374558534;
+        Tue, 15 Dec 2026 14:42:38 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89efe9sm1268252f8f.20.2026.12.15.14.42.34
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89efe9sm1268252f8f.20.2026.12.15.14.42.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 14:42:35 -0800 (PST)
+        Tue, 15 Dec 2026 14:42:37 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Ulf Hansson <ulfh@kernel.org>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
@@ -73,10 +74,12 @@ Cc: Jerome Brunet <jbrunet@baylibre.com>,
 	linux-pm@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-amlogic@lists.infradead.org
-Subject: [PATCH 0/2] pmdomain: amlogic: two fixes for the T7 power domains
-Date: Tue, 15 Dec 2026 22:42:31 +0000
-Message-ID: <20261215224233.292859-1-tanure@linux.com>
+Subject: [PATCH 1/2] pmdomain: amlogic: fix the parent of the T7 Mali shader core domains
+Date: Tue, 15 Dec 2026 22:42:32 +0000
+Message-ID: <20261215224233.292859-2-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261215224233.292859-1-tanure@linux.com>
+References: <20261215224233.292859-1-tanure@linux.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -88,33 +91,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Two fixes for the T7 entries of the secure power domain driver.
+The four Mali shader core domains of the T7 have the NNA top domain
+as parent, but the Amlogic vendor kernel puts them under the Mali top
+domain. A user of a shader core domain would power up the NNA top
+domain instead, and the Mali top domain could turn off under it.
 
-Patch 1 moves the four Mali shader core domains under the Mali top
-domain, where the Amlogic vendor kernel puts them. Today they hang
-under the NNA top domain. No device tree uses these domains yet.
+No device tree node uses these domains yet: the Mali node only uses
+the Mali top domain.
 
-Patch 2 keeps the eMMC, SD and SDIO domains always on, as the vendor
-kernel does. When system suspend switches them off, the firmware
-switches the eMMC domain on again at resume, but the controller does
-not answer on the bus: the first register read never completes and
-the whole board stops. A driver resume step cannot fix this.
+Fixes: ca75e4b214c6 ("pmdomain: amlogic: Add support for T7 power domains controller")
+Signed-off-by: Lucas Tanure <tanure@linux.com>
+---
+ drivers/pmdomain/amlogic/meson-secure-pwrc.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Tested on the Khadas VIM4 with pm_test=platform, which runs every
-driver suspend step, including genpd switching the domains off. With
-patch 2 the board resumes and the eMMC, SD and SDIO hosts stay bound
-without errors; without it the board stops at the first eMMC register
-read after resume.
-
-Lucas Tanure (2):
-  pmdomain: amlogic: fix the parent of the T7 Mali shader core domains
-  pmdomain: amlogic: t7: keep the eMMC and SDIO domains on
-
- drivers/pmdomain/amlogic/meson-secure-pwrc.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
-
-
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+diff --git a/drivers/pmdomain/amlogic/meson-secure-pwrc.c b/drivers/pmdomain/amlogic/meson-secure-pwrc.c
+index 53e3fa10328e..06603a72af1e 100644
+--- a/drivers/pmdomain/amlogic/meson-secure-pwrc.c
++++ b/drivers/pmdomain/amlogic/meson-secure-pwrc.c
+@@ -356,10 +356,10 @@ static const struct meson_secure_pwrc_domain_desc t7_pwrc_domains[] = {
+ 	SEC_PD(T7_SDIO_A,	0),
+ 	SEC_PD(T7_SDIO_B,	0),
+ 	SEC_PD(T7_EMMC,		0),
+-	TOP_PD(T7_MALI_SC0,	0, PWRC_T7_NNA_TOP_ID),
+-	TOP_PD(T7_MALI_SC1,	0, PWRC_T7_NNA_TOP_ID),
+-	TOP_PD(T7_MALI_SC2,	0, PWRC_T7_NNA_TOP_ID),
+-	TOP_PD(T7_MALI_SC3,	0, PWRC_T7_NNA_TOP_ID),
++	TOP_PD(T7_MALI_SC0,	0, PWRC_T7_MALI_TOP_ID),
++	TOP_PD(T7_MALI_SC1,	0, PWRC_T7_MALI_TOP_ID),
++	TOP_PD(T7_MALI_SC2,	0, PWRC_T7_MALI_TOP_ID),
++	TOP_PD(T7_MALI_SC3,	0, PWRC_T7_MALI_TOP_ID),
+ 	SEC_PD(T7_MALI_TOP,	0),
+ 	TOP_PD(T7_NNA_CORE0,	0, PWRC_T7_NNA_TOP_ID),
+ 	TOP_PD(T7_NNA_CORE1,	0, PWRC_T7_NNA_TOP_ID),
 -- 
 2.56.1
 
