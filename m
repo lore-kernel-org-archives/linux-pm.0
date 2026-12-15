@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797363861;
-	b=TpV9NCWBov+w2GDohPMvqTnCuLtTDueI4PeLnHDZx1CnAu/QjbxKSreZrCou/rCN6rmo
-	 qTQGkO0AqSaJzLu1bmrjoRjb+Ufdn2XkJxxQj1qxWGWs6pDtlkuQ9S+3Jv1lX52mgXGnZ
-	 EPqI5jL8j58ntpjNURby2mQUAfK35OY5AkE3XBS+HhpLtb+FNq7SNAAsq7tN6Yd4GCEa8
-	 v5DTjSonG9i3qWttuUyUWsIWdB+yruTWAJoYq2p29EX+Ua0ZTcVTmhSdYBq0lnVDHlMzy
-	 E7JxPIbuh6E2hBmez4uY0M09HwHM5kSTSPblEyUdwxy2dS3n5zC3r3QRR6rrkl5OGIg==
+	t=1797363863;
+	b=4rWcIWClTW3iYIgG8AQfmH1ErosB/ULBP5z9pH/lw4zjfSWGE4PP98cxIjxPDR3i/3VX
+	 KQoKovD15G3f1nzmaW0sbcKGk0cW0Jn44p6vUTBpSrQZcKIlrtMHaVZakZG0nY99qjc9z
+	 jP6cbPKC/1lKmuemEi2pn1Vstcdzw3MJUti4JqwPjVMIvYMwUxZIu3sbykGmrqeVZ0eIT
+	 UFRKMDi7JcS7AFzeR/G4oaaw37+Faut/2tUHPzNWUV51BZkEMWtr01QBlODGZRYb9h8NR
+	 r5ZuXBKzSER8n9efAS4LKZ0yRhhDlC/sxEwNHBxWiQmFjkdg9iAVn/pArG3fN4vc/Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363861;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797363863;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 Organization:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type;
-	bh=2LAONFywiDql2satjWRu1m/k8jy6BLYdm63hAcfne4g=;
-	b=T9FspjtReVDcw/as2pq8vrinZUd1mMA0j6aezh8Q3kyagr52m7gayLi0DSkY5q1aX1aJ
-	 oPik1Zo8jIY5wAkiqHIst1nvpFQvBOaOZ/bfVPadKqfjFPC4bDd+7x/IaoZGwhjbJEtst
-	 Q4J70w0/EB8zIRM4Z9n2UMur57jguVPnWMjsHTTnISksmgy9FBAgf3lygBV8VTcYfbp9R
-	 232UuNVSJzxANNwxKn+V0XEjh+VP4f6qjPGcZa/k3hSm+5cgVnX5U00JXKcHTbi3UoVgT
-	 hNGpZp8UTSVB+A11ICqf9jUvVsHrK15bifldVfS1s8fM/X2vLU4K9+n558kplVCaf0g==
+	bh=Gp7+J5+PnoHHTfXRwoJAGOVRodUbTdnrnmNEyxzLTSE=;
+	b=nAKhETFa1cTSRYfWk+ftRQzIcN4/mRaCxiqAfEufdNo6lxDIgXn/sNjXfjXpFihLXEz6
+	 /Nd1SJaOkYzKnl+0VJm0l36ls+XCujhyUW2aTqcVasBq1r5z0ZlKjhnsUIdJhVLtMhIrT
+	 3romHKWS0dPrzI8PmhRPbXuPtUU9oSvmXV0LN1P+OMOeTd6TcOXev3gBFa5RBEl0j8+p0
+	 X89YuJuOOQ+0qkyaiIjDgC2TOyBnT4YOkcryKDtmpysu8vC7fXk86oFln7TBLzKnssLps
+	 vLjB+owNQEb4D1Q/vEsrVNNMsD58ej9I95ytP+VqizbuS1j6B7SvXQEwbaKc19p1suA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NK+7oRYf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IXTuzlRR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56FBF606A31D;
-	Tue, 15 Dec 2026 19:44:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAAB2606A338;
+	Tue, 15 Dec 2026 19:44:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NK+7oRYf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D7191F00936;
-	Tue, 15 Dec 2026 19:44:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IXTuzlRR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0192E1F01566;
+	Tue, 15 Dec 2026 19:44:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797363861;
-	bh=2LAONFywiDql2satjWRu1m/k8jy6BLYdm63hAcfne4g=;
+	s=k20260515; t=1797363863;
+	bh=Gp7+J5+PnoHHTfXRwoJAGOVRodUbTdnrnmNEyxzLTSE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NK+7oRYf93F2mFOt1EUUGEsKQDQr0GzFRuNi4EIZKKCrYEJcY14Vg5Xd37KCvrxia
-	 BLu5y8jqMia4naAnk36ChY3DwNq6IRQ1VL6DB9E9IfIdDrsG6qgEykBUdknAte7+V+
-	 akchPXsWOAb7NpYjZ43gjuWfzTWXDP6fqE/xgcrO6DsmVImB8Dlgw3YC8fvghyS3wa
-	 R89z+j/91T33XrGYNynYW/a3VkpUwXqG2Jz1af/kIoYzxiGkGEN/4yT3xfOWckDPps
-	 z3J6MS4bBEq9ySD53ZmXZSZJyRFbEZNNBpl8C9VLbvAprf9Al+eTvzMv3dli4ik474
-	 goPx+CBVEoMMA==
+	b=IXTuzlRRzVzjSh8tRMZLEG+5sJ0yx7z8L7WgFOe+rwtb9y26DBuRZ0MU0OwtQmn0F
+	 /SBRwkYK3rPtGGNYLfiYh94SIZME/uPIGBiFpa2Eldb+6VNqQxzgzJaducawACyPjQ
+	 FW2VzIEJmsRMsSn+T7jPDCguCVBEBbLAwSO453Q7VubCbldKs1N79CkNAmMWxqTgud
+	 f++G7uPW7w44mtaonYkFQWMAMWSWC5TODrOgwjNBIWRwZCwZS+uLJa56PadDHtTBv3
+	 FfSfvE86AnMGmPagJnunrPksvptyoJVc00eNFrIi270+gZEIjdVVipvxdSoXpeMr2j
+	 5PRWwMJqCGWbw==
 From: "Rafael J. Wysocki" <rafael@kernel.org>
 To: Linux ACPI <linux-acpi@vger.kernel.org>
 Cc: Linux PM <linux-pm@vger.kernel.org>,
  Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
  Elijah Mock <elijah@elijahmock.com>
 Subject:
- [PATCH v1 14/14] ACPI: PM: Use __free() for freeing _PRW and _PRx return
- objects
-Date: Tue, 15 Dec 2026 20:39:36 +0100
-Message-ID: <3931674.MHq7AAxBmi@rafael.j.wysocki>
+ [PATCH v1 13/14] ACPI: PM: Clean up local variables in
+ acpi_power_get_inferred_state()
+Date: Tue, 15 Dec 2026 20:38:58 +0100
+Message-ID: <2299855.Mh6RI2rZIc@rafael.j.wysocki>
 Organization: Linux Kernel Development - Intel
 In-Reply-To: <5127992.GXAFRqVoOG@rafael.j.wysocki>
 References: <5127992.GXAFRqVoOG@rafael.j.wysocki>
@@ -67,116 +67,41 @@ Content-Type: text/plain; charset="utf-8"
 
 From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 
-Use acpi_object_free for auto-freeing the _PRW return object in
-acpi_bus_extract_wakeup_device_power_package() which allows some
-goto statements to be dropped from it.
-
-Also use acpi_object_free for auto-freeing the _PRx return object in
-acpi_bus_init_power_state() for consistency.
+Move declarations of two local variables in acpi_power_get_inferred_state()
+to the code block in which they are used and drop unnecessary local
+variable initializations.
 
 No intentional functional impact.
 
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 ---
- drivers/acpi/scan.c | 29 ++++++++++++-----------------
- 1 file changed, 12 insertions(+), 17 deletions(-)
+ drivers/acpi/power.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/acpi/scan.c b/drivers/acpi/scan.c
-index ee242105be4e..bb81e0c22d43 100644
---- a/drivers/acpi/scan.c
-+++ b/drivers/acpi/scan.c
-@@ -996,11 +996,10 @@ static int acpi_bus_extract_wakeup_device_power_package(struct acpi_device *dev)
- 	acpi_handle handle = dev->handle;
- 	struct acpi_device_wakeup *wakeup = &dev->wakeup;
- 	struct acpi_buffer buffer = { ACPI_ALLOCATE_BUFFER, NULL };
--	union acpi_object *package = NULL;
--	union acpi_object *element = NULL;
-+	union acpi_object *element;
- 	acpi_status status;
--	int err = -ENODATA;
- 	int sleep_state;
-+	int err;
+diff --git a/drivers/acpi/power.c b/drivers/acpi/power.c
+index 362a483ffd04..9b250edb8dd9 100644
+--- a/drivers/acpi/power.c
++++ b/drivers/acpi/power.c
+@@ -772,9 +772,7 @@ int acpi_disable_wakeup_device_power(struct acpi_device *dev)
  
- 	INIT_LIST_HEAD(&wakeup->resources);
+ int acpi_power_get_inferred_state(struct acpi_device *device, int *state)
+ {
+-	u8 list_state = ACPI_POWER_RESOURCE_STATE_OFF;
+-	int result = 0;
+-	int i = 0;
++	int i;
  
-@@ -1009,17 +1008,17 @@ static int acpi_bus_extract_wakeup_device_power_package(struct acpi_device *dev)
- 	if (ACPI_FAILURE(status)) {
- 		acpi_handle_info(handle, "_PRW evaluation failed: %s\n",
- 				 acpi_format_exception(status));
--		return err;
-+		return -ENODATA;
- 	}
+ 	if (!device || !state)
+ 		return -EINVAL;
+@@ -785,6 +783,8 @@ int acpi_power_get_inferred_state(struct acpi_device *device, int *state)
+ 	 */
+ 	for (i = ACPI_STATE_D0; i <= ACPI_STATE_D3_HOT; i++) {
+ 		struct list_head *list = &device->power.states[i].resources;
++		u8 list_state;
++		int result;
  
--	package = (union acpi_object *)buffer.pointer;
-+	union acpi_object *package __free(acpi_object_free) = buffer.pointer;
- 
- 	if (!package || package->package.count < 2)
--		goto out;
-+		return -ENODATA;
- 
- 	element = &(package->package.elements[0]);
- 	if (!element)
--		goto out;
-+		return -ENODATA;
- 
- 	if (element->type == ACPI_TYPE_PACKAGE) {
- 		union acpi_object *elem = element->package.elements;
-@@ -1028,7 +1027,7 @@ static int acpi_bus_extract_wakeup_device_power_package(struct acpi_device *dev)
- 		    elem[0].type != ACPI_TYPE_LOCAL_REFERENCE ||
- 		    elem[0].reference.actual_type != ACPI_TYPE_DEVICE ||
- 		    elem[1].type != ACPI_TYPE_INTEGER)
--			goto out;
-+			return -ENODATA;
- 
- 		wakeup->gpe_device = elem[0].reference.handle;
- 		wakeup->gpe_number = elem[1].integer.value;
-@@ -1036,18 +1035,18 @@ static int acpi_bus_extract_wakeup_device_power_package(struct acpi_device *dev)
- 		wakeup->gpe_device = NULL;
- 		wakeup->gpe_number = element->integer.value;
- 	} else {
--		goto out;
-+		return -ENODATA;
- 	}
- 
- 	element = &(package->package.elements[1]);
- 	if (element->type != ACPI_TYPE_INTEGER)
--		goto out;
-+		return -ENODATA;
- 
- 	wakeup->sleep_state = element->integer.value;
- 
- 	err = acpi_extract_power_resources(package, 2, &wakeup->resources);
- 	if (err)
--		goto out;
-+		return err;
- 
- 	sleep_state = acpi_power_wakeup_list_init(&wakeup->resources);
- 	if (sleep_state < wakeup->sleep_state) {
-@@ -1057,9 +1056,7 @@ static int acpi_bus_extract_wakeup_device_power_package(struct acpi_device *dev)
- 		wakeup->sleep_state = sleep_state;
- 	}
- 
-- out:
--	kfree(buffer.pointer);
--	return err;
-+	return 0;
- }
- 
- static bool acpi_wakeup_gpe_init(struct acpi_device *device)
-@@ -1135,12 +1132,10 @@ static void acpi_bus_init_power_state(struct acpi_device *device, int state,
- 		status = acpi_evaluate_object_typed(device->handle, pathname,
- 						    NULL, &buffer, ACPI_TYPE_PACKAGE);
- 		if (ACPI_SUCCESS(status)) {
--			union acpi_object *package = buffer.pointer;
-+			union acpi_object *package __free(acpi_object_free) = buffer.pointer;
- 
- 			if (package && package->package.count)
- 				acpi_extract_power_resources(package, 0, &ps->resources);
--
--			ACPI_FREE(buffer.pointer);
- 		}
- 	}
- 
+ 		if (list_empty(list))
+ 			continue;
 -- 
 2.51.3
 
