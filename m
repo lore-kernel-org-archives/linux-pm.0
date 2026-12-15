@@ -1,104 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343263;
-	b=elnNkOu+gL25ngEeeejLdw+aWXttIHoXztc1viwm58916dFnaNnmjnGzOhkWLK9Jkh2L
-	 3YZndFD2G7SVNfbGQwD/CUmBPSLGDY8BerVTLGjbTZprWC1iY9HRQRvYQgteOBKMOMM88
-	 uruBmrBR6jSKlaNpQIoOSdxa6uJA1F/zZXq2vwksMRpu06A3HoHyB8EPb9xCCARyccOOL
-	 tSWPs7Wj2IB729Oi1gvtqa6QjI0eoRam3FAY5SF0INaRgW4PCYliUfE79BRhxM0fawVvK
-	 6bPVNyyveXl0EL02RYHq0hv7lzd16FV+SoBQpfrFeqHovpTB5SiTJ+dkKqLR5gZbnoA==
+	t=1797343272;
+	b=peZc1WeWUaRID9mZtx4M0a7BXKhsg74DucrJ7/q5xMlUQGiLHiv6c9ahqDAVVsB5mopW
+	 hlLIuUnvI9U5eNny7A6xdZwqhMh0q8YxHHQkEbxToaYoEX4gWD02JPsJ74kLii1bhedqD
+	 ybg6BI7rjIVQcDGnal7dPqKfJwAbPPBKY+8AXhVwK29iTqUDJuwAF3lKLa2oPyDg+OAbE
+	 nsecAAkdPHfn5TDHZhce3gmSCXa10vT4HMk5o9kgZiPBm8xViZYMAJvVKt+O58bYDNV+0
+	 i+Zo5Eefx92cG1khiUMxv6Ai5mYlAyHbXHMYSnnej5W1IAqeVo4SQqmdg0HAJLWYBew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343263;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=r+LTbSQF+Eg41KT6teDHhOPgCc2F856VC1YCZsp42uU=;
-	b=vHysnYzVId/W7EOxHSXShmGIoKIP7SaDZ05zg0bWaSNp/GIEBw2umDGLZ51ckc7SUuE0
-	 QXmtknVKkb2mqjRnPcbH+xRcbQVTZpdzhk3FPEhFO3/An6u3yBe6bgRrKPy110yeYJR91
-	 liL+x2XbvkhUZvNQfDqub2KfhSziBO8b1q+Xe6atCBaZE9ayKB9/LzaN9ZQN2yPZX1Dr8
-	 6jGD/c1WamVVokigTd1Xw3B/rw9NYQj/gqaURst/12+M0O0OUkkpuESYD9/vjhxBO5+qI
-	 g0MJQPi3z4UUPgTNrjcg4ExZTihHeVfvW4btJIslsfzRh1Bmb0mNld6tLH+5j0Xwzpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343272;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=647j28u+zUpDcGGyLnlNmsIgpwbEi8u/MItU691N/4w=;
+	b=DCEitVCJB+K5c1qryKELNPhdHqSQvLJlEo88bLhHUwR+vzvxsesOxATECkSJiG4/07op
+	 QiHbD4pNqlLbVLOagqvgrVt0BXsR+UakmlMX6d68p/DyjewkPslraKS6VD19i8G0XX3H2
+	 VU1ULOfO4V0GS2Gj5EQhS9LQ9FmZP1vMGYG0F6MiLCGH+olG098hZGzGOKYaF479gFDQO
+	 H0EWWpxhsImbnodTs6tt/oVo5dpFHKYg3cN0H+0Q4bHfy4rdECT6Y0kw8ZBWb5TTSBHQ4
+	 TofVvIokA0KksfAVFn6D7rbLRGKeoSMNQniaDiE0X+OLkJTJ5e65FYIfXmi2F6L9CLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EWbSqth9;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Yiep0GmR;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ILByC+FQ;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9037A606A31D
-	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 14:01:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9037A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B360606A332
+	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 14:01:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B360606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EWbSqth9
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bbe5374f4fso737005e9.1
-        for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 06:01:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Yiep0GmR;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ILByC+FQ
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD1DdW2602877
+	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 14:01:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=647j28u+zUpDcGGyLnlNmsIg
+	pwbEi8u/MItU691N/4w=; b=Yiep0GmRnxHfVkQyzb2LGprkc8Llag1bF1DQkl6x
+	z5f7syniEch7Iyrrk6rA6KW0ixwNy+ZQ9dIZ9mjvV46yPoGBInrzxVNATtlmmsTS
+	05SIob0MBa9r+IZMpU3/DjbT9Llg8m7Q1ja7UMLG0BA3o7PTxTpl5xEL0yrf2/a6
+	NTTbSgLseBDGFJonUoL0PosAs01fEPcCdQEZnriFZT9IQklFt6Kpc+AkrfN7VyDk
+	xqN2FY/WTl+Kkw2tyb9oWndbnvVW6CLA92uLS2ZT2ihXKbqkrT3C/GqChjvCQsG6
+	sR7dZpqTMyno1ojq/UXC98g27T9C1djBeqMBlzNjXAcZwA==
+Received: from mail-vk1-f200.google.com (mail-vk1-f200.google.com [209.85.221.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk0ma1vs1-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 14:01:10 +0000 (GMT)
+Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-5f047fc136cso237253e0c.2
+        for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 06:01:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797343262; x=1797948062; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797343270; x=1797948070; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=r+LTbSQF+Eg41KT6teDHhOPgCc2F856VC1YCZsp42uU=;
-        b=EWbSqth9Aem05z2Pnag1MXkX5Y/jYwJDBWbjhZaFOR+9i3iVA7jfbMY49OTVWWJMGK
-         z2vjayxwQOf7mN3OIe1uml1w8hnWZf11KoLCGAPJCwLytt3kvVkqjqa7zfI5SK3K2yBJ
-         tQ6VZMyQT1y2p3UJaGOAQqRdY27j6RpxTHuk/kRWcmWWxpLuMKrS+3dmiAmIlgluGwNg
-         3Rzi5Abr+d6MOQDvbs25aF3It4CW/ZT9YzXZXHe9Jn3iDLyT0YZpAjb9UCSzf5NdJYDX
-         7HvbhIzEA1+FODfFP5CAgFMoune+/pkwGsYrRNsNwsJa94BszJxMEnr1AMFct6XsXiKS
-         Omeg==
+        bh=647j28u+zUpDcGGyLnlNmsIgpwbEi8u/MItU691N/4w=;
+        b=ILByC+FQ7KuAGM1xcazk5BWwTGS0Z5xCcntAbueX5+Hhf0e30Z1dfEszQb1sO0NMHi
+         vf1EXqSwH8k9hwz0Kl1YZQjbnS1o8gHx4NyGkty8LgM7fhc2dsopY36eXHtbD31ZnZLU
+         Jd+rV9OFy1DswYeNdHKx8U9Et3I1bRrk4U6FZ5527iMUNrAf58q2hi+lKtlnlKhCDWAc
+         x+pgBRvHPxAfjPnQIVCEMCJAXFWApC9R6vly/9eyd599+dMJbv/7z+5xYau5XfIqcpl4
+         NLjyyUF4JYKXgR5IOjp98sPvum7p4LYpjgfq8kWyauNsrJRYS21gSdF9EKN+0WZeCALk
+         3BQA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797343262; x=1797948062;
+        d=1e100.net; s=20260707; t=1797343270; x=1797948070;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=r+LTbSQF+Eg41KT6teDHhOPgCc2F856VC1YCZsp42uU=;
-        b=ZJesL0Ba3monAoC08BNZqxrWL6+GS/cIU+WYyJrhdeVnTFYW+C9Oc1dFA72dF1gjXb
-         Cc9XGMaBHm70RLxU+ASlF1Ttail76BiVWzL6XSnh5MmOqCD1CAp35NRvZ/10fW/NVEV9
-         apHPYJA4wQIp7uGlIO0NcLzUXZWZpzdjXDzxIEUxbj7tNU1WCoFY7JQ+heggx9lFZrhe
-         e+9Uy2gbo2/7LzLCvMWZcoCS9sX5r3/yuPaj9MLU/54Szm24gC/BVtiC0J+xPVJv2IGK
-         Vg9KKr/6Y4B4/jstmQlChMd/s74w6ca/CMusGCuvACou0KMJJ6FlFtHHcRejOokdKLU7
-         2SHA==
-X-Forwarded-Encrypted: i=1; AL+hErEQaoOW0wHC55/IopuyuE3ym4EC23oQgcEg+e6BKjLmtgMQPzwiiubFSQkJBbq9IiIyOwfg8vpcXQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFPFFeX1JRhPOeqdBY7Oc2fW+tK2L5LwK/tuSvhzAMt0QdLTWPE
-	rHHjhCSi+WQEHiOfEekvE3ATxmtRGzXOSCTP/x7c5PKWWgUUKawx1ezc
-X-Gm-Gg: AZFdTZdlHYjajOuady4d9czJ4aBrr2faTKsKFkcURul+M7RVqoxroS/5eCU/84SylDb
-	5AE0Y0Ruy+aJ4f2asd2qknafYkLPGe20RvPgJ+hVTG2sxZuSMcL2DA299WDWbOvy174ftu/XmlT
-	WT24qMzepkfUhBlUKTQMjHCFszZD6nQ9U0a2ULNEzdM3bImRH4qbh4l+yyKHyDxIcdMgues/sLU
-	PGh19DLdtOIImSTtaFQiXH9q33wgOS8akiKXFRCGmb7cdHIqlaHn+dmRHWuuedBfqBPTAoSURf1
-	WZBTYcNx11C8ELturTUYKY2YRAUamMoNXpIi38EjnEyEUoO2nX0nqpzgYw5iqZzLlN9OyqeuCqy
-	JxlGdl9A5ZksG92VyWiOA63z1zF5XkTdabVtHZodAC75tjgyLfzAhm1ypjyE9wdpMJaOqEzoKHu
-	MwOBesW0Eb3IRSWMG5FBTkUvHrteUqdCLVyj5cCfaMOCiUevKJERGOFEBPtqabmWASmUgLAYtCP
-	e7ip+JRraFrXJGR2cDugMaEnxTCziivCZhcINHjCNahkWI6oKSG4JHFMftMwrF0oktpgYRqA9WI
-	BKXWItF9BFPh5YywxlFjnsKGps+8l9I8ztItSMpWkJX76NMjquz8JdIPzppEMQE=
-X-Received: by 2002:a05:600d:e:b0:4bc:3a46:f6fc with SMTP id 5b1f17b1804b1-4bd8c17e646mr32473255e9.1.1797343261695;
-        Tue, 15 Dec 2026 06:01:01 -0800 (PST)
-Received: from scheduler.schedules ([85.100.68.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8977c55dsm77041325e9.3.2026.12.15.06.00.58
+        bh=647j28u+zUpDcGGyLnlNmsIgpwbEi8u/MItU691N/4w=;
+        b=Sioc05lhTquHLTxx/9Rg6Gs2DmNZqn+SNaha3abvzcntJyF49M/JjY0Udd9w5GlGT7
+         0idu0v+uSZpOw6GtDQkA6kG+4R6O7Cw5LeklmjVHW+FsjAELCpmxwgKxgdZwpbKfICpI
+         1djXLFfmBWw+fQ1zwsZ7L3ESwLCtqhVjcTubU0BOO7TJpyY57QNKILdnG+9seTTS8amI
+         GxlLiIEJQBsbwhJJN8MN+sEoojmJS4u+StrB7O5X7rI5Jvpm9gkAhPW4lBwB7LineuyR
+         3SIIDZyN75OGcmB5i6w+Uh4PTfOJXF+GmJInZHFTZgVmj9OxoYKyucPgqqdFay3KEbq/
+         FOzA==
+X-Forwarded-Encrypted: i=1; AL+hErEcXUaUE0TKyksfHiP3DXI+5YmZh5Fi3aCL4DQN7Jr6TUzHrECD7wUx1zjziwl0V5lsYpEvwpWblA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHtTPDLhVXlnJDA28thyyUt5mER4viZSW2U9OxEuneiiRN70KoC
+	ulN+8BLDeaLF6jjIm5he+s85qNMW9SVtifPIlmaXV36cCm/E3t3OeURb4BgNFViyJR2ywBQy0Vz
+	BLHTwh/ngjNaGUkxRDfd2gTi3+C7foh9bk1eeXZn5wiBmI+ihAxClqqi5O8mVjQ==
+X-Gm-Gg: AZFdTZfMcU67hzUlyNYiZZ6hH8ttZIpWOIOyqQylJHFiLGjBUp4YzSujfMrfH5syNHc
+	XHoQmEArIl14/9Ggtu4X8FLKk/JRWvXJzlTOE6XtLr4BgSxJ4B3vRk+b9/h5/uWAWjAWZiagaMs
+	8L+nJ+OxgJP5+EnYeereCs9bowi6/IfDZb6+guR1lfxRqTdykK18Yl4Bc1SyzL/C8oEG4LSCABS
+	I+O28RB0hDkUNPi5ofFv8p65CJDdzkV+k9vVq+3NlvjOH1am5QR9wuTWRpqbsQccCKAEjSDWh0w
+	1AF/gIgXONVQB8bsAROVU9V445T547ZFeBPMo21YeS36l+57sNUf38jgBt5UB8Dl2BrXDVJSR/0
+	YicXKx7U17Zjhm6vERqnxkW9zynVgAP6Gm2C00uWcBi/ggFF8I1ci1f7xw1l2CSjFPnwMQw==
+X-Received: by 2002:a05:6122:513:b0:5f0:4f22:b3e7 with SMTP id 71dfb90a1353d-5f180224094mr4244332e0c.10.1797343269631;
+        Tue, 15 Dec 2026 06:01:09 -0800 (PST)
+X-Received: by 2002:a05:6122:513:b0:5f0:4f22:b3e7 with SMTP id 71dfb90a1353d-5f180224094mr4244231e0c.10.1797343268919;
+        Tue, 15 Dec 2026 06:01:08 -0800 (PST)
+Received: from mai.linaro.org ([2a05:6e02:1041:c10:7d20:e20f:a77f:4ef7])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e9f09adc8esm1009594f8f.21.2026.12.15.06.01.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 06:01:01 -0800 (PST)
-Date: Tue, 15 Dec 2026 17:00:57 +0300
-From: Kayra Cizmeci <kayracizmeci@gmail.com>
-To: zhidao su <soolaugust@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, 
-	Tim Chen <tim.c.chen@linux.intel.com>, Vincent Guittot <vincent.guittot@linaro.org>, mingo@redhat.com, 
-	juri.lelli@redhat.com, dietmar.eggemann@arm.com, rostedt@goodmis.org, 
-	bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, 
-	linux-kernel@vger.kernel.org, lukasz.luba@arm.com, rafael@kernel.org, linux-pm@vger.kernel.org, 
-	tj@kernel.org, void@manifault.com, arighi@nvidia.com, changwoo@igalia.com, 
-	sched-ext@lists.linux.dev, qyousef@layalina.io, christian.loehle@arm.com, 
-	pierre.gondois@arm.com, sshegde@linux.ibm.com, elif.topuz@arm.com, 
-	qiliang.yuan@linux.dev
-Subject: Re: [PATCH 03/20 v4] sched/eevdf: Reset lag at wakeup when prev CPU
- has been idle
-Message-ID: <ayFGYs8LuRNTorAg@scheduler.schedules>
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-4-vincent.guittot@linaro.org>
- <d576a9e3f2885540895860b644f88e9272921e3b.camel@linux.intel.com>
- <20261215103723.GA1925483@noisy.programming.kicks-ass.net>
- <179733908188.2077884.4981915008191500893@mi-HP-ProDesk-680-G6-PCI-Microtower-PC>
+        Tue, 15 Dec 2026 06:01:08 -0800 (PST)
+Date: Tue, 15 Dec 2026 15:01:06 +0100
+From: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
+To: Xianwei Zhao <xianwei.zhao@amlogic.com>
+Cc: Guillaume La Roque <glaroque@baylibre.com>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Neil Armstrong <neil.armstrong@linaro.org>,
+        Kevin Hilman <khilman@baylibre.com>,
+        Jerome Brunet <jbrunet@baylibre.com>,
+        Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+        Daniel Lezcano <daniel.lezcano@kernel.org>, linux-pm@vger.kernel.org,
+        linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        Liming Xue <liming.xue@amlogic.com>
+Subject: Re: [PATCH v5 1/2] dt-bindings: thermal: amlogic: Add C3 CPU thermal
+ compatible
+Message-ID: <ayFIIjUc-nseSFXz@mai.linaro.org>
+References: <20261215-c3-thermal-v5-0-6f240546e666@amlogic.com>
+ <20261215-c3-thermal-v5-1-6f240546e666@amlogic.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -108,46 +132,47 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179733908188.2077884.4981915008191500893@mi-HP-ProDesk-680-G6-PCI-Microtower-PC>
+In-Reply-To: <20261215-c3-thermal-v5-1-6f240546e666@amlogic.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1NSBTYWx0ZWRfX7csumeWoOe5F
+ SWVgDOhOxdQ+flAOcCRNd/MKkzw8okiEoWZkfNVNW2ZZIfnNahDhJYh42I9MzZzzljfvemseYjj
+ 9GVP56uLJHLz7Tw7pAykIRN4xUYL+GY=
+X-Proofpoint-GUID: _7MhMu2rHZaNTAvtrrXz8bqQ_XPUiDQO
+X-Authority-Analysis: v=2.4 cv=Qu/LTlyd c=1 sm=1 tr=0 ts=6b214826 cx=c_pps
+ a=wuOIiItHwq1biOnFUQQHKA==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=BY5PBP3jAAAA:8
+ a=av3bsWqm2hqw359KhfEA:9 a=CjuIK1q_8ugA:10 a=zZCYzV9kfG8A:10
+ a=XD7yVLdPMpWraOa8Un9W:22 a=gQW0MTutLl7eKD3OLfcZ:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1NSBTYWx0ZWRfXwGNu5oUtNh0G
+ 1UVjGQ1HJK5pu8GLCyRTk9JF2bVPIS5D3wCQl6yubXEpeB5uBgtK52Qc1+VJRzUugilt7BKuCfX
+ BYpggCEcOPEY2Q7FbSEK1oxXmCT/Any3zVe5evbxzxSWBPNv1HlUaTURzmITeiwI6mF6OrQfYge
+ xtFmHD17NjwODvJg+yKYe6OQA5Ow2eCnUfE1kRMqvMWDUMSrNmu1AdrGv3X5owt0cH1fP71sWcL
+ wVPCiwYpxCs/yPPCMdt+aPg66dfN0W0elInpif1gyQM4TnNvnHl6Askfc8+U9HACYzwm/8T41qY
+ JEvTWTZJmIge1lu6jhPOceD4u4HUELD9TzO6Szl0SEuwy+UbwgW5vCtc0z0wKepQifGF87fZuhL
+ 7H86+LfshYMezNHuN3rWCrBw1ZkYGW7rfHyYCfso+1KrJH4cCeepTAzatLpoFpANCH+olhZwwrX
+ xA4B4elenY3dwXTC/GA==
+X-Proofpoint-ORIG-GUID: _7MhMu2rHZaNTAvtrrXz8bqQ_XPUiDQO
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 clxscore=1015 suspectscore=0 malwarescore=0 priorityscore=1501
+ adultscore=0 impostorscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150055
 
-On Tue, Dec 15, 2026 at 08:51:21PM +0800, zhidao su wrote:
-> > Strictly speaking, a single fair task will, per definition, not have
-> > lag. So resetting lag on a change to the only remaining task is no-op.
+On Tue, Dec 15, 2026 at 02:33:23AM +0000, Xianwei Zhao wrote:
+> Add amlogic,c3-cpu-thermal as a variant of amlogic,t7-thermal in the
+> thermal binding.
 > 
-> True for the task being re-niced, but what about other tasks sleeping on
-> the same CPU? They hold the previous idle_seq in vlag_seq:
+> C3 follows the same thermal data access method as T7, allowing it to reuse
+> the existing driver implementation without additional driver changes.
 > 
->   - the only runnable fair task calls setpriority() (DEQUEUE_SAVE)
->   - __dequeue_task() sees rq->nr_running == 0 and bumps idle_seq
->   - a task that slept before that wakes with vlag_seq != idle_seq and
->     clear_entity_local_lag() clears its positive lag
-> 
-> I reproduced this on the v4 series in a 1-vCPU QEMU guest. Three
-> setpriority() calls by the only runnable task bumped idle_seq each time,
-> and the sleeping pr/ttyS0 task lost its lag:
-> 
->   DBG idle_seq_bump cpu=0 pid=67 comm=test seq=0 flags=a
->   DBG clear_local pid=28 comm=pr/ttyS0 reason=seq vlag=19612 seq=0 idle_seq=1 flags=9
-> 
-> I also ran the control with the idle_seq increment skipped for
-> DEQUEUE_SAVE; the same guest run kept the sleeping task's lag across
-> its wakeups:
-> 
->   DBG keep_local pid=28 comm=pr/ttyS0 vlag=19612 seq=0 idle_seq=0 flags=9
-> 
-> This transient dequeue doesn't look like the CPU going idle that patch 3
-> describes, and v3 explicitly skipped DEQUEUE_SAVE here. Shouldn't
-> __dequeue_task() skip the idle_seq increment for DEQUEUE_SAVE, or is
-> dropping sleeping tasks' lag intended? I might be missing a reason this
-> transient empty rq should count as idle.
+> Co-developed-by: Liming Xue <liming.xue@amlogic.com>
+> Signed-off-by: Liming Xue <liming.xue@amlogic.com>
+> Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
+> ---
 
-FWIW, looking at DEQUEUE_SAVE alone is not enough as Prateek said
-earlier in one of the versions. Class changes use it too. And in that
-case we need to really increase it.
-
-
-Thanks!
-
-Kayra
+Applied, thanks
