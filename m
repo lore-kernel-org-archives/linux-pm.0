@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339874;
-	b=Y6qojjJTUyY05mUiSjGlmSAB6qIV8SR6PXFpxcZc+A3UxBy0byfCJXQZLYkF922dKxNj
-	 V0sJ09r/6bYFXUfnVmorjBjw8pXUdIJgs3H+4XtF1r255id9ck2+AIL1UEX9Ur5CvlkyY
-	 WLVLDVgnzktb04ewNgq69NR7QYNmk3irD9s3y/JP4Z4YknshevQFOFWovUKByHgAxIWj0
-	 5lKvCBS95gLRUsTzhT4bl71NRD7v/4dWfEW5DxaQSiXWsLNcSTeTXQaq+1gz6lC4wn18d
-	 YbWMoMXiubopKy9wF+/rUrbSOf52IdoDxL269uLkPII3Tpb3WHVvHlpF+yQpWkUsamQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339874;
-	h=DMARC-Filter:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=qWewW76D49hmWr4rdTo55dmP3j5RS7qyJ6TIwD8PI60=;
-	b=mknpQyK+HiW/73Q6PFrNe9LFiqBohwYOEc9/eVbzNPUlO1exkzEa6gqXN5QyxwJf+vjy
-	 znomFXj36kE/TpYullYe9lZamyr4xqQb6cIR1m3nAiOzylGsSs3l+/DZYyR0QQeDBVu9F
-	 hWo1iHLo+jGf7vzQ1DOB4vwJq3DS7A79jNRV29VINT2FtMeSeFkhRIGqOdcLkW8kJzQkY
-	 4M+lBzkKVKlMe3+RMUAR5URybZR3v09sjwVmN+mRqd5xPn6LLah3vwIthHtKhxbRQDqhr
-	 z+N6Znv0SufhPcOxuWIgm05CI7HYySRE26Xddr6uCgmiWRRXZwTn+Ttd9Y/S1hOON5g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ypePDVkL;
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797340260;
+	b=GYLQ59QaQ0yFcJRKchAPvvNe9wiWHthITT4qoUlBiJQX02kvVtqQgZTlpsUJVZabVenr
+	 T8wScCJkuw4IRhKugX0wQg+23nqbWT2ugzj7aDqjQTV1B0YOhvFBnNeQ8qeNPmeGFBt0t
+	 N/WuyevjtZAmMN68PWFJTVyZKU04+sqzvpTA+RDUyYeNSR+iFBXWVYNnnoCYaFe+zX9bm
+	 d+jTSCYmxlMTMMFnzB87jUG+rTScXBOTJXoHTSuphlr+nTj3IkDkRXf+/lgfcDnMPlpkf
+	 f0zyoyu28+qKFSqKTV/k8dzVRwHJrDVOZOID+48LVF+ejV4/wR6IsLMQclrEarRJtEQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340260;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=vji7+6vV37TgUbH748O+IO30DsJ/zlTtDW8VQHZNU5I=;
+	b=Je8XqnTLMRe+5x43ZFzlahEuy9meAHCMicAEZXGUzbQsUUhu90Xgh1+7XA4BhoBR91Db
+	 W8/4ogDSsW9noPn8ujH61w2Ek2DGi7uvxEq49y6k28S/5bi9J1xUhNy2E5gpUfhFLvAav
+	 JbT88DB6hTd/iCRfR3SV8FrtwQ5StJ2us8sxLGKLs7RgQarD0SdZF/FOwUabvBBmnWtFA
+	 pL92S3NJ0DUXtWPshz0IX+92n+69TMyj6pHgBPIGgtrh8Xp8VHu7iyXN7nIl41BxduGF/
+	 6Q7DD5OnygCTlStWh3/Kz1ktnk1qkTTnEogyB+oY8DFrkM5cQU4/X2TuWb2inlnpHRg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=hn2JceD7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 327AA606A32D;
-	Tue, 15 Dec 2026 13:04:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 327AA606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19542606A31D
+	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 13:10:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19542606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ypePDVkL
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jpchD2Nh9zKsY6;
-	Tue, 15 Dec 2026 14:04:28 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797339868;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=qWewW76D49hmWr4rdTo55dmP3j5RS7qyJ6TIwD8PI60=;
-	b=ypePDVkLWpHvkbg4Mv9kxyqwWLuawEzcM6Q34HU4LPl7wxVVbw5J/LvzGzdHwCvYDBuWkA
-	vZzmS4ifBiHRB7ehCwz5P75KegT5zJDVzNyiib/bP3guSC76G7+ywy69serExtWo47OQXN
-	XjtxSliz/TuLf2myJ34OQwNJnJxtrvZrT+LoCmBTOUTzSRc/e8uUBUpOrk7uUqvCMa26qa
-	zpIg8PDnWjHsNRx7qCkHJmRxBncjM4sALC/ZYB9fvHz0YOP4P5mAZRDqVzUR9/3TorrM0g
-	3K+VwP28vYtq212ZNTNMAtzaHZXW9QWfF5gRmfqS8lmXcnwojJKd0l9AtHH58w==
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=hn2JceD7
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b8a2518f7cso710674a12.2
+        for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 05:10:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797340258; cv=none;
+        d=google.com; s=arc-20260327;
+        b=MaQUK3lyufvkX7yyFIfcO+rkBEvZTGxbdyYUvoZLomejbDmFUqE3ZYh/KHJamaEXpo
+         q90hNS/5ohpgzCDeVu+uBO9pXqxTO/4qdk483G8KI513KXzP5skEfEEvOJOTPpwqe6NL
+         UGtLI6kLUb1ZxAyD7go1TgTwTvLqL7vwtc9DchmjnSRNgoZkl0tdOtfgqC3EL2zpPSPb
+         /ws5EICbeMdfoPZC3NPHWpeA+oLyJPzJmjXiQv+cyG3cFjdpkRe4seUGXCJhjz4UK9YX
+         TmKq1InimMUig0AdUed87KB2l8B+DgB8MS/EQYwNHxulGiaMRDyD+GtCyimp1XOi9yx3
+         OGGA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=vji7+6vV37TgUbH748O+IO30DsJ/zlTtDW8VQHZNU5I=;
+        fh=1zEyPEHcqbgBgcistGtPojxV1WMIqMx5qSfJGjgcL+w=;
+        b=DUDXDE0Bpyn6gPTVruVFv7JEhRvPiDW1h6b6V1MgZ7pHQ91fhgeXIcutg13br76P0P
+         IDNld9NMZLNTHHYngrAj66BLoMhvDBXTDlisjAfSfIyHt8D93Yn1TJ5lGXyfKriM+UKw
+         iK8IErvk9zthHBgfFMcMgmKoZR/0Rdys4ZLljULdGU4zU2MLGUKSMH1EhIMCxj7SpwZm
+         V1SIvCcr70F7CAXj0EpFJ7urtZtMYYk1MVi8ZsDQ3sksb3sZ31G/co6CLFbcRKnMs6+2
+         Vn5ZpeHmFzotNkvjimVocCd6ca8nGg8+4tW2HT6+ZUV81Nu5As0nA2Y3nGyZDtyZIzG/
+         d+NQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797340258; x=1797945058; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vji7+6vV37TgUbH748O+IO30DsJ/zlTtDW8VQHZNU5I=;
+        b=hn2JceD7nCAomNBM2sJAGJElwJKty+GihyqFTWunjZCI2z4PTCsFeYhQbdTPx2gzoO
+         1l3aN9Fm7SuQEhGKYlHB2zY64BoFzP1ni3+R/NO/qFhWjlbte+lNVN1qngU6z8tbHXuM
+         6XVMjLfih6ch1d7PpVVLRn+izg0hBS4A8CEaUNYqdc5Klk7Th4xEK2lpSm/vA92aCVAq
+         YaCHCAplQjscdcUDDZbZsBDPJQLuwMmXa3mX2EYYRj0uc+mQ0vCuwdeBkdMlEGdU13Iq
+         yF/278cdbH2bNTX7alA96fSNKoBFjmYCDjQ2LM3zHTyAYmMWhMzTa9YB2yNj7UmZGAJH
+         FGQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797340258; x=1797945058;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=vji7+6vV37TgUbH748O+IO30DsJ/zlTtDW8VQHZNU5I=;
+        b=vpF4nzK0jMBNKtPP8SjzEfi7RNlBGKJaVun/KC29gSRJ8T+873mqubd12PO/8T7O2S
+         pNnN1WYZNvoXyzkH3Ovkdzjbg6ZDOy+uTRyXvsiVwPa0TS12O7A4rbZ7kw/KcNpOOAE6
+         50oZUCDy+A8Fxr6/lQHQRS8fcOphm99UQHoyoERKI82NW4C/1RUQb1q8PprSeZlfa+lE
+         yFpettDD00plZCb+sEqiTdDPasBdgtTrwCc8N1HDH6hA3zGkiZwJkigUe4rVgfTcU768
+         yV20JTED6+Vhj4FafCl0ikIgB7CExf4bzSeqeDZRJxUH5Rkl95vlig28JTGDcTUM7/vD
+         RKTQ==
+X-Forwarded-Encrypted: i=1; AL+hErGC4mjkYlKSKf7Yfk44sBFStKFihO/I9XwGynT9/cnuwmMWhNKqqsN8GGfeh3+ByKR0jLo5dYRAaQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHjQ9dQ128JbLsD6KbCywyC6krB+xPYgNtIPbcN/mR4/Ao/6+zg
+	pKvrpvYxmGFq1vbtkG6qbpUnv/kVMxAx+AmAr02IpO7siA7gESiB12s4N/hMEb/D+lPUSFh8bI5
+	J3eUy8DC+oFstiJMCR9FWzeYc67VQwcSw8lSXSnJEKg==
+X-Gm-Gg: AZFdTZciD7kX/A7wsWCwnQEVbC6vUXjSrHOamoHbI/WCCF8Xzq9B+cnfnyOzarXtK/x
+	r5Tj5XWKIRsfQrAPwzj0lniYiu/iOBZA9NJsS+cax83JUqyoVcqmZBzQ8NRl6pOsTxgxizbkKID
+	lU01yJmnsFDmI5mqHGAIZcfgCYBYkPDXximablOn9UqAbKSsn20H6qMoKaKOTARz5nMuq5EAo2X
+	fdTNptzKXM/qfd3RP9OFB+wFA40a767+0gPDMZvSfds5SinEp6A5CFH9nPlKrksv7+Wo3/0a1RM
+	tRfjWIgKOCfTAlGQvIVSU/c0aMT7vKWI/5y8WS3rhCE4kNc+SF/2Ltu5vHfxAwLRgYfnfblXpS4
+	SucPOk/GFcun19scQU16fOzNvsIHtbDdtEMq4K1fQ85KGBckifVNVNTe1qiwdOdE82uNuMRoagt
+	M9b+3V/A4HjQT0pA==
+X-Received: by 2002:a05:6402:4594:b0:6b6:eefc:ae7a with SMTP id
+ 4fb4d7f45d1cf-6c3c214d658mr5066617a12.4.1797340258371; Tue, 15 Dec 2026
+ 05:10:58 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,159 +103,79 @@ List-Subscribe: <mailto:linux-pm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 15 Dec 2026 21:04:13 +0800
-Message-Id: <DNLBSXQNSW9X.LKB8L9DCKZ8P@mailbox.org>
-Cc: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>, "Shuwei Wu"
- <shuwei.wu@mailbox.org>, "Andre Heider" <a.heider@gmail.com>, "Vincent
- Legoll" <vincent.legoll@gmail.com>, <spacemit@lists.linux.dev>,
- <linux-riscv@lists.infradead.org>, <linux-pm@vger.kernel.org>,
- <linux-clk@vger.kernel.org>
-Subject: Re: [BUG] SpacemiT K1 (Orange Pi RV2): crashes and hangs with
- cpufreq-dt DVFS, stable with a single OPP
-From: "Shuwei Wu" <shuwei.wu@mailbox.org>
-To: =?utf-8?q?Imre_V=C3=A1radi?= <varadi@v-m.hu>, "Yixun Lan"
- <dlan@kernel.org>
-X-Mailer: aerc 0.21.0
-References: <20261214095908.40719-1-varadi@v-m.hu>
-In-Reply-To: <20261214095908.40719-1-varadi@v-m.hu>
-X-MBO-RS-ID: d70928c60be52627c03
-X-MBO-RS-META: 3e6h9xa43ean1kcg7n4wphxf8khppz9g
+MIME-Version: 1.0
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
+ <20261211141119.1442608-12-vincent.guittot@linaro.org> <20261215111355.GC1925483@noisy.programming.kicks-ass.net>
+In-Reply-To: <20261215111355.GC1925483@noisy.programming.kicks-ass.net>
+From: Vincent Guittot <vincent.guittot@linaro.org>
+Date: Tue, 15 Dec 2026 14:10:44 +0100
+X-Gm-Features: Aa3M54r8mZkk75HniZjC0FXpIXDLAo1oXXejp17UdZGaPQEp1UTlXrLCZsqOeFg
+Message-ID: <CAKfTPtDba_LTWPBSuE0LkvS=-BYqw=kgVnZtsT5J7impbbaqWA@mail.gmail.com>
+Subject: Re: [PATCH 11/20 v4] sched/fair: Add push task mechanism for fair
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: mingo@redhat.com, juri.lelli@redhat.com, dietmar.eggemann@arm.com, 
+	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, 
+	kprateek.nayak@amd.com, linux-kernel@vger.kernel.org, lukasz.luba@arm.com, 
+	rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org, 
+	void@manifault.com, arighi@nvidia.com, changwoo@igalia.com, 
+	sched-ext@lists.linux.dev, qyousef@layalina.io, christian.loehle@arm.com, 
+	pierre.gondois@arm.com, sshegde@linux.ibm.com, kayracizmeci@gmail.com, 
+	tim.c.chen@linux.intel.com, elif.topuz@arm.com, qiliang.yuan@linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Imre,
-
-Thanks for pointing this out.
-
-On Mon Dec 14, 2026 at 5:59 PM CST, Imre V=C3=A1radi wrote:
-> Hi,
+On Tue, 15 Dec 2026 at 12:13, Peter Zijlstra <peterz@infradead.org> wrote:
 >
-> I am reporting crashes and silent hangs on an Orange Pi RV2 (SpacemiT K1)
-> that go away when the CPU frequency is fixed. Since the CPU scaling for
-> this board is now in mainline (k1-opp.dtsi + cpu-supply in
-> k1-orangepi-rv2.dts), this probably affects mainline users as well.
+> On Fri, Dec 11, 2026 at 03:11:09PM +0100, Vincent Guittot wrote:
 >
-> Caveats first:
-> - One board only (Orange Pi RV2, 4 GB).
-> - The kernel was 7.3.5 with Armbian's SpacemiT patches plus some
->   out-of-tree additions (watchdog driver, Wi-Fi/BT DT nodes). However, th=
-e
->   K1 clock and OPP sources were identical to current mainline (v7.4-rc6):
->   drivers/clk/spacemit/{ccu-k1.c,ccu_mix.c,ccu_pll.c,ccu_ddn.c,
->   ccu_common.h} and arch/riscv/boot/dts/spacemit/k1-opp.dtsi, compared
->   file by file. cpufreq driver: cpufreq-dt (dt-platdev, "spacemit,k1").
->   None of the Armbian patches touch drivers/clk or drivers/cpufreq.
-> - I have not reproduced this on v7.4-rc yet.
-> - Firmware: OpenSBI v1.3 (SBI implementation version 0x10003) and U-Boot
->   from the Armbian image.
+> > +static inline bool  __check_pushable_fair_task(struct rq *rq, struct task_struct *p)
+> > +{
+> > +     if (!task_is_runnable(p))
+> > +             return false;
+> > +
+> > +     if (p->nr_cpus_allowed <= 1)
+> > +             return false;
+> > +
+> > +     if (is_migration_disabled(p))
+> > +             return false;
+> > +
+> > +     if (task_is_blocked(p))
+> > +             return false;
+> > +
+> > +     if (task_is_throttled(p))
+> > +             return false;
+> > +
+> > +     if (task_current_donor(rq, p))
+> > +             return false;
+> > +
+> > +     if (task_current(rq, p))
+> > +             return false;
+> > +
+> > +     return true;
+> > +}
 >
-> Symptoms (with the stock OPP table, schedutil governor):
-> - At boot, ~19-22 s, shortly after userspace switches the governor from
->   performance to schedutil: "Unable to handle kernel paging request" on
->   valid linear-map addresses (a 2M RW leaf mapping that is present),
->   several CPUs faulting on their own per-CPU data, often on IRQ entry
->   (add_interrupt_randomness); then "failed to stop secondary CPUs".
->   Also SIGILL on a plain "bge" instruction and random userspace segfaults=
-.
+> Still think something like so on top makes sense.
 
-I was able to reproduce a similar issue on my OrangePi-RV2 running
-mainline v7.4-rc6.
-
-As Natanael pointed out in [1], both CPU clusters share the same regulator,
-but neither has registered its initial voltage requirement at boot.
-Scaling down one cluster can lower the supply voltage below what the other
-cluster stiil requires.
-
-I have posted a patch series [2] to address this issue.
-With the patches applied, I could no longer reproduce the crash in 15
-test runs.
-
-[1] https://lore.kernel.org/spacemit/20261111130430.10359-1-ncopa@alpinelin=
-ux.org/
-[2] https://lore.kernel.org/spacemit/20261215-k1-cpufreq-fix-v7-4-rc6-v1-0-=
-a0a03cd70564@mailbox.org/
-
-> - Later, under fork/exec load or just the normal workload, a silent
->   hang after 37 minutes to ~26 hours: no oops in the console log or the
->   ramoops record, only the hardware watchdog resets the board.
-
-I have been testing this on my RV2 with the patches for 3h so far,
-but haven't been able to reproduce the hang yet.
-
-I'll extend the test duration and try to help resolve this issue.
+Yes, will add it
 
 >
-> Load used ("churn"): two loops of
->   while :; do dd if=3D/dev/zero of=3D/dev/null bs=3D4k count=3D1; sleep 0=
-.01; done
-> (the second with sleep 0.05), roughly 100-200 fork/exec per second; no
-> disk I/O.
+> --- a/kernel/sched/fair.c
+> +++ b/kernel/sched/fair.c
+> @@ -4675,7 +4675,8 @@ account_task_enqueue(struct rq *rq, stru
 >
-> Results (measured, same board; boot series reboot the board and check
-> for kernel faults ~5 min after boot; numbers are failed boots / total):
+>         account_numa_enqueue(rq, p);
+>         account_llc_enqueue(rq, p);
+> -       list_add(&se->group_node, &rq->cfs_tasks);
+> +       if (p->nr_cpus_allowed > 1)
+> +               list_add(&se->group_node, &rq->cfs_tasks);
+>  }
 >
->   configuration                                  failed boots  load test
->   ---------------------------------------------  ------------  ----------=
------------
->   stock OPPs, schedutil                          6/13          hang after=
- 14.6 h (a)
->   stock OPPs, schedutil, max freq 1228.8 MHz,
->     buck1 fixed at 0.95 V                        -             hang after=
- 8.2 h (b)
->   stock OPPs, schedutil, all OPPs at 1.05 V      0/12          hang after=
- 37 min
->   stock OPPs, performance governor (1.6 GHz)     0/12          52 h clean
->   single OPP (1.6 GHz) in the DT                 0/97          48 h clean
->   single OPP, later build (c)                    0/36          24 h clean=
- (d)
+>  static void
+> @@ -15568,7 +15569,7 @@ static void set_next_task_fair(struct rq
+>                         set_protect_slice(cfs_rq, se);
+>         }
 >
->   Variations under schedutil that did NOT help (failed boots / total):
->   ASID allocator disabled 5/10 (4 kernel crashes, 1 userspace segfault),
->   4K-only linear map 2/4 (series stopped), CLK_IS_CRITICAL on the CPU
->   clock parents 9/12, reserved-memory changes 7/12, delaying the start of
->   tailscaled 8/12, removing zicbop from the DT 7/12.
->
-> (a) an earlier build of the same tree, churn load.
-> (b) normal workload of the board, without the synthetic load.
-> (c) adds an unrelated 8250 patch; same kernel config.
-> (d) churn load, with the Wi-Fi and Bluetooth drivers loaded.
->
-> What I infer (not proven): the problems are tied to the use of DVFS, not
-> to the 1.6 GHz OPP or to the voltage alone: a constant 1.05 V fixed the
-> boot-time faults but not the hang under load. Note that every stable
-> configuration ran at 1.6 GHz; I have not tested a fixed low frequency, so
-> frequency transitions and the low-frequency clock configuration itself
-> are not yet separated. I can run that test (e.g. a single 1228.8 MHz
-> OPP) if useful.
->
-> For comparison, the vendor kernel on the same board (Armbian "current"
-> 6.18 SpacemiT build; its config has both CPUFREQ_DT and
-> SPACEMIT_K1X_CPUFREQ, I have not checked which one binds) has run the
-> schedutil governor with a 614.4 MHz - 1.8 GHz range since mid-November
-> without these faults (it has an unrelated NVMe problem after warm
-> reboots).
->
-> Questions:
-> - Is there a required sequence or errata for changing the K1 CPU cluster
->   clock (the ccu_mix frequency-change/FC path) that the mainline clock
->   driver does not follow yet, e.g. switching through a safe parent or
->   extra delays as in the vendor driver?
-> - Has anyone seen this on other K1 boards (BPI-F3, Jupiter, Muse Pi)?
->
-> I can test patches on this board. Logs (boot oopses from ramoops, the
-> series results) are available on request.
->
-> Workaround in use: a single opp-1600000000 entry in both cluster OPP
-> tables (deleting the 614.4/819/1000/1228.8 MHz entries).
->
-> This investigation (running the boot series, log analysis, and drafting
-> this report) was done with the help of an AI coding assistant (Claude,
-> Anthropic); I have reviewed the content.
->
-> Thanks,
-> Imre
-
---=20
-Best regards,
-Shuwei Wu
+> -       if (task_on_rq_queued(p)) {
+> +       if (task_on_rq_queued(p) && !list_empty(&se->group_node)) {
+>                 /*
+>                  * Move the next running task to the front of the list, so our
+>                  * cfs_tasks list becomes MRU one.
