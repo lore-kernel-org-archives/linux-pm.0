@@ -1,100 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797340986;
-	b=IH87VirEw6ECINTGHdtXDz5i3WVIbLbwjg2PoNzR0yUple61kmfHSq7mFy0vR3oKDuab
-	 FlVEPofwD412ik/ovXSmM+1estyW1AXDqKXfljQ+9KfcKoQF9pqYWs4e/8lm/btjyHTwT
-	 v/CSocJvA0Ls0m4x7kCSwTW3SQt0pM2ezNnESkYzdLaueybFbvavScrQfalnHuBnc03cy
-	 GNYVWXpA3W6Lnm4W3ZS1eCopcF7wCRtlZciRuoxD4uyjgG2JAkEBIj5IKtSRqaIWaRveM
-	 AzWaqO52L6HVTMh2SZ/nOKHHwO8S+maGue5s9oXR+JmzLZaHqCQY2qUVl5oi27yQqRA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340986;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=L7mp1l30365YywVwH6FS0nbaIszAuud1fuBSM8tv34k=;
-	b=L605lBs0Ksi3/kSO3vOiT1b7+5K1hP2YxseuJGBeAKK/6XCejlO02QMvFFviqptDGGZy
-	 qxSupfsEhNDTpzvNSOhf29URdqq2bjG65FgFRPqfftmdj2yEiHO83VeTHR8XY4XulIvPf
-	 exfoiNzuLAZtK/X4xW/KRsj8cy5Y07/SlEvWYvkzFH4e0VJJ03QkcEjxxKaFpSVF8Pse2
-	 miUKy/6pmzqkhqXMiKCkXBXrY8NSJxZ7BoG4Ei+/IGNv3uBFqcBT+f7JbDT2bLM6RKOOQ
-	 iBwvIt8VCpg6/pBLTFZSVkbvKpBFzGLxfzEqmvw7vLU83LhQA28xsD0c8I3YwAEeOIA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=g3n5cqjT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797341194;
+	b=Rl2UB2hWCX2BO/UTBPa6VWjMQYZZijcdR1ZNGzTFZ8fILwTet0ymtVbBBfK7frFJqQ1j
+	 9KV0w9y0H+ZpN4S+gwI+uNV7PwIiCM/23KP6AB6BdL4RgGl5tZcFn6RE1BK1o1avV5pM7
+	 GYNZGslzWql74C7IEyHbmMbezjhwgqz4MZbos9ZuOa7r5FcfmgrznYrh7IhFssuv8idp1
+	 bMNuw2+n43dCadAlRwKYxvFqElfMmdGH3HUvGOBmvBsOMKF19pMSGN1D0i29LEs9i/sCz
+	 q3CjoU3AN0FyWuQGkRMuioehKbWe1Wx8B18Te9XQgVLeCr+Mu9f5frEXNuijATHOwBA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341194;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=A6F7DZ5rhKKsoFsjJ0MNH6jnMFdvRCdduOOE90L3qaA=;
+	b=O4stfVCvvMIu/6XLrltsnhHGY9sXAk/en7F0sHTyBj/aSJxAUMNb+tlVx9HB+b2iIvFJ
+	 6ehM23klzKTyoZx7TCsFutsIQiqwdZnE/fgO5st+caR+36Y8o+kwWrJ4UXazms04KHJpU
+	 n36Tl4CsjAZ3+FxtJp+zNSxjq2GlcIBIvdBPqiDhwynGZAXDm2hVzpvWfirkBDzVJnyib
+	 UrUo7KPMlVdg1/K9rb800iqOUd6wQ2XsL6DeYB2XDG083iecR61NIioXxr2YvscajFirZ
+	 mEnhQbeU+vTq8CyKDNnZvqAe3jaE6ChShWiQYVrj6l5EazdCxiibYoWR2hkQguZTYrA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YaQTyNTH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA548606A32F
-	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 13:23:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA548606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 548EA606A321;
+	Tue, 15 Dec 2026 13:26:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=g3n5cqjT
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6c36a47e20fso1370180a12.0
-        for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 05:23:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797340984; cv=none;
-        d=google.com; s=arc-20260327;
-        b=At9+uJtcvUqpHAyFZWJWyHG0MZy6d0MW3P25Lga023WPkvegRAZajumjlXCEynFkCc
-         EQ1Z6/w69WzEo2Rn2gEILuWjsgKFAR4aRI8rYtkSuz5TQWobYwvFdJX2IwwJ7CNaXS96
-         RF1dkQfHpiYvpUdGxKWrdQJ8kIow5lBRGujpzGrMIoS/cOnM133Sn8u43qafOcQ6VL5a
-         pAh0MAfpFs2zw/YZD83+WQfhlnowjxOdnlZtRW02bqe8VXunkiFvHV4JmkVhRJf6XAWk
-         4QVMYu4lPfdAROhB7H2kldy2y3aVlr1ZordKa9f+COYmrSddSC020+aNQQvs/2LKdoRp
-         nGBw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=L7mp1l30365YywVwH6FS0nbaIszAuud1fuBSM8tv34k=;
-        fh=FNdFhtB4bFrvZEQQHDE8vbegHoGSG0O3bwf7tYSlmT0=;
-        b=YwRM08p5eR+XcAM5UrStvt/DrXdTCBhClD/jmGMwifx6kYuyZlhwsmlDMPrTqqaqlM
-         hIc78/S79lzj3w9MXaBnaMbCk6S73jP+ZqMrwgD8jR0qQ5veVByQXdefjqXpA+WO4mpN
-         7z3EO3Uce/7cpqwy2cc+sOxHtfiDqMYOqhSO4unzujEZzBzDazoEKqvcy17OezJw7+VJ
-         9Bc7u3AOI67Z75OtqHo2OvQ0NH3Q5Dy33r1u6X2qIjSEJ0dx0IMTlrBIWcpsBs2Jl3uQ
-         ZrkAxqSqehtULSQxdVcoThcm3nIZRD7Nm7LCL5er6JZ+HD22mj3jajCMxy10ImQCThaU
-         4gYg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797340984; x=1797945784; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=L7mp1l30365YywVwH6FS0nbaIszAuud1fuBSM8tv34k=;
-        b=g3n5cqjTSl+g2VT7kChrpCbX8+kFuINO+rui7mDPYVox5pyehZTbBZHUPTkCN3vwPr
-         20/OrWDNyNvAz7A/Ar9z8BeBdnsUYeRJJHzwe8BhsK8+f9HUECpx+RjtqaLDITe8SORk
-         D+UxdUPjwaGEmyd7IgIGGy0O7v1eDuOPvCf4q2lNcanKe9gP13/Npt3LY19AnWLOG3He
-         aKBBA1BAiObacV/hp87w8kc7Z3DDa5/TVYHlDaX7M+sB/xv23M69a+JW3ZJK8tAHgH+t
-         T8P34zWpdpECow/l68MxckhuNI4kVQOmlCHhiyRubGOx4NmTQy2R0jk1T+TeZ/NOjuFZ
-         ZjHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797340984; x=1797945784;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=L7mp1l30365YywVwH6FS0nbaIszAuud1fuBSM8tv34k=;
-        b=lbqRDVc6UTkxWd2BWbncs+6UJKxpKKk6Ut6Drfu7/bYMvfh95pwELgKSujiO22c4Rr
-         y569pwF3KL3SMrZNqxO7ii6B0yEt/YESe+CGd162bRGeDZFZXneEfs+f+FFOK59N6e7Z
-         QOaD6lhqidAPomFQvg9M6zjXYLSuEWDReBURRM5+Bt5Xa0raNWAV5okxHv4EvFsuNG20
-         V9SeSusVp1ZDF0ep3vEAX4KsB3dTXhppCoxQvfNO93BgJV6Nk29pjhkbgw5hsadq6Emf
-         5NQPbUDuPUEtCyJXSJzpUzluJpesENrat+WxM+V+oldbxkPAmq8YSlxSZOM7PjjmA4d2
-         eCjw==
-X-Forwarded-Encrypted: i=1; AL+hErF+hl+IyQVQARyWj/vsXhyZnf2nUMq+/Uvn0giJjxZmOzNZ03r9PuV1PUHc4zdJGHfBLEQRoGPbmw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEXc5tVM3k2PEukY/ixkLcDVvAzuzTKm48L0GnuuGltdvOxK8aX
-	5W40B5OWm+m9euRSC5Abr+k9Q8HVNlxQJsMpzwNbGzchDM03meciDoJrhHygZHh4099olhUDp87
-	12KKjsQcoh3dB0M0mSXNAj2urkB43fgl+o+rUJG+u9Q==
-X-Gm-Gg: AZFdTZeijvNsbIf6MOap19228Q05+o5AfoHRctw/MyRZuO9f9mx3cHcXAo/UudvS3lU
-	5sa4LugcLgeC1hWfXB6KkpCwPGQg+6KMHdVQ3+qgveAueFx3963Y7MDc23ded20jN71gLExBTRq
-	Uisxj/ZgWSPWDEX4YaI/uvR6lVILjs0yqhhfQJT1FHwfUY2aeOgFh3kfue3Tb8ZISKaRNjKxbS4
-	JBn+TRL3GANPpx02OEMgvmX0b8Pim2CQsEuJtPpKDvl8LML0g+o/xqvSuwRyRpA1q6F3T/m4dAs
-	cuPJBYxndLSdi02WQd7HFgMi5eckI58C0xluEGc5k38Hh2+IZ29vWgdyWOH5iKUBOTA5FsK6wde
-	Y2vlg3HMQzr5y8V3L78mZCrVeurSq0uFyA9q+4kVljdIpFnot+tZMIzOMe7HIi3f7il4L486U9l
-	TZxE348uGrU0Y2kQ==
-X-Received: by 2002:a05:6402:1f15:b0:6b7:f00e:5e56 with SMTP id
- 4fb4d7f45d1cf-6c7c5a0807emr1652119a12.1.1797340984217; Tue, 15 Dec 2026
- 05:23:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YaQTyNTH
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 99F9F1F01564;
+	Tue, 15 Dec 2026 13:26:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797341193;
+	bh=A6F7DZ5rhKKsoFsjJ0MNH6jnMFdvRCdduOOE90L3qaA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YaQTyNTHEx1/FwRzU/cyJx2vhkTMPJX/GKSnEx8Q5k2HI0ZCMGzehHWcI5iBSf5Q5
+	 2jS0qPRg+T+CDlseOOgCoN0RxoK+mYpCyyfLMBF9LFnt8IS4/TFgISAFPJ5hA2xwal
+	 +D4jNJdtg6s2/p7VNtVKqpNgS3TpESIaD1TdckjcKKLbBkIj3WySBMo4/V1pXr+0Ne
+	 yh4j0TJWOGM9f1p2BbdBIlv+cwXF5QANL2WzCEimmwrUCi5PlpxYhC2YiPkDa1f4ZB
+	 CNWG0AknlnqdjmVZMbnAFCBkRD9WbuOps1Vs74rjBfLlLGDLyMfblBS5XQbviVtkx/
+	 W+Ifye/XI7TCA==
+Date: Tue, 15 Dec 2026 14:26:30 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+	"Joerg Roedel (AMD)" <joro@8bytes.org>, Jassi Brar <jassisinghbrar@gmail.com>, 
+	Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
+	Thara Gopinath <thara.gopinath@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+	Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	"David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
+	Guru Das Srinagesh <linux@gurudas.dev>, Viresh Kumar <viresh.kumar@linaro.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Wesley Cheng <quic_wcheng@quicinc.com>, 
+	Frank Li <Frank.Li@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
+	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, linux-pm@vger.kernel.org, 
+	linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
+	linux-mmc@vger.kernel.org
+Subject: Re: [PATCH v2 17/22] dt-bindings: crypto: qcom-qce: Document the
+ Camano crypto engine
+Message-ID: <dgb4zlrpc32jvxorqa7cs3vaefkcwbww23gsn272m3qljifadl@zmhgxr5apcbt>
+References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+ <20261214-sm7550-soc-id-v1-v2-17-05cf157bf454@inferno0230.in>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -104,33 +76,14 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-16-vincent.guittot@linaro.org> <20261215112909.GI1925483@noisy.programming.kicks-ass.net>
-In-Reply-To: <20261215112909.GI1925483@noisy.programming.kicks-ass.net>
-From: Vincent Guittot <vincent.guittot@linaro.org>
-Date: Tue, 15 Dec 2026 14:22:51 +0100
-X-Gm-Features: Aa3M54ruKGkwGrw-kyKgx9cMhnpwZ02MO90Xk_lXNa5VY9xp9cAnAeA6sJe9cJw
-Message-ID: <CAKfTPtCZUDTY2-yE=hA_s=ouecNApfgSVP9NfkDx3qvWTmM99A@mail.gmail.com>
-Subject: Re: [PATCH 15/20 v4] sched/fair: Add force push task mechanism for fair
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: mingo@redhat.com, juri.lelli@redhat.com, dietmar.eggemann@arm.com, 
-	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, 
-	kprateek.nayak@amd.com, linux-kernel@vger.kernel.org, lukasz.luba@arm.com, 
-	rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org, 
-	void@manifault.com, arighi@nvidia.com, changwoo@igalia.com, 
-	sched-ext@lists.linux.dev, qyousef@layalina.io, christian.loehle@arm.com, 
-	pierre.gondois@arm.com, sshegde@linux.ibm.com, kayracizmeci@gmail.com, 
-	tim.c.chen@linux.intel.com, elif.topuz@arm.com, qiliang.yuan@linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214-sm7550-soc-id-v1-v2-17-05cf157bf454@inferno0230.in>
 
-On Tue, 15 Dec 2026 at 12:29, Peter Zijlstra <peterz@infradead.org> wrote:
->
-> On Fri, Dec 11, 2026 at 03:11:13PM +0100, Vincent Guittot wrote:
-> > When a task is alone on the CPU, it stays on CPU and can't be pushed to
-> > a better CPU. In this special case, we use the tick to check and push
-> > the running task on a better CPU.
->
-> If it is alone; what is a 'better' CPU?
+On Mon, Dec 14, 2026 at 11:06:35AM +0000, Aditya Choudhury wrote:
+> Document the crypto engine on the Camano platform.
+> 
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+> ---
 
-A bigger CPU in case of EAS as an example. But we can image extending
-it to cache awarness
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
