@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797363879;
-	b=yp4Db79ABM0vBKbU5wg9g2IaenwGcDKOtkpUqLRJ0m6qa6qItf2VyImyaPoQ2ocqzIOA
-	 yJZeSkLMH59M3sx94zjwJzmHSBEd8nwspsJmXlHiGNuOkcKRRI7ab6WducFUkcyf60PJk
-	 pNDrSNEluM58Y22JgXujcGvFjsqbAtsWwuXqfiO3gIpPznoAV9D0DjWFL9CuKpzBiDBdV
-	 NKZaMZD1/GDZhUNy4Slbru4rYUYyCZ5ru7OqikQ1tgU0jvj36NPWkBFlgnV6sGzb00Ix+
-	 0Gs5qhoDk+FCyEbd4C9mdvgyTxbasXca7Dr7SZ71ZyRhtM7HHfhcRZPSF9xvbKZlHNQ==
+	t=1797363885;
+	b=hJ9ex4WNIMkqHYpLACIG+Meq1p/74te8p5QRi79jopmy9Ta7Z/d5R7z+XI9vWsyleyZh
+	 AGq9KCCpDBTFvvNrP7Szf5jHS6BBImhBHPUgJw0kVc322X6HwlpWVudqIee8UaP1ShdGG
+	 5VKqBmQTROAOL0vEXRa6u98w+XPjldTWfwznZeQpUDdiQbruj8UmO2ZRxmJGJ8UyZhVPT
+	 LCnNUyLvHaXwdHB1wv2pwFyTJeIIWmb+nYhcZ+sqet3QelhlnCm2q3qglUGlBEiQioms5
+	 GZHL6gf1W3gPEyXIdCp3QdLodRsqQQQV5NRDwgg6tUf4wKPfGAVG1jsl/DGmACkfdcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363879;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797363885;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 Organization:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type;
-	bh=uIK92pUEbZ79SZ0rKytcL4w+OrtaaI3WYneJ+V9q/FY=;
-	b=5lZFjWwXjAHhonLAvEGAEvMHlHjx9eynvODw2/QtEHMQetuQvtD3cu2sTwLWVC3fWi2Y
-	 E2G27ECM/p4Gd8OMjuVNGZT2SFIokOSZDLQpaa2n5rFkLMxVNFsST7JzLJHcuBxg7cmnc
-	 ORu2Eb26rI1RZWbFJJePCYI50He8tZxC6BroBdjokND5YtSa5xzJSBqGLDnoujWZ7KwCX
-	 o1t2a4FNAC3oIWOkzoleOEPhsHqmguqK5D3WMuumsa6C/kw+OjlXxwCxhs/InhS+snPoE
-	 +0M6ekOERmeLMvKYbv/4r4in5ZgpmW+/pG7OzyJb3UiAscjkcoaa1z0islnjeGBVMew==
+	bh=OiStcngxmR/qZO1HUTLe065xX8tmpoVVX3PFPSmg/IU=;
+	b=SUtAGbi1c4tJ5LrfunG6JTwuhaABDj7nJgShy7+6iWYk7A2tvudF5PKza6VD1elFtCfd
+	 I1z+rlo8hx007+XNyLaZTt75YibOh1lb7654ioJPE4IIfUqRopvtZ62Wev7w5CaqjW2x9
+	 +jHIxK4cxmjVluDahY+1/bWYOF1Eu1ihdjdKLfNQFT/rerFJv8AX35ruo56j2zda5ipDn
+	 fbybVcmjhMQcmfha4/b8k6Mk10AzE4Z/9qyKjym4CdVfDproeujECL45XlTqbiMUXSuw7
+	 xPbaItqJkKB0nCrAfEapVAhSVYihBiecaqLNIC8HRF6nex5XMpqyaszR5EOjLpxR/dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZcG5iduG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yb9ck6FK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1CCC606A6B2;
-	Tue, 15 Dec 2026 19:44:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E10D606A31D;
+	Tue, 15 Dec 2026 19:44:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZcG5iduG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2ED21F0156F;
-	Tue, 15 Dec 2026 19:44:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yb9ck6FK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26B221F01564;
+	Tue, 15 Dec 2026 19:44:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797363879;
-	bh=uIK92pUEbZ79SZ0rKytcL4w+OrtaaI3WYneJ+V9q/FY=;
+	s=k20260515; t=1797363884;
+	bh=OiStcngxmR/qZO1HUTLe065xX8tmpoVVX3PFPSmg/IU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZcG5iduG3nJUew01m0uNFIiY4pHe7tlE7qbO3z1XDqFVLs58/CMq+VPW8lCDbqVtR
-	 FWc6XW3RfSpHIh7Yexy0nxY/UH53pyqd1O9uTL8KFwJ5nr/GDizK0O71UxjVpoLgw4
-	 Yk3FCCVPTzMwU1SEUw8rvvC8LDK8DQQ9xNTw7grntRwNCKGFaSBffnEv9Pith3P0U7
-	 D0XeAyLfoR5r51YNgnHVcZaTSN3DS25bUiX+CxUir4Bpc5w9V6o4XfK9GWiUcgLlxR
-	 cXSoUan7PW3OOrB3ldv1WzpPxqttFOYvs1dQIPr0MLCjQ8yRy31eIk9qEdMKfb7rqo
-	 Q79ks4hwxSvsg==
+	b=Yb9ck6FKEU4dr0QzeR4G4YI/bl7rkiqjk69jWCP+RyO+Y40PQzilU1oGZGgR08Q5O
+	 GLhu2DN6bKcpjXdBWRtsegFN97TdP/Z/emkDjtPKf4Qmu0q+eoxkMdxgQtzFJAXp/1
+	 DCVKR02KDDHOBYgluJgEM9PNp5wgc4slN+5JZVe16W18uI/F8IdzlevNgdwNsKlsAj
+	 dq9m4ju67S/WZ8mY+Zhl628rPR2fvBelEg+J3W8IZeYjjbs/2jGd7mPNtk2FXaeh/m
+	 e6h7PMbyq/+yygVtUBZAuGkEBtFT4Fa/5zAkh1pyQ9H5CFvNOOnuMe7FKocQ1bCI5h
+	 3QoFIrb1VDz1g==
 From: "Rafael J. Wysocki" <rafael@kernel.org>
 To: Linux ACPI <linux-acpi@vger.kernel.org>
 Cc: Linux PM <linux-pm@vger.kernel.org>,
  Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
  Elijah Mock <elijah@elijahmock.com>
-Subject: [PATCH v1 07/14] ACPI: PM: Simplify acpi_power_wakeup_list_init()
-Date: Tue, 15 Dec 2026 20:34:51 +0100
-Message-ID: <3736269.iIbC2pHGDl@rafael.j.wysocki>
+Subject:
+ [PATCH v1 05/14] ACPI: PM: Check target type for power resource references
+Date: Tue, 15 Dec 2026 20:33:33 +0100
+Message-ID: <2063779.PYKUYFuaPT@rafael.j.wysocki>
 Organization: Linux Kernel Development - Intel
 In-Reply-To: <5127992.GXAFRqVoOG@rafael.j.wysocki>
 References: <5127992.GXAFRqVoOG@rafael.j.wysocki>
@@ -65,115 +66,34 @@ Content-Type: text/plain; charset="utf-8"
 
 From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 
-Since acpi_power_wakeup_list_init() always returns 0, it need not take
-the second argument to return the system level value.
+If the package passed to acpi_extract_power_resources() contains a
+reference to an object that does not represent a power resource,
+pasing the handle of that object to acpi_add_power_resource() may
+cause out-of-bounds accesses to occur down the road.
 
-Make it return the system level value directly and adjust its only
-caller, acpi_bus_extract_wakeup_device_power_package(), accordingly.
+Add an actual_type check for each element of that package to prevent
+the above from occurring.
 
-If the wakeup resource list is empty, acpi_power_wakeup_list_init()
-returns the maximum possible system level, so comparing its return
-value with wakeup->sleep_state is sufficient in
-acpi_bus_extract_wakeup_device_power_package() and the
-list_empty() check can be dropped from there.  Moreover, doing so
-also prevents using a sleep state deeper than S5 when the wakeup
-power resource list is empty which does not make sense.
-
-While at it, use ACPI_STATE_S5 as the maximum possible system level
-in acpi_power_wakeup_list_init() instead of using the number 5
-directly.
-
-Fixes: 0596a52b8357 ("ACPI: Use system level attribute of wakeup power resources")
+Fixes: ef85bdbec444 ("ACPI / scan: Consolidate extraction of power resources lists")
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 ---
- drivers/acpi/internal.h |  2 +-
- drivers/acpi/power.c    |  8 ++++----
- drivers/acpi/scan.c     | 24 +++++++-----------------
- 3 files changed, 12 insertions(+), 22 deletions(-)
+ drivers/acpi/power.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/acpi/internal.h b/drivers/acpi/internal.h
-index b474c0eeba09..1f72fdc4a93c 100644
---- a/drivers/acpi/internal.h
-+++ b/drivers/acpi/internal.h
-@@ -145,7 +145,7 @@ int acpi_extract_power_resources(union acpi_object *package, unsigned int start,
- 				 struct list_head *list);
- struct acpi_device *acpi_add_power_resource(acpi_handle handle);
- void acpi_power_add_remove_device(struct acpi_device *adev, bool add);
--int acpi_power_wakeup_list_init(struct list_head *list, int *system_level);
-+int acpi_power_wakeup_list_init(struct list_head *list);
- int acpi_device_sleep_wake(struct acpi_device *dev,
- 			   int enable, int sleep_state, int dev_state);
- int acpi_power_get_inferred_state(struct acpi_device *device, int *state);
 diff --git a/drivers/acpi/power.c b/drivers/acpi/power.c
-index b27b2fafb308..67afb641d899 100644
+index c70e415dafed..bf839c7f981b 100644
 --- a/drivers/acpi/power.c
 +++ b/drivers/acpi/power.c
-@@ -613,10 +613,10 @@ void acpi_power_add_remove_device(struct acpi_device *adev, bool add)
- 				       &attr_groups[state], add);
- }
+@@ -158,7 +158,8 @@ int acpi_extract_power_resources(union acpi_object *package, unsigned int start,
+ 		struct acpi_device *rdev;
+ 		acpi_handle rhandle;
  
--int acpi_power_wakeup_list_init(struct list_head *list, int *system_level_p)
-+int acpi_power_wakeup_list_init(struct list_head *list)
- {
- 	struct acpi_power_resource_entry *entry;
--	int system_level = 5;
-+	int system_level = ACPI_STATE_S5;
- 
- 	list_for_each_entry(entry, list, node) {
- 		struct acpi_power_resource *resource = entry->resource;
-@@ -630,8 +630,8 @@ int acpi_power_wakeup_list_init(struct list_head *list, int *system_level_p)
- 
- 		mutex_unlock(&resource->resource_lock);
- 	}
--	*system_level_p = system_level;
--	return 0;
-+
-+	return system_level;
- }
- 
- /* --------------------------------------------------------------------------
-diff --git a/drivers/acpi/scan.c b/drivers/acpi/scan.c
-index 2b285cf34931..ee242105be4e 100644
---- a/drivers/acpi/scan.c
-+++ b/drivers/acpi/scan.c
-@@ -1000,6 +1000,7 @@ static int acpi_bus_extract_wakeup_device_power_package(struct acpi_device *dev)
- 	union acpi_object *element = NULL;
- 	acpi_status status;
- 	int err = -ENODATA;
-+	int sleep_state;
- 
- 	INIT_LIST_HEAD(&wakeup->resources);
- 
-@@ -1048,23 +1049,12 @@ static int acpi_bus_extract_wakeup_device_power_package(struct acpi_device *dev)
- 	if (err)
- 		goto out;
- 
--	if (!list_empty(&wakeup->resources)) {
--		int sleep_state;
--
--		err = acpi_power_wakeup_list_init(&wakeup->resources,
--						  &sleep_state);
--		if (err) {
--			acpi_handle_warn(handle, "Retrieving current states "
--					 "of wakeup power resources failed\n");
--			acpi_power_resources_list_free(&wakeup->resources);
--			goto out;
--		}
--		if (sleep_state < wakeup->sleep_state) {
--			acpi_handle_warn(handle, "Overriding _PRW sleep state "
--					 "(S%d) by S%d from power resources\n",
--					 (int)wakeup->sleep_state, sleep_state);
--			wakeup->sleep_state = sleep_state;
--		}
-+	sleep_state = acpi_power_wakeup_list_init(&wakeup->resources);
-+	if (sleep_state < wakeup->sleep_state) {
-+		acpi_handle_warn(handle,
-+				 "Overriding _PRW sleep state (S%d) by inferred S%d\n",
-+				 (int)wakeup->sleep_state, sleep_state);
-+		wakeup->sleep_state = sleep_state;
- 	}
- 
-  out:
+-		if (element->type != ACPI_TYPE_LOCAL_REFERENCE) {
++		if (element->type != ACPI_TYPE_LOCAL_REFERENCE ||
++		    element->reference.actual_type != ACPI_TYPE_POWER) {
+ 			err = -ENODATA;
+ 			break;
+ 		}
 -- 
 2.51.3
 
