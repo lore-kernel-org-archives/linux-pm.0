@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797295896;
-	b=3RijDAbCVlGqlNd3DniVQkimbYusvs7fCFt1kqDpbK97LAJODkxCSBmB2CHCGt8P75Jm
-	 DLsYwuAnzIW/tC5x+jEP+B5lXo6g4BORWXlog4H19VgCyObBdialZyu1qR/nykhoHVjLX
-	 UkvWAXs2bgYEjzTpIvOeL3XEMs3X58Ni/VGngHK5CaDgh4FvHhmNK7gu+8nKNY4PFCLaJ
-	 dWjG2gPAYz5Ge5xuU5Jhi7we1IMnYXsDMpzIbYWM+DS3ywyKSixXQohQIVA8/7ZiNWpMM
-	 5TmYpZB95pdo2eWztap7yUxXu7y7WUQa/AQomoxgY4zCc5Uq0Ef54Cs/GcCsHpLORPA==
+	t=1797296360;
+	b=LPAJ+ciayC98aKyQCBLCiE3mWQdqI+hkBzg+4cIr3j29NeTRN3bpbJws0jUSr4y6Z3Pn
+	 VS7oosjIoLUFJVEFVPer0bdYwOVSf+AaDQIWOaME2sIcfTzm5scZKngzmJMVPMA0Yttfl
+	 QSRfTl+h9au4DLgU5onaKLzTUofQ/17Sp+yr9rLsoOW7rqcIlOjWX7skhMZEzu4qqTakW
+	 mHWJaV3DteMEBIWm+aN8wT28rUFSc4O3nJ5NVpCt+sb/z7UIKD0DChZMwolyWUbof57C3
+	 y5bpVnXAx/7CoVQGipXvg9NmpI122qMDSMA57U/GecwFaG9UUzhyZ7sLG23i0/DmMPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797295896;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Q82/pRq4NGHLxDTZAweU40boP4sw/UK/oZ3iuVuUMlI=;
-	b=ND6CtDp5ckZ1EIX18nWBDfeL0GS4/JYG6IcRvaQwan9uHbe+jEcbSjEQ6ps+f1Q/buyA
-	 sF3xMgi6M7I+LXYhgFWpyf2O8EW2mD71ZQX0oZ9Y8JRfTnP5KULUZOB0+UBqxzLKo0iPU
-	 x7f3uqLZXUY7lijCO1LHGI/2saQBtl/ASX2UAqLeRipA+DycYhEi+v6ZDMfIkCEnKg8RJ
-	 uL040sO3Zt/HdShgI/7czBq75L7dRwRF+r64pLNqG0N9RBj1wrplXBtuwLisZFZ9Yo06B
-	 GUxPuWpASO9WeXoDzYvD1DjnJgxMdDJHqr7CwD1NHlz+fC9KzRtnydNZLOYETV9tkUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797296360;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=ERw86aXqiOoyBR+xvV8+/qD5C2fWWmaq1H62M/87Us4=;
+	b=VGYRX9hTf0kW/lXDYLQT/MT2hMd6OWYgAZbqhMdgavLw/h5GNFiMPD9RSqTt+kDJy/uy
+	 A3VvAEtWmn0mzaOnCGeGrW0DM8KEZ5fEn9NNI5eFF86rrHiJZaJNRxSyeJwGARx1u6t/e
+	 CDx2H5Z59cGO1daJzjnGegEFYaePoAmeRrbNUufH8JrLl0GQK3zumTlN86VpdGcQVXjt4
+	 xyBdseFomce+tRCAcfWjedDc/HA+67ecES/A5M2ng9lTififn7MQrbhjEuKmNOdGEl3fd
+	 rNHE6vZXdv/1OzaZ+DOwiTFJYhztdJQo5saT6JtaJjs0xBbEiu0r83+1n2ipaxigm1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JF/iakXs";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=kAHvoJNg;
+	arc=none smtp.remote-ip=113.46.200.220
+Received: from canpmsgout05.his.huawei.com (canpmsgout05.his.huawei.com [113.46.200.220])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F852606A324
-	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 00:51:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 179F6606A31F;
+	Tue, 15 Dec 2026 00:59:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 179F6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JF/iakXs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64DE81F01809
-	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 00:51:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797295896;
-	bh=Q82/pRq4NGHLxDTZAweU40boP4sw/UK/oZ3iuVuUMlI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=JF/iakXsNqK5ON0UIl8lUXq7AoAkKE9g7CDs8DudGWZzKctTIUqKsgcrBx2ZU2lt+
-	 RFRRuOWP0MdfZ++QaGrv+jO/X6Te4ijBZ9xOFCeq79D4kJdbtR6so7NdNmdR2ZSU/l
-	 Sy6VpAMKbur3AdGete219XTkQHdUEjMbnTwurhgZ7THobUPT4IOrLujwBEM7j6+hcL
-	 /RDe6rSpaV9QyJU3hMs4C0ew9MrTre3m49G/tjDG+ESC36ggcPVD+HQzmevcThDmMq
-	 B/Wt0RjQNbm0slJT0nFjOBleTu2M8zW1wNj1BWBIJ/Duupriz8+D0G+w4rUMXEI3Hc
-	 DNSgQoNF9LZIg==
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-94c95320a9fso24457285a.3
-        for <linux-pm@vger.kernel.org>; Mon, 14 Dec 2026 16:51:36 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGCajUw1YvpXn0BaVpo1u7pSSA6hmG9ZUVQO0lXiQuCDkpMwd7dRpMNTeHhjKHhyjb8C6hu3/6Z1Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9VwnjykpNsO2/dfchJMOoguEKg+m62biC90d8waZjMuv814WdX
-	2zLsPjHG7lZMxTPDsjDJZeM6U4qxV962kZWnp7eh8K0Xyx7QK5fJyPcssB1DE4eVSRba2Reph+G
-	AVDrV9AGbi/rozZGqBuKUssJmRSUuDoE=
-X-Received: by 2002:a05:620a:f04:b0:94a:73ca:671f with SMTP id
- af79cd13be357-94cae950cb8mr106202485a.38.1797295895525; Mon, 14 Dec 2026
- 16:51:35 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=kAHvoJNg
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=ERw86aXqiOoyBR+xvV8+/qD5C2fWWmaq1H62M/87Us4=;
+	b=kAHvoJNgo2MEjQtlPSmHErW8OnoAoKdr4306MTXoBKme+EWztSp0FL3/U8uUWlKbwwC3ZUPSW
+	8MGM8w49GRZRxj/zFClN7mZmh2qH0wkSXbHJek6thYKcZyiE2HSZcdOyp9KimyFHj7uHiiQcpd5
+	mZmJnNDXCq4Y+x5NTp3AX/Q=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jpJYY0R1kz12LgK;
+	Tue, 15 Dec 2026 08:57:37 +0800 (CST)
+Received: from kwepemr200004.china.huawei.com (unknown [7.202.195.241])
+	by mail.maildlp.com (Postfix) with ESMTPS id 58D474057D;
+	Tue, 15 Dec 2026 08:59:15 +0800 (CST)
+Received: from [10.67.121.62] (10.67.121.62) by kwepemr200004.china.huawei.com
+ (7.202.195.241) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 15 Dec
+ 2026 08:59:14 +0800
+Message-ID: <80267d5a-7229-438a-922a-532fee78625c@huawei.com>
+Date: Tue, 15 Dec 2026 08:59:13 +0800
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,85 +62,70 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208212023.2149318-1-song@kernel.org> <CAPhsuW6FLmAtYBzUWWJ71UeqPR1wn4jHF88cUOvPisU++74GzA@mail.gmail.com>
- <CAPhsuW6G_AH7ShP5Q+M9p=-9vHAU0pTSkVOM4rv02sXVbDo8uQ@mail.gmail.com> <20261214152708.56270e66@gandalf.local.home>
-In-Reply-To: <20261214152708.56270e66@gandalf.local.home>
-From: Song Liu <song@kernel.org>
-Date: Mon, 14 Dec 2026 16:51:24 -0800
-X-Gmail-Original-Message-ID: <CAPhsuW67tGOAQQn1M4_rrOFW-g96Qo+Skigo_PMg5sLmaRDp4Q@mail.gmail.com>
-X-Gm-Features: Aa3M54rXRvxKqTK49oF27tMHIieTKEgGc6g5_1XsZSw7plf6g0nL-IpKR9xcWAQ
-Message-ID: <CAPhsuW67tGOAQQn1M4_rrOFW-g96Qo+Skigo_PMg5sLmaRDp4Q@mail.gmail.com>
-Subject: Re: [PATCH v4 00/31] Move notrace from inline to __always_inline
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	linux-arch@vger.kernel.org, live-patching@vger.kernel.org, 
-	mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
-	ojeda@kernel.org, david.laight.linux@gmail.com, kernel-team@meta.com, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, x86@kernel.org, 
-	Juergen Gross <jgross@suse.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, bpf@vger.kernel.org, 
-	"Paul E. McKenney" <paulmck@kernel.org>, Frederic Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org, 
-	Tejun Heo <tj@kernel.org>, Dennis Zhou <dennis@kernel.org>, Will Deacon <will@kernel.org>, 
-	Boqun Feng <boqun@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	linux-arm-kernel@lists.infradead.org, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
-	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, loongarch@lists.linux.dev, 
-	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	linux-mips@vger.kernel.org, Yoshinori Sato <ysato@users.sourceforge.jp>, 
-	Rich Felker <dalias@libc.org>, John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, linux-sh@vger.kernel.org, 
-	Arnd Bergmann <arnd@arndb.de>, Guo Ren <guoren@kernel.org>, linux-csky@vger.kernel.org, 
-	Michal Simek <monstr@monstr.eu>, 
-	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, 
-	linux-parisc@vger.kernel.org, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org, 
-	Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, 
-	David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, Marc Zyngier <maz@kernel.org>, 
-	Anup Patel <anup@brainfault.org>, linux-pm@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ACPI: CPPC: Tolerate a zero Guaranteed Performance value
+To: Christian Loehle <christian.loehle@arm.com>, <rafael@kernel.org>,
+	<lenb@kernel.org>
+CC: <linux-acpi@vger.kernel.org>, <linux-pm@vger.kernel.org>,
+	<linuxarm@huawei.com>, <zhanjie9@hisilicon.com>, <prime.zeng@hisilicon.com>,
+	<wanghuiqiang@huawei.com>, <xuwei5@huawei.com>, <zhenglifeng1@huawei.com>,
+	<yubowen8@huawei.com>, <wangzhi12@huawei.com>, <mojunjun4@huawei.com>
+References: <20261214130401.2124360-1-zhangpengjie2@huawei.com>
+ <c334dede-f70f-476b-b7ec-6fdf6398a2ac@arm.com>
+From: Pengjie Zhang <zhangpengjie2@huawei.com>
+In-Reply-To: <c334dede-f70f-476b-b7ec-6fdf6398a2ac@arm.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
+ kwepemr200004.china.huawei.com (7.202.195.241)
 
-Hi Steven,
+|Hi Christian,|
 
-On Mon, Dec 14, 2026 at 12:27=E2=80=AFPM Steven Rostedt <rostedt@goodmis.or=
-g> wrote:
->
-> On Mon, 14 Dec 2026 10:48:15 -0800
-> Song Liu <song@kernel.org> wrote:
->
-> > On Wed, Dec 9, 2026 at 11:24=E2=80=AFAM Song Liu <song@kernel.org> wrot=
-e:
-> > >
-> > > Hi Masami,
-> > >
-> > > Could you please review this version?
-> > >
-> > > Hi Steven,
-> > >
-> > > How should we proceed from here? We are already at 7.4-rc6. Shall
-> > > we add this to linux-next soon?
-> >
-> > Hi Steven and Masami,
-> >
-> > Could you please share your thoughts on the plan for this work? If we
-> > decide to delay the set, maybe we should land some of these
-> > s/inline/__always_inline/ changes soon?
->
-> I would rather have each of the subsystem maintainers pull in their own
-> changes. I could take the ftrace ones now too.
->
-> If they do not and they have no objection, I could get this ready for aft=
-er
-> the merge window and make a release shortly after -rc1 or -rc2 comes out.
-> Then we can give the maintainers the rest of the release cycle to complai=
-n
-> about it.
+On 12/14/2026 10:17 PM, Christian Loehle wrote:
+> On 12/14/26 13:04, Pengjie Zhang wrote:
+>> Commit 32299b29a887 ("ACPI: CPPC: Validate _CPC entry and control
+>> semantics") added a range check for Guaranteed Performance when the
+>> corresponding register is present.
+>>
+>> However, on some systems, _CPC provides a non-NULL descriptor for
+>> the Guaranteed Performance register, but the register reads as zero.
+>> This causes cppc_get_perf_caps() to return -EFAULT and prevents the
+>> cppc_cpufreq driver from initializing.
+> It would be nice to know which platforms these are then for future
+> reference.
 
-Some patches (17, 19, etc.) in this set apply s/inline/__always_inline/ for=
- the
-tracing subsystem. Shall we apply them to 7.5?
+|We've seen this across Huawei's Kunpeng server family. On these 
+systems, firmware provides a non-NULL SystemMemory descriptor for 
+Guaranteed Performance in _CPC but leaves the register uninitialized, so 
+it reads as zero. Thanks, Pengjie|
 
-Thanks,
-Song
+>> Since cppc_get_perf_caps() already reports zero for Guaranteed
+>> Performance when the register is absent, treat a zero readback the
+>> same way and only validate nonzero values.
+>>
+>> Fixes: 32299b29a887 ("ACPI: CPPC: Validate _CPC entry and control semantics")
+>> Signed-off-by: Pengjie Zhang <zhangpengjie2@huawei.com>
+>> ---
+>>   drivers/acpi/cppc_acpi.c | 3 +--
+>>   1 file changed, 1 insertion(+), 2 deletions(-)
+>>
+>> diff --git a/drivers/acpi/cppc_acpi.c b/drivers/acpi/cppc_acpi.c
+>> index f6b457c21b25..d2395023bbf9 100644
+>> --- a/drivers/acpi/cppc_acpi.c
+>> +++ b/drivers/acpi/cppc_acpi.c
+>> @@ -2963,8 +2963,7 @@ int cppc_get_perf_caps(int cpunum, struct cppc_perf_caps *perf_caps)
+>>   	    high > U32_MAX || low > U32_MAX || guaranteed > U32_MAX ||
+>>   	    nom > U32_MAX || ref > U32_MAX || min_nonlinear > U32_MAX ||
+>>   	    high < min_nonlinear || min_nonlinear < low ||
+>> -	    (CPC_SUPPORTED(guaranteed_reg) &&
+>> -	     (guaranteed < low || guaranteed > high))) {
+>> +	    (guaranteed && (guaranteed < low || guaranteed > high))) {
+>>   		ret = -EFAULT;
+>>   		goto out_err;
+>>   	}
+>
+> FWIW I guess this is fine.
+> Alternative would be to add a quirk never reading these registers on such
+> platforms anyway, but I think I prefer tolerating a 0 value.
+>
+>
