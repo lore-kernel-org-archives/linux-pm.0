@@ -1,100 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797341466;
-	b=iAIT696vAUHSBpdiUsjoQqMCDsynnaH3ePakCWjMbBdvhtYS67nYOV4wyxzOnKi6g/o/
-	 4ogkbkiK1VsXRdkPMeBoy34JR8h8vyL3ZdJzO6opHKulYFbFl0yNs/G7Q/rBCZ9U959FX
-	 KRY4IK3VFi6hXLLlsiqC90K2e2ATwftlMqk9wwBC+L+9VMYUOHhKurcSoAfF3Of5gs2D9
-	 I4QQRLGpNB5HhBsPfwU2djEfQHp7dQ/mrkoQ98IJ3LJB1TxDDNq3KlT64qNi3PzUYLV73
-	 ze9/rcXkz+T+6kdK3mFmHfx7p0yXQ4taz6rscCQbAuFxW0fAyzEBU6yqX0ThEUqqZPw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341466;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=07GiIK4rmR5VD0ZpzxmEx05XKGMYrmFAasRdkyUBWjQ=;
-	b=GwkY1tCfHDBh9RpsXGavdKoz58S35FYhD6joIsUjgM77JI7X+8Vtvr23oxt8G3NdunTf
-	 8ZAIPebd8u4CEGHCC47qvcSjfPCQSK/OBosZQxYCKIAVVaos6FbpuKl6BEBZ3D2TGqeMj
-	 z7Rngj/zmbS1i2jlxfRYpVbWDbuQ2YY6WfEBsRLuc5Wb+is/5I9b9z5YW13H47oN9b9yj
-	 mcYiDDe9imrqndr/MXOkJuwRlpBCSY0B/QEgPCvwb3fB9UWQHDPIOAeiFdNa5gFre6uX+
-	 wjC74Ff80M5sPOCPfvJbhpsWxSrAr0hBAj8ebv1zUVmUAezPa+wZMwUWAMglvhB/KVA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=CIkMbOGK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797341528;
+	b=l1E7LXW5ZRnhERXN+QKXfb6dmr8MO7tgPme+zgxkGG9BommUwBuBZwO3SrZXMI9EKQtG
+	 Ul5w/Ya/QwWn8WbPBsxg6MkNSoAMP3JxWFL6WKqrEW2WwTwjZ0A0gv69gWYzYjPLGlMIQ
+	 BEO8Ov4+8FA+m9YbC9u7OvAkqoMtK5AmpD/XXz07xyJGdOOPMXbJqXP7gqm6/WMY4wZtH
+	 8lGhqnRkz2Q3G1JUl8OEReI3L2q10bJrxCN6p+llMa9/ezhAv8Y5VfeHfuMlwAs34tZK1
+	 gCPyzEQp0Am7zZKiiRNAz0sFFjNl/oXdhychggag4kHtrCpiVABvXGsME2tBfLWCUTw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341528;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=uIJTdfyPRrjPZBvC2u/vYS5cC+g4VxZRQZXdnwyBsvI=;
+	b=TddXMoWZbOkd1LbR5xHQtdax2pBdrzf7leLJmkQ274xwJtDEMJGJ67Z6dOaALELcVh6c
+	 /m9dhHk75c51ssj/++Hywii1fVjlOIlqH1Ucgu2QEHNisAn9prS9yGT6Nfi+x77oXQKug
+	 rpPQ6zESzY03XExMA4y4Jkr8gJgv6pwxkThkXIVu7DwXWSy2hrK5BfOtBOmJSLKO8nWY5
+	 f3XDsAqYMwclXFf8zwAdSKC0cdY+c0xl8wr6qqsGwC9Usb982P0BOmolMGJOrxajPyRk+
+	 9lY5THny+Un8YnUBvtBjM/GRSGtcAt0uTTwh0ktHzfvXhA7yRDSiHb9vceCas9tv2RQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PNvyg6az;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C329606A321
-	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 13:31:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C329606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B80606A31D
+	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 13:32:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=CIkMbOGK
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so847019a12.3
-        for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 05:31:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797341465; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AXS5YOAc1EmbZJVjspRXAtAJwioV90voN2N1gZ1RUmwFTotzzU2rKLp2wcU8NK2n/p
-         ACwoUx3tKZmXv642jB8e5BLDTBkmAjDf5OISuC11c85ShmcILuapMe/kDVlPBQSUdph6
-         jUwRMXVl/6IvHZsiY9gmFeMSmysO/iiKHD9q0Zv9Fb4RXPR/qRlJfd8nbipGFf0YyAwg
-         W0rbQ0RY7Oj0Gej9kvknitSim/UC1tz1HqACw9v6Eot+5VLdunyE/6mFVK2PNeJ7WAs7
-         u/vfsKjM++B44wcMYKLl8GLJVMEkMsa9bTVbSURkk9O068wHt5WX+HGwANES+ZpjTIX0
-         vxiw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=07GiIK4rmR5VD0ZpzxmEx05XKGMYrmFAasRdkyUBWjQ=;
-        fh=51ElkmRTlzp2+0gWS8WcCqxcnMVSmIm2LTx5aZDXh2M=;
-        b=Z4LbPsuUSWebxbab2YeyDAqxjWDzUN4nQtcxKIqlncPiC8R1fHBmt7rISJQI4aCfKh
-         WOKmrNpl6uM6fUS1UqhALx0wbuwBwj/e71s6cwxQBONVuZke+ow8Fcy3CmWgm2VrNGyx
-         SBxepHKBtjw7FQSOPBgYXHJVq9CcW5EE5ZtRJEgUbuVvxg32TdbKUT9bpZwU+zfrZGn0
-         9Ki5VZBYN6z24LdSLyXkrRJ5ZBwqCiARCuAOz7n+Ect9d7wSxI84LV8Fyerf55MFjlqY
-         NsVb4HeF2EJA3rgt8USeQ9KBfpu7lP6k9BPnpU7/ihFLQGG0l40wLAJGjx7T39GqBgRh
-         NKVA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797341465; x=1797946265; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=07GiIK4rmR5VD0ZpzxmEx05XKGMYrmFAasRdkyUBWjQ=;
-        b=CIkMbOGKbZhOA77pkg54Sd9EkX7wnEoBpYS0YsAljQQ9bAEn8lf6HhX63FYkzMszop
-         zxTLbp8XFyB9/mQpKbCpjKqOifVNmZmybqx1RjBvzN7iRshOcmkcAglPeFdE9acW7nGj
-         FSx/U31czDvFHy1WLmm3EQNNLJlsniHpfpm7uJY8Rs+IJdfD/RkhqCRU7ryk+zOtJizK
-         v5MvK4Dpp4f5BUOJGkYV8Ivu/VLwTiL2IF8YNEs+9hQpnBml3hAHWpfB9yW4SKFkOWMT
-         zrwELg0GQcq+o6InIh5uZbeIjXKr8ZIsqPZd6q2TjKWk2LnmX2XGT1XXQcHHUrILrK+8
-         qpng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797341465; x=1797946265;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=07GiIK4rmR5VD0ZpzxmEx05XKGMYrmFAasRdkyUBWjQ=;
-        b=h5M8NzGqM40ynLdF+HUYuUmPfC/1UpJPQxy+Ub2UU6PKaDCbr02aMPM/d0yqHxAkJP
-         2isgYGobIGIH0PgoVNrUKscoGXCVRes/h13wfpex1067GiWBfUe16U/E8VpUky5XmFSF
-         HuAGTpBhGjbIww3MSDMu46SGhV7YGP78VnZUtgWOdQaMY6ev7PbzL7RJS16jDVhbqgVF
-         CLZWdtV+swL3eIKvzcBiX23I61DDx1SEADqVHSuvbTZa06CPY79yGKjECY9xkmzoAINZ
-         3K/2x0U8IGt3CRGtpvspzbnVx87gYOUhzitYQhWYNQvyfbLbCEM/5AiyZWtfGPjuFABM
-         84eQ==
-X-Forwarded-Encrypted: i=1; AL+hErGbrHZxaJt8vEHnlEfz/IjvC+HtrPed3IfLvVDRu+fn8mjbC5Pt0onczbg0BTQLfdFcX4gHhXC/dw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2lBGSkzKVVKtwX90ZontIJyt046H2Q5kjeZs8YB03jbGL5uFf
-	+2BrFvviy2BgSpZfZ2SH9VLiXW1fBFrkSPrTNuKbuzBxI1UlTxRoBzybWhNKLFoYaARypf29v2d
-	/lO1tuJLNuMZtu/1GRBbI6XdX1F+jXJfL2rIz1ugtmQ==
-X-Gm-Gg: AZFdTZcohnBbAf+LBFgCm+9d5As7DJWWe1Qsuz3m3hrCsv6MqSftWyut+Tp1HOPqZHt
-	5bosBKrMlA6dWW10K0TAa7WwM3Z0rucNMY3BRO59AzO4IpKUJK/Tt7Mryqd0q/MaaRiIMD/gMGL
-	HOYl1Hu5FkMPVfyGBG8hpF3W4Iv8CtKHMngC08e78Ha2dIIJNgB/A3ysVGevw/6hWYLUo7EefVm
-	gCTaoO7M7nZDqedCjE3uk3d8yBcjJSxK98/cBjP9MG6GWzrgFJ0orCLrzeiK5wBLdyR21SFNIpn
-	K7/tSzeZazXDChcjQyDMX5uH9S7FEncELV1+vZcCSggdzomRXOmjiCPKwuBxHbXh/wZZRDrV/Ya
-	KXEA+8CyI/eBL/wk3N+AQPZFW8DDZIjDecIIK6uUFuzhTwv4Wnkk+L/ef/SqR33ha4ceZpgtW3c
-	Lu1X3+s8Tr3Y9R0X0=
-X-Received: by 2002:a05:6402:42ca:b0:6bc:ab23:6fb0 with SMTP id
- 4fb4d7f45d1cf-6c7f9ec1d1dmr1464505a12.11.1797341464285; Tue, 15 Dec 2026
- 05:31:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PNvyg6az
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B4E41F01564
+	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 13:32:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797341528;
+	bh=uIJTdfyPRrjPZBvC2u/vYS5cC+g4VxZRQZXdnwyBsvI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=PNvyg6az9HVqXPXijMflJRn8GZLYVcLFKb7UAh1ITmtZcLZtRLVUswjhx5gw0L+pE
+	 ISQwB4e6lxwQffQZRPReHdC9U0qZyjFy6myUpzUG7sm0zsfQ7oQWksjBjsH6KD2jE4
+	 uMJjT52R0vJ3YgibLVKjbQkYxENK9JEiLQwBZdBQxutDxLmiUfqrPpLUoLUt7hRSqn
+	 6p3ndW8jZaD7OusNWfjG1k6HpWEpeg+eg93y0adFfpcpjuQqAO3L083hbkNJD4ogAS
+	 iZgUrh9PfA3DQt1mKT7KoZY0vKEAqbn30YWaveyl3WvUYEekzrss7WszaVhw5442TF
+	 qyHs2UUcdQ0JA==
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c3a2d1c96dso557741e87.2
+        for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 05:32:08 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE4yfTTzJ3EE7f+vbZ3krpfxAKM3IYYRP380U1VSKVs5ONe28uTYrdH1hf31CbGiv1pNCkhqiK0QQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFtbK+xnMVgANwA7k/dQa1YIB8UtM5bdMK5PSP3r1uHYnOgw7+4
+	BG1AV2tXVbzYrm9kBxvezTLqjqjeX9Hm42Wp/e8f+nOEolLjF73cUzVq0G95HNqntmUWFQ/PIDM
+	tWezxX9QUepjPqyBbqG5B41qp26DHWAI=
+X-Received: by 2002:a05:6512:86d7:10b0:5bb:7923:207e with SMTP id
+ 2adb3069b0e04-5c53630b278mr1061031e87.52.1797341526891; Tue, 15 Dec 2026
+ 05:32:06 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -104,63 +59,31 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-17-vincent.guittot@linaro.org> <20261215124419.GA2160990@noisy.programming.kicks-ass.net>
-In-Reply-To: <20261215124419.GA2160990@noisy.programming.kicks-ass.net>
-From: Vincent Guittot <vincent.guittot@linaro.org>
-Date: Tue, 15 Dec 2026 14:30:49 +0100
-X-Gm-Features: Aa3M54qhuChX2yTUu49v6XWjctvpi5vpmgj5aMQ-aSsxqsC0Zv-cf78rCev-lO4
-Message-ID: <CAKfTPtB9xinMP+0EZEcKVDbt9m7u6Ge+q79Fvpi1pzcjs5OK7w@mail.gmail.com>
-Subject: Re: [PATCH 16/20 v4] sched/eevdf: Try to push misfit task on a better CPU
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: mingo@redhat.com, juri.lelli@redhat.com, dietmar.eggemann@arm.com, 
-	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, 
-	kprateek.nayak@amd.com, linux-kernel@vger.kernel.org, lukasz.luba@arm.com, 
-	rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org, 
-	void@manifault.com, arighi@nvidia.com, changwoo@igalia.com, 
-	sched-ext@lists.linux.dev, qyousef@layalina.io, christian.loehle@arm.com, 
-	pierre.gondois@arm.com, sshegde@linux.ibm.com, kayracizmeci@gmail.com, 
-	tim.c.chen@linux.intel.com, elif.topuz@arm.com, qiliang.yuan@linux.dev
+References: <f245867124efc29f329be54519b9990d6e8a9d62.camel@linux.intel.com> <20261207231230.548380-1-weidongw@illinois.edu>
+In-Reply-To: <20261207231230.548380-1-weidongw@illinois.edu>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Tue, 15 Dec 2026 14:31:54 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0h3t0VzbC9m3AuYPucK4OP0tKiwknjmUk5XZhw9=e5WJQ@mail.gmail.com>
+X-Gm-Features: Aa3M54r6NAYDw7MYxmW1upfr12dFNHpr8Y2I3ZX9ait7bm1Q-18yJ6UQIYPAQDc
+Message-ID: <CAJZ5v0h3t0VzbC9m3AuYPucK4OP0tKiwknjmUk5XZhw9=e5WJQ@mail.gmail.com>
+Subject: Re: [PATCH] thermal: int340x: processor_thermal: Fix trip restore on resume
+To: Weidong Wang <weidongw@illinois.edu>
+Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, linux-pm@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, 15 Dec 2026 at 13:44, Peter Zijlstra <peterz@infradead.org> wrote:
+On Tue, Dec 8, 2026 at 12:12=E2=80=AFAM Weidong Wang <weidongw@illinois.edu=
+> wrote:
 >
-> On Fri, Dec 11, 2026 at 03:11:14PM +0100, Vincent Guittot wrote:
-> > When a task is put back in the runnable list, we check if we should try to
-> > push it on a better CPU, i.e. when fair is preempted by a higher class or
-> > the task is preempted by another fair task.
+> On Mon, 2026-12-07 at 14:38 -0800, Srinivas Pandruvada wrote:
+> > Acked-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
 > >
-> > Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
-> > ---
-> >  kernel/sched/fair.c | 17 +++++++++++++++++
-> >  1 file changed, 17 insertions(+)
-> >
-> > diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> > index 9599645b8cb5..1272226c7c3e 100644
-> > --- a/kernel/sched/fair.c
-> > +++ b/kernel/sched/fair.c
-> > @@ -10180,11 +10180,28 @@ static inline bool check_pushable_short_task(struct rq *rq, struct task_struct *
-> >       return false;
-> >  }
-> >
-> > +static inline bool check_pushable_misfit_task(struct rq *rq, struct task_struct *p)
-> > +{
-> > +     int cpu = cpu_of(rq);
-> > +
-> > +     if (!sched_asym_cpucap_active())
-> > +             return false;
-> > +
-> > +     if (arch_scale_cpu_capacity(cpu) != p->max_allowed_capacity &&
-> > +         !task_fits_cpu(p, cpu))
-> > +             return true;
-> > +
-> > +     return false;
-> > +}
+> > Need :
+> >  Cc: stable@vger.kernel.org
 >
-> Ah, this is misfit stuff. But doesn't this wholly duplicate the the
-> existing misfit thing?
+> Thanks, Srinivas. Rafael, could you add the Cc: stable tag when
+> applying, or would you prefer a v2 with it?
 
-It's faster than the current misfit because it doesn't need to wait
-for a periodic load balance and it prevents cpu from being set to
-overutilized. We might even consider that the one in periodic load
-balance would be not needed anymore but we are not yet there
+Added Cc: stable and applied as 7.5 material, thanks!
