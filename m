@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347145;
-	b=fIa1J0U9NVTgoB/3nR6OPR49oazSO4QKPcZpt8K24D2njucN6cbPzETy799QEiupXgdn
-	 CWswU2ehyKRlp8+c6dQ9LehII6gvz8Y5iCPGSha38dobnsbz/8PfOw9RYp2XIKR7vs1wV
-	 U7BE+Yon6D9qMVt9WZX0LoaY+xtbJJt8IeOpDs5sBpCPF1scAh+WEwG44g563wmYBi8gr
-	 b0o4oSgaBUha+V/YJdUof14quUYDwzblwomxYzmw4iWqyvqnczWRpGjzXAzfHQyuXTD6g
-	 gkjvjGCncGx2gPTPewso+LhcrCNg1R3xPPhIpYZSBkgSTTSrPajBEtQ18WXpTOT8Yig==
+	t=1797347142;
+	b=GvQgh6NC1urmXfpQTVd0QL3JrULoFA+za3hUjXx0rvsGsl+YrxOqkYWH1/F1oFOxSyKt
+	 hZbBH+rAZ0H31wuCoGfu2PL6XOrXsF2viP2dYxtPBLuP656vyfdON8g9+UW7boeNpgTlm
+	 AmrY9Mkq32bsPVO98yWZ9mFL7Ujc3FQ1Xe971R4VqxxqUfaS8pXt1N7xaNuqSYIrusAK3
+	 OvNCFCIZOh2+FP7TneLJeEZUcukPMVmnt7lf/tcN6y1U/wuQyf0XOZ6SuDYG74LVYy6DH
+	 SIMLaXNXuAJOMYASTIaFTExxB/oqcJE6NiO8yoIm6ddClMGyUEy/ckql/bS4WcdYifg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347145;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347142;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=9mr8V3qV1IBGmNGTD3am0hkus1zDFrXCmY5RSfJWoag=;
-	b=oygnHN+7fcF6JSLCIL9ubtxQDz0hgoPqgLsQF/APpL69OO05R60+FvU8s5e+bW4IMRj8
-	 M4UtAGdI0KcHL7Gwv/mvT7YBha/Msl2crRxX7S//0dRviT1Js2ICKZMDjoeloibvi1RpR
-	 PvYH+IIWQBUvmva6oYGInhI2tnV96348dbIz/+6RVB01zI8WKslk2nMdWz/YWmmSa3U4V
-	 xg7r1DrZ0weOvjYo+5iOvblkAbKbUJnDCIpiOJbHMbsW9QtWPvGydH92QpMA+RGWlPuds
-	 5owWsE7ocYqu1XyJ8zmkVwEkGVIC5OaeLsDBM9vgo1OGENWVaWe51mLICNMZuMaLmLA==
+	bh=+ih+7Bsnyu4slMEbB/wy3mW5jRFQbEAeRRU3LrfrjBE=;
+	b=XnNuyDn/hG89XxwT74ht/KekCasGb7haVBQL0lUbECKwR+Neu8jix88gQwEIFWCk6FSh
+	 2KEhnZyM5eZMfryDtIUCfOmMOSlu+6OTPsHgnFyVN9j25Nxf0sN3OBAkNcKvI1R3+MrDs
+	 jiE56wD72Fe51VSwMEdYqopRbARf8wYZVCz2yeEGgiYeMTDK8Dnqv4a3jjD6zK7lyrIZN
+	 MFBc2XBwgzh6jVyT1TzCMaJgiS7fMs6tgyo54Yvh00pP1mi+j3jtEo1Vf4SD0zK6Cf2fJ
+	 4XivPmhev1+qB+iMzYIqO3v6B/W88MRv0NxgfysrV8TqS+GOF16v5D7jJYBXmORQDbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=sDCMn2s4;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HohlRzXJ;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D29A4606A690;
-	Tue, 15 Dec 2026 15:05:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D29A4606A690
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2EFEB606A339;
+	Tue, 15 Dec 2026 15:05:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EFEB606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=sDCMn2s4
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HohlRzXJ
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 900801477;
-	Tue, 15 Dec 2026 07:05:40 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E18691476;
+	Tue, 15 Dec 2026 07:05:37 -0800 (PST)
 Received: from e123648.arm.com (unknown [10.57.22.48])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id F1D7B3F632;
-	Tue, 15 Dec 2026 07:05:40 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 284693F632;
+	Tue, 15 Dec 2026 07:05:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797347143; bh=fo4v/qhnvbPKC5tSuR/CfXbLMs3KWQz1ScW0rsT5Zis=;
+	t=1797347140; bh=xHmt3my7RCkqUpX4bQQZr8fT+6oqKLKrQTLyEaOzBX8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=sDCMn2s4TbaNuTlDyby89VoWjo56k15Yg/jiT06/m/+xrMd96s4yZJjAbdLmPuLmD
-	 R3IsBx2iDuT31E3BrfvSEB4eDl+8MkrxXX7Mhyg7A5m1jgMwDYsc45iN3Lu6wzw3lD
-	 pTSFLiOfFp1VYCym9D0PGwmnBeU+qsQGrkka3o4c=
+	b=HohlRzXJ7KIzzHSK2tTfiLBdh1DvBkidDjnh9n7KpQrBvnzc+96Fc0oiLoTCfOu9D
+	 E+ITsqJI62OFqfXS7UTPxoHmRDu9BwNj4fg+HJdLRuMcECjM+zyLtuLr3OevhiJb+1
+	 5IHL6gCS7HQQqsk+yJSRUy28m/SStqxX3XO+6lkM=
 From: Lukasz Luba <lukasz.luba@arm.com>
 To: rafael@kernel.org,
 	mingo@redhat.com,
@@ -55,10 +55,11 @@ Cc: dietmar.eggemann@arm.com,
 	vschneid@redhat.com,
 	kprateek.nayak@amd.com,
 	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] Documentation: EM: Explain how EAS estimates energy
-Date: Tue, 15 Dec 2026 15:05:29 +0000
-Message-Id: <20261215150529.304774-3-lukasz.luba@arm.com>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] sched/fair: Use one EM table per performance domain in EAS
+Date: Tue, 15 Dec 2026 15:05:28 +0000
+Message-Id: <20261215150529.304774-2-lukasz.luba@arm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261215150529.304774-1-lukasz.luba@arm.com>
 References: <20261215150529.304774-1-lukasz.luba@arm.com>
@@ -73,162 +74,182 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Placing a task on one CPU can change the performance state of all
-CPUs in its performance domain. This is why Energy Aware Scheduling
-(EAS) uses the maximum CPU utilization to select a state and the
-aggregate utilization to estimate the energy of the domain.
+Energy Aware Scheduling (EAS) estimates the energy cost of placing a
+waking task on a CPU by comparing the energy of the performance domain
+(PD) with and without the task.
 
-Move the derivation from em_cpu_energy() to the Energy Model (EM)
-documentation. Explain how the EM computes the cost of a performance
-state, including the scaling used for integer division, and how an
-artificial EM can supply the cost directly.
+Each call to em_cpu_energy() looks up the Energy Model (EM) table
+independently. RCU keeps the table alive, but a concurrent EM update
+can replace it between the baseline and candidate estimates.
 
-Refer to the derivation from struct em_perf_state and clarify that
-EAS uses one table per domain when comparing placements, even though
-the EM can replace the table at runtime.
+If the update lowers the cost of a performance state, the estimated
+energy with the task can fall below the baseline without the task.
+find_energy_efficient_cpu() interprets this as a change in CPU
+utilization and stops evaluating candidates.
 
-No functional change.
+Use em_perf_state_from_pd_all() in find_energy_efficient_cpu() to
+look up the EM table once per PD. Pass the same table through
+compute_energy() to em_cpu_energy() for the baseline and all candidate
+placements in that PD. The existing RCU read-side critical section in
+the wakeup path keeps the table valid throughout the comparison.
 
+Fixes: 977230d5d503 ("PM: EM: Introduce em_dev_update_perf_domain() for EM updates")
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Lukasz Luba <lukasz.luba@arm.com>
 ---
- Documentation/power/energy-model.rst | 53 ++++++++++++++++++++++++++--
- include/linux/energy_model.h         | 45 ++---------------------
- 2 files changed, 52 insertions(+), 46 deletions(-)
+ include/linux/energy_model.h | 43 +++++++++++++++++++++++++++++++-----
+ kernel/sched/fair.c          | 20 +++++++++++------
+ 2 files changed, 50 insertions(+), 13 deletions(-)
 
-diff --git a/Documentation/power/energy-model.rst b/Documentation/power/energy-model.rst
-index 0d4644d72767..11d74878179c 100644
---- a/Documentation/power/energy-model.rst
-+++ b/Documentation/power/energy-model.rst
-@@ -97,6 +97,52 @@ is an exponential curve) can be changed according e.g. to the workload
- or system property.
- 
- 
-+1.1 How EAS estimates energy
-+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+
-+Energy Aware Scheduling (EAS) estimates the extra energy needed to run a
-+task on a CPU by comparing the energy of its performance domain (PD) with
-+and without the task. A placement can raise the frequency of every CPU in
-+the PD, changing the cost of work already running on the other CPUs.
-+
-+For each estimate, EAS uses the highest CPU utilization in the PD to select
-+a performance state, subject to the applicable performance limits. The EM
-+scales CPU capacity linearly with frequency. Let :math:`C_{\max}` be the
-+capacity returned by arch_scale_cpu_capacity() and :math:`f_{\max}` the
-+highest frequency in the EM table. At frequency :math:`f`, the capacity is
-+
-+.. math::
-+
-+   C(f) = C_{\max} \frac{f}{f_{\max}}.
-+
-+For a CPU with utilization :math:`u_i`, the estimated fraction of time
-+spent running is :math:`u_i / C(f)`. If :math:`P(f)` is the active power of
-+one CPU at that frequency, its average power, ignoring idle power, is
-+
-+.. math::
-+
-+   \overline{P}_i = P(f) \frac{u_i}{C(f)}
-+                  = \frac{P(f) f_{\max}}{f C_{\max}} u_i.
-+
-+All CPUs in the PD share the same performance state, so the cost per unit
-+of utilization is common to all of them. Summing their contributions gives
-+
-+.. math::
-+
-+   \overline{P}_{\mathrm{PD}} = \frac{P(f)}{C(f)}
-+                                \sum_{i \in \mathrm{PD}} u_i.
-+
-+The EM stores :math:`C(f)` in ``ps->performance``. By default, it computes
-+``ps->cost`` as ``(10 * ps->power) / ps->performance``. Multiplying by 10
-+before integer division reduces the loss of precision. An artificial EM
-+can supply the cost directly through ``get_cost()``.
-+
-+For a domain with aggregate utilization ``sum_util``, EAS computes
-+``ps->cost * sum_util``. For costs derived from power, the result is a
-+scaled estimate of average power. Over a common time interval, comparing
-+average power gives the same ordering as comparing energy.
-+
-+
- 2. Core APIs
- ------------
- 
-@@ -190,9 +236,10 @@ pointer as an argument. It depends on the subsystem which interface it is
- going to use, but in case of CPU devices both functions return the same
- performance domain.
- 
--Subsystems interested in the energy model of a CPU can retrieve it using the
--em_cpu_get() API. The energy model tables are allocated once upon creation of
--the performance domains, and kept in memory untouched.
-+The EM can replace a domain's table of performance states at runtime (see
-+Section 2.4). During a placement decision, EAS uses the same table for
-+all estimates in a given domain (see Section 1.1). The selected state can
-+differ between estimates.
- 
- The energy consumed by a performance domain can be estimated using the
- em_cpu_energy() API. The estimation is performed assuming that the schedutil
 diff --git a/include/linux/energy_model.h b/include/linux/energy_model.h
-index e7117b617dac..ff853498aeab 100644
+index c909a8ba22e8..e7117b617dac 100644
 --- a/include/linux/energy_model.h
 +++ b/include/linux/energy_model.h
-@@ -17,8 +17,8 @@
-  * @frequency:	The frequency in KHz, for consistency with CPUFreq
-  * @power:	The power consumed at this level (by 1 CPU or by a registered
-  *		device). It can be a total power: static and dynamic.
-- * @cost:	The cost coefficient associated with this level, used during
-- *		energy calculation. Equal to: 10 * power * max_frequency / frequency
-+ * @cost:	Cost per unit of CPU utilization at this performance state.
-+ *		See Documentation/power/energy-model.rst for the derivation.
-  * @flags:	see "em_perf_state flags" description below.
-  */
- struct em_perf_state {
-@@ -296,47 +296,6 @@ static inline unsigned long em_cpu_energy(struct em_perf_domain *pd,
- 	i = em_pd_get_efficient_state(table, pd, max_util);
- 	ps = &table[i];
- 
--	/*
--	 * The performance (capacity) of a CPU in the domain at the performance
--	 * state (ps) can be computed as:
--	 *
--	 *                     ps->freq * scale_cpu
--	 *   ps->performance = --------------------                  (1)
--	 *                         cpu_max_freq
--	 *
--	 * So, ignoring the costs of idle states (which are not available in
--	 * the EM), the energy consumed by this CPU at that performance state
--	 * is estimated as:
--	 *
--	 *             ps->power * cpu_util
--	 *   cpu_nrg = --------------------                          (2)
--	 *               ps->performance
--	 *
--	 * since 'cpu_util / ps->performance' represents its percentage of busy
--	 * time.
--	 *
--	 *   NOTE: Although the result of this computation actually is in
--	 *         units of power, it can be manipulated as an energy value
--	 *         over a scheduling period, since it is assumed to be
--	 *         constant during that interval.
--	 *
--	 * By injecting (1) in (2), 'cpu_nrg' can be re-expressed as a product
--	 * of two terms:
--	 *
--	 *             ps->power * cpu_max_freq
--	 *   cpu_nrg = ------------------------ * cpu_util           (3)
--	 *               ps->freq * scale_cpu
--	 *
--	 * The first term is static, and is stored in the em_perf_state struct
--	 * as 'ps->cost'.
--	 *
--	 * Since all CPUs of the domain have the same micro-architecture, they
--	 * share the same 'ps->cost', and the same CPU capacity. Hence, the
--	 * total energy of the domain (which is the simple sum of the energy of
--	 * all of its CPUs) can be factorized as:
--	 *
--	 *   pd_nrg = ps->cost * \Sum cpu_util                       (4)
--	 */
- 	return ps->cost * sum_util;
+@@ -224,10 +224,38 @@ em_pd_get_efficient_state(struct em_perf_state *table,
+ 	return max_ps;
  }
  
++/**
++ * em_perf_state_from_pd_all() - Get the performance states of a PD
++ * @pd: Performance domain for which the states are requested
++ *
++ * Similar to em_perf_state_from_pd(), but accepts any RCU read-side
++ * critical section. An explicit rcu_read_lock() is not required when
++ * preemption or interrupts are already disabled, as in the scheduler
++ * wakeup path.
++ * This function must be used only for CPU devices. There is no validation.
++ * It is called from the scheduler code quite frequently.
++ *
++ * The caller must remain in the RCU read-side critical section for
++ * the entire duration of the performance states table access.
++ *
++ * Return: A pointer to the array of performance states of @pd.
++ */
++static inline struct em_perf_state *
++em_perf_state_from_pd_all(struct em_perf_domain *pd)
++{
++	struct em_perf_table *table;
++
++	lockdep_assert(rcu_read_lock_any_held());
++
++	table = rcu_dereference_all(pd->em_table);
++	return table->state;
++}
++
+ /**
+  * em_cpu_energy() - Estimates the energy consumed by the CPUs of a
+  *		performance domain
+  * @pd		: performance domain for which energy has to be estimated
++ * @table	: pointer to the performance states table
+  * @max_util	: highest utilization among CPUs of the domain
+  * @sum_util	: sum of the utilization of all CPUs in the domain
+  * @allowed_cpu_cap	: maximum allowed CPU capacity for the @pd, which
+@@ -241,15 +269,13 @@ em_pd_get_efficient_state(struct em_perf_state *table,
+  * a capacity state satisfying the max utilization of the domain.
+  */
+ static inline unsigned long em_cpu_energy(struct em_perf_domain *pd,
++				struct em_perf_state *table,
+ 				unsigned long max_util, unsigned long sum_util,
+ 				unsigned long allowed_cpu_cap)
+ {
+-	struct em_perf_table *em_table;
+ 	struct em_perf_state *ps;
+ 	int i;
+ 
+-	lockdep_assert(rcu_read_lock_any_held());
+-
+ 	if (!sum_util)
+ 		return 0;
+ 
+@@ -267,9 +293,8 @@ static inline unsigned long em_cpu_energy(struct em_perf_domain *pd,
+ 	 * Find the lowest performance state of the Energy Model above the
+ 	 * requested performance.
+ 	 */
+-	em_table = rcu_dereference_all(pd->em_table);
+-	i = em_pd_get_efficient_state(em_table->state, pd, max_util);
+-	ps = &em_table->state[i];
++	i = em_pd_get_efficient_state(table, pd, max_util);
++	ps = &table[i];
+ 
+ 	/*
+ 	 * The performance (capacity) of a CPU in the domain at the performance
+@@ -375,7 +400,13 @@ static inline struct em_perf_domain *em_pd_get(struct device *dev)
+ {
+ 	return NULL;
+ }
++static inline struct em_perf_state *
++em_perf_state_from_pd_all(struct em_perf_domain *pd)
++{
++	return NULL;
++}
+ static inline unsigned long em_cpu_energy(struct em_perf_domain *pd,
++			struct em_perf_state *table,
+ 			unsigned long max_util, unsigned long sum_util,
+ 			unsigned long allowed_cpu_cap)
+ {
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index ea90e0c3d0ce..40e0629e9075 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -9755,7 +9755,8 @@ eenv_pd_max_util(struct energy_env *eenv, struct cpumask *pd_cpus,
+  */
+ static inline unsigned long
+ compute_energy(struct energy_env *eenv, struct perf_domain *pd,
+-	       struct cpumask *pd_cpus, struct task_struct *p, int dst_cpu)
++	       struct em_perf_state *table, struct cpumask *pd_cpus,
++	       struct task_struct *p, int dst_cpu)
+ {
+ 	unsigned long max_util = eenv_pd_max_util(eenv, pd_cpus, p, dst_cpu);
+ 	unsigned long busy_time = eenv->pd_busy_time;
+@@ -9764,7 +9765,8 @@ compute_energy(struct energy_env *eenv, struct perf_domain *pd,
+ 	if (dst_cpu >= 0)
+ 		busy_time = min(eenv->pd_cap, busy_time + eenv->task_busy_time);
+ 
+-	energy = em_cpu_energy(pd->em_pd, max_util, busy_time, eenv->cpu_cap);
++	energy = em_cpu_energy(pd->em_pd, table, max_util, busy_time,
++			       eenv->cpu_cap);
+ 
+ 	trace_sched_compute_energy_tp(p, dst_cpu, energy, max_util, busy_time);
+ 
+@@ -9853,6 +9855,7 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
+ 		long prev_spare_cap = -1, max_spare_cap = -1;
+ 		unsigned long rq_util_min, rq_util_max;
+ 		unsigned long cur_delta, base_energy;
++		struct em_perf_state *em_table;
+ 		int max_spare_cap_cpu = -1;
+ 		int fits, max_fits = -1;
+ 
+@@ -9929,13 +9932,16 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
+ 			continue;
+ 
+ 		eenv_pd_busy_time(&eenv, cpus, p);
++
++		/* Get snapshot of EM table data for computing energy */
++		em_table = em_perf_state_from_pd_all(pd->em_pd);
+ 		/* Compute the 'base' energy of the pd, without @p */
+-		base_energy = compute_energy(&eenv, pd, cpus, p, -1);
++		base_energy = compute_energy(&eenv, pd, em_table, cpus, p, -1);
+ 
+ 		/* Evaluate the energy impact of using prev_cpu. */
+ 		if (prev_spare_cap > -1) {
+-			prev_delta = compute_energy(&eenv, pd, cpus, p,
+-						    prev_cpu);
++			prev_delta = compute_energy(&eenv, pd, em_table, cpus,
++						    p, prev_cpu);
+ 			/* CPU utilization has changed */
+ 			if (prev_delta < base_energy)
+ 				return target;
+@@ -9958,8 +9964,8 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
+ 			    (cpu_actual_cap <= best_actual_cap))
+ 				continue;
+ 
+-			cur_delta = compute_energy(&eenv, pd, cpus, p,
+-						   max_spare_cap_cpu);
++			cur_delta = compute_energy(&eenv, pd, em_table, cpus,
++						   p, max_spare_cap_cpu);
+ 			/* CPU utilization has changed */
+ 			if (cur_delta < base_energy)
+ 				return target;
 -- 
 2.34.1
 
