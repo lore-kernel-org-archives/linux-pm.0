@@ -1,117 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797333653;
-	b=G7Vz8yED752n/jJe7Th7TdrM0ftuhYXAapw3AgTgpfUs2N+WKNtNAlzPVFjP/TTf23vt
-	 yIhwGSJVbYY7pS39jiX295lwvDvGAm4b8OMQpc8teryJ7Msc2PU6vewHdG9WGKPN2KTFR
-	 DQI9M+6r6pZjLayDeArSKWo2wGhIJI0GN/S2m8xst7o02eZV4jtlA81qDy1GDxfbWa/0G
-	 23Pk1G4wbXdXlJjh9BX3AT6USYhoLlgUq2mfawtN4kR0coP8O2bo23e25Z1rdRp7hIvkv
-	 uGjrbELPorxDwjVQH0XYn3u9fHw7V8Ufrem2Lsis58SGYG9dx+nvcfxhMnrsJOrYqvw==
+	t=1797333767;
+	b=rXroXKI3UYKe5CJfQQ/fd7vYJrZRM4itabbvVVmfnCrBmYuGEVSx029lLV/qIf+YpDIe
+	 EOKRJMfvc4VQyeHpr1l5y8hnVc+yFuIZeyMiLcaJmuzYYA4NxmnISc8bLEWl1Ur1LDDPq
+	 eta4Rs9fNA96xbnba4nQHIoo/7Ew9nfRtS1pS5g5Fi7jSpH5/qhpxzT4n8vmfnZLaLWjf
+	 zOaornL0QRiivUsNAtIrrOCVy1H73xWyU1L9nQV1CtwX+eSrhEhSBXfZ94CcPUDFbMCNa
+	 tB4ZO0TGEPAgJQ+Y6WzXwKKpwVdAkDtdD8kA9Vztg/Agl3exRlWQfQhRhn5FJb9nlAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797333653;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4+RGVEGYwSZXQMEJr5gdorN86uX5mSPK9VzQeP0Gf4c=;
-	b=xyyhxJDYqn8WzXGF3ua8MXLSvOQTOm1rjz+ScBP2z+EcSGgd+jjaWgeqVVdB2k0wj2Tb
-	 M76XA3BkCLGomCcXm09n/09x5IHltGZ/BWZ8oo8h8kPu3dVoB+hwMSXrcI69tI/Tzr6YG
-	 8UQfJivTLqq4H56PUQlL9DV2/0zj005ePunMgijHbBsxXyBxR5MPOt3TY8vXP/bO51NTz
-	 J5L9GRTMSgkXbh24duwOq78YsR4zFxfxhH1inflXOXLT55tbjbzGDQsQ3GeSzJoMSJFG+
-	 4c1aNWo4t0bp/Vno7kvcoUFwk7UFGXODkdHLftl8o2uDXfgvLjHkMi3DIHhxugX+43g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797333767;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=rjs4F7AMTXMUE3TezGrd49wTvgsy9+l9zCTBlnkSVWM=;
+	b=L6akufkFRyXyEUnhbBNBn0VQKyVJAgu0NsD0f4w27CW6BiW5hj0lwLzyMdMFhA8bhNbm
+	 ewVQNCywTzxZGQx0L6STLYXpjFpWERE3FDDh2mHNX4+WUlaUXt3Akehl/LgeR7HMUgFox
+	 hAPHeVBD46jA5FNv3wh3FET3H/PwVetNlQw7PFxCsa3LQNX5I1JsO3sfOIueis3xW0NkG
+	 tBYitE44JxZE1n3UYnQJVEtMayVHC/bJttG75WqzbmFHk91AzUZlQYhtBUFY/xFxhhpqo
+	 R2Ga0BH0EI5L7gMPj49BzsW3imvpdcpDsT1n70tmbKYJQYnl3XD+DwP2Tm7w8Znn5GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IZw8b1Y6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b="aBg/hFJP";
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AB6E606A31D;
-	Tue, 15 Dec 2026 11:20:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B54A606A327;
+	Tue, 15 Dec 2026 11:22:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B54A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IZw8b1Y6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE2D71F00936;
-	Tue, 15 Dec 2026 11:20:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797333652;
-	bh=4+RGVEGYwSZXQMEJr5gdorN86uX5mSPK9VzQeP0Gf4c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IZw8b1Y6ZpXnQHog1FhxqBGGbjpDWT/iNyjqJLvry1cLIuz5IuJeCwoABad1LeMd1
-	 XskC2SJVPS8rWmddfa7ufJZevtFk9/pLQXDu0wqlNnG/oMhvfbw5OjgHaujcsHeaBd
-	 +ruIm1vr9VCiNSIkL83BTt6+R6CVkgkIM+KpjFAqLxL3OFwqBtIdWZu+JW9UCl2Pf+
-	 9rYcu6hfhmA7CVWeb05gV7RnbaRUrZGYPP4MsTrJLOsoel0mZpnrSvEyq7oiXigqVC
-	 n3Sqy7jC2nI41YiDHPIJa2i9HW9aun5xasBC7y/zzyNLAXL9Xu9Agkk06so5R3AhoV
-	 yj0yZTwQIECFg==
-Date: Tue, 15 Dec 2026 11:20:37 +0000
-From: Lee Jones <lee@kernel.org>
-To: "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>,
-	Michal Simek <michal.simek@amd.com>,
-	Saeed Nowshadi <saeed.nowshadi@amd.com>,
-	Tanmay Shah <tanmay.shah@amd.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
-	Anup Patel <apatel@ventanamicro.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Caleb James DeLisle <cjd@cjdns.fr>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Herve Codina <herve.codina@bootlin.com>,
-	Chris Packham <chris.packham@alliedtelesis.co.nz>,
-	Markus Stockhausen <markus.stockhausen@gmx.de>,
-	Sander Vanheule <sander@svanheule.net>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Christian Loehle <christian.loehle@arm.com>,
-	Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Mike Leach <mike.leach@arm.com>,
-	James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
-	=?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@rivosinc.com>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Jens Wiklander <jenswi@kernel.org>,
-	Sumit Garg <sumit.garg@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Zqiang <qiang.zhang@windriver.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Guo Ren <guoren@kernel.org>, Mao Han <han_mao@c-sky.com>,
-	Mete Durlu <meted@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Palmer Dabbelt <palmer@rivosinc.com>,
-	linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
-	coresight@lists.linaro.org, linux-leds@vger.kernel.org,
-	op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
-	linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
-	Prasanna Kumar T S M <ptsm@linux.microsoft.com>,
-	Saurabh Sengar <ssengar@linux.microsoft.com>,
-	Thara Gopinath <tgopinath@linux.microsoft.com>
-Subject: Re: [PATCH v2 10/15] leds/trigger/cpu, hotplug: Update name &
- callbacks to match their hotplug states
-Message-ID: <20261215112037.GX4353@kernel.org>
-References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
- <20261208-fix-cpuhp-state-names-v2-10-c358f263e6de@csail.mit.edu>
- <20261208100152.GS12361@kernel.org>
- <ayEcw7JiXovulerM@csail.mit.edu>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=aBg/hFJP
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=rjs4F7AMTXMUE3TezGrd49wTvgsy9+l9zCTBlnkSVWM=; b=aBg/hFJP5Ct5GA52ONAE/M3KcB
+	9aP9iKetPPlVChxskpuyEANGzclrNQ2CX3MFuyj+TebjTnPZ0KnpK4AkwtpxE3ufHGHSuGbB65g4Z
+	gqpxiLNoZlFCpU2KktIdWTSpKDJUSd2bfQOkqLtCGCKgcNXDiZDI37uVONcPlygXkJkkJrGhtLDzX
+	hNDICsYV8ezmsgoFrsvMyg0jYgZ+52WAxqpEzzPr5jsTZNjtkzHdBTVrLhMr2ek/H6fz2sUGMn9aj
+	Erm1Yv9B1iuimIp/OgrhH4OKnmI1HZLPMnp8KJT3Bhy1tDtjkRrPnyaV4wlDmW6woYYadAmXrl/rL
+	KQpTiIMA==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdQc5-00000005XdI-0b6M;
+	Tue, 15 Dec 2026 11:22:33 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 5F2A73007B5; Tue, 15 Dec 2026 12:22:31 +0100 (CET)
+Date: Tue, 15 Dec 2026 12:22:31 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: mingo@redhat.com, juri.lelli@redhat.com, dietmar.eggemann@arm.com,
+	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+	vschneid@redhat.com, kprateek.nayak@amd.com,
+	linux-kernel@vger.kernel.org, lukasz.luba@arm.com,
+	rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org,
+	void@manifault.com, arighi@nvidia.com, changwoo@igalia.com,
+	sched-ext@lists.linux.dev, qyousef@layalina.io,
+	christian.loehle@arm.com, pierre.gondois@arm.com,
+	sshegde@linux.ibm.com, kayracizmeci@gmail.com,
+	tim.c.chen@linux.intel.com, elif.topuz@arm.com,
+	qiliang.yuan@linux.dev
+Subject: Re: [PATCH 11/20 v4] sched/fair: Add push task mechanism for fair
+Message-ID: <20261215112231.GD1925483@noisy.programming.kicks-ass.net>
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
+ <20261211141119.1442608-12-vincent.guittot@linaro.org>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -123,32 +78,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ayEcw7JiXovulerM@csail.mit.edu>
+In-Reply-To: <20261211141119.1442608-12-vincent.guittot@linaro.org>
 
-On Tue, 15 Dec 2026, Srivatsa S. Bhat wrote:
+On Fri, Dec 11, 2026 at 03:11:09PM +0100, Vincent Guittot wrote:
 
-> Hi Lee,
-> 
-> On Tue, Dec 08, 2026 at 10:01:52AM +0000, Lee Jones wrote:
-> > I'm not against the patch necessarily, but all of your subject lines are
-> > whack!  Please use Git and align with the subsystems that you're
-> > submitting to:
-> > 
-> > `git log --oneline -- <subsystem>`
-> > 
-> 
-> Thank you for the review! Even Sashiko suggested using a subject prefix like
-> this for this particular patch: "leds: trigger: ledtrig-cpu:". I'll make that
-> change in the next version.
-> 
-> (However, git log for this particular file does show at least 3 other upstream
-> commits which used the same prefix that I used originally (leds/trigger/cpu),
-> but I guess they were probably the odd ones out rather than representations of
-> the accepted convention for this subsystem).
+> +/*
+> + * See if the non running fair tasks on this rq can be sent on other CPUs
+> + * that fits better with their profile.
+> + */
+> +static void fair_push_task(struct rq *rq, struct task_struct *next_task)
+> +	__must_hold(__rq_lockp(rq))
+> +{
+> +	int prev_cpu, new_cpu;
+> +	struct rq_flags rf;
+> +	struct rq *cur_rq;
+> +
+> +	/* We might release rq lock */
+> +	get_task_struct(next_task);
+> +
+> +	prev_cpu = rq->cpu;
+> +
+> +	/*
+> +	 * We need to release rq lock and take both task and rq w/o
+> +	 * triggering a deadlock.
+> +	 */
+> +	raw_spin_rq_unlock(rq);
 
-Those are probably old.
+Why exactly is this? Is this because of select_task_rq() doing
+lockdep_assert_held(&p->pi_lock) ?
 
-Use <subsystem> instead of <file>.
+That is more an encoding of sufficient (for the usage sites of the time)
+rather than the full requirement. As the comment alludes to, what we
+want is ->cpus_ptr to be stable. And that is when 'p->pi_lock ||
+rq->lock'. Lockdep just sucks at expressing that.
 
--- 
-Lee Jones
+	lockdep_assert(lockdep_is_held(&p->pi_lock) ||
+		       lockdep_is_held(__rq_lockp(rq)));
+
+As we have in set_task_cpu(). We could make a nice helper of that I
+suppose.
+
+> +
+> +	cur_rq = task_rq_lock(next_task, &rf);
+> +
+> +	/* Task already migrated */
+> +	if (cur_rq->cpu != prev_cpu)
+> +		goto skip_push;
+> +
+> +	new_cpu = select_task_rq_fair(next_task, prev_cpu, 0);
+> +
+> +	/* Task doesn't need to migrate */
+> +	if (new_cpu == prev_cpu)
+> +		goto skip_push;
+> +
+> +	update_rq_clock(cur_rq);
+> +	cur_rq = move_queued_task(cur_rq, &rf, next_task, new_cpu);
+> +
+> +skip_push:
+> +	task_rq_unlock(cur_rq, next_task, &rf);
+> +
+> +	/* Restore rq state */
+> +	raw_spin_rq_lock(rq);
+> +	put_task_struct(next_task);
+> +}
