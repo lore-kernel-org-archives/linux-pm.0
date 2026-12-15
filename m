@@ -1,100 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.214.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797362173;
-	b=hi0FQZLju3jGi8vTR48A0hv6Y2Gqs39HZmcO7Ft6XpWYBPsw68UuEa47uPOlVBang8j+
-	 L0QyIk5sqk3sjEOCDyTtLsl4G4b1twPIDm5gT9cQIGrw+4Q/88Xt9/sQHZ1NEFl3c1bRf
-	 btsomqIi7X0jDNXiU53Wg9qr4A2iVtJGqT/GSPlXeOz2cwTxqT16hEKMUEb4MFThv1D95
-	 n+4vl0m1Lx3xgIaj9Tncb6JYoqxipFj35MwD50HH7XQppydO9fXcYYrw/+g+6C8elgUCy
-	 z4BZME5NEbZKqX4oVNviHezcfxUAKy8J4Ll99u4PZ6LjJWmIvy7NreQc8U0tUbUsDlQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797362173;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797363307;
+	b=JA89xPDCJA4rN24Dbrx6M38s+dAnA7OHAdkJS5bxSMCBIULeftB+3gXOJ0b/YhnVOy2U
+	 9WmuP/xwim2CPybY4cUyOHIjOz4mxtiG8vICEdjG2+Xu4tJLtOL33G0pd1GmEfW3p7cHq
+	 NIduQDE00P0nyUDVy0ZcX1pmqGEa7rOB03Duf/2yTq90QWV43aMC5fEgAuveouwJgSd21
+	 uGk0+OTU/9Gw7dlucvrHQMT/UhGW7bLSvSZr41rtmDWY7isoKd/oVJsOnwa/NCgzzwHbW
+	 9tElSC+kg8U/Qhmam6M31lfkm3B3OiCyhEmrLGGdMkwefHZRr3/0T9aI8IlSzAGE/mg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797363307;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=lvtEa4RQdmlMR0swv4UC0rnquqH5VSMCyHysuU6RMog=;
-	b=doK2b+T/HCKL8fvXA0BK0f0YDejZE7xt0hG9WlHzv3jzq0jUhhjRPx5fn5LqNm0wR7yE
-	 5ZIIED5TEz84zCt8oCTwNNa9z6yoVAtD9pMBnyUFN7d1gcxWO5PSJ1B9RENpnjSQnLr5I
-	 Tx1MBgVzo9Hl21nyk/bSFs8dXrOKzLH951jgkvCeFku8C8Rxu5Ol0Gls4OAE5/G08F2Vc
-	 BLDZ30rG6tPtvCz6maTdsOCFZoYwHiJ60b/O8e9qGWniKura8TwIIZGlIedt2RG99mWcJ
-	 2L6REmrKeucKs718hKpuHHdBqPP5/NP6qN0rdLvHOZI6wDeafk3ae4aBBRmVHz9c1nw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="PX5h/YgK";
-	arc=fail smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=mPqYt+fkdqp2t1is38vA4yBE+GxDT3YKopbHJzu4yK0=;
+	b=gkwYlZ6W1kj5Eb2KSuDFx0/Q16T16EdKuqhNDow2qPBPWddHTAPSTtLm6YK9Z/EqJVxA
+	 CfXBtD9Jjm2mmBlzfmGbztfsOsGLgPy7oD1i8jCiigXfGlPgRBYS8oRfTS+s5ySZ9CyIq
+	 CoOpCByobB6WnfLbOSlvdrMOgESdO0KZoNafuDYfmeWeSFKVF+M2H9MfUlbdVhlJgwima
+	 Nj5HEUBY6+DFoonj4GG4/sBOnkw3tC3abmYPL/jFnLXpcDr6ivfY0sphRT0frWDIC4RkA
+	 YHWkOaRegxOknrls87QenA4CSIFPL/oWkc7b1zdWMjcZFeKS30/5XZt7Eml1duNZC+g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=M1JqDFuP;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F6B0606A31F
-	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 19:16:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F6B0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEB01606A31F
+	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 19:35:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEB01606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PX5h/YgK
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f03f3631b2so6535255ad.2
-        for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 11:16:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797362173; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jz6cWIcAbzRBtPa8IjauQ8EPm3PcvoaInZbM9rGTdMBkYFgUhmPuTbzXWwGfag8ayF
-         +az0u7XJjZvmWIJ4cNU62HOkipYfrnRf1oKs+IoAh7GdK/BAclupzHuGt9yWAubR3ioS
-         kwsK2pIh65O1Uf9jhsqrF3cb2IO8Ps1vFabRu1EJ/+0MY9fgNZ5bfnJrvKkw7ycfaWjj
-         aLwo5hbYzG2d0bUyroV4bzjAO/n2spoEkjfCrF5deFUoSS7aXrTO/iLp8wCT/e8Kh2Tx
-         2TV8Kughjx04uha11AZbp/PEOzJJst4G8kZ+OORUSaQHO1toZKV5s5TI041aqT+F1PC7
-         HA0A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=lvtEa4RQdmlMR0swv4UC0rnquqH5VSMCyHysuU6RMog=;
-        fh=cnPkvU154dSgEHaAEIiSCITXIL+pz3MbixS7eX/o98E=;
-        b=KXKKjHn6VsgKipWCQaGyfm6YSSlS/49CxW1Z/g+yMYggP+KDa0iG5ZDpfEdgZjskyc
-         kjzl7k+CcgdInYVYzyMjuQJSk7ENzGtdVO7DBiNdQxgVJGxcrdT/0ODCC66NaMtv/Z4l
-         ZMwsC4qB7mtjlECnFcRsgTWrFIBntvrueoaqnNERDfQAh3xdpSSSEVrzqZPOdN3V0Q+O
-         rstg+mLqavy86r6sEMzHZqWA2iM2wSzl7dsXIF3GofY5luvpBXIoV18YXE/aXJvlnmNi
-         yUdBm0R8Ik28HrKxuGBjB7eyDzKB/oXRVfr0xcdYr9xC/ZbR7lr3jSSqj+6+XbD4NvW5
-         hrtg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=M1JqDFuP
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so825794b3a.0
+        for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 11:35:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797362173; x=1797966973; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lvtEa4RQdmlMR0swv4UC0rnquqH5VSMCyHysuU6RMog=;
-        b=PX5h/YgKAmAkm5Q6zR7Pp4nczH+6pfEAWQouGLCovty/qkgSbblWLdlCOLKNZ5h5Lx
-         BFSfvhGTtXQ6OVmLLE98rzJKTMjJ0ELx699qJsi3FW8s8C9EAM5BVc3UAv4ZtNLddrqD
-         1wFRWUQGpecA2uO7Zukow4lCZpiCLQ6cJ3qcNdhQpZzZGobs3vCeNgtHTYIDeykdp2Bn
-         fo5E2+P2tsw8A7Hrlbs5AtRS/kVEugMjHDk5HyQ27QCciWlUitcMeqDgNFOJ9A1y0zjW
-         tl/dglqrv24I/y9Ifx5qycU2orI+1Wxwm6RiMYb2TmWQ4PPjr0zA9hBH5/cCIjOKDcSs
-         WUQQ==
+        d=baylibre.com; s=google; t=1797363306; x=1797968106; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=mPqYt+fkdqp2t1is38vA4yBE+GxDT3YKopbHJzu4yK0=;
+        b=M1JqDFuPKnkW5gyXrArsVe6lqEgw8kS7Yc/BJOE9TAycSxobVq8dKS5LUU6zYgmQUa
+         IsHsaOg0CEBP+zBP1S39J0wWp46lhr3jroWOrCu0nwoTOgttvddX5EVXoT+F5wU94ODo
+         EDKKFQPR+ocfJdeHeO7rjohmet38IXAmYwoAV9rSkB5d/qX9r70YjURSnzuIA44oxSJZ
+         e7ubTPdJ7zLGIZiUVX0Sv9l5ThU4At7PG1ECu3iZYP7sQKYKNRXTWZKsQ7xLwvClAKEI
+         zq7TDMJr/YmPLcIoAfxYD78MxqTFX72+Sx08/QAMwbVahFn9JrI8DOBsR7tLYYvFYY//
+         a0Jg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797362173; x=1797966973;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lvtEa4RQdmlMR0swv4UC0rnquqH5VSMCyHysuU6RMog=;
-        b=KLwsuAL7jc5Q6UEiPKlGn8dfiZ+64pORC2+AoSP2lyDBXuAUwe6msBhug94e6m1JbQ
-         bsYIAm31DwhXKeNSqF0fJLypN1GQ/MltGmi2WAj+I5mbwMOHP6M/viBVSnE0JxQ0fm1q
-         H9zI6tYS7y1wEEtXQRSqkSyx/PyKc4K8fKmSqwIYWyexiTvCDkbs/Q5h2mupEkHDtuOB
-         og0tvoGxmJxhB7bkr0OEFOsL1JmgNmSOr7lgO+1D+9l/cfzN0LWKl6MPuZQ0OIlw+P1/
-         UYWNdhU4Ry4USZeVPR/5726hrbEiRjNy/LnewB3emPNYPG01PQhm1d2UT6vMm2MEzc3E
-         kAYw==
-X-Forwarded-Encrypted: i=1; AL+hErGLEtdmdoCFhd1NKG0QQWfBoQCzuXrU5Yrg443v8N7SMUSyY74jGi1MKNDI/lgoAndXUYHoHeJCfA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEwq3b2f7AZTcYCHzTOzk2PsaQmfJaie1JHnJket9rSp3qTc7sx
-	UmFLB9h9LrthuH2BYedmBEj5366COQxDUqOfYKObHHjUURKc3K/W00KYj6uNhm+lOxw/2HLMBiU
-	jnn295Z/E2Dzr2z6VOkNrFRiGtMSkzBg=
-X-Gm-Gg: AZFdTZeGbtMbQGEiTOTlrWuHtU/cmBGyhTwhGjmdxE9QqZbQh8B+YAgCGGzRUyoZtR/
-	2ASRMKuB7MRRztzqBUrPDhutkTDYGwiBnYXs3i7MeOru+VNWa7wb205xM5pWRk5z5DWy4CZ/bCA
-	U8Qpf/SChbI5ACd7qNj6EczKNce7zRRKhySPbdgb0241yjQb1PRTEEwOzO1JKdERcaeCuiosCUG
-	7VhAn20WE+hnLpPhTflEBWS/s93RFxDDRg7FRgzgvM6OONvOcaEd7Jsch2dFidmXFZAXfa4Kydi
-	ReYgxkHyoVRHZLT9hBKrhxd6kgbvK+Jrfzc9oAUhSlm2LBIKoZpI2Kx1PWZFmwDl41/2b+UXwAy
-	VsEgPm5XuAklyTsJUoKTTPDLH6GRMElQz/EOIxNn+F0N0aGw1/aFbAtBo4MvZ4YHJ3yEqow==
-X-Received: by 2002:a17:902:d509:b0:2f4:9806:6213 with SMTP id
- d9443c01a7336-2f51f1b1afamr2529995ad.8.1797362172347; Tue, 15 Dec 2026
- 11:16:12 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797363306; x=1797968106;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=mPqYt+fkdqp2t1is38vA4yBE+GxDT3YKopbHJzu4yK0=;
+        b=nVCClqBRZwHwLR7oB54hZOIS/cB42qrWFJ/JbL72/mxDVjpjDLUQGPP3QvPvlZZ8sE
+         zxkH0m5AqKpUHvcvHbGJagTjvk6EvixWsPhJii92pjm8WiCAy6yBlg0zEAXHifTwhgpk
+         eZFPpgU1OyhJ3psg3uqGs09ajIxe/kgVKizUfRfh6lW19/Aaioaq5J46RwoUTuUdRkRS
+         f7WvyrLFWq1tovZTUn1EHkXRR+OBiMWzlp0Kt1se7BD6r1wQcOZD1VQN2TnFg8vBzhef
+         J1SXobUbuH92cSNzO4GouSVrl9G8BGJyspfq8bcgGreCh4V9rrC9e/ipIOXc6qBQg+FD
+         FZ7g==
+X-Forwarded-Encrypted: i=1; AL+hErFW6PUdHAC4b3Gt9AmFveHNKRIyyfPNE2Y3qIewF2KZt87uxakxu6GQvOkiAaGNo9/zzWurYfpHWA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEp4gPMPLO7tqsdfv7s/RonbMuOmCPx+XNPLctpZI00cAXjU32e
+	ttCmBzf8WfnRozoPVK8JJt2kEAVhP/1Rmm6tyeMhwBUyZVlFVbluj3EooORdONrhYgQlNB54Vw2
+	X+znu
+X-Gm-Gg: AZFdTZcmGb0nC4pz/8eKIOcmLfxakfGGQP3IJd8BYhLzSQDaV0M8MR2wg+KPu2E4vZC
+	8C3ozv8XiU+dq8HvCFaPp8Gx++CsI98VO8yqhJ8NIvW78njMplBS4oomBUAzG+gpffBbQ03HgtT
+	raWr9sqqt73VJPM8vARjiAZ7YxGxV5+XAQj1sDnZA17kxJ6Z9E65qtwNNw7ciotXSYsz4mb6l1H
+	byfY/bvr07XTHgoGn8dTFGYe+7IlNJSdOr7x6ALhWUK4VMQmhFPznbEEgTckG3n/2UnWbAnWnJr
+	F/teyGjREBG3oK7ojkIViMHuJET9lgn3gqmduVD8GOdl7HPTd6+Ig9W1nhAgpJUolvhwrmc84/h
+	8WXTvXJHAjpcOLs4e4b4pg7sqLwuB4DAqeTWXNSFBfw1x3+CnBvHsGy+wuSYVSSttLWmaLMJTRE
+	/BT68WPYq/Aag8UqMM4/JnViIKQWm/wm7ys4YggeBJsvfYFTJjgRVz5BIiglV9PfdjpqycMFLc5
+	+C7HINLepsr4QbE+Xe0HUNB2huFphOHB4B5jzvCX8UmIpl86HIQ6PTbSeGUlLAN/uH8quPY9yYP
+	6Eu34S9OFcxzKzVqSFTQGZBYw7qyrr2HbWFfaQ4ibi2bJCc=
+X-Received: by 2002:a17:90b:4fd0:b0:3b8:6e3f:5911 with SMTP id 98e67ed59e1d1-3b9460640c1mr431052a91.10.1797363305997;
+        Tue, 15 Dec 2026 11:35:05 -0800 (PST)
+Received: from localhost ([71.212.200.170])
+        by smtp.gmail.com with UTF8SMTPSA id d9443c01a7336-2f509cfc4c0sm26771245ad.72.2026.12.15.11.35.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 11:35:05 -0800 (PST)
+From: "Kevin Hilman (TI)" <khilman@baylibre.com>
+Subject: [PATCH 0/3] pmdomain: Support devices suspended in retention
+Date: Tue, 15 Dec 2026 11:34:52 -0800
+Message-Id: <20261215-topic-lpm-genpd-retention-v1-0-733b7cdacbd2@baylibre.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -104,108 +93,86 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <f8889b684bd17ba939427d1b83861850@gmail.com> <010601a278d390c4-9e9da017-daf3-44da-b113-6dd26814334e-000000@ap-northeast-1.amazonses.com>
-In-Reply-To: <010601a278d390c4-9e9da017-daf3-44da-b113-6dd26814334e-000000@ap-northeast-1.amazonses.com>
-From: Curcble Forceps <mqf080@gmail.com>
-Date: Tue, 15 Dec 2026 20:16:00 +0100
-X-Gm-Features: Aa3M54p5wABGfIZ9nLsrEvHpamotUCccDRgFyjYRBFrCklrmd_ETTSmjrLu1kiw
-Message-ID: <CAP2PDzOKxjVfLKfd=kePqLqwyoscESvLrCvb6Dow4oBC2u=WCQ@mail.gmail.com>
-Subject: Re: [BUG] MECHREVO Yilong15Pro (GM5HG7A): keyboard dead after s2idle
-To: Tom Song <cucumber@salad.best>
-Cc: platform-driver-x86@vger.kernel.org, linux-input@vger.kernel.org, 
-	linux-pm@vger.kernel.org, Shyam-sundar.S-k@amd.com, mario.limonciello@amd.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAFyWIWsC/y2NQQ6CMBBFr9LM2jGUFEm4imFRhhHHSFvbQkwId
+ 7eKy5e8//4GiaNwgk5tEHmVJN4V0CcFdLduYpSxMNRVfdG1Nph9EMJnmHFiF0aMnNnlssLG2Kq
+ loRnJEJR9iHyT96997Q9Oy/Bgyt/g34j8WsppPjQYbGIkP8+SO7W2Z4ORNPT7/gH+fQ3wqQAAA
+ A==
+X-Change-ID: 20261214-topic-lpm-genpd-retention-54a07cb5dc4c
+To: Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+ linux-pm@vger.kernel.org
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ Christian Loehle <christian.loehle@arm.com>, 
+ Sudeep Holla <sudeep.holla@kernel.org>, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2320; i=khilman@baylibre.com;
+ h=from:subject:message-id; bh=PmmIsB1Yyly+MsmvOYw1PM8Top72ap0wlZFizH9dcMs=;
+ b=owEBbQKS/ZANAwAIAVk3GJrT+8ZlAcsmYgBrIZZoIsN2+moVxarlvRs5vUrVd0fRTLAM9veEc
+ LLWFr8OjAuJAjMEAAEIAB0WIQR7h0YOFpJ/qfW/8QxZNxia0/vGZQUCayGWaAAKCRBZNxia0/vG
+ ZRPjD/45xnS/n8EJN3myFYco7c9P71i6uxGmVwn0fWX0FCxgnU+lgK42IREZgEDz6ymylJgWEtX
+ 3FkgmBJPSDuuEaU4U356VDhsgRhY7xZTZ/dUOSy8DTv/ahfxRXk5RhIDzKksdCLlB+32tph1j5i
+ yVVTCKNDzjrgajNWzu0B0r39+nb+84umA67fjLNbzdY3DKkm66uUcb8jLYpocRm5QqTcBZpy2R3
+ ouHxAxL/dnP/v3i6n/dZlXQI9xVIL/0sko2ZWcdzxa3Aux57Bnu9ZRYw3uxxnmoZpab8+Na74kh
+ rUlEUsQDdk3lCVnqUtwJOtmWCec5PHvA2x87w1LM4HjmQ8a0bIkeun84cgIjVeEJMDbmdHJXx62
+ YRZeVU1cfw7i2N3ZOzVFeAuL+DLl5SIZAej3QIpKrn1uSGc+mrFG8f6z1OYrkZcqZgmcuSusTLd
+ BWQlQBPoUKsjIEwyqPRoxih4KWUxdtug0eEL69jDxCENmOC6uLlL9/ZXMr1AyklXeWBmX7HNu6F
+ t4BGtw47tL4CUB2+vBo6LHFWgt5CWENTPakOxxRpIYB6gjfnk1mvzbw6q6IrSQW8d5rg+jXcjvH
+ lO2blV2LXzHUcfEQE8zH0868zQiyxC3ldwmYhQfO2OwGB2+yD9gNC2Qn2BJZGRrU0nUTFbDE5CB
+ ebD7qCdWWoMgsnw==
+X-Developer-Key: i=khilman@baylibre.com; a=openpgp;
+ fpr=7B87460E16927FA9F5BFF10C5937189AD3FBC665
 
-Hi Tom,
+genpd treats a device suspended with dev_pm_genpd_suspend() as off, even
+when it only entered a retention state. For CPUs in s2idle with PSCI OSI
+mode, this lets genpd select a power-off domain state while a CPU below
+it is still in retention. The firmware should reject that composite state
+(and it does on TI SoCs), and the CPU then retries it until wakeup.
 
-Thanks for the follow-up and for pointing me to amd_pmc.delay_suspend=3D1.
+This series lets genpd know which domain states keep the power, and which
+devices are suspended in retention, and limits the domains above such a
+device to retention states.
 
-I tested it on my machine (MECHREVO Yilong15Pro Series GM5HG7A, kernel
-7.3.8-arch1-1, BIOS N.1.09MRO19) and it resolves the dead keyboard issue
-here as well:
+This can be hit today when the deepest CPU idle state is a retention
+state, and more easily with my PSCI series [1] that lets all CPU idle
+states use the domain-aware s2idle callback: for example when the CPU's
+power-down state is disabled through sysfs, or excluded by the QoS limit
+while a domain state is not. There is no build dependency between the two
+series, but this one keeps [1] from hitting that case.
 
-1. Runtime test (writing 1 to /sys/module/amd_pmc/parameters/delay_suspend)=
-:
-   6/6 consecutive s2idle cycles resumed with a working keyboard and zero
-   atkbd errors (previously ~60% of resumes failed).
+[1] https://lore.kernel.org/r/20261117-topic-lpm-psci-domain-callbacks-v2-1-744884105846@baylibre.com
 
-2. Clean cmdline + cold EC reset (power-off, all i8042.* and atkbd.*
-   parameters removed, booting with amd_pmc.delay_suspend=3D1 alone):
-   4/4 consecutive s2idle cycles resumed with a working keyboard
-   immediately and zero `Failed to enable keyboard` messages.
+---
+To: Ulf Hansson <ulfh@kernel.org>
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+To: linux-pm@vger.kernel.org
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>
+Cc: Christian Loehle <christian.loehle@arm.com>
+Cc: Sudeep Holla <sudeep.holla@kernel.org>
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: Daniel Lezcano <daniel.lezcano@kernel.org>
 
-Like on your N.1.10MRO28 BIOS, `atkbd serio0: Failed to deactivate
-keyboard on isa0060/serio0` still appears occasionally (3 of the 4
-cold-boot cycles), and I also saw one `Spurious ACK on isa0060/serio0`
-on one cycle, but neither affected keyboard input.
+---
+Kevin Hilman (TI) (3):
+      pmdomain: core: Add support for devices suspended in retention
+      firmware: psci: Make psci_power_state_loses_context() available
+      cpuidle: psci: Tell genpd when a CPU suspends in retention
 
-Here is the full line logged by amd_pmc for platform-driver-x86
-reference:
-
-  amd_pmc AMDI0009:00: Delaying suspend by 2.5s because
-delay_suspend=3D1. If this solves problems on your machine, please
-report this whole line to: platform-driver-x86@vger.kernel.org so it
-can be automatically detected as affected in the future. System
-Vendor: "MECHREVO" Product Name: "Yilong15Pro Series GM5HG7A" Product
-Family: "HPT" Board Vendor: "MECHREVO" Board Name: "GM5HG7A"
-
-That confirms `need_suspend_delay` in `amd_pmc` works across both
-N.1.09MRO19 and N.1.10MRO28 for this DMI.
+ drivers/cpuidle/cpuidle-psci-domain.c | 14 +++++++++++++-
+ drivers/cpuidle/cpuidle-psci.c        | 16 ++++++++++++----
+ drivers/firmware/psci/psci.c          |  2 +-
+ drivers/pmdomain/core.c               | 64 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++----
+ include/linux/pm_domain.h             | 17 +++++++++++++++++
+ include/linux/psci.h                  |  1 +
+ 6 files changed, 104 insertions(+), 10 deletions(-)
+---
+base-commit: bc71431221f5ba8bb33918399552636e059c2c45
+change-id: 20261214-topic-lpm-genpd-retention-54a07cb5dc4c
 
 Best regards,
-Qingfei Meng
+--  
+Kevin Hilman (TI) <khilman@baylibre.com>
 
-
-Tom Song <cucumber@salad.best> =E4=BA=8E2026=E5=B9=B412=E6=9C=8815=E6=97=A5=
-=E5=91=A8=E4=BA=8C 09:31=E5=86=99=E9=81=93=EF=BC=9A
->
-> On 12/11/26 03:16, mqf080@gmail.com wrote:
-> > Summary
-> > -------
-> > On the MECHREVO Yilong15Pro Series (GM5HG7A), the internal PS/2 keyboar=
-d
-> > is dead after roughly 60% of s2idle resumes (10 of the 16 complete
-> > cycles in the retained journal).
-> >
-> > [...]
->
-> Hi Qingfei,
->
-> I have the same laptop (MECHREVO Yilong15Pro Series GM5HG7A, running
-> Fedora Kinoite with kernel 7.3.8 and BIOS N.1.10MRO28) and ran into
-> the exact same dead keyboard issue after s2idle resume.
->
-> When testing on my machine after cold EC power resets (and waking via
-> lid or an external device):
-> - Trying i8042 quirks (reset/nomux/nopnp/noloop) did not stop the
->   `atkbd serio0: Failed to deactivate/enable keyboard on isa0060/serio0`
->   and `Spurious ACK` errors in dmesg.
-> - Booting with `amd_pmc.delay_suspend=3D1` alone (with all i8042.*
->   parameters removed) completely eliminated the unresponsive keyboard,
->   `Failed to enable keyboard`, and `Spurious ACK` on resume, leaving
->   only occasional `Failed to deactivate keyboard` messages without
->   affecting input. It has also been working smoothly in daily use
->   since then.
->
-> Could you check if booting with `amd_pmc.delay_suspend=3D1` (or writing
-> `1` to /sys/module/amd_pmc/parameters/delay_suspend) also resolves the
-> issue on your N.1.09MRO19 BIOS?
->
-> For reference on the platform-driver-x86 / amd_pmc side, the DMI
-> fields reported on this machine are:
->   System Vendor: "MECHREVO"
->   Product Name: "Yilong15Pro Series GM5HG7A"
->   Product Family: "HPT"
->   Board Vendor: "MECHREVO"
->   Board Name: "GM5HG7A"
->
-> (I also posted these findings when withdrawing an earlier i8042 quirk
-> patch on linux-input [1].)
->
-> [1]
-> https://lore.kernel.org/all/010601a2773fcdc0-9c9ad012-019f-4aa3-a163-bf65=
-5c4ce612-000000@ap-northeast-1.amazonses.com/
->
-> Best regards,
-> Tom
