@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351064;
-	b=OQwjlIkRDlIPBLMqh3vRVVexIRE+HjAdPF+2HLQX8aM7ofoohEtTAKPQtJEWz+yTvVA2
-	 VEoJz/64LJLBzSfVxthBLb1mr5x/YHv8b0NrQ/bxLGWCxVo6ThjItyz5qAxTGrYWL/RRW
-	 zMuVYXqBREmypaU7lstnPVukCrAXSec5eXIWuSOSadGkirKFpDRqmLCki01k93nLZF+im
-	 Zzd/K6Ah1L5mW07BqURhnhQVO5UoCKjqYiELhn4bzL9Ckkf367RT3hHTFYBU6iJvyMnV6
-	 QzetFhq4I2kdhMcqHEUOzsCS48+c6wQVGEaRDw9nU68JYu/avNB3HF2TXYvXtoD4Xzg==
+	t=1797351061;
+	b=wSn9fC9gHzFeNa27PB6EFNKHAztAk3P7YoFpjGGxN1pxcJ1l6OJenRFiTAQ8t3Nthh7p
+	 mRCyew/RDBUN/6E6hP6bwygf8D7lf4ymoYmh1dE1G5wTQvdTY4xwQN2+DnwTgq5zZGamU
+	 60YCfADOV5LnGqaMV2dLyzu9DVTe+mqIQO2shlDl3djtDYq9lm3+lK4HH9nlZR+QjiXMi
+	 6U1XtK99sOU6rgIZDXKKCyi93BgbwzQDYovHqKm4taeA5wfq5tk5N0QKFZd7C9O7R3Jtk
+	 gd7Nwe/ZJ+QFhOIIav6ryl3gaNci7EI9Y53eixHfO6mvFOWVANTGdoMFwGqTjIHAyFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351064;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351061;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=J6xIoW7YjxReQWkLL78Ng3LcP6kgTmTXrhPQzgbsp7U=;
-	b=QwGWQ5r4jTQZYilXds+FYA87NNKHj/1yxIw+M5+uH23ry9/tl0/s7itWTUxW45a7SdB6
-	 l6AjedY6OD/iJOWuP5TnRHqlF6G1GDz3USZTP5nxCTS/tnAxLIBy2G0mW7bR7afkkGe++
-	 1ijnHUXzsHHKaJJYtx2qR6MmJFqG1XC0fi2jGdMNJqYnK48phunHJDy000FCqjcLDnhCe
-	 /uWH6U98lX+PsmDUqI5n0FDJt2sp51qRZoybEzUzRpF3tqn0kJoHkWy+wY64id19Q4A9Y
-	 w+ow6PKP2UP6+DAvJnh4Uc4AgHcQaDRG9PmoGW6KYUHtYOz3RIQm76JI37YGpUobrag==
+	bh=W3jfKerRnJTrKX/96NheOQaHsK6WIt54mECVRR/4Q6A=;
+	b=Ac/A5oLEzqjRaLHXMaiR5KORxrxolCvxam1VEfM0Aol8Iag2ux0eel77veAhAUoX2hYF
+	 b3zbAqXg7gcH63NHOAeC1Y2zJVPBCjpOJBwg2CgiPiHqnONZTEANSXkCEQDhvbfVlyHcI
+	 tdbwmEjyLCR6uLsLsksFVPPz493jQGCE3OPsoexNrHWRluxbI/FW2fhkWjMbogFdECcUG
+	 8xGtPqcmgtUR4MAxpcOLjW/bSdny1cV90xEADiiCZTCUCyNASfW82rP9F0bTj0JFxOeWk
+	 nOq/dgKCIc45CpTGFoXVjWzrRPWz8SL4CUpPLDbwfzYCtuFXBSm+Vrhj6KaQEspoUFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MaPR6dC5;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mfq2Z+kJ;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1078B606A32F
-	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 16:11:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1078B606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5727F606A332
+	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 16:11:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5727F606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MaPR6dC5
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b546061d58so2106553c88.1
-        for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 08:11:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mfq2Z+kJ
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-3874cf7625cso1278919eec.0
+        for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 08:11:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797351063; x=1797955863; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797351060; x=1797955860; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=J6xIoW7YjxReQWkLL78Ng3LcP6kgTmTXrhPQzgbsp7U=;
-        b=MaPR6dC5UXYcHg9JWEhApaKqx3S18D38PeR/PiaaeTZLymegvnk43DFp6E8l+wQ3H3
-         jI6Jx8RqacBB4pdEBGpQxlOnH+vJcGRGjTuU/A8gkTVkn3HlZ1ElH51aLWB3pE71q+i6
-         nilDoifSGbL04yGOrz36S/ehWs+Ar9Qu13pUS+AbDUT2SIgLBLjvC6FhEVydsV3RHBTM
-         XVo50wHbRPtYIgwo/lY5k1ws2lhAfI6l8Xgsy2IYMqtfYZnNZ+QL+YV38KyRjH5hgAWB
-         nRiZqMApAiDcpaRYi4QmWpAuaYZdh4w+qXoN8JaCIw1QLo6FxtL7uID54XRSCultrx9K
-         eMcQ==
+        bh=W3jfKerRnJTrKX/96NheOQaHsK6WIt54mECVRR/4Q6A=;
+        b=Mfq2Z+kJxtDcd7ZFZU74RFCje5YvHcRiGAaZ2MasQVWD/XwlIphiRTvEt5XvB1l7Pb
+         qO1umdTDWMfSmRLKg1OTroouFHNxspfoN744FXrm1D3oUzt94ZT+ECdQR7Mx0jmPQC3X
+         8z6KrJzcYafEBg5mZSbFqfzyS7JJ4ikTN/9C+3h4InO8Di5n4IOqQu9k4v/XMTVmlBpe
+         9Hd3uFPsIgWa0gsjOxswMjZ1eAJqWG6l5J6qJY3ccTxOaxwv0VgsDU40W6jiwyWu/nfA
+         wRWiur37W/jLIrHDfXXdx8aMgvt4PHHQQPbaFZuAr+20ofSLAQRl1NEVvrlRCSkOX6pd
+         X/Pg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797351063; x=1797955863;
+        d=1e100.net; s=20260707; t=1797351060; x=1797955860;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=J6xIoW7YjxReQWkLL78Ng3LcP6kgTmTXrhPQzgbsp7U=;
-        b=FLVeVWtyg3MEt9ycknU5sMIuXEcerVscec1Ic/XX1VJ2xf0MtG/0C43CYhhYE5V+eY
-         u3fxaQpJo/I2PNNjYEHCDpFomN7s+JgJvQZX2FsvtyR2tU8lA6MuyTdJ2IbJygI52QGf
-         2fUtq9aKV2IlpLHXiOxamlZJuX0qWKgFSB1x50yuwRF8GyWfFz+ZnuU7rxNzowF7doUh
-         SkrBPkD5ayMlVnJhvFXj2rGS3MqKV9DzxbJwty5wu7jp7420BnXc3/Kt9YiXC6xrYFlh
-         A3oUa9ddndIHLuOF30QmgAL2fjKep404HxPb41LXXernFpfLypbKetOy1jpHqpTN3940
-         xPkQ==
-X-Forwarded-Encrypted: i=1; AL+hErFCeZRaRUg0tP2go9VP1A+43tQAHOEaGkOaWLYXu87HFY1O2p0PO/tR8Zfa4+E6T7DKHaGygzjCWQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGSJc+u/cMtedGWCrLKO6sZy957J7sTmf2Da0cy/qJaRPmD/kZs
-	E6INdkInMU3cwvJgfHy57H9NlpUZJEB/6Wa40asbnT0V4IREwbyAVZJC
-X-Gm-Gg: AZFdTZdgPMOf45UUFAw02lHCn6lPDnb9HYPC5KhwK/tg0gAVKB9g8X5LEvYrOSyrxkT
-	PpXvVcXnWRcvG7DZGBZ113rvRes26Ky/D3tYs9Mq3rniojlvXZFJtTcOzcORs868MMgUk0lncN8
-	FWh+Jnk+u3WcPWq1g4RcxYqtHce1pN91L3zM1vUF6eat/qYZAOAF7OXAhkPv2XeJyLGvcS8fCaN
-	Na5D9rAH58PpLTGDSXeqg9jmB9kkWyQs+9ulCh2zxspEPpqjpmHZzGRQzkQ2RCb6T3kJKSC9kef
-	hZpvDRsA6a0qWMa1NiOVoOqLFGeLIBf6ACc45qz2oCyK9n6hYS3u07bTUZrEweSCd30fQjjcom8
-	J/uEzqeXflkCr650uEDJVof95FCSUR8cpA+hsB8sUiVuh5sYTerxo+3nuKuqmKEH+wMNEnXBjyB
-	v2GF87EIkS+BTJA5bE9yy0+p9qmlGcN1O6klaGlSlNbS2upGQugtXX1JrpPukrNuAk/p3NuwIH+
-	5kSnvNwzEOkud5TKCfoU/El9StBVOqIOqNCnmDBN+BQPpfgL8wQYNKAQrxH2HOp0Y1MD5DO4M0/
-	ok85ubydpaZ3+JHq0U8Axe2LF7h9tyhE9M/h6KLQ4csG8sgw9JxMkI6GtGhJfD8szzHX3xNqns0
+        bh=W3jfKerRnJTrKX/96NheOQaHsK6WIt54mECVRR/4Q6A=;
+        b=2EwXBbolw2dYM8kPJOu3X+MoFIc1aZY8mW/RHiH18IVh1x8qaoLg999a7VWcZwhKlm
+         wLRAXZZlrJu+FJyUazUgCaQFoPYYhqIqmUnPXzkqhkecMjkeQC5SYud9kPGlAnCF2CyW
+         9idAu0GsQFA95PbEjJ6c/pZ5Wug9fbzBeYtfKnicIBV8r5+DqRgmQSxyLinTpJ0r7DUd
+         S9SFeSu2dHjT1NHW4Pqh9ozayO/if/Swu/ZOGvTqZ6Lszw3CEAVJH3ih6L069xK+mieJ
+         M1E+ZaBaRnX26yB0EEzbDtxHdWfEl5WkziYnk7/ODe0xh+e+4bxr0oRxcwPYQzNMIAUU
+         k+EQ==
+X-Forwarded-Encrypted: i=1; AL+hErHo+LvBN2YDivgm4/6t7xGZTtY6mCdF0ePbF+3htbRh8kw0I5noUXXga4Yjc+uQto8xhGtHLYvfpw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG8GUmpJhjU73pLM5da2yypAnnjA576QTuTqZHW+9xxtt4lSqMI
+	UfNv0jGCSJ20oLFGqvWDMSvdmhAwiiWxwMY9DvH+R1Sx1sIRT7LlNbgI
+X-Gm-Gg: AZFdTZcvpEURp/79PqnNX9JDfLyKp2QzzZeRolG2qv0Nar4EuoF0wJOJBiV1ZqO+M4Z
+	1caFiimSMu9E9ZHH1L753KnP/jxq8ptL9XydyHaaCMZO6XLAewTWJL0PMcV1DrVkFZQbSSD2vj7
+	6RXU79FI6Ey2H3bn2RulQr149huaTCVxu/ET/3caYqfHInAU2RwGF26Z/ENNG8+cUmi1sINabNJ
+	Sodr1mz36WutiqQt75/fyVwBvVa/5OzXQymFp9WbrOyw/U3nYcbwhup5IZ8DKupDOg25lhlXj2F
+	2WI2yfiAbvxoHSzQyuI+5CWNXteweiQcUX+2rCrI5ZIJIuvl8xwSG2rJ1rd3frw/8kJilJpuD/S
+	WRVApyKW9woDfbb8sjUm/MjSe8LLbIr8BUaADjV+VSWLtIPNXywadAv1Y6oBqGdj/SgxlIRBlct
+	gFuySIfDHdDT33b6Fa2XY4juhZ9/t52WesVfalA/EEjCILFqd4UIxw8+0TypZRCLhgUxSSMIJw8
+	52+U9j2OvWohasCeOMkVBy4v4iEpjXn32NE1k0h6dAgPa5yf9J/AqNXKOsRjk7EcpDwVbmc8J5e
+	8CWFrKks4kflFOQ5klMHDfHUtWiY3ZlPFkSGzV8kzj9tiMNnS7AHAg3lSYAEsbgaLd3PKg5u2cs
 	=
-X-Received: by 2002:a05:7300:2215:b0:36d:3c0f:cc6f with SMTP id 5a478bee46e88-389fc803c93mr13903524eec.3.1797351063112;
-        Tue, 15 Dec 2026 08:11:03 -0800 (PST)
+X-Received: by 2002:a05:7300:6da0:b0:389:abd8:9f74 with SMTP id 5a478bee46e88-389fc946b20mr14019120eec.21.1797351060483;
+        Tue, 15 Dec 2026 08:11:00 -0800 (PST)
 Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a4bf343b5sm2060113eec.15.2026.12.15.08.11.00
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a4bf343b5sm2060113eec.15.2026.12.15.08.10.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 08:11:01 -0800 (PST)
+        Tue, 15 Dec 2026 08:10:57 -0800 (PST)
 From: Weihong Guan <weihong.guan@gmail.com>
 To: Jun Yan <jerrysteve1101@gmail.com>
 Cc: Weihong Guan <weihong.guan@gmail.com>,
@@ -92,14 +92,13 @@ Cc: Weihong Guan <weihong.guan@gmail.com>,
 	mfd@lists.linux.dev,
 	linux-pm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 8/8] regulator: bq257xx: Add platform device ID table
-Date: Tue, 15 Dec 2026 16:10:19 +0000
-Message-ID: <20261215161023.2055073-5-weihong.guan@gmail.com>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 6/8] mfd: bq257xx: Add support for Southchip SC8886/SC8886S
+Date: Tue, 15 Dec 2026 16:10:18 +0000
+Message-ID: <20261215161023.2055073-4-weihong.guan@gmail.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261215141210.617139-9-jerrysteve1101@gmail.com>
-References: <20261215141210.617139-1-jerrysteve1101@gmail.com> <20261215141210.617139-9-jerrysteve1101@gmail.com>
+In-Reply-To: <20261215141210.617139-7-jerrysteve1101@gmail.com>
+References: <20261215141210.617139-1-jerrysteve1101@gmail.com> <20261215141210.617139-7-jerrysteve1101@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -113,9 +112,29 @@ Content-Transfer-Encoding: 8bit
 
 Hi Jun,
 
-bq257xx_regulator autoloads on the RK3588 laptop, with both
-"southchip,sc8886" and "ti,bq25703a". The devicetree has no regulators
-node, so only the load and the probe were tested.
+Tested v3 on the RK3588 laptop with the SC8886 (manufacturer ID 0x01,
+device ID 0x66), on 7.4-rc6 plus the laptop's own patches. 6/8 needed
+its context fixed by hand: 7.4-rc6 still has positional i2c_device_id
+entries and {} terminators in both tables, where your base has
+designated initializers and { }. Your + lines applied unchanged.
+Our own module-alias patch for bq257xx_charger, which 7/8 replaces, was
+reverted. REGULATOR_BQ257XX built as a module; the devicetree has no
+regulators node.
+
+With "southchip,sc8886":
+- The new ID check passes (0x01/0x66), bq257xx binds, and the charger
+  reports "Southchip Semiconductor".
+- Charging works as before. Power came from a 5 V USB-C port (no PD
+  contract) with the DC jack unplugged: online, Charging, 0.19-0.26 A
+  into the battery. The limits read as before (2.496 A charge, 3 A
+  input), but charging at those currents was not tried.
+- The charge voltage register went from 0x21f0 to 0x21f8: 8696 mV,
+  the nearest step below the battery's 8.70 V, where the bq25703a
+  layout stopped at 8688 mV.
+- The charger and regulator modules autoload.
+
+With "ti,bq25703a" the charger reads the same values as before the
+series (Texas Instruments, 8688 mV).
 
 Tested-by: Weihong Guan <weihong.guan@gmail.com> # SC8886, RK3588 laptop
 
