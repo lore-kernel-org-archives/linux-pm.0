@@ -1,88 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339453;
-	b=gg8tcsnkyH92Ej29ziwHbYXng06UMRgOun7qtYhOYCz764ugtGXNGKUNYz5iBUKYVmam
-	 1dqS7GkmJhZ/+ArCzRBY8EYA89NnG7FsyxeBnUz/6cK4AEvJGjgwHgMJX1G639PqWYNru
-	 zQ4ic0pTyMp1XR5nh58TwOSRKX4uJUkEn2SikDBNm5ODvpymONEC9Jh9tumEdCnhTIDXz
-	 RYvg5fuuoKVvuu633h3BQg04ddRr/GyuBuNjq09sGmceDuzG8V/LOh4apkpBW0KUMI3Kv
-	 OqVUhIisT9AtDby9VWqzn25xOyC4K0c40fWj35JbmmaAFle43n53UFUC87KhVQjpE1Q==
+	t=1797339874;
+	b=Y6qojjJTUyY05mUiSjGlmSAB6qIV8SR6PXFpxcZc+A3UxBy0byfCJXQZLYkF922dKxNj
+	 V0sJ09r/6bYFXUfnVmorjBjw8pXUdIJgs3H+4XtF1r255id9ck2+AIL1UEX9Ur5CvlkyY
+	 WLVLDVgnzktb04ewNgq69NR7QYNmk3irD9s3y/JP4Z4YknshevQFOFWovUKByHgAxIWj0
+	 5lKvCBS95gLRUsTzhT4bl71NRD7v/4dWfEW5DxaQSiXWsLNcSTeTXQaq+1gz6lC4wn18d
+	 YbWMoMXiubopKy9wF+/rUrbSOf52IdoDxL269uLkPII3Tpb3WHVvHlpF+yQpWkUsamQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339453;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=/DednWtx5/15+B8OI+MtKKhIBDfBbctJH8JMVZ891Yk=;
-	b=yVmqT++TqZHjjTkJ5I+mWHyBNM1pBNx0d42PDki8BLTi+vaHAlNsOrT/T2X7mJPGD5Es
-	 9O0EkSYHs/UJ9hA85SDajoHIVEMvcLLjgA2HUWY2J1GqBUeuD+J41T//Kr+upibQe20rX
-	 4ETTUP6krp9sw1peG8sj7+6XZLXrZr5/FkVW9VdrExFF/rCUpcSJ9o7OOjPNKk0oKx3Va
-	 n6koNM0Et/aKnpHKp+D15noWKDdYxudSptYOAihnjraEpyxDLUgMfq1UQhxOGr5Q3Jph3
-	 LwMqosmCHzwF9PASK49clD19WelDf+lxf9mAeABfgwbO95PnAx+BHK6cQg5GcxWalKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339874;
+	h=DMARC-Filter:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=qWewW76D49hmWr4rdTo55dmP3j5RS7qyJ6TIwD8PI60=;
+	b=mknpQyK+HiW/73Q6PFrNe9LFiqBohwYOEc9/eVbzNPUlO1exkzEa6gqXN5QyxwJf+vjy
+	 znomFXj36kE/TpYullYe9lZamyr4xqQb6cIR1m3nAiOzylGsSs3l+/DZYyR0QQeDBVu9F
+	 hWo1iHLo+jGf7vzQ1DOB4vwJq3DS7A79jNRV29VINT2FtMeSeFkhRIGqOdcLkW8kJzQkY
+	 4M+lBzkKVKlMe3+RMUAR5URybZR3v09sjwVmN+mRqd5xPn6LLah3vwIthHtKhxbRQDqhr
+	 z+N6Znv0SufhPcOxuWIgm05CI7HYySRE26Xddr6uCgmiWRRXZwTn+Ttd9Y/S1hOON5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=UgXbyAs4;
-	arc=none smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ypePDVkL;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36E4B606A682
-	for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 12:57:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36E4B606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 327AA606A32D;
+	Tue, 15 Dec 2026 13:04:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 327AA606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=UgXbyAs4
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1e8so801817a12.3
-        for <linux-pm@vger.kernel.org>; Tue, 15 Dec 2026 04:57:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797339452; x=1797944252; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/DednWtx5/15+B8OI+MtKKhIBDfBbctJH8JMVZ891Yk=;
-        b=UgXbyAs4bzrpmK+sgcIC5J594gugtMWwJcl5//WJMjp6d8I/4FTNBFbDie35lIMkqE
-         VV1KWAdIVmsDpWw+GFIphNqINi/E2a2xc0Hg2SG9rTfJRszeY+BiMwpu6yzTaAoT1oXY
-         X2JUs++nf2mLqMxzPCwj9PSuo5cY1gnETG06+poHC9qh8dz2dKxbelvDLXeziXWTdEVz
-         Kj64NECndy2W6oCG/JDO52iKSFLw8lyeLb9zJzFY6wVpwQBWOTnY/5b9DRda8/C/ICVa
-         CfvBD8S7l3Nld+88Bi9cWWxYUuOluzyhf650hL2zjZ0foGWehdKi1IY2N3nqrz100rcm
-         mtdA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797339452; x=1797944252;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/DednWtx5/15+B8OI+MtKKhIBDfBbctJH8JMVZ891Yk=;
-        b=cK3+qAf2YCSOC6GkM/Fngz+olydH3LRLM3ocgGmxXuy0xoX8CPQZrfuKyJisXvuVkJ
-         ykXuTs9LKGHRSw8Xno7cgQJMJqX3nbHfVbzXxdJ5PBGH8IbmrWYui8D0SycMQSIzb2ty
-         fcaPCqT+jER3rpUP+z6BZ+ujCOtFpy+eKbB10oJO3YgpzgYHt9YzMvh3v0912nw6NX4g
-         qK2vSjxoD/+dLTeyI7zz8iBow+KCFHydu+POdLpgdprY2oJv6NDuD3gwYRw1ojqOQ68R
-         taFQ4PCvdDWhPskfqGvTxlQb06Sv5FK8wd/aCTz2DCItHtRQ47M4A0DReYwf7iDwEhqa
-         sRog==
-X-Forwarded-Encrypted: i=1; AL+hErEKn7L9oSU0zVW1MRu/Jb9efI9ToySa8v7Hw6sMJpbRzUyz1IQm28DsXVxAO5rvKuB889kveFSqhQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGl32eSeUdB2mUMaQhJxw9jbUvFZT/xnbneld9hIi3kQLlxZ5Dx
-	SvYOxRjir2cEGHMCUnTTMfCEqa99EFbC5Pn/3oyZvq/fCCQhZw9YYj8QE9JpkIau9d4=
-X-Gm-Gg: AZFdTZclV0TQ3jigPT0flmQ7MFWzsRCJSah09d/CmSvuk7/7KzpA7h8tU9B7p0klk8b
-	N9SC2dPC13RjDIcEv+r1/z4Ub8InuBCI7QGimEgE0kE95QNGyNFS28LQm5KoEftvCTePm17xkyt
-	uH5kj1aaF6/8qclbUXJG/84iNkuFCyndmSBrI/FSv74ydLt+Bwd7Y5XGGsLQsd6r8ILK/Cqm0kv
-	gVVDZXMqekfOpwarpunWeTII1Z/+urZ0mxFLhK/6S6AWpvBmCcQsKH0ZqcXwYt0YKHIQXr3DA2r
-	+zWXrvhL/GiKb3CMUV9ZEbAOgh4VONGvFtvZDeQCvd37W9LuekHjsVJh5IHA8HtWMzKyhUsT7jD
-	iP1KWjmGkI2IWAnz1qBF1FLSDPGvWTR3FXodbKLr1kI5TJaOK8zevL3e7soBlvA+GB3ibL/Z5q1
-	XIbhRTCxsSWuWolbVWhR5Dltt51etX4Ff3buIGSJvdzctRxoFubuA94WNv3qg6RGoT8RxOSSkMH
-	VTYZQz9b2lCaRYMr+sNN75pug7/u4Qe2ixwUB4D0BtS7c3nILmRJ/kWtmr0cF4qV4yyCYOZ0zYa
-	Sb+YK6DYZOV0eEwO6kSUv1WGyGkv+CIoVmS1QZibchs65HpwT1QOJOVm2cW8/m5V0/e9/8wo2z9
-	XAYrK10k47WYzp5/66V8BDeHP4e/3TXSfxXBCs9Q=
-X-Received: by 2002:a05:6402:28c9:b0:6ba:b1ea:398f with SMTP id 4fb4d7f45d1cf-6c3c5aee06bmr5265443a12.10.1797339451494;
-        Tue, 15 Dec 2026 04:57:31 -0800 (PST)
-Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805650f89sm617405a12.12.2026.12.15.04.57.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 04:57:31 -0800 (PST)
-From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Tue, 15 Dec 2026 12:57:27 +0000
-Subject: [PATCH v4 2/7] firmware: samsung: acpm: add TMU set_hysteresis op
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ypePDVkL
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jpchD2Nh9zKsY6;
+	Tue, 15 Dec 2026 14:04:28 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797339868;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=qWewW76D49hmWr4rdTo55dmP3j5RS7qyJ6TIwD8PI60=;
+	b=ypePDVkLWpHvkbg4Mv9kxyqwWLuawEzcM6Q34HU4LPl7wxVVbw5J/LvzGzdHwCvYDBuWkA
+	vZzmS4ifBiHRB7ehCwz5P75KegT5zJDVzNyiib/bP3guSC76G7+ywy69serExtWo47OQXN
+	XjtxSliz/TuLf2myJ34OQwNJnJxtrvZrT+LoCmBTOUTzSRc/e8uUBUpOrk7uUqvCMa26qa
+	zpIg8PDnWjHsNRx7qCkHJmRxBncjM4sALC/ZYB9fvHz0YOP4P5mAZRDqVzUR9/3TorrM0g
+	3K+VwP28vYtq212ZNTNMAtzaHZXW9QWfF5gRmfqS8lmXcnwojJKd0l9AtHH58w==
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -91,153 +59,159 @@ List-Subscribe: <mailto:linux-pm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261215-b4-acpm-tmu-irq-storm-v4-2-46402d9fa4d8@linaro.org>
-References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
-In-Reply-To: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
-To: Tudor Ambarus <tudor.ambarus@linaro.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, 
- Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Alexey Klimov <alexey.klimov@linaro.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Christian Loehle <christian.loehle@arm.com>, 
- Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
- linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-X-Mailer: b4 0.14.3
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 21:04:13 +0800
+Message-Id: <DNLBSXQNSW9X.LKB8L9DCKZ8P@mailbox.org>
+Cc: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>, "Shuwei Wu"
+ <shuwei.wu@mailbox.org>, "Andre Heider" <a.heider@gmail.com>, "Vincent
+ Legoll" <vincent.legoll@gmail.com>, <spacemit@lists.linux.dev>,
+ <linux-riscv@lists.infradead.org>, <linux-pm@vger.kernel.org>,
+ <linux-clk@vger.kernel.org>
+Subject: Re: [BUG] SpacemiT K1 (Orange Pi RV2): crashes and hangs with
+ cpufreq-dt DVFS, stable with a single OPP
+From: "Shuwei Wu" <shuwei.wu@mailbox.org>
+To: =?utf-8?q?Imre_V=C3=A1radi?= <varadi@v-m.hu>, "Yixun Lan"
+ <dlan@kernel.org>
+X-Mailer: aerc 0.21.0
+References: <20261214095908.40719-1-varadi@v-m.hu>
+In-Reply-To: <20261214095908.40719-1-varadi@v-m.hu>
+X-MBO-RS-ID: d70928c60be52627c03
+X-MBO-RS-META: 3e6h9xa43ean1kcg7n4wphxf8khppz9g
 
-The ACPM TMU protocol has no helper for the ACPM_TMU_HYSTERESIS (0x16)
-command, so all eight threshold slots of a zone keep the firmware's
-default hysteresis of 5 K.
+Hi Imre,
 
-When a zone is enabled, the firmware programs the falling comparator of
-each slot to threshold - hysteresis. A client enabling a slot's
-interrupt therefore always gets a falling interrupt 5 K below its
-threshold and cannot adjust it.
+Thanks for pointing this out.
 
-Add acpm_tmu_set_hysteresis() and expose it through struct acpm_tmu_ops.
-"thermal/drivers/samsung: acpm-tmu: fix IRQ storm" uses it.
+On Mon Dec 14, 2026 at 5:59 PM CST, Imre V=C3=A1radi wrote:
+> Hi,
+>
+> I am reporting crashes and silent hangs on an Orange Pi RV2 (SpacemiT K1)
+> that go away when the CPU frequency is fixed. Since the CPU scaling for
+> this board is now in mainline (k1-opp.dtsi + cpu-supply in
+> k1-orangepi-rv2.dts), this probably affects mainline users as well.
+>
+> Caveats first:
+> - One board only (Orange Pi RV2, 4 GB).
+> - The kernel was 7.3.5 with Armbian's SpacemiT patches plus some
+>   out-of-tree additions (watchdog driver, Wi-Fi/BT DT nodes). However, th=
+e
+>   K1 clock and OPP sources were identical to current mainline (v7.4-rc6):
+>   drivers/clk/spacemit/{ccu-k1.c,ccu_mix.c,ccu_pll.c,ccu_ddn.c,
+>   ccu_common.h} and arch/riscv/boot/dts/spacemit/k1-opp.dtsi, compared
+>   file by file. cpufreq driver: cpufreq-dt (dt-platdev, "spacemit,k1").
+>   None of the Armbian patches touch drivers/clk or drivers/cpufreq.
+> - I have not reproduced this on v7.4-rc yet.
+> - Firmware: OpenSBI v1.3 (SBI implementation version 0x10003) and U-Boot
+>   from the Armbian image.
+>
+> Symptoms (with the stock OPP table, schedutil governor):
+> - At boot, ~19-22 s, shortly after userspace switches the governor from
+>   performance to schedutil: "Unable to handle kernel paging request" on
+>   valid linear-map addresses (a 2M RW leaf mapping that is present),
+>   several CPUs faulting on their own per-CPU data, often on IRQ entry
+>   (add_interrupt_randomness); then "failed to stop secondary CPUs".
+>   Also SIGILL on a plain "bge" instruction and random userspace segfaults=
+.
 
-Signed-off-by: André Draszik <andre.draszik@linaro.org>
----
- drivers/firmware/samsung/exynos-acpm-tmu.c         | 29 +++++++++++++++++-----
- drivers/firmware/samsung/exynos-acpm-tmu.h         |  3 +++
- drivers/firmware/samsung/exynos-acpm.c             |  1 +
- .../linux/firmware/samsung/exynos-acpm-protocol.h  |  3 +++
- 4 files changed, 30 insertions(+), 6 deletions(-)
+I was able to reproduce a similar issue on my OrangePi-RV2 running
+mainline v7.4-rc6.
 
-diff --git a/drivers/firmware/samsung/exynos-acpm-tmu.c b/drivers/firmware/samsung/exynos-acpm-tmu.c
-index c68d60b4c0b3..c92ab9a00e2a 100644
---- a/drivers/firmware/samsung/exynos-acpm-tmu.c
-+++ b/drivers/firmware/samsung/exynos-acpm-tmu.c
-@@ -26,6 +26,7 @@
- #define ACPM_TMU_INTEN		0x12
- #define ACPM_TMU_CONTROL	0x13
- #define ACPM_TMU_IRQ_CLEAR	0x14
-+#define ACPM_TMU_HYSTERESIS	0x16
- 
- #define ACPM_TMU_TX_DATA_LEN	8
- #define ACPM_TMU_RX_DATA_LEN	7
-@@ -115,20 +116,20 @@ int acpm_tmu_read_temp(struct acpm_handle *handle, unsigned int acpm_chan_id,
- 	return 0;
- }
- 
--int acpm_tmu_set_threshold(struct acpm_handle *handle,
--			   unsigned int acpm_chan_id, u8 tz,
--			   const u8 temperature[8], size_t tlen)
-+static int acpm_tmu_set_data(struct acpm_handle *handle,
-+			     unsigned int acpm_chan_id, u8 type, u8 tz,
-+			     const u8 *data, size_t len)
- {
- 	union acpm_tmu_msg msg = {0};
- 	struct acpm_xfer xfer;
- 	int ret;
- 
--	if (tlen > ACPM_TMU_TX_DATA_LEN)
-+	if (len > ACPM_TMU_TX_DATA_LEN)
- 		return -EINVAL;
- 
--	msg.tx.type = ACPM_TMU_THRESHOLD;
-+	msg.tx.type = type;
- 	msg.tx.tzid = tz;
--	memcpy(msg.tx.data, temperature, tlen);
-+	memcpy(msg.tx.data, data, len);
- 
- 	acpm_set_xfer(&xfer, msg.data, ARRAY_SIZE(msg.data), acpm_chan_id,
- 		      true);
-@@ -140,6 +141,22 @@ int acpm_tmu_set_threshold(struct acpm_handle *handle,
- 	return acpm_tmu_to_linux_err(msg.rx.ret);
- }
- 
-+int acpm_tmu_set_threshold(struct acpm_handle *handle,
-+			   unsigned int acpm_chan_id, u8 tz,
-+			   const u8 temperature[8], size_t tlen)
-+{
-+	return acpm_tmu_set_data(handle, acpm_chan_id, ACPM_TMU_THRESHOLD,
-+				 tz, temperature, tlen);
-+}
-+
-+int acpm_tmu_set_hysteresis(struct acpm_handle *handle,
-+			    unsigned int acpm_chan_id, u8 tz,
-+			    const u8 hysteresis[8], size_t hlen)
-+{
-+	return acpm_tmu_set_data(handle, acpm_chan_id, ACPM_TMU_HYSTERESIS,
-+				 tz, hysteresis, hlen);
-+}
-+
- int acpm_tmu_set_interrupt_enable(struct acpm_handle *handle,
- 				  unsigned int acpm_chan_id, u8 tz, u8 inten)
- {
-diff --git a/drivers/firmware/samsung/exynos-acpm-tmu.h b/drivers/firmware/samsung/exynos-acpm-tmu.h
-index 8b89f29fda67..960bbc86afc8 100644
---- a/drivers/firmware/samsung/exynos-acpm-tmu.h
-+++ b/drivers/firmware/samsung/exynos-acpm-tmu.h
-@@ -17,6 +17,9 @@ int acpm_tmu_read_temp(struct acpm_handle *handle, unsigned int acpm_chan_id,
- int acpm_tmu_set_threshold(struct acpm_handle *handle,
- 			   unsigned int acpm_chan_id, u8 tz,
- 			   const u8 temperature[8], size_t tlen);
-+int acpm_tmu_set_hysteresis(struct acpm_handle *handle,
-+			    unsigned int acpm_chan_id, u8 tz,
-+			    const u8 hysteresis[8], size_t hlen);
- int acpm_tmu_set_interrupt_enable(struct acpm_handle *handle,
- 				  unsigned int acpm_chan_id, u8 tz, u8 inten);
- int acpm_tmu_tz_control(struct acpm_handle *handle, unsigned int acpm_chan_id,
-diff --git a/drivers/firmware/samsung/exynos-acpm.c b/drivers/firmware/samsung/exynos-acpm.c
-index 15d2f708b0c7..383b27235eb9 100644
---- a/drivers/firmware/samsung/exynos-acpm.c
-+++ b/drivers/firmware/samsung/exynos-acpm.c
-@@ -689,6 +689,7 @@ static const struct acpm_ops exynos_acpm_driver_ops = {
- 		.init = acpm_tmu_init,
- 		.read_temp = acpm_tmu_read_temp,
- 		.set_threshold = acpm_tmu_set_threshold,
-+		.set_hysteresis = acpm_tmu_set_hysteresis,
- 		.set_interrupt_enable = acpm_tmu_set_interrupt_enable,
- 		.tz_control = acpm_tmu_tz_control,
- 		.clear_tz_irq = acpm_tmu_clear_tz_irq,
-diff --git a/include/linux/firmware/samsung/exynos-acpm-protocol.h b/include/linux/firmware/samsung/exynos-acpm-protocol.h
-index c6b35c0ff300..8d4d3f5a33a8 100644
---- a/include/linux/firmware/samsung/exynos-acpm-protocol.h
-+++ b/include/linux/firmware/samsung/exynos-acpm-protocol.h
-@@ -41,6 +41,9 @@ struct acpm_tmu_ops {
- 	int (*set_threshold)(struct acpm_handle *handle,
- 			     unsigned int acpm_chan_id, u8 tz,
- 			     const u8 temperature[8], size_t tlen);
-+	int (*set_hysteresis)(struct acpm_handle *handle,
-+			      unsigned int acpm_chan_id, u8 tz,
-+			      const u8 hysteresis[8], size_t hlen);
- 	int (*set_interrupt_enable)(struct acpm_handle *handle,
- 				    unsigned int acpm_chan_id, u8 tz, u8 inten);
- 	int (*tz_control)(struct acpm_handle *handle, unsigned int acpm_chan_id,
+As Natanael pointed out in [1], both CPU clusters share the same regulator,
+but neither has registered its initial voltage requirement at boot.
+Scaling down one cluster can lower the supply voltage below what the other
+cluster stiil requires.
 
--- 
-2.56.1.987.g2ec0ab4260-goog
+I have posted a patch series [2] to address this issue.
+With the patches applied, I could no longer reproduce the crash in 15
+test runs.
 
+[1] https://lore.kernel.org/spacemit/20261111130430.10359-1-ncopa@alpinelin=
+ux.org/
+[2] https://lore.kernel.org/spacemit/20261215-k1-cpufreq-fix-v7-4-rc6-v1-0-=
+a0a03cd70564@mailbox.org/
+
+> - Later, under fork/exec load or just the normal workload, a silent
+>   hang after 37 minutes to ~26 hours: no oops in the console log or the
+>   ramoops record, only the hardware watchdog resets the board.
+
+I have been testing this on my RV2 with the patches for 3h so far,
+but haven't been able to reproduce the hang yet.
+
+I'll extend the test duration and try to help resolve this issue.
+
+>
+> Load used ("churn"): two loops of
+>   while :; do dd if=3D/dev/zero of=3D/dev/null bs=3D4k count=3D1; sleep 0=
+.01; done
+> (the second with sleep 0.05), roughly 100-200 fork/exec per second; no
+> disk I/O.
+>
+> Results (measured, same board; boot series reboot the board and check
+> for kernel faults ~5 min after boot; numbers are failed boots / total):
+>
+>   configuration                                  failed boots  load test
+>   ---------------------------------------------  ------------  ----------=
+-----------
+>   stock OPPs, schedutil                          6/13          hang after=
+ 14.6 h (a)
+>   stock OPPs, schedutil, max freq 1228.8 MHz,
+>     buck1 fixed at 0.95 V                        -             hang after=
+ 8.2 h (b)
+>   stock OPPs, schedutil, all OPPs at 1.05 V      0/12          hang after=
+ 37 min
+>   stock OPPs, performance governor (1.6 GHz)     0/12          52 h clean
+>   single OPP (1.6 GHz) in the DT                 0/97          48 h clean
+>   single OPP, later build (c)                    0/36          24 h clean=
+ (d)
+>
+>   Variations under schedutil that did NOT help (failed boots / total):
+>   ASID allocator disabled 5/10 (4 kernel crashes, 1 userspace segfault),
+>   4K-only linear map 2/4 (series stopped), CLK_IS_CRITICAL on the CPU
+>   clock parents 9/12, reserved-memory changes 7/12, delaying the start of
+>   tailscaled 8/12, removing zicbop from the DT 7/12.
+>
+> (a) an earlier build of the same tree, churn load.
+> (b) normal workload of the board, without the synthetic load.
+> (c) adds an unrelated 8250 patch; same kernel config.
+> (d) churn load, with the Wi-Fi and Bluetooth drivers loaded.
+>
+> What I infer (not proven): the problems are tied to the use of DVFS, not
+> to the 1.6 GHz OPP or to the voltage alone: a constant 1.05 V fixed the
+> boot-time faults but not the hang under load. Note that every stable
+> configuration ran at 1.6 GHz; I have not tested a fixed low frequency, so
+> frequency transitions and the low-frequency clock configuration itself
+> are not yet separated. I can run that test (e.g. a single 1228.8 MHz
+> OPP) if useful.
+>
+> For comparison, the vendor kernel on the same board (Armbian "current"
+> 6.18 SpacemiT build; its config has both CPUFREQ_DT and
+> SPACEMIT_K1X_CPUFREQ, I have not checked which one binds) has run the
+> schedutil governor with a 614.4 MHz - 1.8 GHz range since mid-November
+> without these faults (it has an unrelated NVMe problem after warm
+> reboots).
+>
+> Questions:
+> - Is there a required sequence or errata for changing the K1 CPU cluster
+>   clock (the ccu_mix frequency-change/FC path) that the mainline clock
+>   driver does not follow yet, e.g. switching through a safe parent or
+>   extra delays as in the vendor driver?
+> - Has anyone seen this on other K1 boards (BPI-F3, Jupiter, Muse Pi)?
+>
+> I can test patches on this board. Logs (boot oopses from ramoops, the
+> series results) are available on request.
+>
+> Workaround in use: a single opp-1600000000 entry in both cluster OPP
+> tables (deleting the 614.4/819/1000/1228.8 MHz entries).
+>
+> This investigation (running the boot series, log analysis, and drafting
+> this report) was done with the help of an AI coding assistant (Claude,
+> Anthropic); I have reviewed the content.
+>
+> Thanks,
+> Imre
+
+--=20
+Best regards,
+Shuwei Wu
