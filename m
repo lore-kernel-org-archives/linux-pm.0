@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440381;
-	b=FWS1bt3ybRo53zNMeDlq4JiTNdJQy1rFQjrsbqLEirL4e7dttF9utVFBVS9t17COS4ls
-	 8b1m2AvdAcsG1rM+tfB871EsCfFA9/Vs0xsQ57qhdtJC/qkgR/N2GpDCLTwPWhqQwqfbJ
-	 pNJ5Xk/no66em8UMMbPEdFUCltPbPdbu4wv/UkKwwUM+BPdSkUNRXMMEoU2+HhXk7d2fU
-	 QnFMIdhU05Ydun0lO3vk8tYrYKcSB01d2VHI/GcCd2p4VErJ+6/MLOU/TijWqDOQy42au
-	 9P9UBcsASGtifU8IWFL85gznHLgQHHY+83NhA9gI5n9zIdn5bAUcQT32xvu6NNX5+Rg==
+	t=1797440500;
+	b=ejoSQmgmjhu7fhJRdX4ezblXLK7MhWsn3VpLkKpHtaAPL09/tnJJrbjhpUZeSQ+ycDRX
+	 opWW+RT1Eursn3nWa7Xp9AGFt70gOXSKdZEkjNmi26m/hFzMGFSa1+92l7G7T+dgaLtXl
+	 WXpYxLpCH4YLIO8itkj7VzQFBrf3cuFcaFxfSLvUazmTWQ4SI9H24SI0CwEQtuzOLLjiz
+	 6tbka2Babd4Kb4lLg812gk6/8wNYmyA/Qs/X2rOv6KuQucokYNaX66VMbMztUTlAR+8cO
+	 +Lky3OvgCrX0qY6lQECfBjTLdfSRCEsS2oeLvFXOR6SqVwdRNpNta23DG12XWqlESrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440500;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=QeTk+zAVG9gJ/bXXnFlVbKNwipknNLy3jtswmlBDZuk=;
-	b=AuWU9ClqAVAmvQXXlJiha5e1908KDCw6k294SkaKVZkUUpyAqre+H5Y1JdwnH8W33gNC
-	 R2x5NXfgJ7jXzWngu4LcAlyRKHh5z64XY6L3hHChSeiFFEQqCNIcH5Hrtk5fjV+6fwhrD
-	 pAx32ZBfnc9YdHnKhibAn996BPRdO0UwixK9A2rNXDBz7bYn9BkEPwjQgDLnZMqCA8X9p
-	 QiwGWfMBAneAluRxIvj5CnuGwntggCKuQICPxUj8JEJeJxxOa1YZO+uiRh2sj5w6o19vd
-	 BUywxrwXHteQVk4jvDOfmbH/1Xbe9sN9Trn++rWKmDcX123wthFn/4tSyzq7HNzVPEQ==
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=TeZAIAo3nx1oOLfDmyEhpvVVddDhP53lljBbPUBqtgc=;
+	b=5WDEMYOBKFSJaDzJ/mWo+idxEPz67WPnQ17kJ9fCknFnXmfaugs4FFNGhx+bx3Wdbi1z
+	 PDKaqkC/xF9CIdDGcDcrwuZoS3dEAA6Kp6xyghTLDkM1/MyN5dYZKbchRsDJubd9xUb8j
+	 BCdcg8ylw6rEDmjKq7Abn0qfa4rqvYDnHtGdEbXyByy8J5L1PjJV+BTOXCzs7jy/qBIBM
+	 fz51GtIdSMcVi2U+hlhEC/ubZWaTiO7rwHHq2GbbOtYRRc3mCXJSTbqVWW2llTOjLN1qI
+	 jIRejRULqxyaoatprPEFwle7SOz9NZ1RIjMIv3mb+HjaJX74YLzO862BcVq4q/dyr/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ISrBu9CN;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JZvl1z8k;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5002606A327
-	for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 16:59:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5002606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31AC606A337
+	for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 17:01:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C31AC606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ISrBu9CN
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so1125495b3a.3
-        for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 08:59:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JZvl1z8k
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8b2382bf051so1228271b3a.3
+        for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 09:01:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797440380; x=1798045180; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QeTk+zAVG9gJ/bXXnFlVbKNwipknNLy3jtswmlBDZuk=;
-        b=ISrBu9CNfO4veK20gFGCSzJxFN2dDkrZ0nz/helaZkefIi0ULK65jvLlN4S+sDXJAy
-         QlqB/I7XHQ9ZGDWgRoPbATd/YPaUiqXNa9u6y3QlZkhTCU3ipwyirwGr0egI+Ee032A4
-         0X7GegqC8IzP/w3S29Tj9ZT9JDsm3YwAhGMY2NpkgJpXBNAVfwKWRDBeQT21tOI3iwTS
-         IlCVu9ApqT6dh+RJydWXP+fMbXc5DEjA1gTdUoVz8GIgB4HxqEqBpO7GR9t18fcgGtAs
-         HW37dZrcaM2pBZGKm5TqTwYlhJJQD0K/DCjxKpUJH9s32K89tnEe2is1n6LWwHCag54b
-         T/NA==
+        d=gmail.com; s=20260707; t=1797440499; x=1798045299; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TeZAIAo3nx1oOLfDmyEhpvVVddDhP53lljBbPUBqtgc=;
+        b=JZvl1z8kW2V2bOD4se95DIgiX7PtCEaE2ShKg/PNFQY7EzKCavvtvrRolwE6uqEDIs
+         3ekD0ono+4sS6TdHvca3jj7ztHb31puWFM5xrc75Vz3kcQQtjysmhvjn5JDFUBlhcaTL
+         XIc8yY7PBLBJSxv1hYPybNNDlDlT5QY3LOLF61HoV6ey2EWC/YPZ6aLnLVQuLqIwWkQ4
+         8/FiE1ozbvRMkdnW0YR/743amhe0P1hD/Sl74pQFo/Wu+L7QRgGWQifpvSt0yKTIMggU
+         ZDyf8uTIKQvHwpxkalqd1iLleH3W+8GHzxhLnPGg+oN5tTf4uu300yLvljo43cagMdOW
+         xKSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797440380; x=1798045180;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=QeTk+zAVG9gJ/bXXnFlVbKNwipknNLy3jtswmlBDZuk=;
-        b=IJIvwE7pM6ZXRKoE+F4AvBn9/Ef4Fmls68uwvqtYGdITpdEUku8mSHMxMYVK5/h/ot
-         tIHvOm1LczibQwGMIDPqE2DyDQXrScbXlKOgRfrqppWPG0IaAkzxhFN5j78gotiVc3TN
-         +kHPgHYjnhM9JWdaezyHt+8IfCwimoBwDKntMJW7vLj0KtKVbK7uqIjBbMJVmgw5dRiV
-         sQXPslzgDRUZlR4bE6+qNzqGEYQtd6G2IQ8/G/eyJGuqZPUlnbOc2uGzeTlYfokc1Kqc
-         fZcD5FkxrU1wSH+tn275OFU1R7YR4Ab+BTduFgFKMSr4brO1ZJDJcVmww5JtltOwEKhM
-         fiDg==
-X-Forwarded-Encrypted: i=1; AL+hErEP/zHbJVxXz5FGw3iMAeoU4cyeFY0i7ACIFz0XpKeiQesu5Wh1dj4EuNYdcu9m80p5BJ/qMyn3ig==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEkQs0Tk4p1jEhWSVzgJJds1xys3VXq4Ysu2eoLsBygMM6aqkX0
-	8WPF/aPa7cx2qEVisj5iUiv53a3eO8ro/BByBnMo+bwQ9Uc77AQyxyE7
-X-Gm-Gg: AZFdTZdBM/uFGp+CFX/Jkv99ImEUGYskA7XH8TvF78Yqt/HUE4Y5dd7TxXOzMf7cDHX
-	GgeIag390T48Kh5Ei5n9pXHyp/mhpjWde+4GcxGkIHv25SXAWtVHhQdOzZq8+qkDFOOVOQJYVM6
-	vDBKKboLX7HmQWVp9gYryIzVMiYVVdMRooBPws8x9Ywuadfrl1m3h5eE1rtJnyLj1Mlht48ehdJ
-	4KtHShWpJtDQBYvw39RHCoZwmKjdDfWB89J3aRVurROnr1oAT+PjgK8vF1Uc9j78lBlRQ9mgYv7
-	5ZmUdyiiWhiHfUgbtRG8tTdPEL351rsw3rZZFVRXflKPGm1SvU5h2C3w7gKlO/Qk8jsR3UNMd1Y
-	1vYU/jlXfPAH/FdJYdu8CW/JOMXqomA1v/l6PT3LUm9Hm3tdMybbeUgyWyKCfHBfcWxiPcZKUa1
-	2RDTCbowD6T7WoSA9S4K0fgAiV/FRDxLDyFLtaW0wahN0kHVv9E/nL5o7Fi3zYLCOSotk2RpZj/
-	/Ggn1BNumXCXRes10DuxxVf5maxkkZFEEfaP2gJBp1a4d67Kpu9YD+E0gsP9eytRUoqJSkpMtsb
-	D77y/voVyWW8yGeHpCsTrkUjJdmszMKSfM2/1doSkgse9lc=
-X-Received: by 2002:a05:6a00:408f:b0:8e2:a5ee:b3bc with SMTP id d2e1a72fcca58-8f08c547ba1mr2780461b3a.19.1797440380039;
-        Wed, 16 Dec 2026 08:59:40 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797440499; x=1798045299;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TeZAIAo3nx1oOLfDmyEhpvVVddDhP53lljBbPUBqtgc=;
+        b=H61uDsjxWhLZgCBWwqajJO8OBnG8Rg8G7WcV1z2pjyg6fKKfkQq1SB0RBVMlGkzJp+
+         cr4CSUoHsmK+7n7zaMnSy5rhEnVMxVnzoqFPyw5iboXvBp+QnYJREn7bvqBfqVFh/MNF
+         IKxQr4ZLxNXlSE1VqBz8y7OTjwcuQLeWRcjZ7Piq6bdY5KltrpbwWAgSNM1KkNv2cZWM
+         VS7NNwtXYh/b/+YcAPZhvy4sFC/r1JT5p7YzyxREbU9RWHSOXY3Zw2gzkFkLdWGQJT7q
+         fvhrITXX4z8TsbffVPD4G4ql3Gu8p2mCMfl3NIaIligoe6paT6O4nhugpIeGqdw+3ZDg
+         8iXQ==
+X-Forwarded-Encrypted: i=1; AL+hErG131hizHd+Ug8OEQRDnsxXc+ZUMaNrE2y72u4flZWcDjgsOoyEjWNfsnBR6Lv1eP4dUUxhnvzTQg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG7T9ZoGgVYkPTSh4Xc8G2JXSQLeluvOELyFry6WImSqmbclzCi
+	T+wZ2ARYcwdFwll3B+dHGipdLcAbmN6v9uMDQle3oOLRqFzmfh8/e/Dn
+X-Gm-Gg: AZFdTZec0sDXUxa84u6lT0bhfxQqCZ9SIUiJE+DAUZfoeb9sCvOhCWiWKV9dzcYtHnh
+	xIEL+cvVgGM/PhAsI8pyYEWDbELrnKYBsVAp5mJ6m84dM14dZQHjdKCTBJPUlh/MJ7p6DRZXb3A
+	YtnJBOo2kdK/kqUpssqfH3+WaWLdsrUZqN9+SYrua/Ctus5JCOIiOLHnygynfpGzDCeaLpapodt
+	94O8Xr79R4svJhsL5fK833U4++YxM6wHkEWW7jNryZHqApUfNsGfH3Zktnz1pR9/f0sraIJ9Uih
+	CRGlc+zKDTxuMBTtKdXu9jS6du5DTfFykgeM4lICAaOF2d2YlbSjdt5/E+9p6kzuBxvSLBiVLCh
+	07L0CJd2cO/mLDpJl+OJlta7UMEwcyXQ8ILlasjB4DqCW7vWmOk7oD1QiD2HN+UZEIxA70Y4DS0
+	HYzd2lw+GlsYlinvgCd50tfDiZC3JlTyH98VxtZNfC7i6gJPqmALhvflCOJiaI9xgtdM20HNvsE
+	QbC6B6hlMHgUuO8EtGnYgXY/nEpv65TVgDF8w9TUHrJS55dxM4tRRaF98WOl0jQyQRpBJzkcjPK
+	usBNoOugI67pnpE+blYvV50a4CHz8T5Bv9IWE4k3IQWVCCw=
+X-Received: by 2002:a17:90b:2252:b0:3b0:d35d:bb86 with SMTP id 98e67ed59e1d1-3b94c958c4cmr2430184a91.15.1797440497489;
+        Wed, 16 Dec 2026 09:01:37 -0800 (PST)
 Received: from duge-G3-3500 ([138.199.21.229])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703654sm5984035b3a.19.2026.12.16.08.59.30
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc445sm11263364a91.14.2026.12.16.09.01.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 08:59:39 -0800 (PST)
-Date: Thu, 17 Dec 2026 00:59:27 +0800
+        Wed, 16 Dec 2026 09:01:37 -0800 (PST)
+Date: Thu, 17 Dec 2026 01:01:17 +0800
 From: Jiayu Du <duge1256@gmail.com>
 To: Iker Pedrosa <ipedrosa@redhat.com>
-Cc: daniel.lezcano@kernel.org, rafael@kernel.org, rui.zhang@intel.com, 
-	lukasz.luba@arm.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	dlan@kernel.org, troy.mitchell@linux.spacemit.com, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, p.zabel@pengutronix.de, 
-	me@ziyao.cc, linux.amoon@gmail.com, shuwei.wu@mailbox.org, 
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org, aurelien@aurel32.net, 
-	srini@kernel.org
-Subject: Re: [RFC PATCH 0/3] Add polling temperature monitoring for SpacemiT
- K3
-Message-ID: <bsbtm5afdsu7wkt2dfdqk5fzpftxb5e4wqiuy5q7k734vxrp24@dyqjwlpwjur3>
+Cc: daniel.lezcano@kernel.org, rafael@kernel.org, me@ziyao.cc, 
+	linux-riscv@lists.infradead.org, robh@kernel.org, alex@ghiti.fr, lukasz.luba@arm.com, 
+	dlan@kernel.org, rui.zhang@intel.com, devicetree@vger.kernel.org, 
+	conor+dt@kernel.org, aou@eecs.berkeley.edu, srini@kernel.org, 
+	linux-pm@vger.kernel.org, spacemit@lists.linux.dev, krzk+dt@kernel.org, 
+	linux-kernel@vger.kernel.org, shuwei.wu@mailbox.org, palmer@dabbelt.com, 
+	troy.mitchell@linux.spacemit.com, p.zabel@pengutronix.de, pjw@kernel.org, aurelien@aurel32.net
+Subject: Re: [RFC PATCH 1/3] dt-bindings: thermal: Add SpacemiT K3
+ temperature sensor
+Message-ID: <7ingpfz6ervv3feiyuegkvnnsshkc6ralcmsnhll26nxgxvutn@cjirstucn4re>
 References: <20261204142313.137015-1-duge1256@gmail.com>
- <b34e7630-412b-4242-8f85-ca32b3074157@redhat.com>
+ <20261204142313.137015-2-duge1256@gmail.com>
+ <03623d72-1f56-4d32-b97b-23d0c8d2e2a5@redhat.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -105,54 +104,49 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <b34e7630-412b-4242-8f85-ca32b3074157@redhat.com>
+In-Reply-To: <03623d72-1f56-4d32-b97b-23d0c8d2e2a5@redhat.com>
 
 Hi Iker,
 
-On Sun, Dec 13, 2026 at 06:44:38PM +0100, Iker Pedrosa wrote:
+On Sun, Dec 13, 2026 at 06:50:08PM +0100, Iker Pedrosa wrote:
+> On 4/12/26 15:23, Jiayu Du wrote:
+> > +required:
+> > +  - compatible
+> > +  - reg
+> > +  - clocks
+> > +  - clock-names
+> > +  - interrupts
+> > +  - resets
+> > +  - nvmem-cells
+> > +  - nvmem-cell-names
+> > +  - "#thermal-sensor-cells"
 > 
-> Hi Jiayu,
+> There is a bit of a mismatch across the series regarding interrupt
+> handling: the binding marks "interrupts" as required and the dtsi wires
+> up IRQ 61, yet the driver never requests an IRQ and the Kconfig help
+> text explicitly notes that threshold interrupts are not supported.
 > 
-> I have tested this series on a SpacemiT K3 Pico-ITX board with the eFuse
-> v4 series applied and can share the following observations:
-> 
-> - Both drivers probe cleanly. The eFuse banks holding the trim cells
-> read back all-zero on this unit (which I have confirmed to be unfused),
-> so the driver takes the default-calibration path and logs "Using default
-> temperature calibration" as expected.
-> - All seven zones appear through both the thermal and hwmon interfaces.
-> - Idle temperatures sit at 34–38 °C across the seven channels. Under an
-> 8-CPU stress load, all zones climb to 41–48 °C and decay back to
-> baseline once the load stops. Repeated reads show no drift between channels.
-> - Regarding the initialisation sequence: with CFG bits 25/26 left at
-> their reset defaults, the sensors sample and track load properly on this
-> board. That is one data point suggesting the downstream sequence is not
-> strictly required for basic polling, though it says nothing about sensor
-> accuracy on fused production units. I am also curious to hear what
-> SpacemiT say about those bits, as understanding their purpose would help
-> settle whether the sequence is needed.
+> Could you clarify the intended approach here? If hardware threshold
+> interrupts are only planned for the future (or not going to be used),
+> "interrupts" should probably be dropped from the required list or left
+> as an optional property if the hardware line is genuinely present and
+> you want to describe the hardware completely in the DT.
 
-Thanks for testing both series on the Pico-ITX! It's good to see all
-seven channels track the load with the default calibration.
+This series uses polling only, so the driver doesn't request an IRQ.
+The DT binding guidelines recommend describing the interrupt even
+in that case [1].
 
-SpacemiT confirmed that setting CFG bit 25 enables auto-zero
-calibration. With bit 26 clear, TSEN reports temperature. Setting
-bit 26 selects an internal voltage for debugging.
+Since TSEN is wired to APLIC input 61 on K3 [2], I'd prefer to keep
+"interrupts" required for this compatible.
 
-On my COM260, bit 25 was already set and bit 26 was clear at probe.
-For v1, I've set bit 25 and cleared bit 26 explicitly before enabling
-TSEN. There's no need to toggle them afterwards.
-
-Would you mind repeating the load test when I post v1?
+[1] https://docs.kernel.org/devicetree/bindings/writing-bindings.html#overall-design
+[2] https://github.com/spacemit-com/docs-chip/blob/3ea42a6af47f2595428e2870122829dc5e8fc856/en/key_stone/k3/k3_docs/k3_usermanual/07_interrupts.md#L82
 
 Best regards,
 Jiayu Du
 
-> 
-> Tested-by: Iker Pedrosa <ipedrosa@redhat.com>
 > 
 > -- 
 > Best regards,
