@@ -1,60 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797414687;
-	b=4KMsoj+HIH6yjGJtZlRZdl0XxB8JOVR5/VJFT3eFluqeYKIl9iU2VC24QJX89s1K0Mwc
-	 4k9d/3r5wZvWyi9jA56mrX6D1q2V0K5WTnZMSOX9Ba4BliC9DHy52LqjtYdqmKyR4QFLn
-	 RtlKi7RRSRXJVLJGmccOLxP4DYqXOxxJN68u8OAWIIUkaZR3U5NDSplcK+WmwEXcojOYT
-	 fV2zsd4hx9mE0WPsUslyTf079gtMtCp0oNTYX0v3BDPUqMfI/imwE/gVA7ZAJr7QJm6LY
-	 RgQ0VyOFOXrZYamo6aMHcGzD+puVABJLKv7fDKksuuDwmOV7sMPt1IGajmLQd6XA9lQ==
+	t=1797415006;
+	b=fGkyxGl/p6JgjsVujpgmW3+ZVKq5Q9DX/c1fWeT8K0J7Sd2Naw6Uiuoa4TorW8Mzk0zu
+	 P4pzJxDmK22QAbPg4N9TIlqkYHXydsTFsFMEQwwMj4ngnPySc1UZSIF3LWt2l7wmPWJal
+	 gHDlI6AG69wtSGW2Wo+AUZyzjkkxSiVSSTCwprC/s6veVU22n++hpgOlVqq1QHpvMblpI
+	 36H4YGUqPV60DfH9xBoB2e46zQHDg+9ZKNhBC39nbJgSJ6+LsPazQb+1wPXWdpNK7N6M5
+	 BOrEUuFrKAlVOPMDdDAEQ5fAbkGYPUADjFhKEidfuwDTPtFY/O516o/s0fBVwz4Y5Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414687;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cl53hIxzmR758GQ6C8GeqPHktEpkQulxb9UvfnwG5jw=;
-	b=HO3VNAxp8RlaqYSofxZFhFMdU6tYPkJBMi1Ru8LuAv4WGwFtinyyPKUY2FpkZ/ad5mNg
-	 53BIpyVmGCTdgEh07VsxlZwBvbSlb56fj6cx3pF8NRxpG4au6hBKjUQ7MMeK9hHXudqEX
-	 5VnzFH5obN887EnoLrMCuEksv3tPnpwpyupONJAz6DSTvR7aQvGF2Cqm4lNIGCPBdaiOB
-	 lt+7zddp35cbjdubqnAIp9M9Hcy3nrNfnQZ3m+ePNG06qaOtlh5h7yvaHzpCEbxQFZkZO
-	 J18cphcNZPi77fDh6QN9GYsyzd6fNafLEuRVeJLwE0600oYqVK8qIP+UV1KFd0+cl8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415006;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=IbRsEtoT77xCxCWLDSflhT7XYbXF+YWFygzvC4zulGM=;
+	b=fmPN8YS4AOjagJ1ZjKqqIvnVz/dT7wAc9bY/388kXuDfFP9XLC4cgqTo+JCHtn2YohIE
+	 tzPc54kyR4wmR+JUnDmOHr+6Vqe/E5eyTBQKttbSWCuJK5C4dH4+klBZW36AtgNrUYDsy
+	 Uj+q0IoSh+sxD1/7TQwa0lkE8eTL62DuLlDlZ7LLTLzcTz9HFn36THeMbpyDEHdQoWp2I
+	 TpDB653jxzB8BqwJDGZD9cvBvUg6oSAF+8P0rhAJcZZpjHwCFfzTeJbQjui8U1mpZV8le
+	 XPvnsCzybZfS0KkPbC6hoa7v7kT6vGuOx0iwg8RIBymN7FB1w96z1LuQZIP/vo+lSZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghAfdjnH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64A4B606A31F;
-	Wed, 16 Dec 2026 09:51:27 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=n9S6avhf;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 246A3606A32D
+	for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 09:56:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 246A3606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghAfdjnH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 766F71F00936;
-	Wed, 16 Dec 2026 09:51:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797414687;
-	bh=cl53hIxzmR758GQ6C8GeqPHktEpkQulxb9UvfnwG5jw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ghAfdjnHcXyHBfKzp5pPLvpN89x98ROYhfylM0pBcoftm1w6UY42RAxRd7Aokibo8
-	 IUQshRb1JvZH96vCSyERu8w4yhvT03iV3sxRhpjwXIptkLEVMrvMEwhe7WrrOq/k/7
-	 vup0k/2VXCTaW3oR+I4SZsTuITKmpWncSmom/7r8hsaqOta6erjlwBl73RijD0qtjv
-	 tRMihuCVZ8dgTRTOjCxumlTSxJQyTXD9GLBWpWEOhgkzBukLigGd8WmWmMxMaYvu1B
-	 XC8fLIpTE3bSBYxqQ//OnCSFa5fgQIkiCumONMiTcEhvjQconn7DCf5d0ZRykjRbNc
-	 teC18+hQpJPQQ==
-Date: Wed, 16 Dec 2026 09:51:24 +0000
-From: Yixun Lan <dlan@kernel.org>
-To: Shuwei Wu <shuwei.wu@mailbox.org>
-Cc: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-	Aurelien Jarno <aurelien@aurel32.net>, linux-pm@vger.kernel.org,
-	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev
-Subject: Re: [PATCH 2/3] cpufreq: dt: Support initial OPP synchronization
-Message-ID: <20261216095124-GKE253862@kernel.org>
-References: <20261215-k1-cpufreq-fix-v7-4-rc6-v1-0-a0a03cd70564@mailbox.org>
- <20261215-k1-cpufreq-fix-v7-4-rc6-v1-2-a0a03cd70564@mailbox.org>
- <20261215221310-GKD253862@kernel.org>
- <DNLV12IRAWKF.37FCV2ALIY6K6@mailbox.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=n9S6avhf
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E74F5176A
+	for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 01:56:42 -0800 (PST)
+Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 66F663F86F
+	for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 01:56:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797415005; bh=fX1cKoGiKiWZ8mVpzIhlWTMtszZxUgONZWBx2tH77Rw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=n9S6avhfpX07srii6+I2dED3g3l7SdnLPTpOiGfi2GKsXeYDUy0r4T6lZmnzovxlM
+	 yojkCoSIDM7mAtZSz95K7DaQ+n91mRLziPW65JocgLDwnKfNqVXCqqMuqz1f8RM0HQ
+	 9tLKpZAd8f+wVifMvYpJqwQ36hYB8pmpnGNUKZRY=
+Date: Wed, 16 Dec 2026 09:56:12 +0000
+From: Liviu Dudau <liviu.dudau@arm.com>
+To: venkat.yadlapati@yahoo.com
+Cc: Daniel Almeida <daniel.almeida@collabora.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Boris Brezillon <boris.brezillon@collabora.com>,
+	Steven Price <steven.price@arm.com>,
+	Akash Goel <akash.goel@arm.com>,
+	Karunika Choo <karunika.choo@arm.com>,
+	Lukas Zapolskas <lukas.zapolskas@arm.com>,
+	Chris Diamand <chris.diamand@arm.com>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+	Ulf Hansson <ulfh@kernel.org>, dri-devel@lists.freedesktop.org,
+	rust-for-linux@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH 1/6] dt-bindings: gpu: mali-valhall-csf: Add MT6983
+Message-ID: <ayJgPCNbij_Oc1k4@e142607>
+References: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
+ <20261213-aries-gpu-v1-1-dce6149d3a96@yahoo.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -66,48 +84,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <DNLV12IRAWKF.37FCV2ALIY6K6@mailbox.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261213-aries-gpu-v1-1-dce6149d3a96@yahoo.com>
 
-Hi Shuiwei,
+On Sun, Dec 13, 2026 at 02:04:38PM +0530, Venkat Yadlapati via B4 Relay wrote:
+> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> 
+> Add the Mali-G710 of the MediaTek MT6983 (Dimensity 9000), whose power
+> and frequency are managed by the GPUEB firmware like on MT8196.
+> 
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-On 12:08 Wed 16 Dec     , Shuwei Wu wrote:
-> Hi Yixun,
-> 
-> Thanks for the feedback.
-> 
-> On Wed Dec 16, 2026 at 6:13 AM CST, Yixun Lan wrote:
-> > Hi Shuwei,
-> >
-> > On 20:24 Tue 15 Dec     , Shuwei Wu wrote:
-> >> Add a sync_initial_opp flag for platforms where multiple policies
-> >
-> > I'm just wondering if introducing the flag is really necessary?
-> 
-> As Viresh suggested earlier [1], I use the flag simply limited the
-> change to K1, the only platform where multiple policies share
-> a regulator.
-> 
-> [1] https://lore.kernel.org/spacemit/20261205195637.GA35858@air/T/#t
-> 
-> > If possible to do the sync on condition of a) multiple policies +
-> > b) with shared regulator (probably doesn't hurt? even is false)
-> 
-> Syncing the initials OPPs on all platforms might be harmless, but it's
-> unnecessary on other platforms and could have unintend side effects.
-> 
-..
-> Dropping the flag is also an option.
-> For example, we could add an OPP API to check whether two policies
-> share a regulator, and use dev_pm_opp_sync to register their initial
-> voltage constraints.
-> 
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
 
-I personally prefer to avoid introducing platform data if possible,
-because that means new code neeed to be added if another platform
-share same feature, but let's see if maintainer like this way or not..
+Best regards,
+Liviu
 
-I think you probably don't need to add another API to check, just
-fold the logic into dev_pm_opp_sync(), adjust function name if necessary
+> ---
+>  Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml b/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml
+> index 8eccd4338a2b..be2512873c0d 100644
+> --- a/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml
+> +++ b/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml
+> @@ -18,6 +18,7 @@ properties:
+>      oneOf:
+>        - items:
+>            - enum:
+> +              - mediatek,mt6983-mali
+>                - mediatek,mt8196-mali
+>                - nxp,imx95-mali            # G310
+>                - rockchip,rk3588-mali
+> @@ -127,7 +128,9 @@ allOf:
+>        properties:
+>          compatible:
+>            contains:
+> -            const: mediatek,mt8196-mali
+> +            enum:
+> +              - mediatek,mt6983-mali
+> +              - mediatek,mt8196-mali
+>      then:
+>        properties:
+>          mali-supply: false
+> 
+> -- 
+> 2.56.1
+> 
+> 
 
 -- 
-Yixun Lan (dlan)
+====================
+| I would like to |
+| fix the world,  |
+| but they're not |
+| giving me the   |
+ \ source code!  /
+  ---------------
+    ¯\_(ツ)_/¯
