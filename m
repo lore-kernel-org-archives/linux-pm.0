@@ -1,68 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797464166;
-	b=v658aaR7JFdjzpNT3HF8c31PQ281Y/HCaAtdSoq0gqDsJMCarXvI1TE5CQ8DZlQCM4IE
-	 iK0vtUXHn8xPD/7X68bxACjREgA63h/LlGukQRsuX5hd6alm06aljDw02PKFGEuP1f7dR
-	 f+wFvz97UK+wS+KxV38dWP7dm3nBSNXZKhD8Eu9X/uXwirTckQ5lHqIrCxfy14xkedhJH
-	 PKNOogJq07fpitlNAw5ZW6qAcwI8SKjiEBzNSd6IUhB2NlfWtc7DfV1Sm2FoSlJv9rR7a
-	 PC+G+mSovS+lfV50M7Rz6E+4uaDMu/NAwKVrW0xlL0peTapI0epEISOn4BZrhHRsNUQ==
+	t=1797464954;
+	b=GUXAvAmJYAI10PhVFY07GCD+bqG/Zr43Kh/NO5OZmkECN5bRCF4Pxctzwi1RleTGS+tI
+	 yLa+lNsZ65UoDno2PWKLt/qkgEMWADiQfrFzPaYjO4Y6plywsahm5zP6v2e1CWOnUQd71
+	 +lV40CpALFVFB281FtoxEr33KFwT0hp5TMBRfYNND94XdEkv4iOicCBKC/JF8vJ5AR8N8
+	 U+JWKvMTRmXWCxrOmVJJ7svs7/Z7HmsmnvLSD/IbhKuAl2cqDZ8QeJb477BMkQD/F3VGr
+	 REwyaqTESDsS1tZNhIOBNCNpqW5R9SntrxL2bamO0fCUV4Ede/g7wXc8lcAccriGxMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797464166;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-MIME-Autoconverted;
-	bh=m5ZQUkYwFkmrJpxdXHOdMpyHV6mQDHUndeFpVXBlFiU=;
-	b=2PvbbPFdpgp5p5X+qxJ1CV3xh9XN5bWGo2tDPZsg/XDJDkHfPLMnqelmMsjcf7Z37ZTi
-	 g1eoIccPSSMGzZMHLPa753Ws4VFDjFXNMxtquXUyxGsmXBRO3Y4HcxHocBhLur1FW+pmi
-	 Llu/2wJ2dHhJYUs5RbYc1r7qVXcFKc6MyqcQ3YEhbXjWhuiKFv9MNAuzvha3d9bvfC9yo
-	 jEyf72Z1H+q44pWsZsJ6uLo/jDnNkIxLvUOgl9mis4Rvw2EWrVgbGyIFQXC7569J0d/Hk
-	 nyBvJrztCvmXimPelldWk0EAna59zlFHORJcFlrUxi9HxojZqLkMi8Wc1oQv0aQ+zVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797464954;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=bu391wIf6yDBjg0Ms0bRMcW7PYcxAyAQpM3jHRMcihE=;
+	b=SNJb1G+anzDDGnuWKnxfIWy/SbLhZ/PZSe/EByhJhbjNNxkiD2Su+RJPCVOeqiVWkuoF
+	 doxPcjPG9kZO2jrr5xzyzt+i4ELPUif3+8lzsDnppg6Sv0yFZSZF41nw0y9EUoNn6jhiC
+	 jWmuLgIseAlTD187W5/R9PW6TfiPEL1lb3ytKgzT1v7xxRgDWUh0Ic4FZvsrUF1KSN+sl
+	 Fre4W13am5CfV2bSceAVNUgneDARllfSlCMmWT6MAN/ILMxT0mYkORHt51oMpuIxeQWQM
+	 iGQWCoR3X3mlXPsbh8Ss+p2qg0JIreL8oh+KrXMgdMgd1uBaLu/ZwMwdXCpx90OZ+iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tjozwik.eu;
-	spf=pass smtp.mailfrom=tjozwik.eu;
-	dkim=pass header.d=tjozwik.eu header.i=@tjozwik.eu header.a=rsa-sha256 header.s=purelymail2 header.b=xfzt37oU;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=YEeq4q5I;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H4vYD1d9;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B10E606A31D
-	for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 23:36:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B10E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=tjozwik.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tjozwik.eu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAB6A606A321;
+	Wed, 16 Dec 2026 23:49:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAB6A606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tjozwik.eu header.i=@tjozwik.eu header.a=rsa-sha256 header.s=purelymail2 header.b=xfzt37oU;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=YEeq4q5I
-DKIM-Signature: a=rsa-sha256; b=xfzt37oUznKpVjS9ONjJTubkFd2ePKdfQwZzMuUDDz67w2x1T6oCrJNXRTEDPfr5Ul36oGfZ7140SfSTCuaf//CDlgD345VAZjchyu7aoIR4LuY8UmgicKQS5sdV70Maxa7kXKgYDkx+l2NzIphyusykZbZ5SemRBCJuaiU9mchFnlRgYtiliR9/bkpKMnGNJqRRzy06d2Lkwo4SWBqGfNbFmEy89grzAWS40JmHYEajwd+f6/C6ymtSsK7ggbcME8FYzEq/VKkQeeMOPSrMB5a+1Jg7yyes7KE/hYDE9GYfAO1wVVfv28cJPfy5gT6tFa8LJ2VKkOAJLfvTT7DLdg==; s=purelymail2; d=tjozwik.eu; v=1; bh=m5ZQUkYwFkmrJpxdXHOdMpyHV6mQDHUndeFpVXBlFiU=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=YEeq4q5I7Eu7rwsX9Sz71A6XRmTqEvYvuDZ4z1D+xvXiFODam+wl5PLpS59a42n2VTUN4fWJydoFYrsKfO6Eo6DpnKIHPBJ2JS0BhEUpbo1WqKia47BU1l7Y4iP5TP8Zph1Cn3rNQaQIIyfUgwfucF0UfAw4X1E8wcDGktuLzXWfTDBj0Kxiz1LpfD02kmr5V6L0I7xod4dRS+xS1pKR6cxHIyaKPIPfOvCIwZJyS8nmOwjVb/QM7J9ScwvQgbxAxoBMqaV+EKpBZzAbECg3o6QdVuTtYOj213rzgZ2GPirP6pBhvA07GamFHAowxi3nHozR6kBf6pQ/HZrt4kHSdg==; s=purelymail2; d=purelymail.com; v=1; bh=m5ZQUkYwFkmrJpxdXHOdMpyHV6mQDHUndeFpVXBlFiU=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 1868138:1540:null:purelymail
-X-Pm-Original-To: linux-pm@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -787584612;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Wed, 16 Dec 2026 23:35:36 +0000 (UTC)
-From: =?UTF-8?q?Tomasz=20J=C3=B3=C5=BAwik?= <tj@tjozwik.eu>
-To: Mario Limonciello <mario.limonciello@amd.com>
-Cc: =?UTF-8?q?Tomasz=20J=C3=B3=C5=BAwik?= <tj@tjozwik.eu>,
-	Thorsten Leemhuis <regressions@leemhuis.info>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
-	Daniel Gibson <daniel@gibson.sh>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	platform-driver-x86@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	regressions@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] platform/x86/amd/pmc: Don't delay again after an aborted s2idle entry
-Date: Thu, 17 Dec 2026 00:33:10 +0100
-Message-ID: <20261216233326.38919-1-tj@tjozwik.eu>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <1769e0b7-fda9-4d73-ba0a-a99131aa41ac@amd.com>
-References: <20261206230214.67295-1-tj@tjozwik.eu> <19158dbd-ad05-4d25-8b64-790f16654b16@leemhuis.info> <02befa6b-0137-8027-615f-b40ebe33e13d@linux.intel.com> <3396a2d0-13a8-4405-bb0d-4e4ed1b29b5c@leemhuis.info> <1769e0b7-fda9-4d73-ba0a-a99131aa41ac@amd.com>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H4vYD1d9
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
+	bh=bu391wIf6yDBjg0Ms0bRMcW7PYcxAyAQpM3jHRMcihE=; b=H4vYD1d9VntK+Pcsbk3RfGpq1I
+	pSnCQS59qUQq6A63WzZcefJ6vAYg0MdDhPuDPnHah9U/2lA1x2jPAYZZjhyWh3sinMcAeqTSS0ZYL
+	UVZo3Z8rP/kr08Xabv5C6b1lw1zXh7H4LEZZoLqubmXqtfVxLKCvR99h+1N1TAhqh6boJmwdbUtNT
+	TNYfNFRKSxLewSa/XNmq8zCq7ZpKl48787z3ssi6sGTyPHMo0pCO5kmhUu8oPlcPKeu3ZfSGUZ8A1
+	WctcEvMBhEuhEi0dicJwiYqtkR//Fqn4ewovVn/OySdM320AhU3xaPJB8xj3zOzMFtKOSCxWRR2vt
+	LWNg7aOw==;
+Received: from [50.53.43.113] (helo=[192.168.254.34])
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdyjK-0000000FLdd-1O3u;
+	Wed, 16 Dec 2026 23:48:18 +0000
+Message-ID: <5f040aff-41e0-41e0-a763-b30098cdea75@infradead.org>
+Date: Wed, 16 Dec 2026 15:48:17 -0800
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -72,39 +58,62 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6/7] tools/thermal: Add interactive acerhdf hardware test
+To: Peter Kaestle <peter@piie.net>, hansg@kernel.org,
+ ilpo.jarvinen@linux.intel.com
+Cc: platform-driver-x86@vger.kernel.org, rafael@kernel.org,
+ daniel.lezcano@kernel.org, rui.zhang@intel.com, lukasz.luba@arm.com,
+ linux-pm@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
+ linux-doc@vger.kernel.org
+References: <20261216222238.58175-1-peter@piie.net>
+ <20261216222238.58175-7-peter@piie.net>
+Content-Language: en-US
+From: Randy Dunlap <rdunlap@infradead.org>
+In-Reply-To: <20261216222238.58175-7-peter@piie.net>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+Content-Transfer-Encoding: 7bit
 
-On Wed, 16 Dec 2026, Mario Limonciello wrote:
-> IE why is the EC sending UCSI notifications every 0.6s? [...]
 
-Thanks for looking at this. Here is what I know so far.
 
-The SCIs come from EC query _QC5, which does Notify(\_SB.UBTC, 0x80).
-CCI is 0x00000004, i.e. a connector change on connector 2, about every
-0.59s. GET_CAPABILITY reports one connector, but the SSDT declares two
-(\_SB.UBTC.CR01 and CR02), so ucsi_acpi logs "bogus connector number
-in CCI: 2" and never handles or acknowledges the change. I tried
-acknowledging it from the UCSI driver with ACK_CC_CI and the connector
-change bit, but the PPM never completed the command (10s timeout).
+On 12/16/26 2:22 PM, Peter Kaestle wrote:
+> Exercise acerhdf fan thresholds, mode switching, and suspend and resume
+> on an Acer Aspire One AOA110. Log thermal readings and cooling states
+> and prompt the operator to report whether the fan is audible.
+> 
+> Document how to run the test with a matching kernel and module.
+> 
+> Assisted-by: Codex (gpt-6.2-sol)
+> Signed-off-by: Peter Kaestle <peter@piie.net>
+> ---
+>  Documentation/admin-guide/thermal/acerhdf.rst |  93 +++
+>  Documentation/admin-guide/thermal/index.rst   |   1 +
+>  MAINTAINERS                                   |   2 +
+>  tools/thermal/acerhdf/aoa110-test.sh          | 633 ++++++++++++++++++
+>  4 files changed, 729 insertions(+)
+>  create mode 100644 Documentation/admin-guide/thermal/acerhdf.rst
+>  create mode 100755 tools/thermal/acerhdf/aoa110-test.sh
+> 
+> diff --git a/Documentation/admin-guide/thermal/acerhdf.rst b/Documentation/admin-guide/thermal/acerhdf.rst
+> new file mode 100644
+> index 000000000000..d9041317c99e
+> --- /dev/null
+> +++ b/Documentation/admin-guide/thermal/acerhdf.rst
+> @@ -0,0 +1,93 @@
+> +.. SPDX-License-Identifier: GPL-2.0
+> +
+> +Acer Aspire One fan control
+> +==========================
 
-It only happens with my USB-C hub attached (Genesys Logic hubs
-05e3:0610 and 05e3:0625, ASIX AX88179B Ethernet 0b95:1790). The laptop
-is never charged through it. From the journal, Nov 7 to Dec 13, with
-the hub attached: the notifications started in all 40 boots that had
-a suspend (in 38 of them only when resuming from a suspend), and in 2
-of the 21 boots without one, and continued until reboot. Dec 14 to 16,
-without the hub, on 7.3.8: not a single one in 8 suspends.
+docs build warning:
 
-It does get into HW sleep with them: once it's in HW sleep, they don't
-wake it up. With this patch on 7.3.7, three suspends spent 99.4% to
-99.9% of the time in HW sleep, with 1 to 5 intermediate wakeups, all
-right after entry. On 7.2.15 and 7.3.3, 10 completed suspends started
-with the notifications already running, and none of them reported
-"didn't reach deepest state". Since 0c2c928ea7d3, each intermediate
-wakeup is followed by a 2.5s delay, the next SCI arrives during it,
-and this repeats until the next real wakeup.
+Documentation/admin-guide/thermal/acerhdf.rst:4: WARNING: Title underline too short.
 
-Thanks,
-Tomasz
+Acer Aspire One fan control
+========================== [docutils]
+
+
+
+-- 
+~Randy
+
