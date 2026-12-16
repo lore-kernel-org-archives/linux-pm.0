@@ -1,80 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797421505;
-	b=GLJtU3u89tiiPZnWHEU658GoxJs5QahYryJui7QbzwhAeInmgACZbWBWHRU7TA8U3Ux7
-	 gvs2eXQmamA+x9oAkPU3N4upEqBda2rt018Zh9zlei+IeMnxCMxrgaFa+KcmgDfwzZZ42
-	 Jcl1BbUfEZKyGgzIBCn4IML/m1fg+u6EDqbdLKnYYx9wsrqTBmf4qldsbcLdWeffOsgu4
-	 NH4u89G3ZmmToU9ph9SlsbAJ0E2DzVlfUM2O645DlGOAsa9vU+d0aNUOGroZ0vC6oylt6
-	 PvMAlfDJ5vkOZqGm935NUFfkmPpZCSfTMV8yU9bead6sb7fXYyCSwey5yhtD6MnA+5A==
+	t=1797421520;
+	b=fSUO6eMrxzecoHx0fmiWdbRpdhcV2y1jD4Eby3CMlPQwnz3gGP0CVh54m0eOkmx2+o1r
+	 e8aK+vOF2jP2w2h/hfTXmFibqYs19mcRYrhmed/kay6OXwbVr1/eBPH0pd2mV1piENO7Z
+	 0DThhD8V8Kcu8r73d8seHC6x+PnMB8KuCiQ+CwSeb69hgAhd7bopA923mSWRT5J2zKe+7
+	 clq75HyW15exF2R5J61nQGzrdgiU4JrtsJJmqwFP5SRfv9mRFdRjVDbEucNleUc8xa3rE
+	 LtckMWcHenRF0ZjGf5v9b7b3Za0Y/UcSnVWyLPoSnR0AMzEvies6PBRe9nKTZHQYZwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797421505;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=QMwQTNLdzUShHr4UYCApW+R8RR71pN/heXIQphaN36k=;
-	b=1Mqs/0X4ZFMyn4f3qmYwgBp8oQxayCXUv5Wjd0DN6QxarLgtE02QrKpAIB+i4mDDqx7h
-	 KKu0DVIzGLUhcxcjs6gK3+kGh5ps8tQJ2HpiW14L3ucR/hRJs5PXfNwQQfFeMur5aPndk
-	 WBkPKD9QFLHpcbsvp/eHhLutFi3RZwkhsyhX/G68scpZsoHuLo+82gcg/d27PWnfTIyYr
-	 lA+oPrZl4SlfvQsg8vCxPZB9S6MXXl6FbfDCjNPYqBl54hkt6wk5U0BwI9IHTj+XONBvF
-	 /dUAoumwvDqrqJ3dcdzVmcVNkPtu/+iUnBm24jdvl0Wc5UTzu4+WAVwDN5tr0iDSqWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797421520;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=jn3nNobr7vvzO5fgLj3FxFOFDFZ3t5kmxArXb3kC/4U=;
+	b=XUIscVza9PLVrxggZlRwJd3zQSpPVgIz9seRtY1fwHYBnhVhUvAd7L8Vb2IoDc2XCMeW
+	 G2AF5VQ/RBwl0pTaFOfZCtg67DOn7QCh40poZRsWxHtWHqi2wdTCShxCUcgEqMkOpU5Qx
+	 8cYdDdf+w0Abj8/b/HIdf/TLYh3TznFW075TqTmhWlg/OFlMJzF73ZARVmODJ8RbOiINM
+	 ZR19kuA9k7MRUftaBaa2TeaV1S0m50TVGf5N9NmQwOwljmu00K7cHURg7bMgBc9gI7o1M
+	 eMNQ3M2SwNQ84SWMmXWGL1Y0m69MvT0nABOfJ94yAJ3sIYFVMwu3Xov0g/92TFaeo4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XjRx7+7p;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=L6TFe5IE;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Yq+7tRDd;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B147606A31D;
-	Wed, 16 Dec 2026 11:45:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B147606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C490C606A324
+	for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 11:45:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C490C606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XjRx7+7p
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797421505; x=1828957505;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=V/sw17+GCtxYb58mDu6Fm4jjd9Ee2OCzrhOWRwgPRAw=;
-  b=XjRx7+7prqlq/ob5Q9UngvSKgB0FXjtbHn2/WQRaQ8m+1RWUWhbMo0oS
-   GNiXTLVqlblw5RwWWcYBFumgwFvqRIzkSauj+DOM12xV8NL+XpO2eoHaL
-   ZoDUIJYjuRerRzrcEJZZsxNxGH4qO/ROngWbXXcGtwtthcqoLaMPL11Cd
-   wnpa9+2qfW4ZuApTebmAOj3xi3ziSYj8slHj68wbIIYPKTlq6PY03u6QP
-   h2EchLBogLxNrSfvf7vGhBNadYHm1QCALMI4K58mwVjbBRGBzAB7+L2/v
-   d80BldJtqkkED4HN5QaB7cyDmFLpr44F1qDP6l/EfeXdGUQSkPwYp0m/5
-   g==;
-X-CSE-ConnectionGUID: XY0FTkbkRHWUzVe8SQ9fBA==
-X-CSE-MsgGUID: OAtSLptxRhu0qixSPriAnA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="1268182"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="1268182"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 03:45:04 -0800
-X-CSE-ConnectionGUID: KfW1JFVLTaOCfkspxVnq2g==
-X-CSE-MsgGUID: b9JYnOJ8RhOEBpKKLR0iLg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17118509"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.9])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 03:45:00 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Wed, 16 Dec 2026 13:44:56 +0200 (EET)
-To: Thorsten Leemhuis <regressions@leemhuis.info>, 
-    Mario Limonciello <mario.limonciello@amd.com>
-cc: =?ISO-8859-2?Q?Tomasz_J=F3=BCwik?= <tj@tjozwik.eu>, 
-    Hans de Goede <hansg@kernel.org>, 
-    Shyam Sundar S K <Shyam-sundar.S-k@amd.com>, 
-    Daniel Gibson <daniel@gibson.sh>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-    platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org, 
-    regressions@lists.linux.dev, stable@vger.kernel.org
-Subject: Re: [PATCH] platform/x86/amd/pmc: Don't delay again after an aborted
- s2idle entry
-In-Reply-To: <19158dbd-ad05-4d25-8b64-790f16654b16@leemhuis.info>
-Message-ID: <02befa6b-0137-8027-615f-b40ebe33e13d@linux.intel.com>
-References: <20261206230214.67295-1-tj@tjozwik.eu> <19158dbd-ad05-4d25-8b64-790f16654b16@leemhuis.info>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=L6TFe5IE;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Yq+7tRDd
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBbEK33506338
+	for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 11:45:18 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	jn3nNobr7vvzO5fgLj3FxFOFDFZ3t5kmxArXb3kC/4U=; b=L6TFe5IEip6I5gvA
+	52kZQfD5C0wQr1Jc77ZhnGQj1T0PlWBp7p/R0IPdO59vY2tr1fR7b/Cs/n7RmF1Y
+	Lfy0xyemWTDAKEF6T03k2+8tmu4yopNszrwzwQGts4mBM5YbjqrfglIUF6pitOQd
+	065xx8nX1yuEPhNEOXs/8VfeLzaCnPHysn6S+6pkV6tBT1dncxFlC68QPXfxW3aL
+	W1IMAHR6o+2BDL4mzYkMmZRt+ExZRZtvZTPAvjCeRMDj/7phugrrbosgdT+avhkf
+	g4tceygFwA/ZohuR9PnnD40FHglUnnJP9gqfFdD9limhtPlkuGnzUzBxMAfJxNgv
+	TuUxXQ==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkfx7trv7-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 11:45:18 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55e7c8ba388so2561501cf.0
+        for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 03:45:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797421517; x=1798026317; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jn3nNobr7vvzO5fgLj3FxFOFDFZ3t5kmxArXb3kC/4U=;
+        b=Yq+7tRDdfzN/IO0+03KWjoc2QMWFh2ZE2EBA3d7R2/vVy7xbUTdnZY6mXoDXToHqiL
+         LTTDS66b2Rt64d5Fk5YdcHXFliH+7F0v4uPcaNQ/XK3/r3CWlvGWLLhCMvTQL5niJBhv
+         f6BWChR1fG7te4dYGPA/ckOZyS/6hy131avWULHLaVXT8cTOTVniJYL9bZaIBcKILs4T
+         Jrl/ju+B/qDErLOMyCHXOpNvWRJ1b2kXU2IUGtn/PkQbdj8xxwlzfIgpuWQhsxsYc02R
+         myhPSNA/Z3VFRTuXYMis2hqT7f6pCMTLUWPCro60UTnKTZE1CiS0auXGBztaDgmrMvyh
+         c5hw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797421517; x=1798026317;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jn3nNobr7vvzO5fgLj3FxFOFDFZ3t5kmxArXb3kC/4U=;
+        b=TKvEqbrEAXVyV23O2z4wYbP+G2dbnbHqIQfyTpt7ssRBroGS1law4GWVLXjNLUU2oz
+         hF8peebsKaJa9ecd7dEJu9SEGNxW3IsoBlHvboxBvqOTWQ3sKZ4wexXXJqx0v+yI+uMb
+         M5VqFwVNZq4mZz29r5RrVKLqAR8cFQQQU8t52M3U7L8E8L0wpj3iUicEByULdjVkFhSN
+         69gdNKBkp9NyqOGy6MOYGMq7H6ez/gSGYgGY99H08nAPMeqvwslF6Gy3P6gVwmr7dERJ
+         WAv5IBVyrleGXfj6B6nNJxWX7fWaW0XoGHpZ+UPvYRn98qV+LEN4ppHifUZ9Iyr0AqYG
+         DYPA==
+X-Forwarded-Encrypted: i=1; AL+hErFIJKHVGOi4srSxXPJqJUTtSxKkJvjvzz/jDefCfKG0EMLcK325xc+V1ppCdWZB8PbPMgcJpvw/uw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHltBR2jfrqNAf3e5guJK2osyuj2Rzg8irhMVSIHrHGBjpbu88j
+	K+jEw1e1apJMiRpYnqdT5uDKs8HQQbEB8aWm7kWIVxpvB4+cCpyoJGK9CQ+79rQM+RC6K7Df0Wp
+	YjdIt9wHE+RRTQCCobeGMp/r9raxPTzO5bHhR9PuHwT853RzS/wY4e0oaPGtCXg==
+X-Gm-Gg: AZFdTZcIgj3ETdPIxZQzBrJbgTYV2H4BMKyIcEHmZ7BplrfzZB7Xa7nrjizlH+5ZyQR
+	7pbsm+2SL9jyGnWBxDf43Og9fAb23tNgWlV0KYnkCvb7imgyRuKfNykZ4vVU9I9nlzGho1xMU7i
+	KVdOU5iRMI85GBIDmIoOzHiQz53BXlceS+kw6JVfV2sLjCA//8E6M7XjJYhTKMaKIdVtpPloljH
+	pKLoOQVdpbVvijoeWaj/uXoj8B5flZOqCNt1GMayp0qN/cfDmCgVNs2uxytrBgWsYul0pGXvwHh
+	Mlc39BSUyHxigZGLBYuZ+Ih5jcscha7fwY9rEfaRhVgPoe63K4sMtwfNIoeaNO2bQZbTHainISk
+	TQfrFzyG10qKkg4D3VjOZ9vC089RcbD4M+m58WRfkR1JBQJVQ7QDrm/CuXaT+BVzpiAIWdFVH7K
+	/Fus1cVw==
+X-Received: by 2002:a05:622a:8d11:b0:55f:fe2c:92ed with SMTP id d75a77b69052e-5603dcf1f8amr44547561cf.1.1797421517021;
+        Wed, 16 Dec 2026 03:45:17 -0800 (PST)
+X-Received: by 2002:a05:622a:8d11:b0:55f:fe2c:92ed with SMTP id d75a77b69052e-5603dcf1f8amr44547241cf.1.1797421516497;
+        Wed, 16 Dec 2026 03:45:16 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805b28675sm1655590a12.20.2026.12.16.03.45.13
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 03:45:15 -0800 (PST)
+Message-ID: <78cc439d-f264-4c12-842a-ee415e246e53@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 12:45:12 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,210 +116,110 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-1757540787-1797421496=:1179"
-
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
-
---8323328-1757540787-1797421496=:1179
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 06/10] media: qcom: cam-icc: add the SC7280 data
+To: Atanas Filipov <atanas.filipov@oss.qualcomm.com>, djakov@kernel.org,
+        bod@kernel.org, linux-pm@vger.kernel.org, linux-media@vger.kernel.org
+Cc: mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
+        abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+        conor+dt@kernel.org, loic.poulain@oss.qualcomm.com,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Prashant Shrotriya <pshrotri@qti.qualcomm.com>,
+        Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
+        Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
+References: <20261204075339.4077387-1-atanas.filipov@oss.qualcomm.com>
+ <20261204075339.4077387-7-atanas.filipov@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261204075339.4077387-7-atanas.filipov@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0NiBTYWx0ZWRfX7nrdkQyJXLDt
+ +fTIauzK8YlgZGThF5IW2ue7xjKhe2ujqPLDMYsKxsESXdNZnhfXVGzVfWpYzCsA6UcG2KGfz+s
+ 9h3bG0n/ZgBpN1HjpRlmWf4suOAEwC7hppaLcTi/N3GFFqPD8QvwvVc8ov4bzTqt3WxzqkkW5su
+ uwxXIeM1Ul76+eIQTsNEZOUchLkKh8PoHWGzBlH5bVbb0jMC2kzDFKB6mGmEFAuYD6N9J+HmOJP
+ kQnD2sMsH9c5a28h0uMCerUIpmedXhkJRjJQfw5gWyGfyS2/MM1gh0kUV+Uz0Yui+YLYd5W0lHT
+ 1lnkKt0fKuyr8K3Ds0v2kz3cuLe1IYpKyBWzjjwgYYVZmTYrfDvDoYDmxtVCD+8Di7ldATLxExT
+ yBRNzb0iG3bvtgf+nFPFk1aFGhZp5Mivc1s0eTtDjIlxywX4k69PN6ItL65IWy7Xps0q+PAxrII
+ XzEb9s6bmn9iPnGgDjw==
+X-Authority-Analysis: v=2.4 cv=K6m3jCWI c=1 sm=1 tr=0 ts=6b2279ce cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=EUspDBNiAAAA:8 a=avqripbPL9JD1tTPbDYA:9 a=QEXdDO2ut3YA:10
+ a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0NiBTYWx0ZWRfX+nbOw/6XCi1G
+ WLfQJkZ0sZUPhZdPvngtkO7fcn5DL4C1TidoBzknhtLUW/5Xnedh5WaxN998wFaqspRTJXG3BV3
+ zfqsYW0mt3k50jWRdFKgd5RviXi3XnM=
+X-Proofpoint-ORIG-GUID: 6jyOqI6DqmPfScB47g_ZBWuLxixCjsua
+X-Proofpoint-GUID: 6jyOqI6DqmPfScB47g_ZBWuLxixCjsua
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 spamscore=0 adultscore=0 lowpriorityscore=0
+ clxscore=1015 priorityscore=1501 suspectscore=0 impostorscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160046
 
-On Wed, 16 Dec 2026, Thorsten Leemhuis wrote:
+On 12/4/26 8:53 AM, Atanas Filipov wrote:
+> Add the SC7280 camera NoC nodes, CX rail, static QoS settings and
+> error interrupt sources. The port list, the rail levels and the QoS
+> values are taken from the downstream camera driver of this SoC.
+> 
+> Signed-off-by: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
+> ---
 
-> On 07.12.26 00:00, Tomasz J=C3=B3=C5=BAwik wrote:
-> > Since commit 0c2c928ea7d3 ("platform/x86/amd: Stop counting intermediat=
-e
-> > cycles with metrics table"), amd_pmc_s2idle_check() sleeps for 2.5s on
-> > every intermediate wakeup.
-> >=20
-> > A wakeup event that arrives during that delay, such as an EC SCI, makes
-> > s2idle_enter() bail out without entering a HW sleep cycle. After the EC
-> > event has been handled, s2idle_loop() calls amd_pmc_s2idle_check() agai=
-n,
-> > which delays again. If the EC raises SCIs more often than every 2.5s
-> > while the system is awake, this repeats until the next real wakeup, and
-> > the system never gets back into HW sleep.
-> >=20
-> > This happens on an Acer Aspire A14-61M (Krackan), whose EC keeps sendin=
-g
-> > UCSI notifications about every 0.6s. Since the above commit, suspend
-> > there no longer reaches HW sleep after the first intermediate wakeup,
-> > the fans keep spinning, and amd_pmc reports "Last suspend didn't reach
-> > deepest state" on resume.
-> >=20
-> > No HW sleep cycle happens between a check that returns with a wakeup
-> > already pending and the next check, so the time since the last HW sleep
-> > cycle has already been covered by the previous check. Record whether a
-> > wakeup is pending at the end of amd_pmc_s2idle_check() and skip the
-> > delay in the next check in that case. Every intermediate wakeup that ca=
-n
-> > follow a HW sleep cycle is still delayed.
-> >=20
-> > Fixes: 0c2c928ea7d3 ("platform/x86/amd: Stop counting intermediate cycl=
-es with metrics table")
->=20
-> Wondering if this fix for a 7.4-rc1 regression feel through the cracks.
-> Merging it now might be too dangerous for the problem it solves, but I
-> guess it would likely be good to ensure it gets in for 7.5-rc1.
->=20
-> Or were there reasons why nobody looked into this? Is this maybe fixed
-> already in mainline and/or next?
+[...]
 
-Not fixed.
+> +++ b/drivers/media/platform/qcom/cam-icc/qcom-cam-icc-sc7280.c
+> @@ -0,0 +1,134 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+> + */
+> +
+> +#include <linux/array_size.h>
+> +#include <linux/bits.h>
+> +#include <linux/pm_domain.h>
+> +
+> +#include <dt-bindings/interconnect/qcom,sc7280-cam-icc.h>
+> +
+> +#include "qcom-cam-icc-core.h"
+> +
+> +#define SC7280_NRT_NIU_2		0x2600
+> +#define SC7280_NRT_NIU_1		0x2a00
+> +#define SC7280_NRT_NIU_0		0x2e00
+> +#define SC7280_IFE_NIU_2		0x3600
+> +#define SC7280_IFE_NIU_0		0x3a00
+> +#define SC7280_CDM_NIU			0x4200
+> +#define SC7280_IFE_NIU_0_QOSGEN		0x4700
+> +#define SC7280_IFE_NIU_2_QOSGEN		0x4800
+> +#define SC7280_ERL			0x4f00
+> +#define SC7280_IFE_NIU_1_QOSGEN		0x5180
+> +#define SC7280_IFE_NIU_1		0x5400
 
-I've waited for some comment on this (mainly from Mario who did take part=
-=20
-in the earlier change discussions) because this area has been tweaked=20
-again and again so I don't want to act hastily to add to that pile with=20
-something we have to change in the next turn again.
+These are file-private, so perhaps REG_xx instead of SC7280_xx
 
---=20
- i.
+[...]
+> +static const struct qcom_cam_icc_sbm sc7280_sbm = {
+> +	.enable_reg = 0x2240,
 
-> @Tomasz: was slightly unwise to submit
-> this like you did with the focus on a stable series: it's best (or kinda
-> required) to focus on mainline and next in a case like this, as some
-> other change might fix something like this accidentally or deliberately.
->
-> Ciao, Thorsten
->=20
->=20
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Tomasz J=C3=B3=C5=BAwik <tj@tjozwik.eu>
-> > ---
-> > Notes:
-> > - Tested on v7.3.7 (Fedora 7.3.7-300.fc45) on the Acer above, while the
-> >   EC was sending SCIs every ~0.6s. Three suspends of 399s, 1108s and 69=
-s
-> >   spent 398.6s, 1106.9s and 68.5s in HW sleep, with no "didn't reach
-> >   deepest state" warning. The first two ran an earlier version of this
-> >   patch without the reset in amd_pmc_s2idle_prepare().
-> > - With pm_debug_messages, they had 1, 5 and 1 intermediate wakeups from
-> >   EC SCIs right after entry. In 5 of them, the SCI was already pending
-> >   when the previous check returned, so there was no delay. Twice the SC=
-I
-> >   came in only after the previous check had returned, and the next chec=
-k
-> >   delayed by 2.5s. Another SCI arrived during each of these delays, so
-> >   the check after it didn't delay, and the system got back into HW
-> >   sleep. Without this patch, that check delays again, and with SCIs
-> >   every ~0.6s so does every following one.
-> > - Ubuntu lists 0c2c928ea7d3 as the fix for resume hangs with a
-> >   Thunderbolt dock plugged in during s2idle (LP: #2168944). I couldn't
-> >   test that case. This patch keeps the delay for every intermediate
-> >   wakeup that can follow a HW sleep cycle.
-> > - pm_wakeup_pending() has a side effect while userspace uses
-> >   /sys/power/wakeup_count: the first call that sees a new wakeup event
-> >   clears events_check_enabled. If such an event arrives during the
-> >   delay, the call added here consumes it instead of s2idle_enter().
-> >   Such an event doesn't resume the system without this patch either:
-> >   s2idle_enter() bails out once, and acpi_s2idle_wake() doesn't see it
-> >   anymore. With this patch, the HW sleep cycle is entered right away
-> >   instead, and the next intermediate wakeup isn't delayed. Checking onl=
-y
-> >   pm_abort_suspend would avoid that, but needs a new helper in the PM
-> >   core. I can add one if preferred.
-> >=20
-> >  drivers/platform/x86/amd/pmc/pmc.c | 32 ++++++++++++++++++++++++++++--
-> >  drivers/platform/x86/amd/pmc/pmc.h |  1 +
-> >  2 files changed, 31 insertions(+), 2 deletions(-)
-> >=20
-> > diff --git a/drivers/platform/x86/amd/pmc/pmc.c b/drivers/platform/x86/=
-amd/pmc/pmc.c
-> > index 67731cd7c02b..7a6a9539030c 100644
-> > --- a/drivers/platform/x86/amd/pmc/pmc.c
-> > +++ b/drivers/platform/x86/amd/pmc/pmc.c
-> > @@ -703,6 +703,26 @@ static int amd_pmc_verify_czn_rtc(struct amd_pmc_d=
-ev *pdev, u32 *arg)
-> >  =09return rc;
-> >  }
-> > =20
-> > +static bool amd_pmc_intermediate_wakeup_need_delay(struct amd_pmc_dev =
-*pdev)
-> > +{
-> > +=09/*
-> > +=09 * Starting a new HW sleep cycle right after waking from one
-> > +=09 * can cause electrical problems triggering the over voltage protec=
-tion.
-> > +=09 * That is avoided by delaying the next suspend a bit, see also
-> > +=09 * https://lore.kernel.org/all/20250414162446.3853194-1-superm1@ker=
-nel.org/
-> > +=09 *
-> > +=09 * The first check of a suspend doesn't follow a HW sleep cycle. Ne=
-ither
-> > +=09 * does a check after a wakeup that was already pending when the
-> > +=09 * previous check returned: s2idle_enter() bailed out without enter=
-ing a
-> > +=09 * HW sleep cycle then, and the previous check already covered the =
-time
-> > +=09 * since the last one. Delaying again in that case would keep the s=
-ystem
-> > +=09 * out of HW sleep entirely if wakeup events (e.g. EC SCIs) arrive =
-more
-> > +=09 * often than the delay.
-> > +=09 */
-> > +=09return !pdev->is_first_check_after_suspend &&
-> > +=09       !pdev->wakeup_pending_after_check;
-> > +}
-> > +
-> >  static bool amd_pmc_want_suspend_delay(struct amd_pmc_dev *pdev)
-> >  {
-> >  =09/*
-> > @@ -762,8 +782,9 @@ static void amd_pmc_s2idle_prepare(void)
-> >  =09int rc;
-> >  =09u32 arg =3D 1;
-> > =20
-> > -=09/* Reset this variable because this is a fresh suspend */
-> > +=09/* Reset these variables because this is a fresh suspend */
-> >  =09pdev->is_first_check_after_suspend =3D true;
-> > +=09pdev->wakeup_pending_after_check =3D false;
-> > =20
-> >  =09/* Reset and Start SMU logging - to monitor the s0i3 stats */
-> >  =09amd_pmc_setup_smu_logging(pdev);
-> > @@ -793,7 +814,7 @@ static void amd_pmc_s2idle_check(void)
-> >  =09struct amd_pmc_dev *pdev =3D &pmc;
-> >  =09int rc;
-> > =20
-> > -=09if (!pdev->is_first_check_after_suspend ||
-> > +=09if (amd_pmc_intermediate_wakeup_need_delay(pdev) ||
-> >  =09    amd_pmc_want_suspend_delay(pdev))
-> >  =09=09msleep(2500);
-> > =20
-> > @@ -806,6 +827,13 @@ static void amd_pmc_s2idle_check(void)
-> > =20
-> >  =09/* remember that first check after suspend is done (until next prep=
-are) */
-> >  =09pdev->is_first_check_after_suspend =3D false;
-> > +
-> > +=09/*
-> > +=09 * A wakeup event that is already pending here (e.g. one that arriv=
-ed
-> > +=09 * during the delay above) makes s2idle_enter() bail out without
-> > +=09 * entering a HW sleep cycle.
-> > +=09 */
-> > +=09pdev->wakeup_pending_after_check =3D pm_wakeup_pending();
-> >  }
-> > =20
-> >  static int amd_pmc_dump_data(struct amd_pmc_dev *pdev)
-> > diff --git a/drivers/platform/x86/amd/pmc/pmc.h b/drivers/platform/x86/=
-amd/pmc/pmc.h
-> > index 4633abf2cca1..f18d78b19c12 100644
-> > --- a/drivers/platform/x86/amd/pmc/pmc.h
-> > +++ b/drivers/platform/x86/amd/pmc/pmc.h
-> > @@ -137,6 +137,7 @@ struct amd_pmc_dev {
-> >  =09struct quirk_entry *quirks;
-> >  =09bool disable_8042_wakeup;
-> >  =09bool is_first_check_after_suspend;
-> > +=09bool wakeup_pending_after_check;
-> >  =09struct amd_mp2_dev *mp2;
-> >  =09struct stb_arg stb_arg;
-> >  =09const struct amd_pmc_cpu_info *cpu_info;
-> >=20
-> > base-commit: 55b53566aca7ffffa2b0447ffc02e6b1dabca634
->=20
+Downstream documents them: SBM_FAULTINEN0_LOW
 
---=20
- i.
+> +	.status_reg = 0x2248,
 
---8323328-1757540787-1797421496=:1179--
+SBM_FAULTINSTATUS0_LOW
+
+> +	.clear_reg = 0x2280,
+
+SBM_FLAGOUTCLR0_LOW
+
+
+> +	.clear_val = 0x2,
+
+= BIT(1), please
+
+Konrad
