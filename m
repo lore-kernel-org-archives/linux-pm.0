@@ -1,62 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.244.194.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420075;
-	b=c7gnAcwxbz2NDfKMEieIvXjoTbduNKypSpdPFxm04R/ASj0K/6FOzXm5ObnCGpueepEX
-	 YssVmgim7fCE+5x3cfjVNS0yYCAMaz3172do59GdkxLoaDLEF/BO0Psp0rs9QXe0bJb+p
-	 4eQIQCDbBATxxIiFNWagwtbAcZHgLGbuMIe1UDIb9qd5vm6O29Lsg4dXv4BTacKd8Ne7C
-	 TpQnSr2R7ecQixvIGRN4TTklLUYoai84xlFKq02OwIa4E+KcL2knt5+hMqjHmkhFnz5kd
-	 Wzqx/3pMEn/s/ll3oh/naSldrO4EWj7iUqvDmIKWwmIzSqeqkCyjsvtnneY9278oIiw==
+	t=1797421094;
+	b=iZ0fDBXnGJRKEi1Pyhb23hpp/r73f1WK/XL0FgWtFunHhz8+ut21kiLRTooSq9Cvsb6X
+	 8eukJJgTRoWYR4dX56JN7f1oJ6bABjxBqMzh7mDEBYve6XN/vMrzomHW5s2inR5wrVvJX
+	 HLgSasxMCbe3HhiyXRU4CyQVMnCsA8ARd44m4NEmKm6qHfh5QpwFK4wy22kYn0LxRSqYz
+	 gw8XuPeN7ujR7rWzc3OOKZfoUVxeMLajYuHTe748d3crU+2NEbyUBjY2/zZa9fy0+1r7n
+	 wkSJghFMeFzsc+kE/S5CaGlOhw7xDJWUfxFbfeWpr91QU4Ofnv8bcfNSbyXYcDfK9dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420075;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:
-	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=bxrjebzGlZxpS8p2igaf4BPx2blHCHzfXBdOOzMKjFg=;
-	b=c51RxAu5kORvWJsEArimTVK5pQ33y4vvz86JfXiyCq9DnbkfzvlSnXr9CJKpoK6Y2JXG
-	 ShDKPJck63WmlEsM5N38zG96aEWhbYqC6tq3BtiClSrCXaTEVIxlxmW4QZuat+f0YnUrL
-	 HubK5UZJy0zh9T9jpkJIibgh9tE2zY9W1GOultUdoXL5P01LgfnWMDM12vMqZi8mwV9Pn
-	 T2iY/jjFYc0SDPc+sGNLpUazXtC8NNv19Y/NZGIoy9Tsr1C/eF50FH0bn03LQ7y52CUbY
-	 YzuCZc5NcpTkXJCaHIbHTp/f/7xObImQWk0lg3pvst7kv9QDqILv6zgwcBfrwvew3aQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797421094;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-NC-CID;
+	bh=8a5f4ZMdm3WySX1b0Kjumfn+GBviruxMWX3fv9Rzl6g=;
+	b=U2NskCcFqZpt9VprYiK79OImnVexFPwBX2pA41kUAJBiEwyNyWlqFJXnTbtMpMGc1zTu
+	 7a86k02J/mHf+FcdH23J/zpduyPfJyM2BDHSJ4KBqtpNC+Ch3F8/thZlGG2SVwkcvTpyD
+	 YGqzQk2MlBgnU+44fBry8U5CR7n8KMorjWrkyaCTUr6JIbdWIuxRyUecF+ldXGb7ZdTiv
+	 vLV2C21wguEZaCEYHKfnsoxwUHPU8C8wuJMK4nOeGhXz4qhZliRj6FUIG9TNg9FQ4nNTE
+	 /goWFrFJqwnljTLBucBppNXdWx/hxPYNsFiIRKuVByHOd/xxkLaMpB1026Wkt4NuKRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=V9Ik4KKl;
-	arc=none smtp.remote-ip=195.10.208.51
-Received: from mout-b-206.mailbox.org (mout-b-206.mailbox.org [195.10.208.51])
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=ZadIBb4V;
+	arc=none smtp.remote-ip=185.244.194.184
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [185.244.194.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC112606A31D;
-	Wed, 16 Dec 2026 11:21:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC112606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D3A2606A31D;
+	Wed, 16 Dec 2026 11:38:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D3A2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=V9Ik4KKl
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=ZadIBb4V
+Received: from relay01-mors.netcup.net (localhost [127.0.0.1])
+	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jqBk35Rkhz9Lhf;
+	Wed, 16 Dec 2026 12:38:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1797421083;
+	bh=31uyoy24foLqDJge3owy5JVhsk6U9uk1r3HZCvEOalY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=ZadIBb4VwE0eixPUrASzjIxts33g0ygxxSV+XDmGTwo5DtCXKmJHMbQZ4Rs5smvRl
+	 psgwLM+/MsU2Awn1dLHm8+MZYbCZqRxZpfi+qlK/1eFJYObhHLB3Toa4WLBIhgZ3DI
+	 Wf3KorZxy4d03Z0Dxhsg5FCjkSVN8hwwxAwtyMnq6ss2WVxjIZznY6NXHcZoWg7v8G
+	 ynS2w+y9Egtr8231s73an7j3bqj0fkZvkBgDBqKfJBPL/Ichls10t7d/MZZYmV/pgj
+	 QTtB6IFs+++QTjU+tNHPnN9LPsnaCCrn2T02uHJe/eZuOmOfA2bAowlEGWnSL4E8rF
+	 GklO1eKYzEEPw==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jqBk34j92z7yks;
+	Wed, 16 Dec 2026 12:38:03 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.899
+X-Spam-Level: 
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-206.mailbox.org (Postfix) with ESMTPS id 4jqBLZ4BjCzH6;
-	Wed, 16 Dec 2026 12:21:10 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797420070;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bxrjebzGlZxpS8p2igaf4BPx2blHCHzfXBdOOzMKjFg=;
-	b=V9Ik4KKlrpM0PFeJCNAvRyDXN7c4KNasT8dQ1X9CHqgVA49ogqnZj5h56OtMI6cs2jCvL9
-	f25BZw5Dy672aP1oZTzV5W2YsaHZKG0kcPJfH2vxBGdtvy5K/f/26ti6eUR/uufYLwr5Gb
-	C06+Ggh4y1LaXWRVbeta9KFvIh/7ifqR2/exifDZLs2DU0xcMRmdgludM1vijl8bbFvOP5
-	sSyP9VkpqswCF+Rs1WN49fSLBD4eHEbeeV82oU1rr133zOtZl1AFE2WcTL0J6d1nfY5NnN
-	0AIUVX4N/4ZQV+dBovtzxJR7BpoX4xY53K9wLqYWBqCGnwPElM0mRC2jPwFwkQ==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-Message-ID: <2dcc0168-eb2c-4815-b826-659a8ab81064@mandelbit.com>
-Date: Wed, 16 Dec 2026 12:21:05 +0100
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jqBk11tZcz8vLx;
+	Wed, 16 Dec 2026 12:38:01 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 2339F5FBE9;
+	Wed, 16 Dec 2026 12:37:51 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <19158dbd-ad05-4d25-8b64-790f16654b16@leemhuis.info>
+Date: Wed, 16 Dec 2026 12:37:45 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -67,203 +80,180 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v9 1/6] igb: don't wait for RTNL when runtime
- suspending
-To: "Jagielski, Jedrzej" <jedrzej.jagielski@intel.com>,
- "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>
-Cc: "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
- "Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Janis Edvarts Lacis <janislacis06@gmail.com>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>,
- Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
- Kurt Kanzenbach <kurt@linutronix.de>,
- "Fijalkowski, Maciej" <maciej.fijalkowski@intel.com>,
- Heiner Kallweit <hkallweit1@gmail.com>, Joe Damato <joe@dama.to>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Sven Auhagen <sven.auhagen@voleatech.de>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
- "linux-pm@vger.kernel.org" <linux-pm@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "bpf@vger.kernel.org" <bpf@vger.kernel.org>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>
-References: <20261216102346.2580138-1-antonio@mandelbit.com>
- <20261216102346.2580138-2-antonio@mandelbit.com>
- <PH0PR11MB590273FE4A427DFF43378C63F05E2@PH0PR11MB5902.namprd11.prod.outlook.com>
-Content-Language: en-US
-From: Antonio Quartulli <antonio@mandelbit.com>
-Organization: Mandelbit SRL
-In-Reply-To: <PH0PR11MB590273FE4A427DFF43378C63F05E2@PH0PR11MB5902.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 4jqBLZ4BjCzH6
+Subject: Re: [PATCH] platform/x86/amd/pmc: Don't delay again after an aborted
+ s2idle entry
+To: =?UTF-8?B?VG9tYXN6IErDs8W6d2lr?= <tj@tjozwik.eu>,
+ Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+Cc: Mario Limonciello <mario.limonciello@amd.com>,
+ Daniel Gibson <daniel@gibson.sh>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ regressions@lists.linux.dev, stable@vger.kernel.org
+References: <20261206230214.67295-1-tj@tjozwik.eu>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <20261206230214.67295-1-tj@tjozwik.eu>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-PPP-Message-ID: <179742107168.3462008.7228603925034438850@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: 2339F5FBE9
+X-NC-CID: GGbMvNhJKwxMym2JI984U65yBib3Pe6KRvW751zJnYc0S0rDa7M=
 
-Hi,
-
-On 16/12/2026 12:07, Jagielski, Jedrzej wrote:
-> From: Antonio Quartulli <antonio@mandelbit.com>
-> Sent: Wednesday, December 16, 2026 11:24 AM
+On 07.12.26 00:00, Tomasz Jóźwik wrote:
+> Since commit 0c2c928ea7d3 ("platform/x86/amd: Stop counting intermediate
+> cycles with metrics table"), amd_pmc_s2idle_check() sleeps for 2.5s on
+> every intermediate wakeup.
 > 
->> The PM core marks the device as suspending before calling
->> igb_runtime_suspend(), which takes RTNL. An RTNL holder that resumes the
->> device meanwhile, e.g. ethtool, igb_open() or igb_close(), waits for the
->> suspend to end, and the suspend waits for RTNL: both hang, with RTNL
->> taken.
->>
->> The suspend still needs RTNL, as it closes the interface and frees the
->> queues. When runtime suspending, only try to take it, and return -EBUSY
->> if it's taken, which keeps the device active. Retry from a work item:
->> once the failed suspend is over, an idle check schedules a new suspend
->> if the link is still down.
->>
->> Fixes: 9474933caf21 ("igb: close/suspend race in netif_device_detach")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
->> ---
->> v9: the retry work waits for the failed suspend and asks for an idle
->> check, instead of resuming the device, which could wake a device
->> suspended meanwhile (Sashiko)
->> v8: move the new work item to the bottom of struct igb_adapter (Sashiko)
->> v7: no changes
->> v6: new patch (Sashiko)
->>
->> drivers/net/ethernet/intel/igb/igb.h      |  2 ++
->> drivers/net/ethernet/intel/igb/igb_main.c | 28 ++++++++++++++++++++++-
->> 2 files changed, 29 insertions(+), 1 deletion(-)
->>
->> diff --git a/drivers/net/ethernet/intel/igb/igb.h b/drivers/net/ethernet/intel/igb/igb.h
->> index 8c9b020..55c542f 100644
->> --- a/drivers/net/ethernet/intel/igb/igb.h
->> +++ b/drivers/net/ethernet/intel/igb/igb.h
->> @@ -676,6 +676,8 @@ struct igb_adapter {
->> 	struct vf_mac_filter *vf_mac_list;
->> 	/* lock for VF resources */
->> 	spinlock_t vfs_lock;
->> +
->> +	struct work_struct rpm_retry_task;
->> };
->>
->> /* flags controlling PTP/1588 function */
->> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
->> index d4a897a..40affe4 100644
->> --- a/drivers/net/ethernet/intel/igb/igb_main.c
->> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
->> @@ -119,6 +119,7 @@ static void igb_set_rx_mode(struct net_device *);
->> static void igb_update_phy_info(struct timer_list *);
->> static void igb_watchdog(struct timer_list *);
->> static void igb_watchdog_task(struct work_struct *);
->> +static void igb_rpm_retry_task(struct work_struct *);
->> static netdev_tx_t igb_xmit_frame(struct sk_buff *skb, struct net_device *);
->> static void igb_get_stats64(struct net_device *dev,
->> 			    struct rtnl_link_stats64 *stats);
->> @@ -3426,6 +3427,7 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
->>
->> 	INIT_WORK(&adapter->reset_task, igb_reset_task);
->> 	INIT_WORK(&adapter->watchdog_task, igb_watchdog_task);
->> +	INIT_WORK(&adapter->rpm_retry_task, igb_rpm_retry_task);
+> A wakeup event that arrives during that delay, such as an EC SCI, makes
+> s2idle_enter() bail out without entering a HW sleep cycle. After the EC
+> event has been handled, s2idle_loop() calls amd_pmc_s2idle_check() again,
+> which delays again. If the EC raises SCIs more often than every 2.5s
+> while the system is awake, this repeats until the next real wakeup, and
+> the system never gets back into HW sleep.
 > 
-> Looks like some kind of w/a, not a proper fix. We are covering the
-> deadlock, not eliminating the cause of it. Probably would be better
-> to have proper refactor of runtime_suspend implementation.
+> This happens on an Acer Aspire A14-61M (Krackan), whose EC keeps sending
+> UCSI notifications about every 0.6s. Since the above commit, suspend
+> there no longer reaches HW sleep after the first intermediate wakeup,
+> the fans keep spinning, and amd_pmc reports "Last suspend didn't reach
+> deepest state" on resume.
 > 
-> Adding dedicated workque for each possible deadlock case is not
-> a direction we want to go i believe
-
-I agree it can be overkill indeed.
-I was still trying to keep the footprint low for a fix, but I am with 
-you that this would require a proper larger refactoring..
-
+> No HW sleep cycle happens between a check that returns with a wakeup
+> already pending and the next check, so the time since the last HW sleep
+> cycle has already been covered by the previous check. Record whether a
+> wakeup is pending at the end of amd_pmc_s2idle_check() and skip the
+> delay in the next check in that case. Every intermediate wakeup that can
+> follow a HW sleep cycle is still delayed.
 > 
-> Whats the motivation behind this patch? It was added to the series
-> because Sashiko fired with a warning for this as a preexisting one.
+> Fixes: 0c2c928ea7d3 ("platform/x86/amd: Stop counting intermediate cycles with metrics table")
 
-Correct. Sashiko flagged it as preexisting (I think it's there since the 
-10 yo commit 9474933caf21), but since patch 2/6 is adding yet another 
-RTNL holder, I thought it would make sense to attempt fixing it, before 
-risking to make it worse.
+Wondering if this fix for a 7.4-rc1 regression feel through the cracks.
+Merging it now might be too dangerous for the problem it solves, but I
+guess it would likely be good to ensure it gets in for 7.5-rc1.
 
-Also, I could reproduce this with ethtool running during a runtime 
-suspend event, therefore it's not so theoretical (although we have lived 
-with it for 10y).
+Or were there reasons why nobody looked into this? Is this maybe fixed
+already in mainline and/or next? @Tomasz: was slightly unwise to submit
+this like you did with the focus on a stable series: it's best (or kinda
+required) to focus on mainline and next in a case like this, as some
+other change might fix something like this accidentally or deliberately.
 
-What do you suggest? Should we drop this patch from the series and 
-attempt fixing this specific issue separately later on in net-next with 
-a proper refactoring?
+Ciao, Thorsten
 
-Alternatively, I could rework patch 1 to make igb_runtime_suspend() 
-return -EBUSY when RTNL is taken and let the core auto-reschedule 
-another attempt.
-We'd not be fixing the core issue yet, but at least the workaround is 
-less invasive and we'd avoid the deadlock.
 
-[and thanks for the review! ;)]
-
-Regards,
-
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Tomasz Jóźwik <tj@tjozwik.eu>
+> ---
+> Notes:
+> - Tested on v7.3.7 (Fedora 7.3.7-300.fc45) on the Acer above, while the
+>   EC was sending SCIs every ~0.6s. Three suspends of 399s, 1108s and 69s
+>   spent 398.6s, 1106.9s and 68.5s in HW sleep, with no "didn't reach
+>   deepest state" warning. The first two ran an earlier version of this
+>   patch without the reset in amd_pmc_s2idle_prepare().
+> - With pm_debug_messages, they had 1, 5 and 1 intermediate wakeups from
+>   EC SCIs right after entry. In 5 of them, the SCI was already pending
+>   when the previous check returned, so there was no delay. Twice the SCI
+>   came in only after the previous check had returned, and the next check
+>   delayed by 2.5s. Another SCI arrived during each of these delays, so
+>   the check after it didn't delay, and the system got back into HW
+>   sleep. Without this patch, that check delays again, and with SCIs
+>   every ~0.6s so does every following one.
+> - Ubuntu lists 0c2c928ea7d3 as the fix for resume hangs with a
+>   Thunderbolt dock plugged in during s2idle (LP: #2168944). I couldn't
+>   test that case. This patch keeps the delay for every intermediate
+>   wakeup that can follow a HW sleep cycle.
+> - pm_wakeup_pending() has a side effect while userspace uses
+>   /sys/power/wakeup_count: the first call that sees a new wakeup event
+>   clears events_check_enabled. If such an event arrives during the
+>   delay, the call added here consumes it instead of s2idle_enter().
+>   Such an event doesn't resume the system without this patch either:
+>   s2idle_enter() bails out once, and acpi_s2idle_wake() doesn't see it
+>   anymore. With this patch, the HW sleep cycle is entered right away
+>   instead, and the next intermediate wakeup isn't delayed. Checking only
+>   pm_abort_suspend would avoid that, but needs a new helper in the PM
+>   core. I can add one if preferred.
 > 
->>
->> 	/* Initialize link properties that are user-changeable */
->> 	adapter->fc_autoneg = true;
->> @@ -3889,6 +3891,7 @@ static void igb_remove(struct pci_dev *pdev)
->>
->> 	cancel_work_sync(&adapter->reset_task);
->> 	cancel_work_sync(&adapter->watchdog_task);
->> +	cancel_work_sync(&adapter->rpm_retry_task);
->>
->> #ifdef CONFIG_IGB_DCA
->> 	if (adapter->flags & IGB_FLAG_DCA_ENABLED) {
->> @@ -9501,7 +9504,18 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
->> 	u32 wufc = runtime ? E1000_WUFC_LNKC : adapter->wol;
->> 	bool wake;
->>
->> -	rtnl_lock();
->> +	/* The PM core marks the device as suspending before a runtime
->> +	 * suspend, and an RTNL holder resuming it meanwhile (e.g. ethtool)
->> +	 * waits for the suspend to end: waiting for RTNL here would deadlock.
->> +	 * Only try to take it: -EBUSY keeps the device active, and
->> +	 * igb_rpm_retry_task() retries through igb_runtime_idle().
->> +	 */
->> +	if (!runtime) {
->> +		rtnl_lock();
->> +	} else if (!rtnl_trylock()) {
->> +		schedule_work(&adapter->rpm_retry_task);
->> +		return -EBUSY;
->> +	}
->> 	netif_device_detach(netdev);
->>
->> 	if (netif_running(netdev))
->> @@ -9666,6 +9680,18 @@ static int igb_runtime_idle(struct device *dev)
->> 	return -EBUSY;
->> }
->>
->> +/* Once the failed suspend is over, igb_runtime_idle() schedules a new one if
->> + * the link is still down. A device suspended meanwhile is left alone.
->> + */
->> +static void igb_rpm_retry_task(struct work_struct *work)
->> +{
->> +	struct igb_adapter *adapter = container_of(work, struct igb_adapter,
->> +						   rpm_retry_task);
->> +
->> +	pm_runtime_barrier(&adapter->pdev->dev);
->> +	pm_request_idle(&adapter->pdev->dev);
->> +}
->> +
->> static int igb_runtime_suspend(struct device *dev)
->> {
->> 	return __igb_shutdown(to_pci_dev(dev), NULL, 1);
->> -- 
->> 2.56.1
+>  drivers/platform/x86/amd/pmc/pmc.c | 32 ++++++++++++++++++++++++++++--
+>  drivers/platform/x86/amd/pmc/pmc.h |  1 +
+>  2 files changed, 31 insertions(+), 2 deletions(-)
 > 
-
--- 
-Antonio Quartulli
-
-CEO and Co-Founder
-Mandelbit Srl
-https://www.mandelbit.com
+> diff --git a/drivers/platform/x86/amd/pmc/pmc.c b/drivers/platform/x86/amd/pmc/pmc.c
+> index 67731cd7c02b..7a6a9539030c 100644
+> --- a/drivers/platform/x86/amd/pmc/pmc.c
+> +++ b/drivers/platform/x86/amd/pmc/pmc.c
+> @@ -703,6 +703,26 @@ static int amd_pmc_verify_czn_rtc(struct amd_pmc_dev *pdev, u32 *arg)
+>  	return rc;
+>  }
+>  
+> +static bool amd_pmc_intermediate_wakeup_need_delay(struct amd_pmc_dev *pdev)
+> +{
+> +	/*
+> +	 * Starting a new HW sleep cycle right after waking from one
+> +	 * can cause electrical problems triggering the over voltage protection.
+> +	 * That is avoided by delaying the next suspend a bit, see also
+> +	 * https://lore.kernel.org/all/20250414162446.3853194-1-superm1@kernel.org/
+> +	 *
+> +	 * The first check of a suspend doesn't follow a HW sleep cycle. Neither
+> +	 * does a check after a wakeup that was already pending when the
+> +	 * previous check returned: s2idle_enter() bailed out without entering a
+> +	 * HW sleep cycle then, and the previous check already covered the time
+> +	 * since the last one. Delaying again in that case would keep the system
+> +	 * out of HW sleep entirely if wakeup events (e.g. EC SCIs) arrive more
+> +	 * often than the delay.
+> +	 */
+> +	return !pdev->is_first_check_after_suspend &&
+> +	       !pdev->wakeup_pending_after_check;
+> +}
+> +
+>  static bool amd_pmc_want_suspend_delay(struct amd_pmc_dev *pdev)
+>  {
+>  	/*
+> @@ -762,8 +782,9 @@ static void amd_pmc_s2idle_prepare(void)
+>  	int rc;
+>  	u32 arg = 1;
+>  
+> -	/* Reset this variable because this is a fresh suspend */
+> +	/* Reset these variables because this is a fresh suspend */
+>  	pdev->is_first_check_after_suspend = true;
+> +	pdev->wakeup_pending_after_check = false;
+>  
+>  	/* Reset and Start SMU logging - to monitor the s0i3 stats */
+>  	amd_pmc_setup_smu_logging(pdev);
+> @@ -793,7 +814,7 @@ static void amd_pmc_s2idle_check(void)
+>  	struct amd_pmc_dev *pdev = &pmc;
+>  	int rc;
+>  
+> -	if (!pdev->is_first_check_after_suspend ||
+> +	if (amd_pmc_intermediate_wakeup_need_delay(pdev) ||
+>  	    amd_pmc_want_suspend_delay(pdev))
+>  		msleep(2500);
+>  
+> @@ -806,6 +827,13 @@ static void amd_pmc_s2idle_check(void)
+>  
+>  	/* remember that first check after suspend is done (until next prepare) */
+>  	pdev->is_first_check_after_suspend = false;
+> +
+> +	/*
+> +	 * A wakeup event that is already pending here (e.g. one that arrived
+> +	 * during the delay above) makes s2idle_enter() bail out without
+> +	 * entering a HW sleep cycle.
+> +	 */
+> +	pdev->wakeup_pending_after_check = pm_wakeup_pending();
+>  }
+>  
+>  static int amd_pmc_dump_data(struct amd_pmc_dev *pdev)
+> diff --git a/drivers/platform/x86/amd/pmc/pmc.h b/drivers/platform/x86/amd/pmc/pmc.h
+> index 4633abf2cca1..f18d78b19c12 100644
+> --- a/drivers/platform/x86/amd/pmc/pmc.h
+> +++ b/drivers/platform/x86/amd/pmc/pmc.h
+> @@ -137,6 +137,7 @@ struct amd_pmc_dev {
+>  	struct quirk_entry *quirks;
+>  	bool disable_8042_wakeup;
+>  	bool is_first_check_after_suspend;
+> +	bool wakeup_pending_after_check;
+>  	struct amd_mp2_dev *mp2;
+>  	struct stb_arg stb_arg;
+>  	const struct amd_pmc_cpu_info *cpu_info;
+> 
+> base-commit: 55b53566aca7ffffa2b0447ffc02e6b1dabca634
 
