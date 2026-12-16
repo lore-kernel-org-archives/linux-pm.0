@@ -1,75 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.244.194.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797421094;
-	b=iZ0fDBXnGJRKEi1Pyhb23hpp/r73f1WK/XL0FgWtFunHhz8+ut21kiLRTooSq9Cvsb6X
-	 8eukJJgTRoWYR4dX56JN7f1oJ6bABjxBqMzh7mDEBYve6XN/vMrzomHW5s2inR5wrVvJX
-	 HLgSasxMCbe3HhiyXRU4CyQVMnCsA8ARd44m4NEmKm6qHfh5QpwFK4wy22kYn0LxRSqYz
-	 gw8XuPeN7ujR7rWzc3OOKZfoUVxeMLajYuHTe748d3crU+2NEbyUBjY2/zZa9fy0+1r7n
-	 wkSJghFMeFzsc+kE/S5CaGlOhw7xDJWUfxFbfeWpr91QU4Ofnv8bcfNSbyXYcDfK9dA==
+	t=1797421426;
+	b=Ddbvn7SKgq1T4DmORSBUTuWtr1aurEMWJ9GsUTpwG0ZnVBDXnJ/XJD2lREt13ZUOcXVg
+	 9WAWuHCAVFoRW3Hk+wSDFyDUAp3UutERWcZkicZiAiRl5prBRV12QV4S+j8YmOlpj2hJu
+	 wjSCGj8rFNxQ1jQAky/tPj4XYY56fVimgAN8HWMdIO3l1MDfiK6hzLR4bxrDbAEuI5yLF
+	 VWSVUAHxLXW0HIxK6uk4mfQWtEUinHIoWOsVtRYopSSGXBZlfgf6Vs1S20KH7IA2dhXMm
+	 n/j8erdUKtLpunGAwS6MelaZZsKhJoGH6CwO7NuW3CcgSx2NjNiIyh+IzcIkH0wrgBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797421094;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=8a5f4ZMdm3WySX1b0Kjumfn+GBviruxMWX3fv9Rzl6g=;
-	b=U2NskCcFqZpt9VprYiK79OImnVexFPwBX2pA41kUAJBiEwyNyWlqFJXnTbtMpMGc1zTu
-	 7a86k02J/mHf+FcdH23J/zpduyPfJyM2BDHSJ4KBqtpNC+Ch3F8/thZlGG2SVwkcvTpyD
-	 YGqzQk2MlBgnU+44fBry8U5CR7n8KMorjWrkyaCTUr6JIbdWIuxRyUecF+ldXGb7ZdTiv
-	 vLV2C21wguEZaCEYHKfnsoxwUHPU8C8wuJMK4nOeGhXz4qhZliRj6FUIG9TNg9FQ4nNTE
-	 /goWFrFJqwnljTLBucBppNXdWx/hxPYNsFiIRKuVByHOd/xxkLaMpB1026Wkt4NuKRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797421426;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=nvbXokpkANcw3JYxBu2Rm4lAge8ef8I9FlkzJSb23as=;
+	b=0q7JqMeFoKPk52EcTnjoeDCoWUautmmaggFkN2ZzJyuQp7MAVWIkHmOLlhZG+0LPUUlx
+	 xctlhuq/ZsI8XbwzyOcZrEN4vqaT0NJb0wTkGsB/fQZx6dS04+VVvw83hRH07bDC70P2a
+	 KYZLb82tw+uyfnPbf1qY35mzr/1DDSAL1afpSZxogShWfoQgAFVky4/u6W3CL/aY6Z8Hv
+	 WnvjO5FUtXrJQgZNtghVR4+Yl8YiCarOLIapxSma7/tM4kOeQbmuA8kX4yt2bOTYJSd0Z
+	 FaOH4w/bfQH/PkU2/MatSbO9Y1V/Pfqri5VwVFPYoG1FmuxVpVATIqtD7PDm3vTZXdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=ZadIBb4V;
-	arc=none smtp.remote-ip=185.244.194.184
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [185.244.194.184])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IdebG6Ml;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D3A2606A31D;
-	Wed, 16 Dec 2026 11:38:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D3A2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED771606A31D
+	for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 11:43:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED771606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=ZadIBb4V
-Received: from relay01-mors.netcup.net (localhost [127.0.0.1])
-	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jqBk35Rkhz9Lhf;
-	Wed, 16 Dec 2026 12:38:03 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1797421083;
-	bh=31uyoy24foLqDJge3owy5JVhsk6U9uk1r3HZCvEOalY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=ZadIBb4VwE0eixPUrASzjIxts33g0ygxxSV+XDmGTwo5DtCXKmJHMbQZ4Rs5smvRl
-	 psgwLM+/MsU2Awn1dLHm8+MZYbCZqRxZpfi+qlK/1eFJYObhHLB3Toa4WLBIhgZ3DI
-	 Wf3KorZxy4d03Z0Dxhsg5FCjkSVN8hwwxAwtyMnq6ss2WVxjIZznY6NXHcZoWg7v8G
-	 ynS2w+y9Egtr8231s73an7j3bqj0fkZvkBgDBqKfJBPL/Ichls10t7d/MZZYmV/pgj
-	 QTtB6IFs+++QTjU+tNHPnN9LPsnaCCrn2T02uHJe/eZuOmOfA2bAowlEGWnSL4E8rF
-	 GklO1eKYzEEPw==
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jqBk34j92z7yks;
-	Wed, 16 Dec 2026 12:38:03 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.899
-X-Spam-Level: 
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jqBk11tZcz8vLx;
-	Wed, 16 Dec 2026 12:38:01 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 2339F5FBE9;
-	Wed, 16 Dec 2026 12:37:51 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <19158dbd-ad05-4d25-8b64-790f16654b16@leemhuis.info>
-Date: Wed, 16 Dec 2026 12:37:45 +0100
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IdebG6Ml
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-492f0a1b685so1591048f8f.0
+        for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 03:43:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797421424; x=1798026224; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nvbXokpkANcw3JYxBu2Rm4lAge8ef8I9FlkzJSb23as=;
+        b=IdebG6Mljv0NE6DGiZU4h3KZmZIZ4f97B7KCApy6p6M3CPAHA2HSEFobNSJ5tSKDLa
+         5nECa5wDTVrt2tRDbqE2jYT61uYLGX9RkHQ2JdEeTFj4eJclnP2WfLI7HacHEw3qwWuU
+         bvKy5A8eVtk6nnaFCz4gPMFiptVAAIo8KCDP1P62nz/4sRJdY3KDZAzADEDy+CClbHvF
+         sgZK9B65wuuAzby2tUrkjymH/ZHU7vHjwjEZ8rCwu08jpvj1Vg2xgEjx+IolYoZU7Svb
+         mMnTfQ/80Qz7+V40dEENaMNfcbWrbN+AcuhrI1RdRWq48sIFB8aWZ3CMcQruzkz39o6N
+         wnqw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797421424; x=1798026224;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nvbXokpkANcw3JYxBu2Rm4lAge8ef8I9FlkzJSb23as=;
+        b=EOWSEM1pLp5qJm8eWLSWHkjv7M8d51rwng3WX2st0RzJVGCTB6LHH4topkLCLAhiOh
+         lHEc/9UKjCDnYGSjUxXxGqYLNSF7TvN0gO/pw/QpF42MzdjAP4d3VAQNAX89ukSkFKuR
+         I89XCOdhT3o1CttozCN5aXyPQk+BR7McOBHR0Hea11GdqaLMz5OR0W01qjiCOIkzWfWH
+         hH7fjtPQc1sPgJhqkka12+v6RXLFZb1pI7sxakiQc3AOb75Kkd6pCVzHEaz4cb2FtzD0
+         cHMLxInPy58GlcEq8vqyTUx5LsBci1Pls9s4dVldI2xKPoMp+qpBqamyuw6XHaFmDFHM
+         AmOw==
+X-Forwarded-Encrypted: i=1; AL+hErEjas4JyRv1Vn7Q0/13i65wSQB/T3V2afDRCMog4diYTVNl29RbOp3TLisW/2cTgHUnQZjAzwdQvg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGydyOjQXHr9jGDGCCu6jkpiwzW7MAmOuDbgjsxxHuffYnZo6FQ
+	ApsqA8PBX0qLEMRP0yxYAuKEciG76LGc+RuCrNpuoKtiVaEfzlrPmCQV1rwXXfLNDBg=
+X-Gm-Gg: AZFdTZdH5COlkhoPfTonj8EAhnrcLkkAKqrXUA5+OleqXJ3+kQPOniasGP4tibBWc+K
+	yLfB4rmVLaY4QjUpgJsITHVcI4sTqgNeFPvF3wzkIl2m4hMt6IWTwr1+hsmFDfxKnaO2BGmQLYR
+	RiRhrULijuOVzkxXqZK+sxNYVboFYuBJMqxaqbHtcBQUfyOvk8BHz0or4AqxF4srezdCwZz3CM4
+	8dcXG/tyhavRNfYaI+MUUSR8Qh5VBFKQv+4rTTESzEUvg0zqfFOd4z23scLrlgO3xUmBPn3suuE
+	Wb4zjT7YpGamIav/tnZggZeGjhUk/OOumHDxA/PL9x5YpjH0OBo12Tk72xDe1O9U2QDQtbKRTU/
+	RrrhzHIgqNOrWI1RvQE0Xq3FdfJ+LOcDbphjTGJYiWv4jILXCDvU0JTNFdbLSCDKdHd/J6gxXSw
+	ZHtSuOuhNztKZLFJxbLVYctbj/P/hPpTe6djBamA5jTO1ZKSQ5RBqm9B5CDrGlPXEWZv/90BJ6w
+	JUjs880Asld7OjVaJWiWh9xfY6EU2L2hhFmmiGDz2Ml7iB5x0bOLBEDEn9JJyB5C3QZ379wfYrI
+	JKICbUJUijlTvqnk/FAV1f6g7Bu6dm84wHpjHxc5cETjxnhVHkeKmrFNY+XzFhnVFVheZIdHlXm
+	U6ZSw
+X-Received: by 2002:a05:6000:4b1a:b0:4a6:d298:8328 with SMTP id ffacd0b85a97d-4ea5cea91a0mr4767218f8f.54.1797421424333;
+        Wed, 16 Dec 2026 03:43:44 -0800 (PST)
+Received: from [10.11.12.111] ([79.115.63.240])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c41cf49sm4626922f8f.43.2026.12.16.03.43.42
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 03:43:43 -0800 (PST)
+Message-ID: <e2b7bf5b-1abe-4625-a574-c2dd7e51df40@linaro.org>
+Date: Wed, 16 Dec 2026 13:43:41 +0200
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -80,180 +94,78 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] platform/x86/amd/pmc: Don't delay again after an aborted
- s2idle entry
-To: =?UTF-8?B?VG9tYXN6IErDs8W6d2lr?= <tj@tjozwik.eu>,
- Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-Cc: Mario Limonciello <mario.limonciello@amd.com>,
- Daniel Gibson <daniel@gibson.sh>, "Rafael J. Wysocki" <rafael@kernel.org>,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- regressions@lists.linux.dev, stable@vger.kernel.org
-References: <20261206230214.67295-1-tj@tjozwik.eu>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <20261206230214.67295-1-tj@tjozwik.eu>
+Subject: Re: [PATCH v4 5/7] thermal/drivers/samsung: acpm-tmu: OR pending bits
+To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
+ Krzysztof Kozlowski <krzk@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>,
+ Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, Alexey Klimov <alexey.klimov@linaro.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Christian Loehle <christian.loehle@arm.com>,
+ Juan Yescas <jyescas@google.com>, kernel-team@android.com,
+ linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
+ <20261215-b4-acpm-tmu-irq-storm-v4-5-46402d9fa4d8@linaro.org>
+Content-Language: en-US
+From: Tudor Ambarus <tudor.ambarus@linaro.org>
+In-Reply-To: <20261215-b4-acpm-tmu-irq-storm-v4-5-46402d9fa4d8@linaro.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: <179742107168.3462008.7228603925034438850@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 2339F5FBE9
-X-NC-CID: GGbMvNhJKwxMym2JI984U65yBib3Pe6KRvW751zJnYc0S0rDa7M=
+Content-Transfer-Encoding: 7bit
 
-On 07.12.26 00:00, Tomasz Jóźwik wrote:
-> Since commit 0c2c928ea7d3 ("platform/x86/amd: Stop counting intermediate
-> cycles with metrics table"), amd_pmc_s2idle_check() sleeps for 2.5s on
-> every intermediate wakeup.
-> 
-> A wakeup event that arrives during that delay, such as an EC SCI, makes
-> s2idle_enter() bail out without entering a HW sleep cycle. After the EC
-> event has been handled, s2idle_loop() calls amd_pmc_s2idle_check() again,
-> which delays again. If the EC raises SCIs more often than every 2.5s
-> while the system is awake, this repeats until the next real wakeup, and
-> the system never gets back into HW sleep.
-> 
-> This happens on an Acer Aspire A14-61M (Krackan), whose EC keeps sending
-> UCSI notifications about every 0.6s. Since the above commit, suspend
-> there no longer reaches HW sleep after the first intermediate wakeup,
-> the fans keep spinning, and amd_pmc reports "Last suspend didn't reach
-> deepest state" on resume.
-> 
-> No HW sleep cycle happens between a check that returns with a wakeup
-> already pending and the next check, so the time since the last HW sleep
-> cycle has already been covered by the previous check. Record whether a
-> wakeup is pending at the end of amd_pmc_s2idle_check() and skip the
-> delay in the next check in that case. Every intermediate wakeup that can
-> follow a HW sleep cycle is still delayed.
-> 
-> Fixes: 0c2c928ea7d3 ("platform/x86/amd: Stop counting intermediate cycles with metrics table")
+ 
+> -static bool acpm_tmu_clear_pending_irq(struct acpm_tmu_sensor *sensor)
+> +static u32 acpm_tmu_clear_pending_irq(struct acpm_tmu_sensor *sensor)
 
-Wondering if this fix for a 7.4-rc1 regression feel through the cracks.
-Merging it now might be too dangerous for the problem it solves, but I
-guess it would likely be good to ensure it gets in for 7.5-rc1.
-
-Or were there reasons why nobody looked into this? Is this maybe fixed
-already in mainline and/or next? @Tomasz: was slightly unwise to submit
-this like you did with the focus on a stable series: it's best (or kinda
-required) to focus on mainline and next in a case like this, as some
-other change might fix something like this accidentally or deliberately.
-
-Ciao, Thorsten
+nit: now that it returns the bits, acpm_tmu_get_and_clear_pending_irq()
+would say so
 
 
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Tomasz Jóźwik <tj@tjozwik.eu>
-> ---
-> Notes:
-> - Tested on v7.3.7 (Fedora 7.3.7-300.fc45) on the Acer above, while the
->   EC was sending SCIs every ~0.6s. Three suspends of 399s, 1108s and 69s
->   spent 398.6s, 1106.9s and 68.5s in HW sleep, with no "didn't reach
->   deepest state" warning. The first two ran an earlier version of this
->   patch without the reset in amd_pmc_s2idle_prepare().
-> - With pm_debug_messages, they had 1, 5 and 1 intermediate wakeups from
->   EC SCIs right after entry. In 5 of them, the SCI was already pending
->   when the previous check returned, so there was no delay. Twice the SCI
->   came in only after the previous check had returned, and the next check
->   delayed by 2.5s. Another SCI arrived during each of these delays, so
->   the check after it didn't delay, and the system got back into HW
->   sleep. Without this patch, that check delays again, and with SCIs
->   every ~0.6s so does every following one.
-> - Ubuntu lists 0c2c928ea7d3 as the fix for resume hangs with a
->   Thunderbolt dock plugged in during s2idle (LP: #2168944). I couldn't
->   test that case. This patch keeps the delay for every intermediate
->   wakeup that can follow a HW sleep cycle.
-> - pm_wakeup_pending() has a side effect while userspace uses
->   /sys/power/wakeup_count: the first call that sees a new wakeup event
->   clears events_check_enabled. If such an event arrives during the
->   delay, the call added here consumes it instead of s2idle_enter().
->   Such an event doesn't resume the system without this patch either:
->   s2idle_enter() bails out once, and acpi_s2idle_wake() doesn't see it
->   anymore. With this patch, the HW sleep cycle is entered right away
->   instead, and the next intermediate wakeup isn't delayed. Checking only
->   pm_abort_suspend would avoid that, but needs a new helper in the PM
->   core. I can add one if preferred.
-> 
->  drivers/platform/x86/amd/pmc/pmc.c | 32 ++++++++++++++++++++++++++++--
->  drivers/platform/x86/amd/pmc/pmc.h |  1 +
->  2 files changed, 31 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/platform/x86/amd/pmc/pmc.c b/drivers/platform/x86/amd/pmc/pmc.c
-> index 67731cd7c02b..7a6a9539030c 100644
-> --- a/drivers/platform/x86/amd/pmc/pmc.c
-> +++ b/drivers/platform/x86/amd/pmc/pmc.c
-> @@ -703,6 +703,26 @@ static int amd_pmc_verify_czn_rtc(struct amd_pmc_dev *pdev, u32 *arg)
->  	return rc;
->  }
->  
-> +static bool amd_pmc_intermediate_wakeup_need_delay(struct amd_pmc_dev *pdev)
-> +{
-> +	/*
-> +	 * Starting a new HW sleep cycle right after waking from one
-> +	 * can cause electrical problems triggering the over voltage protection.
-> +	 * That is avoided by delaying the next suspend a bit, see also
-> +	 * https://lore.kernel.org/all/20250414162446.3853194-1-superm1@kernel.org/
-> +	 *
-> +	 * The first check of a suspend doesn't follow a HW sleep cycle. Neither
-> +	 * does a check after a wakeup that was already pending when the
-> +	 * previous check returned: s2idle_enter() bailed out without entering a
-> +	 * HW sleep cycle then, and the previous check already covered the time
-> +	 * since the last one. Delaying again in that case would keep the system
-> +	 * out of HW sleep entirely if wakeup events (e.g. EC SCIs) arrive more
-> +	 * often than the delay.
-> +	 */
-> +	return !pdev->is_first_check_after_suspend &&
-> +	       !pdev->wakeup_pending_after_check;
-> +}
-> +
->  static bool amd_pmc_want_suspend_delay(struct amd_pmc_dev *pdev)
 >  {
->  	/*
-> @@ -762,8 +782,9 @@ static void amd_pmc_s2idle_prepare(void)
->  	int rc;
->  	u32 arg = 1;
+>  	struct acpm_tmu_priv *priv = sensor->priv;
+>  	const struct acpm_tmu_ops *ops = &priv->handle->ops->tmu;
+>  	unsigned long mask = sensor->group->mask;
+> -	bool pending_irq = false;
+> +	u32 pending = 0;
+>  	int i, ret;
+>  	u32 val;
 >  
-> -	/* Reset this variable because this is a fresh suspend */
-> +	/* Reset these variables because this is a fresh suspend */
->  	pdev->is_first_check_after_suspend = true;
-> +	pdev->wakeup_pending_after_check = false;
+> @@ -433,16 +433,13 @@ static bool acpm_tmu_clear_pending_irq(struct acpm_tmu_sensor *sensor)
+>  	for_each_set_bit(i, &mask, EXYNOS_TMU_SENSORS_MAX_COUNT) {
+>  		ret = regmap_field_read(priv->regmap_fields[i], &val);
+>  		if (ret)
+> -			return false;
+> +			return 0;
 >  
->  	/* Reset and Start SMU logging - to monitor the s0i3 stats */
->  	amd_pmc_setup_smu_logging(pdev);
-> @@ -793,7 +814,7 @@ static void amd_pmc_s2idle_check(void)
->  	struct amd_pmc_dev *pdev = &pmc;
->  	int rc;
+> -		if (val) {
+> -			pending_irq = true;
+> -			break;
+> -		}
+> +		pending |= val;
+>  	}
 >  
-> -	if (!pdev->is_first_check_after_suspend ||
-> +	if (amd_pmc_intermediate_wakeup_need_delay(pdev) ||
->  	    amd_pmc_want_suspend_delay(pdev))
->  		msleep(2500);
+> -	if (!pending_irq)
+> -		return false;
+> +	if (!pending)
+> +		return 0;
 >  
-> @@ -806,6 +827,13 @@ static void amd_pmc_s2idle_check(void)
->  
->  	/* remember that first check after suspend is done (until next prepare) */
->  	pdev->is_first_check_after_suspend = false;
-> +
-> +	/*
-> +	 * A wakeup event that is already pending here (e.g. one that arrived
-> +	 * during the delay above) makes s2idle_enter() bail out without
-> +	 * entering a HW sleep cycle.
-> +	 */
-> +	pdev->wakeup_pending_after_check = pm_wakeup_pending();
->  }
->  
->  static int amd_pmc_dump_data(struct amd_pmc_dev *pdev)
-> diff --git a/drivers/platform/x86/amd/pmc/pmc.h b/drivers/platform/x86/amd/pmc/pmc.h
-> index 4633abf2cca1..f18d78b19c12 100644
-> --- a/drivers/platform/x86/amd/pmc/pmc.h
-> +++ b/drivers/platform/x86/amd/pmc/pmc.h
-> @@ -137,6 +137,7 @@ struct amd_pmc_dev {
->  	struct quirk_entry *quirks;
->  	bool disable_8042_wakeup;
->  	bool is_first_check_after_suspend;
-> +	bool wakeup_pending_after_check;
->  	struct amd_mp2_dev *mp2;
->  	struct stb_arg stb_arg;
->  	const struct amd_pmc_cpu_info *cpu_info;
-> 
-> base-commit: 55b53566aca7ffffa2b0447ffc02e6b1dabca634
+>  	ret = ops->clear_tz_irq(priv->handle, priv->mbox_chan_id,
+>  				sensor->group->id);
+> @@ -450,10 +447,10 @@ static bool acpm_tmu_clear_pending_irq(struct acpm_tmu_sensor *sensor)
+>  		dev_err_ratelimited(priv->dev,
+>  				    "Sensor %u: failed to clear IRQ (%d)\n",
+>  				    sensor->group->id, ret);
+> -		return false;
+> +		return 0;
 
+nit: if the clear fails, the bits are still pending, but returning 0
+makes the handler return IRQ_NONE. The level IRQ refires and retries,
+which is fine for a one-off failure, but repeated failures get the
+line disabled as spurious.
+
+Reviewed-by: Tudor Ambarus <tudor.ambarus@linaro.org>
