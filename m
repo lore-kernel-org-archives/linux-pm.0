@@ -1,101 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.34
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797441766;
-	b=hILo/jNq0VuXkp1asVkLqGfbBYIP2pCwuUP8xWtpI1wZxNR+njaYARePZAj5Rw+4mvzs
-	 IBTbwcpKGYDyEv995WNf4Y0CPBg2O5lQ820deTuVvnIlqHSWCcHiIaJ3vpqTaRjCaFhk2
-	 HGEmpPS0mGv6o+2POz6NE8XTd3OuyVX4fxVSjrCsQ5P3vW/OtLydDPtMpPp8yvPqflNUv
-	 YqwzlOSXQDvfTLKSke4pmZJj9Osac8f3womSTugzMb6/QSaPns3K2IU1z5/rIkTHnXzEL
-	 JcsDDOXoAZrqugR5TYab0d4YbY62JnTB+7XmFFwbt0C9R2WuXYVvUdd95MsXAnng77w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441766;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=de6W1IMP5mGTFmyVoXjTH7FO1/IchwTQdDDMFG82rqU=;
-	b=U14sx+m73YAbE5mJxJbMk65Z0ZXypeOBzI2Kthn9vwKO+yWjfpgIt5rrG82TXAqHx8QH
-	 0MFbSpP9TClAAgm0Exz+2Glj6T8CvuIkVoeoz/LlUSo80rtOPaMnzczGwHRkLI/8o/LSB
-	 TFJ4z/EZiHACD15nG+LMR9iV+B09l3Q/sHe7+uF14RavZ5CAjxm6JDQdmbvETwYhoqlF8
-	 FbfMDScvWcZbQiILl4POrzvz/OhJ+cg+bIIIksAOvqR3o4Dps3Egpimabl2A/NqAU9Qyz
-	 GVGUCr0/V0l9sN6McQuc5feSAe3rP6oobixZyIOpJKA1XX++60ltB4DZCeRTPJLKeIw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=MafiGA9W;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.34
-Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011034.outbound.protection.outlook.com [40.107.208.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797442818;
+	b=BLjbjL3gusuNULfew+dAIRKKWEKDVQvkJhEPFxMT9szFqSfww1i/dYkaFr43PxqbbZ9u
+	 IGTY6jPQsjK5VVP3re4k5/vyEg06G8Qub9ETvcPhkVZe4x3eEZSCHlxjTBgT2isej8cM8
+	 LMR0CCfcD5oc36CYbZWirW0NO+rRyNlyqDKCwij32i98WgoMTTiVQ8J2xOOA4PDj44/3g
+	 Ud0JStBd5OFh5qZm3aGmPJgkOwlSmGk9ULv7Il9Za4cnTD5IaOdewQ6ltok02xotTW6+A
+	 W1mfhmOJInj2+qHniLMjIsuBRgJEfnMQ+TQyOCL++jXm6bJL4zQDuZBlmxrrEA2EkYw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442818;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Organization:
+	 Content-Transfer-Encoding;
+	bh=rN9/yUO/W9JZq2/N4k/dzhOsD0TB+0NfTGQt01KKIlE=;
+	b=J3ylhJJB9QFvHLGYGCeXOICRhWq6+NzmsnGMBZJnRYw4aZbeBQ1Jdv12kE3xqog823xt
+	 uF6gEQ3yVKd+Jzl8O7j+Iw9DtO61rc+XrC1Z96DEalk29aGWO1mOJRJRwpBth29vSJ8uZ
+	 x2Mfv3Uhp+jegdv2TfKT5ayipFvfMwOuZ/P0jU3h9v+7LhIJeyJV3T4/RFuwlcU6nVe1c
+	 l1wFQDqaljsnVO851rJbq8hysoOCJUbBMWduBtT0Vo9VJ1x2cxWuzTvxirzBqy3UVZ4zr
+	 rF2gyhuTiHGEq0gPszSU8/O5w6Qi+4q7xsMdVNVm+6QJR+LHgx36DZ/tX+X3VH/UJSg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ENYlTAcu;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABCD1606A320;
-	Wed, 16 Dec 2026 17:22:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABCD1606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77920606A31D;
+	Wed, 16 Dec 2026 17:40:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77920606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=MafiGA9W
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LPtgJW4GKtjm1G3K+lZ16maUjulo/MBHFdDPevXj7vuR69Y+xKCKvwEUymplIGAbdg94svfvMHNs+3MBNh/LXDPFPjAkNGNv3bZv7qDp7B/VMFXb1hzgnPU0wUjcxzAtqW6K1WZuN4ZepHRrbM6GuGx9g3gAlo4Tg3MH+rOhwKGTBCEFbEXFSp1abVfowcDTP8NO9WpBF3s0bS9STUzc6bpxGjxUIqZFGYBI0NuB4eQLENH04Nq3PC+E6yE6Ng/tdLvUFtIPPEG3uYMy8+zqrVoCCQQhTvYkau77hyz355LL8LcUP4fHOo50hDZRcxr4owF7ngN28RPT/9jl6+aIVg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=de6W1IMP5mGTFmyVoXjTH7FO1/IchwTQdDDMFG82rqU=;
- b=RPdU2Y0xixowt79FRcCsoub2m3VCdb0k2iqPfFICYTA0CRwHYjXgU9jzv+QV0B+vMYSwfDEowqvn3yWTRZ/MK+50ukfFRwb7La7zox/cndX7Y1j0J31Lk7J8dO41vdGqmJnv1ufGVAdJCzzir6lBgcqm7XjgmNp0fA45J7as//+Lk89C/8hUbii6s7gbwTZ4waog2XCQCQ82hTGLKm9lDURNRx7Hk/AzTf5rxTf3AU+W5KXb/kYKKplCzgeImyBQ5mNbItv24ukzIVkgmgrbeLV6p4aEeyuj+unByGA8Q3zE2RhOi1kaFbDZOV3NMbYV6t+1CcVAPokVzOfLUyVdKQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=de6W1IMP5mGTFmyVoXjTH7FO1/IchwTQdDDMFG82rqU=;
- b=MafiGA9WCBvoMyDZUbKnnz88CX/DATk4k7ySHuvLjF4tk9aIXIVRTiMU2w2Da3Syc+SvuxpVU4i9+pOqPgYwEpQC37JOHnfqd6x8RlEW4NP1RJ1dt2CHL/JwvMbEM5dVcXX1CHyIJeNl0jyNcLBAZjlp74jpXqkyhP8lJsYSPVI=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from DM4PR12MB5867.namprd12.prod.outlook.com (2603:10b6:8:66::18) by
- DS2PR12MB880722.namprd12.prod.outlook.com (2603:10b6:8:404::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Wed, 16 Dec
- 2026 17:22:43 +0000
-Received: from DM4PR12MB5867.namprd12.prod.outlook.com
- ([fe80::69c8:c5a8:c781:a914]) by DM4PR12MB5867.namprd12.prod.outlook.com
- ([fe80::69c8:c5a8:c781:a914%4]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
- 17:22:43 +0000
-Message-ID: <1769e0b7-fda9-4d73-ba0a-a99131aa41ac@amd.com>
-Date: Wed, 16 Dec 2026 11:22:40 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] platform/x86/amd/pmc: Don't delay again after an aborted
- s2idle entry
-Content-Language: en-US
-To: Thorsten Leemhuis <regressions@leemhuis.info>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: =?UTF-8?B?VG9tYXN6IErDs8W6d2lr?= <tj@tjozwik.eu>,
- Hans de Goede <hansg@kernel.org>, Shyam Sundar S K
- <Shyam-sundar.S-k@amd.com>, Daniel Gibson <daniel@gibson.sh>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- regressions@lists.linux.dev, stable@vger.kernel.org
-References: <20261206230214.67295-1-tj@tjozwik.eu>
- <19158dbd-ad05-4d25-8b64-790f16654b16@leemhuis.info>
- <02befa6b-0137-8027-615f-b40ebe33e13d@linux.intel.com>
- <3396a2d0-13a8-4405-bb0d-4e4ed1b29b5c@leemhuis.info>
-From: Mario Limonciello <mario.limonciello@amd.com>
-In-Reply-To: <3396a2d0-13a8-4405-bb0d-4e4ed1b29b5c@leemhuis.info>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: CH5PR05CA0015.namprd05.prod.outlook.com
- (2603:10b6:610:1f0::20) To DM4PR12MB5867.namprd12.prod.outlook.com
- (2603:10b6:8:66::18)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ENYlTAcu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797442817; x=1828978817;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=rN9/yUO/W9JZq2/N4k/dzhOsD0TB+0NfTGQt01KKIlE=;
+  b=ENYlTAcuIMDCIx/wffHKzZAMhj9kSXvyiMb1VJwUUrSqZ+abIgKN7Ia7
+   HXgRqohBMF6BA9lQPE8QrD9/0ACkIZ86PrTjlLKk+3KmKPZdxXsj+2KOD
+   3xg7Z6G02o4lOEz3k7pLV503OzXTOZSD5OKu/mm5O7dgoQqPCJVLHoaHe
+   5uqeKwXVdbK+tUoIFl531E72MlSKHt7c8l8+b4OAD/49Ff2zAhViRVyv4
+   n8uMDXY1/4xsIGz3yDRh6gKZjLdGm/ewibYueE50Ys61BsC0eRIRA4jB/
+   nElIr4oDgF4qs0jJ6qwVOp23tyXgg8NxZNTTgR7fPN47jY5sxNn0lwwxI
+   g==;
+X-CSE-ConnectionGUID: 8NBGzY3HSR+H3K2TXNmF3Q==
+X-CSE-MsgGUID: QPmwVRkWT2KSaQA159O0rw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6550946"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6550946"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:40:16 -0800
+X-CSE-ConnectionGUID: WNE5s3OnShefco56QAeY4A==
+X-CSE-MsgGUID: SJdx6AccTxu1pv72wj0y1w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17516745"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO ahunter6-desk) ([10.245.244.253])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:40:10 -0800
+From: Adrian Hunter <adrian.hunter@intel.com>
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	James Clark <james.clark@linaro.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Julian Vetter <julian.vetter@vates.tech>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	"Steven Rostedt (Google)" <rostedt@goodmis.org>,
+	"Vineeth Pillai (Google)" <vineeth@bitbyteword.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Andi Kleen <ak@linux.intel.com>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	driver-core@lists.linux.dev
+Subject: [PATCH V2 00/14] perf/x86/intel/pt: Fix tracing across kexec, kdump and suspend
+Date: Wed, 16 Dec 2026 19:39:44 +0200
+Message-ID: <20261216173958.102826-1-adrian.hunter@intel.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -105,154 +106,270 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM4PR12MB5867:EE_|DS2PR12MB880722:EE_
-X-MS-Office365-Filtering-Correlation-Id: 81b0fb73-e9d2-4777-e005-08df5b993175
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|7416014|18002099003|22082099003|10067099003|261022105027099003|261021123027099003|261021121427099003|261022075727099003|261026140227099003|261102123227099003|261026121527099003|261028144727099003|6133799003|4143699003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	i/Fip7917qWSjWPDzZGthG17XjKtVxKK+9oYiA3bXx04itOG+i063ZUYID464UX7BrLWiPiAJ8lcYZ/0lp55NhRNcUAqqa52ZEpl2LOzw9n3cVD2P/yWtIJ5ewxcogFSWvLRIAdE2abP540Ps0hqzkYtx2QSkp6yMCIeiynzx9nKs2RottanhbR8ibqjhZdb3MTvpW4M24ZUENSjIoFWnubIn3+tCylfnt8es3wo7gaxge4yv7A/vogcT7ob20nSuWOC1oi012rJegRsY2aGoApltd7AdKnx8Xirap/sb4g61Oybg+fyMdvZIxfRKM0q/Ucvydsvx2VFf8YURYFjZN1C9u+QDVEKPKs3FKBoI9OLqhSWV1ppIFL0iCCSw6PrRewQxatM9KulP3VDno+wHTSE3vBMxyx9Sf+bFyS3way+mb+nlNvhsajyxFhXg9jLnDihMLf3gVPmUSvA0cJKTPCL4PV4W04esBAovkhxk6jKFAIWMKfaZxz9i+ZhZbQjm2lIj9nE5ZJNkhepsQNcArHaYha0KPSJuMmKyN/JkIYw5KZZ/i6KbjYrhDotVBQR/XOCUcxdo/PCLxlVv0JtqNblGBxXc0sLP/6BfDpmW4DTHe7T0oQIm7D525REFwJraBAkL81+tb9cTMftfUJM5UQ4btyEUu4Ig1dCxoDksdU=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR12MB5867.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(7416014)(18002099003)(22082099003)(10067099003)(261022105027099003)(261021123027099003)(261021121427099003)(261022075727099003)(261026140227099003)(261102123227099003)(261026121527099003)(261028144727099003)(6133799003)(4143699003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ZDRTcENpK3RleS9uZDhndUxMWGZwcGpQWmtJaVlacWVMelE4NHV1ZWQ5Zzlw?=
- =?utf-8?B?Qm5aN3J4bjdZK2VZSG8wT3dnNXl6SWJCc1lMTjhjOHhXaTBhYS9Ca3NidFVi?=
- =?utf-8?B?N1pyY2JHNDJ5ckpGa21VTktsQmMvYUZJWXJ0UTJqblY5VzVXSkFjcC9MQUR6?=
- =?utf-8?B?ZTBWMGEzVTltV2pqQzQwRFQ5REN2bnhOeGltTmFSME9jVDJPZEs0MkgzL2VV?=
- =?utf-8?B?d0N4eEFTS1h4ZWZqYlViYkZIaGRIRG5CNkdJYlQzTCtpQWxILzZ3a2k5ZXU3?=
- =?utf-8?B?NEYrdmNJbnNDRmY4TDh4UTQyZnNFVGpvVEE5ckpLcDA0SVNneUhWZHdSbnpU?=
- =?utf-8?B?UlREV2JXT3M5VnJNNWNzNDNlNVB0akRHVVZvemZ6MUN0cStmRkZVUGJYUm9U?=
- =?utf-8?B?bGNVeHVWNElRN29HRi9GUDl6bnZjSm1vbVRFS0NLQjg4MHV2bmpJZ2J4eDB4?=
- =?utf-8?B?TkZRK0RvWHhmeFF0UzBhOWRKZTMxeU9rWlRnRmwzL1RMNVhEckhEWCt2ZE4z?=
- =?utf-8?B?dE9CRXNyaTBIcnFLQWFMcjhUb2NiSHFnRUpwejJkSXJxS0RJVlN0RTZaekFX?=
- =?utf-8?B?K1QzM1FSTGV2V2FSYUJBM3hGY0V5SExra1Q3eTczcmhsK3dpZkpFTWZzT04z?=
- =?utf-8?B?UkNrL2xuTm1KR0hnVWFDNG1lc2RXZUxSWTZoSktaeTJHUEVnRGZSb1p3MDdt?=
- =?utf-8?B?YWVlWm80UUpmMDdGYkxzcVRiZllMYk00M2ZXc2RLT1hiSEp4RkFPNVRwdEJZ?=
- =?utf-8?B?bXlvMTEyNzVkNmtXVmkzcDF3V21pS1hqQ0Fiakh0OHhIaHk3OVQ5MjdFVVMy?=
- =?utf-8?B?VkkwL3p3cmJGNXhuQW5EdlB3RDhoQ2swOG1pWi90K2czOGEzN3RkOGZWaUdq?=
- =?utf-8?B?bmdnK3VuTTdILzR3bFhyc3MzNmJlTWJTRDJYQXp2RmJXSnZHYXF5bGwwTGFi?=
- =?utf-8?B?N1Q0NWY2WU80endNdjZZZmttUm5MYldxM3YweG5OWXJ0d2IzL3VxbzJ5SHN4?=
- =?utf-8?B?T0RXUUdFd3hyWHBoVWZEWGVWSjF4SlorRTdINlRML1ByMjAwU1drNVU0azEx?=
- =?utf-8?B?K3pCMmlPUk56OTI0dGJpR0x0YStUZ014MFM4QkxxRVRLSU1BcEdVcXp0Tm04?=
- =?utf-8?B?WGhwVlo0OTd4amIxaGxPQUlkVHR0RERRR2o5T3BQeTZHRXEwcW8xVlJNQ3Zq?=
- =?utf-8?B?TW5MS3h2T3JhSmxBc2wreWZXMGtIbjBUYmNacjE5ODk0Vm1qVmlwUlJJRlhk?=
- =?utf-8?B?aUZHWGtrZmU0OG9GNksxVUpXMjUxSDVzNm5GTjRscjUvY2llOWhGRVhiWWVP?=
- =?utf-8?B?eHdKbjZiUWQ4eHJBMGhRai9hSTdLUkdoTU9lM25WWDBTQjNMbGFPaFo1dVJ1?=
- =?utf-8?B?QXNqZC9IbFgvK0h5Y0pzc1F1dFY1eXQ0Mi91S3R0bXpmRW1mYnBZd2JqUXN5?=
- =?utf-8?B?ODAzYlNnZ1lhVkpYK0dVQU05K1ltb3plNW9hWnJKeDJuQ0pmcTRiOHczbmo3?=
- =?utf-8?B?TlFMdWZtSjdaWGRLNHRHY08yd3RCZTl2UmorQm5lZVlOU2tpOTlzcXpQQ1J0?=
- =?utf-8?B?cjFPUEFmTTBkSTdTWFBrUk83SnpnaTVEemcrRTB3OHFpTlBNajg5YjRVL0dk?=
- =?utf-8?B?dWtXNVI5UjFnbS9DMUk1N2VBcWYrMVB3aGtVbWxmNDFQNTJVSy9zWDVkTktq?=
- =?utf-8?B?VzFYQVptTm5aYlRpYzdtc3ZrTE1uY21tZnNodW5vZHdTb1BKOHM3K0hHV1ls?=
- =?utf-8?B?UHI4ZDlobnZCRDJjVVNQUy9xOWptYkt3QWNMU3M0ME1WYnU1NzFDaEtGZ2g1?=
- =?utf-8?B?VmxLb3hRSkFPOXJWYTMxOGR6eS95d05Fb29hc1FwV0tMRS9RT3VlSjBZZGt5?=
- =?utf-8?B?MXEwWkU3aTBTODU5d1pnTDdlUFc4a281RVE0UW1qUkFKZnUxMnlHekZtaXRD?=
- =?utf-8?B?UjhOejhhNHRaaGF1aEtyWG1yOW1VeFQzNUY2dytzandGelZrQkpsakVES1E5?=
- =?utf-8?B?ZGZDcEpkdUFxUkl5OWpMdzJsNEpMYyt6NWZZQTFTTE5memk5VWE1VHQycTR3?=
- =?utf-8?B?OEpUZWxmaDRDTjA2N0kzMURkZ3lLb1FkRU5FbUhGb1RwdDRJdkxnbFBkM2tX?=
- =?utf-8?B?NGk1MXFCWUd0eXhFcTdhQzNzamU2WWpLZy9ydEtvY2VtWTJmQ09EU3ZkLzl6?=
- =?utf-8?B?dGVrdGEwektNYXhCczhlZjFaelErSU8xb2pzb0srNkNRNEZKTEVqc0RrMDIz?=
- =?utf-8?B?S09ZSDNOYldiUGlkTzhrSEg5NDdBVEtheXQ2RW4xMVdvMG9ONDVLN0cxUmJ2?=
- =?utf-8?Q?PYoAT89l9r7QhZlXPg?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 81b0fb73-e9d2-4777-e005-08df5b993175
-X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5867.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 17:22:42.9346
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 9khE5VjGaXQJavKYZUNkErQzXhqiz6ci/EZN/HTZYv8nX5VemPdtvqjputiQaUbcB9rYAaQamYg5/euTZ20J+w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS2PR12MB880722
+Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606 - 4, Domiciled in Helsinki
+Content-Transfer-Encoding: 8bit
+
+Hi
+
+I wasn't able to respond to V1 in a timely manner, but here belatedly
+is V2 in case anyone has time to look at it before the next release
+cycle.
+
+Intel PT writes trace data directly to physical memory, so tracing must
+be stopped whenever the trace buffers or the hardware state describing
+them can no longer be relied on.  This series fixes several cases where
+that does not currently happen:
+
+ - tracing can survive kexec and kdump.  After kexec, Intel PT
+   continues writing into buffers configured by the old kernel,
+   corrupting memory that the new kernel may have reused
+
+ - suspend-related state loss can leave the driver's cached PT MSR
+   state out of sync with hardware, allowing tracing to restart with
+   reset output registers and corrupt memory (typically beginning at
+   page 0)
+
+ - races can leave TraceEn set in hardware after perf believes tracing
+   has stopped, preventing tracing from being reliably disabled and
+   potentially causing subsequent PT MSR accesses to #GP
+
+ - an NMI, for a throttle of the event's group or for an AUX sample,
+   can interrupt the event being started or stopped, which is not
+   NMI-safe
+
+The patches are:
+
+ - Patch 1 is a general irq_work fix, not specific to Intel PT.  It
+   re-raises a lost irq_work self-interrupt after resume, preventing
+   irq_work from remaining permanently pending if the interrupt state
+   is lost across suspend.  Patch 13 depends on it.
+
+ - Patches 2 to 6 fix races between NMIs and starting and stopping
+   tracing, including around VMXON and VMXOFF.
+
+ - Patches 7 to 9 fix AUX samples taken when there is no AUX
+   transaction open, from a full-trace buffer, or while the event is
+   being started or stopped.
+
+ - Patches 10 to 13 deal with suspend.  Patches 10 and 11 are
+   preparation.  Patch 12 invalidates the cached PT MSR state whenever
+   hardware state may have been lost.  Patch 13 stops and restarts
+   active tracing across suspend on the CPU that remains online.
+
+ - Patch 14 is a perf core fix.  It takes task events off the hardware
+   at reboot, as is already done for CPU events, so that they are not
+   still running when kexec starts the new kernel.
+
+All patches are marked for stable.  Patches 2 and 12 need a small
+adjustment for kernels that predate the conversion of rdmsrq() from a
+macro to an inline function.  Patches from 6 onwards depend on commit
+2e17bf3a469a ("perf/x86/intel/pt: Fix stop/start with no update") and
+its two preparatory patches, which are listed as prerequisites in
+patch 6.
+
+Changes in V2:
+
+  irq_work: Re-raise pending irq_work after system resume
+
+    Unchanged, apart from adding Julian's Tested-by.
+
+    Peter was torn, preferring a WARN, with suspend pausing and
+    resuming perf in a more controlled manner.  However, perf is not
+    the only source of irq_work in that window.  Julian reported the
+    same hang after Xen live migration, where the irq_work is queued by
+    printk(), and tested that this patch fixes it:
+
+      https://lore.kernel.org/all/c479d14a-aedf-4815-b191-a5ebf41c1844@outer-limits.org/
+
+    Sebastian suggested flushing irq_work before suspend, but irq_work
+    can still be queued after that, from NMI context or between syscore
+    suspend and resume.  He then suggested a more elegant solution,
+    processing raised_list from the tick as well:
+
+      https://lore.kernel.org/all/20261106153647.F7ld02De@linutronix.de/
+
+    but it would mean the context of irq_work might occasionally change
+    to the tick context.  The current approach seemed slightly safer,
+    and so a better choice for a fix for stable.
+
+  perf/x86/intel/pt: Stop tracing if VMXON has not yet happened
+
+    Open-code the RDMSR instead of adding a helper.
+
+  perf/x86/intel/pt: Stop tracing at syscore shutdown
+
+    Dropped in favour of handling it in perf core.  The new patch is
+    "perf/core: Stop task events at reboot", which extends the existing
+    perf reboot notifier.  Like syscore shutdown, reboot notifiers are
+    not called on the panic path.
+
+  perf/x86/intel/pt: Clear TraceEn in hardware in cpu_emergency_stop_pt()
+
+    Dropped, because other fixes made it unnecessary.  Both scenarios
+    in its commit message are now prevented by "perf/x86/intel/pt:
+    Always clear TraceEn in pt_config_stop()" and "perf/x86/intel/pt:
+    Do not enable tracing for a stopped event".  Those replace the fix
+    that I proposed in reply to V1, of writing aux_config both before
+    and after the WRMSR.
+
+  New patches 3 to 9
+
+    Peter pointed out that pmu::stop() is reachable from NMI context,
+    through things like throttling, so it is a problem in itself that
+    it does not work correctly when it interrupts pmu::start().
+    Patches 3 to 6 fix the cases found for a throttle, a PT PMI and
+    VMXOFF.  Patches 7 to 9 fix the cases found for AUX sampling.
+
+  perf/x86/intel/pt: Reset stale MSR state on CPU start and resume
+
+    Split into 3 patches (10 to 12).
+
+  perf/x86/intel/pt: Stop tracing across system suspend
+
+    Renamed to "perf/x86/intel/pt: Stop and restart the event across
+    syscore suspend", and reworked.  The event is now stopped with
+    PERF_EF_UPDATE, which ends the AUX transaction, so the restart is
+    always a full start that reprograms the MSRs.  The saved output
+    offsets, and the special cases for them in pt_read_offset() and
+    pt_event_start(), are gone.
+
+    Sashiko pointed out that a throttled event was restarted on resume,
+    and then started again when it was unthrottled.  An event that is
+    already stopped at suspend is no longer restarted on resume.  Its
+    restart is left to the unthrottle, which is now a full start.  That
+    replaces the fix that I proposed in reply to V1.
+
+    Peter suggested handling suspend in perf core, for all PMUs, but
+    that did not work out - see the section "Why suspend is handled in
+    the PMU driver and not in perf core" below.
+
+Link to V1:
+
+  https://lore.kernel.org/all/20261102074039.26983-1-adrian.hunter@intel.com/
+
+Why suspend is handled in the PMU driver and not in perf core:
+
+ For S3, hibernation and kexec jump, the CPU that stays online keeps its
+ events active, while its PMU state may be lost. perf core could try to
+ handle that for all PMUs at once, from syscore ops, by scheduling events
+ out before suspend and back in on resume. That has several problems:
+
+ - perf core cannot tell which PMUs it may call. syscore_suspend() runs
+   after dpm_suspend_noirq(), and syscore_resume() before
+   dpm_resume_noirq(), so a device may already be powered down. For
+   example, xe puts the GPU into D3cold from its ->suspend() callback,
+   and its PMU ->add() and ->del() read GPU registers, such as for the
+   GT C6 residency event. Nothing reliably identifies such PMUs.
+   struct pmu has an optional parent device, but arm_pmu, a CPU PMU,
+   sets it, and the Intel uncore, i915 and xe PMUs do not.
+   perf_invalid_context is wrong both ways too: RAPL and cstate use it
+   but only access MSRs, whereas hisi_ptt is a PCI device that uses
+   perf_sw_context. PMUs could instead opt in with a new capability,
+   but most of the problems below would remain.
+
+ - PMUs cannot be skipped cleanly. perf core schedules events one PMU
+   context at a time, and each group as a whole. An event of a software
+   context PMU, such as Intel PT, that is grouped with another PMU's
+   event, is in that PMU's context and is skipped along with it. So
+   even a PMU that is handled is not handled for all of its events.
+
+ - Stopping and starting events one at a time instead is not an option.
+   ->add() and ->del() are documented to reserve all the hardware
+   resources that an event needs, but ->start() and ->stop() only to
+   start and stop a counter that is present on the PMU. So ->start() is
+   not required to program anything else. For example, on x86,
+   hw_breakpoint ->start() and ->stop() only change a software flag,
+   and the debug registers are written from ->add(). Nor can perf core
+   tell which events were running: PERF_HES_STOPPED is maintained by
+   each driver, and some do not use it, for example the cstate and msr
+   PMUs.
+
+ - perf core does not know what was lost. Drivers cache register values
+   to avoid writing them again, for example the Intel PT output and
+   address filter MSRs, and the adaptive PEBS data configuration MSR
+   (MSR_PEBS_DATA_CFG). A register whose cached value still matches is
+   not written when an event is scheduled back in. Drivers also have
+   state that belongs to no event, for example the DS area or the IBS
+   APIC setup. So the driver has to take part anyway.
+
+ - syscore ops do not suit every PMU. As above, they are too late for a
+   device that its driver has already powered down. They are also not
+   called for CPU idle states, which arm_pmu and the RISC-V SBI PMU
+   handle with the same code as system suspend (see below).
+
+ - Software events are affected. A software event that is in a group
+   with hardware events is scheduled out with its group, so it counts
+   and records nothing on that CPU between syscore suspend and resume.
+
+ Leaving it to the PMU driver avoids those problems:
+
+ - The driver knows what state its hardware loses, and which cached
+   values to invalidate.
+
+ - The driver can use the hook that suits its hardware: syscore ops,
+   CPU PM notifiers, or its device's own PM callbacks.
+
+ - The driver knows what its own ->stop() and ->start() do, and what
+   states its events can be in, so it can stop and restart exactly the
+   events that need it, however they are grouped.
+
+ - Only that PMU is affected. Other PMUs, software events and other
+   architectures behave as before.
+
+ - Each driver's fix can carry its own Fixes tag.
+
+ It is also what is done already. arm_pmu, the RISC-V SBI PMU and the
+ StarFive StarLink PMU stop and reload their counters from CPU PM
+ notifiers, and CoreSight saves and restores its state from one. Those
+ notifiers are called for CPU idle states and, via syscore ops, for
+ system suspend. i915 updates its PMU when the GT is parked and
+ unparked. On x86, as Peter noted, IBS redoes its APIC setup from
+ syscore ops, and restore_processor_state() calls into the Intel PMU
+ driver to restore the DS area.
+
+ This series does the same for Intel PT only. Other x86 PMUs, such as
+ PEBS and BTS, are left for later, for two reasons. The series is
+ already quite big and almost entirely Intel PT. And the approach has
+ not been agreed yet, so it seems better to agree it for Intel PT first,
+ and then do the same for the others.
+
+AI disclosure: all issues addressed by this series were identified using
+AI assistance, and AI was also used in development of the patches.  All
+of the issues were reproduced, in some cases with instrumentation to
+artificially widen race windows, and then tested again with the fix.
 
 
+Adrian Hunter (14):
+      irq_work: Re-raise pending irq_work after system resume
+      perf/x86/intel/pt: Stop tracing if VMXON has not yet happened
+      perf/x86/intel/pt: Always clear TraceEn in pt_config_stop()
+      perf/x86/intel/pt: Do not enable tracing for a stopped event
+      perf/x86/intel/pt: Do not restore tracing after VMXOFF if it was stopped
+      perf/x86/intel/pt: Fix throttle NMI racing with event start and stop
+      perf/x86/intel/pt: Zero-fill AUX samples with no AUX transaction open
+      perf/x86/intel/pt: Zero-fill AUX samples from full-trace buffers
+      perf/x86/intel/pt: Fix AUX sample NMI racing with event start and stop
+      perf/x86/intel: Add perf_restore_processor_state()
+      perf/x86/intel/pt: Cache address filter MSRs in u64 arrays
+      perf/x86/intel/pt: Reset stale MSR state on CPU start and resume
+      perf/x86/intel/pt: Stop and restart the event across syscore suspend
+      perf/core: Stop task events at reboot
 
-On 12/16/26 06:15, Thorsten Leemhuis wrote:
-> On 16.12.26 12:44, Ilpo Järvinen wrote:
->> On Wed, 16 Dec 2026, Thorsten Leemhuis wrote:
->>> On 07.12.26 00:00, Tomasz Jóźwik wrote:
->>>> Since commit 0c2c928ea7d3 ("platform/x86/amd: Stop counting intermediate
->>>> cycles with metrics table"), amd_pmc_s2idle_check() sleeps for 2.5s on
->>>> every intermediate wakeup.
->>>>
->>>> A wakeup event that arrives during that delay, such as an EC SCI, makes
->>>> s2idle_enter() bail out without entering a HW sleep cycle. After the EC
->>>> event has been handled, s2idle_loop() calls amd_pmc_s2idle_check() again,
->>>> which delays again. If the EC raises SCIs more often than every 2.5s
->>>> while the system is awake, this repeats until the next real wakeup, and
->>>> the system never gets back into HW sleep.
->>>>
->>>> This happens on an Acer Aspire A14-61M (Krackan), whose EC keeps sending
->>>> UCSI notifications about every 0.6s. Since the above commit, suspend
->>>> there no longer reaches HW sleep after the first intermediate wakeup,
->>>> the fans keep spinning, and amd_pmc reports "Last suspend didn't reach
->>>> deepest state" on resume.
->>>>
->>>> No HW sleep cycle happens between a check that returns with a wakeup
->>>> already pending and the next check, so the time since the last HW sleep
->>>> cycle has already been covered by the previous check. Record whether a
->>>> wakeup is pending at the end of amd_pmc_s2idle_check() and skip the
->>>> delay in the next check in that case. Every intermediate wakeup that can
->>>> follow a HW sleep cycle is still delayed.
->>>>
->>>> Fixes: 0c2c928ea7d3 ("platform/x86/amd: Stop counting intermediate cycles with metrics table")
->>>
->>> Wondering if this fix for a 7.4-rc1 regression feel through the cracks.
->>> Merging it now might be too dangerous for the problem it solves, but I
->>> guess it would likely be good to ensure it gets in for 7.5-rc1.
->>>
->>> Or were there reasons why nobody looked into this? Is this maybe fixed
->>> already in mainline and/or next?
->>
->> Not fixed.
->>
->> I've waited for some comment on this (mainly from Mario who did take part
->> in the earlier change discussions) because this area has been tweaked
->> again and again so I don't want to act hastily to add to that pile with
->> something we have to change in the next turn again.
-> 
-> Understood, that' how it is sometimes. Thx for replying! And with a bit
-> of luck this will get things rolling now, too. :-D
-> 
-> Ciao, THorsten
+ arch/x86/events/intel/core.c      |  13 +++
+ arch/x86/events/intel/pt.c        | 237 +++++++++++++++++++++++++++++++++-----
+ arch/x86/events/intel/pt.h        |  10 +-
+ arch/x86/events/perf_event.h      |   4 +
+ arch/x86/include/asm/perf_event.h |   3 +
+ arch/x86/power/cpu.c              |   3 +-
+ drivers/base/syscore.c            |  10 ++
+ include/linux/irq_work.h          |   2 +
+ include/linux/perf_event.h        |   6 -
+ kernel/events/core.c              |  28 +++++
+ kernel/irq_work.c                 |  12 ++
+ 11 files changed, 288 insertions(+), 40 deletions(-)
 
-Yeah thanks for the ping, this got lost in mailing list mail for me.
+base-commit: 7e22d14989b09b4db1f8dcc137c3a2c050be9301
 
-I tend to agree with Ilpo I don't want to change this without 
-understanding all the players and the why.
 
-We're basically talking about variations of reasons and complexity when 
-to add an msleep() to avoid an issue.
-
-Off the top of my mind there are basically 3 reasons I know about for 
-why this msleep() exists.  Let me recall them for this discussion.
-
-1. x86 CCX racing with internal microcontrollers on older SoC.  This was 
-CZN/BRC vintage.  If you entered s0i3 too quickly some registers got out
-of sync.
-2. Racing with the voltage regulator by entering and exiting s0i3 too 
-quickly.  This can trigger over voltage protection.
-3. Racing with the EC on it's low power entry states, which controls 
-power rails for some designs.
-
-I don't like an msleep() any more than anyone else.
-All in all - those are all variations of races with black boxes.
-
-Windows doesn't encounter ANY of these issues because it has a period of 
-time it waits for deviecs to quiece until you switch from SW DRIPS to HW 
-DRIPS.  That period of time is not typically measured in the order of 
-milliseconds or even seconds.
-
-All those other cases have been characterized and justified so far.
-
-So before we go starting to change this, we need to understand as much 
-as we can about these outside forces.
-
-IE why is the EC sending UCSI notifications every 0.6s?  It sounds like 
-you would NEVER get into hardware sleep.  Do we need to be changing the 
-Linux EC behavior or UCSI behavior instead to send a message earlier in 
-the suspend sequence?
+Regards
+Adrian
