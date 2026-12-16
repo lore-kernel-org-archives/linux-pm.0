@@ -1,65 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.61.103
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797422864;
-	b=eJ7GqCh2yPTH7hjc23EuitWHOsLmkrOFahPg7e/NVSnwp6NkJvUlJxO1w/gZwDjOLsz/
-	 gZfSjglIRwi500j0K6LMyEPw0/GOxOIUuXM+4DwHUaIR90g2j+0QdbBWYSzYEnczZRPCl
-	 KFhRB+90x8ufzWKe6ojQ7XWIBrVrFgys+mfqtvBWlo0E3TSPJerwW3pQi62Zvqd9c1/0M
-	 DloPlPD6C3rmbk29CJk0jXg14dAbRITyCAWphP3R0WncPnRI4TTV2KuxOSlCwPhlZG3vt
-	 LXuAa3fxNZu3UYA/sXgz7lI5oZJIGg2SFrFkAToOsgkJdUA9KKh93iEqQT+Vacvq9jw==
+	t=1797423326;
+	b=SWImgTc3PfzQxBHRjNIoou6fCoxUKpOMA/4oOxtS4lrEA/e9Mg8t+gpcBQfQX7PtE5Km
+	 tGXx9SJpDDVHeS9X/zT5pHIzDLBZBFQHPlBChgkteuuhAdstwdq5ltOHRter+A5um1r+O
+	 DeUb/E75+u3mcEND2uDosSMftvYUegjOpSq0f7qbpLjo7VC4EmZv6gqghrt5V9IdZNA25
+	 U8zUS1acZ8UxM6CijKVuQXoLzutbidfz6fJ57FUw1q7sJBFhV1qtiKyzDx5F1bU2uFUll
+	 7trcbyw0o1gZLQl/TX8fXa3Rh8SNJ0pTbBGiulN/YtrHYur7FcRFI6k9xoib59+sYow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797422864;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=jsC86EtSCzGVJjOd2TLDvlSx5wbbasWXWXA+9JQVzyo=;
-	b=OTmuVamxl7qdcKkChcFRtWYit5CoubmWHnB+55iEt7NsGW2uWGD7pk9CdbrqWBRom0i6
-	 W0iAJ5j4gB+QgQmcsDb0NEhQ9vfgXA01+sycnABsWODDz3YUcv81XV+x8Uc9kMBWwtWYU
-	 bMTtSAHJeJml8EBp7d5Tyj9i7sCJwf8RSlggRsRWs24vfoL075gpe7oWy0FQknh0ClC1I
-	 EqyjeawYU0UooTfAMLXaDi5jN0pGIi7bPlu2FsBIYtIVYuqIniktamihqiy2BHhaHjDyH
-	 F+T1Z3nPscDvkSpfHDDmB9lA9SmhR75xXzs6xqVCKhU8qsY+i6joAQn0AZoh2DFZ3dQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423326;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
+	bh=yM6HC29B8l9tMPRKtoWNAdEA2hyKusGEFaxZEs81h44=;
+	b=QdxrC6kqe4FNE+xGn8tvDJmvwUwfFm66iZk4OjwT3jtWfQ/J/ZdAjcmhK+Vxf3TX1+7U
+	 /RvBCIyygzcn6jcPoLVEmfq7R4sFw/yKn6iELg+AJ3YcANB/BxHmFTWYAgt17Qp6Vlc14
+	 rPjx32HsGy0In2tOt9UH/sSrz/LSzHGJmRmEg7fQCf8MTdu8KwqFsETHkIBQ/zVhAeaVq
+	 1Ii2Eh/UpQy7f+tlhs4CA9a0R565X06kFQjpuX5bnVRdWnJfX3XBgJ5fRzPPj5qHZoP0g
+	 0D769ApTnIqECaxvSsqUAT2h7mjjI4133iUJy3iRg58X4UvMjUY0iTBZ/2p/20p4nNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cj6z/ssx";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=FWjjdCfB;
+	arc=none smtp.remote-ip=188.68.61.103
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.61.103])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F0D606A31D;
-	Wed, 16 Dec 2026 12:07:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84D34606A327;
+	Wed, 16 Dec 2026 12:15:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84D34606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cj6z/ssx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 560F11F00936;
-	Wed, 16 Dec 2026 12:07:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797422863;
-	bh=jsC86EtSCzGVJjOd2TLDvlSx5wbbasWXWXA+9JQVzyo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cj6z/ssxrQAdwGabMwLneo2Iq3zNGUtHa87S664uW0zknHbpZPZ1Wc//NhHORCB/Y
-	 cXL3LhVswObN38wDst+kuKRhohfsMo6iotjLkNXOEVVI1aEscUEz3hNspI+WvheJ2k
-	 NPBk2jM7FjWFomT69/We4EjwSb+tL1BNJr/06f1C8pN2u+5OndH9gbgz7q++T8LoBd
-	 S5ye4j2GCPPAvY3Na2+yW75VKvTEr6J4EZEZAiC849K/MihKxmommS42jbKKQ+NZF6
-	 tBo3nnr6BAf4wY2KsZ+PTWhm8ViblgP9BB9LZt6JqCx6sKEv9twinkmLryVUkofhUo
-	 6ZIceyPOt5P6w==
-Subject: Re: [PATCH net-next v12 2/5] net: phy: fix three paths that unbalance
- a postponed PHY interrupt line
-From: netdev-bot+sashiko@kernel.org
-To: iav@iav.lv
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- tglx@kernel.org, linux-pm@vger.kernel.org, maxime.chevallier@bootlin.com,
- lukas@wunner.de, rafael.j.wysocki@intel.com, wei.fang@nxp.com,
- niklas.soderlund@ragnatech.se, paul@pbarker.dev,
- florian.fainelli@broadcom.com, opendmb@gmail.com, Thangaraj.S@microchip.com,
- shenwei.wang@nxp.com, Haoning.CHENG@cn.bosch.com, willemb@google.com,
- netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Date: Wed, 16 Dec 2026 12:07:41 +0000
-Message-ID: <179742286187.3136.7583929638086666568@kernel.org>
-In-Reply-To: <20261214-b4-phylib-mac-pm-irq-v3-v12-2-8fef3c4163a2@iav.lv>
-References: <20261214-b4-phylib-mac-pm-irq-v3-v12-2-8fef3c4163a2@iav.lv>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=FWjjdCfB
+Received: from mors-relay-8403.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jqCY21fKcz8QHt;
+	Wed, 16 Dec 2026 13:15:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1797423318;
+	bh=IVx0dVAsGyJllcrR42etP/swasnIG3Fw/SdrC1hIDJc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=FWjjdCfBq0IKPrc6wAze/wrGVKcUO91QfaV8slLHquwcSAqVFwBKMuIqzDM6znyzR
+	 wrAluo+WaUCqHVkuBE2wQ2KXXxdA5nCXL26UeOY3uCzmWbEeENBqyFdw9KYjFvoqzh
+	 QU9vaEQ3Z68Dg4ulGDIYDfQNpMnnVQ9gqMRwOpRkW9xlJlCyEdCKdtUOcpwnubDzm/
+	 oqx+HwJ8ObVuTIjZh3V4N06sQsO84v1hJUI2JxEmdvTBA1upXwqm36txxR/rvM62ug
+	 oZiAKI7FHc1LpR5af9zlbYUDXKUAOkEFaP7mnNHNZbhMyBh6UR7AXbotYhbdnwc6cj
+	 jhnx9maVZGatw==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jqCY12fwYz8HPv;
+	Wed, 16 Dec 2026 13:15:17 +0100 (CET)
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jqCXz1t16z8sb9;
+	Wed, 16 Dec 2026 13:15:15 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 5A8165FBAF;
+	Wed, 16 Dec 2026 13:15:06 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <3396a2d0-13a8-4405-bb0d-4e4ed1b29b5c@leemhuis.info>
+Date: Wed, 16 Dec 2026 13:15:06 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -69,181 +73,73 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] platform/x86/amd/pmc: Don't delay again after an aborted
+ s2idle entry
+To: =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Mario Limonciello <mario.limonciello@amd.com>
+Cc: =?UTF-8?B?VG9tYXN6IErDs8W6d2lr?= <tj@tjozwik.eu>,
+ Hans de Goede <hansg@kernel.org>, Shyam Sundar S K
+ <Shyam-sundar.S-k@amd.com>, Daniel Gibson <daniel@gibson.sh>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ regressions@lists.linux.dev, stable@vger.kernel.org
+References: <20261206230214.67295-1-tj@tjozwik.eu>
+ <19158dbd-ad05-4d25-8b64-790f16654b16@leemhuis.info>
+ <02befa6b-0137-8027-615f-b40ebe33e13d@linux.intel.com>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <02befa6b-0137-8027-615f-b40ebe33e13d@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-PPP-Message-ID: <179742330688.3537284.4877904360023666632@mxe9fb.netcup.net>
+X-NC-CID: WxAY0+GFs2NiNL3nmUOuk3Qw0T9mZT7E2kkiaV+XQ+WvNoaNEDo=
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On 16.12.26 12:44, Ilpo Järvinen wrote:
+> On Wed, 16 Dec 2026, Thorsten Leemhuis wrote:
+>> On 07.12.26 00:00, Tomasz Jóźwik wrote:
+>>> Since commit 0c2c928ea7d3 ("platform/x86/amd: Stop counting intermediate
+>>> cycles with metrics table"), amd_pmc_s2idle_check() sleeps for 2.5s on
+>>> every intermediate wakeup.
+>>>
+>>> A wakeup event that arrives during that delay, such as an EC SCI, makes
+>>> s2idle_enter() bail out without entering a HW sleep cycle. After the EC
+>>> event has been handled, s2idle_loop() calls amd_pmc_s2idle_check() again,
+>>> which delays again. If the EC raises SCIs more often than every 2.5s
+>>> while the system is awake, this repeats until the next real wakeup, and
+>>> the system never gets back into HW sleep.
+>>>
+>>> This happens on an Acer Aspire A14-61M (Krackan), whose EC keeps sending
+>>> UCSI notifications about every 0.6s. Since the above commit, suspend
+>>> there no longer reaches HW sleep after the first intermediate wakeup,
+>>> the fans keep spinning, and amd_pmc reports "Last suspend didn't reach
+>>> deepest state" on resume.
+>>>
+>>> No HW sleep cycle happens between a check that returns with a wakeup
+>>> already pending and the next check, so the time since the last HW sleep
+>>> cycle has already been covered by the previous check. Record whether a
+>>> wakeup is pending at the end of amd_pmc_s2idle_check() and skip the
+>>> delay in the next check in that case. Every intermediate wakeup that can
+>>> follow a HW sleep cycle is still delayed.
+>>>
+>>> Fixes: 0c2c928ea7d3 ("platform/x86/amd: Stop counting intermediate cycles with metrics table")
+>>
+>> Wondering if this fix for a 7.4-rc1 regression feel through the cracks.
+>> Merging it now might be too dangerous for the problem it solves, but I
+>> guess it would likely be good to ensure it gets in for 7.5-rc1.
+>>
+>> Or were there reasons why nobody looked into this? Is this maybe fixed
+>> already in mainline and/or next?
+> 
+> Not fixed.
+> 
+> I've waited for some comment on this (mainly from Mario who did take part 
+> in the earlier change discussions) because this area has been tweaked 
+> again and again so I don't want to act hastily to add to that pile with 
+> something we have to change in the next turn again.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+Understood, that' how it is sometimes. Thx for replying! And with a bit
+of luck this will get things rolling now, too. :-D
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Ciao, THorsten
 
-- [Medium] The new once-only guard in phy_interrupt()
-  (drivers/net/phy/phy.c), `if (!phydev->irq_rerun) { ...…
-- [Medium] The patch tracks a shared IRQ line's disable depth with per-
-  phydev state: phydev->irq_rerun, guarded by the per-phydev…
-
---
-
-net: phy: fix three paths that unbalance a postponed PHY interrupt line
-
-With this patch, only the first postponed phy_interrupt() run disables the
-IRQ line, and the line it disabled is recorded. irq_rerun is cleared in
-phy_request_interrupt() and phy_free_interrupt() when the line has no
-users. Otherwise the recorded line is enabled in a new
-mdio_bus_phy_resume_irq() helper, which also covers PHYs that fell back to
-polling, and a new irq_pm_lock serializes these updates.
-
-> diff --git a/drivers/net/phy/phy.c b/drivers/net/phy/phy.c
-> index 4c415766f7ba7..85d1b7e10d512 100644
-> --- a/drivers/net/phy/phy.c
-> +++ b/drivers/net/phy/phy.c
-
-[ ... ]
-
-> @@ -1437,8 +1437,12 @@ static irqreturn_t phy_interrupt(int irq, void *phy_dat)
->  				pm_wakeup_dev_event(parent, 0, true);
->  		}
->  
-> -		phydev->irq_rerun = true;
-> -		disable_irq_nosync(irq);
-> +		/* Disable the line only once: an edge can rerun the thread. */
-> +		if (!phydev->irq_rerun) {
-> +			phydev->irq_rerun_line = irq;
-> +			phydev->irq_rerun = true;
-> +			disable_irq_nosync(irq);
-> +		}
->  		return IRQ_HANDLED;
->  	}
-
-[Severity: Medium]
-Can this guard leave a level-triggered shared line unmasked while the PHY
-is still postponing?
-
-The guard assumes that irq_rerun == true always means this phydev's
-disable still holds the line masked. On an IRQF_SHARED line that may not
-be true. phy_free_interrupt() and phy_request_interrupt() clear irq_rerun
-only when the line has no action at that moment:
-
-    if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line))
-        phydev->irq_rerun = false;
-
-Suppose another user still holds the line when this PHY frees it, and
-that user then frees and requests the line again. The !shared branch of
-__setup_irq() calls irq_startup(), which restarts the line at depth 0.
-When this PHY requests the line again it sees the other action, so
-irq_rerun stays true while the line is enabled.
-
-A stale enable_irq() from another phydev in mdio_bus_phy_resume_irq() can
-also undo this phydev's disable (see the comment further down).
-
->From then on, while irq_suspended is set, every run of phy_interrupt()
-skips disable_irq_nosync(). It returns IRQ_HANDLED without reading or
-acking the PHY status. PHY INT pins are normally level-triggered and stay
-latched until the status is read. The IRQF_ONESHOT unmask in
-irq_finalize_oneshot() would then fire the line again immediately.
-
-Because the action returns IRQ_HANDLED, note_interrupt() would not flag
-the line as spurious. The irq thread would loop until
-mdio_bus_phy_resume_irq() runs, and that call then hits the "Unbalanced
-enable" WARN.
-
-The later patch in this series postpones from prepare to complete for
-MAC-managed PM. After it, two MACs whose PHYs share a line could reach
-this through phy_disconnect() and phy_connect() in their suspend and
-resume callbacks. Examples are cpsw, and ravb with Wake-on-LAN off. A
-simpler trigger is a co-user that does not postpone and frees and
-requests its IRQ across suspend/resume.
-
-Before this patch, every postponed run disabled the line again. The
-commit message mentions enables that can still be unbalanced, but not a
-handler that stops masking the line. Could the guard recheck the line
-state, or could every postponed run keep disabling the line while the
-number of disables is tracked?
-
-[ ... ]
-
-> diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
-> index df9ec9a2dc31e..c95de8053409e 100644
-> --- a/drivers/net/phy/phy_device.c
-> +++ b/drivers/net/phy/phy_device.c
-
-[ ... ]
-
-> +/* Rerun interrupts which were postponed by phy_interrupt()
-> + * because they occurred during the system sleep transition.
-> + */
-> +static void mdio_bus_phy_resume_irq(struct phy_device *phydev)
-> +{
-> +	WRITE_ONCE(phydev->irq_suspended, false);
-> +
-> +	mutex_lock(&phydev->irq_pm_lock);
-> +	if (phy_interrupt_is_valid(phydev))
-> +		synchronize_irq(phydev->irq);
-> +	/* The PHY may have fallen back to polling since it disabled the line */
-> +	if (phydev->irq_rerun) {
-> +		phydev->irq_rerun = false;
-> +		enable_irq(phydev->irq_rerun_line);
-
-[Severity: Medium]
-Can this enable_irq() run on a stale irq_rerun?
-
-irq_rerun is per-phydev state, protected by the per-phydev irq_pm_lock.
-Other users of the same IRQF_SHARED line request and free it without
-taking that lock, and that includes other PHYs with their own
-irq_pm_lock. So the irq_has_action() snapshot taken in
-phy_free_interrupt() and phy_request_interrupt() can go stale.
-
-Take two PHYs, A and B, on one shared line. They are attached to two MACs
-with mac_managed_pm that close the netdev in suspend:
-
-  1. A postponed interrupt arrives after prepare. Both PHYs disable the
-     line and set irq_rerun.
-
-  2. Suspend runs in reverse dpm order. phy_free_interrupt(A) sees B's
-     action, so A's irq_rerun stays true. phy_free_interrupt(B) clears
-     B's irq_rerun, and the line is shut down.
-
-  3. Resume runs in forward order. phy_request_interrupt(B) restarts the
-     line at depth 0. phy_request_interrupt(A) then sees B's action and
-     keeps A's irq_rerun.
-
-  4. mdio_bus_phy_resume_irq(A) calls enable_irq() at depth 0.
-
-That reaches this in __enable_irq():
-
-	case 0:
- err_out:
-		WARN(1, KERN_WARNING "Unbalanced enable for IRQ %d\n",
-		     irq_desc_get_irq(desc));
-
-B may have disabled the line again for its own postponed interrupt in
-the meantime. In that case A's enable undoes B's disable while B is still
-postponing, which leads to the storm described above for phy_interrupt().
-
-The commit message says:
-
-    Races with another user requesting or freeing a shared line can still
-    leave the enable unbalanced.
-
-The sequence above does not need a tight race. The normal PM core
-ordering produces it, and it is the phy_free_interrupt()-before-resume
-imbalance that the commit says it fixes.
-
-Could the commit message describe this case? Alternatively, could the
-enable depend on the current state of the line rather than on the
-per-phydev flag?
-
-> +		if (phydev->irq == phydev->irq_rerun_line)
-> +			irq_wake_thread(phydev->irq, phydev);
-> +	}
-> +	mutex_unlock(&phydev->irq_pm_lock);
-> +}
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-b4-phylib-mac-pm-irq-v3-v12-0-8fef3c4163a2%40iav.lv
