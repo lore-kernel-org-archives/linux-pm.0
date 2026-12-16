@@ -1,55 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797449637;
-	b=Rvb3upmQkF/iIU2Md7VmWhTY9Q0fUXSpiadaysPO0AECz+MkqF58BSzWO46GpHiqO7MY
-	 +KRzHynu5AUDzWUKJ9sCrS3axyCvC1Wcb2BEmcezLdY/Ea8YET13AzfmvALvOHKh4wzsN
-	 ZzJRu7wfX7I52dPBH8a//RQ26g9BZvfZtXBDTHGqZtYSKhOZX9WCWMFzBuSni6x9jmzFY
-	 ZF/fNCsmjeTYrlgpwNy7zdgr7Lpc3MOL4gR6ndjHGm2QhZLYDHRtyeIwM5G79uVzDxsqo
-	 s7yM6THlqC0Yved6VVtnN0POcFoUqxutOQ3ursAJ2lLUMW2WX8A9iQ6aYYeHI5CbFyg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797449637;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=oVEqE0vPmbniQoUWDFbVf+Mso2JBiMcmjEIV9awFe0E=;
-	b=NBEYJTSchDRZtLYsCZZ7IW2p54aMPKnPYJGZVzZnYJ4+ON4ZIF/KxcMeStkD1r+lq9ma
-	 zc91mu6EO3u4Ta9aS0sAZA7wFQfvpGWj4vnXgEgUZKc6gwxWwH0R0utKRF/yPKdBWo3Yj
-	 zbpZ9L8d76W1PC8UpvKem4hQXQtW/bTLbyZGPyIRC9GjXbhje/Wtd2MeJEWul4a18R0KT
-	 3+eCw3llyn/NOgkkW2S4yjc91HHpXCQb2tu+ss01xWRtjBssxXcYoHETtHs/hXUIVi8qB
-	 Ayqin84zKHrP9K1yb6SY5XohDv1tdQj95pGqx2EEJl19bc8V/RdWQJOhUXoXzjTI61A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KIunTR7p;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797450314;
+	b=rdoXwdsn7Hn+Nt8+QrBbxn0YpCL+raRxDSAyIpl/Tu9jgudqOpzTE2nYGqTdpLETheSc
+	 iV2cxeZf++kVj39jZw2cTKJrthyswyzTRly7/32ZiTPDoqx4nu4oGdE2ca0A8GiM/UUXY
+	 wl2zXEcdheUHN0iVVywH/vuDpaGq/heKof+jpZvgtucDz6DWC5OByImSE7JQYWEn+6nev
+	 2AQnfy/SHglk+eOLYVsyn/mlX8ipmdeaiOKiyxZTtGyV1/kV31pZIO2uGXD+EYmwBD3ZX
+	 Z5m7GhutZHIARGm+/3lYJgrpIlxh26WpOC85jm3Ma4AkuHfqv+7UrdpFggJJA4VuTEw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797450314;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/AZjXi1mF5LO4N8BdA4H8qyjVmwYCs6NOVLIh4qfW2I=;
+	b=DizKN4Ime38M1R+58X8xyotM1UhVEnYKjVRr7RLsCLEPIVdnmSBEnvcUqh0IKWpGJnsC
+	 siIn7/7mjaVH+b+6/hHUlblbmgnT3rVxcaU62kB5+zIfL2egcX40Nv+LtCbONJN4hvEU6
+	 xaYogZnDDPNeG0KrWasHj/1Tmymqeu2bl3M3oDz1ydgWMKLyga8s2r17JbWxmEp21lhAL
+	 D3vpDHOH1GcyF5/YKCiBjRPbqnXviMjwFLKVcoqU4FRlnJ+/mlb8MwjNfdogW7vQIlNAC
+	 k4FooJjUOEU0UBSI2Sx0TRX5ATssn9YZim3gwHpua7mDEFK1/VyqnnOn5zqYIoadO3g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iav.lv;
+	spf=pass smtp.mailfrom=iav.lv;
+	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=JtuehkgH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
+Received: from sender-op-o15.zoho.eu (sender-op-o15.zoho.eu [136.143.169.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E930E606A320
-	for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 19:33:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35A6B606A320;
+	Wed, 16 Dec 2026 19:45:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35A6B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KIunTR7p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABBB11F00936
-	for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 19:33:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797449636;
-	bh=oVEqE0vPmbniQoUWDFbVf+Mso2JBiMcmjEIV9awFe0E=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=KIunTR7p8bPDOdl5FBD/FeSTy151g73mJDCMnOm5JmKQ1nqpmrV8Wthsfyu9A5dpd
-	 A9Js+g1wiiBqN1UQWnS+mNYnCG9VWdWvN/Ud3FC+nmz6mtfTkEtCuAN3vf8x0kJmkl
-	 f/I+Q17ge8jTc3ZyWFOmiaYlTR5kyxDoqEwd8Uu4N16TsrK/JeSISDgMS2864C9DG2
-	 ekxoRO+EkGi8gzNvDnTtx7ebJA7J7xp5wufoA0EVtTspCZwMC9fSEo/irLbsonmP0M
-	 YdtGqSSClVTe6EYrtj5v7Lg/VgVcdEcbkn6Gkpi/3FQgERsn4DtGvyqp/16Ro8yWN+
-	 /uKNYlenY/g+A==
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5be53e5fce1so2193047e87.1
-        for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 11:33:56 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF+NTn3LSZdU+NbJJQEYdPVROR9x+vfaCvpKo+lNz3Tng9V7JLrDVtD3jui6uPCXuMSnsxbSBjNqA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHYt3tvvjZOYDIjm77bWXmuhbI7s+tSaZTGKq0+U/1p+ha+YQ8Y
-	dtJN0XuoNuITQrTYOuxpuZwJLOx2yS6uK7qhZb+o5oI9TrGeozU0j9S3I/AOKvTY510O6CpxkkR
-	fMXmOaOvxgO5F6EQXt3eqvY3iM3DevTg=
-X-Received: by 2002:a05:6512:31cf:b0:5c3:abc3:3048 with SMTP id
- 2adb3069b0e04-5c54dd39908mr822008e87.40.1797449635156; Wed, 16 Dec 2026
- 11:33:55 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=JtuehkgH
+ARC-Seal: i=1; a=rsa-sha256; t=1797450263; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=HJHEUij/2Dus+qlAsx7+ROkiJHFxeA8bk+bX+Ef6IWkPqJKHgG+JG63uIlPphut4ZFf9Q25OSmQnE7Qm/ZeMsP4TlrGMQ1velDDFULXNdSC32Zip+U268I6xD9P56Xf0MFMS4isoJlm8Gy1NNKRy7Zslep3xV9zuXtraWnkJKEc=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1797450263; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=/AZjXi1mF5LO4N8BdA4H8qyjVmwYCs6NOVLIh4qfW2I=; 
+	b=IyJLcR5kUZMS+V7CS9SirOLu8p8x2TLHYidfZrz+mz3TK3T+BuTNWcL0prmJxU2YZ/ADGB00wGBO5yxdiS8YPJwdpuSp39U5tHN5a3pk9FeFOHvE4A+9KLt7GIeXzCJzUiiRRB8Qg8/Pj0kyPNTVZQZyl7e9jpiXiqh09QiTzwQ=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=iav.lv;
+	spf=pass  smtp.mailfrom=iav@iav.lv;
+	dmarc=pass header.from=<iav@iav.lv>
+DKIM-Signature: a=rsa-sha256; b=JtuehkgH6vXTGjlsaLfdzriP5hC1jbL4r7OADUKoVpnE+3tL1gV2xs08ILGkwUAdBH9dmnDas9dYSWQnMNWjOWQc+h2sfdkBbdGfTrFkb8Ja4rqkPQOTqo7XlQfXNQxCiuNnxOBNG321zbImxOmqIHoUkxZn23U18nD0YpaYzRo=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=/AZjXi1mF5LO4N8BdA4H8qyjVmwYCs6NOVLIh4qfW2I=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1797450261950825.8685722420456;
+	Wed, 16 Dec 2026 20:44:21 +0100 (CET)
+Date: Wed, 16 Dec 2026 21:44:19 +0200
+From: Igor Velkov <iav@iav.lv>
+To: iav@iav.lv
+Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Thomas Gleixner <tglx@kernel.org>, linux-pm@vger.kernel.org, Maxime Chevallier <maxime.chevallier@bootlin.com>, Lukas Wunner <lukas@wunner.de>, "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, Wei Fang <wei.fang@nxp.com>, =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, Paul Barker <paul@pbarker.dev>, Florian Fainelli <florian.fainelli@broadcom.com>, Doug Berger <opendmb@gmail.com>, Thangaraj Samynathan <Thangaraj.S@microchip.com>, Shenwei Wang <shenwei.wang@nxp.com>, Haoning Cheng <Haoning.CHENG@cn.bosch.com>, Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v12 0/5] net: phy: postpone PHY interrupts during sleep with MAC-managed PM
+Message-ID: <20261216-214128-re-72cbf9ae@iav.lv>
+In-Reply-To: <20261214-b4-phylib-mac-pm-irq-v3-v12-0-8fef3c4163a2@iav.lv>
+References: <20261214-b4-phylib-mac-pm-irq-v3-v12-0-8fef3c4163a2@iav.lv>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,125 +64,28 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
- <20261214035628.2306816-1-acaringi@redhat.com> <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
- <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
-In-Reply-To: <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Wed, 16 Dec 2026 20:33:41 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
-X-Gm-Features: Aa3M54q-G0Ik1yzoyDkDc123vuoAwChObH0CrxSBxFkqcn6imWg71LXIf807jJA
-Message-ID: <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-To: Augusto Caringi <acaringi@redhat.com>
-Cc: linux-acpi@vger.kernel.org, christian.poetzsch@kernkonzept.com, 
-	mika.westerberg@linux.intel.com, sashal@kernel.org, linux-pm@vger.kernel.org, 
-	linux-i2c@vger.kernel.org, stable@vger.kernel.org, 
-	regressions@lists.linux.dev, Brian Norris <briannorris@chromium.org>
-Content-Type: multipart/mixed; boundary="000000000000016e800662c55b8c"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
---000000000000016e800662c55b8c
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+On Mon, Dec 14, 2026 at 21:06 +0000, Igor Velkov via B4 Relay wrote:
+> Tested with v11 on net-next d61ae230f2f0; v10 on 7.4-rc5 gave the same
+> results in longer series:
+> - Helios64: without Wake-on-LAN, 5 of 5 s2idle cycles suspended and
+>   resumed; with it, a magic packet woke the board 2 of 2, and under a
+>   flood of magic packets a postponed packet aborted the suspend 5 of 5,
+>   2 of them after the interface went down and up.
 
-On Wed, Dec 16, 2026 at 5:48=E2=80=AFPM Rafael J. Wysocki (Intel)
-<rafael@kernel.org> wrote:
->
-> On Mon, Dec 14, 2026 at 1:56=E2=80=AFPM Rafael J. Wysocki (Intel)
-> <rafael@kernel.org> wrote:
-> >
-> > On Mon, Dec 14, 2026 at 4:56=E2=80=AFAM Augusto Caringi <acaringi@redha=
-t.com> wrote:
-> > >
-> > > On Mon, Dec 08, 2026, Rafael J. Wysocki wrote:
-> > > > Can you please ask the reporter to simply revert 29f3bb41bb31 and r=
-etest?
-> > >
-> > > Following up on the SYNA3602 touchpad regression (BZ#2592640):
-> > >
-> > > The revert of 29f3bb41bb31 did not fix the issue as you expected.
-> > > Further testing identified the actual culprit:
-> > >
-> > >   bb77d679bdf6 PM: runtime: Update last_busy in rpm_resume() for acti=
-ve devices
-> > >                [ Upstream commit 55b2b8af704f ]
-> > >
-> > > A revert of this commit on 7.3.8 was tested by the reporter across
-> > > 4 consecutive boots, with the touchpad working correctly every time a=
-nd
-> > > no "irq 27: nobody cared" events in any of the logs.
-> > >
-> > > Our analysis suggests the i2c_designware controller (LPSS I2C0) goes
-> > > through a D3cold transition during initialization after this commit,
-> > > at a point where i2c_dw_isr is already registered.
-> >
-> > So have you figured out why it did not happen before commit 55b2b8af704=
-f?
-> >
-> > It is unclear to me why updating last_busy would cause an unwanted
-> > suspend to occur.
-> >
-> > > The D3cold=E2=86=92D0 resume appears to generate a spurious interrupt=
- that the driver cannot
-> > > handle,
-> >
-> > Which indicates a driver problem.
-> >
-> > > resulting in IRQ 27 being permanently disabled and the
-> > > subsequent touchpad probe failing with -ETIMEDOUT. The 1000ms
-> > > autosuspend delay set by the driver and the ~1 second gap observed
-> > > between LPSS initialization and the "nobody cared" event in the boot
-> > > logs are consistent with this theory.
->
-> Is the i2c_designware controller a platform device or a PCI device?
+This misstates the test setup. The kernel carried downstream patches:
+the Helios64 PHY interrupt in DT, and one that keeps the Rockchip GMAC
+powered with Wake-on-LAN enabled, so the Helios64 WoL results were
+taken with MDIO alive. Please drop v12; v13 will correct the texts and
+rerun the tests without that patch.
 
-I gather from the logs attached to
-https://bugzilla.redhat.com/show_bug.cgi?id=3D2592640 that it is a
-platform device.
+> Not covered: closing or opening the interface while the MDIO bus is
+> powered down; races with other users requesting or freeing a shared
+> line;
 
-In that case, the reason why it works without commit bb77d679bdf6 is
-probably because dw_i2c_plat_probe() doesn't update last_busy (and the
-driver never updates last_busy directly at all AFAICS).  Since
-last_busy is zero and the device is active to start with, the
-PM_RUNTIME_ACQUIRE() in i2c_dw_probe() doesn't cause an autosuspend
-timer to be started and the device remains active till the first
-transfer.
+v13 will also describe the shared-line case Sashiko raised on patches 2
+and 5 as PM ordering, not a race.
 
-With that commit in place, PM_RUNTIME_ACQUIRE() itself updates
-last_busy which allows an autosuspend timer to start, so the device
-gets suspended and receives an interrupt while suspended.
-
-If I'm not mistaken, the attached (untested) patch should make the
-symptom go away.
-
-The expectation in the driver seems to be that the device will not be
-suspended if it was active to start with and last_busy was never
-updated, but if user space flips power/control auto -> on -> auto in
-the meantime, it will cause the device to suspend, so the expectation
-has never been actually correct.
-
-If the driver wants the device to never suspend before the first
-transfer, it needs to ensure that explicitly.
-
---000000000000016e800662c55b8c
-Content-Type: text/x-patch; charset="US-ASCII"; name="i2c-designware-probe.patch"
-Content-Disposition: attachment; filename="i2c-designware-probe.patch"
-Content-Transfer-Encoding: base64
-Content-ID: <f_mxqitbxx0>
-X-Attachment-Id: f_mxqitbxx0
-
-LS0tCiBkcml2ZXJzL2kyYy9idXNzZXMvaTJjLWRlc2lnbndhcmUtY29tbW9uLmMgfCAgIDExICsr
-KysrKystLS0tCiAxIGZpbGUgY2hhbmdlZCwgNyBpbnNlcnRpb25zKCspLCA0IGRlbGV0aW9ucygt
-KQoKLS0tIGEvZHJpdmVycy9pMmMvYnVzc2VzL2kyYy1kZXNpZ253YXJlLWNvbW1vbi5jCisrKyBi
-L2RyaXZlcnMvaTJjL2J1c3Nlcy9pMmMtZGVzaWdud2FyZS1jb21tb24uYwpAQCAtOTY4LDEwICs5
-NjgsMTMgQEAgaW50IGkyY19kd19wcm9iZShzdHJ1Y3QgZHdfaTJjX2RldiAqZGV2KQogCSAqIHJl
-Z2lzdGVyZWQgdG8gdGhlIGRldmljZSBjb3JlIGFuZCBpbW1lZGlhdGUgcmVzdW1lIGluIGNhc2Ug
-YnVzIGhhcwogCSAqIHJlZ2lzdGVyZWQgSTJDIHNsYXZlcyB0aGF0IGRvIEkyQyB0cmFuc2ZlcnMg
-aW4gdGhlaXIgcHJvYmUuCiAJICovCi0JUE1fUlVOVElNRV9BQ1FVSVJFKGRldi0+ZGV2LCBwbSk7
-Ci0JcmV0ID0gUE1fUlVOVElNRV9BQ1FVSVJFX0VSUigmcG0pOwotCWlmIChyZXQpCi0JCXJldHVy
-biByZXQ7CisJZ3VhcmQocG1fcnVudGltZV9ub3Jlc3VtZSkoZGV2LT5kZXYpOworCisJaWYgKHBt
-X3J1bnRpbWVfc3RhdHVzX3N1c3BlbmRlZChkZXYtPmRldikpIHsKKwkJcmV0ID0gcG1fcnVudGlt
-ZV9yZXN1bWUoZGV2LT5kZXYpOworCQlpZiAocmV0KQorCQkJcmV0dXJuIHJldDsKKwl9CiAKIAly
-ZXR1cm4gaTJjX2FkZF9udW1iZXJlZF9hZGFwdGVyKGFkYXApOwogfQo=
---000000000000016e800662c55b8c--
+pw-bot: cr
