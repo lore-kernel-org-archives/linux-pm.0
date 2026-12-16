@@ -1,112 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430906;
-	b=sl4O8DKCtK+WzVPPUVo8TENagyzzlilZI0cSJjlaxFf2QjgWgBzAcr6ICD+CszaFcMrY
-	 2+UJFdIxmz3KhbhHHXEgJzaXYMp/cay378cUlNbJcsYmLRwaIK2K335ZpiSKd8Fu6Aq7t
-	 nceeCnhPRAIutiBfv88qH06Mvkt1UC+oqEararVP0Zn9D5qZL4Jf2g3BaYrswtU7FjYrV
-	 BTsMBS3pLN4N2v/4Jtxx7Qdtu3D8yMcKYtMTzeOxPJNXqMxHIKyw3PXl+4FXeIxH4wwjM
-	 q2ce93dmpOjjSVJPT9q/tH2ynVulFyVHnRXFEq9gYPlYfGG/iZ9rKc2gbQyUFHueJKA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430906;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=ZGyLuMuevk8gi52Dh6FfVas3SS3Ii+PIvEhDm7HNEnY=;
-	b=1gAKWETkqVScPOl+Ggk8hXXPGH54L4hu+K3g5A2f8+eNd6STfoyjuoAhISCnmT7O+gTw
-	 vaV66WzjZO+pDWTkF+lp0am4vJni4DjtNxvzCy9UpMl1X1pLifYk/oLMKyxZIKIHtLbNi
-	 wCcAaWm7lDta7IwHiqMDgTHBdiGkrBnYommI32xqKPVr2iek5A1NQ2WxC+ImJih7DZQrz
-	 7rPwZDTS0NyUeXk+9Qf900pyvmz3NVNYxh5DxY8e4wgs2FLloutBls1cf2kCG3rrjpNVC
-	 SzFpkcgV97E7AzobN4zaAZp31Qg/Irgpjv5rqHwhO+yB7n/pvRd8R03jvJroCKma3Lw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IgkSXvS8;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=APJAiEkk;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.85
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797430955;
+	b=Am7k7gqJckwolFJbl3dYsrMxcCR8d4/GJfdqoAd4oIykMACGmhbx8pKl+QxJv0pawuIi
+	 whMIdlVtcQ5QJPfeI+ef/GEAOR93G9SHDzJ7g/4PCcQ7df1M+/ELn73XusMNU0yq0Zfra
+	 HCl1dGmHKt6UdrH/80t0MxEaB024Phnx1R0MQ1CLEz5vft4keGI88mPuMGT/XJrXpZ9iR
+	 29DPlWUbklyVt8aNpt0hzb9lwgZ6FiMCowaSQzJ1wWiuhCrpPJ4TkNq7lifXXoX9vZkry
+	 NPBtUSEfRJeuVCdCULbd+GLDlj97PHKLVa+wsAvBueYTighaY4AP4iAD7/mwzs2/eTQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430955;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=D71TuSBGSfZIAXL2xDpahhWHc+ecCg9r9uDtL/8YbMQ=;
+	b=W/gvgW/0ytxfHhJf1w+AT4ink6anZh+Y5gTF0vtcSI3ahuNP9jBgIk+1cEOQARt0fPWS
+	 RDw6cBHD8RZAC2jb2V9Nm3/cas8Ahx3xYvi7kIKOOf/I5QE7biAsl4gnaVDWMIi5yi3uP
+	 70PzAWliPgmZrQXZOXmjzcbzyX/IurDkAgG2ZEo/pknyj6acEIPgHX0eVq9IbNQ8cw6jj
+	 pkJpvfdQ1zq9iPJ7bYHl4/GvPucef+IkaY/pbn2sa/333a/7mo+K/7vSPdbparJAaCknd
+	 sNMnLS3fr0A8zEJGhxedX8StL2gV0GbT9fK0qnJ9YanA/hW9plQi7qd2nUN16wcBo+Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=cWpoAg1p;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.85
+Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022085.outbound.protection.outlook.com [52.101.126.85])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE040606A321
-	for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 14:21:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE040606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7991606A329
+	for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 14:22:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7991606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IgkSXvS8;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=APJAiEkk
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBav1Y102055
-	for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 14:21:44 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	ZGyLuMuevk8gi52Dh6FfVas3SS3Ii+PIvEhDm7HNEnY=; b=IgkSXvS8OUd2LJB1
-	pMULIy9KdkZj1uN81FQxEH97Um3bhvrfqA527qiHMEMI8bGZl3AnftymHZJImO1A
-	A1nhIJY1PFlgs5E5N+PrZS3qrrF8z0EEYhZB97mktaJnObVvzdAnO5Iri4jnAv3c
-	eaa21HjRr6rxNE0AB65spM4T+DIdeH0VuMIwoqRJGPu9/V+kbgJCvn/J/gkw4lQT
-	diq13WiZZMy/tpxQhLZhzHriGkwz/OzllVi1PjjZajAqUXFI1mI92FtekPFz8txu
-	imSoF7C/vSe5OhMkL9AnTJtl1oc/5aqVnIvlnOvvY02Hn1hsErFPi3S639jHeiNZ
-	n5jx5Q==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkscsrsha-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 14:21:43 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b539019e1aso1880755a91.0
-        for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 06:21:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797430903; x=1798035703; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZGyLuMuevk8gi52Dh6FfVas3SS3Ii+PIvEhDm7HNEnY=;
-        b=APJAiEkkDXGsXS2rxU22Pjp4q9L/SpPUPorlmgNwMOrVPJ1QJnN593+NLoIuLPUB5F
-         y1KvkNDCOcgq5WC+yXdWaBVUCIwlGZx53hoePI2fCEITV7BVyv2/M03O9MhLNadteoXx
-         J3mfVJ0H69heC5PjUDnuouqc50ZCbSnEUeVl/K+YUmWv2XBIb2Td2cd0ZGGn39tj6Kwa
-         53hGOJ62EVxt/omlnCDXx2LE2ojN3dnXUOQWZPiHY0GZcH1Q2p6qd/XCYYw8BFUgEza9
-         +454UjDd5tu6Ao6TwiU/cIq4KW9buoF1QnyCU3wUmov6GeLUcotZzjDuxRvpUjDvoEeZ
-         vR0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797430903; x=1798035703;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZGyLuMuevk8gi52Dh6FfVas3SS3Ii+PIvEhDm7HNEnY=;
-        b=fbx+6UKsW3ZYu1fgTF5nQx6phwjL84e6SpkKYZfxcmYuM0KhljM7+nkjZjleYaH+dZ
-         P3zlgOvXYdrENN7RiAgT47Bj8bO/Z3v0drfTAxmn0BmOuFHz9mKYKMzJGRrdjTLX4/ZL
-         PiUYN+DBXqPYGKyWpvyAv/pAWqkCv8OhxpdF5h6JBktVL1DThn4rQCZb4LMkNxaW00tC
-         sq6XiH9yl+98voehjtpiZFXssi+crckkh/hbpfbtFhyw+iQsLMoyivlJZxnIO+/KeXOM
-         xBD+pAJzUZ4qfetfEyXuND04rA+9ApDBg/VaqXkHoRES4M0IZq7l8AQVSh59k+EyyAIG
-         ZHcg==
-X-Forwarded-Encrypted: i=1; AL+hErEuciuJjZPo6scW+0FM1awAm/+n6UrJfjWg2OBtGXPXX7r4ZBo02zqr/ehJnRIOwUM9dUKpTn9A0Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH2l53TUtRnHhrNoi6MgwrM7ofNsccpPny7109u+k4EY8a04iQV
-	RzP5amhDhGsfIfEeYg0ImdGQQxEBHnYyCpTyhf2VUN3Q9wzInrH39o5iN68r6Px+xJGiXs5bVEW
-	4kXL16b9OJrMeVtCRqhm53axpwsrz3IU27L8bJXy69fOLhE6WPMFb93Cxc3DmAg==
-X-Gm-Gg: AZFdTZfpYBDI3WZvqfgmanP9y1pzvu53ivAIFGXo5t+VtxWM0VJ1oszPbjPjsvtNhIb
-	rrjLp68JMxa9JVG49nOVF9RcSzlP7jNjmwXbh+7sWj9Imu112JDclI027l6bfOsmBdDN+1JIj3T
-	5jCWSf78j8nr1cyS6r3Dfa4Gw0OjTbpYSLIi5PRiGSRJ+7lVDCP+/CH8TV7B8xPw+Wy2Um91z2W
-	A7Syd6TtURKy/zRKDOZp8eUu/U9F0IEFueIq9+K1Pg8Zg1ozNqiIGL6SXrOIdy7zJ0aZDiAFEj8
-	vIhAMoUbYF/+QPWein7AQSH+BAkLXipvJyMsHOrM7bNQfhKrTli+OJa+ZbjNSmzitkYpDVDDpNI
-	YKqsZWciHqe2r0GCxRxSTPNyXPjDC4r3Ufk5kN6i3GyoJSeDOX+UeSD58E4gsLEWlPD+ZMF/6PL
-	hHJ3ZvbFbKe+8Ocw==
-X-Received: by 2002:a17:90b:51c8:b0:3b9:3bff:434d with SMTP id 98e67ed59e1d1-3b94c90c0b9mr2135715a91.33.1797430903043;
-        Wed, 16 Dec 2026 06:21:43 -0800 (PST)
-X-Received: by 2002:a17:90b:51c8:b0:3b9:3bff:434d with SMTP id 98e67ed59e1d1-3b94c90c0b9mr2135670a91.33.1797430902495;
-        Wed, 16 Dec 2026 06:21:42 -0800 (PST)
-Received: from [192.168.1.7] ([106.222.235.116])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b94aee70ebsm2726606a91.3.2026.12.16.06.21.35
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 06:21:42 -0800 (PST)
-Message-ID: <024ce09b-36f4-4a5e-a3c7-4955fd99bba5@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 19:51:33 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=cWpoAg1p
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qG94L50KL3fllTvFcsv1GTa0q5EAFZh2erZwBmA1Dg0zp8LWL9YpHutfQI7JQ9qqjRVGChI7M65SbubhTjmzgnjO2cd0jPzjidnyrB/NtuoP9rseW9fgkOBPU+SwZJ26aIrbRyoLRwxnkFgveg8+6hBmjdtPuoSIGYx/wd1EIOtUIX3TWEMWgzGQy371MtdjwTNSYg0U7u2tUdFgafxjqF+8Zy0ZEQ48XyMwfoo0XMM+2oLR4g+EcAp9M/FbgHyFoMRMheO3nN6tue5/M4BKmeM/YQ2FqRZQ3WZ4zaqKLtvYUGC8zy6q6zY8LzXAbkbOyfRwLRHKJQEUVPZ5t9DTYA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=D71TuSBGSfZIAXL2xDpahhWHc+ecCg9r9uDtL/8YbMQ=;
+ b=a8t5vFPrNVAaq3+i1q5h0WU4dgswsSMXCIi1C3tMaWLdRG8Z4G1eFi/FBfRv85HFE+Ao29nAfCpJq0zE3vG5gJJUkn2Lzsb0mDp8rX+MM1I2ZIz8KsdV1TS5biwHPqu93WkROLlqR5o1pl45g9NW8smK609ACG1q/FFW3/B/xYtvWJsvsG6Iweyf1O4ZSeFFB+e908vQpkz+tqh1AMqExbNQl5dvl7xxbzZles9o3h9NPkfZwdQQ+oOddmqsN130WVXeZC98NzPjn/CB9W5XqTDXljm++XVv9d86Kzcn0OpIdtAI1VPO2Hl9zfAFo6LYsSHlQHqYKcsBFWlcOMUw5Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=D71TuSBGSfZIAXL2xDpahhWHc+ecCg9r9uDtL/8YbMQ=;
+ b=cWpoAg1pSWVNMN9nucR/xxg1apjy9m0UukHZ1KHob0LqqxhjKjUynq1CUjQfmIEQpOYC/SuTpFVPsRlvKAnLZ4KT2OlAOXiyfc/NVPigGTG2QANo0kr8CvRreJDj3MJ+1LKmUxAMER8yj8zVZ8QSwjNZQnn63MWx17f1Hj2y+ZE0ikiMdCvrn/jADP/NzOUoJSZ4UB0nv3U0yj0u7kbCy5iE8NGAF74kKCtxT8tqA9hEAAknCaB8YXppcGQo5urMFTT2uqccagY1RQN7Jkm18A2fJKoDOlmEmtYllIDH98sjJc2Vr9bMfAYfKHxxcmJIphcUyKtJSVWNSQ7Qk1EiXA==
+Received: from KL1PR03MB5778.apcprd03.prod.outlook.com (2603:1096:820:6d::13)
+ by JH0PR03MB7807.apcprd03.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
+ 2026 14:22:31 +0000
+Received: from KL1PR03MB5778.apcprd03.prod.outlook.com
+ ([fe80::e1e:5c95:a889:828e]) by KL1PR03MB5778.apcprd03.prod.outlook.com
+ ([fe80::e1e:5c95:a889:828e%4]) with mapi id 15.21.0731.005; Wed, 16 Dec 2026
+ 14:22:31 +0000
+Message-ID: <3171e457-051e-4d7c-821f-54224ca33a10@amlogic.com>
+Date: Wed, 16 Dec 2026 22:22:28 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] cpufreq: dt: Support initial OPP synchronization
+To: Shuwei Wu <shuwei.wu@mailbox.org>, Viresh Kumar <vireshk@kernel.org>,
+ Nishanth Menon <nm@ti.com>, Stephen Boyd <sboyd@kernel.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Viresh Kumar <viresh.kumar@linaro.org>, Yixun Lan <dlan@kernel.org>,
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+ Aurelien Jarno <aurelien@aurel32.net>
+Cc: linux-pm@vger.kernel.org, linux-riscv@lists.infradead.org,
+ spacemit@lists.linux.dev
+References: <20261215-k1-cpufreq-fix-v7-4-rc6-v1-0-a0a03cd70564@mailbox.org>
+ <20261215-k1-cpufreq-fix-v7-4-rc6-v1-2-a0a03cd70564@mailbox.org>
+From: Chuan Liu <chuan.liu@amlogic.com>
+In-Reply-To: <20261215-k1-cpufreq-fix-v7-4-rc6-v1-2-a0a03cd70564@mailbox.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SG2PR01CA0189.apcprd01.prod.exchangelabs.com
+ (2603:1096:4:189::15) To KL1PR03MB5778.apcprd03.prod.outlook.com
+ (2603:1096:820:6d::13)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -116,171 +98,155 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/6] dt-bindings: thermal: thermal-zones: add
- hardware-binning trip properties
-To: Rob Herring <robh@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap
- <rdunlap@infradead.org>,
-        Amit Kucheria <amitk@kernel.org>,
-        Thara Gopinath <thara.gopinath@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, linux-pm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-doc@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        Amit Kucheria <amit.kucheria@oss.qualcomm.com>
-References: <20261209-thermal_bin-v4-0-5edbbcddbca1@oss.qualcomm.com>
- <20261209-thermal_bin-v4-1-5edbbcddbca1@oss.qualcomm.com>
- <20261211015243.GA122198-robh@kernel.org>
-Content-Language: en-US
-From: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
-In-Reply-To: <20261211015243.GA122198-robh@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=K4+3jCWI c=1 sm=1 tr=0 ts=6b229e77 cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=SYo2sVvyZeVuW0nyWEYhkA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=alkQ1VY2AaRmlWq9YTIA:9 a=QEXdDO2ut3YA:10
- a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-GUID: fBMH0e4OTH0RR_g65dbey1kavNWZQtkH
-X-Proofpoint-ORIG-GUID: fBMH0e4OTH0RR_g65dbey1kavNWZQtkH
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1NyBTYWx0ZWRfX4KwI2/LxQbWi
- OG/9me3+qbURbqOqsCQI9eEacZveCjbanCe/S5gsreLb9NjelTQXA8TEKak6Fb5nQofyi9YnG+t
- 5o4fGn97GIPzXq7h4KBxns5mwzp0cT7v+eCW2t1CkZXso2J402s3o8Y0lcj/ZWjdt4Kbb1wB6F1
- J/CmHRM+NXmuQx/MWYKIRj90pJlCDgfYN334q7zokCEoMz0bivRxLVpW5qU/rLDkoc4G9giulwt
- ty1IcrHTT365zirr2YKezoCmf/M47fy7lMRaSIQJ8BsFZ/2kipKBrrskH6nzj2bi9X7a5icUHEP
- U0YRpe8srPdoaeUfYE/3nnHV+2hpS6hr7N/osRAVq8rHWWD6BQ1e54jSANe2GYYuv4x/W2X1qV7
- uKQK7x9//XyZeA+wd88vb5D4LBim8RN/Ex+JAxlDwnHsLzqNxmsq9FlJaPOtUkBxa/93BDL/np1
- NQOC9PXRfFKIMbPgzBw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1NyBTYWx0ZWRfX/8yHNam1KGbe
- ldqCwtqkjdDNLdjFudOx8TK42k1HtSNgLlbIGXkSFDlwmg3zSnLVllfYJfyDNJFGc6U6kHtmNVa
- M3q+4bye9E5egS0VZ94EEkvnlbEKcik=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 adultscore=0 suspectscore=0 phishscore=0 clxscore=1015
- bulkscore=0 malwarescore=0 lowpriorityscore=0 spamscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160057
+X-MS-TrafficTypeDiagnostic: KL1PR03MB5778:EE_|JH0PR03MB7807:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: fe4951c4-71e3-4477-8d45-96dbad800163
+request-id: e6fa7d11-d2a5-47a0-5328-08df5b800538
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|376014|7416014|22082099003|18002099003|261022105027099003|10067099003|261022075727099003|261026121527099003|261021121427099003|261026140227099003|261102123227099003|261028144727099003|261009221227099003|261009223327099003|261009223027099003|261009220027099003|261009221727099003|4143699003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	qfziS12HbN8kTEEYm7zMaOJEQ1gEARS1fUgVw6CiZsB0fqwWYeDQxBR8kyfk9DFcgP1/6rjQhJBB4bNtHQ5EWkPcaJ2W9WKoipXOBdiLMtp072ZFdsXT8B8K3Z51GrYyFurpa6w8OiC6m5RrjDeCNYowHKXa/8u1xa+BXyKkMYUH88bsnIPwsiamI94D9HYV5wwkvxlivhVryFUZsBLf0bZYD/xLlPM/PRWKd/0CACqYNmE+lI0d0pIg/qmPRWpSXZD0rRPRyGVI4r3h1Y9QGEYW9irSLUEL4CxpNxLb3WzidgzlNz/SakHsNEkOFQVwYko4OAIHa/evdlQIgkIeshPHsPGcHTsejL84ksDovR3V5cKIDlaZ8upuHL7jC0dw/y2en7Lr3/9KurvJ/gmEGV728C0QvO8TzTX0YMeJ+kNPfLnCe1Ger9ECkZtzr/FozCF2vtKeJ96obNeNpuFyftWhNRNrJYtHwBP15E5isQ1UjrC23ntp5LGopN46HNJyzWzAaaaiwA0SBqp4rEbtqb7cE2Y8UnVOM1OqZizNn+Ids4JwpAh+WzkdxcJYpYgNgYPW9npLf+TOG1lq6+chXTnwM4xB1/dFg4BE/XNW61QQEiIZdoKYBPsBwqg9lLvaoQf9mwouNgudUXi7Ff+t5IDsUJrkZHDzPPs+NcH4UlI=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(22082099003)(18002099003)(261022105027099003)(10067099003)(261022075727099003)(261026121527099003)(261021121427099003)(261026140227099003)(261102123227099003)(261028144727099003)(261009221227099003)(261009223327099003)(261009223027099003)(261009220027099003)(261009221727099003)(4143699003)(11063799006)(56012099006);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?b0Z1RkZ2ZVdXNzN6MGUzSjBJcGt3WWNRdHFQSVZDUlp1QlRjSXJHSWEwS1Fx?=
+ =?utf-8?B?aGdlWjI5SmNORE9renF0a3Z0MmxxNjFCVDFYbnBpMHdxdmpqc3gzcnJXNUlm?=
+ =?utf-8?B?SjhEWlY2S21GTHRIQk5wN2JEL0pDS1AzNTVsQXZEVnQvc09nOE95RW5FLzR2?=
+ =?utf-8?B?Y0MrRnZRb3pudjYxdzZPNk8xamt4UTBpRXBmWkd0UmRPWXdXZXdNdS8rWlNi?=
+ =?utf-8?B?dnk4aUFQVUZTRU5QRjIrN29wTEtkVHZIdDhqZ2dzQlU2dWRPV3U3Vy9tSCtZ?=
+ =?utf-8?B?MmZYSUVBUGpwU2xjYzhyRmlxbTY0Y1ZrNm5ObHdOV3NNRjR1WllFTHZ5Y25i?=
+ =?utf-8?B?M2ZZVFlLUjEzQ0JyZGZBZkswalJmcFdpWnFhVmNibnVBSW85eCtOVFUrbFB4?=
+ =?utf-8?B?RzlYUStBVitiUGJkdVNrUmdyWWU4Q29zUEkwak1OT3N3VkFuQ0xXamdKZXFB?=
+ =?utf-8?B?eGhzc1F4ay9vVzBJSlNVMWswOEFNZkc0SlFtVGptbHNXTXZCei81ZUs3elR5?=
+ =?utf-8?B?R2hYOUJoL0srVXpPNEo5eXN2bUl1dXROOTUvZmU2U3V5cXpiL2ZhWjZKNXFi?=
+ =?utf-8?B?dmVyYjJsTTZxdW1IWTV0bjVrZG5neEJ1NDZ2RWdDalVQbkJMMXByemVmcGpG?=
+ =?utf-8?B?Vk9Ob09KNmFxS1A0TE5JckRQdHhyV21mV2drZzJScGk5aDZQWUhWeS8wRW9D?=
+ =?utf-8?B?VW01L0M2VzVNbU93ZW9rMzBWQ3p6L3Q3amNFU21FakdxVldUK050dVRwNitR?=
+ =?utf-8?B?eUhJd2V4N1FVeWZ6Tnlvek1KK0ZnVzFVcVFyOHhpZTNwZHZaSnBwcmJnWjJM?=
+ =?utf-8?B?djBpNDluWGUxTnVZRHNzQk5DMlVUdmJYTzJYQ0VCOWhMQzlTQlFJWHJMN2dM?=
+ =?utf-8?B?ME4xbTg2ZEJxQWVKNkJHdGVGL2tPN1Rpa3pmcXhJS1kvcm92bDQzbzFIRElH?=
+ =?utf-8?B?WTUraGI1bE5hUlZacng4bS9jM2FjWElEWWdwT0Z5bEJEYmExL01Dc1BDTkdM?=
+ =?utf-8?B?TUNQNVA4SW9sN0dOeW9nQWFLbkNkbjRwaE1lZG1TM2wrb1BCVllkUzR3Qlpj?=
+ =?utf-8?B?a0pFTlRQY0RESksvcjZtcHRSWTNzaXV0Z3JYcTJiOEFmOGxKV3A3VmZRSzJO?=
+ =?utf-8?B?T05GS284WUM5WWJjTDR1V01zdWpMdDRKUXpLM1pDYUZBcU1yMVdQanRndm13?=
+ =?utf-8?B?eEtOVGNJSXpkeUJaQkNkcVRHWmUvVnQvdzhxN1hlbmFXV29OR2FUVmZuUi9I?=
+ =?utf-8?B?alN2NG5KQ0NtYkVIMVNrOFZxRDZJMDR1Q2lrSWVtZEtsOGJ0dDNmRjE1Vytw?=
+ =?utf-8?B?TU05OEg2Nm1XUlVBaVJJT1Z0UWpNb1VEZjh2UmkxdHhUemlsU21oTDBabjNR?=
+ =?utf-8?B?Um4vQjROL0Z3WjhNajQ4R2dacFNXa0QvZlRBZG1yLytxaHFNUHowSDdJU2RT?=
+ =?utf-8?B?RG1ybXdMaitoVER2eWgzNnhZTEdTSU5YR0ZVRDVjVkJjUjQ4Q3NadUpua0Rz?=
+ =?utf-8?B?R3hSZ3BPOXFwQXhVMldqbUdVTUl0SHA0Zk51VGZiMmlHL252ZmZBNmdqcWd2?=
+ =?utf-8?B?RnREWVBDOXVncEpCWVQ5OGUxckVSTngzY0hGREJaZVhBKzZkMmRpa3lvOHRN?=
+ =?utf-8?B?aDVGZVBhcGtRd2Q5ZFdYWXV4ZkI0R1NtU3p5bGRxOERBcHZ5dGcrNE8wVi81?=
+ =?utf-8?B?N0VDSWpta2ZEMXZ3Mk1lWEx2bm1QNEtkQUVYK25pMHlpUHZXaHJnV25PbTVW?=
+ =?utf-8?B?R1lsbWlmZ1ZKMjhEOERqTmptblVNWWt5QTVMeExQYlByQ2JucXZZOE9JOERD?=
+ =?utf-8?B?TUZJSnl0VlI2TDBOWDVNclZWcDVobHNlcGpxVVhVWk9BZTczTHFwUk1DNmxD?=
+ =?utf-8?B?SkJ3aThtMk1NbEsxNXF1UjJySlYyWDE0SnFkck91ZXJhTlN4ZkltbVJQbkc3?=
+ =?utf-8?B?VlBrSGtuZWN0RXIramRMcmJhZTlvTFh3Q1Z5ekZaWE9HT1hjc1F6RUVyeFpU?=
+ =?utf-8?B?T3pCdmdZQ0VJUUFVT1JrdEVzVmdvZ2RnTjhqRnpsWDVkVktkbllkcDdhbStE?=
+ =?utf-8?B?NStwQnJGN1dUZVFROHpRWmZqelJOWXRmVkc4U3dYWENzc2c2a2lXVnE1MFA2?=
+ =?utf-8?B?N09IaFRWT3ZWL1JxcUtQemlhYWo0aVlYYnFKRmFmRVZKRG9nbWpadEFVNk1q?=
+ =?utf-8?B?QzRwb0FONGJsczREWUgyeEpoOW4wazA2WlVsaUdXaThSaXdCMDZPMTZ0VG1h?=
+ =?utf-8?B?djRBUDJWSFQwdzVoU3VUNjVTRE9qU2ticmNDeE95eWRWMnF1aUF5b3ZuZFN2?=
+ =?utf-8?B?OVkrVFIzdk9QOUZiN09NQmF2TERRbC9PdjgvRHZ3V0pjUnNNKzhXQT09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e6fa7d11-d2a5-47a0-5328-08df5b800538
+X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB5778.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 14:22:31.2536
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: k9/KaK2WdfP5v2YLgXwqPWmWpsKB34eo1Sg8icKyLtRsrkwT8YPwtAqVwaUjW5o9/2+00REG5YvlO3LxzMq0Yg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: JH0PR03MB7807
 
+Hi Shuwei,
 
-
-On 12/11/2026 7:22 AM, Rob Herring wrote:
-> On Wed, Dec 09, 2026 at 02:57:30PM +0530, Gaurav Kohli wrote:
->> From: Amit Kucheria <amit.kucheria@oss.qualcomm.com>
->>
->> Differences in SoC packaging can be used to provide multiple SoC SKUs at
->> different thermal and performance characteristics. The underlying SoC
->> remains the same except for how much heat the packaging can dissipate,
->> thereby influencing the critical trip point at which an SoC SKU needs to
->> be throttled. This SKU-specific data is typically burned into fuses
->> during manufacturing and can be read back at runtime.
->>
->> Add two optional trip-point properties to describe this:
->>
->>    - 'temperature-bin-millicelsius': per-bin trip temperatures, used
->>      instead of 'temperature' when the trip depends on the hardware
->>      revision encoded in fuses.
->>
->>    - 'thermal-hw-bin': one or more bitmask groups describing the hardware
->>      revisions for which a trip point is valid, modeled on the
->>      'opp-supported-hw' property of the OPP framework.
->>
->> Signed-off-by: Amit Kucheria <amit.kucheria@oss.qualcomm.com>
->> Signed-off-by: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
->> ---
->>   .../devicetree/bindings/thermal/thermal-zones.yaml | 62 +++++++++++++++++++++-
->>   1 file changed, 61 insertions(+), 1 deletion(-)
->>
->> diff --git a/Documentation/devicetree/bindings/thermal/thermal-zones.yaml b/Documentation/devicetree/bindings/thermal/thermal-zones.yaml
->> index 72e419124f98..f98e40a19c56 100644
->> --- a/Documentation/devicetree/bindings/thermal/thermal-zones.yaml
->> +++ b/Documentation/devicetree/bindings/thermal/thermal-zones.yaml
->> @@ -152,6 +152,60 @@ patternProperties:
->>                   situation where the trip gets constantly triggered soon after
->>                   cooling action is removed.
->>   
->> +            temperature-bin-millicelsius:
->> +              minItems: 2
->> +              maxItems: 32
->> +              items:
->> +                minimum: -273000
->> +                maximum: 200000
->> +              description: |
->> +                An array of integers expressing trip temperatures in
->> +                millicelsius, one entry per hardware bin sub-group defined
->> +                in the thermal-hw-bin property.  Each value is the trip
->> +                temperature for the corresponding hardware bin.
->> +
->> +                Use this property instead of 'temperature' when the trip
->> +                temperature depends on the SoC hardware revision as encoded
->> +                in fuse values.  The platform driver reads the fuse and
->> +                registers the hardware-version bitfields with the thermal
->> +                zone; the framework then selects the matching entry.
->> +
->> +                Exactly one of 'temperature' or
->> +                'temperature-bin-millicelsius' must be present in each trip
->> +                node.
->> +
->> +            thermal-hw-bin:
->> +              $ref: /schemas/types.yaml#/definitions/uint32-matrix
->> +              minItems: 1
->> +              maxItems: 32
->> +              description: |
->> +                Optional bitmask(s) describing the hardware revisions for
->> +                which this trip point is valid.
->> +
->> +                Uses the same format and semantics as the opp-supported-hw
->> +                property in the OPP framework.  The platform thermal driver
->> +                provides N 32-bit values describing the hardware it is
->> +                running on, in a platform-specific format.
->> +                Each trip node may provide one or more groups of N 32-bit
->> +                mask values.
->> +
->> +                The total number of 32-bit cells must be a multiple of N.
->> +                Each contiguous group of N cells forms a sub-group.  A
->> +                sub-group matches if, for all i in [0 .. N-1], the bitwise
->> +                AND of the i-th mask and the i-th platform hardware value
->> +                is non-zero.  The trip point is enabled if any sub-group
->> +                matches.  If multiple sub-groups match, the first matching
->> +                sub-group selects the corresponding temperature-bin-millicelsius entry.
->> +
->> +                When used together with 'temperature-bin-millicelsius', the number of
->> +                sub-groups must equal the number of entries in
->> +                'temperature-bin-millicelsius'.
->> +
->> +                If absent, the trip point is valid for all hardware.
->> +              items:
->> +                minItems: 1
->> +                maxItems: 4
->> +
->>               type:
->>                 $ref: /schemas/types.yaml#/definitions/string
->>                 enum:
->> @@ -179,8 +233,14 @@ patternProperties:
->>                   The active trip type can be used to control other HW to
->>                   help in cooling e.g. fans can be sped up or slowed down
->>   
->> +          oneOf:
->> +            - required:
->> +                - temperature
->> +            - required:
->> +                - temperature-bin-millicelsius
+On 12/15/2026 8:24 PM, Shuwei Wu wrote:
+> Add a sync_initial_opp flag for platforms where multiple policies
+> share a regulator. When set, apply each policy's initial OPP before
+> calling cpufreq_register_driver().
 > 
-> Sashiko is right. You should allow for both and your .dts changes should
-> keep temperature so old kernels keep working.
+> Signed-off-by: Shuwei Wu <shuwei.wu@mailbox.org>
+> ---
+>   drivers/cpufreq/cpufreq-dt.c | 13 +++++++++++++
+>   drivers/cpufreq/cpufreq-dt.h |  1 +
+>   2 files changed, 14 insertions(+)
+> 
+> diff --git a/drivers/cpufreq/cpufreq-dt.c b/drivers/cpufreq/cpufreq-dt.c
+> index eb15650f99bf..f4a861bc88dd 100644
+> --- a/drivers/cpufreq/cpufreq-dt.c
+> +++ b/drivers/cpufreq/cpufreq-dt.c
+> @@ -280,6 +280,7 @@ static void dt_cpufreq_release(void)
+>   static int dt_cpufreq_probe(struct platform_device *pdev)
+>   {
+>   	struct cpufreq_dt_platform_data *data = dev_get_platdata(&pdev->dev);
+> +	struct private_data *priv;
+>   	int ret, cpu;
+>   
+>   	/* Request resources early so we can return in case of -EPROBE_DEFER */
+> @@ -293,6 +294,18 @@ static int dt_cpufreq_probe(struct platform_device *pdev)
+>   		if (data->have_governor_per_policy)
+>   			dt_cpufreq_driver.flags |= CPUFREQ_HAVE_GOVERNOR_PER_POLICY;
+>   
+> +		if (data->sync_initial_opp) {
+> +			list_for_each_entry(priv, &priv_list, node) {
+> +				ret = dev_pm_opp_sync(priv->cpu_dev);
+
+I think there is still a potential issue when the clusters have 
+different initial OPPs.
+
+For example, suppose two clusters share a regulator, but their initial 
+voltage requirements are different:
+   - Cluster0 requires 0.9V.
+   - Cluster1 requires 1.0V.
+
+If dev_pm_opp_sync() is called for Cluster0 first, the shared regulator 
+may be lowered to 0.9V before Cluster1 has registered its voltage 
+constraint. Cluster1 is still running at its initial frequency and 
+requires 1.0V, so this can still cause an undervoltage condition.
+
+The current implementation synchronizes the initial OPPs sequentially, 
+so it does not seem to protect against this case.
+
+I think we need to ensure that the voltage requirements of all clusters 
+sharing a regulator are accounted for before applying any individual OPP 
+that could lower the shared voltage. This is exactly the problem we are 
+currently facing and trying to solve in Amlogic [1].
+
+[1] 
+https://github.com/chuan-aml/linux/blob/61a0f014f33ca73ec77737c13891f5f451b870ba/drivers/cpufreq/amlogic-cpufreq.c#L467
+
+> +				if (ret) {
+> +					dev_err(priv->cpu_dev,
+> +						"failed to sync initial OPP: %d\n",
+> +						ret);
+> +					goto err;
+> +				}
+> +			}
+> +		}
+> +
+>   		dt_cpufreq_driver.resume = data->resume;
+>   		if (data->suspend)
+>   			dt_cpufreq_driver.suspend = data->suspend;
+> diff --git a/drivers/cpufreq/cpufreq-dt.h b/drivers/cpufreq/cpufreq-dt.h
+> index fc1889aeb4f1..e926298520fa 100644
+> --- a/drivers/cpufreq/cpufreq-dt.h
+> +++ b/drivers/cpufreq/cpufreq-dt.h
+> @@ -13,6 +13,7 @@ struct cpufreq_policy;
+>   
+>   struct cpufreq_dt_platform_data {
+>   	bool have_governor_per_policy;
+> +	bool sync_initial_opp;
+>   
+>   	unsigned int	(*get_intermediate)(struct cpufreq_policy *policy,
+>   					    unsigned int index);
 > 
 
-Thanks for review, Will update this.
-
-> Rob
+-- 
+Best regards,
+Chuan
 
