@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416541;
-	b=WGMCEnPSWzuprWq/cRidu1QX6dGk127WeZLd3l8sKvIWlPCwlX9wdXkTeWIcYcfZkFFd
-	 MYOSJh2bSHbLg4mJ7ej54AVOG2WHEyQIjDw1aGYOl7TW9GyUvxvOTt0CXjrfB9Snk11/C
-	 nMVunyPTRlVZXt4vLbl3A0qTCbR+H7z3A/mcqKBSBVFlAyyLjp1f+vbwTH5tBcMDW8JBp
-	 p4pNvrF95weWsnneUDIIt6o2KgLQ2vo6lgZjoRNUpCR3xJQZWVvKyJDJiOVhLnkOS74FQ
-	 jZWWM2g6k3SdaFhEd36A9nUhe3eiU5GTe1P4cGxP9jX/J702ykg5IbYgaSZllf+fkmQ==
+	t=1797416542;
+	b=l3mcMOgKtkGlqsi/THpEQEUwab/I24wRJ/QyEv1M5L3YDz1+X38goOeXvf+L0dQ0UcV2
+	 ICEARuqs+MJ40PaQlxqcBbUQl3/3ac3z2gFjbvZf+PgTxwDDaWnCacHZY7pLXfZhdOHSr
+	 8K/5Xys+z2iZE6VMVUTWk3XGbGvEb/7LhHum+NrnGfjEiQAfly31z95k6wok6/DQvgeXM
+	 MC82Uep9ZgQWEcXCszSxAXbMuISK55eP7tgIuMdgXtMdSu7JSH3YkrluTcc4ssRwdCcsP
+	 +5Mn5ejdfwH93hR9HFQx4XT1wr5vFuhwVcjfwwGXovfmXSYLUCm0dfR7A6prZ6DTl/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416541;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416542;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=sBmXxKLlBxgtGjx8oXTK+8e//qAT0m26TSPwSZ/MMho=;
-	b=4kcvok9vHvOIHF5xaNQc3HPYoFYiioZCA9Lq9b18Jvy1H/xaKFKw27KLvQvkyxAIjAwH
-	 l9+hsYXRsY6U6EgnBCMxZOnxJrQVRKVNz8UZxRQWulsur7bkujVlq2rNfKKh3QbEmfEKZ
-	 2Pz63QtdHK03n7G9J8gz24VRtnRVo2tFNuxNp78J5yT3SumGRUdH1KNmnKoMZSHC5GWjJ
-	 hMM9IaBGHUUubI7TQPh7+hIs0rROxRQNhRunupSWtN+nSY6P/QsUE+QGFu8FFrb7C2YvD
-	 0C4dcgTATMFkkb9+q03MgnnLY/6C2wydFxUA/ECuEy8bjz8F0+KS56w05b5oOgvnCvg==
+	bh=ju1bcwv2G3rTXt8rmgYY6KR4Vis8zh/8XPm0B8wZ6vU=;
+	b=gDI1vbe8oU3dixMOGpQ9PEjs6jIQCGcotk+fHZ6bahFncGw+7kEtljYJawBuBeAaeisq
+	 yXWRiGozcrC9SdUL+1WKllDpMDTnATm4ITpmU8nsOeiNWmYVk9D8X2pYJ9buUze6aqy6P
+	 LxBCxLZQEHy8H1icDonLxwHZlzDOzFsVtbomrNXRHr4mHmQVN8pU0zhwToHIJDjO8hU8D
+	 SeohbTH7nR2EQlir1LNGIIr8NBXxzHJ8Wl/7Er9TWQ+GK462ax4WlEm0+5OmywVCeLiNP
+	 f42JDchccKQZn9cwHa9sRR9Q2H4gGtslV/mNvOOrCMKTx2GJGFVf1G9tosauUrXsfrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=Xc47J4A0;
-	arc=none smtp.remote-ip=195.10.208.50
-Received: from mout-b-105.mailbox.org (mout-b-105.mailbox.org [195.10.208.50])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=Tyz868Dm;
+	arc=none smtp.remote-ip=195.10.208.62
+Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3EEF606A324;
-	Wed, 16 Dec 2026 10:22:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3EEF606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED4D606A697;
+	Wed, 16 Dec 2026 10:22:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ED4D606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=Xc47J4A0
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=Tyz868Dm
 Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jq92W5CCmz9v09;
-	Wed, 16 Dec 2026 11:22:11 +0100 (CET)
+	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jq92g0qBrzKmwG;
+	Wed, 16 Dec 2026 11:22:19 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797416531;
+	s=MBO0001; t=1797416539;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=sBmXxKLlBxgtGjx8oXTK+8e//qAT0m26TSPwSZ/MMho=;
-	b=Xc47J4A0fVJjtBZPjywyLy3aFVfftec8e3nx/IG49rDwb6opLXE6Q0hxt87FFf5mIrez5q
-	i+hiNW9qnAbB8NtzffGrApGS2GbixozqMxI2K4a6yJNmgZoUaHaEmi+vy6h08jml/mV8Z1
-	MpT3MTqKRKVIIVyOt9QY/WGJdvZzQqI0ANOAwPbeyjll28wDi/cggfR1Q34NNL7RRelWT2
-	z0JLRaeOqAxAlQJvLsXBFlwukq/U207rmv9tcvP3VKJtq7NEgtGYUJpVSKH7AlGL5XXT4v
-	RL566+5QOgJM9zZJi6KVydWnRulw0d/+xK1Q/YD9IxezQ1MpHuu2r93VInyIfw==
+	bh=ju1bcwv2G3rTXt8rmgYY6KR4Vis8zh/8XPm0B8wZ6vU=;
+	b=Tyz868DmkcjEBH/GQLzG1bh5t53lqoMIsBlTWAC1aZf24Ra7TG+2O1N6cXJXtl55krFHSn
+	8uQU44Z+CoCRR1erPV+Ny1iqzdnZEo3FgUoBxORINiX9itrbdS4gCuPuDkHuDhLdbTT/J/
+	fuWU0PFxtuACt54Fc8f0pEOOYRji9l5plydTsa3z+XBR9jn10qhOwmHAHdDRcspqdjv/y8
+	fepuYdo5n7uDb3cEKVIa1pxgvPcbUxKzMZ7c9S+X9EnL3rajnlGd7iLroIrg6sK5iw5Xgk
+	YBjsoIHf5VPEVRB41JKGFx2vuulm5SaGD7SExcJ0cW3yZM0Da6CkzeZhWC61PA==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
@@ -82,12 +82,12 @@ Cc: Antonio Quartulli <antonio@mandelbit.com>,
 	linux-kernel@vger.kernel.org,
 	bpf@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH net v8 1/6] igb: don't wait for RTNL when runtime suspending
-Date: Wed, 16 Dec 2026 11:21:51 +0100
-Message-ID: <20261216102200.2576340-1-antonio@mandelbit.com>
+Subject: Re: [PATCH net v8 3/6] igb: fix RTNL assertions when resuming from runtime suspend
+Date: Wed, 16 Dec 2026 11:21:55 +0100
+Message-ID: <20261216102200.2576340-5-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179726491466.3136.1758559415457845252@kernel.org>
-References: <20261210153450.1913294-2-antonio@mandelbit.com> <179726491466.3136.1758559415457845252@kernel.org>
+In-Reply-To: <179726491883.3136.7682180599729390562@kernel.org>
+References: <20261210153450.1913294-4-antonio@mandelbit.com> <179726491883.3136.7682180599729390562@kernel.org>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -98,17 +98,24 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jq92W5CCmz9v09
+X-Rspamd-Queue-Id: 4jq92g0qBrzKmwG
 
-> Can igb_rpm_retry_task() end up waking a device that has already been
-> runtime suspended again?
+> Can the queue count update be lost if __IGB_DOWN is set when this work
+> runs?
 
-Right: in v9 it waits for the failed suspend with pm_runtime_barrier()
-and asks for an idle check with pm_request_idle(), which leaves a
-suspended device alone.
+Right. In v9 the work item checks whether resuming worked and for
+q_vectors instead of __IGB_DOWN, so the counts are still set during PCI
+error recovery.
 
-> This isn't a bug introduced by this patch, but does igc have the same
-> runtime suspend vs RTNL deadlock? Nothing in this series touches
-> drivers/net/ethernet/intel/igc/.
+> What state is the device left in if this netif_set_real_num_queues() call
+> fails?
 
-Yes; igc's fixes will be sent separately, once tested on igc hardware.
+That needs an allocation failure while raising the counts after an
+earlier fallback; I've left it logged.
+
+> Does runtime resume still hit an RTNL assertion here?
+
+Yes, since dfaf57ef99cf (7.3), which the 6.18 kernel I tested on didn't
+have. In v9 the assertion moves from igb_write_rss_key() to the place
+in igb_set_rxfh() where the key changes; reproduced and checked with the
+RSS key commits backported.
