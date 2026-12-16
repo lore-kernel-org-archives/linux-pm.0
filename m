@@ -1,96 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452482;
-	b=g9/ewGLXOSiCrv5aBtNj72LS+AgHgdS+57hVhsXQznV+uyobVlmtoGGqaMfrO15vbqRv
-	 WBIfQjC0FpdCmGJvBIrEOJB38m9qISU7dfy9LXA17OLGDQBXMqn7mRih81l+hnaRRv56B
-	 UE9k7so/LUPg2hlYzQOA+VtsMm0Nnur3JBgxeGoC5kMdd0hR9fOiLwdTUuQjEz0PlscCF
-	 w08rTX4V6kpaA8Hua5bRNgQl0NBp3Ujf1TfXb5yhmixruimE4IImYdiIa6L4Pw4kK0/NE
-	 I16URuCBvQUUfsOuyERbAh1/T8IMcszlDd8d3KmoXPs4H77S9qKmNRjiF0oIf8J+9Pw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452482;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=K8eZ+jtfRKbUa8drLFxdWxPKmOCHObcDgjxYCoyedbs=;
-	b=iwKz4BtxYelQ+nLxL5/Ggdfyv++oRoq0UefhAxXM/ZUQXaMyU4DxlcSoillaSpAAb9W1
-	 RmXTb5GIlMff5mkwncB+GqSAxqvKzVm1WdrAasUWis4Cn37KWDI+n4fLsYqHmmKP+9Kj3
-	 fnTpHm1Lad6VUS9NNSCm0jd2MQpUHGUGAY+j/joVfvCJ7dxWi3ntLSNTwuj2aBD1s7WTU
-	 CVreriajpd3ZW9ThA4bHxYHs3JmYq0GTTngO6hl4SqdVkWvMsyB/GYBYk3Eeu++3nacEH
-	 IVyo1kuAGOcKWOBX3hqq2GlrDpQAj20Abahxa2aTxNKpKajkgrDEC3Aw6PDFLajQ2sA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OBIzrrkK;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797453092;
+	b=tmJ3kHAWQuNTA+gQHYOtw8rnozzsj3Fu59n2eCnbuAjSmujJRcwZtEyKo6vkI0TWdHuz
+	 0LWvS/QX1t+AY+rHAs2BjUintzqH6J2SXqpowK2xgrn1i88TVsPtvp/Ib82zMGQpeBhQr
+	 7SHQyRfPW0iEAF8c4M1ICuPs6tkKRi2JXJfRwu9WpYSxW41UWIvc91esIBVdXt5nybisr
+	 PaR5rMwvFWJ04Je1O+/IKkvdA77FoYQ8gAaB5srWjpaLpliYBHWAJ6EN++Q0yW15m/tQP
+	 0F3PXZAC5u1ikMX9u2Ea6paQH9k7e/8bFkUoJRFn94BC74UvqONGd6YW5DQ4pyEYKmw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797453092;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=9VyQs6lIyKatBhtTefz/ZVspAW1PmpszjcAk9rg0VqE=;
+	b=KHqh8POEefBB5QRlld185U51dBWMJqdQpoS1Jq/MAxXQKPUHVcNzEW90fTKqB0902qpW
+	 KUpOevz/fp00DI3BVAMfwGy+mQYBI5tOMFDWNt/oVi4t1+YH9q/h8Wmc9utMFHMVNDceu
+	 wahZ9kBMKP+fCGeJ8MINQr1ubTkhI1kgdC1l7luOD3o2wNYoQwC4V1Zz4Ml1IWxexsqxw
+	 3IvFoBExzwxPaHf51zBnP6ZzQ2mRFAVuu47Q4tHOai06924+VWMVRvD+JIVTwBgkL2LCk
+	 58+k2lQZWKEqr/O7JSLbwAEixkzW8cISauiq0AWeBx2u0r3SPw4tpLQAppEkMIGNNFg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S7zjeT38;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 051A060A380B;
-	Wed, 16 Dec 2026 20:21:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 051A060A380B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3FB4606A32C;
+	Wed, 16 Dec 2026 20:31:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OBIzrrkK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797452479; x=1828988479;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=K8eZ+jtfRKbUa8drLFxdWxPKmOCHObcDgjxYCoyedbs=;
-  b=OBIzrrkKaMOhyfYzjbsEGJXYt8dxzm5xkZZqo2PX8X/TJMv2TI113nj3
-   HYxb4V8NTVYfEu3aI5loIwduCEhDr+OX5652rheEPGeOSP+7PeGUfvlJM
-   uVPGw3Jxu+W76aDcwYKFSuoe7BwXJFe2J61fjRY3XfYjIJ3X1NvKm72Qe
-   bm3oNOicLptGSDEyfPSCd6MLBzFa+QozCyOONvvwwVWIEt+Ho4Y2sfnhT
-   u8PxPysvhiD9S4uALTaa+ze+8xCdBMTbK2DGoVhk12dwo7U4ybm3r8oku
-   HYP92lvG+/WjHI/eLu+PN9s853lMwuevF3gfs0a9hmODEjr8+zt9qoLh+
-   g==;
-X-CSE-ConnectionGUID: S+DDfVCVS8K92HMPMisc0Q==
-X-CSE-MsgGUID: 0ffodIcyQ5yKDHfA0OjUNQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6464428"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6464428"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 12:21:17 -0800
-X-CSE-ConnectionGUID: CTvy6T20RkuY2luKxXAGtw==
-X-CSE-MsgGUID: STxtqlmLTC+0MenSMka6Zg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17407042"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa004.fm.intel.com with ESMTP; 16 Dec 2026 12:21:10 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdvUo-00000000Lop-3bdS;
-	Wed, 16 Dec 2026 20:21:06 +0000
-Date: Thu, 17 Dec 2026 04:21:02 +0800
-From: kernel test robot <lkp@intel.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>, linux-kernel@vger.kernel.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Andrea Arcangeli <aarcange@redhat.com>,
-	Dave Hansen <dave.hansen@intel.com>,
-	David Hildenbrand <david@redhat.com>,
-	Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>,
-	Luiz Capitulino <lcapitulino@redhat.com>,
-	Matthew Wilcox <willy@infradead.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Nitesh Narayan Lal <nitesh@redhat.com>,
-	Oscar Salvador <osalvador@suse.de>,
-	Pankaj Gupta <pagupta@redhat.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@suse.cz>,
-	Yang Zhang <yang.zhang.wz@gmail.com>, wei qi <weiqi4@huawei.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	Mel Gorman <mgorman@suse.de>, linux-pm@vger.kernel.org
-Subject: Re: [PATCH v2] hibernation: clear PG_reported before saving image
-Message-ID: <20261217040829.uiu4UWBL-lkp@intel.com>
-References: <e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S7zjeT38
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797453092;
+	b=I6TEE0M7vA00iYTeytJT0YryvrcisXc9Wa/idG0/2VQwqOHgExPBdf0Ec3UtLgou2MCk
+	 8JhW9vzJPeVzMK2aFBGI7eHaxdvgwVPsvO188CbLjTnYs14GCYNc3ozd/tQjTc3ui0Sij
+	 oAbOsSQxTfV36P2sfT6BrsaJsjB0yabCKRu9kfZWQ4ZbbaX8lEfhadUBXyO0zM6Vp7UqJ
+	 gaMRi3cf8VkJfwzQG1j+yqjovSuCu5sGebafjJkMvAL6Gh0CJaUc/aFWwEcr5JlRkw+Xj
+	 qqs1Q+DQKZmIXoWnmU+JMaLnv7IgRiuPmXExIVjzsvsyx4hP70bwGuottfU+tWL+bzg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797453092;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=9VyQs6lIyKatBhtTefz/ZVspAW1PmpszjcAk9rg0VqE=;
+	b=l552yo7rhCQxKCHE1lOsLlBlaQaGPSM35m1dlFKUTD0ykgYXEIBcShtEroErcE0b9eZi
+	 zz9ZFbetMxfb5a3+cx7wpX8vMY376J+FrTOdnRHCXeweMxPGR9UWHeiqKHuOQIcdiL4O1
+	 4p+ISRjYzxQTtr9zg7ZRpZQsCtQIgYO4KxkJZ7cmLsHClu8bs7MjhuS3M/RxN97onB1Hp
+	 uq8fPe1NFVQb60W1hDk56AGiEc1FpxNY+Wf32nIVojRUj7ho2uboJtVkTsGRMrYudZsCg
+	 lWcxxFjAhUh7GyUV1fpHws97dXqRSXCJXoXQ70Gu/kdIprpLHmx0w9XHcOVusN12JHg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 109791F01566;
+	Wed, 16 Dec 2026 20:31:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797453092;
+	bh=9VyQs6lIyKatBhtTefz/ZVspAW1PmpszjcAk9rg0VqE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=S7zjeT38elVm4V5kp3/A4C8DiLPh/kQaK/sSxEUzNdzOJyriah71wj1URlhSRqeIN
+	 IHDTtVqiHMby0BPYogCirHE01owm9KuF0VTLgWfa445kOcwY6tKlHSOQozE391D9j4
+	 MqFTafC+oYe8DhqmmGJLV8t7itNPFRVmC1pcReO1D8+LEWVtf3o60dxMGEGqKKrdfI
+	 Xh6I4WshUoRX5veOj1jyEauFK6ybxgisXmNanAqqA6X8YwMrlRhS33yLSPQE7bUz10
+	 0Q22FtL03TcIflsmDQyX8nvIYC5cZv5sbSjR6ZVAWBXsjvCAteUfxZNXrXfIYeCtfw
+	 rcIMTGTdEBmHw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 642AD548D4;
+	Wed, 16 Dec 2026 20:31:31 +0000 (UTC)
+From: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>
+Subject: [PATCH 0/3] pmdomain: mediatek: add mt6768 support
+Date: Wed, 16 Dec 2026 22:31:11 +0200
+Message-Id: <20261216-6768-pd-v1-0-290fc3556bfb@protonmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -100,109 +83,58 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst@redhat.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4as0s9akrWjLVcSCGowFTYtIxN0Vy
+ y/537sgYiCMULELAh4UaV0SZMbATe0yIqc+GZRQWiqpuTbact9zUwjMS4nOGgWp9gEHOr+nuvk
+ d925Gt71zuO8HCeSza2sAAAA=
+X-Change-ID: 20261216-6768-pd-750e391ec872
+To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Ulf Hansson <ulfh@kernel.org>
+Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, Matthias Brugger <mbrugger@suse.com>, 
+ linux-pm@vger.kernel.org, Roman Vivchar <rva333@protonmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797453089; l=999;
+ i=rva333@protonmail.com; s=20260510; h=from:subject:message-id;
+ bh=cVs97XQmZKmhelwlZnpAWK4/NyXi2B2Ox7QPrdxF6fo=;
+ b=ueH9PYeH+jK2X0bynRFfOJJgtY32QY9jkIIG4ANeHPUw1t0t/j3wIG27CH4S3fleEwBhqt1Pj
+ tNrqBLhV4o8Dt9aaspXOMqKlAVjPFWM+vEUp71Hh3O+9U9Oc5b8L+l1
+X-Developer-Key: i=rva333@protonmail.com; a=ed25519;
+ pk=zww/nWjBGoQ4POXCG0BV6fx2iuXK6jx77rsKPA5YK5Y=
+X-Endpoint-Received: by B4 Relay for rva333@protonmail.com/20260510 with
+ auth_id=777
+X-Original-From: Roman Vivchar <rva333@protonmail.com>
+Reply-To: rva333@protonmail.com
 
-Hi Michael,
+This series adds support for MediaTek mt6768 SoC power domains. It was
+tested on Xiaomi Redmi Note 9 and Realme C3 with at least CONN, MM, ISP,
+MFG, MFG_CORE0, MFG_CORE1 and MFG_ASYNC power domains.
 
-kernel test robot noticed the following build errors:
+Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+---
+Roman Vivchar (3):
+      dt-bindings: mfd: mediatek,mt8195-scpsys: add mt6768
+      dt-bindings: power: mediatek,power-controller: add mt6768
+      pmdomain: mediatek: add mt6768 support
 
-[auto build test ERROR on linus/master]
-[also build test ERROR on v7.4-rc7 next-20261215]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+ .../bindings/mfd/mediatek,mt8195-scpsys.yaml       |   1 +
+ .../bindings/power/mediatek,power-controller.yaml  |  16 +-
+ drivers/pmdomain/mediatek/mt6768-pm-domains.h      | 265 +++++++++++++++++++++
+ drivers/pmdomain/mediatek/mtk-pm-domains.c         |   5 +
+ .../power/mediatek,mt6768-power-controller.h       |  18 ++
+ 5 files changed, 304 insertions(+), 1 deletion(-)
+---
+base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
+change-id: 20261216-6768-pd-750e391ec872
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Michael-S-Tsirkin/hibernation-clear-PG_reported-before-saving-image/20261214-080404
-base:   linus/master
-patch link:    https://lore.kernel.org/r/e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst%40redhat.com
-patch subject: [PATCH v2] hibernation: clear PG_reported before saving image
-config: x86_64-kexec (https://download.01.org/0day-ci/archive/20261217/20261217040829.uiu4UWBL-lkp@intel.com/config)
-compiler: clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261217/20261217040829.uiu4UWBL-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261217040829.uiu4UWBL-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
->> kernel/power/snapshot.c:1280:4: error: call to undeclared function 'ClearPageReported'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-    1280 |                         ClearPageReported(page);
-         |                         ^
-   kernel/power/snapshot.c:1280:4: note: did you mean '__ClearPageReported'?
-   include/linux/page-flags.h:687:1: note: '__ClearPageReported' declared here
-     687 | __PAGEFLAG(Reported, reported, PF_NO_COMPOUND)
-         | ^
-   include/linux/page-flags.h:481:2: note: expanded from macro '__PAGEFLAG'
-     481 |         __CLEARPAGEFLAG(uname, lname, policy)
-         |         ^
-   include/linux/page-flags.h:460:29: note: expanded from macro '__CLEARPAGEFLAG'
-     460 | static __always_inline void __ClearPage##uname(struct page *page)       \
-         |                             ^
-   <scratch space>:105:1: note: expanded from here
-     105 | __ClearPageReported
-         | ^
-   1 error generated.
+Best regards,
+--  
+Roman Vivchar <rva333@protonmail.com>
 
 
-vim +/ClearPageReported +1280 kernel/power/snapshot.c
-
-  1243	
-  1244	static void mark_free_pages(struct zone *zone)
-  1245	{
-  1246		unsigned long pfn, max_zone_pfn, page_count = WD_PAGE_COUNT;
-  1247		struct list_head *free_list;
-  1248		unsigned long flags;
-  1249		unsigned int order;
-  1250		struct page *page;
-  1251	
-  1252		if (zone_is_empty(zone))
-  1253			return;
-  1254	
-  1255		spin_lock_irqsave(&zone->lock, flags);
-  1256	
-  1257		max_zone_pfn = zone_end_pfn(zone);
-  1258		for_each_valid_pfn(pfn, zone->zone_start_pfn, max_zone_pfn) {
-  1259			page = pfn_to_page(pfn);
-  1260	
-  1261			if (!--page_count) {
-  1262				touch_nmi_watchdog();
-  1263				page_count = WD_PAGE_COUNT;
-  1264			}
-  1265	
-  1266			if (page_zone(page) != zone)
-  1267				continue;
-  1268	
-  1269			if (!swsusp_page_is_forbidden(page))
-  1270				swsusp_unset_page_free(page);
-  1271		}
-  1272	
-  1273		for_each_free_list(free_list, zone, order) {
-  1274			list_for_each_entry(page, free_list, buddy_list) {
-  1275				unsigned long i;
-  1276	
-  1277				/*
-  1278				 * Free page contents are not preserved across hibernation.
-  1279				 */
-> 1280				ClearPageReported(page);
-  1281	
-  1282				pfn = page_to_pfn(page);
-  1283				for (i = 0; i < (1UL << order); i++) {
-  1284					if (!--page_count) {
-  1285						touch_nmi_watchdog();
-  1286						page_count = WD_PAGE_COUNT;
-  1287					}
-  1288					swsusp_set_page_free(pfn_to_page(pfn + i));
-  1289				}
-  1290			}
-  1291		}
-  1292		spin_unlock_irqrestore(&zone->lock, flags);
-  1293	}
-  1294	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
