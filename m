@@ -1,56 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435537;
-	b=X7iGu2F5SGleUDkoKk2cEhgSMUZVI6GPAL6MdTPuu07Lihly1dYkPTAnA3MESH4oEUa+
-	 F3lzjNY1M6NrFUB4zaJEKiv245qhcUEoNUd1+jYf1Z9gm1Rt++gopAsHSfLHo7ATq3N+/
-	 e3IJgLIEbgsLFd/qwEE2TZkT2iLYyiTrvc3nQ3iQl0ZuKLfCEZ1aDNjsDXmlj0GbxzqxH
-	 X/UCcePWEOr/zLCkcZra43H4poMY4eoF7/Ystx9obY9j090t/099VRhkIMHTwHKcKOCIh
-	 vpb6ny5HpYHgc46/I1ubxBEDiYQ0N7IO1lBttM1mNHJh8t95GdqHmj8ytBRdTYl76LQ==
+	t=1797435943;
+	b=GRqTwkjj+q08mVX8t/jLqNG5SkfbXpaKLKmuVfTO79ybBLogaeuIDZmd7s4yKfstvELa
+	 tGqnzc31uRDXoFbUCv25bkDwLQRFR2U2mwmgFZuEIzoYIA+vNuBTX+IY1ZAhb6zH7RJgE
+	 QQjkYz7LolFz4hKVZoWRMVHxba9ol0CHmPvpVLHS5JJeWyj+orOKKKO/ClfvMoG1MW2zz
+	 X0BrJ+8GvHTeIkPYRdmpL3FElwFDQJxMkjHrAV9Oh5jxyo1VeLX7edp21TVaaRWnfQNdj
+	 3D2A3c1/Oke3tSwusaToQR+jQv0DNmGLRtNicE7OhjuASqPrkcdQHGn2/89hW+Wa+QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435537;
-	h=DMARC-Filter:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=Zmvnehg2vuR8lXdY5KdoLV4cNrUglo4XVgzdSGvkPfE=;
-	b=SdE1Q7b7733L/sbKCKmGsautyCvsMGQtyhftf+4zV7/Ixr+GZ61Xw1o5A23B46eI7Wy1
-	 ZZy5N3daj5qWVon9TQQ256s4fSP1NSQj5kZ0rEdUu1UJCg2Kv1dkkfGdgPddhmpTVNeVi
-	 Se8GOPJ32aX8JbkpqhCthI0epQKgkgzizWOmRdbFgcwaN1okc01RnOJrTWCydjOQas23Z
-	 tUAnYC0No7xpey/sDv9IwAt6Ku7bnycPz+8mV3V3S5k4vuMxUEUnXng7pjeJHnPK5F0ql
-	 sWubOQjwc9OA4E12a/SR9S5N5ES7bt8gloyJxfJPx1LJiZ4upvvA0MkKWZWfFeyvzyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435943;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Date:X-OQ-MSGID;
+	bh=1fxz+PW7WSGVZHxF9RFGWw4H2QnKhW2PQSWtodmnsPM=;
+	b=GA3Y5TPZ0R1lA/XJ3zwbZKj/DApWu8sdvzIcFQq3SLnseJ8TS7cmqdHT1j+dAaLwiTRD
+	 32TqrRKs5SdxknWGz+sgQozHCkEYjCwbuQLQj6CyYNE0Lihz0cPDBjO0v/AE+5X/OxroD
+	 IDCUGQHbpyQsas68l443Lote8CXe4EK/XsazOlRPu59hwBA5s3jRzfBESgeY6M4xA2wLv
+	 f/z/3Ee2u0iYZZmexnsFmNAkoz5M7uM3lB7DKXQmYgvJC9QO4BSlc1vKapsjq17xvGV24
+	 Lrtv7UmZlkP+wQ/T2JzmuJy4YcmoOYvoKpIr/IzMBZ2O2mA1vbkmQJ+v10s7TOzmEXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Z0c+V7lz;
-	arc=none smtp.remote-ip=80.241.56.171
-Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=fHs0RNuN;
+	arc=none smtp.remote-ip=203.205.221.210
+Received: from out203-205-221-210.mail.qq.com (out203-205-221-210.mail.qq.com [203.205.221.210])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4B4C606A32F
-	for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 15:38:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4B4C606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA4A1606A324;
+	Wed, 16 Dec 2026 15:45:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA4A1606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Z0c+V7lz
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jqJ3n4gV6zMlNH;
-	Wed, 16 Dec 2026 16:38:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797435526;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Zmvnehg2vuR8lXdY5KdoLV4cNrUglo4XVgzdSGvkPfE=;
-	b=Z0c+V7lzvq702rDiHLPfGHfVVVuJG5KVNAZfrc5AviV0HbykJWFFoHBbfGYYA5DCY/lJtm
-	4e9vZRAB4VMpHcTThD8zqNY7MzCPmUCgRPEWv7XeUoE2W17caDNhdy7+zdrz05xrdmrqLo
-	5TjvMQNiYZNpRmKCagnWNiBPT9F+nzOF/KVFh5ZawdcO+QTcuNklvkaFXOA4vnkGMbwiR7
-	4jkNryyCkXfhOYJAwskhxSgUBkPTlB8Cnheb2pTSmMAr5DtJzAnFwmaDmqM3754w/9k0VQ
-	EWDRgGhkxVbL4glTs81Qdc+aH2CohKFP5x5UhVdoEpWxKlPfqyZa22OU7V29yw==
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=fHs0RNuN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797435939; bh=1fxz+PW7WSGVZHxF9RFGWw4H2QnKhW2PQSWtodmnsPM=;
+	h=From:To:Cc:Subject:Date;
+	b=fHs0RNuNgIwNK7K21RkZge7eDTh8eZceJsXOPL1LnpmRZ5qjIWYhDvGZJc1knuGmQ
+	 giI+oSkljNpNrtRlhdrnl3e/oZlU806ldXDfae1k28ZdHbxSWjAN1hf8tqjg9k2l4y
+	 aAbdvYU7LeUMukDWk3THdoQArEkv3e9PiX+2nf7I=
+Received: from [127.0.0.2] ([58.247.23.192])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id B640B444; Wed, 16 Dec 2026 23:45:36 +0800
+X-QQ-mid: xmsmtpt1797435936tslycpx02
+Message-ID: <tencent_F4F49B820672885341ED9AAE8A72FFF57009@qq.com>
+X-QQ-XMAILINFO: M1rD3f8svNznUYzJAzdxZL5YxhnZ2Rztx/A9xkfkC54HQgDRMVQ8lxvymlkje0
+	 Jogj8+/YuMk77Dnq1xQNvt/BguEDT+DN0iV9DxtUwHa/hsaXsdhw3oiG1CjyWcz+eAjmSSbfr6ND
+	 qlm+DaegugfnJm/pZtxlAo7usQN38PwgZV/kdMyLquUkUplZbahJ5OIw+qbyM0ezMOi1R7B3cuDU
+	 fOJdI/idklETernV/klZbNehj34JCiDogoJxWwPeL8VFNTDNao/51arTHF1wREGTxHF9dQxzNlZg
+	 C6+MCJzelLGJiY2xwadE6juwpyf8XB9FjiaEzhjeazjNU/jm4X0/NACw7cb/PTlctDraqF6kVRuu
+	 ovyuwTuQD4CObBvUduXoEZvRw8RJDO2oZfQ9VtE4p/smqZW5yHPL8hX/pLSkEKz4nGq3sFbKRURz
+	 epdD0eJzK8GbHQ47ln7u/Fsohn2GvjTbkliUP1TjfJgj1I9MRWpP7jRsj2yQXfz6GMjre3W7ts62
+	 YHCYBnYWYdBUJjZuR5Ww3kzkzeMNqf56aZEunqB+tCcMLrUx8eoxJh2h8iL8cX+lPqxVZhIwXSRi
+	 MqltNE1twKaIULEFcAmYlniF2qHgLHdfmL7Yga8r6ZzOzJM/AdwqVV+DZRe1vCWxZSaPKvMOQQ/4
+	 hetnGcmlDClhMxyGtw6Mv/EniTkV22zsnp5mBTEtFc215y1bzjOJFkwnzdFKx9qlIl/ZnsosKRQK
+	 NMDz1OOOC1OHnePTOBm1tNLdxO/Ogw/Yjx+hwf6ZkYtuZ4lZguUpW4NaHkbv3NrON65rdxa9YLAY
+	 4Umeh13jaFS7OdlOtosRXGcK6yin80qiDLDKt48SUFV5yaWuTAiCqUVwPLIc8GKG3uTZqY9axsPO
+	 3wHyyrwAnevV7U5kbGISxb2qkW+532EOVBX+Ctg7bm+nx9nx8i7yn+YKcOEhEV2DloTYlrMegkvQ
+	 XukO12q8FHms83xzfove6HN1EjAp0J6Sw6Xs3HAswiITABcNA5whhyuMh3rPthRAdVKh+9fEO9zW
+	 xxQOdUnuCaoDSTb0lhQA2VzX5Fwn8YbO9kQP7IYF6rJumw6tqUms3293jjRQaJc9tVA1lNRZ1+Rc
+	 2def0cD+im8bvBna0KT5BzbdBlhw==
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+From: Mingxuan Guo <gmx472@qq.com>
+To: Rafael J. Wysocki <rafael@kernel.org>,
+    Len Brown <lenb@kernel.org>,
+    Pavel Machek <pavel@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+    Danilo Krummrich <dakr@kernel.org>,
+    Johan Hovold <johan@kernel.org>,
+    linux-pm@vger.kernel.org,
+    driver-core@lists.linux.dev,
+    linux-pci@vger.kernel.org,
+    linux-arm-msm@vger.kernel.org
+Subject: [RFC PATCH] PM: wakeirq: Let genirq restore disabled level wake IRQs
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,133 +80,124 @@ List-Subscribe: <mailto:linux-pm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Date: Wed, 16 Dec 2026 23:38:32 +0800
-Message-Id: <DNM9PN6PE2U7.2XGGC56BOPN3U@mailbox.org>
-Cc: <linux-pm@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
- <spacemit@lists.linux.dev>
-Subject: Re: [PATCH 2/3] cpufreq: dt: Support initial OPP synchronization
-From: "Shuwei Wu" <shuwei.wu@mailbox.org>
-To: "Chuan Liu" <chuan.liu@amlogic.com>, "Shuwei Wu"
- <shuwei.wu@mailbox.org>, "Viresh Kumar" <vireshk@kernel.org>, "Nishanth
- Menon" <nm@ti.com>, "Stephen Boyd" <sboyd@kernel.org>, "Rafael J. Wysocki"
- <rafael@kernel.org>, "Viresh Kumar" <viresh.kumar@linaro.org>, "Yixun Lan"
- <dlan@kernel.org>, "Troy Mitchell" <troy.mitchell@linux.spacemit.com>,
- "Aurelien Jarno" <aurelien@aurel32.net>
-X-Mailer: aerc 0.21.0
-References: <20261215-k1-cpufreq-fix-v7-4-rc6-v1-0-a0a03cd70564@mailbox.org>
- <20261215-k1-cpufreq-fix-v7-4-rc6-v1-2-a0a03cd70564@mailbox.org>
- <3171e457-051e-4d7c-821f-54224ca33a10@amlogic.com>
-In-Reply-To: <3171e457-051e-4d7c-821f-54224ca33a10@amlogic.com>
-X-MBO-RS-ID: 939b13d7808b662be05
-X-MBO-RS-META: g4mwyop4c6z6oue3bpio4hcmtswrhs7r
+Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 23:45:35 +0800
+X-OQ-MSGID: <179743593589.3428578.1374325074875844039@qq.com>
 
-Hi Chuan,
+On the Xiaomi Pad 6 Pro (SM8475), the PCIe WAKE# handler ran over
+20,000 times during a single resume. The root port uses a dedicated
+level IRQ. If WAKE# is still asserted when resume_device_irqs()
+re-enables the IRQ, it keeps firing until the PM core disarms it.
 
-Thanks for the review.
+dev_pm_arm_wake_irq() enables the normally disabled IRQ before
+suspend_device_irqs() runs. This prevents genirq from recording
+that it needs to disable the IRQ again on resume.
 
-On Wed Dec 16, 2026 at 10:22 PM CST, Chuan Liu wrote:
-> Hi Shuwei,
->
-> On 12/15/2026 8:24 PM, Shuwei Wu wrote:
->> Add a sync_initial_opp flag for platforms where multiple policies
->> share a regulator. When set, apply each policy's initial OPP before
->> calling cpufreq_register_driver().
->>=20
->> Signed-off-by: Shuwei Wu <shuwei.wu@mailbox.org>
->> ---
->>   drivers/cpufreq/cpufreq-dt.c | 13 +++++++++++++
->>   drivers/cpufreq/cpufreq-dt.h |  1 +
->>   2 files changed, 14 insertions(+)
->>=20
->> diff --git a/drivers/cpufreq/cpufreq-dt.c b/drivers/cpufreq/cpufreq-dt.c
->> index eb15650f99bf..f4a861bc88dd 100644
->> --- a/drivers/cpufreq/cpufreq-dt.c
->> +++ b/drivers/cpufreq/cpufreq-dt.c
->> @@ -280,6 +280,7 @@ static void dt_cpufreq_release(void)
->>   static int dt_cpufreq_probe(struct platform_device *pdev)
->>   {
->>   	struct cpufreq_dt_platform_data *data =3D dev_get_platdata(&pdev->dev=
-);
->> +	struct private_data *priv;
->>   	int ret, cpu;
->>  =20
->>   	/* Request resources early so we can return in case of -EPROBE_DEFER =
-*/
->> @@ -293,6 +294,18 @@ static int dt_cpufreq_probe(struct platform_device =
-*pdev)
->>   		if (data->have_governor_per_policy)
->>   			dt_cpufreq_driver.flags |=3D CPUFREQ_HAVE_GOVERNOR_PER_POLICY;
->>  =20
->> +		if (data->sync_initial_opp) {
->> +			list_for_each_entry(priv, &priv_list, node) {
->> +				ret =3D dev_pm_opp_sync(priv->cpu_dev);
->
-> I think there is still a potential issue when the clusters have=20
-> different initial OPPs.
->
-> For example, suppose two clusters share a regulator, but their initial=20
-> voltage requirements are different:
->    - Cluster0 requires 0.9V.
->    - Cluster1 requires 1.0V.
->
-> If dev_pm_opp_sync() is called for Cluster0 first, the shared regulator=
-=20
-> may be lowered to 0.9V before Cluster1 has registered its voltage=20
-> constraint. Cluster1 is still running at its initial frequency and=20
-> requires 1.0V, so this can still cause an undervoltage condition.
->
-> The current implementation synchronizes the initial OPPs sequentially,=20
-> so it does not seem to protect against this case.
->
-> I think we need to ensure that the voltage requirements of all clusters=
-=20
-> sharing a regulator are accounted for before applying any individual OPP=
-=20
-> that could lower the shared voltage. This is exactly the problem we are=
-=20
-> currently facing and trying to solve in Amlogic [1].
->
-> [1]=20
-> https://github.com/chuan-aml/linux/blob/61a0f014f33ca73ec77737c13891f5f45=
-1b870ba/drivers/cpufreq/amlogic-cpufreq.c#L467
+For a dedicated level IRQ that is disabled at suspend, let genirq
+handle the enable and restore the original state if the irqchip
+supports IRQCHIP_ENABLE_WAKEUP_ON_SUSPEND. Record when the PM core
+enables an IRQ so that disarm only undoes that enable. Keep the
+early enable for edge-triggered IRQs.
 
-In my tests, both clusters ran at 1.6GHz from boot and the regulator
-voltage is 1.05V.
+Signed-off-by: Mingxuan Guo <gmx472@qq.com>
+---
+I compared two RTC wakeups on a 7.4-rc7-based kernel. In both
+traces the resume task entered resume_device_irqs() on CPU0 and
+the PCIe wake IRQ (GPIO96) was routed to CPU0.
 
-This caused me overlook the edge cases that the API should account for.
-I will collect feedback form the other reviewers, and address it in the
-next version.
+                                      Before       After
+    GPIO96 IRQ handler entries        20,621           0
+    Resume interval (ms)             421.621       1.595
 
->
->> +				if (ret) {
->> +					dev_err(priv->cpu_dev,
->> +						"failed to sync initial OPP: %d\n",
->> +						ret);
->> +					goto err;
->> +				}
->> +			}
->> +		}
->> +
->>   		dt_cpufreq_driver.resume =3D data->resume;
->>   		if (data->suspend)
->>   			dt_cpufreq_driver.suspend =3D data->suspend;
->> diff --git a/drivers/cpufreq/cpufreq-dt.h b/drivers/cpufreq/cpufreq-dt.h
->> index fc1889aeb4f1..e926298520fa 100644
->> --- a/drivers/cpufreq/cpufreq-dt.h
->> +++ b/drivers/cpufreq/cpufreq-dt.h
->> @@ -13,6 +13,7 @@ struct cpufreq_policy;
->>  =20
->>   struct cpufreq_dt_platform_data {
->>   	bool have_governor_per_policy;
->> +	bool sync_initial_opp;
->>  =20
->>   	unsigned int	(*get_intermediate)(struct cpufreq_policy *policy,
->>   					    unsigned int index);
->>=20
+The interval covers only the gap between dpm_resume_noirq ending
+and dpm_resume_early starting.
 
---=20
-Best regards,
-Shuwei Wu
+In two other runs without the patch, the resume task ran on a
+different CPU from the wake IRQ. The handler ran 16 and 15 times,
+respectively, and the interval was about 1.1 ms in both cases.
+With the patch, none of the three runs showed any handler entries.
+
+In all three runs with the patch, the RTC woke the system first.
+pm_system_irq_wakeup() still reported the PCIe IRQ during resume
+and Wi-Fi recovered. I haven't tested PCIe as the first wake
+source or an aborted suspend on this board.
+
+Could we miss a wakeup if the device asserts and deasserts the
+level between dev_pm_arm_wake_irq() and suspend_device_irqs()?
+Should we require an explicit opt-in from devices that hold the
+level until serviced?
+
+ drivers/base/power/power.h   |  1 +
+ drivers/base/power/wakeirq.c | 29 +++++++++++++++++++++++++----
+ 2 files changed, 26 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/base/power/power.h b/drivers/base/power/power.h
+index 8823ace..59c0282 100644
+--- a/drivers/base/power/power.h
++++ b/drivers/base/power/power.h
+@@ -30,6 +30,7 @@ extern u64 pm_runtime_active_time(struct device *dev);
+ 					 WAKE_IRQ_DEDICATED_MANAGED | \
+ 					 WAKE_IRQ_DEDICATED_REVERSE)
+ #define WAKE_IRQ_DEDICATED_ENABLED	BIT(3)
++#define WAKE_IRQ_DEDICATED_SYS_ENABLED	BIT(4)
+ 
+ struct wake_irq {
+ 	struct device *dev;
+diff --git a/drivers/base/power/wakeirq.c b/drivers/base/power/wakeirq.c
+index ad23f0f..958a517 100644
+--- a/drivers/base/power/wakeirq.c
++++ b/drivers/base/power/wakeirq.c
+@@ -351,6 +351,25 @@ void dev_pm_enable_wake_irq_complete(struct device *dev)
+ 	}
+ }
+ 
++/*
++ * For a dedicated level IRQ held asserted through resume, enabling it
++ * here lets resume_device_irqs() retrigger the handler until disarm.
++ * Let genirq enable it only while armed if the chip supports that.
++ * Keep enabling edge IRQs early so a pulse before suspend isn't lost.
++ */
++static bool wake_irq_needs_enable(struct wake_irq *wirq)
++{
++	struct irq_data *data;
++
++	if (!(wirq->status & WAKE_IRQ_DEDICATED_ALLOCATED) ||
++	    (wirq->status & WAKE_IRQ_DEDICATED_ENABLED))
++		return false;
++
++	data = irq_get_irq_data(wirq->irq);
++	return !irqd_is_level_type(data) ||
++	       !(irq_data_get_irq_chip(data)->flags & IRQCHIP_ENABLE_WAKEUP_ON_SUSPEND);
++}
++
+ /**
+  * dev_pm_arm_wake_irq - Arm device wake-up
+  * @wirq: Device wake-up interrupt
+@@ -364,9 +383,10 @@ void dev_pm_arm_wake_irq(struct wake_irq *wirq)
+ 		return;
+ 
+ 	if (device_may_wakeup(wirq->dev)) {
+-		if (wirq->status & WAKE_IRQ_DEDICATED_ALLOCATED &&
+-		    !(wirq->status & WAKE_IRQ_DEDICATED_ENABLED))
++		if (wake_irq_needs_enable(wirq)) {
+ 			enable_irq(wirq->irq);
++			wirq->status |= WAKE_IRQ_DEDICATED_SYS_ENABLED;
++		}
+ 
+ 		enable_irq_wake(wirq->irq);
+ 	}
+@@ -387,8 +407,9 @@ void dev_pm_disarm_wake_irq(struct wake_irq *wirq)
+ 	if (device_may_wakeup(wirq->dev)) {
+ 		disable_irq_wake(wirq->irq);
+ 
+-		if (wirq->status & WAKE_IRQ_DEDICATED_ALLOCATED &&
+-		    !(wirq->status & WAKE_IRQ_DEDICATED_ENABLED))
++		if (wirq->status & WAKE_IRQ_DEDICATED_SYS_ENABLED) {
++			wirq->status &= ~WAKE_IRQ_DEDICATED_SYS_ENABLED;
+ 			disable_irq_nosync(wirq->irq);
++		}
+ 	}
+ }
+
