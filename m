@@ -1,101 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440634;
-	b=vRlDsLhkgDRvE3kZu1KRv4LykYOBs3PfASg77MGljPloM23DI6rjb4MIzDFQn4qDMehD
-	 D926qvG3Ro5IL1ks5vUy5ruxVpzFvXuXEVhYQMHZidBYOapN4fp7TvVlPe6MZxKf/Squ6
-	 LoD62VQbkSCSUMSKW6Nje/go7Epz7M8Ges1WEe/ZbcoVaedCVa7eRjlJfZIH081cji/uM
-	 eZJCjyyClyd15o1mrBzSR5k6Og9fbiwsMJ5tn3/9vT1vQtsccPMPA8asQvD40eE9K9ENQ
-	 W2JDA4UpOUur3PCpbFY+4UHEzzO41nm58s0IhXxOBP0KPpu3pMub9Zy/thj0FRr0Cnw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440634;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=F28X4V2ePvsaA5774yL8tH+TH1TaoihTCsxRh2THqCQ=;
-	b=i3ixq0MyvRvj0DySbwKqGfE5/apYdi2ZT64s3RFmj74T6Y0EHplYaAGTa/CArlbKIK19
-	 aGhVmCv6mWlzyjw3kbQN3Vy76IhvIIWscJ1nA2LylOdXxDgIiJ+XGHf/xfxF3CDzNZ15V
-	 PVYfr5ERiV2EtqJi47QRlPwFQmwjZe8/TmlF9uSZSKXiFSrqCxn/aMZe5ZSja+n6UVZ07
-	 fL6v72DCEg/WiVyeV4QuD73ZmC0iGU6PokyCq/Vz1fVpK68DNOuyyJDQUPuit+7lOya0c
-	 9NT4sXh/I4T4ld4bpXztqa2hBIbEvsV4UWw15v14YaD+wgCEAY8CU1cYAw40jNq1dcg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f5Yy9w5V;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797440766;
+	b=EC1RP3VBN+YcT063yLBdqX7JIXtQGDJPmXdzZ5A6yvkapZCeFiq5yohMcTUgc4sszgjI
+	 00wQgMC02Oil7XFF1oHkrFbMXJezkKSej9mKZSUoqN2j4GWYkFe63ALlurFnDanbt5tKD
+	 duYcah6qhZpYqFC8pVroXZP4NHn6XzqENx1sdkHgLCIpgBLE5Z/mNfXkl8E1ZthqAT+xQ
+	 xmV+3krwU6K8BpzE/vTklyVEuAd3kfJrqD2W+f0LIVeOR9Vz21ubtjj64c/BTwpo4Rrei
+	 r5Ys5XbEnYTFFgpZ3jBPDGvP8m6dwnplxlcRFCSzrUjpnxjDgw5eRNpYGouGMSc0U5w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440766;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=VtXu4nHHNVsdawejjygwQyRWb28bJXNEgpzp+GRVJFo=;
+	b=SlN46d785fzDzdn/TQLmjVu+HX5VLs179bJHSWzwuLLeJ2absqNC8WGKtiKt41LOIPdc
+	 tR76n3/hBYMKgJ8YZ4j8I+lbaFnhrDhuRZr1ROpsEfRTn81+a5df8MghgVL/kIfKGfhNR
+	 1SgxzdFJpOea86l2zTS7NbiZYAbgKwMzpiGvPn0xwQYDKtPN77Ymcx1j/qaGGOr/VxAgk
+	 0Po3ZK+SG5pbonON7u6XWr0eXrwyBiAV+kuHOIenSQwCTwMBgsDaJ3gK/7/2X71NB+5V1
+	 R3tTDeaY0qUm1SVPyRZOlUzH978cij/jj01k06cbaQ5uY5eGph24Xz7uD25kaxhtPqQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUjuahMs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B592606A331;
+	Wed, 16 Dec 2026 17:06:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUjuahMs
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797440766;
+	b=1cVzj7Yi+mN8IUvuAIVIvrFx99FvQDrkbEwB6wiHBlPcLM93y3NHFmo/22/ev+A7bOdv
+	 ZIU1UWu2SMRL2fn7X/ebsSUq5G4N/2Uo1MayP4qLjlsSI0MiOjalkWfGLa4NWA77QHjms
+	 4wdOPfEVRKzZ8IHpMtGZL0rinYHrwqlrB05qalcpPCSpMV9595r0gpL5w5T+cu0R4HUjE
+	 QHQy8FOBqrTCe01tXC3OgXlbV6/rjjwlMEAq4MtZbrcYPdn8+aV1u8y/XAxt+zMbNLlay
+	 PRyAuXZuBfPPrgV0/j1OK8da3JonfchxKSkKWTUbGOsQIEGa7dWHofkByGwnB0J5GuQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797440766;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=VtXu4nHHNVsdawejjygwQyRWb28bJXNEgpzp+GRVJFo=;
+	b=0+jaus0aZvZe7Erv048+R+WAruByayeLxSKYAmQkND8fw6vObXNbB8POffaK/bIxUjoC
+	 GODZ2vIjYSSSSrmXKY8S/lZtB0k0lIaliiTI044+AaXB7FXIBvq5NihmnRny+gQ5zkbBQ
+	 r06TxEmT1X51CqFnG8n7pbj9tknRjR/rLvXdJyUEoudFEJGpmTNDbUOFZZtyj8ztt2kZi
+	 qjn7HoEY6O6fhDDxuOvgSJK7y4eYedK7FnHw1JMoC9Tw6cRztEQaFJQMYzeMtIf/9RFh7
+	 +qaRUgDkM9EBrtc/6M+JSS+5kTaPJVYJe1zz6Q8kSLRGBvPmF/bjKIJA5Xe2bgwSYAw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29E24606A320
-	for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 17:03:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29E24606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f5Yy9w5V
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f53bb01f69so1536595ad.0
-        for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 09:03:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797440633; x=1798045433; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=F28X4V2ePvsaA5774yL8tH+TH1TaoihTCsxRh2THqCQ=;
-        b=f5Yy9w5VidrmOipdcN0K8dIroq/YSGjlZgic7TORkaeNySjXBf5ckffJ607x4GUhzo
-         Jt9ob2DuQ2U1FGSf4Jh/7/NsFEju1VjijcTyDgrOVPlHFdu9qo3UaLwKXzUADDkVSg/p
-         ITD3cfONsDb0TrmQyFAJeDqo3fUAhZ1rxIkZDo/HqECOP3zqaRn6wR5fI8f+Y+aA4kSB
-         1W6Y/fGm0Itunk+AQ31Ye4EcJuNG8oq2FmJaBZyplaPK6o8XDgq3rdX2pC4yUDHgoTZP
-         b+enz6AEyUn4VmFQ6OETAyiSvk6nhCjlL1cHNJGqESCjx0mOuXIMGnffCRl6XfQAX0NR
-         w9kQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797440633; x=1798045433;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=F28X4V2ePvsaA5774yL8tH+TH1TaoihTCsxRh2THqCQ=;
-        b=L9X0tKjQL7hM8r1s4M84/b2ujgx12uNTtHmaUny7HUCgPCux2vi/pQo/bT4jKoEGPD
-         /f0zzmFRU8OaCS41w8fFjOf7h1mwlI5tq4vMq+45+vyX7SsvZqwGeU/ynbOMTvSphhA9
-         iDdLCb5DNH/g6KLhFOezhXY2Dcp0pdFUpTiy/erTFxenmNfQtr96JFyN9p2p6WB+OyVG
-         gH6/QYA6bG1hmJk1Nio96gmty8oUkk8YLyFsqgp+4fo2v20gRwof0cfkXnCzLFvwyNOC
-         CRyBbCtWAwLzPWU2b8Z3Nc96pphxIXFIsPWwGLr7VQ1RT1/NhrSJqynUWYopnBN5RlP/
-         3+NQ==
-X-Forwarded-Encrypted: i=1; AL+hErHr5+uGXg0+BpbH2JeqD2tDaCJZanogKbSi7mk4eYrGoCmaw89If8w1tHXipnPqgSq6KpxUhZCZJg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGBIObzJYBS1RdfW3M+hvPGGzlZtd8sDl7mYQK6K9NWCHQx6XbS
-	clSMGxZZ04zbqKQr2DVRx1ZSdF/xveBXBvmZtRddiu8P5mjzJPKgv8+Z
-X-Gm-Gg: AZFdTZcqOnmrn5c6sJ0qA7wgrN3/jghT82PQSMyi2nE7s+mHBHpax0JX1rjIE8oXjUa
-	oUo3lqAWz14eBZBBSyQrzt3RlBRFTqK2hR45WmgBAuJitaGItS18snW3GNrKwkP5buvKeyRW7i1
-	3fiszOB5wJLfj8+MrD+lx/Ru37Jpux/kOHYpUX9a4clM83Shlr9cfTrdJsgOBXkPkxux4HGlr/d
-	ocKMHSqkBmfeZ8cjoo8POQ93Pky1WDS8/WbjjEVFex4vREomFT4I/i5DaQmdXpU7EdhGQK4tcwO
-	EIgaBYGytZtP3UHunKpYxqfZkltiVWmROwK4E9MCkWakNmJy9DbK2TRkiaXgGUGM4n2DT3fHet6
-	4l2ZkXaE3xvO8d87B4FsNr3quQMUBO8D7D6wPYhNJdImvzoN0EQ5K3USX/QnL1W52BCJmR9bQ1o
-	mpUrzaH1oH61+7sJrt0GThAsVdYIJvJAgoJplxYHoCGQVq1BhNfq1KdVFXw45K6GGpm2iXx1h3J
-	HDaJv8ZuRmhH0mR6tyarLSLLwinrKcDyEre4XKVwQ4akyye+fnFp72isGDH4bEay3S39AgXb3sE
-	Uu/le+DoA84e0r4wJxtE73z2mfa8FHxW35WHITKrrFUX5Zc=
-X-Received: by 2002:a17:903:3203:b0:2f0:2ff0:12c6 with SMTP id d9443c01a7336-2f51f635f32mr27885945ad.33.1797440633456;
-        Wed, 16 Dec 2026 09:03:53 -0800 (PST)
-Received: from duge-G3-3500 ([138.199.21.229])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cf9fafsm51033545ad.70.2026.12.16.09.03.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 09:03:52 -0800 (PST)
-Date: Thu, 17 Dec 2026 01:03:41 +0800
-From: Jiayu Du <duge1256@gmail.com>
-To: Iker Pedrosa <ipedrosa@redhat.com>
-Cc: daniel.lezcano@kernel.org, rafael@kernel.org, rui.zhang@intel.com, 
-	lukasz.luba@arm.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	dlan@kernel.org, troy.mitchell@linux.spacemit.com, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, p.zabel@pengutronix.de, 
-	me@ziyao.cc, linux.amoon@gmail.com, shuwei.wu@mailbox.org, 
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org, aurelien@aurel32.net, 
-	srini@kernel.org
-Subject: Re: [RFC PATCH 2/3] thermal/drivers/spacemit/k3: Add temperature
- sensor support
-Message-ID: <efkrvkxggvernkvvmhn4ussj6iju55kgygxvnsp6ss24m77pah@4zwyxhhcsk75>
-References: <20261204142313.137015-1-duge1256@gmail.com>
- <20261204142313.137015-3-duge1256@gmail.com>
- <197f7871-8021-41dd-92c2-24840455e52c@redhat.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id E14C91F0156E;
+	Wed, 16 Dec 2026 17:06:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797440766;
+	bh=VtXu4nHHNVsdawejjygwQyRWb28bJXNEgpzp+GRVJFo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=PUjuahMsD/SBdv/PCF9G+DmvI4NEbuEh5qeTmUr9ZBu1lYrWYCAZ5eHaGNAGvBpdX
+	 KEUgbVyzuhdlJ/8wef/+MD34WCd/zMIA4/Vry4/LVZR0e8f25bZw0x8MrAhnA/gw+6
+	 LimN7xmfK8bRfSHiLjdr/Hgz3MwJkKDlcOhYh7BFcGzKLbFThGxkCz0sKCEVNHh01n
+	 LzQQPAWFMd3rI0vQB/c/lt0SQYKk+BUqMd6CsM6SaH9v44lJjHnxUEYjBTZKiggI+C
+	 q161nm4xvlrCpbZPz+tx9VvqHD6BLGTtq73ZWFi0tUucP8kWf3rlBUWt0PllS7UlsO
+	 xwV+wlOposgrw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 70BF654813;
+	Wed, 16 Dec 2026 17:06:04 +0000 (UTC)
+From: Karp Arabachyan via B4 Relay <devnull+karpacho8.gmail.com@kernel.org>
+Date: Wed, 16 Dec 2026 20:06:03 +0300
+Subject: [PATCH] pmdomain: mediatek: Release a partly set bus protection on
+ failure
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -105,44 +83,178 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <197f7871-8021-41dd-92c2-24840455e52c@redhat.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-mtk-pm-bus-prot-undo-v1-1-fba03880589d@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBBA0auUWTvQDJJSryIu0mbUaWkSMokIp
+ Xc36vIt/t9BOQsrXLodMr9EJYYGc+pgfrrwYBTfDNSTNWQsbmXFtOFUFVOOBWvwEckPNNrz4Bw
+ TtDRlvsv7t73e/tY6LTyX7wuO4wM4Su7MeAAAAA==
+X-Change-ID: 20261216-mtk-pm-bus-prot-undo-2d729647aae2
+To: Ulf Hansson <ulfh@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Karp Arabachyan <karpacho8@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797440763; l=5485;
+ i=karpacho8@gmail.com; s=20261214; h=from:subject:message-id;
+ bh=btQ4G0Au/S1H2HLfj9I4gPlEr3I5RZIMrmbnRGqe7kQ=;
+ b=HXlvFKoG2EX+PhM9wea1rqWtxyJWAzM54RY9Zriq5he9fPPJBjpt4Gj4ISVoH3V7qGCt6Age+
+ FxfGK7LuM0EA5I5rsEKXZzHS5T4RBu4RRY9Mh5yb2FMGia7UNDjD8UJ
+X-Developer-Key: i=karpacho8@gmail.com; a=ed25519;
+ pk=isAeDsLzAggQuxLMx36bYb1MGG32Hqe0nigmU/noZRY=
+X-Endpoint-Received: by B4 Relay for karpacho8@gmail.com/20261214 with
+ auth_id=1881
+X-Original-From: Karp Arabachyan <karpacho8@gmail.com>
+Reply-To: karpacho8@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Iker,
+From: Karp Arabachyan <karpacho8@gmail.com>
 
-On Sun, Dec 13, 2026 at 06:55:45PM +0100, Iker Pedrosa wrote:
-> On 4/12/26 15:23, Jiayu Du wrote:
-> > +static void k3_tsensor_init(struct k3_tsensor *ts, u8 trim)
-> > +{
-> > +	u32 val;
-> > +
-> > +	writel(K3_TSENSOR_INT_MASK_ALL, ts->base + K3_TSENSOR_INT_EN_REG);
-> > +	writel(K3_TSENSOR_INT_MASK_ALL, ts->base + K3_TSENSOR_INT_CLR_REG);
-> 
-> Writing all-ones to K3_TSENSOR_INT_EN_REG looks a bit ambiguous at first
-> glance, as it reads like enabling all 32 interrupt sources rather than
-> masking them.
-> 
-> Could you clarify the intended behaviour of this register, or perhaps
-> add a brief comment explaining its polarity? If the hardware behaviour
-> is not fully confirmed yet, it might also be worth checking alongside
-> CFG bits 25/26 with SpacemiT.
+A domain's power-off sets its bus protection step by step and waits for
+each step to be acknowledged. When an acknowledge does not come,
+scpsys_bus_protect_enable() returns the error and leaves set what it
+has set so far, the failed step included. The power-off fails and genpd
+keeps the domain on, but with its bus closed; since genpd counts the
+domain as on, no power-on comes to release it, and its devices stall
+at their next bus access.
 
-The intent is to mask all TSEN interrupts while polling. The
-downstream driver also writes 0xffffffff to INT_ENB [1].
+Release the failed step and the ones set before it, in reverse order,
+and log it. The release is not waited for: if it is not acknowledged
+either, there is nothing more to undo.
 
-I've asked SpacemiT about the polarity and am waiting for a reply.
+Fixes: 916d6d71ba56 ("soc: mediatek: pm-domains: Add bus protection protocol")
+Signed-off-by: Karp Arabachyan <karpacho8@gmail.com>
+---
+Found on a Samsung Galaxy A13 (SM-A137F, MT6768), with MT6768 power
+domain data from my port, which is not upstream: one step of the camera
+domain's bus protection was never acknowledged, the domain stayed on
+with its bus closed, and the camera's DMA stalled at its first request.
 
-Troy, could you or someone else at SpacemiT confirm on this thread
-whether writing a 1 masks the corresponding interrupt?
+Rebased onto next-20261214, builds without new warnings with W=1
+(arm64), passes checkpatch --strict.
 
-[1] https://github.com/spacemit-com/linux-6.18/blob/7d17e358c660f1046eb1f27f26eea33955813afd/drivers/thermal/k3-thermal.c#L46-L48
+How this patch was made: the fix comes from my port of Linux to this
+phone, whose code Claude (an AI coding assistant by Anthropic) and I
+write together. I decided what to fix and how, and tested the fix on
+the phone. The version posted here is Claude's work: Claude brought it
+to upstream standards, rebased it onto linux-next, found the commit
+that introduced the stepwise bus protection and wrote this message. I
+have read the code and I am responsible for it.
+---
+ drivers/pmdomain/mediatek/mtk-pm-domains.c | 61 ++++++++++++++++++++++++------
+ 1 file changed, 49 insertions(+), 12 deletions(-)
 
-Thanks,
-Jiayu Du
+diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.c b/drivers/pmdomain/mediatek/mtk-pm-domains.c
+index 6ec77ed0d..6d448dcaf 100644
+--- a/drivers/pmdomain/mediatek/mtk-pm-domains.c
++++ b/drivers/pmdomain/mediatek/mtk-pm-domains.c
+@@ -214,6 +214,23 @@ static struct regmap *scpsys_bus_protect_get_sta_regmap(struct scpsys_domain *pd
+ 	return scpsys->bus_prot[block_idx];
+ }
+ 
++static void scpsys_bus_protect_write(struct regmap *regmap,
++				     const struct scpsys_bus_prot_data *bpd,
++				     bool set)
++{
++	u32 mask = bpd->bus_prot_set_clr_mask;
++
++	if (bpd->flags & BUS_PROT_REG_UPDATE) {
++		if (set)
++			regmap_set_bits(regmap, bpd->bus_prot_set, mask);
++		else
++			regmap_clear_bits(regmap, bpd->bus_prot_clr, mask);
++	} else {
++		regmap_write(regmap, set ? bpd->bus_prot_set : bpd->bus_prot_clr,
++			     mask);
++	}
++}
++
+ static int scpsys_bus_protect_clear(struct scpsys_domain *pd,
+ 				    const struct scpsys_bus_prot_data *bpd)
+ {
+@@ -225,10 +242,7 @@ static int scpsys_bus_protect_clear(struct scpsys_domain *pd,
+ 
+ 	expected_ack = (bpd->bus_prot_sta_block == BUS_PROT_BLOCK_INFRA_NAO ? sta_mask : 0);
+ 
+-	if (bpd->flags & BUS_PROT_REG_UPDATE)
+-		regmap_clear_bits(regmap, bpd->bus_prot_clr, bpd->bus_prot_set_clr_mask);
+-	else
+-		regmap_write(regmap, bpd->bus_prot_clr, bpd->bus_prot_set_clr_mask);
++	scpsys_bus_protect_write(regmap, bpd, false);
+ 
+ 	if (bpd->flags & BUS_PROT_IGNORE_CLR_ACK)
+ 		return 0;
+@@ -246,10 +260,7 @@ static int scpsys_bus_protect_set(struct scpsys_domain *pd,
+ 	u32 sta_mask = bpd->bus_prot_sta_mask;
+ 	u32 val;
+ 
+-	if (bpd->flags & BUS_PROT_REG_UPDATE)
+-		regmap_set_bits(regmap, bpd->bus_prot_set, bpd->bus_prot_set_clr_mask);
+-	else
+-		regmap_write(regmap, bpd->bus_prot_set, bpd->bus_prot_set_clr_mask);
++	scpsys_bus_protect_write(regmap, bpd, true);
+ 
+ 	return regmap_read_poll_timeout(sta_regmap, bpd->bus_prot_sta,
+ 					val, (val & sta_mask) == sta_mask,
+@@ -258,9 +269,11 @@ static int scpsys_bus_protect_set(struct scpsys_domain *pd,
+ 
+ static int scpsys_bus_protect_enable(struct scpsys_domain *pd, u8 flags)
+ {
+-	for (int i = 0; i < SPM_MAX_BUS_PROT_DATA; i++) {
+-		const struct scpsys_bus_prot_data *bpd = &pd->data->bp_cfg[i];
+-		int ret;
++	const struct scpsys_bus_prot_data *bpd;
++	int i, ret;
++
++	for (i = 0; i < SPM_MAX_BUS_PROT_DATA; i++) {
++		bpd = &pd->data->bp_cfg[i];
+ 
+ 		if (!bpd->bus_prot_set_clr_mask)
+ 			break;
+@@ -274,10 +287,34 @@ static int scpsys_bus_protect_enable(struct scpsys_domain *pd, u8 flags)
+ 		else
+ 			ret = scpsys_bus_protect_set(pd, bpd);
+ 		if (ret)
+-			return ret;
++			goto err_release;
+ 	}
+ 
+ 	return 0;
++
++err_release:
++	/*
++	 * A domain whose power-off fails stays on for genpd, so it must stay
++	 * usable: release the step that was not acknowledged and the ones
++	 * set before it, in reverse order. The release is not waited for:
++	 * if it is not acknowledged either, there is nothing more to undo.
++	 */
++	dev_err_ratelimited(pd->scpsys->dev,
++			    "%s: bus protection step %d not acknowledged (%d), released\n",
++			    pd->genpd.name, i, ret);
++
++	for (; i >= 0; i--) {
++		bpd = &pd->data->bp_cfg[i];
++
++		if ((bpd->flags & BUS_PROT_IGNORE_SUBCLK) !=
++		    (flags & BUS_PROT_IGNORE_SUBCLK))
++			continue;
++
++		scpsys_bus_protect_write(scpsys_bus_protect_get_regmap(pd, bpd), bpd,
++					 bpd->flags & BUS_PROT_INVERTED);
++	}
++
++	return ret;
+ }
+ 
+ static int scpsys_bus_protect_disable(struct scpsys_domain *pd, u8 flags)
 
-> 
-> -- 
-> Best regards,
-> Iker Pedrosa
+---
+base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
+change-id: 20261216-mtk-pm-bus-prot-undo-2d729647aae2
+
+Best regards,
+--  
+Karp Arabachyan <karpacho8@gmail.com>
+
+
