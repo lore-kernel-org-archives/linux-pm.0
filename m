@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416643;
-	b=Fn++x9E1uP+1PAmPyqXISv2ZCZ49YSDFvydmtqAfFY9BdD0Jn0087K19n0Tz+PZ/TpkL
-	 MD0peFmgmGbiU/nKAloq/FwCevuGAWzmmEaVeXk0okDJnePXe7VX1qo/TOUJq7+VyZhHu
-	 5Eor8/xXOb5W5DDv+3ZJon42ySaW2ix3BIymaoOs/pDBtEIveP3N0r2Xf8CRPlMREXzgm
-	 cNlv+x7VyQMXSpArpALwCL6IhQ5cYLL6B+B/u2t2gb4bg+Q7wX9qYGHQhFCyLbYPF7pjD
-	 CMpe10/yE+B2qZBFCPPVbM1QDz67phZJRoxj+piZvgZQ8JRRBULpL7xWaShcfbj6eyQ==
+	t=1797416640;
+	b=YKfMbIV6NSoGeNRGr0tWeCQkdh+7Y7qMwMi2rNpuDKSSuEIYZrrJWvbe1FYWiBgYcaqP
+	 gCSKVffSfcRqQa+6fDz99pFRXd1jlpGDFHqTR4z632jlCaUPNPIrdILVYMBxaAfN6k1u9
+	 jh8pj68DukxYpTzMKIYDtpRLC7+uo59ffWDlzgojO3N766KZ7fVmjfjz8kZyH4Ua9Yvod
+	 OfXsMPEUpbBtUSN5y40f+ustklWWRS0nq4pSUdoHTfor15q/wgCPu6kMW5I1cG8e1W83Z
+	 Lvo/F3ndxEjJ2LrOgzXf5sGn6t5r5EYeYHZDBmC/O1258U3n/NddFsLqZK/moV3YguA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416643;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416640;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=b06DoAoH4kSk+TYoQSA1iT0qA+cznLICPCgGOc5fYcg=;
-	b=Yiv/LL4IUu8WA9HSAI+sq3DXenc02oORpl4vdfuhUP+CbYuo/tQ4j7YvLnx/aS+y0Rmg
-	 OhCyXhZWghy2tSngIDitjpbJRS/oJWaNaUee1a7+bT3vdKvdroQyMcWUt3OH/1QgzXJib
-	 sTjAHuVU2aHVPIi4AJsrlPgGuvOjXb7Xm+HPYJw4Y7pqvneWE+ocYHjAO6G3G9xy5U2WM
-	 fJ37J4AhHjPIxTwdI3KPO2w3of8uXvmlTpKDJpRoU/3pVk3B+8ElPoxyJOYG13GtcYiue
-	 6yNnhzKuO3kG3a0bOvrPFF+apJ009yRnWjsJeiJFLaEFfaUkpaFEV2RCOUa636yx1hA==
+	bh=9ZKUlXmAd7FNJSzccuMvKWmlWTs2+ZfbQmiFbI+SD94=;
+	b=qtZRa6t1a4rK3fJEtEylIQPBO7HxFwXyDBwwtrKO7SW5TlNChygW13jKrBEqho0K4oit
+	 Lx+ZB3LvCfm1f6cpLWPByZ/iWa/xTRDk8Wsz0hiz3GTDkbbjI6vnfG8roySAriMs08clt
+	 jZJtWLcSY5vd3bgpHcyoxVcmNOnULGIczovCFW2jS4w1oInN1Wzq5VCNybVrl35l+3v4j
+	 QJj6YdXVKx/791ewja+3YcO139inqsRY+u9hjAv4F7gxV5L8T77GKAL9q27DHhEq/a+zM
+	 +WWfEyfBwIEkmVfhQg6zFY0BoHMvn57zYSAGaOQaUuMH2wm3b2UfTpAD8AExRVouOrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=lgUPav73;
-	arc=none smtp.remote-ip=195.10.208.62
-Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=D1k2uyCB;
+	arc=none smtp.remote-ip=195.10.208.47
+Received: from mout-b-107.mailbox.org (mout-b-107.mailbox.org [195.10.208.47])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C3FB60A263F;
-	Wed, 16 Dec 2026 10:24:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C3FB60A263F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68F05606A321;
+	Wed, 16 Dec 2026 10:23:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68F05606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=lgUPav73
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=D1k2uyCB
 Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jq94c061pzKnWC;
-	Wed, 16 Dec 2026 11:24:00 +0100 (CET)
+	by mout-b-107.mailbox.org (Postfix) with ESMTPS id 4jq94X2RXGz3wcx;
+	Wed, 16 Dec 2026 11:23:56 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797416640;
+	s=MBO0001; t=1797416636;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=b06DoAoH4kSk+TYoQSA1iT0qA+cznLICPCgGOc5fYcg=;
-	b=lgUPav73djqeVsB4M6S4OYLM0O9GI86GLHjMofrfgDJqxh0HYvp0G91TgT7dfd9LZEMpgo
-	ZT1BdgN9dGr7LusEuYzh1UMjZgW3417fXzUUv4EjxX7kpmq6B2KhT5cCdEXtqj6sUbYBvs
-	atR2yMW/cA10Q8JH8avSfnMenx65kl8F0WezM4hxktTmZYBfPxFLOL/ccr8blVN/aIIsXD
-	/3KzP1cLst18muaFzKBlk588oRDhpBbizwJPSDN7NzMRtmlHwPWt58xgyht4CACf5Tyc+J
-	EVLrJy2RDv6MvyCyY1W3bw2dYLWKt1W2depD5emvLfXEk++o1ZHP+9sw09ICKA==
+	bh=9ZKUlXmAd7FNJSzccuMvKWmlWTs2+ZfbQmiFbI+SD94=;
+	b=D1k2uyCBLN14X3S8CfJ7tfeVX+RDTO80tQ7Fto9r5Dh1muC4rxq4RU4lN6NIBurnguldxJ
+	wpNlq6MtTh4xBMSKksBYrycodZkpyoUvZaAMwVB3sf9dFlsYyRveWyouVcmNXJ7EeMXbbz
+	SgJ3SXL/yrPG0gnan2q+DEyfoSw6Yp+HI54S4HYuiz32Y8EzJJRQ0D2mtigRM2TrkQWVVz
+	kpJuTBx3bBLVKDAdP6DA2xkI0tMdOg8YD0R4hivHkbs8fbSXoBdub500kWSyEs48iWRsyC
+	+eSaO6eyUThFCZ1ehtaccmm1Cykgx9JzXw1qd1kgr6Mq91/xuyFRAQ9FoRLO5w==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
@@ -82,9 +82,9 @@ Cc: Antonio Quartulli <antonio@mandelbit.com>,
 	linux-kernel@vger.kernel.org,
 	bpf@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net v9 5/6] igb: keep the stack's Rx queues that still have an XSK pool
-Date: Wed, 16 Dec 2026 11:23:43 +0100
-Message-ID: <20261216102346.2580138-6-antonio@mandelbit.com>
+Subject: [PATCH net v9 3/6] igb: don't touch rings that don't exist when disabling an XSK pool
+Date: Wed, 16 Dec 2026 11:23:41 +0100
+Message-ID: <20261216102346.2580138-4-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216102346.2580138-1-antonio@mandelbit.com>
 References: <20261216102346.2580138-1-antonio@mandelbit.com>
@@ -98,111 +98,112 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jq94c061pzKnWC
+X-Rspamd-Queue-Id: 4jq94X2RXGz3wcx
 
-When igb lowers its queue counts by itself, after a fallback from MSI-X
-to MSI on resume or when enabling VFs, xsk_get_pool_from_qid() doesn't
-find the pool of a socket bound to a removed queue anymore. Disabling
-it then fails ("Failed to disable zero-copy!") and the pool's DMA
-mappings are never unmapped.
+xsk_get_pool_from_qid() checks the queue id against the stack's real
+queue counts, which can be higher than the number of rings the device
+has: on 82576, enabling VFs leaves a single Tx queue while keeping two
+Rx queues. Disabling the pool of a queue bound before enabling VFs,
+e.g. queue 1, then passes a NULL Tx ring to igb_txrx_ring_disable().
 
-ethtool refuses to remove a queue that still has an XSK pool, but igb
-can't refuse a VF enable or a resume fallback. Keep the real Rx queue
-count up to the highest queue that still has a zero-copy XSK pool
-instead, so that the pool can still be disabled, and lower it at the
-next open. Copy mode pools don't need the driver to be disabled. The
-Tx count follows the device: an XSK pool is always bound to both an Rx
-and a Tx queue, and the lookup finds it through the Rx one.
+Only disable and re-enable the Tx part of the queue if it has a Tx ring,
+so that the Rx ring using the pool still stops using it.
 
-To disable the pool of a kept queue, whose rings may not exist, it needs
-"igb: resume the device before changing XDP or XSK settings" and "igb:
-don't touch rings that don't exist when disabling an XSK pool".
-
-Tested with the 82576 emulated by QEMU and a zero-copy AF_XDP socket,
-bound to queue 2 when enabling a VF, and to queue 1 across a runtime
-resume forced to use MSI with a single queue (with a test hook): closing
-it warned and leaked before, not anymore.
+Tested with the 82576 emulated by QEMU and a zero-copy AF_XDP socket on
+queue 1: closing it after enabling a VF no longer oopses and the Rx ring
+no longer references the pool afterwards (checked with a debug print, as
+QEMU doesn't spread traffic over the PF queues with VFs), and without
+VFs queue 1 keeps receiving after the close. Not run under KASAN.
 
 Fixes: 80f6ccf9f116 ("igb: Introduce XSK data structures and helpers")
 Cc: stable@vger.kernel.org # 6.14+
-Reported-by: Janis Edvarts Lacis <janislacis06@gmail.com>
-Closes: https://lore.kernel.org/netdev/xupy6jbpnziq2qji54zjbvm7neggrwkxg3sfrhlolmrd6ysifl@zptk6ynkbu5f/
+Link: https://lore.kernel.org/netdev/20261116153041.3002666-2-antonio@mandelbit.com/
 Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
 ---
-v9: tell zero-copy pools by pool->dev, as igb_xsk_pool() does, rather
-than by pool->umem->zc, and say so in a comment; the message names the
-patches it needs (Sashiko)
-v8: the comment in __igb_open() mentions the kept Rx queues (Sashiko)
+v9: only about the missing Tx ring with VFs: the runtime suspended case
+is now handled by the previous patch, which comes first (Sashiko);
+dropped Janis's Reviewed-by, as the patch changed
+v8: no changes
 v7: no changes
-v6: only zero-copy pools keep a queue: copy mode pools don't need the
-driver to be disabled (Sashiko); dropped Janis's Reviewed-by
-v5: new patch (Janis)
+v6: the message and comment name the runtime suspended case instead of
+the MSI fallback, which only reaches this check with patch 4 (Sashiko);
+no code changes
+v5: the message also mentions the runtime suspended case (no code
+changes)
+v4: also handle queues with an Rx but no Tx ring, as with VFs (Sashiko):
+tear down the Rx ring and skip only the Tx part; tested with a
+zero-copy AF_XDP socket; subject was "don't disable rings that don't exist
+..."
+v3: new patch.
 
- drivers/net/ethernet/intel/igb/igb_main.c | 35 ++++++++++++++++++-----
- 1 file changed, 28 insertions(+), 7 deletions(-)
+ drivers/net/ethernet/intel/igb/igb_xsk.c | 30 ++++++++++++++++--------
+ 1 file changed, 20 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-index 093bbf4..1e8972f 100644
---- a/drivers/net/ethernet/intel/igb/igb_main.c
-+++ b/drivers/net/ethernet/intel/igb/igb_main.c
-@@ -4173,6 +4173,29 @@ static int igb_sw_init(struct igb_adapter *adapter)
+diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
+index 39c0858..23ce4ee 100644
+--- a/drivers/net/ethernet/intel/igb/igb_xsk.c
++++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
+@@ -31,15 +31,22 @@ static int igb_realloc_rx_buffer_info(struct igb_ring *ring, bool pool_present)
  	return 0;
  }
  
-+/* ethtool refuses to remove a queue that still has an XSK pool. igb can't
-+ * refuse when it lowers its queue counts by itself, so keep the stack's Rx
-+ * queue instead, or a zero-copy pool couldn't be disabled anymore: lower the
-+ * count once it's gone, at the next open.
-+ */
-+static int igb_set_real_num_queues(struct igb_adapter *adapter)
++/* With VFs, the device has a single Tx queue but can have more Rx queues */
++static struct igb_ring *igb_xsk_tx_ring(struct igb_adapter *adapter, u16 qid)
 +{
-+	struct net_device *netdev = adapter->netdev;
-+	unsigned int rxq = adapter->num_rx_queues;
-+	struct xsk_buff_pool *pool;
-+	unsigned int i;
-+
-+	for (i = netdev->real_num_rx_queues; i > rxq; i--) {
-+		pool = xsk_get_pool_from_qid(netdev, i - 1);
-+		if (pool && pool->dev) {
-+			rxq = i;
-+			break;
-+		}
-+	}
-+
-+	return netif_set_real_num_queues(netdev, adapter->num_tx_queues, rxq);
++	return qid < adapter->num_tx_queues ? adapter->tx_ring[qid] : NULL;
 +}
 +
- static void igb_link_queue_napis(struct igb_adapter *adapter)
+ static void igb_txrx_ring_disable(struct igb_adapter *adapter, u16 qid)
  {
- 	int i;
-@@ -4196,9 +4219,7 @@ static void igb_rtnl_resume_task(struct work_struct *work)
- 	rtnl_lock();
- 	if (pm_runtime_get_sync(dev) >= 0 && netif_running(adapter->netdev) &&
- 	    adapter->num_q_vectors) {
--		if (netif_set_real_num_queues(adapter->netdev,
--					      adapter->num_tx_queues,
--					      adapter->num_rx_queues))
-+		if (igb_set_real_num_queues(adapter))
- 			netdev_err(adapter->netdev,
- 				   "error setting real queue count\n");
- 		igb_link_queue_napis(adapter);
-@@ -4265,12 +4286,12 @@ static int __igb_open(struct net_device *netdev, bool resuming,
- 	if (err)
- 		goto err_req_irq;
+-	struct igb_ring *tx_ring = adapter->tx_ring[qid];
++	struct igb_ring *tx_ring = igb_xsk_tx_ring(adapter, qid);
+ 	struct igb_ring *rx_ring = adapter->rx_ring[qid];
+ 	struct e1000_hw *hw = &adapter->hw;
  
--	/* Notify the stack of the actual queue counts. This needs RTNL: on
--	 * runtime resume igb_rtnl_resume_task() does it.
-+	/* Notify the stack of the queue counts, keeping Rx queues that still
-+	 * have a zero-copy XSK pool. This needs RTNL: on runtime resume
-+	 * igb_rtnl_resume_task() does it.
- 	 */
- 	if (rtnl_held) {
--		err = netif_set_real_num_queues(netdev, adapter->num_tx_queues,
--						adapter->num_rx_queues);
-+		err = igb_set_real_num_queues(adapter);
- 		if (err)
- 			goto err_set_queues;
- 	}
+-	set_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
+-
+-	wr32(E1000_TXDCTL(tx_ring->reg_idx), 0);
++	if (tx_ring) {
++		set_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
++		wr32(E1000_TXDCTL(tx_ring->reg_idx), 0);
++	}
+ 	wr32(E1000_RXDCTL(rx_ring->reg_idx), 0);
+ 
+ 	synchronize_net();
+@@ -47,24 +54,27 @@ static void igb_txrx_ring_disable(struct igb_adapter *adapter, u16 qid)
+ 	/* Rx/Tx share the same napi context. */
+ 	napi_disable(&rx_ring->q_vector->napi);
+ 
+-	igb_clean_tx_ring(tx_ring);
++	if (tx_ring) {
++		igb_clean_tx_ring(tx_ring);
++		memset(&tx_ring->tx_stats, 0, sizeof(tx_ring->tx_stats));
++	}
+ 	igb_clean_rx_ring(rx_ring);
+-
+ 	memset(&rx_ring->rx_stats, 0, sizeof(rx_ring->rx_stats));
+-	memset(&tx_ring->tx_stats, 0, sizeof(tx_ring->tx_stats));
+ }
+ 
+ static void igb_txrx_ring_enable(struct igb_adapter *adapter, u16 qid)
+ {
+-	struct igb_ring *tx_ring = adapter->tx_ring[qid];
++	struct igb_ring *tx_ring = igb_xsk_tx_ring(adapter, qid);
+ 	struct igb_ring *rx_ring = adapter->rx_ring[qid];
+ 
+-	igb_configure_tx_ring(adapter, tx_ring);
++	if (tx_ring)
++		igb_configure_tx_ring(adapter, tx_ring);
+ 	igb_configure_rx_ring(adapter, rx_ring);
+ 
+ 	synchronize_net();
+ 
+-	clear_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
++	if (tx_ring)
++		clear_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
+ 
+ 	/* call igb_desc_unused which always leaves
+ 	 * at least 1 descriptor unused to make sure
 -- 
 2.56.1
 
