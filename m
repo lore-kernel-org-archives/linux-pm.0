@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.40
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416555;
-	b=RW3eLkmzyZZ9VK98XrGO0ebO3rt1MUyb6aTOy7CamxiZuyvMNZSgAkpGqxW+FbYZDI5d
-	 ZEyiMDv0t0aauOtFcL1l46deHxNV8J+XvcX0qWAQ/m+dfyoPqBiCo+AuDbCBrhaZPhLhE
-	 6bmCTLQrhCjZP7ZzGo0uPTMtFm0OpzSsxQMnWeR+qneVb3d4FWSKBuY2BUSMPEi1zybi5
-	 LBcGzx17Wqr+6Y8ziqdYq9h9H8EaOLA0txFTye878LB83SXMC8F/1PEqvoPNp6s2VvZz5
-	 R1Y+tV0Zld0zydn1M4CIukul6LEIIrvXTEXwFFScCMjGXxOn4DVVdNFyxsFcnfuxnGg==
+	t=1797416636;
+	b=fVzGjMvngxjgz5DUm543LKFLy0qV/fYaCCHSfMmnYcNZRTdm9+YOcpVN/NUh1DGrgi2o
+	 J1CDKrQwAgmZIiNyQIbKAZ6yQ50EbRP1dYFpLmR0d57HJDeH4moxZL4QRlzxRZz2XS1+S
+	 3GhRZ0krTFISk1rWadYXigU+fW+gE4/sExGRboeOiyD1QCUy5OCoRGUtUyDvDI5t1VERe
+	 tXRc/3H1ybmlt/JV6dAjUxwOqDg85FIbT4B13CTpZoXlsnCKnzvfB4YDPrd+Gas3p6R0e
+	 S4Z22zvtygub20BsiyPq7VYT1/yqV1SYdBowTUMYlpgn428TXufp4CO+k5joxjfYgZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416555;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416636;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=2A11OCpoH5yl0VM8T7ZXjcAwu+mHi4WilHbriDQuvG0=;
-	b=03JrQKndD2dTy3Wu7YRSdtyBbPLiM1/2ILxbCk79fLHCBBYGucGGhYqJEf5bX7QwVDs8
-	 2K/dIxSLZjWZUb25QYPIq2HVMpFtGdrQxRlQrki1gIFUyeSclH/26avOz6DiiVm9rv1Qy
-	 H5N7y0sfZbOM+Xz8DYAHfr0IwwUR2hMOVIc4XstZBQU9DFi1dE5juLLTcmMuMLOq91IRr
-	 9D/UoJybEqza5y4iJ6N8PBml9BEkjCrd1GsSf/WXUVVE1oxlhW3z6DAlrwduRdVtcik8g
-	 79h3qByZuzH7fwcjk7MTeMOFprm8AychyI0YU0WEeuhNdi0z17n8NH0QIt9dDgFHXqw==
+	bh=HHE/fMpVIpFjBWxU3EcrMbJiU+L4Uz/PPMBYkUIvGyw=;
+	b=rHMwORyFsBsXbn4niDrLfuVfYVnwT6XEWFapeX96/vq+BgPVOBkxBImLV5L6Ov8SBykD
+	 EM0BNYyeZQbb6nyXL2fMrEFUpIiir5yJtSxjUEgp3Ci6H/n95jqSwOKuS7hLVr8f2n2xX
+	 FLGw2I8YczQALfTUA2BYs6te/4kFBYDCb+DYe+Dn35mR04zRQao5Ragz/XYy9I7D7RmC9
+	 SlHpMXtNJK8VI9F+fU7OQnsbrA7hZM/cCtTrjixG2SNqlsC8RCR2OQq2vsFHKYZt68Emn
+	 CaIFy/1UYi0wI1RT0UzQYU9vuFZVFjMTGSTVp0TIbe6LnrR1Gtd76PiV6vRMDvB2pig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=hvh+khpz;
-	arc=none smtp.remote-ip=195.10.208.40
-Received: from mout-b-210.mailbox.org (mout-b-210.mailbox.org [195.10.208.40])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=jua7PkEx;
+	arc=none smtp.remote-ip=195.10.208.62
+Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71893606A31F;
-	Wed, 16 Dec 2026 10:22:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71893606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E4BA606CB01;
+	Wed, 16 Dec 2026 10:23:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E4BA606CB01
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=hvh+khpz
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=jua7PkEx
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-210.mailbox.org (Postfix) with ESMTPS id 4jq92n1d59zFqSg;
-	Wed, 16 Dec 2026 11:22:25 +0100 (CET)
+	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jq94S2f4bzKmLk;
+	Wed, 16 Dec 2026 11:23:52 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797416545;
+	s=MBO0001; t=1797416632;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=2A11OCpoH5yl0VM8T7ZXjcAwu+mHi4WilHbriDQuvG0=;
-	b=hvh+khpzST1ByzP6qQqReIJ3dIkLhIHw028x+ThjDLzgUinxGA5SafcqouQ1TBh7nGcURg
-	9UfX27h9rml401Trbekv82+1rE79l2PC57LtZnECnOXKJQ5HDsxB5WBbNuI0bovVbOgxQ1
-	oh0jOTxfS9dLKIbItPw5KGNNXOXED5roeHusKERpoPlo1xjBM+feXtrlZiWSTJZ/6nV2b3
-	2c92bjTZiGkpTPXTkUrtCLgZAIvu5tzb8WBgCP5P9Au6JMOEwY0fz5IBG88Fy+Ssu7+boG
-	zD6ffp4CJryGVwhyYoj9JoOvLzKf3D8MNNZNyavwxHCzCk+Bespq/yh2wefxeg==
+	bh=HHE/fMpVIpFjBWxU3EcrMbJiU+L4Uz/PPMBYkUIvGyw=;
+	b=jua7PkExJzbfunmz2zHTM2pRbEp5rIfAsK1v85CWtdbmRuqPz9AVZ0aoEp2JAISo9cmsRs
+	6ofAh+XFwWMoVF3s8/1QY7aueUiR7m/yDuVzOCe7sQU8xviP7pkBdsoXxfUjBwSRH1HiP+
+	PniOZPsBL1ZJ+3pWsm7RJ/DuGDbS+uLXLMjHE56HZMY/R9z3qj9xGyEyCUK8AmiReswvuK
+	+zz0fwMzHJSYadUAmvYGcFtZxdw+XoE5hQx9fJcayWLC/yjezFFTDb+UtSwK361yzaZJK/
+	KISh/69I4NhJ3dhYHJ3shujsoXtjqJpKcQh1bfsZVpOlkW+WSv3G86oVBhw0Pg==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
 From: Antonio Quartulli <antonio@mandelbit.com>
 To: intel-wired-lan@lists.osuosl.org
 Cc: Antonio Quartulli <antonio@mandelbit.com>,
-	anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	janislacis06@gmail.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	hawk@kernel.org,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	sriram.yagnaraman@ericsson.com,
-	kurt@linutronix.de,
-	maciej.fijalkowski@intel.com,
-	hkallweit1@gmail.com,
-	joe@dama.to,
-	rafael@kernel.org,
-	sven.auhagen@voleatech.de,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Janis Edvarts Lacis <janislacis06@gmail.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
+	Kurt Kanzenbach <kurt@linutronix.de>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Joe Damato <joe@dama.to>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Sven Auhagen <sven.auhagen@voleatech.de>,
 	netdev@vger.kernel.org,
 	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	bpf@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH net v8 5/6] igb: resume the device before changing XDP or XSK settings
-Date: Wed, 16 Dec 2026 11:21:58 +0100
-Message-ID: <20261216102200.2576340-8-antonio@mandelbit.com>
+Subject: [PATCH net v9 1/6] igb: don't wait for RTNL when runtime suspending
+Date: Wed, 16 Dec 2026 11:23:39 +0100
+Message-ID: <20261216102346.2580138-2-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179726492279.3136.16286847411072227958@kernel.org>
-References: <20261210153450.1913294-6-antonio@mandelbit.com> <179726492279.3136.16286847411072227958@kernel.org>
+In-Reply-To: <20261216102346.2580138-1-antonio@mandelbit.com>
+References: <20261216102346.2580138-1-antonio@mandelbit.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -98,24 +98,115 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jq92n1d59zFqSg
+X-Rspamd-Queue-Id: 4jq94S2f4bzKmLk
 
-> Does "opened it twice" describe the whole pre-patch impact? This patch is
-> Cc: stable, and the actual consequences look worse than that.
+The PM core marks the device as suspending before calling
+igb_runtime_suspend(), which takes RTNL. An RTNL holder that resumes the
+device meanwhile, e.g. ethtool, igb_open() or igb_close(), waits for the
+suspend to end, and the suspend waits for RTNL: both hang, with RTNL
+taken.
 
-The v9 message describes it.
+The suspend still needs RTNL, as it closes the interface and frees the
+queues. When runtime suspending, only try to take it, and return -EBUSY
+if it's taken, which keeps the device active. Retry from a work item:
+once the failed suspend is over, an idle check schedules a new suspend
+if the link is still down.
 
-> This isn't a bug introduced by this patch, but what happens when the
-> igb_open() at the end of igb_xdp_setup() fails?
+Fixes: 9474933caf21 ("igb: close/suspend race in netif_device_detach")
+Cc: stable@vger.kernel.org
+Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
+---
+v9: the retry work waits for the failed suspend and asks for an idle
+check, instead of resuming the device, which could wake a device
+suspended meanwhile (Sashiko)
+v8: move the new work item to the bottom of struct igb_adapter (Sashiko)
+v7: no changes
+v6: new patch (Sashiko)
 
-Pre-existing and not specific to resume; it will be fixed separately.
+ drivers/net/ethernet/intel/igb/igb.h      |  2 ++
+ drivers/net/ethernet/intel/igb/igb_main.c | 28 ++++++++++++++++++++++-
+ 2 files changed, 29 insertions(+), 1 deletion(-)
 
-> This is a pre-existing issue, but the commit message says PCI error
-> recovery isn't changed, and the desc-based checks can't tell that state
-> apart from a live device. Can the same napi_disable() hang still happen
-> during recovery?
+diff --git a/drivers/net/ethernet/intel/igb/igb.h b/drivers/net/ethernet/intel/igb/igb.h
+index 8c9b020..55c542f 100644
+--- a/drivers/net/ethernet/intel/igb/igb.h
++++ b/drivers/net/ethernet/intel/igb/igb.h
+@@ -676,6 +676,8 @@ struct igb_adapter {
+ 	struct vf_mac_filter *vf_mac_list;
+ 	/* lock for VF resources */
+ 	spinlock_t vfs_lock;
++
++	struct work_struct rpm_retry_task;
+ };
+ 
+ /* flags controlling PTP/1588 function */
+diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+index d4a897a..40affe4 100644
+--- a/drivers/net/ethernet/intel/igb/igb_main.c
++++ b/drivers/net/ethernet/intel/igb/igb_main.c
+@@ -119,6 +119,7 @@ static void igb_set_rx_mode(struct net_device *);
+ static void igb_update_phy_info(struct timer_list *);
+ static void igb_watchdog(struct timer_list *);
+ static void igb_watchdog_task(struct work_struct *);
++static void igb_rpm_retry_task(struct work_struct *);
+ static netdev_tx_t igb_xmit_frame(struct sk_buff *skb, struct net_device *);
+ static void igb_get_stats64(struct net_device *dev,
+ 			    struct rtnl_link_stats64 *stats);
+@@ -3426,6 +3427,7 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 
+ 	INIT_WORK(&adapter->reset_task, igb_reset_task);
+ 	INIT_WORK(&adapter->watchdog_task, igb_watchdog_task);
++	INIT_WORK(&adapter->rpm_retry_task, igb_rpm_retry_task);
+ 
+ 	/* Initialize link properties that are user-changeable */
+ 	adapter->fc_autoneg = true;
+@@ -3889,6 +3891,7 @@ static void igb_remove(struct pci_dev *pdev)
+ 
+ 	cancel_work_sync(&adapter->reset_task);
+ 	cancel_work_sync(&adapter->watchdog_task);
++	cancel_work_sync(&adapter->rpm_retry_task);
+ 
+ #ifdef CONFIG_IGB_DCA
+ 	if (adapter->flags & IGB_FLAG_DCA_ENABLED) {
+@@ -9501,7 +9504,18 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
+ 	u32 wufc = runtime ? E1000_WUFC_LNKC : adapter->wol;
+ 	bool wake;
+ 
+-	rtnl_lock();
++	/* The PM core marks the device as suspending before a runtime
++	 * suspend, and an RTNL holder resuming it meanwhile (e.g. ethtool)
++	 * waits for the suspend to end: waiting for RTNL here would deadlock.
++	 * Only try to take it: -EBUSY keeps the device active, and
++	 * igb_rpm_retry_task() retries through igb_runtime_idle().
++	 */
++	if (!runtime) {
++		rtnl_lock();
++	} else if (!rtnl_trylock()) {
++		schedule_work(&adapter->rpm_retry_task);
++		return -EBUSY;
++	}
+ 	netif_device_detach(netdev);
+ 
+ 	if (netif_running(netdev))
+@@ -9666,6 +9680,18 @@ static int igb_runtime_idle(struct device *dev)
+ 	return -EBUSY;
+ }
+ 
++/* Once the failed suspend is over, igb_runtime_idle() schedules a new one if
++ * the link is still down. A device suspended meanwhile is left alone.
++ */
++static void igb_rpm_retry_task(struct work_struct *work)
++{
++	struct igb_adapter *adapter = container_of(work, struct igb_adapter,
++						   rpm_retry_task);
++
++	pm_runtime_barrier(&adapter->pdev->dev);
++	pm_request_idle(&adapter->pdev->dev);
++}
++
+ static int igb_runtime_suspend(struct device *dev)
+ {
+ 	return __igb_shutdown(to_pci_dev(dev), NULL, 1);
+-- 
+2.56.1
 
-Right, PCI error recovery is pre-existing and left as it was; it will be
-fixed separately with the other XSK queue issues.
-
-pw-bot: cr
