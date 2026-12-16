@@ -1,104 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442918;
-	b=Y6h3xJuqIznr1kjhdncCbbI2JPkcCpZyZR3IXl6c4ruAVa8/m/WSK2oUn3xYSkZij6A0
-	 ZMxPsx6rAA2K4aKxRy/YltO7smc/CBxHgftt5oJUxA75P02ZOeu5CW3AaZyVTrbKSX1xA
-	 ++5Wq/ZnOfDK6N4FxdNl0eHbUp4EQ2zNYY7DjnVwNNf873c+qQSIudYo95dIFA0oAoykd
-	 Xi+V81vc0ISXHt6Pu/Z2Bc+EKeHrMLDHkbDgy5t8K0Xhr2oqDpDMJklPikao2Gfh86Ahu
-	 NBN8m1tXUflA3UValkIS0BV4pzL+9NFPd1fem1ouwiWnHXKnlMogJf3elw+pIaH5F3g==
+	t=1797447432;
+	b=49nNP/1EqvgZug6uGtnOG+/piYoXwoZj14NqLWX+WZamf5XVQMtf8h87jmXsYKZOFlFK
+	 V6hFmNwzfbuXzCfbPin/75ilo1veoIL1b5ExGviuZex4cTqaDPKxgTz7BBv71g50DPMZY
+	 NSjceKOfDTOJBkVUxakB67EirgJAWB/Y//Y/4vXQRs/zWIez7qgd7iJDtBWbxroTLlaRH
+	 IhxKS7DN8naEkHIWh4WemLu4gKyVmbK6iQ0CeSMF8syJNOqq+h3mO68RXyy6Bs1Gycta/
+	 RpaA2XzPm6L1dKlqcKhe0uOB5cJ3G3qe9pzWDjGoYbs8DW8G29XmCmRoSFNYqAqdcSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442918;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Organization:Content-Transfer-Encoding;
-	bh=UXmOp2RlYtS159AyK7TlbWSI0tXhTL0alb2wEsgexHE=;
-	b=XL6hp43lrOjVr+MothMJraFVBNibz+0GBaHU7y711O95gOBPTDM2BtleFFPbUgTOFWdE
-	 ywCsBtn1Gdc+GiE9X5sMteYYaQO8QAM9dYOsk7+bU97Z1zAdioy01xDkMC16ZDpJAdOmC
-	 xnFoAzvOBEFs0zve1Q61O01QOX5BDYjg7yBE22pcZVFIkk+QICz1Z2ZzJUape8Yz9/nTd
-	 xmRDny4FvyDdfkGA1vR4IVlOGDDzqVNqgtQGlADNvbS+Kzz4IjxclLbBCJ5td1Nqe6zUA
-	 HBfUN0+XL1XEnD8M7QJZRwb9Bz0fdkWmsaUKH14rAJVFrcr2xa5w03axPP/du4qJ8jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447432;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=EPEEdCZSGDOtR1zcZ3Rk8K4/wPiljIM+vqT+x64zaYU=;
+	b=Tz2q06T0nd3h1UomkrwG7TGjrjT7qpDdoE11HKh2ckRuw25JZ9/+oBUXUAmvM5K5Mtgl
+	 bbljNiauPaYVeHlUH1/LFL+aj181y321SdJuGwTsT7qeE4ltO1mRbruH6l0XEMcyiGHh7
+	 ejNyW4/JP5wmpxGxTfdIhBB9ip3RwPpI1BaH3/aFthtiAy4XfhR2IbggVEj68zXmfry+H
+	 OY5jOwQKyN/+gVZxTSSb3pfW+no1qQbu4s1sdp2M9UVFo0jU5ucY+1ElpjuDjuUqJaxwF
+	 nEPp5gMIparpgC8DjmTZ7W8P2ljasrxTfX3p4BpvEU23tZj6CC4fgbkbRccIQ/ZsQxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DqF+0Wp9;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9ZIYrMZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8300D606A32C;
-	Wed, 16 Dec 2026 17:41:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8300D606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE64606A322;
+	Wed, 16 Dec 2026 18:57:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DqF+0Wp9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797442917; x=1828978917;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=UXmOp2RlYtS159AyK7TlbWSI0tXhTL0alb2wEsgexHE=;
-  b=DqF+0Wp9YiiVyGhgM0ueCECi/9NHT/en5f+6lXGTnNtyBeidJ1UhVNyl
-   L3m4KAHXk1bmrOtTFndkyK3DuS8HiWc9WJTJCrFCYIuzGHYgzKa0nkbwX
-   bwRtccQXiJyVsWU4P8h8+UBivu2bj9C7290sIXcQcOBoEGYW/6W/O9L0E
-   98/Ehn5QsJ6VgzPfBXil5FcvB2dssVVKFNwTEJ/qz1tdQUlLDksZDkS/K
-   1G08MLJ7cMHZNRoIwPu66A0XYEoTTguiHwmSMf9pjZ+UoHmJz8ItSMRJx
-   bvXdtiTgTl6iNvKZ1CV5mwjJwfgT1jljA0l0nud2dQXDkXag4kXIFZX69
-   w==;
-X-CSE-ConnectionGUID: nqWhYV2nR6OsGGB88j2/AA==
-X-CSE-MsgGUID: Nwz59bS/Ri6ZgfRrZbxgaQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6551364"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6551364"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:57 -0800
-X-CSE-ConnectionGUID: Y31VhBwfSPyNWrXlHa7Oqg==
-X-CSE-MsgGUID: FqGimSiQRXeWGSqmZlWQ/w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17517362"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO ahunter6-desk) ([10.245.244.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:50 -0800
-From: Adrian Hunter <adrian.hunter@intel.com>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	James Clark <james.clark@linaro.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Julian Vetter <julian.vetter@vates.tech>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	"Steven Rostedt (Google)" <rostedt@goodmis.org>,
-	"Vineeth Pillai (Google)" <vineeth@bitbyteword.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Andi Kleen <ak@linux.intel.com>,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	driver-core@lists.linux.dev
-Subject: [PATCH V2 14/14] perf/core: Stop task events at reboot
-Date: Wed, 16 Dec 2026 19:39:58 +0200
-Message-ID: <20261216173958.102826-15-adrian.hunter@intel.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216173958.102826-1-adrian.hunter@intel.com>
-References: <20261216173958.102826-1-adrian.hunter@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9ZIYrMZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 353671F01576;
+	Wed, 16 Dec 2026 18:57:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797447432;
+	bh=EPEEdCZSGDOtR1zcZ3Rk8K4/wPiljIM+vqT+x64zaYU=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=f9ZIYrMZzjlf/725G+QOS2nLD1NV+E2JS1FKN3OAzoDjSLs/+E/IkwLMoeOxVI29o
+	 JXdfTu32DeLUgNlvImyU/7VWN49OEj5peRqbKtir5g/V3ip65mxpHn4R9z6InX7qqA
+	 mXMGrm7tyXMe+0czf9lrg9B29dVE8IpXB4f6kwpLqrjUCJMEpg79vLxA2Um2ey2g8c
+	 rJeG5klwyjLGUS+ePYK6moB9aSqV/hmeBnExNR9SpBU26OosXU3jXKW+KGWPDLtPiM
+	 NnKPnv8L8zPGB3djkYq/21bcdgI09FONSe3d77tSIWhDxkXniyxuvHoyzTgElyPXX4
+	 j8kKcLVOGFKNw==
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -108,150 +49,94 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606 - 4, Domiciled in Helsinki
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] rust: opp: hold the required device in ConfigToken to
+ fix a use-after-free
+From: Andreas Hindborg <a.hindborg@kernel.org>
+To: Juha Jeon <jjuha@vt.edu>
+Cc: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>, 
+ Stephen Boyd <sboyd@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, linux-pm@vger.kernel.org, 
+ rust-for-linux@vger.kernel.org
+In-Reply-To: <20261215-opp-required-dev-v1-1-a50d8108b663@vt.edu>
+References: <20261215-opp-required-dev-v1-1-a50d8108b663@vt.edu>
+Date: Wed, 16 Dec 2026 19:56:21 +0100
+Message-Id: <179744738164.2646357.1991874788323370117.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2172; i=a.hindborg@kernel.org;
+ h=from:subject:message-id; bh=vzDjxMUQGBMkEt+eSkfIv/TC7FhxpNJV3RzdiACTIhk=;
+ b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrIt7ZFTKWchHKVttdrsECqb8NL9NWhXW4/jJde
+ fDU6PHlXh+JAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCayLe2QAKCRD6UCkIqsW9
+ 0GIhD/9sZE7UsKHWES8tk9DiPFXfbCqaDydiUbctqicuwfCr9Mx5HjvzzNpJ1jCrfyoNQZSgJti
+ /gS/x/i127XBJ8+gwj7kYAAQV16FG47MYq9e2giOWosiyhBAZfl1FL3UbQxsBuP7kxe4iZcC5pO
+ K2FX1bTd/Atj9YkBhzpfjpax91DjEEYNLUD3r94Q+EufN9JpWceuj+ZVp3zxUKI8509U8mArS9N
+ /zBoEQy1O/X7jMWaPmXhU1zngt5BIFA2nyhNk+gXnJnXdDkUj/gsD2VHmI7y87sqdn/y0ggrA6G
+ AbGVCcLooIy45k4NKT+xaORyfTVfeh2FDOTVtUc0vDRQmoNU1WbOhIsuRX6Mr/g4G6xwKj24xvB
+ gcRmujwwsKz3qvFJdLs1t+wHR0m9/Ti8iOJINwX12DRbANN2qzazqUMKhl+hhkmwrNoNYgTMGnR
+ yfM/YL37JGaR1ZGs4WhJ3jAso9woifEN9YKvtbWcHAOPZohZDL96OU3FMIz/OpC9o8FriMkBNdS
+ 2/TuSEwUA03UDQOkf6CCYR/MrbXSjV/B5tPQD3b+5ZGEIqEBdaHUIR4shHxjBVpJ2GLr0gIkXY4
+ 2pJElVy/9jcYXjvo1Nx1kcqu1aswzFQc7RTJm+OYgjHqpwDtkMB5GaqMa+l8Jte/HVFoOm4NYvo
+ lCfnfZ2FDBdt+Hg==
+X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
+ fpr=3108C10F46872E248D1FB221376EB100563EF7A7
 
-The perf reboot notifier was added so that kexec does not start the new
-kernel with counters still running.  It removes the events of each CPU's
-CPU context, but leaves task events alone.  Tasks keep running until the
-CPUs are stopped, so their events stay active, and can still be
-scheduled in, enabled, inherited or opened, through device_shutdown(),
-syscore_shutdown() and, for kexec, up to machine_kexec().
+> Config::set() passes the raw pointer of the device stored by
+> Config::set_required_dev() to dev_pm_opp_set_config() and then drops
+> the Config, and with it the ARef it holds to that device. The OPP core
+> takes no reference either: _opp_set_required_dev() stores the pointer
+> in opp_table->required_devs[], and _set_required_opps() uses it on
+> every OPP change until the configuration is cleared. If the required
+> device is freed before that, the next OPP change reads freed memory.
+> Safe Rust code can get there. So, the abstraction is unsound and the
+> SAFETY comment on the dev_pm_opp_set_config() call is wrong for the
+> required device.
+> 
+> Keep a clone of the ARef in ConfigToken. Fields are dropped after
+> Drop::drop() returns, so the reference is released after
+> dev_pm_opp_clear_config(). Update the SAFETY comment to match.
+> 
+> No in-tree driver calls set_required_dev() today. In a test, a module
+> with no unsafe code calls set_opp() after the required device has been
+> removed. On v7.4-rc5 (arm64 QEMU virt, KASAN), every iteration gave
+> this report:
+> 
+>   BUG: KASAN: slab-use-after-free in dev_pm_domain_set_performance_state+0x3c/0x8c
+>   Read of size 8
+>   Call trace:
+>    dev_pm_domain_set_performance_state
+>    _set_opp
+>    dev_pm_opp_set_opp
+> 
+> With this change, none did.
+> 
 
-PMU state can survive kexec.  For example, an Intel PT event of the task
-calling kexec is still tracing when machine_kexec() jumps to purgatory
-and the new kernel, and can keep writing into its old output buffers
-after the new kernel has taken that memory over.  The other CPUs are
-halted by machine_shutdown() without touching their PMUs, so the events of
-whatever task each was running are likewise left programmed.
-
-The system is going away, so task events do not need to be removed.  It
-is enough that nothing is left on the hardware and nothing can get back
-on.  So make perf_reboot() do the following:
-
- 1. Set a flag that makes ctx_sched_in() return before it schedules in
-    any groups, so that no more events go on the hardware.
-
- 2. Send an IPI to each online CPU to reschedule its CPU context and
-    current task context with ctx_resched().  With the flag set, that
-    takes all their events off the hardware.
-
- 3. Remove CPU events, as before.
-
-Task events, including software and tracepoint events, now stop counting
-and sampling at the notifier, as CPU events already do.  This applies to
-restart, halt and power-off as well as kexec.
-
-The rest of this message covers design choices and side effects.
-
-Why task events are not removed:
-Walking every task to remove its events would be expensive, and would
-race with fork and with new events being opened.
-
-Why the flag is checked in ctx_sched_in():
-The check comes after the context state has been updated but before any
-groups are scheduled in.  Contexts then stay consistent, they just have
-nothing on the hardware.  All sched-in paths end in ctx_sched_in():
-context switch, ctx_resched() (enable, install, enable-on-exec,
-perf_pmu_resched()), cgroup switch and putting the guest context.  The
-exception is perf_rotate_context(), but that only acts when
-rotate_necessary is set, which scheduling out clears and only
-ctx_sched_in() or the rotation itself sets again.
-
-Why step 2 reschedules, and does not only schedule out:
-The contexts are still scheduled back in, so their state is as after any
-other sched-in.  Only scheduling them out would leave states that
-nothing else creates while CPUs are running:
-
- - a current task whose context is inactive, for which event_function()
-   warns and runs without ctx->lock
-
- - a CPU context with events but no EVENT_TIME, for which ctx_sched_in()
-   warns when putting the guest context
-
-A sched-in already in progress:
-Sched-in runs with interrupts disabled, so one already in progress on a
-CPU completes before the IPI there, and any later one sees the flag.
-
-PMUs with a pmu->scope:
-perf_event_clear_cpumask() migrates their events to another CPU during
-the notifier, possibly one that has already been handled.  The flag stops
-those events from being scheduled in again.
-
-What still works for task events:
-Unlike CPU events, task events are not removed, only left inactive, so
-what does not need them scheduled in carries on.  Side-band records, such
-as mmap, comm, fork, exit and context switch records, are still written
-to their buffers.  And task tracepoint events opened on a specific CPU
-still count tracepoints that name their task with __perf_task(), such as
-sched_waking and sched_stat_sleep, when other tasks hit them on that
-CPU.  Neither involves the hardware.
-
-Fixes: c277443cfc29 ("perf: Stop all counters on reboot")
-Signed-off-by: Adrian Hunter <adrian.hunter@intel.com>
 Cc: stable@vger.kernel.org
----
- kernel/events/core.c | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 3f66e3184d80..7af1f8ef92d0 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -4268,6 +4268,9 @@ static void __pmu_ctx_sched_in(struct perf_event_pmu_context *pmu_ctx,
- 		pmu_groups_sched_in(ctx, &ctx->flexible_groups, pmu_ctx->pmu, event_type);
- }
- 
-+/* Set by perf_reboot() to keep all events off the hardware */
-+static bool perf_shutting_down __read_mostly;
-+
- static void
- ctx_sched_in(struct perf_event_context *ctx, struct pmu *pmu, enum event_type_t event_type)
- {
-@@ -4320,6 +4323,10 @@ ctx_sched_in(struct perf_event_context *ctx, struct pmu *pmu, enum event_type_t
- 		is_active ^= ctx->is_active; /* changed bits */
- 	}
- 
-+	/* No events go on the hardware once perf_reboot() has run */
-+	if (unlikely(READ_ONCE(perf_shutting_down)))
-+		return;
-+
- 	/*
- 	 * First go through the list and put on any pinned groups
- 	 * in order to give them the best chance of going on.
-@@ -15582,11 +15589,32 @@ int perf_event_exit_cpu(unsigned int cpu)
- 	return 0;
- }
- 
-+/*
-+ * Reschedule this CPU's CPU context and current task context, for all PMUs.
-+ * With perf_shutting_down set, this takes all their events off the hardware,
-+ * but still leaves the contexts scheduled in, so their state stays as usual:
-+ * the contexts are active and the task context is cpuctx->task_ctx.
-+ */
-+static void __perf_reboot_resched(void *info)
-+{
-+	perf_pmu_resched(NULL);
-+}
-+
- static int
- perf_reboot(struct notifier_block *notifier, unsigned long val, void *v)
- {
- 	int cpu;
- 
-+	/*
-+	 * Tasks keep running until the end, so removing CPU events is not
-+	 * enough. Stop all events from being scheduled in, then reschedule
-+	 * every CPU, which takes whatever is active off the hardware, including
-+	 * task events. A sched-in already in progress on a CPU completes before
-+	 * the IPI there, and any later one sees the flag.
-+	 */
-+	WRITE_ONCE(perf_shutting_down, true);
-+	on_each_cpu(__perf_reboot_resched, NULL, 1);
-+
- 	for_each_online_cpu(cpu)
- 		perf_event_exit_cpu(cpu);
- 
+The commit is in 7.3 and 6.18.
+
+> [ ... 73 lines skipped ... ]
+> @@ -492,10 +497,14 @@ pub fn set(self, dev: &Device) -> Result<ConfigToken> {
+>  
+>              // SAFETY: The requirements are satisfied by the existence of [`Device`] and its safety
+>              // requirements. The OPP core guarantees not to access fields of [`Config`] after this
+> -            // call and so we don't need to save a copy of them for future use.
+> +            // call, except the required device, which it uses until the configuration is cleared.
+> +            // The returned [`ConfigToken`] keeps a reference to it until then.
+
+How about "The returned [`ConfigToken`] keeps a reference to the device until then." ?
+
+Best regards,
+Andreas
+
 -- 
-2.53.0
+Andreas Hindborg <a.hindborg@kernel.org>
 
