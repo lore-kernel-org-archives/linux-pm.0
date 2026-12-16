@@ -1,93 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416646;
-	b=RN1Wr3dP7frhAwrJrA0w9qAMMsTZqDf8KKTLTqdFNVsU6sFxUz23iCuQmq3VuXBxosG8
-	 x9CM2hlxDPQQjvNb9PBw62BbT9umaXzetp0U62jmX7+B3Y90YRAZwwQ0GujpjtNDS5B0r
-	 Y0EqbzA1g+KukmWY9N3zTdFVTyPoxmsWhdOnPcsS+BLJOhtHbjH3w/n8kMsJG1yL0grtZ
-	 P0/vpHh13IZbwVlKDEncvyzQ7YNWsI7UcaBFrIlIykqE2MI13+IJo9D5BeWnQv9jCdQuU
-	 o6nu/zOASRztYOKCwBBPNbCy0+MZa14Fg6gQwwFk83gTi++ryh1DlBTSiRDRsjr/gcw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416646;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=YraTwOEVm9McI4pcBTurQAqyXMeEvzVlbeqyNMTGTH0=;
-	b=EsPb3CBTNrAuhKUt4hQ7Hdle7zYmnywyY2AAgOUT9AO98gi8qFDD6pLsPRS8xf07yVkV
-	 vfpn+OjQWF8vWflAtJd+BPa41QlMsdLYghFJmzEqgVGPxoa4EjwJW3vAOHn5xyvclAN6J
-	 0QODgBEHTm0si6o4U/LhHdJ05rng57WQGdy1V/o6Qgh9dD0s+KPotm/q3U8GxFGdCjkXK
-	 DGfkanHvBWG8z8anNXInUzt18tpPPBk21BtnbE0SSF8XEPAlG8cDYEapbJzVnbcQtvSCS
-	 fsDbASXm65dXJM/BIshoAA/t6U/e/ZheuuRlCIWaraajVOL3V3AqBua/UmAPHVdu5sA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=IuRC3opY;
-	arc=none smtp.remote-ip=195.10.208.62
-Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797416934;
+	b=Wsu1xQXXEbFOVxkPcN6wgbrQOffHMFpX+jjKbaUa4nPdWi0jzc4oUubIt+mB0W/Q2lM0
+	 PgJb8JGMjFa1iyO4ZWRPohR8fx/SRcogS7e7RrEh2Lfu/eXOvbvr848YY0tuZ8lD69yn+
+	 iN7kMXU6XDx1+WazrkG3bvsrq5JycpP9VY/gD3hPl7nkfQ6PuYo9VKYS+68VDyYwAejCt
+	 FWuorz9lTF2Fzy/SIvQuTKRyQo8i3EzV+ZfNY9PJPR7MPRB+LbzyE+1aTWvEUXiLISyPu
+	 ZSMo7duvxJ5ScSwtyX4bVIBq6a+USU3usAm7VFg9uuIHH+byi1VQ30OdiOgF9+XMajg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416934;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:X-ZohoMailClient;
+	bh=ejjHHZ+3YKuUHvJ/OETODfy+Pkn6qyh8xuScLZBb+dQ=;
+	b=yRAXoJOBNvohmDSwrvRXPBkFzphb/PnQnYE8ZWmXqNDaJofcbxLPKlp5cG8vFTRqn4XD
+	 CSOERNTTV+Ad3ssx3YS7pCTz/4AakfeWW9MLJbsOa3h+8yfVRM8N9t220KEVzARzHOt8w
+	 pRWno3LJriPZOq/wl8at05q1/7CeYUvYIJv+5N7Ax0tlChUjyPAIVud9A5E57YJIa925A
+	 eYLinTkt61x7byyVZPGsc0IaWDxVHpPX0BLXnTYVNnq46BckgDlLETU6AQ1bUiwD86zb3
+	 YEb/DL05sdevGaSq4T7xNSXDs3WW/J5JbKgitfJXOoE7etdQX1ai0CuH44vpPpxbIAQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=WChB+XRa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+Received: from sender-of-o51.zoho.in (sender-of-o51.zoho.in [103.117.158.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9CCB606E968;
-	Wed, 16 Dec 2026 10:24:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9CCB606E968
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EAC0606A320;
+	Wed, 16 Dec 2026 10:28:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EAC0606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=IuRC3opY
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jq94f2twlzKnF8;
-	Wed, 16 Dec 2026 11:24:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797416642;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=YraTwOEVm9McI4pcBTurQAqyXMeEvzVlbeqyNMTGTH0=;
-	b=IuRC3opYG5N23nDVtF/ztaGhM3tEvsEl6y8oKqiUH0j8IkuHwVLRCGwTwXTMYXOGDsa5tY
-	/yto8mXVlR1CQZXd3UDlS0jG8neiG+rJzozULRW0jhYhLKhQPJ14jOhxpphrqYo6qcJKAM
-	v/cRbOLZwQ8BCDDXqPjCBTcgtjxV1Ybp4NH1C6kaCCuzJO09owO/ukf4/vYkjZHsgvA2sn
-	ukw4cHm4ZaKpvtpW6JMn7tMzfE/xdUGUO66MW7yQFsFQkH9SaOJfyj5IKypM6nGh3CiD2o
-	K5xVDDEKqkWjVncvoAETqpGcWtj7imeSMWYrvTVfgKSpvf5K48WHVPrs47boQw==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-From: Antonio Quartulli <antonio@mandelbit.com>
-To: intel-wired-lan@lists.osuosl.org
-Cc: Antonio Quartulli <antonio@mandelbit.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Janis Edvarts Lacis <janislacis06@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
-	Kurt Kanzenbach <kurt@linutronix.de>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Joe Damato <joe@dama.to>,
+	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=WChB+XRa
+ARC-Seal: i=1; a=rsa-sha256; t=1797416847; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=QPqDV+QHuKhCKjVHoHwwCYnK1O2Cr0wRAdD+t6c/MqPpoopxK+/uj+eaQFbbVWKN7iAlI2bJjcypgxYYsvPL1D2QEsS84anIe8QYYrer6TWCANR1R7M2rCvtLrifx7LCpSxgSpQl17FjDgmly+/UfuBGI9x2YCFTPPcc559KLuQ=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797416847; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=ejjHHZ+3YKuUHvJ/OETODfy+Pkn6qyh8xuScLZBb+dQ=; 
+	b=Eyz6X1REu1waZWmTg5qMtEbTSRvbha9AFb6W3URdwpOmZEAUMCtAplYpq/HCjgzPz/9LwjcE98Dl8OgTX21AwodVtQRpRZuJJxFDJTQStwsZ53dIkwn5IHEFY3V1D9uw0um78WW/J2GkW18c9RrgTDkQbUcF3Yh5DNlHbrysudY=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=WChB+XRaOxgANHepwvTGWiVVHykHY+u/59ssII1wqatdzT69VenKh7UYMqJadNSSS2FYMvHcSoIcBgXWjAevWIkdpDbE5B0VsFrsLJbvQqPJhpQrvm+yP8wp8gnlXGopi6eDXEzG5oEYVesdZPY/gFZKNTLiC0LlKou0rgJwBgY=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=ejjHHZ+3YKuUHvJ/OETODfy+Pkn6qyh8xuScLZBb+dQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797416845547667.5044756420624;
+	Wed, 16 Dec 2026 15:57:25 +0530 (IST)
+Date: Wed, 16 Dec 2026 10:27:16 +0000
+From: Aditya Choudhury <mail@inferno0230.in>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Sven Auhagen <sven.auhagen@voleatech.de>,
-	netdev@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net v9 6/6] igb: only allow runtime PM if the device can wake up
-Date: Wed, 16 Dec 2026 11:23:44 +0100
-Message-ID: <20261216102346.2580138-7-antonio@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216102346.2580138-1-antonio@mandelbit.com>
-References: <20261216102346.2580138-1-antonio@mandelbit.com>
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Robert Marko <robimarko@gmail.com>,
+	Guru Das Srinagesh <linux@gurudas.dev>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Wesley Cheng <quic_wcheng@quicinc.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+	linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
+	linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
+	linux-mmc@vger.kernel.org
+Subject: Re: [PATCH v2 20/22] dt-bindings: arm: qcom: Add Camano and the
+ OnePlus Nord CE 4
+Message-ID: <ayJmpthtWoVCUucb@inferno0230.in>
+References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+ <20261214-sm7550-soc-id-v1-v2-20-05cf157bf454@inferno0230.in>
+ <179741558089.18224.8584241042442924455.b4-reply@b4>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -97,106 +99,38 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jq94f2twlzKnF8
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179741558089.18224.8584241042442924455.b4-reply@b4>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.380.65
+X-ZohoMailClient: External
 
-igb lets the device be runtime suspended even if it can't signal a
-wake-up from D3. Such a device doesn't notice the link coming back, so
-the port stays down until it is resumed from user space.
+On Wed, Dec 16, 2026 at 11:06:20AM +0100, Krzysztof Kozlowski wrote:
+> On 2026-12-14 11:06 +0000, Aditya Choudhury wrote:
+> > Document the Camano-based OnePlus Nord CE 4 smartphone, and add camano
+> 
+> Here "Nord CE 4" but compatible "benz". Please explain the naming
+> reasons here.
+> 
 
-Only schedule a runtime suspend if pci_dev_run_wake() is true. Devices
-that can't wake up no longer runtime suspend, even with power/control
-set to auto. Checking it when scheduling the suspend, rather than at
-probe and remove as e1000e and r8169 do, keeps the runtime PM usage
-count balanced if the result changes while the driver is bound. Check
-it again when suspending, as it can change after the suspend was
-scheduled, e.g. through d3cold_allowed.
+Nord CE 4 is the marketing name, benz is the name OnePlus uses for
+the device in its sources, e.g. its devicetree [1].
 
-Tested with the 82576 emulated by QEMU.
+I'll add this in the commit message in v3.
 
-Fixes: 749ab2cd1270 ("igb: add basic runtime PM support")
-Cc: stable@vger.kernel.org
-Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
-Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
----
-v9: check pci_dev_run_wake() again when suspending, as it can change
-meanwhile (Sashiko); comments; dropped Janis's Reviewed-by, as the patch
-changed
-v8: no changes
-v7: mention the wake-up condition in two comments (Sashiko)
-v6: no changes
-v5: check pci_dev_run_wake() when scheduling the suspend rather than
-at probe and remove, which keeps the usage count balanced (Sashiko)
-v4: no changes
-v3: no changes
-v2: no code changes; mention the tested hardware
+[1] https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm7550/blob/7447cf6fa218387da96be52e1592b26f30f4ff93/kernel_platform/qcom/proprietary/devicetree/oplus/Makefile#L17
 
-Note: igc has the same issue: igc_probe() also allows runtime PM
-regardless of pci_dev_run_wake().
+> With this addressed:
+> 
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> 
+> Best regards,
+> Krzysztof
+> 
+> -- 
+> Krzysztof Kozlowski <krzk@kernel.org>
 
- drivers/net/ethernet/intel/igb/igb_main.c | 23 +++++++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-index 1e8972f..0e4ce7d 100644
---- a/drivers/net/ethernet/intel/igb/igb_main.c
-+++ b/drivers/net/ethernet/intel/igb/igb_main.c
-@@ -5666,6 +5666,15 @@ static void igb_watchdog(struct timer_list *t)
- 	schedule_work(&adapter->watchdog_task);
- }
- 
-+/* A device that can't wake up wouldn't notice the link coming back while
-+ * runtime suspended
-+ */
-+static void igb_schedule_runtime_suspend(struct igb_adapter *adapter)
-+{
-+	if (pci_dev_run_wake(adapter->pdev))
-+		pm_schedule_suspend(&adapter->pdev->dev, MSEC_PER_SEC * 5);
-+}
-+
- static void igb_watchdog_task(struct work_struct *work)
- {
- 	struct igb_adapter *adapter = container_of(work,
-@@ -5818,8 +5827,7 @@ no_wait:
- 					return;
- 				}
- 			}
--			pm_schedule_suspend(netdev->dev.parent,
--					    MSEC_PER_SEC * 5);
-+			igb_schedule_runtime_suspend(adapter);
- 
- 		/* also check for alternate media here */
- 		} else if (!netif_carrier_ok(netdev) &&
-@@ -9802,13 +9810,14 @@ static int igb_runtime_idle(struct device *dev)
- 	struct igb_adapter *adapter = netdev_priv(netdev);
- 
- 	if (!igb_has_link(adapter))
--		pm_schedule_suspend(dev, MSEC_PER_SEC * 5);
-+		igb_schedule_runtime_suspend(adapter);
- 
- 	return -EBUSY;
- }
- 
- /* Once the failed suspend is over, igb_runtime_idle() schedules a new one if
-- * the link is still down. A device suspended meanwhile is left alone.
-+ * the link is still down and the device can wake up. A device suspended
-+ * meanwhile is left alone.
-  */
- static void igb_rpm_retry_task(struct work_struct *work)
- {
-@@ -9821,6 +9830,12 @@ static void igb_rpm_retry_task(struct work_struct *work)
- 
- static int igb_runtime_suspend(struct device *dev)
- {
-+	/* Whether the device can wake up can change after the suspend was
-+	 * scheduled, e.g. through d3cold_allowed
-+	 */
-+	if (!pci_dev_run_wake(to_pci_dev(dev)))
-+		return -EBUSY;
-+
- 	return __igb_shutdown(to_pci_dev(dev), NULL, 1);
- }
- 
--- 
-2.56.1
+Best regards,
+Aditya Choudhury
 
