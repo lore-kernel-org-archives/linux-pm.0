@@ -1,60 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797450314;
-	b=rdoXwdsn7Hn+Nt8+QrBbxn0YpCL+raRxDSAyIpl/Tu9jgudqOpzTE2nYGqTdpLETheSc
-	 iV2cxeZf++kVj39jZw2cTKJrthyswyzTRly7/32ZiTPDoqx4nu4oGdE2ca0A8GiM/UUXY
-	 wl2zXEcdheUHN0iVVywH/vuDpaGq/heKof+jpZvgtucDz6DWC5OByImSE7JQYWEn+6nev
-	 2AQnfy/SHglk+eOLYVsyn/mlX8ipmdeaiOKiyxZTtGyV1/kV31pZIO2uGXD+EYmwBD3ZX
-	 Z5m7GhutZHIARGm+/3lYJgrpIlxh26WpOC85jm3Ma4AkuHfqv+7UrdpFggJJA4VuTEw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797450314;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/AZjXi1mF5LO4N8BdA4H8qyjVmwYCs6NOVLIh4qfW2I=;
-	b=DizKN4Ime38M1R+58X8xyotM1UhVEnYKjVRr7RLsCLEPIVdnmSBEnvcUqh0IKWpGJnsC
-	 siIn7/7mjaVH+b+6/hHUlblbmgnT3rVxcaU62kB5+zIfL2egcX40Nv+LtCbONJN4hvEU6
-	 xaYogZnDDPNeG0KrWasHj/1Tmymqeu2bl3M3oDz1ydgWMKLyga8s2r17JbWxmEp21lhAL
-	 D3vpDHOH1GcyF5/YKCiBjRPbqnXviMjwFLKVcoqU4FRlnJ+/mlb8MwjNfdogW7vQIlNAC
-	 k4FooJjUOEU0UBSI2Sx0TRX5ATssn9YZim3gwHpua7mDEFK1/VyqnnOn5zqYIoadO3g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iav.lv;
-	spf=pass smtp.mailfrom=iav.lv;
-	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=JtuehkgH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
-Received: from sender-op-o15.zoho.eu (sender-op-o15.zoho.eu [136.143.169.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797452482;
+	b=g9/ewGLXOSiCrv5aBtNj72LS+AgHgdS+57hVhsXQznV+uyobVlmtoGGqaMfrO15vbqRv
+	 WBIfQjC0FpdCmGJvBIrEOJB38m9qISU7dfy9LXA17OLGDQBXMqn7mRih81l+hnaRRv56B
+	 UE9k7so/LUPg2hlYzQOA+VtsMm0Nnur3JBgxeGoC5kMdd0hR9fOiLwdTUuQjEz0PlscCF
+	 w08rTX4V6kpaA8Hua5bRNgQl0NBp3Ujf1TfXb5yhmixruimE4IImYdiIa6L4Pw4kK0/NE
+	 I16URuCBvQUUfsOuyERbAh1/T8IMcszlDd8d3KmoXPs4H77S9qKmNRjiF0oIf8J+9Pw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452482;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=K8eZ+jtfRKbUa8drLFxdWxPKmOCHObcDgjxYCoyedbs=;
+	b=iwKz4BtxYelQ+nLxL5/Ggdfyv++oRoq0UefhAxXM/ZUQXaMyU4DxlcSoillaSpAAb9W1
+	 RmXTb5GIlMff5mkwncB+GqSAxqvKzVm1WdrAasUWis4Cn37KWDI+n4fLsYqHmmKP+9Kj3
+	 fnTpHm1Lad6VUS9NNSCm0jd2MQpUHGUGAY+j/joVfvCJ7dxWi3ntLSNTwuj2aBD1s7WTU
+	 CVreriajpd3ZW9ThA4bHxYHs3JmYq0GTTngO6hl4SqdVkWvMsyB/GYBYk3Eeu++3nacEH
+	 IVyo1kuAGOcKWOBX3hqq2GlrDpQAj20Abahxa2aTxNKpKajkgrDEC3Aw6PDFLajQ2sA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OBIzrrkK;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35A6B606A320;
-	Wed, 16 Dec 2026 19:45:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35A6B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 051A060A380B;
+	Wed, 16 Dec 2026 20:21:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 051A060A380B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=JtuehkgH
-ARC-Seal: i=1; a=rsa-sha256; t=1797450263; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=HJHEUij/2Dus+qlAsx7+ROkiJHFxeA8bk+bX+Ef6IWkPqJKHgG+JG63uIlPphut4ZFf9Q25OSmQnE7Qm/ZeMsP4TlrGMQ1velDDFULXNdSC32Zip+U268I6xD9P56Xf0MFMS4isoJlm8Gy1NNKRy7Zslep3xV9zuXtraWnkJKEc=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1797450263; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=/AZjXi1mF5LO4N8BdA4H8qyjVmwYCs6NOVLIh4qfW2I=; 
-	b=IyJLcR5kUZMS+V7CS9SirOLu8p8x2TLHYidfZrz+mz3TK3T+BuTNWcL0prmJxU2YZ/ADGB00wGBO5yxdiS8YPJwdpuSp39U5tHN5a3pk9FeFOHvE4A+9KLt7GIeXzCJzUiiRRB8Qg8/Pj0kyPNTVZQZyl7e9jpiXiqh09QiTzwQ=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=iav.lv;
-	spf=pass  smtp.mailfrom=iav@iav.lv;
-	dmarc=pass header.from=<iav@iav.lv>
-DKIM-Signature: a=rsa-sha256; b=JtuehkgH6vXTGjlsaLfdzriP5hC1jbL4r7OADUKoVpnE+3tL1gV2xs08ILGkwUAdBH9dmnDas9dYSWQnMNWjOWQc+h2sfdkBbdGfTrFkb8Ja4rqkPQOTqo7XlQfXNQxCiuNnxOBNG321zbImxOmqIHoUkxZn23U18nD0YpaYzRo=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=/AZjXi1mF5LO4N8BdA4H8qyjVmwYCs6NOVLIh4qfW2I=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1797450261950825.8685722420456;
-	Wed, 16 Dec 2026 20:44:21 +0100 (CET)
-Date: Wed, 16 Dec 2026 21:44:19 +0200
-From: Igor Velkov <iav@iav.lv>
-To: iav@iav.lv
-Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Thomas Gleixner <tglx@kernel.org>, linux-pm@vger.kernel.org, Maxime Chevallier <maxime.chevallier@bootlin.com>, Lukas Wunner <lukas@wunner.de>, "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, Wei Fang <wei.fang@nxp.com>, =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, Paul Barker <paul@pbarker.dev>, Florian Fainelli <florian.fainelli@broadcom.com>, Doug Berger <opendmb@gmail.com>, Thangaraj Samynathan <Thangaraj.S@microchip.com>, Shenwei Wang <shenwei.wang@nxp.com>, Haoning Cheng <Haoning.CHENG@cn.bosch.com>, Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v12 0/5] net: phy: postpone PHY interrupts during sleep with MAC-managed PM
-Message-ID: <20261216-214128-re-72cbf9ae@iav.lv>
-In-Reply-To: <20261214-b4-phylib-mac-pm-irq-v3-v12-0-8fef3c4163a2@iav.lv>
-References: <20261214-b4-phylib-mac-pm-irq-v3-v12-0-8fef3c4163a2@iav.lv>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OBIzrrkK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797452479; x=1828988479;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=K8eZ+jtfRKbUa8drLFxdWxPKmOCHObcDgjxYCoyedbs=;
+  b=OBIzrrkKaMOhyfYzjbsEGJXYt8dxzm5xkZZqo2PX8X/TJMv2TI113nj3
+   HYxb4V8NTVYfEu3aI5loIwduCEhDr+OX5652rheEPGeOSP+7PeGUfvlJM
+   uVPGw3Jxu+W76aDcwYKFSuoe7BwXJFe2J61fjRY3XfYjIJ3X1NvKm72Qe
+   bm3oNOicLptGSDEyfPSCd6MLBzFa+QozCyOONvvwwVWIEt+Ho4Y2sfnhT
+   u8PxPysvhiD9S4uALTaa+ze+8xCdBMTbK2DGoVhk12dwo7U4ybm3r8oku
+   HYP92lvG+/WjHI/eLu+PN9s853lMwuevF3gfs0a9hmODEjr8+zt9qoLh+
+   g==;
+X-CSE-ConnectionGUID: S+DDfVCVS8K92HMPMisc0Q==
+X-CSE-MsgGUID: 0ffodIcyQ5yKDHfA0OjUNQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6464428"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6464428"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 12:21:17 -0800
+X-CSE-ConnectionGUID: CTvy6T20RkuY2luKxXAGtw==
+X-CSE-MsgGUID: STxtqlmLTC+0MenSMka6Zg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17407042"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa004.fm.intel.com with ESMTP; 16 Dec 2026 12:21:10 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdvUo-00000000Lop-3bdS;
+	Wed, 16 Dec 2026 20:21:06 +0000
+Date: Thu, 17 Dec 2026 04:21:02 +0800
+From: kernel test robot <lkp@intel.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>, linux-kernel@vger.kernel.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Andrea Arcangeli <aarcange@redhat.com>,
+	Dave Hansen <dave.hansen@intel.com>,
+	David Hildenbrand <david@redhat.com>,
+	Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>,
+	Luiz Capitulino <lcapitulino@redhat.com>,
+	Matthew Wilcox <willy@infradead.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Nitesh Narayan Lal <nitesh@redhat.com>,
+	Oscar Salvador <osalvador@suse.de>,
+	Pankaj Gupta <pagupta@redhat.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@suse.cz>,
+	Yang Zhang <yang.zhang.wz@gmail.com>, wei qi <weiqi4@huawei.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	Mel Gorman <mgorman@suse.de>, linux-pm@vger.kernel.org
+Subject: Re: [PATCH v2] hibernation: clear PG_reported before saving image
+Message-ID: <20261217040829.uiu4UWBL-lkp@intel.com>
+References: <e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst@redhat.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -64,28 +100,109 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst@redhat.com>
 
-On Mon, Dec 14, 2026 at 21:06 +0000, Igor Velkov via B4 Relay wrote:
-> Tested with v11 on net-next d61ae230f2f0; v10 on 7.4-rc5 gave the same
-> results in longer series:
-> - Helios64: without Wake-on-LAN, 5 of 5 s2idle cycles suspended and
->   resumed; with it, a magic packet woke the board 2 of 2, and under a
->   flood of magic packets a postponed packet aborted the suspend 5 of 5,
->   2 of them after the interface went down and up.
+Hi Michael,
 
-This misstates the test setup. The kernel carried downstream patches:
-the Helios64 PHY interrupt in DT, and one that keeps the Rockchip GMAC
-powered with Wake-on-LAN enabled, so the Helios64 WoL results were
-taken with MDIO alive. Please drop v12; v13 will correct the texts and
-rerun the tests without that patch.
+kernel test robot noticed the following build errors:
 
-> Not covered: closing or opening the interface while the MDIO bus is
-> powered down; races with other users requesting or freeing a shared
-> line;
+[auto build test ERROR on linus/master]
+[also build test ERROR on v7.4-rc7 next-20261215]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-v13 will also describe the shared-line case Sashiko raised on patches 2
-and 5 as PM ordering, not a race.
+url:    https://github.com/intel-lab-lkp/linux/commits/Michael-S-Tsirkin/hibernation-clear-PG_reported-before-saving-image/20261214-080404
+base:   linus/master
+patch link:    https://lore.kernel.org/r/e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst%40redhat.com
+patch subject: [PATCH v2] hibernation: clear PG_reported before saving image
+config: x86_64-kexec (https://download.01.org/0day-ci/archive/20261217/20261217040829.uiu4UWBL-lkp@intel.com/config)
+compiler: clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261217/20261217040829.uiu4UWBL-lkp@intel.com/reproduce)
 
-pw-bot: cr
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261217040829.uiu4UWBL-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+>> kernel/power/snapshot.c:1280:4: error: call to undeclared function 'ClearPageReported'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+    1280 |                         ClearPageReported(page);
+         |                         ^
+   kernel/power/snapshot.c:1280:4: note: did you mean '__ClearPageReported'?
+   include/linux/page-flags.h:687:1: note: '__ClearPageReported' declared here
+     687 | __PAGEFLAG(Reported, reported, PF_NO_COMPOUND)
+         | ^
+   include/linux/page-flags.h:481:2: note: expanded from macro '__PAGEFLAG'
+     481 |         __CLEARPAGEFLAG(uname, lname, policy)
+         |         ^
+   include/linux/page-flags.h:460:29: note: expanded from macro '__CLEARPAGEFLAG'
+     460 | static __always_inline void __ClearPage##uname(struct page *page)       \
+         |                             ^
+   <scratch space>:105:1: note: expanded from here
+     105 | __ClearPageReported
+         | ^
+   1 error generated.
+
+
+vim +/ClearPageReported +1280 kernel/power/snapshot.c
+
+  1243	
+  1244	static void mark_free_pages(struct zone *zone)
+  1245	{
+  1246		unsigned long pfn, max_zone_pfn, page_count = WD_PAGE_COUNT;
+  1247		struct list_head *free_list;
+  1248		unsigned long flags;
+  1249		unsigned int order;
+  1250		struct page *page;
+  1251	
+  1252		if (zone_is_empty(zone))
+  1253			return;
+  1254	
+  1255		spin_lock_irqsave(&zone->lock, flags);
+  1256	
+  1257		max_zone_pfn = zone_end_pfn(zone);
+  1258		for_each_valid_pfn(pfn, zone->zone_start_pfn, max_zone_pfn) {
+  1259			page = pfn_to_page(pfn);
+  1260	
+  1261			if (!--page_count) {
+  1262				touch_nmi_watchdog();
+  1263				page_count = WD_PAGE_COUNT;
+  1264			}
+  1265	
+  1266			if (page_zone(page) != zone)
+  1267				continue;
+  1268	
+  1269			if (!swsusp_page_is_forbidden(page))
+  1270				swsusp_unset_page_free(page);
+  1271		}
+  1272	
+  1273		for_each_free_list(free_list, zone, order) {
+  1274			list_for_each_entry(page, free_list, buddy_list) {
+  1275				unsigned long i;
+  1276	
+  1277				/*
+  1278				 * Free page contents are not preserved across hibernation.
+  1279				 */
+> 1280				ClearPageReported(page);
+  1281	
+  1282				pfn = page_to_pfn(page);
+  1283				for (i = 0; i < (1UL << order); i++) {
+  1284					if (!--page_count) {
+  1285						touch_nmi_watchdog();
+  1286						page_count = WD_PAGE_COUNT;
+  1287					}
+  1288					swsusp_set_page_free(pfn_to_page(pfn + i));
+  1289				}
+  1290			}
+  1291		}
+  1292		spin_unlock_irqrestore(&zone->lock, flags);
+  1293	}
+  1294	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
