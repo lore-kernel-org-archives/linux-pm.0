@@ -1,111 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.121.53.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797455806;
-	b=MCYsQ6ZTfAkN5Nk91YZ9VEESHhz9aeqbUDX+pA2cdLjRSQkF6s7iOV7AP3ap1a2kMTfF
-	 B5OLBlwziVyCH3CmljKowZeyNzSMok/ykEBNzeGAT6MeqJISWRRgu+KzWAuJcliT/12g4
-	 AsXwqrvAaOXRJNYka5nnlNoFR+ll0UNQml2aimKmf5Kyf4wgIyIhkHygujhzj7R5Wvxct
-	 8oWiT0aGaCzUtXD4PfdI+p+/COlm3U+weahBEni94Wmki62Hn6kiumtFIyABGiKM+iIS4
-	 i6E/3o9Y5MGPG8W38Wci2EAABPlfgHfgrRG/evMBhKvG/AQhXEuywTSyAHFO8gexCiQ==
+	t=1797459782;
+	b=nmlbFJoQbWBdaq75sGoadbFKjwOhDulhtHubqGuNTdUPkrVrlH2ll+hELp3vjxUYmfDT
+	 QtemTCXrond3Y/Yhaa2CbB8wOS7Nq90aqT4hWQL5USS8vNu+NqTdminEpI3ljbdSZ9ZT0
+	 2sjhEhuE1b1kcXvhYEoomqiJLvWWCuW32A1S6qTlWQ9gICxMEQT8b+DVMgZbu6R8cl/R7
+	 BFF70eEnctslSzDfja3kpJ8MVUOVaGg/GQrelqzAGygbydd0embutzqaC5gjykeK9b19H
+	 u3JYpPzH0ilvLZWVG1VVfFvF1/AUe80UvyKL789iI0WBTVMga8EzVxHj+zbqyBOJTMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797455806;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=rKCFEp/E9d/7SuPHU3K7hJ9neld6UTeBMJhMXHfA2p4=;
-	b=muR28kKkPxPsnT2jm6XgfDDSykY2GUxTUD2lXDjbjfnAJh7e1bQSiG29FQ+X5W4Seb55
-	 PRWr2iuY01dctwj5VT4mfZGxMWimKi5P5kKDZLchp/o2+iCmVOXOEa/KEhb75Pqifon0d
-	 DK8d80Xc0KqvQhF8wUr3VXI3dlmalEvlbmc4m7ktjeb7JY+J9587F0EQqqw/2esaxRiNm
-	 /KWYFavDwW6byAm/WrjQPY8jNb2cTWpmsqXmkyOtBLd4+TrYJqji86+Q/gLo/HpdVmgs2
-	 aU6un5eFTB3IM9gsVOHZOQPDNB5C2YbQXwvA+DXvwTpr5jjkrz0QnkGmM2/vM9YSuuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797459782;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:X-CMAE-Analysis:
+	 Feedback-ID:X-SECURESERVER-ACCT:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-CMAE-Envelope;
+	bh=EuEN2JV2TdHJxxcbg4351gYbj6r1HNG6ip1jDxbkmhg=;
+	b=rXAQNuuqH1SIJ96jJlYoHr4qEetjxsiIGebYliJCdCA4yk0ULVcmVhVJBoTc+sWRVNTL
+	 34WhPNl+l0oWNgiuXsYStKB1XXOlSOUvF6xHnVXNFYR0Gcq0IlAmoeUxKrt23hHlYK8x+
+	 f9rbl7C1oNSwgsOz7sbGOiozsDlo90ALRfemMl5FFWO9zMq8gHiRqmO3LWZLz5zbKZ2QA
+	 iQp2hMFnFwC8Zuw2e2cHJGl8B5vB10gZo/7edl2FF2ha3IoqigIeoZj3faks9dO6s/l30
+	 NGgP9/qnYsh6Z8YL0M2rtZ12eEIigMPeo07S/xlhjhtzra4wY9qnzl73b3He4KDroJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nli2cuZw;
-	arc=none smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=piie.net;
+	spf=pass smtp.mailfrom=piie.net;
+	dkim=pass header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver1 header.b=PmGjKO4l;
+	dkim=pass header.d=piie.net header.i=@piie.net header.a=rsa-sha256 header.s=secureserver1 header.b=uOaZIdzh;
+	arc=none smtp.remote-ip=188.121.53.135
+Received: from sxplsmtpa04-13.prod.sxb1.secureserver.net (sxplsmtpa04-13.prod.sxb1.secureserver.net [188.121.53.135])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E96C606A327
-	for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 21:16:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E96C606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B400606A321
+	for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 22:23:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B400606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=piie.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=piie.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nli2cuZw
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6baa6f27904so35531a12.0
-        for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 13:16:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797455805; x=1798060605; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rKCFEp/E9d/7SuPHU3K7hJ9neld6UTeBMJhMXHfA2p4=;
-        b=nli2cuZwirouNx5dlPb7V9w4LjevTWD+DX4g/aFFRikQetxbwLTlKdTL/pMq4uObfC
-         irDj/5m6a8Z+o382EjrDy3HtHO4LT8NCr9XP6/snpwPD/mhGkW1QSSoCTVDM/tfxLo98
-         j8GR0mFN+XJ9c1av9oSbxjpi3LEjYuFyaX6UmBU1gzHK+wC1hqieeeFYZ6vjjrt8Vipo
-         D7JAcgxm45JdWM74xH6fHP50/AeRNzlmuUyNYoVtvj7BccNbFmyKpevTlta1F/9J/Eg1
-         9fmSjoI8069SBHRn2T4mKWjIxSgf0u4h1ID6Q0BLshlP+1FMuDG0YTjq3/DBL18oBQir
-         WhLA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797455805; x=1798060605;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rKCFEp/E9d/7SuPHU3K7hJ9neld6UTeBMJhMXHfA2p4=;
-        b=sgLPTdThKFeMOAGJ2nYPRwChF+8qwYiYNOpA8KfsskPGyyvsJQJrzTcQDONt6XwtsI
-         3spQRt4NfNdOMbn/SHrZDUuRTSCmq8tPTBpd0regpo5MMSppVyYCcx6BD5gh0UnkgP/F
-         EEansmOpPhnPpuZAomaslOG/Pq0BcnznFXIfZu4QNoKBFdow0X07j39FlNCQfPf0fe6Q
-         AeT49CPhJ8CMQsXkryJTfLaZiy/YaJLSMgdix5MzmjMvFcRyC9tyeV3tARxOkVXl+/2b
-         mgId1moV06nesQY6LFEh7bsGB5MBRBF1ja7ANXDWbMqmCgRQ+MfDxl6nbQLyU9E5lYE2
-         z2YA==
-X-Forwarded-Encrypted: i=1; AL+hErGb7kk56LSswb59jcpM1BRK7hemyrhJnfo5ZyxVpsAMNnytT0WXZ4ZFL4cxUC0C5viDZdKHwLVvOQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjjmFK+anNnqDdrEJBEEQsa4xC/H+sFVt27FkKrsh4R0r8Hb53
-	uFLQ09aWKGRH8Q9n+45CsFmDayjJm7Z9cWGh2wcOwsXUvMvPKAPhe0td
-X-Gm-Gg: AZFdTZczls1CHVNyHmI4X6cHRHjlgJGObu+AIvJ6g0inAkDb//3S/ST/PRUyIDUoUtX
-	OLFVPjMskQV7pBOTx7NMnQ9njgjBCaWssWaV6IWmNsIqYbzPk0LAjS5bMsFUR5z1EDFx17LOkhw
-	ZVXQk1cTYnbOFcXqK+UxUfo1lZbPvaRDFLewapoz2ZrIJixNHHWh6T+a135fmGrA8pfKeahRGFw
-	qH+rAq6xk2E04ZTDJtXnXKb1n2BQlubw0dDaZACvba4zmRCyM/Q3XkyNel1ygJ95Y74MhSzHCl5
-	ebSdsyyPDv4/OOBq7kYGVDXqXOtoJtoZkggLtqed9fJmxLXJqrs4TiFUyA2XOPMSFmRsZ2xBJ4D
-	WD0xpzP38AyLEr4pT+vR8vQu9CZrdpcBg4CI2RhICDbIi4OAnioZpfwwl4dfdw3BABqceRiL1ew
-	m8kJOErpSzvu+d3izIW/YzeRi+n+lACmh52NFaI60r06kwysV03G3dwvTLBgr/f+2zjfHq4XCwL
-	CiYX0OnHaXK242h+uPL4ncDbTMGv2X1ZhSLsOg+ZYf7fQKWSPVm+u+jjtOftw0fdNbrKYs/6GnN
-	CouYi4Uu6MFk/N1WLpTWaYnuI/PSol+8nUf3DYE+nNxQPg5j
-X-Received: by 2002:a05:6402:1ed5:b0:6c8:7f3a:5a09 with SMTP id 4fb4d7f45d1cf-6c95e0c462dmr2609217a12.1.1797455804448;
-        Wed, 16 Dec 2026 13:16:44 -0800 (PST)
-Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805650fc9sm2297661a12.11.2026.12.16.13.16.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 13:16:43 -0800 (PST)
-From: Wadim Mueller <wafgo01@gmail.com>
-To: Jie Feng <hjf3108@gmail.com>
-Cc: linux-wireless@vger.kernel.org,
-	arend.vanspriel@broadcom.com,
-	zajec5@gmail.com,
-	johannes@sipsolutions.net,
-	ulfh@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	florian.fainelli@broadcom.com,
-	william.zhang@broadcom.com,
-	anand.gore@broadcom.com,
-	kursad.oney@broadcom.com,
-	bcm-kernel-feedback-list@broadcom.com,
-	brcm80211@lists.linux.dev,
-	brcm80211-dev-list.pdl@broadcom.com,
+	dkim=pass (2048-bit key, unprotected) header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver1 header.b=PmGjKO4l;
+	dkim=pass (2048-bit key, unprotected) header.d=piie.net header.i=@piie.net header.a=rsa-sha256 header.s=secureserver1 header.b=uOaZIdzh
+Received: from localhost ([109.90.180.58])
+	by :SMTPAUTH: with ESMTPSA
+	id dxOSxflj4i6RrdxOVxivH4; Wed, 16 Dec 2026 22:22:44 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secureserver.net;
+	s=secureserver1; t=1797459766;
+	bh=EuEN2JV2TdHJxxcbg4351gYbj6r1HNG6ip1jDxbkmhg=;
+	h=From:To:Cc:Subject:Date;
+	b=PmGjKO4lPAkEL4XoCKPvc/JZ5QklD5qVPJ/nUCu/v9YxON89vabOq+QqrYnl4JbrO
+	 2SgvjPm9FTIumQwM+DhUsvPnE/ka+bEya2p93ebj7S88Sx/BvyX1urpwf3uc516UZd
+	 hZL0tD/BVssw2lpI2WUzitHvvyc/QIhS0xaMQVUHyb0y1sk1X27r5jxfBfw7iwpQj5
+	 /wJqXqhXMtYCuD1AQYq17aHKU22sVLtxbmGwZ2Q0noFVKfBJhp68xprDNCr+JR7Abj
+	 gcd9R7BvRoESe2b7ljEV3RWQo5V4d8GsFGKD+CK4aiAqJGcjCYfT8ShAPumism/n6U
+	 DGK6UptNGZhRw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=piie.net;
+	s=secureserver1; t=1797459766;
+	bh=EuEN2JV2TdHJxxcbg4351gYbj6r1HNG6ip1jDxbkmhg=;
+	h=From:To:Cc:Subject:Date;
+	b=uOaZIdzhHVHV1tgHh0ZDRMOMaVHPKgDRCyREbSaD/ynuMGllgKyRZMA93zr/bwG8C
+	 rtjJOJsRXMohexOehXBaR7qjWbidkG0TEILwm6oRQQx80vCvpFUUEMDV2HpTt9CTT0
+	 PVx6dQLEodmfpTzZxh2kd+z3kv6ZCAhdhawtRzaWCsW+ZjwywqbCSaZFb33gIcxoGj
+	 kJS+maAw7ZG7JcwRtUAky4N2aA/YTQCq90tjwj8KwVAtzjVzt/5xBg0BJQWAuLvLWZ
+	 qRDo9WlkokltON4uZTRmJ+qBEgmTeP95c0izAV66rkfeHA7+zOIbR2lrsXq5PwS0j8
+	 3iICv21hkRqAg==
+X-CMAE-Analysis: v=2.4 cv=A/v5rKWG c=1 sm=1 tr=0 ts=6b230f35
+ a=ujCVow8R4Y5jPCx6COW8WA==:117 a=ujCVow8R4Y5jPCx6COW8WA==:17
+ a=IkcTkHD0fZMA:10 a=VwQbUJbxAAAA:8 a=t3YNmgBSAAAA:8 a=ZX20Dp-AIql2__NtAogA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=ctH_qozkpUrkr3SVbfwb:22
+Feedback-ID: ae7a46c46cac8514ac876a0f33fcba65:piie.net:ssnet
+X-SECURESERVER-ACCT: peter@piie.net
+From: Peter Kaestle <peter@piie.net>
+To: hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com
+Cc: platform-driver-x86@vger.kernel.org,
+	rafael@kernel.org,
+	daniel.lezcano@kernel.org,
+	rui.zhang@intel.com,
+	lukasz.luba@arm.com,
 	linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622 802.11ax MAC
-Date: Wed, 16 Dec 2026 22:16:39 +0100
-Message-ID: <20261216211639.224928-1-wafgo01@gmail.com>
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	linux-doc@vger.kernel.org,
+	rafael@rcpassos.me
+Subject: [PATCH 0/7] Restore and test acerhdf fan control
+Date: Wed, 16 Dec 2026 23:22:29 +0100
+Message-ID: <20261216222238.58175-1-peter@piie.net>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <CABOQOSUQ4Kd4nuE=zg-kZBw_NrmakvGDr8Vk1N-U53nrcmJBPw@mail.gmail.com>
-References: <20261213113411.2139181-1-wafgo01@gmail.com> <CABOQOSUQ4Kd4nuE=zg-kZBw_NrmakvGDr8Vk1N-U53nrcmJBPw@mail.gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -117,36 +94,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-CMAE-Envelope: MS4xfAddOjqU8q9zuBY5HzD5UVuhzJVdnejqUS60CM8URiYYZ5Rpn+ZnMoQiRJPd5/DUyaukwF67sJKmyj3qfYelXUEIRPcveiOMJfqcWe5GBKqPrq6l7iiR
+ wh3+yEM0kqJPTVoHkhBNsSXHKE2ReKleN+CjKkMiQ8W3Oskg2sF7KneSkCSTTAEse4lQXK3xb8AFORhYH9rlON8Ge3vhi+sfkDb3WjakA+Hnu06sVXRfvkcB
+ VxnHTqBl+UUCta+OyEprFmNr28J+8cuQuSTpxQW+YbHgVXN4jCL4QmGKiUvDDqaI9Zu7QtCpL6EhUqpd3hq9fgpnvmrMTMChL/JdSCe1AJs/YejtvnpKRv52
+ 01SLanoqXAs2ejxgEH8TC2B2ziUDqueINbXmSHMubgjz4/taJRaOD0GJW4agszPBheJ3hG6vCJFiE6PvAznEv/C+dvmH59eDWGFJKeVQ1VVSkKHasu5NUA+f
+ Lo7kDb06cxKmbQxenW5V8wCOTADBy2mZDavThfsAAC9wpi7p3xxhZUWei7GhEcquu/NRlmCuD0Mt7PmEwhoOsGgQXDNqNr/syN2KBy7mNyIziwW2zqqsNb9u
+ yjg=
 
-Hi Jie,
+From: Peter Kästle <peter@piie.net>
 
-On Tue, 15 Dec 2026 23:25:49 -0800, Jie Feng wrote:
-> Doesn't make sense to have two people send it. You can add my
-> signed-off-by for the patches I put on openwrt.
+This series restores periodic polling when acerhdf fan control is
+enabled through sysfs and applies the module parameters before
+registering the thermal zone. It handles EC write failures, fixes
+firmware handoff on unload, and completes the DMI aliases.
 
-Thanks. Then I keep sending the bcma series (v2 is [1]). In v3 I add
+The bang_bang change reapplies cooling targets on zone re-enable.
+The series includes an interactive Aspire One AOA110 test and ends
+with a change from Rafael Passos to silence probing on unrelated hardware.
 
-  Co-developed-by: Ho Jie Feng <hjf3108@gmail.com>
-  Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
+The probe change was checked in QEMU. The AOA110 was used to
+exercise fan control, including re-enabling in the hysteresis band.
+Codex assisted with patch review, drafting, and simulated script tests.
 
-to the patches that overlap with yours on OpenWrt:
+Original probe patch:
+https://lore.kernel.org/platform-driver-x86/20261206011404.595867-1-rafael@rcpassos.me/
 
-  01 dt-bindings: bus: Convert brcm,bus-axi to DT schema
-  02 dt-bindings: bus: brcm,bus-axi: Add BCM47622 WLAN subsystem
-  04 bcma: Translate core addresses through the bus ranges
-  05 bcma: scan: Fix core revisions of 128 and above
-  06 bcma: scan: Skip cores with slave port at address 0
+Peter Kaestle (6):
+  platform/x86: acerhdf: Restore polling and apply fan thresholds at
+    load
+  platform/x86: acerhdf: Handle EC fan write errors
+  platform/x86: acerhdf: Restore firmware fan control after teardown
+  platform/x86: acerhdf: Complete DMI module aliases
+  thermal: bang_bang: Reapply cooling targets when enabling a zone
+  tools/thermal: Add interactive acerhdf hardware test
 
-If you want to be the author of one of them instead, tell me.
+Rafael Passos (1):
+  platform/x86: acerhdf: Return -ENODEV silently on non-matching
+    hardware
 
-Could you test v3 on your RT-AX55? A Tested-by from a second board
-would help, I only have the RT-AX56U.
+ Documentation/admin-guide/thermal/acerhdf.rst |  93 +++
+ Documentation/admin-guide/thermal/index.rst   |   1 +
+ MAINTAINERS                                   |   2 +
+ drivers/platform/x86/Kconfig                  |   2 +-
+ drivers/platform/x86/acerhdf.c                | 216 +++---
+ drivers/thermal/gov_bang_bang.c               |  13 +
+ drivers/thermal/thermal_core.c                |   3 +
+ tools/thermal/acerhdf/aoa110-test.sh          | 633 ++++++++++++++++++
+ 8 files changed, 852 insertions(+), 111 deletions(-)
+ create mode 100644 Documentation/admin-guide/thermal/acerhdf.rst
+ create mode 100755 tools/thermal/acerhdf/aoa110-test.sh
 
-One open point is the compatible: you use brcm,bcm6755-wlan-bus-axi, I
-use brcm,bcm47622-wlan-axi, like the bcm47622.dtsi. I keep bcm47622
-unless the DT maintainers want it different. Is this fine for you?
 
-[1] https://lore.kernel.org/all/20261215223908.177979-1-wafgo01@gmail.com/
-
-Thanks,
-Wadim
+base-commit: 0c96cc29d5403fd53da416cbb3689282fecf5b24
