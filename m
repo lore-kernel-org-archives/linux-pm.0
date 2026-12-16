@@ -1,99 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797453810;
-	b=YF+x+QKVF6BQaJfg1AF3bRsJkQdYbin0jtZRplMB0teJKG+dzLVqrUsu9vQwseJcTLEH
-	 YPRI8lLydXH90qemSf5z18v7KP1p28Dr3PVuGEaZvd6nynvqEwrUPmt4lLjZH4dBw5CbM
-	 kap7CT4iQ3voSE5BPjYGvRMoeEFtRkTeMMB9wLCopTqRlXRhDuTJkelhgtxqw8++dg2Uw
-	 XlLGmv5PLyhOLnICgnEqVGSiSz91y9qQObwjfFWQM95l+HaoPWidAAEKQkepZktQkq345
-	 ZdjwQSWSqTfEZTgzA4y97d02Ish9q9UXdK6fyhin+s0Iph+4jNG+o5/P7IwmKNj+CxQ==
+	t=1797455806;
+	b=MCYsQ6ZTfAkN5Nk91YZ9VEESHhz9aeqbUDX+pA2cdLjRSQkF6s7iOV7AP3ap1a2kMTfF
+	 B5OLBlwziVyCH3CmljKowZeyNzSMok/ykEBNzeGAT6MeqJISWRRgu+KzWAuJcliT/12g4
+	 AsXwqrvAaOXRJNYka5nnlNoFR+ll0UNQml2aimKmf5Kyf4wgIyIhkHygujhzj7R5Wvxct
+	 8oWiT0aGaCzUtXD4PfdI+p+/COlm3U+weahBEni94Wmki62Hn6kiumtFIyABGiKM+iIS4
+	 i6E/3o9Y5MGPG8W38Wci2EAABPlfgHfgrRG/evMBhKvG/AQhXEuywTSyAHFO8gexCiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797453810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797455806;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:Message-ID:To:CC:Subject:In-Reply-To:References:
-	 X-Bat-Referred-Message:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=d7TOFsg6mNSrk77dJP/twIOmXtEqP4vWo8X1S42CghU=;
-	b=0+rtZIEN9+wgPnLIU7mafIw3zmnpkN3dPhchiRLE5OkOurgqlRZKuwmXwfaNSxrs0UKV
-	 q4NKmgMfsRkM/FpC8UoPsri5hwXZRJFvn8kTjJ659VaWYZXLBzRz/J4Ce8pmA7fLHnmjv
-	 lBZ97EGf8G9fL/G7gKSeas8h9TgdNcBIi2M5/q/9HGZGVr/IkJomB54fRTiUwVYDftn68
-	 hxRuwGmExGsdVX8NmsM90b6LPQPEb2gVEHwFJ5LXiFADUnH3kQT48S4LOs2DtrVijTKLD
-	 g3MG3eu8GwGaNd4rs0hAlD0YtVfSqloOKPRjvGfEP2gKeCoJtjsGWd1T7lid2Gq31nA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=rKCFEp/E9d/7SuPHU3K7hJ9neld6UTeBMJhMXHfA2p4=;
+	b=muR28kKkPxPsnT2jm6XgfDDSykY2GUxTUD2lXDjbjfnAJh7e1bQSiG29FQ+X5W4Seb55
+	 PRWr2iuY01dctwj5VT4mfZGxMWimKi5P5kKDZLchp/o2+iCmVOXOEa/KEhb75Pqifon0d
+	 DK8d80Xc0KqvQhF8wUr3VXI3dlmalEvlbmc4m7ktjeb7JY+J9587F0EQqqw/2esaxRiNm
+	 /KWYFavDwW6byAm/WrjQPY8jNb2cTWpmsqXmkyOtBLd4+TrYJqji86+Q/gLo/HpdVmgs2
+	 aU6un5eFTB3IM9gsVOHZOQPDNB5C2YbQXwvA+DXvwTpr5jjkrz0QnkGmM2/vM9YSuuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r0XOVL04;
-	arc=none smtp.remote-ip=209.85.167.41
-Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nli2cuZw;
+	arc=none smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FA73606A334
-	for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 20:43:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FA73606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E96C606A327
+	for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 21:16:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E96C606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r0XOVL04
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c3a2facce9so1488989e87.2
-        for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 12:43:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nli2cuZw
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6baa6f27904so35531a12.0
+        for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 13:16:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797453808; x=1798058608; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797455805; x=1798060605; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:subject:cc:to:message-id:from:date:from:to:cc:subject
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=d7TOFsg6mNSrk77dJP/twIOmXtEqP4vWo8X1S42CghU=;
-        b=r0XOVL04PozA4F1GyXidx0YO3xlmaTYMbVMUtU98ewOyex5UeOpQGk+pk2IdCUPzC5
-         k6frVCOxFORw4BCmlqklRHpMUIsPat4FgQT8QanKBtTlTG+8mJB3pPf5SSpzoloAeCuS
-         fqW0wA3lIMXhksjTIHHrkwEoIFQXg8Iby6J38aFiDOsqIPabf7AYZEtZG7QVXUnbBsYu
-         nAtw/raJ3wXUbD7aHiAuVfWvnI4e7xsukAUNehFbHeWXR7343t6MzBSJD9w4wfxoK9H0
-         B12pl+pQxQJb+Yucsjxk7mdF1hHsYzLZHYwVOJ5RwE7QMHWAHzEX81ADDiaKCj3ihVqd
-         tkLg==
+        bh=rKCFEp/E9d/7SuPHU3K7hJ9neld6UTeBMJhMXHfA2p4=;
+        b=nli2cuZwirouNx5dlPb7V9w4LjevTWD+DX4g/aFFRikQetxbwLTlKdTL/pMq4uObfC
+         irDj/5m6a8Z+o382EjrDy3HtHO4LT8NCr9XP6/snpwPD/mhGkW1QSSoCTVDM/tfxLo98
+         j8GR0mFN+XJ9c1av9oSbxjpi3LEjYuFyaX6UmBU1gzHK+wC1hqieeeFYZ6vjjrt8Vipo
+         D7JAcgxm45JdWM74xH6fHP50/AeRNzlmuUyNYoVtvj7BccNbFmyKpevTlta1F/9J/Eg1
+         9fmSjoI8069SBHRn2T4mKWjIxSgf0u4h1ID6Q0BLshlP+1FMuDG0YTjq3/DBL18oBQir
+         WhLA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797453808; x=1798058608;
+        d=1e100.net; s=20260707; t=1797455805; x=1798060605;
         h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:subject:cc:to:message-id:from:date:x-gm-gg
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=d7TOFsg6mNSrk77dJP/twIOmXtEqP4vWo8X1S42CghU=;
-        b=fUZ1VDA4LGiwn1VjBgxe3r/bRDy9mXVHK31J1R0qwOgVnQDZZwLtRRMstf30aKn0Ic
-         xVXVhjgw0pPRb4tWH5e3/AmrorCQvgSC5KZbgcir7YZa/E4Rt//j+LTZsC0cQgwONIBE
-         qXwzHh7IG/NHjAUtwuXk2lEVFdM1aHrnqdI3ZKaXME0mRjFP8S67luCj6vjVwUObVIcV
-         Uad0EtDoYyKs5Sgxaz2scg0ab10n5vyzdMWV2XZilbUEUm/c/DhlXpFIwgoMMO6xBqBC
-         e9vYVT2rvYJo5dHpIg6TWWC3Fr2OuMHXNjmfJ1eeOrmOXh/lCpJbTSWBpbTN3g0uy+sT
-         kaMA==
-X-Forwarded-Encrypted: i=1; AL+hErE0PpZHy3XfmgiG95IsbUrz1YqibNk1vSSjDCphpQ7G5iYFdp6A5icUmTOOwjqXrkOkCvYych16bw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGQH9LOLO3yZp+MpzALqP3AgGpM3VIDTTr5mAFp8qnFM+mJ75Ri
-	EtT5zmH2cxIO5qMBuPCwSlgKNz3fYoBmK4KUF7PoVyfDpqOrZU+WvqQb
-X-Gm-Gg: AZFdTZe38C2cGv9EyYgeXmpih/MhL9aRf15h6dPCYONvJ2i/iVZEQREcNE2ShqNZeAS
-	MLfg0yB8p61KVoa9Vg3DfVvqoWG5l6EFHccanaUtdSdb7ZtUDivNite2PtBGnM1Ffhhzbeewunn
-	de0EdMXpaGIVGOw7RyDnvDVbpyLeTJzdKyVMqEaSPAXbnKSCta9tP6SHrM7BHCR18UQEV3WFsLl
-	7tByMMSli8/uKmFvFe05BJ2tzmBcLD3LbbxCSadocUsDixi73JFhtlJ/mZfoDSQp5bYdixlNk+T
-	SWrF1KAr8YgYGQgnZClR8OaB1GkZl2i4RQsw+W7i3VNAzUy17x77OV5dLzwfPhGZxEwujoiHuYI
-	lzlex/6Quj0aNL/0CMHDnnGxjJt549HkOSyIUT2w4FOSRcPSWsi0JClXh8SKxkI2PGQkCh0ZsFc
-	S9mT4qoV+HaSJwEmupbM7Vmqfupi+XCYi3/OJxrsba65UuPYi2BY+yCI7kFozpEzRKl9fqWExgD
-	3SLP12FAOzJIJ820XEVCb5jbxRGRaHCwZIpDYGG05QANvjmKhsLAnMWxQxFx6Rny47fmoGENxTj
-	rkEpL7uztrSWvetXKmatKCzPjQYxNr4Caae5D5SHi4UUMIg60HCn7aq4sw==
-X-Received: by 2002:ac2:5bc7:0:b0:5c1:56f2:fdb0 with SMTP id 2adb3069b0e04-5c54dd26851mr842916e87.34.1797453808102;
-        Wed, 16 Dec 2026 12:43:28 -0800 (PST)
-Received: from ACME.lan ([178.184.250.4])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5403f2a25sm1378345e87.13.2026.12.16.12.43.26
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Wed, 16 Dec 2026 12:43:27 -0800 (PST)
-Date: Thu, 17 Dec 2026 04:32:24 +0800
-From: Nikolay Vostrikov <anergo@gmail.com>
-Message-ID: <153806355.20261217043224@gmail.com>
-To: Heiko Stuebner <heiko@sntech.de>, Ulf Hansson <ulfh@kernel.org>, 
- Finley Xiao <finley.xiao@rock-chips.com>
-CC: Jonas Karlman <jonas@kwiboo.se>, Alexey Charkov <alchark@flipper.net>, 
- linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Shawn Lin <shawn.lin@rock-chips.com>
-Subject: Re: [RFC PATCH] pmdomain: rockchip: Keep the RK3528 VO bus active
-In-Reply-To: <2810628439.20261215224919@gmail.com>
-References: <6b204afc.9fa2c45b.2241e9.e8ef@mx.google.com> 
-  <rLlFCASIQq-NxJPUcGQkCg@sntech.de> <2810628439.20261215224919@gmail.com>
-X-Bat-Referred-Message: msgid:2810628439.20261215224919@gmail.com?to=Heiko%20Stuebner%20<heiko@sntech.de>,%20Ulf%20Hansson%20<ulfh@kernel.org>,%20Finley%20Xiao%20<finley.xiao@rock-chips.com>&from=Nikolay%20Vostrikov%20<anergo@gmail.com>&folder=\\anergo@gmail.com\Sent&subject=Re:%20[RFC%20PATCH]%20pmdomain:%20rockchip:%20Keep%20the%20RK3528%20VO%20bus%20active&date=20261215224919&size=0&uid=11&baseindex=10&action=reply
+        bh=rKCFEp/E9d/7SuPHU3K7hJ9neld6UTeBMJhMXHfA2p4=;
+        b=sgLPTdThKFeMOAGJ2nYPRwChF+8qwYiYNOpA8KfsskPGyyvsJQJrzTcQDONt6XwtsI
+         3spQRt4NfNdOMbn/SHrZDUuRTSCmq8tPTBpd0regpo5MMSppVyYCcx6BD5gh0UnkgP/F
+         EEansmOpPhnPpuZAomaslOG/Pq0BcnznFXIfZu4QNoKBFdow0X07j39FlNCQfPf0fe6Q
+         AeT49CPhJ8CMQsXkryJTfLaZiy/YaJLSMgdix5MzmjMvFcRyC9tyeV3tARxOkVXl+/2b
+         mgId1moV06nesQY6LFEh7bsGB5MBRBF1ja7ANXDWbMqmCgRQ+MfDxl6nbQLyU9E5lYE2
+         z2YA==
+X-Forwarded-Encrypted: i=1; AL+hErGb7kk56LSswb59jcpM1BRK7hemyrhJnfo5ZyxVpsAMNnytT0WXZ4ZFL4cxUC0C5viDZdKHwLVvOQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEjjmFK+anNnqDdrEJBEEQsa4xC/H+sFVt27FkKrsh4R0r8Hb53
+	uFLQ09aWKGRH8Q9n+45CsFmDayjJm7Z9cWGh2wcOwsXUvMvPKAPhe0td
+X-Gm-Gg: AZFdTZczls1CHVNyHmI4X6cHRHjlgJGObu+AIvJ6g0inAkDb//3S/ST/PRUyIDUoUtX
+	OLFVPjMskQV7pBOTx7NMnQ9njgjBCaWssWaV6IWmNsIqYbzPk0LAjS5bMsFUR5z1EDFx17LOkhw
+	ZVXQk1cTYnbOFcXqK+UxUfo1lZbPvaRDFLewapoz2ZrIJixNHHWh6T+a135fmGrA8pfKeahRGFw
+	qH+rAq6xk2E04ZTDJtXnXKb1n2BQlubw0dDaZACvba4zmRCyM/Q3XkyNel1ygJ95Y74MhSzHCl5
+	ebSdsyyPDv4/OOBq7kYGVDXqXOtoJtoZkggLtqed9fJmxLXJqrs4TiFUyA2XOPMSFmRsZ2xBJ4D
+	WD0xpzP38AyLEr4pT+vR8vQu9CZrdpcBg4CI2RhICDbIi4OAnioZpfwwl4dfdw3BABqceRiL1ew
+	m8kJOErpSzvu+d3izIW/YzeRi+n+lACmh52NFaI60r06kwysV03G3dwvTLBgr/f+2zjfHq4XCwL
+	CiYX0OnHaXK242h+uPL4ncDbTMGv2X1ZhSLsOg+ZYf7fQKWSPVm+u+jjtOftw0fdNbrKYs/6GnN
+	CouYi4Uu6MFk/N1WLpTWaYnuI/PSol+8nUf3DYE+nNxQPg5j
+X-Received: by 2002:a05:6402:1ed5:b0:6c8:7f3a:5a09 with SMTP id 4fb4d7f45d1cf-6c95e0c462dmr2609217a12.1.1797455804448;
+        Wed, 16 Dec 2026 13:16:44 -0800 (PST)
+Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805650fc9sm2297661a12.11.2026.12.16.13.16.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 13:16:43 -0800 (PST)
+From: Wadim Mueller <wafgo01@gmail.com>
+To: Jie Feng <hjf3108@gmail.com>
+Cc: linux-wireless@vger.kernel.org,
+	arend.vanspriel@broadcom.com,
+	zajec5@gmail.com,
+	johannes@sipsolutions.net,
+	ulfh@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	florian.fainelli@broadcom.com,
+	william.zhang@broadcom.com,
+	anand.gore@broadcom.com,
+	kursad.oney@broadcom.com,
+	bcm-kernel-feedback-list@broadcom.com,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622 802.11ax MAC
+Date: Wed, 16 Dec 2026 22:16:39 +0100
+Message-ID: <20261216211639.224928-1-wafgo01@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CABOQOSUQ4Kd4nuE=zg-kZBw_NrmakvGDr8Vk1N-U53nrcmJBPw@mail.gmail.com>
+References: <20261213113411.2139181-1-wafgo01@gmail.com> <CABOQOSUQ4Kd4nuE=zg-kZBw_NrmakvGDr8Vk1N-U53nrcmJBPw@mail.gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -103,41 +115,38 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Heiko, Jonas, Alexey and all,
+Hi Jie,
 
-I'm withdrawing this RFC. Moving VBUS control to usb-a-connector
-as Alexey suggested [1] lets the NanoPi NEO3 Plus (RK3528A) boot
-with the stock VO policy on v7.4-rc7 and Linux 6.18.67. I backported
-fc12cd6bce1d for the 6.18.67 OpenWrt build. USB 2.0 and 3.0 hotplug
-and reboot with a USB SSD attached worked on both kernels.
+On Tue, 15 Dec 2026 23:25:49 -0800, Jie Feng wrote:
+> Doesn't make sense to have two people send it. You can add my
+> signed-off-by for the patches I put on openwrt.
 
-On v7.4-rc7, the USB2 PHY used to detach when its probe deferred,
-briefly leaving VO without consumers. With the new DT, the PHY stays
-attached. The trace shows genpd skipping the first power-off
-because the PHY isn't suspended.
+Thanks. Then I keep sending the bcma series (v2 is [1]). In v3 I add
 
-I also tried Jonas's suggestion [2] for VO alone with the old DT.
-Clearing GENPD_FLAG_NO_STAY_ON kept VO on across probe deferral.
-All four normal boots and all three with fw_devlink.sync_state=timeout
-succeeded. By the time sync_state() cleared stay_on in the latter
-case, three consumers were keeping VO on.
+  Co-developed-by: Ho Jie Feng <hjf3108@gmail.com>
+  Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
 
-One hardware question remains. In separate boots, 1 ms after
-requesting VO idle, reads from PMU_CRU, PCIe_CRU, PMU_GRF and
-VO_GRF each caused a synchronous external abort. SYS_GRF SOC_CODE
-still returned 0x42554c4c, but the next read of BUS_IDLE_ACK
-(0xff601120) faulted. All reads succeeded with the same delays
-but no idle request.
+to the patches that overlap with yours on OpenWrt:
 
-It is still unclear whether the VO bus must be active for the CPU
-to read BUS_IDLE_ACK on RK3528.
+  01 dt-bindings: bus: Convert brcm,bus-axi to DT schema
+  02 dt-bindings: bus: brcm,bus-axi: Add BCM47622 WLAN subsystem
+  04 bcma: Translate core addresses through the bus ranges
+  05 bcma: scan: Fix core revisions of 128 and above
+  06 bcma: scan: Skip cores with slave port at address 0
 
-Thanks for your help,
-Nikolay
+If you want to be the author of one of them instead, tell me.
 
-[1] https://lore.kernel.org/linux-rockchip/162956978.20261216234104@gmail.com/
-[2] https://lkml.iu.edu/hypermail/linux/kernel/2604.0/07434.html
+Could you test v3 on your RT-AX55? A Tested-by from a second board
+would help, I only have the RT-AX56U.
 
+One open point is the compatible: you use brcm,bcm6755-wlan-bus-axi, I
+use brcm,bcm47622-wlan-axi, like the bcm47622.dtsi. I keep bcm47622
+unless the DT maintainers want it different. Is this fine for you?
+
+[1] https://lore.kernel.org/all/20261215223908.177979-1-wafgo01@gmail.com/
+
+Thanks,
+Wadim
