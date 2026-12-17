@@ -1,118 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797503467;
-	b=QYuDYqLAwTRcX/ngXaNzbpPv/LpgyPoit0mnor9YSwjwvTjl0F/BD4c6i8lxKSnZZmgY
-	 ca2O/3zo5JdtnOhrHC+5GoiHWIu1cMiV7hfOz5rB14n64wngb17nj++aNlfuXWpUPzoXe
-	 5S8f1g4VDKfFyq5GUNX/Rzt2FGaohsM1IDtvNyfHk9kpj3pxlA0Y9OcNkPqi8JXlpiSqR
-	 lUKT26w7FvcD//lODXrNcqo3AREV07Y9Ds2SgXlbotZw4COqL9OY0Rcp1EC4kd+fViImS
-	 EDigLzQBsk/Z5eAoEVi7itXexoVd9avKefWPINp6xUe9aEvkadIA70JpBM+beInx4Bg==
+	t=1797504678;
+	b=arv2D5hVaftET4dgclE3e9anXrf3kOXUZdp5q8cWxj2VV8wAPzbHZ7axNj4EYcD04tdS
+	 bppbe9EOBGgBFZJjP47zP9xUEfen+dKppNmq3zz/3dO38L/wQm0ppruYT/LKgnywIo26i
+	 ceTEhMUN11MJ+IIsE/XKxNCPeBQ/Rfo9sA1m7NqLBZUH5XopP6/eivojzz7t2Q631Snyf
+	 yEd2eCis4w1lIoO0P2v2s3DMOuAVsL3rJT9jMb3yF1XAOfkFLpNi1RULsRtzxlA7OEQzQ
+	 rLEDE6jGECvuvMULd/Iydcqad2UjvP3+HFW4yvyloO7Pq/Lwa1wNMUSgaoFntcoqMlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797503467;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 X-Change-ID:Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=GyJ8NA9l53YaYWbbMU8Qjz8CLkcvlqEMb/q1hfEI8Rk=;
-	b=kb3Dex+NzeOj2z2wCZtqem/tPQBnuIhbewvyOWkAUz2XsB4MaFNGzMbMXi2lc49gxQNr
-	 oKmf2ZUrlK1LgC/oDTjXq5C6Lb1dVFWzJaxjhPL7fFuG7rCZh0rp5XSoprYsKaBc1BLqF
-	 uPJPsGjEUr5rUS5nYjccKtTQXpUHQXNkVWvQIqjuoMMdp6+dRZBDlzRaP7iz9axuRaaAO
-	 U1qPDsV2XaDj9k8Te5SK31pXZKlbP19S5ZRI/k1zilW6QsTs4QkugyVqhT6RFS0aSHZg0
-	 Lr7hvusYP+qYBn0ulTCkl0CEVqC3e0CiRLO/1lqPVDtA1gloTWLh2YhmeE0DqRJvmaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504678;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=229N9g/gPI4/CBrCpBeybQXCI2y/zl4Dystgn/7BvuU=;
+	b=ZXkvejCOPhF4F5EY38Br24DBmbRCefsgqn2AuTHcHeUCsC26RSVzzxQuhyHoDwi86spv
+	 xm7Iu4UwyHDRTFDGhxxD64i+YaTMPQuT6RUF3KMBn3KQDTQb8WNWV2shXABuzn8V21c7G
+	 31K5xRglmM6VubgGA6xnZ8FqVquatyx9fSCnMkcGGKE1Q0gW81QMQSSmLKUb9STdYghCh
+	 VkI0F7QO5fEVunBegMem43NJ6O4oJxlE5RUWL+8KUy5hoIIgHaP9D8WsoG9S0VDYPr3pY
+	 mXYyRtBRdH1n1OmdNwmaPGjhOtEdP78lCKP6tAowAfKdMHuYIf/RXY9+0fTOtKkKbAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AS4QaAm2;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Cd2SFyei;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qVPkb9Xg;
+	arc=none smtp.remote-ip=74.125.229.132
+Received: from mail-dl2-f4.google.com (mail-dl2-f4.google.com [74.125.229.132])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4077C606A32C
-	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 10:31:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4077C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D1F1606A332
+	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 10:51:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D1F1606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AS4QaAm2;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Cd2SFyei
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7bkU11417597
-	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 10:31:05 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=GyJ8NA9l53YaYWbbMU8Qjz
-	8CLkcvlqEMb/q1hfEI8Rk=; b=AS4QaAm2ZFyeuveG1dBo5FQxN1AETuPjEHSnXK
-	oNX5qU8V6RV8HudRledw0dT1mdRQIuJRHOYSakpzozRz4GpLvxix5e5t7yhEHqsA
-	5EbL2cD+mjxeCAKgpYYC+ENH3JkHN5VjsH7sK83PI7hi0wMZWhfh9/1FbzWSReo3
-	i2xwfQjGI/UW4ZU1ABZse56ku9tDR6yBleg7LwpE47N7+Ay7RMmjjHwMPeUiA2q4
-	raBRVr6sMALHmPspW8R9CCPbgk5r0HJvuJUZq/lbCp10GEE66UeKqxhYqMQhGGjC
-	LAQ8gqySzmw8xi56houTC8Zg9p6XgLPLQDA6cwWb/kYfE6zA==
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm9nxs5pe-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 10:31:04 +0000 (GMT)
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cdaf2073b0cso449072a12.0
-        for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 02:31:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qVPkb9Xg
+Received: by mail-dl2-f4.google.com with SMTP id a92af1059eb24-1b5e3f5d33eso306889c88.0
+        for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 02:51:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797503464; x=1798108264; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GyJ8NA9l53YaYWbbMU8Qjz8CLkcvlqEMb/q1hfEI8Rk=;
-        b=Cd2SFyeiYyIeqMeD/vZvkaSmDmai3i8mw74/IecRVmFqIvlus7agiRPODIMe2Ws4yR
-         wV1jA+QQmaLEefgE9rDja2LMAUAkQDVZdRJKgXKZKmF5wvjt496KQLlzVLL6R4A8rQrs
-         wENqXK9+TUjUHzJOaiqKbp5iRVEZZhbGQpe9uckZxFOhZFP0423xfPjSB3jXQDtEcGD7
-         Oa37h+PutmYfo3XtrrWGs0qH0r/2UW1xDfjBBKB0pXYaahRqtQtvI1W4AUxMw+bAstDc
-         EQdC/plmmyLJn9jODEQm/gMH6fIYQjlSw9CKG0aeEwYz/8zSUvFNHB2gXlxpsG/7OboO
-         2How==
+        d=gmail.com; s=20260707; t=1797504677; x=1798109477; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=229N9g/gPI4/CBrCpBeybQXCI2y/zl4Dystgn/7BvuU=;
+        b=qVPkb9XgFd1X9hWYwKGKgh4G7WzgH4GrdwtQX+4s5zGRJcRiAc1+s90e4ovKyR48Fb
+         yIyIJikx8iz26ksVusyP+M8j5HLyNJJ9X5idCxnu1amEy/dheiCIvKzV9F+Nkb71AFkR
+         6DUk+XnTjg3eDdq5d2TMtIN/yYyA1COBV7b7sWg//UdUcsQt1pYS6VmsyGp2Im09FHS3
+         AsZ6FT5xtuD8j1OJb9T8OJPnl+kqmhsMh1FeRkaTEcedSgm7pkse69RowtF7oCCLB/Dz
+         QPIG0wj13rxlV0CFXEQ77awO2Iv8L8b5lEca1sUTiJP3nkD8WwvZEmWglBrYZpAlGfYF
+         1f3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797503464; x=1798108264;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=GyJ8NA9l53YaYWbbMU8Qjz8CLkcvlqEMb/q1hfEI8Rk=;
-        b=hKx+VeXZ3d10X9YW4paKs/ojkylSsx2hz3wUf024UKDKfOBZm4Cf62Y1REW9/btQqr
-         cDNOsrEVfi1RlJPX6Emnzwur1NB9AFmBf6x1vaehXmP1kMLxtRsoJoP0FdnXgaj3I8I+
-         BKqHePQcm5yCPRmbosCItoDyxccP/q4l4atsIGDvCVyZtFVSwy0AVewiey21L7AwBqXb
-         rZymbIq/t4hBT8h9Y5LS1oAWYS55OCqNYdtGDAtq3z4GXgmlWeR19lGEYfVzeZJKjCY2
-         fODqnVd4U/NLpe/hMv44h8Jqhaa+ZjYN0p/r6DyKpQJ3k9GL4EZPOudkIjcoyKC4jgHJ
-         D5Og==
-X-Forwarded-Encrypted: i=1; AL+hErEkihvB8q7Ax5M/N6qRLkkPrmqT+3RexfopWuGpOE8HTFeuCr1H6go2kWbsB2RoTjNbuP1yBnkl4w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGsR874yLvlP3rdNsj+oK7mNYRusTf2e6lynjYyxmoN22bP4jRB
-	5hgLwucCk6h0GqMB1QujBfBNf/tlCglDqal8x+OV4zB2IJYSLeWTPoRK5fX2ohTuXF/ECnxd+kB
-	ZdT2PfxKWcxE0yc5e2wosYag1aiTPTfSVzi18S1oGLQzeKvMnZI7NY4XfSmkMZg==
-X-Gm-Gg: AZFdTZdLk1pF4F2Cxi/P/Jw9qt0BHtsP+V8kCyYvNdP2dJQYa/EUkaCPhLJ06dZLz6C
-	e+/T8rw050/Qb5fDedj6C462ltyIYttYTJDAXRCPBXwshlreAVu5yF88OtSeCTeQ5KYO+derL4H
-	S1DsXn06vecCz24jaEbVONhd7hQOTcnmWvmip89J/YBoxhn39sCRq0Q/e06iUBYtA0OoXrDUd/4
-	hONbTdy0O/I3zO8C8Uict+PCihKTbpvzzfNVrKWq7j2VHO4nBLUrfrrMFs1/BRi83VQHEtnSRSx
-	DHHKGD3jy+h37vWCcGiJVM1IqJgy6fz+QBQ21AHwDKp2CMDeIQmHnuxkyhyiFflrHk84K1gmQme
-	4k/v9rpYcFty5SRuDlxgs92dtOQobSqvoCIvQTDch+Cr2aaqaa34hRpfNqSBo3jh590vTL3BiMG
-	hl+LnVuZ+cWWo=
-X-Received: by 2002:a05:6a21:6104:b0:41b:8232:60db with SMTP id adf61e73a8af0-429e8f8cbf5mr1566984637.38.1797503463512;
-        Thu, 17 Dec 2026 02:31:03 -0800 (PST)
-X-Received: by 2002:a05:6a21:6104:b0:41b:8232:60db with SMTP id adf61e73a8af0-429e8f8cbf5mr1566936637.38.1797503462462;
-        Thu, 17 Dec 2026 02:31:02 -0800 (PST)
-Received: from QCOM-utBXLfHQRa.qualcomm.com ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3dae6372esm5533964a12.7.2026.12.17.02.30.58
+        d=1e100.net; s=20260707; t=1797504677; x=1798109477;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=229N9g/gPI4/CBrCpBeybQXCI2y/zl4Dystgn/7BvuU=;
+        b=UmKOHtbCayQM8HOZQz/E3dUJfLaM3sehGHZAbz8nYmmo2eqq/mZsJTFFejsz0REHVg
+         pE7oIcsdWL9ecVolpyDm8PH3WdBBAhU04v0gF9mJIl5xzLC03/xvKHEqsJMlPWP2bVBf
+         KfgTk/7PStVekQLiqCkrN3a5DFWmFSVOBzwGpx2LX/ucbkxmv/A4K3K9S5THPoOt/oQq
+         OMRij2rE3I/XACfD782luXwlVh+DJU7QwzH7/0QIHlXRLFic9Y24EiylpYwjMLyzU4Ry
+         6sUm6cD74QsyYw53kD5vivWy86QkJFdbb9eOMFzYvHbRlCnRCH2TJh1xNQEpcg/9t/zx
+         tTpw==
+X-Gm-Message-State: AB4q+uHSt/WkruayU0MZUHzNK4HieFc0WqbbBPaySrXJ8jF/WvlYIqAe
+	wC62FfdL/ERhkbo7szVYHLYZ78pS7/Q8hPTohJuJpJqm7LXrbqy/MP0YzvyKmyNjgabbUJLwMag
+	=
+X-Gm-Gg: AZFdTZcd/U/rr/Y9l+ZCNQsgRKulkT+UqhnvcZmzyUW9AaSV+5/BBHMrQS/1hgCnx4E
+	EyIZbF9C29GmMKcAWN2DhGFu1Jn6JD0om+smy3fuYa2ijf5DcTK4bsGbEI+iR9ss75HMisPX6R4
+	OM9j56s6fdh/yU0Q4EtgMZxnafWXutdzZYksARzJ8D/G7iU1dwDBgXlqs8YQXRXL9fXtX/XGyzo
+	tBwl4VdXQLsD7XeJqJ2FrQrfPMcJ2XtwPU1yaHaXjaZVuxQZWD60LHB0q6p0fpL8a2CjJJu7tG+
+	PkcKYe2W0SZa46Sx3ozK0djO8cek9nTeG0ZhTDUMwUJZKDGhUVuj+3T9LoZrmGWkWZJthIzN8al
+	HEKYYz/CcTVe133bZjWPTMXnmiX5Q0pYkdFMgPeCRd/btvx2aKYp8Y3DBeRLM+M1lmwxo0kVktl
+	DGsBptzWGSmsn6NArrozVxcnJoMemPeMMmyuAOlBnM8hGAuNl8/cMSDRUzOJil45U1/abOeOP7q
+	4QTIAuWFZsJ1SFRG1gB+dgKLxTpXD7SGSWmykKzMUu/Q5qRKqm0A+KHFyXhRPCOPzOUcfTnuSYl
+	WAmOVYf+HnW4tT+l5YtMR1mvuNCbPsu/2ESh23VeURvIhg==
+X-Received: by 2002:a05:7023:e55:10b0:1a7:78a3:bda8 with SMTP id a92af1059eb24-1bc0c20407cmr1379176c88.27.1797504676849;
+        Thu, 17 Dec 2026 02:51:16 -0800 (PST)
+Received: from MS-A2.. ([38.71.27.225])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b783dc76c5sm16468456c88.0.2026.12.17.02.51.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:31:02 -0800 (PST)
-From: Guo Chen <guo.chen@oss.qualcomm.com>
-To: "Rafael J . Wysocki" <rafael@kernel.org>,
-        Viresh Kumar <viresh.kumar@linaro.org>,
-        Lukasz Luba <lukasz.luba@arm.com>, Pavel Machek <pavel@kernel.org>,
-        Len Brown <lenb@kernel.org>,
-        Vincent Donnefort <vincent.donnefort@arm.com>,
-        Matthias Kaehlcke <mka@chromium.org>
-Cc: "Rafael J . Wysocki" <rafael.j.wysocki@intel.com>,
-        linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v3] cpufreq: Do not mark the highest non-boost frequency inefficient
-Date: Thu, 17 Dec 2026 18:30:56 +0800
-Message-ID: <20261217-em-rank-boost-separately-v3-1-77890e92fa36@oss.qualcomm.com>
+        Thu, 17 Dec 2026 02:51:16 -0800 (PST)
+From: Li Ruijian <li.richking@gmail.com>
+To: Sebastian Reichel <sre@kernel.org>
+Cc: linux-pm@vger.kernel.org,
+	Linus Walleij <linusw@kernel.org>
+Subject: [PATCH] power: supply: core: Fix VBAT-to-Ri interpolation
+Date: Thu, 17 Dec 2026 18:50:50 +0800
+Message-ID: <20261217105111.1325580-1-li.richking@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
@@ -123,163 +93,103 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Change-ID: 20261029-em-rank-boost-separately-a7e7c7d78058
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=fO2sTpae c=1 sm=1 tr=0 ts=6b23b9e8 cx=c_pps
- a=rz3CxIlbcmazkYymdCej/Q==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=IcNG6acmrR8L3l7dkBAA:9
- a=QEXdDO2ut3YA:10 a=bFCP_H2QrGi7Okbo017w:22 a=FO4_E8m0qiDe52t0p3_H:22
-X-Proofpoint-ORIG-GUID: lBEX0c3K49lEWwuhlklL_p9lzo9GxfJy
-X-Proofpoint-GUID: lBEX0c3K49lEWwuhlklL_p9lzo9GxfJy
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0MSBTYWx0ZWRfX4D5oZNK5Gz1v
- lMe9yfnkHyAlZGkDJ3GlbvEmHWRCva4p9m3qzKYidMKN5KHCImLorBctQUiIeRN21xdj/S7HSVt
- D6VOx0yfPWg86TdcMnwEZ64afOc2NvlSfV8U2BII1NblDt51wUnvn9bcsuqdDDGegqSLcrrpxeP
- TcYRrMGDh4S2AQNuBMSe4hEtY7wdHHs0Vlgm+tvZmZnV1rbcYLH6hvdEBfcVxjce8Kjy6GiGh3H
- qmx/yppeOThlv66WDdO04yADO9HhX+KZJ8JiCbjL9YUfpOgPW5hgiK/LSqoQ+nBsbCgKRVlmZ0E
- v9GVPR+8wmuGpu6PWs3A+Sr7yf2wrRr3DWfz+f8v4a8EFF18KyrmM1M6Vlyi8gD5Hiy154aosOX
- TWre8+JjOhQthnAMsBUCq6gYSqAgreLOCt+pOb7eQ/BgckYca9Dm4+vaMTuI2VMlnA8VH9hRyIw
- L2z4Q+w303KjiMRW+sg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0MSBTYWx0ZWRfX/09Z8ALigWj0
- bpHD25udSS5C/P3PuTwSYD233qKwW9gEbY4IsR54bvlS5Kn1FvgC35NprNxkeaPu7l6Scf2hpKv
- 3qVN0LWRfj8n0dkX7LbrOJaDhkkcZyw=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 suspectscore=0 clxscore=1015
- phishscore=0 bulkscore=0 malwarescore=0 spamscore=0 adultscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612170041
 
-The energy model ranks the whole frequency table, boost frequencies
-included, so a non-boost frequency can be reported inefficient only
-because a faster boost frequency has a lower or equal cost, e.g.
+The AB8500 fuel gauge uses power_supply_vbat2ri() to compensate for
+the voltage drop across the battery. The lookup stops one row early
+and returns the last resistance throughout the final interval. At
+3.65 V the Samsung EB585157LU charging table gives 565000 uOhm where
+interpolation between 3.6 V and 3.7 V should give 534500 uOhm.
 
-  3.9 GHz  4.0 GHz (cost C)  4.1 GHz (boost, cost C)
+In other intervals, the product of the differences in microohms and
+microvolts can overflow int. At 3.775 V on the EB535151VU discharge
+curve, 100000 * 25000 overflows and the helper returns 169101 uOhm.
+That is below both endpoints of 205000 and 305000 uOhm.
 
-With boost disabled 4.1 GHz cannot be selected, but 4.0 GHz, the best
-selectable frequency, is still skipped by governors that round down to
-efficient frequencies (e.g. ondemand with CPUFREQ_RELATION_HE), which
-land on 3.9 GHz instead.
+Search through the last row and clamp to it at or below the lowest
+voltage. Compute the product in s64 and use div_s64() to preserve
+truncation towards the low-voltage endpoint for either slope.
 
-Make cpufreq_table_set_inefficient() refuse to mark the highest non-boost
-frequency inefficient, returning -EOPNOTSUPP. It can only be inefficient
-because of a boost frequency. In em_cpufreq_update_efficiencies() clear
-EM_PERF_STATE_INEFFICIENT for the refused state so the EM view, used by
-EAS, stays consistent with the CPUFreq one.
+OpenAI Codex found these errors while checking battery conversions
+and wrote the fix, tests and commit message.
 
-Fixes: c8ed99533dbc ("PM: EM: Mark inefficient states")
-Signed-off-by: Guo Chen <guo.chen@oss.qualcomm.com>
+Fixes: e9e7d165b4b0 ("power: supply: Support VBAT-to-Ri lookup tables")
+Cc: stable@vger.kernel.org
+Signed-off-by: Li Ruijian <li.richking@gmail.com>
 ---
-Changes in v3:
-- Fix it in CPUFreq instead of the EM, as suggested by Rafael:
-  cpufreq_table_set_inefficient() now refuses (-EOPNOTSUPP) to mark the
-  highest non-boost frequency. Drop cpufreq_table_max_nonboost_freq()
-  and the CPUFreq lookup in em_compute_costs(), so the EM no longer
-  reads CPUFreq boost data.
-- Clear EM_PERF_STATE_INEFFICIENT for the refused state in
-  em_cpufreq_update_efficiencies(), so the EM view used by EAS stays
-  consistent with CPUFreq.
-- Retitle accordingly.
-- Link to v2: https://patch.msgid.link/20261103-em-rank-boost-separately-v2-1-5a13d1b38d37@oss.qualcomm.com
+Tested on next-20261216 with a temporary built-in KUnit suite.
+Enable POWER_SUPPLY, BATTERY_SAMSUNG_SDI and KUNIT. Fetch each of the
+six profiles with samsung_sdi_battery_get_info() and call
+power_supply_vbat2ri() for both values of charging at every microvolt
+between the first and last rows. Check against the line through the
+two surrounding points, allowing truncation toward the lower voltage.
 
-Changes in v2:
-- Drop prev_boost and keep all boost states efficient by resetting
-  prev_cost for them, as suggested by Lukasz.
-- Retitle the patch and reword the commit message.
-- Link to v1: https://lore.kernel.org/all/20261030-em-rank-boost-separately-v1-1-238a6b2bb888@oss.qualcomm.com/
----
- include/linux/cpufreq.h     | 30 ++++++++++++++++++++++--------
- kernel/power/energy_model.c |  7 ++++++-
- 2 files changed, 28 insertions(+), 9 deletions(-)
+On both x86_64 and i386 under QEMU TCG, 1738262 of 9959012 results
+differed before the fix and none differed afterwards. Also checked
+one- and two-row tables, missing data and factory resistance fallbacks.
+No physical battery or fuel gauge was involved.
 
-diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
-index d3d0d9d02aa4..5dcbf0ed403f 100644
---- a/include/linux/cpufreq.h
-+++ b/include/linux/cpufreq.h
-@@ -1131,28 +1131,42 @@ static inline int cpufreq_table_count_valid_entries(const struct cpufreq_policy
-  *
-  * The &struct cpufreq_policy must use a sorted frequency table
-  *
-- * Return:	%0 on success or a negative errno code
-+ * Return:	%0 on success, %-EOPNOTSUPP if the frequency is the highest
-+ *		non-boost one, which is never marked inefficient, or %-EINVAL
-+ *		otherwise
-  */
+ drivers/power/supply/power_supply_core.c | 30 +++++++++++-------------
+ 1 file changed, 14 insertions(+), 16 deletions(-)
+
+diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/power_supply_core.c
+index 4e8657f06bd0..2677c6fc7ccf 100644
+--- a/drivers/power/supply/power_supply_core.c
++++ b/drivers/power/supply/power_supply_core.c
+@@ -22,6 +22,7 @@
+ #include <linux/property.h>
+ #include <linux/thermal.h>
+ #include <linux/fixp-arith.h>
++#include <linux/math64.h>
+ #include "power_supply.h"
+ #include "samsung-sdi-battery.h"
  
- static inline int
- cpufreq_table_set_inefficient(struct cpufreq_policy *policy,
- 			      unsigned int frequency)
+@@ -1186,9 +1187,10 @@ EXPORT_SYMBOL_GPL(power_supply_temp2resist_simple);
+ int power_supply_vbat2ri(struct power_supply_battery_info *info,
+ 			 int vbat_uv, bool charging)
  {
--	struct cpufreq_frequency_table *pos;
-+	struct cpufreq_frequency_table *pos, *target = NULL;
-+	unsigned int max_nonboost = 0;
+-	const struct power_supply_vbat_ri_table *vbat2ri;
++	const struct power_supply_vbat_ri_table *vbat2ri, *low, *high;
+ 	int table_len;
+-	int i, high, low;
++	s64 delta;
++	int i;
  
- 	/* Not supported */
- 	if (policy->freq_table_sorted == CPUFREQ_TABLE_UNSORTED)
- 		return -EINVAL;
- 
- 	cpufreq_for_each_valid_entry(pos, policy->freq_table) {
--		if (pos->frequency == frequency) {
--			pos->flags |= CPUFREQ_INEFFICIENT_FREQ;
--			policy->efficiencies_available = true;
--			return 0;
--		}
-+		if (!target && pos->frequency == frequency)
-+			target = pos;
-+
-+		if (!(pos->flags & CPUFREQ_BOOST_FREQ) &&
-+		    pos->frequency > max_nonboost)
-+			max_nonboost = pos->frequency;
+ 	/*
+ 	 * If we are charging, and the battery supplies a separate table
+@@ -1214,23 +1216,19 @@ int power_supply_vbat2ri(struct power_supply_battery_info *info,
+ 			return info->factory_internal_resistance_uohm;
  	}
  
--	return -EINVAL;
-+	if (!target)
-+		return -EINVAL;
+-	/* Break loop at table_len - 1 because that is the highest index */
+-	for (i = 0; i < table_len - 1; i++)
++	for (i = 1; i < table_len; i++)
+ 		if (vbat_uv > vbat2ri[i].vbat_uv)
+ 			break;
+ 
+-	/* The library function will deal with high == low */
+-	if ((i == 0) || (i == (table_len - 1)))
+-		high = i;
+-	else
+-		high = i - 1;
+-	low = i;
+-
+-	return fixp_linear_interpolate(vbat2ri[low].vbat_uv,
+-				       vbat2ri[low].ri_uohm,
+-				       vbat2ri[high].vbat_uv,
+-				       vbat2ri[high].ri_uohm,
+-				       vbat_uv);
++	if (i == table_len)
++		return vbat2ri[i - 1].ri_uohm;
 +
-+	if (!(target->flags & CPUFREQ_BOOST_FREQ) &&
-+	    target->frequency == max_nonboost)
-+		return -EOPNOTSUPP;
++	low = &vbat2ri[i];
++	high = &vbat2ri[i - 1];
 +
-+	target->flags |= CPUFREQ_INEFFICIENT_FREQ;
-+	policy->efficiencies_available = true;
-+
-+	return 0;
++	/* The product of microvolts and microohms can exceed S32_MAX. */
++	delta = (s64)(high->ri_uohm - low->ri_uohm) * (vbat_uv - low->vbat_uv);
++	return low->ri_uohm + div_s64(delta, high->vbat_uv - low->vbat_uv);
  }
+ EXPORT_SYMBOL_GPL(power_supply_vbat2ri);
  
- static inline int parse_perf_domain(int cpu, const char *list_name,
-diff --git a/kernel/power/energy_model.c b/kernel/power/energy_model.c
-index d19a65461ae8..ca4b369e3e07 100644
---- a/kernel/power/energy_model.c
-+++ b/kernel/power/energy_model.c
-@@ -510,11 +510,16 @@ em_cpufreq_update_efficiencies(struct device *dev, struct em_perf_state *table)
- 	}
- 
- 	for (i = 0; i < pd->nr_perf_states; i++) {
-+		int ret;
-+
- 		if (!(table[i].flags & EM_PERF_STATE_INEFFICIENT))
- 			continue;
- 
--		if (!cpufreq_table_set_inefficient(policy, table[i].frequency))
-+		ret = cpufreq_table_set_inefficient(policy, table[i].frequency);
-+		if (!ret)
- 			found++;
-+		else if (ret == -EOPNOTSUPP)
-+			table[i].flags &= ~EM_PERF_STATE_INEFFICIENT;
- 	}
- 
- 	cpufreq_cpu_put(policy);
 
----
-base-commit: f1ac44c32cba88ad65dcecd4a279661d14e93651
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
-change-id: 20261029-em-rank-boost-separately-a7e7c7d78058
-
-Best regards,
---  
-Guo Chen <guo.chen@oss.qualcomm.com>
+base-commit: 7689e5ba871e9f586cf016f475187f3a31f645bd
