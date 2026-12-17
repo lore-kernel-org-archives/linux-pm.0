@@ -1,75 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797478130;
-	b=jXAemKEEjwWQXelyBkOnBalbFbqVEOouqWKzGi0xsZFp4qgDehiUJeQdBfkUxlNPk7Po
-	 Sxm5bZXuHbqlSBOBfdsYfHDCcnvjHwflaUVz9sX+Ji2t8/yxf8mOHN/92xUgtQnSg0VGT
-	 /nfqOa+NPZQpbVGq058ro4BkGkO7sxU2KYFTz4T4+eD60u37eEdwvw7KPD/43kOkRYI/Y
-	 mid2Q6s3IqxiWdPUzD5WX5051QJOG9Poe06/yN4G6uVAQjeh7EPWBoScyGF7iJUj0J+wj
-	 /hL/er16LnDMCcLuR4zNQV/LohBpJ85Omdy1AN6uhcndRqc6Y9zkgKfAlz54SDBs53A==
+	t=1797487776;
+	b=pf0HCOHD0+NBkNJv43r4RKZQdUz3U7kNehlN8jJreVz7c1hjYgBQAARUv+aM1wLadXpF
+	 ViTdjCoxHI3AG99k0SFux4yHfYROeAEu8dWpeme5jPT1ZLZUrojtwakAhDvrTF637HOMw
+	 rpBXEAR3rZHJC8p9WbaEUSByIpXdeosn/ZjrrgyNfitkHAVzcraZZHDB9N83RE6oDiTxY
+	 HsWnVSv/zPjBXsrb+hkM0DsDHveY/v3RdDH6M9+Os4gsNVji6g8Z35dn1JmzfYi0XWe1K
+	 pWasfv8eKd1pw/JULD4tMGFdVC8h+pzl7fCYf3x/KKFJy61LpaPEkx4QxKvku0zgYEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797478130;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797487776;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=+eyLAsfERB5K1AVHdsIMwqWQbog2pafH52Fr9PUMBlI=;
-	b=Z4oCpuLQyzRvt4hBsdnmwu3R7uyS4aoQuoQjKUjkVAbGVaUaBhFMS/b8p1BIMnCglJtl
-	 J42BQbznNwk4ZknSeLSg+1vXo+y+UGSfc19C3BqcnNPMbVmVAi21ujuMl4taLPC216/hb
-	 jo+FXREdRCqmH+0DVzg4plnecIDEFxh+cgtRd2MaMVCWMghBIGS0HRfT/MiMANX9lczuV
-	 GBHdvdtBhKoJzBE+Ww53oUbVfe7aZxzSPIgC4BEYsN/7ot9ThotY6RyIw6vOpqUHSy3hc
-	 ZM+qcZWjYMbLfVL3+VQD9WPSBmJcTtTyF5wbU4YqXoL45AiMTwxikjgICBNa9CqNdUw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=e/KPdKTWD7gvaXxQ3Qu7KRvR48ZwJnapUNxKUdyoVCI=;
+	b=YmlUjwlVd/spApHRZx1gD2qy1okjLocVhNfjW12eW3FtyEhhmEPkO8+9L5+kPJYvhMuc
+	 lP+oGFjE114yqBfLYENoN5F2IUhRPCuk/qjEXgX5yrth8GuaWkzARK2Q9sqHMSws8p21J
+	 Vqqfu4aaCqPvGe2Whrh7DF+pZBg6D1EwD1MtbxB1GXuW1rU/rdRCP1z2oy4saGF7vJ3+9
+	 wLLhdfxV7MwJ+VLkKVCOuyoSEnXdKhcXGyt7aGmAMKqAyoj23xyka3w5YgGnHrupEcu8e
+	 cX1AoKRUvzqwvBlb88vQ34WzoyiMTFFZcucYwAdlA4BkmL/2YUf5KPikhGcDNIZ+otQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--dylanbhatch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GrjTAI3Q;
-	arc=none smtp.remote-ip=209.85.214.200
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y3luuM5u;
+	arc=none smtp.remote-ip=74.125.231.139
+Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99A06606A329
-	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 03:28:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99A06606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dylanbhatch.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0489F606A324
+	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 06:09:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0489F606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GrjTAI3Q
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f0e3ffabe0so4539275ad.0
-        for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 19:28:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y3luuM5u
+Received: by mail-oo2-f11.google.com with SMTP id 46e09a7af769-863208c7496so98798a34.0
+        for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 22:09:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797478129; x=1798082929; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+eyLAsfERB5K1AVHdsIMwqWQbog2pafH52Fr9PUMBlI=;
-        b=GrjTAI3QjEZFAO4mH2d3HzSKsjbj0eVNMt0T9bDaMSYBnSedkF+InkccK8tX6J7T6A
-         bzc596/tNczeOeXEbBn1IlzNPiQMW71a4zGYX8UCF4VreTrOXGz7/MuK17QrJ/7mkP/S
-         gXtNpu2NOnvCZCd0YpdhU0nSzJ1zf1cI1T4hCdaIsPsXPpj8nou+AvBCvMsEgXpun9ed
-         zcKp27UUHlW5wZVqJcL342r61Ay+SsUvee8NPJfH5RqcfInsQTIqsMtn4jVmF1JlUnrx
-         PKIdpmkgJb+4EbRtj8nQuSCeLTbVgJ6lUKvrrT8hUgNq7rZpfdC0F3aeixxlSj8yE+Ft
-         V2rg==
+        d=gmail.com; s=20260707; t=1797487775; x=1798092575; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=e/KPdKTWD7gvaXxQ3Qu7KRvR48ZwJnapUNxKUdyoVCI=;
+        b=y3luuM5uHXHIfqK1hJcpu10manK2/9z9XXPUus8TTWVYSyDowj9l3qFF6FedgMlOdw
+         lwIphHjjx83fHYeoNhKXr/MZ6hiplMTw/HgQ9YCNJfiTl1dKpRqzks0951hd+AZ8aGhQ
+         /tnXJ0dv18RWEMcj8FnVjaKBMyheqIVQVWjKsIXq218TaPBNVRl21HDsYO7bqKD01A2d
+         gkqPJ5tJ0YtPiHp7azZgXA16as28DyOhGGm/OF59jCnfS0t0NoYqmgy1Mvaa9vEIRcz9
+         NwYOaavVWPogve+yEuFOUxbIcZg8qBwT+/aR07w7+F2VBKfhNFDWna2zmNWf8eb9wdOr
+         VZkw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797478129; x=1798082929;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+eyLAsfERB5K1AVHdsIMwqWQbog2pafH52Fr9PUMBlI=;
-        b=tzX8uvB/klF3DTzDNVO2Xdf3YjaCoRJWwT+AtdtfOqjVP+84p+5GhF00G8OimfRHUQ
-         PYcOZoNwhYgrqEMPu0JZcH6glVTuqKFeHZKgnDceQuGfDni9iftSqE6n31H37PdvJ2JD
-         075oD2/dFyiUUZ0RZoS3xgzum6lwJlnJYLIzpoWD0VVUNpWOhc0RXU1MYGileZm2YW21
-         Os0jTCXMZbP+Rf8ewFO+R8rxT3+BQA9+e35GG/XJ7IuK/I0Rvp0jqO0WR7M6EE4wBJfG
-         QiCy5fhuLLm1w5X72lFJDkpqXEBN9WYhl9w7fUUcDW9uWxs5+XWWhHCHuC1gB1ugKLTk
-         T/RA==
-X-Forwarded-Encrypted: i=1; AL+hErGDDc1YwVp1c6T+8I/Olmcunq6zTQOC8f7jEUeyX6BdHyd5X1HH/p5S5/r2bpIPLjZ68wL3GkL9Jg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEuLCUUeXAklsWm7yT4G6+RVoplv20+FHpuGRhCL616wNf59Onf
-	SDJ/MOXpRC4hOEBFRexv197dYkXK5yO62N5Fh1Du95MD5xGD2UmbqwBjo+nN56DbQzon78moX+Y
-	jwJ1dShdlgd5kGUDs0R/boR3mew==
-X-Received: from plgv8.prod.google.com ([2002:a17:902:e8c8:b0:2f5:335a:b2bd])
- (user=dylanbhatch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:902:d4c4:b0:2f4:66a0:905e with SMTP id d9443c01a7336-2f548b6207dmr6179285ad.15.1797478128747;
- Wed, 16 Dec 2026 19:28:48 -0800 (PST)
-Date: Thu, 17 Dec 2026 03:28:33 +0000
-In-Reply-To: <20261217032833.1541166-1-dylanbhatch@google.com>
+        d=1e100.net; s=20260707; t=1797487775; x=1798092575;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=e/KPdKTWD7gvaXxQ3Qu7KRvR48ZwJnapUNxKUdyoVCI=;
+        b=jpzD8ojbd1azSPVDuhSGHWkbNXLX9R39vrJzMruNUK+lUrEW/lHe7yF6Apfk4svUF6
+         X0wltDf+UH3dByUaZK9by6vL8v1bvhcuGWVcpkVMQd7lLuX/1SrE970LE22syyMpPxXy
+         Ga37qeaq1KUBQ7AfrgkBFygBbsg4hBMKunkoGfywAvWWPc2A49KaKHSWx6l6FSk59oMS
+         UVNJ/JNgzSCZZnDQPNHtoupjC9L8qlQ/db32/+rqzyegIC6YR59ItInSZomduQVGZesv
+         lFWfcX/VYYTe2u2s8xA48SSvjzki+7LaJxh8teY7d7DMpcGWSrQ5cMCkvwtmg8YnoOm8
+         /hkg==
+X-Forwarded-Encrypted: i=1; AL+hErFnr17YGz/GJs+Grnkl4gUZpDO4uOHQkABzf7pqrqN1fwm5M6iw0Vq3h5dPoWrc9M/cfBaE/2BB+g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG/feDZ39cgTVfKhIILndBFezww8PIV1qsWeU7mrvySBKLDuEvw
+	n4Z6qno5JQHQwcQnbOLNwobATLrUqDyaPogfZIQZJQtuGdA4zSeetaKn
+X-Gm-Gg: AZFdTZdzyNW/gw3WCHOPZcc4E6vaqzw2sXkA0p1WDx2TS8AmgypkydY/96xJOEx61cZ
+	HpSh6FnITAOxObhIIqhet8PqSD29GlowXaHCerL4OcCcIuxIyjvs65TSWc1CmCTPPqmw9VxUngq
+	nr/RhmYmlXN/YjDW4TtFwe/PM458q9dDEV/Tnw1v4050M6/sBqYNTj8FN95Z8LNn1Y4FTL7KE2R
+	GN2UxX3npyUCaxz6h+G2xF963EyjJrk2UNxGlWNIpNNOJTTWiOd1dsMCQXsFUpar4dGve+y5l7t
+	RKlFtSQMy85iOz88Sq/sO9FSiyxN5n53YYIhf6HSPUYlHAI9TNaBR/iPpshtoswc9SZNZcc/6WF
+	D+VL7Tbic8ayPAOTF6IVJIu26W5ghEAIOOORaXuKgH2urF1oJ3vbOgxVHSB7d+oMMbDHg/4S9sG
+	lTC9fK2HB6epMq0G6QOfE6npsCYEZUgg00RoImMpqyTsQWpTyHzjkogM9zg4yU2ECNe6HOyLbkB
+	1/fA6j63RfDwTECrELyymCdtrbZ9uV4L1CpU3SCAg56slphjnMbqHxTCngmQmKLHtHsEqFdpFsc
+	knZ+33dW0xijFjGNiwl3PIwhoVDauhKTI0SJk6jx3QAyyw==
+X-Received: by 2002:a05:6820:2015:b0:70d:d3a7:24bd with SMTP id 006d021491bc7-725d7d63ab3mr556821eaf.49.1797487774938;
+        Wed, 16 Dec 2026 22:09:34 -0800 (PST)
+Received: from [192.168.18.110] ([2600:8804:5716:d800::236f])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71e01122e7bsm6303123eaf.7.2026.12.16.22.09.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 22:09:33 -0800 (PST)
+From: Ryan Brue <ryanbrue.dev@gmail.com>
+Date: Thu, 17 Dec 2026 00:09:27 -0600
+Subject: [PATCH] PCI/PME: Handle PMEs without an interrupt on runtime
+ resume
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -78,734 +91,160 @@ List-Subscribe: <mailto:linux-pm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261217032833.1541166-1-dylanbhatch@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217032833.1541166-6-dylanbhatch@google.com>
-Subject: [PATCH v3 5/5] selftests/livepatch: Add cond_resched() and freezer
- transition tests
-From: Dylan Hatch <dylanbhatch@google.com>
-To: Josh Poimboeuf <jpoimboe@kernel.org>, Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>, 
-	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
-	Shuah Khan <shuah@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>
-Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Thomas Gleixner <tglx@kernel.org>, 
-	Clark Williams <clrkwllms@kernel.org>, Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, 
-	Jiri Kosina <jikos@kernel.org>, Ian Rogers <irogers@google.com>, live-patching@vger.kernel.org, 
-	linux-pm@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Dylan Hatch <dylanbhatch@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MUQqDMAwG4KuE/9mArVi2XmXswaVxCzgrqYyBe
+ PfBvgN8B5q6aUOmA64fa1ZXZAodQV7T+lS2gkyIfUwhhsSy6OTste68vZXLIHUpLPPl+uhl1DE
+ N6Aib62zf/3u7n+cPK1K18mcAAAA=
+X-Change-ID: 20261216-clear-root-pme-d3cold-cf89b0c5e563
+To: Bjorn Helgaas <bhelgaas@google.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Lukas Wunner <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>, 
+ Lyude Paul <lyude.paul@maintainer.cc>, 
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+ Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>, 
+ John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org, 
+ linux-pm@vger.kernel.org, linux-acpi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ nouveau@lists.freedesktop.org, stable@vger.kernel.org, 
+ Ryan Brue <ryanbrue.dev@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797487772; l=4530;
+ i=ryanbrue.dev@gmail.com; s=20261217; h=from:subject:message-id;
+ bh=apNJZ/vosM1qlkVsZzhbml6uvrRGRv9xgfaCuur4KSg=;
+ b=NlLXCdaTlD0MAdmXKct7KF14yVzfxL1hVYLWQh4hvC2p6/HXQvQUyRjMJSaiukgKtshHGvwuH
+ cTJqB2sLlF/A69OT8Qlc7YNyLD18o4XCVK8lnLK3blHvSVKebMA4Kro
+X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
+ pk=lHwLMCz2WUWpOw8xFJojfw46M6Y4vlnANWryXC4RZFw=
 
-Add a livepatch kselftest (test-cond-resched.sh) and helper module
-(test_klp_cond_resched) to verify that livepatch transitions complete
-when sole-runnable CPU-bound tasks spin in kernel loops on an isolated
-target CPU:
+On some Lenovo Legion and LOQ laptops, powering up the Nvidia GPU's Root
+Port from D3cold sets its PME Status, with the port itself as the
+requester. No interrupt is raised, so nothing clears it. The next runtime
+suspend then triggers a wakeup right away, and the GPU never stays in
+D3cold again.
 
-1. './test-cond-resched.sh try_to_freeze' pins a freezable SCHED_FIFO
-   kthread spinning in try_to_freeze() and verifies that
-   klp_try_to_freeze() transitions it immediately without waiting for
-   klp_send_signals().
-2. './test-cond-resched.sh kthread_freezable' pins a freezable
-   SCHED_FIFO kthread spinning in kthread_freezable_should_stop() and
-   verifies the same immediate transition via klp_try_to_freeze().
-3. './test-cond-resched.sh kthread' pins a SCHED_FIFO kthread spinning
-   in cond_resched_tasks_rcu_qs() (enabling the RV sched:opid monitor
-   via tracefs when available) and verifies that klp_send_signals()
-   reschedules and transitions it via __schedule().
-4. './test-cond-resched.sh usertask' spins a normal userspace task
-   (!(PF_KTHREAD | PF_USER_WORKER)) inside a kernel cond_resched() loop
-   via /proc/test_klp_cond_resched without checking signal_pending(),
-   verifying that klp_send_signals() forces it through __schedule() as
-   well.
+Check for this on runtime resume, and let the existing work item handle it.
+Since this can happen on every resume, make the message about spurious PMEs
+a debug message.
 
-Note that try_to_freeze and kthread_freezable run in normal process
-context without an in-kernel interrupt pt_regs frame on the stack, so
-they pass even on architectures or configs where
-arch_stack_walk_reliable() rejects in-kernel exception frames. In
-contrast, because _cond_resched() is a no-op under CONFIG_PREEMPTION=y,
-the kthread and usertask subtests enter __schedule(SM_PREEMPT) via
-preempt_schedule_irq() with an in-kernel interrupt pt_regs frame on the
-stack; passing them therefore requires arch_stack_walk_reliable() to
-support unwinding across in-kernel exception frames (such as x86_64 with
-CONFIG_UNWINDER_ORC=y), and on arm64, powerpc, s390, or x86 with
-CONFIG_FRAME_POINTER=y they expose the lack of exception-boundary
-reliable unwinding.
-
-Signed-off-by: Dylan Hatch <dylanbhatch@google.com>
+Link: https://github.com/NVIDIA/open-gpu-kernel-modules/issues/905
+Cc: stable@vger.kernel.org
+Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
 ---
- tools/testing/selftests/livepatch/Makefile    |   3 +-
- .../selftests/livepatch/test-cond-resched.sh  | 387 ++++++++++++++++++
- .../selftests/livepatch/test_modules/Makefile |   1 +
- .../test_modules/test_klp_cond_resched.c      | 235 +++++++++++
- 4 files changed, 625 insertions(+), 1 deletion(-)
- create mode 100755 tools/testing/selftests/livepatch/test-cond-resched.sh
- create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cond_resched.c
+This replaces the broken-GPE quirk I sent as v4 [1]. The GPE isn't really
+broken: it fires because the GPU's Root Port still has PME Status set from
+when it was powered up. Handling that fixes the problem without a list of
+laptop models.
 
-diff --git a/tools/testing/selftests/livepatch/Makefile b/tools/testing/selftests/livepatch/Makefile
-index a080eb54a215d..14741d8da4209 100644
---- a/tools/testing/selftests/livepatch/Makefile
-+++ b/tools/testing/selftests/livepatch/Makefile
-@@ -11,7 +11,8 @@ TEST_PROGS := \
- 	test-ftrace.sh \
- 	test-sysfs.sh \
- 	test-syscall.sh \
--	test-kprobe.sh
-+	test-kprobe.sh \
-+	test-cond-resched.sh
+I don't know why powering up the port sets PME Status.
+
+Tested on a Legion 16APH8 (RTX 4060 Mobile, Nvidia's open driver), on
+v7.4-rc7:
+- The GPU stays in D3cold after being woken, including after
+  suspend/resume (s2idle).
+- Skipping the new callback on the same kernel brings the problem back, and
+  enabling it again stops it.
+
+The other models from v4 haven't been tested with this patch yet. It needs
+native PME, which I've only confirmed on the 16APH8.
+
+Two limitations:
+- Nothing stops the port from suspending again before the work item runs.
+  In practice the autosuspend delay prevents it, and otherwise the next
+  resume tries again.
+- The work item clears pme_poll for the port, even though there was no
+  interrupt. pci_acpi_wake_dev() already does the same.
+
+The investigation and patch were done with the help of an LLM, and the
+patch was reviewed locally with Sashiko until only low items were
+remaining.
+
+I would appreciate testing from anyone with a Legion laptop experiencing
+this issue as well. Send me Tested-bys if working, otherwise let me know.
+
+[1] https://patch.msgid.link/20261110-broken-gpe-legion-v4-1-c672bb1c4d91@gmail.com
+---
+ drivers/pci/pcie/pme.c | 34 +++++++++++++++++++++++++++++++++-
+ 1 file changed, 33 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/pci/pcie/pme.c b/drivers/pci/pcie/pme.c
+index 4996cc4789f3..b6a26b692b52 100644
+--- a/drivers/pci/pcie/pme.c
++++ b/drivers/pci/pcie/pme.c
+@@ -204,7 +204,7 @@ static void pcie_pme_handle_request(struct pci_dev *port, u16 req_id)
  
- TEST_FILES := settings
+  out:
+ 	if (!found)
+-		pci_info(port, "Spurious native interrupt!\n");
++		pci_dbg(port, "Spurious PME!\n");
+ }
  
-diff --git a/tools/testing/selftests/livepatch/test-cond-resched.sh b/tools/testing/selftests/livepatch/test-cond-resched.sh
-new file mode 100755
-index 0000000000000..9b06bc5aadb9c
---- /dev/null
-+++ b/tools/testing/selftests/livepatch/test-cond-resched.sh
-@@ -0,0 +1,387 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+
-+. $(dirname $0)/functions.sh
-+
-+MOD_LIVEPATCH=test_klp_livepatch
-+MOD_RESCHED=test_klp_cond_resched
-+SUBTEST="${1:-all}"
-+
-+case "$SUBTEST" in
-+	all|kthread|usertask|try_to_freeze|kthread_freezable) ;;
-+	*)
-+		echo "Usage: $0 [all|kthread|usertask|try_to_freeze|kthread_freezable]" >&2
-+		exit 1
-+		;;
-+esac
-+
-+setup_config
-+
-+if ! command -v taskset >/dev/null 2>&1; then
-+	skip "taskset is not available"
-+fi
-+
-+if uname -v | grep -qw PREEMPT_RT ||
-+   [[ "$(cat /sys/kernel/realtime 2>/dev/null)" == "1" ]]; then
-+	skip "PREEMPT_RT threaded ktimers preempt SCHED_FIFO spinner"
-+fi
-+
-+if grep -qw threadirqs /proc/cmdline 2>/dev/null; then
-+	skip "threadirqs threaded IRQ handlers preempt SCHED_FIFO spinner"
-+fi
-+
-+if [[ -r /sys/module/rcutree/parameters/use_softirq ]]; then
-+	rcu_softirq=$(cat /sys/module/rcutree/parameters/use_softirq)
-+	if [[ "$rcu_softirq" == "0" || "$rcu_softirq" == "N" ]]; then
-+		skip "rcutree.use_softirq=0 wakes per-CPU rcuc kthreads"
-+	fi
-+fi
-+
-+function expand_cpulist() {
-+	local list="$1" range start end c
-+	local -a ranges
-+
-+	[[ -z "$list" ]] && return 0
-+	IFS=',' read -ra ranges <<< "$list"
-+	for range in "${ranges[@]}"; do
-+		start=${range%-*}
-+		end=${range#*-}
-+		for ((c = start; c <= end; c++)); do
-+			echo "$c"
-+		done
-+	done
-+}
-+
-+USABLE_CPUS=()
-+affinity_list=$(taskset -cp $$ | awk -F': ' '{print $NF}')
-+for c in $(expand_cpulist "$affinity_list"); do
-+	if [[ ! -e "/sys/devices/system/cpu/cpu$c/online" ||
-+	      "$(cat "/sys/devices/system/cpu/cpu$c/online")" == "1" ]]; then
-+		USABLE_CPUS+=("$c")
-+	fi
-+done
-+
-+if [[ ${#USABLE_CPUS[@]} -lt 2 ]]; then
-+	skip "test-cond-resched requires at least 2 online CPUs in affinity mask"
-+fi
-+
-+# Pin the test runner (and a userspace busy-loop so global timers such as
-+# klp_transition_work stay on RUNNER_CPU) to a timer-housekeeping RUNNER_CPU,
-+# and disable RT bandwidth throttling, the lockup and workqueue watchdogs, and
-+# the DL fair_server on TARGET_CPU so our SCHED_FIFO spinner remains the sole
-+# runnable task until klp_send_signals() fires at SIGNALS_TIMEOUT (15s).
-+RUNNER_CPU=""
-+TARGET_CPU=""
-+HK_LIST=""
-+if [[ -r /sys/devices/system/cpu/housekeeping ]]; then
-+	HK_LIST=$(tr -d '[:space:]' < /sys/devices/system/cpu/housekeeping)
-+fi
-+if [[ -n "$HK_LIST" ]]; then
-+	declare -A IS_HK=()
-+	for c in $(expand_cpulist "$HK_LIST"); do
-+		IS_HK[$c]=1
-+	done
-+	for c in "${USABLE_CPUS[@]}"; do
-+		if [[ -n "${IS_HK[$c]:-}" ]]; then
-+			RUNNER_CPU=$c
-+			break
-+		fi
-+	done
-+	if [[ -z "$RUNNER_CPU" ]]; then
-+		skip "no online housekeeping CPU in affinity mask"
-+	fi
-+	for ((i = ${#USABLE_CPUS[@]} - 1; i >= 0; i--)); do
-+		c=${USABLE_CPUS[$i]}
-+		if [[ "$c" != "$RUNNER_CPU" ]]; then
-+			if [[ -z "$TARGET_CPU" || -z "${IS_HK[$c]:-}" ]]; then
-+				TARGET_CPU=$c
-+			fi
-+			[[ -z "${IS_HK[$c]:-}" ]] && break
-+		fi
-+	done
-+else
-+	RUNNER_CPU=${USABLE_CPUS[0]}
-+	TARGET_CPU=${USABLE_CPUS[${#USABLE_CPUS[@]}-1]}
-+fi
-+FAIR_RUNTIME_FILE="$SYSFS_DEBUG_DIR/sched/fair_server/cpu$TARGET_CPU/runtime"
-+if [[ ! -w "$FAIR_RUNTIME_FILE" ]]; then
-+	skip "fair_server debugfs control ($FAIR_RUNTIME_FILE) not available"
-+fi
-+
-+taskset -cp "$RUNNER_CPU" $$ >/dev/null
-+
-+ORIG_RT_RUNTIME=$(sysctl -n kernel.sched_rt_runtime_us)
-+ORIG_FAIR_RUNTIME=$(cat "$FAIR_RUNTIME_FILE")
-+ORIG_WATCHDOG=""
-+if [[ -w /proc/sys/kernel/watchdog ]]; then
-+	ORIG_WATCHDOG=$(sysctl -n kernel.watchdog)
-+fi
-+WQ_WATCHDOG_FILE="/sys/module/workqueue/parameters/watchdog_thresh"
-+ORIG_WQ_WATCHDOG=""
-+if [[ -w "$WQ_WATCHDOG_FILE" ]]; then
-+	ORIG_WQ_WATCHDOG=$(cat "$WQ_WATCHDOG_FILE")
-+fi
-+RV_DIR="$SYSFS_TRACING_DIR/rv"
-+ENABLED_OPID=0
-+CHANGED_OPID_REACTOR=0
-+ORIG_OPID_REACTOR=""
-+USER_SPIN_PID=""
-+BG_BUSY_PID=""
-+
-+function cleanup_cond_resched() {
-+	if [[ -e /proc/test_klp_cond_resched ]]; then
-+		echo 1 > /proc/test_klp_cond_resched 2>/dev/null || true
-+	fi
-+	if [[ -n "$USER_SPIN_PID" ]]; then
-+		kill "$USER_SPIN_PID" 2>/dev/null || true
-+		wait "$USER_SPIN_PID" 2>/dev/null || true
-+	fi
-+	if [[ -n "$BG_BUSY_PID" ]]; then
-+		kill "$BG_BUSY_PID" 2>/dev/null || true
-+		wait "$BG_BUSY_PID" 2>/dev/null || true
-+	fi
-+	rmmod $MOD_RESCHED 2>/dev/null || true
-+	if [[ -e "$SYSFS_KLP_DIR/$MOD_LIVEPATCH" ]]; then
-+		echo 0 > "$SYSFS_KLP_DIR/$MOD_LIVEPATCH/enabled" 2>/dev/null || true
-+		loop_until '[[ ! -e "$SYSFS_KLP_DIR/$MOD_LIVEPATCH" ]]' || true
-+	fi
-+	if [[ -e "/sys/module/$MOD_LIVEPATCH" ]]; then
-+		loop_until '[[ ! -e "/sys/module/$MOD_LIVEPATCH" ||
-+			       $(cat "/sys/module/$MOD_LIVEPATCH/refcnt") == "0" ]]' || true
-+		rmmod $MOD_LIVEPATCH 2>/dev/null || true
-+	fi
-+	if [[ "$ENABLED_OPID" -eq 1 ]]; then
-+		echo "!sched:opid" >> "$RV_DIR/enabled_monitors" 2>/dev/null || true
-+	fi
-+	if [[ "$CHANGED_OPID_REACTOR" -eq 1 && -n "$ORIG_OPID_REACTOR" ]]; then
-+		echo "$ORIG_OPID_REACTOR" \
-+			> "$RV_DIR/monitors/sched/opid/reactors" 2>/dev/null || true
-+	fi
-+	if [[ -n "$ORIG_WQ_WATCHDOG" && "$ORIG_WQ_WATCHDOG" != "0" ]]; then
-+		echo "$ORIG_WQ_WATCHDOG" > "$WQ_WATCHDOG_FILE" 2>/dev/null || true
-+	fi
-+	if [[ -n "$ORIG_WATCHDOG" && "$ORIG_WATCHDOG" != "0" ]]; then
-+		sysctl -q kernel.watchdog="$ORIG_WATCHDOG" 2>/dev/null || true
-+	fi
-+	echo "$ORIG_FAIR_RUNTIME" > "$FAIR_RUNTIME_FILE" 2>/dev/null || true
-+	sysctl -q kernel.sched_rt_runtime_us="$ORIG_RT_RUNTIME" 2>/dev/null || true
-+	cleanup
-+}
-+trap cleanup_cond_resched EXIT
-+trap 'exit 130' INT
-+trap 'exit 143' TERM
-+trap 'exit 129' HUP
-+
-+sysctl -q kernel.sched_rt_runtime_us=-1
-+echo 0 > "$FAIR_RUNTIME_FILE"
-+if [[ -n "$ORIG_WATCHDOG" && "$ORIG_WATCHDOG" != "0" ]]; then
-+	sysctl -q kernel.watchdog=0
-+fi
-+if [[ -n "$ORIG_WQ_WATCHDOG" && "$ORIG_WQ_WATCHDOG" != "0" ]]; then
-+	echo 0 > "$WQ_WATCHDOG_FILE"
-+fi
-+
-+taskset -c "$RUNNER_CPU" bash -c 'while :; do :; done' &
-+BG_BUSY_PID=$!
-+
-+if [[ -f "$RV_DIR/available_monitors" ]] &&
-+   grep -q '^sched:opid$' "$RV_DIR/available_monitors" &&
-+   [[ -r "$RV_DIR/monitoring_on" ]] &&
-+   [[ "$(tr -d '\0' < "$RV_DIR/monitoring_on")" == "1" ]] &&
-+   [[ -r "$RV_DIR/reacting_on" ]] &&
-+   [[ "$(tr -d '\0' < "$RV_DIR/reacting_on")" == "1" ]] &&
-+   [[ -w "$RV_DIR/monitors/sched/opid/reactors" ]] &&
-+   grep -qE '^\[?printk\]?$' "$RV_DIR/monitors/sched/opid/reactors"; then
-+	ORIG_OPID_REACTOR=$(sed -n 's/^\[\(.*\)\]$/\1/p' \
-+			    "$RV_DIR/monitors/sched/opid/reactors" 2>/dev/null || true)
-+	rv_ready=1
-+	if [[ -n "$ORIG_OPID_REACTOR" && "$ORIG_OPID_REACTOR" != "printk" ]]; then
-+		if echo printk > "$RV_DIR/monitors/sched/opid/reactors" 2>/dev/null; then
-+			CHANGED_OPID_REACTOR=1
-+		else
-+			rv_ready=0
-+		fi
-+	fi
-+	if [[ "$rv_ready" -eq 1 ]] && ! grep -q '^sched:opid$' "$RV_DIR/enabled_monitors"; then
-+		echo sched:opid >> "$RV_DIR/enabled_monitors" && ENABLED_OPID=1
-+	fi
-+fi
-+
-+function check_rv_opid() {
-+	local opid_err
-+
-+	opid_err=$(dmesg -r | awk -v last="$LAST_DMESG" 'p { print } $0 == last { p = 1 }' |
-+		   grep 'rv: monitor opid does not allow' || true)
-+	if [[ -n "$opid_err" ]]; then
-+		echo -e "not ok\n"
-+		echo -e "$opid_err\n" >&2
-+		die "RV sched:opid violation detected during livepatch transition"
-+	fi
-+}
-+
-+function user_spin_started() {
-+	dmesg -r | awk -v last="$LAST_DMESG" 'p { print } $0 == last { p = 1 }' |
-+		grep -q "$MOD_RESCHED: user_spin_read: spinning"
-+}
-+
-+function run_freezer_subtest() {
-+	local mode="$1"
-+	local label="$2"
-+	local insmod_cmd="% insmod test_modules/$MOD_RESCHED.ko"
-+
-+	insmod_cmd+=" target_cpu=$TARGET_CPU spawn_kthread=1 mode=$mode"
-+
-+	start_test "CPU-bound freezable kthread spinning in $label transition"
-+
-+	load_mod $MOD_RESCHED target_cpu=$TARGET_CPU spawn_kthread=1 mode=$mode
-+	load_lp $MOD_LIVEPATCH
-+
-+	if [[ "$(cat /proc/cmdline)" != "$MOD_LIVEPATCH: this has been live patched" ]]; then
-+		echo -e "FAIL\n\n"
-+		die "livepatch kselftest(s) failed"
-+	fi
-+
-+	disable_lp $MOD_LIVEPATCH
-+	unload_lp $MOD_LIVEPATCH
-+
-+	if [[ "$(cat /proc/cmdline)" == "$MOD_LIVEPATCH: this has been live patched" ]]; then
-+		echo -e "FAIL\n\n"
-+		die "livepatch kselftest(s) failed"
-+	fi
-+
-+	unload_mod $MOD_RESCHED
-+
-+	check_rv_opid
-+
-+	check_result "$insmod_cmd
-+$MOD_RESCHED: cond_resched_kthread_fn: spinning in $label
-+% insmod test_modules/$MOD_LIVEPATCH.ko
-+livepatch: enabling patch '$MOD_LIVEPATCH'
-+livepatch: '$MOD_LIVEPATCH': initializing patching transition
-+livepatch: '$MOD_LIVEPATCH': starting patching transition
-+livepatch: '$MOD_LIVEPATCH': completing patching transition
-+livepatch: '$MOD_LIVEPATCH': patching complete
-+% echo 0 > $SYSFS_KLP_DIR/$MOD_LIVEPATCH/enabled
-+livepatch: '$MOD_LIVEPATCH': initializing unpatching transition
-+livepatch: '$MOD_LIVEPATCH': starting unpatching transition
-+livepatch: '$MOD_LIVEPATCH': completing unpatching transition
-+livepatch: '$MOD_LIVEPATCH': unpatching complete
-+% rmmod $MOD_LIVEPATCH
-+% rmmod $MOD_RESCHED
-+$MOD_RESCHED: stopped"
-+}
-+
-+# Test 1: Verify a sole-runnable CPU-bound freezable kthread spinning in
-+# try_to_freeze() transitions immediately via klp_try_to_freeze() without
-+# waiting for klp_send_signals().
-+if [[ "$SUBTEST" == "all" || "$SUBTEST" == "try_to_freeze" ]]; then
-+	run_freezer_subtest try_to_freeze "try_to_freeze()"
-+fi
-+
-+# Test 2: Verify a sole-runnable CPU-bound freezable kthread spinning in
-+# kthread_freezable_should_stop() transitions immediately via
-+# klp_try_to_freeze() without waiting for klp_send_signals().
-+if [[ "$SUBTEST" == "all" || "$SUBTEST" == "kthread_freezable" ]]; then
-+	run_freezer_subtest kthread_freezable "kthread_freezable_should_stop()"
-+fi
-+
-+# Test 3: Verify a sole-runnable CPU-bound kthread spinning in cond_resched()
-+# transitions cleanly via klp_send_signals() -> __schedule().
-+if [[ "$SUBTEST" == "all" || "$SUBTEST" == "kthread" ]]; then
-+	start_test "CPU-bound kthread spinning in cond_resched() transition"
-+
-+	load_mod $MOD_RESCHED target_cpu=$TARGET_CPU spawn_kthread=1
-+	load_lp $MOD_LIVEPATCH
-+
-+	if [[ "$(cat /proc/cmdline)" != "$MOD_LIVEPATCH: this has been live patched" ]]; then
-+		echo -e "FAIL\n\n"
-+		die "livepatch kselftest(s) failed"
-+	fi
-+
-+	disable_lp $MOD_LIVEPATCH
-+	unload_lp $MOD_LIVEPATCH
-+
-+	if [[ "$(cat /proc/cmdline)" == "$MOD_LIVEPATCH: this has been live patched" ]]; then
-+		echo -e "FAIL\n\n"
-+		die "livepatch kselftest(s) failed"
-+	fi
-+
-+	unload_mod $MOD_RESCHED
-+
-+	check_rv_opid
-+
-+	check_result "% insmod test_modules/$MOD_RESCHED.ko target_cpu=$TARGET_CPU spawn_kthread=1
-+$MOD_RESCHED: cond_resched_kthread_fn: spinning in cond_resched()
-+% insmod test_modules/$MOD_LIVEPATCH.ko
-+livepatch: enabling patch '$MOD_LIVEPATCH'
-+livepatch: '$MOD_LIVEPATCH': initializing patching transition
-+livepatch: '$MOD_LIVEPATCH': starting patching transition
-+livepatch: signaling remaining tasks
-+livepatch: '$MOD_LIVEPATCH': completing patching transition
-+livepatch: '$MOD_LIVEPATCH': patching complete
-+% echo 0 > $SYSFS_KLP_DIR/$MOD_LIVEPATCH/enabled
-+livepatch: '$MOD_LIVEPATCH': initializing unpatching transition
-+livepatch: '$MOD_LIVEPATCH': starting unpatching transition
-+livepatch: '$MOD_LIVEPATCH': completing unpatching transition
-+livepatch: '$MOD_LIVEPATCH': unpatching complete
-+% rmmod $MOD_LIVEPATCH
-+% rmmod $MOD_RESCHED
-+$MOD_RESCHED: stopped"
-+fi
-+
-+# Test 4: Verify a normal userspace task (!(PF_KTHREAD | PF_USER_WORKER))
-+# spinning inside a kernel cond_resched() loop (without checking
-+# signal_pending()) transitions cleanly via klp_send_signals() -> __schedule().
-+if [[ "$SUBTEST" == "all" || "$SUBTEST" == "usertask" ]]; then
-+	start_test "CPU-bound user task spinning in kernel cond_resched() transition"
-+
-+	load_mod $MOD_RESCHED
-+
-+	taskset -c "$TARGET_CPU" cat /proc/test_klp_cond_resched >/dev/null &
-+	USER_SPIN_PID=$!
-+	loop_until 'user_spin_started' ||
-+		die "user task failed to enter kernel spin"
-+
-+	load_lp $MOD_LIVEPATCH
-+
-+	echo 1 > /proc/test_klp_cond_resched
-+	wait "$USER_SPIN_PID"
-+	USER_SPIN_PID=""
-+
-+	if [[ "$(cat /proc/cmdline)" != "$MOD_LIVEPATCH: this has been live patched" ]]; then
-+		echo -e "FAIL\n\n"
-+		die "livepatch kselftest(s) failed"
-+	fi
-+
-+	disable_lp $MOD_LIVEPATCH
-+	unload_lp $MOD_LIVEPATCH
-+
-+	if [[ "$(cat /proc/cmdline)" == "$MOD_LIVEPATCH: this has been live patched" ]]; then
-+		echo -e "FAIL\n\n"
-+		die "livepatch kselftest(s) failed"
-+	fi
-+
-+	unload_mod $MOD_RESCHED
-+
-+	check_rv_opid
-+
-+	check_result "% insmod test_modules/$MOD_RESCHED.ko
-+$MOD_RESCHED: user_spin_read: spinning in cond_resched()
-+% insmod test_modules/$MOD_LIVEPATCH.ko
-+livepatch: enabling patch '$MOD_LIVEPATCH'
-+livepatch: '$MOD_LIVEPATCH': initializing patching transition
-+livepatch: '$MOD_LIVEPATCH': starting patching transition
-+livepatch: signaling remaining tasks
-+livepatch: '$MOD_LIVEPATCH': completing patching transition
-+livepatch: '$MOD_LIVEPATCH': patching complete
-+% echo 0 > $SYSFS_KLP_DIR/$MOD_LIVEPATCH/enabled
-+livepatch: '$MOD_LIVEPATCH': initializing unpatching transition
-+livepatch: '$MOD_LIVEPATCH': starting unpatching transition
-+livepatch: '$MOD_LIVEPATCH': completing unpatching transition
-+livepatch: '$MOD_LIVEPATCH': unpatching complete
-+% rmmod $MOD_LIVEPATCH
-+% rmmod $MOD_RESCHED
-+$MOD_RESCHED: stopped"
-+fi
-+
-+exit 0
-diff --git a/tools/testing/selftests/livepatch/test_modules/Makefile b/tools/testing/selftests/livepatch/test_modules/Makefile
-index a13d398585dcb..1502ff9070b88 100644
---- a/tools/testing/selftests/livepatch/test_modules/Makefile
-+++ b/tools/testing/selftests/livepatch/test_modules/Makefile
-@@ -6,6 +6,7 @@ obj-m += test_klp_atomic_replace.o \
- 	test_klp_callbacks_demo.o \
- 	test_klp_callbacks_demo2.o \
- 	test_klp_callbacks_mod.o \
-+	test_klp_cond_resched.o \
- 	test_klp_kprobe.o \
- 	test_klp_livepatch.o \
- 	test_klp_mod_patch.o \
-diff --git a/tools/testing/selftests/livepatch/test_modules/test_klp_cond_resched.c b/tools/testing/selftests/livepatch/test_modules/test_klp_cond_resched.c
-new file mode 100644
-index 0000000000000..1c83c44931128
---- /dev/null
-+++ b/tools/testing/selftests/livepatch/test_modules/test_klp_cond_resched.c
-@@ -0,0 +1,235 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * test_klp_cond_resched.c - Helper module for testing livepatch transitions
-+ * while CPU-bound kthreads or user tasks spin in kernel cond_resched() or
-+ * freezer-check loops.
+ /**
+@@ -439,6 +439,31 @@ static int pcie_pme_resume(struct pcie_device *srv)
+ 	return 0;
+ }
+ 
++/**
++ * pcie_pme_runtime_resume - Runtime resume PCIe PME service device.
++ * @srv: PCIe service device to resume.
++ *
++ * Some root ports report a PME from themselves when powered up from D3cold,
++ * without raising an interrupt.  Handle it, or it wakes the port again on the
++ * next runtime suspend.
 + */
-+
-+#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
-+
-+#include <linux/capability.h>
-+#include <linux/compiler.h>
-+#include <linux/completion.h>
-+#include <linux/cpu.h>
-+#include <linux/cpumask.h>
-+#include <linux/freezer.h>
-+#include <linux/jiffies.h>
-+#include <linux/kernel.h>
-+#include <linux/kthread.h>
-+#include <linux/livepatch.h>
-+#include <linux/module.h>
-+#include <linux/proc_fs.h>
-+#include <linux/processor.h>
-+#include <linux/rcupdate.h>
-+#include <linux/sched.h>
-+#include <linux/sched/signal.h>
-+#include <linux/string.h>
-+
-+static int target_cpu = -1;
-+module_param(target_cpu, int, 0444);
-+MODULE_PARM_DESC(target_cpu, "CPU to pin kthread spinner to");
-+
-+static bool spawn_kthread;
-+module_param(spawn_kthread, bool, 0444);
-+MODULE_PARM_DESC(spawn_kthread, "Spawn a SCHED_FIFO kthread spinner on load");
-+
-+static char *mode = "cond_resched";
-+module_param(mode, charp, 0444);
-+MODULE_PARM_DESC(mode, "Spin mode: cond_resched, try_to_freeze, kthread_freezable");
-+
-+enum klp_spin_mode {
-+	SPIN_COND_RESCHED,
-+	SPIN_TRY_TO_FREEZE,
-+	SPIN_KTHREAD_FREEZABLE,
-+};
-+
-+static enum klp_spin_mode kthread_spin_mode;
-+static struct task_struct *cond_resched_tsk;
-+static struct proc_dir_entry *proc_entry;
-+static DECLARE_COMPLETION(spinner_started);
-+static bool stop_spin;
-+
-+static void spin_until_patched(enum klp_spin_mode spin_mode)
++static int pcie_pme_runtime_resume(struct pcie_device *srv)
 +{
-+	unsigned long deadline = jiffies + 90 * HZ;
-+	bool saw_pending = false;
++	struct pcie_pme_service_data *data = get_service_data(srv);
++	u32 rtsta;
 +
-+	while (!READ_ONCE(stop_spin) &&
-+	       !fatal_signal_pending(current) &&
-+	       time_before(jiffies, deadline)) {
-+		if (klp_patch_pending(current))
-+			saw_pending = true;
-+		if (current->flags & PF_KTHREAD) {
-+			if (spin_mode == SPIN_KTHREAD_FREEZABLE) {
-+				if (kthread_freezable_should_stop(NULL))
-+					break;
-+			} else if (kthread_should_stop()) {
-+				break;
-+			}
-+		}
-+		if (spin_mode == SPIN_TRY_TO_FREEZE)
-+			try_to_freeze();
-+		if (klp_patch_pending(current)) {
-+			saw_pending = true;
-+		} else {
-+			if (saw_pending)
-+				break;
-+			/*
-+			 * Catch a transition completed (e.g. via
-+			 * klp_try_to_freeze() or preemption) before we
-+			 * observed TIF_PATCH_PENDING set; klp_init_transition()
-+			 * writes task->patch_state without WRITE_ONCE().
-+			 */
-+			if (data_race(READ_ONCE(current->patch_state)) ==
-+			    KLP_TRANSITION_PATCHED)
-+				break;
-+		}
-+		cpu_relax();
-+		cond_resched_tasks_rcu_qs();
-+	}
-+}
-+
-+static const char *spin_mode_desc(enum klp_spin_mode spin_mode)
-+{
-+	switch (spin_mode) {
-+	case SPIN_TRY_TO_FREEZE:
-+		return "try_to_freeze()";
-+	case SPIN_KTHREAD_FREEZABLE:
-+		return "kthread_freezable_should_stop()";
-+	default:
-+		return "cond_resched()";
-+	}
-+}
-+
-+static int cond_resched_kthread_fn(void *data)
-+{
-+	if (kthread_spin_mode != SPIN_COND_RESCHED)
-+		set_freezable();
-+
-+	sched_set_fifo_low(current);
-+	pr_info("%s: spinning in %s\n", __func__,
-+		spin_mode_desc(kthread_spin_mode));
-+	complete(&spinner_started);
-+
-+	spin_until_patched(kthread_spin_mode);
-+
-+	sched_set_normal(current, 0);
-+	while (!kthread_should_stop())
-+		schedule_timeout_interruptible(HZ);
-+
-+	return 0;
-+}
-+
-+static int user_spin_open(struct inode *inode, struct file *file)
-+{
-+	if (!capable(CAP_SYS_ADMIN))
-+		return -EPERM;
-+	return 0;
-+}
-+
-+static ssize_t user_spin_read(struct file *file, char __user *buf,
-+			      size_t count, loff_t *ppos)
-+{
-+	int orig_nice;
-+
-+	if (!capable(CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	if (*ppos > 0 || READ_ONCE(stop_spin))
++	/* The service is being removed. */
++	if (!data)
 +		return 0;
 +
-+	if (READ_ONCE(current->policy) != SCHED_NORMAL)
-+		return -EINVAL;
-+	orig_nice = task_nice(current);
-+
-+	sched_set_fifo_low(current);
-+	pr_info("%s: spinning in cond_resched()\n", __func__);
-+
-+	spin_until_patched(SPIN_COND_RESCHED);
-+
-+	sched_set_normal(current, orig_nice);
-+	*ppos = 1;
-+	return 0;
-+}
-+
-+static ssize_t user_spin_write(struct file *file, const char __user *buf,
-+			       size_t count, loff_t *ppos)
-+{
-+	if (!capable(CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	WRITE_ONCE(stop_spin, true);
-+	return count;
-+}
-+
-+static const struct proc_ops user_spin_ops = {
-+	.proc_open	= user_spin_open,
-+	.proc_read	= user_spin_read,
-+	.proc_write	= user_spin_write,
-+};
-+
-+static int __init test_klp_cond_resched_init(void)
-+{
-+	if (!mode || !strcmp(mode, "cond_resched"))
-+		kthread_spin_mode = SPIN_COND_RESCHED;
-+	else if (!strcmp(mode, "try_to_freeze"))
-+		kthread_spin_mode = SPIN_TRY_TO_FREEZE;
-+	else if (!strcmp(mode, "kthread_freezable"))
-+		kthread_spin_mode = SPIN_KTHREAD_FREEZABLE;
-+	else
-+		return -EINVAL;
-+
-+	if (kthread_spin_mode != SPIN_COND_RESCHED && !spawn_kthread)
-+		return -EINVAL;
-+
-+	WRITE_ONCE(stop_spin, false);
-+
-+	if (spawn_kthread) {
-+		scoped_guard(cpus_read_lock) {
-+			if (target_cpu < 0)
-+				target_cpu = cpumask_last(cpu_online_mask);
-+			if ((unsigned int)target_cpu >= nr_cpu_ids ||
-+			    !cpu_online(target_cpu))
-+				return -EINVAL;
-+
-+			cond_resched_tsk = kthread_create_on_cpu(
-+				cond_resched_kthread_fn, NULL, target_cpu,
-+				"klp_cond_resched/%u");
-+			if (IS_ERR(cond_resched_tsk)) {
-+				int ret = PTR_ERR(cond_resched_tsk);
-+
-+				cond_resched_tsk = NULL;
-+				return ret;
-+			}
-+			wake_up_process(cond_resched_tsk);
-+		}
-+		wait_for_completion(&spinner_started);
-+	}
-+
-+	proc_entry = proc_create("test_klp_cond_resched", 0600, NULL,
-+				 &user_spin_ops);
-+	if (!proc_entry) {
-+		if (cond_resched_tsk) {
-+			WRITE_ONCE(stop_spin, true);
-+			kthread_stop(cond_resched_tsk);
-+			cond_resched_tsk = NULL;
-+		}
-+		return -ENOMEM;
-+	}
++	pcie_capability_read_dword(srv->port, PCI_EXP_RTSTA, &rtsta);
++	if (!PCI_POSSIBLE_ERROR(rtsta) && (rtsta & PCI_EXP_RTSTA_PME) &&
++	    FIELD_GET(PCI_EXP_RTSTA_PME_RQ_ID, rtsta) == pci_dev_id(srv->port))
++		schedule_work(&data->work);
 +
 +	return 0;
 +}
 +
-+static void __exit test_klp_cond_resched_exit(void)
-+{
-+	WRITE_ONCE(stop_spin, true);
-+	if (cond_resched_tsk)
-+		kthread_stop(cond_resched_tsk);
-+	proc_remove(proc_entry);
-+	pr_info("stopped\n");
-+}
+ /**
+  * pcie_pme_remove - Prepare PCIe PME service device for removal.
+  * @srv: PCIe service device to remove.
+@@ -447,10 +472,16 @@ static void pcie_pme_remove(struct pcie_device *srv)
+ {
+ 	struct pcie_pme_service_data *data = get_service_data(srv);
+ 
++	/* Keep pcie_pme_runtime_resume() from running until data is cleared. */
++	pm_runtime_get_sync(&srv->port->dev);
 +
-+module_init(test_klp_cond_resched_init);
-+module_exit(test_klp_cond_resched_exit);
-+MODULE_LICENSE("GPL");
-+MODULE_DESCRIPTION("Livepatch test: CPU-bound cond_resched() and freezer transitions");
+ 	pcie_pme_disable_interrupt(srv->port, data);
+ 	free_irq(srv->irq, srv);
+ 	cancel_work_sync(&data->work);
++	set_service_data(srv, NULL);
+ 	kfree(data);
++
++	pm_runtime_put(&srv->port->dev);
+ }
+ 
+ static struct pcie_port_service_driver pcie_pme_driver = {
+@@ -461,6 +492,7 @@ static struct pcie_port_service_driver pcie_pme_driver = {
+ 	.probe		= pcie_pme_probe,
+ 	.suspend	= pcie_pme_suspend,
+ 	.resume		= pcie_pme_resume,
++	.runtime_resume	= pcie_pme_runtime_resume,
+ 	.remove		= pcie_pme_remove,
+ };
+ 
+
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261216-clear-root-pme-d3cold-cf89b0c5e563
+
+Best regards,
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+Ryan Brue <ryanbrue.dev@gmail.com>
 
