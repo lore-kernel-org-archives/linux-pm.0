@@ -1,54 +1,151 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797464954;
-	b=GUXAvAmJYAI10PhVFY07GCD+bqG/Zr43Kh/NO5OZmkECN5bRCF4Pxctzwi1RleTGS+tI
-	 yLa+lNsZ65UoDno2PWKLt/qkgEMWADiQfrFzPaYjO4Y6plywsahm5zP6v2e1CWOnUQd71
-	 +lV40CpALFVFB281FtoxEr33KFwT0hp5TMBRfYNND94XdEkv4iOicCBKC/JF8vJ5AR8N8
-	 U+JWKvMTRmXWCxrOmVJJ7svs7/Z7HmsmnvLSD/IbhKuAl2cqDZ8QeJb477BMkQD/F3VGr
-	 REwyaqTESDsS1tZNhIOBNCNpqW5R9SntrxL2bamO0fCUV4Ede/g7wXc8lcAccriGxMg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797464954;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=bu391wIf6yDBjg0Ms0bRMcW7PYcxAyAQpM3jHRMcihE=;
-	b=SNJb1G+anzDDGnuWKnxfIWy/SbLhZ/PZSe/EByhJhbjNNxkiD2Su+RJPCVOeqiVWkuoF
-	 doxPcjPG9kZO2jrr5xzyzt+i4ELPUif3+8lzsDnppg6Sv0yFZSZF41nw0y9EUoNn6jhiC
-	 jWmuLgIseAlTD187W5/R9PW6TfiPEL1lb3ytKgzT1v7xxRgDWUh0Ic4FZvsrUF1KSN+sl
-	 Fre4W13am5CfV2bSceAVNUgneDARllfSlCMmWT6MAN/ILMxT0mYkORHt51oMpuIxeQWQM
-	 iGQWCoR3X3mlXPsbh8Ss+p2qg0JIreL8oh+KrXMgdMgd1uBaLu/ZwMwdXCpx90OZ+iw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H4vYD1d9;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.88
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797472577;
+	b=Umy1joYP+GmCrTddF79rLcGd8UfR/wxJnY9JDTfHS4nNcEtD+Nxfw8/botlmBIYnkJaA
+	 4dQZoYNR0rfZ3HolZm/1OOaF2fUt5kQ1JFN9VwWOcmdr8GvTG4Ay0+TpIWlepiqLEULme
+	 cYqPjHE6BJJhxxKuFy4tAvrRsuotyr3a+4ATcKHFkDpdPYP6suKHWoAYTZFKlVmo2OkIL
+	 4uyPuLjdd47eI9ciERc8NnkdjgmsBlWp67rMb7hOo1L7dbsZa/Y1HpgD4rrBwpJymqTDX
+	 epnERwlB3HYRBW0XkTI0Xa6FCWKHH/crMlE3phNVRgsZg9mJ9BH5ozQsmGnYWdmx4MQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797472577;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=2zrfJcAYqir6XdttS0fstEQGXO+dXCf6z3nSqnHF0hc=;
+	b=H1AMmjV9otO8BY4EQzG8wY29bVnozpV1cEPXo6b8nfc9jfYU6PLL+3fOSEW2oZfO9hIe
+	 QMizBqTkLrj84LnJzAGDsEHPstF3B6WCF8s/OCJQvvYIGTss1rLdXtG6W1nHGx3PTtjwp
+	 pMjjDW89Ld6vKX2zHfdUuoMHj0WWWDsrKdo1KkrRL5W2Jl82JkdYsVvyP4rD9eJkIKTIP
+	 pWNvBdcnsRTPNLO4/cErORpoYbf8GEpKchj3WPMqHZWdQ2Hbyej8U0HXuhQV2P0be6S/2
+	 s/i+xGVbE6yUCESfmlspkBM/MIfeX1fhkikLE4S+LcEGA5I559RXqZjGCAeae4DJoAw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=vt.edu;
+	spf=pass smtp.mailfrom=vt.edu;
+	dkim=pass header.d=VirginiaTech.onmicrosoft.com header.i=@VirginiaTech.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-VirginiaTech-onmicrosoft-com header.b=Ws69PIsL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.88
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11021088.outbound.protection.outlook.com [40.93.194.88])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAB6A606A321;
-	Wed, 16 Dec 2026 23:49:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAB6A606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEAC0606A320;
+	Thu, 17 Dec 2026 01:56:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEAC0606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=vt.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vt.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H4vYD1d9
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=bu391wIf6yDBjg0Ms0bRMcW7PYcxAyAQpM3jHRMcihE=; b=H4vYD1d9VntK+Pcsbk3RfGpq1I
-	pSnCQS59qUQq6A63WzZcefJ6vAYg0MdDhPuDPnHah9U/2lA1x2jPAYZZjhyWh3sinMcAeqTSS0ZYL
-	UVZo3Z8rP/kr08Xabv5C6b1lw1zXh7H4LEZZoLqubmXqtfVxLKCvR99h+1N1TAhqh6boJmwdbUtNT
-	TNYfNFRKSxLewSa/XNmq8zCq7ZpKl48787z3ssi6sGTyPHMo0pCO5kmhUu8oPlcPKeu3ZfSGUZ8A1
-	WctcEvMBhEuhEi0dicJwiYqtkR//Fqn4ewovVn/OySdM320AhU3xaPJB8xj3zOzMFtKOSCxWRR2vt
-	LWNg7aOw==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdyjK-0000000FLdd-1O3u;
-	Wed, 16 Dec 2026 23:48:18 +0000
-Message-ID: <5f040aff-41e0-41e0-a763-b30098cdea75@infradead.org>
-Date: Wed, 16 Dec 2026 15:48:17 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=VirginiaTech.onmicrosoft.com header.i=@VirginiaTech.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-VirginiaTech-onmicrosoft-com header.b=Ws69PIsL
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=prJepNspb4DANPK0Zagb30moTVDLkYwst/JdnxEMJWSCAkzrR/0qlzIf9k4R1Z/UHqv9vtPjMznckcinLPYW6g8F7lRGgFVlWq2KTs+ByR7iZbmW/KtnvF3FJiNUxz4fLuK/qG96tmfKCcNbvj4hUi1y9XxG73nOYOkkP60+T4tSQUvNo6ps/pEhch566izrw+Z8SmFXTbKepsSbhahG9FhN0CyBhd6Y+a7E2wdxKdaofiUmCm3gkcEde57ot78zqAqhX5mGWug7yZ9+fgLSqe1yu2nWpdML4enxDp9GIwrNQ1VBWuiHHtgULfBk+ePr6vWtRCE6pYcQZzpYThgJew==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
+ bh=2zrfJcAYqir6XdttS0fstEQGXO+dXCf6z3nSqnHF0hc=;
+ b=KBXIFp23V7dLOPVN2uDDzG40UfuQSFl+PK7iU8Iau3bDSXR4OZm7pZpoUFBRbH1jgEnE/c3WLrf4j+fQQq10TrX1ty9jMP/rztTttVdJB9R3lguFfIqQFXkb1LmTe8evy+shKVB2WXmN4QRkh0Ws0V7aHEMvlZAWkILU1e2rm7q8xsrb5WYzfo/xjzaZDYZVJkxdCJxQB4ukFz48mg5xydQDTDiqaL1v+ZOEf2M5ejl0KRWguqgN7s83TvOtbIrXJaLoKgUxayupt2GofK/CrCNvTATNZlB+S59JNjJbsFhh6dIw3oMqX53LScZlm2q4xhExcCXApkZ+AZUsWe64bQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=vt.edu; dmarc=pass action=none header.from=vt.edu; dkim=pass
+ header.d=vt.edu; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=VirginiaTech.onmicrosoft.com; s=selector1-VirginiaTech-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2zrfJcAYqir6XdttS0fstEQGXO+dXCf6z3nSqnHF0hc=;
+ b=Ws69PIsLQTo/g4ZbEK3wxNAI22aVFlX80gDD6dfZYG1U4f0r1w6eO/AveUsz7RGc9yoA7nTx4ow4j+Ek2kf4w/n0ZO19Zmz7IkQmaBwsktP2PKXEurbyIQMLfwguVtF4n0i4v1gqVJMvWCuiQ1yprCTS+eKNizCt3AElCrbxW9U=
+Received: from CO1PR05MB8380.namprd05.prod.outlook.com (2603:10b6:303:e3::20)
+ by DSVPR05MB372316.namprd05.prod.outlook.com (2603:10b6:8:37e::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Thu, 17 Dec
+ 2026 01:56:13 +0000
+Received: from CO1PR05MB8380.namprd05.prod.outlook.com
+ ([fe80::1792:e864:af63:e01]) by CO1PR05MB8380.namprd05.prod.outlook.com
+ ([fe80::1792:e864:af63:e01%4]) with mapi id 15.21.0688.013; Thu, 17 Dec 2026
+ 01:56:13 +0000
+From: "Jeon, Juha" <jjuha@vt.edu>
+To: Andreas Hindborg <a.hindborg@kernel.org>
+CC: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>, Stephen
+ Boyd <sboyd@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng
+	<boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+	=?iso-8859-1?Q?Bj=F6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, Benno Lossin
+	<lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl
+	<aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, Danilo Krummrich
+	<dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, Tamir
+ Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>,
+	=?iso-8859-1?Q?Onur_=D6zkan?= <work@onurozkan.dev>,
+	"linux-pm@vger.kernel.org" <linux-pm@vger.kernel.org>,
+	"rust-for-linux@vger.kernel.org" <rust-for-linux@vger.kernel.org>
+Subject: Re: [PATCH] rust: opp: hold the required device in ConfigToken to fix
+ a use-after-free
+Thread-Topic: [PATCH] rust: opp: hold the required device in ConfigToken to
+ fix a use-after-free
+Thread-Index: AQHdjENM/dETEvKu4EGLwbNhZI0QirdgBcCAgABxzSg=
+Date: Thu, 17 Dec 2026 01:56:13 +0000
+Message-ID:
+ <CO1PR05MB838051ADDF069932D35B2088DE5D2@CO1PR05MB8380.namprd05.prod.outlook.com>
+References: <20261215-opp-required-dev-v1-1-a50d8108b663@vt.edu>
+ <179744738164.2646357.1991874788323370117.b4-review@b4>
+In-Reply-To: <179744738164.2646357.1991874788323370117.b4-review@b4>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=vt.edu;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CO1PR05MB8380:EE_|DSVPR05MB372316:EE_
+x-ms-office365-filtering-correlation-id: b2c202b6-9060-41af-13cc-08df5be0ee09
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|376014|1800799024|7416014|366016|786006|10070799003|18002099003|22082099003|38070700021|10067099003|261022113327099003|56012099006|11063799006|4143699003;
+x-microsoft-antispam-message-info:
+ 1LeGAFZvM2h7fLZtM3f7I6YpSrsC/XXs2KaRDCoUVHNyi/w6Pg2SongBPGwBduwDpgd3rMRgYnODVXbz12Siq/gAMPn321AdtdA29KNQc/0lpqb9HGeL7Ua+qpW/+x0QQtDZ09kPSABfX27/NYDT1H/xX+SyumeFCcDZ14yIuBcfYmiu/YNIrbypLoAD8dEQPxZqlFXJhP8j3XoD060SDgmmM2GO8vYZzMesSOk123wtopJmzpnNZBfjKHwuns5MOVm+PeBv1kIcQiN+GOLai8V1HbjF0y6aNVH8vffWca5c0ADFlsLUg/V+45tJaSqlC23DC+YsP7LRSU6+elVgoMwZkXMsdjzqtZREUpRN2f/6YBggR/XR0PPaN9Am+d0Qd55vj7+DwqUnL0WrKaz2nl6NVpAlbGlj6bYl6LBHELDlsJzUwMsIqAqq/Bd81eym9HHYBsgeaEX/ZB+enuDbGaAb/EQi2ldY+2sjj54C5maGVAumDD0AhU+BZMSr14d6AV6l8tjutJLn+yqeQpsW44H1piRLA8pI9URr3FIGRqKGr+z+y4zu6g4XHxUvwhze0TG3AT+ZmpsmcaoZQNa3qLyvpvIHA9/7P/JHmw9aXnLE607Gsb3aCsqGbIjUbeXHYpLHJ7eYD1O0phF09eyRJAMUV1Ffat8eWTOEco84fL84dxnKfnuJ4Gu6idLW3vegkLPAIQXsNlcAKSShmOYEIA==
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR05MB8380.namprd05.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(1800799024)(7416014)(366016)(786006)(10070799003)(18002099003)(22082099003)(38070700021)(10067099003)(261022113327099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?wE4GkWDLFJHWWNUcCCQ5grcJ2Z3XUuXCx012WhLQB6Mi33Ap1MjjE2Tj9S?=
+ =?iso-8859-1?Q?wJmMfjNuRAJbB4WInhHYIXRPMQ84mV1wdfU7eCxaPghNy46OgLJD4oAa8B?=
+ =?iso-8859-1?Q?F49wETCnbOj3fzogMSx/fIrQJLFNEAq0edJLtOu60/8F5W5ccjihadnpiH?=
+ =?iso-8859-1?Q?XL2f6QUIH6x0+8Wy0w6oMmhhL1oIhmT0ADkV8j6bmQkYxQXFddcqVqFxyR?=
+ =?iso-8859-1?Q?tVokY2Jm8gpb4i6zz5J3UFNpxfzten7JPlbJh5IbkHq+jysVkp2aqocQBG?=
+ =?iso-8859-1?Q?y02ZPRKizguemH9BixvwkOoIoswZWmCPLlVR8Uoi+3Fj3v0JkokC9FZwlt?=
+ =?iso-8859-1?Q?K6XHHMBLfWe56geSoQsuhnuUGC7gulNjuZLCAuaIHavUi5eA2RJ8HqSMM0?=
+ =?iso-8859-1?Q?3QGfYu7PyiDXVcFgIIrnIk6FrOXfbgL0Mt/ojeSmMHn9nX0ltex3tPcpjk?=
+ =?iso-8859-1?Q?N/w4eH5L3SDj0p1ydbrkiik0M8nfzPGaIbMZFYCY22ODS31bJgRivZ8/AZ?=
+ =?iso-8859-1?Q?CN78NO/FRb0KzGcob8pRMo3wA01gDc8lyoiQbfeSZYT6TXPRuNHV6G0h6d?=
+ =?iso-8859-1?Q?4wpbvxKwBQuFXu+VkZyRT4Vqsav6W8C0FP/jjKhhBMLbIBPD9YQcQkp/Al?=
+ =?iso-8859-1?Q?5Hm8eh4BU3bNmCRGF4yM8Xn+KPhQtIr/8VH3KsFSs43hzPziVGd3vnDiDi?=
+ =?iso-8859-1?Q?Hpe/iaIcZ5Md5r/UpE5l134EwzMI/v811Ivu2vTJJB6wEGH81cape97z4b?=
+ =?iso-8859-1?Q?ldARmg6FaLnTxU1dYXUc2UWcDr7d5hj+V7dgrWUjNr5XeYcRm0c+flLVYu?=
+ =?iso-8859-1?Q?KoNMwfC3Xufe7JpmQ75SQHDbumk4JApgx1Kt2pfVoCv58WZt5oD/mdbvx5?=
+ =?iso-8859-1?Q?0leGYctWMllslLKiZdLb/0ZEAafM96Z4fPOqKSQapdyiBad/XSPLOnBfwc?=
+ =?iso-8859-1?Q?CwrK1mpdknGW6k8LcwcCfrw0fnIYq2tPsgheX/DsCvFKlsdYzCFh6bJvKW?=
+ =?iso-8859-1?Q?uKL8GZT0MmuqGx7vmkbdUvkt/zZLU5Rr9WkkWe+xQCUD7T874Bq7O34+pl?=
+ =?iso-8859-1?Q?9ZJQyYm6SNt8qdO26a4pzcEy7ByTFuXdJkGubZbx938+W2oVb8EvkwGhi5?=
+ =?iso-8859-1?Q?CzdVv+Ef6UtoEUoVCBiEcm8S1HehOA6FcTnR5mwzKZhyBoJuRRhslmp125?=
+ =?iso-8859-1?Q?pv50S+yq0hzRCeMZhVFd+dRGFTNnYs6U2VScDxOhUXR4Ppoh/NHj7wIpLF?=
+ =?iso-8859-1?Q?Ezb9mXc4P+stgtMYR5zgDU83WBon/fyj2rVTnJuWyvFYzEcomtFfUkrv52?=
+ =?iso-8859-1?Q?RnTMMzFFJVeI6RmjRUAxRm+fzXqG6BadoYDlCZ068Egy6oUYe0pvX+cVmP?=
+ =?iso-8859-1?Q?hyGU8bz6bprUDVeMv/s6IWJrdocUCOMx/zaWClhxLL2A9t/UmAR1PtJ1gc?=
+ =?iso-8859-1?Q?QkRIYwBgDE0qEHqTy5QBeq+MLsg93SKmLn86/UyIylWFuevA3E+ZoFCdzH?=
+ =?iso-8859-1?Q?5HcG/AUkqMU2a9UR60t+07wjoaaS8ZlL4hLNqKIBWBVC2OITs8AtWQ42PV?=
+ =?iso-8859-1?Q?I4w8g1gPC83hAoH1SE1DHHezAHAGxvCCPIxxjHMZSARUP7ajDjnbJKunvG?=
+ =?iso-8859-1?Q?APLKU7n1uxOgxC9ufjjJvGaWp9lSvyKTgV+ybfpjRlkR86PSNhhyKKmpiE?=
+ =?iso-8859-1?Q?/gdt6prnymaF9gkduwGXcZ52Wm/tjFqV+lh2K9CAJm9vt166DJZCu24RuW?=
+ =?iso-8859-1?Q?AgbUc9rJBeYCKP1MpKNRokO8mNFyn1mCIdl1GDt2DxmMiu?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -58,62 +155,30 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6/7] tools/thermal: Add interactive acerhdf hardware test
-To: Peter Kaestle <peter@piie.net>, hansg@kernel.org,
- ilpo.jarvinen@linux.intel.com
-Cc: platform-driver-x86@vger.kernel.org, rafael@kernel.org,
- daniel.lezcano@kernel.org, rui.zhang@intel.com, lukasz.luba@arm.com,
- linux-pm@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
- linux-doc@vger.kernel.org
-References: <20261216222238.58175-1-peter@piie.net>
- <20261216222238.58175-7-peter@piie.net>
-Content-Language: en-US
-From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <20261216222238.58175-7-peter@piie.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-OriginatorOrg: vt.edu
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR05MB8380.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b2c202b6-9060-41af-13cc-08df5be0ee09
+X-MS-Exchange-CrossTenant-originalarrivaltime: 17 Dec 2026 01:56:13.3803
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 60956884-10ad-40fa-863d-4f32c1e3a37a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: tac3pGCcVY8jef7odEKwMW1POTvSTwshXYC7IDkGawY6T92RijQiAy+RahwLXLm4
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSVPR05MB372316
 
-
-
-On 12/16/26 2:22 PM, Peter Kaestle wrote:
-> Exercise acerhdf fan thresholds, mode switching, and suspend and resume
-> on an Acer Aspire One AOA110. Log thermal readings and cooling states
-> and prompt the operator to report whether the fan is audible.
-> 
-> Document how to run the test with a matching kernel and module.
-> 
-> Assisted-by: Codex (gpt-6.2-sol)
-> Signed-off-by: Peter Kaestle <peter@piie.net>
-> ---
->  Documentation/admin-guide/thermal/acerhdf.rst |  93 +++
->  Documentation/admin-guide/thermal/index.rst   |   1 +
->  MAINTAINERS                                   |   2 +
->  tools/thermal/acerhdf/aoa110-test.sh          | 633 ++++++++++++++++++
->  4 files changed, 729 insertions(+)
->  create mode 100644 Documentation/admin-guide/thermal/acerhdf.rst
->  create mode 100755 tools/thermal/acerhdf/aoa110-test.sh
-> 
-> diff --git a/Documentation/admin-guide/thermal/acerhdf.rst b/Documentation/admin-guide/thermal/acerhdf.rst
-> new file mode 100644
-> index 000000000000..d9041317c99e
-> --- /dev/null
-> +++ b/Documentation/admin-guide/thermal/acerhdf.rst
-> @@ -0,0 +1,93 @@
-> +.. SPDX-License-Identifier: GPL-2.0
-> +
-> +Acer Aspire One fan control
-> +==========================
-
-docs build warning:
-
-Documentation/admin-guide/thermal/acerhdf.rst:4: WARNING: Title underline too short.
-
-Acer Aspire One fan control
-========================== [docutils]
-
-
-
--- 
-~Randy
-
+Andreas Hindborg wrote:=0A=
+> Cc: stable@vger.kernel.org=0A=
+>=0A=
+> The commit is in 7.3 and 6.18.=0A=
+=0A=
+Thanks. I will add it in v2.=0A=
+=0A=
+> How about "The returned [`ConfigToken`] keeps a reference to the device=
+=0A=
+> until then." ?=0A=
+=0A=
+Yes, that reads better. I will use it in v2.=0A=
+=0A=
+Thanks,=0A=
+Juha=
