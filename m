@@ -1,100 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797513865;
-	b=EZBTttqpiZo2G99f5uUJYWcjMBrHMWJrTaoCQObkwbxJTjOsynNn0ueg52FxWL2sV2E/
-	 R0PtAxZVqfzGWzLyKf7Dw26iSLKap4qr5wa9zaLU3LxVhrKQscAACKYpI2lqcmUcF3Q+8
-	 pFkxMJP1SIBhJpem6Q85vaOGp2ShYiyuqTCR732kQMd+tP0Nf4J7txlws+5dcx9BgZBaX
-	 An4Gmm52nM0bIZ6micxL0jTdZJKL9Oe1ezkQRXM32ceXgoY9zcC34VUOUCTCzM0AQDJiZ
-	 ZN85UJ7TwKRmwwluyb2uEfQwB0gT8/2wm1gJvrYVvQJGbP6wAkgKsQBtwqzyiLiZtyQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513865;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=w9ihZ6dBFuFclR9ILQ7Jpf6ynlIGqfD55+vrDlepv7o=;
-	b=pmnzL4ICu2Z1DBxP0mqksjYV6o3s5mkzPhFtXHBi6RW2AZDe//q4n9jWJXJJXV6aKA3z
-	 Dl8IkosEsQ4iQK1vJ4vr27fa6Icc9z1P4thi+FYHM01Rr99B0XmqFfG7MWZbohS//8Y6w
-	 t7CHmFM31bvggVrJBe6Np/OknCamZdg/H+Oo05My+79Cg3HYUhmQaJGam8XfLYzBffcz2
-	 bfbI1+I+WLAsEJXOtiWP5nWERT78VLnT0dxy7kFNAPcBvHXKm5tv7v4YYnCvaeEcSo4nE
-	 te0PvuDuvt7/9vsc7EUDjaYCZpqukbMttPrId252DV+1QykKrcnXsG9EJ1bmv3ie8Ig==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cbHswNRx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797514150;
+	b=aMX2XNuzTb9lPbdxg0T1rMFbfrdbGANgqbmXM9o30qT1KUQSzXoR7KmpD8JQarcvYr6I
+	 Q/A1kl9SCNdwxGvseADZqtIey/PlmgZbz8XK+MYTFkcfmv3ywsILA3RUPvJz37WUkysgD
+	 MLFu2isQQQhGU/Cd4L9Ro8BfblTYrU8YIm4Xkym0oaIp8EpSh5KrXU8RRWqEi3Z52zMb/
+	 U3lFgOLRU6j/dSHzVMHRtETclulJTvBsxtzHFlMNpPoXy4Yb+9xfezTrGOgLI4ymPRRm7
+	 7p5b/pJuMPw8U+xfVm6sSmWhzf03w5VdtpVRxdQc+yFPgytvrCUpsQ6aAETL9Ilx8Ng==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514150;
+	h=Received:DKIM-Signature:Content-Type:Message-ID:Date:MIME-Version:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To;
+	bh=mhpapJj6GLKLrXK1CE20SddtPWfMfvJbTKJMc9CwsBY=;
+	b=xlNldxIZT/orit5TPO8kH9xq+sl+YlzNRM3d5uBx2Iol11TyGP7Laln6wd4nVqDGFg0f
+	 26ZlXQuE4DzSL76cGzjtn3RkEOI7rU4P6I6y0vBfEKhfmRtRrauYvO+h4DNACLNrsxgCl
+	 eEULoHjGSoTa3d9+MUsmDd65y9dnu2JuyQ9HIWLxPZl0LXduLvg3p39uLAckPLhKZcKJO
+	 W0/JGDDN4Zd19e8C4g7ttTYP2OmmdfjLVzrFtvik1lH5YrHdityLc3ZhyOswokhMZDBA0
+	 kUwPTyc2bo/rtLPDkxX3ZCE6olpgLVvQPMcjAH0jHlI66zpk3iyxSoDu6OxK1lJ6Xag==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DHzr8Hk3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 528AE606A323
-	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 13:24:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 528AE606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 496EC606A323;
+	Thu, 17 Dec 2026 13:29:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cbHswNRx
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6c8208ceb8dso1130552a12.1
-        for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 05:24:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797513864; cv=none;
-        d=google.com; s=arc-20260327;
-        b=l5T96betvIo/T5VT26Nnx6HMx1QgS98gSN/ni/eEW0mjOeoqAJ+fWg+zY0f8AVjX4S
-         mACVaY45LCTxmgbgR1PkJiFTOipeXxm/04sib7R2kcQfZHb05UESoFM9KtOrB4TqXwXf
-         +Eq7O77r47W1E6YkCA4cUfHi/pyIwCv0dO1lShTELoTe+y5d/ChkBbCjjSSCtaUN9vbw
-         bXk0TcB1lVNMsvgXXkQNCH5VwRn6Jy0nWQ0LaJbAuFwE+wVmSIXTXPv/9sS00CFSKIrb
-         Upj3aPFyr09L8SUYkpXMYV/7Xfhy8QCyA15VPDj/9Kdh9CueK8TpvzPHXY4xAvYwLHik
-         ElXw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=w9ihZ6dBFuFclR9ILQ7Jpf6ynlIGqfD55+vrDlepv7o=;
-        fh=oPdQZi4zNW8w9HpHJ0LsMKZApvjFcSAlC0bixd2b3cE=;
-        b=eyIYsblC2hZkQ3XW1dzxhy1Ly1MkR8dz5+8nearb23jSMi106L9IRCliPK96tGvU2s
-         lgid1qXGPUXeU/Ae70yJxF7Gi2DQjxagl8USb/Z9Yt8/79wO5P970Up0wNSXaZwlDzRN
-         XnuXlFDrbMJO5ZUypnx2f/or9e3XKiZh/1JTBb2EJggswDQHVExiOGp9yQVHH0qWr4YF
-         KRVtRIrcIQgTS4dJufhRfVJK2+CuKS9cuWFWaWWEz8JWy54OsLv864kPHDrN4ec9o2IM
-         EVLva5haSe7bu6dOmyAL4Vsow3Xo+aStNEBVQYWAUI8H+9MI0iXMYn2eFXKpZzZMnmIC
-         WoBg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797513864; x=1798118664; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=w9ihZ6dBFuFclR9ILQ7Jpf6ynlIGqfD55+vrDlepv7o=;
-        b=cbHswNRxLE7O6+3F8+EeyeGf3frl6zKSzmvQXGT3WnzT/8j4JhwiyeATbn0gyrO1gQ
-         bb0d0s4bRXzCC8oc6ublZ82yJoyPlrmHkiaPCmJURHqf0IBLi68PJ/LW/DuaPM5mSGNy
-         /29ED7wE1XgVBgfoIvjoDnI2nc6YiXBCeexz3Mr4lVvkJYxZHV8kFpW0zjYIQ6Lc8+YG
-         TSXKPZ8CJmgpxv/CdgC7O/1Qp5peeA6jV1RjXVEj7hx/BAJ+A+gwN7thZT+ZJWJodvxX
-         7IiFLXyC3wuPva9EwvyYR3GkGsLuq3R5NcWSokbdXskQ4j7NEA74HRwhATGsyAQtCwup
-         d+Lg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797513864; x=1798118664;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=w9ihZ6dBFuFclR9ILQ7Jpf6ynlIGqfD55+vrDlepv7o=;
-        b=R1LOBta0apd1ed1LOuRfi9D8w5p9MkrTpYPgicBqdgpi2EJoIpnoytS45QpLw4zBLA
-         IfozEW4YHygccxbYsgRlTwFun7PBXIB+4KMmVSjP7YFkfAMY32p7akyMwjTiKZAeDXS6
-         QK8afRi/pq1m9QbkJhazFN7SKrY0DUhTjdLK4rebWmt/ZTOckLtmuLTRkenLTyQ7nsYD
-         eTdKdBO+0V8U0ojR3NDyv/5tX2+lekhRbo3nnV4XNjFJoBN22O07QoW5p+mNUMQez3oc
-         kmV63DHK0Mdld2gL4dbpToTbEiuFgkQFHF5c2sAnZb+gFb/bXDZRTYETfzUrcLEe7oDh
-         bmNw==
-X-Forwarded-Encrypted: i=1; AL+hErG3+sFeu0zOBLeKQhEgCWQlmVy+QPchKcnvGCoL40KRTtSmooOM+FBpZx/zTbWBrqK1GrfSZ3yu8w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFBZ+zIIS9Egw9oepJcRcM5m5IOq+9RRGeos3PRtZ3NUKYPIbul
-	BOVj3G9o5+TnjoGg3emy217FAThRiLGNcHrR89mVXCPwMogAwCmf0uMBQPlg+mzCC8qxmauxFex
-	bFY0iLiI1zmbVYEprNEOfSEVw0rVEu3+/jspTCm1KlQ==
-X-Gm-Gg: AZFdTZdvImV0UqcUlspBFQtm6PJWaZJA8zPdTwwcPxh7c2F4BG9pp2uyxC/laBv8To3
-	Qg8ZZeLi6C9qb0sggJIiC4WdO4L8er/o3F92Tnnigp6QtBC6bQeTuH8lrbWPcYLxMFV/BwLnCXM
-	/wkDfukC+W+DRT3X2YEtJ8YyBrjdNq46Vlrd+au9tu8Ba6vS3yjYlYPyguTH1ueFeXUczJa/JxT
-	Y7rjO0rnNyouYSe/M4KmD37WQmiwoO/JGUiAm4Hv2WBpgFDR2R4W4Lw2HvLzLkeeTiMoJ/YoQfq
-	sszGxvU6m/7L2WERKJ3Jek414KpBOxhvFzIEa47exVon01cRw7Z9W4wbZPAsd9EEv0ZwbVRbeOK
-	Y5Ac6HGpIZngn0cqDGHxZxdTIakG6WbFLYgof5hqsZhsoHxcMem0OOs7IXX16L7n1UaVXG4rVWF
-	x/5VxWCzAe7AjgUg==
-X-Received: by 2002:a05:6402:13c7:b0:6c7:6604:5673 with SMTP id
- 4fb4d7f45d1cf-6cb34d8fd1amr1157206a12.7.1797513863573; Thu, 17 Dec 2026
- 05:24:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DHzr8Hk3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 664EE1F01565;
+	Thu, 17 Dec 2026 13:29:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797514150;
+	bh=mhpapJj6GLKLrXK1CE20SddtPWfMfvJbTKJMc9CwsBY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=DHzr8Hk3ulK16Yd9uciuf2UrygC8u0pQoTNtV/+0UXYqr7j0NnP+7rMkV+cXtRjbl
+	 UrnupNz7nfO0fTmAUCWpuv7hzaoxHpAK14P+7FXwYg45nndpvpSbZplg6JAqPIX3ea
+	 UuqoOyjgbJEUH1bNiCMqhUoR9rH262bkubaJQU5ECEr35301uIu1tfU8zvBC2TmBHT
+	 NBxvww2xWfzOnm42/xM7DaPHaibQGFCQp7FNeiKw4UkTOFVrTVxlT0zXadyoaDcA4i
+	 zKbs0GTvWIJsMC+bfPwRycMLFD5aIkGy4hE7Nq5t7jkA3sP7SmyvNd7Wy/7HwYHSDB
+	 PJqx6UuDWSFLQ==
+Content-Type: multipart/mixed; boundary="------------PBAqTLlhRfNAjqiw2vjusvvE"
+Message-ID: <70034779-ba76-4797-ab19-aa464fed68f0@kernel.org>
+Date: Thu, 17 Dec 2026 14:29:04 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -104,123 +51,99 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-8-vincent.guittot@linaro.org> <f35ec225-0db4-4380-b873-64d6b47ed46d@open-hieco.net>
- <CAKfTPtCwCzeqzBiH+Z_i2LMV=Nh9UA7i1TM6eNp01gSwXEONNQ@mail.gmail.com> <7bba667d-6323-4488-ab18-966b35a0f2a9@open-hieco.net>
-In-Reply-To: <7bba667d-6323-4488-ab18-966b35a0f2a9@open-hieco.net>
-From: Vincent Guittot <vincent.guittot@linaro.org>
-Date: Thu, 17 Dec 2026 14:24:11 +0100
-X-Gm-Features: Aa3M54pYkpDHTlhqnd36pCTAASLa82EwsvmvIKagkuBecaby22qreTVVJFaKvl4
-Message-ID: <CAKfTPtCg05XiyHrmRWq5RYJcmrO9Q3hYjBTYfYvmm7rJUH46BQ@mail.gmail.com>
-Subject: Re: [PATCH 07/20 v4] sched/eevdf: Add min slice check when selecting CPU
-To: Li kunyu <likunyu@open-hieco.net>
-Cc: mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
-	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, 
-	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, 
-	linux-kernel@vger.kernel.org, lukasz.luba@arm.com, rafael@kernel.org, 
-	linux-pm@vger.kernel.org, tj@kernel.org, void@manifault.com, 
-	arighi@nvidia.com, changwoo@igalia.com, sched-ext@lists.linux.dev, 
-	qyousef@layalina.io, christian.loehle@arm.com, pierre.gondois@arm.com, 
-	sshegde@linux.ibm.com, kayracizmeci@gmail.com, tim.c.chen@linux.intel.com, 
-	elif.topuz@arm.com, qiliang.yuan@linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Subject: Re: [REGRESSION] PipeWire startup delay after d1706f9da9f4
+To: German Pacenza <germanp1982@gmail.com>,
+ Thorsten Leemhuis <regressions@leemhuis.info>
+Cc: linux-pm@vger.kernel.org, driver-core@lists.linux.dev,
+ regressions@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>
+References: <CAMkDn1mSpwRn8Aggg-rbDh+Ck8YC72g8LvkuMF5738nJBHurGA@mail.gmail.com>
+ <6bf3c23d-b6a3-4932-8cdc-a6956191bb9e@leemhuis.info>
+ <5183fe3d-766f-43b5-aebd-e47b2358b1c1@kernel.org>
+ <CAMkDn1m_GAsunRW__EvDL-3nyedviArhc+M-3WP1awi_kuwXWg@mail.gmail.com>
+ <56abfef7-b463-4800-97dc-f6f53204206c@kernel.org>
+ <CAMkDn1=U0uMOODsjPz6q9rJUV1ezFtuvaBEpLbAGT2pyHYUNPQ@mail.gmail.com>
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <CAMkDn1=U0uMOODsjPz6q9rJUV1ezFtuvaBEpLbAGT2pyHYUNPQ@mail.gmail.com>
 
-On Thu, 17 Dec 2026 at 11:27, Li kunyu <likunyu@open-hieco.net> wrote:
->
->
->
-> On 12/17/2026 5:56 PM, Vincent Guittot wrote:
-> > On Thu, 17 Dec 2026 at 09:22, Li kunyu <likunyu@open-hieco.net> wrote:
-> >>
-> >> Hi Vincent,
-> >>
-> >> On 12/11/2026 10:11 PM, Vincent Guittot wrote:
-> >>> @@ -9096,14 +9119,14 @@ static int select_idle_cpu(struct task_struct *p, struct sched_domain *sd, bool
-> >>>
-> >>>       for_each_cpu_wrap(cpu, cpus, target + 1) {
-> >>>               if (has_idle_core) {
-> >>> -                     i = select_idle_core(p, cpu, cpus, &idle_cpu);
-> >>> +                     i = select_idle_core(p, cpu, cpus, &idle_cpu, &slice_cpu);
-> >>>                       if ((unsigned int)i < nr_cpumask_bits)
-> >>>                               return i;
-> >>>
-> >>>               } else {
-> >>>                       if (--nr <= 0)
-> >>> -                             return -1;
-> >>> -                     idle_cpu = __select_idle_cpu(cpu, p);
-> >>> +                             goto abort_idle_cpu;
-> >>> +                     idle_cpu = __select_idle_cpu(cpu, p, &slice_cpu);
-> >>>                       if ((unsigned int)idle_cpu < nr_cpumask_bits)
-> >>>                               break;
-> >>>               }
-> >>> @@ -9112,6 +9135,10 @@ static int select_idle_cpu(struct task_struct *p, struct sched_domain *sd, bool
-> >>>       if (has_idle_core)
-> >>>               set_idle_cores(target, false);
-> >>>
-> >>> +abort_idle_cpu:
-> >>
-> >> I'd like to share my view. When we cannot select an idle CPU, we could try using
-> >> idle CPUs in the nohz mask of the LLC scheduling domain. The code is as follows:
-> >
-> > Accessing nohz.idle_cpus_mask is cureently costly (in particular on
-> > large/numa system) that's why we don't update it at each and every
-> > exit idle and why we don't use it here. Some proposals have tried to
-> > split it per Numa node/LLC to reduce the overhead of accessing it. If
-> > it were cheap, we would use it instead of looping through all CPUs in
-> > the domain.
->
-> Thank you for your reply. Next, I will check whether any patches have been
-> proposed to split nohz.idle_cpus_mask by LLC scheduling domain. If feasible, I
-> will implement this part in a follow-up patch.
+This is a multi-part message in MIME format.
+--------------PBAqTLlhRfNAjqiw2vjusvvE
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-This would be a starting point:
-https://lore.kernel.org/all/20261001192849.74788-1-kprateek.nayak@amd.com/
+On 17-Dec-26 13:40, German Pacenza wrote:
+>> Hi German, sorry for the late reply.
+>>
+>> Thanks for this. One last check - could you run the following commands on the bad kernel
+>> and the reverted kernel?
+>>
+>> grep . /sys/bus/hdaudio/devices/*/power/control /sys/bus/hdaudio/devices/*/power/autosuspend_delay_ms
+>> dmesg | grep -iE 'hda|snd|reconfig'
+>> cat /sys/module/snd_hda_intel/parameters/power_save
+>>
+>> Thanks!
+> 
+> Sure:
+> 
+> ------------------------------------------------------------------------------------------------
+> GOOD 7.3.9 (from manjaro)
+> 
+> $ grep . /sys/bus/hdaudio/devices/*/power/control
+> /sys/bus/hdaudio/devices/*/power/autosuspend_delay_ms
+> /sys/bus/hdaudio/devices/hdaudioC0D0/power/control:auto
+> /sys/bus/hdaudio/devices/hdaudioC0D0/power/autosuspend_delay_ms:10000
 
->
-> > Your proposal below add one more for_each loop which we don't want
-> >
-> >>
-> >> +#ifdef CONFIG_NO_HZ_COMMON
-> >> +       if (idle_cpu == -1) {
-> >> +               int nohz_idle_cpu = 0;
-> >> +               struct sched_domain *sd = highest_flag_domain(target, SD_SHARE_LLC);
-> >> +               struct cpumask *nohz_cpumask;
-> >> +               if (sd)
-> >> +                       nohz_cpumask = sched_domain_span(sd);
-> >> +               else
-> >> +                       nohz_cpumask = nohz.idle_cpus_mask;
-> >> +
-> >> +               /* Look for idle CPUs within the LLC sched domain. */
-> >> +               for_each_cpu_and(nohz_idle_cpu, nohz.idle_cpus_mask, nohz_cpumask) {
-> >> +                       if (!available_idle_cpu(nohz_idle_cpu))
-> >> +                               continue;
-> >> +
-> >> +                       if (!cpumask_test_cpu(nohz_idle_cpu, p->cpus_ptr))
-> >> +                               continue;
-> >> +
-> >> +                       idle_cpu = nohz_idle_cpu;
-> >> +                       break;
-> >> +               }
-> >> +       }
-> >> +#endif /* CONFIG_NO_HZ_COMMON */
-> >>
-> >> As mentioned above, if the code performs one final idle CPU lookup in
-> >> select_idle_cpu when NOHZ is supported, do you think this final attempt is
-> >> necessary?
-> >>
-> >>> +     if (idle_cpu == -1 && !choose_sched_slice_rq(cpu_rq(target), p) && slice_cpu != -1)
-> >>> +             *best = slice_cpu;
-> >>> +
-> >>>       return idle_cpu;
-> >>>  }
-> >>>
-> >>
-> >> --
-> >> thanks,
-> >> kunyu
-> >>
->
-> --
-> thanks,
-> kunyu
->
+Excellent. This narrows it down to the behaviour of the sound/hda, as autosuspend
+is configured on the child codec device and the codec driver can be unbound and
+rebound via sysfs - which causes pm_runtime_reinit() to be called - only for it
+to re-enable runtime PM without re-enabling autosuspend.
+
+I've attached a patch that should resolve this issue, can you please test it?
+If all goes well I'll send it to the sound subsystem.
+
+Thanks.
+
+-- 
+Kind regards,
+Joshua Crofts
+--------------PBAqTLlhRfNAjqiw2vjusvvE
+Content-Type: text/plain; charset=UTF-8; name="sound_autosuspend_fix.patch"
+Content-Disposition: attachment; filename="sound_autosuspend_fix.patch"
+Content-Transfer-Encoding: base64
+
+ZGlmZiAtLWdpdCBhL2luY2x1ZGUvc291bmQvaGRhX2NvZGVjLmggYi9pbmNsdWRlL3NvdW5k
+L2hkYV9jb2RlYy5oCmluZGV4IGM3ZjI5YWQ2NGUwMi4uMWE2MDk2ODM5NTBjIDEwMDY0NAot
+LS0gYS9pbmNsdWRlL3NvdW5kL2hkYV9jb2RlYy5oCisrKyBiL2luY2x1ZGUvc291bmQvaGRh
+X2NvZGVjLmgKQEAgLTI1Myw2ICsyNTMsNyBAQCBzdHJ1Y3QgaGRhX2NvZGVjIHsKIAl1bnNp
+Z25lZCBpbnQgZHVtcF9jb2VmOjE7IC8qIGR1bXAgcHJvY2Vzc2luZyBjb2VmcyBpbiBjb2Rl
+YyBwcm9jIGZpbGUgKi8KIAl1bnNpZ25lZCBpbnQgcG93ZXJfc2F2ZV9ub2RlOjE7IC8qIGFk
+dmFuY2VkIFBNIGZvciBlYWNoIHdpZGdldCAqLwogCXVuc2lnbmVkIGludCBhdXRvX3J1bnRp
+bWVfcG06MTsgLyogZW5hYmxlIGF1dG9tYXRpYyBjb2RlYyBydW50aW1lIHBtICovCisJdW5z
+aWduZWQgaW50IHVzZV9hdXRvc3VzcGVuZDoxOyAvKiByZXN0b3JlIGF1dG9zdXNwZW5kIG9u
+IHJlYmluZCAqLwogCXVuc2lnbmVkIGludCBmb3JjZV9waW5fcHJlZml4OjE7IC8qIEFkZCBs
+b2NhdGlvbiBwcmVmaXggKi8KIAl1bnNpZ25lZCBpbnQgbGlua19kb3duX2F0X3N1c3BlbmQ6
+MTsgLyogbGluayBkb3duIGF0IHJ1bnRpbWUgc3VzcGVuZCAqLwogCXVuc2lnbmVkIGludCBy
+ZWxheGVkX3Jlc3VtZToxOwkvKiBkb24ndCByZXN1bWUgZm9yY2libHkgZm9yIGphY2sgKi8K
+ZGlmZiAtLWdpdCBhL3NvdW5kL2hkYS9jb21tb24vY29kZWMuYyBiL3NvdW5kL2hkYS9jb21t
+b24vY29kZWMuYwppbmRleCBlMzY3Y2MxYzZlNzguLjI5NmU5MjNmYTM0ZiAxMDA2NDQKLS0t
+IGEvc291bmQvaGRhL2NvbW1vbi9jb2RlYy5jCisrKyBiL3NvdW5kL2hkYS9jb21tb24vY29k
+ZWMuYwpAQCAtODE4LDYgKzgxOCwxMCBAQCB2b2lkIHNuZF9oZGFfY29kZWNfcmVnaXN0ZXIo
+c3RydWN0IGhkYV9jb2RlYyAqY29kZWMpCiAJCXJldHVybjsKIAlpZiAoZGV2aWNlX2lzX3Jl
+Z2lzdGVyZWQoaGRhX2NvZGVjX2Rldihjb2RlYykpKSB7CiAJCXNuZF9oZGFfY29kZWNfZGlz
+cGxheV9wb3dlcihjb2RlYywgdHJ1ZSk7CisKKwkJaWYgKGNvZGVjLT51c2VfYXV0b3N1c3Bl
+bmQpCisJCQlwbV9ydW50aW1lX3VzZV9hdXRvc3VzcGVuZChoZGFfY29kZWNfZGV2KGNvZGVj
+KSk7CisKIAkJcG1fcnVudGltZV9lbmFibGUoaGRhX2NvZGVjX2Rldihjb2RlYykpOwogCQkv
+KiBpdCB3YXMgcG93ZXJlZCB1cCBpbiBzbmRfaGRhX2NvZGVjX25ldygpLCBub3cgYWxsIGRv
+bmUgKi8KIAkJc25kX2hkYV9wb3dlcl9kb3duKGNvZGVjKTsKQEAgLTM0NDcsMTIgKzM0NTEs
+MTQgQEAgdm9pZCBzbmRfaGRhX2NvZGVjX3NldF9wb3dlcl9zYXZlKHN0cnVjdCBoZGFfY29k
+ZWMgKmNvZGVjLCBpbnQgZGVsYXkpCiAJCWRlbGF5ID0gMzAwMDsKIAogCWlmIChkZWxheSA+
+IDApIHsKKwkJY29kZWMtPnVzZV9hdXRvc3VzcGVuZCA9IDE7CiAJCXBtX3J1bnRpbWVfc2V0
+X2F1dG9zdXNwZW5kX2RlbGF5KGRldiwgZGVsYXkpOwogCQlwbV9ydW50aW1lX3VzZV9hdXRv
+c3VzcGVuZChkZXYpOwogCQlwbV9ydW50aW1lX2FsbG93KGRldik7CiAJCWlmICghcG1fcnVu
+dGltZV9zdXNwZW5kZWQoZGV2KSkKIAkJCXBtX3J1bnRpbWVfbWFya19sYXN0X2J1c3koZGV2
+KTsKIAl9IGVsc2UgeworCQljb2RlYy0+dXNlX2F1dG9zdXNwZW5kID0gMDsKIAkJcG1fcnVu
+dGltZV9kb250X3VzZV9hdXRvc3VzcGVuZChkZXYpOwogCQlwbV9ydW50aW1lX2ZvcmJpZChk
+ZXYpOwogCX0K
+
+--------------PBAqTLlhRfNAjqiw2vjusvvE--
