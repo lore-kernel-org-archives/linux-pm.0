@@ -1,104 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.31
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797519494;
-	b=c29EuWuim2sxZvx/CI3aRhRpEY/Bb054f3xtIZQG3oX428l/UAzpK7KhQ9BZ+JnaxcMu
-	 SBgst4M1wRfdTRMrIR+J4oczfWhERjE/04ln5RmncXjawY3hc8CU6cVGSdakrOdSu9Os2
-	 cc1lKH/ls2JYbpPfiu0K2tSza0i6Jtaa229W01MLHU7Q4ExwhwAhR6fJiNPo64duvrxPY
-	 28WK0Nwt3yvTjKJMfZkGJQb72x2lFWmdvlo8KdWInVzkFtof+i7Ok3jzu/jFuZhsxQJTc
-	 +OMvvcOeGsv75BmabfYpp7/a6zpG1zQIhA6GV/ApmOibJCmfwcyCFZW0ZDB1wyH6YFg==
+	t=1797519556;
+	b=sVcE7QJgjgwE6izEfeG/Pz3+aHaKLDNs9eKh3NMx3MPAXHGepZt0DGT3M4k+96rn5h1w
+	 btAnR8zv3jC+G/aeK53P1yZcZxOpMytvFO3JuV1IQGAyXTDzyPNbZXSZUVnZJaIbc/d3R
+	 a1yDptOUpgWW9DG6JQ+UN6qNmMLSilHPnUIfMVsT/0zdoZ9+3kvEO6ZUUCjZ3FG11w6Yj
+	 WPPYaLVWWTZO2VDBlGnrrWp+Wf/8jkSVpZiuQrhasuTN70pSDjMKCag6U3ySi1yr5Vwtl
+	 F9467UJZ2PRO+Hqe6jB1mmT98Ezbs6M8csAmk80WKfzzEoVcZDsINccmXX2/p/6CegQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519494;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=2F1Ms3MImhJ1J1Y2deMOJR5GUD/HexRvVbgnil8Vpfw=;
-	b=Q5M0x5mE/qzyiCKq46joSwuTQx7Lj38J23KbvXUREmCMSMsBVnGMg1cIr4wr4eg7JvtW
-	 mHg/GXf6M3vWQejqCYCho9H9DQQoFalgq9czVHTgOByYEdSJIYyiUf28XDp/KMarOcYdb
-	 bDGPAvTUuQ0SR7GNWVsD9aPwWSyAqIf+1GllLbEDvsu/X2VSxUdPLfH1yU/zJiHOmSig6
-	 SNl/V8xawUqJzbbd0+83YlzcObKhZ/ss+rWNUwQAyNvxnu6wVOfbQxe8E32HsKrLqkFFn
-	 P48yigko2kWW/Fd9uaSmEYdGTi7b0FFoRh/4r7JIioqabsszwaE1ZUNeukHMWW2et6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519556;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=/Kk2mZ1dWHaTcigv4CZEZJa0wjXb3rTsmFZMDb34z54=;
+	b=fxofy1jQuzRmFDDV9L/giJIWaWo5UEK4Qb61rmmNP2RNqMzVSJezbxaqen8eFW5soqxr
+	 TUqdB+DPSTKDvJdx/0aN8mxHb7HvgRivCK9JYu+qRUd1qOLH+jYcQnExHprWRHLC0DbwC
+	 tZR9Osp4jugWx9MFzQPsskTa3RqWiL7G1H95c+2qq82fy+OyFJ8+em2fWObX7OgDyWmW3
+	 c9+AHZRqUm8wmgPQB2T7iTw6s890U5sBMpiTLaHC9B5Ccpxq1T25+m+W0bQgWqRHlGsc5
+	 rhSj/7hHvCLVZdZsAFVE4bpEDTLmQIlslVTPN/GuSv0Ldo8NQrq7Cv97R7yNgAr551w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=XZLGcvyH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.31
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013031.outbound.protection.outlook.com [52.101.72.31])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bMdXAXm4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
+Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3084B606A331;
-	Thu, 17 Dec 2026 14:58:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3084B606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68082606A329
+	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 14:59:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68082606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=XZLGcvyH
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hjqcnvqUEWCWGmzPXPEq4hiSdmO5IXyd00UedpJhMK+vQaZVyELkv/J/ud8vJrUht4XZXEY58n2l3uewPnz/EbvWJgpZ6Els+GYei3aBf6cguU6D4LHf1RApGp6bmJPZw4eZNOP9qv1mhp6ihXhHCByUxAgCkMoi7B/vp8HU6ASBPqDjIC92B5WTi95FIC7iW46b5PEUGZbkHe2Za8qbOnL1IGmLYH8s+LLmoz3UfIr1j1cQ+bOZtEwAY/Id0A5olMkj0oL8KCQyofMwX33ZzIWSNavhwZilBe45Q0ybcE4UDyU/fDfA//2uweo2ZihefW5fvjSbygGZU10lo4fkSg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2F1Ms3MImhJ1J1Y2deMOJR5GUD/HexRvVbgnil8Vpfw=;
- b=WD/6B+3/C2Qmn8ZyDNshN83TKVo4NMO7Gf0MjihIspsZFU//aO5q/nP88Sf4ppUKaO4fxuqclVf5dr+sS85MUAdQwZYCLOE71zMcySVlKPm1meXDX0/mZQs06XFoGMebqaw97FXnd2lA2USaLoD5b+jvkijxE3bvq4UHBDUQfk/7YFio5K0furTbk8h8dlJ6uPi7kWmA2ce3XLF8kxEJjZvSpZaS0i1CT9+3aYZM4+hBu4GbUtjtrpwiNwasx30vEHNxBwNfrygZDiWyJmbwWi8519F+p75UZnRi4fXHHdBTb1bSRjhYqZitKO3MLoMs+zdFo4AVDOTAM7HHqLhr2w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2F1Ms3MImhJ1J1Y2deMOJR5GUD/HexRvVbgnil8Vpfw=;
- b=XZLGcvyHjZ1ntXBxT4yV4faDtsy94vk3ICeGe3YPasnfWWFa1V0r1zyhC6DVbOkWtZYnkyq6xdyb5rIXwY1HtQbzjQuTMUOIAk0OvNIXWeLMxRmjqA7e9wnxfX4dx5EVZ05MApabDq1MdTCMIADvPCVvphZ05r77BUVQSZCmz4hSjgpd+F7tYEhxlskDodrkiHfDJPD1D54ZrR4vEn/2/gGKG/2CSs+kHcgbLY2fN7/b5i4DKygqAWDzbK8Pw75vfZPTwIqRerr2sazJIfIWpBr9QQMMBASpN+FHagWU8BBmzSh8RWo1shvEI/AIFMxkLo02PCaiKSgMNHFQmOiXYA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from AM6PR04MB4472.eurprd04.prod.outlook.com (2603:10a6:20b:23::20)
- by CPHPR04MB050331.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 17 Dec
- 2026 14:58:09 +0000
-Received: from AM6PR04MB4472.eurprd04.prod.outlook.com
- ([fe80::aed9:e8b9:c352:9ba0]) by AM6PR04MB4472.eurprd04.prod.outlook.com
- ([fe80::aed9:e8b9:c352:9ba0%6]) with mapi id 15.21.0709.014; Thu, 17 Dec 2026
- 14:58:09 +0000
-From: Stefan Ghetu <stefan.ghetu@nxp.com>
-To: Ulf Hansson <ulfh@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Lucas Stach <l.stach@pengutronix.de>,
-	Peng Fan <peng.fan@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
-	Daniel Baluta <daniel.baluta@nxp.com>,
-	Michael Trimarchi <michael@amarulasolutions.com>,
-	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	LnxRevLi@nxp.com,
-	linux-pm@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	stable@vger.kernel.org,
-	Stefan Ghetu <stefan.ghetu@nxp.com>
-Subject: [PATCH v2 2/2] pmdomain: imx8m-blk-ctrl: Put regmap in cache-only mode while powered off
-Date: Thu, 17 Dec 2026 16:57:54 +0200
-Message-ID: <20261217145754.2601603-3-stefan.ghetu@nxp.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217145754.2601603-1-stefan.ghetu@nxp.com>
-References: <20261217145754.2601603-1-stefan.ghetu@nxp.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: AM8P190CA0017.EURP190.PROD.OUTLOOK.COM
- (2603:10a6:20b:219::22) To AM6PR04MB4472.eurprd04.prod.outlook.com
- (2603:10a6:20b:23::20)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bMdXAXm4
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c3a7a72f4fso592994e87.1
+        for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 06:59:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797519555; cv=none;
+        d=google.com; s=arc-20260327;
+        b=O/mKUKBmC29ZwpQpRdB3zIqxR0AjCDn6wVYM06rrx0AeEGxnEWMhwyRCgnNhyAH7h5
+         xxXfLBtX1CdiKcqdk9v71FFFFY9ONAIA3KcRZf9Bapps/8S5KPBWrmY0GzTxfeAkMlcw
+         Ais0JFTGJ2ySx7vlUShn3SI6vlmX+k/+DuK6zGYi6TQFvg0QfotD2E3h2jwIERbKHOtd
+         POmo5yNjzpaaRtPqYbEjeLU2UDoTWa9tFAP6LMld59SGQSyU81OoOiFhAESShOoCcsFa
+         ye90uVQWUbBIc6LvcVty0Dir1SWHG4PDkMi0MmvRDp3pWFw7589PZsLUpQMF6IyYMmNV
+         0qwQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=/Kk2mZ1dWHaTcigv4CZEZJa0wjXb3rTsmFZMDb34z54=;
+        fh=JQCEN+Cmb03OTavE0wl495Kk5xz/Hx6fZDW9m+iNINE=;
+        b=nutH/h987eLpcLLrMePJqOPOvubeVg4uXBUX05DGqAMGl8H9Qgm11b1sC4SgexPl1K
+         qpY43Z4vBhlSUaghNRzpD9JJlMUIgYPpO62Px+5rWj92lwGpfSMpM03U8n8sId0FuzsC
+         3jTjIkikIV2d6bD4ZJcslHdkluQmT9tIkkPPMqbd9JcnSLtNdhs0spyoMn/8zS+9WraG
+         S83QoTslIuTQMaWHYJjO3BX4shHwv32tK/yzi0XJx7bqdcK+ndUA5zrr5TVwQahjYivS
+         jWsvtr0M9JwpgJlnCXt3BP3yoKX3/bF/q8jpCrLz1Rtyshiy5GCJYCqaKZd7j7XpzK2+
+         hVEQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797519555; x=1798124355; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/Kk2mZ1dWHaTcigv4CZEZJa0wjXb3rTsmFZMDb34z54=;
+        b=bMdXAXm4VvrhLxI1NuX37t08/M4rVc7u2MPCIHkzt0pg/tkiVzHjAb64fpYpk+geAF
+         FKkf9/enzbcSet9ZC/IjM63CQD0Mg+OvKJI+CX7CchvMUOfOYJkuce9lVqjwOhP0NA+L
+         GLzYL/Jn1E75Iinoth7IjppjMzxUIU6d7rIoZ+c2fqFaVOtwLVoCwv8Y4t2vS2H9kP9T
+         rTxszLSElFk5f67OWxrDVr0YdQ1RvVZ27VPcR2al0a7WNz/jXTm72pHxB3Xjg8aIH2MM
+         uu2qCRwwZySdsv/nHfcptkyiI+rNIKOWFRYWl6QUiM0w34scY8upIKdNWjOTdUFNMt+/
+         0Ddw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797519555; x=1798124355;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=/Kk2mZ1dWHaTcigv4CZEZJa0wjXb3rTsmFZMDb34z54=;
+        b=DAQNvLv3J3JaxaS996TRxLNDYgWssLY2YAX9EiB372r6XLPyExe3dHL97jQ259PqYS
+         WML8D/URTI+ABBpHwqABTwhpiFvmdGB9v/UCMgCODocg5ZX5DiGHlfVbV1Je/fbQcZBJ
+         XhekJ/AO02Xl4g3iMgNH+mTNJUGHqTy8t4iEwfAZ71gGCJgMxq5nZkstz3+mPUz8kOR8
+         FKipuOQVnPmQzn8RkNty3qvwJbDz6xQzlrAQNEbCzWwiDyVDNiUYXnnrTz4Ja7oj69Tx
+         mM3F4Ny/xOrNq2UwyZyx17EaSlbD1lQEt3RvXnmgC1Exr+KxEBwHLSt1cuWw85DLfEGY
+         2KyQ==
+X-Forwarded-Encrypted: i=1; AL+hErEV5gY9ZrTHxK7IloWgdU8wfPHu3fXdQ8S0ZJRQ2fYWIdgfGkm/HO0nZxw+DU79QCkJ29JDQSUg5Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGsWaFuMofI8nnBWgCIW6DkJAoY10FFn+KDhzT8QVBCnaLSyK7B
+	cSOtQJ37OjBSQuWbkoRxKV7+EbUyqo93Iouu/9a9DNp9En9Q+86/HnS7bKrP3fUHwQay7Nen1GF
+	/aGk92mT/HF6jgHZcXIWNRQIxnsNDOLo=
+X-Gm-Gg: AZFdTZfwIK3QT8M03msLBbcVxQe9taEh5f49lNVWgk2JeqSn23iiRjcFXw1gxEHBXSO
+	5zjHJu89lOg/S+Um3V7Y9lu/tyjdrmLOKJGgL8SYmaoIslv+2iNw5FXiOM6+k+mSOWHiIkgAXQN
+	PzDBjy2h4Q4/MLgp2WWUmLe0IASEOcbI6g/H4Sc0eUsD60RAy280wR5//QzI0jhYGQMnJwPZNBh
+	h3SfqCn6PHfJEqBKR9nm3/UxXr42V1aBpBTvCuClL8/vc5fHbWYVx5VfRNnzg307aG8vuatUcGa
+	wPZvrARcyEM20/xb0GndWAdW+lvE67lYoDzTqTDFqG+Air6tD1IafgFaOYROb0mBbi4Aw6h3sMe
+	CJzHm/6Zg79QSNIs2uW0Nn4vxflIMnpUyuGds6iA1Dgm3qup+jUODkwmj5iC73wj+A+y0uS+STg
+	ACZLJIWobyRLh0cmLmt3U=
+X-Received: by 2002:a05:6512:3b8c:b0:5c5:5c16:db81 with SMTP id
+ 2adb3069b0e04-5c55c16dce2mr642343e87.25.1797519553359; Thu, 17 Dec 2026
+ 06:59:13 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -108,217 +104,74 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM6PR04MB4472:EE_|CPHPR04MB050331:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 3c900922-da8a-420b-a513-4a4240fc84d0
-request-id: b123248d-5267-4260-506a-08df5c4e2a31
-X-MS-Office365-Filtering-Correlation-Id: b123248d-5267-4260-506a-08df5c4e2a31
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|376014|7416014|23010399003|366016|1800799024|11063799006|261021123027099003|261009223027099003|261021121427099003|22082099003|18002099003|56012099006|261022105027099003|261102123227099003|261026121527099003|261026140227099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	Ggey7Tvxc4GqdhCBrlJjf+P/5KZ5hhAnm+8cTCzZVK45MPru50zgpXplns4L7t1DcDpIounqKZEoEoLKkw77wF0aowvhZkNaCpQ3MDnDplgo9BJx24WWhUnpoOxraheQUJQf7T/FdtYJ9sN2aNXiAmlbYGdpzada9cFiYqf6IdKgq8EnYjhRRT1l4Atk4LSJDa9ZL3VBdERfGOlPSFjVB6p0fuLd/eiM1nQNrcneUu+iXKazYI0txmr0Re+rSW0JzuMAawB40awecArwTlAWOLwdnkXBVFjOY71LLrnMO05NLITbXkGyHMO3lAoXkZNSsrGTG1VFy1J3fPT6RO1uqYhNpA6CXBA32UYuoAi99/VdVb2BNwtKj9VwfHx2m+D9o3fXQzHEm/syLdzbVWnMTkhR7wJ7/ZafgzgTEjfDu+cSQGr3PKoQYpr0wzkQveRNVMOXP0iSfDpyre5yjeIGmWvrXeOvytxKbQOUvwe+upi/7LCGHQi30RNHIafoPwTD0Pdl9HYLthr60jfkpNtkrz64hNzVJFwYw+sadIxF1YAQbIgsmwgZgYFxGy/JSNn5+n+0IXRqYHnhvVEFMM9L4SH3zMZm0UbDTPk/G8K3LKur5R6ZOgm9x2skpWRT1c1d
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(7416014)(23010399003)(366016)(1800799024)(11063799006)(261021123027099003)(261009223027099003)(261021121427099003)(22082099003)(18002099003)(56012099006)(261022105027099003)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?jngdk3ztohMV/SpyubuZ0WlegAFiXHHBjAPZ538b/2yRTTlk0DlLv007rNcS?=
- =?us-ascii?Q?lpqKd0DURGNESrPKZ365kJnCitvdqh61p6qeFCJYa+/Rv58qrXVvAHhB+QdP?=
- =?us-ascii?Q?245rYrAPHzb1ZTlIp5/+K8rji164ZuXfqWufl5SH6JpEPSv0ALWMREWJ2pxm?=
- =?us-ascii?Q?cPT0uBTE1MKhYnPMrwo2GR3kMxeLOwTnVNxvxtvke0Uv77n4dErK39TYeAZD?=
- =?us-ascii?Q?PfKWYSSNQgGrONxtSQZx3yzStSm3VsGLskmo/FvaDUJUPIiESPPmJbY2Advu?=
- =?us-ascii?Q?UAEnt4/KAyKiFLP+TI0BtPb+yQjfAn9eGMqTEnVGsXng7B0vuxnykzZe4HqJ?=
- =?us-ascii?Q?oEZg/6Ycu7FXtRMICa+LDp0SmTXylYV4Emb4S3uUUbN39c352cwYRbTiVN2V?=
- =?us-ascii?Q?8C/VpvywLIhwqcEBJq1IuvTyB0psvIV2+M7/MgZprcTx6lWyaafJi6+smFq7?=
- =?us-ascii?Q?C62OUlmwYkL+VBdxBhXxLIiaZuFTGfTjw/9Amb7M1pLb8RcUjlcrCDLjo58Q?=
- =?us-ascii?Q?+4WM40F5OkgByNG0Lug/e/zJeKJNqsZFEBfuNi++nPU1SRfk2pDYmHK+zs+P?=
- =?us-ascii?Q?QeOid7SJSROm01Gt51dj+H/Ko7tyZ9VgucXEQ1NyjIgBFAY5fGA0V/4IaE54?=
- =?us-ascii?Q?0HDYMawDC7IaBqw6NVftTQMMNC878IVDmY3hJf8zS37wS7XutqggWM9ET00g?=
- =?us-ascii?Q?9YAaxBAfb6RQBcnBmin+hayEJtjYTqcxFhNkoZpbIdXmP9/nPpyG+MEIC/a+?=
- =?us-ascii?Q?/xqe/D7NFE2GV5A/anVKX9ka60vXzbKzTPm/aLH5MpzhIRhlQ0ZADPOR0WzH?=
- =?us-ascii?Q?TICXb1uMqQrZ6WBkVqJsy2UHlM0+pyezxs5j4Bw3O1jyuGh2P0MOTKKr3NVQ?=
- =?us-ascii?Q?fT9rG65Mqi43gTFWw9+7tYPnAuh7lIipLmUFyxQ05kyC5vNLNUwcx2dncMUl?=
- =?us-ascii?Q?MXUxx/lZEBY3IAE5B9aa6ceoRihIXlFGS1C5oXMnzKy5jKJv1oPht1j9ivLC?=
- =?us-ascii?Q?jzqjKxffzSoxOU4aLENG22XRR5oYCDwLXALVqwGA68bZvaMIVIpFNfQExomS?=
- =?us-ascii?Q?q677onB+VfTFHCo7K4LDANnv91+nCuwffBh8EHSuKQk+m48VlrFD+Y/YzVOT?=
- =?us-ascii?Q?YYQiISoL9Gc73TlkdiWsu5iLZQGwgo40gFEFua5C+89gtVfw1ce8UBLwrgHI?=
- =?us-ascii?Q?W63SbkDtREi/6FC4w38PymoCYwW2UoT79/byHrUZp9lIavYK0GBfYBAhlnL7?=
- =?us-ascii?Q?gRQpU7k+sNINWGhDFiceWxkzfjHuVXjQsAE7pLdsoHgMhJq5riM9oYDO+Vtv?=
- =?us-ascii?Q?GRZkn6RYjDG3c1xX757ftJn3uA8xcSIIO+yTQB5M0Rqu1VxhQUY0t8JHUeWA?=
- =?us-ascii?Q?jur34Xq89dBvA1T/DHIiHeGdqxEpmoOjqcJGuBTgRA+bSwu18LqotSakKG60?=
- =?us-ascii?Q?KyK1WSgBAoIYOv3WT/NGHcs4TDCuSzeLsHgN2MqJO/E317GRwAujZW1/qNx5?=
- =?us-ascii?Q?z0PLNYZRNnUwsZmV4ESkyQvHgssfi90g/N/j+YyN9UJZgnf6cIAsuJt/+u1+?=
- =?us-ascii?Q?IWxeS/mcaKWr/yiHz6AXPMX3aLTKiRosUbBprAMHi8M1/GsLb7ZHbW2lKfRA?=
- =?us-ascii?Q?maHgpQs7QTXvpkva+dajkf+fzS5e9gXTQzy5yEpPlHwqH9og+odqHgHlBZim?=
- =?us-ascii?Q?TZ1uEmKJes+FoN1S0Qs9I3H9GSs5Cb5GbzDG9W8NF9ukUoji?=
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b123248d-5267-4260-506a-08df5c4e2a31
-X-MS-Exchange-CrossTenant-AuthSource: AM6PR04MB4472.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 14:58:09.6552
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: YzbFo2o1VxTSr8EfZ81gFaZU0w7uWOIHiyXxmrUHX3SOsI4UqFfhQE2to/ldFNlh/PX4Ae11oKglR1qqJosRJA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CPHPR04MB050331
+References: <20261215141210.617139-1-jerrysteve1101@gmail.com>
+ <20261215141210.617139-6-jerrysteve1101@gmail.com> <20261215161023.2055073-3-weihong.guan@gmail.com>
+ <4ee1cd44-2ecf-4ebf-ba65-61ecfc3f5d0c@sirena.org.uk> <20261215170405.2073856-1-weihong.guan@gmail.com>
+ <CADOC9A-rHXKKRtWV+it_4CRqdZRXH2eEPypOo6B439EmGZDzgg@mail.gmail.com>
+In-Reply-To: <CADOC9A-rHXKKRtWV+it_4CRqdZRXH2eEPypOo6B439EmGZDzgg@mail.gmail.com>
+From: Jun Yan <jerrysteve1101@gmail.com>
+Date: Thu, 17 Dec 2026 22:59:01 +0800
+X-Gm-Features: Aa3M54r5B1TC0va30cW_I7RajS-m0biTiST_q-TAYQD8XnnguKXQ-MlHS1PpCwI
+Message-ID: <CADOC9A9F=Z51BAxYj3PqHV_6X=O_nN8xj_xKFqpww3dz-h1v1Q@mail.gmail.com>
+Subject: Re: [PATCH v3 5/8] regulator: bq257xx: Add SC8886/SC8886S OTG voltage
+ range support
+To: Weihong Guan <weihong.guan@gmail.com>
+Cc: Mark Brown <broonie@kernel.org>, Lee Jones <lee@kernel.org>, 
+	Sebastian Reichel <sre@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, mfd@lists.linux.dev, 
+	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-The blk-ctrl registers are only accessible while the bus power domain is
-on. Accessing them while the domain is off, e.g. through regmap debugfs,
-can hang the SoC.
+Hi Weihong,
 
-Put the regmap in cache-only mode while the bus domain is off, so that
-stray reads fail with -EBUSY instead. Leave cache-only mode on
-GENPD_NOTIFY_ON and GENPD_NOTIFY_PRE_OFF before the per-SoC notifier
-runs, as the bus domain is on at both points, and enter it again once
-the GENPD_NOTIFY_PRE_OFF handling is done.
+> > On Tue, Dec 15, 2026 at 10:12:06PM +0800, Jun Yan wrote:
+> > > +     if (option3 & SC8886_OTG_RANGE_LOW)
+> > > +             return field * SC8886_OTG_VOLT_STEP_UV;
+> > > +
+> > > +     return SC8886_OTG_VOLT_OFFSET_UV +
+> > > +            field * SC8886_OTG_VOLT_STEP_UV;
+> >
+> > Hi Jun,
+> >
+> > On the SC8886 here (RK3588 laptop, 7.4-rc6, no regulators node, OTG
+> > never used), with nothing in Linux writing the OTG registers, OTG_VOLT
+> > (0x06) is 0x0000 and ChargeOption3 (0x34) is 0x0030. The range bit is
+> > clear, so this returns SC8886_OTG_VOLT_OFFSET_UV + 0 steps, and
+> > microvolts reads 1.28 V (1280000).
+> >
+> > That is below both SC8886 ranges (minimums 3.00 V low, 4.28 V high).
+> > With "ti,bq25703a" the same register reads as 4.48 V, the bq25703a
+> > minimum. What does the datasheet say the output is for OTG_VOLT values
+> > below the selected range's minimum? If it clamps, the getter could
+> > report that; if not, probe may want to program a valid value. I haven't
+> > enabled OTG to measure it. Here it only shows in sysfs: no consumer, no
+> > constraints.
+> >
+>
+> You're correct. The SC8886 datasheet states:
+>
+>     OTG voltage ranges from 3000mV to 20800mV, with 8mV resolution.
+>     Any OTG voltage command which is not among 3000mV to 20800mV
+>     is ignored.
+>
+> When the range bit is clear and OTG_VOLT (0x06) is 0x0000,
+> we should return 0V in this case.
+>
 
-The regmap starts out in cache-only mode at probe. The bus domain may
-already be on at that point, in which case no GENPD_NOTIFY_ON is
-delivered, so resume it right after registering the notifier and keep
-it on until the probe is done, for all SoCs instead of only those whose
-boot state is read. This happens before the boot state of the domains
-is read and before the power domain provider is added, so neither sees
-the regmap in cache-only mode. On a probe failure, power down the bus
-domain synchronously while its notifier is still registered.
+Sorry, my previous reply was wrong.
 
-Put the regmap back in cache-only mode when the notifier is removed, on
-probe failure and on remove, as its state is no longer tracked then.
+The register holds an out-of-range DAC command that the hardware ignores,
+so the voltage has not been set yet.
+include/linux/regulator/driver.h documents .get_voltage as:
+    return -ENOTRECOVERABLE if regulator can't be read at bootup and
+    hasn't been set yet.
 
-Fixes: 2684ac05a8c4 ("soc: imx: add i.MX8M blk-ctrl driver")
-Cc: stable@vger.kernel.org
-Suggested-by: Mark Brown <broonie@kernel.org>
-Link: https://lore.kernel.org/all/20220620134758.1286480-1-aisheng.dong@nxp.com/
-Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
----
-New in v2.
+That matches this case, so returning -ENOTRECOVERABLE is more appropriate.
+Regulator core then programs a valid voltage from the DT constraints
+during probe.
 
- drivers/pmdomain/imx/imx8m-blk-ctrl.c | 59 +++++++++++++++++++++------
- 1 file changed, 46 insertions(+), 13 deletions(-)
+Thanks for testing and catching this.
 
-diff --git a/drivers/pmdomain/imx/imx8m-blk-ctrl.c b/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-index 0b70797e758a7..25305cc1b65b8 100644
---- a/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-+++ b/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-@@ -41,6 +41,7 @@ struct imx8m_blk_ctrl {
- 	 * VPU_NOC and the not-ack-verified ADB400 handshake (ERR050531).
- 	 */
- 	struct mutex power_lock;
-+	notifier_fn_t power_notifier_fn;
- };
- 
- struct imx8m_blk_ctrl_domain_data {
-@@ -198,6 +199,30 @@ static int imx8m_blk_ctrl_power_off(struct generic_pm_domain *genpd)
- 
- static struct lock_class_key blk_ctrl_genpd_lock_class;
- 
-+/*
-+ * The blk-ctrl registers are only accessible while the bus power domain is
-+ * on. Keep the regmap in cache-only mode while the bus domain is off, so
-+ * that stray accesses fail with -EBUSY instead of hanging the SoC.
-+ */
-+static int imx8m_blk_ctrl_bus_notifier(struct notifier_block *nb,
-+				       unsigned long action, void *data)
-+{
-+	struct imx8m_blk_ctrl *bc = container_of(nb, struct imx8m_blk_ctrl,
-+						 power_nb);
-+	int ret;
-+
-+	/* The bus is on for both, even if GENPD_NOTIFY_ON was missed */
-+	if (action == GENPD_NOTIFY_ON || action == GENPD_NOTIFY_PRE_OFF)
-+		regcache_cache_only(bc->regmap, false);
-+
-+	ret = bc->power_notifier_fn(nb, action, data);
-+
-+	if (action == GENPD_NOTIFY_PRE_OFF && ret != NOTIFY_BAD)
-+		regcache_cache_only(bc->regmap, true);
-+
-+	return ret;
-+}
-+
- /*
-  * A domain left on by the bootloader has its resets deasserted and its
-  * clocks enabled. The registers can only be read if the bus domain is
-@@ -319,6 +344,9 @@ static int imx8m_blk_ctrl_probe(struct platform_device *pdev)
- 		return dev_err_probe(dev, PTR_ERR(bc->regmap),
- 				     "failed to init regmap\n");
- 
-+	/* The bus domain state is unknown here, assume it is off */
-+	regcache_cache_only(bc->regmap, true);
-+
- 	bc->domains = devm_kzalloc_objs(dev, struct imx8m_blk_ctrl_domain,
- 					bc_data->num_domains);
- 	if (!bc->domains)
-@@ -351,22 +379,26 @@ static int imx8m_blk_ctrl_probe(struct platform_device *pdev)
- 		goto cleanup_bus;
- 	}
- 
--	bc->power_nb.notifier_call = bc_data->power_notifier_fn;
-+	bc->power_notifier_fn = bc_data->power_notifier_fn;
-+	bc->power_nb.notifier_call = imx8m_blk_ctrl_bus_notifier;
- 	ret = dev_pm_genpd_add_notifier(bc->bus_power_dev, &bc->power_nb);
- 	if (ret) {
- 		dev_err_probe(dev, ret, "failed to add power notifier\n");
- 		goto cleanup_bus_link;
- 	}
- 
--	if (bc_data->boot_state_readable) {
--		/* Keep the bus domain on while the state is read */
--		ret = pm_runtime_resume_and_get(bc->bus_power_dev);
--		if (ret < 0) {
--			dev_err_probe(dev, ret,
--				      "failed to power up bus domain\n");
--			goto cleanup_notifier;
--		}
-+	/*
-+	 * The bus domain may already be on, in which case no GENPD_NOTIFY_ON
-+	 * is delivered. Keep it on for the rest of the probe, which also
-+	 * allows the boot state to be read, and bring the regmap out of
-+	 * cache-only mode in that case.
-+	 */
-+	ret = pm_runtime_resume_and_get(bc->bus_power_dev);
-+	if (ret < 0) {
-+		dev_err_probe(dev, ret, "failed to power up bus domain\n");
-+		goto cleanup_notifier;
- 	}
-+	regcache_cache_only(bc->regmap, false);
- 
- 	for (i = 0; i < bc_data->num_domains; i++) {
- 		const struct imx8m_blk_ctrl_domain_data *data = &bc_data->domains[i];
-@@ -482,8 +514,7 @@ static int imx8m_blk_ctrl_probe(struct platform_device *pdev)
- 	if (ret)
- 		goto cleanup_provider;
- 
--	if (bc_data->boot_state_readable)
--		pm_runtime_put(bc->bus_power_dev);
-+	pm_runtime_put(bc->bus_power_dev);
- 
- 	return 0;
- 
-@@ -497,11 +528,12 @@ static int imx8m_blk_ctrl_probe(struct platform_device *pdev)
- 		dev_pm_domain_detach(bc->domains[i].power_dev, true);
- 	}
- 
--	if (bc_data->boot_state_readable)
--		pm_runtime_put_sync(bc->bus_power_dev);
-+	/* Sync, to power down the bus domain before its notifier is removed */
-+	pm_runtime_put_sync(bc->bus_power_dev);
- 
- cleanup_notifier:
- 	dev_pm_genpd_remove_notifier(bc->bus_power_dev);
-+	regcache_cache_only(bc->regmap, true);
- cleanup_bus_link:
- 	device_link_remove(dev, bc->bus_power_dev);
- cleanup_bus:
-@@ -527,6 +559,7 @@ static void imx8m_blk_ctrl_remove(struct platform_device *pdev)
- 	}
- 
- 	dev_pm_genpd_remove_notifier(bc->bus_power_dev);
-+	regcache_cache_only(bc->regmap, true);
- 
- 	device_link_remove(&pdev->dev, bc->bus_power_dev);
- 	dev_pm_domain_detach(bc->bus_power_dev, true);
--- 
-2.53.0
-
+Regards,
+Jun
