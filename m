@@ -1,114 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797509619;
-	b=RRxp5IVheEH/B8Cl3O5Rg78eGwzro0gyP5z7emPcNZeMM9apfTPnxMRa9IqWW3z1v+Lb
-	 oupVTxFJt2YGQzGg7Pwzr/ON2s61ys8J67TldkuGkwzUF5N6tvlSUlm3efb3znV0pEVWq
-	 DaQ/j0OdyoVTwMgsIimKRyKm+oN5HxvOV+kdG8iX2tA6HiTDggoZS3IFNTTAr3D4poSa4
-	 TNK/fjSEIWl6m1T6yLmXeIHs8zzSmO8vNbz8/KCfktp4HZMP7mLi+vZMHjQxfUOqmsgm3
-	 IN8g8zsMliGvIy6x6i2Cu0kmIdOwjnalVHXwT2WdRc77iXtKXpRAMADblZ4PIgI9sMg==
+	t=1797509812;
+	b=T/8co0xX/MleVjIixWYTlfMJI1D0d1e+dlEy7+9cFZO4KcwPLbDTS7nvi37cDcGUqU7E
+	 lApv8LMQtxCrdQvEq9M5UszlDWhkGPUjxYz47uyMpebHakm7uplQi4Uvw9QDVmplw+xns
+	 P1nJj6ph0WmmMbaNQTi/pZLxEHjFGFySXQLIhZWG5mJ2pkVd9zxc0Fr4yKljILPdBpqIv
+	 c11SAEOxTEcR8JreWH9b4CMefWdv0GLfUEe3B+08pWuUUiGc54qQtnPZ7XwaUEN53N7CZ
+	 Sta5letAIQVppa9BYmpGOQDpGR1MjldtlIYzNO9mq245xhlRZmgg4UMmu0qxRijd0Lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797509619;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=r3F9aCnT8cGeAI3iIk5tH8a9OTKsYOnVhpfViy5wxvQ=;
-	b=xQdvFBV+CkvVsvfEm5AuMxxguhgbkATpEQPI7vxK2ZSjXDBGHHECndzB37I3q8vO9qR4
-	 NoPAVsKPNb8WUK+qyWR5ugnEofefDNhPkZIJXZVu7ibW/bLDjbd32qbobjW1JvnPBhHTZ
-	 0xjFO1saYu+3QxlYnupVnWa+B0CZ/wdMASqJTRF3Ch7oztNKaiSj1UaGx8iqnsF+SoYYq
-	 KS8mJ6+fmyPehNWdOtU8JP5mZeRNtsp0zYGN2wTB2f8Nax43mattYM7y+kRjnxsByKhKa
-	 UcqALtIawY+8cATKaBMu28YsOaXwv98FTFP1YwiHT0X9kkqQgGATlst14ZRjZXnZZlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797509812;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qNzD1Jiu1Ne5pJXMLUK8O3Lssjsfpt789dOLDxOdJ9c=;
+	b=YFOPFYXIdNFgcg1dbspD0XjZkeBFppvTaB5pFPaoLfcRPRmTSn1gc5+gqJ/Ufrkvu8ok
+	 qh2iouQTnYBSZWyOjk49BNyDwFH/GfKGT8gdgwaJXsk7NW+A7re+BNEeTDe9GpwXDmQp9
+	 MkRKjb1r9Sxw9wDOlekOoSdbCyZwPh3kxkQ75bbS8de01/MdM8e4nky1khdR/A5b3ZAqG
+	 PTJV3eV1MEWvHBAvOn8s0BWha8T+sZRGfycvvGRk7ShwFZiWlmvZBYucfHIAFDNHDwZmV
+	 08Lk0kLWEUjcZWci7WC7ROTZt7cyQTSjNV6E3lD7N09lX0D73fhMcEoSG/FYWp8oCTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OZXgz4r3;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Sr91IGSU;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAT1SNju;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7231F606A32E
-	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 12:13:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7231F606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B74BF606A31D;
+	Thu, 17 Dec 2026 12:16:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OZXgz4r3;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Sr91IGSU
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHBQstF1023219
-	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 12:13:37 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=r3F9aCnT8cGeAI3iIk5tH8a9OTKsYOnVhpf
-	Viy5wxvQ=; b=OZXgz4r3GbzJHl+Gk9DMbAX+Rqr3P4zgkgJyn6SWnPOKLpegSOO
-	Bov1adnmf2P6UPvXcEYLw3zN8a4QQDofOC++wD4jom6lwcsq6QWCaYLVDVKHHP9o
-	CDFWi01kEfitYV+HT1cPKaVTMtvT2jJBAMIuLveQwsrDgteLxf2tNEwrO713KKel
-	NjxA9H9KE8NLnd1XHT67m4IGlfWH3YNvI6nE6Cb65S1WGUT3tVf++eV2Pk0WjfiG
-	oBW0rCC+T02YrX7Dvx+cQlwibdQ5uln1MrlhMv/QfDAYGjpEeRmdPPMzFqTBRh6N
-	bQE9yH7T/B6cBwq76irBj4f0gv+T2peBZew==
-Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm0nn3g5v-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 12:13:37 +0000 (GMT)
-Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-9243c88ca48so5994706d6.3
-        for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 04:13:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797509617; x=1798114417; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=r3F9aCnT8cGeAI3iIk5tH8a9OTKsYOnVhpfViy5wxvQ=;
-        b=Sr91IGSUB4/WtlIBH9JCW45/T/1tCWybq0/cl8fy7nSzAFSSkFeW6eWMvQjYLJNWI7
-         1tr6B7/4x0bofaQHJHbFaYNhW0FM2t+SrhDpXuOgRExePRKQ9NT87l5IwLhtLAZcF4Sj
-         3YeJOED9zv4QhIk/IkjeLMy5Goj7HaBkR2YJe3WLSNrox51QaqN7+Wdu3m1AQQ6jp8F6
-         o9oDiZw+ijEZ3W/VjlryrKeSrkr1QbxcbsI7rZOzMilmS8Uurvc3Tmme8txsEz/yQOGl
-         AKKreq3OccpHcsRXlNQ6jxBy90bgx+tFzVbDZUifSuk+YDgMhphb6/l0Uc76IujL1paS
-         rl7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797509617; x=1798114417;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=r3F9aCnT8cGeAI3iIk5tH8a9OTKsYOnVhpfViy5wxvQ=;
-        b=yPCjSBF5pDCmEiFA68lL+7JsfWHCyq/LVQaMs1Bt10GfYwgQcbAfv3ne3zQigNckjP
-         VviM/xkrwodW3qDaVMN/61QbQYpyJKWcGVqDOCKA8TgG05fttxWODwlgMPax2U2AdNU6
-         LxnPnCsGc5SIYMCJ79CArG+imQYHX80/rMhEpBy7VbybZ2UbNQhWMbUW9dvOHp0KYdBu
-         xn/KokCBxtAulTffXPGHncSW8ODqIL8LP8coyFnZ5OAlvXpyMtp6kAQ0sDhpcBZaC9ep
-         0IaQJQuveBfEIzUWJ6Y1ozab+erJWVtlR1OIUGaf0pFGsJT8tT8OtnPzjujgmWUKuxnl
-         S/1Q==
-X-Forwarded-Encrypted: i=1; AL+hErFDZL/DazLh4tPT53bh6j5KN+4ZG45/ZUZmkRNxjiZQllfVCSv0CJzFoONXkBF8jsCYpfvLXAkJQw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF361B1EWUOp9PmNAJzdD5WHG84hnj4kmNN9SePQGCbKJoglrTL
-	ZOO2fziPBdYA6MwqmcQ+OaFaq4T99qhwarE8o5NOC/XvszhxaOD4lkA6r273zGA3gxiuyYmQzGC
-	BC+WM5dkRQZUFlSPuRZCOnWhwMjgLjPglPG3yI0YjuFGDPFQTUPcySSRzY7b9pMhsXuabPg==
-X-Gm-Gg: AZFdTZeFeOU8UYPJGMb4HrZscB5uadIm/eXporARhYZYzz5pR0JhHK6h5MUfA8LFk/r
-	V82O0xyhLHSR7/7fvbM98Pu+a1OFJGuSH6RbOColOfVxA78AikRIVJIyczAREZAM9rrmBTf4s50
-	588tb+LMVH47Q57+YYmKNHu2W85VWKqsPv+E7pOCOJCoRlC1FJIHYTziksV8yssbZMzwa4SbR+z
-	ANGBBWHC1/npb0UNKkQbrsbTZvvgy8g0q/AiZUIf9jK4ohctPdhR0/r8SYINw4syLX9I0LkaHux
-	Jbkwfzdtr/w50R5XtUoNNeDuJlWkeyMRQA7EuMQkt3qOn57137IhGNlhxpzrbOobglL6fz0pXtP
-	o3L2urE+VZk8xq5Ne27OkPUmgWQszcyKY5FUjDVdi96T9oTu0R7rVmCLN9CukifYfao4vrkxnYr
-	dw8+fzQ8ECgGogSRa7ZWgkjta00vhze6xhUwT/AyjBGA==
-X-Received: by 2002:a05:620a:a18d:20b0:93e:c12c:f147 with SMTP id af79cd13be357-94f13b33d92mr174698885a.81.1797509616514;
-        Thu, 17 Dec 2026 04:13:36 -0800 (PST)
-X-Received: by 2002:a05:620a:a18d:20b0:93e:c12c:f147 with SMTP id af79cd13be357-94f13b33d92mr174695785a.81.1797509616012;
-        Thu, 17 Dec 2026 04:13:36 -0800 (PST)
-Received: from uffe-tuxpro14.. (h-178-174-189-39.A498.priv.bahnhof.se. [178.174.189.39])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cade60sm168270266b.8.2026.12.17.04.13.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 04:13:34 -0800 (PST)
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-To: Linus <torvalds@linux-foundation.org>, linux-pm@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-Cc: Ulf Hansson <ulf.hansson@oss.qualcomm.com>,
-        linux-arm-kernel@lists.infradead.org
-Subject: [GIT PULL] pmdomain fixes for v7.4-rc8
-Date: Thu, 17 Dec 2026 13:13:33 +0100
-Message-ID: <20261217121333.193026-1-ulf.hansson@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAT1SNju
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01AC41F00936;
+	Thu, 17 Dec 2026 12:16:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797509812;
+	bh=qNzD1Jiu1Ne5pJXMLUK8O3Lssjsfpt789dOLDxOdJ9c=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=GAT1SNjuvJwFm587KSmuNkLO9/BGDMaTDeriRUfAnQnw0Rb2RLh0NAAL1TYv8vrAE
+	 UCqH0MBlmHJCDzLJLk9NUF921GZMrHQidIsMa1ljTIMGkZJ8QZCN+wVq+S2+ejm1pI
+	 YNfXaic6w+KxU6eaXjDFCreCKVhZWqlp8h+w5l9xlZ8/CfXOvXi1LEwKHo1c6b83B2
+	 nFdNslcsH642/g6j4BphW+NYRUWF4Zg5HaJ5nG98M7vF1ApVf6io0OGfMzP886A51a
+	 eaoxOIAYrO/qoKKIzP5nwPoKSAVu+9hsPzHbeKxkiE49QcKwFTvztA33kZgeYK6z+a
+	 4vHgRX0iCylBg==
+Message-ID: <56abfef7-b463-4800-97dc-f6f53204206c@kernel.org>
+Date: Thu, 17 Dec 2026 13:16:48 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -118,94 +51,80 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Subject: Re: [REGRESSION] PipeWire startup delay after d1706f9da9f4
+To: German Pacenza <germanp1982@gmail.com>,
+ Thorsten Leemhuis <regressions@leemhuis.info>
+Cc: linux-pm@vger.kernel.org, driver-core@lists.linux.dev,
+ regressions@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>
+References: <CAMkDn1mSpwRn8Aggg-rbDh+Ck8YC72g8LvkuMF5738nJBHurGA@mail.gmail.com>
+ <6bf3c23d-b6a3-4932-8cdc-a6956191bb9e@leemhuis.info>
+ <5183fe3d-766f-43b5-aebd-e47b2358b1c1@kernel.org>
+ <CAMkDn1m_GAsunRW__EvDL-3nyedviArhc+M-3WP1awi_kuwXWg@mail.gmail.com>
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <CAMkDn1m_GAsunRW__EvDL-3nyedviArhc+M-3WP1awi_kuwXWg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: DQCZhIyIlSZYyR1Izt0_IEzE2NEMuIGF
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0OCBTYWx0ZWRfX6h5i8E1ssHrb
- 9Y0Jge9QXKI45TwNGg3VXZ7EOgzGGhv2wBWK3r+vSWmPdKmtrHWOy30gRZQPHcyN/hR1M8ML+Tu
- C8d8a+aFnoeu7iqdarbftgZ3PFtNCh/VF7HGx4ebI7XyZEWLLdrCVqZYTUcD34UAjsDNm5+UUjG
- BMA8MI9CP1Wsc1PFeXhUc7aIMU1dl35hIW6JWY1DiLj67xYuIjcJRS/F1mpxpbcP131TEwNka49
- VAi+omC5/p/bXSCi8QKrG4I2u5f80tEb41z33N77OxVdQ+qM0qKKAVb87CGWS+ZySnlK15usUO1
- po4QTO+bnuqHsyTg7EbOoX4fUAWlRWS4Fv58iVXHMM49BhMRQX31Mm8+MQ6hPoOlWbpXw1hrTNt
- eJCLZvYXw5tXV3AWomWsuQFRxz6gClPTrnJmDMssMlKbg3+bz/+fubKQkHy371i06XqqRS4h3/M
- YB91z0n0VoGJpk2BcJg==
-X-Proofpoint-GUID: DQCZhIyIlSZYyR1Izt0_IEzE2NEMuIGF
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0OCBTYWx0ZWRfXyCOYyuL5IlgZ
- eWcLWIUrBb55BWGtpmRkdN54gLxm0mWSi23BrEpPGQUy9HPSxV77COzFxYIgTGYO6y/BVf2H1DR
- vaHAfaRfEFId7XovKDZHY14+RGZvMMI=
-X-Authority-Analysis: v=2.4 cv=a9KlZkSF c=1 sm=1 tr=0 ts=6b23d1f1 cx=c_pps
- a=wEM5vcRIz55oU/E2lInRtA==:117 a=h7aNHqOhPKB91FvYUefsSA==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=VwQbUJbxAAAA:8
- a=CaKr5iV-ihaJG3ZqxI8A:9 a=OIgjcC2v60KrkQgK7BGD:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 spamscore=0 clxscore=1015 impostorscore=0 adultscore=0
- suspectscore=0 malwarescore=0 bulkscore=0 phishscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170048
 
-Hi Linus,
+On 10-Dec-26 12:09, German Pacenza wrote:
+> Joshua Crofts <crofts@kernel.org> writes:
+> 
+>> Hello German, thanks for bisecting,
+>>
+>> Any chance you could send the PipeWire messages from dmesg during boot?
+> 
+> Hi, there are no pipewire/wireplumber messages in dmesg.
+> According to the clanker:
+> 
+>  The ~9.7-second delay reproduced cleanly on restart (07:29:39.398 →
+> 07:29:49.155). Rather than a single 10-second hang, every ALSA PCM
+> open (spa.alsa: pa_alsa_open_by_device_string and spa_alsa_open) is
+> taking ~205–220 ms each:
+> 
+>  - WirePlumber probes ~40+ ALSA device strings (surround21:0,
+> surround40:0, surround41:0, surround50:0, surround51:0, surround71:0,
+> front:0, iec958:0, a52:0, hw:0,0, hw:0,1, hw:0,2, etc.), each taking
+> ~210 ms (~9.5s total).
+>  - PipeWire also hits the same ~210 ms delay on each spa_alsa_open
+> call (front:0 playback/capture).
+> 
+> This is extracted from the wireplumber logs:
+> Dec 10 07:29:42.930873 KRONOS wireplumber[3615]: D spa.alsa
+> [alsa-mixer.c:5180:pa_alsa_profile_set_probe]: Looking at profile
+> output:analog-stereo
+> Dec 10 07:29:42.930894 KRONOS wireplumber[3615]: D spa.alsa
+> [alsa-mixer.c:5189:pa_alsa_profile_set_probe]: Checking for playback
+> on Analog Stereo (analog-stereo)
+> Dec 10 07:29:42.930910 KRONOS wireplumber[3615]: D spa.alsa
+> [alsa-util.c:714:pa_alsa_open_by_device_string]: Trying front:0 with
+> SND_PCM_NO_AUTO_FORMAT ...
+> Dec 10 07:29:43.146097 KRONOS wireplumber[3615]: I spa.alsa
+> [alsa-util.c:724:pa_alsa_open_by_device_string]: ALSA device open
+> 'front:0' playback: 0x55b99fa6a510
+> Dec 10 07:29:43.146295 KRONOS wireplumber[3615]: D spa.alsa
+> [alsa-util.c:327:pa_alsa_set_hw_params]: Maximum hw buffer size is
+> 21845 ms
+> Dec 10 07:29:43.158642 KRONOS wireplumber[3615]: D spa.alsa
+> [alsa-util.c:341:pa_alsa_set_hw_params]: Set buffer size first (to
+> 4800 samples), period size second (to 1200 samples).
+> Dec 10 07:29:43.158684 KRONOS wireplumber[3615]: D spa.alsa
+> [alsa-mixer.c:5237:pa_alsa_profile_set_probe]: Profile
+> output:analog-stereo supported.
+> 
+> 
 
-Here's a pull-request with a couple of pmdomain fixes intended for v7.4-rc8.
-Details about the highlights are as usual found in the signed tag.
+Hi German, sorry for the late reply.
 
-Please pull this in!
+Thanks for this. One last check - could you run the following commands on the bad kernel
+and the reverted kernel?
 
-Kind regards
-Ulf Hansson
+grep . /sys/bus/hdaudio/devices/*/power/control /sys/bus/hdaudio/devices/*/power/autosuspend_delay_ms
+dmesg | grep -iE 'hda|snd|reconfig'
+cat /sys/module/snd_hda_intel/parameters/power_save
 
+Thanks!
 
-The following changes since commit 0c2bc7e77f8a46125d6da37a048612fe7dd4be24:
-
-  Linux 7.4-rc7 (2026-12-13 14:02:06 -0800)
-
-are available in the Git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/ulfh/linux-pm.git tags/pmdomain-v7.4-rc7
-
-for you to fetch changes up to b04f713a9e00297db9f43b9714a3e5f9789d0033:
-
-  pmdomain: mediatek: mfg: Handle MT8196 EB clock enable errors (2026-12-14 12:00:21 +0100)
-
-----------------------------------------------------------------
-pmdomain providers:
- - Various fixes for provider drivers to error paths and to ->remove()
- - imx: Fix suspend/resume order for iMX8MP
- - sunxi: Prevent NULL pointer dereference for pck600
-
-----------------------------------------------------------------
-Alastair D'Silva (1):
-      pmdomain: sunxi: pck600: Initialize pd->pck in probe
-
-Arun Iyengar (1):
-      pmdomain: rockchip: remove subdomain links before the domains on error
-
-Jiawen Liu (2):
-      pmdomain: imx: gpc: Abort power-on on reset clock failure
-      pmdomain: mediatek: mfg: Handle MT8196 EB clock enable errors
-
-Tian Xuechen (6):
-      pmdomain: starfive: Fix potential stale domains on probe failure
-      pmdomain: actions: Fix potential stale domains on probe failure
-      pmdomain: samsung: Fix potential stale domain on probe failure
-      pmdomain: sunxi: Unregister D1 PPU domains on driver removal
-      pmdomain: arm: Unregister SCPI domains on removal
-      pmdomain: ti: Unregister TI SCI power domains on removal
-
-Vitor Soares (1):
-      pmdomain: imx8mp-blk-ctrl: fix suspend/resume order
-
- drivers/pmdomain/actions/owl-sps.c           | 14 ++++++++--
- drivers/pmdomain/arm/scpi_pm_domain.c        | 41 ++++++++++++++++++++++------
- drivers/pmdomain/imx/gpc.c                   | 28 +++++++++++++++----
- drivers/pmdomain/imx/imx8mp-blk-ctrl.c       | 29 ++++++++++++++++++--
- drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c |  5 +++-
- drivers/pmdomain/rockchip/pm-domains.c       | 33 ++++++++++++++++++++++
- drivers/pmdomain/samsung/exynos-pm-domains.c | 17 ++++++++++--
- drivers/pmdomain/starfive/jh71xx-pmu.c       | 13 +++++++--
- drivers/pmdomain/sunxi/sun20i-ppu.c          | 20 ++++++++++++--
- drivers/pmdomain/sunxi/sun55i-pck600.c       |  1 +
- drivers/pmdomain/ti/ti_sci_pm_domains.c      | 22 +++++++++++++--
- 11 files changed, 194 insertions(+), 29 deletions(-)
+-- 
+Kind regards,
+Joshua Crofts
