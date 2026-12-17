@@ -1,94 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797494180;
-	b=iyS6Dcv/UueNeKCUk0Ebo8P80RLmTH3KJ93PujVTUMbqJBUjMv9QbLemkSaVp1dK61fP
-	 U4pBOdduY5sayzy9nSu92FRapjVTwvyBq0O/ZWs/xCLoY8K3Ks68+dI+0flPUGsJnOLRL
-	 RlsRxcZoz0DhZ2B+XpUMoXN4t7Cx9s4cRFqzZmQK97mUBJtyiO3UelqQI/bjc+E1VVwnx
-	 1FIhFzt+Shl4F0d/x+FP3egWNxaGrSMkvUrDmZMR0oBkJunVC2kXSL0gfOr6Q6xCP1o/B
-	 bONZPBZa4vUNgXtr7p7DfV3rmEr89lxoNqaXTH3ghmZgYZ2FhK2/6aqaXpB4Hbr7LoA==
+	t=1797495775;
+	b=FjP0iTnxpEAp/OJAQ/UaFZftgIpqSyeoNeZztwMcmksCZoQkITv9TcgZmzdAG9chfjrL
+	 wPiGGQOfwnJE7wI0gaK/JVQgDdcoag60oCkdxhUxIJpQkXc1OFSjOnLVkjZ0whUtowFeN
+	 8jan1JvavcEz5dSHmXEkJJeH8yHskrOE4HuP46stadQc9TfzxSiXxZ05lytkFKUlAGxrZ
+	 zP8QnOz8UOfncpfHbSxQNsLktyd0jC97FTIIyyXrEWOCjO9F9s0qowt7KACFmIZ8WiNxc
+	 1jomnpB/24SyYE7W3T/NEoYZR0drIFivPqI2udeymaHMv78Ss/tTapgU0pEo4QjyXRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797494180;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3MrLID4IDmvMTThz580OMZ4VX+MJOVxRa9MLKilQwe0=;
-	b=2HazzAhHrYMVwiOJmgT7Vg7b+/lOOFijbt/Xf8tevEG7Hk1ivdwrE/QVTY2XB0/DrJI/
-	 RjUKPnm6z2l3Cf4FO7rjkb6cs5s/Pr3D34Ew01u8ZNtbsg+cypRvnD2Kzkz4uv0L6IZes
-	 ZITbwIL08nyEqrUDcqRVS5Dk58Gwh9qJ9xE4kTNrRDFmXbORCVMSVgB0df2eQu48AduHj
-	 EYQ00fjEeQnbWBSwU5v7v18Ta8yvxM2DroNo725k0XHTipPLnc0HdJpkVkafrJ/KpWLoH
-	 npjtaTF3wbEOJ7iuGIiii+rguTBI8BAGOe1PGMvusUCOPK+aJjbpe3YvxUO/3SW95LQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797495775;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=qAiR/svYRRDEbyk1TaCUBYw9Toiw5WJlJ4xWeleqmZQ=;
+	b=F33R7jU5t8gbi2UgE/LEhrKA/TB7MevJKaUBKpgKYIC/255IDdbbVufucfDx6sD6n8jQ
+	 jdp2nhuroi1tv9U/K/jvcfpUtU9wDwSnmgvROPU459ZvKMPtrlOWijPO8YlEfeEjzQ3DJ
+	 iPkVIirF5VVSZXOYm9GkcRrXh4r86JowlT/oJNY8J+onLwzjF6m4mF0CvCIF9T6fvydrG
+	 6xELiJhKWhwSYbIfGDSzyDSH993lkqsTvFl0b/Nb0E8P8kNA9b31upVkB80gWBNxmdh5N
+	 /nLvDkS6WjyB7BFViJeSGjTmJojxni+efBdOW+7nUA4xE8yt+WVy+UxUz6anGeeba0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZxUxOS3v;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=open-hieco.net;
+	spf=pass smtp.mailfrom=open-hieco.net;
+	arc=none smtp.remote-ip=115.124.28.149
+Received: from out28-149.mail.aliyun.com (out28-149.mail.aliyun.com [115.124.28.149])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D84AB606A31D
-	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 07:56:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D84AB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZxUxOS3v
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b83df6b9baso239505a91.3
-        for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 23:56:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797494179; x=1798098979; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3MrLID4IDmvMTThz580OMZ4VX+MJOVxRa9MLKilQwe0=;
-        b=ZxUxOS3vuZiKO/PMoXHl43qW+b+Xe5uXXg5oSewfgr7WqEx8n8GJbsZNGvjBxRT+On
-         u/2Psy9tbfBWHyI2/OqKDaqFfWf4uGp3AhTDoXcHe6eE2o3ngATQaebAXN2bgkdqNW70
-         bkzRKyqSI1Pt1OvWv3vWDTHRTaJgm/7AwwYdAgmN1pQOK+FL603NjkK0+PeGIQqxq9lI
-         cJl9au1ss+dT6F1dXJ1DZDaUErw7vUveEfEUDOt7hHBqonPJQQXXjZxgvf7/+ZkC7jnV
-         B+DCo+NMuDKFT1PKSeVkGmK91FjtmO44ivJ3oC4zzDjSWBoCyfkmCLXjT7VCtfvSaHlE
-         Qlhw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797494179; x=1798098979;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3MrLID4IDmvMTThz580OMZ4VX+MJOVxRa9MLKilQwe0=;
-        b=IzDK6EoSZ5cmtFpgsADyxpRVdcVCT5aNEjaZsXRnygfdfbDYPz8sB/UmuYPxwGxWUP
-         wWslgS2uNsoRBHD4hHMUJurhEwnNkYmZ+ZMc1P9BWq3knltjGJNr92vpP1WZF6rgUFQu
-         WD0kjabIPVsJloPs1Aa0ZXraz+EdRXGvtX/tbxxfApErn9RYNvIBmIBXEzSqs+HsaXQN
-         dbNGkISXiXegr8p+GJzInWiyAOVenrGS56d0CLOAb+51V2/JzUD3gVz5tfr5Tm75c9Mv
-         1WC3bYKaQ2Vhv6aMkgwDz9JLfGnTaHbx8HzkB7LvvwYJjVHzOHsMl15Fq+YaC2NmuIri
-         T7AQ==
-X-Forwarded-Encrypted: i=1; AL+hErHNq5RqACjfjKrnCKNZSNM+0YBvCk7b+viGQF835nJemHZL7yU3zrtW0LdcOA3XEcBQNDoTQ0T6UA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHHPJwrj/VDOEiYcwn/4f6ILMyc2XEaO2VZ4nwcpZC7PSyBth/l
-	loC0Ureen+/ydT/YenrePEcdE+hyUw6KKK7MBVa2+6aYIS2W/TE6uU4v
-X-Gm-Gg: AZFdTZcg9J0axlGK9YvHteCzwkQvGPR/rFfKDZ3b8eR2GAwcciNFK9XCW1Y+SX294Xy
-	KP1Af1YQebDh/8R5sc29AckCZur2XN9hk2xL7T5ICI0rDXys0KRNE0XwPZCMGVigRMiKvyiD4r+
-	44m3GEaNA0SdTun4mQ7ifg062gg95Jw/QazNuFzQkeEdyDT8ZGmQ/2Xo2PaXBhRvLHAs0MYT7pT
-	i/kEn7ysIQz1NnVBerTXBq0FpQm2RtxJaLIflEwP7XJEM2lyl6dA5xNtWWh8UVZ4kpMFFvmp+Wh
-	kTKwnbaz0qH68ogE0fyROMxZAoDsA4zwqCJkfb2tulhvyoAXWlfmzERIGVeZ3FQXE+h5xsJtIs7
-	EiOeyo9L5H6RCgS9cPQci2eiB57xE9z7kL6ab9aeD9p5NXDKCJyJEcJCoVTYwNjj2KG6prd21hK
-	GwVQDWM384Bqbzhn6tuWpf0VqSQxDj6puGm9zqSXQIhYEvyJCOK8oJwQ2hmni4792GsvJ6WHftf
-	2vc6sdjr3Cqs/e58O+SuHgnTxRK/0vmL2Cf6XjFoBX2AyMN7fEeziuhCVxXWSiz15vKka9l+LRK
-	zb0KOHSQ/XhAjvgW48fe9tM9brrPAWcmKDyo3x33xTnNEBIjequGMV6gWBdT
-X-Received: by 2002:a17:90b:590d:b0:3b4:691:d073 with SMTP id 98e67ed59e1d1-3b9701eb56bmr790858a91.55.1797494179180;
-        Wed, 16 Dec 2026 23:56:19 -0800 (PST)
-Received: from iris.. ([36.24.96.102])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b970a5a0dcsm1888469a91.3.2026.12.16.23.56.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 23:56:18 -0800 (PST)
-From: Yangxi Xiang <xyangxi5@gmail.com>
-To: Daniel Lezcano <daniel.lezcano@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>
-Cc: Lukasz Luba <lukasz.luba@arm.com>,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yangxi Xiang <xyangxi5@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] powercap: dtpm_cpu: Move freq_qos_add_request() out of RCU
-Date: Thu, 17 Dec 2026 15:56:08 +0800
-Message-Id: <20261217075608.3828158-1-xyangxi5@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E005606A31D;
+	Thu, 17 Dec 2026 08:22:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E005606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07877432|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.388862-0.000781421-0.610357;FP=9425964596267146334|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024148021;MF=likunyu@open-hieco.net;NM=1;PH=DS;RN=27;RT=27;SR=0;TI=SMTPD_---.kPy-rIe_1797495762;
+Received: from 172.18.25.145(mailfrom:likunyu@open-hieco.net fp:SMTPD_---.kPy-rIe_1797495762 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Thu, 17 Dec 2026 16:22:43 +0800
+Message-ID: <f35ec225-0db4-4380-b873-64d6b47ed46d@open-hieco.net>
+Date: Thu, 17 Dec 2026 16:22:42 +0800
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -98,69 +45,93 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 07/20 v4] sched/eevdf: Add min slice check when selecting
+ CPU
+To: Vincent Guittot <vincent.guittot@linaro.org>, mingo@redhat.com,
+ peterz@infradead.org, juri.lelli@redhat.com, dietmar.eggemann@arm.com,
+ rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+ vschneid@redhat.com, kprateek.nayak@amd.com, linux-kernel@vger.kernel.org,
+ lukasz.luba@arm.com, rafael@kernel.org, linux-pm@vger.kernel.org,
+ tj@kernel.org, void@manifault.com, arighi@nvidia.com, changwoo@igalia.com,
+ sched-ext@lists.linux.dev
+Cc: qyousef@layalina.io, christian.loehle@arm.com, pierre.gondois@arm.com,
+ sshegde@linux.ibm.com, kayracizmeci@gmail.com, tim.c.chen@linux.intel.com,
+ elif.topuz@arm.com, qiliang.yuan@linux.dev
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
+ <20261211141119.1442608-8-vincent.guittot@linaro.org>
+Content-Language: en-US
+From: Li kunyu <likunyu@open-hieco.net>
+In-Reply-To: <20261211141119.1442608-8-vincent.guittot@linaro.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-__dtpm_cpu_setup() calls freq_qos_add_request() inside an rcu_read_lock()
-critical section. freq_qos_add_request() calls freq_qos_apply() ->
-pm_qos_update_target() -> blocking_notifier_call_chain(), which acquires
-an rw_semaphore and may sleep, triggering an RCU read-side sleeping bug:
+Hi Vincent,
 
-  BUG: sleeping function called from invalid context at kernel/locking/rwsem.c:1573
-  in_atomic(): 0, irqs_disabled(): 0, non_block: 0, pid: 94, name: busybox
-  preempt_count: 0, expected: 0
-  RCU nest depth: 1, expected: 0
-  locks held by busybox/94: 2, on CPU#0:
-   #0: (dtpm_lock){+.+.}-{4:4}, at: dtpm_create_hierarchy+0x1c/0x100
-   #1: (rcu_read_lock){....}-{1:3}, at: dtpm_cpu_setup+0x197/0x3b0
-  Call Trace:
-   __might_resched+0x13f/0x250
-   down_read+0x19/0x160
-   blocking_notifier_call_chain+0x26/0x60
-   pm_qos_update_target+0xcb/0x180
-   freq_qos_add_request+0x6c/0x90
-   dtpm_cpu_setup+0x1ff/0x3b0
-   dtpm_setup_dt+0x37/0x90
-   dtpm_for_each_child+0x53/0xb0
-   dtpm_create_hierarchy+0x77/0x100
+On 12/11/2026 10:11 PM, Vincent Guittot wrote:
+> @@ -9096,14 +9119,14 @@ static int select_idle_cpu(struct task_struct *p, struct sched_domain *sd, bool
+>  
+>  	for_each_cpu_wrap(cpu, cpus, target + 1) {
+>  		if (has_idle_core) {
+> -			i = select_idle_core(p, cpu, cpus, &idle_cpu);
+> +			i = select_idle_core(p, cpu, cpus, &idle_cpu, &slice_cpu);
+>  			if ((unsigned int)i < nr_cpumask_bits)
+>  				return i;
+>  
+>  		} else {
+>  			if (--nr <= 0)
+> -				return -1;
+> -			idle_cpu = __select_idle_cpu(cpu, p);
+> +				goto abort_idle_cpu;
+> +			idle_cpu = __select_idle_cpu(cpu, p, &slice_cpu);
+>  			if ((unsigned int)idle_cpu < nr_cpumask_bits)
+>  				break;
+>  		}
+> @@ -9112,6 +9135,10 @@ static int select_idle_cpu(struct task_struct *p, struct sched_domain *sd, bool
+>  	if (has_idle_core)
+>  		set_idle_cores(target, false);
+>  
+> +abort_idle_cpu:
 
-Read table[pd->nr_perf_states - 1].frequency into a local variable under
-rcu_read_lock(), call rcu_read_unlock(), and then call
-freq_qos_add_request(), matching set_pd_power_limit() in the same file.
+I'd like to share my view. When we cannot select an idle CPU, we could try using
+idle CPUs in the nohz mask of the LLC scheduling domain. The code is as follows:
 
-Fixes: e20b7a8172b5 ("powercap/dtpm_cpu: Use new Energy Model interface to get table")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
----
- drivers/powercap/dtpm_cpu.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/powercap/dtpm_cpu.c b/drivers/powercap/dtpm_cpu.c
-index 21355db..fe8db6f 100644
---- a/drivers/powercap/dtpm_cpu.c
-+++ b/drivers/powercap/dtpm_cpu.c
-@@ -196,6 +196,7 @@ static int __dtpm_cpu_setup(int cpu, struct dtpm *parent)
- 	struct em_perf_state *table;
- 	struct em_perf_domain *pd;
- 	char name[CPUFREQ_NAME_LEN];
-+	unsigned long max_freq;
- 	int ret = -ENOMEM;
- 
- 	dtpm_cpu = per_cpu(dtpm_per_cpu, cpu);
-@@ -232,10 +233,11 @@ static int __dtpm_cpu_setup(int cpu, struct dtpm *parent)
- 
- 	rcu_read_lock();
- 	table = em_perf_state_from_pd(pd);
--	ret = freq_qos_add_request(&policy->constraints,
--				   &dtpm_cpu->qos_req, FREQ_QOS_MAX,
--				   table[pd->nr_perf_states - 1].frequency);
-+	max_freq = table[pd->nr_perf_states - 1].frequency;
- 	rcu_read_unlock();
++#ifdef CONFIG_NO_HZ_COMMON
++	if (idle_cpu == -1) {
++		int nohz_idle_cpu = 0;
++		struct sched_domain *sd = highest_flag_domain(target, SD_SHARE_LLC);
++		struct cpumask *nohz_cpumask;
++               if (sd)
++                       nohz_cpumask = sched_domain_span(sd);
++               else
++                       nohz_cpumask = nohz.idle_cpus_mask;
 +
-+	ret = freq_qos_add_request(&policy->constraints,
-+				   &dtpm_cpu->qos_req, FREQ_QOS_MAX, max_freq);
- 	if (ret < 0)
- 		goto out_dtpm_unregister;
- 
++               /* Look for idle CPUs within the LLC sched domain. */
++               for_each_cpu_and(nohz_idle_cpu, nohz.idle_cpus_mask, nohz_cpumask) {
++                       if (!available_idle_cpu(nohz_idle_cpu))
++                               continue;
++
++                       if (!cpumask_test_cpu(nohz_idle_cpu, p->cpus_ptr))
++                               continue;
++
++                       idle_cpu = nohz_idle_cpu;
++			break;
++               }
++	}
++#endif /* CONFIG_NO_HZ_COMMON */
+
+As mentioned above, if the code performs one final idle CPU lookup in
+select_idle_cpu when NOHZ is supported, do you think this final attempt is
+necessary?
+
+> +	if (idle_cpu == -1 && !choose_sched_slice_rq(cpu_rq(target), p) && slice_cpu != -1)
+> +		*best = slice_cpu;
+> +
+>  	return idle_cpu;
+>  }
+>  
+
 -- 
-2.34.1
+thanks,
+kunyu
 
