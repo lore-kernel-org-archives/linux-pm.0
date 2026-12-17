@@ -1,76 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530773;
-	b=deycZVwDA53P9CSOluEnYVvGIHadO7r+Ds5PKWz5wXKAqJsgWddvW5sHyeWVNRC0fWzW
-	 CoF1J6NVJ/BrwMiVzR64vg029aBYtBKtWXYGI9708Ck9M/J6qqkU7nMLcqkSR6F+B1o2I
-	 1eP4/Rym5l6WYxOYLQ5gGdoJl/n+A4AT+sbqV601Rykr3bBgZ32EXqiNOi98/tP2SkfCk
-	 D62YmHbzjMRIRAqUD+k0Nm77Byz8zYb14YGWLzBzjbb9OssW1QQjF8K75wLfaU2ctrCko
-	 9jWRXSbxXCwORSP+Clu65IMQXY5D+Pix5LlyAtiLGnwR5nN75zVUptZvYb64LzrlU6w==
+	t=1797531379;
+	b=pryEmFdx1UDzCjnDyWNVw0SRGp0r7mXOc3/ABYg2oPdC/J0SQAvACRdzx7l70jF4Yge+
+	 mBAh4Atm2YcTk2Z3bBFetGGVWQOk0IIuO5i/3Ve0DrvnDlTIuE2hHdhYVjzRnuxn/+NY4
+	 26PxWj34v7doyiG/yVQqluVNArF86r1My1u2Gk30NxD4STPRb2NKiWaSjo4twVEPWr+0r
+	 gOIfjaYdrjeZINfl2Zmj+pVpSlfJ7dv+ugiKVrp8J6zswFGXeE/rjBJGqsRPqDoD2NXnI
+	 2E7nfZ5RvUZleaomRlmSfPSozoTDvUq8kXI3N7hyFZmcGYPo70WaS7w4/1OH9zEzM/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530773;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531379;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=kln0q9PUxjL5rFj/10mw+8JBvE21nQLhmeWb0Q2FffY=;
-	b=lTidg1Dm5HTjy/1/Ar2ood9P7FlgM7UOAqG+IQyrATBx74+bs5jIW54Fjow9qVGW7gXb
-	 LF5wJ3JDnFV2/0ggDrVRrEw59LqZjcZvcykOdFyjxay0Qb4olUGlI9Tu2Xrpv66hH6UFU
-	 VEyDdGHosUPyJBDrJ1P9LT8a455rG8Nh/puUrvey12t8MCx5viptOLaIVK4eTRNJ5ddBy
-	 HY+uAAoQM1qwKDxJEthy8wbFeD2ffnlWGB9ch/2Sg/LZhsrRzB7JCSewasHu3+GfJ3Um4
-	 grvNYc2DSnvNrSnB7Ll62R0lkiI9TjhP2rf5u7NtUWV9UyoqsmdnsRbAm7HOYLYHhmA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=fmvFGaBE/VcuBw8zziiVoOX/LVkCiH0n983U/XN2T8Q=;
+	b=3kV6h6O+EOPIok2XC0NJXPkfQZvLAJLxJqTaLK1Lwo2Rjq624fZ3Dl7kTuYUXEbYv6zF
+	 Zc88BchyNScOEJRevNxG+CruRYQFqRHGc6n2oaODVO2YKx8lk/EDptiHq+SAgWID5oFEg
+	 PidblnKg3D7msFcMcoGPfT5JNe1CisSvanr/MDOewWaZ4rOOilH5TlpcjUv7AqtYeEgB7
+	 jZFQ7AEPIXbeLGRKJcApCmDk5rqARhE92veYIQuCLFcuvWmTvl1F8yGaRoloY1VzOzbYS
+	 N1IsYKUmuJfI7ZyMNWZJO88XbBLYLX+1gYhzg3tVuceWTUNHpnlFJ+mrIR0G+pWhifQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OOMaMBZO;
-	arc=none smtp.remote-ip=209.85.215.197
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=hUjIzKua;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B8F0606A338
-	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 18:06:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B8F0606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40ED2606A323
+	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 18:16:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40ED2606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OOMaMBZO
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce1abe80f8bso977977a12.3
-        for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 10:06:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=hUjIzKua
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ec2361c706so636573f8f.3
+        for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 10:16:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797530772; x=1798135572; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=kln0q9PUxjL5rFj/10mw+8JBvE21nQLhmeWb0Q2FffY=;
-        b=OOMaMBZOPSxngmLPFHumfBSpSli+wfNwBv11AlRygJoCtfQMZyAARWeqK++72VrBwH
-         mX5ysuyrHirD/2zOhWGo7UEJFKvd6UuvZClZRLedhZEt2aXANMo2KJOoGtN/q6IKwGpk
-         NM7Vy39jHG9QPXwrYUd6S8QvYb2FEIjkNpklw+GqTrLWsRw0km2xxVhEI8meTmoKCcxg
-         xTcVCHycAjC7fLLvCtPyfrLoHpxu0h2qXy0n0PTdAgDSJ44mov1H6oalBRqy/GnlYaaW
-         CEy2duoYaGOjANejmzZ/sK5qYgZAHKkmIFG6f1klAbtcRkOExGse9YI6QszkI6FJsbDq
-         gRcA==
+        d=linaro.org; s=google; t=1797531377; x=1798136177; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=fmvFGaBE/VcuBw8zziiVoOX/LVkCiH0n983U/XN2T8Q=;
+        b=hUjIzKuabglaJOOYIn4/hUTDzwD+UKjF8ZJK4qCGUaV/QtJ8++h0L/9mQfRc4771V2
+         jHhKfglOnDVnr+ISrHHtSagIlcBNSOCkFgmHRg5iJ9+GyoI05boYTOMMNorHj5DiAJ2w
+         eeCc6G2HauA43HY/GmmYcokuYIgurVCdD8OmHXVKe2QqJAQdHB6dz/RQAwwurIZsOoff
+         F1gjSkCguFru8Ip0Uxxq1gOuj+HaurRrnpvQb8QdfFnyQNUqHKZkF8dX31CpPLR7gMsY
+         YbgbyqATViQNZp6GgopbBAoTR7lF1HThDSkeiQNDKTusabkMLkwAFK3s9NpYPYLBDyls
+         bb7A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797530772; x=1798135572;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
+        d=1e100.net; s=20260707; t=1797531377; x=1798136177;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kln0q9PUxjL5rFj/10mw+8JBvE21nQLhmeWb0Q2FffY=;
-        b=Ben0RexJ7l1eoao+bWloiXiIxQpm7mchAhIoeKQfchHh7u77hF7Cb+FTJwfJavJsF6
-         6ngwxfjZSXguygn+fe/xTadRPU77f/v7TmfvFE8RWxhl1dG1Q1fYGJ+8sOXGKEm/d7jy
-         7eiFDEOzRwHPIA7uFXmQvgXDvuFy8pCXVL62Vguk03evEo1brlnlvAllfV+iSBIo5bo0
-         zfOvARKZgOTYW5S4hf+uXxRVRyXHTTvOuT3Yuqaey3Zc3rPqojzouoBczw8GUXWpgBOc
-         gQ5xHXTBryG5s6FMfhaOV9g2frFcbkwHqgqlfvZdHVLRmMh9C2bM1c5OVHCrLYSfhCFb
-         MHug==
-X-Forwarded-Encrypted: i=1; AL+hErGW1t7vp3xhghdkkUagEDYJOVnWJG5JOw5bcywxSJjhCPqt9JLcAgz4UPf7fgBXB66hOhGnJUjR6A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFBu/8tgo8qXv5bhLkxm/0xs1vfL/q+dRI3zzwUn6dRGM4e6aVS
-	mvQlgFPP2qf5U4l3O1BGcfpH0351DITVyvWGY9eesKZV/xKBYzmTyMyg9M1sc0SEdYPI7xKKWdR
-	Zx/PvyPFDgpzQqAx0yJHzGYY7Y1G0CE2Haw==
-X-Received: from pgcle14-n1.prod.google.com ([2002:a05:6a02:8b8e:10b0:ce1:47f7:7b69])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a20:10d1:b0:42a:1e17:e659 with SMTP id adf61e73a8af0-42a1e17e71amr2814917637.44.1797530772229;
- Thu, 17 Dec 2026 10:06:12 -0800 (PST)
-Date: Thu, 17 Dec 2026 18:06:11 +0000
-In-Reply-To: <151ac8f7-523f-420a-a952-275258fdb9db@gmail.com>
+        bh=fmvFGaBE/VcuBw8zziiVoOX/LVkCiH0n983U/XN2T8Q=;
+        b=wGwlszuwk1Vqeo3myNByEO3ddjEEzSV7LskwpQUBkswwVmaRalumsJTTPd46Z0trUa
+         5kRr/olXzi/XWItncDTD9OwA04A4Ki5qWb5AkaEApWOiMpFneNS7hmuiyqi4sXVQuJTU
+         7NFpHTtZkkMfP3JM0+7USIVgV/vRK5I5c5bixjMenioSlmk0elLCEhPRwCaDo0VfIKYE
+         0W+uCsvgxeW0R3hCzN3iT6wdaaNvzNNOdj89gaxxbGTl5hsT/0fDC3ERGx7BUlC+TYfE
+         H2Lt5gXc6p1jcX+zBSnU2m2PHRS2IcJHfP14kxXI+jqJY9uzyz11V6cbx6kitzW5lOmL
+         DQLw==
+X-Forwarded-Encrypted: i=1; AL+hErGR9/NVIkT0mp6rdf5Pnqrr9Zm87VL1RtpsmeEKtT7bT8n7L9LebHQr9ls4B33mcv59zUWBwLOp2w==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFS33W0uzUW7/o2CkNEiyTqW8PvjOaSBnD/gNvUGrqFB4msUteD
+	+3r8QE/zLbLC/XIlRDvMNFUah7DxrCt09tS0KGUJtHSoMH70L6aKgtUcxZIKTkmEXbA=
+X-Gm-Gg: AZFdTZdPzaMkemClzJvUtbH3qI5jnd0G3KDweDSrABHFSsads8M6OePWRl7av4yeTak
+	My9prL6/vaN2zraH7TWYHVx8MTKsqGZIzGfnaL9vi/z7FxFXFUxn5e8wyQpG0p1prDE/fLvBBAT
+	hl/hf6/F6Mtmt8FqFovdK/Ee/iL49uZIZJ3YleIMlJrQAjUz9at/+UI6aPf41YQLt8uP+e1EFAK
+	GXUz3c1oJr5esfDONXVyfDuPyjph/EdXC7OFkFrQynoldrDXFCwdmN8MXt9lxQq1HlYjzTeme0K
+	DA2S03OYB8Ss2f7TXQvyKU8L11cp32QL+gRWQQdbk8uxOVaxfxAIt08r6N/11hsbG6ZMf4TVBNX
+	rJLwhStlZkKrc2Efa7GH81IxsehO5N9nqyr8I9DQBw+yU8FmETDDE4JMQmlBlf9/nlWzIlXfHFi
+	NRAP3h6LyF05+4O6vMVLVmddlubWtqmMHSKj4TVh1Tj0FxA0gjL/AO6fniv5H96Nj70yibMtB6G
+	K6GCE7OZRUBUevQlZsp4nougTgy7cSs3z+SMFhKnv+U0aAfEzvuESgfP7pe9RUiI4vZ/MCvFn3W
+	VJR4Q+plaXicHI4gt6RHhbKnIoOf6UB2uHZh8gE55HVAxUCOt+Rqlt8=
+X-Received: by 2002:a05:6000:2012:b0:4e1:af87:644e with SMTP id ffacd0b85a97d-4ec1a883bc5mr4921030f8f.1.1797531376644;
+        Thu, 17 Dec 2026 10:16:16 -0800 (PST)
+Received: from [10.1.1.59] ([109.255.181.4])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c32805bsm14128589f8f.41.2026.12.17.10.16.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 10:16:16 -0800 (PST)
+Message-ID: <5aa613dc64c9086d37faef1380fd03c321a2ba9e.camel@linaro.org>
+Subject: Re: [PATCH v4 5/7] thermal/drivers/samsung: acpm-tmu: OR pending
+ bits
+From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+To: Tudor Ambarus <tudor.ambarus@linaro.org>, Krzysztof Kozlowski	
+ <krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar	
+ <alim.akhtar@samsung.com>, Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, 
+ "Rafael J. Wysocki"	 <rafael@kernel.org>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Zhang Rui	 <rui.zhang@intel.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Alexey Klimov	 <alexey.klimov@linaro.org>, Rob
+ Herring <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor
+ Dooley <conor+dt@kernel.org>
+Cc: Christian Loehle <christian.loehle@arm.com>, Juan Yescas
+	 <jyescas@google.com>, kernel-team@android.com, 
+	linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Date: Thu, 17 Dec 2026 18:16:55 +0000
+In-Reply-To: <e2b7bf5b-1abe-4625-a574-c2dd7e51df40@linaro.org>
+References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
+	 <20261215-b4-acpm-tmu-irq-storm-v4-5-46402d9fa4d8@linaro.org>
+	 <e2b7bf5b-1abe-4625-a574-c2dd7e51df40@linaro.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9+build1 
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -79,44 +112,47 @@ List-Subscribe: <mailto:linux-pm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com>
- <sashiko-outbox-274606@kernel.org> <151ac8f7-523f-420a-a952-275258fdb9db@gmail.com>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217180611.1137866-1-rathodpriyank@google.com>
-Subject: Re: [PATCH] PCI/PME: Handle PMEs without an interrupt on runtime resume
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Ryan Brue <ryanbrue.dev@gmail.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Lukas Wunner <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>, 
-	Lyude Paul <lyude.paul@maintainer.cc>, "Derek J. Clark" <derekjohn.clark@gmail.com>, 
-	Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>, 
-	John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org, linux-pm@vger.kernel.org, 
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 
-Hey Ryan,
+Hi Tudor,
 
-On Thu, 17 Dec 2026 09:01:55 -0600, Ryan Brue wrote:
-> Both are valid, thanks. v2 will hold a runtime PM reference until the=20
-> work item has run, flush it in pcie_pme_suspend(), and only clear=20
-> port->pme_poll if the port=E2=80=99s own PME Status was set.
+Thanks for the review!
 
-Instead of scheduling data->work and downgrading the spurious-interrupt
-pci_info() globally, clearing PCI_EXP_RTSTA_PME synchronously in
-pcie_pme_runtime_resume() under data->lock (with spin_lock_irq) might
-be cleaner.
+On Wed, 2026-12-16 at 13:43 +0200, Tudor Ambarus wrote:
+> > -static bool acpm_tmu_clear_pending_irq(struct acpm_tmu_sensor *sensor)
+> > +static u32 acpm_tmu_clear_pending_irq(struct acpm_tmu_sensor *sensor)
+>
+> nit: now that it returns the bits, acpm_tmu_get_and_clear_pending_irq()
+> would say so
 
-pci_pm_default_resume() has already cleared the port's PMCSR.PME_Status
-and pci_pm_bridge_power_up_actions() has already resumed subordinate, so
-pcie_pme_handle_request() ends up walking an active bus for nothing and
-still shouldn't clear port->pme_poll when no IRQ fired. Clearing
-RTSTA_PME directly avoids the pcie_pme_suspend()/D3cold races, keeps
-pme_poll intact, and lets hardware raise any PME Pending event via a
-normal IRQ.
+Good point, I've renamed it to acpm_tmu_get_and_clear_pending_irq() for v5.
 
-Thanks,
-Priyank
+> >      ret =3D ops->clear_tz_irq(priv->handle, priv->mbox_chan_id,
+> >                  sensor->group->id);
+> > @@ -450,10 +447,10 @@ static bool acpm_tmu_clear_pending_irq(struct acp=
+m_tmu_sensor *sensor)
+> >          dev_err_ratelimited(priv->dev,
+> >                      "Sensor %u: failed to clear IRQ (%d)\n",
+> >                      sensor->group->id, ret);
+> > -        return false;
+> > +        return 0;
+>
+> nit: if the clear fails, the bits are still pending, but returning 0
+> makes the handler return IRQ_NONE. The level IRQ refires and retries,
+> which is fine for a one-off failure, but repeated failures get the
+> line disabled as spurious.
+
+Right =E2=80=94 that preserves the existing `return false` behaviour, and f=
+or a
+level-triggered interrupt (IRQ_TYPE_LEVEL_HIGH) I think it is what we
+want here: a transient clear failure refires and recovers, whereas if
+ACPM permanently fails to clear the interrupt, returning IRQ_HANDLED
+would defeat the spurious-IRQ detector and leave the threaded handler
+spinning forever.
+
+> Reviewed-by: Tudor Ambarus <tudor.ambarus@linaro.org>
+
+Collected for v5, thank you!
+
+Cheers,
+Andre'
