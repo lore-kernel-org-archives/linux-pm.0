@@ -1,47 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797501296;
-	b=xcnZakRgjTM1Ap6ZVYWvpFLpa+DK38lvzwz0B9hrtiWkoPMm87RgCelWfl7gy3p0XqTG
-	 WGf9j/hWHkOUgk7h3IV7Am+2DpibLNyy9ru/Sgo4Udvfblr+7UoxAfTgxt7dFdMhrOJ6b
-	 JCiEib9+7dTG9WVgOtlFxun68mBfWPxW+urXPZjQSXv2aU3M429LKCQ1ZCZx9SFxpWbvc
-	 nhPxtx4zFp574yofVoggB68gcuSgF6E9G5tZ/fwCVPeTwvxW3xE83D05vjzUh2YDed/li
-	 c3mUcMe96Jwd0XfjdiYrLrk2bQhasyMa2aCVFW/u07Npymi1x4alf/O2HdfoHV/tWpA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797501296;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=z7kLHRDkKeR5C6z7cB2lWghPBl4ZOB1CQE343GC8OY0=;
-	b=AiF94DkRkRQ1zQC5mP4B8DSWsnQ6xn4seE+8eQbaDnk1xfWR7iuIMHazGCKXFNK4E6uv
-	 EJSttmQ+Sc1a/JeoFNGgkERXoyCGnb7R0KfctTFf0q/7I3nCJpkvXqoMBfVpvztIn2PRL
-	 ThmVPenrz1baHogpvTNw4EiY0O6AF4YKSR0pV6YLTKR/CBjDGyOdeStK/+NzlwZQI4hcH
-	 oas3V/Bgv2fAEHxE5Jcjo4/oxyA8Cppu7fBYjO7ufrGO8/IkOoEgXy02WwikHT+r6rYO+
-	 u8XfYTSwm43nBO++K7sKD9nFwK9OpML5YPA7Au/vwfNEZAGHUxPJ1ZOCu26IIIKY5aQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nmq4xJe9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797501389;
+	b=MqjcIRYtQZJdl/huJlwG8yuoslmHdftHuccdx0njPQSdJf9TZ9iD3WdIAAwgeEfY3yth
+	 u5VMQSeppAq+gxgx7lKwnzyTyVSHhlaVywd+CdkYvWBTvz40D2kgIGQ0ZCMvDqZmH80kL
+	 B9v7MTxJKFedaNTzUTVAi1zeKQED7nDXhpIR+kjxi3xWYzhFArOZ4DdEaa7QyleB/JuwB
+	 vN8UGXoYNwQzqyTgO/mAQL98ehN84uCdvBb6VzFfRmztuWjLUu7AY5ojs70W/zLXLx0UM
+	 EFXqY/XOwwUadDH28583YcSxlNQ9OdUAkSIATXPIfJ0fC5Q1WOy+MRKG7ZSAgkgfmVA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797501389;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=qbZTc3GRqXoBAHlBwpS6qQpwFDM6RGuoP0ASsDr6/B0=;
+	b=UBPbq3p6wI0hVZOKtoLzlvL7uoA+P/4kL/nBArhdUWj27p4xpvnkCK0atzkHR2GVMyKk
+	 DBa9i7lpTShgnULaU5RYHRCcFgh7RTzMvBzqQOcI+xs+g7qQum+juCSFoSyP40LOWmc17
+	 9JnlpdKubVp5NnHhKZmjhavMa6q/t8ovSAcfFhQs7Wz4MkSW5WVAJojBckiNUyozH1kF9
+	 Yo3v8/JQ+1cZY2h1byn+jT73f+DEnphu/44LFYL3uTyXWInCcZDNpZAy/KphmK/W9uVNN
+	 pY9JWPvh8YWf42hmWgpxD5sRdTP+F6eUBq/dcgaor336F05BeZZiSnePw49RaqfN4KQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="rFMR/Qu6";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4757F606A31D;
-	Thu, 17 Dec 2026 09:54:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 595E5606A31D
+	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 09:56:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 595E5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nmq4xJe9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3B111F00936;
-	Thu, 17 Dec 2026 09:54:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797501296;
-	bh=z7kLHRDkKeR5C6z7cB2lWghPBl4ZOB1CQE343GC8OY0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=nmq4xJe9kwxizTsE0YT9yeqGHRpXQv7mlBcy9wjPXYnbl8KoQLmIjSl1jeOxSt/7X
-	 ZoWF9A6FnMACfeKhsjKO0npHVAgDDnukcTI/WPQavki8QJRi/y25/1M5tij0bxpLrF
-	 XMpQXsCccfqPzqD8fPA1NdQz7oTa/6Dt5yE6SHA/+GeB6P8lfosn1mxF2O21NlsSKR
-	 ZqDIDt0UNg3yWUWZTPQCogx65RsyS3ntLQzJBNWc1ymB4ZPya0C+Lx0njYm2qg1BNU
-	 10ItudWbVo3PYd3x3hzmP9+dmBZ0HGp74a0rwLwoyw0yKIZIgJMDvbFg8ye/Sfh4gj
-	 xx84vivv5BomQ==
-Message-ID: <eee1b68b-2612-4f49-b081-a470b2905633@kernel.org>
-Date: Thu, 17 Dec 2026 10:54:47 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rFMR/Qu6
+Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6c8208ceb8dso835485a12.1
+        for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 01:56:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797501388; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BTw/v975TvvbGqK67P9NlQc/Pwtg8MNcZwtVpEeyah9qpmKT/91Wsehs47AIPGAQuc
+         mCav4MFIyk3S2kyDqJOHwqxQu8ohVjSw8LkNrr+cFQ03bOYbCRHy+F00PCvN+TN1VMgw
+         T9V0QQn3xLtUmSv4XpAW2c3N92blGSIYWV3HF6lVdE6IFSrszRQKMSUC5k7kBoV7CKvu
+         QSNmEZIDOPfqnbUMdFyV0hdxIxdyp0bcU1NqfelL3nB/fScxuOYDbVRd5Bm0wJ+OFYVL
+         kLj4rfnNm5II+uewKjjAEOBiKCGRF0d3ELvUP9SY2e0fbM/f+KTaLM/l0bPVynX5SdDG
+         2eOg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=qbZTc3GRqXoBAHlBwpS6qQpwFDM6RGuoP0ASsDr6/B0=;
+        fh=xJEWFIRkgk70tKWUJco324qGQjD4aD14WYdus4Ck4UA=;
+        b=VwpyYZxS9XQ3SJYjjYUhi26iiwOBrJcnmNb3rlCoH9IpNw5cr6OsvbblNaTW15ED2/
+         wtaG0jAC852kJrLprhf0K9X7MTwMl8QNXXzNCcU1mXOuM4ljPGIkbSIFMiuNlkV+kp1s
+         5WjD8q1B8EOr/Cb2OY0H3I8mWTh7t1uhVdyhbf4z7eo7FEfZH4oJhQctskijTAirj0w8
+         Lmr0fJP4b2noKTg6C7Nf9T+WYkQe0tKOPd8iCi2o0UEMWvMnRlWMMtflfkW0Bk+M3+Rw
+         OeNPQtAYFvvmHWlKDdtjKRJ+u0W3c7vIdHZunaZstfRqy/HKbQY+UfPQUt4ClBMZiP+8
+         uQbg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797501388; x=1798106188; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qbZTc3GRqXoBAHlBwpS6qQpwFDM6RGuoP0ASsDr6/B0=;
+        b=rFMR/Qu6tU1ek183Gx7jqzhUCEuFs5RvU2xQRR8rt+Mc0PPB/KdYYLssR1IbGFGZtI
+         ogbvoMymMsm3tSwS9bpyzJWIC8IDPKhr7aW87s2yDoyB8OlfD5YwQiLep+mUuO6w96vz
+         G/SuLOUUbSk98eTwL1F9NcGTtZaGVdTGVnKXF21d4VeGLldEN0ds4VDwGfyAxCDNQoQC
+         nnKw7pywnn1zTRe6HyrTYZ50gF5Z2GtiFXN5VcJj66ywLEY9ZnzrvU7y2V1T3O4TgWxn
+         32MIm5cYNpPKtguR6WR0evLhtGE3wYx7tC/WEEatwNfusaXV0kz+UuS2TP5hMplroRWr
+         LTtw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797501388; x=1798106188;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qbZTc3GRqXoBAHlBwpS6qQpwFDM6RGuoP0ASsDr6/B0=;
+        b=QuVXcAvKgKWRD4I+Kq/15X2xu8l0vwtuUE3nrJY1BH+X+PLJC7FAx5wz5TYRyQZ2/S
+         g0ye75hQFn/FzvpKOxFO5uT1CQpIm03TIrXgeLn2vYFc4kgUZoMw4DfE7vQ3aVC/oLHr
+         PqHgGFapP7ue4TGGUvLIWVIPKSrh0vkz/I4UeFctz7Luk+979j9G9E/v0ba8k+5Fz+Kb
+         EO0bpeH1/x76MYestxZHs1pMmI+qEEHFttkCvGbJTy0qySg+teSpwcStABzZp3o8rWN3
+         TlOHqLn7pia43TEi/SLgdUkNdDSIR8fmfgKE5C+kWpRyio2/wKSHyLyM5fkr0oM9sKC1
+         qpxw==
+X-Forwarded-Encrypted: i=1; AL+hErFkTGJHrIf56qSLfxPgmegdoOCDuJCPGoi0jZYFC1VgKhiWwm6RFpvxYgxn/hzoL83wi+CEdI3T8w==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0q6BqnlfoFjKoMciZtSOEuwDUiNLv8gcUuU2Yy/Cn8f9fPjWj
+	BRdyQrOfi3iuDeTtyYgffC4CJ0CdKIdiA7wek2nWtMZGMFEB5Dsi1guNvGV/FEgGHvApWcGivHc
+	GCkyM9MFowOpPh/T+jwx7prE67BlOmRF5iMpuhtNDHw==
+X-Gm-Gg: AZFdTZd1vWMjoqAUmzpAGElZMDo2uGtY26rrmp/vty5jO7OEej3auXmCPkEWQ8/D8iX
+	K2HDvs6p6onp/bv+ANQx/LVfA5Aa+B9WXKTjQ2r783fMApNr+tpt/YfwXt73ssv8XrbOWFIcOCS
+	rQA168xW4/xEpCWnAXsYbgrgmr5TCPiNqELwVjUUnCYylizk7mmohEb5LObi9OHH/N0kjRiBUAD
+	K1qyzyRGUso9Zy1YzBt8EDqSvuONyJBSc4Qx4A89YPqWd8rL0PScKWBB4qyLDxnOCpm/b6RoR5d
+	gW+s5rdLO0i62CeCBs8Nk8TLda1R/a4Dhvce+R8bYFkq51CjihhvTWZYOt86orq7W/2RurbiwHa
+	urd931if2UtZGI3OxJRRWPieeWylxt2d7RaBLwaJsaMfRKxGg5sZwgDRtcFsvwqwhmlOlpwG+m6
+	J+rLZhSjY92Fb0BQ83on5zu98JHa3yiLOj3vg=
+X-Received: by 2002:a05:6402:42ca:b0:6ca:2927:b669 with SMTP id
+ 4fb4d7f45d1cf-6cb3633f757mr782902a12.43.1797501387706; Thu, 17 Dec 2026
+ 01:56:27 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -51,139 +104,104 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 1/3] dt-bindings: soc: qcom: Describe Qualcomm SPEL
- hardware
-To: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
- Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Troels Vognbjerg <hekatombe@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
- Abel Vesa <abel.vesa@oss.qualcomm.com>
-References: <20261215-qcom_spel_driver_upstream-v6-0-ba9d6842bd2c@oss.qualcomm.com>
- <20261215-qcom_spel_driver_upstream-v6-1-ba9d6842bd2c@oss.qualcomm.com>
- <eeb7dc40-d73b-4291-b635-032461832447@kernel.org>
- <4a844159-3d2e-49be-a834-af210e955d7b@oss.qualcomm.com>
- <e671314c-10f3-4f91-8cb2-63e509f9addb@oss.qualcomm.com>
- <bfa390b0-025c-49ee-9b02-70b8f3123ed1@oss.qualcomm.com>
-Content-Language: en-US
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <bfa390b0-025c-49ee-9b02-70b8f3123ed1@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
+ <20261211141119.1442608-8-vincent.guittot@linaro.org> <f35ec225-0db4-4380-b873-64d6b47ed46d@open-hieco.net>
+In-Reply-To: <f35ec225-0db4-4380-b873-64d6b47ed46d@open-hieco.net>
+From: Vincent Guittot <vincent.guittot@linaro.org>
+Date: Thu, 17 Dec 2026 10:56:16 +0100
+X-Gm-Features: Aa3M54rf3nt_qDeRf81_VSjTOxp0wlV9xoyaO5ic7qydEasSA5wgu03_iHO8xi8
+Message-ID: <CAKfTPtCwCzeqzBiH+Z_i2LMV=Nh9UA7i1TM6eNp01gSwXEONNQ@mail.gmail.com>
+Subject: Re: [PATCH 07/20 v4] sched/eevdf: Add min slice check when selecting CPU
+To: Li kunyu <likunyu@open-hieco.net>
+Cc: mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
+	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, 
+	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, 
+	linux-kernel@vger.kernel.org, lukasz.luba@arm.com, rafael@kernel.org, 
+	linux-pm@vger.kernel.org, tj@kernel.org, void@manifault.com, 
+	arighi@nvidia.com, changwoo@igalia.com, sched-ext@lists.linux.dev, 
+	qyousef@layalina.io, christian.loehle@arm.com, pierre.gondois@arm.com, 
+	sshegde@linux.ibm.com, kayracizmeci@gmail.com, tim.c.chen@linux.intel.com, 
+	elif.topuz@arm.com, qiliang.yuan@linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-On 17/12/2026 09:46, Daniel Lezcano wrote:
-> On 12/17/26 07:37, Krzysztof Kozlowski wrote:
+On Thu, 17 Dec 2026 at 09:22, Li kunyu <likunyu@open-hieco.net> wrote:
+>
+> Hi Vincent,
+>
+> On 12/11/2026 10:11 PM, Vincent Guittot wrote:
+> > @@ -9096,14 +9119,14 @@ static int select_idle_cpu(struct task_struct *p, struct sched_domain *sd, bool
+> >
+> >       for_each_cpu_wrap(cpu, cpus, target + 1) {
+> >               if (has_idle_core) {
+> > -                     i = select_idle_core(p, cpu, cpus, &idle_cpu);
+> > +                     i = select_idle_core(p, cpu, cpus, &idle_cpu, &slice_cpu);
+> >                       if ((unsigned int)i < nr_cpumask_bits)
+> >                               return i;
+> >
+> >               } else {
+> >                       if (--nr <= 0)
+> > -                             return -1;
+> > -                     idle_cpu = __select_idle_cpu(cpu, p);
+> > +                             goto abort_idle_cpu;
+> > +                     idle_cpu = __select_idle_cpu(cpu, p, &slice_cpu);
+> >                       if ((unsigned int)idle_cpu < nr_cpumask_bits)
+> >                               break;
+> >               }
+> > @@ -9112,6 +9135,10 @@ static int select_idle_cpu(struct task_struct *p, struct sched_domain *sd, bool
+> >       if (has_idle_core)
+> >               set_idle_cores(target, false);
+> >
+> > +abort_idle_cpu:
+>
+> I'd like to share my view. When we cannot select an idle CPU, we could try using
+> idle CPUs in the nohz mask of the LLC scheduling domain. The code is as follows:
 
->>>>>
->>>>> The hardware supports multiple power domains including system (SYS), SoC,
->>>>> CPU clusters, GPU, memory, and peripheral subsystems, each with independent
->>>>> energy monitoring. Configurable power limits are currently supported on the
->>>>> SYS and SoC domains.
->>>>>
->>>>> Add a DeviceTree binding to describe the SPEL block on Qualcomm's SoC.
->>>>>
->>>>> Signed-off-by: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
->>>>> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
->>>>> Tested-by: Abel Vesa <abel.vesa@oss.qualcomm.com> # ThinkPad T14s Gen 7
->>>>> Tested-by: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com> # Asus ZenBook A16
->>>>
->>>> Drop both.
->>>>
->>>> Please drop the tag, this did not happen.
->>>
->>> make ARCH=arm64 -s -j 32 dtbs_check
->>> DT_SCHEMA_FILES=Documentation/devicetree/bindings/soc/qcom/qcom,glymur-spel.yaml
->>>
->>> make dt_binding_check
->>> DT_SCHEMA_FILES=Documentation/devicetree/bindings/soc/qcom/qcom,glymur-spel.yaml
->>>
->>> They are not applicable for the Tested-by ?
->>
->> That's a build command, just like running 'make CC=llvm W=1
->> allyesconfig'. We do not add tested-by for compiler stuff, which is the
->> same here. We credit tested by for people who actually test on hardware.
-> That is precisely what I find confusing. When I provide a Tested-by tag 
-> on a cover letter, I mean that I have tested the series as a whole on a 
-> specific hardware platform. This includes the bindings on which the DTS 
-> is based.
-> 
-> The definition of a Tested-by tag simply states that the patch has been 
-> successfully tested "in some environment". From my perspective, running 
+Accessing nohz.idle_cpus_mask is cureently costly (in particular on
+large/numa system) that's why we don't update it at each and every
+exit idle and why we don't use it here. Some proposals have tried to
+split it per Numa node/LLC to reduce the overhead of accessing it. If
+it were cheap, we would use it instead of looping through all CPUs in
+the domain.
 
-No. Tested-by is crediting people doing some work. Just like RB tag is
-for doing honest review resulting in reviewer's statement of oversight.
-Running some standard build commands, like compiling the code, does not
-fit that need. Otherwise me building patches would also result in
-tested-by? How, really how, this would ever encourage anyone to test on
-hardware if compiling code or other make/build command would be credited
-with the same?
+Your proposal below add one more for_each loop which we don't want
 
-> a binding check satisfies this definition, as it is arguably the most 
-> relevant test we can perform on a standalone binding patch.
-
-Well, then your test is not even complete, because you did not test the
-binding with above command, and then, please add credits for every
-bindings patch being tested by Rob:
-
-Tested-by : Rob Herring  ....
-
-
-> 
-> If I understand your reasoning correctly, does that mean that all tools 
-> propagating Tested-by tags from the cover letter to individual patches 
-> when applying a series should explicitly exclude binding patches?
-
-Yes. I sent a patch for that for b4, unfortunately was not applied.
-
-
-Best regards,
-Krzysztof
+>
+> +#ifdef CONFIG_NO_HZ_COMMON
+> +       if (idle_cpu == -1) {
+> +               int nohz_idle_cpu = 0;
+> +               struct sched_domain *sd = highest_flag_domain(target, SD_SHARE_LLC);
+> +               struct cpumask *nohz_cpumask;
+> +               if (sd)
+> +                       nohz_cpumask = sched_domain_span(sd);
+> +               else
+> +                       nohz_cpumask = nohz.idle_cpus_mask;
+> +
+> +               /* Look for idle CPUs within the LLC sched domain. */
+> +               for_each_cpu_and(nohz_idle_cpu, nohz.idle_cpus_mask, nohz_cpumask) {
+> +                       if (!available_idle_cpu(nohz_idle_cpu))
+> +                               continue;
+> +
+> +                       if (!cpumask_test_cpu(nohz_idle_cpu, p->cpus_ptr))
+> +                               continue;
+> +
+> +                       idle_cpu = nohz_idle_cpu;
+> +                       break;
+> +               }
+> +       }
+> +#endif /* CONFIG_NO_HZ_COMMON */
+>
+> As mentioned above, if the code performs one final idle CPU lookup in
+> select_idle_cpu when NOHZ is supported, do you think this final attempt is
+> necessary?
+>
+> > +     if (idle_cpu == -1 && !choose_sched_slice_rq(cpu_rq(target), p) && slice_cpu != -1)
+> > +             *best = slice_cpu;
+> > +
+> >       return idle_cpu;
+> >  }
+> >
+>
+> --
+> thanks,
+> kunyu
+>
