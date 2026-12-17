@@ -1,110 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797531550;
-	b=nRr2B4gSNOukQTU68Ymb2OSnZpB0B9Tsn8laaep6NGOjjuTrt55YBwe/Juqbvx/L3qEt
-	 4iXlkWrIqbOCv0qnB8z/X+sEjgAmdVVKEmIXPCuTr5pIxcIBvXRCDLmacKUE76xasdgpK
-	 0k4gdPVNCVlHOoVf6RUkRUeSR28EzIoDChUkRpdT0dgcsl20mAef0MjfVUW/sMqnybpRQ
-	 F/2ioSptsjSrKqsfY6wXpLgIwmrUL3KuFZqYVN7xdrI1YjO65sQL+RdK0x7aUetYiXyKL
-	 bl1oGeSfV6nJaXupYwmWqzs3Jk96TwDfAaXq4qcUR0HSQrsZJMgWe5VoBPWfgTRmzSg==
+	t=1797533327;
+	b=Ii3kNqNNHBBNd4TNgz1yWpfsQgw0pvh9Hlu+MAwnyPMI2ddg67s7SH51V7hCz5lNjLxs
+	 otRUIx5YGiD3uHTpCNf/+jO5a6ALX6rSmCBWZvOBqTr1ZlA5N4XtLYuITqPPRUJUNZnEm
+	 3pLxbNpjIPIQ7UHNSUC7bhGsIwioLC0BC1IThNjfaj2+M8UuxFid82eBefALdiUf2Nmj3
+	 6/Os//hJMO53H+xjaiacuqmeR5SJzb3y12fN1ja7yeR4fbJHi4Hd5qRzsWb30lB8mjnJX
+	 IFZxADhzIZYfXXHHdxXiBjGegsEmFYLWiso/wkBWSE10r8K0qVT+kkU6rwKE1YKw2/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531550;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533327;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=8zOnUnzpsTg/sTBfJjz4AtU7vOg9gnqqJ9qJx9qMv3g=;
-	b=vIIT/B4bUVRbQUSCHWk0AL0U9jLb4jNRiubIbR7CHU7kP95Mwu8xFfO+cBLrX8PJugnD
-	 gFg01gCF3+JMTfy0a7a6mGW+D8NNHra8lN8H0zwyfJcqFXHTJtCObjEYoblQ7TziVmxkW
-	 Chug4vLzRG35ZcoWtuElYCIW8DJI0Ebr8CBHqZPX8ycWiikucux58JymLiKJfhJ0hKXcR
-	 UvLSAKmxiCC0LzBsioYZ3bN2HYKtlRuIaSoV7wzA/l3UZzPiHVsNd+RmD6svJTn4JpijZ
-	 2cQSs9H4GLs6hK32BqbTCsSfMGS/yHt9r/aQ+OzKpqtqmK1R80HtuIfTaGdi6hYp6SA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=AtPZGekv1q6vC4oMz2vYBmniD66V/B8poIceENkZh+M=;
+	b=n0dObZhU93g2FQVWVwuTjddDYW87rPukFHOpRa5DSUQEgjMCMRaDctYMPbbmBUBXDT8W
+	 Z3Kwmucnsn+EGssuOmnwCeyKA1vDrxGbEMY3HhIVcxtyaE/niDQpwdUZbA8z5B5y9o7ux
+	 bc/q27Dsxos+9qj0+ct/y6J0E9vOkLA42rm+un5TJybjnZslGrqdduCFHAYyuyt1dTtDW
+	 sIqTIKszy4SnbVOwe+U6N1I7q3H64axZdER0KUYYvxI8zAVTWxGj/JMqFIuGZwI3ha0Cc
+	 ydbNElEDHw60yJL0A9MLqZir3j6FiFpStDYqNc5JZVFKmLRybw2/cN8DZ5Nw8hcDL4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=b91rqals;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Jy16qDTi;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31DB9606A323
-	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 18:19:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31DB9606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4033660A6F4A
+	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 18:48:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4033660A6F4A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=b91rqals
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so9323165e9.1
-        for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 10:19:08 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Jy16qDTi
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b546061d58so2681247c88.1
+        for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 10:48:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797531547; x=1798136347; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=8zOnUnzpsTg/sTBfJjz4AtU7vOg9gnqqJ9qJx9qMv3g=;
-        b=b91rqalsPnYj5zgBG3e42eQocaGfLna/CR/m3NUBa5JWgLgusso3fH36Odwn7M+OL6
-         S52NBCxSMms065dWsI5Rk5ILL0E9PeCDscKhm800yIsK5LX4O9OxsCjpF6l1IAUK8KYt
-         JpynMtGbMqDFt0DzhjrH6t+s47Ngx5CMJH/m/IqmLbYqVrakyR8Ra99A4PFc01knTsjB
-         +oOv8r2KopJwuWgidw6XdRwZqm891cUfZxk1pnlW8Rvw2wBcCbBq32uPwtOuKnouCf1Y
-         lYb42CbTRAEk4DW2u0MM0vbB8Ed5BTUCadJeyknc9k859ZcuJ1xsAQYNff0CvbcjpKkM
-         7n0g==
+        d=chromium.org; s=google; t=1797533326; x=1798138126; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=AtPZGekv1q6vC4oMz2vYBmniD66V/B8poIceENkZh+M=;
+        b=Jy16qDTi4XI62UeBfcq17G+CCwRLLFIDHnJnMlEaZJkOAnQ+lDEQy5KQxpqGOB3hxT
+         2B0bA+ZPgmuleYkjOkhZly7HfMBoV8/vmirqB0m8LoU0JgNKyrcWvqVlfvtTIQWOhW8R
+         uQCIXzY4rw37usMlpWYBdreuXjjdRjOTEiugg=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797531547; x=1798136347;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+        d=1e100.net; s=20260707; t=1797533326; x=1798138126;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8zOnUnzpsTg/sTBfJjz4AtU7vOg9gnqqJ9qJx9qMv3g=;
-        b=DVHzyazQWwk2orDsRRFs7jSlL//aVJLbNFJ7kOjt0ImrumCLEy5iHVK50pxrLWaobD
-         a7UO0T0Zhera10vaRBG7NPOBsDoNEPmL94d/wZOJI/WY3FAkmtx/qMzP6eGVaFF4CzGu
-         7kzvNepCcxKaD7xYiZa8XeadhG7V2HTUq5YT90JFCkgZm7vOFsb+OMLHqhp75n0b4c1t
-         xAMle5J4Bjgjwh6LoWqBy57pJ7d9+F9Z4fOiqdjFZNE1vnTJU8kxwgmbp56grzhFb/wI
-         BiruMSzQTRNQFcom1RYqUT9vXQtg/tnEz7SzO5wJ5umlxKwBSzC4d9CPzLyBWimbAoQZ
-         8s9g==
-X-Forwarded-Encrypted: i=1; AL+hErGwGG8Q1m7W1BgaWOFWeARrjvJgNsXeqgwi83QWA8+bu2CVenGXBle4lbJwPG1pZl59GDX5hSyu0Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6izD1VULCxYNW5jfld7XGDgEfY+k7etnSgP9yjVYaehORcTC3
-	tIZS+FIrRSTkomilP3uyopZa1TqPcZRbvAgKjkPkinW0DRXENiHkTFNIEdnW/j+yUak=
-X-Gm-Gg: AZFdTZeq35N+cPyvp5D3cE/7Sxdifk/JzIKgHBKzCLG1bbtAayisM1YgASv4yB+1BtO
-	Z3MRTytldz6kStYQDvk4hKY0Ha3l6MiIrq6AkyUHa6/2MyOvso6xuyEmi7o6dJe5RNyZ0yIOmoZ
-	UcSTfyUDutMYXSVzg4Air8FjG/lbcEZMsYcTcaM4N4D8FnXrbeUmcE1CWg2EQmVi3Em9ZKWwdeN
-	zL3BFe4qCCH5j2OAutirx84Uxv5p5gwm7Qa/2XBynyW4d5z9lJV9QmKo2qw2Uo0vGPgWxfelvYE
-	3IwMtyl57fi9BQT9ey+6Y2jH5i+k+8WzVjS/idspKDSC45f1C0lMs1ocRDYFqJREefXwymgp7fd
-	iZSxl8C+k+Osts2AKNENU7DiGQ56LyoPegzL9OpaWvUsR2geUH9YRvYIOunB8hCfV27PNdyilg3
-	i0MxluKMtxF4XKZIVfvrzF5Zd/EVhbvdDTrZPqzmL9CSxo7U+mjCVnaOeTjupYO0T55QUCd898O
-	IaM0ljIqxFTJUqMErrfk/fqXV8k7E7N46OOBPU63IHmuno/WaMBXClxndwD7tyQc9G3VEThAmem
-	7TwFilAnyKa2yM2yCTRci+r4k2OEkbRoRhy3oL5fxopjxFDc13VFHG9KfekI5tRx61b5Uso8T+k
-	l
-X-Received: by 2002:a05:600c:19c6:b0:4bd:8d60:42e7 with SMTP id 5b1f17b1804b1-4bd9e10c927mr44490875e9.10.1797531547644;
-        Thu, 17 Dec 2026 10:19:07 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb84ef5ae2sm8881945f8f.34.2026.12.17.10.19.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:19:07 -0800 (PST)
-Message-ID: <f86acd36859ffc7d5c7d1fa4464eaf8b08713986.camel@linaro.org>
-Subject: Re: [PATCH v4 4/7] thermal/drivers/samsung: acpm-tmu: add
- .get_trend()
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: Tudor Ambarus <tudor.ambarus@linaro.org>, Krzysztof Kozlowski	
- <krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar	
- <alim.akhtar@samsung.com>, Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, 
- "Rafael J. Wysocki"	 <rafael@kernel.org>, Daniel Lezcano
- <daniel.lezcano@kernel.org>, Zhang Rui	 <rui.zhang@intel.com>, Lukasz Luba
- <lukasz.luba@arm.com>, Alexey Klimov	 <alexey.klimov@linaro.org>, Rob
- Herring <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor
- Dooley <conor+dt@kernel.org>
-Cc: Christian Loehle <christian.loehle@arm.com>, Juan Yescas
-	 <jyescas@google.com>, kernel-team@android.com, 
-	linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable+noautosel@kernel.org
-Date: Thu, 17 Dec 2026 18:19:46 +0000
-In-Reply-To: <5cd93d0d-4d3f-4ece-be36-63a83aa4883c@linaro.org>
-References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
-	 <20261215-b4-acpm-tmu-irq-storm-v4-4-46402d9fa4d8@linaro.org>
-	 <5cd93d0d-4d3f-4ece-be36-63a83aa4883c@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9+build1 
+        bh=AtPZGekv1q6vC4oMz2vYBmniD66V/B8poIceENkZh+M=;
+        b=g9lNhB+/gGBLqWQH3EWlI8YEOmR0msM3SyjgmrmO3zXQgx20gYg+YGbRHj30E9MBzR
+         1RZGzkKuFvOLsYyskYDpPg+WRy9vnSLuaCvEWiMO65hy6BR7Uc6QrIm5OJAWEEYPoUuz
+         ByQv41TUDBUzZlr0SgsLsWjeazj9jn45N2KvLm+4lInE1P0o08KaFmWYxr/F9zGlt57D
+         DmQWnCv+OGi+VhgSyP6x6sG4FYmskrx0fVUW6NiSRUzDb7HvN1FFC8lsOs7w71NDxOHb
+         4EpefL00tHKJAh2dIMOvLnE6mxfyr6Aw8kCYE6IgGJYV+l1rI3pEEosrGC5mT5aINsL1
+         mq1g==
+X-Gm-Message-State: AB4q+uEYR6MeORtROFylJOi0rxehUj2S0R22xtHmOYsKHUYaCxQOLP4+
+	8Ts1KoZcAPMOEq4Sj7gv8P/CLXVvkcFUYrmpHGO6mWYCM4co267eiAFc9wDJwJzxig==
+X-Gm-Gg: AZFdTZfU9/a9w2TyUa7L8rD6OagKYVV+vvtrqpYwQs9Zq4ep0VFitWisLAu9hjVzfWj
+	mpXtmJnT2om3mCYqHGnDNQzHfwswc2pPb2Gktk4vR2zKJtuLhtQukKKcsXoMTj8xCBbePv8w87r
+	Qb4OkJjBGapENusHFjIjUZYfLPl5CPuGG2rA6raFL7RNJupUXV+g0Slh2PPUYsqBaFNNpkI+9CE
+	1Ak1DxFyrqBAM78ORtgqr74QqnSW9Xvz+M8ZIajbUzzfXA/99uwFSvRCpvlClsOBeM3TAWaJpae
+	LCNXDm/EPTCTpmAIfu83pushXQLvfbakX8ZXS3Sud6qYaedEjC3Svv3slLvJZa+aoWHcNnfYdqh
+	PdQW3KI/ztytO8UGO2PGQDqg01iX3FcL93QxeNTuGIDprkjcAh6xAyiXchxTVuFDoINdodT8lui
+	kZmgEGOdtq+vo2wAA2Z4R3NeUSGVZuUACPOjnUSFweZAoxgN6AksTXvpnLYIbnuzGig4CV5lD7N
+	9NLddQ0eWnZDJxl075UGRJXzH0H8Ew7NdD2MFuEwwCBIds+xIQbh9172R8VQFHq3T5RG20H0Qbp
+	soNC+zNBkX2uArdXLJZO5/FL+zc1ZnnjLFmhd15qRVU6kzwuBe3Rrwpe/7gdb1xPhjgJ5ZFA4yc
+	JJcLuWj0jtvSJNw==
+X-Received: by 2002:a05:7300:a943:b0:387:533f:71d7 with SMTP id 5a478bee46e88-38a72650fa7mr3292575eec.29.1797533326014;
+        Thu, 17 Dec 2026 10:48:46 -0800 (PST)
+Received: from localhost ([2a00:79e0:2e7c:8:7cf1:48c7:e438:8765])
+        by smtp.gmail.com with UTF8SMTPSA id 5a478bee46e88-38a419cb72dsm24083878eec.8.2026.12.17.10.48.44
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 10:48:45 -0800 (PST)
+Date: Thu, 17 Dec 2026 10:48:43 -0800
+From: Brian Norris <briannorris@chromium.org>
+To: Quan Sun <m202672221@hust.edu.cn>
+Cc: linux-pm@vger.kernel.org, rafael@kernel.org, pavel@kernel.org,
+	lenb@kernel.org, gregkh@linuxfoundation.org, dakr@kernel.org,
+	johan@kernel.org, dianders@chromium.org, ulfh@kernel.org,
+	Lei Guo <M202572300@hust.edu.cn>
+Subject: Re: [PATCH] PM: runtime: Skip ->runtime_suspend() from the devm
+ release action
+Message-ID: <ayQuizILj9b0Az7j@google.com>
+References: <20261217144228.3203975-1-m202672221@hust.edu.cn>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -114,35 +96,165 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217144228.3203975-1-m202672221@hust.edu.cn>
 
-Hi Tudor,
+Hi Quan,
 
-Thanks for the review!
+On Thu, Dec 17, 2026 at 10:42:28PM +0800, Quan Sun wrote:
+> pm_runtime_disable_action() calls pm_runtime_dont_use_autosuspend() before
+> pm_runtime_disable().
 
-On Wed, 2026-12-16 at 13:16 +0200, Tudor Ambarus wrote:
-> > +    bool enabled;
->
-> nit: unrelated change
+FWIW, this ordering is a bit odd; we don't really know whether a driver
+enabled autosuspend before or after enabling RPM, so there's not one
+answer that actually is Best. (This is another example of where runtime
+PM is hard to use. A rough check says it's about 70%/30% whether drivers
+do it before/after.)
 
-Since this patch adds 'temp' and updates the comment to
-"Protected by the thermal zone lock", leaving 'enabled' below it
-would make it look as if it was also protected by the thermal zone
-lock rather than 'sensor->lock' (which is what actually protects it,
-e.g. during suspend/resume in acpm_tmu_control()). That's why I moved
-it up here.
+I also believe this particular ordering was somewhat intentional, to
+increase the chance that autosuspend-enabled devices would remove() in
+the same state as they came in -- suspended.
 
-> > +    if (sensor->temp =3D=3D THERMAL_TEMP_INVALID)
-> > +        return -EINVAL;
->
-> nit: the THERMAL_TEMP_INVALID check can't trigger, since step_wise only
-> runs after a successful .get_temp() in the same tz->lock section. Fine
-> to keep as a guard.
+i.e., its intentions were opposite of what you seem to want.
 
-True. I'll keep it in case another caller or ordering ever invokes
-.get_trend() before a successful .get_temp().
+OTOH:
 
-> Reviewed-by: Tudor Ambarus <tudor.ambarus@linaro.org>
+(a) that behavior is also not guaranteed (see 'echo on >
+    /sys/.../power/control'), so the original intention is not
+    guaranteed to be achieved; and
 
-Thank you,
-Andre'
+(b) commit d1706f9da9f4 ("PM: runtime: call
+    pm_runtime_dont_use_autosuspend() on reinit()") kinda made this a
+    bit redundant anyway.
 
+So if we're doing anything like this, I'd say simply remove the
+pm_runtime_dont_use_autosuspend() call now.
+
+Side track: I still want to improve devm + pm_runtime to better achieve
+the above principle -- that devices remove() in the same runtime PM
+state that they probe()d in. But that needs to happen in different ways,
+so it can actually be relied on.
+
+https://lore.kernel.org/all/atLCo6LyUmepwg4r@google.com/
+
+> Clearing use_autosuspend makes update_autosuspend()
+> call rpm_idle(dev, RPM_AUTO), which synchronously runs rpm_suspend() and
+> the driver's ->runtime_suspend() callback, because disable_depth is still
+> zero at that point.
+> 
+> The action is a devres callback, so this happens inside
+> devres_release_all(): remove_nodes() has already detached every devres
+> node from dev->devres_head, and device_set_driver(dev, NULL) has not run
+> yet.  Devres lookups fail from there, so a driver following the documented
+> ->remove() pattern that touches a managed resource from ->runtime_suspend()
+> gets NULL back.  sound/soc/codecs/wsa884x.c does exactly that:
+> 
+>   static int wsa884x_runtime_suspend(struct device *dev)
+>   {
+>           struct regmap *regmap = dev_get_regmap(dev, NULL);
+> 
+>           regcache_cache_only(regmap, true);
+> 
+> regcache_cache_only() then dereferences map->lock, and the driver oopses
+> on every unbind of an idle device:
+> 
+>   KASAN: null-ptr-deref in range [0x90-0x97]
+>   RIP: regcache_cache_only+0x2d/0x330
+>     rpm_suspend+0x21d
+>     rpm_idle+0x122
+>     pm_runtime_disable_action+0x8a
+>     release_nodes+0x9b
+>     devres_release_all+0x100
+>     device_unbind_cleanup+0x76
+
+Yeah, so this all just points at driver bugs. You're relying on racing
+against an autosuspend timer. Note that autosuspend delay is user-space
+configurable. Even with your patch, there's a window between devres
+remove_nodes() and pm_runtime_disable_action() in which runtime PM is
+enabled and therefore may runtime_suspend(). (Or a variety of other ways
+in which your device may runtime suspend/resume in this window.)
+
+pm_runtime_dont_use_autosuspend() forcing a synchronous idle->suspend
+simply exposes that race more deterministically.
+
+IMO, it would be better to fix dev_get_regmap() to avoid relying on the
+devres list, or else fix drivers to not call it post-remove(). For
+sound/soc/codecs/wsa884x.c (and all other similar drivers, I think), you
+already have the regmap in drvdata, so just use that.
+
+Feel free to have my:
+
+Signed-off-by: Brian Norris <briannorris@chromium.org>
+
+if you want it.
+
+--- a/sound/soc/codecs/wsa884x.c
++++ b/sound/soc/codecs/wsa884x.c
+@@ -2137,7 +2137,8 @@ static int wsa884x_probe(struct sdw_slave *pdev,
+ 
+ static int wsa884x_runtime_suspend(struct device *dev)
+ {
+-	struct regmap *regmap = dev_get_regmap(dev, NULL);
++	struct wsa884x_priv *wsa884x = dev_get_drvdata(dev);
++	struct regmap *regmap = wsa884x->regmap;
+ 
+ 	regcache_cache_only(regmap, true);
+ 	regcache_mark_dirty(regmap);
+@@ -2147,7 +2148,8 @@ static int wsa884x_runtime_suspend(struct device *dev)
+ 
+ static int wsa884x_runtime_resume(struct device *dev)
+ {
+-	struct regmap *regmap = dev_get_regmap(dev, NULL);
++	struct wsa884x_priv *wsa884x = dev_get_drvdata(dev);
++	struct regmap *regmap = wsa884x->regmap;
+ 	int ret;
+ 
+ 	regcache_cache_only(regmap, false);
+
+> Call pm_runtime_disable() first.  With disable_depth already raised,
+> rpm_check_suspend_allowed() makes rpm_idle() return -EACCES and the
+> callback is skipped.  Clearing use_autosuspend afterwards still has the
+> intended effect, because pm_runtime_reinit() later on will not re-arm the
+> autosuspend timer.
+> 
+> Fixes: b4060db9251f ("PM: runtime: Have devm_pm_runtime_enable() handle pm_runtime_dont_use_autosuspend()")
+> Reported-by: Lei Guo <M202572300@hust.edu.cn>
+> Signed-off-by: Quan Sun <m202672221@hust.edu.cn>
+> ---
+>  drivers/base/power/runtime.c | 15 ++++++++++++++-
+>  1 file changed, 14 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/base/power/runtime.c b/drivers/base/power/runtime.c
+> index 344e0c437..6302cd11b 100644
+> --- a/drivers/base/power/runtime.c
+> +++ b/drivers/base/power/runtime.c
+> @@ -1691,8 +1691,21 @@ EXPORT_SYMBOL_GPL(devm_pm_runtime_set_active_enabled);
+>  
+>  static void pm_runtime_disable_action(void *data)
+>  {
+> -	pm_runtime_dont_use_autosuspend(data);
+> +	/*
+> +	 * Raise disable_depth before clearing use_autosuspend.  The latter runs
+> +	 * rpm_idle() -> rpm_suspend() synchronously when it drops the flag, and
+> +	 * this action is called from devres_release_all(), where remove_nodes()
+> +	 * has already detached every devres node.  A ->runtime_suspend()
+> +	 * callback that looks up a managed resource from there, such as
+> +	 * dev_get_regmap(), gets NULL back and dereferences it.
+> +	 *
+> +	 * With disable_depth already raised, rpm_check_suspend_allowed() makes
+> +	 * rpm_idle() return -EACCES and the callback is skipped.  Clearing
+> +	 * use_autosuspend still has the intended effect: pm_runtime_reinit()
+> +	 * later on will not re-arm the autosuspend timer.
+> +	 */
+>  	pm_runtime_disable(data);
+> +	pm_runtime_dont_use_autosuspend(data);
+>  }
+>  
+>  /**
+> 
+> base-commit: 7161004595a766697526af856704f9cebad77ff6
+> -- 
+> 2.43.0
+> 
+> 
