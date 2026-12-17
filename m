@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797538584;
-	b=nBlfUEyp/QQDDrX+nU7Eb5Job2Jxx9HehEhu5u8ErBpMielI0pvchBBQ9p8yM5c2kzto
-	 B7YhxvkwoNrhKlmCH22yY442dmecMVZNoKH7Mpg03+9H8PSNfrl1z44RraLYDqmZmN/ef
-	 I+xemUuP3SyqsoP6SeDXlwmPdwgm2OuPXCIAmd947hZXtRcjZBaWTdFGklB1WVpzqfulB
-	 3llT/lU5GtspR4rhi1RTzA5mRusfEMgmiHINMSF5tPFm74zWT5gxbeFi928faGJgZ41S9
-	 b0fPmwNKrFpDODAN4BLjepdNK1B9bXMZKB/gy+3n9E2WfFc1r3iSG9Brol1r2D3J7ZQ==
+	t=1797539369;
+	b=pL3vxItuhLdGxLo9K0I+Xp0q9DaLUAuxLUekqRQpMDppCP0fXIc1NAdus2jjXPTodz/s
+	 F8v1plnO4dKtL7bsYv4FrwPQ+FIbkvmtpBeIvl5wi3sX6EgF02m+Q/1UrzV2/xnAy/HQW
+	 EsatBnOZntavcUuR8DtIggBk2EQYVpIuu16Yv0CWR9GFdMeYTcUxQNFoL/DFKb5zR2ZMc
+	 RFqWSG7JHpP21P6UrYirrb5aVolC6B2ZM0DaWMzkS0kPkUIv3QQlXvmC7RusfGjPHsFBK
+	 NzGz+uFzeIRB07nhwItTK6zttqc7OtTFlZnekIy3iPoWhqiedBbJzIwru4KyEE+J3vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797538584;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797539369;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=BRpWhp3yOtjxgP6TeuEOmgIXHmEcEzjSbi1DacA8/I4=;
-	b=uNIvWJlnY0xvyLuCLz1S9hx7X0Ug+TScwLU9THKXHE73XBN7W0GR1Rqfd1pd6BjobDg0
-	 PzYpM678KBHyVxFLg/huizPgz3IJBG3QmIuAz6yBNO0a14wsWb+ozDmvD12yvDtTJAryS
-	 5/zm2zmIyGIdz2HFWxp+G6Vxr0n+2kFN0PHCpBSbNwts266yHugq44OEXVAF5FUpGuxmz
-	 TwaYEVF2V+5f1PxO9fZ0VOqrAYjVW+FIv/mfxGrMiZSNVyiem+7JdV5zAV1x5yjiBjBcm
-	 sLaAgP4EJC0y4SXBkkEAZ8vOB3wIxt8RjPUljgD73StsHpTwkm+9peOJPqiqcHsvDmQ==
+	bh=S7thq9Jqaa0esZw7b6gy24qE4Sp1nb1/1I34/d6K8Lw=;
+	b=lb8Pbnmdd5Y5Keu4egVAVcSjiwmt2La5jqP4a71gdFLLQoA28vWoD9GE5AxiqLWxTmQk
+	 Uc01/X0tYzyxm27EHpazDSyf04GRGu/75FDPtNDJJBdxRkaa8dzWleKuI3wesj+pYUS0C
+	 GB1HkMogTlM47zC2yxAwqvAgkcvYVMOBpPmDEenCVttqg0E/0gJoHGHZBI35fO928/YHC
+	 8ccBsY6+7rgfNig1U68qFMybraqxVOf4zVtT/wT6j8LXqrhqk2y3OpafdojoLK7mvaU84
+	 RByFjfDK0hox95GgmJQ6MztddwtsWM9EYHe96v0ua394TD8rK42qRnYlbJ0N8bXosVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hznt4Xc6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1eJbVOo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E98DE606A323
-	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 20:16:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FD59606A32D
+	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 20:29:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hznt4Xc6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 854ED1F000DB
-	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 20:16:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1eJbVOo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0391C1F00ACA
+	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 20:29:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797538583;
-	bh=BRpWhp3yOtjxgP6TeuEOmgIXHmEcEzjSbi1DacA8/I4=;
+	s=k20260515; t=1797539369;
+	bh=S7thq9Jqaa0esZw7b6gy24qE4Sp1nb1/1I34/d6K8Lw=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Hznt4Xc6ZNnFEaz8UXMcp1tPztQEMl+nRyFZtU9EaA2UL2abTYchicm0PkH7IaYVG
-	 ithJDD4w5sdsrh4awZKtmU5WPu21Sa4kj3h92CXSXjorIwDBukSZWk/roIdlPokOow
-	 i1qZ7CRY3m/avYz9oXL83t2Y+/O/LzvCLFOlDkLMLmccAVndg9chEkwpHKvulb90pW
-	 URREzqaeppPNTBZmixzgm09FyyIFTTjl7N4kfoYIcPrSJ/8Q9QVNsrf2mSgcNgluTs
-	 P5yX+Wk+8dabQqIIyjZVHFdpz57Xw5F3HxIpzFA2GUYpr50TmIhOb6eO4YdgS18s9f
-	 8EOD9J+PWotaw==
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c3a13bd8d7so717607e87.0
-        for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 12:16:23 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGobsit0jpBEJCzmKh2Sg0yUp+L/5if+v91Bcss6VrP1BI4AjJIJBx5bMLlaXhfkQsbogaLjkt5vA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGByyVTKnxP3zeSlm73kTnPubmPI4hXYCNJgjy6Q74m4Bovmaqu
-	Yq2GovqqfoaMZNnA//CahDIKU3vUVgXz3ajjW1bH0U2IINrTZPlipQTOAlZ/XQC3AlL10UMPiPE
-	v1D5R7JWeaxhOdDVmEdxMjqP4vgyUq2k=
-X-Received: by 2002:a05:6512:b98:b0:5c5:3c5b:2a67 with SMTP id
- 2adb3069b0e04-5c55af1e59fmr1086669e87.52.1797538581967; Thu, 17 Dec 2026
- 12:16:21 -0800 (PST)
+	b=g1eJbVOoje+sXWRvjbi7+AEcimMNv1za6fVvIMNfog/wJp1OMWJCU56uhody7PcdP
+	 pWDM9ectXjLfkSkJlee1MdyVF78v31afWyn1umVkC1P5a8dKXd0a7ZestjoRxNkOR7
+	 EZqETBvDjbLhGVHHvo4e2+QqUC5RnlBLzpsX24L5k7j0ej4yGYWDXH4jCP2dWLF2sI
+	 WQnhJntkwxjMUaRRTqNjX6J7Auo6bzsNcr9Z/rhxynGNP0uIPVaHco9WsZNoTRT9GC
+	 Q9Fvq1OeP2MAWxz4zJlDO65bU1LG36aH4lH03uP5J4gn91NqQSuQRaamcqjIo7vbxk
+	 K1RMW7bgXboSA==
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c3a381c84eso698942e87.3
+        for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 12:29:28 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHAwa85m53BH8LpSse0TzveMZ6e5DrLRQCghwsE/mrbYaJi+pt9S7SzzTbQ1p2lXQ+D5ENNy7QZbw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGVbYM8UfcU2UbVcZqU2z43f3rdI68uBDqA3dz8lgNimPqXHITx
+	QU6St9VJH/mN0DFcEhrO94yS4fGM1g1Uo/3/1CB8d5xWLkY0+BFq8qxogqziVrIdoXZHDJXw5YF
+	HJsXXlh2a/qWV4VK9ZjMXPfz/at+hlwE=
+X-Received: by 2002:ac2:51cd:0:b0:5c3:9d54:65a9 with SMTP id
+ 2adb3069b0e04-5c55aee92camr906206e87.13.1797539367372; Thu, 17 Dec 2026
+ 12:29:27 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,207 +59,225 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <6056379.DvuYhMxLoT@rafael.j.wysocki> <axMWoYeF52j6xcP_@google.com>
- <CAJZ5v0j2iY_+6d-Pb+oL48BfbiAeXWEBdOhnWQ1_X9gSaAwWXA@mail.gmail.com>
- <axMntHtiGfqGBaoe@google.com> <CAJZ5v0jxNS2xx+Os2XfsQvGU-nc75zD2dwxVJefDY+g6QwOvcA@mail.gmail.com>
- <axrYGHBB5sDd983b@google.com>
-In-Reply-To: <axrYGHBB5sDd983b@google.com>
+References: <20261215150529.304774-1-lukasz.luba@arm.com> <20261215150529.304774-3-lukasz.luba@arm.com>
+In-Reply-To: <20261215150529.304774-3-lukasz.luba@arm.com>
 From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Thu, 17 Dec 2026 21:16:09 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gKe7cK=xg8dY8nxsm-VHeL1v-7JH+U4=j6LwCzbdQ6Sw@mail.gmail.com>
-X-Gm-Features: Aa3M54ogyhWoEl_WpT-Utn56y_O4CPJYASdICmZDKgd6PwU9G6X4omNLUjYMfsg
-Message-ID: <CAJZ5v0gKe7cK=xg8dY8nxsm-VHeL1v-7JH+U4=j6LwCzbdQ6Sw@mail.gmail.com>
-Subject: Re: [PATCH v1] PM: runtime: Check refcount value in pm_runtime_release_supplier()
-To: Brian Norris <briannorris@chromium.org>
-Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, Linux PM <linux-pm@vger.kernel.org>, 
-	Linux Driver Core Development <driver-core@lists.linux.dev>, Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 21:29:14 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0ifZXCZZ3KkHZYtW=uP_x8=kGCZ6iMySnOy9ZQhsQTYOg@mail.gmail.com>
+X-Gm-Features: Aa3M54oRBsHabtgxaQIIWKZcRDmCAx4qr8CmKmZrJH9Ze3jmOWa83GzRPLxWd7E
+Message-ID: <CAJZ5v0ifZXCZZ3KkHZYtW=uP_x8=kGCZ6iMySnOy9ZQhsQTYOg@mail.gmail.com>
+Subject: Re: [PATCH 2/2] Documentation: EM: Explain how EAS estimates energy
+To: Lukasz Luba <lukasz.luba@arm.com>
+Cc: rafael@kernel.org, mingo@redhat.com, peterz@infradead.org, 
+	juri.lelli@redhat.com, vincent.guittot@linaro.org, dietmar.eggemann@arm.com, 
+	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, 
+	kprateek.nayak@amd.com, linux-pm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Brian,
-
-On Thu, Dec 10, 2026 at 5:49=E2=80=AFPM Brian Norris <briannorris@chromium.=
-org> wrote:
->
-> Hi Rafael,
->
-> On Mon, Dec 07, 2026 at 10:05:04PM +0100, Rafael J. Wysocki (Intel) wrote=
-:
-> > On Fri, Dec 4, 2026 at 9:51=E2=80=AFPM Brian Norris <briannorris@chromi=
-um.org> wrote:
-> > >
-> > > On Fri, Dec 04, 2026 at 09:19:25PM +0100, Rafael J. Wysocki (Intel) w=
+On Tue, Dec 15, 2026 at 4:05=E2=80=AFPM Lukasz Luba <lukasz.luba@arm.com> w=
 rote:
-> > > > On Fri, Dec 4, 2026 at 8:38=E2=80=AFPM Brian Norris <briannorris@ch=
-romium.org> wrote:
-> > > > > BTW, I still think all this rpm_active logic is very strange. We
-> > > > > shouldn't ever need to increase the rpm_active refcount larger th=
-an a
-> > > > > small handful (approximately on the scale of how many DL_FLAG_RPM=
-_ACTIVE
-> > > > > links are created with the same consumer/supplier pair), but...
-> > > >
-> > > > True (I actually had to recall what the original problem addressed =
-by it was).
-> > > >
-> > > > > ...we actually can dynamically increase rpm_active forever simply=
- by
-> > > > > calling pm_runtime_set_active() repeatedly.
-> > > >
-> > > > If anyone does that, they will get what they deserve.
-> > >
-> > > Haha, maybe. Although it doesn't seem all that impossible today;
-> > > consider system suspend/resume for devices that never go through runt=
-ime
-> > > suspend (e.g., .../power/control =3D=3D on) in drivers like
-> > > dwc3_pm_resume(). It forces a pm_runtime_set_active() on the resume
-> > > path. Now, suspend your system INT_MAX times (lol) and...
-> > >
-> > > That pattern is even sort of in the docs:
-> > > https://docs.kernel.org/power/runtime_pm.html#runtime-pm-and-system-s=
-leep
-> >
-> > Yes, that was written before adding suppliers handling to
-> > __pm_runtime_set_status() which admittedly wasn't particularly well
-> > done.
-> >
-> > > I think there may be some other similar paths in smart-suspend, which
-> > > could potentially apply to lots of devices.
-> > >
-> > > > > This feels less like a refcount and more like a bandaid over poor=
- code
-> > > > > structure.
-> > > >
-> > > > So in theory, __pm_runtime_set_status() could somehow avoid calling
-> > > > rpm_get_suppliers() if the current status of the device is RPM_ACTI=
-VE,
-> > > > but I had not found a good way to ensure that it would not be racy,=
- so
-> > > > I gave up.
-> > >
-> > > I didn't think too hard about that one, but I gotta believe it's
-> > > possible. Maybe I'll spend time looking at it and come to the same
-> > > conclusion :)
-> >
-> > When I look at it now, I'm not sure what the concern was TBH.
-> >
-> > Since __pm_runtime_set_status() increments disable_depth, the only
-> > thing it can legitimately race with is another instance of itself,
-> > which is not prevented from happening anyway.
-> >
-> > So if I'm not mistaken, it could check dev->power.runtime_status =3D=3D
-> > status right after checking dev->power.runtime_error ||
-> > dev->power.disable_depth and incrementing disable_depth, and jump from
-> > there to out_set if the status did not change.
-> >
-> > Note that the dev->power.runtime_status =3D=3D status check is already
-> > done there before taking care of the parent, so the parent is
-> > reference-counted only if the status actually changes, unlike
-> > suppliers.
 >
-> I'm not confident in this area, but I think you're right about how one
-> could tweak __pm_runtime_set_status() to avoid unbounded refcounts. I'd
-> review/test such a change.
-
-OK, I'll cut a patch for this, but not any time soon I'm afraid.
-
-> But the more I look at rpm_active, the more I feel like device_link
-> creation has some very strange non-refcounting behavior outside just
-> set_status().
+> Placing a task on one CPU can change the performance state of all
+> CPUs in its performance domain. This is why Energy Aware Scheduling
+> (EAS) uses the maximum CPU utilization to select a state and the
+> aggregate utilization to estimate the energy of the domain.
 >
-> For example, the following scenario is strange to me:
+> Move the derivation from em_cpu_energy() to the Energy Model (EM)
+> documentation. Explain how the EM computes the cost of a performance
+> state, including the scaling used for integer division, and how an
+> artificial EM can supply the cost directly.
 >
-> 1) consumer is RPM_ACTIVE
-> 2) device_link_add() with DL_FLAG_PM_RUNTIME (but not
->    DL_FLAG_RPM_ACTIVE)
-> 3) this leaves rpm_active 1 (no link-provided refcount); and so the
->    supplier may still suspend (as long as stuff like
->    'supplier_preactivated' doesn't prevent it)
+> Refer to the derivation from struct em_perf_state and clarify that
+> EAS uses one table per domain when comparing placements, even though
+> the EM can replace the table at runtime.
 >
-> It seems like maybe the expectation is that such consumers should be
-> providing DL_FLAG_RPM_ACTIVE? But then, our favorite
-> .../power/control=3D=3Don means many drivers may find themselves RPM_ACTI=
-VE
-> even if they didn't initially plan for it.
-
-This is based on the observation that if the consumer is already
-active when device_link_add() is called, it can live without the new
-supplier, so it may be fine for the supplier to stay suspended after
-the link creation.  The caller of device_link_add() is supposed to
-know whether or not that is the case and use the flags accordingly.
-
-I generally think that adding device links with DL_FLAG_PM_RUNTIME
-after enabling runtime PM for the consumers is risky, but then I don't
-see why it should not be possible at all.
-
-> (Looking around, I see several drivers that add device links
-> post-probe() and post-pm_runtime_enable() -- in component_master_ops
-> .bind(), for example.)
+> No functional change.
 >
-> Currently, pm_runtime_set_active() provides a (possibly accidental) way
-> to paper over this. But with your proposed change, that would no longer
-> work.
+> Signed-off-by: Lukasz Luba <lukasz.luba@arm.com>
+
+LGTM
+
+Acked-by: Rafael J. Wysocki (Intel) <rafael@kernel.org>
+
+> ---
+>  Documentation/power/energy-model.rst | 53 ++++++++++++++++++++++++++--
+>  include/linux/energy_model.h         | 45 ++---------------------
+>  2 files changed, 52 insertions(+), 46 deletions(-)
 >
-> (I note that commit 70fb9a252317 ("driver core: Document limitation
-> related to DL_FLAG_RPM_ACTIVE") documents a somewhat-inverse limitation
-> and workaround. I find that excessively subtle too, to be honest...)
-
-That piece of documentation is outdated AFAICS because of commit
-e0e398e20463 ("PM: runtime: Drop runtime PM references to supplier on
-link removal").
-
-> I feel like:
+> diff --git a/Documentation/power/energy-model.rst b/Documentation/power/e=
+nergy-model.rst
+> index 0d4644d72767..11d74878179c 100644
+> --- a/Documentation/power/energy-model.rst
+> +++ b/Documentation/power/energy-model.rst
+> @@ -97,6 +97,52 @@ is an exponential curve) can be changed according e.g.=
+ to the workload
+>  or system property.
 >
-> 1) we could do even better to turn rpm_active back to a 0/1 atomic_t;
->    it'd only require patterns like the following in device_link_add():
 >
->         if (flags & DL_FLAG_PM_RUNTIME && flags & DL_FLAG_RPM_ACTIVE) {
->                 pm_runtime_get_sync(supplier);
+> +1.1 How EAS estimates energy
+> +^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> +
+> +Energy Aware Scheduling (EAS) estimates the extra energy needed to run a
+> +task on a CPU by comparing the energy of its performance domain (PD) wit=
+h
+> +and without the task. A placement can raise the frequency of every CPU i=
+n
+> +the PD, changing the cost of work already running on the other CPUs.
+> +
+> +For each estimate, EAS uses the highest CPU utilization in the PD to sel=
+ect
+> +a performance state, subject to the applicable performance limits. The E=
+M
+> +scales CPU capacity linearly with frequency. Let :math:`C_{\max}` be the
+> +capacity returned by arch_scale_cpu_capacity() and :math:`f_{\max}` the
+> +highest frequency in the EM table. At frequency :math:`f`, the capacity =
+is
+> +
+> +.. math::
+> +
+> +   C(f) =3D C_{\max} \frac{f}{f_{\max}}.
+> +
+> +For a CPU with utilization :math:`u_i`, the estimated fraction of time
+> +spent running is :math:`u_i / C(f)`. If :math:`P(f)` is the active power=
+ of
+> +one CPU at that frequency, its average power, ignoring idle power, is
+> +
+> +.. math::
+> +
+> +   \overline{P}_i =3D P(f) \frac{u_i}{C(f)}
+> +                  =3D \frac{P(f) f_{\max}}{f C_{\max}} u_i.
+> +
+> +All CPUs in the PD share the same performance state, so the cost per uni=
+t
+> +of utilization is common to all of them. Summing their contributions giv=
+es
+> +
+> +.. math::
+> +
+> +   \overline{P}_{\mathrm{PD}} =3D \frac{P(f)}{C(f)}
+> +                                \sum_{i \in \mathrm{PD}} u_i.
+> +
+> +The EM stores :math:`C(f)` in ``ps->performance``. By default, it comput=
+es
+> +``ps->cost`` as ``(10 * ps->power) / ps->performance``. Multiplying by 1=
+0
+> +before integer division reduces the loss of precision. An artificial EM
+> +can supply the cost directly through ``get_cost()``.
+> +
+> +For a domain with aggregate utilization ``sum_util``, EAS computes
+> +``ps->cost * sum_util``. For costs derived from power, the result is a
+> +scaled estimate of average power. Over a common time interval, comparing
+> +average power gives the same ordering as comparing energy.
+> +
+> +
+>  2. Core APIs
+>  ------------
 >
->                 if (atomic_xchg(&link->rpm_active, 1))
->                         pm_runtime_put(supplier);
->         }
+> @@ -190,9 +236,10 @@ pointer as an argument. It depends on the subsystem =
+which interface it is
+>  going to use, but in case of CPU devices both functions return the same
+>  performance domain.
 >
->    (That elides error handling, and needs to integrate with the rest of
->    the function. But it demonstrates the concept.)
+> -Subsystems interested in the energy model of a CPU can retrieve it using=
+ the
+> -em_cpu_get() API. The energy model tables are allocated once upon creati=
+on of
+> -the performance domains, and kept in memory untouched.
+> +The EM can replace a domain's table of performance states at runtime (se=
+e
+> +Section 2.4). During a placement decision, EAS uses the same table for
+> +all estimates in a given domain (see Section 1.1). The selected state ca=
+n
+> +differ between estimates.
 >
-> 2) DL_FLAG_RPM_ACTIVE and DL_FLAG_PM_RUNTIME have somewhat unclear (or,
->    difficult to use) meaning, and perhaps could be consolidated. See:
+>  The energy consumed by a performance domain can be estimated using the
+>  em_cpu_energy() API. The estimation is performed assuming that the sched=
+util
+> diff --git a/include/linux/energy_model.h b/include/linux/energy_model.h
+> index e7117b617dac..ff853498aeab 100644
+> --- a/include/linux/energy_model.h
+> +++ b/include/linux/energy_model.h
+> @@ -17,8 +17,8 @@
+>   * @frequency: The frequency in KHz, for consistency with CPUFreq
+>   * @power:     The power consumed at this level (by 1 CPU or by a regist=
+ered
+>   *             device). It can be a total power: static and dynamic.
+> - * @cost:      The cost coefficient associated with this level, used dur=
+ing
+> - *             energy calculation. Equal to: 10 * power * max_frequency =
+/ frequency
+> + * @cost:      Cost per unit of CPU utilization at this performance stat=
+e.
+> + *             See Documentation/power/energy-model.rst for the derivati=
+on.
+>   * @flags:     see "em_perf_state flags" description below.
+>   */
+>  struct em_perf_state {
+> @@ -296,47 +296,6 @@ static inline unsigned long em_cpu_energy(struct em_=
+perf_domain *pd,
+>         i =3D em_pd_get_efficient_state(table, pd, max_util);
+>         ps =3D &table[i];
 >
->    * PM_RUNTIME: If set, the runtime PM framework will use this link.
->    * RPM_ACTIVE: Run pm_runtime_get_sync() on the supplier during link cr=
-eation.
+> -       /*
+> -        * The performance (capacity) of a CPU in the domain at the perfo=
+rmance
+> -        * state (ps) can be computed as:
+> -        *
+> -        *                     ps->freq * scale_cpu
+> -        *   ps->performance =3D --------------------                  (1=
+)
+> -        *                         cpu_max_freq
+> -        *
+> -        * So, ignoring the costs of idle states (which are not available=
+ in
+> -        * the EM), the energy consumed by this CPU at that performance s=
+tate
+> -        * is estimated as:
+> -        *
+> -        *             ps->power * cpu_util
+> -        *   cpu_nrg =3D --------------------                          (2=
+)
+> -        *               ps->performance
+> -        *
+> -        * since 'cpu_util / ps->performance' represents its percentage o=
+f busy
+> -        * time.
+> -        *
+> -        *   NOTE: Although the result of this computation actually is in
+> -        *         units of power, it can be manipulated as an energy val=
+ue
+> -        *         over a scheduling period, since it is assumed to be
+> -        *         constant during that interval.
+> -        *
+> -        * By injecting (1) in (2), 'cpu_nrg' can be re-expressed as a pr=
+oduct
+> -        * of two terms:
+> -        *
+> -        *             ps->power * cpu_max_freq
+> -        *   cpu_nrg =3D ------------------------ * cpu_util           (3=
+)
+> -        *               ps->freq * scale_cpu
+> -        *
+> -        * The first term is static, and is stored in the em_perf_state s=
+truct
+> -        * as 'ps->cost'.
+> -        *
+> -        * Since all CPUs of the domain have the same micro-architecture,=
+ they
+> -        * share the same 'ps->cost', and the same CPU capacity. Hence, t=
+he
+> -        * total energy of the domain (which is the simple sum of the ene=
+rgy of
+> -        * all of its CPUs) can be factorized as:
+> -        *
+> -        *   pd_nrg =3D ps->cost * \Sum cpu_util                       (4=
+)
+> -        */
+>         return ps->cost * sum_util;
+>  }
 >
->    But it's really not obvious that "runtime PM will use the link" has
->    some gaping caveats for already-RPM_ACTIVE consumers; and so it's not
->    quite so obvious under what conditions DL_FLAG_RPM_ACTIVE is also
->    needed.
-
-So it should be obvious.
-
-If your device is already active and you're adding a new runtime PM
-supplier for it at that point, you're doing something far from obvious
-and you need to be careful.
-
->    We could derive this from the consumer runtime_status, instead of
->    tracking it as an additional stateful/semi-refcounted link property.
->    (Example reason: we should not allow an RPM_ACTIVE consumer to create
->    a PM_RUNTIME link to a supplier without adding a usage_count to the
->    supplier.)
-
-I'm not convinced here.
-
-If the consumer is RPM_ACTIVE already, why is the link needed at that
-point, actually?  The creator of the link needs to know the answer and
-that answer and what they need to do follows from that answer.
-
->    This isn't trivial to do, as it would be a noticeable change in
->    behavior. But IMO it would still be good to simplify device link
->    handling; avoid major differences for links vs parents; and avoid
->    quirks like commit 70fb9a252317's.
+> --
+> 2.34.1
 >
-> Sorry if that's too much text.
-
-No worries.
-
-Anyway, I wouldn't touch device_link_add() unless totally unavoidable.
