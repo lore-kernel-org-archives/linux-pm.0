@@ -1,103 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797519898;
-	b=NsCyBtJl1tm88Bw1akoFNtQmKpRLx3dlE29EvsC+4FuINeVF0Pr6+e/L2HGbPs//J1sR
-	 p67mjbGbKevYDPVkd95ztNR5p4q1cpSpYsuhSnFjr03fe0ka7OYuiDpjGMAaji7957JwH
-	 LiMl074kDnczic1jR1H1JARki816l3y8VgKLSMuaYu+gaFpqPqLbWOPuymHcZ2QQF6Pkc
-	 e8zBcnRhyO00/QsOpNykfiItrgBaYI/DHAqAjSZOY39jFvdaB6kt6OjaMs+u1Fxbp7js4
-	 xuskczYp1DFX6Ii9CaeOsO7nvxAyFLvMu3G0A9f6kKpGSNEjyPp81IidCp8SonHCBHA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519898;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797520911;
+	b=DyMvFx97+S2ZLcZZUsgx/BfKVMjzMWyDqhwsbasF8ZCn3pYDDK80HP3OWYb1RO287POR
+	 CGJINN8m/AD+/Q0NGqy0nmQsFX4WhJ9gsvSbHRgtuUleI4y/yFWIuCYyit4YKDliIEJea
+	 IKVz0jAvTo2LVhCSnSFstSE4yhj4hBt/gGVCT5vMABj/RPlF4ZPpkX7BiD4NkQG+zWcRl
+	 Mhf7HWrRopBT/JzGdXKCAA9cIrGWz/XbVB2QIo+KglmK2dbZC8sD8Pm9pPRrezqgc5u1O
+	 EFxQBTV9P+mW5ik5Yho5S67Eg8pJqe039aQ/DrSgViF1lp0nWbbrc3jToIhMdtV/WOQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520911;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:In-Reply-To:
-	 References:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=mQCiijbo0eQBHz++aJvJKFTp0qfQjc7dl/lKA2v1++Q=;
-	b=vCR/kmqgG7ngKCJ1VbjZNHO5EbanYtxl7nys8ezXLCqIgn+4iFI0v7/e1Z5pD4wLm7Rk
-	 VPSHSZ/4qy/DKXUa5aNLbV4qSAutHppyV4ELNTZHkXa3EjHnapvIRx12QrDcjfr7rd3M4
-	 zKxToAgqEBj4DDYizwIkzuGXLR+Pf0jbS6qmGs0Dl3oOS+g3ILdmrPO+CRN4C+6k8NrH4
-	 uxm0XZYGoguwdlCmGBAb8LHCgTWNW8kFcVU+PTNLOWfQYVbfQ8XPWqAPmeqkJfqjlJy9h
-	 AKRjZjW4qmFTkQJBPfYzuSSiDOknCPrAMwqOwnO+aB7wHVvDUsnvI0bs8T5rnOjnDdw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=KtL5UVGrU4j0L+Zgydb+9WDgNNmaqlr1WgZO7iYhdBI=;
+	b=2/WU2av0uXs2KO30KSvsUGMDKB6icDTKdBN8sIYWMUx4fZOcy1dY38KHWUpMaPEzFvDE
+	 n6UOU+3kwzNDu8f53DSEzDCWmNOjGNGvGJ7IfAljweAjyBfnOrD51XMqw74KZYh0FCfjN
+	 uUWm9jFluwJ2kECfGTfvMsiq3mavgzk99/p4szfT4F6LSpm9jOkrwPzdJHB9TBcTTrIYS
+	 ZtCPKmgz9QfdUD2p6ZuVzjx3ueZ/8E3Dg47DllqWsBPhbETs+U1/IAX4c7CKQ3c2GaayW
+	 FAKaF+gUsDhwXjy47Xv+A54w47ThZj9bPZrbCpEYIk13XCEpFj4UwU17f+uZbRPiq3A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=04nxGNzg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kecePjCt;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E30C6606A32C
-	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 15:04:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E30C6606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBD0A606A32C
+	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 15:21:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBD0A606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=04nxGNzg
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c567956a12fso151196666b.2
-        for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 07:04:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797519895; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dW/p5AhTcrWy0A/nPwUNNwknk+VIkEYhtFLW1tIdohhfqJgrVH9gfbnMg2/mAAL1E2
-         OdbHCtZw+H1/DDOu/Nw4fJxL2PGvfEy9Rl8ltyxoKiChpB15d7FZaV/Z2cITAb/qO0g3
-         +p1Vhy2vFgUao1/7M9t7Y5mXMa1UxNQjn2dz7XHmrazY1eKUTevPau9lKGzyqkIKsHJz
-         xhu+oklpB3yCcdLxDq7imFj360E56IlRR0GzWAblEqTLSieIS45Y4J7FeTnUz28JQvwk
-         TnfSzLJHSYgY+OzHFa23x6/C9VOKV/Ky70iSNl3ww184OVy8KtEEtUIzGiyUCbdrsz27
-         p8+A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=mQCiijbo0eQBHz++aJvJKFTp0qfQjc7dl/lKA2v1++Q=;
-        fh=s51j2jmFxUuEB78e0MevH4DXAxBKcrP1pv+9Osu3NqY=;
-        b=X3NmsM8KUsHVxHsaWmyeMFm04ttwXYC5eixcqduJcJQYB4kLpYzSs/tv2I88PdmHPu
-         66BG7iuxAVD4YkwCp4i9Ro9qBLBTZ9aubzumI0vEu8e7ha77SqumPKNS5rXn8mCbmRPw
-         CXBNdPySeSeQfoWSH/ZgQjE3i0KbW+dW8RCuhuPmrWL2Fa4B08x9JCFi7SDiptzjmiCN
-         Yif6VvikiHyX8mz/uBw6m/8Kqund3MxRe+UEDF6AWe9CDqGh9F6+qr/xUr5vDfrcbuXj
-         8y9scXig3T5uaKEmm7enYU5gWOJYY5UNZzeF8CkXDZweAOmH+G/cCa4NNVDti6NeSWD5
-         L4Ig==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kecePjCt
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ec18bb49faso59431f8f.0
+        for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 07:21:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797519895; x=1798124695; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mQCiijbo0eQBHz++aJvJKFTp0qfQjc7dl/lKA2v1++Q=;
-        b=04nxGNzgMghjVO6SBfJYglPhYqRhHjJp+5UNrVuC/BLnPAnq6R6yEXY41WN5uXf4e5
-         GXZiqxgbS8HjOoti7VR/KebheyX77NtlSKP179NaLeAJ/OJqMnMRFytsOTCc15YHw0yE
-         KmRtUpo6ASZrbnnr2a2vGpjl8xfiqHc7gvwPvTuWmmpJTJur2AoMaK5udW3O/m8AcgF/
-         y9V5JLBChfHiMIFv1fMetDFaan9gJfHl3jSgbGX3o7/unEEziVC67oghn3Moq9Ag2G08
-         hbZ0EOCBEUwZmDK8ImZFROFl8iU4eqyw7JUmaUyV6GVoivdAnxLoxIvnWjHWAhKlBkjM
-         RyBw==
+        d=gmail.com; s=20260707; t=1797520909; x=1798125709; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=KtL5UVGrU4j0L+Zgydb+9WDgNNmaqlr1WgZO7iYhdBI=;
+        b=kecePjCtOgPtYY1wOEbP10mPl7ZERfm9Vx28z5FGQRTNhkHQ6eNbvEXoukE6gBLgV0
+         ZhZpTt34m2+lMmBc6fnI99d5koBA14igCG+UKwXGN3XVJbVkjEdM7x2RyENc2cKbu3I9
+         i1bSL4usr9wQTC2nWB/bb3KLXhKM5qJ7WtJdlaIW0rpBNeCPqtNk8ly/kxB4zoU/NNwk
+         kUDBT1C4LIhUix5RSXvgJFQq4PYJ0FkiujV54pS57RntE7DLkKtitXKHAnrW0Y1PbKMu
+         LkG+UsVoZg362zqZkglBEZgm6czjUW08U34IMmijMUET4iKnf9u3ApekrXR77sBKobPG
+         HW5Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797519895; x=1798124695;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mQCiijbo0eQBHz++aJvJKFTp0qfQjc7dl/lKA2v1++Q=;
-        b=BBM0PjEUKK3+ohggSI1/mjllf9PGkTt/2mwpJcsTpoy9CwxT22QKrMxXsmZx7Ajg54
-         59gxv1wL+oyTf+OfcDDUENjSPNYFu3oPmI5RvOegx9XXD3D9709NL6pPoTCD27pe24Iy
-         Cgxymi2IO/z1Clvc0i5XT4OfjnDDmLnrrkK1ry4/KhxrZl2ScmXe6PSTUPfmh5FbkNXo
-         RQsr0aSIHwW5kfODXUxgIxH3BrOrbW2RqP6LbQpoGsBUE5n/7eN92F5wlJWUJ3vfmp7m
-         Y6aqD6eXT8Tn1/F5a2960ZKOEolALnFDJe6vuSuis39hw19PzH8lM2N78NqxRqBlDHcU
-         coAg==
-X-Gm-Message-State: AB4q+uFArgEkQrTEK0JPsFwg800NceXlxn9k/eL7Kv0ZCe3QgZ7ESUvW
-	/FQU5GxFPqCJNu88JMi4Xu5E/W/b8d0XCfH8/ZVtYYCDjIjz8s+7+OVx9GYK8I6MhalhTg+N92b
-	kpiaxTU/CBOJV4d4z8kgiVndLPZGmZYk=
-X-Gm-Gg: AZFdTZd/hyCSBaq68MATrk/hf97PDsrCIS9ASeofGUdjTx3O+Ccn4jU1N1Y0FGBxEwb
-	wC3wpslWS4xnlZjelVJIUeRGl8g53QatJ3Ki+VAJBEHlstjJEof8e1ZzWpqIuGIFzKaGCB3iKYy
-	ryG9o94pou8GT6Mt/jiYmDINK9VJC4ipVkBaF3apbzr58osTWdiJoWuU/Pcc3x2Y221xG3UmThL
-	siNCTfbaEZThKXMMopvZmsJbLuWrTGHwsDbKgRF/4ESQO35Z7hTSQDMohXS1rOWlF+f7yzq480H
-	8pme5/xR3LMOJ2Ef5kA6eFsXvXKrM3Rfvg0+baV2BqwfsB4VXX7fy2pxLoBXuZYC6gKfhKnfP4S
-	W01h9OznXj6Wb32QbpO23cn5g9VHuDE24nIQYqRRkQRzSVqv/3GVNG506dA==
-X-Received: by 2002:a17:907:94c3:b0:c55:93b8:9de5 with SMTP id
- a640c23a62f3a-c56a3279777mr147838766b.1.1797519895311; Thu, 17 Dec 2026
- 07:04:55 -0800 (PST)
-Received: from 351440826816 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 17 Dec 2026 09:04:54 -0600
-From: German Pacenza <germanp1982@gmail.com>
-In-Reply-To: <20261217-sound-autosuspend-fix-v1-1-b1ff6cbdc36e@kernel.org>
-References: <20261217-sound-autosuspend-fix-v1-1-b1ff6cbdc36e@kernel.org>
+        d=1e100.net; s=20260707; t=1797520909; x=1798125709;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KtL5UVGrU4j0L+Zgydb+9WDgNNmaqlr1WgZO7iYhdBI=;
+        b=rsl7AGsjAVga76gk0q3jYRD3ETPhCMhQZl+1itY9lnZA5DqRjIMaSCtx9EQMbYRE65
+         CtkjUUKmP3XYBRoFKcb5Ji1UKljR5yvUzyO/izAxbODxTYVdxi4/o95HsjLfF5oEvudI
+         guciciz9eA+MmJedOfAOPe6s4gFGVNQ8HZLRpfwAcmDM4CGAe8JnXizf20ZFkQJwFTvo
+         apKoZuWQtj2h5SAVZY/okUNNH7/iZzG/+VtFZhKzFkPfBJPG5BYwKkS36gCRDXj61pAk
+         Plrd8CqPqVeDE/C9tt2oFyU6Qj+AZgOPEwKmC7DzzqoqBs1Cz/ahYfhhqMKlNkVE/aZf
+         hlWg==
+X-Forwarded-Encrypted: i=1; AL+hErE7SqiAQnWUyeaacfWBgPePJtpIBVex1UdPiN6GF/j7v2MHoBubvJI1J2N94sGTmDyzKMS7ehEu1Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHIvTvlZyp8NSG/SFGsStB/TKm+sHtw+G9YdmiT4OUA02VzSNcf
+	Jb2mJ2cU0aYjIBuom2qFTOdIfmnOuEguC/xfNY+d3fpgiqlXjnAqzgaV
+X-Gm-Gg: AZFdTZeDLi5xPbMGeZuO3Rvr0Z2AMCJArde0h0DWCJClSQDGOofbfC5hnatMak4wI6J
+	jjC1uIxMxyFkv+jjXvpp/Zt9b+51WeYsjqzp4LQvV0mclslLuJFHJUwaCuKN7P3y1E5bu/iPrIC
+	+Jv68ZUFApedKylYNfNbU7hKqH4Neae4CptRpiVf7DkZ9x6VVwxWy/ds61/FRY3PhLlN01NiR68
+	iy+Fg5JNLbtvjYlWVI0ZY+ubhJfGRJw/NMSVt4Dqv+4mMKuRnVkogxtD0+Q21YaXxcijf05WtUC
+	h9v/tI4txZf9B2eEY20bCudgaOQkB0H1+Rxhp9+lZoIuGHIW269wNjydQ1/jf0dZhUyBlYVQF8F
+	F8l3qoPZg28k5hhcPY96mpl5zhLpsVrb5QE95ukVLJXjASX7DuaRNyEk1NdqFb8+tO9AEhqEeQM
+	rPvbEJaLizktjjs9CDkXtI9N7+qvmLGYNtKKhkJsCcTRUTSvBgiimR3T+7hw6DjtFDhg8ksIgRI
+	tTUd1m17GX7/rXBpC7SwtHKdmX33lMKV5VDe9OmRZAqzEY9AuPYgsJbB2arwBvRy0u48G+t2muo
+	h0mWKkpNutkxljYxRjM7wUDsEEItCsidHocf72i0Yt1UJwnQara1zeNYYJbqqaqazOU8mz1JD4j
+	NGA==
+X-Received: by 2002:a5d:6f16:0:b0:48a:f5c5:d077 with SMTP id ffacd0b85a97d-4ec1af37981mr4019796f8f.2.1797520908936;
+        Thu, 17 Dec 2026 07:21:48 -0800 (PST)
+Received: from scheduler.schedules ([85.100.68.193])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e616sm15037472f8f.14.2026.12.17.07.21.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 07:21:48 -0800 (PST)
+Date: Thu, 17 Dec 2026 18:21:44 +0300
+From: Kayra Cizmeci <kayracizmeci@gmail.com>
+To: "zhidao su (Xiaomi)" <soolaugust@gmail.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, 
+	Tim Chen <tim.c.chen@linux.intel.com>, Vincent Guittot <vincent.guittot@linaro.org>, mingo@redhat.com, 
+	juri.lelli@redhat.com, dietmar.eggemann@arm.com, rostedt@goodmis.org, 
+	bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, 
+	linux-kernel@vger.kernel.org, lukasz.luba@arm.com, rafael@kernel.org, linux-pm@vger.kernel.org, 
+	tj@kernel.org, void@manifault.com, arighi@nvidia.com, changwoo@igalia.com, 
+	sched-ext@lists.linux.dev, qyousef@layalina.io, christian.loehle@arm.com, 
+	pierre.gondois@arm.com, sshegde@linux.ibm.com, elif.topuz@arm.com, 
+	qiliang.yuan@linux.dev
+Subject: Re: [PATCH 03/20 v4] sched/eevdf: Reset lag at wakeup when prev CPU
+ has been idle
+Message-ID: <ayPjyQ4cCiAp3t5e@scheduler.schedules>
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
+ <ayKY7iNsNdyvJZuC@vingu-cube>
+ <ayKdfqM1CY_RKCeT@scheduler.schedules>
+ <20261217063727.4023795-2-soolaugust@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -107,100 +108,66 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 09:04:54 -0600
-X-Gm-Features: Aa3M54ojIbLSCUWpo62j1Qr8Q3w0O1pXGctgvLW-lC5CiJAYeM2WemOzMLd2drw
-Message-ID: <CAMkDn1nu7V5oib=vb8yV5hsXdLRZF3QTtME878m3YcOogyRaNw@mail.gmail.com>
-Subject: Re: [PATCH] ALSA: hda: ensure PM runtime autosuspend is enabled on rebind
-To: Joshua Crofts <crofts@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, Joshua Crofts <joshua.crofts1@gmail.com>
-Cc: linux-pm@vger.kernel.org, linux-sound@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261217063727.4023795-2-soolaugust@gmail.com>
 
-Joshua Crofts <crofts@kernel.org> writes:
+On Thu, Dec 17, 2026 at 02:37:28PM +0800, zhidao su (Xiaomi) wrote:
+> On Thu, Dec 17, 2026 at 01:57:41AM +0300, Kayra Cizmeci wrote:
+> > Let's say we have TA, TB and TC. That is by order their vruntimes are:
+> > 5, 8, 2. And their weights are the same. Now the V equals to 5.
+> > So the lags are again, in order 0, -3, and 3.
+> > So now the real lags are:
+> > TA = 0, TB = -3 and TC = 3. It is the same as above.
+> > So, am I missing something? Which is a good possibility, I'm writing
+> > this in 1 AM.
+> 
+> I think so, in the general case. I tried the same at runtime (single-vCPU
+> QEMU, cpu.max=1ms/100ms, three tasks on one CPU, v4 at be663060d1 + the
+> debug hooks):
+> 
+> - The saved lag is taken at each task's own dequeue, so the later-dequeued
+>   ones see a V that excludes the earlier ones and often get 0:
+>   saved=[-86285, 0, -3451] vs all-queued [-86285, -136183, -205603].
 
-> Since commit d1706f9da9f4 ("PM: runtime: call
-> pm_runtime_dont_use_autosuspend() on reinit()"), driver core disables
-> autosuspend on driver exit (unbind or probe failure).
->
-> For HD-audio codecs, autosuspend is configured by the controller via
-> snd_hda_codec_set_power_save(), not in the codec driver's probe() callback.
-> When a codec driver is independently unbound and rebound (for example via
-> sysfs reconfig), snd_hda_codec_cleanup_for_unbind() calls
-> pm_runtime_disable() so pm_runtime_reinit() clears use_autosuspend, and
-> snd_hda_codec_register() later re-enables runtime PM without re-enabling
-> autosuspend.
->
-> As a result, pm_runtime_put_autosuspend() suspends the codec immediately
-> on every PCM close instead of waiting for the configured autosuspend
-> delay, causing repeated resume delays during PCM probing (e.g. ~10 s
-> PipeWire/WirePlumber startup delays).
->
-> Track whether autosuspend was enabled via snd_hda_codec_set_power_save()
-> and restore pm_runtime_use_autosuspend() in snd_had_codec_register().
->
-> Fixes: d1706f9da9f4 ("PM: runtime: call pm_runtime_dont_use_autosuspend() on reinit()")
-> Reported-by: German Pacenza <germanp1982@gmail.com>
-> Closes: https://lore.kernel.org/all/CAMkDn1mSpwRn8Aggg-rbDh+Ck8YC72g8LvkuMF5738nJBHurGA@mail.gmail.com/
-> Signed-off-by: Joshua Crofts <crofts@kernel.org>
-> ---
->  include/sound/hda_codec.h | 1 +
->  sound/hda/common/codec.c  | 6 ++++++
->  2 files changed, 7 insertions(+)
->
-> diff --git a/include/sound/hda_codec.h b/include/sound/hda_codec.h
-> index c7f29ad64e02..1a609683950c 100644
-> --- a/include/sound/hda_codec.h
-> +++ b/include/sound/hda_codec.h
-> @@ -253,6 +253,7 @@ struct hda_codec {
->  	unsigned int dump_coef:1; /* dump processing coefs in codec proc file */
->  	unsigned int power_save_node:1; /* advanced PM for each widget */
->  	unsigned int auto_runtime_pm:1; /* enable automatic codec runtime pm */
-> +	unsigned int use_autosuspend:1; /* restore autosuspend on rebind */
->  	unsigned int force_pin_prefix:1; /* Add location prefix */
->  	unsigned int link_down_at_suspend:1; /* link down at runtime suspend */
->  	unsigned int relaxed_resume:1;	/* don't resume forcibly for jack */
-> diff --git a/sound/hda/common/codec.c b/sound/hda/common/codec.c
-> index e367cc1c6e78..296e923fa34f 100644
-> --- a/sound/hda/common/codec.c
-> +++ b/sound/hda/common/codec.c
-> @@ -818,6 +818,10 @@ void snd_hda_codec_register(struct hda_codec *codec)
->  		return;
->  	if (device_is_registered(hda_codec_dev(codec))) {
->  		snd_hda_codec_display_power(codec, true);
-> +
-> +		if (codec->use_autosuspend)
-> +			pm_runtime_use_autosuspend(hda_codec_dev(codec));
-> +
->  		pm_runtime_enable(hda_codec_dev(codec));
->  		/* it was powered up in snd_hda_codec_new(), now all done */
->  		snd_hda_power_down(codec);
-> @@ -3447,12 +3451,14 @@ void snd_hda_codec_set_power_save(struct hda_codec *codec, int delay)
->  		delay = 3000;
->
->  	if (delay > 0) {
-> +		codec->use_autosuspend = 1;
->  		pm_runtime_set_autosuspend_delay(dev, delay);
->  		pm_runtime_use_autosuspend(dev);
->  		pm_runtime_allow(dev);
->  		if (!pm_runtime_suspended(dev))
->  			pm_runtime_mark_last_busy(dev);
->  	} else {
-> +		codec->use_autosuspend = 0;
->  		pm_runtime_dont_use_autosuspend(dev);
->  		pm_runtime_forbid(dev);
->  	}
->
-> ---
-> base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
-> change-id: 20261217-sound-autosuspend-fix-012ddcbf7381
->
-> Best regards,
-> --
-> Joshua Crofts <crofts@kernel.org>
->
-Applied this patch and fixed the issue.
+Yeah well my whole mail was to explaining that wasn't a problem.
+Above.
 
-Tested-by: German Pacenza <germanp1982@gmail.com>
+> 
+> - At unthrottle each task keeps its saved vlag at placement, but
+>   place_entity's inflation moves V and the lags of tasks already placed.
+>   The final set differs from saved and the order flips in about 40% of
+>   the cycles: saved=[-9434, 0, 553706] -> final=[-123046, -123046, 553705].
 
--- 
-German Pacenza
+We already expect saved and final values to be different. As I
+explained above.
+
+We wanna keep the *real* lag of the task that is to the V
+with all of the tasks getting throttled with it.
+
+> 
+> One catch: the throttle task_work is deferred, so a task can run between
+> the throttle event and its own dequeue, and its saved vlag includes that
+> service. So "all queued at the throttle event" and "lag at dequeue" are
+> different instants.
+> 
+> So your "back to the original set" holds for the equal-weight empty-tree
+> case, not in general. I might be missing a path where the throttle is
+> immediate, but that's not what I got.
+
+I don't think so. If the original set is kept. And again, if I'm not
+missing something.
+
+> 
+> For this series the unthrottle path matters: the task comes back carrying
+> its saved vlag, and the idle shortcut in clear_entity_local_lag() would
+> clear it on an idle CPU. Skipping it looks needed; my runs are consistent.
+> 
+
+Yup.
+
+In any case tho. Thanks for testing!
+
+Cheers,
+
+Kayra
