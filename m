@@ -1,78 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493460;
-	b=av36ZE13aZ/na7dyiyfg8uykd9OoksZS6FlUkEqDW9ehR/xh+GGFZnhRBGXXHAxM+e8Q
-	 m9r1cOWG2omzTYFenfxgEUf0caSHegD8QlGy9GZkdGv2OHxI3Xv0ola1e4ZzcpCPgg+Nm
-	 Aar/5i0+bFOg4tKu/fZi6gFE4MgIzjovyqfdxLBx3KV9WTgUiWU1QWjEE0BYirrOJah86
-	 r1eaiz4bKyKGWSVo/dLisLFZVbKjK6zF4ad+q9H5P26tQjHljEWDd+4wC7JJZotL9SfrQ
-	 9aRgAp9VGpVGndqLtziBr6ZPJUlB+6Nmgo1P6UHCbE152vCyaE9ey90QnWfeNMhEv7A==
+	t=1797493823;
+	b=RNwqy7eLSuycKK0CIIPAqXmvZXemmU+Rjg1hrdVG3vt5akk9pZEtLrlUa3IZpYw8F7r7
+	 A3jui4JilqNoxqyzJCGb/i1NpDj4EPxX3+zj3lftnzoWwsv5tv9vuhApMs3TidmKjnh2U
+	 tfcDB4Ufo81NmiKO689+S1CmSzyZ+YF7zydLvPYKgM5nbVtx3aOsAveu8LfjItdM7Y63Z
+	 XESvzs0lHn8TSIZo/MqvvnjvQebnhjhEuo0MOreH1P7V1qG43NMke1BG9vRi9hR+uANw1
+	 o8gq9TEJhtlS+QIfWPMnBY19b94IBPdwUMcE9VRG5D814bQScZZi2nWjnZaVeCJ3UZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493460;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=RHycF6w5sCcqU93QmPYaCFjQbVAEoTmEy1C9BsoB4x8=;
-	b=pTGHZ5OkqsfALAmGRtpZ/UXMeUot7xB6WbrQLIizRncJq8+g7k1KJUf0xw/p5SZ9xJkZ
-	 fOTizJeT66e9NVgjuzcNlvnLzoUE3IvHyZrE2gIjZu4QoRmLYpYHHzH0tsbM7oJkKE0tM
-	 aOACyVkMJtknIIA5HRnWMaGmF1RYUrEylrW3BYAyzNoO+99r5jQYo/c/18unfv2AJCXqO
-	 FtQiPyuicBN9YcBGx2MflXw76sWgJRgigEg73wLk2oXIBHFMLiEcKiOVrZA5EI/uUMIOt
-	 BsFvbqgZc0ElCg5+eKEXjrr9Pdz8OwSHh/Vvl0phlww/or8qZzeNNInKCSQBptUdnbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493823;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=j88P8owqtar/7U5FQLGehQv4E8Elg37gT//3xnpAXWQ=;
+	b=EdxyYWj1s97DInHlA5zL25eZyI8gYzRCeTvvcNPdnNfp+wUQLET5Cc4LLuCv/usJV0Wy
+	 2RqEpQSX07emv5V12u5FJK4bBBuXTzEcirsYRdeiYef51PoojkAULRnKXL9M8UdIz5Ea8
+	 GK/20x+A2PEweVJOtcHLFmWLP0Ndrbn94PyXKsLFYyEgNvp+U9YuVMlkQrJ27Zoe/gMaf
+	 Vsc/4ahq1LMM3S0EVb8/1Do6MtkBm25NodihomnyUFh1KQJCG4N24NSMuaavAcOCMeRYq
+	 zVPCb49i/Bx8NxOdbp6ZWGU9HJ9PfODvB6/A11dcCw0jSQjTLAfqRr4FBmceFzVS+5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=exVHF9iJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qaHnl571;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65CED606A31D;
-	Thu, 17 Dec 2026 07:44:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DCFD606A329
+	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 07:50:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DCFD606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=exVHF9iJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 397301F01564;
-	Thu, 17 Dec 2026 07:44:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797493459;
-	bh=RHycF6w5sCcqU93QmPYaCFjQbVAEoTmEy1C9BsoB4x8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=exVHF9iJ8zo2Cn7WjwLASVMH9hrjT9MvwQhPsPvQyig5AGkXYFXmm/wEOP8MJSyFm
-	 S8HDwleJRM8TIk1wUz7Cvy3ofT4RlXPy5jj9Q95VVWHPhs3zypwd0LGbVQ+nxCR5ng
-	 pEG8zSiRNWW21mZCs8xfVXsWdem+9uO5X4CGsXoE=
-Date: Thu, 17 Dec 2026 08:44:03 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Matti Vaittinen <mazziesaccount@gmail.com>
-Cc: Faruque Ansari <faruque.ansari@oss.qualcomm.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Bradley Morgan <bradley.morgan@linux.dev>,
-	Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
-	Ulf Hansson <ulf.hansson@oss.qualcomm.com>,
-	Oleksij Rempel <o.rempel@pengutronix.de>, akpm@linux-foundation.org,
-	Benson Leung <bleung@chromium.org>,
-	Tzung-Bi Shih <tzungbi@kernel.org>,
-	Guenter Roeck <groeck@chromium.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qaHnl571
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so276369a91.1
+        for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 23:50:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797493822; x=1798098622; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=j88P8owqtar/7U5FQLGehQv4E8Elg37gT//3xnpAXWQ=;
+        b=qaHnl5714H8jVgswTvFQwifYSkgW0gVGm/AECo3Sp+j6Okb8a7x10Sok0/FcCZ09Qs
+         wonH20awA3AMgHhjPsRWmgk4AB8puymdaIiPleWWxBwUcwCkKF9+TdRF7OEQSAK4X7MT
+         Ud3f+RpSZeO1aPWO+rPTgsROufaA2znScQH71Bb85PIdC9s2vHzRAnF0kjCxtMeS3KqJ
+         /gH9BC51KXV37/U6c8HkLgeYDfSwng9YaWGGXNc4lHvEPnDxhUUknN4YC+qLtZIQnohR
+         ROby5nuGuRCxicTmjRR8TrBgzzS9CQd8YazdUhlqRKcts2XVS6P+eAN9g9d+EI4sZWPI
+         9pwA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797493822; x=1798098622;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=j88P8owqtar/7U5FQLGehQv4E8Elg37gT//3xnpAXWQ=;
+        b=p9aeU9NNK/KZHEJF0STZ9QpScylH/BQbcItWoYeXxySqzndahcSfZSuiKXBPGGCGlA
+         gwACQcAr5s0ffdk9x4pVQkBAdD6abR/3v8WdgmjQeCPqN3Ijhe/skc8pnyvZUBkRxQWd
+         2Qx4yE2B23XOXM5wgNAPAucksSi5lDdfNhAgG28eqblzz67vn8Bw2SHgytfG/hKFQPqk
+         Rkvhq7uF6uoFrRO4Nxf3+ylPDYJtXiVIwn02xVS+3vg8tpKG/jZdTcHPwsrv26WT2cI1
+         IKGUSBM6U5KPOUTEvvxmPQWOhyzIlK0E5Ryt3k5B0o8twQLa8fYsS1jfez/XKS2Tm0Wn
+         u0WA==
+X-Forwarded-Encrypted: i=1; AL+hErHRMwGD4fJw1Ku/426RWEht+lRWdFrpGZS/Ot8gSFi2zmK7oeJgs2ANrEET3GrBC43tnm95zn8uDw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFiGAlDwmSIbKJgBuZqT+Pn4OKENx/g2u+nwz5pxjjz5JMUTIsC
+	xYilYmQJF1pm9YjbPeGyljT8KfzILps+Z4FBPdcV6tHo9WYnITRVWKgf4WqTA9hSCQo=
+X-Gm-Gg: AZFdTZdGkhnvlEI/8t6ql05+jfw/CMZenEnVmPkPE3O8w+b2/26kV9QalVz/EA74Awp
+	ElFuhtrPPYcp+Ro1/uIQ0HDSVl/BmqkDwRTAIvYJXpNWI4wmg6DyzNumzZo+qiIGuktNNlAZ6i3
+	sySgzFHNb/1HpB2eth3laRtM2nSRBk3zgFVUN2XVlLZMoHtMy1pnCt2/2hDB25kg1oBlBhYWI9Q
+	c/6a6BZ7vks/fvs+B4wdlgmg8mpmwHumMzTcQX2X2DQtEvMfWQvoH20hLXHSbGvtUbSw2p7kiAh
+	hIWdE7Js8059LPgpZ3D8WtKu/fz0Og8bwMV1GMkgbOstdDwE2e4MMoLpRu+LQS6/ZmPO08tS/1V
+	u8CATsjdimvVsUEU5BYc8CoJjn+iqcflb/nPPIgWYTa9mza9yO3Ty3nNWkHVevtcmNX1qaiue5G
+	7+PuLKK6NfjqD35huSy+NelKqy+4T8iYfFdt7DLaiKOjJBx+8IHujvNuV4Due15hnInIQ6UHoix
+	ovuxOjgAoWlN/i2T26tyJ65bgAg289dpCdAIzyQrCzz2GR68Ziz3BP9oIZhj0s7ZIn280Ew+69Y
+	v71JYwshF3uW5vfaecIqMOGnUghvSjmOY8NYeQTARm2AlhMWG6s=
+X-Received: by 2002:a17:90b:3e8a:b0:3ad:7f4d:2839 with SMTP id 98e67ed59e1d1-3b97000705dmr541120a91.14.1797493822211;
+        Wed, 16 Dec 2026 23:50:22 -0800 (PST)
+Received: from localhost ([122.172.83.31])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b94aee70ebsm5137648a91.3.2026.12.16.23.50.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 23:50:21 -0800 (PST)
+Date: Thu, 17 Dec 2026 13:20:19 +0530
+From: Viresh Kumar <viresh.kumar@linaro.org>
+To: Shuwei Wu <shuwei.wu@mailbox.org>,
+	Natanael Copa <ncopa@alpinelinux.org>
+Cc: Yixun Lan <dlan@kernel.org>, Viresh Kumar <vireshk@kernel.org>,
+	Nishanth Menon <nm@ti.com>, Stephen Boyd <sboyd@kernel.org>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, chrome-platform@lists.linux.dev,
-	avaneesh.dwivedi@oss.qualcomm.com,
-	Umang Chheda <umang.chheda@oss.qualcomm.com>,
-	Ulf Hansson <ulfh@kernel.org>, kernel test robot <lkp@intel.com>,
-	Francesco Valla <francesco@valla.it>
-Subject: Re: [PATCH v17 0/6] power: reset: Introduce the Power State Change
- Reasons Recording (PSCRR) framework
-Message-ID: <2026121748-amid-backpack-c83f@gregkh>
-References: <20261019-pscrr-framework-v17-0-69ea6cdf4731@oss.qualcomm.com>
- <85e8effa-dc1d-441e-a721-e4078388c9ef@oss.qualcomm.com>
- <A12AE726-6439-438B-B9E8-721179C47710@mainlining.org>
- <ax-ygsVKYVAGFGU-@pengutronix.de>
- <CAPx+jO_D+RwSHBFpKGYqzctLQa7nDktZ5ecWG8c1qv_ucFZSpw@mail.gmail.com>
- <518537f4-7b54-46b3-8368-dd01dd67e2ce@oss.qualcomm.com>
- <A776F6A6-30CA-48C3-A156-75C7D89EE810@linux.dev>
- <ayHt_maLIjz7onaH@saturn>
- <9373e386-da9e-4cf4-b8c0-48672e6af725@oss.qualcomm.com>
- <CANhJrGPT=OcZzDW8bb-mMNS-m_vUgFWSZNscQE9Z-W+hdHS=vQ@mail.gmail.com>
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+	Aurelien Jarno <aurelien@aurel32.net>, linux-pm@vger.kernel.org,
+	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev
+Subject: Re: [PATCH 2/3] cpufreq: dt: Support initial OPP synchronization
+Message-ID: <ayOUO7Av8-yH8Iog@vireshk-B250M-D3H>
+References: <20261215-k1-cpufreq-fix-v7-4-rc6-v1-0-a0a03cd70564@mailbox.org>
+ <20261215-k1-cpufreq-fix-v7-4-rc6-v1-2-a0a03cd70564@mailbox.org>
+ <20261215221310-GKD253862@kernel.org>
+ <DNLV12IRAWKF.37FCV2ALIY6K6@mailbox.org>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,34 +106,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CANhJrGPT=OcZzDW8bb-mMNS-m_vUgFWSZNscQE9Z-W+hdHS=vQ@mail.gmail.com>
+In-Reply-To: <DNLV12IRAWKF.37FCV2ALIY6K6@mailbox.org>
 
-On Thu, Dec 17, 2026 at 09:30:17AM +0200, Matti Vaittinen wrote:
-> to 17.12.2026 klo 8.31 Faruque Ansari
-> (faruque.ansari@oss.qualcomm.com) kirjoitti:
++Natanael,
+
+On 16-12-26, 12:08, Shuwei Wu wrote:
+> Hi Yixun,
 > 
-> > Sashiko feedback, the ABI Documentation timestamp and copyright-year
-> > updates to January 2027,
+> Thanks for the feedback.
 > 
-> I have never quite understood the copyright year updates. Why that is
-> done? I have always thought the copyright year is the year of the
-> first publication. Year when the copyright begins. I might understand
-> updating the copyright year when major changes are done, if it is to
-> avoid copyright expiring. However, my understanding is that the
-> copyright expiration is something like 70 years? Thus, to me it feels
-> we should keep the first date just to avoid the hassle if someone has
-> copied the work and published it _before_ our advertised copyright
-> year. So, to me updating the year is counter intuitive. Well, I am no
-> lawyer and there may be reasons I am not aware of. Hence this genuine
-> question why the date should be updated?
+> On Wed Dec 16, 2026 at 6:13 AM CST, Yixun Lan wrote:
+> > Hi Shuwei,
+> >
+> > On 20:24 Tue 15 Dec     , Shuwei Wu wrote:
+> >> Add a sync_initial_opp flag for platforms where multiple policies
+> >
+> > I'm just wondering if introducing the flag is really necessary?
+> 
+> As Viresh suggested earlier [1], I use the flag simply limited the
+> change to K1, the only platform where multiple policies share
+> a regulator.
+> 
+> [1] https://lore.kernel.org/spacemit/20261205195637.GA35858@air/T/#t
 
-There is a free online course on the lf site somewhere about copyright
-and why many companies like to keep updating the dates on their files
-like this.  It's a valid thing, if not very annoying, as you point out.
+I was expecting Natanael to come up with a solution this problem as a
+V2 of his earlier patch. Do both of you work for the same organization
+? Natanael, are you also looking to send a proposal for this or want
+Shuwei to go ahead instead ?
 
-That being said, attempting to put 2027 on a file already is obviously
-not ok to do :)
-
-thanks,
-
-greg k-h
+-- 
+viresh
