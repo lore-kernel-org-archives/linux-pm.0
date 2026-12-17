@@ -1,63 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797496065;
-	b=1gRCT7qLbD8O1RRzDw4SMgZewgjIwixXFi8EUY99QduK+vP9bARu/5wcssmSOpWZ5bkx
-	 4AGqXdSaPdwmmu7F/DNkAHbTHX4NKtsSOLKc28VpAroRgkEz3tJCw/yCEZLs5ahY9nbFs
-	 TpJClhOUI0Sq9X4m49aYkg2/My3LRytIulKUwwvEuSYBJRPK28yuInTc+/FL1xc1QyU1I
-	 YhsJfuN4FBR9ZZHgEMuayrPuCOXmouiw8lS43eJ5XTXIh/7+Lf6GjDF1gUBdpy1Y6hb5a
-	 q5xBhYg8eKerGk93uqMjouTQoAN8XgzIrW7FpSnPSqt7DhFbAm2ufH3AUgOzv5fNAaw==
+	t=1797496934;
+	b=qwhP8x1nNskt5GrZPKCSOUlFqRDR7v2gOCa6JsZQ3Sjdb1erpVHb6zH+DyosooTsiFlA
+	 oenB10JC46SRIxWd9EudanBSc1OlqOQdPHsaM3YwNd1jKSJdsQtCC3PKI37JbZPp/RgWS
+	 Hwj/NmrT2HPoVkfuKXmmnK9guAyOjhPSl3lfHMo6yypXdQFIdRaYd+tz55A5v+ixqRB/X
+	 nYYa8C+tKqL8asoy8ECR31VR6InURUMy1YIC3rewV+NVf8qFR41JSYB4t6+7+o08vkgLA
+	 7k9mBRb1Mh9qN7zrLQJwBBHdGNPhrPxmMl37mmvvtLAutK2Ke8seqNPjKEx9IzSJYWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797496065;
-	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=a9jTvlLL+FkYWURCDHR22rkcvrhf5+0kpyi/Kc4LgGY=;
-	b=EV6Xn2rCGR0k7bUUeSRgfgSf0U1eE42Lyyu2/zvxC3JAkmmVVvMl5NUy7Pzw6v7Wpudr
-	 jY2QOeef5qZO95++XYQdsRzEqh6xr8GVb8WY7MYKUf1e/sLsjSaZAoi9585Uq2SSIDYxL
-	 GzLYUwCcCfBHEHn6clX7E9Mk/9mAUlcMEYQ4bTL+BiMaaF/PjkUxP5PPhvKVuTqj+xLRa
-	 77zbYRCAYb3FyNWP2NZmLliY/mIn0SV19IYyoRTSZp2ZZRbUh6vP0IS7hi6kc1LfnhYWi
-	 oEao3BZVhFUPcc69ppsWEsxDS/pn7mZsFnaxJ1N8rrbe65XwA2g4STCD3A9bweJKvNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496934;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=dTkFgIFdAKy+0gTZUyork8ZpFKSz+HwUTUOrR90t31Q=;
+	b=deew9xiO6l05aJDE+jSq0Z8GF5SqLPU3y1PDXXFUn7Ac8GOB+hWoUBMQkmBWudGBZQzB
+	 qd9BjauLVXffFnsNwVpbL/3GWx19FqsIPVYqstQz/NfDRHxl4WK0PC1XHT5s6vLGjaBiX
+	 EccsEeAHjRI2vh1fxT7pIoY+84YnSUlUrRMrEstpNqqJMd91VakdAtz7/3gPRMyyByf7D
+	 RMYxmG79/Ql5N4EvceTFFQLoj2ingecoywEkWVAiPetRpp93B042cY9c7MC4SBw5Ssjsz
+	 fvWNvSBRjp1x5/8Dt23E1GAw1HaNSUQLpctf89ZJTd+PZO8mmMthAjqKPmtG4qwLxDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hisilicon.com;
-	spf=pass smtp.mailfrom=hisilicon.com;
-	arc=none smtp.remote-ip=113.46.200.221
-Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AF1E606A682
-	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 08:27:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AF1E606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hisilicon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hisilicon.com
-Received: from mail.maildlp.com (unknown [172.19.162.144])
-	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jqkQ15jwDzRhQR;
-	Thu, 17 Dec 2026 16:26:01 +0800 (CST)
-Received: from dggpemr500004.china.huawei.com (unknown [7.185.36.175])
-	by mail.maildlp.com (Postfix) with ESMTPS id 72E9D40572;
-	Thu, 17 Dec 2026 16:27:35 +0800 (CST)
-Received: from whupemq100014.china.huawei.com (7.152.185.23) by
- dggpemr500004.china.huawei.com (7.185.36.175) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 17 Dec 2026 16:27:35 +0800
-Received: from localhost.localdomain (10.50.163.32) by
- whupemq100014.china.huawei.com (7.152.185.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 17 Dec 2026 16:27:33 +0800
-From: Jie Zhan <zhanjie9@hisilicon.com>
-To: <cwchoi00@gmail.com>, <cw00.choi@samsung.com>, <myungjoo.ham@samsung.com>,
-	<kyungmin.park@samsung.com>, <linux-pm@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>
-CC: <linuxarm@huawei.com>, <tianyaxiong@kylinos.cn>, <zhanjie9@hisilicon.com>,
-	<zhenglifeng1@huawei.com>, <zhangpengjie2@huawei.com>,
-	<mojunjun4@huawei.com>, <prime.zeng@hisilicon.com>
-Subject: [PATCH v5 2/4] devfreq: Use mutex guard in devfreq_add/remove_governor()
-Date: Thu, 17 Dec 2026 16:24:55 +0800
-Message-ID: <20261217082457.36761-3-zhanjie9@hisilicon.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261217082457.36761-1-zhanjie9@hisilicon.com>
-References: <20261217082457.36761-1-zhanjie9@hisilicon.com>
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BPzXKIaF;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2B4D8606A695;
+	Thu, 17 Dec 2026 08:42:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B4D8606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BPzXKIaF
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6E85D1476;
+	Thu, 17 Dec 2026 00:42:05 -0800 (PST)
+Received: from [10.57.21.106] (unknown [10.57.21.106])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A9D8E3F871;
+	Thu, 17 Dec 2026 00:42:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797496928; bh=ylnR1DU2HvsGYP66jH0lw1TMnJEz4NlEdOh7KGnNd8U=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=BPzXKIaF3KXNFRvNkWzh4IbynkLR1N6jUpSHtN6XZLQel0uLXV7EBZt0jdRFAE61b
+	 FZ3g8MQAttmUdN16nrV+ysmuX0oYj23lRsvukXLl8Ombu9atA98Ere6qGPktzhK6Zs
+	 lXPjnOVBnXlGh7/Dp2F949Zx1WQtxoFHWZ8dXzT8=
+Message-ID: <1b601878-ce56-4389-84cf-52cc2beacb9b@arm.com>
+Date: Thu, 17 Dec 2026 08:42:03 +0000
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -67,96 +53,60 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
- whupemq100014.china.huawei.com (7.152.185.23)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] sched/fair: Use one EM table per performance domain
+ in EAS
+To: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: rafael@kernel.org, mingo@redhat.com, peterz@infradead.org,
+ juri.lelli@redhat.com, dietmar.eggemann@arm.com, rostedt@goodmis.org,
+ bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
+ kprateek.nayak@amd.com, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261215150529.304774-1-lukasz.luba@arm.com>
+ <20261215150529.304774-2-lukasz.luba@arm.com>
+ <CAKfTPtBA8fnmdHQyo6Um2uWDDJ_aM95Se8O3cLGB+chuZpFHgw@mail.gmail.com>
+Content-Language: en-US
+From: Lukasz Luba <lukasz.luba@arm.com>
+In-Reply-To: <CAKfTPtBA8fnmdHQyo6Um2uWDDJ_aM95Se8O3cLGB+chuZpFHgw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Use mutex guard in devfreq_add/remove_governor() so as to simplify the
-locking logic.
 
-No functional impact intended.
 
-Signed-off-by: Jie Zhan <zhanjie9@hisilicon.com>
-Reviewed-by: Yaxiong Tian <tianyaxiong@kylinos.cn>
-Reviewed-by: Lifeng Zheng <zhenglifeng1@huawei.com>
----
- drivers/devfreq/devfreq.c | 22 +++++++---------------
- 1 file changed, 7 insertions(+), 15 deletions(-)
+On 12/16/26 15:45, Vincent Guittot wrote:
+> On Tue, 15 Dec 2026 at 16:05, Lukasz Luba <lukasz.luba@arm.com> wrote:
+>>
+>> Energy Aware Scheduling (EAS) estimates the energy cost of placing a
+>> waking task on a CPU by comparing the energy of the performance domain
+>> (PD) with and without the task.
+>>
+>> Each call to em_cpu_energy() looks up the Energy Model (EM) table
+>> independently. RCU keeps the table alive, but a concurrent EM update
+>> can replace it between the baseline and candidate estimates.
+>>
+>> If the update lowers the cost of a performance state, the estimated
+>> energy with the task can fall below the baseline without the task.
+>> find_energy_efficient_cpu() interprets this as a change in CPU
+>> utilization and stops evaluating candidates.
+>>
+>> Use em_perf_state_from_pd_all() in find_energy_efficient_cpu() to
+>> look up the EM table once per PD. Pass the same table through
+>> compute_energy() to em_cpu_energy() for the baseline and all candidate
+>> placements in that PD. The existing RCU read-side critical section in
+>> the wakeup path keeps the table valid throughout the comparison.
+>>
+>> Fixes: 977230d5d503 ("PM: EM: Introduce em_dev_update_perf_domain() for EM updates")
+>> Cc: <stable@vger.kernel.org>
+>> Signed-off-by: Lukasz Luba <lukasz.luba@arm.com>
+> 
+> Looks good to me
+> Reviewed-by: Vincent Guittot <vincent.guittot@linaro.org>
+> 
+Thank you Vincent for the review.
 
-diff --git a/drivers/devfreq/devfreq.c b/drivers/devfreq/devfreq.c
-index 9dd9ccc14714..836d83162266 100644
---- a/drivers/devfreq/devfreq.c
-+++ b/drivers/devfreq/devfreq.c
-@@ -1265,28 +1265,23 @@ void devfreq_resume(void)
- int devfreq_add_governor(struct devfreq_governor *governor)
- {
- 	struct devfreq_governor *g;
--	int err = 0;
- 
- 	if (!governor) {
- 		pr_err("%s: Invalid parameters.\n", __func__);
- 		return -EINVAL;
- 	}
- 
--	mutex_lock(&devfreq_list_lock);
-+	guard(mutex)(&devfreq_list_lock);
- 	g = find_devfreq_governor(governor->name);
- 	if (!IS_ERR(g)) {
- 		pr_err("%s: governor %s already registered\n", __func__,
- 		       g->name);
--		err = -EINVAL;
--		goto err_out;
-+		return -EINVAL;
- 	}
- 
- 	list_add(&governor->node, &devfreq_governor_list);
- 
--err_out:
--	mutex_unlock(&devfreq_list_lock);
--
--	return err;
-+	return 0;
- }
- EXPORT_SYMBOL(devfreq_add_governor);
- 
-@@ -1324,21 +1319,20 @@ int devfreq_remove_governor(struct devfreq_governor *governor)
- {
- 	struct devfreq_governor *g;
- 	struct devfreq *devfreq;
--	int err = 0;
- 
- 	if (!governor) {
- 		pr_err("%s: Invalid parameters.\n", __func__);
- 		return -EINVAL;
- 	}
- 
--	mutex_lock(&devfreq_list_lock);
-+	guard(mutex)(&devfreq_list_lock);
- 	g = find_devfreq_governor(governor->name);
- 	if (IS_ERR(g)) {
- 		pr_err("%s: governor %s not registered\n", __func__,
- 		       governor->name);
--		err = PTR_ERR(g);
--		goto err_out;
-+		return PTR_ERR(g);
- 	}
-+
- 	list_for_each_entry(devfreq, &devfreq_list, node) {
- 		int ret;
- 		struct device *dev = devfreq->dev.parent;
-@@ -1360,10 +1354,8 @@ int devfreq_remove_governor(struct devfreq_governor *governor)
- 	}
- 
- 	list_del(&governor->node);
--err_out:
--	mutex_unlock(&devfreq_list_lock);
- 
--	return err;
-+	return 0;
- }
- EXPORT_SYMBOL(devfreq_remove_governor);
- 
--- 
-2.43.0
+I would wait for an ACK from Rafael for the patch 2/2
+so this could go via tip/sched/core and we can focus
+on your v4 eevdf stuff.
 
+Regards,
+Lukasz
