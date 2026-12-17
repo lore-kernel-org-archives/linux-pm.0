@@ -1,113 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797519591;
-	b=oD/1SP5eG3zx5dV2yvzhA2ybEicHISXSNRqOCk1F2GuIjdfQNiwOPA7RVE9K9PoeKfkD
-	 qyyoCxdA5YJJIwTeSo3aF935cDa4JYF/+A02mOy1+XNvXD4/OKJjrNT0kuzojEPCebiNR
-	 DadHPLEfePb5ImtjAH6q/Jhinkh89crtc18jdzIdM0Ny+1+8Xl1kJC4CMT3FsiwviWCQ7
-	 OHOSC3kLZmCgZha0p3IsIX744iiVhJ6RS/KW0zXIVvNFx83wTtKDmJon7zUiy6PN8B3I6
-	 xF7/vPu4OGOl5IFPyDj47oWdzJmappUUdmv48jc8wjwj7YtuT8VNr7DdQP3dlLczEPg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519591;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition;
-	bh=e+MqWiPcH8XUj2+ww1wg5WEmPk9RB4Sphh7JzIJvdmg=;
-	b=OVWE84pMRgG1zj9aW/1yzEogKlyakdE/RG4xZLi7KnYR49F85xFEgphE+UpEaKA+P5jD
-	 InlTtMAujUBane875yPKKXnToubfIZHJ1tDqe1yRuQWecRgDqL1N4AxnW2LaWxgA3CWvb
-	 hpS7XH+e4me88hLN+ZVhdFEAr0sYidDQJT7oq6SqJUoHehPqzSMS9jKuT9kvgZGA373CB
-	 LlbIYnXGeG6SsDAYfUu39xeYmtoj2hkIVkJHnqk2dt6taVJhRyN5U2w3zwjoxLuZFrHSx
-	 pW1CEIASlZ9Q9S4UNSv/OUl2LNf8ZKGpMAwO/K0hZ/v89djtLc+sszVWWzkxU9ZBIrA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=htDdlsNg;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Vd9n2ern;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797519898;
+	b=NsCyBtJl1tm88Bw1akoFNtQmKpRLx3dlE29EvsC+4FuINeVF0Pr6+e/L2HGbPs//J1sR
+	 p67mjbGbKevYDPVkd95ztNR5p4q1cpSpYsuhSnFjr03fe0ka7OYuiDpjGMAaji7957JwH
+	 LiMl074kDnczic1jR1H1JARki816l3y8VgKLSMuaYu+gaFpqPqLbWOPuymHcZ2QQF6Pkc
+	 e8zBcnRhyO00/QsOpNykfiItrgBaYI/DHAqAjSZOY39jFvdaB6kt6OjaMs+u1Fxbp7js4
+	 xuskczYp1DFX6Ii9CaeOsO7nvxAyFLvMu3G0A9f6kKpGSNEjyPp81IidCp8SonHCBHA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519898;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:In-Reply-To:
+	 References:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=mQCiijbo0eQBHz++aJvJKFTp0qfQjc7dl/lKA2v1++Q=;
+	b=vCR/kmqgG7ngKCJ1VbjZNHO5EbanYtxl7nys8ezXLCqIgn+4iFI0v7/e1Z5pD4wLm7Rk
+	 VPSHSZ/4qy/DKXUa5aNLbV4qSAutHppyV4ELNTZHkXa3EjHnapvIRx12QrDcjfr7rd3M4
+	 zKxToAgqEBj4DDYizwIkzuGXLR+Pf0jbS6qmGs0Dl3oOS+g3ILdmrPO+CRN4C+6k8NrH4
+	 uxm0XZYGoguwdlCmGBAb8LHCgTWNW8kFcVU+PTNLOWfQYVbfQ8XPWqAPmeqkJfqjlJy9h
+	 AKRjZjW4qmFTkQJBPfYzuSSiDOknCPrAMwqOwnO+aB7wHVvDUsnvI0bs8T5rnOjnDdw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=04nxGNzg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AA33606A32F
-	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 14:59:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AA33606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E30C6606A32C
+	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 15:04:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E30C6606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=htDdlsNg;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Vd9n2ern
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797519590;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
-	bh=e+MqWiPcH8XUj2+ww1wg5WEmPk9RB4Sphh7JzIJvdmg=;
-	b=htDdlsNga8RuJIsH4bJ29SoZU4nosuhAZSFIGjs9g8A8upbh/jjrKunQAHU8XA1QhQZWY1
-	yDIRHCwyhX7Ct2hewv8pR2qY/rJZn9gY8iPRxUijQe0jIXOzlTfcL3B2VpL4icHazx/vH6
-	VUeVN83P48R61obkVba1tyhodvQok/8=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-113-G1LggNqpOsirnr019nHykg-1; Thu, 17 Dec 2026 14:59:48 +0000
-X-MC-Unique: G1LggNqpOsirnr019nHykg-1
-X-Mimecast-MFC-AGG-ID: G1LggNqpOsirnr019nHykg_1797519587
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bc0a182ed9so10087195e9.0
-        for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 06:59:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=04nxGNzg
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c567956a12fso151196666b.2
+        for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 07:04:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797519895; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dW/p5AhTcrWy0A/nPwUNNwknk+VIkEYhtFLW1tIdohhfqJgrVH9gfbnMg2/mAAL1E2
+         OdbHCtZw+H1/DDOu/Nw4fJxL2PGvfEy9Rl8ltyxoKiChpB15d7FZaV/Z2cITAb/qO0g3
+         +p1Vhy2vFgUao1/7M9t7Y5mXMa1UxNQjn2dz7XHmrazY1eKUTevPau9lKGzyqkIKsHJz
+         xhu+oklpB3yCcdLxDq7imFj360E56IlRR0GzWAblEqTLSieIS45Y4J7FeTnUz28JQvwk
+         TnfSzLJHSYgY+OzHFa23x6/C9VOKV/Ky70iSNl3ww184OVy8KtEEtUIzGiyUCbdrsz27
+         p8+A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
+         :from:dkim-signature;
+        bh=mQCiijbo0eQBHz++aJvJKFTp0qfQjc7dl/lKA2v1++Q=;
+        fh=s51j2jmFxUuEB78e0MevH4DXAxBKcrP1pv+9Osu3NqY=;
+        b=X3NmsM8KUsHVxHsaWmyeMFm04ttwXYC5eixcqduJcJQYB4kLpYzSs/tv2I88PdmHPu
+         66BG7iuxAVD4YkwCp4i9Ro9qBLBTZ9aubzumI0vEu8e7ha77SqumPKNS5rXn8mCbmRPw
+         CXBNdPySeSeQfoWSH/ZgQjE3i0KbW+dW8RCuhuPmrWL2Fa4B08x9JCFi7SDiptzjmiCN
+         Yif6VvikiHyX8mz/uBw6m/8Kqund3MxRe+UEDF6AWe9CDqGh9F6+qr/xUr5vDfrcbuXj
+         8y9scXig3T5uaKEmm7enYU5gWOJYY5UNZzeF8CkXDZweAOmH+G/cCa4NNVDti6NeSWD5
+         L4Ig==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797519587; x=1798124387; darn=vger.kernel.org;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797519895; x=1798124695; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=e+MqWiPcH8XUj2+ww1wg5WEmPk9RB4Sphh7JzIJvdmg=;
-        b=Vd9n2ernASK/I4zQMxYNWC4R800jP+9tRnVkgsYTYUnGbOKLfx0Udiuc/QHFy9oWAe
-         p9WI1SfxpprF5Xnv2l5uU5v6mcBPhHPpvIxs03ZFllhGuVd/iiF0VIsPA+9e2SpWt/Qp
-         r53EYXcYkkLFvH7D/SaVbRmOlk+V9Qq7TXJmCYET3fUxPSh2N0X43jCWz40hyj6r9Xb7
-         HRRm+dZ2m7lX7IhVM3CNs7fMidmJ3e5+LdQUSdNkZxfr6bhTDxZjtRKRVJzmjg/Btn3D
-         gcFfENrIAlM65wX2q/A7cnpoxo8AoEHaMknK+CrDl/QYS2wqSJgaOWcRCLXavbyd7j8i
-         RtQg==
+        bh=mQCiijbo0eQBHz++aJvJKFTp0qfQjc7dl/lKA2v1++Q=;
+        b=04nxGNzgMghjVO6SBfJYglPhYqRhHjJp+5UNrVuC/BLnPAnq6R6yEXY41WN5uXf4e5
+         GXZiqxgbS8HjOoti7VR/KebheyX77NtlSKP179NaLeAJ/OJqMnMRFytsOTCc15YHw0yE
+         KmRtUpo6ASZrbnnr2a2vGpjl8xfiqHc7gvwPvTuWmmpJTJur2AoMaK5udW3O/m8AcgF/
+         y9V5JLBChfHiMIFv1fMetDFaan9gJfHl3jSgbGX3o7/unEEziVC67oghn3Moq9Ag2G08
+         hbZ0EOCBEUwZmDK8ImZFROFl8iU4eqyw7JUmaUyV6GVoivdAnxLoxIvnWjHWAhKlBkjM
+         RyBw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797519587; x=1798124387;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797519895; x=1798124695;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=e+MqWiPcH8XUj2+ww1wg5WEmPk9RB4Sphh7JzIJvdmg=;
-        b=haT9e7ix8UthV6igO/vi4N6T6paqp9CipI+qXyafL3kK+T9Q5yvt9Z12kyS+yUZjrT
-         8DstHNQ6XYefTRV+nF1YMKXwW5aYGkzcXhG3tO47Thftgri2PydLwo1aZOaKQNwRCvBG
-         z10VRoF1h/gn7nnVGi9TRiFFHCcd/Jjc/7YkihFnFMREs4H/Oj7Qp4JuBeaR8p6cfpN5
-         x9skzfPkqXYidhqxs1xSQFIoNkLeGrIKXci3KXAGjZ0LFSEmBUP7h/UuvN4y7ZKWXVBO
-         KY1w1O+nxatB4kRJ2KMV5QnohK5NvhFGVieW4WNuZJFBaTEKUt3epfmt57jo8yY1LMC5
-         KhEQ==
-X-Gm-Message-State: AB4q+uEPxwOhSKiiAtiTgGsABxt+w/ZHa8J4ZntaYN/ajr/+Tx1k5Oxz
-	V1nDqXalkVLRsfa6jneiQNokYnp8xvMVtb0eVE6rvayFkKmPF4uqVSuDPXqri8Yq/WsFCOmAEtX
-	Pnc0V8kveOYaJNzoaSxJOPufd4v/D9dQ4flbxnASz46Hs+y0DDbr8Fjw0EWvJgQwYbqc7a/dEGq
-	j8oy1m+T3yrj2XWRF3VcNCeE2VnpM83xwvyN2yAuwOoX5AMvQ=
-X-Gm-Gg: AZFdTZcmwTro8ZWPSu13qcPuQZahbJGgfY8nMZQ970qFH+0BaCOoscc6HL5L3Pw7KX2
-	31pq7ifjKy/0KXT3zFt5U2K2p6Ex57Hk5xVePRPWAK9w5/WuRV/YVyPG9T464tgQA+j+CcOTVke
-	W5CBajQR/fvz/CvU3Wn3mcZrJoAK35u5+C87AB4rWSZlIfVB8E5YYJkPpdaEyNqRUL9voK3MWSY
-	fHmsPRh1dx3NJVEKZ40ry4CLkDQZbF+D0N//gv3S6Kj1UrtKTrKKYwsAj8Ocr7SQ4RgzMy2bGCe
-	scILp5nMAELZTYt1fzvOmmNvRvByY3U9AeFHPevkbeNzQtogL0e0s5/n2OORer7O+K3Okq/yQfK
-	0gFbSwBXa1lnBQ9/Q4KEyCs3KuKQFN/2J8eS3/oCPWgZgrJCFu5VqMIneLn3Hu9TJooqqXx62lP
-	FwTc6jO/r62TMreg==
-X-Received: by 2002:a05:600c:e551:b0:4bd:8449:7903 with SMTP id 5b1f17b1804b1-4bd9e0dabf2mr29582475e9.28.1797519586831;
-        Thu, 17 Dec 2026 06:59:46 -0800 (PST)
-X-Received: by 2002:a05:600c:e551:b0:4bd:8449:7903 with SMTP id 5b1f17b1804b1-4bd9e0dabf2mr29582035e9.28.1797519586265;
-        Thu, 17 Dec 2026 06:59:46 -0800 (PST)
-Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327ac1sm14587258f8f.36.2026.12.17.06.59.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 06:59:45 -0800 (PST)
-Date: Thu, 17 Dec 2026 15:59:43 +0100
-From: Juri Lelli <juri.lelli@redhat.com>
-To: linux-pm@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-rt-users@vger.kernel.org,
-	LKML <linux-kernel@vger.kernel.org>
-Cc: Tommaso Cucinotta <tommaso.cucinotta@santannapisa.it>,
-	Paolo Valente <paolo.valente@unimore.it>,
-	Andrea Righi <arighi@nvidia.com>, Phil Auld <pauld@redhat.com>,
-	Juri Lelli <juri.lelli@redhat.com>
-Subject: [ANNOUNCE] Power Management and Scheduling in the Linux Kernel IX
- edition (OSPM-summit 2027) - save the date
-Message-ID: <ayP434R9t1GiSUGS@jlelli-thinkpadt14gen4.remote.csb>
+        bh=mQCiijbo0eQBHz++aJvJKFTp0qfQjc7dl/lKA2v1++Q=;
+        b=BBM0PjEUKK3+ohggSI1/mjllf9PGkTt/2mwpJcsTpoy9CwxT22QKrMxXsmZx7Ajg54
+         59gxv1wL+oyTf+OfcDDUENjSPNYFu3oPmI5RvOegx9XXD3D9709NL6pPoTCD27pe24Iy
+         Cgxymi2IO/z1Clvc0i5XT4OfjnDDmLnrrkK1ry4/KhxrZl2ScmXe6PSTUPfmh5FbkNXo
+         RQsr0aSIHwW5kfODXUxgIxH3BrOrbW2RqP6LbQpoGsBUE5n/7eN92F5wlJWUJ3vfmp7m
+         Y6aqD6eXT8Tn1/F5a2960ZKOEolALnFDJe6vuSuis39hw19PzH8lM2N78NqxRqBlDHcU
+         coAg==
+X-Gm-Message-State: AB4q+uFArgEkQrTEK0JPsFwg800NceXlxn9k/eL7Kv0ZCe3QgZ7ESUvW
+	/FQU5GxFPqCJNu88JMi4Xu5E/W/b8d0XCfH8/ZVtYYCDjIjz8s+7+OVx9GYK8I6MhalhTg+N92b
+	kpiaxTU/CBOJV4d4z8kgiVndLPZGmZYk=
+X-Gm-Gg: AZFdTZd/hyCSBaq68MATrk/hf97PDsrCIS9ASeofGUdjTx3O+Ccn4jU1N1Y0FGBxEwb
+	wC3wpslWS4xnlZjelVJIUeRGl8g53QatJ3Ki+VAJBEHlstjJEof8e1ZzWpqIuGIFzKaGCB3iKYy
+	ryG9o94pou8GT6Mt/jiYmDINK9VJC4ipVkBaF3apbzr58osTWdiJoWuU/Pcc3x2Y221xG3UmThL
+	siNCTfbaEZThKXMMopvZmsJbLuWrTGHwsDbKgRF/4ESQO35Z7hTSQDMohXS1rOWlF+f7yzq480H
+	8pme5/xR3LMOJ2Ef5kA6eFsXvXKrM3Rfvg0+baV2BqwfsB4VXX7fy2pxLoBXuZYC6gKfhKnfP4S
+	W01h9OznXj6Wb32QbpO23cn5g9VHuDE24nIQYqRRkQRzSVqv/3GVNG506dA==
+X-Received: by 2002:a17:907:94c3:b0:c55:93b8:9de5 with SMTP id
+ a640c23a62f3a-c56a3279777mr147838766b.1.1797519895311; Thu, 17 Dec 2026
+ 07:04:55 -0800 (PST)
+Received: from 351440826816 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 17 Dec 2026 09:04:54 -0600
+From: German Pacenza <germanp1982@gmail.com>
+In-Reply-To: <20261217-sound-autosuspend-fix-v1-1-b1ff6cbdc36e@kernel.org>
+References: <20261217-sound-autosuspend-fix-v1-1-b1ff6cbdc36e@kernel.org>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -117,87 +107,100 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Date: Thu, 17 Dec 2026 09:04:54 -0600
+X-Gm-Features: Aa3M54ojIbLSCUWpo62j1Qr8Q3w0O1pXGctgvLW-lC5CiJAYeM2WemOzMLd2drw
+Message-ID: <CAMkDn1nu7V5oib=vb8yV5hsXdLRZF3QTtME878m3YcOogyRaNw@mail.gmail.com>
+Subject: Re: [PATCH] ALSA: hda: ensure PM runtime autosuspend is enabled on rebind
+To: Joshua Crofts <crofts@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, Joshua Crofts <joshua.crofts1@gmail.com>
+Cc: linux-pm@vger.kernel.org, linux-sound@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Power Management and Scheduling in the Linux Kernel (OSPM-summit) IX
-edition - save the date
+Joshua Crofts <crofts@kernel.org> writes:
 
-May 3-5, 2027 - UNIMORE, Modena (Italy)
+> Since commit d1706f9da9f4 ("PM: runtime: call
+> pm_runtime_dont_use_autosuspend() on reinit()"), driver core disables
+> autosuspend on driver exit (unbind or probe failure).
+>
+> For HD-audio codecs, autosuspend is configured by the controller via
+> snd_hda_codec_set_power_save(), not in the codec driver's probe() callback.
+> When a codec driver is independently unbound and rebound (for example via
+> sysfs reconfig), snd_hda_codec_cleanup_for_unbind() calls
+> pm_runtime_disable() so pm_runtime_reinit() clears use_autosuspend, and
+> snd_hda_codec_register() later re-enables runtime PM without re-enabling
+> autosuspend.
+>
+> As a result, pm_runtime_put_autosuspend() suspends the codec immediately
+> on every PCM close instead of waiting for the configured autosuspend
+> delay, causing repeated resume delays during PCM probing (e.g. ~10 s
+> PipeWire/WirePlumber startup delays).
+>
+> Track whether autosuspend was enabled via snd_hda_codec_set_power_save()
+> and restore pm_runtime_use_autosuspend() in snd_had_codec_register().
+>
+> Fixes: d1706f9da9f4 ("PM: runtime: call pm_runtime_dont_use_autosuspend() on reinit()")
+> Reported-by: German Pacenza <germanp1982@gmail.com>
+> Closes: https://lore.kernel.org/all/CAMkDn1mSpwRn8Aggg-rbDh+Ck8YC72g8LvkuMF5738nJBHurGA@mail.gmail.com/
+> Signed-off-by: Joshua Crofts <crofts@kernel.org>
+> ---
+>  include/sound/hda_codec.h | 1 +
+>  sound/hda/common/codec.c  | 6 ++++++
+>  2 files changed, 7 insertions(+)
+>
+> diff --git a/include/sound/hda_codec.h b/include/sound/hda_codec.h
+> index c7f29ad64e02..1a609683950c 100644
+> --- a/include/sound/hda_codec.h
+> +++ b/include/sound/hda_codec.h
+> @@ -253,6 +253,7 @@ struct hda_codec {
+>  	unsigned int dump_coef:1; /* dump processing coefs in codec proc file */
+>  	unsigned int power_save_node:1; /* advanced PM for each widget */
+>  	unsigned int auto_runtime_pm:1; /* enable automatic codec runtime pm */
+> +	unsigned int use_autosuspend:1; /* restore autosuspend on rebind */
+>  	unsigned int force_pin_prefix:1; /* Add location prefix */
+>  	unsigned int link_down_at_suspend:1; /* link down at runtime suspend */
+>  	unsigned int relaxed_resume:1;	/* don't resume forcibly for jack */
+> diff --git a/sound/hda/common/codec.c b/sound/hda/common/codec.c
+> index e367cc1c6e78..296e923fa34f 100644
+> --- a/sound/hda/common/codec.c
+> +++ b/sound/hda/common/codec.c
+> @@ -818,6 +818,10 @@ void snd_hda_codec_register(struct hda_codec *codec)
+>  		return;
+>  	if (device_is_registered(hda_codec_dev(codec))) {
+>  		snd_hda_codec_display_power(codec, true);
+> +
+> +		if (codec->use_autosuspend)
+> +			pm_runtime_use_autosuspend(hda_codec_dev(codec));
+> +
+>  		pm_runtime_enable(hda_codec_dev(codec));
+>  		/* it was powered up in snd_hda_codec_new(), now all done */
+>  		snd_hda_power_down(codec);
+> @@ -3447,12 +3451,14 @@ void snd_hda_codec_set_power_save(struct hda_codec *codec, int delay)
+>  		delay = 3000;
+>
+>  	if (delay > 0) {
+> +		codec->use_autosuspend = 1;
+>  		pm_runtime_set_autosuspend_delay(dev, delay);
+>  		pm_runtime_use_autosuspend(dev);
+>  		pm_runtime_allow(dev);
+>  		if (!pm_runtime_suspended(dev))
+>  			pm_runtime_mark_last_busy(dev);
+>  	} else {
+> +		codec->use_autosuspend = 0;
+>  		pm_runtime_dont_use_autosuspend(dev);
+>  		pm_runtime_forbid(dev);
+>  	}
+>
+> ---
+> base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+> change-id: 20261217-sound-autosuspend-fix-012ddcbf7381
+>
+> Best regards,
+> --
+> Joshua Crofts <crofts@kernel.org>
+>
+Applied this patch and fixed the issue.
 
-.:: SAVE THE DATE
+Tested-by: German Pacenza <germanp1982@gmail.com>
 
-OSPM is coming back to Italy!
-
-Please note that this is a "save the date" announcement only. The call
-for topics and registrations will open in early 2027. More details will
-follow. Stay tuned!
-
-.:: FOCUS
-
-The IX edition of the Power Management and Scheduling in the Linux
-Kernel (OSPM) summit aims at fostering discussions on power management
-and (real-time) scheduling techniques. The summit will be held at the
-University of Modena and Reggio Emilia (UNIMORE), in Modena (Italy), on
-May 3-5, 2027.
-
-We welcome anybody interested in having discussions on the broad scope
-of scheduler techniques for reducing energy consumption while meeting
-performance and latency requirements, real-time systems, real-time and
-non-real-time scheduling, tooling, debugging and tracing.
-
-Feel free to take a look at the reports from last year's edition:
-
-https://lwn.net/Articles/1078697/
-
-.:: FORMAT
-
-The summit is organized to cover three days of discussions and talks.
-
-The list of topics of interest includes (but it is not limited to):
-
-- Power management techniques
-- Scheduling techniques (real-time and non-real-time)
-- Energy consumption and CPU capacity aware scheduling
-- Real-time virtualization
-- Mobile/Server power management real-world use cases (successes and
-  failures)
-- Power management and scheduling tooling (configuration, integration,
-  testing, etc.)
-- Tracing
-- Recap/lightning talks
-
-Presentations (50 min) can cover recently developed technologies,
-ongoing work and new ideas. Please understand that this workshop is not
-intended for presenting sales and marketing pitches.
-
-.:: SUBMIT A TOPIC/PRESENTATION
-
-Important dates and instructions on how to submit topics will be
-announced with the call for topics in early 2027.
-
-.:: ATTENDING
-
-Registration to the event is mandatory and is scheduled to open in early
-2027. As in previous editions, we aim to keep attendance free of charge.
-However, a small registration fee might be necessary to help cover the
-costs of organizing the event. Further details will be provided when
-registrations open.
-
-.:: VENUE
-
-OSPM27 is hosted by the University of Modena and Reggio Emilia (UNIMORE)
-in Modena, Italy. We appreciate UNIMORE's generous support in providing
-the venue. Further details about the venue and logistics will be
-provided in subsequent announcements.
-
-The summit is organized by and for the open-source community, and
-everyone is welcome to take part in an open, collaborative environment.
-
-.:: ORGANIZERS
-
-Juri Lelli (Red Hat)
-Tommaso Cucinotta (SSSA)
-Paolo Valente (UNIMORE)
-Andrea Righi (NVIDIA)
-Phil Auld (Red Hat)
+-- 
+German Pacenza
