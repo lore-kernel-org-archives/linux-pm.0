@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797514150;
-	b=aMX2XNuzTb9lPbdxg0T1rMFbfrdbGANgqbmXM9o30qT1KUQSzXoR7KmpD8JQarcvYr6I
-	 Q/A1kl9SCNdwxGvseADZqtIey/PlmgZbz8XK+MYTFkcfmv3ywsILA3RUPvJz37WUkysgD
-	 MLFu2isQQQhGU/Cd4L9Ro8BfblTYrU8YIm4Xkym0oaIp8EpSh5KrXU8RRWqEi3Z52zMb/
-	 U3lFgOLRU6j/dSHzVMHRtETclulJTvBsxtzHFlMNpPoXy4Yb+9xfezTrGOgLI4ymPRRm7
-	 7p5b/pJuMPw8U+xfVm6sSmWhzf03w5VdtpVRxdQc+yFPgytvrCUpsQ6aAETL9Ilx8Ng==
+	t=1797515829;
+	b=BFbSEYcSHNyNEL0No4Ezb+Qg31admh7EDdUk34u4qwdwG1lkh6PMW5Kjv9GvuoaWh7TV
+	 ARKhSuD42PSNe3sH1qxTk4Wg70axik3L/Yn+ZCLxxZOv89E5fYenUcHO7Tlld+TtpnnGe
+	 XKMfd+k4/IWAKXFNraqFX1gfql/Tix9+tuBmlG/Trr41thDUNe9S6UaiZ0zG1flnMsPMc
+	 cz5cxv1P3WLkIoPFG31TSxEdJcq+pJCMjrG+EX0x9K25wVsktgUzWZG0amts4m5RoyYUh
+	 CI5SpKYklLObT94DqfvMFzHN5nPW/De8mA5QEiUXZ+7uwcp3w80t3NbcTZf8zPddvqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514150;
-	h=Received:DKIM-Signature:Content-Type:Message-ID:Date:MIME-Version:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To;
-	bh=mhpapJj6GLKLrXK1CE20SddtPWfMfvJbTKJMc9CwsBY=;
-	b=xlNldxIZT/orit5TPO8kH9xq+sl+YlzNRM3d5uBx2Iol11TyGP7Laln6wd4nVqDGFg0f
-	 26ZlXQuE4DzSL76cGzjtn3RkEOI7rU4P6I6y0vBfEKhfmRtRrauYvO+h4DNACLNrsxgCl
-	 eEULoHjGSoTa3d9+MUsmDd65y9dnu2JuyQ9HIWLxPZl0LXduLvg3p39uLAckPLhKZcKJO
-	 W0/JGDDN4Zd19e8C4g7ttTYP2OmmdfjLVzrFtvik1lH5YrHdityLc3ZhyOswokhMZDBA0
-	 kUwPTyc2bo/rtLPDkxX3ZCE6olpgLVvQPMcjAH0jHlI66zpk3iyxSoDu6OxK1lJ6Xag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515829;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=85K4zwbiKxu77R1pJ41w6vqE2PzySUJOeTWxZxRo960=;
+	b=frjJbovfCouiuhGOdq5NSKQUZrtbjj7SlguzqiTwVKrwCNGNgk+HYmrhuCCAXH2wsIH8
+	 cwOpM/oJPeg2eZwmPKaxsoWuTOZ5z0VVxj/jrFNuT7qMnUmv7eRoL3a4Ia+Yx8kfVyF7m
+	 GwP77IEqjeELRXXipBoPWHd9d4ymWQ3wNafaCbeJxsNYipzeu4vIxjI53NZQ0lSbI7Qdg
+	 i0MHGL0XhuapU9sb7Dbc5g9q0LuuBX5gij+sYO53CVcsvbE1I5esZxWtIAq5udeBKAQZb
+	 iCWhRzaocJUMmBPZpCU7MkHRcMvkqyEJCJOSE8IboaItLt6BOoXauzCUx3yBhOGy9tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DHzr8Hk3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhcNDvNF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 496EC606A323;
-	Thu, 17 Dec 2026 13:29:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67B6F606A31D;
+	Thu, 17 Dec 2026 13:57:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DHzr8Hk3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 664EE1F01565;
-	Thu, 17 Dec 2026 13:29:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhcNDvNF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 979EE1F00936;
+	Thu, 17 Dec 2026 13:57:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797514150;
-	bh=mhpapJj6GLKLrXK1CE20SddtPWfMfvJbTKJMc9CwsBY=;
+	s=k20260515; t=1797515829;
+	bh=85K4zwbiKxu77R1pJ41w6vqE2PzySUJOeTWxZxRo960=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=DHzr8Hk3ulK16Yd9uciuf2UrygC8u0pQoTNtV/+0UXYqr7j0NnP+7rMkV+cXtRjbl
-	 UrnupNz7nfO0fTmAUCWpuv7hzaoxHpAK14P+7FXwYg45nndpvpSbZplg6JAqPIX3ea
-	 UuqoOyjgbJEUH1bNiCMqhUoR9rH262bkubaJQU5ECEr35301uIu1tfU8zvBC2TmBHT
-	 NBxvww2xWfzOnm42/xM7DaPHaibQGFCQp7FNeiKw4UkTOFVrTVxlT0zXadyoaDcA4i
-	 zKbs0GTvWIJsMC+bfPwRycMLFD5aIkGy4hE7Nq5t7jkA3sP7SmyvNd7Wy/7HwYHSDB
-	 PJqx6UuDWSFLQ==
-Content-Type: multipart/mixed; boundary="------------PBAqTLlhRfNAjqiw2vjusvvE"
-Message-ID: <70034779-ba76-4797-ab19-aa464fed68f0@kernel.org>
-Date: Thu, 17 Dec 2026 14:29:04 +0100
+	b=PhcNDvNFdL1sWokSdVAF+lES1LH4ulTwvpoo63jKeZ9ndykPZjogJAiuRus64FYIC
+	 8Pyn6jKW0dKZPzcESehlh2XEYPISkhl49aaSp5IbHCU9040116nnxkMUOSzs4Di1Gf
+	 YOXdPDpXweKBqfJMNqC4NluvJGPRLJmmriJpa1jpy+vmhsqnByhmzEZBqYSnDXGztW
+	 OmMbRY1HMorKIi+cKpvEr1O/VARL6K1OkrexW59Eig2Pxf8YGssAolgpDCq8bV/r7/
+	 iy+E1K11DTLsNrYwNqvPPbrsDNh5ky7WsxkDhIU/V/N8K6rA/xYz588n9vnduLdIjY
+	 7QNVIYo6np3Zg==
+Message-ID: <71f844ed-6325-4b6a-8c88-e8cd620d807a@kernel.org>
+Date: Thu, 17 Dec 2026 14:57:01 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -51,99 +51,97 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [REGRESSION] PipeWire startup delay after d1706f9da9f4
-To: German Pacenza <germanp1982@gmail.com>,
- Thorsten Leemhuis <regressions@leemhuis.info>
-Cc: linux-pm@vger.kernel.org, driver-core@lists.linux.dev,
- regressions@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>
-References: <CAMkDn1mSpwRn8Aggg-rbDh+Ck8YC72g8LvkuMF5738nJBHurGA@mail.gmail.com>
- <6bf3c23d-b6a3-4932-8cdc-a6956191bb9e@leemhuis.info>
- <5183fe3d-766f-43b5-aebd-e47b2358b1c1@kernel.org>
- <CAMkDn1m_GAsunRW__EvDL-3nyedviArhc+M-3WP1awi_kuwXWg@mail.gmail.com>
- <56abfef7-b463-4800-97dc-f6f53204206c@kernel.org>
- <CAMkDn1=U0uMOODsjPz6q9rJUV1ezFtuvaBEpLbAGT2pyHYUNPQ@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/6] dt-bindings: interconnect: add Qualcomm MSM8998
+ NoC
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Georgi Djakov <djakov@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Vladimir Kanishchev <grenudi@gmail.com>
+References: <20261217-msm8998-icc-v2-0-b1179274bd6c@oss.qualcomm.com>
+ <20261217-msm8998-icc-v2-1-b1179274bd6c@oss.qualcomm.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
-From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <CAMkDn1=U0uMOODsjPz6q9rJUV1ezFtuvaBEpLbAGT2pyHYUNPQ@mail.gmail.com>
-
-This is a multi-part message in MIME format.
---------------PBAqTLlhRfNAjqiw2vjusvvE
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261217-msm8998-icc-v2-1-b1179274bd6c@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 17-Dec-26 13:40, German Pacenza wrote:
->> Hi German, sorry for the late reply.
->>
->> Thanks for this. One last check - could you run the following commands on the bad kernel
->> and the reverted kernel?
->>
->> grep . /sys/bus/hdaudio/devices/*/power/control /sys/bus/hdaudio/devices/*/power/autosuspend_delay_ms
->> dmesg | grep -iE 'hda|snd|reconfig'
->> cat /sys/module/snd_hda_intel/parameters/power_save
->>
->> Thanks!
+On 17/12/2026 04:13, Dmitry Baryshkov wrote:
+> The MSM8998 interconnect provider driver has no device tree schema, so
+> the provider nodes it binds to can neither be described nor validated.
 > 
-> Sure:
+> Document the eight MSM8998 NoC devices.  Unlike the older RPM
+> interconnect bindings, the bus clocks of these providers are RPM
+> resources handled by the driver itself, so only the interface clocks
+> appear in the device tree.  The MMSS AHB NoC has no register range of
+> its own - it shares the register space of the MMSS NoC - and is
+> therefore described as a child of the latter.
 > 
-> ------------------------------------------------------------------------------------------------
-> GOOD 7.3.9 (from manjaro)
-> 
-> $ grep . /sys/bus/hdaudio/devices/*/power/control
-> /sys/bus/hdaudio/devices/*/power/autosuspend_delay_ms
-> /sys/bus/hdaudio/devices/hdaudioC0D0/power/control:auto
-> /sys/bus/hdaudio/devices/hdaudioC0D0/power/autosuspend_delay_ms:10000
+> Co-developed-by: Konrad Dybcio <konrad.dybcio@linaro.org>
+> Signed-off-by: Konrad Dybcio <konrad.dybcio@linaro.org>
+> Tested-by: Vladimir Kanishchev <grenudi@gmail.com> # Pixel 2 (walleye)
 
-Excellent. This narrows it down to the behaviour of the sound/hda, as autosuspend
-is configured on the child codec device and the codec driver can be unbound and
-rebound via sysfs - which causes pm_runtime_reinit() to be called - only for it
-to re-enable runtime PM without re-enabling autosuspend.
+Please drop the tag, not applicable here.
 
-I've attached a patch that should resolve this issue, can you please test it?
-If all goes well I'll send it to the sound subsystem.
 
-Thanks.
+> +  interconnect:
+> +    $ref: '#'
+> +    description:
+> +      The MMSS AHB NoC shares its register space with the MMSS NoC, so it is
+> +      described as a child of the latter.
 
--- 
-Kind regards,
-Joshua Crofts
---------------PBAqTLlhRfNAjqiw2vjusvvE
-Content-Type: text/plain; charset=UTF-8; name="sound_autosuspend_fix.patch"
-Content-Disposition: attachment; filename="sound_autosuspend_fix.patch"
-Content-Transfer-Encoding: base64
+Valid comment from Sashiko. Either MMSS AHB is this device or the child
+of other interconnect.
 
-ZGlmZiAtLWdpdCBhL2luY2x1ZGUvc291bmQvaGRhX2NvZGVjLmggYi9pbmNsdWRlL3NvdW5k
-L2hkYV9jb2RlYy5oCmluZGV4IGM3ZjI5YWQ2NGUwMi4uMWE2MDk2ODM5NTBjIDEwMDY0NAot
-LS0gYS9pbmNsdWRlL3NvdW5kL2hkYV9jb2RlYy5oCisrKyBiL2luY2x1ZGUvc291bmQvaGRh
-X2NvZGVjLmgKQEAgLTI1Myw2ICsyNTMsNyBAQCBzdHJ1Y3QgaGRhX2NvZGVjIHsKIAl1bnNp
-Z25lZCBpbnQgZHVtcF9jb2VmOjE7IC8qIGR1bXAgcHJvY2Vzc2luZyBjb2VmcyBpbiBjb2Rl
-YyBwcm9jIGZpbGUgKi8KIAl1bnNpZ25lZCBpbnQgcG93ZXJfc2F2ZV9ub2RlOjE7IC8qIGFk
-dmFuY2VkIFBNIGZvciBlYWNoIHdpZGdldCAqLwogCXVuc2lnbmVkIGludCBhdXRvX3J1bnRp
-bWVfcG06MTsgLyogZW5hYmxlIGF1dG9tYXRpYyBjb2RlYyBydW50aW1lIHBtICovCisJdW5z
-aWduZWQgaW50IHVzZV9hdXRvc3VzcGVuZDoxOyAvKiByZXN0b3JlIGF1dG9zdXNwZW5kIG9u
-IHJlYmluZCAqLwogCXVuc2lnbmVkIGludCBmb3JjZV9waW5fcHJlZml4OjE7IC8qIEFkZCBs
-b2NhdGlvbiBwcmVmaXggKi8KIAl1bnNpZ25lZCBpbnQgbGlua19kb3duX2F0X3N1c3BlbmQ6
-MTsgLyogbGluayBkb3duIGF0IHJ1bnRpbWUgc3VzcGVuZCAqLwogCXVuc2lnbmVkIGludCBy
-ZWxheGVkX3Jlc3VtZToxOwkvKiBkb24ndCByZXN1bWUgZm9yY2libHkgZm9yIGphY2sgKi8K
-ZGlmZiAtLWdpdCBhL3NvdW5kL2hkYS9jb21tb24vY29kZWMuYyBiL3NvdW5kL2hkYS9jb21t
-b24vY29kZWMuYwppbmRleCBlMzY3Y2MxYzZlNzguLjI5NmU5MjNmYTM0ZiAxMDA2NDQKLS0t
-IGEvc291bmQvaGRhL2NvbW1vbi9jb2RlYy5jCisrKyBiL3NvdW5kL2hkYS9jb21tb24vY29k
-ZWMuYwpAQCAtODE4LDYgKzgxOCwxMCBAQCB2b2lkIHNuZF9oZGFfY29kZWNfcmVnaXN0ZXIo
-c3RydWN0IGhkYV9jb2RlYyAqY29kZWMpCiAJCXJldHVybjsKIAlpZiAoZGV2aWNlX2lzX3Jl
-Z2lzdGVyZWQoaGRhX2NvZGVjX2Rldihjb2RlYykpKSB7CiAJCXNuZF9oZGFfY29kZWNfZGlz
-cGxheV9wb3dlcihjb2RlYywgdHJ1ZSk7CisKKwkJaWYgKGNvZGVjLT51c2VfYXV0b3N1c3Bl
-bmQpCisJCQlwbV9ydW50aW1lX3VzZV9hdXRvc3VzcGVuZChoZGFfY29kZWNfZGV2KGNvZGVj
-KSk7CisKIAkJcG1fcnVudGltZV9lbmFibGUoaGRhX2NvZGVjX2Rldihjb2RlYykpOwogCQkv
-KiBpdCB3YXMgcG93ZXJlZCB1cCBpbiBzbmRfaGRhX2NvZGVjX25ldygpLCBub3cgYWxsIGRv
-bmUgKi8KIAkJc25kX2hkYV9wb3dlcl9kb3duKGNvZGVjKTsKQEAgLTM0NDcsMTIgKzM0NTEs
-MTQgQEAgdm9pZCBzbmRfaGRhX2NvZGVjX3NldF9wb3dlcl9zYXZlKHN0cnVjdCBoZGFfY29k
-ZWMgKmNvZGVjLCBpbnQgZGVsYXkpCiAJCWRlbGF5ID0gMzAwMDsKIAogCWlmIChkZWxheSA+
-IDApIHsKKwkJY29kZWMtPnVzZV9hdXRvc3VzcGVuZCA9IDE7CiAJCXBtX3J1bnRpbWVfc2V0
-X2F1dG9zdXNwZW5kX2RlbGF5KGRldiwgZGVsYXkpOwogCQlwbV9ydW50aW1lX3VzZV9hdXRv
-c3VzcGVuZChkZXYpOwogCQlwbV9ydW50aW1lX2FsbG93KGRldik7CiAJCWlmICghcG1fcnVu
-dGltZV9zdXNwZW5kZWQoZGV2KSkKIAkJCXBtX3J1bnRpbWVfbWFya19sYXN0X2J1c3koZGV2
-KTsKIAl9IGVsc2UgeworCQljb2RlYy0+dXNlX2F1dG9zdXNwZW5kID0gMDsKIAkJcG1fcnVu
-dGltZV9kb250X3VzZV9hdXRvc3VzcGVuZChkZXYpOwogCQlwbV9ydW50aW1lX2ZvcmJpZChk
-ZXYpOwogCX0K
 
---------------PBAqTLlhRfNAjqiw2vjusvvE--
+Best regards,
+Krzysztof
