@@ -1,62 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524845;
-	b=cGROTcEhnjFHlZkRff+xYMD88LgUxluXLL6GZ/Qgo9zrU14yTVul4CZXc5mf+kmFWdWt
-	 DHicebPpvbDj73MKamMBcgwTdrA5wmewBlvfZaxsmylADclBFG2ve+lgwT46i1NFb8kxY
-	 Ml8+wxJl7BvkrZxF2bYUcXFjvCJjn9xAkB7kfLkN1owzknM5bP9FvzjHPyPAij9bn6ZMF
-	 VF8IskZ2u289CfblVcGusUCMkAj36zkGLdAUfoQiS2/ZtXhvuJBfdb5oQTgPldnWJL8PC
-	 +AeECAHb27ADbe9MzvzDAC+HhwHX2QVsT3Me5Fr04Xguu9apMGRcTXvcDDjIFbMTfCQ==
+	t=1797524853;
+	b=KhEdkJhI2otnElXE92X9WP0ztzxFRdTSBXF2azz4Xwz9P4UgZd90ZS4hUwTcFoR9C4mq
+	 A9rU2wBGkUCZ04nJWhiAnXQCfe0VuEZQZn4L/Ngfz9244EqG25KWKF7TVss1j/gQF3M1E
+	 NTlMWSGf7+ff6q0tH8SrArVVYhY5RHacmDQMpozNcNzD8Urc4BxwcJyH7EqakWQtZP+LO
+	 OczrcwO+usc5FIGQKB8mXuU5EiusU6ou5mA8XnwRHrRJ9Gz8mbi6tzKfdTFUlfkzV2UMe
+	 LPH7Zf2K2NrBaOdlsMc/Byb07vcBHpI2MH+8kgkWF0IY/6bH/OQwpak336CdjgnNKDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524845;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524853;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ZvoGBaZP2CJzRHgbBsK9dyad4UgG8z8XS5cMYl3OuQY=;
-	b=kEQeS/ctRHj5+OvRdyzTCkfsXWqcbPYeKkAcOcclO7X6PvYh5mxuhmv0xkHGFnwAKJlG
-	 Ak8UN0SQJDTzxh9zZL7QXOrPu1tK+xpJ+vKcFR7b7e2B/XKQkMadbv8wuhVwXDFZZaNpa
-	 pFymI8MeE1hMzcmEXNzgdftt1mtAPcZS4sIMyQx0KcW+gNO/7tRZXp7x7/BUmHb6kcxv6
-	 9ZXjyfszFqgXwFeGA2IHy8fqKGIbt3ifehNnSp34DN86+Sj41/RMOI/1X4aPtjCRrcWzU
-	 u74VIb8JXTNxBHRKvEYWZc3ZbhxrKsmoHnpim+wnQ7yDV2gc0hsl+j1RlIxV4XqFpXA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=wRY8S65yQtl1dyToZvJ7cE2zPL5YztsXGXr8tppKcN4=;
+	b=vaXG4LE+vMzO8GWLhqu8fudR8ocb8Ucs5or4X+iQ6IUdCmyOEgUn8pywAQi5RIoKYURl
+	 7HBeQmUvnC2t5SJOgfLSq5rrZTOmOeTpuIW/QHKvU7aHW28T+Px0Q3gCpgjyibqpJp+Ge
+	 XVnpEkLuc14Ag7K7QAwoFIZ2LIzoeo8eTmExcRpxYh75uJBJOWZMU1QBun0MWKdBUtZNL
+	 zAq6rXUGD/WvzbYmjfOIMdbvBEJ/4yAzYgzbjFzJFKcQl6amhSQTUujX9pkVt3U+zB63l
+	 LTgZQGMe0WmbdRVmHTU7UO4akhioLuje91OQy+VxINJm/u5fJmCuSQcXYSn9C8hO2oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OtZHyaoQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBUDu9BR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68844606A332;
-	Thu, 17 Dec 2026 16:27:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89375606A323;
+	Thu, 17 Dec 2026 16:27:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OtZHyaoQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF7DC1F000D9;
-	Thu, 17 Dec 2026 16:27:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBUDu9BR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A79AC1F000DB;
+	Thu, 17 Dec 2026 16:27:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797524845;
-	bh=ZvoGBaZP2CJzRHgbBsK9dyad4UgG8z8XS5cMYl3OuQY=;
+	s=k20260515; t=1797524853;
+	bh=wRY8S65yQtl1dyToZvJ7cE2zPL5YztsXGXr8tppKcN4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OtZHyaoQ1N4ErRXlsowSZ0oFrb+5ZrIaF6j0rUXJNIcWK0x6n6Wv0ETS2a0ymGbz3
-	 P54+MxLsNlOu2kZwuj+5eOo2TAnXksUUDkwAV02aC/f351wqr6acLJO7LIgqbqa95G
-	 1MbRz4dxP/3gyFVV4Q8Xlh0QszsKeI0MTtLiHClWRjujI/bNF5U1k5i9o8zISsn0s+
-	 TpmJfUPPZuMvaDreSkyQaxFUm5cPNI72CEUwlWHyqpc7b3xP6i38mXZ8s9fOxxUBgd
-	 4JtmWEkoEgGCwEgA+M5lx0mRkizbVds9dBf9CMQUu3FtJtnffehTshA36Z8+l0Wwen
-	 fQtBKCt83w1UQ==
+	b=TBUDu9BR9ssngCm6ZsA32SG5nIqiDXrfPsVQLvwMuI94m7LTTmubaagYTJmbMaKdn
+	 6vmPoG/JsFkaLoXLQbgE1JyDz83o8frAj6SKvnCAQPItPz0XL1xfxaVPWXbNqdQf9S
+	 ZLNAwHG7jsVF/vtvOk+4zIeyfblmF9a3BgxxAltuzyyMtPDfxF8wxAukDCxePEIQLp
+	 w8BKZzYjSyPYDF9uI1TmsunjHyDJgPIdkkjw1dUYKI8cYo9J3EBOBwSJDFMw/1TSkJ
+	 Z5HwzIt8whk1B9sTRWs5uQZhM4C/DioG0JetOeX//nFSFkNHYHHbdc5RRQFqUOt6LD
+	 n/UWw7JBt4RAw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
 	Daniel Lezcano <daniel.lezcano@kernel.org>,
 	Zhang Rui <rui.zhang@intel.com>,
 	Lukasz Luba <lukasz.luba@arm.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	linux-renesas-soc@vger.kernel.org,
-	linux-pm@vger.kernel.org
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Peng Fan <peng.fan@nxp.com>,
+	Pengfei Li <pengfei.li_1@nxp.com>,
+	linux-pm@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3 4/5] thermal/drivers/rcar: Disable delayed work and free IRQs on remove
-Date: Thu, 17 Dec 2026 16:25:33 +0000
-Message-ID: <20261217162622.3203486-5-lee@kernel.org>
+Subject: [PATCH v3 5/5] thermal/drivers/imx91: Return -EAGAIN when disabled in imx91_tmu_get_temp()
+Date: Thu, 17 Dec 2026 16:25:34 +0000
+Message-ID: <20261217162622.3203486-6-lee@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 In-Reply-To: <20261217162622.3203486-1-lee@kernel.org>
 References: <20261217162622.3203486-1-lee@kernel.org>
@@ -69,97 +71,84 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rcar_thermal_probe() requests shared IRQs via devm_request_irq() before
-allocating per-sensor driver data, so devres frees those IRQs only after
-rcar_thermal_remove() has already torn down thermal zones, runtime PM,
-and per-sensor state.  Furthermore, calling cancel_delayed_work_sync()
-while the IRQ handler is still registered allows a racing interrupt to
-re-queue priv->work, and an in-flight rcar_thermal_work() can re-enable
-hardware interrupts after an earlier rcar_thermal_irq_disable().
+When the thermal zone is disabled via imx91_tmu_change_mode(), the TMU
+is stopped and its runtime PM reference is dropped, allowing
+imx91_tmu_runtime_suspend() to gate tmu->clk.  Subsequent temperature
+reads via thermal_zone_get_temp() (which does not check tz->mode) then
+access IMX91_TMU_DATA0 while clocks are gated, risking an imprecise
+external abort or stale data.  The same stale read can occur during the
+brief registration window before thermal_of_zone_register() enables the
+zone.
 
-Record the requested IRQ numbers in struct rcar_thermal_common.  In
-rcar_thermal_remove(), first call disable_delayed_work_sync() on every
-sensor's delayed work (draining any running worker and preventing the
-IRQ handler from re-queueing it), then permanently disable each
-sensor's hardware interrupts with rcar_thermal_irq_disable(), and then
-free the shared IRQs via devm_free_irq() before unregistering the
-thermal zones and tearing down runtime PM.
+Track the current thermal device mode in struct imx91_tmu (initialised
+to THERMAL_DEVICE_DISABLED in imx91_tmu_probe() and updated in
+imx91_tmu_change_mode()) and return -EAGAIN from imx91_tmu_get_temp()
+whenever the zone is not enabled.  Because change_mode() and get_temp()
+are serialised under the thermal zone lock and imx91_tmu_change_mode()
+already holds a runtime PM reference while enabled, no additional
+runtime PM calls are needed in imx91_tmu_get_temp().
 
-Fixes: e0a5172e9eec ("thermal: rcar: add interrupt support")
-Closes: https://sashiko.dev/#/bug/linux-45588606-8892-47eb-8398-6b410ae17278
+Fixes: c411d8bf0699 ("thermal/drivers/imx91: Add support for i.MX91 thermal monitoring unit")
+Closes: https://sashiko.dev/#/bug/linux-366503cb-0dfd-43b0-9c97-f75af5382e66
 Cc: stable@vger.kernel.org
-Suggested-by: Niklas Söderlund <niklas.soderlund@ragnatech.se>
+Suggested-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v2 => v3:
- - Call disable_delayed_work_sync() first, then disable hardware
-   interrupts and free shared IRQs via devm_free_irq() per Niklas
-   Soderlund; add Suggested-by
+ - Drop redundant runtime PM calls from imx91_tmu_get_temp() per Frank
+   Li, add Suggested-by, and describe disabled-zone clock gating
+   accurately in the commit message
  - Rebase onto latest linux-next
 
 v1 => v2:
- - Rebase onto thermal/linux-next (no functional change)
+ - Track tmu->mode and return -EAGAIN from imx91_tmu_get_temp() when the
+   thermal zone is disabled
 
- drivers/thermal/renesas/rcar_thermal.c | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+ drivers/thermal/imx91_thermal.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/thermal/renesas/rcar_thermal.c b/drivers/thermal/renesas/rcar_thermal.c
-index af6d09a75bb6..f4e93052d81a 100644
---- a/drivers/thermal/renesas/rcar_thermal.c
-+++ b/drivers/thermal/renesas/rcar_thermal.c
-@@ -39,11 +39,15 @@
- /* THSSR */
- #define CTEMP	0x3f
- 
-+#define RCAR_THERMAL_MAX_IRQS	2
-+
- struct rcar_thermal_common {
- 	void __iomem *base;
+diff --git a/drivers/thermal/imx91_thermal.c b/drivers/thermal/imx91_thermal.c
+index 081e9f812886..b5d3d5850a1d 100644
+--- a/drivers/thermal/imx91_thermal.c
++++ b/drivers/thermal/imx91_thermal.c
+@@ -78,6 +78,7 @@ struct imx91_tmu {
+ 	struct clk *clk;
  	struct device *dev;
- 	struct list_head head;
- 	spinlock_t lock;
-+	int irqs[RCAR_THERMAL_MAX_IRQS];
-+	unsigned int nirqs;
+ 	struct thermal_zone_device *tzd;
++	enum thermal_device_mode mode;
  };
  
- struct rcar_thermal_chip {
-@@ -378,8 +382,14 @@ static void rcar_thermal_remove(struct platform_device *pdev)
- 	struct rcar_thermal_priv *priv;
+ static void imx91_tmu_start(struct imx91_tmu *tmu, bool start)
+@@ -111,6 +112,9 @@ static int imx91_tmu_get_temp(struct thermal_zone_device *tz, int *temp)
+ 	struct imx91_tmu *tmu = thermal_zone_device_priv(tz);
+ 	s16 data;
  
- 	rcar_thermal_for_each_priv(priv, common) {
-+		disable_delayed_work_sync(&priv->work);
- 		rcar_thermal_irq_disable(priv);
--		cancel_delayed_work_sync(&priv->work);
-+	}
++	if (tmu->mode != THERMAL_DEVICE_ENABLED)
++		return -EAGAIN;
 +
-+	for (unsigned int i = 0; i < common->nirqs; i++)
-+		devm_free_irq(dev, common->irqs[i], common);
-+
-+	rcar_thermal_for_each_priv(priv, common) {
- 		if (priv->chip->use_of_thermal)
- 			thermal_remove_hwmon_sysfs(priv->zone);
- 		else
-@@ -444,10 +454,16 @@ static int rcar_thermal_probe(struct platform_device *pdev)
- 			idle = 0; /* polling delay is not needed */
- 		}
+ 	/* DATA0 is 16bit signed number */
+ 	data = readw_relaxed(tmu->base + IMX91_TMU_DATA0);
+ 	*temp = imx91_tmu_to_mcelsius(data);
+@@ -222,6 +226,8 @@ static int imx91_tmu_change_mode(struct thermal_zone_device *tz, enum thermal_de
+ 		pm_runtime_put(tmu->dev);
+ 	}
  
-+		if (common->nirqs >= RCAR_THERMAL_MAX_IRQS) {
-+			ret = -EINVAL;
-+			goto error_unregister;
-+		}
++	tmu->mode = mode;
 +
- 		ret = devm_request_irq(dev, irq, rcar_thermal_irq,
- 				       IRQF_SHARED, dev_name(dev), common);
- 		if (ret)
- 			goto error_unregister;
-+		common->irqs[common->nirqs++] = irq;
+ 	return 0;
+ }
  
- 		/* update ENR bits */
- 		if (chip->irq_per_ch)
+@@ -244,6 +250,7 @@ static int imx91_tmu_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 
+ 	tmu->dev = dev;
++	tmu->mode = THERMAL_DEVICE_DISABLED;
+ 
+ 	tmu->base = devm_platform_ioremap_resource(pdev, 0);
+ 	if (IS_ERR(tmu->base))
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
