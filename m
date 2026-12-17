@@ -1,85 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797540146;
-	b=GL7+QlXVBtGE5QbBjwqGMBI7PO89Xs09fUNBzraIARCqqWsLssQe+lv4bezO3oK1ECnk
-	 bK7MSjO5hrV71OosGqi+fCKXTbl2kKhjf08l9NRWw2rHNOtXjsjwvASFFIMqgp4vmQjNf
-	 XalJpQrRNxFdQ3aYrjKAJmVag5KA51FV3GfiaSpIHH0+qfF/CAjfP0/ThvDRvf7Dj0PaH
-	 qJd5uAqPwwrd/ySNy/uCloDyJG+Y+E5hAOLUEXYuKo7B45T8p2qvLDiY2IB1MFvbRULTA
-	 S35syD4DpmblHIIDcSj9av/TDLVOkoHmWq9OvE0zGDNWPnYLX/8jRfOkzKTJyYkdskA==
+	t=1797540147;
+	b=JNbupTsar/JaU2uuMrfwyZHH1fO5ziYfcGM5vpuOp2186/pYJOjNMIhdGQO48P2dIC9b
+	 CM/6WDQEvsiaII1CvjqVE3QsmQ+kWUS3/tkgky4dhzPqpJeU0svnF2tLFkqDvu1w2QN/M
+	 Y6EtnJaRHkFkN5n6DWv+9vGlvL5oiw/OYdIpwYJroOPGRMBanfR3dzn36umLW5GPIAShO
+	 N/HGOPLczqJECPqzoyqc9izqgWvPwguIOJvhzwpwMsdu7iLpqyXecb6QdTfNF2T/Q7FLP
+	 Kg+uSN2WmILh6t1W1PXH3puJ1X2ipzHyfWsSWSyP2upw7G51ubaD+GF9+ghHDLp2Krw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797540146;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797540147;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=FnGifZAFZw06lgOCV+T+fCHhgER/6M+F4rjQml9OElc=;
-	b=W0C0eNinAoIsmT1G/mzl05p0gUS+Ogm3nBIoCpQs/W+D0ynZRXcpvzbVMuv2C6Bg7L2z
-	 ipsjLWTnhgnyE7cXWeM0SzsDI8iPeGjHM9SDMuzFXttTz6nDB/xZG9WdTuAjjDuDSEpmF
-	 YX3IqgeAm8J6OrGlnCH+tLOHei6sui2I5FYVWkJUSc/oUWwz/ynnK0uWeHBV+Qn6+AFBz
-	 woB2VpMtEcIXP6Nh9Vhwda3drTv6GQIpz/cnI6EsGqmy/AiiZljRUf/LXjCvBt66lxzwT
-	 EWpRhzFRNdWW9ucfjMy635bEHXRAfGjnXWsCxWHGbLTXkv/XTr+uF/LKfJAfxa7OVVg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=BGPGqOs1zzn0+2uuLooARem1r9tIv3v16Sgk4EZRVWs=;
+	b=2cZl/Tc1xkFqkHcUZr0xRqjuMj+JcXMmoI5wyo2QGl/gbimg6tMYTxQQiyqjCZN5xtFh
+	 AySLSvzVd3aDGKhF6nn91g+0a92rmR3JEjVutkr5AiHJA32Bp8lMHvhnEPpO0P1vkuouC
+	 YPYkjpycGkVQZvD9OhUncAnwFe4+Im+i7k/K7s6ZvH3gwh77JdyjiU5SpjnXEkZNvUtEk
+	 HGPw9CmslyZJBQVHXKSuS0Gs1pGZ3kPe7Yvo9VCSvf1oWjMjjAY4jFxVuZd+frh7gJvqX
+	 H5Zy7VCjdGqWix4Jw2SFW7JmK8+AyAGY3xpb6Ysge7HE1EKjwCkuokHaZa8Dp5vK0wA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="DmVwm/9H";
-	arc=none smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IO2lLCXF;
+	arc=none smtp.remote-ip=209.85.222.169
+Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 504F2606A32D
-	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 20:42:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 504F2606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 495CC606A684
+	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 20:42:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 495CC606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DmVwm/9H
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94de109e147so135578685a.1
-        for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 12:42:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IO2lLCXF
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-94c93485068so101959185a.2
+        for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 12:42:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797540145; x=1798144945; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FnGifZAFZw06lgOCV+T+fCHhgER/6M+F4rjQml9OElc=;
-        b=DmVwm/9H48yK8JVwLG4Q/B2cZ/HgPgEwlbTVSoX1HARU8jMQ9WmKd2afCfYF+5Vl6O
-         c3H/qNnqTq8YIdFcHvQ27v6rWTSoF/DUsgGMZsOlIV8qIoW512jb7MrbO5wG9e5Pl0cr
-         tt4YWaxX9h8JSb75O41i+wQGQE2FiTNmrVa5BPCLKseiEWsUiWHvsUh9h5m44OsEpKvS
-         SJTQYUDxf9oqNhN+rPZsVNIIMICYYJkUIafwigzB9Zw2ZswGHS/DeHUeMCgOAfBIuk2u
-         K5DBf9ZVIbdAMzIr5MDtOwuwGIsuSowuK8UPscXvoLzVDQGoIAi7dWA6v3WunJVsuuyP
-         pGCg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797540145; x=1798144945;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797540146; x=1798144946; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FnGifZAFZw06lgOCV+T+fCHhgER/6M+F4rjQml9OElc=;
-        b=CERpavluCUG4pXTMXn+Y338sVck84yp7ANYPJPgbVcXj7/TFaTnMQqtasI41lzJkYO
-         0RCct5m+m0/eCBY5ifUUFLxestbWy4SupIlYsJlg9K4H4YWTjRzVmlVb4olP3qPSeLsO
-         MT6OM6u3BjRII3OmkrPEIn4rjxv7nnsYrz5b4yNtHx0X48GERbSGzD90ESNsNE0PG4aL
-         ac5XvZaQ9sdZmGJozQcTGR8M0VLYRCyzrmetzBbqMtZ/rXKopoanFU1+WOXm1Sgi4DrE
-         MVLEwiP5iVrpHcKjhiK/w34e2CrVbx2eEmd/pv423Mm2TVYWKOoWtsY2grTkg9PdngIR
-         sGww==
-X-Forwarded-Encrypted: i=1; AL+hErFI4ywnDRXjfj9QqvO8316z3VWDLLzdwyhHTjfpidZuAByVG8yssya/Eqn3VazxAWx/hNtvW2hHOw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHAXUo0Nu0LCBLBKbez3KR0FMawr7hly5axsyx3GISqxFw6JPHx
-	6XZaEh0SHRBj9z9Capt24lAr3s0GcSkQEjOv6KDZZzlV0yIO6Da84LVY
-X-Gm-Gg: AZFdTZeo2l9Y8+PkV70oBiYXXPkNqnnXMevagg9yO+53Tif+F6+0FzV9wTRv6zBjcgp
-	cJDPr/JVCefesLRTORgZeuvZZ9l5PXMUn6o4xw3i8rYxSkzEeCz46Nik2VPdhWgFHceVtM7rDDl
-	GGvXY9jC1MGFXNiF7VJXGVddoWxgfJXab2kFhPA1q2b4h0tLwVCw8SeH8dGUKQNaWFbZl786GBw
-	G1uVqrVx+6jnXWc/Upr4/64YWe0No7M+HrUtrktLbtfrJA9DXkKYawy6nUZZXAfWtUP6HbUdFw0
-	dnIwXdb2WfX4NXUjzT1UmHx37cH2P/73oKnmx+PLKZnGSaIHAeXI47IFDgVH6ftoJBKdiMcv6e7
-	ngOPNs76b/uykBhP3nJzdnRpDy+Ke/ksdEQyBSxRbA4yPcIoCZTe4ah5uj/+9oJ8ETulCGvFZy4
-	8EF/noEh4M7CBptgxKBYnB3lO3+h1xbRgcE6G6yrWjmjnfn/rVBXOdCgihdJA3SfOgMQbz9HRxn
-	yH7U6Bb1otK3wga5v6LJ8jF+/WFIOMOqD+NLRvU80A57LZKikIWEp6oG7HNtc1b4VgsXbvDv8Iu
-	ifImxN+qAnL8Of2BQ7WOYMZiXc8M6OYQHhMoDEII+Aovo+ksIxJv2AB5HgZlk/uTGi9RdOvlijQ
-	nLpkGTC5u+H3M/nehVtXgdGU4AhdgVKkLiy5F2I/EMWRhkrmOPiam97+RVHWDR7XKMydMJp7AHu
-	3K5DlRFsZk8fRh/4lBSzOIZzkm0men6/0m0YfPZ/hIACilNvv7jnvtVHNo64NrybDvqVXSFf3i/
-	phW+W+qFtvyg4wO92vBYMx5+opazY09D41RiCMlUIoxs8htZ1bkAv9RAH9g0ta+GQ==
-X-Received: by 2002:a05:620a:178b:b0:94a:7620:2bad with SMTP id af79cd13be357-94f11ffed89mr536687485a.15.1797540145161;
-        Thu, 17 Dec 2026 12:42:25 -0800 (PST)
+        bh=BGPGqOs1zzn0+2uuLooARem1r9tIv3v16Sgk4EZRVWs=;
+        b=IO2lLCXFabn7h8JkAugcNeXExDLg9IUlbohCVTQZwU46zzpj2rVc6z50hcVwX8mzsL
+         28rcOamvhwi5BU3yG27oaR98lbpVNSpvGJDQ+Z7pYNvRu+1dXRbw6DpeIGsT8Nxz11JD
+         62yUUMOd07JhEIQpFbhxho3BlIXsWIfXr6cheqt9YTq+4IMdYIQ6eaTeoBC6WrDAzPTy
+         G1MLUW1SYE/kXt+uXIV9NYcbbFXEyZoGVTHUbq/pzE2TIvNQdmCRv7ke5HPv8Czzfzhi
+         Q9bieZcerH3uavgTTzdz+Ujg++/1EgjOcf6sBB5QPfbsVFXsk2VbkK0XrWh4/rIvPiG0
+         Vz5Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797540146; x=1798144946;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BGPGqOs1zzn0+2uuLooARem1r9tIv3v16Sgk4EZRVWs=;
+        b=l3SWDcrsvl1EN7bEuhVsO/FPUeFZBrWKNhaha5+PEu5QGjCCsH9rZJvrDrD9DWHF9+
+         +aUf2pEL3A6pJm6KZ+bsp6njknonsNGHwd5NzHslmK6vO1osnP/5R31oO9DUNophw3Se
+         4PlR8Ikw5tyXRV68Hvg/YH5EgeA6jI7jLW9002uYkZIEsSq0D9NZ+8avCFHlEtpuC8XB
+         LKgF0eLLbC6wtU2Bv3rfL3WvKLSsQwGLP0BdwYc5aZ8ENuOKh4M0k6KCjwlUMQc7SiG5
+         5XE2b3aKD5yRO1Cx1VVoeOnbCGqwpgMoQ95j8d6MT0nwRV0u1a66pV+pmNc0FCDnWs3k
+         T6fA==
+X-Forwarded-Encrypted: i=1; AL+hErH5UF/8/VAgy05ROKIB/jj8Kc1A/tlWteyLQFIclOYAJ3v4DpuFcPzO65fIvB4klXAx7TlRjEnVLg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEir72tBcFXDI3cDbb0vcs9zIBVgxpdVE5pcj96byrWQX+/irMI
+	09wFoq48uVry7dPPWAvIfy6fytdZTBkwNkG2sHyydGZBIEQWgG4cQJrG
+X-Gm-Gg: AZFdTZf1zGFgAo3ML00DMDAD8jEdWQp+quoHASlYt1XD4WptrT+K+Lw04Js6oRFwJqJ
+	d+Yej7JKx0sVH6C4jzCMSCSUtlDVqmE/8SkibjCzNLnnlP+2TwR13ecgNQOJc8XNJxuye5M1Evc
+	ZST47Dyo7UHNJQPgakQVqocM318rLRzdHaNG4X3LrsFPciLaT8J4k6u75oi0TBs3HOrnipPsGD5
+	m/L3fPpK7d30ZWMb4oP77Ep/0NpmxGUgHTyuxRvtGyxNbZNHj+QBpryER1eC0qHUdrzIspZ2fTm
+	C9pmlWdv+VykeqvNFAAvxxLtz1clkkFmXxgxgHQxMcSwJNpPJ+OtGLbk9D9Ifqd3nMHWS928+ig
+	pbMyR+6kt18Tbeg4J3H8pqUuWRz5lPkYgmDfGqsClCJVa9q3DfK7UiZYSdvPcA2NtkPpGDrCDEt
+	5xuK93hMpCHrDDzehAJyhqshEMZ9XNl/NyYtPQsyX9Fh+kRnOomV2kPEZLIeh16pKLxCShEnY74
+	vOc4nWl/tmECOOljzp7XJHirntQKSVj8zdUE7FAq8IKX5Ytu2GGmPCPvWGWZh20hYQr0y1eXmOV
+	K1A1dknCWMijAmPcaCTHhNG6P634IUzDENHtLNOOfpXeViPxM/x7RatD8MxJlFtCPysuTp7hQ73
+	MO3Fkie+iK3EBQdcFuytg3mIg1y6zEUscZT/5OBGJLqg+ec6rFXe7N6Cx3NC7O4nI/hbEP5qYDQ
+	SKvpt+qoJyo/vPwzKNEqSB9c8h9YX5xlGPkFbHpBjkKPP0BdkxK9ANSRaKcX6lzOKgQb/uoklpE
+	EsAQfVHw4/gNr4v3lBtge4Nh5mKFNuIAGVpY+cBMufCTz551IsW94JDoItnIDkqL7jUvJQRnbkP
+	XTTuPeWmIBw=
+X-Received: by 2002:a05:620a:6589:b0:94b:8a9:7aba with SMTP id af79cd13be357-94f1162180cmr367279185a.33.1797540146191;
+        Thu, 17 Dec 2026 12:42:26 -0800 (PST)
 Received: from LRMS.tailf8556c.ts.net ([2600:4041:5051:1300:ccc9:a930:d3d0:1d4])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d82361c3csm448055785a.39.2026.12.17.12.42.24
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d82361c3csm448055785a.39.2026.12.17.12.42.25
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 12:42:24 -0800 (PST)
+        Thu, 17 Dec 2026 12:42:25 -0800 (PST)
 From: Jesse Casco <jesse.casco@gmail.com>
 To: Ulf Hansson <ulfh@kernel.org>,
 	Bjorn Andersson <andersson@kernel.org>,
@@ -95,10 +97,12 @@ Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	linux-arm-msm@vger.kernel.org,
 	linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/2] clk: qcom: gdsc: Unwind power domains when registration fails
-Date: Thu, 17 Dec 2026 15:42:21 -0500
-Message-ID: <20261217204223.54227-1-jesse.casco@gmail.com>
+Subject: [PATCH v2 1/2] pmdomain: core: Add devm_pm_genpd_init()
+Date: Thu, 17 Dec 2026 15:42:22 -0500
+Message-ID: <20261217204223.54227-2-jesse.casco@gmail.com>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261217204223.54227-1-jesse.casco@gmail.com>
+References: <20261217204223.54227-1-jesse.casco@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -110,43 +114,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-gdsc_register() leaves its power domains registered with genpd when a later
-step fails. v1 removed them by hand. As Konrad suggested, add
-devm_pm_genpd_init() and use that instead.
+Drivers that register several PM domains have to call pm_genpd_remove() on
+each of them when probe fails, and again on unbind. Add a resource-managed
+variant of pm_genpd_init() to take care of both.
 
-Patch 2 depends on patch 1. With Ulf's ack, both could go through the qcom
-clk tree.
-
-The failure paths were tested in QEMU with KASAN and lockdep, using fake
-registers and injected errors: 32 of 52 cases fail without this series, all
-pass with it. On an ASUS Zenbook A16 (Glymur, next-20261211 based tree),
-boot and one s2idle cycle show no new warnings, and unbinding evacc-glymur
-and av1ecc-glymur removes their power domains.
-
-Two existing issues showed up in testing and are not addressed here:
-- Unbinding evacc-glymur prints "unable to remove subdomain
-  eva_cc_mvs0c_gdsc", as gdsc_unregister() tries to unlink it before its
-  own subdomain. The domain is still removed.
-- Initializing the same genpd again after removing it triggers a KASAN
-  double-free of the device name.
-
-Changes in v2:
-- Add devm_pm_genpd_init() and use it in gdsc.c instead of removing the
-  domains by hand (Konrad)
-- Rebase on next-20261214
-- Link to v1: https://lore.kernel.org/r/20261110173354.41274-1-jesse.casco@gmail.com
-
-Jesse Casco (2):
-  pmdomain: core: Add devm_pm_genpd_init()
-  clk: qcom: gdsc: Use devm_pm_genpd_init()
-
- drivers/clk/qcom/gdsc.c   | 27 ++++++++++-----------------
+Suggested-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Jesse Casco <jesse.casco@gmail.com>
+---
  drivers/pmdomain/core.c   | 31 +++++++++++++++++++++++++++++++
  include/linux/pm_domain.h |  9 +++++++++
- 3 files changed, 50 insertions(+), 17 deletions(-)
+ 2 files changed, 40 insertions(+)
 
-
-base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
+diff --git a/drivers/pmdomain/core.c b/drivers/pmdomain/core.c
+index 467d6e6e3..5a0d168f8 100644
+--- a/drivers/pmdomain/core.c
++++ b/drivers/pmdomain/core.c
+@@ -2660,6 +2660,37 @@ int pm_genpd_remove(struct generic_pm_domain *genpd)
+ }
+ EXPORT_SYMBOL_GPL(pm_genpd_remove);
+ 
++static void devm_pm_genpd_remove(void *genpd)
++{
++	pm_genpd_remove(genpd);
++}
++
++/**
++ * devm_pm_genpd_init - Resource-managed pm_genpd_init()
++ * @dev: Device that owns the PM domain.
++ * @genpd: PM domain object to initialize.
++ * @gov: PM domain governor to associate with the domain (may be NULL).
++ * @is_off: Initial value of the domain's power_is_off field.
++ *
++ * The PM domain is removed with pm_genpd_remove() when @dev is unbound from
++ * its driver. By then the associated provider must have been removed, and the
++ * PM domain must have no subdomains and no devices attached.
++ *
++ * Returns 0 on successful initialization, else a negative error code.
++ */
++int devm_pm_genpd_init(struct device *dev, struct generic_pm_domain *genpd,
++		       struct dev_power_governor *gov, bool is_off)
++{
++	int ret;
++
++	ret = pm_genpd_init(genpd, gov, is_off);
++	if (ret)
++		return ret;
++
++	return devm_add_action_or_reset(dev, devm_pm_genpd_remove, genpd);
++}
++EXPORT_SYMBOL_GPL(devm_pm_genpd_init);
++
+ #ifdef CONFIG_PM_GENERIC_DOMAINS_OF
+ 
+ /*
+diff --git a/include/linux/pm_domain.h b/include/linux/pm_domain.h
+index 0f2a9bf48..8e9f065b1 100644
+--- a/include/linux/pm_domain.h
++++ b/include/linux/pm_domain.h
+@@ -326,6 +326,8 @@ int pm_genpd_remove_subdomain(struct generic_pm_domain *genpd,
+ int pm_genpd_init(struct generic_pm_domain *genpd,
+ 		  struct dev_power_governor *gov, bool is_off);
+ int pm_genpd_remove(struct generic_pm_domain *genpd);
++int devm_pm_genpd_init(struct device *dev, struct generic_pm_domain *genpd,
++		       struct dev_power_governor *gov, bool is_off);
+ void pm_genpd_inc_rejected(struct generic_pm_domain *genpd,
+ 			   unsigned int state_idx);
+ struct device *dev_to_genpd_dev(struct device *dev);
+@@ -379,6 +381,13 @@ static inline int pm_genpd_remove(struct generic_pm_domain *genpd)
+ {
+ 	return -EOPNOTSUPP;
+ }
++static inline int devm_pm_genpd_init(struct device *dev,
++				     struct generic_pm_domain *genpd,
++				     struct dev_power_governor *gov,
++				     bool is_off)
++{
++	return -EOPNOTSUPP;
++}
+ 
+ static inline void pm_genpd_inc_rejected(struct generic_pm_domain *genpd,
+ 					 unsigned int state_idx)
 -- 
 2.56.0
 
