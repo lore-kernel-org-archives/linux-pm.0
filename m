@@ -1,85 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524791;
-	b=XtJNwz+MZ42hdTVym3Smvi47iNjvK6vJEOHQcsXtEyHKW4GBnS4JcaEkVEaQFiYCuP8K
-	 YjgrBgs41xalYjhaXVnRBCm7GTPXE4E1gffYnguCTGwqFm6BrNQmauDFA0Dfi7rgakrHe
-	 rZUC8VY5QXLtRmiWezr4r/XyAs01PkIAXvOUFlEp2Qh2XwC9N5wic2bvlO+j6o2F48uL6
-	 Du/nkX5TCEu0M6RoXQQkADbWrn7X4otqcHUl+NubVbxc/AYbLhgmm17nryXIhx0F8WFns
-	 bd402U2w7DQ+Cbq/GN4NVDwyLucDB6Siiax5+0iYkR6qpNamlye90bohbMwP71mEdbA==
+	t=1797524799;
+	b=qOZlyOLjtnOD0S5q1rophAxJ25lCVgu6HTTFACIW+tgbx5dXxoOYn3cRldhY6UGhZQCQ
+	 TnNyJEsS9lLZeHNcziysIT9MAlg6aB030N9CVcnXnJtMfPlgekJtmB0mha9lMGn5CpIZ7
+	 7YqhhARd/6is7iWDFCiiyLwuPdut4uN+JpHmAjBcFAHCanj4ex50saX9AVJjgMITAgsIJ
+	 g5fBOZrxw1JkXuqPiHRyIeMuBdTtj6CMpGNRczCc3srH16QNuJXt85We2HorT2VpRBkQ7
+	 AC0bfcf5f9T24LINIMjMiTxya75oKnTJuZMdHiqb7ThPH8anm6Wxd8G56R9hKr4qN+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524791;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524799;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=BpurdK2zvhQhUcK28Fj+zXzcR0OnNpUvkFJlvQxkkZQ=;
-	b=E4/iqpmE5siyPCGiIRWTFWiVD1TbE8IHZjciKqQSvYVl7ZMzY4JlfwdTtuB4H01I0/TM
-	 g8AGER4kLDLaEp3o7fMJU9zY5QqjzNXc+g5OKbb7xl9gZfqogWakJRWNghxNQPPLg6KCc
-	 jR0dKkf4rcPpgl/lRiFWfiVNbtvbLU5oOGFoZ18Fx2xiKWuMasI0CQofKAHS7EbrJIPE6
-	 k8ALs0Pxb4wodssroLb5boBuxoLfxVs1i3ISLJALJ7bxXIGtJvZtAHblcmQFqGRTN0+hs
-	 CaBpGNNSA/QDToOyWSEK2s0smBqwxjmecDLmXdyanK5QQaA4ls81k28K0Sw+/WCCGfw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=VJzshgiKmYkAC6Gcp+FLFhgIbi02MRAr+Ig8LI9Lbu0=;
+	b=hXm+R6xUtkcC68MzFUkk0g6lFjcDudTmP1NbLdftycvJg7eG3Uahe+f7XDDk6DWXIgWs
+	 zwvUogpMGyxPKdB3NDg2RR1lqqHTyfUydgP7babvqJlNP9u5Ylz7XrlKLQg65KWVbaIa4
+	 NXzO/iyPImlx+JO35pe+kMKSH71BducHrdT81ypkkjU28MC8UaWyKsKyj8XqEgKjXZcrv
+	 8UuxMAg5rYzeeCOfwy9fflm1E782CCpN4xcP/jQ26ekvc4AlimHxxeBlWgcf9aSBlOMEb
+	 ovAXIqLKMr8RZzITlfuVXiuS/WlNgs0/FkaNrxMg21skfmnAh4yKM0scXIkH80HjN5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPFw8h1L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpELuCDn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1634B606A31D;
-	Thu, 17 Dec 2026 16:26:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34E54606A32C;
+	Thu, 17 Dec 2026 16:26:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPFw8h1L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F8E01F000D9;
-	Thu, 17 Dec 2026 16:26:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpELuCDn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BA341F000E7;
+	Thu, 17 Dec 2026 16:26:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797524790;
-	bh=BpurdK2zvhQhUcK28Fj+zXzcR0OnNpUvkFJlvQxkkZQ=;
-	h=From:To:Cc:Subject:Date;
-	b=oPFw8h1LuQ9bRlYcGgRjPEuVKrXNCM9DvZzMAFhuX1SxotVledfGsA+O212QKwHEd
-	 MCneiAe0Hp5O86Mh7hQCNQ/f+lUGmY6CcDR+wuwMT9D1ZGeXyQEA5+SDdqp4wgcj4M
-	 5LtR23cFNgWHRoygUrUt5GwHOlcO2iHClS+c6C4Bnwv5bprrN38ip+jcmDI7RVqAeP
-	 NmycZV3gzgoMjFXmKhndhRZrIuvAFEHHszc5E2X45xWkekW29+4uZbS/6EJsCLPud8
-	 7mZPysmHl36J8zPn2opQJO7SuY1L1LLBs/PKadb9AU7pQomXfAgEPbSzYv172Pl/lL
-	 I771qIVyiRrPQ==
+	s=k20260515; t=1797524798;
+	bh=VJzshgiKmYkAC6Gcp+FLFhgIbi02MRAr+Ig8LI9Lbu0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=UpELuCDn41Et6a11xv9SmUs9nfbSpNV7RhaEUjfU7ETTqhfM7I7u+h1njU7x7BDmu
+	 tA3WWX970gvxn3b/aNwSaBLMH8kto3kcFGCw00MEwYUo7x6sfVRF9GeVnWW/AFB2QM
+	 CQDr9i+PbrDp82dvfONmi3QNH3VwacFdfKrf/KIVFAd8I2T62tGVhAjBxxIW5ov6ak
+	 j/JvwKT8IXxl0NbUz/D4CVJaYZR8h6HtWJNcGCkTQ/eUVeKQXgiwLsla9rBVsnn6as
+	 093gEPXUcNqfKaCzltLCnYtxoB2NzgQ18XKGpTdD8JRIBxTBWsXfwcuJljyERzlQAM
+	 4tcw8cGcqbsQg==
 From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	"Bryan O'Donoghue" <bryan.odonoghue@linaro.org>,
-	=?UTF-8?q?Matti=20Lehtim=C3=A4ki?= <matti.lehtimaki@gmail.com>,
-	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
+To: lee@kernel.org,
 	Amit Kucheria <amitk@kernel.org>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
 	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Muzaffer Kadir <muzafferkadir@mainlining.org>,
 	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
 	Eduardo Valentin <edubezval@gmail.com>,
-	Fabio Estevam <festevam@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	imx@lists.linux.dev,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	Lina Iyer <lina.iyer@linaro.org>,
-	linux-arm-kernel@lists.infradead.org,
 	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	Luca Weiss <luca@lucaweiss.eu>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Muzaffer Kadir <muzafferkadir@mainlining.org>,
-	Peng Fan <peng.fan@nxp.com>,
-	Pengfei Li <pengfei.li_1@nxp.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Priyansh Jain <priyansh.jain@oss.qualcomm.com>,
-	Rajendra Nayak <quic_rjendra@quicinc.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Shawn Guo <shawn.guo@linaro.org>,
-	Stephan Gerhold <stephan.gerhold@kernkonzept.com>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
-	Zhang Rui <rui.zhang@intel.com>
-Subject: [PATCH v3 0/5] thermal: Fix 5 remaining critical and high bugs across thermal drivers
-Date: Thu, 17 Dec 2026 16:25:29 +0000
-Message-ID: <20261217162622.3203486-1-lee@kernel.org>
+	linux-pm@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3 1/5] thermal/drivers/qcom/tsens-v1: Validate sensor count before legacy calibration
+Date: Thu, 17 Dec 2026 16:25:30 +0000
+Message-ID: <20261217162622.3203486-2-lee@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+In-Reply-To: <20261217162622.3203486-1-lee@kernel.org>
+References: <20261217162622.3203486-1-lee@kernel.org>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -89,91 +69,55 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+data_tsens_v1 allows up to 11 sensors via tsens_v1_feat.max_sensors,
+whereas calibrate_v1() passes 10-element stack arrays p1[10] and p2[10]
+and the 10-entry tsens_qcs404_nvmem table to
+tsens_read_calibration_legacy() and compute_intercept_slope().  With 11
+sensors configured, both read past tsens_qcs404_nvmem.sp and overflow
+p1 and p2 on the stack.
 
-This v3 series covers the five remaining patches after the intel_hfi and
-imx91 pm_runtime_resume_and_get() patches from v2 were applied,
-incorporating review feedback from Niklas Soderlund, Frank Li, and
-Sashiko.
+Only fall back to legacy calibration when tsens_calibrate_common()
+returns -ENOENT (propagating 0, -EPROBE_DEFER, and other nvmem
+errors), and reject legacy calibration in calibrate_v1() when
+priv->num_sensors exceeds ARRAY_SIZE(p1).
+
+Fixes: e8c24c6f5d1c ("drivers: thermal: tsens: Add generic support for TSENS v1 IP")
+Closes: https://sashiko.dev/#/bug/linux-cb651f32-9e59-4f52-9175-a61de369ed59
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
 v2 => v3:
- - Rebase onto latest linux-next and drop the two already-applied
-   patches (intel_hfi and imx91 pm_runtime_resume_and_get())
- - qcom/tsens-v1 (patch 1): only fall back to legacy calibration when
-   tsens_calibrate_common() returns -ENOENT, propagating 0,
-   -EPROBE_DEFER, and other nvmem errors
- - rcar (patch 4): disable delayed work via disable_delayed_work_sync()
-   first, then disable hardware interrupts and call devm_free_irq() per
-   Niklas Soderlund
- - imx91 (patch 5): drop redundant pm_runtime calls from
-   imx91_tmu_get_temp() per Frank Li and clarify disabled-zone clock
-   gating in the commit message
+ - Only fall back to legacy calibration when tsens_calibrate_common()
+   returns -ENOENT (propagating 0, -EPROBE_DEFER, and other errors)
+ - Rebase onto latest linux-next
 
 v1 => v2:
- - Rebase onto thermal/linux-next
- - Drop 3 patches already applied (intel_hfi alloc_pages_exact byte size,
-   int3400, tmon)
- - Rework intel_hfi to keep info->hfi_instance linked for DPTI recovery
-   and publish hdr with release/acquire semantics
- - Track thermal zone mode in imx91_thermal and return -EAGAIN when
-   disabled
- - Collect Reviewed-by and Tested-by tags
+ - Rebase onto thermal/linux-next (no functional change)
 
-Cc: "Bryan O'Donoghue" <bryan.odonoghue@linaro.org>
-Cc: "Matti Lehtimäki" <matti.lehtimaki@gmail.com>
-Cc: "Niklas Söderlund" <niklas.soderlund@ragnatech.se>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>
-Cc: Amit Kucheria <amitk@kernel.org>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Daniel Lezcano <daniel.lezcano@kernel.org>
-Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Eduardo Valentin <edubezval@gmail.com>
-Cc: Fabio Estevam <festevam@gmail.com>
-Cc: Frank Li <Frank.Li@nxp.com>
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: imx@lists.linux.dev
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
-Cc: Lina Iyer <lina.iyer@linaro.org>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-arm-msm@vger.kernel.org
-Cc: linux-pm@vger.kernel.org
-Cc: linux-renesas-soc@vger.kernel.org
-Cc: Luca Weiss <luca@lucaweiss.eu>
-Cc: Lukasz Luba <lukasz.luba@arm.com>
-Cc: Magnus Damm <magnus.damm@gmail.com>
-Cc: Muzaffer Kadir <muzafferkadir@mainlining.org>
-Cc: Peng Fan <peng.fan@nxp.com>
-Cc: Pengfei Li <pengfei.li_1@nxp.com>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>
-Cc: Priyansh Jain <priyansh.jain@oss.qualcomm.com>
-Cc: Rajendra Nayak <quic_rjendra@quicinc.com>
-Cc: Sascha Hauer <s.hauer@pengutronix.de>
-Cc: Shawn Guo <shawn.guo@linaro.org>
-Cc: Stephan Gerhold <stephan.gerhold@kernkonzept.com>
-Cc: Thara Gopinath <thara.gopinath@gmail.com>
-Cc: Zhang Rui <rui.zhang@intel.com>
+ drivers/thermal/qcom/tsens-v1.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Lee Jones (5):
-  thermal/drivers/qcom/tsens-v1: Validate sensor count before legacy
-    calibration
-  thermal/drivers/qcom/tsens: Drop __init from ops init callbacks
-  thermal/drivers/qcom/tsens: Bound sensor initialisation by num_sensors
-  thermal/drivers/rcar: Disable delayed work and free IRQs on remove
-  thermal/drivers/imx91: Return -EAGAIN when disabled in
-    imx91_tmu_get_temp()
-
- drivers/thermal/imx91_thermal.c        |  7 +++
- drivers/thermal/qcom/tsens-v0_1.c      | 73 ++++++++++----------------
- drivers/thermal/qcom/tsens-v1.c        | 60 ++++++++-------------
- drivers/thermal/qcom/tsens-v2.c        |  2 +-
- drivers/thermal/qcom/tsens.c           |  2 +-
- drivers/thermal/renesas/rcar_thermal.c | 18 ++++++-
- 6 files changed, 77 insertions(+), 85 deletions(-)
-
+diff --git a/drivers/thermal/qcom/tsens-v1.c b/drivers/thermal/qcom/tsens-v1.c
+index 7bda8e6087c4..3c92ba5f541a 100644
+--- a/drivers/thermal/qcom/tsens-v1.c
++++ b/drivers/thermal/qcom/tsens-v1.c
+@@ -49,8 +49,11 @@ static int calibrate_v1(struct tsens_priv *priv)
+ 	int mode, ret;
+ 
+ 	ret = tsens_calibrate_common(priv);
+-	if (!ret)
+-		return 0;
++	if (ret != -ENOENT)
++		return ret;
++
++	if (priv->num_sensors > ARRAY_SIZE(p1))
++		return -EINVAL;
+ 
+ 	qfprom_cdata = (u32 *)qfprom_read(priv->dev, "calib");
+ 	if (IS_ERR(qfprom_cdata))
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
