@@ -1,113 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797477240;
-	b=vUCHbLHQHwjyvN5Dc37NliMwA3zV+xj8yHOkDnBcauyh39lK0XUjnEWiaNEo6XXpfZHJ
-	 VLu7pqh+LNBs6144EuaApNG5e7bQwce3hxaHndP14tKMLCcy+ZLq9oi1SMwrSC4ZFZ6W2
-	 Nt4IOZ4KGdhR7tZ/8QqaV1P3HOuPwVpReyfWomMOc7GlTPGwbUbuMC+OOuUMolCxq/AUm
-	 i+ztKs+jcD06rHpmZZlpYfCiHQB5LVs7it5BA4OPq6LxBuNUl5/25o2mdpPR0O+ui3scz
-	 dzEs3bmT7aJ5WuHUWehijzGsQDkJgoDzBr3EbTpK5rIpvmtR87x7Dy7E1AG95gwaxuA==
+	t=1797478119;
+	b=gl3fz2AqOssUxH4UVABgo6zNGpCSOD3n9u+4e6ExICqWH9JB5qbPHqj0sMPyQelN881A
+	 RbzQsvSQWg/JgPN0bRnv4Nh9/VOfwRl7QL6zyAR1HNEzufRJlo33io74A+CbkjeRG7Y6j
+	 SMjS5h89SgH5sMOos+VajAqG+KMOptm0sk9EYBIpMvgREe5UEivzjnZpK88dtWmM/6SAw
+	 E6VFj4aqgPdpaQUZKOnn0xAXG5/FrdqdcsXhQl9Ip9Yvx9b9fmWAaBKbkoUUKH8hZwQR4
+	 GsEre92OcJgQjZH5S0qSpq2eEPdxM/6rDpqF7ozhBHk4xceHZt/37nVhbaD7g0kyLEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797477240;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=LokauQVxQvvKfA8hfoNj3SoWkiC4m1Krd/3NCA/yBTc=;
-	b=xAq+HRyQiK7tpPQMBCYWe+kIlHKkkE1NInemazFUv2Z4z5qUmJt88N86rD3ufaNqS13i
-	 hH+GQWcSYsubleC/S8tsqT/m/zdV6BQu9/a+rWa7T6Rq/mePCt9vjTgSseqYkpChyO11K
-	 zUK+7bG8gxNc/cLhpDL06quwQuMG2l54AtwXCXwVxnxre8EB9TQzyF67uahkqF+BkrfL/
-	 ADTY8Oy/kdv8B/zj24c8aNRBdZuGLdiFwMHp/ZCA6A8ry8sYPREOAMkJrh96OTknzkp5i
-	 BoBHUnw2GAes884hjT1JOdi8fZC3zxL9WXMcLeXxxkNg8Lk87iM0IiJK3+O1sqBy7hQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797478119;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=uJuBj6NXgNdOEqKpI/nyTsOv4148vUIGvzK9fipzoMU=;
+	b=bEI/sx4TJFLzp+7bBiXz7BkVVkJITWQKUe1DVR8/SqNiwlhhUelPTqRjzfEEWmicwnAE
+	 lXJ5FdnawKUirTLdv1JUFCClgyQI7EAQXisfk9xY0JR+3iRs0YKjGYRyKMJP5qzyi8NbM
+	 Fj9C9C6/VPxbeQaojNJL2kcQVs5O77GKPqCe0FQae9ZjpVXEmqX+zKAK+xWMiTpj91AsP
+	 R8zxuN1qCApQiDa2uUGyhwr8kiUZXqM7h8BMiGrpynb2WlvH2C1dx77/6nJ/KT3wOIuf2
+	 b7Pxkwp6SrmZWsjbPMveVDepGZ6mDN02QrNXV4OVeKwU9fGgRATcz/1I9xSLEdEBj4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gO18f4R0;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cG79fjPV;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--dylanbhatch.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ER0odqfJ;
+	arc=none smtp.remote-ip=209.85.216.71
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F502606A324
-	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 03:14:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F502606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64987606A326
+	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 03:28:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64987606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dylanbhatch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gO18f4R0;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cG79fjPV
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGNuVwV2547101
-	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 03:13:59 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	LokauQVxQvvKfA8hfoNj3SoWkiC4m1Krd/3NCA/yBTc=; b=gO18f4R0IRfgzj38
-	XTJmx+yS37M7zzgOxoBUYNJgXmWVXqtOh//PtcFsVxksOQ6U0PW8msL12Z6zmT/R
-	XzTHrzDTBUZo9dlgcwxfZsRkcnXVXqirs0fgukQkfRzzNQwuH6SBrn8mv+C5Qt3s
-	+6edS/JOvk/Yn6v5wSzQZ9K+WVOKTegVBZCoTzCcHckAioQFwgd2IP9qrczQMA78
-	6THSpP22Nk0wFd1YKYdRyHO1TRn8FTdf4nxIvWgC4R/vMqyHvps+CwzRQ8DT5Roh
-	Mxps48nujVbUzVNwwUSkxTNuq5SbHEtrXQ+qftWCoEg5KFM3WW6iQSrm9krXdrnI
-	D3GTCg==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm01c9sfk-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 03:13:59 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f2373e9b4so39205085a.1
-        for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 19:13:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ER0odqfJ
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b60de2726bso347200a91.3
+        for <linux-pm@vger.kernel.org>; Wed, 16 Dec 2026 19:28:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797477238; x=1798082038; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LokauQVxQvvKfA8hfoNj3SoWkiC4m1Krd/3NCA/yBTc=;
-        b=cG79fjPVD49y2IgXQEyMHPfVrUCRwqCZFfjcryW37BFuM23fnHZY3LRfM7srGQlg5T
-         392ti2BVug9e1q7sIpek+gsL9nwVxLQXm1Pq6f9YoZSXwctuPKn/01RKg186pBdjZfL9
-         XK0/ukjAtTUAVRnfv77hTaZojd6b3DCa7uGzGOXI2BGsku3C33I/TJwLg7btZyZTbz8M
-         hpnfVe18XePOvJnRC79jxk/I3buPVRE7/lw69dQKrxscihk7URg7zVfWjkc0+FbIxfgW
-         aqhuk+L2SH77QVepWTffmM56JUO3W58H7745aRBwN9p1Boi8I/MDWID+I88Ld1UKIkYP
-         zEbw==
+        d=google.com; s=20260707; t=1797478119; x=1798082919; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uJuBj6NXgNdOEqKpI/nyTsOv4148vUIGvzK9fipzoMU=;
+        b=ER0odqfJKmu7w/esNFNPRJV5YDJZz3zht85otknPsSZVKRfeIbz3x1w4LEK6nmr7tZ
+         39bGobI5qsj9bjwbe01xsnaCwZVqmieVlfzqOkToPwHIpye7SQ+b3XcjeA0VUNmMhltg
+         gYVaQOjzpXpjUGnjUPSY1EEyyZtklZKWchmXAWbS9jl/pBlFe+wnFEoilOGWG2Zss4XE
+         O3OOVqz2JAgIFayvzGjh8WU71l1Bec6lSo/tIlshsNfSXqv26mwigdnX6iGB3Wkh7zDY
+         NH7ZBjTiaGM++s4Umk9Z9NLGbvfrXlvE+C4kAt9+lQWkK131Bd01kFt4l95j10lAhvOy
+         ErgQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797477238; x=1798082038;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797478119; x=1798082919;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LokauQVxQvvKfA8hfoNj3SoWkiC4m1Krd/3NCA/yBTc=;
-        b=05foKVx7ANVXRfb8xeGpCHf0TUymHXpItiBZvCiFjSMiDb5QUKxdiyoKroat4Hf1+S
-         QTXgzwHFFtyeymrS2r9LLaQLV26Uoyho89jAPKGAaGxPHMog7M2LHeuBsVdXE3GbNfXr
-         1D0ezDX5k1dP5UpKqD+jVx7xqw0X3capxG9QharM1gGr5s+0sBoYQgR+VIZ2Q9yKkUY1
-         GDy0IB8W+G19KuChJmCAbPNj8bwKCRUXrZLDUqGPREnHb8eNDeXOPGvyig/KQCoDYxUE
-         rihgIddQN9w4opT+GYqhyjUVPl7aekGrMOMBMJpKhGKB22wGhfICdu4NRV9rdRVmiezg
-         cKuw==
-X-Forwarded-Encrypted: i=1; AL+hErF8g6FGD0Tl+/2yc20nL2Zm9CxzpPrPV6pkY1FRu9nhWKsax8tuVCeIixd9E5dw9MA9ppD/nb/L0g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHNn2DoJODqVcnvLrKARY8aqhlub6Uv5/SkritU8zKzgGoljTC/
-	02uO5UltcYYzmMmuml4APeQhn4C66MitpE3KcU9m/I0GkdkZmNez7gs6NqOv1SMY2OB7GtIHJIy
-	QyH97YTUuHIZtprSkMOunGRRO5CHxbiCimgSHxWW2zWNcNNRwWH5N6uFnK1fVsg==
-X-Gm-Gg: AZFdTZctzsuPlm5drvLaeoKVbe4Reo90EdyIe5npA5P2buLO4JJofOhkuXw3qAmJzwB
-	UbwKVxO5w3b9NFP8aMZ13rYP5tXYOo54f6E71QSBoqymE7f2VaRn0bA14ceykxC37T6RTned5S4
-	J37eC9UElOAURftbdIUp0NKXqS+kU/4ngpgJALaEyZwyi1iwN6sCNQFTUc29U/YMTCs/Pa4icu9
-	LaNed2UOEt1A2WyxSKcxW1JR8QUafQhwbNnakncwszWGHto4wVOdhitAqb4hdFBiksyCOf+u5aI
-	9/GZCL55whboLDbVqi/hpSwi8QeXKtzap62mw2hDECjACjnGKhSoHNLKBd9Ya8mSk7FGQ6ecwwX
-	Byl4fxgr6UgAgICDtbcuOiJXPRxheZ2/1y7g6H98OYuIoT9/Zh/PpCfk5yz5aG9M7sbPd29QISO
-	DtqkB3xIo9GHsmMI2/+dq6IgsYQLoFMx0O4pHoBcNKD/Od8idPzJDP5c6VZq5Bm4q7hL7DnelT
-X-Received: by 2002:a05:620a:5394:10b0:94a:ea8e:5379 with SMTP id af79cd13be357-94f12f888f0mr48129885a.81.1797477238108;
-        Wed, 16 Dec 2026 19:13:58 -0800 (PST)
-X-Received: by 2002:a05:620a:5394:10b0:94a:ea8e:5379 with SMTP id af79cd13be357-94f12f888f0mr48126385a.81.1797477237525;
-        Wed, 16 Dec 2026 19:13:57 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9dddbddfasm9815621fa.10.2026.12.16.19.13.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 19:13:55 -0800 (PST)
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 05:13:31 +0200
-Subject: [PATCH v2 6/6] arm64: dts: qcom: msm8998: wire up interconnect
- paths
+        bh=uJuBj6NXgNdOEqKpI/nyTsOv4148vUIGvzK9fipzoMU=;
+        b=LB0kOm2spWB4VPuYw0QGpFTydV+F04FH1fVpGeQuwPjG7+dI+xx9jVFkxL4v7J6QyS
+         VxQlEIDnzOtcgyp39r/lfuASlt5PRbyB0ELCaL32YvJiZx8iK0XxIfccZn7NoKmEJDW0
+         e/QCNBpIwfteo8QoylVd3o78y9/mB4WjYk7SEsLy+qckCa0//to1L5bzUpa2vVZKoCQ3
+         tu/ccDEG4kPGuBSzSqEEKZK1AvhSF315FDtWKW8tjJA9A5aeIOElI7Qn+3uTX/T0O51N
+         VylpNd8XNOZyraHqS+TNkJwPSXqc/tXImUEZscpol2cMJvgnXYPxGdJSw/DWNoZGYSJ9
+         v8dg==
+X-Forwarded-Encrypted: i=1; AL+hErFZJS0o3eGHROqxKLWY3BCKXoPPuraBUzJhD52uIahs83t0stdkp9ifmtjAqoBXtTSIiB2ibyElEQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEcVc4sBfC/YmeViViBdTCE4L+VdBbwgNBAd0aEjsVW92VcayCl
+	rBHXpHyLVsYBZDDCFMgdDvRXx8eFHmJNi1dmOOAKS+9pHXJ9x1SzVZET55oB2yGkpzY+HM4katS
+	x1IstXE+h/L9jzxRHwsk5X1j7UQ==
+X-Received: from pjbev9.prod.google.com ([2002:a17:90a:eac9:b0:3b0:97c3:9009])
+ (user=dylanbhatch job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:39ab:b0:3ab:3384:1a44 with SMTP id 98e67ed59e1d1-3b9701cc36dmr357238a91.12.1797478118499;
+ Wed, 16 Dec 2026 19:28:38 -0800 (PST)
+Date: Thu, 17 Dec 2026 03:28:28 +0000
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -116,289 +75,205 @@ List-Subscribe: <mailto:linux-pm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-msm8998-icc-v2-6-b1179274bd6c@oss.qualcomm.com>
-References: <20261217-msm8998-icc-v2-0-b1179274bd6c@oss.qualcomm.com>
-In-Reply-To: <20261217-msm8998-icc-v2-0-b1179274bd6c@oss.qualcomm.com>
-To: Georgi Djakov <djakov@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-        Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Vladimir Kanishchev <grenudi@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7535;
- i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=IMo+MlOGnqehiNcBarm4YUUEr7Y/vJ/4VgSGrvIB3Wo=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrI1NZE1oQ7Th2LYXS9BmRDnBHbGomr+iOPIkMs
- l63UMj4YdKJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayNTWQAKCRCLPIo+Aiko
- 1Xg/CACHJYJMaqos12yy0OAEn2QrkOBSkzNZDZLTbNYti82rBdzyFzV+89Lsr5MFOannh7F1r6N
- waCfTyZQDY0aHEbBzO0A0HwQ+ZjRIx6PU0eW2m1BAtocOv10ydDh8X234sDMQHIvUNe+9iTDupc
- +oN055WQzIXa27yOwmZZKsSF7cuhbjzrM9ut1VbFSWC0iZKv2LLB78An2kdbrnfpo3Rt4uHlCGK
- yU/7MsEoEmzllBgEhBP0taV7PE5B6EyqxsT6+MrinHrAUkOItWMn10HL784U5XBoVgOClDWGGqB
- nuBGT3wUZ2d0t8yLR3y5xse6FqxqP3k7liE1t0nSAs5mveYn
-X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
- fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-GUID: zktfF69zTUtLz361bJ6A7f5Pnyg2qGf4
-X-Authority-Analysis: v=2.4 cv=LKPz05W9 c=1 sm=1 tr=0 ts=6b235377 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=pGLkceISAAAA:8
- a=EUspDBNiAAAA:8 a=XiWqg0wwpxDbGcw20FsA:9 a=QEXdDO2ut3YA:10
- a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAxMiBTYWx0ZWRfX4v1k5Cw0d7AU
- Iai55N3MAPz+w8sLy/v6sjaP38fFBa8gCynORgK5xufGooh/f5NCulIaPTOUNJ6U4xW9/50Z9yh
- zK1rpKtY7JIED2X5IkDF4KqMAqo5ADc=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAxMiBTYWx0ZWRfX9cz6JMRgwwaL
- pzltaks13TVQc51k1LGQ+KsF7J3Vvidm8W2KJxw46PitjQFUFvrN8gn9XLr3A4wXRj+7lfu6Qrd
- C8lyKxMwz6b4JdE2osc7tntYxMopLSd3bUWrp1chFfJ2TRT7j7yYs+HOZXveyI91afeHDOrdRaX
- KeeIxwHLdL7MrMHpmlyiEFOZhMZwvnnrAb2CXfx+N5DKS4tlpQWt8X9IBI58+zbvLaQkm9O5TNa
- Sk4SORPkFlX/mlEiwKsu/xHiz/pS9DY/jQ7CCGjXdJLvwlDbqVBjvZ5Di0vjc5vtmjeEoR8XL0S
- Rtl42akq51Dz9Jix3Jb6NAm0OK9d5APRyOMUMC2uaVegzFWS7t+Zz7rZo0nPo5/em824+RvaS5a
- 4pHKH2h31Vt6OxIXruRilDDfCbyhuPRBmn45FpE2Ph1fcr4Pg+69olbFx/0agyokFLntNTGtzbZ
- 3ynkBeL2lxNvC46LG4g==
-X-Proofpoint-ORIG-GUID: zktfF69zTUtLz361bJ6A7f5Pnyg2qGf4
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_06,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 suspectscore=0 lowpriorityscore=0 impostorscore=0 spamscore=0
- priorityscore=1501 phishscore=0 clxscore=1015 bulkscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170012
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261217032833.1541166-1-dylanbhatch@google.com>
+Subject: [PATCH v3 0/5] sched, livepatch: Fix transition stall for CPU-bound tasks
+From: Dylan Hatch <dylanbhatch@google.com>
+To: Josh Poimboeuf <jpoimboe@kernel.org>, Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>, 
+	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Shuah Khan <shuah@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>
+Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Thomas Gleixner <tglx@kernel.org>, 
+	Clark Williams <clrkwllms@kernel.org>, Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, 
+	Jiri Kosina <jikos@kernel.org>, Ian Rogers <irogers@google.com>, live-patching@vger.kernel.org, 
+	linux-pm@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Dylan Hatch <dylanbhatch@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-With the NoC providers described but no consumer referencing them, the
-NoC bus clocks stay at their boot rates: nothing votes for DDR or
-config bandwidth, so masters such as MDSS or UFS run on whatever the
-bootloader left behind.
+Commit 676e8cf70cb0 ("sched,livepatch: Untangle cond_resched() and
+live-patching") moved klp_sched_try_switch() from cond_resched() into
+__schedule() and gated it on READ_ONCE(curr->__state) & TASK_FREEZABLE.
+This causes livepatch transitions to stall when CPU-bound kthreads,
+PF_USER_WORKER threads (such as vhost-<pid> or io_uring SQPOLL), or user
+tasks in long kernel loops spin with cond_resched():
 
-Add the interconnect paths for the GPU, MDSS, Venus, PCIe, UFS, USB and
-SDHC2.
+1. Even when __schedule() is entered via preemption or an unfreezable
+   sleep (such as PF_NOFREEZE kthreads or PF_USER_WORKER threads
+   sleeping in TASK_INTERRUPTIBLE), curr->__state does not have
+   TASK_FREEZABLE set, so klp_sched_try_switch() skips the task.
+2. A sole runnable task spinning in the kernel never gets
+   TIF_NEED_RESCHED set during sched_tick(). In klp_send_signals(),
+   wake_up_state(task, TASK_INTERRUPTIBLE) is a no-op for a
+   TASK_RUNNING task, and set_notify_signal() sets TIF_NOTIFY_SIGNAL
+   without TIF_NEED_RESCHED, so the resulting reschedule IPI returns to
+   kernel mode without entering __schedule().
 
-The GPU and SDHC2 drivers get their paths through the OPP core, which
-ignores them unless the OPP table carries bandwidth. Add the peak
-bandwidth the vendor kernel votes for each GPU level, and give SDHC2 an
-OPP table with the vendor votes of its data path and the CX level the
-vendor GCC requires for each rate. Like the vendor kernel, SDHC2 votes
-no CPU to SDHC config path.
+During v2 review, it was asked whether aligning livepatch transitions
+strictly with freezer points (keeping TASK_FREEZABLE in
+klp_sched_try_switch() and adding hooks in try_to_freeze() /
+kthread_freezable_should_stop()) would be sufficient. Freezer and
+livepatch requirements diverge in several cases:
+- PF_NOFREEZE kthreads (the default for kthreads, including kworkers)
+  are skipped by the freezer but still must be livepatched.
+- PF_USER_WORKER threads (e.g. io_uring SQPOLL) wake on
+  TIF_NOTIFY_SIGNAL and return from get_signal() before reaching
+  try_to_freeze(), while still freezing cleanly on suspend.
+- Kthreads and user tasks spinning in cond_resched() loops while holding
+  locks cannot call try_to_freeze(), whereas livepatch only requires
+  that none of the patched functions are on the task's stack.
 
-The data paths are voted in both RPM sets, as the masters keep running
-while the CPUs sleep; the CPU paths to the configuration slaves only
-while the CPUs are active.
+At the same time, hooking try_to_freeze() and
+kthread_freezable_should_stop() is a useful complement because those
+sites switch tasks synchronously in normal process context without an
+in-kernel interrupt pt_regs frame on the stack.
 
-Tested-by: Vladimir Kanishchev <grenudi@gmail.com> # Pixel 2 (walleye)
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Patch 1 fixes a race in klp_check_stack_func() (pre-existing for tasks
+preempted off-CPU and widened when klp_sched_try_switch() runs on
+in-kernel preemption) where a task preempted inside klp_ftrace_handler()
+or ftrace_caller still has func->old_func on its stack after ftrace_regs
+has been redirected to func->new_func or prev->new_func.
+
+Patch 2 fixes a race between lockless __klp_sched_try_switch() readers
+and module load/unload (klp_module_coming() / klp_module_going()) by
+initializing ops->func_stack before linking ops onto klp_ops in
+klp_patch_func(), lazily pausing/synchronizing klp_sched_try_switch()
+under klp_mutex when loading or unloading a module targeted by an active
+patch, and ordering prior updates with smp_wmb() in klp_resched_enable()
+for !CONFIG_JUMP_LABEL builds.
+
+Patch 3 fixes the transition stalls by replacing the TASK_FREEZABLE
+check in klp_sched_try_switch() with TIF_PATCH_PENDING and restricting
+it to SM_NONE / SM_PREEMPT (skipping SM_IDLE and SM_RTLOCK_WAIT),
+kicking still-running unmigrated tasks via resched_cpu() in
+klp_send_signals(), skipping exiting tasks (current->exit_state != 0)
+in __klp_sched_try_switch() alongside a klp_synchronize_transition()
+barrier after klp_resched_disable() when unpatching/replacing, and
+adding explicit preemption guards in klp_copy_process() and
+klp_try_switch_task(current) for CONFIG_PREEMPT_RT.
+
+Patch 4 adds klp_try_to_freeze() to try_to_freeze() and
+kthread_freezable_should_stop() so freezable kthreads and kthread
+workers also get clean, exception-free transition points even when no
+freeze is active.
+
+Patch 5 adds a livepatch kselftest (test-cond-resched.sh) covering both
+the klp_try_to_freeze() path (try_to_freeze() and
+kthread_freezable_should_stop() freezable kthreads) and the
+klp_send_signals() reschedule path (CPU-bound kthreads and user tasks
+spinning in kernel cond_resched() loops).
+
+Note on reliable stacktraces across exception boundaries:
+The try_to_freeze and kthread_freezable subtests switch in normal
+process context without an in-kernel interrupt frame and pass on all
+architectures with reliable stacktraces. For the cond_resched()
+subtests, because _cond_resched() is a no-op under CONFIG_PREEMPTION=y,
+a sole runnable spinning task enters __schedule(SM_PREEMPT) from
+preempt_schedule_irq() with an in-kernel interrupt pt_regs frame on the
+stack. Switching the task in klp_sched_try_switch() therefore requires
+arch_stack_walk_reliable() to support unwinding across in-kernel
+exception frames. This works on x86_64 with CONFIG_UNWINDER_ORC=y, where
+all subtests of test-cond-resched.sh pass with this series.
+
+On architectures or configurations where arch_stack_walk_reliable()
+currently rejects in-kernel exception frames (arm64, powerpc, s390, or
+x86 with CONFIG_FRAME_POINTER=y), the kthread and usertask subtests
+expose this limitation and will fail until exception-boundary unwinding
+is supported. On arm64, they pass when combined with the proposed kernel
+SFrame unwinder series [1]; an in-kernel Minimal DWARF CFI (.eh_frame)
+unwinder has also been proposed [2].
+
+This series is also available on github [3].
+
+Ref:
+[1]: https://lore.kernel.org/all/20261117020648.323464-1-dylanbhatch@google.com/
+[2]: https://lore.kernel.org/all/20261125061523.1540234-1-irogers@google.com/
+[3]: https://github.com/dylanbhatch/linux/tree/stall-v3
+
 ---
- arch/arm64/boot/dts/qcom/msm8998.dtsi | 90 +++++++++++++++++++++++++++++++++++
- 1 file changed, 90 insertions(+)
+Changes since v2:
+https://lore.kernel.org/all/20261125041900.3243569-1-dylanbhatch@google.com/
 
-diff --git a/arch/arm64/boot/dts/qcom/msm8998.dtsi b/arch/arm64/boot/dts/qcom/msm8998.dtsi
-index 3824ebcc5fbf..aa8bf9eafad3 100644
---- a/arch/arm64/boot/dts/qcom/msm8998.dtsi
-+++ b/arch/arm64/boot/dts/qcom/msm8998.dtsi
-@@ -9,6 +9,7 @@
- #include <dt-bindings/clock/qcom,rpmcc.h>
- #include <dt-bindings/firmware/qcom,scm.h>
- #include <dt-bindings/interconnect/qcom,msm8998.h>
-+#include <dt-bindings/interconnect/qcom,rpm-icc.h>
- #include <dt-bindings/power/qcom-rpmpd.h>
- #include <dt-bindings/gpio/gpio.h>
- 
-@@ -1014,6 +1015,12 @@ pcie0: pcie@1c00000 {
- 			ranges = <0x01000000 0x0 0x00000000 0x1b200000 0x0 0x100000>,
- 				 <0x02000000 0x0 0x1b300000 0x1b300000 0x0 0xd00000>;
- 
-+			interconnects = <&a1noc MASTER_PCIE_0 RPM_ALWAYS_TAG
-+					 &bimc SLAVE_EBI RPM_ALWAYS_TAG>,
-+					<&gnoc MASTER_APSS_PROC RPM_ACTIVE_TAG
-+					 &snoc SLAVE_PCIE_0 RPM_ACTIVE_TAG>;
-+			interconnect-names = "pcie-mem", "cpu-pcie";
-+
- 			#interrupt-cells = <1>;
- 			interrupts = <GIC_SPI 405 IRQ_TYPE_LEVEL_HIGH>,
- 				     <GIC_SPI 406 IRQ_TYPE_LEVEL_HIGH>,
-@@ -1093,6 +1100,12 @@ ufshc: ufshc@1da4000 {
- 			compatible = "qcom,msm8998-ufshc", "qcom,ufshc", "jedec,ufs-2.0";
- 			reg = <0x01da4000 0x2500>;
- 			interrupts = <GIC_SPI 265 IRQ_TYPE_LEVEL_HIGH>;
-+			interconnects = <&a1noc MASTER_UFS RPM_ALWAYS_TAG
-+					 &bimc SLAVE_EBI RPM_ALWAYS_TAG>,
-+					<&gnoc MASTER_APSS_PROC RPM_ACTIVE_TAG
-+					 &cnoc SLAVE_UFS_CFG RPM_ACTIVE_TAG>;
-+			interconnect-names = "ufs-ddr", "cpu-ufs";
-+
- 			phys = <&ufsphy>;
- 			phy-names = "ufsphy";
- 			lanes-per-direction = <2>;
-@@ -1622,6 +1635,10 @@ adreno_gpu: gpu@5000000 {
- 				"rbcpr",
- 				"core";
- 
-+			interconnects = <&bimc MASTER_OXILI RPM_ALWAYS_TAG
-+					 &bimc SLAVE_EBI RPM_ALWAYS_TAG>;
-+			interconnect-names = "gfx-mem";
-+
- 			interrupts = <GIC_SPI 300 IRQ_TYPE_LEVEL_HIGH>;
- 			iommus = <&adreno_smmu 0>;
- 			operating-points-v2 = <&gpu_opp_table>;
-@@ -1633,42 +1650,49 @@ gpu_opp_table: opp-table {
- 				opp-710000097 {
- 					opp-hz = /bits/ 64 <710000097>;
- 					opp-level = <RPM_SMD_LEVEL_TURBO>;
-+					opp-peak-kBps = <14432000>;
- 					opp-supported-hw = <0xff>;
- 				};
- 
- 				opp-670000048 {
- 					opp-hz = /bits/ 64 <670000048>;
- 					opp-level = <RPM_SMD_LEVEL_NOM_PLUS>;
-+					opp-peak-kBps = <14432000>;
- 					opp-supported-hw = <0xff>;
- 				};
- 
- 				opp-596000097 {
- 					opp-hz = /bits/ 64 <596000097>;
- 					opp-level = <RPM_SMD_LEVEL_NOM>;
-+					opp-peak-kBps = <12440000>;
- 					opp-supported-hw = <0xff>;
- 				};
- 
- 				opp-515000097 {
- 					opp-hz = /bits/ 64 <515000097>;
- 					opp-level = <RPM_SMD_LEVEL_SVS_PLUS>;
-+					opp-peak-kBps = <12440000>;
- 					opp-supported-hw = <0xff>;
- 				};
- 
- 				opp-414000000 {
- 					opp-hz = /bits/ 64 <414000000>;
- 					opp-level = <RPM_SMD_LEVEL_SVS>;
-+					opp-peak-kBps = <8136000>;
- 					opp-supported-hw = <0xff>;
- 				};
- 
- 				opp-342000000 {
- 					opp-hz = /bits/ 64 <342000000>;
- 					opp-level = <RPM_SMD_LEVEL_LOW_SVS>;
-+					opp-peak-kBps = <6144000>;
- 					opp-supported-hw = <0xff>;
- 				};
- 
- 				opp-257000000 {
- 					opp-hz = /bits/ 64 <257000000>;
- 					opp-level = <RPM_SMD_LEVEL_MIN_SVS>;
-+					opp-peak-kBps = <3296000>;
- 					opp-supported-hw = <0xff>;
- 				};
- 			};
-@@ -2276,6 +2300,12 @@ usb3: usb@a8f8800 {
- 				      "sleep",
- 				      "mock_utmi";
- 
-+			interconnects = <&a1noc MASTER_USB3 RPM_ALWAYS_TAG
-+					 &bimc SLAVE_EBI RPM_ALWAYS_TAG>,
-+					<&gnoc MASTER_APSS_PROC RPM_ACTIVE_TAG
-+					 &cnoc SLAVE_USB3_0 RPM_ACTIVE_TAG>;
-+			interconnect-names = "usb-ddr", "apps-usb";
-+
- 			assigned-clocks = <&gcc GCC_USB30_MOCK_UTMI_CLK>,
- 					  <&gcc GCC_USB30_MASTER_CLK>;
- 			assigned-clock-rates = <19200000>, <120000000>;
-@@ -2355,12 +2385,57 @@ sdhc2: mmc@c0a4900 {
- 				     <GIC_SPI 221 IRQ_TYPE_LEVEL_HIGH>;
- 			interrupt-names = "hc_irq", "pwr_irq";
- 
-+			interconnects = <&a2noc MASTER_SDCC_2 RPM_ALWAYS_TAG
-+					 &bimc SLAVE_EBI RPM_ALWAYS_TAG>;
-+			interconnect-names = "sdhc-ddr";
-+			operating-points-v2 = <&sdhc2_opp_table>;
-+			power-domains = <&rpmpd RPMPD_VDDCX>;
-+
- 			clock-names = "iface", "core", "xo";
- 			clocks = <&gcc GCC_SDCC2_AHB_CLK>,
- 				 <&gcc GCC_SDCC2_APPS_CLK>,
- 				 <&rpmcc RPM_SMD_XO_CLK_SRC>;
- 			bus-width = <4>;
- 			status = "disabled";
-+
-+			sdhc2_opp_table: opp-table {
-+				compatible = "operating-points-v2";
-+
-+				opp-19200000 {
-+					opp-hz = /bits/ 64 <19200000>;
-+					required-opps = <&rpmpd_opp_svs>;
-+					opp-peak-kBps = <3200>;
-+					opp-avg-kBps = <1600>;
-+				};
-+
-+				opp-25000000 {
-+					opp-hz = /bits/ 64 <25000000>;
-+					required-opps = <&rpmpd_opp_svs_plus>;
-+					opp-peak-kBps = <160000>;
-+					opp-avg-kBps = <80000>;
-+				};
-+
-+				opp-50000000 {
-+					opp-hz = /bits/ 64 <50000000>;
-+					required-opps = <&rpmpd_opp_svs_plus>;
-+					opp-peak-kBps = <400000>;
-+					opp-avg-kBps = <200000>;
-+				};
-+
-+				opp-100000000 {
-+					opp-hz = /bits/ 64 <100000000>;
-+					required-opps = <&rpmpd_opp_svs_plus>;
-+					opp-peak-kBps = <400000>;
-+					opp-avg-kBps = <200000>;
-+				};
-+
-+				opp-200000000 {
-+					opp-hz = /bits/ 64 <200000000>;
-+					required-opps = <&rpmpd_opp_nom>;
-+					opp-peak-kBps = <800000>;
-+					opp-avg-kBps = <400000>;
-+				};
-+			};
- 		};
- 
- 		blsp1_dma: dma-controller@c144000 {
-@@ -2914,6 +2989,16 @@ mdss: display-subsystem@c900000 {
- 				      "bus",
- 				      "core";
- 
-+			interconnects = <&mnoc MASTER_MDP_P0 RPM_ALWAYS_TAG
-+					 &bimc SLAVE_EBI RPM_ALWAYS_TAG>,
-+					<&mnoc MASTER_MDP_P1 RPM_ALWAYS_TAG
-+					 &bimc SLAVE_EBI RPM_ALWAYS_TAG>,
-+					<&gnoc MASTER_APSS_PROC RPM_ACTIVE_TAG
-+					 &mnoc_ahb SLAVE_DISPLAY_CFG RPM_ACTIVE_TAG>;
-+			interconnect-names = "mdp0-mem",
-+					     "mdp1-mem",
-+					     "cpu-cfg";
-+
- 			power-domains = <&mmcc MDSS_GDSC>;
- 			iommus = <&mmss_smmu 0>;
- 
-@@ -3263,6 +3348,11 @@ venus: video-codec@cc00000 {
- 				 <&mmcc VIDEO_MAXI_CLK>;
- 			clock-names = "core", "iface", "bus", "mbus";
- 
-+			interconnects = <&mnoc MASTER_VENUS RPM_ALWAYS_TAG
-+					 &bimc SLAVE_EBI RPM_ALWAYS_TAG>,
-+					<&gnoc MASTER_APSS_PROC RPM_ACTIVE_TAG
-+					 &mnoc_ahb SLAVE_VENUS_CFG RPM_ACTIVE_TAG>;
-+			interconnect-names = "video-mem", "cpu-cfg";
- 			iommus = <&mmss_smmu 0x400>,
- 				 <&mmss_smmu 0x401>,
- 				 <&mmss_smmu 0x40a>,
+ - (Sashiko) Add prep patch 1 checking func->old_func in
+   klp_check_stack_func() so a task preempted inside klp_ftrace_handler()
+   or ftrace_caller before the stack return address is updated cannot be
+   transitioned while ftrace_regs still points at func->new_func or
+   prev->new_func.
+ - (Sashiko) Add prep patch 2 initializing ops->func_stack before
+   linking onto klp_ops, pausing/synchronizing klp_sched_try_switch()
+   during klp_module_coming() / klp_module_going(), and adding smp_wmb()
+   in klp_resched_enable() so lockless readers cannot race with module
+   load/unload mutations on klp_ops or obj->patched.
+ - (Sashiko) Restrict klp_sched_try_switch() in __schedule() to SM_NONE
+   and SM_PREEMPT (skipping SM_IDLE and SM_RTLOCK_WAIT), skip exiting
+   tasks (current->exit_state != 0) in __klp_sched_try_switch(), and
+   synchronize after klp_resched_disable() before unpatching/replacing
+   in klp_complete_transition().
+ - (Sashiko) Keep resched_cpu() private (declared in
+   kernel/livepatch/transition.h like kernel/rcu/rcu.h) and avoid
+   duplicate kick_process() + resched_cpu() IPIs in klp_send_signals().
+ - Keep PF_USER_WORKER tasks on the TIF_NOTIFY_SIGNAL path in
+   klp_send_signals() so sleeping io-wq workers still break out of
+   interruptible waits inside livepatched functions, while running
+   workers fall through to resched_cpu().
+ - Guard klp_copy_process() and klp_try_switch_task(current) against
+   preemption under CONFIG_PREEMPT_RT where tasklist_lock is preemptible.
+ - (Peter) Add patch 4 introducing klp_try_to_freeze() in
+   try_to_freeze() and kthread_freezable_should_stop() (with inline
+   TIF_PATCH_PENDING gating, static-key re-check under preempt disable,
+   and exported symbols for modular callers) as a complement to patch 3.
+ - Extend test-cond-resched.sh / test_klp_cond_resched with
+   try_to_freeze and kthread_freezable subtests covering patch 4, and
+   harden the test harness (watchdog handling, PREEMPT_RT/threadirqs/
+   rcutree.use_softirq skips, housekeeping/non-contiguous CPU selection,
+   cpus_read_lock(), signal/refcnt/RV-reactor/O_APPEND cleanup, and
+   klp_patch_pending() + patch_state/deadline loop exit).
 
+Changes since v1:
+https://lore.kernel.org/all/20261117045254.1048298-1-dylanbhatch@google.com/
+
+ - (Josh) Drop the sched_tick() hook and instead force still-running
+   tasks through __schedule() from klp_send_signals(), avoiding per-tick
+   preemption and reliable stack-walk overhead on unpatched tasks.
+ - Use resched_cpu() rather than set_tsk_need_resched() + kick_process()
+   when kicking remote tasks in klp_send_signals(), and apply it to all
+   still-running tasks (including user tasks spinning in kernel mode).
+ - Update test-cond-resched.sh to deterministically exercise the
+   klp_send_signals() reschedule path for both kthreads and user tasks
+   spinning in kernel mode.
+ - (Sashiko) Bounds-check target_cpu against nr_cpu_ids before calling
+   cpu_online() in test_klp_cond_resched.
+
+Dylan Hatch (5):
+  livepatch: Check old_func in klp_check_stack_func()
+  livepatch: Synchronize klp_sched_try_switch() with module load/unload
+  sched, livepatch: Fix transition stall for CPU-bound tasks
+  freezer, livepatch: Try livepatch switch in freezer entry points
+  selftests/livepatch: Add cond_resched() and freezer transition tests
+
+ include/linux/freezer.h                       |   8 +-
+ include/linux/livepatch_sched.h               |  19 +-
+ kernel/kthread.c                              |   3 +
+ kernel/livepatch/core.c                       |  15 +
+ kernel/livepatch/patch.c                      |   3 +-
+ kernel/livepatch/transition.c                 | 167 ++++++--
+ kernel/livepatch/transition.h                 |   9 +
+ kernel/sched/core.c                           |   3 +-
+ tools/testing/selftests/livepatch/Makefile    |   3 +-
+ .../selftests/livepatch/test-cond-resched.sh  | 387 ++++++++++++++++++
+ .../selftests/livepatch/test_modules/Makefile |   1 +
+ .../test_modules/test_klp_cond_resched.c      | 235 +++++++++++
+ 12 files changed, 816 insertions(+), 37 deletions(-)
+ create mode 100755 tools/testing/selftests/livepatch/test-cond-resched.sh
+ create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cond_resched.c
+
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
-2.47.3
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
