@@ -1,92 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533327;
-	b=Ii3kNqNNHBBNd4TNgz1yWpfsQgw0pvh9Hlu+MAwnyPMI2ddg67s7SH51V7hCz5lNjLxs
-	 otRUIx5YGiD3uHTpCNf/+jO5a6ALX6rSmCBWZvOBqTr1ZlA5N4XtLYuITqPPRUJUNZnEm
-	 3pLxbNpjIPIQ7UHNSUC7bhGsIwioLC0BC1IThNjfaj2+M8UuxFid82eBefALdiUf2Nmj3
-	 6/Os//hJMO53H+xjaiacuqmeR5SJzb3y12fN1ja7yeR4fbJHi4Hd5qRzsWb30lB8mjnJX
-	 IFZxADhzIZYfXXHHdxXiBjGegsEmFYLWiso/wkBWSE10r8K0qVT+kkU6rwKE1YKw2/g==
+	t=1797534349;
+	b=3Daw/3JJjPXBD8YAWcwWWr3ocjfoF5YCJpDhhfo/9r+2IfEUfX9SatLj6lsdTQbxDd30
+	 xvFIvjaDJtpp1eOP1aUL+ydOlnp9j9yWAHsTh+232pB+9HxdPptBOANVyLmhWi9xzRV/O
+	 0tly1YQUSluo/EKsGZsPbr2bg/vDn8KaCbLxF6bLfBUGowhpB2LYdWQgtIsaP7pcAy/cD
+	 dctt7HsypJWMAadKxdyLHVFz4AsOd78Z/7FQoNyVDTp3GWSzFPba3LO7+8GOdY/q629iw
+	 7J/W8zX8TolbuxCsFcqB5n7vDIs0P5wkreOj/K2+t4+R/qkYuNTy+HTcyjuvy6zbWvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533327;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=AtPZGekv1q6vC4oMz2vYBmniD66V/B8poIceENkZh+M=;
-	b=n0dObZhU93g2FQVWVwuTjddDYW87rPukFHOpRa5DSUQEgjMCMRaDctYMPbbmBUBXDT8W
-	 Z3Kwmucnsn+EGssuOmnwCeyKA1vDrxGbEMY3HhIVcxtyaE/niDQpwdUZbA8z5B5y9o7ux
-	 bc/q27Dsxos+9qj0+ct/y6J0E9vOkLA42rm+un5TJybjnZslGrqdduCFHAYyuyt1dTtDW
-	 sIqTIKszy4SnbVOwe+U6N1I7q3H64axZdER0KUYYvxI8zAVTWxGj/JMqFIuGZwI3ha0Cc
-	 ydbNElEDHw60yJL0A9MLqZir3j6FiFpStDYqNc5JZVFKmLRybw2/cN8DZ5Nw8hcDL4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797534349;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=N9DwBpHD7WnKAv/xHZOWXCynI5cv1BNqrKZKRZ0TpBs=;
+	b=m8eGuohSR7EM0eusBMbCNGPlcOTB/z8YfcM3pnnS79z0DZDQ+hyLMcSxfT3JDEq1aaXI
+	 ygn1jxCVUX3kHwBpdz5XwSyeqlwtmi7G1V0a6Z9DTHo5VQ/o109T8GtprjjyfPTPWHvlk
+	 TgVS0L9cUwdbl44CNvBJAoeDmKSJN5NMOFcamQlOCAEFYjHSwobshzh6j54eIdrPk2jPm
+	 4lp+XTtCxAskZifsNyWJnABqRpJYmLwcdpdL04Fcb1NitgJkmnFav0mgwKYAanmeWiHUE
+	 +rVgKn/kNuN+GRdsSLgAGDfSGD5q/LdGMZ/zNCKr7d8mkigK+czuGSM1cN4UQaTt+Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Jy16qDTi;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h2EGgLB3;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4033660A6F4A
-	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 18:48:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4033660A6F4A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AA23606A31D;
+	Thu, 17 Dec 2026 19:05:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AA23606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Jy16qDTi
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b546061d58so2681247c88.1
-        for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 10:48:47 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h2EGgLB3
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797533326; x=1798138126; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AtPZGekv1q6vC4oMz2vYBmniD66V/B8poIceENkZh+M=;
-        b=Jy16qDTi4XI62UeBfcq17G+CCwRLLFIDHnJnMlEaZJkOAnQ+lDEQy5KQxpqGOB3hxT
-         2B0bA+ZPgmuleYkjOkhZly7HfMBoV8/vmirqB0m8LoU0JgNKyrcWvqVlfvtTIQWOhW8R
-         uQCIXzY4rw37usMlpWYBdreuXjjdRjOTEiugg=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533326; x=1798138126;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AtPZGekv1q6vC4oMz2vYBmniD66V/B8poIceENkZh+M=;
-        b=g9lNhB+/gGBLqWQH3EWlI8YEOmR0msM3SyjgmrmO3zXQgx20gYg+YGbRHj30E9MBzR
-         1RZGzkKuFvOLsYyskYDpPg+WRy9vnSLuaCvEWiMO65hy6BR7Uc6QrIm5OJAWEEYPoUuz
-         ByQv41TUDBUzZlr0SgsLsWjeazj9jn45N2KvLm+4lInE1P0o08KaFmWYxr/F9zGlt57D
-         DmQWnCv+OGi+VhgSyP6x6sG4FYmskrx0fVUW6NiSRUzDb7HvN1FFC8lsOs7w71NDxOHb
-         4EpefL00tHKJAh2dIMOvLnE6mxfyr6Aw8kCYE6IgGJYV+l1rI3pEEosrGC5mT5aINsL1
-         mq1g==
-X-Gm-Message-State: AB4q+uEYR6MeORtROFylJOi0rxehUj2S0R22xtHmOYsKHUYaCxQOLP4+
-	8Ts1KoZcAPMOEq4Sj7gv8P/CLXVvkcFUYrmpHGO6mWYCM4co267eiAFc9wDJwJzxig==
-X-Gm-Gg: AZFdTZfU9/a9w2TyUa7L8rD6OagKYVV+vvtrqpYwQs9Zq4ep0VFitWisLAu9hjVzfWj
-	mpXtmJnT2om3mCYqHGnDNQzHfwswc2pPb2Gktk4vR2zKJtuLhtQukKKcsXoMTj8xCBbePv8w87r
-	Qb4OkJjBGapENusHFjIjUZYfLPl5CPuGG2rA6raFL7RNJupUXV+g0Slh2PPUYsqBaFNNpkI+9CE
-	1Ak1DxFyrqBAM78ORtgqr74QqnSW9Xvz+M8ZIajbUzzfXA/99uwFSvRCpvlClsOBeM3TAWaJpae
-	LCNXDm/EPTCTpmAIfu83pushXQLvfbakX8ZXS3Sud6qYaedEjC3Svv3slLvJZa+aoWHcNnfYdqh
-	PdQW3KI/ztytO8UGO2PGQDqg01iX3FcL93QxeNTuGIDprkjcAh6xAyiXchxTVuFDoINdodT8lui
-	kZmgEGOdtq+vo2wAA2Z4R3NeUSGVZuUACPOjnUSFweZAoxgN6AksTXvpnLYIbnuzGig4CV5lD7N
-	9NLddQ0eWnZDJxl075UGRJXzH0H8Ew7NdD2MFuEwwCBIds+xIQbh9172R8VQFHq3T5RG20H0Qbp
-	soNC+zNBkX2uArdXLJZO5/FL+zc1ZnnjLFmhd15qRVU6kzwuBe3Rrwpe/7gdb1xPhjgJ5ZFA4yc
-	JJcLuWj0jtvSJNw==
-X-Received: by 2002:a05:7300:a943:b0:387:533f:71d7 with SMTP id 5a478bee46e88-38a72650fa7mr3292575eec.29.1797533326014;
-        Thu, 17 Dec 2026 10:48:46 -0800 (PST)
-Received: from localhost ([2a00:79e0:2e7c:8:7cf1:48c7:e438:8765])
-        by smtp.gmail.com with UTF8SMTPSA id 5a478bee46e88-38a419cb72dsm24083878eec.8.2026.12.17.10.48.44
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 10:48:45 -0800 (PST)
-Date: Thu, 17 Dec 2026 10:48:43 -0800
-From: Brian Norris <briannorris@chromium.org>
-To: Quan Sun <m202672221@hust.edu.cn>
-Cc: linux-pm@vger.kernel.org, rafael@kernel.org, pavel@kernel.org,
-	lenb@kernel.org, gregkh@linuxfoundation.org, dakr@kernel.org,
-	johan@kernel.org, dianders@chromium.org, ulfh@kernel.org,
-	Lei Guo <M202572300@hust.edu.cn>
-Subject: Re: [PATCH] PM: runtime: Skip ->runtime_suspend() from the devm
- release action
-Message-ID: <ayQuizILj9b0Az7j@google.com>
-References: <20261217144228.3203975-1-m202672221@hust.edu.cn>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797534349; x=1829070349;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=N9DwBpHD7WnKAv/xHZOWXCynI5cv1BNqrKZKRZ0TpBs=;
+  b=h2EGgLB3NnRHHT+bJCphc4o1oVPHsAIdGo2X9fxKtVRviP0qKZ30Cg0r
+   ArFDq4atYP2EB0mJ8iFgsUPGKmwWzahJdNcweCq3yEm9nXaSi+Nt+oRWS
+   qXnpMwAa5Xf6GwQcn9Vg7Ql4oK73sobTPqQvVYBnQ+hY5wCp2qBz7053T
+   r96lD1nnvPrYBt6+JIMWHjaiUs2mR2Ml5HpHdV/Az9lSnA66FV4f1tz90
+   0uqf1GHg3zA8TqoF5aPzlKhgyLosmKrbF5d7nkJ4c6e8zU8oPpTwO6mPp
+   2u+hgxzXwb2z5vjW9rfNsW5ZkTRs2QUKQFRwW3lUG3J4ESnIQ9lcYtxT7
+   A==;
+X-CSE-ConnectionGUID: Sup3kdgiSbqyhP4xiVvkqg==
+X-CSE-MsgGUID: 4uvjCumPQAOf9XjfuKsHEA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6619529"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6619529"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 11:05:48 -0800
+X-CSE-ConnectionGUID: OBour34cSuWiWLKSZTyFww==
+X-CSE-MsgGUID: fP4zg3PqSXye/h5ovOUdbg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="19405760"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa012.fm.intel.com with ESMTP; 17 Dec 2026 11:05:45 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id D5D2A9B; Thu, 17 Dec 2026 20:05:43 +0100 (CET)
+Date: Thu, 17 Dec 2026 20:05:43 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Cc: Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org,
+	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com,
+	sashal@kernel.org, linux-pm@vger.kernel.org,
+	linux-i2c@vger.kernel.org, stable@vger.kernel.org,
+	regressions@lists.linux.dev,
+	Brian Norris <briannorris@chromium.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Andi Shyti <andi.shyti@kernel.org>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
+ EC.PUBS power resource left off
+Message-ID: <ayQyh-CFDAVJEjTz@black.igk.intel.com>
+References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
+ <20261214035628.2306816-1-acaringi@redhat.com>
+ <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
+ <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
+ <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
+ <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -96,165 +92,105 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261217144228.3203975-1-m202672221@hust.edu.cn>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
 
-Hi Quan,
-
-On Thu, Dec 17, 2026 at 10:42:28PM +0800, Quan Sun wrote:
-> pm_runtime_disable_action() calls pm_runtime_dont_use_autosuspend() before
-> pm_runtime_disable().
-
-FWIW, this ordering is a bit odd; we don't really know whether a driver
-enabled autosuspend before or after enabling RPM, so there's not one
-answer that actually is Best. (This is another example of where runtime
-PM is hard to use. A rough check says it's about 70%/30% whether drivers
-do it before/after.)
-
-I also believe this particular ordering was somewhat intentional, to
-increase the chance that autosuspend-enabled devices would remove() in
-the same state as they came in -- suspended.
-
-i.e., its intentions were opposite of what you seem to want.
-
-OTOH:
-
-(a) that behavior is also not guaranteed (see 'echo on >
-    /sys/.../power/control'), so the original intention is not
-    guaranteed to be achieved; and
-
-(b) commit d1706f9da9f4 ("PM: runtime: call
-    pm_runtime_dont_use_autosuspend() on reinit()") kinda made this a
-    bit redundant anyway.
-
-So if we're doing anything like this, I'd say simply remove the
-pm_runtime_dont_use_autosuspend() call now.
-
-Side track: I still want to improve devm + pm_runtime to better achieve
-the above principle -- that devices remove() in the same runtime PM
-state that they probe()d in. But that needs to happen in different ways,
-so it can actually be relied on.
-
-https://lore.kernel.org/all/atLCo6LyUmepwg4r@google.com/
-
-> Clearing use_autosuspend makes update_autosuspend()
-> call rpm_idle(dev, RPM_AUTO), which synchronously runs rpm_suspend() and
-> the driver's ->runtime_suspend() callback, because disable_depth is still
-> zero at that point.
+On Thu, Dec 17, 2026 at 04:21:55PM +0100, Rafael J. Wysocki (Intel) wrote:
+> On Wed, Dec 16, 2026 at 8:33 PM Rafael J. Wysocki (Intel)
+> <rafael@kernel.org> wrote:
+> >
+> > On Wed, Dec 16, 2026 at 5:48 PM Rafael J. Wysocki (Intel)
+> > <rafael@kernel.org> wrote:
+> > >
+> > > On Mon, Dec 14, 2026 at 1:56 PM Rafael J. Wysocki (Intel)
+> > > <rafael@kernel.org> wrote:
+> > > >
+> > > > On Mon, Dec 14, 2026 at 4:56 AM Augusto Caringi <acaringi@redhat.com> wrote:
+> > > > >
+> > > > > On Mon, Dec 08, 2026, Rafael J. Wysocki wrote:
+> > > > > > Can you please ask the reporter to simply revert 29f3bb41bb31 and retest?
+> > > > >
+> > > > > Following up on the SYNA3602 touchpad regression (BZ#2592640):
+> > > > >
+> > > > > The revert of 29f3bb41bb31 did not fix the issue as you expected.
+> > > > > Further testing identified the actual culprit:
+> > > > >
+> > > > >   bb77d679bdf6 PM: runtime: Update last_busy in rpm_resume() for active devices
+> > > > >                [ Upstream commit 55b2b8af704f ]
+> > > > >
+> > > > > A revert of this commit on 7.3.8 was tested by the reporter across
+> > > > > 4 consecutive boots, with the touchpad working correctly every time and
+> > > > > no "irq 27: nobody cared" events in any of the logs.
+> > > > >
+> > > > > Our analysis suggests the i2c_designware controller (LPSS I2C0) goes
+> > > > > through a D3cold transition during initialization after this commit,
+> > > > > at a point where i2c_dw_isr is already registered.
+> > > >
+> > > > So have you figured out why it did not happen before commit 55b2b8af704f?
+> > > >
+> > > > It is unclear to me why updating last_busy would cause an unwanted
+> > > > suspend to occur.
+> > > >
+> > > > > The D3cold→D0 resume appears to generate a spurious interrupt that the driver cannot
+> > > > > handle,
+> > > >
+> > > > Which indicates a driver problem.
+> > > >
+> > > > > resulting in IRQ 27 being permanently disabled and the
+> > > > > subsequent touchpad probe failing with -ETIMEDOUT. The 1000ms
+> > > > > autosuspend delay set by the driver and the ~1 second gap observed
+> > > > > between LPSS initialization and the "nobody cared" event in the boot
+> > > > > logs are consistent with this theory.
+> > >
+> > > Is the i2c_designware controller a platform device or a PCI device?
+> >
+> > I gather from the logs attached to
+> > https://bugzilla.redhat.com/show_bug.cgi?id=2592640 that it is a
+> > platform device.
+> >
+> > In that case, the reason why it works without commit bb77d679bdf6 is
+> > probably because dw_i2c_plat_probe() doesn't update last_busy (and the
+> > driver never updates last_busy directly at all AFAICS).  Since
+> > last_busy is zero and the device is active to start with, the
+> > PM_RUNTIME_ACQUIRE() in i2c_dw_probe() doesn't cause an autosuspend
+> > timer to be started and the device remains active till the first
+> > transfer.
+> >
+> > With that commit in place, PM_RUNTIME_ACQUIRE() itself updates
+> > last_busy which allows an autosuspend timer to start, so the device
+> > gets suspended and receives an interrupt while suspended.
+> >
+> > If I'm not mistaken, the attached (untested) patch should make the
+> > symptom go away.
+> >
+> > The expectation in the driver seems to be that the device will not be
+> > suspended if it was active to start with and last_busy was never
+> > updated, but if user space flips power/control auto -> on -> auto in
+> > the meantime, it will cause the device to suspend, so the expectation
+> > has never been actually correct.
+> >
+> > If the driver wants the device to never suspend before the first
+> > transfer, it needs to ensure that explicitly.
 > 
-> The action is a devres callback, so this happens inside
-> devres_release_all(): remove_nodes() has already detached every devres
-> node from dev->devres_head, and device_set_driver(dev, NULL) has not run
-> yet.  Devres lookups fail from there, so a driver following the documented
-> ->remove() pattern that touches a managed resource from ->runtime_suspend()
-> gets NULL back.  sound/soc/codecs/wsa884x.c does exactly that:
+> AFAICS, there's no proper synchronization between i2c_dw_isr_master()
+> (in particular) and i2c_dw_runtime_suspend().  The
+> pm_runtime_suspended() check in i2c_dw_isr_master() is racy and the
+> driver uses autosuspend, which means that an autosuspend timer may
+> trigger when interrupt processing is in progress.
 > 
->   static int wsa884x_runtime_suspend(struct device *dev)
->   {
->           struct regmap *regmap = dev_get_regmap(dev, NULL);
-> 
->           regcache_cache_only(regmap, true);
-> 
-> regcache_cache_only() then dereferences map->lock, and the driver oopses
-> on every unbind of an idle device:
-> 
->   KASAN: null-ptr-deref in range [0x90-0x97]
->   RIP: regcache_cache_only+0x2d/0x330
->     rpm_suspend+0x21d
->     rpm_idle+0x122
->     pm_runtime_disable_action+0x8a
->     release_nodes+0x9b
->     devres_release_all+0x100
->     device_unbind_cleanup+0x76
+> I think that i2c_dw_probe() should just leave the device's runtime PM
+> counter at 1 until the above is addressed properly.
 
-Yeah, so this all just points at driver bugs. You're relying on racing
-against an autosuspend timer. Note that autosuspend delay is user-space
-configurable. Even with your patch, there's a window between devres
-remove_nodes() and pm_runtime_disable_action() in which runtime PM is
-enabled and therefore may runtime_suspend(). (Or a variety of other ways
-in which your device may runtime suspend/resume in this window.)
+I only started looking at this issue, so no answers yet, but git-blame
+gives me a problematic commit beec6b0a30da ("i2c: designware: Use
+PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
 
-pm_runtime_dont_use_autosuspend() forcing a synchronous idle->suspend
-simply exposes that race more deterministically.
+I don't yet know if it has any effect to this issue, maybe not, but it
+changes the behaviour, and IMO should be just reverted.
 
-IMO, it would be better to fix dev_get_regmap() to avoid relying on the
-devres list, or else fix drivers to not call it post-remove(). For
-sound/soc/codecs/wsa884x.c (and all other similar drivers, I think), you
-already have the regmap in drvdata, so just use that.
+Thanks,
 
-Feel free to have my:
-
-Signed-off-by: Brian Norris <briannorris@chromium.org>
-
-if you want it.
-
---- a/sound/soc/codecs/wsa884x.c
-+++ b/sound/soc/codecs/wsa884x.c
-@@ -2137,7 +2137,8 @@ static int wsa884x_probe(struct sdw_slave *pdev,
- 
- static int wsa884x_runtime_suspend(struct device *dev)
- {
--	struct regmap *regmap = dev_get_regmap(dev, NULL);
-+	struct wsa884x_priv *wsa884x = dev_get_drvdata(dev);
-+	struct regmap *regmap = wsa884x->regmap;
- 
- 	regcache_cache_only(regmap, true);
- 	regcache_mark_dirty(regmap);
-@@ -2147,7 +2148,8 @@ static int wsa884x_runtime_suspend(struct device *dev)
- 
- static int wsa884x_runtime_resume(struct device *dev)
- {
--	struct regmap *regmap = dev_get_regmap(dev, NULL);
-+	struct wsa884x_priv *wsa884x = dev_get_drvdata(dev);
-+	struct regmap *regmap = wsa884x->regmap;
- 	int ret;
- 
- 	regcache_cache_only(regmap, false);
-
-> Call pm_runtime_disable() first.  With disable_depth already raised,
-> rpm_check_suspend_allowed() makes rpm_idle() return -EACCES and the
-> callback is skipped.  Clearing use_autosuspend afterwards still has the
-> intended effect, because pm_runtime_reinit() later on will not re-arm the
-> autosuspend timer.
-> 
-> Fixes: b4060db9251f ("PM: runtime: Have devm_pm_runtime_enable() handle pm_runtime_dont_use_autosuspend()")
-> Reported-by: Lei Guo <M202572300@hust.edu.cn>
-> Signed-off-by: Quan Sun <m202672221@hust.edu.cn>
-> ---
->  drivers/base/power/runtime.c | 15 ++++++++++++++-
->  1 file changed, 14 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/base/power/runtime.c b/drivers/base/power/runtime.c
-> index 344e0c437..6302cd11b 100644
-> --- a/drivers/base/power/runtime.c
-> +++ b/drivers/base/power/runtime.c
-> @@ -1691,8 +1691,21 @@ EXPORT_SYMBOL_GPL(devm_pm_runtime_set_active_enabled);
->  
->  static void pm_runtime_disable_action(void *data)
->  {
-> -	pm_runtime_dont_use_autosuspend(data);
-> +	/*
-> +	 * Raise disable_depth before clearing use_autosuspend.  The latter runs
-> +	 * rpm_idle() -> rpm_suspend() synchronously when it drops the flag, and
-> +	 * this action is called from devres_release_all(), where remove_nodes()
-> +	 * has already detached every devres node.  A ->runtime_suspend()
-> +	 * callback that looks up a managed resource from there, such as
-> +	 * dev_get_regmap(), gets NULL back and dereferences it.
-> +	 *
-> +	 * With disable_depth already raised, rpm_check_suspend_allowed() makes
-> +	 * rpm_idle() return -EACCES and the callback is skipped.  Clearing
-> +	 * use_autosuspend still has the intended effect: pm_runtime_reinit()
-> +	 * later on will not re-arm the autosuspend timer.
-> +	 */
->  	pm_runtime_disable(data);
-> +	pm_runtime_dont_use_autosuspend(data);
->  }
->  
->  /**
-> 
-> base-commit: 7161004595a766697526af856704f9cebad77ff6
-> -- 
-> 2.43.0
-> 
-> 
+-- 
+heikki
