@@ -1,55 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520929;
-	b=B0pm+6Lbdl76jFl32cc/wsKHnFPDT0ktizsu02fLTPhSGxPmKxAs3DV6cmu0szDzkFt0
-	 h8/qYe2El7fC7R2TzkIG1Lf3sZubfdKZbX18d0i600Q8XbRvF/w6OKLrSw8vI5y6cR3J0
-	 5wcs7ywMPqCqZUlkWCFJoa6myxi9EqiZuLg5Ekmzwm9SICl/NwaDmX1q3th8TUupNb09H
-	 lHexrYEx1pfGWMQhOwC/12jZGUMN2L9bUKwelgxW6aCL0bLaYaFUD0xsd4vNQbIsxoSM9
-	 Bpu2QDYiw/6tZ+As1HAvZ2i6FK6gaF1MSPLmvITp+AQXYObZC59+ljyxQ4fiEfDKrBQ==
+	t=1797521908;
+	b=g2XcZ5lBaFDgvQoBtAM4yIEu4nQ+3b1UEhFLqjiwQluMM0YGnDMwYNOVYDAOregN2sM+
+	 ojhFCCWWGVr9SO3bdGb5QVEGtIhmh81dMQUlwT/4vxf4EWsDdrkf0qpENMPSOmKG8S4j6
+	 ioJemLQfHq/ksW1sK2Jya+iXz885LMWpH5VYOHtRtHvDrWKLgAWNVCqW9OmblXUocRuZg
+	 EnA89kt6+npQ/YPpgNT2jZVPc0B1nuyScfsNy7tfQF1p9VfsGntcWrrw47vMcgEAEgPtX
+	 dqF0M4TTksxgsQM80cnBSNP88/HDJU+yaxODGEMY6X7JVtBn+8cRwCQu8GzIVsFbyvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520929;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=aCuVkBwUgPEfUc6RzrQAU19AA6NwYS1qLecQcABXHAQ=;
-	b=huctfRv9FRqyotLvasZPn4rzjAzxsk4PA1afh4XkddL1Gb4q0JGwjmVwDmO7RtabxqY5
-	 Qo6dcgatsCwIX/cQ4T3kN/lhFlEXAIZQ3oj5WoZw/AUDJ3hhc8vm7SYXDgsKVX8xQ38SD
-	 fTsN/5hYQyfHzOLkEGIW77rlPzLIhXyAbLQFtaAoKQmMyEl+idVV0C8MbNEebk8k/Jt4K
-	 ekZD+kKeBUP3CW0/vTFt6z2IrQhCYekh5iYK1y+WrX71A3TGmatqGzXWsEAXAK1gyaBBv
-	 o2a16LwS945JOXLHmoHqdwrnmCW4Q4pW/19461RnH/bNcxKtCbHomBWB5tLIdLiAZKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521908;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=qvWgs5l1VeOZf34rHpKpZIRo5AYC6imtK38dadyNSLw=;
+	b=bH36jLtde4Cy4gVM6bM94Ahz5K0pUDjOCIqRJHgIAYcKATgMjYKoBmu+zgZTGdElxlw8
+	 /q/xfiFVTimFB3IYORlrO4K1FIUfPBVsp2zz+SmiX0h+yFu49Y2/BCesgvPfVxjQyba5x
+	 +rdKZU8skrpGwAgqPQzMpn0ZI+80G6Ufm9zs1hFO9Rp7c6SBT6voI/8XvvPMxH6COu2HN
+	 fjwCSUKobnqCqkE/Cp88eQVi+CYz66hGWXF2+6xgbN7ptRbgIMXx6WQ1rS419GdFHhLpn
+	 7pwKg01S/YEVdOmYnq1npDiUWi6SBEHwZsiEPhmkOY5/mIwnes9+g3yewj38wC1Z8mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mFn8SMK4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IEQwd0iA;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C06606A31D
-	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 15:22:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D879A606A329
+	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 15:38:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D879A606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mFn8SMK4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A13D51F000DC
-	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 15:22:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797520929;
-	bh=aCuVkBwUgPEfUc6RzrQAU19AA6NwYS1qLecQcABXHAQ=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=mFn8SMK4CW7KS8MaBhJDPf4p4kO0KD/gU1KE/7tMO5k3/eNFcqckdhUac0PlwcIiv
-	 1rJLDz+D8VLIUF0uxeoF3JjdrwQuwYZyt0GCbBzmW3kop9IEyHZbImWiQKRBDTvVbr
-	 jx8YOAC3KUIh6H1dZJZqvoMcaWNztF+cOAODB+Huf+tdCZz/fW22xSo1ffMHvDkIt7
-	 IZdxzlno/jX/VCir318BZOtKSENb2HFPBbrk5GYaxHxRc4yw9P/8N+K0smv/9SOLPT
-	 WXT0MzXhSjww9+TNcvb/F9fDsQOPU+gGpe0A+Pcxcxi/jC4LQSGsSom4CUFZtJeS/W
-	 f7DkOtx4Ok3Og==
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3b02426c82cso8609241fa.3
-        for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 07:22:09 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFqnnFh7MefWdMH0NRUY7/LsqFiyKV0jsOskF72bswm9vnKP83YLbyPilZncPM7tueSGRAQmwWasw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFy5A0YpBP0+kWD+aAtsPX7sHdtpzH9upaIQeyxmrQ46q3vYury
-	yyZTexPjOdRXF2TBTsqHRW7bRpdwA6FJiDlgB9AGWQ4UvRkBujEz1DRMrZ1AFbO+nvbDMWD1biI
-	w5XX7qmO441TNvQQ6PZuCV+V8KcmzHjs=
-X-Received: by 2002:a05:6512:3e0f:b0:5c3:bbf6:48bb with SMTP id
- 2adb3069b0e04-5c55aef59d8mr583608e87.11.1797520928089; Thu, 17 Dec 2026
- 07:22:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IEQwd0iA
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f04f61282dso4437105ad.1
+        for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 07:38:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797521907; x=1798126707; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qvWgs5l1VeOZf34rHpKpZIRo5AYC6imtK38dadyNSLw=;
+        b=IEQwd0iArTIzYLLvsXp0S4fnRIOyr2ODIBmUKyNLDXD5dYLgSU3IAw7cHKejWESzc6
+         UJ61a5gvi0edACqebISny4wJ7SufPByweOsERiiNsqW0/n3EtfuvrH22QFyjSArI6hGT
+         4lVjGfWFBv5VL1NctRJgmu+BddIfSiD3HfcIsJcJE6ysdN195gvrTaIWPhwv/lzuMoNH
+         yliADwwsmAUsIwlnipIrEDrGiWwokfXs0nHPtkwmhRvbveYSD4/iqTjBEM1yABGH4brE
+         ZKyrsBVjJ/Nne1dYCzT5cp6pYD7xEVQhkOUJQRZMWnLBYAsGwkYe8mgv6x97dVcOzk3q
+         4Lng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797521907; x=1798126707;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qvWgs5l1VeOZf34rHpKpZIRo5AYC6imtK38dadyNSLw=;
+        b=KCyMbFopaY6EtNPSrDQMaPt4VoaCXf1yVmAh33L5HpEKgQBJUAtbyO5+U0iXAuiw+8
+         UEfb7fsfGcOWkAtq/QY560C0tvJmSmJnCtyEbTmMu7M/BAUOfKr3ZHU0p+MiGTKB/Dyw
+         LygmqJopYGtJo+c3rRzQyCmhLZBkFy3dErVh0N99bcDk2DdG+2elN3zOI3aGO+WGmWhH
+         DzleS11kSyqq8+2OxM9IwUSXpLS+XcX1lRCdaqx0ykTs3szX7ntqz5idNaE8sSBAd2AL
+         d8S8q/Jo0MowoFFaRlbZOm16R90xZOA47S1uyt4sW8XYyKd6Eta0Mz1G10VMeWbZaOF6
+         y8Ag==
+X-Forwarded-Encrypted: i=1; AL+hErFnUFN19Qfh+8FO/9cLueH54LKE5xO5eTnRsErDiH4fR07AJC75A7oq94XaEnh+FsnhSzKU9qo/5g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFRWUAUD6Wznlqm/RO2xo8RReJPXo8D65Rofqaw0TMJBY7iVLE9
+	7iK85eCFGUt9wBt+K0KbLcGOtYh62sPVAHhWNAihZRwqJUPhMpQ0Rr6PGRgvGipU
+X-Gm-Gg: AZFdTZcbr3SjDdLlasP0Ui6oQpI0/3VrotbWjGUNkNAoOj4fGmu0YMPC6pLOTCh0kGy
+	OOBKXnhEC3EluPc3D/cGwagbJWo6iYZURSLfU6Pj5ZdeME9LrNHeMmHBA5lEy069QmeiO9/VDIi
+	s1dSWWZ3YI1Bu/GbaxHhVQ2CgRPmbmnbIH4i9BfcEzFQbrYSwh20PRW68nGhjtaNQ2P5y99Y7Ci
+	KXsCZqME4x0g+4ry0EEQjoXQeawN5dzdXvAFfz7jCzvY7nN4JJdIk+ebRbYNXSb05zdQmpiR89J
+	8t2brPT/gHVbDmDo42f4PqrgJVPvzdNrcsNcNlntzcDBwh6ZpU4jqv1yCudaj+aKdfM+c0Q9282
+	OBua3Y/DY5FVKjf/18XeKD+wbu3tw6T49hgbxVCmU6neuV9k5fFt43kJty4CzOzEN//mshWQUXM
+	koLCuAS4zCKerLIkXZwEsI1cisWOtppSKrpM65OAlvHGqgQX6IpxRdbByD/o4cK0J3h6lJwrQPl
+	PGgs4zSKrXr8T2bjRn9kwXGxrt1JSyTyxRUUF9Ecqflbqj5OGiyUMCmvqaz7HRur9oiWxB0tcWl
+	vu78EjM78Fix7fF4xarln+wqE/g5cwuUDODpVBWrCS9k1TkMe1LdSkHhNDK2Tp9Xp/DtYK9HGtG
+	heyZq7oiAKU2HWMyOfV1Eamv1FXXN
+X-Received: by 2002:a17:902:ecc8:b0:2e2:dfe4:adab with SMTP id d9443c01a7336-2f548eb86b7mr21667505ad.10.1797521907095;
+        Thu, 17 Dec 2026 07:38:27 -0800 (PST)
+Received: from mi-HP-ProDesk-680-G6-PCI-Microtower-PC.mioffice.cn ([43.224.245.226])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a293cbsm75897025ad.16.2026.12.17.07.38.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 07:38:26 -0800 (PST)
+From: "zhidao su (Xiaomi)" <soolaugust@gmail.com>
+To: vincent.guittot@linaro.org
+Cc: mingo@redhat.com,
+	peterz@infradead.org,
+	juri.lelli@redhat.com,
+	dietmar.eggemann@arm.com,
+	rostedt@goodmis.org,
+	bsegall@google.com,
+	mgorman@suse.de,
+	vschneid@redhat.com,
+	kprateek.nayak@amd.com,
+	linux-kernel@vger.kernel.org,
+	lukasz.luba@arm.com,
+	rafael@kernel.org,
+	linux-pm@vger.kernel.org,
+	tj@kernel.org,
+	qyousef@layalina.io,
+	christian.loehle@arm.com,
+	pierre.gondois@arm.com,
+	sshegde@linux.ibm.com,
+	kayracizmeci@gmail.com,
+	tim.c.chen@linux.intel.com,
+	elif.topuz@arm.com,
+	qiliang.yuan@linux.dev,
+	zhidao su <soolaugust@gmail.com>
+Subject: Re: [PATCH 07/20 v4] sched/eevdf: Add min slice check when selecting CPU
+Date: Thu, 17 Dec 2026 23:38:19 +0800
+Message-ID: <20261217153818.762639-2-soolaugust@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211141119.1442608-8-vincent.guittot@linaro.org>
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org> <20261211141119.1442608-8-vincent.guittot@linaro.org>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,119 +119,40 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
- <20261214035628.2306816-1-acaringi@redhat.com> <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
- <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com> <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
-In-Reply-To: <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Thu, 17 Dec 2026 16:21:55 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
-X-Gm-Features: Aa3M54pSmUmzxLipZYLIk4NoMXc_8v_6Nn72ZwBzvd_Eo5VyJy52XluK6XK3Go0
-Message-ID: <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-To: Augusto Caringi <acaringi@redhat.com>
-Cc: linux-acpi@vger.kernel.org, christian.poetzsch@kernkonzept.com, 
-	mika.westerberg@linux.intel.com, sashal@kernel.org, linux-pm@vger.kernel.org, 
-	linux-i2c@vger.kernel.org, stable@vger.kernel.org, 
-	regressions@lists.linux.dev, Brian Norris <briannorris@chromium.org>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Andi Shyti <andi.shyti@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 8:33=E2=80=AFPM Rafael J. Wysocki (Intel)
-<rafael@kernel.org> wrote:
->
-> On Wed, Dec 16, 2026 at 5:48=E2=80=AFPM Rafael J. Wysocki (Intel)
-> <rafael@kernel.org> wrote:
-> >
-> > On Mon, Dec 14, 2026 at 1:56=E2=80=AFPM Rafael J. Wysocki (Intel)
-> > <rafael@kernel.org> wrote:
-> > >
-> > > On Mon, Dec 14, 2026 at 4:56=E2=80=AFAM Augusto Caringi <acaringi@red=
-hat.com> wrote:
-> > > >
-> > > > On Mon, Dec 08, 2026, Rafael J. Wysocki wrote:
-> > > > > Can you please ask the reporter to simply revert 29f3bb41bb31 and=
- retest?
-> > > >
-> > > > Following up on the SYNA3602 touchpad regression (BZ#2592640):
-> > > >
-> > > > The revert of 29f3bb41bb31 did not fix the issue as you expected.
-> > > > Further testing identified the actual culprit:
-> > > >
-> > > >   bb77d679bdf6 PM: runtime: Update last_busy in rpm_resume() for ac=
-tive devices
-> > > >                [ Upstream commit 55b2b8af704f ]
-> > > >
-> > > > A revert of this commit on 7.3.8 was tested by the reporter across
-> > > > 4 consecutive boots, with the touchpad working correctly every time=
- and
-> > > > no "irq 27: nobody cared" events in any of the logs.
-> > > >
-> > > > Our analysis suggests the i2c_designware controller (LPSS I2C0) goe=
-s
-> > > > through a D3cold transition during initialization after this commit=
-,
-> > > > at a point where i2c_dw_isr is already registered.
-> > >
-> > > So have you figured out why it did not happen before commit 55b2b8af7=
-04f?
-> > >
-> > > It is unclear to me why updating last_busy would cause an unwanted
-> > > suspend to occur.
-> > >
-> > > > The D3cold=E2=86=92D0 resume appears to generate a spurious interru=
-pt that the driver cannot
-> > > > handle,
-> > >
-> > > Which indicates a driver problem.
-> > >
-> > > > resulting in IRQ 27 being permanently disabled and the
-> > > > subsequent touchpad probe failing with -ETIMEDOUT. The 1000ms
-> > > > autosuspend delay set by the driver and the ~1 second gap observed
-> > > > between LPSS initialization and the "nobody cared" event in the boo=
-t
-> > > > logs are consistent with this theory.
-> >
-> > Is the i2c_designware controller a platform device or a PCI device?
->
-> I gather from the logs attached to
-> https://bugzilla.redhat.com/show_bug.cgi?id=3D2592640 that it is a
-> platform device.
->
-> In that case, the reason why it works without commit bb77d679bdf6 is
-> probably because dw_i2c_plat_probe() doesn't update last_busy (and the
-> driver never updates last_busy directly at all AFAICS).  Since
-> last_busy is zero and the device is active to start with, the
-> PM_RUNTIME_ACQUIRE() in i2c_dw_probe() doesn't cause an autosuspend
-> timer to be started and the device remains active till the first
-> transfer.
->
-> With that commit in place, PM_RUNTIME_ACQUIRE() itself updates
-> last_busy which allows an autosuspend timer to start, so the device
-> gets suspended and receives an interrupt while suspended.
->
-> If I'm not mistaken, the attached (untested) patch should make the
-> symptom go away.
->
-> The expectation in the driver seems to be that the device will not be
-> suspended if it was active to start with and last_busy was never
-> updated, but if user space flips power/control auto -> on -> auto in
-> the meantime, it will cause the device to suspend, so the expectation
-> has never been actually correct.
->
-> If the driver wants the device to never suspend before the first
-> transfer, it needs to ensure that explicitly.
+On Fri, Dec 11, 2026 at 03:11:05PM +0100, Vincent Guittot wrote:
+> Add a new level for selecting CPU when select_task_rq_fair() fails to find
+> an idle CPU. This last level compares the min slice to select a CPU where
+> the task could run 1st.
 
-AFAICS, there's no proper synchronization between i2c_dw_isr_master()
-(in particular) and i2c_dw_runtime_suspend().  The
-pm_runtime_suspended() check in i2c_dw_isr_master() is racy and the
-driver uses autosuspend, which means that an autosuspend timer may
-trigger when interrupt processing is in progress.
+Looking at the new rank, the busy-CPU case is still rebased into the core
+tier:
 
-I think that i2c_dw_probe() should just leave the device's runtime PM
-counter at 1 until the above is addressed properly.
+	} else if (fits > 0 && task_slice < get_rq_min_slice(cpu_rq(cpu))) {
+		fits = ASYM_BUSY_THREAD_FITS;		/* -2 */
+	...
+	if (preferred_core)
+		fits += ASYM_IDLE_CORE_BIAS;		/* -4 -> ASYM_BUSY_FITS -6 */
 
-Thanks!
+An idle sibling on the same partially-busy core ranks
+ASYM_IDLE_THREAD_FITS (-3): choose_idle_cpu() is true for it, fits > 0,
+and preferred_core is false because its sibling is busy.
+
+So with has_idle_cores set, a CPU that is busy running a longer slice can
+outrank its own idle SMT sibling (-6 < -3). The wakee then preempts the
+long-slice task while the sibling stays idle, which reads backwards next
+to the comment above the rebase ("an idle core is always given priority
+over (partially) busy core") and to the commit text that this level is
+used when no idle CPU was found.
+
+The case I can build is has_idle_cores set for the LLC domain while the
+fully idle core is outside the task's cpus_ptr (or does not fit), and the
+partially-busy core in the mask has a fitting CPU running a longer slice.
+There the idle sibling is never ranked best. I might be missing a guard
+that rules this out, but choose_idle_cpu() is the only gate and it is
+false for the busy CPU.
+
+Would keeping ASYM_BUSY_THREAD_FITS out of the rebase (thread tier, no
+BIAS) be closer to the intent? It would still beat ASYM_IDLE_THREAD_MISFIT
+but lose to a real idle CPU.
