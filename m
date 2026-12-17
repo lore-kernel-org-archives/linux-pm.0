@@ -1,55 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797508281;
-	b=0DWFCD3EMDst7wg4NbgC1MgoLhc2TdghtLqbSs4fiMvPDUbkKxs3u2twyK1Q45iq6qZo
-	 jyxWs9h/1wiyT8CQZ5jqPxMx/DThWLjTY0CJs5QKjYRhlAJI83zdh+rjsp+3aTBNDLyBk
-	 RqUN7xY6mjYCoubapNoBWNFoypMlyrDaw19wpHxV4zTXdw4Xyfk6y2tyhMEfbWVYeDpc+
-	 g/JlzNmeJ8H0r3CSnO9djB8galtXfjdNIkR8KgpAZkHIksZYMHJDlNay6Idz937YC9S34
-	 82k6u0vk0GqqVwnTVnMKzpizcpiotFiMA5t/arAdMvPyMUnKeC/1i3zjQwqrrOYhU/Q==
+	t=1797509619;
+	b=RRxp5IVheEH/B8Cl3O5Rg78eGwzro0gyP5z7emPcNZeMM9apfTPnxMRa9IqWW3z1v+Lb
+	 oupVTxFJt2YGQzGg7Pwzr/ON2s61ys8J67TldkuGkwzUF5N6tvlSUlm3efb3znV0pEVWq
+	 DaQ/j0OdyoVTwMgsIimKRyKm+oN5HxvOV+kdG8iX2tA6HiTDggoZS3IFNTTAr3D4poSa4
+	 TNK/fjSEIWl6m1T6yLmXeIHs8zzSmO8vNbz8/KCfktp4HZMP7mLi+vZMHjQxfUOqmsgm3
+	 IN8g8zsMliGvIy6x6i2Cu0kmIdOwjnalVHXwT2WdRc77iXtKXpRAMADblZ4PIgI9sMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797508281;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=h++RJyKIo5WNQkODZ0cYx2hN3cioaNBfXTpF/wu6rKw=;
-	b=wZdbJW20/kVPGoR0ZZcOnztCc0Hv2tgu/6IKfPm05/q/yIXh7XBwKd+E4lvvoDDB6u2W
-	 2hHMfrMDZaA1wRFDDD6DcD80Va2dxx1CYQ6B8BD4fd+jccIwpNJP8l94CYllDvce7aRtt
-	 fNx1oH/wwl46UloALJ34KoWtF2BHLEotVacATdkF0eAeiO6t7xLHuIhgnqYMBVOCQhK7/
-	 Jh6HNVHLh3JqSLRqcPOGrNGGSNFYEji46C5rPJLYDoRhRm1G02ar67Sv94iHXsLLS2Dka
-	 kAEnE4218uAN31Mni2j85HcZe6RylCWQF/5IPNQK2k2os1HQb2wYgog0MShOubafuyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797509619;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=r3F9aCnT8cGeAI3iIk5tH8a9OTKsYOnVhpfViy5wxvQ=;
+	b=xQdvFBV+CkvVsvfEm5AuMxxguhgbkATpEQPI7vxK2ZSjXDBGHHECndzB37I3q8vO9qR4
+	 NoPAVsKPNb8WUK+qyWR5ugnEofefDNhPkZIJXZVu7ibW/bLDjbd32qbobjW1JvnPBhHTZ
+	 0xjFO1saYu+3QxlYnupVnWa+B0CZ/wdMASqJTRF3Ch7oztNKaiSj1UaGx8iqnsF+SoYYq
+	 KS8mJ6+fmyPehNWdOtU8JP5mZeRNtsp0zYGN2wTB2f8Nax43mattYM7y+kRjnxsByKhKa
+	 UcqALtIawY+8cATKaBMu28YsOaXwv98FTFP1YwiHT0X9kkqQgGATlst14ZRjZXnZZlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M5EbT4Ni;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OZXgz4r3;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Sr91IGSU;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5FC0606A329
-	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 11:51:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7231F606A32E
+	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 12:13:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7231F606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M5EbT4Ni
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 881681F01566
-	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 11:51:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797508280;
-	bh=h++RJyKIo5WNQkODZ0cYx2hN3cioaNBfXTpF/wu6rKw=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=M5EbT4NizwB6hOIg5yYCHaWoFifkPKLUD7aiuFO5c6kkZRbzaMDCj5UEBi1Tv0WjW
-	 bzgeHWyvJzXlnggbVpnUFrnmJBMLFl0I7VvBixISt3a6LeogXrd9F+pe7WUXd8MIIf
-	 N3tHJ4hz+BaaR8ZSYqe68t7+asPlQ7ESMMwmY7zc7kPw2RcRluRrBsjf489QynFcwG
-	 rGxMIdC024k6bZK+SihrS+lHA75znxVDoWdY3eXdxvo70LUX+QDpPwnxE4vKMaLNAj
-	 LN0dfrpCr/nI29Lkok+1FdbQCCSCEBIWHmg0JGVNTnSsiXQ2CtBm5mC1HLL6JDonXw
-	 FViPkzCLHYn4g==
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c3a2facce9so429338e87.2
-        for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 03:51:20 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFK7+ArogV6a9+7onpTQ4KF00ilz6ONmzapmpxlSX70WE1ieO41T/xYhfI15HTPstdfSLA2kU+xDw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEFvFPxt/vU3JndRHfgzOaIVSZiQSApzZq1/JJS25kPvM4ATFKg
-	n21D+PxZIPx08k162LSbuVFRKgUPQtkpDBWyTtzdE7PKNc8Wf+zUsH1eSMYvbPIWZ5y9271H6l0
-	4+uqIb9FiYahYeW99aBbX5nHO3Lu0NW8=
-X-Received: by 2002:a05:6512:3e06:b0:5c3:a0af:b1cd with SMTP id
- 2adb3069b0e04-5c55ac8e656mr483848e87.44.1797508279219; Thu, 17 Dec 2026
- 03:51:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OZXgz4r3;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Sr91IGSU
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHBQstF1023219
+	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 12:13:37 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=r3F9aCnT8cGeAI3iIk5tH8a9OTKsYOnVhpf
+	Viy5wxvQ=; b=OZXgz4r3GbzJHl+Gk9DMbAX+Rqr3P4zgkgJyn6SWnPOKLpegSOO
+	Bov1adnmf2P6UPvXcEYLw3zN8a4QQDofOC++wD4jom6lwcsq6QWCaYLVDVKHHP9o
+	CDFWi01kEfitYV+HT1cPKaVTMtvT2jJBAMIuLveQwsrDgteLxf2tNEwrO713KKel
+	NjxA9H9KE8NLnd1XHT67m4IGlfWH3YNvI6nE6Cb65S1WGUT3tVf++eV2Pk0WjfiG
+	oBW0rCC+T02YrX7Dvx+cQlwibdQ5uln1MrlhMv/QfDAYGjpEeRmdPPMzFqTBRh6N
+	bQE9yH7T/B6cBwq76irBj4f0gv+T2peBZew==
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm0nn3g5v-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 12:13:37 +0000 (GMT)
+Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-9243c88ca48so5994706d6.3
+        for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 04:13:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797509617; x=1798114417; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=r3F9aCnT8cGeAI3iIk5tH8a9OTKsYOnVhpfViy5wxvQ=;
+        b=Sr91IGSUB4/WtlIBH9JCW45/T/1tCWybq0/cl8fy7nSzAFSSkFeW6eWMvQjYLJNWI7
+         1tr6B7/4x0bofaQHJHbFaYNhW0FM2t+SrhDpXuOgRExePRKQ9NT87l5IwLhtLAZcF4Sj
+         3YeJOED9zv4QhIk/IkjeLMy5Goj7HaBkR2YJe3WLSNrox51QaqN7+Wdu3m1AQQ6jp8F6
+         o9oDiZw+ijEZ3W/VjlryrKeSrkr1QbxcbsI7rZOzMilmS8Uurvc3Tmme8txsEz/yQOGl
+         AKKreq3OccpHcsRXlNQ6jxBy90bgx+tFzVbDZUifSuk+YDgMhphb6/l0Uc76IujL1paS
+         rl7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797509617; x=1798114417;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=r3F9aCnT8cGeAI3iIk5tH8a9OTKsYOnVhpfViy5wxvQ=;
+        b=yPCjSBF5pDCmEiFA68lL+7JsfWHCyq/LVQaMs1Bt10GfYwgQcbAfv3ne3zQigNckjP
+         VviM/xkrwodW3qDaVMN/61QbQYpyJKWcGVqDOCKA8TgG05fttxWODwlgMPax2U2AdNU6
+         LxnPnCsGc5SIYMCJ79CArG+imQYHX80/rMhEpBy7VbybZ2UbNQhWMbUW9dvOHp0KYdBu
+         xn/KokCBxtAulTffXPGHncSW8ODqIL8LP8coyFnZ5OAlvXpyMtp6kAQ0sDhpcBZaC9ep
+         0IaQJQuveBfEIzUWJ6Y1ozab+erJWVtlR1OIUGaf0pFGsJT8tT8OtnPzjujgmWUKuxnl
+         S/1Q==
+X-Forwarded-Encrypted: i=1; AL+hErFDZL/DazLh4tPT53bh6j5KN+4ZG45/ZUZmkRNxjiZQllfVCSv0CJzFoONXkBF8jsCYpfvLXAkJQw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF361B1EWUOp9PmNAJzdD5WHG84hnj4kmNN9SePQGCbKJoglrTL
+	ZOO2fziPBdYA6MwqmcQ+OaFaq4T99qhwarE8o5NOC/XvszhxaOD4lkA6r273zGA3gxiuyYmQzGC
+	BC+WM5dkRQZUFlSPuRZCOnWhwMjgLjPglPG3yI0YjuFGDPFQTUPcySSRzY7b9pMhsXuabPg==
+X-Gm-Gg: AZFdTZeFeOU8UYPJGMb4HrZscB5uadIm/eXporARhYZYzz5pR0JhHK6h5MUfA8LFk/r
+	V82O0xyhLHSR7/7fvbM98Pu+a1OFJGuSH6RbOColOfVxA78AikRIVJIyczAREZAM9rrmBTf4s50
+	588tb+LMVH47Q57+YYmKNHu2W85VWKqsPv+E7pOCOJCoRlC1FJIHYTziksV8yssbZMzwa4SbR+z
+	ANGBBWHC1/npb0UNKkQbrsbTZvvgy8g0q/AiZUIf9jK4ohctPdhR0/r8SYINw4syLX9I0LkaHux
+	Jbkwfzdtr/w50R5XtUoNNeDuJlWkeyMRQA7EuMQkt3qOn57137IhGNlhxpzrbOobglL6fz0pXtP
+	o3L2urE+VZk8xq5Ne27OkPUmgWQszcyKY5FUjDVdi96T9oTu0R7rVmCLN9CukifYfao4vrkxnYr
+	dw8+fzQ8ECgGogSRa7ZWgkjta00vhze6xhUwT/AyjBGA==
+X-Received: by 2002:a05:620a:a18d:20b0:93e:c12c:f147 with SMTP id af79cd13be357-94f13b33d92mr174698885a.81.1797509616514;
+        Thu, 17 Dec 2026 04:13:36 -0800 (PST)
+X-Received: by 2002:a05:620a:a18d:20b0:93e:c12c:f147 with SMTP id af79cd13be357-94f13b33d92mr174695785a.81.1797509616012;
+        Thu, 17 Dec 2026 04:13:36 -0800 (PST)
+Received: from uffe-tuxpro14.. (h-178-174-189-39.A498.priv.bahnhof.se. [178.174.189.39])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cade60sm168270266b.8.2026.12.17.04.13.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 04:13:34 -0800 (PST)
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+To: Linus <torvalds@linux-foundation.org>, linux-pm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Cc: Ulf Hansson <ulf.hansson@oss.qualcomm.com>,
+        linux-arm-kernel@lists.infradead.org
+Subject: [GIT PULL] pmdomain fixes for v7.4-rc8
+Date: Thu, 17 Dec 2026 13:13:33 +0100
+Message-ID: <20261217121333.193026-1-ulf.hansson@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,73 +118,94 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217105111.1325580-1-li.richking@gmail.com>
-In-Reply-To: <20261217105111.1325580-1-li.richking@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 17 Dec 2026 12:51:05 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=y-+AaZXCq6RQ1+-8rgw9OvHwZfjYgo57C2q4F39_zYA@mail.gmail.com>
-X-Gm-Features: Aa3M54pkmJMkDEkTYSrx3VClSOriBLMJ079wDTtD7m6gGswNHiBOwwbCzflR6uc
-Message-ID: <CAD++jL=y-+AaZXCq6RQ1+-8rgw9OvHwZfjYgo57C2q4F39_zYA@mail.gmail.com>
-Subject: Re: [PATCH] power: supply: core: Fix VBAT-to-Ri interpolation
-To: Li Ruijian <li.richking@gmail.com>
-Cc: Sebastian Reichel <sre@kernel.org>, linux-pm@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: DQCZhIyIlSZYyR1Izt0_IEzE2NEMuIGF
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0OCBTYWx0ZWRfX6h5i8E1ssHrb
+ 9Y0Jge9QXKI45TwNGg3VXZ7EOgzGGhv2wBWK3r+vSWmPdKmtrHWOy30gRZQPHcyN/hR1M8ML+Tu
+ C8d8a+aFnoeu7iqdarbftgZ3PFtNCh/VF7HGx4ebI7XyZEWLLdrCVqZYTUcD34UAjsDNm5+UUjG
+ BMA8MI9CP1Wsc1PFeXhUc7aIMU1dl35hIW6JWY1DiLj67xYuIjcJRS/F1mpxpbcP131TEwNka49
+ VAi+omC5/p/bXSCi8QKrG4I2u5f80tEb41z33N77OxVdQ+qM0qKKAVb87CGWS+ZySnlK15usUO1
+ po4QTO+bnuqHsyTg7EbOoX4fUAWlRWS4Fv58iVXHMM49BhMRQX31Mm8+MQ6hPoOlWbpXw1hrTNt
+ eJCLZvYXw5tXV3AWomWsuQFRxz6gClPTrnJmDMssMlKbg3+bz/+fubKQkHy371i06XqqRS4h3/M
+ YB91z0n0VoGJpk2BcJg==
+X-Proofpoint-GUID: DQCZhIyIlSZYyR1Izt0_IEzE2NEMuIGF
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0OCBTYWx0ZWRfXyCOYyuL5IlgZ
+ eWcLWIUrBb55BWGtpmRkdN54gLxm0mWSi23BrEpPGQUy9HPSxV77COzFxYIgTGYO6y/BVf2H1DR
+ vaHAfaRfEFId7XovKDZHY14+RGZvMMI=
+X-Authority-Analysis: v=2.4 cv=a9KlZkSF c=1 sm=1 tr=0 ts=6b23d1f1 cx=c_pps
+ a=wEM5vcRIz55oU/E2lInRtA==:117 a=h7aNHqOhPKB91FvYUefsSA==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=VwQbUJbxAAAA:8
+ a=CaKr5iV-ihaJG3ZqxI8A:9 a=OIgjcC2v60KrkQgK7BGD:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_04,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 spamscore=0 clxscore=1015 impostorscore=0 adultscore=0
+ suspectscore=0 malwarescore=0 bulkscore=0 phishscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170048
 
-Hi Li,
+Hi Linus,
 
-thanks for your patch!
+Here's a pull-request with a couple of pmdomain fixes intended for v7.4-rc8.
+Details about the highlights are as usual found in the signed tag.
 
-On Thu, Dec 17, 2026 at 11:51=E2=80=AFAM Li Ruijian <li.richking@gmail.com>=
- wrote:
+Please pull this in!
 
-> The AB8500 fuel gauge uses power_supply_vbat2ri() to compensate for
-> the voltage drop across the battery. The lookup stops one row early
-> and returns the last resistance throughout the final interval. At
-> 3.65 V the Samsung EB585157LU charging table gives 565000 uOhm where
-> interpolation between 3.6 V and 3.7 V should give 534500 uOhm.
->
-> In other intervals, the product of the differences in microohms and
-> microvolts can overflow int. At 3.775 V on the EB535151VU discharge
-> curve, 100000 * 25000 overflows and the helper returns 169101 uOhm.
-> That is below both endpoints of 205000 and 305000 uOhm.
->
-> Search through the last row and clamp to it at or below the lowest
-> voltage. Compute the product in s64 and use div_s64() to preserve
-> truncation towards the low-voltage endpoint for either slope.
->
-> OpenAI Codex found these errors while checking battery conversions
-> and wrote the fix, tests and commit message.
->
-> Fixes: e9e7d165b4b0 ("power: supply: Support VBAT-to-Ri lookup tables")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Li Ruijian <li.richking@gmail.com>
-(...)
-> -       /* The library function will deal with high =3D=3D low */
-> -       if ((i =3D=3D 0) || (i =3D=3D (table_len - 1)))
-> -               high =3D i;
-> -       else
-> -               high =3D i - 1;
-> -       low =3D i;
-> -
-> -       return fixp_linear_interpolate(vbat2ri[low].vbat_uv,
-> -                                      vbat2ri[low].ri_uohm,
-> -                                      vbat2ri[high].vbat_uv,
-> -                                      vbat2ri[high].ri_uohm,
-> -                                      vbat_uv);
+Kind regards
+Ulf Hansson
 
-So you delete the library function, then reimplement it locally?
 
-NAK.
+The following changes since commit 0c2bc7e77f8a46125d6da37a048612fe7dd4be24:
 
-This must have been done by an LLM, only a machine can do
-something this unintutive and local (limited context).
+  Linux 7.4-rc7 (2026-12-13 14:02:06 -0800)
 
-Do the obvious thing and fix the library helper or introduce a
-sibling to it. Have your LLM inspect all users of
-fixp_linear_interpolate() and see if they all have the same
-problem (which is likely) and then  engineer a proper fix
-to the library function and/or callers.
+are available in the Git repository at:
 
-Yours,
-Linus Walleij
+  git://git.kernel.org/pub/scm/linux/kernel/git/ulfh/linux-pm.git tags/pmdomain-v7.4-rc7
+
+for you to fetch changes up to b04f713a9e00297db9f43b9714a3e5f9789d0033:
+
+  pmdomain: mediatek: mfg: Handle MT8196 EB clock enable errors (2026-12-14 12:00:21 +0100)
+
+----------------------------------------------------------------
+pmdomain providers:
+ - Various fixes for provider drivers to error paths and to ->remove()
+ - imx: Fix suspend/resume order for iMX8MP
+ - sunxi: Prevent NULL pointer dereference for pck600
+
+----------------------------------------------------------------
+Alastair D'Silva (1):
+      pmdomain: sunxi: pck600: Initialize pd->pck in probe
+
+Arun Iyengar (1):
+      pmdomain: rockchip: remove subdomain links before the domains on error
+
+Jiawen Liu (2):
+      pmdomain: imx: gpc: Abort power-on on reset clock failure
+      pmdomain: mediatek: mfg: Handle MT8196 EB clock enable errors
+
+Tian Xuechen (6):
+      pmdomain: starfive: Fix potential stale domains on probe failure
+      pmdomain: actions: Fix potential stale domains on probe failure
+      pmdomain: samsung: Fix potential stale domain on probe failure
+      pmdomain: sunxi: Unregister D1 PPU domains on driver removal
+      pmdomain: arm: Unregister SCPI domains on removal
+      pmdomain: ti: Unregister TI SCI power domains on removal
+
+Vitor Soares (1):
+      pmdomain: imx8mp-blk-ctrl: fix suspend/resume order
+
+ drivers/pmdomain/actions/owl-sps.c           | 14 ++++++++--
+ drivers/pmdomain/arm/scpi_pm_domain.c        | 41 ++++++++++++++++++++++------
+ drivers/pmdomain/imx/gpc.c                   | 28 +++++++++++++++----
+ drivers/pmdomain/imx/imx8mp-blk-ctrl.c       | 29 ++++++++++++++++++--
+ drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c |  5 +++-
+ drivers/pmdomain/rockchip/pm-domains.c       | 33 ++++++++++++++++++++++
+ drivers/pmdomain/samsung/exynos-pm-domains.c | 17 ++++++++++--
+ drivers/pmdomain/starfive/jh71xx-pmu.c       | 13 +++++++--
+ drivers/pmdomain/sunxi/sun20i-ppu.c          | 20 ++++++++++++--
+ drivers/pmdomain/sunxi/sun55i-pck600.c       |  1 +
+ drivers/pmdomain/ti/ti_sci_pm_domains.c      | 22 +++++++++++++--
+ 11 files changed, 194 insertions(+), 29 deletions(-)
