@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797635537;
-	b=4Q3BggZRw235Qylf55TuFydKCMKD77vHjjckoX3StRV5agruMs5Nxs7AEtEcSuRS9FNA
-	 6ZFt79Plu+khV6B5omkxaK4gAdabVVh+AsTk9uAwdi1X7mJmwxkc8RfOXZklWQSv9loLg
-	 3vwXVM05egUZO7U2J9H+WOBkWuDnyvBy0cIXaEliLlsUj2QqTdsCBxIfQQNEvDr/za4+B
-	 HJriTLxF9SBgxxMMixjq29CrxV++vkTnhIUZUq9Wnv7a82bMLUJRLV96BDOFuogmhazJp
-	 Poq2GPKtMwUsX0ty0g7VlS+rnIhxUC5ICfg3KbTrIPa8gHVqvbluJIaBswkR53jk2sQ==
+	t=1797635538;
+	b=wXQjsZfrriqcNxxlEPZMe/cog3jFknDa6tJduavXBDBruKVNbDynJWijXnlI8M+0dbzm
+	 yCMYYI82E+CzXPjYZAMrx70/8W7/LqthsP6TjVSD1AICQpV86KaEQIqHv+2KuQZdzboPx
+	 avgfHY9nxTmwmqZwf04rB0DDyzbVSBYa2QJcp2lDegZD6lK9y//UoVH1vmDpX6Zj9UjRU
+	 4zhq0NxtqOjsmnU5Jgrbs9glTG9IEVcrMfDDMk2+drpAoXxP5nhLUioZrb4k3f7WcSCl8
+	 VbdVcJ8xbhIZEMXZ6bhVWQLJX+T7oT6/U4votzUJDtaI20JBJ/3PesK59F+t1DGUKNA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635537;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635538;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Pn/C1b+N5L149nsukeslnAzCQWW7BqfT738cYOS6aJk=;
-	b=kgU07SZFlRKrEmz9aRgRvnGwDD4vOCC50Jy3s5cwMqHaXq25lUjfXP6Iyg0gPc/jnhXh
-	 9JdqRRRFlnvZGFETiQiYvQEsjwdtqbh7twJNs+k4eJZnR7EDR0HGEag29AZAE3elKOJG5
-	 oTRj0hYMToxd7/MniRW7d836Ii7gtDqWc/EmDnJLER5wW2jt8xI8MNf0lMMl3zV1O/hRL
-	 ib5kcmkpO0CEn0k1Cq8yWNFEPm72Kx/L/PlueQ9/SGzJPAaqErrqHuM1tJ7x6D1hjvtxx
-	 8040djs0BufQZAnKfvKWSN7BLt2Li2xwSJPhNi0zQGp95n/HYdbnv0S99XXjj1TW0Ew==
+	bh=PiiD2civU/804jkeulTAjt1w5p+DHAmERV+ac31PXAs=;
+	b=AkWE35dFur45iT7Cp5Ny6fM0j61VWvuA+uDiyGjTboN27LTa/GEKH8P9ea32ujhUv+bE
+	 6v2QnNjpFOFB6twl/CNQQplRhhs27q9G7CKLPlAJTSV0eap8HlOigZMG/dmRuRA45PsDN
+	 A68gmNWuUcurmRBgFEdDZR9fPjt9cHeWe+BJSj8xq8TgYv7xGKRtL33Ap14Q93afhSn76
+	 FOjT3nhuERmSeZ/pTYbksN4s78/TyyPFI+s8SNP+wL/8NHFpYVSEoGbmON9bLxruYa6Uj
+	 6TEH0tM60xBXoaUypYB5V1UnmPRJFEp6qokeAVzhYtfh8eX5UL1mrBBPvwGrtalnAPw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atZBom0M;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dI4yQBYC;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F083606A6B0;
-	Fri, 18 Dec 2026 23:12:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B30606A68D;
+	Fri, 18 Dec 2026 23:12:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atZBom0M
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dI4yQBYC
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797635537;
-	b=HIEbh9GPNQpJ+eqwSGv3LPO32c7t/+q86GV75Q/FNBW85H6+g0/0Mv/kn9ZZlzgAV0r+
-	 i2pES5i5vwl1G7gwgSTAosGmdk3SiGYH8nSt5x07+J5g+CMjoCCv6YqVhyOW8mfWxci8o
-	 9+yOTPaquqtmf19GzQKOWz7eHPR7sU0YsjBc1HbQcS0pJMs3vkA0FOFzT5LLFMEQOiR53
-	 jNNmkSRSqfBTb4GkSubuv6ofNZVmVQ1DvzK6RqXJCQR3wkjnDLpe5rCC5iAak4vc7+yTZ
-	 Vp0UsQegLW01T1TF7vGrKf267GouLqFRQgGci7uWyZJWzPCdPhg6h6QKU+lPjh9tn3Q==
+	t=1797635538;
+	b=fhOtT01xQ7gLu6xs9nJ9G894kAHupkox9sQyZRYuq353w06sP9MhgusfoRSHMbioPsZJ
+	 bIbfxwA6lqgwHnw1Vf9k3LIbEKI/F0FWYLWwF3VHrsbWOs90gOWI/XrOOyrMfYm/KrDZ6
+	 Dj+ILv0UiVvWDUlcEStixM2gmjtbAzLN8gNPzyqpVg1lQMFeThwKECiHsP3xwSI1HWDc6
+	 Yu56i4ibbq5oYq+0BsbGnNHPgdv5h8r7ga0OtCAhHmCAL13gf6gWuKP58V755UAutOdkx
+	 R2ZSMy/hGvMyFhWoRytXHj2JOnyo5BCQNkAT7VKY9lr1mlw3sFwC7v7f3YyNnvPD/CA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635537;
+	c=relaxed/relaxed; t=1797635538;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Pn/C1b+N5L149nsukeslnAzCQWW7BqfT738cYOS6aJk=;
-	b=jJnZEXQKqVRjv6kd/E4feZFlN7ALTD0/M/JNZ6jfnMfs8iYyWTloWq5TwrrNK1CX0Yl3
-	 qCKhnnAD0nAxkPCBb+VRkevyD4KJuWV4BYGkB6iwTDFhejujbiIZL7JAHTTt/YBIWVyCn
-	 pgcpCmFgkIzZuNMmoqiO+C+MY/V5CgdYUb4QNN2B59jPb/OypmyO8LkFoTqAHqv/x4hgl
-	 lWIghRTZ1q+HylaPecfvk5uKxWc1pGnr4Khw9V9nbDckSGVUblh54iC7INHzUCF8jBBwO
-	 m5saFYVEPOCdvGSRJCKi9Qs7wUE81ldQ3i7CSBSTq9orPGNsfkiCBLuBzq2lEZUH5Mw==
+	bh=PiiD2civU/804jkeulTAjt1w5p+DHAmERV+ac31PXAs=;
+	b=Y4IgDRUBuRe2sgf9pg2sLTuzcHUKi7W9DS9BQDaUBU8ijbHA12JNDglbNCqRLtSP7lbv
+	 fzNNGbcPQN9Lh13DazwP+XNdR1dqD//NRim5xvGdSL8px6YQbjLLfl32O9JnLu8+1H/46
+	 SMu2gK3CZIb0QY0R5Hy3aaiA6Dc73j0HBS8esEkyh+2gwgr2IYPfT23s39htVBofM+IP7
+	 z0jBWRd9Ez2Jyi9ozVTO3U+Itx7pWTv2RID529YGzRM+S/OMOKTq0Rcu/XQqIPqvbLB49
+	 d5rjHxFtmseOyLF/LR780JlyfaTahUxsdv7mGlCFq/eHaOCe7unGCH6EaddKLpRn0Yw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 691751F000E7;
+	by smtp.kernel.org (Postfix) with ESMTPS id 608B31F00AED;
 	Fri, 18 Dec 2026 23:12:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635537;
-	bh=Pn/C1b+N5L149nsukeslnAzCQWW7BqfT738cYOS6aJk=;
+	s=k20260515; t=1797635538;
+	bh=PiiD2civU/804jkeulTAjt1w5p+DHAmERV+ac31PXAs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=atZBom0M1Q/pJdrSdhlosbSeiwSOFTk7o3WKbeAp16XqTY1OR6rMx8TyQW0k8bJ6R
-	 9GcsM240oaiqNK5rVj/WPfBUL3c14T0Q4GCHkg2DqP8a6AYV8NfCqCrSpFIjSfZuER
-	 UKflFYjD3EAaoTfV1mPw7OZYnP8iTrrkKSwe2lgD7gMf0A7IPRu4knPLn0e32aLWlq
-	 iqIj3eqtb//wmF0eaUWu/2EFzoOYiJaNlslcWxoOo8/vyGYpISUurqBbOpb8l8RYN2
-	 LaZl1vwMT6cunEhBV/2K5DJo2p5e/CKz1RYMUYfPeKE6z5wuBB98Nl/DHdFw5n6H/G
-	 wLoFAWPTb1NIQ==
+	b=dI4yQBYCv8vavMl1bUKmBF00xbBZ8CaDPlPcaoc/ygk4rQyhnw1aaGnBQACf9JGxK
+	 KGR2HBamQMBmbANMXkdvb+t/VExD2mwCX5r/VFLVodGpm35SjSv/pP5y9J6Zm8qm5h
+	 zMyYIRvo8vTM80Lk9tlMBjoMYkiiaQXi2ndfaEsZKVEi9ybs7zf4HtcCzePYlXylL6
+	 UzCATbQkiIqSVTkYVdue+Ul077VPRGz5nab8de6E+osnWx8jggjZS4fZApmlGMxnfI
+	 xDLTvL6vpxRZ9nBPpyggte/BzsFbXLBLWhTlwHSWctLuqoxPmmFbRmYHrN1XcA5N+c
+	 1mNn9HMnl4/BA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CA22055556;
+	by lkml.kernel.org (Postfix) with ESMTP id 7A30755552;
 	Fri, 18 Dec 2026 23:12:15 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:11:34 +0200
-Subject: [PATCH v16 08/70] regulator: dt-bindings: add the MSM8996 Kryo CPU
- cluster LDO
+Date: Sat, 19 Dec 2026 01:11:33 +0200
+Subject: [PATCH v16 07/70] regulator: dt-bindings: qcom,spmi: document the
+ regulator modes
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-8-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-7-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -117,16 +117,16 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
  linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2724;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2284;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=t2pl/Oih+k1R0kJeTNxCxcsXs+hrIbBCbqrb8oraRok=;
- b=kA0DAAoBizyKPgIpKNUByyZiAGslvaehPr3CkKNIYCubOGK4OFSObrf342PgSpTCvcFCNJWlX
- YkBMwQAAQoAHRYhBExwhJVcsmNW8LiVf4s8ij4CKSjVBQJrJb2nAAoJEIs8ij4CKSjV/soH/itr
- sULcE6cwgCq8bgAzqRP8dgNsnhWQ1TZbAms/rq0eh0/Qp9lzUt8hasuvQY/wrTug/+EEEm3OM6J
- jDttR56PtcmoJWFokh4U5kPOADwGErX62YNm6RHejgdCUeP5QxEI7eSLyWOwD02QltXl6CVa5wn
- 6+wxHuoKnHOOlpjt9VggAENKz5SsMWQLpzypj+CXRvDU4QUakh7VVxeg+nPBbyTnDDorn8Ic42B
- geVlgBLzRH6LM/oMttRVWaNXCC79Qjnm6tBxoVr6D/iZAMZfoo600Uwc1xLUqXo30v4/elEuz/P
- eN2O+5S4YeMWC/69ThAAV4U+rxMkBpGOVLdFUgM=
+ bh=SPn8kifcOqVqEhGS8cGyVyMu7Gq7GPQQ7KBR9PDh0RM=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2nA5+2YXbq8GmwFGGUzulGZgbd/aDyEgipH
+ tXIM9rgaISJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9pwAKCRCLPIo+Aiko
+ 1UlhB/9lTR8HXlqXLH+ybJxFNw3SR1IdqpR+XYezoDSV64iidYi1wvHadH//CeZPOduYGAB+D4X
+ UfF1wH+Ct8IA08uEHL1XlpfvgLrHoqodUSnLBRYC4TsJvLPI0Y0QJCt6wN53I6ERyNNMyZX2qPu
+ 20Nc+H6k+mFzBCBBKzaIvg8m3sNq363SHzL+ejeAbJm6khypifGxBGO2w8vjP6M5CXC6mERQZVx
+ vObl2MPbUQkcoUp/NjXvTQCEbH17DDfyVwba0QdFVnxfpBHkapHHKb3YgZswxiKhe9ihgSE/tz6
+ zRAakyLarVjAaJ8/7Qckcj7uoVheiap9jSnV1SHww0aFmTdf
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -137,89 +137,62 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-Each CPU cluster of MSM8996 can run from an LDO fed by the CPU rail
-instead of from the rail itself, which saves power when the other cluster
-or the CPU bus fabric holds the shared rail well above what the cluster
-needs. Nothing describes these LDOs.
+The driver maps regulator-initial-mode and regulator-allowed-modes
+values to the PMIC modes, but the binding never said which values
+exist, so a board wanting to restrict the modes has to write bare
+numbers.
 
-Document them, with bypass meaning the block head switch to the rail.
-The CPU CPR moves the clusters between the two, so require bypass to be
-allowed.
+Add constants for the three modes and document both properties.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- .../bindings/regulator/qcom,msm8996-kryo-ldo.yaml  | 50 ++++++++++++++++++++++
- MAINTAINERS                                        |  1 +
- 2 files changed, 51 insertions(+)
+ .../devicetree/bindings/regulator/qcom,spmi-regulator.yaml  | 13 +++++++++++++
+ include/dt-bindings/regulator/qcom,spmi-regulator.h         | 13 +++++++++++++
+ 2 files changed, 26 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/regulator/qcom,msm8996-kryo-ldo.yaml b/Documentation/devicetree/bindings/regulator/qcom,msm8996-kryo-ldo.yaml
-new file mode 100644
-index 000000000000..112636df744a
---- /dev/null
-+++ b/Documentation/devicetree/bindings/regulator/qcom,msm8996-kryo-ldo.yaml
-@@ -0,0 +1,50 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/regulator/qcom,msm8996-kryo-ldo.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Qualcomm MSM8996 Kryo CPU cluster LDO
-+
-+maintainers:
-+  - Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-+
-+description:
-+  Each Kryo CPU cluster of MSM8996 is supplied by the CPU rail either through
-+  a block head switch (BHS) or through an LDO, which lets a cluster run below
-+  the CPU rail voltage another cluster needs. Bypassing the LDO selects the
-+  BHS.
-+
-+allOf:
-+  - $ref: regulator.yaml#
-+
-+properties:
-+  compatible:
-+    const: qcom,msm8996-kryo-ldo
-+
-+  reg:
-+    maxItems: 1
-+
-+  vin-supply:
-+    description: CPU rail feeding the LDO and the BHS
-+
-+required:
-+  - compatible
-+  - reg
-+  - regulator-allow-bypass
-+  - vin-supply
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    regulator@99a2000 {
-+        compatible = "qcom,msm8996-kryo-ldo";
-+        reg = <0x099a2000 0x1000>;
-+        regulator-name = "pwrcl_ldo";
-+        regulator-min-microvolt = <468197>;
-+        regulator-max-microvolt = <892467>;
-+        regulator-allow-bypass;
-+        vin-supply = <&vdd_apcc>;
-+    };
-+...
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 08f70fe7acaa..ee5275471994 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -23451,6 +23451,7 @@ L:	linux-pm@vger.kernel.org
- L:	linux-arm-msm@vger.kernel.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/power/avs/qcom,cpr.yaml
-+F:	Documentation/devicetree/bindings/regulator/qcom,msm8996-kryo-ldo.yaml
- F:	drivers/pmdomain/qcom/cpr.c
+diff --git a/Documentation/devicetree/bindings/regulator/qcom,spmi-regulator.yaml b/Documentation/devicetree/bindings/regulator/qcom,spmi-regulator.yaml
+index aea849e8eadf..c6299233ea69 100644
+--- a/Documentation/devicetree/bindings/regulator/qcom,spmi-regulator.yaml
++++ b/Documentation/devicetree/bindings/regulator/qcom,spmi-regulator.yaml
+@@ -43,6 +43,19 @@ patternProperties:
+     unevaluatedProperties: false
  
- QUALCOMM CPUCP MAILBOX DRIVER
+     properties:
++      regulator-initial-mode:
++        enum: [ 0, 1, 2 ]
++        description:
++          Defined in include/dt-bindings/regulator/qcom,spmi-regulator.h.
++          For switching regulators HPM is forced PWM and AUTO lets the
++          regulator choose between PWM and PFM by load.
++
++      regulator-allowed-modes:
++        items:
++          enum: [ 0, 1, 2 ]
++        description:
++          Defined in include/dt-bindings/regulator/qcom,spmi-regulator.h.
++
+       qcom,ocp-max-retries:
+         description:
+           Maximum number of times to try toggling a voltage switch off and
+diff --git a/include/dt-bindings/regulator/qcom,spmi-regulator.h b/include/dt-bindings/regulator/qcom,spmi-regulator.h
+new file mode 100644
+index 000000000000..0566fc9e67bb
+--- /dev/null
++++ b/include/dt-bindings/regulator/qcom,spmi-regulator.h
+@@ -0,0 +1,13 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#ifndef _DT_BINDINGS_REGULATOR_QCOM_SPMI_REGULATOR_H
++#define _DT_BINDINGS_REGULATOR_QCOM_SPMI_REGULATOR_H
++
++#define QCOM_SPMI_REGULATOR_MODE_LPM	0
++#define QCOM_SPMI_REGULATOR_MODE_HPM	1
++#define QCOM_SPMI_REGULATOR_MODE_AUTO	2
++
++#endif
 
 -- 
 2.47.3
