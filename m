@@ -1,91 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797629942;
-	b=RVa/IsSb2AfvJBpLr6oeTvWQyiGc2CT6D+18HZ/fEcTA3or05dkS6YVTxcGtPmyiew0Z
-	 flQTFQtFav86A3CeRV7H3mhUz1bfOFblEEA/xaxUcqaaVgnmB3ovk8cEmwZSR/P43FmWs
-	 WddrqL82dqi8yqHXrNUyjLlBa6CihNIp2cO5+iGzgol6NTHEzbZS5xE4A5mOaYGcgxe/U
-	 SriI3sC9AdgTrs/WV+1as5Yq4XsZRzJnGetZ9StteTlcEuztO0HeFQrrm+ydKE7lQo+Cv
-	 oStJtHsmrCpJaUamUtzx3NmfH19q7x9F5PlZjtQcaHAnWps3oex5DODjIpfPXvJQu3g==
+	t=1797632055;
+	b=YKtd3M/sFFtyqkVDG0tuVhlmNawH02oiXG9rkSc4pe2oMplJ4Td+UuyKgRzVCxflf+5n
+	 sraIfmevDep1US4/mQBmYUgTFGHFtUaWFXrFE/DTsEbKSRppZV42y2nddqHQdBNs/yM5N
+	 9H4UIeRTK6M+k5vDO4VTyo9SH9qlgDXHv2HCfKXsAV4qp3SB6W6Btxv3EVAQno6LMGuOu
+	 PPhCqBNUT8yN1Iw1R4WK+ohMjFATAg7Y94UtnyBP9kJ0UPvh/yF/WL3gvREzgKLVkJtVS
+	 blMio1XVDET4lWbAYPusjEXZ9IlCVx8NX/eYwaJDXIHJgV0G20TF0Okx8Myk2TYK55Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797629942;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=g+5m79BmrVdLYtdaO4TA26fUupNl5RzpSV1HALTg958=;
-	b=LxmukjYal/3R7EdsW8CmQVwX3tOqy+ppP3aMxEH+/k1uOMpzIsHQA3/hr9AmWOVE2nVE
-	 DKaE0ccgiJrRJa/k/dWDOxs5DASuSX5oJNZD/kYRNJcyg4iem3Xx4BwrjwY7OzeAteRK+
-	 C8yO/o0AO16yZ4Z0tUCt8eKVX4owZXN9SdaNuTr5+kTXUnATftni4p9Xf7ADfaunG8hlS
-	 1aluWDx2mgf13KYLSbcq1y9dLcwluwI1HQ8PHFNHFo5Z3ZP1PpJv2omj3aW2mZGRALr2y
-	 cLakM8EZ81QOgD8ThNwD8j3O34vhpRC+l27bGC/xs9JLyq0Xi3MbpHkjADseE8AEowQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797632055;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=crT7Ob4WeyIwiRYVtc2/lOxyzxo/l/MepdxbUYH7ynM=;
+	b=5DQEZcyJbzYfwLKp1JXHY2GlDvkgeEBZ/EhMy5Ie+wpRnwvwSWmTsJRJf0W4clLdB8kx
+	 O15HdWkSsh96lEqEy6EmcdU8UvgjvCsPRbgCHhDJQdr/jIKvTGzadFTrGqVdj3/BkVtJC
+	 jlurKyVSvFbTpSvuFG6xMRCtupo6ZlyQCP37y2SSps4cGYegAm4LFRvz3AZsODRSwvfWK
+	 lOLDCH5WTXfU7Iy/hRHn/1P8ogq+JOKAjzFm0MCQu6nfRkZ3Bs3gFr9D5xZlrEF8keTfq
+	 pnR1HYpS003Ni29V5BfL5fdugNoXoz2Qd1vv1wWNLuBfRW4+exaCY7OZBD6P0XYNs6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nzcX8OrQ;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UuSGjIeS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC0CE606A686;
-	Fri, 18 Dec 2026 21:39:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC0CE606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 126EF606A32D;
+	Fri, 18 Dec 2026 22:14:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nzcX8OrQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797629942; x=1829165942;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=g+5m79BmrVdLYtdaO4TA26fUupNl5RzpSV1HALTg958=;
-  b=nzcX8OrQZ6H23rkn4rcRRD2uLAgR9GyKoAj2VA545GPchReO38xN4dC8
-   7jN06JtnmRDhun5kcI50CHX66wLnJ0HcwhXiyYmmym3v8Y2gwe/hTOnEM
-   OPAva1v5FVP/lybaNabZXgmPEBYKBYch6BBQdXCeP7mqHzFZ22w0cZxJi
-   +xwi7wRBXSjNmYpMi1vx1kAOYX/ryUoHaGtpb8SiFWiekJMgWHQkbku7L
-   G8gy2E4fEEQ7lyWB8uudjPSagQ0x/32YcOg1aXltQkhUVVrjTGA2Q43HZ
-   NQuKciGd60L7CisGd/ssfNzXhiFVg1B3B0jihrjGCuowy3sAzmrtRzCd9
-   w==;
-X-CSE-ConnectionGUID: oa6yDTIQTKCxBe7QRP1iHg==
-X-CSE-MsgGUID: 0yfaSVYnSGa3K6xr5Nv2WA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6684594"
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6684594"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:39:01 -0800
-X-CSE-ConnectionGUID: 5sZ3/NmsQS+WoqIqISKBmg==
-X-CSE-MsgGUID: 1Bsl3HY4R6mcwXk7VxLg5w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18856224"
-Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:38:58 -0800
-Date: Fri, 18 Dec 2026 23:38:55 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org,
-	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com,
-	sashal@kernel.org, linux-pm@vger.kernel.org,
-	linux-i2c@vger.kernel.org, stable@vger.kernel.org,
-	regressions@lists.linux.dev,
-	Brian Norris <briannorris@chromium.org>,
-	Andi Shyti <andi.shyti@kernel.org>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-Message-ID: <ayWn7_bArOoex6ez@ashevche-desk.local>
-References: <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
- <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
- <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
- <ayQyh-CFDAVJEjTz@black.igk.intel.com>
- <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
- <ayUqP3pmUdgm1eWk@black.igk.intel.com>
- <CAJZ5v0gXO3NEV7jKCDw7ztGrKMQnPhnMh0V=k8Q2Xi2Gz2JcaA@mail.gmail.com>
- <ayVYHNIcaa5gXYgH@black.igk.intel.com>
- <CAJZ5v0hfZ4w9mjSViHGLbWa4waBQ1jYBbXfDBVTAj1KcWpV5Vg@mail.gmail.com>
- <CAJZ5v0ht-V132bM1kXhRd4WW40iAC_QTvkFks0Mr6u_a69z6+w@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UuSGjIeS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EE901F000DB;
+	Fri, 18 Dec 2026 22:14:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797632054;
+	bh=crT7Ob4WeyIwiRYVtc2/lOxyzxo/l/MepdxbUYH7ynM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=UuSGjIeS7BVicdfzijyjawwA2CGWlxZ/hKg7JIiucDyrVAKlB1glX2tJCwt+JcKSf
+	 urJBn3s/Nqnv5xVMDOrsPOZDpBrIrEDJZHX1xZXAtALRv4eT13jz1ZeC9jyPBAmJmK
+	 hA8kueUt9vCHgaahwC32BcU73hCaedaiOuQ7My0dRZXKQCR5Ddc6IZJEyHS+jCEKY/
+	 ZEEbf3+aHjxCIT4cmkakn35Gm0+l8lqoMwx6XRMNNs+ZB82UfaOw2GznktS2yiQUVi
+	 e7j+vu3on6JRu1WfoSiUlHcBpLiT4OOJpjrXfSIdI8xxll3PwpBI15btjyi4Ww1tNX
+	 CFvEbx97CQ0nA==
+Date: Fri, 18 Dec 2026 16:14:13 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+Cc: Jingoo Han <jingoohan1@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	konrad.dybcio@oss.qualcomm.com, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org
+Subject: Re: [PATCH v10 2/4] PCI: dwc: Force L2 link entry on shutdown/reboot
+ without D3cold check
+Message-ID: <20261218221413.GA3065552@bhelgaas>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -95,178 +63,237 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAJZ5v0ht-V132bM1kXhRd4WW40iAC_QTvkFks0Mr6u_a69z6+w@mail.gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <20261126-shutdown-v10-2-fed60d9687f2@oss.qualcomm.com>
 
-On Fri, Dec 18, 2026 at 08:39:36PM +0100, Rafael J. Wysocki (Intel) wrote:
-> On Fri, Dec 18, 2026 at 7:24 PM Rafael J. Wysocki (Intel)
-> <rafael@kernel.org> wrote:
-> > On Fri, Dec 18, 2026 at 4:58 PM Heikki Krogerus
-> > <heikki.krogerus@linux.intel.com> wrote:
-> > >
-> > > On Fri, Dec 18, 2026 at 02:22:39PM +0100, Rafael J. Wysocki (Intel) wrote:
-> > > > On Fri, Dec 18, 2026 at 1:42 PM Heikki Krogerus
-> > > > <heikki.krogerus@linux.intel.com> wrote:
-> > > > >
-> > > > > > > I only started looking at this issue, so no answers yet, but git-blame
-> > > > > > > gives me a problematic commit beec6b0a30da ("i2c: designware: Use
-> > > > > > > PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
-> > > > > > >
-> > > > > > > I don't yet know if it has any effect to this issue, maybe not, but it
-> > > > > > > changes the behaviour, and IMO should be just reverted.
-> > > > > >
-> > > > > > Indeed, reverting commit beec6b0a30da would address the observed
-> > > > > > symptom if I'm not mistaken, although replacing it with
-> > > > > >
-> > > > > > guard(pm_runtime_noresume)(dev->dev);
-> > > > > >
-> > > > > > would be even better.
-> > > > >
-> > > > > I agree.
-> > > >
-> > > > OK, do you want me to send a patch doing that?
-> > >
-> > > Hold on. I'm still not sure I understand everything. :)
-> > >
-> > > That hack was originally introduced in commit cd998ded5c12 ("i2c:
-> > > designware: Prevent runtime suspend during adapter registration"), and
-> > > it appears to be just an optimisation. So do we need it at all,
-> > > especially if it hides issues like this?
-> >
-> > I'd say not necessarily if the suspend vs interrupts issue is addressed.
-> >
-> > It is also a questionable optimization because it may cause a
-> > controller that is never in use to never suspend.
-> >
-> > I think that commit beec6b0a30da ("i2c: designware: Use
-> > PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()") was an improvement in
-> > that respect, but by allowing the controller to autosuspend after
-> > probe it uncovered the suspend vs interrupts issue.
-> >
-> > > > > > However, it would not address the general interrupt handler vs runtime
-> > > > > > suspend callback synchronization issue, which might still occur if
-> > > > > > events did not line up properly.
-> > > > >
-> > > > > I'm not sure I understand? The interrupts are enabled only when there
-> > > > > is a transfer after the PM counter has been incremented. When the
-> > > > > transfer completes, the interrupts are disabled, and the PM counter
-> > > > > should get decremented.
-> > > >
-> > > > OK, I missed that part.
-> > > >
-> > > > However, it looks like the probe leaves interrupts enabled.  Otherwise
-> > > > the issue at hand (dropping an interrupt on the floor after probe)
-> > > > would not have been observed.
-> > >
-> > > No, the driver is unconditionally masking all the interrupts in
-> > > probe. If the interrupt is still firing, it's because a i2c child
-> > > device driver has started a transfer, or it's a spurious interrupt.
-> >
-> > I think it is because an i2c child device driver has started a
-> > transfer, but I'm not sure what the exact sequence of events is.
-> >
-> > Suspend disables the controller AFAICS, so what happens when a
-> > transfer is started while it is suspended?
-> >
-> > > > > i2c_dw_xfer()
-> > > > >         # Increment the PM counter
-> > > > >         PM_RUNTIME_ACQUIRE_AUTOSUSPEND()
-> > > > >
-> > > > >         # Enable interrupts
-> > > > >         __i2c_dw_write_irq_mask(DW_IC_INTR_MASTER_MASK)
-> > > > >
-> > > > >                 # Process interrupts
-> > > > >                 i2c_dw_isr_master()
-> > > > >                 ...
-> > > > >                 i2c_dw_isr_master
-> > > > >                 ...
-> > > > >
-> > > > >         # Disable interrupts
-> > > > >         __i2c_dw_write_irq_mask(0)
-> > > > >
-> > > > >         # Done, the PM counter is decremented
-> > > > >
-> > > > > The pm_runtime_suspended() call in i2c_dw_isr_master() seems to be
-> > > > > there to cover shared interrupts, but I'm not sure it works like that,
-> > > > > so that probable needs to be fixed. However, the normal flow looks
-> > > > > correct to me. Maybe I'm missing something?
-> > > >
-> > > > The pm_runtime_suspended() call in i2c_dw_isr_master() most likely
-> > > > causes an interrupt is dropped, for example in
-> > > >
-> > > > https://bugzilla-attachments.redhat.com/attachment.cgi?id=2165085
-> > > >
-> > > > Dec 08 16:35:38 kernel: irq 27: nobody cared (try booting with the
-> > > > "irqpoll" option)
-> > > >
-> > > > as the following messages:
-> > > >
-> > > > Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state change: D3hot -> D0
-> > > > Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D0
-> > > >
-> > > > indicate a transition of the controller to D0 and it previously went to D3hot:
-> > > >
-> > > > Dec 08 16:35:37 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D3hot
-> > > >
-> > > > So it looks like an interrupt triggers more or less at resume time,
-> > > > but before pm_runtime_suspended() in i2c_dw_isr_master() can see the
-> > > > change of the runtime PM status, so IRQ_NONE is returned.
-> > >
-> > > I would like to get a confirmation that a transfer has really been
-> > > started when this happens. Otherwise there should be no interrupts
-> > > coming to the driver.
-> >
-> > Let me paste the relevant log snippet without the call trace:
-> 
-> But the call trace really is interesting:
-> 
-> Dec 08 16:35:38 kernel:  ? arch_exit_to_user_mode_prepare.isra.0+0x84/0xa0
-> Dec 08 16:35:38 kernel:  ? do_syscall_64+0xff/0x4a0
-> Dec 08 16:35:38 kernel:  ? move_addr_to_user+0xd6/0x120
-> Dec 08 16:35:38 kernel:  ? ____sys_recvmsg+0x10e/0x200
-> Dec 08 16:35:38 kernel:  ? ___sys_recvmsg+0xd8/0x110
-> Dec 08 16:35:38 kernel:  ? __sys_recvmsg+0xa1/0x100
-> 
-> So it looks like i2c_dw_isr_master() didn't even reach the
-> pm_runtime_suspended() check.  It returned IRQ_NONE after the
-> regmap_read() calls which may very well be because the device was in a
-> low-power state at that point.
-> 
-> Dec 08 16:35:38 kernel:  ? _regmap_read+0x60/0x140
-> Dec 08 16:35:38 kernel:  ? regmap_read+0x59/0x80
-> Dec 08 16:35:38 kernel:  ? i2c_dw_isr_master+0x54/0x120
-> Dec 08 16:35:38 kernel:  ? eoi_ioapic_pin+0x29/0x140
-> Dec 08 16:35:38 kernel:  ? sched_clock+0x11/0x30
-> Dec 08 16:35:38 kernel:  ? sched_clock_cpu+0xf/0x230
-> Dec 08 16:35:38 kernel:  ? handle_fasteoi_irq+0xea/0x1f0
-> Dec 08 16:35:38 kernel:  ? sched_clock_cpu+0xf/0x230
-> Dec 08 16:35:38 kernel:  ? irqentry_exit+0x45/0x740
-> Dec 08 16:35:38 kernel:  ? do_syscall_64+0x37/0x4a0
-> Dec 08 16:35:38 kernel:  entry_SYSCALL_64_after_hwframe+0x76/0x7e
-> 
-> So it looks like the interrupt occurred when the controller was really
-> off with interrupts masked, so it really looks spurious to me.
-> 
-> But this means that the controller generates those spurious interrupts
-> when it is runtime-suspended after probe in 3 boots out of 4.
-> 
-> What can we do about that?
+[+cc Rafael, linux-pm]
 
-Many of the symptoms ring a bell of a misconfigured PAD (firmware bug),
-here is the thread about it (with the last few messages showing the root cause.
+On Thu, Nov 26, 2026 at 10:47:00AM +0530, Krishna Chaitanya Chundru wrote:
+> dw_pcie_suspend_noirq() normally calls pci_host_common_d3cold_possible()
+> to check whether every downstream endpoint can be put into D3cold before
+> bothering to move the link to L2. If no endpoint supports it, the
+> function returns early and leaves the link up.
+> 
+> Querying D3cold support during shutdown is actively harmful, not just
+> slow: pci_host_common_d3cold_possible() requires every active endpoint
+> to already be in PCI_D3hot, and returns false otherwise. If any endpoint
+> is still in D0 -- which is common, since endpoint drivers aren't
+> guaranteed to have suspended by the time the host's shutdown path runs
+> the check fails and dw_pcie_suspend_noirq() returns early without ever
+> moving the link to L2, leaving it up right up to the point where the
+> system cuts power/clocks to the controller.
+> 
+> Add a force parameter to dw_pcie_suspend_noirq() that callers set
+> explicitly to force this behavior, still call
+> pci_host_common_d3cold_possible() unconditionally, since it's also how
+> pme_capable gets set, but ignore its return value and force L2 entry
+> regardless when force is set.
 
-https://lore.kernel.org/r/51388859-bf5f-484c-9937-8f6883393b4d@app.fastmail.com
+This is already queued up and barring disaster will be included in
+v7.5.
 
-Can owner of the problematic HW try to revert
-9140ce47872b ("idma64: Don't try to serve interrupts when device is powered off")
-and see if it helps.
+But I am concerned about the direction this is going.  My
+understanding (possibly incorrect because I'm pretty naive about power
+management) is that on x86/ACPI, there are cases where PCI devices are
+left in D0 during system suspend.  But I think the link typically
+stays up in those cases.
 
--- 
-With Best Regards,
-Andy Shevchenko
+I think it makes good sense to want the link to be in L2 and host
+controller power turned off for system suspend, but I think this
+should be done by having the endpoint drivers suspend devices to
+D3hot first.
 
+I don't think drivers that think their devices are staying in D0 will
+be happy when the link goes down.
 
+> Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+> ---
+>  drivers/pci/controller/dwc/pci-imx6.c             | 2 +-
+>  drivers/pci/controller/dwc/pci-layerscape.c       | 2 +-
+>  drivers/pci/controller/dwc/pcie-designware-host.c | 9 ++++-----
+>  drivers/pci/controller/dwc/pcie-designware.h      | 4 ++--
+>  drivers/pci/controller/dwc/pcie-dw-rockchip.c     | 2 +-
+>  drivers/pci/controller/dwc/pcie-eswin.c           | 2 +-
+>  drivers/pci/controller/dwc/pcie-nxp-s32g.c        | 2 +-
+>  drivers/pci/controller/dwc/pcie-qcom.c            | 2 +-
+>  drivers/pci/controller/dwc/pcie-rcar-gen4.c       | 2 +-
+>  drivers/pci/controller/dwc/pcie-stm32.c           | 2 +-
+>  drivers/pci/controller/dwc/pcie-ultrarisc.c       | 2 +-
+>  11 files changed, 15 insertions(+), 16 deletions(-)
+> 
+> diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controller/dwc/pci-imx6.c
+> index 865438ffde87..5a410e89534f 100644
+> --- a/drivers/pci/controller/dwc/pci-imx6.c
+> +++ b/drivers/pci/controller/dwc/pci-imx6.c
+> @@ -1788,7 +1788,7 @@ static int imx_pcie_suspend_noirq(struct device *dev)
+>  		imx_pcie_assert_perst(imx_pcie, true);
+>  		imx_pcie->drvdata->enable_ref_clk(imx_pcie, false);
+>  	} else {
+> -		return dw_pcie_suspend_noirq(imx_pcie->pci);
+> +		return dw_pcie_suspend_noirq(imx_pcie->pci, false);
+>  	}
+>  
+>  	return 0;
+> diff --git a/drivers/pci/controller/dwc/pci-layerscape.c b/drivers/pci/controller/dwc/pci-layerscape.c
+> index 7c9fb3bef682..8481fe5a0bf0 100644
+> --- a/drivers/pci/controller/dwc/pci-layerscape.c
+> +++ b/drivers/pci/controller/dwc/pci-layerscape.c
+> @@ -370,7 +370,7 @@ static int ls_pcie_suspend_noirq(struct device *dev)
+>  	if (!pcie->drvdata->pm_support)
+>  		return 0;
+>  
+> -	return dw_pcie_suspend_noirq(pcie->pci);
+> +	return dw_pcie_suspend_noirq(pcie->pci, false);
+>  }
+>  
+>  static int ls_pcie_resume_noirq(struct device *dev)
+> diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
+> index ab343ed53ba5..0837bb9e67e0 100644
+> --- a/drivers/pci/controller/dwc/pcie-designware-host.c
+> +++ b/drivers/pci/controller/dwc/pcie-designware-host.c
+> @@ -1229,23 +1229,22 @@ static int dw_pcie_pme_turn_off(struct dw_pcie *pci)
+>  	return 0;
+>  }
+>  
+> -int dw_pcie_suspend_noirq(struct dw_pcie *pci)
+> +int dw_pcie_suspend_noirq(struct dw_pcie *pci, bool force)
+>  {
+> -	bool d3cold, pme_capable = false;
+> +	bool d3cold_possible, pme_capable = false;
+>  	int ret = 0;
+>  	u32 val;
+>  
+>  	if (!dw_pcie_link_up(pci))
+>  		goto stop_link;
+>  
+> -	d3cold = pci_host_common_d3cold_possible(pci->pp.bridge, &pme_capable);
+> -
+>  	/*
+>  	 * Enter L2 if D3cold is possible, or if the platform loses RC power
+>  	 * during suspend (in which case L2 entry is required to notify
+>  	 * endpoints before power loss, regardless of D3cold support).
+>  	 */
+> -	if (!d3cold && !pci->pp.suspend_poweroff)
+> +	d3cold_possible = pci_host_common_d3cold_possible(pci->pp.bridge, &pme_capable);
+> +	if (!d3cold_possible && !force && !pci->pp.suspend_poweroff)
+>  		return 0;
+>  
+>  	if (pci->pp.ops->pme_turn_off) {
+> diff --git a/drivers/pci/controller/dwc/pcie-designware.h b/drivers/pci/controller/dwc/pcie-designware.h
+> index 0ece9c433229..f774fc6d2a24 100644
+> --- a/drivers/pci/controller/dwc/pcie-designware.h
+> +++ b/drivers/pci/controller/dwc/pcie-designware.h
+> @@ -902,7 +902,7 @@ static inline enum dw_pcie_ltssm dw_pcie_get_ltssm(struct dw_pcie *pci)
+>  const char *dw_pcie_ltssm_status_string(enum dw_pcie_ltssm ltssm);
+>  
+>  #ifdef CONFIG_PCIE_DW_HOST
+> -int dw_pcie_suspend_noirq(struct dw_pcie *pci);
+> +int dw_pcie_suspend_noirq(struct dw_pcie *pci, bool force);
+>  int dw_pcie_resume_noirq(struct dw_pcie *pci);
+>  void dw_handle_msi_irq(struct dw_pcie_rp *pp);
+>  void dw_pcie_msi_init(struct dw_pcie_rp *pp);
+> @@ -915,7 +915,7 @@ int dw_pcie_allocate_msi_domains(struct dw_pcie_rp *pp);
+>  void __iomem *dw_pcie_own_conf_map_bus(struct pci_bus *bus, unsigned int devfn,
+>  				       int where);
+>  #else
+> -static inline int dw_pcie_suspend_noirq(struct dw_pcie *pci)
+> +static inline int dw_pcie_suspend_noirq(struct dw_pcie *pci, bool force)
+>  {
+>  	return 0;
+>  }
+> diff --git a/drivers/pci/controller/dwc/pcie-dw-rockchip.c b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+> index 1ce5f700b9cd..10c508f96ec5 100644
+> --- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+> +++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+> @@ -1047,7 +1047,7 @@ static int rockchip_pcie_suspend(struct device *dev)
+>  	if (rockchip->data->mode == DW_PCIE_EP_TYPE)
+>  		return 0;
+>  
+> -	ret = dw_pcie_suspend_noirq(pci);
+> +	ret = dw_pcie_suspend_noirq(pci, false);
+>  	if (ret)
+>  		return ret;
+>  
+> diff --git a/drivers/pci/controller/dwc/pcie-eswin.c b/drivers/pci/controller/dwc/pcie-eswin.c
+> index d08277e8cc69..04fe45e137b9 100644
+> --- a/drivers/pci/controller/dwc/pcie-eswin.c
+> +++ b/drivers/pci/controller/dwc/pcie-eswin.c
+> @@ -367,7 +367,7 @@ static int eswin_pcie_suspend_noirq(struct device *dev)
+>  {
+>  	struct eswin_pcie *pcie = dev_get_drvdata(dev);
+>  
+> -	return dw_pcie_suspend_noirq(&pcie->pci);
+> +	return dw_pcie_suspend_noirq(&pcie->pci, false);
+>  }
+>  
+>  static int eswin_pcie_resume_noirq(struct device *dev)
+> diff --git a/drivers/pci/controller/dwc/pcie-nxp-s32g.c b/drivers/pci/controller/dwc/pcie-nxp-s32g.c
+> index 386e44dd0477..cb9cc9327d85 100644
+> --- a/drivers/pci/controller/dwc/pcie-nxp-s32g.c
+> +++ b/drivers/pci/controller/dwc/pcie-nxp-s32g.c
+> @@ -365,7 +365,7 @@ static int s32g_pcie_suspend_noirq(struct device *dev)
+>  	struct s32g_pcie *s32g_pp = dev_get_drvdata(dev);
+>  	struct dw_pcie *pci = &s32g_pp->pci;
+>  
+> -	return dw_pcie_suspend_noirq(pci);
+> +	return dw_pcie_suspend_noirq(pci, false);
+>  }
+>  
+>  static int s32g_pcie_resume_noirq(struct device *dev)
+> diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
+> index a6a0e3ecd921..532779295734 100644
+> --- a/drivers/pci/controller/dwc/pcie-qcom.c
+> +++ b/drivers/pci/controller/dwc/pcie-qcom.c
+> @@ -2480,7 +2480,7 @@ static int qcom_pcie_suspend_noirq(struct device *dev)
+>  	if (!pcie)
+>  		return 0;
+>  
+> -	ret = dw_pcie_suspend_noirq(pcie->pci);
+> +	ret = dw_pcie_suspend_noirq(pcie->pci, false);
+>  	if (ret)
+>  		return ret;
+>  
+> diff --git a/drivers/pci/controller/dwc/pcie-rcar-gen4.c b/drivers/pci/controller/dwc/pcie-rcar-gen4.c
+> index ba8e6b297674..e3807da316c8 100644
+> --- a/drivers/pci/controller/dwc/pcie-rcar-gen4.c
+> +++ b/drivers/pci/controller/dwc/pcie-rcar-gen4.c
+> @@ -1071,7 +1071,7 @@ static int rcar_gen4_pcie_suspend_noirq(struct device *dev)
+>  	if (rcar->drvdata->mode != DW_PCIE_RC_TYPE)
+>  		return 0;
+>  
+> -	return dw_pcie_suspend_noirq(&rcar->dw);
+> +	return dw_pcie_suspend_noirq(&rcar->dw, false);
+>  }
+>  
+>  static int rcar_gen4_pcie_resume_noirq(struct device *dev)
+> diff --git a/drivers/pci/controller/dwc/pcie-stm32.c b/drivers/pci/controller/dwc/pcie-stm32.c
+> index 349618ea5b9c..7b3a8c1b04a4 100644
+> --- a/drivers/pci/controller/dwc/pcie-stm32.c
+> +++ b/drivers/pci/controller/dwc/pcie-stm32.c
+> @@ -78,7 +78,7 @@ static int stm32_pcie_suspend_noirq(struct device *dev)
+>  	struct stm32_pcie *stm32_pcie = dev_get_drvdata(dev);
+>  	int ret;
+>  
+> -	ret = dw_pcie_suspend_noirq(&stm32_pcie->pci);
+> +	ret = dw_pcie_suspend_noirq(&stm32_pcie->pci, false);
+>  	if (ret)
+>  		return ret;
+>  
+> diff --git a/drivers/pci/controller/dwc/pcie-ultrarisc.c b/drivers/pci/controller/dwc/pcie-ultrarisc.c
+> index 514e08a12b5a..8cf8b81a0de1 100644
+> --- a/drivers/pci/controller/dwc/pcie-ultrarisc.c
+> +++ b/drivers/pci/controller/dwc/pcie-ultrarisc.c
+> @@ -187,7 +187,7 @@ static int ultrarisc_pcie_suspend_noirq(struct device *dev)
+>  	if (pci->suspended)
+>  		return 0;
+>  
+> -	ret = dw_pcie_suspend_noirq(pci);
+> +	ret = dw_pcie_suspend_noirq(pci, false);
+>  	if (ret)
+>  		return ret;
+>  
+> 
+> -- 
+> 2.34.1
+> 
