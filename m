@@ -1,111 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582251;
-	b=Myp9cxtxbCpKZgXgy4AxGZHAKaAhccHqN3AFQSOXL8B7xEq8gfHarUWbwQvOoB5g10se
-	 hMrZENQSosWq0XdpIDkEH4x5MEuCvsFsj8pngePAHxJU3Yue2iKPGh9gLTP4WMsS2p+iv
-	 9sFGjbU4aPOLJuCkSz1reZSt+gOxkANAmYQjIm9oIfJwckx54YaGpHeu1ns/eN0gckanF
-	 MiYNGPXULz/YGc0USRjm9Tnyst88U13/YIosmoJobq2ZiSeDKkkcTn2BzZmjLFxRMaQ9V
-	 SnXO4ySWXYZdbjkClcBYyN0eeMA5nubADbVBqXa2yUziW2Z/pEViQn3lzMYhpsYwDiA==
+	t=1797582297;
+	b=KI3XP3QFxnkWNZwhxm5/xlkoz1ETzL1qfNZTF9wMx2M8lWsGdFw1uMAidIpy1A1eBfPm
+	 h9I8q2sdd6Jsj77d2/0cQCsk4Yrpc22zL+e1XgN48h5LoeFuUkh/ty8xqcPifSSiePThL
+	 D6RgVreEWQ7sqryBSP7RqLxNgA5B3TbR4n/iPLkEQN1/IGg3fQc315PeW6UFyyMLZDhLA
+	 oGBpxeSP6M01IAW7sKtLuIkn21+zkszb627PEdjfIHPJfaXUYVEN2yaHesQWZtFmJYMUN
+	 QNUMwLuuuai5JC2n5aI3YALH58EqLlD3J2sTxJyg1QkssfobQ2ru767GUDB/AqlGBdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582251;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=uY4T1Wh0D7szJWczy7O69/XO8ch4vs7D7Gjx0qOEsVg=;
-	b=gUg+71UDJpB2tQ+SIkqV5aIFKlo4apaHCsnivZ3w/Y8rcqbMKPGxvK0fm2k+bhVv9JSv
-	 kdSTDMf5qYPLNlJcwv/eYFxcqFVx7y1o/GojBlDM3ZeenLHWyiZX0qyQCI3nINdXfS49w
-	 w6IG+koj8u0jbbRSH8XQq8xV07gpXe31sG1zqNxCiUEfzkTxYHnCj5xxdz3r9L+z0eptV
-	 Jh32ou/gn2oaouBIczUkQqdmRhMquEVrS/ARrAdWj/pD68R6ZHRLmg4FnwO5f9Z0Akbm7
-	 bIq7eMXrka/rde56Sf0dxpx2el7pKZVbcckzxIkxp//8ePdOfWgn8UA3ktTcO1H176w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582297;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ofsMr33oJ/4QxHd7bByYV0XAG6SbbjPFX/lNXEX/c5Q=;
+	b=ltZ9LNw2n3/BVbJKb11mYilpZ52ZJEbvL5gHTkQ7QG0ar5vyxvc833FGNFhGkqQG45UX
+	 KO1Z7K1SDk5G+6h84XvxhtjdEvc5GzBjAE+rJmXRGgziFbjKW32+BIfwDjEmo+8lbiUo6
+	 cV6/KOoKFcPWMOiiKu+NP+jLiNCF0psrxnSrMuMGcjQXpER+s6oKjarsk/Vui7XwMBMYx
+	 5pl+YJexy7ORYRyvpDmLDXVjW2HXo5kkRLtaCUd8wdtoXGG7PEL8UTVhB3hXzfMqGl2nV
+	 AkYe9xe95lP4gyxffZxJ2UkV/1WL8tYfymHfPvcX24L/n0GGMJ1WU6jE4CyqCM8dmyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=R6Dry3UV;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NUJae6zj;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8W20tRn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E336606A33C
-	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 08:24:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E336606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CBCA606A32E;
+	Fri, 18 Dec 2026 08:24:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=R6Dry3UV;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NUJae6zj
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7PuCj3125119
-	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 08:24:10 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=uY4T1Wh0D7szJWczy7O69/XO8ch4vs7D7Gj
-	x0qOEsVg=; b=R6Dry3UVGz77Ny/LY3qoydW/MoVJ+y1KqsE9W0ISBh1m95JeXeD
-	ZsVT9mGGyeE27rpnLoUWeSlehXp8qpmfr3/TJbavM9WRpMmLu85kymc2KLCBSOfX
-	SJtJZyKmAt0/LVVoqs2c1zezscc6auQec1CMECPHuaxb5vhl7BAKkQQDUE48gZc7
-	qDeRuW6CGYrEEj9qEyFQTrhAexrexzAMaV57oJZevN27TpZT3/lK2o+Q3mw4IZGj
-	Ov6fcHQSAvHhw4g6E8VvfPgyveCw22jox/v3VMhoIOvx3CBF9EGlOTC8W8MpMGrM
-	KcbCnX57NXe/8dc+OZJRfGdyhDpYXitU8+Q==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyea8fa5-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 08:24:10 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-95041ca2e02so139974785a.0
-        for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 00:24:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797582249; x=1798187049; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uY4T1Wh0D7szJWczy7O69/XO8ch4vs7D7Gjx0qOEsVg=;
-        b=NUJae6zj+pPlTD5z6KI1z4JtAuWU5ZA+rZMlxLrAon9BWRXM9SXqIy4uacQqyc0iM/
-         B/AavqtNE6MnkK86ajBQlwUBPTYQ+nuMTMV7x9LZImxv8UHiF/as+TpGASvwuLLbTEWH
-         B98uGZ9XKJ/slpCVV8gqMyNhM5KzFhsGvGq+knidB6HdpVcp6ErTeBf3xDlYkY1plpKc
-         6JccLFJ0Ce8PvcSP0PNZMNgG+5C1fm5UexHo8w72OKylfezsYnrXJsNuGXvMLLLdGx85
-         H6cj17QadNvCJdeApJuRRHMAnelcG8qwBMFiTZDwCYlc9f0nc8aa78SMNRFaQf8I64iQ
-         t3bg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797582249; x=1798187049;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uY4T1Wh0D7szJWczy7O69/XO8ch4vs7D7Gjx0qOEsVg=;
-        b=YeRPbUHwUOBTWyZeIkUXJeL24s9AjsUu26riJHZX8VaPwE/BtiqHKDoA0Yn9DXudp4
-         5lPkgHiv6rw5FZP0+0mNT6749CKvNLE2qTqTdFNiUbX26EMDsX4zau7QES/MEwJCKpz9
-         aS+q5vd5DFBVwT0BEySSy60kJZuOoA8Vb6K5roYLI9ftQGUpgXqND5kHf+cP5F9j0+Gz
-         I2ChQ01iBsgALN6bOE8G4GX76yu4t6lPt91+VRMghjGqv3OGG6Yb4XSQ7oqwDkdelEV+
-         nKxOX0ojd1MQ9yu1iHWyRClAxrc4WwT+BVVZC3Mi6ArE/hQvv28LxR1EEJmlFXx+rcEz
-         5B3A==
-X-Gm-Message-State: AB4q+uEL82SQjDZWH1QRGFCAYsK4+OEwJ+HaFUGVb7aUHfTKTolv55Nk
-	KufpCsp4pGHm7zWR4LQNayg4fFMU4NMvljgEGNFJ2P0jFkdvhe4i/+c6K4OCN/HyFSMXbgWsYts
-	0cD/DC98bhH0GXW4wEj/l1vi11sDGC9kEkz7ZK3K53aybRgkqyzeOtTujhQvYoQ==
-X-Gm-Gg: AZFdTZfvLrqLc2bUtTVqdIPRSFLqVm6nGbM0g4BZBYgue6bZgBfnKp8dbBygdHmcHaX
-	Vp322h6TkokHR8+Lw91OdjQCxaOCAR+C91oy4SbzZX5SUAWEpWsISxPl4jimaw/l6dNVpoytQMN
-	PPUiI9w+pWQ66uzntM1yPAqxPby3CaRn5K47vo8/EzUxg8ms6X+hJZWJfnuTUCQrbUhN6m1YcW0
-	nUDvDSD/9WXIz7yJHJrh+5xUVM2pcZkDVXKC/YgZN5KSlCCar9qWbsLAZXM+Y+uVTHvA2WBCLQw
-	QIgw6mm4KXQuj5rLEZ7GH6lsRSvrSreKN5xbQYDHZr6Dr6uNiPwmdG7qn5Tdc9FlB7BC6zz2njL
-	VznfLScqm6MBF2/l6pekvyhw/bzg5fy696Pti5wtOMpp/mRMpMZUFV17U19KkYx1f9U3dfmg2mU
-	IdNnR4LDwJJrk=
-X-Received: by 2002:a05:620a:a903:b0:94f:2cf:74f1 with SMTP id af79cd13be357-94f11d04f2dmr707754585a.25.1797582249391;
-        Fri, 18 Dec 2026 00:24:09 -0800 (PST)
-X-Received: by 2002:a05:620a:a903:b0:94f:2cf:74f1 with SMTP id af79cd13be357-94f11d04f2dmr707752985a.25.1797582248890;
-        Fri, 18 Dec 2026 00:24:08 -0800 (PST)
-Received: from brgl-qcom.home ([2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ad47sm19779293f8f.4.2026.12.18.00.24.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 00:24:07 -0800 (PST)
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, brgl@kernel.org,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [GIT PULL] power sequencing updates for v7.5-rc1
-Date: Fri, 18 Dec 2026 09:24:03 +0100
-Message-ID: <20261218082403.51208-1-bartosz.golaszewski@oss.qualcomm.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8W20tRn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 087241F000D9;
+	Fri, 18 Dec 2026 08:24:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797582297;
+	bh=ofsMr33oJ/4QxHd7bByYV0XAG6SbbjPFX/lNXEX/c5Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=n8W20tRnWO9274gDTkzkPtUp8Tfw6BzcTvndUYtyx0cUfKfSXvi5dg1dZM6iGls2l
+	 umPi9usB1BpGcLENqPkWd3jGgDDI52eM5S0VmZNKFHwfuocGe++bMgzydgPRUgecaX
+	 ksKh2QzjgYbiqmqkhyLcwv7fe37RnPiRLgbOGVdobsPTQCH7BlFn3IpT/dHf9+TIhu
+	 yGaxuLrQ6pJ/9dd2JNo6JXzjW4+YFjIl1EFwXnqOdW6fCUcgorw5DMjANbIz9+Pwjp
+	 h5tXHh1+mtC8Y3N5AhzMHy89kuanocVJss0X9KcWPl/TIu9Toq7IjQyw11uQ+ExSyV
+	 BoHi+cPgzQG5Q==
+Date: Fri, 18 Dec 2026 09:24:53 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Chunfeng Yun <chunfeng.yun@mediatek.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
+	David Lechner <dlechner@baylibre.com>, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>, Badhri Jagan Sridharan <badhri@google.com>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Mark Brown <broonie@kernel.org>, linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mediatek@lists.infradead.org, linux-usb@vger.kernel.org, mfd@lists.linux.dev, 
+	linux-iio@vger.kernel.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH v2 04/12] dt-bindings: mfd: Add MediaTek MT6375 SubPMIC
+Message-ID: <20261218-taupe-chimera-of-recreation-d858ae@quoll>
+References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com>
+ <20261213-aries-mt6375-v2-4-622da5156ad6@yahoo.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -115,80 +67,113 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzMyBTYWx0ZWRfX8eCSgSC1VsIU
- pg0dIbLL0lb8JpVX3lzd4YbTxuY3QpN062UyT0Lv/9FIWsIGrSFaRg3N/FKbyHtwqSRZ7wFlXBt
- 05Ns3biWHqxgA+tm5+vkkNo0B/N4DJMZNzhJ+Vnlc+589xaXHC+SpHkvoiMacU/ixPAU/JELq+C
- XIqaR0YnpNHiYT8IjkPdddaWs4Fz5XkAfdpHOIU+PjEbSRKJSiuazehAQfFVFATm0CAv034GEFF
- gy2ojWfSg1m+UmTaui62m1k7Vwf0haBTtWncITgeFSaZ+yo6Tl+TpEgVf5WV9W34oC3/UNS2afe
- Y0OquHeG19TE7sfRgNUFsWfXae/gvmF8aD2lg7ZVVRGW2w6X6N+aYuOuBv2XDkG4wt9QRSj6oqI
- djMH6z/DAthLzNMBOUCIw0rcWg5Uj767Twy2rjDmx7xtL1R7NsEovf/GOEQ5Ax3uexLAr07jLpB
- oA+91v+Pq8udmSsYuKA==
-X-Authority-Analysis: v=2.4 cv=TrVzFzXh c=1 sm=1 tr=0 ts=6b24edaa cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=DJpcGTmdVt4CTyJn9g5Z:22 a=VwQbUJbxAAAA:8 a=Cb2_Q8YfTQsDjjc_npEA:9
- a=bTQJ7kPSJx9SKPbeHEYW:22
-X-Proofpoint-ORIG-GUID: aBLyaWxrwkB76WBOu93yKz5DVQsBnZcI
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzMyBTYWx0ZWRfXxn1a5s02V7Tm
- yDlJkU1sHCNAgY3HROy5iwIJaazrr8NKeQVelv4+pfqp1nxDBf5cfGAEeyhzCdPfM3g6o+gZc6L
- 0aLZd+8JiWFdOwcOWsnipAnjyMzU25s=
-X-Proofpoint-GUID: aBLyaWxrwkB76WBOu93yKz5DVQsBnZcI
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 spamscore=0 clxscore=1015 bulkscore=0
- lowpriorityscore=0 priorityscore=1501 impostorscore=0 phishscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180033
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261213-aries-mt6375-v2-4-622da5156ad6@yahoo.com>
 
-Linus,
+On Sun, Dec 13, 2026 at 10:20:55PM +0530, Venkat Yadlapati wrote:
+> The MediaTek MT6375 is an I2C power management IC for single cell
+> battery devices, with a battery charger, a fuel gauge, a USB Type-C port
+> controller and an ADC, found e.g. on the OnePlus Pad (MT6983).
+> 
+> Add its binding, with the ADC described inline as it has no properties
+> of its own, and the header with the ADC channel numbers.
+> 
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> ---
+>  .../devicetree/bindings/mfd/mediatek,mt6375.yaml   | 148 +++++++++++++++++++++
+>  include/dt-bindings/iio/adc/mediatek,mt6375-adc.h  |  25 ++++
+>  2 files changed, 173 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/mfd/mediatek,mt6375.yaml b/Documentation/devicetree/bindings/mfd/mediatek,mt6375.yaml
+> new file mode 100644
+> index 000000000000..fe35df90ac02
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/mfd/mediatek,mt6375.yaml
+> @@ -0,0 +1,148 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/mfd/mediatek,mt6375.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: MediaTek MT6375 SubPMIC
+> +
+> +maintainers:
+> +  - Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> +
+> +description:
+> +  The MT6375 is an I2C power management IC for single cell battery devices,
+> +  with a switching battery charger and its USB OTG boost, a coulomb counter
+> +  fuel gauge, a USB Type-C and Power Delivery port controller with BC1.2
+> +  charger detection, and an ADC monitoring the system.
+> +
+> +properties:
+> +  compatible:
+> +    const: mediatek,mt6375
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  interrupt-controller: true
+> +
+> +  "#interrupt-cells":
+> +    const: 1
 
-Here's an early pull-request for v7.5 before my christmas break. This
-cycle has been very quiet and the changeset is tiny. Details are in the
-signed tag.
+Why do you need to represent internal device routing - like ADC channels
+and interrupts in DT? We don't do this for I2C devices.
 
-Thanks,
-Bartosz
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+> +
+> +  wakeup-source: true
+> +
+> +  adc:
+> +    type: object
+> +    additionalProperties: false
+> +    description:
+> +      ADC monitoring the battery, charger input, system and USB Type-C
+> +      voltages and currents, and the battery and die temperatures. The
+> +      channel numbers are in dt-bindings/iio/adc/mediatek,mt6375-adc.h.
+> +
+> +    properties:
+> +      compatible:
+> +        const: mediatek,mt6375-adc
+> +
+> +      "#io-channel-cells":
+> +        const: 1
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+No resources here, so this should be folded into the parent node.
 
-are available in the Git repository at:
+> +
+> +    required:
+> +      - compatible
+> +      - "#io-channel-cells"
+> +
+> +  charger:
+> +    type: object
+> +    $ref: /schemas/power/supply/mediatek,mt6375-charger.yaml#
+> +
+> +  gauge:
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/brgl/linux.git pwrseq-updates-for-v7.5-rc1
+fuel-gauge
 
-for you to fetch changes up to 11324f21602dea33522c34f8f69bbe2fffe3df6a:
+> +    type: object
+> +    $ref: /schemas/power/supply/mediatek,mt6375-gauge.yaml#
+> +
+> +  tcpc:
+> +    type: object
+> +    $ref: /schemas/usb/mediatek,mt6375-tcpc.yaml#
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - interrupt-controller
+> +  - "#interrupt-cells"
 
-  Merge tag 'ib-pwrseq-allow-null-desc-for-v7.5' of git://git.kernel.org/pub/scm/linux/kernel/git/brgl/linux into pwrseq/for-next (2026-12-07 16:32:02 +0100)
+Best regards,
+Krzysztof
 
-----------------------------------------------------------------
-power sequencing updates for v7.5-rc1
-
-- add .kunitconfig to enable using the kunit.py helper to test the
-  pwrseq subsystem in user-mode linux
-- relax pwrseq_enable/disable() stubs by allowing NULL descriptors as
-  arguments
-- add support for the A/D converter to pwrseq-renesas-pwrrdy
-
-----------------------------------------------------------------
-Bartosz Golaszewski (3):
-      power: sequencing: add .kunitconfig
-      Merge tag 'v7.4-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux into pwrseq/for-next
-      Merge tag 'ib-pwrseq-allow-null-desc-for-v7.5' of git://git.kernel.org/pub/scm/linux/kernel/git/brgl/linux into pwrseq/for-next
-
-Chen-Yu Tsai (1):
-      power: sequencing: Allow desc=NULL in enable/disable stub functions
-
-Lad Prabhakar (2):
-      power: sequencing: renesas-pwrrdy: Support SoC-specific probe configuration
-      power: sequencing: renesas-pwrrdy: Add RZ/V2H(P) and RZ/V2N A/D converter support
-
- drivers/power/sequencing/.kunitconfig            |  3 +
- drivers/power/sequencing/pwrseq-renesas-pwrrdy.c | 91 +++++++++++++++++++++++-
- include/linux/pwrseq/consumer.h                  |  6 ++
- 3 files changed, 97 insertions(+), 3 deletions(-)
- create mode 100644 drivers/power/sequencing/.kunitconfig
