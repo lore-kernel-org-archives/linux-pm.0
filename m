@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797635536;
-	b=OR0W6CrGovspwyCKyug5PKVzESSlwFhDS8Yxbb9dG3FO1WBNq1TwRKPvomELUz8r2o5H
-	 LStSfdVFVkQB6Q9Exy/abqeH7xXcLGFQiZNMQkUtXs6d1QnsbT9kCpIxB9Dv3/Qh/R5Xv
-	 wXajNaXwnJxSOlTozR0VhNEBNz06j5c/b0yYFy7CQ9Bqi+Z/fwE6LAwv0HJkP5EL/BspW
-	 zV9TkuemSycNl1k2Q781+QP5EOWaT9u8IzxyDdwe8/4t3L7HzwQGITUuw9ZR2hCxE0TcU
-	 K2YZO0Z1uJj/o+rWmlEhQBk5J4w76BmyRDfO/HhwlwwXweU1T+HgeWaEuDN69pVpRow==
+	t=1797635537;
+	b=4Q3BggZRw235Qylf55TuFydKCMKD77vHjjckoX3StRV5agruMs5Nxs7AEtEcSuRS9FNA
+	 6ZFt79Plu+khV6B5omkxaK4gAdabVVh+AsTk9uAwdi1X7mJmwxkc8RfOXZklWQSv9loLg
+	 3vwXVM05egUZO7U2J9H+WOBkWuDnyvBy0cIXaEliLlsUj2QqTdsCBxIfQQNEvDr/za4+B
+	 HJriTLxF9SBgxxMMixjq29CrxV++vkTnhIUZUq9Wnv7a82bMLUJRLV96BDOFuogmhazJp
+	 Poq2GPKtMwUsX0ty0g7VlS+rnIhxUC5ICfg3KbTrIPa8gHVqvbluJIaBswkR53jk2sQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635536;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635537;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2vy0hAuOuCXW7SXva45QVyjMadwl3rY17mAXPApadt8=;
-	b=X1Oh2XrlSbUhakGXsBGw6Ie5yDT6wUItqC4NWPoVlQzsoeAfSKsDUOWkVpu9Pcrxxx43
-	 6OTiC88Y9Hwm3d3zQBJ1i+9lFFTvQfrtrWR/X+OdOggHJeVrNWfBovPBlLmrOCiSX6hCI
-	 yIyYjEBBz+B/HThTGg5TAy9IBrzTqS9HbmTwjoVn+2SHkU4LcoSfscuD/JdFbdpuslOds
-	 HEP8SoRtHX3hPnww9JOJaSm01AyqY0HTnBp6UGlKo9LuBfsLHoKywA890RtDQi/lXiVom
-	 9UP3MFS4KAN5MXWg4DCV4vXGzmsn0Q1SQYhGRRbSO64VfL9FIo3IAyJE0OnL8CY5sEA==
+	bh=Pn/C1b+N5L149nsukeslnAzCQWW7BqfT738cYOS6aJk=;
+	b=kgU07SZFlRKrEmz9aRgRvnGwDD4vOCC50Jy3s5cwMqHaXq25lUjfXP6Iyg0gPc/jnhXh
+	 9JdqRRRFlnvZGFETiQiYvQEsjwdtqbh7twJNs+k4eJZnR7EDR0HGEag29AZAE3elKOJG5
+	 oTRj0hYMToxd7/MniRW7d836Ii7gtDqWc/EmDnJLER5wW2jt8xI8MNf0lMMl3zV1O/hRL
+	 ib5kcmkpO0CEn0k1Cq8yWNFEPm72Kx/L/PlueQ9/SGzJPAaqErrqHuM1tJ7x6D1hjvtxx
+	 8040djs0BufQZAnKfvKWSN7BLt2Li2xwSJPhNi0zQGp95n/HYdbnv0S99XXjj1TW0Ew==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jhMinbsZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atZBom0M;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B14606A69F;
-	Fri, 18 Dec 2026 23:12:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F083606A6B0;
+	Fri, 18 Dec 2026 23:12:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jhMinbsZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atZBom0M
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797635536;
-	b=COio3bP0gYPgKls0QyNAFmrI9tvn3jAhsEoMZSpECQVpp389pJ6YwcntZ5BgKCGrbajI
-	 77hsq4pWDJbO3OWX0QCkoNr9EAjOpfSAa5P1xYSq9Fgoo+WIPNhbSn+ZS3qlRAz64wqM9
-	 I3U59ZN4gb9PbrSb1RMV2G7ddN1ni5pQMV46dMpf+c9dnnDWghaVzdLqoFs1X7e0TxX18
-	 nqhHcFN+bT/oLNV57xYD3kCTH0/3vz/tm3+Wo3fVDBqt0ZDFkK8R83krrhRpuwSxD+M4a
-	 /4tpPHGAVJu2mWWCsVAVrA6zdf+PFh5KYdN4AxTAfEZEBwi7NoABoUdcng8KerIOYWg==
+	t=1797635537;
+	b=HIEbh9GPNQpJ+eqwSGv3LPO32c7t/+q86GV75Q/FNBW85H6+g0/0Mv/kn9ZZlzgAV0r+
+	 i2pES5i5vwl1G7gwgSTAosGmdk3SiGYH8nSt5x07+J5g+CMjoCCv6YqVhyOW8mfWxci8o
+	 9+yOTPaquqtmf19GzQKOWz7eHPR7sU0YsjBc1HbQcS0pJMs3vkA0FOFzT5LLFMEQOiR53
+	 jNNmkSRSqfBTb4GkSubuv6ofNZVmVQ1DvzK6RqXJCQR3wkjnDLpe5rCC5iAak4vc7+yTZ
+	 Vp0UsQegLW01T1TF7vGrKf267GouLqFRQgGci7uWyZJWzPCdPhg6h6QKU+lPjh9tn3Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635536;
+	c=relaxed/relaxed; t=1797635537;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2vy0hAuOuCXW7SXva45QVyjMadwl3rY17mAXPApadt8=;
-	b=KonT3HOWCsruU836fXXf0Y8xr1v+ZHK4HX9Bztxu5Z9pr6ByRiwZArV2KSkGcjh5GGXN
-	 /FPS9MLTuPjTfPXsO3nRtZ1rClv6XSxKaKCQE9hFrqqZTBqn6ac5Zxuhq5LtmeIxxxp2X
-	 GGnTox2VFJgtE1BCA64zKGxzDz7GJvTlwTyD0EqJJppXkminCVOyUUcU3QP5X93dwlXG5
-	 Y2MercDCorLADiUZCs7uMqLGHuVAkrwjdUnvB6xCCok2mxJIO8LNA4C00H/qdQq/SqwMC
-	 REdHAcyz4GCaKAwGoQtgPAwoxCnlOkltSJ0cCJ0C5Oe9gNTmsEFh6bmMO5AKRQHpc9w==
+	bh=Pn/C1b+N5L149nsukeslnAzCQWW7BqfT738cYOS6aJk=;
+	b=jJnZEXQKqVRjv6kd/E4feZFlN7ALTD0/M/JNZ6jfnMfs8iYyWTloWq5TwrrNK1CX0Yl3
+	 qCKhnnAD0nAxkPCBb+VRkevyD4KJuWV4BYGkB6iwTDFhejujbiIZL7JAHTTt/YBIWVyCn
+	 pgcpCmFgkIzZuNMmoqiO+C+MY/V5CgdYUb4QNN2B59jPb/OypmyO8LkFoTqAHqv/x4hgl
+	 lWIghRTZ1q+HylaPecfvk5uKxWc1pGnr4Khw9V9nbDckSGVUblh54iC7INHzUCF8jBBwO
+	 m5saFYVEPOCdvGSRJCKi9Qs7wUE81ldQ3i7CSBSTq9orPGNsfkiCBLuBzq2lEZUH5Mw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 95E671F000DE;
-	Fri, 18 Dec 2026 23:12:15 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 691751F000E7;
+	Fri, 18 Dec 2026 23:12:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635536;
-	bh=2vy0hAuOuCXW7SXva45QVyjMadwl3rY17mAXPApadt8=;
+	s=k20260515; t=1797635537;
+	bh=Pn/C1b+N5L149nsukeslnAzCQWW7BqfT738cYOS6aJk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jhMinbsZIWfSfu88bXP/U4w/5TeyS4HQ8MV1hj+br/kAOxp2ht5ETDTfoWTiYZZh/
-	 nibFKFvj4sVLKFk1Nb5ABnoOvghdung2I4et1Xltl8Jtj+GPDUzDQdk6m7qrD59IUu
-	 xzVbQfoFk+RaJwBcH3IqNmwQi8bcCkP40YaS6vjgJ++1CXWZWZ9T/0/OV0M9l3pqWc
-	 /9bi+ICxrjM5RECoH23feRqUx/dagw0P+dgJbTgvJMOOmju+1Y5coc21Ze2wnGfcTi
-	 vLt3rqVxRf91hYdagoI5S7x4Yf+kaOFmFzkpgB62ueaxso/90LTd/+yG5WMsgkEX+7
-	 VJiD2Z68YnHeA==
+	b=atZBom0M1Q/pJdrSdhlosbSeiwSOFTk7o3WKbeAp16XqTY1OR6rMx8TyQW0k8bJ6R
+	 9GcsM240oaiqNK5rVj/WPfBUL3c14T0Q4GCHkg2DqP8a6AYV8NfCqCrSpFIjSfZuER
+	 UKflFYjD3EAaoTfV1mPw7OZYnP8iTrrkKSwe2lgD7gMf0A7IPRu4knPLn0e32aLWlq
+	 iqIj3eqtb//wmF0eaUWu/2EFzoOYiJaNlslcWxoOo8/vyGYpISUurqBbOpb8l8RYN2
+	 LaZl1vwMT6cunEhBV/2K5DJo2p5e/CKz1RYMUYfPeKE6z5wuBB98Nl/DHdFw5n6H/G
+	 wLoFAWPTb1NIQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D418B5554B;
-	Fri, 18 Dec 2026 23:12:14 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id CA22055556;
+	Fri, 18 Dec 2026 23:12:15 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:11:31 +0200
-Subject: [PATCH v16 05/70] regulator: core: drop the supply event
- forwarding when registration fails
+Date: Sat, 19 Dec 2026 01:11:34 +0200
+Subject: [PATCH v16 08/70] regulator: dt-bindings: add the MSM8996 Kryo CPU
+ cluster LDO
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-5-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-8-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -117,16 +117,16 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
  linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1476;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2724;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=uWyssFfwPyE4ZNyjTAcmA/vwmbpaafpkMM3D2c5JCvI=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2mPvKlhTawFGp86wAph+fmKDzCZXB+lfLZB
- n64A3vlpfuJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9pgAKCRCLPIo+Aiko
- 1ULLB/9dIfDS1Wokd2J+S2cTbZOa53xGP7kMxaGkWRDNXt3J3fop9u+/woRiMI/G0p+r/lkGSTy
- +DmjBIB1M0Chv6ywz9v/QnAPT3+Z+C6ynNoTkM3Wnxfmco1qJfhW7IBjhBrbwQ59W8Ov1fvtIXl
- u2WO8ez5MbEoWT/2TZeBjgaQ4V+A8yDgvp0qNkFGH4qnnjkwm0ngUtyNxkk9/wlSv9cmevMaVgT
- AgmusLpja5B/YMtXwyD0kJYAJMEtwasvHfTwDv3PLFvyk9twtubki9swpkzQWDaCE/nkAG1JupA
- IEt96QU22SOa8j2JR+izzyOXLJGUCzHRw52BQX4TOwCP7qcj
+ bh=t2pl/Oih+k1R0kJeTNxCxcsXs+hrIbBCbqrb8oraRok=;
+ b=kA0DAAoBizyKPgIpKNUByyZiAGslvaehPr3CkKNIYCubOGK4OFSObrf342PgSpTCvcFCNJWlX
+ YkBMwQAAQoAHRYhBExwhJVcsmNW8LiVf4s8ij4CKSjVBQJrJb2nAAoJEIs8ij4CKSjV/soH/itr
+ sULcE6cwgCq8bgAzqRP8dgNsnhWQ1TZbAms/rq0eh0/Qp9lzUt8hasuvQY/wrTug/+EEEm3OM6J
+ jDttR56PtcmoJWFokh4U5kPOADwGErX62YNm6RHejgdCUeP5QxEI7eSLyWOwD02QltXl6CVa5wn
+ 6+wxHuoKnHOOlpjt9VggAENKz5SsMWQLpzypj+CXRvDU4QUakh7VVxeg+nPBbyTnDDorn8Ic42B
+ geVlgBLzRH6LM/oMttRVWaNXCC79Qjnm6tBxoVr6D/iZAMZfoo600Uwc1xLUqXo30v4/elEuz/P
+ eN2O+5S4YeMWC/69ThAAV4U+rxMkBpGOVLdFUgM=
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -137,38 +137,89 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-A regulator that needs its supply to set its constraints, such as one
-in bypass, resolves the supply early in regulator_register(), which
-also registers its event forwarding notifier on the supply. If setting
-the constraints then fails, the error path puts the supply but leaves
-the notifier on the supply's chain, and frees the regulator with it.
+Each CPU cluster of MSM8996 can run from an LDO fed by the CPU rail
+instead of from the rail itself, which saves power when the other cluster
+or the CPU bus fabric holds the shared rail well above what the cluster
+needs. Nothing describes these LDOs.
 
-The chain then points into freed memory. The next regulator allocated
-at the same address and supplied by the same regulator - typically the
-dummy one - finds its notifier "already registered" and fails with
--EEXIST, along with a warning from notifier_chain_register(); any
-forwarded event would touch the freed regulator.
+Document them, with bypass meaning the block head switch to the rail.
+The CPU CPR moves the clusters between the two, so require bypass to be
+allowed.
 
-Unregister the event forwarding before putting the supply.
-
-Fixes: 433e294c3c5b ("regulator: core: forward undervoltage events downstream by default")
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/regulator/core.c | 1 +
- 1 file changed, 1 insertion(+)
+ .../bindings/regulator/qcom,msm8996-kryo-ldo.yaml  | 50 ++++++++++++++++++++++
+ MAINTAINERS                                        |  1 +
+ 2 files changed, 51 insertions(+)
 
-diff --git a/drivers/regulator/core.c b/drivers/regulator/core.c
-index 8b734c2d9c84..d65b75c48006 100644
---- a/drivers/regulator/core.c
-+++ b/drivers/regulator/core.c
-@@ -6392,6 +6392,7 @@ regulator_register(struct device *dev,
- 	regulator_remove_coupling(rdev);
- 	mutex_unlock(&regulator_list_mutex);
- wash:
-+	unregister_regulator_event_forwarding(rdev);
- 	regulator_put(rdev->supply);
- 	kfree(rdev->coupling_desc.coupled_rdevs);
- 	mutex_lock(&regulator_list_mutex);
+diff --git a/Documentation/devicetree/bindings/regulator/qcom,msm8996-kryo-ldo.yaml b/Documentation/devicetree/bindings/regulator/qcom,msm8996-kryo-ldo.yaml
+new file mode 100644
+index 000000000000..112636df744a
+--- /dev/null
++++ b/Documentation/devicetree/bindings/regulator/qcom,msm8996-kryo-ldo.yaml
+@@ -0,0 +1,50 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/regulator/qcom,msm8996-kryo-ldo.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm MSM8996 Kryo CPU cluster LDO
++
++maintainers:
++  - Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
++
++description:
++  Each Kryo CPU cluster of MSM8996 is supplied by the CPU rail either through
++  a block head switch (BHS) or through an LDO, which lets a cluster run below
++  the CPU rail voltage another cluster needs. Bypassing the LDO selects the
++  BHS.
++
++allOf:
++  - $ref: regulator.yaml#
++
++properties:
++  compatible:
++    const: qcom,msm8996-kryo-ldo
++
++  reg:
++    maxItems: 1
++
++  vin-supply:
++    description: CPU rail feeding the LDO and the BHS
++
++required:
++  - compatible
++  - reg
++  - regulator-allow-bypass
++  - vin-supply
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    regulator@99a2000 {
++        compatible = "qcom,msm8996-kryo-ldo";
++        reg = <0x099a2000 0x1000>;
++        regulator-name = "pwrcl_ldo";
++        regulator-min-microvolt = <468197>;
++        regulator-max-microvolt = <892467>;
++        regulator-allow-bypass;
++        vin-supply = <&vdd_apcc>;
++    };
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 08f70fe7acaa..ee5275471994 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -23451,6 +23451,7 @@ L:	linux-pm@vger.kernel.org
+ L:	linux-arm-msm@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/power/avs/qcom,cpr.yaml
++F:	Documentation/devicetree/bindings/regulator/qcom,msm8996-kryo-ldo.yaml
+ F:	drivers/pmdomain/qcom/cpr.c
+ 
+ QUALCOMM CPUCP MAILBOX DRIVER
 
 -- 
 2.47.3
