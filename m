@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797637612;
-	b=l0Jta5CR1TgSHiDcYmDJmu40+N4dR/iYgeOI0aRV+Jhh8jn4JJ0uaLV9CE7KaXdPeEyP
-	 MzamS5Pkz2mMEa5WLUBYIP+sh23R3gUM+tkycWT/zUvim0YXA2LC2l/SOMdc16olm619D
-	 O3W5BZTX5WpEec/NbstJWeaVxAaDwNgo5AHshsh8Xy2i9dWEToqkTJoIbRn9rsehD6GI5
-	 5NVELkcOj9F1SOHtZB7vdpJNata8HvDPgqN+BxX+EDgfPht9fVOhZedQgLDU498E4oOps
-	 rHyDwy0M/DwutLuLa8YwH+EYP0FZQzRu+ZmwjgBousVxHLw24LSb9fmdCPwM4ysW9Sw==
+	t=1797637743;
+	b=EMi9f9cz2rE58rMdQ4HhXt1lc56J9R37bblvEdLR+zpQ6CG3qgzIpGxi8veqWmSn6qvk
+	 3r6/9acuXzb7wogyiUcwRCCncgCH9GtKnuG7FSz/RGUR7d8naT/xi/zDEl5FCOcK6pqUm
+	 AInUNT4dSTmmwMfOnUuOevZ+KwKWgNUkknIAecuCRzq6cZ7p9qTry0KXyVTORotR7mrpa
+	 DpuzBRxC4DAijYuAQG6V8eBuy80kXQEtCzcylT8JXiconS2/0Lrv3gByY1uTlaSlGiVXz
+	 yx+EvvGRDBclti4BXm1pJOMxPyUqLM0rOcm2mdCWH4/gw71FkimUdedAS2hlP2I0Wxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797637612;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Jk+E4ZMt7kqYN9ADqeGC1+TwYKIDzyDowB1FATc7mTs=;
-	b=OoY+jhVGkeXywU10tUjhxHrSdizF2lZspP8vDChHE1oYEojLrLA/Y42X1fEtCEydym0I
-	 JlqnFUee2KhMOtXYys2JsdNJrNQmChpOznIWVrJxkMSd/R1+AHW6WmGGCY88YC6YvwWVk
-	 k/+fMg5Qf+WKrS7nLhzdjZfN9s4TGFSk2oyQtPrfGKN8roJGI6g8GtT3VFfu5+OsHWwCE
-	 e1Qm88sqRwggEFW9VHL9b234JiS3F5NUMbxszsZDmhYOQwcrK2UHqJAC7RMTe60iYzDg0
-	 va9FD4k/5bUocoTmlfb2K6yYW9GF5vZzY0qKPBLgf7cmExD6r9PKrxIiqbZTr5xa7RQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797637743;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=3xLdtrYovEoCTdomE8muaVe8L0VckMsJI/7NgRnREfE=;
+	b=AdWiYakmiIuZrmjZuxY6rsdxRF69XMpu4ogbhI/76WUQbE6uQVO6TGv5t7b2Xuk9gGM1
+	 WR5VuxeGQHZ72ZA27r0PY/B/jYzdhViEPBuYgZryDhunVQGs4BM41XdKLlDwwKMJBkGeZ
+	 ofp/8BLQQLO/Fudme18qs4cAoIgsAJzCUxC+aL0Qw1+5ZVfmxNcSXibihP976ALCdxRP/
+	 1+gNeIYHNK1bHUSlWQ7alGnKYxLIlzXGrWjg+p1V+JJXwMxs9VTjhMIGYzUh1fz4jFPxg
+	 uDmd/1h6eg2RZlHXe1DO8V059/IDCLS9pqbopiMGBF4B/LSE6jDmzdcWTr+AGkGm21g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I/GSU3XZ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m2BVBQLE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD44A606A32F
-	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 23:46:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 220B2606A32E
+	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 23:49:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I/GSU3XZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 480EC1F000DA
-	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 23:46:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m2BVBQLE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCA751F000DB
+	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 23:49:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797637612;
-	bh=Jk+E4ZMt7kqYN9ADqeGC1+TwYKIDzyDowB1FATc7mTs=;
+	s=k20260515; t=1797637743;
+	bh=3xLdtrYovEoCTdomE8muaVe8L0VckMsJI/7NgRnREfE=;
 	h=From:Date:Subject:To:Cc;
-	b=I/GSU3XZv01wZ98VnS2Op+P0oRdMQ9JjnR8m1G7kE8UGIU9S/RAObNxzmLcSu8Gms
-	 7xVyhd5vvqbDlNUkS4BUgcfKcvarxGVK6tnovX9DsL5IubdND0fGQUsUwHmJW1y8uL
-	 yrRF2AiI/8sFDBl/UzpX51RDz2hyCPUNJNOLSxA8ogER6r/iM455o7uwUqpLadG9Un
-	 orFA9w+fZR4nd0/t8fznDNqmie4NWmisu12mGBaAkyLHOlOb1K3NFayKlQ8k+xxrFj
-	 0PNmsiRGDLQDANXuWwyZn6oJD6UitDdNEWft7PbkksKmJeeIE4cshGqwXg+s0frQCI
-	 NlEVkUtcU3HpA==
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c39dfe8f97so2410031e87.0
-        for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 15:46:52 -0800 (PST)
-X-Gm-Message-State: AB4q+uHjwj8ZItMs1Gxjlzz8Ig1tK8JZf48PfMTk9h9O9wCR8LK6d2nG
-	B90ywyZaaXXvDrtQGa/bUXVmw97uCiQtmYb5K2AFTd3dUigDALAC1wRlxMhxKBiKganN0lLiJDO
-	BVwHoGMjqrD67QkdM8ljl0pqlRA8y7Vk=
-X-Received: by 2002:a05:6512:33c8:b0:5c5:7894:edea with SMTP id
- 2adb3069b0e04-5c57894eec5mr376021e87.49.1797637610649; Fri, 18 Dec 2026
- 15:46:50 -0800 (PST)
+	b=m2BVBQLEZXZbA410c7ZJd23BoLSLiFIm2ug1Lk9u7MiNuPBw7YGHEic8KtGHqSQ7D
+	 m4ZCwFiIKVk+/YffJQrcd2LHkn7SIQJtnD/8zfwUqWAoO35QA22iAHCNAKNNNouTVO
+	 9IBYtolBu/tQLooIf0VefbbZGWlC2FmAW7u3eLNVoWYOKyTGJn21xWbujULJC6peuM
+	 XvBLS82vke2VS6BjpN+7+HR7OciaWByUeVXlmyfFMQ6skrSxztg4NpG5viwRn64h7M
+	 ATtlvCgUc9SH/oGSjq407XNneu755VFgTyvqjoGlrWFjrgXemoFYXnqTM8p+/CkzjI
+	 4xVjEA6y/mCPQ==
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c39fd557d5so1748957e87.0
+        for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 15:49:02 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHcXPaNUUDGH1aux50aMSFUNZTbOvgcDjLmQOFstbUFk24dTD5ZbaWkKJshbf46lSv9/s/Uc1pbug==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF/Bmw3pEgQMjbRLMQm77qD9JVmxF5zpJusgc9aeHTFouAPEmE4
+	J1wkMJ9FppCbkUC4thU4LsmzFGV6DjPiKO08aIhvjFsLl7EPf2l7ZtlS9xxRYRy9AuLDyNh+e4q
+	+RlqjK4Gm6ej2nQ/xXXGQOagFKkKG/B0=
+X-Received: by 2002:a05:6512:3f1f:b0:5c3:239d:5743 with SMTP id
+ 2adb3069b0e04-5c56cd6fb53mr996371e87.17.1797637741223; Fri, 18 Dec 2026
+ 15:49:01 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -58,17 +60,14 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Sat, 19 Dec 2026 00:46:37 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0j=O9PQ6hoGuan0XKVGPFP6dYZteuApVxPd8a5-RLomKg@mail.gmail.com>
-X-Gm-Features: Aa3M54q65MSFjTHCKCVgjPgGl0OZZxRzq4Xoz-71ZoM_hjXaiG6Lizp1ITa2_JU
-Message-ID: <CAJZ5v0j=O9PQ6hoGuan0XKVGPFP6dYZteuApVxPd8a5-RLomKg@mail.gmail.com>
-Subject: [GIT PULL] Power management updates for 7.5-rc1
+Date: Sat, 19 Dec 2026 00:48:48 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0iUEMcMJ+Fkzdejr5r=hVTCJ4BVz9r5=01+rDt70=XrzA@mail.gmail.com>
+X-Gm-Features: Aa3M54rkhznlXR_ZXiq2aHLDOp0lDEHLsGzUcf58A9KmAH_AULRDvOKkx-RHmgY
+Message-ID: <CAJZ5v0iUEMcMJ+Fkzdejr5r=hVTCJ4BVz9r5=01+rDt70=XrzA@mail.gmail.com>
+Subject: [GIT PULL] ACPI support updates for 7.5-rc1
 To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Linux PM <linux-pm@vger.kernel.org>, 
-	ACPI Devel Maling List <linux-acpi@vger.kernel.org>, 
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>, 
-	Christian Loehle <christian.loehle@arm.com>, Mario Limonciello <superm1@kernel.org>, 
-	Shuah Khan <shuah@kernel.org>, "Chanwoo Choi (samsung.com)" <chanwoo@kernel.org>
+Cc: ACPI Devel Maling List <linux-acpi@vger.kernel.org>, Linux PM <linux-pm@vger.kernel.org>, 
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
@@ -80,645 +79,594 @@ weeks.
 Please pull from the tag
 
  git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm.git \
- pm-7.5-rc1
+ acpi-7.5-rc1
 
-with top-most commit 62ffe2e4356a124332dc9a8abbab08a5b1459c04
+with top-most commit 2e13bf5f7450a05370abd83c2518b83e6ff698b2
 
- Merge branch 'acpi-cppc'
+ Merge branch 'acpi-driver'
 
-on top of commit 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+on top of commit 292ac9b693fa0ccb541abb54c60a8507507ce364
 
- Linux 7.4-rc7
+ Linux 7.4-rc6
 
-to receive power management updates for 7.5-rc1.
+to receive ACPI support updates for 7.5-rc1.
 
-Once again, cpufreq updates are dominant, even without the ACPI CPPC
-updates that are mostly related to cpufreq.  They include new hardware
-support (Qualcomm SM6125, Qualcomm Halliday, Tegra264), fixes in the
-core and drivers, cpufreq rust updates, assorted cleanups, and updates
-of cpufreq selftests.
+The most significant part of this material is the ACPICA code update
+covering the 20260930 upstream release and multiple fixes on top of it.
+The most interesting changes in the 20260930 release are also fixes,
+although it includes a few new definitions and a debug output
+improvement.
 
-The ACPI CPPC updates are mostly related to adding support for the new
-OSPM Nominal Performance register, both in the CPPC library and in the
-CPPC cpufreq driver, but they also include some fixes.
+In addition to the above there are fixes and cleanup of the core ACPI
+device enumeration code, sysfs interface, ACPI device properties
+handling, ACPI power management, ACPI PCI root handling, and FPDT
+table parsing.
 
-By the number of new non-merge commits, the second largest group are
-devfreq updates.  They also include new hardware support (Rockchip
-RK3576) and a DT bindings update (Rockchip RK3588) as well as multiple
-fixes and cleanups.
+There are also new IRQ override quirks, new EC GPE selection quirks,
+and multiple updates of the generic ACPI device drivers mostly
+consisting of fixes and assorted cleanups.  One of those updates
+that is not exactly a fix causes the ACPI Time and Alarm Device (TAD)
+driver to be preferred to the EFI RTC driver so long as the TAD in the
+ACPI tables supports the RTC interface.
 
-Next in line are the updates related to the device runtime PM framework
-that, among other things, rework the handling of suspend delays for
-devices that use autosuspend and make the documentation reflect these
-changes.  The runtime PM documentation also gets a new Example Driver
-Patterns section and some fixes are included for a good measure.
-
-The power capping updates include support for registering a full
-powercap zone hierarchy in one go that is used for the Rockchip
-RK3588 powercap zone hierarchy registration, an idle_injnect driver
-change to make it create per-CPU threads when it is actually in use,
-and a usual bunch of fixes and cleanups.
-
-The updates related to system sleep are mostly hibernation fixes this
-time, plus a fix related to wake IRQs and a freezer optimization.
-
-The cpuidle updates include core fixes, an optimization related to
-using cpumasks, and an intel_idle driver update related to ACPI
-support.
-
-The rest is some assorted fixes and cleanups in various places
-including the cpupower utility.
+Moreover, a new document is added to describe the Silicon Labs CP2112
+enumeration, and there are ACPI tools build updates and an update of
+the ec_access utility.
 
 Specifics:
 
- - Avoid regarding CPUs as continuously busy in the schedutil cpufreq
-   governor if NOHZ is disabled or fails to activate (Avi Weiss)
+ - Fix typo in the IOVT_IOMMU table definitions in ACPICA (Maciej
+   Wieczor-Retman)
 
- - Prevent the acpi-cpufreq driver from using an incorrect P-state index
-   if some entries in the ACPI _PSS return package are skipped due to
-   ordering issues (Li RongQing)
+ - Prevent saving discarded objects by mistake when updating object
+   references in ACPICA (Maciej Wieczor-Retman)
 
- - Mark the irq_work in the schedutil governor as IRQ_WORK_HARD_IRQ so
-   that it runs in hardirq context on PREEMPT_RT to prevent RT or DL
-   tasks from delaying frequency updates (Zhongqiu Han)
+ - Check ANOBJ_IS_ALIAS in ACPICA only if the code is run by the
+   compiler to prevent memory leaks in acpiexec (Maciej Wieczor-Retman)
 
- - Fix global boost knob handling in the cpufreq core (Jiangtian Feng)
+ - Fix copying PCC source buffer data and zero size non-NULL PCC buffer
+   handling in ACPICA (Maciej Wieczor-Retman)
 
- - Add support for Intel Coral Rapids in out-of-band (OOB) mode to the
-   intel_pstate driver (Kuppuswamy Sathyanarayanan)
+ - Fix wrong table unload and notify call order and global table read
+   synchronization in ACPICA (Maciej Wieczor-Retman)
 
- - Fix error code paths in the gx-suspmod, speedstep, and e_powersaver
-   cpufreq drivers (Haoxiang Li)
+ - Address multiple issues in the events handling code in ACPICA (Maciej
+   Wieczor-Retman)
 
- - Add Zhongqiu Han to MAINTAINERS as cpufreq reviewer (Zhongqiu Han)
+ - Add Root Complex PASID Flags field to the IORT table definition in
+   ACPICA (Vidya Sagar)
 
- - Generic cpufreq rust cleanups and improvements (Bilal Hashim, Priya
-   Bala Govindasamy, and Poil Zero)
+ - Fix parse tree memory leak on AML execution error unwind in ACPICA
+   (Iurii Trukhin)
 
- - Miscellaneous cpufreq driver cleaups / fixes (Haoxiang Li, Junlin Li,
-   Krzysztof Kozlowski, Majid Hajiheidari, Manuel Ebner, Rajan Yadav,
-   Stanislav Aleksandrov, Suyuan Wang, and Tian Xuechen)
+ - Fix table buffer leak when Load fails verification in ACPICA (Pawel
+   Chmielewski)
 
- - Add support for Tegra264 and other cleanups (Sumit Gupta)
+ - Resolve package index references in Local or Arg stored objects used
+   as integer operands in ACPICA (Leonard Lausen)
 
- - EPP handling updates for amd-pstate: preserve named EPP preference
-   names for aliased values (Zen6), restore original EPP state in the
-   unit test, fix shmem_get_epp() extracting the wrong bits, and require
-   exact mode string matches (Mario Limonciello)
+ - Adapt the MPAM definition in ACPICA to MPAM ACPI spec v3.1 (Andre
+   Przywara)
 
- - Limit/perf consistency updates for amd-pstate: snapshot policy limits
-   when updating min/max, clamp desired perf on resume, keep minimum
-   requests within policy limits, fix a frequency unit mismatch in init,
-   and guard a NULL deref in amd_prefcore_param() (Mario Limonciello,
-   Christian Loehle)
+ - Update ACPICA version to 20260930 (Maciej Wieczor-Retman)
 
- - Improve cpufreq selftests (Lo=C3=AFc Minier, Gyokhan Kochmarla, xiong
-   yining)
+ - Fix truncated count of external control methods in iASL (Maciej
+   Wieczor-Retman)
 
- - Update ACPI support in the intel_idle driver to allow it to prefer
-   ACPI _CST idle states to ACPI _LPI idle states and to disregard
-   ACPI _CST evaluation returning no states (Rafael Wysocki)
+ - Complete adding KEYP support to iASL (Pawel Chmielewski)
 
- - Prevent hibernation from locking up the system in some cases if the
-   cpuidle pause started by the PM core before taking secondary CPUs
-   offline is undone by calling cpuidle_register_device(),
-   cpuidle_switch_governor(), or cpuidle_resume_and_unlock() in the
-   meantime (Wondertan)
+ - Add support for the MISC table, introduced in ACPI 6.5, to ACPICA
+   (Pawel Chmielewski)
 
- - Use cpumask_intersects_and() where applicable in cpuidle to reduce
-   overhead (Shrikanth Hegde)
+ - Add ACPI_MSG_DEBUG to set KERN_DEBUG for debug output in ACPICA
+   (Mario Limonciello)
 
- - Respect latency constraints when accounting below misses and skip
-   miss accounting for timer broadcast fallbacks in cpuidle (Christian
-   Loehle)
+ - Add UBRT (UnifiedBus Root Table) definitions to ACPICA (Hanjun Guo)
 
- - Fix performance-domain dump pagination in the energy model management
-   netlink interface (Shubhang Kaushik)
+ - Fix possible underflow and NULL pointer dereference in namestring
+   processing in ACPICA (Maciej Wieczor-Retman)
 
- - Add Example Driver Patterns section to the runtime PM framework
-   documentation (Brian Norris)
+ - Add _Ixx GPE object support to ACPICA (Maciej Wieczor-Retman)
 
- - Make the suspend deferral usage for devices enabling autosuspend more
-   consistent and predictable, and fix some concurrency issues related
-   to it (Rafael Wysocki)
+ - Fix a possible NULL pointer dereference when trying to store an
+   empty buffer into an indexed string or buffer in ACPICA (Maciej
+   Wieczor-Retman).
 
- - Check refcount value in pm_runtime_release_supplier() to prevent it
-   from draining the supplier's runtime PM usage counter in some corner
-   cases (Rafael Wysocki)
+ - Fix an unused-but-set-variable build warning in ACPICA (purofle)
 
- - Eliminate the __pm_runtime_put_autosuspend() helper (Rafael Wysocki)
+ - Fix multiple issues related to input validation, bounds checking,
+   cleanup after table unload, error handling and the handling of node
+   types and object references in ACPICA (ikaros, Rong Zhang)
 
- - Update runtime PM documentation to make it reflect the behavior after
-   changes related to autosuspend more accurately (Brian Norris)
+ - Clear GPE dispatch by owner during table unload in ACPICA (ikaros)
 
- - Fix runtime PM helper stubs for !CONFIG_PM (Frank Li)
+ - Fix layout of CEDT RDPAS in ACPICA (Dave Jiang)
 
- - Make device_unbind_cleanup() clear wake IRQs set up by a drivers
-   with dev_pm_set_wake_irq() to prevent driver rebinding from failing
-   due to existing wake IRQs (Prasanth R)
+ - Remove redundant subtraction from table checksum verification in
+   ACPICA (Maciej Strozek)
 
- - Invoke PM notifiers with PM_POST_RESTORE on failures to open
-   /dev/snapshot for writing to undo PM_RESTORE_PREPARE changes (Haowen
-   Tu)
+ - Introduce a new HEST notification type for RISC-V SSE events into
+   ACPICA (Himanshu Chauhan)
 
- - Exclude unusable free pages from image preallocation to prevent
-   aborting hibernation due to insufficient image memory (Nhat-Trieu
-   Huynh-Pham)
+ - Fix typos in ACPICA comments (Colin Ian King)
 
- - Flush icache for restored pages from task context to prevent a
-   WARN_ON_ONCE(!in_task()) from triggering on ARM64 (Xiong Xin)
+ - Skip acpi_scan_dep_init() during ACPI processor object
+   registration (Hans de Goede)
 
- - Prevent hibernation image memory from being freed on failures to
-   read the image when some restore I/O may still be in flight and
-   reset clean_pages_on_read after load_image() (Xiong Xin)
+ - Simplify ACPI companion lookup for specific device types (Rafael
+   Wysocki)
 
- - Check frozen() before freezing() in freeze_task() to short circuit
-   the more expensive freezing_slow_path() calls, while retaining
-   identical return semantics (Samuel Wu)
+ - Expose BDAT data region via sysfs and address multiple issues in the
+   ACPI sysfs interface (Jamie Nguyen)
 
- - Fix partial reads in snapshot_read() (Avi Weiss)
+ - Fix acpi_object_path() return value and simplify ACPI object path
+   handling with the help of __free() (Rafael Wysocki)
 
- - Remove duplicate extern declarations from a local header file in the
-   core system suspend support code (Safocl Stollmannovic)
+ - Do not free embedded subnode packages when processing ACPI device
+   properties, fix leaked buffers after skipped properties, and verify
+   nested _DSD packages (Kang Chen, Xu Rao)
 
- - Log the hibernation mode on entry to allow it to be identified on
-   failures (Yongxin Yang)
+ - Add ACPI IRQ override quirks for MECHREVO Jiaolong15 GM5RGEE,
+   MECHREVO GM6XG0X, and MECHREVO GM7RG7M (Andrei Galiant, kagaminehaku,
+   Xiuqi Xu)
 
- - Wait for in-flight reads before freeing the read-ahead ring in
-   load_compressed_image() (Andrea Parri)
+ - Fix ioremap leak in a fpdt_process_subtable() error path (Guanghui
+   Feng)
 
- - Report clock enable failures from pm_clk_resume() (Abel Vesa)
+ - Avoid u64 multiplication overflow when processing residency counters
+   retrieved from the LPIT ACPI table (Moncef Mechri)
 
- - Fix governor handling when the device has no current governor in
-   the devfreq core (Yaxiong Tian)
+ - Take native PME control when enumerating PCI root on Apple machines
+   using _OSI("Darwin") (Francisco Beltr=C3=A1n Millal=C3=A9n)
 
- - Fix frequency handling in the devfreq core (Bean Huo, Arun Iyengar)
+ - Prevent unsafe module unloading and unsafe manual bind/unbind of the
+   ACPI processor driver (Christian Loehle)
 
- - Fix memory leak in userspace_init() when sysfs_create_group() fails
-   in the devfreq core (Malaya Kumar Rout)
+ - Add DMI quirk to restrict max_cstate to C1 for the HA0QING A520 board
+   to prevent the processor from entering broken deep C-states (Munique
+   Feitoza)
 
- - Use trace_call__##name() at guarded tracepoint call sites in the
-   devfreq core (Vineeth Pillai)
+ - Check the ACPI _CST register buffer length when processing C-state
+   packages (Kang Chen)
 
- - Add RK3576 support and fix issues in the rockchip-dfi devfreq-event
-   driver (Sebastian Reichel, Nicolas Frattarolii, Anas Iqbal)
+ - Adjust the ACPI APEI GHES driver to poll error sources at the poll
+   intervals read from HEST without rounding (Ahmed Abdelfattah)
 
- - Update rockchip,dfi dt-binding document (Nicolas Frattaroli)
+ - Validate length of the Vendor Error Type Extension structure in the
+   ACPI APEI EINJ driver (Zenghui Yu)
 
- - Clean up devfreq drivers (Pan Chuang, Triet Hoang, Sumeet Pawnikar)
+ - Use the DSDT GPE on all Lenovo Ice Lake (*IIL*) laptops (Gabriel
+   Monteiro de Souza)
 
- - Use package scope for MSR RAPL on all chips except for CLX-AP in the
-   intel_rapl power capping driver (Srinivas Pandruvada)
+ - Add EC GPE quirk entries for HP Pavilion Gaming 15-dk0xxx, Lenovo
+   82C5, and Lenovo Yoga S740-14IIL (Abhishek Tamboli, Amir Sabbaghi)
 
- - Restore power limits in the intel_rapl power capping driver after
-   hibernation (Sebastien WALD)
+ - Reject out-of-range _BQC indexes in the ACPI video bus device driver
+   (Kang Chen)
 
- - Fix possible overflow in duration calculations in the idle_inject
-   power capping driver (Sumeet Pawnikar)
+ - Remove an unnecessary acpi_disabled check from the generic ACPI
+   button driver (Hans de Goede)
 
- - Create idle injection threads when a device registers instead of
-   creating them unconditionally during early initialization in the
-   idle_inject power capping driver (Daniel Lezcano)
+ - Prefer the ACPI TAD driver to the EFI RTC driver if the ACPI TAD
+   provides the RTC interface (Hamza Mahfooz)
 
- - Hold control_type->lock when removing a zone ID in the powercap core
-   to address a possible zone ID allocation race (Changyul Lee)
+ - Improve runtime PM handling during driver removal in the ACPI TAD
+   driver and remove a redundant pm_runtime_suspend() call from probe
+   in it (Rafael Wysocki)
 
- - Add support for creating powercap zone hierarchies in one go along
-   with a selftest, make the DTPM power capping framework use it, and
-   add Rockchip RK3588 zone hierarchy to DTPM (Daniel Lezcano)
+ - Check for a missing _GRT return object in the ACPI TAD driver to
+   avoid dereferencing a NULL pointer (David Cemin)
 
- - Remove duplicate RK3399 CPU hierarchy nodes from the power capping
-   DTPM framework (Daniel Lezcano)
+ - Add wake support for wake-capable interrupts in the ACPI GED driver
+   to allow them to wake up the system from suspend-to-idle (Rui Qi)
 
- - Avoid releasing powercap zones that fail to register to avoid
-   use-after-free (Yuqiang Sun)
+ - Add sleep quirk for ASUS ROG Flow X13 GV301Q to the ACPI AC driver to
+   allow AC plug-in notifications to work (Hugo Sales)
 
- - Constify some structures in the powercap DTPM framework (Christophe
-   JAILLET)
+ - Make the ACPI battery driver report discharging when state is 0 with
+   nonzero rate on battery (Jaroslav Hejtmanek)
 
- - Fixes to build failure using musl by including stdint.h for int64_t
-   in the CPPC helper and a use-after-free and stale limits in
-   frequency-set code path in cpupower (Florian Fainelli, Lukas
-   Beckmann)
+ - Handle negated 16-bit discharge rates in the ACPI battery driver (Ana
+   Veto)
 
- - Order performance-control updates in the ACPI CPPC library to
-   preserve the ordering of values required by ACPI (Christian Loehle)
+ - Make the ACPI battery driver refresh the battery asynchronously after
+   system resume (Paul Menzel)
 
- - Add lightweight offline and online callbacks to the CPPC cpufreq
-   driver to make the cpufreq core reuse the driver's cpu_data across
-   CPU hotplug (Sumit Gupta)
+ - Add unified battery hook mechanism for the ACPI battery and ACPI SBS
+   drivers (Jordan Brough)
 
- - Preserve OSPM-set CPPC registers across hotplug and unload and across
-   system suspend and resume in the CPPC cpufreq driver (Sumit Gupta)
+ - Serialize battery state refreshes in the ACPI SBS driver to reduce
+   pressure on the SMBus interface (Penkacelsus)
 
- - Add support for the OSPM Nominal Performance register, introduced in
-   ACPI 6.6, to the ACPI CPPC library and the CPPC cpufreq driver (Sumit
-   Gupta)
+ - Add missing MODULE_DESCRIPTION() to the ACPI fan driver (George
+   Karagounis)
 
- - Program policy limits during CPU initialization in the CPPC cpufreq
-   driver to prevent them from being missed if the first governor target
-   equals policy->cur (Christian Loehle)
+ - Assorted cleanups of the ACPI fan driver (Rafael Wysocki)
 
- - Add autonomous mode boot parameter support to the CPPC cpufreq driver
-   to allow autonomous selection and Energy Performance Preference to be
-   configured without per-policy sysfs writes (Sumit Gupta)
+ - Fix issues related to synchronization with user space in the ACPI
+   Platform Firmware Update and Telemetry driver (Chad Aldreda)
 
- - Enable boost by default in the CPPC cpufreq driver (Pengjie Zhang)
+ - Move the i2c-muxes document to the i2c/ subdirectory and add Silicon
+   Labs CP2112 enumeration document to the ACPI documentation (Danny
+   Kaehn)
 
- - Tolerate a zero Guaranteed Performance value in the ACPI CPPC library
-   to prevent the CPPC cpufreq driver from failing to initialize on some
-   platforms (Pengjie Zhang)
+ - Fix potential table item leak on removal in the ACPI configfs
+   interface (Guangshuo Li)
 
- - Operating performance points (OPP) Rust cleanups (Bilal Hashim and
-   Maurice Hieronymus).
+ - Validate write values in the ec_access utility before casting them to
+   uint8_t (Zhu Jun)
 
- - Improve OPP DT bindings (Rob Herring (Arm)
+ - Link include/acpi instead of copying it and rebuild objects when a
+   header they include changes during ACPI tools builds (Fuad Tabba)
 
- - Minor fixup in OPP core (Ziheng Wei)
+ - Unify acpi_device_id list terminators in multiple generic ACPI
+   device drivers (Uwe Kleine-K=C3=B6nig)
+
+ - Improve PNP documentation (Uwe Kleine-K=C3=B6nig)
+
+This material had merge conflicts in linux-next with the drivers-x86
+tree:
+
+https://lore.kernel.org/lkml/axLgHiAOH-r9fH39@sirena.org.uk/
+
+with the usb tree:
+
+https://lore.kernel.org/lkml/axbjAoMbHVuGtNJS@sirena.org.uk/
+
+and with the sound tree:
+
+https://lore.kernel.org/lkml/ayKK1ECqBRTQWvIU@sirena.org.uk/
 
 Thanks!
 
 
 ---------------
 
-Abel Vesa (1):
-      PM: clk: Report clock enable failures from pm_clk_resume()
+Abhishek Tamboli (2):
+      ACPI: EC: Add quirk for Lenovo 82C5
+      ACPI: EC: Add quirk for HP Pavilion Gaming 15-dk0xxx
 
-Anas Iqbal (1):
-      PM / devfreq: event: rockchip-dfi: Fix missing
-clk_disable_unprepare() on error
+Ahmed Abdelfattah (1):
+      ACPI: APEI: GHES: Poll error sources at their poll interval
 
-Andrea Parri (1):
-      PM: hibernate: Wait for in-flight reads before freeing the read-ahead=
- ring
+Amir Sabbaghi (1):
+      ACPI: EC: Add quirk for Lenovo Yoga S740-14IIL
 
-Arun Iyengar (1):
-      PM / devfreq: Resume at the frequency from before suspend
+Ana Veto (1):
+      ACPI: battery: Handle a negated 16-bit discharge rate
 
-Avi Weiss (2):
-      cpufreq: schedutil: Skip busy-CPU hold when NOHZ is inactive
-      PM: hibernate: Fix partial snapshot reads
+Andre Przywara (1):
+      ACPICA: actbl2: MPAM: adapt to MPAM ACPI spec v3.1
 
-Bean Huo (2):
-      PM / devfreq: Fall back to previous_freq when get_cur_freq() fails
-      PM / devfreq: Add more details to the get_cur_freq() comment
+Andrei Galiant (1):
+      ACPI: resource: Do IRQ override on MECHREV GM7RG7M
 
-Bilal Hashim (2):
-      rust: cpufreq: mark Policy::data() as unsafe
-      rust: opp: clone cpumask before adding OF table in from_of_cpumask()
+Chad Aldreda (3):
+      ACPI: pfr_update: keep the state until the last file is closed
+      ACPI: pfr_update: wait for running calls in remove()
+      ACPI: pfr_telemetry: keep the state until the last file is closed
 
-Brian Norris (6):
-      PM: runtime: Add Example Driver Patterns section
-      PM: runtime: Drop excess last_busy update from docs
-      PM: runtime: Document automatic last_busy updates for idle/put helper=
-s
-      PM: runtime: Deprecate *_autosuspend() put and guard helpers in
-pm_runtime.h
-      PM: runtime: Update autosuspend helper recommendations in docs
-      PM: runtime: Reduce *_autosuspend() choices in doc Examples
+Christian Loehle (2):
+      ACPI: processor: Disable unsafe manual bind/unbind
+      ACPI: processor: Prevent unsafe module unloading
 
-Changyul Lee (1):
-      powercap: Hold control_type->lock when removing a zone ID
+Colin Ian King (2):
+      ACPICA: components: Fix typo "Supress" -> "Suppress"
+      ACPICA: components: Fix typo: "numer" -> "number"
 
-Christian Loehle (6):
-      ACPI: CPPC: Order performance-control updates
-      cpufreq: CPPC: Program policy limits during initialization
-      cpuidle: Skip miss accounting for timer broadcast fallbacks
-      cpuidle: Respect latency constraints when accounting below misses
-      cpufreq/amd-pstate: Keep minimum requests within policy limits
-      cpufreq/amd-pstate: Clamp desired perf on resume
+Danny Kaehn (2):
+      Documentation: ACPI: Move i2c-muxes to i2c/ subdirectory
+      Documentation: ACPI: Add Silicon Labs CP2112 enumeration document
 
-Christophe JAILLET (1):
-      powercap: dtpm: Constify some structures
+Dave Jiang (2):
+      ACPICA: CEDT: RDPAS: Add missing reserved field in RDPAS structure
+      ACPICA: CEDT: RDPAS: Fix incorrect field positions for RDPAS
 
-Daniel Lezcano (8):
-      powercap: Add generic zone hierarchy creation helpers
-      selftests/powercap: Add powercap hierarchy creation API tests
-      powercap: dtpm: Remove duplicate RK3399 CPU hierarchy nodes
-      powercap: dtpm: Use generic powercap hierarchy helpers
-      powercap: dtpm: Rename Rockchip virtual node descriptor
-      powercap: dtpm: Add RK3588 hierarchy
-      smpboot: Allow restricting per-CPU threads to a CPU mask
-      powercap: idle_inject: Create per-CPU threads on registration
+David Cemin (1):
+      ACPI: TAD: Check for a missing _GRT return object
 
-Florian Fainelli (1):
-      cpupower: Include stdint.h for int64_t in the CPPC helper
+Francisco Beltr=C3=A1n Millal=C3=A9n (1):
+      ACPI: PCI: take native PME control on Apple machines
 
-Frank Li (2):
-      PM: runtime: fix stub pm_runtime_get_if_active() for !CONFIG_PM
-      PM: runtime: fix stub pm_runtime_get_if_in_use() for !CONFIG_PM
+Fuad Tabba (2):
+      ACPI: tools: Link include/acpi instead of copying it
+      ACPI: tools: Rebuild objects when a header they include changes
 
-Gyokhan Kochmarla (1):
-      selftests: cpufreq: Disable the runner timeout
+Gabriel Monteiro de Souza (1):
+      ACPI: EC: Honor DSDT GPE on Lenovo Ice Lake (*IIL*) laptops
 
-Haowen Tu (1):
-      PM: hibernate: Restore PM notifiers on snapshot open failure
+George Karagounis (1):
+      ACPI: fan: add missing MODULE_DESCRIPTION()
 
-Haoxiang Li (6):
-      cpufreq: mediatek-hw: Release resources when hardware enable fails
-      cpufreq: mediatek-hw: Clean up on frequency table creation failure
-      cpufreq: spear: Fix clock reference leak in spear_cpufreq_target()
-      cpufreq: gx-suspmod: Drop the PCI device reference on init failure
-      cpufreq: speedstep: Drop the chipset device reference on failure
-      cpufreq: e_powersaver: Release ACPI data when BIOS limit lookup fails
+Guanghui Feng (1):
+      ACPI: FPDT: Fix ioremap leak in fpdt_process_subtable() error path
 
-Jiangtian Feng (2):
-      cpufreq: Allow global boost updates without active capable policies
-      cpufreq: Keep global boost enabled after partial enable
+Guangshuo Li (1):
+      ACPI: configfs: Fix potential table item leak on removal
 
-Junlin Li (1):
-      cpufreq: apple-soc: release args.np after of_iomap()
+Hamza Mahfooz (2):
+      ACPI: TAD: introduce acpi_has_rtc()
+      rtc: efi: defer to the ACPI TAD if it can drive the RTC
 
-Krzysztof Kozlowski (1):
-      dt-bindings: cpufreq: qcom-cpufreq-nvmem: Simplify bindings
+Hanjun Guo (1):
+      ACPICA: add UBRT (UnifiedBus Root Table) definitions
 
-Kuppuswamy Sathyanarayanan (1):
-      cpufreq: intel_pstate: Add Coral Rapids OOB mode support
+Hans de Goede (2):
+      ACPI: button: Remove unnecessary acpi_disabled check
+      ACPI: scan: Skip acpi_scan_dep_init() for processor devices
 
-Li RongQing (2):
-      cpufreq: acpi-cpufreq: fix P-state index mismatch in get_cur_freq_on_=
-cpu()
-      cpufreq: acpi-cpufreq: report filtered-out P-states in extract_msr()
+Himanshu Chauhan (1):
+      ACPICA: Introduce a new HEST notification type for RISC-V SSE events
 
-Lo=C3=AFc Minier (1):
-      selftests: cpufreq: Propagate do_test() exit status
+Hugo Sales (2):
+      ACPI: AC: Rename thinkpad_e530_quirk() to ac_sleep_quirk()
+      ACPI: AC: Add sleep quirk for ASUS ROG Flow X13 GV301Q
 
-Lukas Beckmann (1):
-      cpupower: fix use-after-free and stale limits in frequency-set
+Iurii Trukhin (1):
+      ACPICA: parser: Fix parse tree memory leak on AML execution error unw=
+ind
 
-Majid Hajiheidari (1):
-      dt-bindings: cpufreq: cpufreq-qcom-hw: Add SM6125 compatible
+Jamie Nguyen (4):
+      ACPI: sysfs: Fix data_attr leak when creating a data file fails
+      ACPI: sysfs: Expose BDAT data region
+      ACPI: sysfs: Release the table references taken during init
+      ACPI: sysfs: Serialize access to the table attribute list
 
-Malaya Kumar Rout (1):
-      PM / devfreq: userspace: Fix memory leak in userspace_init()
+Jaroslav Hejtmanek (1):
+      ACPI: battery: Report discharging when state is 0 with nonzero
+rate on battery
 
-Manuel Ebner (2):
-      cpufreq: longrun: fix typo in kernel-doc
-      cpufreq: longrun: fix kernel-doc warning
+Jordan Brough (2):
+      ACPI: battery: add acpi_ prefix to the battery hook API
+      ACPI: battery: add unified battery hook mechanism
 
-Mario Limonciello (7):
-      cpufreq: amd-pstate: Fix NULL dereference in amd_prefcore_param()
-      cpufreq/amd-pstate: Fix EPP extraction in shmem_get_epp()
-      cpufreq/amd-pstate: Fix unit mismatch in amd_pstate_init_freq()
-      cpufreq: amd-pstate: Require exact mode string match
-      cpufreq/amd-pstate-ut: Restore EPP state at end of amd_pstate_ut_epp(=
-)
-      cpufreq/amd-pstate: Snapshot policy limits in
-amd_pstate_update_min_max_limit()
-      cpufreq: amd-pstate: Preserve names for aliased EPP values
+Kang Chen (3):
+      ACPI: video: reject out-of-range _BQC indexes
+      ACPI: processor: check the _CST register buffer length
+      ACPI: property: verify nested _DSD packages
 
-Maurice Hieronymus (1):
-      rust: opp: Handle NULL OPP in `config_clks` callback
+Leonard Lausen (1):
+      ACPICA: Executer: Resolve package index references used as
+integer operands
 
-Nhat-Trieu Huynh-Pham (1):
-      PM: hibernate: exclude unusable free pages from image preallocation
+Maciej Strozek (1):
+      ACPICA: Utilities: Fix for AcpiUtVerifyChecksum warning display
 
-Nicolas Frattaroli (6):
-      dt-bindings: devfreq: event: rockchip,dfi: add clocks to rk3588
-      dt-bindings: devfreq: event: rockchip,dfi: add rk3576
-      PM / devfreq: rockchip-dfi: move to per-variant const structs
-      PM / devfreq: rockchip-dfi: add NO_INTERRUPT perf capability
-      PM / devfreq: rockchip-dfi: use bulk clock APIs
-      PM / devfreq: rockchip-dfi: make RK3588 use its clocks
+Maciej Wieczor-Retman (17):
+      ACPICA: executer: Fix NULL pointer dereference in
+AcpiExStoreObjectToIndex()
+      ACPICA: compiler: Add _Ixx GPE object
+      ACPICA: namespace: Fix possible underflow and NULL pointer dereferenc=
+e
+      ACPICA: iASL: Fix the truncated count of external control methods
+      ACPICA: release: Update version to 20260930
+      ACPICA: events: Add missing event mutex to AcpiEvClearGpeDispatchByOw=
+ner()
+      ACPICA: events: Remove redundant code
+      ACPICA: events: Fix AcpiEvClearGpeDispatchByOwner handler type proces=
+sing
+      ACPICA: events: Fix GPE cleanup return after changing program state
+      ACPICA: events: Handle GPEs' Notify dispatch type
+      ACPICA: tables: Fix wrong table unload and notify call order
+      ACPICA: tables: Fix global table read missing mutex
+      ACPICA: executer: Fix copying PCC source buffer data
+      ACPICA: dispatcher: Fix zero size non-NULL PCC buffer pointer
+      ACPICA: utilities: Clear NextObject so the outer loop doesn't read it
+      ACPICA: namespace: Fix memory leak around compiler alias flag
+      ACPICA: acpica: Fix typo in the IOVT_IOMMU table definitions
 
-Pan Chuang (1):
-      PM / devfreq: tegra30: Remove redundant dev_err()
+Mario Limonciello (AMD) (1):
+      ACPICA: Add ACPI_MSG_DEBUG to set KERN_DEBUG for debug output
 
-Pengjie Zhang (2):
-      cpufreq: CPPC: Enable boost by default
-      ACPI: CPPC: Tolerate a zero Guaranteed Performance value
+Moncef Mechri (1):
+      ACPI: LPIT: Avoid u64 multiplication overflow in residency counters
 
-Poil Zero (1):
-      cpufreq: rcpufreq_dt: implement software boost support
+Munique Feitoza (1):
+      ACPI: processor: idle: Add DMI quirk for HA0QING A520
 
-Prasanth R (1):
-      PM: wakeirq: Clear driver wake IRQs on unbind
+Paul Menzel (1):
+      ACPI: battery: Refresh the battery asynchronously after system resume
 
-Priya Bala Govindasamy (2):
-      rust: rcpufreq_dt: Remove unused `CpumaskVar` from `CPUFreqDTDevice`
-      rust: cpufreq: Add `Send` and `Sync` bounds for `Driver::PData`
+Pawel Chmielewski (3):
+      ACPICA: ACPI 6.5 Add support for the MISC table
+      ACPICA: iASL: Complete KEYP support
+      ACPICA: tables: Fix table buffer leak when Load fails verification
+
+Penkacelsus (1):
+      ACPI: SBS: Serialize battery state refreshes
 
 Rafael J. Wysocki (12):
-      PM: runtime: Update last_busy before calling rpm_suspend() in rpm_idl=
-e()
-      PM: runtime: Eliminate __pm_runtime_put_autosuspend()
-      intel_idle: Update no_acpi and use_acpi module parameter descriptions
-      intel_idle: Disregard ACPI _CST evaluation returning no states
-      intel_idle: Allow ACPI _CST to be preferred to ACPI _LPI
-      PM: runtime: Add memory barrier before reading last_busy
-      PM: runtime: Avoid suspends without respecting autosuspend delay
-      PM: runtime: Update last_busy in all rpm_idle() paths
-      PM: runtime: Update stale pm_runtime_put_sync() kerneldoc comment
-      PM: runtime: Drop redundant last_busy update from rpm_resume()
-      PM: runtime: Call rpm_idle() in rpm_resume() for active devices
-      PM: runtime: Check refcount value in pm_runtime_release_supplier()
+      ACPI: glue: Rename struct acpi_bus_type to acpi_dev_type
+      ACPI: glue: Change (un)register_acpi_dev_type() to void functions
+      ACPI: glue: Simplify struct acpi_dev_type and its usage
+      ACPI: TAD: Improve runtime PM handling during driver removal
+      ACPI: fan: Pass struct acpi_fan pointers to functions
+      ACPI: fan: Stop using driver_data pointer from struct acpi_device
+      ACPI: fan: Adjust driver removal code ordering
+      ACPI: fan: Add local variable dev to acpi_fan_probe()
+      ACPI: fan: Use acpi_handle_debug/err() for diagnostic messages
+      ACPI: TAD: Remove redundant pm_runtime_suspend() from probe
+      ACPI: sysfs: Fix acpi_object_path() return value
+      ACPI: utils: Add acpi_path_free and adjust acpi_handle_path()
 
-Rajan Yadav (1):
-      cpufreq: sun50i: Handle boards with the allwinner,sun50i-a133 compati=
-ble
+Rong Zhang (1):
+      ACPICA: parser: Set AML length for bytelist
 
-Rob Herring (Arm) (1):
-      dt-bindings: opp: Allow 'clock-latency' with dynamically populated OP=
-Ps
+Rui Qi (1):
+      ACPI: GED: Add wake support for wake-capable interrupts
 
-Safocl Stollmannovic (1):
-      PM: suspend: fix duplicate extern declarations
+Uwe Kleine-K=C3=B6nig (The Capable Hub) (5):
+      ACPI: Unify acpi_device_id list terminators
+      ACPI: Drop unused .driver_data initializers in acpi_device_id arrays
+      ACPI: Use named initializers for acpi_device_id arrays
+      ACPI: Unify *_device_id list terminators
+      PNP: Documentation improvements
 
-Samuel Wu (1):
-      freezer: Check frozen() before freezing() in freeze_task()
+Vidya Sagar (1):
+      ACPICA: IORT: Add Root Complex PASID Flags field
 
-Sebastian Reichel (5):
-      PM / devfreq: rockchip-dfi: drop incorrect shift of LP5 bank mode
-      PM / devfreq: rockchip-dfi: initialize dmc_count structs
-      PM / devfreq: rockchip-dfi: move register offsets to variant struct
-      PM / devfreq: rockchip-dfi: prepare support for v4 DDRMON
-      PM / devfreq: rockchip-dfi: add RK3576 support
+Xiuqi Xu (1):
+      ACPI: resource: Do IRQ override on MECHREVO GM6XG0X
 
-Sebastien WALD (1):
-      powercap: intel_rapl: Restore power limits after hibernation
+Xu Rao (2):
+      ACPI: property: Fix leaked buffers after skipped properties
+      ACPI: property: Do not free embedded subnode packages
 
-Shrikanth Hegde (1):
-      cpuidle: Use cpumask_intersects_and() where applicable
+Zenghui Yu (1):
+      ACPI: APEI: EINJ: Validate length of the Vendor Error Type
+Extension structure
 
-Shubhang Kaushik (1):
-      PM: EM: Fix netlink performance-domain dump pagination
+Zhu Jun (1):
+      ACPI: tools: ec: Validate write values before narrowing
 
-Srinivas Pandruvada (1):
-      powercap: intel_rapl: Use package scope for MSR RAPL on Intel
-except CLX-AP
+ikaros (8):
+      ACPICA: Events: Clear GPE dispatch by owner during table unload
+      ACPICA: executer: Add bounds checking for PCC field read access
+      ACPICA: Validate 4-char field names before namespace lookup
+      ACPICA: Improve error handling in table loading process
+      ACPICA: executer: Add bounds checking for PCC field write access
+      ACPICA: tables: Fix heap-buffer-overflow in AcpiTbFindTable
+      ACPICA: Fix object reference update to skip non-local notify types
+      ACPICA: namespace: Recognize alias node types in detach
 
-Stanislav Aleksandrov (2):
-      dt-bindings: cpufreq: qcom-hw: Document Halliday CPUFREQ hardware
-      cpufreq: dt-platdev: Add Halliday to blocklist
+kagaminehaku (1):
+      ACPI: resource: Add IRQ1 override quirk for MECHREVO Jiaolong15 GM5RG=
+EE
 
-Sumeet Pawnikar (2):
-      PM / devfreq: Use %pe to print error pointers symbolically
-      powercap: idle_inject: Fix overflow in duration calculations
-
-Sumit Gupta (17):
-      cpufreq: CPPC: Keep the policy across CPU hotplug
-      ACPI: CPPC: Make autonomous selection helpers take a u64
-      cpufreq: CPPC: Preserve OSPM-set registers across hotplug and unload
-      cpufreq: CPPC: Preserve OSPM-set registers across suspend/resume
-      ACPI: CPPC: Add ospm_nominal_perf support
-      cpufreq: CPPC: Add ospm_nominal_freq attribute
-      cpufreq: CPPC: Reflect the OSPM nominal in boost and limits
-      cpufreq: CPPC: Add autonomous mode boot parameter support
-      cpufreq: tegra194: move MPIDR read to CPU hotplug callback
-      cpufreq: tegra194: remove duplicate counter sampling loops
-      cpufreq: tegra194: add tegra_counter_delta helper
-      cpufreq: tegra194: add per-SoC counter mask
-      cpufreq: tegra194: split MMIO mapping from ACTMON offset
-      dt-bindings: arm: nvidia: Document the Tegra264 CCPLEX cluster
-      cpufreq: tegra194: derive frequency domain from device tree
-      cpufreq: tegra194: Add support for Tegra264
-      arm64: tegra: Add CCPLEX cluster node for Tegra264
-
-Suyuan Wang (3):
-      cpufreq: highbank: Put cpu clock if clk notifier registration fails
-      cpufreq: kirkwood: Put clocks on error and in remove
-      cpufreq: s5pv210: Fix resource leaks on probe error paths
-
-Tian Xuechen (1):
-      cpufreq: s5pv210: Release clock references on policy exit
-
-Triet Hoang (1):
-      PM / devfreq: Convert to DEFINE_SIMPLE_DEV_PM_OPS()
-
-Vineeth Pillai (1):
-      PM / devfreq: Use trace_call__##name() at guarded tracepoint call sit=
-es
-
-Wondertan (1):
-      cpuidle: Do not reinstall the idle handler while paused
-
-Xiong Xin (3):
-      PM: hibernate: reset clean_pages_on_read after load_image()
-      PM: hibernate: do not free the image in place while restore I/O
-is in flight
-      PM: hibernate: flush icache for restored pages from task context
-
-Yaxiong Tian (4):
-      PM / devfreq: Fix possible null pointer issue in devfreq_add_governor=
-()
-      PM / devfreq: Fix available_governors_show() when no governor is set
-      PM / devfreq: Optimize error return value of governor_show()
-      PM / devfreq: Fix governor_store() failing when device has no
-current governor
-
-Yongxin Yang (1):
-      PM: hibernate: Log the hibernation mode on entry
-
-Yuqiang Sun (1):
-      powercap: Do not release the zone when device_register() fails
-
-Zhongqiu Han (2):
-      cpufreq: schedutil: Run irq_work in hardirq context on PREEMPT_RT
-      MAINTAINERS: Add Zhongqiu Han as cpufreq reviewer
-
-Ziheng Wei (1):
-      OPP: unlink opp_table from lazy_opp_tables before freeing
-required_opp_tables
-
-xiong yining (1):
-      selftests: cpufreq: stop CPU hotplug loop after cpufreq update test
+purofle (1):
+      ACPICA: fix: build error with gcc 16: unused-but-set-variable
 
 ---------------
 
- Documentation/ABI/testing/sysfs-devices-system-cpu |  31 +
- Documentation/admin-guide/kernel-parameters.txt    |  26 +
- Documentation/admin-guide/pm/intel_idle.rst        |  16 +-
- .../arm/tegra/nvidia,tegra-ccplex-cluster.yaml     |  27 +-
- .../bindings/cpufreq/cpufreq-qcom-hw.yaml          |   4 +
- .../bindings/cpufreq/qcom-cpufreq-nvmem.yaml       |  78 +-
- .../bindings/devfreq/event/rockchip,dfi.yaml       |  89 ++-
- Documentation/devicetree/bindings/opp/opp-v1.yaml  |   4 +-
- Documentation/driver-api/pm/cpuidle.rst            |  13 +-
- Documentation/power/pci.rst                        |   4 +-
- Documentation/power/runtime_pm.rst                 | 584 ++++++++++++++-
- MAINTAINERS                                        |   1 +
- arch/arm64/boot/dts/nvidia/tegra264.dtsi           |  21 +
- drivers/acpi/cppc_acpi.c                           | 377 +++++++---
- drivers/base/dd.c                                  |   1 +
- drivers/base/power/clock_ops.c                     |  56 +-
- drivers/base/power/power.h                         |   3 +
- drivers/base/power/runtime.c                       |  94 ++-
- drivers/base/power/wakeirq.c                       |  22 +-
- drivers/cpufreq/Kconfig.arm                        |   4 +-
- drivers/cpufreq/acpi-cpufreq.c                     |  13 +-
- drivers/cpufreq/amd-pstate-ut.c                    |  63 +-
- drivers/cpufreq/amd-pstate.c                       |  61 +-
- drivers/cpufreq/amd-pstate.h                       |   4 +-
- drivers/cpufreq/apple-soc-cpufreq.c                |   6 +-
- drivers/cpufreq/cppc_cpufreq.c                     | 802 +++++++++++++++++=
-++--
- drivers/cpufreq/cpufreq-dt-platdev.c               |   2 +
- drivers/cpufreq/cpufreq.c                          |  15 +-
- drivers/cpufreq/e_powersaver.c                     |   7 +-
- drivers/cpufreq/gx-suspmod.c                       |  18 +-
- drivers/cpufreq/highbank-cpufreq.c                 |   1 +
- drivers/cpufreq/intel_pstate.c                     |   1 +
- drivers/cpufreq/kirkwood-cpufreq.c                 |  15 +-
- drivers/cpufreq/longrun.c                          |   4 +-
- drivers/cpufreq/mediatek-cpufreq-hw.c              |  31 +-
- drivers/cpufreq/rcpufreq_dt.rs                     |  13 +-
- drivers/cpufreq/s5pv210-cpufreq.c                  |  20 +-
- drivers/cpufreq/spear-cpufreq.c                    |   6 +-
- drivers/cpufreq/speedstep-ich.c                    |  24 +-
- drivers/cpufreq/sun50i-cpufreq-nvmem.c             |   1 +
- drivers/cpufreq/tegra194-cpufreq.c                 | 456 +++++++++---
- drivers/cpuidle/coupled.c                          |   4 +-
- drivers/cpuidle/cpuidle.c                          |  28 +-
- drivers/cpuidle/cpuidle.h                          |   1 +
- drivers/cpuidle/governors/haltpoll.c               |   2 +-
- drivers/cpuidle/governors/ladder.c                 |   2 +-
- drivers/cpuidle/governors/menu.c                   |   2 +-
- drivers/cpuidle/governors/teo.c                    |   2 +-
- drivers/devfreq/devfreq.c                          |  68 +-
- drivers/devfreq/event/rockchip-dfi.c               | 299 +++++---
- drivers/devfreq/governor_userspace.c               |  13 +-
- drivers/devfreq/imx-bus.c                          |   4 +-
- drivers/devfreq/imx8m-ddrc.c                       |   3 +-
- drivers/devfreq/rk3399_dmc.c                       |   8 +-
- drivers/devfreq/sun8i-a33-mbus.c                   |   8 +-
- drivers/devfreq/tegra30-devfreq.c                  |   4 +-
- drivers/idle/intel_idle.c                          |  22 +-
- drivers/iommu/arm/arm-smmu/arm-smmu.c              |   7 +-
- drivers/opp/of.c                                   |   6 +-
- drivers/powercap/dtpm.c                            | 184 +++--
- drivers/powercap/dtpm_cpu.c                        |  62 +-
- drivers/powercap/dtpm_devfreq.c                    |  22 +-
- drivers/powercap/idle_inject.c                     |  81 ++-
- drivers/powercap/intel_rapl_common.c               |  15 +-
- drivers/powercap/powercap_sys.c                    | 218 +++++-
- drivers/soc/rockchip/dtpm.c                        | 129 +++-
- include/acpi/cppc_acpi.h                           |  21 +-
- include/linux/cpuidle.h                            |   2 +-
- include/linux/devfreq.h                            |   7 +-
- include/linux/dtpm.h                               |   6 +-
- include/linux/pm_runtime.h                         | 140 ++--
- include/linux/powercap.h                           | 205 ++++++
- include/linux/smpboot.h                            |   6 +
- include/linux/suspend.h                            |   4 +-
- kernel/freezer.c                                   |   2 +-
- kernel/power/em_netlink.c                          |  22 +-
- kernel/power/hibernate.c                           |  24 +-
- kernel/power/snapshot.c                            |  35 +-
- kernel/power/swap.c                                |  58 +-
- kernel/power/user.c                                |   5 +-
- kernel/sched/cpufreq_schedutil.c                   |   5 +-
- kernel/smpboot.c                                   |  45 +-
- rust/kernel/cpufreq.rs                             |  35 +-
- rust/kernel/opp.rs                                 |  40 +-
- tools/power/cpupower/utils/cpufreq-set.c           |  15 +-
- tools/power/cpupower/utils/helpers/cppc.c          |   1 +
- tools/testing/selftests/Makefile                   |   1 +
- tools/testing/selftests/cpufreq/main.sh            |   5 +-
- tools/testing/selftests/cpufreq/settings           |   5 +
- tools/testing/selftests/cpufreq/special-tests.sh   |  30 +-
- tools/testing/selftests/powercap/Kbuild            |   5 +
- tools/testing/selftests/powercap/Makefile          |  46 ++
- tools/testing/selftests/powercap/config            |   3 +
- .../selftests/powercap/powercap_hierarchy.c        | 314 ++++++++
- .../selftests/powercap/powercap_hierarchy.sh       | 128 ++++
- 95 files changed, 4390 insertions(+), 1037 deletions(-)
+ Documentation/ABI/testing/sysfs-firmware-acpi      |  12 +
+ Documentation/admin-guide/pnp.rst                  |  24 +-
+ .../firmware-guide/acpi/{ =3D> i2c}/i2c-muxes.rst    |   0
+ .../firmware-guide/acpi/i2c/silabs,cp2112.rst      | 123 +++++
+ Documentation/firmware-guide/acpi/index.rst        |   3 +-
+ drivers/acpi/Kconfig                               |   5 +
+ drivers/acpi/Makefile                              |   1 +
+ drivers/acpi/ac.c                                  |  22 +-
+ drivers/acpi/acpi_apd.c                            |  46 +-
+ drivers/acpi/acpi_configfs.c                       |  16 +-
+ drivers/acpi/acpi_fpdt.c                           |   8 +
+ drivers/acpi/acpi_lpit.c                           |  20 +-
+ drivers/acpi/acpi_memhotplug.c                     |   4 +-
+ drivers/acpi/acpi_pad.c                            |   4 +-
+ drivers/acpi/acpi_platform.c                       |  12 +-
+ drivers/acpi/acpi_pnp.c                            | 514 ++++++++++-------=
+----
+ drivers/acpi/acpi_processor.c                      |  13 +-
+ drivers/acpi/acpi_tad.c                            |  73 ++-
+ drivers/acpi/acpi_video.c                          |  13 +-
+ drivers/acpi/acpica/acevents.h                     |   4 +
+ drivers/acpi/acpica/acglobal.h                     |   2 +-
+ drivers/acpi/acpica/acpredef.h                     |   1 +
+ drivers/acpi/acpica/acutils.h                      |   3 +
+ drivers/acpi/acpica/dsfield.c                      |  24 +
+ drivers/acpi/acpica/evgpe.c                        | 355 ++++++++++++++
+ drivers/acpi/acpica/exconfig.c                     |   3 +-
+ drivers/acpi/acpica/exconvrt.c                     |   4 +-
+ drivers/acpi/acpica/exfield.c                      | 105 +++--
+ drivers/acpi/acpica/exresop.c                      |  26 ++
+ drivers/acpi/acpica/exstore.c                      |  20 +-
+ drivers/acpi/acpica/extrace.c                      |   2 +-
+ drivers/acpi/acpica/nsaccess.c                     |   2 +-
+ drivers/acpi/acpica/nsobject.c                     |   7 +-
+ drivers/acpi/acpica/nsxfname.c                     |   8 +
+ drivers/acpi/acpica/psargs.c                       |   8 +-
+ drivers/acpi/acpica/psloop.c                       |   5 +-
+ drivers/acpi/acpica/psobject.c                     |   1 -
+ drivers/acpi/acpica/psparse.c                      |  16 +-
+ drivers/acpi/acpica/tbdata.c                       |  32 +-
+ drivers/acpi/acpica/tbfind.c                       |  16 +-
+ drivers/acpi/acpica/utcksum.c                      |   3 +-
+ drivers/acpi/acpica/utdebug.c                      |   9 +-
+ drivers/acpi/acpica/utdelete.c                     |   5 +
+ drivers/acpi/apei/einj-core.c                      |   6 +
+ drivers/acpi/apei/ghes-nvidia.c                    |   2 +-
+ drivers/acpi/apei/ghes.c                           |   2 +-
+ drivers/acpi/arm64/amba.c                          |   6 +-
+ drivers/acpi/arm64/mpam.c                          |   6 +-
+ drivers/acpi/battery.c                             | 281 ++++-------
+ drivers/acpi/battery_hooks.c                       | 159 +++++++
+ drivers/acpi/bus.c                                 |   2 +-
+ drivers/acpi/button.c                              |  27 +-
+ drivers/acpi/container.c                           |   8 +-
+ drivers/acpi/device_sysfs.c                        |  13 +-
+ drivers/acpi/dptf/dptf_pch_fivr.c                  |  14 +-
+ drivers/acpi/dptf/dptf_power.c                     |  38 +-
+ drivers/acpi/ec.c                                  |  41 +-
+ drivers/acpi/evged.c                               |  38 +-
+ drivers/acpi/fan.h                                 |   4 +-
+ drivers/acpi/fan_attr.c                            |  29 +-
+ drivers/acpi/fan_core.c                            |  87 ++--
+ drivers/acpi/glue.c                                |  61 +--
+ drivers/acpi/hed.c                                 |   4 +-
+ drivers/acpi/loongarch/iovt.c                      |   6 +-
+ drivers/acpi/mipi-disco-img.c                      |   2 +-
+ drivers/acpi/nfit/core.c                           |   4 +-
+ drivers/acpi/osi.c                                 |   2 +-
+ drivers/acpi/pci_link.c                            |   4 +-
+ drivers/acpi/pci_root.c                            |  11 +-
+ drivers/acpi/pci_slot.c                            |   2 +-
+ drivers/acpi/pfr_telemetry.c                       | 106 ++++-
+ drivers/acpi/pfr_update.c                          | 131 ++++--
+ drivers/acpi/pmic/intel_pmic_bxtwc.c               |   2 +-
+ drivers/acpi/pmic/intel_pmic_chtdc_ti.c            |   2 +-
+ drivers/acpi/pmic/intel_pmic_chtwc.c               |   2 +-
+ drivers/acpi/power.c                               |   2 +-
+ drivers/acpi/processor_driver.c                    |  32 +-
+ drivers/acpi/processor_idle.c                      |   6 +-
+ drivers/acpi/property.c                            |  18 +-
+ drivers/acpi/resource.c                            |  19 +
+ drivers/acpi/sbs.c                                 |  24 +-
+ drivers/acpi/sbshc.c                               |   6 +-
+ drivers/acpi/scan.c                                |  50 +-
+ drivers/acpi/sleep.c                               |   2 +-
+ drivers/acpi/sysfs.c                               |  95 +++-
+ drivers/acpi/thermal.c                             |   6 +-
+ drivers/acpi/tiny-power-button.c                   |   6 +-
+ drivers/acpi/utils.c                               |  19 +-
+ drivers/acpi/video_detect.c                        |   2 +-
+ drivers/acpi/x86/blacklist.c                       |   2 +-
+ drivers/acpi/x86/cmos_rtc.c                        |   2 +-
+ drivers/acpi/x86/lpss.c                            |  58 +--
+ drivers/acpi/x86/s2idle.c                          |  14 +-
+ drivers/acpi/x86/utils.c                           |  22 +-
+ drivers/gpu/drm/drm_sysfs.c                        |  14 +-
+ drivers/platform/x86/acer-wmi-battery.c            |   2 +-
+ drivers/platform/x86/asus-wmi.c                    |   4 +-
+ drivers/platform/x86/ayaneo-ec.c                   |   2 +-
+ drivers/platform/x86/dell/dell-laptop.c            |   4 +-
+ drivers/platform/x86/dell/dell-wmi-ddv.c           |   2 +-
+ drivers/platform/x86/fujitsu-laptop.c              |   4 +-
+ drivers/platform/x86/hp/hp-wmi.c                   |   2 +-
+ drivers/platform/x86/huawei-wmi.c                  |   4 +-
+ drivers/platform/x86/lenovo/ideapad-laptop.c       |   4 +-
+ drivers/platform/x86/lenovo/thinkpad_acpi.c        |   4 +-
+ drivers/platform/x86/lenovo/wmi-other.c            |   4 +-
+ drivers/platform/x86/lg-laptop.c                   |   4 +-
+ drivers/platform/x86/msi-ec.c                      |   4 +-
+ drivers/platform/x86/oxpec.c                       |   2 +-
+ drivers/platform/x86/samsung-galaxybook.c          |   3 +-
+ drivers/platform/x86/samsung-laptop.c              |   4 +-
+ drivers/platform/x86/system76_acpi.c               |   4 +-
+ drivers/platform/x86/toshiba_acpi.c                |   4 +-
+ drivers/platform/x86/uniwill/uniwill-acpi.c        |   2 +-
+ drivers/power/supply/cros_charge-control.c         |   2 +-
+ drivers/rtc/Kconfig                                |   5 +
+ drivers/rtc/rtc-efi.c                              |   4 +
+ drivers/thunderbolt/acpi.c                         |  71 ++-
+ drivers/thunderbolt/tb.h                           |   4 +-
+ drivers/usb/core/usb-acpi.c                        |  47 +-
+ drivers/usb/core/usb.h                             |   4 +-
+ include/acpi/acpi_bus.h                            |  14 +-
+ include/acpi/acpixf.h                              |   2 +-
+ include/acpi/actbl1.h                              |   6 +-
+ include/acpi/actbl2.h                              | 200 +++++++-
+ include/acpi/battery.h                             |  16 +-
+ include/acpi/platform/aclinux.h                    |   1 +
+ include/linux/acpi.h                               |  19 +-
+ tools/power/acpi/Makefile.rules                    |  15 +-
+ tools/power/acpi/tools/ec/ec_access.c              |   9 +-
+ 130 files changed, 2425 insertions(+), 1132 deletions(-)
