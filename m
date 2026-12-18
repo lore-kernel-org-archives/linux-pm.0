@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797635537;
-	b=muqRe8lq6Gk6e+bLMUM5kkWGNQgvrxWJQcyEHFP58VU4QhiYO6HfzWYp2ZHHzuBTkD2e
-	 LDFwglq9guM2ArldqX+oho2fJyizDPeGenDlHolNJKHF2D6iwuUgPy1I3MwePD6N5ki5f
-	 b/JdQ2dkyH6ItHp02IWcoh9jXrvQRTkp7zHRq/ktJ5O2i0X20PHRFxC6RiTafLqzWd4C+
-	 G9dSQgp4/7hhnDEbdhKpVDoD/uX8dnk95aCdjX1X0L1YdRp6rv0QP1D3Avq8/bz3wG13T
-	 yiVMFigl5uR0k1MBce2ut+pZ156lKI0lgBMHPFro6k5T94eu4U4pbLf4goX/l3/F6xA==
+	t=1797635548;
+	b=Rs+jMXSpAR3FHEqQfsahR7NIMdoQVQ0O8nBj9BZc67f9M7ud3RnyN4UG6TuurNJOHFKu
+	 uhV/NBc7JOdFSnYNC1sUHOBWqvWHKUWi/g4D5VSBgu4gmQBvW/ksAt6TVGmtXwfhENYMF
+	 Ruy8HhD/0Ms7lasZFFjx+mLNfR1xoeyVKGzRlzgRYDuu/yvTeFtQrnNL5dHKdmzT7uH2s
+	 tGkKLBUs4h8pLF4pFOHAoIifOuu0LW9JASNyj1+nt/R5iEuQQtyExqviNZrHrRiYOoiWT
+	 iO03HblnUKn7YTiQmaW4Dar+XmzeqUlEffd15NE6P415uNtWhbK1BSSrs0NuAsnMUQw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635537;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635548;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=plzOdtLjCNgDKkNOgx9m+JhdSZIKk5r+bWLr2vrLCnU=;
-	b=P04TavWJ1a1ByiL3w6gDzNxNNDCtcIbstp/IEDTWoFdgtKzh+OhzbBQyPIXJrI0zHAzr
-	 3hQdlW5FPvlLf5gF94YIsM3Wp2dHgZGQQ/dEJgAK7UvR3XldDDC1LWgK7Fq2/1bvbPZ9Z
-	 KKmOYCrf2quglzADGPKt0Rjc58oBdEf2lsF13ukXwFXTJ/0hWwYGjJq/VWq6XVZp20tSb
-	 v/haR63d19gcvK6PJK69/EN3+YSEHicYIJhaxLXTeDqyLq50kHAS883c/NLqGomx10dSj
-	 zW7hVULYE6Jcpd/SwmC7QNkJPHg3m3RFEgGDZX+j9BXyX3c+5nZO/gLTiDLcXAPlVQw==
+	bh=/WLk3ONd0G6CBl1SHGgNpaShNPCjTbBjzYDdFkE1hn0=;
+	b=fLM5r/aoH2w/yM1BpBo7tl/htGGZ6EEDQz/R5Hh4pp5KbeEgL/7njSucexqO9qgfUUPb
+	 RFIloCErWkDfc5OoAWRMRU3NOWAUFJNXMGZzgdvRC+f5izIP3Do1RZKkYixh9s0buAATx
+	 zT2Gr5uiWM50LS2JlSWvjSfmNbJGslhgF/7qpAO7uiZl0LLcaxt46Wy+9OlCpumSW824i
+	 vMveZm84cghqdQluXrC56yPP3IJhNDNzYHarKQ/ueTEW/M59SK56Ngp/3wU9ciG8ecf5r
+	 szc4xLVzdhrflP1W9xjaGSbSn3P5oFeGuIchg1YsMsFvqMgXQprQtZ15JGNym0WG/Ow==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGVgjKpH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+YjT5l5;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70E85606A337;
-	Fri, 18 Dec 2026 23:12:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4540F606A68E;
+	Fri, 18 Dec 2026 23:12:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGVgjKpH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+YjT5l5
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797635537;
-	b=OfNWjljuMcRAhMeMBC3XN6b9OAFyqZGVfw6PpPDf3SgnKO6lF+1Vg9n95vZGLuw3AtKS
-	 v0j+qvftf0G5E3PLq+xdODRXTWcymP+BDVkAaYYdbaN1CMWAKBvK20lkADlLU6L/RWnhg
-	 bUf0GFLjcsmLH7gIxGWw8dCbyYxGNexBdQ38FxT6EWrSlUom++l5FE1CiuVRjcOETrM8b
-	 X0I4y3bEiEVtgjqt+ciTZ9cfAz2eE/1phrtZD7POU8QEwqxaGQpUaDaCtNtLq6JjjLUMr
-	 VC3pE2m9tutPNYIKQZhEVAD1fSCs8CMCkjbBFtt0LzB1meFCvND/1yFFCeAI5o75z3w==
+	t=1797635548;
+	b=rk/NP/Cw2heGyLEvEYJsi3XnGtfRg7plQpmFABQcByx+H9fbcm9VZMeQtok6QCPui3LQ
+	 bPqOVVEktS4oxO1JYQ5UFlqjKNXbAhScCFKGzrCjyhzSbXDaf7kotOz+50sU+OW2tGINj
+	 BHuCN2r4JzxJv/iihiMKKk7q+3Au0e/cujZi8dQz6Ym3yHmzMYxjnx8+QFY1xaF7dIVFF
+	 PnR/tZSRRmGWqnve4E1IcbOFrt+ESPo7xzBEajkEX20zR7HWa8qBTLkdEEgwYgqked22B
+	 9AU/m5hUQR9tI2Y2R6g1i+9Via3GcBXPzHd8XnxHPS1ukTv5TQ582541NyMYGBm7H/Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635537;
+	c=relaxed/relaxed; t=1797635548;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=plzOdtLjCNgDKkNOgx9m+JhdSZIKk5r+bWLr2vrLCnU=;
-	b=bGzK5p1HyoXRHdm9JcdPzCls0sm1O8WklpE07KNgSTqyF/NSRjj8Db6PNzlQwiFtSZR/
-	 ew3mbxgPMY85lVBeKQ0V0VyRwFEzMjEXVWHq+h1sdyuOJ4z8ukdUizUa4bXaWdyhieckO
-	 ozyGcZ2C+1q6DSE5M8/l56pEyp1sqvbtXZ0ecBwm5z5h9nm/th76jZlTkE1BdWKGJ1Jg/
-	 k3058L5dP0Z3/ixca/t5Eu4sH49bffvZiGQ7xO0hxbY+cZRcERP1ZOEGJ9z99recRnuZm
-	 ZoCQwdVaWFFoyhmZ0ouPUl9zUHYLuBp6GiWAWvrcZnKkLBUDT0TiMlQfJQW5OX4CDTw==
+	bh=/WLk3ONd0G6CBl1SHGgNpaShNPCjTbBjzYDdFkE1hn0=;
+	b=Ag+yCAbwRM2BBxvwiCtWHJpqVbn7NkwFis5Vy3OdWsak4+AA/lxkNE5r3YSvpHh5p7S6
+	 h+UbpQIkqJ6QsZi5W7+QW242tW2J0kVIcb4z9Qv5ymzAhjnd3vUBsG8j3S/5B47MZFD0I
+	 JkVB2T1O3RhrjZkp1HZpLDJwlDDs1iRUUOXsUhkC7qn2yY6NLwjMnG+eA0wcasyQgP8JJ
+	 Yly5H/Su4uTiCi+h9Dmlr8fE1jrqdFHZRneuZDza+n+l0208YGjJNoI/opoDdP+viLdoz
+	 62PLj6hWfsqwA18FYSUpiKGaXZDX8FaPRYG+eF3NalSJ/K3A5YGa8tfVXB1Z8BV2PKQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AEE391F000DA;
-	Fri, 18 Dec 2026 23:12:15 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id F16861F0182C;
+	Fri, 18 Dec 2026 23:12:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635537;
-	bh=plzOdtLjCNgDKkNOgx9m+JhdSZIKk5r+bWLr2vrLCnU=;
+	s=k20260515; t=1797635548;
+	bh=/WLk3ONd0G6CBl1SHGgNpaShNPCjTbBjzYDdFkE1hn0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=VGVgjKpHf3NKzse2WY5Ovqa4Urgb6ZE5JmooGbpC+jv9Xd5ywBlq8TQyrsD+44Jap
-	 FPF/znHjnouqchIbMxz4fnfnZiOkVYFVD5z+vwJisjf0xE8ZStV9VMW4nA9AaB9OyE
-	 y5htZ5nJ9toUv1UwEPiaZmuqT1Y/YlXHMbfU7MlM3/gJFTk0OpxPRVrIwjHN2ec/Xl
-	 GyZRLN2FZ1p5tDHteGXK3bz1+9n5pbAwOBjXWMDVTyAXuRw5kBu+Wk60k60hEdFxBu
-	 R8hNsxXe/gOjZfiSc8UzxYO+idZkG8vO3cAIcFfWsZkU28lLbdaUFc5TfmfFPMnTAT
-	 hZJ3/P8SMUGmw==
+	b=e+YjT5l5GGkyPWmOYCViht8M6QzcVXQtDS1QT9t7FeglhBq+YnSzWWdZgu7aW2xHJ
+	 tDqlZxL3Cw3AI5yUNpbC9lw/tGGPx8FjvaHoHUnn6HjVv0Od5hfYXgbrHrNwE/zoMY
+	 Vb22X0HkUNmFn6l+OMvUoHbrV6LNAot11AI3jkc6FkXwSFnTJ8pz2qe+AKVwy3rkU1
+	 YX69EKSZDQhG/+JtdOLEsQl/gsZsNen9Ds99sSVolS0mnt3mPzQ95SPBwHh42e6lyK
+	 f7o9hYlPc/KQVHQtg+aU6T8AODYXmCSrRytoJQsw/5PQtjFUOIuCdFyd7l6caYFGm9
+	 iYn0ADlNJXjZQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 29C0C5554F;
-	Fri, 18 Dec 2026 23:12:15 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D1AAF5558D;
+	Fri, 18 Dec 2026 23:12:19 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:11:32 +0200
-Subject: [PATCH v16 06/70] regulator: core: don't fail the last step of a
- stepped voltage change
+Date: Sat, 19 Dec 2026 01:11:50 +0200
+Subject: [PATCH v16 24/70] pmdomain: qcom: cpr-common: look the frequency
+ up in the consumer's speed bin
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-6-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-24-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -117,16 +117,16 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
  linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2309;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2311;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=jXAeor2QIzhk0/cmusOznvjipP/25X4SuVgP1wltsew=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2mUnywBrioT4xgINx7SpAaiAKKMeNoIjPbQ
- N7Al1q+qOmJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9pgAKCRCLPIo+Aiko
- 1Q68CACSmB0ct+R9g1yyWeYkz5JJ05hAos7rngzXNERL69wLE1SPyAc5F2EHvbYADwwGLfLfuHf
- nJT3XGRLXq54PkEGFh7GEyJeEuqcJNs4eHniMMewMtFiBCS6jE+BLifBL+If6YnkyUrzWvbXxQa
- UC7RClhBOGp7Pozm2vM7qj/SXY8qknOwf9hZiBUe5CqsnebMYHd2LOxDOFzodKSNcoa7MXjbdy2
- zOUY229Jq7iN7sKS04LVoy4kKimv2mQHgB6ZRAmVL81EXi2MZ4BS+UMEJR0we6hmzjBZwGFY82k
- UE+3zgpfsBaCL9fDA2h5kt3wSseJlslbGWnZ52UbFAu0RhZo
+ bh=8vd9lwMdtsHcTPHaayDFX+UxBcde7y9vsUETTSbh7W0=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2w3xyBpyL8ysLIfOIS/CGXLBNEZCJnetroS
+ qw/tsE151OJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9sAAKCRCLPIo+Aiko
+ 1TjaCACJtEdLV0g2J0cMufe4u0CLYnyB2uBV9wR9WeSQ4b1cC2yt2Zk8CU0gsK1el88yoUp8vw2
+ cSmQPMYmKviX5o+RyuwolOihc9HNHS6RKvVnMN6zZt4iu+3Bg1l/e7BsOSo1aB+iX8okgP4ypl4
+ 9u9s+IY67MeGfOdvXuqX7TmbFdI7uyU+cnfcGSm6sVDzX7gi3hi6kNbXCLNdKQrCS5wG3WUtOPQ
+ bNH45SZ+aHD23ez4hVmbspFOFzTn7OjJUMXbMOdpJKg/FKlwDuiwTuWnTB2k5G0FKfZfUIF7NX5
+ pxrGKtRj6dTshxwSjqkTECARXbfKJKM2UOQHdWkm4c/LsWTI
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -137,57 +137,74 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-A voltage change on a regulator with a max_uV_step constraint is done in
-steps, and every step after the first has to bring the voltage closer to
-min_uV by at least max_uV_step. The last step usually covers what
-remains, which is less than max_uV_step, so the check fails right after
-the regulator has reached the requested voltage and
-regulator_set_voltage() returns -EWOULDBLOCK. On MSM8996 VDD_APCC is
-limited to 150 mV steps, and every CPU frequency change that moves the
-rail by more than that fails after the voltage has changed, leaving the
-consumer with a wrong idea of the rail.
+cpr_get_opp_hz_for_req() returns the rate of the first consumer OPP node
+requiring a given CPR level. With per-speed-bin CPU OPP tables, the same
+level can be required by OPPs of several bins at different rates, and
+the first node found may belong to a bin this part doesn't have. The
+corner then gets the wrong frequency and its interpolated voltage is
+wrong.
 
-The same happens when the regulator settles above min_uV, because its
-selectors cannot hit min_uV or because another consumer holds it
-higher: the step towards min_uV falls short and the change fails,
-although the voltage is within the requested range.
+Only accept the node the consumer actually kept for this part, when the
+consumer's OPP table has been populated.
 
-Keep stepping as long as a step brings the voltage closer to min_uV,
-also by less than max_uV_step. Once a step brings no progress, the
-regulator has settled: succeed if the voltage is within [min_uV,
-max_uV] and return -EWOULDBLOCK otherwise. A decrease to a wide range,
-such as (min_uV, INT_MAX), still walks all the way down to min_uV.
-
-Fixes: 10dfd36f0784 ("regulator: core: correct convergence check in regulator_set_voltage()")
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/regulator/core.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ drivers/pmdomain/qcom/cpr-common.c | 29 +++++++++++++++++++++++++----
+ 1 file changed, 25 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/regulator/core.c b/drivers/regulator/core.c
-index d65b75c48006..4b030aa127d5 100644
---- a/drivers/regulator/core.c
-+++ b/drivers/regulator/core.c
-@@ -4222,9 +4222,16 @@ static int regulator_set_voltage_unlocked(struct regulator *regulator,
+diff --git a/drivers/pmdomain/qcom/cpr-common.c b/drivers/pmdomain/qcom/cpr-common.c
+index 35724815147f..af8d15355ece 100644
+--- a/drivers/pmdomain/qcom/cpr-common.c
++++ b/drivers/pmdomain/qcom/cpr-common.c
+@@ -234,6 +234,7 @@ u64 cpr_get_opp_hz_for_req(struct dev_pm_opp *ref,
+ 	struct device_node *ref_np __free(device_node) = NULL;
+ 	struct device_node *desc_np __free(device_node) =
+ 		dev_pm_opp_of_get_opp_desc_node(cpu_dev);
++	bool filter;
  
- 			new_delta = ret;
+ 	if (!desc_np)
+ 		return 0;
+@@ -242,16 +243,36 @@ u64 cpr_get_opp_hz_for_req(struct dev_pm_opp *ref,
+ 	if (!ref_np)
+ 		return 0;
  
--			/* check that voltage is converging quickly enough */
--			if (delta - new_delta < rdev->constraints->max_uV_step) {
--				ret = -EWOULDBLOCK;
-+			/*
-+			 * A step that brings no progress means the regulator
-+			 * has settled, possibly above min_uV, held there by its
-+			 * selectors or by another consumer.
-+			 */
-+			if (new_delta >= delta) {
-+				ret = regulator_get_voltage_rdev(rdev);
-+				if (ret >= 0)
-+					ret = ret >= min_uV && ret <= max_uV ?
-+					      0 : -EWOULDBLOCK;
- 				goto out;
- 			}
++	filter = dev_pm_opp_get_opp_count(cpu_dev) > 0;
++
+ 	for_each_available_child_of_node_scoped(desc_np, child_np) {
+ 		struct device_node *child_req_np __free(device_node) =
+ 			of_parse_phandle(child_np, "required-opps", 0);
++		struct device_node *opp_np;
++		struct dev_pm_opp *opp;
++		u64 rate = 0;
  
+-		if (child_req_np == ref_np) {
+-			u64 rate = 0;
++		if (child_req_np != ref_np)
++			continue;
+ 
+-			of_property_read_u64(child_np, "opp-hz", &rate);
++		of_property_read_u64(child_np, "opp-hz", &rate);
++		if (!filter)
++			return rate;
++
++		/*
++		 * Speed bins may map different frequencies to the same level,
++		 * or the same frequency to different levels: only the OPP the
++		 * consumer kept for this part counts.
++		 */
++		opp = dev_pm_opp_find_freq_exact(cpu_dev, rate, true);
++		if (IS_ERR(opp))
++			continue;
++
++		opp_np = dev_pm_opp_get_of_node(opp);
++		dev_pm_opp_put(opp);
++		of_node_put(opp_np);
++		if (opp_np == child_np)
+ 			return rate;
+-		}
+ 	}
+ 
+ 	return 0;
 
 -- 
 2.47.3
