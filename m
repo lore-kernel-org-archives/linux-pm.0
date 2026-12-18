@@ -1,88 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797586734;
-	b=oOyZ9F/eF8Xom/OLk4ZdwSYrcyeWVIltiuodagT5nlISf/0fIHd+pEKZ5p2dXA7jucNx
-	 mhZ5i/q3ins+Z5thAhPtRvrNmDwWT6WAVa4OQe2auKSbPGNveuHYMWlpKOv3ZmPTUQjPo
-	 7Dpk2hoTX9sEiAQkg7XeAdyNsQvNA5ikaXzMJQnH9IXlkHCEyHjiyB6xgArS1o25BYaXo
-	 Zr+8HzLa/RB43vgf1VBW8xIW/oz1HxElkLkSjNpeWe5oojMeNV2mSx9M8QDKlf38fwBg8
-	 29aZd6w67G8Vgs9fjE6NcHIEvB+tH8pfQMhXpI5sf3OXE9laI93OXMzMqolxfUrHstA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797586734;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5eBLxkJEqt6RQlx/cO2I4dk5Y7916rS0SdiMzGBndpA=;
-	b=Xdq5Q6CtTRvMfJVdT7tlbqQvApHMyD7m71d5mC5o1XY9s2oWbn42YHmbiapp9Y1vsddJ
-	 Y3UIV5BUwV7TF3HzqwKNssHWOsgSH8re2ErxcqVmxxqpVMR+8md/B8l+EQKVTz6x7EQte
-	 ABPcZrQPYMReYQc2kO0GJaGyb/uu+jIF7xLF/uYrd6IhlB5dh2zNCzrB3oiMZ4Tw9XmvB
-	 SnLadkZlQolzbbc31iswibd8Himke5kXEtvyoi1K1FBRJpd0QVQg0BFMRrJE1d/h83MZO
-	 oOWTzU/pxsa//U+HY5nsJft6c3hZxTH6v6lCMZNp5ojFnb18AWGl+YNBmFxdNhm42uw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Qqdd00rV;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797587656;
+	b=mqDZJVnhVJVTFjGxglaMYHLunOpr5xMQrO8ChGfuskO5cXDsb5HsHz6v0yUR0fqagqpU
+	 EeKpXukgs4cLpltJlp1yLewR7CX19UsZ+ycZmPBsgOFLDPqEvn2xG2wNx3vfimrtZuHu7
+	 FhbEhyGOmq/h/NShCTZGYPX9t6LKP01uLo0+tIjLY/XeNzvnIZH+aLjC9HxHxMsG9+L4t
+	 6CzFSv/GH0JGags0g1laHziWjeig8Vs8OlNJ4TpUWaMN5jdy71W4op4GNe60Yc6DPkdz1
+	 Jy6AuCWiZ3ZQ6iU8E8yG9wid5Z1sauLOIk1qbEu/cEU6EZzm9rAJvommcMSiUXOXgdA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587656;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:X-ZohoMailClient;
+	bh=5IIIvv6vMCwXTGUknMrGzwjuZo1Cc/BCvGa7ZP1Kczk=;
+	b=Giw3UhaybTcMiyzICHyEAOTV4ADPNZAnisUfEwBORJalwYcTZHygOA6N4FK6YImfbPHY
+	 AWe/Xb9+WYRP4PSzYkbzx7WUFcjXrHuEOcqGSzXx0FC31bST8IdRlm+BKbQmdnwqbZPdD
+	 vDUcOqlkL4M4jq8Sdu3g3EUjPUFUT60bWEqm5WM5UmYAbgAuPETZ/oKt7IUESMUn1rfKk
+	 G0fqfONWdq/EYocMLIlsSjFdAENo5hPjg3s5YiDFN1DEqbE7gowVJlno12Y3io3rTmbtZ
+	 Tv5SjVKPG14w446B+RI+zaknFGbcGM407meDqV6r/MeTcxdkK4Wvuh0CG5hImEZ5EUw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b="dc/VLyaP";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+Received: from sender-of-o51.zoho.in (sender-of-o51.zoho.in [103.117.158.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B89F606A337
-	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 09:38:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B89F606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3355D606A32D;
+	Fri, 18 Dec 2026 09:54:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3355D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Qqdd00rV
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so13563265e9.0
-        for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 01:38:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797586733; x=1798191533; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5eBLxkJEqt6RQlx/cO2I4dk5Y7916rS0SdiMzGBndpA=;
-        b=Qqdd00rVsaXnvySwEiWuk33jiEWXfYU2dJAng8TSUJbcc1pL4WPs1rPxVSZR13tQ+m
-         IQ03Gjg82iLOZQdypzn2vz8/infPGMvOUCfT46g1q2pW38t9lQtunYIyUaLgJNQ1oG/f
-         vp6Hgn8b1Foju9F9B2pFhicOCZkcaKycWSVOt7hkknasisWRDdCExSDyLcU0bbk1KaKD
-         gjYlJE8nYKYGUM0qhHpao3HFhol6toVkBB7LIH04UFmU+i5auYr9HAnoXcHYEsm93CIw
-         /Vjrr2tcDxoTthV43zHDo2ayZtQcujasx8yp5jkiTB78XXSWV407HEePh8B5CREW6C/x
-         Mb8g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797586733; x=1798191533;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5eBLxkJEqt6RQlx/cO2I4dk5Y7916rS0SdiMzGBndpA=;
-        b=D+vrX3MiuPZ1vKsEAz9bJhq9LsacZ/Ix8TIu8Gjq0rkT7pmtDqcDPqczctn3pjilR/
-         lj8vn5Q0UpwMF3eFJitdt7HHotCvMOMWRO67N/90K0IIutJjKlePOCPZKIcE6N1CXvG1
-         LldA8NG4iNi/wxQbyp4ndbbTWJBYtg+99Xmolz1fnFRhJE10BXjPTBiJB1YILl+mHsdA
-         UTuZwfNx8RYy79QTjkyPUUGNGf4oqDIzFplsoYXdkB4bqQohSGVIa/CvIw0rQ70VIINe
-         Hzo0mSN2F+218OtnGfg80efu1kP2L5LGCE0SdtxIHArKM1BP7OF2UbdJe2oJA2C1+wm8
-         q0hQ==
-X-Forwarded-Encrypted: i=1; AL+hErFOgdwNn11TRgMDqh4za5XHaJh9wd2dbIe/Zi7VaEzKNwUS0hON8Pg9Fbs3xPgoLra0VcVvaqidXQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH1JzZaAbDC8C3IaNKd7FUc4kxXxMFoPRRjmFAfAT9CV8ic3YU+
-	wBTTn5tKJn0M3ocbz7xAI7/FgzsbUG6pXD0r3u1j2V5dja1wTr1W66v9V5/IktWgGHg=
-X-Gm-Gg: AZFdTZd0tkjIuSGbkQZnGH5g20xfwWikNBPbCou7srWSMudCDk9FmI+KNJ4rpZ6c6o/
-	mq538norCTXHp3v8DHCVWmOEE1QKHW+xTUPOfZ56+EFjtEFN0pOeIN4JSV6RkkcpuZP/WeOCvpw
-	BNV1gd84zq0w6332a+Gnu+hKRh0rm7/awHoSnGTcwnW40okReslpNVhJwBSoHzdVE51egxWP7tf
-	GxfjVQ7E5Nqf4a8w8k/J6n4p8hePbsooDigmDBVD0iC/55NJUz4Dy3Li8mgM7khcPVETFRRa78X
-	12U6sOzyH8lSBtPmlRHLa5CTB8R1eUfFfeLUS8EEuAXzZRfOF17B0DahAXvmRPAaqD9Rx973Isn
-	rRUWhu2NsBVoDxadJYE9u16HMveDiiLYsgCR5uEQkUI/nwhr+duZcPFHghk0mRolXJTCMlKbV3I
-	PSZWCPff2ftASicWueZz/DNXdGgBtiyz1HGOIBtYwlJ9tzt5yng/iOSzQ1f6BGFqs8+Pmdwrqk2
-	k3wbLy6Ee2lGQLRpPc0jiOr/32kyHbL3vB+OPeeV7PC8fOtOs7y/nNLVXuIY/03q0dys2esnJ90
-	fVnm7RGEEh+qfyHXaVbxMLUXguFAd1aBvI5LJtbJcxkB2PLFnt+JQ5kJBSBi
-X-Received: by 2002:a05:600c:83c8:b0:4bd:83a7:2ff4 with SMTP id 5b1f17b1804b1-4bd9e0efe8emr75484255e9.11.1797586732792;
-        Fri, 18 Dec 2026 01:38:52 -0800 (PST)
-Received: from [10.11.12.111] ([79.115.63.240])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8c775a68sm282535875e9.9.2026.12.18.01.38.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 01:38:52 -0800 (PST)
-Message-ID: <ac7bddf8-e57c-4e2a-a4e5-0d7db5906520@linaro.org>
-Date: Fri, 18 Dec 2026 11:38:50 +0200
+	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=dc/VLyaP
+ARC-Seal: i=1; a=rsa-sha256; t=1797587580; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=JfSwQaemBMCklntx+CaWoJDRvwgLXQCTiqSm6MFybf38mqJDdt7uBIZO6uBA0hXIQfdeRj9sejUV646cflEPbRAI8eJytwKb+JFdk3Msnzp1i7CeItleUPGdh2WlqUr59QHchl2yL6oLxTK6EERidlzASvjCJM3ekJpMH2qokss=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797587580; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=5IIIvv6vMCwXTGUknMrGzwjuZo1Cc/BCvGa7ZP1Kczk=; 
+	b=GJ4/xddNPEmNe+UYy/ykMEH/k9ac2S1E5oEJq9KSEROyQWeow3qruRiMHVEp4KY7EW77mqa89r+K1RrTLfYEJWTVeopYMr0xdiLgmuHq+b1gurJkfZBtKVMNFwyRGrvkQ7L+i/gvy1IOnqSE/hksqZxkpODWUGBVFanMfKuL47Q=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=dc/VLyaPofppOIwNRaRnYH41JH81iqzY5c2sSubZF1p3YUALvsj5i6MOteB5xoqz52ZM7TnPykUlXD4j4opQmc/eLaBoRkEmxpHT5nJ1V31T399gxqBzyCVPtxbmCmwzfUaxfxkCryKuTvhQZR7V3aUzafd7aogAdHQYPjJ88yo=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=5IIIvv6vMCwXTGUknMrGzwjuZo1Cc/BCvGa7ZP1Kczk=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797587577949750.4349189749543;
+	Fri, 18 Dec 2026 15:22:57 +0530 (IST)
+Date: Fri, 18 Dec 2026 09:52:49 +0000
+From: Aditya Choudhury <mail@inferno0230.in>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Robert Marko <robimarko@gmail.com>,
+	Guru Das Srinagesh <linux@gurudas.dev>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Wesley Cheng <quic_wcheng@quicinc.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+	linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
+	linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
+	linux-mmc@vger.kernel.org
+Subject: Re: [PATCH v2 14/22] dt-bindings: usb: qcom,snps-dwc3: Add Camano
+ compatible
+Message-ID: <ayUCca1J2XC93gQS@inferno0230.in>
+References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+ <20261214-sm7550-soc-id-v1-v2-14-05cf157bf454@inferno0230.in>
+ <20261218-cobra-of-therapeutic-chivalry-51d71e@quoll>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -92,55 +99,63 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 7/7] thermal/drivers/samsung: acpm-tmu: honour low if
- unpolled
-To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>,
- Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>, Alexey Klimov <alexey.klimov@linaro.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: Christian Loehle <christian.loehle@arm.com>,
- Juan Yescas <jyescas@google.com>, kernel-team@android.com,
- linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable+noautosel@kernel.org
-References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
- <20261215-b4-acpm-tmu-irq-storm-v4-7-46402d9fa4d8@linaro.org>
-Content-Language: en-US
-From: Tudor Ambarus <tudor.ambarus@linaro.org>
-In-Reply-To: <20261215-b4-acpm-tmu-irq-storm-v4-7-46402d9fa4d8@linaro.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218-cobra-of-therapeutic-chivalry-51d71e@quoll>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.557.5
+X-ZohoMailClient: External
 
+On Fri, Dec 18, 2026 at 09:46:37AM +0100, Krzysztof Kozlowski wrote:
+> On Mon, Dec 14, 2026 at 11:06:32AM +0000, Aditya Choudhury wrote:
+> > Document the Camano dwc3 compatible.
+> > 
+> > Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+> > ---
+> >  Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml | 3 +++
+> >  1 file changed, 3 insertions(+)
+> > 
+> > diff --git a/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml b/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
+> > index dcc60562c585..a12eba900895 100644
+> > --- a/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
+> > +++ b/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
+> > @@ -24,6 +24,7 @@ properties:
+> >    compatible:
+> >      items:
+> >        - enum:
+> > +          - qcom,camano-dwc3
+> >            - qcom,eliza-dwc3
+> >            - qcom,glymur-dwc3
+> >            - qcom,glymur-dwc3-mp
+> > @@ -364,6 +365,7 @@ allOf:
+> >          compatible:
+> >            contains:
+> >              enum:
+> > +              - qcom,camano-dwc3
+> >                - qcom,eliza-dwc3
+> >                - qcom,milos-dwc3
+> >                - qcom,nord-dwc3
+> > @@ -550,6 +552,7 @@ allOf:
+> >          compatible:
+> >            contains:
+> >              enum:
+> > +              - qcom,camano-dwc3
+> >                - qcom,glymur-dwc3
+> 
+> You have more instances with difference in interrupts?
+> 
+I'm not sure I get the question. If you mean other USB instances with
+different interrupts (like the USB 2.0 only ones this block was
+relaxed for), then no, Camano only has the one controller. It's a
+USB 3 capable one, the Nord CE 4 just doesn't wire up the SS lanes,
+so the board caps it at high-speed.
 
-> Arm FALL[0] only if low >= 0 and the zone is not polled
-> (next.unpolled = !thermal_zone_is_polled(tz)). Store fall_low inside
-> struct acpm_tmu_hw_state (-INT_MAX while parked) so the rollback path in
-> acpm_tmu_update_thresholds() keeps it synchronized with the programmed
-> hysteresis. Keep FALL[0] parked otherwise, which leaves behaviour under
-> load unchanged.
+I put it here because its interrupts are the same as Milos: dwc_usb3,
+pwr_event, dp_hs_phy_irq, dm_hs_phy_irq and ss_phy_irq. Downstream
+has no hs_phy_irq for it, so the sm8550 block didn't fit.
 
-With the rollback gone (see my reply to the previous patch), I'd
-update sensor->hw from next even when an IPC fails. The core has
-already recorded the new window by then, and the IRQ filter should
-compare against it: otherwise a failed set_interrupt_enable() after
-FALL[0] was armed leaves fall_low at -INT_MAX in the cache, and the
-cooling that FALL[0] then reports gets dropped.
-
-> - Earlier next-20261202 draft with counters added: 5 of 5 cool-downs
->   restored the window 1 K below FALL[0], and user-space thresholds gave
->   12-16 TMU interrupts/s while the zone stayed at 44-46 °C (1079 of
->   1090 were dropped FALL[0]), each costing one READ_TEMP.
-Correctness beats silence :). It's probably acceptable. An alternative
-is to have a driver "soft poll". While unpolled with low >= 0, a delayed
-worker calls thermal_zone_device_update() every P ms instead of arming
-FALL[0]. Do you think it is worth it?
-
-Cheers,
-ta
+> Best regards,
+> Krzysztof
+> 
+Best Regards,
+Aditya Choudhury
