@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797635573;
-	b=KCY8JQkH3+o3eC8bMHrTKTlGTMG1XuL6zF6/vS+kaYdiCn76WGqlUYQUWLRs3J/ad+72
-	 4yJZoTykyzuLLdTD4S7kXLeFjNuO59HTssncp0fa6S1J3AXS4xGsbj84gnDogvLD0e/R1
-	 26U6e5+0ekc0lnGuaaEXZRjdoYUJSTYITGvznL4MSvQzd9B3IwkslZNJJMNSS5xUrOWi/
-	 8lflCPt0P5SL2A5fAI2QVUKlG8bagKDHH4F/UII5f2eJ8TyuizaKfpVK8QUrCA17PCkFA
-	 z3wuPxZk168Wlz3BbnpZ+gdxvqUFzObB5RxVPIOCHsqCuq3pgd43UMmcQ2/4k9DOmCA==
+	t=1797635564;
+	b=rEsSTyC5sgDiboTFOgr9uutQwi9vaPQ4AODZiuhCSsd1KLFCXjX5TL2vhY7lfEoawQAL
+	 BGmB6mRtTAA4kXGDtunCqI25OEKL/62Ff+KHswIVniF7haF8xMxXYSPr0gxtazgRANGgd
+	 tjm8ZK83gvJcr2w76+3i4YRaEfMH3ufvh9gLvxmbnGuSKMTAJuCuiqVxiUWr8/wh+hywz
+	 KymvuBufsy2SVH8gkdwQZxBtfJbezpyrc7EZyt42jy0lD79GBU8dpJ57zT/wtCE90Ix/E
+	 Ghf34GvwqlQbU5mkOtqk3jkL/5VrgH/FzqEgEdkW9e2TxtIOrtjtXCajrsPDP6D534w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635573;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635564;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=b471I/TGUW1G9GRUHdbL25tw3LBmcnuOhA03ISeXOao=;
-	b=CuPhz0Vrt/IsMB++ofFE/2kAT97ZUguiEDSMq+Q2kvNRNR2A70ID/CYUAtC4UEztyUS+
-	 GB5EaY+EVinaVQN6FTQ0KOfSGXVeAy6OsK8WMmTlrUASy/6lim7dtqo4o6JV1lnoOqHo1
-	 1f/eUlYqPS32TbmXWw1vC004SYhVS9qpDNSp11t+sauj2Q1M1ZlPtFqRbsMPizeEh6N0e
-	 8E2dkHd5yJYBRG2dEDhCByaQ9xXU3eKqNnB8WsEJd2VNFxN6zP0K8Oh7zc4svvv4RwgEF
-	 zQtgrMzBeX54/BlPICg+WoCoKvzFHdvQjm/MpRtCmfCiO3bxBGuT3tSy2JXmR9x3DOA==
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=oo7Vb2TtTPlXTDwlJnFtbY4uNlh7iCCuNqjzeK3xW7U=;
+	b=BLj8X4eyyXEWEspaCQOlWwJvTLhBqid/d5VKEsFiUT2T0nULg5YdN3bZLAe/NL3OjTdj
+	 4/CEh7gWhdjLaWgJm5OHNK0EtAPmJa2dwytJ53gdEdqEjminNuEAj8k0nYCSpTUu4Nke8
+	 X0mm7SFz6cLVcmC50virIWvbRBmtJZ7gLOXcpa+fr86dNLhKwdBF9b2+4SLIqmME0W821
+	 2htXcF9ukSCLw8AWrbMHJvVdK6Um/MgvaI7pHtCI0yNq+6/E8qj4ydIDctrEvJIQ+Mxbv
+	 ApfvemJkszp+cQP5oqY1BEAz4ouNcsj2+zhe4rPnOe1b8t8XMUDFRJ7WdphZA+d9FpA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChT2n0EK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EKtZE07I;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E603A606F9F5;
-	Fri, 18 Dec 2026 23:12:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83C5560A5BD3;
+	Fri, 18 Dec 2026 23:12:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChT2n0EK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EKtZE07I
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797635572;
-	b=a61uVmsCt4Ea0IgSefGux5whTV71fieeYPlIMQMgLL0xKCiT4syuWmn7TJGjGT6cGMfy
-	 5cPQPybF5F3rVZkV3iwif14LMF5cK/rinGva2ppONQysbJ6kVm65qQK2AwgO4owRFvu0X
-	 xnDjQluHdHI2nE/PfPxLUcNJsi/FxYKh2Co+JPrlSf6awWzv9mIalF0jx3i8Xtn+uoDci
-	 e7821Lw1dbzKke8a7HlRKO4S3WuQV67jgLzvKxKtqR0c4KYCn4mWF+iMHlAVN91DJ5Tw9
-	 qxUs56Xt7k71S2mz+f632OGGe9Oi7eY+Wkhsv6nqbNP4FNDPQ7Ag6v9U22Jdb1Yxvzw==
+	t=1797635564;
+	b=184pIoHQGmHSYEBN/TDM9gQXM/XHkFOxLrKi0b5LDb5SMsHLniXW7hEWTv7TkuXYDnWv
+	 IYuJ0ExvcsoLaDfKRPkSc4AdGHqCrFMp1ahcaAmmV1rDtGOuNDCfTXkbMKwMmjnZ2EtvL
+	 uqFl4gcVVMw0Wb0t8Eib1YrigewmfmMtZpDGHXB7BOib3RRw4xKFaqGVoZMQgKbp2nVCk
+	 O2XHW37y7IeVtDgzxx3KIx2QOCvybBZbV0byKlweX2xDx4fLZOckKPe3KbKx2Bk/haqsK
+	 tTR2CVDjKSR/qQOKZJVTrEmBRefYFJ7/2wdcNL/9BKFVGu0iGJLC/ES0vrRkLXaF+wA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635572;
+	c=relaxed/relaxed; t=1797635564;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=b471I/TGUW1G9GRUHdbL25tw3LBmcnuOhA03ISeXOao=;
-	b=DHNES9W9brUcxJXR8jICHeuJaRbL0AaAZ1C6dFgCy4exFoJtNVTI59cHSP7peXfFQTTA
-	 zj+C9zG6XKkdCq5+JV36ljk8ekWEAcgGI9LuGFdI1PWMoNAULGIrlVsU69n77yN4hapbV
-	 Yub8JPJ/Klnurlfqcv1Q3zm73IXRlH00x8XIACiOenFK/xH4EkOFsP+wQKny8dqCp0Tiz
-	 Mp3RCRiuowLmqrexwryzBU/SppoBuD7T4cUSTQv2rqtXTIlz0tPznH1w9HQJeK2w1/6Xa
-	 90ECZBQlSYhWy6c6Y9JXdls8+56twNQOvUjBEy5iS3JSraiTr7tOSRtiAPMHTRvIYDw==
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=oo7Vb2TtTPlXTDwlJnFtbY4uNlh7iCCuNqjzeK3xW7U=;
+	b=AnAZlx4mtWLnI3LLj6jb356dsD8uGEWMTnnCED9fcg1LDpqMi7zMJNdISvlAtbEMXOxG
+	 +Uc2yVLX2p7v7hhPFhlZ0yt7AH7n+Tl73WigOqpIpTZv7DudU0U0NrepRx8UBqT5Jct9C
+	 X+4AqpA5P0SY2CZCSZtr6B+P7736+OFmBe7N2j9U4MgB1GKS3eYDuZpe8A5hUF36aIOIl
+	 DITaMhnBi4DCIblpBGUgrgjEwOGtWL/owxSADPCJ0xifEcMRvAnzCkQ7/ArotDh/sJBjI
+	 veQKgRH7MHDlxxK5yk/dManJgWemQqL0s14GDB1NA0BEEdXwBqD+zrPcn+rOty+pjgA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5F46F1F01544;
-	Fri, 18 Dec 2026 23:12:38 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 441391F008B4;
+	Fri, 18 Dec 2026 23:12:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635572;
-	bh=b471I/TGUW1G9GRUHdbL25tw3LBmcnuOhA03ISeXOao=;
+	s=k20260515; t=1797635564;
+	bh=oo7Vb2TtTPlXTDwlJnFtbY4uNlh7iCCuNqjzeK3xW7U=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ChT2n0EKTv4wSiHPP0CknaLDSgBusxreujb9T/KKltVCciZUIUraygnGKXNgyO0w8
-	 UgUt8+/4l9d8m1E6YvC2/2wuQO3BjGD3geOGAhDBKN1dWsDoftMo+x0OsR/KoTHHn0
-	 VNqfLSiMxkVytFU7L/2SSpDFA4iDWMEKi7nAQMZPCwOTAFq/GViuLC+ntEudJwHtzu
-	 nYsN5oL0QwBaJ30yvu5TeFNX3J5+FV6n9b8GdhnrWKki0ejYBGuwgfJI0N/v6A4qD4
-	 s/sjob8L8umev0rJ90LW0dpD846w9vPJMG3cCrDdRmIv0Wx53UbVwPRuoUjauItcPK
-	 6GJwWY4tEoXig==
+	b=EKtZE07I/SrH8tPAUbMBXgsdsaLLghki6Hx5i+Sv15xnmOC1r8o+2N49oNwLqz3nx
+	 va+9hLj+KS8gnAthQSi9+dXS1ON0tZFsQLg1o9bbM0KR76kijnDBRw0KJhC7KU7h8V
+	 acAC7il7u7L0z5zs+q/l+5jvUxOMchCxYw2dJCg+3PJDjFh3sWB3psLRbQ/RhIZMug
+	 KVnUYGOOzCSSllzUUVFXFtVgsaO+7ebWRVl5xlvk4ZUDHcD6ultzJIa0NNPWfemW9A
+	 tCd/5MoLEo8LpAhUYb4HkTxuGs3OtDK2n1d5Awy0OJlZp059xq91ct2NEYtY/lbgl2
+	 xC/GNYZSPd5yA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 335AD555E6;
-	Fri, 18 Dec 2026 23:12:25 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id DED87555B0;
+	Fri, 18 Dec 2026 23:12:21 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:12:13 +0200
-Subject: [PATCH v16 47/70] dt-bindings: cpufreq: Add MSM8998 and
- SDM630/SDM660 CPUFREQ HW
+Date: Sat, 19 Dec 2026 01:11:59 +0200
+Subject: [PATCH v16 33/70] pmdomain: qcom: cprh: add SDM660 support
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,8 +83,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-cpr3-gfx-v16-47-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-33-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -116,209 +114,315 @@ To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
 Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
- linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>
+ linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5898;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8366;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=9XCHt3ZMT6Ykocl8VMXWnQh2NQqj1hBuC9UDdf5uoB8=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb289RcrEE2D82D9IcJNx1YHsScORsQYZbQH/
- MUCFIjtCRGJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9vAAKCRCLPIo+Aiko
- 1QE2B/9b0jvB1v2s0rB+5OOZa14ZcFcIh/uCrQGCr9sqqQdVtk4gHu+ovjJTEu+bx5zBV8B56v6
- zg4JjaCuo7px0DfXOMH/vfq2TqWfVt4Ub8cL2VAzLCx27vOcnCfdRxchaedAjWZ8QA3AGsagOOB
- 4vB89cwotcufiVEj8jbmW87u3hpo7DeysRxpxwVCkFFQkFo7FfeePcW9E5nLV1gjBvfkt2O/g8/
- ailEhvsKX9vDdaqYqFJLTs4N+GAR7/9Zb0XLjZjS9O8eQJZprTocJ6bj6PSpzQRVOTQ0jce2qg2
- Q1zrPu8eb/ughDkw9JEHqdx3J5HZBPrK1MIom1z7o5SdqOAr
+ bh=95EvHBQSsZREby5ne+gHsEnx/2xFPE2FuT3ftQ1oC+w=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb21N673ipVcLSRkXNBkqoHZLrR2ntpFaNvQm
+ /gkB78Gy8yJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9tQAKCRCLPIo+Aiko
+ 1TdQCACfDOLrMy12zz8bVtiInJyZinZcTwuiQih7M+m1aunGi4Wm83IhK9MVxQtbxK0ENX6Smve
+ MHdWOicttwpc8bwq/dhdJrq9qWA35u2tcK0R1xTZZUX//kvbSTsPJnaYZhMsTFci9X7237krmQI
+ S8EKDhyNcy0XJIKzda1/2dkNxWZ85d2yB9ff/IgkMWChGHjVPeh2Us/tPi9LtO4Q8xJH0oFOxMD
+ X/D3LqbI6VFXgLcd2Eu3xmSnnLfeUXy8iGk3mFSntyeuYjxQQTaGfNp6St1o4umKLnxge1XHuOu
+ 7aoc3DMEil7Zcde4c01AIBv4TC0JNqkkF+dG+0qK5wz84djJ
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
  dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
 X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Reply-To: dmitry.baryshkov@oss.qualcomm.com
+Content-Transfer-Encoding: 7bit
 
-From: Konrad Dybcio <konrad.dybcio@linaro.org>
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-MSM8998, SDM630 and SDM660 carry the first iteration of the CPUFREQ HW
-engine. Unlike the later ones, its Operating State Manager is not
-programmed by the firmware, so the operating system has to program it
-before requesting any performance state. That needs the OSM register
-regions in addition to the frequency domains, a clock source for the
-lowest lookup table entry, and the speed bin of the part.
+SDM660 has the same CPRh as SDM630, but with five fuse corners on both
+clusters and its own reference voltages, adjustments and performance
+level to fuse corner maps, voltage limits and fmax frequencies. The RO
+scaling factors are the SDM630 ones.
 
-The OSM also has to run from a 200 MHz clock for its timers to be
-right, and the RCG feeding it is a register pair in the APCS that
-nothing else describes, so it is listed as a register region as well.
-Only MSM8998 has the ACD, so its regions come last and are required
-there alone.
+Add the SDM660 description, taken from the vendor configuration.
 
-None of that fits the frequency-domain-only register layout the existing
-schema describes, and merging the two would mean relaxing the register
-constraints for every SoC only to tighten them again for all but these.
-Describe them in a schema of their own instead.
-
-Signed-off-by: Konrad Dybcio <konrad.dybcio@linaro.org>
-[db: split into a separate schema, add the required speed bin nvmem
- cell, the OSM clock RCG and the SDM630/SDM660 compatibles, maintainers]
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- .../bindings/cpufreq/qcom,msm8998-cpufreq-hw.yaml  | 149 +++++++++++++++++++++
- 1 file changed, 149 insertions(+)
+ drivers/pmdomain/qcom/Kconfig |   2 +-
+ drivers/pmdomain/qcom/cprh.c  | 243 ++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 244 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/devicetree/bindings/cpufreq/qcom,msm8998-cpufreq-hw.yaml b/Documentation/devicetree/bindings/cpufreq/qcom,msm8998-cpufreq-hw.yaml
-new file mode 100644
-index 000000000000..118d00e1b183
---- /dev/null
-+++ b/Documentation/devicetree/bindings/cpufreq/qcom,msm8998-cpufreq-hw.yaml
-@@ -0,0 +1,149 @@
-+# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/cpufreq/qcom,msm8998-cpufreq-hw.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/pmdomain/qcom/Kconfig b/drivers/pmdomain/qcom/Kconfig
+index eaf847b42bcc..04ea5b918afd 100644
+--- a/drivers/pmdomain/qcom/Kconfig
++++ b/drivers/pmdomain/qcom/Kconfig
+@@ -32,7 +32,7 @@ config QCOM_CPRH
+ 	select QCOM_CPR_COMMON
+ 	help
+ 	  Say Y here to enable support for the CPR-Hardened controllers of
+-	  the CPU clusters on MSM8998 and SDM630.
++	  the CPU clusters on MSM8998, SDM630 and SDM660.
+ 
+ 	  This driver computes the CPU corner voltages from the fuses, writes
+ 	  them into the CPU OPP tables and hands the CPRh over to the OSM. If
+diff --git a/drivers/pmdomain/qcom/cprh.c b/drivers/pmdomain/qcom/cprh.c
+index f1ec892fa8c3..7c5aa6c0fc84 100644
+--- a/drivers/pmdomain/qcom/cprh.c
++++ b/drivers/pmdomain/qcom/cprh.c
+@@ -1632,6 +1632,248 @@ static const struct cpr_desc sdm630_cpr_desc = {
+ 	},
+ };
+ 
++static const u8 sdm660_gold_level_fuse_corner[] = {
++	0, 0, 1, 2, 3, 3, 4,
++};
 +
-+title: Qualcomm Technologies, Inc. MSM8998 and SDM630/SDM660 CPUFREQ HW
++static const int sdm660_gold_ceiling_uV[] = {
++	724000, 724000, 788000, 868000, 988000, 988000, 1068000,
++};
 +
-+maintainers:
-+  - Konrad Dybcio <konradybcio@kernel.org>
-+  - Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
++static const int sdm660_gold_floor_uV[] = {
++	588000, 596000, 652000, 712000, 744000, 784000, 844000,
++};
 +
-+description: |
-+  CPUFREQ HW is a hardware engine used by some Qualcomm Technologies, Inc.
-+  (QTI) SoCs to manage frequency in hardware.
++static const int sdm660_gold_range_uV[] = {
++	40000, 40000, 40000, 40000, 66000, 66000, 40000,
++};
 +
-+  MSM8998, SDM630 and SDM660 carry the first iteration of the engine. Unlike
-+  the later ones, its Operating State Manager (OSM) is not programmed by the
-+  firmware, so the operating system has to program it before any performance
-+  state can be requested. That needs the OSM register regions and the OSM
-+  clock RCG (plus the ACD regions on MSM8998) in addition to the frequency
-+  domains, a clock source for the lowest lookup table entry, and the speed bin
-+  of the part, which selects the operating points it supports.
++static const struct cprh_speed_bin sdm660_gold_speed_bins[] = {
++	{
++		.bins = BIT(0),
++		.fmax_khz = { 1113600, 1401600, 1747200, 2150400, 2457600 },
++	}, {
++		.bins = BIT(1) | BIT(3) | BIT(4),
++		.fmax_khz = { 1113600, 1401600, 1747200, 2150400, 2208000 },
++	},
++};
 +
-+properties:
-+  compatible:
-+    enum:
-+      - qcom,msm8998-cpufreq-hw
-+      - qcom,sdm630-cpufreq-hw
-+      - qcom,sdm660-cpufreq-hw
++static const struct cpr_thread_desc sdm660_thread_gold = {
++	.level_fuse_corner = sdm660_gold_level_fuse_corner,
++	.num_levels = ARRAY_SIZE(sdm660_gold_level_fuse_corner),
++	.ceiling_uV = sdm660_gold_ceiling_uV,
++	.floor_uV = sdm660_gold_floor_uV,
++	.range_uV = sdm660_gold_range_uV,
++	.speed_bins = sdm660_gold_speed_bins,
++	.num_speed_bins = ARRAY_SIZE(sdm660_gold_speed_bins),
++	.controller_id = 0,
++	.hw_tid = 0,
++	.ro_scaling_factor = sdm630_gold_scaling_factor,
++	.ro_scaling_factor_common = true,
++	.sensor_range_start = 0,
++	.sensor_range_end = 9,
++	.init_voltage_step = 10000,
++	.init_voltage_width = 6,
++	.step_quot_init_min = 12,
++	.step_quot_init_max = 14,
++	.num_fuse_corners = 5,
++	.fuse_corner_data = (struct fuse_corner_data[]){
++		{
++			.ref_uV = 724000,
++			.max_uV = 724000,
++			.min_uV = 596000,
++			.volt_cloop_adjust = -22000,
++			.volt_oloop_adjust = 16000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++			.quot_offset_scale = 5,
++			.quot_offset_adjust = 0,
++		},
++		{
++			.ref_uV = 788000,
++			.max_uV = 788000,
++			.min_uV = 652000,
++			.volt_cloop_adjust = -9000,
++			.volt_oloop_adjust = 27000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++			.quot_offset_scale = 5,
++			.quot_offset_adjust = 0,
++		},
++		{
++			.ref_uV = 868000,
++			.max_uV = 868000,
++			.min_uV = 712000,
++			.volt_cloop_adjust = -7000,
++			.volt_oloop_adjust = 39000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++			.quot_offset_scale = 5,
++			.quot_offset_adjust = 0,
++		},
++		{
++			.ref_uV = 988000,
++			.max_uV = 988000,
++			.min_uV = 784000,
++			.volt_cloop_adjust = -2000,
++			.volt_oloop_adjust = 39000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++			.quot_offset_scale = 5,
++			.quot_offset_adjust = 0,
++		},
++		{
++			.ref_uV = 1068000,
++			.max_uV = 1068000,
++			.min_uV = 844000,
++			.volt_cloop_adjust = 11000,
++			.volt_oloop_adjust = 20000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++			.quot_offset_scale = 5,
++			.quot_offset_adjust = 0,
++		},
++	},
++};
 +
-+  reg:
-+    minItems: 5
-+    items:
-+      - description: Frequency domain 0 register region
-+      - description: Frequency domain 1 register region
-+      - description: OSM domain 0 register region
-+      - description: OSM domain 1 register region
-+      - description: OSM core clock RCG
-+      - description: OSM ACD 0 register region
-+      - description: OSM ACD 1 register region
++static const u8 sdm660_silver_level_fuse_corner[] = {
++	0, 0, 1, 2, 3, 4, 4, 4,
++};
 +
-+  reg-names:
-+    minItems: 5
-+    items:
-+      - const: freq-domain0
-+      - const: freq-domain1
-+      - const: osm-domain0
-+      - const: osm-domain1
-+      - const: osm-rcg
-+      - const: osm-acd0
-+      - const: osm-acd1
++static const int sdm660_silver_ceiling_uV[] = {
++	724000, 724000, 724000, 788000, 868000, 1068000, 1068000, 1068000,
++};
 +
-+  clocks:
-+    items:
-+      - description: XO Clock
-+      - description: GPLL0 Clock
++static const int sdm660_silver_floor_uV[] = {
++	588000, 588000, 596000, 652000, 712000, 744000, 784000, 844000,
++};
 +
-+  clock-names:
-+    items:
-+      - const: xo
-+      - const: alternate
++static const int sdm660_silver_range_uV[] = {
++	32000, 32000, 32000, 40000, 44000, 40000, 40000, 40000,
++};
 +
-+  assigned-clocks:
-+    items:
-+      - description: 300MHz LUT[0] entry clock source (CPU SMUX clock)
++static const struct cprh_speed_bin sdm660_silver_speed_bins[] = {
++	{
++		.bins = BIT(0) | BIT(1) | BIT(3) | BIT(4),
++		.fmax_khz = { 633600, 902400, 1113600, 1401600, 1843200 },
++	},
++};
 +
-+  assigned-clock-rates:
-+    items:
-+      - const: 300000000
++static const struct cpr_thread_desc sdm660_thread_silver = {
++	.level_fuse_corner = sdm660_silver_level_fuse_corner,
++	.num_levels = ARRAY_SIZE(sdm660_silver_level_fuse_corner),
++	.ceiling_uV = sdm660_silver_ceiling_uV,
++	.floor_uV = sdm660_silver_floor_uV,
++	.range_uV = sdm660_silver_range_uV,
++	.speed_bins = sdm660_silver_speed_bins,
++	.num_speed_bins = ARRAY_SIZE(sdm660_silver_speed_bins),
++	.controller_id = 1,
++	.hw_tid = 0,
++	.ro_scaling_factor = sdm630_silver_scaling_factor,
++	.ro_scaling_factor_common = true,
++	.sensor_range_start = 0,
++	.sensor_range_end = 6,
++	.init_voltage_step = 10000,
++	.init_voltage_width = 6,
++	.step_quot_init_min = 12,
++	.step_quot_init_max = 14,
++	.num_fuse_corners = 5,
++	.fuse_corner_data = (struct fuse_corner_data[]){
++		{
++			.ref_uV = 644000,
++			.max_uV = 724000,
++			.min_uV = 588000,
++			.volt_cloop_adjust = -32000,
++			.volt_oloop_adjust = -4000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++			.quot_offset_scale = 5,
++			.quot_offset_adjust = 0,
++		},
++		{
++			.ref_uV = 724000,
++			.max_uV = 724000,
++			.min_uV = 596000,
++			.volt_cloop_adjust = -30000,
++			.volt_oloop_adjust = 4000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++			.quot_offset_scale = 5,
++			.quot_offset_adjust = 0,
++		},
++		{
++			.ref_uV = 788000,
++			.max_uV = 788000,
++			.min_uV = 652000,
++			.volt_cloop_adjust = -29000,
++			.volt_oloop_adjust = 7000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++			.quot_offset_scale = 5,
++			.quot_offset_adjust = 0,
++		},
++		{
++			.ref_uV = 868000,
++			.max_uV = 868000,
++			.min_uV = 712000,
++			.volt_cloop_adjust = -23000,
++			.volt_oloop_adjust = 19000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++			.quot_offset_scale = 5,
++			.quot_offset_adjust = 0,
++		},
++		{
++			.ref_uV = 1068000,
++			.max_uV = 1068000,
++			.min_uV = 844000,
++			.volt_cloop_adjust = -21000,
++			.volt_oloop_adjust = -8000,
++			.quot_offset = 0,
++			.quot_scale = 1,
++			.quot_adjust = 0,
++			.quot_offset_scale = 5,
++			.quot_offset_adjust = 0,
++		},
++	},
++};
 +
-+  nvmem-cells:
-+    items:
-+      - description: CPU speed bin fuse, selects the supported operating points
++static const struct cpr_desc sdm660_cpr_desc = {
++	.num_threads = 2,
++	.apm_threshold = 872000,
++	.apm_crossover = 872000,
++	.apm_hysteresis = 20000,
++	.cpr_base_voltage = 400000,
++	.timer_delay_us = 5000,
++	.timer_cons_up = 0,
++	.timer_cons_down = 2,
++	.up_threshold = 2,
++	.down_threshold = 2,
++	.idle_clocks = 15,
++	.count_mode = CPR3_CPR_CTL_COUNT_MODE_ALL_AT_ONCE_MIN,
++	.count_repeat = 14,
++	.gcnt_us = 1,
++	.vreg_step = 4000,
++	.vreg_step_up_limit = 1,
++	.vreg_step_down_limit = 1,
++	.vdd_settle_time_us = 33,
++	.corner_settle_time_us = 5,
++	.reset_step_quot_loop_en = true,
++	.threads = (const struct cpr_thread_desc *[]) {
++		&sdm660_thread_gold,
++		&sdm660_thread_silver,
++	},
++};
 +
-+  nvmem-cell-names:
-+    items:
-+      - const: speed_bin
-+
-+  '#freq-domain-cells':
-+    const: 1
-+
-+  '#clock-cells':
-+    const: 1
-+
-+required:
-+  - compatible
-+  - reg
-+  - reg-names
-+  - clocks
-+  - clock-names
-+  - assigned-clocks
-+  - assigned-clock-rates
-+  - nvmem-cells
-+  - nvmem-cell-names
-+  - '#freq-domain-cells'
-+
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: qcom,msm8998-cpufreq-hw
-+    then:
-+      properties:
-+        reg:
-+          minItems: 7
-+        reg-names:
-+          minItems: 7
-+    else:
-+      properties:
-+        reg:
-+          maxItems: 5
-+        reg-names:
-+          maxItems: 5
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/clock/qcom,gcc-msm8998.h>
-+    #include <dt-bindings/clock/qcom,rpmcc.h>
-+
-+    soc {
-+        #address-cells = <1>;
-+        #size-cells = <1>;
-+
-+        cpufreq@179c1000 {
-+            compatible = "qcom,msm8998-cpufreq-hw";
-+            reg = <0x179c1000 0x1000>, <0x179c3000 0x1000>,
-+                  <0x179c0000 0x1000>, <0x179c2000 0x1000>,
-+                  <0x179d112c 0x8>,
-+                  <0x17914800 0x100>, <0x17814800 0x100>;
-+            reg-names = "freq-domain0", "freq-domain1",
-+                        "osm-domain0", "osm-domain1",
-+                        "osm-rcg", "osm-acd0", "osm-acd1";
-+
-+            clocks = <&rpmcc RPM_SMD_XO_A_CLK_SRC>, <&gcc HMSS_GPLL0_CLK_SRC>;
-+            clock-names = "xo", "alternate";
-+
-+            assigned-clocks = <&gcc HMSS_GPLL0_CLK_SRC>;
-+            assigned-clock-rates = <300000000>;
-+
-+            nvmem-cells = <&cpr_efuse_speedbin>;
-+            nvmem-cell-names = "speed_bin";
-+
-+            #freq-domain-cells = <1>;
-+        };
-+    };
+ static void cpr_pd_detach_dev(struct generic_pm_domain *domain,
+ 			      struct device *dev)
+ {
+@@ -2097,6 +2339,7 @@ static DEFINE_SIMPLE_DEV_PM_OPS(cprh_pm_ops, cpr_suspend, cpr_resume);
+ static const struct of_device_id cprh_match_table[] = {
+ 	{ .compatible = "qcom,msm8998-cprh", .data = &msm8998_cpr_desc },
+ 	{ .compatible = "qcom,sdm630-cprh", .data = &sdm630_cpr_desc },
++	{ .compatible = "qcom,sdm660-cprh", .data = &sdm660_cpr_desc },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(of, cprh_match_table);
 
 -- 
 2.47.3
