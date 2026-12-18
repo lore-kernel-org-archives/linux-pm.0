@@ -1,112 +1,167 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797600313;
-	b=vhai85tVu4dnkca+scQDiLc5XGuFAsm/HpLo7OhTN65TX8Zx19boBaYpLNkPxf2C1jw5
-	 coUVjegk7sfZEfQaQyZ2pabC2bhuPHSM/mOhj7YNpBhqHnI2jIRXlgVwj9vVrhJ2qp4TZ
-	 iGQjM9YWNOOOkpxlGH91H/r8NO56H60tO2bbh6R/ZXcDmkeKtDKhZ7kSH+c+UHB3semMU
-	 BscgV8TMDowrc+0M/TZq6McrWwslDWQehi4fpsjrML+G7CnSHoScGEZvhUJ56yAcyucWt
-	 wouMyrS/Rhet4cEr4qUwsQkkuKM/ESlZ4tPkNLltb9F4TkysYfH1URuck7rCoeNKROg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797600313;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=zLKruGfSCkrILoZNxTzei2NMO9RrcTiEL19v7DGkWO4=;
-	b=O7/3NpncpJ0g8CUdQv1zKKGQshtvoWmQx0FhpyrKMNTI2429+PvU77ovOLMssDbCJv3C
-	 IrqPBjtERikh9VHpnQd8ZmNZQQgzp4UyZhqn5Pyx3uruNp2KZh2yN8z1ZMqQBcyuVA0OJ
-	 le5aed8WVLWqlyK1kUlUsn+mk+YjJhoyBSfa00QMednwI5ALG2E/kjDHwYFgOaRHS5v8K
-	 JGIrc6HfRBypwf2VC4b5cGN0csqRh1E8ghW7EhsuWlszNMNwOtJTkpl3A0UXXNXZKdbbF
-	 lWXMOybCAK1A/uimZgJ/esiNjFfwvUD0sfYiDh1cD4VztW4xELtLUKmUM2j6E2hccZg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AVUvFPUu;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YgqkRooh;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.65.15
+ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797600705;
+	b=zGUEEZEwXi7duIEKAumoGxq5Pu25HMraxWie8UUIrBd8vjuoEQtUpBLRdictrMfDGNG/
+	 X4L8r60u9/e2401zYKCOhqPk1uKQ4tJL6cHiAYP/pKmKux2RXvdpmNA9RDXvE2uz6eBnw
+	 afOHythzbb5LPFy2YeGU7HY0IPaeh2nOy9lxp9v3e4LTrvVLP40Jm6cymeUEbC40/Esyh
+	 WQFrNreOsrSDwBfmiQ/jXz+w1Um3Jcww2pDuQlM47W/NRUj59xNvl3u8gEsU9giZ6+ATb
+	 8kbpn8opw+j5uRCKzj6bzVo0sGnQ3vTphm8cKVPUNuvW0XLsvjx5xAZr7QGdZAaC+SA==
+ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797600705;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:
+	 DKIM-Signature:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:Accept-Language:Content-Language:
+	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-mailer:
+	 Authentication-Results-Original:x-ms-traffictypediagnostic:
+	 client-request-id:request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 x-checkrecipientrouted:nodisclaimer:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam-Untrusted:
+	 X-Microsoft-Antispam-Message-Info-Original:
+	 X-Forefront-Antispam-Report-Untrusted:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-EOPAttributedMessage:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=62ZRxlxYX1FfpQ38jtKbRWiCbf2lkV0Qw0pvMP/gDJQ=;
+	b=NwoiwdifpBMKYlxHo28f3fwYYJwIXAX/Te62TtjFfQoOaer+bNGXDFD658U2IW0YjTsO
+	 +HpgkYyERSvxAtZJ/tZLa0aVXII4No3fZ8R4ticaiYB8qU4QLKdZhmpwOnzJtgh1lgn64
+	 LXNlGX01DLAyfjOdGw6w0Af3V3HXL2WOEVxGNfApL+donBVV4cxD6o3Q2CpeLomVpGKKq
+	 9jc+pMVbGxZzPedFSWcpCwe/RBRGJOszNVIwFiF1qjd0iYrJ9xVTZ25NWNKEIB+S7Ze8A
+	 Ri9lxcGKCQg1r15i/wx/mfu65ef5eF8pngN1vk0CBQzf8lkG5VOwIUP9//zqMLQ45LA==
+ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=dzbP7iF9;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=dzbP7iF9;
+	arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.65.15
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011015.outbound.protection.outlook.com [52.101.65.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99FA8606A331
-	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 13:25:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99FA8606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A69F606A32D;
+	Fri, 18 Dec 2026 13:31:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A69F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AVUvFPUu;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YgqkRooh
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BICbFGf303303
-	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 13:25:12 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	zLKruGfSCkrILoZNxTzei2NMO9RrcTiEL19v7DGkWO4=; b=AVUvFPUuGUA4ZFU7
-	M49xngMcD4A0XbqKnpPDfq+Fj2i6zuYOKHfBbUrdNQd308LJz7oL/zuWahYQG54V
-	nMjMs/K7bN0TF1wChCdvZDjMh/2CRPR3fGsgS7ygBGxkm5hTNT41on3QBuB5V1PA
-	6Okb6hIpX+sxi/STrnI2/WtntuH9aKc/svJtKWH9NtF87w/GS3YSVaKmJXsq5Whz
-	T5KBJsdJ8OthYKXSUef0smysblkZFNryi1Ji7H/rh4pPzqhAtDfO06Jp3KPsqkP1
-	z886luKz4poIr3XGMNg4Qiai03WO8ypZ+DrCZgzLJwzqaej0Y+qvClB2lov/beci
-	D9ZSpw==
-Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn50e05v1-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 13:25:11 +0000 (GMT)
-Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7dd741db23cso34124137.2
-        for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 05:25:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797600310; x=1798205110; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zLKruGfSCkrILoZNxTzei2NMO9RrcTiEL19v7DGkWO4=;
-        b=YgqkRoohAedwx2q+cH9GctxaUzhKP8MJS1NTxlvAXU/61jYGvvUoMGhE7F1pkPITnw
-         /0gOgspFn5RD8iSj7PpufR9r+8ktik2Ig+D1q9nDs6ntRQ+PRQ4EPuraEUl8DszfQ20o
-         syY6zsBjwIgfYVxXkOt0rfua7uqZ+9e1oM7wXvC265uq1iIrCi6GxyFaQKgicjz4Ks3U
-         4Bq3zhFcrLPfGLGe1EsDlAxQwh8EKkCgpwZEtHNDtgtdZ0jBg+IuwUIEGyv7XhYv6Szx
-         2e2zngNg2NsE28pjHKSKOLqXbmbAel7EfTd8i/M0tT8M+1+Q3mZ3dwhnq9/vcjeoQvzT
-         /Cfg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797600310; x=1798205110;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zLKruGfSCkrILoZNxTzei2NMO9RrcTiEL19v7DGkWO4=;
-        b=rak5c7xBEwxCRXcEMZg0Sz3DNTQotmyCD6bSids1/stk0T87glC4R83Tx8KnWK2hU6
-         FuJUKpoQaEZLSP+9osi5jm7ZJkYKTody4kd4R5DeyX/ofyUsF+7IFQBvRRXgZIgNf+XF
-         gKN5rJhqNIRKr2+vuIXW2kMJuwyk/i1DkUuwYyPfS1RfbZbo0CEQWa+PjEUl4HN6EVUA
-         n4V2WO5HT5MOtp8LObWLxPzWKnoiBL96VJgBb+r6FUHnK2+u1+MS3vPoYdvmRo9XLi4I
-         9en87bhlNDwUlxxej9XFev55Q1Czz40pTyk7QWM2TbBtQ3rnVAkbCL6E1iTYM0mOMPE4
-         5J+Q==
-X-Forwarded-Encrypted: i=1; AL+hErHexffpiUr0U+YLmrLrZWKERZZUN0Kjkl/1vnCmSpijzd1ZQ6pMOZg2P8VBa8+Qn4h54GawQNeMtA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGm2EniOu8jf9kQmVAoi2WMBWLEp9FZnZpW1DU6AD5Ci7c3Klxm
-	nP1vg4FD9d6MdS9m0eKk/ypH+hU8x7lKOfPsbLkZRBpAt5LEEo5VlUnJKUgUXxjue5OAEzMq+C7
-	BxOyneRZo1yG3g3cVfzBNBOxSpkwEs+RI68oQRzNF0QokxympTopJwnz7BEUoedBlpireAw==
-X-Gm-Gg: AZFdTZcSPehx73OWsJ61Ki/h+jNi3GvLvBwjBBq7EQ6ckRxFdhV/VLMLjEBQ0joqruw
-	kO2AcFUYNsYBkWmv3KVuU2NTKFD/OSsnJn6FbcPvzTNTPpk/pm0o2QddScIp0srYn0yoHIBxBh3
-	PYJa1nSAgaLNRl/6a4KtVVEHS50o7+7W8aGBAotvvOm3PCw5IO73egnlyw1uu32CdQgUj7JgcCZ
-	ONC8O6hIkUNh+f6kEcStb4G85snRRmkl2VUHz0pdduwmKdMnTruHE99PzK1MO1rYkTNnux+NWvY
-	wvxVQlXc9yULQ/dPU4e+GktNE+f55nLtIT+n+ZdfbfXNeCJqTuPgSsrHGACLUdAxc8yxC7cRO0z
-	uxdrPjywh5A92dmcXscK3NUdI4AaXnZnZZEY3Td7c+uYFIbVT0gVyOgMXLoV6ioaRSQ9VZq115x
-	ZVr19MYw==
-X-Received: by 2002:a67:eb5a:0:b0:7db:1a6d:5b2a with SMTP id ada2fe7eead31-7dd6bd400e7mr2809721137.0.1797600307795;
-        Fri, 18 Dec 2026 05:25:07 -0800 (PST)
-X-Received: by 2002:a67:eb5a:0:b0:7db:1a6d:5b2a with SMTP id ada2fe7eead31-7dd6bd400e7mr2809683137.0.1797600307334;
-        Fri, 18 Dec 2026 05:25:07 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6cb55f0f2adsm1620486a12.32.2026.12.18.05.25.02
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 05:25:05 -0800 (PST)
-Message-ID: <cc9e601e-8574-49b5-bd00-385dc5a77402@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 14:25:01 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=dzbP7iF9;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=dzbP7iF9
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
+ b=DDqvQZUomBnGVJ4t0JvJ1jQMGK16TRW5Sar7tmDxxcygM9Za3dCschUJosuskfYhPSZveZNjVX4ZeUm3vk+aG62rC2GiQVBCp6rxeWh9r/u7cJJKPpTH+KVesd4v68hXSyYPteRSVMlkEudCYXjwKnh2GhhcpuM6VOCEpUhewgL0ACV/hAVIa63L46I36kRVr+0qfdpc/Etd6usShIy8DGWlJuK4o+rp2q0t9scNvZ8MXtvGe5UG7MHGsaC/2PKeY59ySNJG7Wgog0qQ1WVh3nN729akSJoFxakKyyJbLfqyzeQitgxEbtrFTovORiT538XnyxNLmhA8LBROjnvU+g==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=62ZRxlxYX1FfpQ38jtKbRWiCbf2lkV0Qw0pvMP/gDJQ=;
+ b=SMmIyrKIyZ57vuJUG1sWeN3pfqkIyRwZHH+rb4F+2HTwjp8FcuLGGlN78/IhJi0/afjl5RMYvFfQl6dl4mq57yVod3SFYn8jLutrPXtyAHk1P9KIVt5EdPVh80y2lZjknxbCvj85GZzop7IqcZ1KM5wF/Xo81FBAW2iPxGvRLFguaUfF/s+QOSL7qH81kA1ik4E/458Q6LtxmobkPotf1A/OF165+7WnvRGUrFh/GjW5diLQqrjUg1+LkmJGUJKuMoLhc6gZBSIC7CKWWBD+0uoRNVooXFiteyDVzZ2TnnH1b0TNXNUWg2ErkLq+aehyI+nIDMIOJUJHprJVeprVkA==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
+ 4.158.2.129) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=arm.com;
+ dmarc=pass (p=none sp=none pct=100) action=none header.from=arm.com;
+ dkim=pass (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
+ spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
+ dmarc=[1,1,header.from=arm.com])
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=62ZRxlxYX1FfpQ38jtKbRWiCbf2lkV0Qw0pvMP/gDJQ=;
+ b=dzbP7iF9SLZj10iOeVZ8uBQfuJhcHHoGTTDGFHJqEIvBjJrKYPLcvA4DVXS8gxQ5pEH0t4I626ykFqOBr3+Mh1rRIp9iRD2JCvcPqIvjlPxutwYTEwmKYq3FCaxjsgCFFFGIS7yOXml0u29rOz9Ufwemms7lEv5FPMbLqY81szU=
+Received: from FR4P281CA0223.DEUP281.PROD.OUTLOOK.COM (2603:10a6:d10:e4::6) by
+ VI0PR08MB11597.eurprd08.prod.outlook.com (2603:10a6:800:2e7::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
+ 2026 13:31:38 +0000
+Received: from MI3PEPF0000848F.eurprd03.prod.outlook.com
+ (2603:10a6:d10:e4:cafe::4b) by FR4P281CA0223.outlook.office365.com
+ (2603:10a6:d10:e4::6) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.8 via Frontend Transport; Fri, 18
+ Dec 2026 13:31:38 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
+ header.d=arm.com;dmarc=pass action=none header.from=arm.com;
+Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
+ 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
+ client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
+Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
+ MI3PEPF0000848F.mail.protection.outlook.com (10.167.240.150) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
+ via Frontend Transport; Fri, 18 Dec 2026 13:31:37 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=OT5Dj1hNHlbp1vxPi5mIV70BSU2bnuPGN7o3N3Sde7x439vxdCPCkYOrJwLmJPkanBAXxsMGY1QASXRPjd+V//hwTp1aJ7lYKLtGetdzsCwUQL66XCAXy2hwriQSIktGXDo6i5LkfR8ovDSxo2ZGHdxgIgw70eaCmhEjaqIUqn+Xoxfa8YOFJvQitUvDWsBYjm1DmlpAuZ8Z6qHVsFIPiw0WsgbGzNZlSk35u74RE7uPepxjF/TNcNJWbTv9626ooKCXW+AS3JVSm1vFi+UPedz9b1IOj1SPoVT8Gw+Y57+Q7B5jA69maPp49OEZ+aBb3k37hy7nsBh5KjXT1TabQQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=62ZRxlxYX1FfpQ38jtKbRWiCbf2lkV0Qw0pvMP/gDJQ=;
+ b=vwuzBFuiDbbAAALUwIpL6nmBI5zZpcWRMBsV3SMw9EMHqiDG51Fqso34DcXwKhspZBa9c5xb+Ahp1luNUBOjvhoRI4IVq4q9v0UOvMyXLptfgZIaJq560Z2l7sPV8dvlyiydBED6o2AuMN+4zhN+fZjm5XC8mL9X2M+7ncliW46jP6Ic+UtmPE/UlxB/D/TEZTom/5BS2Ykxp+mCXTKL6rasUkpEehAAVUqTjg0u24nklBOBcROoHh9mXhfwFz7ta6mEs8UwhT0LKskPgK1FHn4ol3hIPJyBenhEo7vauX1zlOtqwWSC8S94XHmA6Gsg/3149fplf6uDZS6IE08W5Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
+ header.d=arm.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=62ZRxlxYX1FfpQ38jtKbRWiCbf2lkV0Qw0pvMP/gDJQ=;
+ b=dzbP7iF9SLZj10iOeVZ8uBQfuJhcHHoGTTDGFHJqEIvBjJrKYPLcvA4DVXS8gxQ5pEH0t4I626ykFqOBr3+Mh1rRIp9iRD2JCvcPqIvjlPxutwYTEwmKYq3FCaxjsgCFFFGIS7yOXml0u29rOz9Ufwemms7lEv5FPMbLqY81szU=
+Received: from DB9PR08MB11530.eurprd08.prod.outlook.com (2603:10a6:10:60c::19)
+ by PA4PR08MB6191.eurprd08.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
+ 2026 13:31:05 +0000
+Received: from DB9PR08MB11530.eurprd08.prod.outlook.com
+ ([fe80::7ec4:78b7:7460:ced3]) by DB9PR08MB11530.eurprd08.prod.outlook.com
+ ([fe80::7ec4:78b7:7460:ced3%3]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
+ 13:31:05 +0000
+From: Pranav Madhu <Pranav.Madhu@arm.com>
+To: Philip Radford <Philip.Radford@arm.com>
+CC: "arm-scmi@vger.kernel.org" <arm-scmi@vger.kernel.org>, "d-gole@ti.com"
+	<d-gole@ti.com>, "dan.carpenter@linaro.org" <dan.carpenter@linaro.org>,
+	"etienne.carriere@st.com" <etienne.carriere@st.com>, "f.fainelli@gmail.com"
+	<f.fainelli@gmail.com>, "james.quinlan@broadcom.com"
+	<james.quinlan@broadcom.com>, "linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "linux-pm@vger.kernel.org"
+	<linux-pm@vger.kernel.org>, "michal.simek@amd.com" <michal.simek@amd.com>,
+	"peng.fan@oss.nxp.com" <peng.fan@oss.nxp.com>, "quic_sibis@quicinc.com"
+	<quic_sibis@quicinc.com>, Souvik Chakravarty <Souvik.Chakravarty@arm.com>,
+	Sudeep Holla <Sudeep.Holla@arm.com>, "vincent.guittot@linaro.org"
+	<vincent.guittot@linaro.org>
+Subject: Re: [PATCH v11 00/14] Add support for SCMIv4.0 Powercap Extensions
+Thread-Topic: [PATCH v11 00/14] Add support for SCMIv4.0 Powercap Extensions
+Thread-Index: AQHdjvQIQfQP5z281EKmdfm3tZEsQg==
+Date: Fri, 18 Dec 2026 13:31:05 +0000
+Message-ID: <0275B748-E8F7-4D66-A9C2-A17426D591EF@arm.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-mailer: Apple Mail (2.3864.700.51.1.4)
+Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
+ signed) header.d=none;dmarc=none action=none header.from=arm.com;
+x-ms-traffictypediagnostic:
+	DB9PR08MB11530:EE_|PA4PR08MB6191:EE_|MI3PEPF0000848F:EE_|VI0PR08MB11597:EE_
+client-request-id: fa400d8d-f2b8-4c73-8893-d07d151a84d5
+request-id: 56d4ae82-b33a-4b8b-f020-08df5d0b2acc
+X-MS-Office365-Filtering-Correlation-Id: 59901e8e-1b81-4dd0-f30c-08df5d0b3e54
+x-checkrecipientrouted: true
+nodisclaimer: true
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam-Untrusted:
+ BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|56012099006|11063799006|38070700021|18002099003|10067099003;
+X-Microsoft-Antispam-Message-Info-Original:
+ g2rcUIsXkWqTlcY/HKkgGl8AbbwRsghpht7g0X1DZtzEM3OOF+s7tfm/yNyCDk459hzZ8krFEtHz44G7nki2RPtizNjfmwtT3h4h5G5vnfK8R0I32C8jGQxM6WwOiYnJbADTpm5dSrBAFz1Ly89oqLq8xkR1DRCG6bpCPuZuPH6M0rKoewVX0y7nd7KVRIpk/P+O4D4i8HE/HgKgGKMGKZVfFYh+W+h0I3Kggp4lxJs6r61bGAcpAHbX8n1W6+fCsYy9YVSquExpcoHDVtfPHTvjWIYGaCVFOrbhvYaB+7liCBjwDaAX7XppGGKp++vufKCZ4dNpYQ4LvXy+4Tnx0mTKmE6I9OAumUzKX8b9C2Eln/N5f9o2KO18eqzlA1Xki8eE+lMPFbHa65rtg9wYlalo9O7gF33bEy+1UnhkW50tjczF8RHFTV1WkwjWwOzsdtv5PvscHcAHw+0M7eVhkexVUWDIj1RSM8wTa/4tG8P7HXmLicOn/9GHYFVRlsjv2cWzAZnbAh7Qx5nYxHBhkRax0W8FoA2QsfSJsqxiSfjwqEyWxjBoFWL5SGU3nP1MhG33Y1uP8UDGmeNAkBS2opjjKIQsRkVE/OMSpGssFB5ig04h0WyR9rxGqHZJFhzupTB9WltIjQOthz68VnQNajGv7zIksi343qMsBEze+JAebm6OOtSgy2pOt2Voyl+YH+FljX1RnJcLu8/TfI272ANUrQjoO3AFPduHsKVbzIw=
+X-Forefront-Antispam-Report-Untrusted:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(56012099006)(11063799006)(38070700021)(18002099003)(10067099003);DIR:OUT;SFP:1101;
+Content-Type: text/plain; charset="us-ascii"
+Content-ID: <8737F1FAC9994A4295DCCB025999137F@eurprd08.prod.outlook.com>
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -116,75 +171,36 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 4/4] arm64: dts: qcom: ipq5210: Add NSS clock
- controller node
-To: Luo Jie <jie.luo@oss.qualcomm.com>,
-        Bjorn Andersson
- <andersson@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>, Georgi Djakov <djakov@kernel.org>,
-        Philipp Zabel <p.zabel@pengutronix.de>,
-        Richard Cochran <richardcochran@gmail.com>,
-        Konrad Dybcio <konradybcio@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-pm@vger.kernel.org, netdev@vger.kernel.org,
-        quic_kkumarcs@quicinc.com, quic_linchen@quicinc.com,
-        quic_leiwei@quicinc.com
-References: <20261116-qcom_ipq5210_nsscc-v3-0-1eaf92698379@oss.qualcomm.com>
- <20261116-qcom_ipq5210_nsscc-v3-4-1eaf92698379@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261116-qcom_ipq5210_nsscc-v3-4-1eaf92698379@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=DbaCOftW c=1 sm=1 tr=0 ts=6b253437 cx=c_pps
- a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=ZWAtO4WHPcvey9G0lJUA:9 a=QEXdDO2ut3YA:10 a=zZCYzV9kfG8A:10
- a=crWF4MFLhNY0qMRaF8an:22
-X-Proofpoint-GUID: 8kd_6WBHFISE3yoAtLaI5XcGJlhewx11
-X-Proofpoint-ORIG-GUID: 8kd_6WBHFISE3yoAtLaI5XcGJlhewx11
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1MyBTYWx0ZWRfX54P7iLsw71ZA
- zpjyQXSFuqP3IQ4XxtHRk7l8ccnru48QipqRoirszpU+6ScJC8YFtFiM7j/Ow1mqZuRc2C/7PN7
- 9E79tSN2ifbKeML+QLdKHOIYp2gu6FI3pV3aljdYqBrEqXnb505p6PgV7D4ijNCR1w0j59NU5Pe
- 91Ddq5tBD6O3BzqvRRgM8AC89/VTwsjJqy0x5L7b3RyaOCADMjyQgDZz4YvBJnMpkJSKJhjSl0r
- LPXfMgSDTbkrTPQy2IA8le5rlS7Q2NHqV0zLFxlEi9+fJcso4Cxx6yXOMHTvqh2sg1e8BEwOIfV
- NqaWFFzLi7EEueqYy94E20EfNaFf7Trg7opsF4wcBc+V+2lOHAaZNI0bHu3VROJblVRgIUWlq0J
- PxsYnYKudVH1mwcK+VaWQ0evP78RSyN0rKtLNz7T8JhrDGDhE4/9kjEV3u2V3LE0zvyFPOlfwPC
- 8V7xHOM/yLyUrFks3HA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1MyBTYWx0ZWRfX37VeZS/FbJOJ
- sWl1Df4Js3L9fylxx7d5yBOjTvWos0ESbig8eCyGkoWjrmN+n+eze15Sio8czlpDbqGOr+1bCy2
- IRZnDS8Xg4vgoC/e8gKKhIQKcqYyM/M=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 adultscore=0 suspectscore=0 phishscore=0 bulkscore=0
- priorityscore=1501 impostorscore=0 spamscore=0 lowpriorityscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180053
+X-Exchange-RoutingPolicyChecked:
+ Kbsr+h2BenNkpSzpxYW9u2ux5J6Hw9cxMl0zeBVXj/G13DkvyegERfmJcCGZYPuuzhLeAf2jCSUpOy6uqvuyqQWYBaVzfjYyGPcE77hSDJYizlnU0la7F0ftqV9KUFJtZwStjdcMKzSKbEW33erzOcpei0duhyvD4n1J7sID8LQiJxmRZfzkp7SrVKKrfveYDhARn12/PZEUwXwCRv31xNH4/59kUG0UQMJiLCP3GgiUNTVtaK7U8X056a5LqFt/HGDRcnOkorNSpv+ELTxUm6XR7CO8gSxCLB46eZkMjPF7I+Vz8MkpQTQz37tTWf1Ea+CbnnCeBw/wS+CNdh3ERA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA4PR08MB6191
+X-EOPAttributedMessage: 0
+X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+ MI3PEPF0000848F.eurprd03.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	56d4ae82-b33a-4b8b-f020-08df5d0b2acc
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|35042699022|14060799003|1800799024|36860700016|23010399003|82310400026|376014|7416014|18002099003|10067099003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	t/f4VdZk6IuOHwEyPwR7AjtwOeh52nUcKhdl/dB+Ro8QqiUFSc43N/p6N9tlgZlkRYntOr+Efkffy8CeEWzw3FTuo7dxsZrU8O5GGIjPb74IinBXXiiuV/69Ps2h3/lb0iAgQwayAjnQJau6+MlAw/Om/ithyCDMtOkRz2IRu5B+suU2bFR9uLKGy1VzkO871Pdf9GUglUksF45WUAgewFiV1KApf8NWNluCshiZdvLXSYiFVUq4nART8BEV+vXUkC0o8nyBKspyeby2NAvadGhq2BWW9QZGTBapHO2jkIyjvIzr844DzIpSKnxE5k3YBQZlMDGL3UWLXwq8ng7IcxYWWGH6w2zUdPm+8aW6xuimgNYTOsG9Ih529d2TLkYmqf4mc8UyxPMIp1+NsX+QF/PeVGG5QScV1XFc8AC3JT0MndRYiR/m/y4BHI7+iLVWprxl01zchY5YEFhZNVZ1DzSgD7UBItV8aDVZLGprYqkl5gZn9puNVXWpa3BZHrNxbky4tOkO3ISaFCkmlyZAH6499OEQneAnDXkePax+XT6O34s4wWYzrroJUznqTZ/6FyHQO3yOVnCAQfsIHpH52SvPf1wbokDo1GBGgKIjAAe5cXXJXbsWfzFYwZsfVLn0OujE24otYu7bJXs7yOTVBZ5d1mkL7gGvuwqR4R6thphXhGdvxa66Lfx+lVLwWWpkwI6YUltSLoXXQtn2EL7OCA==
+X-Forefront-Antispam-Report:
+	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(35042699022)(14060799003)(1800799024)(36860700016)(23010399003)(82310400026)(376014)(7416014)(18002099003)(10067099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	q9/e6muQtxfeXCcc3bFidaI4ZEur+v1l58jGXbP4NuHG+oRsAdfwVpp+4y6HMxmROgDWcwXXao+H4yyE9c5yATlpY9KnJY+AUGZWmtW9CsI3KAp/nMhCbs0+yaKsYZfwGjzwusFb2adKmqD+Gze08Rls+IZUeOuN1ps2vapKRHa8Zk9TuObGBJnG7bxJHh1N59aB8GHtZgFZpFbLu3Mv5dO5NOs/mYPPpmGfvby5SKjB2G1e8KBeHmzt4HjPgYimc6jJY+OVWL78C4o4nfs0xyDL/Oi0gh8gIHIWEWFH+LkYDTwdNUM5CpKA4qOcz6e75EPLxktDRi5LcsGGJB2DkPOsZJxikxTMCzU0nvkMUTnPyKZshfkkvYcFSJ+Xmq7fq6rdubyb+foIQBRPbsoIiwmHJgteh7quiHbIbaTKamYdo6JtYc28aaCpSPJFnrQz
+X-OriginatorOrg: arm.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 13:31:37.9942
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 59901e8e-1b81-4dd0-f30c-08df5d0b3e54
+X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MI3PEPF0000848F.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR08MB11597
 
-On 11/16/26 11:19 AM, Luo Jie wrote:
-> NSS clock controller provides the clocks and resets to the networking
-> hardware blocks on the IPQ5210, such as PPE (Packet Process Engine) and
-> the integrated EPHY.
-> 
-> Note that the CMN PLL output clock names are reversed with respect to the
-> hardware block they actually feed: IPQ5210_PPE_CLK is wired to the NSS
-> hardware block, and IPQ5210_NSS_CLK is wired to the PPE hardware block.
-> Documentation is added in the DTS file to call this out and avoid
-> confusion.
 
-But is that a SoC-level confusion, i.e. are the internal connections
-mislabeled, or is that just a mistake in the Linux driver?
-
-Konrad
+For the series,=20
+Tested-by: Pranav Madhu <pranav.madhu@arm.com>
