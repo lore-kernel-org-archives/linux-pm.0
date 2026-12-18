@@ -1,78 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797635572;
-	b=0pqF85aBdYX2IQnm3+THDNwWd0ivipFWEDk2IXeoc8EPv1Ck+C73DoStHXwt8j/PFzMT
-	 WR6zk3s6C/IFPGiwu28t1l1igQ1i8RsBRcLFBT0JeJiP5HG+uWV3NDDmAFkN5yX0Mix2D
-	 Ax+tiEhYv9QbzKMvZ6gjf1VuvwSomLEX6btVwFjQPX5w2TnBCETDC8DGfLxnh99Fq4S4h
-	 vyCEJEbPqTEITJS9MHCOnUK87nRMqU0SFlfM1BlXXRsj54on1KVMOytOQewd9nma5DUMD
-	 j58uHYEiLJDXahCmm2PcDKT6j7UY3OPYk7WpX1z5RJmlDQw+uiXqJDpiQ0Ww4l/sADQ==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797635568;
+	b=H13PedKeHiD7zBS4iBWaEj//xd2+kk9x6kzzArpeAZKabOz2zJppVIA30RXq4CTUqEOa
+	 p8ysnImV3ioOQJpGCvtt+/IrtfgSWoNeWkQvDDs5yZKCjjGEqn9vR+FqlRPovJAKQQ1k7
+	 Wbm7+S8C6MC7oqbZHfjJ3a+1lY8Wibx4piln1bdEVuIG89DY9CUljP6zjzehxD4vnKE2i
+	 7CvLaE1e/Tqc39edbr35zjVTsO6mQOROnyOllRw+DQozQ0dukcAJ7LktIJNJ+H2m4F1jg
+	 Mmn+nMSKs2pqY3gx53WFHPxs5zDXvX2Jl3NT6+i6pPlB92SrC4QYueRvkGMXCruhVWQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635572;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635568;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9itOyuxYIYho/ogi+C3FagIwAbfBGmCKp5qiVLY8+EE=;
-	b=O5DNa9ivXkX2Haw+fc8bcdRENfzUftNUse9dap0nvgMqdDwM9KGh+Vz+hHw97pW1XU3y
-	 DT5CRFve4HJEDjTefjX64wWEeWN3XmqZsfjUsdT11dbbhC+JL5i777oNjgDZYzUZMHnDB
-	 xK8S7XOOjjLb9wVVkJfHC0rbNsVn3dek7LbTEOjjKryjVtpD3RGX0QMdjwLEoU82m4PZP
-	 OgqBBt6ZID5oR4wt75Yi0SpbruL42IOqNr3OpHbjkFj+jYGZmnThRELgb/NrE6YxJGbw2
-	 3+epOPbCFmzcezz1g70dEOPZCmaSDUBBrLml9CoTVHG4K9XDFKuHHPIddhTLmHW2vjg==
+	bh=96gm2fEgP+pT2eaQeqkiPQM8Vhb3AOK/LM+XMIRSLbs=;
+	b=dxomsd6Q7HtGPGoVcZGejp/YrMwc61kWJWSMc2BaJn20/DTT4tW+aaCnXXzqapFEnMG2
+	 vYx0hLy5Y79FmZz7lMVU8k6bSjpoJT59EKP3sLKZFIaDtg/iY4oY/gbN164qXXX5AoqIt
+	 Gy059vLsbMIK2lR1QgUFMUmWb73pX8M4I39dCyA5l+lBbBDU/CEGBfflQ15g+UnbPMZLI
+	 AbvB8rurHniYeXep1fkGfA0nLb+SGqqf1evrJHz33t5FwvurheZ8IwUh8peXKTZx2KKPg
+	 IDTQWf7zTZ4h9SczwO26CEofc0HTyUpn3hFtfbZyI7Z+lCCwW691JZHkDarfxhicY/Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EouVHgfp;
-	arc=fail smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S+dKwZbe;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1863606F9E4;
-	Fri, 18 Dec 2026 23:12:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A83C60A6F4F;
+	Fri, 18 Dec 2026 23:12:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EouVHgfp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S+dKwZbe
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797635572;
-	b=otJVDMkGEnOM+Ejj40n6/j40BBgel2zzG4nfn88tc+BSmlI6gOHxSpLJr/0z9w3ID5aL
-	 eOnXV4loawmixMHSnQDAHJukX7C2NhQGaix/Z2il3I/a1vUr7Bm2cq3Wt6OP3aZaiArqR
-	 BROY+pK4eUYgN4xpcw8eKj0tTxN0VZeQJwKM3ioSYH+2Q9D7ipSvUThBwGGm4Tfrd0t9V
-	 zOOB+3Bt6Ulw5rQYr3xAb36iVhb0D+JRaHTau9n450c6Cl8fnQEJzV+JZmnhM6ZBWZkoG
-	 0F4UEBM+3sf0+uhWmTlBhZEtvkmYuLztc/JA/y9o+svwHU7huMvFQ935tdJmYAqb4Rw==
+	t=1797635568;
+	b=SAz5Jsk+xJwPeR7FKRCi1eLFHiYnbPZOvrDG8sObCIU4pAWPuDj4dWqP8OYyNP9T/W9Y
+	 CKbJt+z7AjQAQ61LEDPZg9dbEWqAmg5ocVPQa0SnbBKKE0Ipl1TsTsb175nxn0sMRR8pS
+	 /toF5HGRImmxAXmzgtFpz06BHveeChNy1+rx44dlhpmy05ACi0myRLpRzBViWL3b052zK
+	 lrAFkss6drtQ6y8RHBq56+pyFS0pwqUlXxQxjpl9ZlxkgYVNc5r7yK3A9KEPZvDnQws6+
+	 9QSAG8HeXwXP1Mq7IZBU/QCja1cv6cGVjG4b7d0NiCdKCN5ZwkMbqhWfQ7aHMdGzWqg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635572;
+	c=relaxed/relaxed; t=1797635568;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9itOyuxYIYho/ogi+C3FagIwAbfBGmCKp5qiVLY8+EE=;
-	b=qE3itmjYF3wzM0r+wLzhdXUEq6M7Dlo9smJVbj0vBYUb1SoesnVTpgIcHyYmv4gL4UEr
-	 Q6WDjn5DWbUgng9r/NaTsRZagYxy9PYjZJUmpuculELyVB9eN6diazAJ8t1sfr2aHqshf
-	 BfFh2uDU/IrOoJjJCBFMdnIZ7l3Y6odeKfTHKoQEO5LooX1DmxdRO8KOwBO2tMYHToN4V
-	 4uJvn81uMPFstU06xEOABwDEsQbIDgFlICyzm4xNJ1XRGFLOnd2bBBUv5qTmSP9TbGrk6
-	 0m7CNy/fHzAYX73Qi3tdybwh0o3qGgvkNteYDkGoOXnpotDI1ubWoIjMWeGZrYTKQVQ==
+	bh=96gm2fEgP+pT2eaQeqkiPQM8Vhb3AOK/LM+XMIRSLbs=;
+	b=KExFRjOYSverl8ulfzaNbyXYUR6+dmw/+K2TScIYcCiw2umMrLz5M5bIuF++ZYOgHjWJ
+	 9oejz24M4mtE6sxX6Qmiaxw2b+6j+KfUjlUFMDcy1CEzN16pheS4EirRWAVbiuq305k6+
+	 eV+D4TsAfxvCo4NIhVk0NqM8MbDeQa+YmcZKr/MmL8zT6fd7RQgjUoQz9pB8EJDW9sZbO
+	 unO5ttppeK26PP7HhTdhlRu1p5cz2YnTN5oYExBREpoVuQCQIArEoesqxznSqfphK032z
+	 W1iCctK7T+oHQjX3VW13YM92NrjrvsDeVxnDJS2lsQZ4Y4a1sUtcZ8YjAS+QTh8kVcQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A6DD21F00AF9;
-	Fri, 18 Dec 2026 23:12:31 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 14E321F01550;
+	Fri, 18 Dec 2026 23:12:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635572;
-	bh=9itOyuxYIYho/ogi+C3FagIwAbfBGmCKp5qiVLY8+EE=;
+	s=k20260515; t=1797635568;
+	bh=96gm2fEgP+pT2eaQeqkiPQM8Vhb3AOK/LM+XMIRSLbs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=EouVHgfpW8klXPo5LBpmuOaTw0IbFG4VeT6hB0LLaPESiwB8JTVKkIUUde04she/7
-	 N/r7bhwibvBppBc+OQbO1C7voIY+N5IhIkj9JmZUSmN8gG2jUOjNsEkOBDdazxAZd/
-	 qdzTnwR+FXtGru+XZHKrBTWlSBRvlgqAo+2WOkub3Ers7gXkk9hmc5oiMKZY4kwhmh
-	 BIE8nr7LJKmYtDejoQSK8NdTHGC3642Z17a8yfC9/sU6DQneuCGuelnHUOSpkLmdF5
-	 /zb4dJOde7wgevSdpSTcJRXTO4hPQzEhIktdTB7+HB4yf8xJkErf/wHB7oPT8MDC5J
-	 rdjLRE1L6Kjzg==
+	b=S+dKwZbes9ThEtu5FEtMP9y3NoAxYZgx2LcT0fETtatsF5hhx0e2pe615trmVi5Md
+	 L9AkrX+xthRQcNrEucMgmT53H1jSR5ElA3Ajj4DJNUykOStchr/fB5sfhUUzxsLqd/
+	 bTfPB3je5RpH8UaUQHLQyw5VIfh+WW1nfN9PrzeDaP1NcUKIMiN78awZ6NxPyRrPCL
+	 2GWm4hxhVbj1jXdE0pAFjvzZf3wmnbloysxPmvu0TDUZjJ0C68OhJdgLbEf8PC7SEr
+	 VryzRwR95IIiIXkv5wBgYGyj1mndD7PMufbQjTSM2+0/hacnKcd3K0X8QHLZyYJA8p
+	 MDDdf3Pg4BCCA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5EC2A555C7;
-	Fri, 18 Dec 2026 23:12:23 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 81A53555DA;
+	Fri, 18 Dec 2026 23:12:24 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:12:05 +0200
-Subject: [PATCH v16 39/70] pmdomain: qcom: cpr3-gfx: add MSM8998 support
+Date: Sat, 19 Dec 2026 01:12:10 +0200
+Subject: [PATCH v16 44/70] pmdomain: qcom: cpr3-cpu: add MSM8996Pro support
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-39-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-44-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -116,16 +116,16 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
  linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=19336;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=15728;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=m6v2Zphd6N2H6ahLhsrriiWvkUU8tt8/3PuKSt7Zi/Y=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb246Oy2boPNlvPgGs3rQEStFmEMsxpJdsZgr
- tWP7PVwAJ6JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9uAAKCRCLPIo+Aiko
- 1cpXB/4v28LllpR0AZ+DYQcXW5pmYwAuhOy+cF73V+bJw1Tu4PeJnUmvuuCVJkpjJposwfp+qmV
- Et1EJ0GjraDzORVy0g70OW81947T2B5ji7G7EY5bl92KQGWRiTcCpt3u6J1Ia1eqahO7VqUHyrt
- BgNX3Bqf3RQL5l24zle7eGkn2ecpyEARvlAkwj0xT6hMkt3am+miEv2d3Vz99WVqoD2zuxpPjrF
- NAqZDOVGHnyfaKazMeAI2dhzjM8T0qxVng8QxGX0V+vPuJJf8aFB39dRg8c3G3R3RDGOSYdZe7+
- JNKRVCd1DcClLmTkI4ALoews8iH3bncVZojokTn/9FlBjyS+
+ bh=PZgFvzPb7hHz7StzQeKmfgBenUiYXB9FcNnDQQhWSNc=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb27Z8Q3aL4fqD6EobdDovG1X/mJAewzWd5Dt
+ sLTUuNpmjmJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9uwAKCRCLPIo+Aiko
+ 1ebnB/9CXmpMh1Q2MUKg+IykVCklxbpfWXWAMiQLm8AUsddZ7vbRyUqFJg7bk5GoQ2orHV/pyhM
+ 9gSwDOgC3SujcWCJxlTb/bPQhuayEBaJaTBQFnyvQ1MKLGMM4x1aOPOahhz9fcEECGniYp66OXp
+ 9cL8ikE+YBbnNQMaoPawhtKrazRi7uxuc5hA++JQTZzeFaZQHJQcLUSUMt7HpPETXKXiKJ+qORh
+ c8d7Cd884ZAD1m5VCtXdMKjBEUEh/CnQj4KL+jRBePRH7PjYWEl8lJjccqhHESZyJb+3riMJA3L
+ ZYPP3DX1xBFB3ULKAhfCq/0v3HQQ9qeUS9LulKCtkAzMyPLV
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -136,536 +136,449 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The MSM8998 GPU rail (PM8005 S1) is regulated by a CPR4 controller in
-software closed loop. The vendor kernel drives it with the same driver
-as the MSM8996 GFX CPR3, but it differs in a few ways:
+The CPU rail of MSM8996Pro stays at the voltage the bootloader left, as
+the CPU CPR3 driver only knows the MSM8996 tables.
 
-- the fuse reference voltages depend on the fusing revision;
-- the open-loop voltages are interpolated between the fuse corners;
-- every corner has its own floor and ceiling, and the ceiling depends
-  on the fusing revision;
-- fused closed-loop offsets adjust the target quotients of the upper
-  corners;
-- parts whose limitation fuse rules the closed loop out also run
-  without interpolation;
-- partially binned parts flag their lowest fuse corners in the init
-  voltage fuses, which then borrow the data of a higher fuse corner.
-  Other parts are forced to run every corner as the highest one. A
-  flagged fuse corner is given the lowest voltage its fuse can encode,
-  so that it cannot raise the corners above it;
-- the sensors count in another mode and repeat each measurement once;
-- there is no speed bin.
+Add the Pro ones, from the vendor driver. Apart from the tables, Pro
+differs in a few ways:
 
-Add those, following the vendor algorithm, together with the MSM8998
-data. The data is that of MSM8998 v2, so refuse older parts.
+ - the MinSVS fuse corner spans more corners from fusing revision 2 on;
+ - the TURBO fmax corner of the power cluster is not an operating point,
+   and the top corner runs above it at a speed bin specific rate;
+ - the CPU bus fabric has fused voltage offsets, from fusing revision 1
+   on, which move both its open-loop voltages and its target quotients;
+ - each cluster needs its own LDO headroom;
+ - the TZ does not park and recalibrate the CPU clocks, the hardware
+   recalibrates them after voltage changes once given the settling
+   delays.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/pmdomain/qcom/Kconfig    |  14 +-
- drivers/pmdomain/qcom/cpr3-gfx.c | 333 +++++++++++++++++++++++++++++++++++++--
- 2 files changed, 325 insertions(+), 22 deletions(-)
+ drivers/pmdomain/qcom/cpr3-cpu.c | 314 ++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 312 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/pmdomain/qcom/Kconfig b/drivers/pmdomain/qcom/Kconfig
-index 58a1703b3216..a2b6d8ba24d5 100644
---- a/drivers/pmdomain/qcom/Kconfig
-+++ b/drivers/pmdomain/qcom/Kconfig
-@@ -25,19 +25,19 @@ config QCOM_CPR3_GFX
- 	tristate "Qualcomm Core Power Reduction v3 (GFX) driver"
- 	depends on (ARCH_QCOM || COMPILE_TEST) && HAS_IOMEM
- 	depends on QCOM_SMEM
--	default MSM_MMCC_8996
-+	default MSM_MMCC_8996 || MSM_GPUCC_8998
- 	select MFD_SYSCON
- 	select PM_GENERIC_DOMAINS
- 	select PM_GENERIC_DOMAINS_OF
- 	select PM_OPP
- 	select QCOM_CPR_COMMON
- 	help
--	  Say Y here to enable support for the CPR3 controller of the GPU
--	  rail on MSM8996 and MSM8996Pro. It sets the GFX supply voltage of
--	  each GPU performance level from the open-loop voltages fused into
--	  the part, keeping the memory accelerator setting in step with it,
--	  and lowers it further in closed loop when the controller clocks and
--	  interrupt are described.
-+	  Say Y here to enable support for the CPR3 and CPR4 controllers of
-+	  the GPU rail on MSM8996, MSM8996Pro and MSM8998. It sets the GFX
-+	  supply voltage of each GPU performance level from the open-loop
-+	  voltages fused into the part, keeping the memory accelerator setting
-+	  in step with it, and lowers it further in closed loop when the
-+	  controller clocks and interrupt are described.
+diff --git a/drivers/pmdomain/qcom/cpr3-cpu.c b/drivers/pmdomain/qcom/cpr3-cpu.c
+index af7799d58047..f27b66e925e4 100644
+--- a/drivers/pmdomain/qcom/cpr3-cpu.c
++++ b/drivers/pmdomain/qcom/cpr3-cpu.c
+@@ -43,6 +43,10 @@
+ #define APCC_APM_SWITCH_TIMEOUT_US		10
  
- config QCOM_CPRH
- 	tristate "Qualcomm Core Power Reduction Hardened (CPRh) support"
-diff --git a/drivers/pmdomain/qcom/cpr3-gfx.c b/drivers/pmdomain/qcom/cpr3-gfx.c
-index 6fb4435f3e64..d0322ac87121 100644
---- a/drivers/pmdomain/qcom/cpr3-gfx.c
-+++ b/drivers/pmdomain/qcom/cpr3-gfx.c
-@@ -70,6 +70,10 @@ struct cpr_thread_desc {
+ #define APCC_MEM_ACC				0xc0
++#define APCC_RECAL_CPR_DLY			0xc8
++#define APCC_RECAL_CPR_DLY_SETTING		0x00000000
++#define APCC_RECAL_VCTL_DLY			0xd0
++#define APCC_RECAL_VCTL_DLY_SETTING		0x800003ff
  
- #define CPR_GFX_OFFSET_FUSE_STEP		10000
+ #define QCOM_APCC_CLK_SMC			0xc4000020
+ #define QCOM_APCC_CLK_ASSERT			0
+@@ -52,6 +56,7 @@
+ #define CPR3_CPU_NUM_FUSE_CORNERS		5
+ #define CPR3_CPU_NUM_FUSE_REVS			8
+ #define CPR3_CPU_NUM_SPEED_BINS			4
++#define CPR3_CPU_MAX_OFFSET_SEGMENTS		3
  
-+#define CPR_GFX_BINNING_NEXT_CORNER		0xf
-+#define CPR_GFX_BINNING_SAFE_CORNER		0xe
-+#define CPR_GFX_BINNING_MAX_FUSE_CORNER		1
-+
- #define CPR_GFX_AGING_TRIES			5
- 
- struct cpr_cl_corner_data {
-@@ -135,7 +139,19 @@ struct cpr_gfx_aging_desc {
-  * @vreg_step_fixed:      regulator step in uV when it cannot be queried
-  * @threads:              per-thread parameters
-  * @oloop_adjust:         per fusing-revision-group open-loop adjustments
-- * @rev_group:            fusing revision to @oloop_adjust row
-+ * @ref_uV:               per fusing-revision-group fuse reference voltages,
-+ *                        NULL to use the ones of the thread
-+ * @rev_group:            fusing revision to @oloop_adjust, @ref_uV and
-+ *                        @ceiling row
-+ * @num_corners:          number of corners in @ceiling and @floor
-+ * @ceiling:              per rev-group, per corner ceiling voltages, NULL to
-+ *                        use the fuse corner maximum
-+ * @floor:                per corner floor voltages, NULL to use the fuse
-+ *                        corner minimum
-+ * @interpolate:          interpolate the open-loop voltages between fuse
-+ *                        corners
-+ * @partial_binning:      the lowest init voltage fuses flag partially binned
-+ *                        parts
-  * @cl:                   closed-loop parameters, NULL for open-loop only
-  * @aging:                silicon aging compensation parameters
+ #define CPR3_CPU_LIMITATION_UNSUPPORTED		2
+ #define CPR3_CPU_LIMITATION_NO_CPR		3
+@@ -121,6 +126,7 @@ struct cpr3_cpu_vadj {
+  * @cluster:           index of the cluster in the APCC
+  * @mem_acc_mask:      accelerator selector bits of the cluster memories
+  * @mem_acc_low:       their value below the threshold
++ * @voltage_offset:    the fused voltage offsets apply to the domain
   */
-@@ -143,13 +159,19 @@ struct cpr_desc {
- 	u32			min_soc_version;
- 	unsigned int		num_threads;
- 	const int		(*oloop_adjust)[CPR_GFX_NUM_FUSE_CORNERS];
-+	const int		(*ref_uV)[CPR_GFX_NUM_FUSE_CORNERS];
- 	u8			rev_group[CPR_GFX_NUM_FUSE_REVS];
-+	unsigned int		num_corners;
-+	const int		*ceiling;
-+	const int		*floor;
- 	u32			cpr_base_voltage;
- 	u32			cpr_max_voltage;
- 	u16			vreg_step_fixed;
- 	const struct cpr_thread_desc **threads;
- 	const struct cpr_cl_desc *cl;
- 	struct cpr_gfx_aging_desc aging;
-+	bool			interpolate;
-+	bool			partial_binning;
+ struct cpr3_cpu_domain_desc {
+ 	unsigned int thread;
+@@ -142,6 +148,7 @@ struct cpr3_cpu_domain_desc {
+ 	unsigned int cluster;
+ 	u32 mem_acc_mask;
+ 	u32 mem_acc_low;
++	bool voltage_offset;
  };
  
- struct cpr_drv;
-@@ -175,6 +197,8 @@ struct cpr_drv {
- 	struct regmap		*tcsr;
- 	u32			fusing_rev;
- 	u32			limitation;
-+	u32			force_highest_corner;
-+	u32			init_fuse[CPR_GFX_NUM_FUSE_CORNERS];
- 	int			offset_uV[CPR_GFX_NUM_FUSE_CORNERS];
- 	u32			last_uV;
- 	int			fuse_level_set;
-@@ -478,6 +502,14 @@ static int cpr_set_performance_state(struct generic_pm_domain *domain,
- 	return ret;
- }
- 
-+static bool cpr_gfx_partially_binned(struct cpr_drv *drv, unsigned int fnum)
-+{
-+	return drv->desc->partial_binning &&
-+	       fnum <= CPR_GFX_BINNING_MAX_FUSE_CORNER &&
-+	       (drv->init_fuse[fnum] == CPR_GFX_BINNING_NEXT_CORNER ||
-+		drv->init_fuse[fnum] == CPR_GFX_BINNING_SAFE_CORNER);
-+}
-+
  /**
-  * cpr_fuse_corner_init() - Calculate fuse corner table
-  * @thread: Structure holding CPR thread-specific parameters
-@@ -513,6 +545,25 @@ static int cpr_fuse_corner_init(struct cpr_thread *thread)
- 		if (ret)
- 			return ret;
+@@ -184,6 +191,14 @@ struct cpr3_cpu_ldo_desc {
+  * @mem_acc_low:        accelerator selector value below the threshold
+  * @tz_clk_ctrl:        the CPU clocks must be parked by the TZ across APM
+  *                      switches and recalibrated after voltage changes
++ * @hw_recal:           the hardware recalibrates the CPU clocks after voltage
++ *                      changes once given the settling delays
++ * @voltage_offset_bits: per fuse corner bit-widths of the segments of the
++ *                      fused voltage offset, least significant first, NULL
++ *                      for none
++ * @voltage_offset_min_rev: lowest fusing revision with voltage offsets
++ * @voltage_offset_step: voltage in uV per step of the fused voltage offsets
++ * @voltage_offset_width: bit-width of the fused voltage offsets
+  * @ldo:                CPU cluster LDO parameters
+  */
+ struct cpr3_cpu_desc {
+@@ -213,6 +228,11 @@ struct cpr3_cpu_desc {
+ 	u32 mem_acc_mask;
+ 	u32 mem_acc_low;
+ 	bool tz_clk_ctrl;
++	bool hw_recal;
++	const u8 (*voltage_offset_bits)[CPR3_CPU_MAX_OFFSET_SEGMENTS];
++	u32 voltage_offset_min_rev;
++	int voltage_offset_step;
++	int voltage_offset_width;
+ 	struct cpr3_cpu_ldo_desc ldo;
+ };
  
-+		ret = nvmem_cell_read_variable_le_u32(drv->dev,
-+						      cpr_fuse->init_voltage,
-+						      &drv->init_fuse[i]);
-+		if (ret)
-+			return ret;
+@@ -275,6 +295,7 @@ struct cpr3_cpu_drv {
+ 	u32 fusing_rev;
+ 	u32 limitation;
+ 	u32 partial_binning;
++	int voltage_offset_uV[CPR3_CPU_NUM_FUSE_CORNERS];
+ 
+ 	struct cpr3_cpu_thread *threads;
+ 	struct cpr3_cpu_domain *domains;
+@@ -762,6 +783,10 @@ static void cpr3_cpu_corner_voltages(struct cpr3_cpu_domain *dom,
+ 					  cpr3_cpu_ref_uV(drv, i)) +
+ 			     ddesc->oloop_fuse_adjust[drv->fusing_rev][i];
+ 
++	if (ddesc->voltage_offset)
++		for (i = 0; i < CPR3_CPU_NUM_FUSE_CORNERS; i++)
++			fuse_uV[i] += drv->voltage_offset_uV[i];
 +
-+		/*
-+		 * A partial binning flag would otherwise raise the higher fuse
-+		 * corners through the monotonicity below: use the lowest
-+		 * voltage the fuse can encode instead.
-+		 */
-+		if (cpr_gfx_partially_binned(drv, i)) {
-+			fuse->fused_uV = fdata->ref_uV + fdata->volt_oloop_adjust -
-+				(BIT(desc->init_voltage_width - 1) - 1) *
-+				desc->init_voltage_step;
-+			fuse->uV = clamp(roundup(fuse->fused_uV, (int)drv->vreg_step),
-+					 fuse->min_uV, fuse->max_uV);
-+		}
-+
- 		/* Re-check if corner voltage range is supported by regulator */
- 		ret = cpr_check_vreg_constraints(drv->dev, drv->vreg, fuse);
- 		if (ret)
-@@ -521,6 +572,8 @@ static int cpr_fuse_corner_init(struct cpr_thread *thread)
- 		/* Open-loop voltages must not decrease with the corner */
- 		if (fuse->uV < prev_fuse->uV)
- 			fuse->uV = prev_fuse->uV;
-+		if (fuse->fused_uV < prev_fuse->fused_uV)
-+			fuse->fused_uV = prev_fuse->fused_uV;
+ 	fuse_uV[CPR3_CPU_FC_LOWSVS] = fuse_uV[CPR3_CPU_FC_SVS];
+ 	for (i = 1; i < CPR3_CPU_NUM_FUSE_CORNERS; i++)
+ 		fuse_uV[i] = max(fuse_uV[i], fuse_uV[i - 1]);
+@@ -828,15 +853,19 @@ static void cpr3_cpu_corner_quots(struct cpr3_cpu_domain *dom, const int *fmax,
+ 	const struct cpr3_cpu_desc *desc = drv->desc;
+ 	const struct cpr3_cpu_domain_desc *ddesc = dom->desc;
+ 	const struct cpr3_cpu_fuses *f = &drv->threads[ddesc->thread].fuses;
+-	const int *adj = ddesc->cloop_fuse_adjust[drv->fusing_rev];
++	int adj[CPR3_CPU_NUM_FUSE_CORNERS];
+ 	int quot_low[CPR3_CPU_NUM_FUSE_CORNERS], quot_high[CPR3_CPU_NUM_FUSE_CORNERS];
+ 	int scale[CPR3_CPU_NUM_FUSE_CORNERS];
+ 	struct cpr3_cpu_corner *c = dom->corners;
+ 	unsigned int i, j, n = dom->num_corners;
+ 	int quot;
  
- 		prev_fuse = fuse;
+-	for (i = 0; i < CPR3_CPU_NUM_FUSE_CORNERS; i++)
++	for (i = 0; i < CPR3_CPU_NUM_FUSE_CORNERS; i++) {
+ 		scale[i] = desc->ro_scale[i][f->ro_sel[i]];
++		adj[i] = ddesc->cloop_fuse_adjust[drv->fusing_rev][i];
++		if (ddesc->voltage_offset)
++			adj[i] += drv->voltage_offset_uV[i];
++	}
  
-@@ -622,6 +675,82 @@ static void cpr_cl_apply_offsets(struct cpr_thread *thread)
- 	}
+ 	quot_high[CPR3_CPU_FC_MINSVS] = f->quot[CPR3_CPU_FC_MINSVS] +
+ 		cpr_quot_adjustment(scale[CPR3_CPU_FC_MINSVS],
+@@ -1395,6 +1424,52 @@ static int cpr3_cpu_read_fuses(struct cpr3_cpu_drv *drv, unsigned int tid,
+ 	return 0;
  }
  
 +/*
-+ * Copy the voltages, target quotients and fuse corner, which selects the
-+ * mem-acc setting, of corner @src over corner @dst, keeping its frequency.
++ * The voltage offsets are sign-magnitude numbers whose bits are scattered
++ * over several fuse rows.
 + */
-+static void cpr_gfx_copy_corner(struct cpr_corner *dst,
-+				const struct cpr_corner *src)
++static int cpr3_cpu_read_voltage_offsets(struct cpr3_cpu_drv *drv)
 +{
-+	dst->corner.fuse_corner = src->corner.fuse_corner;
-+	dst->corner.uV = src->corner.uV;
-+	dst->corner.min_uV = src->corner.min_uV;
-+	dst->corner.max_uV = src->corner.max_uV;
-+	dst->last_uV = src->last_uV;
-+	dst->cl_floor_uV = src->cl_floor_uV;
-+	dst->ro_mask = src->ro_mask;
-+	memcpy(dst->quot, src->quot, sizeof(dst->quot));
-+}
++	const struct cpr3_cpu_desc *desc = drv->desc;
++	unsigned int fc, i;
++	int ret;
 +
-+/*
-+ * Parts which cannot run at the lowest voltages either run every corner
-+ * with the parameters of the highest one, or flag the lowest fuse corners
-+ * in their init voltage fuses: NEXT takes the quotients of the next fuse
-+ * corner, SAFE those of the next one without a flag, and both take the
-+ * voltages of the latter.
-+ */
-+static void cpr_gfx_binning_override(struct cpr_thread *thread,
-+				     const unsigned int *fmax)
-+{
-+	struct cpr_drv *drv = thread->drv;
-+	struct cpr_corner *corners = thread->corners;
-+	unsigned int f, j, low, high, safe, src, c, max_fc;
++	if (!desc->voltage_offset_bits ||
++	    drv->fusing_rev < desc->voltage_offset_min_rev)
++		return 0;
 +
-+	if (drv->force_highest_corner) {
-+		for (c = 0; c < thread->num_corners - 1; c++)
-+			cpr_gfx_copy_corner(&corners[c],
-+					    &corners[thread->num_corners - 1]);
-+		return;
-+	}
++	for (fc = 0; fc < CPR3_CPU_NUM_FUSE_CORNERS; fc++) {
++		unsigned int shift = 0;
++		u32 val = 0;
 +
-+	if (!drv->desc->partial_binning)
-+		return;
++		for (i = 0; i < CPR3_CPU_MAX_OFFSET_SEGMENTS; i++) {
++			unsigned int bits = desc->voltage_offset_bits[fc][i];
++			char name[32];
++			u32 seg;
 +
-+	max_fc = min_t(unsigned int, CPR_GFX_BINNING_MAX_FUSE_CORNER,
-+		       thread->desc->num_fuse_corners - 2);
-+
-+	for (f = 0; f <= max_fc; f++) {
-+		if (!cpr_gfx_partially_binned(drv, f))
-+			continue;
-+
-+		for (j = f + 1; j <= max_fc; j++)
-+			if (!cpr_gfx_partially_binned(drv, j))
++			if (!bits)
 +				break;
-+		safe = j;
-+		src = drv->init_fuse[f] == CPR_GFX_BINNING_NEXT_CORNER ?
-+		      f + 1 : safe;
 +
-+		/* The OPP table stops before the corners to copy from */
-+		if (!fmax[f + 1] || !fmax[safe])
-+			break;
++			snprintf(name, sizeof(name), "cpr_voltage_offset%u_%u",
++				 fc + 1, i);
++			ret = nvmem_cell_read_variable_le_u32(drv->dev, name, &seg);
++			if (ret)
++				return ret;
 +
-+		low = f ? fmax[f] : 0;
-+		high = fmax[f + 1] - 1;
-+
-+		dev_info(drv->dev, "partial binning: corners %u-%u use quotients of %u, voltages of %u\n",
-+			 low, high, fmax[src], fmax[safe]);
-+
-+		for (c = low; c <= high; c++) {
-+			cpr_gfx_copy_corner(&corners[c], &corners[fmax[src]]);
-+			corners[c].corner.uV = corners[fmax[safe]].corner.uV;
-+			corners[c].corner.min_uV = corners[fmax[safe]].corner.min_uV;
-+			corners[c].corner.max_uV = corners[fmax[safe]].corner.max_uV;
-+			corners[c].last_uV = corners[fmax[safe]].last_uV;
-+			corners[c].cl_floor_uV = corners[fmax[safe]].cl_floor_uV;
++			val |= (seg & GENMASK(bits - 1, 0)) << shift;
++			shift += bits;
 +		}
++
++		drv->voltage_offset_uV[fc] = cpr_fused_uV(val,
++							  desc->voltage_offset_width,
++							  desc->voltage_offset_step, 0);
++		dev_dbg(drv->dev, "fuse corner %u voltage offset %d uV\n", fc,
++			drv->voltage_offset_uV[fc]);
 +	}
++
++	return 0;
 +}
 +
- static void cpr_gfx_corner_aging(struct cpr_thread *thread)
+ static int cpr3_cpu_read_hw_state(struct cpr3_cpu_drv *drv)
  {
- 	struct cpr_drv *drv = thread->drv;
-@@ -659,14 +788,16 @@ static int cpr3_corner_init(struct cpr_thread *thread)
- {
- 	struct cpr_drv *drv = thread->drv;
- 	const struct cpr_desc *desc = drv->desc;
--	struct fuse_corner *fuse;
-+	struct fuse_corner *fuse, *prev_fuse;
- 	struct cpr_corner *corner, *prev_corner, *end;
- 	struct corner_data *cdata __free(kfree) = NULL;
-+	unsigned int fmax[CPR_GFX_NUM_FUSE_CORNERS] = { };
- 	const struct cpr_thread_desc *tdesc = thread->desc;
- 	struct dev_pm_opp *opp;
- 	unsigned long freq;
--	unsigned int fnum;
--	int i, level;
-+	unsigned int fnum, group;
-+	int i, level, prev_uV = 0;
-+	bool interpolate;
+ 	const struct cpr3_cpu_desc *desc = drv->desc;
+@@ -1468,6 +1543,11 @@ static int cpr3_cpu_debug_state_show(struct seq_file *s, void *unused)
+ 	seq_printf(s, "speed bin %u, fusing rev %u, limitation %u, partial binning %u\n",
+ 		   drv->speed_bin, drv->fusing_rev, drv->limitation,
+ 		   drv->partial_binning);
++	if (drv->desc->voltage_offset_bits)
++		seq_printf(s, "voltage offsets %d %d %d %d %d uV\n",
++			   drv->voltage_offset_uV[0], drv->voltage_offset_uV[1],
++			   drv->voltage_offset_uV[2], drv->voltage_offset_uV[3],
++			   drv->voltage_offset_uV[4]);
  
- 	corner = thread->corners;
- 	prev_corner = &thread->corners[0];
-@@ -721,24 +852,50 @@ static int cpr3_corner_init(struct cpr_thread *thread)
- 		return -EINVAL;
+ 	for (t = 0; t < drv->desc->loop.num_threads; t++) {
+ 		const struct cpr3_cpu_fuses *f = &drv->threads[t].fuses;
+@@ -1671,10 +1751,21 @@ static int cpr3_cpu_probe(struct platform_device *pdev)
+ 			return ret;
  	}
  
-+	if (desc->num_corners && thread->num_corners > desc->num_corners) {
-+		dev_err(drv->dev, "%d corners, only %u described\n",
-+			thread->num_corners, desc->num_corners);
-+		return -EINVAL;
-+	}
-+
-+	group = desc->rev_group[min_t(u32, drv->fusing_rev,
-+				      CPR_GFX_NUM_FUSE_REVS - 1)];
-+	interpolate = desc->interpolate &&
-+		      drv->limitation != CPR_GFX_LIMITATION_NO_CPR;
-+
- 	for (i = 0; corner <= end; corner++, i++) {
-+		int uV, floor, ceiling;
-+
- 		fnum = cdata[i].fuse_corner;
- 		fuse = &thread->fuse_corners[fnum];
-+		prev_fuse = fnum ? &thread->fuse_corners[fnum - 1] : NULL;
-+		fmax[fnum] = i;
- 
- 		corner->corner.fuse_corner = fuse;
- 		corner->corner.freq = cdata[i].freq;
--		corner->corner.uV = fuse->uV;
- 
--		corner->corner.max_uV = fuse->max_uV;
--		corner->corner.min_uV = fuse->min_uV;
--		corner->corner.uV = clamp(corner->corner.uV,
--					  corner->corner.min_uV,
--					  corner->corner.max_uV);
-+		if (interpolate && prev_fuse)
-+			uV = cpr_interpolate_linear(prev_fuse->max_freq,
-+						    prev_fuse->fused_uV,
-+						    fuse->max_freq, fuse->fused_uV,
-+						    corner->corner.freq);
-+		else
-+			uV = fuse->fused_uV;
- 
- 		/* Open-loop voltages must not decrease with the corner */
--		if (corner->corner.uV < prev_corner->corner.uV)
--			corner->corner.uV = prev_corner->corner.uV;
--
-+		if (i)
-+			uV = max(uV, prev_uV);
-+		prev_uV = uV;
-+
-+		floor = desc->floor ? desc->floor[i] : fuse->min_uV;
-+		ceiling = desc->ceiling ?
-+			  desc->ceiling[group * desc->num_corners + i] :
-+			  fuse->max_uV;
-+
-+		corner->corner.min_uV = floor;
-+		corner->corner.max_uV = ceiling;
-+		corner->corner.uV = clamp(roundup(uV, (int)drv->vreg_step),
-+					  floor, ceiling);
- 		corner->last_uV = corner->corner.uV;
- 
- 		if (desc->cl)
-@@ -754,6 +911,7 @@ static int cpr3_corner_init(struct cpr_thread *thread)
- 	if (desc->cl && desc->cl->offset_map)
- 		cpr_cl_apply_offsets(thread);
- 
-+	cpr_gfx_binning_override(thread, fmax);
- 	cpr_gfx_corner_aging(thread);
- 
- 	return 0;
-@@ -1069,6 +1227,142 @@ static const struct cpr_acc_desc msm8996pro_gfx_cpr_acc_desc = {
- 	.acc_desc = &msm8996_gfx_acc_desc,
- };
- 
-+/* Rows: fusing rev 0, revs 1+ */
-+static const int msm8998_gfx_ref_uV[][CPR_GFX_NUM_FUSE_CORNERS] = {
-+	{ 616000, 740000, 828000, 1024000 },
-+	{ 516000, 628000, 752000,  924000 },
-+};
-+
-+static const int msm8998_gfx_oloop_adjust[][CPR_GFX_NUM_FUSE_CORNERS] = {
-+	{ 60000, 0, 0, 0 },
-+	{ 60000, 0, 0, 0 },
-+};
-+
-+static const int msm8998_gfx_ceiling[] = {
-+	716000, 716000, 772000, 880000, 908000, 948000, 1016000, 1088000,
-+	724000, 724000, 772000, 832000, 916000, 968000, 1024000, 1088000,
-+};
-+
-+static const int msm8998_gfx_floor[] = {
-+	524000, 524000, 532000, 584000, 632000, 672000, 712000, 756000,
-+};
-+
-+static const u8 msm8998_gfx_level_fuse_corner[] = { 0, 1, 1, 2, 2, 3, 3, 3 };
-+
-+static const struct cpr_thread_desc msm8998_gfx_thread_gfx = {
-+	.level_fuse_corner = msm8998_gfx_level_fuse_corner,
-+	.num_levels = ARRAY_SIZE(msm8998_gfx_level_fuse_corner),
-+	.init_voltage_step = 10000,
-+	.init_voltage_width = 5,
-+	.num_fuse_corners = 4,
-+	.fuse_corner_data = (struct gfx_fuse_corner_data[]){
-+		{ .fcd = { .min_uV = 524000, .max_uV = 1088000, .quot_scale = 1 } },
-+		{ .fcd = { .min_uV = 524000, .max_uV = 1088000, .quot_scale = 1 } },
-+		{ .fcd = { .min_uV = 524000, .max_uV = 1088000, .quot_scale = 1 } },
-+		{ .fcd = { .min_uV = 524000, .max_uV = 1088000, .quot_scale = 1 } },
-+	},
-+};
-+
-+static const struct cpr_cl_corner_data msm8998_gfx_cl_corners[] = {
-+	/* 180 MHz */
-+	{ { [4] = 331, [5] = 357, [14] = 115 } },
-+	/* 257 MHz */
-+	{ { [4] = 467, [5] = 500, [14] = 199 } },
-+	/* 342 MHz */
-+	{ { [4] = 628, [5] = 665, [14] = 290 } },
-+	/* 414 MHz */
-+	{ { [4] = 762, [5] = 805, [14] = 397 } },
-+	/* 515 MHz */
-+	{ { [4] = 964, [5] = 1013, [10] = 1143, [12] = 1138, [13] = 1055 } },
-+	/* 596 MHz */
-+	{ { [10] = 1306, [12] = 1289, [13] = 1168 } },
-+	/* 670 MHz */
-+	{ { [10] = 1468, [12] = 1429, [13] = 1256 } },
-+	/* 710 MHz */
-+	{ { [10] = 1627, [12] = 1578, [13] = 1353 } },
-+};
-+
-+static const int msm8998_gfx_cl_ro_scale[CPR3_RO_COUNT] = {
-+	[4] = 2377, [5] = 2571, [10] = 2168, [12] = 2209, [13] = 1849, [14] = 1997,
-+};
-+
-+static const int msm8998_gfx_cl_volt_adjust[] = {
-+	90000, 38000, 28000, 8000, 0, 29000, 11000, 0,
-+};
-+
-+static const u8 msm8998_gfx_cl_rev_group[CPR_GFX_NUM_FUSE_REVS] = { };
-+
-+static const int msm8998_gfx_cl_floor_range[] = {
-+	40000, 40000, 40000, 40000, 40000, 40000, 50000, 50000,
-+};
-+
-+static const u8 msm8998_gfx_cl_offset_map[] = {
-+	0, 0, 0, 0, 1, 2, 3, 4,
-+};
-+
-+static const struct cpr3_loop_desc msm8998_gfx_cl_loop = {
-+	.clock_rate = 19200000,
-+	.sensor_time = 1000,
-+	.loop_time = 5000000,
-+	.idle_clocks = 15,
-+	.step_quot_min = 8,
-+	.step_quot_max = 12,
-+	.count_mode = CPR3_CPR_CTL_COUNT_MODE_ALL_AT_ONCE_MIN,
-+	.count_repeat = 1,
-+	.num_threads = 1,
-+	.threads = &cpr_gfx_cl_thread,
-+};
-+
-+static const struct cpr_cl_desc msm8998_gfx_cl_desc = {
-+	.loop = &msm8998_gfx_cl_loop,
-+	.corners = msm8998_gfx_cl_corners,
-+	.num_corners = ARRAY_SIZE(msm8998_gfx_cl_corners),
-+	.ro_scale = msm8998_gfx_cl_ro_scale,
-+	.volt_adjust = msm8998_gfx_cl_volt_adjust,
-+	.rev_group = msm8998_gfx_cl_rev_group,
-+	.floor_range = msm8998_gfx_cl_floor_range,
-+	.offset_map = msm8998_gfx_cl_offset_map,
-+	.offset_width = { 4, 4, 4, 4 },
-+};
-+
-+static const struct cpr_desc msm8998_gfx_cpr_desc = {
-+	.min_soc_version = SOCINFO_VERSION(2, 0),
-+	.num_threads = 1,
-+	.cpr_base_voltage = 524000,
-+	.cpr_max_voltage = 1088000,
-+	.vreg_step_fixed = 4000,
-+	.oloop_adjust = msm8998_gfx_oloop_adjust,
-+	.ref_uV = msm8998_gfx_ref_uV,
-+	.rev_group = { 0, 1, 1, 1, 1, 1, 1, 1 },
-+	.num_corners = ARRAY_SIZE(msm8998_gfx_floor),
-+	.ceiling = msm8998_gfx_ceiling,
-+	.floor = msm8998_gfx_floor,
-+	.interpolate = true,
-+	.partial_binning = true,
-+	.cl = &msm8998_gfx_cl_desc,
-+	.threads = (const struct cpr_thread_desc *[]) {
-+		&msm8998_gfx_thread_gfx,
-+	},
-+};
-+
-+/* GFX mem-acc selector bit, TCSR offset 0xf004 (0x1fcf004) */
-+static const struct reg_sequence msm8998_gfx_acc_settings[] = {
-+	{ 0xf004, 0x1 },	/* fuse corner 0 */
-+	{ 0xf004, 0x1 },	/* fuse corner 1 */
-+	{ 0xf004, 0x0 },	/* fuse corner 2 */
-+	{ 0xf004, 0x0 },	/* fuse corner 3 */
-+};
-+
-+static const struct acc_desc msm8998_gfx_acc_desc = {
-+	.settings = msm8998_gfx_acc_settings,
-+	.num_regs_per_fuse = 1,
-+};
-+
-+static const struct cpr_acc_desc msm8998_gfx_cpr_acc_desc = {
-+	.cpr_desc = &msm8998_gfx_cpr_desc,
-+	.acc_desc = &msm8998_gfx_acc_desc,
-+};
-+
- static void cpr_pd_detach_dev(struct generic_pm_domain *domain,
- 			      struct device *dev)
- {
-@@ -1209,9 +1503,12 @@ static int cpr_thread_init(struct cpr_drv *drv, int tid)
- 
- 	rev_group = desc->rev_group[min_t(u32, drv->fusing_rev,
- 					  CPR_GFX_NUM_FUSE_REVS - 1)];
--	for (i = 0; i < tdesc->num_fuse_corners; i++)
-+	for (i = 0; i < tdesc->num_fuse_corners; i++) {
- 		fdata[i].fcd.volt_oloop_adjust =
- 			desc->oloop_adjust[rev_group][i];
-+		if (desc->ref_uV)
-+			fdata[i].fcd.ref_uV = desc->ref_uV[rev_group][i];
-+	}
- 
- 	thread->fdata = fdata;
- 	thread->fuse_corners = devm_kcalloc(drv->dev,
-@@ -1521,6 +1818,11 @@ static int cpr_probe(struct platform_device *pdev)
- 	if (drv->limitation == CPR_GFX_LIMITATION_UNSUPPORTED)
- 		return dev_err_probe(dev, -EPERM, "unsupported part\n");
- 
-+	ret = nvmem_cell_read_variable_le_u32(dev, "cpr_force_highest_corner",
-+					      &drv->force_highest_corner);
-+	if (ret && ret != -ENOENT)
++	ret = cpr3_cpu_read_voltage_offsets(drv);
++	if (ret)
 +		return ret;
 +
- 	if (desc->cl && desc->cl->offset_map) {
- 		ret = cpr_gfx_read_offsets(drv);
+ 	ret = cpr3_cpu_read_hw_state(drv);
+ 	if (ret)
+ 		return ret;
+ 
++	if (desc->hw_recal) {
++		regmap_write(drv->apcc, APCC_RECAL_CPR_DLY,
++			     APCC_RECAL_CPR_DLY_SETTING);
++		regmap_write(drv->apcc, APCC_RECAL_VCTL_DLY,
++			     APCC_RECAL_VCTL_DLY_SETTING);
++	}
++
+ 	if (drv->limitation != CPR3_CPU_LIMITATION_NO_CPR) {
+ 		ret = cpr3_cpu_cl_init(pdev, drv, base);
  		if (ret)
-@@ -1560,6 +1862,7 @@ static int cpr_probe(struct platform_device *pdev)
- static const struct of_device_id cpr3_match_table[] = {
- 	{ .compatible = "qcom,msm8996-cpr3-gfx", .data = &msm8996_gfx_cpr_acc_desc },
- 	{ .compatible = "qcom,msm8996pro-cpr3-gfx", .data = &msm8996pro_gfx_cpr_acc_desc },
-+	{ .compatible = "qcom,msm8998-cpr4-gfx", .data = &msm8998_gfx_cpr_acc_desc },
+@@ -1979,8 +2070,227 @@ static const struct cpr3_cpu_desc msm8996_cpu_desc = {
+ 	},
+ };
+ 
++static const int msm8996pro_pwrcl_oloop_fuse_adjust[][CPR3_CPU_NUM_FUSE_CORNERS] = {
++	{ -45000, 0, 0, -25000, 0 },
++	{ }, { }, { }, { }, { }, { }, { },
++};
++
++static const int msm8996pro_pwrcl_cloop_fuse_adjust[][CPR3_CPU_NUM_FUSE_CORNERS] = {
++	{ -55000, -25000,  -5000, -20000, -15000 },
++	{      0, -15000, -15000, -15000, -15000 },
++	{      0, -15000, -15000, -15000, -15000 },
++	{      0, -15000, -15000, -15000, -15000 },
++	{      0, -15000, -15000, -15000, -15000 },
++	{      0, -15000, -15000, -15000, -15000 },
++	{      0, -15000, -15000, -15000, -15000 },
++	{      0, -15000, -15000, -15000, -15000 },
++};
++
++static const int msm8996pro_perfcl_oloop_fuse_adjust[][CPR3_CPU_NUM_FUSE_CORNERS] = {
++	{ -45000, 0, 15000, -20000, 0 },
++	{ }, { }, { }, { }, { }, { }, { },
++};
++
++static const int msm8996pro_perfcl_cloop_fuse_adjust[][CPR3_CPU_NUM_FUSE_CORNERS] = {
++	{ -55000, -20000,  15000, -15000, -10000 },
++	{      0, -10000, -15000,      0, -10000 },
++	{      0, -10000, -15000,      0, -10000 },
++	{      0, -10000, -15000,      0, -10000 },
++	{      0, -10000, -15000,      0, -10000 },
++	{      0, -10000, -15000,      0, -10000 },
++	{      0, -10000, -15000,      0, -10000 },
++	{      0, -10000, -15000,      0, -10000 },
++};
++
++static const int msm8996pro_cbf_oloop_fuse_adjust[][CPR3_CPU_NUM_FUSE_CORNERS] = {
++	{ -40000, 0, 0, -10000, -50000 },
++	{      0, 0, 0,  15000,      0 },
++	{      0, 0, 0,  15000,      0 },
++	{      0, 0, 0,  15000,      0 },
++	{      0, 0, 0,  15000,      0 },
++	{      0, 0, 0,  15000,      0 },
++	{      0, 0, 0,  15000,      0 },
++	{      0, 0, 0,  15000,      0 },
++};
++
++static const int msm8996pro_cbf_cloop_fuse_adjust[][CPR3_CPU_NUM_FUSE_CORNERS] = {
++	{ -45000, -25000, 10000, -10000, -40000 },
++	{ -15000, -10000,  5000,  20000,      0 },
++	{ -15000, -10000,  5000,  20000,      0 },
++	{ -15000, -10000,  5000,  20000,      0 },
++	{ -15000, -10000,  5000,  20000,      0 },
++	{ -15000, -10000,  5000,  20000,      0 },
++	{ -15000, -10000,  5000,  20000,      0 },
++	{ -15000, -10000,  5000,  20000,      0 },
++};
++
++/* The MinSVS fuse corner spans several corners from fusing revision 2 on */
++static const struct cpr3_cpu_fmax_map msm8996pro_pwrcl_fmax_maps[] = {
++	{
++		.bins = BIT(0) | BIT(1) | BIT(2),
++		.fmax = { 1, 6, 9, 14, 19 },
++		.turbo_hz = 1785600000,
++	}, {
++		.bins = BIT(0) | BIT(1) | BIT(2),
++		.min_rev = 2,
++		.fmax = { 3, 6, 9, 14, 19 },
++		.turbo_hz = 1785600000,
++	},
++};
++
++static const struct cpr3_cpu_fmax_map msm8996pro_perfcl_fmax_maps[] = {
++	{ .bins = BIT(0), .fmax = { 1, 7, 10, 15, 27 } },
++	{ .bins = BIT(0), .min_rev = 2, .fmax = { 4, 7, 10, 15, 27 } },
++	{
++		.bins = BIT(1) | BIT(2),
++		.fmax = { 1, 7, 10, 15, 25 },
++		.turbo_hz = 2150400000,
++	}, {
++		.bins = BIT(1) | BIT(2),
++		.min_rev = 2,
++		.fmax = { 4, 7, 10, 15, 25 },
++		.turbo_hz = 2150400000,
++	},
++};
++
++static const struct cpr3_cpu_fmax_map msm8996pro_cbf_fmax_maps[] = {
++	{ .bins = BIT(0) | BIT(1) | BIT(2), .fmax = { 1, 4, 7, 14, 19 } },
++};
++
++static const int msm8996pro_pwrcl_vadj[] = {
++	-15000, -15000, -15000, -15000, -15000, -15000, -15000, -15000,
++	-15000, -17000, -19000, -21000, -23000, -25000, -26000, -27000,
++	-27000, -28000, -30000,
++};
++
++/* The top corner is above the TURBO fmax, at a speed bin specific rate */
++static const struct cpr3_cpu_vadj msm8996pro_pwrcl_bin_vadj[] = {
++	{ .bins = BIT(0), .level = 20, .oloop = 120000, .cloop = 110000 },
++	{ .bins = BIT(1), .level = 20, .oloop = 70000, .cloop = 60000 },
++};
++
++static const int msm8996pro_perfcl_vadj[] = {
++	-15000, -15000, -15000, -15000, -15000, -15000, -15000, -15000,
++	-15000, -15000, -17000, -19000, -21000, -23000, -25000, -25000,
++	-26000, -26000, -27000, -27000, -28000, -28000, -29000, -29000,
++	-30000, -30000, -30000,
++};
++
++static const struct cpr3_cpu_domain_desc msm8996pro_cpu_domains[] = {
++	/* Power cluster */
++	{
++		.thread = 0,
++		.pd_bypass_mask = 0x07,
++		.max_corners = { 20, 20, 19 },
++		.fmax_maps = msm8996pro_pwrcl_fmax_maps,
++		.num_fmax_maps = ARRAY_SIZE(msm8996pro_pwrcl_fmax_maps),
++		.vadj = msm8996pro_pwrcl_vadj,
++		.num_vadj = ARRAY_SIZE(msm8996pro_pwrcl_vadj),
++		.bin_vadj = msm8996pro_pwrcl_bin_vadj,
++		.num_bin_vadj = ARRAY_SIZE(msm8996pro_pwrcl_bin_vadj),
++		.oloop_fuse_adjust = msm8996pro_pwrcl_oloop_fuse_adjust,
++		.cloop_fuse_adjust = msm8996pro_pwrcl_cloop_fuse_adjust,
++		.oloop_min_diff = msm8996_cpu_oloop_min_diff,
++		.num_oloop_min_diff = ARRAY_SIZE(msm8996_cpu_oloop_min_diff),
++		.ldo_supply = "pwrcl-ldo",
++		.ldo_min_headroom_uV = 80000,
++		.cluster = 0,
++		.mem_acc_mask = GENMASK(1, 0),
++		.mem_acc_low = 2,
++	},
++	/* Performance cluster */
++	{
++		.thread = 1,
++		.pd_bypass_mask = 0xe0,
++		.max_corners = { 27, 25, 25 },
++		.fmax_maps = msm8996pro_perfcl_fmax_maps,
++		.num_fmax_maps = ARRAY_SIZE(msm8996pro_perfcl_fmax_maps),
++		.vadj = msm8996pro_perfcl_vadj,
++		.num_vadj = ARRAY_SIZE(msm8996pro_perfcl_vadj),
++		.oloop_fuse_adjust = msm8996pro_perfcl_oloop_fuse_adjust,
++		.cloop_fuse_adjust = msm8996pro_perfcl_cloop_fuse_adjust,
++		.oloop_min_diff = msm8996_cpu_oloop_min_diff,
++		.num_oloop_min_diff = ARRAY_SIZE(msm8996_cpu_oloop_min_diff),
++		.dynamic_floor_level = 1,
++		.ldo_supply = "perfcl-ldo",
++		.ldo_min_headroom_uV = 130000,
++		.cluster = 1,
++		.mem_acc_mask = GENMASK(3, 2),
++		.mem_acc_low = 2 << 2,
++	},
++	/* CPU bus fabric */
++	{
++		.thread = 0,
++		.pd_bypass_mask = 0x18,
++		.max_corners = { 19, 19, 19 },
++		.fmax_maps = msm8996pro_cbf_fmax_maps,
++		.num_fmax_maps = ARRAY_SIZE(msm8996pro_cbf_fmax_maps),
++		.oloop_fuse_adjust = msm8996pro_cbf_oloop_fuse_adjust,
++		.cloop_fuse_adjust = msm8996pro_cbf_cloop_fuse_adjust,
++		.voltage_offset = true,
++	},
++};
++
++static const u8 msm8996pro_voltage_offset_bits[][CPR3_CPU_MAX_OFFSET_SEGMENTS] = {
++	{ 3, 1 },
++	{ 2, 1, 1 },
++	{ 2, 2 },
++	{ 1, 3 },
++	{ 4 },
++};
++
++static const struct cpr3_cpu_desc msm8996pro_cpu_desc = {
++	.num_domains = ARRAY_SIZE(msm8996pro_cpu_domains),
++	.domains = msm8996pro_cpu_domains,
++	.num_speed_bins = 3,
++
++	.loop = {
++		.clock_rate = 19200000,
++		.sensor_time = 1000,
++		.loop_time = 5000000,
++		.up_down_delay = 3000,
++		.idle_clocks = 15,
++		.step_quot_min = 11,
++		.step_quot_max = 13,
++		.count_mode = CPR3_CPR_CTL_COUNT_MODE_ALL_AT_ONCE_MIN,
++		.count_repeat = 25,
++		.num_threads = ARRAY_SIZE(msm8996_cpu_threads),
++		.threads = msm8996_cpu_threads,
++	},
++	.clock_throttle = 0x20,
++
++	.init_voltage_step = 10000,
++	.init_voltage_width = 6,
++	.quot_offset_scale = 5,
++	.ref_uV = { 605000, 745000, 745000, 905000, 1140000 },
++	.ceiling_uV = { 670000, 670000, 745000, 905000, 1140000 },
++	.floor_uV = {
++		470000, 470000, 470000, 470000,
++		470000, 470000, 470000, 470000,
++	},
++	.range_uV = { 80000, 80000, 80000, 80000, 80000 },
++	.ro_scale = msm8996_cpu_ro_scale,
++
++	.vreg_step = 5000,
++	.apm_threshold_uV = 850000,
++	.mem_acc_threshold_uV = 700000,
++	.mem_acc_mask = GENMASK(4, 0),
++	.mem_acc_low = BIT(4) | (2 << 2) | 2,
++	.hw_recal = true,
++	.voltage_offset_bits = msm8996pro_voltage_offset_bits,
++	.voltage_offset_min_rev = 1,
++	.voltage_offset_step = 10000,
++	.voltage_offset_width = 4,
++	.ldo = {
++		.max_headroom_uV = 470000,
++		.min_uV = 545000,
++		.max_uV = 890000,
++	},
++};
++
+ static const struct of_device_id cpr3_cpu_match_table[] = {
+ 	{ .compatible = "qcom,msm8996-cpr3-cpu", .data = &msm8996_cpu_desc },
++	{ .compatible = "qcom,msm8996pro-cpr3-cpu", .data = &msm8996pro_cpu_desc },
  	{ }
  };
- MODULE_DEVICE_TABLE(of, cpr3_match_table);
-@@ -1579,5 +1882,5 @@ static int __init cpr3_init(void)
- }
- arch_initcall(cpr3_init);
- 
--MODULE_DESCRIPTION("MSM8996 GFX Core Power Reduction (CPR3) driver");
-+MODULE_DESCRIPTION("MSM8996/MSM8998 GFX Core Power Reduction (CPR3/CPR4) driver");
- MODULE_LICENSE("GPL");
+ MODULE_DEVICE_TABLE(of, cpr3_cpu_match_table);
 
 -- 
 2.47.3
