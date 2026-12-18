@@ -1,103 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797575594;
-	b=kXU+StJS0n4i0jIEt3u7SZiavC4t97SV0FaOGGijNMFrqNT35rO/kfDMOdDoe15a37hn
-	 Ud3yMi3XVC7m1lMlzLU2gF+YA9WrLH7FQZsFOvXCCsFDZWGxdmY7K2YtCzbb2M9/U3z5m
-	 GHpzLKwDl1cchRZY3M5+e/8ZvTMwlPHTJxSDcQPqWtQR79cL5AZXtjN4yEbCgCqX+35k4
-	 d1U3q1FbkMsJMIpY5qp8TVdT3Sk5JLdRNTrZ9UbvAvF88CkeRtgSw1I9kINAiy8pfaYaf
-	 DcplSpz/PzXAiYRcK1c6MIbydxW7ON15WFMsTJIl+7FtRas5FGdr0quxip9fTIG7mPQ==
+	t=1797578039;
+	b=t+cYSwoRKNqwzo9DxRnfDgxQBY+s3TyKiWE2Wh8DufOr4E3dE3LWuDQvkE/5oDnCdkr2
+	 KbZ9yW7fwTneq20WqrxbLvtLiK7D/g54HuN6hAhMJOKXEW7sfNMEeqxCXkyxwTu7NpTyP
+	 8ZyaOZAUMVnNROfKFh9DKafXPaPd1g4F3KbqPxz58yR2+t4bTqoOe550u4synpGAwWnAs
+	 zPm+n+6NwgVqojTTUJ97YBv/bDdYZd2kJqc5fJLIluTpW/R9P0+Oc923XG0TGVWB5JxMF
+	 RCgo59F63V+UO9bqSJMgpc2W+Q0WcKohuqywg90h4FE2ItSwgBNBR3crpbQc2BKSmIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797575594;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578039;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jdD6hiMa1kVC72yG7U1pPqEvqbqd4dIsOEwUmmtptaM=;
-	b=OXeGaSjJrphh3FzPuUvWolVXZHON35+le7bVh72KaV+sM/M64oEPuKGNZVJI2sXlpvuf
-	 t0A5ANPT0IMz69iRhjNNDis9ug6aoHXijg+agXbtzolZ12B4It8FsgOW+ZPy3UyEBCXpP
-	 3lW/g09zOMvSv63Q35aZ5DHaGRwJGBezh8Tpo+PoeJ3SwTnPmrcCXk4Ah8RDhVhQkrNrg
-	 Z2Nq6QBaZrIhfg0gsAxd5YwknuGZsfFRKAPtt6dlI5VYtmF6N7mFd3Qmk6zp0ihUV5otA
-	 wi2NcynFhlBTGuP6jJAII/PO9XZKrL1gEfYE/+/moiysA7UaDOMnG+DWdsrIl2RgeHw==
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:Thread-Index:Content-Language:
+	 Disposition-Notification-To;
+	bh=OtdgR17naKrDLBMYVptd6gpuJVvd1MPCAwTTYtZTkMo=;
+	b=QuOHDmfSQEL+BB68tbQnYrbpKlZxHqqdOU3pYUpMX+gZRAhBxAF/kJHpJuZKK6yXgJM7
+	 q4IUQu8VSa4+JIkavHXuVuH7Jmwv8CyY+NSASF7bDQwJqFYVtXIsxoAtDkZcu21mw0ffg
+	 6Hy5vwCBz9mUEHZAY/mN5cXMD6qiX3Lw72sxiP2sYk6M2ZYoQcDT0Tb1B05It9JoXxnbM
+	 UZxo+5QqLr9xSkoioe55wb6KpxOnOwz1igOuYZJrdD/mOrUegeHdRI6OD49XUXIkoGOon
+	 g3M23Dll+El+4vMWpBF29MH79VuN1B0zcJHZn1LGbHskqoKwzuMP6H9Km+Kk7XwV6eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tle.id.au;
-	spf=none smtp.mailfrom=tle.id.au;
-	dkim=pass header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=fIJ3TJCQ;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="eQ3z1/Zs";
+	arc=none smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE78606A32F
-	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 06:33:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAE78606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tle.id.au
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=tle.id.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAA0B606A32D
+	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 07:13:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAA0B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=fIJ3TJCQ
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-386ab9ab619so2686980eec.1
-        for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 22:33:13 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eQ3z1/Zs
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94c71ef500aso117091085a.2
+        for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 23:13:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tle.id.au; s=google; t=1797575593; x=1798180393; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
+        d=gmail.com; s=20260707; t=1797578038; x=1798182838; darn=vger.kernel.org;
+        h=disposition-notification-to:content-language:thread-index
+         :content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=jdD6hiMa1kVC72yG7U1pPqEvqbqd4dIsOEwUmmtptaM=;
-        b=fIJ3TJCQKmdtDvnmqEKIPLV8xWv7zJM+zGLKO3W4w5Mk67av19JmpMRTS8dHvyaeYT
-         yUL5bLZ6Q24NaOfYJmoWxum848C9DqnR+qhIRZ8f2ZpfI/Q3zIcb67SWAWvmEhYpwFTF
-         zh/bC3FtzWGGx7+uHYKBFi8AUvjV3xeld7Ru/VCcnvvuZNbrCYSrKBYe3i264QkRbWAZ
-         O+VhScg9FThJMv99+nu/io2oF6sBtFMzYlv+I0GZkF9I7s/c3w7Ock14FRH8GLoTMPh5
-         hM6ZQ7PXvicfYteABKZPqldvpq2BwY98DbR2EGGLuEeCp8soCCx5g9EHIzjAcowt/7IB
-         o8qQ==
+        bh=OtdgR17naKrDLBMYVptd6gpuJVvd1MPCAwTTYtZTkMo=;
+        b=eQ3z1/Zs5r+wsZZXPeT+kvSSFgOEvm3YRf+Q+4PJwwd9Xt4XuakzO33YbxzguZbbHz
+         /Wf9AampomT3dBxNei69GSqiWlXyf+Nm/Z4NIPmRvgi/9CcsrT1rN0bWNfVxXroChsfM
+         XpoNdF5RE91umlIzanSx+sytIDlGbc6/tMuHs9sYOg05JvQ0KblkLEIkP2BOcuvHtBrU
+         vVhWIeR/SvIAbJUEKtTwbxetxZa35DyOpsZy/Heka3ex57Y1P+tqdtITFrSm1pS3xXjP
+         KhOd6jhgwS66Z+1b14bxfs6wfi+FzNzIoh0MbuJdOv/gyTpZ6bVCe+ug4Gzzs0JesYLT
+         koCQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797575593; x=1798180393;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
+        d=1e100.net; s=20260707; t=1797578038; x=1798182838;
+        h=disposition-notification-to:content-language:thread-index
+         :content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=jdD6hiMa1kVC72yG7U1pPqEvqbqd4dIsOEwUmmtptaM=;
-        b=TiRCW5YLquhGx2n8d6TKDnHoD246YzCuTTcvjOpoGzSUkQY9NPsYVYyk+FFWkuI6IW
-         1Jx55xUSKjZusirpwnj3rvQ8Wfe5/SzA8AJa9UnNuJ1Cu7AC9TSxjmR7VEsZ86XL6grf
-         7dzq+0uUeOgfYGpFiR8KELP1d23BDpW2QA5iEschTVodNatEVWFpQxUPzpF+HVSagrC9
-         /+hXz1FyEH7w6EvF3MYAkbTg6P+EVBIgNLtjr+1l2WLREMKXerjbKSCyD8AKRw8TiUvl
-         lmKBDbEOT0jUsUIRstjBUNV/x02CHK9GNineCcYpW4QUI0evoT3c4dUnWKBvejHmOglG
-         4Qtg==
-X-Forwarded-Encrypted: i=1; AL+hErFQoQLkfdRDh/Yw3MzCMGqYEd1TJLTxihul7sFZAaaUdsFxjTfZScR8MyggI5s/xgnK1nuKB3/yYQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEKM2MSc7ricvTSyZzBBv4bEfrks8pKjoul6EsZHjFVFWNSSZHV
-	2CAuAxRSrxG+dk+z8YhMo/08KRRQ94HZ3kLbNwD/DG7HYm8HHuCIMV7nSqmAOg+Ezhk=
-X-Gm-Gg: AZFdTZdyJfeLv+7ls0bHqrnn0lCRlMOkQmy6DKjadm/sb/mK7gV2UyrKF3Jl/9ti4rm
-	TiS6EYi/Vr5iOhqnBtYRPafhcNWLc6Gk1h8LOOYYaJlBMfdq5XKuV2X3hbVvSPS7zVOJ1t+zCcT
-	+8n8EmiK1NyKz+9M1kVJIpw+330dndTHL2RTvMC1gDYMlonXAOUjFwa85sSYbC/F9hNupONUQhl
-	OuQCFhMBOqPe9frxFNBI80hL2+3PKDUI9loDBfjEQGf7jdeuWyndwN9fxx0dhg677ivAm/eIk9v
-	HesuOSmvK3+Qozqqmr6wo+3/7MMuJi4twEsuNVed6ZwpNlLQDHyWpJp17FCIKHsOI7mtIiDIpxa
-	UxTv2w5z3Bc1YqL7xaUWqe1GAdsIeyJMDCglo0Ww+zdZAIhuyJBBozFsWnXoqo+BPOPj8ZHy0gv
-	NE0t8kIzMnOQHyi0xtuPLnAp30yteu7YokU9G/uESKInTWiGq3ysHRcZY2GVraObgPwshoM+I0f
-	5bOn0JaFGLtqTZSOlS0ehWKfF4ravzW/pBlZ9yEAs3XEXynHAn7KHkUYKihZfUntAmEZLT91bZn
-	xlIZ5QncWPiKOBWlcvR/++sQWREyHIK8M4KVeaja6l61QHsQrIPE+1Iu66BVG57x7nu1U2fIhKz
-	Zy+o2ePOjoixECf5wKniZyXKpORXy2rSO4jtWJPoRK1t3cI7UFAWfbMSuTqi82TQ+rhKd6EO9jQ
-	7e9gkZ5qYijrBG5YvG
-X-Received: by 2002:a05:7300:8c14:b0:386:548e:e533 with SMTP id 5a478bee46e88-38a7266bfcemr5555851eec.18.1797575592702;
-        Thu, 17 Dec 2026 22:33:12 -0800 (PST)
-Received: from MacBookPro.lan (2403-4800-34cf-9200-e193-61f7-97ff-4985.sta.dodo.net.au. [2403:4800:34cf:9200:e193:61f7:97ff:4985])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a30a7csm24857304eec.17.2026.12.17.22.33.07
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 22:33:12 -0800 (PST)
-From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
-To: linuxppc-dev@lists.ozlabs.org
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>,
-	stable@vger.kernel.org
-Subject: [PATCH] powerpc/swsusp: Load restore_pblist through the right register
-Date: Fri, 18 Dec 2026 17:33:01 +1100
-Message-ID: <20261218063301.42146-1-8@tle.id.au>
-X-Mailer: git-send-email 2.50.1
+        bh=OtdgR17naKrDLBMYVptd6gpuJVvd1MPCAwTTYtZTkMo=;
+        b=tKMgpnVhoqlMgJjut/WE27cI2Soi6+YXcFWT2dVhNy1ccINtFYbuLlGsT3iaBbOZ/A
+         Y46uMPoDTPhB8YMMnhLA865oCRNhxGlYZmlmdo5LceessT7Q5GcKna0hsLxitG3+yEet
+         UJhjkCGw6usYIkljPtZTqgNEIOesYB/GkYoON9Lxh2mD+acZLhO7SBcMNmjQch0qr/ze
+         E+iNnLhbYVcFhM9lvPKqS+EXFtXpgSd2asJTsVIAgmwnsdRzs3HViv0tJyBzl0D1H4NJ
+         zzYgbVXaNTRD/Dd9neCLHu2O1adqTAzgVZA91qe8vJod5I+fZa94ebh5NJxg908ClZyd
+         9bjg==
+X-Forwarded-Encrypted: i=1; AL+hErEPQPXBE0jPD6RKLpMQOUg8c0i/1nW0zOUcmYidX90dePdHicxfnKzaqhLTgFWjfJAM9JsYEmhrdg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFPhpivSmTK3N4XXwq2QKaV1pTSnPjdMTgeVkia8ji8ye9/Dy9F
+	HL2/v7enrbRmpjnJvWXsBAtagtPHY+NIxwU99sVS2j3znoIFt1lv9r4P
+X-Gm-Gg: AZFdTZdyXQl7Sg3p0+cw0k8LgYgNvLRa1GiuIO1gq9YlFtblNvruxC3YSJL/+FeaMcI
+	hGm0hwzAF6Ft0GuEGkriX6OpPE2Kn4aDh18XMxKFjowYu3gh9QLv0BxUrt28bXLUnA0T/5ULSYY
+	QWFhKHLaEX26TAheaPxWZ+qB4vlkAMJwkyoAy/TywKmHoKjJRIo0YAbuISeBEJYFSBDvmCXrcZb
+	/fcZuc+e9ezgXf81JKqDEz0olLfDh41PkkTf5F11uIyuKvwr30GcpNtx0vDuKn4q7IIqUTfHvdK
+	vpKkG5VkDGJAoZWNcbQm3+A863XDE1MhnaYtfIRnKfLDHhDOvWh8RfxYlTVHslvMCQGT54uJV8c
+	0+JVIxKgMeo+awJ02OCO1O1fdu6SJm9J4U442pCSUTVf4CFsW0TNbBWOQwZdJbZ8tRhRlyjYp4R
+	gw2o/Hd/hCP9llET3+0VGP6wN9D4WLGVPYFQmfzk+pxZxZA8yfNqpQ/XDCeNlHW6MqBQbCmrZBy
+	5aVTmcHV/MpaKdCAHtyHRT/e2hjsWyLw+nfyFRkxCzMYQS+zf/PqIVNps3pIEm71lxncozUtORW
+	wsKj7TLIlBg57/vNAA3piOFnv0HBekZRKC1WzyxXM+JcJujNlAXPqfulHGOOKUenNMHQYHG3l1h
+	iJhEPC1c0xoJ+c+66bPAL62ZGbQ==
+X-Received: by 2002:a05:620a:284c:b0:94c:901c:85c3 with SMTP id af79cd13be357-94f11efeeffmr809838785a.51.1797578037579;
+        Thu, 17 Dec 2026 23:13:57 -0800 (PST)
+Received: from HEXAGON (pool-99-250-26-42.cpe.net.cable.rogers.com. [99.250.26.42])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f07df7asm598627685a.34.2026.12.17.23.13.56
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Thu, 17 Dec 2026 23:13:57 -0800 (PST)
+From: "Joe Curzone" <jcurzone@gmail.com>
+To: <marcomsousa@gmail.com>
+Cc: <Alexander.Kovacs@amd.com>,
+	<Shyam-sundar.S-k@amd.com>,
+	<bhelgaas@google.com>,
+	<linux-pci@vger.kernel.org>,
+	<linux-pm@vger.kernel.org>,
+	<linux-usb@vger.kernel.org>,
+	<lukas@wunner.de>,
+	<mika.westerberg@linux.intel.com>,
+	<rafael@kernel.org>,
+	<superm1@kernel.org>,
+	<westeri@kernel.org>
+Subject: Re: [BUG] AMD Strix Point USB4 (1022:150a): mid-s2idle pciehp hot-add causes D3cold->D0 failure and hard hang
+Date: Fri, 18 Dec 2026 02:13:55 -0500
+Message-ID: <!&!AAAAAAAAAAAuAAAAAAAAAId96PUQs1hJnXF6ORZSDyIBAMO2jhD3dRHOtM0AqgC7tuYAAAAAAA4AABAAAACGgAs7uHMuQoPHVVNZl55KAQAAAAA=@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -107,71 +107,78 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain;
+	charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+X-Mailer: Microsoft Outlook 16.0
+Thread-Index: Ad2OvllOvxJJ9opgQyCOLhKbIKUjTw==
+Content-Language: en-ca
 
-swsusp_arch_resume() loads the address of restore_pblist into r11 and
-then reads the list head through r12:
+Hi Marco,
 
-	LOAD_REG_ADDR(r11, restore_pblist)
-	ld	r12,0(r12)
+I can reproduce a similar USB4 hotplug failure on Strix Halo
+with a standalone Ethernet adapter. The laptop remained awake
+throughout. I have not tested the s2idle hang.
 
-r12 is not set at that point. It holds whatever its last user left in
-it, and what happens next depends on the build.
+Hardware and software
 
-In a little-endian kernel with a distribution configuration it held the
-address of fw_suspend(), the last function called through a pointer
-before swsusp_arch_resume(). The start of that function's code is taken
-for the list head and the copy loop faults on it:
+ASUS ProArt PX13, Ryzen AI Max+ 395
+BIOS HN7306EAC.314
+Debian 13.8, kernel 7.3.4+deb13-amd64
+AMD USB4 PCIe root port 0000:00:01.1 [1022:150a] rev 02
+Wavlink USB4 10G Ethernet Adapter (0x25f, 0x342)
+Marvell 0000:03:00.0 [1d6a:04c0], atlantic
 
-  BUG: Unable to handle kernel data access at 0x3842f4d03c4c0119
-  NIP [c000000000153870] copyloop+0x0/0x10
-  LR [c00000000033d690] resume_target_kernel+0x190/0x230
+Controlled reproduction
 
-0x3c4c0119 and 0x3842f4d0 are the addis/addi pair at fw_suspend()'s
-global entry point.
+I disconnected the USB-C end of the working adapter, leaving
+Ethernet connected, and reconnected it to the same USB-C port
+approximately 40 seconds later.
 
-In a big-endian ELFv2 kernel built from pseries_defconfig it was zero,
-and the load itself faults:
+The same USB4 router returned with authorized=1. The PCIe root
+port remained in D3cold and the Marvell endpoint was absent
+from PCI sysfs.
 
-  BUG: Kernel NULL pointer dereference on read at 0x00000000
-  NIP [c000000000144540] swsusp_arch_resume+0x10/0x20
-  LR [c00000000033d568] hibernation_restore+0x1b8/0x280
+After 15.2 seconds with no enumeration, an unprivileged process
+performed a single four-byte read at offset zero of:
 
-In the same kernel built for ELFv1 it pointed at a zero word. The list
-was taken to be empty and nothing was copied back at all.
+/sys/bus/pci/devices/0000:00:01.1/config
 
-Before the commit below both lines used r12. Read through r11.
+The read returned 22 10 0a 15.
 
-Tested in a QEMU pseries guest (TCG, POWER9, radix, XICS) on
-powerpc/next, v7.4-rc4 based, in those three builds: hibernate, power
-off, boot and resume. With this patch the copy loop runs to completion
-in all three. Resume as a whole still does not work on that
-configuration: it then stops at a tlbie that a radix guest may not
-execute, which is a separate, older problem.
+The root port immediately reported D0. The Marvell endpoint
+was first observed 0.22 seconds after the read began, with
+a 200 ms polling interval. Ethernet carrier and the assigned
+IPv4 address were restored within 8.3 seconds.
 
-Fixes: dab3b8f4fd09 ("powerpc/64: asm use consistent global variable declaration and access")
-Cc: stable@vger.kernel.org # v6.1+
-Signed-off-by: Trung Lê <8@tle.id.au>
----
- arch/powerpc/kernel/swsusp_asm64.S | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+No PCI rescan, reset, authorization change or power management
+configuration change was performed.
 
-diff --git a/arch/powerpc/kernel/swsusp_asm64.S b/arch/powerpc/kernel/swsusp_asm64.S
-index f645652c2654..d977cc44a6ce 100644
---- a/arch/powerpc/kernel/swsusp_asm64.S
-+++ b/arch/powerpc/kernel/swsusp_asm64.S
-@@ -140,7 +140,7 @@ END_FTR_SECTION_IFSET(CPU_FTR_ALTIVEC)
- 	sync
- 
- 	LOAD_REG_ADDR(r11, restore_pblist)
--	ld	r12,0(r12)
-+	ld	r12,0(r11)
- 
- 	cmpdi	r12,0
- 	beq-	nothing_to_copy
+On an earlier occurrence, more than four minutes elapsed
+between USB4 rediscovery and PCI enumeration. Running
 
-base-commit: 18aa406c518c80e1665c73b7295b7c7a4e296a17
--- 
-2.56.1
+lspci -Dnnvv -s 0000:00:01
+
+immediately preceded the pciehp Card present and Link Up
+messages. Consequently, collecting diagnostic information
+with lspci may itself mask the problem.
+
+This failure has practical consequences for unattended systems
+that depend on USB4 Ethernet connectivity. A routine cable
+reconnection can leave the machine without wired access.
+
+Could you please include Strix Halo in the investigation and
+consider the awake hotplug failure independently of the
+suspend issue?
+
+Is there a proposed patch to test or a specific diagnostic
+trace that would help establish where the wake is lost?
+
+Please keep me on Cc, as I am not subscribed to the lists.
+
+Thanks,
+
+--
+JC
+
 
