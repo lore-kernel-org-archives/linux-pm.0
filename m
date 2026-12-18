@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797635539;
-	b=HoQ0A34fGPZZTYUEEJgMlXDd0o30Wy/DgFYAuHqm9jyW6pOKle9oMOpiuTXMF0rBxkBV
-	 temFROFujYRm+gEhG3+qy2P3GXAYog8wD5jU+iOXN5wZEvshWsODWO4OcSrdAR/GFcOxj
-	 o4vDhE8/Yikr5KvDOs+Bv+fOt17Uu+XFsOWEg/OXme/txZhVMp/0RMd+YiEDFfT7PRplL
-	 IG1mIlvvOlbO/MWr5AykXUidOelbs7NaRg55ZOykGpOi6rIJyAGkQlDw8rLIvKSXlVSPo
-	 A79/e59CIyWvH5GKKljGdP1tOs2ogJ5Fg/HXAu12O0o9VSe9Ag33ZZGWbYKFGtnoWbQ==
+	b=IOb7LXw608RTwNNq7acBgxB+DON3iEk9VI1AK/UGd9wure2Uii3EAaohzHc90nXm7Qz8
+	 Zytj3DNxwC5WhUCH8oYJzwvuGJHIRL/eHtvgdfR8qWIJvwhFLcjjgQxmjC+30KCOQCgUT
+	 1PBeeajYp/+ME183tlXe5Z1ccAXflQhFgi8ahXcX1brKKVG09+c1mr0XIv/0VzYxJkCkg
+	 bsgS9YkVgOYw1OvpV7Pmb0a+ASURbVlrjsTq4VBKq/IBCDKAGXcCan2N6pzKRiVMnaiYz
+	 OUJVgSgfL+Pe8fI22F9aXgA0cc/dEYs4jqLwvtNUENDVDhlhAWrwotdF4+NominUAeA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797635539;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=s+B+LWHMLNIAqK7wGMk+W/r0rwzyXkqGM13WmR1T/vI=;
-	b=pqoiHlVHPt61d7bUgHlA7sUUDeOtAzknuN4KfJ7UQVcc+yFnIvAQl/+vloxYkQrLLuf0
-	 lHeakgQtuo09AdPLRt1J3W2AqcZWKXpnXnFhZ0VWFyOCNLSsUpZ1o0V37Uou1SF8EkxyV
-	 gJF9Jsuoj7iPJus8la8NhPL6rLPWX07qxWeKdAceh4VXW9aa78c0ywjXQ8j99faWbc/3q
-	 3Yi40T0kYlErtXJGn9BcSBD+jd6RcX0XvLP09HscTOmMfYB/3fp0yn6iZKM7Cd+T5xpTP
-	 D6fQERk0pmILDL3SioNwhj5ZNpPEusWnxAU4F3BgXCe2My259d3JHtxtKVtq4rT9pAA==
+	bh=HZ89Lh/xzUGgTOy24bRXMp03pbwj6k+8y3LAvWfQvKU=;
+	b=sgYIywl8TuJzEJRTViws33pnwiHS7cwkGFin2/gD1WtU5WOX5Y4BLlZ8EWTXyTTr1J0z
+	 MRUMJliM1j2pVbxrzEhI+mvYiHGzPqq7s05nTZ9NCmZ8Qr+79Qp8U81eQ7UFFo/NLlhQj
+	 Bp8ODlFn5vc9rpDa1mSFVTmGZHBN3oEIkVlFtqmxaHPl2+suhOqCzQk7S62THfVueo0wT
+	 RGTX0WGx8OhP00Fbbfg/E7P3t9tL5avHLym6ACCWzLgMzhMYeS7g4rZhECI+/ehUkvlXL
+	 G5LTnFDwhWPCjYmqAWLd3UGPbDYvZrrG1ThapZZX3loKhSfTrlQ/XqDrOVk3dbt5veg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHXnk1jO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KDK6MrDt;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3925D606A69B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BF2160A2613;
 	Fri, 18 Dec 2026 23:12:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHXnk1jO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KDK6MrDt
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797635538;
-	b=rMYeDAt4M7ZpRa4tse+hY8MANrUMwT2ZumszNkTcCKZtllA83FTwAbG0a4R3j56Fzbnd
-	 KRbtVv5W9KW6rhXiLI6Ws4uKuzvQoxgau46G2Et5R7NpsHEixysPWGivPiho+TY4QR+aV
-	 bDYC7LoHtgxkuDxUj1KdAXpB2gMpWOUi6BBO6ukBl/3AOUI+GS7JRdutYBwDFMzSytDHL
-	 y9Gz3o31i10bTXVM+2krw9r4u9ixdxrweHfVErdXDwqmtbD1NyvS9xcpp0FAC6dK519HZ
-	 qsZQ4E9nRSUbOt5fPS7R13h5NsBJ0z5x7CRXDAaTH5OHkSw/aJENCfzMfkQjDzrVEIg==
+	t=1797635539;
+	b=sWxErBxqNlPsBt2UR5+yhqikmfVquQkI+WQ94QSEJC2dXAuMXAZpkK0a/ADZipyh3lYi
+	 uDdOwOgwu2X5RueOkXNCoC02SsFbEvl7zTsKGy5Gco7kUlxJVadTfEKLptgt8/VYG+/Xq
+	 7qsHPaoTFqovpYO9zX1hlbsaCzzfFEEUrX6mEba19ljkVnjn8FOW820jXa7yTANje4Dpv
+	 pQU8n5Da6oBrtL+j36I43HnPLE8CEDcTyFEm1s5goz8+85VttFLnrCEL097PGUaoXEzzk
+	 HOSC1iBWWrMHpWWUk4E7dBQo5ljyGdjryMabSV7R0ypDHqpHgdO60zpve9+KAFEjKsA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635538;
+	c=relaxed/relaxed; t=1797635539;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=s+B+LWHMLNIAqK7wGMk+W/r0rwzyXkqGM13WmR1T/vI=;
-	b=WJKCjLVbmL0JsocEcyUDBvu4Mm5L0SxR8tzkS90ADNFTkk+GC3MTqiFK4k9B0xRMa1ld
-	 IzKtOGsWHeOs+7DMMFJlHjlg5J5hygSxPRLH0geh+16MaMeSG9Y04bKOxmx7U2mHkE14X
-	 QIufY0Ha0VQl5QaVejPyRW3R7h/XjNaA5HRke/k9fYMRrDuFxY4U8bSnlYYGUIyCmOVEp
-	 RbuFsxcWiPQJgwZQ1PSe6okJxJP5XGlxI5EzOglcBCSZxORegIiKPP1GaxWXgjAMD0E6T
-	 ycPko78rjhJLxUCcbiRPyElHEk0Z1sUPFSXLoYwpRpZ1izFLcCqU4xGYgZXrkpy5fWw==
+	bh=HZ89Lh/xzUGgTOy24bRXMp03pbwj6k+8y3LAvWfQvKU=;
+	b=OWIiQNJFqeN57oWLGSpT+UxLwBbfvQsoKmpo5GoFsPIbdazwoQIKqcmrhT/z9gt7UABn
+	 rUOlSKpeRIvNIcaNLORQhftkFLoUAaGz/GzhcxEni3yuSEBLQW8syFbYp1RhCX6XyMGFR
+	 xTu1kXLf9k0rM0Fgk5Xz5ucL8mBE65KLWlAeUj8wyyjw/JZ5Aw4euDV6OPMbRFMWMLF2a
+	 r4Qe0M+E8HtCh3pOy0+XitM5qo5qQyfcT13RX5n8pDPexlC2t2CZt1VIo6PCwWoYvRUoE
+	 LkZr7Bz86sht29oHifIt1Mfl+ohXCGGQ/K7d/b6Wrk/XtvTskBx5hac23GmQZ1HFyzA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DE63E1F000D9;
-	Fri, 18 Dec 2026 23:12:16 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 298151F008B5;
+	Fri, 18 Dec 2026 23:12:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635538;
-	bh=s+B+LWHMLNIAqK7wGMk+W/r0rwzyXkqGM13WmR1T/vI=;
+	s=k20260515; t=1797635539;
+	bh=HZ89Lh/xzUGgTOy24bRXMp03pbwj6k+8y3LAvWfQvKU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZHXnk1jOS4tONYa+lEB2TNMWhpj5t84h+pvIpQgMgn88vfBlz41sk/IDLBsbcg4JZ
-	 s/VDAdkoa7zOHd/HB2I+qinShf0iQi2wIHfAkM1al45HV/gYdbTRK1lVYJT0zpLCgl
-	 Urd40iBj3nV3kICq8Jf1HFYMdiNS5j6ek1QR7uMuufq9n/rO/PCV8rDFmki2BJW+0O
-	 32bunEwtAL+sOHQ7QdoUr3TWsHDEjkFMWEF7N037CXRtydAdZBOikQOAoFEwm9z/lU
-	 dJael6Gybi47bTO5keX5F01QvAfNDvcZKAa2mKL1i8sLto/ENbnIxYNl0J+j+1hZ9i
-	 GK0/XjQeOfsug==
+	b=KDK6MrDtS2tHNcbU+Ko4oWap4n4olUezHrmvvMAoVhSW2uqK4bui/4m5m8BXGNLqQ
+	 MfLlml8dognNS+cZ8CxUBkPqyg0xAW/zfrQqVaf2fkNMuA0fg9bgetazsHM7V7GTNp
+	 FUIh/AhfmoM+jzyV/nN6OuxuPC0MhdqXWpZQGWQ6OiAnRxEMDwfm+/slbpqOeeCRqK
+	 YaG5cFCSvR/ALHpF0uy5QZUPolbkUk5Hp+5biu6cc5ltH1UgSrMt6WFzB5xLU10LAI
+	 89p8AEAMt85Qa7LRkmbBs47DzrifNbkHi1nHnnKCJVq1FTUYTDJCLk9nfneKwmbs8n
+	 qdjX5PsVSpzQw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 70AC95555C;
+	by lkml.kernel.org (Postfix) with ESMTP id AD72A5555F;
 	Fri, 18 Dec 2026 23:12:16 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:11:36 +0200
-Subject: [PATCH v16 10/70] dt-bindings: mfd: syscon: add the MSM8996 APCC
- global block
+Date: Sat, 19 Dec 2026 01:11:37 +0200
+Subject: [PATCH v16 11/70] soc: qcom: smem: add a helper to read the SoC
+ version
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-10-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-11-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -117,16 +117,16 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
  linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=983;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1998;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=qLxAPvJ0EpGqyBLpyvRcbXuuq2tiZ6yUV2qnKHUKSEM=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2oOk3+zZO+XbTqZcLZArmFQD+F/0EduRjTH
- aNLIFEuw7qJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9qAAKCRCLPIo+Aiko
- 1QNzB/0TgB1sTklroTzH+wRnZ8CnCjyiDucDOySZyeLs7pnicqBMwxBxWT3BjRG88MJ0V+kjfMi
- NnXuSbiDVC2nUG2LUhCX84sUNaaaxpxIDlD4kl+WC0+uNwunPPXQzEFSy4X/RAwUwJReEy5t9pd
- IGgRLnk10Ywq01/uv/Ruq+PXfaU4njAmheqRNcq+DQ9PxqRCHgYy7lzAwZwTF0MineMmHaPpaJ1
- uwDllyeo8NmHywemUV7FmhHpFLeOoFvIRLar0z+kN1hWgkVaFen6eQGz5ha7bneV3h66Rxywi5o
- LvEh6wd6Fm8YVRR7cnQSOVSNdhzpxxOyOJZqkZ+PB1kto1DX
+ bh=jd8Lb37q9OnsShQq78U+mn6GW96V4daOP09QZnIGV7E=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2p2pX46ihQ/a+YgR5otes9Qe3pjOgGdTnil
+ sdWpJvxhwuJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9qQAKCRCLPIo+Aiko
+ 1f4QCACkpJSuR11TlI6XcfinbxxZ5SMgPkqfAOdk1G9dm1YpkwHwRZkDjqDLGRT0Mz4GCZZnb01
+ d7pUev4CQFPO2w36b/Gz+2JvxtkRl+uUJjVWRSETfJhNqoR4kJmIzo3BAM2Nlo11UKWtAM60Hv4
+ OOgy4TuJaNQEWgp+U9tmXtdWXAD5ivKx3G03bnEXVtGBRFT4mnXXF/2A0JeKbPYLcWaIj0/FM31
+ DUO/2OWnaFrx9vR8VzyIdzlzUS1wfGQUsq3/wkL6AIsX27oXn+fZ8AHROjpDCfrWoyAueiS3rci
+ jDr+b97SFZut8G/Fa/h1TEpt/HHhoVDobE64KzItZUisJSr5
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -137,29 +137,64 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The APCC global block of MSM8996 holds the array power mux and memory
-accelerator selectors of the CPU subsystem, which the CPU CPR switches as
-the CPU rail crosses their threshold voltages.
+Drivers can read the SoC ID from SMEM, but not its version, even though
+some SoC revisions need different tuning data, as MSM8996 v3.0 and v3.1
+do for the GPU rail.
 
-Document its compatible.
+Add qcom_smem_get_soc_version() next to qcom_smem_get_soc_id().
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- Documentation/devicetree/bindings/mfd/syscon.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/soc/qcom/smem.c       | 23 +++++++++++++++++++++++
+ include/linux/soc/qcom/smem.h |  1 +
+ 2 files changed, 24 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/mfd/syscon.yaml b/Documentation/devicetree/bindings/mfd/syscon.yaml
-index c8bf46035913..4be7edda3ff6 100644
---- a/Documentation/devicetree/bindings/mfd/syscon.yaml
-+++ b/Documentation/devicetree/bindings/mfd/syscon.yaml
-@@ -115,6 +115,7 @@ properties:
-               - qcom,apq8064-mmss-sfpb
-               - qcom,apq8064-sps-sic
-               - qcom,msm8960-sps-sic
-+              - qcom,msm8996-apcc-glb
-               - qcom,msm8996-saw3-cbf
-               - rockchip,px30-qos
-               - rockchip,rk3036-qos
+diff --git a/drivers/soc/qcom/smem.c b/drivers/soc/qcom/smem.c
+index 78b9d8b9229b..a5129cd6ba6d 100644
+--- a/drivers/soc/qcom/smem.c
++++ b/drivers/soc/qcom/smem.c
+@@ -879,6 +879,29 @@ int qcom_smem_get_soc_id(u32 *id)
+ }
+ EXPORT_SYMBOL_GPL(qcom_smem_get_soc_id);
+ 
++/**
++ * qcom_smem_get_soc_version() - return the SoC version
++ * @version: On success, return the SoC version here, with the major number
++ *	     in the upper and the minor number in the lower 16 bits.
++ *
++ * Look up the SoC version from SMEM and return it.
++ *
++ * Return: 0 on success, negative errno on failure.
++ */
++int qcom_smem_get_soc_version(u32 *version)
++{
++	struct socinfo *info;
++
++	info = qcom_smem_get(QCOM_SMEM_HOST_ANY, SMEM_HW_SW_BUILD_ID, NULL);
++	if (IS_ERR(info))
++		return PTR_ERR(info);
++
++	*version = __le32_to_cpu(info->ver);
++
++	return 0;
++}
++EXPORT_SYMBOL_GPL(qcom_smem_get_soc_version);
++
+ /**
+  * qcom_smem_get_feature_code() - return the feature code
+  * @code: On success, return the feature code here.
+diff --git a/include/linux/soc/qcom/smem.h b/include/linux/soc/qcom/smem.h
+index 3249cbd2016b..98908e426e2f 100644
+--- a/include/linux/soc/qcom/smem.h
++++ b/include/linux/soc/qcom/smem.h
+@@ -13,6 +13,7 @@ int qcom_smem_get_free_space(unsigned host);
+ phys_addr_t qcom_smem_virt_to_phys(void *p);
+ 
+ int qcom_smem_get_soc_id(u32 *id);
++int qcom_smem_get_soc_version(u32 *version);
+ int qcom_smem_get_feature_code(u32 *code);
+ 
+ int qcom_smem_bust_hwspin_lock_by_host(unsigned int host);
 
 -- 
 2.47.3
