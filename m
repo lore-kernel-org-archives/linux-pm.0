@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797635535;
-	b=ZfXaLsxczJslbPw3XB6U/Z3M8Sqv3r9bUj88htp45TUmag0tsW00EVIL2/OldtJCYt/u
-	 A9aohvNc+Bs5wacuSmXJjHQyv2u1KDejXzHnK12ro9MUraIhh50skcpGZGlZYo1Uob7iG
-	 rBwbeHScuCYhvAEUFmiMi5BTHIIByENdGBO2gkq0AZnq3+nCVLDEmznjChkBqjor03t2F
-	 4nRxPEFBIOw3j0h0RkbWo+FWSv8yoaiWnN3PjqYF9ZQDKuZhjCLRmy8QD+O4Z0WqzIcqJ
-	 YthhhAsLzNhaU0OyAvaKOklK/mjw8FhTsMHljOTr1QUbiR2oOu4WVToRGQA1Nr/Wi4g==
+	t=1797635542;
+	b=4nOSqw6QeTgmAjm175AlJyGtHbrbCKsQDTp6y/mxfYv6RohANH7iLIFB6H3VuG/UcOwz
+	 elcMlAtiDSSu6h1cQxZRLrGFA11/iETeppxpJSoFaUrxWVUflELGYygRqaB2ogJQDJMtL
+	 FfFB4ROOI++2tQx1lfYjX74uHK+4V5j/usJn8YXx9g1piFSnaMtSbAilRNLZVkO4o5oq4
+	 Q+S0sRNHMGoEUWNB0Vib479w1+hXLIx8y1T9dCWQlCw1L6vBFGKSZBnXpdBugUpat8Od7
+	 t7O5hag8JiIHJf4zoTxNvRyyweX843MwwsrZKeV46tI1idlMjAItljNBqJqB2zYbgqg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635535;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635542;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mJe5NSTiZ4xrQEFJowHJ3UJmfcbZ5YytUY5Tucs5VsQ=;
-	b=moOZpkvZNs8LzpeW99o4CEHxTbittK/+yPgxBEDSp7t4DXTQuGVp7NpoE16lbLIUBWgB
-	 OgQ8GvxuscUchXkpGkUT75oQybbG8EqZ2B8FZDMQaoKFQ9wulHzRSWpjeXuI3YbBmj3Ih
-	 ddWWUOoHWLqPNUT4FeSBL2ggpXEt4kZNF0VzGlPcqLoapVyLOFLS/rZE74GwsGpSryOAP
-	 CGqWkE+TJxyHwniIgwCrccJwKwDkOwM25w/dyMS3IQG6rbQOq8B1aem426dCTtEZgZzRh
-	 ood6UBtcphkEA4zBC6o1tFzHyQIGyDRHhG9oO2VVOv7HoG8Sh3PRaY6mIq1fj+mpptg==
+	bh=rKMAtLjGdiY6qiKpcyzV6AX3clylyoYJiM2uMiNB1Ek=;
+	b=aLoCNpPiFGR6Au70FS4ComNH9XWmUsp2yD2RW2rG6yCU+tX9Zu0h8XXBltn9lQMRTEpY
+	 Vm5Jnp4qa/GIRinKiW7W1ZKcv7oYHD8Bobc+gqvc0WRVlqsXf/6k658LcL8Fqf0MU5jCa
+	 TAB1IHczz98Q8oETGU0EW4Cyqx9XQmyfoSOnplZE9M3hncAdf6sun8NjCOHZxEUfrEQM/
+	 XV+iepQGE+Fa10gOF1iQZ91rLbQwcC13GdKMoAWYRVYshxQlPPTvA0y8EfPHDIjFYp32O
+	 tIjItsfuxI5ASctLPdgScO7EMCWVxZprpm49GLuK0lyXz7x98HjUjaQ/bWgmvAhdEFw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bR/7wSXv";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJt6O3Bw;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A0D8606A32D;
-	Fri, 18 Dec 2026 23:12:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E0A160A3815;
+	Fri, 18 Dec 2026 23:12:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bR/7wSXv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJt6O3Bw
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797635535;
-	b=uoKKTnYyA+nq33NBekDYYFvOSUbXvzyZyf9IxrcVT9Jobf7+UA0MgMacO7mw5vsr2Ttr
-	 JD77P37n9HIuI8NGGeHbGNgJz8WEb1TBFMUHsSRDKI1MSVXOs4tnHpGjKiQM7vxlg9/HB
-	 HCzZrrPJKFLbo4RCJ044OkLhfl8VuNmzWRAdHschfU1uyfgb1P4VY9gobffw6vJMAb/bn
-	 OVJl8aefPjW7GQOYoGkzHpUQuLF8anMvm1tFCAd13sCaYIRDQodUYObR4ePSDadwtHlb5
-	 XUkAzImk1bDh1WTl77VZX3QRTBICLRT92H4Wks2hBzJtMVRVmYrNnXDopU6CEP8baFw==
+	t=1797635541;
+	b=A5RKlIzLjfDpfKzwD0SjGqLjTd/NOjByxGp2m1zbf49JpAjaCfyvZSRAXiPH4wbRNUJd
+	 MHbvA2NKyznyRnxh1+2nT8wpu1+PMVO6EaVU9cmR1S6HRRlbrmiGqtD8nGQPydYH64uv2
+	 ahV+ZqHsSyDCAsdwodGLP+bYyTV+IMITnnLJEq5pDFUvnD3dPp+mpsJify57xeSwIMkku
+	 RyBKVVhUSnY7PisleF1Pt/vny2dz4d3JvfjyzRYyB+HsArAKrNe3mJsHbU1vu1pzIUtoH
+	 UXf3NXrWN2kKfp4i9DGy2aZFOni9QDlbShf6htbH0u7kzTGfBnCRhy68NctY5PQ2ktQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635535;
+	c=relaxed/relaxed; t=1797635541;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mJe5NSTiZ4xrQEFJowHJ3UJmfcbZ5YytUY5Tucs5VsQ=;
-	b=AhUiGuGQouEQcEzhA8wsINMoWsDP0rwTgALYc0MClRoWXHL8HZW0RwTWrLY9r44xNp2v
-	 5BzcvsVU+SjOYqVBMwRlXv708G/e+HoBW7LlY1iliPHwbjDX/kqOL8CPQy5XbAut0SEUK
-	 nwBfAbG3TW6j4PouKzwTFffpnX9mfHXtgJKhC9uJPRv+ps3li6X2ZBo9W3uNSZEDMvSwr
-	 UnIb76JngDUHGMgfy2m8jDJvS+uW7ocWljOdzAE6w5CIuYBMAU7jIOQ2LOv8SW3kt6fOx
-	 UK9Av/W+HMn4MtPpNJ3dreUThN2tPhsMaB4vRIhGepqkJ1R8z8KZaZqQ9z79g/dtgxA==
+	bh=rKMAtLjGdiY6qiKpcyzV6AX3clylyoYJiM2uMiNB1Ek=;
+	b=N/kRdIgsWCyXMWL79WxT50X9TrMgX5vajjtKm2/KwSigfU+Fj/xikn3iRrEdcU3RAUEb
+	 6Tlsf0GQwsZgmwQRx1pTti9VYYaefUe8JMzbI7Ac48xRHSUrKOPeltM3XbraCY3rL7Yn2
+	 olErIDtlQ3D8ISWtyjpTM0xd1mFJNmAVTCBRhAV+fDoz8dh8WaBL/TQZgufJYy7P0lKx7
+	 quIbmfe3JO4FjD21jKCcjaLCIuV6E2nsWRuzDHrTPIEsy9srGuf15ZIeCsj786MqjTXZ5
+	 9WlCsvD+y2hgHUUkc4aF5Y4iIo5BKh5oBzRlmXD5xm3vp5roc/n6WbGTtRnMtc3yc+Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 523071F000DA;
-	Fri, 18 Dec 2026 23:12:14 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 146BA1F000DD;
+	Fri, 18 Dec 2026 23:12:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635535;
-	bh=mJe5NSTiZ4xrQEFJowHJ3UJmfcbZ5YytUY5Tucs5VsQ=;
+	s=k20260515; t=1797635541;
+	bh=rKMAtLjGdiY6qiKpcyzV6AX3clylyoYJiM2uMiNB1Ek=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=bR/7wSXvwQ5NEK9wMotZZLBwnpSafInqYqihHzSO9sk5QIp4vrMtmxbjvyYgv0Hr2
-	 sdohzOqX6/721SuC5yBvmTp7SMSGtPAQpv4Dp6rOB6S6NOXgC1x1+SRdCK7ARHO3nF
-	 ptasNZSP/57ZGsDnDpAZyMP52nOTg/i0J16Tb9cl12cUtzQ2efsmGUf9YLDbyKBCo5
-	 HX+EeH1sS2Jgs8oNFos3WZNLc9DSPcQtFBWv9/DXFTJYZOKIL6oEzN1iQnjrNjLx4J
-	 q3NxiHlaHHxRP6tGtZE1jXXtoloozyA1w4Ey6GeECAcyoEdGbI0rSZtn9czKoocF8N
-	 tLCXC3ul/CHZw==
+	b=fJt6O3BwyefNSY+seM19EdDmxfjr1jyU2VntXsCXaq1cnLKQY0nxiPJLBO3gpi38T
+	 yf+xUJFYVLbGKssSMI+F/WptCO3HeG1QaO9XW/d6oWuCwaSMsRgF1ymTWem1msJSI8
+	 DniF05NAndIZ4qlgBrPCVyJybegenAR2pak66E7OxSkBCAzq4NbO5eaTvyXABNCXcX
+	 WwS3fCKdoXxuSML9uYSRHJFPOromJmT2MEEkToZRtrK2MxlW2L6ldqRVpPjrTAUP8M
+	 pwgOfhYyTFF5igJqMrpqxRTsad8j1PuUuzcZAaivI2UwXe7nlQWDQubfFsME8h3cbz
+	 SabvpKLwtQt/w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D386055536;
-	Fri, 18 Dec 2026 23:12:13 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 8E67D55547;
+	Fri, 18 Dec 2026 23:12:14 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:11:27 +0200
-Subject: [PATCH v16 01/70] drm/msm/a5xx: power the GPU down again when its
- resume fails
+Date: Sat, 19 Dec 2026 01:11:30 +0200
+Subject: [PATCH v16 04/70] drm/msm/a5xx: map the A508, A509 and A512 speed
+ bin fuses
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-1-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-4-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -117,16 +117,16 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
  linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1431;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4950;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=oFtuHONseb+vHmrkAFdIPbuEjp3kM+17AGiNZ4TieN8=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2kmX7FdJzBxBQv1N6lNAn2/LWASv75R3R2D
- uzV9V/uWeKJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9pAAKCRCLPIo+Aiko
- 1Qt5CACJdh+eF9szepobQ7DaLYz5PDgvFD6ZbdkW3Y0Ct7bnHe7fEnz0QY/1UMH/2xnJth4n5y4
- gdgHR3HcnEsuILPyTjkXqzaRh/uCF9qGw6iYLf/64uchRvDg+uAfAZHDnPAU7DzzTjavRftlM8q
- iUDhfIpqsNIuLbDkWTZCfd0NVufZXqUe2dzjMk1UyadeohSjdDhVNKYkQKsEe+c0d+8E+Pae0ca
- /K74eqjpBcEdv0eLqBl3NglgdAyNOYm9poyT6LIQeeZqsPX/HX1dz1wPS4X/sVmJs3JX3Wf/Fsh
- s6xdSdPWLPE1M5c1UG7puwK+gCS4nekZTbPieaXjm6fqwsoA
+ bh=bC/qaTtzzQqDGN5kgv7v3k9FThyzt6SRc/gUoqhgVjc=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2lAENfXmOFgA47Co/KAJ083Px6r2Xci9WjC
+ l+RnEfzGbyJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9pQAKCRCLPIo+Aiko
+ 1RqSB/0bwz5ESOr209Ypc7xDnVqnBMdlv3RQ3sagarR02O9ZEMaKRq+mDqLLL4I2K+VmI7P0whr
+ xuwm809dhLlyaFIJxOj6mo7aNaQtS+AOzxYOyImmx2TNAc4WU7HxZZEp7C16XZYTprHz/DC0Lny
+ Pm21jHsSSM+Kmr1LqGcQufpYoMQmLy7BLnII4ShklNLKIyhjCAh21iYRofpb8awzzkBwrcTLfPK
+ n8Y7R2M780tyEqzWMjbqnryYZ1cb036ggvu0/GeOsw0NiKc0WoIAEIDMAqwGNR7LjQlCdXsDlCg
+ D+S4vwoGrhJLrKeSHK6Z7t+pJ0OT9t4lCjKwfacNJChmtpqR
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -137,49 +137,153 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-When the RBCCU or SP power domain does not come up, a5xx_pm_resume()
-returns an error with the core clocks and regulators still on. The
-runtime PM core then considers the GPU suspended and never calls the
-suspend callback, so they stay on for good.
+The A508, A509 and A512 GPU OPP tables are filtered by speed bin, but
+there is no mapping from the fuse value to the bin: check_speed_bin()
+uses the raw fuse value as a bit index. Most fuse values are well beyond
+31; on arm64 the shift wraps and picks an unrelated bit. SDM660 fuse
+135 lands on bit 7, which the SDM630-derived table enables for 775 MHz,
+above the 647 MHz that bin runs, while fuses 157, 146, 122, 90 and 78
+select no OPP and the GPU fails to probe.
 
-Undo msm_gpu_pm_resume() on these errors.
+Add the fuse to bin tables of the vendor kernel to the catalog and use
+them when present, and defer the probe while the fuse cannot be read
+yet. Leave bin 0 for an unknown fuse, so that such a part only gets the
+OPPs every bin runs, and put fuse 0, the vendor default, in the top bin.
 
-Fixes: 2401a0084614 ("drm/msm: gpu: Add support for the GPMU")
+Pick the bin numbers so that the existing device trees stay safe. The
+SDM630 775 MHz OPP is masked with 0xa2, so the A508 bins are numbered
+from 1: the top bin gets it, bins 2 and 3 do not. The SDM660 and SDM636
+device trees merge the same table into theirs, with the other OPPs
+masked 0xff. The A509 and A512 bins running 647 MHz or faster use bits
+2 to 4, outside 0xa2, and get at most 647 MHz from such a table. The
+bins topping out at 585, 430 and 370 MHz use bits 8 to 10 and still get
+no OPP from it, rather than frequencies they cannot run.
+
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/adreno/a5xx_gpu.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/msm/adreno/a5xx_catalog.c | 24 +++++++++++++++++++++
+ drivers/gpu/drm/msm/adreno/a5xx_gpu.c     | 36 ++++++++++++++++++++++++++++---
+ 2 files changed, 57 insertions(+), 3 deletions(-)
 
+diff --git a/drivers/gpu/drm/msm/adreno/a5xx_catalog.c b/drivers/gpu/drm/msm/adreno/a5xx_catalog.c
+index babd320f3b73..92c284317164 100644
+--- a/drivers/gpu/drm/msm/adreno/a5xx_catalog.c
++++ b/drivers/gpu/drm/msm/adreno/a5xx_catalog.c
+@@ -58,6 +58,12 @@ static const struct adreno_info a5xx_gpus[] = {
+ 		.quirks = ADRENO_QUIRK_LMLOADKILL_DISABLE,
+ 		.funcs = &a5xx_gpu_funcs,
+ 		.zapfw = "a508_zap.mdt",
++		.speedbins = ADRENO_SPEEDBINS(
++			{ 0,   1 },
++			{ 162, 1 },
++			{ 146, 2 },
++			{ 135, 3 },
++		),
+ 	}, {
+ 		.chip_ids = ADRENO_CHIP_IDS(0x05000900),
+ 		.family = ADRENO_5XX,
+@@ -76,6 +82,15 @@ static const struct adreno_info a5xx_gpus[] = {
+ 		.funcs = &a5xx_gpu_funcs,
+ 		/* Adreno 509 uses the same ZAP as 512 */
+ 		.zapfw = "a512_zap.mdt",
++		.speedbins = ADRENO_SPEEDBINS(
++			{ 0,   2 },
++			{ 157, 2 },
++			{ 146, 3 },
++			{ 135, 4 },
++			{ 122, 8 },
++			{ 90,  9 },
++			{ 78,  10 },
++		),
+ 	}, {
+ 		.chip_ids = ADRENO_CHIP_IDS(0x05010000),
+ 		.family = ADRENO_5XX,
+@@ -108,6 +123,15 @@ static const struct adreno_info a5xx_gpus[] = {
+ 		.quirks = ADRENO_QUIRK_LMLOADKILL_DISABLE,
+ 		.funcs = &a5xx_gpu_funcs,
+ 		.zapfw = "a512_zap.mdt",
++		.speedbins = ADRENO_SPEEDBINS(
++			{ 0,   2 },
++			{ 157, 2 },
++			{ 146, 3 },
++			{ 135, 4 },
++			{ 122, 8 },
++			{ 90,  9 },
++			{ 78,  10 },
++		),
+ 	}, {
+ 		.chip_ids = ADRENO_CHIP_IDS(
+ 			0x05030002,
 diff --git a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
-index 05a5f787d2aa..647628cc772e 100644
+index d31d11ddd34a..db6d5a7e522b 100644
 --- a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
 +++ b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
-@@ -1412,16 +1412,23 @@ static int a5xx_pm_resume(struct msm_gpu *gpu)
- 		DRM_ERROR("%s: timeout waiting for RBCCU GDSC enable: %X\n",
- 			gpu->name,
- 			gpu_read(gpu, REG_A5XX_GPMU_RBCCU_PWR_CLK_STATUS));
--		return ret;
-+		goto err_suspend;
- 	}
+@@ -1806,10 +1806,11 @@ static bool a5xx_progress(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
+ 	return progress;
+ }
  
- 	/* Turn on the SP domain */
- 	gpu_write(gpu, REG_A5XX_GPMU_SP_POWER_CNTL, 0x778000);
- 	ret = spin_usecs(gpu, 20, REG_A5XX_GPMU_SP_PWR_CLK_STATUS,
- 		(1 << 20), (1 << 20));
--	if (ret)
-+	if (ret) {
- 		DRM_ERROR("%s: timeout waiting for SP GDSC enable\n",
- 			gpu->name);
-+		goto err_suspend;
+-static void check_speed_bin(struct device *dev)
++static int check_speed_bin(struct device *dev, const struct adreno_info *info)
+ {
+ 	struct nvmem_cell *cell;
+-	u32 val;
++	u32 val, fuse;
++	int i, ret;
+ 
+ 	/*
+ 	 * If the OPP table specifies a opp-supported-hw property then we have
+@@ -1820,6 +1821,29 @@ static void check_speed_bin(struct device *dev)
+ 	 */
+ 	val = 0x80;
+ 
++	if (info->speedbins) {
++		ret = adreno_read_speedbin(dev, &fuse);
++		if (ret == -ENOENT)
++			fuse = 0;
++		else if (ret)
++			return dev_err_probe(dev, ret, "failed to read the speed bin\n");
++
++		val = BIT(0);
++		for (i = 0; info->speedbins[i].fuse != SHRT_MAX; i++) {
++			if (info->speedbins[i].fuse == fuse) {
++				val = BIT(info->speedbins[i].speedbin);
++				break;
++			}
++		}
++
++		if (info->speedbins[i].fuse == SHRT_MAX)
++			DRM_DEV_ERROR(dev, "missing support for speed-bin: %u\n",
++				      fuse);
++
++		devm_pm_opp_set_supported_hw(dev, &val, 1);
++		return 0;
 +	}
 +
-+	return 0;
-+
-+err_suspend:
-+	msm_gpu_pm_suspend(gpu);
+ 	cell = nvmem_cell_get(dev, "speed_bin");
  
- 	return ret;
+ 	if (!IS_ERR(cell)) {
+@@ -1836,6 +1860,8 @@ static void check_speed_bin(struct device *dev)
+ 	}
+ 
+ 	devm_pm_opp_set_supported_hw(dev, &val, 1);
++
++	return 0;
  }
+ 
+ static struct msm_gpu *a5xx_gpu_init(struct drm_device *dev)
+@@ -1861,7 +1887,11 @@ static struct msm_gpu *a5xx_gpu_init(struct drm_device *dev)
+ 
+ 	a5xx_gpu->lm_leakage = 0x4E001A;
+ 
+-	check_speed_bin(&pdev->dev);
++	ret = check_speed_bin(&pdev->dev, config->info);
++	if (ret) {
++		kfree(a5xx_gpu);
++		return ERR_PTR(ret);
++	}
+ 
+ 	nr_rings = 4;
+ 
 
 -- 
 2.47.3
