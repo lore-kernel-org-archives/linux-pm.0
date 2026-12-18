@@ -1,82 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582018;
-	b=wk23Y3Pkx6RusR68RzN2zhdYz3K6+uscIbgGZKRJgcVGT8SVxwdW5OVKrnpjlNGK672T
-	 Md6xo2dqx3xR50p59SV1+vRJgdLLeKcm5Rt/tdp+pBFhAbO9kFs+CfAX5xvru2FTmrBYP
-	 SKxDj6CV6lHZT7t2SWus4O09Ief2EQpo2nqPfY37xiP+rn21bNIpSPmXvEFb772HZlbSA
-	 6fTqz4tdZMYNBT0VNBrQYG1L2tsz0MXcGIOkiLu+lzGBMbYolPEwK2ein0MehrLwCog2/
-	 TGyiuw/Zyp6gk9jIC27Jm0KbkLS1xJQJ2U6KMbdrMW/G6oosBD/1YIvcOEstT/GJOUA==
+	t=1797582251;
+	b=Myp9cxtxbCpKZgXgy4AxGZHAKaAhccHqN3AFQSOXL8B7xEq8gfHarUWbwQvOoB5g10se
+	 hMrZENQSosWq0XdpIDkEH4x5MEuCvsFsj8pngePAHxJU3Yue2iKPGh9gLTP4WMsS2p+iv
+	 9sFGjbU4aPOLJuCkSz1reZSt+gOxkANAmYQjIm9oIfJwckx54YaGpHeu1ns/eN0gckanF
+	 MiYNGPXULz/YGc0USRjm9Tnyst88U13/YIosmoJobq2ZiSeDKkkcTn2BzZmjLFxRMaQ9V
+	 SnXO4ySWXYZdbjkClcBYyN0eeMA5nubADbVBqXa2yUziW2Z/pEViQn3lzMYhpsYwDiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582018;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=SxyRIkCQ/VYloav1CDTaGDXNXfPkUUZbQDzSfB9y/II=;
-	b=OWE5UpGzZrwMMW38wsxVUl53QOZIJoIongwQLX080DDMHAmpYt2kIL+ob/KDZPetyC2v
-	 Y87OarVk9LwQ8rWxIeGQt+4QhKB7WtaFY0sGemt3hDkk8HHy/gQIc5f1CHMwFAbTOYeRV
-	 xq806gVZxv18f05130rGX2TOY+sL8vey0R+cCjlT9xN4G1RpMfjjn0zKNDGTND6nYgdwd
-	 wWKYfA6UjN8NYcC0MftbGOiLA9dQHPnExYm66yQ3g+EN9407R1xDCH0fV+KGOA7lGaR1J
-	 DMWuF+kqzbvr62lCLeRGoTBbMf5QxayvJktr3thi9ys2Quik5MMXU1Ipmz2r8xFJAwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582251;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=uY4T1Wh0D7szJWczy7O69/XO8ch4vs7D7Gjx0qOEsVg=;
+	b=gUg+71UDJpB2tQ+SIkqV5aIFKlo4apaHCsnivZ3w/Y8rcqbMKPGxvK0fm2k+bhVv9JSv
+	 kdSTDMf5qYPLNlJcwv/eYFxcqFVx7y1o/GojBlDM3ZeenLHWyiZX0qyQCI3nINdXfS49w
+	 w6IG+koj8u0jbbRSH8XQq8xV07gpXe31sG1zqNxCiUEfzkTxYHnCj5xxdz3r9L+z0eptV
+	 Jh32ou/gn2oaouBIczUkQqdmRhMquEVrS/ARrAdWj/pD68R6ZHRLmg4FnwO5f9Z0Akbm7
+	 bIq7eMXrka/rde56Sf0dxpx2el7pKZVbcckzxIkxp//8ePdOfWgn8UA3ktTcO1H176w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jukyg9Vu;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=R6Dry3UV;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NUJae6zj;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79468606A684;
-	Fri, 18 Dec 2026 08:20:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79468606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E336606A33C
+	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 08:24:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E336606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jukyg9Vu
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=R6Dry3UV;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NUJae6zj
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7PuCj3125119
+	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 08:24:10 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=uY4T1Wh0D7szJWczy7O69/XO8ch4vs7D7Gj
+	x0qOEsVg=; b=R6Dry3UVGz77Ny/LY3qoydW/MoVJ+y1KqsE9W0ISBh1m95JeXeD
+	ZsVT9mGGyeE27rpnLoUWeSlehXp8qpmfr3/TJbavM9WRpMmLu85kymc2KLCBSOfX
+	SJtJZyKmAt0/LVVoqs2c1zezscc6auQec1CMECPHuaxb5vhl7BAKkQQDUE48gZc7
+	qDeRuW6CGYrEEj9qEyFQTrhAexrexzAMaV57oJZevN27TpZT3/lK2o+Q3mw4IZGj
+	Ov6fcHQSAvHhw4g6E8VvfPgyveCw22jox/v3VMhoIOvx3CBF9EGlOTC8W8MpMGrM
+	KcbCnX57NXe/8dc+OZJRfGdyhDpYXitU8+Q==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyea8fa5-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 08:24:10 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-95041ca2e02so139974785a.0
+        for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 00:24:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797582018; x=1829118018;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=SxyRIkCQ/VYloav1CDTaGDXNXfPkUUZbQDzSfB9y/II=;
-  b=Jukyg9VuUA02X58xu6PPosIMdcAtXU+kYKxk8ef2VvXSe4kPzrStMR/g
-   QMKHtoWpbKhBdZgfd6NslfQ5AiHke/AC+aSq4PwXhCwfEmbbMvZnPcAVy
-   RTIkbo6dpK3Qv2T2I7MPr6SpwivPnMICYIGolqzqLCT31WGA57+0cMUIy
-   GOIhx1LR0c908tR/bMKNHdHG4thecxaqYrgnVghHVtOztuYESlogogI3g
-   fK9BuSAnBTGDRFKd/p5jb5ca+TBHIXDZj/m27zQVBLGAwckNB1/l3PQ7l
-   xRpiMA4aXZIhtzKCdS7QJGKQj0kI9fBQJVpAWF10R/6HNt/2EQwG3SG91
-   Q==;
-X-CSE-ConnectionGUID: YnvpCb/BSuqHaiY+8KzoZw==
-X-CSE-MsgGUID: on9Ud49XRPGZ7HiMD+b6Hg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6761326"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6761326"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 00:18:56 -0800
-X-CSE-ConnectionGUID: 6Vuy1x+xQTqCUXw5acyUVg==
-X-CSE-MsgGUID: AbRDaoYSQVGFmyUynGtnWw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18007474"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa005.fm.intel.com with ESMTP; 18 Dec 2026 00:18:53 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xeTAx-000000004VV-0RbB;
-	Fri, 18 Dec 2026 08:18:51 +0000
-Date: Fri, 18 Dec 2026 09:18:18 +0100
-From: kernel test robot <lkp@intel.com>
-To: Peter Kaestle <peter@piie.net>, hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com
-Cc: oe-kbuild-all@lists.linux.dev, platform-driver-x86@vger.kernel.org,
-	rafael@kernel.org, daniel.lezcano@kernel.org, rui.zhang@intel.com,
-	lukasz.luba@arm.com, linux-pm@vger.kernel.org, corbet@lwn.net,
-	skhan@linuxfoundation.org, rdunlap@infradead.org,
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH 6/7] tools/thermal: Add interactive acerhdf hardware test
-Message-ID: <20261218091818.WQhRU7gN-lkp@intel.com>
-References: <20261216222238.58175-7-peter@piie.net>
+        d=oss.qualcomm.com; s=google; t=1797582249; x=1798187049; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uY4T1Wh0D7szJWczy7O69/XO8ch4vs7D7Gjx0qOEsVg=;
+        b=NUJae6zj+pPlTD5z6KI1z4JtAuWU5ZA+rZMlxLrAon9BWRXM9SXqIy4uacQqyc0iM/
+         B/AavqtNE6MnkK86ajBQlwUBPTYQ+nuMTMV7x9LZImxv8UHiF/as+TpGASvwuLLbTEWH
+         B98uGZ9XKJ/slpCVV8gqMyNhM5KzFhsGvGq+knidB6HdpVcp6ErTeBf3xDlYkY1plpKc
+         6JccLFJ0Ce8PvcSP0PNZMNgG+5C1fm5UexHo8w72OKylfezsYnrXJsNuGXvMLLLdGx85
+         H6cj17QadNvCJdeApJuRRHMAnelcG8qwBMFiTZDwCYlc9f0nc8aa78SMNRFaQf8I64iQ
+         t3bg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797582249; x=1798187049;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uY4T1Wh0D7szJWczy7O69/XO8ch4vs7D7Gjx0qOEsVg=;
+        b=YeRPbUHwUOBTWyZeIkUXJeL24s9AjsUu26riJHZX8VaPwE/BtiqHKDoA0Yn9DXudp4
+         5lPkgHiv6rw5FZP0+0mNT6749CKvNLE2qTqTdFNiUbX26EMDsX4zau7QES/MEwJCKpz9
+         aS+q5vd5DFBVwT0BEySSy60kJZuOoA8Vb6K5roYLI9ftQGUpgXqND5kHf+cP5F9j0+Gz
+         I2ChQ01iBsgALN6bOE8G4GX76yu4t6lPt91+VRMghjGqv3OGG6Yb4XSQ7oqwDkdelEV+
+         nKxOX0ojd1MQ9yu1iHWyRClAxrc4WwT+BVVZC3Mi6ArE/hQvv28LxR1EEJmlFXx+rcEz
+         5B3A==
+X-Gm-Message-State: AB4q+uEL82SQjDZWH1QRGFCAYsK4+OEwJ+HaFUGVb7aUHfTKTolv55Nk
+	KufpCsp4pGHm7zWR4LQNayg4fFMU4NMvljgEGNFJ2P0jFkdvhe4i/+c6K4OCN/HyFSMXbgWsYts
+	0cD/DC98bhH0GXW4wEj/l1vi11sDGC9kEkz7ZK3K53aybRgkqyzeOtTujhQvYoQ==
+X-Gm-Gg: AZFdTZfvLrqLc2bUtTVqdIPRSFLqVm6nGbM0g4BZBYgue6bZgBfnKp8dbBygdHmcHaX
+	Vp322h6TkokHR8+Lw91OdjQCxaOCAR+C91oy4SbzZX5SUAWEpWsISxPl4jimaw/l6dNVpoytQMN
+	PPUiI9w+pWQ66uzntM1yPAqxPby3CaRn5K47vo8/EzUxg8ms6X+hJZWJfnuTUCQrbUhN6m1YcW0
+	nUDvDSD/9WXIz7yJHJrh+5xUVM2pcZkDVXKC/YgZN5KSlCCar9qWbsLAZXM+Y+uVTHvA2WBCLQw
+	QIgw6mm4KXQuj5rLEZ7GH6lsRSvrSreKN5xbQYDHZr6Dr6uNiPwmdG7qn5Tdc9FlB7BC6zz2njL
+	VznfLScqm6MBF2/l6pekvyhw/bzg5fy696Pti5wtOMpp/mRMpMZUFV17U19KkYx1f9U3dfmg2mU
+	IdNnR4LDwJJrk=
+X-Received: by 2002:a05:620a:a903:b0:94f:2cf:74f1 with SMTP id af79cd13be357-94f11d04f2dmr707754585a.25.1797582249391;
+        Fri, 18 Dec 2026 00:24:09 -0800 (PST)
+X-Received: by 2002:a05:620a:a903:b0:94f:2cf:74f1 with SMTP id af79cd13be357-94f11d04f2dmr707752985a.25.1797582248890;
+        Fri, 18 Dec 2026 00:24:08 -0800 (PST)
+Received: from brgl-qcom.home ([2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ad47sm19779293f8f.4.2026.12.18.00.24.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 00:24:07 -0800 (PST)
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, brgl@kernel.org,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [GIT PULL] power sequencing updates for v7.5-rc1
+Date: Fri, 18 Dec 2026 09:24:03 +0100
+Message-ID: <20261218082403.51208-1-bartosz.golaszewski@oss.qualcomm.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -86,47 +115,80 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216222238.58175-7-peter@piie.net>
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzMyBTYWx0ZWRfX8eCSgSC1VsIU
+ pg0dIbLL0lb8JpVX3lzd4YbTxuY3QpN062UyT0Lv/9FIWsIGrSFaRg3N/FKbyHtwqSRZ7wFlXBt
+ 05Ns3biWHqxgA+tm5+vkkNo0B/N4DJMZNzhJ+Vnlc+589xaXHC+SpHkvoiMacU/ixPAU/JELq+C
+ XIqaR0YnpNHiYT8IjkPdddaWs4Fz5XkAfdpHOIU+PjEbSRKJSiuazehAQfFVFATm0CAv034GEFF
+ gy2ojWfSg1m+UmTaui62m1k7Vwf0haBTtWncITgeFSaZ+yo6Tl+TpEgVf5WV9W34oC3/UNS2afe
+ Y0OquHeG19TE7sfRgNUFsWfXae/gvmF8aD2lg7ZVVRGW2w6X6N+aYuOuBv2XDkG4wt9QRSj6oqI
+ djMH6z/DAthLzNMBOUCIw0rcWg5Uj767Twy2rjDmx7xtL1R7NsEovf/GOEQ5Ax3uexLAr07jLpB
+ oA+91v+Pq8udmSsYuKA==
+X-Authority-Analysis: v=2.4 cv=TrVzFzXh c=1 sm=1 tr=0 ts=6b24edaa cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=DJpcGTmdVt4CTyJn9g5Z:22 a=VwQbUJbxAAAA:8 a=Cb2_Q8YfTQsDjjc_npEA:9
+ a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-ORIG-GUID: aBLyaWxrwkB76WBOu93yKz5DVQsBnZcI
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzMyBTYWx0ZWRfXxn1a5s02V7Tm
+ yDlJkU1sHCNAgY3HROy5iwIJaazrr8NKeQVelv4+pfqp1nxDBf5cfGAEeyhzCdPfM3g6o+gZc6L
+ 0aLZd+8JiWFdOwcOWsnipAnjyMzU25s=
+X-Proofpoint-GUID: aBLyaWxrwkB76WBOu93yKz5DVQsBnZcI
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 malwarescore=0 spamscore=0 clxscore=1015 bulkscore=0
+ lowpriorityscore=0 priorityscore=1501 impostorscore=0 phishscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612180033
 
-Hi Peter,
+Linus,
 
-kernel test robot noticed the following build warnings:
+Here's an early pull-request for v7.5 before my christmas break. This
+cycle has been very quiet and the changeset is tiny. Details are in the
+signed tag.
 
-[auto build test WARNING on 0c96cc29d5403fd53da416cbb3689282fecf5b24]
+Thanks,
+Bartosz
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Peter-Kaestle/platform-x86-acerhdf-Restore-polling-and-apply-fan-thresholds-at-load/20261216-232230
-base:   0c96cc29d5403fd53da416cbb3689282fecf5b24
-patch link:    https://lore.kernel.org/r/20261216222238.58175-7-peter%40piie.net
-patch subject: [PATCH 6/7] tools/thermal: Add interactive acerhdf hardware test
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-docutils: docutils (Docutils 0.23.1, Python 3.13.5, on linux)
-sphinx: sphinx-build 9.2.0
-reproduce: (https://download.01.org/0day-ci/archive/20261218/20261218091818.WQhRU7gN-lkp@intel.com/reproduce)
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261218091818.WQhRU7gN-lkp@intel.com/
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-All warnings (new ones prefixed by >>):
+are available in the Git repository at:
 
-   Using alabaster theme
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:364; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:234
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:373; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:243
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
->> Documentation/admin-guide/thermal/acerhdf.rst:4: WARNING: Title underline too short.
+  git://git.kernel.org/pub/scm/linux/kernel/git/brgl/linux.git pwrseq-updates-for-v7.5-rc1
 
+for you to fetch changes up to 11324f21602dea33522c34f8f69bbe2fffe3df6a:
 
-vim +4 Documentation/admin-guide/thermal/acerhdf.rst
+  Merge tag 'ib-pwrseq-allow-null-desc-for-v7.5' of git://git.kernel.org/pub/scm/linux/kernel/git/brgl/linux into pwrseq/for-next (2026-12-07 16:32:02 +0100)
 
-     2	
-     3	Acer Aspire One fan control
-   > 4	==========================
-     5	
+----------------------------------------------------------------
+power sequencing updates for v7.5-rc1
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+- add .kunitconfig to enable using the kunit.py helper to test the
+  pwrseq subsystem in user-mode linux
+- relax pwrseq_enable/disable() stubs by allowing NULL descriptors as
+  arguments
+- add support for the A/D converter to pwrseq-renesas-pwrrdy
+
+----------------------------------------------------------------
+Bartosz Golaszewski (3):
+      power: sequencing: add .kunitconfig
+      Merge tag 'v7.4-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux into pwrseq/for-next
+      Merge tag 'ib-pwrseq-allow-null-desc-for-v7.5' of git://git.kernel.org/pub/scm/linux/kernel/git/brgl/linux into pwrseq/for-next
+
+Chen-Yu Tsai (1):
+      power: sequencing: Allow desc=NULL in enable/disable stub functions
+
+Lad Prabhakar (2):
+      power: sequencing: renesas-pwrrdy: Support SoC-specific probe configuration
+      power: sequencing: renesas-pwrrdy: Add RZ/V2H(P) and RZ/V2N A/D converter support
+
+ drivers/power/sequencing/.kunitconfig            |  3 +
+ drivers/power/sequencing/pwrseq-renesas-pwrrdy.c | 91 +++++++++++++++++++++++-
+ include/linux/pwrseq/consumer.h                  |  6 ++
+ 3 files changed, 97 insertions(+), 3 deletions(-)
+ create mode 100644 drivers/power/sequencing/.kunitconfig
