@@ -1,79 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797635589;
-	b=d3j23NhGolnFjuYEGVgg8ey893dCwefsBDd6bQaqIdGfpDqy6s0MgqvHILlqLqJt0Je+
-	 BuZCZSI05BTFE1tZr/7N+KEKAKsEgOrGIy5cr5FzSMQK89GMOa2Fy9X6Y2rKkcLgAK1y/
-	 QjrRUeGtKqlkuvaExnr+yHa8GbufNcEpF5GC1qgAjYS9CGHVefHN0sbIxK8UBaGFJC+hx
-	 wivR4l8J+XfJHLTTXR+vQVa1NhHxqC3KJJUR7VHDgckkGAfLfQRu5XOI76T9zCJONFRHE
-	 sqR+eqtc/UfrR17EAoJrIqyjPE3/Oscj/HUwGS7DhizoOk9Qwr1gE/QH0qOStRWr7DA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635589;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NnCau//QsU0x0McT/cOWD0GCBPAvUH+ClPVgo0iPntg=;
-	b=Oh6bFBZ4WnQbZF6vjXgTRDXwnLVcyNobpp11GNdyzQAcuWQ4n+jQdJRvAOMbj7T+D6NF
-	 MQyA0bzYFASkIm7wQJasuk3Ymtpx7ywZ76QG0JWSEd1EsTVW+7NGQw5n7YTAWvVKrsyFZ
-	 uMscbU2Fe4vcVSsVTNvWrE/N8Tv0WBQILUAQltItAnlPm/F8SlJi/fVwQkbHNJ7MQXZm5
-	 J1RXXf3k7xayrk/Cxo024D5UI6Kkd2tpQf3uWx6XTAEXiX923FbwozioIkXzXSu6hZwzR
-	 CBRDXnjMA7nWWwk9QS/+02uUCv4E77X0KXz2M0GPr8xuyoDwdmu1jLVC7IVEiTAysdA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=euM1x5t3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797637612;
+	b=l0Jta5CR1TgSHiDcYmDJmu40+N4dR/iYgeOI0aRV+Jhh8jn4JJ0uaLV9CE7KaXdPeEyP
+	 MzamS5Pkz2mMEa5WLUBYIP+sh23R3gUM+tkycWT/zUvim0YXA2LC2l/SOMdc16olm619D
+	 O3W5BZTX5WpEec/NbstJWeaVxAaDwNgo5AHshsh8Xy2i9dWEToqkTJoIbRn9rsehD6GI5
+	 5NVELkcOj9F1SOHtZB7vdpJNata8HvDPgqN+BxX+EDgfPht9fVOhZedQgLDU498E4oOps
+	 rHyDwy0M/DwutLuLa8YwH+EYP0FZQzRu+ZmwjgBousVxHLw24LSb9fmdCPwM4ysW9Sw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797637612;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Jk+E4ZMt7kqYN9ADqeGC1+TwYKIDzyDowB1FATc7mTs=;
+	b=OoY+jhVGkeXywU10tUjhxHrSdizF2lZspP8vDChHE1oYEojLrLA/Y42X1fEtCEydym0I
+	 JlqnFUee2KhMOtXYys2JsdNJrNQmChpOznIWVrJxkMSd/R1+AHW6WmGGCY88YC6YvwWVk
+	 k/+fMg5Qf+WKrS7nLhzdjZfN9s4TGFSk2oyQtPrfGKN8roJGI6g8GtT3VFfu5+OsHWwCE
+	 e1Qm88sqRwggEFW9VHL9b234JiS3F5NUMbxszsZDmhYOQwcrK2UHqJAC7RMTe60iYzDg0
+	 va9FD4k/5bUocoTmlfb2K6yYW9GF5vZzY0qKPBLgf7cmExD6r9PKrxIiqbZTr5xa7RQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I/GSU3XZ";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F6D060A381B;
-	Fri, 18 Dec 2026 23:13:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD44A606A32F
+	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 23:46:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=euM1x5t3
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797635588;
-	b=D+ILd8Kl4fWhY9LMSeWpmf4v26d9U5V5I3rffbmIzdOqbtTsD+NmrqIkhTBDaJprxZ4q
-	 hhoW0lCuAXVR3jaPo0KIExKnFu8zEOVkhPyTN9jVhB8Teujn5B76351gP9f3TPXgwAkiu
-	 jqVLZdoiPURQ0zNQp8LA8LxxEDQiUGix0NLnKuy5otJNL9bNOe9Tr+Nho7AT2cirD5Fcj
-	 7cdsEfDyEaVuSoYfMH1dHr6FLSskiHQRpqfNzFn+R3a2O34SrWUE9Uh762casCiUFY7IV
-	 7ayHJMEsfuoSFUImE+aWAELp3srah/uWimTdYoX6jLBTDbHVYXcadZJBHTixvGsifUw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635588;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NnCau//QsU0x0McT/cOWD0GCBPAvUH+ClPVgo0iPntg=;
-	b=rop9xYl9ms6dGQvFumhcxofH5YaSz5hYLPrcwkT95cdQxAosxaMz1IPJE8pE+BOh4IBB
-	 R5IU9QpfbaMek07/MaDdPL8f+BStg/i+e7cYjvBhHu2s30Qt6aM9k5RYCsVAIwxVYbLbP
-	 yJgWSRpePBco4XuQ6QV3Q5onPJvWSxCCdbOj2VDSIlGnkSNmLRnhhRDL6h2XFOStkaTh+
-	 qh06E4tooNlrwjJQyOmh89Svn1H1mckH2A1ncyerap2wetst+PNEuNfLcJ9HIEN6fIV++
-	 //+D3+SniQ5lSCkC6W8yNC61ZdgQeCnT+Pf+TBW7E1sb4lmIFj3bXplxm4Jg38os4iw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 30A561F01542;
-	Fri, 18 Dec 2026 23:12:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I/GSU3XZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 480EC1F000DA
+	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 23:46:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635588;
-	bh=NnCau//QsU0x0McT/cOWD0GCBPAvUH+ClPVgo0iPntg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=euM1x5t3qJuUXWaEqNnTQ7/BkaSFb+I6xy3wfYOOnZPyyOD9JBxJ3yCwHr0r4DFKf
-	 UrpymcyATCj2jKjE9iHigGwCvifWBEPvu6GWFe+MtRiivVXbbgQgwgmit5RspZ14eg
-	 QtZ+Sdw53Lgy21G2aKHp9FOYPr2kGeicTEOlgoPsk36gL34wPyMzxKsJfOh2GCFXS1
-	 317H5/xIYaHisRYKELOSinaCzOOp6N8tGLvxxxd2PmQ7/Eq6AqI4ZfpWQAjrh+FD9P
-	 ijY/a36WolLxxDAhi7ZJ5FudACdhNE89MEvhpA2xihZVSHszRGSyvj884CiS7/uDKR
-	 pKo57tky8Fp5Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 08A3E55635;
-	Fri, 18 Dec 2026 23:12:30 +0000 (UTC)
-From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:12:34 +0200
-Subject: [PATCH v16 68/70] arm64: dts: qcom: sdm630/660: enable CPU
- frequency scaling
+	s=k20260515; t=1797637612;
+	bh=Jk+E4ZMt7kqYN9ADqeGC1+TwYKIDzyDowB1FATc7mTs=;
+	h=From:Date:Subject:To:Cc;
+	b=I/GSU3XZv01wZ98VnS2Op+P0oRdMQ9JjnR8m1G7kE8UGIU9S/RAObNxzmLcSu8Gms
+	 7xVyhd5vvqbDlNUkS4BUgcfKcvarxGVK6tnovX9DsL5IubdND0fGQUsUwHmJW1y8uL
+	 yrRF2AiI/8sFDBl/UzpX51RDz2hyCPUNJNOLSxA8ogER6r/iM455o7uwUqpLadG9Un
+	 orFA9w+fZR4nd0/t8fznDNqmie4NWmisu12mGBaAkyLHOlOb1K3NFayKlQ8k+xxrFj
+	 0PNmsiRGDLQDANXuWwyZn6oJD6UitDdNEWft7PbkksKmJeeIE4cshGqwXg+s0frQCI
+	 NlEVkUtcU3HpA==
+Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c39dfe8f97so2410031e87.0
+        for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 15:46:52 -0800 (PST)
+X-Gm-Message-State: AB4q+uHjwj8ZItMs1Gxjlzz8Ig1tK8JZf48PfMTk9h9O9wCR8LK6d2nG
+	B90ywyZaaXXvDrtQGa/bUXVmw97uCiQtmYb5K2AFTd3dUigDALAC1wRlxMhxKBiKganN0lLiJDO
+	BVwHoGMjqrD67QkdM8ljl0pqlRA8y7Vk=
+X-Received: by 2002:a05:6512:33c8:b0:5c5:7894:edea with SMTP id
+ 2adb3069b0e04-5c57894eec5mr376021e87.49.1797637610649; Fri, 18 Dec 2026
+ 15:46:50 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,990 +57,668 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-68-34de6f321794@oss.qualcomm.com>
-References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
-In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
- Konrad Dybcio <konradybcio@kernel.org>, 
- Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Jordan Crouse <jordan@cosmicpenguin.net>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
- Mark Brown <broonie@kernel.org>, Oleksij Rempel <o.rempel@pengutronix.de>, 
- Jon Hunter <jonathanh@nvidia.com>, 
- Romain Gantois <romain.gantois@bootlin.com>, 
- Robert Marko <robimarko@gmail.com>, Bjorn Andersson <andersson@kernel.org>, 
- Lee Jones <lee@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Ulf Hansson <ulfh@kernel.org>, 
- Viresh Kumar <viresh.kumar@linaro.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, 
- Ilia Lin <ilia.lin@kernel.org>, Harry Austen <hpausten@protonmail.com>, 
- Yassine Oudjana <y.oudjana@protonmail.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
- linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=22760;
- i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=DW2P7AUBiulgvmkC252Fw8yTPNJ2TajCjMhxVd8QMho=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb3I31uW9I3dgcPedmNxZzDwntmIV7qEz852L
- VAm6taELZqJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9yAAKCRCLPIo+Aiko
- 1bibB/4srQsntQhq1GDYqZLLDFX9SZgmQl1hX/2lq3DAXQ554KJ7iaqAH961QkOEePGlpy99QfE
- n9umc3JB0e3Qi2O81CMYmJWQhamdWoppSO5x50RCT8ifOcPB9yFg1IWDRIXON1ubOY5t6IBeKYS
- Bk5qkBmO273Ha2Jtkbvc0aHSI0WxtqmDBhbWGz4ujTCMjquN5uR8yIraFsqLqM849tpjXNvXx12
- Oc66SQbJmOZ3897m7pi6XcSPLH2or5A4omlbetgh2Z5k0NX7VsL624yfOdtIUV/TRRp/Ey5VbCZ
- 2DEHEavAEKXsIe6bSvKYWSomfQTC1U6STjbwKFolh+NWUo93
-X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
- fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Endpoint-Received: by B4 Relay for
- dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
-X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Reply-To: dmitry.baryshkov@oss.qualcomm.com
-Content-Transfer-Encoding: 7bit
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Sat, 19 Dec 2026 00:46:37 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0j=O9PQ6hoGuan0XKVGPFP6dYZteuApVxPd8a5-RLomKg@mail.gmail.com>
+X-Gm-Features: Aa3M54q65MSFjTHCKCVgjPgGl0OZZxRzq4Xoz-71ZoM_hjXaiG6Lizp1ITa2_JU
+Message-ID: <CAJZ5v0j=O9PQ6hoGuan0XKVGPFP6dYZteuApVxPd8a5-RLomKg@mail.gmail.com>
+Subject: [GIT PULL] Power management updates for 7.5-rc1
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Linux PM <linux-pm@vger.kernel.org>, 
+	ACPI Devel Maling List <linux-acpi@vger.kernel.org>, 
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>, 
+	Christian Loehle <christian.loehle@arm.com>, Mario Limonciello <superm1@kernel.org>, 
+	Shuah Khan <shuah@kernel.org>, "Chanwoo Choi (samsung.com)" <chanwoo@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Hi Linus,
 
-SDM630 and SDM660 run both CPU clusters at the frequency the bootloader
-left, with no voltage scaling.
+This is sent early because I will be mostly offline for the next two
+weeks.
 
-Describe the CPRh with its fuse cells and corner table, the CPU OPP
-tables for each speed bin, and the OSM, and make the CPUs use them.
+Please pull from the tag
 
-SDM660 has five fuse corners on both clusters, other frequencies and
-speed bins, and its own CPRh and OSM compatibles. So far it deletes the
-CPU OPP tables; replace them and the CPRh corner table with its own and
-pass the CPRh the fuses of all five power cluster corners.
+ git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm.git \
+ pm-7.5-rc1
 
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
----
- arch/arm64/boot/dts/qcom/sdm630.dtsi | 514 +++++++++++++++++++++++++++++++++++
- arch/arm64/boot/dts/qcom/sdm660.dtsi | 254 ++++++++++++++++-
- 2 files changed, 760 insertions(+), 8 deletions(-)
+with top-most commit 62ffe2e4356a124332dc9a8abbab08a5b1459c04
 
-diff --git a/arch/arm64/boot/dts/qcom/sdm630.dtsi b/arch/arm64/boot/dts/qcom/sdm630.dtsi
-index b16316b5cdf9..d40231565fb7 100644
---- a/arch/arm64/boot/dts/qcom/sdm630.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sdm630.dtsi
-@@ -63,6 +63,10 @@ &perf_cluster_sleep_1
- 			capacity-dmips-mhz = <1126>;
- 			#cooling-cells = <2>;
- 			next-level-cache = <&l2_1>;
-+			operating-points-v2 = <&cpu0_opp_table>;
-+			power-domains = <&apc_cprh 0>;
-+			power-domain-names = "perf";
-+			qcom,freq-domain = <&cpufreq_hw 1>;
- 			l2_1: l2-cache {
- 				compatible = "cache";
- 				cache-level = <2>;
-@@ -83,6 +87,10 @@ &perf_cluster_sleep_1
- 			capacity-dmips-mhz = <1126>;
- 			#cooling-cells = <2>;
- 			next-level-cache = <&l2_1>;
-+			operating-points-v2 = <&cpu0_opp_table>;
-+			power-domains = <&apc_cprh 0>;
-+			power-domain-names = "perf";
-+			qcom,freq-domain = <&cpufreq_hw 1>;
- 		};
- 
- 		cpu2: cpu@102 {
-@@ -98,6 +106,10 @@ &perf_cluster_sleep_1
- 			capacity-dmips-mhz = <1126>;
- 			#cooling-cells = <2>;
- 			next-level-cache = <&l2_1>;
-+			operating-points-v2 = <&cpu0_opp_table>;
-+			power-domains = <&apc_cprh 0>;
-+			power-domain-names = "perf";
-+			qcom,freq-domain = <&cpufreq_hw 1>;
- 		};
- 
- 		cpu3: cpu@103 {
-@@ -113,6 +125,10 @@ &perf_cluster_sleep_1
- 			capacity-dmips-mhz = <1126>;
- 			#cooling-cells = <2>;
- 			next-level-cache = <&l2_1>;
-+			operating-points-v2 = <&cpu0_opp_table>;
-+			power-domains = <&apc_cprh 0>;
-+			power-domain-names = "perf";
-+			qcom,freq-domain = <&cpufreq_hw 1>;
- 		};
- 
- 		cpu4: cpu@0 {
-@@ -128,6 +144,10 @@ &pwr_cluster_sleep_1
- 			capacity-dmips-mhz = <1024>;
- 			#cooling-cells = <2>;
- 			next-level-cache = <&l2_0>;
-+			operating-points-v2 = <&cpu4_opp_table>;
-+			power-domains = <&apc_cprh 1>;
-+			power-domain-names = "perf";
-+			qcom,freq-domain = <&cpufreq_hw 0>;
- 			l2_0: l2-cache {
- 				compatible = "cache";
- 				cache-level = <2>;
-@@ -148,6 +168,10 @@ &pwr_cluster_sleep_1
- 			capacity-dmips-mhz = <1024>;
- 			#cooling-cells = <2>;
- 			next-level-cache = <&l2_0>;
-+			operating-points-v2 = <&cpu4_opp_table>;
-+			power-domains = <&apc_cprh 1>;
-+			power-domain-names = "perf";
-+			qcom,freq-domain = <&cpufreq_hw 0>;
- 		};
- 
- 		cpu6: cpu@2 {
-@@ -163,6 +187,10 @@ &pwr_cluster_sleep_1
- 			capacity-dmips-mhz = <1024>;
- 			#cooling-cells = <2>;
- 			next-level-cache = <&l2_0>;
-+			operating-points-v2 = <&cpu4_opp_table>;
-+			power-domains = <&apc_cprh 1>;
-+			power-domain-names = "perf";
-+			qcom,freq-domain = <&cpufreq_hw 0>;
- 		};
- 
- 		cpu7: cpu@3 {
-@@ -178,6 +206,10 @@ &pwr_cluster_sleep_1
- 			capacity-dmips-mhz = <1024>;
- 			#cooling-cells = <2>;
- 			next-level-cache = <&l2_0>;
-+			operating-points-v2 = <&cpu4_opp_table>;
-+			power-domains = <&apc_cprh 1>;
-+			power-domain-names = "perf";
-+			qcom,freq-domain = <&cpufreq_hw 0>;
- 		};
- 
- 		cpu-map {
-@@ -333,6 +365,185 @@ memory@80000000 {
- 		reg = <0x0 0x80000000 0x0 0x0>;
- 	};
- 
-+	cprh_opp_table: opp-table-cprh {
-+		compatible = "operating-points-v2";
-+		opp-shared;
-+
-+		cprh_opp1: opp-1 {
-+			opp-level = <1>;
-+		};
-+
-+		cprh_opp2: opp-2 {
-+			opp-level = <2>;
-+		};
-+
-+		cprh_opp3: opp-3 {
-+			opp-level = <3>;
-+		};
-+
-+		cprh_opp4: opp-4 {
-+			opp-level = <4>;
-+		};
-+
-+		cprh_opp5: opp-5 {
-+			opp-level = <5>;
-+		};
-+
-+		cprh_opp6: opp-6 {
-+			opp-level = <6>;
-+		};
-+
-+		cprh_opp7: opp-7 {
-+			opp-level = <7>;
-+		};
-+
-+		cprh_opp8: opp-8 {
-+			opp-level = <8>;
-+		};
-+
-+		cprh_opp9: opp-9 {
-+			opp-level = <9>;
-+		};
-+
-+		cprh_opp10: opp-10 {
-+			opp-level = <10>;
-+		};
-+
-+		cprh_opp11: opp-11 {
-+			opp-level = <11>;
-+		};
-+	};
-+
-+	cpu0_opp_table: opp-table-cpu0 {
-+		compatible = "operating-points-v2";
-+		opp-shared;
-+
-+		opp-2515200000 {
-+			opp-hz = /bits/ 64 <2515200000>;
-+			required-opps = <&cprh_opp11>;
-+			opp-supported-hw = <0x4>;
-+		};
-+
-+		opp-2380800000 {
-+			opp-hz = /bits/ 64 <2380800000>;
-+			required-opps = <&cprh_opp10>;
-+			opp-supported-hw = <0x5>;
-+		};
-+
-+		opp-2208000000 {
-+			opp-hz = /bits/ 64 <2208000000>;
-+			required-opps = <&cprh_opp10>;
-+			opp-supported-hw = <0x2>;
-+		};
-+
-+		opp-2150400000 {
-+			opp-hz = /bits/ 64 <2150400000>;
-+			required-opps = <&cprh_opp9>;
-+			opp-supported-hw = <0x7>;
-+		};
-+
-+		opp-2016000000 {
-+			opp-hz = /bits/ 64 <2016000000>;
-+			required-opps = <&cprh_opp8>;
-+			opp-supported-hw = <0xf>;
-+		};
-+
-+		opp-1881600000 {
-+			opp-hz = /bits/ 64 <1881600000>;
-+			required-opps = <&cprh_opp7>;
-+			opp-supported-hw = <0xf>;
-+		};
-+
-+		opp-1670400000 {
-+			opp-hz = /bits/ 64 <1670400000>;
-+			required-opps = <&cprh_opp6>;
-+			opp-supported-hw = <0xf>;
-+		};
-+
-+		opp-1516800000 {
-+			opp-hz = /bits/ 64 <1516800000>;
-+			required-opps = <&cprh_opp5>;
-+			opp-supported-hw = <0xf>;
-+		};
-+
-+		opp-1344000000 {
-+			opp-hz = /bits/ 64 <1344000000>;
-+			required-opps = <&cprh_opp4>;
-+			opp-supported-hw = <0xf>;
-+		};
-+
-+		opp-1113600000 {
-+			opp-hz = /bits/ 64 <1113600000>;
-+			required-opps = <&cprh_opp3>;
-+			opp-supported-hw = <0xf>;
-+		};
-+
-+		opp-787200000 {
-+			opp-hz = /bits/ 64 <787200000>;
-+			required-opps = <&cprh_opp2>;
-+			opp-supported-hw = <0xf>;
-+		};
-+
-+		opp-300000000 {
-+			opp-hz = /bits/ 64 <300000000>;
-+			required-opps = <&cprh_opp1>;
-+			opp-supported-hw = <0xf>;
-+		};
-+	};
-+
-+	cpu4_opp_table: opp-table-cpu4 {
-+		compatible = "operating-points-v2";
-+		opp-shared;
-+
-+		opp-1843200000 {
-+			opp-hz = /bits/ 64 <1843200000>;
-+			required-opps = <&cprh_opp8>;
-+			opp-supported-hw = <0xf>;
-+		};
-+
-+		opp-1728000000 {
-+			opp-hz = /bits/ 64 <1728000000>;
-+			required-opps = <&cprh_opp7>;
-+			opp-supported-hw = <0xf>;
-+		};
-+
-+		opp-1536000000 {
-+			opp-hz = /bits/ 64 <1536000000>;
-+			required-opps = <&cprh_opp6>;
-+			opp-supported-hw = <0xf>;
-+		};
-+
-+		opp-1382400000 {
-+			opp-hz = /bits/ 64 <1382400000>;
-+			required-opps = <&cprh_opp5>;
-+			opp-supported-hw = <0xf>;
-+		};
-+
-+		opp-1094400000 {
-+			opp-hz = /bits/ 64 <1094400000>;
-+			required-opps = <&cprh_opp4>;
-+			opp-supported-hw = <0xf>;
-+		};
-+
-+		opp-883200000 {
-+			opp-hz = /bits/ 64 <883200000>;
-+			required-opps = <&cprh_opp3>;
-+			opp-supported-hw = <0xf>;
-+		};
-+
-+		opp-614400000 {
-+			opp-hz = /bits/ 64 <614400000>;
-+			required-opps = <&cprh_opp2>;
-+			opp-supported-hw = <0xf>;
-+		};
-+
-+		opp-300000000 {
-+			opp-hz = /bits/ 64 <300000000>;
-+			required-opps = <&cprh_opp1>;
-+			opp-supported-hw = <0xf>;
-+		};
-+	};
-+
- 	dsi_opp_table: opp-table-dsi {
- 		compatible = "operating-points-v2";
- 
-@@ -600,10 +811,210 @@ qusb2_hstx_trim: hstx-trim@240 {
- 				bits = <1 3>;
- 			};
- 
-+			cpr_efuse_speedbin: cpr-speed-bin@4133 {
-+				reg = <0x4133 0x1>;
-+				bits = <5 3>;
-+			};
-+
- 			gpu_speed_bin: gpu-speed-bin@41a0 {
- 				reg = <0x41a2 0x2>;
- 				bits = <5 8>;
- 			};
-+
-+			cpr_ro_sel2_pwrcl: rosel2-pwrcl@420f {
-+				reg = <0x420f 0x1>;
-+				bits = <0 4>;
-+			};
-+
-+			cpr_ro_sel4_perfcl: rosel4-perfcl@4211 {
-+				reg = <0x4211 0x2>;
-+				bits = <6 4>;
-+			};
-+
-+			cpr_ro_sel3_pwrcl: rosel3-pwrcl@4218 {
-+				reg = <0x4218 0x1>;
-+				bits = <4 4>;
-+			};
-+
-+			cpr_ro_sel4_pwrcl: rosel4-pwrcl@4218 {
-+				reg = <0x4218 0x1>;
-+				bits = <0 4>;
-+			};
-+
-+			cpr_ro_sel0_pwrcl: rosel0-pwrcl@4219 {
-+				reg = <0x4219 0x1>;
-+				bits = <4 4>;
-+			};
-+
-+			cpr_ro_sel1_pwrcl: rosel1-pwrcl@4219 {
-+				reg = <0x4219 0x1>;
-+				bits = <0 4>;
-+			};
-+
-+			cpr_init_voltage3_pwrcl: ivolt3-pwrcl@421a {
-+				reg = <0x421a 0x2>;
-+				bits = <6 6>;
-+			};
-+
-+			cpr_init_voltage4_pwrcl: ivolt4-pwrcl@421a {
-+				reg = <0x421a 0x1>;
-+				bits = <0 6>;
-+			};
-+
-+			cpr_init_voltage1_pwrcl: ivolt1-pwrcl@421b {
-+				reg = <0x421b 0x2>;
-+				bits = <4 6>;
-+			};
-+
-+			cpr_init_voltage0_pwrcl: ivolt0-pwrcl@421c {
-+				reg = <0x421c 0x1>;
-+				bits = <2 6>;
-+			};
-+
-+			cpr_quot4_pwrcl: quot4-pwrcl@421d {
-+				reg = <0x421d 0x2>;
-+				bits = <0 12>;
-+			};
-+
-+			cpr_quot3_pwrcl: quot3-pwrcl@421e {
-+				reg = <0x421e 0x2>;
-+				bits = <4 12>;
-+			};
-+
-+			cpr_quot1_pwrcl: quot1-pwrcl@4220 {
-+				reg = <0x4220 0x2>;
-+				bits = <0 12>;
-+			};
-+
-+			cpr_quot0_pwrcl: quot0-pwrcl@4221 {
-+				reg = <0x4221 0x2>;
-+				bits = <4 12>;
-+			};
-+
-+			cpr_quot_offset3_pwrcl: qoff3-pwrcl@4223 {
-+				reg = <0x4223 0x2>;
-+				bits = <7 7>;
-+			};
-+
-+			cpr_quot_offset4_pwrcl: qoff4-pwrcl@4223 {
-+				reg = <0x4223 0x1>;
-+				bits = <0 7>;
-+			};
-+
-+			cpr_quot_offset1_pwrcl: qoff1-pwrcl@4224 {
-+				reg = <0x4224 0x2>;
-+				bits = <6 7>;
-+			};
-+
-+			cpr_ro_sel3_perfcl: rosel3-perfcl@4226 {
-+				reg = <0x4226 0x2>;
-+				bits = <5 4>;
-+			};
-+
-+			cpr_ro_sel0_perfcl: rosel0-perfcl@4227 {
-+				reg = <0x4227 0x2>;
-+				bits = <5 4>;
-+			};
-+
-+			cpr_ro_sel2_perfcl: rosel2-perfcl@4227 {
-+				reg = <0x4227 0x1>;
-+				bits = <1 4>;
-+			};
-+
-+			cpr_init_voltage3_perfcl: ivolt3-perfcl@4228 {
-+				reg = <0x4228 0x2>;
-+				bits = <5 6>;
-+			};
-+
-+			cpr_ro_sel1_perfcl: rosel1-perfcl@4228 {
-+				reg = <0x4228 0x1>;
-+				bits = <1 4>;
-+			};
-+
-+			cpr_init_voltage2_perfcl: ivolt2-perfcl@4229 {
-+				reg = <0x4229 0x2>;
-+				bits = <3 6>;
-+			};
-+
-+			cpr_init_voltage0_perfcl: ivolt0-perfcl@422a {
-+				reg = <0x422a 0x1>;
-+				bits = <1 6>;
-+			};
-+
-+			cpr_init_voltage1_perfcl: ivolt1-perfcl@422a {
-+				reg = <0x422a 0x2>;
-+				bits = <7 6>;
-+			};
-+
-+			cpr_quot3_perfcl: quot3-perfcl@422b {
-+				reg = <0x422b 0x3>;
-+				bits = <5 12>;
-+			};
-+
-+			cpr_quot2_perfcl: quot2-perfcl@422d {
-+				reg = <0x422d 0x2>;
-+				bits = <1 12>;
-+			};
-+
-+			cpr_quot0_perfcl: quot0-perfcl@422e {
-+				reg = <0x422e 0x3>;
-+				bits = <5 12>;
-+			};
-+
-+			cpr_quot1_perfcl: quot1-perfcl@4230 {
-+				reg = <0x4230 0x2>;
-+				bits = <1 12>;
-+			};
-+
-+			cpr_quot_offset3_perfcl: qoff3-perfcl@4231 {
-+				reg = <0x4231 0x2>;
-+				bits = <5 7>;
-+			};
-+
-+			cpr_quot_offset2_perfcl: qoff2-perfcl@4232 {
-+				reg = <0x4232 0x2>;
-+				bits = <4 7>;
-+			};
-+
-+			cpr_quot_offset1_perfcl: qoff1-perfcl@4233 {
-+				reg = <0x4233 0x2>;
-+				bits = <3 7>;
-+			};
-+
-+			cpr_init_voltage4_perfcl: ivolt4-perfcl@4235 {
-+				reg = <0x4235 0x1>;
-+				bits = <2 6>;
-+			};
-+
-+			cpr_quot4_perfcl: quot4-perfcl@4236 {
-+				reg = <0x4236 0x2>;
-+				bits = <0 12>;
-+			};
-+
-+			cpr_quot_offset4_perfcl: qoff4-perfcl@4237 {
-+				reg = <0x4237 0x2>;
-+				bits = <4 7>;
-+			};
-+
-+			cpr_init_voltage2_pwrcl: ivolt2-pwrcl@4238 {
-+				reg = <0x4238 0x2>;
-+				bits = <3 6>;
-+			};
-+
-+			cpr_quot2_pwrcl: quot2-pwrcl@4239 {
-+				reg = <0x4239 0x2>;
-+				bits = <1 12>;
-+			};
-+
-+			cpr_quot_offset2_pwrcl: qoff2-pwrcl@423a {
-+				reg = <0x423a 0x2>;
-+				bits = <5 7>;
-+			};
-+
-+			cpr_fuse_revision: cpr-fusing-rev@423b {
-+				reg = <0x423b 0x1>;
-+				bits = <4 3>;
-+			};
- 		};
- 
- 		rng: rng@793000 {
-@@ -2592,6 +3003,109 @@ frame@17928000 {
- 			};
- 		};
- 
-+		cpufreq_hw: cpufreq@179c1000 {
-+			compatible = "qcom,sdm630-cpufreq-hw";
-+			reg = <0x179c1000 0x1000>, <0x179c3000 0x1000>,
-+			      <0x179c0000 0x1000>, <0x179c2000 0x1000>,
-+			      <0x179d112c 0x8>;
-+			reg-names = "freq-domain0", "freq-domain1",
-+				    "osm-domain0", "osm-domain1", "osm-rcg";
-+
-+			clocks = <&rpmcc RPM_SMD_XO_A_CLK_SRC>,
-+				 <&gcc HMSS_GPLL0_CLK_SRC>;
-+			clock-names = "xo", "alternate";
-+
-+			/* The SMUX *must* be at 300 MHz for LUT[0] entry */
-+			assigned-clocks = <&gcc HMSS_GPLL0_CLK_SRC>;
-+			assigned-clock-rates = <300000000>;
-+
-+			nvmem-cells = <&cpr_efuse_speedbin>;
-+			nvmem-cell-names = "speed_bin";
-+
-+			#freq-domain-cells = <1>;
-+		};
-+
-+		apc_cprh: power-controller@179c4000 {
-+			compatible = "qcom,sdm630-cprh";
-+			reg = <0x179c4000 0x4000>,
-+			      <0x179c8000 0x4000>;
-+
-+			clocks = <&gcc GCC_HMSS_RBCPR_CLK>;
-+
-+			/* Set the CPR clock here, it needs to match XO */
-+			assigned-clocks = <&gcc GCC_HMSS_RBCPR_CLK>;
-+			assigned-clock-rates = <19200000>;
-+
-+			operating-points-v2 = <&cprh_opp_table>;
-+			power-domains = <&rpmpd RPMPD_VDDCX_AO>;
-+			#power-domain-cells = <1>;
-+
-+			nvmem-cells = <&cpr_efuse_speedbin>,
-+				      <&cpr_fuse_revision>,
-+				      <&cpr_quot0_perfcl>,
-+				      <&cpr_quot1_perfcl>,
-+				      <&cpr_quot2_perfcl>,
-+				      <&cpr_quot3_perfcl>,
-+				      <&cpr_quot4_perfcl>,
-+				      <&cpr_quot_offset1_perfcl>,
-+				      <&cpr_quot_offset2_perfcl>,
-+				      <&cpr_quot_offset3_perfcl>,
-+				      <&cpr_quot_offset4_perfcl>,
-+				      <&cpr_init_voltage0_perfcl>,
-+				      <&cpr_init_voltage1_perfcl>,
-+				      <&cpr_init_voltage2_perfcl>,
-+				      <&cpr_init_voltage3_perfcl>,
-+				      <&cpr_init_voltage4_perfcl>,
-+				      <&cpr_ro_sel0_perfcl>,
-+				      <&cpr_ro_sel1_perfcl>,
-+				      <&cpr_ro_sel2_perfcl>,
-+				      <&cpr_ro_sel3_perfcl>,
-+				      <&cpr_ro_sel4_perfcl>,
-+				      <&cpr_quot0_pwrcl>,
-+				      <&cpr_quot2_pwrcl>,
-+				      <&cpr_quot4_pwrcl>,
-+				      <&cpr_quot_offset2_pwrcl>,
-+				      <&cpr_quot_offset4_pwrcl>,
-+				      <&cpr_init_voltage0_pwrcl>,
-+				      <&cpr_init_voltage2_pwrcl>,
-+				      <&cpr_init_voltage4_pwrcl>,
-+				      <&cpr_ro_sel0_pwrcl>,
-+				      <&cpr_ro_sel2_pwrcl>,
-+				      <&cpr_ro_sel4_pwrcl>;
-+			nvmem-cell-names = "cpr_speed_bin",
-+					   "cpr_fuse_revision",
-+					   "cpr0_quotient1",
-+					   "cpr0_quotient2",
-+					   "cpr0_quotient3",
-+					   "cpr0_quotient4",
-+					   "cpr0_quotient5",
-+					   "cpr0_quotient_offset2",
-+					   "cpr0_quotient_offset3",
-+					   "cpr0_quotient_offset4",
-+					   "cpr0_quotient_offset5",
-+					   "cpr0_init_voltage1",
-+					   "cpr0_init_voltage2",
-+					   "cpr0_init_voltage3",
-+					   "cpr0_init_voltage4",
-+					   "cpr0_init_voltage5",
-+					   "cpr0_ring_osc1",
-+					   "cpr0_ring_osc2",
-+					   "cpr0_ring_osc3",
-+					   "cpr0_ring_osc4",
-+					   "cpr0_ring_osc5",
-+					   "cpr1_quotient1",
-+					   "cpr1_quotient2",
-+					   "cpr1_quotient3",
-+					   "cpr1_quotient_offset2",
-+					   "cpr1_quotient_offset3",
-+					   "cpr1_init_voltage1",
-+					   "cpr1_init_voltage2",
-+					   "cpr1_init_voltage3",
-+					   "cpr1_ring_osc1",
-+					   "cpr1_ring_osc2",
-+					   "cpr1_ring_osc3";
-+		};
-+
- 		intc: interrupt-controller@17a00000 {
- 			compatible = "arm,gic-v3";
- 			reg = <0x17a00000 0x10000>,	   /* GICD */
-diff --git a/arch/arm64/boot/dts/qcom/sdm660.dtsi b/arch/arm64/boot/dts/qcom/sdm660.dtsi
-index 42e6495fbc60..8054469135e5 100644
---- a/arch/arm64/boot/dts/qcom/sdm660.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sdm660.dtsi
-@@ -11,8 +11,166 @@
- 
- /delete-node/ &buffer_mem;
- /delete-node/ &gpu_sdm630_opp_table;
-+/delete-node/ &cprh_opp_table;
-+/delete-node/ &cpu0_opp_table;
-+/delete-node/ &cpu4_opp_table;
- 
- / {
-+	cprh_opp_table: opp-table-cprh {
-+		compatible = "operating-points-v2";
-+		opp-shared;
-+
-+		cprh_opp1: opp-1 {
-+			opp-level = <1>;
-+		};
-+
-+		cprh_opp2: opp-2 {
-+			opp-level = <2>;
-+		};
-+
-+		cprh_opp3: opp-3 {
-+			opp-level = <3>;
-+		};
-+
-+		cprh_opp4: opp-4 {
-+			opp-level = <4>;
-+		};
-+
-+		cprh_opp5: opp-5 {
-+			opp-level = <5>;
-+		};
-+
-+		cprh_opp6: opp-6 {
-+			opp-level = <6>;
-+		};
-+
-+		cprh_opp7: opp-7 {
-+			opp-level = <7>;
-+		};
-+
-+		cprh_opp8: opp-8 {
-+			opp-level = <8>;
-+		};
-+	};
-+
-+	cpu0_opp_table: opp-table-cpu0 {
-+		compatible = "operating-points-v2";
-+		opp-shared;
-+
-+		opp-2457600000 {
-+			opp-hz = /bits/ 64 <2457600000>;
-+			required-opps = <&cprh_opp7>;
-+			opp-supported-hw = <0x1>;
-+		};
-+
-+		opp-2208000000 {
-+			opp-hz = /bits/ 64 <2208000000>;
-+			required-opps = <&cprh_opp7>;
-+			opp-supported-hw = <0x2>;
-+		};
-+
-+		opp-2150400000 {
-+			opp-hz = /bits/ 64 <2150400000>;
-+			required-opps = <&cprh_opp6>;
-+			opp-supported-hw = <0x3>;
-+		};
-+
-+		opp-1958400000 {
-+			opp-hz = /bits/ 64 <1958400000>;
-+			required-opps = <&cprh_opp5>;
-+			opp-supported-hw = <0x13>;
-+		};
-+
-+		opp-1804800000 {
-+			opp-hz = /bits/ 64 <1804800000>;
-+			required-opps = <&cprh_opp5>;
-+			opp-supported-hw = <0x8>;
-+		};
-+
-+		opp-1747200000 {
-+			opp-hz = /bits/ 64 <1747200000>;
-+			required-opps = <&cprh_opp4>;
-+			opp-supported-hw = <0x1b>;
-+		};
-+
-+		opp-1401600000 {
-+			opp-hz = /bits/ 64 <1401600000>;
-+			required-opps = <&cprh_opp3>;
-+			opp-supported-hw = <0x1b>;
-+		};
-+
-+		opp-1113600000 {
-+			opp-hz = /bits/ 64 <1113600000>;
-+			required-opps = <&cprh_opp2>;
-+			opp-supported-hw = <0x1b>;
-+		};
-+
-+		opp-300000000 {
-+			opp-hz = /bits/ 64 <300000000>;
-+			required-opps = <&cprh_opp1>;
-+			opp-supported-hw = <0x1b>;
-+		};
-+	};
-+
-+	cpu4_opp_table: opp-table-cpu4 {
-+		compatible = "operating-points-v2";
-+		opp-shared;
-+
-+		opp-1843200000 {
-+			opp-hz = /bits/ 64 <1843200000>;
-+			required-opps = <&cprh_opp8>;
-+			opp-supported-hw = <0x13>;
-+		};
-+
-+		opp-1747200000 {
-+			opp-hz = /bits/ 64 <1747200000>;
-+			required-opps = <&cprh_opp7>;
-+			opp-supported-hw = <0x13>;
-+		};
-+
-+		opp-1612800000 {
-+			opp-hz = /bits/ 64 <1612800000>;
-+			required-opps = <&cprh_opp7>;
-+			opp-supported-hw = <0x8>;
-+		};
-+
-+		opp-1536000000 {
-+			opp-hz = /bits/ 64 <1536000000>;
-+			required-opps = <&cprh_opp6>;
-+			opp-supported-hw = <0x1b>;
-+		};
-+
-+		opp-1401600000 {
-+			opp-hz = /bits/ 64 <1401600000>;
-+			required-opps = <&cprh_opp5>;
-+			opp-supported-hw = <0x1b>;
-+		};
-+
-+		opp-1113600000 {
-+			opp-hz = /bits/ 64 <1113600000>;
-+			required-opps = <&cprh_opp4>;
-+			opp-supported-hw = <0x1b>;
-+		};
-+
-+		opp-902400000 {
-+			opp-hz = /bits/ 64 <902400000>;
-+			required-opps = <&cprh_opp3>;
-+			opp-supported-hw = <0x1b>;
-+		};
-+
-+		opp-633600000 {
-+			opp-hz = /bits/ 64 <633600000>;
-+			required-opps = <&cprh_opp2>;
-+			opp-supported-hw = <0x1b>;
-+		};
-+
-+		opp-300000000 {
-+			opp-hz = /bits/ 64 <300000000>;
-+			required-opps = <&cprh_opp1>;
-+			opp-supported-hw = <0x1b>;
-+		};
-+	};
-+
- 	smp2p-cdsp {
- 		compatible = "qcom,smp2p";
- 		qcom,smem = <94>, <432>;
-@@ -117,52 +275,132 @@ opp-160000000 {
- 	};
- };
- 
-+&apc_cprh {
-+	compatible = "qcom,sdm660-cprh";
-+	nvmem-cells = <&cpr_efuse_speedbin>,
-+		      <&cpr_fuse_revision>,
-+		      <&cpr_quot0_perfcl>,
-+		      <&cpr_quot1_perfcl>,
-+		      <&cpr_quot2_perfcl>,
-+		      <&cpr_quot3_perfcl>,
-+		      <&cpr_quot4_perfcl>,
-+		      <&cpr_quot_offset1_perfcl>,
-+		      <&cpr_quot_offset2_perfcl>,
-+		      <&cpr_quot_offset3_perfcl>,
-+		      <&cpr_quot_offset4_perfcl>,
-+		      <&cpr_init_voltage0_perfcl>,
-+		      <&cpr_init_voltage1_perfcl>,
-+		      <&cpr_init_voltage2_perfcl>,
-+		      <&cpr_init_voltage3_perfcl>,
-+		      <&cpr_init_voltage4_perfcl>,
-+		      <&cpr_ro_sel0_perfcl>,
-+		      <&cpr_ro_sel1_perfcl>,
-+		      <&cpr_ro_sel2_perfcl>,
-+		      <&cpr_ro_sel3_perfcl>,
-+		      <&cpr_ro_sel4_perfcl>,
-+		      <&cpr_quot0_pwrcl>,
-+		      <&cpr_quot1_pwrcl>,
-+		      <&cpr_quot2_pwrcl>,
-+		      <&cpr_quot3_pwrcl>,
-+		      <&cpr_quot4_pwrcl>,
-+		      <&cpr_quot_offset1_pwrcl>,
-+		      <&cpr_quot_offset2_pwrcl>,
-+		      <&cpr_quot_offset3_pwrcl>,
-+		      <&cpr_quot_offset4_pwrcl>,
-+		      <&cpr_init_voltage0_pwrcl>,
-+		      <&cpr_init_voltage1_pwrcl>,
-+		      <&cpr_init_voltage2_pwrcl>,
-+		      <&cpr_init_voltage3_pwrcl>,
-+		      <&cpr_init_voltage4_pwrcl>,
-+		      <&cpr_ro_sel0_pwrcl>,
-+		      <&cpr_ro_sel1_pwrcl>,
-+		      <&cpr_ro_sel2_pwrcl>,
-+		      <&cpr_ro_sel3_pwrcl>,
-+		      <&cpr_ro_sel4_pwrcl>;
-+	nvmem-cell-names = "cpr_speed_bin",
-+			   "cpr_fuse_revision",
-+			   "cpr0_quotient1",
-+			   "cpr0_quotient2",
-+			   "cpr0_quotient3",
-+			   "cpr0_quotient4",
-+			   "cpr0_quotient5",
-+			   "cpr0_quotient_offset2",
-+			   "cpr0_quotient_offset3",
-+			   "cpr0_quotient_offset4",
-+			   "cpr0_quotient_offset5",
-+			   "cpr0_init_voltage1",
-+			   "cpr0_init_voltage2",
-+			   "cpr0_init_voltage3",
-+			   "cpr0_init_voltage4",
-+			   "cpr0_init_voltage5",
-+			   "cpr0_ring_osc1",
-+			   "cpr0_ring_osc2",
-+			   "cpr0_ring_osc3",
-+			   "cpr0_ring_osc4",
-+			   "cpr0_ring_osc5",
-+			   "cpr1_quotient1",
-+			   "cpr1_quotient2",
-+			   "cpr1_quotient3",
-+			   "cpr1_quotient4",
-+			   "cpr1_quotient5",
-+			   "cpr1_quotient_offset2",
-+			   "cpr1_quotient_offset3",
-+			   "cpr1_quotient_offset4",
-+			   "cpr1_quotient_offset5",
-+			   "cpr1_init_voltage1",
-+			   "cpr1_init_voltage2",
-+			   "cpr1_init_voltage3",
-+			   "cpr1_init_voltage4",
-+			   "cpr1_init_voltage5",
-+			   "cpr1_ring_osc1",
-+			   "cpr1_ring_osc2",
-+			   "cpr1_ring_osc3",
-+			   "cpr1_ring_osc4",
-+			   "cpr1_ring_osc5";
-+};
-+
- &cpu0 {
- 	compatible = "qcom,kryo260";
- 	capacity-dmips-mhz = <1024>;
--	/delete-property/ operating-points-v2;
- };
- 
- &cpu1 {
- 	compatible = "qcom,kryo260";
- 	capacity-dmips-mhz = <1024>;
--	/delete-property/ operating-points-v2;
- };
- 
- &cpu2 {
- 	compatible = "qcom,kryo260";
- 	capacity-dmips-mhz = <1024>;
--	/delete-property/ operating-points-v2;
- };
- 
- &cpu3 {
- 	compatible = "qcom,kryo260";
- 	capacity-dmips-mhz = <1024>;
--	/delete-property/ operating-points-v2;
- };
- 
- &cpu4 {
- 	compatible = "qcom,kryo260";
- 	capacity-dmips-mhz = <640>;
--	/delete-property/ operating-points-v2;
- };
- 
- &cpu5 {
- 	compatible = "qcom,kryo260";
- 	capacity-dmips-mhz = <640>;
--	/delete-property/ operating-points-v2;
- };
- 
- &cpu6 {
- 	compatible = "qcom,kryo260";
- 	capacity-dmips-mhz = <640>;
--	/delete-property/ operating-points-v2;
- };
- 
- &cpu7 {
- 	compatible = "qcom,kryo260";
- 	capacity-dmips-mhz = <640>;
--	/delete-property/ operating-points-v2;
-+};
-+
-+&cpufreq_hw {
-+	compatible = "qcom,sdm660-cpufreq-hw";
- };
- 
- &gcc {
+ Merge branch 'acpi-cppc'
 
--- 
-2.47.3
+on top of commit 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+
+ Linux 7.4-rc7
+
+to receive power management updates for 7.5-rc1.
+
+Once again, cpufreq updates are dominant, even without the ACPI CPPC
+updates that are mostly related to cpufreq.  They include new hardware
+support (Qualcomm SM6125, Qualcomm Halliday, Tegra264), fixes in the
+core and drivers, cpufreq rust updates, assorted cleanups, and updates
+of cpufreq selftests.
+
+The ACPI CPPC updates are mostly related to adding support for the new
+OSPM Nominal Performance register, both in the CPPC library and in the
+CPPC cpufreq driver, but they also include some fixes.
+
+By the number of new non-merge commits, the second largest group are
+devfreq updates.  They also include new hardware support (Rockchip
+RK3576) and a DT bindings update (Rockchip RK3588) as well as multiple
+fixes and cleanups.
+
+Next in line are the updates related to the device runtime PM framework
+that, among other things, rework the handling of suspend delays for
+devices that use autosuspend and make the documentation reflect these
+changes.  The runtime PM documentation also gets a new Example Driver
+Patterns section and some fixes are included for a good measure.
+
+The power capping updates include support for registering a full
+powercap zone hierarchy in one go that is used for the Rockchip
+RK3588 powercap zone hierarchy registration, an idle_injnect driver
+change to make it create per-CPU threads when it is actually in use,
+and a usual bunch of fixes and cleanups.
+
+The updates related to system sleep are mostly hibernation fixes this
+time, plus a fix related to wake IRQs and a freezer optimization.
+
+The cpuidle updates include core fixes, an optimization related to
+using cpumasks, and an intel_idle driver update related to ACPI
+support.
+
+The rest is some assorted fixes and cleanups in various places
+including the cpupower utility.
+
+Specifics:
+
+ - Avoid regarding CPUs as continuously busy in the schedutil cpufreq
+   governor if NOHZ is disabled or fails to activate (Avi Weiss)
+
+ - Prevent the acpi-cpufreq driver from using an incorrect P-state index
+   if some entries in the ACPI _PSS return package are skipped due to
+   ordering issues (Li RongQing)
+
+ - Mark the irq_work in the schedutil governor as IRQ_WORK_HARD_IRQ so
+   that it runs in hardirq context on PREEMPT_RT to prevent RT or DL
+   tasks from delaying frequency updates (Zhongqiu Han)
+
+ - Fix global boost knob handling in the cpufreq core (Jiangtian Feng)
+
+ - Add support for Intel Coral Rapids in out-of-band (OOB) mode to the
+   intel_pstate driver (Kuppuswamy Sathyanarayanan)
+
+ - Fix error code paths in the gx-suspmod, speedstep, and e_powersaver
+   cpufreq drivers (Haoxiang Li)
+
+ - Add Zhongqiu Han to MAINTAINERS as cpufreq reviewer (Zhongqiu Han)
+
+ - Generic cpufreq rust cleanups and improvements (Bilal Hashim, Priya
+   Bala Govindasamy, and Poil Zero)
+
+ - Miscellaneous cpufreq driver cleaups / fixes (Haoxiang Li, Junlin Li,
+   Krzysztof Kozlowski, Majid Hajiheidari, Manuel Ebner, Rajan Yadav,
+   Stanislav Aleksandrov, Suyuan Wang, and Tian Xuechen)
+
+ - Add support for Tegra264 and other cleanups (Sumit Gupta)
+
+ - EPP handling updates for amd-pstate: preserve named EPP preference
+   names for aliased values (Zen6), restore original EPP state in the
+   unit test, fix shmem_get_epp() extracting the wrong bits, and require
+   exact mode string matches (Mario Limonciello)
+
+ - Limit/perf consistency updates for amd-pstate: snapshot policy limits
+   when updating min/max, clamp desired perf on resume, keep minimum
+   requests within policy limits, fix a frequency unit mismatch in init,
+   and guard a NULL deref in amd_prefcore_param() (Mario Limonciello,
+   Christian Loehle)
+
+ - Improve cpufreq selftests (Lo=C3=AFc Minier, Gyokhan Kochmarla, xiong
+   yining)
+
+ - Update ACPI support in the intel_idle driver to allow it to prefer
+   ACPI _CST idle states to ACPI _LPI idle states and to disregard
+   ACPI _CST evaluation returning no states (Rafael Wysocki)
+
+ - Prevent hibernation from locking up the system in some cases if the
+   cpuidle pause started by the PM core before taking secondary CPUs
+   offline is undone by calling cpuidle_register_device(),
+   cpuidle_switch_governor(), or cpuidle_resume_and_unlock() in the
+   meantime (Wondertan)
+
+ - Use cpumask_intersects_and() where applicable in cpuidle to reduce
+   overhead (Shrikanth Hegde)
+
+ - Respect latency constraints when accounting below misses and skip
+   miss accounting for timer broadcast fallbacks in cpuidle (Christian
+   Loehle)
+
+ - Fix performance-domain dump pagination in the energy model management
+   netlink interface (Shubhang Kaushik)
+
+ - Add Example Driver Patterns section to the runtime PM framework
+   documentation (Brian Norris)
+
+ - Make the suspend deferral usage for devices enabling autosuspend more
+   consistent and predictable, and fix some concurrency issues related
+   to it (Rafael Wysocki)
+
+ - Check refcount value in pm_runtime_release_supplier() to prevent it
+   from draining the supplier's runtime PM usage counter in some corner
+   cases (Rafael Wysocki)
+
+ - Eliminate the __pm_runtime_put_autosuspend() helper (Rafael Wysocki)
+
+ - Update runtime PM documentation to make it reflect the behavior after
+   changes related to autosuspend more accurately (Brian Norris)
+
+ - Fix runtime PM helper stubs for !CONFIG_PM (Frank Li)
+
+ - Make device_unbind_cleanup() clear wake IRQs set up by a drivers
+   with dev_pm_set_wake_irq() to prevent driver rebinding from failing
+   due to existing wake IRQs (Prasanth R)
+
+ - Invoke PM notifiers with PM_POST_RESTORE on failures to open
+   /dev/snapshot for writing to undo PM_RESTORE_PREPARE changes (Haowen
+   Tu)
+
+ - Exclude unusable free pages from image preallocation to prevent
+   aborting hibernation due to insufficient image memory (Nhat-Trieu
+   Huynh-Pham)
+
+ - Flush icache for restored pages from task context to prevent a
+   WARN_ON_ONCE(!in_task()) from triggering on ARM64 (Xiong Xin)
+
+ - Prevent hibernation image memory from being freed on failures to
+   read the image when some restore I/O may still be in flight and
+   reset clean_pages_on_read after load_image() (Xiong Xin)
+
+ - Check frozen() before freezing() in freeze_task() to short circuit
+   the more expensive freezing_slow_path() calls, while retaining
+   identical return semantics (Samuel Wu)
+
+ - Fix partial reads in snapshot_read() (Avi Weiss)
+
+ - Remove duplicate extern declarations from a local header file in the
+   core system suspend support code (Safocl Stollmannovic)
+
+ - Log the hibernation mode on entry to allow it to be identified on
+   failures (Yongxin Yang)
+
+ - Wait for in-flight reads before freeing the read-ahead ring in
+   load_compressed_image() (Andrea Parri)
+
+ - Report clock enable failures from pm_clk_resume() (Abel Vesa)
+
+ - Fix governor handling when the device has no current governor in
+   the devfreq core (Yaxiong Tian)
+
+ - Fix frequency handling in the devfreq core (Bean Huo, Arun Iyengar)
+
+ - Fix memory leak in userspace_init() when sysfs_create_group() fails
+   in the devfreq core (Malaya Kumar Rout)
+
+ - Use trace_call__##name() at guarded tracepoint call sites in the
+   devfreq core (Vineeth Pillai)
+
+ - Add RK3576 support and fix issues in the rockchip-dfi devfreq-event
+   driver (Sebastian Reichel, Nicolas Frattarolii, Anas Iqbal)
+
+ - Update rockchip,dfi dt-binding document (Nicolas Frattaroli)
+
+ - Clean up devfreq drivers (Pan Chuang, Triet Hoang, Sumeet Pawnikar)
+
+ - Use package scope for MSR RAPL on all chips except for CLX-AP in the
+   intel_rapl power capping driver (Srinivas Pandruvada)
+
+ - Restore power limits in the intel_rapl power capping driver after
+   hibernation (Sebastien WALD)
+
+ - Fix possible overflow in duration calculations in the idle_inject
+   power capping driver (Sumeet Pawnikar)
+
+ - Create idle injection threads when a device registers instead of
+   creating them unconditionally during early initialization in the
+   idle_inject power capping driver (Daniel Lezcano)
+
+ - Hold control_type->lock when removing a zone ID in the powercap core
+   to address a possible zone ID allocation race (Changyul Lee)
+
+ - Add support for creating powercap zone hierarchies in one go along
+   with a selftest, make the DTPM power capping framework use it, and
+   add Rockchip RK3588 zone hierarchy to DTPM (Daniel Lezcano)
+
+ - Remove duplicate RK3399 CPU hierarchy nodes from the power capping
+   DTPM framework (Daniel Lezcano)
+
+ - Avoid releasing powercap zones that fail to register to avoid
+   use-after-free (Yuqiang Sun)
+
+ - Constify some structures in the powercap DTPM framework (Christophe
+   JAILLET)
+
+ - Fixes to build failure using musl by including stdint.h for int64_t
+   in the CPPC helper and a use-after-free and stale limits in
+   frequency-set code path in cpupower (Florian Fainelli, Lukas
+   Beckmann)
+
+ - Order performance-control updates in the ACPI CPPC library to
+   preserve the ordering of values required by ACPI (Christian Loehle)
+
+ - Add lightweight offline and online callbacks to the CPPC cpufreq
+   driver to make the cpufreq core reuse the driver's cpu_data across
+   CPU hotplug (Sumit Gupta)
+
+ - Preserve OSPM-set CPPC registers across hotplug and unload and across
+   system suspend and resume in the CPPC cpufreq driver (Sumit Gupta)
+
+ - Add support for the OSPM Nominal Performance register, introduced in
+   ACPI 6.6, to the ACPI CPPC library and the CPPC cpufreq driver (Sumit
+   Gupta)
+
+ - Program policy limits during CPU initialization in the CPPC cpufreq
+   driver to prevent them from being missed if the first governor target
+   equals policy->cur (Christian Loehle)
+
+ - Add autonomous mode boot parameter support to the CPPC cpufreq driver
+   to allow autonomous selection and Energy Performance Preference to be
+   configured without per-policy sysfs writes (Sumit Gupta)
+
+ - Enable boost by default in the CPPC cpufreq driver (Pengjie Zhang)
+
+ - Tolerate a zero Guaranteed Performance value in the ACPI CPPC library
+   to prevent the CPPC cpufreq driver from failing to initialize on some
+   platforms (Pengjie Zhang)
+
+ - Operating performance points (OPP) Rust cleanups (Bilal Hashim and
+   Maurice Hieronymus).
+
+ - Improve OPP DT bindings (Rob Herring (Arm)
+
+ - Minor fixup in OPP core (Ziheng Wei)
+
+Thanks!
 
 
+---------------
+
+Abel Vesa (1):
+      PM: clk: Report clock enable failures from pm_clk_resume()
+
+Anas Iqbal (1):
+      PM / devfreq: event: rockchip-dfi: Fix missing
+clk_disable_unprepare() on error
+
+Andrea Parri (1):
+      PM: hibernate: Wait for in-flight reads before freeing the read-ahead=
+ ring
+
+Arun Iyengar (1):
+      PM / devfreq: Resume at the frequency from before suspend
+
+Avi Weiss (2):
+      cpufreq: schedutil: Skip busy-CPU hold when NOHZ is inactive
+      PM: hibernate: Fix partial snapshot reads
+
+Bean Huo (2):
+      PM / devfreq: Fall back to previous_freq when get_cur_freq() fails
+      PM / devfreq: Add more details to the get_cur_freq() comment
+
+Bilal Hashim (2):
+      rust: cpufreq: mark Policy::data() as unsafe
+      rust: opp: clone cpumask before adding OF table in from_of_cpumask()
+
+Brian Norris (6):
+      PM: runtime: Add Example Driver Patterns section
+      PM: runtime: Drop excess last_busy update from docs
+      PM: runtime: Document automatic last_busy updates for idle/put helper=
+s
+      PM: runtime: Deprecate *_autosuspend() put and guard helpers in
+pm_runtime.h
+      PM: runtime: Update autosuspend helper recommendations in docs
+      PM: runtime: Reduce *_autosuspend() choices in doc Examples
+
+Changyul Lee (1):
+      powercap: Hold control_type->lock when removing a zone ID
+
+Christian Loehle (6):
+      ACPI: CPPC: Order performance-control updates
+      cpufreq: CPPC: Program policy limits during initialization
+      cpuidle: Skip miss accounting for timer broadcast fallbacks
+      cpuidle: Respect latency constraints when accounting below misses
+      cpufreq/amd-pstate: Keep minimum requests within policy limits
+      cpufreq/amd-pstate: Clamp desired perf on resume
+
+Christophe JAILLET (1):
+      powercap: dtpm: Constify some structures
+
+Daniel Lezcano (8):
+      powercap: Add generic zone hierarchy creation helpers
+      selftests/powercap: Add powercap hierarchy creation API tests
+      powercap: dtpm: Remove duplicate RK3399 CPU hierarchy nodes
+      powercap: dtpm: Use generic powercap hierarchy helpers
+      powercap: dtpm: Rename Rockchip virtual node descriptor
+      powercap: dtpm: Add RK3588 hierarchy
+      smpboot: Allow restricting per-CPU threads to a CPU mask
+      powercap: idle_inject: Create per-CPU threads on registration
+
+Florian Fainelli (1):
+      cpupower: Include stdint.h for int64_t in the CPPC helper
+
+Frank Li (2):
+      PM: runtime: fix stub pm_runtime_get_if_active() for !CONFIG_PM
+      PM: runtime: fix stub pm_runtime_get_if_in_use() for !CONFIG_PM
+
+Gyokhan Kochmarla (1):
+      selftests: cpufreq: Disable the runner timeout
+
+Haowen Tu (1):
+      PM: hibernate: Restore PM notifiers on snapshot open failure
+
+Haoxiang Li (6):
+      cpufreq: mediatek-hw: Release resources when hardware enable fails
+      cpufreq: mediatek-hw: Clean up on frequency table creation failure
+      cpufreq: spear: Fix clock reference leak in spear_cpufreq_target()
+      cpufreq: gx-suspmod: Drop the PCI device reference on init failure
+      cpufreq: speedstep: Drop the chipset device reference on failure
+      cpufreq: e_powersaver: Release ACPI data when BIOS limit lookup fails
+
+Jiangtian Feng (2):
+      cpufreq: Allow global boost updates without active capable policies
+      cpufreq: Keep global boost enabled after partial enable
+
+Junlin Li (1):
+      cpufreq: apple-soc: release args.np after of_iomap()
+
+Krzysztof Kozlowski (1):
+      dt-bindings: cpufreq: qcom-cpufreq-nvmem: Simplify bindings
+
+Kuppuswamy Sathyanarayanan (1):
+      cpufreq: intel_pstate: Add Coral Rapids OOB mode support
+
+Li RongQing (2):
+      cpufreq: acpi-cpufreq: fix P-state index mismatch in get_cur_freq_on_=
+cpu()
+      cpufreq: acpi-cpufreq: report filtered-out P-states in extract_msr()
+
+Lo=C3=AFc Minier (1):
+      selftests: cpufreq: Propagate do_test() exit status
+
+Lukas Beckmann (1):
+      cpupower: fix use-after-free and stale limits in frequency-set
+
+Majid Hajiheidari (1):
+      dt-bindings: cpufreq: cpufreq-qcom-hw: Add SM6125 compatible
+
+Malaya Kumar Rout (1):
+      PM / devfreq: userspace: Fix memory leak in userspace_init()
+
+Manuel Ebner (2):
+      cpufreq: longrun: fix typo in kernel-doc
+      cpufreq: longrun: fix kernel-doc warning
+
+Mario Limonciello (7):
+      cpufreq: amd-pstate: Fix NULL dereference in amd_prefcore_param()
+      cpufreq/amd-pstate: Fix EPP extraction in shmem_get_epp()
+      cpufreq/amd-pstate: Fix unit mismatch in amd_pstate_init_freq()
+      cpufreq: amd-pstate: Require exact mode string match
+      cpufreq/amd-pstate-ut: Restore EPP state at end of amd_pstate_ut_epp(=
+)
+      cpufreq/amd-pstate: Snapshot policy limits in
+amd_pstate_update_min_max_limit()
+      cpufreq: amd-pstate: Preserve names for aliased EPP values
+
+Maurice Hieronymus (1):
+      rust: opp: Handle NULL OPP in `config_clks` callback
+
+Nhat-Trieu Huynh-Pham (1):
+      PM: hibernate: exclude unusable free pages from image preallocation
+
+Nicolas Frattaroli (6):
+      dt-bindings: devfreq: event: rockchip,dfi: add clocks to rk3588
+      dt-bindings: devfreq: event: rockchip,dfi: add rk3576
+      PM / devfreq: rockchip-dfi: move to per-variant const structs
+      PM / devfreq: rockchip-dfi: add NO_INTERRUPT perf capability
+      PM / devfreq: rockchip-dfi: use bulk clock APIs
+      PM / devfreq: rockchip-dfi: make RK3588 use its clocks
+
+Pan Chuang (1):
+      PM / devfreq: tegra30: Remove redundant dev_err()
+
+Pengjie Zhang (2):
+      cpufreq: CPPC: Enable boost by default
+      ACPI: CPPC: Tolerate a zero Guaranteed Performance value
+
+Poil Zero (1):
+      cpufreq: rcpufreq_dt: implement software boost support
+
+Prasanth R (1):
+      PM: wakeirq: Clear driver wake IRQs on unbind
+
+Priya Bala Govindasamy (2):
+      rust: rcpufreq_dt: Remove unused `CpumaskVar` from `CPUFreqDTDevice`
+      rust: cpufreq: Add `Send` and `Sync` bounds for `Driver::PData`
+
+Rafael J. Wysocki (12):
+      PM: runtime: Update last_busy before calling rpm_suspend() in rpm_idl=
+e()
+      PM: runtime: Eliminate __pm_runtime_put_autosuspend()
+      intel_idle: Update no_acpi and use_acpi module parameter descriptions
+      intel_idle: Disregard ACPI _CST evaluation returning no states
+      intel_idle: Allow ACPI _CST to be preferred to ACPI _LPI
+      PM: runtime: Add memory barrier before reading last_busy
+      PM: runtime: Avoid suspends without respecting autosuspend delay
+      PM: runtime: Update last_busy in all rpm_idle() paths
+      PM: runtime: Update stale pm_runtime_put_sync() kerneldoc comment
+      PM: runtime: Drop redundant last_busy update from rpm_resume()
+      PM: runtime: Call rpm_idle() in rpm_resume() for active devices
+      PM: runtime: Check refcount value in pm_runtime_release_supplier()
+
+Rajan Yadav (1):
+      cpufreq: sun50i: Handle boards with the allwinner,sun50i-a133 compati=
+ble
+
+Rob Herring (Arm) (1):
+      dt-bindings: opp: Allow 'clock-latency' with dynamically populated OP=
+Ps
+
+Safocl Stollmannovic (1):
+      PM: suspend: fix duplicate extern declarations
+
+Samuel Wu (1):
+      freezer: Check frozen() before freezing() in freeze_task()
+
+Sebastian Reichel (5):
+      PM / devfreq: rockchip-dfi: drop incorrect shift of LP5 bank mode
+      PM / devfreq: rockchip-dfi: initialize dmc_count structs
+      PM / devfreq: rockchip-dfi: move register offsets to variant struct
+      PM / devfreq: rockchip-dfi: prepare support for v4 DDRMON
+      PM / devfreq: rockchip-dfi: add RK3576 support
+
+Sebastien WALD (1):
+      powercap: intel_rapl: Restore power limits after hibernation
+
+Shrikanth Hegde (1):
+      cpuidle: Use cpumask_intersects_and() where applicable
+
+Shubhang Kaushik (1):
+      PM: EM: Fix netlink performance-domain dump pagination
+
+Srinivas Pandruvada (1):
+      powercap: intel_rapl: Use package scope for MSR RAPL on Intel
+except CLX-AP
+
+Stanislav Aleksandrov (2):
+      dt-bindings: cpufreq: qcom-hw: Document Halliday CPUFREQ hardware
+      cpufreq: dt-platdev: Add Halliday to blocklist
+
+Sumeet Pawnikar (2):
+      PM / devfreq: Use %pe to print error pointers symbolically
+      powercap: idle_inject: Fix overflow in duration calculations
+
+Sumit Gupta (17):
+      cpufreq: CPPC: Keep the policy across CPU hotplug
+      ACPI: CPPC: Make autonomous selection helpers take a u64
+      cpufreq: CPPC: Preserve OSPM-set registers across hotplug and unload
+      cpufreq: CPPC: Preserve OSPM-set registers across suspend/resume
+      ACPI: CPPC: Add ospm_nominal_perf support
+      cpufreq: CPPC: Add ospm_nominal_freq attribute
+      cpufreq: CPPC: Reflect the OSPM nominal in boost and limits
+      cpufreq: CPPC: Add autonomous mode boot parameter support
+      cpufreq: tegra194: move MPIDR read to CPU hotplug callback
+      cpufreq: tegra194: remove duplicate counter sampling loops
+      cpufreq: tegra194: add tegra_counter_delta helper
+      cpufreq: tegra194: add per-SoC counter mask
+      cpufreq: tegra194: split MMIO mapping from ACTMON offset
+      dt-bindings: arm: nvidia: Document the Tegra264 CCPLEX cluster
+      cpufreq: tegra194: derive frequency domain from device tree
+      cpufreq: tegra194: Add support for Tegra264
+      arm64: tegra: Add CCPLEX cluster node for Tegra264
+
+Suyuan Wang (3):
+      cpufreq: highbank: Put cpu clock if clk notifier registration fails
+      cpufreq: kirkwood: Put clocks on error and in remove
+      cpufreq: s5pv210: Fix resource leaks on probe error paths
+
+Tian Xuechen (1):
+      cpufreq: s5pv210: Release clock references on policy exit
+
+Triet Hoang (1):
+      PM / devfreq: Convert to DEFINE_SIMPLE_DEV_PM_OPS()
+
+Vineeth Pillai (1):
+      PM / devfreq: Use trace_call__##name() at guarded tracepoint call sit=
+es
+
+Wondertan (1):
+      cpuidle: Do not reinstall the idle handler while paused
+
+Xiong Xin (3):
+      PM: hibernate: reset clean_pages_on_read after load_image()
+      PM: hibernate: do not free the image in place while restore I/O
+is in flight
+      PM: hibernate: flush icache for restored pages from task context
+
+Yaxiong Tian (4):
+      PM / devfreq: Fix possible null pointer issue in devfreq_add_governor=
+()
+      PM / devfreq: Fix available_governors_show() when no governor is set
+      PM / devfreq: Optimize error return value of governor_show()
+      PM / devfreq: Fix governor_store() failing when device has no
+current governor
+
+Yongxin Yang (1):
+      PM: hibernate: Log the hibernation mode on entry
+
+Yuqiang Sun (1):
+      powercap: Do not release the zone when device_register() fails
+
+Zhongqiu Han (2):
+      cpufreq: schedutil: Run irq_work in hardirq context on PREEMPT_RT
+      MAINTAINERS: Add Zhongqiu Han as cpufreq reviewer
+
+Ziheng Wei (1):
+      OPP: unlink opp_table from lazy_opp_tables before freeing
+required_opp_tables
+
+xiong yining (1):
+      selftests: cpufreq: stop CPU hotplug loop after cpufreq update test
+
+---------------
+
+ Documentation/ABI/testing/sysfs-devices-system-cpu |  31 +
+ Documentation/admin-guide/kernel-parameters.txt    |  26 +
+ Documentation/admin-guide/pm/intel_idle.rst        |  16 +-
+ .../arm/tegra/nvidia,tegra-ccplex-cluster.yaml     |  27 +-
+ .../bindings/cpufreq/cpufreq-qcom-hw.yaml          |   4 +
+ .../bindings/cpufreq/qcom-cpufreq-nvmem.yaml       |  78 +-
+ .../bindings/devfreq/event/rockchip,dfi.yaml       |  89 ++-
+ Documentation/devicetree/bindings/opp/opp-v1.yaml  |   4 +-
+ Documentation/driver-api/pm/cpuidle.rst            |  13 +-
+ Documentation/power/pci.rst                        |   4 +-
+ Documentation/power/runtime_pm.rst                 | 584 ++++++++++++++-
+ MAINTAINERS                                        |   1 +
+ arch/arm64/boot/dts/nvidia/tegra264.dtsi           |  21 +
+ drivers/acpi/cppc_acpi.c                           | 377 +++++++---
+ drivers/base/dd.c                                  |   1 +
+ drivers/base/power/clock_ops.c                     |  56 +-
+ drivers/base/power/power.h                         |   3 +
+ drivers/base/power/runtime.c                       |  94 ++-
+ drivers/base/power/wakeirq.c                       |  22 +-
+ drivers/cpufreq/Kconfig.arm                        |   4 +-
+ drivers/cpufreq/acpi-cpufreq.c                     |  13 +-
+ drivers/cpufreq/amd-pstate-ut.c                    |  63 +-
+ drivers/cpufreq/amd-pstate.c                       |  61 +-
+ drivers/cpufreq/amd-pstate.h                       |   4 +-
+ drivers/cpufreq/apple-soc-cpufreq.c                |   6 +-
+ drivers/cpufreq/cppc_cpufreq.c                     | 802 +++++++++++++++++=
+++--
+ drivers/cpufreq/cpufreq-dt-platdev.c               |   2 +
+ drivers/cpufreq/cpufreq.c                          |  15 +-
+ drivers/cpufreq/e_powersaver.c                     |   7 +-
+ drivers/cpufreq/gx-suspmod.c                       |  18 +-
+ drivers/cpufreq/highbank-cpufreq.c                 |   1 +
+ drivers/cpufreq/intel_pstate.c                     |   1 +
+ drivers/cpufreq/kirkwood-cpufreq.c                 |  15 +-
+ drivers/cpufreq/longrun.c                          |   4 +-
+ drivers/cpufreq/mediatek-cpufreq-hw.c              |  31 +-
+ drivers/cpufreq/rcpufreq_dt.rs                     |  13 +-
+ drivers/cpufreq/s5pv210-cpufreq.c                  |  20 +-
+ drivers/cpufreq/spear-cpufreq.c                    |   6 +-
+ drivers/cpufreq/speedstep-ich.c                    |  24 +-
+ drivers/cpufreq/sun50i-cpufreq-nvmem.c             |   1 +
+ drivers/cpufreq/tegra194-cpufreq.c                 | 456 +++++++++---
+ drivers/cpuidle/coupled.c                          |   4 +-
+ drivers/cpuidle/cpuidle.c                          |  28 +-
+ drivers/cpuidle/cpuidle.h                          |   1 +
+ drivers/cpuidle/governors/haltpoll.c               |   2 +-
+ drivers/cpuidle/governors/ladder.c                 |   2 +-
+ drivers/cpuidle/governors/menu.c                   |   2 +-
+ drivers/cpuidle/governors/teo.c                    |   2 +-
+ drivers/devfreq/devfreq.c                          |  68 +-
+ drivers/devfreq/event/rockchip-dfi.c               | 299 +++++---
+ drivers/devfreq/governor_userspace.c               |  13 +-
+ drivers/devfreq/imx-bus.c                          |   4 +-
+ drivers/devfreq/imx8m-ddrc.c                       |   3 +-
+ drivers/devfreq/rk3399_dmc.c                       |   8 +-
+ drivers/devfreq/sun8i-a33-mbus.c                   |   8 +-
+ drivers/devfreq/tegra30-devfreq.c                  |   4 +-
+ drivers/idle/intel_idle.c                          |  22 +-
+ drivers/iommu/arm/arm-smmu/arm-smmu.c              |   7 +-
+ drivers/opp/of.c                                   |   6 +-
+ drivers/powercap/dtpm.c                            | 184 +++--
+ drivers/powercap/dtpm_cpu.c                        |  62 +-
+ drivers/powercap/dtpm_devfreq.c                    |  22 +-
+ drivers/powercap/idle_inject.c                     |  81 ++-
+ drivers/powercap/intel_rapl_common.c               |  15 +-
+ drivers/powercap/powercap_sys.c                    | 218 +++++-
+ drivers/soc/rockchip/dtpm.c                        | 129 +++-
+ include/acpi/cppc_acpi.h                           |  21 +-
+ include/linux/cpuidle.h                            |   2 +-
+ include/linux/devfreq.h                            |   7 +-
+ include/linux/dtpm.h                               |   6 +-
+ include/linux/pm_runtime.h                         | 140 ++--
+ include/linux/powercap.h                           | 205 ++++++
+ include/linux/smpboot.h                            |   6 +
+ include/linux/suspend.h                            |   4 +-
+ kernel/freezer.c                                   |   2 +-
+ kernel/power/em_netlink.c                          |  22 +-
+ kernel/power/hibernate.c                           |  24 +-
+ kernel/power/snapshot.c                            |  35 +-
+ kernel/power/swap.c                                |  58 +-
+ kernel/power/user.c                                |   5 +-
+ kernel/sched/cpufreq_schedutil.c                   |   5 +-
+ kernel/smpboot.c                                   |  45 +-
+ rust/kernel/cpufreq.rs                             |  35 +-
+ rust/kernel/opp.rs                                 |  40 +-
+ tools/power/cpupower/utils/cpufreq-set.c           |  15 +-
+ tools/power/cpupower/utils/helpers/cppc.c          |   1 +
+ tools/testing/selftests/Makefile                   |   1 +
+ tools/testing/selftests/cpufreq/main.sh            |   5 +-
+ tools/testing/selftests/cpufreq/settings           |   5 +
+ tools/testing/selftests/cpufreq/special-tests.sh   |  30 +-
+ tools/testing/selftests/powercap/Kbuild            |   5 +
+ tools/testing/selftests/powercap/Makefile          |  46 ++
+ tools/testing/selftests/powercap/config            |   3 +
+ .../selftests/powercap/powercap_hierarchy.c        | 314 ++++++++
+ .../selftests/powercap/powercap_hierarchy.sh       | 128 ++++
+ 95 files changed, 4390 insertions(+), 1037 deletions(-)
