@@ -1,92 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797609506;
-	b=NqYRosayZ1ZCd7WITDNAycnb0Jt5Qse+9kli3MrVk9VPEmOVaFaUJehiaS5X8UMd04pT
-	 vZB0Tkrw79xnglPRiD3dD2mOYzddY9Z5R59Ho2NoX1NMqRJa64qfrRXBUprx5/+3wkZsW
-	 Ti6Wugv+7MrqtXdRFnDdHSDrDXIRgK7DrOgEkcSTUdKL7tIaCjA7+I5FyO3tkl1Jz+j6X
-	 +xauzhR29M3PsrhyT1YjN82YDWfCPg5iS2YfeT4kDuFjlFQsFMWKKgWaC5qilYpcIesh4
-	 uX7M2t4BP5Rff29HuTav3kxgiPSSlZL8chOTo6ZSOuBv6/YreIrAR1SArFzllGJDBpg==
+	t=1797610395;
+	b=Vy8hVI54z4wRsTCaHSESF41XWVc23a31mWbU4eg1eM3ueqKP12tDKGJuXcUMq71IocOs
+	 KdQ1pV8uvukSYylRUq1SKlex5eIcsuiEdksHzYcqIObpoOvYVluxG8FmAViVL42RYRdp6
+	 l7wb72TwFhTtnMdYz16+KJq7SjxbjoJ+sQCCrVwDBHxwxTHUUJBKlzNUvthstL7l+Dvfq
+	 gWvvGnCdnrniyWu691qR4Ta3z79eJJMRGBhVl9v81j+x4wLVTNMyeLQmsu0VgJ8p1v2VD
+	 916k92UE775t+fr6rTqGGIBA97fAWMKxtd0Oljya2WeKxJPT7osRp36tarJN7tlooiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797609506;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=BJcRnMKnQXejJjd67Ry52AT26IcQiydTeWnSr+YX+K0=;
-	b=t4bhgUL87HWyEGMfAlBbdh7pvT1ISe2FB8RPS3wOV7JdE5vfkLUvYMM3stOuxT/Z4apA
-	 X3Ko+LKl1rk9P/1GXnEj+rXHWn1vjrJQ5EMZGddH+aPF35+sKDFe8k+KnUOfmt2GaU3jL
-	 daCfEl1oXSl1Dha5Rlvz4rERpabCkJZuMVW9ivPldtIeNT5vo9Di6AknM/Upw55lMIVwi
-	 HLhO1Tc+J5vaEjCEhvicy2J46J0/AzN1rz9h0S+KfJBxAbNw01ZcQJwZi3v5pM3xmsfTP
-	 XRI6afoqYov8cpINaueSRKlccGH5R5CjsY2N+mbd7P1QC2Red7Lbgc1xQxXn54+6UrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610395;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=2JSq02N9OzSeXevFw1HN2Op0FiYWjd1bHb4O8FHljVg=;
+	b=QZEBZTx2n6SOrX6EY+9d2OKTBK5yjkFaBDatpB12Chbtu2Mh5TAEJ4jeOj59xqtYhzcC
+	 A0WjKiCVnE9FBybMjJ0uyJ9qkU4LXvyCkwCynleWedDBHnJOrbHuyHgc12rqmH4CUvTen
+	 KEln5Fk5PVDt3xbi0BJApp+IacId41Wrk5DgZJN2Zrq5QC0gphpICYt/XZ859p8xmrwfp
+	 sdi7dNOKFz2NiGpmxzwVgaYAhTs7Y9u7rCQG9JHcBTsWPaiumGg4ovQy6TJH+QYKQuyLC
+	 YClWpvBxDq7pHtvd62qgAjo00gqhx4BxETtxPuXri/qCFFYGjxNTQLHzjHYwtT6GwFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WZ0omcD7;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EDD9606A32E;
-	Fri, 18 Dec 2026 15:58:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EDD9606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=niSJlTF9;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 34112606A686;
+	Fri, 18 Dec 2026 16:13:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34112606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WZ0omcD7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797609506; x=1829145506;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=BJcRnMKnQXejJjd67Ry52AT26IcQiydTeWnSr+YX+K0=;
-  b=WZ0omcD7s8SI9Rt1fZESH+uSCvb1KLncTf0ntojDTMLsW/HTri/CQHFe
-   KNMBLsyqi6C5C4Unp64V164wfzQBl0IZeLOLU/L4oqFuOvFF7oLG0M6Xg
-   MmZcTSsHtvn9JaP+T7sY/7lr62bdgzde8fOfH4wlyVTxM16eZSbtVJ5QD
-   jKAyTMO19NKEiC6hGCK6o2P+c30M0dDWHd2tnrrxzrJOMvceHvww503J0
-   Kj1/dx6KmF0wJOgyZDw4AQTZVFOvMgM76MIBsoXldE70XmPYVwDLLNa/y
-   3Nb3isZBj2HrudBH7Xqof0JiPdjuwqcjhHU7tKIFoJEe22ZxzaYro+LUL
-   Q==;
-X-CSE-ConnectionGUID: e4aU6K7/Q/ae7kjECKs8rQ==
-X-CSE-MsgGUID: ZpB1Vw5KQ1iGi6E+FUgZ+g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6679505"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6679505"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 07:58:25 -0800
-X-CSE-ConnectionGUID: UUWG24uaTt+IvPK5Vvo1kw==
-X-CSE-MsgGUID: 6O+gI/HkSf2f12wDXK3fog==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18207591"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa001.jf.intel.com with ESMTP; 18 Dec 2026 07:58:21 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id D86E299; Fri, 18 Dec 2026 16:58:20 +0100 (CET)
-Date: Fri, 18 Dec 2026 16:58:20 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org,
-	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com,
-	sashal@kernel.org, linux-pm@vger.kernel.org,
-	linux-i2c@vger.kernel.org, stable@vger.kernel.org,
-	regressions@lists.linux.dev,
-	Brian Norris <briannorris@chromium.org>,
-	Andi Shyti <andi.shyti@kernel.org>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-Message-ID: <ayVYHNIcaa5gXYgH@black.igk.intel.com>
-References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
- <20261214035628.2306816-1-acaringi@redhat.com>
- <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
- <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
- <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
- <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
- <ayQyh-CFDAVJEjTz@black.igk.intel.com>
- <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
- <ayUqP3pmUdgm1eWk@black.igk.intel.com>
- <CAJZ5v0gXO3NEV7jKCDw7ztGrKMQnPhnMh0V=k8Q2Xi2Gz2JcaA@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=niSJlTF9
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 847C91476;
+	Fri, 18 Dec 2026 08:13:10 -0800 (PST)
+Received: from [10.57.1.203] (unknown [10.57.1.203])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A2CCD3F86F;
+	Fri, 18 Dec 2026 08:13:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797610393; bh=HDfPIqeYIx7g8J+v4GG64gAON1KCOA8KnCORHiz5WgQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=niSJlTF9vYMsigqI+/ygktVjvY8DnL7bQCOI/MLZ0Qwoc8Ln+f8NCwa/Xi28tmzt+
+	 Gpng6j0EsN9SSVYCYMdbw/o+QftRge97k7iLA/tNKi/3iZ39A/KYb/BsF9DK1w1MgU
+	 yyNwZfLorO4x4AN286JJ5zZP9sjE9n+mzVAXCwPQ=
+Message-ID: <7228153a-4edf-47ba-86d4-33fd71578084@arm.com>
+Date: Fri, 18 Dec 2026 16:13:07 +0000
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -96,121 +53,141 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAJZ5v0gXO3NEV7jKCDw7ztGrKMQnPhnMh0V=k8Q2Xi2Gz2JcaA@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] sched/fair: Use one EM table per performance domain
+ in EAS
+To: Dietmar Eggemann <dietmar.eggemann@arm.com>
+Cc: rostedt@goodmis.org, bsegall@google.com, vincent.guittot@linaro.org,
+ juri.lelli@redhat.com, peterz@infradead.org, mingo@redhat.com,
+ rafael@kernel.org, mgorman@suse.de, vschneid@redhat.com,
+ kprateek.nayak@amd.com, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261215150529.304774-1-lukasz.luba@arm.com>
+ <20261215150529.304774-2-lukasz.luba@arm.com>
+ <8150e95f-41bc-4456-a01b-f82a52de6ce7@arm.com>
+ <d43b1c8c-a0b5-476a-b10d-3720ceaa3c70@arm.com>
+Content-Language: en-US
+From: Lukasz Luba <lukasz.luba@arm.com>
+In-Reply-To: <d43b1c8c-a0b5-476a-b10d-3720ceaa3c70@arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 18, 2026 at 02:22:39PM +0100, Rafael J. Wysocki (Intel) wrote:
-> On Fri, Dec 18, 2026 at 1:42 PM Heikki Krogerus
-> <heikki.krogerus@linux.intel.com> wrote:
-> >
-> > > > I only started looking at this issue, so no answers yet, but git-blame
-> > > > gives me a problematic commit beec6b0a30da ("i2c: designware: Use
-> > > > PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
-> > > >
-> > > > I don't yet know if it has any effect to this issue, maybe not, but it
-> > > > changes the behaviour, and IMO should be just reverted.
-> > >
-> > > Indeed, reverting commit beec6b0a30da would address the observed
-> > > symptom if I'm not mistaken, although replacing it with
-> > >
-> > > guard(pm_runtime_noresume)(dev->dev);
-> > >
-> > > would be even better.
-> >
-> > I agree.
+
+
+On 12/18/26 15:03, Dietmar Eggemann wrote:
+> On 18.12.26 12:39, Dietmar Eggemann wrote:
+>> On 15.12.26 16:05, Lukasz Luba wrote:
 > 
-> OK, do you want me to send a patch doing that?
-
-Hold on. I'm still not sure I understand everything. :)
-
-That hack was originally introduced in commit cd998ded5c12 ("i2c:
-designware: Prevent runtime suspend during adapter registration"), and
-it appears to be just an optimisation. So do we need it at all,
-especially if it hides issues like this?
-
-> > > However, it would not address the general interrupt handler vs runtime
-> > > suspend callback synchronization issue, which might still occur if
-> > > events did not line up properly.
-> >
-> > I'm not sure I understand? The interrupts are enabled only when there
-> > is a transfer after the PM counter has been incremented. When the
-> > transfer completes, the interrupts are disabled, and the PM counter
-> > should get decremented.
+> [...]
 > 
-> OK, I missed that part.
+>> But we will still have an issue since we do this over multiple PDs (i.e.
+>> we have multiple em_table).
+>>
+>>
+>> Did some tests on JUNO (6 CPUs, 2 PDs) where I switch the EM every 100ms
+>>   and have rt-app with 20 small tasks.
+>>
+>> ...
+>>       kworker/1:1-50      [001] .....  8039.180981:
+>> eas_placements_report: eas_placements: cpu0=609584 cpu1=1321872
+>> cpu2=1320086 cpu3=709332 cpu4=706965 cpu5=669404 total=5337243 fail=0
+>> cur_err=308 prev_err=230 em_mismatch=709
+>>
+>> 5.3 million EAS wakeups and <1000 em_mismatches (inter PD). Will have to
+>> add test code to count possible intra PD mismatches ...
 > 
-> However, it looks like the probe leaves interrupts enabled.  Otherwise
-> the issue at hand (dropping an interrupt on the floor after probe)
-> would not have been observed.
+> Looks like there are more inter compared to intra PD mismatches, which
+> makes sense (same test setup):
+> 
+> kworker/3:1-94      [003] .....  1987.610460: eas_placements_report:
+> eas_placements: cpu0=190865 cpu1=322543 cpu2=318813 cpu3=196287
+> cpu4=199012 cpu5=204957 total=1432477 fail=0 cur_err=253 prev_err=161
+> em_mismatch_inter_pd=204 em_mismatch_intra_pd=45
 
-No, the driver is unconditionally masking all the interrupts in
-probe. If the interrupt is still firing, it's because a i2c child
-device driver has started a transfer, or it's a spurious interrupt.
+Thanks for the stats, occurrences are visible.
 
-> > i2c_dw_xfer()
-> >         # Increment the PM counter
-> >         PM_RUNTIME_ACQUIRE_AUTOSUSPEND()
-> >
-> >         # Enable interrupts
-> >         __i2c_dw_write_irq_mask(DW_IC_INTR_MASTER_MASK)
-> >
-> >                 # Process interrupts
-> >                 i2c_dw_isr_master()
-> >                 ...
-> >                 i2c_dw_isr_master
-> >                 ...
-> >
-> >         # Disable interrupts
-> >         __i2c_dw_write_irq_mask(0)
-> >
-> >         # Done, the PM counter is decremented
-> >
-> > The pm_runtime_suspended() call in i2c_dw_isr_master() seems to be
-> > there to cover shared interrupts, but I'm not sure it works like that,
-> > so that probable needs to be fixed. However, the normal flow looks
-> > correct to me. Maybe I'm missing something?
-> 
-> The pm_runtime_suspended() call in i2c_dw_isr_master() most likely
-> causes an interrupt is dropped, for example in
-> 
-> https://bugzilla-attachments.redhat.com/attachment.cgi?id=2165085
-> 
-> Dec 08 16:35:38 kernel: irq 27: nobody cared (try booting with the
-> "irqpoll" option)
-> 
-> as the following messages:
-> 
-> Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state change: D3hot -> D0
-> Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D0
-> 
-> indicate a transition of the controller to D0 and it previously went to D3hot:
-> 
-> Dec 08 16:35:37 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D3hot
-> 
-> So it looks like an interrupt triggers more or less at resume time,
-> but before pm_runtime_suspended() in i2c_dw_isr_master() can see the
-> change of the runtime PM status, so IRQ_NONE is returned.
+Indeed, I would expect more inter-PD mismatches, with longer
+time window between accessing the EM tables of different PDs.
 
-I would like to get a confirmation that a transfer has really been
-started when this happens. Otherwise there should be no interrupts
-coming to the driver.
+However, I think we should distinguish between these two cases.
 
-If there is no transfer, then issue may not even be with the
-pm_runtime_suspended(). The interrupt could then really be a spurious
-interrupt.
+1. The intra-PD case (withing PD).
+We calculate the energy delta by subtracting the estimated energy of
+the PD without the waking task from the estimated energy of the same PD
+with the task.
+Using different EM tables for these two calculations can introduce an
+error in the energy delta.
 
-I think Andy should also look at this. Is it possible that the
-interrupt is actually from the idma64?
+This is something we can easily avoid by dereferencing the EM table
+once per PD and reusing it for all the energy calculations in
+that PD, and without adding any additional synchronization.
 
-Thanks,
+The solution follows the recommendation
+in [1], where a local variable is preferred over multiple calls
+to rcu_dereference() within the same RCU read-side critical
+section. As stated there:
 
-> Reverting commit beec6b0a30da will effectively case the controller to
-> remain in D0 until i2c_dw_xfer() runs for the first time, which
-> prevents the above from happening, but only so long as user space
-> doesn't play with power/control in sysfs for the controller in the
-> meantime.
+   "Repeated rcu_dereference() calls look ugly, do not guarantee
+    that the same pointer will be returned if an update happened
+    while in the critical section"
 
--- 
-heikki
+2. The inter-PD case (between PDs).
+The things are a bit more complicated...
+The EM framework allows each PD to be updated independently. There is no
+concept of a common EM table generation/maintenance/updates across
+multiple PDs. That's the sane approach, which I made back then.
+
+Furthermore, extending the scope of the RCU read-side critical section
+won't solve this - RCU allows concurrent updates of the EM tables.
+Even if we got all the EM table pointers at the beginning
+of feec()(), we might still observe an intermediate state while
+many PDs are updated in the background.
+
+3. Bonus about EAS.
+EAS already operates on a snapshot of CPU utilization and
+other scheduler statistics, which might change while the simulation is
+running. We can also have multiple CPUs running EAS simulations
+at the same time and selecting the same target CPU, which
+might no longer be the best CPU candidate by the time
+the tasks enqueue there...
+
+4. Bonus about RCU.
+Extending the RCU read-side critical section wouldn't solve the
+inter-PD consistency problem either. As described in [1], even a
+sequence of updates performed under a lock does not appear atomic
+to RCU readers.
+
+The solution follows the recommendation in [2], where a local variable
+is preferred over multiple calls to rcu_dereference() within the same
+RCU read-side critical section. As stated there:
+
+   "Repeated rcu_dereference() calls look ugly, do not guarantee
+    that the same pointer will be returned if an update happened
+    while in the critical section"
+
+The same applies to rcu_dereference_all(), since both macros
+ultimately use __rcu_dereference_check()
+
+5. Summary
+IMHO, ensuring consistency of the EM data across all PDs would
+require additional synchronization and changes in many places.
+Some mobile SoCs have 5 PDs. I am not sure if the additional complexity
+and overhead in the wakeup path could be justified in real-world
+OS & workloads. Furthermore, no one guaranties that always more
+that one EM would be be updated. Your test is modifying 2 EMs
+always I assume - which is OK as a test case, but might not be
+realistic in real silicon SoC where most likely Big CPU cluster
+is affected by temperature and thus different static power.
+
+I would prefer to keep this fix focused on the intra-PD consistency
+issue. It's self-contained and can be addressed at no re-design
+additional costs.
+
+Regards,
+Lukasz
+
+[1] Documentation/RCU/checklist.rst, section 3(c)
+[2] Documentation/RCU/whatisRCU.rst, rcu_dereference()
+     https://docs.kernel.org/RCU/whatisRCU.html#rcu-dereference
+
+
