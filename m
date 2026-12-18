@@ -1,90 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.241.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797597765;
-	b=4xJnBUKM9Ki1kU+2YPWF6Y669dVkcovwIDzaS1Oy0tcxKZXNz6C8YikUGg/3p/kDiPdt
-	 tQIWyL5Lkm+wwQaMCvt/rgatkARgc78u9yR9D8vvjO17SuizzeM4+HcYMu9T1EYYcBZHG
-	 s1UyS7G4cuu3KvsfADtTX5vuh9H4iZtTwmz8wIMMdNTsEvupX/NZotCrfQb3c7vGIOPTn
-	 4011DqCjTBZ6l4sclEI3ObFlikGU9q1+e/uH/B9ZFYrFy6wUWKcohYhhxEUKz6MtxFADt
-	 ZzRd83jQ/WYjmb/UC+kVGpm6qwzUHnWz9/vDq55Vu99lD3jcKexmKC0G2xMfcD9Fq2Q==
+	t=1797598858;
+	b=4lEj7R2ZL9nzuO3pyuaw7rvYtAtHGTjdDj9pZE0k9JC5M9F2+FMrVgGmP4XH8v1CRSs5
+	 oBq4tcg88IvmBeAqCfaUnYJk+y2Iv1//NPQqutz5yz3T3BCMxDiIsRoIyeGVcNkZ+eq+2
+	 0Xg9neDC/J7LTGEMCfoF4AjUC8hQHDfHB9wsBKh3erLub1DDzvlyHPoiWnwzuLNAjkKg2
+	 0eQ18kQSa5RrW3HdBVlvQTqevz40LpnVI4QcfksmWBaJLlPjfMriYesRO15AYEi6Ds+PT
+	 Fb5So849Cm5lOzc5kJ4quW7ybTObEpjHj801jlgcMz0KBrw3RvkLPEsnWJiC1emnMnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797597765;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=/2dHQqg/AnCq8OLQ38HRjkcMQJYr1VtiD7fkuwJhNi8=;
-	b=dtk9x3sQKl7bTEDVAA5H1vPqVGOYvSSXaely28l9Cd95djZYdgT9LnwVbHVXVPxSXL+D
-	 DZOHSta95Ua62O0O/lAh615vgqYPeqqtmM1ofNz3HAQHDKZl06qn/lqf2EQERoKZlAtsA
-	 d/LBpin/0QASIyU9+s9OSYM2FQ7N8fN1toKdJnIpif2qGmXE7Tn15FEvsi9UgEC2314aA
-	 9cC9+vBYlo0cVn/LPqnAB0YzHQBF5wjoypXKSL9PP/XiaxMIXJph7T4/VbXerwwf4sAmj
-	 AD23GMrsZFq7kgMFzsIDcMCY3qK3FmkKA5cOhugnFdYknneh6wu1QpYeTqBqnIefZHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598858;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=yWKNi2jizW8pEe/fUDwvG78sml5TdGbKpZzpR754H5g=;
+	b=fiAUQXN5acRundu7xdv/HU3NUYyHtTLyY6phOwdGZrgMwSzLUW+FyoN2xi28rDvHAk7p
+	 ZC2vnQU9GbFpUA2Mpp07yy4tPyxXw5qYZrKUwwYUdNWL0W3KGyzExSGHDNRHNuSTVQqX5
+	 PF1GEsk9fytpeZ57rT0xToUu97DcLlPSZWW7zM5UvLIMvnyWP0hxqDAvkI8Iv2risSDMY
+	 mrSbQjnDxUNNoeSQzo45MCJjcAOF/9GKDjAqTfYF6XmnXYT4pKg/df1cPd3oIKv3YRAJ8
+	 0mqCILktf674HqC7HwmTJSDJlLbmI2AfNq1KGbsdCm9U5ioSZM6cBpLBfJpr9NNCXOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nx87WlqC;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=a9w42sBf;
+	arc=none smtp.remote-ip=106.10.241.83
+Received: from sonic305-20.consmr.mail.sg3.yahoo.com (sonic305-20.consmr.mail.sg3.yahoo.com [106.10.241.83])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C7D2606A68A;
-	Fri, 18 Dec 2026 12:42:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C7D2606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B315A606A6B2
+	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 13:00:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B315A606A6B2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nx87WlqC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797597764; x=1829133764;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=/2dHQqg/AnCq8OLQ38HRjkcMQJYr1VtiD7fkuwJhNi8=;
-  b=nx87WlqCSbhG3RauRKwAhrtLGG8DWBLMBcdNr7Mca/dN+hVH6gMS/QDs
-   tCeKtFuQ0/aQJzaLHXYlx43+rLABsDIrgt+Ei6rI25xV2kaDhk+YYCkDr
-   mPbVFH93I72zXcwVepKeKL6rYkg+2/AizHx0WW7laWocEpqUH48zyLA6M
-   GwtuCFvYQEiygJcNQe4N7X73AEh6ChXFtYwMybXutatEFQzMfUkhhf9Rp
-   /oRJnbUTH9imzB3FudheZWYFd0qJrA2Hy8DtdJ1VZs+RLQ1xYLpC2eiZq
-   e+BqW0Ae6DvmpB+HzumcBKGmTeG8/Q4sJGHPHqH4yJyIHyLHklbWoef2W
-   g==;
-X-CSE-ConnectionGUID: nJ5Wd9DzRP2vdT7Kzh+11A==
-X-CSE-MsgGUID: 1/p9RkoqQVOc0C6mLhG9aA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6713243"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6713243"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 04:42:43 -0800
-X-CSE-ConnectionGUID: UKwT3Qz1Sim/SH8/YLYE5g==
-X-CSE-MsgGUID: uWCZLS4ZQF2d9hvGyUnFag==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18055781"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa005.fm.intel.com with ESMTP; 18 Dec 2026 04:42:40 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 1D0BF99; Fri, 18 Dec 2026 13:42:39 +0100 (CET)
-Date: Fri, 18 Dec 2026 13:42:39 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Cc: Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org,
-	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com,
-	sashal@kernel.org, linux-pm@vger.kernel.org,
-	linux-i2c@vger.kernel.org, stable@vger.kernel.org,
-	regressions@lists.linux.dev,
-	Brian Norris <briannorris@chromium.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Andi Shyti <andi.shyti@kernel.org>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-Message-ID: <ayUqP3pmUdgm1eWk@black.igk.intel.com>
-References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
- <20261214035628.2306816-1-acaringi@redhat.com>
- <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
- <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
- <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
- <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
- <ayQyh-CFDAVJEjTz@black.igk.intel.com>
- <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=a9w42sBf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797598855; bh=yWKNi2jizW8pEe/fUDwvG78sml5TdGbKpZzpR754H5g=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=a9w42sBffbgqrAZM3fZ4rp0Lp/rI78D4vm4okmUQpSTF57T9HvKgb25IKNEKMRy+/1+cCr9TBub
+ dbjoSaQPioayeJB9hUw2k42OIcSUIkmkyGJZA6P5rKrLVaWAFCuUbb5nH1QPSTjroYuILASsnlVoO
+ Z7xSvOIZFEln4sB3O9HZVXOyQ+vLlh+7Zg523O+LfY6Q8oAPKIiUw+3kOMt8ho6ZGwU3q+ynRhrnL
+ GJ/63ziAIknrKnyJmSqwTQw4qdD1BD1+KdFGyKAZ58+Mjgd9zE1xsrIAyR2/rHouhEHBMnl/ka9K+
+ j5+URYSAwHmGdF0wvwth5bpp24HCguN4rrlQ==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797598855; bh=ZIUGlkukEr+daHHY6rJ8DQesaghvJGsEJGphV+rbs4v=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=UfU7mdMFnIJbIIj/z5kFWPYH3Gh
+ 1r0Bd5dyi4USZxRwaf0NCe7ILsNwBhgVO/n6KiTTnaKvO1a5fShJfTmM1d7+y6nm5fs2Ary+DUtHW
+ y0CI7Kjp1RW2a8n5evv33cBPPcgFHvVeZ76dBtVKrZQgt57w15Xm7UHzylT1f6ZKJavfN1b1masEu
+ 32ESjH/lcv7Pg0dqRiofezdFyyAD1Ru+nCK1Ooq4xU2RzrM5ljSdnWMsBA9sj0Nq1ezHMzjAtmdC/
+ 2zrqwpxTGBiMcXk9In9XVVckvP5BEqvVv0KkXEQLE689lpP53ua6jYv/G0FLyEe+xdHnaI2YwWBwe
+ xR7C4OQ==
+X-YMail-OSG: V1q_4TIVM1nFC3jnhbs.7er5_3jhozVAwqUObbteYCfrCkOD8rn16AUwMj1ZdnT
+ HoSdyL_5y4X7cWc97kPdcBmQ25nvvvcVP4hRf5HG6geuBDvcCwpW_Myu7t3PglII9j.38SBVwPWg
+ vZqGpxv1703Up9wXOPEYS7vEZ7wgTiDT35B7rr_.Fwhg.t75AXoFy2UrbKoS8sUvHaCy9H5uLYMr
+ rrPnS1Gm6hFO3S_NZtZjZ.exdoFI76768icynGkRRjdEKxtOAnFQqc9x0DRn6r9FdjlPYJgJWqKq
+ kUE9FPgb7jL7lI_gaJBei7WAvGRNryu0KgrutcK8Rj4t.i_OA_3gGHy1VXM7.LePMfvXsCNTUZk6
+ y61zUcDmkYvBV1vTej.l9xjhtTPKoXWH4PNf98HSztJO.YFMQh.lDhPhpmgRA.t1xDbO568IeoxF
+ YhAVmW5RdO1rUvSyD1f0Qvu0PLDR9sAm5sMtRjNscmBXoH95x76d6fEQA9DqDKZL.206fXQBxHH7
+ kRoduiYSwzwysDez2Ol04c9RwjRqhxMQKFOOtkWGW7F3GYBuIOZL81HsigtiOIO_KEKTfiPkN.oP
+ tSjOtxoJCDxCY6zH9HJoI.M8h_du3AOE1fOKSVIPGKyvE.6.InOEvvNAUZ8M_V0r67Vmkf1Ye2m6
+ 8YvhwFAfwIQKJJ.f6i3_4yPEwZuQLnnCWjnZaOolaH76BmFtpKoUKWpMgt1ya4XxXzCBuLq_BEK8
+ l4E7eKLHcHG2AjyH.LKSDEcgPsn5rEewCesXjzP.7RxnQQYMWnlTsteLsJbO73SaBdaxirKjeW10
+ 1diom_oXFWx88sOj8b5v6jLXgXK4qPpOBqGf30olYtUp.LhFS2S5PPzSTLD6ZZVkJwXVZ4JhrbSW
+ 9miVtsFtMrM.i0ySG9tyS9Dqcin7ZVDlRuTxE8mQbtWfg7EBfXHRMa2jF4_G1HSTfdqogC7Topd5
+ vhUbbi1pwzUzQUAnkz.41TdNsuhMMckGMykZMv.RxMETN2okDHB9kTIwpZpuzbwIdmj0UUmrqz9l
+ ph9802emaccGsaCLbovcmQsMOyNKwZe6ejo0p1AxQHOWT8j2bCMesuuZtr3tFTZVEF7YqiiT6OXT
+ xERX9J2e3hsmdGuhDgDAr1ITQ9kOOJAK6G_Iycq0CwLWyNgBCjmUXhdk5rhHst.CCenPUyeEOg0M
+ 3935Rn7jRA_n8cJgsbwspIXZb0dupLmGkN7JiV_RTtXSWsmUCEc3lC_FRpJRoph2l8kUEGm8eMr7
+ ODIB3MWwtLvYrUPOucz19hOgm7fqBaWxFeuBbx6pBA1zS.1A.RPnk1jqZYiIXsZ58yjuam4hDSYX
+ GVE3sOFofa3IIS8d9SCP6s7kdcW2r1fbOPRAL5HlRgCx_0nzcayU_V8y7T5fQdRYA_9HunJ1nHR5
+ YLU2Ux7GPRXSXeXaTimNJTw6G31eu9tol2SPuNGvu7FLNkX8KfJgjT9YHjQ4aUYexk.bI.tUfjPc
+ cO1x15u2KFERaEePt0ZRbjQz7ZiQ8DPtJ0ZDVBI_VcZ6lZlJ1WO8OMhMT74uSFCDWH.WA1PnMR.P
+ PfuEnsaQUv8gywK38XtDsH37XXodRuwd2g1MpQmD6GJLur5myD8Mr0jvoWxA3z.NXPhqQj7KOrfD
+ nyk2MaScGELnKPpMCAv4D_a.blODwpryPF3occvogBizWmb0spHMD.0JAnlStJ.Sq02odMnDpKTH
+ uXDUwafV9mEqH6Kpl27lNJl5Cw.bfb32lfBM68jBd9WHmrRk1a5rBnWpcimDCxL.NLZwu1nH6Y6G
+ 3uM362w445U0HlNsc2S_aU9k_bjE1jxfFNqJBisiLbHln27bv4R2ZFQ5jtlP5952ja9bohdm0aRr
+ 4v.xPtfcpzFIstYNo28h8cxsJf4jWkaW2TwPOl33DgkOsraq0F40HOrrDfaV6M8Tj.3iVlWaamiU
+ j8Qz8Ta3p62CpGHNF9v3Qf34lLaXtVCPr4rhnmAGOjHeQX7KbeShf9jBHsvFYaP2sJ8E5nVaYWNQ
+ tt9x68iMnxc3MsslDDIHjsi.3bLFp80du9wd4I2WqjMYpu4iLX5pybrAHreBSJJibGvUdn1G8qEe
+ KUj.AWuLfdERKOVaUOoNgJfKUY5DzpnGclAA_9YL_n8Mw8bsozAJ61kWWM4FOwyNsdnREmOOlX8c
+ qss_eudXiuwssCnZlXcetG1RpqmjNpswYkiTSEi39KGcq7EpMfHrGteF6INKAIYwt39Ic6ePYxt_
+ mxPBNdRA6YdZT.nL0w31u.C32oj3pEQ--
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: cf06be6d-af27-42c9-b46b-443f88d14813
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic305.consmr.mail.sg3.yahoo.com with HTTP; Fri, 18 Dec 2026 13:00:55 +0000
+Received: by hermes--production-bf1-8768df57c-4wzwx (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 92902d05fc8287b1c0cfceaebc67332e;
+          Fri, 18 Dec 2026 13:00:52 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Sebastian Reichel <sre@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Chunfeng Yun <chunfeng.yun@mediatek.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Lee Jones <lee@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Badhri Jagan Sridharan <badhri@google.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-usb@vger.kernel.org,
+	mfd@lists.linux.dev,
+	linux-iio@vger.kernel.org,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH v2 04/12] dt-bindings: mfd: Add MediaTek MT6375 SubPMIC
+Date: Fri, 18 Dec 2026 18:30:38 +0530
+Message-ID: <20261218-aries-mt6375-v2-04-reply-1@yahoo.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261218-taupe-chimera-of-recreation-d858ae@quoll>
+References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com> <20261213-aries-mt6375-v2-4-622da5156ad6@yahoo.com> <20261218-taupe-chimera-of-recreation-d858ae@quoll>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -94,59 +129,47 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 
-> > I only started looking at this issue, so no answers yet, but git-blame
-> > gives me a problematic commit beec6b0a30da ("i2c: designware: Use
-> > PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
-> >
-> > I don't yet know if it has any effect to this issue, maybe not, but it
-> > changes the behaviour, and IMO should be just reverted.
-> 
-> Indeed, reverting commit beec6b0a30da would address the observed
-> symptom if I'm not mistaken, although replacing it with
-> 
-> guard(pm_runtime_noresume)(dev->dev);
-> 
-> would be even better.
+Hi Krzysztof,
 
-I agree.
+On Fri, Dec 18, 2026 at 09:24:53AM +0100, Krzysztof Kozlowski wrote:
+>> +  interrupt-controller: true
+>> +
+>> +  "#interrupt-cells":
+>> +    const: 1
+>
+> Why do you need to represent internal device routing - like ADC channels
+> and interrupts in DT? We don't do this for I2C devices.
 
-> However, it would not address the general interrupt handler vs runtime
-> suspend callback synchronization issue, which might still occur if
-> events did not line up properly.
+No good reason. Nothing outside the MT6375 uses its interrupts; only its
+own charger and TCPC functions do. I modelled this on the MT6370 binding,
+which does the same, but I see that isn't the way to go for a new one.
 
-I'm not sure I understand? The interrupts are enabled only when there
-is a transfer after the PM counter has been incremented. When the
-transfer completes, the interrupts are disabled, and the PM counter
-should get decremented.
+In v3 I'll drop interrupt-controller and #interrupt-cells. The MFD driver
+will hand each function its interrupts as named resources from its
+regmap-irq domain, so the charger and tcpc nodes lose their interrupts
+properties as well.
 
-i2c_dw_xfer()
-        # Increment the PM counter
-        PM_RUNTIME_ACQUIRE_AUTOSUSPEND()
+>> +      "#io-channel-cells":
+>> +        const: 1
+>
+> No resources here, so this should be folded into the parent node.
 
-        # Enable interrupts
-        __i2c_dw_write_irq_mask(DW_IC_INTR_MASTER_MASK)
+OK. #io-channel-cells moves to the PMIC node and the adc node goes away.
+The PMIC stays an IIO provider because the board's external charger reads
+the charger input voltage from it.
 
-                # Process interrupts
-                i2c_dw_isr_master()
-                ...
-                i2c_dw_isr_master
-                ...
+>> +  gauge:
+>
+> fuel-gauge
 
-        # Disable interrupts
-        __i2c_dw_write_irq_mask(0)
+Will rename it.
 
-        # Done, the PM counter is decremented
-
-The pm_runtime_suspended() call in i2c_dw_isr_master() seems to be
-there to cover shared interrupts, but I'm not sure it works like that,
-so that probable needs to be fixed. However, the normal flow looks
-correct to me. Maybe I'm missing something?
+The charger, fuel-gauge and tcpc nodes stay. They carry their own
+properties (monitored-battery and the OTG VBUS regulator, the shunt and
+thermistor data, the USB-C connector). Please tell me if you'd rather see
+those folded into the parent as well.
 
 Thanks,
-
--- 
-heikki
+Venkat
