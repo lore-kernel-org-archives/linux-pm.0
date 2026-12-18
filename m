@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797584703;
-	b=WY7gEiMc6erceXY+iUHgNecU9laUzUdQZpwvRkxrWuXRywklxfMRlrUk7ny5vdoe9yHN
-	 ruOGbLvVsyGDmmEnxF0WRk63sVa3IiHFlSCbo5bI0DaPheXeil9HiQ/IFcDbIP/EqMBK7
-	 9KHrPhOKpjBFlZG726kMy4wkunFfc97cp4b1rlgxl7YUGRVfJpvfdPKtm0FkgAnPAqRzt
-	 u7eBouPxqxJi/wix8d+3sbWDqf7v4fvQ9a4zSGbVcYOTqDEqndxzrqjcVvMc5WCe3e4qK
-	 HqTdpp7AFppooC4a+atCI9m8SWOrsgffAf4eTsYDtXuzilqAC4pRPi2uTlnnSBT/F5A==
+	b=wwpT7vnBBZYE3ZJ3mlkdMUEYKPuAUga+RfVTZl2OvRbc4U7a7L339nu2ooKB5ZjreOwC
+	 hDy+LcpQCemDbfUneUC0mfzAF2yRJfGeDlElTAFXRO++gGL31QuQSAlYfYDE2n98wteHL
+	 kJAXrWYhZCs4bq/RF63PAOm8BABaTT3spTDGXtkPpq1k7Xn4a3eWYegAKLfCOlJCABYIc
+	 jMxbbEVkc56L6rcey9kY4HTkapAQJ4eh8xBDuAzKg5xn9CEEMaVBwxFuopwI9xlKjO6rr
+	 QHBuXUkzxkAbl9TD1Rrkcejb2ho9dKwoTcuKVlPdpmdle5bXZHTJtkwrE/eHpD/qSCg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797584703;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8Bfeh0+1GgUYB7rZ55bu27j/93mGTrgD7JDIX5mp0NY=;
-	b=YT09VntI5CT0ANll0+OQZRKm2ppio0eAAwtbH9nWNJ/mXLlwIn5SLfLO+8o6hZC1qqb4
-	 qep2jpJ80exBiVI/sDNCUhTpVaaS7RG6z9v/BqnIPnubaHsMU7GpVHT978GzBH4fOsxOe
-	 IQkM9G3LyE7z+9nUR2//Lxt5VjQVtOWAxaDNefSVgRV7lW5uhdQ8frUB+ZFi86THDzROt
-	 ZMO2CJvBAjmm4/rKlN9UHXne6cSwxgrljZomd7Fij40WBHAxQOIoyy+L3nS3GK8nhNtOj
-	 874YCtfdT8FYETL17Qfu97b8+QkpVhTgpPbqTF4hV6mRaGFi+fwscEYdfXlpYilsT8g==
+	bh=SsAmd/+SIiUN87CIHo3JCQTs96L0zEUCnuJzb4ME8tY=;
+	b=XRCkb4fjdtibf4NytrjI87shHEyxNlSGXM1onrslKYKBVTqhBVBrKfN9nZ+aOWVbLGr9
+	 VW8eD4O/ROVa+I+CnlaCIRb0qopQGBjVOfg4Z63uZ/+GbIG9whwERhDuDUaHY9LZ9j4zP
+	 BiUDH0K92kzG3nO3OO9DjmJQRVGMV0BEsfCUZzTpneA9VCfIjHFrkbtxuCFdmMy3fZj2K
+	 ygHhvsnu54R4O9E4miKMHMPgBruFMIjJLrOFa5DriwafkTiFHSqcxIFfvff2FF6kuKxrN
+	 vpTM/tHnuXzTf/w4PRhGZZO/vOyzqioZCnCf9EaKE6IMarI9UO83tbQ6qyB6o/++sow==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUqMWMq+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TeI5bh+l;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B46F2606A684;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 446B4606A332;
 	Fri, 18 Dec 2026 09:05:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUqMWMq+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TeI5bh+l
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797584703;
-	b=hj0F5dguDgAssaXuVcxkkxABdVLs3/90vZmI4GoaJmZICIcGj0uy5j3tuDJ8jtJ+30nr
-	 uLW/mwqZrm2FliopcYnxkjkFBXuRnFSrShqYB0NopWqdqwvKQrbiu/x02QG8jeodMAmpv
-	 rz3/cZCmZfHAoaGeC3GWJzUZxrvjS5dafZ0G2oiWsi4jROaCRtfoQvpuN8SsuWzjQ0rQj
-	 FJjPHcsDflZtoDH8ThOuf80juD11cMNcqb7wTxkBQm4xUulTD2VnfQMc2P7nj79rM4Wud
-	 D97ZkhQO1/UbzQfhP2p4/LtMT4oQdxMQzJB2PqudYicHNcCcPKtx590hyCcqCQ5+OQA==
+	t=1797584702;
+	b=Kk9uMD23/jb/ijMmoMss8FXLl/4sAJ1BjRy1IFmu9ew+adu7EX5HRHeUnJ/1Uf94Un6N
+	 O72LkJpzeBhRp+RGqzrSeilDUVgo7v3zbtSsNZTVaPQ5tbSOenGnNupOg0qz+VVK9Qx3v
+	 bPjR22UjmkwbRSRnlQxjcNAMsSLWdwGeSNa872lsGFhQD+nUo+MRCrgdrC3lbtKgpqOQh
+	 7ONp4saGz7pz23qmAwhFU6lOxfgHPO+xCx+lBxtnI0sVCDYG6xSFTJ1hTCq9HXS2+YcXt
+	 P4br7FFKQ+CH4G762BEkGJS/KSRRToXIl8oCYbeSQH2k8ZU4pn80TXXinkjLpMwPGEQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797584703;
+	c=relaxed/relaxed; t=1797584702;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8Bfeh0+1GgUYB7rZ55bu27j/93mGTrgD7JDIX5mp0NY=;
-	b=CLS1uWkemaSQOQk3zH5ZzgSc2astwZhY5GwKcV8hZT0hVe9TZ0GD8qzhLOpsgKAfEpjh
-	 zPTOcDjNUEa+2YNDtimRe/gXzjtWzil2i+shQAvOQntknNpct/r1PrZwQOaqdJWxuA5eg
-	 x/dZNS9T3bmOaHRTMEw1yzyoRNcsfACxXnj3lIj9KWniQMHtHdS6irowTpogqfgAccO7o
-	 R3NsjB1zwUq57VCs4n7GD6gmXK2Ck69P2kNoAPodeNcNiKomf7FeFo1RAtpzaddoZJ0Z3
-	 ooICUKXTTz+E290ekb1eHYG25AMGpj4kX4WB0QX+qNPVP6VbvlZScfH0yGc3ArPMkbA==
+	bh=SsAmd/+SIiUN87CIHo3JCQTs96L0zEUCnuJzb4ME8tY=;
+	b=ockb5Cl5A3tEbfTk7hI2XVOh2qJOf/kqy0nmNJskBOLUXGOJIARESWHWjLmSsUt9JX2C
+	 xKdaRqK7/M1PvVZER5sJJLAfR4IgXBBTwkUuRI9rVASIgDhd1FvSBcfbc9vt3B9yuUQjG
+	 m7jHcchtv9m2VHNSHyPkxrIFmyz7LDldJ+zBdUy8sjijJSWQ+Q/MDpeYFHwSGEVzuPS23
+	 9jCEzngKzg6dqX1KwCkGzv/A9NVINhriVGbuyPHX09wSowFGBqOH9ug53d9M9uUNMuhvM
+	 a25RSTCUEDLxxBEhk8fAe76Hm1fKTz6SlMDx1CjRHV+9vsnFzmIQyNOTY5OrvsYKTfw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F34E61F000DE;
+	by smtp.kernel.org (Postfix) with ESMTPS id 140611F000DB;
 	Fri, 18 Dec 2026 09:05:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797584703;
-	bh=8Bfeh0+1GgUYB7rZ55bu27j/93mGTrgD7JDIX5mp0NY=;
+	s=k20260515; t=1797584702;
+	bh=SsAmd/+SIiUN87CIHo3JCQTs96L0zEUCnuJzb4ME8tY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=cUqMWMq+xywDwuF9yJS6V3R8vV55CyscUcoZptgPyPSXMF0VC7AMoNUOjhA2aGAlP
-	 PJ5y8Z+x2tvQutlN+yVjQE0L6S/OSF0xhXNSFIvuDoAw4cbUpNTH4HjUlEJt0yshdY
-	 JtkQpftF4pM4TlhZP9AJVV9sam/K+2tu8i8VN+KVpDnaCH+h7Bbh12ymSwYkTUXKaU
-	 QC8OzUE6FQ4LdqT5xg7FH7EffKNgBIk4tul0pbgKqQol7faPTddsXl1LWtFs+p/Z6O
-	 4WJgCS/FVfikmD8SsWC/agodGM54XMBPut0WLImLnHQM1FKMtMf3TsvDtLCeuRAmBm
-	 LDu7L7xLSdlCQ==
+	b=TeI5bh+l1KwpmdF+B6zwdfPAyXbbtYPNzBntOBoUH8lgeKXaXZ4PaHEIXIyRHV3xt
+	 VU05KLs0F+ytQ5GJcFj+R/+zjo/Ilhi6tYL//Fw58xW+Cq3kjVhah6LEI+PIr6fsgR
+	 M9zsFbzGkR1yuvoJa+z9aRofeSoAF8ROeQ7JLP4tr5vbYF6VGzBKabDeBOPzEfiD4N
+	 A10cVYwxa/LvuU5SehooZw9stvdj+TxAxY6jEY/hLIm6d4R0HGdWy+do3ob3AY+7xo
+	 O5ap0gfoL32IgRuNxrHandZPbkmKMKO5rVphSC8HhsL5UW1bMb+X1FBCNuxYkb5H62
+	 Gjzn//HVOdycQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6BDE2528BD;
-	Fri, 18 Dec 2026 09:05:02 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 8F59C528AD;
+	Fri, 18 Dec 2026 09:05:01 +0000 (UTC)
 From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
-Date: Fri, 18 Dec 2026 09:04:35 +0000
-Subject: [PATCH v7 6/7] pmdomain: rockchip: Handle pm_genpd_init() failures
+Date: Fri, 18 Dec 2026 09:04:31 +0000
+Subject: [PATCH v7 2/7] pmdomain: rockchip: Use an unsigned clock-ungate
+ mask
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-add-board-ok3572-c-pmdomain-v7-6-716d4a7448d3@qq.com>
+Message-Id: <20261218-add-board-ok3572-c-pmdomain-v7-2-716d4a7448d3@qq.com>
 References: <20261218-add-board-ok3572-c-pmdomain-v7-0-716d4a7448d3@qq.com>
 In-Reply-To: <20261218-add-board-ok3572-c-pmdomain-v7-0-716d4a7448d3@qq.com>
 To: Ulf Hansson <ulfh@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
@@ -96,11 +97,11 @@ Cc: Lina Iyer <lina.iyer@linaro.org>, Kevin Hilman <khilman@baylibre.com>,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Cunhao Lu <1579567540@qq.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797584699; l=1751;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797584699; l=1257;
  i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
- bh=T1XL+x78oK/AVN5xcmBRcAYRRTTFGojBK8DorwIUlX8=;
- b=jlj4xHBCdDOe2jZ+WrqtRL+1vjEk8cS6DEN+2Dp3Vv+qu+3Dt6rVXvBN6USKUk2EPjDPGGoVH
- 5Gb0E4XlKBBA7qW9s8IJ5s7mJtDLABiakhD4Yod8H7he4Ez5yCd1YSC
+ bh=K4QpDSPO6on7aSBp3qitkGMj+ifUjZ9kufsOiLhDfHk=;
+ b=xGrwvGh84Zttn3RJIYe3TrTvGqU2xu4lB6dh0O2tAQfRa9wlQqHX5qpcZXFviNsLAEX8cOOXV
+ cJneZuFyx52ApZ50x/D5bJkNj7p4CLjRngbzZokg8rGBrVS/GGkAlB5
 X-Developer-Key: i=1579567540@qq.com; a=ed25519;
  pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
 X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
@@ -111,51 +112,40 @@ Content-Transfer-Encoding: 7bit
 
 From: Cunhao Lu <1579567540@qq.com>
 
-pm_genpd_init() can fail to allocate the default power state. The
-Rockchip driver ignores this error and adds the partially initialized
-domain to the provider's domain table.
+The PHP domain on RK3576 uses bit 15 of the clock-ungate register.
+Its high-word write enable occupies bit 31. Store the mask as u32 so
+the left shift that constructs the register value is unsigned.
 
-Return the error through the existing clock cleanup path before adding
-the domain to the table.
-
-Fixes: 59d65b73a23c ("PM / Domains: Make genpd state allocation dynamic")
 Signed-off-by: Cunhao Lu <1579567540@qq.com>
 ---
- drivers/pmdomain/rockchip/pm-domains.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ drivers/pmdomain/rockchip/pm-domains.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/pmdomain/rockchip/pm-domains.c b/drivers/pmdomain/rockchip/pm-domains.c
-index 75d639bff153..e7d4bb8d3136 100644
+index 44ad85baba05..730c15cd77d3 100644
 --- a/drivers/pmdomain/rockchip/pm-domains.c
 +++ b/drivers/pmdomain/rockchip/pm-domains.c
-@@ -850,6 +850,7 @@ static int rockchip_pm_add_one_domain(struct rockchip_pmu *pmu,
- 	const struct rockchip_domain_info *pd_info;
- 	struct rockchip_pm_domain *pd;
- 	struct device_node *qos_node;
-+	bool is_off;
- 	int i, j;
- 	u32 id;
- 	int error;
-@@ -976,11 +977,16 @@ static int rockchip_pm_add_one_domain(struct rockchip_pmu *pmu,
- 	pd->genpd.flags = GENPD_FLAG_PM_CLK | GENPD_FLAG_NO_STAY_ON;
- 	if (pd_info->active_wakeup)
- 		pd->genpd.flags |= GENPD_FLAG_ACTIVE_WAKEUP;
--	pm_genpd_init(&pd->genpd, NULL,
--		      pd->off_at_probe || !rockchip_pmu_domain_is_on(pd) ||
--		      (pd->info->mem_status_mask && !rockchip_pmu_domain_is_mem_on(pd)));
-+
-+	is_off = pd->off_at_probe || !rockchip_pmu_domain_is_on(pd) ||
-+		 (pd_info->mem_status_mask && !rockchip_pmu_domain_is_mem_on(pd));
-+
-+	error = pm_genpd_init(&pd->genpd, NULL, is_off);
-+	if (error)
-+		goto err_unprepare_clocks;
+@@ -54,9 +54,9 @@ struct rockchip_domain_info {
+ 	bool need_regulator;
+ 	int pwr_w_mask;
+ 	int req_w_mask;
+-	int clk_ungate_mask;
+ 	int mem_status_mask;
+ 	int repair_status_mask;
++	u32 clk_ungate_mask;
+ 	u32 pwr_offset;
+ 	u32 mem_offset;
+ 	u32 req_offset;
+@@ -397,8 +397,8 @@ static int rockchip_pmu_ungate_clk(struct rockchip_pm_domain *pd, bool ungate)
+ {
+ 	const struct rockchip_domain_info *pd_info = pd->info;
+ 	struct rockchip_pmu *pmu = pd->pmu;
++	u32 clk_ungate_w_mask = pd_info->clk_ungate_mask << 16;
+ 	unsigned int val;
+-	int clk_ungate_w_mask = pd_info->clk_ungate_mask << 16;
  
- 	pmu->genpd_data.domains[id] = &pd->genpd;
-+
- 	return 0;
- 
- err_unprepare_clocks:
+ 	if (!pd_info->clk_ungate_mask)
+ 		return 0;
 
 -- 
 2.53.0
