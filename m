@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797585179;
-	b=F5GIjxSBP5s7SbWDBgoXRDT+lFqN8aqdzeYgUZ0/5S4eQ3EjFIXLKX591vRL1k4sBEk4
-	 +EUOZ9M+31SuJCoou9Sa5m2L16mSOVboRWay41D76xlk9DgQRbdTHHP3/ZvxBlrehSR1a
-	 v9A3vY+GWe5BpKtB6/cqiT8ZSlXdR+p3fvp2LMp5TdoD8VIpYNb6lFJ5CH+GZguACNyyl
-	 NyqS77235b6ks6rvKoQ7KLfZMvW3d7ZTFkR8FE+TyVIKaUDDph6Qe3dXLql/QfCHDihJ/
-	 W9BGVK9jwP9h70A5WEYBnAADLJDnWUrnzqXbogyMl6zjaLzjYu8g/xK2Hm/gtfoO1Cg==
+	t=1797585180;
+	b=VtlA3oSOx+9cUV0SdU3j7Lqo66JOMbFHFE+YmWsCecFnY25KUBO11a9N74DVr7w47bi8
+	 ruc1/WnSDaxC6Gcm8BqZxIOsRxCCptDudynQTMcUHskpIdZZTfVoj2NGgfkcOcT82bKlv
+	 vGkkbVU4Mfl83Ti8zrHCzhhlKxB589PgoDf4FNNrF02Py8dA3V4S861MzxjtKL1USjTe0
+	 srrOYrVSq5cXnDBZNu5s2fYvivTJ9AETq3qbfaM3xppLaqhzfzPR+eIP5lshfgCWSjbqV
+	 nBaUZk9vORzESRlmMP832r54Nu/MpZj2nvvKCJe21/BSuSGBS4typRqVYSohbd5N7GQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585179;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585180;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zyrleSqLcH2xUGzUk48fGvX7DUz2p29nFEIaUDJzCZU=;
-	b=yNNA3QmOwf3y8xTvwuGgMYMWNjeqPQULn9u9Z/K4IJPtrVzIB1IwR5JUmSq21su+IATK
-	 pBOJTvwpb3tx81tstockb/zwqOC6ctX9GfEWM1vqbsRQQ2oqszj9BJkF8zpvMb8zuz6dx
-	 uonkJ5UKIg86eYFKS5+jd0qW4wXe/WI16u+xQdZKltS1P+L8uIjfMGFG0J23gaBQRQ9L2
-	 3ELpElNROqEZC9eSUZQGMgDnBB12S62xUYAJqqiNMOC5YdKAc/OD+oL7cnwhcbGrNfHFu
-	 0sFo2QJBpGbDQfqARc+iCpUI7FVqKOcqFCcvXO4mLRRVWb16yGNEVG0UMOtsqvu5XYA==
+	bh=nMW0RVVxn3cGsGkFz/lchAcd+nHZEu4xrmjgcGFSceQ=;
+	b=EfSCPbm6QwW2ZUsADpG5qkvsJzenXTcDpp9B7tFmlO2xZgY8SkcfMeDUWPY7ejb1Yb1e
+	 FNd5/0sZpj9tixmG9FDTE1O4EmtY66/NGqkXFViPrZzL8QU1qEEe89pWa9AO9EuijMjZE
+	 g5j84A0uY56AAx3N9R6yCTaMebXD6eeh/mTT0Blu6eJpHzxA/w5Y4nf2YOoHRlseEIo4H
+	 shbWdTcUA3AtgKENN93iIcfOhgJYSFGEO0yWTP7a1RqcirACpVb1E5Q2WUTZaUUngt++v
+	 p63z7KBULZabOwuCkGxNNbOFUW5HJzu9cdipsQhxATBg2iPGreKi0uyqv4TlM4ZIYfw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A9A+wGqc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h7/Vx2sR";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8862606A69C;
-	Fri, 18 Dec 2026 09:12:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BEE8606A32D;
+	Fri, 18 Dec 2026 09:13:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A9A+wGqc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h7/Vx2sR
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797585179;
-	b=DCX9sGcRF+soBvFggBnuKy1HM5dQDOhcVS8DsKlaVm7PV00anbhnI58DTnC6DoFjh2vm
-	 GuTAn/8BcUef3F5ncybL4hv81GMsqw9894MrGLwknZb+0wYw3qCZA+EdpQOFjg/3KSObP
-	 tHdhpt8MW9KagAXceK7leG43qS1sat2aaTNaNEQv1KUyWft18SJsKZckjGBj7UkHHkFuI
-	 5N7VCL8LaE/q76Sv7hd/87ny1m2etpekLpTStNT53JtQ3DYwSZNbai8yjbiN2iELeccPT
-	 +Hu3rOBOcKKNvN2kPnuS/s9fARMo266RVFhYlK/JTBJAa8+zTmxhtbFrBIVtHYNDdpw==
+	t=1797585180;
+	b=b/JkP7nvo/D2+DOgHKpd2erFMEzG3xW9l2EZqMsKWLa/g6m98IV3T6YSCjHA8F5DqudB
+	 Mlq06ehK8AnDZY27DQBAOSJg2OYTQYxM4Y4bxahx70BCNf3l3rOC3tP328lwDOF2lNhL8
+	 zbp77oQW3AKF2sMQQGhPoDggurs/I/kdSW5o69a8Fb7YNObRAUBlhLfxkEDNvHFqGWakc
+	 PegXLKgYxfRqEI2/FO9SM+usV/vmycCXZrebX0e36FNrEIY2yMcZAcCNuapFUT691G/RX
+	 W/EbckB7Fpn+A4RyT88qXmwD+O8JO6v7EETrm2HYWgCHsBTdvg3BML89a161TEhwFZQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797585179;
+	c=relaxed/relaxed; t=1797585180;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zyrleSqLcH2xUGzUk48fGvX7DUz2p29nFEIaUDJzCZU=;
-	b=zz3ttoA95/OErJ+zI0cn9URvkYfNjMkyaps6egOi9xhzH2jkFX25WFgEYIURSjFOTHny
-	 kKiK6fJXWb6UQdmVXiXg7hK6gcXV8fVhBFXR4eRu1wu+5jkve9gR3Bbp48gjkx7i+qfnU
-	 AQexN8WJ7rRkGaDSpcHU4vRL+fSClOWNWSIaRdqEnV2MQGnQq2FXMpGMFVChRw3eDZp3v
-	 asNaaIMWFaUyniyF8nym9imvsjnLvA0x9z2ZwrtpkplSrPXp7//XlcveIWNRDRqKWhVb7
-	 dcAnTwIZXJoIpLNKl8jg3vFxmR6FPmWwZJqpPn7npcSh8fmMnSKVnBr2inxEFcoj2ZQ==
+	bh=nMW0RVVxn3cGsGkFz/lchAcd+nHZEu4xrmjgcGFSceQ=;
+	b=Nmv+y8DhtgJPPpOJEDcmYImq1aqFU/lzobK2yRpH6/bqthZyUKbhTXpbpT4g8wngkXWV
+	 9sQejJHMASilslKewUScNIf30pKgIbnYiTajEWASNZM7tBd/ZC9o0xuxQgfvmi7amDw3G
+	 f1rQDJOjthz2f5jYMJcPJHXMfd4+MwBRr04VVR5+35QoxIoPIlyZsChP1Eiw5V9g4edsR
+	 ZPjjeBd8mufDhbe+gCpsJEIklHUM14ETaYl27NM/gj3uYzthTgZD81f14LVfo0rIFKEMT
+	 4awpA245ZWk17UXQ6iJIWnoppzHsSmUGhB8PuNIZoyjB8giCRoOJ1Bq6DKE81f5zAyA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2A1911F000E8;
-	Fri, 18 Dec 2026 09:12:59 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E96F31F000DC;
+	Fri, 18 Dec 2026 09:12:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797585179;
-	bh=zyrleSqLcH2xUGzUk48fGvX7DUz2p29nFEIaUDJzCZU=;
+	s=k20260515; t=1797585180;
+	bh=nMW0RVVxn3cGsGkFz/lchAcd+nHZEu4xrmjgcGFSceQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=A9A+wGqc5Zar3yUl6zuh9/KMM7NTnGRPE8M1byxsGwNn/4Hep8l0SQ0xOjdu+cALY
-	 2pvcDwUBXX4jcHzCPr6CXrqQIS0qEyX3P1xSiTloscxxODUSR0JBc1echOXv7Cmpze
-	 7IcbRIpQTW3IAme61iUchgmx/9Gzt8DQTHvRDNdrOB9SBoZbSWgS3JDUzvTH01YtJA
-	 kmw1I3GUPymopqnZnh01s4FBb8eJJKG1QK6NqTfw+bQhWlcXSyCx3Y6ReOr9W+HLqi
-	 WZH8IN5Do4GrUrVpSURaEcOYAVbyS4C6tYbwtOihb/TTozALCdD9Z+4/2nvq7lFyW6
-	 MKCNpvBxnpYAg==
+	b=h7/Vx2sR/r82CdNzUqLpXj/4GJT73BZ34lpf28u6MDLFMjQ1S+jBGA0/DafCPO2Vm
+	 g529lkX0M4U/hvDV6RtB4ymq1d6VhODkiMX6ZM5V2Co2cK82W3zQsrlQj1appreH/b
+	 zv5aXdqnD4aTnrTuAmDETwS9S/QKNdSKp5hrYivu8kfH/PFK9ewtBuRfhXHVFjt9TO
+	 FjgVRFM335qFszvZvI91spAlJVzWbp84NrTtM/ZKFc/+aMIysmeoWQxVdsB0KN+u19
+	 15lTIpFUlQDQYI3bYYVMUVVdwhVd0XSAWKBSPfvUiq/PQWHsK33cUfrCqkQPndVE9c
+	 wATUadmfDTNZQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AD5B9528D0;
+	by lkml.kernel.org (Postfix) with ESMTP id 77DD6528CC;
 	Fri, 18 Dec 2026 09:12:58 +0000 (UTC)
 From: Chuan Liu via B4 Relay <devnull+chuan.liu.amlogic.com@kernel.org>
-Date: Fri, 18 Dec 2026 17:12:25 +0800
-Subject: [PATCH v3 4/4] opp: Detect current OPP for multi-clock tables
+Date: Fri, 18 Dec 2026 17:12:24 +0800
+Subject: [PATCH v3 3/4] opp: Use indexed lookup for multi-clock OPP
+ consumers
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-opp_core-v3-4-5ec89ca51b4a@amlogic.com>
+Message-Id: <20261218-opp_core-v3-3-5ec89ca51b4a@amlogic.com>
 References: <20261218-opp_core-v3-0-5ec89ca51b4a@amlogic.com>
 In-Reply-To: <20261218-opp_core-v3-0-5ec89ca51b4a@amlogic.com>
 To: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>, 
@@ -93,11 +94,11 @@ Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
  Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
  Chuan Liu <chuan.liu@amlogic.com>
 X-Mailer: b4 0.14.1
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797585176; l=1811;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797585176; l=2249;
  i=chuan.liu@amlogic.com; s=20240902; h=from:subject:message-id;
- bh=aBLSyU/ZyPFd2yaAtbKbtFYeQ0r7veZTfLeZwyBg87c=;
- b=URaeTV0X8iKN76sagP2QKLFiLbKqq+8GFXrPUqzzuSKKMQ682B2cPmuxFb5Tp7An7MIdbPadV
- 3Sj2kgmmo/bA7AArhZmxtrKEvKFYLgOwlzN8/tEzF2KtiX1+Yq5HUdN
+ bh=zuxMR3KUbETyPEijq+0OGgeEd0TGRY23ipXovOaWm7U=;
+ b=pUyGVhGgSGrP70aOHc2+GjKaf5qjcwaT2kDFksAnQx+2VJL+FhllkA1GWsaxtcrsEgzEPdJRr
+ n24pfukbrbkADbU9qfM920J/jyZ4VU1Eh+xZoFQ6tP7pGtIfBm8QK3k
 X-Developer-Key: i=chuan.liu@amlogic.com; a=ed25519;
  pk=fnKDB+81SoWGKW2GJNFkKy/ULvsDmJZRGBE7pR5Xcpo=
 X-Endpoint-Received: by B4 Relay for chuan.liu@amlogic.com/20240902 with
@@ -108,53 +109,68 @@ Content-Transfer-Encoding: 7bit
 
 From: Chuan Liu <chuan.liu@amlogic.com>
 
-For multi-clock OPP tables, the current OPP cannot be detected through
-opp_table->clk, which is only used for single-clock tables.
+The CPUFreq frequency table and Energy Model helpers use
+dev_pm_opp_find_freq_ceil() to look up OPPs. That API intentionally
+retains its single-clock semantics.
 
-Without detecting the actual current OPP, the OPP core may assume that
-the initial OPP is the lowest one. The first transition to a lower
-frequency can then be treated as a scaling-up transition, causing
-the voltage to be lowered before the clocks.
+Use dev_pm_opp_find_freq_ceil_indexed() with clock index 0 when the
+OPP table contains multiple clocks. Keep the existing lookup for
+single-clock tables.
 
-Use the first clock (index 0) to identify the current OPP for
-multi-clock tables. Keep the existing single-clock path unchanged.
+This allows CPUFreq table initialization and Energy Model registration
+to work with multi-clock OPP tables without changing the semantics of
+the non-indexed OPP lookup API.
 
 Signed-off-by: Chuan Liu <chuan.liu@amlogic.com>
 ---
- drivers/opp/core.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ drivers/opp/cpu.c | 2 +-
+ drivers/opp/of.c  | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/opp/core.c b/drivers/opp/core.c
-index 29f6a03de2f1..84f243e4a0cb 100644
---- a/drivers/opp/core.c
-+++ b/drivers/opp/core.c
-@@ -769,6 +769,14 @@ static noinline struct dev_pm_opp *_find_freq_ceil(struct opp_table *opp_table,
- 					assert_single_clk);
- }
+diff --git a/drivers/opp/cpu.c b/drivers/opp/cpu.c
+index 0ea69c5c5001..875b7933819e 100644
+--- a/drivers/opp/cpu.c
++++ b/drivers/opp/cpu.c
+@@ -58,7 +58,7 @@ int dev_pm_opp_init_cpufreq_table(struct device *dev,
+ 	for (i = 0, rate = 0; i < max_opps; i++, rate++) {
+ 		/* find next rate */
+ 		struct dev_pm_opp *opp __free(put_opp) =
+-			dev_pm_opp_find_freq_ceil(dev, &rate);
++			dev_pm_opp_find_freq_ceil_indexed(dev, &rate, 0);
  
-+static noinline struct dev_pm_opp *
-+_find_freq_ceil_indexed(struct opp_table *opp_table, unsigned long *freq,
-+			u32 index)
-+{
-+	return _opp_table_find_key_ceil(opp_table, freq, index, true, _read_freq,
-+					assert_clk_index);
-+}
-+
- /**
-  * dev_pm_opp_find_freq_ceil() - Search for an rounded ceil freq
-  * @dev:	device for which we do this operation
-@@ -1261,7 +1269,10 @@ static void _find_current_opp(struct device *dev, struct opp_table *opp_table)
- 	struct dev_pm_opp *opp = ERR_PTR(-ENODEV);
- 	unsigned long freq;
+ 		if (IS_ERR(opp)) {
+ 			ret = PTR_ERR(opp);
+diff --git a/drivers/opp/of.c b/drivers/opp/of.c
+index ea9380079578..84de80be87c4 100644
+--- a/drivers/opp/of.c
++++ b/drivers/opp/of.c
+@@ -1442,7 +1442,7 @@ _get_dt_power(struct device *dev, unsigned long *uW, unsigned long *kHz)
+ 	opp_freq = *kHz * 1000;
  
--	if (!IS_ERR(opp_table->clk)) {
-+	if (opp_table->clk_count > 1) {
-+		freq = clk_get_rate(opp_table->clks[0]);
-+		opp = _find_freq_ceil_indexed(opp_table, &freq, 0);
-+	} else if (!IS_ERR(opp_table->clk)) {
- 		freq = clk_get_rate(opp_table->clk);
- 		opp = _find_freq_ceil(opp_table, &freq);
- 	}
+ 	struct dev_pm_opp *opp __free(put_opp) =
+-		dev_pm_opp_find_freq_ceil(dev, &opp_freq);
++		dev_pm_opp_find_freq_ceil_indexed(dev, &opp_freq, 0);
+ 
+ 	if (IS_ERR(opp))
+ 		return -EINVAL;
+@@ -1495,7 +1495,7 @@ int dev_pm_opp_calc_power(struct device *dev, unsigned long *uW,
+ 	Hz = *kHz * 1000;
+ 
+ 	struct dev_pm_opp *opp __free(put_opp) =
+-		dev_pm_opp_find_freq_ceil(dev, &Hz);
++		dev_pm_opp_find_freq_ceil_indexed(dev, &Hz, 0);
+ 
+ 	if (IS_ERR(opp))
+ 		return -EINVAL;
+@@ -1521,7 +1521,7 @@ static bool _of_has_opp_microwatt_property(struct device *dev)
+ 
+ 	/* Check if at least one OPP has needed property */
+ 	struct dev_pm_opp *opp __free(put_opp) =
+-		dev_pm_opp_find_freq_ceil(dev, &freq);
++		dev_pm_opp_find_freq_ceil_indexed(dev, &freq, 0);
+ 
+ 	if (IS_ERR(opp))
+ 		return false;
 
 -- 
 2.42.0
