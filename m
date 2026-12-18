@@ -1,56 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797605313;
-	b=Q36TSwURhS+xJ3UKMx+quBcXx0mYIhMBXUUozbefqrxKNwU7Dh51CjrFedn80ZNdfRQk
-	 RoqJGRfSqRdjHtGvue4lEn6uM9BZ+yI4p8wHmSeuU+VAKrk4FXbPN9CSpZ0R2IBuKEoJK
-	 Zu6C+L+BKNgm2am7tAM4rQj1IQHM96qixNiQ1TCyl5kdiBuqidhD6lkzb+mAs9zBDMxv0
-	 E3f8OwBfIiZqAKA7jyDsXFa7Z7HZJMdLQRFnw4PevejzKUGldy4WiA0Sz/TWBvcDnWGMk
-	 rJTA9B1YqVbd6iqdiIUBn2YuhO94e1wa1iLFWcEQjyWHca1c6Fr20QOxK6pAoIwJMlw==
+	t=1797606202;
+	b=XbiqaOJtTbh1r/IEZg1pzcem+kLfXCMIwe6q+PrZ0ALNVkL3uRwlEn8ZHc37oBhh7Slp
+	 K6IIJesw5khIdt0FGyihgxRqllf7DjmoTqKsQb1zz6ro5BzWnP96LtP/DyDHHwMBB3Fs3
+	 Fmnh61QlRbPWplILGkH1dFQFSO6bVlDTiSUVXUHZCAZWXMqrx+JTFH3tacV8eu6K6EpXP
+	 EpLfhKzNjR7HoK0T2sm9DtbwFUedSnt1QLyPRxjLModei/lY8CQy7rsEL4MwmtTJF7UhT
+	 nP/tWpLJyKaVQ74lQnhWWwd9b7N0HWB6w/2E4pCe1+Jq8FYz1HIz6CzgT/nBj1PvBWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797605313;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=chi6+m4wctltiDWXe/ZnFGe20wm/X4+ey9D6t7yvyao=;
-	b=rWm5ky0mjqwwWBbdwiuhUYSJSLsTfdJNssIdtm7MmJ/yGXX6fvNwV7WlXBYhihI3uvOf
-	 JaK+P0WueTliKDDUVCkrWZ0HraSjgiCsySk1dHDu8LHaQAqV8BuB5O8cKwlFtoRytPQ7O
-	 L+PzbxvwOfuPcfgQV9YlV8CLz3+Y6jb4k2AjwflPe0/j3GC3RQYVdeEyrWWa8/hvQgmOg
-	 S1QZMPH1o5mGmHah/u0KWVlr9QYxFKwSH/88hqZDwQDRfkIwCvTX/MHGnQ8bZpR4j/z0S
-	 qJpfl4nnJHw9pH4EES6F5Lo6Nc5qwWRFJalqUmi3WdkJweiXx+IkwHN3n7+ToBhJ9HA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606202;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:From:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=DVxRtN/Vp7K3yR9SXbXtLn2T8yPJo3miBxG8WKlLAyE=;
+	b=2UHVr218spaGaprnwOQ9ZBUP6NZQVtsQIq0VhpaW8Gj6ZkquHF9C3KxOST734hRuoVwN
+	 aHVI7ZA9xVXfFSyXNhY3p1Bq12ZPMm08Vy6FDoXUAoxo5aR8na+9PO19Jg3ZjOOpEYm5n
+	 eGFFu5NnD2quxoTih5arPHjOBMmiq+JCMEB0BhVbXoiWbl0WF8aLfe06QFgzpICkpwU+y
+	 YRaPcF1n8ZKEsfq+BLhXsr3eUb1XS5NHPUPN0U4B44wFYj9X4WFU9mPhmWjx93U7kP5tF
+	 xRIISGxQRgS8dy2fj+HCqRoSIaFgfnV8/aIH/SY6c7e/bRjjWZaXF5RSGk8biadAE8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=UWQesjf3;
-	arc=none smtp.remote-ip=115.124.30.97
-Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63958606A32D
-	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 14:48:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63958606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dHkr7zj6;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AA24E606A32F;
+	Fri, 18 Dec 2026 15:03:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA24E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=UWQesjf3
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797605302; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=chi6+m4wctltiDWXe/ZnFGe20wm/X4+ey9D6t7yvyao=;
-	b=UWQesjf31KZ6TLomVX+r1cOwXtEydNKhvAADWaAlzgO/ve5KS6cJetl5DFrGOMfgkrPPU7nypctEX9rhJKhNizdmkzD/N1MFeN25yoe1HDoDUa5Ts/OKQwymV+kSkEA1/87Wy1X1yqloEmzQEpqjt1JF020VZf1of1rDhbXt8Bo=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R861e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=4;SR=0;TI=SMTPD_---0XHefFq6_1797605291;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XHefFq6_1797605291 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Fri, 18 Dec 2026 22:48:21 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: "Rafael J . Wysocki" <rafael@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>
-Cc: linux-pm@vger.kernel.org,
-	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH] cpufreq: Restore cpuinfo when set_boost fails
-Date: Fri, 18 Dec 2026 22:48:08 +0800
-Message-ID: <20261218144808.2655706-1-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dHkr7zj6
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1D0541476;
+	Fri, 18 Dec 2026 07:03:18 -0800 (PST)
+Received: from [192.168.178.6] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5371B3F86F;
+	Fri, 18 Dec 2026 07:03:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797606200; bh=mB5y807rb/P9Yjg66c8uL/MN+S8DrS7VXzK7iIhpW0A=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To:From;
+	b=dHkr7zj6P/BXNUgeJFKs/s+BAqT7gtT1n2W4wGl1VOL5Dlyke9qsWcaEVaTIAgIPO
+	 riLlVqkY9Hd71BeldVrnxZtYiaO0+6ISWEAVedLLzaoRkXO4rpLftOg9pZLkFQoG4L
+	 WwzwS6WudvuzWVE5HRJMfuA+MLU/Ycc6YtXzrCfQ=
+Message-ID: <d43b1c8c-a0b5-476a-b10d-3720ceaa3c70@arm.com>
+Date: Fri, 18 Dec 2026 16:03:13 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -60,79 +53,48 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] sched/fair: Use one EM table per performance domain
+ in EAS
+From: Dietmar Eggemann <dietmar.eggemann@arm.com>
+To: Lukasz Luba <lukasz.luba@arm.com>, rafael@kernel.org, mingo@redhat.com,
+ peterz@infradead.org, juri.lelli@redhat.com, vincent.guittot@linaro.org
+Cc: rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+ vschneid@redhat.com, kprateek.nayak@amd.com, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261215150529.304774-1-lukasz.luba@arm.com>
+ <20261215150529.304774-2-lukasz.luba@arm.com>
+ <8150e95f-41bc-4456-a01b-f82a52de6ce7@arm.com>
+Content-Language: en-US
+In-Reply-To: <8150e95f-41bc-4456-a01b-f82a52de6ce7@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-cpufreq_boost_set_sw() rescans the policy frequency table and updates
-cpuinfo. If the driver callback fails after changing that state,
-policy_set_boost() restores only boost_enabled and leaves the modified
-cpuinfo frequency range behind.
+On 18.12.26 12:39, Dietmar Eggemann wrote:
+> On 15.12.26 16:05, Lukasz Luba wrote:
 
-Save the complete cpuinfo before invoking the callback and restore it on
-failure. Also restore it when the subsequent QoS update fails, and report a
-failed reverse driver callback without replacing the original QoS error.
-This keeps the local flag and the frequency range consistent with the state
-before the failed operation; it does not guarantee recovery of arbitrary
-driver-private hardware state.
+[...]
 
-Qoder, an AI coding assistant, helped analyze the state transition and
-prepare this fix.
+> But we will still have an issue since we do this over multiple PDs (i.e.
+> we have multiple em_table).
+> 
+> 
+> Did some tests on JUNO (6 CPUs, 2 PDs) where I switch the EM every 100ms
+>  and have rt-app with 20 small tasks.
+> 
+> ...
+>      kworker/1:1-50      [001] .....  8039.180981:
+> eas_placements_report: eas_placements: cpu0=609584 cpu1=1321872
+> cpu2=1320086 cpu3=709332 cpu4=706965 cpu5=669404 total=5337243 fail=0
+> cur_err=308 prev_err=230 em_mismatch=709
+> 
+> 5.3 million EAS wakeups and <1000 em_mismatches (inter PD). Will have to
+> add test code to count possible intra PD mismatches ...
 
-Validation: ARM64 W=1 object and complete Image builds passed. An isolated
-KVM fake-driver A/B on thermal/linux-next reproduced the stale cpuinfo max
-on the unfixed base and restored the local flag and cpuinfo min/max with
-this patch, while preserving the successful policies and global state from
-the partial-enable series. QoS-failure injection, reverse-callback failure,
-concurrency and real hardware validation were not run.
+Looks like there are more inter compared to intra PD mismatches, which
+makes sense (same test setup):
 
-Fixes: 218a06a79d9a ("cpufreq: Support per-policy performance boost")
-Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
----
- drivers/cpufreq/cpufreq.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-index 48b2ccaa8c0b..038d4f372c97 100644
---- a/drivers/cpufreq/cpufreq.c
-+++ b/drivers/cpufreq/cpufreq.c
-@@ -581,6 +581,7 @@ static ssize_t show_local_boost(struct cpufreq_policy *policy, char *buf)
- 
- static int policy_set_boost(struct cpufreq_policy *policy, bool enable)
- {
-+	struct cpufreq_cpuinfo saved_cpuinfo;
- 	int ret;
- 
- 	lockdep_assert_held_write(&policy->rwsem);
-@@ -588,18 +589,27 @@ static int policy_set_boost(struct cpufreq_policy *policy, bool enable)
- 	if (policy->boost_enabled == enable)
- 		return 0;
- 
-+	saved_cpuinfo = policy->cpuinfo;
- 	policy->boost_enabled = enable;
- 
- 	ret = cpufreq_driver->set_boost(policy, enable);
- 	if (ret) {
- 		policy->boost_enabled = !policy->boost_enabled;
-+		policy->cpuinfo = saved_cpuinfo;
- 		return ret;
- 	}
- 
- 	ret = freq_qos_update_request(&policy->boost_freq_req, policy->cpuinfo.max_freq);
- 	if (ret < 0) {
-+		int restore_ret;
-+
- 		policy->boost_enabled = !policy->boost_enabled;
--		cpufreq_driver->set_boost(policy, policy->boost_enabled);
-+		restore_ret = cpufreq_driver->set_boost(policy,
-+						       policy->boost_enabled);
-+		if (restore_ret)
-+			pr_err("%s: Failed to restore BOOST for CPU%d after QoS error: %d\n",
-+			       __func__, policy->cpu, restore_ret);
-+		policy->cpuinfo = saved_cpuinfo;
- 		return ret;
- 	}
- 
-
-base-commit: daf3a6de9acc6b1a219992d432a93eb5a74e0053
--- 
-2.47.3
-
+kworker/3:1-94      [003] .....  1987.610460: eas_placements_report:
+eas_placements: cpu0=190865 cpu1=322543 cpu2=318813 cpu3=196287
+cpu4=199012 cpu5=204957 total=1432477 fail=0 cur_err=253 prev_err=161
+em_mismatch_inter_pd=204 em_mismatch_intra_pd=45
