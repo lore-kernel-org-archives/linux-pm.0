@@ -1,55 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797637743;
-	b=EMi9f9cz2rE58rMdQ4HhXt1lc56J9R37bblvEdLR+zpQ6CG3qgzIpGxi8veqWmSn6qvk
-	 3r6/9acuXzb7wogyiUcwRCCncgCH9GtKnuG7FSz/RGUR7d8naT/xi/zDEl5FCOcK6pqUm
-	 AInUNT4dSTmmwMfOnUuOevZ+KwKWgNUkknIAecuCRzq6cZ7p9qTry0KXyVTORotR7mrpa
-	 DpuzBRxC4DAijYuAQG6V8eBuy80kXQEtCzcylT8JXiconS2/0Lrv3gByY1uTlaSlGiVXz
-	 yx+EvvGRDBclti4BXm1pJOMxPyUqLM0rOcm2mdCWH4/gw71FkimUdedAS2hlP2I0Wxg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797637743;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=3xLdtrYovEoCTdomE8muaVe8L0VckMsJI/7NgRnREfE=;
-	b=AdWiYakmiIuZrmjZuxY6rsdxRF69XMpu4ogbhI/76WUQbE6uQVO6TGv5t7b2Xuk9gGM1
-	 WR5VuxeGQHZ72ZA27r0PY/B/jYzdhViEPBuYgZryDhunVQGs4BM41XdKLlDwwKMJBkGeZ
-	 ofp/8BLQQLO/Fudme18qs4cAoIgsAJzCUxC+aL0Qw1+5ZVfmxNcSXibihP976ALCdxRP/
-	 1+gNeIYHNK1bHUSlWQ7alGnKYxLIlzXGrWjg+p1V+JJXwMxs9VTjhMIGYzUh1fz4jFPxg
-	 uDmd/1h6eg2RZlHXe1DO8V059/IDCLS9pqbopiMGBF4B/LSE6jDmzdcWTr+AGkGm21g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m2BVBQLE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797637890;
+	b=pRV9GbGYT9nlVHb6nwUJ6cf6KZYxt2206WB5WZf5P7HPvGLfpJaeY/ao5uGYRBnlblOO
+	 FCBmh1L/hbttVSlq03DZ63XioewrVlF8asmB4KV5sjDJwklo+RUcq4Q3tBNSbkM+elS2w
+	 OJ7VRK6qPtxdWvZrH0aSSSsj/uDJC4OtIaVMEXdoFFrzNRuWkrnvBaJkjuVV3xTsOuel+
+	 /g1HbJJ8gEEyvFeDHe7riB9+lAMah/bJrkIT7Z+1aKQCULexmqFZF4ZYu/qpF3s2SJV71
+	 Ow4wj4PCRp2vpOjhTSCeWJg8DYWXQJP+OejX8j+t4zFGoiI+zjoTPtBZbPzm0+g1Ueg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797637890;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=LlvBt9cTWw3a6R0PA7t/pwAbqBGvf1iWnfURxjBpn84=;
+	b=JAUw9zMEHFWF5+xoygY9La7abM5D2NMCECIu4oJFewEbK4Sdnf3CqQoQ1erLs7S54rbb
+	 uIwa6smVAOpTS2kQyYFTcYoHUGgcW5kEJ/iBR3Xk6f/g2Qe9/QBctm++oX+bX7q57pPyz
+	 o+jk6qqcHyNf5CJXjQ562pZ44gG837bvo5rbgo4qEOqUoyi/HE/W0ORWNFvRbtycLrtg5
+	 uzmS+zyHU/Cn/k/L/9wq/FNefvS4UptUxd6a+5ViEt/KkKCLLavt2oCJRG559xyDtiSGi
+	 qkRz2AbU1eRfsDtGvu1URZKciWIBFeKeDN9CQA9Hi4SoxufF0XKhZQ1Xs0TEJQFv6ZA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p213QpIg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.171
+Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 220B2606A32E
-	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 23:49:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF31606A32E
+	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 23:51:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CF31606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m2BVBQLE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCA751F000DB
-	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 23:49:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797637743;
-	bh=3xLdtrYovEoCTdomE8muaVe8L0VckMsJI/7NgRnREfE=;
-	h=From:Date:Subject:To:Cc;
-	b=m2BVBQLEZXZbA410c7ZJd23BoLSLiFIm2ug1Lk9u7MiNuPBw7YGHEic8KtGHqSQ7D
-	 m4ZCwFiIKVk+/YffJQrcd2LHkn7SIQJtnD/8zfwUqWAoO35QA22iAHCNAKNNNouTVO
-	 9IBYtolBu/tQLooIf0VefbbZGWlC2FmAW7u3eLNVoWYOKyTGJn21xWbujULJC6peuM
-	 XvBLS82vke2VS6BjpN+7+HR7OciaWByUeVXlmyfFMQ6skrSxztg4NpG5viwRn64h7M
-	 ATtlvCgUc9SH/oGSjq407XNneu755VFgTyvqjoGlrWFjrgXemoFYXnqTM8p+/CkzjI
-	 4xVjEA6y/mCPQ==
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c39fd557d5so1748957e87.0
-        for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 15:49:02 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHcXPaNUUDGH1aux50aMSFUNZTbOvgcDjLmQOFstbUFk24dTD5ZbaWkKJshbf46lSv9/s/Uc1pbug==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF/Bmw3pEgQMjbRLMQm77qD9JVmxF5zpJusgc9aeHTFouAPEmE4
-	J1wkMJ9FppCbkUC4thU4LsmzFGV6DjPiKO08aIhvjFsLl7EPf2l7ZtlS9xxRYRy9AuLDyNh+e4q
-	+RlqjK4Gm6ej2nQ/xXXGQOagFKkKG/B0=
-X-Received: by 2002:a05:6512:3f1f:b0:5c3:239d:5743 with SMTP id
- 2adb3069b0e04-5c56cd6fb53mr996371e87.17.1797637741223; Fri, 18 Dec 2026
- 15:49:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p213QpIg
+Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3bc7a073c26so15810821fa.1
+        for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 15:51:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797637887; cv=none;
+        d=google.com; s=arc-20260327;
+        b=H2f0NaYh0gSxujmHHEfKB+O6QubYp0O5eKtG6OW6Xe/GlSOpnXCBnlhqvGC6GnEQUt
+         J8jFDa4282uKddQQd5R/l7tBLMtId5vkR+ajgW3BS+fwTKH7zQ4t9R8G6NDvYK8YzinY
+         VLkRXNT6MC8+DAqZoSTCAcfdCN1tXlXPX+atd33d97bFCnDucSfB5c99CGnU5B/zg3ez
+         tXmpWXTqsf19p39h0pg+53fxCPsNP7BtVr+t5BWDvSwwXO4MJrkNTQhIAguLiYa37p5d
+         awsCCyZ5spsR6qmC3V2Y6Rc0c81SgQcpepE9b+AigRvUjmMdbqJA3ummkce8hbMu9e+Q
+         OkGw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :mime-version:dkim-signature;
+        bh=LlvBt9cTWw3a6R0PA7t/pwAbqBGvf1iWnfURxjBpn84=;
+        fh=sUzYmtQ3HvTkl0IVEHOJ0hIVLaP6qXUW0Oj3cP712xw=;
+        b=l1Jkeb3SQC9+KD0nLQJI04Pz4Xn+kwD2E0whz4VdZOnrsGiDt24T6158uu1GlYwCpY
+         VR8yM25tjNdT3uEeuwMccyPa+aMSSFnvUM/vEvhJBMR+uvpCkHPj01c5bvSUlfMH8Jiu
+         8LbXJHxtRz6HkyZeBX8j5hAFjYqc+n81GoDtPSmG0uVYUrQbsWhHoTsW7gRjUjMRfPBM
+         TPVvZ7ssByWklrkqlZKfT/cueyJRMHki3njTKEDPjirNu2Vwdq2L3GinzpNXzZCbYAXa
+         dJYmYULTK1G/sQHt6xmtNK91kVu+c8yuhNvbSjy22klSNdHSmNxzSVxux/buSi/HXK1e
+         5gGA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797637887; x=1798242687; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LlvBt9cTWw3a6R0PA7t/pwAbqBGvf1iWnfURxjBpn84=;
+        b=p213QpIglTFMNoi9PrLHNf1nLPYLJ/kJx0nXRqRFWCkCFfAzmLS/dY09hoKG6VffT0
+         m1/unnkO2+ty+gcKsowGQ4d+QCQbtiZY1b1h2uSHnu4kduiRksfE0yIllyj5iYU6n7wr
+         qv+6IEZiXMCma6C5kURi7wzLrXKB3tl/s9/pqGQdJga6pkvWCkFbe5DA5fZTDo45Vhfo
+         RPKPn3flzrbLxf1EFHPvqL5NWSHwbvERj7wOGY85pWl84BWghoecJkNECBrhM6oyoHHo
+         bOE7kqYssw3X34uRayI+UmuJFRlvY43TvYLglHxzYb45zRyFwZliktMaCO0ikyr77Gek
+         cghw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797637887; x=1798242687;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=LlvBt9cTWw3a6R0PA7t/pwAbqBGvf1iWnfURxjBpn84=;
+        b=IPLsMvqwhIW/INrelYt9PCoSWOr7HVlQy8XTmhkekAFcgRYmgJ9xbuPqSiYglEnGQN
+         rm95XyaXCWws7Z9zHBOeXM+u2O4DxkorrQXQpPwzvktq1aOsWYWsMFuHsmKIS38WuYYd
+         IQt7Q+xN15e+Lo9r5oxRT8X6/04UVLpeNCduYKo+N0kRcx0n0UXUjjyJC2YXfC6JDR+J
+         6HnUYjTAkjL9Cr6M+8xIW/LIPd+oLskW6HmSmRu3OPGgYi6mCrVK/LNJxX1ZyVw86oHP
+         U8ZkN8GtuDnd+awBQSa+tI2UzXaiOYdgmkF7ZwGWC4Giq6eFHkZweO8knYUw5rmT7TUQ
+         3W3Q==
+X-Gm-Message-State: AB4q+uFEMQAsmdH1lG2OtHJxiipBN1VhjvNrl9FvQ6KFECiwL3KVNBax
+	WjLf2eju6Mj/tk4ChZ/HcyEaPvL0mHf2jFEFhITdwvhVpCgU4Hn7KoOFQAuGlnyycY94P05TDvj
+	8/xxWvDsH20j/quxlrik/jC+1k1Z6MzM=
+X-Gm-Gg: AZFdTZcS6pPK9BFUBQY7xWQwYbZGN8cvtwpNBjIwiwu2VIXUn61yk9MOJo+XLPJfLKT
+	5uxqbzlLb/whgoVBtlV6WCuEeoo4ECG7G370ll/D5Oisgl5kJ+Rp6G+wnvWVlYqlKhT6q4pPgrw
+	EkbLNhUXYBZhXUhIZ1WxxvDGE3Kj5b6Wl4JW8QvAbJz5Gr5dKMA/Bk+eNFGKTRyMOfGod8/rE1Z
+	WaGfrrZ966g74Kx39dViNpY0Lm5zJVP1d3Q1pjrisk7KUoKA8euVh3gmum69csItI1P14XbYNs0
+	HlW7Immz2R6SpvbBn4Vu1S2vLNsCJH8RgTgRywBqMvXBqvWwWGwiY7ZNZZKQXwj5qmL/5C0URAq
+	hFZzrAfVq6lj0Fz20iSaniA7I4q14fAm5JjqZy7KHdFaR4Eah7/dblrDJ9YPl
+X-Received: by 2002:a2e:ac05:0:b0:3af:e24a:38e5 with SMTP id
+ 38308e7fff4ca-3bba6c7ac6amr16753061fa.26.1797637886978; Fri, 18 Dec 2026
+ 15:51:26 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,15 +102,15 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Sat, 19 Dec 2026 00:48:48 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0iUEMcMJ+Fkzdejr5r=hVTCJ4BVz9r5=01+rDt70=XrzA@mail.gmail.com>
-X-Gm-Features: Aa3M54rkhznlXR_ZXiq2aHLDOp0lDEHLsGzUcf58A9KmAH_AULRDvOKkx-RHmgY
-Message-ID: <CAJZ5v0iUEMcMJ+Fkzdejr5r=hVTCJ4BVz9r5=01+rDt70=XrzA@mail.gmail.com>
-Subject: [GIT PULL] ACPI support updates for 7.5-rc1
+From: =?UTF-8?Q?Rafa=C5=82_Wysocki?= <rjwysocki@gmail.com>
+Date: Sat, 19 Dec 2026 00:51:11 +0100
+X-Gm-Features: Aa3M54p6xnHIpsAqXcWY5g6eaNY2pOuB3P9kqzm12_y7Vj5u3DxwygQR5HTqOgY
+Message-ID: <CAJZ5v0gD31cgcbQJtQSoBDD8JyzMmB5xUygzBWZ7OGt4m3f_yw@mail.gmail.com>
+Subject: [GIT PULL] Thermal control updates for 7.5-rc1
 To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: ACPI Devel Maling List <linux-acpi@vger.kernel.org>, Linux PM <linux-pm@vger.kernel.org>, 
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
+Cc: Linux PM <linux-pm@vger.kernel.org>, 
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, Lukasz Luba <lukasz.luba@arm.com>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
@@ -79,594 +122,380 @@ weeks.
 Please pull from the tag
 
  git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm.git \
- acpi-7.5-rc1
+ thermal-7.5-rc1
 
-with top-most commit 2e13bf5f7450a05370abd83c2518b83e6ff698b2
+with top-most commit d07087a96e3c6b823f7257ab162401fba4537682
 
- Merge branch 'acpi-driver'
+ Merge branch 'thermal-intel-dpti'
 
-on top of commit 292ac9b693fa0ccb541abb54c60a8507507ce364
+on top of commit 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 
- Linux 7.4-rc6
+ Linux 7.4-rc7
 
-to receive ACPI support updates for 7.5-rc1.
+to receive thermal control updates for 7.5-rc1.
 
-The most significant part of this material is the ACPICA code update
-covering the 20260930 upstream release and multiple fixes on top of it.
-The most interesting changes in the 20260930 release are also fixes,
-although it includes a few new definitions and a debug output
-improvement.
+The largest single set of changes here is the Intel Direct Package-level
+Thermal Interrupt (DPTI) support update to allow the target CPU for
+package-level thermal interrupts to be selected instead of always using
+the first CPU in the given package as the target one.  It also adds
+a sysfs interface for user space to select target CPUs.
 
-In addition to the above there are fixes and cleanup of the core ACPI
-device enumeration code, sysfs interface, ACPI device properties
-handling, ACPI power management, ACPI PCI root handling, and FPDT
-table parsing.
+The Samsung acpm-tmu driver fixes and cleanups are also quite
+significant in size, but they are more or less assorted updates.
 
-There are also new IRQ override quirks, new EC GPE selection quirks,
-and multiple updates of the generic ACPI device drivers mostly
-consisting of fixes and assorted cleanups.  One of those updates
-that is not exactly a fix causes the ACPI Time and Alarm Device (TAD)
-driver to be preferred to the EFI RTC driver so long as the TAD in the
-ACPI tables supports the RTC interface.
+New chips, RK3308 and RK3572, are now supported by the rockchip
+thermal driver and there are new CPU models (Meteor Lake and Lunar
+Lake) for intel_tcc_cooling.  Also there is a new device ID, 200
+series PCH-H, for intel_pch_thermal.
 
-Moreover, a new document is added to describe the Silicon Labs CP2112
-enumeration, and there are ACPI tools build updates and an update of
-the ec_access utility.
+The rest is fixes and cleanups, mostly in drivers, but also in the
+core and tools.
 
 Specifics:
 
- - Fix typo in the IOVT_IOMMU table definitions in ACPICA (Maciej
-   Wieczor-Retman)
+ - Allow user space to select target CPUs for package-level thermal
+   interrupts in Intel processors via sysfs and update automatic
+   selection of the target CPU to avoid CPUs isolated at boot through
+   the nohz_full and isolcpus=3Dnohz command-line options (Ricardo Neri)
 
- - Prevent saving discarded objects by mistake when updating object
-   references in ACPICA (Maciej Wieczor-Retman)
+ - Avoid cur_state underflow in the Step-wise thermal governor (Andr=C3=A9
+   Draszik)
 
- - Check ANOBJ_IS_ALIAS in ACPICA only if the code is run by the
-   compiler to prevent memory leaks in acpiexec (Maciej Wieczor-Retman)
+ - Fix truncated cooling state transition labels in thermal debugfs
+   output (Sumeet Pawnikar)
 
- - Fix copying PCC source buffer data and zero size non-NULL PCC buffer
-   handling in ACPICA (Maciej Wieczor-Retman)
+ - Fix trip restore on resume in the processor_thermal part of the Intel
+   int340x thermal driver (Weidong Wang)
 
- - Fix wrong table unload and notify call order and global table read
-   synchronization in ACPICA (Maciej Wieczor-Retman)
+ - Apply balanced params while balanced profile is active in the
+   soc_slider part of the Intel int340x thermal driver (Srinivas
+   Pandruvada)
 
- - Address multiple issues in the events handling code in ACPICA (Maciej
-   Wieczor-Retman)
+ - Add a hidden choice to the platform profile interface in the
+   soc_slider part of the Intel int340x thermal driver (Srinivas
+   Pandruvada)
 
- - Add Root Complex PASID Flags field to the IORT table definition in
-   ACPICA (Vidya Sagar)
+ - Add Meteor Lake and Lunar Lake CPU models to the intel_tcc_cooling
+   thermal driver (Dennis Chen)
 
- - Fix parse tree memory leak on AML execution error unwind in ACPICA
-   (Iurii Trukhin)
+ - Add 200 series PCH-H device ID to intel_pch_thermal (Magnus Leatti)
 
- - Fix table buffer leak when Load fails verification in ACPICA (Pawel
-   Chmielewski)
+ - Use clamp() in pkg_temp_thermal_device_add(), use guard(mutex) to
+   simplify the code in the Intel powerclamp thermal driver and return
+  -ENOMEM on allocation failure in that driver (Thorsten Blum)
 
- - Resolve package index references in Local or Arg stored objects used
-   as integer operands in ACPICA (Leonard Lausen)
+ - Make the Intel HFI thermal driver disable HFI on shutdown and kexec
+   to prevent firmware from corrupting memory (Jez Ng)
 
- - Adapt the MPAM definition in ACPICA to MPAM ACPI spec v3.1 (Andre
-   Przywara)
+ - Do not log an error on unsupported CPUs in the Intel powerclamp
+   thermal driver (Breno Leitao)
 
- - Update ACPICA version to 20260930 (Maciej Wieczor-Retman)
+ - Fix missing NULL checks in configuration_default_init() and in
+   configuration_init() in the thermometer thermal utility (YanLong Dai)
 
- - Fix truncated count of external control methods in iASL (Maciej
-   Wieczor-Retman)
+ - Prevent the tmon thermal utility from allowing a local attacker to
+   clobber files via a symlink in /var/tmp (Lee Jones)
 
- - Complete adding KEYP support to iASL (Pawel Chmielewski)
+ - Add Rockchip RK3308 and RK3572 TSADC support along with the
+   corresponding DT binding compatibles (Christopher Hoover, Cunhao Lu)
 
- - Add support for the MISC table, introduced in ACPI 6.5, to ACPICA
-   (Pawel Chmielewski)
+ - Document the Qualcomm Halliday TSENS compatible in the DT bindings
+   (Stanislav Aleksandrov)
 
- - Add ACPI_MSG_DEBUG to set KERN_DEBUG for debug output in ACPICA
-   (Mario Limonciello)
+ - Document the Amlogic C3 CPU thermal compatible as a T7 variant in
+   the DT bindings (Xianwei Zhao)
 
- - Add UBRT (UnifiedBus Root Table) definitions to ACPICA (Hanjun Guo)
+ - Replace the hardcoded CPU-to-cluster node mapping in the Qualcomm
+   LMh driver with per-SoC match data to support asymmetric cluster
+   layouts such as the 6+2 topology on SM7250 (Sreeshankar K)
 
- - Fix possible underflow and NULL pointer dereference in namestring
-   processing in ACPICA (Maciej Wieczor-Retman)
+ - Fix spurious CPU throttling on GS101 by programming the ACPM TMU
+   hardware throttling slot from the lowest active hot trip instead of
+   leaving it zeroed (Christian Loehle)
 
- - Add _Ixx GPE object support to ACPICA (Maciej Wieczor-Retman)
+ - Fix the Exynos ACPM TMU system resume error handling, disable the
+   IRQ across system suspend/resume, implement the .change_mode()
+   callback to keep the hardware sensor state in sync with the thermal
+   core, and rely on devres for the probe error and remove teardown
+   (Tudor Ambarus)
 
- - Fix a possible NULL pointer dereference when trying to store an
-   empty buffer into an indexed string or buffer in ACPICA (Maciej
-   Wieczor-Retman).
+ - Fix IRQ locking and error handling in the Exynos ACPM TMU threaded
+   handler, return -ENODATA for disabled sensors to avoid an endless
+   retry loop, and annotate the lockless sensor->enabled access
+   (Tudor Ambarus)
 
- - Fix an unused-but-set-variable build warning in ACPICA (purofle)
+ - Add the missing REGMAP_MMIO and PM Kconfig dependencies for the
+   Exynos ACPM TMU driver and use the linux-pm mailing list in its
+   MAINTAINERS entry (Tudor Ambarus)
 
- - Fix multiple issues related to input validation, bounds checking,
-   cleanup after table unload, error handling and the handling of node
-   types and object references in ACPICA (ikaros, Rong Zhang)
+ - Rename the Exynos ACPM TMU platform driver to "exynos-acpm-tmu",
+   disable regmap locking for the INTPEND reads, and clean up the
+   Makefile, probe error logging and runtime PM error checks
+   (Tudor Ambarus)
 
- - Clear GPE dispatch by owner during table unload in ACPICA (ikaros)
+ - Release parent-bound resources on probe failure, validate the sensor
+   count read from the DT, and disable the hardware on probe failure in
+   the QCom TSENS driver (Daniel Lezcano)
 
- - Fix layout of CEDT RDPAS in ACPICA (Dave Jiang)
+ - Do not arm QCom TSENS thresholds outside the hardware trip range to
+   prevent interrupt storms when there is no trip on one side of the
+   window (Julius Bairaktaris)
 
- - Remove redundant subtraction from table checksum verification in
-   ACPICA (Maciej Strozek)
+ - Write the never programmed LVTS_CALSCALE register and fix a 32-bit
+   overflow in the MT7988 temperature-to-raw conversion in the MediaTek
+   LVTS driver (Ilia Snezhkov)
 
- - Introduce a new HEST notification type for RISC-V SSE events into
-   ACPICA (Himanshu Chauhan)
+ - Serialize the MediaTek LVTS set_trips() per controller, recompute
+   the shared thresholds across sensors, mask the interrupts before
+   updating the threshold registers, and skip sensors without a thermal
+   zone in the IRQ handler (Ilia Snezhkov)
 
- - Fix typos in ACPICA comments (Colin Ian King)
+ - Fix the Tegra114 SOC_THERM shifted_cp sign extension which broke the
+   GPU and memory thermal zones (Svyatoslav Ryhel)
 
- - Skip acpi_scan_dep_init() during ACPI processor object
-   registration (Hans de Goede)
+ - Avoid the Tegra114 SOC_THERM intermediate calculation overflow, which
+   capped the readable temperature range, by using a lower precision
+   mode (Patrick Fischer)
 
- - Simplify ACPI companion lookup for specific device types (Rafael
-   Wysocki)
+ - Fix the teardown ordering in the Amlogic, i.MX8MM, Renesas RZ/G2L
+   and Broadcom Northstar drivers so the sensor is not disabled, clock
+   gated, held in reset or unmapped before the thermal zone is
+   unregistered (Arina Kharlamova)
 
- - Expose BDAT data region via sysfs and address multiple issues in the
-   ACPI sysfs interface (Jamie Nguyen)
+ - Use pm_runtime_resume_and_get() in the i.MX91 .change_mode()
+   callback so the registers are not accessed before the device has
+   resumed and the usage count is balanced on error (Lee Jones)
 
- - Fix acpi_object_path() return value and simplify ACPI object path
-   handling with the help of __free() (Rafael Wysocki)
+ - Check for sensors before reading the calibration fuses in the
+   Renesas R-Car Gen3 driver to prevent a NULL pointer dereference
+   (Yaohan Li)
 
- - Do not free embedded subnode packages when processing ACPI device
-   properties, fix leaked buffers after skipped properties, and verify
-   nested _DSD packages (Kang Chen, Xu Rao)
+ - Fix a device_node reference leak on the Airoha EN7581 probe error
+   path (Xiangwu Lai)
 
- - Add ACPI IRQ override quirks for MECHREVO Jiaolong15 GM5RGEE,
-   MECHREVO GM6XG0X, and MECHREVO GM7RG7M (Andrei Galiant, kagaminehaku,
-   Xiuqi Xu)
+ - Select REGMAP_MMIO for the Armada, QCom TSENS and Allwinner sun8i
+   drivers to fix build failures (Pengpeng Hou)
 
- - Fix ioremap leak in a fpdt_process_subtable() error path (Guanghui
-   Feng)
+ - Use signed integers for the thermal zone coefficients property in
+   the DT bindings since the slope and offset can be negative
+   (Daniel Lezcano)
 
- - Avoid u64 multiplication overflow when processing residency counters
-   retrieved from the LPIT ACPI table (Moncef Mechri)
+ - Remove the dead thermal-fw.c and thermal_fw.c files which were added
+   by accident (Julian Braha)
 
- - Take native PME control when enumerating PCI root on Apple machines
-   using _OSI("Darwin") (Francisco Beltr=C3=A1n Millal=C3=A9n)
+This material had a merge conflict in linux-next with the tip tree:
 
- - Prevent unsafe module unloading and unsafe manual bind/unbind of the
-   ACPI processor driver (Christian Loehle)
-
- - Add DMI quirk to restrict max_cstate to C1 for the HA0QING A520 board
-   to prevent the processor from entering broken deep C-states (Munique
-   Feitoza)
-
- - Check the ACPI _CST register buffer length when processing C-state
-   packages (Kang Chen)
-
- - Adjust the ACPI APEI GHES driver to poll error sources at the poll
-   intervals read from HEST without rounding (Ahmed Abdelfattah)
-
- - Validate length of the Vendor Error Type Extension structure in the
-   ACPI APEI EINJ driver (Zenghui Yu)
-
- - Use the DSDT GPE on all Lenovo Ice Lake (*IIL*) laptops (Gabriel
-   Monteiro de Souza)
-
- - Add EC GPE quirk entries for HP Pavilion Gaming 15-dk0xxx, Lenovo
-   82C5, and Lenovo Yoga S740-14IIL (Abhishek Tamboli, Amir Sabbaghi)
-
- - Reject out-of-range _BQC indexes in the ACPI video bus device driver
-   (Kang Chen)
-
- - Remove an unnecessary acpi_disabled check from the generic ACPI
-   button driver (Hans de Goede)
-
- - Prefer the ACPI TAD driver to the EFI RTC driver if the ACPI TAD
-   provides the RTC interface (Hamza Mahfooz)
-
- - Improve runtime PM handling during driver removal in the ACPI TAD
-   driver and remove a redundant pm_runtime_suspend() call from probe
-   in it (Rafael Wysocki)
-
- - Check for a missing _GRT return object in the ACPI TAD driver to
-   avoid dereferencing a NULL pointer (David Cemin)
-
- - Add wake support for wake-capable interrupts in the ACPI GED driver
-   to allow them to wake up the system from suspend-to-idle (Rui Qi)
-
- - Add sleep quirk for ASUS ROG Flow X13 GV301Q to the ACPI AC driver to
-   allow AC plug-in notifications to work (Hugo Sales)
-
- - Make the ACPI battery driver report discharging when state is 0 with
-   nonzero rate on battery (Jaroslav Hejtmanek)
-
- - Handle negated 16-bit discharge rates in the ACPI battery driver (Ana
-   Veto)
-
- - Make the ACPI battery driver refresh the battery asynchronously after
-   system resume (Paul Menzel)
-
- - Add unified battery hook mechanism for the ACPI battery and ACPI SBS
-   drivers (Jordan Brough)
-
- - Serialize battery state refreshes in the ACPI SBS driver to reduce
-   pressure on the SMBus interface (Penkacelsus)
-
- - Add missing MODULE_DESCRIPTION() to the ACPI fan driver (George
-   Karagounis)
-
- - Assorted cleanups of the ACPI fan driver (Rafael Wysocki)
-
- - Fix issues related to synchronization with user space in the ACPI
-   Platform Firmware Update and Telemetry driver (Chad Aldreda)
-
- - Move the i2c-muxes document to the i2c/ subdirectory and add Silicon
-   Labs CP2112 enumeration document to the ACPI documentation (Danny
-   Kaehn)
-
- - Fix potential table item leak on removal in the ACPI configfs
-   interface (Guangshuo Li)
-
- - Validate write values in the ec_access utility before casting them to
-   uint8_t (Zhu Jun)
-
- - Link include/acpi instead of copying it and rebuild objects when a
-   header they include changes during ACPI tools builds (Fuad Tabba)
-
- - Unify acpi_device_id list terminators in multiple generic ACPI
-   device drivers (Uwe Kleine-K=C3=B6nig)
-
- - Improve PNP documentation (Uwe Kleine-K=C3=B6nig)
-
-This material had merge conflicts in linux-next with the drivers-x86
-tree:
-
-https://lore.kernel.org/lkml/axLgHiAOH-r9fH39@sirena.org.uk/
-
-with the usb tree:
-
-https://lore.kernel.org/lkml/axbjAoMbHVuGtNJS@sirena.org.uk/
-
-and with the sound tree:
-
-https://lore.kernel.org/lkml/ayKK1ECqBRTQWvIU@sirena.org.uk/
+https://lore.kernel.org/lkml/awW15Y9UfTqy_AyB@sirena.org.uk/
 
 Thanks!
 
 
 ---------------
 
-Abhishek Tamboli (2):
-      ACPI: EC: Add quirk for Lenovo 82C5
-      ACPI: EC: Add quirk for HP Pavilion Gaming 15-dk0xxx
+Andr=C3=A9 Draszik (1):
+      thermal: gov_step_wise: avoid cur_state underflow
 
-Ahmed Abdelfattah (1):
-      ACPI: APEI: GHES: Poll error sources at their poll interval
+Arina Kharlamova (4):
+      thermal/drivers/amlogic: Disable the sensor after the zone is gone
+      thermal/drivers/imx8mm: Keep the clock on until the zones are unregis=
+tered
+      thermal/drivers/rzg2l: Release the TSU after the thermal zone is gone
+      thermal/drivers/broadcom: Unmap PVTMON after the zone is gone
 
-Amir Sabbaghi (1):
-      ACPI: EC: Add quirk for Lenovo Yoga S740-14IIL
+Breno Leitao (1):
+      thermal: intel: powerclamp: Do not log an error on unsupported CPUs
 
-Ana Veto (1):
-      ACPI: battery: Handle a negated 16-bit discharge rate
+Christian Loehle (1):
+      thermal/drivers/samsung/acpm-tmu: Fix spurious CPU throttling
 
-Andre Przywara (1):
-      ACPICA: actbl2: MPAM: adapt to MPAM ACPI spec v3.1
+Christopher Hoover (2):
+      dt-bindings: rockchip-thermal: Add RK3308 compatible
+      thermal/drivers/rockchip: Support RK3308 SoC in the thermal driver
 
-Andrei Galiant (1):
-      ACPI: resource: Do IRQ override on MECHREV GM7RG7M
+Cunhao Lu (2):
+      dt-bindings: thermal: rockchip: Add RK3572
+      thermal/drivers/rockchip: Add RK3572 support
 
-Chad Aldreda (3):
-      ACPI: pfr_update: keep the state until the last file is closed
-      ACPI: pfr_update: wait for running calls in remove()
-      ACPI: pfr_telemetry: keep the state until the last file is closed
+Daniel Lezcano (4):
+      thermal/drivers/qcom/tsens: Release parent resources on probe failure
+      thermal/drivers/qcom/tsens: Validate the sensor count before
+initialization
+      thermal/drivers/qcom/tsens: Disable hardware on probe failure
+      dt-bindings: thermal: Use signed integers for coefficients
 
-Christian Loehle (2):
-      ACPI: processor: Disable unsafe manual bind/unbind
-      ACPI: processor: Prevent unsafe module unloading
+Dennis Chen (1):
+      thermal: intel: intel_tcc_cooling: Add Meteor Lake and Lunar
+Lake CPU models
 
-Colin Ian King (2):
-      ACPICA: components: Fix typo "Supress" -> "Suppress"
-      ACPICA: components: Fix typo: "numer" -> "number"
+Ilia Snezhkov (5):
+      thermal/drivers/mediatek/lvts: Write LVTS_CALSCALE in
+lvts_ctrl_configure()
+      thermal/drivers/mediatek/lvts: Fix 32-bit overflow in
+lvts_temp_to_raw_mt7988()
+      thermal/drivers/mediatek/lvts: Serialize lvts_set_trips() per control=
+ler
+      thermal/drivers/mediatek/lvts: Recompute shared trips and mask first
+      thermal/drivers/mediatek/lvts: Skip sensors without thermal zone
+in IRQ handler
 
-Danny Kaehn (2):
-      Documentation: ACPI: Move i2c-muxes to i2c/ subdirectory
-      Documentation: ACPI: Add Silicon Labs CP2112 enumeration document
+Jez Ng (1):
+      thermal: intel: hfi: Disable HFI on shutdown and kexec
 
-Dave Jiang (2):
-      ACPICA: CEDT: RDPAS: Add missing reserved field in RDPAS structure
-      ACPICA: CEDT: RDPAS: Fix incorrect field positions for RDPAS
+Julian Braha (1):
+      thermal/drivers: Remove dead thermal_fw files
 
-David Cemin (1):
-      ACPI: TAD: Check for a missing _GRT return object
+Julius Bairaktaris (1):
+      thermal/drivers/qcom/tsens: Do not arm a threshold outside the trip r=
+ange
 
-Francisco Beltr=C3=A1n Millal=C3=A9n (1):
-      ACPI: PCI: take native PME control on Apple machines
+Lee Jones (2):
+      tools/thermal/tmon: Open log file with O_NOFOLLOW before
+validating and truncating
+      thermal/drivers/imx91: Use pm_runtime_resume_and_get() in
+imx91_tmu_change_mode()
 
-Fuad Tabba (2):
-      ACPI: tools: Link include/acpi instead of copying it
-      ACPI: tools: Rebuild objects when a header they include changes
+Magnus Leatti (1):
+      thermal: intel: intel_pch_thermal: Add 200 series PCH-H device ID
 
-Gabriel Monteiro de Souza (1):
-      ACPI: EC: Honor DSDT GPE on Lenovo Ice Lake (*IIL*) laptops
+Patrick Fischer (1):
+      thermal/drivers/tegra: Avoid SOC_THERM calculation overflow on Tegra1=
+14
 
-George Karagounis (1):
-      ACPI: fan: add missing MODULE_DESCRIPTION()
+Pengpeng Hou (3):
+      thermal/drivers/sun8i: Select REGMAP_MMIO
+      thermal/drivers/qcom/tsens: Select REGMAP_MMIO
+      thermal/drivers/armada: Select REGMAP_MMIO
 
-Guanghui Feng (1):
-      ACPI: FPDT: Fix ioremap leak in fpdt_process_subtable() error path
+Ricardo Neri (13):
+      thermal: intel: Keep directed package interrupts off after
+syscore shutdown
+      thermal: intel: Prefix log messages via pr_fmt()
+      thermal: intel: Move the sysfs device helpers next to their callers
+      thermal: intel: dpti: Adopt the dpti_ prefix and the owner terminolog=
+y
+      thermal: intel: dpti: Tear down DPTI only during boot
+      thermal: intel: dpti: Introduce struct dpti_pkg for per-package state
+      thermal: intel: dpti: Configure the local CPU by value
+      thermal: intel: dpti: Factor the programming sequence out into a help=
+er
+      thermal: intel: dpti: Program the directed interrupt on the target CP=
+U
+      thermal: intel: dpti: Add rank-based owner selection
+      thermal: intel: dpti: Serialize updates to the directed interrupt sta=
+te
+      thermal: intel: dpti: Avoid nohz_full CPUs when possible
+      thermal: intel: dpti: Add sysfs control of interrupt owner
 
-Guangshuo Li (1):
-      ACPI: configfs: Fix potential table item leak on removal
+Sreeshankar K (1):
+      thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
 
-Hamza Mahfooz (2):
-      ACPI: TAD: introduce acpi_has_rtc()
-      rtc: efi: defer to the ACPI TAD if it can drive the RTC
+Srinivas Pandruvada (2):
+      thermal: intel: int340x: Add 'quiet' to hidden choices of SoC power s=
+lider
+      thermal: intel: int340x: soc_slider: Apply balanced params while
+balanced is active
 
-Hanjun Guo (1):
-      ACPICA: add UBRT (UnifiedBus Root Table) definitions
+Stanislav Aleksandrov (1):
+      dt-bindings: thermal: qcom-tsens: Document the Halliday Temperature S=
+ensor
 
-Hans de Goede (2):
-      ACPI: button: Remove unnecessary acpi_disabled check
-      ACPI: scan: Skip acpi_scan_dep_init() for processor devices
+Sumeet Pawnikar (1):
+      thermal/debugfs: Fix truncated cooling state transition labels
 
-Himanshu Chauhan (1):
-      ACPICA: Introduce a new HEST notification type for RISC-V SSE events
+Svyatoslav Ryhel (1):
+      thermal/drivers/tegra/soctherm-fuse: Fix shifted_cp extension
 
-Hugo Sales (2):
-      ACPI: AC: Rename thinkpad_e530_quirk() to ac_sleep_quirk()
-      ACPI: AC: Add sleep quirk for ASUS ROG Flow X13 GV301Q
+Thorsten Blum (3):
+      thermal: intel: powerclamp: Return -ENOMEM on allocation failure
+      thermal: intel: powerclamp: Use guard(mutex) to simplify the code
+      thermal: intel: Use clamp() in pkg_temp_thermal_device_add()
 
-Iurii Trukhin (1):
-      ACPICA: parser: Fix parse tree memory leak on AML execution error unw=
-ind
+Tudor Ambarus (15):
+      thermal/drivers/samsung: Select REGMAP_MMIO for EXYNOS_ACPM_THERMAL
+      thermal/drivers/samsung: Depend on PM for EXYNOS_ACPM_THERMAL
+      thermal/drivers/samsung: acpm-tmu: Fix acpm_tmu_resume() error handli=
+ng
+      thermal/drivers/samsung: acpm-tmu: Disable IRQ across system
+suspend/resume
+      thermal/drivers/samsung: acpm-tmu: Implement .change_mode() callback
+      thermal/drivers/samsung: acpm-tmu: Rely on devres for probe
+error and remove teardown
+      thermal/drivers/samsung: acpm-tmu: Return -ENODATA when sensor is dis=
+abled
+      thermal/drivers/samsung: acpm-tmu: Annotate lockless
+sensor->enabled access
+      thermal/drivers/samsung: acpm-tmu: Fix IRQ locking and error handling
+      MAINTAINERS: Use linux-pm mailing list for Samsung Exynos ACPM
+thermal driver
+      thermal/drivers/samsung: acpm-tmu: Rename platform driver to
+"exynos-acpm-tmu"
+      thermal/drivers/samsung: Drop redundant composite object in Makefile
+      thermal/drivers/samsung: acpm-tmu: Disable regmap locking for
+MMIO INTPEND reads
+      thermal/drivers/samsung: acpm-tmu: Clean up probe error logging
+      thermal/drivers/samsung: acpm-tmu: Simplify
+pm_runtime_resume_and_get() error checks
 
-Jamie Nguyen (4):
-      ACPI: sysfs: Fix data_attr leak when creating a data file fails
-      ACPI: sysfs: Expose BDAT data region
-      ACPI: sysfs: Release the table references taken during init
-      ACPI: sysfs: Serialize access to the table attribute list
+Weidong Wang (1):
+      thermal: int340x: processor_thermal: Fix trip restore on resume
 
-Jaroslav Hejtmanek (1):
-      ACPI: battery: Report discharging when state is 0 with nonzero
-rate on battery
+Xiangwu Lai (1):
+      thermal/drivers/airoha: Fix device_node leak in en7581_thermal_probe(=
+)
 
-Jordan Brough (2):
-      ACPI: battery: add acpi_ prefix to the battery hook API
-      ACPI: battery: add unified battery hook mechanism
+Xianwei Zhao (1):
+      dt-bindings: thermal: amlogic: Add C3 CPU thermal compatible
 
-Kang Chen (3):
-      ACPI: video: reject out-of-range _BQC indexes
-      ACPI: processor: check the _CST register buffer length
-      ACPI: property: verify nested _DSD packages
+YanLong Dai (2):
+      tools/thermal/thermometer: Fix missing NULL check in
+configuration_default_init()
+      tools/thermal/thermometer: Fix missing NULL check in configuration_in=
+it()
 
-Leonard Lausen (1):
-      ACPICA: Executer: Resolve package index references used as
-integer operands
-
-Maciej Strozek (1):
-      ACPICA: Utilities: Fix for AcpiUtVerifyChecksum warning display
-
-Maciej Wieczor-Retman (17):
-      ACPICA: executer: Fix NULL pointer dereference in
-AcpiExStoreObjectToIndex()
-      ACPICA: compiler: Add _Ixx GPE object
-      ACPICA: namespace: Fix possible underflow and NULL pointer dereferenc=
-e
-      ACPICA: iASL: Fix the truncated count of external control methods
-      ACPICA: release: Update version to 20260930
-      ACPICA: events: Add missing event mutex to AcpiEvClearGpeDispatchByOw=
-ner()
-      ACPICA: events: Remove redundant code
-      ACPICA: events: Fix AcpiEvClearGpeDispatchByOwner handler type proces=
-sing
-      ACPICA: events: Fix GPE cleanup return after changing program state
-      ACPICA: events: Handle GPEs' Notify dispatch type
-      ACPICA: tables: Fix wrong table unload and notify call order
-      ACPICA: tables: Fix global table read missing mutex
-      ACPICA: executer: Fix copying PCC source buffer data
-      ACPICA: dispatcher: Fix zero size non-NULL PCC buffer pointer
-      ACPICA: utilities: Clear NextObject so the outer loop doesn't read it
-      ACPICA: namespace: Fix memory leak around compiler alias flag
-      ACPICA: acpica: Fix typo in the IOVT_IOMMU table definitions
-
-Mario Limonciello (AMD) (1):
-      ACPICA: Add ACPI_MSG_DEBUG to set KERN_DEBUG for debug output
-
-Moncef Mechri (1):
-      ACPI: LPIT: Avoid u64 multiplication overflow in residency counters
-
-Munique Feitoza (1):
-      ACPI: processor: idle: Add DMI quirk for HA0QING A520
-
-Paul Menzel (1):
-      ACPI: battery: Refresh the battery asynchronously after system resume
-
-Pawel Chmielewski (3):
-      ACPICA: ACPI 6.5 Add support for the MISC table
-      ACPICA: iASL: Complete KEYP support
-      ACPICA: tables: Fix table buffer leak when Load fails verification
-
-Penkacelsus (1):
-      ACPI: SBS: Serialize battery state refreshes
-
-Rafael J. Wysocki (12):
-      ACPI: glue: Rename struct acpi_bus_type to acpi_dev_type
-      ACPI: glue: Change (un)register_acpi_dev_type() to void functions
-      ACPI: glue: Simplify struct acpi_dev_type and its usage
-      ACPI: TAD: Improve runtime PM handling during driver removal
-      ACPI: fan: Pass struct acpi_fan pointers to functions
-      ACPI: fan: Stop using driver_data pointer from struct acpi_device
-      ACPI: fan: Adjust driver removal code ordering
-      ACPI: fan: Add local variable dev to acpi_fan_probe()
-      ACPI: fan: Use acpi_handle_debug/err() for diagnostic messages
-      ACPI: TAD: Remove redundant pm_runtime_suspend() from probe
-      ACPI: sysfs: Fix acpi_object_path() return value
-      ACPI: utils: Add acpi_path_free and adjust acpi_handle_path()
-
-Rong Zhang (1):
-      ACPICA: parser: Set AML length for bytelist
-
-Rui Qi (1):
-      ACPI: GED: Add wake support for wake-capable interrupts
-
-Uwe Kleine-K=C3=B6nig (The Capable Hub) (5):
-      ACPI: Unify acpi_device_id list terminators
-      ACPI: Drop unused .driver_data initializers in acpi_device_id arrays
-      ACPI: Use named initializers for acpi_device_id arrays
-      ACPI: Unify *_device_id list terminators
-      PNP: Documentation improvements
-
-Vidya Sagar (1):
-      ACPICA: IORT: Add Root Complex PASID Flags field
-
-Xiuqi Xu (1):
-      ACPI: resource: Do IRQ override on MECHREVO GM6XG0X
-
-Xu Rao (2):
-      ACPI: property: Fix leaked buffers after skipped properties
-      ACPI: property: Do not free embedded subnode packages
-
-Zenghui Yu (1):
-      ACPI: APEI: EINJ: Validate length of the Vendor Error Type
-Extension structure
-
-Zhu Jun (1):
-      ACPI: tools: ec: Validate write values before narrowing
-
-ikaros (8):
-      ACPICA: Events: Clear GPE dispatch by owner during table unload
-      ACPICA: executer: Add bounds checking for PCC field read access
-      ACPICA: Validate 4-char field names before namespace lookup
-      ACPICA: Improve error handling in table loading process
-      ACPICA: executer: Add bounds checking for PCC field write access
-      ACPICA: tables: Fix heap-buffer-overflow in AcpiTbFindTable
-      ACPICA: Fix object reference update to skip non-local notify types
-      ACPICA: namespace: Recognize alias node types in detach
-
-kagaminehaku (1):
-      ACPI: resource: Add IRQ1 override quirk for MECHREVO Jiaolong15 GM5RG=
-EE
-
-purofle (1):
-      ACPICA: fix: build error with gcc 16: unused-but-set-variable
+Yaohan Li (1):
+      thermal/drivers/rcar_gen3: Check for sensors before reading the fuses
 
 ---------------
 
- Documentation/ABI/testing/sysfs-firmware-acpi      |  12 +
- Documentation/admin-guide/pnp.rst                  |  24 +-
- .../firmware-guide/acpi/{ =3D> i2c}/i2c-muxes.rst    |   0
- .../firmware-guide/acpi/i2c/silabs,cp2112.rst      | 123 +++++
- Documentation/firmware-guide/acpi/index.rst        |   3 +-
- drivers/acpi/Kconfig                               |   5 +
- drivers/acpi/Makefile                              |   1 +
- drivers/acpi/ac.c                                  |  22 +-
- drivers/acpi/acpi_apd.c                            |  46 +-
- drivers/acpi/acpi_configfs.c                       |  16 +-
- drivers/acpi/acpi_fpdt.c                           |   8 +
- drivers/acpi/acpi_lpit.c                           |  20 +-
- drivers/acpi/acpi_memhotplug.c                     |   4 +-
- drivers/acpi/acpi_pad.c                            |   4 +-
- drivers/acpi/acpi_platform.c                       |  12 +-
- drivers/acpi/acpi_pnp.c                            | 514 ++++++++++-------=
+ Documentation/ABI/testing/sysfs-devices-system-cpu |  40 ++
+ .../bindings/thermal/amlogic,thermal.yaml          |   4 +
+ .../devicetree/bindings/thermal/qcom-tsens.yaml    |   1 +
+ .../bindings/thermal/rockchip-thermal.yaml         |   3 +
+ .../devicetree/bindings/thermal/thermal-zones.yaml |   2 +-
+ MAINTAINERS                                        |   2 +-
+ drivers/thermal/Kconfig                            |   2 +
+ drivers/thermal/airoha_thermal.c                   |   4 +-
+ drivers/thermal/amlogic_thermal.c                  |  25 +-
+ drivers/thermal/broadcom/ns-thermal.c              |  25 +-
+ drivers/thermal/gov_step_wise.c                    |   8 +-
+ drivers/thermal/imx8mm_thermal.c                   |  17 +-
+ drivers/thermal/imx91_thermal.c                    |   2 +-
+ .../int340x_thermal/processor_thermal_device_pci.c |   5 +-
+ .../int340x_thermal/processor_thermal_soc_slider.c |  77 ++-
+ drivers/thermal/intel/intel_hfi.c                  |  50 +-
+ drivers/thermal/intel/intel_pch_thermal.c          |   3 +
+ drivers/thermal/intel/intel_powerclamp.c           |  90 +--
+ drivers/thermal/intel/intel_tcc_cooling.c          |   3 +
+ drivers/thermal/intel/therm_throt.c                | 739 ++++++++++++++++-=
 ----
- drivers/acpi/acpi_processor.c                      |  13 +-
- drivers/acpi/acpi_tad.c                            |  73 ++-
- drivers/acpi/acpi_video.c                          |  13 +-
- drivers/acpi/acpica/acevents.h                     |   4 +
- drivers/acpi/acpica/acglobal.h                     |   2 +-
- drivers/acpi/acpica/acpredef.h                     |   1 +
- drivers/acpi/acpica/acutils.h                      |   3 +
- drivers/acpi/acpica/dsfield.c                      |  24 +
- drivers/acpi/acpica/evgpe.c                        | 355 ++++++++++++++
- drivers/acpi/acpica/exconfig.c                     |   3 +-
- drivers/acpi/acpica/exconvrt.c                     |   4 +-
- drivers/acpi/acpica/exfield.c                      | 105 +++--
- drivers/acpi/acpica/exresop.c                      |  26 ++
- drivers/acpi/acpica/exstore.c                      |  20 +-
- drivers/acpi/acpica/extrace.c                      |   2 +-
- drivers/acpi/acpica/nsaccess.c                     |   2 +-
- drivers/acpi/acpica/nsobject.c                     |   7 +-
- drivers/acpi/acpica/nsxfname.c                     |   8 +
- drivers/acpi/acpica/psargs.c                       |   8 +-
- drivers/acpi/acpica/psloop.c                       |   5 +-
- drivers/acpi/acpica/psobject.c                     |   1 -
- drivers/acpi/acpica/psparse.c                      |  16 +-
- drivers/acpi/acpica/tbdata.c                       |  32 +-
- drivers/acpi/acpica/tbfind.c                       |  16 +-
- drivers/acpi/acpica/utcksum.c                      |   3 +-
- drivers/acpi/acpica/utdebug.c                      |   9 +-
- drivers/acpi/acpica/utdelete.c                     |   5 +
- drivers/acpi/apei/einj-core.c                      |   6 +
- drivers/acpi/apei/ghes-nvidia.c                    |   2 +-
- drivers/acpi/apei/ghes.c                           |   2 +-
- drivers/acpi/arm64/amba.c                          |   6 +-
- drivers/acpi/arm64/mpam.c                          |   6 +-
- drivers/acpi/battery.c                             | 281 ++++-------
- drivers/acpi/battery_hooks.c                       | 159 +++++++
- drivers/acpi/bus.c                                 |   2 +-
- drivers/acpi/button.c                              |  27 +-
- drivers/acpi/container.c                           |   8 +-
- drivers/acpi/device_sysfs.c                        |  13 +-
- drivers/acpi/dptf/dptf_pch_fivr.c                  |  14 +-
- drivers/acpi/dptf/dptf_power.c                     |  38 +-
- drivers/acpi/ec.c                                  |  41 +-
- drivers/acpi/evged.c                               |  38 +-
- drivers/acpi/fan.h                                 |   4 +-
- drivers/acpi/fan_attr.c                            |  29 +-
- drivers/acpi/fan_core.c                            |  87 ++--
- drivers/acpi/glue.c                                |  61 +--
- drivers/acpi/hed.c                                 |   4 +-
- drivers/acpi/loongarch/iovt.c                      |   6 +-
- drivers/acpi/mipi-disco-img.c                      |   2 +-
- drivers/acpi/nfit/core.c                           |   4 +-
- drivers/acpi/osi.c                                 |   2 +-
- drivers/acpi/pci_link.c                            |   4 +-
- drivers/acpi/pci_root.c                            |  11 +-
- drivers/acpi/pci_slot.c                            |   2 +-
- drivers/acpi/pfr_telemetry.c                       | 106 ++++-
- drivers/acpi/pfr_update.c                          | 131 ++++--
- drivers/acpi/pmic/intel_pmic_bxtwc.c               |   2 +-
- drivers/acpi/pmic/intel_pmic_chtdc_ti.c            |   2 +-
- drivers/acpi/pmic/intel_pmic_chtwc.c               |   2 +-
- drivers/acpi/power.c                               |   2 +-
- drivers/acpi/processor_driver.c                    |  32 +-
- drivers/acpi/processor_idle.c                      |   6 +-
- drivers/acpi/property.c                            |  18 +-
- drivers/acpi/resource.c                            |  19 +
- drivers/acpi/sbs.c                                 |  24 +-
- drivers/acpi/sbshc.c                               |   6 +-
- drivers/acpi/scan.c                                |  50 +-
- drivers/acpi/sleep.c                               |   2 +-
- drivers/acpi/sysfs.c                               |  95 +++-
- drivers/acpi/thermal.c                             |   6 +-
- drivers/acpi/tiny-power-button.c                   |   6 +-
- drivers/acpi/utils.c                               |  19 +-
- drivers/acpi/video_detect.c                        |   2 +-
- drivers/acpi/x86/blacklist.c                       |   2 +-
- drivers/acpi/x86/cmos_rtc.c                        |   2 +-
- drivers/acpi/x86/lpss.c                            |  58 +--
- drivers/acpi/x86/s2idle.c                          |  14 +-
- drivers/acpi/x86/utils.c                           |  22 +-
- drivers/gpu/drm/drm_sysfs.c                        |  14 +-
- drivers/platform/x86/acer-wmi-battery.c            |   2 +-
- drivers/platform/x86/asus-wmi.c                    |   4 +-
- drivers/platform/x86/ayaneo-ec.c                   |   2 +-
- drivers/platform/x86/dell/dell-laptop.c            |   4 +-
- drivers/platform/x86/dell/dell-wmi-ddv.c           |   2 +-
- drivers/platform/x86/fujitsu-laptop.c              |   4 +-
- drivers/platform/x86/hp/hp-wmi.c                   |   2 +-
- drivers/platform/x86/huawei-wmi.c                  |   4 +-
- drivers/platform/x86/lenovo/ideapad-laptop.c       |   4 +-
- drivers/platform/x86/lenovo/thinkpad_acpi.c        |   4 +-
- drivers/platform/x86/lenovo/wmi-other.c            |   4 +-
- drivers/platform/x86/lg-laptop.c                   |   4 +-
- drivers/platform/x86/msi-ec.c                      |   4 +-
- drivers/platform/x86/oxpec.c                       |   2 +-
- drivers/platform/x86/samsung-galaxybook.c          |   3 +-
- drivers/platform/x86/samsung-laptop.c              |   4 +-
- drivers/platform/x86/system76_acpi.c               |   4 +-
- drivers/platform/x86/toshiba_acpi.c                |   4 +-
- drivers/platform/x86/uniwill/uniwill-acpi.c        |   2 +-
- drivers/power/supply/cros_charge-control.c         |   2 +-
- drivers/rtc/Kconfig                                |   5 +
- drivers/rtc/rtc-efi.c                              |   4 +
- drivers/thunderbolt/acpi.c                         |  71 ++-
- drivers/thunderbolt/tb.h                           |   4 +-
- drivers/usb/core/usb-acpi.c                        |  47 +-
- drivers/usb/core/usb.h                             |   4 +-
- include/acpi/acpi_bus.h                            |  14 +-
- include/acpi/acpixf.h                              |   2 +-
- include/acpi/actbl1.h                              |   6 +-
- include/acpi/actbl2.h                              | 200 +++++++-
- include/acpi/battery.h                             |  16 +-
- include/acpi/platform/aclinux.h                    |   1 +
- include/linux/acpi.h                               |  19 +-
- tools/power/acpi/Makefile.rules                    |  15 +-
- tools/power/acpi/tools/ec/ec_access.c              |   9 +-
- 130 files changed, 2425 insertions(+), 1132 deletions(-)
+ drivers/thermal/intel/x86_pkg_temp_thermal.c       |   2 +-
+ drivers/thermal/mediatek/lvts_thermal.c            | 220 +++---
+ drivers/thermal/qcom/Kconfig                       |   1 +
+ drivers/thermal/qcom/lmh.c                         |  63 +-
+ drivers/thermal/qcom/tsens.c                       |  98 ++-
+ drivers/thermal/renesas/rcar_gen3_thermal.c        |   9 +-
+ drivers/thermal/renesas/rzg2l_thermal.c            |  35 +-
+ drivers/thermal/rockchip_thermal.c                 |  54 ++
+ drivers/thermal/samsung/Kconfig                    |   2 +
+ drivers/thermal/samsung/Makefile                   |   3 +-
+ drivers/thermal/samsung/acpm-tmu.c                 | 308 +++++----
+ drivers/thermal/tegra/soctherm-fuse.c              |  17 +-
+ drivers/thermal/tegra/soctherm.c                   |  21 +-
+ drivers/thermal/tegra/soctherm.h                   |   6 +
+ drivers/thermal/tegra/tegra114-soctherm.c          |   4 +-
+ drivers/thermal/thermal-fw.c                       |  12 -
+ drivers/thermal/thermal_debugfs.c                  |  11 +-
+ drivers/thermal/thermal_fw.c                       |  97 ---
+ tools/thermal/thermometer/thermometer.c            |  21 +-
+ tools/thermal/tmon/tmon.c                          |  36 +-
+ 40 files changed, 1420 insertions(+), 702 deletions(-)
