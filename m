@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797559712;
-	b=ELGdnijbnzhyP/LpY7oKMTA8UStDz05wVOA06JnPPQ+b5yB2p9nGPnDXk8d9kENx7+Aj
-	 A8ORSjRtB/DhBMrAb+1h1n94DAjxl1rKHf6K08WpRTfuEjC5HuaHaq+uek3CEs1PryiLN
-	 x+/uHHcBkdr+YzTb6wCYs5Hkx3hY3wcL9hPiz8YFHAOSJDVErZ2Y/uRRNCaebh/hl2AoY
-	 5BjEpSlROQZWb59DrzgmRF5fXfXibo674OUHo5F+WyhZp5VSAQ/1P3doxTeMRdERUZzCK
-	 CjVF0ovSIYohaokIORunzAh6zQayxPUs55BmeCHyhCniLtrs1EQu0vPBzZj6QcGfaLA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797559712;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Dp8KxLKmlYsOb2yRju9X6AaaYxWW62SFcnEMNkVhNdY=;
-	b=bpA4fSPf09F82ryvQ5BnFsEVP1h0/A+vKfdd58GUM3QgazMKHJwWBou+dqS6SVqNoNjq
-	 0sX5kJrFQluaNWygyvqlvDIIsZBoAQMOZViJ06jK1rxgGXLki3EtLLAJjxY1WT/qZ2iJo
-	 2r0WWhzebJedfkqiw6j2FqacRaRQgewgrKsU7Yuk1aP+EtNZ9bMvuoHmtKG937H2MrBiQ
-	 76IyVzy72NdQc70GvvldSiSmr4nPk/SSdD4DlrDLti8LYqKQlJxpvikwJNeO8H8n3xKa/
-	 CxcKm9LO22bEOZf2/HV7Bg4vTt6pTElCkodRX7Bw0xtFzoYlKo/sa08dYaPP8MTJO8A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=kGa2XaGV;
-	arc=none smtp.remote-ip=115.124.30.101
-Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797560650;
+	b=JT0oEWqtvThZXAHzbmaiL39otsYRtsTyRz2aVmCbWg/+Saey7kH14xkWO8QaxL/l0i2y
+	 WhKedmkhkg0Rxs9UzS2IvK3eNZDIkDmWPS/Q9uSVJkewKdCe5hcvVjxqlWIVhOoobKxij
+	 SStr7CebPRZ5h2RwiYLzXDrEmHD+UjzRUjgrD16PFjN6869wx5sv58qj+tGIxTyDMEv7w
+	 /CnUh6OVQJ4TAFLM40MuVIUgP4YeArRrM7oHpNiP5RbDcNUHQguJX9oj9YyUHjqvWU6bx
+	 P1z/AEROVM9/h5qRB141r5eT1CuXIyI4SOpZ7Hkzg8Ck2jUEeiZEb3Oq+N35WOneUPw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797560650;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=nqrBhpQTKgg+hbD6ZBgJnxwknJK5KrcyZknZRnzxJNQ=;
+	b=fC2Ozu/eOeOzscCwLqYvZVmOrrZtwLITv41zNkT45cc12q1g3jaBEZsUNGK6O6Thh13w
+	 i0ntMNuoeAq+1QMwNL7qdYP1it2xNgLwh8ZUjcV9YW9Fabz0NwbF94UKKsMv50uSaMz6X
+	 eJ05MR800lFRUyZpFNOWeC1lUpCE6Jg7MIDgwgizVdcupxlhj11rrifdD5MEjr/HDFShF
+	 PejCV8VPrJgmmgVJHGFpmO0mmriV+pOrKkpqGMI9yknKKfpc6C/R3d4Q2fnLAOCYE0K1G
+	 PMZb/qQVK/+A+GyuH6V7nS0O7/gxGmoD+MCLSucfT3F3SvZ4oXoVlXka6UmkAKHHaAA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ejn2zV/f";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1007F606A31D;
+	Fri, 18 Dec 2026 02:24:09 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejn2zV/f
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797560649;
+	b=MUAPuR1Wee+ZuOlpO0lSOfxXZ6Tu6Q37XP4l7HijlHoAI0xCqozOY7XYG5i9Ydmi5ahB
+	 U8Co7RJe/bG8iZV06hOvldTT9BMaamf+Nm6dKfCBaRMEt6M/fTkb+PL0fJMIV/+Se9EyZ
+	 jEG250CMflsRSykqYsFTyleD62ywDe2DJVD6UAvEBS+n8akfX1Ae8+3HLABHx32jBwlIJ
+	 mp/m0mNQaaaxbJ9qivrzVLm1BMFeN8A1VwN4Ad87JmeW5U4JrjF1T+XzTIKwni1lS9/PU
+	 ixKXwbagHgMePa/4J+idJ4Gt1aDjuP+zqLE17NFeNGMB1NVyW25ZVmYAnU+7zXsfyGg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797560649;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=nqrBhpQTKgg+hbD6ZBgJnxwknJK5KrcyZknZRnzxJNQ=;
+	b=WirbARWdMKNfYwh4O724PafL3ydHcmsLP937UmUzjYTAL8gv1Ysm1ca2+WEPb0Nzwupi
+	 4qFCPhwsPS7R225oFeUblqwQxfHMLXO18La42KUKD+Wfv91apuXjcr7DFw9Bis0yr9R6c
+	 k4X2jbQXQYL2vpNu1GlXr/xv+i9jwYBeEIjpZyu+o4wxMHlYn6exFxB91e/wvphSLnopO
+	 UuIdTCIPMnXZ0piMjPT4EDIfVyi+IOYM+uGWIgytiE+Hv3eZ/77vFl4fnYm1KHiJLQaCQ
+	 SiTWzlHIdEqbsdM3kavGo8XPvzexztqg4RfZz2QHH6AJu0DK5Kc1mi3CKkG8RzPiKng==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0155A606A6AB;
-	Fri, 18 Dec 2026 02:08:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0155A606A6AB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=kGa2XaGV
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797559696; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=Dp8KxLKmlYsOb2yRju9X6AaaYxWW62SFcnEMNkVhNdY=;
-	b=kGa2XaGVG5//sqL0IamVTocuPzUNOwOfed9h34ZELQKCyeOrfpTcrrMxWYfuxCGzTzAKlWoM7Lde2VwuLW7xSDA/BlI7W4m7XnKWv3OstIIhfIQ8dAqBFW6Q8/Dfov5osHYnUAxrIUmSG9KJgucH7oRlf9U376RsHAku/+JQnAE=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R221e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XHcuMqP_1797559685;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XHcuMqP_1797559685 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Fri, 18 Dec 2026 10:08:16 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: "Rafael J . Wysocki" <rafael@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Ananthu C V <ananthu.cv@oss.qualcomm.com>
-Cc: Vincent Guittot <vincent.guittot@linaro.org>,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH] cpufreq: Handle tables with only boost frequencies
-Date: Fri, 18 Dec 2026 10:08:03 +0800
-Message-ID: <20261218020803.3984944-1-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20260929-schedutil-boost-frequency-handling-v3-2-68de169498c7@oss.qualcomm.com>
-References: <20260929-schedutil-boost-frequency-handling-v3-2-68de169498c7@oss.qualcomm.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id F007B1F000DA;
+	Fri, 18 Dec 2026 02:24:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797560649;
+	bh=nqrBhpQTKgg+hbD6ZBgJnxwknJK5KrcyZknZRnzxJNQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=ejn2zV/fcK0Oo5j7zEdjVHNR831QVapL0RJtL7C0+VUU8pYmO3+ANR/UpIj3JriUE
+	 uk7f4IflmSUsQarEUKXtDaQ7ROCyH4KCqke5a1ydreZknBN43w9tyl2wInHFRYfeXX
+	 kTRva2BaI9Ra8teyUGSNnrJpqVZ1Mx0dPceonaLcl4GU099IYpU+L9BZ/oCoNowHei
+	 MhE3wU8x7W96YyMFcK4zfLouIIEbKI/598LV6uHwWsA/X2tSKgoNEWVLqnM7ezDZ4v
+	 IEaskVI/72PCnVOP4KCNaA9wRgy7TO7iS+UaBkTc4FPDwIiX99DuPi6jbJ3labtSMX
+	 OrAoqtML9iF3g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4CFD64229E;
+	Fri, 18 Dec 2026 02:24:08 +0000 (UTC)
+From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
+Subject: [PATCH v6 0/2] thermal: Add support A9
+Date: Fri, 18 Dec 2026 02:24:03 +0000
+Message-Id: <20261218-a9-thermal-v6-0-7e7896eff6c7@amlogic.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -64,100 +83,81 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAEOZJGsC/2XPTWrDMBCG4asEraui0Vh/XfUepQtZGsWCOA5yM
+ C3Bd68cCrHw8hM8L6MHm6lkmtnH6cEKLXnO07UO/XZiYfDXM/Ec62ZSSC2MQO4dvw9URn/hSct
+ ASZN3kFgFt0Ip/zxjX991D3m+T+X32V5ge/3PoNhnFuCCR2N1RBN6r+ynHy/TOYf3MI1sCy3yh
+ S1Ag2XFJsaA2AP0zh8x7rBsMVYsyPg+oeuA8Ii7PVYN7razbQrOKheSlEesXthB+2dVsXUyGme
+ NRIIWr+v6ByFVAO+aAQAA
+X-Change-ID: 20260703-a9-thermal-f62cef6ea91f
+To: Guillaume La Roque <glaroque@baylibre.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-pm@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xianwei Zhao <xianwei.zhao@amlogic.com>, 
+ Conor Dooley <conor.dooley@microchip.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797560646; l=2031;
+ i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
+ bh=+HSJhHa2aVwWXo47QinlqCftWpNQtRNcMR6ZdU4YJoQ=;
+ b=Klei/ymjvJReHA4d1kdNr3Mrh22psJWs8qFyX0uCm5R4kaNdHgL9afW3R60UfOVfBKdLhu3/0
+ OEswzSkxvRxBJ+G4NIg4NgQhbdegm/pb6tVb1yOCAM3WmYp/Rl8VO2b
+X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
+ pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
+X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
+ auth_id=578
+X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+Reply-To: xianwei.zhao@amlogic.com
 
-cpufreq_frequency_table_cpuinfo() skips boost entries when boost is
-disabled.  If every valid entry is a boost frequency, min_freq remains ~0,
-max_freq remains 0 and the helper returns -EINVAL.
+Document the thermal controller compatibles for the Amlogic A9 SoC
+And add driver support for the Amlogic A9 thermal controller.
 
-A fresh policy starts with its local boost flag clear and validates the
-table before the final boost synchronization.  Normal fresh online of an
-all-boost table therefore fails before QoS initialization even when global
-boost is enabled.
-
-If an enabled all-boost policy is nevertheless constructed, a dynamic
-disable also exposes inconsistent rollback: policy_set_boost() restores
-policy->boost_enabled after the error, but the cpuinfo range written by the
-failed helper is not restored.  The policy can therefore remain
-boost-enabled with cpuinfo.min_freq set to ~0.  This dynamic state issue
-currently has synthetic-state evidence; normal fresh online fails earlier.
-
-Track the minimum and maximum across all valid entries and use them only if
-boost filtering removed every valid entry.  Empty and all-invalid tables
-still fail, and mixed tables do not use the fallback.
-
-This is an RFC because the disable semantics for an all-boost table need
-confirmation.  Keeping the full range makes disable succeed, but does not
-impose a lower non-boost QoS ceiling when no such entry exists.  If such a
-table should instead be rejected, the error path must preserve the previous
-cpuinfo/policy/QoS state rather than adopting this fallback.
-
-The pending boost series linked below independently uses the full-table
-maximum for its all-boost QoS fallback.  That fallback is after set_boost
-and therefore does not itself avoid the earlier generic SW helper error.
-This patch does not implement the series' separate max_base_freq handling
-for mixed tables.
-
-The OPP DT binding does not require a non-turbo entry, and SCMI marks OPPs
-above the reported sustained frequency as turbo, so this input is
-constructible through production code.  No specific real platform with an
-all-boost table has been confirmed.
-
-A real fake-driver A/B confirmed that base fresh online fails for both
-global boost settings, while this patch lets it succeed.  Local/global
-disable and re-enable also succeeded, but disable left the QoS ceiling and
-an actual 4000000 kHz target unchanged.  The original fresh-online failure
-left no active policy or QoS request behind.
-
-The v3-only arm still returned -ENODEV for fresh all-boost online, while
-the combined arm passed all 39 checks.  Both v3-containing arms lowered
-mixed-table QoS/policy/target from 3000000 to 2000000 kHz on disable and
-restored them directly on re-enable; cpuinfo.max_freq remained 3000000 kHz.
-No real hardware frequency, power or headroom effect is claimed.
-
-Link: https://lore.kernel.org/all/20260929-schedutil-boost-frequency-handling-v3-2-68de169498c7@oss.qualcomm.com/
-Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
 ---
- drivers/cpufreq/freq_table.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+Changes in v6:
+- Bindings: rebase code, only add compatibles for A9.
+- Driver: rebase code, adapt the exit code, and modify reset_temp only support A9.
+- Link to v5: https://lore.kernel.org/r/20260910-a9-thermal-v5-0-892d798723e1@amlogic.com
 
-diff --git a/drivers/cpufreq/freq_table.c b/drivers/cpufreq/freq_table.c
-index ea994647abc8..33d8f596852c 100644
---- a/drivers/cpufreq/freq_table.c
-+++ b/drivers/cpufreq/freq_table.c
-@@ -32,12 +32,19 @@ int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy)
- {
- 	struct cpufreq_frequency_table *pos, *table = policy->freq_table;
- 	unsigned int min_freq = ~0;
-+	unsigned int min_table_freq = ~0;
-+	unsigned int max_table_freq = 0;
- 	unsigned int max_freq = 0;
- 	unsigned int freq, i;
- 
- 	cpufreq_for_each_valid_entry_idx(pos, table, i) {
- 		freq = pos->frequency;
- 
-+		if (freq < min_table_freq)
-+			min_table_freq = freq;
-+		if (freq > max_table_freq)
-+			max_table_freq = freq;
-+
- 		if ((!cpufreq_boost_enabled() || !policy->boost_enabled)
- 		    && (pos->flags & CPUFREQ_BOOST_FREQ))
- 			continue;
-@@ -49,6 +56,12 @@ int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy)
- 			max_freq = freq;
- 	}
- 
-+	/* A disabled all-boost table still needs a valid frequency range. */
-+	if (min_freq == ~0) {
-+		min_freq = min_table_freq;
-+		max_freq = max_table_freq;
-+	}
-+
- 	policy->cpuinfo.min_freq = min_freq;
- 	/*
- 	 * If the driver has set its own cpuinfo.max_freq above max_freq, leave
+Changes in v5:
+- Check enable clock func returns and set the restart time of register separately.
+- Link to v4: https://lore.kernel.org/r/20260825-a9-thermal-v4-0-d8fc9859cf22@amlogic.com
+
+Changes in v4:
+- Fix type error in comit mesage, and set factor valid value. 
+- Link to v3: https://lore.kernel.org/r/20260821-a9-thermal-v3-0-0e7abf3941e3@amlogic.com
+
+Changes in v3:
+- Binding: add restrictive conditions for clock, and remove remove "amlogic,hw-reset-temp" property.
+- Driver: add private data reset_temp instead of get value from DTS.
+- Link to v2: https://lore.kernel.org/r/20260811-a9-thermal-v2-0-7ddc33b11b9a@amlogic.com
+
+Changes in v2:
+- Fix the spelling mistakes (clock-names) and reset-temp properties is visible to old chips.
+- Adjust the clock enable sequence in resume func and remove the clock disable in remove func.
+- Add the judgment on the divisor zero.
+- Add description of support for over-temperature reset for old chips in commit message.
+- Link to v1: https://lore.kernel.org/r/20260730-a9-thermal-v1-0-d786d37cba58@amlogic.com
+
+---
+Xianwei Zhao (2):
+      dt-bindings: thermal: amlogic: Add A9 thermal bindings
+      thermal: amlogic: Add support for A9 thermal controller
+
+ .../bindings/thermal/amlogic,thermal.yaml          |  5 +-
+ drivers/thermal/amlogic_thermal.c                  | 87 ++++++++++++++++++++++
+ 2 files changed, 91 insertions(+), 1 deletion(-)
+---
+base-commit: 7689e5ba871e9f586cf016f475187f3a31f645bd
+change-id: 20260703-a9-thermal-f62cef6ea91f
+
+Best regards,
 -- 
-2.47.3
+Xianwei Zhao <xianwei.zhao@amlogic.com>
+
 
