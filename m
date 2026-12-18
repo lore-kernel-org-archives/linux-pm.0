@@ -1,88 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797580046;
-	b=p+02QF4Cz5sHHCuEhZ3QS6EFyjeN4TqZAm0RO3lIpCPZo2Owmv+NvZL2uyAs6yjJatuJ
-	 mmX0RR4ewMY01fShAkzNgPnWph6ZfaMF5HL5H7V/1etVJoHf48R5gslk41NQ3Xf/FkyY/
-	 FyzT7q7sABq93ERZKf5xVBdwK/xPtN0ze11wZXxzAfk5CBQX+Vip1gQLBF4dbLoriqIvj
-	 nUqtMGC9LXgugJJZ1izTPw6zTTo+w150MmJKzadAVotMhvmM7tPyaOyuLCUKOnkj0xNLU
-	 +GAa8vCvFkFnz1tvOsozf8QCW/+87UQJS23iTwEh4u4E96yykhoBFF1JpMXvlTtGU5g==
+	t=1797582018;
+	b=wk23Y3Pkx6RusR68RzN2zhdYz3K6+uscIbgGZKRJgcVGT8SVxwdW5OVKrnpjlNGK672T
+	 Md6xo2dqx3xR50p59SV1+vRJgdLLeKcm5Rt/tdp+pBFhAbO9kFs+CfAX5xvru2FTmrBYP
+	 SKxDj6CV6lHZT7t2SWus4O09Ief2EQpo2nqPfY37xiP+rn21bNIpSPmXvEFb772HZlbSA
+	 6fTqz4tdZMYNBT0VNBrQYG1L2tsz0MXcGIOkiLu+lzGBMbYolPEwK2ein0MehrLwCog2/
+	 TGyiuw/Zyp6gk9jIC27Jm0KbkLS1xJQJ2U6KMbdrMW/G6oosBD/1YIvcOEstT/GJOUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797580046;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=BI5QetyV0G0rgMFne1EdSRfotPfA05LnhSF8v0ksRKo=;
-	b=vll76rAjgm28VboDxlLmUUJzkMvlu1R7Z/7CrS2a+0sbfBaE/jObztket8IyVCgIbh0W
-	 VlNSt9+29H3Ptvu0fnHUobSfBKMZbSQUOuEtqInoY0OYiJV5ixJUrvt3b7K3l13ytBYgO
-	 b6TrWMKb1n6xA7pPUhbXxgXSSBXoTj+Pigc6ydeP67U+adfHwoV46UjWtTRWBMqgBL7si
-	 uxwq47l/tLoOlyz+VxC5o3H4uumtELdqe3NgMZ1qX0/lpRep/uAghh/8r6xNUFBrfnXQm
-	 5vFeKwOxlaOEdNrJX3KBMG+utYoZx+0bm9pot9No8Ugfz43kWSWQ0PeSCcsGOCdmX4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582018;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=SxyRIkCQ/VYloav1CDTaGDXNXfPkUUZbQDzSfB9y/II=;
+	b=OWE5UpGzZrwMMW38wsxVUl53QOZIJoIongwQLX080DDMHAmpYt2kIL+ob/KDZPetyC2v
+	 Y87OarVk9LwQ8rWxIeGQt+4QhKB7WtaFY0sGemt3hDkk8HHy/gQIc5f1CHMwFAbTOYeRV
+	 xq806gVZxv18f05130rGX2TOY+sL8vey0R+cCjlT9xN4G1RpMfjjn0zKNDGTND6nYgdwd
+	 wWKYfA6UjN8NYcC0MftbGOiLA9dQHPnExYm66yQ3g+EN9407R1xDCH0fV+KGOA7lGaR1J
+	 DMWuF+kqzbvr62lCLeRGoTBbMf5QxayvJktr3thi9ys2Quik5MMXU1Ipmz2r8xFJAwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=I7kOeggY;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jukyg9Vu;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BCE8606A32E
-	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 07:47:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BCE8606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79468606A684;
+	Fri, 18 Dec 2026 08:20:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79468606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=I7kOeggY
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ec2f1f8ebcso981608f8f.1
-        for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 23:47:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jukyg9Vu
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797580044; x=1798184844; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BI5QetyV0G0rgMFne1EdSRfotPfA05LnhSF8v0ksRKo=;
-        b=I7kOeggYonS2vaIJJol4jAuMbu/a1XXKdKpnRKpfkjerCg6gwEHKREW1QTbbRa+IzP
-         rQt2rgPN4nGnqYuoNWtXnuXCfVmLztgC1k5Mdzmxg/rQFhtWErDkiV/vAr9hKIaqx6YV
-         I5TJY+wfm5MqOQs146XPyEB4lCwxlzt3q1fv8g/bsO1l87voHqleWOuj9rdW4w4v8Rtd
-         /5eAeM/gxLvn4uvMpGwAB5kJ7FaQj4aB7bafaPkK7ECwmMbZy4cm76GwkqqhvFw6yQF9
-         OJV3UeDZmXkf+8VyMkwTyta6Zv38RLv2jgtgjno7ygmq4xWwbQQsQYL5Xc6V8iLl0rOz
-         6+pg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797580044; x=1798184844;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BI5QetyV0G0rgMFne1EdSRfotPfA05LnhSF8v0ksRKo=;
-        b=Bo3ki5qzvFSCpByXYOlDvNrI4Qyml8dQcNb8gQWke754WtsJIjHqXm7t6QzlXfzuYy
-         yHkQmsK9bpshZgM7BMCdcdIDp8sHH59khw8wa2znYvKeEby5vzLF++reDWhM3CGUF68u
-         aMusZZyE07hk1bPAMQfnEZUfB3Ynlsd71g9EGVMNYLHfxSEiolCMxmBh+MkKm5kMt+sx
-         bD4c1aVpqPNvLkCDgK6yxddwjLuR0C1X1IFjVStdY7njkAH6qXX15Crb9eJAOsWJhwXB
-         +6NnrLzcyyzeJ3MsLCdnnrbhAcvuFqEH79qHV1ORXzI0CnAw2YZ7ogAjAp9IJ3zt0ZdF
-         Q0Eg==
-X-Forwarded-Encrypted: i=1; AL+hErGzFn0y9vbO4HnCvDjGLmmwxzcKQLGzAv6sco+RC+Qu7a3O1vOPQSZXGceyTsWXxgolSZsaUOxONw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFtmBLmGifAI5r6mb6uv9Jgbi3laEYj3LXgMG6PB/vS8Hd/CPB8
-	iZ9h/SQhWBz3tC1nr5lxYZ/7nGF4htHLg1vkFz6lovemPm2p+Fp4ReJRg9/iTiZ3YLQ=
-X-Gm-Gg: AZFdTZeyHAy3rUGeiIMNAl6b809g6ScZnZgjfjEIoXsc9Jsf4UqCBCBAW9pDKtlOL8N
-	K0OAXHD0D07F6EEKJYAAOIAiJ3qokyHaSbnTn5iBcm0cfJh0BgmUxCdjX0RgwnQEwxqGgaKJZIK
-	rHEato4ESsQc2ltfMJ5+9dPeiz9BWIUSw24xauXPrTfXHAPKapz2YcEVbLGQfG7ZY1Gnd5x8fwI
-	/266G/UKPhOZ2W/ZUxgBJd8iQaEK5no4JDnzghYPzWwEJY9MHZ9oEVmrzD9NvH/pqRcSIdTOTJE
-	9vUfAThaYa7rMkdNAzyCO3mEwp3IzQHcq72Jrzmjin1BS+W0pgv7aB7qBldxw8eQFB4MM/yaZ89
-	k/Y1Q/sIVDv/Ji+NZAq3Tc0L+N0TPoMsH8avcrA1E0t68bmaWsWddxaeZ/iyRjF7egxcRHY4+qA
-	z0DvNJ+O0AdgASKOJBU9I9UBOtXV7hgy/YgaXihmV6PDXh/CtxrRW24xNn416vqmaWHB27uDrSl
-	Irnpu9W8hYMp9v+Nd0FasEJ6N0LOez/UtvZsvFZxBacE9I4Tb0EC6nWPnZq9jF0iP1ZXALtmMG4
-	tmxpAW8VT7fA+1HU9gIK9mB5+LzrAippCSE93d5HKDnA0UXWtZiGkk46Y954
-X-Received: by 2002:a05:6000:4210:b0:4a6:d298:832e with SMTP id ffacd0b85a97d-4ed71b4aafamr1449042f8f.45.1797580044441;
-        Thu, 17 Dec 2026 23:47:24 -0800 (PST)
-Received: from [10.11.12.111] ([79.115.63.240])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c6a1sm17971534f8f.23.2026.12.17.23.47.22
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 23:47:24 -0800 (PST)
-Message-ID: <a5645267-475d-4a78-886b-8d4b26f6d6a1@linaro.org>
-Date: Fri, 18 Dec 2026 09:47:22 +0200
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797582018; x=1829118018;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=SxyRIkCQ/VYloav1CDTaGDXNXfPkUUZbQDzSfB9y/II=;
+  b=Jukyg9VuUA02X58xu6PPosIMdcAtXU+kYKxk8ef2VvXSe4kPzrStMR/g
+   QMKHtoWpbKhBdZgfd6NslfQ5AiHke/AC+aSq4PwXhCwfEmbbMvZnPcAVy
+   RTIkbo6dpK3Qv2T2I7MPr6SpwivPnMICYIGolqzqLCT31WGA57+0cMUIy
+   GOIhx1LR0c908tR/bMKNHdHG4thecxaqYrgnVghHVtOztuYESlogogI3g
+   fK9BuSAnBTGDRFKd/p5jb5ca+TBHIXDZj/m27zQVBLGAwckNB1/l3PQ7l
+   xRpiMA4aXZIhtzKCdS7QJGKQj0kI9fBQJVpAWF10R/6HNt/2EQwG3SG91
+   Q==;
+X-CSE-ConnectionGUID: YnvpCb/BSuqHaiY+8KzoZw==
+X-CSE-MsgGUID: on9Ud49XRPGZ7HiMD+b6Hg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6761326"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6761326"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 00:18:56 -0800
+X-CSE-ConnectionGUID: 6Vuy1x+xQTqCUXw5acyUVg==
+X-CSE-MsgGUID: AbRDaoYSQVGFmyUynGtnWw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="18007474"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by fmviesa005.fm.intel.com with ESMTP; 18 Dec 2026 00:18:53 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xeTAx-000000004VV-0RbB;
+	Fri, 18 Dec 2026 08:18:51 +0000
+Date: Fri, 18 Dec 2026 09:18:18 +0100
+From: kernel test robot <lkp@intel.com>
+To: Peter Kaestle <peter@piie.net>, hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com
+Cc: oe-kbuild-all@lists.linux.dev, platform-driver-x86@vger.kernel.org,
+	rafael@kernel.org, daniel.lezcano@kernel.org, rui.zhang@intel.com,
+	lukasz.luba@arm.com, linux-pm@vger.kernel.org, corbet@lwn.net,
+	skhan@linuxfoundation.org, rdunlap@infradead.org,
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH 6/7] tools/thermal: Add interactive acerhdf hardware test
+Message-ID: <20261218091818.WQhRU7gN-lkp@intel.com>
+References: <20261216222238.58175-7-peter@piie.net>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -92,64 +86,47 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 6/7] thermal/drivers/samsung: acpm-tmu: fix IRQ storm
-To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>,
- Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>, Alexey Klimov <alexey.klimov@linaro.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: Christian Loehle <christian.loehle@arm.com>,
- Juan Yescas <jyescas@google.com>, kernel-team@android.com,
- linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable+noautosel@kernel.org
-References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
- <20261215-b4-acpm-tmu-irq-storm-v4-6-46402d9fa4d8@linaro.org>
-Content-Language: en-US
-From: Tudor Ambarus <tudor.ambarus@linaro.org>
-In-Reply-To: <20261215-b4-acpm-tmu-irq-storm-v4-6-46402d9fa4d8@linaro.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216222238.58175-7-peter@piie.net>
+
+Hi Peter,
+
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on 0c96cc29d5403fd53da416cbb3689282fecf5b24]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Peter-Kaestle/platform-x86-acerhdf-Restore-polling-and-apply-fan-thresholds-at-load/20261216-232230
+base:   0c96cc29d5403fd53da416cbb3689282fecf5b24
+patch link:    https://lore.kernel.org/r/20261216222238.58175-7-peter%40piie.net
+patch subject: [PATCH 6/7] tools/thermal: Add interactive acerhdf hardware test
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+docutils: docutils (Docutils 0.23.1, Python 3.13.5, on linux)
+sphinx: sphinx-build 9.2.0
+reproduce: (https://download.01.org/0day-ci/archive/20261218/20261218091818.WQhRU7gN-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261218091818.WQhRU7gN-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+   Using alabaster theme
+   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:364; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:234
+   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:373; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:243
+   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
+   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
+>> Documentation/admin-guide/thermal/acerhdf.rst:4: WARNING: Title underline too short.
 
 
-> probes colder than ~10 °C is untested). Give slot 7 the hot trip's
-> hysteresis, and unused slots 0 K so their falling comparators do not
-> wrap to the highest code. The thermal core has no callback for a
-> changed hysteresis, so a new hysteresis of the hot trip takes effect
-> the next time the thresholds are programmed.
+vim +4 Documentation/admin-guide/thermal/acerhdf.rst
 
-The hysteresis of DT trips is read-only in sysfs (thermal_of only sets
-THERMAL_TRIP_FLAG_RW_TEMP), so the last sentence doesn't apply here and
-could go. Nit: FALL7 ends up at hot - hyst, the only falling comparator
-inside the operating range. That's harmless today (INTEN bit 7 is clear,
-and pending doesn't latch for disabled sources), but parking it like
-slot 0 (hysteresis[7] = threshold[7]) would make every slot follow the
-same rule, and would matter if bit 7 is ever set for THERM_TRIP.
+     2	
+     3	Acer Aspire One fan control
+   > 4	==========================
+     5	
 
-cut
-
-> RISE[0] enabled. If any threshold, hysteresis or interrupt-enable IPC
-> fails, roll back via acpm_tmu_restore_hw_state() (clearing INTEN first
-
-I wouldn't do the rollback:
-1/ thermal_zone_set_trips returns void, the core does it at best effort.
-There's no other driver doing a rollback.
-2/ the core has already recorded the new window when .set_trips() fails,
-so rolling back to the old one doesn't match the core either. If a
-recovery is needed then it is better suited in the thermal core.
-3/ firmware IPC failures are exceptional, I doubt retrying would fix
-anything.
-4/ it is unrelated to the storm, the threshold/inten path was already
-partial on IPC failure before this series
-
-I'd drop the rollback, has_hw_state, the INTEN-first ordering and the
-threshold/hysteresis copies, and keep the v3 error handling
-
-Cheers,
-ta
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
