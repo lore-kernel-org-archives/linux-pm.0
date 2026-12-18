@@ -1,49 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617690;
-	b=sEPlYxTL3VEr+kTUZgFgoxapy+oscucsA+MmNxUAxKEwjKMHtPZPpmFvOePxJGIDaWD3
-	 px6pgu3HDR4WmhzoX+CRg1MRbuL3SUovtJabSmwy2ytAio+LkqKqH51kNrF9dJLXc4NXm
-	 ajJ3OCvfCYNDMKV7bz2H/CMwxUeyIaEiPRtNCpWrNlFYhArmOJwrrRf+bWZkXJi/yvUAB
-	 AoEEuO8ZGp+yKi0YF/wCcYrNIArRtL/vpT2H7PEMua2C0KF7mh90wyBVW3L29JuGVREsP
-	 RGsZpgelGaQ1RuYNEcndGT/LuG6Za1z8O14Yv1iRPm1DoscMqB56bZWE5jSOaykzrFw==
+	t=1797618259;
+	b=ydIzjo5Kzko76/gGP3Npzrab7f5JHWMNyLGuQSD2pd5gMUeq9LLgIA7BpTrPDnGKjciG
+	 LeV4Xu770twqIQgNJ3lE7KE8phMoqCgNao5EqmDCNSTd+do3YoY/MVEM2HBGkZBFQ6+Bn
+	 HxIyZzL0XyHnPxSLwyIeIP+RVW3YQ/pQE8jhhI0wY5cgrroPO0e0v/47XKI77I7nqvPzc
+	 I/ETRJHEjz68bdtKeI0T5zi8VzVA4UvQtf5HA4UjnlTjQ+s+D1lFVCNr3hqNEMn+4mKNe
+	 LiWkHlBYYUviomPTZ3Vm348pPOEghmwuV5pEivyQMs0+kIc4tWOBu+Xm4H3Hg1YAtkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617690;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=5mZeaThEnbqpXgeHvlg6AVbrWs04AliLugIDCwVu6Ac=;
-	b=BRBI+YhBbY3x+ymW0mzaMuue54qdmcaUDc03mrecRlhX9bN0vZ842bomBBTLViT+T0PX
-	 s2l3fvS040KEBRulFJcKip0BL3QXA/r/ic5l/zCkVAPnMBMwaYnm9SPvxjHNRGTQM+yYk
-	 sidpF4GkKEX8H5PAySuPsGVx1FX/VJjYwwc4b6ds229ipO35dXhNN8yEjb4DtaWYJcIMG
-	 dyEuMzuQX+//rYdrx8/5XFxTGnxBHuS9/t3WlerrH/0aaf9oSlaGCrAIpsSzY4L0sjjCn
-	 a5THKpD4urqwgEP97K7Z+LAsT1V3s/P8GZdD/WqzoQFda9Xilwa8I2xAgxCT1qS6eYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618259;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=l9w9c1cSQ67AgCv7hrLW0oDEWAhR8Q6NuXspJDo1vkI=;
+	b=zgwVH8LUunQrH0A209ffo83ZVLlvBvMwqMAsmoCzVOaP2jzi6JgtWlC4P8IlNAIv+7Xh
+	 qcY/Bz30WVmX+Kv5ejRfrMxr3V/OmwJLuIfq2FS/Ow/S4qS3jC6QfFBttS44a43R0LdoP
+	 ZPMwh5Pb07ogwEoWc2+So09WrdGWe/0PKEr1YWVZBQ4zh0/cDxuNTdJGQZaeEdg9aVDWZ
+	 qfs9yCYRSqjwVJhUj3K2vDNWvfegy/svgX0i+8H1FnMIkUk3xD2lXhfBlGk5uGcPWrPEG
+	 fTGqdOLrtbl9aF8c/6aTpirHcg1fvNEf8KIz9wL5CBy1da5f9ydsTWdPn8GPvWq6Lqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bJirgPdx;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 33CE4606A332;
-	Fri, 18 Dec 2026 18:14:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33CE4606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dpi05VHm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26FCA606A332
+	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 18:24:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bJirgPdx
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D257716F3;
-	Fri, 18 Dec 2026 10:14:46 -0800 (PST)
-Received: from [10.57.1.203] (unknown [10.57.1.203])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 60AD53F628;
-	Fri, 18 Dec 2026 10:14:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797617689; bh=/IiLhk6bcUndTok1SqBgq96UgRWAMGe0GZdLQ92jYIQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=bJirgPdxymOK7+DGQ/v3pCG+zROlH+rcz+3jnqAcyt4aQCx9ND84nIroEe/b1GJEd
-	 cJyw+P6yMxMhq33gRzBQu5cxjtw9mRACFTrXwmsuqPW8vREAS/fNUMsz0a5aiDNf0H
-	 GGX8lG7FWIzOHTyQbkBQ9YQu3iA7PYgsLzessdVc=
-Message-ID: <23499135-871f-40bf-a23e-ba79c2bddfce@arm.com>
-Date: Fri, 18 Dec 2026 18:14:43 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dpi05VHm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB92F1F000D9
+	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 18:24:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797618258;
+	bh=l9w9c1cSQ67AgCv7hrLW0oDEWAhR8Q6NuXspJDo1vkI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Dpi05VHmkLdhnnPYxQYGi+vPPchTNYUCWSrhJVmqFBvV73RH0R7XwUCgG4UOoY2ir
+	 y3ivbhsB3M5NS1i0VQkHS8+Gx62m1Zfu26hsHbY8c8kORsx8tJKsY7Q3OR2cqWxWZK
+	 AO9p1P8nDa+AO0+ul6fQt0NDgCmxiuetEt3oBCwPW5QStqpg0ccE5d01fwser59bbp
+	 93GoddLNpX299USSb1qgWh/Gvr4W2pfnF+UmT2M0WHBzTl4+mIWDsYGHHUSwkAsegW
+	 kfZowt7Hx4shN9GCwHkr/qgPmn+xX9fjUDXMWrMcdfZnA1tTxi1SZH1WjNFgrW4kAD
+	 cBeUBUxZ5co+A==
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3afdc36f3abso21210081fa.0
+        for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 10:24:18 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEsnm1bvTSfcDIsclOeTudf24QiXsrbDr39UMeiR6OXcb/SlgzPQiSxQjjp/pIzRc6acgzm6Dxtsg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvIaBIJ9YF5W3ndzD7ViGcEJ/oC5b99JZKzgTjJk+3hN/4OeXg
+	tIMzuYLDVZgG3khZOWtqwriRA/aiTOgE7V4u/ULWq5Kv8KCAm6UUgiMlQey+ms9ViT/916134SA
+	7ol4H8iX7JpeoMAZr5ZNWgPmwDyYtrl8=
+X-Received: by 2002:a05:651c:993:b0:3b0:3a7e:848 with SMTP id
+ 38308e7fff4ca-3bba4a4b404mr17058781fa.4.1797618257151; Fri, 18 Dec 2026
+ 10:24:17 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -53,190 +59,215 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/20 v4] Improving latency of short slice tasks
-To: Vincent Guittot <vincent.guittot@linaro.org>
-Cc: qyousef@layalina.io, christian.loehle@arm.com, sched-ext@lists.linux.dev,
- changwoo@igalia.com, arighi@nvidia.com, tj@kernel.org,
- linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
- kprateek.nayak@amd.com, vschneid@redhat.com, mgorman@suse.de,
- bsegall@google.com, rostedt@goodmis.org, dietmar.eggemann@arm.com,
- juri.lelli@redhat.com, peterz@infradead.org, pierre.gondois@arm.com,
- sshegde@linux.ibm.com, kayracizmeci@gmail.com, tim.c.chen@linux.intel.com,
- elif.topuz@arm.com, qiliang.yuan@linux.dev, mingo@redhat.com,
- rafael@kernel.org, void@manifault.com
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
-Content-Language: en-US
-From: Lukasz Luba <lukasz.luba@arm.com>
-In-Reply-To: <20261211141119.1442608-1-vincent.guittot@linaro.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
+ <20261214035628.2306816-1-acaringi@redhat.com> <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
+ <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
+ <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
+ <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
+ <ayQyh-CFDAVJEjTz@black.igk.intel.com> <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
+ <ayUqP3pmUdgm1eWk@black.igk.intel.com> <CAJZ5v0gXO3NEV7jKCDw7ztGrKMQnPhnMh0V=k8Q2Xi2Gz2JcaA@mail.gmail.com>
+ <ayVYHNIcaa5gXYgH@black.igk.intel.com>
+In-Reply-To: <ayVYHNIcaa5gXYgH@black.igk.intel.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Fri, 18 Dec 2026 19:24:04 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0hfZ4w9mjSViHGLbWa4waBQ1jYBbXfDBVTAj1KcWpV5Vg@mail.gmail.com>
+X-Gm-Features: Aa3M54rrAzIZq6UZsm5LVnVRLAhxExtVmrKSHG5yNCWpwFMQymu6mcGa6Q40Y3I
+Message-ID: <CAJZ5v0hfZ4w9mjSViHGLbWa4waBQ1jYBbXfDBVTAj1KcWpV5Vg@mail.gmail.com>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
+ EC.PUBS power resource left off
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org, 
+	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com, 
+	sashal@kernel.org, linux-pm@vger.kernel.org, linux-i2c@vger.kernel.org, 
+	stable@vger.kernel.org, regressions@lists.linux.dev, 
+	Brian Norris <briannorris@chromium.org>, Andi Shyti <andi.shyti@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Vincent,
+On Fri, Dec 18, 2026 at 4:58=E2=80=AFPM Heikki Krogerus
+<heikki.krogerus@linux.intel.com> wrote:
+>
+> On Fri, Dec 18, 2026 at 02:22:39PM +0100, Rafael J. Wysocki (Intel) wrote=
+:
+> > On Fri, Dec 18, 2026 at 1:42=E2=80=AFPM Heikki Krogerus
+> > <heikki.krogerus@linux.intel.com> wrote:
+> > >
+> > > > > I only started looking at this issue, so no answers yet, but git-=
+blame
+> > > > > gives me a problematic commit beec6b0a30da ("i2c: designware: Use
+> > > > > PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
+> > > > >
+> > > > > I don't yet know if it has any effect to this issue, maybe not, b=
+ut it
+> > > > > changes the behaviour, and IMO should be just reverted.
+> > > >
+> > > > Indeed, reverting commit beec6b0a30da would address the observed
+> > > > symptom if I'm not mistaken, although replacing it with
+> > > >
+> > > > guard(pm_runtime_noresume)(dev->dev);
+> > > >
+> > > > would be even better.
+> > >
+> > > I agree.
+> >
+> > OK, do you want me to send a patch doing that?
+>
+> Hold on. I'm still not sure I understand everything. :)
+>
+> That hack was originally introduced in commit cd998ded5c12 ("i2c:
+> designware: Prevent runtime suspend during adapter registration"), and
+> it appears to be just an optimisation. So do we need it at all,
+> especially if it hides issues like this?
 
-On 12/11/26 14:10, Vincent Guittot wrote:
-> This is another round of scheduling latency improvements which fix
-> some remaining corner cases and start to fix somes cases when multi
-> short slice tasks are running simultaneously on the system.
-> 
+I'd say not necessarily if the suspend vs interrupts issue is addressed.
 
+It is also a questionable optimization because it may cause a
+controller that is never in use to never suspend.
 
-I'm back with some test results (power, wakeup latency, from
-the 1st platform and I hope 2nd dev will be ready for v5).
+I think that commit beec6b0a30da ("i2c: designware: Use
+PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()") was an improvement in
+that respect, but by allowing the controller to autosuspend after
+probe it uncovered the suspend vs interrupts issue.
 
-The patch set looks promising.
+> > > > However, it would not address the general interrupt handler vs runt=
+ime
+> > > > suspend callback synchronization issue, which might still occur if
+> > > > events did not line up properly.
+> > >
+> > > I'm not sure I understand? The interrupts are enabled only when there
+> > > is a transfer after the PM counter has been incremented. When the
+> > > transfer completes, the interrupts are disabled, and the PM counter
+> > > should get decremented.
+> >
+> > OK, I missed that part.
+> >
+> > However, it looks like the probe leaves interrupts enabled.  Otherwise
+> > the issue at hand (dropping an interrupt on the floor after probe)
+> > would not have been observed.
+>
+> No, the driver is unconditionally masking all the interrupts in
+> probe. If the interrupt is still firing, it's because a i2c child
+> device driver has started a transfer, or it's a spurious interrupt.
 
-Short summary
--------------
+I think it is because an i2c child device driver has started a
+transfer, but I'm not sure what the exact sequence of events is.
 
-You remember we've been using the LISA camera workload [1] back ~2016,
-in the early days of EAS. We used rt-app to simulate an Android camera
-application. The threads wake each other up as work moves through the
-simulated camera pipeline.
+Suspend disables the controller AFAICS, so what happens when a
+transfer is started while it is suspended?
 
-I revisited that workload on a ROCK 5B+ (RK3588) to see how mainline
-(tip/sched/core) EEVDF handles short slice requests and what the
-placement series adds.
-For all 90 runs I used an adapted version of camera-short.json, the
-six-second profile. I changed the slice for 4 of the 57 threads
-and left the other 53 at the 2800 us default.
+> > > i2c_dw_xfer()
+> > >         # Increment the PM counter
+> > >         PM_RUNTIME_ACQUIRE_AUTOSUSPEND()
+> > >
+> > >         # Enable interrupts
+> > >         __i2c_dw_write_irq_mask(DW_IC_INTR_MASTER_MASK)
+> > >
+> > >                 # Process interrupts
+> > >                 i2c_dw_isr_master()
+> > >                 ...
+> > >                 i2c_dw_isr_master
+> > >                 ...
+> > >
+> > >         # Disable interrupts
+> > >         __i2c_dw_write_irq_mask(0)
+> > >
+> > >         # Done, the PM counter is decremented
+> > >
+> > > The pm_runtime_suspended() call in i2c_dw_isr_master() seems to be
+> > > there to cover shared interrupts, but I'm not sure it works like that=
+,
+> > > so that probable needs to be fixed. However, the normal flow looks
+> > > correct to me. Maybe I'm missing something?
+> >
+> > The pm_runtime_suspended() call in i2c_dw_isr_master() most likely
+> > causes an interrupt is dropped, for example in
+> >
+> > https://bugzilla-attachments.redhat.com/attachment.cgi?id=3D2165085
+> >
+> > Dec 08 16:35:38 kernel: irq 27: nobody cared (try booting with the
+> > "irqpoll" option)
+> >
+> > as the following messages:
+> >
+> > Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state change: D3ho=
+t -> D0
+> > Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D=
+0
+> >
+> > indicate a transition of the controller to D0 and it previously went to=
+ D3hot:
+> >
+> > Dec 08 16:35:37 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D=
+3hot
+> >
+> > So it looks like an interrupt triggers more or less at resume time,
+> > but before pm_runtime_suspended() in i2c_dw_isr_master() can see the
+> > change of the runtime PM status, so IRQ_NONE is returned.
+>
+> I would like to get a confirmation that a transfer has really been
+> started when this happens. Otherwise there should be no interrupts
+> coming to the driver.
 
-   * Mainline EEVDF already gave a large reduction in wakeup latency.
-     For the 4 threads, p95 fell from 2585 us at the default to
-     748 us at 500 us (-71%) and 380 us at 100 us (-85%).
+Let me paste the relevant log snippet without the call trace:
 
-   * With the series, p95 for those threads fell a further 31% at
-     500 us (517 us) and 23% at 100 us (292 us) compared with
-     mainline at the same slice.
+Dec 08 16:35:38 kernel: irq 27: nobody cared (try booting with the
+"irqpoll" option)
 
-   * The series had little effect on mean board power above idle
-     at matched slices. The difference from mainline was +0.2 mW
-     at 500 us and +1.7 mW at 100 us. On both kernels, shorter
-     slices drew slightly more power on average than the default.
+* An unhandled interrupt has been detected.
 
-   * Across all 57 threads, shorter slices helped on both kernels.
-     Mainline still had lower overall p95 at 100 us (1339 us vs
-     1528 us). The series also showed more migrations at every
-     matched setting, including the default.
+Dec 08 16:35:38 kernel: CPU: 3 UID: 0 PID: 345 Comm: (udev-worker) Not
+tainted 7.3.8-300.fc45.x86_64 #1 PREEMPT(lazy)
+Dec 08 16:35:38 kernel: Hardware name: NERPA ALOSO
+I342-14MB165202G/Default string, BIOS EM_IDL8139_S10_V0.41.3
+10/26/2024
+...
+Dec 08 16:35:38 kernel: handlers:
+Dec 08 16:35:38 kernel: [<000000004d42c873>] i2c_dw_isr
+Dec 08 16:35:38 kernel: Disabling IRQ #27
+Dec 08 16:35:38 kernel: fbcon: Taking over console
+Dec 08 16:35:38 kernel: Console: switching to colour frame buffer device 24=
+0x67
+Dec 08 16:35:38 kernel: gpio gpiochip0: Bound to ACPI device INTC1055:00
+Dec 08 16:35:38 kernel: i2c_hid_acpi: unknown parameter 'quirks' ignored
 
-Test setup
-----------
+* i2c_hid_acpi is loaded and triggers i2c_register_driver().
 
-   mainline   225ee624ae3a (7.4.0-rc6+) (tip/sched/core)
-   series     a7ef530b4f0c (20 commits on top of tip/sched/core)
-              sched/fair: Take slice into account in EAS
+Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state change: D3hot ->=
+ D0
+Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D0
 
-Both kernels used EAS and schedutil with the same local DT overlay.
-The four Cortex-A55 CPUs had capacity 298 and the four Cortex-A76
-CPUs had capacity 1024. The dynamic-power-coefficient values were
-150 and 576 respectively. I left base_slice_ns at 2800000.
+* The controller is powered up via ACPI.
 
-I ran rt-app with SCHED_OTHER and no CPU pinning. In my copy of
-camera-short.json I fixed the calibration at 137 ns, gave DisplaySync
-its own timer and renamed the second p3 phase in ev2 to p4 so the
-JSON parser would keep both phases.
-(If someone would like to reproduce this on Rock5b+, I have some
-patches sent to LKML to better calibrate CPUs capacity and EM.)
+Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0.TPD0: Power state change: D0 =
+-> D0
+Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0.TPD0: Already in D0
 
-About 150 ms after starting rt-app, I read each thread's attributes
-with sched_getattr() and changed only sched_runtime, in ns, with
-sched_setattr() for SensorService, CameraData, ispout_2 and
-DisplaySync. I checked the resulting slices and nice values on all
-57 threads. The default runs made no sched_setattr() calls.
+* The touchpad is powered up via ACPI.
 
-I ran ten experiments per kernel, with one 6-second run per setting in
-each experiment. I randomized the order and reversed it in the next
-block.
-I swept 6 settings with the series first, then retested the default,
-500 us and 100 us on sched/core. Each kernel had one boot, so the
-cross-kernel comparisons also include any boot or time effects.
+Dec 08 16:35:40 kernel: i2c_designware i2c_designware.0: controller timed o=
+ut
 
-Wakeup latency
---------------
+* __i2c_dw_xfer_one_part() runs and fails.
 
-I measured the interval from sched_wakeup to the next sched_switch
-that scheduled the thread in. This includes workload startup. For
-each group I pooled wakeups within a run, took the nearest-rank p95
-and averaged the ten run p95s. The groups are the four tuned threads,
-the remaining 53 and all 57. All times are in us, arithmetic mean
-of 10 independent runs.
+Dec 08 16:35:40 kernel: i2c_hid_acpi i2c-SYNA3602:00: reading report
+descriptor failed
 
-   Kernel     Slice     Four   Other 53   All 57   Neg/run   dP (mW)
-   --------   -----   ------   --------   ------   -------   -------
-   sched/core  2800   2584.9     1558.9   1669.1      71.3     506.2
-                500    747.9     1463.6   1401.4      13.9     518.6
-                100    380.0     1434.4   1339.1      19.9     514.8
+* i2c_hid_parse() fails.
 
-   series      2800   2699.0     1826.7   1924.5      80.9     503.6
-               2000    868.3     1766.6   1691.5      13.2     521.4
-               1000    880.2     1725.7   1648.5      12.7     520.9
-                500    517.2     1674.4   1574.6      11.7     518.8
-                250    366.0     1655.5   1545.2      15.3     523.4
-                100    291.9     1643.6   1527.7      19.2     516.4
+Now, the question is what the exact timing of the unhandled interrupt
+was.  Did it really occur before __i2c_dw_xfer_one_part()?
 
-Neg/run counts timed rt-app jobs reporting negative slack per run.
-All of these were in SensorService. This is a synthetic workload and
-the count cannot be interpreted as dropped camera frames.
+I'm actually not sure what caused the controller to be powered up
+before powering up the touchpad.  I guess the i2c core?
 
-The dP is board input power above idle, measured with an power meter
-at about 100 Hz. With the series, the paired change at 100 us versus
-default was +12.8 mW (95% t interval across ten blocks, -2.3 to +28.0 mW).
+> If there is no transfer, then issue may not even be with the
+> pm_runtime_suspended(). The interrupt could then really be a spurious
+> interrupt.
 
-On both kernels, 500 us and 100 us reduced p95 for the four threads
-and for the whole workload in all ten blocks relative to default.
-With the series, 100 us gave the lowest group p95, while 500 us gave
-the fewest negative-slack jobs.
+Yes, it could be, but the timing is kind of suspicious.
 
-The pooled p95 hides a fair amount of variation. Here are the per-task
-p95s with the series, in us, arithmetic mean of 10 independent runs.
+> I think Andy should also look at this. Is it possible that the
+> interrupt is actually from the idma64?
 
-   Task              2800 us     500 us     100 us
-   ---------------   -------    -------    -------
-   SensorService      2223.5       19.4       19.2
-   CameraData         4143.2       71.7       51.2
-   ispout_2           3761.9     1771.2     1345.4
-   DisplaySync        1616.1      888.5      533.7
-
-Placement and migrations
-------------------------
-
-With the series, most waits over 1 ms for the four threads occurred
-when the target was a busy A55. I inferred busy/idle from the last
-sched_switch on the target CPU at wakeup. I counted wakeups followed
-by migration before switch-in separately.
-
-   Target at wakeup       Waits > 1 ms across ten runs
-                          2800 us     500 us     100 us
-   ------------------     -------    -------    -------
-   A55 idle                   199          6          5
-   A55 busy                  3581        855        639
-   A76 idle                    15          2          0
-   A76 busy                   390        102         47
-   Moved before run             1        118         39
-   Total                     4186       1083        730
-   All wakeups              32814      35524      35466
-
-Looking at all 57 threads, the difference in migration counts between
-kernels was already visible at the default slice. These are mean
-sched_migrate_task counts per run and the A55 share of task runtime.
-
-                   Migrations/run          A55 runtime (%)
-   Slice (us)    mainline    series      mainline    series
-   ----------    --------   -------      --------    ------
-         2800      6721.1   11642.5          71.5      78.0
-          500      6817.5   11974.9          71.8      77.8
-          100      6686.9   11892.5          72.2      78.4
-
-My next test would be to repeat these three settings on the same
-kernel with PUSH_FAIR enabled and disabled, and separate migrations
-while runnable from those associated with wakeup placement.
-
-Would you expect the push path to account for much of the difference
-at the default slice? Is there a particular placement decision in
-the series that would be useful to trace alongside sched_migrate_task?
-
-Regards,
-Lukasz
-
-[1] 
-https://github.com/ARM-software/lisa/tree/bb5ff50d0ff5f5e3620634dc3342103dcfa1d6d2/external/workload-automation/wa/workloads/rt_app/use_cases
+Sure.
