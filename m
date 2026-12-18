@@ -1,88 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797615476;
-	b=o9xpHnB1VjTspGGt8h0rOrc6d44DFS28eJpDZs3X9MZ5reuUjzEZKSmRPDyzV6MLUsTm
-	 1EMImIRFS4rUZH6DfVxMwbL2tDCTNvPV6hOhG7FeDhJ/jZGiO6LxIlKQMwjJ9kSkvXU/a
-	 4qWQLHEywURENe78t8DpoKt56gjc5dq1HQ7G8cKJj/RQSG+pvT2Ni+PWC/3N+Jhg3PYP1
-	 C6ZsHf5nlP5fCrVYL9YOUlND0e7xoy7GIFsgMVkNYCOfF6f/x/B4xjkZ/E2+TQeRA0A8d
-	 Et7b1dF3noXl6Z5R3PfS0L2zD4ONWqhP+WLOOeQdWNw1NV6Oi+2ipJ9gThEYpHeZ1dQ==
+	t=1797617690;
+	b=sEPlYxTL3VEr+kTUZgFgoxapy+oscucsA+MmNxUAxKEwjKMHtPZPpmFvOePxJGIDaWD3
+	 px6pgu3HDR4WmhzoX+CRg1MRbuL3SUovtJabSmwy2ytAio+LkqKqH51kNrF9dJLXc4NXm
+	 ajJ3OCvfCYNDMKV7bz2H/CMwxUeyIaEiPRtNCpWrNlFYhArmOJwrrRf+bWZkXJi/yvUAB
+	 AoEEuO8ZGp+yKi0YF/wCcYrNIArRtL/vpT2H7PEMua2C0KF7mh90wyBVW3L29JuGVREsP
+	 RGsZpgelGaQ1RuYNEcndGT/LuG6Za1z8O14Yv1iRPm1DoscMqB56bZWE5jSOaykzrFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797615476;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Wxij8UoasxR1pPWG2IQ+aayDBsJ0tjizETEHYYHi6XM=;
-	b=qqmPg2HAO/5fr+P01S5dcpcE7ZKLxXUt1n/CFB7MODH90037wREyirRq/zCLQPvD2pdc
-	 4H9BE/uGBSLXzLmegCe+gkEs6suZ02vV+bsVI41CTOEomDbBxmfiRwfVcQR+vRUMQo7/Y
-	 wMWjhdMDtK/TNeGajo7ZZjHYtqyeTkEEyo2yLTrGatpbzh8kZ2RCEBZBfluUycA4Visn5
-	 rrT9C5ttjXbeQHQAPTaNBA1uZvM22RYRGp6DYf4/rLXNcFVm9InatpHOpNgnL2zmLtVZ2
-	 I7ThgJC85Dksb1y/CODkvtFJlhn5rt28M238YBzKu8Z5zp/Lojy8veCupKTYOe6HN3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617690;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=5mZeaThEnbqpXgeHvlg6AVbrWs04AliLugIDCwVu6Ac=;
+	b=BRBI+YhBbY3x+ymW0mzaMuue54qdmcaUDc03mrecRlhX9bN0vZ842bomBBTLViT+T0PX
+	 s2l3fvS040KEBRulFJcKip0BL3QXA/r/ic5l/zCkVAPnMBMwaYnm9SPvxjHNRGTQM+yYk
+	 sidpF4GkKEX8H5PAySuPsGVx1FX/VJjYwwc4b6ds229ipO35dXhNN8yEjb4DtaWYJcIMG
+	 dyEuMzuQX+//rYdrx8/5XFxTGnxBHuS9/t3WlerrH/0aaf9oSlaGCrAIpsSzY4L0sjjCn
+	 a5THKpD4urqwgEP97K7Z+LAsT1V3s/P8GZdD/WqzoQFda9Xilwa8I2xAgxCT1qS6eYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QmJZmUaA;
-	arc=none smtp.remote-ip=74.125.231.138
-Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9213606A32D
-	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 17:37:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9213606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bJirgPdx;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 33CE4606A332;
+	Fri, 18 Dec 2026 18:14:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33CE4606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QmJZmUaA
-Received: by mail-oo2-f10.google.com with SMTP id 006d021491bc7-6f9b24c99b6so696922eaf.1
-        for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 09:37:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797615475; x=1798220275; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Wxij8UoasxR1pPWG2IQ+aayDBsJ0tjizETEHYYHi6XM=;
-        b=QmJZmUaAsZHV+zz/LAx5y/fa4shL0ynNd6J2d/jjQsNM4A7MRh97P+X0kK5QQzcRyU
-         3a6a74EKh13iDuuRKkv6jRTZLjie4nzLvLAPw60rUPWEhAzVaNhvRxi6Oiwnig+x0qVX
-         blByUknMi85wNXzoBwZXpSruAlFLRKkmbBOoOoYdk57Rxq7g0R3Zfw3vAJxEQ4CiP3zh
-         HdKj+sWrHld3RYZ3df6GK5soqCE3dEptbu4wxHUoPt/p5uWhc7ZNBshBz0ncu7WIpy/b
-         LVflpnk8xCn5IpmZ/bOS7KgF3N7iGMTs/aeoaccnWatlRzJzhioghFJf8mmXh9gjX6Th
-         zd0Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797615475; x=1798220275;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Wxij8UoasxR1pPWG2IQ+aayDBsJ0tjizETEHYYHi6XM=;
-        b=McrWFD1VyfzQB5tT3/t9E68fd70oDakI+jiP5P6UGbBG1MAhzmrKMTdxj6XrvR4XAN
-         j66Dsx2RUv6Wt+Ta+pr1DbledIH/2n3duoXU+9IPxiKEefB+82t11mfnIqMExDn/sEY9
-         3YWYviauhMDZYNJG4AxMICrvda7a151zJJud1Q33IVW6KmPMhdtwo8W1AFo1umytmGvW
-         uO89UFfAbnsrWkLkfL9myl0hjAfJI8tk+NhNBidPH+6nAB7mmTk99hOzDRiHvS91f6Fn
-         szLu9ZOl+K8mLvzJpfQqMKGySbUrYezo2Wi1tY1AggFiB9blUbC8c4CE88FtWX9cZPgw
-         XYTA==
-X-Forwarded-Encrypted: i=1; AL+hErEwBSPhYgF5rMdb8+w/OJSsfMv/C3r3YuA2CDQgi1OT/HdHi4zxFsXISeR2/L58NbRTO5JoN1r6Og==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGlVQswaeGT0PDGupxHLPczrDUViSbzvO+SEYdZLV+iG6QZQGMf
-	5HoDEn1WC9v8OeO7veT7fB4agHn+yeZggOKvGUqu3A4gSVW84/T+tBuO
-X-Gm-Gg: AZFdTZdjj7XUsyNFTMn5u+WB1utmw78Kw16A493JPNhSB7Epm48X475IaruHK+gFKoa
-	Vgs6A9KKuiocBjyaqELexZKnoK60Rr1g52qeQ68bM9knWG4p4HyZ0b3uMxZTcnMczZ22b60s6n/
-	WgxbC9Rh4Qqasz1yJ8NxgH3xEs14jDGuVKXlbOnpxnh4OmVkWKFdEDReg80JVwza00KSrZXlJa6
-	i3Yalbr3jnqO6vrBnTUBtpa3YEZkCubalM5J50yUqcULzpB0YNSOWV3W9Er77qS4Gd0xgtPQc7t
-	9/xJJzHpBQK1m3mn0lmn735bVCH38wkHsmo3F0/pUHxkTCfFGAqL2QXHaXIEN8okuPJQ8yOYI70
-	IGUnDeSnsqmVYxh0t9FmIqTn6i4Wlv2a0Mxbe8c2P1HTseoOuRzhlKomSiyjJsYrLWz5rvhoN7u
-	Dk2vNVj+nO2WeuacY0zPVvUdv48miMAxyJtp7c4hAAkjm4A1VMNdkwLod4WjTyf9ODtNWs+cq8M
-	YsUK4gQtvU18yVf9hhPsCOjXfmtpmZnb6CTuwUjIg4AgpBTzjdn/PB5cnkwYeid3KX17PCFGuHB
-	bSddcIqj+rvzCclfVlKZ48RiLCP6lroq9wRb8cUQZprEzcpQQVlLeIJJIW0hA0TsCPY=
-X-Received: by 2002:a05:6820:150a:b0:700:52ae:7e4a with SMTP id 006d021491bc7-725da69df0amr4084215eaf.71.1797615474709;
-        Fri, 18 Dec 2026 09:37:54 -0800 (PST)
-Received: from ?IPV6:2600:8804:5716:d800::591a? ([2600:8804:5716:d800::591a])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71dfa147cfdsm11226863eaf.2.2026.12.18.09.37.53
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 09:37:54 -0800 (PST)
-Message-ID: <c5817930-2cad-450a-a7dc-48889b9f5eb9@gmail.com>
-Date: Fri, 18 Dec 2026 11:37:52 -0600
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bJirgPdx
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D257716F3;
+	Fri, 18 Dec 2026 10:14:46 -0800 (PST)
+Received: from [10.57.1.203] (unknown [10.57.1.203])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 60AD53F628;
+	Fri, 18 Dec 2026 10:14:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797617689; bh=/IiLhk6bcUndTok1SqBgq96UgRWAMGe0GZdLQ92jYIQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=bJirgPdxymOK7+DGQ/v3pCG+zROlH+rcz+3jnqAcyt4aQCx9ND84nIroEe/b1GJEd
+	 cJyw+P6yMxMhq33gRzBQu5cxjtw9mRACFTrXwmsuqPW8vREAS/fNUMsz0a5aiDNf0H
+	 GGX8lG7FWIzOHTyQbkBQ9YQu3iA7PYgsLzessdVc=
+Message-ID: <23499135-871f-40bf-a23e-ba79c2bddfce@arm.com>
+Date: Fri, 18 Dec 2026 18:14:43 +0000
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -93,64 +54,189 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] PCI/PME: Clear stale Root Port PME on runtime resume
-To: Bjorn Helgaas <bhelgaas@google.com>, "Rafael J. Wysocki"
- <rafael@kernel.org>, Priyank Rathod <rathodpriyank@google.com>,
- Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-Cc: Priyank Rathod <rathodpriyank@google.com>, Lukas Wunner
- <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>,
- Lyude Paul <lyude.paul@maintainer.cc>,
- "Derek J. Clark" <derekjohn.clark@gmail.com>,
- Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>,
- John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org,
- linux-pm@vger.kernel.org, linux-acpi@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- nouveau@lists.freedesktop.org, stable@vger.kernel.org
-References: <20261217-clear-root-pme-d3cold-v2-1-0180141b1de2@gmail.com>
+Subject: Re: [PATCH 00/20 v4] Improving latency of short slice tasks
+To: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: qyousef@layalina.io, christian.loehle@arm.com, sched-ext@lists.linux.dev,
+ changwoo@igalia.com, arighi@nvidia.com, tj@kernel.org,
+ linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ kprateek.nayak@amd.com, vschneid@redhat.com, mgorman@suse.de,
+ bsegall@google.com, rostedt@goodmis.org, dietmar.eggemann@arm.com,
+ juri.lelli@redhat.com, peterz@infradead.org, pierre.gondois@arm.com,
+ sshegde@linux.ibm.com, kayracizmeci@gmail.com, tim.c.chen@linux.intel.com,
+ elif.topuz@arm.com, qiliang.yuan@linux.dev, mingo@redhat.com,
+ rafael@kernel.org, void@manifault.com
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
 Content-Language: en-US
-From: Ryan Brue <ryanbrue.dev@gmail.com>
-In-Reply-To: <20261217-clear-root-pme-d3cold-v2-1-0180141b1de2@gmail.com>
+From: Lukasz Luba <lukasz.luba@arm.com>
+In-Reply-To: <20261211141119.1442608-1-vincent.guittot@linaro.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Hi Krishna and Priyank,
+Hi Vincent,
 
-Thank you both for the reviews. Since you're suggesting different 
-directions, I'm not sure which one to take. I'd like to hear the 
-maintainers' preference before sending a v3.
+On 12/11/26 14:10, Vincent Guittot wrote:
+> This is another round of scheduling latency improvements which fix
+> some remaining corner cases and start to fix somes cases when multi
+> short slice tasks are running simultaneously on the system.
+> 
 
-I tried Krishna's suggestion, and added a DECLARE_PCI_FIXUP_RESUME quirk 
-for the AMD Phoenix GPP Bridge [1022:14ed]. It clears PMEs that have the 
-port's Requester ID, and waits while PME Pending is set (bounded), and 
-leaves any other PME to the PME driver. On my 16APH8 this does fix the 
-problem, the dGPU stays in D3cold, including across s2idle. When the 
-fixup runs, Root Status already reads 00030009 (the stale PME plus 
-another one pending), and it clears both.
 
-Priyank's concerns about the quirk are fair. It would apply to every 
-system with that Root Port, and it doesn't synchronize with data->lock. 
-The port only uses its own Requester ID for its own PMEs, and it's 
-resuming anyway. So on other systems, clearing one costs at most that 
-wakeup's accounting. The race would have to have a real PME queued 
-behind a stale one at the moment of resume, and that PME would only be 
-delayed until the device sends it again.
+I'm back with some test results (power, wakeup latency, from
+the 1st platform and I hope 2nd dev will be ready for v5).
 
-The alternative is to fix it in the PME driver under data->lock and give 
-anything other than the stale PME to the work item, as Priyank 
-suggested. That's close to what v1 did, and covering the suspend 
-interactions there (a runtime PM reference, flushing on system suspend) 
-made it noticeably more complex.
+The patch set looks promising.
 
-The alternative is to fix it in the PME driver under data->lock
+Short summary
+-------------
 
-I'd like Bjorn and Rafael's input if possible. Would you prefer the 
-quirk or a fix in the PME driver?
+You remember we've been using the LISA camera workload [1] back ~2016,
+in the early days of EAS. We used rt-app to simulate an Android camera
+application. The threads wake each other up as work moves through the
+simulated camera pipeline.
 
-On the pme_poll: as Priyank said, it polls the PMCSR of the devices 
-below the port, so it wouldn't clear Root Status.
+I revisited that workload on a ROCK 5B+ (RK3588) to see how mainline
+(tip/sched/core) EEVDF handles short slice requests and what the
+placement series adds.
+For all 90 runs I used an adapted version of camera-short.json, the
+six-second profile. I changed the slice for 4 of the 57 threads
+and left the other 53 at the 2800 us default.
 
-Thanks for the probe() note Priyank, I'll fix it if the fix ends up in 
-the PME driver.
+   * Mainline EEVDF already gave a large reduction in wakeup latency.
+     For the 4 threads, p95 fell from 2585 us at the default to
+     748 us at 500 us (-71%) and 380 us at 100 us (-85%).
 
-Best Regards,
-Ryan Brue
+   * With the series, p95 for those threads fell a further 31% at
+     500 us (517 us) and 23% at 100 us (292 us) compared with
+     mainline at the same slice.
+
+   * The series had little effect on mean board power above idle
+     at matched slices. The difference from mainline was +0.2 mW
+     at 500 us and +1.7 mW at 100 us. On both kernels, shorter
+     slices drew slightly more power on average than the default.
+
+   * Across all 57 threads, shorter slices helped on both kernels.
+     Mainline still had lower overall p95 at 100 us (1339 us vs
+     1528 us). The series also showed more migrations at every
+     matched setting, including the default.
+
+Test setup
+----------
+
+   mainline   225ee624ae3a (7.4.0-rc6+) (tip/sched/core)
+   series     a7ef530b4f0c (20 commits on top of tip/sched/core)
+              sched/fair: Take slice into account in EAS
+
+Both kernels used EAS and schedutil with the same local DT overlay.
+The four Cortex-A55 CPUs had capacity 298 and the four Cortex-A76
+CPUs had capacity 1024. The dynamic-power-coefficient values were
+150 and 576 respectively. I left base_slice_ns at 2800000.
+
+I ran rt-app with SCHED_OTHER and no CPU pinning. In my copy of
+camera-short.json I fixed the calibration at 137 ns, gave DisplaySync
+its own timer and renamed the second p3 phase in ev2 to p4 so the
+JSON parser would keep both phases.
+(If someone would like to reproduce this on Rock5b+, I have some
+patches sent to LKML to better calibrate CPUs capacity and EM.)
+
+About 150 ms after starting rt-app, I read each thread's attributes
+with sched_getattr() and changed only sched_runtime, in ns, with
+sched_setattr() for SensorService, CameraData, ispout_2 and
+DisplaySync. I checked the resulting slices and nice values on all
+57 threads. The default runs made no sched_setattr() calls.
+
+I ran ten experiments per kernel, with one 6-second run per setting in
+each experiment. I randomized the order and reversed it in the next
+block.
+I swept 6 settings with the series first, then retested the default,
+500 us and 100 us on sched/core. Each kernel had one boot, so the
+cross-kernel comparisons also include any boot or time effects.
+
+Wakeup latency
+--------------
+
+I measured the interval from sched_wakeup to the next sched_switch
+that scheduled the thread in. This includes workload startup. For
+each group I pooled wakeups within a run, took the nearest-rank p95
+and averaged the ten run p95s. The groups are the four tuned threads,
+the remaining 53 and all 57. All times are in us, arithmetic mean
+of 10 independent runs.
+
+   Kernel     Slice     Four   Other 53   All 57   Neg/run   dP (mW)
+   --------   -----   ------   --------   ------   -------   -------
+   sched/core  2800   2584.9     1558.9   1669.1      71.3     506.2
+                500    747.9     1463.6   1401.4      13.9     518.6
+                100    380.0     1434.4   1339.1      19.9     514.8
+
+   series      2800   2699.0     1826.7   1924.5      80.9     503.6
+               2000    868.3     1766.6   1691.5      13.2     521.4
+               1000    880.2     1725.7   1648.5      12.7     520.9
+                500    517.2     1674.4   1574.6      11.7     518.8
+                250    366.0     1655.5   1545.2      15.3     523.4
+                100    291.9     1643.6   1527.7      19.2     516.4
+
+Neg/run counts timed rt-app jobs reporting negative slack per run.
+All of these were in SensorService. This is a synthetic workload and
+the count cannot be interpreted as dropped camera frames.
+
+The dP is board input power above idle, measured with an power meter
+at about 100 Hz. With the series, the paired change at 100 us versus
+default was +12.8 mW (95% t interval across ten blocks, -2.3 to +28.0 mW).
+
+On both kernels, 500 us and 100 us reduced p95 for the four threads
+and for the whole workload in all ten blocks relative to default.
+With the series, 100 us gave the lowest group p95, while 500 us gave
+the fewest negative-slack jobs.
+
+The pooled p95 hides a fair amount of variation. Here are the per-task
+p95s with the series, in us, arithmetic mean of 10 independent runs.
+
+   Task              2800 us     500 us     100 us
+   ---------------   -------    -------    -------
+   SensorService      2223.5       19.4       19.2
+   CameraData         4143.2       71.7       51.2
+   ispout_2           3761.9     1771.2     1345.4
+   DisplaySync        1616.1      888.5      533.7
+
+Placement and migrations
+------------------------
+
+With the series, most waits over 1 ms for the four threads occurred
+when the target was a busy A55. I inferred busy/idle from the last
+sched_switch on the target CPU at wakeup. I counted wakeups followed
+by migration before switch-in separately.
+
+   Target at wakeup       Waits > 1 ms across ten runs
+                          2800 us     500 us     100 us
+   ------------------     -------    -------    -------
+   A55 idle                   199          6          5
+   A55 busy                  3581        855        639
+   A76 idle                    15          2          0
+   A76 busy                   390        102         47
+   Moved before run             1        118         39
+   Total                     4186       1083        730
+   All wakeups              32814      35524      35466
+
+Looking at all 57 threads, the difference in migration counts between
+kernels was already visible at the default slice. These are mean
+sched_migrate_task counts per run and the A55 share of task runtime.
+
+                   Migrations/run          A55 runtime (%)
+   Slice (us)    mainline    series      mainline    series
+   ----------    --------   -------      --------    ------
+         2800      6721.1   11642.5          71.5      78.0
+          500      6817.5   11974.9          71.8      77.8
+          100      6686.9   11892.5          72.2      78.4
+
+My next test would be to repeat these three settings on the same
+kernel with PUSH_FAIR enabled and disabled, and separate migrations
+while runnable from those associated with wakeup placement.
+
+Would you expect the push path to account for much of the difference
+at the default slice? Is there a particular placement decision in
+the series that would be useful to trace alongside sched_migrate_task?
+
+Regards,
+Lukasz
+
+[1] 
+https://github.com/ARM-software/lisa/tree/bb5ff50d0ff5f5e3620634dc3342103dcfa1d6d2/external/workload-automation/wa/workloads/rt_app/use_cases
