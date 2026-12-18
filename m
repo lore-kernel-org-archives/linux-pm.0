@@ -1,60 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797578108;
-	b=4dcfmMz6l60OAuj/heANQkgFm0l99u3Th3xs95VzhbTOUHfNM3MCU+vQGHHYgdzYSD3p
-	 0pyt2vqu1grz9b4xw6XjlLfNKLN+HenuAJNO9bwqaBDPctL+b+edw5bGU0IrkAsuF1bxy
-	 S0IHl+/ClMXp/aK0fwvOICcAXhLMPS7ir/uHpyZDZpVf3xxi+GVV5JeEo/WQ/I20BUUYg
-	 4Fcg1xDKlVxRy0uwqQCu6fCxwWJzANdCI0IEP9QMxkSAZORn93TYHzRQFDmoGKYen8vUb
-	 eW6aLqxLhKAZRx61rqbaVokTmxPNRlO6mi134Xl2xm7Jy7e/LR3DDzIV6nbKCUFSYsQ==
+	t=1797580046;
+	b=p+02QF4Cz5sHHCuEhZ3QS6EFyjeN4TqZAm0RO3lIpCPZo2Owmv+NvZL2uyAs6yjJatuJ
+	 mmX0RR4ewMY01fShAkzNgPnWph6ZfaMF5HL5H7V/1etVJoHf48R5gslk41NQ3Xf/FkyY/
+	 FyzT7q7sABq93ERZKf5xVBdwK/xPtN0ze11wZXxzAfk5CBQX+Vip1gQLBF4dbLoriqIvj
+	 nUqtMGC9LXgugJJZ1izTPw6zTTo+w150MmJKzadAVotMhvmM7tPyaOyuLCUKOnkj0xNLU
+	 +GAa8vCvFkFnz1tvOsozf8QCW/+87UQJS23iTwEh4u4E96yykhoBFF1JpMXvlTtGU5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578108;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bJtbQTYB/QBeMw1zype/hn4sWIjY4J9QNCWzJRNYFyw=;
-	b=Gi3J6QAnSNh6wPYLiw3rmfxTLLMYd1UWenHRB0y919LZ5930USK6qe6bqENkbf2pDjGO
-	 37iDHqtPwz5Stg3OgBM21r52cFDxqVotzTn+xB9KXnHz804/4b9ml4fLQwRdTXce+O5u2
-	 cXomvM8HGC/VLqv1wTY/Zb+qWM+FzBi3PeHKoJanKzSS2HaYjJgH3UXPBYT8Y+Gg14YrV
-	 2aagf3Wh6zdyGlQmn9cH05/Bx5wXBLW/X7fXlLA5Yeocw4pYY6Gpv1EoNdnz+8tsTla4O
-	 p+cM4RE5HwQWnJscjXZ0GMrRSPgFB5RaomAj0OcBVDlX/Z54J1qKEvmSpfaxhXu02IA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797580046;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=BI5QetyV0G0rgMFne1EdSRfotPfA05LnhSF8v0ksRKo=;
+	b=vll76rAjgm28VboDxlLmUUJzkMvlu1R7Z/7CrS2a+0sbfBaE/jObztket8IyVCgIbh0W
+	 VlNSt9+29H3Ptvu0fnHUobSfBKMZbSQUOuEtqInoY0OYiJV5ixJUrvt3b7K3l13ytBYgO
+	 b6TrWMKb1n6xA7pPUhbXxgXSSBXoTj+Pigc6ydeP67U+adfHwoV46UjWtTRWBMqgBL7si
+	 uxwq47l/tLoOlyz+VxC5o3H4uumtELdqe3NgMZ1qX0/lpRep/uAghh/8r6xNUFBrfnXQm
+	 5vFeKwOxlaOEdNrJX3KBMG+utYoZx+0bm9pot9No8Ugfz43kWSWQ0PeSCcsGOCdmX4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HFfx/1Vz";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=I7kOeggY;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0F37606A32D;
-	Fri, 18 Dec 2026 07:15:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BCE8606A32E
+	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 07:47:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BCE8606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HFfx/1Vz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CB7A1F000D9;
-	Fri, 18 Dec 2026 07:15:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797578108;
-	bh=bJtbQTYB/QBeMw1zype/hn4sWIjY4J9QNCWzJRNYFyw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HFfx/1VzFHEUvw8d9KOHpGlf53HHsHbQFN+vGU8PeK1kjf/MNQrSUjUlj91hpWMQ1
-	 8nAwABJ8JW6qcptlizhZoYUn8+8zQIP2pdKMXd87RkCB44H0q1tAS6Rp48leSIT8Ha
-	 KgPI1xsysdAGJoMaDtTFB5k8erQNZOcLIu4uXEaa7pIfw4vFTjauhNNOewtz9jjK9k
-	 wrOrEG2zH52sJgavrqvVSPbEYpEiMA8n5e8ckhbnYCVA0F3wN4oNEOpB9mTqkExBNA
-	 LLp09hGj8VAL7UeMo97gK2AgyB47geJIpXcsPZSiQkCC+NQ/A/nwYbOtUx+5tGx5Zo
-	 b9Whyodp/E1uw==
-Date: Fri, 18 Dec 2026 08:15:05 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
-Cc: conor+dt@kernel.org, Vikram Sharma <vikram.sharma@oss.qualcomm.com>, 
-	bod@kernel.org, djakov@kernel.org, linux-arm-msm@vger.kernel.org, 
-	konradybcio@kernel.org, Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>, 
-	robh@kernel.org, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
-	abelvesa@kernel.org, linux-pm@vger.kernel.org, linux-media@vger.kernel.org, 
-	mchehab@kernel.org, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	krzk+dt@kernel.org, Prashant Shrotriya <pshrotri@qti.qualcomm.com>, 
-	andersson@kernel.org, loic.poulain@oss.qualcomm.com
-Subject: Re: [PATCH v2 01/10] dt-bindings: interconnect: add the Qualcomm
- SM8250 Titan camera NoC
-Message-ID: <20261218-scrupulous-aloof-robin-fd8e0f@quoll>
-References: <20261204075339.4077387-1-atanas.filipov@oss.qualcomm.com>
- <20261204075339.4077387-2-atanas.filipov@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=I7kOeggY
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ec2f1f8ebcso981608f8f.1
+        for <linux-pm@vger.kernel.org>; Thu, 17 Dec 2026 23:47:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797580044; x=1798184844; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BI5QetyV0G0rgMFne1EdSRfotPfA05LnhSF8v0ksRKo=;
+        b=I7kOeggYonS2vaIJJol4jAuMbu/a1XXKdKpnRKpfkjerCg6gwEHKREW1QTbbRa+IzP
+         rQt2rgPN4nGnqYuoNWtXnuXCfVmLztgC1k5Mdzmxg/rQFhtWErDkiV/vAr9hKIaqx6YV
+         I5TJY+wfm5MqOQs146XPyEB4lCwxlzt3q1fv8g/bsO1l87voHqleWOuj9rdW4w4v8Rtd
+         /5eAeM/gxLvn4uvMpGwAB5kJ7FaQj4aB7bafaPkK7ECwmMbZy4cm76GwkqqhvFw6yQF9
+         OJV3UeDZmXkf+8VyMkwTyta6Zv38RLv2jgtgjno7ygmq4xWwbQQsQYL5Xc6V8iLl0rOz
+         6+pg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797580044; x=1798184844;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BI5QetyV0G0rgMFne1EdSRfotPfA05LnhSF8v0ksRKo=;
+        b=Bo3ki5qzvFSCpByXYOlDvNrI4Qyml8dQcNb8gQWke754WtsJIjHqXm7t6QzlXfzuYy
+         yHkQmsK9bpshZgM7BMCdcdIDp8sHH59khw8wa2znYvKeEby5vzLF++reDWhM3CGUF68u
+         aMusZZyE07hk1bPAMQfnEZUfB3Ynlsd71g9EGVMNYLHfxSEiolCMxmBh+MkKm5kMt+sx
+         bD4c1aVpqPNvLkCDgK6yxddwjLuR0C1X1IFjVStdY7njkAH6qXX15Crb9eJAOsWJhwXB
+         +6NnrLzcyyzeJ3MsLCdnnrbhAcvuFqEH79qHV1ORXzI0CnAw2YZ7ogAjAp9IJ3zt0ZdF
+         Q0Eg==
+X-Forwarded-Encrypted: i=1; AL+hErGzFn0y9vbO4HnCvDjGLmmwxzcKQLGzAv6sco+RC+Qu7a3O1vOPQSZXGceyTsWXxgolSZsaUOxONw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFtmBLmGifAI5r6mb6uv9Jgbi3laEYj3LXgMG6PB/vS8Hd/CPB8
+	iZ9h/SQhWBz3tC1nr5lxYZ/7nGF4htHLg1vkFz6lovemPm2p+Fp4ReJRg9/iTiZ3YLQ=
+X-Gm-Gg: AZFdTZeyHAy3rUGeiIMNAl6b809g6ScZnZgjfjEIoXsc9Jsf4UqCBCBAW9pDKtlOL8N
+	K0OAXHD0D07F6EEKJYAAOIAiJ3qokyHaSbnTn5iBcm0cfJh0BgmUxCdjX0RgwnQEwxqGgaKJZIK
+	rHEato4ESsQc2ltfMJ5+9dPeiz9BWIUSw24xauXPrTfXHAPKapz2YcEVbLGQfG7ZY1Gnd5x8fwI
+	/266G/UKPhOZ2W/ZUxgBJd8iQaEK5no4JDnzghYPzWwEJY9MHZ9oEVmrzD9NvH/pqRcSIdTOTJE
+	9vUfAThaYa7rMkdNAzyCO3mEwp3IzQHcq72Jrzmjin1BS+W0pgv7aB7qBldxw8eQFB4MM/yaZ89
+	k/Y1Q/sIVDv/Ji+NZAq3Tc0L+N0TPoMsH8avcrA1E0t68bmaWsWddxaeZ/iyRjF7egxcRHY4+qA
+	z0DvNJ+O0AdgASKOJBU9I9UBOtXV7hgy/YgaXihmV6PDXh/CtxrRW24xNn416vqmaWHB27uDrSl
+	Irnpu9W8hYMp9v+Nd0FasEJ6N0LOez/UtvZsvFZxBacE9I4Tb0EC6nWPnZq9jF0iP1ZXALtmMG4
+	tmxpAW8VT7fA+1HU9gIK9mB5+LzrAippCSE93d5HKDnA0UXWtZiGkk46Y954
+X-Received: by 2002:a05:6000:4210:b0:4a6:d298:832e with SMTP id ffacd0b85a97d-4ed71b4aafamr1449042f8f.45.1797580044441;
+        Thu, 17 Dec 2026 23:47:24 -0800 (PST)
+Received: from [10.11.12.111] ([79.115.63.240])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c6a1sm17971534f8f.23.2026.12.17.23.47.22
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 23:47:24 -0800 (PST)
+Message-ID: <a5645267-475d-4a78-886b-8d4b26f6d6a1@linaro.org>
+Date: Fri, 18 Dec 2026 09:47:22 +0200
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -64,33 +92,64 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261204075339.4077387-2-atanas.filipov@oss.qualcomm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 6/7] thermal/drivers/samsung: acpm-tmu: fix IRQ storm
+To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
+ Krzysztof Kozlowski <krzk@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>,
+ Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, Alexey Klimov <alexey.klimov@linaro.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Christian Loehle <christian.loehle@arm.com>,
+ Juan Yescas <jyescas@google.com>, kernel-team@android.com,
+ linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable+noautosel@kernel.org
+References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
+ <20261215-b4-acpm-tmu-irq-storm-v4-6-46402d9fa4d8@linaro.org>
+Content-Language: en-US
+From: Tudor Ambarus <tudor.ambarus@linaro.org>
+In-Reply-To: <20261215-b4-acpm-tmu-irq-storm-v4-6-46402d9fa4d8@linaro.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
 
-On Fri, 04 Dec 2026 09:53:30 +0200, Atanas Filipov wrote:
-> Add the binding of the SM8250 Titan camera NoC. The camera NoC connects
-> the camera blocks to the multimedia NoC and DDR.
-> 
-> It is an interconnect and not only a clock: each camera block has its
-> own ports on the camera NoC, and the votes on these ports set the
-> camera NoC clock rates and the rail level.
-> 
-> Signed-off-by: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
-> ---
->  .../interconnect/qcom,sm8250-cam-icc.yaml     | 149 ++++++++++++++++++
->  .../interconnect/qcom,sm8250-cam-icc.h        |  21 +++
->  2 files changed, 170 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/interconnect/qcom,sm8250-cam-icc.yaml
->  create mode 100644 include/dt-bindings/interconnect/qcom,sm8250-cam-icc.h
-> 
+> probes colder than ~10 °C is untested). Give slot 7 the hot trip's
+> hysteresis, and unused slots 0 K so their falling comparators do not
+> wrap to the highest code. The thermal core has no callback for a
+> changed hysteresis, so a new hysteresis of the hot trip takes effect
+> the next time the thresholds are programmed.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+The hysteresis of DT trips is read-only in sysfs (thermal_of only sets
+THERMAL_TRIP_FLAG_RW_TEMP), so the last sentence doesn't apply here and
+could go. Nit: FALL7 ends up at hot - hyst, the only falling comparator
+inside the operating range. That's harmless today (INTEN bit 7 is clear,
+and pending doesn't latch for disabled sources), but parking it like
+slot 0 (hysteresis[7] = threshold[7]) would make every slot follow the
+same rule, and would matter if bit 7 is ever set for THERM_TRIP.
 
-Best regards,
-Krzysztof
+cut
 
+> RISE[0] enabled. If any threshold, hysteresis or interrupt-enable IPC
+> fails, roll back via acpm_tmu_restore_hw_state() (clearing INTEN first
 
+I wouldn't do the rollback:
+1/ thermal_zone_set_trips returns void, the core does it at best effort.
+There's no other driver doing a rollback.
+2/ the core has already recorded the new window when .set_trips() fails,
+so rolling back to the old one doesn't match the core either. If a
+recovery is needed then it is better suited in the thermal core.
+3/ firmware IPC failures are exceptional, I doubt retrying would fix
+anything.
+4/ it is unrelated to the storm, the threshold/inten path was already
+partial on IPC failure before this series
 
+I'd drop the rollback, has_hw_state, the INTEN-first ordering and the
+threshold/hysteresis copies, and keep the v3 error handling
 
+Cheers,
+ta
