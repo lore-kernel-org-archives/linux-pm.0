@@ -1,109 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797584592;
-	b=ylxUstUXNERS/q9nYD5pINzVtaNS8zWpdxjyn0H8v+wrqHE1hzIV+9Q51xbRU11Mtvzu
-	 +XxSkq2vNRyKRWxDHchFlGMFUxgm6eAxwn5NNdonZDqqDPNVeHnGRj8fN8m4mH5eiB/C9
-	 mgATsouDOvV0I6JBkD5PVyFe9J3y3I/kvP0u992PVVwVXg3cOtUpsPtaq8sZsN6vO7zrj
-	 QYgn040YryHRX+mgr5m23lp2s6LLdDQLSP74o3THq9IpVDly9hQD5C66sCTpi7J4DAuPQ
-	 1Xf2K/cWIDONHu7fz9FIsoDBF1YOnK6BNEM1Gws6xi6B0oTqzZ4zGSd/JWJ+Gmo6UGg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584592;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=vZSFwL7YvkwZ3LXPWZb2v3igsOj+ZI1jVKysEWvAiwA=;
-	b=MUU22DvLNkgY1BZ+Hy6PO3bQ0zaFNk4hsnBx7vBe2zj5UQni34PRLpX7QMeHQZA7hF2p
-	 bUOURi9HhK88n4JRPzmjPa4AzDOTUbP6eg/4LxCeF0BhHIWGg5HKyk4z3DGk0yOAvcg73
-	 /AiyH6XI8V41fOtUfgNxTEpmCqj7SvrMaNM/kCX7JdptUweF1kRUQPNsLLrXn1PF0lfj6
-	 jo9bnOU/f9kMmjXYVWHM9tRCJ5O3d2v3cjTPyylr+Mi9zh5g/py2Z38yrZwcn+gpY9j1Q
-	 hlg9g/C94V13AlDUrCrBzpHNueP6MBDdbgNgl0uUNpGUhgnDU21S+ewMW6lgI2hruyQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EC8YYBE0;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=lhs7nJzV;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797584702;
+	b=390QZr6NvCkF+KyioOeFlf4ldKnb9fhUaIybytqA3aACjirVhJd9JyDOD6vyZkwjTU4+
+	 BoL3iBaHH+rQqmGYl/93yBVDvJJQqW1g3Woyfz9B7zbe2LZqbVx2y718P+pI+xS0PXpub
+	 Uug+VqHTIXHMpc2R2xAgjZYAGCPr3jwvlIPu7kIabaPDDwMlVL5HME9DloQZ7y0OIYpSG
+	 dCswgEFpVkkJ2iQ3rgX7YzGZHly5BB+rCBjCL8GW8hpHz79oSyZJ37MBr/7cwQYotNZHq
+	 SPxELZ/2eVSEcYsI8BAiSAZam/4sJWOFKs54+3VgBWBeUR+rQ1JW73ZBCakPspstUhg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797584702;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=0tQvGPqFABmeBMFLf/JeiTj+NATPE9FhsC1EJRUygjE=;
+	b=EEfhOm8AzJPEB/RUIszPcwsmOSejqjwpy3ZfT8lazIgklJ73ikBGhhL49FuCiRg77fsa
+	 DdBg2UA2aMu7Nqqb9+ugE58ajTX9kSRoAe7dewCIFfwkJ2yi06qA68StpgdUqmPY5i0fi
+	 1YQX50hN1SaXo6kk4NRjKsoPpebPNWhFD0ouukDAAfY2DAYV+Nf+ychsU6S6K1a65ET4k
+	 ec/HlBW4/unW0cqtXrgsElDLzZcTkdoMteZ/wniUauntFoXLd+slTzoKN8SDF0sfbF/cp
+	 yngxlxkRRLZYgBKUXkSI9dRmiYEB5UCTij3kte+V+uuOFKsc7n98PdGYd7CHb2/q3cw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i4QAn9yD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2DB1606A32D;
+	Fri, 18 Dec 2026 09:05:02 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i4QAn9yD
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797584702;
+	b=Ri4fu74Kwrfa/rCuH2gcTNAOB1TuA1HZ7Sca7q/Z6iS4qaLrng7zctNTAYhU0glo3MHp
+	 nauhMyCZ7smpeqBOsMghRsaNpkg/RHUxQdenwVpeX3FF5KRAS0xob25iKIGQGBGnglmM5
+	 Iqm3XY6m5olPWqYy9z1DLkLfsSV0qStI4i2wmfsiSGpKJqviaPvF59NcNRe4rPz9fM2Ff
+	 ntYDgjcjHBksSUo/oy26BvX3yoroP9VYKpyJ768lLWJLxhpXGVKQfG5FEPCiOejHLn91q
+	 h1DKl8a7UeydT+kiIxj9BBfhRY7lPU2e7+SlgKuLI1LZgVCV1vy9/6NqSSslDG3or6A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797584702;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=0tQvGPqFABmeBMFLf/JeiTj+NATPE9FhsC1EJRUygjE=;
+	b=0PnkR1+uubvcA6CtuTuovXz+ETBu9KEFwSUandObkhyT/kNEjKv54VK1ENVr+QDe9VSC
+	 9zq+ZkQ77N72U1EmrTUGGq0MY/1cEV06MPSGzcglQat5EmlwlgnGY9foihgjSL9Ad37/f
+	 zI+WSUpZOHnApgzJNV6eYoHJTPE64gZn/gCz8NKhrqR9DBzbQJj698Zg7ZnbI7XZcvEzv
+	 vZYfm7PtRGHdT5Tr0wCqj3Rfq3q/ADJmbWADIloKAnS2jL3MOnTPcazc0NSMP/+uXeLfm
+	 CwfY74gTabebpD4QOWIFc+zIM2gD0Ewltt4dJw2PhiP0qcgZ9zEG3aUnzLny4/p5+ag==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A2D5606A33B
-	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 09:03:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A2D5606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EC8YYBE0;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=lhs7nJzV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797584591;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=vZSFwL7YvkwZ3LXPWZb2v3igsOj+ZI1jVKysEWvAiwA=;
-	b=EC8YYBE0Euq1iabbhB1OQbx3eW2PYdKFrrs8tFFE/A7OrVLcsoxogRYOmahy7BcOjy4n97
-	pvOf73wZmYt7XeBvwo2TzWAtQiUYfuLJJkkUqmxyeAGsyknR+6p1PnZnf6SwjjPhUk4B1h
-	CGf7CiYa+A6zGUy0s3R1pxfu/FWj+qU=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-274-g0bZWWhRNMmEFaPcZ420Iw-1; Fri, 18 Dec 2026 09:03:08 +0000
-X-MC-Unique: g0bZWWhRNMmEFaPcZ420Iw-1
-X-Mimecast-MFC-AGG-ID: g0bZWWhRNMmEFaPcZ420Iw_1797584588
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4e4e1376c6fso1166003f8f.1
-        for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 01:03:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797584587; x=1798189387; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vZSFwL7YvkwZ3LXPWZb2v3igsOj+ZI1jVKysEWvAiwA=;
-        b=lhs7nJzVDzX6ZYfXHJgZ0FrK/ZKa0IwOsXK+3Xngn7TTsI9/QM6OdAki3crj9efcPw
-         AQ2y+iYm1erBXUBm7VT2/RjkL8LkradxtRkksueigFcep+GUdCE2BDrPckvAjqK4QGLS
-         ITDC1s8PJQdLf+5u8qkkxwUZI2qA8aOFW5sRRORxKPIT5WpkgRIxHCttbkhusw7/tbHw
-         sCqfrULKdRoMqCih04D/YP+IhhN8hS3puuKmaQ8uSvToHI2wzBYDNPIsCjRebdZcnXeU
-         dfoN58/ag0k1YCIMBgsXVAAjlZZlokdc1sqtsMNMrVnYOAxinwljc0Kysp5XrIE/zr+4
-         ySuw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797584587; x=1798189387;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vZSFwL7YvkwZ3LXPWZb2v3igsOj+ZI1jVKysEWvAiwA=;
-        b=Yndu/OjVH/NiGl5lK6vJ8QT6s3DxLJZYmtqOsmaCQyctvo8WGW6udxqo7kEULY/WyT
-         4wbqkzl9WzIsoxKgnkDKHnFOzbRI2y4axi1Qhrc6nudSdDGfzR8SbM3moln2bjVTbnG8
-         yBrQCx+KiIvS/USJAoYsz8W3a0X7BVWMBkNSTbfNI1wOekdo8QPnflWNmmfgIc5EvIzf
-         msF5GvASPE/H1KhPGhZgwS+lruqajGjt5t3Ou73PRNKUMnacMHy0M0fLAdUP75wklv8f
-         zeseJhQU0qthQZwR7k2NPW08NWYo2ZzWvLYGQCsTTArFWBj5mqvE9DZiiJQxp9TSp5wz
-         fQdQ==
-X-Forwarded-Encrypted: i=1; AL+hErGV6u/r6Y3+gGEiwyeSkF8hOdbwBAYfRF/EqdZsb28UoLzyTkUgRKIrDO1Fss0RejPQBKpH/tqWsw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEVKdHnzwnPfRQAvC9qrXbmK80h0CcQnChiQEOB0Fg//12P4mkB
-	XAqZnxL1UFT21YcTkg98tcRjxYPi57GH2NSw0pomSkiLQG7qq2HUpzuOg2AG48lVCFFwUtdANkQ
-	SwzLZo+XUoa5pyw84hbk1jZbA97WwZnpdZjZUgeNECUCyesq6SZPFIlB/6/zC
-X-Gm-Gg: AZFdTZciemKn9kwl5uNKvSn4mZZxEbHGPRuRN3PR4XmjIzIcnx7LBeAh2+bdJyHsk74
-	Nqsrto7LygUj/yCpAQG17k2ueUWzSxSCZb5M/JifYY8u2BxlXEINf1W37rxHlMq+FhmXjzI6LP3
-	Ur9L7ZJi2Ma6hs4sKuKSvVBmQjhda6hWZ0DBUvgK5S9ghecVx/kNqlnRvitb7Sj49EEpk4nb38g
-	ZJmKPS5QDHIv93POt/gwkBlhJXfJMvU46oaVaCBiVNQTG5YDj/83itjmgSCfHiJk9PHjHCBOJSm
-	U/5wjOTTJh/3UlmM8TFRb4OGmCsTXn6IAPnopqVR2WVbm7tHdaEGlZynyKq2TAvRc8Pi79UoXOt
-	E4IIh2nsfzGcqbcefzcyjtl0S7YCqtb61psYqttpnok65k1a0SSkpK2T4cz+juJsp4uWO1TFNIA
-	U1GNgBUjeeeVCCeJyOFsBqxnRgu3GFw0oTAOCLfhT1Dt83jLFjUMCdm0adlw0YGoFS22Dr+wkfg
-	tVaxuwhGFC3iQLz9MQw/zuv0OmaOzp7+3PNlwAgTiNprfCZqeJCaogbOO5xlJQZSQ==
-X-Received: by 2002:a05:6000:2508:b0:4b3:e605:15d6 with SMTP id ffacd0b85a97d-4ed7201c65fmr2016796f8f.55.1797584587028;
-        Fri, 18 Dec 2026 01:03:07 -0800 (PST)
-X-Received: by 2002:a05:6000:2508:b0:4b3:e605:15d6 with SMTP id ffacd0b85a97d-4ed7201c65fmr2016735f8f.55.1797584586570;
-        Fri, 18 Dec 2026 01:03:06 -0800 (PST)
-Received: from [192.168.1.99] ([67.218.232.10])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89f134sm19571686f8f.19.2026.12.18.01.03.04
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 01:03:06 -0800 (PST)
-Message-ID: <54541b31-6364-4b6c-9489-3f191196e1b6@redhat.com>
-Date: Fri, 18 Dec 2026 10:03:03 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id A261C1F000D9;
+	Fri, 18 Dec 2026 09:05:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797584702;
+	bh=0tQvGPqFABmeBMFLf/JeiTj+NATPE9FhsC1EJRUygjE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=i4QAn9yDb4GLwy0ZqyqEbagQSZFK4ddhPdu+qTf68GSG8k+BtlJf/cyEJ8pIx1hi6
+	 dCvuzWTI/lnt7sz45VyFK1e/kSW2g6LMn272C3llORevISYE0EfonqTLKW7rvMmKHa
+	 BJSsXm3Ev6NvrRg6GbDWzm53ny7SucOX/HTs9ypsC3QdGS/CRV2SNliEflxd1xyGo1
+	 4I8N0LPVo4ftLGVsX0HOsdsrbaVcgYIkMzmhxbbxh2tdEGQegiYbkeomwZbIdtttcE
+	 ZQtopg0rykPWRfdo75bfUmepBQL0OKtEPWMb1fzrGM6+qFzv+9kLhbTur/5JS49BYi
+	 wySzFMeOEBsGQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1AC69528A3;
+	Fri, 18 Dec 2026 09:05:01 +0000 (UTC)
+From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
+Subject: [PATCH v7 0/7] pmdomain: rockchip: Add RK3572 power domains
+Date: Fri, 18 Dec 2026 09:04:29 +0000
+Message-Id: <20261218-add-board-ok3572-c-pmdomain-v7-0-716d4a7448d3@qq.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -113,47 +83,182 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 0/3] Add polling temperature monitoring for SpacemiT
- K3
-To: Jiayu Du <duge1256@gmail.com>
-Cc: daniel.lezcano@kernel.org, rafael@kernel.org, rui.zhang@intel.com,
- lukasz.luba@arm.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, dlan@kernel.org, troy.mitchell@linux.spacemit.com,
- pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
- p.zabel@pengutronix.de, me@ziyao.cc, linux.amoon@gmail.com,
- shuwei.wu@mailbox.org, linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
- linux-kernel@vger.kernel.org, aurelien@aurel32.net, srini@kernel.org
-References: <20261204142313.137015-1-duge1256@gmail.com>
- <b34e7630-412b-4242-8f85-ca32b3074157@redhat.com>
- <bsbtm5afdsu7wkt2dfdqk5fzpftxb5e4wqiuy5q7k734vxrp24@dyqjwlpwjur3>
-Content-Language: en-GB
-From: Iker Pedrosa <ipedrosa@redhat.com>
-In-Reply-To: <bsbtm5afdsu7wkt2dfdqk5fzpftxb5e4wqiuy5q7k734vxrp24@dyqjwlpwjur3>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XPTU7DMBAF4KtUXmM0M/5Jwop7IBaOx6YGNW6TE
+ oGq3B2nCJpIKCyf9Py98UUMoU9hEA+7i+jDmIaUuxKqu53we9e9BJm4ZEFAFoGUdMyyza5nmd+
+ UqUh6eTxwPrjUSYpA7BBVbYMowrEPMX1c9afn7zy8t6/Bn2dybuzTcM7953V+xLn3s0R/LY0oQ
+ UILkWvjFIbweDrd+3wQsz7S8v32pSMVqGqYWVNoyOMKUkvIbkNqhoAtalbc0BrSNwhBb0O6QGh
+ 8rFvjbDDNCjILCOttyBQooosNlv9ppVeQvUEE/0C2QBbAGbKlX/MvNE3TF7i/4iw5AgAA
+X-Change-ID: 20261023-add-board-ok3572-c-pmdomain-2f02da11386e
+To: Ulf Hansson <ulfh@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+ Elaine Zhang <zhangqing@rock-chips.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Lina Iyer <lina.iyer@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
+ "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, linux-pm@vger.kernel.org, 
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Cunhao Lu <1579567540@qq.com>, Finley Xiao <finley.xiao@rock-chips.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797584699; l=6355;
+ i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
+ bh=6Tow0Z9GRJM9jgwslS8Phtc+VqJXN8vrD8bnE9PJFE0=;
+ b=5rNFLbi/w/EzQFiXvIsQWiTzDfYZMfy5b+Iry2CHBq5e8qsszAs3QP0VuY9od8eBXWRE6Wjh9
+ SSyqLn5KEYaCgBA7vHrSz6JDIBQOpIn8jp+g7ukAPO4Ngv42NEVewgX
+X-Developer-Key: i=1579567540@qq.com; a=ed25519;
+ pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
+X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
+ auth_id=1177
+X-Original-From: Cunhao Lu <1579567540@qq.com>
+Reply-To: 1579567540@qq.com
 
-Hi Jiayu,
+This is one of the subsystem submissions for RK3572 support.
 
-On 16/12/26 17:59, Jiayu Du wrote:
-> SpacemiT confirmed that setting CFG bit 25 enables auto-zero
-> calibration. With bit 26 clear, TSEN reports temperature. Setting
-> bit 26 selects an internal voltage for debugging.
-> 
-> On my COM260, bit 25 was already set and bit 26 was clear at probe.
-> For v1, I've set bit 25 and cleared bit 26 explicitly before enabling
-> TSEN. There's no need to toggle them afterwards.
-> 
-> Would you mind repeating the load test when I post v1?
+This series adds the RK3572 power-controller binding and power IDs,
+followed by support for the 13 domains outside the NPU power tree. It
+includes system GRF firmware shift-ready checks and genpd startup
+protection for boot-enabled IMG, VOP, VOP_PRE and VO.
 
-Happy to repeat the load test on the Pico-ITX once v1 is posted.
+The RK3572 SoC has eight CPU cores: two Cortex-A73 cores and six
+Cortex-A53 cores. It also integrates an Arm Mali-G310V2 MC1 GPU.
+The OK3572-C board provides two Gigabit Ethernet ports, three USB3 Type-A
+ports, a Type-C dual-role port, eMMC, microSD, and UART.
 
-One question for v1 or for the SpacemiT thread: does auto-zero need a
-settling time after being enabled before the first DATA read is valid?
-Is the 1-2 ms channel-settle window enough to cover a full
-calibration cycle?
+Testing was performed with Debian 13 minimal and Linux 7.4-rc2 on the
+OK3572-C with the FET3572-C module. Shared peripheral tests were run with
+the system booted from SD, while eMMC validation covered the complete
+boot chain.
 
--- 
+Passed functionality:
+
+- SD and eMMC complete the firmware, kernel, and root filesystem
+  boot chain.
+- UART console works at 1500000 baud.
+- SD read/write and data persistence checks pass.
+- All eight CPUs start; CPU frequency scaling and hotplug checks pass.
+- Both Ethernet ports obtain IPv4 addresses and pass bidirectional file
+  transfers.
+- All three Type-A ports pass USB2 and USB3 enumeration, data transfers,
+  and reconnect persistence checks.
+- Type-C host and device modes pass in both plug orientations. Physical
+  reconnects correctly select the expected device, host, and device roles
+  in sequence.
+
+Stability:
+
+- Repeated cold and software reboots complete on SD and eMMC without
+  data integrity failures or power-domain transition failures.
+- A combined CPU, memory, network, SD, and USB3 stress test completes
+  without a crash, lockup, CPU offline event, or thermal shutdown.
+- Ethernet error and drop counters do not increase during bidirectional
+  network tests.
+
+Power-domain validation:
+
+- On OK3572-C, 10 domains completed 1,030 runtime-PM cycles. The tests
+  verified startup-protection release.
+- Eight return-value injections on OK3572-C after successful operations
+  checked idle-exit and firmware-readiness rollback, original errors
+  and saved QoS. Retries succeeded after removing injection.
+- 124 host model cases using the driver and genpd pass ASan and UBSan.
+- Host fault injection covered normal power-on and late ON after a
+  polling timeout across all 13 supported domains. Retries completed
+  idle exit, shift-ready checks and QoS restore where applicable.
+- Panthor jobs passed with and without domain-supply
+  across runtime PM and suspend-to-idle cycles. Jobs also passed after
+  an injected GPU power-off timeout at probe. The GPU regulator was
+  always on.
+
+Untested hardware and paths:
+
+- NPU
+- PCIe
+- GPU rendering, DVFS and physical supply switching
+- Video output and audio
+- CPU rates above 1.2 GHz and voltage scaling
+- Other low-speed external interfaces
+
+Some files in this series are derived from the Forlinx OK3572-C BSP
+Alpha1. Thanks to Forlinx for their support.
+Thanks also to Rockchip's David Wu, Elaine Zhang, Finley Xiao, Frank
+Wang, William Wu, and Ye Zhang for providing the driver source files.
+
+Signed-off-by: Cunhao Lu <1579567540@qq.com>
+---
+Changes in v7:
+- Rebase onto the next branch of Ulf Hansson's linux-pm.git tree.
+- Honor domain-supply on the GPU domain.
+- Complete GPU power-on if shutdown at probe leaves the domain idle.
+- Link to v6:
+  https://patch.msgid.link/20261208-add-board-ok3572-c-pmdomain-v6-0-600a5260268d@qq.com
+
+Changes in v6:
+- Limit driver support to the 13 non-NPU domains.
+- Fix retries after late power-on or a failed power-on rollback.
+- Handle genpd initialization failures in a separate patch.
+- Move PMU register handling changes into preparatory patches.
+- Link to v5:
+  https://patch.msgid.link/20261118-add-board-ok3572-c-pmdomain-v5-0-f1af919dd434@qq.com
+
+Changes in v5:
+- Rebase onto the next branch of Ulf Hansson's linux-pm.git tree.
+- Link to v4:
+  https://patch.msgid.link/20261104-add-board-ok3572-c-pmdomain-v4-0-15cf8b5a6e59@qq.com
+
+Changes in v4:
+- Drop generic pending-state tracking and power-off recovery; reuse the
+  separate power-on rollback fix for firmware readiness errors.
+- Support all 14 domains, including NPU voltage-domain control and
+  cleanup after failed transitions.
+- Retain boot-enabled IMG, VOP, VOP_PRE and VO domains until sync_state.
+- Use firmware shift-ready naming for the GRF status.
+- Build ungate write masks with unsigned arithmetic.
+- Link to v3:
+  https://patch.msgid.link/20261026-add-board-ok3572-c-pmdomain-v3-0-70d614d3d921@qq.com
+
+Changes in v3:
+- Track incomplete shutdowns to preserve QoS and complete firmware updates.
+- Preserve pending memory resets across shutdown and cancel unfinished
+  power-on requests.
+- Attempt to restore the domain after power-off errors, while preserving
+  the original error returned to genpd.
+- Link to v2:
+  https://patch.msgid.link/20261023-add-board-ok3572-c-pmdomain-v2-0-79ddd42e92c1@qq.com
+
+Changes in v2:
+- Split the original RK3572 support series by subsystem.
+- Track low-level power-on and restoration separately. Retain unfinished
+  memory resets across retries, avoid repeating completed resets, and
+  preserve QoS snapshots when shutting down after a failed power-on.
+- Link to v1:
+  https://patch.msgid.link/20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com
+
+---
+Raw dmesg: see the v1 cover letter.
+
+---
+Cunhao Lu (6):
+      pmdomain: rockchip: Use an unsigned clock-ungate mask
+      pmdomain: rockchip: Allow per-domain idle and ACK status offsets
+      pmdomain: rockchip: Allow a per-domain clock-ungate bank
+      pmdomain: rockchip: Support active-low power-chain status
+      pmdomain: rockchip: Handle pm_genpd_init() failures
+      pmdomain: rockchip: Add RK3572 power domains
+
+Finley Xiao (1):
+      dt-bindings: power: rockchip: Add RK3572 power domains
+
+ .../bindings/power/rockchip,power-controller.yaml  |  17 ++
+ drivers/pmdomain/rockchip/pm-domains.c             | 244 +++++++++++++++++++--
+ .../power/rockchip,rk3572-power-controller.h       |  30 +++
+ 3 files changed, 267 insertions(+), 24 deletions(-)
+---
+base-commit: df8979f53af17d5c2e3eaeda8c751cef78ef0f87
+change-id: 20261023-add-board-ok3572-c-pmdomain-2f02da11386e
+
 Best regards,
-Iker Pedrosa
+--  
+Cunhao Lu <1579567540@qq.com>
+
+
