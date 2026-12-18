@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797635574;
-	b=EFmpZEdNuF5ujfaoWJfLQDPVgf6WmIHcToNIIw6TGrCWdVRO/p4JeMYyizBycBNXIQXu
-	 qIhYlXlRgcNP+jgj0f0jjIDfmM3PRlRvil4y6iccJSR1K7ejhFEWZOJTb+cIjwmend5y+
-	 PW7atFRmLHI8lFGbH+WVZesyhf2xdr5bre7MKBKdgy4kRAsCb9+JkHsYfAEeqc19USRqs
-	 UVYXMFmv6gm5dBoUe4ZTcdxQZm6oWQWBJ2zIUiKHZX59ZXBkaClrLZXxzZoi9uWLDHD/G
-	 9DeQ/2VxHcChB4kkiVnQ2/unglWAG7MtKA3V+xODLLJX7ydVXX7NZ9XYqAF3TpFAliQ==
+	t=1797635581;
+	b=LFGwcOYdE5/HYpOCKF/Wxq+LfsXilSEVnP/t+fNfVHvT1FvUAEHEd6nJRf8L6OqFSDX+
+	 /cbTRrFwYE/G+Z8Km9y62EHar8xpcv9YiStxYzbP9CFQ4PbbbQcgIC92Hz9n46Ed5CsLn
+	 vUesZpaydnRlTvb7buPxOsMDLOd0+xtcQyqAoX7IKpMiS1GOcpLzsWxfKFC8swSIkx8MF
+	 nW4DauA49r5b4H956q0byoctVkUonYnK5QvHYL6cbuUk9e4Ow2qJGdQI5H26o7+KaQeqt
+	 SaukLTCXY2TYS9NwQGetIsoFzLABJJQdPU9mDDLbhrIjky9dTYVddO6h7aIi+sF0cPg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635574;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635581;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GVESLK5kfXF10dl2TFMwZ5ZE3qyYk9qeDhwZcwfPqE0=;
-	b=VeRfmwuQ32mSUsXl+NqPa4eXrLUNPJCi0hUafBZ5cdfdJfsAo1SbM28piYKApRhOjkjt
-	 isbI4uVTbuOQ/zJI/90BL6LG/acv2pdz0tiY9AUYptN2+BxyUByks1sVXT4yOBntF/WsT
-	 4QQao6DlOqoHrgXvUrCv76Y5oSx+QoeccyfhoCqtW34KeubY6Y3ojYkcM8f8ybMizIho8
-	 G3UldTgBj2xOSHzGTUCtYfVF53gsFmHbO/CZQaZfHrZyGSOSn6ObPIjLKzIdBlXtX0gSz
-	 nqqbKdI/MbJgPCwZ4Q0BKKHbEREMnd0iV0+XeYCm63lK6sBGuiWNHFDXK8anb0E9I6g==
+	bh=H2M1wL9jLsZD7oCM3XgDNQWT9XHvNtNGrZUTSzmjO0M=;
+	b=PYMpgQjQHkX+tOl6msn3YVkL/bkcpTZ9Epmj7yaApzVPM94meB+02hN9XNSVxgIJSR6p
+	 tyKt+kTQKWkGqZdMCFmMKrM1e4sdV6sdfFbNvrE4+CY+CDGtS6+mq846FkUTqVtRBAS1G
+	 lpnVOGIgU+YhrneZbQAr2q55R6QdeUycK0SCOA5P5Kst2wZBy0UKWNxCsWsR8DHAhcnus
+	 LI8df1bkaLNkqP1BfLY4p25AgjB4ylSqpHLuuZbhZnORCZ9pz5SRf73sVVV/ZAySB77qE
+	 P8gahLosXoHgyi8Ao9RQ0fklZoysVXstkqHkO8DvJ7QRTb2liH4LdoZbgk927DXuqwg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="njF/Iqvy";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Me15Zasx;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D32346070674;
-	Fri, 18 Dec 2026 23:12:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB7AC606B1E4;
+	Fri, 18 Dec 2026 23:13:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njF/Iqvy
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Me15Zasx
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797635574;
-	b=3Vp/+FgpLMk18IeFfN76/Uqj1IHWtpJ9q67QgFkY9GrRdBFYuDDd/2YOImiD8hHD7pvr
-	 rt2SuvQQkZEVSTOU0L3Mdc1THQEiglxZBJJ+GQxcgB7eSYp39INcMiHjIMCLQw4NEY6iV
-	 tHGLz7EpBbJuQedb+uXdqc2G4LPcFQH06LcMVwKv0fjAvWKtNR/sLvf9OgM6rnIzuT0cW
-	 DVSNAMyuDmgzY2DS9kElWzHFUJZzzLwAIRw6YBNynIm1Q8MEZ9ZwFxo0LGsyV0mX1Ksl7
-	 xMbUgMsYBV0VRvSDbc9E5jFVN0IH+PqUisNefI5VTIpFnThxTbiK2+YLT5CgudAVvoQ==
+	t=1797635581;
+	b=NPR0maKhqVlKZ5RIg5NoSVs1ROoTmdDR996vEZDHCPJgRBr0F1UHzbBl2k9wDNFgg9A3
+	 LUYzrPDwFF95joeQINsIlwAVQq7cUZuu0dwlqkaciHKc0/cBDVVc99HGYjKhkHBhck7rB
+	 8BmzzdMS5yLgN2xOcnM/O+jTbPKoWY7mXVo9EEhcO0LHoYHLMR6PahY0vamyjR56kCGOr
+	 WoJmy97wUEa6jjBbi3MTSppkkTte6eRLmLAUbhwdzmIsuvTnXYP6vF0nHCX2i75k0QWZs
+	 2cWFeRQOIZr+Dtd7T9JoZm56c5FJtra7Ut94cy/E4t5H11pNAXZZWigSGCxge7qyvJQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635574;
+	c=relaxed/relaxed; t=1797635581;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GVESLK5kfXF10dl2TFMwZ5ZE3qyYk9qeDhwZcwfPqE0=;
-	b=DKKkX1O4P9jeeCUBhdRxO30m7gkhi4daEN9kwOpccEReEVOLfTimUPOqflG0jE/5qgiE
-	 ZvOZiJinll6cMbBBpYWaj0YQRiyxVEVniH5gmCuGhLrGL4TRebKQ3qsFjeCjaqiCb2Bey
-	 1ZNnBXN7vBitkstNvFMU13KVjddA9Dx48vqXAsY5daYappuUP7UCvjDXtSapnchckc3KD
-	 4wNCuO8kJw/9aWUUTGJW+aCwdYsUhK9pRZ1OeVgyAkFeXeHyxGLz1mE9QDAGTFtNtxCYv
-	 v095RcWEAhjQmGipXFUVGAMEkj+AQ+YHmr/5g4uHpWcuKkq6b2GRcZmoUGVMQVRx9fw==
+	bh=H2M1wL9jLsZD7oCM3XgDNQWT9XHvNtNGrZUTSzmjO0M=;
+	b=Cs8DAyeSnxnRyJH1aiHLlyENBhr621cBs1T9gddKOypycVZsv7thr6/ntoIn5bgA0wDh
+	 yg+XQhOeFRqBW57oJ5rrTF2BS0P3pjp0a807SSuaRHMLbBs/nkYPFzAstBrrU91+Yr5sP
+	 9/zewSBivtwzhzMT3kksaJvBZsqsM0JNDveaTCSEo5MTME2VdhpE/XhH1elqZvZDyApzY
+	 PuQZZbS6ugnrHt2sikOzcphDgXqrOg5RCsER9Rj0hk/6D9RPhb4TtwHB/pGVlv1O3v2PK
+	 pe1mo0mnnxBorAbF0eH1RGV7eyW46isSPmEO7zL0Y+53ZEShY9vgTHc6KE4ri/eW2FA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BA2311F011C9;
-	Fri, 18 Dec 2026 23:12:40 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DA3F41F00AEC;
+	Fri, 18 Dec 2026 23:12:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635574;
-	bh=GVESLK5kfXF10dl2TFMwZ5ZE3qyYk9qeDhwZcwfPqE0=;
+	s=k20260515; t=1797635581;
+	bh=H2M1wL9jLsZD7oCM3XgDNQWT9XHvNtNGrZUTSzmjO0M=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=njF/Iqvy/WPZppKgk2SYSiB8eCC73T8+REfHb53DgdvY1p+8SP2WR6Rg/a+rBDe28
-	 EoXqbERedMpgyGYQyL3607N5k8ixCyMIPPsLYlnu8/RXAouZsL3PBJ+z2y1LJ+Ffzb
-	 qeOlDHFs2nzkG0GbS158UajJf72jfXd3BLoJqH9kz5xW1W5z3XTamme8KzZ/cvgQ2h
-	 /SdW1WfI68pgrNj6JmfDXiJBjzrAsEHtBSTK3VgXxlldBv4BbzZaMXHxzBIt/j+gF6
-	 Nj1SHoBqj22nHCx9qjNZYDGinI4/G7bL+NYYyLdBTVDDCnxldx9QCwt79KVtSeR+0P
-	 CJSaKvbA48hgQ==
+	b=Me15ZasxlIcEKpR0MIygjq75BYw2rXLKXbQ+xj0Wd1lgVQlhAXFXupwNV4KQGI6SX
+	 zz1fLeGml4GNR9XLsT8zD+asDB52lD2oV26qTVD8vukCa+T9D+43HUNiBeE0aPzOL2
+	 7orp9MvypUvoWRZJqwBKLbKCZ9OGySGJKX2/3DnOTbl5Qs4l6B1N+N9C2009Jd9uYu
+	 Qr74TTxJMGxvRBnboGaR5t5VdsWo7HsMqvvY9q3ZcGPWr18eisa9dBk7srdHBoCNVW
+	 YfUeTgatq4hjKqllF/J887mEYPgSJg5/yHrVIs8EhXqvefHmVX9wr/cMOQl66BK8n6
+	 7973l3raJEZZQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4F84D555F9;
-	Fri, 18 Dec 2026 23:12:26 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 649795561C;
+	Fri, 18 Dec 2026 23:12:28 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:12:18 +0200
-Subject: [PATCH v16 52/70] cpufreq: qcom-nvmem: attach the MSM8996 CPUs to
- their CPR domain
+Date: Sat, 19 Dec 2026 01:12:27 +0200
+Subject: [PATCH v16 61/70] arm64: dts: qcom: msm8996: add CPU cooling maps
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-52-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-61-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -117,16 +116,16 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
  linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3167;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1986;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=rFAWTRBZ/q9tiIg/Mc4cgjMoJg3eTZ4rfRQPAqWJvbY=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2/JJQvcc4ISNpFOx6KTa/YEXq9X8LUYR8w8
- ymqauetDgCJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9vwAKCRCLPIo+Aiko
- 1Ye4CACYutO1h0oZ4JZFGsV6KrlAmtaScjpCFQwgGw+qj9zL59X3i6Zw1T30ekMrpyay1QUdh92
- TcAW/0NGvYf+IK1WXuRAASKRiCLUKyX1PynNe+FR7dKPVsE1nqOqypewBGfXuoXmmTP0YMuVQ+x
- Tq0kWJUMpK7DxoKmH7cGUZyX1EHJwVEEpleBuqzqx4Q/Z/17IG8M2qnswp60sy0iO6QFtRiEHVW
- pFtP+leq6DvXe+wV3i73b/x+4+r9bLuKGh1bjjvDH7+tRB8Y4ooF2VH3wmRUKzBXUHz7Fq1zw/g
- Sv8WX6Lb1qFJBbALtO75yFD5a/KF1Zfa50J10yarPU2PSlDJ
+ bh=WVqycHwS0/wok1AZ1WfSZtN08dfMgaJY7Y2x5m+zY6I=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb3E9XeCWD7ZZznbclm7Gx/WiW4kHbv2rGkme
+ ueds3H43XGJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9xAAKCRCLPIo+Aiko
+ 1VvnCACfGi9SASxYbxha2IaagutePhjTG4nkkLa00q7/MlpgVz/IXQnTyCV/eHHJNRagk2ezHmg
+ R0HG5JbwIz3h3iNnHxqVj+B1E7KCuXRFYi3y5qvbePfMi6AmDBh64aWQhX8qzBITC+rZ6tIr6TG
+ x+LaYvJsLBDvXIWIgzAL1IBTlFZhZ/MbrrbcEKtj7DqLWgrdkDnOmBG03kB5y+KIFwt/SGRiQel
+ cxVz/FqeRgrL+WgLTrqIYCC881+sm4avlFVXDNQn2y9lJ9THoo9Xjvz7MV5xcin98mOnGELuFsN
+ elWg8OJm2TYcuWCzOOK+aUOETRmGZtBD+0SwKqCTQeAh8khq
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -137,81 +136,81 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The MSM8996 CPUs have to vote the CPR level of their frequency, but the
-driver never attaches them to their CPR domain, so the levels required
-by their OPPs are not voted.
+The CPU thermal zones have passive trips but no cooling devices, so
+nothing slows the CPUs down and a sustained load on all cores runs the
+SoC into the critical trip and a thermal shutdown.
 
-Attach the "cpr" power domain on MSM8996 and APQ8096, as on QCS404.
-Existing device trees don't describe it, and attaching it by name would
-fail there and take cpufreq down with it, so skip the attach when the
-CPU nodes don't name their power domains.
-
-With the CPU operating points requiring the CPR levels, setting up the
-OPP table defers until the CPR driver has probed; don't log that as an
-error.
+Add cooling maps throttling the cluster of each zone at its passive trip.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/cpufreq/qcom-cpufreq-nvmem.c | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ arch/arm64/boot/dts/qcom/msm8996.dtsi | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-diff --git a/drivers/cpufreq/qcom-cpufreq-nvmem.c b/drivers/cpufreq/qcom-cpufreq-nvmem.c
-index 3f933a434526..809fb2565017 100644
---- a/drivers/cpufreq/qcom-cpufreq-nvmem.c
-+++ b/drivers/cpufreq/qcom-cpufreq-nvmem.c
-@@ -55,6 +55,7 @@ struct qcom_cpufreq_match_data {
- 			   struct qcom_cpufreq_drv *drv);
- 	const char **pd_names;
- 	unsigned int num_pd_names;
-+	bool pd_optional;
- };
- 
- struct qcom_cpufreq_drv_cpu {
-@@ -446,6 +447,13 @@ static const struct qcom_cpufreq_match_data match_data_kryo = {
- 	.get_version = qcom_cpufreq_kryo_name_version,
- };
- 
-+static const struct qcom_cpufreq_match_data match_data_msm8996 = {
-+	.get_version = qcom_cpufreq_kryo_name_version,
-+	.pd_names = (const char *[]) { "cpr" },
-+	.num_pd_names = 1,
-+	.pd_optional = true,
-+};
+diff --git a/arch/arm64/boot/dts/qcom/msm8996.dtsi b/arch/arm64/boot/dts/qcom/msm8996.dtsi
+index 23aedd4f237d..a997553f748c 100644
+--- a/arch/arm64/boot/dts/qcom/msm8996.dtsi
++++ b/arch/arm64/boot/dts/qcom/msm8996.dtsi
+@@ -4753,6 +4753,14 @@ cpu0_crit: cpu-crit {
+ 					type = "critical";
+ 				};
+ 			};
 +
- static const struct qcom_cpufreq_match_data match_data_krait = {
- 	.get_version = qcom_cpufreq_krait_name_version,
- };
-@@ -556,13 +564,15 @@ static int qcom_cpufreq_probe(struct platform_device *pdev)
- 		if (config.supported_hw) {
- 			drv->cpus[cpu].opp_token = dev_pm_opp_set_config(cpu_dev, &config);
- 			if (drv->cpus[cpu].opp_token < 0) {
--				ret = drv->cpus[cpu].opp_token;
--				dev_err(cpu_dev, "Failed to set OPP config\n");
-+				ret = dev_err_probe(cpu_dev, drv->cpus[cpu].opp_token,
-+						    "Failed to set OPP config\n");
- 				goto free_opp;
- 			}
- 		}
++			cooling-maps {
++				map0 {
++					trip = <&cpu0_alert0>;
++					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
++							 <&cpu1 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
  
--		if (drv->data->pd_names) {
-+		if (drv->data->pd_names &&
-+		    (!drv->data->pd_optional ||
-+		     of_property_present(cpu_dev->of_node, "power-domain-names"))) {
- 			struct dev_pm_domain_attach_data attach_data = {
- 				.pd_names = drv->data->pd_names,
- 				.num_pd_names = drv->data->num_pd_names,
-@@ -631,9 +641,9 @@ static struct platform_driver qcom_cpufreq_driver = {
- };
+ 		cpu1-thermal {
+@@ -4773,6 +4781,14 @@ cpu1_crit: cpu-crit {
+ 					type = "critical";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&cpu1_alert0>;
++					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
++							 <&cpu1 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
  
- static const struct of_device_id qcom_cpufreq_match_list[] __initconst __maybe_unused = {
--	{ .compatible = "qcom,apq8096", .data = &match_data_kryo },
-+	{ .compatible = "qcom,apq8096", .data = &match_data_msm8996 },
- 	{ .compatible = "qcom,msm8909", .data = &match_data_msm8909 },
--	{ .compatible = "qcom,msm8996", .data = &match_data_kryo },
-+	{ .compatible = "qcom,msm8996", .data = &match_data_msm8996 },
- 	{ .compatible = "qcom,qcs404", .data = &match_data_qcs404 },
- 	{ .compatible = "qcom,ipq5210", .data = &match_data_kryo },
- 	{ .compatible = "qcom,ipq5332", .data = &match_data_kryo },
+ 		cpu2-thermal {
+@@ -4793,6 +4809,14 @@ cpu2_crit: cpu-crit {
+ 					type = "critical";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&cpu2_alert0>;
++					cooling-device = <&cpu2 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
++							 <&cpu3 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		cpu3-thermal {
+@@ -4813,6 +4837,14 @@ cpu3_crit: cpu-crit {
+ 					type = "critical";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&cpu3_alert0>;
++					cooling-device = <&cpu2 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
++							 <&cpu3 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		gpu-top-thermal {
 
 -- 
 2.47.3
