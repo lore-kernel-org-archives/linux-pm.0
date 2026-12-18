@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797635548;
-	b=K7Y/cZt8lJK3K4sVH6qBDj0E43mDIAkbDnmIvNZmoZJP0b3v8rdLLSnv8irVdoqSb4d5
-	 +tCjG/Hz45YP+u5ionDcIlGlfyKmRnBarIwz8R+ts/F7ujv92AgvBXmZBHocwDGFLUyeu
-	 9JGqzgFoC5Css3b/XcEiArH/9norSBVeK7jIGJGDUbuMKQKnc8KsrduYZYtVWGoBaiege
-	 1qCOB1NKTp6GQqXVSK2p/KSGXNtjhOIG6l4T2yEp8lcxCdi2NLHHf77KM3ljZhHfZHcf2
-	 Evq/aV7/FNhiE4ViMSCiCCvJNeViPAZ2pn5oEWtkPR/eR5KmdHr/QpT2pRgf4A/6pwQ==
+	t=1797635553;
+	b=rkY6oQoyDtvm0hXxLD5cNKch4FBeJinOyQgbZgqeiOgG/IlEb9ypS/dOqH1yGZu7df51
+	 pdgOf7kU7CAuQsZ+ztqDXohy+dSwpePVBGGIN1CGNdmZee2LQyQCIgbUaYiRjV/bxX9Qp
+	 Z5/y5OIYFhTIeq8bV3WSYwpRAUTpJkLh7ccisL28idqaZBX3HT2ckgMhYxFUImJTb47X1
+	 cy8G4OjJs52vEZovLg07sl1JC7+QxsXn/eM+tE3W4kFmja1a2eBSaFga/7m1/Eh/U/O16
+	 xTN2MjVLV7TX2vud9gBBvW/ayewoLqQJkLJeOBrkRQenGlmWNdE2+xSzGWsF0abmd0A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635548;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635553;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jL36QcDFhycNanz7qiKDGmXN7t6TLomNWgMfICsibPE=;
-	b=A9SEA7eLO+igRmci+hkgVU7VPfyzOjc1y7eAzfylQKxgclf2teNAvUrp6ek9+YKAV+ss
-	 cyNp7mmHyIIv7jIb7yTSsMfc7SerkdcmvBGipOt0PgfbnEMyii3WF6xDb717QqYEJnyZJ
-	 QnA3K+mL1jahFcS+jmAAi6bf/41LrokwcqU+l7lG5BybAYJmFrSV2L3mp30I3299cVlEU
-	 0sJFAgEz/2sVe866the1OLirz9NDa2CYRJ4OscaHIFwzQ9CVhZ3zH+cBcfSyqI19/cZVo
-	 Z9XESnRLwv3axdmssYQ8j0Mw+8UE7vO6SYGys9Vhx8Jjx4bIf1Q6CGVy2TzPwb/ETRw==
+	bh=9hz9SEAX3JGwXqCC+8IxhtS8k5/IOrxnRiYNGUuOuyE=;
+	b=qiR14fR79HG9d9Zt82Lz3YCV9C/Elbp/tSi5u35ztDTtmtJnRe+x+rGa9om5iNA8V2x7
+	 rqOEcWo/LxRO0JECef9Vk/N9HsYOt7VtegptCKABrA5oUd/5gA4tuwB0A2Kq/uYB/7gZr
+	 Ect37E5UwuMTBegK1fnrwS5aGwl4YhWKTJhrYTXLixasQplBAgfAHupQoohvBOYfHhN6o
+	 vdx4oG9Jlmm1NQCjSLcmnaq64BD5iK3l3hz65YunYFPRHrUGxGeeIlNvdvdXzlsd7r8r1
+	 eI4r3baVLK+tqcghXDfhPaDOtWzqsNey1yuh4s3E9IDkFw/h1eAtLJ+Qnp10QUmmq9g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hwJ+b9o2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S/19QOt2";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02C9760A2623;
-	Fri, 18 Dec 2026 23:12:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58D6F6087630;
+	Fri, 18 Dec 2026 23:12:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hwJ+b9o2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S/19QOt2
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797635547;
-	b=L2RNaAebAh488aDFKNgRTwhikp1554+lpOT9YqyYFzsAEyqAFBEf0r1z8nnT3OG1agM4
-	 7xupqPVAvau6Iofh1Gj8AUox8F0wNAhq3zZ0S4eG7mihPbH8C8kEw+Dsjs54z785Zb2ga
-	 ZFLIi/BuTQzvMbk0OZ81mjHSNBQX/Kh8iwOUvTUEEpXMjI7uVT32VRgyG8CMPYfzFxATM
-	 8Ldq+5x09iXHKIoluhy/JHfdksd2+H43ln9ZVuQ20hVoj3U84qoyA0776cAX1WZZnI/yd
-	 jBzNJNZ6XsrJULg2qVzRMYsAe9TxbYkkCSpnpYTV+JaT7AgFfk2YA415YutFPhwlW6g==
+	t=1797635553;
+	b=yXArr9vJmXaQFxxofLk2xIutUP+h3hO9h4m27FmGav3Dra338AyyVMs9nZK4dsX0w19R
+	 cNZsxz5x79BKWXjbHPT4YJpBVujiitl8PmVERKEeGlaDoq3sHPWb46x1V92l9lGw6+hG8
+	 +fT5yMMbwoxyN4lpfUSenNYX0zFnVfH4kaa0WF6ES4KzgGZM3oATWbqjCynZXsPXevJFY
+	 IUPUh+dxrJO7zHdFxMyXigiC0m+sxpZ55g03eoeIljPvxu5m54FqJos3swK2Afg7DnZsg
+	 JbSqWYlokXCLdvWvBgq7n+5vJJI3gFhtyxnn4vjqn8J9dLIe4+B26BAYG+GKtjfHIxA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635547;
+	c=relaxed/relaxed; t=1797635553;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jL36QcDFhycNanz7qiKDGmXN7t6TLomNWgMfICsibPE=;
-	b=1jvgZ1MTaopSreng3HN+8kYEJPkgVotHjIEnXOAt3d3AXj2Fn8j5v2khjxhSWRPVMw1J
-	 XCWxGp8cA3nk3P/hREpalnEUClzh+LIjzavGmcqw2FmsMmT2a3dLZiZLcC1aK/yf/SjfI
-	 79ix8LH6WP7eUKrdEbnRz7exSG20UscQjsTGmhT5Q7rvf1wVyjtemtEQ9CjvXmCBebrTA
-	 +PlhHPhlGDoCUStHo85I97KjPjxZwb3/S+yoY73SjvqIMpZuuLt4k7O/T5TFIB7aLFK6u
-	 u4jiGzQCiBxqyD4mwOd59EOU8+6k5RBCboV9jqukWr5iJH9MuxwGR7SQ3QSSyCkGHMw==
+	bh=9hz9SEAX3JGwXqCC+8IxhtS8k5/IOrxnRiYNGUuOuyE=;
+	b=1V5e6uc6cdEdPYNhiNbFpKu5qdgUskRo7eVl3LoiSjvDksWCm/vwtKvURTFlWcoeiQe8
+	 8+YKWFEs/W1+X+ddJCvByLNtVlzIFtPqXOE++/DHAc/yxPNMVP9+9wL8mkeQm6IiWYVoh
+	 5esJsghxa11NTJc0qQkPjjSaxB7UVo8KIbE2qP2GQdeWA0asAPIv45+JDysNGMcUlIK/x
+	 yD1fuNLa+LZuIT9eTS4YDkcQdrPgCaOMtugaBkMoWJ0H6LtbnQRZ7fE3wz8PXhDGT1sJK
+	 /B1MfY0IKTF4Mwhdk+278QVJbtCA4URwupnpBxdjz7ortXE+odVvwxOyRn7RX56DF+w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 253E71F00AE7;
-	Fri, 18 Dec 2026 23:12:19 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A379A1F000DC;
+	Fri, 18 Dec 2026 23:12:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635547;
-	bh=jL36QcDFhycNanz7qiKDGmXN7t6TLomNWgMfICsibPE=;
+	s=k20260515; t=1797635552;
+	bh=9hz9SEAX3JGwXqCC+8IxhtS8k5/IOrxnRiYNGUuOuyE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hwJ+b9o24KRJemW2aZvPWEM2GofBuUYaaYKwfhUpOsHwxlYRQKTosKoJz2EQAhPBd
-	 NeLOEjU8JXFvby7xqYHNw4MhGPF0JB/XfD0kVHaWlPv+k941fyOlNZ8210PgYZItK+
-	 lPS3ZUKYC1+Cm6vXmYdlonjhdF8GAMNRb+vrV+ykhUbLtn7ZW40fLhKqyC1E4R22ld
-	 X8yu5wiUe4zClo34f8UzBu2W0rO/lKRC3ggpPrQ5Bnp2yeK1lXDHaBYt0PVBuDuh6p
-	 HDeevx5PGB4UAXZutYMyZ0jDbkkq0fhLITZb9G3gzHIIf14Q8e92UdYIuCdHTsq9Yf
-	 naWzhOtzl252A==
+	b=S/19QOt2ymSE7BblX+moS9SlHcTm1Okz92iAr/tBr7YCKyk7uC9zWPCZlkiK4llyG
+	 O+0VPJhDBHS9QH5+MWSxFmXrZyU9wQSnXeXs66Dy3dw5Apf/2lJMPF+txZChWtBOHC
+	 m0Q+RQfyv6E7UEeTZrg+kPb6KG3KUMFdlfCvEzNQZFxaig3XmTtAoA6Gh8YJ83n8P7
+	 GxQMn3lwqNgXFg0chu5ihe3Mq3UY6kUJwOHHfLhfcoTsp7ln1X3GUh4W0s7PJ/wlvx
+	 OxaDE7WB08pTHYY6TOvEswEXUvnPnvG8CVFDYazYnLE/+895A0T9I+hmM/ZMsyVc7f
+	 xyZzmh6AgPNpg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5EE8855578;
-	Fri, 18 Dec 2026 23:12:18 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3051655566;
+	Fri, 18 Dec 2026 23:12:17 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:11:44 +0200
-Subject: [PATCH v16 18/70] pmdomain: qcom: cpr: Constify the ACC register
- sequences
+Date: Sat, 19 Dec 2026 01:11:39 +0200
+Subject: [PATCH v16 13/70] clk: qcom: clk-cbf-8996: vote the CPU rail level
+ of the fabric rate
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-18-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-13-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -117,16 +117,16 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
  linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1304;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4804;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=AUt2UEoNEQix6oYFzZtdhejVmuV5kTRhY8/GSO8ziPQ=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2t3Xk7/SgLGgn0QmrFfcgNp47Grix/dJiLW
- uqzRUvT0NqJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9rQAKCRCLPIo+Aiko
- 1Xs/CACZ5z2J1ZUTL/97GW415YD2pJm3hLToRrhMj5Y/BOaU4qbOUUnzxP2QE7bvAIN/oHHpqvC
- bRR/mrCO83TUpOI4qGZskE/Dfvs6I1Okaj/QBufwHkjoyAmEcGHdQSVw69BVXyaMm3l34cij3mJ
- OOXUrJzdFHWrgbCZEtt0rn6tZ6cj/zWkoZPBX3XxYseqeoIAAESALbzHyfu4r//xPw38+JqTa/E
- TV83AmVh1DGTejQTiNzkHUlT6lyvPDq5s+eLxrKMpqUwyooEEr7YGILXMZZOGVm3fjkLyyU8ffc
- 2qdTyuDSGqHNxsPP7H7Pj3ye2507guht1Z8oDE++mu4o1rNw
+ bh=ajRsRfmnqDX9mPgUV8veKpSZ4q9gtQQt1qsyfaiTCWA=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2qBDwee9wCC2uy00+64QLi8slvMf1g52cgV
+ OwkNTvaKuaJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9qgAKCRCLPIo+Aiko
+ 1T0+B/wJ/QwdSf3rw67CmLTkrkkVNi8e4VmBZVkN0XGM+EYIPNcwpS/qlTojRDEi6fwOS7qKsSe
+ LqZUOpvFO1bLpHhhOOobyVIm+TOOxZ5bh+BNuI0rlzS7frPS9qe3xL+qwTP+flBMVXcXHTnqwuo
+ KVHQV8McV6slpQp9871Fcj7JazfnOn62ABlmnC+8XJFChIqih2Fv9fSJDdzFR06yngywf/iLbez
+ Hh9WExNAuPcY/JGONyp1dUqiRXoviJ5PVJJAboCs4MYNva5n7fLykk7cxRwl2Yw5lkYo4Mjj7k0
+ uAf2E+xM+AwsAdJ6GPuUbzziBmW92EkmRwrkQaNJWsjo80je
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -137,47 +137,177 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The ACC settings are static configuration tables that are only ever
-passed to regmap_multi_reg_write(); make them const.
+The CPU bus fabric runs from the CPU rail, but nothing tells the CPU CPR
+which level the fabric rate needs, so the rail can drop below what the
+fabric runs at.
+
+When the CBF has a power domain, vote the level of the OPP of its rate at
+probe and around every rate change: before going faster and after going
+slower.
+
+Not every part runs the fabric at the same rates: speed bins 1 and 2 of
+MSM8996 stop at 1305.6 MHz, below the rate the PLL is started at. Filter
+the OPP table with the speed bin fuse and cap the clock at its highest
+rate. All MSM8996Pro speed bins share one table, which is not filtered.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/pmdomain/qcom/cpr.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/clk/qcom/clk-cbf-8996.c | 127 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 127 insertions(+)
 
-diff --git a/drivers/pmdomain/qcom/cpr.c b/drivers/pmdomain/qcom/cpr.c
-index 7a2559db2c7b..d49bb286d7c2 100644
---- a/drivers/pmdomain/qcom/cpr.c
-+++ b/drivers/pmdomain/qcom/cpr.c
-@@ -188,8 +188,8 @@ struct acc_desc {
- 	unsigned int	enable_reg;
- 	u32		enable_mask;
+diff --git a/drivers/clk/qcom/clk-cbf-8996.c b/drivers/clk/qcom/clk-cbf-8996.c
+index 1bedd14aa3b0..3a4de1d8efdc 100644
+--- a/drivers/clk/qcom/clk-cbf-8996.c
++++ b/drivers/clk/qcom/clk-cbf-8996.c
+@@ -9,7 +9,10 @@
+ #include <linux/interconnect-provider.h>
+ #include <linux/of.h>
+ #include <linux/module.h>
++#include <linux/nvmem-consumer.h>
+ #include <linux/platform_device.h>
++#include <linux/pm_domain.h>
++#include <linux/pm_opp.h>
+ #include <linux/regmap.h>
  
--	struct reg_sequence	*config;
--	struct reg_sequence	*settings;
-+	const struct reg_sequence	*config;
-+	const struct reg_sequence	*settings;
- 	int			num_regs_per_fuse;
+ #include <dt-bindings/interconnect/qcom,msm8996-cbf.h>
+@@ -207,6 +210,126 @@ static struct clk_regmap *cbf_msm8996_clks[] = {
+ 	&cbf_mux.clkr,
  };
  
-@@ -1393,7 +1393,7 @@ static const struct cpr_desc qcs404_cpr_desc = {
- };
++struct cbf_msm8996_vote {
++	struct device *dev;
++	struct notifier_block nb;
++};
++
++/* A rate above the table keeps the highest level */
++static int cbf_msm8996_vote_rate(struct device *dev, unsigned long rate)
++{
++	struct dev_pm_opp *opp;
++	unsigned int pstate;
++
++	opp = dev_pm_opp_find_freq_ceil(dev, &rate);
++	if (IS_ERR(opp)) {
++		rate = ULONG_MAX;
++		opp = dev_pm_opp_find_freq_floor(dev, &rate);
++	}
++	if (IS_ERR(opp))
++		return PTR_ERR(opp);
++
++	pstate = dev_pm_opp_get_required_pstate(opp, 0);
++	dev_pm_opp_put(opp);
++
++	return dev_pm_genpd_set_performance_state(dev, pstate);
++}
++
++/* Raise the rail before going faster, lower it once slower */
++static int cbf_vote_notifier_cb(struct notifier_block *nb, unsigned long event,
++				void *data)
++{
++	struct cbf_msm8996_vote *vote = container_of(nb, struct cbf_msm8996_vote, nb);
++	struct clk_notifier_data *cnd = data;
++	unsigned long rate;
++
++	switch (event) {
++	case PRE_RATE_CHANGE:
++		if (cnd->new_rate <= cnd->old_rate)
++			return NOTIFY_DONE;
++		rate = cnd->new_rate;
++		break;
++	case POST_RATE_CHANGE:
++		if (cnd->new_rate >= cnd->old_rate)
++			return NOTIFY_DONE;
++		rate = cnd->new_rate;
++		break;
++	case ABORT_RATE_CHANGE:
++		if (cnd->new_rate <= cnd->old_rate)
++			return NOTIFY_DONE;
++		rate = cnd->old_rate;
++		break;
++	default:
++		return NOTIFY_DONE;
++	}
++
++	return notifier_from_errno(cbf_msm8996_vote_rate(vote->dev, rate));
++}
++
++static int cbf_msm8996_set_speed_bin(struct device *dev)
++{
++	u32 supported_hw, speedbin;
++	int ret;
++
++	/* All MSM8996Pro speed bins run the fabric at the same rates */
++	if (of_device_is_compatible(dev->of_node, "qcom,msm8996pro-cbf"))
++		return 0;
++
++	ret = nvmem_cell_read_variable_le_u32(dev, NULL, &speedbin);
++	if (ret == -ENOENT)
++		return 0;
++	if (ret)
++		return ret;
++
++	if (speedbin >= BITS_PER_TYPE(supported_hw))
++		return -EINVAL;
++
++	supported_hw = BIT(speedbin);
++
++	return devm_pm_opp_set_supported_hw(dev, &supported_hw, 1);
++}
++
++static int cbf_msm8996_vote_init(struct device *dev, struct clk *clk)
++{
++	struct cbf_msm8996_vote *vote;
++	struct dev_pm_opp *opp;
++	unsigned long max_rate = ULONG_MAX;
++	int ret;
++
++	if (!dev->pm_domain)
++		return 0;
++
++	ret = cbf_msm8996_set_speed_bin(dev);
++	if (ret)
++		return ret;
++
++	ret = devm_pm_opp_of_add_table(dev);
++	if (ret)
++		return ret;
++
++	opp = dev_pm_opp_find_freq_floor(dev, &max_rate);
++	if (IS_ERR(opp))
++		return PTR_ERR(opp);
++	dev_pm_opp_put(opp);
++
++	ret = clk_set_max_rate(clk, max_rate);
++	if (ret)
++		return ret;
++
++	ret = cbf_msm8996_vote_rate(dev, clk_get_rate(clk));
++	if (ret)
++		return ret;
++
++	vote = devm_kzalloc(dev, sizeof(*vote), GFP_KERNEL);
++	if (!vote)
++		return -ENOMEM;
++
++	vote->dev = dev;
++	vote->nb.notifier_call = cbf_vote_notifier_cb;
++
++	return devm_clk_notifier_register(dev, clk, &vote->nb);
++}
++
+ static const struct regmap_config cbf_msm8996_regmap_config = {
+ 	.reg_bits		= 32,
+ 	.reg_stride		= 4,
+@@ -324,6 +447,10 @@ static int qcom_msm8996_cbf_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return ret;
  
- static const struct acc_desc qcs404_acc_desc = {
--	.settings = (struct reg_sequence[]){
-+	.settings = (const struct reg_sequence[]){
- 		{ 0xb120, 0x1041040 },
- 		{ 0xb124, 0x41 },
- 		{ 0xb120, 0x0 },
-@@ -1401,7 +1401,7 @@ static const struct acc_desc qcs404_acc_desc = {
- 		{ 0xb120, 0x0 },
- 		{ 0xb124, 0x0 },
- 	},
--	.config = (struct reg_sequence[]){
-+	.config = (const struct reg_sequence[]){
- 		{ 0xb138, 0xff },
- 		{ 0xb130, 0x5555 },
- 	},
++	ret = cbf_msm8996_vote_init(dev, cbf_mux.clkr.hw.clk);
++	if (ret)
++		return ret;
++
+ 	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get, &cbf_mux.clkr.hw);
+ 	if (ret)
+ 		return ret;
 
 -- 
 2.47.3
