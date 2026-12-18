@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797635569;
-	b=5V0j1uM3YOIoKBGR3A7/YrMZHBm+2EZoWzpiq60CU/esG6ZzQW59PWVnCPrXwNakwCjS
-	 eKieYr6q96ix8ChWHi54Co8YUvB5X54A+1A5oFxL2kLco2gUOL//uSYfh3I35pMOyAK2+
-	 /de3JrhGN65dOKcV5sbK3bt4mEp3y8BVvIplydvH5w76U12MUqGOzg43sRQpiENCVSJQ8
-	 0q2lmO4Z/R7sshCR55+iLTv9+022vt+zefurVwjrJd6ica0d1Dr9LhDsKD5k5AkTMHTfv
-	 /dmhIIM9u4shfJi4+wzreUZ3t+JV8E6cI2WxxaBXPb6chpIL4yWFYbksvhmz8MS2U5w==
+	t=1797635582;
+	b=IskyvtqmloYqOacetgmU5XmZPsRAfY1498YhT1zfxl3gsZeiN+Az1O5r9MsxhAVz3RGn
+	 bplWULJxXg1Cch0XNQ8YabCc/KY02htR/AMqmOjA/Y6e/X/o3Pr3Yg/oLouEXz7hkEj/b
+	 X6ZJN0qd2BRzqEZHve56V59sUzXhQRETDXtI0RMd+NNA3AO6rc8ONoHuCTe+L7s4mfgfP
+	 VLn6IZOU3a9GDKffWyArwSMVBkmpWhCM27Mnt5FYv6BupJ7k8D0tk5qRt02NRUZoGcYkA
+	 qjsJKbtGiSvcdZ3mIMBFwfSLhat3NTPuuv56/1HtVhHYxiH85NHrm2/RShKI+BpsY+A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635569;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635582;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0ijep1juV/NrkuY1vRLdGbZlSXxAJ7jrd9/Ja4edoFI=;
-	b=cwyqpuz9XMTVmW6HDvmis34w55qzGuQINYHFASDoUoLo98iK/SmJXx2E8Qe4s+kWBROA
-	 p59BxhDwq+jwJsfAe6HT00BgJ18zTrY/xtIpXLamQDl682q0NqkJlBu5ABJYmo3hPsOZF
-	 n9wn3/RLGNDxheWk3+O73zI4Sv1DMOF6S2Z+bjmrvly1Bizw1aKwgOXSoriNB80+b1L0H
-	 X3iZ0hbglJh3wuVyekZYeJnCzjSydXSApuM/FcJ9EYhjfhQHOyqGIE44xDmy8YQAXozN4
-	 7G4UBr+Nj2hvNLycCiehb0/ascqr6dO5JZALsvHPIK5toQQkehysqhwJqlgO5mKLVGw==
+	bh=FOfvXw5KH2QMCSuBuj/TaLftHVlA0MtBu97rvB7pZS0=;
+	b=FVDFl72VNHKhMQw129pLMvMH8nLpkkQYNasRQjC5swzgVxy9Ddpq6p993g2OymRjJEIa
+	 mdui5p2Dnr1/745cQrme9b3O7AIZ1XtcPuc8QqHAQiGUcIEe4ATckwZRw5iYYxAmBu5r4
+	 mVqkKdXAtCGL5YytRd8sgMVl45SkhlKDyN9y06qqisQ+bQOnkIcEZeDPB8IghPupTZPCT
+	 ckq1HwqCtUcTsfqYm3IPwf0MyjAxRWejI2+mKVHB6NFDvroVUpdLtGF0FV27V+pog8pQU
+	 x/HCgSABx9/2hhdeRugAU3jKB6Wyc8LFhlL9YhYsC4X9yskOoEG8CM0T6ILRym1CSfA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YplxfUvg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I57+7pdx;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4560606A6AE;
-	Fri, 18 Dec 2026 23:12:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A55666071440;
+	Fri, 18 Dec 2026 23:13:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YplxfUvg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I57+7pdx
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797635569;
-	b=sfj0ZwBhBYZJuzRAViSr2fviRf9h3cVhQmAxJyCazBWY+kWzMxuKonb1IWpJ64C9MXyC
-	 eGyAmsgTUIep17TP3/RiLHrmo2mlayfjZsGyP3Y8TG0hm+lSWjTSUPjhhRfxB/nM7al/P
-	 LhNCMH5By0MUYRudXdGoTdrg+ltd0HICNFPrNlfg8QjdIQ4ra5cpSYeKfLfAZPs+OB+kE
-	 SHU1gxXHKPQoX5FNd7nKAyRW1QaCOAHxRqJpss7YH7kzDrNzHEdxQgaHC67cEdfhE0KeP
-	 JkSO1LSN/7+I5HiXhBShRNRGFJWdIGoLcede/zC6jhqeYu9u3lSNaxhp/OJGhPBmeuw==
+	t=1797635582;
+	b=b7vdAB3qJAT1PuOrxJyi3aboOCcIlPH+pRyVlgngu+IaJna+I7AechFKI3I155I8dK+c
+	 dfs5H+Po+M1+GCgLkBa4arBsN24HswxrM+pTu9/SfI95VzSGnZbsNfjEKtEuCwUAxEFsZ
+	 Op/Y0f2dw6B0medjafXHXLBwRLpTKR8iFzMXKf/VhMIw0iVk5qPq41keIxazMWQPt4Oi8
+	 ZWgsw5RWb6W5K35AUe6y+Hjao5jtoFBr0b3JC9rY3n8stfldKNurkFcQ/cBxVmReT+PHO
+	 eR/FfaE6hdDYfB2QAKwUznE6JLdY7w28BuIZlG0O9fCICMfQx5Y/FNdLUmBODdel/uw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635569;
+	c=relaxed/relaxed; t=1797635582;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0ijep1juV/NrkuY1vRLdGbZlSXxAJ7jrd9/Ja4edoFI=;
-	b=hMygyF26mERwNU2tEcfhTJGsU0m0F6VhhIDtp7NMC74e/VySPwYxKdd5V/ffwJfPpZjV
-	 oDzwzonW1iS5B4ykdrhHZOLYkA2HT82dM8SzcE19GyVKUze0aS8Jx2ijJIsqQ7oGuD/15
-	 ONjww1Am7mzwX9jFrq9EFG6HKDz+bjOVt0nkokX5VyNtlpETxhlJ4eoenQ0FVmlQLAnPm
-	 vHG6zKtdNG5/0QGw/VuUer4urNxA8KpoETlbDtqZbSgfbLxsC5SbBDdKCiiKFA9ve3KH5
-	 PcxfKev7e6AiWep7kvNiJoUIKiIpiMh2ub1IUPb3fennofirjq6p1Yd0QoD/dZSeFMA==
+	bh=FOfvXw5KH2QMCSuBuj/TaLftHVlA0MtBu97rvB7pZS0=;
+	b=T0Fs4skdMmZZeOLq870F3YTEVbdD2ih3Fqho2a9vMURn36RUD64h9TTYUIJc/XcSD+c+
+	 J1MH3xDL7RdpUMtwuQ+8koNCwEbujFUkn1E2C1NukItpz3zCiUzuEO4iBmkju02lPTCJ5
+	 ivT4uEFepkFr6ZQJ5i7HEGbFIACbbGaB91uR78K4HMGksUVwTDJvIWw9IWfLs1Ubq4hH5
+	 16l0Pil1Gfa1WPpegXAQYUepsvxffYSiIZ9Xrqra7wz+w3tRy+2MZo1bTXQIg8LE+lx/O
+	 X2l76EqN7pupmvZW6YAtxrRZBhbT5YjVz+NBNQP9ZNAbQxOAMf6Q/WexakOGc99Kpzw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7FB731F011C0;
-	Fri, 18 Dec 2026 23:12:37 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 109091F011D9;
+	Fri, 18 Dec 2026 23:12:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635569;
-	bh=0ijep1juV/NrkuY1vRLdGbZlSXxAJ7jrd9/Ja4edoFI=;
+	s=k20260515; t=1797635582;
+	bh=FOfvXw5KH2QMCSuBuj/TaLftHVlA0MtBu97rvB7pZS0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=YplxfUvg82YlRhbIlWHO1PtRWcNsQryc0Y3KJXQgFHF04SWeZBKnK6twPNXxQUOR6
-	 6OfOpWwHktRzL6415F25kwjeOhDpDOlUvIvfmpC6feeagyySjzjB62DwiHpF/YEllX
-	 jZOLV3Pp+zVBjjuleT/5Mx9zfxswTNQG/QGPpVUU8FQ/Dm5uwwIZ2RicCk0AoSQYJ5
-	 Se68BwVT4vcOPVKL1ZvV3XAhbGskBe9wArB7wqXD6pG4Pnn3ajF4f4hAn6edfCsQqt
-	 p8XM78v4GuA7IaEL9AK0IB5C5Uti0d/DhTvs0tAbgA82VKem8NzqgpjtbWacqA6l66
-	 G47ysg7rXd9gg==
+	b=I57+7pdxqfX0XpiYcY1bzJ0OUgadIT559ZQZVrl70o5S7cigCoXAUPesALCoYEDLs
+	 f8JJPGAquaQ9SX+HDWYW3aEpv1cCySslhT+XnfMXC/F0lm/izL9jVHllYSAjsWw/zM
+	 IMyQPV6H+QymnxZwSjJrc6YkTlyXsQFYdQ5vZDRwT9829VIPLWWc5oZibLr5/tXtYq
+	 IPdE2AXJ4ciPi1RFWxWVRCa0dYjW7/aXRnQbmn5zJI/hZrqGuQPYzzX2wqQ+3p/F1Y
+	 GyVU5OgwXGqqnh9kS5MXDlbKjjZyXP9WJVcmuRW4zXTA60vujpyXCo4Ardwmv/4E84
+	 aJG4PJwpGdsiw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BA2AB555DE;
-	Fri, 18 Dec 2026 23:12:24 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 97DEB5561F;
+	Fri, 18 Dec 2026 23:12:28 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:12:11 +0200
-Subject: [PATCH v16 45/70] pmdomain: qcom: cpr3-cpu: compensate for silicon
- aging
+Date: Sat, 19 Dec 2026 01:12:28 +0200
+Subject: [PATCH v16 62/70] arm64: dts: qcom: msm8996pro: scale the CPU rail
+ through the CPR3
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-45-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-62-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -117,16 +117,16 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
  linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=12991;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=21008;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=HPTqDakKXdDcQopGn1jaJTtckcB4f8Dp/wFjZiVYkCk=;
- b=owGbwMvMwMXYbdNlx6SpcZXxtFoSQ7bq3t2M36eeL5nK9eD8vPx3kne1AuLX8hhXaLCW669yf
- pk+iaGmk9GYhYGRi0FWTJHFp6Blasym5LAPO6bWwwxiZQKZwsDFKQAT6bzFwdD+ufpU4ereTAcm
- q73lPwuKW8zlfWLqMjjcd2tuvBd2z9Jyf8Hl23dKVxkL3/KSbqvbpLf7pIsGt+WWv5FMYTubFIP
- jXR9unN5js6Gl5qxag2CnyjWXJX5sJqw/v89osFyarJT867Xb5VUF58KMGGJbVR+lLRRU/cBooe
- 9+0DMnUyRC6YztbflmI1PO60sbf9dVW+sui7smtN7y/qy4wp45vX/r2Oa39cjoegTHP13rzNp7o
- 6PoQtC9vHOz4hJU7LNs5W3+tJ2Tyyxjyn55rW9CGFOWu/hM7R1H1f1n14i6G77rrfQpt3G8z7Xu
- zeXIp0p7yk9MFXM/ejP53/Lltz0+GkV535vm2r2+PxcA
+ bh=ucCFbruoo+JwSfmFNOinYf6pdLCd5A2QiiH9Vlow3io=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb3E3x4Y/0VpKbV55NkUwjdCH3iju4NNKHrU9
+ HfJTRN/nlCJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9xAAKCRCLPIo+Aiko
+ 1bqMCACHs9qilhipff7wESevhQ7ENFnNs+HUo0ThfPwWqQpHn9TX3b9ivivS+2VCowRnkB+lfyE
+ pjP7UfwKuxOsWhO9DtYthIKWE5/r1CJgX54Q3kLItbmO22np/hFhlbE/n7R0HOev3khv4kuF+YG
+ gbPx5C3mV3x9FAuJcCP/QQqJJVN/vKRDP8jTHKu3e1Z9t8a7EAeQszfVpIAODlXrltTPwhK43g4
+ KTXiVt3UigFAT651ePuK3ZTT8z3Awz1aCoKxEa1ziNSee8qkEKqI4TqyCpyUsQ/tOAjgWra5Rzk
+ t2vnkI2eLsLSOnuYrenfGFZkfrOQJ+bWnzQOPoccLE9h5zMs
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -137,408 +137,739 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The CPU CPR targets the quotients fused at the factory, so as the part
-ages the closed loop settles closer to the edge than the vendor driver
-lets it.
+The MSM8996Pro CPU rail stays at a fixed voltage, as the CPU CPR3 is
+disabled on Pro and the CPUs and the CPU bus fabric drop its power
+domains.
 
-Measure the aging sensor once, like the vendor driver: as soon as every
-domain has voted for a corner up to its NOM fmax one and no ceiling is
-above the 905 mV aging reference, move the rail there and compare the
-sensor with its fused initial difference. The difference, capped at
-15 mV, raises the target quotients of every corner, and on MSM8996Pro the
-open-loop voltages, floors and ceilings too. Until the measurement is
-done, or if it fails, the corners carry the largest margin. MSM8996 only
-compensates from fusing revision 3 on.
+Use the Pro CPU CPR3 with its voltage offset fuses, add the two extra
+corners of the performance cluster, make the CPU operating points
+require their corner and give the CPU bus fabric its Pro rates.
 
-The rail is forced to PWM for the measurement, as the vendor driver
-does. In AUTO the FTS2 drops to PFM and the ripple swamps the reading:
-on a db820c it ranged from -6 to +26 in AUTO and from 7 to 10 in PWM.
-If the mode cannot be changed, the full margin is kept.
+Enable the cluster LDOs along with it: the CPR takes them as supplies
+and never probes while they are disabled.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/pmdomain/qcom/cpr3-cpu.c | 249 ++++++++++++++++++++++++++++++++++++---
- 1 file changed, 232 insertions(+), 17 deletions(-)
+ arch/arm64/boot/dts/qcom/msm8996pro.dtsi | 403 +++++++++++++++++++++++++++++--
+ 1 file changed, 378 insertions(+), 25 deletions(-)
 
-diff --git a/drivers/pmdomain/qcom/cpr3-cpu.c b/drivers/pmdomain/qcom/cpr3-cpu.c
-index f27b66e925e4..b6271b8e2e51 100644
---- a/drivers/pmdomain/qcom/cpr3-cpu.c
-+++ b/drivers/pmdomain/qcom/cpr3-cpu.c
-@@ -57,6 +57,7 @@
- #define CPR3_CPU_NUM_FUSE_REVS			8
- #define CPR3_CPU_NUM_SPEED_BINS			4
- #define CPR3_CPU_MAX_OFFSET_SEGMENTS		3
-+#define CPR3_CPU_AGING_TRIES			5
+diff --git a/arch/arm64/boot/dts/qcom/msm8996pro.dtsi b/arch/arm64/boot/dts/qcom/msm8996pro.dtsi
+index fd3af250c4de..383111235341 100644
+--- a/arch/arm64/boot/dts/qcom/msm8996pro.dtsi
++++ b/arch/arm64/boot/dts/qcom/msm8996pro.dtsi
+@@ -22,120 +22,140 @@ cluster0_opp: opp-table-cluster0 {
  
- #define CPR3_CPU_LIMITATION_UNSUPPORTED		2
- #define CPR3_CPU_LIMITATION_NO_CPR		3
-@@ -163,6 +164,28 @@ struct cpr3_cpu_ldo_desc {
- 	int max_uV;
+ 		opp-307200000 {
+ 			opp-hz = /bits/ 64 <307200000>;
++			required-opps = <&cpr3_cpu_opp1>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <192000>;
+ 		};
+ 		opp-384000000 {
+ 			opp-hz = /bits/ 64 <384000000>;
++			required-opps = <&cpr3_cpu_opp2>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <192000>;
+ 		};
+ 		opp-460800000 {
+ 			opp-hz = /bits/ 64 <460800000>;
++			required-opps = <&cpr3_cpu_opp3>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <192000>;
+ 		};
+ 		opp-537600000 {
+ 			opp-hz = /bits/ 64 <537600000>;
++			required-opps = <&cpr3_cpu_opp4>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <192000>;
+ 		};
+ 		opp-614400000 {
+ 			opp-hz = /bits/ 64 <614400000>;
++			required-opps = <&cpr3_cpu_opp5>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <192000>;
+ 		};
+ 		opp-691200000 {
+ 			opp-hz = /bits/ 64 <691200000>;
++			required-opps = <&cpr3_cpu_opp6>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <307200>;
+ 		};
+ 		opp-768000000 {
+ 			opp-hz = /bits/ 64 <768000000>;
++			required-opps = <&cpr3_cpu_opp7>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <307200>;
+ 		};
+ 		opp-844800000 {
+ 			opp-hz = /bits/ 64 <844800000>;
++			required-opps = <&cpr3_cpu_opp8>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <384000>;
+ 		};
+ 		opp-902400000 {
+ 			opp-hz = /bits/ 64 <902400000>;
++			required-opps = <&cpr3_cpu_opp9>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <441600>;
+ 		};
+ 		opp-979200000 {
+ 			opp-hz = /bits/ 64 <979200000>;
++			required-opps = <&cpr3_cpu_opp10>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <537600>;
+ 		};
+ 		opp-1056000000 {
+ 			opp-hz = /bits/ 64 <1056000000>;
++			required-opps = <&cpr3_cpu_opp11>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <614400>;
+ 		};
+ 		opp-1132800000 {
+ 			opp-hz = /bits/ 64 <1132800000>;
++			required-opps = <&cpr3_cpu_opp12>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <691200>;
+ 		};
+ 		opp-1209600000 {
+ 			opp-hz = /bits/ 64 <1209600000>;
++			required-opps = <&cpr3_cpu_opp13>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <768000>;
+ 		};
+ 		opp-1286400000 {
+ 			opp-hz = /bits/ 64 <1286400000>;
++			required-opps = <&cpr3_cpu_opp14>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <844800>;
+ 		};
+ 		opp-1363200000 {
+ 			opp-hz = /bits/ 64 <1363200000>;
++			required-opps = <&cpr3_cpu_opp15>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <902400>;
+ 		};
+ 		opp-1440000000 {
+ 			opp-hz = /bits/ 64 <1440000000>;
++			required-opps = <&cpr3_cpu_opp16>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <979200>;
+ 		};
+ 		opp-1516800000 {
+ 			opp-hz = /bits/ 64 <1516800000>;
++			required-opps = <&cpr3_cpu_opp17>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <1132800>;
+ 		};
+ 		opp-1593600000 {
+ 			opp-hz = /bits/ 64 <1593600000>;
++			required-opps = <&cpr3_cpu_opp18>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <1190400>;
+ 		};
+ 		opp-1996800000 {
+ 			opp-hz = /bits/ 64 <1996800000>;
++			required-opps = <&cpr3_cpu_opp20>;
+ 			opp-supported-hw = <0x20>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <1516800>;
+ 		};
+ 		opp-2188800000 {
+ 			opp-hz = /bits/ 64 <2188800000>;
++			required-opps = <&cpr3_cpu_opp20>;
+ 			opp-supported-hw = <0x10>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <1593600>;
+@@ -149,162 +169,189 @@ cluster1_opp: opp-table-cluster1 {
+ 
+ 		opp-307200000 {
+ 			opp-hz = /bits/ 64 <307200000>;
++			required-opps = <&cpr3_cpu_opp1>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <192000>;
+ 		};
+ 		opp-384000000 {
+ 			opp-hz = /bits/ 64 <384000000>;
++			required-opps = <&cpr3_cpu_opp2>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <192000>;
+ 		};
+ 		opp-460800000 {
+ 			opp-hz = /bits/ 64 <460800000>;
++			required-opps = <&cpr3_cpu_opp3>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <192000>;
+ 		};
+ 		opp-537600000 {
+ 			opp-hz = /bits/ 64 <537600000>;
++			required-opps = <&cpr3_cpu_opp4>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <192000>;
+ 		};
+ 		opp-614400000 {
+ 			opp-hz = /bits/ 64 <614400000>;
++			required-opps = <&cpr3_cpu_opp5>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <192000>;
+ 		};
+ 		opp-691200000 {
+ 			opp-hz = /bits/ 64 <691200000>;
++			required-opps = <&cpr3_cpu_opp6>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <307200>;
+ 		};
+ 		opp-748800000 {
+ 			opp-hz = /bits/ 64 <748800000>;
++			required-opps = <&cpr3_cpu_opp7>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <307200>;
+ 		};
+ 		opp-825600000 {
+ 			opp-hz = /bits/ 64 <825600000>;
++			required-opps = <&cpr3_cpu_opp8>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <384000>;
+ 		};
+ 		opp-902400000 {
+ 			opp-hz = /bits/ 64 <902400000>;
++			required-opps = <&cpr3_cpu_opp9>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <441600>;
+ 		};
+ 		opp-979200000 {
+ 			opp-hz = /bits/ 64 <979200000>;
++			required-opps = <&cpr3_cpu_opp10>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <441600>;
+ 		};
+ 		opp-1056000000 {
+ 			opp-hz = /bits/ 64 <1056000000>;
++			required-opps = <&cpr3_cpu_opp11>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <537600>;
+ 		};
+ 		opp-1132800000 {
+ 			opp-hz = /bits/ 64 <1132800000>;
++			required-opps = <&cpr3_cpu_opp12>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <614400>;
+ 		};
+ 		opp-1209600000 {
+ 			opp-hz = /bits/ 64 <1209600000>;
++			required-opps = <&cpr3_cpu_opp13>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <691200>;
+ 		};
+ 		opp-1286400000 {
+ 			opp-hz = /bits/ 64 <1286400000>;
++			required-opps = <&cpr3_cpu_opp14>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <768000>;
+ 		};
+ 		opp-1363200000 {
+ 			opp-hz = /bits/ 64 <1363200000>;
++			required-opps = <&cpr3_cpu_opp15>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <844800>;
+ 		};
+ 		opp-1440000000 {
+ 			opp-hz = /bits/ 64 <1440000000>;
++			required-opps = <&cpr3_cpu_opp16>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <902400>;
+ 		};
+ 		opp-1516800000 {
+ 			opp-hz = /bits/ 64 <1516800000>;
++			required-opps = <&cpr3_cpu_opp17>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <979200>;
+ 		};
+ 		opp-1593600000 {
+ 			opp-hz = /bits/ 64 <1593600000>;
++			required-opps = <&cpr3_cpu_opp18>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <1056000>;
+ 		};
+ 		opp-1670400000 {
+ 			opp-hz = /bits/ 64 <1670400000>;
++			required-opps = <&cpr3_cpu_opp19>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <1132800>;
+ 		};
+ 		opp-1747200000 {
+ 			opp-hz = /bits/ 64 <1747200000>;
++			required-opps = <&cpr3_cpu_opp20>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <1190400>;
+ 		};
+ 		opp-1824000000 {
+ 			opp-hz = /bits/ 64 <1824000000>;
++			required-opps = <&cpr3_cpu_opp21>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <1286400>;
+ 		};
+ 		opp-1900800000 {
+ 			opp-hz = /bits/ 64 <1900800000>;
++			required-opps = <&cpr3_cpu_opp22>;
+ 			opp-supported-hw = <0x70>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <1363200>;
+ 		};
+ 		opp-1977600000 {
+ 			opp-hz = /bits/ 64 <1977600000>;
++			required-opps = <&cpr3_cpu_opp23>;
+ 			opp-supported-hw = <0x30>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <1440000>;
+ 		};
+ 		opp-2054400000 {
+ 			opp-hz = /bits/ 64 <2054400000>;
++			required-opps = <&cpr3_cpu_opp24>;
+ 			opp-supported-hw = <0x30>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <1516800>;
+ 		};
+ 		opp-2150400000 {
+ 			opp-hz = /bits/ 64 <2150400000>;
++			required-opps = <&cpr3_cpu_opp25>;
+ 			opp-supported-hw = <0x30>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <1593600>;
+ 		};
+ 		opp-2246400000 {
+ 			opp-hz = /bits/ 64 <2246400000>;
++			required-opps = <&cpr3_cpu_opp26>;
+ 			opp-supported-hw = <0x10>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <1593600>;
+ 		};
+ 		opp-2342400000 {
+ 			opp-hz = /bits/ 64 <2342400000>;
++			required-opps = <&cpr3_cpu_opp27>;
+ 			opp-supported-hw = <0x10>;
+ 			clock-latency-ns = <200000>;
+ 			opp-peak-kBps = <1593600>;
+@@ -343,34 +390,298 @@ opp-560000000 {
  };
  
-+/**
-+ * struct cpr3_cpu_aging_desc - silicon aging compensation parameters
-+ * @sensor:      aging sensor parameters
-+ * @min_rev:     lowest fusing revision compensating aging
-+ * @ref_uV:      rail voltage of the aging measurement
-+ * @max_uV:      largest aging margin, 0 for no aging compensation
-+ * @ro_scale:    aging sensor RO scaling factor in quotient per V
-+ * @diff_step:   quotient per step of the fused initial aging difference
-+ * @diff_width:  bit-width of the fused initial aging difference
-+ * @oloop:       the aging margin also raises the open-loop voltages
-+ */
-+struct cpr3_cpu_aging_desc {
-+	struct cpr3_aging_desc sensor;
-+	u32 min_rev;
-+	int ref_uV;
-+	int max_uV;
-+	int ro_scale;
-+	int diff_step;
-+	int diff_width;
-+	bool oloop;
-+};
-+
- /**
-  * struct cpr3_cpu_desc - CPR controller description
-  * @min_soc_version:    lowest SoC version the parameters apply to, 0 for any
-@@ -199,6 +222,7 @@ struct cpr3_cpu_ldo_desc {
-  * @voltage_offset_min_rev: lowest fusing revision with voltage offsets
-  * @voltage_offset_step: voltage in uV per step of the fused voltage offsets
-  * @voltage_offset_width: bit-width of the fused voltage offsets
-+ * @aging:              silicon aging compensation parameters
-  * @ldo:                CPU cluster LDO parameters
-  */
- struct cpr3_cpu_desc {
-@@ -233,6 +257,7 @@ struct cpr3_cpu_desc {
- 	u32 voltage_offset_min_rev;
- 	int voltage_offset_step;
- 	int voltage_offset_width;
-+	struct cpr3_cpu_aging_desc aging;
- 	struct cpr3_cpu_ldo_desc ldo;
+ &apcc_cpr {
+-	status = "disabled";
++	compatible = "qcom,msm8996pro-cpr3-cpu";
++	nvmem-cells = <&speedbin_efuse>,
++		      <&cpr_hmss_fuse_revision>,
++		      <&cpr_limitation>,
++		      <&cpr_hmss_partial_binning>,
++		      <&cpr_hmss_redundant>,
++		      <&cpr_hmss_quot1_pwrcl>,
++		      <&cpr_hmss_quot23_pwrcl>,
++		      <&cpr_hmss_quot23_pwrcl>,
++		      <&cpr_hmss_quot4_pwrcl>,
++		      <&cpr_hmss_quot5_pwrcl>,
++		      <&cpr_hmss_qoff3_pwrcl>,
++		      <&cpr_hmss_qoff4_pwrcl>,
++		      <&cpr_hmss_qoff5_pwrcl>,
++		      <&cpr_hmss_ivolt1_pwrcl>,
++		      <&cpr_hmss_ivolt23_pwrcl>,
++		      <&cpr_hmss_ivolt23_pwrcl>,
++		      <&cpr_hmss_ivolt4_pwrcl>,
++		      <&cpr_hmss_ivolt5_pwrcl>,
++		      <&cpr_hmss_rosel13_pwrcl>,
++		      <&cpr_hmss_rosel13_pwrcl>,
++		      <&cpr_hmss_rosel13_pwrcl>,
++		      <&cpr_hmss_rosel4_pwrcl>,
++		      <&cpr_hmss_rosel5_pwrcl>,
++		      <&cpr_hmss_quot1_perfcl>,
++		      <&cpr_hmss_quot23_perfcl>,
++		      <&cpr_hmss_quot23_perfcl>,
++		      <&cpr_hmss_quot4_perfcl>,
++		      <&cpr_hmss_quot5_perfcl>,
++		      <&cpr_hmss_qoff3_perfcl>,
++		      <&cpr_hmss_qoff4_perfcl>,
++		      <&cpr_hmss_qoff5_perfcl>,
++		      <&cpr_hmss_ivolt1_perfcl>,
++		      <&cpr_hmss_ivolt23_perfcl>,
++		      <&cpr_hmss_ivolt23_perfcl>,
++		      <&cpr_hmss_ivolt4_perfcl>,
++		      <&cpr_hmss_ivolt5_perfcl>,
++		      <&cpr_hmss_rosel13_perfcl>,
++		      <&cpr_hmss_rosel13_perfcl>,
++		      <&cpr_hmss_rosel13_perfcl>,
++		      <&cpr_hmss_rosel4_perfcl>,
++		      <&cpr_hmss_rosel5_perfcl>,
++		      <&cpr_hmss_quot1_pwrcl_redun>,
++		      <&cpr_hmss_quot23_pwrcl_redun>,
++		      <&cpr_hmss_quot23_pwrcl_redun>,
++		      <&cpr_hmss_quot4_pwrcl_redun>,
++		      <&cpr_hmss_quot5_pwrcl_redun>,
++		      <&cpr_hmss_qoff3_pwrcl_redun>,
++		      <&cpr_hmss_qoff4_pwrcl_redun>,
++		      <&cpr_hmss_qoff5_pwrcl_redun>,
++		      <&cpr_hmss_ivolt1_pwrcl_redun>,
++		      <&cpr_hmss_ivolt23_pwrcl_redun>,
++		      <&cpr_hmss_ivolt23_pwrcl_redun>,
++		      <&cpr_hmss_ivolt4_pwrcl_redun>,
++		      <&cpr_hmss_ivolt5_pwrcl_redun>,
++		      <&cpr_hmss_rosel1_pwrcl_redun>,
++		      <&cpr_hmss_rosel23_pwrcl_redun>,
++		      <&cpr_hmss_rosel23_pwrcl_redun>,
++		      <&cpr_hmss_rosel4_pwrcl_redun>,
++		      <&cpr_hmss_rosel5_pwrcl_redun>,
++		      <&cpr_hmss_quot1_perfcl_redun>,
++		      <&cpr_hmss_quot23_perfcl_redun>,
++		      <&cpr_hmss_quot23_perfcl_redun>,
++		      <&cpr_hmss_quot4_perfcl_redun>,
++		      <&cpr_hmss_quot5_perfcl_redun>,
++		      <&cpr_hmss_qoff3_perfcl_redun>,
++		      <&cpr_hmss_qoff4_perfcl_redun>,
++		      <&cpr_hmss_qoff5_perfcl_redun>,
++		      <&cpr_hmss_ivolt1_perfcl_redun>,
++		      <&cpr_hmss_ivolt23_perfcl_redun>,
++		      <&cpr_hmss_ivolt23_perfcl_redun>,
++		      <&cpr_hmss_ivolt4_perfcl_redun>,
++		      <&cpr_hmss_ivolt5_perfcl_redun>,
++		      <&cpr_hmss_rosel1_perfcl_redun>,
++		      <&cpr_hmss_rosel23_perfcl_redun>,
++		      <&cpr_hmss_rosel23_perfcl_redun>,
++		      <&cpr_hmss_rosel4_perfcl_redun>,
++		      <&cpr_hmss_rosel5_perfcl_redun>,
++		      <&cpr_hmss_aging_quot_diff>,
++		      <&cpr_hmss_voffset1_0>,
++		      <&cpr_hmss_voffset1_1>,
++		      <&cpr_hmss_voffset2_0>,
++		      <&cpr_hmss_voffset2_1>,
++		      <&cpr_hmss_voffset2_2>,
++		      <&cpr_hmss_voffset3_0>,
++		      <&cpr_hmss_voffset3_1>,
++		      <&cpr_hmss_voffset4_0>,
++		      <&cpr_hmss_voffset4_1>,
++		      <&cpr_hmss_voffset5_0>;
++	nvmem-cell-names = "cpr_speed_bin",
++			   "cpr_fuse_revision",
++			   "cpr_limitation",
++			   "cpr_partial_binning",
++			   "cpr_redundant",
++			   "cpr0_quotient1",
++			   "cpr0_quotient2",
++			   "cpr0_quotient3",
++			   "cpr0_quotient4",
++			   "cpr0_quotient5",
++			   "cpr0_quotient_offset3",
++			   "cpr0_quotient_offset4",
++			   "cpr0_quotient_offset5",
++			   "cpr0_init_voltage1",
++			   "cpr0_init_voltage2",
++			   "cpr0_init_voltage3",
++			   "cpr0_init_voltage4",
++			   "cpr0_init_voltage5",
++			   "cpr0_ring_osc1",
++			   "cpr0_ring_osc2",
++			   "cpr0_ring_osc3",
++			   "cpr0_ring_osc4",
++			   "cpr0_ring_osc5",
++			   "cpr1_quotient1",
++			   "cpr1_quotient2",
++			   "cpr1_quotient3",
++			   "cpr1_quotient4",
++			   "cpr1_quotient5",
++			   "cpr1_quotient_offset3",
++			   "cpr1_quotient_offset4",
++			   "cpr1_quotient_offset5",
++			   "cpr1_init_voltage1",
++			   "cpr1_init_voltage2",
++			   "cpr1_init_voltage3",
++			   "cpr1_init_voltage4",
++			   "cpr1_init_voltage5",
++			   "cpr1_ring_osc1",
++			   "cpr1_ring_osc2",
++			   "cpr1_ring_osc3",
++			   "cpr1_ring_osc4",
++			   "cpr1_ring_osc5",
++			   "cpr0_quotient1_redun",
++			   "cpr0_quotient2_redun",
++			   "cpr0_quotient3_redun",
++			   "cpr0_quotient4_redun",
++			   "cpr0_quotient5_redun",
++			   "cpr0_quotient_offset3_redun",
++			   "cpr0_quotient_offset4_redun",
++			   "cpr0_quotient_offset5_redun",
++			   "cpr0_init_voltage1_redun",
++			   "cpr0_init_voltage2_redun",
++			   "cpr0_init_voltage3_redun",
++			   "cpr0_init_voltage4_redun",
++			   "cpr0_init_voltage5_redun",
++			   "cpr0_ring_osc1_redun",
++			   "cpr0_ring_osc2_redun",
++			   "cpr0_ring_osc3_redun",
++			   "cpr0_ring_osc4_redun",
++			   "cpr0_ring_osc5_redun",
++			   "cpr1_quotient1_redun",
++			   "cpr1_quotient2_redun",
++			   "cpr1_quotient3_redun",
++			   "cpr1_quotient4_redun",
++			   "cpr1_quotient5_redun",
++			   "cpr1_quotient_offset3_redun",
++			   "cpr1_quotient_offset4_redun",
++			   "cpr1_quotient_offset5_redun",
++			   "cpr1_init_voltage1_redun",
++			   "cpr1_init_voltage2_redun",
++			   "cpr1_init_voltage3_redun",
++			   "cpr1_init_voltage4_redun",
++			   "cpr1_init_voltage5_redun",
++			   "cpr1_ring_osc1_redun",
++			   "cpr1_ring_osc2_redun",
++			   "cpr1_ring_osc3_redun",
++			   "cpr1_ring_osc4_redun",
++			   "cpr1_ring_osc5_redun",
++			   "cpr_aging_quot_diff",
++			   "cpr_voltage_offset1_0",
++			   "cpr_voltage_offset1_1",
++			   "cpr_voltage_offset2_0",
++			   "cpr_voltage_offset2_1",
++			   "cpr_voltage_offset2_2",
++			   "cpr_voltage_offset3_0",
++			   "cpr_voltage_offset3_1",
++			   "cpr_voltage_offset4_0",
++			   "cpr_voltage_offset4_1",
++			   "cpr_voltage_offset5_0";
  };
  
-@@ -267,6 +292,7 @@ struct cpr3_cpu_domain {
- 	int *oloop_vadj;
- 	int *cloop_vadj;
- 	struct cpr3_cpu_corner *corner;
-+	int fmax[CPR3_CPU_NUM_FUSE_CORNERS];
- 	bool voted;
+ &cbf {
+ 	compatible = "qcom,msm8996pro-cbf";
+-	/delete-property/ power-domains;
+-	/delete-property/ operating-points-v2;
++	operating-points-v2 = <&cbf_pro_opp_table>;
+ 	/delete-node/ opp-table;
+-};
  
- 	struct cpumask cpus;
-@@ -296,6 +322,9 @@ struct cpr3_cpu_drv {
- 	u32 limitation;
- 	u32 partial_binning;
- 	int voltage_offset_uV[CPR3_CPU_NUM_FUSE_CORNERS];
-+	bool aging_pending;
-+	int aging_uV;
-+	int aging_init_diff;
+-&cpu0 {
+-	/delete-property/ power-domains;
+-	/delete-property/ power-domain-names;
+-};
++	cbf_pro_opp_table: opp-table {
++		compatible = "operating-points-v2";
  
- 	struct cpr3_cpu_thread *threads;
- 	struct cpr3_cpu_domain *domains;
-@@ -640,6 +669,88 @@ static void cpr3_cpu_program_quots(struct cpr3_cpu_drv *drv)
- 	}
- }
+-&cpu1 {
+-	/delete-property/ power-domains;
+-	/delete-property/ power-domain-names;
+-};
++		opp-192000000 {
++			opp-hz = /bits/ 64 <192000000>;
++			required-opps = <&cpr3_cpu_opp1>;
++		};
++
++		opp-307200000 {
++			opp-hz = /bits/ 64 <307200000>;
++			required-opps = <&cpr3_cpu_opp2>;
++		};
++
++		opp-384000000 {
++			opp-hz = /bits/ 64 <384000000>;
++			required-opps = <&cpr3_cpu_opp3>;
++		};
++
++		opp-441600000 {
++			opp-hz = /bits/ 64 <441600000>;
++			required-opps = <&cpr3_cpu_opp4>;
++		};
++
++		opp-537600000 {
++			opp-hz = /bits/ 64 <537600000>;
++			required-opps = <&cpr3_cpu_opp5>;
++		};
++
++		opp-614400000 {
++			opp-hz = /bits/ 64 <614400000>;
++			required-opps = <&cpr3_cpu_opp6>;
++		};
++
++		opp-691200000 {
++			opp-hz = /bits/ 64 <691200000>;
++			required-opps = <&cpr3_cpu_opp7>;
++		};
++
++		opp-768000000 {
++			opp-hz = /bits/ 64 <768000000>;
++			required-opps = <&cpr3_cpu_opp8>;
++		};
++
++		opp-844800000 {
++			opp-hz = /bits/ 64 <844800000>;
++			required-opps = <&cpr3_cpu_opp9>;
++		};
++
++		opp-902400000 {
++			opp-hz = /bits/ 64 <902400000>;
++			required-opps = <&cpr3_cpu_opp10>;
++		};
++
++		opp-979200000 {
++			opp-hz = /bits/ 64 <979200000>;
++			required-opps = <&cpr3_cpu_opp11>;
++		};
++
++		opp-1056000000 {
++			opp-hz = /bits/ 64 <1056000000>;
++			required-opps = <&cpr3_cpu_opp12>;
++		};
  
-+static int cpr3_cpu_corner_init(struct cpr3_cpu_domain *dom);
-+static int cpr3_cpu_corner_compute(struct cpr3_cpu_domain *dom);
+-&cpu2 {
+-	/delete-property/ power-domains;
+-	/delete-property/ power-domain-names;
++		opp-1132800000 {
++			opp-hz = /bits/ 64 <1132800000>;
++			required-opps = <&cpr3_cpu_opp13>;
++		};
 +
-+/*
-+ * The aging sensor is measured once, at the aging reference voltage, when no
-+ * domain needs more: every domain has voted for a corner up to its NOM fmax
-+ * one and no ceiling is above the reference.
-+ */
-+static bool cpr3_cpu_aging_ready(struct cpr3_cpu_drv *drv)
-+{
-+	unsigned int i;
++		opp-1190400000 {
++			opp-hz = /bits/ 64 <1190400000>;
++			required-opps = <&cpr3_cpu_opp14>;
++		};
 +
-+	if (!drv->aging_pending || !cpr3_cpu_all_voted(drv))
-+		return false;
++		opp-1286400000 {
++			opp-hz = /bits/ 64 <1286400000>;
++			required-opps = <&cpr3_cpu_opp15>;
++		};
 +
-+	for (i = 0; i < drv->desc->num_domains; i++) {
-+		struct cpr3_cpu_domain *dom = &drv->domains[i];
++		opp-1363200000 {
++			opp-hz = /bits/ 64 <1363200000>;
++			required-opps = <&cpr3_cpu_opp16>;
++		};
 +
-+		if (!dom->corner ||
-+		    dom->corner - dom->corners > dom->fmax[CPR3_CPU_FC_NOM] ||
-+		    dom->corner->ceiling_uV > drv->desc->aging.ref_uV)
-+			return false;
-+	}
++		opp-1440000000 {
++			opp-hz = /bits/ 64 <1440000000>;
++			required-opps = <&cpr3_cpu_opp17>;
++		};
 +
-+	return true;
-+}
++		opp-1516800000 {
++			opp-hz = /bits/ 64 <1516800000>;
++			required-opps = <&cpr3_cpu_opp18>;
++		};
 +
-+static void cpr3_cpu_aging(struct cpr3_cpu_drv *drv)
-+{
-+	const struct cpr3_cpu_aging_desc *aging = &drv->desc->aging;
-+	unsigned int sensor = aging->sensor.sensor, i, tries, mode;
-+	int diff, ret;
-+
-+	if (cpr_read(drv, CPR3_REG_SENSOR_MASK_READ(sensor / 32)) &
-+	    BIT(sensor % 32))
-+		return;
-+
-+	ret = regulator_get_mode(drv->vdd);
-+	mode = ret;
-+	if (ret > 0)
-+		ret = regulator_set_mode(drv->vdd, REGULATOR_MODE_NORMAL);
-+	if (ret) {
-+		dev_warn(drv->dev, "cannot force PWM, keeping the full aging margin: %d\n",
-+			 ret);
-+		drv->aging_pending = false;
-+		return;
-+	}
-+
-+	ret = cpr3_cpu_scale_vdd(drv, aging->ref_uV);
-+	if (ret) {
-+		regulator_set_mode(drv->vdd, mode);
-+		return;
-+	}
-+
-+	for (tries = 0; tries < CPR3_CPU_AGING_TRIES; tries++) {
-+		ret = cpr3_loop_measure_aging(&drv->loop, &aging->sensor, &diff);
-+		if (!ret || ret == -EAGAIN)
-+			break;
-+	}
-+
-+	regulator_set_mode(drv->vdd, mode);
-+
-+	if (ret == -EAGAIN)
-+		return;
-+
-+	drv->aging_pending = false;
-+	if (ret) {
-+		dev_err(drv->dev, "aging measurement failed: %d\n", ret);
-+		return;
-+	}
-+
-+	drv->aging_uV = max_t(s64, div_s64((s64)(diff - drv->aging_init_diff) *
-+					   1000000, aging->ro_scale), 0);
-+	dev_info(drv->dev, "aging quotient difference %d (fused %d), margin %d uV\n",
-+		 diff, drv->aging_init_diff,
-+		 min(drv->aging_uV, aging->max_uV));
-+
-+	for (i = 0; i < drv->desc->num_domains; i++)
-+		if (drv->domains[i].num_corners)
-+			cpr3_cpu_corner_compute(&drv->domains[i]);
-+}
-+
- /*
-  * Aggregate the corners of all the voting domains on the shared rail: the
-  * highest floor, ceiling and settled voltage win. Until each domain has
-@@ -656,6 +767,9 @@ static int cpr3_cpu_update(struct cpr3_cpu_drv *drv)
- 	if (drv->cloop)
- 		cpr3_loop_enable(&drv->loop, false);
++		opp-1593600000 {
++			opp-hz = /bits/ 64 <1593600000>;
++			required-opps = <&cpr3_cpu_opp19>;
++		};
++	};
+ };
  
-+	if (drv->cloop && cpr3_cpu_aging_ready(drv))
-+		cpr3_cpu_aging(drv);
+-&cpu3 {
+-	/delete-property/ power-domains;
+-	/delete-property/ power-domain-names;
++&cpr3_cpu_opp_table {
++	cpr3_cpu_opp26: opp26 {
++		opp-level = <26>;
++	};
 +
- 	for (i = 0; i < desc->num_domains; i++) {
- 		struct cpr3_cpu_corner *corner = drv->domains[i].corner;
++	cpr3_cpu_opp27: opp27 {
++		opp-level = <27>;
++	};
+ };
  
-@@ -700,8 +814,6 @@ static int cpr3_cpu_update(struct cpr3_cpu_drv *drv)
- 	return 0;
- }
+ &cpr3_gfx {
+@@ -408,15 +719,57 @@ &kryocc {
+ 	compatible = "qcom,msm8996pro-apcc", "qcom,msm8996-apcc";
+ };
  
--static int cpr3_cpu_corner_init(struct cpr3_cpu_domain *dom);
--
- static int cpr3_cpu_set_performance_state(struct generic_pm_domain *pd,
- 					  unsigned int state)
- {
-@@ -992,7 +1104,6 @@ static int cpr3_cpu_corner_init(struct cpr3_cpu_domain *dom)
- 	const struct cpr3_cpu_domain_desc *ddesc = dom->desc;
- 	const struct cpr3_cpu_fmax_map *map;
- 	unsigned int bin = drv->speed_bin;
--	int *oloop_vadj = dom->oloop_vadj, *cloop_vadj = dom->cloop_vadj;
- 	int fmax[CPR3_CPU_NUM_FUSE_CORNERS];
- 	unsigned int i, fc, n;
- 	struct dev_pm_opp *opp;
-@@ -1014,11 +1125,10 @@ static int cpr3_cpu_corner_init(struct cpr3_cpu_domain *dom)
- 		return -EINVAL;
- 	}
+-&perfcl_ldo {
+-	status = "disabled";
+-};
++&qfprom {
++	cpr_hmss_voffset1_1: hmss-voltage-offset1-1@14f {
++		reg = <0x14f 0x1>;
++		bits = <7 1>;
++	};
  
--	memset(oloop_vadj, 0, n * sizeof(*oloop_vadj));
--	memset(cloop_vadj, 0, n * sizeof(*cloop_vadj));
--
--	for (fc = 0; fc < CPR3_CPU_NUM_FUSE_CORNERS; fc++)
--		fmax[fc] = map->fmax[fc] - 1;
-+	for (fc = 0; fc < CPR3_CPU_NUM_FUSE_CORNERS; fc++) {
-+		dom->fmax[fc] = map->fmax[fc] - 1;
-+		fmax[fc] = dom->fmax[fc];
-+	}
+-&pwrcl_ldo {
+-	status = "disabled";
+-};
++	cpr_hmss_voffset5_0: hmss-voltage-offset5-0@1ea {
++		reg = <0x1ea 0x2>;
++		bits = <6 4>;
++	};
++
++	cpr_hmss_voffset4_0: hmss-voltage-offset4-0@1eb {
++		reg = <0x1eb 0x1>;
++		bits = <2 1>;
++	};
++
++	cpr_hmss_voffset4_1: hmss-voltage-offset4-1@1ec {
++		reg = <0x1ec 0x1>;
++		bits = <0 3>;
++	};
++
++	cpr_hmss_voffset3_0: hmss-voltage-offset3-0@1ec {
++		reg = <0x1ec 0x1>;
++		bits = <3 2>;
++	};
++
++	cpr_hmss_voffset3_1: hmss-voltage-offset3-1@1ef {
++		reg = <0x1ef 0x1>;
++		bits = <6 2>;
++	};
++
++	cpr_hmss_voffset2_0: hmss-voltage-offset2-0@1f3 {
++		reg = <0x1f3 0x1>;
++		bits = <6 2>;
++	};
++
++	cpr_hmss_voffset2_1: hmss-voltage-offset2-1@1f7 {
++		reg = <0x1f7 0x1>;
++		bits = <7 1>;
++	};
++
++	cpr_hmss_voffset2_2: hmss-voltage-offset2-2@215 {
++		reg = <0x215 0x1>;
++		bits = <5 1>;
++	};
++
++	cpr_hmss_voffset1_0: hmss-voltage-offset1-0@226 {
++		reg = <0x226 0x1>;
++		bits = <2 3>;
++	};
  
- 	for (i = 0, fc = 0; i < n; i++) {
- 		u64 freq;
-@@ -1051,10 +1161,54 @@ static int cpr3_cpu_corner_init(struct cpr3_cpu_domain *dom)
- 
- 		dom->corners[i].freq = freq;
- 		dom->corners[i].fuse_corner = fc;
--		if (i < ddesc->num_vadj) {
--			oloop_vadj[i] = ddesc->vadj[i];
--			cloop_vadj[i] = ddesc->vadj[i];
--		}
-+	}
-+
-+	dom->num_corners = n;
-+
-+	return cpr3_cpu_corner_compute(dom);
-+}
-+
-+static void cpr3_cpu_corner_aging(struct cpr3_cpu_domain *dom)
-+{
-+	struct cpr3_cpu_drv *drv = dom->drv;
-+	const struct cpr3_cpu_desc *desc = drv->desc;
-+	const struct cpr3_cpu_aging_desc *aging = &desc->aging;
-+	int margin = min(drv->aging_uV, aging->max_uV), oloop = 0;
-+	unsigned int i;
-+
-+	if (margin <= 0)
-+		return;
-+
-+	if (aging->oloop)
-+		oloop = roundup(margin, desc->vreg_step);
-+
-+	for (i = 0; i < dom->num_corners; i++) {
-+		struct cpr3_cpu_corner *c = &dom->corners[i];
-+		unsigned int fc = c->fuse_corner;
-+
-+		c->quot += cpr_quot_adjustment(desc->ro_scale[fc][c->ro], margin);
-+		if (!oloop)
-+			continue;
-+
-+		c->ceiling_uV = min(c->ceiling_uV + oloop, desc->ceiling_uV[fc]);
-+		c->floor_uV = min(c->floor_uV + oloop, c->ceiling_uV);
-+		c->open_uV = min(c->open_uV + oloop, c->ceiling_uV);
-+	}
-+}
-+
-+static int cpr3_cpu_corner_compute(struct cpr3_cpu_domain *dom)
-+{
-+	struct cpr3_cpu_drv *drv = dom->drv;
-+	const struct cpr3_cpu_domain_desc *ddesc = dom->desc;
-+	unsigned int i, n = dom->num_corners, bin = drv->speed_bin;
-+	int *oloop_vadj = dom->oloop_vadj, *cloop_vadj = dom->cloop_vadj;
-+
-+	memset(oloop_vadj, 0, n * sizeof(*oloop_vadj));
-+	memset(cloop_vadj, 0, n * sizeof(*cloop_vadj));
-+
-+	for (i = 0; i < n && i < ddesc->num_vadj; i++) {
-+		oloop_vadj[i] = ddesc->vadj[i];
-+		cloop_vadj[i] = ddesc->vadj[i];
- 	}
- 
- 	for (i = 0; i < ddesc->num_bin_vadj; i++) {
-@@ -1066,11 +1220,10 @@ static int cpr3_cpu_corner_init(struct cpr3_cpu_domain *dom)
- 		}
- 	}
- 
--	dom->num_corners = n;
--
--	cpr3_cpu_corner_voltages(dom, fmax, oloop_vadj);
--	cpr3_cpu_corner_quots(dom, fmax, cloop_vadj);
--	cpr3_cpu_partial_binning(dom, fmax);
-+	cpr3_cpu_corner_voltages(dom, dom->fmax, oloop_vadj);
-+	cpr3_cpu_corner_quots(dom, dom->fmax, cloop_vadj);
-+	cpr3_cpu_partial_binning(dom, dom->fmax);
-+	cpr3_cpu_corner_aging(dom);
- 
- 	for (i = 0; i < dom->num_corners; i++) {
- 		struct cpr3_cpu_corner *c = &dom->corners[i];
-@@ -1470,6 +1623,33 @@ static int cpr3_cpu_read_voltage_offsets(struct cpr3_cpu_drv *drv)
- 	return 0;
- }
- 
-+/*
-+ * Until the aging sensor is measured, the corners carry the largest aging
-+ * margin.
-+ */
-+static int cpr3_cpu_aging_init(struct cpr3_cpu_drv *drv)
-+{
-+	const struct cpr3_cpu_aging_desc *aging = &drv->desc->aging;
-+	u32 val;
-+	int ret;
-+
-+	if (!aging->max_uV || drv->fusing_rev < aging->min_rev ||
-+	    drv->limitation == CPR3_CPU_LIMITATION_NO_CPR)
-+		return 0;
-+
-+	ret = nvmem_cell_read_variable_le_u32(drv->dev, "cpr_aging_quot_diff",
-+					      &val);
-+	if (ret)
-+		return ret;
-+
-+	drv->aging_init_diff = cpr_fused_uV(val, aging->diff_width,
-+					    aging->diff_step, 0);
-+	drv->aging_uV = aging->max_uV;
-+	drv->aging_pending = true;
-+
-+	return 0;
-+}
-+
- static int cpr3_cpu_read_hw_state(struct cpr3_cpu_drv *drv)
- {
- 	const struct cpr3_cpu_desc *desc = drv->desc;
-@@ -1543,6 +1723,11 @@ static int cpr3_cpu_debug_state_show(struct seq_file *s, void *unused)
- 	seq_printf(s, "speed bin %u, fusing rev %u, limitation %u, partial binning %u\n",
- 		   drv->speed_bin, drv->fusing_rev, drv->limitation,
- 		   drv->partial_binning);
-+	if (drv->desc->aging.max_uV)
-+		seq_printf(s, "aging margin %d uV%s, fused difference %d\n",
-+			   min(drv->aging_uV, drv->desc->aging.max_uV),
-+			   drv->aging_pending ? " (not measured)" : "",
-+			   drv->aging_init_diff);
- 	if (drv->desc->voltage_offset_bits)
- 		seq_printf(s, "voltage offsets %d %d %d %d %d uV\n",
- 			   drv->voltage_offset_uV[0], drv->voltage_offset_uV[1],
-@@ -1755,6 +1940,10 @@ static int cpr3_cpu_probe(struct platform_device *pdev)
- 	if (ret)
- 		return ret;
- 
-+	ret = cpr3_cpu_aging_init(drv);
-+	if (ret)
-+		return ret;
-+
- 	ret = cpr3_cpu_read_hw_state(drv);
- 	if (ret)
- 		return ret;
-@@ -2063,6 +2252,19 @@ static const struct cpr3_cpu_desc msm8996_cpu_desc = {
- 	.mem_acc_mask = GENMASK(4, 0),
- 	.mem_acc_low = BIT(4) | (2 << 2) | 2,
- 	.tz_clk_ctrl = true,
-+	.aging = {
-+		.sensor = {
-+			.sensor = 11,
-+			.bypass_mask = { GENMASK(7, 0) & ~BIT(3) },
-+			.gcnt_scale = 1500,
-+		},
-+		.min_rev = 3,
-+		.ref_uV = 905000,
-+		.max_uV = 15000,
-+		.ro_scale = 3200,
-+		.diff_step = 2,
-+		.diff_width = 6,
-+	},
- 	.ldo = {
- 		.max_headroom_uV = 470000,
- 		.min_uV = 545000,
-@@ -2281,6 +2483,19 @@ static const struct cpr3_cpu_desc msm8996pro_cpu_desc = {
- 	.voltage_offset_min_rev = 1,
- 	.voltage_offset_step = 10000,
- 	.voltage_offset_width = 4,
-+	.aging = {
-+		.sensor = {
-+			.sensor = 11,
-+			.bypass_mask = { GENMASK(7, 0) & ~BIT(3) },
-+			.gcnt_scale = 1500,
-+		},
-+		.ref_uV = 905000,
-+		.max_uV = 15000,
-+		.ro_scale = 3200,
-+		.diff_step = 2,
-+		.diff_width = 6,
-+		.oloop = true,
-+	},
- 	.ldo = {
- 		.max_headroom_uV = 470000,
- 		.min_uV = 545000,
+-&qfprom {
+ 	gpu_speed_bin: gpu-speed-bin@13f {
+ 		reg = <0x13f 0x1>;
+ 		bits = <4 2>;
 
 -- 
 2.47.3
