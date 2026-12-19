@@ -1,103 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797706263;
-	b=znaN7Wv2Rd8hHAUIiBW86LXDIJ3IvXK+rWTblRIzkwPCFe927fjS+4khpLlhA/UBZpTx
-	 clhe8aeAGeiWA1NgfW6h3Gwe3VeACo4QZfM9Tb9ODuE2Zx5yB7ob4TxsmhMe+zsYV7jn1
-	 OAgsBZpfgKuIJgMVVqnZ7sTQWoZJsQRi7+v1XFF6ctWhtPtYydBFVaRYiEio943Rvw4Hq
-	 l8AvtUBcSISQRx0LpI2q0NEAyRVXD1cHLe8iBUvp0OX1a0ZIT7zv//UGy6RYMCxqbrTg/
-	 LADttVFXg4RHtf874/civ1HOKbpN1Ny2wZCTIiOPTy5gR8vcEv9ZdvG/xboC7rhoimg==
+	t=1797709835;
+	b=4r0IuvUfQ3LSl7lQF/iHwPl7ZFXvQ5xegoIIlbfwNxWofamJBrZekasWspYIVeJn2hWk
+	 cJq2WnLCk5k0YGmyG5RpDOlYW4U4GxLZ0HHUbIEV03jIaJb9xbLiDTqYGS4M3eyco76yY
+	 rzp+FOXrPCqTg8N790yrk0fawqpZ62XsOSsOdj2UlMFVbbaQ/dsHyeiva46SIEP0BNpIj
+	 UR+J5vmpkSo+7oKF+LJratSRcn6z0LW1MZaM6EzTf6g87fYdrFVYpz4VmO0vUgAXQVxTR
+	 Cf7zpEqKZ8PoOr9MLKv6vfasK4y+7ffY0qUzK6az0Do26v5Qbkpfse5uwbvo9lc4VcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797706263;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797709835;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=avJiIwoq9BOYfZqIXpFjCYmSRQ4e1InZMHEKvpSMXfc=;
-	b=LMLe9nrEtr5Y38f5Ykj/Vlbh05nx5uOjikI6Ek8db5R9uIrUgkF4kEqJGhwAyEY1XzEE
-	 MKWkAJpZOpbWrE9DYDqQRevI6COVrfNca38kjaLoUntDbdq3YgHS7VY6o6oGGUdHfnwtZ
-	 gl7ewRdpbNyKpP/bShEM8NsXJRWMTAIOBnjpmQ0kV3YjYE0wWWL+hPTa1auivlE3J52gy
-	 XVrbX1gfLf+Wzzv1N1Gi0zQirR7RaHJQPFKtzj3Y/sKbuSCXd8mDilNfgqCQI0c9pMly4
-	 22DQGIlqv+fH9aUDf6rGD7//1EQv850II/1gfkeFz2thNBe7d2ZC/cFQJvytqJT6ynQ==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=bVbKkP2pcna1W3HgqCSc6BF7r5nDeGwrJWB/2a9ofL0=;
+	b=3gWI1PVmVJzHOhOUo9rix/NKKJwuMhwcbY+DvbpX6TYXjZOz5cqykr+8GXmmZTY4Y6LQ
+	 kXpZYYO5kwrJ3FOaJmbGfzmYu9gvxutPLhE99qqmmVsimsasUxzOxTefrNh+mkRHD6l8p
+	 io1Be8Lig1U8dl1qZjqEF9KkSNAidMxJF69ClHICu6JECuBN92hvnUMt4OzLrQyBwK1iF
+	 S0rO+kk0Xdc9r1wpU4fbMo1dAdNY25BZVAQJKUsZ/Sr6X6S8rCF+Snh5PeuonhtRphzoq
+	 cdWGurT/1jW2qLmWdqhhGqSpWac3w4gf8U3a+gzfP/ioKH/pKHNtW7REvi7tSyEqxNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=v-m.hu;
-	spf=pass smtp.mailfrom=v-m.hu;
-	dkim=pass header.d=v-m.hu header.i=@v-m.hu header.a=rsa-sha256 header.s=google header.b=i8shPStT;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=eYO0vxKD;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53FB8606A332
-	for <linux-pm@vger.kernel.org>; Sat, 19 Dec 2026 18:51:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53FB8606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=v-m.hu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=v-m.hu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7900C606A333
+	for <linux-pm@vger.kernel.org>; Sat, 19 Dec 2026 19:50:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7900C606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=v-m.hu header.i=@v-m.hu header.a=rsa-sha256 header.s=google header.b=i8shPStT
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so1015433f8f.0
-        for <linux-pm@vger.kernel.org>; Sat, 19 Dec 2026 10:51:03 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=eYO0vxKD
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-3869f03af6aso1961359eec.1
+        for <linux-pm@vger.kernel.org>; Sat, 19 Dec 2026 11:50:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=v-m.hu; s=google; t=1797706262; x=1798311062; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+        d=chromium.org; s=google; t=1797709833; x=1798314633; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=avJiIwoq9BOYfZqIXpFjCYmSRQ4e1InZMHEKvpSMXfc=;
-        b=i8shPStT+Tt9zl+Mh4mUBXLKFwROP2ZjqrXsaZ0zRtL+abhEbSoQB4v6Y6leLbfn6c
-         Y+MZeTX4Id3dxFb5UimItlVuAK+/zNivztid+t56uCF3yn6YIkMnYBzxxlhH8POB2r0D
-         6tlJqNpDj1XHd6+d8Jhgl1TTmK8ihpiLWxGNWxnMvF5jvbEmxRBOLl0WSbw7YqQAeQq5
-         fevnleTOIV/QndGl1N6L71sdxkpLAO7KEmA815c3JSrxcs0rGIuFh1MXKFRK8Cl4L7Tt
-         rmOyVu+uS37KXJLAJWmCb2c9k4L6DUrw3zdd7mqu75ArWLLc175rPzDH3UheZSCNkCAT
-         hQpA==
+        bh=bVbKkP2pcna1W3HgqCSc6BF7r5nDeGwrJWB/2a9ofL0=;
+        b=eYO0vxKDCAITci52l/vMa7ImvnzPua7OfJSoVERrgw+blMgpvm/ky53mWUzPV3cXXm
+         ZbnRsXE9id9IF9cOwE/9s05DOknnQuovqzK2X5osYwKG+a9g4uUBv8L+rLi8t1UkbMGS
+         qli/MnPv6ghI1OZKe0isIB7zKizCznqGzQ3yo=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797706262; x=1798311062;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797709833; x=1798314633;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=avJiIwoq9BOYfZqIXpFjCYmSRQ4e1InZMHEKvpSMXfc=;
-        b=yrj1ImuTquq26pdzb21ifcWT3ijMtP6tZp2tLHd+VoXKvEnQ5DW4kbaKPiEhe/AuzW
-         sm4hoK42usOTXJN98JnakP6mF7wPSONZciMpM4jsPeMsRHL+1o1G6kFsHbiA1LNIoy5B
-         8XUzcUtoNYHAVmNS+gSn0cQOglkD5O9SJwy/67qN8ppNQ7ObYV1IzjSemLjnyzs97Trq
-         3W467EaQrwRjQoNIa7OFOZpJRLdEWH8/Oqr28sg3OXp18UVmaWEtdS3NChcRqoJzRNnl
-         +lPZcMHLwXiqg0x1z8hi8ym9xtbr7GWDQFUGEH7Vv2A052sG3PMS67qUY7QNOawkyEW5
-         M2eg==
-X-Forwarded-Encrypted: i=1; AL+hErEa3Z+jy9od+dOqEzCOIBCHem/RHeDEAFMuVLXahdoEfktLYxv6QW4iAIVmLNfUV1aRa4W6hr2srg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFdRNMD1xA2AQhCgOqT+Frr+b1nqd307MW7TcofJNlPmUamZNAP
-	YT9ms6d6WaHInjNOEugdcHPTmtZ1i5NgQft8wIXHIEDYIOvt+ZJSLAzVnKc8HiOOT5I=
-X-Gm-Gg: AZFdTZcNWqECgYH3uHfLlzITbEHYx3FATyl/90YHmdkwmSp9GWthRku2dVVWRcJK5Z2
-	19J6A2KG0rk8coFJrOmfx9TQ0rnvbmrGXS66LZallACPIaB7bfATcRpSB6KTZMxYaY6YrpfMX1G
-	85bLsxNRAiKtykqAg1JeZcsRCc33ByLB0U3x0NovfeHKPKQWKlw7RonCxwGdQhrPLr6Kox0sUaf
-	+EctgTepawtPac8WlRnsZCypJH0SYUBZNQGBhOU6MU2DaTKNhGUVfFKe2KRzni67iM/C2UpjdY+
-	atQrltZfnjU8JkjQcjZUjnpFN0KwzUdx8haR1S/VwXX9zpFgn80anvhukByp+FHVKMdnDzxwbTD
-	wU6OgdaCAsBRbRXuS2s/32sCwtyRIfXdPJTxGkrLaRHeKmqKeRyk26PiauBpGtez94V9rpXCevq
-	crYLdA4sGTEvQowWDYYuWP0qH+9oQdRgu04YyQH+HFrveXNqlLFbO7pqANdOQTWyyvSXfHTDeNu
-	m/LgAtPzdYFJ0JWlg65DZorA5aLjWkLRRpMnqNYbaGjp8bD7biLt41zieI7h5fBXvszbETN3THV
-	/vBxbK53AgIqm9O2tZOJl/+H5oPbTYco7/QdD+A97W2loREHYbMhAmrkVLIdIJSNYcbzBiejY5C
-	8BBi5S1D/hwUka/NA9SPAsuioeX3fi92pUIlg5NrSt0ZgQnNdZqw=
-X-Received: by 2002:a05:6000:616:b0:4ce:6b61:1405 with SMTP id ffacd0b85a97d-4ee50514436mr8106506f8f.1.1797706260788;
-        Sat, 19 Dec 2026 10:51:00 -0800 (PST)
-Received: from localhost.localdomain (adslc3e4e722.fixip.t-online.hu. [195.228.231.34])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee141a452sm5745413f8f.32.2026.12.19.10.50.59
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 19 Dec 2026 10:51:00 -0800 (PST)
-From: =?UTF-8?q?Imre=20V=C3=A1radi?= <varadi@v-m.hu>
-To: Shuwei Wu <shuwei.wu@mailbox.org>
-Cc: Yixun Lan <dlan@kernel.org>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-	Andre Heider <a.heider@gmail.com>,
-	Vincent Legoll <vincent.legoll@gmail.com>,
-	=?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>,
-	Natanael Copa <ncopa@alpinelinux.org>,
-	spacemit@lists.linux.dev,
-	linux-riscv@lists.infradead.org,
-	linux-pm@vger.kernel.org,
-	linux-clk@vger.kernel.org
-Subject: Re: [BUG] SpacemiT K1 (Orange Pi RV2): crashes and hangs with cpufreq-dt DVFS, stable with a single OPP
-Date: Sat, 19 Dec 2026 19:50:54 +0100
-Message-ID: <20261219185054.96141-1-varadi@v-m.hu>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261215222341.64978-1-varadi@v-m.hu>
-References: <20261215222341.64978-1-varadi@v-m.hu>
+        bh=bVbKkP2pcna1W3HgqCSc6BF7r5nDeGwrJWB/2a9ofL0=;
+        b=BgMNqzh/5zSk8xmg0TnlZqEDBqWf66s3PMAh2jHsNF+ttg0mGlU/R5JLjen4qnw87P
+         0uoYijzq4QjoF2XBOr+1SlKPOXbTso8j0e4P+UaIpn5ZO6UjGSlQwwSIhK9rO2ZO1Dpc
+         /5WdlyOBZm9mt/BeDcVEUf6bmLk6qGSL05Qi+M17ersJd/f4LflqDu61FmN0Vd+etFAG
+         kaPJkDd79xacahXdWhJZO0T12Q0skqbCiuM8vUVu7vlI8+XsVEfEt4nP/aVF11f/oDRN
+         xy3XpYD6BXH5zgR/kkaYm5+aKa+6LLmlz5pKkkafX4ZlRvsmR8ITSBcy1CD9RO28yaph
+         xH/A==
+X-Forwarded-Encrypted: i=1; AL+hErGwIRm9IU3l2wxvgCNXPqnm6Hmx/db4IxWQSBpi4rhgOfA+tSUEqF5r/t6YNC73DjCh966bKXAd7Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHgKHfNSpHvvWJxIvX262GbPf0eB0lnN6BlRQn6S5ojU4jeRBkp
+	SF3Gk3JSlIs2Fz/Knkz50iCME2QGuzPEtZXTAul4plWCFJKpDwaIm2pt+0SVl84wsw==
+X-Gm-Gg: AZFdTZeotPHRvdRboEdv8uvZykvLRP04cwgKtzhcZY8NqToJKMiDpSIMUPhzqJvQwN9
+	F1ioWnEgXmkvVsaEW/Fv5ILof1SZItFg1pggtJkeLoeBdVn64ygyyIJ2NXpuKjxuAFoMAZRhKwT
+	9PxTvW/KnlXL/sIi4cKROORJ0DaYnZAVMqdUC/ARUK5XWDGgUU+h5ZvTsw8EPrdq+HEu+uhhh25
+	aO9ZBuQH5FagFptQfdYFEMi/3OEVskiK7T8ZIe3BKmkz5ITs5zK22LRITLQ2UvuCTBj0wE7wxSs
+	9xg7gs18eEZHTdvpE5+n/2FTUf7asvncX7rHVZef8RTaZBn8R5v7qOR2S/f9K76o5qspzvkuFdY
+	mpnlxIYwdwrrGG1UXx2bwqBHDKtAACWkr07YY17QEqdJWnOnqz3zy4ZP4Lu7cK+Ee+Ov2y/kvlv
+	PKT+s4fkP0DEYXLi6kvxH1ETLXSClD9gRIMyuSHtdouZQCFQlYWXzib/6Fjz0e2WUt6+qirxMHz
+	P8C7uxXRs63CF1al07gyLTWyfgBuxUfeRLLLzu7BIR+dbKgtKLFNOZPwGKtN0fWycHRotB9S63m
+	Zga+bQFzwZ3cFBa0gQb05MrDk+e8jyfTh73oF5tjGngQUerCOADzPcXsqtepRSWLjCUXysxx9DW
+	AhbHL434Lyc1TKw==
+X-Received: by 2002:a05:7301:1630:b0:38a:a7b2:5ee5 with SMTP id 5a478bee46e88-38aa7b2627bmr968060eec.6.1797709833321;
+        Sat, 19 Dec 2026 11:50:33 -0800 (PST)
+Received: from localhost ([2a00:79e0:2e7c:8:16ba:6dd6:508d:3e02])
+        by smtp.gmail.com with UTF8SMTPSA id 5a478bee46e88-38a9a3375b8sm8619671eec.11.2026.12.19.11.50.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 19 Dec 2026 11:50:32 -0800 (PST)
+Date: Sat, 19 Dec 2026 11:50:30 -0800
+From: Brian Norris <briannorris@chromium.org>
+To: Quan Sun <m202672221@hust.edu.cn>
+Cc: srini@kernel.org, lgirdwood@gmail.com, broonie@kernel.org,
+	perex@perex.cz, tiwai@suse.com, linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
+	rafael@kernel.org, ulfh@kernel.org, dianders@chromium.org,
+	stable@vger.kernel.org, Lei Guo <M202572300@hust.edu.cn>
+Subject: Re: [PATCH v2] ASoC: codecs: wsa884x: Avoid dev_get_regmap() in
+ runtime PM callbacks
+Message-ID: <aybgBs8rC_Ipd5I4@google.com>
+References: <20261219045602.2833991-1-m202672221@hust.edu.cn>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -107,59 +98,64 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261219045602.2833991-1-m202672221@hust.edu.cn>
 
-Hi Shuwei,
+On Sat, Dec 19, 2026 at 12:56:02PM +0800, Quan Sun wrote:
+> From: Brian Norris <briannorris@chromium.org>
+> 
+> Unbinding an idle WSA884x can cause a NULL pointer dereference in
+> regcache_cache_only(). The devm action registered by
+> devm_pm_runtime_enable() can trigger runtime suspend when it turns
+> off autosuspend. By then devres_release_all() has detached the devres
+> entries, so dev_get_regmap() returns NULL even though the regmap is
+> still alive.
+> 
+> A pending autosuspend can also run after the entries are detached
+> but before the action disables runtime PM.
+> 
+> Use the regmap saved in the driver data in both runtime PM callbacks.
+> Probe creates the managed regmap before enabling runtime PM, so devres
+> disables runtime PM before freeing the regmap. The driver core clears
+> the driver data only after devres_release_all() returns.
+> 
+> Fixes: 54c121eaeed8 ("ASoC: codecs: wsa884x: disable runtime PM on unbind")
+> Cc: stable@vger.kernel.org
+> Reported-by: Lei Guo <M202572300@hust.edu.cn>
+> Link: https://lore.kernel.org/r/ayQuizILj9b0Az7j@google.com
+> Signed-off-by: Brian Norris <briannorris@chromium.org>
+> Signed-off-by: Quan Sun <m202672221@hust.edu.cn>
 
-Results from my board (Orange Pi RV2, 4 GB) with your series, as
-promised. All runs are on my 7.3.5-based tree.
+Seems good to me.
 
-1. Your series, stock OPP table, schedutil
+> ---
+> Changes in v2:
+> - Fix the WSA884x driver using Brian Norris's patch. Reordering the
+>   PM core calls in v1 left a window for a pending autosuspend.
+> - Update the Fixes tag to identify the managed PM conversion.
+> 
+> v1: https://lore.kernel.org/r/20261217144228.3203975-1-m202672221@hust.edu.cn
+> 
+>  sound/soc/codecs/wsa884x.c | 6 ++++--
+>  1 file changed, 4 insertions(+), 2 deletions(-)
 
-   - Your reproducer: no fault.
-   - Boot series: 12/12 clean boots (6/13 without the series). So the
-     series fixes the boot-time faults for me.
-   - Churn load (the two dd loops from my last mail): silent hang after
-     18.8 h. Same signature as before: no Oops or panic in ramoops,
-     netconsole stops at the same point, then the hardware watchdog
-     resets the board. For comparison, the stock table without the
-     series hung after 14.6 h. One run each, so I would not read
-     anything into the difference.
+Perhaps I wasn't clear, but there are many other drivers with this same
+problematic pattern. I think it would make sense to patch them all while
+we notice the problem.
 
-   During that run I recorded cpufreq and regulator trace events for
-   20 s every hour (19 samples, about 0.5% of the run, roughly 2000
-   switches to 1.6 GHz per sample). I never caught a cluster at 1.6 GHz
-   while BUCK1 was below 1.05 V. The coverage is too thin to rule that
-   out, but it fits the all-OPPs-at-1.05 V hang from my last mail.
+My searches show:
 
-2. Single OPP at 1228.8 MHz, 1.05 V, both clusters
+sound/soc/codecs/rt9123.c
+sound/soc/codecs/rtq9124.c
+sound/soc/codecs/rtq9128.c
+sound/soc/codecs/wsa881x.c
+sound/soc/codecs/wsa883x.c
+sound/soc/codecs/wsa884x.c (current patch)
 
-   Same kernel without your series, DTB with one OPP per cluster
-   (1228.8 MHz, CPU clock from pll1_d2_1228p8, 1.05 V), so no frequency
-   or voltage transitions. Churn load for 48 h: no fault. The board was
-   still up with the load running at 71 h, when I stopped it.
+I also think many other dev_get_regmap() users outside of probe() may
+have similar problems in non-runtime-PM contexts, as the use of devm_*
+may hide the fact that such code runs in the wrong (post-.remove())
+context. But I'm not planning on auditing all of those for you.
 
-So far, then:
-
-  fixed 1.6 GHz, 1.05 V                       48 h, clean
-  fixed 1228.8 MHz, 1.05 V                    48 h, clean (71 h up)
-  stock table + schedutil                     hang at 14.6 h
-  stock table + schedutil + your series       hang at 18.8 h
-  all OPPs at 1.05 V + schedutil              hang at 37 min
-
-Both fixed frequencies are stable and neither the voltage nor the
-1228.8 MHz clock setup alone triggers it. The hang needs frequency
-transitions, and your series does not remove it on my board. With
-Frédéric's clean 12 h BPI-F3 run in mind, this may still be specific to
-my board or tree.
-
-I am keeping the board on the single 1.6 GHz OPP in production. If you
-have a debug patch or a tracepoint set you would like me to run, I can
-do another 48 h churn run with it.
-
-This reply was drafted with the help of an AI coding assistant (Claude,
-Anthropic); I have reviewed the content.
-
-Thanks,
-Imre
+Brian
