@@ -1,55 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797638026;
-	b=irvccq+Bp+awfFQXgPWL2iyOr03no+vCWiqwDcqDrxVOnsuHjr+bBn5TSy1ICZyIb8Td
-	 HuwoROLYco0QhulfVO3tEqKMsjZUUmNdG+CjztNlqljpvpc6fGrY/MXpFK4jzrRhqRdzo
-	 193LkMfwsqdrdgILuj1aNp7joBi9I4AN85XT1Bccz5AJpjV1SkyplNwmYfmo7IBAM5vlh
-	 Ayod+z9TBpg48OfjZWSfblr9F452H0XwTxfUmp6mQsB4J58tIJou/Cmp8LwenHJWGLeU9
-	 3mj696yB0mui+vN1QiKokxldmu7ZiJ2vh3ne/G/SuQGAvsqTZgXCCIJHoNLXPjzt0Hg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797638026;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=5RkWXz8SZDf3D7TQsfopB9fvBBS+1R4dGW3hk+ebPco=;
-	b=zgbfY41tE9eItpMpRIzLQ4cc4wb9+0s5/TtDIPR3LnkFoKZg5Kx8zLxsMG6lqHNowkX8
-	 aAOvei1d8aZRc1bg4X0hhffL6DXyXqBLuancF2FYsHZ0q9hO2xU4YVFerstaN23nhTGae
-	 SVbqo9RSLIctrHKG2wdM1GYfrpcoEKFPLW8/i8Th9Mgk1/N1QF/M+M/JuqUQbbRkppJ42
-	 hMbQT13Kk0owRwQ2Q86PaXw5wgsWsZn8eAAFRc/RkbMBDCSAtLawCOxOPr53IhK+UemwT
-	 z9fcJHVOcxJx/jNyKEJZgoTioQiiIsPu23ITVpFLzjDBBtuGiAy6XQ1ar5Ipiqfsw+A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbhgLvwE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797642994;
+	b=rusbrwa17X6eOFPMzX78xE92+0+UtlNa7v9l3C+6B+55txWdZruh7tcqprXIuWAcCi5I
+	 4o+JZTPwf4LTHkiR6etFJc6hUpkSNb4cZuQjkTeMZrG1w9GMgxWGscwQ5Fuqb1KPCIrKA
+	 hw73rLg875ZJ6BGixIR1or1CxAyiVbWlXjDoLNXYz3Xte0tOBW1fkQGEKxowbW4S/EYBP
+	 sjl9SKBZUhO9YxEmzAWS9kyht/jcNtvuUy5m8jGzIx1f2KxIiK9ej/XykVtQjwWMkL382
+	 Z6713Y3rIiTa1TAubj2HEBgU5Pk46VuIUdZdf7kXDM/ttn9tSewnt0yFODaJIicxhdg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797642994;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=10d6b/BfDCusuC4PtlkdU+3idXtAyC1pmzdz5ArH4EU=;
+	b=muKLs0Q2Fjro7nylJSV85yX/FHD8rVYJDJK1tAzbqccTcELeDrGKxWbA3zU3nhk5MghO
+	 gwcM2EqOOhcs36zWlzgDiHPbBYotGs+N68PGCLrWuZgpIZCXM4MnDrkpcwZj/mc8dJpqr
+	 1JUlG5UY9GK7AId0B4hepBOrqiB3E+9fmdGOwcsqPHvsG88qQZL8SqsHAuIZv6xqmwQlx
+	 GoxiHFRKf6XTqny0Zc1doRBXA01NhHYBprV5Z37kiO31ssSfh7LJulkNAdMDTzwYbDnzj
+	 GEwwdvkJZDRBov6sMkJgVOJyYzhDrhTsBgKQyW6dQJ8yWpssuQ/TNLw+SGkkXnMt3lg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h1Iw0Zoo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
+Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D94D2606A32D
-	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 23:53:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 724C9606A32E
+	for <linux-pm@vger.kernel.org>; Sat, 19 Dec 2026 01:16:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 724C9606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbhgLvwE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B531D1F000DE
-	for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 23:53:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797638026;
-	bh=5RkWXz8SZDf3D7TQsfopB9fvBBS+1R4dGW3hk+ebPco=;
-	h=From:Date:Subject:To:Cc;
-	b=MbhgLvwEyc7aL3Tl+qlsRSdoUikPb8l1ahuzdhI2lqLQLG0iYTiiCqdjNYM1Rde+I
-	 WLlEwSEcMDs5TSKeZAZ3cm7F1sKQGEmm2G8ywx6s3sqWqmW5vPBzu6cxVdBy846PqS
-	 6jrsTjFJu0jOZ7MIGUR+LjRMz7UbwLcrGHXpzYF23rkm/urjNoML+J9uJ40pBqHrHT
-	 xMI2lUVK7InZmm10wqRTZvKQ6tCNXKHRa9rwcrEVU9REvqOoLWlPq56uLQ4TSx9sph
-	 WqXH8n++fHM9gGnxImAj5zAXyatsj0kGq39Nr0hQA123C+nvOn/xIs2Wn50h0Je3nU
-	 ESBPHCtLv9VfQ==
-Received: by mail-vs1-f53.google.com with SMTP id ada2fe7eead31-7db1bb9523aso946239137.0
-        for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 15:53:46 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFqKQQ09zYuDLy9ryhEsidz1Dnf+vJgGtDruPVNLBRYDehOhNEuk527CAPPaAUeve9+wg2brlO60w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEFxwP5b7UuSfIZt4F4cDtNxxV2MF7ughwCQe9M5X7/wVaAT0TN
-	DVtmnMuleCuzTv88H3PDZl4Mxb7oP9+HxG0YaccDRXiU9HiQG/AWoUMVLCI5hJhZcF2KOg3B6gt
-	UUccjXtKySBSfZX7vV5D6MJ5JbeGuzPk=
-X-Received: by 2002:a05:6102:8097:b0:7db:1742:e21b with SMTP id
- ada2fe7eead31-7dd8adea1c8mr500157137.4.1797638025954; Fri, 18 Dec 2026
- 15:53:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h1Iw0Zoo
+Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-6806c12999fso2388706d50.1
+        for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 17:16:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797642992; cv=none;
+        d=google.com; s=arc-20260327;
+        b=slQNVJrOzQHJR62vmvMZUkx+y2GJYeRe69JGwbH1lLHuxldc0eSIpF665j04xBQ9RG
+         5aAlMzUUkZnKke+fWNeL4hVQ1wR6tka0V3tnBlIhz2z8w0i9hOWHIfQPVfV6fh4bUVeh
+         P704anDKsW6kCXHxTWaEwSoTzawh7q2UbYBywAOiQsC64x/kyC2EEqT44btQQYU7Njpt
+         WtCSPUY4ITN8l+/aV5OEc5tGpA0OUx/i9rd+vJY+jM2L0q6h2YMimrot1I1S/xbAzCax
+         nU4RDip3JCRwsOXVYtN0P48joXuUeQMQ6/Epx147dMXbyfJG4V+YjvBYz4xOITL53m1r
+         nsoA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=10d6b/BfDCusuC4PtlkdU+3idXtAyC1pmzdz5ArH4EU=;
+        fh=zaMmxQhB1+nhE+w3iPIKCtbUHkm/T2PSOO9B1nW/Qkc=;
+        b=QsXbZDS5MlE5UVDWDPmA72GhGoJPyWS0VTqm4+alxoftqRO2hHKgsbylq09S/vPxSJ
+         r1jOEdV6rOFbr61EJEQejwhbsCrjPbrfWhMuX9/Pg6s+8SZWwD32tRHCeHD4e/cmoeqy
+         EZLPjHxIDMyZvBfwoqgjGn+dShYVmmRadNhLuY5hffms//Kz3Z+7eeU5MBhq3unjN0Da
+         TdbFK/hkiRDcPvsgr+dZJDnhMYBTmKaB55kzaeQTNgn4kAcYnrCOq5iLVBlkKeJ+SUQX
+         Wm5VH/OTYXvSJUU3kQx1tIDB+yfpHeBcMiFZ5/QEGTPwJeOx42Srh1/S8xH9jehAy+dO
+         JHzA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797642992; x=1798247792; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=10d6b/BfDCusuC4PtlkdU+3idXtAyC1pmzdz5ArH4EU=;
+        b=h1Iw0ZooHLstx4OcXYdR7dgcTPCHtONYtSCjTAPa4YjYBL+7qEIHvdaXaeYu2Zh2r8
+         kgx321f4hTZ3VHQJmx+CWOnhwXkHRQxhhtXeJMkJQXVDCbY01/YLnC51SaCa9R8Co3wp
+         roy1M0iNSBpKkxY3T6WqHwzpo2i7fK5g8FcaYyRqZLSo1abdwpXTZ9YYG98RtSmdSesE
+         Km4mONmewcT6xvIuI6nuSTeejJn1JoANh7rEx82cPkE3nhhhz4IzBPW/15qiB1DMqXPz
+         PUKSbZgq2RFA5AsGKZQfwzpIMiW3f1uM0uV170UpUlaQkgTt9mXZ3O4KCkBMocGrLIyU
+         8Mdg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797642992; x=1798247792;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=10d6b/BfDCusuC4PtlkdU+3idXtAyC1pmzdz5ArH4EU=;
+        b=Jvn0N98MqchqfKbXKSPBdi4LF6h/olcLwlsRo8YSQ0kf/vqHV4Vw9XwkILKfR404pD
+         7M6aV1yotnmDZUyTOBYroHioSebbvsfeWjwX+U81HHnP+zdJ5IyZa7sZzTp/zrxRCVt7
+         lRDbSaXalMsK9+413Jo3Xn9GEb8B+AIFhWZ8e4Bko4EDsgV05HeygzkTBd/u9a6KeDyl
+         CLfz6f9JpYq6uN9CEd1EQZZxwqirfhinwHIDKotLuNdL35YOxkEYegdV2AjyFy6hVU40
+         LgIVawsrNFToBeHarSOwoHWhYuRthx2BwXHRoP68yieOxv21R7M0H5Pbzjtp9kEjC4c7
+         HwQg==
+X-Forwarded-Encrypted: i=1; AL+hErGKp/vNL+mDCjIMd6m62QuzH5EN0Dji/Mmum+nVSE/IVS8+bXh6PZ/uv3xmlMmk8iSU4nyDCFTOYA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFWajOhwAHyPBmbrpofYntAnHbbfY3L0UlJ2lujjri1TYN9xV8r
+	HKvduIc6hz7YAYcS6s4GpOW0JH9q5MQoztTmf8ZMibCozfokPcGbbsD4MTrpaD3z+97uaGxAQV6
+	nncZKWmIv3RmnSs4ZNvfMK1B2TwVPV6M=
+X-Gm-Gg: AZFdTZe3Dwf9nmAaOuU8HdfJKfixa5acknpql0l/38umCvrmQPAMdNddHp9xGYORSNN
+	2iUNA9cfq4BiEtwK3xTQDYUci3x2iGEnsKTfkCsfkmq6Oz26GO3plca4JujH5j3zK/L75Idrov0
+	4l0zEs9RcxpYwDv5fhtG8B15AbKLvC532nRNuP+JkVQ3czmV2guE0dFlWP586T2T0lmx4GiJbHW
+	UACkdRfPHB6lGbfsAiO0udJdWsIBqC5CyhHErUh5vxMvJPRB/Yt7f0IPhMec/R97989RCACYKQY
+	N3CV3hyKWJxedUuEf21kOmhuJBZnybf/eQXGbq/P7hmkFMcsU754jXb/YlbPDj0F0wecS8EKfDb
+	ewsrSZvrJFPnXEFdhQWsZt1sC/XM8E+l9SRA63hpAMd5ipDXLJGCidQFYRefuBulAQKcpqUNVMz
+	oaoASZ0Ok4lJTlaXNxilci3RWUIQ05bhPWboUfc44j9IhXDI4=
+X-Received: by 2002:a53:be50:0:b0:67c:1557:7b48 with SMTP id
+ 956f58d0204a3-681d9e38b40mr31648d50.64.1797642992345; Fri, 18 Dec 2026
+ 17:16:32 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,102 +105,103 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Sat, 19 Dec 2026 00:53:31 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0hQEQhDRP4M4R0nwSqaGn=5aSZwUT1TwjCQ7M83pcYckA@mail.gmail.com>
-X-Gm-Features: Aa3M54rmkvt7OfZ_D_OKjxt6g4GTD-m-MlqvK9rUKgUKo7SjHWZIGdo49H5n5ls
-Message-ID: <CAJZ5v0hQEQhDRP4M4R0nwSqaGn=5aSZwUT1TwjCQ7M83pcYckA@mail.gmail.com>
-Subject: [GIT PULL] Platform profile support update for 7.5-rc1
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: ACPI Devel Maling List <linux-acpi@vger.kernel.org>, Linux PM <linux-pm@vger.kernel.org>, 
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Mario Limonciello <superm1@kernel.org>
+References: <20261213-aries-mfg-nvmem-v1-1-9d0f6072312f@yahoo.com> <xXEs2_9tQVCNntLLbwd9Og@collabora.com>
+In-Reply-To: <xXEs2_9tQVCNntLLbwd9Og@collabora.com>
+From: Chia-I Wu <olvaffe@gmail.com>
+Date: Fri, 18 Dec 2026 17:16:20 -0800
+X-Gm-Features: Aa3M54puTUK06JHQYZI8A2O1sXpWeXVClxGwZUn8BsV45XuCL5439iwSTuXzrts
+Message-ID: <CAPaKu7T_s_pwgkMfbcs-r7xM4BEmR2MPqC+iZD40nwywX=QXuA@mail.gmail.com>
+Subject: Re: [PATCH] pmdomain: mediatek: mtk-mfg: Fix the size of the nvmem device
+To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, venkat.yadlapati@yahoo.com, 
+	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+	phone-devel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Linus,
+On Mon, Dec 14, 2026 at 4:31=E2=80=AFAM Nicolas Frattaroli
+<nicolas.frattaroli@collabora.com> wrote:
+>
+> On Sunday, 13 December 2026 09:32:48 Central European Standard Time Venka=
+t Yadlapati via B4 Relay wrote:
+> > From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> >
+> > The nvmem device is registered with a size of 4 bytes, but its only cel=
+l,
+> > the shader present mask, is at offset 0xd8 of the shared memory. The
+> > nvmem core then refuses to read the cell with -ERANGE.
+>
+> I don't see how this worked for me but wouldn't work for you, so
+> I'm pretty sure the difference here is that your DT is doing
+> something differently.
+>
+> Plus, I don't see how you can get -ERANGE from a read from the
+> nvmem cell. nvmem_reg_read and its children don't have it,
+> and I don't see it in its parents either, e.g. nvmem_device_read.
+>
+> So please elaborate what's going on here, because currently this
+> looks like a sensible-sounding but incorrect change.
+I am seeing the same issue on v7.4-rc7. I think this is caused by
 
-This is sent early because I will be mostly offline for the next two
-weeks.
+commit ae35ac13e1a527e9daae791598cbb1c11e0026f9
+Author: Sanman Pradhan <psanman@juniper.net>
+Date:   Tue Dec 1 23:26:56 2026 +0000
 
-Please pull from the tag
-
- git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm.git \
- platform-profile-7.5-rc1
-
-with top-most commit 1be80f776a832fd2ae441b81bf0b2724a4587eb2
-
- platform profile: Restrict the core prompt to COMPILE_TEST
-
-on top of commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
-
- Linux 7.4-rc2
-
-to receive a platform profile interface update for 7.5-rc1.
-
-The platform profile interface allows user space to pass its preferences
-regarding the general platform behavior to the platform firmware.
-Multiple providers of platform profile choices may be present at the
-same time and each of them is expected to register a platform profile
-class device allowing user space to choose a specific platform profile
-in the given category (for example, "powersave" vs "balanced" vs
-"performance" or "silent" vs "loud" etc.).
-
-To begin with, there was a single platform profile interface under
-/sys/firmware/acpi/, but it turned out to be insufficient because it
-only allowed one set of choices to be provided and that was not
-flexible enough for different use cases.  That interface is still
-present and it attempts to aggregate the choices coming from different
-providers, but in some cases the aggregation is tricky and some
-providers needed to add special "compatibility" values to their
-platform profile choices to make it work at least roughly.
-
-Moreover, there is a plan to use platform profile providers on
-platforms without ACPI where the legacy aggregate interface under
-/sys/firmware/acpi/ won't make sense.
-
-Accordingly, this update from Daniel Lezcano moves the common platform
-profile support code out of the ACPI subsystem and makes the legacy
-ACPI aggregate platform profile interface optional.  It also updates
-the documentation to reflect the interface changes.
-
-This material had a merge conflict in linux-next with the drivers-x86
-tree:
-
-https://lore.kernel.org/lkml/avtYzidDS9_4b9QU@sirena.org.uk/
-
-Thanks!
+    nvmem: core: reject reads and writes beyond the device size
 
 
----------------
-
-Daniel Lezcano (5):
-      platform profile: Extract the core from ACPI
-      platform profile: Complete class notifications and registration cleanup
-      platform profile: Document firmware-independent profile selection
-      platform profile: Make legacy ACPI aggregate interface optional
-      platform profile: Restrict the core prompt to COMPILE_TEST
-
----------------
-
- .../{testing => obsolete}/sysfs-platform_profile   |  12 ++
- .../ABI/testing/sysfs-class-platform-profile       |   2 +-
- .../userspace-api/sysfs-platform_profile.rst       |  55 ++++++++--
- MAINTAINERS                                        |   5 +
- drivers/acpi/Kconfig                               |   3 -
- drivers/acpi/Makefile                              |   1 -
- drivers/cpufreq/Kconfig.x86                        |   2 +-
- drivers/platform/Kconfig                           |  35 ++++++
- drivers/platform/Makefile                          |   2 +
- drivers/platform/profile/Makefile                  |   5 +
- drivers/platform/profile/acpi.c                    |  15 +++
- .../platform_profile.c => platform/profile/core.c} | 122 +++++++++++++++++----
- drivers/platform/profile/profile.h                 |  17 +++
- drivers/platform/surface/Kconfig                   |   6 +-
- drivers/platform/x86/Kconfig                       |  10 +-
- drivers/platform/x86/amd/pmf/Kconfig               |   2 +-
- drivers/platform/x86/dell/Kconfig                  |   4 +-
- drivers/platform/x86/hp/Kconfig                    |   2 +-
- drivers/platform/x86/lenovo/Kconfig                |   6 +-
- drivers/thermal/intel/int340x_thermal/Kconfig      |   2 +-
- include/linux/platform_profile.h                   |   3 +
- 21 files changed, 255 insertions(+), 56 deletions(-)
+>
+> >
+> > Make the nvmem device cover the shared memory, as its read callback
+> > already expects.
+> >
+> > Fixes: aeb6d7c676f9 ("pmdomain: mediatek: mtk-mfg: Expose shader_presen=
+t as nvmem cell")
+> > Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> > ---
+> > The shader-present nvmem cell is at offset 0xd8 of a 4 byte nvmem devic=
+e,
+> > so panthor's read of it fails with -ERANGE.
+> >
+> > Found while adding the MT6983 (Dimensity 9000) GPU of the OnePlus Pad.
+> >
+> > I used an LLM-based coding assistant to help write and split this patch=
+.
+> > I reviewed every change and tested it on the OnePlus Pad.
+> > ---
+> >  drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c | 2 +-
+> >  1 file changed, 1 insertion(+), 1 deletion(-)
+> >
+> > diff --git a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c b/drivers/pmd=
+omain/mediatek/mtk-mfg-pmdomain.c
+> > index a52e71b3912a..e6e4be81016c 100644
+> > --- a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+> > +++ b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+> > @@ -888,7 +888,7 @@ static int mtk_mfg_init_nvmem_provider(struct mtk_m=
+fg *mfg)
+> >       config.dev =3D dev;
+> >       config.read_only =3D true;
+> >       config.priv =3D mfg;
+> > -     config.size =3D 4;
+> > +     config.size =3D mfg->shared_mem_size;
+> >       config.word_size =3D 4;
+> >
+> >       nvdev =3D devm_nvmem_register(dev, &config);
+> >
+> > ---
+> > base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+> > change-id: 20261213-aries-mfg-nvmem-b155050b80d4
+> >
+> > Best regards,
+> > --
+> > Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> >
+> >
+> >
+>
+>
+>
+>
+>
