@@ -1,101 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.17
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797642994;
-	b=rusbrwa17X6eOFPMzX78xE92+0+UtlNa7v9l3C+6B+55txWdZruh7tcqprXIuWAcCi5I
-	 4o+JZTPwf4LTHkiR6etFJc6hUpkSNb4cZuQjkTeMZrG1w9GMgxWGscwQ5Fuqb1KPCIrKA
-	 hw73rLg875ZJ6BGixIR1or1CxAyiVbWlXjDoLNXYz3Xte0tOBW1fkQGEKxowbW4S/EYBP
-	 sjl9SKBZUhO9YxEmzAWS9kyht/jcNtvuUy5m8jGzIx1f2KxIiK9ej/XykVtQjwWMkL382
-	 Z6713Y3rIiTa1TAubj2HEBgU5Pk46VuIUdZdf7kXDM/ttn9tSewnt0yFODaJIicxhdg==
+	t=1797651363;
+	b=YmNy/3VEsF2x/EaK4WSvBan/Tbg6rwgYlzdvltVDlIcchU0UBqS8dWI44y9vpyHIKD28
+	 Vghjz18D7d3KBbKtkkkudvTaQoQ4cJMHgdDe9glhJgJZ48RsUY0GBqekPymc7RtyvqRLf
+	 ERbMv6rR8PvbRyPwkPusj0jU95L8m/ZHTYqz6savhltu+KHv96al8SVTJpgHroZZEW23y
+	 bqekPe4s3qVDvHRHu2Dsn/WP/c+h4/jwjh6xVONooRrZW/FJyrHjUt1qxW+yWC3j/qttH
+	 F/CYmR41bWb2QxIrgrSDlBcF8Wlsh2iZIvMUjWoB3Zj+vj0tM1oeTbxrWiCCaEyb9Fg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797642994;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=10d6b/BfDCusuC4PtlkdU+3idXtAyC1pmzdz5ArH4EU=;
-	b=muKLs0Q2Fjro7nylJSV85yX/FHD8rVYJDJK1tAzbqccTcELeDrGKxWbA3zU3nhk5MghO
-	 gwcM2EqOOhcs36zWlzgDiHPbBYotGs+N68PGCLrWuZgpIZCXM4MnDrkpcwZj/mc8dJpqr
-	 1JUlG5UY9GK7AId0B4hepBOrqiB3E+9fmdGOwcsqPHvsG88qQZL8SqsHAuIZv6xqmwQlx
-	 GoxiHFRKf6XTqny0Zc1doRBXA01NhHYBprV5Z37kiO31ssSfh7LJulkNAdMDTzwYbDnzj
-	 GEwwdvkJZDRBov6sMkJgVOJyYzhDrhTsBgKQyW6dQJ8yWpssuQ/TNLw+SGkkXnMt3lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797651363;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=/VVEmQLT+Tr1CbCKEXw6iWY8gwxx5gAOT2zAVhLzVj4=;
+	b=vNk1smi1vXIJllTqVluxEE2JHKngVj9QtBOOCoq12SmWN/uugocY/UFU0fcFnUUutwnY
+	 I4Eh7fKWqgWW3bLn+nH6nAtMjRlhj1pbBA2YkvOCG/4XVUW4XbERFEW54xPZQzywS+Sjm
+	 VB3gGWv6rg+iU6mBMZjA0RbS0NQuB5NFgmwTIyk3asT/ABEDmUNZZXoEb04sqKmNuaZ4P
+	 Hm1MfqXxPE1pzAp6kujiOM6Rp/V9skWonDS0p4vKDNICVrCvxT3w6sgYSWUBfUImn71QO
+	 Oag5EUpxuikRnwj3DDvLfzfbAxFumsnSe+jnsnc8uJWU0AjA5pDwRQL8Brkmogpb89w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h1Iw0Zoo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
-Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Cofn9VMG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.17
+Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazon11011017.outbound.protection.outlook.com [52.101.62.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 724C9606A32E
-	for <linux-pm@vger.kernel.org>; Sat, 19 Dec 2026 01:16:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 724C9606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A7E6606A32D;
+	Sat, 19 Dec 2026 03:36:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A7E6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h1Iw0Zoo
-Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-6806c12999fso2388706d50.1
-        for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 17:16:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797642992; cv=none;
-        d=google.com; s=arc-20260327;
-        b=slQNVJrOzQHJR62vmvMZUkx+y2GJYeRe69JGwbH1lLHuxldc0eSIpF665j04xBQ9RG
-         5aAlMzUUkZnKke+fWNeL4hVQ1wR6tka0V3tnBlIhz2z8w0i9hOWHIfQPVfV6fh4bUVeh
-         P704anDKsW6kCXHxTWaEwSoTzawh7q2UbYBywAOiQsC64x/kyC2EEqT44btQQYU7Njpt
-         WtCSPUY4ITN8l+/aV5OEc5tGpA0OUx/i9rd+vJY+jM2L0q6h2YMimrot1I1S/xbAzCax
-         nU4RDip3JCRwsOXVYtN0P48joXuUeQMQ6/Epx147dMXbyfJG4V+YjvBYz4xOITL53m1r
-         nsoA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=10d6b/BfDCusuC4PtlkdU+3idXtAyC1pmzdz5ArH4EU=;
-        fh=zaMmxQhB1+nhE+w3iPIKCtbUHkm/T2PSOO9B1nW/Qkc=;
-        b=QsXbZDS5MlE5UVDWDPmA72GhGoJPyWS0VTqm4+alxoftqRO2hHKgsbylq09S/vPxSJ
-         r1jOEdV6rOFbr61EJEQejwhbsCrjPbrfWhMuX9/Pg6s+8SZWwD32tRHCeHD4e/cmoeqy
-         EZLPjHxIDMyZvBfwoqgjGn+dShYVmmRadNhLuY5hffms//Kz3Z+7eeU5MBhq3unjN0Da
-         TdbFK/hkiRDcPvsgr+dZJDnhMYBTmKaB55kzaeQTNgn4kAcYnrCOq5iLVBlkKeJ+SUQX
-         Wm5VH/OTYXvSJUU3kQx1tIDB+yfpHeBcMiFZ5/QEGTPwJeOx42Srh1/S8xH9jehAy+dO
-         JHzA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797642992; x=1798247792; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=10d6b/BfDCusuC4PtlkdU+3idXtAyC1pmzdz5ArH4EU=;
-        b=h1Iw0ZooHLstx4OcXYdR7dgcTPCHtONYtSCjTAPa4YjYBL+7qEIHvdaXaeYu2Zh2r8
-         kgx321f4hTZ3VHQJmx+CWOnhwXkHRQxhhtXeJMkJQXVDCbY01/YLnC51SaCa9R8Co3wp
-         roy1M0iNSBpKkxY3T6WqHwzpo2i7fK5g8FcaYyRqZLSo1abdwpXTZ9YYG98RtSmdSesE
-         Km4mONmewcT6xvIuI6nuSTeejJn1JoANh7rEx82cPkE3nhhhz4IzBPW/15qiB1DMqXPz
-         PUKSbZgq2RFA5AsGKZQfwzpIMiW3f1uM0uV170UpUlaQkgTt9mXZ3O4KCkBMocGrLIyU
-         8Mdg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797642992; x=1798247792;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=10d6b/BfDCusuC4PtlkdU+3idXtAyC1pmzdz5ArH4EU=;
-        b=Jvn0N98MqchqfKbXKSPBdi4LF6h/olcLwlsRo8YSQ0kf/vqHV4Vw9XwkILKfR404pD
-         7M6aV1yotnmDZUyTOBYroHioSebbvsfeWjwX+U81HHnP+zdJ5IyZa7sZzTp/zrxRCVt7
-         lRDbSaXalMsK9+413Jo3Xn9GEb8B+AIFhWZ8e4Bko4EDsgV05HeygzkTBd/u9a6KeDyl
-         CLfz6f9JpYq6uN9CEd1EQZZxwqirfhinwHIDKotLuNdL35YOxkEYegdV2AjyFy6hVU40
-         LgIVawsrNFToBeHarSOwoHWhYuRthx2BwXHRoP68yieOxv21R7M0H5Pbzjtp9kEjC4c7
-         HwQg==
-X-Forwarded-Encrypted: i=1; AL+hErGKp/vNL+mDCjIMd6m62QuzH5EN0Dji/Mmum+nVSE/IVS8+bXh6PZ/uv3xmlMmk8iSU4nyDCFTOYA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFWajOhwAHyPBmbrpofYntAnHbbfY3L0UlJ2lujjri1TYN9xV8r
-	HKvduIc6hz7YAYcS6s4GpOW0JH9q5MQoztTmf8ZMibCozfokPcGbbsD4MTrpaD3z+97uaGxAQV6
-	nncZKWmIv3RmnSs4ZNvfMK1B2TwVPV6M=
-X-Gm-Gg: AZFdTZe3Dwf9nmAaOuU8HdfJKfixa5acknpql0l/38umCvrmQPAMdNddHp9xGYORSNN
-	2iUNA9cfq4BiEtwK3xTQDYUci3x2iGEnsKTfkCsfkmq6Oz26GO3plca4JujH5j3zK/L75Idrov0
-	4l0zEs9RcxpYwDv5fhtG8B15AbKLvC532nRNuP+JkVQ3czmV2guE0dFlWP586T2T0lmx4GiJbHW
-	UACkdRfPHB6lGbfsAiO0udJdWsIBqC5CyhHErUh5vxMvJPRB/Yt7f0IPhMec/R97989RCACYKQY
-	N3CV3hyKWJxedUuEf21kOmhuJBZnybf/eQXGbq/P7hmkFMcsU754jXb/YlbPDj0F0wecS8EKfDb
-	ewsrSZvrJFPnXEFdhQWsZt1sC/XM8E+l9SRA63hpAMd5ipDXLJGCidQFYRefuBulAQKcpqUNVMz
-	oaoASZ0Ok4lJTlaXNxilci3RWUIQ05bhPWboUfc44j9IhXDI4=
-X-Received: by 2002:a53:be50:0:b0:67c:1557:7b48 with SMTP id
- 956f58d0204a3-681d9e38b40mr31648d50.64.1797642992345; Fri, 18 Dec 2026
- 17:16:32 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Cofn9VMG
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=OUP0FcsAlYP/zqvp7bHkw9hDBreiRpMqAhrgBcIQCNnULEQr7Bpzo2KEd754egRwg7gCKeSlijuTnVsqmmJQ0y9JIXNuY6jvrzhYv+C1lID6UBBv5g5uBYfEFyRS1YdSY8/gc4FWF0IXZsGN/KbV/Ff7Z2F22e6n1hkhxnDKYyomPJuSLjDIVzuKht6xsNXI/NlfRHavt2/dCmNTax58Ym7R+fYWGpJLYmC0G7KL/Sd1dI8VWxxAOXn8QXDg69L0GsMYXZ89O/ic20nWV3c95317acLgE+4uC48gZaBp5RioYcf6eG3PsE5mU3UxpWOLT1w/vYXREbUlgiOpubwHIA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=/VVEmQLT+Tr1CbCKEXw6iWY8gwxx5gAOT2zAVhLzVj4=;
+ b=xy8wFOSj24QaJO7XT5OMc63p4wPKK8Yfd1wpsAIriuPLCRuqf2+V5WfvTsVT4odKxrW39IoZ+QMyqaXCUnv7UaSoO/uDomayrRbn4eVswY1KV9XqYUNpOyX+/4LTiPvqzGztaKyokz2A6TzoDj24zop8G2LLgIpsJQXJUjzwsua3SYipN4WHWAczVmRp89T7ljDWU8vFqs1fWVJMc0BwMX9Ta+IJOpuze/uhjTPjMWWv0z2nNPm/rZsJdsyU0Ks3WyU685FB00d4Bgg9xdFn7T22WIXTmuwG3LZe96CsyeODHnQDYO5nDKdaQgH8phultA/zLEO86qara76NNu+GoQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=/VVEmQLT+Tr1CbCKEXw6iWY8gwxx5gAOT2zAVhLzVj4=;
+ b=Cofn9VMGETKnZqd9qwgaJwGVpno0+sJMGP2te6BRA9/Sk9CZq8kBmmrpgLCE3JHmbbd62eGuzB1ueJIncEACx8XOaULQxnsYRtF4flMLW7PVVrCpgVm01QMtSqm05ZX98XLfad6bU6DM74o4LK9V5yvAL1hobJcajVcRS1vT0oQ=
+Received: from CH3P220CA0006.NAMP220.PROD.OUTLOOK.COM (2603:10b6:610:1e8::34)
+ by MW6PR12MB9017.namprd12.prod.outlook.com (2603:10b6:303:23b::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Sat, 19 Dec
+ 2026 03:35:58 +0000
+Received: from CH2PEPF000166C3.namprd04.prod.outlook.com
+ (2603:10b6:610:1e8:cafe::51) by CH3P220CA0006.outlook.office365.com
+ (2603:10b6:610:1e8::34) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Sat,
+ 19 Dec 2026 03:35:57 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ CH2PEPF000166C3.mail.protection.outlook.com (10.167.244.231) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Sat, 19 Dec 2026 03:35:57 +0000
+Received: from airavat.amd.com (10.180.168.240) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 18 Dec
+ 2026 21:35:53 -0600
+From: Vishal Badole <Vishal.Badole@amd.com>
+To: <ray.huang@amd.com>, <mario.limonciello@amd.com>, <rafael@kernel.org>,
+	<viresh.kumar@linaro.org>, <perry.yuan@amd.com>, <kprateek.nayak@amd.com>,
+	<linux-pm@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+CC: <Jagadish.Hadimani@amd.com>, <Rajesh1.Kumar@amd.com>, Vishal Badole
+	<Vishal.Badole@amd.com>
+Subject: [PATCH] cpufreq/amd-pstate: Add EPP tuning value for 0x1a/0xdc
+Date: Sat, 19 Dec 2026 09:05:37 +0530
+Message-ID: <20261219033537.2821602-1-Vishal.Badole@amd.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -105,103 +106,76 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213-aries-mfg-nvmem-v1-1-9d0f6072312f@yahoo.com> <xXEs2_9tQVCNntLLbwd9Og@collabora.com>
-In-Reply-To: <xXEs2_9tQVCNntLLbwd9Og@collabora.com>
-From: Chia-I Wu <olvaffe@gmail.com>
-Date: Fri, 18 Dec 2026 17:16:20 -0800
-X-Gm-Features: Aa3M54puTUK06JHQYZI8A2O1sXpWeXVClxGwZUn8BsV45XuCL5439iwSTuXzrts
-Message-ID: <CAPaKu7T_s_pwgkMfbcs-r7xM4BEmR2MPqC+iZD40nwywX=QXuA@mail.gmail.com>
-Subject: Re: [PATCH] pmdomain: mediatek: mtk-mfg: Fix the size of the nvmem device
-To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-Cc: Ulf Hansson <ulfh@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, venkat.yadlapati@yahoo.com, 
-	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
-	phone-devel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
+ (10.181.42.219)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH2PEPF000166C3:EE_|MW6PR12MB9017:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2a3834c5-611f-4865-58b2-08df5d8131b3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|82310400026|36860700016|376014|1800799024|11063799006|56012099006|261009221227099003|261009223027099003|18002099003|261102123227099003|261021123027099003|261021121427099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	0z6soAN424hpvE3eBJVuTxRonUZc/H1uID1oqIXJkzbbOYcG5uuMsqKHqpGnJq/G5zzfR76ANZlu4fuDflPS1TaGgpwb0tJC0DngkxI3p4kX0DYaXtFHdwI02yXqEyBRqR6Lpiyq54WSKWnW96gqGvHoJsO9noTT51QC7Ch01Whp290XEVXtn3wzDHZ6VJ27ih/+eSi3RFG3d3fSSHwcidOIqXuE8FonsKN1CG1+hvWaviZfn3RqAiNixw6s3XKNcT8m8mMWO5jXHIWVDbGulezCuR6Upam2TBL4rngY3YeyjRWxWDIyljuuLqvv77Yi+CkrlJWAVGY6EDfUweRW0vgTN6KoMHiuWle67RCl5YGbHthYvnATWp09wAjjE4dZ+oEDD/vELVB85XoG5eDlg0wkv4L6lAqEypgiIPEGGVktHcd+A9Ut6659Yucb1XYLaLqjC1p8pouBaLHcYfuujHUZVCR3TfHhUdGv8GAcGHOzks4DcT8awz46V0HJmW0sn4SbAAH+oYWqyiSEr9lSLd+mpvu8kyPICQnsaRB9NX5K42AlqigxHrMrgChE1/xVYorD2qBmP0t/BmWCCW15V7TIg7IODqGA++eymC6vrEvSLoXSuF5oZ0K3xZfE+Fr95sW7Dc9R7GykOzLyYdyDP1AbdJHCAHS0685DbbhSd3u7qqhttxMgTEYpWiVqn0Prbjw8TR83xcjCo0s7j6PUUw==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(36860700016)(376014)(1800799024)(11063799006)(56012099006)(261009221227099003)(261009223027099003)(18002099003)(261102123227099003)(261021123027099003)(261021121427099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	x/lP+G/9blCWss7WmSmEYlnMPqBc2ilMFXRqiY0iOR16O5fnx+iwzjbJvsRGGXmpBxBEtTBR+bEHb8TM+50Br6v5OCECog1Pv1X40ri9T/CUWbdFi7jIObB617PwfwtZvHHTuIMiGUJHsuFl9Iljx5SHqzqndKMrvfPAcJS1G3M+7ZwNo4M16bYm+WbRug8CU7iqc207FCwX8RiMdfwK83FKkXl5pudalcSDMMfJrqBDAp4HRmrh9hnIXYTpyqvma54uuV6GT+5tHrnSx1TMVi9mAPymJl13Agp1hfII8KuhKffk3Q8oDIWXGvEHYvm0oD1gw3sVpZdsxU+DFhqmS6SW+pnbZlv9/HjUyDPNpYnWUGIBKFVkc4MuBfeDyFGk177eo7hYb6BQUoWVJY6mt41r2MQW8X2O4eLWhFlAA9ecLJWoEWQDPmXbMNV7ibfc
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 19 Dec 2026 03:35:57.5347
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2a3834c5-611f-4865-58b2-08df5d8131b3
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CH2PEPF000166C3.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW6PR12MB9017
 
-On Mon, Dec 14, 2026 at 4:31=E2=80=AFAM Nicolas Frattaroli
-<nicolas.frattaroli@collabora.com> wrote:
->
-> On Sunday, 13 December 2026 09:32:48 Central European Standard Time Venka=
-t Yadlapati via B4 Relay wrote:
-> > From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> >
-> > The nvmem device is registered with a size of 4 bytes, but its only cel=
-l,
-> > the shader present mask, is at offset 0xd8 of the shared memory. The
-> > nvmem core then refuses to read the cell with -ERANGE.
->
-> I don't see how this worked for me but wouldn't work for you, so
-> I'm pretty sure the difference here is that your DT is doing
-> something differently.
->
-> Plus, I don't see how you can get -ERANGE from a read from the
-> nvmem cell. nvmem_reg_read and its children don't have it,
-> and I don't see it in its parents either, e.g. nvmem_device_read.
->
-> So please elaborate what's going on here, because currently this
-> looks like a sensible-sounding but incorrect change.
-I am seeing the same issue on v7.4-rc7. I think this is caused by
+SoC 0x1A/0xDC needs different tuning values than other Zen 6 SoC.
 
-commit ae35ac13e1a527e9daae791598cbb1c11e0026f9
-Author: Sanman Pradhan <psanman@juniper.net>
-Date:   Tue Dec 1 23:26:56 2026 +0000
+Signed-off-by: Vishal Badole <Vishal.Badole@amd.com>
+---
+ drivers/cpufreq/amd-pstate.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-    nvmem: core: reject reads and writes beyond the device size
+diff --git a/drivers/cpufreq/amd-pstate.c b/drivers/cpufreq/amd-pstate.c
+index 230eeb44958c..acc8419c641c 100644
+--- a/drivers/cpufreq/amd-pstate.c
++++ b/drivers/cpufreq/amd-pstate.c
+@@ -227,11 +227,27 @@ static const struct amd_pstate_epp_soc epp_soc_zen6_client __initconst = {
+ 	},
+ };
+ 
++static const struct amd_pstate_epp_soc epp_soc_zen6_dc __initconst = {
++	.efficiency_core  = {
++				.performance = 64,
++				.balance_performance = 64,
++				.balance_power = 64,
++				.power = 115
++	},
++	.low_power_core  = {
++				.performance = 64,
++				.balance_performance = 64,
++				.balance_power = 115,
++				.power = 115,
++	},
++};
++
+ static const struct x86_cpu_id amd_pstate_epp_soc_ids[] __initconst = {
+ 	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x1A, 0x80, &epp_soc_zen6_client),
+ 	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x1A, 0x81, &epp_soc_zen6_client),
+ 	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x1A, 0x84, &epp_soc_zen6_client),
+ 	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x1A, 0x85, &epp_soc_zen6_client),
++	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x1A, 0xdc, &epp_soc_zen6_dc),
+ 	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x1A, 0xe0, &epp_soc_zen6_client),
+ 	{}
+ };
+-- 
+2.34.1
 
-
->
-> >
-> > Make the nvmem device cover the shared memory, as its read callback
-> > already expects.
-> >
-> > Fixes: aeb6d7c676f9 ("pmdomain: mediatek: mtk-mfg: Expose shader_presen=
-t as nvmem cell")
-> > Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> > ---
-> > The shader-present nvmem cell is at offset 0xd8 of a 4 byte nvmem devic=
-e,
-> > so panthor's read of it fails with -ERANGE.
-> >
-> > Found while adding the MT6983 (Dimensity 9000) GPU of the OnePlus Pad.
-> >
-> > I used an LLM-based coding assistant to help write and split this patch=
-.
-> > I reviewed every change and tested it on the OnePlus Pad.
-> > ---
-> >  drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> >
-> > diff --git a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c b/drivers/pmd=
-omain/mediatek/mtk-mfg-pmdomain.c
-> > index a52e71b3912a..e6e4be81016c 100644
-> > --- a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-> > +++ b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-> > @@ -888,7 +888,7 @@ static int mtk_mfg_init_nvmem_provider(struct mtk_m=
-fg *mfg)
-> >       config.dev =3D dev;
-> >       config.read_only =3D true;
-> >       config.priv =3D mfg;
-> > -     config.size =3D 4;
-> > +     config.size =3D mfg->shared_mem_size;
-> >       config.word_size =3D 4;
-> >
-> >       nvdev =3D devm_nvmem_register(dev, &config);
-> >
-> > ---
-> > base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-> > change-id: 20261213-aries-mfg-nvmem-b155050b80d4
-> >
-> > Best regards,
-> > --
-> > Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> >
-> >
-> >
->
->
->
->
->
