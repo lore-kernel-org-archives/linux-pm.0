@@ -1,57 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797656178;
-	b=hBRf78CimqgTNA/FBtvVNt0q7b6/DsKejTw/QIk49k6hs1dG9J1yzVjpwzaO7LR3Sszm
-	 Md5gOdVOGtmUaqNbgWC/EYRkhBwqpx59T8Ssg1EBfyQ7aopOfy6fJ0ZlHk0/+zyTBljqz
-	 AXfSF9mHDYqEqq+xbEVb3wXKJeHO9H3braghJQ3RdKM/Yb3ZTuUI+m0WFUYJWRQ9X8Vv9
-	 iqjOWLH1+l+qTRoK89Nhlrr77CNKhnnsashT+PzrKRQXiLqewexEyVBgLJS9wlOY+t2d5
-	 GDXIxkKUVlzUTjUguh9N/Jvg02AZaDv2DPPM9mdoO1vkyzHF0E8yE7lp36vWqNpxyUw==
+	t=1797666674;
+	b=4fDjkjbHdV9ynkUqhifrHSyUFqwpjVhHRGp2jFJ+y4J4sqq3Hsmzv9rq1BSEarOuw5VE
+	 kjxstJxUqO2qbIAiuEno234Zrkhda3onuXUqRk4z8hmejRGQ3o4cBLW1J9O415lYM5fPo
+	 wARCKm/22wLhnY8I0DonrBcqEOoZWYkaFFh06MgJnjK44YOO0Gt+SfKJjrDKxplNK8hs5
+	 /hNxbxB3Uv2rCyhoOk67kP93RAJDMpYsQqHez4XTRXKw1wXnXeLQHWidnH81Phpy1lIPm
+	 1m+LQE5iH6O7X4IEP2isijtS0syglZw46OYTLmPzSoVNHFZJDKCbUkInQFniMY+junA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797656178;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=LkbslrcuimXUZu58kr/nwdDAhYy/vaujALT+ReeO6tk=;
-	b=azJ7jcdTE/iRNIlWDJq5ZEw3imfkIlC9f8rFSOj6oosJo1M3upAi5tw+aff5d2Psg4NN
-	 T9nBuOK5SL04FWLf3LLlHd5XNojBPq2wGAYXQ8W8Mq07Gu/SSiYEGs+5kJ8QRNwjrFv08
-	 19vZHB9OPm3pblxg8omSQUp2PvshBIzt2LgA5fYif+Q1k+kkpif2uP6MeGrtFmYbHHm/Z
-	 fcvFM5XPGI6zBQlkOr3TUlvzqd9URfNyhWpVVgPk5OLWoftMqYUUGqgDk76KQG+Fd19/k
-	 VC+qbCDtyiJ/usNWDHOxMquYwiNxE7VxCqlaKMdvOTyU8uF6OC0JVXq9NdU964Rxv2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797666674;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=az3dzf/orN2SZI0UzlXlxHa4b65yy89JT66QaGWSkLE=;
+	b=IWXLYwkwKL+xMpkI2bnm4lYwXj7LNIXE9OpOdFL9FItG1avz83TEAaordih+0LfK/32A
+	 Mg41/0JBLrKwaAWLXmEVWYRy4Af7DXjy46C6fBNewE5qohLNg4JkEv57gTIBiTScfyzMZ
+	 IhWdy9F9n6W/P4R9si87qYdsPct5lwgP+zeN15NJBACSLT9fAzHuRz90PJCvC06/J8+ge
+	 OQsZ8aXV8JX0DaIxd5pxmz0r/zfsGFzuCvwoNXlzMnrsKMTF9/kN3YSe7eeV6bYzOIOks
+	 acmTH62aVcTFCG8dek936v3HmpXqRGD5e/YD/goK6Euy4vfbYM74ZNZ9GilvHbxrpeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hust.edu.cn;
-	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=13.75.44.102
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 49CA2606A32D;
-	Sat, 19 Dec 2026 04:56:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49CA2606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
-Received: from hust.edu.cn (unknown [172.16.0.52])
-	by app1 (Coremail) with UTF8SMTP id IAEQrMBmTkhmDiZrDsglAA--.40172S2;
-	Sat, 19 Dec 2026 12:56:06 +0800 (CST)
-Received: from pride-PowerEdge-R740.. (unknown [222.20.126.129])
-	by gateway (Coremail) with SMTP id _____wAXEZljDiZrYUwOAA--.31934S2;
-	Sat, 19 Dec 2026 12:56:05 +0800 (CST)
-From: Quan Sun <m202672221@hust.edu.cn>
-To: briannorris@chromium.org,
-	srini@kernel.org,
-	lgirdwood@gmail.com,
-	broonie@kernel.org,
-	perex@perex.cz,
-	tiwai@suse.com,
-	linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Cc: linux-pm@vger.kernel.org,
-	rafael@kernel.org,
-	ulfh@kernel.org,
-	dianders@chromium.org,
-	Quan Sun <m202672221@hust.edu.cn>,
-	stable@vger.kernel.org,
-	Lei Guo <M202572300@hust.edu.cn>
-Subject: [PATCH v2] ASoC: codecs: wsa884x: Avoid dev_get_regmap() in runtime PM callbacks
-Date: Sat, 19 Dec 2026 12:56:02 +0800
-Message-ID: <20261219045602.2833991-1-m202672221@hust.edu.cn>
+	dmarc=pass header.from=amarulasolutions.com;
+	spf=pass smtp.mailfrom=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b="aUBO/jHi";
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EA72606A332
+	for <linux-pm@vger.kernel.org>; Sat, 19 Dec 2026 07:51:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EA72606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=aUBO/jHi
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso1304018f8f.2
+        for <linux-pm@vger.kernel.org>; Fri, 18 Dec 2026 23:51:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amarulasolutions.com; s=google; t=1797666671; x=1798271471; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=az3dzf/orN2SZI0UzlXlxHa4b65yy89JT66QaGWSkLE=;
+        b=aUBO/jHiR/xGA9sGjBBYT9HhNw+6ssM3TLVey09HaTm7tl0GEtG1Bs+HTdvx0LJmOn
+         iPRwbOc3cyz3K65+i4l6JKJhPnsqKVXkARz5pf19WcmpiNsDzonIPVbGZzPtmbnZ0kSB
+         cWEyArPPFAfvSW1vmB+0NcX0MiXNM/U7d+i0I=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797666671; x=1798271471;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=az3dzf/orN2SZI0UzlXlxHa4b65yy89JT66QaGWSkLE=;
+        b=rB+clMe10orxjeSfR3Lc+Mrg+OXUqcngfbgyTA9hgr8Z+/YwNgiFgtZKb2AqoV5zbs
+         yl6yi43KX8GPcR7CPxlL6ECQjo/zzE3N6g4T3cOOnEx9unkoaASzJejOWgE3sbl5SK8R
+         eK3fMR+dx/HXRosSkZwKQJiCfiKw+HiRGKVpOfEd7yWr0CFjt+UClX8YPi/SUw+TGe6K
+         RyAKEgi3ASz8iZ15hQUs6E4/+exQMKos2/cZbRVPUuzdFONlTTD6A+0/MxzHs653eONH
+         8y/ek494GXB+a3jv/SRNm5Nh+W7TK+0d4gl5Yf1dN0SVaj/rn8PToU8Ze0xIr+KRG8Yw
+         msHw==
+X-Forwarded-Encrypted: i=1; AL+hErGpFrHsBWxV9xISfS+nW6em8VZibr2AQe5DULA2+etKNZKVeNKyC+x8MRP4Gb7rW1iO/AGH1Scsmg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGySP6SWv+gEceZIkU3atj6m+cPUTGzc2LD0waxkk0DBr7PoNXd
+	ES46Y+uwBDg/ApLiT/3XRfmvPafVvGxGlRsCiEhcbnZwUVGMseZD6gACFvv+Pa2KkAU=
+X-Gm-Gg: AZFdTZe0AmPuC1f8Df8onZZmW7UP2V/P/LI7n+RhYosLjYNUo301Yt+VTLn+5zWiJX7
+	Wx3j82uuYOo9pr+LK7K66XuSD3yzVXTPG+NIntzWtB6daAgtAuOG3JaBfNld79UPvU5IpkPW72j
+	NYLxtpdtffOtJlFGnk5oU2qiSBAC5qjy82eJXjhyBRE505YkKB4zE8lBMRYuuwp+Wb/06yOKhMu
+	eOB6bQY//wnMv+uN/i0PafR3zPx0JBjjMw9N5mfRHAN0r5ETj54cAvY5tZ08HloAgUIF8zC+Bz4
+	hQLagvBLYRoTRG7nUSbu9daH7eBM4cuTpwOv46vGk9TXZRs+A1zYiUYvRBKDbWezOpD1V4l/Zqt
+	7t1KZ0iQgk9ao3kEsxDMOEafM+NY918ieGzRASBZvxjFWVauk5hWPB9uSCdO2zpqfJDtqrhnCqw
+	2DglS+fcwabzG8BOWpQRwy8lmvMFEEO/yQOauF3EdPe9M9Ijgm9+r6HzGk6RHZXYPW3jj66IpKB
+	A6SkC+FTkrHf6cfJGsVcvQECieOchsSY1LVxfozvWpO1HjqvqRDu2ObyjO/KSyRLbJTc1RMIX4s
+	fuZnpvtnmk6tBblZMOiDNMlllIQ7A/PtrP6K3O2kzzDfKyKw728C8EnTSFAkW/6MlkqvD8Rha73
+	bzD9qR4sO1vw3yH1kSvrwLcNNWyc7qI7PmR75CopCqbtUzU0g4/lcTZ5yuPRO2l+cmUobIKII3+
+	ncja88tjnVa0at9BwoBTfIx7VpL69sSMy8evrPWQByJN9PvT6C0DymwM3vXzFg6cq4kWkW1Ys=
+X-Received: by 2002:a5d:6584:0:b0:4ba:18fa:1187 with SMTP id ffacd0b85a97d-4eee37bf69cmr1088134f8f.46.1797666671161;
+        Fri, 18 Dec 2026 23:51:11 -0800 (PST)
+Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-79-50-119-237.retail.telecomitalia.it. [79.50.119.237])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19e0346sm2245301f8f.42.2026.12.18.23.50.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 23:51:10 -0800 (PST)
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+To: Frank Li <Frank.Li@nxp.com>
+Cc: coresight@lists.linaro.org,
+	regressions@lists.linux.dev,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thorsten Leemhuis <regressions@leemhuis.info>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Ulf Hansson <ulfh@kernel.org>,
+	James Clark <james.clark@linaro.org>,
+	linux-pm@vger.kernel.org,
+	Mike Leach <mike.leach@arm.com>,
+	Leo Yan <leo.yan@arm.com>,
+	Christian Loehle <christian.loehle@arm.com>,
+	linux-amarula@amarulasolutions.com,
+	Peng Fan <peng.fan@nxp.com>,
+	michael@amarulasolutions.com,
+	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Fabio Estevam <festevam@gmail.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Shawn Guo <shawnguo@kernel.org>,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH v2] arm64: dts: imx8mp: Set arm,primecell-periphid in the ETM nodes
+Date: Sat, 19 Dec 2026 08:50:48 +0100
+Message-ID: <20261219075052.3490810-1-dario.binacchi@amarulasolutions.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
@@ -63,88 +120,88 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IAEQrMBmTkhmDiZrDsglAA--.40172S2
-Authentication-Results: app1; spf=neutral smtp.mail=m202672221@hust.ed
-	u.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7ZF1fWFWUAw45AryxtF1xuFg_yoW5JFWxpr
-	WkWFWktrZ7Xry8Ar4Dtw1DZF1Yk393KF43Aw1vka10vwn0yw10vFy5ZFyFvFsY9rW5WFnF
-	v3Wjqa4rCF15tw7anT9S1TB71UUUUjDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUQEb7Iv0xC_tr1lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
-	z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s0DM2kKe7AKxVWUAV
-	WUtwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AI
-	YIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VACjcxG62k0Y48FwI0_Gr
-	1j6F4UJwAv7VCjz48v1sIEY20_GFW3Jr1UJwAv7VCY1x0262k0Y48FwI0_Gr1j6F4UJwAm
-	72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7CjxVAaw2AFwI0_Jw0_GFylc2
-	xSY4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GFW3Jr1UJwCFx2Iq
-	xVCFs4IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUAVWUtwC20s026c02F40E14v26r1j6r
-	18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vI
-	r41lIxAIcVC0I7IYx2IY67AKxVWUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr
-	1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvE
-	x4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jTJPiUUUUU=
-X-CM-SenderInfo: bpsqjlqxssjio6kx23oohg3hdfq/
 
-From: Brian Norris <briannorris@chromium.org>
+With CPU0 powered down, a read of the peripheral ID registers of the
+ETMs blocks until CPU0 is powered up again.
 
-Unbinding an idle WSA884x can cause a NULL pointer dereference in
-regcache_cache_only(). The devm action registered by
-devm_pm_runtime_enable() can trigger runtime suspend when it turns
-off autosuspend. By then devres_release_all() has detached the devres
-entries, so dev_get_regmap() returns NULL even though the regmap is
-still alive.
+Since commit 65705b18162b ("cpuidle: psci: Move initialization a bit
+earlier in the boot sequence") CPU0 may already be in cpu-pd-wait when
+the AMBA bus reads them. The boot then stalls or hangs until the
+watchdog resets the board.
 
-A pending autosuspend can also run after the entries are detached
-but before the action disables runtime PM.
+Provide the peripheral ID in the device tree, as it was before commit
+ba345b77fae7 ("arm64: dts: imx8mp: remove arm,primecell-periphid at etm
+nodes"), so that the registers are no longer read at boot.
 
-Use the regmap saved in the driver data in both runtime PM callbacks.
-Probe creates the managed regmap before enabling runtime PM, so devres
-disables runtime PM before freeing the regmap. The driver core clears
-the driver data only after devres_release_all() returns.
+The ETM driver, when enabled, still binds to the nodes.
 
-Fixes: 54c121eaeed8 ("ASoC: codecs: wsa884x: disable runtime PM on unbind")
-Cc: stable@vger.kernel.org
-Reported-by: Lei Guo <M202572300@hust.edu.cn>
-Link: https://lore.kernel.org/r/ayQuizILj9b0Az7j@google.com
-Signed-off-by: Brian Norris <briannorris@chromium.org>
-Signed-off-by: Quan Sun <m202672221@hust.edu.cn>
+Fixes: ba345b77fae7 ("arm64: dts: imx8mp: remove arm,primecell-periphid at etm nodes")
+Closes: https://lore.kernel.org/all/20261030171910.2822677-1-dario.binacchi@amarulasolutions.com/
+Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 ---
+The boot stalls since v7.4-rc1, so this is meant for v7.4.
+
+Tested on an i.MX8MP Dual (Engicam i.Core MX8M Plus) with v7.4-rc7
+and the ETM driver built in. 29 stalls in 50 boots without the patch,
+0 in 200 with it.
+
+This patch covers the boot only. A read of any other debug register
+of the Cortex-A53 cores from CPU1 with CPU0 in cpu-pd-wait still
+blocks. The probe of the ETM driver does such reads for etm1. It did
+not stall in the boots above, where it runs right after the probe of
+etm0.
+
+Frank, Peng, is this dependence on the power of CPU0 expected? I found
+nothing in the errata (IMX8MP_1P33A rev. 2.1).
+
 Changes in v2:
-- Fix the WSA884x driver using Brian Norris's patch. Reordering the
-  PM core calls in v1 left a window for a pending autosuspend.
-- Update the Fixes tag to identify the managed PM conversion.
+- Add the Fixes tag.
+- Drop the statement that the probe of the ETM driver does not stall
+  and report the tests done on it.
 
-v1: https://lore.kernel.org/r/20261217144228.3203975-1-m202672221@hust.edu.cn
+ arch/arm64/boot/dts/freescale/imx8mp.dtsi | 4 ++++
+ 1 file changed, 4 insertions(+)
 
- sound/soc/codecs/wsa884x.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+diff --git a/arch/arm64/boot/dts/freescale/imx8mp.dtsi b/arch/arm64/boot/dts/freescale/imx8mp.dtsi
+index bec64cbb3634..96d49defdd9b 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mp.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx8mp.dtsi
+@@ -415,6 +415,7 @@ soc: soc@0 {
+ 		etm0: etm@28440000 {
+ 			compatible = "arm,coresight-etm4x", "arm,primecell";
+ 			reg = <0x28440000 0x1000>;
++			arm,primecell-periphid = <0xbb95d>;
+ 			cpu = <&A53_0>;
+ 			clocks = <&clk IMX8MP_CLK_MAIN_AXI>;
+ 			clock-names = "apb_pclk";
+@@ -431,6 +432,7 @@ etm0_out_port: endpoint {
+ 		etm1: etm@28540000 {
+ 			compatible = "arm,coresight-etm4x", "arm,primecell";
+ 			reg = <0x28540000 0x1000>;
++			arm,primecell-periphid = <0xbb95d>;
+ 			cpu = <&A53_1>;
+ 			clocks = <&clk IMX8MP_CLK_MAIN_AXI>;
+ 			clock-names = "apb_pclk";
+@@ -447,6 +449,7 @@ etm1_out_port: endpoint {
+ 		etm2: etm@28640000 {
+ 			compatible = "arm,coresight-etm4x", "arm,primecell";
+ 			reg = <0x28640000 0x1000>;
++			arm,primecell-periphid = <0xbb95d>;
+ 			cpu = <&A53_2>;
+ 			clocks = <&clk IMX8MP_CLK_MAIN_AXI>;
+ 			clock-names = "apb_pclk";
+@@ -463,6 +466,7 @@ etm2_out_port: endpoint {
+ 		etm3: etm@28740000 {
+ 			compatible = "arm,coresight-etm4x", "arm,primecell";
+ 			reg = <0x28740000 0x1000>;
++			arm,primecell-periphid = <0xbb95d>;
+ 			cpu = <&A53_3>;
+ 			clocks = <&clk IMX8MP_CLK_MAIN_AXI>;
+ 			clock-names = "apb_pclk";
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+branch: imx8mp-etm-periphid
 
-diff --git a/sound/soc/codecs/wsa884x.c b/sound/soc/codecs/wsa884x.c
-index f58ce92c4..903ddd064 100644
---- a/sound/soc/codecs/wsa884x.c
-+++ b/sound/soc/codecs/wsa884x.c
-@@ -2137,7 +2137,8 @@ static int wsa884x_probe(struct sdw_slave *pdev,
- 
- static int wsa884x_runtime_suspend(struct device *dev)
- {
--	struct regmap *regmap = dev_get_regmap(dev, NULL);
-+	struct wsa884x_priv *wsa884x = dev_get_drvdata(dev);
-+	struct regmap *regmap = wsa884x->regmap;
- 
- 	regcache_cache_only(regmap, true);
- 	regcache_mark_dirty(regmap);
-@@ -2147,7 +2148,8 @@ static int wsa884x_runtime_suspend(struct device *dev)
- 
- static int wsa884x_runtime_resume(struct device *dev)
- {
--	struct regmap *regmap = dev_get_regmap(dev, NULL);
-+	struct wsa884x_priv *wsa884x = dev_get_drvdata(dev);
-+	struct regmap *regmap = wsa884x->regmap;
- 	int ret;
- 
- 	regcache_cache_only(regmap, false);
-
-base-commit: b53684baf32aca21a7c67149cace1ce00fdf6933
 -- 
-2.34.1
+2.43.0
 
