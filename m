@@ -1,61 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.122
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797672139;
-	b=qt34YqmzY/c5cpG1jXWycN2ClSXTsLuj3pn3SbP5EBiQbc7H/fLIypcHX52eARyOTarj
-	 TivcAJK94nNPNVkRyzV01Kdf5R8NCk+YRUIBfhijE6/njyZpjPwmB6g9TmwIBSRdMcDn2
-	 tv0rUV+4qV6ID4PDvc5UdxgfgPwaFVsHHpxuJz5I5AqfwC7Nb1eHzxcihTUVFZytQd1ME
-	 1SFeykTEY/Wve5zHH5GCzbXYyukzGvlhgrCnHS0eCaZBpZe3HBMOEmxdX0XASPzaLN/Sx
-	 wWQ2qVe2VTSqP7rwHIjsbQulz0kQc9ASPe4+z1HM33PEummDKgrh2PEE1YAWKUULe6g==
+	t=1797672158;
+	b=sizO4w5RQpuPuroT6ifKPx2iCMUyofwaZwmShmVfrcw/QCvhA1f4LAtYMMTzPskNEWz4
+	 LQKE5dF4Hy9mxvF7J5iHv5dBA5Ey1g232DQMpbxgLkx4WZ6O172oMREMYyVZ7SzSJvt2j
+	 eWjw8mXH7AxHEXwI7U0ztEI+juAlHAmWFMtBCObXjm5XiSjLF6TwM469odtV1GLN7bu3A
+	 wDEbDsmiPAnB5AKlsZuBtI2ozbYvGEvABmxGNnOr2UPCc+NMpCcE7e+XY8vAvl6k0sp6V
+	 gPZDMRrdWB6noo8euIU1xC91iXs8Y8pxXhTUd96JVWXLFf4J5nqCz1Z+b+lfxtELfqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797672139;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DgRzsUazZNIJYDY2/6Xc33E9vjFOY+cUWXU+BgTPim8=;
-	b=i2sVxMJCEDehYe6MCJvOV7LWw+u+rjVNJXC6RX/vKhPJecjx4ySePoeRe82ofb/DwoMY
-	 BZVOmNZpgAmzd1PVD77QYJxP6lKCt8cEpbwuy19jtpIDSK7f9jjKFnGt5GmoFNYl1/bY0
-	 OKAz1QgpOqxVifRSWcwpZ5WlrG/dv1zHjxRqA2GTeolNOzA+a0DD0L+SHhDEP0O5LANtS
-	 NdwRSlG94scPhsXjNSAYv8heDSdDGMn50r6lSi3D9JdLq4xV4JtCMvhJw7is4UO4N2O1/
-	 c9BtiRHLMkPPAhJe1rbulU3HwkOVUs+JbAi4pmNhfkMLLRGQYLAJHSTKx/IkS2xKyQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797672158;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:From:
+	 To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=YLh7Wu0ZbaW/xkkQbbCTtrj/vlrLopJ9BV8mUjimyMI=;
+	b=wwEcQk4tm0YhsyTvHq3+9I9e06h9XtfKEybTOFEAz1ohyLo+U5kUtT3woK0xybSrBlNm
+	 FMJH3rWQf6zJgjqQqoGivLkh/YjfY8G/h4rTiopPrMZNCMiqXGL9XhiALtAQLbw8ew5M4
+	 IaR7O3swrpaiyyaaLVAhdQRQk5cmaYlf/ZyAcWk9pXPiD65+7l08w3SDNtw3Y2WiAsjxl
+	 HeqNQXiWYSCYNWNd6h8N1kthAVsgQK07tF4lt3xo+bH8vqcRwh7fbkxnWjoj6HNaREkcA
+	 NZwRwC+5461fFbjTsVI6q7rIYzcaeH/z+d53J2ivd0G4cVZpKgyI3ci00P6/sGb/eiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=U296JWWF;
-	arc=none smtp.remote-ip=115.124.28.122
-Received: from out28-122.mail.aliyun.com (out28-122.mail.aliyun.com [115.124.28.122])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=YhmumcXP;
+	arc=none smtp.remote-ip=113.46.200.220
+Received: from canpmsgout05.his.huawei.com (canpmsgout05.his.huawei.com [113.46.200.220])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45D30606A32F;
-	Sat, 19 Dec 2026 09:22:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45D30606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BAED606A32F;
+	Sat, 19 Dec 2026 09:22:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BAED606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=U296JWWF
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797672129; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=DgRzsUazZNIJYDY2/6Xc33E9vjFOY+cUWXU+BgTPim8=;
-	b=U296JWWFzTWT8Uv2Nxq0anLndH0ONElj1S7DP3dxNQ7k/e9q6fuxmfqf5X0FIZrWy3/GXJRyPmvHeYObRlounxCZSBN/2/oK7rRqny/EPgSqHLP4wvVNtUWEw9n1smER2kCsQ3xMRe12rfa7BucQgAYVYt23hV/w/c7uQrUYDXM=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07467701|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00475914-0.00167823-0.993563;FP=8653621460350863281|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045038069;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kRZbfWI_1797672127;
-Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kRZbfWI_1797672127 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Sat, 19 Dec 2026 17:22:08 +0800
-From: Liu Chao <liuc63@xiaopeng.com>
-To: Linus Walleij <linusw@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>
-Cc: Liu Chao <liuc63@xiaopeng.com>,
-	Lin Qiaojie <linqj@xiaopeng.com>,
-	Arun Murthy <arun.murthy@stericsson.com>,
-	Anton Vorontsov <anton.vorontsov@linaro.org>,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] power: supply: ab8500_charger: read the notifier payload after checking it
-Date: Sat, 19 Dec 2026 17:22:07 +0800
-Message-ID: <20261219092207.2037575-1-liuc63@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=YhmumcXP
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=YLh7Wu0ZbaW/xkkQbbCTtrj/vlrLopJ9BV8mUjimyMI=;
+	b=YhmumcXPZ93q05zxvcZL71LB36Fhvam5DbIwqIO0lMTZXUIw6XXfFYqfNiW/h3HkshPOwUcNz
+	Vliy8nUsRFSBSy0npoHti7YXaCYYVbJDfUUGv6uKjBPzLMEIbb8PzDyoIjJOJ9KN4S9rCIy0YqW
+	K+U72sZ/5EzAZnlek79rZ8Q=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jrzXS3MgKz12LFQ;
+	Sat, 19 Dec 2026 17:20:56 +0800 (CST)
+Received: from dggpemr100011.china.huawei.com (unknown [7.185.36.127])
+	by mail.maildlp.com (Postfix) with ESMTPS id 443F340579;
+	Sat, 19 Dec 2026 17:22:32 +0800 (CST)
+Received: from kwepemq100009.china.huawei.com (7.202.195.112) by
+ dggpemr100011.china.huawei.com (7.185.36.127) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Sat, 19 Dec 2026 17:22:32 +0800
+Received: from huawei.com (10.50.163.32) by kwepemq100009.china.huawei.com
+ (7.202.195.112) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Sat, 19 Dec
+ 2026 17:22:31 +0800
+From: Junjun Mo <mojunjun4@huawei.com>
+To: <myungjoo.ham@samsung.com>, <kyungmin.park@samsung.com>,
+	<cw00.choi@samsung.com>, <wangyushan12@huawei.com>, <will@kernel.org>,
+	<mark.rutland@arm.com>, <linux-kernel@vger.kernel.org>,
+	<linux-pm@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-perf-users@vger.kernel.org>
+CC: <linuxarm@huawei.com>, <zhanjie9@hisilicon.com>,
+	<prime.zeng@hisilicon.com>, <wanghuiqiang@huawei.com>, <xuwei5@huawei.com>,
+	<zhangpengjie2@huawei.com>, <mojunjun4@huawei.com>
+Subject: [PATCH 0/2] devfreq: hisi: Add uncore frequency scaling via L3C PMU events
+Date: Sat, 19 Dec 2026 17:22:28 +0800
+Message-ID: <20261219092230.1730096-1-mojunjun4@huawei.com>
+X-Mailer: git-send-email 2.33.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -66,63 +78,45 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ kwepemq100009.china.huawei.com (7.202.195.112)
 
-ab8500_charger_usb_notifier_call() takes the current of the USB link from
-the payload of the notification before it knows which notification it is
-handling:
+This series lets the HiSilicon uncore frequency scaling driver estimate
+uncore utilization from L3C PMU events, in addition to the PCC feedback
+it already consumes.
 
-	unsigned mA = *((unsigned *)power);
+Patch 1 exposes the perf type of a registered HiSilicon uncore PMU to
+in-kernel users. The devfreq driver needs that type to create in-kernel
+perf events for the L3C PMU backing its frequency domain, since the type
+of a dynamic PMU is only known after perf_pmu_register().
 
-	if (event != USB_EVENT_VBUS) {
-		dev_dbg(di->dev, "not a standard host, returning\n");
-		return NOTIFY_DONE;
-	}
+Patch 2 registers a devfreq-event device backed by those perf events and
+reports the highest busy/total ratio across the L3C PMUs in the domain.
+The event layout is selected per HID: HISI0214 (v2) exposes a busy event,
+HISI0215 (v3) an idle event normalised to busy at read time.
 
-Only the VBUS notification is supposed to carry a pointer to that value.
-The paired ab8500 PHY passes &ab->vbus_draw, a valid unsigned pointer,
-for every event, so the dereference is safe on the standard ux500 setup.
-However, each PHY has its own private notifier chain, and the charger
-binds to whichever PHY usb_get_phy(USB_PHY_TYPE_USB2) returns. If that is
-a different PHY, the payload is not guaranteed: phy-generic, for example,
-passes otg->gadget, which may be NULL or may not point to an unsigned int
-at all. Reading the payload before checking the event violates the
-notifier contract and is a latent hazard in that case.
+Junjun Mo adapted this series to the mainline 7.4 tree, including the perf
+namespace export, ACPI device lookup and Kconfig dependency updates. The
+series was build-tested for arm64 and validated on Kunpeng hardware with
+functional and specpower tests.
 
-Read the value after the event has been checked, and ignore a
-notification that carries no payload.
+Jie Zhan (2):
+  drivers/perf: hisi: Allow in-kernel users to look up the L3C PMU type
+  devfreq: hisi: Add devfreq-event support via L3C PMU
 
-Fixes: 84edbeeab67c ("ab8500-charger: AB8500 charger driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
-Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
----
- drivers/power/supply/ab8500_charger.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ MAINTAINERS                                  |   1 +
+ drivers/devfreq/Kconfig                      |   5 +-
+ drivers/devfreq/hisi_uncore_freq.c           | 472 ++++++++++++++++++-
+ drivers/perf/hisilicon/hisi_uncore_l3c_pmu.c |   6 +-
+ drivers/perf/hisilicon/hisi_uncore_pmu.c     |  58 +++
+ drivers/perf/hisilicon/hisi_uncore_pmu.h     |   5 +
+ include/linux/perf/hisi_pmu.h                |  24 +
+ 7 files changed, 562 insertions(+), 9 deletions(-)
+ create mode 100644 include/linux/perf/hisi_pmu.h
 
-diff --git a/drivers/power/supply/ab8500_charger.c b/drivers/power/supply/ab8500_charger.c
-index ff38254d06ef..74bde17bb4e0 100644
---- a/drivers/power/supply/ab8500_charger.c
-+++ b/drivers/power/supply/ab8500_charger.c
-@@ -3202,13 +3202,18 @@ static int ab8500_charger_usb_notifier_call(struct notifier_block *nb,
- 	 * Fix the PHY driver to properly notify the desired current.
- 	 * Also broadcast microampere and not milliampere.
- 	 */
--	unsigned mA = *((unsigned *)power);
-+	unsigned int mA;
- 
- 	if (event != USB_EVENT_VBUS) {
- 		dev_dbg(di->dev, "not a standard host, returning\n");
- 		return NOTIFY_DONE;
- 	}
- 
-+	if (!power)
-+		return NOTIFY_DONE;
-+
-+	mA = *((unsigned int *)power);
-+
- 	/* TODO: State is fabricate  here. See if charger really needs USB
- 	 * state or if mA is enough
- 	 */
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
 -- 
-2.50.1
+2.33.0
 
