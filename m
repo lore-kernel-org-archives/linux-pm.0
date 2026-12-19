@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797678336;
-	b=lcP0mDyCFv6T8G9lqO6MY8P+WkQdu1f8ytWcMXdQoHsL4r/6uDfSkFuuHXUBBSrUFISQ
-	 i77yjax287Itp58zZ2IfleE6uxvLYmY2dxx5iO01rjnih9LZnuvkPJTKJPJvFUii9z4CM
-	 zw5VkFZlBi8EBfulEnXhCWzFfOE+GPipASR8xROcKLXJUjtu77sDQxwqEtKuaFVik/GE4
-	 +0XOzZjTEoUvxzvFRxK6aT/7fGtIWxvPepdE8aWoUyTa0fypyDJZ+o9omZecdmXvAA34k
-	 M6HvN/xCa6C6wGVAp9BK4Ztytc5+h/lZ0jKnGFdtPWXE5GvAIpyvAGsTQk4qQEoL64A==
+	b=WUJjUNeESolFc9Vnd6r6ZnX1oCiYKFcNeq5/0XirOf1k7q7SUh72wMV0HKH4Hr1dJr0h
+	 gqRziQ6Lx3pfpd7q1J6JY+A8PV9bDCPqBkpOGgDSmSrjKW/ON0KcX154hUY7kb3bB+2xP
+	 6Awyc85z9roQ3PVRhq3UIsN1CiN4ldhRwG5NgEZH25ed7eW9X0MaP5gTjKvbRP6baZ/bt
+	 gG53wJ/GJL0NWeFlXkgP3By6g/tf2ILjNvwuw1VgGnp3oFCH4IpoP2Xf4y+JJ2uWVkOuk
+	 h3O6tvqFmNkGeQ42ByBYDIBBS8ZUe+PBYfiDfX/cqHNW3ToixF6hH6pAQe1F8ERN3cQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797678336;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=k6ThgjV/rMMpFC8m/pH3d6sHXdyUJHwZ2+QEuTeAO4c=;
-	b=jv/qtSJmJPbpfThcm5LFHBvQsVgWWcv7qakfYsAXyvZ/IVyqP2e2mt/w7JjsWLcr6uvT
-	 S7UmTtoTjd3PJFEsGQXSlDrIyY1H6rYKQKftEDZD7yHry5mkvG3uq5t+kt2ZIvdhrb50D
-	 6Eu2aFARqatwB+eemd7+OP5vuJGNBeEQQCBIV76xCNYrhyCvPOmhTNMRT63abSyJ98mUK
-	 Hzj8toCzKj4T/EUSYMdtPGq7N10a37IRqjgKaGZVsT4H2FQ91Kqh73LCgEJCYMELZ9+/F
-	 LaA/4NIj9qEEJWqkGsvbpQqiZ7td9pc6Jk+Arjbp+AFnitJniR9BjZle96CM8YDAC9Q==
+	bh=dgD8D7OOufNqlKIWuVW/MVnUA2n8d5wD7zOj+w3tSQI=;
+	b=R6Sb5MnKi9R+wkJbhJ1FEkqEZ6GkCpnOFDcMoQsCm5zFrOxri1rwHeygF0Sv40NS6skq
+	 /xhwsE8iwjedeiXeS/bcumdnfGwqkuScVC2bDOucMF2T32hEmGF3z9nOHOB6+GmAPVAJq
+	 +28s8DLc0k9ufwZMUI8gHhAiWtMpq3Iy+2QhRT/nnH5yGagx+G7FdOY273zqZGMWC8nM3
+	 JDDvP7y8DZaTvQ1Ntq3rfn0LcpWeP8dvhqeefKn0Q0unHzNHNtPxtv6tor3yY5+MDvXEw
+	 qLnO4NzSsb8Uv9HD32SfwU5fjG+DLz9sJYXIfIdzXeStvy7p5sqluNbT4DUKtt16JjQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5Ml49I2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z5QakoFj;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FC77606A33D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35D9C606A337;
 	Sat, 19 Dec 2026 11:05:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5Ml49I2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z5QakoFj
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797678336;
-	b=njVZhlYCFa+AXnXiSMaorSWunR1kYykB7fRvQwsZI/alyEZmTn5vy6V16H6cZ5DGE5tw
-	 jDUdxf4yH9MP3ScT14epJhEMzeThmyJPGpfBUo+ZhIOG+yNYbzK0Xg+fvKt0Fp8IkL7Ab
-	 LEwZ4XoMBjkdaIpt8VAhwarMmAD+EnkpGXxC4zzJJwi3X/eg6KbdKs8+p/wiCPFgS2L6w
-	 bRFRHjNbjeVUAV6p+k64pYylXI8QVyswOR4ftzzc2KKpUAOvb9cFqx75CcHea3WWSKocL
-	 ELQNip5xhFvtAFE1UWFQlTS1hRsQIKwlIIghCpBzXtlCmoShd0XY46adqpDFDAuOixA==
+	b=ZFeaAcE/RnrA58RZ9lpPxXHziGdumTEWQigLkzgHyFQwLcCCW33hXyFioSQAxyugKajG
+	 3wUl6n4uvxdkodpgv2b5LXd7FQJuZhn1XoYgZyCupEji7q0PPn7HPy8Wbf678gsThw2WU
+	 DxYpzJ+TcEqtolBpJVWIEmmB51/yjDhna+P5mxAoJqxHCyFk2i64oOiIpHXgoFOplFgKw
+	 xftzTFYxFWW6HD2I1jkmvFjNnaxhy28hgZLd9dfjwmqxUs7jN7VP2Vk4zbrvhzt7gVo2w
+	 HIFH5ekeQrYoOxAjMENQLQLrQQhSRuo9zqSH5z5ueZdQ2gmM5ZkHg2L9twQr87PSTkw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797678336;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=k6ThgjV/rMMpFC8m/pH3d6sHXdyUJHwZ2+QEuTeAO4c=;
-	b=yLyXIp8zRZTmt1Lvwft4UPWPMvgXUx+Wa0Eq6/arh3BAIHkJjPI2bnObpwkfqP2jpQzb
-	 /gx3GSwd8KJmz5OQA6Ad67eQUjpz9vrP4KRVF4RHbXDMlxWrJ98BUrgLCJYHEscrMdu/Z
-	 OldBbRV48U2Az2VRkXHfM5esHAI1ow2WxQDbpIn/bSZbX8JPYjZOVOoRE4QhNl7YZXmqK
-	 GbJkvrtsg70YUVSFJJOcsPtFpc6LgWqbsVhpSwBJNIaat+AB1kdj2pmjReEDrJwbGGK7m
-	 R/MgYY4xWqderSIMBBm8vk3XuDRmST3jDOPnx9cdl+CGKEY9Omg0R6vF/9d0QueOJeA==
+	bh=dgD8D7OOufNqlKIWuVW/MVnUA2n8d5wD7zOj+w3tSQI=;
+	b=npFfXfjZiqcxKDmPXkGDaqMue/iMl56xQgYcwL4Y601LXMi/FKWkmq7BLhywJrqf8lP7
+	 5vSKnZdUwdYHvVneqG1s6h0D0Oj7u643v4jJoQmb4oNFFJYEaQ4ROJ4sBTJSheDuvkauF
+	 Qa+jWFoIxbC28Tc7y4NBNNH9t3BcTfgoE2yaB+fuH+/UZrDkc4p1XYWFUz5j3CeN4ydwc
+	 430PGkc0oWxO4BPwFLS2zIcwAbNtwZGf8cWQM5ZJuQx7GlJ5CMGc+gKmKwllbEl3ZgZuh
+	 rc/ooY6guTqrIfT4FP+xJq/gVKchMcmSH1I/8l0pe/X41AIhKlqc+c36nRPGiJ03oaQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 247E51F000DA;
+	by smtp.kernel.org (Postfix) with ESMTPS id 597AB1F000DB;
 	Sat, 19 Dec 2026 11:05:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797678336;
-	bh=k6ThgjV/rMMpFC8m/pH3d6sHXdyUJHwZ2+QEuTeAO4c=;
+	bh=dgD8D7OOufNqlKIWuVW/MVnUA2n8d5wD7zOj+w3tSQI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=X5Ml49I2WrCHdoEtXxKQAn9/dmh8yJHbxMkSOIOSftvnephY/YQOvHXFeYfRzoIri
-	 tBZZwZ/VasIvdewjtonZM6XFOkRr129Tq/HcO+LoZ0S6KdcYGBQ+V+gmfiMu1mGgJ5
-	 54hgwP9IEFWvDn5HKwuEjB77DvVi83akR+I1nPwkCr5l0tNl5V/cUr4zuhLU6uS2Jt
-	 lHTA0uc4RE4+5Ca2ezJ91pvmGD0TbfoWduRF7fWaL8UPB78pYLUJA5wYK6Dcx4hZE2
-	 Q1UupQr27hdbyBpOH8V5FlOKDWXqNsEzX+95J6Liz8aIOrnQnw54G8S+KI2qrEktga
-	 874DIFrkzIbiA==
+	b=Z5QakoFjX+3G0pV/Jv2zcRmq5UIazOx0giYwLjMRadO+q+fFWB6VU49HdJWlgOSGn
+	 GnzywcCufMmnPJ644KJhhUCGzyTmz7PiXkrUUyzg0dbbX3KcODlGBjwEtBqs6osppX
+	 USi+rrxD2AslBAGnH+p26yq6U1dKPDm2Yhu9HUHvKmYF8FkfIEtzbo71IZvyuTZCBR
+	 WOOioYI88RrlfHrxn1Haj7erAscQk7K+oCW2uo/UECilQqrw9gJs/9rnwZ5PEJIa9+
+	 WhR2GCZlvNTXvB8ROxNTXzIPHSTCvslaMqpEI5Xn4MP4su8zR1flXMFMdedsHZ11d8
+	 7jNmybf1vI2OQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A37155583E;
+	by lkml.kernel.org (Postfix) with ESMTP id DA3C555840;
 	Sat, 19 Dec 2026 11:05:34 +0000 (UTC)
 From: Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org>
-Date: Sat, 19 Dec 2026 11:05:34 +0000
-Subject: [PATCH 1/2] dt-bindings: power: amlogic,meson-sec-pwrc: Add SC2
+Date: Sat, 19 Dec 2026 11:05:35 +0000
+Subject: [PATCH 2/2] pmdomain: amlogic: meson-secure-pwrc: Add SC2
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-sc2-pmdomain-v1-1-2f7aaddbde47@gmail.com>
+Message-Id: <20261219-sc2-pmdomain-v1-2-2f7aaddbde47@gmail.com>
 References: <20261219-sc2-pmdomain-v1-0-2f7aaddbde47@gmail.com>
 In-Reply-To: <20261219-sc2-pmdomain-v1-0-2f7aaddbde47@gmail.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -96,11 +96,11 @@ Cc: Kevin Hilman <khilman@baylibre.com>,
  linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797678335; l=1810;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797678335; l=2483;
  i=msingh2127@gmail.com; s=20261216; h=from:subject:message-id;
- bh=aG7cGL7Oc4trVEq+sAxAaxFBi7zOfPNQIAly7e2qOCg=;
- b=wOK/LTefPyMTisPiHejK/zCbdAzCL+Q4eovTLvZH2wSja78mpeCKbto5dkR/HGpFpNhdTwHTg
- rVgkRgjpnWdCeA0Ni0zCigVU5S1AE46Yl8u+4XScxfmelNoEX4NMncC
+ bh=FdhhE8XBt5DYYSz2OFozfr1DuC3rj1WNeq+zZamldJI=;
+ b=OD8Fb8ZGLJreNWbJUAeglvF92zBHKU4QYVYBYP111TQTvUSVyUkW6C35JY3rmdiyj3BXl1BBM
+ kdB9kCRrWfsBfJne+KFCroG6sRtLw9WrRJiD+x3kRpTTZ2Bs3rWuBzm
 X-Developer-Key: i=msingh2127@gmail.com; a=ed25519;
  pk=ovdfAebwOSneWpC4XMCc7d3WfD6+yQ/WxX4HXjHzoWc=
 X-Endpoint-Received: by B4 Relay for msingh2127@gmail.com/20261216 with
@@ -111,55 +111,71 @@ Content-Transfer-Encoding: 7bit
 
 From: Mayank Raut <msingh2127@gmail.com>
 
-Add the compatible and the power domain indices for the secure power
-controller of the Amlogic SC2 (S905X4) SoC. The indices are the domain
-numbers used by the SC2 firmware.
+Add the power domains of the Amlogic SC2 (S905X4) SoC. The domain list
+and the always-on ethernet domain follow the Amlogic vendor kernel.
 
 Signed-off-by: Mayank Raut <msingh2127@gmail.com>
 ---
- .../bindings/power/amlogic,meson-sec-pwrc.yaml      |  1 +
- include/dt-bindings/power/amlogic,sc2-pwrc.h        | 21 +++++++++++++++++++++
- 2 files changed, 22 insertions(+)
+ drivers/pmdomain/amlogic/meson-secure-pwrc.c | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/power/amlogic,meson-sec-pwrc.yaml b/Documentation/devicetree/bindings/power/amlogic,meson-sec-pwrc.yaml
-index e608a0c75961..a289dbf68034 100644
---- a/Documentation/devicetree/bindings/power/amlogic,meson-sec-pwrc.yaml
-+++ b/Documentation/devicetree/bindings/power/amlogic,meson-sec-pwrc.yaml
-@@ -20,6 +20,7 @@ properties:
-     enum:
-       - amlogic,meson-a1-pwrc
-       - amlogic,meson-s4-pwrc
-+      - amlogic,meson-sc2-pwrc
-       - amlogic,a4-pwrc
-       - amlogic,a5-pwrc
-       - amlogic,a9-pwrc
-diff --git a/include/dt-bindings/power/amlogic,sc2-pwrc.h b/include/dt-bindings/power/amlogic,sc2-pwrc.h
-new file mode 100644
-index 000000000000..b95e0b83f63c
---- /dev/null
-+++ b/include/dt-bindings/power/amlogic,sc2-pwrc.h
-@@ -0,0 +1,21 @@
-+/* SPDX-License-Identifier: (GPL-2.0+ OR MIT) */
-+/*
-+ * Copyright (c) 2019 Amlogic, Inc. All rights reserved.
-+ */
+diff --git a/drivers/pmdomain/amlogic/meson-secure-pwrc.c b/drivers/pmdomain/amlogic/meson-secure-pwrc.c
+index 53e3fa10328e..54791f728469 100644
+--- a/drivers/pmdomain/amlogic/meson-secure-pwrc.c
++++ b/drivers/pmdomain/amlogic/meson-secure-pwrc.c
+@@ -13,6 +13,7 @@
+ #include <dt-bindings/power/meson-a1-power.h>
+ #include <dt-bindings/power/amlogic,c3-pwrc.h>
+ #include <dt-bindings/power/meson-s4-power.h>
++#include <dt-bindings/power/amlogic,sc2-pwrc.h>
+ #include <dt-bindings/power/amlogic,t7-pwrc.h>
+ #include <dt-bindings/power/amlogic,a4-pwrc.h>
+ #include <dt-bindings/power/amlogic,a5-pwrc.h>
+@@ -264,6 +265,21 @@ static const struct meson_secure_pwrc_domain_desc s4_pwrc_domains[] = {
+ 	SEC_PD(S4_AUDIO,	0),
+ };
+ 
++static const struct meson_secure_pwrc_domain_desc sc2_pwrc_domains[] = {
++	SEC_PD(SC2_DSP,		0),
++	SEC_PD(SC2_DOS_HCODEC,	0),
++	SEC_PD(SC2_DOS_HEVC,	0),
++	SEC_PD(SC2_DOS_VDEC,	0),
++	SEC_PD(SC2_DOS_WAVE,	0),
++	SEC_PD(SC2_VPU_HDMI,	0),
++	SEC_PD(SC2_USB_COMB,	0),
++	SEC_PD(SC2_PCIE,	0),
++	SEC_PD(SC2_GE2D,	0),
++	/* ETH is for ethernet online wakeup, and should be always on */
++	SEC_PD(SC2_ETH,		GENPD_FLAG_ALWAYS_ON),
++	SEC_PD(SC2_AUDIO,	0),
++};
 +
-+#ifndef _DT_BINDINGS_AMLOGIC_SC2_POWER_H
-+#define _DT_BINDINGS_AMLOGIC_SC2_POWER_H
+ static const struct meson_secure_pwrc_domain_desc s6_pwrc_domains[] = {
+ 	SEC_PD(S6_DSPA,		0),
+ 	SEC_PD(S6_DOS_HEVC,	0),
+@@ -524,6 +540,11 @@ static const struct meson_secure_pwrc_domain_data amlogic_secure_c3_pwrc_data =
+ 	.count = ARRAY_SIZE(c3_pwrc_domains),
+ };
+ 
++static const struct meson_secure_pwrc_domain_data meson_secure_sc2_pwrc_data = {
++	.domains = sc2_pwrc_domains,
++	.count = ARRAY_SIZE(sc2_pwrc_domains),
++};
 +
-+#define PWRC_SC2_DSP_ID		0
-+#define PWRC_SC2_DOS_HCODEC_ID	1
-+#define PWRC_SC2_DOS_HEVC_ID	2
-+#define PWRC_SC2_DOS_VDEC_ID	3
-+#define PWRC_SC2_DOS_WAVE_ID	4
-+#define PWRC_SC2_VPU_HDMI_ID	5
-+#define PWRC_SC2_USB_COMB_ID	6
-+#define PWRC_SC2_PCIE_ID	7
-+#define PWRC_SC2_GE2D_ID	8
-+#define PWRC_SC2_ETH_ID		9
-+#define PWRC_SC2_AUDIO_ID	10
-+
-+#endif
+ static const struct meson_secure_pwrc_domain_data meson_secure_s4_pwrc_data = {
+ 	.domains = s4_pwrc_domains,
+ 	.count = ARRAY_SIZE(s4_pwrc_domains),
+@@ -574,6 +595,10 @@ static const struct of_device_id meson_secure_pwrc_match_table[] = {
+ 		.compatible = "amlogic,meson-s4-pwrc",
+ 		.data = &meson_secure_s4_pwrc_data,
+ 	},
++	{
++		.compatible = "amlogic,meson-sc2-pwrc",
++		.data = &meson_secure_sc2_pwrc_data,
++	},
+ 	{
+ 		.compatible = "amlogic,s6-pwrc",
+ 		.data = &amlogic_secure_s6_pwrc_data,
 
 -- 
 2.43.0
