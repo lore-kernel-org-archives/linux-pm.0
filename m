@@ -1,94 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797771305;
-	b=AeGQhDP3B+A8v3J1D9f6RqoXjRoWJxQRf0ftq5T6AatKwSKv5VaI2HKFet/wqNPvTdvU
-	 SF/VfA5YVZKBobZENWJvM7oPMbq18cr6UB5eX6L2skN35AmY/V+8g6aTckx6WgbqlYWAD
-	 oXn4S/79oUc0ePrY3pJHy0nK+uXGBhBP67jif+NMfIWL93ckQx4G6u/Pa0bVKv2zduQlA
-	 d9h55Js2B+SW9pbzgiGg0/QOMnJ/E3t1JUfs1igTejYPp0BydyY6U8aRJ79jb+z8P3qmX
-	 cm4z0pRpVqHS8QbS/Vpe3eLihelQcwPLg5B7fRJd7vge6jCV0SwAcWS7aphZXggKETQ==
+	t=1797771367;
+	b=x25qImal1zs8NxOwjti9HfoaREn5nIJECrmv9DzaJFncZw/2cqBkagoy+g4FsBvTsI9e
+	 T4T9zO8B3vaheBE8Mnu6t2nkL54M4tsvh3rJAPkNdYN+Owr6zFpmPAvrEntfGNLlyxLXl
+	 DWBqofdM2lA0jVNK0ifBMByu1jlnDsoazDqW/p5AC1FRt1HO8JvL+8uWjYYtuP03UC687
+	 Yor6O/nySIwkAy/OKzKQUGPbGAM+DK+ac+aw3cOBmt85OOI8/l1CtRiFKWNK1yXDHh1EB
+	 py8aNwwSBkYT+P6k5OnjNdgpuY7Dgj7evHmVA8E18LoFZeCzxJXyPbX/8QwqIlRC3iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797771305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797771367;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=qym3Kz/zJKCcZ4ytwFTxjjpVkhhAGLdaTjGB7dQ8UKY=;
-	b=l7x9ATembJZiyAagVw0VCdzpE40hX2vGwgjAd/o3GNVcqE18D7P3ZxDF0ejzHIhcYUxw
-	 8zKr6sdZZBGc3LB0BhyJzL6P02yf3j0ubEYRt47aovmqMjN0M1fzPqkSTUqru0Eur8kaD
-	 cQisAWvDDyvjXgeavTKhAdM/qItvE7EC7C5C3AWdIT1ra2HU6+VBSu+2uyHI67UIv5wa5
-	 13HGS5G/DLmVRCAcwMl0fkNTKu3mmOO1iH1AyGe/eGH99aycgvvG0ewc3i8yWe6SluR5E
-	 kaxyp/rYv9RZosffn9jMuJW75gkOHwNex8rR8p+TYZ6w+Gg6NfaqI7g4mebVEf7H+mw==
+	 Date:From:Message-ID:To:CC:Subject:In-Reply-To:References:
+	 X-Bat-Referred-Message:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=DhcONPR0YJwn18pyGCH0G+mURDqYk9PLP9xLKUD7OQ8=;
+	b=lfUvZAJX2A2RSAdGkKrfFjs5Y6pkv0+n2PBJYOUm079buN9z0shYTvIy/XwHrUO7cpU8
+	 QW0QE+B0Y2Mf/PM3M6vkpSutwd+yPAS9l2+GEWM35CjA6dpe4idlgRSrYmz47/RQNnSdq
+	 3XN0G/5sirK9dM93P/irWlFttv1oJqbZm8GArbqPpY82nchjZkAABmmwGtaAnWwwRJwNw
+	 383ATK6Q2dvziAu41GwiXLgru7a2bOE7pxgG8XMXuawroHTnhDeywPkhczUV9mHSDvYId
+	 5qx0ePJMKv8AsvrUzDiYPmcoK5MkJifwdo52OWQ8E1KRW3iHcSuyIcdScof+fmZWSIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cGxvWPqh;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LXKKBITS;
+	arc=none smtp.remote-ip=209.85.167.49
+Received: from mail-lf1-f49.google.com (mail-lf1-f49.google.com [209.85.167.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D9D2606A31A
-	for <linux-pm@vger.kernel.org>; Sun, 20 Dec 2026 12:55:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D9D2606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03B8E606A31A
+	for <linux-pm@vger.kernel.org>; Sun, 20 Dec 2026 12:56:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03B8E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cGxvWPqh
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd84544573so24974585e9.0
-        for <linux-pm@vger.kernel.org>; Sun, 20 Dec 2026 04:55:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LXKKBITS
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c565de2a18so2321299e87.1
+        for <linux-pm@vger.kernel.org>; Sun, 20 Dec 2026 04:56:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797771303; x=1798376103; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797771365; x=1798376165; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:subject:cc:to:message-id:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=qym3Kz/zJKCcZ4ytwFTxjjpVkhhAGLdaTjGB7dQ8UKY=;
-        b=cGxvWPqh1GUE124HyUBcwCUbCn6yu2ov1VJ5mVNeBO2+Iw7dIgKYa7zv7nWPwriPsW
-         ZIqJ0Ipdktb2/KUrugwY/SZ7oc/UMnqFwEXuHhsnRex8SdzOMJtu4n8WV/AvXO8nUN+/
-         /tBWPl73i/z8Dvngf+ST0bgiECi+/bASA6tZMOlMvpX8vvQJUYRNp7g/SHQazGGEjuaF
-         qxUoLzVZUUCsGIrjJRzWoi4SbU4FbP6+8aAYYM/SCfkLNI/+lEHs7s1rTSZCezsDnoN1
-         0f/+oViCOR4KG+fs3YHTJDXtbiRTQZbi70Hdivvo83H+PnbbsARpMbJXhADae6tjvRGl
-         ZfFA==
+        bh=DhcONPR0YJwn18pyGCH0G+mURDqYk9PLP9xLKUD7OQ8=;
+        b=LXKKBITSmgWW47ErTIsdg5Lmpfgormt03RIRCbEXHoN5xvIf666oK0V0Pa+58Csw9t
+         mGkvjVTidS1l3Hu+A5d8/v7eL9NwQBDgO7A9Vsf0aX/SD87fpKjcTkqOQ/gW4iWqT3i7
+         oLCcTKcYknuFpKOi0awuW1iXMJpZKgbttqu8r6Bosbv22AGNOnSgZmyLTGpL68Nr2qnl
+         BtYXJ8/mq+Ge0lht5v5a3rhPWy8elE9RegdVByaQsHuwRfFnyM6RFH54pDP1e3jU0+Nz
+         GswO9yxmJ9jvuIaZwTWh/YtSFWghXLXQJHSVehBNXpbyF2KWD3ShgP0fsEp8uWdmV7Dc
+         2+fw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797771303; x=1798376103;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797771365; x=1798376165;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:subject:cc:to:message-id:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qym3Kz/zJKCcZ4ytwFTxjjpVkhhAGLdaTjGB7dQ8UKY=;
-        b=v2LFRcv+D5RDKIxz9ynvJgoOFbXmHykYxbaU2BlzmAW1MUpPw6VE8OOS2rm39nwtFn
-         G28VKP2hJi3AQGhKlTw79G50vs5k8z2eeo4htwYTll7Z2VHnfboKOBralb0FvvEgyqYu
-         DNlFED4h2gwwHgGIao+ZBggVj06GMTyuzv7ra2rCDfjxCk3cw2vbmRDB29bGBMwH1zVY
-         oqPZvBGV7d+ztDzjHZe1idACE78XXzpGsIkcCHi+5FzVxU8ZLtCJifBEImlhFLfEuoY5
-         kVsskPiPSizOLTb709Jiy1nZgX4lKAz0JbvH9XO+cFjGoslKjA8W/B/+OnMr47dLVtwG
-         JBNA==
-X-Forwarded-Encrypted: i=1; AL+hErGm4gVxX1PC/hCdqJDHvmCjEWge3avSVA7qY+Pjslp/uFvKTorKUS+IwIJIokvzP6SJbGiqyjgCpQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNrc+mVIUbNFgR2NP+7+ZPNpgSTw355kztUWkNcEeCgGibjkwX
-	Qexei8FgdtPzgc3VNLDReQmO3EWMCeokDOCNpCtfhaMQiS3hNK+R0aiX
-X-Gm-Gg: AZFdTZcl1uiMRBP2wmi+SdP/SU12QyrQ8c5YplVKG2F+QEaBlS1o8QK/bGrKjgDjbjF
-	B9AsEVllS9FPHWozJwS+QD1R11t/3uTbIlLlcsJHt2MHuHRiNjorml3ZKEctF+H4IhxOIQVnixE
-	twHSpsk3K+Ii6m7VZfFG7xwPReWhs6eRWgw8y6vF+g2684D+vmlujyEs65FblZW7+1tutQU81Ve
-	FbB1MOGmxj8gXmrlxtNr2lKhLIgOJwGwvN/AOCDVWyZjjrWZVY44hNlspRiJWIxkijRPxKLWBJm
-	QENw9sK7CwgfIyHT4VMfxdeE3sbhm1iqeQXmHoLdixKXcDSgO5BhcPXCCrR+hK3ytyaEzj5ijTJ
-	rM5maDFLUCu7z73MQX0Z4nuAlAOpBpezPYFB6OQl9aEVIy3lwpVnVTw6ofgpnkNCaLuUp+ByMkV
-	4QPnUFlNinKubiR8Vyn6CJwfW6hgX5AenzDUwGVbHcKerYKJHK4sEHgYh9xdcVM+cumVtfplYn+
-	+K/cZVUUZfaSOjTTLfgrUcefabx1/XDAgwPmvcgk++pFMdOaDvwrYWDjxxJg1AzLIaixj3mX5DX
-	sq41lJjL/w68dVMjK+0O02H2Qfssw1dqAJrl4n8D2orcRyAlwWofzi2qQqa6Kw==
-X-Received: by 2002:a05:600c:2a8a:b0:4bd:b775:74eb with SMTP id 5b1f17b1804b1-4bdb77576e9mr30754855e9.29.1797771303231;
-        Sun, 20 Dec 2026 04:55:03 -0800 (PST)
-Received: from afrika ([154.119.99.74])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdadf61d5esm141802125e9.0.2026.12.20.04.55.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 04:55:02 -0800 (PST)
-Date: Sun, 20 Dec 2026 14:54:58 +0200
-From: Sicelo <absicsz@gmail.com>
-To: David Heidelberg <david@ixit.cz>
-Cc: Sebastian Reichel <sre@kernel.org>, linux-pm@vger.kernel.org,
-	phone-devel <phone-devel@vger.kernel.org>
-Subject: Re: Drop POWER_SUPPLY_PROP_AUTHENTIC ?
-Message-ID: <ayfQIp7vV2coQijM@afrika>
-References: <f5a7e1bc-bad8-4c3f-a83e-c11a638834ee@ixit.cz>
- <aydwWboOljZXcqfs@afrika>
- <9113a7cb-a378-48a1-93cf-d0b34c51a916@ixit.cz>
+        bh=DhcONPR0YJwn18pyGCH0G+mURDqYk9PLP9xLKUD7OQ8=;
+        b=KFNwd5/K8A2f7qfEfUdwbX7XqMz3nFmD6RQ2OuIg8lDapqK30kPqGtWAABHHr4uTJi
+         E9Pe4G2+P9EiYV074FZAnk94WaMCqk/r9KAaZQzW2crdBhJzMJzQfX9IcmFoVOxzCUAI
+         WGfecB0QCFfNCS3ILrQ6T7ZTexAsod/aesSYJrhCtlDvo4VVROT+fELY3QekfWd7fCqX
+         90L+q880Rvs0IvpItHNXNRbHc84JJIJ42JdbD4j6wpfQ73QRmOUfjcIPkYha8U7B535A
+         Dreq4DiMJxNPqkK0XxPOfQRDguPpBjotDZc/vN9V2ZOP5EYA9VItj1QL3QI2JWYt0l7f
+         oFng==
+X-Forwarded-Encrypted: i=1; AL+hErHyXhUDqpsWE9q3QeeM3fClmVxe5U9sqxUJUx023vFB//EJMyWes9I9XhrDRG9lnLvBqof2A1kK/Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHPsbBlXZE3OFS5eP4GkBXmegkzCZiX+LntcmM0Z8kqG7ugMSK9
+	iEihONENswm6Vj9QaVxiZkY10Fh/nwXj1aHa7Xd737jvcFv8imi0AdNM
+X-Gm-Gg: AZFdTZc3c2+IocSDM7GArtwvNFtOf7GNZ+DttIbF+Xhr1gN1rYTsrGRvoLdBqxirCiq
+	YdFKN1uYLBigKDpmjxpwNw7x3gBObj1ubhULrITpgZsU1Emta5EN8P51T0AZuZld7A9HfvBBCa2
+	vH6mXDVec2iNfoQANmDr5YNnkIcMtogm0j8YM7F3dfjMefy1jj/c9NETu8ERWzXkH1zC/8vF5PI
+	kV/RjAdXGyD51YHcDG6tajav9RQn5NJ7swCBzpfZi8/pTD894oPntcWhO8dguIOxYO21b4P802Q
+	RcLoFdGGr3w/JEdmBDSNDOL9eePybxM2TM33mvhv4KvAMFKcaViai56I0x+zETiSW5pzM/5rOih
+	+y6ys4E0j531TZ1lcEcNytyxGbiWLGvran0g95wC+rYqU8YBRRiHZqE2WaVk1q0E7cIrDlpCBed
+	R1pDXmmng8SqAaSt53zXgeRMgds0hwr5J2sCJ9D9f/d/u9cVEOQVxIFrrwSuuuW6WJ6AZYsoVnM
+	8fXCv1AUanxFPnzLfSA3CGTKY87w+Ai/dGQbSsiFbiXanYip/7lOaZhbjWpo7QrgSmcfXCU/oKy
+	KOmRa8KmSUQ79FVXG+snhp+pleBEQzWtpf6sDkNu8G4KtSnTD0NJ48UTgmAh4gTNRBYM6MIwsMj
+	sczE=
+X-Received: by 2002:a05:6512:a83:b0:5c5:7a60:92b2 with SMTP id 2adb3069b0e04-5c5808e493dmr760551e87.5.1797771364628;
+        Sun, 20 Dec 2026 04:56:04 -0800 (PST)
+Received: from ACME.lan ([178.184.250.4])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57e9e5cfcsm939239e87.45.2026.12.20.04.56.01
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sun, 20 Dec 2026 04:56:03 -0800 (PST)
+Date: Sun, 20 Dec 2026 20:50:06 +0800
+From: Nikolay Vostrikov <anergo@gmail.com>
+Message-ID: <1095889107.20261220205006@gmail.com>
+To: Heiko Stuebner <heiko@sntech.de>, Ulf Hansson <ulfh@kernel.org>, 
+ Finley Xiao <finley.xiao@rock-chips.com>
+CC: Jonas Karlman <jonas@kwiboo.se>, Alexey Charkov <alchark@flipper.net>, 
+ linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Shawn Lin <shawn.lin@rock-chips.com>
+Subject: Re: [RFC PATCH] pmdomain: rockchip: Keep the RK3528 VO bus active
+In-Reply-To: <153806355.20261217043224@gmail.com>
+References: <6b204afc.9fa2c45b.2241e9.e8ef@mx.google.com>  
+  <rLlFCASIQq-NxJPUcGQkCg@sntech.de> <2810628439.20261215224919@gmail.com>
+  <153806355.20261217043224@gmail.com>
+X-Bat-Referred-Message: msgid:153806355.20261217043224@gmail.com?to=Heiko%20Stuebner%20<heiko@sntech.de>,%20Ulf%20Hansson%20<ulfh@kernel.org>,%20Finley%20Xiao%20<finley.xiao@rock-chips.com>&from=Nikolay%20Vostrikov%20<anergo@gmail.com>&folder=\\anergo@gmail.com\Sent&subject=Re:%20[RFC%20PATCH]%20pmdomain:%20rockchip:%20Keep%20the%20RK3528%20VO%20bus%20active&date=20261217043224&size=0&uid=17&baseindex=16&action=reply
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -99,31 +106,56 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <9113a7cb-a378-48a1-93cf-d0b34c51a916@ixit.cz>
+Content-Transfer-Encoding: 7bit
 
-Hi
+Hi all,
 
-On Sun, Dec 20, 2026 at 01:08:43PM +0100, David Heidelberg wrote:
-> > That is exactly the purpose of this property. So if the hardware is able
-> > to report that the battery is non-authentic, you should absolutely have
-> > the driver report this.
-> 
-> Yes, I'm aware that this is exactly what the property is intended for.
-> However, I'm trying to assess whether introducing a driver-core attribute
-> and a corresponding udev event is justified here.
+> It is still unclear whether the VO bus must be active for the CPU
+> to read BUS_IDLE_ACK on RK3528.
 
-In the kernel driver for this battery, this would be treated in the same
-manner as POWER_SUPPLY_PROP_MANUFACTURER, etc., since it does not seem
-likely that a battery would change its authenticity during runtime.
-Specifically, power_supply_changed() would not be called in connection
-with this property, thus there would be no udev event.
+I reproduced the abort before booting Linux on a NanoPi NEO3 Plus
+(RK3528A, PCB 2601). After requesting VO idle, I could still read
+GPIO4 and SYS_GRF just before the CPU faulted on BUS_IDLE_ACK.
 
-Inside UPower, the property would go into a struct UpBatteryInfo along
-with all other 'static' properties, instead of UpBatteryValues. Thus
-even in UPower there would be no dbus event for it. [0]
+U-Boot 2026.10 loaded a standalone program into RAM. It ran at EL2
+with the MMU off (Rockchip BL31 v1.20).
 
-[0] https://gitlab.freedesktop.org/upower/upower/-/blob/d7f77cbaa39e59d474a253bc6de5a15ae0cae519/src/up-device-battery.h#L52-L106
+I wrote 0x00800080 to BUS_IDLE_REQ (0xff601110),
+issued DSB ST, waited 1 ms and performed four 32-bit reads. I saved
+each result to RAM with DSB SY barriers and no intervening UART
+output. Each target had its own cold boot and a control boot with
+only the write omitted.
 
-Regards
-Sicelo
+The first three reads succeeded on all 12 boots.
+
+    1. GPIO4 VERSION_ID   0xffb20078    0x0101157c
+    2. SYS_GRF SOC_CODE   0xff380180    0x42554c4c
+    3. GPIO4 VERSION_ID   0xffb20078    0x0101157c
+
+    Fourth read          Address       No request    VO request
+    PMU BUS_IDLE_ACK     0xff601120    0x00000000    abort
+    PMU PWR_GATE_ST      0xff601230    0x00000000    abort
+    GPIO0 VERSION_ID     0xff610078    0x0101157c    abort
+    GPIO1 VERSION_ID     0xffaf0078    0x0101157c    abort
+    GPIO2 VERSION_ID     0xffb00078    0x0101157c    abort
+    GPIO3 VERSION_ID     0xffb10078    0x0101157c    abort
+
+Each target was readable before the write. In all six request runs,
+ELR_EL2 pointed to the fourth LDR, ESR_EL2 was 0x96000010
+(synchronous external abort) and FAR_EL2 matched the target.
+
+Each of the six reads also faulted when it was the first MMIO
+access after the request. This included reading BUS_IDLE_ACK
+immediately after DSB ST. In separate boots, reads of CRU, PMU_GRF,
+PMU_CRU, PCIe_CRU and VO_GRF registers faulted 1 ms after the
+request. The SYS_GRF BIU status words at 0xff380030, 0xff380034
+and 0xff380038 remained readable and unchanged.
+
+Since the ACK read itself faults, I can't tell whether VO reached
+idle. These results suggest that CPU access to the PMU depends on
+the VO bus being active. It is still unclear how to issue a VO idle
+request safely on RK3528A, or whether that is possible at all.
+
+Thanks,
+Nikolay
+
