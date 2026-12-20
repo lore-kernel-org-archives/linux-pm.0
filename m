@@ -1,106 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797730225;
-	b=p6SSclVaIVMbq0Cb+bZaf8GQo7ZOkPXvxrGHou2rMeB2VNUjWX2vRAXjTzmVXCuV7tzZ
-	 RK9rNAvCnmuS86MiuBwInJ2uOHMKjzthvvmWimW2HPiyGIZcJypiv+lHw2gT/F1CgYWWk
-	 UKr4saY49QRkSc3brOV9F+I906phW3f8cBvYAX0p4vZ20QqEDP661qOxZ3ectE6wInov+
-	 247GugrbI0l0OWdboey4fggSMdkhwFMfGYGRtY3eR3j6svyJb5ojkXWgdXBQGFnxkj9Ts
-	 B+49TpFi2KAqmBeYwETLDXC3+Qx+fprO9FSDMTIQuYMxe3GoEeBxc6h+PHfwzAuhCtA==
+	t=1797746788;
+	b=COVcLoiiIOtP/wkqIG7q9G/I7ilDXgZ4Qs4zfGM94mFC/cmPS5UfbNxFifzk3Qej5Vmq
+	 Va9THkLIcUN8Pm4fx9OaAxWq7Cf5cmgkMgqQx5VGUhSAea9DzL/x8Iy9oOfjbaVq47c5o
+	 kZa6nZ5b9vE5OzY/3bgmC5eiKsKOZ0gX8lMNFbDeHbmFBVTNjLLO32c4Yk0l80JBCMruz
+	 G2Ic4py/+QGLXhAiI97zmTRyBECY4T4KGN8pVNMR2PJnKEZsNQ/eN5nqD6Wk7UOZmhDSR
+	 /aTnLIUk2WzjSVyVTIocfF/tFbCZvXzR1y9ELxlPLCldwpea9V+qiL0FqIsaTzGgT6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797730225;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797746788;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wI5HsuOD4QyCHqwYu9VJTXGfI45M/ps/LT54B5bQ66A=;
-	b=1qYf95AhXdvhAeeYeJJQeRyQD/6W2DAxI7Ci00yy1s9weJaL5dUuEguwdYClVR9ytLie
-	 NyoN//eiWXa5txOb9bY/m2qE+cORVudrt3PioaZo4f/cK0em0g/4P0dcLvnGIqMlLkTyL
-	 UHlENZLzDDhjsalzUJzpCFQlV7iIlBupRHQ+AiB9pNYsi2RzknRSdX30ULpzU0pHAmXHr
-	 O0NikIK5NW/sbpTGOsJebqC+S0XJy0UZf4B9lSDc8ybT19blzKH79ckzXZlLc+sIH9wDo
-	 nP6+IwCtFeBMCzow7G87/zvMUQ2XmH99NTLtDXcImBtSNi6KYOhoylfDz5k3VQTWfGw==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=zlHCNQNi6Ey7OHZP2fLL3rEHVq7JF+Mz25P/PSyq9zc=;
+	b=LStEsagFsOfNhR0bHfOyseJyQ9pHasti+oNhTA1HH93tv8tWJJfnzcR22U4DNq3w/yNf
+	 nhUJrs+cytmCritcYzMCLB6FegAaPOw7JqKkrRcp3LVzlmwumncJldIvLl0fVa46Yi+a3
+	 XlGqZa8e42w1Ax9V9dvnriR0zDkORUnuO8I0PESDZJF0XmnJ05VCqlN9aVR0gUD8TWDi2
+	 zIucgoGQUlWx2ahwqzD0+j/IqUrd4zgV5VVp/MxGy1QfAzFRUlSCjvHfTenedZ57IA9j4
+	 HZEQYIw96ao6tWqAahdpmuIIQtl1IJPdbAMBEOU2OiHV3mEK/8WtqC8P4l2/8AVgY0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EreJKwiG;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uT+6HoZl;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F73D606A333
-	for <linux-pm@vger.kernel.org>; Sun, 20 Dec 2026 01:30:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F73D606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F5BE606A31A
+	for <linux-pm@vger.kernel.org>; Sun, 20 Dec 2026 06:06:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F5BE606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EreJKwiG
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so1669146a91.0
-        for <linux-pm@vger.kernel.org>; Sat, 19 Dec 2026 17:30:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uT+6HoZl
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so28250465e9.2
+        for <linux-pm@vger.kernel.org>; Sat, 19 Dec 2026 22:06:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797730225; x=1798335025; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wI5HsuOD4QyCHqwYu9VJTXGfI45M/ps/LT54B5bQ66A=;
-        b=EreJKwiGN7FQZxbtMJ7m8eA2jvLzt5a7UiME8vfCMLvEChNl/+74SbvA8JqPJ/998s
-         uw8p8lHFRSQwGfX/oXELYEkT/iMv+9ZN3stGu6Jr+0V5zIR7iPI125BXpA5QfEDqd8i4
-         EIqC4WDwGhLkAG8J1bc0g/XhOWvLNz/v8FuJ+9+P/oq+sAMkgtrEtUfVGEIasf5NMmgh
-         QcSwof3ETvKiQV3XWJzbdSC2ACBW5SVu8x4p0O0JYznDPFBzVDUEW3tMtj92i71Ysz8q
-         RGqmuuEgdNoreZcVUYAHZxxry9HYrPBgeAeqZQZ6d1C7IhjqhkdC26jqxZxY36flPmVR
-         wjkg==
+        d=gmail.com; s=20260707; t=1797746787; x=1798351587; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zlHCNQNi6Ey7OHZP2fLL3rEHVq7JF+Mz25P/PSyq9zc=;
+        b=uT+6HoZloEvM0IAPEHl1xjBF/I7iXZJWdponYey+mwtnPiHrLn6OORJeIIAjfZBSDf
+         fsRb8tbAfMMnmjzcpVih9nE72apgkSO1ZCcgrfDmJMu+BFdq63mgt/WJR0aMXT/eUyYo
+         5fISjeks854MVJR2J+9pND3APnRefcN4F/S8baCkyQvFsRaGicdbWp3x00kxg150rgwR
+         xzjussOCMdp1mMKvODuSoZk1/1dYslEEY8c6qPKqZkOCjpI9OM2ex0kBsMmC06htvqAz
+         1KwoMQkj+ztg9/lzUTUsiF+UvIuLbg/5Wvx1902jDEt1WEEKqNi5FkJD+3tTvB7A6q2X
+         eohQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797730225; x=1798335025;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wI5HsuOD4QyCHqwYu9VJTXGfI45M/ps/LT54B5bQ66A=;
-        b=P+Ahxy4tmiYNljzoatHvAhpZvPX54KEICfzeChyf+PUN4S3RAM9ZjVAMkyaa7g0pFH
-         CC5+nUbj2bgVXcXb/HXW6QXLX18HVvqzyzk7CpFRYBEiGvmS6IGfSpAhS56dKaeVDg4J
-         tKebyaODkkZoO+JGGppCLCAS4wEkHf960/SAR8+LWC2YP9i3+tpIBPoeg+sm7f+CBDSv
-         Z9Ysm3wkdSoqDx+S4sWLMv7lRq3IWYgoWDWvRrgA/9qIA1aGWeijTG1OhLhdKNfMeoZV
-         /wbNxH3PWu41E6Hf0bthKZeZJKzCYqPwwUPRmHJZe5H21nAzg45XVUyHcaG/5yOIwFwn
-         CucQ==
-X-Forwarded-Encrypted: i=1; AL+hErEyuHcmZ4cLEZPKrt3asNdT4fPjPsXG/vOfC4pmABb7aNUOWchjMuYYRPSkhxy7Z2iNAs5U6H0Ufw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE9QiFOllh9J8+T+893PPwmNiWErxZ0w8BQQQisabDMvuCU9v4i
-	6Kmrdew80w4k16N9Ad8UoRRW74obzBCOy5vMwSpDuEEMyaNsqk8kVY1g
-X-Gm-Gg: AZFdTZfDUEiZ2Uie6oHu9GQTo19rvaWQ7PPQFfc9CCSmqurvR6I6CXO/wFmx5ow260v
-	+5rjBnfSiiosq8AzIAwIhRYpWC+tX5FxFXFoZTMXUqJBW0+gQWOpq7rFLF3HyE4d13SQGpdQnbm
-	Xbl+JmE4YDf+mcuUQ8NOCsOmD4nlkqoDAQ6Rtb6KITkLO32orbG3VQ4So7tKvFi1VlK7Fs9K0Gg
-	aTiVa88rSUx2u6m3zc9nxglZcxyN+Ori6O+zcA+ZnXYLsbOdnGjk7wduhWTwmAh6mVj7L7NqHkd
-	zRGZjyoOntP1ZnK6fsyqDxyzqsm1dsCgUs2yoejLN7OQX847iaMTMb1X6AgeAaTNmI4EtPGoRii
-	rILEZq83nj2JMAkqcBvf7xtUS0oYOYJmAVq7zkRefGZPdV5DgBJ15pSG3gEgbXGGxKM5a8xhFKz
-	hOjtnV6tyiQNn39fUi8i4IJCSxHOfTsmuYh/aM6pNTExomQ4zto8T13NeyRV5DxPdouV/GVvwj4
-	r6eiFa4H7PW8HSD+4BUm8a1o4dUd5JQF1LyJ6IyECF/qWcjacp4N8wurRK75mhcbte5oVGIp/9d
-	uKUefosbn+sIYykQy5/aXsywQnsYi4DPT8mHN8leY8AtIq6ek/tsOg2V55szj/wYAZqw/iDUvYN
-	HQD2TZbMTQqGuhX25+sdH2alfRMgwZvUvkn7k492e2CdLi31WcxMXJuW6OcuzE4K04qwvx1ZXfg
-	pkmZL3J36SzHIFc6gUl5bOvrf8mVL5N1hq1lHdDWAN9A0H5XeaLawgz3xcoCypQhYFK3KHcAbFF
-	nS3ZL4VzA==
-X-Received: by 2002:a17:90b:2fc8:b0:3b3:c675:d923 with SMTP id 98e67ed59e1d1-3b9b6915d41mr2196298a91.28.1797730224756;
-        Sat, 19 Dec 2026 17:30:24 -0800 (PST)
-Received: from localhost (c-76-105-152-216.hsd1.or.comcast.net. [76.105.152.216])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d08f7c0sm2368839a12.1.2026.12.19.17.30.22
+        d=1e100.net; s=20260707; t=1797746787; x=1798351587;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zlHCNQNi6Ey7OHZP2fLL3rEHVq7JF+Mz25P/PSyq9zc=;
+        b=aXDD1Xh/JI+ZIDNtBtUGmk01bmgA9WrzpyNA6tV7HMuY3Ccr9Eg81Ze34+lB7bjnX9
+         KXpvnnucD3CxEifIdGtIf1NCCgBYToR8WckwvAW/S1aKLR2Yybo6eupLmp+OFmJv3+41
+         VsConjP83cLIUkm+L2l3h4cCvdXSAYzQ1vxCnsqeL70VX4vkn4Sb+7+9uYRhdosBgXwM
+         z7v4D6YJKj603RjT7d2Khla4O3QuFkkkqdiKtw7TsU77MyHAEWDFafxNcAAX0/vobYv5
+         8iB3kLNWB15J053h6N3vL2LiglL16dcWKp2tUTFFWrNwaol2WLrZhgh36iV/P4dF7R1b
+         4Sfw==
+X-Forwarded-Encrypted: i=1; AL+hErEjpx9A4wL93I3ogf5kx+2udUEKVphLNSznLsUFozYBSrL30dLWbPm/uXi0cpV0aQBRPXWQ8RaQ3A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF9k4rGbSJPbS78SHaC0KHqet0GhIQDnFpN88edxvM/7f1QABZT
+	XP4Oj6UBZZIm/Full4n9grEsFmD0s5Jvf8SKCZhR7mcIgaB1KHGv84UF
+X-Gm-Gg: AZFdTZf10rkb/52hcrCI5Izs1qdM5cWpqAC2xMKO4zMwEm41aeIoG/hBzAYQt2bloIE
+	Senm1iZT1iQZVr6RH/JViXFYP5IOC8DulmtW0IlL96tjH2799QKJAGBUOrdHoyFo+1K52YS31Mi
+	qLJG0ViBuiAmFiPfHei7iPMoWoelD7A4lKGgrzuvTfou0/fSLiC+jwn4UlfoNUriOv0Es8lE9qC
+	ZViPFRwC6I8Se1uQaKjAGvrRNql5N0hBPXkUT0wR+xBiCM2K8TBnv4NwgMGWFn/GvL/c43tYnCc
+	sgSCT/51RbeXV+SWlm6p+XCz1GZWiNRLwWvdIxuN14kSGbPrc1wDItNNpaqW7KVErYuljYYNqYH
+	WPLK7odak+Sk29PXHZrR+g4UXwRwLZ6YVibnC0zE9Qeqydf6yiYXkyq9DkQuWiWj4UZCThXplLB
+	kpIflpwblrDCIm7sMUAo44rY7QbfsQU/YL+ql6p5N/4CXxHFEX8CO9E9fAMdKmj7ChL+9n/BBNq
+	z41akDST81pJcbjTtvkoeq8l412F3rsh6iQ7lDPt6q5e/SzEg81VEbTZTh3LbNRqfs6n5F8Cq9Y
+	Qk+feIP0/9izenKOSXdzL+c/GIail8QAsyR7iMIT
+X-Received: by 2002:a05:600c:8715:b0:4bc:549a:d50 with SMTP id 5b1f17b1804b1-4bdb2552cb6mr61420315e9.17.1797746786591;
+        Sat, 19 Dec 2026 22:06:26 -0800 (PST)
+Received: from afrika ([41.211.35.200])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4ed232sm105975775e9.10.2026.12.19.22.06.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 17:30:24 -0800 (PST)
-From: Bruce Robertson <brucer42@gmail.com>
-To: Patrick Fischer <admin@tsv-stahl-riesa.de>
-Cc: Sebastian Reichel <sre@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	David Heidelberg <david@ixit.cz>,
-	Dmitry Osipenko <digetx@gmail.com>,
-	Svyatoslav Ryhel <clamor95@gmail.com>,
-	=?UTF-8?q?Martin=20J=C3=BCcker?= <martin.juecker@gmail.com>,
-	Mithil Bavishi <bavishimithil@gmail.com>,
-	linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/3] power: supply: smb347: Set the USB input current limit from APSD
-Date: Sat, 19 Dec 2026 17:30:21 -0800
-Message-ID: <20261220013021.59268-1-brucer42@gmail.com>
-X-Mailer: git-send-email 2.44.0
-In-Reply-To: <20261121-upstream-smb347-apsd-v1-0-ca46b92bfd44@tsv-stahl-riesa.de>
-References: <20261121-upstream-smb347-apsd-v1-0-ca46b92bfd44@tsv-stahl-riesa.de>
+        Sat, 19 Dec 2026 22:06:25 -0800 (PST)
+Date: Sun, 20 Dec 2026 08:06:17 +0200
+From: Sicelo <absicsz@gmail.com>
+To: David Heidelberg <david@ixit.cz>
+Cc: Sebastian Reichel <sre@kernel.org>, linux-pm@vger.kernel.org,
+	phone-devel <phone-devel@vger.kernel.org>
+Subject: Re: Drop POWER_SUPPLY_PROP_AUTHENTIC ?
+Message-ID: <aydwWboOljZXcqfs@afrika>
+References: <f5a7e1bc-bad8-4c3f-a83e-c11a638834ee@ixit.cz>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -110,44 +96,37 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <f5a7e1bc-bad8-4c3f-a83e-c11a638834ee@ixit.cz>
 
-On Sat, Nov 21, 2026 at 10:30:19 +0100, Patrick Fischer wrote:
-> Bruce Robertson posted an RFC for a Rust SMB347 driver [2], which does
-> not handle interrupts or USB OTG yet. This series is for the existing C
-> driver; I am happy to test the Rust driver on the Nexus 7 as well.
+Hi David
 
-Yes, please, and thank you for offering. Sorry for the slow answer.
-Everything I have run so far is against i2c-stub, so a real SMB347 on
-a real adapter is exactly what is missing.
+On Sun, Dec 20, 2026 at 02:16:22AM +0100, David Heidelberg wrote:
+> I noticed that POWER_SUPPLY_PROP_AUTHENTIC, which was introduced in 2012,
+> appears to be completely unused. UPower doesn't read it either.
 
-Where it stands: the driver is still small. It binds, registers
-"smb347-mains" and reports status, online and charge type; no
-interrupts, no OTG, and it does not write the configuration. So the
-useful test on the Nexus 7 is modest: does it probe on Tegra 3, and do
-those three properties agree with what the C driver reports for the
-same cable. It binds the same compatible, so it is one driver or the
-other per boot.
+There are a lot of other in-use properties that UPower does not read,
+or that it interprets in its own way. In addition, not everyone uses
+UPower, while kernel is meant to be neutral. So there is no need to
+drop any properties due to limitations imposed by UPower.
 
-The current code is here, with the patches under
-patches-v7.4-rc4-smbus-io/:
+> I have a use case where I need to report that a battery is non-authentic,
+> but I'm not sure whether this property is the right way to do it.
+> 
+> We have various components, such as displays, panels, batteries, etc., that
+> can be non-authentic. It would be useful to expose this information to
+> userspace.
+> 
+> What do you think? Is this something we should support, and would
+> POWER_SUPPLY_PROP_AUTHENTIC be the right approach?
 
-  https://github.com/brucer42/rust-smb347
+That is exactly the purpose of this property. So if the hardware is able
+to report that the battery is non-authentic, you should absolutely have
+the driver report this.
 
-It sits on v7.4-rc4 plus the first two patches of the I2C SMBus
-I/O-backend series [3], which it now uses for register access. I
-built the July version for ARMv7 but not this one yet. Let me redo
-that build first so I am not handing you something untested on your
-architecture; I will reply here when it is done.
+You will, of course, also need to add support for the 'new' property in
+UPower if you need to consume it from that.
 
-> Is someone able to check the meaning of the remaining STAT_D values
-> on SMB345/SMB358?
-
-I wrote the original driver from the SMB347 datasheet and am looking
-for my copy. If I find it I will check your STAT_D and APSD bits
-against it for the SMB347. I never had the SMB345 or SMB358
-documents, so I cannot help with those.
-
-Bruce
-
-[3] https://lore.kernel.org/all/20261201165508.39336-1-muchamadcoirulanwar@gmail.com/
+Regards
+Sicelo
