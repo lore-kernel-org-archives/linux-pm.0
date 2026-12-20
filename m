@@ -1,87 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797783777;
-	b=StgC+z5oTKhpQDXSf0FfeTLzXM07Pte0zvFxqxYIz9GLU9Z2UOMUW30P5cLOrkOqp7z9
-	 /D2j9HgHZdG87MuMqZqY0oZyoSQNz10Q4ANvKbi7/z5fbRz3uHHNASwXghHydplCyvPjY
-	 kY/0zFGSmBI9ol6jZEOJhFLkupeaU4AE18XK0/Iw9h2+dZgavA/Oq47CWKv/HH4pQmwmf
-	 GBbFOgZlv0lNljGAeg2Eb+N7wUZ97IpkWV/9/KEWbBORBL5amwR7SlB7RDxsCz70N5/0F
-	 bKMjMHL9S46tY8zaB6OUARPtKtgUyQ9P8oaAWVeHuMyd5uIenzXrTRoDmVh3V/BFexQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797783777;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=pJXWEA4OOvk7U2+qV4iSdNKXU94N48xUKau88Z8DDZA=;
-	b=J6/fdJrp0YTvna80+wuildEkCIX1HEG8ONqHp4ecruw/KQmkGNjSizKvu3nGq4dGGeD8
-	 J+NowVfFS1pvWg/jBPUbJFjHzZfWkjYD4L3I55z6a8C0vGTQN/nCyAYUFgt1nRB0Xo31m
-	 oW0Q5Gjv81TroRb5W41pktldCoPxGUi6AT6YBKj2SYw1Ea4pD0O2I+g+qCzCH4wzA9gOv
-	 BOWidioobsS57YKTUbHvTk7g5Y8Y1jkkOhsfZtCs54vrmnqkU2qE3qFq26I9gu/GrBiaT
-	 vLNBzQ5n2smqU2TGM40mHsFpigf191QBltyfK4LTPOQx2CyUm7Cs8c6XT3pK5JD/hIA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="nTZY/U2i";
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797785756;
+	b=hP9Rox+0vhev+B8+NPgq4ea/CNg+YBS/kA8QHWpquhv54cyzlY0u+zc+gJVhdiSuMaaz
+	 Cd/ZLv0A1AEFpVFOTU83I+r4CAbMzslH5FGqKQvRXMg/bwVf3zRymgVFZYffGG9BW62xJ
+	 MsEi1fXpICGYaCA1Ij8wnzybNTWYR97NaVmgICuZN/X+MUezm2HtgZZ7PhauDlfodSn4I
+	 5MZhkzgZdBf8XMlKpm3iPm3ikqaHoVuvoMeTC2fC9LZJ2ZwclHgsawwJ+/WWWH/oSKind
+	 nZfGEWqxePSwqFTuJ5xKdIyxaBJFXO4EgYld+oCu7N5n3EyCfFRzNn2CvASHYXu4Efg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797785756;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/qyzAxBVW+bfMy+3Ohzc6qGV56v+wDyyffjdZXMZn/w=;
+	b=nsAOWes+YrL/HF0gnRjoGEO66L33CiW1/BkhuhDHx+VN9mLh11OY6dEGl0VLiFf0zWAW
+	 c0SSjiPrdKVdrXPnA194bZf8kJDixvZpWkcpsppA56YC58lazybwBpCCQB4V+O64lrLiK
+	 5RL19BSUf0JhOyhjb/w3wopQyiph3RvJ5ZpTJZ7v/+MjG/m5eOdCstU9EIsMgWvEngFt8
+	 HO0kRqOpYf9wo4XILHpSy0ZjiTrXfIJ4tFCD5mYeBMSCnmlxhx5DLQt9E5zyGZKW93441
+	 iqsqOvGMF88S/K+hr6ea5cTItNPCR6DeZHtvaOCKg1JipHHrQmW+QKnkUvp99LgAXGw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I99OWMAN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAE46606A32F;
+	Sun, 20 Dec 2026 16:55:56 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I99OWMAN
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797785756;
+	b=cl38uEfhx4Ql0YWm5+Ps/J6xiJSLmEk6j/0A3CcCaPT6vmdh3MC1Ew5ruGPuqinXCnOY
+	 W7nf6Hya2jTFzWGsdjkF8+3c2DIm7lA7NAM2q2rGFCXoijUwnCgumT7vfPpFu0Yw3qd+F
+	 Llclw8OcZqvVfUYENMBdNOu4/6WvR6crC6HMdpvA25EWju7cWNUWORZtxXi5xOFUvAyQL
+	 c+acq9B7CWiQ9bXNMPnXfAlb/dEZJaHpnVYNrBClPMN5tHVZTk48scgh2O3AIOg122fAi
+	 5OGVl9aEO9nOb/tx8upANS5jI9XVxKdAF+xiQ4R306zFWFGEIXOIFxUfFK+KAwjVSWA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797785756;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/qyzAxBVW+bfMy+3Ohzc6qGV56v+wDyyffjdZXMZn/w=;
+	b=k736gplSNqBqxIIb0Ncdi1YtqAwuiZZy06JoRHzLs/MP/QPlk2MVrVwLqB71uNiJn4oH
+	 A0Sp1jW9+Hl5CTAJHrwDZndXUyuCSh6E2iEaHxpIJSUa0xbIDM9X00QfiFEIkiKsux/IE
+	 19qEz2MHCtJY6E2WzchgJ5F7mBz7IYHBqJLi2VKn1iA3LHUkHH5bf2NdQb+CMrLdcrFK7
+	 wt7d98+EBrqDKyfBdl89uZrDrbDM8QM5yNRUPpHsBUBKmqAJr4hfD6MUx+lCKfu68e7ut
+	 etq3h/lRdAUhnmDN2fn1Qji+uBI7Zmca8jriUpHV1/iACgR292LI5c8tdcwmDi9ssXg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD9FB606A325
-	for <linux-pm@vger.kernel.org>; Sun, 20 Dec 2026 16:22:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD9FB606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nTZY/U2i
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd87fca09dso3262345e9.0
-        for <linux-pm@vger.kernel.org>; Sun, 20 Dec 2026 08:22:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797783775; x=1798388575; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pJXWEA4OOvk7U2+qV4iSdNKXU94N48xUKau88Z8DDZA=;
-        b=nTZY/U2isoSXY2pPBe79APcmT8GFDeIbHgDaaFLRRr0DASH0CfIZ5chK6swU12FP6J
-         LxVmnBg9GvaJtCzZprl1AavyCGOaFhC1S7I3u9EaUVUjME1F5wqgsUFWHayMa+twFMxS
-         DPShpONLVD+tQUpTMBiSmpYOkT4zqKow4tkwEyH9+/5K6hcAtnFO7VLNs5NiJf+31rci
-         MBRmWKEHfJi2JfkVNnDKTmhkAE32Ltc/JWK1LJvQYGbI51mLWJ9MjeWADVE0AlZgMqOO
-         RxNUBnB9bB/x1mAz2PMXRYFxv8pjflcW++tnyrJNwFYBaq28akYMuizwqg+lopj08KX4
-         Qa/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797783775; x=1798388575;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pJXWEA4OOvk7U2+qV4iSdNKXU94N48xUKau88Z8DDZA=;
-        b=lUd57hW9F5vhOQVmDnBtTQVtnHP3TXNcNSp/5/N6XrWSvnjGFV9rufqHE2W9U4EqRh
-         GCf/UKa99frI6K84+2kt66DUpWpnLT6oxA6TQIZvQOzefjfgIciC/Hxws0tt3afmh2W3
-         Cl0M3BnilwKVbN9kwkNVIC31Q476DrcHH3akSzUQPErx3h8V5jr/abLG2cImkWxKI3nz
-         Nqk5Nbeyt0gGVFGlSnDYulr8z2Nyynu5I55KqNy4/nUqSe1W+5V15x9hPROfTAXi6ksk
-         rAOGLHLVhGnnFw5839uH1S6m8HxGnj5COeaB0d2hYcJHIlUJUwNUKT27cpxOYU1wpd7r
-         Ia3g==
-X-Forwarded-Encrypted: i=1; AL+hErEg8EFDCkqWZgrJIyQR2Qzn4vPifUgF0+Zyx1WfEFPV64LbteRocxmqAfKuIo+Nzz5hyHlBmOybTw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFPFY1bawaq8RtH+y4/oyyjyjoZ5GEQB6a5IpBeGdZzzDAW1WJ6
-	WHxRqLd3jXlabWfn/7efMJ4+xsJ6gt4bkMp8rJKGr0/xYi197OU5GI+h
-X-Gm-Gg: AZFdTZdfSfvuOmRZ+FLA3vGMrJRgFblUkGNeCjfepfZdAKUzRyOl8MP96oYg6NobH7n
-	QCxDTrgldOwVIGHBtAlvamU6Xo27nsYX1E8EcpJ8ktbRLr5m+4NW5wcDmvwEdjYncJY2d5oWpzU
-	LoWJtYVV2zCe3rdO8ksBmbQeebaaitOSdER0fE734rfOgVYG/uSkwgAsmoIAKLSeTpFMn/j14st
-	3Z+iiFYeg8v3djpR+GN8MUnPpAu30CD6vkbNQPzpmFrB1Lc912a/FPd/a3qMtj5lj2ug8ycyrhJ
-	RC7UV0/ddQMVUHsy+sCdyH4pE11Ztqtw9qkYOEt2D81UuWcej12nYdjRixgXQa0NNMdPrmE3r9I
-	PGsPxbXQGYH0wDp5SaBGPuY+VyzdBA8IpPLUwsA/xy1yhKA4cPFt8F8Eex4Jl0TW+2gyso2DowE
-	m/NJWCT6bZTtNsYl1qRTb8cALPmzCSUSEkEWY8Qvao1pYbD7u9PgDCjNPh0xonDj56Cq5evAXIR
-	lbeWit/qejNqJoYszYBxQrUp0PwE1koxO3j4Trwp57uexK0ZPITFXdvDPCo2QmMp2MiyKOG2ApL
-	LbPCqM2JeII5830fh6XPESJpnup8qwatHtMdgErBCi98NlwLcSOFnZdCqoaURMZjM/LlF33ng6C
-	ACRnXksjLrXci8t7ap+MEE63gDCmVmcHQy6Q=
-X-Received: by 2002:a05:600c:83ce:b0:4bd:9169:cfd4 with SMTP id 5b1f17b1804b1-4bdb2482114mr70752355e9.0.1797783775055;
-        Sun, 20 Dec 2026 08:22:55 -0800 (PST)
-Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32b42sm65961625e9.1.2026.12.20.08.22.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 20 Dec 2026 08:22:53 -0800 (PST)
-Message-ID: <6d756165-4d7a-4878-8be8-29d1b02fee0a@gmail.com>
-Date: Sun, 20 Dec 2026 18:22:51 +0200
+	by smtp.kernel.org (Postfix) with ESMTPS id 346DD1F000DA;
+	Sun, 20 Dec 2026 16:55:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797785756;
+	bh=/qyzAxBVW+bfMy+3Ohzc6qGV56v+wDyyffjdZXMZn/w=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=I99OWMAN9rdrkPebviSOjiprIqpUl65lhJEZ6YnoOazcf2gug5vfJ30HEqZoJbSZm
+	 6hp0J7/3yFm3OVoEMhI1PPqc4DVpplS9iTsR3j1jCoxZJd/Bs9RTR4MDAMqjNSBfap
+	 y+4D81DsGT3e5mYzs1E/EPpKdBR8+JI5tiUy6H+fYw3gBerckR4MW6d8qXxGHWCq6c
+	 0bXQX1Q0YGw7cSwK/8uFFqut/i1HcDTmM4yxxR7UVtuWur2NTlE0brc1sz3MLf2mRo
+	 QuU4OpeL0Q9ziT7LAzIgevItq1RlQbAR5gNrUAr3POzy7y1rd7ISUTa7zTa64HqRdS
+	 FxJ/mbaJxDVEg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8AB5755D64;
+	Sun, 20 Dec 2026 16:55:55 +0000 (UTC)
+From: Andrei-Lucian Bogza via B4 Relay <devnull+andreilucianbogza.gmail.com@kernel.org>
+Date: Sun, 20 Dec 2026 18:55:52 +0200
+Subject: [PATCH] power: supply: qcom_battmgr: Report charge capacity on
+ SM8350 and SM8550
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -91,21 +83,80 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] pmdomain: qcom: rpmhpd: Add Camano power domains
-From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
-To: Aditya Choudhury <mail@inferno0230.in>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Ulf Hansson <ulfh@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-pm@vger.kernel.org
-References: <20261214-camano-rpmhpd-v1-0-1bb34ea7914a@inferno0230.in>
- <d84755a6-9d1f-423b-8bd1-cefaeeef82f2@gmail.com>
-Content-Language: en-US
-In-Reply-To: <d84755a6-9d1f-423b-8bd1-cefaeeef82f2@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261220-fix-battmgr-units-v1-1-91214a32205f@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSwqEMBBF0a1IjbsgBnHgVqQH+VS0BGOTio0Q3
+ LtRhwfeuwWEEpPA0BRI9GfhLVa0nwbcbOJEyL4atNJ9q7XCwAdak/M6JdwjZ0FrQxe8603wCur
+ vl6iOnub4fS27XcjlOwTneQGsDafvdQAAAA==
+X-Change-ID: 20261220-fix-battmgr-units-bbf4fdc6afd0
+To: Sebastian Reichel <sre@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>, 
+ linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, 
+ Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797785755; l=1984;
+ i=andreilucianbogza@gmail.com; s=20261220; h=from:subject:message-id;
+ bh=vBX3ZihRs2A4xyw5F6+wpSfHTvCPKzPGT/wU9BxExPA=;
+ b=xt/Y8d82nae5Dws1/cxEtExGK2yistjURG2Xg17J6/bgBLHMd1QoHahPADqpTDVF5lF6gKCun
+ +iEAU9cm7coBNxG6At5uBxcctW95x19H6OUNmhcLn5lSDOpJ8QGR1ZV
+X-Developer-Key: i=andreilucianbogza@gmail.com; a=ed25519;
+ pk=gSjsIM/k6grqTsVb+qCdydHCwYH5Q8QbPmETmkF3BvE=
+X-Endpoint-Received: by B4 Relay for andreilucianbogza@gmail.com/20261220
+ with auth_id=1941
+X-Original-From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+Reply-To: andreilucianbogza@gmail.com
 Content-Transfer-Encoding: 7bit
 
-Sorry, this one was meant for the interconnect series and went to the
-wrong thread. Please ignore it; my reply above is the one for rpmhpd.
+From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+
+The SM8350 and SM8550 firmware reports the battery capacity in uAh
+through the BATT_CHG_FULL and BATT_CHG_FULL_DESIGN properties, and both
+variants list POWER_SUPPLY_PROP_CHARGE_FULL{,_DESIGN}. The unit is only
+ever set from the BATTMGR_BAT_INFO response, which is used on SC8280XP
+and X1E80100 alone, so on the other variants it stays at its zero value,
+QCOM_BATTMGR_UNIT_mWh. Reading charge_full or charge_full_design then
+always fails with -ENODATA.
+
+Set the unit to mAh for these variants at probe.
+
+Fixes: 29e8142b5623 ("power: supply: Introduce Qualcomm PMIC GLINK power supply")
+Signed-off-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+---
+This patch was prepared with the help of an AI coding assistant
+(Claude, from Anthropic), which wrote the change and the commit
+message and ran a W=1 build and checkpatch. Tested on the Motorola Edge
+50 Pro (SM7550, SM8550 battmgr variant): charge_full and
+charge_full_design report 4365000 uAh with it, and fail with -ENODATA
+without it. The SM8350 variant takes the same path but is not tested,
+I have no such device.
+---
+ drivers/power/supply/qcom_battmgr.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
+index 58e238e6fb2a..69dd4dabcbfa 100644
+--- a/drivers/power/supply/qcom_battmgr.c
++++ b/drivers/power/supply/qcom_battmgr.c
+@@ -1685,6 +1685,10 @@ static int qcom_battmgr_probe(struct auxiliary_device *adev,
+ 	else
+ 		battmgr->variant = QCOM_BATTMGR_SM8350;
+ 
++	if (battmgr->variant == QCOM_BATTMGR_SM8350 ||
++	    battmgr->variant == QCOM_BATTMGR_SM8550)
++		battmgr->unit = QCOM_BATTMGR_UNIT_mAh;
++
+ 	ret = qcom_battmgr_charge_control_thresholds_init(battmgr);
+ 	if (ret < 0)
+ 		return dev_err_probe(dev, ret,
+
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261220-fix-battmgr-units-bbf4fdc6afd0
+
+Best regards,
+--  
+Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+
+
