@@ -1,92 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797770410;
-	b=W8dbEoke9mi6imiqkwIaGxJYyUy8gZIg4Nl0S60wINqt7phhsN1SwOywx4Vqj2/I5WKf
-	 zFTo6AdNfWoRXmiIWATezoSAS3Spt3sUA1mOBcORaOH7ueAfxQ/cTSCJvLAjDZMIuKjbj
-	 qjgbrIwbnA/4YMgXPNhp29t38R0ht98n3smQjuSzA+DG9RAHoUHva8V97tRp1ChtYej+5
-	 a6XLsJlQb8cG1F03anyMKlaaNuBZ/VuEMumv7M+RWf5J9an+ir/wJuDCDsrzfajXrTnWd
-	 HB6NydxNO3OUvLyvaVVmVEuDJaT3uGYE7vKxmlJt7p+TjteRc5oHDu2KFO2JLPLDutg==
+	t=1797770559;
+	b=iB2xpdQt0wsGYCpWCKRFezai0i3lS1zrK5S2w/isYlefGQ74fI3f+6lWJmR1kml8uhy0
+	 /jtycdThsMxrzMUKskWIa9nr0OMBrSe+sV6yCgHG6dHxkpJexah8B+lZWOlKvyTgWqOkb
+	 0kNJKLtqh27aAhfBEY0sofcX+tyc2XqZjzNcyaAYY2YXtrKcr3hXP1iqyRf/a/z36soev
+	 v+oD/GAsAKl7ldETYAESy5FlnNhHruHTikbwrEch30Z0beyqhk6t5lgGhhJchxOq1R98j
+	 3jveWdhpGUvMXHO2+pWAfwbHD/1090yCc1RlA+uis7xhYYOZ9KHzaYYyZHGE5XBxLCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797770410;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797770559;
 	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=9Vyu+u7iP8KH+nUdoyI/aiJ0JPKYpVcYNs1kD7wh47w=;
-	b=GEoz8lrs+pv4E23OGioDUe0UrcCUa6/X8pAcCLdlN9fO7jcDiQDGxbjCCKpRciANG+5Y
-	 mJJCQnVg4/+0zYwIZRBCGQyIk92Yn7rr0IMBdbG0RQaHmthjE5qQ7WAqSwTSNEtkL0ETa
-	 7ro2lNSOd4tTLSahkYe4ezD7Bt8bZfxFmG5K/BmPu1PnrSziX3HtIhMvXtXhhQe0URo0Q
-	 xmlPu2tNSTQ52F0IdUt5Z+0TNdRT+V1Yy2Q3hALamKODIl0I/wAhlmYcfqiBnSChqtalZ
-	 Jm+JW5WUEKPszsra286AGZwbQPeV732W7ZL/JfQ7rbS849tuR8MyBQg3qGCgp16cfBw==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:User-Agent;
+	bh=OCNSeXSJpTzsYmLHQZ1PdKZ+U8qelSuIOv7kTHG2eCQ=;
+	b=gQn8O6YOELbOIB7t0xNtS/FI1thNJnI2OwqpoK+SruBqAaeaRdhoRJa85f1wqlYtKNMU
+	 B2fIXF3NjFr54164KssvoXP7/coSATLKypGahLALLPG03TDYCTNyc8BrSCEM3cyW/FcU7
+	 vdneXbgpuPhkz6SfjnGHIm2syl8y+r0UZzRqJBJL8qykXTfCEwJIsKtfNqmiJ+83j8LBj
+	 eVjZAuemjPP+fUbTDIeY+2ElfD3HQ1ZyUl2YZZdpsh470Romq7NoRJuNjp0TpPd+lrCH7
+	 3wHzJEGxqD+nh//Q6wDpV5NmAQ7RtwYs6H/ZNyDZUk+U/7V8E4WmESsMMLDyEc95Vyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1e0+WHK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQNLih8S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB585606A31A;
-	Sun, 20 Dec 2026 12:40:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 424DC606A31A;
+	Sun, 20 Dec 2026 12:42:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1e0+WHK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3885C1F000DE;
-	Sun, 20 Dec 2026 12:40:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQNLih8S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE8BC1F000D9;
+	Sun, 20 Dec 2026 12:42:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797770409;
-	bh=9Vyu+u7iP8KH+nUdoyI/aiJ0JPKYpVcYNs1kD7wh47w=;
+	s=k20260515; t=1797770558;
+	bh=OCNSeXSJpTzsYmLHQZ1PdKZ+U8qelSuIOv7kTHG2eCQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=U1e0+WHKQIaWECUunfjHzO3ip+tB5K1BRBjR8a00w2jXYAUR4o2Ygw3ptbWAuj5Af
-	 TItYLLzql0i3UbxmzEAKUCgvgtk7rWo+G1Rtoqy/nsLgPDfYQAqUkYBEsxxjfiZDrP
-	 pRxzKsP5fgcP7ykEXDjc7tKIVx105MI1fOXGvahcPqi8YPSU8VRK2PdkOKR5J0WxxR
-	 1TvP40Nn+QW6CrUfimiU8/753UUXqdYMF50Q8mXWsjTprx9CoHdfVTTghxlDR+G6ng
-	 zX0KDPAzF8Pwr50tBB5jApq4wsCRL5tPIxyQvse61Y/umtO4+w/gUuww7jBWy9M7f9
-	 ca4ywQg9hUHLg==
-Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
-	id 31AF539951AE; Sun, 20 Dec 2026 12:40:07 +0000 (GMT)
-Date: Sun, 20 Dec 2026 12:40:07 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Jordan Crouse <jordan@cosmicpenguin.net>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	Jon Hunter <jonathanh@nvidia.com>,
-	Romain Gantois <romain.gantois@bootlin.com>,
-	Robert Marko <robimarko@gmail.com>,
-	Bjorn Andersson <andersson@kernel.org>, Lee Jones <lee@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
-	Ilia Lin <ilia.lin@kernel.org>,
-	Harry Austen <hpausten@protonmail.com>,
-	Yassine Oudjana <y.oudjana@protonmail.com>,
-	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
-	mfd@lists.linux.dev, linux-clk@vger.kernel.org,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Subject: Re: [PATCH v16 00/70] Qualcomm CPR3/CPR4/CPRh support for MSM8996,
- MSM8998 and SDM630/660
-Message-ID: <ed9c16c1-57eb-4e52-9226-91524575b4fb@sirena.org.uk>
-References: <20261219-cpr3-gfx-v16-0-1c47a84870e3@oss.qualcomm.com>
+	b=OQNLih8Sc2Xaw7VDRMYK4FMTgngNlEm5oeZ5Vt0pHBxl+BduYMePUDy3buhwbU5YV
+	 U1f+DOSWISH5kHOkxqab4DqvQQIPTsfLoYsrtPe9T49YeNuYVOVCMvF4N2tYaV4hrS
+	 szya7thmvPJeC/A25A18cUieaQOQAg7boI68h/IaelNte+ukjR4IKWKO9v8PrJyjPz
+	 JSKtdJYytmFIAj4EKmtROoB+7RXRAS4WML9wN7/d1XZhXRX2qsurFjGem2oY1VN76/
+	 p9Fi0XEqFAHv9S0DudDAUx0sL9oPj9z926gE5n5YWMMaX5q79ijazadvwPDE8Zgq2X
+	 eDKbVMRMeJSWA==
+Received: by pali.im (Postfix)
+	id 733754C3; Sun, 20 Dec 2026 13:42:35 +0100 (CET)
+Date: Sun, 20 Dec 2026 13:42:35 +0100
+From: Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>
+To: Michael Auer <mick@yoxcu.de>
+Cc: Sebastian Reichel <sre@kernel.org>, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/3] power: supply: bq27xxx: retry a failed register read
+ once
+Message-ID: <20261220124235.ltozjuspsesmc2ep@pali>
+References: <20261121204137.848173-1-mick@yoxcu.de>
+ <20261121204137.848173-3-mick@yoxcu.de>
+ <20261122120341.runjq4rjjgvob5y6@pali>
+ <20261122201650.1155371-1-mick@yoxcu.de>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -96,37 +63,55 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="iUZkZJhgmaUsmEHh"
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261219-cpr3-gfx-v16-0-1c47a84870e3@oss.qualcomm.com>
-X-Cookie: Phasers locked on target, Captain.
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261122201650.1155371-1-mick@yoxcu.de>
+User-Agent: NeoMutt/20180716
 
+On Sunday 22 November 2026 21:16:46 Michael Auer wrote:
+> Hi Pali,
+> 
+> On Sun, Nov 22, 2026 at 01:03:41PM +0100, Pali Rohár wrote:
+> > So... should not be there rather a resume hook in the driver which waits
+> > until the battery is ready (instead of adding retires on many places in
+> > the driver)?
+> 
+> Thanks for looking at it.
+> 
+> The read that fails is the first one after resume: the flags read of
+> the update that bq27xxx_battery_resume() queues without a delay. The
+> OnePlus vendor driver waits 1 s after resume before it reads the
+> gauge, so a delay there would probably avoid it too.
+> 
+> What I do not know is how long the gauge needs. It failed in about 1
+> of 350 resumes, and the NAK is the only sign, so I could not measure
+> it. A fixed delay would be a guess, the retry does not depend on one.
+> The retry is in one place, bq27xxx_read(), which all register reads go
+> through.
+> 
+> For v2 I can either delay the update queued at resume (for example by
+> 1 s) instead of the retry, or do both. Which do you prefer? I will
+> also log on the phone when the retry fires, which should show how long
+> the gauge is not ready after resume.
+> 
+> Michael
 
---iUZkZJhgmaUsmEHh
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+I think that it would be needed to first understand what is happening
+there. Do you have any access to vendor datasheets or erratas? Because
+such thing if is implemented in vendor driver is often a well-known
+issue which vendor already analyzed and wrote some errata description
+for it. I know that it is hard and I have lot of experience wit it,
+but it would be a good thing to try contacting vendor for details.
 
-On Sat, Dec 19, 2026 at 01:04:44AM +0200, Dmitry Baryshkov wrote:
-> The CPU and GPU rails of MSM8996, MSM8998 and SDM630/660 are factory
-> characterised, but upstream ignores those fuses. The rails run at
-> board-fixed voltages chosen to be safe for the worst part, or, on
-> MSM8998 and SDM630/660, the CPUs never leave the frequency the
+You could also try measure how long it take normal read in average and
+how it takes the successful one immediately after resume. If the
+successful one after resume took longer then we would know that device
+is waking up and from more measurement we could try to calculate how
+long it takes.
 
-This series is absurdly large and covers many different subsystems,
-please split it up somehow (eg, by subsystem) rather than submitting it
-all in one go, that's too much to digest and the cross tree issues alone
-are really going to slow everything down.
-
---iUZkZJhgmaUsmEHh
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCayfMpwAKCRAv73Ows9A4
-iT8mAQCKtJkw24aOXLTIybWxmokpkCVXWxvkXm6KWy9vEhMIqgEA2kJRiSnzwSlj
-xswkHgJ3WT82qR2E4CuAVSFimo8Hcwo=
-=tiSv
------END PGP SIGNATURE-----
-
---iUZkZJhgmaUsmEHh--
+I think that it is better to set delay in resume hook, maybe with some
+repeated reads instead of normal sleep, so we could finish the resume
+hook when we know that device is up; and no need to wait whole 1s if it
+is not required... But all this is just a guess, the info from vendor
+would be really useful here.
