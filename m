@@ -1,55 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797729388;
-	b=E830Qx9eemxMb09d9uI5hQiQLG/0p6DzDPNBtvyVZVlKmONuA9lzVxHa7wQuLv1t1BFE
-	 FfHZWuQ/WuvzN9MZi5hhsJWDArRpSc3qEY5uwCJgqKXZRLMPRglFHQZID2JwXwZCYMyL4
-	 nN29lZrse4MEJUL5/8OzUXX2IlwX3P/k12anCMBD/gu9OGtf8K47c/iVh24esTIU+I0JY
-	 38k2v0Z4gh+BZBbYtu+a1gGyN2nmVdtLAEHZCQgHrkCZpUfu6NGpZ8YlBvrGglQg9pAwr
-	 Iz+HQTxBAUjMIVxiQpsDLDglGcNBUbDqQnPA0pycCWeiByFoOthbBR/IdH8pBDK0UDw==
+	t=1797730225;
+	b=p6SSclVaIVMbq0Cb+bZaf8GQo7ZOkPXvxrGHou2rMeB2VNUjWX2vRAXjTzmVXCuV7tzZ
+	 RK9rNAvCnmuS86MiuBwInJ2uOHMKjzthvvmWimW2HPiyGIZcJypiv+lHw2gT/F1CgYWWk
+	 UKr4saY49QRkSc3brOV9F+I906phW3f8cBvYAX0p4vZ20QqEDP661qOxZ3ectE6wInov+
+	 247GugrbI0l0OWdboey4fggSMdkhwFMfGYGRtY3eR3j6svyJb5ojkXWgdXBQGFnxkj9Ts
+	 B+49TpFi2KAqmBeYwETLDXC3+Qx+fprO9FSDMTIQuYMxe3GoEeBxc6h+PHfwzAuhCtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797729388;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Content-Language:To:From:Subject:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/JBAMOYFYmDTMJpKb9OGGq9Xhc1gQvV/YYZ4eQwsxTg=;
-	b=H94hk8xXrTVI9bGMEckDQd+mqBJEBtg4fjawp+g+bXfOq4VvhyNb27yCZ8akZri3OBou
-	 cv+NHsIM2xD4tlM+5R0+NNr4L5WTMOJimvR7mHDqtpD3tD/iJe4VQoWbF9ttfgCfKlwZW
-	 eyCwonBMJfLsinVl+PKWaMn6ns96fsSFksmGmNPJ+ruAwji/bXGMHVZ2QO8sPGqfkaoB1
-	 ujdP/vSl6kuslBCc74NA89HI9wbRpLKgQAyEvPunyKUEpC26gAvOh40Z89Ar+TTzr3j7z
-	 NzUoWfEbaRnjZJrjPGztt1OOgs4UGfMtGCmT2wVDnl4ZnjfDTN/rPIR1mcoMyTcrISQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797730225;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=wI5HsuOD4QyCHqwYu9VJTXGfI45M/ps/LT54B5bQ66A=;
+	b=1qYf95AhXdvhAeeYeJJQeRyQD/6W2DAxI7Ci00yy1s9weJaL5dUuEguwdYClVR9ytLie
+	 NyoN//eiWXa5txOb9bY/m2qE+cORVudrt3PioaZo4f/cK0em0g/4P0dcLvnGIqMlLkTyL
+	 UHlENZLzDDhjsalzUJzpCFQlV7iIlBupRHQ+AiB9pNYsi2RzknRSdX30ULpzU0pHAmXHr
+	 O0NikIK5NW/sbpTGOsJebqC+S0XJy0UZf4B9lSDc8ybT19blzKH79ckzXZlLc+sIH9wDo
+	 nP6+IwCtFeBMCzow7G87/zvMUQ2XmH99NTLtDXcImBtSNi6KYOhoylfDz5k3VQTWfGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b="0mPfD6/J";
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EreJKwiG;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B6A3606A32F;
-	Sun, 20 Dec 2026 01:16:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B6A3606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F73D606A333
+	for <linux-pm@vger.kernel.org>; Sun, 20 Dec 2026 01:30:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F73D606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=0mPfD6/J
-Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id C8809534012A;
-	Sun, 20 Dec 2026 02:16:24 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1797729384;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:autocrypt:autocrypt;
-	bh=/JBAMOYFYmDTMJpKb9OGGq9Xhc1gQvV/YYZ4eQwsxTg=;
-	b=0mPfD6/Jwghi2UAgn06MtO/+dLJq9LqjmUV9A553YAVl72PXCv5yuPoU4MydsFiCrRe9Hs
-	snQIjBZBl9FlUjfab07cNSMiLcSH9/Pg/RrSl1Cnefk8oEew4LoV2DQ1SJ7Ims8MqxyBKN
-	seqZq2sNlUyigjC52J2I16qiZMURf8c=
-Message-ID: <f5a7e1bc-bad8-4c3f-a83e-c11a638834ee@ixit.cz>
-Date: Sun, 20 Dec 2026 02:16:22 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EreJKwiG
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so1669146a91.0
+        for <linux-pm@vger.kernel.org>; Sat, 19 Dec 2026 17:30:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797730225; x=1798335025; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wI5HsuOD4QyCHqwYu9VJTXGfI45M/ps/LT54B5bQ66A=;
+        b=EreJKwiGN7FQZxbtMJ7m8eA2jvLzt5a7UiME8vfCMLvEChNl/+74SbvA8JqPJ/998s
+         uw8p8lHFRSQwGfX/oXELYEkT/iMv+9ZN3stGu6Jr+0V5zIR7iPI125BXpA5QfEDqd8i4
+         EIqC4WDwGhLkAG8J1bc0g/XhOWvLNz/v8FuJ+9+P/oq+sAMkgtrEtUfVGEIasf5NMmgh
+         QcSwof3ETvKiQV3XWJzbdSC2ACBW5SVu8x4p0O0JYznDPFBzVDUEW3tMtj92i71Ysz8q
+         RGqmuuEgdNoreZcVUYAHZxxry9HYrPBgeAeqZQZ6d1C7IhjqhkdC26jqxZxY36flPmVR
+         wjkg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797730225; x=1798335025;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wI5HsuOD4QyCHqwYu9VJTXGfI45M/ps/LT54B5bQ66A=;
+        b=P+Ahxy4tmiYNljzoatHvAhpZvPX54KEICfzeChyf+PUN4S3RAM9ZjVAMkyaa7g0pFH
+         CC5+nUbj2bgVXcXb/HXW6QXLX18HVvqzyzk7CpFRYBEiGvmS6IGfSpAhS56dKaeVDg4J
+         tKebyaODkkZoO+JGGppCLCAS4wEkHf960/SAR8+LWC2YP9i3+tpIBPoeg+sm7f+CBDSv
+         Z9Ysm3wkdSoqDx+S4sWLMv7lRq3IWYgoWDWvRrgA/9qIA1aGWeijTG1OhLhdKNfMeoZV
+         /wbNxH3PWu41E6Hf0bthKZeZJKzCYqPwwUPRmHJZe5H21nAzg45XVUyHcaG/5yOIwFwn
+         CucQ==
+X-Forwarded-Encrypted: i=1; AL+hErEyuHcmZ4cLEZPKrt3asNdT4fPjPsXG/vOfC4pmABb7aNUOWchjMuYYRPSkhxy7Z2iNAs5U6H0Ufw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE9QiFOllh9J8+T+893PPwmNiWErxZ0w8BQQQisabDMvuCU9v4i
+	6Kmrdew80w4k16N9Ad8UoRRW74obzBCOy5vMwSpDuEEMyaNsqk8kVY1g
+X-Gm-Gg: AZFdTZfDUEiZ2Uie6oHu9GQTo19rvaWQ7PPQFfc9CCSmqurvR6I6CXO/wFmx5ow260v
+	+5rjBnfSiiosq8AzIAwIhRYpWC+tX5FxFXFoZTMXUqJBW0+gQWOpq7rFLF3HyE4d13SQGpdQnbm
+	Xbl+JmE4YDf+mcuUQ8NOCsOmD4nlkqoDAQ6Rtb6KITkLO32orbG3VQ4So7tKvFi1VlK7Fs9K0Gg
+	aTiVa88rSUx2u6m3zc9nxglZcxyN+Ori6O+zcA+ZnXYLsbOdnGjk7wduhWTwmAh6mVj7L7NqHkd
+	zRGZjyoOntP1ZnK6fsyqDxyzqsm1dsCgUs2yoejLN7OQX847iaMTMb1X6AgeAaTNmI4EtPGoRii
+	rILEZq83nj2JMAkqcBvf7xtUS0oYOYJmAVq7zkRefGZPdV5DgBJ15pSG3gEgbXGGxKM5a8xhFKz
+	hOjtnV6tyiQNn39fUi8i4IJCSxHOfTsmuYh/aM6pNTExomQ4zto8T13NeyRV5DxPdouV/GVvwj4
+	r6eiFa4H7PW8HSD+4BUm8a1o4dUd5JQF1LyJ6IyECF/qWcjacp4N8wurRK75mhcbte5oVGIp/9d
+	uKUefosbn+sIYykQy5/aXsywQnsYi4DPT8mHN8leY8AtIq6ek/tsOg2V55szj/wYAZqw/iDUvYN
+	HQD2TZbMTQqGuhX25+sdH2alfRMgwZvUvkn7k492e2CdLi31WcxMXJuW6OcuzE4K04qwvx1ZXfg
+	pkmZL3J36SzHIFc6gUl5bOvrf8mVL5N1hq1lHdDWAN9A0H5XeaLawgz3xcoCypQhYFK3KHcAbFF
+	nS3ZL4VzA==
+X-Received: by 2002:a17:90b:2fc8:b0:3b3:c675:d923 with SMTP id 98e67ed59e1d1-3b9b6915d41mr2196298a91.28.1797730224756;
+        Sat, 19 Dec 2026 17:30:24 -0800 (PST)
+Received: from localhost (c-76-105-152-216.hsd1.or.comcast.net. [76.105.152.216])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d08f7c0sm2368839a12.1.2026.12.19.17.30.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 17:30:24 -0800 (PST)
+From: Bruce Robertson <brucer42@gmail.com>
+To: Patrick Fischer <admin@tsv-stahl-riesa.de>
+Cc: Sebastian Reichel <sre@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	David Heidelberg <david@ixit.cz>,
+	Dmitry Osipenko <digetx@gmail.com>,
+	Svyatoslav Ryhel <clamor95@gmail.com>,
+	=?UTF-8?q?Martin=20J=C3=BCcker?= <martin.juecker@gmail.com>,
+	Mithil Bavishi <bavishimithil@gmail.com>,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/3] power: supply: smb347: Set the USB input current limit from APSD
+Date: Sat, 19 Dec 2026 17:30:21 -0800
+Message-ID: <20261220013021.59268-1-brucer42@gmail.com>
+X-Mailer: git-send-email 2.44.0
+In-Reply-To: <20261121-upstream-smb347-apsd-v1-0-ca46b92bfd44@tsv-stahl-riesa.de>
+References: <20261121-upstream-smb347-apsd-v1-0-ca46b92bfd44@tsv-stahl-riesa.de>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,68 +110,44 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US, cs-CZ
-To: Sebastian Reichel <sre@kernel.org>, linux-pm@vger.kernel.org,
- phone-devel <phone-devel@vger.kernel.org>
-From: David Heidelberg <david@ixit.cz>
-Subject: Drop POWER_SUPPLY_PROP_AUTHENTIC ?
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-I noticed that POWER_SUPPLY_PROP_AUTHENTIC, which was introduced in 2012, 
-appears to be completely unused. UPower doesn't read it either.
+On Sat, Nov 21, 2026 at 10:30:19 +0100, Patrick Fischer wrote:
+> Bruce Robertson posted an RFC for a Rust SMB347 driver [2], which does
+> not handle interrupts or USB OTG yet. This series is for the existing C
+> driver; I am happy to test the Rust driver on the Nexus 7 as well.
 
-I have a use case where I need to report that a battery is non-authentic, but 
-I'm not sure whether this property is the right way to do it.
+Yes, please, and thank you for offering. Sorry for the slow answer.
+Everything I have run so far is against i2c-stub, so a real SMB347 on
+a real adapter is exactly what is missing.
 
-We have various components, such as displays, panels, batteries, etc., that can 
-be non-authentic. It would be useful to expose this information to userspace.
+Where it stands: the driver is still small. It binds, registers
+"smb347-mains" and reports status, online and charge type; no
+interrupts, no OTG, and it does not write the configuration. So the
+useful test on the Nexus 7 is modest: does it probe on Tegra 3, and do
+those three properties agree with what the C driver reports for the
+same cable. It binds the same compatible, so it is one driver or the
+other per boot.
 
-What do you think? Is this something we should support, and would 
-POWER_SUPPLY_PROP_AUTHENTIC be the right approach?
+The current code is here, with the patches under
+patches-v7.4-rc4-smbus-io/:
 
-David
+  https://github.com/brucer42/rust-smb347
+
+It sits on v7.4-rc4 plus the first two patches of the I2C SMBus
+I/O-backend series [3], which it now uses for register access. I
+built the July version for ARMv7 but not this one yet. Let me redo
+that build first so I am not handing you something untested on your
+architecture; I will reply here when it is done.
+
+> Is someone able to check the meaning of the remaining STAT_D values
+> on SMB345/SMB358?
+
+I wrote the original driver from the SMB347 datasheet and am looking
+for my copy. If I find it I will check your STAT_D and APSD bits
+against it for the SMB347. I never had the SMB345 or SMB358
+documents, so I cannot help with those.
+
+Bruce
+
+[3] https://lore.kernel.org/all/20261201165508.39336-1-muchamadcoirulanwar@gmail.com/
