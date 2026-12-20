@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797779144;
-	b=rAaj/KcMoj1wEHxFWjvmRzhVfEu3NJo7frMDxEaJ5nxxGaZbXaBX1mZLPuS5uj+724xV
-	 yeZlJswfdHSPbF6jUXzqAFBHsPXMoe278v6B3PbGHq+CyAyOWg+T4ATavgNgSXxlLb/dH
-	 NmrVTlgBmXkjp0rw9dfr+kjVq2OiI5VjKomQ3MDGlBNfNuo3Qz3rqMFBc55meNNkwfv4l
-	 vHUQwudnazRfKdCEMb6mNFU6jLUT5r5zyLIynCqLrs4MUSZ4VBz0wDe6wjtw649aWE+ai
-	 +DDB3b1gQz0n+62tuLhloNJaZe+Oc0B6dz++U9OPUj5ZIttqyjRmTO+zmcI+yeuLrSA==
+	t=1797779544;
+	b=IB/rejCBBri1rsYPqvMncxbhbZ2SCjYIHpesiiOjGUzDjU3DH1WAKf511Zd4VH8hk1kA
+	 kcPrLSSAPexPGmOYSVi73E8wlMFO1aL0Ud6l3JuMIGDGVcO8cykGpnNVf4I5goW351z6L
+	 eGlmG3b9MSA74AxxFd3eO5L8gfbnuWyeICt50b7O1DUOzC5WlqG61Otghkq9NH2CWoLbA
+	 G0OHvZxC2p3cdEB3RGCsidRcSaAw8IOXu76r0Mq8JxzXby/KqcPWlTKERD9m1Mn+F9jGh
+	 8M8Ev2XC7aYzOHghSKoLU6fiGlhDsOPVXtMdXCYf3WjWM1+YNLaz1Y9fWLRhrpkkR6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797779144;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797779544;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=yhTcsTDAi5r99Aq5Iw0ADARxq1V5kvTcHMvoVC3mWLo=;
-	b=32Rx7kCs8OttvMP8yecUniDRSNtdnrZfm+NRja7Mf8Q1D+H36AvChpGSeL7vfr8B3p4a
-	 Jr4d47PsG9ZLYsoSMPW4IYTxlimP1wCZBMZcqK+kezGbN/uZiSMrszRcWjc8jvjwPlQhv
-	 wA+A0z/HIJ96B/7Df/x6hhKz265SPAFiMiCJ8CI4e9nRXasKvuAkQfMHC2LJte9U/e4wH
-	 Oh42h8Gppe1Xz7E/cVxw45HjB3T8WT9mzFaxeSVZQGxEGYMOoRfjQoMtCeSK+RyJhEof3
-	 SdUsrZQSv56svtodTo79V2EDPLxtDatKOJX7I1yHB2XfkqacqOZbGMDo4DF8J1eUS7g==
+	bh=L2dBzxCJT2h/J1hiSOjH7FCODPrWPMAcZQt+5kj3IqM=;
+	b=2hlNEWcVldzULFg0ZldgJeDqbv881sLYm2N505Hz9miXLYyHPK9eBjO6tWfRcvDxlAkW
+	 NwkguzvabgdRl2yUIRdjkBqdAm8u4v9zUZTP5EFUKg0jR84ubcx3XX9HCaSoUZEZB42ml
+	 BxsIXrRDtZNOFJIby3VWUmBOfwG+TnJeN3Xje833jVq0d7fqhKm3MXgBvwlG+04BwzMbD
+	 JqIuVISgrqely479Vh2C85FhdCu5RvEDkgh0w3j+cBEuxLZpxsMnQ9qTGNYaTuGVTgtRf
+	 iMsbIkHfHJ4RwTwCbWLmRCxi6IL1zQcXTZtYpRK8EtMAtzphnlI87Hn25w4yJIg7oiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gkJ/tz8N";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wy5XV2uS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BB1F606A31A
-	for <linux-pm@vger.kernel.org>; Sun, 20 Dec 2026 15:05:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BF40606A31A;
+	Sun, 20 Dec 2026 15:12:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gkJ/tz8N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2A151F000D9;
-	Sun, 20 Dec 2026 15:05:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wy5XV2uS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 749311F000D9;
+	Sun, 20 Dec 2026 15:12:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797779144;
-	bh=yhTcsTDAi5r99Aq5Iw0ADARxq1V5kvTcHMvoVC3mWLo=;
+	s=k20260515; t=1797779544;
+	bh=L2dBzxCJT2h/J1hiSOjH7FCODPrWPMAcZQt+5kj3IqM=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=gkJ/tz8NTG4OHU0JQ0pFYECz8xW+gLJWXsTJIw8Tr4KD51qhHi+hv2xIcDyQSJMFH
-	 6Kib6bkKXyIBrRhK5aXfdGjo/pAww0Fy5LZfpHBe2kY/d1842Mae89h/9VJB2+6BKZ
-	 l3hDqZED0F5EO2uU63NRCTff2e9VM8a0UygXHzaqpGi6CE6de1R9+INaDxgnIDDIX2
-	 W0/nasIJdSxVOET8TEk+3sCQz0qZEFpTjU6HMebF6KGfOgg3k0uLKkHb9/JPF+rjsf
-	 1aymVRriqw77d6l3gdhZswkT51IkxRGlxWP8WVf+Sb3MaMn9QVpSoTTesfrY+NBUPx
-	 ig9jmVi2GSm0g==
-Message-ID: <1c59ce50-9e04-4769-a73b-c5b733b6ca6f@kernel.org>
-Date: Sun, 20 Dec 2026 09:05:41 -0600
+	b=Wy5XV2uShzbB3qN+sdzu3F4DSnnAwWYTPrM3e57JoP00SrOW9w1mn8AkdU2vuOX6e
+	 Z1vOmAyB3BD2MrQmD0iv3TJFXsdy8zDD9TpWxY0bf/yV2XFFgsTtgkqZwkmAzC03IJ
+	 H2yQk9IdBn9USa3S11cQcYfNvdu037xdJgCq+0vXz2rtlnRF8SKGljIPhB2A4mJDXN
+	 3KsAAiai95/HxJTKmc2NcWIaG1qiK21TrDsGOVjX6ZPNUy3WB2ZK7R/r/wNqZzbmo3
+	 qAiEAJknhCm/fGjqhYrnQfqwIJGiOjlMAWGwZfB1osXBjrooFkHR7oOE4RoMUuFS9K
+	 w74cKUcBiMOBQ==
+Message-ID: <e7af9d05-25bc-42c5-acfc-115259d36e69@kernel.org>
+Date: Sun, 20 Dec 2026 09:12:21 -0600
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -52,56 +52,64 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [BUG] Dell Inspiron 15 3535 (Ryzen 5 7520U): s2idle hangs at
- suspend entry; 98% HW sleep only with C3 enabled
+Subject: Re: [PATCH] cpufreq/amd-pstate: Add EPP tuning value for 0x1a/0xdc
 Content-Language: en-US
-To: Vishal Sodmise <vishalsodmise@gmail.com>, linux-pm@vger.kernel.org
-Cc: latform-driver-x86@vger.kernel.org
-References: <CAB8USEcujXrVec+vEdBZOW-2fjQ6=cbuORH+GEAK8KBqYzCneg@mail.gmail.com>
+To: Vishal Badole <Vishal.Badole@amd.com>
+Cc: Jagadish.Hadimani@amd.com, Rajesh1.Kumar@amd.com, ray.huang@amd.com,
+ rafael@kernel.org, viresh.kumar@linaro.org, perry.yuan@amd.com,
+ kprateek.nayak@amd.com, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261219033537.2821602-1-Vishal.Badole@amd.com>
 From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <CAB8USEcujXrVec+vEdBZOW-2fjQ6=cbuORH+GEAK8KBqYzCneg@mail.gmail.com>
+In-Reply-To: <20261219033537.2821602-1-Vishal.Badole@amd.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/20/26 08:17, Vishal Sodmise wrote:
-> Hello,
-> 
-> I am reporting an intermittent s2idle hang on a Dell Inspiron 15 3535
-> (AMD Ryzen 5 7520U, Mendocino). Full details and logs are in this issue:
-> 
->   https://gitlab.freedesktop.org/drm/amd/-/work_items/6331
-> 
-> Summary:
-> 
-> - Only s2idle is available (/sys/power/mem_sleep shows [s2idle]).
-> - With CPU idle state C3 enabled, amd-s2idle reports 85-99% hardware
->    sleep, but suspend hangs intermittently at suspend entry. The screen
->    stays black, the power button does not wake the machine, and the
->    journal ends at "PM: suspend entry (s2idle)" with no further messages.
-> - With C3 disabled (cpuidle/state3/disable = 1), suspend never hangs,
->    but hardware sleep is 0.00%.
-> - Sleep works on Windows on the same machine (reported by the owner).
-> 
-> Systems and versions: BIOS 1.28.0 and 1.32.0; Fedora 44, kernels 7.2.11,
-> 7.2.15, 7.3.6 and 7.3.9.
-> 
-> Tested without a fix:
-> - external USB devices unplugged
-> - Wi-Fi driver (rtw88_8821ce) unloaded
-> - pm_debug_messages on, RTC wake alarm armed
-> - amdgpu.dcdebugmask=0x600, iommu=pt, without amd_pstate=passive
-> - pm_test at devices, platform, processors and core: 15 cycles each,
->    no freeze
-> 
-> I do not know whether the hang is in firmware, amd_pmc, or the CPU idle
-> path. I am happy to run further tests or collect more logs if that
-> helps.
-> 
-> Thank you,
-> Vishal.
 
-There is likely nothing wrong with the CPU idle itself.  Rather the CPU 
-being in C3 is a requirement for hardware sleep.  So if you block it you 
-can never get hardware sleep.
 
-This is most likely a firmware bug, but we can discuss it in the issue.
+On 12/18/26 21:35, Vishal Badole wrote:
+> SoC 0x1A/0xDC needs different tuning values than other Zen 6 SoC.
+> 
+> Signed-off-by: Vishal Badole <Vishal.Badole@amd.com>
+
+Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+
+I'll add this to bleeding-edge and it will be 7.6-rc1 material.
+
+> ---
+>   drivers/cpufreq/amd-pstate.c | 16 ++++++++++++++++
+>   1 file changed, 16 insertions(+)
+> 
+> diff --git a/drivers/cpufreq/amd-pstate.c b/drivers/cpufreq/amd-pstate.c
+> index 230eeb44958c..acc8419c641c 100644
+> --- a/drivers/cpufreq/amd-pstate.c
+> +++ b/drivers/cpufreq/amd-pstate.c
+> @@ -227,11 +227,27 @@ static const struct amd_pstate_epp_soc epp_soc_zen6_client __initconst = {
+>   	},
+>   };
+>   
+> +static const struct amd_pstate_epp_soc epp_soc_zen6_dc __initconst = {
+> +	.efficiency_core  = {
+> +				.performance = 64,
+> +				.balance_performance = 64,
+> +				.balance_power = 64,
+> +				.power = 115
+> +	},
+> +	.low_power_core  = {
+> +				.performance = 64,
+> +				.balance_performance = 64,
+> +				.balance_power = 115,
+> +				.power = 115,
+> +	},
+> +};
+> +
+>   static const struct x86_cpu_id amd_pstate_epp_soc_ids[] __initconst = {
+>   	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x1A, 0x80, &epp_soc_zen6_client),
+>   	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x1A, 0x81, &epp_soc_zen6_client),
+>   	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x1A, 0x84, &epp_soc_zen6_client),
+>   	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x1A, 0x85, &epp_soc_zen6_client),
+> +	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x1A, 0xdc, &epp_soc_zen6_dc),
+>   	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x1A, 0xe0, &epp_soc_zen6_client),
+>   	{}
+>   };
+
