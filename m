@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797792935;
-	b=a5kUhl7V5nojvJIPIl1s+a873ehimpyqAx2tIoXDBXmNQbcImrkQbIfJskmKg1c6ATAA
-	 2u4uTD75jJ+NzaTXcr37Fq2SUkRzQllIUGQwWPIZO+1lRuAEQECimg/CFfy4J+FAjxRJh
-	 cC2gbV0U0xGoTm29ta13VvhMyxK79FNyAls7FQM3Z87XuxD+DxC49lTsF3CEJCOTSHuOG
-	 G7o/Ztls6SQLOoQGnVn1YSu/8vTmOeqyCWZ0NIqO3yy6tmaHD2d2pEyqU9BTyqqW040fN
-	 ceyhnt3oT/BIbqgq/V7/OfkxSBL/yXFvylKHQAUtN12fWOvD+yl42I8OFboB7GwuzuA==
+	t=1797793006;
+	b=AnzCJJJRAOaGMoyoGxiBOgXSeifzdIptjGE4eyB8NK8zClFV8rNPZ7AlfwQcjyxDROG+
+	 VWYgkHfVKKcrvoc6dPMd2tW7H5dLHIyL93d7Ic9F7ezlGmUFDSNJbU5NaMDwxpcwslYTy
+	 cOI1tpYOUI55gX1PxA124VK5LYekXLkpfUj+lrPVO01ClMqGDq9rKwCFRZ3g1HMbdKbtH
+	 za1KpMl2hxJ4Yok0R4VO4Valxnd+S6EK6li8DWDBWItllCo4ogpFEwkBuiFQINH+cx2iZ
+	 V5Acfce0zuF8+rNwTtQvRW2Vdo3rIvJVOipBSsfB4MbqgKLmHBaDLg5qZUMx3BVO5mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797792935;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797793006;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=LxBBwFtCMmM0/O1OAOwM0nmNUxz8wkreaKgrVyWviMU=;
-	b=kdqscyC5rPaLCRpVOV4cCU64qb6zhfV1tl64kMy6ucZXSS6O84P6fHG5fGzIpXyfx8WD
-	 4spQ/hQsLvJQkKO0cEcLB/g9ZUjwRyXlewLIYSmRWN6WcZ7TUHzhcN8HUbkEBNG/ROe6G
-	 lwzQQPr6xgN1Zl/SgTyG83cfBDyJ3eCgqKuYCqgWW9jQYirACgnrGH+Ho32PCfCC0jCID
-	 fsNvOmMMBag0BCjPsApCnDJNJdYehNqfcHVaSKWTedcwNCIb799VgT51MV34bNyBBBHjD
-	 KbYLimm6M4iof9Q6SWMU1L1/xGSroJXUvKH6Tj1x0t3Q4AkAGX0sCXPGIPUcwE9669g==
+	bh=W9js0xorCGa87XE7ovxT7ZsTo0fo79JTXmmtL9q0QX8=;
+	b=diI6wi31QWjNQ0srP0kCPSDQsuimugB4UtUFcG7vQsEJIEjuGgI2xvGWjZH21+rcoP8E
+	 EDHC4D2KP+WtAMJIFNbIRBM6hw8nRJwzo3lA9yfSmedhFoZW72fttdA4lTV8/CPhSR8L9
+	 2wmG9WJdO5yRdpQv03978fzbxLO+tL4jw0IDwiahW+SFIIqEKUqkemC329OKn+00gYj6S
+	 6PK3UPZ3JcYiYqoOgf+kXpbcoTneCPLXF22b8wpxxJNOSWSjYZ8xhyxYWSnKuwo1svQAg
+	 eNFs8euT66stQhSN8o5OX1envFkNnkRjt9B3aMNL2Iol3eUO2uoioVnFbM6ZQBYSMtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K0anOBhl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GyDdEx61;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62E66606A31A;
-	Sun, 20 Dec 2026 18:55:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F27EF606A31A;
+	Sun, 20 Dec 2026 18:56:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K0anOBhl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B9171F000D9;
-	Sun, 20 Dec 2026 18:55:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GyDdEx61
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49B211F000D9;
+	Sun, 20 Dec 2026 18:56:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797792935;
-	bh=LxBBwFtCMmM0/O1OAOwM0nmNUxz8wkreaKgrVyWviMU=;
+	s=k20260515; t=1797793005;
+	bh=W9js0xorCGa87XE7ovxT7ZsTo0fo79JTXmmtL9q0QX8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=K0anOBhl59xsG6kGCMRzOwADG4LWP2/OQqVqEN1a0+JbVTnBylEd4pU2xxzaqPPxR
-	 9Fo1ghOYpxFDt3lw4tL7dadBCo6hlwvfVHgbKfLV9E0WdAUJ9FcaKP9WZ2PW9F6MQy
-	 6ibXm8lIl5qezpuoz3dOYbKVofKfKIWnsNRnGGkky93ix0aTdABvnwIjAALhXS6KXT
-	 fD00qj/TL1FUxIZrmeOazgy68nKWrFGTQd43Y5h5dh1Y2qIKDpOx8Zwp0uH146c9Il
-	 htnhTy3rU9Sqnl0o6kwuYvzdTXuq4ZNv5BEe+CAoCjXPivnp6j0EWwXuC5h2v61wua
-	 up/0S/L4WBT7g==
-Date: Sun, 20 Dec 2026 19:55:32 +0100
+	b=GyDdEx61vEIxzdoNYqwxYp2I95LIrjtEWd4s+4S9up+UhnEkb5jS7Py4PKhpnrOQ/
+	 l5y2XU7CAihAuHScajGxNLrgTydPJjzAxENUjHblXhA9m9XZ5UjtUNnyKiwzhpwA//
+	 I8UYi1STzqmnLllKTEqrGTj7lsBPPoCh29cjbH2ZiUVagGe8zvlExOIl6N25aWCJFi
+	 zxzQcGTZS8cFVJb4EWfAegXvkw7hArK+abub526gOf1ZoSW8vHwyyy958fu4kgNbn3
+	 GDS6cYy1M9Qqt6m6ecCHvfOqgIg7EXr+U7l55ZjrutkpqhYAger6rmhPZUUvBt/3Zp
+	 IQhq8l7BBaknA==
+Date: Sun, 20 Dec 2026 19:56:43 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
-Cc: djakov@kernel.org, bod@kernel.org, linux-pm@vger.kernel.org, 
-	linux-media@vger.kernel.org, mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org, 
-	abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	loic.poulain@oss.qualcomm.com, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
-	Prashant Shrotriya <pshrotri@qti.qualcomm.com>, Vikram Sharma <vikram.sharma@oss.qualcomm.com>, 
-	Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
-Subject: Re: [PATCH v3 02/10] dt-bindings: interconnect: add the Qualcomm
- SC7280 Titan camera NoC
-Message-ID: <20261220-spicy-loyal-deer-236e2f@quoll>
-References: <20261218141704.3506896-1-atanas.filipov@oss.qualcomm.com>
- <20261218141704.3506896-3-atanas.filipov@oss.qualcomm.com>
+To: Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
+Cc: Georgi Djakov <djakov@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Konrad Dybcio <konradybcio@kernel.org>, linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, linux-clk@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] dt-bindings: interconnect: Add Qualcomm ipq5210
+ support
+Message-ID: <20261220-curvy-meek-oriole-bcc63a@quoll>
+References: <20261219-icc-v3-0-4ec48fa6559b@oss.qualcomm.com>
+ <20261219-icc-v3-1-4ec48fa6559b@oss.qualcomm.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -65,19 +64,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261218141704.3506896-3-atanas.filipov@oss.qualcomm.com>
+In-Reply-To: <20261219-icc-v3-1-4ec48fa6559b@oss.qualcomm.com>
 
-On Fri, Dec 18, 2026 at 04:16:56PM +0200, Atanas Filipov wrote:
-> Add the Titan camera NoC of SC7280. It is an interconnect provider for
-> the camera clients, with one node per camera NoC port and one node for
-> the camera AHB path. Compared to SM8250, the camera NoC registers are at
-> a different address.
+On Sat, Dec 19, 2026 at 09:46:33AM +0530, Varadarajan Narayanan wrote:
+> Add master/slave ids for Qualcomm ipq5210 Network-On-Chip
+> interfaces. This will be used by the gcc-ipq5210 driver
+> for providing interconnect services using the icc-clk framework.
 > 
-> Signed-off-by: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
+> Acked-by: Georgi Djakov <djakov@kernel.org>
+> Signed-off-by: Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
 > ---
->  .../interconnect/qcom,sc7280-camicc.yaml      | 147 ++++++++++++++++++
+>  include/dt-bindings/interconnect/qcom,ipq5210.h | 11 +++++++++++
+>  1 file changed, 11 insertions(+)
+>
 
-What is exactly the difference against other file in patch #1?
+<form letter>
+This is a friendly reminder during the review process.
+
+It looks like you received a tag and forgot to add it.
+
+If you do not know the process, here is a short explanation:
+Please add Acked-by/Reviewed-by/Tested-by tags when posting new
+versions of patchset, under or above your Signed-off-by tag, unless
+patch changed significantly (e.g. new properties added to the DT
+bindings). Tag is "received", when provided in a message replied to you
+on the mailing list. Tools like b4 can help here. However, there's no
+need to repost patches *only* to add the tags. The upstream maintainer
+will do that for tags received on the version they apply.
+
+Please read:
+https://elixir.bootlin.com/linux/v6.12-rc3/source/Documentation/process/submitting-patches.rst#L577
+
+If a tag was not added on purpose, please state in the patch changelog
+or cover letter why and what changed.
+</form letter>
 
 Best regards,
 Krzysztof
