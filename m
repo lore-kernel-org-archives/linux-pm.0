@@ -1,58 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797793006;
-	b=AnzCJJJRAOaGMoyoGxiBOgXSeifzdIptjGE4eyB8NK8zClFV8rNPZ7AlfwQcjyxDROG+
-	 VWYgkHfVKKcrvoc6dPMd2tW7H5dLHIyL93d7Ic9F7ezlGmUFDSNJbU5NaMDwxpcwslYTy
-	 cOI1tpYOUI55gX1PxA124VK5LYekXLkpfUj+lrPVO01ClMqGDq9rKwCFRZ3g1HMbdKbtH
-	 za1KpMl2hxJ4Yok0R4VO4Valxnd+S6EK6li8DWDBWItllCo4ogpFEwkBuiFQINH+cx2iZ
-	 V5Acfce0zuF8+rNwTtQvRW2Vdo3rIvJVOipBSsfB4MbqgKLmHBaDLg5qZUMx3BVO5mQ==
+	t=1797793089;
+	b=oxQsB1HbbIOtsGV9+0iye1L+KCpBPCAlSgMBBgvK4BwRb3XRNBaGPj6Cw32v03YGAHR6
+	 Btxjqh6OR+X1iEEC9RMVOPV7DZjeHU6LqsZ5xzKMmUXP4D5zUWyDGgZWZKFpDv9f+wYqt
+	 xJYAx7ze0kEik7wsMFnbJSeKZ22HR88YWAl2cAD5gOh3nQeeos+kMIhv9opI78sZxwCjT
+	 Q0UzZivQiG3IS+ZYkGAA9kx+1XrcNhWUbsgOCfVr4Nkis0w0kf4Lhr6n0VuvU72KrxtKy
+	 en393p0AOpfY34p+YxJhZfrXwcZLw2NEpvRh1GsZSnPeJ6p1KJ6/NXo42TRtYFgf8Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797793006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797793089;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=W9js0xorCGa87XE7ovxT7ZsTo0fo79JTXmmtL9q0QX8=;
-	b=diI6wi31QWjNQ0srP0kCPSDQsuimugB4UtUFcG7vQsEJIEjuGgI2xvGWjZH21+rcoP8E
-	 EDHC4D2KP+WtAMJIFNbIRBM6hw8nRJwzo3lA9yfSmedhFoZW72fttdA4lTV8/CPhSR8L9
-	 2wmG9WJdO5yRdpQv03978fzbxLO+tL4jw0IDwiahW+SFIIqEKUqkemC329OKn+00gYj6S
-	 6PK3UPZ3JcYiYqoOgf+kXpbcoTneCPLXF22b8wpxxJNOSWSjYZ8xhyxYWSnKuwo1svQAg
-	 eNFs8euT66stQhSN8o5OX1envFkNnkRjt9B3aMNL2Iol3eUO2uoioVnFbM6ZQBYSMtQ==
+	bh=TXPJUe6w6QVQKBN1qctWQwfl2wTNHAS/QX8Jw/7JFsU=;
+	b=dBBKdvYMTYThbA3oQpAf9c74BjBy/5cBvVK+RtaTwpglbWobbPp0YBwhk1HDkJyNZpvQ
+	 691Wag2BEZJA41sziRuhIKsCqLfM24Scfi/V0xHtbZ36RdFYXgY9PyAN3wAH3BlcTN4N4
+	 17jNiRoOWVBd/NgDm8Nk/EiT0ujlPE6QH23XaxSMynkh/8oXr4AUHbxYndB3BuIGqEhXi
+	 4BpMQkSbkbdzG5UXuQbrFT9tP94gaKDNMjYlPWHSfA+cRO5bSYEEZrXSolPgD+2hj4Efw
+	 6tQehYkrFXDVTqEpph63PH57ttut/GKbdf3V1tueLku7ESIcOApkTJnk0Urab1rkNQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GyDdEx61;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Lr/8Iijy";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F27EF606A31A;
-	Sun, 20 Dec 2026 18:56:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B029606A337;
+	Sun, 20 Dec 2026 18:58:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GyDdEx61
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49B211F000D9;
-	Sun, 20 Dec 2026 18:56:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lr/8Iijy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76ACF1F000DA;
+	Sun, 20 Dec 2026 18:58:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797793005;
-	bh=W9js0xorCGa87XE7ovxT7ZsTo0fo79JTXmmtL9q0QX8=;
+	s=k20260515; t=1797793089;
+	bh=TXPJUe6w6QVQKBN1qctWQwfl2wTNHAS/QX8Jw/7JFsU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GyDdEx61vEIxzdoNYqwxYp2I95LIrjtEWd4s+4S9up+UhnEkb5jS7Py4PKhpnrOQ/
-	 l5y2XU7CAihAuHScajGxNLrgTydPJjzAxENUjHblXhA9m9XZ5UjtUNnyKiwzhpwA//
-	 I8UYi1STzqmnLllKTEqrGTj7lsBPPoCh29cjbH2ZiUVagGe8zvlExOIl6N25aWCJFi
-	 zxzQcGTZS8cFVJb4EWfAegXvkw7hArK+abub526gOf1ZoSW8vHwyyy958fu4kgNbn3
-	 GDS6cYy1M9Qqt6m6ecCHvfOqgIg7EXr+U7l55ZjrutkpqhYAger6rmhPZUUvBt/3Zp
-	 IQhq8l7BBaknA==
-Date: Sun, 20 Dec 2026 19:56:43 +0100
+	b=Lr/8IijyhqIzN/OWkbAJe5ifEfPxPglOH4TLBDb/c7/G7LnpIRudU3Z8R9SefWdnR
+	 z8EvqE6yM5RAJJlij/Ne1wreiOY8L9t7ZyJ8lyRGRPEwZcCw3KlA8JktXDT4E2OkrY
+	 VGG3daqFTyjYhyZltyzcRnDukiKPwU2sRR/Mj8lNHNDQOZhvTy+FPSypmhUwhGXq9M
+	 zCw+ETPkLQES6e0SW2it2IDdFFbCTxfPRCU1XBMDyXUoO5hmtaDfndubVn6DRY6NbD
+	 kWJ6No0PIcB4u+vJIIecsPGhSPkeIlp5yw+fbVVB/w2Wn18Bz6sC0IXGenC1uTDQTU
+	 btwVlNBe/0LcQ==
+Date: Sun, 20 Dec 2026 19:58:07 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
-Cc: Georgi Djakov <djakov@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Konrad Dybcio <konradybcio@kernel.org>, linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, linux-clk@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] dt-bindings: interconnect: Add Qualcomm ipq5210
- support
-Message-ID: <20261220-curvy-meek-oriole-bcc63a@quoll>
-References: <20261219-icc-v3-0-4ec48fa6559b@oss.qualcomm.com>
- <20261219-icc-v3-1-4ec48fa6559b@oss.qualcomm.com>
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	Robert Marko <robimarko@gmail.com>, Frank Li <Frank.Li@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+	Vinod Koul <vkoul@kernel.org>, Zhang Rui <rui.zhang@intel.com>, linux-kernel@vger.kernel.org, 
+	iommu@lists.linux.dev, Manivannan Sadhasivam <mani@kernel.org>, 
+	linux-pm@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
+	Thara Gopinath <thara.gopinath@gmail.com>, linux-arm-msm@vger.kernel.org, Ulf Hansson <ulfh@kernel.org>, 
+	Wesley Cheng <quic_wcheng@quicinc.com>, linux-crypto@vger.kernel.org, 
+	Jassi Brar <jassisinghbrar@gmail.com>, Robin Murphy <robin.murphy@arm.com>, 
+	Viresh Kumar <viresh.kumar@linaro.org>, Bjorn Andersson <andersson@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	Guru Das Srinagesh <linux@gurudas.dev>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Srinivas Kandagatla <srini@kernel.org>, Georgi Djakov <djakov@kernel.org>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, dmaengine@vger.kernel.org, Lukasz Luba <lukasz.luba@arm.com>, 
+	linux-usb@vger.kernel.org, Radu Rendec <radu@rendec.net>, Amit Kucheria <amitk@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	devicetree@vger.kernel.org, linux-phy@lists.infradead.org, linux-mmc@vger.kernel.org, 
+	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+	"Rafael J. Wysocki" <rafael@kernel.org>
+Subject: Re: [PATCH v3 04/23] dt-bindings: phy: qcom,snps-eusb2-phy: Document
+ the Camano eUSB2 PHY
+Message-ID: <20261220-attractive-versed-muskrat-bcd9b0@quoll>
+References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
+ <20261218-sm7550-soc-id-v1-v3-4-33971f121835@inferno0230.in>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -64,41 +78,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261219-icc-v3-1-4ec48fa6559b@oss.qualcomm.com>
+In-Reply-To: <20261218-sm7550-soc-id-v1-v3-4-33971f121835@inferno0230.in>
 
-On Sat, Dec 19, 2026 at 09:46:33AM +0530, Varadarajan Narayanan wrote:
-> Add master/slave ids for Qualcomm ipq5210 Network-On-Chip
-> interfaces. This will be used by the gcc-ipq5210 driver
-> for providing interconnect services using the icc-clk framework.
+
+On Fri, 18 Dec 2026 12:25:01 +0000, Aditya Choudhury wrote:
+> Document the Synopsys eUSB2 PHY on the Camano SoC. It is fully
+> compatible with the one on SM8550: it takes the same clock, supplies and
+> reset, so use the SM8550 compatible as fallback, as Milos and Eliza do.
 > 
-> Acked-by: Georgi Djakov <djakov@kernel.org>
-> Signed-off-by: Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 > ---
->  include/dt-bindings/interconnect/qcom,ipq5210.h | 11 +++++++++++
->  1 file changed, 11 insertions(+)
->
+>  Documentation/devicetree/bindings/phy/qcom,snps-eusb2-phy.yaml | 1 +
+>  1 file changed, 1 insertion(+)
+> 
 
-<form letter>
-This is a friendly reminder during the review process.
-
-It looks like you received a tag and forgot to add it.
-
-If you do not know the process, here is a short explanation:
-Please add Acked-by/Reviewed-by/Tested-by tags when posting new
-versions of patchset, under or above your Signed-off-by tag, unless
-patch changed significantly (e.g. new properties added to the DT
-bindings). Tag is "received", when provided in a message replied to you
-on the mailing list. Tools like b4 can help here. However, there's no
-need to repost patches *only* to add the tags. The upstream maintainer
-will do that for tags received on the version they apply.
-
-Please read:
-https://elixir.bootlin.com/linux/v6.12-rc3/source/Documentation/process/submitting-patches.rst#L577
-
-If a tag was not added on purpose, please state in the patch changelog
-or cover letter why and what changed.
-</form letter>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
