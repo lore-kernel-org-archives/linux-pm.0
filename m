@@ -1,60 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875258;
-	b=T4pzx6CsMUEXTedyI8sOU3PBB4CwBR/49D79DZt+pwNscNyM4taSxW0b0LDMgJYnhso7
-	 fykqpDH3Sv+GcrSU5bAzoDuEfMXKFgBCkR4XfQ1r+YgtbbBqWkrxQHxc0+BKT9SxjCvH7
-	 BogdI7+zzKER+7cWcwQn9+66zzLyc09sMcItQo+DmnvIkBhpCmWNfAnfCjTfgembI0SfO
-	 BmkoafPPDPlzllm0BRap8pBYKDCaJJoXax7iOP7QLb8xqW7B5/TW72yrU0itwGvfTcoFG
-	 L5T3LTeK2DqtqRDffMrTFh6prNU+zGgDD2GwNC9rpbWeK6gPZrj02emfzDMcHzVUsYw==
+	t=1797875856;
+	b=wphlANd9V9LJbz6eJdZo4RDNIKspyttachEiBfQM3QVKHRMRcfnhB3vQWHk+JuyneYLN
+	 sDN49KtteVCSefWaDXOdGSLDpxynHiMPObkkTf/SAkTDN8QZ9w/FS0Jt8S4kCWP15viKo
+	 mPXa6dbFMzBz7jPO33etB/byP6bs/BnCIj8Klj81fXh0/9tW3AU09a5Wb7Qn9Ze7OyqYc
+	 o97pSmSyrGO3IBVdFQmEPuO4OinIjgH/AsgsWpNpC/kW0s4tRr8U1KJGioT8BT+4P7mPn
+	 ocZZHUjSXJXkURKwJDRE/2mjM9kPLd0P9rEVRfw/4Ab134S7x+JxqO0GdhguOzVsybw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875258;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=k8PrhsTkNAGBELILHFbMrSjRu49g+VTPRnqs8W3oV/k=;
-	b=xgG/9MUQPmNbqcIdwyAfj2zz/w0Bp4a1Lsp8i+KcZkh6Bsn+nFJCYuofVEoWHa7sXYPs
-	 oufxAbXsWtBifWUkqwxUcxo2E/kzJVabkf2fep5Fc5D/ZMFp8JYSI9IIBCaeblSS9Luig
-	 QgLoGysWnP5+ZH5YG2Bq2ialbaCaBWqVJOpUulko9Gs21bCP/UEkjmg74HJRHqryo3lKs
-	 SBbvRGX5rlCdVlyA/dNNbThVkacN6FuMsL3XPujlPZE8dm4CyVEDKQ/Xn/0NTvslta4ug
-	 64JnsGP2RJoyNVlYa21U8wWQuLXJF09RCKgN2RAoQlHG+1a9vX6aercBS4WbGTwezYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875856;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ELMxyBApLQZfgopM0XKG010lsr33nFbuPRieXkCNpqg=;
+	b=UEtLSn7D7nuaQ/eGq34waZ/wxnYRmCir/uNLvDGJs3p+aLotpY10zGigGdTOFH0YdNbo
+	 DYXKIQZwYLkET19RHNfP2yQn7ZL68vZh6uxc25zEycivq4E1IczI0TS3kqwZEQMh/tIM2
+	 A3Aq57YqZOvPmctSyq6zA1K2F7fd8/YpL83WEST4ALAe+ZdlEp7zjevkvrJkAUqAWkSYk
+	 uYK28Nd60pYRftw2AmcKWRz726l9b3KLrY7EkKVpXxlOFt9LLEUpjUVhh4238Oe8CbPfY
+	 EQcW6yk26XQd5Sur1ImjKgqnk7kxqj5TpiTdzKf+qkds84sdealKZas+0Dq25wPTqCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lov5LYVX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 718E6606BA4E;
-	Mon, 21 Dec 2026 17:47:38 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BhhRIZqi;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D9F96606A69C;
+	Mon, 21 Dec 2026 17:57:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9F96606A69C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lov5LYVX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4871E1F000DB;
-	Mon, 21 Dec 2026 17:47:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875258;
-	bh=k8PrhsTkNAGBELILHFbMrSjRu49g+VTPRnqs8W3oV/k=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Lov5LYVXhVI1ZIt2JgoxTyBUAw/klmgPO1X/r38NIlKkXffqdF5iJdkpLnA8tR3Gz
-	 sMDYodvJfpYtrp3F+Ib07a/huPlemHkvnvWmLrGuuhRVwvsRI2mGJHiNYV9wRJuFfw
-	 ZVUWbhFB+P9pqcXSb82aizwaCeVBG0DssE2ARHLkKWQZoPkIqjAUtF4aj/5FKJ29zi
-	 B9Fds6sjKxNG3v+9pCttiER7zE8ruX+V9BYvswLTzQhn21Jt2XPi/Rz50DnsSxn3/Y
-	 rrPnYQ+4YSGSyG17TvnabAkt13njt6z8geTVwGf/n4+/nBKQ8wsZoqKCnnR963w9RR
-	 kjFdcASRS2RXA==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Yichong Chen <chenyichong@uniontech.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>,
-	djakov@kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] interconnect: debugfs: replace writable string helper
-Date: Mon, 21 Dec 2026 12:07:18 -0500
-Message-ID: <20261221171316.1184659-1123-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BhhRIZqi
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1494D150C;
+	Mon, 21 Dec 2026 09:57:32 -0800 (PST)
+Received: from [10.57.0.232] (unknown [10.57.0.232])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 681CA3F86F;
+	Mon, 21 Dec 2026 09:57:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797875854; bh=LILtE9/Aja+tXFy77mxptW6fMh0TOIYNYwn3x0k3GHY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=BhhRIZqiD6g6SLruXz8bdUFY4KG9aZUUiuMWltgYV181HUiL11S4PwHRg7oprYS1k
+	 qPgP40i2nDFopEPoxYLYD8TOZ3yWk0Kyklq6t1xgZlWSK1toliDAjc9lYIRKPFQkhT
+	 aFZ4LQB8ax3r5M5J5QHnRG/BbRwCf/7pXNLecOfU=
+Message-ID: <790450a4-5f3e-4fe3-8b42-0eaba0cdcf47@arm.com>
+Date: Mon, 21 Dec 2026 17:57:28 +0000
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -64,367 +53,163 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/20 v4] Improving latency of short slice tasks
+To: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: qyousef@layalina.io, christian.loehle@arm.com, sched-ext@lists.linux.dev,
+ changwoo@igalia.com, arighi@nvidia.com, tj@kernel.org,
+ linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ kprateek.nayak@amd.com, vschneid@redhat.com, mgorman@suse.de,
+ bsegall@google.com, rostedt@goodmis.org, dietmar.eggemann@arm.com,
+ juri.lelli@redhat.com, peterz@infradead.org, pierre.gondois@arm.com,
+ sshegde@linux.ibm.com, kayracizmeci@gmail.com, tim.c.chen@linux.intel.com,
+ elif.topuz@arm.com, qiliang.yuan@linux.dev, mingo@redhat.com,
+ rafael@kernel.org, void@manifault.com
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
+ <23499135-871f-40bf-a23e-ba79c2bddfce@arm.com>
+ <CAKfTPtCWRDC2wFAcSqn9Wdf=k3EZ+mFry66nGKfqJPQhqih+-Q@mail.gmail.com>
+Content-Language: en-US
+From: Lukasz Luba <lukasz.luba@arm.com>
+In-Reply-To: <CAKfTPtCWRDC2wFAcSqn9Wdf=k3EZ+mFry66nGKfqJPQhqih+-Q@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Yichong Chen <chenyichong@uniontech.com>
 
-[ Upstream commit 493daf5bf2b9e931c93ef9223c840b0a6bb35474 ]
 
-debugfs_create_str() is being made read-only because its generic write
-path is hard to make safe without adding more locking to the helper.
+On 12/21/26 17:21, Vincent Guittot wrote:
+> Hi Lukasz,
+> 
+> On Fri, 18 Dec 2026 at 19:14, Lukasz Luba <lukasz.luba@arm.com> wrote:
+>>
+>> Hi Vincent,
+>>
 
-Convert the interconnect debugfs client src_node and dst_node entries to
-local file operations before removing writable string support from
-debugfs_create_str().  Protect the string replacement and path lookup with
-the existing debugfs_lock.
 
-The old code duplicated the strings under rcu_read_lock(), so it had to use
-GFP_ATOMIC.  The local file operations protect src_node and dst_node with
-debugfs_lock instead, so the allocation can use GFP_KERNEL.
+[snip]
 
-Signed-off-by: Yichong Chen <chenyichong@uniontech.com>
-Link: https://patch.msgid.link/20260807100053.1089834-2-chenyichong@uniontech.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+>>
+>>     * Mainline EEVDF already gave a large reduction in wakeup latency.
+>>       For the 4 threads, p95 fell from 2585 us at the default to
+>>       748 us at 500 us (-71%) and 380 us at 100 us (-85%).
+> 
+> Yeah, setting the slice already helps improving latency
+> 
+>>
+>>     * With the series, p95 for those threads fell a further 31% at
+>>       500 us (517 us) and 23% at 100 us (292 us) compared with
+>>       mainline at the same slice.
+> 
+> Good to see further improvements with this patchset which should cover
+> more use cases
 
-LLM Generated explanations, may be completely bogus:
+Exactly what I was looking for.
 
-Investigation done. Here is the analysis.
+> 
+>>
+>>     * The series had little effect on mean board power above idle
+>>       at matched slices. The difference from mainline was +0.2 mW
+>>       at 500 us and +1.7 mW at 100 us. On both kernels, shorter
+> 
+> Thanks for testing the power
+> 
+> 
 
-## Phase 1: Commit message
+No worries, I will get more of those soon-ish. You know the limitation:
+those power numbers are from 57 tasks of rt-app, which is quite
+artificial heavy floating point math computation, mainly in processor's
+registers w/o big impact on data caches and bigger context.
+My goal is also to check the migration cost in a more 'data' heavy
+workloads, since this side-effect +78% migrations worries me a bit.
 
-- **1.1 Subject:** `interconnect: debugfs:`, verb "replace". It converts
-  the test-client `src_node`/`dst_node` entries away from writable
-  `debugfs_create_str()`.
-- **1.2 Tags:** Author SoB from Yichong Chen, `Link:` to
-  patch.msgid.link/20260807100053.1089834-2, Greg KH SoB. There are no
-  Reported-by, Tested-by, Reviewed-by, Fixes or Cc: stable tags.
-- **1.3 Body:** This is patch 1 of a 3-patch series. Patch 3 makes
-  `debugfs_create_str()` read-only, because concurrent writers on its
-  generic write path could free the same old string twice. This patch
-  moves interconnect to local fops guarded by `debugfs_lock`, so the
-  allocation can be GFP_KERNEL instead of GFP_ATOMIC under RCU.
-- **1.4 Hidden fix?** It is a prerequisite and conversion patch. On its
-  own it removes this file's use of the racy generic string writer.
+[snip]
 
-## Phase 2: Diff
 
-- **2.1** One file, `drivers/interconnect/debugfs-client.c`, 81 lines
-  changed. It adds `icc_node_read()`, `icc_node_write()` and
-  `icc_node_fops`, and modifies `icc_get_set()`, `icc_commit_set()` and
-  `icc_debugfs_client_init()`.
-- **2.2**
-  - Read side: it copies the string under the mutex and returns it with
-    a trailing newline.
-  - Write side: it uses `memdup_user_nul` and `strim`, swaps the pointer
-    under the mutex, then frees the old string.
-  - `icc_get_set()` drops RCU in favour of `guard(mutex)`. GFP_ATOMIC
-    becomes GFP_KERNEL.
-  - `icc_commit_set()` converts to `guard(mutex)` with no behaviour
-    change.
-  - Init uses `debugfs_create_file(..., &icc_node_fops)` instead of
-    `debugfs_create_str(..., 0600, ...)`.
-- **2.3** Category: API migration plus synchronization. Writes and
-  lookups on `src_node`/`dst_node` are now serialized by the existing
-  `debugfs_lock`.
-- **2.4** The change is straightforward. The `goto out` paths are fine
-  with `guard()` because nothing after `out:` needs the unlock any more.
-  The regression risk is effectively nil, because the whole block sits
-  under `#undef INTERCONNECT_ALLOW_WRITE_DEBUGFS`.
+>>
+>> Looking at all 57 threads, the difference in migration counts between
+>> kernels was already visible at the default slice. These are mean
+>> sched_migrate_task counts per run and the A55 share of task runtime.
+>>
+>>                     Migrations/run          A55 runtime (%)
+>>     Slice (us)    mainline    series      mainline    series
+>>     ----------    --------   -------      --------    ------
+>>           2800      6721.1   11642.5          71.5      78.0
+>>            500      6817.5   11974.9          71.8      77.8
+>>            100      6686.9   11892.5          72.2      78.4
+> 
+> The increase in migration can be explained (at least partly) by the
+> handling of several short tasks waking up on the same idle CPU. With
+> the patchset, a short slice task that doesn't run at wakeup because
+> another one wakes up on the same CPU will be migrated to a better CPU.
+> 
 
-## Phase 3: Git history
+You are right, I went through that path suspecting those idle cpus and
+here are some test results.
 
-- **3.1 Blame:** The `debugfs_create_str("src_node", 0600, ...)` calls
-  and the `#undef` gate come from 770c69f037c18 ("interconnect: Add
-  debugfs test client"), merged for v6.7 per `git describe --contains`.
-  The code is present in this tree.
-- **3.2 Fixes:** There is no Fixes: tag. The series' patch 3
-  (5ec78be95520) carries `Fixes: 86b5488121db`.
-- **3.3 Series status in this tree:**
-  - Patch 3, the debugfs read-only change, is **already in v7.3.6** as
-    ff52a51ea732c.
-  - Patch 2, soundwire, is **already in v7.3.6** as 11a90a27a13ff.
-  - Patch 1, this commit (mainline 493daf5bf2b9e), is **missing**.
-- **3.4 Author:** Yichong Chen also wrote the two siblings above. Not
-  the subsystem maintainer.
-- **3.5 Dependencies:** None missing. `git apply --check` of
-  493daf5bf2b9e on v7.3.6 succeeds. `kzalloc_obj` is already in the
-  context lines, and `guard`, `scoped_guard` and `memdup_user_nul` exist
-  in this tree.
+------------------------------------
+Results are at 500 us slice
 
-## Phase 4: Mailing list
 
-- **4.1** `b4 dig -a` shows v2 (2026-08-06) and v3 (2026-08-07). The
-  applied version is v3 1/3, the latest.
-- **4.2** The interconnect maintainer (djakov) and the original author
-  of this code (quic_mdtipton) were on Cc.
-- **4.3** Greg replied "now applied" on 2026-10-01. Danilo Krummrich
-  said he had reported the same issue and agreed that read-only is the
-  best fix for now; he wants a shared helper later.
-- **4.4** Applying patch 3 is only safe once all writable users are
-  converted, which is what patches 1 and 2 do.
-- **4.5** There were no NAKs and no stable discussion in the thread.
+Each row has all patches up to + including the one printed.
+(e.g. comparing 17/20 with 18/20 isolates the FEEC change.)
 
-## Phase 5: Code semantics
+   4 tasks   SensorService, CameraData, ispout_2 and DisplaySync.
+             Only these four requested a shorter slice.
+   All 57    All rt-app tasks, including the four above.
+   A55       Share of rt-app CPU time spent on the four A55 CPUs.
+   Power     avg board input power above idle, in mW.
 
-- **5.1–5.3** `icc_debugfs_client_init()` is called from interconnect
-  core debugfs setup. The new fops are reached only through debugfs
-  files.
-- **5.4** The whole block is compiled only if someone edits the source
-  to define `INTERCONNECT_ALLOW_WRITE_DEBUGFS`. No Kconfig enables it.
-  When it is enabled, the files are root-only (0600).
-- **5.5** The other `debugfs_create_str` users I grepped (arm_scmi, opp,
-  sof, plus an i915 generic wrapper) pass read-only modes in the visible
-  calls. I did not check the i915 parameter table modes. Interconnect is
-  the remaining 0600 caller.
+                     Wakeup p95 (us)
+   Through          4 tasks    All 57    Migr/run     A55     Power
+   -------          -------    ------    --------    -----    -----
+    06/20             800.0    1728.8      6871.8    72.4%    515.9
+    07/20             819.6    1723.6      6786.9    73.1%    507.0
 
-## Phase 6: This tree (v7.3.6)
+    17/20             814.5    1751.9      6666.6    72.9%    510.5
+    18/20             526.5    1624.8     11836.4    78.1%    513.6
 
-- **6.1** The code exists here. The important point is that
-  ff52a51ea732c in this tree now does `WARN(mode & 0222, ...)` and
-  returns without creating the file. With the source gate enabled, the
-  interconnect test client therefore:
-  - fires two WARNs at init;
-  - has no `src_node`/`dst_node` files;
-  - can never get a path, so it is unusable.
+    19/20             579.8    1624.4     11748.4    77.8%    520.9
+    20/20             487.7    1575.1     11835.2    78.1%    512.3
 
-  This regression was introduced in this stable series by taking patch 3
-without patch 1. The ff52a51ea732c commit message's claim that "All
-writable in-tree users have been converted" is false in v7.3.6.
-- **6.2** It applies cleanly.
-- **6.3** No equivalent fix is present.
 
-## Phase 7: Subsystem
 
-Interconnect debugfs test client: peripheral, developer-only (mainly
-Qualcomm interconnect bring-up), and low churn.
+I counted sched_migrate_task events for all 57 tasks. At 500 us,
+the number of wakeups was similar (37,025 vs 37,006 per run).
 
-## Phase 8: Impact and risk
+   Migrations per run                17/20      18/20     Change
+   ------------------------------  -------    -------    -------
+   Between A55 CPUs                  457.5     3498.5    +3041.0
+   A55 to A76 or vice versa         6059.2     7344.6    +1285.4
+   Within an A76 pair                 33.5      827.0     +793.5
+   Between A76 pairs                 116.4      166.3      +49.9
+   Total                            6666.6    11836.4    +5169.8
 
-- **8.1** Only developers who enable the test client by editing the
-  source are affected.
-- **8.2** In such a build the trigger is deterministic at boot.
-- **8.3** The failure is two WARN splats and a test client that does not
-  work. Severity is low-medium, but it is a regression this tree already
-  ships.
-- **8.4** Benefit is small but concrete: it completes a partially
-  backported series and removes a stable-introduced WARN and breakage.
-  Risk is about zero, since default builds do not compile the code at
-  all.
 
-## Phase 9: Synthesis
+It loosk like we are mainly migrating inside the clusters,
+not that much cross cluster migrations.
+(we have 3 clusters: 4xA55, 2xA76, 2xA76).
 
-**For:**
-- It is the prerequisite (1/3) of a series whose 2/3 and 3/3 are already
-  in v7.3.6.
-- Without it, the read-only change breaks this file and WARNs when the
-  client is enabled.
-- It applies cleanly, it is self-contained, the maintainer applied the
-  series, and there were no objections.
-- Default builds carry no risk.
+Here are compared 17/20 with 18/20 at each slice. The 2800 us row
+uses the default slice for all tasks.
 
-**Against:**
-- The code is compiled out by default, so few users are affected.
-- It is described as an API conversion rather than a fix.
+                4 tasks p95 (us)     Migrations/run     Power (mW)
+   Slice (us)    17/20    18/20      17/20     18/20   17/20   18/20
+   ----------   ------   ------    -------   -------   -----   -----
+         2800   2873.2   2731.0     6805.7   11752.2   491.7   512.2
+          500    814.5    526.5     6666.6   11836.4   510.5   513.6
+          100    371.0    304.4     6856.9   11851.7   511.2   528.2
 
-**Stable rules:**
-1. Obviously correct: PASS.
-2. Real bug in this tree: PASS (regression from the partial backport of
-   ff52a51ea732c).
-3. Important issue: FAIL on raw severity alone (developer-only), but it
-   is mitigated by being a stable-introduced regression.
-4. Small: PASS (81 lines, one file).
-5. No new features or APIs: PASS (file-local fops only).
-6. Applies: PASS (clean apply verified).
+The migration increase was present even at the default slice. At
+500 us the power difference was small (+3.1 mW).
+The differences were larger:
+- at 100 us (+17.0 mW)
+- at the default slice (2800us) (+20.5 mW).
 
-**Exception category:** none. This is a series-completion and regression
-fix for an already-backported commit.
 
-## Verification
+So as you can see the power extra cost is very small, for these
+rt-app tasks. Although, in some other scenarios we might see a bit worse
+power. This would be an interesting trade-off because having
+e.g. ~800us wakeup at p95 vs. w/ v4 ~490us at p95 looks very
+attractive (w/ only < 1% power cost).
 
-- [Phase 1] Read the commit message (mainline 493daf5bf2b9e): only
-  author/Greg SoBs and `Link:`.
-- [Phase 2] Read the diff: one file, new local fops, `guard(mutex)`
-  conversion, GFP_ATOMIC to GFP_KERNEL.
-- [Phase 3] `git describe HEAD` = v7.3.6.
-- [Phase 3] `git blame`: the 0600 `debugfs_create_str` calls and
-  `#undef` gate come from 770c69f037c18, in v6.7 per `git describe
-  --contains`.
-- [Phase 3] `git merge-base --is-ancestor ff52a51ea732c HEAD`: in tree.
-  `git show` confirms the WARN on write bits and the early return.
-- [Phase 3] `git log v7.3..HEAD`: soundwire sibling 11a90a27a13ff is in
-  tree. The interconnect patch is absent; the file is unchanged here.
-- [Phase 3] `git format-patch -1 493daf5bf2b9e | git apply --check`:
-  clean, rc=0.
-- [Phase 4] `b4 dig -a`: v2 then v3; the applied version is v3 1/3.
-- [Phase 4] Thread mbox: Greg "now applied"; Danilo agrees read-only is
-  the right fix; djakov and quic_mdtipton on Cc; no NAKs.
-- [Phase 5] `grep debugfs_create_str`: interconnect is the remaining
-  0600 caller in the calls checked; the i915 parameter table modes were
-  not checked.
-- [Phase 6] Confirmed `src_node`/`dst_node` still use
-  `debugfs_create_str(..., 0600, ...)` at lines 165-166 of the local
-  file.
-- UNVERIFIED: Whether anyone has hit the WARN in v7.3.6. No report was
-  found, and the code is source-gated.
-
-This patch is the missing first part of a series whose other two patches
-are already in v7.3.6. Without it, the read-only change already in this
-tree breaks the interconnect test client and makes it WARN. The patch
-applies cleanly and cannot affect default builds.
-
-**YES**
-
- drivers/interconnect/debugfs-client.c | 81 +++++++++++++++++++++------
- 1 file changed, 64 insertions(+), 17 deletions(-)
-
-diff --git a/drivers/interconnect/debugfs-client.c b/drivers/interconnect/debugfs-client.c
-index 91f86d9237a68..238d282303ffa 100644
---- a/drivers/interconnect/debugfs-client.c
-+++ b/drivers/interconnect/debugfs-client.c
-@@ -5,6 +5,7 @@
- #include <linux/debugfs.h>
- #include <linux/interconnect.h>
- #include <linux/platform_device.h>
-+#include <linux/slab.h>
- 
- #include "internal.h"
- 
-@@ -36,6 +37,59 @@ struct debugfs_path {
- 	struct list_head list;
- };
- 
-+static ssize_t icc_node_read(struct file *file, char __user *user_buf,
-+			     size_t count, loff_t *ppos)
-+{
-+	char **node = file->private_data;
-+	char *copy;
-+	size_t len;
-+	ssize_t ret;
-+
-+	scoped_guard(mutex, &debugfs_lock) {
-+		copy = kstrdup(*node ?: "", GFP_KERNEL);
-+	}
-+	if (!copy)
-+		return -ENOMEM;
-+
-+	len = strlen(copy);
-+	copy[len++] = '\n';
-+	ret = simple_read_from_buffer(user_buf, count, ppos, copy, len);
-+	kfree(copy);
-+	return ret;
-+}
-+
-+static ssize_t icc_node_write(struct file *file, const char __user *user_buf,
-+			      size_t count, loff_t *ppos)
-+{
-+	char **node = file->private_data;
-+	char *old, *new;
-+
-+	if (*ppos)
-+		return -EINVAL;
-+	if (count + 1 > PAGE_SIZE)
-+		return -E2BIG;
-+
-+	new = memdup_user_nul(user_buf, count);
-+	if (IS_ERR(new))
-+		return PTR_ERR(new);
-+	strim(new);
-+
-+	scoped_guard(mutex, &debugfs_lock) {
-+		old = *node;
-+		*node = new;
-+	}
-+
-+	kfree(old);
-+	return count;
-+}
-+
-+static const struct file_operations icc_node_fops = {
-+	.open = simple_open,
-+	.read = icc_node_read,
-+	.write = icc_node_write,
-+	.llseek = default_llseek,
-+};
-+
- static struct icc_path *get_path(const char *src, const char *dst)
- {
- 	struct debugfs_path *path;
-@@ -54,26 +108,19 @@ static int icc_get_set(void *data, u64 val)
- 	char *src, *dst;
- 	int ret = 0;
- 
--	mutex_lock(&debugfs_lock);
--
--	rcu_read_lock();
--	src = rcu_dereference(src_node);
--	dst = rcu_dereference(dst_node);
-+	guard(mutex)(&debugfs_lock);
- 
- 	/*
- 	 * If we've already looked up a path, then use the existing one instead
- 	 * of calling icc_get() again. This allows for updating previous BW
- 	 * votes when "get" is written to multiple times for multiple paths.
- 	 */
--	cur_path = get_path(src, dst);
--	if (cur_path) {
--		rcu_read_unlock();
-+	cur_path = get_path(src_node, dst_node);
-+	if (cur_path)
- 		goto out;
--	}
- 
--	src = kstrdup(src, GFP_ATOMIC);
--	dst = kstrdup(dst, GFP_ATOMIC);
--	rcu_read_unlock();
-+	src = kstrdup(src_node, GFP_KERNEL);
-+	dst = kstrdup(dst_node, GFP_KERNEL);
- 
- 	if (!src || !dst) {
- 		ret = -ENOMEM;
-@@ -105,7 +152,6 @@ static int icc_get_set(void *data, u64 val)
- 	kfree(src);
- 	kfree(dst);
- out:
--	mutex_unlock(&debugfs_lock);
- 	return ret;
- }
- 
-@@ -115,7 +161,7 @@ static int icc_commit_set(void *data, u64 val)
- {
- 	int ret;
- 
--	mutex_lock(&debugfs_lock);
-+	guard(mutex)(&debugfs_lock);
- 
- 	if (!cur_path) {
- 		ret = -EINVAL;
-@@ -130,7 +176,6 @@ static int icc_commit_set(void *data, u64 val)
- 	icc_set_tag(cur_path, tag);
- 	ret = icc_set_bw(cur_path, avg_bw, peak_bw);
- out:
--	mutex_unlock(&debugfs_lock);
- 	return ret;
- }
- 
-@@ -162,8 +207,10 @@ int icc_debugfs_client_init(struct dentry *icc_dir)
- 
- 	client_dir = debugfs_create_dir("test_client", icc_dir);
- 
--	debugfs_create_str("src_node", 0600, client_dir, &src_node);
--	debugfs_create_str("dst_node", 0600, client_dir, &dst_node);
-+	debugfs_create_file("src_node", 0600, client_dir, &src_node,
-+			    &icc_node_fops);
-+	debugfs_create_file("dst_node", 0600, client_dir, &dst_node,
-+			    &icc_node_fops);
- 	debugfs_create_file("get", 0200, client_dir, NULL, &icc_get_fops);
- 	debugfs_create_u32("avg_bw", 0600, client_dir, &avg_bw);
- 	debugfs_create_u32("peak_bw", 0600, client_dir, &peak_bw);
--- 
-2.53.0
-
+Let me know if you have any particular experiment in mind.
+I will try to arrange it...
