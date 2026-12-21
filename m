@@ -1,88 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797831932;
-	b=T6bx95FSRQ7e+XnohWmPvqYKc3ihDp8dJZUnJKbIMsJTxaI7su6b+GkJNdOP9QixXSbd
-	 budL2V/xtGkXdBLwlv7ZtSWcTmSFjnJDMVlikkWAHMsrb70Um5qkbWYqC910OGiHQDnuP
-	 FDN47iSg5ZpYvay2oqBhxPSE5ApO1WnfCWjVsr7tb0BjZrlJE3tFqZY91TiYromoxhwCA
-	 UTLI61axrzelMyT8FMmtH5BMl/11W+zB31mINkgGriAL5+3amtDg7AnE/SOWPq80gjHLH
-	 LogBCqKHtMCRxVMD+IJ3jRfdalaWLbFQS/Mtpll0ugA7vmjHFD5eDbqCQmpzSet/3Uw==
+	t=1797832503;
+	b=zfwfaKuMDKe2ES2g3aN/lEGaQPnmWAs9JMfkmbpo7PQCIRqv4KjYgd07kzpt0FRlhA8X
+	 3hgnkdTi5P+hJCwechAifwF80FKfK8T22Z/oll6H/ixNWczLFj/RQrSRuTF0rWQES+/yE
+	 YCVjeg4X6FJ+c+KZHNa7GNkFDKxczuiP6Ar7/9QHJdFG5kDiWzpKmOaMPt8+dnVuhJLza
+	 gI4wQ0FMmw+dCd6P3SGEXlqJgrQDtam0NPHGzfqOe88RpCcr9Citdck1gJv2SvPCytycq
+	 tw+wFVA2DL5nOcTEOS8NExihirgQStglLK2Qq5AEQ+BEugu59xJMkOMVZ/FbAPRIIDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797831932;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=Jf42gm3tb38Lg5bsigCBtLWCD4/9Cw99mZti5gvnDsc=;
-	b=FqC2QmaL5Rjj2WVVZmJ4xT5BYrOxvPdZMmcoOlvV/7BuD1SvXSlM2V/SJBR2vpWoTTAP
-	 7VX/elkDM+ZKPsd3155K9CDwLv3BKc1Iait03/WPn54bRc8sEoEbl62Ov6qbeEyP/FARF
-	 i1ueKETATi8YHZFMuziojppDbQf6SAalmeDa+c1cOH6W0rRiHgs+f06T9WWf0k0CotmJn
-	 E59qQvQScOha0jv1QU0Br+J1QItp5iodX/rVI6lnpKoHno83I73FhL7kWB7A64JXxtQK+
-	 4xzM4PU0Fh+tpLIP0WEkDTGGe+4K/4lEvw0nX4qyqnrhYf06SkAU8oZ/tf2dKnzw0BQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797832503;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=jmI/+QXIbympAoquGujpBDdUQFekZ71WTaai1q/B+Sc=;
+	b=OVI23u9vCbjlInInj9nPxkT6LzeAQO9/lgsP047oxBbOj8jCO/1o/791iCNbCWKeYbC/
+	 DmhslgMfY/NLg71/CeUJV+G/In3h0gUHujl3IToNFttockx8rwXr9sr1JRAFnQ8moLvrk
+	 AdgSInw/BYph4kZ7CfekW0EY5kye/wg4xmNAg0T3PdSMzsgKmym3Z1stR3ztc2AaOCTP2
+	 NENvzNKYrNljP29euYcH2UL94OXpHBEdy3IiAPGpfFwvcyTI90gdpOFsdu8EX3jy6Fntk
+	 qjmM8yGuGNMiZf7W/1dCEJe1DNxwLfGANqEbFLdw0Dt5a+ZR8pbv/cyC5+Wb4vDTJjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dn9XZ6L6;
-	arc=none smtp.remote-ip=74.125.231.135
-Received: from mail-oo2-f7.google.com (mail-oo2-f7.google.com [74.125.231.135])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="E1/wCPCL";
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0152606A31A
-	for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 05:45:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0152606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D34E606A333;
+	Mon, 21 Dec 2026 05:55:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D34E606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dn9XZ6L6
-Received: by mail-oo2-f7.google.com with SMTP id 46e09a7af769-86667e950fcso133154a34.0
-        for <linux-pm@vger.kernel.org>; Sun, 20 Dec 2026 21:45:31 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E1/wCPCL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797831931; x=1798436731; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Jf42gm3tb38Lg5bsigCBtLWCD4/9Cw99mZti5gvnDsc=;
-        b=Dn9XZ6L6El+FyRr42eYYDbXRZJK1DMPUO242KwM/ooUKoP8UaDIuY+EgRyXF/zX7XW
-         CsKHJJrHG1TkY8FOU1SXouXrTt9CFAd7QGt7c8mt86GKxvaCUXFSJ4QaVVfQ4t0N5meo
-         GSw64qP3M6qKqwl4f9tyKAz1Nh55NUgh++NYdcOs5qaodUDcUkh6Rr7aplfC0TRBsXlE
-         6acHqulu0snRy35LVrc0bsKLW/1XS40EPQ3EUmUmVgpNlWS4UDmYlp5G5GBWLALOW9hn
-         M2qc6b5JmVoxc37750C9Ubzeg2nyPyR08QQCeK4D2y0Ml7EeYjW2K7jxYoT/YdjiZCGw
-         aeXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797831931; x=1798436731;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Jf42gm3tb38Lg5bsigCBtLWCD4/9Cw99mZti5gvnDsc=;
-        b=H+kJJyBkd+3aBWuWO+YlY9V/vmrJJ2nDV/OOZbNlojAbpIeOHD6dZmW1IBZXV/BeAI
-         xtBVsMBXESIn7IR5qf6xKRpO5q1rBTmlXW9r2zqXQtg42RNzlp1zWUllKNI+he59A4mz
-         XnI5MUI3WidTCNmp6sSNv/1E8d/8a8+dwQkxLJmxrnsGwQ5pUGABqWvJsC3NWmAetQXb
-         q5HRHFqcWLoi7rvEPljeC/UeJZGXRTSfe/3PVzKVWLuyFJSmrzVBovNtrVFmd780NT2O
-         5zHrHy0rpt9IoooYxS/joEznHhGbXgWwMqGQek/GlFyUfGYkreDvSrghsb72FbxjfnpW
-         24xw==
-X-Forwarded-Encrypted: i=1; AL+hErEW0Yi43gyxYnI4VQDfxYDklXaJ2cB3+hZY6YL8hQrAX+0fJsd/CH0PYGFovp9UUEiCWvrSmsDmMw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH2IHisfkeMMFBQ/bHGPsf6/EjG6uYtqYasmAIWcIgKsp99YVyI
-	m2jCmVJYyJ/acvor8deKzlImNFBGWzl1z5JFgfAVBX9PQiXvTmc9Plbj
-X-Gm-Gg: AZFdTZdsAI2dsmKmVHO3n6LMGswpIcZqt4zzBfiV8GQWfW4WbbDIAd6TguTu6jMxrS6
-	FsG1RSHuPQGC63mnByjyqVzM6aZgm8C63gmg8hsif0nmZKR9B7OA9CCVdP1qnh4PPyxBjE1AiiH
-	dftQposRPWVfuR4cFwzCrimSeWK4/YBIFbcCzkqhFsEx0nXOaEZn8URUBTqJ0pePQOiumLSpE1H
-	xKGPD2r9VTEeJ/h13E/rzTgELNVhrFkU2iqtxZsUPcOtcJfZiR/tELy8o0UrgW9hx6FjUgLZsMl
-	SJjQyDq7ZDp15u2qN6Z8ZLrY5LU86NJ/xR91atcOrtTTaIsiRJ05LlkOK7C1pPFjLRcuPAbIPgp
-	gPs0t9h0xeK2+bJP+V6oYeE5T5rIIWgXxZqizYDkl/5zZFQwt5L5jncwfmGwuR+QopEuUS4rWcI
-	ESIOSIr9e3jZK5NGwIv/uUoXQ4kBag3hgxFgslXTkPjp+LQf/kEA2/1Jm2xTPWfPgja3lCBBA6U
-	FxFw5YmOSBBwQBCgBI49f32bkrTrWLAwzizsZPYJqwiD+TbyHpgCe1Bh1vuoEDh2h8P04T2ale8
-	Q1hT1NECz6NgVDqkoNdYJ+SIEdJHcQbnfrYQ5viXjRDxySGQuYbZGDAY+A==
-X-Received: by 2002:a05:6830:230f:b0:862:c6cb:2e09 with SMTP id 46e09a7af769-8664e8c5286mr4442397a34.13.1797831930882;
-        Sun, 20 Dec 2026 21:45:30 -0800 (PST)
-Received: from [192.168.0.118] ([50.26.120.197])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866537172e9sm5729664a34.2.2026.12.20.21.45.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 21:45:29 -0800 (PST)
-From: Ryan Brue <ryanbrue.dev@gmail.com>
-Date: Sun, 20 Dec 2026 23:45:24 -0600
-Subject: [PATCH v3] PCI: Clear stale PME Status on AMD Phoenix Root Ports
- on resume
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797832502; x=1829368502;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=jmI/+QXIbympAoquGujpBDdUQFekZ71WTaai1q/B+Sc=;
+  b=E1/wCPCLnmzTL2R2aCJE95dJczUU7Hz6sfW4Cxkjr3bRKX9XcsPQvLC2
+   BWsKTArBV6xGdOCHKFmgVff/KJoboUjPpChvPog5/h/8eFhCc0Mve2fAq
+   6vDdn6RuZR0c3+MTBkMwMDIwR79AsgAypFPoZeyKNxjTMHmy7tCiOITMg
+   OkUemLvHsgnBvjhJjqKlN0/TgLEc9u2mBUBGeCORz8DIfrQfCJts35j0P
+   RSwDmSmTxkX+DUVZPuSTA4zWK0duAnCb7HobmbdacXbmeL4TVayq/SgE3
+   HAdOKqgGIDSgvFMzwgfqtkRLk/JtWq5Pl4NqY7iF6v/Em+5AXZ9c3XYkV
+   Q==;
+X-CSE-ConnectionGUID: 4adOi+SATAWUux5apMnVqg==
+X-CSE-MsgGUID: 9WZfw6mtRjeljY5SAWlTgg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6871504"
+X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
+   d="scan'208";a="6871504"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 21:55:02 -0800
+X-CSE-ConnectionGUID: pxjOtzWVSaGYwkk88F3kxQ==
+X-CSE-MsgGUID: otSsyoM6QCGKxOjGuGlaEQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
+   d="scan'208";a="18921230"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa007.fm.intel.com with ESMTP; 20 Dec 2026 21:54:59 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xfWML-000000000KZ-0NnI;
+	Mon, 21 Dec 2026 05:54:57 +0000
+Date: Mon, 21 Dec 2026 06:54:09 +0100
+From: kernel test robot <lkp@intel.com>
+To: =?iso-8859-1?Q?Ram=F3n_Jes=FAs?= Miranda <ramonjesusmiranda@gmail.com>,
+	Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>
+Cc: oe-kbuild-all@lists.linux.dev, "Rafael J . Wysocki" <rafael@kernel.org>,
+	linux-nvme@lists.infradead.org, linux-pm@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+Subject: Re: [PATCH 1/2] nvme-pci: do not shut the controller down before a
+ hibernation restore
+Message-ID: <20261221065023.sb0P3e8h-lkp@intel.com>
+References: <20261220075435.1269722-2-ramonjesusmiranda@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -92,147 +87,54 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261220-clear-root-pme-d3cold-v3-1-33c1e56f44af@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/43NQQqDMBBA0auEWTslk0Sbuuo9SheajBrQRqJIi
- 3j3olDoptDtX7y/wsQp8ASlWCHxEqYQH1AKnQlwXfVoGYOHUoCSqiBFBbqeq4QpxhnHgdFrF3u
- PrrGXWrqc80JDJmBM3ITn4d7umYAuTHNMr2Oz0F4/4vmHuBASOt1YZWprtJHXdqhCf3JxgF1c1
- F+KQkJJVpKhmjyrb2Xbtjdbwp39AAEAAA==
-X-Change-ID: 20261216-clear-root-pme-d3cold-cf89b0c5e563
-To: Bjorn Helgaas <bhelgaas@google.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>
-Cc: Priyank Rathod <rathodpriyank@google.com>, 
- Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
- Lukas Wunner <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>, 
- Lyude Paul <lyude.paul@maintainer.cc>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, 
- Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>, 
- John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org, 
- linux-pm@vger.kernel.org, linux-acpi@vger.kernel.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- nouveau@lists.freedesktop.org, stable@vger.kernel.org, 
- Ryan Brue <ryanbrue.dev@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797831927; l=4467;
- i=ryanbrue.dev@gmail.com; s=20261217; h=from:subject:message-id;
- bh=rpsvDLXtvCHiREMEd0ERhNzZogt+xCymVMmqpm2gK94=;
- b=wptK0eBZySVXSLfLAvV70m5Rx62ilCQyIfSkRmHHzXmpYN0GUAYjizG40ZTOe8KJQ7wo5o897
- iFYg+U9gPRjDlX0J+fodBa9RLMrbW6aebnjPoCBrWQUoj2Zv/kAp4dc
-X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
- pk=lHwLMCz2WUWpOw8xFJojfw46M6Y4vlnANWryXC4RZFw=
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261220075435.1269722-2-ramonjesusmiranda@gmail.com>
 
-On some Lenovo Legion and LOQ laptops, powering up the Nvidia GPU's Root
-Port (AMD Phoenix GPP Bridge) from D3cold sets its PME Status, with the
-port itself as the requester, and sometimes another such PME pending
-behind it. No interrupt is raised, so nothing clears it. The next runtime
-suspend then triggers a wakeup right away, and the GPU never stays in
-D3cold again.
+Hi Ramón,
 
-Add a resume quirk that clears these PMEs, waiting for pending ones, up to
-a bound. PMEs from other devices are left to the PME driver.
+kernel test robot noticed the following build warnings:
 
-Link: https://github.com/NVIDIA/open-gpu-kernel-modules/issues/905
-Cc: stable@vger.kernel.org
-Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
----
-This replaces the broken-GPE quirk I sent as v4 [1]. The GPE isn't really
-broken: it fires because the GPU's Root Port still has PME Status set from
-powering up. I don't know why the port does this.
+[auto build test WARNING on next-20261218]
+[also build test WARNING on linus/master v7.4]
+[cannot apply to linux-nvme/for-next v7.4-rc7 v7.4-rc6 v7.4-rc5]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Tested on a Legion 16APH8 (RTX 4060 Mobile, Nvidia's open driver), on
-v7.4-rc7:
-- The GPU stays in D3cold after being woken, including across three
-  s2idle suspends.
-- Disabling the quirk brings the problem back.
-- Clearing PME Status only once isn't enough when another PME is pending.
-- HDMI hotplug wakes the GPU and it returns to D3cold (tested with v2).
+url:    https://github.com/intel-lab-lkp/linux/commits/Ram-n-Jes-s-Miranda/nvme-pci-do-not-shut-the-controller-down-before-a-hibernation-restore/20261220-075434
+base:   next-20261218
+patch link:    https://lore.kernel.org/r/20261220075435.1269722-2-ramonjesusmiranda%40gmail.com
+patch subject: [PATCH 1/2] nvme-pci: do not shut the controller down before a hibernation restore
+config: i386-randconfig-2200-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221065023.sb0P3e8h-lkp@intel.com/config)
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221065023.sb0P3e8h-lkp@intel.com/reproduce)
 
-The other models from v4 are untested and may use a different Root Port.
-If yours is affected, please send "lspci -nn".
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261221065023.sb0P3e8h-lkp@intel.com/
 
-The quirk only clears PMEs the port signals for itself, and leaves others
-to the PME driver. It doesn't take the PME driver's lock; at worst, a real
-PME arriving during resume is delayed until the device resends it.
+All warnings (new ones prefixed by >>):
 
-The investigation and patch were done with the help of an LLM. Tested-bys
-from other Legion/LOQ owners are welcome.
+>> drivers/nvme/host/pci.c:4187:13: warning: variable 'nvme_pm_restoring' set but not used [-Wunused-but-set-global]
+    4187 | static bool nvme_pm_restoring;
+         |             ^
+   1 warning generated.
 
-[1] https://patch.msgid.link/20261110-broken-gpe-legion-v4-1-3668ce0c2efd@gmail.com
----
-Changes in v3:
-- Resume quirk for the AMD Phoenix Root Port instead of a PME driver
-  change (Krishna)
-- Clear only the port's own PMEs, waiting for pending ones, and leave the
-  rest to the PME driver (Priyank, Sashiko)
-- Link to v2: https://lore.kernel.org/r/20261217-clear-root-pme-d3cold-v2-1-0180141b1de2@gmail.com
 
-Changes in v2:
-- Clear PME Status directly instead of queueing the work item, which also
-  avoids the suspend and pme_poll issues found by Sashiko (Priyank)
-- Check conventional PCI devices below the port after clearing (Priyank)
-- Link to v1: https://patch.msgid.link/20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com
----
- drivers/pci/quirks.c | 40 ++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
+vim +/nvme_pm_restoring +4187 drivers/nvme/host/pci.c
 
-diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index 4a02fc80755d..909570597f74 100644
---- a/drivers/pci/quirks.c
-+++ b/drivers/pci/quirks.c
-@@ -6370,6 +6370,46 @@ static void pci_fixup_no_msi_no_pme(struct pci_dev *dev)
- DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_PERICOM, 0x400e, pci_fixup_no_msi_no_pme);
- DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_PERICOM, 0x400f, pci_fixup_no_msi_no_pme);
- 
-+/*
-+ * Device [1022:14ed]
-+ * When powered up from D3cold, the Root Port sets PME Status with its own
-+ * Requester ID, sometimes with another such PME pending, and without an
-+ * interrupt.  Nothing clears it, so the next runtime suspend wakes the port
-+ * right away.  Clear those PMEs on resume, and leave others to the PME driver.
-+ */
-+#define STALE_ROOT_PME_TRIES	16
-+
-+static void pci_fixup_stale_root_pme(struct pci_dev *dev)
-+{
-+	u32 rtsta;
-+	int i;
-+
-+	if (pci_pcie_type(dev) != PCI_EXP_TYPE_ROOT_PORT)
-+		return;
-+
-+	for (i = 0; ; i++) {
-+		pcie_capability_read_dword(dev, PCI_EXP_RTSTA, &rtsta);
-+		if (PCI_POSSIBLE_ERROR(rtsta) ||
-+		    !(rtsta & (PCI_EXP_RTSTA_PME | PCI_EXP_RTSTA_PENDING)))
-+			return;
-+
-+		if ((rtsta & PCI_EXP_RTSTA_PME) &&
-+		    FIELD_GET(PCI_EXP_RTSTA_PME_RQ_ID, rtsta) != pci_dev_id(dev))
-+			return;
-+
-+		if (i == STALE_ROOT_PME_TRIES)
-+			break;
-+
-+		if (rtsta & PCI_EXP_RTSTA_PME)
-+			pcie_clear_root_pme_status(dev);
-+		else
-+			usleep_range(10, 20);
-+	}
-+
-+	pci_dbg(dev, "Gave up clearing stale PMEs (%#010x)\n", rtsta);
-+}
-+DECLARE_PCI_FIXUP_RESUME(PCI_VENDOR_ID_AMD, 0x14ed, pci_fixup_stale_root_pme);
-+
- static void apex_pci_fixup_class(struct pci_dev *pdev)
- {
- 	pdev->class = (PCI_CLASS_SYSTEM_OTHER << 8) | pdev->class;
+  4182	
+  4183	/*
+  4184	 * Set between PM_RESTORE_PREPARE and PM_POST_RESTORE, i.e. while the boot
+  4185	 * kernel quiesces devices before jumping to the hibernation image.
+  4186	 */
+> 4187	static bool nvme_pm_restoring;
+  4188	
 
----
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
-change-id: 20261216-clear-root-pme-d3cold-cf89b0c5e563
-
-Best regards,
 -- 
-Ryan Brue <ryanbrue.dev@gmail.com>
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
