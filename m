@@ -1,89 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.36.141.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797890385;
-	b=nfbZcTG4Ef7txoksEJzSLvyCY4Dr8ab2JRI1zDCHa2OCD+W9pgibEesc8+q7tq8iwMS7
-	 fDpLiYvYPFYL4zHHh9jF+fJv1LlXhpkKnao5Oy4AE5wAkXozloZMHeyYf+3mvnVmLT0WV
-	 J7TYam42RP7MUE4EBzXfXETMa74JrITnFcvNv3+rhJRLBRQOiVY9+APPB7Nhkia4dxSlE
-	 cn3FlIrV6NdgHTroEM7lt+SInSxVXWqhF2hifyhD4p4GmIvmT7jkGlnf3/p/tsfuglGIc
-	 7RYnFFh+imOJ6bSADfXwIQa82Vn2WBRkvwgSWvlz2aXw6EwRG3THzRrrET0JzEN+wIA==
+	t=1797892193;
+	b=R/CIbogc9+S7/ge/aws+iciTRb12ZJ/cfoYBfbEjpfEbcKHQDSZ5AP+VFlSwMlU9JXnH
+	 r93/7rJbIk1X0zRrjF4TsD8RiUkRuM1a0KlMJa6vgccgGLFZv1PP+xrpwfwx4YRYt7PHg
+	 FWiOTtPoVj6snX1+D7pa0CpP6quoELuBp8+UbwoNVwMtbPf11OK44rUbSKiKazvQaTQpb
+	 kW0KC/CQh72W8qxuS4142oPJPDSMhzBKnFAnlmKU/x1iuSx/dAF9AqnuWC+Ta2I5fHwTM
+	 4bvyjf77aiK4KsGOsSD5TFsOnFc8egb3yCjXg+Coz4KgPUWoeIm6xXMHOeDpqoQLuAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797890385;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=lqoiakvRu0E66i4udE+HeNy1ogQZ6Bjk0EW2Fid7PFI=;
-	b=NLcvwVCzAqb7jyxUrVdaXYRH0u2bYukKHLjCoj55pyZf9t38SU1F8KQPQNJ5a2Hec1tL
-	 urcpTPg2NcyNWy/bl5sOrklxrS2T3hSU7B2L4cNOUCCQZUyymIL0Rnh+3EARn8c8vXbWX
-	 nQ2mZ3B2WlZeDyLfDBKvuYSmfPkCBwJ47Wojj9U/v+GPpRJpf0pw/kKISQeu8PTfLhOfS
-	 oBc/ww2Wi+AgckkXhJQiVQN6mG+c38mV0KFl8xf4leFFFP68miS/3s7lfxe/EhtDtoWnX
-	 /PI8YuNanoEMMTiAxHQOINvaOklXvpEyqYJJ24FFRaA21dP+PZk1nckMP+Wpk/lFAFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797892193;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:From:
+	 Subject:To:CC:References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 DKIM-Signature:x-ovh-tracer-id:X-VR-SPAMSTATE:X-VR-SPAMSCORE:
+	 X-VR-SPAMCAUSE;
+	bh=suUuA+/ViwKxyEDBwb9+yL/5ixgdJYOl9MLkYYAhosc=;
+	b=TyPRqn4SccaLI+WzQNcLXya6huZpHdIqakfGANy3WTIxcsFGl3oEV3+1H/nDz+XCRxBY
+	 uF3jRqX7MGSYl1SANGat+KW46pwLs5eyTOt3mMhymowPPvo3iHP1xJ9iSo+93NYLtEj5R
+	 jrltq9EPaGm0tGfOFgbizqHkQlvP+8Hdo5jR6h50/pT/1EtBBPHaP41SNnWEp9t5owQ05
+	 UUDutjcmTk6wY4Q8hfmuYvpEbZdWewtl/ZcqJEKwbLgO5bBTR9HnQ6t8IRfEIec52+wGA
+	 I1jsMdcjViT3v5lHHc64RCeZS5+jdiWBnBCps5ncLeHU5lj5Mzy63um1lGJAEewHHVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xQWm169F;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=aliel.fr;
+	spf=pass smtp.mailfrom=aliel.fr;
+	dkim=fail reason="signature verification failed" header.d=aliel.fr header.i=@aliel.fr header.a=rsa-sha256 header.s=ovhex24454-selector1 header.b=GEadZxuM;
+	arc=none smtp.remote-ip=54.36.141.2
+Received: from smtpout2.r2.mail-out.ovh.net (smtpout2.r2.mail-out.ovh.net [54.36.141.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDFB0606A330
-	for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 21:59:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDFB0606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E441606A33A
+	for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 22:29:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E441606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aliel.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aliel.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xQWm169F
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4eff2ea1ba5so9734f8f.3
-        for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 13:59:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797890383; x=1798495183; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lqoiakvRu0E66i4udE+HeNy1ogQZ6Bjk0EW2Fid7PFI=;
-        b=xQWm169F99mLCKQqtm2jpR5R3VQHmSbPG42K710D6hdDLx6RqUkY5Ft0zm17s2rxBL
-         7j2QKZtSyUDNYK6SXUvavtz7naBFdnyeWNePVxQ/a+XPFxjmPlnDeaECxSWAlfYJChFc
-         Y/+jdKAzW2uWUSQ77XHE8lDLapObVuWpIZvqywMKmgbzcJm9OSbAu83jK74nQeeO08iX
-         T5om/RrtfiuS/NcPSyrMAS6eErZ1ox0XqDU8y/hv2OiMDtGXTioxjoWG7aDnYuLjv0OJ
-         kbSNBgCVZnuB1w4JBHUgoJfDv1IRE/G8vngmfgDT8bZbaVOl8v0tFkF7VrlEyftTo+Qk
-         dVdw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797890383; x=1798495183;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lqoiakvRu0E66i4udE+HeNy1ogQZ6Bjk0EW2Fid7PFI=;
-        b=bqeg1AUzD6gsZiozFlRN0kR6PomBPSyL4oOzGZJGfgqiurEyPyImUcSrxLQKXVMSig
-         3/VMfDeMgoOVar4v/IpXezgZxlYz409uC1Fwkn7XCcgQsySqs+r8BfH0NhpJgR75pN9s
-         H/bsGFQ1xLdMDvidcT2h2UMnn5M4902mjh2/0kGUG05wi5AH8w2vr2cYb2FCt956EoI0
-         ihWCLUpB7DIwdIwyuB5l4Mk/sXDnQX9VRMDxLH6ufiVKK1X1/Qgt4qZs+/Yjx1LnoYps
-         Z6jGwNOs/4gJoAQzx7mSUng1MV86Bmsoe1Jz1lSdqqtL43U30r/Ob7g5bEoTY6k8z4tM
-         kQOg==
-X-Forwarded-Encrypted: i=1; AL+hErEXBlkzArg24vbOdV5Xew9C00sGSi4CC05iVGDjQ9RxEDsO935LKD1Hp/T3rhtXIPtdFVBk8XukKw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGMJ4XFfUadhJypCytG2WWNSe2Ld1cuMHr0tmcwsXJyw+1ea496
-	6lDLpc4tOgF2RFA4Z5sMUX3D74RXY4AeZ0l5k7jqKDT1/H3Sa1N5HEVE
-X-Gm-Gg: AZFdTZcktQ0Op7hRuEwSzwbRRxSwNx04cNcNFwPbo54x8CGlRnWJUhglMM+dgdrdxFn
-	YhqqFpQxXl0H2YuFW+y97znx4oC4X5+RwQM4rGRtwwh4JL/5lIBVxw/L5XwMx0lw3B3tPVJ+skU
-	wVVh9QeXGFErTRHLHoHPLQ4svU2zvwRz6OVscOlEbqVhMYC17VVO1mfQxUQfWaxAheTSu+/efRi
-	6LLX2fCjO98mIEs6aut8lwkp/T3x/jgVb+o+TipXCrkmVaRjo6gr8E3EbhPxGu/QxGyJ7EKG3p4
-	OACywxz2LEOz95ktFjuENrUQjHjmwCTNKSyOWTJRIBPiuZuJfkMHIALAWYtq8Pf+rnTp+ge0FTL
-	RhD60AMXqBTVO8Ucbngj7xa6L34CAlrmQEjGZlaAz/aAH6223YcjN+S2akxJmF/OyoAWmqaNYiF
-	CQF3hcvhAXZOkHUSvDq5vShebT26w7OecthW0SmlOrS+XjO1u7CkoGbvuJfm/2H8Fj2pttMCXPF
-	YNPi4KYBbwSF8mEg7UdTi8ZsN6/EOhd2L6pIuDqXY6XJRSubj5oacoAKYCJl4E1OEG0vZi4omqT
-	ziBcaJMzOgKjftL9dwkwFNGb3LeIl9lNFteA1geX6E3zr/R5rxmG/kO4GCLFkqXdgCqcZd7+Hf5
-	LMJiiAd5zOVTBl6A2uiQWRXyZ9woxsxsh9x4=
-X-Received: by 2002:a05:6000:26c1:b0:4ef:dfb5:d650 with SMTP id ffacd0b85a97d-4effbb95867mr68459f8f.2.1797890383205;
-        Mon, 21 Dec 2026 13:59:43 -0800 (PST)
-Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effb00e476sm265070f8f.41.2026.12.21.13.59.42
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 13:59:42 -0800 (PST)
-Message-ID: <677752c3-6b9a-4c9e-a232-82d39c91be31@gmail.com>
-Date: Mon, 21 Dec 2026 23:59:41 +0200
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aliel.fr header.i=@aliel.fr header.a=rsa-sha256 header.s=ovhex24454-selector1 header.b=GEadZxuM
+Received: from ex.mail.ovh.net (unknown [10.108.42.172])
+	by mo511.mail-out.ovh.net (Postfix) with SMTP id 4jtXxf52c5z9rwg;
+	Mon, 21 Dec 2026 22:29:42 +0000 (UTC)
+Message-ID: <9530f37c-2351-437f-a486-83242c8014fd@aliel.fr>
+Date: Mon, 21 Dec 2026 23:29:40 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -94,20 +50,135 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] power: supply: qcom_battmgr: Report charge capacity on
- SM8350 and SM8550
-To: Sebastian Reichel <sre@kernel.org>, Bjorn Andersson
- <andersson@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>
-Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
- linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org
-References: <20261220-fix-battmgr-units-v1-1-91214a32205f@gmail.com>
+From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Subject: Re: [RFC PATCH 00/22] Amlogic T7: display (VPU and HDMI TX) and Mali
+ GPU
+To: Neil Armstrong <neil.armstrong@linaro.org>, Lucas Tanure
+	<tanure@linux.com>
+CC: Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+	<mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Lee Jones
+	<lee@kernel.org>, Kevin Hilman <khilman@baylibre.com>, Vinod Koul
+	<vkoul@kernel.org>, Ulf Hansson <ulfh@kernel.org>, Martin Blumenstingl
+	<martin.blumenstingl@googlemail.com>, Manivannan Sadhasivam
+	<mani@kernel.org>, Xianwei Zhao <xianwei.zhao@amlogic.com>, Jian Hu
+	<jian.hu@amlogic.com>, Jianxin Pan <jianxin.pan@amlogic.com>,
+	<linux-amlogic@lists.infradead.org>, <linux-clk@vger.kernel.org>,
+	<devicetree@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<mfd@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-phy@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<linux-pm@vger.kernel.org>
+References: <20261213100421.907799-1-tanure@linux.com>
+ <3ed07d9e-b424-4cd8-ab21-1bfcce408b88@linaro.org>
+ <20261216154650.1406363-1-tanure@linux.com>
+ <3c37af9a-220e-4fc5-8db5-e8a228dc0e1d@linaro.org>
 Content-Language: en-US
-From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
-In-Reply-To: <20261220-fix-battmgr-units-v1-1-91214a32205f@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <3c37af9a-220e-4fc5-8db5-e8a228dc0e1d@linaro.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: CAS1.indiv.local (172.16.1.1) To DAG11EX2.indiv.local
+ (172.16.2.112)
+DKIM-Signature: v=1; a=rsa-sha256; d=aliel.fr; s=ovhex24454-selector1;
+ c=relaxed/relaxed; t=1797892182; h=from:to:subject:date;
+ bh=OtnAaM+WvoXIDR2Vmn7TfpXsfLugw4bB7nZcjXEzx88=;
+ b=GEadZxuMk32toQmwRBPfMSD+kBe1mdQ5i64sNg43iREmmQveM4DVPtDE6O83QGi+ZWNNJbVUKzq8tA+xCkK4j7B2/HvnA3HQnJweHQS8l3Kc3Z2nI/bSnZsbPNJ5dtAyL7BD2lIdRlQS+Uxc8cnDnHOywu2qdFq3drC6wL0b9j6+ULwv4rdS5wXsc1nteLO0nVKxK9gErLWcvDDLHOsew6VcqkJGCJ5E5iA/cnjYxO71suwtBU0UlnTIi4Lj/8zTNgVd8hpKM9dBblTZXdkw/sP+nP3Gyk45HTU6vV9bfZMryZDRpAgiKe2JUvZBihckgGyQKo9OVxUzez3SvuYCUQ==
+x-ovh-tracer-id: 12130445596793245036
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTFas81Bv4eovNunLCRFcQXoNrVJHDp7LEz21k/RslaqMnWDhnEkyU8QdYN9wiMlQrZ9RDLOQewAaHgbj4y13beO+J0qMS0XCZqgqQpfOdxdQU0eZILa3S4Qq/dOFii+wG5qOpbRUtQYzrUa/T3I8cdnC9ZGDnQPxHhiLwljLjQRKzS4E/MiDz8TyAlnk+ZWd8jpTpw7TMTVYwOoBtsulYck20/cbk0ne7NnpY0yOuDOXZgGp46+lSQimS0n0PHdTU4PADtVV1fWUVRBsVKF2uOSKPwKRq6HU6KVl97J7CJEf4PC+agRp04y6pvfc9nT1bhYDHAUGVQY5w3xeBURk/xPnPUGjHFnDayPkBbSydd4PQyT3eXXdJCnpTgetbhvYrMkiHFgIx+aJlO5DcFl1rmDx/GLUlp7aGPmvlFZujl+ZqQ5AwEiBPkrjL4moosMmyJLlV6z8k6pLQewtrOXM36hPokLDLJn2ktAuLOiV2sWSlpCDhqf6jOGimJZYI7HXKGXuOnm7jXhtnfaVDagVyvmDFtbQvjrorL90+6sJ6irylSJRKzyMkggz5eevQ1sEFjQ6XZoVhdEozlPZ6M6GqpTqO6QA8tPa3XDDB/wD300DkPP8Blbp+b5cl3w92k/WxuWybpp4erIo+z+P2GG1MI/GyxZ6LCL9Rr8beEis4Plew
 
-This duplicates an earlier patch by Alexandru Andrieș, which I missed:
-https://lore.kernel.org/r/20261119-upstream-qcom-battmgr-fixes-v1-v1-1-ca83700c08c1@gmail.com
+On 12/17/26 09:48, Neil Armstrong wrote:
+> On 12/16/26 16:46, Lucas Tanure wrote:
+>> Hi Neil,
+>>
+>> On 12/14/26 09:51, Neil Armstrong wrote:
+>>> It would be better to reuse the current drm/meson by making it more
+>>> modular, try to move the current GX/G12 code into callbacks and
+>>> implement
+>>> the T7 with this.
+>>
+>> OK, I will do that. I compared the registers: of the 81 VPU registers in
+>> the T7 driver that meson_registers.h also defines, 79 have the same
+>> address as on G12A. Only the two OSD scaler control registers moved. So
+>> most of the T7 VPU code is already in drm/meson, and the T7 part becomes
+>> small: the encoder routing through the secure monitor, the per-OSD
+>> colour matrix, the OSD blend and scaler setup, and the video clocks
+>> through CCF.
+>>
+>> My plan:
+>> 1. A refactor with no functional change: a per-SoC ops structure in the
+>> =C2=A0=C2=A0=C2=A0 match data replaces the meson_vpu_is_compatible() che=
+cks in the
+>> =C2=A0=C2=A0=C2=A0 plane, CRTC, VIU, VPP and HDMI encoder code. I can te=
+st G12 on a VIM3
+>> =C2=A0=C2=A0=C2=A0 (G12B). I have no GX board, so I would need help to t=
+est GXBB, GXL
+>> =C2=A0=C2=A0=C2=A0 and GXM.
+>> 2. T7 VPU support as one more set of callbacks.
+>=20
+> Great plan
+>=20
+>>
+>> I would base this on Ronald's CCF series, because it also changes
+>> meson_drv.c, meson_vclk.c and the VPU binding. Is that fine with you, or
+>> should I wait until it is merged?
+>=20
+> Sync with Ronald, it's fine to rebase on pending patches
+>=20
+>>
+>>> Separate nodes, as today for GX/G12.
+>>
+>> OK. The T7 HDMI transmitter becomes its own node and a drm_bridge driver
+>> (DRM_BRIDGE_OP_HDMI), linked to VPU port 1 and to an hdmi-connector
+>> node. The HDMI PLL and video clock setup stays on the VPU side, as
+>> meson_encoder_hdmi does today.
+>>
+>> Other changes for the next version:
+>> - The T7 HDMI TX PHY has its own register block in the analog control
+>> =C2=A0=C2=A0 area, accessed by MMIO, so I would keep it as a separate PH=
+Y driver.
+>> =C2=A0=C2=A0 If you and Martin prefer it inside phy-meson-hdmi-tx.c once=
+ Ronald's
+>> =C2=A0=C2=A0 series lands, I can move it there.
+>=20
+> OK for a separate phy if it doesn't duplicate too much code
+>=20
 
-Please ignore this one. I replied there with my test result.
+@Lucas,
+
+I think it should be an anactrl syscon for S4/T7 PHYs.
+
+
+@Neil,
+
+For v7 can I send something similar to v5 [0] but with a reg on DT
+binding. So it would keep consistency from meson8 to newer SoCs.
+
+[0]
+https://lore.kernel.org/all/20261127-meson-drm-create-hdmitx-phy-v5-0-88c43=
+eb95468@aliel.fr/
+
+>> - The clock patches (HDMI PLL fix, video, VPU and HDMI TX clocks) go to
+>> =C2=A0=C2=A0 their own series. My vid-pll-div patch does the same as Ron=
+ald's
+>> =C2=A0=C2=A0 03/18, so I drop it and use his.
+>> - The cursor plane comes later, as a separate patch.
+>=20
+> I merged a patchset adding OSD2 for G12 on drm-misc-nect which can be
+> used as cursor plane,
+> base your code on this tree.
+>=20
+> Neil
+>=20
+>>
+>> Thanks,
+>> Lucas
+>=20
+
+
+--=20
+Best regards,
+Ronald
