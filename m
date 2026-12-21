@@ -1,102 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797849164;
-	b=Hcu6gwxMBr60G8CzgvF1sTvibpGM8W5seLBnv5RNuZyZY+3gAIW1mYM0PmQGl7rUehW3
-	 iKcSU1kk4Ya3G91QEu97Q61062OPkCRySxYTy7Neb+QDQZJOBxIV1cDK34wZk+Mt/1oo/
-	 Jsjqc/U0ax2fxhQdmO2Yuqj+bLjVKXjpLtsUFZJtD1Ht4cbKsdWuNBDDGrAgznoogHXQs
-	 E9NpY2ffEYHxr4+Al3LRBwzRoGqxoErsPAotgskz4U771N4wtsKukda75Nn/jr3hxTwMu
-	 HTud5ao4bKJsXX1At4Uwo1hfARQXGMrcMWJwWayk4yjiKPMHs8loR16/U0EcHJn3nvA==
+	t=1797849440;
+	b=xox4paZh5XZFs6w1aR5JiHM5MPeK0sAu4U+/LJ2hilyJpctAp0rnAN73icq+RpntcbYy
+	 dPluNpET1coiIKDX3fSt8MUGtFCDFj9R/4Nm6qKZVegzO3LukdyREmO7mt482T8zVZ7fK
+	 ZflBWo0YHXyARCiqwO6+bw9RAgkJ0TyeuNPfOLnWM3Uau7jJoDitvwM/KY4PVAkMzfIRo
+	 Q2l0IYCcKDB0ggUmQFWhLCDOgcScynZJs6tkER7ZlnTeugpLxx7laWg+BAzhIYz5iX8Lr
+	 cS8UXVP6sZruemw6F1vfr4saaLMmaUv7OZZgweZrfq2tTW99vcUl5DWc8c/XpiKajvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797849164;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=6H5jYECRxUOOiBfh3ZTJUq0wDRS3NQT/LwAXdSgxF44=;
-	b=ir+4bb65hOBrZUe8+depel+zY2sBtcKnT0grAL486D3Knz7y5Qm5WrPvmDbvq6U37cIc
-	 2OQejT6A2u3HgHeeZq505ILLdid1UTlR+1c9YNjJZGrV7K8kXJmkdZPnBB79faQ0l8m5q
-	 qYcILPuLvwQNxUSDaK1MJkHWPCsr2rHC6nftaXvBVjjUuEXyUHf6fnfeilpkM4OCERz8M
-	 7czN7ENCpfAqWx1xBnei+jDr5LoM/H2xjg6cqKclMEiemvQpnrCZizjbAFg5NREy0fAt/
-	 qm1cp4A1WwZr6DGVtTen8/iTxwQP9Yvmwk1qXcyhpQjTP3R9QaSkAJfdM+EabKOffmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797849440;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=8j90FeRuRKq4nWVQHPon5wBm3/S4ENvjr1DhnxJxkNY=;
+	b=nuMCpHXOhkYXirObAMiapR/dFC8SMioIXFrpZNzENOwfunjqiuKnuFSySdDQQmAg1fPa
+	 N7SPjmWTFJHzudV+eF8AsJWncwM6z/R3zxRA4N5EAs9m05Be4L8HXr0zVoPTZxKe8Kjct
+	 FmiMJc2Bz2Y+bs1dj/UHToJ7JwgLGdRTodi88Ka7x2YGuo7zKhpJdJlf9P6Ms1u59rBNo
+	 zrasQcTRvmCTk7PNMy03hiX933oF/1zJc2VAjtopjJ+H6+HxG/DHfcdSM+zDtITWWNDbf
+	 kDSwA2S8x4HCapTnwATprX6WX4z3p8glZaLsibXCFHbG9urTVQQX3LV09HxWvfv1eXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ADmAyZKv;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=TO+q8Q7C;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04955606A332
-	for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 10:32:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04955606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87ACB606A31A;
+	Mon, 21 Dec 2026 10:37:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87ACB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ADmAyZKv
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd8c5f3c53so28463075e9.0
-        for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 02:32:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797849161; x=1798453961; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=6H5jYECRxUOOiBfh3ZTJUq0wDRS3NQT/LwAXdSgxF44=;
-        b=ADmAyZKvtNtd3OcDwzM4oh0M8S3wcSBFuIt8nyI2QMT1Tu4E8csQIVZxnSBrf1pZg0
-         mFCS1oFde48zUr1CuzipC0CLkT3eEjkmFm5FchXF0cV6nc78YEmhYqZj2DtRB/Th8G1v
-         VRqtzf6rQb3q1GfSDmiWvTN+IDb2R5un7t0/oQo6GIrxbtcJaNlh9NI3BDyjNhK1pbAF
-         lCBATGKi+Uxxuat9OywXN2p4NUU+yIo2PEpG2bMYHe7Vwp/GSPZQQZUT8+/cexVBU6MM
-         iYWFXv+ReZh5kw2+Q1jHg3E7VHjcXeWY1E5UM7sb7SaQ4a4H/x7No+zVvjiarSJ5j4Fb
-         vung==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797849161; x=1798453961;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6H5jYECRxUOOiBfh3ZTJUq0wDRS3NQT/LwAXdSgxF44=;
-        b=0hIguv+JYDVZ0g6IX2s5evbzRcM7+wv+KBDmvUkyy/K/qB14WHx0e6h2IhSXpC6RO4
-         q2sMjbGpyilm7HzGbieU+WsHRA29ApJXSaV5mkyRrXG+sBqTcsX1jSqh9YAPCrPzHWQV
-         xmd4qjtqvtQoFyXJ9fa0wHADQnEVDriARWjToLuzLdY2QTHbI6BQXcdHkoVHhTPUSlis
-         mq+Qp9luzqfhemk5gBHDAgAqHmdaN17ReEscbWLfMXaWsd1OMb/kvQ3AlLtUM0kZNwfP
-         WNlu4QwD9bdMSd/vnSxRVAg6tleA1o2OKrpB+TND7QqI5A4U5zKZFZp2jXIp+9J/pLD9
-         3i0g==
-X-Forwarded-Encrypted: i=1; AL+hErFi+B/oGNMUj1FIJTKQM735OrhSpEN8Hc+kKytYREZHp7McvAYeb3pzak073nPVTlgrltUZjsAhOg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGJe7iPeyeOsuFSqEeAwAIjNE8SMOdTR2dXRGCoR/2MA/Sxz9Tv
-	v6KkLiWsjFqSG4ImSvitQHd6S1bqn0+24jlQVqhOMD2HsQk+IvAwHijduDyznjqlaaE=
-X-Gm-Gg: AZFdTZfaDBCBHMYwZnWuAcnPsAvk9oQjo3HSUiCl7lecwsUVgb9ZBZyPj1Bobj8jLJX
-	NyZWnQ6uTYXiyGt7njECfPXnHYiI2TYDS+MJc6Y4GtX6gAVUtpY/CGPzyh+C0a6ieJgoR7F3iRu
-	HjZ+4IOUUcjx+mUVFldric1i2mVt5TYeElFQ6b3SUlRkFN62CZBgudTnNFDh0IkPfajT1vDz1RB
-	ObUNNr9g4lBJ9F9/WG2lOoNoB2bYidsir1+KlwnEDQrDLYGMwCuQIw24ogErmgEsjdWKNpYCKWg
-	zBFlraKzy3BThFLn+Bia/p46KMH1B3xR5GqQiiM0+H3sUaphINUX0PKfaNDMmeUqCv1UQKVZdmK
-	eznxWYl6Avo4fUJRQEJE3/BK4GjRn0qxKgIXSZOWUlDHTHx855wgmrb9+JQZC/BR+XuS2hinXxE
-	e4DqEGpDPT1Dx0xHYnz0AyrZ6gyu/vIJ36K6EmoAIzyXzPAj91h7ufDy5fgAEaguT8ZG1aU2+4h
-	GMe6FYdUULiMDhNudfdEbMMbQ5Yi0QqlxXSjLK2AqYWh4mxNLdXObvTKDJVe4psWWs3Ti/43QAd
-	YRNCxtFTSAJ4XcypnFuCsbBkXy8lEPLgVkG9fieIsqEahC8cEBF+Q44=
-X-Received: by 2002:a05:600c:698c:b0:4bd:b787:3d6c with SMTP id 5b1f17b1804b1-4bdb7873e21mr82235845e9.12.1797849161470;
-        Mon, 21 Dec 2026 02:32:41 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda36873absm183187185e9.0.2026.12.21.02.32.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 02:32:41 -0800 (PST)
-Message-ID: <62ea66062d92e43b92db6f3c3c7fb1b2f4b442dc.camel@linaro.org>
-Subject: Re: [PATCH 3/5] power: supply: max17042_battery: Report the Age
- register as state_of_health
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: emcp@enser.io, Sebastian Reichel <sre@kernel.org>
-Cc: Hans de Goede <hansg@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
-  Marek Szyprowski <m.szyprowski@samsung.com>, Sebastian Krzyszkowiak
- <sebastian.krzyszkowiak@puri.sm>, Purism Kernel Team <kernel@puri.sm>, Rob
- Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Date: Mon, 21 Dec 2026 10:33:27 +0000
-In-Reply-To: <20261221-b4-max17042-v1-3-90ae61a26cc5@enser.io>
-References: <20261221-b4-max17042-v1-0-90ae61a26cc5@enser.io>
-	 <20261221-b4-max17042-v1-3-90ae61a26cc5@enser.io>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1-4 
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=TO+q8Q7C
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797849432;
+	bh=7SSexROLgg/7IUD4DiqOK0ArlNxTu+pEdCx/mzkdlN8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=TO+q8Q7CIDN35K5vpKG1oJMKpWVXvh+/1SzffhzaXlpvoHtxyAnxI6c1UtywWC1B+
+	 weNkPpGF4Eh6Ewu6hTQumhI2Aja64CX5h+I91Z0sjzNmvA8g3+EkwqfVCCl2mxsmvb
+	 i/8YQMumk+hq2GAOLLWVi3TYtV9QPNZw83kuXpjp+DoX+nhDUipEwQaKUPQvKmuv7x
+	 n5B2pSBaraPw98XAD8TItV1G4G9LgN+AWSSG0rHMZ684s9Xuaguo4mlsy1CeCbqqEF
+	 ygC1vhFY+GUaaqqf7zQwMQKSKIouSONuiq1o3rcpI8HcyhqUwNFJKBI/7Ca8yuLD7+
+	 /iz/rQ1RxaKBg==
+Received: from [100.64.1.21] (unknown [100.64.1.21])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: kholk11)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 16DF017E04DD;
+	Mon, 21 Dec 2026 11:37:12 +0100 (CET)
+Message-ID: <356b7373-61ea-4a96-999d-6b0224f8516f@collabora.com>
+Date: Mon, 21 Dec 2026 11:37:11 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -106,26 +61,119 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] cpufreq: mediatek: disable OPPs above the SoC's Vproc
+ limit
+To: emcp@enser.io, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Viresh Kumar <viresh.kumar@linaro.org>,
+ Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+ Matthias Brugger <matthias.bgg@gmail.com>
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+References: <20261221-b4-mtk-cpufreq-opp-limit-v1-1-8df5e4db29bf@enser.io>
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Content-Language: en-US
+In-Reply-To: <20261221-b4-mtk-cpufreq-opp-limit-v1-1-8df5e4db29bf@enser.io>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Erik,
+On 12/21/26 09:11, Erik Peterson via B4 Relay wrote:
+> From: Erik Peterson <emcp@enser.io>
+> 
+> The driver limits every Vproc request to the SoC's proc_max_volt. For an
+> OPP with a higher voltage it asks the regulator core for min_uV > max_uV,
+> and regulator_check_voltage() answers with BUG_ON().
+> 
+> Such an OPP is a device tree mistake, but it should not crash the kernel.
+> Disable these OPPs when the table is loaded and print a warning for each,
+> so that the rest of the table stays usable.
+> 
+> No in-tree MediaTek OPP table has an entry above its SoC's limit, so
+> nothing changes for them.
+> 
+> Found while adding support for MT8135, which is not in mainline yet and
+> has a limit of 1.25 V. An OPP at 1.275 V crashed the kernel during boot.
+> With this patch the kernel boots and disables that OPP.
+> 
+> Prepared with help from an AI coding assistant.
+> 
+> Fixes: bffcd33313dc ("cpufreq: mediatek: Record previous target vproc value")
 
-On Mon, 2026-12-21 at 07:48 +0000, Erik Peterson via B4 Relay wrote:
-> @@ -392,6 +393,14 @@ static int max17042_get_property(struct power_supply=
- *psy,
-> =C2=A0=09=09do_div(data64, chip->r_sns);
-> =C2=A0=09=09val->intval =3D data64;
-> =C2=A0=09=09break;
-> +=09case POWER_SUPPLY_PROP_STATE_OF_HEALTH:
-> +=09=09/* Age is a percentage, 1/256 % per LSB. */
-> +=09=09ret =3D regmap_read(map, MAX17042_Age, &data);
-> +=09=09if (ret < 0)
-> +=09=09=09return ret;
+That's not a fix, you can definitely remove that Fixes tag.
+
+I have some doubts, because you're talking about something that is not upstream,
+and that needs a wrong devicetree in order to actually crash the system... this
+looks like being defensive programming and nothing else, and this is really then
+a nested loop that goers through all OPPs for each CPU...
+
+I'm a bit undecided honestly, but still...
+
+I will leave the decision to the cpufreq maintainers: if you are okay with this,
+the code looks good to me.
+
+Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+
+> Signed-off-by: Erik Peterson <emcp@enser.io>
+> ---
+> Tested on an Amazon Fire HD 7 (2014, MT8135) running next-20261218 with
+> further MT8135 patches that are not posted yet. The kernel was started by
+> kexec from the vendor 3.10 kernel; a cold boot was not tested.
+> ---
+>   drivers/cpufreq/mediatek-cpufreq.c | 29 +++++++++++++++++++++++++++++
+>   1 file changed, 29 insertions(+)
+> 
+> diff --git a/drivers/cpufreq/mediatek-cpufreq.c b/drivers/cpufreq/mediatek-cpufreq.c
+> index b3d059a2e42d..cefc644e7962 100644
+> --- a/drivers/cpufreq/mediatek-cpufreq.c
+> +++ b/drivers/cpufreq/mediatek-cpufreq.c
+> @@ -381,6 +381,33 @@ static struct device *of_get_cci(struct device *cpu_dev)
+>   	return &pdev->dev;
+>   }
+>   
+> +/*
+> + * Every Vproc request is bounded above by proc_max_volt, and the regulator core
+> + * treats a target above its bound as a bug, from the cpufreq governor's thread
+> + * with the regulator lock held. Refuse such an OPP when the table is loaded.
+> + */
+> +static void mtk_cpufreq_disable_overvolt_opps(struct mtk_cpu_dvfs_info *info)
+> +{
+> +	unsigned long max_uv = info->soc_data->proc_max_volt;
+> +	struct dev_pm_opp *opp;
+> +	unsigned long rate, uv;
 > +
-> +=09=09val->intval =3D data >> 8;
-> +=09=09break;
-
-Correct for MAX77759, too, but like sashiko also noted, this needs to be
-clamped to [0...100]
-
-Cheers,
-Andre'
+> +	for (rate = 0;; rate++) {
+> +		opp = dev_pm_opp_find_freq_ceil(info->cpu_dev, &rate);
+> +		if (IS_ERR(opp))
+> +			break;
+> +		uv = dev_pm_opp_get_voltage(opp);
+> +		dev_pm_opp_put(opp);
+> +
+> +		if (uv <= max_uv)
+> +			continue;
+> +		dev_warn(info->cpu_dev,
+> +			 "%lu Hz needs %lu uV, above the %lu uV limit: disabled\n",
+> +			 rate, uv, max_uv);
+> +		dev_pm_opp_disable(info->cpu_dev, rate);
+> +	}
+> +}
+> +
+>   static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
+>   {
+>   	struct device *cpu_dev;
+> @@ -464,6 +491,8 @@ static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
+>   		goto out_disable_sram_reg;
+>   	}
+>   
+> +	mtk_cpufreq_disable_overvolt_opps(info);
+> +
+>   	ret = clk_prepare_enable(info->cpu_clk);
+>   	if (ret) {
+>   		dev_err_probe(cpu_dev, ret, "cpu%d: failed to enable cpu clk\n", cpu);
+> 
+> ---
+> base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+> change-id: 20261218-b4-mtk-cpufreq-opp-limit-ec4b544e7ebc
+> 
+> Best regards,
+> --
+> Erik Peterson <emcp@enser.io>
