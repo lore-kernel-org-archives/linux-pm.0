@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797853083;
-	b=PRyfbPJw9O/OT+2qAJYi+dZ3V/K+S1VydbVB57nojVns4gRyw00oEgrbJ+2btBrESpgm
-	 vw5ZKAHH/nn1UvOOKrpkI4Utwhmqz57Rh+Q6chTFb5QFlWvSEV1r/5qKH07A1xKODtD+I
-	 zC2b2ZKSZH/Fd6/YtupI3ix4F9NmSUyecVYUwHSvRgCQAUMg092ax7hSXfqbxZfDCkij1
-	 SpKRDjtHCMX2mBDMnoyJvWAO1h1L29/JJXTy7ub/i3cYur2V/p2rv94lU9pVw4DwSB4oT
-	 D4872W+ubGjjDzX/b9gSrQyQpV6ORNAHYwfyuPHqz/kvTJUDWHIPyYHqL+89/jTWZ7Q==
+	t=1797853442;
+	b=m3bPKfYidzgjxuu7jhOLn4d8xhV6ts+H4cd4SloDahn2FbAaCdDkheiNk/1jT9UNbLXu
+	 8A6zT9nFpK2VAG1wWRPIjJLyBK/2ZJw1YGkssBAL+ba80Y8BvWe/1Po1Ti5vis7YAspgG
+	 j5yemQNlS84pMVlz8End8Wc5RdXO6BWNOtFEcPvHMDqWgLKZ3KZKnldSHWAksah49Edn3
+	 IEPVg/hWEqZPD5JnOEo9vIG9EnwyLOhh/DhnlWXbD9Ny/OnWW8h+BuTV/Syar+jIGgUUE
+	 uBBhOBniBLquqSFbEiG9k2Cs3oWJG6cYV7UCZMAYawzeTL5pU54R1T9E9sXx+ffFHNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797853083;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797853442;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=tPMhwaxQtkGJi2XVyZV+uyxMrP4fDdH9qb7irbE4fRo=;
-	b=t9LsLIZqKsvs9UjrlAO4TtJVpx6Q0PZdRselbtOa2WoDGtLf4SXNUY33HhkRKUfWzMcx
-	 EAsUIQ/aFe19xp3pd6ONF3nRPilWNq7LUkpP0fh3JM6uQhzZLCGdrecOlRdS6IwbR1PyJ
-	 VSuEfFN+87TfRKthnHD6/5qZhawHN477gC9by1GXwYATlCem0NDxc5yfekNMFYNIL6lq3
-	 U19MlJyDe0gVFkbaPGBYuWG/29AjBYGOxV4gCAwOj8mHEtRlR6cHlBoucqGScCh3uYHF4
-	 uoEyqc0Xp0+3BqF17WzIi1Z0uXiRmt5FwNRsGmYsVeOKsFFJhkGjtk/blJuTi4rvPEQ==
+	bh=pApqkToyliA9QUm9hFzC0gPDxYUzlg7rxS/QQ1bhEPY=;
+	b=mL+d7rMjMQ/l8gwt7ZTz0yGSWZpqsQIl259XFGbu7T1KzAciUX+E4RFgSnZnDEVO52BS
+	 EHpdA6j0wmymrP6nfS3CiV3Zs2IVsZq8dUxOgzwpGB6ia1zyKBvyrCGteW56cDy6gRNg1
+	 jPNy55DOBRNIRAx+ww11iBh1roUsj1t5/wwTDg71BU0OvonFxDv2ca/2/zJelk+F7/QCE
+	 8EyxIAMYcISde0FSeaZOdz8EfBm5NSVIpdraokNTv75ADjodm85lTn7PEbSKMHBNnn4e0
+	 AFcFtdYec1/Pqh3lXeRg7VjYXZO+nNa/Gs8G1asXD61xCXRoShJn810IZGZgjvvo+AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=TtT1TFJc;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=JA2cD6hb;
+	arc=none smtp.remote-ip=109.224.244.18
+Received: from mail-24418.protonmail.ch (mail-24418.protonmail.ch [109.224.244.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DAC7606A682;
-	Mon, 21 Dec 2026 11:38:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DAC7606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A601606A31A;
+	Mon, 21 Dec 2026 11:44:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A601606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=TtT1TFJc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797853080;
-	bh=A3MK4RoCPPdrC/NtHfQspk2c5D3XwegE0ddbU/Fj+8Y=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=TtT1TFJc/8YmRmGxeka1khCsaRIYYAzcowQIiszPL8K6wmZrbGGXH5nbjONVXABD3
-	 FYBtlDFcW63qFhZswZuATw364j2P+So6CsLJjh47OyTWfunrD/NOtKlUYSVy/Tv9qF
-	 le41ZRtQYvIkL+5NrliZl2atwbS4N+9G4KQPFCAJTZLdNijt601xhtdnqOKJ2x5RXn
-	 5sbOmfRB5CJbPKnOi7+0DBHbWySVZ9BXxqZENG6S8V4yGU7by6QIfUDPvokTuuxs2/
-	 Jmpmu3dzDEqbYVV5bHgpsyQn/VcdFX+N7yDAwi2yS8aiMtNcYM24emqlK1JR1Qie66
-	 NlhWC76HVzTCw==
-Received: from [100.64.1.21] (unknown [100.64.1.21])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 48EFE17E0E6F;
-	Mon, 21 Dec 2026 12:38:00 +0100 (CET)
-Message-ID: <ac203085-0f0f-41c6-ae33-1bc187367340@collabora.com>
-Date: Mon, 21 Dec 2026 12:37:59 +0100
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=JA2cD6hb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797853438; x=1798112638;
+	bh=pApqkToyliA9QUm9hFzC0gPDxYUzlg7rxS/QQ1bhEPY=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=JA2cD6hbaZEnn2b+JTqBDi1vBfjTrq/CdFtaf4kCb61S/Kua0A4LNcC7xXJr0lQTb
+	 9mWiOO+h7SVseaJWcesJt3w6P6VMHRosGQlZAUcxPhr+cnxsItSO7L34h5M7x95RcG
+	 8iApMvL5EbfxcIRiIhH66XkQrOLDzAHd7cjb4GWdomDZki13+e5D0UvueUhvA8iezz
+	 iGnQfzfTXwZ+td5YbMPP1pgS/dvnHJznFIP1y5bKWGvZHzQQfqWyyieevWVBXIxdJJ
+	 lXSN1+zNBy2qfHVZ1CSkB5wJNk9E5J5YqbJEqzoE62Dnd7HZp/v/1zllSB/GcLiDWJ
+	 1WEDPMJTWTn6A==
+Date: Mon, 21 Dec 2026 11:43:51 +0000
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, Ulf Hansson <ulfh@kernel.org>, mfd@lists.linux.dev, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, Matthias Brugger <mbrugger@suse.com>, linux-pm@vger.kernel.org
+Subject: Re: [PATCH 3/3] pmdomain: mediatek: add mt6768 support
+Message-ID: <CvvknyWU_lOe-UtlWPCs0RZiREBpCTSZ7pcuEDWfwe5Md4SVOLSPkji8ma8MSLIdtPvBZKysAMiz0CCaXIhb89ZqBd511qJxBvEkIKmd5sQ=@protonmail.com>
+In-Reply-To: <9b703128-d239-40dc-89c8-6b979660106b@collabora.com>
+References: <20261216-6768-pd-v1-0-290fc3556bfb@protonmail.com> <20261216-6768-pd-v1-3-290fc3556bfb@protonmail.com> <9b703128-d239-40dc-89c8-6b979660106b@collabora.com>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: 12a1a246ef48df1bb8619c155b1176bd21f47dc7
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -61,107 +64,125 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] dt-bindings: power: mediatek,power-controller: add
- mt6768
-To: rva333@protonmail.com, Lee Jones <lee@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Matthias Brugger
- <matthias.bgg@gmail.com>, Ulf Hansson <ulfh@kernel.org>
-Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, Matthias Brugger <mbrugger@suse.com>,
- linux-pm@vger.kernel.org
-References: <20261216-6768-pd-v1-0-290fc3556bfb@protonmail.com>
- <20261216-6768-pd-v1-2-290fc3556bfb@protonmail.com>
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Content-Language: en-US
-In-Reply-To: <20261216-6768-pd-v1-2-290fc3556bfb@protonmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 12/16/26 21:31, Roman Vivchar via B4 Relay wrote:
-> From: Roman Vivchar <rva333@protonmail.com>
-> 
-> Add compatible string and binding header for mt6768 power domains.
-> 
-> While here, convert mt8183 to explicit schema with INFRACFG and
-> SMI_COMMON access-controllers order and group with mt6768.
-> 
-> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+Hi Angelo,
 
-Lovely!
+On Monday, December 21st, 2026 at 1:36 PM, AngeloGioacchino Del Regno <ange=
+logioacchino.delregno@collabora.com> wrote:
 
-Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+> On 12/16/26 21:31, Roman Vivchar via B4 Relay wrote:
+> > From: Roman Vivchar <rva333@protonmail.com>
+> >
+> > Add support for mt6768 SoC power domains. IFR (INFRA) and DPY (DDRPHY)
+> > domains are not included since Linux must never touch them.
+> >
+>=20
+> Is INFRA just a power domain with MTK_SCPD_ALWAYS_ON cap?
 
-> ---
->   .../bindings/power/mediatek,power-controller.yaml      | 16 +++++++++++++++-
->   .../power/mediatek,mt6768-power-controller.h           | 18 ++++++++++++++++++
->   2 files changed, 33 insertions(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/power/mediatek,power-controller.yaml b/Documentation/devicetree/bindings/power/mediatek,power-controller.yaml
-> index d03e4a925163..182037331dee 100644
-> --- a/Documentation/devicetree/bindings/power/mediatek,power-controller.yaml
-> +++ b/Documentation/devicetree/bindings/power/mediatek,power-controller.yaml
-> @@ -24,6 +24,7 @@ properties:
->     compatible:
->       enum:
->         - mediatek,mt6735-power-controller
-> +      - mediatek,mt6768-power-controller
->         - mediatek,mt6795-power-controller
->         - mediatek,mt6858-power-controller
->         - mediatek,mt6893-power-controller
-> @@ -158,6 +159,20 @@ required:
->     - compatible
->   
->   allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            enum:
-> +              - mediatek,mt6768-power-controller
-> +              - mediatek,mt8183-power-controller
-> +    then:
-> +      properties:
-> +        access-controllers:
-> +          items:
-> +            - description: handle to INFRACFG register block
-> +            - description: handle to SMI_COMMON register block
-> +
->     - if:
->         properties:
->           compatible:
-> @@ -180,7 +195,6 @@ allOf:
->           compatible:
->             contains:
->               enum:
-> -              - mediatek,mt8183-power-controller
->                 - mediatek,mt8196-power-controller
->       then:
->         properties:
-> diff --git a/include/dt-bindings/power/mediatek,mt6768-power-controller.h b/include/dt-bindings/power/mediatek,mt6768-power-controller.h
-> new file mode 100644
-> index 000000000000..3dd89154c496
-> --- /dev/null
-> +++ b/include/dt-bindings/power/mediatek,mt6768-power-controller.h
-> @@ -0,0 +1,18 @@
-> +/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
-> +
-> +#ifndef _DT_BINDINGS_POWER_MT6768_POWER_CONTROLLER_H
-> +#define _DT_BINDINGS_POWER_MT6768_POWER_CONTROLLER_H
-> +
-> +#define MT6768_POWER_DOMAIN_MD1		0
-> +#define MT6768_POWER_DOMAIN_CONN	1
-> +#define MT6768_POWER_DOMAIN_MM		2
-> +#define MT6768_POWER_DOMAIN_ISP		3
-> +#define MT6768_POWER_DOMAIN_CAM		4
-> +#define MT6768_POWER_DOMAIN_VDEC	5
-> +#define MT6768_POWER_DOMAIN_VENC	6
-> +#define MT6768_POWER_DOMAIN_MFG		7
-> +#define MT6768_POWER_DOMAIN_MFG_CORE0	8
-> +#define MT6768_POWER_DOMAIN_MFG_CORE1	9
-> +#define MT6768_POWER_DOMAIN_MFG_ASYNC	10
-> +
-> +#endif
-> 
+No, as far as I remember, even adding this power domain with this flag
+or pd_ignore_unused would make the device hang. I think it's controlled
+by SPM anyway, so linux shouldn't know about it.
+
+>=20
+> > Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+> > ---
+> >   drivers/pmdomain/mediatek/mt6768-pm-domains.h | 265 +++++++++++++++++=
++++++++++
+> >   drivers/pmdomain/mediatek/mtk-pm-domains.c    |   5 +
+> >   2 files changed, 270 insertions(+)
+> >
+> > diff --git a/drivers/pmdomain/mediatek/mt6768-pm-domains.h b/drivers/pm=
+domain/mediatek/mt6768-pm-domains.h
+> > new file mode 100644
+> > index 000000000000..f147fc33d418
+> > --- /dev/null
+> > +++ b/drivers/pmdomain/mediatek/mt6768-pm-domains.h
+> > @@ -0,0 +1,265 @@
+> > +/* SPDX-License-Identifier: GPL-2.0-only */
+> > +
+> > +#ifndef __SOC_MEDIATEK_MT6768_PM_DOMAINS_H
+> > +#define __SOC_MEDIATEK_MT6768_PM_DOMAINS_H
+> > +
+> > +#include <dt-bindings/power/mediatek,mt6768-power-controller.h>
+> > +#include <linux/soc/mediatek/infracfg.h>
+> > +#include "mtk-pm-domains.h"
+> > +
+> > +/* Bus protection masks */
+> > +#define MT6768_TOP_AXI_PROT_EN_MD1_STEP1=09BIT(7)
+> > +#define MT6768_TOP_AXI_PROT_EN_MD1_STEP2=09(BIT(3) | BIT(4))
+> > +#define MT6768_TOP_AXI_PROT_EN_1_MD1_STEP2=09BIT(6)
+> > +
+> > +#define MT6768_TOP_AXI_PROT_EN_CONN_STEP1=09BIT(13)
+> > +#define MT6768_TOP_AXI_PROT_EN_1_CONN_STEP1=09BIT(18)
+> > +#define MT6768_TOP_AXI_PROT_EN_CONN_STEP2=09(BIT(14) | BIT(16))
+> > +
+> > +#define MT6768_TOP_AXI_PROT_EN_1_MM_STEP1=09(BIT(19) | BIT(20) | BIT(3=
+0) | BIT(31))
+> > +#define MT6768_TOP_AXI_PROT_EN_1_MM_STEP2=09(BIT(16) | BIT(17))
+> > +#define MT6768_TOP_AXI_PROT_EN_MM_STEP3=09=09(BIT(10) | BIT(11))
+> > +#define MT6768_TOP_AXI_PROT_EN_MM_STEP4=09=09(BIT(1) | BIT(2))
+> > +
+> > +#define MT6768_TOP_AXI_PROT_EN_MFG_STEP1=09BIT(25)
+> > +#define MT6768_TOP_AXI_PROT_EN_MFG_STEP2=09(BIT(21) | BIT(22))
+> > +
+> > +#define MT6768_TOP_AXI_PROT_EN_1_ISP_STEP1=09BIT(20)
+> > +#define MT6768_SMI_COMMON_CLAMP_ISP=09=09BIT(2)
+> > +
+> > +#define MT6768_TOP_AXI_PROT_EN_1_CAM_STEP1=09(BIT(19) | BIT(21))
+> > +#define MT6768_TOP_AXI_PROT_EN_CAM_STEP2=09BIT(20)
+> > +#define MT6768_SMI_COMMON_CLAMP_CAM=09=09BIT(3)
+> > +
+> > +#define MT6768_TOP_AXI_PROT_EN_1_VENC_STEP1=09BIT(31)
+> > +#define MT6768_SMI_COMMON_CLAMP_VENC=09=09BIT(4)
+> > +
+> > +#define MT6768_TOP_AXI_PROT_EN_1_VDEC_STEP1=09BIT(30)
+> > +#define MT6768_SMI_COMMON_CLAMP_VDEC=09=09BIT(1)
+> > +
+> > +static enum scpsys_bus_prot_block scpsys_bus_prot_blocks_mt6768[] =3D =
+{
+> > +=09BUS_PROT_BLOCK_INFRA, BUS_PROT_BLOCK_SMI
+> > +};
+> > +
+> > +static const struct scpsys_domain_data scpsys_domain_data_mt6768[] =3D=
+ {
+> > +=09[MT6768_POWER_DOMAIN_MD1] =3D {
+> > +=09=09.name =3D "md1",
+> > +=09=09.sta_mask =3D PWR_STATUS_MD1,
+> > +=09=09.ctl_offs =3D 0x320,
+> > +=09=09.ext_buck_iso_offs =3D 0x398,
+> > +=09=09.ext_buck_iso_mask =3D BIT(0),
+> > +=09=09.pwr_sta_offs =3D 0x180,
+> > +=09=09.pwr_sta2nd_offs =3D 0x184,
+> > +=09=09.sram_pdn_bits =3D 0,
+> > +=09=09.sram_pdn_ack_bits =3D 0,
+>=20
+> Those zero values can be simply omitted (so just remove both sram_pdn_bit=
+s,
+> sram_pdn_ack_bits).
+>=20
+> Now, if there is no SRAM power setting, are you sure that the MD1 and CON=
+N domains
+> should really use the generic power sequence?
+
+Conn.. I think so. It works fine here. Modem was correctly flagged by
+sashiko. I will fix it in v2.
+
+> That's a bit strange... and also, this SoC is modern enough that *may* ac=
+tually
+> enable the modem power domain through a secure call - are you sure that t=
+here's
+> no SMC for that?
+
+mt6768 is kind of weird, it's not really modern, but they just keep
+recycling it. Please take a look at DT series [1], which says that all
+users must install custom TF-A (which has relaxed devapc) and U-Boot.
+This is the best approach to avoid in-kernel hacks with 4.14-era TF-A
+on these devices.
+
+[1] https://lore.kernel.org/linux-mediatek/20261126-6768-init-v1-0-abc364a2=
+447e@protonmail.com/=20
+
+Best regards,
+Roman
