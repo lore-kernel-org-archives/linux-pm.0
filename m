@@ -1,98 +1,102 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797828127;
-	b=gA7j4qh3TUyVpFVmbPlNVtPLgGUVBiSMPNlXTdih/KnXJcMoLJoEiIDFFNxzAC7qHIAC
-	 3llSpFmeM3WbeKjW0IqVkAlk7eHrY6R7NZG9zXyAfBCtzrUD65TQkHTAX7esRkapXkoSS
-	 qQbW47DZmdtPVG76/63LG0WnlJnUKfIm60z3wHx9A2rtd0XCB1geRuIS9dCwxd09Rz4tj
-	 SXXkaYo025mogypYjZL4YGRSkZGyfqyk27ZL57JlaFwI+6T9GQdKIIFC51Oy6XXkphYxT
-	 5qy1/Wq4JvrcN2JDqS5djIUYJyz4yMkNTm3V0Eqq/TQ2qugqlObyLImJ/dnxvfPO8Hw==
+	t=1797828922;
+	b=z7eeO08SbV332Bswiq5Vtg94d61QAngT2i8s01whOPnDzLPP1rXiGnvhAFeELCubZQZV
+	 W9aMZ2oguGEIOHlRPbZeKkl2cdKAdJ6NHaXP8pki/fbSZgXgn3PvxogYbsgsCLxGmmkdR
+	 QFXeU7ZVcTYV2GLxBUdcwlTY5/G9fuQZoPgw87xbDGnsnFzqA/pwqWt6AW+xQ4og2aGtN
+	 a0OYHuIAdU3GksvDWsSy8G23aKHhjUPs/h6uAkb92IpqAO0LgX8QJyjX4cJzNviT3u4yw
+	 IlSaD9c95xh6QUgOeod2euUO/JoX5HUhr7n7z9YRS2u+GuHysmnrDFdMmQMofaz9oYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797828127;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797828922;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=uyNymMUOnsqKxQ7wLTMQcYZEp0/pKpW4pY4e3+RXad8=;
-	b=eUmE7z1HanSXt1WcO1v9z8I97JIeffAW2Fupq7b/norX/an9inFjQWlb5/qf4GpQaR3r
-	 yNYYRCmLZx1Y5515iYfZgpKVtO0AAck2yTq3x+QXKCvmtxNx9/usE4WFmaBq+Ilwtm3o6
-	 1nFAMi7/aA1plJdkcBdQL2aqQGmNvSfwRQfoGb8yKxR5kOYpGUfjVcJrK2winaRnTckAv
-	 RnIcHnkxK5IffKwgeeY9c39g8R6ON1ZbAqnBuQbAmoa+49UU5+PPmAStScy++LJTFon9k
-	 yquurDz+M0tdQkQjThQsloP4kYe+kd0iA+1vfzcCJzk7jaR8PaB42HW0mmYcF/iHkhw==
+	bh=Pn6BmAjVFuqvMVf1mgnwpIGI7+9G/8y2UXglHurBUho=;
+	b=wcHdrg0lJC520lC/N0lH/Nny/mWIWErCSXo/8zMossyVww39mIkXoFKwTDSkP6TZAYoO
+	 hyu5Z2dnrm8JYD3CQLs5WpiCwWXUPDe/lsJqjQZZXEVgahSMagtSyjr04HEMx/RHj6L2j
+	 yYrF72dfDK2GV9pjdI1EpaqtMDqEjJjhl/yiFAOmz2OD6Ak6dvxX/IYTZxjMKlV0Km+6g
+	 l/8G1K6kE/SZ6UeMNjgZuKdc1+3tpzsQhnCFUpTIHdLddJEx+z56eFmycSLBXCIbsJ6+G
+	 1ESSHZGXh2ZSFLvm3IXr2nOf6fIqNlIo7+ZDPTQN33PUGLlRf+RWCM1TNC1WjZPwkXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qk5ACXbM;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="vZXJ/e0Q";
 	arc=none smtp.remote-ip=74.125.82.170
 Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61EAC606A31A
-	for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 04:42:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61EAC606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6F27606A31A
+	for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 04:55:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6F27606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qk5ACXbM
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38ac0618b8fso865214eec.1
-        for <linux-pm@vger.kernel.org>; Sun, 20 Dec 2026 20:42:07 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vZXJ/e0Q
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38aa699ce1cso2290493eec.1
+        for <linux-pm@vger.kernel.org>; Sun, 20 Dec 2026 20:55:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797828126; x=1798432926; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797828921; x=1798433721; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=uyNymMUOnsqKxQ7wLTMQcYZEp0/pKpW4pY4e3+RXad8=;
-        b=qk5ACXbMN3331sNzXo1ii3KH6oI3rJbiswoGPnybbUnUdHscsoRW3Ph/wdDUUwW2PJ
-         Wbn5uLOa6v0gUWlboNb/j1+9EheKmBrylCWCfM9adfb0SmT5BWqRbLGwPwNhs+IvPnY2
-         G9biT+fe09lNalo6HzOBWTjYahLKnWydeQ1PEypBucN9hwu5v5br27LCajfi3TOd7jxo
-         Y0W6l7Po+s+Kij7rw/6i2MjbO8ObA8nVycO2mQmTBGlcssaFbIkTwFH1FHSr0A+lE1ly
-         HmmkhCtbPxvidU4xSgnIFmoxjWBJ8dIQunhzgrkBzH++QJQ/YhiBPmOLNxhV8gwguLm4
-         ysOQ==
+        bh=Pn6BmAjVFuqvMVf1mgnwpIGI7+9G/8y2UXglHurBUho=;
+        b=vZXJ/e0QvmmeGsNmzwoXueM6kKdtisSRXDRHTAW4vBvG4UUODR/g/xL2p7Oskt5M0M
+         lAVKEg2qjo3SmLcRjbVibINmRrhTrveUafwY/ieCy3auUik34ZbVf6ASWdOpINyrQVJA
+         q/z0GSbttQ/Y1cs9YfCcZJBo4rcPBkimw27eq9M/zbITc9jE2lNHVvDnw3ie6q4B4Hyg
+         YiwZI9fGdVOTldcqZobP+bvhKe1zD0GrSVqlqmaRAvzk47lxBLXEVwrgHU36CpBCx/qm
+         Kj0lecMlYntJwFboEDCQpq5uYFq6qIDOI36JaimvG0GpDxBpsTE8z3eDVtSETXzNZU2g
+         mnXw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797828126; x=1798432926;
+        d=1e100.net; s=20260707; t=1797828921; x=1798433721;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=uyNymMUOnsqKxQ7wLTMQcYZEp0/pKpW4pY4e3+RXad8=;
-        b=AaZFvsw8IPFtLr3sbhz7fcQc/NMX6ODlcD8tgeYtmZkVxiDRUD3BYiTYo0P5TXfhhp
-         8rWUvdwZuYbNGbf7pbbJRmCCG2MakmjslvfwiO9H8N8EFxQjt2KH0LhKzKv9G8zj84Bw
-         nv/zYlkJGqq+N8TGKW5VQYhvmmZWFZJFC+bt0gpHcLywK2DYYNJ5hojvxyI2x5EoGtkf
-         iF8oA86IN+rVWjK5gMA5xh7VWS4UowbHOIY7cfRF2EsP9KPQomAIP1g9X2o6kCHcTVfT
-         sJQ5s9GVo3HQgy7ojTRHj8RgtfWnoUEJ62+gC0+vg6Xz7OIL6ivPXmNO+3HP4Ucuf5mK
-         tQcw==
-X-Forwarded-Encrypted: i=1; AL+hErEwVU9V6CDbz8XwS+RQqpVvixDG46gFfNjQaVpbF2HLh0TIuWuKlfsv+OPCKzRur4fs769aqLOqCA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFl+mVMcHt99Zos+Xu69trw4q+Fy01FCumGCtKOPKLt8l5I76N9
-	pRQFsJeN9EaWuaYWkHbwsKQj3RB2GpMwLGXY3B6DG5R1w0fC7yGBLjyNaOb09u9qz3w=
-X-Gm-Gg: AZFdTZeRdFSnqXSFqFIWi5BU9KC3/FhGp3dmRdBQ0Nx187+PUHY9OD1bzlx97HVzGyD
-	0KLnc+V56D0N5xQi45jbJuRImIT+a6ivDUITlPgLvJysTTc8vMqKtnusWVi7dtKCMPYzHdl/kGV
-	GUs9Ul54szKncyOIMPJtGFxHVhzt0k1n6bqawjx7jkNZiB5DITo1/26/8pjHZ64MW/ZU7fcckVP
-	hM3ADYSbzyj7WPAIan02rrWG9QfAHlCfQfkIUNmaMpFFxDOO/we59Me+vMbi3KQt3Amj6YdaePR
-	bDTk3J87/ST2vuq8DPqVBf5SMHCk1hvrAVC+hJPWpGXjWhS8BuF+J7vxkdVyjUOS4Mb3RgR8+oz
-	st5MnFZ+Ak2107OCOk1N5M6T3uQONUXJk10+FqRQzrmj/Mq/RQ2ulK27QgEwLIbaJfViO1xnjar
-	fd/VhSMSo4Wk7NLocsLf7j0HRq5BLiY639GXst+5Rw94tM0JWMzGiI1RtN4gzr+vRpfp/XEX+/B
-	jSTlM0pg5X0CmVJhnXpb9yqGw7IWZLTPD33kMCK09dKvDK0ZDfEYzrCblS5c/Z3SNkjUvtBg61/
-	Zw874QYd+0RUDwrv+4AC0K7SsZUVW+mO5aTDKfkHsOZlk+zolq/x
-X-Received: by 2002:a05:7300:8193:b0:386:a8a1:9855 with SMTP id 5a478bee46e88-38a9ce9fb35mr8483181eec.1.1797828126245;
-        Sun, 20 Dec 2026 20:42:06 -0800 (PST)
+        bh=Pn6BmAjVFuqvMVf1mgnwpIGI7+9G/8y2UXglHurBUho=;
+        b=wSDWZXALBRoNkN+6PRFxsFqtKPlwQeh1dlj4QwX2hzgFnS/UO0uP5Ot00rK6ESPKNJ
+         OMD5L1EgC+mMojEnSY2HPr0lrW/fqrpzy7/pZhUI5WhI3E/fqHnDVqNIvxAoi3W88B/2
+         W5G28kL2CLG0HxVlWXgZ994OXk9cJuOcP5Y/FUsmasOjT4GP3nM0gA4EB0wxZHQA88Wy
+         7EBPEXQDUW1KlygCT/WeMRE3Yav8/7VUdKwIywElbyTU9zwM3i9+A33Dz8E2CoPoFB+f
+         R7MtTiDMAy3liCpfMDy14FHkRrka7OXbvsjKBnsejih/Fm+Pgt7VnSFBbe6btEVq3CZ2
+         oZjQ==
+X-Forwarded-Encrypted: i=1; AL+hErEA+QICPt6lt+hArsD8+80lHyH7Dcfp2z97EHUJfuE6j3ZDa2rU7JGRt9RK9aQio5WphV9PIzF/tg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEfOMc0DwAJ2XiYcQarcUQqiwrK6dGBFyJ3x1wo6CJFUOE8QJkt
+	lgdXK//42noStmhLcmoE6DSftzYuoG7g4eg1jBSDxlxj2ARMnLQVvjVU38IylcAKBSU=
+X-Gm-Gg: AZFdTZexnvbPe7C1pxxktSF045m0PvGEiDGBv3l94pa8TWCRjo6Df5LPO8zBwG9y5KK
+	Y7ZJEwQg0BDUfMI0QNB5xXpkHOJyH7nnHaI35SDu8I2+9rLTqHgdi511mw+lCORVNGsASkMve55
+	xEngpBtzLhBAuxNM+FW86wOFLy/FO/qVFr2wBhzz4LmiAbwDgj2sxOjCkANdiHzS+U4Xs635KMU
+	CdPaq7y07Y2Jsak8HiBXATbUqJ9c0DWEw1RBHc2aAWi7tzcAE6jBe3ppDNTo+xyPpculAXWE9VN
+	0Yb+0bLduLmxS4YTLmfN2Qk3KamjcRl7R3KVxZEzSXsN3+3KfAtXbBcRbALgxqQgW1R5LcuYjtO
+	zclE5RiczDp4swja9jcp683WpySyUaL5fxt7S2RYZqlMyDaefM/Y2pjS6ZBzQJ4V9FzqilEYAxH
+	+4GmDYRy/ihNwF+GOw+3+Nq0orMp+IxFFA9CFErK0g5ISbti6nj4NAo4z3MLODAeSFNWd5ITKsd
+	JR2s6NxrCM6XDfhcowcGN1cvTF94nA6JWdn7zHqJFYwUmqH4OFEnBEONzf94qSUApc3cu2skB53
+	UCNetG3TpifYSCJ+GjaWqA1d7jlZ9c7gpeV0vaN/+AKuY5IjNGg=
+X-Received: by 2002:a05:7301:2f86:b0:376:13e5:e8fe with SMTP id 5a478bee46e88-38a99f970e0mr7521437eec.3.1797828920747;
+        Sun, 20 Dec 2026 20:55:20 -0800 (PST)
 Received: from localhost ([122.172.87.76])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a363e7csm20728533eec.17.2026.12.20.20.42.04
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a392856sm20107016eec.23.2026.12.20.20.55.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 20:42:05 -0800 (PST)
-Date: Mon, 21 Dec 2026 10:12:03 +0530
+        Sun, 20 Dec 2026 20:55:20 -0800 (PST)
+Date: Mon, 21 Dec 2026 10:25:17 +0530
 From: Viresh Kumar <viresh.kumar@linaro.org>
-To: Konrad Dybcio <konradybcio@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Venkat Yadlapati <venkat.yadlapati@yahoo.com>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
 	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
-	Matthias Kaehlcke <mka@chromium.org>,
-	Leonard Crestez <cdleonard@gmail.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	linux-pm@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH] cpufreq: Assign separate lockdep classes to policy QoS
- notifiers
-Message-ID: <ayiuG3rs0vik1MzP@vireshk-B250M-D3H>
-References: <20261218-topic-cpufreq_devfreq_lockdep-v1-1-6cdb7864f2fd@oss.qualcomm.com>
+	Rob Herring <robh@kernel.org>, linux-arm-kernel@lists.infradead.org,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	linux-mediatek@lists.infradead.org,
+	Hector Yuan <hector.yuan@mediatek.com>, linux-pm@vger.kernel.org,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Subject: Re: [PATCH v2] dt-bindings: cpufreq: mediatek-hw: Add MT6983
+Message-ID: <ayixNQ-I4h046gQ9@vireshk-B250M-D3H>
+References: <20261213-aries-cpufreq-v2-1-f4e95be54491@yahoo.com>
+ <20261218-idealistic-bullfrog-from-valhalla-686023@quoll>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -104,43 +108,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261218-topic-cpufreq_devfreq_lockdep-v1-1-6cdb7864f2fd@oss.qualcomm.com>
+In-Reply-To: <20261218-idealistic-bullfrog-from-valhalla-686023@quoll>
 
-On 18-12-26, 12:00, Konrad Dybcio wrote:
-> From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+On 18-12-26, 09:43, Krzysztof Kozlowski wrote:
 > 
-> freq_constraints_init() initializes both min_freq_notifiers and
-> max_freq_notifiers via BLOCKING_INIT_NOTIFIER_HEAD(), which assigns the
-> same static lockdep key to the rwsem of every struct freq_constraints
-> instance.
+> On Sun, 13 Dec 2026 22:20:37 +0530, Venkat Yadlapati wrote:
+> > The MT6983 (Dimensity 9000) has three CPU clusters, Cortex-A510,
+> > Cortex-A710 and Cortex-X2, each with its own frequency domain and its
+> > own register range in the CPUFREQ hardware.
+> > 
+> > Add a compatible for it, with the generic one as fallback, and allow it
+> > three register ranges. The other SoCs keep at most two.
+> > 
+> > Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> > ---
+> > I used an LLM-based coding assistant to help write and split this
+> > patch. I reviewed every change and tested it on the OnePlus Pad.
+> > ---
+> > Changes in v2:
+> > - Add a mediatek,mt6983-cpufreq-hw compatible with the generic fallback,
+> >   and allow the third performance domain for it only, instead of for all
+> >   SoCs (Sashiko, Zhongqiu).
+> > - Link to v1: https://patch.msgid.link/20261213-aries-cpufreq-v1-1-301f6418863a@yahoo.com
+> > ---
+> >  .../bindings/cpufreq/cpufreq-mediatek-hw.yaml      | 23 ++++++++++++++++++++--
+> >  1 file changed, 21 insertions(+), 2 deletions(-)
+> > [...]
 > 
-> As a result, lockdep conflates cpufreq's policy->constraints notifier
-> rwsems (acquired under subsys_interface_register()'s subsys mutex during
-> cpufreq_online()) with dev_pm_qos's qos->freq notifier rwsems used by
-> devfreq devices (acquired around devfreq->lock in qos_notifier_call()).
-> When a devfreq driver such as UFS also acquires locks under
-> devfreq->lock that tie into cpu_hotplug_lock (e.g. &shost->scan_mutex ->
-> &set->tag_list_lock -> blk_mq_cpuhp_lock -> cpu_hotplug_lock), lockdep
-> reports a false-positive circular locking dependency:
-> 
->   &devfreq->lock --> subsys mutex --> &(c->notifiers)->rwsem
-> 
-> Assign dedicated lock_class_key instances to
-> policy->constraints.min_freq_notifiers.rwsem and
-> policy->constraints.max_freq_notifiers.rwsem in cpufreq_policy_alloc()
-> so that cpufreq policy QoS notifiers are tracked independently from
-> dev_pm_qos frequency notifiers.
-> 
-> Fixes: 36a8015f89e4 ("PM / QoS: Restore DEV_PM_QOS_MIN/MAX_FREQUENCY")
-> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> ---
-> This did indeed trigger a warn on a Qualcomm SC8280XP CRD device where
-> UFS and GPU use devfreq.
-> ---
->  drivers/cpufreq/cpufreq.c | 7 +++++++
->  1 file changed, 7 insertions(+)
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+Applied. Thanks.
+ 
 
 -- 
 viresh
