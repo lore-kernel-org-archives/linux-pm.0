@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797838877;
-	b=DP/mtqiCdRMSUw2EQ/a8fxnLyefl7Lq93I+QzKRpeJNiouY19MdKc7ItTXjTEm6BFYFF
-	 0vEELQXGQpis8vwxh1tfPuJAmGGRy7jt2m2fYTjmA66VdvHas9Rnz70iPeux3f9KnRH3M
-	 Mi1IJHUV3p9mJssfaBEjYET2pO9DLyk4t/sv21uS2r3Awakz1acKpiRhHO7Ha8KxhwAAW
-	 KFxAZ1rYyvdxuA+ecj6l35mU811fjdgBenkFv0c5G3kchYrosNjZhMMF94UN0I5DRwj9o
-	 +wWM1QTAIG1HG/uwQW55GifhN6YiTlA8KCQN1dlrRvLn1zvc8GvKtn57V31wvZGoA4Q==
+	t=1797839316;
+	b=1u0xN/8pT9SrfcOtpwSc87MMkXvPo/EfVqYvoegHr3qhPmcFAGTA/9bIq3qq6Y4Jps2p
+	 VwtCzsPSM9U59sCY3ooW7A+85D27WT48wOtpry7+fLlLOcw42AkTz1NtWABOVHLiSj54Q
+	 Dm3J5Yq+/2gyn4R4rZPG4Tn0DBaXSkypHQI5maVDWtxEdmxR+CYQfS43TO+eJUCzPXC1J
+	 DLoHvgWBovSJvqYFFGoPmN1ncJ4UN80EqSPmJjzaK2Yn7guX9z68Wbe5T0dXcCtRwLexa
+	 metoHhXlW6UcjGciIC/5OZ619EJbEtgKvj4JnFgiPhqImnzswsJr2G+lCDyQW+m4upA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797838877;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ouefniT2717UXR3doVSlWsF7iArLF6lZvJHSlbR6wdw=;
-	b=dG1UKuaRUEAPY4siGW9ru8IZpg63eANw1xxnyLyyxM+3gERv5KT9viypkpugLTFENbsT
-	 x7GFYoUYg49p9MgR3833nzVOmyFCydTXfp73+iG7ynjnCkWhMDeAlI5uxko8I5tJkEZuB
-	 Phd5AlJI9X2uCyNNiyETLY8fEHMf97cNwKW99HIN/wfH85ZWFvvaOSAmfc+nnD9IMibN9
-	 TQXE1Yn0WDCifpDHIW4HPgFpS6q8saJV0u3n+CuB6sd1oTp1maCuS4po0Z9mKdiS7uew3
-	 vlRq+FSplJJjenDBvg7n5qc68L1bgXTo2Vht9nndN9IffEeNKRom8ME/EiyXTXfaR4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839316;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=f+vsXtxzj8AW0HNz0vvLsPh3iNm3LRJr3dMFg5XKJK0=;
+	b=fe9jxJcks/eSqKCpVJ6wsfShAxJ+M+lCCa1GadnzQ38RLtYLk0r6DtYrhkhVSsglfEKC
+	 LhV0/HLYUMIxEzBYaXyUKe4Cku5UcljJyj2PfJ9Xu7A+bjN5kpPLgIPXi76yOMqvTcauf
+	 0bf50OQA9jwKngcrjwVqwkw2gQq0wS+AetK1t8kTvC+UUA3Y1IE0ggqVLIse2eI6KbQUW
+	 RbvqwDXiBL7DaUcx6ik6r3M/OCGCGFrBvGAdKy76EeO5PxW4xYSpCMXN5fuTMJKG4UX6T
+	 1/rMcoXAzkqG/bJtlViiMLaq5JXZYd+16IYtrvte5GZmhk2dtIiHHo76I8ICVmbEFBQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cwqWqLuF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkemATdE;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48212606A31A;
-	Mon, 21 Dec 2026 07:41:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EA77606A31A;
+	Mon, 21 Dec 2026 07:48:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cwqWqLuF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkemATdE
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797838877;
-	b=a6/BvxF+vHTuyu4/bGFLnnQv7/dVP0qMWd9dbaja8OJIYXFjqJjzFcMZaE5dOCTbbVP5
-	 DwvxaSRhWuEc0EyiU9dfHVVTLh+EmLPLCR58Pd/elubNjYqj+uviFQr8W+8+J+C7oRPgD
-	 yVbfSxt5LG84kfevP7w7etu1AKFR4z/4ncF3eJYGTcI1Z0jY8k1qYTlCYSoK5+CivihwY
-	 tpPkO1SU6hFkQ6np2+UPUW7bkBAkrRhWa7ka4fWnUaCeWm9e7MV9MRqNaVEqeAYlFggAN
-	 DBOK1JM6zv42Qj+FzAGw3hLoP5pCRvaVciFuqQvrNDsKy/i19SLQnvRrxL3jq/IYHWQ==
+	t=1797839316;
+	b=y9/mv/5zpcukDHxvj5Y9PrNl5dqlnY6Ap9rAUzVm2cEREAQ3kIKN1BdriK3UxFMl+j0j
+	 MnbGioj6KrxPV4fUyZJ+vs/WgYvdVxZWUEO6Z0nlsfNq7y56rTdjnS49+6q6mZI27Svn6
+	 OZ2BIQseYhWgi2D84ojpTJDmYUpX7YKu3Aduq1Q8UE5r9I3rez755VtylCMijmElommt1
+	 mPsBu3nqAzpjyzGd5mHVCckCv8c6NQ8FHUHUZCZb1Xeu1YXLJ5/aRzzSKlx2tvcNuuorh
+	 rWiKRNCPYSGlr3MkBXMV4HMlmBUNoT97NwrmE0Zq/lMnjUirZO4vpSPhnvtwr2YbbGg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797838877;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ouefniT2717UXR3doVSlWsF7iArLF6lZvJHSlbR6wdw=;
-	b=tiHLuZjLAY7T3vMsKETNGiiKV5H464XfSL0cknRJQ5/cpvxAQqfzCFD6C+wNMPlCKwCc
-	 49c8wgIzJ4RJSte+D+MGFM58DBx3h51ivPTnzRxgols+fuRU065L8hvucVXvxOiWE/3yW
-	 jZrteXBYul2rKivjb9do9ZCoy0VVJ1RBdo9X7c8F46oBK2uWZS8b2cYLG+RgGoobwt0yy
-	 xblyuKEZTI8fKM3pKmAP6uiuz3qwM8uxG6mduigbe0T9F84zB77q2amjBsejIf3pHo2PJ
-	 ZayITgl5B77l1UEfliXWhxRBxNEqXnwsnZ5/7ndQsbUH6tAxwWnC1zIXL7IT/A7lDqA==
+	c=relaxed/relaxed; t=1797839316;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=f+vsXtxzj8AW0HNz0vvLsPh3iNm3LRJr3dMFg5XKJK0=;
+	b=BkSJfEBtAA+S+uKuNykRPEo714+iuRYs8+pBtkNPCTm132UzFnyzK8T7DGOcx0YMQsjs
+	 KXpcHv15JiVzukCt7VR2UK3QFUhcE9X53p3gqw9qaq5CAUI314XINILJgnOCqBAIjJkUV
+	 KZftbXgwGZnDK2WVPbwkmyNx0QguFoRtJTTh0PmxFmLouRmDBW5JJOAHfki0108Z9fKr5
+	 bOTk/fQHxOXe+PvaigtiNRJaFQ/9vfxsREw2S/Yk7JJCVraxK12x/zyVE+4G01W+oNSYw
+	 6YvKqgYdVSUAdUu168qFeSc161ULP6Q5k0X/7WQdiaSMj2TI+tFPax+Zg6pxcC/mkdQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5514C1F000D9;
-	Mon, 21 Dec 2026 07:41:16 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8C1E21F000D9;
+	Mon, 21 Dec 2026 07:48:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797838877;
-	bh=ouefniT2717UXR3doVSlWsF7iArLF6lZvJHSlbR6wdw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=cwqWqLuFHuEHF32jqbMMtVIYRDYdMPj5p6upY0EwpTPD+A1aMV26y7MvfAuxqO1WK
-	 REev6ltPpbGPrDKBEH89qIXNEF5ACQYvkNSU26WDQZfRXF1OIftbwARQlYW+btgG65
-	 5UkuSH2NDB1/GweH7apkuHnE9Zu71zgaxiJ1n5apgovtzJHLgf44p5eyy2O02O4BGN
-	 KtBDDxYvqeXn9Be8IIDZTzCSJaZHz2gu6FeZvQzXGaqApjhoPOdoQGx5K1PRfvKX4k
-	 ZntIlrhdo5CA/C31hqcL8TbDZKl3nu458r/DDbi1WN7/e9SC791mciYLv++Ahovr9Z
-	 n2TcfaCPWsAjg==
+	s=k20260515; t=1797839316;
+	bh=f+vsXtxzj8AW0HNz0vvLsPh3iNm3LRJr3dMFg5XKJK0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=hkemATdETTFReocVeH/DRPBe9MX7+oh72flo52NgFKhc/aK2AhTSTbijYUm0fqekb
+	 K5JmJm7YYWANFvlbV8y31fgAPwSYRmcGjkVkQnzHmr0MxnGMLAdwPYvJdOBszwIQRW
+	 Gt9BHMve27CEdEPK8LOfAieTbGgylgWtfrIrXdvUUAxw0sY9xqz7LOoEwZksM/qQUK
+	 VmoK15P03SeXcUS0e+8p8OxwJ/2w7p589mfOrsUFfNIJonhvZOmW09igolhMm7LLOf
+	 kxuhrzb+JX5d4HuJX2sv2hZ/NOHmQuxB0Kiv1nduInrvxypTsZqHVjBh3eCy9uIhje
+	 rjD/CFNw5hvfQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D557B56011;
-	Mon, 21 Dec 2026 07:41:15 +0000 (UTC)
-From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 08:41:07 +0100
-Subject: [PATCH v2] cpufreq: rcpufreq_dt: Propagate supply allocation
- failures
+	by lkml.kernel.org (Postfix) with ESMTP id 20DEA56033;
+	Mon, 21 Dec 2026 07:48:35 +0000 (UTC)
+From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
+Subject: [PATCH 0/5] power: supply: max17042_battery: Fixes seen on the
+ MAX77705 gauge
+Date: Mon, 21 Dec 2026 07:48:24 +0000
+Message-Id: <20261221-b4-max17042-v1-0-90ae61a26cc5@enser.io>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,119 +85,79 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-perf-rcpufreq-static-supply-v2-1-7af1cc2ae89c@gmail.com>
-X-B4-Tracking: v=1; b=H4sIABLYKGsC/43Oyw6CMBCF4VcxXTtKyy248j0Mi3Y6QA2X2gKRE
- N5digu3Lv/J5MtZmSdnyLPbaWWOZuPN0O8hzieGjexrAqP3ZiISGRe8AEuuAod2qhy9wI9yNAh
- +srZdIMuV5JjHaYUJ2wXrqDLvQ3+U3/aTehKOgQwfSnoC5WSPTTiFvP7wQw1vjfHj4JZj5cwD9
- 9+gmQOHotBxnmpNGCX3upOmveDQsXLbtg+r2Nrf/wAAAA==
-X-Change-ID: 20261219-perf-rcpufreq-static-supply-67ba1c735fc4
-To: "Rafael J. Wysocki" <rafael@kernel.org>, 
- Viresh Kumar <viresh.kumar@linaro.org>
-Cc: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, linux-pm@vger.kernel.org, 
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWOwQ7CIBBEf6XZs8SCta3+ivEAuLVrIjUsGkzDv
+ 8tqPL7JzMuswBgJGY7NChFfxLSECnrTgJ9tuKKiS2Uwrem10aNynbrbrIe2M2pnDs7bSe/7cYC
+ 6eEScKH9tp/OP+elu6JMopOEso3LRBj9LJLgNmJP6+6U0E6clvuVTKeUDDdnI0qMAAAA=
+X-Change-ID: 20261218-b4-max17042-329bcaf15687
+To: Sebastian Reichel <sre@kernel.org>
+Cc: Hans de Goede <hansg@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>, 
+ Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>, 
+ Purism Kernel Team <kernel@puri.sm>, Rob Herring <robh@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+ linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797838875; l=3508;
- i=peder.bergan@gmail.com; s=kernel-contributions;
- h=from:subject:message-id;
- bh=8Eq//KzlrJwjcxuaNJGyrtaHG+6lupomsf9BeLjzj3k=;
- b=NasrEl750aigh5HTflA0vRcyUAcQJXa4sFHMqQ0BFhC4c04DKeQ2NHoADn4FRajlQxBUnu9AT
- cWFgsp2FQeNAMcKvGUPrVmEyrWVQvYLkYtwMnjs3/kxMyqD3quftUG9
-X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
- pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
-X-Endpoint-Received: by B4 Relay for
- peder.bergan@gmail.com/kernel-contributions with auth_id=1395
-X-Original-From: Peder Bergan <peder.bergan@gmail.com>
-Reply-To: peder.bergan@gmail.com
-Content-Transfer-Encoding: 7bit
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797839314; l=2158;
+ i=emcp@enser.io; s=ultron; h=from:subject:message-id;
+ bh=EwuJZQp9ayjuxmr5fzZIo3RrCndLGlkA4QqhPpKpr3A=;
+ b=Zs6p75aH+mcGqt0pEqwXHD1SF3wnwiuzIHJGw+LM+5NCF4l4G9VcYWC7Us86t6EqrmAKZOmPU
+ J3Kai8a4eYQDKwAw6c2Bb9hgMpR3z3vTCTD2thlhjHzsXlKJgN9vUba
+X-Developer-Key: i=emcp@enser.io; a=ed25519;
+ pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
+X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
+X-Original-From: Erik Peterson <emcp@enser.io>
+Reply-To: emcp@enser.io
 
-From: Peder Bergan <peder.bergan@gmail.com>
+These patches fix four things in max17042_battery, found with the
+MAX77705 fuel gauge of a Samsung Galaxy Tab S7+ (SM8250), which the
+driver serves as a MAX17047:
 
-find_supply_names() returns None both when the device tree has no
-supply property and when an allocation fails. As a result, init()
-can skip regulator configuration even when a supply is present.
-On CPU0, an allocation failure can also cause the driver to fall
-back to "cpu" despite the presence of "cpu0-supply".
+ - Patch 1: a gauge cell without an interrupt logged two errors at probe
+   and passed -ENXIO on as its IRQ.
+ - Patch 2: cycle_count was reported in percent of a cycle, 100 times
+   too high.
+ - Patch 3: the Age register, the gauge's own health estimate, was not
+   exposed. It is now state_of_health.
+ - Patches 4 and 5: a board that wires the battery thermistor to an ADC
+   instead of the gauge can name that io-channel, and the driver reads
+   the temperature from it.
 
-Look up the supply using static property names and return a borrowed
-name, as cpufreq-dt does. Prefer "cpu0-supply" on CPU0 and only try
-"cpu-supply" there if the legacy property is absent.
+Tested on the Tab S7+ with next-20261218 and this series:
 
-Allocate the CString and its vector in init() so that either failure
-returns -ENOMEM. This also avoids allocating temporary property names.
+ - No IRQ errors at probe (two lines without patch 1).
+ - Cycles register 802 reads as cycle_count 8.
+ - Age 0x5c17 reads as state_of_health 92.
+ - temp reads 22.5 C against 22.544 C on the PM8150L thermistor channel,
+   and stays with it (22.6 to 22.7 C) while three minutes of CPU load
+   take the SoC from 28.4 to 61.6 C.
 
-Fixes: 06149d8f2216 ("cpufreq: Add Rust-based cpufreq-dt driver")
-Reported-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Closes: https://lore.kernel.org/r/ae31bf4e-72a2-4503-a444-0b6152c75c9d@oss.qualcomm.com
-Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
----
-OpenAI Codex assisted with coding and testing.
----
-Changes in v2:
-- Select the supply without allocating, as suggested by Zhongqiu Han.
-- Return -ENOMEM from init() if allocating the name or vector fails.
-- Add Fixes, Reported-by and Closes tags.
-- Link to v1: https://patch.msgid.link/20261219-perf-rcpufreq-static-supply-v1-1-99d375ddec04@gmail.com
----
- drivers/cpufreq/rcpufreq_dt.rs | 31 +++++++++++++------------------
- 1 file changed, 13 insertions(+), 18 deletions(-)
-
-diff --git a/drivers/cpufreq/rcpufreq_dt.rs b/drivers/cpufreq/rcpufreq_dt.rs
-index 656bc960f5418f..e18c176f60bb13 100644
---- a/drivers/cpufreq/rcpufreq_dt.rs
-+++ b/drivers/cpufreq/rcpufreq_dt.rs
-@@ -22,23 +22,16 @@
-     sync::Arc,
- };
- 
--/// Finds exact supply name from the OF node.
--fn find_supply_name_exact(dev: &Device, name: &str) -> Option<CString> {
--    let prop_name = CString::try_from_fmt(fmt!("{name}-supply")).ok()?;
--    dev.fwnode()?
--        .property_present(&prop_name)
--        .then(|| CString::try_from_fmt(fmt!("{name}")).ok())
--        .flatten()
--}
-+/// Finds the CPU supply name in the device tree.
-+fn find_supply_name(dev: &Device, cpu: cpu::CpuId) -> Option<&'static CStr> {
-+    let node = dev.fwnode()?;
- 
--/// Finds supply name for the CPU from DT.
--fn find_supply_names(dev: &Device, cpu: cpu::CpuId) -> Option<KVec<CString>> {
--    // Try "cpu0" for older DTs, fallback to "cpu".
--    (cpu.as_u32() == 0)
--        .then(|| find_supply_name_exact(dev, "cpu0"))
--        .flatten()
--        .or_else(|| find_supply_name_exact(dev, "cpu"))
--        .and_then(|name| kernel::kvec![name].ok())
-+    // Older device trees use "cpu0-supply" for CPU0.
-+    if cpu.as_u32() == 0 && node.property_present(c"cpu0-supply") {
-+        return Some(c"cpu0");
-+    }
-+
-+    node.property_present(c"cpu-supply").then_some(c"cpu")
- }
- 
- /// Represents the cpufreq dt device.
-@@ -75,8 +68,10 @@ fn init(policy: &mut cpufreq::Policy) -> Result<Self::PData> {
- 
-         mask.set(cpu);
- 
--        let token = find_supply_names(dev, cpu)
--            .map(|names| {
-+        let token = find_supply_name(dev, cpu)
-+            .map(|name| {
-+                let names = kernel::kvec![CString::try_from(name)?]?;
-+
-                 opp::Config::<Self>::new()
-                     .set_regulator_names(names)?
-                     .set(dev)
+Patch 2 divides by 100 for every chip type the driver serves, and patch 3
+assumes Age has the same meaning on all of them. The MAX17042 and
+MAX17047 datasheets support both; the other types were not checked.
+André, could you say whether this holds for the MAX77759?
 
 ---
-base-commit: 579ff0cb0937741c6cc2202f0bd5372ec4389865
-change-id: 20261219-perf-rcpufreq-static-supply-67ba1c735fc4
+---
+Erik Peterson (5):
+      power: supply: max17042_battery: Treat a missing platform IRQ as no IRQ
+      power: supply: max17042_battery: Report cycle_count in full cycles
+      power: supply: max17042_battery: Report the Age register as state_of_health
+      dt-bindings: power: supply: max17042: Add a temperature io-channel
+      power: supply: max17042_battery: Read the temperature from an io-channel
+
+ .../bindings/power/supply/maxim,max17042.yaml      |  9 +++++
+ drivers/power/supply/Kconfig                       |  1 +
+ drivers/power/supply/max17042_battery.c            | 39 ++++++++++++++++++++--
+ 3 files changed, 47 insertions(+), 2 deletions(-)
+---
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+change-id: 20261218-b4-max17042-329bcaf15687
 
 Best regards,
 --  
-Peder Bergan <peder.bergan@gmail.com>
+Erik Peterson <emcp@enser.io>
 
 
