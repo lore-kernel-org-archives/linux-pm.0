@@ -1,64 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874548;
-	b=nJgX2xQbHVUkln0jvnXesq0vUrhW2rAG1Xy66Uh06MfTPf0pfJme4JJoHWXF946gugpc
-	 QPGvaVjFLwKTIA6lkHk3W/Zf1CQ/nvaG5DNHJRar7IBmF0hlg/quWmvFjM2+yphOg/nmX
-	 sbCVspzhYws0RuDzuED53mrDlYqh1MemL+pATRHRTbWFkaA+O0vhtBVTPP23xndv3sMob
-	 7+q86IePZpMvrryIOHueu114lobt2Gt0JDzOVN5Zv5oH/oO55J/hacW54BQ2sD4YIuCTX
-	 pmwI5mSpishdyrA8XGpsv70o5kaomuK/uQalyzWqMtEOXXgUoX3Nh0K7iRCB1sQMkBA==
+	t=1797874564;
+	b=ZA7v784jRS7jM0OHTmf/+11Nb1E3/T+wsfm5liDPdZbf2++un8BBuOxLthatn33t/Z+A
+	 WLDnJY4byrqRprToHe75+SVIQPE++f0pvYKSnKM+VttTIP7zRJTWtmegFhYKTktPjjzy6
+	 ZIJ6HnDBLsK7pW7nW1swu2JwliB6Wx+Xxt5qbKIoL4u6MILUl33/kZ/jjVE94J9FiF7HV
+	 iudwKJDL4mbOS/+HA/p8JzENu3m55FSplnZqnjLDsyJedF8xncJYviKI9By6DlQbVWzEo
+	 9lzIGG+C9WTBNCsfP3GRElk0zxGYLvehmFGRSFHI5RAueXdmbkrhSOW6JYRr3bHMGog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874548;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874564;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=3yEwqyQdzI8/IPO6kQcpn3xd/5dPuqvhQwntAzdjK/Y=;
-	b=XY271XiFoNG+fs+wLIlc6NDksuHlwZeCwO7Ev3Iwog1dqPyc6/leRMY8xC9bXCtprWEU
-	 /R51vU+gDjU8pYThVQfYFwVc1fx9rtpdG0298Hh6WZAoAo3I90eTdJJx2T9oLLP0hKTHc
-	 zRG784XzWZI2Aor+uVUte5L5aXYM9nc8CirCpzrPcSsZvhiir5/knlZkMOlfjuXjDsE9Q
-	 Zs3RJTg2z6VkF6JI2MjwPTC30GheB4bSbqlwFffwYX/LahaiKDQstDZF+zxCjfRl1hoXw
-	 RkFanYkuYdQPTEyFXuBbIiU8vUJsgL++dhrV7Npp/z8CplBRV56D3v4Mt9hNuwpsmPg==
+	bh=eIEd4gEMwV9Abvgx86ThnzkZqAtKqcIGXagIkwKYZIU=;
+	b=czz055pMBOYcQF6spUAtKk5szxG8fobKdj0Zi9q+EBxmSHxEcpoJOZ8AzDhgtCBaEoHd
+	 +kCHXyqIajiqi3THrVLJu4mk5XrlTQEW6ujf0oDAy6s0mkNDSd+sRZrClDu9k1+3Gyo1h
+	 oQcm9qm3oMvTnMf/5oLdqsnmUdgvBQOrB8OEXvQzDVhbbXSNSIYokLCWrRYnGSZKmyxUK
+	 Ru5hGjmpbj+uoSpPkRX+ataQOJPbi2/Y97lIfR9xCFIsgK6u/wuYxGZnbQwRnajqSvFml
+	 uTPjN0XUc2ZxH1j1y/3U5+J8rs8iRWm3hWN/OdeImvVnm8ZjzOllnintkD9+yNOKHgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OAmIgbr7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ot29I7ZR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F5A3606A6A3;
-	Mon, 21 Dec 2026 17:35:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6CFF612BB88;
+	Mon, 21 Dec 2026 17:36:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OAmIgbr7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA22C1F000DA;
-	Mon, 21 Dec 2026 17:35:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ot29I7ZR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 468A71F000DB;
+	Mon, 21 Dec 2026 17:36:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874548;
-	bh=3yEwqyQdzI8/IPO6kQcpn3xd/5dPuqvhQwntAzdjK/Y=;
+	s=k20260515; t=1797874564;
+	bh=eIEd4gEMwV9Abvgx86ThnzkZqAtKqcIGXagIkwKYZIU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OAmIgbr7c8lY6BsmrCh4ZXHZu5s71pHE181WHUvy4e1zH3piSws5j/LQ1KXrTfPzz
-	 6/vqu9JXhQ//Pj+3rRHzXgiyyz9VAOZk+nZ6Oq1NJG1cFJQs+eg/53vI0xADeggUIH
-	 S08h9Kn4M6pexYg1YbY3ewEa7e3E/GCJzAlB0DaruXXiFuiGk3YImsuRsrZ6Ka+MZ2
-	 mp3rxQSv6HfGVoUAd8UoTJnP3Uk6kSEn3utEjTsBmhU5PDXEW2gJeubPzAbfiTUMNx
-	 oGex0Ldvi/TAQ7+s0tnIc6j521OCXZXV16+MuN5bldgMwdH4WDPFwNInC5zfXPWrLW
-	 W9pPfL/TauIoA==
+	b=ot29I7ZR/MOU4ECUoq4BlVsN6/7T6cYfsNPdWNkJkPy4izeSKCy99j6SVBmDNofCL
+	 ppTqZdXRy+3B8Bo5owXqW5CSzeWx16cX1CMr3e/iVj/BmPj+r3eB3shtKTzRcYjftF
+	 LSNSSPfLaCoyAIMV22aDJXzQN+84XuTm5FOHPAgcUhU/lPjdObwzoo+AybpXc+dhzD
+	 L7XcjeAuAuyRIy3rQBslzkViCbGVYBny0TX52l0m5B7ldOKy0P57RqLiaZ7C/ELHmN
+	 6+2uzph/bc8VDkQpR6cIBx+temDtJnDvfRBEkf8UDooI6hrJKCQN/eGp0BeBxU/5rc
+	 Wd7O+bY6bj15A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Priyansh Jain <priyansh.jain@oss.qualcomm.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+Cc: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
 	Sasha Levin <sashal@kernel.org>,
-	amitk@kernel.org,
-	thara.gopinath@gmail.com,
-	agross@kernel.org,
-	andersson@kernel.org,
 	rafael@kernel.org,
-	daniel.lezcano@linaro.org,
+	len.brown@intel.com,
+	pavel@ucw.cz,
 	linux-pm@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] thermal/drivers/qcom/tsens: Widen temperature limits to match hardware range
-Date: Mon, 21 Dec 2026 12:00:44 -0500
-Message-ID: <20261221171316.1184659-729-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] docs: power: supply: fix power_supply_class.rst status, health and time_to
+Date: Mon, 21 Dec 2026 12:00:53 -0500
+Message-ID: <20261221171316.1184659-738-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,346 +72,323 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Priyansh Jain <priyansh.jain@oss.qualcomm.com>
+From: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
 
-[ Upstream commit eca1247443d41f695c389e4109c2d7986f8fd95e ]
+[ Upstream commit 420a1e2763b5df3ed90f92d97cf30fe43822bba8 ]
 
-The TSENS v2 software driver currently clamps trip_min_temp and
-trip_max_temp to -40°C and 120°C respectively. However, the
-TSENS v2 hardware temperature threshold registers support a wider
-programmable range from -204°C to +204°C.
+Correct STATUS/HEALTH references to POWER_SUPPLY_* enums in
+include/linux/power_supply.h instead of the nonexistent battery.h
+macros. Document TIME_TO_{EMPTY,FULL}_{NOW,AVG}, fix the "operatable"
+typo, and note that MODEL_NAME and MANUFACTURER already exist.
 
-On newer chipsets using TSENS v2, devices may legitimately operate
-beyond the existing software limits (for example, up to 130°C). When a
-trip temperature is programmed outside the software clamped range, it is
-constrained to 120°C on the upper end or -40°C on the lower end.
-If the actual temperature continues to exceed this clamped limit, the
-threshold is immediately violated again, which can result in a
-continuous interrupt storm.
-
-Expand the TSENS v2 software trip temperature limits to match the full
-hardware supported range (-204°C to +204°C). This avoids repeated
-threshold reprogramming and ensures correct trip handling on TSENS v2
-based platforms.
-
-Signed-off-by: Priyansh Jain <priyansh.jain@oss.qualcomm.com>
-Signed-off-by: Daniel Lezcano <daniel.lezcano@kernel.org>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260508100700.772985-3-priyansh.jain@oss.qualcomm.com
+Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+Link: https://patch.msgid.link/20260831155339.181487-4-ivanrwcm25@gmail.com
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `eca1247443d41` to the checked-out v7.3.6 tree.** This tree
-has a concrete mismatch. Kaanapali configures a 120°C hot trip followed
-by a 125°C critical trip on a level-triggered TSENS v2 sensor. After the
-hot trip is crossed, the driver can program 120°C again when the thermal
-core asks for 125°C. The interrupt can then remain asserted while the
-temperature is still below the next trip. The patch lets the driver
-program the requested 125°C threshold. It applies cleanly. [Kaanapali
-trips](/home/sasha/linux-
-cve/arch/arm64/boot/dts/qcom/kaanapali.dtsi:6259) · [Interrupt
-configuration](/home/sasha/linux-
-cve/arch/arm64/boot/dts/qcom/kaanapali.dtsi:3723) · [Driver
-clamp](/home/sasha/linux-cve/drivers/thermal/qcom/tsens.c:770)
+**Backport the documentation fix to v7.3.6 with one sentence adjusted.**
+The checked-out guide points readers to the wrong header and gives
+incomplete names for four existing battery properties. The upstream
+patch corrects those errors, but introduces two warnings that fail a
+strict Sphinx build. I verified a backport that fixes the markup and
+describes the averaged estimate without promising a fixed averaging
+period. It applies cleanly and builds without warnings. [Tested v7.3.6
+patch](/tmp/power-supply-doc-review.hkSH8yon/power-supply-
+class-v7.3.6.patch)
+
+## Verification
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `thermal/drivers/qcom/tsens`. Action
-  `Widen`. The author intends to align the generic TSENS v2 trip limits
-  with its programmable threshold range.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Priyansh
-  Jain <priyansh.jain@oss.qualcomm.com>`, `Signed-off-by: Daniel Lezcano
-  <daniel.lezcano@kernel.org>`, `Reviewed-by: Konrad Dybcio
-  <konrad.dybcio@oss.qualcomm.com>`, and the linked submission. There
-  are no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
-  trailers. [Commit’s Link trailer](https://patch.msgid.link/20260508100
-  700.772985-3-priyansh.jain@oss.qualcomm.com)
-- **1.3 Record:** The author describes valid temperatures beyond the old
-  software bounds, gives 130°C as an example, and identifies a
-  continuous interrupt storm as the possible symptom. The message gives
-  no kernel release, IRQ measurements, or crash trace. [Author’s
-  submission](https://lists.openwall.net/linux-kernel/2026/05/08/725)
-- **1.4 Record:** The subject describes a range increase, but the body
-  identifies a functional bug. The existing driver accepts a trip
-  request and returns success after writing a different threshold.
-  [Threshold writes and return value](/home/sasha/linux-
-  cve/drivers/thermal/qcom/tsens.c:770)
+- **1.1 Record:** A path-limited subject search found upstream commit
+  `420a1e2763b5d`. The subsystem is `docs: power: supply:`, the verb is
+  `fix`, and the stated intent is to correct the power-supply class
+  guide.
+- **1.2 Record:** `git show` found three trailers, in order: `Signed-
+  off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>`, the `Link`
+  below, and `Signed-off-by: Sebastian Reichel
+  <sebastian.reichel@collabora.com>`. There are no `Fixes`, `Reported-
+  by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc` trailers.
+  [Commit’s Link trailer](https://patch.msgid.link/20260831155339.181487
+  -4-ivanrwcm25@gmail.com)
+- **1.3 Record:** The body identifies stale enum references, incomplete
+  time-property names, a temperature spelling error, and outdated advice
+  about model and manufacturer properties. It gives no affected version,
+  runtime symptom, or user report.
+- **1.4 Record:** The subject and diff agree that this is an explicit
+  documentation fix. The diff contains no executable changes.
 
-### Phase 2 — Diff
+### Phase 2 — Diff and fix quality
 
-- **2.1 Record:** One file, `drivers/thermal/qcom/tsens-v2.c`, one hunk,
-  two additions and two deletions. Only the `tsens_v2_feat` initializer
-  changes. No function changes. [Feature table](/home/sasha/linux-
-  cve/drivers/thermal/qcom/tsens-v2.c:50)
-- **2.2 Record:** On the normal trip-programming path, the old bounds
-  are −40,000 and 120,000 millidegrees Celsius. The new bounds are
-  −204,000 and 204,000. Requests inside the old interval produce the
-  same values. A 125,000 request changes from register value `1200` to
-  `1250`.
-- **2.3 Record:** This is a threshold-programming logic error. The v2
-  driver uses deci-Celsius and 12-bit upper and lower fields. The
-  proposed endpoints encode as −2040 and +2040, both representable in a
-  signed 12-bit field. [Conversion](/home/sasha/linux-
-  cve/drivers/thermal/qcom/tsens.c:412) · [Register
+- **2.1 Record:** `git show --numstat --patch` found one file, 11
+  insertions, 12 deletions, and no functions changed. [Power-supply
+  class guide](/home/sasha/linux-
+  cve/Documentation/power/power_supply_class.rst:82)
+- **2.2 Record:** The status hunk changes `BATTERY_STATUS_*` to
+  `POWER_SUPPLY_STATUS_*` and names the correct header. The health hunk
+  corrects the header and grammar. The temperature/time hunk fixes both
+  spellings and names the `_NOW` and `_AVG` forms of both estimates. The
+  Q&A hunk deletes the obsolete future-properties list. Unlike the
+  posted patch, the committed diff adds no affirmative sentence about
+  `MODEL_NAME` or `MANUFACTURER`. [Posted
+  patch](https://lkml.iu.edu/2608.3/14876.html)
+- **2.3 Record:** This is a mismatch between the guide and the
+  implemented interface. The local header defines the status and health
+  enums, all four time properties, and both identity properties. The
+  sysfs table contains the corresponding entries. [Enums and
+  properties](/home/sasha/linux-cve/include/linux/power_supply.h:37) ·
+  [Sysfs attributes](/home/sasha/linux-
+  cve/drivers/power/supply/power_supply_sysfs.c:219)
+- **2.4 Record:** Docutils parsed the original page without warnings.
+  The candidate produced two unmatched-emphasis warnings at line 211
+  because `*_NOW` and `*_AVG` begin with bare asterisks. A one-page HTML
+  build with the checkout’s Sphinx configuration and `-W` confirmed the
+  regression. Rendering the suffixes as inline literals cleared both
+  warnings.
+
+### Phase 3 — Git history and prerequisites
+
+- **3.1 Record:** `git blame` traced the current lines through the ReST
+  conversion `151f4e2bdc7a0`. Blaming the preceding `.txt` file traced
+  the header references, time headings, and Q&A list to `4a11b59d82836`,
+  first released in v2.6.23. The temperature typo came from
+  `6bb1d272d7c9f`, first released in v3.17. Adjacent release-tag
+  ancestry checks established both boundaries. Both commits are
+  ancestors of local `HEAD`.
+- **3.2 Record:** There is no `Fixes` target to follow. Inspecting the
+  header in `4a11b59d82836` confirmed that the enum names, four suffixed
+  time properties, model, and manufacturer already existed when the
+  original guide appeared.
+- **3.3 Record:** The path-limited file log shows that `06b54f2d741b6`
+  cleaned up the guide in 2025 and left the errors in place. The
+  candidate belongs to a series, but its file changes stand alone.
+- **3.4 Record:** The author’s path-limited history includes
+  `2648e3d4ca080` on OCV allocation errors and `c996fa11ce861` on hwmon
+  rollback. `MAINTAINERS` identifies committer Sebastian Reichel as the
+  power-supply maintainer. [Maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:21775)
+- **3.5 Record:** The candidate changes no function or data structure.
+  File history, inspection of the sibling patches, and a successful
+  standalone `git apply --check` on v7.3.6 establish that it needs no
+  prerequisite.
+
+### Phase 4 — Mailing-list investigation
+
+- **4.1 Record:** `b4 dig -c 420a1e2763b5d` located v1 patch 3/5 through
+  its message ID. `b4 dig -a` and a separate `lei` subject search found
+  only v1. Reichel’s upstream acknowledgment identifies the exact
+  commit. The retrieved thread contains no objection or stable
+  nomination for patch 3. [Submission](https://lore.kernel.org/all/20260
+  831155339.181487-4-ivanrwcm25@gmail.com/) · [Maintainer
+  reply](https://lists.openwall.net/linux-kernel/2026/10/04/841)
+- **4.2 Record:** `b4 dig -w` and the message headers confirm that the
+  patch went to Reichel, with Rafael J. Wysocki, `linux-pm`, and `linux-
+  kernel` copied. The cover letter reports a power-supply object build
+  and checkpatch run. It reports no documentation build. [Series cover
+  letter](https://lists.openwall.net/linux-kernel/2026/08/31/2785)
+- **4.3 Record:** The commit link leads to the submission. A separate
+  archive search found an October 5 kernel test robot report naming this
+  exact SHA and reporting the same two new warnings at line 211. The
+  report concerns a defect **introduced by the candidate**. No affected-
+  reader count was established for the original documentation errors.
+  [Kernel test robot report](https://lore.kernel.org/oe-kbuild-
+  all/202610050416.L69x2Wpo-lkp@intel.com/)
+- **4.4 Record:** `b4 dig -m` and `lei` retrieved the series. The other
+  patches cover OCV error handling, hwmon rollback, supply-type ABI
+  text, and indentation. The maintainer’s request about deprecated USB
+  types concerned patch 4/5. [Series thread](https://lore.kernel.org/all
+  /20260831155339.181487-1-ivanrwcm25@gmail.com/)
+- **4.5 Record:** Targeted `lei` queries of the stable archive returned
+  no matching discussion. Direct web fetches of lore failed, and `b4`
+  reported search-server errors before resolving the message ID. The
+  retrieved mailboxes verified the submission and robot report.
+  Discussions outside the search results remain unverified.
+
+### Phase 5 — Code semantics and reachability
+
+- **5.1 Record:** No functions are modified or added. Semcode was
+  unavailable, so I checked the diff, header, sysfs table, and drivers
+  directly.
+- **5.2 Record:** There are no callers of changed code. For the
+  interface described, `power_supply_init_attrs()` assigns the sysfs
+  show callback, and `power_supply_attr_is_visible()` checks which
+  properties a supply supports. [Attribute
+  registration](/home/sasha/linux-
+  cve/drivers/power/supply/power_supply_sysfs.c:507) · [Visibility
+  check](/home/sasha/linux-
+  cve/drivers/power/supply/power_supply_sysfs.c:464)
+- **5.3 Record:** The existing read path runs from
+  `power_supply_show_property()` through
+  `power_supply_format_property()` to `power_supply_get_property()`. The
+  SBS driver maps time estimates to device registers and converts
+  minutes to seconds. [Read path](/home/sasha/linux-
+  cve/drivers/power/supply/power_supply_sysfs.c:356) · [SBS time
+  conversion](/home/sasha/linux-cve/drivers/power/supply/sbs-
+  battery.c:757)
+- **5.4 Record:** Userspace can read the supported attributes. The
+  documentation error is encountered when someone consults the guide.
+  Reading a battery property does not execute any changed code.
+- **5.5 Record:** A scoped search located the stale headings in this
+  guide. The guide already defines the `_NOW` and `_AVG` suffixes. The
+  PMU driver illustrates why the new fixed-period wording is too strong:
+  it exports `time_remaining`, which its backend derives from charge and
+  reported amperage without specifying an averaging interval. [Suffix
   definitions](/home/sasha/linux-
-  cve/drivers/thermal/qcom/tsens-v2.c:102)
-- **2.4 Record:** The correction is surgical. It changes neither the
-  configured thermal policy nor the critical-threshold register. The
-  meaningful regression question is how older devices sharing
-  `tsens_v2_feat` handle the wider values, including when the core
-  requests an open-ended window. The reviewer raised that question
-  explicitly. [Core window defaults](/home/sasha/linux-
-  cve/drivers/thermal/thermal_core.c:551) · [Reviewer’s
-  question](https://lkml.rescloud.iu.edu/2604.3/12389.html)
+  cve/Documentation/power/power_supply_class.rst:74) · [PMU
+  property](/home/sasha/linux-
+  cve/drivers/power/supply/pmu_battery.c:116) · [Time
+  calculation](/home/sasha/linux-cve/drivers/macintosh/via-pmu.c:822)
 
-### Phase 3 — Git history
+### Phase 6 — Applicability to this checkout
 
-- **3.1 Record:** Blame attributes the current initializer lines to
-  `f63baced3839f`, first present in v6.2. The restriction itself dates
-  to `634e11d5b450a`, first present in v5.5, which introduced the
-  literal clamp with interrupt support. `a7ff82976122e` subsequently
-  moved that code into `tsens.c`. All three are ancestors of local
-  `HEAD`.
-- **3.2 Record:** There is no `Fixes:` target. Inspecting the historical
-  diffs independently established that `f63baced3839f` preserved the
-  earlier generic limits when it made them configurable per platform.
-- **3.3 Record:** Later file history includes IPQ8074 support, v2
-  calibration, suspend, and wake-IRQ changes. The candidate was
-  submitted as patch 2/2. Its two assignments have standalone effect.
-- **3.4 Record:** Priyansh Jain is a recurring TSENS contributor. Local
-  history includes his suspend, temperature-read, and wake-IRQ work.
-  `MAINTAINERS` names Amit Kucheria and Thara Gopinath for TSENS, Daniel
-  Lezcano for thermal, and Konrad Dybcio for ARM/Qualcomm. [TSENS
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:22642) · [Thermal
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:27135) · [Qualcomm
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:3432)
-- **3.5 Record:** No prerequisite needs backporting. The companion
-  temperature-read change, `e28ef2f3ccea2`, is already an ancestor of
-  `HEAD`. It changes sampling in `tsens.c` and `tsens.h`. The range
-  correction uses existing fields and conversion code.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`; the Makefile independently gives 7.3.6. Inspection
+  confirmed every affected passage in this checkout. [Local kernel
+  version](/home/sasha/linux-cve/Makefile:2)
+- **6.2 Record:** The local document and the upstream parent have the
+  identical blob `6d11f8c594a0b`. Both the upstream diff and the
+  adjusted patch pass `git apply --check`. I applied the adjusted patch
+  to a temporary copy and verified that the result was byte-identical to
+  the page that passed Sphinx `-W`. The checkout was left untouched.
+- **6.3 Record:** The local file history and old text show that no
+  equivalent correction is present. The inspected `origin/master` and
+  `linux-next/master` histories for this file showed no later markup
+  repair.
 
-### Phase 4 — Mailing-list evidence
+### Phase 7 — Subsystem context
 
-- **4.1 Record:** The author posted v1 on April 30 and v2 on May 8,
-  2026. Both propose the same two limits. On v1, Konrad asked whether
-  they also hold for MSM8996 and MSM8953. He gave v2 his `Reviewed-by`.
-  I found no NAK or later author revision of the range change. The later
-  v5 submission concerns the companion read patch. [v1
-  submission](https://lists.openwall.net/linux-kernel/2026/04/30/369) ·
-  [v1 review](https://lkml.rescloud.iu.edu/2604.3/12389.html) · [v2 revi
-  ew](https://lore.kernel.org/r/c97ffe81-7664-4647-b60d-
-  fd2cd6f54708@oss.qualcomm.com)
-- **4.2 Record:** `b4 dig -w` and the original headers identify Amit
-  Kucheria, Thara Gopinath, Rafael Wysocki, Daniel Lezcano, Zhang Rui,
-  and Lukasz Luba as recipients. The submission copied `linux-pm`,
-  `linux-arm-msm`, `linux-kernel`, Manaf Pallikunhi, and the author.
-  Konrad supplied the recorded review. [Original submission and
-  headers](https://lists.openwall.net/linux-kernel/2026/05/08/725)
-- **4.3 Record:** The `Link:` leads to the patch. I found no separate
-  field report, affected-user count, or hardware test result. Two
-  kernel-test-robot replies reported misleading indentation in
-  `get_temp_tsens_valid()` from the companion patch. The range hunk
-  contains no such code. [GCC report](https://lists.openwall.net/linux-
-  kernel/2026/05/14/1506) · [Clang
-  report](https://lists.openwall.net/linux-kernel/2026/05/14/1661)
-- **4.4 Record:** The cover letter distinguishes atomic sensor sampling
-  in patch 1 from threshold programming in patch 2. The later standalone
-  sampling submission confirms that distinction. [Series cover letter](h
-  ttps://lkml.rescloud.iu.edu/hypermail/linux/kernel/2605.1/00554.html)
-  · [Standalone sampling patch](https://lore.kernel.org/r/20260514113643
-  .1954111-1-priyansh.jain@oss.qualcomm.com)
-- **4.5 Record:** No stable nomination or objection appeared in the
-  retrieved review threads. Direct stable-archive searches failed, and
-  fallback searches yielded no independently verifiable stable
-  discussion. The broader stable-list history is **unverified**.
-
-### Phase 5 — Code semantics
-
-- **5.1 Record:** No function is added or modified. The runtime consumer
-  of the changed fields is `tsens_set_trips()`. [Driver
-  callback](/home/sasha/linux-cve/drivers/thermal/qcom/tsens.c:750)
-- **5.2 Record:** `tsens_probe()` selects the platform feature table.
-  `tsens_register()` registers `tsens_of_ops` with each thermal zone.
-  The thermal core calls its `.set_trips` callback when the requested
-  window changes. [Platform-data selection](/home/sasha/linux-
-  cve/drivers/thermal/qcom/tsens.c:1425) · [Zone
-  registration](/home/sasha/linux-cve/drivers/thermal/qcom/tsens.c:1326)
-  · [Callback dispatch](/home/sasha/linux-
-  cve/drivers/thermal/thermal_trip.c:54)
-- **5.3 Record:** `tsens_set_trips()` clamps and converts both bounds,
-  writes `LOW_THRESH` and `UP_THRESH` under the existing lock, then
-  unmasks both interrupts. The v2 enable operation clears the
-  corresponding mask bit. [Threshold programming](/home/sasha/linux-
-  cve/drivers/thermal/qcom/tsens.c:770) · [v2 IRQ
-  control](/home/sasha/linux-cve/drivers/thermal/qcom/tsens.c:448)
-- **5.4 Record:** The threaded upper/lower IRQ handler checks violation
-  status and calls `thermal_zone_device_update()`. The core computes the
-  next window and caches the **requested** bounds. If that request stays
-  at 125°C while hardware was programmed to 120°C, the core can skip the
-  register write on subsequent updates. Repeated IRQs therefore do not
-  require repeated writes. This path is hardware-driven and requires no
-  userspace action. [IRQ handler](/home/sasha/linux-
-  cve/drivers/thermal/qcom/tsens.c:685) · [Window
-  calculation](/home/sasha/linux-cve/drivers/thermal/thermal_core.c:534)
-  · [Window cache](/home/sasha/linux-
-  cve/drivers/thermal/thermal_trip.c:63)
-- **5.5 Record:** Generic v2, legacy MSM8996, and automotive v2 platform
-  data share the changed table. The separate IPQ8074 and IPQ5332 feature
-  tables specify 0–204°C. Older TSENS generations also have their own
-  tables. [Platform-data mappings](/home/sasha/linux-
-  cve/drivers/thermal/qcom/tsens-v2.c:268) · [IPQ
-  bounds](/home/sasha/linux-cve/drivers/thermal/qcom/tsens-v2.c:61)
-
-### Phase 6 — Local applicability
-
-- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6` at
-  `1a0388846138`. The old limits are present at lines 57–58. [Local
-  feature values](/home/sasha/linux-
-  cve/drivers/thermal/qcom/tsens-v2.c:57)
-- **6.2 Record:** The complete local `tsens-v2.c` and the candidate’s
-  parent version have the identical blob ID
-  `2ee117aa91baeab7aa52c96d8f5512efef5d1f16`. `git apply --check
-  --index` passed on the candidate diff. No backport adjustment is
-  needed.
-- **6.3 Record:** Path-limited history searches and inspection of the
-  active callback found no equivalent correction. The local driver still
-  clamps both bounds to the old table values and enables both IRQs.
-
-### Phase 7 — Subsystem
-
-- **7.1 Record:** **PERIPHERAL** by reach. This affects Qualcomm SoC
-  thermal monitoring on devices using the shared v2 feature table, built
-  through `CONFIG_QCOM_TSENS`. [Kconfig](/home/sasha/linux-
-  cve/drivers/thermal/qcom/Kconfig:2) · [Driver build
-  rule](/home/sasha/linux-cve/drivers/thermal/qcom/Makefile:2)
-- **7.2 Record:** The subsystem is actively maintained. The latest 20
-  local Qualcomm thermal commits include TSENS sampling and wake-IRQ
-  work alongside other Qualcomm thermal-driver changes. The threshold
-  restriction predates that activity.
+- **7.1 Record:** **IMPORTANT**, power-supply class documentation. The
+  guide describes the shared driver and sysfs interface and is included
+  in the power documentation index. [Power documentation
+  index](/home/sasha/linux-cve/Documentation/power/index.rst:19)
+- **7.2 Record:** The latest 20 local commits under
+  `drivers/power/supply/` include active driver fixes. The guide itself
+  changes infrequently, with five entries in its local `.rst` path
+  history.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is platform- and
-  configuration-specific. Kaanapali is a verified in-tree example. Its
-  `tsens0` uses the generic v2 compatible and a level-high `uplow`
-  interrupt. [Sensor and interrupt binding](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/qcom/kaanapali.dtsi:3723)
-- **8.2 Record:** With Kaanapali’s 125°C trip pending, a temperature
-  between 120°C and 125°C can keep the old hardware threshold violated.
-  This follows from the configured trips and driver path. Field
-  frequency and deliberate unprivileged triggering are unverified.
-  [Configured trip sequence](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/qcom/kaanapali.dtsi:6262)
-- **8.3 Record:** **HIGH** on an affected device. The failure mode is a
-  persistent thermal IRQ storm while the temperature remains outside the
-  incorrectly programmed window. I found no measured IRQ rate,
-  demonstrated system hang, or security impact. [Author’s failure
-  description](https://lists.openwall.net/linux-kernel/2026/05/08/725)
-- **8.4 Record:** **High benefit when triggered, low regression risk.**
-  The fix restores an actual in-tree trip value, fits the existing
-  register encoding, and changes only two constants. The remaining
-  uncertainty is hardware validation across older users of the shared
-  table.
+- **8.1 Record:** The affected population is readers implementing or
+  inspecting power-supply properties. A verified example of the impact
+  is that the guide directs a driver author looking for charging-state
+  constants to the wrong header.
+- **8.2 Record:** Consulting the guide requires no special hardware,
+  privileges, or timing. A documentation build with warnings treated as
+  errors triggers the candidate’s separate markup failure. The frequency
+  of reader confusion is unverified.
+- **8.3 Record:** **LOW severity** for the original defect. It gives
+  readers incorrect interface guidance. For the regression, the strict
+  one-page build exited `0` before the patch and `1` with the candidate.
+- **8.4 Record:** The benefit is accurate names for an existing
+  interface. Runtime regression risk is negligible because only prose
+  changes. The adjusted backport has the same `+11/−12` scope and
+  restored the strict build to exit `0`.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable rules and decision
 
-- **9.1 Record:** Evidence for backporting includes the concrete 125°C
-  configuration, the level-triggered IRQ path, representable endpoints,
-  maintainer review, successful software tests, and exact local
-  applicability. The evidence against is limited to the shared table’s
-  reach and the absence of a verified per-chip hardware test. Hardware
-  storm measurements and comprehensive stable-list history remain
-  unresolved.
-- **9.2 Record:** The six requested stable criteria are assessed below.
-  [Local stable-kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
+- **9.1 Record:** The case for inclusion is the verified mismatch, exact
+  local applicability, and small correction. The evidence against taking
+  the exact upstream text is the reproduced build regression and the
+  unsupported fixed-period wording. The adjusted sentence resolves both.
+  Testing covered the affected page. A full documentation build and the
+  number of affected readers remain unverified. The initial isolated
+  Sphinx run failed during setup because its temporary path lacked a
+  `Documentation` directory. The reported before-and-after results come
+  from rerunning all variants with that layout corrected.
+- **9.2 Record:** The six criteria below distinguish the upstream
+  candidate from the verified adjustment where their results differ.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Register layout and conversion
-agree. The patched object built with `W=1`. Seven trip-window cases
-passed with mocked I/O. Hardware validation remains unverified. |
-| Real bug affecting users | PASS | An actual platform configuration
-requests 125°C through a driver that writes 120°C. |
-| Important issue | PASS | A persistently violated level interrupt can
-repeatedly invoke the thermal handler. |
-| Small and contained | PASS | Two constants replaced in one driver
-initializer. |
-| No new feature or API | PASS | The existing thermal callback and
-register interface implement the correction. |
-| Applies to this checkout | PASS | Identical preimage and successful
-indexed apply check. |
+| Obviously correct and tested | **FAIL** for the upstream text | Two
+new strict-build warnings. The adjusted backport passed the same test. |
+| Fixes a real user-facing bug | **PASS** | The guide names the wrong
+header and incomplete properties. |
+| Fixes a serious operational issue | **FAIL** | The original defect
+affects documentation accuracy. |
+| Small and contained | **PASS** | One `.rst` file, 11 insertions and 12
+deletions. |
+| No new feature or API | **PASS** | The header and sysfs implementation
+already provide the properties. |
+| Applies to this tree | **PASS** | Exact preimage and successful
+application checks on v7.3.6. |
 
-- **9.3 Record:** Ordinary hardware-driver correctness fix. No exception
-  category is needed.
-- **9.4 Record:** Backport the two-line change as submitted to this
-  checkout.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, Makefile, exact tag, and `HEAD`.
-Located the exact candidate by path-limited subject search and read its
-complete Git message and trailers. The matching project directory had no
-`memory/` index. |
-| 2 | Inspected `git show`, `--numstat`, the feature structures, field
-widths, signed readback, conversion, and regmap masking. Confirmed one
-hunk and `+2/−2`. `git diff --check` passed. |
-| 3 | Blamed the initializer and consumer, read the original hard-coded
-clamp and its later move, and checked release boundaries with `git
-merge-base --is-ancestor`. Checked file, author, and subsystem histories
-and the companion commit. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Lore search
-requests returned errors, but message-ID retrieval supplied the v2
-thread. Retrieved v1 and the standalone v5 companion with `b4 mbox`.
-Cross-checked dates, recipients, reviewer replies, CI warnings, and
-series contents against the archived mail. Direct stable queries and
-mirror fallbacks did not establish a complete stable history. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
-reads to follow platform matching, DT trip parsing, zone registration,
-thermal-core dispatch and caching, field writes, IRQ unmasking, and
-threaded IRQ handling. Checked sibling feature tables. |
-| 6 | Compared Git blob IDs, checked the working files against `HEAD`,
-ran the indexed dry-run apply, and searched path-limited history for an
-equivalent fix. The preimage matched and the apply check passed. |
-| 7 | Read `MAINTAINERS`, Kconfig, the driver Makefile, and the latest
-20 Qualcomm thermal commits to verify ownership, build scope, and
-activity. |
-| 8 | Traced Kaanapali’s trips to its v2 sensor and level-high IRQ.
-Built the patched `tsens-v2.o` against the checkout’s configured x86-64
-headers. Ran the local setter and conversion code with mocked I/O
-against both feature tables. All seven cases passed for each table,
-including open bounds, negative values, unchanged in-range trips, 125°C,
-and 130°C. |
-| 9 | Checked the conclusions against the local stable rules. Physical
-testing, per-chip endpoint behavior, deployment incidence, and an
-unprivileged trigger remain **unverified**. A supplemental full-source
-fetch for an older downstream driver timed out. The verdict rests on the
-local driver, DT, register encoding, and software checks. |
+- **9.3 Record:** The documentation-correction exception applies.
+  Correcting enum references and property names gives readers a concrete
+  benefit beyond the spelling change.
+- **9.4 Record:** Backport the fix to v7.3.6 using the tested sentence
+  adjustment. It preserves the substantive corrections, introduces no
+  dependency, and keeps the page warning-free.
 
 **YES**
 
- drivers/thermal/qcom/tsens-v2.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ Documentation/power/power_supply_class.rst | 23 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/thermal/qcom/tsens-v2.c b/drivers/thermal/qcom/tsens-v2.c
-index 2ee117aa91bae..843dd29fad2e3 100644
---- a/drivers/thermal/qcom/tsens-v2.c
-+++ b/drivers/thermal/qcom/tsens-v2.c
-@@ -54,8 +54,8 @@ static struct tsens_features tsens_v2_feat = {
- 	.adc		= 0,
- 	.srot_split	= 1,
- 	.max_sensors	= 16,
--	.trip_min_temp	= -40000,
--	.trip_max_temp	= 120000,
-+	.trip_min_temp	= -204000,
-+	.trip_max_temp	= 204000,
- };
+diff --git a/Documentation/power/power_supply_class.rst b/Documentation/power/power_supply_class.rst
+index 6d11f8c594a0b..0072b41d4d452 100644
+--- a/Documentation/power/power_supply_class.rst
++++ b/Documentation/power/power_supply_class.rst
+@@ -82,7 +82,8 @@ _NOW
+ STATUS
+   this attribute represents operating status (charging, full,
+   discharging (i.e., powering a load), etc.). This corresponds to
+-  `BATTERY_STATUS_*` values, as defined in battery.h.
++  `POWER_SUPPLY_STATUS_*` values, as defined in
++  include/linux/power_supply.h.
  
- static struct tsens_features ipq8074_feat = {
+ CHARGE_TYPE
+   batteries can typically charge at different rates.
+@@ -95,8 +96,8 @@ AUTHENTIC
+   to the platform is authentic(1) or non-authentic(0).
+ 
+ HEALTH
+-  represents health of the battery. Values corresponds to
+-  POWER_SUPPLY_HEALTH_*, defined in battery.h.
++  represents health of the battery. Values correspond to
++  POWER_SUPPLY_HEALTH_*, defined in include/linux/power_supply.h.
+ 
+ VOLTAGE_OCV
+   open circuit voltage of the battery.
+@@ -202,16 +203,17 @@ TEMP_AMBIENT_ALERT_MIN
+ TEMP_AMBIENT_ALERT_MAX
+   maximum ambient temperature alert.
+ TEMP_MIN
+-  minimum operatable temperature
++  minimum operable temperature
+ TEMP_MAX
+-  maximum operatable temperature
++  maximum operable temperature
+ 
+-TIME_TO_EMPTY
++TIME_TO_EMPTY_NOW, TIME_TO_EMPTY_AVG
+   seconds left for battery to be considered empty
+-  (i.e., while battery powers a load)
+-TIME_TO_FULL
++  (i.e., while battery powers a load). *_NOW is a
++  momentary reading; *_AVG is averaged over a fixed period.
++TIME_TO_FULL_NOW, TIME_TO_FULL_AVG
+   seconds left for battery to be considered full
+-  (i.e., while battery is charging)
++  (i.e., while battery is charging). Same now/avg distinction.
+ 
+ 
+ Battery <-> external power supply interaction
+@@ -253,9 +255,6 @@ A:
+    The attributes available currently are the ones currently provided by the
+    drivers written.
+ 
+-   Good candidates to add in future: model/part#, cycle_time, manufacturer,
+-   etc.
+-
+ 
+ Q:
+    I have some very specific attribute (e.g., battery color). Should I add
 -- 
 2.53.0
 
