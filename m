@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870304;
-	b=m7fhJqIUs4Kcb80vf21gcXEtBZXGiSm3j/nb8tVdH/+rBg8QQYN58qE6VEllKAGKUlxo
-	 L3bYq4Q4E6R2QYqcI6u3aXJKPOOYjVkQ0XDprNhoeOinPiTnvaTh94fOBh92VJInTeklG
-	 w0PBgi8enP7+EWQY3OqXRK6X+pgsB8k1uuXABx07tOoFqilNcRDsT73HQS8qJQJy6Kdz7
-	 GJlN0C/dWa6nWJWWmyAIw212EykvsQJDk0x02WcYn09LKpdb7iJv7eDoxckE3QBNluNdX
-	 Zn9EGCyf98KHpReZX2qnnSRNgm38seTYkrRVG2y5UfzmN4bY35QpKWQyON4ql8Xm4Gg==
+	t=1797870800;
+	b=y7mHeOB/b9l74MumwoiiNrV02zNs27inChASB5aQrwag3nf0/N/PwN0wGH5s/sh/rujG
+	 yC2Q3rIWgMqbFBWdsAUBwpdOoJE2zl+YsD/GpCRNjkvO/SGYuXhxB6gPyIKa1sEEKI72l
+	 3XGe/Twi97P85MDVRxdwrg1agYz2p4XhUsP/ynS+Ya8XvTovVY4VmjLR0T6SwXk/Vcehy
+	 xbfY6y2wN04ttOZ3f89MvNxJAiSgBOaDKmTEI+awIdEmg2ukXcEivOl0ZCEG+cDTyCad7
+	 srjlLthwLj9F0NAOM8OQhQkdA5olwnoMcIz82yebIFVWQmbUzQSqUFhrqWAsvjbtvgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870800;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=U3k2RhJCjiAkgUL2FMYlm+o0o+PLKXgYJz1NCC1YmU8=;
-	b=HBkUANL/fXK2gvkCx4xIYYkNxYAijsD1BY/MCU3erzIDTfQMnY5WRUqQwcsFFJ2XeZNR
-	 TnPdFgOMi6O26aTCrVlDaoBn6MbvA+3CbPm7PA30e0L4cfNDhrNG8/jD6lvO+36+eLJ8z
-	 cYV0foe11wLtl5fDyXip+59YNRooJMsfylg6Ly6SjS/iy2B3wXMPzOeRgqnInqQD3q1fp
-	 X9IPgSJ211wAoXzfyIn/+bCxSen7JuxJ+F9bLXvSBqAgM6pr6o48ng0WBGT2Hreff5401
-	 TX21jmGnNbW4YwkU8NFeBaU0n8SHy17/RqkqNqGLiluWfEuI9Khf5u3Zbnoo/f+e1ng==
+	bh=JqKft5ZGbxN/R1jr+6ecIlyeiINb3TX1ercdrc58emA=;
+	b=zX3VqcU0PfsbNU0nYO2nr1OZZXqkLB+fzsUIINivLFOAB+/XEMEh+GjqPuq9v5je7G9Z
+	 uKceQKeUo92ZyzFIz7AA49uQHBxh3eg9xYQ928Tgz7+vMfTjxctZeZ03tk3daysLI9jF3
+	 YkP/8r4vq98E/Di+Lv4Gdx2AMSZ4voHWB1PWka8pxGDmACyaZccDeD4plNOLnR0WGvcwj
+	 0QjRbxMxi8CQmetFK9LSm95TpC8ubJuhVGQl+smw+KDGf0CF2Uxp3c853wH0FBoG58a3Q
+	 L3xAagoj2RGAyNHnzn0h9qH6W0yu8AefkPGL0ODVFqx1Xwr+EAOanOx5u1VGl2HYF4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QXLnX1nl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OvFhqGSh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F333606A31A;
-	Mon, 21 Dec 2026 16:25:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 144F5606A31A;
+	Mon, 21 Dec 2026 16:33:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QXLnX1nl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1B551F000D9;
-	Mon, 21 Dec 2026 16:24:59 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OvFhqGSh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 904CD1F000D9;
+	Mon, 21 Dec 2026 16:33:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797870304;
-	bh=U3k2RhJCjiAkgUL2FMYlm+o0o+PLKXgYJz1NCC1YmU8=;
+	s=k20260515; t=1797870799;
+	bh=JqKft5ZGbxN/R1jr+6ecIlyeiINb3TX1ercdrc58emA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QXLnX1nl+z6fanvm7FM2Z3ayagubaH9oODq6T1Gnusk2+InVqm431L8jmOnAEbNoN
-	 R/pB5yZzX4FL3DKgtvc+E1MAQbd6uuF4pfsovD5hgbHGOsGPv2rLQx1d8TmG9xd9Og
-	 t81EcXsIpRxyKvAxXE6FDgP0RoNCapAfuO0dyFMJIaiuqWt/x4vAw3+FHyKFC4Cdxz
-	 1DnVQ7d8/szn3naE2JZH0y22CQOt0k4pJk6Qee8wg4RpCQiymDdYmfCNK0dvhUFOcu
-	 zFpvDlfv4rDtOvgZdcFc1kXyvZB9fv7O8M5nLUQASshZDQkV/+OdaFSTNAJfFaQFdk
-	 EKgsCdSFcSUfA==
-Date: Mon, 21 Dec 2026 16:24:57 +0000
+	b=OvFhqGSh8c5klauxlxcO7S7DrrbnC9gXXjnti5wvbfjAhEo0d0+H75q/kfBWLEaDJ
+	 eVHYIIrlOWtlpJnNye62RA0fanLj8+dOrAagUNRacrKk7ObpqF1zdQBLNxCkhDLezZ
+	 iXfDjGKh2rRzby5zBqvM1ebeTIaBuuH8umGV6eI9+YxInlQrWgSugvf75AElnLqWCK
+	 mj5N+3Glbz42gU4B0PRGcL7K+bu+u4ZlKYRvgQveRp2iaNDqTCqtBENEGvBRH01bJy
+	 mgGCgxjYSt5VF2MUpiJMjDIbNG4/ycn1/VmpgkgCR/0bD231aoWWBg1Or6qPO1GBSO
+	 d+6dKHCUtKzfQ==
+Date: Mon, 21 Dec 2026 16:33:13 +0000
 From: Sudeep Holla <sudeep.holla@kernel.org>
-To: Leo Yan <leo.yan@arm.com>
-Cc: Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	Frank Li <Frank.Li@nxp.com>, coresight@lists.linaro.org,
-	regressions@lists.linux.dev, Sudeep Holla <sudeep.holla@kernel.org>,
+To: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Cc: Leo Yan <leo.yan@arm.com>, Frank Li <Frank.Li@nxp.com>,
+	coresight@lists.linaro.org, regressions@lists.linux.dev,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	Daniel Lezcano <daniel.lezcano@kernel.org>,
 	Thorsten Leemhuis <regressions@leemhuis.info>,
@@ -65,14 +65,13 @@ Cc: Dario Binacchi <dario.binacchi@amarulasolutions.com>,
 	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
 Subject: Re: [PATCH v2] arm64: dts: imx8mp: Set arm,primecell-periphid in the
  ETM nodes
-Message-ID: <20261221-agama-of-sufficient-wind-a4c69e@sudeepholla>
+Message-ID: <20261221-dragon-of-splendid-renovation-dee2d8@sudeepholla>
 References: <20261219075052.3490810-1-dario.binacchi@amarulasolutions.com>
  <20261221101846.GO7232@e132581.arm.com>
  <20261221-new-sage-elephant-bdcd20@sudeepholla>
  <20261221115957.GQ7232@e132581.arm.com>
  <20261221-comical-righteous-anaconda-f6c911@sudeepholla>
  <CABGWkvoGch4tV5toNXPzu+L+J56YTzkHnPxV+RGaXWUONDYG7w@mail.gmail.com>
- <20261221161135.GS7232@e132581.arm.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -85,54 +84,52 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261221161135.GS7232@e132581.arm.com>
+In-Reply-To: <CABGWkvoGch4tV5toNXPzu+L+J56YTzkHnPxV+RGaXWUONDYG7w@mail.gmail.com>
 
-On Mon, Dec 21, 2026 at 04:11:35PM +0000, Leo Yan wrote:
-> On Mon, Dec 21, 2026 at 03:31:00PM +0100, Dario Binacchi wrote:
+On Mon, Dec 21, 2026 at 03:31:00PM +0100, Dario Binacchi wrote:
+> Hi Sudeep,
 > 
-> [...]
+> On Mon, Dec 21, 2026 at 3:00 PM Sudeep Holla <sudeep.holla@kernel.org> wrote:
+> >
+> > On Mon, Dec 21, 2026 at 11:59:57AM +0000, Leo Yan wrote:
+> > > On Mon, Dec 21, 2026 at 11:33:54AM +0000, Sudeep Holla wrote:
+> > >
+> > > [...]
+> > >
+> > > > > The change below uses a CPU hotplug callback to read the ID on that
+> > > > > CPU, either at device registration or when the CPU comes online.
+> > > > > Could you confirm if it can fix the issue?
+> > > > >
+> > > >
+> > > > Well that is still not complete solution as we may need to take care of
+> > > > the same in CPU suspend/resume path ?
+> > >
+> > > If the CPU is already online, cpuhp_state_add_instance() runs the
+> > > callback on that CPU. If the CPU is idle, it has to wake up to read
+> > > the ID. So I don't see how the local read could race with CPU
+> > > suspend or resume. Am I missing anything?
+> > >
+> >
+> > OK, if it is always local read, then it should be fine. I was thinking if
+> > there is any sysfs entry that can be force read on any CPUs.
 > 
-> > > Ideally, it should be just power domain needs to be turned on to read
-> > > those registers.
-> > 
-> > That matches what I see. The ETM nodes of imx8mp.dtsi have no
-> > power-domains property today.
+> On this SoC a local read does not seem to be enough. A read of the etm1
+> registers done on CPU1 blocks while CPU0 is in cpu-pd-wait, until CPU0
+> wakes up. With CPU0 offline it never returns. CPU1 powered down does no
+> harm to a read done on CPU0.
 > 
-> Commit 9e8dff8e0978 ("pmdomain: core: Allow a non-CPU device in a
-> CPU PM domain to do power on") allows genpd to wake an idle CPU to
-> power on a domain it shares with another device. The Linux PSCI
-> idle driver uses genpd to coordinate CPU idle states only in
-> OS-initiated (OSI) mode.
-> 
-
-Even on OSI mode, I do remember some SoC was trying to handle this
-in coresight even though the platform uses OSI. So I am not 100% sure
-of the above is something well tested and known to work. Happy to hear
-otherwise.
-
-> For platform-coordinated (PC) mode, the PSCI specification
-> (DEN0022F.b, section 4.2.3.1) states, "In this mode, the PSCI
-> implementation is responsible for coordinating power states."
-> 
-> I assume the i.MX8MP uses PSCI PC mode. Its DT describes no PSCI
-> power domains, so adding the "power-domains" property to the ETM
-> nodes alone wouldn't allow genpd to wake CPU0 for the ID read.
-> 
-
-Indeed. I am bit confused if the problem is just that the CPUs are in
-deeper idle state here or is it that CPUs are not yet powered up. I assume
-former as the commit mentioned above just allows CPUs to enter idle
-much early now. So, I am confused as why the issue wasn't present before ?
-
-> Given that we're still some way from supporting power domain
-> control in PSCI PC mode, we could revert commit 65705b18162b
-> ("cpuidle: psci: Move initialization a bit earlier in the boot
-> sequence"), although this might delay probing on OSI platforms.
-> Another option is to use subsys_initcall() only when OSI is
-> enabled and device_initcall() otherwise.
+> So here the access depends on the power of CPU0, whatever CPU the ETM
+> belongs to. I asked Frank and Peng about it in the notes of the patch.
 > 
 
-initcall re-ordering will always comeback and bite us 🙁.
+It is clear from the DT, the cpus can independently enter cpu-pd-wait,
+but if CPU1 is running and shares some power-domain with CPU0, then the
+platform firmware is expected to keep it on even if CPU0 enters deeper
+idle state where that shared power domain is powered off. The platform
+firmware will retain CPU0 at shallower state though the requested state
+is deeper. This sounds like a platform firmware bug and it just seem to
+be showing up now but I still wonder how this hasn't happened before the
+commit that moves idle driver initialisation early.
 
 -- 
 Regards,
