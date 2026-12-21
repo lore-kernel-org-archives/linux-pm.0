@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874385;
-	b=Klkr1F5DmTaVftLWn5GoM5MuLGaQfXKDIGZltMixh1y9hxk5PUCAT77vDto0s2T2ln+y
-	 Etw+5A11OwQz4+WgHqSxREmwB/EPDSY/tu7rEfcB5jvj2WivtkHVni6HDhAMXgQPqHAQI
-	 RYu34er/oyZ9SdUNP+GdDRSIgzn1QwzqtlXlNCbmCyssr8bmoQ+jxiT9O4g+nHi7eBPYe
-	 iZSMGW9/7DPKZy+iDDInZycAvbHlCdYcIdwv+0oSVq9F0y7sv8oZDvrHw0DrBcanHXnAI
-	 TvBhAMC/6KOxnsLpe9Mh99Wm2TMyTqqnprv+ZGYsqGUl3fAsHwQOsQFfrEhh5DEPiSw==
+	t=1797874419;
+	b=yI2Q66v2nr0jTyfbaqRevxY71BTh4YATwE7CFqysU/1EwMZi/4/u3Dfz6YanDdO89ZLE
+	 Z6IBCqxO5Uz8d6LCKaMR9c1mQ+Kd/VBatPApsQpF8CR5Crpcekp3WFOw16xdyYmlqJ833
+	 OMcB6hRvQQPm4HTIkfx4kgMycLfpeJsd+Bo0wQ2/3V0Uq+Ad4+zfILO6ya54gBxaI0ycD
+	 +lypNejkW7NHbThyJbqf3fSdjSNhxUhrEFSrAKDEneGsN74j71rFHnJqPvcKUrw9T/cDn
+	 0jvb7yjcl6PrVTXKIWhndoIifPNq4QISbaAX22yNP2drul5CVYq/bSZMwO0V1f1nidg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874385;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874419;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Fv/FR0Cf4tOTlkVBEaDYDfwruH0TKvTePzr5NJ9POgg=;
-	b=nU9STE06COXtwFcldmEL2Ff/kmU3qVVTN0gX8aMPinxXoegRiOrVQaSVIvyYLEqMMyoO
-	 kyeMl5UUINb6zjtWrfKFE4Upm61HyKwR1KclgyzOuRoyY7dIr/aTs50iblKAHFb+ChBSE
-	 SwlrDlLFxKCF3xqvdCwNKDx5e9fQ6NPYxAqhKyK3AE1xdRKu4Cvchi2i8fymeN7RD1bcj
-	 YTqX+1DVFsz3L4sRKX8Huv0Q4JGF62bX/EZY3YLrHxSq7SttciVFtm46BlW5fVlJbCBfr
-	 +0FcZZ9TsDylKXN5Cl2hoQJ9v0xZFwe8s1Pt4TsqpWyKdAuFY9jxfvIPnfSg6d3BZrw==
+	bh=92QKdlUMPpKhjQ5wMbWRU1semKNvEnRW/UXlYpJvW3w=;
+	b=2kDTebGdDIbexS8A8Ye7QyCe5vgCpzdPJiLPvmrznbENS0vrjGbe0qPIJRvxlAifAEVe
+	 7z+QQR4kr2fBZ4FUEgK2e3NhyQwptBq7aD6ZNY7qYPmDL4jmFNjrV0lHws4ZNqd03LSwO
+	 dKmUebQwRZUqC4a2X30lOJFYgKRsNOs4XXPG1R96UblnZTtyfJgTGSvcwLCf8R1VHkcHn
+	 h+TQmuqSCq0uFOf8Mt95B8MJSilh7ot+uph8Zoza5LBBNupKs8xs1D5IiL6pGlut3jN/G
+	 6WPMsf4zmpEpyIK2c7ehrOorPU99mqmCJSyiGe6MiVAoPfzBlIodKRIMPAT33CtXwPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPVUNYU9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTZP5ooE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46CF46111172;
-	Mon, 21 Dec 2026 17:33:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1738607C8AE;
+	Mon, 21 Dec 2026 17:33:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPVUNYU9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E9F51F000DA;
-	Mon, 21 Dec 2026 17:33:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTZP5ooE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF7F51F000DA;
+	Mon, 21 Dec 2026 17:33:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874385;
-	bh=Fv/FR0Cf4tOTlkVBEaDYDfwruH0TKvTePzr5NJ9POgg=;
+	s=k20260515; t=1797874419;
+	bh=92QKdlUMPpKhjQ5wMbWRU1semKNvEnRW/UXlYpJvW3w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SPVUNYU9IWEJjxbesG3SiROtPnthRDSRIxbDv6u1e2nTCV7KdTiiij6l+xgA+atZj
-	 Q8MciFT3kRbWqEJqBvdmlXCa9SL5T+TDAWEIbGRGPQ9nkL8yoLf7Tdl4a4mXWDv7iL
-	 R22AQX2qPXtL/Gk0LwmCGzxxhyEi7nqaRUWON3DVYyxLzbefm5IGddjn/GTEzToTSP
-	 yQHZ1b1ttliSwyzB3/mfwi79AsudnqUcW5a+KGbwcnVfME+02HxEoDHga3nutSqQD5
-	 RY9SW3YS7CH4ATGqQB1IldcT79jbWBQWSXgteAQhPHS2zPSvylJcHiYmHpy3GOzl6M
-	 TQ16tHlUVJ8kA==
+	b=LTZP5ooEU7WTqNaDk8Dmxj3oNkMV7gqrIq8VFM7RRVaGcYQ3QxYhSi3ddjKrW5+PU
+	 CuIoMtTIlXiPuHNWseHlFoxzPXEKjA/iFxnZkpIZpXSD/LLVnbldzIrl3cOKJYgIlT
+	 QugkGzIrxHMB2l6qTLQ1jHKM+JcaVn9h1ZASAX2GtdrRDRi/ZK1udcNanEzmWo8JfV
+	 MhH6kfj4SlPSdoc+ixsHjpCnpnhsdzCAROm4scc5YZMROWM5iwC9rTHTw/MBI+aQAD
+	 oVBSWOlFu0YXNl+unGgCvOp5T9fr3jfWJp5BMRFruPjjVvV/esTIg2uYcA3awJoU44
+	 XN2Z0zv01Tzyg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+Cc: Raviteja Laggyshetty <raviteja.laggyshetty@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Georgi Djakov <djakov@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	rafael@kernel.org,
+	agross@kernel.org,
+	andersson@kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] powercap: intel_rapl: Add rugged Panther Lake support
-Date: Mon, 21 Dec 2026 11:59:08 -0500
-Message-ID: <20261221171316.1184659-633-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] interconnect: qcom: Enable Shikra interconnect driver by default for ARCH_QCOM
+Date: Mon, 21 Dec 2026 11:59:26 -0500
+Message-ID: <20261221171316.1184659-651-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,325 +73,357 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+From: Raviteja Laggyshetty <raviteja.laggyshetty@oss.qualcomm.com>
 
-[ Upstream commit 18f64d8ca6dfd93c05bfeeda6171a8493746de23 ]
+[ Upstream commit b62f6c2765dce3bc8701d2222e7361edc59aa932 ]
 
-Add RAPL support for rugged Panther Lake.
+Interconnect drivers provide fundamental NoC bandwidth management
+required for correct system behavior. Although systems can boot without
+them, power and performance are impacted.
+These drivers need to enabled irresepective of the board variant, design
+or configuration.
 
-Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Link: https://patch.msgid.link/20260819174020.1184329-1-sathyanarayanan.kuppuswamy@linux.intel.com
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Enable the Shikra interconnect driver by default on ARCH_QCOM by setting
+ "default ARCH_QCOM".
+
+Signed-off-by: Raviteja Laggyshetty <raviteja.laggyshetty@oss.qualcomm.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260526-shikra_icc_kconfig-v1-1-c589db2d023c@oss.qualcomm.com
+Signed-off-by: Georgi Djakov <djakov@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The local tree is Linux 7.3.6 (`stable/linux-7.3.y`). Commit
-`18f64d8ca6dfd` adds one CPU match so the existing MSR RAPL driver binds
-on rugged Panther Lake. That CPU model is already defined here, and the
-patch applies cleanly.
+The Shikra interconnect driver is already in this 7.3.6 tree, but it
+stays off in the arm64 defconfig. On the in-tree Shikra boards that
+leaves console UART, eMMC, and CPUFreq deferred forever. The one-line
+Kconfig default fixes that and should be backported.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1:** Subject is `powercap: intel_rapl: Add rugged Panther Lake
-support`.
-Record: [powercap/intel_rapl] [Add] [RAPL support for rugged Panther
-Lake, CPU model `INTEL_PANTHERLAKE_R`].
+**Step 1.1**
+Record: [interconnect: qcom] [Enable] [build the Shikra NoC driver by
+default whenever `ARCH_QCOM` is set].
 
-**Step 1.2:** Tags from `git show -s --format=fuller 18f64d8ca6dfd`:
-- Author: Srinivas Pandruvada `<srinivas.pandruvada@linux.intel.com>`
-  (2026-08-19)
-- Committer: Rafael J. Wysocki `<rafael.j.wysocki@intel.com>`
-  (2026-09-04)
-- `Signed-off-by: Srinivas Pandruvada`
-- `Link: https://patch.msgid.link/20260819174020.1184329-1-
-  sathyanarayanan.kuppuswamy@linux.intel.com`
-- `Signed-off-by: Rafael J. Wysocki`
-- No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-
-  by:`, or `Cc: stable`
+**Step 1.2**
+Record: No `Fixes:` tag (expected for this review). No `Reported-by:`,
+`Tested-by:`, or `Cc: stable`. `Reviewed-by: Konrad Dybcio
+<konrad.dybcio@oss.qualcomm.com>`. `Link: https://patch.msgid.link/20260
+526-shikra_icc_kconfig-v1-1-c589db2d023c@oss.qualcomm.com`. Author sign-
+off: Raviteja Laggyshetty. Maintainer sign-off: Georgi Djakov. Sasha
+Levin’s sign-off ignored.
 
-Record: Vendor RAPL author, applied by the PM maintainer. No bug-report
-or stable tags (absence is expected for this review).
+**Step 1.3**
+Record: The message says interconnect drivers are required for correct
+NoC bandwidth behavior, that boards still boot without them, and that
+power and performance suffer. It asks for `default ARCH_QCOM` so the
+driver is selected for every Qualcomm config, not only a particular
+board. No stack trace, no version range, no crash.
 
-**Step 1.3:** Body is one sentence: “Add RAPL support for rugged Panther
-Lake.” No stack trace, reproducer, or version range. The failure mode is
-implicit: that CPU is missing from `rapl_ids[]`, so the MSR RAPL driver
-does not register.
-Record: [Missing MSR RAPL on rugged Panther Lake] [No powercap control
-and no MSR RAPL PMU on that CPU] [Landed for 7.4; authored before
-7.3-rc1, committed after it] [Root cause is an omitted `x86_cpu_id`
-row].
-
-**Step 1.4:** This is hardware ID enablement, not a cleanup disguised as
-a fix.
-Record: [Not a hidden bug fix. It is a one-line CPU ID for an existing
-driver, which stable rules accept as a device ID.]
+**Step 1.4**
+Record: This is a hidden functional fix, not a feature. The wording is
+about a Kconfig default, but the driver is what registers the providers
+the Shikra DTS already points at. Leaving the symbol at its implicit `n`
+is what breaks those devices.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1:** `drivers/powercap/intel_rapl_msr.c`, +1/−0.
-Function/table: `rapl_ids[]`.
-Record: [1 file, +1] [`rapl_ids[]`] [single-file surgical ID addition].
+**Step 2.1**
+Record: `drivers/interconnect/qcom/Kconfig`, +1 line. Function: none.
+Scope: single-symbol Kconfig default.
 
-**Step 2.2:** Before, `x86_match_cpu(rapl_ids)` matches
-`INTEL_PANTHERLAKE_L` to `&rapl_defaults_core_pl4_pmu` and has no
-`INTEL_PANTHERLAKE_R` row. After, family 6 model `0xE5` uses that same
-defaults object (`msr_pl4_support` and `msr_pmu_support`). Boot path in
-`intel_rapl_msr_init()`; other CPUs are unchanged.
-Record: [Unmatched rugged Panther Lake skips platform-device
-registration → same defaults as Panther Lake L, so PL4 and the MSR PMU
-are enabled].
+**Step 2.2**
+Record: Before, `INTERCONNECT_QCOM_SHIKRA` is a tristate with
+dependencies on `INTERCONNECT_QCOM` and `QCOM_SMD_RPM` and no `default`,
+so it defaults to `n`. After, `default ARCH_QCOM` selects it when
+`ARCH_QCOM` is enabled and those dependencies are met. This changes
+config generation (`defconfig` / `olddefconfig` when the symbol is
+unset), not a runtime error path.
 
-**Step 2.3:** Hardware ID / CPU match entry.
-`MODULE_DEVICE_TABLE(x86cpu, rapl_ids)` makes it a module device table.
-Record: [Device ID] [New `X86_MATCH_VFM` row; driver and defaults
-already exist].
+**Step 2.3**
+Record: [logic / hardware enablement]. The driver and its `of_device_id`
+table already exist. The missing default means `qnoc-shikra.o` is not
+built, so nothing registers the `qcom,shikra-*` interconnect providers.
+Consumers then stay at `-EPROBE_DEFER`.
 
-**Step 2.4:** The new row copies the Panther Lake L entry. Both models
-are Cougar Cove / Darkmont (`intel-family.h`). No API, lock, or behavior
-change for any other CPU. A wrong default would affect only the newly
-matched CPU, which today gets no MSR RAPL at all.
-Record: [Obviously correct, minimal] [Regression risk confined to the
-new CPU; existing systems unchanged].
+**Step 2.4**
+Record: Obviously correct and the same pattern as
+`INTERCONNECT_QCOM_MAILI` already in this file (`default ARCH_QCOM`). No
+API change, no locking, no behavior change on non-Shikra hardware beyond
+a built-in driver that does not match their compatibles. An existing
+`.config` that already has the symbol set to `n` is left alone; fresh
+defconfigs and configs that never mentioned the symbol pick up `y`.
 
 ## Phase 3: Git history
 
-**Step 3.1:** `git blame` on `rapl_ids[]`: `INTEL_PANTHERLAKE_L` comes
-from `c3bb8d4f5d802` (2026-03-31), which is in this tree.
-`INTEL_PANTHERLAKE_R` was added in `dedcf8e104414` (committed
-2026-05-21): “Derivative of Panther Lake with P-cores and low power
-E-cores intended for use in harsh environments.” `git merge-base --is-
-ancestor dedcf8e104414 HEAD` succeeds.
-Record: [CPU ID introduced by `dedcf8e104414`, May 2026, present in
-7.3.6] [RAPL table for Panther Lake L has been here since the March 2026
-defaults consolidation].
+**Step 3.1**
+Record: `git blame` shows the symbol was added by `24761ddafd5c0`
+(“interconnect: qcom: add Shikra interconnect provider driver”, Raviteja
+Laggyshetty, committed 2026-05-10) with no default. That commit is an
+ancestor of HEAD. The omission has been in this tree since the driver
+landed in 7.3.
 
-**Step 3.2:** No `Fixes:` tag.
-Record: [Not applicable].
+**Step 3.2**
+Record: No `Fixes:` tag. The introducing commit is the one above, and it
+is in this tree. Its Kconfig hunk matches the current symbol and also
+has no `default`.
 
-**Step 3.3:** Recent history of `intel_rapl_msr.c` is structural
-(defaults consolidation, MSR move), plus earlier ID lines for Wildcat
-Lake, Nova Lake, Arrow Lake, and Panther Lake PL4. This commit is one
-revision, not “patch X/Y”.
-Record: [Standalone. No prerequisite series beyond the CPU macro, which
-is already in this tree.]
+**Step 3.3**
+Record: Recent Kconfig history is new SoC drivers (Shikra, Maili, Hawi,
+Eliza, Glymur, Kaanapali). Maili (`fb8190f09bff`) was added later with
+`default ARCH_QCOM` from the start and is the only other symbol in this
+file with that default. No follow-up in this tree adds the Shikra
+default. Standalone one-liner, not part of a numbered series.
 
-**Step 3.4:** Srinivas Pandruvada wrote the earlier Wildcat Lake and
-Arrow Lake-H RAPL ID commits in this file. Rafael J. Wysocki applied
-them.
-Record: [Author is the long-time RAPL contributor; maintainer applied
-the patch.]
+**Step 3.4**
+Record: Raviteja Laggyshetty is the author of the Shikra driver, the
+Maili driver, and other qcom interconnect work. Konrad Dybcio reviewed
+it. Georgi Djakov, the interconnect maintainer, signed off the committed
+patch.
 
-**Step 3.5:** The diff uses `INTEL_PANTHERLAKE_R` and
-`rapl_defaults_core_pl4_pmu`. Both exist at HEAD. `git apply --check` of
-`18f64d8ca6dfd` succeeds. Sibling 7.4 commits (`aa36a3f35df84` uncore-
-freq, `62df6f88a7672` PMC, `efa25d2a661e1` TCC cooling) add the same CPU
-elsewhere and are not required for this line.
-Record: [No code dependency. Applies standalone on 7.3.6.]
+**Step 3.5**
+Record: No prerequisite commit. The symbol, `select
+INTERCONNECT_QCOM_SMD_RPM`, the Makefile line
+`obj-$(CONFIG_INTERCONNECT_QCOM_SHIKRA)`, and `shikra.c` are already in
+this tree. The patch applies in place.
 
 ## Phase 4: Mailing list
 
-**Step 4.1:** `b4 dig -c 18f64d8ca6dfd` found a single v1:
-https://patch.msgid.link/20260819174020.1184329-1-
-sathyanarayanan.kuppuswamy@linux.intel.com
-Sent by Kuppuswamy Sathyanarayanan, `From: Srinivas Pandruvada`. Rafael
-replied on 2026-09-04: “Applied as 7.4 material, thanks!” No NAK and no
-review changes. `v7.3-rc1` is 2026-08-30, so “7.4 material” means the
-7.3 merge window had already closed. The commit is an ancestor of
-`v7.4-rc1` and is not an ancestor of HEAD.
-Record: [lore thread above] [v1 only, applied unchanged] [Maintainer
-applied it for the next release] [No stable nomination in-thread] [No
-NAKs].
+**Step 4.1**
+Record: The commit is not in this checkout, so `b4 dig -c <sha>` was not
+possible. The Message-Id from the `Link:` tag was fetched from lore.
+Original submission: https://lore.kernel.org/all/20260526-
+shikra_icc_kconfig-v1-1-c589db2d023c@oss.qualcomm.com/ (v1, 2026-05-26,
+linux-pm). Only revision found. Reply: https://lore.kernel.org/all/468b8
+2e4-dbe5-4fb8-984a-7f91089d3ee6@oss.qualcomm.com/ — Konrad Dybcio,
+`Reviewed-by`, no comments, no NAK, no `Cc: stable`.
 
-**Step 4.2:** `b4 dig -w` recipients: Kuppuswamy Sathyanarayanan, Rafael
-J. Wysocki, Srinivas Pandruvada, `linux-kernel`, `linux-pm`.
-Record: [PM maintainer and RAPL author were on the patch; `linux-pm` was
-copied.]
+**Step 4.2**
+Record: To: Georgi Djakov, Odelu Kukatla, Komal Bajaj. Cc: linux-arm-
+msm, linux-pm, linux-kernel. The interconnect maintainer was on the
+submission and later signed the commit. The Qualcomm reviewer who acked
+the original driver reviewed this follow-up.
 
-**Step 4.3:** No bug report, syzbot, or Bugzilla link.
-Record: [No external bug report. Impact is missing powercap on that
-CPU.]
+**Step 4.3**
+Record: No bugzilla, syzbot, or `Reported-by`. Severity in the message
+is “boots, but power and performance suffer.” No user count.
 
-**Step 4.4:** Not a multi-patch series. Other rugged Panther Lake driver
-IDs landed separately in 7.4 and do not have to accompany this change.
-Record: [Standalone device-ID patch].
+**Step 4.4**
+Record: Single patch, `change-id: 20260526-shikra_icc_kconfig`. Not a
+multi-patch series. The diff in the submitted mail matches the candidate
+(one added `default` line).
 
-**Step 4.5:** The saved thread has no stable discussion. A direct
-lore/stable search returned HTTP 403.
-Record: [No stable discussion inside the review thread.] [UNVERIFIED: a
-later stable-list request outside that thread.]
+**Step 4.5**
+Record: A lore stable search for this subject did not find a stable-list
+thread about it. No recorded reason it was rejected.
 
-## Phase 5: Code semantic analysis
+## Phase 5: Code paths in this tree
 
-**Step 5.1:** Modified object is `rapl_ids[]`. Consumer is
-`intel_rapl_msr_init()`.
-Record: [`rapl_ids`, `intel_rapl_msr_init`].
+**Step 5.1**
+Record: No function is modified. The affected code is the
+`INTERCONNECT_QCOM_SHIKRA` symbol, which builds `qnoc-shikra.o`. The
+driver registers `shikra_qnoc_driver` from
+`core_initcall(qnoc_driver_init)` and matches `qcom,shikra-clk-virt`,
+`qcom,shikra-config-noc`, `qcom,shikra-mc-virt`, `qcom,shikra-mem-noc-
+core`, `qcom,shikra-mmnrt-virt`, `qcom,shikra-mmrt-virt`, and
+`qcom,shikra-sys-noc`.
 
-**Step 5.2:** `intel_rapl_msr_init()` is `module_init` for
-`CONFIG_INTEL_RAPL` (`intel_rapl_msr.o`). It calls
-`x86_match_cpu(rapl_ids)`. No match returns 0 and skips
-`platform_device_register_data()`. `MODULE_DEVICE_TABLE(x86cpu,
-rapl_ids)` is the autoload alias table.
-Record: [Called at module init / boot when MSR RAPL is built. Not an
-interrupt or per-syscall path.]
+**Step 5.2**
+Record: Those providers are what `of_icc_get_from_provider()` looks up.
+If none is registered, the lookup is left as `-EPROBE_DEFER`. Callers in
+this tree that then fail probe:
 
-**Step 5.3:** On match, probe copies defaults, and if `msr_pl4_support`
-/ `msr_pmu_support` are set it exposes PL4 (`MSR_VR_CURRENT_CONFIG`) and
-the MSR RAPL PMU, then registers the `intel-rapl` powercap control type.
-Record: [powercap registration, CPU hotplug state, PL4 and PMU
-enablement].
+- `qcom-cpufreq-hw` → `dev_pm_opp_of_find_icc_paths()` on CPU0
+- `sdhci-msm` → the same helper, and `bus_clk_disable` returns that
+  `ret`
+- `geni_se_resources_init()` → `geni_icc_get()` for `qup-core` and `qup-
+  config`, used by `qcom_geni_serial` and `i2c-qcom-geni`
 
-**Step 5.4:** Reachable on rugged Panther Lake (family 6, model `0xE5`)
-when `CONFIG_INTEL_RAPL` is set. Unprivileged users do not trigger a
-crash; the platform simply has no MSR RAPL. TPMI RAPL
-(`intel_rapl_tpmi.c`) probes via an auxiliary device and does not use
-this table.
-Record: [Boot-time CPU match. Userspace powercap/PMU users on that CPU
-are the ones affected.]
+**Step 5.3**
+Record: Provider registration is `platform_driver_register()` of the
+qnoc driver. Consumers call `of_icc_get_by_index()` /
+`devm_of_icc_get()`.
 
-**Step 5.5:** `INTEL_PANTHERLAKE_L` and `INTEL_WILDCATLAKE_L` already
-use `rapl_defaults_core_pl4_pmu` in this file. On `origin/master`, the
-same CPU ID was added independently to PMC, uncore-frequency, and TCC
-cooling.
-Record: [Same pattern as the existing Panther Lake L row.]
+**Step 5.4**
+Record: Reachable on every Shikra board in this tree, not from a special
+debug config. `shikra-evk.dtsi` sets `&uart0` and `&qupv3_0` to `okay`.
+`shikra-cqm-evk.dts` (and the CQS and IQS EVKs) set `serial0 = &uart0`,
+`stdout-path = "serial0:115200n8"`, `mmc0 = &sdhc_1`, and `&sdhc_1 {
+status = "okay"; }`. `uart0` has `qup-core` and `qup-config`
+interconnects. `sdhc_1` has interconnects plus an OPP table with `opp-
+peak-kBps`. CPU nodes have both interconnects and `opp-peak-kBps`. With
+`CONFIG_INTERCONNECT_QCOM=y` (set in `arch/arm64/configs/defconfig`) and
+the SoC driver off, those probes do not complete.
+
+**Step 5.5**
+Record: Maili already uses `default ARCH_QCOM`. The other qcom
+interconnect drivers in this file are turned on from
+`arch/arm64/configs/defconfig` instead. `INTERCONNECT_QCOM_SHIKRA` is in
+neither place. `CONFIG_ARCH_QCOM`, `CONFIG_INTERCONNECT_QCOM`, and
+`CONFIG_QCOM_SMD_RPM` are all `=y` in that defconfig, so the new default
+selects the symbol as built-in.
 
 ## Phase 6: This tree
 
-**Step 6.1:** `git describe HEAD` is `v7.3.6`. Makefile is `VERSION=7`,
-`PATCHLEVEL=3`, `SUBLEVEL=6`. `INTEL_PANTHERLAKE_R` exists only in
-`arch/x86/include/asm/intel-family.h` (`IFM(6, 0xE5)`). `rapl_ids[]` has
-Panther Lake L and not R. `18f64d8ca6dfd` is not an ancestor of HEAD.
-Record: [Bug/omission is present: CPU macro since May 2026, RAPL row
-absent in 7.3.6].
+**Step 6.1**
+Record: HEAD is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`).
+The Shikra Kconfig symbol, `shikra.c` (1836 lines), the Makefile hook,
+and the Shikra DTS are present. The `default` line is not. The bug was
+introduced with the driver on 2026-05-10, before Linux 7.3.6
+(2026-11-23).
 
-**Step 6.2:** Context lines around `INTEL_PANTHERLAKE_L` /
-`INTEL_WILDCATLAKE_L` match the commit. `git apply --check` succeeded.
-`git log v7.3..HEAD -- drivers/powercap/` is empty.
-Record: [Clean apply].
+**Step 6.2**
+Record: Clean apply. Local context is identical to the patch: `depends
+on INTERCONNECT_QCOM`, `depends on QCOM_SMD_RPM`, then `select
+INTERCONNECT_QCOM_SMD_RPM`.
 
-**Step 6.3:** No other rugged Panther Lake RAPL change in this tree.
-Record: [No earlier or alternate fix present.]
+**Step 6.3**
+Record: `git log --grep="Enable Shikra interconnect" --
+drivers/interconnect/qcom/Kconfig` is empty. No other fix for this
+default is in the tree.
 
 ## Phase 7: Subsystem
 
-**Step 7.1:** `drivers/powercap/` is Intel RAPL power limiting. It
-matters on systems that enforce package power and energy telemetry, and
-only when that CPU is present.
-Record: [powercap / Intel RAPL] [IMPORTANT for users of this CPU; not a
-universal core path].
+**Step 7.1**
+Record: [drivers/interconnect, Qualcomm NoC] [IMPORTANT for Shikra,
+peripheral for everyone else]. The provider is mandatory for devices
+that reference it; it is not a core-kernel path.
 
-**Step 7.2:** The file is actively maintained (defaults consolidation in
-2026, several new CPU rows through 2025–2026). The omitted row is for a
-CPU model that landed in this tree in May 2026 and missed the 7.3 window
-by a few days.
-Record: [Active subsystem; ID enablement that missed 7.3-rc1].
+**Step 7.2**
+Record: Active. Many SoC providers were merged in the 7.3 cycle. Shikra
+support in this tree is new, not a long-standing stable bug.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1:** Only rugged Panther Lake with `CONFIG_INTEL_RAPL`. Other
-CPUs do not match the new row.
-Record: [Platform-specific / config-specific].
+**Step 8.1**
+Record: Platform-specific. Shikra boards described in this tree, when
+built from arm64 defconfig or any config that leaves the symbol unset.
+Other Qualcomm boards only gain an unmatched built-in driver.
 
-**Step 8.2:** Every boot on that CPU. Not a race. Not triggerable as a
-crash by an unprivileged user.
-Record: [Deterministic at init] [Common on that hardware, impossible
-elsewhere] [No unprivileged crash trigger].
+**Step 8.2**
+Record: Trigger is “driver not built,” which is the default today. Not a
+race and not limited to an error path. Unprivileged users cannot toggle
+it; it is a build-time switch. On hardware that matches the in-tree DTS,
+the failure happens on every boot.
 
-**Step 8.3:** MSR RAPL powercap and the MSR energy PMU stay absent, so
-OS power limits and RAPL energy events from this driver are unavailable.
-TPMI RAPL, if the platform exposes it, is a separate driver. No oops,
-hang, or corruption on current code.
-Record: [Missing power-limit and energy-monitoring support] [Severity is
-functional hardware enablement, covered by the device-ID exception].
+**Step 8.3**
+Record: The commit message only claims a power and performance loss, and
+that boot still succeeds. The code in this tree is stricter. Console
+UART, non-removable eMMC (`mmc0`), and CPUFreq all return
+`-EPROBE_DEFER` and never bind, because the interconnect core keeps the
+lookup deferred until a provider appears. Severity: HIGH for Shikra
+defconfig boots (serial, storage, and CPU frequency scaling do not come
+up). Not a panic by itself.
 
-**Step 8.4:** Benefit is real for rugged Panther Lake systems already
-recognized by this tree’s CPU header. Risk is one line using an existing
-defaults object.
-Record: [Benefit: high for that hardware, none elsewhere] [Risk: very
-low] [Favorable].
+**Step 8.4**
+Record: Benefit is high for the boards this release already ships DTS
+for, and negligible for other machines. Risk is low: one Kconfig line,
+no new API, driver already reviewed and present. Image size grows for
+every `ARCH_QCOM` defconfig build. Saved configs that already recorded
+the symbol as disabled do not flip until the user reconfigures.
 
 ## Phase 9: Synthesis
 
-**Step 9.1:** For: one-line ID in an existing driver; CPU macro and
-defaults already in 7.3.6; clean apply; same defaults as Panther Lake L;
-author and PM maintainer; in mainline since 7.4-rc1; no behavior change
-for other CPUs. Against: not a crash or corruption fix; no `Tested-by`;
-Rafael’s mail says it was applied as 7.4 material because rc1 had
-passed; other driver IDs for this CPU are also absent here (they are
-independent). Unresolved: whether anyone asked stable@ later
-(lore/stable returned 403). That does not change the technical result.
+**Step 9.1**
+For: in-tree DTS requires the provider; defconfig does not build it;
+UART, eMMC, and CPUFreq stay deferred; one-line change; same default
+Maili already uses; maintainer sign-off and Qualcomm review; applies
+cleanly; driver commit is already in 7.3.6.
 
-**Step 9.2:** Stable rules in `Documentation/process/stable-kernel-
-rules.rst`:
-1. Obviously correct and tested? PASS — identical to the existing
-   Panther Lake L row; maintainer applied it. No separate `Tested-by`.
-2. Fixes a real bug or adds a device ID? PASS — CPU device-table entry
-   (`x86_cpu_id` / `MODULE_DEVICE_TABLE`).
-3. Important issue? PASS via the device-ID rule. The user-visible gap is
-   missing RAPL on that CPU, not a panic.
-4. Small and contained? PASS — 1 line, 1 file.
-5. No new features or APIs? PASS — no new ABI; the driver and defaults
-   stay as they are.
-6. Applies to this tree? PASS — `git apply --check` succeeded;
-   `INTEL_PANTHERLAKE_R` is in this tree.
+Against: the message describes power and performance rather than probe
+failure; no bug report or `Tested-by`; a Kconfig default does not
+rewrite existing `.config` files that set the option off; every
+`ARCH_QCOM` defconfig build grows by `shikra.o`.
 
-**Step 9.3:** Exception: device ID added to an existing driver. The
-driver is already in 7.3.6; only the CPU match is new.
-Record: [Device ID addition].
+Unresolved: no upstream SHA in this checkout (the commit is not in
+7.3.6). Mainline inclusion is taken from Georgi Djakov’s sign-off on the
+candidate and from the lore v1 plus Reviewed-by, not from a local commit
+object.
 
-**Step 9.4:** 7.3.6 already knows rugged Panther Lake and already runs
-MSR RAPL, including PL4 and the PMU, for Panther Lake L. This commit
-only lets that same path bind on model `0xE5`. It should be backported
-to this tree.
+**Step 9.2**
+1. Obviously correct and tested? PASS. One default line, identical to
+   Maili, reviewed by Konrad Dybcio. No `Tested-by`, but there is no
+   runtime logic to mis-apply.
+2. Fixes a real bug that affects users? PASS. Shikra EVK DTS in this
+   tree enables UART and eMMC that cannot probe without this driver, and
+   arm64 defconfig leaves it off.
+3. Important? PASS. Devices that are the console and the eMMC root disk
+   never bind. That is more than a tuning issue, even though the message
+   understates it.
+4. Small and contained? PASS. One line, one symbol.
+5. No new features or APIs? PASS. The driver is already in 7.3.6. This
+   only changes its default.
+6. Applies to this tree? PASS. Context matches.
+
+**Step 9.3**
+Record: Not a device-ID, quirk-table, DT, build-break, or documentation
+exception. It qualifies as a normal bugfix: the provider required by DTS
+already in this tree is omitted from the default build.
+
+**Step 9.4**
+Backport it to this 7.3.6 tree. The driver, Makefile entry, and boards
+are already here. Without the default, a standard arm64 defconfig never
+registers the Shikra NoC providers, and the console UART, eMMC, and
+CPUFreq in the in-tree DTS stay deferred. The change is one line,
+matches an existing symbol in the same Kconfig, and does not add an API.
 
 Verification:
-- [Phase 1] `git show -s --format=fuller 18f64d8ca6dfd`: subject,
-  author, Rafael SOB, msgid link; no Fixes/Reported-by/Cc stable
-- [Phase 2] Diff is one `X86_MATCH_VFM(INTEL_PANTHERLAKE_R,
-  &rapl_defaults_core_pl4_pmu)` line; defaults struct at lines 404–411
-  sets PL4 and PMU
-- [Phase 2] `intel_rapl_msr_init()` returns 0 without registering a
-  device when `x86_match_cpu()` fails (lines 576–578)
-- [Phase 3] `git blame`: Panther Lake L row from `c3bb8d4f5d802`;
-  `INTEL_PANTHERLAKE_R` from `dedcf8e104414` (2026-05-21), ancestor of
-  HEAD
-- [Phase 3] `git log --oneline -30 --
-  drivers/powercap/intel_rapl_msr.c`: no series dependency
-- [Phase 3] `git apply --check` of `18f64d8ca6dfd`: APPLY_OK
-- [Phase 4] `b4 dig -c 18f64d8ca6dfd -a/-w` and mbox: v1 only;
-  recipients include Rafael and linux-pm; reply “Applied as 7.4
-  material, thanks!”
-- [Phase 4] `v7.3-rc1` is 2026-08-30; commit date is 2026-09-04;
-  ancestor of `v7.4-rc1`, not of HEAD
-- [Phase 5] `CONFIG_INTEL_RAPL` builds `intel_rapl_msr.o`; TPMI driver
-  has no `x86_cpu_id` table
-- [Phase 6] `git describe HEAD` = `v7.3.6`; `git grep
-  INTEL_PANTHERLAKE_R HEAD` finds only `intel-family.h`; powercap log
-  `v7.3..HEAD` is empty
-- [Phase 6] `git grep` on `origin/master` shows later independent
-  matches in PMC, uncore-frequency, TCC, and turbostat
-- [Phase 8] Kconfig help: MSR RAPL enforces and monitors power limits
-- UNVERIFIED: later mail to stable@ outside the original thread
-  (lore/stable HTTP 403)
+- [Phase 1] Parsed the candidate message: no Fixes/Reported-by/Tested-
+  by/Cc:stable; Reviewed-by Konrad Dybcio; Link Message-Id
+  `20260526-shikra_icc_kconfig-v1-1-c589db2d023c@oss.qualcomm.com`;
+  author and Georgi Djakov sign-offs.
+- [Phase 2] Diff is a single added `default ARCH_QCOM` under
+  `INTERCONNECT_QCOM_SHIKRA`.
+- [Phase 3] `git blame -L 342,350 drivers/interconnect/qcom/Kconfig` →
+  `24761ddafd5c0`, no default. `git merge-base --is-ancestor
+  24761ddafd5c0 HEAD` succeeded. `git show 24761ddafd5c0 --
+  drivers/interconnect/qcom/Kconfig` confirms the symbol was added
+  without a default. `git log -S "default ARCH_QCOM" --
+  drivers/interconnect/qcom/Kconfig` shows only Maili (`fb8190f09bff`).
+- [Phase 4] Fetched lore raw mails for the v1 patch and Konrad’s
+  Reviewed-by reply. No other revision, no NAK, no stable nomination.
+  Stable-list search returned no thread for this patch.
+- [Phase 5] `of_icc_get_from_provider()` initializes the node to
+  `-EPROBE_DEFER` and only replaces it when a provider matches
+  (`drivers/interconnect/core.c`). `sdhci_msm_probe()` returns that
+  error from `bus_clk_disable`. `qcom_cpufreq_hw_driver_probe()` returns
+  it. `geni_icc_get()` returns it for `qup-core`/`qup-config`.
+  `qcom_geni_serial` sets `.resources_init = geni_se_resources_init`.
+- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Local symbol has no `default`.
+  `rg INTERCONNECT_QCOM_SHIKRA arch/` found no defconfig entry.
+  `CONFIG_ARCH_QCOM=y`, `CONFIG_INTERCONNECT_QCOM=y`,
+  `CONFIG_QCOM_SMD_RPM=y` are in `arch/arm64/configs/defconfig`.
+- [Phase 6] `shikra-evk.dtsi` enables `uart0`. `shikra-cqm-evk.dts` sets
+  `mmc0 = &sdhc_1`, `stdout-path` to `serial0`, and `&sdhc_1 { status =
+  "okay" }`. `uart0` and `sdhc_1` in `shikra.dtsi` both have
+  interconnects; `sdhc_1` and the CPU OPP tables have `opp-peak-kBps`.
+- [Phase 8] Failure mode verified as permanent `-EPROBE_DEFER` of UART,
+  eMMC, and CPUFreq when the provider driver is not built. Not a panic.
+  Author’s “power and performance only” claim is weaker than the code.
+- UNVERIFIED: No local upstream SHA for the applied commit (it is not in
+  v7.3.6). Did not run `make defconfig` to print the resulting `.config`
+  line; the Kconfig default behavior is the standard one and the
+  dependencies are set in defconfig.
 
 **YES**
 
- drivers/powercap/intel_rapl_msr.c | 1 +
+ drivers/interconnect/qcom/Kconfig | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/powercap/intel_rapl_msr.c b/drivers/powercap/intel_rapl_msr.c
-index a34543e664460..2c1b799d3c54d 100644
---- a/drivers/powercap/intel_rapl_msr.c
-+++ b/drivers/powercap/intel_rapl_msr.c
-@@ -456,6 +456,7 @@ static const struct x86_cpu_id rapl_ids[]  = {
- 	X86_MATCH_VFM(INTEL_EMERALDRAPIDS_X,		&rapl_defaults_spr_server),
- 	X86_MATCH_VFM(INTEL_LUNARLAKE_M,		&rapl_defaults_core),
- 	X86_MATCH_VFM(INTEL_PANTHERLAKE_L,		&rapl_defaults_core_pl4_pmu),
-+	X86_MATCH_VFM(INTEL_PANTHERLAKE_R,		&rapl_defaults_core_pl4_pmu),
- 	X86_MATCH_VFM(INTEL_WILDCATLAKE_L,		&rapl_defaults_core_pl4_pmu),
- 	X86_MATCH_VFM(INTEL_NOVALAKE,			&rapl_defaults_core_pl4),
- 	X86_MATCH_VFM(INTEL_NOVALAKE_L,			&rapl_defaults_core_pl4),
+diff --git a/drivers/interconnect/qcom/Kconfig b/drivers/interconnect/qcom/Kconfig
+index b3187acf90b8d..3f933812eb70f 100644
+--- a/drivers/interconnect/qcom/Kconfig
++++ b/drivers/interconnect/qcom/Kconfig
+@@ -343,6 +343,7 @@ config INTERCONNECT_QCOM_SHIKRA
+ 	tristate "Qualcomm SHIKRA interconnect driver"
+ 	depends on INTERCONNECT_QCOM
+ 	depends on QCOM_SMD_RPM
++	default ARCH_QCOM
+ 	select INTERCONNECT_QCOM_SMD_RPM
+ 	help
+ 	  This is a driver for the Qualcomm Network-on-Chip on shikra-based
 -- 
 2.53.0
 
