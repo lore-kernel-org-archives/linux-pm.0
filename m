@@ -1,128 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797829086;
-	b=U28Rwda6bJ0m0sUV/XX43HML34cGxpKAWDxHedV+iplyWQtVp8YGzqpQrzJ8CoePN+VW
-	 g83KwnBFpY1dWZ7mslBsFfXFy3rtFUKYWJ4wOR2tAGHuWDID3EZUNhvCrqR6vXiBe0sBo
-	 v2u6LeFsC/OEA7j3ZkSSTlcEwVj392DeQlrWRmZMc7ixxzvtiVzT+ctKKk6DR8veCor1W
-	 dmMn3lzunkiLe3alEuKv9HTUzT7rpAN548/HqE/6pTKNKzoIgqYz4sALi2zL0MjyWvXnu
-	 eWcBZzhY17Cq2OIcTAMkZ6S7ChRwv+VS/ui1l5re873e6lpH6yr1FMzlJ49GVevA7SQ==
+	t=1797829506;
+	b=wCQqF0asv5H/e6sA/6ICe8a+4/ng4iVKALSRvN3jcq5iNHuMjKar/mmF5kkWtek7gjfk
+	 tVGJkSdkI0U+xaRX1QlW/HAvHTogbYmXijE0U3gqDp2oB2NE316Hs7rPS0RbBo68biJyI
+	 vToPxU1p6XnlIcY/mZpVOPda2dXjLzVTXYO9MeQtFcgCGS58zWaFImT+qgL9EMAArAN03
+	 ULr78cmwBQ3iIHqpxjcZtdo/L6gqnbtGrCzg68VhFKHGq6aSFAFJWxAk+pszTgpOiy92i
+	 ludGmGoaBW3LNtO9PFzY0KHI+ZAHUBJr8DXDUvbw7ruxXCQakdefbk7vmXxBnmAMfBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797829086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797829506;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=HjYb+UqLrSH4oqkeJd26JIgw+luzvhgoQlnp2FYSVQQ=;
-	b=iy8/wKQGZ4lXot2Q5LqEWinM/T5nQlXpUJTOwoNNJdOdDrcv1T4WQmzdDRe6LVTjPHHm
-	 TBlVrAYt3BX7GnHI2ymRaA5GR6oo5ywtFi130/we2aq2Ji8bREmm23ZwjDKAoJBV6zcSd
-	 QUaCffvxQPqRlR1kejca62+fzGfO89Db4PSPfzroaYUpd5KMvNdzsn+NAoPLGAn1Y9oLm
-	 20xRMMkXJfBaREmbsut4UGnLRMPnFHD9LCQrwfcOkZ03D+nVIfTkiIlsZaFDwhldtOHj2
-	 gVi1C9HOp58rcJM0rYdh4SFqu/D7+x30hKZb/7jHcorH760qqE0Ind4M8/lAxsS4h9A==
+	bh=0xaNXw1d65h6HWoOU1XKm1zs5qu90TlCi++iVIaizLM=;
+	b=BYiUMzoyjHpuzFDUysq9Sl/2OHZaXA2QO01RWjdwhCeYKtd8e4CsdtLNfhzwMAIblIB4
+	 PsNPGUjsjZa8qwURqGNmevg400L3LJdlBZdjYZwK6KHk99b8IaMvfUIVq/jSx9qHTfkW7
+	 64g/j0sD8hVAg9kRK4NJZ0d0Pj7iAmL710UwtLnJOWtO9nLb5Q9CwxVQ6+s4IWedFqLlB
+	 3iTUckWJ7ljbQ+3TWdaEfvzXwAMV2gqiBHEnLzDXb12ZHhRJ7RXwRBiiUo6YLhUvgqvSO
+	 1sNMyzEo7umUJe8PL+sfd1eWErp2QdC2csXVuJU1L+tGhsjLnUhwwFngc3uyPDvfbpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=R3cYDJg9;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZjTslGlL;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0625606A335
-	for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 04:58:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0625606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F316D606A334
+	for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 05:05:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F316D606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=R3cYDJg9
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38aa42d64daso2286192eec.0
-        for <linux-pm@vger.kernel.org>; Sun, 20 Dec 2026 20:58:05 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZjTslGlL
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38abd922fc3so882764eec.0
+        for <linux-pm@vger.kernel.org>; Sun, 20 Dec 2026 21:05:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797829085; x=1798433885; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797829505; x=1798434305; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=HjYb+UqLrSH4oqkeJd26JIgw+luzvhgoQlnp2FYSVQQ=;
-        b=R3cYDJg9knYkwhEqTlJbeLvn7f9XtaJAT06ww7iWyT09AV45/6/QSWo8jkmOo+Cw57
-         NVQROwWLxwGjXgj6o9pXTxpQ+sK7rQKSpKJyaiTHvRY57xYN4AfJYiUgGfc6v1E+0aje
-         +zIyXBxkS2EW22gsTTrxcJ9BHeIjHJafQL4ONaF9YHHH4xpo7XSjkpqZCHr1tzmtMfg1
-         VXOG0hDe5VqQy6YDL4AYAAO3q1o12jlsORUhlKcPIqUtoG9EaHw/u0hU4M5609CvXURc
-         dCbzPycRsGo1OdNYZ5PjwIZbmLVHVaNbH3YyNXRBpg8deEqzpd0B+qXtlMPN+jMvt7og
-         HghA==
+        bh=0xaNXw1d65h6HWoOU1XKm1zs5qu90TlCi++iVIaizLM=;
+        b=ZjTslGlL87pUrjMmRC32ww54kMqZSv1O6BwoTax542ZPtoI/JhsnTuZth/hkhgER2n
+         Y99jPESdPecKv7cJdjbrBU7UWOC7hYRiHw3HVu4i8ZlNRR7Zo0aMNYLTrYhalJSDhlHy
+         cEn1M2wFCtDfidia1vjsJUmwt3J3BzGD3IgudkM0DGsywKL+19z7AB7izyLMUD5StQYG
+         PgK8/7LkV3j4lGpzjQdiGiTPBFnRFrivhUZUV7hEk7dtnLqOBdt3C/rs542f/f3LgBHh
+         5+hQi6BPfxrEWQzdcQDpluYtCFN2CjcaErOHu6lrFoNJ/xKbdgB41P0WaoVhtjrv4P3k
+         rJgw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797829085; x=1798433885;
+        d=1e100.net; s=20260707; t=1797829505; x=1798434305;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HjYb+UqLrSH4oqkeJd26JIgw+luzvhgoQlnp2FYSVQQ=;
-        b=ET7as5BCJJtyAQNoGEkjbp0Zg2uOkIyO36ly/wJ7HfNUwzQgYhWu2Q1USuMa09nn+V
-         aj7tLTwCII97DEyE4k8piprMJDAc2fJMMm2OvxEOxkhKxnHjafMrbMwSHQZXn7DUhO9C
-         R9bjhmSBM6UzLAwy/T20Y31NqsHD9KCe9R7iTW0EME9h8Ad4jUvKKTJVCgiIfojoSy88
-         YW1e0xcshdtELEwhLMdVBRYRB/x8pTpGabzXQymcEQxoehp8em7U4klvpxOOSfHc/b+G
-         f30W+MRnkr3x5OW05fn9oyv1pzVEvUy0g9JijdfHc4LMzVTyTo9yP8dIpRR6usDJa/tm
-         aZ5A==
-X-Forwarded-Encrypted: i=1; AL+hErHgcS0JiVvuu1oFje7RNPQev16sdaqjfeeXSY5ixP5kGssF1y1ALb1mOmkDWpSg22MjvK+gnprrSQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFo47vumGoCm7nWOsfqHetjfNVgFb+sPdCtJFn+MDG5knJIvbTA
-	2MG69LhYq8FeusdA2iQgdYECYqMNaDBDseX9jOs5yJHUH9CnUs9Y2l62YvUytku32DA=
-X-Gm-Gg: AZFdTZfGcVyJcAijzV/ixuLwt6I5Ql4bEQ0rL5M6sogIBKvxkh77eZ4cxYSN9eSwX1U
-	BBHFlRkPFTmIkemJtYwEKXX/Q8X9gVXsr4WpuMwJl58M7JYcnUhA2/2vL7vILpUVZ03F3amt158
-	vgL3/Z+/UmtcVM5q/Y5vI+Z+WGM1DgaYlg+5twtUDBLMwYfGP6veRnTbJhovsXmryPu0rsclDZl
-	KEZL/qakq9/mul6VIDPLuFSJzxTUZosR00xPXYZ/7knDADUXpd5pyaKK6C5dJ5ypLX8k+mp34X4
-	eby4ncswqOAft2Q5aLiVeWI2ah70mlBcKd3laRyAYaB3+0TmyakLKxR0fa/RyFq459KOIgYWs8n
-	M78mgr6pIVrJZFDSNRTPBIT89znye22gLQqHszdt/4YCbUS0f0UKha/kRjdLFHjuCEjwbfVpVDM
-	awQtE21p99cfa+yiF57sLurq9IY/uIkmSxsXQ9zPb8kF185k7SrRXoIZ4sUqSz0Erzxql7+uYFL
-	bnSKk5kiEKH6Qwlqzwn03ij06oGo/y6KgPcfgZ2BtQ99HJuCmzEpdU0HHqeZfBezadoldpfy1V7
-	Pe3SxEOmj4DCQTGp6GPFqmPE/7TbyLSBkUesjqQA2Q3eoSLeV5Yr
-X-Received: by 2002:a05:7300:4354:b0:386:b0ea:327d with SMTP id 5a478bee46e88-38a9cfe6483mr8925559eec.5.1797829084620;
-        Sun, 20 Dec 2026 20:58:04 -0800 (PST)
+        bh=0xaNXw1d65h6HWoOU1XKm1zs5qu90TlCi++iVIaizLM=;
+        b=iwoStnU+6SVg0pLIo6fyrNv3ErkeJC24dADWHco/YPD4Pk+cf4DATo5uMhCy9duZmL
+         MNEU2bE2a8OtdUy6kP0q6vCSTFrcYuqzU1FWdMB70s8z8UVpuxiiY/DbgmVQNDwSUtGI
+         bAMRo1fo0UL7e9Xkb1WhTlS0/oxTDo/kyoF+eSrA5+XZB0zG+ZjGoUXqjEtBsWvDL82w
+         6dpTnmtMrqiG4A1wAq8gpPPlq+BcTnoAtqGe192Et5fpoEkqHAPCxMkKI2QBmWBxACti
+         uE5o/f6wwLX70YBm9TQI5daheqCfBZ0CocTlvfaIIyaM96dphpxPIYZX6Hofz733BMvL
+         u9Xg==
+X-Forwarded-Encrypted: i=1; AL+hErGF+ETPqkwgnPgbx3aPgIG3FIksW1MDj5OKw8Cw8ziawk0nnc+ns/4gLuUzIW8klWCcbTgvO+ZYnw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFxSN+6iTcaOKnGHtJmSWqoSuQSVLygbZOsPe5nXWi03nLV7F04
+	Nc4cq3t36I/tNLZScOkNK/dbIe/UZgreKtOHWHLTdGo8aBCrK2GndUz6lIQZMlx0vOc=
+X-Gm-Gg: AZFdTZfB7QvuSLsZ3nH3H+p6rgE3CsjLUAfl8UoNlSzqaqv6UbIpp/7p0+jZcGYrZz0
+	zy5z6zUJDbGXJFdJVpFNNDwbYSWh5UzCJuVRcAiBscqHj/RlgLpjxeT+s//0RC3lzT9JG/9KkfM
+	PAm/SYxxWq2XOXHDWulAw7mebt40OOF76es3TW0k+20Z4K+v3Hhn2z3xEHT8UdJQaznFnK0wwUb
+	MuRxc3uXV338218QoA3pUAG/hFkoPQES+FqJe7BYXyMKeR4jWXK8H3nQg/e28DyQ+dumRHpLwS5
+	sJV0KoPvE/mcqR67RHxva9h2XNlYDwZ+h6FsNibFB/Cjk/+6PPu6rNhc9KDASP5W6uuHf7jd2Ii
+	nG2Nq0gOiAvPXWA41Wnm7eNWxe0lU7jJaYK9aA1UBXwpDxlqvc3yRpZbzzrbKyb1fgOt52+ds4i
+	IqmiIhk3w6y2Zn9BARKspIvXN6RS/hVep2THjo4INVEQrqp2KP+KRDMkJE50krruerVQ2HyIfiG
+	tU0K31BxCv13hFInkCv8XvKmUs3jzRI0+JAUDijqP4QrRx+ubdJRx3OYL64h5FFHaFTCkHh7ozR
+	YeJ5FVaydgMyYqt6oYHrmYYQURrLLqA9JgTL/WDEX7BOe0k1cSss
+X-Received: by 2002:a05:7300:6146:b0:389:9662:df38 with SMTP id 5a478bee46e88-38a9a0d3c49mr9173202eec.5.1797829504805;
+        Sun, 20 Dec 2026 21:05:04 -0800 (PST)
 Received: from localhost ([122.172.87.76])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fea2bcsm20812073eec.3.2026.12.20.20.58.03
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a363e7csm20903801eec.17.2026.12.20.21.05.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 20:58:03 -0800 (PST)
-Date: Mon, 21 Dec 2026 10:28:01 +0530
+        Sun, 20 Dec 2026 21:05:04 -0800 (PST)
+Date: Mon, 21 Dec 2026 10:35:01 +0530
 From: Viresh Kumar <viresh.kumar@linaro.org>
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Jassi Brar <jassisinghbrar@gmail.com>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Amit Kucheria <amitk@kernel.org>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Robert Marko <robimarko@gmail.com>,
-	Guru Das Srinagesh <linux@gurudas.dev>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Wesley Cheng <quic_wcheng@quicinc.com>,
-	Frank Li <Frank.Li@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
-	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
-	linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
-	linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
-	linux-mmc@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v3 14/23] dt-bindings: cpufreq: qcom-hw: document Camano
- CPUFREQ Hardware
-Message-ID: <ayix2UJqNtlvZtYL@vireshk-B250M-D3H>
-References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
- <20261218-sm7550-soc-id-v1-v3-14-33971f121835@inferno0230.in>
- <ayipqeqQNUI4ANQJ@vireshk-B250M-D3H>
+To: chuan.liu@amlogic.com
+Cc: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Subject: Re: [PATCH v3 2/4] cpufreq: dt: Support multi-clock OPP tables
+Message-ID: <ayizfY-Mv3vCUgQg@vireshk-B250M-D3H>
+References: <20261218-opp_core-v3-0-5ec89ca51b4a@amlogic.com>
+ <20261218-opp_core-v3-2-5ec89ca51b4a@amlogic.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -134,21 +102,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ayipqeqQNUI4ANQJ@vireshk-B250M-D3H>
+In-Reply-To: <20261218-opp_core-v3-2-5ec89ca51b4a@amlogic.com>
 
-On 21-12-26, 09:53, Viresh Kumar wrote:
-> On 18-12-26, 12:25, Aditya Choudhury wrote:
-> > Document the CPUFREQ Hardware on the Camano SoC.
-> > 
-> > Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> > Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
-> > ---
-> >  Documentation/devicetree/bindings/cpufreq/cpufreq-qcom-hw.yaml | 2 ++
-> >  1 file changed, 2 insertions(+)
+On 18-12-26, 17:12, Chuan Liu via B4 Relay wrote:
+> From: Chuan Liu <chuan.liu@amlogic.com>
 > 
-> Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+> The cpufreq-dt driver currently changes frequency through
+> dev_pm_opp_set_rate(), which is intended for single-clock OPP tables.
+> 
+> For multi-clock OPP tables, use the first clock as the primary
+> frequency key to find the target OPP, and pass the complete OPP to
+> dev_pm_opp_set_opp(). This lets the OPP core configure all clocks
+> through the OPP table's config_clks callback.
+> 
+> Keep the existing dev_pm_opp_set_rate() path for single-clock OPP
+> tables. Use dev_pm_opp_get_clk_count() to select between the two
+> paths.
+> 
+> Signed-off-by: Chuan Liu <chuan.liu@amlogic.com>
+> ---
+>  drivers/cpufreq/cpufreq-dt.c | 27 +++++++++++++++++++++++++--
+>  1 file changed, 25 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/cpufreq/cpufreq-dt.c b/drivers/cpufreq/cpufreq-dt.c
+> index 7d5079fd1688..10189b66c310 100644
+> --- a/drivers/cpufreq/cpufreq-dt.c
+> +++ b/drivers/cpufreq/cpufreq-dt.c
+> @@ -31,6 +31,7 @@ struct private_data {
+>  	struct device *cpu_dev;
+>  	struct cpufreq_frequency_table *freq_table;
+>  	bool have_static_opps;
+> +	bool have_multi_clks;
+>  	int opp_token;
+>  };
+>  
+> @@ -51,9 +52,23 @@ static struct private_data *cpufreq_dt_find_data(int cpu)
+>  static int set_target(struct cpufreq_policy *policy, unsigned int index)
+>  {
+>  	struct private_data *priv = policy->driver_data;
+> -	unsigned long freq = policy->freq_table[index].frequency;
+> +	struct dev_pm_opp *opp __free(put_opp) = NULL;
+> +	unsigned long freq = policy->freq_table[index].frequency * 1000UL;
+>  
+> -	return dev_pm_opp_set_rate(priv->cpu_dev, freq * 1000);
+> +	if (!priv->have_multi_clks)
+> +		return dev_pm_opp_set_rate(priv->cpu_dev, freq);
+> +
+> +	/*
+> +	 * The cpufreq freq table is built from the OPP key, which is the
+> +	 * rate of the first clock. Look up the target OPP using the first
+> +	 * clock's rate, then let dev_pm_opp_set_opp() program all clocks
+> +	 * of the OPP via the OPP table's config_clks callback.
+> +	 */
+> +	opp = dev_pm_opp_find_freq_ceil_indexed(priv->cpu_dev, &freq, 0);
+> +	if (IS_ERR(opp))
+> +		return PTR_ERR(opp);
+> +
+> +	return dev_pm_opp_set_opp(priv->cpu_dev, opp);
 
-Ignore that.. Applied now. Thanks.
+Why can't we have the same path for both single/multi clk case here ?
+What about using find_freq_ceil followed by set opp for all cases ?
 
 -- 
 viresh
