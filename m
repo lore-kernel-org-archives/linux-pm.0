@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797836253;
-	b=SdmZG/0L4pz5bvzIKlI6JVjPRspzDFNX568pYWcokoTfeR8wCWe5QTXLsvEDVQgCB5ir
-	 Ca3cIC084PnPhx1+n8PoiNZXfA5ZAlRmCZOS6aqx2B/HkUPhlyse7F30qb/YV5Riu907f
-	 ekAe8dJGwj2AypeuV1DRWODLWCNWdWUo7Ek00vykSyWZwdBRsyMaq++jmMsU+1Cvywy8B
-	 ajA5HMMLpo6WJnnVRfriKgYyyZ1paRQL72XiSoy+zGkEqy0QZQg03xJ8jJLBFgT+v02cJ
-	 pliAdZm9BKPT1WG3FXo58uMPY36LN4Mveg7DnhGMIDyNQSHYdgIHYorSNnsaHTXEQGA==
+	t=1797836254;
+	b=ibRmNzl6wyWOIi7W23e9axjNhS31WAoc09nOKyz0DNF5wN64SiLS9M0ooacbFq9gNJxP
+	 sBFZP0rPbqqO3vFgBpMbj8tOifEu7+3xv+Ohn7jyOApWYW/P6doXAo1JzE5Gz0b5WbkdV
+	 fd1VBI3iyz1t7rg/9eLl1rwywtlKHAwdK0dOWQn2RIalNl0N7djinWTxunnEYo4SQx5+2
+	 bKEOQm1WLEKIwGulQD/xenw3AGjaQXYc5c45/e/VfmZ5RjFTp/naZSfNr/z/nquj+PRlB
+	 B1aBESAAo3VND+fNZGGwKfymQb+jfhBSw+m11P45mF7cQM/vwvOWqVeSdHGVgKdl45A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797836253;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797836254;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ftB5Fbn6A1lXsopLwNyx7l1hMOVPnl+AMeUz7M15/Z0=;
-	b=bByI4jYzMIIGqSJqoT9doczfDsZbuGWWbypTafc7ypo8mORU5H2EkkAbZfAyO64YxU/Q
-	 yNMgE87K4MUJJJjJ0kpL3c0MKXBY/Taw+tIO+RC8eeAAw1pSRNwePoEBNGPKtnO/A0z2c
-	 4IjzCIUSnInvXBFdWoGImzfWtzxMAi+yl9KDa4doNqHz1TVUHBrToMnWGBEF6Ho8lD7XL
-	 H+EJT3gTb91MDFDVx+/YbrNEGGu3plbQvOVyP1dQkFod/Ee6gBzcTlCfawTFvdyai7lu0
-	 TrdRBTbqblxwl+8w7g1vWLUn6JdaIgxeDJ+J9wfOvozgrV3DCK5IsR/SbZYThGQpc8w==
+	bh=41a96vOq+j/WUTAFDVtIbYVg4HB4KsWy1F28sqFJMOk=;
+	b=gTt/qWVo/Gt0C0u7bBasUzIqrDZj2xhedWVR+bTsNN7b9vI7rGvWeDCl6WuVSNC6XSKk
+	 cDIaPFrNOLOZSZFbgaN9iOqdMDXsjQnRADzBxxOFz0NphqRnachOPd6zdJiB1uub0aKi6
+	 sF4B/9Xascdz/w4phXHmsUJR50cSl1KNeS8zUdBrD2UNW+FIracEFhHw9Wxedweuv8cCJ
+	 wC8YwEHbsG/jzjICylacpoQT4Hb7LfXo56TTSf4d5GgYvqetl+SegbZ2p90akgFEltVJQ
+	 zlnXX7lQDQGMoKFTa/c3iSxoWqsrndGojUvcCNISI3JMLuSw2oCAl7ZCR3BdOFFSy4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=BCGAZ6A7;
-	arc=none smtp.remote-ip=115.124.30.110
-Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=FzJKgcsi;
+	arc=none smtp.remote-ip=115.124.30.113
+Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E176C606A31A;
-	Mon, 21 Dec 2026 06:57:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E176C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 850C6606A338;
+	Mon, 21 Dec 2026 06:57:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 850C6606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=BCGAZ6A7
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=FzJKgcsi
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797836249; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=ftB5Fbn6A1lXsopLwNyx7l1hMOVPnl+AMeUz7M15/Z0=;
-	b=BCGAZ6A7VVvH+2aFrPN+4AOvueimKG4gP7p7zbyf3hLNsupcP/y8KN0ULo/VvAdWBQB1QO+X7CLXvJJYMHsS7YYLWkuCi2SVHB0JlbTtzBBYGpYHCeavP5Bo2JgbJLYurG9o9puN7R0398NwkJkDhMHnN7NMXXBQCPrim4ix7IU=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068066194;MF=qinyuntan@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XHnHUHV_1797836247;
-Received: from banye.tbsite.net(mailfrom:qinyuntan@linux.alibaba.com fp:SMTPD_---0XHnHUHV_1797836247 cluster:ay36)
+	t=1797836251; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=41a96vOq+j/WUTAFDVtIbYVg4HB4KsWy1F28sqFJMOk=;
+	b=FzJKgcsi98gczPQg3kX6oihlVdBT9sVIu4/KylzzoaK+t3CNv5PolXru9UwsrTVQmzEfIuDBaSOQUws7vsYLv/w8H60n3IweNF3zBviTk/OxSvuJRbcm9+vFTC0SUSymsItXNZqdR/+RqjY+BIjLt5u1O7rjk283mnebkznJWBc=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R791e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065140142;MF=qinyuntan@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XHnHUIZ_1797836250;
+Received: from banye.tbsite.net(mailfrom:qinyuntan@linux.alibaba.com fp:SMTPD_---0XHnHUIZ_1797836250 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Mon, 21 Dec 2026 14:57:28 +0800
+          Mon, 21 Dec 2026 14:57:30 +0800
 From: Qinyun Tan <qinyuntan@linux.alibaba.com>
 To: lenb@kernel.org
 Cc: rui.zhang@intel.com,
@@ -52,10 +52,12 @@ Cc: rui.zhang@intel.com,
 	linux-kernel@vger.kernel.org,
 	xlpang@linux.alibaba.com,
 	qinyuntan@linux.alibaba.com
-Subject: [PATCH v2 0/4] tools/power turbostat: Fix counter summaries, u32 output and --cpu docs
-Date: Mon, 21 Dec 2026 14:57:20 +0800
-Message-ID: <20261221065724.620430-1-qinyuntan@linux.alibaba.com>
+Subject: [PATCH v2 3/4] tools/power turbostat: Restore u32 truncation for raw counters
+Date: Mon, 21 Dec 2026 14:57:23 +0800
+Message-ID: <20261221065724.620430-4-qinyuntan@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20261221065724.620430-1-qinyuntan@linux.alibaba.com>
+References: <20261221065724.620430-1-qinyuntan@linux.alibaba.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -67,34 +69,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi all,
+The u32 size option truncates raw counter values to 32 bits for display.
+However, print_hex_value() now prints the full value even when the width
+is 32 bits. For example, 0x000000edc994ba0d is printed as edc994ba0d
+instead of c994ba0d.
 
-This series fixes PMT summary clearing and average readings for added
-perf and PMT counters, restores u32 truncation for raw output, and
-clarifies how --cpu affects the system summary.
+The print helper cleanup replaced %08x and the unsigned int cast with
+%08llx. The field width is a minimum, so it does not truncate values
+that need more than eight hexadecimal digits. The cast was needed to
+discard the upper 32 bits.
 
-Changes in v2:
-  - Clear all PMT counters between intervals (new patch 1).
-  - Share the delta logic and extend the average fix to raw PMT fields.
-    Keep interval deltas for PMT residency and document both cases.
-  - Add Rui's Acked-by to the unchanged u32 fix.
-  - Clarify numeric --cpu selection and the scope of CPU summaries.
+Restore the cast and %08x for raw counters up to 32 bits wide. Leave
+64-bit raw values and decimal counter formatting unchanged.
 
-v1: https://lore.kernel.org/lkml/20261124032723.157254-1-qinyuntan@linux.alibaba.com/
+Fixes: 092b76a3253f ("tools/power turbostat: Cleanup print helper functions")
+Acked-by: Zhang Rui <rui.zhang@intel.com>
+Signed-off-by: Qinyun Tan <qinyuntan@linux.alibaba.com>
+---
+ tools/power/x86/turbostat/turbostat.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Thanks,
-Qinyun Tan
-
-Qinyun Tan (4):
-  tools/power turbostat: Fix clearing of PMT counters
-  tools/power turbostat: Fix average format for perf and PMT counters
-  tools/power turbostat: Restore u32 truncation for raw counters
-  tools/power turbostat: Fix --cpu summary description
-
- tools/power/x86/turbostat/turbostat.8 |  18 +++--
- tools/power/x86/turbostat/turbostat.c | 108 +++++++++++---------------
- 2 files changed, 57 insertions(+), 69 deletions(-)
-
+diff --git a/tools/power/x86/turbostat/turbostat.c b/tools/power/x86/turbostat/turbostat.c
+index f93ff1caae42..e10a76950afb 100644
+--- a/tools/power/x86/turbostat/turbostat.c
++++ b/tools/power/x86/turbostat/turbostat.c
+@@ -2906,7 +2906,7 @@ static inline int print_hex_value(int width, int *printed, char *delim, unsigned
+ 	char *sep = (*printed)++ ? delim : "";
+ 
+ 	if (width <= 32)
+-		return sprintf(outp, "%s%08llx", sep, value);
++		return sprintf(outp, "%s%08x", sep, (unsigned int)value);
+ 	else
+ 		return sprintf(outp, "%s%016llx", sep, value);
+ }
 -- 
 2.55.0
 
