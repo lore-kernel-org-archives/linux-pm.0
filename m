@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797873718;
-	b=nzaRDcpSL8JgSzQbjMbT6nYt0L3vmHEEhMaHw31A7+UVW+95kFERMHASFcQSmfFVv5FT
-	 M88ZM4Qea9oAg0R1m+XzPIfyf3Ji0ZM87cXsdSFyVVgqaW6nrqUL21yhvmHs1FwreK1JN
-	 3hpLetCu7pWxslONoVLJfAJIpHUWLr15S9Bsd/bC2stZrzwzsM2b6Q1QO+ph0y5v6DbE6
-	 rwtNNBRFRh+Ums24TSZiDDOfiK+GHKM13p5UvNEZLeAMqorqBgl6MrSL4jqgM84eG4sN+
-	 7jSVfkqXCk/Bo08MuDKDHqeSdQeeKVieJdTaevHTgDaOm4YRnmXSwBUiMol9CofkRmg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873718;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=UsgYrbV66deWAY2LYr9s9I/du2+LspoBtJA7uRiuW1Y=;
-	b=0xTl/SKJSWV7XxzniUbTKMp/I2bftBZIRZoOaeK5EyBoGYk3QV9zoCkq1XB+FCXQe2Ss
-	 UG4SIMNzKNJ6GfgbQYDPLjmZCol2qaYuabr8dU30i1R9cQ5GhBo9ZlbpmYwNgVaqA7co0
-	 PoKjZNR/4p12Lvomsz20KQcvw5tyh+H1dJIC1+9YQAN2zC/4OjoYbIjBaA6wbtrtKbEG4
-	 oCI0w166gf23LJ17HZVUBc5whCxxoUXJkHn8nszAN6RbJamgPmS+mwGOaFTv3QyYWyo1j
-	 oXkZQTBj4Jm9F2QS/7hhfI83mtX2x/8dlo6gzN/SNkpiewi8Kl20liYlirapS9+29NQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=sYhLiFN8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797873729;
+	b=VZRvH2vul1A0cQvX7i0jiuG3PlspqS3wfQtwQtjOuQtu/CIrw4ecWavBYY9fWrz/Z7YA
+	 TIfm9ZtPFjclWaWiEPXdGQiw+rZtmPKAYEvLcQNmA+FOoS+bKBMQckmeHWWrrTa+Wlng5
+	 +/TBI22zRGrnXGGXW2/L6h6bxkrbBthA9bvG2HirYwxuaUJeyeNbntN5/MUTXhi7dZqmK
+	 1V4naTIp9t5oljSHzfGitI95K6neHsf62TEJf+4nJ6y5uwO+R/9ubxU0Y/DQxvE8Irsck
+	 fOuAfN1jNA2VdIaSjbH/6pJnjl+ybVe3vNL2sJkHb7AlWtkitvyYW4GsMSdy8nZQ96Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873729;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=cEoc2KrpOwpoN8BpBqXwxU1neNy0p0n0U03+w0rWDz8=;
+	b=kzl2MgBQNchCtFpkDd1UXW4WzUU5sOvgimNcjOIZM6D8oGwVtZTrq1Xs9J4LWxFOMQmq
+	 fDudiEo21KSll7G5xhkZeTKqK53mdE5m6dU6qyFujSMTmeMK7DE2YoO/5ZusuFSwKhLk/
+	 PLGCYmlFMa58h3axJEtV9P5lYz219L97UHfZufAyKNCdnAkqQwR/96DbOXWxbFWX3cFu9
+	 6KHpowAUXWaUb6+9FaarV+vpjNltun05odKhxJWulesY7qrKnkR0gJcAGu4w+wRW+6cff
+	 wX80XjlSOuXcLLUN/srn58MQUsc3UfG0C2x/tpvo8tgNMTtQrhqWsF3SNSscoK1Vnng==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mA1ZTQBY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B39960AB5FD
-	for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 17:21:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B39960AB5FD
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6D8760AE6C2;
+	Mon, 21 Dec 2026 17:22:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=sYhLiFN8
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6c8e6b96538so4894550a12.2
-        for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 09:21:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797873715; cv=none;
-        d=google.com; s=arc-20260327;
-        b=HBnAa7SIaC6B/aFMgCae/H6/F3tB0kmTc7CtX92Y3V3BDZHJr05EFVhhnbZQae2mDi
-         l8TX5jAvUi2JHz14wKhPh/rt2MIU0ZGGj5IQtvo1q+E9tn0uxdId6s6yCmXw+31/s2TY
-         MmrmiD3cCa8K6T5OYgq/oDemwp9nufT/u1C7wILgjB+O9CDHaoqu+c/8r0UbNvY0mg5B
-         FhsmRDA/pM0tuC7LHXsnmgEftc6rWxoOW6UQUcQPZUj6S6ZRneqO7z6aZxkVDrS8m31Y
-         XEm736NIieqXykPk9lry/4Njjoks/9YDebujDwztlQTH5lxxdN09ahMG6mOyQFR8KjdM
-         htQg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=UsgYrbV66deWAY2LYr9s9I/du2+LspoBtJA7uRiuW1Y=;
-        fh=LWCo3Gp1/1zpETBVqhWJTjnlQqezMt7l162yrKlCbkU=;
-        b=gZejQ3a1gWKbzrh3ah9zTrGO6U4thHwjiPRFiK/HC1QBlE+l+e8TJ23nQbuRtVugtB
-         HCCz5lD6M5ZnFADSmybnMsdhSQ6wIUi1zlz1+RWZOgLyeriqcm+gGFKoTuvgCKxljJrA
-         por+h5hWeuipNcb0T3fTL1IW2MRpf0FjrscJpqi/AnlxpqYNnTwe/AobC0zHPp8Z9epr
-         0xCwApkMYSSQ0+jIMvuh52nmnw5J7HpPTcDzWp/vrMWsZ0VZ8To/mvuK2yqvxgssuGAI
-         PlxnmFyeRxJkM5ROs8BGwitul3dawkly/dabtx8sOGxV+2QzYL5hwPY1Ro0EXNdRgCew
-         O/Xg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797873715; x=1798478515; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UsgYrbV66deWAY2LYr9s9I/du2+LspoBtJA7uRiuW1Y=;
-        b=sYhLiFN8OEGlGySovF60JWqdWuU6oCfl6eYywUEUnB7Xt2SFFxA3XRfpXs2BySz84G
-         FRHaRMPpZ5vRfk8nYEv0SqGYvY3ZKF5KmWBI+2rdZ2Qi6PtuKS9iyFMjllJBnkfddOSj
-         Oj3hb/Akh4iQ0NLGYLkWIihX5UB7fxPoBSJZBUuJoCjU0zzTAeeaD+YfLLU0G1QjDvMx
-         x9Xn6XMluE0olQK+wTg8RKZWsA2Sy93/G94ib03FQQpSoZ1WCLX+ZHrt3iLKmcSA3rNe
-         dKdeBeo1GUoAQdb4RwXNCekaWGHSeScQFuEyXw4EmnAKEctRqlpaEFf+2FWLI9X9H/fn
-         IrZg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797873715; x=1798478515;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=UsgYrbV66deWAY2LYr9s9I/du2+LspoBtJA7uRiuW1Y=;
-        b=1gn0n3WFkSUvMtMXOeEGUT0dN6sGjZnQnZya5oWz2FEZk1BtfOBEZ2ycFS8T0Xbebg
-         xgNvJWQSTRrLrtaMCfMRHFnoSuIJQIVgOC+hbt71TxxsrBiJBjYjpF5EOqhmNy4IaeyP
-         7nQ48K9KGbFfvxvirQ08TOEuenT+bk4yRJJkHiO3wFfSqdYPr5t9oGh29z7EKrayoNXo
-         mOkNAMNiK9xpWR44RD18LXLmFigRFyudRMWRxv50KJgVw4Fb6NiqcXiVYERA34GkZ4bn
-         M9H4B1PPdhf+7aOtDR6F75Yt3aLb4FK70HayCLzXqyLsJR0NbBQkWZ1lqcj1kOL9Gs46
-         SeIg==
-X-Forwarded-Encrypted: i=1; AL+hErGmxd+T+lxASREobsKwLHhetCoTelqn7fL+9phxdBR02D/DfFJDjt7N2djSMMh5OZe+VNl09DAjTw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHFloiKSjrcFVHl2OKzWQSrSuMn+ugv7zyZTX9fdnJT8vrkYZav
-	KezeWTfjFMYXKtPokrS9qfRM+lr5HzGdhZZ3xPAtBzys0j8excrPXGozMw/m1VA3m79shDYPpoZ
-	tnxup6qezL/MdxeZBTpogDxbGfoxV0ioYHkjDq8faHw==
-X-Gm-Gg: AZFdTZdnUs1yDtsxExIIxHYfSlPiWMfSa3CbRxb1zQ28a1M/MG7vDQcAbA+jeQ6IxCi
-	/NAXxK7qT3y+Prh4yaqZstOuEABbxWL94RADZ+LI4pm1OcEirBXr9V9+cGYBTmlDAkojaGmZmnq
-	2zolambxqAMc6tKwQoohNdpSz7z40rTcUk0rJ/qq77/hAhkEy3ZtvNkE6f4vfIxL2XvD5eFHeyH
-	qd//t3IkIeSZ/wpdPTDDxhFoaH4c61v9invCaxCqGob7cySDb+Mf84BtMIokIyM1MJ4Z9q6Tayv
-	mUcAm2ujD3U77bn7Eqd9PPRIJyko1broA/qp2jbyxzNgdtaW1/qtDj0G81xdgp+yuPkigQHcMmK
-	EV+6NaM/41sqUgV4kBpUNpWNZ5w6CCzbr5ugKkXytYR38xT/oTP3Nr4OXMB+amVlVK/Bt/+0HvV
-	QaxHfcqY0/bcU7GA==
-X-Received: by 2002:a05:6402:11ce:b0:6d2:398c:34e7 with SMTP id
- 4fb4d7f45d1cf-6d2398c5dd0mr776867a12.15.1797873715347; Mon, 21 Dec 2026
- 09:21:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mA1ZTQBY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D911D1F00AC4;
+	Mon, 21 Dec 2026 17:22:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797873728;
+	bh=cEoc2KrpOwpoN8BpBqXwxU1neNy0p0n0U03+w0rWDz8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=mA1ZTQBYa8L5z2jcESCJb9XX8uS2sP1AjMDP2f72g6NEpk78/PEZLLtCXjhTms24u
+	 gFYJQY8Zx8Ejp6rGChbu8eU979GmK0D84At+IietvlXvA0Lf++UOuxcR18o2cmGFog
+	 T1IhwuX1x9GINXghfIQoDZEMlodMuFtfSnYJhn6m7EFdkxnaZmA0P0UCjqEyaCsovs
+	 dmK8D6Y0gN+/QYq9vmydEohFpJoICJOrRU+XyHuVGAx1OeEpkFvkt3ouXOrK4v6Uwp
+	 CnmCYXs5UvSnjuvI7BRlChOI+RedMu0Rc+fuqrmXpcC7QJ66NvQ5ERiDZB4ts76BEn
+	 3U8l+WkrseYTA==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Sasha Levin <sashal@kernel.org>,
+	sre@kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.18] power: supply: restore hwmon if extension update fails
+Date: Mon, 21 Dec 2026 11:53:25 -0500
+Message-ID: <20261221171316.1184659-290-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -104,214 +64,332 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org> <23499135-871f-40bf-a23e-ba79c2bddfce@arm.com>
-In-Reply-To: <23499135-871f-40bf-a23e-ba79c2bddfce@arm.com>
-From: Vincent Guittot <vincent.guittot@linaro.org>
-Date: Mon, 21 Dec 2026 18:21:42 +0100
-X-Gm-Features: Aa3M54oX2emUNJZJXN-Q4SmGI8cD2U4Egf394gkhtuSOezgMQsN-SxFFgClwvEQ
-Message-ID: <CAKfTPtCWRDC2wFAcSqn9Wdf=k3EZ+mFry66nGKfqJPQhqih+-Q@mail.gmail.com>
-Subject: Re: [PATCH 00/20 v4] Improving latency of short slice tasks
-To: Lukasz Luba <lukasz.luba@arm.com>
-Cc: qyousef@layalina.io, christian.loehle@arm.com, sched-ext@lists.linux.dev, 
-	changwoo@igalia.com, arighi@nvidia.com, tj@kernel.org, 
-	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	kprateek.nayak@amd.com, vschneid@redhat.com, mgorman@suse.de, 
-	bsegall@google.com, rostedt@goodmis.org, dietmar.eggemann@arm.com, 
-	juri.lelli@redhat.com, peterz@infradead.org, pierre.gondois@arm.com, 
-	sshegde@linux.ibm.com, kayracizmeci@gmail.com, tim.c.chen@linux.intel.com, 
-	elif.topuz@arm.com, qiliang.yuan@linux.dev, mingo@redhat.com, 
-	rafael@kernel.org, void@manifault.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Transfer-Encoding: 8bit
 
-Hi Lukasz,
+From: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
 
-On Fri, 18 Dec 2026 at 19:14, Lukasz Luba <lukasz.luba@arm.com> wrote:
->
-> Hi Vincent,
->
-> On 12/11/26 14:10, Vincent Guittot wrote:
-> > This is another round of scheduling latency improvements which fix
-> > some remaining corner cases and start to fix somes cases when multi
-> > short slice tasks are running simultaneously on the system.
-> >
->
->
-> I'm back with some test results (power, wakeup latency, from
-> the 1st platform and I hope 2nd dev will be ready for v5).
->
-> The patch set looks promising.
->
-> Short summary
-> -------------
->
-> You remember we've been using the LISA camera workload [1] back ~2016,
-> in the early days of EAS. We used rt-app to simulate an Android camera
-> application. The threads wake each other up as work moves through the
-> simulated camera pipeline.
->
-> I revisited that workload on a ROCK 5B+ (RK3588) to see how mainline
-> (tip/sched/core) EEVDF handles short slice requests and what the
-> placement series adds.
-> For all 90 runs I used an adapted version of camera-short.json, the
-> six-second profile. I changed the slice for 4 of the 57 threads
-> and left the other 53 at the 2800 us default.
->
->    * Mainline EEVDF already gave a large reduction in wakeup latency.
->      For the 4 threads, p95 fell from 2585 us at the default to
->      748 us at 500 us (-71%) and 380 us at 100 us (-85%).
+[ Upstream commit c996fa11ce8616aa3e8f5ebc34aa31a73dafac60 ]
 
-Yeah, setting the slice already helps improving latency
+power_supply_update_sysfs_and_hwmon() removes the existing hwmon group
+before recreating it. If recreation fails, register_extension() rolled
+back the extension but left hwmon absent.
 
->
->    * With the series, p95 for those threads fell a further 31% at
->      500 us (517 us) and 23% at 100 us (292 us) compared with
->      mainline at the same slice.
+After tearing down the failed extension, best-effort recreate hwmon so
+the supply keeps its previous monitoring attributes when possible.
 
-Good to see further improvements with this patchset which should cover
-more use cases
+Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+Link: https://patch.msgid.link/20260831155339.181487-3-ivanrwcm25@gmail.com
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
 
->
->    * The series had little effect on mean board power above idle
->      at matched slices. The difference from mainline was +0.2 mW
->      at 500 us and +1.7 mW at 100 us. On both kernels, shorter
+LLM Generated explanations, may be completely bogus:
 
-Thanks for testing the power
+Backport `c996fa11ce861` to the checked-out **Linux v7.3.6** tree
+(`1a0388846138`). A failed extension registration can remove a working
+battery’s entire hwmon interface, including voltage readings the battery
+provided before the extension was attempted. The patch restores those
+readings when a retry succeeds and preserves the original registration
+error. It applies cleanly, and the patched code compiled against this
+checkout. [Registration and rollback](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_core.c:1556) · [ACPI battery
+voltage property](/home/sasha/linux-cve/drivers/acpi/battery.c:350) ·
+[hwmon voltage mapping](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_hwmon.c:31)
 
+### Phase 1 — Commit message
 
->      slices drew slightly more power on average than the default.
->
->    * Across all 57 threads, shorter slices helped on both kernels.
->      Mainline still had lower overall p95 at 100 us (1339 us vs
->      1528 us). The series also showed more migrations at every
->      matched setting, including the default.
->
-> Test setup
-> ----------
->
->    mainline   225ee624ae3a (7.4.0-rc6+) (tip/sched/core)
->    series     a7ef530b4f0c (20 commits on top of tip/sched/core)
->               sched/fair: Take slice into account in EAS
->
-> Both kernels used EAS and schedutil with the same local DT overlay.
-> The four Cortex-A55 CPUs had capacity 298 and the four Cortex-A76
-> CPUs had capacity 1024. The dynamic-power-coefficient values were
-> 150 and 576 respectively. I left base_slice_ns at 2800000.
->
-> I ran rt-app with SCHED_OTHER and no CPU pinning. In my copy of
-> camera-short.json I fixed the calibration at 137 ns, gave DisplaySync
-> its own timer and renamed the second p3 phase in ev2 to p4 so the
-> JSON parser would keep both phases.
-> (If someone would like to reproduce this on Rock5b+, I have some
-> patches sent to LKML to better calibrate CPUs capacity and EM.)
->
-> About 150 ms after starting rt-app, I read each thread's attributes
-> with sched_getattr() and changed only sched_runtime, in ns, with
-> sched_setattr() for SensorService, CameraData, ispout_2 and
-> DisplaySync. I checked the resulting slices and nice values on all
-> 57 threads. The default runs made no sched_setattr() calls.
->
-> I ran ten experiments per kernel, with one 6-second run per setting in
-> each experiment. I randomized the order and reversed it in the next
-> block.
-> I swept 6 settings with the series first, then retested the default,
-> 500 us and 100 us on sched/core. Each kernel had one boot, so the
-> cross-kernel comparisons also include any boot or time effects.
->
-> Wakeup latency
-> --------------
->
-> I measured the interval from sched_wakeup to the next sched_switch
-> that scheduled the thread in. This includes workload startup. For
-> each group I pooled wakeups within a run, took the nearest-rank p95
-> and averaged the ten run p95s. The groups are the four tuned threads,
-> the remaining 53 and all 57. All times are in us, arithmetic mean
-> of 10 independent runs.
->
->    Kernel     Slice     Four   Other 53   All 57   Neg/run   dP (mW)
->    --------   -----   ------   --------   ------   -------   -------
->    sched/core  2800   2584.9     1558.9   1669.1      71.3     506.2
->                 500    747.9     1463.6   1401.4      13.9     518.6
->                 100    380.0     1434.4   1339.1      19.9     514.8
->
->    series      2800   2699.0     1826.7   1924.5      80.9     503.6
->                2000    868.3     1766.6   1691.5      13.2     521.4
->                1000    880.2     1725.7   1648.5      12.7     520.9
->                 500    517.2     1674.4   1574.6      11.7     518.8
->                 250    366.0     1655.5   1545.2      15.3     523.4
->                 100    291.9     1643.6   1527.7      19.2     516.4
->
-> Neg/run counts timed rt-app jobs reporting negative slack per run.
-> All of these were in SensorService. This is a synthetic workload and
-> the count cannot be interpreted as dropped camera frames.
->
-> The dP is board input power above idle, measured with an power meter
-> at about 100 Hz. With the series, the paired change at 100 us versus
-> default was +12.8 mW (95% t interval across ten blocks, -2.3 to +28.0 mW).
->
-> On both kernels, 500 us and 100 us reduced p95 for the four threads
-> and for the whole workload in all ten blocks relative to default.
-> With the series, 100 us gave the lowest group p95, while 500 us gave
-> the fewest negative-slack jobs.
->
-> The pooled p95 hides a fair amount of variation. Here are the per-task
-> p95s with the series, in us, arithmetic mean of 10 independent runs.
->
->    Task              2800 us     500 us     100 us
->    ---------------   -------    -------    -------
->    SensorService      2223.5       19.4       19.2
->    CameraData         4143.2       71.7       51.2
->    ispout_2           3761.9     1771.2     1345.4
->    DisplaySync        1616.1      888.5      533.7
->
-> Placement and migrations
-> ------------------------
->
-> With the series, most waits over 1 ms for the four threads occurred
-> when the target was a busy A55. I inferred busy/idle from the last
-> sched_switch on the target CPU at wakeup. I counted wakeups followed
-> by migration before switch-in separately.
->
->    Target at wakeup       Waits > 1 ms across ten runs
->                           2800 us     500 us     100 us
->    ------------------     -------    -------    -------
->    A55 idle                   199          6          5
->    A55 busy                  3581        855        639
->    A76 idle                    15          2          0
->    A76 busy                   390        102         47
->    Moved before run             1        118         39
->    Total                     4186       1083        730
->    All wakeups              32814      35524      35466
->
-> Looking at all 57 threads, the difference in migration counts between
-> kernels was already visible at the default slice. These are mean
-> sched_migrate_task counts per run and the A55 share of task runtime.
->
->                    Migrations/run          A55 runtime (%)
->    Slice (us)    mainline    series      mainline    series
->    ----------    --------   -------      --------    ------
->          2800      6721.1   11642.5          71.5      78.0
->           500      6817.5   11974.9          71.8      77.8
->           100      6686.9   11892.5          72.2      78.4
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `power: supply:`. Action `restore`. The intent is to
+recover the supply’s previous hwmon attributes after extension
+registration fails. |
+| 1.2 | The complete trailer list is `Signed-off-by: Iván Ezequiel
+Rodriguez <ivanrwcm25@gmail.com>`, the `Link:` below, and `Signed-off-
+by: Sebastian Reichel <sebastian.reichel@collabora.com>`. There are no
+reporter, tester, reviewer, acknowledgement, `Fixes:`, or stable
+trailers. [Patch submission](https://patch.msgid.link/20260831155339.181
+487-3-ivanrwcm25@gmail.com) |
+| 1.3 | The author identifies a specific failure sequence. The update
+removes hwmon, recreation fails, and registration rolls back only the
+extension. The commit supplies no crash trace, affected-version range,
+or field reproducer. |
+| 1.4 | This is an explicit error-recovery fix. The user-visible symptom
+is the disappearance of monitoring attributes that worked before the
+failed operation. |
 
-The increase in migration can be explained (at least partly) by the
-handling of several short tasks waking up on the same idle CPU. With
-the patchset, a short slice task that doesn't run at wakeup because
-another one wakes up on the same CPU will be migrated to a better CPU.
+### Phase 2 — Diff and correctness
 
-Thanks
-Vincent
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `drivers/power/supply/power_supply_core.c`,
+**+10/−0**. One hunk changes `power_supply_register_extension()`. |
+| 2.2 | Previously, `sysfs_hwmon_failed` removed the extension link and
+fell through to unlink, free, and return. The new branch removes the
+link, unlinks and frees the registration, calls
+`power_supply_add_hwmon_sysfs()` once, warns if that fails, and returns
+the original `ret`. An earlier failure to create the extension link
+still takes the original cleanup path. |
+| 2.3 | The bug is incomplete rollback. The update helper removes hwmon
+before its only error-returning operation, the rebuild. The deferred
+power-supply sysfs update does not recreate the separate hwmon device.
+[Update helper](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_core.c:1556) · [Deferred
+work](/home/sasha/linux-cve/drivers/power/supply/power_supply_core.c:78)
+|
+| 2.4 | The ordering is correct. Registration holds `extensions_sem` for
+writing. After unlinking the attempted extension, the rebuild discovers
+properties from the base supply, battery info, and remaining extensions.
+The hwmon helper releases partial allocations on error. The added work
+is bounded to one retry on this failure path. [Property
+lookup](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_core.c:1373) · [hwmon rebuild and
+cleanup](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_hwmon.c:372) |
 
->
-> My next test would be to repeat these three settings on the same
-> kernel with PUSH_FAIR enabled and disabled, and separate migrations
-> while runnable from those associated with wakeup placement.
->
-> Would you expect the push path to account for much of the difference
-> at the default slice? Is there a particular placement decision in
-> the series that would be useful to trace alongside sched_migrate_task?
->
-> Regards,
-> Lukasz
->
-> [1]
-> https://github.com/ARM-software/lisa/tree/bb5ff50d0ff5f5e3620634dc3342103dcfa1d6d2/external/workload-automation/wa/workloads/rt_app/use_cases
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 | Blame and the introducing diff identify `6037802bbae8` (`power:
+supply: core: implement extension API`). It introduced both remove-
+before-rebuild and the incomplete rollback. Ancestry checks place its
+first mainline release in v6.14 and confirm it is an ancestor of this
+checkout. |
+| 3.2 | There is no `Fixes:` target. I inspected the blame-identified
+commit directly. Later commits `288a2cabcf6b` and `21096800c5ac` added
+extension discovery and adjusted sysfs handling. The local rollback
+still lacks the hwmon retry. |
+| 3.3 | Recent changes to this file include callback lifetime protection
+(`5b4bd13e0552`) and supply discovery (`8d9c49185c1f`). The preceding
+series patch, `2648e3d4ca08`, changes an OCV-table allocation error in
+another function. |
+| 3.4 | The author search found this patch and the OCV fix in the
+upstream candidate’s history. `MAINTAINERS` identifies signer Sebastian
+Reichel as the power-supply maintainer. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:21775) |
+| 3.5 | All required helpers, labels, and locking exist in v7.3.6. The
+candidate applied and compiled independently of the other series
+patches. |
+
+### Phase 4 — Mailing-list evidence
+
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the exact patch ID to **v1, patch 2/5**. Its
+revision search found only v1. Reichel’s reply confirms upstream
+acceptance. The retrieved thread contains no objection or stable
+nomination for patch 2. [Original patch](https://patch.msgid.link/202608
+31155339.181487-3-ivanrwcm25@gmail.com) · [Maintainer reply](https://pat
+ch.msgid.link/179113599816.190565.6789295553108719903.b4-ty@b4) |
+| 4.2 | `b4 dig -w` identified Reichel, Rafael J. Wysocki, `linux-pm`,
+`linux-kernel`, and the author as recipients. Reichel’s maintainer
+action is documented. The thread supplies no separate `Reviewed-by:`
+endorsement. |
+| 4.3 | The commit link leads to the patch submission. The bug-text
+search found the series thread. I could not verify an independent
+incident report or an affected-user count. |
+| 4.4 | The cover letter reports a successful `power_supply_core.o`
+build with `CONFIG_POWER_SUPPLY=y` and a clean checkpatch run. The
+companion patches concern the OCV errno, documentation, and whitespace.
+The review comment on patch 4 concerns its ABI documentation. [Series
+cover letter](https://patch.msgid.link/20260831155339.181487-1-
+ivanrwcm25@gmail.com) |
+| 4.5 | Stable-archive searches by subject and helper name produced no
+matching discussion through the lore client. Direct web access to the
+archive failed. An exhaustive stable-discussion history is unverified. |
+
+### Phase 5 — Call paths and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 | The only modified function is
+`power_supply_register_extension()`. |
+| 5.2 | Direct callers are the battery-add callbacks in ChromeOS charge
+control, AYANEO EC, Dell WMI DDV, Lenovo IdeaPad, Lenovo WMI Other, OXP
+EC, Samsung Galaxy Book, Samsung Laptop, and Uniwill ACPI, plus
+`test_power_configure_battery_extension()`. Uniwill has two registration
+call sites. |
+| 5.3 | Registration validates properties, allocates and links the
+extension, adds its sysfs link, then updates hwmon. The rebuild
+allocates managed resources, gathers supported properties, and calls
+`devm_hwmon_device_register_with_info()`. Releasing the old group
+unregisters the old hwmon device. [Registration](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_core.c:1570) · [Managed hwmon
+release](/home/sasha/linux-cve/drivers/hwmon/hwmon.c:1149) |
+| 5.4 | A concrete hardware path is ACPI battery registration →
+`battery_hook_add_battery()` → `ideapad_battery_add()` → extension
+registration. ACPI battery descriptors advertise `VOLTAGE_NOW`, which
+hwmon exposes as a voltage input. The test driver also reaches
+registration at initialization and through its owner-writable `0644`
+module parameter. I found no direct unprivileged registration trigger.
+[ACPI registration](/home/sasha/linux-cve/drivers/acpi/battery.c:949) ·
+[IdeaPad callback](/home/sasha/linux-
+cve/drivers/platform/x86/lenovo/ideapad-laptop.c:2152) · [Test
+parameter](/home/sasha/linux-cve/drivers/power/supply/test_power.c:755)
+|
+| 5.5 | The sibling unregister path also refreshes hwmon and ignores its
+return value. This patch addresses failed **registration**, where the
+previous extension set can be reconstructed exactly. [Unregister
+path](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_core.c:1618) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned `v7.3.6`, consistent with the
+Makefile. The checkout contains both the destructive refresh and the
+rollback that returns with hwmon absent. [Local failure
+path](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_core.c:1603) |
+| 6.2 | `git apply --check --verbose` succeeded at a 13-line offset. The
+original hunk also applied to a temporary copy with zero fuzz. Kbuild
+compiled the patched core and hwmon objects against this checkout with
+`CONFIG_POWER_SUPPLY_HWMON=y`. |
+| 6.3 | Path-limited history and direct source inspection found no
+equivalent restoration. The local deferred worker updates the power-
+supply device’s attribute groups, so it does not repair the missing
+hwmon child. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT** — the change is in the shared power-supply class
+used by multiple hardware drivers. Exposure requires extension
+registration and enabled power-supply hwmon support.
+[Kconfig](/home/sasha/linux-cve/drivers/power/supply/Kconfig:18) |
+| 7.2 | The subsystem is actively maintained. Its latest 20 non-merge
+commits in this checkout include charger error handling, battery
+reporting, and power-supply driver fixes. The specific rollback predates
+that recent activity, as established by blame. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | Affected users are those monitoring an existing hwmon-capable
+supply whose extension registration reaches the rebuild. With power-
+supply hwmon disabled, the add helper is a success stub. [Configuration
+stubs](/home/sasha/linux-cve/drivers/power/supply/power_supply.h:80) |
+| 8.2 | The trigger is a rebuild error after removal of the old device.
+A failed allocation is a verified example. The code establishes
+reachability without a timing race. Field frequency is unknown. |
+| 8.3 | **MEDIUM severity.** Monitoring software can lose the entire
+hwmon interface for that supply after a single transient failure. The
+ACPI voltage input is a concrete example. The evidence establishes loss
+of monitoring, with no demonstrated crash, corruption, or security
+impact. [hwmon userspace interface](/home/sasha/linux-
+cve/Documentation/hwmon/sysfs-interface.rst:33) |
+| 8.4 | **Moderate benefit, low regression risk.** One retry can restore
+all previously exposed readings. A persistent error can still leave
+hwmon absent, but the caller receives its original error and the kernel
+warns about the failed restoration. |
+
+### Phase 9 — Synthesis and stable rules
+
+**9.1 Record:** The case for inclusion is the verified loss of an
+existing userspace interface, real hardware callers, a ten-line fix,
+clean applicability, and successful build and control-flow checks. The
+limits are the conditional trigger and best-effort recovery. Field
+incidence and an on-hardware failure-path test remain unverified.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Correct rollback order,
+author-reported build, local Kbuild, and the focused before/after test
+below. |
+| Fixes a real user-visible bug | **PASS** | A failed extension can
+remove readings supplied by the original battery. |
+| Important issue | **PASS** | Loss of an existing monitoring interface
+is a functional regression of medium severity under the local stable
+rules. [Stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15) |
+| Small and contained | **PASS** | Ten added lines in one registration
+error path. |
+| No new feature or API | **PASS** | The change restores existing
+attributes using an existing internal helper. |
+| Applies to this tree | **PASS** | Zero-fuzz application and successful
+object builds against v7.3.6. |
+
+**9.3 Record:** No exception category is needed. This qualifies as an
+ordinary functional bug fix.
+
+**9.4 Record:** The loss of pre-existing monitoring after a recoverable
+registration failure warrants the bounded retry in this tree.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked repository root, HEAD, release description, and Makefile.
+Matched the supplied subject and blob IDs to `c996fa11ce861`. Read the
+full commit and trailers. |
+| 2 | Inspected the parent source, candidate diff, `--numstat`, local
+rollback, hwmon allocation and release paths, and property lookup. `git
+diff --check` passed. Checkpatch reported zero errors and warnings. |
+| 3 | Ran line-limited blame, inspected the introducing diff, and used
+`merge-base --is-ancestor` against release tags and HEAD. Searched path-
+limited file, function, series, and author history. Confirmed the
+introducing commit and the independent OCV change. |
+| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and read the
+eight archived messages. Direct web and Atom lookups failed. The b4
+archive client recovered the original thread and bug-text results.
+Stable-scoped queries returned the client’s no-match response. |
+| 5 | Semcode was unavailable. `git grep`, `rg`, and source inspection
+identified the callers, ACPI dispatch, test-driver parameter
+permissions, hwmon property mapping, and sibling unregister behavior. |
+| 6 | Verified the local file was unmodified, searched its history for
+alternative fixes, checked patch application, applied the hunk to a
+temporary copy, and compiled both objects. The reviewed source file
+remained unmodified. |
+| 7 | Read the power-supply `MAINTAINERS` and Kconfig entries and the
+latest 20 path-limited non-merge subsystem commits. |
+| 8 | Ran the original and patched registration and update functions in
+a userspace harness with stubbed kernel services. Both passed the
+success and early sysfs-link-error cases. On a one-shot `-ENOMEM`, the
+original lost the modeled base and prior-extension readings, while the
+patched version restored both and returned `-ENOMEM`. When the retry
+also failed with `-EIO`, the patched version warned once and still
+returned the original `-ENOMEM`. This tested control flow; live kernel
+and hardware behavior were not exercised. |
+| 9 | Compared the verified user impact, test scope, patch size,
+dependencies, and application result with the checked-out stable rules.
+The decision does not rely on field frequency or a stable nomination. |
+
+**YES**
+
+ drivers/power/supply/power_supply_core.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/power_supply_core.c
+index c8e17e1d9a154..a0a3d878bf743 100644
+--- a/drivers/power/supply/power_supply_core.c
++++ b/drivers/power/supply/power_supply_core.c
+@@ -1614,6 +1614,16 @@ int power_supply_register_extension(struct power_supply *psy, const struct power
+ 
+ sysfs_hwmon_failed:
+ 	power_supply_sysfs_remove_extension(psy, ext);
++	list_del(&reg->list_head);
++	kfree(reg);
++	/*
++	 * update_sysfs_and_hwmon() may have already torn down hwmon before
++	 * failing to recreate it. Recreate without the failed extension.
++	 */
++	if (power_supply_add_hwmon_sysfs(psy))
++		dev_warn(&psy->dev, "failed to restore hwmon after extension error\n");
++	return ret;
++
+ sysfs_add_failed:
+ 	list_del(&reg->list_head);
+ 	kfree(reg);
+-- 
+2.53.0
+
