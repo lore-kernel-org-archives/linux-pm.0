@@ -1,81 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870887;
-	b=eeWfjQRGMQ2vosMLyLWdMclu7H0vIkyZ/55J1BZj/kwOzjjj5kKgysalneAMjwbzDFRk
-	 lQ5mc5OETHVMo+gTZ0kMEcHKzlgjkybXlfn9paXtpGJuHmDHx4DfB+bwGWhhiU1afonfk
-	 3tkKRj1Fhr/ZWPAJweqasADW9zyOR+KwmqjieqpC0tFxtPKSu4GujNKQBuqlD/IP+6+oy
-	 Eryqb0idrOmRGb3Cv8kJP28hKPtnRvmpgwHsjmJ1k34/f1H+Lz0tVKV1G0hSY9IiePNPi
-	 kedZ+sm1Em8taiTl2WxmkvYNigMsl3Fhf48dcHX2ZcX6/nE5HAnpgYED3S62iZ2WBYA==
+	t=1797871004;
+	b=YONRib1qIbALHpuReQUG5dl7fYC302+C+w19OevPtXqtsG0ID6phuSqPcqa2Sd3th4ms
+	 NU3pdtPpI5yDO4dGNe+z5Dn+TeqyERY9ksBhlz5aIGfepS7iSPsGH5Sml/WeqJW5O4dQa
+	 ZtooCTG5yq2kX8meLWd1oaVgaq++YWXSAhVTdkYZZTQ0AUzgsWmF2YHhZdbMc0u8g6kc7
+	 EuE/eT/bN1UBgF3jW+gF/T2tJnuyK24OlCrgUBTpVFHiEj+fLax2EbSmEl1fvttIC0MpP
+	 Kd8ff/1spdEBt7uJSX1D5cXoX3ssZJRsZqA9oiXE2AS3b8rMmMPlubPZqGFcjOxxtJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870887;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797871004;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=YhSQFbG4Sm6DxoW70nSchiY8w+7FGcR8Y4eBZrsOBrc=;
-	b=0y18yqrJXzkLKSp2OEP+7pLphceX7ewCXGJE45ODKG1gVBOpOqt/r2hDhpixLvUzTbq9
-	 Iw3i3dFiRXQa4IPUzgMZHYF+7uFUD74McrtgibfDlA3T8E8BQ7JNmt2orSaEZ2nFGe6sz
-	 vuMflysLpLbxphX3AeBvHrkVksz6+hkhSaY5a+4D3Snke4bx2q7RutHcdzhliDS2I8ICr
-	 lO1Xs0vohBxMa3HYFj2Hazfz6y5zek1YJWSJbqOBAQQ4KTeIBt5uQ9WM4vUexQa4baZUw
-	 ignhMT12bBm2DdLNUvd7fYlvm6he6tXAHWSWgSvxRLG/8RSN6aL69QW1J/RWbSs1M7g==
+	bh=lHGmTRU4bH8hGLS4R8yAh5HsFNrHxdc3sq68DPWQJgM=;
+	b=3dJFOG1PEUMB06ddfbFu2DkHncv2yGr5OfsAboIrR3/Qy10N8vCQSzUOFZv0ZL7XG66p
+	 0HGtjp4CD5aYLpnaM1+k6dRBNLxMXUGND+IPGViL04svREK+9rOWtf7CPaPE3IFCKg/lO
+	 mt2s3Q1cINtAphlAPEJF/S9MDcf8n18fsjC1GdzDGAlKwf3tmW4VzwBFPWjUKuPVFL/cC
+	 iyWouFILtUOBq43obCp8UNtPLP6X7TEsURVqOO1Sa9qIgfA/Y7yaaBZtu9FCCScQDaOkX
+	 9K27luumRXRwjwP4xFiC3EKrTtoIkV253DGuxCmSdaWfE5zKs2tp9Xq4aN/m294+VaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="p7zH/Nn/";
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KOMMibmj;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7001F606A333
-	for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 16:34:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7001F606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49A61606A330
+	for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 16:36:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49A61606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p7zH/Nn/
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ef23c94113so252886f8f.1
-        for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 08:34:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KOMMibmj
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ef78b685b8so1484226f8f.3
+        for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 08:36:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797870886; x=1798475686; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797871003; x=1798475803; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YhSQFbG4Sm6DxoW70nSchiY8w+7FGcR8Y4eBZrsOBrc=;
-        b=p7zH/Nn/XtDoXPRF1nviwlck6rJ+xXmHzN0z1NnppL4c6tOi76wRqQK4dJRN8dN+FP
-         0pdWAXq6DZABiPqLCr9jorjtGKZ25Bb6PzDPBEv4FI/V8lEKE5alWAEl0NFmMlwvIM7i
-         04688dbBbPwQiLU4ev4Otk+iNu5EFlhrCGSaxYgqt8+vEuUizjNIPUFKHiccw13e4aqk
-         mrhLWg6ZCA7TXMMw8YW/+wD+uO9UDfChxtoVD/MtAmEvLEvtZ7/mi/tDiroMnSKlk3JD
-         EMb2EdVH51oPgpHZJOlU5JRltzulOT8qY7EvG2IjYuw3MR+V+M1VDh5prdjn2cHDfQc6
-         ZRwg==
+        bh=lHGmTRU4bH8hGLS4R8yAh5HsFNrHxdc3sq68DPWQJgM=;
+        b=KOMMibmjRPc3G+Rsn6gPkxNMei5AAU7uNSCBa2WH/NnTzVNz0n8E0dshZo3Ot+3TdG
+         l26gTtjiXqdGG55ySvXttv/pgqhQJBSv1oyzfMk9FTz/LIhLo+bxQVlqo5V0GFZzQAXE
+         UCn48CY0P2ozuim4HhgIocg4VcFg7xVAuOJHyAr90ZKWIZjiMmxPEAWbQePUn8+Mnvfa
+         wlN3Ux6Iqc1P1yElJDGuF+LEOCaNSuqXuMA/TluTTqBByFoJnTT5gt8Xyzosy5yXt8Lj
+         Vc8e7oe8s+ytFLeHh1o6DGYfCm61c2KpUWYMcKEc/vzdp7iYD9k8enZv/15n7kBuxlwp
+         5zRQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797870886; x=1798475686;
+        d=1e100.net; s=20260707; t=1797871003; x=1798475803;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YhSQFbG4Sm6DxoW70nSchiY8w+7FGcR8Y4eBZrsOBrc=;
-        b=B/Ffohj3R1XMo63zZ+lsB3s8AMBhqEpaV2c87cCLvsUHjXGngYtrCgymUcaq+5s6AO
-         ETRypxm9K44f9sUP87+CYXhq9XVWMxYtSly5+JlkUzhEmcWgpKCut5AgYi361zTXpr7Q
-         F6nVtnp7F8UZ4E/rs9y0aFgM8joCRIrFwBPqZHs/OvxlMkEA562wOt85YRD3WQ19jtas
-         YQbl68OgmhwN+B/4+Ywc6qHZEnEI78Re7NHH4yUVBL7fR8OgQ4RV5i/nQlBacxL5Kq+5
-         bEnRxxsZl/zpDuz4YwoOrfZxXw1UWRcd+qe87te0VNL0X8Cqn671IMfwCiiDpfa/EK1r
-         HL3g==
-X-Gm-Message-State: AB4q+uHNN5MNPUYfwgwL7EAziiPoxaC/vGl6AfmZLYuSmRQTXPhAJdHS
-	BXtVVa9mPN4WJSYjPfHX1ggPvgmKLxGamGmX64Hej3jmdKBnuiti6tPNRTS86QyR
-X-Gm-Gg: AZFdTZcx+JcDV1JObABeCNoDYunb38ZYQnhlQeALCOrD4K+4Z5YCy2vyUcBl4oJXkgJ
-	p9omsEPNHtHRux7Livc1DF3kJR7lvmqvrklR0qDjr9cz4Sl6FNPEdKZ55Aj5ay/kLEoEU36+OHe
-	Bn2XSTkE6wJ9bjcRApi6HXKtCcfmcJA6hCjoRR8J8Y8tSDuV85J3Hf50WQR5pSJo2BW4Y1XlnTM
-	+dT2Vfef2acCHayIT0unLLwLr56AgwY9MPhppSsUbDQLcVVAGYi24KYGSQp/XWA03rbWt/2h29L
-	DBvKYo5Ryf8hGViRtuQxIjcHeuGuTKYm1TLibXXv+L1BGqN98PnGkL5b1fmJ3zLSrBGAGunm8nZ
-	CXYzKqMIOr9jEmiXvJFZYXZIMzEOgS9kbI6e3sZZczHoURbd/uR1Y1fxP7UwlM6B0+DQ6CXJNAr
-	BddGl1/WSRyW5I+l61bXOg46EzDe7YPRCMgBnOlfFQMgD7XoA8yQTa6MFACbHjF0yiWGQYzLZ+U
-	/TxGKPYbBWHIZYvXdgLd5c6286sL+Du9NzDWWYX3JjCI5IHf1Jt28ogkIoOwDUrBTyZHm5AAsT8
-	f4BXASXMjG3UTQM3MW76j9++c1i0UldzDJa4n5DJIzipi7zjOOWKO1cNxU8j6TwUtvkfgO0q83N
-	uMhkQGUg934RGvsXiLaace3VUN19MUVyMtvZagxv9/NyzhE5uPh4EMTD2NReY
-X-Received: by 2002:a05:600d:650f:10b0:4bd:a2c5:1baa with SMTP id 5b1f17b1804b1-4bdcce39365mr7983985e9.14.1797870885466;
-        Mon, 21 Dec 2026 08:34:45 -0800 (PST)
+        bh=lHGmTRU4bH8hGLS4R8yAh5HsFNrHxdc3sq68DPWQJgM=;
+        b=YkAtmaZ8xuVemqCrgUqdV1+2SNdihtuoC/3BuPaPJSJUOBTN5Q3ZUBLCWlvUR7AqNd
+         ALNze8+wvcAieQ94HVDycG2UnRIRjNM2pCGihF2Ju584rIP06dJ5+LUwddTvmbE7Xpu2
+         gCHYqmth0jlFjIw7Rm3LvX9ojRGgI2ZTt1tFPJ76+MeFeVqMc1q99MXVTQrAsFQhmzNv
+         6RONTFtdoD/g83L4UPeGY2XGRUudC7sO6XAk1EZxYtyhjqycwiKBGpqy/C1h6zrFHBl6
+         ybGzbuB31Rw9XVMGcDRQKPMDCxzxzzqv6RQrGOgqY+MHkPq6VuOpqcNnKDMrtoi43Enq
+         qhzg==
+X-Gm-Message-State: AB4q+uE3ORja4dmwpZkjLm77WQnN4o7de6lSuejqIQbkXCk4NlMeTCDP
+	rl8+6Z6ic27igdw1C0oUFJ4yD1zh5fGgJi7iQyQIj+1KO27INldWTY4O
+X-Gm-Gg: AZFdTZc3JUS69ZjAw32jtw6S+5tKE91RF6dltYpQ0HE+r4mWvu5JL2MR8SDwZkRjAet
+	K8N3O13aEFqNOY+5jvU3xj+kgJSEfyL+NkV5lvi0RwxkU2lUYXkTd3UnJM1q27D4fz3FHvEo7rh
+	nAmsHgJ/41VZ8KiqTN7HGnzWSJrAnEtxLN6upVAnpocXDgvp0LzVHhJSpGnOl8QkZwq1go21fbu
+	0HnWCt5tHTmCVUGeRoUvMS2W2nA6yb1kqxaCBYRo0QJXjqOI6opGXmW8+MPCPEvMWwBE/isaaQ9
+	QtieH2xJiHenKPLW6B3fZ1d5adet74TsqLdOZNYSQtIKSXBHb36VLVpAav6j8Pt0gvNKnc3Tmpd
+	lqeMdYkQCmCz0Vj77israZvpPi6kgIkFLCxJoAHMgD3bTB52Z3VPmAwwxiSIDDUlJxZvlB8cBC9
+	IybD+nBK4TpIcd5nQAPxeiyR1Iq74kaShBP2fjAw4pQs9ncFFYHQt2fleIir9nR4qBP8zG+7ZyW
+	I5uRIVjsoW0A98PoXv0DVuncdYija2flSxnllFs08ALKly9vA/D2/qmU3TLcJ9Ar7e4iePQrcLg
+	PrmQTNuYM6PvVd6vYgEQUNpxhwf/V5H4YFFUqyum+tdfOZKbNEVVbgjYRr5HPeD4UD0GoXCQiP2
+	w9qvw5E9OtKzL9PwL4yacFvS96tWV+OQ329xKWsbfflnFLf5w9kAb7HgbSKc=
+X-Received: by 2002:a05:6000:4510:b0:48f:bb92:c5a7 with SMTP id ffacd0b85a97d-4eee103c632mr9220216f8f.9.1797871002552;
+        Mon, 21 Dec 2026 08:36:42 -0800 (PST)
 Received: from salem.tailf58dcc.ts.net ([2a02:2f0d:d408:6400:496d:f2a2:f82:e7fc])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19de514sm17762483f8f.35.2026.12.21.08.34.44
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d3asm18892975f8f.40.2026.12.21.08.36.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:34:45 -0800 (PST)
+        Mon, 21 Dec 2026 08:36:42 -0800 (PST)
 From: Lorena Tanase <tanaselorena3@gmail.com>
 To: rafael@kernel.org,
 	daniel.lezcano@kernel.org,
@@ -89,9 +89,9 @@ Cc: linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	daniel.baluta@nxp.com,
 	Lorena Tanase <tanaselorena3@gmail.com>
-Subject: [PATCH] dt-bindings: thermal: marvell,kirkwood-thermal: Convert to DT schema
-Date: Mon, 21 Dec 2026 18:36:40 +0200
-Message-ID: <20261221163640.15639-1-tanaselorena3@gmail.com>
+Subject: [PATCH] dt-bindings: thermal: marvell,dove-thermal: Convert to DT schema
+Date: Mon, 21 Dec 2026 18:38:57 +0200
+Message-ID: <20261221163857.15774-1-tanaselorena3@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
@@ -104,64 +104,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Convert the Marvell Kirkwood thermal sensor binding from txt to
-DT schema. Also fix the SoC's name typo (88F8262 -> 88F6282).
+Convert the Marvell Dove thermal sensor binding from txt to
+DT schema.
 
 Signed-off-by: Lorena Tanase <tanaselorena3@gmail.com>
 ---
- .../bindings/thermal/kirkwood-thermal.txt     | 15 ---------
- .../thermal/marvell,kirkwood-thermal.yaml     | 33 +++++++++++++++++++
- 2 files changed, 33 insertions(+), 15 deletions(-)
- delete mode 100644 Documentation/devicetree/bindings/thermal/kirkwood-thermal.txt
- create mode 100644 Documentation/devicetree/bindings/thermal/marvell,kirkwood-thermal.yaml
+ .../bindings/thermal/dove-thermal.txt         | 18 ----------
+ .../thermal/marvell,dove-thermal.yaml         | 34 +++++++++++++++++++
+ 2 files changed, 34 insertions(+), 18 deletions(-)
+ delete mode 100644 Documentation/devicetree/bindings/thermal/dove-thermal.txt
+ create mode 100644 Documentation/devicetree/bindings/thermal/marvell,dove-thermal.yaml
 
-diff --git a/Documentation/devicetree/bindings/thermal/kirkwood-thermal.txt b/Documentation/devicetree/bindings/thermal/kirkwood-thermal.txt
+diff --git a/Documentation/devicetree/bindings/thermal/dove-thermal.txt b/Documentation/devicetree/bindings/thermal/dove-thermal.txt
 deleted file mode 100644
-index 8c0f5eb86da7..000000000000
---- a/Documentation/devicetree/bindings/thermal/kirkwood-thermal.txt
+index 6f474677d472..000000000000
+--- a/Documentation/devicetree/bindings/thermal/dove-thermal.txt
 +++ /dev/null
-@@ -1,15 +0,0 @@
--* Kirkwood Thermal
+@@ -1,18 +0,0 @@
+-* Dove Thermal
 -
--This version is for Kirkwood 88F8262 & 88F6283 SoCs. Other kirkwoods
--don't contain a thermal sensor.
+-This driver is for Dove SoCs which contain a thermal sensor.
 -
 -Required properties:
--- compatible : "marvell,kirkwood-thermal"
+-- compatible : "marvell,dove-thermal"
 -- reg : Address range of the thermal registers
+-
+-The reg properties should contain two ranges. The first is for the
+-three Thermal Manager registers, while the second range contains the
+-Thermal Diode Control Registers.
 -
 -Example:
 -
 -	thermal@10078 {
--		compatible = "marvell,kirkwood-thermal";
--		reg = <0x10078 0x4>;
+-		compatible = "marvell,dove-thermal";
+-		reg = <0xd001c 0x0c>, <0xd005c 0x08>;
 -	};
-diff --git a/Documentation/devicetree/bindings/thermal/marvell,kirkwood-thermal.yaml b/Documentation/devicetree/bindings/thermal/marvell,kirkwood-thermal.yaml
+diff --git a/Documentation/devicetree/bindings/thermal/marvell,dove-thermal.yaml b/Documentation/devicetree/bindings/thermal/marvell,dove-thermal.yaml
 new file mode 100644
-index 000000000000..4e8e439f89d7
+index 000000000000..cefb698bcfa5
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/thermal/marvell,kirkwood-thermal.yaml
-@@ -0,0 +1,33 @@
++++ b/Documentation/devicetree/bindings/thermal/marvell,dove-thermal.yaml
+@@ -0,0 +1,34 @@
 +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 +%YAML 1.2
 +---
-+$id: http://devicetree.org/schemas/thermal/marvell,kirkwood-thermal.yaml#
++$id: http://devicetree.org/schemas/thermal/marvell,dove-thermal.yaml#
 +$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+title: Marvell Kirkwood thermal sensor
++title: Marvell Dove Thermal sensor
 +
 +maintainers:
 +  - Lorena Tanase <tanaselorena3@gmail.com>
 +
-+description: Thermal sensor found in Kirkwood 88F8262 & 88F6283 SoCs.
++description: Thermal sensor found in Marvell Dove SoCs.
 +
 +properties:
 +  compatible:
-+    const: marvell,kirkwood-thermal
++    const: marvell,dove-thermal
 +
 +  reg:
-+    maxItems: 1
-+    description: Address range of the thermal registers
++    items:
++      - description: Thermal Manager Registers
++      - description: Thermal Diode Control Registers
 +
 +required:
 +  - compatible
@@ -171,9 +175,9 @@ index 000000000000..4e8e439f89d7
 +
 +examples:
 +  - |
-+    thermal@10078 {
-+      compatible = "marvell,kirkwood-thermal";
-+      reg = <0x10078 0x4>;
++    thermal@d001c {
++      compatible = "marvell,dove-thermal";
++      reg = <0xd001c 0x0c>, <0xd005c 0x08>;
 +    };
 -- 
 2.43.0
