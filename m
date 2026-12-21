@@ -1,101 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797855143;
-	b=bZ3sX5IiSMuOIHVA1B73H67D1lZoxskpfIORdqQRuVmoGsgNT3rK7bEEXQ7r3RddmLFM
-	 QdYqLz0nYpM5KZY0a7anAqVhp8hIz+rjmpO1d7NdfvM0szYymHomgaUticAjW/rjfiZwb
-	 m/apiWYWL0HZGmgWbvcUpoXi/UhNnHOzNiGPdviuz6yFtFJ/CozL3GbLCox5wv4PIya66
-	 CBtyoPBBehOmDrvpIDDaeawhvZxAofjOCF33+R2XuAhIqZmx/odaYgcA/MAOzHpGKuEdh
-	 r5r5Opb6BA/hkjUmjDif7jHf7IqNg0X0mdjbPQVfffkfiPU7qvC3kChRAJQUwvm5rgw==
+	t=1797855227;
+	b=oym7FoopgDQHPN4nvER+QpgNA5yerWeKmi1StG8mHtWhzabIiE8uU5fEE4YJCnutR6xm
+	 HvxydZWx/HY0m6/hfqELoqEAJ3vxTcCgPNVXHBUwffDJqvykFyTc27ol0tHxI32w7axcb
+	 jDm97WLS6YUnWrs5or6ana+LcJay/KJnIlJ86lrOQrWJDnCQ32W2GHGFVEguO/GyXbpTV
+	 2IONQ0NeiY39t2fMh1wx7EXw5PAp5nF1QgdjNA5ASXt4dp087mm4s4ElmSKRcX1GKi5eg
+	 ESpfV+tApBFKTXvCe1Og+KZRHDiYp/nOC/LiWwhLpikcNxNVAv4S0VTYnReJx1H/3Nw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797855143;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=O+4kjKEYbtTHTIai8P7s04EMJdoyFnaS6/FhvKcmGu4=;
-	b=m1caJ6NP3zw+cWD3vXEBIO3Jk97WPpeVgJQkKQ5O5ckc6LeOUq72MzqnTXPWI26w0Emu
-	 q7YyFd0fayoMtpkXM2ZMojiKtXHPU7bY60ssyEmCeiGEvB1ATJ/Mpl4WWJNrxJ+WBFSmc
-	 4YOXHJ7/i7vfARfuyOXXUCOeAFXY29FvW4mrD4iyD8CqiNmvqPWSrTECjqQl08FxGXLoJ
-	 6qUWpwOduGy/9LtnmMBedPNeXWLXOGyrLPQW9Pz9vBKwjI+z5GKba+V4dLR/JZlKjS9K0
-	 ly7TK1nPQ/xqFFtC+qtNjEw8grgBC2UAy8Y/lDPfnPKRvChLdbMQXHfO+Ba9t/wO+2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797855227;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PfOvifn/6g/zT5IdR66NtlzEIr6rzXwIUbOC11u+bss=;
+	b=RmCPwN2pq0hFpNs0UpTcPZANpS3cbkRpRKQPojH2vfeZ3BVgM5FIB3vpALKkAPwuWDBK
+	 S1DYT23fGHcK+cH68oTpRP/cBpLPc5WgXQrNpZnpQV1tkBzFEOqn1yQYYNMgyPdZ7gypX
+	 nLbhzD0j0NFz0KwDJN3AYv/rjaAsbhNv/ZBcgonEnGDlz2il9iqpSs1RQxajHTgRIKMJd
+	 9KVKAp/XDvO/7uAD0w9yQen6wUsCmEnhJJNN7KFtoshP07WJJFWEV9Afzr9NmUTFFPt8p
+	 m6yiKyJuihG3n/Yk/vc3CKp4iF2HTg+PpuoOTW373DqqGyr1KxHpcqcOkD/jG7oF7XQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=It7DZgxP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
-Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZuD8W3Kq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4CF8606A68C;
+	Mon, 21 Dec 2026 12:13:46 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZuD8W3Kq
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797855226;
+	b=DQiDq2Rfe6/M4KhyJA2tMjIm/CZdiKL9O2JshoPsqcP27rB3P+v6kkObhb1xLUFQvHnh
+	 cn/UmOefpnh/6LTdOLhyPx3/VBzJA3p6Y4HUO3xLGeqKQ9CZjHxkLQaLjVnfASdDr4r3I
+	 azjUyknJfP2JR0nEiWJLz/PcHGCcvqTPD36kgz8PFVZhVnj43neeLR0tS5hGAuqdeHkOn
+	 vJwmRQXF4QeGwjWwZgtQnEYDhlokAJ/zxnXwAVx9r8XCFBl+Bmttw9UEBItAgQL5n8hus
+	 cMihM/FKKuztc1M4nFBmlaNoVEbG7zmb+kn8oZYijwyYYlmQdCuuZBaE+F5VfcBbWWA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797855226;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PfOvifn/6g/zT5IdR66NtlzEIr6rzXwIUbOC11u+bss=;
+	b=z84wAytT+ErHLySSrLCugxYy/3fuMyXm1gaGHYzHwXd8R5+KmGjq2SJ8oUaVFbx5FzvO
+	 SoErXozR4AldzRGpOJtv5WvxZu3Ag0qvTwr7cr92Qrvs/tr/PWvQoK+aW9bTniMvZHjta
+	 4s9YeMLJJWLAmVpxRjUF7LvdYhRryZ24viwjFRzspU4RIaj28dJqbNCnzgGxOFuM9jKNn
+	 sWe+Tc2WIReQzl0K3sNq9mEkC97J+jv4gRf39m3Cnb01SXbOV6QlNOettgue2Hx7BF2mM
+	 hCj2ygIUTssxVHL42Nx63tnb03iycCk7CGeaaZJnXYfVqVuu+kFKvacJMGnP4OKRgaA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D29C4606A332
-	for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 12:12:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D29C4606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=It7DZgxP
-Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b51871c5c4so432017b3.1
-        for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 04:12:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797855142; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Ba7Kuk1RF9ACt9dDUjKmw0LbA3QX86EPayPRaI3lyqr8lIOzcNqaTeKjNweX9PvC53
-         d/Vfn2SZLul4GCo4dLsxq5shAb7fNmYTuxb8AX296GgNxf9UBtISNqXFBToR7QekYdyW
-         lT79/lSNPiBuGEbxrRdkFKMkl2hhoIZJzFwGJE6jXcCBzFmHcEbc9LRgGrTR38QWr0GS
-         NPf03/3gswhzQJcKS9V9tPx8vC8CFecxfMlMRbWY+xc3OocTva4XszIL07pqMoybe3MD
-         hV5FOtGn5SFyCxNnZxQpiQdMyn6/vxZhIbJXS94EnO4TOq7ucNw3ccDqsDGYevXAIHLK
-         3AWQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=O+4kjKEYbtTHTIai8P7s04EMJdoyFnaS6/FhvKcmGu4=;
-        fh=AZCMvbDQd9sNhkbu4x62uOo8vrEEVxsxNK2WNbiOr68=;
-        b=eLuO/XV9ZMYbG9KUuINuSgrKRvPyfH2KfArlZkIqyv8JtIf2dMJMBQQMi4dJWTyh6W
-         YIkMgcZEVMIWtnrVdbyJuYqYYKqCNrHd+FPHZgBylv2DQhVmcJSUU5+96ljJHtwsvvdy
-         RFzngSHnvfzRGWduCP6GLQ2iOx+W7cCrgRTffYni6Y03QCwHmncYSaIbLTyUJrmOsRF6
-         eJqbBFOLOifQ7tnTtWD5zWaev4iRlYWgrdCHhtQnDer1UJ1JxblrN0QhvZEHX2VCl/l4
-         iuhhgaD0Abos6J1VGz7b/NRdlOxnBINB0QU0V2DKKJNlKgXHBuv3Pfu6iqxdx7TGTa7W
-         CqyQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797855142; x=1798459942; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=O+4kjKEYbtTHTIai8P7s04EMJdoyFnaS6/FhvKcmGu4=;
-        b=It7DZgxPcoOfpPQ/pN7OJYC1Qnv5QXWKWHy0FI5r03WFWIhMtqHd1kojZMWjTrONBw
-         7s8uCIZcRbQwuvkAirHFEuOe/X5gpMMcxDOjDHt6H6HoO9PdbvnhRQLobaXg21WgePdu
-         gUh2RJushW5UqxwBxA3uuJLk7poCAcmX1ttMDm6CYftEjdwVkXvcnCF18EXjIiLzHp9o
-         EWLv1rVF/okUWvloGiH6L0VuJZx8qFds8TXnPTQIwzCtPEjQZBEudKNhBEV97cruVBe9
-         2551r+lIxHnx8y/jkNAs8IRCUu/gdwA8D1T7LwxQk9B+NY0bpznTMOcx8rqT1UhCZtXP
-         QFhg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797855142; x=1798459942;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=O+4kjKEYbtTHTIai8P7s04EMJdoyFnaS6/FhvKcmGu4=;
-        b=eWplMYIe6ir3gpfquiqY0ZZgpOyJWIyY44IFaKREhFtr6Yi7dKRul5c+0eQj+PJttt
-         D4h0+2X8lIh0xBljtvvuPAB6coiZVx69Q8bVCqQvMPrAZI3HIZBsX98GKbPhD6bbcH/j
-         bTuBlmo3Bm7Y7Y0A3Gm6kFGfDP1dH9HUH5ZiR7oDoj94NcwtP564oNxBGBkAk2dKk+Zn
-         74FLR5UWkG7Lkayc+9uUu3zQq3Ti2Y1e7/bsNK/ARJuqjizD3x26zm0RW851kquHha2n
-         raAyVFncybwYvZyNJIFWFhrcUN77xHHIe3FWuxQyu5Alm85yhIK+tv0dmuogLkpUBMPB
-         GBHw==
-X-Forwarded-Encrypted: i=1; AL+hErGPAvkoaF9KIITpI7jf8NXwnTosdHXNniUVZFYLCJ97XS1CLCLeU6O14jHyJwPeRNWDxpAJyh9Xww==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3372Bi1vnqtq7WfStYzE47ivVBI65RwoHqaoHuTg87TkhHKwb
-	hn1GkuIYXABbvJTGCG2NhZj7DHo+0ycp4ebK6wxkx9OyLcGMgMK+lQumeRBnF+7u1PQ9D4rDnh0
-	XWgd1ZJhvLVJTN4fmtOYFsWqRnwCeZm8=
-X-Gm-Gg: AZFdTZdh8LPeBJPHCn0tvBIi/8QEub0RD/m/9UmaOhmbcZqHwIi/fPkGrLI2viHv1gx
-	CqS8mDENNIXfiGpDFbokuyez+y0EStJdhLhDNZXlEZMxZ5/t8T2f7A+HMPIfGZh5PrxQr/Cy9+p
-	3Mchsj4vLLLZEeRgzeYcDBeLlAwRG4hgRoIVWqHDHmbMUqxGg6gvO6AZDPEd3ILEyRmnwiQCJ7F
-	IWEMA5BO8esuvP5kFBExrLtii7Aktk0g/f2aJKFFYvKBI9hGciZpbY+k2ZdSMH4/ejQvdzU5Tjz
-	Kg0l8PZ1+NBkVCXvRKuzmeL6QPevqFba/G/g7Leivih0/ac76zVfQrEpcYr09Y7J999afJJF2Gw
-	CijOYTrUXfa08zQsmZdHJxat2RQkqOWyLLCr7tEmIU+BTuNNd6dPb/ybbhZLoFdi/luBgY9OoLr
-	Xqv6H7B4jh90852rwX37RosCbxt+bERzdLGlN3bX8NLaE16TL/rcGXYfQ6FBpoaO1SAKKEJfz4Y
-	IhRd3ryTTRu6YMbkxOL4g==
-X-Received: by 2002:a05:690c:6983:b0:8b8:ec8d:67b8 with SMTP id
- 00721157ae682-8b8ec8d6922mr20109247b3.6.1797855141866; Mon, 21 Dec 2026
- 04:12:21 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7535C1F000DC;
+	Mon, 21 Dec 2026 12:13:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797855226;
+	bh=PfOvifn/6g/zT5IdR66NtlzEIr6rzXwIUbOC11u+bss=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ZuD8W3KqtG8rAarV34rADJA5MgjUaBUs82/XR0GJv6JqAQECGI5VTI0kjEmq1kB+C
+	 gHBtDdWsGiszilTIXmQKHfagw8K/4J1LAHDbgW9tRtTBFogD9zLzA806RqgmzHxAqF
+	 e/M3i/y3lC8o5GjvVusHgIsferPp3GndJ11kUbyjbR7gOjjTTugIFUKCqoEHCUA5Rs
+	 5FYLbBsNxWEO+luj5o+mIYDcYyQnJbr0RvVKLyHaDnufr7OR6G7HwbxVLAcBKVum0E
+	 pUEBUd1m78iwqsO7RgXjzvhSuPM/vegPWNdDxBZBQ1AF7fIpcU1QRWNpmyarW5yv/4
+	 38qccxr/tgTXw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id F193056232;
+	Mon, 21 Dec 2026 12:13:44 +0000 (UTC)
+From: Ben Grisdale via B4 Relay <devnull+bengris32.protonmail.ch@kernel.org>
+Date: Mon, 21 Dec 2026 12:13:36 +0000
+Subject: [PATCH v2 3/5] thermal/drivers/mediatek: Add support for setting
+ sampling mode per SoC
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -105,60 +83,96 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201213534.343361-1-robimarko@gmail.com> <20261201213534.343361-3-robimarko@gmail.com>
- <0c3fef2d-8875-496c-9876-1643f1698b3e@oss.qualcomm.com>
-In-Reply-To: <0c3fef2d-8875-496c-9876-1643f1698b3e@oss.qualcomm.com>
-From: Robert Marko <robimarko@gmail.com>
-Date: Mon, 21 Dec 2026 13:12:10 +0100
-X-Gm-Features: Aa3M54od2th2m2ZroZGurv6d4Eqa7Y4QfkxvztROfwCShR81viE7GSn1-5-HmKc
-Message-ID: <CAOX2RU7FViZPh-W1-_+jWKCE7x9Xk_6ii9800JSWPSrOseRL0w@mail.gmail.com>
-Subject: Re: [PATCH 2/7] pmdomain: qcom: add CPRv4 power domain driver
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org, 
-	ilia.lin@kernel.org, rafael@kernel.org, viresh.kumar@linaro.org, 
-	ulfh@kernel.org, lgirdwood@gmail.com, broonie@kernel.org, 
-	angelogioacchino.delregno@somainline.org, devicetree@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-pm@vger.kernel.org, Konrad Dybcio <konrad.dybcio@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-mt6797-thermal-support-v2-3-3ba853f2f264@protonmail.ch>
+References: <20261221-mt6797-thermal-support-v2-0-3ba853f2f264@protonmail.ch>
+In-Reply-To: <20261221-mt6797-thermal-support-v2-0-3ba853f2f264@protonmail.ch>
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Henry Yen <henry.yen@mediatek.com>
+Cc: Roman Vivchar <rva333@protonmail.com>, linux-pm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, 
+ Ben Grisdale <bengris32@protonmail.ch>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797855223; l=2237;
+ i=bengris32@protonmail.ch; s=20261018; h=from:subject:message-id;
+ bh=1udp9fFgmEKMl3WtSxupY7ayA5+531fkyGfBBYC5JSQ=;
+ b=XZ+BCb/KCIt0V1akO0C5ulgoJ9WmUN3mFbNtCxEqfw4GCEggoQ7df9t3WLb3CYzne0TW9hfi0
+ i8Wr4fiWgKgDT15EiQ731b/UCoZiU6XDDnmsVKl8oWlREceFUsf07TQ
+X-Developer-Key: i=bengris32@protonmail.ch; a=ed25519;
+ pk=4ewFRC2yNph/tXokHVzIDlgOA9Hxecf1AlBuD4eOnaU=
+X-Endpoint-Received: by B4 Relay for bengris32@protonmail.ch/20261018 with
+ auth_id=1233
+X-Original-From: Ben Grisdale <bengris32@protonmail.ch>
+Reply-To: bengris32@protonmail.ch
+Content-Transfer-Encoding: 7bit
 
-On Mon, 21 Dec 2026 at 13:09, Konrad Dybcio
-<konrad.dybcio@oss.qualcomm.com> wrote:
->
-> On 12/1/26 10:34 PM, Robert Marko wrote:
-> > From: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
-> >
-> > Add a power domain driver for Qualcomm CPRv4 controllers. Read
-> > calibration fuses, map OPPs to voltage corners, and handle CPR
-> > interrupts to adjust the supply voltage. Expose the corners as power
-> > domain performance states for CPU frequency scaling.
-> >
-> > Keep controller and SoC parameters in descriptors, including callbacks
-> > for SoC-specific OPP selection and array power mux control.
-> >
-> > Based on the CPR3+ driver by AngeloGioacchino Del Regno and Konrad
-> > Dybcio.
-> >
-> > [Konrad: rebase, a whole lot of cleanup/fixes]
-> > [Robert: retain CPRv4, remove CPRh support, and adapt for IPQ APSS.]
-> >
-> > Link: https://lore.kernel.org/r/20240708-topic-cpr3h-v15-9-5bc8b8936489@linaro.org
-> > Signed-off-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
-> > Signed-off-by: Konrad Dybcio <konrad.dybcio@linaro.org>
-> > Signed-off-by: Robert Marko <robimarko@gmail.com>
-> > ---
->
-> Dmitry picked this up in parallel - can you rebase IPQ support atop
-> that?
+From: Ben Grisdale <bengris32@protonmail.ch>
 
-Hi, I saw the series, it should be possible to use that as a base
-instead, but it's going to need to wait until after Christmas.
-I am worried that it's going to stall again as it's quite a huge patch series.
+The auxadc thermal controllers on MediaTek SoCs support hardware
+sampling, controlled via the TEMP_MSRCTL0 register.
 
-Regards,
-Robert
->
-> https://lore.kernel.org/linux-arm-msm/20261219-cpr3-gfx-v16-70-34de6f321794@oss.qualcomm.com/
->
-> Konrad
+The sensors on some SoCs may suffer from a certain amount of
+jitter between readings. To mitigate this, especially on mobile
+SoCs, MediaTek usually enables this sampling functionality [1].
+
+Add a new member msr_sample to the compatible data for configuring
+this on a per-SoC basis. No functional change intended for existing
+SoCs as the default remains 0.
+
+Link: https://github.com/helio-x20/linux/blob/helio-x20/drivers/misc/mediatek/thermal/mt6797/src/mtk_tc.c#L898 [1]
+Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
+---
+ drivers/thermal/mediatek/auxadc_thermal.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/thermal/mediatek/auxadc_thermal.c b/drivers/thermal/mediatek/auxadc_thermal.c
+index 4c8f155c8a50..2a1ddb94ef37 100644
+--- a/drivers/thermal/mediatek/auxadc_thermal.c
++++ b/drivers/thermal/mediatek/auxadc_thermal.c
+@@ -84,6 +84,14 @@
+ 
+ #define TEMP_AHBPOLL_ADC_POLL_INTERVAL(x)	(x)
+ 
++#define TEMP_MSRCTL0_SAMPLE(x)		((x) | ((x) << 3) | ((x) << 6) | ((x) << 9))
++#define TEMP_MSRCTL0_1_SAMPLE		0
++#define TEMP_MSRCTL0_2_SAMPLES		1
++#define TEMP_MSRCTL0_2_OF_4_SAMPLES	2
++#define TEMP_MSRCTL0_4_OF_6_SAMPLES	3
++#define TEMP_MSRCTL0_8_OF_10_SAMPLES	4
++#define TEMP_MSRCTL0_16_OF_18_SAMPLES	5
++
+ #define TEMP_ADCWRITECTRL_ADC_PNP_WRITE		BIT(0)
+ #define TEMP_ADCWRITECTRL_ADC_MUX_WRITE		BIT(1)
+ 
+@@ -332,6 +340,7 @@ struct mtk_thermal_data {
+ 	u32 apmixed_buffer_ctl_reg;
+ 	u32 apmixed_buffer_ctl_mask;
+ 	u32 apmixed_buffer_ctl_set;
++	u32 msr_sample;
+ };
+ 
+ struct mtk_thermal {
+@@ -938,8 +947,9 @@ static void mtk_thermal_init_bank(struct mtk_thermal *mt, int num,
+ 	writel(TEMP_AHBPOLL_ADC_POLL_INTERVAL(768),
+ 	       controller_base + TEMP_AHBPOLL);
+ 
+-	/* temperature sampling control, 1 sample */
+-	writel(0x0, controller_base + TEMP_MSRCTL0);
++	/* temperature sampling control */
++	writel(TEMP_MSRCTL0_SAMPLE(conf->msr_sample),
++	       controller_base + TEMP_MSRCTL0);
+ 
+ 	/* exceed this polling time, IRQ would be inserted */
+ 	writel(0xffffffff, controller_base + TEMP_AHBTO);
+
+-- 
+2.56.1
+
+
