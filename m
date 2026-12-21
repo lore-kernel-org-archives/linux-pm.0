@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874419;
-	b=yI2Q66v2nr0jTyfbaqRevxY71BTh4YATwE7CFqysU/1EwMZi/4/u3Dfz6YanDdO89ZLE
-	 Z6IBCqxO5Uz8d6LCKaMR9c1mQ+Kd/VBatPApsQpF8CR5Crpcekp3WFOw16xdyYmlqJ833
-	 OMcB6hRvQQPm4HTIkfx4kgMycLfpeJsd+Bo0wQ2/3V0Uq+Ad4+zfILO6ya54gBxaI0ycD
-	 +lypNejkW7NHbThyJbqf3fSdjSNhxUhrEFSrAKDEneGsN74j71rFHnJqPvcKUrw9T/cDn
-	 0jvb7yjcl6PrVTXKIWhndoIifPNq4QISbaAX22yNP2drul5CVYq/bSZMwO0V1f1nidg==
+	t=1797874454;
+	b=QsmxAa5HKIqeGHmSBbPXiaYOxUBKLTeqE6yc4VoYhOtyyohnDE+t35DWi2KxeHmBiAR9
+	 SIqCm5OZEsFCi1GNwW3uzKGrgnj5rN8uIJLAtj2xEeeTJOdilTxaYNoXJOXOGl3PZkYM3
+	 cjFM1Sb80Wf8VUsTG3AD3PRd0jjG7ReqYWwwQxo8/VVp5uIrUY2ekHIE3sMGCkd7/X0H7
+	 XqAJ02g/AwSfg6CqqkJQNYx1kGWyQQprgsmj5pSnrq8Sn1aWvgB6xTXNLWEdHmIIcug8J
+	 n51PMp/njiTy5K34WZmhBgr1AyoNWdkpGE0wy62NZvrq4Yf//x0X4Q6vXafBieSyrdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874419;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874454;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=92QKdlUMPpKhjQ5wMbWRU1semKNvEnRW/UXlYpJvW3w=;
-	b=2kDTebGdDIbexS8A8Ye7QyCe5vgCpzdPJiLPvmrznbENS0vrjGbe0qPIJRvxlAifAEVe
-	 7z+QQR4kr2fBZ4FUEgK2e3NhyQwptBq7aD6ZNY7qYPmDL4jmFNjrV0lHws4ZNqd03LSwO
-	 dKmUebQwRZUqC4a2X30lOJFYgKRsNOs4XXPG1R96UblnZTtyfJgTGSvcwLCf8R1VHkcHn
-	 h+TQmuqSCq0uFOf8Mt95B8MJSilh7ot+uph8Zoza5LBBNupKs8xs1D5IiL6pGlut3jN/G
-	 6WPMsf4zmpEpyIK2c7ehrOorPU99mqmCJSyiGe6MiVAoPfzBlIodKRIMPAT33CtXwPA==
+	bh=2FS+4OQw0nXvgN1wbVgrbvNI+mHY5Wd9Z9WG/HIgr8E=;
+	b=HFh7t9UAx11UD3Ux2ejIbDL0RF+Nq4VrkAlTXiNYDjkjcMF1OFETCl59d3Euf4cLY7Xz
+	 AXlnvVdR9iyd5WrLgfKICXLWMs0NAV5i7e/vj1MziTQ83ubZe6GFctMazVT0V0OSyBcVb
+	 JpZ/t89aW0uLPX+7Kx6wOzU475QDrFcm6ShiCsiVVqqzfGb4o9XWYiPhc6+JTS9Byn9YG
+	 BQY0k6nWQIAQjXHd5RzolBY/4hvi9DQT4yZXco/UTVj0ottAZxzQG3ylBIxFyTRqlCmlj
+	 TAv5vnm0BcMeHeF5Jj+2/JsbmrUPQEf37Vd9eQ3f/tFpVGwwS+6qhhEcJFQy5R2Ny+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTZP5ooE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCMJktob;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1738607C8AE;
-	Mon, 21 Dec 2026 17:33:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FD5161193AB;
+	Mon, 21 Dec 2026 17:34:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTZP5ooE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF7F51F000DA;
-	Mon, 21 Dec 2026 17:33:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCMJktob
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 747C11F008B5;
+	Mon, 21 Dec 2026 17:34:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874419;
-	bh=92QKdlUMPpKhjQ5wMbWRU1semKNvEnRW/UXlYpJvW3w=;
+	s=k20260515; t=1797874454;
+	bh=2FS+4OQw0nXvgN1wbVgrbvNI+mHY5Wd9Z9WG/HIgr8E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LTZP5ooEU7WTqNaDk8Dmxj3oNkMV7gqrIq8VFM7RRVaGcYQ3QxYhSi3ddjKrW5+PU
-	 CuIoMtTIlXiPuHNWseHlFoxzPXEKjA/iFxnZkpIZpXSD/LLVnbldzIrl3cOKJYgIlT
-	 QugkGzIrxHMB2l6qTLQ1jHKM+JcaVn9h1ZASAX2GtdrRDRi/ZK1udcNanEzmWo8JfV
-	 MhH6kfj4SlPSdoc+ixsHjpCnpnhsdzCAROm4scc5YZMROWM5iwC9rTHTw/MBI+aQAD
-	 oVBSWOlFu0YXNl+unGgCvOp5T9fr3jfWJp5BMRFruPjjVvV/esTIg2uYcA3awJoU44
-	 XN2Z0zv01Tzyg==
+	b=aCMJktoba9730UDGUVWAaWVgSihPixFtYDQLcqqSEBR0FhcwqJ0nJ3F3NsrWeqb09
+	 VeEXncpHpp+YyOh1IcT5BSR3oY1IUpESpeCZ3D/eKD/YxNuPx5buSJTU2LtiKZqjdf
+	 GVznBIaaFuUXwye5S7f7h5f5VcufbTPYypHr+IOaCIKvmZPSCDcnIHUG+Vq+7VLqpj
+	 xneLy4SlbVvOiFofANJdxvZ3+jX06nzlKtcVYUlel2SBL8eItJMcyIGHBbFQ5C2ayF
+	 8faKrn1qevKMYDMuWpAazTPzSLnr9JSAspSQzZdrCp32KFkuKgrHcJjOTcU4XfXqi9
+	 YSV7WjBQ5M+rw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Raviteja Laggyshetty <raviteja.laggyshetty@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
 	Georgi Djakov <djakov@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	agross@kernel.org,
-	andersson@kernel.org,
-	linux-arm-msm@vger.kernel.org,
 	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] interconnect: qcom: Enable Shikra interconnect driver by default for ARCH_QCOM
-Date: Mon, 21 Dec 2026 11:59:26 -0500
-Message-ID: <20261221171316.1184659-651-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] interconnect: Add kernel-doc for devm_of_icc_get(), icc_enable() and icc_disable()
+Date: Mon, 21 Dec 2026 11:59:48 -0500
+Message-ID: <20261221171316.1184659-673-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,357 +69,334 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Raviteja Laggyshetty <raviteja.laggyshetty@oss.qualcomm.com>
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-[ Upstream commit b62f6c2765dce3bc8701d2222e7361edc59aa932 ]
+[ Upstream commit 77cac270e34c5f013074ff5a03dea39209df6737 ]
 
-Interconnect drivers provide fundamental NoC bandwidth management
-required for correct system behavior. Although systems can boot without
-them, power and performance are impacted.
-These drivers need to enabled irresepective of the board variant, design
-or configuration.
+Documentation/driver-api/interconnect.rst lists devm_of_icc_get(),
+icc_enable() and icc_disable() in its kernel-doc directive for
+drivers/interconnect/core.c, but none of the three functions has a
+kernel-doc comment. The directive silently produces nothing for them, so
+the consumer API section of the rendered documentation never shows
+them.
 
-Enable the Shikra interconnect driver by default on ARCH_QCOM by setting
- "default ARCH_QCOM".
+Add kernel-doc comments in the style of the neighbouring functions.
 
-Signed-off-by: Raviteja Laggyshetty <raviteja.laggyshetty@oss.qualcomm.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260526-shikra_icc_kconfig-v1-1-c589db2d023c@oss.qualcomm.com
+Assisted-by: LLM
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Link: https://patch.msgid.link/20260912115456.89169-1-kmehltretter@gmail.com
 Signed-off-by: Georgi Djakov <djakov@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The Shikra interconnect driver is already in this 7.3.6 tree, but it
-stays off in the arm64 defconfig. On the in-tree Shikra boards that
-leaves console UART, eMMC, and CPUFreq deferred forever. The one-line
-Kconfig default fixes that and should be backported.
+**Backport `77cac270e34c` to the checked-out Linux v7.3.6 tree.** I
+built the interconnect manual page before and after applying the patch
+to a temporary copy. Before the patch, only **7 of the 10** requested
+core API entries appeared. Afterward, **all 10** appeared. Both builds
+completed without warnings. The patch applies cleanly and adds only the
+three missing kernel-doc comments. [Local consumer API
+directive](/home/sasha/linux-cve/Documentation/driver-
+api/interconnect.rst:100)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1**
-Record: [interconnect: qcom] [Enable] [build the Shikra NoC driver by
-default whenever `ARCH_QCOM` is set].
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `interconnect`. Action `Add`. The stated
+intent is to document three existing consumer functions. |
+| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Karl Mehltretter
+<kmehltretter@gmail.com>` · `Link:
+https://patch.msgid.link/20260912115456.89169-1-kmehltretter@gmail.com`
+· `Signed-off-by: Georgi Djakov <djakov@kernel.org>`. These are the
+complete commit trailers. A separate review endorsement is recorded in
+Phase 4. |
+| 1.3 Body | The consumer manual explicitly requests three functions
+whose definitions lack kernel-doc comments. The author reports that the
+generator silently omits their entries. The message identifies no
+affected release, crash, or build failure. The local HTML test
+reproduced the stated symptom. |
+| 1.4 Hidden fix | This is an explicit documentation fix. Every added
+line belongs to one of the three comment blocks. |
 
-**Step 1.2**
-Record: No `Fixes:` tag (expected for this review). No `Reported-by:`,
-`Tested-by:`, or `Cc: stable`. `Reviewed-by: Konrad Dybcio
-<konrad.dybcio@oss.qualcomm.com>`. `Link: https://patch.msgid.link/20260
-526-shikra_icc_kconfig-v1-1-c589db2d023c@oss.qualcomm.com`. Author sign-
-off: Raviteja Laggyshetty. Maintainer sign-off: Georgi Djakov. Sasha
-Levin’s sign-off ignored.
+### Phase 2 — Diff and correctness
 
-**Step 1.3**
-Record: The message says interconnect drivers are required for correct
-NoC bandwidth behavior, that boards still boot without them, and that
-power and performance suffer. It asks for `default ARCH_QCOM` so the
-driver is selected for every Qualcomm config, not only a particular
-board. No stack trace, no version range, no crash.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/interconnect/core.c`, **+32/−0**,
+in two hunks. The comments precede `devm_of_icc_get()`, `icc_enable()`,
+and `icc_disable()`. |
+| 2.2 Before and after | Hunk 1 supplies the getter’s ownership,
+cleanup, and return contract. Hunk 2 documents both bandwidth helpers,
+including what happens to a disabled request and what each function
+returns for a NULL path. These additions give Sphinx three function
+entries. |
+| 2.3 Mechanism | The getter registers successful paths with devres,
+whose release callback calls `icc_put()`. The enable and disable
+wrappers change each request’s `enabled` flag and reapply its stored
+average and peak bandwidth. Aggregation uses zero bandwidth for disabled
+requests. `__icc_enable(NULL, …)` returns zero before touching any
+request. [Managed getter](/home/sasha/linux-
+cve/drivers/interconnect/core.c:421) · [Enable and disable
+implementation](/home/sasha/linux-cve/drivers/interconnect/core.c:768) ·
+[Aggregation](/home/sasha/linux-cve/drivers/interconnect/core.c:271) |
+| 2.4 Quality | The wording matches the implementation, including the
+getter’s NULL result for a missing `interconnects` property and the
+disabled-configuration stub. The patch changes no executable statements,
+declarations, or exports. [Named lookup](/home/sasha/linux-
+cve/drivers/interconnect/core.c:577) · [Consumer API and
+stubs](/home/sasha/linux-cve/include/linux/interconnect.h) |
 
-**Step 1.4**
-Record: This is a hidden functional fix, not a feature. The wording is
-about a Kconfig default, but the driver is what registers the providers
-the Shikra DTS already points at. Leaving the symbol at its implicit `n`
-is what breaks those devices.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | `e145d9a184f2` introduced the managed
+getter and `7d374b209083` introduced enable and disable. Both first
+appeared in v5.8. The specific manual defect dates to **v7.1**, when
+`97b5266dac80` added the directive that requests all three entries. All
+three introducing commits are ancestors of local `HEAD`. |
+| 3.2 Fixes tag | The commit has no `Fixes:` trailer. Blame and the diff
+of `97b5266dac80` independently identify when the manual began
+requesting the missing entries. |
+| 3.3 Related history | Recent changes include `7562778563ad` in
+managed-resource handling and `771ed1b12942` adding the by-index getter.
+Neither supplies these comments. The candidate is a standalone patch. |
+| 3.4 Author | The path-limited author history through the candidate
+returned this patch alone for Karl Mehltretter under
+`drivers/interconnect/`. The local `MAINTAINERS` entry lists final
+signatory Georgi Djakov as interconnect maintainer. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:13616) |
+| 3.5 Prerequisites | The local `core.c` and the candidate’s parent have
+the **same Git blob**, `4aa991a541018`. The directive and all three APIs
+exist locally. No prerequisite or adaptation is needed. |
 
-**Step 2.1**
-Record: `drivers/interconnect/qcom/Kconfig`, +1 line. Function: none.
-Scope: single-symbol Kconfig default.
+### Phase 4 — Mailing-list evidence
 
-**Step 2.2**
-Record: Before, `INTERCONNECT_QCOM_SHIKRA` is a tristate with
-dependencies on `INTERCONNECT_QCOM` and `QCOM_SMD_RPM` and no `default`,
-so it defaults to `n`. After, `default ARCH_QCOM` selects it when
-`ARCH_QCOM` is enabled and those dependencies are met. This changes
-config generation (`defconfig` / `olddefconfig` when the symbol is
-unset), not a runtime error path.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched v2 by patch ID. It
+found v1 on September 7 and v2 on September 12, 2026. On v1, Kuan-Wei
+Chiu requested a description of `path` that covered its different
+acquisition methods and an explicit zero return for NULL. V2
+incorporated both points. Chiu then supplied `Reviewed-by: Kuan-Wei Chiu
+<visitorckw@gmail.com>`. Neither retrieved thread contained a NAK or
+stable nomination. [V1
+review](https://lore.kernel.org/all/ap54tQSLFZs4N_KU@google.com/) · [V2
+review](https://lore.kernel.org/all/arFmABi5mn12bF4S@google.com/) |
+| 4.2 Recipients | `b4 dig -w` identified Karl Mehltretter, Georgi
+Djakov, Kuan-Wei Chiu, `linux-pm@vger.kernel.org`, and `linux-
+kernel@vger.kernel.org`. Both the listed maintainer and subsystem list
+were included. [Original submission](https://patch.msgid.link/2026091211
+5456.89169-1-kmehltretter@gmail.com) |
+| 4.3 Bug report | The `Link:` points to the patch submission. The
+retrieved threads document the omission but give no separate incident
+report or affected-user count. |
+| 4.4 Series | Each revision contained one patch. V2 was the latest
+revision found and matched the commit. |
+| 4.5 Stable discussion | The stable-archive subject search returned “No
+results found.” A broader search surfaced an unrelated release thread. I
+found no stable-specific rationale in either direction. |
 
-**Step 2.3**
-Record: [logic / hardware enablement]. The driver and its `of_device_id`
-table already exist. The missing default means `qnoc-shikra.o` is not
-built, so nothing registers the `qcom,shikra-*` interconnect providers.
-Consumers then stay at `-EPROBE_DEFER`.
+### Phase 5 — Code semantics and reachability
 
-**Step 2.4**
-Record: Obviously correct and the same pattern as
-`INTERCONNECT_QCOM_MAILI` already in this file (`default ARCH_QCOM`). No
-API change, no locking, no behavior change on non-Shikra hardware beyond
-a built-in driver that does not match their compatibles. An existing
-`.config` that already has the symbol set to `n` is left alone; fresh
-defconfigs and configs that never mentioned the symbol pick up `y`.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The three named functions gain documentation. No
+function body changes. |
+| 5.2 Callers | The managed getter has direct callers in driver probe
+and initialization paths, including Qualcomm QSPI, PCIe, UFS, and Tegra
+display. Direct enable and disable callers include the interconnect bulk
+wrappers, KUnit, Qualcomm GENI, PCIe and QSPI, and both Qualcomm DWC3
+implementations. QSPI alone provides a concrete use of all three APIs.
+[QSPI probe](/home/sasha/linux-cve/drivers/spi/spi-qcom-qspi.c:701) ·
+[QSPI runtime PM](/home/sasha/linux-cve/drivers/spi/spi-qcom-qspi.c:832)
+|
+| 5.3 Callees | `devm_of_icc_get()` calls `devres_alloc()` and
+`of_icc_get()`, then registers or frees the devres record. Both
+bandwidth wrappers call `__icc_enable()`, which calls `icc_set_bw()` for
+a valid path. |
+| 5.4 Reachability | The affected path is the documentation build.
+Sphinx reads the `:functions:` list, extracts comments from `core.c`,
+and emits the function entries. Building the page reproduced the defect
+without invoking a driver or syscall. [Sphinx directive
+implementation](/home/sasha/linux-
+cve/Documentation/sphinx/kerneldoc.py:138) |
+| 5.5 Analogues | Neighboring `of_icc_get()` and `of_icc_get_by_index()`
+already document their return conventions. The bulk enable and disable
+helpers also have kernel-doc. The separate `devm_of_icc_get_by_index()`
+lacks a comment but is outside this directive’s requested list. |
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1**
-Record: `git blame` shows the symbol was added by `24761ddafd5c0`
-(“interconnect: qcom: add Shikra interconnect provider driver”, Raviteja
-Laggyshetty, committed 2026-05-10) with no default. That commit is an
-ancestor of HEAD. The omission has been in this tree since the driver
-landed in 7.3.
+| Step | Record: |
+|---|---|
+| 6.1 Local defect | `git describe --exact-match HEAD` returned `v7.3.6`
+at `1a0388846138`. Its directive names all three functions, and its
+unpatched HTML omits exactly those three. |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` succeeded against the checkout. Applying the patch to a
+scratch copy produced a `core.c` byte-identical to the candidate’s
+postimage. |
+| 6.3 Equivalent fixes | The local file history and baseline HTML
+confirm that the three requested entries still need this fix. |
 
-**Step 3.2**
-Record: No `Fixes:` tag. The introducing commit is the one above, and it
-is in this tree. Its Kconfig hunk matches the current symbol and also
-has no `default`.
+### Phase 7 — Subsystem context
 
-**Step 3.3**
-Record: Recent Kconfig history is new SoC drivers (Shikra, Maili, Hawi,
-Eliza, Glymur, Kaanapali). Maili (`fb8190f09bff`) was added later with
-`default ARCH_QCOM` from the start and is the only other symbol in this
-file with that default. No follow-up in this tree adds the Shikra
-default. Standalone one-liner, not part of a numbered series.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** subsystem. The interconnect framework
+exposes bandwidth requests to consumer drivers. This defect affects the
+driver API reference. [Interconnect manual](/home/sasha/linux-
+cve/Documentation/driver-api/interconnect.rst:93) |
+| 7.2 Activity | The latest 20 local interconnect history entries
+include core fixes, provider changes, and hardware-specific work. The
+exact `core.c` preimage match resolves the applicability question
+despite that activity. |
 
-**Step 3.4**
-Record: Raviteja Laggyshetty is the author of the Shikra driver, the
-Maili driver, and other qcom interconnect work. Konrad Dybcio reviewed
-it. Georgi Djakov, the interconnect maintainer, signed off the committed
-patch.
+### Phase 8 — Impact and risk
 
-**Step 3.5**
-Record: No prerequisite commit. The symbol, `select
-INTERCONNECT_QCOM_SMD_RPM`, the Makefile line
-`obj-$(CONFIG_INTERCONNECT_QCOM_SHIKRA)`, and `shikra.c` are already in
-this tree. The patch applies in place.
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | Readers of the v7.3.6 interconnect consumer
+reference, particularly driver authors looking up path ownership, NULL
+handling, or bandwidth restoration. |
+| 8.2 Trigger | Rendering the consumer page from this checkout
+reproduces the omission. It requires no particular hardware, kernel
+configuration, timing, or runtime trigger. |
+| 8.3 Severity | **LOW.** Three requested reference entries disappear
+silently. The unpatched page build exits successfully. |
+| 8.4 Risk and benefit | The benefit is modest and measured: the page
+gains exactly the three entries it requests. Regression risk is very low
+because the patch adds only comments, their contents match the
+implementation, and the patched page renders successfully. |
 
-## Phase 4: Mailing list
+### Phase 9 — Synthesis
 
-**Step 4.1**
-Record: The commit is not in this checkout, so `b4 dig -c <sha>` was not
-possible. The Message-Id from the `Link:` tag was fetched from lore.
-Original submission: https://lore.kernel.org/all/20260526-
-shikra_icc_kconfig-v1-1-c589db2d023c@oss.qualcomm.com/ (v1, 2026-05-26,
-linux-pm). Only revision found. Reply: https://lore.kernel.org/all/468b8
-2e4-dbe5-4fb8-984a-7f91089d3ee6@oss.qualcomm.com/ — Konrad Dybcio,
-`Reviewed-by`, no comments, no NAK, no `Cc: stable`.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** reproducible omission, verified correction,
+accurate API descriptions, independent review, identical preimage, clean
+application. **Against:** low severity and a benefit confined to
+documentation readers. **Unverified:** the number of affected readers
+and whether anyone encountered this outside the retrieved threads.
+Neither is needed to establish the defect. |
+| 9.2 Stable criteria | **1. PASS** — checked against code and tested in
+rendered HTML. **2. PASS** — readers lose three explicitly requested
+entries. **3. FAIL** — low-severity documentation issue. **4. PASS** —
+32 added lines in one file. **5. PASS** — existing APIs only. **6.
+PASS** — exact patch applies locally. |
+| 9.3 Exception | The requested **documentation-fix exception** applies.
+This restores missing API contracts and provides a concrete reader
+benefit under the local stable rules. [Stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:6) |
+| 9.4 Decision | Include the patch in this tree. The successful before-
+and-after test establishes the benefit, and the backport requires no
+code adjustment. |
 
-**Step 4.2**
-Record: To: Georgi Djakov, Odelu Kukatla, Komal Bajaj. Cc: linux-arm-
-msm, linux-pm, linux-kernel. The interconnect maintainer was on the
-submission and later signed the commit. The Qualcomm reviewer who acked
-the original driver reviewed this follow-up.
+### Verification
 
-**Step 4.3**
-Record: No bugzilla, syzbot, or `Reported-by`. Severity in the message
-is “boots, but power and performance suffer.” No user count.
-
-**Step 4.4**
-Record: Single patch, `change-id: 20260526-shikra_icc_kconfig`. Not a
-multi-patch series. The diff in the submitted mail matches the candidate
-(one added `default` line).
-
-**Step 4.5**
-Record: A lore stable search for this subject did not find a stable-list
-thread about it. No recorded reason it was rejected.
-
-## Phase 5: Code paths in this tree
-
-**Step 5.1**
-Record: No function is modified. The affected code is the
-`INTERCONNECT_QCOM_SHIKRA` symbol, which builds `qnoc-shikra.o`. The
-driver registers `shikra_qnoc_driver` from
-`core_initcall(qnoc_driver_init)` and matches `qcom,shikra-clk-virt`,
-`qcom,shikra-config-noc`, `qcom,shikra-mc-virt`, `qcom,shikra-mem-noc-
-core`, `qcom,shikra-mmnrt-virt`, `qcom,shikra-mmrt-virt`, and
-`qcom,shikra-sys-noc`.
-
-**Step 5.2**
-Record: Those providers are what `of_icc_get_from_provider()` looks up.
-If none is registered, the lookup is left as `-EPROBE_DEFER`. Callers in
-this tree that then fail probe:
-
-- `qcom-cpufreq-hw` → `dev_pm_opp_of_find_icc_paths()` on CPU0
-- `sdhci-msm` → the same helper, and `bus_clk_disable` returns that
-  `ret`
-- `geni_se_resources_init()` → `geni_icc_get()` for `qup-core` and `qup-
-  config`, used by `qcom_geni_serial` and `i2c-qcom-geni`
-
-**Step 5.3**
-Record: Provider registration is `platform_driver_register()` of the
-qnoc driver. Consumers call `of_icc_get_by_index()` /
-`devm_of_icc_get()`.
-
-**Step 5.4**
-Record: Reachable on every Shikra board in this tree, not from a special
-debug config. `shikra-evk.dtsi` sets `&uart0` and `&qupv3_0` to `okay`.
-`shikra-cqm-evk.dts` (and the CQS and IQS EVKs) set `serial0 = &uart0`,
-`stdout-path = "serial0:115200n8"`, `mmc0 = &sdhc_1`, and `&sdhc_1 {
-status = "okay"; }`. `uart0` has `qup-core` and `qup-config`
-interconnects. `sdhc_1` has interconnects plus an OPP table with `opp-
-peak-kBps`. CPU nodes have both interconnects and `opp-peak-kBps`. With
-`CONFIG_INTERCONNECT_QCOM=y` (set in `arch/arm64/configs/defconfig`) and
-the SoC driver off, those probes do not complete.
-
-**Step 5.5**
-Record: Maili already uses `default ARCH_QCOM`. The other qcom
-interconnect drivers in this file are turned on from
-`arch/arm64/configs/defconfig` instead. `INTERCONNECT_QCOM_SHIKRA` is in
-neither place. `CONFIG_ARCH_QCOM`, `CONFIG_INTERCONNECT_QCOM`, and
-`CONFIG_QCOM_SMD_RPM` are all `=y` in that defconfig, so the new default
-selects the symbol as built-in.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: HEAD is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`).
-The Shikra Kconfig symbol, `shikra.c` (1836 lines), the Makefile hook,
-and the Shikra DTS are present. The `default` line is not. The bug was
-introduced with the driver on 2026-05-10, before Linux 7.3.6
-(2026-11-23).
-
-**Step 6.2**
-Record: Clean apply. Local context is identical to the patch: `depends
-on INTERCONNECT_QCOM`, `depends on QCOM_SMD_RPM`, then `select
-INTERCONNECT_QCOM_SMD_RPM`.
-
-**Step 6.3**
-Record: `git log --grep="Enable Shikra interconnect" --
-drivers/interconnect/qcom/Kconfig` is empty. No other fix for this
-default is in the tree.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: [drivers/interconnect, Qualcomm NoC] [IMPORTANT for Shikra,
-peripheral for everyone else]. The provider is mandatory for devices
-that reference it; it is not a core-kernel path.
-
-**Step 7.2**
-Record: Active. Many SoC providers were merged in the 7.3 cycle. Shikra
-support in this tree is new, not a long-standing stable bug.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Platform-specific. Shikra boards described in this tree, when
-built from arm64 defconfig or any config that leaves the symbol unset.
-Other Qualcomm boards only gain an unmatched built-in driver.
-
-**Step 8.2**
-Record: Trigger is “driver not built,” which is the default today. Not a
-race and not limited to an error path. Unprivileged users cannot toggle
-it; it is a build-time switch. On hardware that matches the in-tree DTS,
-the failure happens on every boot.
-
-**Step 8.3**
-Record: The commit message only claims a power and performance loss, and
-that boot still succeeds. The code in this tree is stricter. Console
-UART, non-removable eMMC (`mmc0`), and CPUFreq all return
-`-EPROBE_DEFER` and never bind, because the interconnect core keeps the
-lookup deferred until a provider appears. Severity: HIGH for Shikra
-defconfig boots (serial, storage, and CPU frequency scaling do not come
-up). Not a panic by itself.
-
-**Step 8.4**
-Record: Benefit is high for the boards this release already ships DTS
-for, and negligible for other machines. Risk is low: one Kconfig line,
-no new API, driver already reviewed and present. Image size grows for
-every `ARCH_QCOM` defconfig build. Saved configs that already recorded
-the symbol as disabled do not flip until the user reconfigures.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For: in-tree DTS requires the provider; defconfig does not build it;
-UART, eMMC, and CPUFreq stay deferred; one-line change; same default
-Maili already uses; maintainer sign-off and Qualcomm review; applies
-cleanly; driver commit is already in 7.3.6.
-
-Against: the message describes power and performance rather than probe
-failure; no bug report or `Tested-by`; a Kconfig default does not
-rewrite existing `.config` files that set the option off; every
-`ARCH_QCOM` defconfig build grows by `shikra.o`.
-
-Unresolved: no upstream SHA in this checkout (the commit is not in
-7.3.6). Mainline inclusion is taken from Georgi Djakov’s sign-off on the
-candidate and from the lore v1 plus Reviewed-by, not from a local commit
-object.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. One default line, identical to
-   Maili, reviewed by Konrad Dybcio. No `Tested-by`, but there is no
-   runtime logic to mis-apply.
-2. Fixes a real bug that affects users? PASS. Shikra EVK DTS in this
-   tree enables UART and eMMC that cannot probe without this driver, and
-   arm64 defconfig leaves it off.
-3. Important? PASS. Devices that are the console and the eMMC root disk
-   never bind. That is more than a tuning issue, even though the message
-   understates it.
-4. Small and contained? PASS. One line, one symbol.
-5. No new features or APIs? PASS. The driver is already in 7.3.6. This
-   only changes its default.
-6. Applies to this tree? PASS. Context matches.
-
-**Step 9.3**
-Record: Not a device-ID, quirk-table, DT, build-break, or documentation
-exception. It qualifies as a normal bugfix: the provider required by DTS
-already in this tree is omitted from the default build.
-
-**Step 9.4**
-Backport it to this 7.3.6 tree. The driver, Makefile entry, and boards
-are already here. Without the default, a standard arm64 defconfig never
-registers the Shikra NoC providers, and the console UART, eMMC, and
-CPUFreq in the in-tree DTS stay deferred. The change is one line,
-matches an existing symbol in the same Kconfig, and does not add an API.
-
-Verification:
-- [Phase 1] Parsed the candidate message: no Fixes/Reported-by/Tested-
-  by/Cc:stable; Reviewed-by Konrad Dybcio; Link Message-Id
-  `20260526-shikra_icc_kconfig-v1-1-c589db2d023c@oss.qualcomm.com`;
-  author and Georgi Djakov sign-offs.
-- [Phase 2] Diff is a single added `default ARCH_QCOM` under
-  `INTERCONNECT_QCOM_SHIKRA`.
-- [Phase 3] `git blame -L 342,350 drivers/interconnect/qcom/Kconfig` →
-  `24761ddafd5c0`, no default. `git merge-base --is-ancestor
-  24761ddafd5c0 HEAD` succeeded. `git show 24761ddafd5c0 --
-  drivers/interconnect/qcom/Kconfig` confirms the symbol was added
-  without a default. `git log -S "default ARCH_QCOM" --
-  drivers/interconnect/qcom/Kconfig` shows only Maili (`fb8190f09bff`).
-- [Phase 4] Fetched lore raw mails for the v1 patch and Konrad’s
-  Reviewed-by reply. No other revision, no NAK, no stable nomination.
-  Stable-list search returned no thread for this patch.
-- [Phase 5] `of_icc_get_from_provider()` initializes the node to
-  `-EPROBE_DEFER` and only replaces it when a provider matches
-  (`drivers/interconnect/core.c`). `sdhci_msm_probe()` returns that
-  error from `bus_clk_disable`. `qcom_cpufreq_hw_driver_probe()` returns
-  it. `geni_icc_get()` returns it for `qup-core`/`qup-config`.
-  `qcom_geni_serial` sets `.resources_init = geni_se_resources_init`.
-- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Local symbol has no `default`.
-  `rg INTERCONNECT_QCOM_SHIKRA arch/` found no defconfig entry.
-  `CONFIG_ARCH_QCOM=y`, `CONFIG_INTERCONNECT_QCOM=y`,
-  `CONFIG_QCOM_SMD_RPM=y` are in `arch/arm64/configs/defconfig`.
-- [Phase 6] `shikra-evk.dtsi` enables `uart0`. `shikra-cqm-evk.dts` sets
-  `mmc0 = &sdhc_1`, `stdout-path` to `serial0`, and `&sdhc_1 { status =
-  "okay" }`. `uart0` and `sdhc_1` in `shikra.dtsi` both have
-  interconnects; `sdhc_1` and the CPU OPP tables have `opp-peak-kBps`.
-- [Phase 8] Failure mode verified as permanent `-EPROBE_DEFER` of UART,
-  eMMC, and CPUFreq when the provider driver is not built. Not a panic.
-  Author’s “power and performance only” claim is weaker than the code.
-- UNVERIFIED: No local upstream SHA for the applied commit (it is not in
-  v7.3.6). Did not run `make defconfig` to print the resulting `.config`
-  line; the Kconfig default behavior is the standard one and the
-  dependencies are set in defconfig.
+| Phase | Actions and results |
+|---|---|
+| 1 | Identified the worktree, release tag, Makefile version, and
+`HEAD`. Located the candidate with a path-limited subject search and
+read its full message and trailers. Initial sandbox startup failed
+because `/tmp` had exhausted its inodes. The checkout checks succeeded
+on retry. The worktree-specific memory directory was absent, and the
+shared project indexes yielded no candidate-specific match. |
+| 2 | Read `git show --numstat --patch`, both changed regions, getter
+and bandwidth implementations, aggregation logic, disabled-config stubs,
+and driver-core unbind cleanup. Confirmed +32/−0 and the documented
+behavior. |
+| 3 | Ran line-limited blame on the functions and directive, inspected
+the introducing commits, and checked ancestry against release tags and
+`HEAD`. Reviewed path-limited recent, author, and subject history,
+`MAINTAINERS`, and the preimage blob IDs. |
+| 4 | Ran `b4 dig -c` with the default lookup, `-a`, `-w`, and `-m`.
+Direct browser archive requests failed, but direct archive downloads and
+b4 returned both revision threads. Read the review replies and checked
+the stable archive’s search responses. |
+| 5 | Semcode was unavailable. Used `git grep` with enclosing function
+context, then read the QSPI call paths, bulk APIs, neighboring comments,
+and Sphinx directive implementation. |
+| 6 | Ran the clean-apply check and two focused Sphinx HTML builds using
+the local page and kernel-doc extension. Initial scratch patch attempts
+failed to produce a verified postimage and were discarded. The
+successful run verified the postimage byte for byte and counted the HTML
+function anchors: **7/10 before, 10/10 after**, zero diagnostics in both
+builds. The checked source and manual files remained clean. |
+| 7 | Read the subsystem’s maintainer entry and its 20 most recent path-
+limited history entries. |
+| 8 | Assessed impact from the observed HTML omission and risk from the
+complete comment-only diff. Testing covered the affected manual page. No
+runtime test was needed for the documentation verdict. |
+| 9 | Compared the verified results with the checkout’s stable rules and
+the requested documentation exception. Confirmed upstream ancestry and
+completion of the verification commands. |
 
 **YES**
 
- drivers/interconnect/qcom/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/interconnect/core.c | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-diff --git a/drivers/interconnect/qcom/Kconfig b/drivers/interconnect/qcom/Kconfig
-index b3187acf90b8d..3f933812eb70f 100644
---- a/drivers/interconnect/qcom/Kconfig
-+++ b/drivers/interconnect/qcom/Kconfig
-@@ -343,6 +343,7 @@ config INTERCONNECT_QCOM_SHIKRA
- 	tristate "Qualcomm SHIKRA interconnect driver"
- 	depends on INTERCONNECT_QCOM
- 	depends on QCOM_SMD_RPM
-+	default ARCH_QCOM
- 	select INTERCONNECT_QCOM_SMD_RPM
- 	help
- 	  This is a driver for the Qualcomm Network-on-Chip on shikra-based
+diff --git a/drivers/interconnect/core.c b/drivers/interconnect/core.c
+index 4aa991a541018..802f07e806d5a 100644
+--- a/drivers/interconnect/core.c
++++ b/drivers/interconnect/core.c
+@@ -423,6 +423,17 @@ static void devm_icc_release(struct device *dev, void *res)
+ 	icc_put(*(struct icc_path **)res);
+ }
+ 
++/**
++ * devm_of_icc_get() - get a path handle from a DT node based on name
++ * @dev: device pointer for the consumer device
++ * @name: interconnect path name
++ *
++ * This function is the resource managed version of of_icc_get(). The path
++ * is released with icc_put() automatically when @dev is unbound.
++ *
++ * Return: icc_path pointer on success or ERR_PTR() on error. NULL is returned
++ * when the API is disabled or the "interconnects" DT property is missing.
++ */
+ struct icc_path *devm_of_icc_get(struct device *dev, const char *name)
+ {
+ 	struct icc_path **ptr, *path;
+@@ -786,12 +797,33 @@ static int __icc_enable(struct icc_path *path, bool enable)
+ 			  path->reqs[0].peak_bw);
+ }
+ 
++/**
++ * icc_enable() - enable a path
++ * @path: interconnect path
++ *
++ * Mark all requests on the path as enabled and reapply the bandwidth that
++ * was last set with icc_set_bw().
++ * Passing a NULL @path is a no-op and returns 0.
++ *
++ * Return: 0 on success, or an appropriate error code otherwise.
++ */
+ int icc_enable(struct icc_path *path)
+ {
+ 	return __icc_enable(path, true);
+ }
+ EXPORT_SYMBOL_GPL(icc_enable);
+ 
++/**
++ * icc_disable() - disable a path
++ * @path: interconnect path
++ *
++ * Mark all requests on the path as disabled, so that they no longer count
++ * towards the aggregated bandwidth, and reapply the constraints. The
++ * requested bandwidth is kept and restored by icc_enable().
++ * Passing a NULL @path is a no-op and returns 0.
++ *
++ * Return: 0 on success, or an appropriate error code otherwise.
++ */
+ int icc_disable(struct icc_path *path)
+ {
+ 	return __icc_enable(path, false);
 -- 
 2.53.0
 
