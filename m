@@ -1,45 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.36.141.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797892193;
-	b=R/CIbogc9+S7/ge/aws+iciTRb12ZJ/cfoYBfbEjpfEbcKHQDSZ5AP+VFlSwMlU9JXnH
-	 r93/7rJbIk1X0zRrjF4TsD8RiUkRuM1a0KlMJa6vgccgGLFZv1PP+xrpwfwx4YRYt7PHg
-	 FWiOTtPoVj6snX1+D7pa0CpP6quoELuBp8+UbwoNVwMtbPf11OK44rUbSKiKazvQaTQpb
-	 kW0KC/CQh72W8qxuS4142oPJPDSMhzBKnFAnlmKU/x1iuSx/dAF9AqnuWC+Ta2I5fHwTM
-	 4bvyjf77aiK4KsGOsSD5TFsOnFc8egb3yCjXg+Coz4KgPUWoeIm6xXMHOeDpqoQLuAg==
+	t=1797894653;
+	b=bukUbq6wfJ2Qhi7fEuFt27kNoNUY4KKfNLzy+tFaCG9agQ8XdbBVHJu0WcrdUcIX35qy
+	 lUF9Yc+eruE8q0Z6meImUa5IBJFwbWUYgx4yLQeveS+FFvnQAUE8+gtqLr5yX1eDSCb0d
+	 7Usb98KzWck+Orwrq94HM/yLLggcCLyxE5ZeqGMpvFOqLZ5VTQQuT5gkKfzgXoI37WxiF
+	 XVvYUTwHKNj8C75vrnXrbnvkq43Pzy+d7vpN4S6cojnlDmT/shZHPh/UbxRyQfD/dNAIp
+	 F3/esTqhUm5P/BGy1p/OoD4rTWYW1y3eGPpvGr8duTMl4/jruaebpHLJyEjtxg9vpKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797892193;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:From:
-	 Subject:To:CC:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
-	 DKIM-Signature:x-ovh-tracer-id:X-VR-SPAMSTATE:X-VR-SPAMSCORE:
-	 X-VR-SPAMCAUSE;
-	bh=suUuA+/ViwKxyEDBwb9+yL/5ixgdJYOl9MLkYYAhosc=;
-	b=TyPRqn4SccaLI+WzQNcLXya6huZpHdIqakfGANy3WTIxcsFGl3oEV3+1H/nDz+XCRxBY
-	 uF3jRqX7MGSYl1SANGat+KW46pwLs5eyTOt3mMhymowPPvo3iHP1xJ9iSo+93NYLtEj5R
-	 jrltq9EPaGm0tGfOFgbizqHkQlvP+8Hdo5jR6h50/pT/1EtBBPHaP41SNnWEp9t5owQ05
-	 UUDutjcmTk6wY4Q8hfmuYvpEbZdWewtl/ZcqJEKwbLgO5bBTR9HnQ6t8IRfEIec52+wGA
-	 I1jsMdcjViT3v5lHHc64RCeZS5+jdiWBnBCps5ncLeHU5lj5Mzy63um1lGJAEewHHVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797894653;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Subject:Cc:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Q6x8Gm1x8HEzYHPUyPAmhzN8hA8xMiywK6ZimX4paP4=;
+	b=E4tyxvpPnLytrP/FTLplxStTkDW3UEtmh0Ck0lR1JxNvv2o2G/6vlYrWYhDX0MV892Se
+	 6GToJuObuvqscvQzIVCt/igqtjnZFRdo1F5O2cLbYVhWPU05iIGX6DzF4MBsV5swmpWzK
+	 51/mQVSQG2MucUDCx/f/f55hzVnaNRKxkx5Mn9nQcglJ7D51j7E9x9NVMnEigbzG6kL96
+	 neb1cJRjsUbTtIHRK0DfuhelYQ14wv05yp5e8ebyvcBrkNwaeS//66FMn9SSp6rsTvstD
+	 eiAqE27gmDWr6meWciSVXO3W7GTg/g4h4MutrEufvRc45PbHG88UlQsNrDpnUu3uhnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=aliel.fr;
-	spf=pass smtp.mailfrom=aliel.fr;
-	dkim=fail reason="signature verification failed" header.d=aliel.fr header.i=@aliel.fr header.a=rsa-sha256 header.s=ovhex24454-selector1 header.b=GEadZxuM;
-	arc=none smtp.remote-ip=54.36.141.2
-Received: from smtpout2.r2.mail-out.ovh.net (smtpout2.r2.mail-out.ovh.net [54.36.141.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kiJC9TU4;
+	arc=none smtp.remote-ip=209.85.208.181
+Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E441606A33A
-	for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 22:29:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E441606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aliel.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aliel.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 189AE606A334
+	for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 23:10:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 189AE606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aliel.fr header.i=@aliel.fr header.a=rsa-sha256 header.s=ovhex24454-selector1 header.b=GEadZxuM
-Received: from ex.mail.ovh.net (unknown [10.108.42.172])
-	by mo511.mail-out.ovh.net (Postfix) with SMTP id 4jtXxf52c5z9rwg;
-	Mon, 21 Dec 2026 22:29:42 +0000 (UTC)
-Message-ID: <9530f37c-2351-437f-a486-83242c8014fd@aliel.fr>
-Date: Mon, 21 Dec 2026 23:29:40 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kiJC9TU4
+Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3be058bbc73so2002011fa.1
+        for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 15:10:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797894651; x=1798499451; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :cc:subject:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Q6x8Gm1x8HEzYHPUyPAmhzN8hA8xMiywK6ZimX4paP4=;
+        b=kiJC9TU4U8l5X12PPh9xgu8Lw28NA/aNo1UUh5XoXgqTo8Jcb8ZORylUMhrbcBYEIw
+         GzKdbTSJxqqpeLemGSzemYkfpBlviKx0hHwLeU00JTlIozhNEZ9pqHLFD6NXasue1we5
+         /R4qKNWCnfx94RKaVZNgIdT64phdzkOdqlJkjh9kwgUYNjEpdMupKyxwfZBNyqNjR4YB
+         F8ewgi4Y0A9r5jZPMaYoONmNiTWUNXhB2KeSgAd/1cKXP1CKGJLWQQEeuUKuFO0XdwrR
+         yafHfA6jdB5gk48ojHyls1E+CeKRbL2xBmMEX97kMnsB9RgbPbkpOQI8p5G0Ad8MkqWS
+         6/yg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797894651; x=1798499451;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :cc:subject:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Q6x8Gm1x8HEzYHPUyPAmhzN8hA8xMiywK6ZimX4paP4=;
+        b=jRuf0pZRxs6wQRey+0k9/iAbgWoEsLC0R8lglcLPZvmBX4/LRmzIkuE+lMWpTjIFUQ
+         93EnGh8SASQnpGBUDYuL8aBpIID+CjgG3G1mzyk1Ci+5rvLQg4IrJJjv8YrvZGEV3tcw
+         ft8U3lwdJq22eot230kJ8Dba/mheqDy+wFWViWoeYCb/0gmfIH9SubfGu3qPjj+QFXlY
+         O4e4WvzyQ/RtlW2ppevCMLyKuHzgngk4SnW4v3iSyPIihmzD7ZO5P4iOlQrtpfJBtpAF
+         3L9uL38AnViiOSq7tUtwkWvPEpAFfxXhKO35WfhKhN2Wom6PUdZFTFU7P4R1mU7PVKW6
+         6ZjQ==
+X-Forwarded-Encrypted: i=1; AL+hErGsfJEfSusGZZ+XIws64R6UNHix/z+beFRtY5EcB8a/pwMWeuyGGPLKD+trR8Q8L9kbdFkwuURMLg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE0jaO4cOftdNZd2jnsuPer8HuLFtLUv04UJoSMRXlPDfFBBcAo
+	gMyISVDaV/mepnf908AwFSRSFP3IJSrHV3b4Bbu1oeZhCakmloUAEeW2
+X-Gm-Gg: AZFdTZc9o8D63vBB0w4fXWXgk5Bl9iZGYwXNK2RUweT+hGTQANzNkM/TJPTi0sJ8QZ6
+	bKJgibhyETD1/d//s9ajkGQJOk0So60eCFBnYshwi7TRmDQrKbcGw+hP1vcOBEBB9xKnkaNkqor
+	HD+pODfFcYvilvP1S/8PcNMoWQAb9QMzfnVFdLBTIHwuBJ18tjQVhKD5lB+gu+4BPdl24+kJEYW
+	u0qa7Kwk5oQgA1qsMMlM3SxClCuya3s4zShRTT+4FIvLnwOQjcGMiP9uhAlKN8uZbp7rJauHZut
+	4CayC4rb1eQAwKWUyy21f1ex0SsS4v6pRu/vrsw7ll482gMMwiKCiumu/lgIxcIoH635vL2OTwi
+	EOWC5UTyG3R1FV4zFEzTPmZVilhLWtvEfg/Dzvijn6xME/K8tLx7hD9+XHMvh5PhyP8pkAIBWKM
+	UCqKxptr1+BuhohsJxeUTgpRwIWB1jQLn4ZOa19MiYd0YLew0U2vxdBet8JTp8kkpMn22ZEKef4
+	/+MfGCNdYnAyopt576uqklGCbNN08EsvJcPjtLPfJCmW9CR05P/8THs4ffNGsr33Tn2KD5glziY
+	DdxNa6j3IEGk0cm1NNlZuDUaiqXcbss6fxGHSQwmvkDfJOaxz0I20QilsOzZEREZ6fiilG25sRT
+	N3/UFfg==
+X-Received: by 2002:a05:651c:a110:20b0:3a9:db75:823b with SMTP id 38308e7fff4ca-3c253f37c68mr348901fa.17.1797894650935;
+        Mon, 21 Dec 2026 15:10:50 -0800 (PST)
+Received: from [127.0.1.1] (177-35-53-37.pool.ukrtel.net. [37.53.35.177])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be48b258bcsm20547371fa.2.2026.12.21.15.10.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 15:10:50 -0800 (PST)
+From: Oleksii Voronov <alex0plays007@gmail.com>
+To: rafael@kernel.org
+Subject: [PATCH] PM: sleep: Fix deadlock on devices added after dpm_prepare()
+Cc: lenb@kernel.org, pavel@kernel.org, gregkh@linuxfoundation.org, dakr@kernel.org, johan@kernel.org, xujiakai24@mails.ucas.ac.cn, sashal@kernel.org, mdawid@gmail.com, flo@geekplace.eu, matthew.leach@collabora.com, linux-pm@vger.kernel.org, driver-core@lists.linux.dev, regressions@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Tue, 22 Dec 2026 01:10:22 +0200
+Message-ID: <179789462207.15228.13611865095687990943@gmail.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -49,136 +96,95 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Subject: Re: [RFC PATCH 00/22] Amlogic T7: display (VPU and HDMI TX) and Mali
- GPU
-To: Neil Armstrong <neil.armstrong@linaro.org>, Lucas Tanure
-	<tanure@linux.com>
-CC: Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
-	<mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
-	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Lee Jones
-	<lee@kernel.org>, Kevin Hilman <khilman@baylibre.com>, Vinod Koul
-	<vkoul@kernel.org>, Ulf Hansson <ulfh@kernel.org>, Martin Blumenstingl
-	<martin.blumenstingl@googlemail.com>, Manivannan Sadhasivam
-	<mani@kernel.org>, Xianwei Zhao <xianwei.zhao@amlogic.com>, Jian Hu
-	<jian.hu@amlogic.com>, Jianxin Pan <jianxin.pan@amlogic.com>,
-	<linux-amlogic@lists.infradead.org>, <linux-clk@vger.kernel.org>,
-	<devicetree@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
-	<mfd@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-phy@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<linux-pm@vger.kernel.org>
-References: <20261213100421.907799-1-tanure@linux.com>
- <3ed07d9e-b424-4cd8-ab21-1bfcce408b88@linaro.org>
- <20261216154650.1406363-1-tanure@linux.com>
- <3c37af9a-220e-4fc5-8db5-e8a228dc0e1d@linaro.org>
-Content-Language: en-US
-In-Reply-To: <3c37af9a-220e-4fc5-8db5-e8a228dc0e1d@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: CAS1.indiv.local (172.16.1.1) To DAG11EX2.indiv.local
- (172.16.2.112)
-DKIM-Signature: v=1; a=rsa-sha256; d=aliel.fr; s=ovhex24454-selector1;
- c=relaxed/relaxed; t=1797892182; h=from:to:subject:date;
- bh=OtnAaM+WvoXIDR2Vmn7TfpXsfLugw4bB7nZcjXEzx88=;
- b=GEadZxuMk32toQmwRBPfMSD+kBe1mdQ5i64sNg43iREmmQveM4DVPtDE6O83QGi+ZWNNJbVUKzq8tA+xCkK4j7B2/HvnA3HQnJweHQS8l3Kc3Z2nI/bSnZsbPNJ5dtAyL7BD2lIdRlQS+Uxc8cnDnHOywu2qdFq3drC6wL0b9j6+ULwv4rdS5wXsc1nteLO0nVKxK9gErLWcvDDLHOsew6VcqkJGCJ5E5iA/cnjYxO71suwtBU0UlnTIi4Lj/8zTNgVd8hpKM9dBblTZXdkw/sP+nP3Gyk45HTU6vV9bfZMryZDRpAgiKe2JUvZBihckgGyQKo9OVxUzez3SvuYCUQ==
-x-ovh-tracer-id: 12130445596793245036
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTFas81Bv4eovNunLCRFcQXoNrVJHDp7LEz21k/RslaqMnWDhnEkyU8QdYN9wiMlQrZ9RDLOQewAaHgbj4y13beO+J0qMS0XCZqgqQpfOdxdQU0eZILa3S4Qq/dOFii+wG5qOpbRUtQYzrUa/T3I8cdnC9ZGDnQPxHhiLwljLjQRKzS4E/MiDz8TyAlnk+ZWd8jpTpw7TMTVYwOoBtsulYck20/cbk0ne7NnpY0yOuDOXZgGp46+lSQimS0n0PHdTU4PADtVV1fWUVRBsVKF2uOSKPwKRq6HU6KVl97J7CJEf4PC+agRp04y6pvfc9nT1bhYDHAUGVQY5w3xeBURk/xPnPUGjHFnDayPkBbSydd4PQyT3eXXdJCnpTgetbhvYrMkiHFgIx+aJlO5DcFl1rmDx/GLUlp7aGPmvlFZujl+ZqQ5AwEiBPkrjL4moosMmyJLlV6z8k6pLQewtrOXM36hPokLDLJn2ktAuLOiV2sWSlpCDhqf6jOGimJZYI7HXKGXuOnm7jXhtnfaVDagVyvmDFtbQvjrorL90+6sJ6irylSJRKzyMkggz5eevQ1sEFjQ6XZoVhdEozlPZ6M6GqpTqO6QA8tPa3XDDB/wD300DkPP8Blbp+b5cl3w92k/WxuWybpp4erIo+z+P2GG1MI/GyxZ6LCL9Rr8beEis4Plew
 
-On 12/17/26 09:48, Neil Armstrong wrote:
-> On 12/16/26 16:46, Lucas Tanure wrote:
->> Hi Neil,
->>
->> On 12/14/26 09:51, Neil Armstrong wrote:
->>> It would be better to reuse the current drm/meson by making it more
->>> modular, try to move the current GX/G12 code into callbacks and
->>> implement
->>> the T7 with this.
->>
->> OK, I will do that. I compared the registers: of the 81 VPU registers in
->> the T7 driver that meson_registers.h also defines, 79 have the same
->> address as on G12A. Only the two OSD scaler control registers moved. So
->> most of the T7 VPU code is already in drm/meson, and the T7 part becomes
->> small: the encoder routing through the secure monitor, the per-OSD
->> colour matrix, the OSD blend and scaler setup, and the video clocks
->> through CCF.
->>
->> My plan:
->> 1. A refactor with no functional change: a per-SoC ops structure in the
->> =C2=A0=C2=A0=C2=A0 match data replaces the meson_vpu_is_compatible() che=
-cks in the
->> =C2=A0=C2=A0=C2=A0 plane, CRTC, VIU, VPP and HDMI encoder code. I can te=
-st G12 on a VIM3
->> =C2=A0=C2=A0=C2=A0 (G12B). I have no GX board, so I would need help to t=
-est GXBB, GXL
->> =C2=A0=C2=A0=C2=A0 and GXM.
->> 2. T7 VPU support as one more set of callbacks.
->=20
-> Great plan
->=20
->>
->> I would base this on Ronald's CCF series, because it also changes
->> meson_drv.c, meson_vclk.c and the VPU binding. Is that fine with you, or
->> should I wait until it is merged?
->=20
-> Sync with Ronald, it's fine to rebase on pending patches
->=20
->>
->>> Separate nodes, as today for GX/G12.
->>
->> OK. The T7 HDMI transmitter becomes its own node and a drm_bridge driver
->> (DRM_BRIDGE_OP_HDMI), linked to VPU port 1 and to an hdmi-connector
->> node. The HDMI PLL and video clock setup stays on the VPU side, as
->> meson_encoder_hdmi does today.
->>
->> Other changes for the next version:
->> - The T7 HDMI TX PHY has its own register block in the analog control
->> =C2=A0=C2=A0 area, accessed by MMIO, so I would keep it as a separate PH=
-Y driver.
->> =C2=A0=C2=A0 If you and Martin prefer it inside phy-meson-hdmi-tx.c once=
- Ronald's
->> =C2=A0=C2=A0 series lands, I can move it there.
->=20
-> OK for a separate phy if it doesn't duplicate too much code
->=20
+Hibernation hangs hard if a USB device is connected while the image
+memory is being preallocated. The last messages on the console are:
 
-@Lucas,
+  PM: hibernation: Preallocating image memory
+  usb 1-2: new full-speed USB device number 5 using xhci_hcd
+  usb 1-2: PM: parent usb1 should not be sleeping
+  PM: hibernation: Allocated 4799091 pages for snapshot
+  Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+  printk: Suspending console(s) (use no_console_suspend to debug)
 
-I think it should be an anactrl syscon for S4/T7 PHYs.
+Nothing is reported afterwards, because the hung task detector is
+disabled during hibernation.
 
+Commit 3855941f1e40 ("PM: sleep: Use complete() in
+device_pm_sleep_init()") made the initial state of power.completion
+satisfy only one waiter, on the grounds that dpm_clear_async_state()
+reinitializes it before every transition. This is not the case for
+devices added after dpm_prepare(). They are put on dpm_list, while the
+suspend phases only walk the lists of devices that have been prepared, so
+their completion is neither reinitialized nor completed. The parent waits
+for all of its children in each phase: it consumes the only token in
+dpm_suspend() and then blocks forever in dpm_suspend_late().
 
-@Neil,
+This used to be hard to hit, but since commit 783c81098445 ("PM:
+hibernate: call preallocate_image() after freeze prepare") and commit
+41112a787f91 ("PM: hibernate: Freeze kernel threads after image
+preallocation") the image memory is preallocated after dpm_prepare() and
+with kernel threads still running. That takes about 3 seconds on the
+affected machine, during which the USB hub workqueue can add devices.
 
-For v7 can I send something similar to v5 [0] but with a reg on DT
-binding. So it would keep consistency from meson8 to newer SoCs.
+Call complete_all() from device_pm_add(), so that nobody blocks on a
+device which is not handled by the transition in progress. The next
+transition reinitializes the completion as usual. Unlike
+device_pm_sleep_init(), device_pm_add() acquires a mutex, so it is never
+called from atomic context, and the issue addressed by commit
+3855941f1e40 does not come back.
 
-[0]
-https://lore.kernel.org/all/20261127-meson-drm-create-hdmitx-phy-v5-0-88c43=
-eb95468@aliel.fr/
+The root cause analysis, the fix and this changelog were produced with
+the help of an AI assistant (Claude Code). The reproduction and the
+testing were done by hand on real hardware.
 
->> - The clock patches (HDMI PLL fix, video, VPU and HDMI TX clocks) go to
->> =C2=A0=C2=A0 their own series. My vid-pll-div patch does the same as Ron=
-ald's
->> =C2=A0=C2=A0 03/18, so I drop it and use his.
->> - The cursor plane comes later, as a separate patch.
->=20
-> I merged a patchset adding OSD2 for G12 on drm-misc-nect which can be
-> used as cursor plane,
-> base your code on this tree.
->=20
-> Neil
->=20
->>
->> Thanks,
->> Lucas
->=20
+Fixes: 3855941f1e40 ("PM: sleep: Use complete() in device_pm_sleep_init()")
+Link: https://lore.kernel.org/all/20260829094750.574649-1-mdawid@gmail.com/
+Cc: stable@vger.kernel.org # 6.18+
+Signed-off-by: Oleksii Voronov <alex0plays007@gmail.com>
+---
+How to reproduce: write "test_resume" to /sys/power/disk, start hibernation
+and replug any USB device while "Preallocating image memory" is the last
+message (visible with netconsole). Test results, counting only the attempts
+in which the device was disconnected and connected again in that window:
 
+  v7.4                                                  1 of 1 hung
+  v7.3.9 (1 vanilla, 4 with the CachyOS patches)        5 of 5 hung
+  v7.4 + this patch                                     0 of 6 hung
+  v7.3.9 (distribution build), /sys/power/pm_async = 0  0 of 3 hung
+  v7.3.9, 41112a787f91 and 783c81098445 reverted        0 of 9 hung
+  v6.18.68 (distribution build)                         0 of 6 hung
 
---=20
-Best regards,
-Ronald
+Two of the v7.3.9 hangs were not provoked: a USB UPS (0665:5161) dropped off
+the bus and came back by itself while the machine was hibernating.
+
+I could not get a stack trace of the blocked task, so the place where it
+blocks is derived from the code and from the effect of the patch.
+
+The link above is a report of the same commit breaking s2idle on 6.12.y. It
+was reverted from 6.12.y and older, but 6.18 and newer still have it.
+
+ drivers/base/power/main.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/drivers/base/power/main.c b/drivers/base/power/main.c
+index 88a31e09e..5d6ce0d0f 100644
+--- a/drivers/base/power/main.c
++++ b/drivers/base/power/main.c
+@@ -153,6 +153,11 @@ void device_pm_add(struct device *dev)
+ 	pr_debug("Adding info for %s:%s\n",
+ 		 dev->bus ? dev->bus->name : "No Bus", dev_name(dev));
+ 	device_pm_check_callbacks(dev);
++	/*
++	 * A device added after dpm_prepare() is not handled by the transition
++	 * in progress, but its parent may still wait for it in every phase.
++	 */
++	complete_all(&dev->power.completion);
+ 	mutex_lock(&dpm_list_mtx);
+ 	if (dev->parent && dev->parent->power.is_prepared)
+ 		dev_warn(dev, "parent %s should not be sleeping\n",
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+2.56.1
+
