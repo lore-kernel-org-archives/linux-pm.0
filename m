@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873811;
-	b=CSd8NnGh+qX8u0i97yTqaVSJxraO4swan6qOigJLs6vSdPD3TRYL24N9/vSI13NBA9AO
-	 vjoyZYsi0wGxXQWEJqsdrbwy8/ncsPWWTmiiCPdOvELRp4Rdokj4ShLFJgnHwd0ETT4mP
-	 WkxnUIavfIJ8sA+4dBwuNI0VsMrZxYNEf87GjNalJnj+PnRIvvQlMErpZzxeI0ift8+5y
-	 ha2pqzRLnWub7Gzj++eLxlJC0n7nMhoAKJOaqsUIo34Kvgj65A9IBnVNS3mxfFseCJ7eH
-	 /Jomkcw83Op3AB96SDHmJU6iJDQ9s37vNyZvjyWLjZTayYYlermxLNUQ7BFUD4OBt+w==
+	t=1797873984;
+	b=nZZmOIC5gZ11XgQ79zmj3LqVSIMaQ49ZMdyxfM4qP/p4+Jwb1qEQay1rHdMO6Gjak98/
+	 oHXBQxykHlCVHqv1sXcT+1sEMXMEQ6rZ09MR3SXcUdgOkn74Pv7Y/tzrOb+de67AhaC6C
+	 Rb7iduo7BJa9rZzklBEZ/q+5NY8Avem5OZeRFksrTM9lxJonr9bp4cXFQQepIvVXNIW7W
+	 rqVzqCZVv7CbKiFfhYYXEV4JQXPLneYXTWuYWCby5xF/Edq4z/yKyjfwiZXrpAkyxTfRh
+	 E56GoLec5uGp7wt+5FqqwythwRZY3x1aHjNnn6KTbGfb/J6vJs5AXOd5l93x33dKIiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873811;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873984;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=5NaeowHEUsn4DRoGbJBWUruDeqbGofV9dJcnQ7nymRM=;
-	b=O2X4Vb+hfpjdkOqV/Y8Exb+cRrs6wmNxOJnFGNr5+CVz8z9584S1l+pRa4gtVfSqqzlO
-	 WXnbdE9gvpzbvkIJFhSl1qTOExxTIFoJuIHcmMVRbc921wCxCNiFtCBtqYBNESeMdVVvf
-	 TpZB/V0xfQT0SRKWJuaM2XtNOAIx6QsTyIApUAFPzSD9GLBhH8mPrZt6GmU2UbquBc44M
-	 GDafv3bi2awYqbwHtMBO8J8A9Ucvwel0fIloyoYq2HsE8DBHK1S0EZxNNjBruasTcNvHu
-	 twKDda1i9PGr8+Khagk2ibqPL8POplMfzCg5RRDF2LHZA2Enn9kxBpxVHt/wZUzlYqQ==
+	bh=EYlwnotWesQytmZXJrezT+DGrSSFxkajRRnnWG8P/Nk=;
+	b=gLnQsjmArJUQseIopBL3fKGh8esoeTi63V9PdosuumJfBFPzrpT5ddYgR3bQTy/bFaUy
+	 QLpBHI0M9bS/V07v6kOjvB9LFSGXI36+rMkJ6Fjw0xZ0J96rNJoEfX3lLsK6kWEoxKvEL
+	 QsvqZfPbe4EHG6mF5jbJXO2g02/TyBBqlrBmujCKwsJMbDWv5cylWb40xZmsVldABsc6j
+	 CaHJS4MmK01Fx0jrK0Bk1+XicC80D007Dld4JIJ9My2FF3KK5OrLTNozK1z5DX2yW5jqN
+	 3ES6oX+h47eUnxuQS+0e0W2RdPajXBdoSKO7RjkQItv236pc/JAlWkZOxnXs9N8PSGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0g5FI87;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ggASq9xE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0845F60839CB;
-	Mon, 21 Dec 2026 17:23:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D168A606AF0C;
+	Mon, 21 Dec 2026 17:26:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0g5FI87
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AAB21F000DB;
-	Mon, 21 Dec 2026 17:23:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ggASq9xE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDEC11F000D9;
+	Mon, 21 Dec 2026 17:26:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873810;
-	bh=5NaeowHEUsn4DRoGbJBWUruDeqbGofV9dJcnQ7nymRM=;
+	s=k20260515; t=1797873984;
+	bh=EYlwnotWesQytmZXJrezT+DGrSSFxkajRRnnWG8P/Nk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=V0g5FI87lqA2M1Xw+oGbA4IqwaugR2TxpFC1HIQAPM+6/msz9aTUmVsLlnmEtj5CJ
-	 Tp+QC/9iAh7dgIoa7Gsy3El91foRo10HGvW5uEo7KPkZS0NUU2QB9LgtnxSVnuPWYt
-	 irbvVScZ2kE/Ytzy74t9awMVBrIAyfBoUUAEm8ed0vDcFjd+34oRkMZdZILiGW3DJU
-	 a6aPUy/oC4H+yTdL+IMNL/aK6FHAbLuw8n/02AzvUmsOTs0nHfb+07XF2HcucO0IgO
-	 U61WjCCccmRou6DsJvo4xptW36tNCZzY35L0sxNNGHjFKfbAVBXWg3EcOwSNHKwlpN
-	 zCYghXm3t0WVg==
+	b=ggASq9xEw6lrrrRTG6azi7YK1B08bhO879b+jN7M3l+4Ab0A1NQvT2Zfop08+LxE9
+	 FGxSidqHFb1VbKjFTEBGUUK3Ba8/s3PxHtFTWgfpNTRDR3wH30A10iHt5zH+x2LLkx
+	 31Y9QvD4xHvxpeQP2i6T74B2VgS5KGlPPjOkldSVntjOy0I9xDlc8KfidpJxlXZZZA
+	 SU61Xr37grw6Ttp7M9OB9RQymBwZv9qoj+CQDEE3WWZBRApHwQ798aFFI2UWxHNEMz
+	 aTsQ38UhluR/qUhgDv4vLe3TH9DxEGQuhAttDmjBn6wBnhU/9s1u2ikEvuyd7auQSg
+	 waRvhP9URK+9A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Breno Rodrigues Alves <breno3011alves@gmail.com>,
-	Georgi Djakov <djakov@kernel.org>,
+Cc: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
 	Sasha Levin <sashal@kernel.org>,
+	sre@kernel.org,
 	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] interconnect: mediatek: fix Makefile typo for mt8196
-Date: Mon, 21 Dec 2026 11:54:09 -0500
-Message-ID: <20261221171316.1184659-334-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] power: supply: Fix power limit documentation
+Date: Mon, 21 Dec 2026 11:55:34 -0500
+Message-ID: <20261221171316.1184659-419-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,185 +70,299 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Breno Rodrigues Alves <breno3011alves@gmail.com>
+From: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
 
-[ Upstream commit 0fd42eec3e7f8cbb94eee72879c5dc56f8c3504e ]
+[ Upstream commit 23a00d8fb0452a4b182f4fea01e244f47758f4ee ]
 
-Correct a copy-paste typo in the MediaTek interconnect Makefile that
-mapped mt8196.o to CONFIG_INTERCONNECT_MTK_MT8195 instead of MT8196.
+The documentation for the input current and voltage limits recommends
+using those properties for problems that can be solved using a power
+limit. This contradicts the recommendation to prefer input_power_limit
+for such cases.
 
-Assisted-by: OpenCode AI
-Signed-off-by: Breno Rodrigues Alves <breno3011alves@gmail.com>
-Link: https://patch.msgid.link/20260905140113.21638-1-breno3011alves@gmail.com
-Signed-off-by: Georgi Djakov <djakov@kernel.org>
+Similarly, the input_power_limit documentation recommends using the
+current or voltage limits for problems that can be solved with a power
+limit, which conveys the opposite of the intended meaning.
+
+Fix the wording to clarify that input_power_limit should be preferred
+whenever a power limit can address the problem, while current or
+voltage limits should be used when it cannot.
+
+Signed-off-by: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260821153949.2914201-1-daniel.lezcano@oss.qualcomm.com
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checks are done. This is a one-line build fix, it applies cleanly to
-v7.3.6, and the verdict is YES.
+**Backport `23a00d8fb045` to the checked-out v7.3.6 tree.** Its ABI
+documentation tells readers to prefer `input_power_limit`, then directs
+them to current or voltage limits in the very cases where a power limit
+works. The patch corrects all three descriptions. It applies cleanly,
+and I verified that the resulting entries match upstream byte for byte.
+[Local ABI documentation](/home/sasha/linux-
+cve/Documentation/ABI/testing/sysfs-class-power:595)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject:** subsystem `interconnect: mediatek`; verb "fix"; it
-  corrects which Kconfig symbol builds `mt8196.o`.
-- **1.2 Tags:** `Assisted-by: OpenCode AI`, author's SoB (Breno
-  Rodrigues Alves), `Link:` to the patch, and the maintainer's SoB
-  (Georgi Djakov). There is no Reported-by, Tested-by, Reviewed-by,
-  Fixes: or Cc: stable.
-- **1.3 Body:** a copy-paste typo tied `mt8196.o` to
-  `CONFIG_INTERCONNECT_MTK_MT8195`. No crash or other symptom is
-  described.
-- **1.4 Hidden fix?** No. It openly calls itself a build/Kconfig fix.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `power: supply`. Action `Fix`. The stated
+intent is to correct the guidance for choosing an input limit. |
+| 1.2 Tags | `Signed-off-by: Daniel Lezcano
+<daniel.lezcano@oss.qualcomm.com>`, `Link:` to the original submission,
+and `Signed-off-by: Sebastian Reichel
+<sebastian.reichel@collabora.com>`. These are the complete commit
+trailers. [Original submission](https://patch.msgid.link/20260821153949.
+2914201-1-daniel.lezcano@oss.qualcomm.com) |
+| 1.3 Body | The author identifies a missing negation in all three
+descriptions. The symptom is contradictory advice to readers. The
+message identifies neither an affected release nor a runtime incident. |
+| 1.4 Hidden fix | The subject describes the fix directly. The missing
+word reverses the criterion for choosing a control. |
 
-## Phase 2: Diff
+### Phase 2 — Diff analysis
 
-- **2.1** One line changed in `drivers/interconnect/mediatek/Makefile`.
-  No C code changes.
-- **2.2** Before: `mt8196.o` is built only when
-  `CONFIG_INTERCONNECT_MTK_MT8195` is set. After: it is built only when
-  `CONFIG_INTERCONNECT_MTK_MT8196` is set.
-- **2.3** This is a build-system logic error with two effects:
-  - Setting `INTERCONNECT_MTK_MT8196=y/m` alone silently builds nothing.
-    MT8196 boards then have no EMI interconnect provider, so their
-    interconnect consumers can't probe.
-  - Setting MT8195 builds the MT8196 driver even when the user didn't
-    select it.
-- **2.4** The fix is obviously correct: the Kconfig defines `config
-  INTERCONNECT_MTK_MT8196` (Kconfig:31), which nothing used until now.
-  One possible regression: a stable config that sets MT8195 but not
-  MT8196 would stop getting `mt8196.ko`. That only affects configs that
-  were relying on the bug.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `Documentation/ABI/testing/sysfs-class-
+power`, with 5 lines added and 5 removed across three hunks. The word
+diff consists of three insertions of `not`. |
+| 2.2 Before and after | **Current:** the fallback changes from problems
+a power limit *can* solve to those it *cannot* solve. **Voltage:** the
+same correction applies to the voltage fallback. **Power:** its own
+entry now reserves current or voltage limits for problems a power limit
+cannot solve. |
+| 2.3 Mechanism | This is a logic error in user-facing prose. The old
+condition contradicts the preference stated in the same entries. |
+| 2.4 Quality | Each hunk corrects one occurrence of the same error. The
+patch touches only description text, so its scope and regression risk
+are both small. |
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **3.1 Blame:** line 6 comes from ce69a970390ce ("interconnect:
-  mediatek: Add support for MediaTek MT8196 EMI ICC"). That commit is in
-  v7.0 (`merge-base --is-ancestor` passed), so the typo has been in
-  every release since then, including this tree.
-- **3.2** No Fixes: tag. The implicit target is ce69a970390ce, which is
-  present here.
-- **3.3** Recent history of `drivers/interconnect/mediatek/` is
-  995832b2cebe6, 6ffd02b82243d, 510f8214440c5 and ce69a970390ce. None of
-  them touch the Makefile line, and the fix needs no prerequisites.
-- **3.4** The author is an outside contributor. The patch went in
-  through the interconnect maintainer's tree.
-- **3.5** The fix stands alone. The other two patches in its series
-  touch different files.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | All five affected local lines trace to `a4496d52b343`,
+*power: supply: add input power and voltage limit properties*. It first
+appeared in the v5.3 release cycle and is an ancestor of local `HEAD`. |
+| 3.2 Origin | The candidate has no `Fixes:` trailer. Blame identified
+the introducing commit independently. Its message explains the
+distinction: power is the usual thermal-management constraint, while
+voltage itself matters on some regulators. Its diff introduced all three
+contradictory passages. |
+| 3.3 File history | Nearby upstream edits documented `load_switch` and
+revised the `Long Life` description. Local history includes changes to
+battery chemistry and USB types. These edits concern other entries. |
+| 3.4 Author | The path-limited author history shows an earlier driver
+change by Daniel Lezcano, `3d4e1bad7804b`, involving thermal-zone
+access. The listed power-supply maintainer is Sebastian Reichel, who
+reviewed this correction. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:21775) |
+| 3.5 Prerequisites | The patch needs only the three existing
+descriptions. The local applicability test confirmed it stands alone. |
 
-## Phase 4: Mailing list
+### Phase 4 — Mailing-list evidence
 
-- **4.1** `b4 dig -a` shows many revisions on 2026-09-05; v11 1/3
-  (`20260905140113.21638-1-breno3011alves@gmail.com`) is the one that
-  was applied.
-- **4.2** The only reply in the thread is from sashiko-bot ("found no
-  issues"). There were no NAKs and no human review comments.
-- **4.3** No bug report exists.
-- **4.4** The series is v11 1/3. Patch 2/3 fixes the same kind of typo
-  in regulator mtk-spmi; patch 3/3 is an unrelated dvb-core change. This
-  patch doesn't depend on either.
-- **4.5** I didn't search for any stable-list discussion; the thread
-  itself has no stable nomination.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig` matched the submission by exact patch ID and
+found one revision, v1. Reichel wrote “Patch LGTM.” His only question
+concerned Lezcano signing twice with different addresses. Lezcano
+confirmed the duplicate was accidental. The thread contained no
+technical objection or stable nomination. [Maintainer
+review](https://lore.kernel.org/all/aqHQPhfxUkJlQJmv@venus/) · [Author’s
+reply](https://lore.kernel.org/all/b84c1dac-3774-4d17-a1cd-
+90323c7faced@oss.qualcomm.com/) |
+| 4.2 Recipients | `b4 dig -w` identified Reichel, Lezcano at both
+addresses, `linux-pm`, and `linux-kernel`. Reichel’s reply verifies that
+the maintainer reviewed the wording. |
+| 4.3 Bug report | The commit link leads to the submission. The four-
+message thread documents the contradiction and gives no field incident
+or affected-user count. [Original thread](https://lore.kernel.org/all/20
+260821153949.2914201-1-daniel.lezcano@oss.qualcomm.com/) |
+| 4.4 Series | The maintainer’s closing message identifies the patch as
+`1/1` and gives the exact candidate SHA. [Maintainer follow-up](https://
+lore.kernel.org/all/179113599813.190565.1879048790781384569.b4-ty@b4/) |
+| 4.5 Stable discussion | Searches of the stable archive by subject and
+by the distinctive erroneous wording both returned “No results found.” |
 
-## Phase 5: Semantics
+### Phase 5 — Code semantics
 
-- **5.1–5.3** No functions are modified. The object being gated,
-  `mt8196.c`, registers the platform driver `emi-icc-mt8196` (compatible
-  `mediatek,mt8196-emi`), which probes through `mtk_emi_icc_probe`.
-- **5.4** The EMI node is a DT child of the DVFSRC node, which `mtk-
-  dvfsrc.c` populates with `devm_of_platform_populate` (line 690).
-  Neither this tree nor mainline has an MT8196 board DTS (only
-  `mt8196-gce.h` and `mt8196-pinfunc.h`), so the affected users are
-  those booting downstream DTs.
-- **5.5** The sibling patch 2/3 shows the same copy-paste mistake
-  elsewhere.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The diff modifies three ABI descriptions and zero
+functions. |
+| 5.2 Callers | Inapplicable to description text. |
+| 5.3 Callees | Inapplicable for the same reason. |
+| 5.4 Reachability | A reader encounters the defect when consulting the
+ABI. All three named properties exist in the local power-supply sysfs
+attribute table. [Attribute definitions](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_sysfs.c:197) |
+| 5.5 Similar patterns | A search of the ABI file and
+`Documentation/power` found the reversed recommendation in precisely the
+three entries covered by the patch. |
 
-## Phase 6: Local tree
+### Phase 6 — Local applicability
 
-- **6.1** The tree is v7.3.6, and the typo is present verbatim in its
-  Makefile.
-- **6.2** `git apply --check` of upstream 0fd42eec3e7f8 succeeds
-  cleanly.
-- **6.3** No fix for this is in the tree yet.
+| Step | Record: |
+|---|---|
+| 6.1 Presence | Local `HEAD` is `1a0388846138`, tagged `v7.3.6`. The
+incorrect advice is present at lines 603–604, 621–622, and 636.
+[Current](/home/sasha/linux-cve/Documentation/ABI/testing/sysfs-class-
+power:603) · [Voltage](/home/sasha/linux-
+cve/Documentation/ABI/testing/sysfs-class-power:621) ·
+[Power](/home/sasha/linux-cve/Documentation/ABI/testing/sysfs-class-
+power:636) |
+| 6.2 Application | `git apply --check --verbose` accepted all three
+hunks at a 29-line offset. I also applied the patch to a temporary copy
+of the local file and compared each complete corrected entry with
+upstream. All three matched exactly. |
+| 6.3 Equivalent fix | The local entries still contain the original
+error. The path-limited history search found the introducing commit and
+no equivalent correction. |
 
-## Phase 7: Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1** MediaTek interconnect driver: peripheral, SoC-specific.
-- **7.2** Moderately active.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** — the file documents the power-supply
+class ABI. This particular defect affects guidance for three charging
+controls. |
+| 7.2 Activity | The last 20 local commits under `drivers/power/supply/`
+include recent charger, battery-reporting, and error-handling fixes.
+Blame establishes that the wording itself dates to 2019. |
 
-## Phase 8: Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1** Affects anyone building for MT8196 (ARM64 MediaTek, for
-  example downstream Chromebook kernels).
-- **8.2** Triggered by configuration alone: anyone who sets the MT8196
-  option without the MT8195 one is hit every time.
-- **8.3** The driver is missing, so DVFSRC bandwidth voting is
-  unavailable and interconnect consumers may defer probing. Severity is
-  MEDIUM, a functional/build correctness problem rather than a crash.
-- **8.4** Benefit is moderate, risk is minimal: one Makefile line and no
-  code. The only downside is the config corner case described in 2.4.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Readers choosing among input power, current, and
+voltage limits for a power supply. |
+| 8.2 Trigger | Consulting the affected descriptions exposes the
+contradiction. Reading it requires no privileged operation or particular
+timing. How often anyone acted on the advice is unverified. |
+| 8.3 Severity | **LOW.** The demonstrated failure is incorrect
+configuration guidance. The submission and discussion document no crash,
+corruption, or hardware failure attributable to it. |
+| 8.4 Trade-off | **Modest benefit, negligible regression risk.** Stable
+users gain a consistent rule for choosing an existing control. The
+entire semantic change is three words in the ABI reference. |
 
-## Phase 9: Synthesis
+### Phase 9 — Synthesis
 
-**For:** it's a real build/Kconfig bug in code present since v7.0, the
-fix is trivially verifiable, it's one line, and it applies cleanly.
-Makefile and Kconfig build fixes are an accepted stable exception.
+**9.1 Record:** The local defect, the original design rationale,
+maintainer review, and clean application favor backporting. The limiting
+factor is severity. Downstream misconfiguration and its frequency are
+unverified and carry no weight in the verdict.
 
-**Against:** there is no in-tree MT8196 board DTS, there is no human
-review beyond the maintainer applying it, and a config that only enabled
-MT8195 would lose `mt8196.ko`.
+**9.2 Record:** The six requested criteria evaluate as follows. The
+local stable rules distinguish changes with concrete user benefit from
+trivial edits. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**Stable rules checklist:**
-1. Obviously correct: PASS. Symbol name is fixed to match the Kconfig
-   entry.
-2. Real bug: PASS. The Kconfig option has no effect in this tree.
-3. Important: PASS, borderline. A broken config option prevents driver
-   use.
-4. Small: PASS. One line.
-5. No new features: PASS.
-6. Applies to this tree: PASS. Clean apply confirmed.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The new condition matches the
+introducing commit’s rationale. All three corrected local entries passed
+comparison with upstream. |
+| Fixes a real user-facing bug | PASS | The published instructions give
+conflicting directions for the same choice. |
+| Fixes a serious runtime issue | FAIL | The verified impact is low-
+severity documentation error. |
+| Small and contained | PASS | One documentation file, `+5/−5`, three
+inserted words. |
+| Introduces no feature or API | PASS | Only the descriptions of
+existing properties change. |
+| Applies to this tree | PASS | All three hunks applied without
+adjustment. |
 
-**Exception category:** build fix (Kconfig/Makefile).
+**9.3 Record:** The requested documentation-fix exception applies.
+Correcting the condition changes which control the reference advises
+readers to use.
 
-## Verification
-- [Phase 1] Read the upstream commit 0fd42eec3e7f8 message: the tags are
-  as listed above.
-- [Phase 2] Read the local Makefile and Kconfig: `mt8196.o` is gated by
-  MT8195, and `INTERCONNECT_MTK_MT8196` is defined at Kconfig:31.
-- [Phase 3] `git blame -L 6,6`: the line comes from ce69a970390ce, which
-  is an ancestor of v7.0.
-- [Phase 3] `git log -- drivers/interconnect/mediatek/`: no intervening
-  change to the Makefile line.
-- [Phase 4] `b4 dig -a`: v11 1/3 is the applied version. The thread mbox
-  has only a sashiko-bot "no issues" reply and no NAKs.
-- [Phase 5] Read `mt8196.c`: driver `emi-icc-mt8196` with compatible
-  `mediatek,mt8196-emi`; `mtk-dvfsrc.c:690` populates children.
-- [Phase 5] `git ls-tree` on local and origin/master DTS: no MT8196
-  board `.dts`.
-- [Phase 6] `git describe HEAD`: v7.3.6. `git apply --check` of the
-  upstream patch: clean.
-- UNVERIFIED: whether any distro config sets MT8195 without MT8196 and
-  so relies on the bug.
+**9.4 Record:** Backport the standalone correction to v7.3.6. Its user
+benefit is directly visible in this checkout, and the verified patch
+requires no adaptation.
 
-The fix is a one-line build fix to a Kconfig symbol that has had no
-effect in this tree since v7.0, with essentially no regression risk.
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, `git describe HEAD`, `HEAD` SHA, and
+Makefile version. The matching project had no memory index. A path-
+limited search on local `master` returned no match. The same search on
+`v7.4-rc1` located the candidate. `git show` and trailer parsing
+verified the subject, body, authorship, and all three trailers. |
+| 2 | Inspected the parent and resulting ABI entries, three-hunk diff,
+`--numstat`, and word diff. `git show --check` passed. |
+| 3 | Blamed all five local lines and read the introducing commit and
+diff. Ancestry checks placed it outside v5.2 and in v5.3-rc1, v5.3, and
+local `HEAD`. Reviewed path-limited file, author, and property history
+and checked `MAINTAINERS`. |
+| 4 | Ran `b4 dig` in match, revision, recipient, and mbox modes and
+read all four messages. The web reader failed to open lore directly.
+Direct HTTP retrieval succeeded, including the linked submission and the
+archive searches. Both stable searches explicitly reported zero matches.
+A control search verified the archive was responding. |
+| 5 | Semcode was unavailable. Used the diff and `git grep` to check
+modified functions, property enums, sysfs attributes, and occurrences of
+the erroneous wording. |
+| 6 | Inspected numbered local entries, file history, differences from
+the upstream parent, and candidate ancestry. Ran the clean-apply check
+and isolated application. An initial word-comparison script mishandled
+punctuation. A corrected token diff verified exactly three insertions of
+`not`, and all three byte comparisons passed. The checkout file has no
+diff from `HEAD`. |
+| 7 | Checked the maintainer entry and the latest 20 local power-supply
+driver commits to establish ownership and activity. |
+| 8 | Assessed audience, trigger, severity, and risk against the local
+descriptions, full patch, and retrieved discussion. **Unverified:**
+downstream incidents and affected-user count. |
+| 9 | Read the checkout’s stable rules, verified candidate ancestry in
+`origin/master`, and applied the requested documentation exception to
+the verified local change. |
 
 **YES**
 
- drivers/interconnect/mediatek/Makefile | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ Documentation/ABI/testing/sysfs-class-power | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/interconnect/mediatek/Makefile b/drivers/interconnect/mediatek/Makefile
-index 6bd656668f5d8..64170ab163ff7 100644
---- a/drivers/interconnect/mediatek/Makefile
-+++ b/drivers/interconnect/mediatek/Makefile
-@@ -3,4 +3,4 @@
- obj-$(CONFIG_INTERCONNECT_MTK_DVFSRC_EMI) += icc-emi.o
- obj-$(CONFIG_INTERCONNECT_MTK_MT8183) += mt8183.o
- obj-$(CONFIG_INTERCONNECT_MTK_MT8195) += mt8195.o
--obj-$(CONFIG_INTERCONNECT_MTK_MT8195) += mt8196.o
-+obj-$(CONFIG_INTERCONNECT_MTK_MT8196) += mt8196.o
+diff --git a/Documentation/ABI/testing/sysfs-class-power b/Documentation/ABI/testing/sysfs-class-power
+index 5641f1fd5fd6f..f73c50a019318 100644
+--- a/Documentation/ABI/testing/sysfs-class-power
++++ b/Documentation/ABI/testing/sysfs-class-power
+@@ -600,8 +600,8 @@ Description:
+ 		supply. Normally this is configured based on the type of
+ 		connection made (e.g. A configured SDP should output a maximum
+ 		of 500mA so the input current limit is set to the same value).
+-		Use preferably input_power_limit, and for problems that can be
+-		solved using power limit use input_current_limit.
++		Use preferably input_power_limit, and for problems that can not
++		be solved using power limit use input_current_limit.
+ 
+ 		Access: Read, Write
+ 
+@@ -618,8 +618,8 @@ Description:
+ 		input power to 5V when the screen is on to meet Google's skin
+ 		temperature targets). Note that this feature should not be
+ 		used for safety critical things.
+-		Use preferably input_power_limit, and for problems that can be
+-		solved using power limit use input_voltage_limit.
++		Use preferably input_power_limit, and for problems that can not
++		be solved using power limit use input_voltage_limit.
+ 
+ 		Access: Read, Write
+ 
+@@ -633,7 +633,7 @@ Description:
+ 		in the supply. Normally this is configured based on
+ 		system-level knowledge or user input. Use preferably this
+ 		feature to limit the incoming power and use current/voltage
+-		limit only for problems that can be solved using power limit.
++		limit only for problems that can not be solved using power limit.
+ 
+ 		Access: Read, Write
+ 
 -- 
 2.53.0
 
