@@ -1,49 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875856;
-	b=wphlANd9V9LJbz6eJdZo4RDNIKspyttachEiBfQM3QVKHRMRcfnhB3vQWHk+JuyneYLN
-	 sDN49KtteVCSefWaDXOdGSLDpxynHiMPObkkTf/SAkTDN8QZ9w/FS0Jt8S4kCWP15viKo
-	 mPXa6dbFMzBz7jPO33etB/byP6bs/BnCIj8Klj81fXh0/9tW3AU09a5Wb7Qn9Ze7OyqYc
-	 o97pSmSyrGO3IBVdFQmEPuO4OinIjgH/AsgsWpNpC/kW0s4tRr8U1KJGioT8BT+4P7mPn
-	 ocZZHUjSXJXkURKwJDRE/2mjM9kPLd0P9rEVRfw/4Ab134S7x+JxqO0GdhguOzVsybw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875856;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ELMxyBApLQZfgopM0XKG010lsr33nFbuPRieXkCNpqg=;
-	b=UEtLSn7D7nuaQ/eGq34waZ/wxnYRmCir/uNLvDGJs3p+aLotpY10zGigGdTOFH0YdNbo
-	 DYXKIQZwYLkET19RHNfP2yQn7ZL68vZh6uxc25zEycivq4E1IczI0TS3kqwZEQMh/tIM2
-	 A3Aq57YqZOvPmctSyq6zA1K2F7fd8/YpL83WEST4ALAe+ZdlEp7zjevkvrJkAUqAWkSYk
-	 uYK28Nd60pYRftw2AmcKWRz726l9b3KLrY7EkKVpXxlOFt9LLEUpjUVhh4238Oe8CbPfY
-	 EQcW6yk26XQd5Sur1ImjKgqnk7kxqj5TpiTdzKf+qkds84sdealKZas+0Dq25wPTqCw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BhhRIZqi;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D9F96606A69C;
-	Mon, 21 Dec 2026 17:57:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9F96606A69C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797875949;
+	b=UZ80zvZlhv5xAd33NreGImWSuw6dPkrgk023tHtur1ZI5ikmmxUGftnYpkirXiRDEfz4
+	 i7pJUWbcgNggD5VSChhEsJ0cWGCEKkfW/iE0C9AGWSomHa2WCSRKOT9LNo/9EqIzH0hgn
+	 NGdBRPi/i3mMS4n1uwWOn3jgBtiRNO65/qpoH7kfBfewK2P1rSRRGYIKKczetftgfquop
+	 YXZ80bq1XRjrJRmHuqo8CrS7id1WazEaAZR0pnoQrqWXjjsOkUkvpoXVSNS/98GldL25S
+	 adyl6PRtIrc5qy+FthOxMC60l+l1Z7IlhjLhJBUSuUj+aeHIujkE9mpNfSV8dN2bp1w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875949;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=r4sbD/tA7tDhkAT/hU5MBDjn/X5Zpwq/ksx2aiT6OBY=;
+	b=l/6IR5zWY7dC8gNQl9VRxfH9zXf9NRkcAtrJyj9pMy4ZsWKxkxG9qxdM/RgCnMM+NO73
+	 IxJm946epCrHpyV8b9VvRTO6VZZnGHEn933vY68CoLsxV3brEutfr1QkcYsTGYo4IM24A
+	 MRf9uAFRSfj4izClaCeO7leW+fHVW+5V1D/NnMh7S+KddA1vWoqRzIoAHgQj5fFkAOwgZ
+	 XEoq2G5QtFrDiYD+hokYuUGrpJUjfB2Rx61ITg799tycxRQSd0n4r0fG4z2UFbB8v/wQu
+	 piQdW8gXMg3M6hM/9oYP6NcX6JNJD6F6IKYjnhlkMhZhdr87NenQv7If1V1nxmyAVcA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=c06VpHi7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD1A606CBA3
+	for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 17:59:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FD1A606CBA3
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BhhRIZqi
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1494D150C;
-	Mon, 21 Dec 2026 09:57:32 -0800 (PST)
-Received: from [10.57.0.232] (unknown [10.57.0.232])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 681CA3F86F;
-	Mon, 21 Dec 2026 09:57:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797875854; bh=LILtE9/Aja+tXFy77mxptW6fMh0TOIYNYwn3x0k3GHY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=BhhRIZqiD6g6SLruXz8bdUFY4KG9aZUUiuMWltgYV181HUiL11S4PwHRg7oprYS1k
-	 qPgP40i2nDFopEPoxYLYD8TOZ3yWk0Kyklq6t1xgZlWSK1toliDAjc9lYIRKPFQkhT
-	 aFZ4LQB8ax3r5M5J5QHnRG/BbRwCf/7pXNLecOfU=
-Message-ID: <790450a4-5f3e-4fe3-8b42-0eaba0cdcf47@arm.com>
-Date: Mon, 21 Dec 2026 17:57:28 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=c06VpHi7
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c55abbe80d3so1830766b.3
+        for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 09:59:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797875947; cv=none;
+        d=google.com; s=arc-20260327;
+        b=M32k387pnEgX0RDsKJOoDo+W+zIRJsniyH5qpfho7Hs6SqcqDXJLYW/4hTUtQT6eyI
+         rgAiz2cZC0OC21UkYamqS10+JfWxd2dnncSMJIsif/2u4HutruErAArAdp2rENBDPC8X
+         9y0BTm64xGk8cV69BRSSjLQwhlrt3MGmGFax+oGWp3EwI5B0QeUR4GTehghvekT5pdRx
+         h35mYpkNvjZkAvAVnVoGhfvkmsqZ02Eh/KvplSyG2Jce5N7Z9Muak+cL2gf7r+rvlUx9
+         W1gKNc3H7qhcex5ionXWYWf5ddUi06NUGlnCR39J+XOekiJLuBv4eCvr6osAMj/Ib+0N
+         Es9g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=r4sbD/tA7tDhkAT/hU5MBDjn/X5Zpwq/ksx2aiT6OBY=;
+        fh=euZxYhSg/cRa6/idIcRxgBeOfwxTc9hMN9nlNT6DKD8=;
+        b=n5MBGiPMVKYhFdXei+0GXX4ur5WaPDe8sLOaJEzPj4RXuE9T74V/m7YvqfeDayaOqL
+         qFYwcFIULN5yOZoiVMvaBxxWpPeoJ4tdjnwkliYBuXfMBUqI9M1flcDx1kNo3b3yvCb/
+         y4y+/H+rcsTD1+TufgjntAWA6e3HfeB2iE202RvfG9pBuZRmV6YgCnVPZGlZjjwpDAMe
+         53nsgGmgi9H6BS/SrlEhTCFvqd+Po364b1KYT23D8PTgLceS5bW9/FmX1QUi+hIz8gts
+         rqD7I/iEqVuAoMPuUwZu8Tj3PIWaWbE72hyh7j8J5XKEMPsJ1suaN06F2Vxoj3PCNCyN
+         Or2w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=flipper.net; s=google; t=1797875947; x=1798480747; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=r4sbD/tA7tDhkAT/hU5MBDjn/X5Zpwq/ksx2aiT6OBY=;
+        b=c06VpHi7SKFAb2KfOQjU8xK7pl76dy+7pTunh5Y/PhpGFGue76bYrNW2xsmeIRYVLc
+         AwDZkJvAE3SnreTJpgBBDJmgcf0BKuWndHvmxEivvBfJbOLqcJwamS3s0Kx1hDAEF2jl
+         XBlClUX9uCeJ1q/8k52uB1BLEwfvTH/lKUW2jCJgpQrk4QpAN+F5or9X+rNfwB2GY8kw
+         ZNHgUVOovsJkOgpVIx0f6S73BaDRFEpPaZmn6KnLdF5coRIDe1cLbQ7dU3Otk8p9NWJd
+         yvQF1a42MD0Q3S+YUJoFP4NtG+hEIkdRRLrY5RMDmifFK1e+Kuy35Qymcjf6onwWHI8J
+         nSxQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797875947; x=1798480747;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=r4sbD/tA7tDhkAT/hU5MBDjn/X5Zpwq/ksx2aiT6OBY=;
+        b=sBwTCsyNkPVvVnKKSzOqg0/7B4cVHf5wGaYMVsOtwbfedTPKm/jcDOijoE4DlYcKCR
+         E82EbhswsKScjFKG/ai/832YYs6SgdNTnx8KqXxmx0JH94rNVSC/zAtcwkA5rUdLQXnP
+         K/I7Pz64xOz9c3jHiH7CwWjZsJvNawXWp1EtVsidD9NIurypCfx8f3DFYtQZ3D/v4lue
+         aAU0crCLev2jjJuOpHQfFzSxxFviDAbAKB2s62E8vdcOIPzG9Zakq262oi8rksrjQcsG
+         iy7mQfUkqunC0lmO7MFqc1Z0POKCieTLZ+C+L2gln5XFHfVbYQTjG1lG+fyxPh4oA48n
+         kFjA==
+X-Forwarded-Encrypted: i=1; AL+hErEQ6X3vMySNY3YbSkGQ16uTSU+0RJMhj7bvP7xYICLMYilJPzDb9LlJG49EQ4M2wlFjupUd2ZdoQg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgcGb76bfmPdgMiRsywZJXNO1nszt9EK+KkEajRosaZXjkAiJG
+	hA/WMkUIrJM6fBvKV0/g6aII8lt7UNeKY6Y1V/lmVAUKZ+FN87u3mNOL0XcBcyUXtbp1PfmHOy7
+	au2R8we++luUNo8snkZZlVw/X7SwJrBvlU1z6fm2bUQ==
+X-Gm-Gg: AZFdTZfBOuhbFpduQHLj9YWJVF9Q8CL3X4rJeORt8kZj9Kyn+0Nz5EyGrBMfigi8X9h
+	u4zkmfXLmlLrRlX2ZV5GtnXy7OXcoyr2EjNeN4V9tr2Ca6T1PfGiAm7sGBV0YYycEUaAzFz0WIu
+	7yPMgWQ7NNo/Iq7xmgPmBdeJVVne1208gtpRuV5BRQtSqHCOeZJKWxMFevD0lz5Ygcr6xsD0han
+	welh0Ua+J/gRJxumHMENSwe9dYqRJ5s6PhVnZyrmgX3g+l4vCSqiUJwDFDLDvEPq2iEpr4ikh1I
+	T1HEDU+NtncEDRTGT2Tdv9Fl82O69AxFmGkZaLBG3Dqpm3G1ReS2aXsHu/le8eiNzKDMLZFJUaK
+	AJbfP8F/CaXs9WbrW/iCuw51GMFSJDL0q7Phy3XnQKloL4XB7/YjeQ6bMm+fuv4LFkn/vdz/YJD
+	/3UQoUxr841CIYtg==
+X-Received: by 2002:a17:907:3e20:b0:c59:9709:f357 with SMTP id
+ a640c23a62f3a-c599c1fe8a7mr420570366b.3.1797875946769; Mon, 21 Dec 2026
+ 09:59:06 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -53,163 +105,55 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/20 v4] Improving latency of short slice tasks
-To: Vincent Guittot <vincent.guittot@linaro.org>
-Cc: qyousef@layalina.io, christian.loehle@arm.com, sched-ext@lists.linux.dev,
- changwoo@igalia.com, arighi@nvidia.com, tj@kernel.org,
- linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
- kprateek.nayak@amd.com, vschneid@redhat.com, mgorman@suse.de,
- bsegall@google.com, rostedt@goodmis.org, dietmar.eggemann@arm.com,
- juri.lelli@redhat.com, peterz@infradead.org, pierre.gondois@arm.com,
- sshegde@linux.ibm.com, kayracizmeci@gmail.com, tim.c.chen@linux.intel.com,
- elif.topuz@arm.com, qiliang.yuan@linux.dev, mingo@redhat.com,
- rafael@kernel.org, void@manifault.com
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <23499135-871f-40bf-a23e-ba79c2bddfce@arm.com>
- <CAKfTPtCWRDC2wFAcSqn9Wdf=k3EZ+mFry66nGKfqJPQhqih+-Q@mail.gmail.com>
-Content-Language: en-US
-From: Lukasz Luba <lukasz.luba@arm.com>
-In-Reply-To: <CAKfTPtCWRDC2wFAcSqn9Wdf=k3EZ+mFry66nGKfqJPQhqih+-Q@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261221171316.1184659-1-sashal@kernel.org> <20261221171316.1184659-1042-sashal@kernel.org>
+In-Reply-To: <20261221171316.1184659-1042-sashal@kernel.org>
+From: Alexey Charkov <alchark@flipper.net>
+Date: Mon, 21 Dec 2026 21:58:50 +0400
+X-Gm-Features: Aa3M54pZbGK-Xj8D0PZi3a4wB54-e167Y8LqdI0rynaDpHa_w0PSOGqr2qGB0hk
+Message-ID: <CAKTNdwFvm8yJ5aP3e5Vek5ZSNFS1JQLCmWmGZNVrrvFrNJ-FvQ@mail.gmail.com>
+Subject: Re: [PATCH AUTOSEL 7.3] power: supply: bq27xxx: add support for BQ28Z620
+To: Sasha Levin <sashal@kernel.org>
+Cc: patches@lists.linux.dev, stable@vger.kernel.org, 
+	Sebastian Reichel <sebastian.reichel@collabora.com>, sre@kernel.org, linux-pm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Mon, Dec 21, 2026 at 9:45=E2=80=AFPM Sasha Levin <sashal@kernel.org> wro=
+te:
+>
+> From: Alexey Charkov <alchark@flipper.net>
+>
+> [ Upstream commit 5d32ee3bff8bc943095d04e801e1b45f1c695753 ]
+>
+> Match the BQ28Z620 under its own chip ID so that code touching its
+> relocated data flash can tell it apart from the BQ28Z610. Reuse the
+> BQ28Z610 register map and properties, as the standard commands the
+> driver reads are unchanged.
+>
+> Keep the 10 mW scaling of AveragePower() even though the BQ28Z620 TRM
+> lists it in mW: readings on hardware match V * I only in 10 mW units.
+>
+> Signed-off-by: Alexey Charkov <alchark@flipper.net>
+> Link: https://patch.msgid.link/20261002-bq28z620-v1-2-bdcc10d42519@flippe=
+r.net
+> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> ---
+>
+> LLM Generated explanations, may be completely bogus:
+>
+> **Backport `5d32ee3bff8bc` to the checked-out v7.3.6 tree.** A gauge
+> identified as `bq28z620` currently has no matching driver entry. The
+> candidate supplies that entry and reuses the BQ28Z610 implementation
+> already in this tree. A three-way application succeeded across all three
+> files, and both affected driver objects compiled with Device Tree
+> support enabled. [Verified v7.3.6
+> patch](/tmp/bq28z620-review.kCpsu8Y9/bq28z620-v7.3.6.patch)
 
+This patch is purely new device support, and nothing in 7.3 should
+rely on this support being present, as far as I can tell. Doesn't
+deserve backporting IMO, even though it's trivial.
 
-On 12/21/26 17:21, Vincent Guittot wrote:
-> Hi Lukasz,
-> 
-> On Fri, 18 Dec 2026 at 19:14, Lukasz Luba <lukasz.luba@arm.com> wrote:
->>
->> Hi Vincent,
->>
-
-
-[snip]
-
->>
->>     * Mainline EEVDF already gave a large reduction in wakeup latency.
->>       For the 4 threads, p95 fell from 2585 us at the default to
->>       748 us at 500 us (-71%) and 380 us at 100 us (-85%).
-> 
-> Yeah, setting the slice already helps improving latency
-> 
->>
->>     * With the series, p95 for those threads fell a further 31% at
->>       500 us (517 us) and 23% at 100 us (292 us) compared with
->>       mainline at the same slice.
-> 
-> Good to see further improvements with this patchset which should cover
-> more use cases
-
-Exactly what I was looking for.
-
-> 
->>
->>     * The series had little effect on mean board power above idle
->>       at matched slices. The difference from mainline was +0.2 mW
->>       at 500 us and +1.7 mW at 100 us. On both kernels, shorter
-> 
-> Thanks for testing the power
-> 
-> 
-
-No worries, I will get more of those soon-ish. You know the limitation:
-those power numbers are from 57 tasks of rt-app, which is quite
-artificial heavy floating point math computation, mainly in processor's
-registers w/o big impact on data caches and bigger context.
-My goal is also to check the migration cost in a more 'data' heavy
-workloads, since this side-effect +78% migrations worries me a bit.
-
-[snip]
-
-
->>
->> Looking at all 57 threads, the difference in migration counts between
->> kernels was already visible at the default slice. These are mean
->> sched_migrate_task counts per run and the A55 share of task runtime.
->>
->>                     Migrations/run          A55 runtime (%)
->>     Slice (us)    mainline    series      mainline    series
->>     ----------    --------   -------      --------    ------
->>           2800      6721.1   11642.5          71.5      78.0
->>            500      6817.5   11974.9          71.8      77.8
->>            100      6686.9   11892.5          72.2      78.4
-> 
-> The increase in migration can be explained (at least partly) by the
-> handling of several short tasks waking up on the same idle CPU. With
-> the patchset, a short slice task that doesn't run at wakeup because
-> another one wakes up on the same CPU will be migrated to a better CPU.
-> 
-
-You are right, I went through that path suspecting those idle cpus and
-here are some test results.
-
-------------------------------------
-Results are at 500 us slice
-
-
-Each row has all patches up to + including the one printed.
-(e.g. comparing 17/20 with 18/20 isolates the FEEC change.)
-
-   4 tasks   SensorService, CameraData, ispout_2 and DisplaySync.
-             Only these four requested a shorter slice.
-   All 57    All rt-app tasks, including the four above.
-   A55       Share of rt-app CPU time spent on the four A55 CPUs.
-   Power     avg board input power above idle, in mW.
-
-                     Wakeup p95 (us)
-   Through          4 tasks    All 57    Migr/run     A55     Power
-   -------          -------    ------    --------    -----    -----
-    06/20             800.0    1728.8      6871.8    72.4%    515.9
-    07/20             819.6    1723.6      6786.9    73.1%    507.0
-
-    17/20             814.5    1751.9      6666.6    72.9%    510.5
-    18/20             526.5    1624.8     11836.4    78.1%    513.6
-
-    19/20             579.8    1624.4     11748.4    77.8%    520.9
-    20/20             487.7    1575.1     11835.2    78.1%    512.3
-
-
-
-I counted sched_migrate_task events for all 57 tasks. At 500 us,
-the number of wakeups was similar (37,025 vs 37,006 per run).
-
-   Migrations per run                17/20      18/20     Change
-   ------------------------------  -------    -------    -------
-   Between A55 CPUs                  457.5     3498.5    +3041.0
-   A55 to A76 or vice versa         6059.2     7344.6    +1285.4
-   Within an A76 pair                 33.5      827.0     +793.5
-   Between A76 pairs                 116.4      166.3      +49.9
-   Total                            6666.6    11836.4    +5169.8
-
-
-It loosk like we are mainly migrating inside the clusters,
-not that much cross cluster migrations.
-(we have 3 clusters: 4xA55, 2xA76, 2xA76).
-
-Here are compared 17/20 with 18/20 at each slice. The 2800 us row
-uses the default slice for all tasks.
-
-                4 tasks p95 (us)     Migrations/run     Power (mW)
-   Slice (us)    17/20    18/20      17/20     18/20   17/20   18/20
-   ----------   ------   ------    -------   -------   -----   -----
-         2800   2873.2   2731.0     6805.7   11752.2   491.7   512.2
-          500    814.5    526.5     6666.6   11836.4   510.5   513.6
-          100    371.0    304.4     6856.9   11851.7   511.2   528.2
-
-The migration increase was present even at the default slice. At
-500 us the power difference was small (+3.1 mW).
-The differences were larger:
-- at 100 us (+17.0 mW)
-- at the default slice (2800us) (+20.5 mW).
-
-
-So as you can see the power extra cost is very small, for these
-rt-app tasks. Although, in some other scenarios we might see a bit worse
-power. This would be an interesting trade-off because having
-e.g. ~800us wakeup at p95 vs. w/ v4 ~490us at p95 looks very
-attractive (w/ only < 1% power cost).
-
-Let me know if you have any particular experiment in mind.
-I will try to arrange it...
+Best regards,
+Alexey
