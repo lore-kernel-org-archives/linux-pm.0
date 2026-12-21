@@ -1,98 +1,148 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.94
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797871191;
-	b=EpTnVm/AQtE+vXby7HfelXSzQrXJt8Mc2bsnX5NZFC/h3Kwg6WQD6sFJBOkgcIPNNPj5
-	 gN+Y2iaNCNlppMC+G0vHRLjtdszB5n8vDzLXSBsodAXfM9Q4jAktOaU4D3cZeUxqeOUGE
-	 KD7NnlE7551PL9Ig6VD5wgg2ymXZq0joEtRHroiQ3EObK/rHXkQ0ZAFfl3lKmdXyfkSbR
-	 gSIe1pqirXww8BhQ/1x1JqJiIo1YU/QJTbXqf4NoPNQ860o1Er8Y69dsn1n8j6ii1fgVa
-	 c/QODEsrjCnR1iVdaMrAL4pkwBtlqjhl30JO1nmFn1/PoCGNeu7xAWHd9znOofSQ4Qg==
+	t=1797871541;
+	b=mYLByZxH3ry6MjTMW9+AZCK7y6/k1Fu6eeYg/VxoWLJJIFJsqpeLrJf7UyrZ8Sd98cQ7
+	 7pRmq3E2m99A0CiVNhv0uvEGrX76nXYLQqpHaMkuK5JbgnnnQx8DUJmUZuxfVvZU4Kv3r
+	 N3MDkyNkcCkw0CIXEWR4ZVCVpCv7E0OMmJsoCp91aT+0gOxnnb7fChArGIDvehWR3syjx
+	 fE3ioc6CzM3HuKnfGOwDUpjNIvfkdQjECf9S/KxpbmpS+GyGgFYBmfV952XYGx4cE/mer
+	 MHRVDefd8n7gmW4riIfB2wWwB2lcrE5KRiPxnWY8JrE4rlVR/UNqmekkAZzZI1kSimQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797871191;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=e1nzZ+i2IcgB1TanvtASmUyjp7NfEknOFmTlXJtQEK8=;
-	b=PpoL+sjKxLk6tFFwtareswo+JflgHTTIsU7wV4kWwCZwOSB222AE5UJplBlbF8ENhrn3
-	 KpLIA6Mnwz+hQTKTOaQyQzMoxBJeKkwe38pJGkp+o0yLhPeoxSOYb8H4OURYbt7nJAxQm
-	 +LEEMYRfFepZKpnhqpGNHppQ48HfR4rF4dkE2lDt70mLkESm4t4IppKb2oXhXx13STjA6
-	 cUITam8rsNyafnKrW4PS7MhbLotZ3JZ0Qh5KiZG9T49zsOzkLa8R2Hiqm2LgFiK96fdjq
-	 T3J1vYMDnjpKBFs9UhatrZqmu6OZQw68myOmy4HMbddfrMAliuszwqMF1YtbULzNvEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797871541;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=eCNb7wQUcW1nVfO0q+uy9evh0DjZyUdn3trfqVHbVwo=;
+	b=EMvCmo9FoaYle4DeqMLhhyT8d3OmoODS3NxsBpQKzU+cl4uru8swOTcMOLdUC7o97h2M
+	 EsnaA99RHpgN1ES6d6A5LZJz1Lml3lODMQRzMLigLEkP/EZdCCdZN1bDZOdT0HI579zLm
+	 NOMrzck931Lf6AW/EsQmDXpHP8SO6Bm67limSXwVMKif3aQXHEWmb8iBuWmEazycQ/HYN
+	 /TYOLAp3Chb/7peEIAAAdpwnj+fBMt13rdC0w19r0gKwyOd85/z1a8fWR+dhVmgOUd2jz
+	 nETnEbNAU4bZN6VKyXOgT0HTgfyiXki0c9L3OmmCgPNXBQjpwWGxlfwaPeW/RAc3Zog==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amarulasolutions.com;
-	spf=pass smtp.mailfrom=amarulasolutions.com;
-	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=Gs2lWkvu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
-Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=vt.edu;
+	spf=pass smtp.mailfrom=vt.edu;
+	dkim=pass header.d=VirginiaTech.onmicrosoft.com header.i=@VirginiaTech.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-VirginiaTech-onmicrosoft-com header.b=lVoKmAcd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.94
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11022094.outbound.protection.outlook.com [40.93.195.94])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A708606A334
-	for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 16:39:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A708606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3FDB606A31A;
+	Mon, 21 Dec 2026 16:45:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3FDB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=vt.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vt.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=Gs2lWkvu
-Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b90f99dfb4so5595607b3.1
-        for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 08:39:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797871190; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TV8yU4k+g/jt+NuU4wfXch6XHVs2QnWYIV2Yze4NvBwZ0K6zxWzwA2x1WekwigRYXh
-         S2m3fYGWQks5DqtDRSeXH7XgMrTj920ZXObGrwI4psXo2Lm7JirUnCoS+rBZxoIdaqi2
-         +7a9ZQ8X4RMZNDHKFT58l68baCe58uw/YbvownZLrplMDQ5YMfhc7p6iZMnVHfYx9Zrs
-         /j+CyfK9zaCH52n4pzkIrtpV/LsgS12ekWSfPseoSuPk40EornmwRCQLSWha//K4PCkd
-         I9filwp4dMY9kCBTAHosT5K8j+dHmH23N9oAer0EgUxmZTPw75qwhC+wTDgSU3+Di/we
-         qc3Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=e1nzZ+i2IcgB1TanvtASmUyjp7NfEknOFmTlXJtQEK8=;
-        fh=IbMTnzk63NKbLpMhOHI8jBstJSTwIWbUiQn8bEo4KNA=;
-        b=W3oUlp7aHbG1eJdVmpW9fGIqUdVwfNRpZYMKqyeXn9q59OeCbCnzy2euhHGhoCIIEq
-         hapa0+bQrQ87q26NnDLKDaS0d4VBfReRZA3k9DLH46+nSNiqvvnc0YFxpkZcPEULeGom
-         ztVLrdiLjn74Tsx0tsyeL6l8IWq3ZZCziKeC7bzZC8v9WE4q+D81TI/ZKsFdnDQgYsxq
-         yqbm3oB+N6FMLRg/ams4HrFIl8ErOhrJkS+zMHJMKPXO46oGV/z9V0rjXPtUOCMp3xH8
-         XwlCxil+p2rNQBsamEYOibzj9kRfc0FIDE5d0V+JVQg/yhrQoY2J2tvRUugckgHItiHV
-         xsGg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key, unprotected) header.d=VirginiaTech.onmicrosoft.com header.i=@VirginiaTech.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-VirginiaTech-onmicrosoft-com header.b=lVoKmAcd
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Lki1XdyBW/ZJBGRwmseDGtccqFStQ2epuf8KYCNgxAuN9dE1NI+ssbaHvuPfaHou5PbqtHXLmVdFYaLe3zkffKnKc+AkZy22I3/xyHAmRiqkzylUC9+vErTfkGvVfqXi+/rCkP1RI4kHWIdn/VRf3JQDAZ5qMKQlXZbLvJZAehq2Nechd/MbbAyFwtQDI14C9mJdSr2WdNtQnoOmM0FzKyBxnaCgp5MFBMISYRT/hGb38k3FU8wus8J46stKA365dTvh5wyt7VtIEsYjaSYFBjL1Btv+LmMDAM3ckmQnL1arq8VX2wdffA5uYUlVYBgbug/Pyt6OCDRuW6uEg8KibQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
+ bh=eCNb7wQUcW1nVfO0q+uy9evh0DjZyUdn3trfqVHbVwo=;
+ b=qXTiyqsazbQgGdW1uhWh+eFHSJF3NtwmqH9DdMT6ZR0HqJN9pgOz3gSgr4nKaB17N5CgRelO34ebteJk6by+VXRDZopCU1QEq7sTCq+5ztBWZ0BSLHkLpCf5Fq4XrpwycbWXDpxL1cE1+n4AWU9q+1kJWxdld4e3gFL7jZdUf3I3tafnSlQFYUOF2XSQyySB6bDsMxT2Q5aCb5yaTewYeBtkr1RSfA+2Eiv3TjeZvZ1GUjE1VvpRq/Ku46VGUJP9laYnEO4psrDKesnKwSsYeMhczw3PhwEEV4DsvZD/dvNQgY9ZuJ5qZ84MrcdZC2UEBfsq9eAdWvPlfLq7GV/I9w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=vt.edu; dmarc=pass action=none header.from=vt.edu; dkim=pass
+ header.d=vt.edu; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1797871190; x=1798475990; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=e1nzZ+i2IcgB1TanvtASmUyjp7NfEknOFmTlXJtQEK8=;
-        b=Gs2lWkvu44ya/+EySyWrGuvsWBxCnSeNgzQUEbPPLia4ta+DF7SP5bP0M/si7pxySb
-         tMSLDH5miXg9ngTXoNHTL/UIJUCkguxfcnGokoKK11k27DYK3nXE+1vpUgZeZ93Hk2eP
-         mL8MuevQEtI57bIIhYlFcMyounS4OPLp/0Ox8=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797871190; x=1798475990;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e1nzZ+i2IcgB1TanvtASmUyjp7NfEknOFmTlXJtQEK8=;
-        b=HqOFv8jigjjNBZYPAoPLSHdFHBdb6F/AQdETudWXO33TU/Jdhp3c80XrwZYopG4jeZ
-         SQSkVQ5bNSLBI8lXXqshvlEWlHx+/gKM89nQBXfs22/G8Mi3MgGDUSMNagVz8+ipAAPz
-         089AZxTW2L13qGLK7JL/MY+PwKIopKDeHOcw97u5RaeDAZlXcpeE1Ybvm+s2vm2W3U64
-         RdqI8D5mjZ/Y/tF2K2IhlompalFMlSJqyDV5m/CZtOo7aePa0tKwIeqdOEDiOSzWMRy4
-         cX4GpshVvb4AYh4CdjNfNiu/Gn9YQXo3y/ffpRHoZw45VI+e9nXDmCd+yJkH6s1CLTDn
-         N4fA==
-X-Forwarded-Encrypted: i=1; AL+hErFjEAMFMNcGhv7MW/IIzMlxyNqEZoBHbzb5jR5YrVPeKSj9jLUk7RAUt8WG1d2bcUxcBb1DErzHJA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGLYhi3ucR4eCM3ltO+7PsUU25kMT6ajoCmXqOBBoOy4Hr2bwpY
-	aI1gn/s1SJmf+aRkx39b03BjFEeqMdCvodBjGVCovhsyL079e+TlqGdY+bbQW2XKCtumeykKojR
-	vbQUN07i2wFP/jz9gZgieoL6zzS6iEPClYqx6mXBMBA==
-X-Gm-Gg: AZFdTZfBEw4Sw8xG0KKPrElkiX6fkNrVVczJ9OiGi+v4Z5Kwow22cxulQ3alrZ4qUCl
-	3RsqIWl09/0K7tbdZRcQMH71LpYyhNJrqNJxfGlnj5P46vkPn9+d39i9FIcrCDPQ9BLHyD5TaXK
-	8KfdLmmjuTxpleIKouJlgKR6jurQ07cM1qiDlzaCETOtzc7xuw2jPM623OBybTGJyeX1PxfpXIX
-	dnvEPX+NEABmmr0uJ1qjkpQwJ7y0MoOX/H7ory2FM9z7Uop0YdnSnblsQSXnTvC89YGxu1yjE6b
-	07JOpkn2m8q7wsFdgnsqHt9Xf3OIh4SuNuyKd5izcZwS3U8W8zGuQpayjOrqZrIFVp7sQToQ1Bv
-	1noTKfnOUgkcScsnFeFauNkxOyky1Lkk+n0gJb6I5eQdz/U56thW8cqraXlOMndfJJKfZNuV+gE
-	DptEapNzFHFk7P7w==
-X-Received: by 2002:a05:690e:4396:b0:680:b23c:6eae with SMTP id
- 956f58d0204a3-681da78997cmr1037481d50.68.1797871190398; Mon, 21 Dec 2026
- 08:39:50 -0800 (PST)
+ d=VirginiaTech.onmicrosoft.com; s=selector1-VirginiaTech-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=eCNb7wQUcW1nVfO0q+uy9evh0DjZyUdn3trfqVHbVwo=;
+ b=lVoKmAcdzVnQAwzisx7CbwafUsq6FmLc3ki1WE1kRIPatwC58EpiojM17FqvLvZ+d2Vc2KA0IEOn5zvAQgIzMFLLKJS6KgXdwlvEOsxjLSY59v5sbbaYtEiFQxnjZgmjT3aOemBweiehhdqod8VbLuwbLIAcDFspsgVvyoJnZTw=
+Received: from CO1PR05MB8380.namprd05.prod.outlook.com (2603:10b6:303:e3::20)
+ by BY1PR05MB10727.namprd05.prod.outlook.com (2603:10b6:a03:5aa::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Mon, 21 Dec
+ 2026 16:45:37 +0000
+Received: from CO1PR05MB8380.namprd05.prod.outlook.com
+ ([fe80::1792:e864:af63:e01]) by CO1PR05MB8380.namprd05.prod.outlook.com
+ ([fe80::1792:e864:af63:e01%7]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 16:45:37 +0000
+From: "Jeon, Juha" <jjuha@vt.edu>
+To: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>, Stephen
+ Boyd <sboyd@kernel.org>
+CC: "ulfh@kernel.org" <ulfh@kernel.org>, "zhongqiu.han@oss.qualcomm.com"
+	<zhongqiu.han@oss.qualcomm.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng
+	<boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+	=?iso-8859-1?Q?Bj=F6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, Benno Lossin
+	<lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl
+	<aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, Danilo Krummrich
+	<dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, Tamir
+ Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>,
+	=?iso-8859-1?Q?Onur_=D6zkan?= <work@onurozkan.dev>,
+	"linux-pm@vger.kernel.org" <linux-pm@vger.kernel.org>,
+	"rust-for-linux@vger.kernel.org" <rust-for-linux@vger.kernel.org>
+Subject: rust: opp: set_opp() can race with ConfigToken drop and with removal
+ of the required device
+Thread-Topic: rust: opp: set_opp() can race with ConfigToken drop and with
+ removal of the required device
+Thread-Index: AQHdkWoJcr8XfLqRiUWjvshvFA67dA==
+Date: Mon, 21 Dec 2026 16:45:37 +0000
+Message-ID:
+ <CO1PR05MB8380859395EE0FB47D40D29EDE592@CO1PR05MB8380.namprd05.prod.outlook.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=vt.edu;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CO1PR05MB8380:EE_|BY1PR05MB10727:EE_
+x-ms-office365-filtering-correlation-id: bb2a209a-33bf-4e64-a8f1-08df5f81d719
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|1800799024|786006|366016|376014|7416014|261022105027099003|261022113327099003|261026140227099003|261021121427099003|261022075727099003|261028144727099003|261026121527099003|261102123227099003|38070700021|11063799006|56012099006|10067099003|18002099003|261009223027099003|6133799003;
+x-microsoft-antispam-message-info:
+ QaqSA4eq4oG00P8DjzIi1LZ0wejFIPo1kbWydnP0V/xaFPUfyQW9Bz3u1TL54Qr5FMfo7pVE21tAZ4DuDprUR3QN5gbwsvJTtdOnmLiH+2u3AwckftIQS2S3kpy23VUHZ6w2ryOO7Vn46xvytSiFLwNpkMePIWMjn6MIl+RzwGY1XF2Vvy53youKxpp8iQyzRmUQxluSo8PgIAjOpMe0jo6a3gQ847vez2WpDYjqgHSnT+X7tG5o792pf0sOX2Jjs70an39OHW8pXj+bgIrzuOdQSvY1zKtweRquwv9ILEcACC7hWQFw3Qpsd6iSv3KLdPHpSB1r8zhOCQetQnOIpPA3cd9SmHl+5ylLSTRhdiozXSkWqjpxJCdqPf2B1sTjIT2yrfs9Zs063yRDV/mF24x/J7PnEOwWQvvjcocXcA9xTL8T+/3J07MvNT31FUaVTSZLwnFHYUcY83ZjJlB+BbvrhcZHMd4yfdTlrQ1uKt4IYdtM9OFRKzIrLw7yP1Ts/Y9F3Sw2QQfe//y+vIN7HBcO4Qeysq9TKJGJfUfxLLk/zCFIU18PW3OVcxDNnhTfFpBDGuNeu2MiyVTrkEINr+T0oQkFc9WimEq5603sEtngZh4tIrNEbFe/p5oY2MXLt1gRHg38Saom2r8UnUjDT10AVUTWIftSnTc8oQPs2Ac=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR05MB8380.namprd05.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(786006)(366016)(376014)(7416014)(261022105027099003)(261022113327099003)(261026140227099003)(261021121427099003)(261022075727099003)(261028144727099003)(261026121527099003)(261102123227099003)(38070700021)(11063799006)(56012099006)(10067099003)(18002099003)(261009223027099003)(6133799003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?msEheMo6iU2o9geNbcyQId+ZetqV+d+yUxBfctYZqegeeRyjbUQu7MppmO?=
+ =?iso-8859-1?Q?fdKNIdkZz4WFwt3DYgr2dGgGBh/g5yIXrzQlwY9eflkVJsBkT7utRHs8PA?=
+ =?iso-8859-1?Q?USpivUy2TNqgj3ceo7urUVwqOGLwH3jycy2WobmndfooCV7310fww2NGeo?=
+ =?iso-8859-1?Q?lNnXgVuLLQwqdzsty35/J9fBAdckKstgeXLNB1wkvRK8+7xanNsbJMCjTb?=
+ =?iso-8859-1?Q?DvxDioaDakQd/DRXzTna85bKdXnHILn8/ABJa2CR/MR56Ja5huR7VOqq1S?=
+ =?iso-8859-1?Q?v/7xc1+CX+63hgqgWpBTfropcckq1v/oEW09+WsRs4uUpmAdV2BlnIRdAD?=
+ =?iso-8859-1?Q?aHTPl8E+mWrthnCc1VtNJY4HhiW5dP+YkMayCZElB+630ySjUxClWfF9zG?=
+ =?iso-8859-1?Q?eeH8iz8KUwNlLGDr9I160yweZ0rVVJeA3l+NVOsH5FY9FPG1SyqRRTz6FH?=
+ =?iso-8859-1?Q?paLHubg1PS0XhDvZ7rd4T/JCDurXGAaiS18asu0by/guVNHoH9rcSElWVR?=
+ =?iso-8859-1?Q?oPTF07bcQbApQ6JUijZJmGT7A4rVgSR93FVDi0N9AqteOtM4bl3/w/iLFI?=
+ =?iso-8859-1?Q?1qw6vqqFx3jFThKM2kwUBXHscltqAzMeirUc+PKXpyA41Kbcobsyobz0ne?=
+ =?iso-8859-1?Q?ny658kVXIb03l5HNqkFthl9u7jp5D9sSKUD/5iF1HNDZuTm1y6mrU9uVmH?=
+ =?iso-8859-1?Q?8kGCgclSZw6iKiDaxpS/L1g66x0D5Fbo4GmjJWhAL0wIAo+yy5oz6H3htJ?=
+ =?iso-8859-1?Q?7QH9ycR+1xq8ukEuV53xUuNoJXI+zC9YymnNYTouU0d524OEOSY/WIpp9z?=
+ =?iso-8859-1?Q?b1sYlOddwzHFjImLgbwRYWGpROC6IMTfn0CAc9PxGrgNmU3Y9axyFILdvI?=
+ =?iso-8859-1?Q?jgZQiZ8JYzEplEAYZmOPoFMK4sIP4gWAHuXNL4JxM0aWu+qibn2zltMWpy?=
+ =?iso-8859-1?Q?v+qIwLKjrqy9zIIxnWuT6xjrTFqGwgtDiNe/BEkazs5DxuaPX6/LZ36W86?=
+ =?iso-8859-1?Q?2Tz1+pr1dt1877aZhGRkUnaQx2bcPYBeaWBDMomAG/ntmt1LlyA8p0IBrg?=
+ =?iso-8859-1?Q?KoXBipVeZML9JUAYYMkX1B6rdc25UbLfSVKXa82WvGfCN8qGVp93I7YvJI?=
+ =?iso-8859-1?Q?7etgrrzAsGA6Hea498uwIBGI3s1iuZSDf13ypE0icTLOKGcX9nFW55qI2g?=
+ =?iso-8859-1?Q?zvgR7kjsKCa/0IVUTfQ71yIH4hjSQhu8Absy2FPEc5jHPw3p/K/pS53qLu?=
+ =?iso-8859-1?Q?rr0DrIBunbHbfyaZAC/xTzeYZQVyE0eYG63r/FN/QzVYQUCi/a+acitzPt?=
+ =?iso-8859-1?Q?3IBaPylr7ZfQrAy9IRUh96nE4PXRDDj1qOlGpBOad7AVcFDevLhV/Jwd7z?=
+ =?iso-8859-1?Q?V7NUaCh8ISo01WpGH/s75MrSLFDixf9tB0sSixmDwSRjmmh0d5gNevRYQK?=
+ =?iso-8859-1?Q?jK7llh5psWVwzQH1/MnsNnKQ8VgvixXApFQVgiaSutB+8a8iJ9ID9wxp4u?=
+ =?iso-8859-1?Q?i10GNo9d3x7m+07EyqIBWOI83lZaLIxCM8GMwV2bJMAxhb76JARTP87/SJ?=
+ =?iso-8859-1?Q?FR+E4xQX78DGpqXChhkqAsEYB7oW0BAzAti7WqZvabf4J6OOe/fSaMkHI8?=
+ =?iso-8859-1?Q?et80raQk5qgCmirK2IxQYAA/xwqQWmf2TX2HPlOsqIg2Nn9Yx3GuWdiThO?=
+ =?iso-8859-1?Q?RUFSkaDsYzYP7SiNi0OV68eT+4oLpuzGV7yWLZD4Wy54pWqRAGBwNaH3te?=
+ =?iso-8859-1?Q?PFuxZ814Feud8iY/pAJPJt2PI=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -102,123 +152,93 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219075052.3490810-1-dario.binacchi@amarulasolutions.com>
- <20261221101846.GO7232@e132581.arm.com> <20261221-new-sage-elephant-bdcd20@sudeepholla>
- <20261221115957.GQ7232@e132581.arm.com> <20261221-comical-righteous-anaconda-f6c911@sudeepholla>
- <CABGWkvoGch4tV5toNXPzu+L+J56YTzkHnPxV+RGaXWUONDYG7w@mail.gmail.com> <20261221-dragon-of-splendid-renovation-dee2d8@sudeepholla>
-In-Reply-To: <20261221-dragon-of-splendid-renovation-dee2d8@sudeepholla>
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Date: Mon, 21 Dec 2026 17:39:39 +0100
-X-Gm-Features: Aa3M54p5Mht9gzLUKu8cWFKCNBZBDHz97KFlijMhsKmPNTxeNRR5xSJPWfBlLEw
-Message-ID: <CABGWkvo9TmHUO2q14eioNNaMWGcjzJR8xdLhZ95hezX-WwVOWg@mail.gmail.com>
-Subject: Re: [PATCH v2] arm64: dts: imx8mp: Set arm,primecell-periphid in the
- ETM nodes
-To: Sudeep Holla <sudeep.holla@kernel.org>
-Cc: Leo Yan <leo.yan@arm.com>, Frank Li <Frank.Li@nxp.com>, coresight@lists.linaro.org, 
-	regressions@lists.linux.dev, Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Thorsten Leemhuis <regressions@leemhuis.info>, "Rafael J . Wysocki" <rafael@kernel.org>, 
-	Ulf Hansson <ulfh@kernel.org>, James Clark <james.clark@linaro.org>, linux-pm@vger.kernel.org, 
-	Mike Leach <mike.leach@arm.com>, Christian Loehle <christian.loehle@arm.com>, 
-	linux-amarula@amarulasolutions.com, Peng Fan <peng.fan@nxp.com>, 
-	michael@amarulasolutions.com, Conor Dooley <conor+dt@kernel.org>, 
-	Fabio Estevam <festevam@gmail.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, Rob Herring <robh@kernel.org>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Shawn Guo <shawnguo@kernel.org>, devicetree@vger.kernel.org, 
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-OriginatorOrg: vt.edu
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR05MB8380.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: bb2a209a-33bf-4e64-a8f1-08df5f81d719
+X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 16:45:37.3702
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 60956884-10ad-40fa-863d-4f32c1e3a37a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 6U6YB+ytPT+ycsocboQEUGKepE6V58hatARCYs2tAWJrdKOiePCVle73OsDqZQNt
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY1PR05MB10727
 
-Hi Sudeep,
-
-On Mon, Dec 21, 2026 at 5:33=E2=80=AFPM Sudeep Holla <sudeep.holla@kernel.o=
-rg> wrote:
->
-> On Mon, Dec 21, 2026 at 03:31:00PM +0100, Dario Binacchi wrote:
-> > Hi Sudeep,
-> >
-> > On Mon, Dec 21, 2026 at 3:00=E2=80=AFPM Sudeep Holla <sudeep.holla@kern=
-el.org> wrote:
-> > >
-> > > On Mon, Dec 21, 2026 at 11:59:57AM +0000, Leo Yan wrote:
-> > > > On Mon, Dec 21, 2026 at 11:33:54AM +0000, Sudeep Holla wrote:
-> > > >
-> > > > [...]
-> > > >
-> > > > > > The change below uses a CPU hotplug callback to read the ID on =
-that
-> > > > > > CPU, either at device registration or when the CPU comes online=
-.
-> > > > > > Could you confirm if it can fix the issue?
-> > > > > >
-> > > > >
-> > > > > Well that is still not complete solution as we may need to take c=
-are of
-> > > > > the same in CPU suspend/resume path ?
-> > > >
-> > > > If the CPU is already online, cpuhp_state_add_instance() runs the
-> > > > callback on that CPU. If the CPU is idle, it has to wake up to read
-> > > > the ID. So I don't see how the local read could race with CPU
-> > > > suspend or resume. Am I missing anything?
-> > > >
-> > >
-> > > OK, if it is always local read, then it should be fine. I was thinkin=
-g if
-> > > there is any sysfs entry that can be force read on any CPUs.
-> >
-> > On this SoC a local read does not seem to be enough. A read of the etm1
-> > registers done on CPU1 blocks while CPU0 is in cpu-pd-wait, until CPU0
-> > wakes up. With CPU0 offline it never returns. CPU1 powered down does no
-> > harm to a read done on CPU0.
-> >
-> > So here the access depends on the power of CPU0, whatever CPU the ETM
-> > belongs to. I asked Frank and Peng about it in the notes of the patch.
-> >
->
-> It is clear from the DT, the cpus can independently enter cpu-pd-wait,
-> but if CPU1 is running and shares some power-domain with CPU0, then the
-> platform firmware is expected to keep it on even if CPU0 enters deeper
-> idle state where that shared power domain is powered off. The platform
-> firmware will retain CPU0 at shallower state though the requested state
-> is deeper. This sounds like a platform firmware bug and it just seem to
-> be showing up now but I still wonder how this hasn't happened before the
-> commit that moves idle driver initialisation early.
-
-The commit changed the order at boot. The AMBA bus reads the IDs of
-the ETMs in pl330_driver_init. With initcall_debug:
-
-  v7.3       pl330_driver_init 0.837 s, psci_idle_init 1.092 s
-  v7.4-rc2   psci_idle_init 0.609 s, pl330_driver_init 0.972 s
-
-On v7.3 the IDs are read before the idle driver starts, so CPU0 cannot
-be in cpu-pd-wait yet. On v7.4 they are read after it.
-
-The problem is not new. On v7.3, once the system is up and CPU0 is in
-cpu-pd-wait, the same read from CPU1 blocks.
-
-About the firmware, I tried a TF-A that does the whole power down
-sequence of core 0 except the final power cut in the PGC. With it the
-read from CPU1 works. So it is the power cut of core 0 that blocks the
-access.
-
-Thanks and regards,
-Dario
-
->
-> --
-> Regards,
-> Sudeep
-
-
-
---=20
-Dario Binacchi
-Senior Embedded Software Engineer
-M. +39 328 0625246
-dario.binacchi@amarulasolutions.com
-=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=
-=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95
-Amarula Solutions SRL
- Via Felice Cavallotti 25D, 41012 Carpi, MO, IT
-info@amarulasolutions.com
-www.amarulasolutions.com
+Hi,=0A=
+=0A=
+The Sashiko review of my required_dev fix [1] pointed out two races in=0A=
+the Rust OPP abstraction. I checked both on v7.4-rc5 with that fix=0A=
+applied (arm64 QEMU virt, KCSAN). Both are real. Neither comes from the=0A=
+fix.=0A=
+=0A=
+1. ConfigToken drop vs set_opp()=0A=
+=0A=
+Dropping a ConfigToken calls dev_pm_opp_clear_config(), which sets=0A=
+opp_table->required_devs[index] to NULL. set_opp() reads the same slot=0A=
+in _set_required_opps() with no lock. Table is Sync because the accesses=0A=
+are "properly synchronised by C code", and C users clear the=0A=
+configuration only after they stop changing the OPP. Safe Rust code can=0A=
+drop the token while another thread is in set_opp(). KCSAN reports it.=0A=
+=0A=
+  BUG: KCSAN: data-race in _opp_clear_config / _set_opp=0A=
+  write to 0xfff00000066b82a8 of 8 bytes by task 53 on cpu 1:=0A=
+   _opp_clear_config+0x5c/0x2e4=0A=
+   dev_pm_opp_clear_config+0x2c/0x40=0A=
+  read to 0xfff00000066b82a8 of 8 bytes by task 847 on cpu 3:=0A=
+   _set_opp+0x1ec/0x70c=0A=
+   dev_pm_opp_set_opp+0x70/0xd0=0A=
+  value changed: 0xfff0000005ecf810 -> 0x0000000000000000=0A=
+=0A=
+It came once in 10,000 iterations. Each iteration drops a token 10 times=0A=
+while set_opp() calls are still running, so that is about 100,000 token=0A=
+drops during set_opp() calls. KCSAN samples accesses, so this is not a=0A=
+rate. The control drops the token after the set_opp() calls end and had=0A=
+no such report. I did not test whether set_opp() can then use a required=0A=
+device whose last reference goes away right after, which would be a=0A=
+use-after-free.=0A=
+=0A=
+2. set_opp() vs removal of the required device=0A=
+=0A=
+On the genpd side this is a race with device removal, whoever the caller=0A=
+is. genpd expects its users to keep the genpd attached while they set a=0A=
+performance state (the comment on dev_pm_genpd_set_performance_state()).=0A=
+C users avoid it by stopping their OPP changes before the required=0A=
+device is removed. Safe Rust code can call set_opp() while the required=0A=
+device is being unbound, so the Rust API lets that be broken.=0A=
+=0A=
+genpd_dev_pm_set_performance_state() gets the genpd through=0A=
+dev_to_genpd() and takes its lock. genpd_remove_device() then sets the=0A=
+required device's pm_domain to NULL. genpd_set_performance_state(),=0A=
+inlined into genpd_dev_pm_set_performance_state() where the fault is=0A=
+(+0xec), calls dev_to_genpd() again and gets ERR_PTR(-EINVAL).=0A=
+_genpd_reeval_performance_state() then loads genpd->performance_state=0A=
+(offset 0x690) from it. The load goes to -22 + 0x690 =3D 0x67a, below=0A=
+PAGE_SIZE, so arm64 reports a NULL pointer dereference.=0A=
+=0A=
+  Unable to handle kernel NULL pointer dereference at virtual address 00000=
+0000000067a=0A=
+  pc : genpd_dev_pm_set_performance_state+0xec/0x234=0A=
+   genpd_dev_pm_set_performance_state+0xec/0x234=0A=
+   dev_pm_domain_set_performance_state+0x48/0x64=0A=
+   _set_opp+0x4d0/0x70c=0A=
+   dev_pm_opp_set_opp+0x70/0xd0=0A=
+=0A=
+The work item dies holding the lock it took through the first=0A=
+dev_to_genpd(). All 5 test boots crashed this way within the first 27=0A=
+iterations. The control ends set_opp() before the unbind and ran 2,000=0A=
+iterations in each of 5 boots without a crash.=0A=
+=0A=
+Both come from the same gap. The Rust API does not order set_opp()=0A=
+against the end of the configuration or against removal of the required=0A=
+device, which C users do by hand. How should the abstraction handle=0A=
+this?=0A=
+=0A=
+The test module has no unsafe code. The genpd provider without hardware=0A=
+and the bus whose unbind removes the required device are C test=0A=
+scaffolding.=0A=
+=0A=
+[1] https://lore.kernel.org/all/20261215-opp-required-dev-v1-1-a50d8108b663=
+@vt.edu/=0A=
+=0A=
+Thanks,=0A=
+Juha=
