@@ -1,56 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.112
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797834848;
-	b=iUrPjuVDUJ6XuGRWVrVhZZ1WgE6x7U7Du9iUsQ94MkCWPOxWD38crA1NzzGAm8YV1Jpe
-	 PQU+hzZDcHVPPqEJPma1pMAmsAWg6wfhC+nd0ZCySoZwBYWjblsCJaafHM9jsGoQxiCAn
-	 V5FsvB50A0vSwWTvFERC1vph3tFhPnEeYE92u+aqNRt2EmEfXFotXfkCbb4TeY/oZEwFt
-	 Yf70Tq9d6sTix/yYt3NwxuuKA0tKx+foqakyQrhlfpMLXHhL3zqmMzukf909m3bm/DR5i
-	 vUhp7oV6UTxsM6mQ33ECjBuBEetivsxWlgfrXO0Y6+miuJJD8F3pMNmnLepCgq/j4hw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797834848;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=OoSj914Xmq2xcmk4nnscN3FeOPrfnkIEK4tkg59ptP4=;
-	b=BQYQmVwV2ahdqQyS4+fod7OxIwz0peMyVHP8sLqZeiTBpQklHWlc09fHZZ70jMPQFAyG
-	 0Xm9CYgk5KKu6EZfHnR6RCKkEJ6mFsGue2dLOFTblH2zSo9IKnpozRFxB/U+oQOfJ0rMp
-	 I48U+dJTsQqlHxdbO4HeiW4uO8DImaLVIZ1Q/Bo+KdqnpPqG65qChkKMSwaGh5eQM1aTV
-	 4kfMQdjFR2A/AkJNP5c17gXhOLpNeRJ2lVpV1QqhNNyIJr8qIWyr8Y/tdYelQY3CDZvog
-	 tEjk+hGOMcrF98y35g2Jd7WY7wPFvygj4d1zkgyr8TT0x+18KOWGnbyg2NwgT74gapQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=j2G5dlIU;
-	arc=none smtp.remote-ip=115.124.30.112
-Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.103
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797835080;
+	b=m2S6q7cYLMDoLrHWwMwxBkVae+a//WBebyApxn2Su53A9E54QhcyCIp1EgIyhPjHSgHV
+	 athSvjdo43vf5dgIY1X2nbGclxJWDxqi9QdPgfa5ABDGRAaWM7oqLt7QBsG6NxuVFv2I9
+	 d+ga0JfjTEO8fgv/vkFBtvqIWBiKwwr77r8RPgSDXgMNOscDs+qbkHiN75T1OQfbCO2On
+	 GgEov8QqFooFaOLdJTtLiaXyuUWVv+qyU45q+NvCszSFGb7Qw8+De1cBSxNTaZakZaZB2
+	 9CPbqua7SyAIJmJb55FfU+islhYmVlMDV5lv3lKnoaoMc84eaWTiuC/fObAQvALHqyg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797835080;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=k8EbHEYC2crPnWT/imDfdeeRUfKhnlMgjZP1EU7d0HY=;
+	b=qlZ/nP+E+HU/HilaiMLqqnYkzxyHH5TzgmXrM+9wq4cDm2OvTgFUwMN9l0gm7vLtwxJD
+	 4PUQmIOva0tmlJxR44PRDmVGe3Oo3L9HghXKN4yHZN13F64oXoXZu+7YafGPz4bnxL8Cz
+	 Syd+uGih+5E8XTi68zifPq0ZYi8DHkj1mIQ9v8Y8WQrhKcEpOHlCaYHntm0bB0bstv09Y
+	 xl8tuLodd2nVAWJUaV7MZtUO2mNkeFmoXU1TNsN07rOiGsgfh3Jx6QQS+ahUKQNI2dRpu
+	 2wcJALokmCxo37L0MPSLLbRlzL342/Mleea94n7nfAwaVF9mJ+zEd862b0fyl3LD3Fw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b="e0r83/Zj";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.103
+Received: from SEYPR02CU001.outbound.protection.outlook.com (mail-koreacentralazon11023103.outbound.protection.outlook.com [40.107.44.103])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07212606A31A
-	for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 06:34:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07212606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C721D606A333;
+	Mon, 21 Dec 2026 06:37:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C721D606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=j2G5dlIU
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797834844; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=OoSj914Xmq2xcmk4nnscN3FeOPrfnkIEK4tkg59ptP4=;
-	b=j2G5dlIUrJP4n4AIFU1Xb0W/aBeHc7oHiRrYqsgH11LbM1AMY1edqO1RccTPhCmDZu1T44nVKHeweH5mVM6ifODKTx1adcGLW5vYcKjZb6Yby8usEjQegE8ayjVmqz5Cuk1Zjd00YjuEVSMxeXDVzLxD8pQ3zl7aAlsA0PaYTRE=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068066194;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=4;SR=0;TI=SMTPD_---0XHm9vTO_1797834835;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XHm9vTO_1797834835 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 21 Dec 2026 14:34:04 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: rafael@kernel.org,
-	viresh.kumar@linaro.org
-Cc: linux-pm@vger.kernel.org,
-	jiangtianfeng@linux.alibaba.com
-Subject: [PATCH v2] cpufreq: Restore cpuinfo when set_boost fails
-Date: Mon, 21 Dec 2026 14:33:53 +0800
-Message-ID: <20261221063353.2460905-1-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=e0r83/Zj
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=BDhbU3OP9SObKfWTIZHGuS/Xyfi975PYl03FSS656+1JkksTd+4WeQUFjiSJIVKItXu5InY3bPhZSSG0XM+c3rCpE+fSo0jaB8M0awdQFas2mO6HIayUMS7K1LakjLM3fs2lPsFKcy5iN3hioF+l40n9oPq1f9zraSFMXSLbwRVeW9oLZyD7xTapU7fG9G3Pn4s5QKtCrc0pKNGbGSBKjmcXraUGhqnDmgXXSdoxISkhJeKBC6feyQW8d2xlDsS22eVaqSmh6OB5wiJgMIYFaAiyRNKY4BhinCzdGxBUWvVl2ZraCDigVHgloBk7HNsmwIKjkCVjYwG/N5py9oASDw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=k8EbHEYC2crPnWT/imDfdeeRUfKhnlMgjZP1EU7d0HY=;
+ b=sDaOws0cfibWg3FvX8M2Fv8qZraXM/UFi9ede5fn20XcjofzAnLF8rG0oDhO8E0EuFiJOSTIgtWD48Zm+DwZhofzLWZB3F7HOIaHRnhl4UD9yeDtPc+UXB3oFoVI5CuwMZLYbutk7aPCZoAvxCi77U3jAc1beg6BDWC1N+Dsp4sUFZjQdEe86ZxPZbM4KeVM4rMncKRlOxEZRn+jvyyZBk6DQsq0kXua9MLC3gW8Cx4uQT+bCHrb6rpZzy0Y+i0o2y/U+ZEEVd7mhELXUVoeJusQr5+Na6okDam6e05mDvLIpIRO8fRrych84YQXNRs+F/0+x62M15/B3JDOgYktwQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=k8EbHEYC2crPnWT/imDfdeeRUfKhnlMgjZP1EU7d0HY=;
+ b=e0r83/ZjgPUD8evlut8mJaFeBO9lGbfAPufTdWcAhd+mNgjUB9pdKD98h5evQCFQvZn2JMq12mhmb5tf7xuScOwLhV4fLHgoIHE4tkp6k5OFKtoqeNQktPnOEAPM3grB2DXZtxaQaUnoHs/FqVutUgV6xWlM6y5uCCTxero+mSzFuk7k3VktClSLiqURfAhfFzTqwhvwCrqKPjc8NEBMO9WCieUnwR+KKQnxCuTjx+JpbNCC4kR6KJiJjAJF8Fd6uilb4NeXQHOgQ9OI2j94OVH5a4MyhmuPxcRDRL4vYxkkPLRNuKLxttghexO8FQvOhpc20TegtkxUAbYzNkD7tQ==
+Received: from KL1PR03MB5778.apcprd03.prod.outlook.com (2603:1096:820:6d::13)
+ by SE1PPF994939445.apcprd03.prod.outlook.com with HTTP via P2P; Mon, 21 Dec
+ 2026 06:37:54 +0000
+Received: from KL1PR03MB5778.apcprd03.prod.outlook.com
+ ([fe80::e1e:5c95:a889:828e]) by KL1PR03MB5778.apcprd03.prod.outlook.com
+ ([fe80::e1e:5c95:a889:828e%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 06:37:54 +0000
+Message-ID: <b612c527-3835-4f62-9b84-3054aae0e96f@amlogic.com>
+Date: Mon, 21 Dec 2026 14:37:49 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/4] cpufreq: dt: Support multi-clock OPP tables
+To: Viresh Kumar <viresh.kumar@linaro.org>
+Cc: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
+ Stephen Boyd <sboyd@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+References: <20261218-opp_core-v3-0-5ec89ca51b4a@amlogic.com>
+ <20261218-opp_core-v3-2-5ec89ca51b4a@amlogic.com>
+ <ayizfY-Mv3vCUgQg@vireshk-B250M-D3H>
+From: Chuan Liu <chuan.liu@amlogic.com>
+In-Reply-To: <ayizfY-Mv3vCUgQg@vireshk-B250M-D3H>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: TPYP295CA0058.TWNP295.PROD.OUTLOOK.COM (2603:1096:7d0:8::9)
+ To KL1PR03MB5778.apcprd03.prod.outlook.com (2603:1096:820:6d::13)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -60,81 +95,150 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: KL1PR03MB5778:EE_|SE1PPF994939445:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 1acf6acf-bde2-4712-ab6c-a8323df28c2e
+request-id: 60459509-7162-4a08-36a1-08df5f2cf122
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|366016|1800799024|4143699003|5023799004|11063799006|56012099006|261009221227099003|261009223027099003|6133799003|18002099003|22082099003|261102123227099003|261026140227099003|261028144727099003|261021123027099003|261022113327099003|261022105027099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	7OACcr8Y2vy4D6agdoIWxow/4aoZqGHaCpBZ3+uQHZG6PaXkn92Hl1CUczwe/9gYhXqXEjDBeESMkeGNUq3MI/QqnhY9VobQy6jz2kN91ET2P9FXFze2kum3zdOzl4Geb+REvHJcyBsPzcfDE2EUqZsWpojEqp1v4oGgAn4e4Fep5bOBwLBzmlHKqoga8zMtG74pRml3iev6UW5BSYNsTZCxgcKYPWY98W8jJDkSPSoeHBVrWUmY2KSzUc+on8XjmG6vLvnGDDDlu2V/eZ12Gs7WJNAAmp7GHJF050Cy/XiKZ25MSDmU1yswfOF1CzU7LmPF4/LBcXkhhSdUGvVMiBP4Wg+y6ReVpAmnAjnQMpdhLE1+uX3GG5bJMBIcLI2KAggKWSrznE6R78lSkFM8LMqGO3NwDsfWuMxSnBpcjQhTjfzb9CUH5lKWdOGmssLtlQrbCyi/HTtpA6ztml5p4p/qCQj7aZuGhxhyoluuH9kDDyuOtQN5cX+77j5X4ilP9qChcgzPGDPb2Xp5vossD5U5xWr+jmLGVlDIyftAvIE//Z6lX/KxkTEqUk8ZRBb83dD1cCz64xpm1R5sK3bb86P8SfP2qXDGGgHEVTYAX1/JRB7bS9j3KK6d1EZktEv/zFxscJBkgAThBnW/MBfv4YlizudHoVWq4YV2pZkRX0k=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(4143699003)(5023799004)(11063799006)(56012099006)(261009221227099003)(261009223027099003)(6133799003)(18002099003)(22082099003)(261102123227099003)(261026140227099003)(261028144727099003)(261021123027099003)(261022113327099003)(261022105027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?RFJMS1p4anRqenpFVThoa2dlbTFZUkg2T0RaVUp0WG5iNmlaSUZiUy9QZzAx?=
+ =?utf-8?B?VHIxb1kzZ1hxVXp5VndxQkN1anFqTG5XSzR3TzJrN2dJK004UWNKQzhTSktK?=
+ =?utf-8?B?RmlOZ01LcjJBZ3RTT1JvcGtycUJDUWh2ZWpVZThIcUlwQjVraExkcndNbWtK?=
+ =?utf-8?B?N3V6OUp6aXViKyt0VWk2enpJWkptL2VQVGxzMzBFdktZcXQrR1dHc0tOSlhD?=
+ =?utf-8?B?SHdkenpwNG9ZNW01WnBwWTgrUXpmeHZ1eFZveDA5QjVJNWJlU1puNnJtTm9s?=
+ =?utf-8?B?bEhpVkJzbTFNVGtVZEJVbko4U2g3MWhLYnNLSVZlS2tHaWtEdkpWcE9nY0NY?=
+ =?utf-8?B?Mk5aVTEvRkFtZTRTS3VXLzRtU0tqZVE2Nkw2ajlESVQ5dFlGN2gyWTJoT1hR?=
+ =?utf-8?B?UytQK3A4ME1RenU4L1NDdXlPNXp6aDhWQ0lWVVNsTk5JQUF2RGxIWmpFa3A4?=
+ =?utf-8?B?MkhreCttbHRxZFhmR3d6MlFwZE9jNUZoQVBqb0ZWcGtSVmJ6LzR4OWFLYllV?=
+ =?utf-8?B?dUdKSGdIWTQwWWg1UExjYjhRaHZmWk1EV2dFZzdLVXROUzdPMWh0dXU2Vm5x?=
+ =?utf-8?B?NlF2VVA3cnVwU0w2RzJiWnE4NDYyRG91ejhjZVExVjJScDBYUnVGcWMzQms2?=
+ =?utf-8?B?R0pJb2pTMXRCUXl6T0FPUitlQ3UrSTBrcG1ndWJaZjZhWW1WdFRVQXhEM1hC?=
+ =?utf-8?B?T0FqWS9RRGU3M0JGSmR1Mkl3SFUxZXIwU0tGS2NVcWhaOXE4NElZU2x5alU4?=
+ =?utf-8?B?K1V2cy9IOVNlcVQ0WTRnbGxJRkx6RlhiemFCMzFZU29ZOXV0QnRVTE4zanBq?=
+ =?utf-8?B?YnF4UFgrTjB4LzZuY2JsYmRidFdEWlZ5dWJXNVZZMDUzQ3hYMVd1aHovcmY0?=
+ =?utf-8?B?b1dibERFRmhuaERBYUZoa1BOVkdrMWN1VmNya0lZZlBncWJQdjdDVmdML3Q0?=
+ =?utf-8?B?TldlejFuMHdrbUwzNXE3cHhLdFJCV216WE9mNGFXZUVmaHZlbGhYalNxbnQ1?=
+ =?utf-8?B?a2pXaGZ5T25Ta2JrNWRBakNBSDZWakQ1MmFtVFgvRS9qcXIzOC9CMFZKTVJ1?=
+ =?utf-8?B?ZEtrNEVtVU9BMGlCSnpPT09ueHZ3eW5DSHQ2cjNXVkxUbXprYWsxdXE2UEFO?=
+ =?utf-8?B?dStHd3VrMGJHU0c0Z0V6QlY2NjYrVC8rQUtiUEJ0b2d2c1JGblc2ZDdnTGN2?=
+ =?utf-8?B?Tm9Ua2RWbGNGd0oybGEwWU5qdVBLdmxrVjNkZ2c0emh1RnR4N1VISXdndDJl?=
+ =?utf-8?B?YlJ0a2wzNklzNjI3UDluSXZ4Z0dUK1ZFYXhmcXB6MGdpaVVYUzl1d2pIYWw4?=
+ =?utf-8?B?U3RhazNTQm9UY2psTEYwZkRybnJrWUhVWWdheGNEa2VBUnluNFhpUHhjNEta?=
+ =?utf-8?B?U1JBZ2I1WTIyc3YrWWV6aC9sMjN3K0NmcHAxT0l2dDl4QUFkSktpOGdMbHFp?=
+ =?utf-8?B?MnBRU0d6c052MWZyWGF4Ty9nelJqZFc4c2R4Q0F3REZ0bGRDVmJUZjZ5L1Bz?=
+ =?utf-8?B?cjgzQXhsTWdlM2tLbGtPNmpHVUtIZ0hKWHdmUER3RTNDOEFwYUVJR0dnSzA1?=
+ =?utf-8?B?b2tYcFRiTTdnbXh3MGVwY1cvRUFaZnVoMlpnSm9WWEptNmduMXpOL2k4Qy9v?=
+ =?utf-8?B?UUt5aWc2MmhVMDZpZmJQcGRGQVE4Y1JrelZ6RkNWYmszSUxnTkZWblZpTkt2?=
+ =?utf-8?B?RTgyRC8ycGxib05EQWJQTzBvMTFsZ29kSUp6Q1pPKy94Y2xvMlBqTWttb3Ns?=
+ =?utf-8?B?bmdzcitReURnWTJNdndyNWJvODJ1REVuQTZDQXp0RGZZRHpmcnZlUTA1UVdV?=
+ =?utf-8?B?Y3U5aVRKa05kejhPVVlWM1Yvc3h3QTN0azZRWkhLN3ZuN2FIWGplQU1SQzh6?=
+ =?utf-8?B?dmlsL095dy8vZTgxbGR2dkdXVXdESFljbHJYRGE1RFpueDVDMDhwOVBoK2JL?=
+ =?utf-8?B?UFZCWUlCdGJPU3BRQ2JHM0lUZDQ3RmhhS0dSSXRJWUIyTUhYRmdjd09kUkRI?=
+ =?utf-8?B?NlpCVEpSSXZleDRrSWx4cmxkSkhrUHNWd1FqeVdEUzk2WDFFRWxoc1o4NEZo?=
+ =?utf-8?B?UVA3NEt5Z3lqcDVYQUpPbVZxR04xMXZBRTl0ZjMrc3VaWE80T3pFb0p1ZFAv?=
+ =?utf-8?B?eVBZY3piZ2k3M1RkL0IwaDF2YjlMdFlhT2RDZm9kS1dQVENteVFwWDBmeFgw?=
+ =?utf-8?B?L2NKWUlTY04reHNzc2YwUGtaNTBaWFd3elU0Uy9hTzNJU0MvL1RHenlERnpo?=
+ =?utf-8?B?YythQlRVNkVMbHFxOWo1MmpLVFNtSnBLaFZ1eFJkSzRDZ2NrYTNLVFgzQ2xM?=
+ =?utf-8?B?K1NEMjUxb0JYaFlWWS80aW5HQU96Qi80QjFmVDBwUk5mSGMyd0x3dz09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 60459509-7162-4a08-36a1-08df5f2cf122
+X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB5778.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 06:37:53.9802
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 3QiN4IEGbgPbW0RZ5ZTAbH5cS6Q7cxo1ffQLA5WKiMYxfSX8zEBJ8WoxlCH2Jd/ioZi0TXj5YI1T/5rfnuNbDw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SE1PPF994939445
 
-cpufreq_boost_set_sw() rescans the policy frequency table and updates
-cpuinfo. If the driver callback fails after changing that state,
-policy_set_boost() restores only boost_enabled and leaves the modified
-cpuinfo frequency range behind.
+Hi Viresh,
 
-Save the complete cpuinfo before invoking the callback and restore it on
-failure. Also restore it when the subsequent QoS update fails, and report a
-failed reverse driver callback without replacing the original QoS error.
-This keeps the local flag and the frequency range consistent with the state
-before the failed operation; it does not guarantee recovery of arbitrary
-driver-private hardware state.
+Thanks for the suggestion.
 
-Qoder, an AI coding assistant, helped analyze the state transition and
-prepare this fix.
+On 12/21/2026 1:05 PM, Viresh Kumar wrote:
+> [ EXTERNAL EMAIL ]
+> 
+> On 18-12-26, 17:12, Chuan Liu via B4 Relay wrote:
+>> From: Chuan Liu <chuan.liu@amlogic.com>
+>>
+>> The cpufreq-dt driver currently changes frequency through
+>> dev_pm_opp_set_rate(), which is intended for single-clock OPP tables.
+>>
+>> For multi-clock OPP tables, use the first clock as the primary
+>> frequency key to find the target OPP, and pass the complete OPP to
+>> dev_pm_opp_set_opp(). This lets the OPP core configure all clocks
+>> through the OPP table's config_clks callback.
+>>
+>> Keep the existing dev_pm_opp_set_rate() path for single-clock OPP
+>> tables. Use dev_pm_opp_get_clk_count() to select between the two
+>> paths.
+>>
+>> Signed-off-by: Chuan Liu <chuan.liu@amlogic.com>
+>> ---
+>>   drivers/cpufreq/cpufreq-dt.c | 27 +++++++++++++++++++++++++--
+>>   1 file changed, 25 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/drivers/cpufreq/cpufreq-dt.c b/drivers/cpufreq/cpufreq-dt.c
+>> index 7d5079fd1688..10189b66c310 100644
+>> --- a/drivers/cpufreq/cpufreq-dt.c
+>> +++ b/drivers/cpufreq/cpufreq-dt.c
+>> @@ -31,6 +31,7 @@ struct private_data {
+>>        struct device *cpu_dev;
+>>        struct cpufreq_frequency_table *freq_table;
+>>        bool have_static_opps;
+>> +     bool have_multi_clks;
+>>        int opp_token;
+>>   };
+>>
+>> @@ -51,9 +52,23 @@ static struct private_data *cpufreq_dt_find_data(int cpu)
+>>   static int set_target(struct cpufreq_policy *policy, unsigned int index)
+>>   {
+>>        struct private_data *priv = policy->driver_data;
+>> -     unsigned long freq = policy->freq_table[index].frequency;
+>> +     struct dev_pm_opp *opp __free(put_opp) = NULL;
+>> +     unsigned long freq = policy->freq_table[index].frequency * 1000UL;
+>>
+>> -     return dev_pm_opp_set_rate(priv->cpu_dev, freq * 1000);
+>> +     if (!priv->have_multi_clks)
+>> +             return dev_pm_opp_set_rate(priv->cpu_dev, freq);
+>> +
+>> +     /*
+>> +      * The cpufreq freq table is built from the OPP key, which is the
+>> +      * rate of the first clock. Look up the target OPP using the first
+>> +      * clock's rate, then let dev_pm_opp_set_opp() program all clocks
+>> +      * of the OPP via the OPP table's config_clks callback.
+>> +      */
+>> +     opp = dev_pm_opp_find_freq_ceil_indexed(priv->cpu_dev, &freq, 0);
+>> +     if (IS_ERR(opp))
+>> +             return PTR_ERR(opp);
+>> +
+>> +     return dev_pm_opp_set_opp(priv->cpu_dev, opp);
+> 
+> Why can't we have the same path for both single/multi clk case here ?
+> What about using find_freq_ceil followed by set opp for all cases ?
 
-Validation: v1 ARM64 W=1 object and complete Image builds passed. An
-isolated KVM fake-driver A/B on thermal/linux-next reproduced the stale
-cpuinfo max on the unfixed base and restored the local flag and cpuinfo
-min/max with the fix, while preserving the successful policies and global
-state from the partial-enable series. v2 only initializes saved_cpuinfo at
-its declaration and does not repeat that A/B. QoS-failure injection,
-reverse-callback failure, concurrency and real hardware validation were not
-run.
+I tried using dev_pm_opp_find_freq_ceil_indexed() and 
+dev_pm_opp_set_opp() unconditionally in cpufreq-dt, and the changes have 
+passed testing on both single-clock and multi-clock platforms.
 
-Link: https://lore.kernel.org/linux-pm/20261218144808.2655706-1-jiangtianfeng@linux.alibaba.com/
-Fixes: 218a06a79d9a ("cpufreq: Support per-policy performance boost")
-Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
-Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
----
-Changes since v1:
-- Initialize saved_cpuinfo at its declaration as suggested by Viresh.
-- Carry Viresh's Acked-by.
+With this approach, we no longer need dev_pm_opp_get_clk_count() or the 
+have_multi_clks flag in cpufreq-dt. I'll drop the corresponding patch 
+and simplify the set_target() implementation accordingly.
 
- drivers/cpufreq/cpufreq.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+> 
+> --
+> viresh
 
-diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-index 48b2ccaa8c0b..ac6d37b65a05 100644
---- a/drivers/cpufreq/cpufreq.c
-+++ b/drivers/cpufreq/cpufreq.c
-@@ -581,6 +581,7 @@ static ssize_t show_local_boost(struct cpufreq_policy *policy, char *buf)
- 
- static int policy_set_boost(struct cpufreq_policy *policy, bool enable)
- {
-+	struct cpufreq_cpuinfo saved_cpuinfo = policy->cpuinfo;
- 	int ret;
- 
- 	lockdep_assert_held_write(&policy->rwsem);
-@@ -593,13 +594,21 @@ static int policy_set_boost(struct cpufreq_policy *policy, bool enable)
- 	ret = cpufreq_driver->set_boost(policy, enable);
- 	if (ret) {
- 		policy->boost_enabled = !policy->boost_enabled;
-+		policy->cpuinfo = saved_cpuinfo;
- 		return ret;
- 	}
- 
- 	ret = freq_qos_update_request(&policy->boost_freq_req, policy->cpuinfo.max_freq);
- 	if (ret < 0) {
-+		int restore_ret;
-+
- 		policy->boost_enabled = !policy->boost_enabled;
--		cpufreq_driver->set_boost(policy, policy->boost_enabled);
-+		restore_ret = cpufreq_driver->set_boost(policy,
-+						       policy->boost_enabled);
-+		if (restore_ret)
-+			pr_err("%s: Failed to restore BOOST for CPU%d after QoS error: %d\n",
-+			       __func__, policy->cpu, restore_ret);
-+		policy->cpuinfo = saved_cpuinfo;
- 		return ret;
- 	}
- 
-
-base-commit: daf3a6de9acc6b1a219992d432a93eb5a74e0053
 -- 
-2.47.3
+Best regards,
+Chuan
 
