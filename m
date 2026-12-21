@@ -1,61 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873630;
-	b=x6HCzS330eZIqF29j7Sa0VL+pV4DDOsU8f3xB86kK+tBOxwIWSd2KWvjdx/PagKuDM11
-	 KTntpnngCsFfW6iRD8oKdG7KG7zXfAS7Xfc1j/uJaht+iGpsqsogp6AythRANr9JX2h2m
-	 v9xTtkPLOr1x8yQKaPt9YHJ3oIKFsNhqbws/i1sQ2BLffYaNrzDiEKGoe4NZVFoLaDeEa
-	 QwQ35iZLWUdEETIUmkxCsMQDHHEjPzl1jbPZ1hOHB2VRKwlwOFwvTfHr6Cw8s9ySFzsGa
-	 OYKUNxhzzn0wumJAcjPUu6ShhNSjlGRJkra3Zpe7Z4yEQVBAKkadfrLD2xNEYZQM90w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873630;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=1NEBF65MwV2z1lOaTZ+Uhf6IAiXE2tQsDvhrBrIUDwk=;
-	b=IVkXwSL9+m+1xmtB40NCSyC44hWZSD/w8moB66o/POnSTYbbdko7uTs1XRBFukopiOrC
-	 MNVeyLxiBdA6w6sjYIgWv24ZpdGOxWzm4mzvlkDAHXGeqEQcKuFYAOokYtVAo4Zu3mvc2
-	 +GR+Ptz+tI+eP7pmH5cTzwROKHZn3wmPGc3MfUkzzbHV+QHA3c2Zzw+q/b+urrCFs4b+X
-	 w7l6iWUBGymfa/vsTRC+UE0acbpmPC54ya01bBmk5bkjjTmGSyWylzRXSZJfATp6AFHqk
-	 bE2cuSo5XNu/QDjEuC8SNRA5JIG/32k3duQL3KEPIN9tY91lJDFji92dWVR/0PEzIAw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ui5VLJEh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797873718;
+	b=nzaRDcpSL8JgSzQbjMbT6nYt0L3vmHEEhMaHw31A7+UVW+95kFERMHASFcQSmfFVv5FT
+	 M88ZM4Qea9oAg0R1m+XzPIfyf3Ji0ZM87cXsdSFyVVgqaW6nrqUL21yhvmHs1FwreK1JN
+	 3hpLetCu7pWxslONoVLJfAJIpHUWLr15S9Bsd/bC2stZrzwzsM2b6Q1QO+ph0y5v6DbE6
+	 rwtNNBRFRh+Ums24TSZiDDOfiK+GHKM13p5UvNEZLeAMqorqBgl6MrSL4jqgM84eG4sN+
+	 7jSVfkqXCk/Bo08MuDKDHqeSdQeeKVieJdTaevHTgDaOm4YRnmXSwBUiMol9CofkRmg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873718;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=UsgYrbV66deWAY2LYr9s9I/du2+LspoBtJA7uRiuW1Y=;
+	b=0xTl/SKJSWV7XxzniUbTKMp/I2bftBZIRZoOaeK5EyBoGYk3QV9zoCkq1XB+FCXQe2Ss
+	 UG4SIMNzKNJ6GfgbQYDPLjmZCol2qaYuabr8dU30i1R9cQ5GhBo9ZlbpmYwNgVaqA7co0
+	 PoKjZNR/4p12Lvomsz20KQcvw5tyh+H1dJIC1+9YQAN2zC/4OjoYbIjBaA6wbtrtKbEG4
+	 oCI0w166gf23LJ17HZVUBc5whCxxoUXJkHn8nszAN6RbJamgPmS+mwGOaFTv3QyYWyo1j
+	 oXkZQTBj4Jm9F2QS/7hhfI83mtX2x/8dlo6gzN/SNkpiewi8Kl20liYlirapS9+29NQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=sYhLiFN8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DAE9606E119;
-	Mon, 21 Dec 2026 17:20:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B39960AB5FD
+	for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 17:21:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B39960AB5FD
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ui5VLJEh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 752C81F00AF0;
-	Mon, 21 Dec 2026 17:20:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873630;
-	bh=1NEBF65MwV2z1lOaTZ+Uhf6IAiXE2tQsDvhrBrIUDwk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ui5VLJEhARPgnfR1clU1H91TZhywaQMB3ST2pb55E9NbImjXQv43SF3GwVI9o82LL
-	 kvM2TO0zr85WlA1L5mGqwvF2oNJpr3B6yR4POS1BR/vglVjqQd8e7Zh8Zwr2m2oJPg
-	 7dabPQM4SjowTeDJxE3yMD0vC3xrj00d/OIJDXlJoIsDDQ0ZGwt3D3Gk0C77Vi04tt
-	 eRY2ReiU2J/s+zA59/VsyDv8LbipWp4iIFBYXSBRDhX2/eUshf4dn3ToBoqyeLT7oA
-	 BGDFoK2jwme8f2BSw3rUkjQGsW3CWU+U7eATGvugbF8jO+FAeV6zLL9vEi8i2g0Hyf
-	 09Ba7TrG40QGg==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Henrik Grimler <henrik.grimler@axis.com>,
-	Andrew Davis <afd@ti.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Sasha Levin <sashal@kernel.org>,
-	sre@kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] power: supply: bq27xxx: add support for bq27z746
-Date: Mon, 21 Dec 2026 11:52:30 -0500
-Message-ID: <20261221171316.1184659-235-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=sYhLiFN8
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6c8e6b96538so4894550a12.2
+        for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 09:21:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797873715; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HBnAa7SIaC6B/aFMgCae/H6/F3tB0kmTc7CtX92Y3V3BDZHJr05EFVhhnbZQae2mDi
+         l8TX5jAvUi2JHz14wKhPh/rt2MIU0ZGGj5IQtvo1q+E9tn0uxdId6s6yCmXw+31/s2TY
+         MmrmiD3cCa8K6T5OYgq/oDemwp9nufT/u1C7wILgjB+O9CDHaoqu+c/8r0UbNvY0mg5B
+         FhsmRDA/pM0tuC7LHXsnmgEftc6rWxoOW6UQUcQPZUj6S6ZRneqO7z6aZxkVDrS8m31Y
+         XEm736NIieqXykPk9lry/4Njjoks/9YDebujDwztlQTH5lxxdN09ahMG6mOyQFR8KjdM
+         htQg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=UsgYrbV66deWAY2LYr9s9I/du2+LspoBtJA7uRiuW1Y=;
+        fh=LWCo3Gp1/1zpETBVqhWJTjnlQqezMt7l162yrKlCbkU=;
+        b=gZejQ3a1gWKbzrh3ah9zTrGO6U4thHwjiPRFiK/HC1QBlE+l+e8TJ23nQbuRtVugtB
+         HCCz5lD6M5ZnFADSmybnMsdhSQ6wIUi1zlz1+RWZOgLyeriqcm+gGFKoTuvgCKxljJrA
+         por+h5hWeuipNcb0T3fTL1IW2MRpf0FjrscJpqi/AnlxpqYNnTwe/AobC0zHPp8Z9epr
+         0xCwApkMYSSQ0+jIMvuh52nmnw5J7HpPTcDzWp/vrMWsZ0VZ8To/mvuK2yqvxgssuGAI
+         PlxnmFyeRxJkM5ROs8BGwitul3dawkly/dabtx8sOGxV+2QzYL5hwPY1Ro0EXNdRgCew
+         O/Xg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797873715; x=1798478515; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UsgYrbV66deWAY2LYr9s9I/du2+LspoBtJA7uRiuW1Y=;
+        b=sYhLiFN8OEGlGySovF60JWqdWuU6oCfl6eYywUEUnB7Xt2SFFxA3XRfpXs2BySz84G
+         FRHaRMPpZ5vRfk8nYEv0SqGYvY3ZKF5KmWBI+2rdZ2Qi6PtuKS9iyFMjllJBnkfddOSj
+         Oj3hb/Akh4iQ0NLGYLkWIihX5UB7fxPoBSJZBUuJoCjU0zzTAeeaD+YfLLU0G1QjDvMx
+         x9Xn6XMluE0olQK+wTg8RKZWsA2Sy93/G94ib03FQQpSoZ1WCLX+ZHrt3iLKmcSA3rNe
+         dKdeBeo1GUoAQdb4RwXNCekaWGHSeScQFuEyXw4EmnAKEctRqlpaEFf+2FWLI9X9H/fn
+         IrZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797873715; x=1798478515;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=UsgYrbV66deWAY2LYr9s9I/du2+LspoBtJA7uRiuW1Y=;
+        b=1gn0n3WFkSUvMtMXOeEGUT0dN6sGjZnQnZya5oWz2FEZk1BtfOBEZ2ycFS8T0Xbebg
+         xgNvJWQSTRrLrtaMCfMRHFnoSuIJQIVgOC+hbt71TxxsrBiJBjYjpF5EOqhmNy4IaeyP
+         7nQ48K9KGbFfvxvirQ08TOEuenT+bk4yRJJkHiO3wFfSqdYPr5t9oGh29z7EKrayoNXo
+         mOkNAMNiK9xpWR44RD18LXLmFigRFyudRMWRxv50KJgVw4Fb6NiqcXiVYERA34GkZ4bn
+         M9H4B1PPdhf+7aOtDR6F75Yt3aLb4FK70HayCLzXqyLsJR0NbBQkWZ1lqcj1kOL9Gs46
+         SeIg==
+X-Forwarded-Encrypted: i=1; AL+hErGmxd+T+lxASREobsKwLHhetCoTelqn7fL+9phxdBR02D/DfFJDjt7N2djSMMh5OZe+VNl09DAjTw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHFloiKSjrcFVHl2OKzWQSrSuMn+ugv7zyZTX9fdnJT8vrkYZav
+	KezeWTfjFMYXKtPokrS9qfRM+lr5HzGdhZZ3xPAtBzys0j8excrPXGozMw/m1VA3m79shDYPpoZ
+	tnxup6qezL/MdxeZBTpogDxbGfoxV0ioYHkjDq8faHw==
+X-Gm-Gg: AZFdTZdnUs1yDtsxExIIxHYfSlPiWMfSa3CbRxb1zQ28a1M/MG7vDQcAbA+jeQ6IxCi
+	/NAXxK7qT3y+Prh4yaqZstOuEABbxWL94RADZ+LI4pm1OcEirBXr9V9+cGYBTmlDAkojaGmZmnq
+	2zolambxqAMc6tKwQoohNdpSz7z40rTcUk0rJ/qq77/hAhkEy3ZtvNkE6f4vfIxL2XvD5eFHeyH
+	qd//t3IkIeSZ/wpdPTDDxhFoaH4c61v9invCaxCqGob7cySDb+Mf84BtMIokIyM1MJ4Z9q6Tayv
+	mUcAm2ujD3U77bn7Eqd9PPRIJyko1broA/qp2jbyxzNgdtaW1/qtDj0G81xdgp+yuPkigQHcMmK
+	EV+6NaM/41sqUgV4kBpUNpWNZ5w6CCzbr5ugKkXytYR38xT/oTP3Nr4OXMB+amVlVK/Bt/+0HvV
+	QaxHfcqY0/bcU7GA==
+X-Received: by 2002:a05:6402:11ce:b0:6d2:398c:34e7 with SMTP id
+ 4fb4d7f45d1cf-6d2398c5dd0mr776867a12.15.1797873715347; Mon, 21 Dec 2026
+ 09:21:55 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -65,390 +104,214 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org> <23499135-871f-40bf-a23e-ba79c2bddfce@arm.com>
+In-Reply-To: <23499135-871f-40bf-a23e-ba79c2bddfce@arm.com>
+From: Vincent Guittot <vincent.guittot@linaro.org>
+Date: Mon, 21 Dec 2026 18:21:42 +0100
+X-Gm-Features: Aa3M54oX2emUNJZJXN-Q4SmGI8cD2U4Egf394gkhtuSOezgMQsN-SxFFgClwvEQ
+Message-ID: <CAKfTPtCWRDC2wFAcSqn9Wdf=k3EZ+mFry66nGKfqJPQhqih+-Q@mail.gmail.com>
+Subject: Re: [PATCH 00/20 v4] Improving latency of short slice tasks
+To: Lukasz Luba <lukasz.luba@arm.com>
+Cc: qyousef@layalina.io, christian.loehle@arm.com, sched-ext@lists.linux.dev, 
+	changwoo@igalia.com, arighi@nvidia.com, tj@kernel.org, 
+	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	kprateek.nayak@amd.com, vschneid@redhat.com, mgorman@suse.de, 
+	bsegall@google.com, rostedt@goodmis.org, dietmar.eggemann@arm.com, 
+	juri.lelli@redhat.com, peterz@infradead.org, pierre.gondois@arm.com, 
+	sshegde@linux.ibm.com, kayracizmeci@gmail.com, tim.c.chen@linux.intel.com, 
+	elif.topuz@arm.com, qiliang.yuan@linux.dev, mingo@redhat.com, 
+	rafael@kernel.org, void@manifault.com
+Content-Type: text/plain; charset="UTF-8"
 
-From: Henrik Grimler <henrik.grimler@axis.com>
+Hi Lukasz,
 
-[ Upstream commit abe09806ef8b76f47e6248c82abc1d1623e9f985 ]
+On Fri, 18 Dec 2026 at 19:14, Lukasz Luba <lukasz.luba@arm.com> wrote:
+>
+> Hi Vincent,
+>
+> On 12/11/26 14:10, Vincent Guittot wrote:
+> > This is another round of scheduling latency improvements which fix
+> > some remaining corner cases and start to fix somes cases when multi
+> > short slice tasks are running simultaneously on the system.
+> >
+>
+>
+> I'm back with some test results (power, wakeup latency, from
+> the 1st platform and I hope 2nd dev will be ready for v5).
+>
+> The patch set looks promising.
+>
+> Short summary
+> -------------
+>
+> You remember we've been using the LISA camera workload [1] back ~2016,
+> in the early days of EAS. We used rt-app to simulate an Android camera
+> application. The threads wake each other up as work moves through the
+> simulated camera pipeline.
+>
+> I revisited that workload on a ROCK 5B+ (RK3588) to see how mainline
+> (tip/sched/core) EEVDF handles short slice requests and what the
+> placement series adds.
+> For all 90 runs I used an adapted version of camera-short.json, the
+> six-second profile. I changed the slice for 4 of the 57 threads
+> and left the other 53 at the 2800 us default.
+>
+>    * Mainline EEVDF already gave a large reduction in wakeup latency.
+>      For the 4 threads, p95 fell from 2585 us at the default to
+>      748 us at 500 us (-71%) and 380 us at 100 us (-85%).
 
-bq27z746 is similar to bq27z561, but has additional battery protection
-logic. The standard register map is a subset of the one found in
-bq27z561. There are some more differences among the ManufacturerAccess
-registers, but the ManufacturerAccess registers are currently not
-handled by the driver in any way. Therefore use the same regs and
-props for bq27z746 and bq27z561.
+Yeah, setting the slice already helps improving latency
 
-Signed-off-by: Henrik Grimler <henrik.grimler@axis.com>
-Acked-by: Andrew Davis <afd@ti.com>
-Link: https://patch.msgid.link/20260818-bq27z746-v2-3-0371e206665f@axis.com
-Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+>
+>    * With the series, p95 for those threads fell a further 31% at
+>      500 us (517 us) and 23% at 100 us (292 us) compared with
+>      mainline at the same slice.
 
-LLM Generated explanations, may be completely bogus:
+Good to see further improvements with this patchset which should cover
+more use cases
 
-**Backport `abe09806ef8b7` to the checked-out Linux v7.3.6 tree.** A
-board that identifies its gauge as `ti,bq27z746` currently cannot bind
-it to the BQ27xxx driver. The patch supplies the missing I²C and Device
-Tree IDs and selects an existing gauge profile. It applies cleanly. I
-built both driver objects and verified that the new ID selects the
-intended profile and that all 31 existing I²C IDs retain theirs. This
-qualifies under the local stable rules’ explicit device-ID exception.
-[Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15)
+>
+>    * The series had little effect on mean board power above idle
+>      at matched slices. The difference from mainline was +0.2 mW
+>      at 500 us and +1.7 mW at 100 us. On both kernels, shorter
 
-### Phase 1 — Commit message
+Thanks for testing the power
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `power: supply: bq27xxx`, verb `add`. The stated intent
-is to support the TI BQ27Z746 battery fuel gauge. |
-| 1.2 Tags | `Signed-off-by: Henrik Grimler <henrik.grimler@axis.com>` ·
-`Acked-by: Andrew Davis <afd@ti.com>` · `Link:` [original patch](https:/
-/patch.msgid.link/20260818-bq27z746-v2-3-0371e206665f@axis.com) ·
-`Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>`.
-These are all the trailers. |
-| 1.3 Body | The author explains that the BQ27Z746 has additional
-battery protection logic and a subset of the BQ27Z561 standard register
-map. The driver uses the shared registers. The message gives no affected
-kernel version, crash trace, or reproduction report. |
-| 1.4 Hidden fix | This is explicit hardware enablement. The user-
-visible problem is missing driver binding for a device identified by its
-own name. |
 
-### Phase 2 — Diff
+>      slices drew slightly more power on average than the default.
+>
+>    * Across all 57 threads, shorter slices helped on both kernels.
+>      Mainline still had lower overall p95 at 100 us (1339 us vs
+>      1528 us). The series also showed more migrations at every
+>      matched setting, including the default.
+>
+> Test setup
+> ----------
+>
+>    mainline   225ee624ae3a (7.4.0-rc6+) (tip/sched/core)
+>    series     a7ef530b4f0c (20 commits on top of tip/sched/core)
+>               sched/fair: Take slice into account in EAS
+>
+> Both kernels used EAS and schedutil with the same local DT overlay.
+> The four Cortex-A55 CPUs had capacity 298 and the four Cortex-A76
+> CPUs had capacity 1024. The dynamic-power-coefficient values were
+> 150 and 576 respectively. I left base_slice_ns at 2800000.
+>
+> I ran rt-app with SCHED_OTHER and no CPU pinning. In my copy of
+> camera-short.json I fixed the calibration at 137 ns, gave DisplaySync
+> its own timer and renamed the second p3 phase in ev2 to p4 so the
+> JSON parser would keep both phases.
+> (If someone would like to reproduce this on Rock5b+, I have some
+> patches sent to LKML to better calibrate CPUs capacity and EM.)
+>
+> About 150 ms after starting rt-app, I read each thread's attributes
+> with sched_getattr() and changed only sched_runtime, in ns, with
+> sched_setattr() for SensorService, CameraData, ispout_2 and
+> DisplaySync. I checked the resulting slices and nice values on all
+> 57 threads. The default runs made no sched_setattr() calls.
+>
+> I ran ten experiments per kernel, with one 6-second run per setting in
+> each experiment. I randomized the order and reversed it in the next
+> block.
+> I swept 6 settings with the series first, then retested the default,
+> 500 us and 100 us on sched/core. Each kernel had one boot, so the
+> cross-kernel comparisons also include any boot or time effects.
+>
+> Wakeup latency
+> --------------
+>
+> I measured the interval from sched_wakeup to the next sched_switch
+> that scheduled the thread in. This includes workload startup. For
+> each group I pooled wakeups within a run, took the nearest-rank p95
+> and averaged the ten run p95s. The groups are the four tuned threads,
+> the remaining 53 and all 57. All times are in us, arithmetic mean
+> of 10 independent runs.
+>
+>    Kernel     Slice     Four   Other 53   All 57   Neg/run   dP (mW)
+>    --------   -----   ------   --------   ------   -------   -------
+>    sched/core  2800   2584.9     1558.9   1669.1      71.3     506.2
+>                 500    747.9     1463.6   1401.4      13.9     518.6
+>                 100    380.0     1434.4   1339.1      19.9     514.8
+>
+>    series      2800   2699.0     1826.7   1924.5      80.9     503.6
+>                2000    868.3     1766.6   1691.5      13.2     521.4
+>                1000    880.2     1725.7   1648.5      12.7     520.9
+>                 500    517.2     1674.4   1574.6      11.7     518.8
+>                 250    366.0     1655.5   1545.2      15.3     523.4
+>                 100    291.9     1643.6   1527.7      19.2     516.4
+>
+> Neg/run counts timed rt-app jobs reporting negative slack per run.
+> All of these were in SensorService. This is a synthetic workload and
+> the count cannot be interpreted as dropped camera frames.
+>
+> The dP is board input power above idle, measured with an power meter
+> at about 100 Hz. With the series, the paired change at 100 us versus
+> default was +12.8 mW (95% t interval across ten blocks, -2.3 to +28.0 mW).
+>
+> On both kernels, 500 us and 100 us reduced p95 for the four threads
+> and for the whole workload in all ten blocks relative to default.
+> With the series, 100 us gave the lowest group p95, while 500 us gave
+> the fewest negative-slack jobs.
+>
+> The pooled p95 hides a fair amount of variation. Here are the per-task
+> p95s with the series, in us, arithmetic mean of 10 independent runs.
+>
+>    Task              2800 us     500 us     100 us
+>    ---------------   -------    -------    -------
+>    SensorService      2223.5       19.4       19.2
+>    CameraData         4143.2       71.7       51.2
+>    ispout_2           3761.9     1771.2     1345.4
+>    DisplaySync        1616.1      888.5      533.7
+>
+> Placement and migrations
+> ------------------------
+>
+> With the series, most waits over 1 ms for the four threads occurred
+> when the target was a busy A55. I inferred busy/idle from the last
+> sched_switch on the target CPU at wakeup. I counted wakeups followed
+> by migration before switch-in separately.
+>
+>    Target at wakeup       Waits > 1 ms across ten runs
+>                           2800 us     500 us     100 us
+>    ------------------     -------    -------    -------
+>    A55 idle                   199          6          5
+>    A55 busy                  3581        855        639
+>    A76 idle                    15          2          0
+>    A76 busy                   390        102         47
+>    Moved before run             1        118         39
+>    Total                     4186       1083        730
+>    All wakeups              32814      35524      35466
+>
+> Looking at all 57 threads, the difference in migration counts between
+> kernels was already visible at the default slice. These are mean
+> sched_migrate_task counts per run and the A55 share of task runtime.
+>
+>                    Migrations/run          A55 runtime (%)
+>    Slice (us)    mainline    series      mainline    series
+>    ----------    --------   -------      --------    ------
+>          2800      6721.1   11642.5          71.5      78.0
+>           500      6817.5   11974.9          71.8      77.8
+>           100      6686.9   11892.5          72.2      78.4
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `drivers/power/supply/bq27xxx_battery.c` **+6**,
-`drivers/power/supply/bq27xxx_battery_i2c.c` **+2**,
-`include/linux/power/bq27xxx_battery.h` **+1**. Nine insertions, zero
-deletions, zero function bodies changed. |
-| 2.2 Before and after | The five core-driver hunks add the product
-reference, alias the register map, alias the property list, set the
-data-memory table to `NULL`, and add a chip descriptor with a zero
-unseal key and `BQ27Z561_O_BITS`. Two bus-driver hunks add the I²C ID
-and OF compatible. The header hunk adds the chip enum used by the
-tables. Together they connect normal device enumeration to the existing
-battery setup path. |
-| 2.3 Mechanism | Before the patch, neither table matches the BQ27Z746’s
-own identifier. Afterward, the I²C entry supplies `BQ27Z746` as
-`driver_data`, and that index selects the shared profile. |
-| 2.4 Quality | The change is confined to device identification and
-profile selection. Inserting the enum shifts three later numeric values,
-so I checked the compiled mappings for every existing I²C ID. All
-retained their original profiles. One inherited measurement convention
-remains unverified on this chip, as recorded in Phase 8. |
+The increase in migration can be explained (at least partly) by the
+handling of several short tasks waking up on the same idle CPU. With
+the patchset, a short slice task that doesn't run at wakeup because
+another one wakes up on the same CPU will be migrated to a better CPU.
 
-### Phase 3 — Git history
+Thanks
+Vincent
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `6f24ff97e3231` introduced the BQ27Z561 profile, chip
-enum, and OF match. It first appeared in the v5.9 development cycle and
-is an ancestor of local `HEAD`. There is no identified bug-introducing
-commit for the BQ27Z746 omission. |
-| 3.2 `Fixes:` | The candidate has no `Fixes:` target to follow. |
-| 3.3 Nearby history | `2da28b059e0dd` corrected the BQ27Z561
-AverageEnergy register and is present locally. The checkout also has the
-recent suspend and removal polling fixes. The candidate was patch 3 of 3
-in v2. |
-| 3.4 Author | Henrik Grimler previously contributed register
-corrections for the BQ27Z561, BQ28Z610, and BQ27520G4. `MAINTAINERS`
-lists Sebastian Reichel as the power-supply maintainer. He signed the
-candidate. |
-| 3.5 Dependencies | No driver prerequisite is missing. The three
-touched files at local `HEAD` are byte-for-byte identical to the
-candidate’s parent. Companion commit `122e0246f5bd5` adds the compatible
-to the DT schema. It matters for schema validation and is independent of
-driver compilation and runtime matching. |
-
-### Phase 4 — Mailing-list record
-
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched the patch by patch ID.
-It was v1 2/5 on August 11 and v2 3/3 on August 18, 2026. V2 was the
-latest revision found. Krzysztof Kozlowski requested a clearer
-explanation of chip compatibility. The author identified six
-BQ27Z561-only registers outside the set this driver uses. Andrew Davis
-acknowledged the driver patch. An automated review raised the existing
-fallback-compatible probe issue discussed below. I found no human NAK or
-stable nomination in either thread. [V1 discussion](https://lore.kernel.
-org/all/20260811-bq27z746-v1-0-3a4fa38205cc@axis.com/) · [V2 discussion]
-(https://lore.kernel.org/all/20260818-bq27z746-v2-0-
-0371e206665f@axis.com/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that Reichel, Davis, Pali
-Rohár, Dan Murphy, DT reviewers, `linux-pm`, `devicetree`, and LKML
-received the patch. Davis is also listed as a maintainer in the local
-binding. [Binding maintainers](/home/sasha/linux-
-cve/Documentation/devicetree/bindings/power/supply/bq27xxx.yaml:10) |
-| 4.3 Bug report | The `Link:` leads to the submission. The threads
-contain no separate user incident, affected-user count, or BQ27Z746
-hardware test results. |
-| 4.4 Series | V2 patch 1 corrects the BQ27Z561 interrupt binding. Its
-equivalent is already in this checkout as `7763d28b0403d`. Patch 2
-documents `ti,bq27z746` and also passes a local clean-apply check. Patch
-3 independently enables runtime matching. |
-| 4.5 Stable archive | The stable-list search returned 23 messages
-concerning the sibling interrupt binding and three register corrections.
-I found no stable-specific endorsement or objection for this driver ID.
-[Stable archive search](https://lore.kernel.org/stable/?q=bq27z746) |
-
-### Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 Modified functions | None. The relevant consumers are
-`bq27xxx_battery_i2c_probe()`, `bq27xxx_battery_setup()`, and
-`bq27xxx_battery_get_property()`. |
-| 5.2 Callers | I²C core calls the registered probe on device binding.
-The probe calls battery setup. Power-supply core invokes the property
-callback. Existing delayed work and the optional threaded IRQ refresh
-battery state. The separate HDQ caller selects `BQ27000`. |
-| 5.3 Callees | Probe calls `i2c_client_get_device_id()` and copies
-`id->driver_data` into `di->chip`. Setup selects the register map,
-options, and properties, then calls `devm_power_supply_register()`. The
-`NULL` data-memory table prevents the settings path from programming
-gauge data memory. [I²C probe](/home/sasha/linux-
-cve/drivers/power/supply/bq27xxx_battery_i2c.c:151) · [Battery
-setup](/home/sasha/linux-
-cve/drivers/power/supply/bq27xxx_battery.c:2228) |
-| 5.4 Reachability | For a DT node whose first compatible is
-`ti,bq27z746`, OF derives the client name `bq27z746`. The added I²C
-entry therefore satisfies probe’s exact-name lookup. Once registered,
-ordinary users can read advertised properties through power-supply
-sysfs. The automated warning concerns a different case: an *unknown
-first compatible* followed by a known fallback can match OF while
-failing the I²C name lookup. The unchecked dereference exists in local
-`HEAD`; the exact new identifier resolves successfully. [OF name
-derivation](/home/sasha/linux-cve/drivers/of/base.c:1254) · [I²C
-lookup](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:2425) ·
-[Review warning](https://lore.kernel.org/all/20260818095739.7EBFF1F000E9
-@smtp.kernel.org/) |
-| 5.5 Similar patterns | The local driver already shares register and
-property arrays between BQ27530/BQ27531 and between BQ27541/BQ27542,
-among others. The candidate uses that same mechanism. |
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Target and affected code | `git describe HEAD` returned
-**v7.3.6**, commit `1a0388846138e`. The Makefile agrees. The BQ27Z561
-profile exists; searches found no BQ27Z746 match in the local driver,
-binding, or architecture trees. |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` accepted every hunk. I also applied the patch to temporary
-copies of the three `HEAD` files and compiled the core and I²C objects
-with OF matching enabled. |
-| 6.3 Equivalent fix | No equivalent BQ27Z746 driver ID was found. The
-local AverageEnergy correction improves the profile being reused. The
-local interrupt-binding correction concerns the sibling chip. |
-
-### Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **Peripheral, device-specific.** This changes the TI
-fuel-gauge driver under `drivers/power/supply`. |
-| 7.2 Activity | The last 20 local power-supply commits include active
-maintenance across multiple drivers. The BQ27xxx file history includes
-recent register corrections and polling fixes. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Systems with a BQ27Z746 described under its own
-ID, I²C support, and the BQ27xxx I²C driver enabled. The compiled
-comparison covered the other 31 I²C IDs. |
-| 8.2 Trigger | The missing match occurs deterministically at
-enumeration. No race or special workload is required. Unprivileged users
-can observe the absence of battery telemetry; normal triggering is
-device enumeration. |
-| 8.3 Severity | **Medium for an affected board.** The driver cannot
-expose that gauge’s battery status, capacity, voltage, or other readings
-under its proper ID. The review found no crash, corruption, or
-protection failure caused by the missing ID. |
-| 8.4 Benefit and risk | **High benefit on affected hardware, low
-regression risk for existing devices.** One uncertainty is `power_avg`:
-TI documents `AveragePower()` at `0x22` in mW, while the shared driver
-converts each count as 10 mW. Commit `c4d57c22ac65b` records a similar
-manual discrepancy verified on a different gauge. I found no measurement
-settling the BQ27Z746 scale, so a tenfold reporting error on this chip
-remains **unverified**. [TI technical reference,
-§15.1.15](https://www.ti.com/lit/ug/sluuca6/sluuca6.pdf#page=100) ·
-[Local conversion](/home/sasha/linux-
-cve/drivers/power/supply/bq27xxx_battery.c:1973) |
-
-### Phase 9 — Synthesis
-
-**9.1 Record:** The evidence for backporting is the missing exact match,
-an existing compatible driver profile, the TI acknowledgment, clean
-application, and the compiled-table comparison. The limits are the lack
-of an identified in-tree board or physical-gauge test, the average-power
-units question, and the separate schema entry needed to validate a DT
-using the new name.
-
-**9.2 Record:**
-
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS for ID selection.** Both objects
-compiled. The new ID resolves to the same register and property
-pointers, flags, and 17-property count as BQ27Z561. Physical readings
-were not tested. |
-| Fixes a real user issue or adds a device ID | **PASS.** The missing
-identifier prevents binding on correctly described hardware. |
-| Fixes a serious crash, security, corruption, or deadlock issue |
-**FAIL.** The impact is loss of gauge support. The local rules
-independently admit device IDs. |
-| Small and contained | **PASS.** Nine added lines across one driver and
-its chip header. |
-| No new feature or API beyond device identification | **PASS.** The new
-match uses existing properties and operations. |
-| Applies to this tree | **PASS.** Exact source preimage, clean
-application, successful object builds. |
-
-**9.3 Record:** The applicable exception is a **new device ID for an
-existing driver**.
-
-**9.4 Record:** The verified binding benefit and the limited change to
-existing devices support taking this commit in v7.3.6. The companion
-schema entry can be assessed separately.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the candidate by path-limited subject search on
-`origin/master`. `git show -s` confirmed its full message, authorship,
-and four trailers. The matching project-memory location had no `memory/`
-directory. |
-| 2 | `git show --numstat` and the complete diff established the
-**+6/+2/+1** inventory, eight hunks, enum placement, and data-only
-scope. |
-| 3 | Range-limited `git blame`, `git show`, path-limited file and
-author logs, and `git merge-base --is-ancestor` established profile
-provenance, first release, local register correction, and series
-context. A three-file diff against the candidate’s parent returned
-empty. |
-| 4 | Ran `b4 dig` by commit, with `-a`, `-w`, and `-m`. Read the v1 and
-v2 mailboxes, including the compatibility discussion, acknowledgment,
-and bot warning. Browser access and initial archive requests failed;
-lore’s mailbox endpoint succeeded. The stable inbox and the list-
-filtered global query both returned the same 23 sibling-patch messages.
-|
-| 5 | Semcode was unavailable. Traced the named functions through local
-OF, I²C, power-supply sysfs, core, I²C-driver, and HDQ sources. Checked
-exact-name matching, the fallback warning, the data-memory guard,
-property dispatch, IRQ and polling paths, and sibling aliases. |
-| 6 | `git describe`, `git rev-parse`, the Makefile, local source
-searches, and path-limited logs established target and applicability.
-Both the driver patch and companion binding passed separate dry runs.
-Built before/after x86-64 driver objects in `/tmp`. `nm`, `readelf`, and
-`objcopy` verified the compiled match tables and profiles. The
-checkout’s three source files remained unchanged. |
-| 7 | Read `MAINTAINERS`, the DT binding’s maintainer list, and the
-20-entry local subsystem history to verify responsibility and activity.
-|
-| 8 | Checked Kconfig dependencies, sysfs read permissions, TI’s command
-table and flag definitions, the local conversion function, and its
-originating commit. **Unverified:** BQ27Z746 readings on physical
-hardware, its actual average-power scale, and deployment count. |
-| 9 | Compared the verified scope and test results with the checked-out
-stable rules. The device-ID exception supplies the basis for the
-decision. |
-
-**YES**
-
- drivers/power/supply/bq27xxx_battery.c     | 6 ++++++
- drivers/power/supply/bq27xxx_battery_i2c.c | 2 ++
- include/linux/power/bq27xxx_battery.h      | 1 +
- 3 files changed, 9 insertions(+)
-
-diff --git a/drivers/power/supply/bq27xxx_battery.c b/drivers/power/supply/bq27xxx_battery.c
-index cd30993b8a89e..17f5b58609beb 100644
---- a/drivers/power/supply/bq27xxx_battery.c
-+++ b/drivers/power/supply/bq27xxx_battery.c
-@@ -37,6 +37,7 @@
-  * https://www.ti.com/product/bq27441-g1
-  * https://www.ti.com/product/bq27621-g1
-  * https://www.ti.com/product/bq27z561
-+ * https://www.ti.com/product/bq27z746
-  * https://www.ti.com/product/bq28z610
-  * https://www.ti.com/product/bq34z100-g1
-  * https://www.ti.com/product/bq78z100
-@@ -502,6 +503,7 @@ static u8
- 		[BQ27XXX_REG_AP] = 0x22,
- 		BQ27XXX_DM_REG_ROWS,
- 	},
-+#define bq27z746_regs bq27z561_regs
- 	bq28z610_regs[BQ27XXX_REG_MAX] = {
- 		[BQ27XXX_REG_CTRL] = 0x00,
- 		[BQ27XXX_REG_TEMP] = 0x06,
-@@ -837,6 +839,8 @@ static enum power_supply_property bq27z561_props[] = {
- 	POWER_SUPPLY_PROP_MANUFACTURER,
- };
- 
-+#define bq27z746_props bq27z561_props
-+
- static enum power_supply_property bq28z610_props[] = {
- 	POWER_SUPPLY_PROP_STATUS,
- 	POWER_SUPPLY_PROP_PRESENT,
-@@ -995,6 +999,7 @@ static struct bq27xxx_dm_reg bq27621_dm_regs[] = {
- #endif
- 
- #define bq27z561_dm_regs NULL
-+#define bq27z746_dm_regs NULL
- #define bq28z610_dm_regs NULL
- #define bq34z100_dm_regs NULL
- #define bq78z100_dm_regs NULL
-@@ -1053,6 +1058,7 @@ static struct {
- 	[BQ27441]   = BQ27XXX_DATA(bq27441,   0x80008000, BQ27XXX_O_UTOT | BQ27XXX_O_CFGUP | BQ27XXX_O_RAM),
- 	[BQ27621]   = BQ27XXX_DATA(bq27621,   0x80008000, BQ27XXX_O_UTOT | BQ27XXX_O_CFGUP | BQ27XXX_O_RAM),
- 	[BQ27Z561]  = BQ27XXX_DATA(bq27z561,  0         , BQ27Z561_O_BITS),
-+	[BQ27Z746]  = BQ27XXX_DATA(bq27z746,  0         , BQ27Z561_O_BITS),
- 	[BQ28Z610]  = BQ27XXX_DATA(bq28z610,  0         , BQ27Z561_O_BITS),
- 	[BQ34Z100]  = BQ27XXX_DATA(bq34z100,  0         , BQ27XXX_O_OTDC | BQ27XXX_O_SOC_SI | \
- 							  BQ27XXX_O_HAS_CI | BQ27XXX_O_MUL_CHEM),
-diff --git a/drivers/power/supply/bq27xxx_battery_i2c.c b/drivers/power/supply/bq27xxx_battery_i2c.c
-index c4e7a9521d086..2a6b4534cb28a 100644
---- a/drivers/power/supply/bq27xxx_battery_i2c.c
-+++ b/drivers/power/supply/bq27xxx_battery_i2c.c
-@@ -253,6 +253,7 @@ static const struct i2c_device_id bq27xxx_i2c_id_table[] = {
- 	{ .name = "bq27441", .driver_data = BQ27441 },
- 	{ .name = "bq27621", .driver_data = BQ27621 },
- 	{ .name = "bq27z561", .driver_data = BQ27Z561 },
-+	{ .name = "bq27z746", .driver_data = BQ27Z746 },
- 	{ .name = "bq28z610", .driver_data = BQ28Z610 },
- 	{ .name = "bq34z100", .driver_data = BQ34Z100 },
- 	{ .name = "bq78z100", .driver_data = BQ78Z100 },
-@@ -290,6 +291,7 @@ static const struct of_device_id bq27xxx_battery_i2c_of_match_table[] = {
- 	{ .compatible = "ti,bq27441" },
- 	{ .compatible = "ti,bq27621" },
- 	{ .compatible = "ti,bq27z561" },
-+	{ .compatible = "ti,bq27z746" },
- 	{ .compatible = "ti,bq28z610" },
- 	{ .compatible = "ti,bq34z100" },
- 	{ .compatible = "ti,bq78z100" },
-diff --git a/include/linux/power/bq27xxx_battery.h b/include/linux/power/bq27xxx_battery.h
-index d56e1276aafe5..0b833c4bb5839 100644
---- a/include/linux/power/bq27xxx_battery.h
-+++ b/include/linux/power/bq27xxx_battery.h
-@@ -33,6 +33,7 @@ enum bq27xxx_chip {
- 	BQ27441,
- 	BQ27621,
- 	BQ27Z561,
-+	BQ27Z746,
- 	BQ28Z610,
- 	BQ34Z100,
- 	BQ78Z100,
--- 
-2.53.0
-
+>
+> My next test would be to repeat these three settings on the same
+> kernel with PUSH_FAIR enabled and disabled, and separate migrations
+> while runnable from those associated with wakeup placement.
+>
+> Would you expect the push path to account for much of the difference
+> at the default slice? Is there a particular placement decision in
+> the series that would be useful to trace alongside sched_migrate_task?
+>
+> Regards,
+> Lukasz
+>
+> [1]
+> https://github.com/ARM-software/lisa/tree/bb5ff50d0ff5f5e3620634dc3342103dcfa1d6d2/external/workload-automation/wa/workloads/rt_app/use_cases
