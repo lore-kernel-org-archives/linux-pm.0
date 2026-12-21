@@ -1,148 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.94
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797871541;
-	b=mYLByZxH3ry6MjTMW9+AZCK7y6/k1Fu6eeYg/VxoWLJJIFJsqpeLrJf7UyrZ8Sd98cQ7
-	 7pRmq3E2m99A0CiVNhv0uvEGrX76nXYLQqpHaMkuK5JbgnnnQx8DUJmUZuxfVvZU4Kv3r
-	 N3MDkyNkcCkw0CIXEWR4ZVCVpCv7E0OMmJsoCp91aT+0gOxnnb7fChArGIDvehWR3syjx
-	 fE3ioc6CzM3HuKnfGOwDUpjNIvfkdQjECf9S/KxpbmpS+GyGgFYBmfV952XYGx4cE/mer
-	 MHRVDefd8n7gmW4riIfB2wWwB2lcrE5KRiPxnWY8JrE4rlVR/UNqmekkAZzZI1kSimQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797871541;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=eCNb7wQUcW1nVfO0q+uy9evh0DjZyUdn3trfqVHbVwo=;
-	b=EMvCmo9FoaYle4DeqMLhhyT8d3OmoODS3NxsBpQKzU+cl4uru8swOTcMOLdUC7o97h2M
-	 EsnaA99RHpgN1ES6d6A5LZJz1Lml3lODMQRzMLigLEkP/EZdCCdZN1bDZOdT0HI579zLm
-	 NOMrzck931Lf6AW/EsQmDXpHP8SO6Bm67limSXwVMKif3aQXHEWmb8iBuWmEazycQ/HYN
-	 /TYOLAp3Chb/7peEIAAAdpwnj+fBMt13rdC0w19r0gKwyOd85/z1a8fWR+dhVmgOUd2jz
-	 nETnEbNAU4bZN6VKyXOgT0HTgfyiXki0c9L3OmmCgPNXBQjpwWGxlfwaPeW/RAc3Zog==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vt.edu;
-	spf=pass smtp.mailfrom=vt.edu;
-	dkim=pass header.d=VirginiaTech.onmicrosoft.com header.i=@VirginiaTech.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-VirginiaTech-onmicrosoft-com header.b=lVoKmAcd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.94
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11022094.outbound.protection.outlook.com [40.93.195.94])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797873352;
+	b=y1Zl616+Ifr85uLZ34cIaF3OAxqNiqO3fWOW4NDWFqCu1jZC6KZGbDXGG40AbBCuG5FN
+	 0OLHUPyKKX4YTicUYLOKZm0+h2tEJfYo0uUSz3too8ddtvMFbGbVSlvNOJWGKPaknqpQa
+	 D+z3T6pvRgXXF9SP+oUnNm2+vtMq6BJ4Dyl42+JB7qxRrD8AAvktmLSikhIqUYkjExxvY
+	 mafpJss58ISERE01LFvKLB4hOJ67L2U47IGAUmagCJbJPYRc7PcPPXyWlMVOpxw7dJnjs
+	 FBsDsonAxfL1IxOPJZjPraYEGZ2qsnVeXePnmyxuBvbwoh+nGCA0r5Gt5p2zb050GGg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873352;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=J1hgLS+jPr9j8PxVA5OVdbIHK32hcBKOg09HoNK5z+g=;
+	b=ivSJWKQPlEkVXzAP/yA7VeRMAmbpk9TAexno7o3OQjLV+xObonmfFrNeHMx4YIz+Kz4Z
+	 PS/3DXNwHrqdgqGAXioRAQ5t+KhuSeddTxDKvm8BINC4bsOpucV0qdktJQQgnWNQmKlE4
+	 KVc6hEzAOLbmrL6IxIYysGZzGuwXzTG8CPIlOowP6of6miRt57mmvBdhCW9VRMrccfU6e
+	 WQ8zZud+zmztPCjb1XY59r/4ifyPpU0p6o6C0gNwbY3W/C/L2Haj3SDWwmGJtZ2ygRWVg
+	 EIhdcZHvSW6/nJuNwmh5rV/rNTQQaO3jOexwOXaIcLsOqOVyp3nF4ctwr/ztlPKe37A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l1rB4BEg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3FDB606A31A;
-	Mon, 21 Dec 2026 16:45:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3FDB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=vt.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vt.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0786606AB16;
+	Mon, 21 Dec 2026 17:15:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=VirginiaTech.onmicrosoft.com header.i=@VirginiaTech.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-VirginiaTech-onmicrosoft-com header.b=lVoKmAcd
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Lki1XdyBW/ZJBGRwmseDGtccqFStQ2epuf8KYCNgxAuN9dE1NI+ssbaHvuPfaHou5PbqtHXLmVdFYaLe3zkffKnKc+AkZy22I3/xyHAmRiqkzylUC9+vErTfkGvVfqXi+/rCkP1RI4kHWIdn/VRf3JQDAZ5qMKQlXZbLvJZAehq2Nechd/MbbAyFwtQDI14C9mJdSr2WdNtQnoOmM0FzKyBxnaCgp5MFBMISYRT/hGb38k3FU8wus8J46stKA365dTvh5wyt7VtIEsYjaSYFBjL1Btv+LmMDAM3ckmQnL1arq8VX2wdffA5uYUlVYBgbug/Pyt6OCDRuW6uEg8KibQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
- bh=eCNb7wQUcW1nVfO0q+uy9evh0DjZyUdn3trfqVHbVwo=;
- b=qXTiyqsazbQgGdW1uhWh+eFHSJF3NtwmqH9DdMT6ZR0HqJN9pgOz3gSgr4nKaB17N5CgRelO34ebteJk6by+VXRDZopCU1QEq7sTCq+5ztBWZ0BSLHkLpCf5Fq4XrpwycbWXDpxL1cE1+n4AWU9q+1kJWxdld4e3gFL7jZdUf3I3tafnSlQFYUOF2XSQyySB6bDsMxT2Q5aCb5yaTewYeBtkr1RSfA+2Eiv3TjeZvZ1GUjE1VvpRq/Ku46VGUJP9laYnEO4psrDKesnKwSsYeMhczw3PhwEEV4DsvZD/dvNQgY9ZuJ5qZ84MrcdZC2UEBfsq9eAdWvPlfLq7GV/I9w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=vt.edu; dmarc=pass action=none header.from=vt.edu; dkim=pass
- header.d=vt.edu; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=VirginiaTech.onmicrosoft.com; s=selector1-VirginiaTech-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=eCNb7wQUcW1nVfO0q+uy9evh0DjZyUdn3trfqVHbVwo=;
- b=lVoKmAcdzVnQAwzisx7CbwafUsq6FmLc3ki1WE1kRIPatwC58EpiojM17FqvLvZ+d2Vc2KA0IEOn5zvAQgIzMFLLKJS6KgXdwlvEOsxjLSY59v5sbbaYtEiFQxnjZgmjT3aOemBweiehhdqod8VbLuwbLIAcDFspsgVvyoJnZTw=
-Received: from CO1PR05MB8380.namprd05.prod.outlook.com (2603:10b6:303:e3::20)
- by BY1PR05MB10727.namprd05.prod.outlook.com (2603:10b6:a03:5aa::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Mon, 21 Dec
- 2026 16:45:37 +0000
-Received: from CO1PR05MB8380.namprd05.prod.outlook.com
- ([fe80::1792:e864:af63:e01]) by CO1PR05MB8380.namprd05.prod.outlook.com
- ([fe80::1792:e864:af63:e01%7]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 16:45:37 +0000
-From: "Jeon, Juha" <jjuha@vt.edu>
-To: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>, Stephen
- Boyd <sboyd@kernel.org>
-CC: "ulfh@kernel.org" <ulfh@kernel.org>, "zhongqiu.han@oss.qualcomm.com"
-	<zhongqiu.han@oss.qualcomm.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng
-	<boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, Benno Lossin
-	<lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl
-	<aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, Danilo Krummrich
-	<dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, Tamir
- Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>,
-	=?iso-8859-1?Q?Onur_=D6zkan?= <work@onurozkan.dev>,
-	"linux-pm@vger.kernel.org" <linux-pm@vger.kernel.org>,
-	"rust-for-linux@vger.kernel.org" <rust-for-linux@vger.kernel.org>
-Subject: rust: opp: set_opp() can race with ConfigToken drop and with removal
- of the required device
-Thread-Topic: rust: opp: set_opp() can race with ConfigToken drop and with
- removal of the required device
-Thread-Index: AQHdkWoJcr8XfLqRiUWjvshvFA67dA==
-Date: Mon, 21 Dec 2026 16:45:37 +0000
-Message-ID:
- <CO1PR05MB8380859395EE0FB47D40D29EDE592@CO1PR05MB8380.namprd05.prod.outlook.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=vt.edu;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CO1PR05MB8380:EE_|BY1PR05MB10727:EE_
-x-ms-office365-filtering-correlation-id: bb2a209a-33bf-4e64-a8f1-08df5f81d719
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|1800799024|786006|366016|376014|7416014|261022105027099003|261022113327099003|261026140227099003|261021121427099003|261022075727099003|261028144727099003|261026121527099003|261102123227099003|38070700021|11063799006|56012099006|10067099003|18002099003|261009223027099003|6133799003;
-x-microsoft-antispam-message-info:
- QaqSA4eq4oG00P8DjzIi1LZ0wejFIPo1kbWydnP0V/xaFPUfyQW9Bz3u1TL54Qr5FMfo7pVE21tAZ4DuDprUR3QN5gbwsvJTtdOnmLiH+2u3AwckftIQS2S3kpy23VUHZ6w2ryOO7Vn46xvytSiFLwNpkMePIWMjn6MIl+RzwGY1XF2Vvy53youKxpp8iQyzRmUQxluSo8PgIAjOpMe0jo6a3gQ847vez2WpDYjqgHSnT+X7tG5o792pf0sOX2Jjs70an39OHW8pXj+bgIrzuOdQSvY1zKtweRquwv9ILEcACC7hWQFw3Qpsd6iSv3KLdPHpSB1r8zhOCQetQnOIpPA3cd9SmHl+5ylLSTRhdiozXSkWqjpxJCdqPf2B1sTjIT2yrfs9Zs063yRDV/mF24x/J7PnEOwWQvvjcocXcA9xTL8T+/3J07MvNT31FUaVTSZLwnFHYUcY83ZjJlB+BbvrhcZHMd4yfdTlrQ1uKt4IYdtM9OFRKzIrLw7yP1Ts/Y9F3Sw2QQfe//y+vIN7HBcO4Qeysq9TKJGJfUfxLLk/zCFIU18PW3OVcxDNnhTfFpBDGuNeu2MiyVTrkEINr+T0oQkFc9WimEq5603sEtngZh4tIrNEbFe/p5oY2MXLt1gRHg38Saom2r8UnUjDT10AVUTWIftSnTc8oQPs2Ac=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR05MB8380.namprd05.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(786006)(366016)(376014)(7416014)(261022105027099003)(261022113327099003)(261026140227099003)(261021121427099003)(261022075727099003)(261028144727099003)(261026121527099003)(261102123227099003)(38070700021)(11063799006)(56012099006)(10067099003)(18002099003)(261009223027099003)(6133799003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?msEheMo6iU2o9geNbcyQId+ZetqV+d+yUxBfctYZqegeeRyjbUQu7MppmO?=
- =?iso-8859-1?Q?fdKNIdkZz4WFwt3DYgr2dGgGBh/g5yIXrzQlwY9eflkVJsBkT7utRHs8PA?=
- =?iso-8859-1?Q?USpivUy2TNqgj3ceo7urUVwqOGLwH3jycy2WobmndfooCV7310fww2NGeo?=
- =?iso-8859-1?Q?lNnXgVuLLQwqdzsty35/J9fBAdckKstgeXLNB1wkvRK8+7xanNsbJMCjTb?=
- =?iso-8859-1?Q?DvxDioaDakQd/DRXzTna85bKdXnHILn8/ABJa2CR/MR56Ja5huR7VOqq1S?=
- =?iso-8859-1?Q?v/7xc1+CX+63hgqgWpBTfropcckq1v/oEW09+WsRs4uUpmAdV2BlnIRdAD?=
- =?iso-8859-1?Q?aHTPl8E+mWrthnCc1VtNJY4HhiW5dP+YkMayCZElB+630ySjUxClWfF9zG?=
- =?iso-8859-1?Q?eeH8iz8KUwNlLGDr9I160yweZ0rVVJeA3l+NVOsH5FY9FPG1SyqRRTz6FH?=
- =?iso-8859-1?Q?paLHubg1PS0XhDvZ7rd4T/JCDurXGAaiS18asu0by/guVNHoH9rcSElWVR?=
- =?iso-8859-1?Q?oPTF07bcQbApQ6JUijZJmGT7A4rVgSR93FVDi0N9AqteOtM4bl3/w/iLFI?=
- =?iso-8859-1?Q?1qw6vqqFx3jFThKM2kwUBXHscltqAzMeirUc+PKXpyA41Kbcobsyobz0ne?=
- =?iso-8859-1?Q?ny658kVXIb03l5HNqkFthl9u7jp5D9sSKUD/5iF1HNDZuTm1y6mrU9uVmH?=
- =?iso-8859-1?Q?8kGCgclSZw6iKiDaxpS/L1g66x0D5Fbo4GmjJWhAL0wIAo+yy5oz6H3htJ?=
- =?iso-8859-1?Q?7QH9ycR+1xq8ukEuV53xUuNoJXI+zC9YymnNYTouU0d524OEOSY/WIpp9z?=
- =?iso-8859-1?Q?b1sYlOddwzHFjImLgbwRYWGpROC6IMTfn0CAc9PxGrgNmU3Y9axyFILdvI?=
- =?iso-8859-1?Q?jgZQiZ8JYzEplEAYZmOPoFMK4sIP4gWAHuXNL4JxM0aWu+qibn2zltMWpy?=
- =?iso-8859-1?Q?v+qIwLKjrqy9zIIxnWuT6xjrTFqGwgtDiNe/BEkazs5DxuaPX6/LZ36W86?=
- =?iso-8859-1?Q?2Tz1+pr1dt1877aZhGRkUnaQx2bcPYBeaWBDMomAG/ntmt1LlyA8p0IBrg?=
- =?iso-8859-1?Q?KoXBipVeZML9JUAYYMkX1B6rdc25UbLfSVKXa82WvGfCN8qGVp93I7YvJI?=
- =?iso-8859-1?Q?7etgrrzAsGA6Hea498uwIBGI3s1iuZSDf13ypE0icTLOKGcX9nFW55qI2g?=
- =?iso-8859-1?Q?zvgR7kjsKCa/0IVUTfQ71yIH4hjSQhu8Absy2FPEc5jHPw3p/K/pS53qLu?=
- =?iso-8859-1?Q?rr0DrIBunbHbfyaZAC/xTzeYZQVyE0eYG63r/FN/QzVYQUCi/a+acitzPt?=
- =?iso-8859-1?Q?3IBaPylr7ZfQrAy9IRUh96nE4PXRDDj1qOlGpBOad7AVcFDevLhV/Jwd7z?=
- =?iso-8859-1?Q?V7NUaCh8ISo01WpGH/s75MrSLFDixf9tB0sSixmDwSRjmmh0d5gNevRYQK?=
- =?iso-8859-1?Q?jK7llh5psWVwzQH1/MnsNnKQ8VgvixXApFQVgiaSutB+8a8iJ9ID9wxp4u?=
- =?iso-8859-1?Q?i10GNo9d3x7m+07EyqIBWOI83lZaLIxCM8GMwV2bJMAxhb76JARTP87/SJ?=
- =?iso-8859-1?Q?FR+E4xQX78DGpqXChhkqAsEYB7oW0BAzAti7WqZvabf4J6OOe/fSaMkHI8?=
- =?iso-8859-1?Q?et80raQk5qgCmirK2IxQYAA/xwqQWmf2TX2HPlOsqIg2Nn9Yx3GuWdiThO?=
- =?iso-8859-1?Q?RUFSkaDsYzYP7SiNi0OV68eT+4oLpuzGV7yWLZD4Wy54pWqRAGBwNaH3te?=
- =?iso-8859-1?Q?PFuxZ814Feud8iY/pAJPJt2PI=3D?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l1rB4BEg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D66821F00AEC;
+	Mon, 21 Dec 2026 17:15:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797873351;
+	bh=J1hgLS+jPr9j8PxVA5OVdbIHK32hcBKOg09HoNK5z+g=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=l1rB4BEg4nmwJJ2/XAKbhxzl1uMkf8hgU0+7AaXD1Lp5Yp/yYPedBqvoR5m0tE0f6
+	 ecktDdNTmRuFHi6+YAyi9NXfgRvVoIbRXpSjGFLcoa7czxJvgLCc9IB8nYc75LFVSp
+	 IHZ0SY5kjlcLE3bqi693JXXaaTFJHcDN89T879zswM4NbxdzbSruOIaT5vk0Vh9DCR
+	 qL72whiYvjDT/aL0AAEet9S0zddCR8HTZ5Gb77vBp67yamfuDxHLyDMkOXoyW3IN1y
+	 b9kVVLMpFZqXcDQHs51JidOR4GiIzFXZBmO+FeLHkBzGSswcIh9kM6rUf6N6Meehxm
+	 /rNPY4eD85UHA==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Kaushlendra Kumar <kaushlendra.kumar@intel.com>,
+	Len Brown <len.brown@intel.com>,
+	Sasha Levin <sashal@kernel.org>,
+	lenb@kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.12] tools/power turbostat: Fix PMT mmap size and bounds check
+Date: Mon, 21 Dec 2026 11:50:00 -0500
+Message-ID: <20261221171316.1184659-85-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -152,93 +64,325 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: vt.edu
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR05MB8380.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: bb2a209a-33bf-4e64-a8f1-08df5f81d719
-X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 16:45:37.3702
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 60956884-10ad-40fa-863d-4f32c1e3a37a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 6U6YB+ytPT+ycsocboQEUGKepE6V58hatARCYs2tAWJrdKOiePCVle73OsDqZQNt
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY1PR05MB10727
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi,=0A=
-=0A=
-The Sashiko review of my required_dev fix [1] pointed out two races in=0A=
-the Rust OPP abstraction. I checked both on v7.4-rc5 with that fix=0A=
-applied (arm64 QEMU virt, KCSAN). Both are real. Neither comes from the=0A=
-fix.=0A=
-=0A=
-1. ConfigToken drop vs set_opp()=0A=
-=0A=
-Dropping a ConfigToken calls dev_pm_opp_clear_config(), which sets=0A=
-opp_table->required_devs[index] to NULL. set_opp() reads the same slot=0A=
-in _set_required_opps() with no lock. Table is Sync because the accesses=0A=
-are "properly synchronised by C code", and C users clear the=0A=
-configuration only after they stop changing the OPP. Safe Rust code can=0A=
-drop the token while another thread is in set_opp(). KCSAN reports it.=0A=
-=0A=
-  BUG: KCSAN: data-race in _opp_clear_config / _set_opp=0A=
-  write to 0xfff00000066b82a8 of 8 bytes by task 53 on cpu 1:=0A=
-   _opp_clear_config+0x5c/0x2e4=0A=
-   dev_pm_opp_clear_config+0x2c/0x40=0A=
-  read to 0xfff00000066b82a8 of 8 bytes by task 847 on cpu 3:=0A=
-   _set_opp+0x1ec/0x70c=0A=
-   dev_pm_opp_set_opp+0x70/0xd0=0A=
-  value changed: 0xfff0000005ecf810 -> 0x0000000000000000=0A=
-=0A=
-It came once in 10,000 iterations. Each iteration drops a token 10 times=0A=
-while set_opp() calls are still running, so that is about 100,000 token=0A=
-drops during set_opp() calls. KCSAN samples accesses, so this is not a=0A=
-rate. The control drops the token after the set_opp() calls end and had=0A=
-no such report. I did not test whether set_opp() can then use a required=0A=
-device whose last reference goes away right after, which would be a=0A=
-use-after-free.=0A=
-=0A=
-2. set_opp() vs removal of the required device=0A=
-=0A=
-On the genpd side this is a race with device removal, whoever the caller=0A=
-is. genpd expects its users to keep the genpd attached while they set a=0A=
-performance state (the comment on dev_pm_genpd_set_performance_state()).=0A=
-C users avoid it by stopping their OPP changes before the required=0A=
-device is removed. Safe Rust code can call set_opp() while the required=0A=
-device is being unbound, so the Rust API lets that be broken.=0A=
-=0A=
-genpd_dev_pm_set_performance_state() gets the genpd through=0A=
-dev_to_genpd() and takes its lock. genpd_remove_device() then sets the=0A=
-required device's pm_domain to NULL. genpd_set_performance_state(),=0A=
-inlined into genpd_dev_pm_set_performance_state() where the fault is=0A=
-(+0xec), calls dev_to_genpd() again and gets ERR_PTR(-EINVAL).=0A=
-_genpd_reeval_performance_state() then loads genpd->performance_state=0A=
-(offset 0x690) from it. The load goes to -22 + 0x690 =3D 0x67a, below=0A=
-PAGE_SIZE, so arm64 reports a NULL pointer dereference.=0A=
-=0A=
-  Unable to handle kernel NULL pointer dereference at virtual address 00000=
-0000000067a=0A=
-  pc : genpd_dev_pm_set_performance_state+0xec/0x234=0A=
-   genpd_dev_pm_set_performance_state+0xec/0x234=0A=
-   dev_pm_domain_set_performance_state+0x48/0x64=0A=
-   _set_opp+0x4d0/0x70c=0A=
-   dev_pm_opp_set_opp+0x70/0xd0=0A=
-=0A=
-The work item dies holding the lock it took through the first=0A=
-dev_to_genpd(). All 5 test boots crashed this way within the first 27=0A=
-iterations. The control ends set_opp() before the unbind and ran 2,000=0A=
-iterations in each of 5 boots without a crash.=0A=
-=0A=
-Both come from the same gap. The Rust API does not order set_opp()=0A=
-against the end of the configuration or against removal of the required=0A=
-device, which C users do by hand. How should the abstraction handle=0A=
-this?=0A=
-=0A=
-The test module has no unsafe code. The genpd provider without hardware=0A=
-and the bus whose unbind removes the required device are C test=0A=
-scaffolding.=0A=
-=0A=
-[1] https://lore.kernel.org/all/20261215-opp-required-dev-v1-1-a50d8108b663=
-@vt.edu/=0A=
-=0A=
-Thanks,=0A=
-Juha=
+From: Kaushlendra Kumar <kaushlendra.kumar@intel.com>
+
+[ Upstream commit cfdb43387f3e6144bc374165ebf6deecb0324470 ]
+
+Remove assert(offset == 0), to allow non-zero PMT offsets.
+
+Fix the pmt_mmio_open() mapping to round-up (offset + size).
+
+Fix the offset bounds check to disallow running past the end of the region.
+
+[lenb: commit message re-write]
+Signed-off-by: Kaushlendra Kumar <kaushlendra.kumar@intel.com>
+Signed-off-by: Len Brown <len.brown@intel.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+
+LLM Generated explanations, may be completely bogus:
+
+**Backport `cfdb43387f3e` to the checked-out Linux v7.3.6 tree.** Its
+`turbostat` can abort on a valid Intel Platform Monitoring Technology
+(PMT) region that starts partway through a page. It also accepts counter
+positions with too few bytes left for a complete sample. Both defects
+are present locally. The patch applies cleanly, the patched tool builds,
+and file-backed tests verified both the mapping length and the counter
+boundary. Physical PMT hardware was unavailable for testing.
+
+### Phase 1 — Commit message
+
+- **1.1 Record:** Subsystem `tools/power turbostat`. Action `Fix`. The
+  stated intent is to correct the PMT mapping size and counter bounds
+  check. [Upstream commit](https://kernel.googlesource.com/pub/scm/linux
+  /kernel/git/wbg/counter/+/cfdb43387f3e6144bc374165ebf6deecb0324470)
+- **1.2 Record:** The complete trailer list is `Signed-off-by:
+  Kaushlendra Kumar <kaushlendra.kumar@intel.com>` and `Signed-off-by:
+  Len Brown <len.brown@intel.com>`. The body credits Len Brown with
+  rewriting the message. It contains no `Fixes`, `Reported-by`, `Tested-
+  by`, `Reviewed-by`, `Acked-by`, `Link`, or stable `Cc` trailer.
+- **1.3 Record:** The author identifies three problems. The assertion
+  requires a zero region offset, the mapping length omits that offset,
+  and counter validation permits a read past the region end. The message
+  gives no affected release, hardware model, crash trace, or
+  reproduction report.
+- **1.4 Record:** This is an explicit correctness fix. The local driver
+  and counter reader independently confirm the two boundaries described
+  in the message.
+
+### Phase 2 — Diff and correctness
+
+- **2.1 Record:** One file changes,
+  `tools/power/x86/turbostat/turbostat.c`, with **2 insertions and 4
+  deletions** across `pmt_mmio_open()` and `pmt_add_counter()`.
+- **2.2 Record:** The first hunk removes `assert(offset == 0)` and
+  changes the read-only mapping length from page-rounded `size` to page-
+  rounded `offset + size`. The second hunk changes counter registration
+  from checking the starting byte to requiring eight bytes remaining.
+  Both changes run during setup. [Local mapping code](/home/sasha/linux-
+  cve/tools/power/x86/turbostat/turbostat.c:10221) · [Local bounds
+  check](/home/sasha/linux-
+  cve/tools/power/x86/turbostat/turbostat.c:10400)
+- **2.3 Record:** The two offsets have different meanings. The **region
+  offset** locates telemetry within the first mapped page. The **counter
+  offset** locates a sample within that telemetry. The driver exports
+  `offset_in_page(entry->base_addr)` and permits a mapping through the
+  page containing the region end. Turbostat already adds both offsets to
+  the mapped address. Its documented PMT sample is 64 bits, and the
+  x86-64 reader dereferences an eight-byte `unsigned long` before
+  masking the requested bits. [PMT driver](/home/sasha/linux-
+  cve/drivers/platform/x86/intel/pmt/class.c:110) · [Pointer
+  calculation](/home/sasha/linux-
+  cve/tools/power/x86/turbostat/turbostat.c:10291) · [Counter
+  reader](/home/sasha/linux-
+  cve/tools/power/x86/turbostat/turbostat.c:5200) ·
+  [Manual](/home/sasha/linux-
+  cve/tools/power/x86/turbostat/turbostat.8:82)
+- **2.4 Record:** The new predicate accepts the last complete sample,
+  where `size - offset == 8`. Short-circuit evaluation rejects `offset >
+  size` before the unsigned subtraction. Page rounding matches the
+  driver, and the existing optional and required error paths handle
+  rejected counters. Regression risk is low.
+
+### Phase 3 — Git history
+
+- **3.1 Record:** Blame attributes the assertion and starting-byte check
+  to `f0e4ed752fda`, which introduced PMT counters. The original mapping
+  expression also omitted the region offset. Release-tag ancestry and
+  source inspection place the introduction in **v6.11**. The current
+  rounding expression comes from `2f60f03934a5`.
+- **3.2 Record:** The candidate has no `Fixes` trailer to follow. I
+  inspected both commits identified by blame and verified that both are
+  ancestors of local `HEAD`. `2f60f03934a5` corrected the page-rounding
+  arithmetic while continuing to round only `size`.
+- **3.3 Record:** Recent local changes include PMT file-descriptor
+  handling (`11741cc90f91`), Clearwater Forest CPU iteration
+  (`5e940dd96bef`), and parsing (`f6719930b2f5`). The adjacent upstream
+  commit `3d6fc92be1fe` fixes bit shifts in `pmt_gen_value_mask()`. It
+  addresses a separate operation.
+- **3.4 Record:** Kumar is a returning turbostat contributor who
+  previously corrected PMT telemetry sorting in `cafb47be3f38`. Local
+  `MAINTAINERS` identifies Brown, the second signatory, as the turbostat
+  maintainer. [Maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:27879)
+- **3.5 Record:** No missing prerequisite was found. The local tree has
+  the rounding helper, stored region offset, pointer adjustment, and
+  counter error paths. I applied and tested this candidate alone,
+  without the adjacent mask fix.
+
+### Phase 4 — Mailing-list evidence
+
+- **4.1 Record:** `b4 dig` could not retrieve the original submission.
+  Direct lore searches were inaccessible, and searches of a lore mirror
+  and Patchwork did not identify an individual patch thread. I did
+  verify Brown’s October 31 pull request, which explicitly lists this
+  commit and the separate mask fix. The archived reply confirms the
+  mainline merge. [Maintainer’s pull
+  thread](https://yhbt.net/lore/linux-pm/CAJvTdKk8oCKTDyzyyaruaTRQoNLeKn
+  ZJofiN6va3=fm9VRmGNQ@mail.gmail.com/)
+- **4.2 Record:** `b4 dig -w` could not verify the original recipients.
+  Brown sent the later pull request to Linus Torvalds and copied `linux-
+  pm` and `linux-kernel`. Individual patch reviewers remain unverified.
+- **4.3 Record:** There is no linked bug report or named reporter. The
+  archive searches did not establish a field failure, affected-machine
+  count, or reporter-assigned severity.
+- **4.4 Record:** `b4 dig -a` could not establish revision history. The
+  pull request lists mapping/bounds and mask computation as distinct
+  commits. The isolated local build and tests establish that this fix
+  works independently.
+- **4.5 Record:** An exact-subject search of the stable archive mirror
+  found no matching discussion. I could not verify a stable nomination,
+  objection, or NAK.
+
+### Phase 5 — Call paths
+
+- **5.1 Record:** The only modified functions are `pmt_mmio_open()` and
+  `pmt_add_counter()`.
+- **5.2 Record:** `pmt_add_guid()` calls `pmt_mmio_open()` on a cache
+  miss. `pmt_add_counter()` has three direct call sites: two in
+  `pmt_init()` for the built-in `Die%c6` and `CPU%c1e` counters, and one
+  in `parse_add_command_pmt()` for a user-specified counter. [Built-in
+  callers](/home/sasha/linux-
+  cve/tools/power/x86/turbostat/turbostat.c:10447) · [Command-line
+  caller](/home/sasha/linux-
+  cve/tools/power/x86/turbostat/turbostat.c:11286)
+- **5.3 Record:** `pmt_mmio_open()` reads the GUID, size, and offset
+  from sysfs, opens `telem` read-only, calls `mmap()`, and stores the
+  base and region offset. After validation, `pmt_add_counter()` obtains
+  the sample pointer through `pmt_get_counter_pointer()` and stores it
+  through `pmt_counter_add_domain()`.
+- **5.4 Record:** Startup and reinitialization reach `pmt_init()`. The
+  existing `--add pmt` option reaches the same registration code through
+  the command-line parser. During sampling, `get_counters()` calls
+  `pmt_read_counter()` for thread, core, and package counters. The
+  affected operations execute in the turbostat process.
+- **5.5 Record:** A scoped search found one PMT mapping-length
+  calculation and one matching counter-range check in turbostat. The
+  kernel telemetry reader also checks the full requested sample width
+  against the endpoint size. [Kernel telemetry
+  reader](/home/sasha/linux-
+  cve/drivers/platform/x86/intel/pmt/telemetry.c:307)
+
+### Phase 6 — Applicability to the checkout
+
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
+  `1a0388846138`. The local source contains all three old expressions:
+  the zero-offset assertion at line 10221, size-only rounding at line
+  10227, and starting-byte check at line 10400.
+- **6.2 Record:** `git apply --check --verbose` accepted both hunks with
+  line offsets of −48 and −47. Applying the same diff to an isolated
+  copy of the local source and building it with the turbostat Makefile
+  succeeded. No backport adjustment was needed.
+- **6.3 Record:** The earlier rounding fix is present. Direct inspection
+  confirms that it leaves both defects addressed by this candidate in
+  place. The checkout’s turbostat files were clean after verification.
+
+### Phase 7 — Subsystem context
+
+- **7.1 Record:** **PERIPHERAL** in system-wide impact. The changed file
+  builds the x86 userspace power-monitoring utility. The affected
+  functionality is Intel PMT counter collection.
+- **7.2 Record:** The last 20 local turbostat changes show active
+  maintenance, including PMT, counter setup, CPU enumeration, and error
+  handling. The affected checks nevertheless date to the original PMT
+  support.
+
+### Phase 8 — User impact and risk
+
+- **8.1 Record:** The affected population is users running this tree’s
+  turbostat against matching Intel PMT telemetry, through either built-
+  in or manually configured counters.
+- **8.2 Record:** The assertion is deterministic when a matching region
+  reports a nonzero in-page offset. It occurs before opening `telem`, so
+  a caller able to read the sysfs metadata can reach it. Sampling
+  additionally requires access to the telemetry file, which the driver
+  creates with mode `0440`. The bounds defect applies when a counter
+  begins inside the region with fewer than eight bytes remaining.
+  Hardware prevalence is unverified. [Driver
+  permissions](/home/sasha/linux-
+  cve/drivers/platform/x86/intel/pmt/class.c:416)
+- **8.3 Record:** **MEDIUM severity.** A valid region layout can
+  terminate the monitoring process, and an accepted partial sample can
+  read beyond the declared telemetry data. The evidence establishes a
+  userspace monitoring failure. A kernel crash, privilege escalation, or
+  system-wide data loss was not verified.
+- **8.4 Record:** **High benefit for affected users, low regression
+  risk.** In the patched build, a 4,096-byte region mapped one page at
+  region offset zero and two pages at region offset eight. Both returned
+  the expected value from their last complete sample. The patched code
+  rejected every tested partial-tail position, a four-byte region, and
+  an oversized counter offset.
+
+### Phase 9 — Decision
+
+- **9.1 Record:** Evidence for backporting includes the local defects,
+  the driver’s mapping contract, two reachable user paths, maintainer
+  sign-off, clean application, and passing boundary tests. The limits
+  are the narrow hardware population, file-backed testing, and
+  unavailable individual review history. The technical case does not
+  depend on an unverified field report.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:8)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Mapping arithmetic matches the
+driver. The patched build passed mapping, sampling, and rejection tests.
+|
+| Fixes a real user bug | PASS | A valid sysfs offset reaches an
+assertion, and the old bounds check admits an incomplete sample. |
+| Important issue | PASS | Loss of the monitoring process on valid input
+and out-of-region sampling are material tool failures. |
+| Small and contained | PASS | One userspace source file, two functions,
++2/−4 lines. |
+| No new feature or API | PASS | The existing counter interface gains
+correct handling of its documented region and sample widths. |
+| Applies to this tree | PASS | Both hunks applied directly to v7.3.6
+and the tool built successfully. |
+
+- **9.3 Record:** No exception category is needed. This qualifies as an
+  ordinary user-visible correctness fix.
+- **9.4 Record:** Backport the standalone commit to this checkout.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Read the local Makefile, resolved `HEAD`, and used path-limited
+history to locate the upstream commit. `git show` verified its subject,
+full message, authorship, and trailers. |
+| 2 | Read the diff, numstat, parent source, driver mapping
+implementation, sysfs ABI, telemetry size decoding, and turbostat
+manual. They establish the two offset meanings, full sample width, and
+scope. |
+| 3 | Ran line-limited blame, inspected the introducing and rounding
+commits, checked release and `HEAD` ancestry, and searched file and
+author history. Inspected the adjacent mask fix and local maintainer
+entry. |
+| 4 | Ran `b4 dig`, `-a`, and `-w`, retried the lookup, and searched
+lore, its mirror, and Patchwork by subject, author, and patch identity.
+Read the maintainer’s pull thread and merge reply. Original review,
+revisions, field reports, and stable-specific feedback remain
+unverified. |
+| 5 | Used scoped source searches and function-body reads to trace
+command-line registration, built-in registration, pointer construction,
+sampling, and the analogous kernel-side width check. |
+| 6 | Inspected the exact lines at `HEAD`, checked file history and
+local differences, dry-ran the patch, applied it in a temporary copy,
+built turbostat, and ran `--version` successfully. |
+| 7 | Inspected the utility Makefile, `MAINTAINERS`, and the last 20
+commits under the turbostat directory to establish subsystem scope and
+activity. |
+| 8 | Checked sysfs permissions and assertion ordering. Ran a file-
+backed x86-64 fixture against the patched functions, measured the
+mappings, read a known final sample, and checked rejection in optional
+and required modes. Required mode exited with status 1 and its bounds
+diagnostic. `/sys/class/intel_pmt` was absent, so physical-device
+behavior and field frequency remain unverified. |
+| 9 | Compared the findings with the checked-out stable rules. The
+recommendation rests on the local userspace failure, the driver
+contract, and the tested patch. |
+
+**YES**
+
+ tools/power/x86/turbostat/turbostat.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/tools/power/x86/turbostat/turbostat.c b/tools/power/x86/turbostat/turbostat.c
+index 54a3ea5abe5fe..91b85d9ef9ccf 100644
+--- a/tools/power/x86/turbostat/turbostat.c
++++ b/tools/power/x86/turbostat/turbostat.c
+@@ -10218,13 +10218,11 @@ struct pmt_mmio *pmt_mmio_open(unsigned int target_guid)
+ 			break;
+ 		}
+ 
+-		assert(offset == 0);
+-
+ 		fd_pmt = openat(fd_telem_dir, "telem", O_RDONLY);
+ 		if (fd_pmt == -1)
+ 			goto loop_cleanup_and_break;
+ 
+-		mmap_size = ROUND_UP_TO_PAGE_SIZE(size);
++		mmap_size = ROUND_UP_TO_PAGE_SIZE(offset + size);
+ 		mmio = mmap(0, mmap_size, PROT_READ, MAP_SHARED, fd_pmt, 0);
+ 		if (mmio != MAP_FAILED) {
+ 			if (debug)
+@@ -10397,7 +10395,7 @@ int pmt_add_counter(unsigned int guid, unsigned int seq, const char *name, enum
+ 		return 1;
+ 	}
+ 
+-	if (offset >= mmio->size) {
++	if (offset > mmio->size || mmio->size - offset < 8) {
+ 		if (mode != PMT_OPEN_TRY) {
+ 			fprintf(stderr, "%s: offset %u outside of PMT MMIO size %u\n", __func__, offset, mmio->size);
+ 			exit(1);
+-- 
+2.53.0
+
