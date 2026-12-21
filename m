@@ -1,61 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797883534;
-	b=OQSFgLXygAiiOPrf1TtzvL/hwRbp6iFRXMPC+tC6Lj1hgQXgIyZqijXnS05qX5vi60G/
-	 kwuu1bknhKKdckpjtrRRaInXj1W8w5U6I6rG+irJKWv4Ibq1iGkH1gjC8aXko4Ibv4zoA
-	 vIcSvDZCroikseoeTf/49ZK7bkrmMfkZz8eqzQFKriRhPnO0YndGMVCHVP0GgyOcafkPq
-	 Nz4GEUdJGqOM2IpkWgvGWzn16AcZA7IVE/30ghQmO6+gS6+sf0drj/ef8HMATL19EnFsD
-	 y+WGlIy/BmE3n9luqcV6G5Tk7UIXOwGQfgz8GRp8WHrm5Kp2ee5GmUtQfC6DMPrIPKQ==
+	t=1797884293;
+	b=HPwx5cutlQsny30DTTcL56b5zeElj5E91rVwobitWea7wnbZAVayvPER1Yf6C+wRPeCU
+	 8v1nPRvRCxi5MZNPxxS307mrK5lPg3S+vkEEGETulGi0Z/nSx+9U6CHtlHd9jSf2lmQpj
+	 XGkxCpHqm1T5faOu7k1vTmHv33QImD3fuumbxoKzLZMQ4RLc02/cbGTtVrPtd9eVkwxqJ
+	 YLPco0MpovZO1HpF3gVCsIIlIIw3jYlWIx3CjNmZeDE6LE4itF7KQGUEiGvUStZroZAzN
+	 r6+tSw1Ai/ucKerSoQN/NR/vQ7v0SsRGUXPju4yVAq5ggChjJ8De3gj2hgsohbKmKzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797883534;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797884293;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Z6MdEAgasn6l4UMbNCYIH0OxaRfNg3yVmi8IuSEpoSs=;
-	b=aW0jI0SF2SCApPGwbbicRhlMSZTOTLcUA6Mksz6ZEJ/QNhGty2Wfn7EOfkoW7KUeL0jx
-	 A+B7qY2pDwWiSzdJ8w/X2FhgQOrMgcS5DnL/A1bM+998GwPiKgcGuREu7E/VTmhgO9rGZ
-	 RKlDYjm96EdkpsgCuJdrAYOtoEOBD3U+gMO3YVsnlbCsQWvhFhQh7aDC2JLQKnQYsRusM
-	 jPGLqu6pQhn4Bhaj1ScQ5QHAaZfWuWpn09bHg32w8tDIPEFQ0bxoQF+poPCdBkiULv4Lk
-	 8oEWyxIUpqYzscZ44pN3h+OVndQR4u+54PQPDrXgC2O+PHUk7pD4uqLf5ZbKwhgLsXA==
+	bh=F7+480y5Adt/L0ZISDkdqskDao7TijG8x99FjYlrFfE=;
+	b=fgW/tKGFo2A7+VGXolIqyWF1ljhghPfggKkQNq2UtmDf7wPINdR/AtCR6bGlnwiMbaFk
+	 84Wd43Frnq3ZN7a0zWMJ0+x+Se7lBGqCX+Ox1Dx93boQcvvV6RrlKnIIITICwN9+Ek4cB
+	 J/hxL83X9v2YYcEDMZwLPq0oFI60GwfOGo51vw7VQOI5akowVR1z4x0EtUKR2gL1VPVbs
+	 nBZ8K1TlG6IMoiUiezYVYaxhSfMLzse5XtFoN7rnBXcFJYZCXuEB63TNJ3Ve4g3XjfPbE
+	 1rvY8K1JxFxNjIespgXwupkd8CdgqbO+/wg6vGLXMqZ/McOQfpc12Wqg9mQstbl8Hhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZjWSi4nu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LCzqW5Hp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81EFC606A31A;
-	Mon, 21 Dec 2026 20:05:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 444EF606A31A;
+	Mon, 21 Dec 2026 20:18:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZjWSi4nu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D64F81F000D9;
-	Mon, 21 Dec 2026 20:05:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LCzqW5Hp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ED2D1F000D9;
+	Mon, 21 Dec 2026 20:18:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797883534;
-	bh=Z6MdEAgasn6l4UMbNCYIH0OxaRfNg3yVmi8IuSEpoSs=;
+	s=k20260515; t=1797884293;
+	bh=F7+480y5Adt/L0ZISDkdqskDao7TijG8x99FjYlrFfE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZjWSi4nufEOojeKjwALMpfQlTWMPrcwaKm0j4Dd5ShCQQApbAugZ+pxXgGYLBOSur
-	 OGvUakVzzAfrk+xg8WFN4t9n6o7BPgD79onk9hqFYSEoGL95AO+FXxqNO8B4BnwGQo
-	 XJDCd48h9m6hClSfvfnG/IEbjRNa3+fjgJOCt4PFTTc9/I0m6vCnJ96V28XxZXwfJO
-	 d8c1GFpriqqxTsERotMqywhnizMlApkpIhiEVwCZEJlXNjlBfqR5ql15lAjviin70f
-	 EdMyHNtCnyo6l54SaVnKv/IX4vR0sOh2eYDglsSrLCzW1pSf3XXhlTGq/TVxF23Yyd
-	 yEmYJDoDBOkAg==
-Date: Mon, 21 Dec 2026 20:05:29 +0000
+	b=LCzqW5Hpu4r994x2GBmej3lj2qeGWs2xPp42QU6Zp1bqnKdZeQ8zU3wHTq2AvlRf6
+	 syiwM4KO2w6A8PpMkCH282cRWZnzV/M5IHRWO4wPxgsPTL4pqN3xnW30vkI5iPVryc
+	 jzjyJbjT6ocBtWqPuPHlFNYXgWbKGdbjb2K3EX7WAjRvnGbGgkX9ZCX9qcGilD6ofb
+	 /vBRi5ybYNNv93CtbYLOcwGRdBrR63z+qchZtVOBz9wzn5gsXPPjy0twQqzSHjMLO8
+	 kiP3UolmapseIE19F0VQ+8OLqacSEV8KxspdLLc1OY9alDnwoMS73G7QiE+cpU9tcE
+	 ZAf9wDL45XPMw==
+Date: Mon, 21 Dec 2026 20:18:07 +0000
 From: Conor Dooley <conor@kernel.org>
-To: emcp@enser.io
-Cc: Sebastian Reichel <sre@kernel.org>, Hans de Goede <hansg@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>,
-	Purism Kernel Team <kernel@puri.sm>, Rob Herring <robh@kernel.org>,
+To: Alastair D'Silva <alastair@d-silva.org>
+Cc: Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Stephen Boyd <sboyd@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Junhui Liu <junhui.liu@pigmoral.tech>,
+	Andre Przywara <andre.przywara@arm.com>,
+	linux-sunxi@lists.linux.dev, linux-clk@vger.kernel.org,
 	linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 4/5] dt-bindings: power: supply: max17042: Add a
- temperature io-channel
-Message-ID: <20261221-bankroll-create-cb9337aa4f19@spud>
-References: <20261221-b4-max17042-v1-0-90ae61a26cc5@enser.io>
- <20261221-b4-max17042-v1-4-90ae61a26cc5@enser.io>
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/4] dt-bindings: power: Add Allwinner A733 MSI-Lite MBUS
+ bridge
+Message-ID: <20261221-scope-bonelike-d1d294aa0874@spud>
+References: <20261220222937.3460442-1-alastair@d-silva.org>
+ <20261220222937.3460442-3-alastair@d-silva.org>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -66,85 +72,134 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="0KZ9/1X+BJqSkAeH"
+	protocol="application/pgp-signature"; boundary="OGn4XgXusgRYG193"
 Content-Disposition: inline
-In-Reply-To: <20261221-b4-max17042-v1-4-90ae61a26cc5@enser.io>
+In-Reply-To: <20261220222937.3460442-3-alastair@d-silva.org>
 
---0KZ9/1X+BJqSkAeH
+--OGn4XgXusgRYG193
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 21, 2026 at 07:48:28AM +0000, Erik Peterson via B4 Relay wrote:
-> From: Erik Peterson <emcp@enser.io>
+On Mon, Dec 21, 2026 at 09:29:35AM +1100, Alastair D'Silva wrote:
+> Add the devicetree binding for the Allwinner A733 MSI-Lite MBUS bridge
+> power domain controllers. Peripheral nodes reference these domains so
+> shared MBUS bridge clocks stay enabled during DMA.
 >=20
-> Some boards wire the battery thermistor to an ADC elsewhere, not to the
-> gauge, and set the gauge's CONFIG.TEX bit so that it does not measure
-> temperature itself. The Samsung Galaxy Tab S7+ is one: the thermistor is
-> on AMUX_THM1 of the PM8150L PMIC, and the MAX77705 gauge's Temp register
-> holds only what the vendor firmware wrote to it.
->=20
-> Allow such a board to name the ADC channel, so the driver can report the
-> battery temperature from it.
->=20
-
-> The code and this changelog were prepared with the help of an AI coding
-> assistant. The submitter has reviewed both and takes responsibility for
-> them.
-
-Same comment here as on the other patch.
-
-Also valid looking sashiko comment.
-
-pw-bot: changes-requested
-
-Thanks,
-Conor.
-
->=20
-> Signed-off-by: Erik Peterson <emcp@enser.io>
+> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 > ---
->  .../devicetree/bindings/power/supply/maxim,max17042.yaml         | 9 +++=
-++++++
->  1 file changed, 9 insertions(+)
+>  .../power/allwinner,sun60i-a733-msi-lite.yaml | 75 +++++++++++++++++++
+>  1 file changed, 75 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/power/allwinner,sun=
+60i-a733-msi-lite.yaml
 >=20
-> diff --git a/Documentation/devicetree/bindings/power/supply/maxim,max1704=
-2.yaml b/Documentation/devicetree/bindings/power/supply/maxim,max17042.yaml
-> index 2d9bad1c658c..19e509f52bc9 100644
-> --- a/Documentation/devicetree/bindings/power/supply/maxim,max17042.yaml
-> +++ b/Documentation/devicetree/bindings/power/supply/maxim,max17042.yaml
-> @@ -43,6 +43,15 @@ properties:
->        Resistance of rsns resistor in micro Ohms (datasheet-recommended v=
-alue is 10000).
->        Defining this property enables current-sense functionality.
-> =20
-> +  io-channels:
+> diff --git a/Documentation/devicetree/bindings/power/allwinner,sun60i-a73=
+3-msi-lite.yaml b/Documentation/devicetree/bindings/power/allwinner,sun60i-=
+a733-msi-lite.yaml
+> new file mode 100644
+> index 000000000000..e65b3ff4e404
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/power/allwinner,sun60i-a733-msi-l=
+ite.yaml
+> @@ -0,0 +1,75 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/power/allwinner,sun60i-a733-msi-lite.=
+yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Allwinner A733 MSI-Lite MBUS bridge power domain controller
+> +
+> +maintainers:
+> +  - Alastair D'Silva <alastair@d-silva.org>
+> +
+> +description:
+> +  The Allwinner A733 SoC routes DMA traffic from peripheral subsystems t=
+o DRAM
+> +  through three MSI-Lite MBUS bridges (MSI-Lite0 for GMAC0/DMAC0/CE, MSI=
+-Lite1
+> +  for storage controllers, and MSI-Lite2 for USB 2.0). Each bridge expos=
+es a
+> +  4 KiB MMIO register region and has dedicated AHB and MBUS clocks and r=
+eset
+> +  lines.
+> +
+> +properties:
+> +  compatible:
+> +    const: allwinner,sun60i-a733-msi-lite
+> +
+> +  reg:
 > +    maxItems: 1
-> +    description:
-> +      ADC channel that measures the battery's thermistor, on boards that
-> +      wire the thermistor to an ADC instead of the gauge.
 > +
-> +  io-channel-names:
-> +    const: temp
+> +  clocks:
+> +    items:
+> +      - description: AHB register interface clock
+> +      - description: MBUS master gate clock
 > +
->    maxim,cold-temp:
->      $ref: /schemas/types.yaml#/definitions/int32
->      description:
->=20
+> +  clock-names:
+> +    items:
+> +      - const: ahb
+> +      - const: mbus
+> +
+> +  resets:
+> +    items:
+> +      - description: AHB register interface reset
+> +      - description: MBUS bridge reset
+> +
+> +  reset-names:
+> +    items:
+> +      - const: ahb
+> +      - const: mbus
+> +
+> +  '#power-domain-cells':
+> +    const: 0
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - clocks
+> +  - clock-names
+> +  - resets
+> +  - reset-names
+> +  - '#power-domain-cells'
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/clock/allwinner,sun60i-a733-ccu.h>
+> +    #include <dt-bindings/reset/allwinner,sun60i-a733-ccu.h>
+> +
+> +    msi_lite0: power-controller@4600000 {
+
+Drop the label if there's a respin.
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
+
+> +        compatible =3D "allwinner,sun60i-a733-msi-lite";
+> +        reg =3D <0x04600000 0x1000>;
+> +        clocks =3D <&ccu CLK_BUS_MSI_LITE0>,
+> +                 <&ccu CLK_MBUS_MSI_LITE0>;
+> +        clock-names =3D "ahb", "mbus";
+> +        resets =3D <&ccu RST_BUS_MSI_LITE0_AHB>,
+> +                 <&ccu RST_BUS_MSI_LITE0_MBUS>;
+> +        reset-names =3D "ahb", "mbus";
+> +        #power-domain-cells =3D <0>;
+> +    };
 > --=20
-> 2.56.1
->=20
+> 2.53.0
 >=20
 
---0KZ9/1X+BJqSkAeH
+--OGn4XgXusgRYG193
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaymGiQAKCRB4tDGHoIJi
-0uLuAP4jm3zB7SM0bMT7M+0vtJ62ldXoRJ+9vNkCv62UVbNWYwD/RypwEtJE1xi7
-G3OrWZI5+px9hICJP0XhBwtVXXrzXgw=
-=O8VJ
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaymJfwAKCRB4tDGHoIJi
+0mL3AQCYKBA68MbtqHi7TVzj0rdu6Tlgp/WL5BiIKTUibV0QDgEAgKLPtE9B2u8O
+m0kmhBCE4UvN9SPCoy4MnuQKQezrzwQ=
+=pHzQ
 -----END PGP SIGNATURE-----
 
---0KZ9/1X+BJqSkAeH--
+--OGn4XgXusgRYG193--
