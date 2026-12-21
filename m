@@ -1,79 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797839317;
-	b=S7eQ84fTM+Jd8lbXBIfyiUBAwT8Jedms0YiS07zkd3J+9N+d6g4mLVTjkijesft8n/G/
-	 hFe42jQv5Pb7G0eGqikv7SYnp4FCTZ3+zAwQH4JnA+FZnLVnAYhh1/ciEVSMXVb2IPctY
-	 az57NmfZ0UiMz3afX43eKznRnTsheuNskJGYkLy73s92+qlilpWfd+T8xTEIYZ7WYRJ66
-	 f/tOSzutzNG8ScbyBTVNxXdbycI/lsSiYEm4jY53mj5k287QwsN6sW5eIyG7uPf44vo/j
-	 1FPCaEPd/oQv26kaGtHK1u/yN08+M9TBg7Pibyek/NXsqXkXvMUf7SxQi7Y9CyU1/7g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839317;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GBar9g9JdFzsgkQZjsyVLcCao07JR0H6pKeQMjsghV4=;
-	b=a8HJkDLZkRnu4g2YAnv72DpBS3ui8p2lw5L/xXSA2Tpj6W6eXFwhX+AbMmwZGZkUbrQz
-	 +3+yhV238KFx3Ipl9a8/ECOXAgPLIurWS+OLgomg/K2F5+uLrvIdrOGspidQX2r/FT6J5
-	 oCOLpbtAHBL0ejvYMaJTG3/qnpqYTb5jmmH5jYoFRIVMARVvxzAHTmkl/7su4tIbAAl73
-	 X4CXLi1/LXBXKjxT0u1B/Ga6KDRABp4+j/6bZxMSV0gsmf3Qs9eJtom4WB4wm/Qb41xLQ
-	 QfBe9yeToxsr7xjB3o4tIN4c0HLd+m5s+sErrCYNb+FCXRof+2rkbs+AyEE3RgKBtVg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JvUGRyMG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C315606A68F;
-	Mon, 21 Dec 2026 07:48:37 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JvUGRyMG
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797839317;
-	b=aakozfpSCWcGMiBPKddDIGm3IFofY6NHKsPFSX0H97JJeaG9ZmU/hOb2GHtqAAzSX8dL
-	 lv6Jdi4JID+q6PWVfMaNQJ8+foU3Q3E8VKwid2LXDCzbFzH0Ci+xEGUkE6exucu3UiIHb
-	 PHelH+4Dl82V7QF8kYv9rjcd0tVxy4ZKDPJCHY8ha3xBxIGk3RcyvSz+6SKKwoLi27/Rb
-	 eYVbgTbYZwb5sA4nkhm+igbM/vPzKW1XUMltJEve08GOpBl4q0E9B6e+ABF/+//DCDxmk
-	 ye7d38LXfkbvqkdVakUSEa/ovjf7c5Myo2pG9HSR2y5uOpTu25tNEFj+w4CfJGDxiZA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797839317;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GBar9g9JdFzsgkQZjsyVLcCao07JR0H6pKeQMjsghV4=;
-	b=t+wzRPF+1+djR7TmqyV9Ve+GVAiXXG143vHNQnj3PoKorDBUcVhAiZqb+ov9gE3rIQbN
-	 QsHuc3e2z4gyh2gWQc/C8Ac+8CpQnO1g5WmnNxaJ/LjZL2w5+oTsVHFAePuVl5KEucIxU
-	 tJKiRgV0bEUw1S+uXigvNTwVC3oFIJpv2kjK7TJh8bOf7r58gtPIt/ipRYNRptjSyOB1D
-	 i8CIsRyl6CovxB5PfBNNBZwwvTYH5uUr+6O3baa7kl2eFnhG5sf2m/09H79/c2mtRmUaQ
-	 2jNk9BDyYsuqOHL6VEr9qotOuvpot232ktt5oNZpNs6Ahd8+U5rkqoROEYp46V6m2Hg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797840273;
+	b=kHAP3zbO3iAyto0ZOw6fe/9v19u/SSWn6irrCgFJ/xvquwQcCE+xkH6ImfOdNXLqBeNH
+	 sbG0bn9ZYJp9yg+VIGe6QUNoej0HUCHFXOyLhq8raizAhqQhIe9UrNVOLqL3HnG/M1DPP
+	 irzcFQDh2PAt3azHdDYu0Mk5PlaTg6n4qth8h6mOkCjVMMCEY8vjkPYnA/FqdJ/wrFiBn
+	 QOBVX6C5lJJmVTbrRsRxCfYRj9Jvg6mM6HZGwLrITvexU6IP4WTVngYBEMZRemNC4X9dx
+	 YGZ2OFneK4LDMs6gOEazxfFnG4HkMqXeI/VS2TsJDxkfdQd3l1+6YCd69IHaG5UeCmg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797840273;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=z3SonMsedInwLzEdXbwtoABQ/uq0Uwn5U7usLS77fRo=;
+	b=f3liDnlCF5tjN8Qi5sR8ur7kiMi5P+rBkVyMQCkYfbC1vGpVG9UMOOiFYY2AbGJl+/i2
+	 SLl9WisGITWNfjntvN5+pu68cUo7U32EMQYLNw0NOTLwlOQW3VxMEo0p7CltEKF+hq0Wm
+	 iuk37GJexH4DZoediYvD3M3w6EaEyEibm9abbxILuSEpJS+KHizwmHXLMqH5044GqsjC3
+	 odP81MAlDQ+23Yp1TIu1o8oMO63zh4WU1JUahuDkS9LCJEhCys0M41ShOkO3gKxHfLqhy
+	 RggxB+xFTPWWWxCJvVi1XOjqpNvg1/w3I5sv6VJwhOUtv0UoU8WMx40Bhso1j81IxcA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ZP+OqTyD;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 915F61F000E8;
-	Mon, 21 Dec 2026 07:48:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797839317;
-	bh=GBar9g9JdFzsgkQZjsyVLcCao07JR0H6pKeQMjsghV4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=JvUGRyMG7/68YlwauSHIkDvuGDztTQpVtRUJGDw0ltaMhrE4yHsPMU5WYZfDq8KBb
-	 xDCG6mb4KaZe8j9lo6YEHMV2khF3uAJnydMJF3CbtIYJB5X9tPw7FTDCTI6shl5EUE
-	 lRtrYfbZs5MVNPANxyrcLtDeUD9mgITWNScCXV5ZgdZJ6/EoUtQW2NmTmSRXfUz8zX
-	 RINxUz0+5fS6eG9uoAPQ2oVNcLac4X37VFF0p5kR9Ny6W1NgNhiYjDbAX0/wbaS4go
-	 x0t1u5Ef6NhmkNiaHQX/W+b884Mbhu+2I5ifMxlyojRRvUO2QiXAT4DAte2zQ3ha+3
-	 WhFUB6u0tuv+Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 208E656042;
-	Mon, 21 Dec 2026 07:48:36 +0000 (UTC)
-From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Mon, 21 Dec 2026 07:48:28 +0000
-Subject: [PATCH 4/5] dt-bindings: power: supply: max17042: Add a
- temperature io-channel
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C977F606A335
+	for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 08:04:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C977F606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ZP+OqTyD
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so5935395e9.2
+        for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 00:04:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797840271; x=1798445071; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=z3SonMsedInwLzEdXbwtoABQ/uq0Uwn5U7usLS77fRo=;
+        b=ZP+OqTyDccrVPM1tpTr4wyeiOStw6IsThkLhLnUkv0vKmXo/CCW29T0MABOh/xmyFu
+         ekVhkuXlvdrXvPEcUUwUE/VH5XoM8ugp3fxvu1PdLqbS2gbkE2um+NxKSeKx+faLDM1Z
+         qaSXxsQKpEXdhQDWUG3POQBmAUrp/wCdDF7XBm318Ua8SaFSoYjamcF1oxULc2OdtGDw
+         lnmQlJzy7avwLzKc1DWZ1j2dTd1NoG/MBiF9pMnyONP40+EPYvXQQsmRmr1RJtMAREdb
+         ee4zvVZvRZP8pclCmTqPJRaviFwSyOFA8uJW0c6RU14e6W9I7Cdc2S8ahl380BMzOZB3
+         UjNA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797840271; x=1798445071;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=z3SonMsedInwLzEdXbwtoABQ/uq0Uwn5U7usLS77fRo=;
+        b=AURj4vvJtD7dT2spwplaumT3zKnKR/mNsRvr2S9N39uCquS+Gq/u1ZYOIg4thlaUUY
+         66ggcPfFVewzwMwKAvaAllch8Df2ZxnQKy2PrJgSPWpeLEpy6Qn80fzkFqgBt3xzHekd
+         /2eu/I0LOLmSLJT1z/h7dLeaI/wlY9yY7XcKnelQjprMdF3mGli11qjaAbUAOFWvc22Y
+         QMatrHDSGyT6DfrphIhK5QYqhY5vk3HNhE2Y5jk7abvkgCteKohLdx2v0MvIQyMNzARJ
+         vR+wxcJlD5G8b5dKE4/RZiCJYk/JFa9aoaif0h4csP1qtrMQ1PZLhl8ZhINlTg/mOApG
+         jBJw==
+X-Forwarded-Encrypted: i=1; AL+hErGdgKF2DJF8n4zoqJtvSoHJ5ggpxfZ/zYBWeOZ3KZBjeRJEYTDPEtctZFkmIhsm/lDvhbUqET9CgQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uExrKrHgB7ML6Us6K/b8ej5BzRFTh8+5liSNnr/aLtUS9oNoK19
+	+6jn/hRnS/8jhX8IEEFEug2GX7tYIiHs+/QrHFdrstp5QBLn/ISM8ovjcATgcltUvDM=
+X-Gm-Gg: AZFdTZc/rvNSXk3aDPeYavskjL3zwQDRwJetKE4xk7SBc/iBkOlWfQVTXlFSIuWkRT1
+	gqzwRZvx2ucqfLz49LntZctR6C8NN4MqFPm73SW30DOgaCz9CvijLZXm0Ld2UWeN1rcx3InHMAi
+	2B4jOtYym1PVA3ushayx5AhdOXoHM294DTkcv4gpTI6nS8Oy8tAmImRW005UGN0mOaM0I8ue5OR
+	1f6HmCFFbmI62U+PWnq7dwXfyAPwfaV/2L7h3sEOnc3GKEPAlhffX0lF9zEzK4Pb4P6WYNf5nH2
+	p+5PA4PHPHFZlz+nKZm2ZR4DIirE8dafIyquZKroRoSe1428dzdJBOSzxNkbKEccon1EIslYWQI
+	3BpEJWDWZVE60NqT9j9BAis7KUSfU88umLX5zajYf89l13/U6owjxDRb/OqZVEylYdcNexdM7rT
+	t/+0dNfJ1gWC/VQ7clncM8oRpEt0R4O5D5hlFWKt575bmuXU/ygMT3KxfEYDqPSkfudTTPLNdr2
+	kO7Zxbok8Z7HWALB5Ut463Em8X5I1qBhwwrnmGHH5aIfM78YswkromdzRwT2yj7HQCo5BF2H+JU
+	NNMZBtyatcjcRpYvO2oEq1ZQT7uohQDUXCKz6NF5ztC9GZqZ5R2kYYfxml/MZKWpaqPY58g4z//
+	5AoYtHUv5v2vGFkJ4Ci+92xkqGJoLL2QTcDjNuw==
+X-Received: by 2002:a05:600c:4ecc:b0:4bc:36a1:e30e with SMTP id 5b1f17b1804b1-4bdb28b8133mr109556835e9.31.1797840270825;
+        Mon, 21 Dec 2026 00:04:30 -0800 (PST)
+Received: from localhost (p200300f65f125a08249dda7ed5574628.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:249d:da7e:d557:4628])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad9a82sm159001695e9.3.2026.12.21.00.04.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 00:04:28 -0800 (PST)
+Date: Mon, 21 Dec 2026 09:04:26 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
+	Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
+	Jessica Zhang <jesszhan0024@gmail.com>, Marijn Suijten <marijn.suijten@somainline.org>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Jordan Crouse <jordan@cosmicpenguin.net>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Mark Brown <broonie@kernel.org>, Oleksij Rempel <o.rempel@pengutronix.de>, 
+	Jon Hunter <jonathanh@nvidia.com>, Romain Gantois <romain.gantois@bootlin.com>, 
+	Robert Marko <robimarko@gmail.com>, Bjorn Andersson <andersson@kernel.org>, 
+	Lee Jones <lee@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Ulf Hansson <ulfh@kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, 
+	Ilia Lin <ilia.lin@kernel.org>, Harry Austen <hpausten@protonmail.com>, 
+	Yassine Oudjana <y.oudjana@protonmail.com>, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-pm@vger.kernel.org, mfd@lists.linux.dev, linux-clk@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk@kernel.org>
+Subject: Re: [PATCH v16 41/70] pmdomain: qcom: add the SDM630 GFX CPR4 driver
+Message-ID: <ayjc6_HlCSsanj_v@monoceros>
+References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
+ <20261219-cpr3-gfx-v16-41-34de6f321794@oss.qualcomm.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,74 +117,48 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-b4-max17042-v1-4-90ae61a26cc5@enser.io>
-References: <20261221-b4-max17042-v1-0-90ae61a26cc5@enser.io>
-In-Reply-To: <20261221-b4-max17042-v1-0-90ae61a26cc5@enser.io>
-To: Sebastian Reichel <sre@kernel.org>
-Cc: Hans de Goede <hansg@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
- Marek Szyprowski <m.szyprowski@samsung.com>, 
- Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>, 
- Purism Kernel Team <kernel@puri.sm>, Rob Herring <robh@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797839314; l=1646;
- i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=CUQTEq3jEqbOe6EH4dUVIkn3FPyE3UYzpht0FjUb3qY=;
- b=Lv1PwQvnRgsUxuZ1PBdy37yPMKs3dttG85AC94Bz0rBooXq7McFFzAGjsBhRHLviSaHVTDMj6
- ZS+UXFks1SKAvElQjPYFfAogyQJgKxQXNCG/OeE06QvSdEwQ4Y6CeBV
-X-Developer-Key: i=emcp@enser.io; a=ed25519;
- pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
-X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
-X-Original-From: Erik Peterson <emcp@enser.io>
-Reply-To: emcp@enser.io
-Content-Transfer-Encoding: 7bit
-
-From: Erik Peterson <emcp@enser.io>
-
-Some boards wire the battery thermistor to an ADC elsewhere, not to the
-gauge, and set the gauge's CONFIG.TEX bit so that it does not measure
-temperature itself. The Samsung Galaxy Tab S7+ is one: the thermistor is
-on AMUX_THM1 of the PM8150L PMIC, and the MAX77705 gauge's Temp register
-holds only what the vendor firmware wrote to it.
-
-Allow such a board to name the ADC channel, so the driver can report the
-battery temperature from it.
-
-The code and this changelog were prepared with the help of an AI coding
-assistant. The submitter has reviewed both and takes responsibility for
-them.
-
-Signed-off-by: Erik Peterson <emcp@enser.io>
----
- .../devicetree/bindings/power/supply/maxim,max17042.yaml         | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/Documentation/devicetree/bindings/power/supply/maxim,max17042.yaml b/Documentation/devicetree/bindings/power/supply/maxim,max17042.yaml
-index 2d9bad1c658c..19e509f52bc9 100644
---- a/Documentation/devicetree/bindings/power/supply/maxim,max17042.yaml
-+++ b/Documentation/devicetree/bindings/power/supply/maxim,max17042.yaml
-@@ -43,6 +43,15 @@ properties:
-       Resistance of rsns resistor in micro Ohms (datasheet-recommended value is 10000).
-       Defining this property enables current-sense functionality.
- 
-+  io-channels:
-+    maxItems: 1
-+    description:
-+      ADC channel that measures the battery's thermistor, on boards that
-+      wire the thermistor to an ADC instead of the gauge.
-+
-+  io-channel-names:
-+    const: temp
-+
-   maxim,cold-temp:
-     $ref: /schemas/types.yaml#/definitions/int32
-     description:
-
--- 
-2.56.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="u55gmjnuyawbpbtd"
+Content-Disposition: inline
+In-Reply-To: <20261219-cpr3-gfx-v16-41-34de6f321794@oss.qualcomm.com>
 
 
+--u55gmjnuyawbpbtd
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH v16 41/70] pmdomain: qcom: add the SDM630 GFX CPR4 driver
+MIME-Version: 1.0
+
+On Sat, Dec 19, 2026 at 01:12:07AM +0200, Dmitry Baryshkov wrote:
+> +#include <linux/mod_devicetable.h>
+> +[...]
+> +#include <linux/platform_device.h>
+
+Please don't include <linux/mod_devicetable.h>.
+<linux/platform_device.h> already gives you of_device_id, so
+<linux/mod_devicetable.h> can just be dropped.
+
+(Background is that <linux/mod_devicetable.h> is a dependency hog
+pulling in stuff from several subsystems and thus making your driver
+dependant on all of these. I'm working on removing that header for this
+reason, so it's great if no new users pop up.)
+
+Best regards
+Uwe
+
+--u55gmjnuyawbpbtd
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmso3YcACgkQj4D7WH0S
+/k70JwgApyHg3tqEyrmJtYi/TsVYE/BgAJLdXvSHkbXf1BWTul7nz7L7YHtnfccT
++mkMVRNQDauX/zR+Jjo4EessxwMOo1205VxodM8EUunQEFNufato7ArsNi9svm8k
+CjCsla4tGswXrB2KpeVP+lQVn1TEelB9WCZ+mQVQ5Ga4BIyd6UZnpQoYmYpf8wdE
+Fw8a1CQR75Om6tWoDVb4e3dpyRkJcQmVccRXZLVaPvvxQFbUVX09LW7FZ4x847++
+Zuw6zlzfpkNQsZpUUKvY4uZk6mwY8RsP75ZrFJRsQclgmhiKBwnpKwDbJaM+7Ber
+1tAHM3Ck0CvOhtrxWF2gDawHdeQOnQ==
+=V+Ar
+-----END PGP SIGNATURE-----
+
+--u55gmjnuyawbpbtd--
