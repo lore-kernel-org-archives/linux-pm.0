@@ -1,38 +1,38 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797824298;
-	b=QnVGXmWK1YMcfJ1FKNR0XhNnr3T6PBFc/o24zw8e/VPUlK+D1FF00CR7JeXuWnVDFN5Q
-	 rKYUOXpfUs/k93jo9CsEj6A3JT4ATUDrPlvRbYnofYzzzMFxEdN1NaBJKXoarVAIrXnj5
-	 mGPIBa9EPuI9YqeY4RChXae5LFaWAMcpM73J0e+Nk4GY0hjaCrGIru+Pr9ln7ZAuVS27Y
-	 sbsS8glbLN8jcqzoaiZo8Q4dVrKRYa086942pv3CR933LvUfPniK0rTuFry2LHcaESXcY
-	 GT4vpbGVMRDCjkQDCijMt3KlFp++Wh47OLh5zE4Uity6lO1QWNODM8Ln20HF3fP4dZw==
+	t=1797824300;
+	b=EYpONvd04nBRSs5hgzzESgUkF8VXP/67vEF1ZK9C2Z4HbUdk4Lhv6+tYtYS/SKfcIymF
+	 4/Oa1Oze8x3RGR364Oxp7JQDZ+/yOvuHBIks0rBOOIzM9MqjSJchQfSDSE1TXdAWF0a/N
+	 Qt8PD7h57WvbH9zOnkW6MiYz9ILxMNzpD1aVKQ2YPelLR5ez2dJ01GySJ9PlmiBSu3mIf
+	 2zh4XRNfXR0+60H6Sg8CHqlPXqX45x7KSSTOGRaVI4ocySq6vwIJs/cGYW5Uf5ziA4F23
+	 lm1p5f/KVf6RHq9sxgWEyl2swcKcavXKiVnJQcbVJwf0SA3etvWDQey+Gp3rIW1D9XQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797824298;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797824300;
 	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=d2BQCd7pQ0YNcNxMyepGrRnCM6eBNG0OLR7sk52cFKA=;
-	b=Fct5x4p9mYtXV9MCUN4p+jfy7yrxtYzSS06y0K6kAP1VZABtYdb32os6dF2JvKGMIeYd
-	 InlX1IeMHaBZh8kUGup+g+qj6SrMAOkU/b4NKIqGXoHudKqxS98uE2tiqUOOkwcyuo2/W
-	 oEnyzhFlorH/ShMiNvfAsgyKlme0BZbIVpnFQknoUlDfkrZq+ie90MxfqoL92JM0vZkvC
-	 IuXltWZTuDSn8kr3lODv3GeAO2C8uoNeW1ClzYc+y2V2eSTX4QT7VUMuCbM5jbMHeO+Fy
-	 V6iDEBbwD3gaDuzVPRn76z9CwHHgJHWoXziBOvZISD5IzaDjIYuLmKIKHY17cxTZ/vg==
+	bh=z0rTUQOQEC02lrVEcuEEDhXqsBnFKwNiJpL5cIFVRlI=;
+	b=Aci7ygHk+dHeyT9qv4rV6uEOMIs0N9Sr5fm+l+9zxi0lG5Ey1g/ateVGHIVeM7OFn2Xk
+	 Juy+GkD/+ZwXOnAnznNw2d98ZHLV1wQMcg0HGVPd02+Xdun9FlcI6wWUXoLe9mqLtVaff
+	 FxQWyVDto33DIbd7XJNsFojgvnt4YZ2/h1O7BT0rcxJgjaeHkvxTZ8cUbXp8+CsV3g2Ih
+	 j/9Um6MX0C8kROwPTSs9lqqqeHXJ8rghmyR+CG8u2LbaJbOiZ+WnjVWVXJWWxV71puft3
+	 mHswElLDsLQpzs4BUCJR0l6Ny+q9WKsJdd5AoXsIYUBH4mhz0Zd9CdssVibnX0JkAjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=hust.edu.cn;
 	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=13.76.78.106
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D8B68606A33C;
-	Mon, 21 Dec 2026 03:38:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8B68606A33C
+	arc=none smtp.remote-ip=207.46.229.174
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A9B18606A33B;
+	Mon, 21 Dec 2026 03:38:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9B18606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
 Received: from hust.edu.cn (unknown [172.16.0.50])
-	by app1 (Coremail) with UTF8SMTP id IAEQrMAW_kcmnyhrkGYyAA--.5712S2;
-	Mon, 21 Dec 2026 11:38:14 +0800 (CST)
+	by app1 (Coremail) with UTF8SMTP id IAEQrMCGbkgnnyhrl2YyAA--.6660S2;
+	Mon, 21 Dec 2026 11:38:15 +0800 (CST)
 Received: from LAPTOP-JT1HMN2S.localdomain (unknown [10.12.191.55])
-	by gateway (Coremail) with SMTP id _____wDXsVYenyhr8BUUAA--.36542S6;
+	by gateway (Coremail) with SMTP id _____wDXsVYenyhr8BUUAA--.36542S7;
 	Mon, 21 Dec 2026 11:38:14 +0800 (CST)
 From: Quan Sun <m202672221@hust.edu.cn>
 To: broonie@kernel.org,
@@ -50,9 +50,9 @@ Cc: briannorris@chromium.org,
 	dianders@chromium.org,
 	M202572300@hust.edu.cn,
 	stable@vger.kernel.org
-Subject: [PATCH v3 4/6] ASoC: codecs: rt9123: Avoid dev_get_regmap() in runtime PM callbacks
-Date: Mon, 21 Dec 2026 11:38:04 +0800
-Message-Id: <20261221033806.102-5-m202672221@hust.edu.cn>
+Subject: [PATCH v3 5/6] ASoC: codecs: rtq9124: Avoid dev_get_regmap() in runtime PM callbacks
+Date: Mon, 21 Dec 2026 11:38:05 +0800
+Message-Id: <20261221033806.102-6-m202672221@hust.edu.cn>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261221033806.102-1-m202672221@hust.edu.cn>
 References: <20261221033806.102-1-m202672221@hust.edu.cn>
@@ -66,12 +66,12 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IAEQrMAW_kcmnyhrkGYyAA--.5712S2
+X-CM-TRANSID:IAEQrMCGbkgnnyhrl2YyAA--.6660S2
 Authentication-Results: app1; spf=neutral smtp.mail=m202672221@hust.ed
 	u.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7Ar43ZrykuF47WrWxKFW8tFb_yoW8tw1kpr
-	s5ZF4UKrWxJry8Cr4Dtw1qv3WSkr97AFW3Aw4kGwnYvwn8tr10gFyrKFWFvFWDKrWUuFnr
-	J3WDta48Jw4jvwUanT9S1TB71UUUUjJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Ar43Zrykury7tF17CFykZrb_yoW8KFy3pw
+	45uF4UKr47Wr18Cr4Dtr1qv3WrK34xJr4fC3W8C3sYvwnxtFyUKF95JFW2va4q9rW5WFZr
+	J3Wvy348tF4UKa7anT9S1TB71UUUUjJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDU0xBIdaVrnRJUUUH0b7Iv0xC_tr1lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
 	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
 	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4UJVW0owA2z4x0Y4vE
@@ -83,7 +83,7 @@ X-Coremail-Antispam: 1UD129KBjvJXoW7Ar43ZrykuF47WrWxKFW8tFb_yoW8tw1kpr
 	kIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AGY7Cv6cx26r4fZr1UJr1l4I8I
 	3I0E4IkC6x0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_JF0_Jw1lx2IqxVAqx4xG67AKxVWUJV
 	WUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAK
-	I48JMIIF0xvE2Ix0cI8IcVAFwI0_Xr0_Ar1lIxAIcVC0I7IYx2IY6xkF7I0E14v26F4j6r
+	I48JMIIF0xvE2Ix0cI8IcVAFwI0_Ar0_tr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26F4j6r
 	4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAI
 	cVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU0pbytUUUUU==
 X-CM-SenderInfo: bpsqjlqxssjio6kx23oohg3hdfq/
@@ -101,51 +101,51 @@ Save the regmap in the driver data at probe and use it in both runtime
 PM callbacks. The managed regmap outlives the runtime PM action since
 it was registered first.
 
-Fixes: 8bffd24e4561 ("ASoC: codecs: Add support for Richtek rt9123")
+Fixes: 1f5cdb6ab45e ("ASoC: codecs: Add support for Richtek RTQ9124")
 Cc: stable@vger.kernel.org
 Suggested-by: Brian Norris <briannorris@chromium.org>
 Link: https://lore.kernel.org/r/aybgBs8rC_Ipd5I4@google.com
 Signed-off-by: Quan Sun <m202672221@hust.edu.cn>
 ---
- sound/soc/codecs/rt9123.c | 6 ++++--
+ sound/soc/codecs/rtq9124.c | 6 ++++--
  1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/sound/soc/codecs/rt9123.c b/sound/soc/codecs/rt9123.c
-index f71742f8e..6f0070eee 100644
---- a/sound/soc/codecs/rt9123.c
-+++ b/sound/soc/codecs/rt9123.c
-@@ -45,6 +45,7 @@
+diff --git a/sound/soc/codecs/rtq9124.c b/sound/soc/codecs/rtq9124.c
+index 19ccca473..a017492e2 100644
+--- a/sound/soc/codecs/rtq9124.c
++++ b/sound/soc/codecs/rtq9124.c
+@@ -53,6 +53,7 @@
  
- struct rt9123_priv {
+ struct rtq9124_priv {
  	struct gpio_desc *enable;
 +	struct regmap *regmap;
  	unsigned int dai_fmt;
  	int tdm_slots;
  	int tdm_slot_width;
-@@ -428,6 +429,7 @@ static int rt9123_i2c_probe(struct i2c_client *i2c)
- 	regmap = devm_regmap_init_i2c(i2c, &rt9123_regmap_config);
+@@ -472,6 +473,7 @@ static int rtq9124_probe(struct i2c_client *i2c)
+ 	regmap = devm_regmap_init(dev, NULL, i2c, &rtq9124_regmap_config);
  	if (IS_ERR(regmap))
  		return dev_err_probe(dev, PTR_ERR(regmap), "Failed to init regmap\n");
-+	rt9123->regmap = regmap;
++	rtq9124->regmap = regmap;
  
- 	i2c_set_clientdata(i2c, rt9123);
- 
-@@ -445,7 +447,7 @@ static int rt9123_i2c_probe(struct i2c_client *i2c)
- static int rt9123_runtime_suspend(struct device *dev)
+ 	ret = regmap_register_patch(regmap, rtq9124_init_regs, ARRAY_SIZE(rtq9124_init_regs));
+ 	if (ret)
+@@ -493,7 +495,7 @@ static int rtq9124_probe(struct i2c_client *i2c)
+ static int rtq9124_runtime_suspend(struct device *dev)
  {
- 	struct rt9123_priv *rt9123 = dev_get_drvdata(dev);
+ 	struct rtq9124_priv *rtq9124 = dev_get_drvdata(dev);
 -	struct regmap *regmap = dev_get_regmap(dev, NULL);
-+	struct regmap *regmap = rt9123->regmap;
++	struct regmap *regmap = rtq9124->regmap;
  
- 	if (rt9123->enable) {
+ 	if (rtq9124->enable) {
  		regcache_cache_only(regmap, true);
-@@ -459,7 +461,7 @@ static int rt9123_runtime_suspend(struct device *dev)
- static int rt9123_runtime_resume(struct device *dev)
+@@ -507,7 +509,7 @@ static int rtq9124_runtime_suspend(struct device *dev)
+ static int rtq9124_runtime_resume(struct device *dev)
  {
- 	struct rt9123_priv *rt9123 = dev_get_drvdata(dev);
+ 	struct rtq9124_priv *rtq9124 = dev_get_drvdata(dev);
 -	struct regmap *regmap = dev_get_regmap(dev, NULL);
-+	struct regmap *regmap = rt9123->regmap;
++	struct regmap *regmap = rtq9124->regmap;
  	int ret;
  
- 	if (rt9123->enable) {
+ 	if (rtq9124->enable) {
 
