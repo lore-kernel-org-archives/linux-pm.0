@@ -1,98 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797871004;
-	b=YONRib1qIbALHpuReQUG5dl7fYC302+C+w19OevPtXqtsG0ID6phuSqPcqa2Sd3th4ms
-	 NU3pdtPpI5yDO4dGNe+z5Dn+TeqyERY9ksBhlz5aIGfepS7iSPsGH5Sml/WeqJW5O4dQa
-	 ZtooCTG5yq2kX8meLWd1oaVgaq++YWXSAhVTdkYZZTQ0AUzgsWmF2YHhZdbMc0u8g6kc7
-	 EuE/eT/bN1UBgF3jW+gF/T2tJnuyK24OlCrgUBTpVFHiEj+fLax2EbSmEl1fvttIC0MpP
-	 Kd8ff/1spdEBt7uJSX1D5cXoX3ssZJRsZqA9oiXE2AS3b8rMmMPlubPZqGFcjOxxtJw==
+	t=1797871016;
+	b=dxs0sS/PI4eU5ns8pYJWdTdhQHVcf9xQMFiPLqqplEj8HHgOCCzhDs9ElEG69IhtufEb
+	 i0MVNRbXSCUrOyXxUBR8e1ckvgGIn7/EhLSRBrzJR8MBYFlB15bjpKpG9Mk1rGAvjj3mb
+	 xwWT2Nz7pqpVn0RCGOpsLwO7HOt4JiQ79H0eUb6a0b78L+6PPLsUvSTpwrZ9pquvSKp0k
+	 LY+s+ncB/rTly8x3aTtuMtMI3fBCd0QIpNxVHnsjdqYAFQ/J9R95dYUUjUb3oxjFYkymA
+	 S6FZ23s0rMK/R0wFXSQUY6hxwpYmQqy9RFIBkuAidf1kPYtBD/Wd+oucKctXzKpnfzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797871004;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=lHGmTRU4bH8hGLS4R8yAh5HsFNrHxdc3sq68DPWQJgM=;
-	b=3dJFOG1PEUMB06ddfbFu2DkHncv2yGr5OfsAboIrR3/Qy10N8vCQSzUOFZv0ZL7XG66p
-	 0HGtjp4CD5aYLpnaM1+k6dRBNLxMXUGND+IPGViL04svREK+9rOWtf7CPaPE3IFCKg/lO
-	 mt2s3Q1cINtAphlAPEJF/S9MDcf8n18fsjC1GdzDGAlKwf3tmW4VzwBFPWjUKuPVFL/cC
-	 iyWouFILtUOBq43obCp8UNtPLP6X7TEsURVqOO1Sa9qIgfA/Y7yaaBZtu9FCCScQDaOkX
-	 9K27luumRXRwjwP4xFiC3EKrTtoIkV253DGuxCmSdaWfE5zKs2tp9Xq4aN/m294+VaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797871016;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=BxQyb7yuQeHExIs3cyeCj/ynnRuxYXAZheNOhF4hboA=;
+	b=BMdWbBBLDu5ycrU+rEM6G9+B50pE2htfjA/fOgRXyJLzOY/UK1EpYBDcogc3h0O5QKUE
+	 tZVjGQXJofCIfYPSdCYm1LT6FF1aQ3DUK+dCBSXiM8fgFYAxHhgv9OWXCwOBAiVZZOXlM
+	 OChhokwBBKHMRlikAVzr0lTiYuw1a5OVy80dIQYsGIlEyEHax0RBPJXba5acnTObgIo8p
+	 SGKDdVUTDCFwViVK+6rzkII2XegB35qDAWuh72RQndYY1co5xgJ48hWvWBuuEWn95kPRI
+	 yf4HHSvO1iF0TL3aR3KwlkSWWxMNeDw7xa5iYhw89tYQGWG8TLGSGwSIJbh+4bohORw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KOMMibmj;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQj7ckWh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49A61606A330
-	for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 16:36:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49A61606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BE09606A31A;
+	Mon, 21 Dec 2026 16:36:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KOMMibmj
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ef78b685b8so1484226f8f.3
-        for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 08:36:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797871003; x=1798475803; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lHGmTRU4bH8hGLS4R8yAh5HsFNrHxdc3sq68DPWQJgM=;
-        b=KOMMibmjRPc3G+Rsn6gPkxNMei5AAU7uNSCBa2WH/NnTzVNz0n8E0dshZo3Ot+3TdG
-         l26gTtjiXqdGG55ySvXttv/pgqhQJBSv1oyzfMk9FTz/LIhLo+bxQVlqo5V0GFZzQAXE
-         UCn48CY0P2ozuim4HhgIocg4VcFg7xVAuOJHyAr90ZKWIZjiMmxPEAWbQePUn8+Mnvfa
-         wlN3Ux6Iqc1P1yElJDGuF+LEOCaNSuqXuMA/TluTTqBByFoJnTT5gt8Xyzosy5yXt8Lj
-         Vc8e7oe8s+ytFLeHh1o6DGYfCm61c2KpUWYMcKEc/vzdp7iYD9k8enZv/15n7kBuxlwp
-         5zRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797871003; x=1798475803;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lHGmTRU4bH8hGLS4R8yAh5HsFNrHxdc3sq68DPWQJgM=;
-        b=YkAtmaZ8xuVemqCrgUqdV1+2SNdihtuoC/3BuPaPJSJUOBTN5Q3ZUBLCWlvUR7AqNd
-         ALNze8+wvcAieQ94HVDycG2UnRIRjNM2pCGihF2Ju584rIP06dJ5+LUwddTvmbE7Xpu2
-         gCHYqmth0jlFjIw7Rm3LvX9ojRGgI2ZTt1tFPJ76+MeFeVqMc1q99MXVTQrAsFQhmzNv
-         6RONTFtdoD/g83L4UPeGY2XGRUudC7sO6XAk1EZxYtyhjqycwiKBGpqy/C1h6zrFHBl6
-         ybGzbuB31Rw9XVMGcDRQKPMDCxzxzzqv6RQrGOgqY+MHkPq6VuOpqcNnKDMrtoi43Enq
-         qhzg==
-X-Gm-Message-State: AB4q+uE3ORja4dmwpZkjLm77WQnN4o7de6lSuejqIQbkXCk4NlMeTCDP
-	rl8+6Z6ic27igdw1C0oUFJ4yD1zh5fGgJi7iQyQIj+1KO27INldWTY4O
-X-Gm-Gg: AZFdTZc3JUS69ZjAw32jtw6S+5tKE91RF6dltYpQ0HE+r4mWvu5JL2MR8SDwZkRjAet
-	K8N3O13aEFqNOY+5jvU3xj+kgJSEfyL+NkV5lvi0RwxkU2lUYXkTd3UnJM1q27D4fz3FHvEo7rh
-	nAmsHgJ/41VZ8KiqTN7HGnzWSJrAnEtxLN6upVAnpocXDgvp0LzVHhJSpGnOl8QkZwq1go21fbu
-	0HnWCt5tHTmCVUGeRoUvMS2W2nA6yb1kqxaCBYRo0QJXjqOI6opGXmW8+MPCPEvMWwBE/isaaQ9
-	QtieH2xJiHenKPLW6B3fZ1d5adet74TsqLdOZNYSQtIKSXBHb36VLVpAav6j8Pt0gvNKnc3Tmpd
-	lqeMdYkQCmCz0Vj77israZvpPi6kgIkFLCxJoAHMgD3bTB52Z3VPmAwwxiSIDDUlJxZvlB8cBC9
-	IybD+nBK4TpIcd5nQAPxeiyR1Iq74kaShBP2fjAw4pQs9ncFFYHQt2fleIir9nR4qBP8zG+7ZyW
-	I5uRIVjsoW0A98PoXv0DVuncdYija2flSxnllFs08ALKly9vA/D2/qmU3TLcJ9Ar7e4iePQrcLg
-	PrmQTNuYM6PvVd6vYgEQUNpxhwf/V5H4YFFUqyum+tdfOZKbNEVVbgjYRr5HPeD4UD0GoXCQiP2
-	w9qvw5E9OtKzL9PwL4yacFvS96tWV+OQ329xKWsbfflnFLf5w9kAb7HgbSKc=
-X-Received: by 2002:a05:6000:4510:b0:48f:bb92:c5a7 with SMTP id ffacd0b85a97d-4eee103c632mr9220216f8f.9.1797871002552;
-        Mon, 21 Dec 2026 08:36:42 -0800 (PST)
-Received: from salem.tailf58dcc.ts.net ([2a02:2f0d:d408:6400:496d:f2a2:f82:e7fc])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d3asm18892975f8f.40.2026.12.21.08.36.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:36:42 -0800 (PST)
-From: Lorena Tanase <tanaselorena3@gmail.com>
-To: rafael@kernel.org,
-	daniel.lezcano@kernel.org,
-	rui.zhang@intel.com,
-	lukasz.luba@arm.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Cc: linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	daniel.baluta@nxp.com,
-	Lorena Tanase <tanaselorena3@gmail.com>
-Subject: [PATCH] dt-bindings: thermal: marvell,dove-thermal: Convert to DT schema
-Date: Mon, 21 Dec 2026 18:38:57 +0200
-Message-ID: <20261221163857.15774-1-tanaselorena3@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQj7ckWh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2A091F000D9;
+	Mon, 21 Dec 2026 16:36:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797871016;
+	bh=BxQyb7yuQeHExIs3cyeCj/ynnRuxYXAZheNOhF4hboA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=OQj7ckWhWypp/XUfovP2NRoLKQWOykXzchAT3wwC9mavK9gT5DUz0wOFt+N8Ejk5p
+	 3FUMrBNt2wTzccnnUq35mIo36fkHuquS+aD4rHsbruKOv+xb7khCghwRkgc0mOMrt+
+	 mLFMey6CwLuTB5XQ4xXWX9X1aPPlOIHNSiHRWpW4Z2W+F/+yQIyjdtUqsvX3jPVFw6
+	 jRxtxrdhC33LXlx0Ski01RVn0FZfQ54SoonYXT81jNr4tAjpzXn0k22naBWUj7kxj+
+	 GVHI5nFwn07CuwVXE2g9fGyx+QUMl6luSvQps833SdOi3ZxM8HqAnm7PcIqdjKpwcu
+	 x4J2A6re3/HLA==
+Subject: Re: [PATCH net v10 1/5] igb: resume the device before changing XDP or
+ XSK settings
+From: netdev-bot+sashiko@kernel.org
+To: antonio@mandelbit.com
+Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
+ przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ janislacis06@gmail.com, jedrzej.jagielski@intel.com, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, sriram.yagnaraman@ericsson.com, kurt@linutronix.de,
+ maciej.fijalkowski@intel.com, hkallweit1@gmail.com, joe@dama.to,
+ rafael@kernel.org, sven.auhagen@voleatech.de, netdev@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, bpf@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Mon, 21 Dec 2026 16:36:54 +0000
+Message-ID: <179787101420.3147.10753687450770386761@kernel.org>
+In-Reply-To: <20261217154909.2455384-2-antonio@mandelbit.com>
+References: <20261217154909.2455384-2-antonio@mandelbit.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -102,83 +70,275 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Convert the Marvell Dove thermal sensor binding from txt to
-DT schema.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Signed-off-by: Lorena Tanase <tanaselorena3@gmail.com>
----
- .../bindings/thermal/dove-thermal.txt         | 18 ----------
- .../thermal/marvell,dove-thermal.yaml         | 34 +++++++++++++++++++
- 2 files changed, 34 insertions(+), 18 deletions(-)
- delete mode 100644 Documentation/devicetree/bindings/thermal/dove-thermal.txt
- create mode 100644 Documentation/devicetree/bindings/thermal/marvell,dove-thermal.yaml
+Critical: 0 · High: 1 (2) · Medium: 1 · Low: 1
 
-diff --git a/Documentation/devicetree/bindings/thermal/dove-thermal.txt b/Documentation/devicetree/bindings/thermal/dove-thermal.txt
-deleted file mode 100644
-index 6f474677d472..000000000000
---- a/Documentation/devicetree/bindings/thermal/dove-thermal.txt
-+++ /dev/null
-@@ -1,18 +0,0 @@
--* Dove Thermal
--
--This driver is for Dove SoCs which contain a thermal sensor.
--
--Required properties:
--- compatible : "marvell,dove-thermal"
--- reg : Address range of the thermal registers
--
--The reg properties should contain two ranges. The first is for the
--three Thermal Manager registers, while the second range contains the
--Thermal Diode Control Registers.
--
--Example:
--
--	thermal@10078 {
--		compatible = "marvell,dove-thermal";
--		reg = <0xd001c 0x0c>, <0xd005c 0x08>;
--	};
-diff --git a/Documentation/devicetree/bindings/thermal/marvell,dove-thermal.yaml b/Documentation/devicetree/bindings/thermal/marvell,dove-thermal.yaml
-new file mode 100644
-index 000000000000..cefb698bcfa5
---- /dev/null
-+++ b/Documentation/devicetree/bindings/thermal/marvell,dove-thermal.yaml
-@@ -0,0 +1,34 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/thermal/marvell,dove-thermal.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Marvell Dove Thermal sensor
-+
-+maintainers:
-+  - Lorena Tanase <tanaselorena3@gmail.com>
-+
-+description: Thermal sensor found in Marvell Dove SoCs.
-+
-+properties:
-+  compatible:
-+    const: marvell,dove-thermal
-+
-+  reg:
-+    items:
-+      - description: Thermal Manager Registers
-+      - description: Thermal Diode Control Registers
-+
-+required:
-+  - compatible
-+  - reg
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    thermal@d001c {
-+      compatible = "marvell,dove-thermal";
-+      reg = <0xd001c 0x0c>, <0xd005c 0x08>;
-+    };
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The new rpm_lock is documented with the lock order "RTNL, then
+  rpm_lock", and igb_xdp() takes it that way.
+- [Medium] igb_xdp() now calls pm_runtime_get_sync() with RTNL held for
+  every XDP_SETUP_PROG and XDP_SETUP_XSK_POOL command.
+- [Low] The new comment in igb_xdp() says that after a failed resume "the
+  device stays detached, with rings that have no resources".
+
+Pre-existing issues:
+- [High] This patch serializes igb_xdp() against a runtime resume with
+  pm_runtime_get_sync() and the new rpm_lock.
+- [High] igb_xdp_setup() ignores the return value of igb_open().
+
+--
+
+igb: resume the device before changing XDP or XSK settings
+
+This commit makes igb_xdp() runtime resume the device and take a new
+rpm_lock mutex. The runtime resume path also holds that mutex while it
+rebuilds the rings. The XDP and XSK setup paths now handle the rings left
+behind by a failed resume, and the XDP frame size is checked against the
+largest buffer that unconfigured rings can get.
+
+> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+> index 131df3e09ba14..5aefc605a464a 100644
+> --- a/drivers/net/ethernet/intel/igb/igb_main.c
+> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
+
+[ ... ]
+
+> @@ -2894,17 +2919,26 @@ static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
+>  	bool running = netif_running(dev);
+>  	bool need_reset;
+>  
+
+[ ... ]
+
+> +	/* After a failed resume the device is detached and its rings have no
+> +	 * resources, and igb_close() wouldn't close it: only update the
+> +	 * software state
+> +	 */
+> +	if (running && !netif_device_present(dev) &&
+> +	    (!adapter->num_rx_queues || !adapter->rx_ring[0]->desc))
+> +		running = false;
+
+[Severity: High]
+This is a pre-existing issue, but since this hunk reworks the running
+shortcut: what happens when igb_open() fails after igb_close() here?
+
+igb_xdp_setup() ignores the return value:
+
+	if (running)
+		igb_open(dev);
+
+	return 0;
+
+__igb_open() can fail on a ring allocation -ENOMEM, an igb_request_irq()
+error, or netif_set_real_num_*_queues(). Its error path frees the
+descriptor rings but leaves __LINK_STATE_START set. The NAPIs also stay
+disabled from the earlier igb_down(), and the device is still present.
+
+The next XDP add or remove on this interface, or an ip link set down, then
+goes through:
+
+igb_close()->__igb_close()->igb_down()->napi_disable()
+
+on NAPIs that are already disabled. Would napi_disable_locked() then loop
+forever with RTNL held? Would igb_free_irq() also free IRQs that were
+never requested?
+
+The new running = false shortcut only applies when
+!netif_device_present(), so it doesn't cover this state.
+
+Could the igb_open() error be propagated here, or the rings checked, like
+the ring->desc checks this patch adds to the XSK paths?
+
+[ ... ]
+
+> @@ -2941,16 +2975,32 @@ static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
+>  static int igb_xdp(struct net_device *dev, struct netdev_bpf *xdp)
+>  {
+>  	struct igb_adapter *adapter = netdev_priv(dev);
+> +	int err;
+> +
+> +	/* The rings only exist while the device is resumed, and a runtime
+> +	 * resume rebuilds them holding rpm_lock. If resuming fails, the device
+> +	 * stays detached, with rings that have no resources: igb_xdp_setup()
+> +	 * and igb_xsk_pool_setup() check for that.
+> +	 */
+
+[Severity: Low]
+This comment says a failed resume leaves the device detached "with rings
+that have no resources". Is that the only failed-resume state?
+
+When igb_init_interrupt_scheme() fails, __igb_resume() takes goto unlock
+with no rings at all. __igb_shutdown() has already freed the q_vectors,
+and igb_alloc_q_vectors() resets num_rx_queues to 0 on failure.
+
+The code does handle both states. igb_xdp_setup() checks
+!adapter->num_rx_queues and igb_xsk_pool_disable() checks
+qid < adapter->num_rx_queues. The commit message and the
+igb_xdp_rx_bufsz() comment also say "the rings don't exist, or have no
+resources".
+
+The same applies to the new comment in igb_xsk_pool_enable(). There the
+no-rings case is rejected earlier by qid >= adapter->num_rx_queues with
+-EINVAL, not by the commented -ENODEV check.
+
+Could both comments cover both cases?
+
+> +	pm_runtime_get_sync(&adapter->pdev->dev);
+> +	mutex_lock(&adapter->rpm_lock);
+
+[Severity: Medium]
+Can this pm_runtime_get_sync() deadlock against a runtime suspend that is
+already in progress?
+
+igb_runtime_suspend()->__igb_shutdown() starts with rtnl_lock(). Suppose
+the delayed runtime suspend scheduled after link loss is in RPM_SUSPENDING
+and blocked on RTNL. The RTNL holder that enters igb_xdp() then waits in
+rpm_resume() for that suspend to finish:
+
+pm_wq
+igb_runtime_suspend()
+  __igb_shutdown()
+    rtnl_lock()            <- waits for the RTNL holder
+
+RTNL holder
+igb_xdp()
+  pm_runtime_get_sync()
+    rpm_resume()           <- waits for RPM_SUSPENDING to end
+
+The commit message says this deadlock already exists for ethtool. Before
+this patch, though, igb_xdp() only reached a runtime PM wait through
+igb_close()/igb_open(), when a program was added or removed on a running
+interface.
+
+Now every XDP_SETUP_PROG and XDP_SETUP_XSK_POOL command waits. That
+includes XSK pool teardown on socket close (xp_release_deferred()),
+NETDEV_UNREGISTER and program replacement.
+
+The series dropped "igb: don't wait for RTNL when runtime suspending".
+Is there a plan to fix this for the callers that now wait?
+
+[ ... ]
+
+> @@ -6706,19 +6757,12 @@ static int igb_change_mtu(struct net_device *netdev, int new_mtu)
+>  	struct igb_adapter *adapter = netdev_priv(netdev);
+>  	int max_frame = new_mtu + IGB_ETH_PKT_HDR_PAD;
+>  
+
+[ ... ]
+
+> +	if (igb_xdp_is_enabled(adapter) &&
+> +	    max_frame > igb_xdp_rx_bufsz(adapter)) {
+> +		netdev_warn(adapter->netdev,
+> +			    "Requested MTU size is not supported with XDP. Max frame size is %d\n",
+> +			    max_frame);
+> +		return -EINVAL;
+>  	}
+
+[Severity: High]
+This isn't a bug introduced by this patch, but igb_change_mtu() now calls
+igb_xdp_rx_bufsz(). The new rpm_lock comment in igb.h says the lock is
+held "by the RTNL holders that use them while the device may be resuming".
+Should igb_change_mtu() also resume the device and take rpm_lock?
+
+igb_change_mtu() runs under RTNL only, and the core doesn't resume the
+device for ndo_change_mtu. That seems to leave two problem cases.
+
+The first is a race with a runtime resume, which holds rpm_lock but not
+RTNL. igb_set_interrupt_capability() publishes num_rx_queues before
+igb_alloc_q_vectors() fills rx_ring[]. With XDP enabled, igb_xdp_rx_bufsz()
+can then dereference a NULL rx_ring[i]:
+
+	for (i = 0; i < adapter->num_rx_queues; i++) {
+		struct igb_ring *ring = adapter->rx_ring[i];
+
+		if (ring->desc)
+
+If the interface is up, igb_down() can also call napi_disable() on a NAPI
+that __igb_open() hasn't enabled yet, and that call never returns.
+
+The second is an MTU change while the device is runtime suspended, or
+after a failed resume. __igb_shutdown() has freed all q_vectors and rings,
+but netif_running() is still true. igb_xdp_rx_bufsz() returns the default
+size, so the check passes. Then:
+
+igb_change_mtu()
+  igb_down()
+    rd32(E1000_RCTL)       <- function in D3, reads all-ones
+
+igb_rd32() then sets hw->hw_addr = NULL, and the port stays dead until the
+driver is rebound. After that, igb_up() calls
+igb_assign_vector(adapter->q_vector[0], 0) with a NULL q_vector when
+IGB_FLAG_HAS_MSIX is clear (MSI or legacy interrupts).
+
+Either case can be hit by running ip link set dev <igb> mtu N in two
+situations. One is after the link has been down long enough for runtime
+suspend (igb_runtime_idle() schedules it after 5 s). The other is during
+a PME-triggered runtime resume.
+
+The later patches in the series don't touch igb_change_mtu().
+
+[ ... ]
+
+> @@ -9618,9 +9662,17 @@ static int __igb_resume(struct device *dev, bool rpm)
+>  	pci_enable_wake(pdev, PCI_D3hot, 0);
+>  	pci_enable_wake(pdev, PCI_D3cold, 0);
+>  
+> +	/* Don't let igb_xdp() see the rings being rebuilt. A runtime resume
+> +	 * can't take RTNL, as RTNL holders resume the device synchronously:
+> +	 * it takes rpm_lock instead.
+> +	 */
+> +	if (rpm)
+> +		mutex_lock(&adapter->rpm_lock);
+> +
+>  	if (igb_init_interrupt_scheme(adapter, true)) {
+
+[Severity: High]
+Does holding rpm_lock across igb_init_interrupt_scheme() break the lock
+order documented in igb.h, "RTNL, then rpm_lock"?
+
+When pci_enable_msix_range() fails, igb_set_interrupt_capability() falls
+back to MSI. With VFs allocated, it then does:
+
+	if (adapter->vf_data) {
+		struct e1000_hw *hw = &adapter->hw;
+		/* disable iov and allow time for transactions to clear */
+		pci_disable_sriov(adapter->pdev);
+		msleep(500);
+
+pci_disable_sriov() removes the VFs. A VF bound to igbvf in the host goes
+through igbvf_remove()->unregister_netdev()->rtnl_lock(). That takes
+rpm_lock before RTNL here, while igb_xdp() takes RTNL before rpm_lock.
+
+The MSI-X failure can come from vector or memory exhaustion. It can also
+come from a retried resume after a failed __igb_open() left MSI-X enabled.
+
+The commit message justifies rpm_lock with a failed resume that is retried
+on pm_wq while igb_xdp() runs. In that case:
+
+pm_wq
+__igb_resume(rpm=true)
+  mutex_lock(&adapter->rpm_lock)
+  igb_init_interrupt_scheme()
+    pci_disable_sriov()
+      ... rtnl_lock()      <- waits for the igb_xdp() caller
+
+RTNL holder
+igb_xdp()
+  mutex_lock(&adapter->rpm_lock)   <- waits for pm_wq
+
+Can this deadlock?
+
+The v10 notes say RTNL was moved out of the system resume rebuild because
+it "could deadlock through pci_disable_sriov()". The runtime resume now
+holds a lock that is ordered after RTNL across that same call.
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217154909.2455384-1-antonio%40mandelbit.com
