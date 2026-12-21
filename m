@@ -1,39 +1,39 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797824300;
-	b=EYpONvd04nBRSs5hgzzESgUkF8VXP/67vEF1ZK9C2Z4HbUdk4Lhv6+tYtYS/SKfcIymF
-	 4/Oa1Oze8x3RGR364Oxp7JQDZ+/yOvuHBIks0rBOOIzM9MqjSJchQfSDSE1TXdAWF0a/N
-	 Qt8PD7h57WvbH9zOnkW6MiYz9ILxMNzpD1aVKQ2YPelLR5ez2dJ01GySJ9PlmiBSu3mIf
-	 2zh4XRNfXR0+60H6Sg8CHqlPXqX45x7KSSTOGRaVI4ocySq6vwIJs/cGYW5Uf5ziA4F23
-	 lm1p5f/KVf6RHq9sxgWEyl2swcKcavXKiVnJQcbVJwf0SA3etvWDQey+Gp3rIW1D9XQ==
+	t=1797824301;
+	b=jOraS5UDMdBhip664Y3uChdYdbl+kDA0ANOLWNmN1AByHe74la+6YKyfjBXk2ziHQGPM
+	 NnmYGQmUyLhadOg8YjzL+DWxcSH9LynGYfyD0X3y7UtJW1cYpkcywX+mFqB+0+JyrC246
+	 K0j2/82dDkfbo2+Qu53fN0QgP8PWPDMvqEUBvLV4MUCKYUY08XxEL93fjCYt9mS7Hax05
+	 Qv+F6mnF9P+Eom6DohSw5B5PnShok63d9xco7St81EsK5lHY8B6NX3ArXDFAwNhr31tfo
+	 wArQ9F9+Jd1DGjh/muPHZCd/QCIpVjGjpeCK80sKaecf7NKsCMWlRnEnUN9nvzbusaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797824300;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797824301;
 	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=z0rTUQOQEC02lrVEcuEEDhXqsBnFKwNiJpL5cIFVRlI=;
-	b=Aci7ygHk+dHeyT9qv4rV6uEOMIs0N9Sr5fm+l+9zxi0lG5Ey1g/ateVGHIVeM7OFn2Xk
-	 Juy+GkD/+ZwXOnAnznNw2d98ZHLV1wQMcg0HGVPd02+Xdun9FlcI6wWUXoLe9mqLtVaff
-	 FxQWyVDto33DIbd7XJNsFojgvnt4YZ2/h1O7BT0rcxJgjaeHkvxTZ8cUbXp8+CsV3g2Ih
-	 j/9Um6MX0C8kROwPTSs9lqqqeHXJ8rghmyR+CG8u2LbaJbOiZ+WnjVWVXJWWxV71puft3
-	 mHswElLDsLQpzs4BUCJR0l6Ny+q9WKsJdd5AoXsIYUBH4mhz0Zd9CdssVibnX0JkAjw==
+	bh=bYO2y2htklVHfQTU//waNer3Jtv2h6aDPCWg1S+lPMo=;
+	b=KJRftlzjgAsJd8d+Ui7wusOY7BfN6VJ2HBr+lZyx0ZGtGr2PZ96r27tIADpeBgrnKbNZ
+	 VOyVUMVc8lCTWAxg2FAdB4ZCzDEbZuPgCvOqaO7x33A7xV/8j4kzBTTZvDjA7S5RWL24h
+	 jWibeiWyQtWGn0TsKO9uTEyqnTQKaSp7wSUyJWlj6M4r/akd4QmrWFQX0uldJgn/5kBUL
+	 fl2GBHe3fEaVdYUGyA2aNJMPT38OsFj7vWlPmnwfvdfB2R73JAIB8UHM5cYD2gn1f8vRK
+	 9i+sHa9XyUB+YJT83DhkLg5QbwD/ReNPJBPsIE/OuxEx7XZo8gewAfA3Wn6cZrOiYqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=hust.edu.cn;
 	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=207.46.229.174
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A9B18606A33B;
-	Mon, 21 Dec 2026 03:38:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9B18606A33B
+	arc=none smtp.remote-ip=206.189.79.184
+Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AB78D606A334;
+	Mon, 21 Dec 2026 03:38:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB78D606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
 Received: from hust.edu.cn (unknown [172.16.0.50])
-	by app1 (Coremail) with UTF8SMTP id IAEQrMCGbkgnnyhrl2YyAA--.6660S2;
-	Mon, 21 Dec 2026 11:38:15 +0800 (CST)
+	by app2 (Coremail) with UTF8SMTP id IQEQrMDWncclnyhr46IMAA--.30072S2;
+	Mon, 21 Dec 2026 11:38:13 +0800 (CST)
 Received: from LAPTOP-JT1HMN2S.localdomain (unknown [10.12.191.55])
-	by gateway (Coremail) with SMTP id _____wDXsVYenyhr8BUUAA--.36542S7;
-	Mon, 21 Dec 2026 11:38:14 +0800 (CST)
+	by gateway (Coremail) with SMTP id _____wDXsVYenyhr8BUUAA--.36542S4;
+	Mon, 21 Dec 2026 11:38:12 +0800 (CST)
 From: Quan Sun <m202672221@hust.edu.cn>
 To: broonie@kernel.org,
 	linux-sound@vger.kernel.org
@@ -50,9 +50,9 @@ Cc: briannorris@chromium.org,
 	dianders@chromium.org,
 	M202572300@hust.edu.cn,
 	stable@vger.kernel.org
-Subject: [PATCH v3 5/6] ASoC: codecs: rtq9124: Avoid dev_get_regmap() in runtime PM callbacks
-Date: Mon, 21 Dec 2026 11:38:05 +0800
-Message-Id: <20261221033806.102-6-m202672221@hust.edu.cn>
+Subject: [PATCH v3 2/6] ASoC: codecs: wsa883x: Avoid dev_get_regmap() in runtime PM callbacks
+Date: Mon, 21 Dec 2026 11:38:02 +0800
+Message-Id: <20261221033806.102-3-m202672221@hust.edu.cn>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261221033806.102-1-m202672221@hust.edu.cn>
 References: <20261221033806.102-1-m202672221@hust.edu.cn>
@@ -66,13 +66,13 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IAEQrMCGbkgnnyhrl2YyAA--.6660S2
-Authentication-Results: app1; spf=neutral smtp.mail=m202672221@hust.ed
+X-CM-TRANSID:IQEQrMDWncclnyhr46IMAA--.30072S2
+Authentication-Results: app2; spf=neutral smtp.mail=m202672221@hust.ed
 	u.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7Ar43Zrykury7tF17CFykZrb_yoW8KFy3pw
-	45uF4UKr47Wr18Cr4Dtr1qv3WrK34xJr4fC3W8C3sYvwnxtFyUKF95JFW2va4q9rW5WFZr
-	J3Wvy348tF4UKa7anT9S1TB71UUUUjJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUH0b7Iv0xC_tr1lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+X-Coremail-Antispam: 1UD129KBjvJXoW7WFW5Jw15Wry5Cr47Jw1rtFb_yoW8AFy8pF
+	4kWF4kKw4Iqry8Ars8t34kZF1YkrWSkF43Zw18C3yF9wn8t3W8WF1rJFy0vFZYvry5GF17
+	X3W7ta4UAF15tw7anT9S1TB71UUUUjJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUHjb7Iv0xC_Zr1lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
 	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
 	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4UJVW0owA2z4x0Y4vE
 	x4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAaw2AFwI0_JF
@@ -83,69 +83,51 @@ X-Coremail-Antispam: 1UD129KBjvJXoW7Ar43Zrykury7tF17CFykZrb_yoW8KFy3pw
 	kIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AGY7Cv6cx26r4fZr1UJr1l4I8I
 	3I0E4IkC6x0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_JF0_Jw1lx2IqxVAqx4xG67AKxVWUJV
 	WUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAK
-	I48JMIIF0xvE2Ix0cI8IcVAFwI0_Ar0_tr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26F4j6r
-	4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAI
-	cVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU0pbytUUUUU==
+	I48JMIIF0xvE2Ix0cI8IcVAFwI0_Xr0_Ar1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F
+	4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY
+	6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUVDGYDUUUU
 X-CM-SenderInfo: bpsqjlqxssjio6kx23oohg3hdfq/
 
-On unbind, the I2C core releases the devres group opened for probe.
-It detaches the entries before running the release action installed
-by devm_pm_runtime_enable(). At that point dev_get_regmap() returns
-NULL even though the regmap is still valid.
+The release action installed by devm_pm_runtime_enable() can trigger
+runtime suspend when it turns off autosuspend. By then
+devres_release_all() has detached the regmap entry, so dev_get_regmap()
+returns NULL and regcache_cache_only() dereferences it.
 
-Turning off autosuspend in that action can trigger runtime suspend.
-On boards with an enable GPIO, the callback then passes NULL to
-regcache_cache_only().
+Use the regmap already stored in wsa883x_priv in both runtime PM
+callbacks. Probe registers the runtime PM action after creating the
+regmap, so runtime PM is disabled before the regmap is freed.
 
-Save the regmap in the driver data at probe and use it in both runtime
-PM callbacks. The managed regmap outlives the runtime PM action since
-it was registered first.
-
-Fixes: 1f5cdb6ab45e ("ASoC: codecs: Add support for Richtek RTQ9124")
+Fixes: ea63182d7195 ("ASoC: codecs: wsa883x: disable runtime PM on unbind")
 Cc: stable@vger.kernel.org
 Suggested-by: Brian Norris <briannorris@chromium.org>
 Link: https://lore.kernel.org/r/aybgBs8rC_Ipd5I4@google.com
 Signed-off-by: Quan Sun <m202672221@hust.edu.cn>
 ---
- sound/soc/codecs/rtq9124.c | 6 ++++--
+ sound/soc/codecs/wsa883x.c | 6 ++++--
  1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/sound/soc/codecs/rtq9124.c b/sound/soc/codecs/rtq9124.c
-index 19ccca473..a017492e2 100644
---- a/sound/soc/codecs/rtq9124.c
-+++ b/sound/soc/codecs/rtq9124.c
-@@ -53,6 +53,7 @@
+diff --git a/sound/soc/codecs/wsa883x.c b/sound/soc/codecs/wsa883x.c
+index 64391d654..5e3ac3199 100644
+--- a/sound/soc/codecs/wsa883x.c
++++ b/sound/soc/codecs/wsa883x.c
+@@ -1687,7 +1687,8 @@ static int wsa883x_probe(struct sdw_slave *pdev,
  
- struct rtq9124_priv {
- 	struct gpio_desc *enable;
-+	struct regmap *regmap;
- 	unsigned int dai_fmt;
- 	int tdm_slots;
- 	int tdm_slot_width;
-@@ -472,6 +473,7 @@ static int rtq9124_probe(struct i2c_client *i2c)
- 	regmap = devm_regmap_init(dev, NULL, i2c, &rtq9124_regmap_config);
- 	if (IS_ERR(regmap))
- 		return dev_err_probe(dev, PTR_ERR(regmap), "Failed to init regmap\n");
-+	rtq9124->regmap = regmap;
- 
- 	ret = regmap_register_patch(regmap, rtq9124_init_regs, ARRAY_SIZE(rtq9124_init_regs));
- 	if (ret)
-@@ -493,7 +495,7 @@ static int rtq9124_probe(struct i2c_client *i2c)
- static int rtq9124_runtime_suspend(struct device *dev)
+ static int wsa883x_runtime_suspend(struct device *dev)
  {
- 	struct rtq9124_priv *rtq9124 = dev_get_drvdata(dev);
 -	struct regmap *regmap = dev_get_regmap(dev, NULL);
-+	struct regmap *regmap = rtq9124->regmap;
++	struct wsa883x_priv *wsa883x = dev_get_drvdata(dev);
++	struct regmap *regmap = wsa883x->regmap;
  
- 	if (rtq9124->enable) {
- 		regcache_cache_only(regmap, true);
-@@ -507,7 +509,7 @@ static int rtq9124_runtime_suspend(struct device *dev)
- static int rtq9124_runtime_resume(struct device *dev)
+ 	regcache_cache_only(regmap, true);
+ 	regcache_mark_dirty(regmap);
+@@ -1697,7 +1698,8 @@ static int wsa883x_runtime_suspend(struct device *dev)
+ 
+ static int wsa883x_runtime_resume(struct device *dev)
  {
- 	struct rtq9124_priv *rtq9124 = dev_get_drvdata(dev);
 -	struct regmap *regmap = dev_get_regmap(dev, NULL);
-+	struct regmap *regmap = rtq9124->regmap;
++	struct wsa883x_priv *wsa883x = dev_get_drvdata(dev);
++	struct regmap *regmap = wsa883x->regmap;
  	int ret;
  
- 	if (rtq9124->enable) {
+ 	regcache_cache_only(regmap, false);
 
