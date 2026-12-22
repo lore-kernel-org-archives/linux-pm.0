@@ -1,112 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797941641;
-	b=BC09EYmuYJZwdNAAYDqPtVYM+uYVj5918DIyYdjbnxc739T/ngLPHfRLMp2yvzyJhEFO
-	 qqnPGIGXe81Y0QyzfZTHHalwt53hSeweuVSMgeFFGdgnR+d/V11r6+yy4p8wpmnXurL+u
-	 E7hsXd131W5UJwhjsqchFwhhbaVfCEPNpKLKgqIBfJvLBWW+rHV8fAUAD8FMJihWDAinI
-	 HqCCCNXYjX2Vje9k6dLOm0reUNVsDXr2AMqkVmTTOtllipjgvXW4VEXIHJv5XnXz2e5pq
-	 9VRlHZYeWnQtsXYgwFIGJWqOQ0o6ujN7AOrQnbGPuA738Y/s6uccxYb7L10Pyfr7pLg==
+	t=1797942328;
+	b=d6Hour3nBKHPc7sp+a5zwTB3lnPU8tz5EmAdzCq939z4BgRfmT8jk0FwytnpzdBkLfeS
+	 KsPeY3AptvlYossyt1LSzww411ggkQpbhUmt6P2PfOHSfZOPOcaLw0iNvEBpwP5BV8aWw
+	 kz/XWE1R+E4NFEpR+pWuKmfBsvBYXV1+YfpCCfBbttplQCKNMkQSm8Zyao1rAdN3KAuul
+	 /2/25QjQfGvXyjNv+Wmd8R7C6GaCPjaeBPgc/eCYH3k4a7CbjjdfOdxkLcee0cpwCCrG7
+	 q4Un7i+zJlRMfRh+CyY1fhQ0Vl96kdThl0fgaTLQkT89iuTM9qGYhEUX/2iXqx2OK2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797941641;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=/F+FbcWsHsVoEORq9XpYcau/N8ctC2NWYfChMCuVMMw=;
-	b=hJANrIyv9DlNFeS8v4aSCUzCzwRHvxFki4YLeXjY4gyAFho9DMU889W/IPrtwz2Ko52x
-	 maX/cBKAkEPksZ5OBwRxKW1jTz3SlsNYzrGMdAywAntIKytZLV3KZxN8BNaBegN5dlRCb
-	 ElCV7GB0ywNZGrHMQyo+e3016wIcGK+ka+a23iPRYBgzm/IQ9gIhbrIZGBjmWzmJLnmVr
-	 GiFMJx9HdaHL5TlrU6zbjY+bDFvWmDdnmk7yYWzhuk2bRkrf4J0S7RYCa6d47Efk+WsrV
-	 llGp2yEwVi7vhMkCnX6Wgtq38G9BKO8DaJlRJZ38p79YaK/nLXzs3C7+SqM4D7wh7BA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797942328;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=2nwEJcDwENZbUNVei6XciDoExNjlPQ2Do9NDF3a7ll8=;
+	b=yz2jb3/kSVeFK+FzfQZt+gZAyHou6iR1pRjq3JCBwVv8jpCFtrvWbZJc9EiDW5628ser
+	 V1WPyudm5ljBXd3AOOMfg8S+Dgaa0lkNfStW8N9ZQqhfUROViUZ/Oy4G9d1md15C9TqJW
+	 IDm8bhkF9A96NXTMF+jI9JdsUSOlHCesSNvqBg9xTmf5p3m/H5I94R5pb/9HEpIPPqYAP
+	 u7tO8b6hoxiOokzUxtVI4n/PMu20DaGDyDt5/XQDbSn2aqSy5lwswH3qOWXPQpVSx9DzA
+	 f60fJElyfglRCXCOneWdGTnSk4gDo4P6Yoe8rwl7ZugT7WFumGk1QDj/tfRW495+oPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=R+gegeAo;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=R42y17oK;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b="hX/Xr5BW";
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45EBE606A31A
-	for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 12:14:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45EBE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF6DA606A336;
+	Tue, 22 Dec 2026 12:25:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF6DA606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=R+gegeAo;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=R42y17oK
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM9BM081077807
-	for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 12:14:00 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	/F+FbcWsHsVoEORq9XpYcau/N8ctC2NWYfChMCuVMMw=; b=R+gegeAoA8XC6nLc
-	jpxhQafsleAmcieoYrx8UkvG5ylwy/TJ3S6NO707GjG/x/GrlTik1m1XJGG+SKla
-	Np7bhBXiApOuVGq4vZW8UPD0JCWlqRRD1FYhs9SnwwryZyDv55moxTJYLv1Op8lJ
-	8r9tP3cRVeIyuskaQAtq5ERotqnRh7GZwTkCJxS+SbI4et+0nOto3VZ1Tg0RunmE
-	Cl1mU/pbtUZgaUyyhGMmdSownhVE7xv/pDP6ZaSSp6NCuUccJ5HcXVaWB1DfCyb/
-	yVe9pkB983rWNoefy+bveV70VcqDOXzTyThUxTJVdORAe78ZEjvSW4UooeUcWBYs
-	LMH+5g==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqa0ub715-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 12:14:00 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-953c4593a2dso117586485a.0
-        for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 04:14:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797941639; x=1798546439; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/F+FbcWsHsVoEORq9XpYcau/N8ctC2NWYfChMCuVMMw=;
-        b=R42y17oK22Jx/wE4jnZ0f5/sSyMwo1tXLnbn0wS/ood7O5lYtK4WiFqdFUI2Ku14Fo
-         JK6rTrYfFF0ocrsUiFO0IBozOxsE30DyV8CF70n2Eo1s3/uJDufYykO0li5fHRafMstl
-         zRHM7VRR3gVsWWLhf2UKf8nUB8BN8DIkvghIKzIQFPTdOack93esdrkpaQkpIGNBiAWb
-         hUIUUXw/OqKP0Y9Bn/Ox8h8os9YDLocqJitZ1KDMhUQF8hncrvlNQ1X2EcqMC/ED3LY2
-         o8ICCGNEVvqvW0HUREJKZAfM2S4eMXiwVpOwnAcIFF89/R3IruDnC2tbt2vSV6MbQ4J2
-         08zA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797941639; x=1798546439;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/F+FbcWsHsVoEORq9XpYcau/N8ctC2NWYfChMCuVMMw=;
-        b=b01ApRSgMxRQr5NJDhdi5zPZ2YPBmJ8QmFnw7yPe5k02uJWa3RISo0iZhMM40WiA1u
-         j2Q+Cgj4fJAJQZ2Te2o/LeouScJcJ7IgtMePL4neKfOoJ4ungnEmITFxlmHezaZRKyKS
-         a5C/eLWEo7mXX9T5yPy/nV/1irQhvz/1gllLWgBuKW7b7n7HS7bZzTq1DmGCrcWRFo/g
-         BlkcKZduhgYuXg5rfUnzroQGWLdKGHZoojupq5L7eI6J2MMUXqgyLSGRnTUao/wH26S9
-         MjynpQK+SLZDJcz5n7L4fQXcerhkjmNlZO8s4o/ibQnW/1go+zkX+hzc8A1IkXgumro2
-         wguw==
-X-Forwarded-Encrypted: i=1; AL+hErFSN1fserMLv4x5UyLe+8hxl5u4pYmR0h65MUhgpkd/gPLIWlwj1G+YPs91qDNpyI9fPBT6nOqafA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uECPlrxOX07Viqzi8xlH2ElT1TKXcDA4/NhWHJr3x9s+vE0g586
-	/SroZXX49gQUaYbxsH9gi/ep3R55vaeJ5BKaBnvP1AAzR/eee8+Pf5smxcaNSlJ4RrtRkCI7iKN
-	aSh6OUrbLyGg9aLK/qw2DEq6GiPW53Rs8kmJN8oDWFO01c6tpJqS9pOUr9+QAlg==
-X-Gm-Gg: AZFdTZcEBFuCXx9Ct1X8t1GtMGn8kAtwWZwit4fMI04L2IFuXwwBkxin4RVZk0rCHEr
-	eaQGVC1hUzCtZ39FyzBRSgY+uxLoXrOndG0+bsIOPReb1VkRpGxu0LGfnuHWpFCtsRvOtzSHJSn
-	shvflD5Rg0llufroG3I2xm73tEeGv6ivcqB4x8WZzFAVMihLU5l7uHeqi9kpyM0PS8d4daAxeDQ
-	tU+36p/cXG8AItWMF1kxp9E24IrXfhVDiFau2x9smgYp5sFvq4AtgS++lDYl3vWuM3pgmG1Ns51
-	VHc741jJdr6wOZfhmeaesL8z9zw/9RwSvlt/pJ95S9/NuH4MWnp4YhDPaDhupGoPP6zggLxgsAa
-	kLYDa22fz5Smf5QpwD1GVbcnDaVtfWoBnABjBPw4ESGfwIzhtumswXxL9hGa1xn4WKfMk5o5TM1
-	zjhgOWZneSMuxSF0A=
-X-Received: by 2002:a05:620a:a20f:b0:94a:d45a:4fa4 with SMTP id af79cd13be357-9562c9b8e98mr225856185a.75.1797941639455;
-        Tue, 22 Dec 2026 04:13:59 -0800 (PST)
-X-Received: by 2002:a05:620a:a20f:b0:94a:d45a:4fa4 with SMTP id af79cd13be357-9562c9b8e98mr225849185a.75.1797941638672;
-        Tue, 22 Dec 2026 04:13:58 -0800 (PST)
-Received: from [192.168.1.73] ([92.247.57.178])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4aee05fsm219596275e9.4.2026.12.22.04.13.54
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 04:13:57 -0800 (PST)
-Message-ID: <16bd7c8f-31ee-4352-b47c-c93192df0151@oss.qualcomm.com>
-Date: Tue, 22 Dec 2026 14:13:54 +0200
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=hX/Xr5BW
+Received: from lgs.. (unknown [101.76.242.43])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71d93210b;
+	Tue, 22 Dec 2026 20:25:21 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: lee@kernel.org,
+	sre@kernel.org
+Cc: mfd@lists.linux.dev,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	dinghao.liu@sdu.edu.cn,
+	guoshanqing@sdu.edu.cn
+Subject: [PATCH v2 1/4] mfd: max8925: Release the IRQ domain on probe failure and removal
+Date: Tue, 22 Dec 2026 20:25:16 +0800
+Message-ID: <20261222122519.1097131-2-liguangshuo@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261222122519.1097131-1-liguangshuo@mail.sdu.edu.cn>
+References: <20261222122519.1097131-1-liguangshuo@mail.sdu.edu.cn>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -116,77 +59,185 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 02/10] dt-bindings: interconnect: add the Qualcomm
- SC7280 Titan camera NoC
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: djakov@kernel.org, bod@kernel.org, linux-pm@vger.kernel.org,
-        linux-media@vger.kernel.org, mchehab@kernel.org, andersson@kernel.org,
-        konradybcio@kernel.org, abelvesa@kernel.org, robh@kernel.org,
-        krzk+dt@kernel.org, conor+dt@kernel.org, loic.poulain@oss.qualcomm.com,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Prashant Shrotriya <pshrotri@qti.qualcomm.com>,
-        Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
-        Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
-References: <20261218141704.3506896-1-atanas.filipov@oss.qualcomm.com>
- <20261218141704.3506896-3-atanas.filipov@oss.qualcomm.com>
- <20261220-spicy-loyal-deer-236e2f@quoll>
-Content-Language: en-US
-From: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
-In-Reply-To: <20261220-spicy-loyal-deer-236e2f@quoll>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: 0yTkHfE4TSlF_kQU13zcmomrU4ONjUMe
-X-Authority-Analysis: v=2.4 cv=XNil2ghE c=1 sm=1 tr=0 ts=6b2a6988 cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=ybD9qRDIDfZaXNPQ7Ca20A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=EUspDBNiAAAA:8 a=iLfvnFTTotw6X-NzCrQA:9 a=QEXdDO2ut3YA:10
- a=bTQJ7kPSJx9SKPbeHEYW:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAzMiBTYWx0ZWRfX98sF89E0y0TU
- txHJqct0mViv31HmeqjH3Hk/HNnPxvfphxtVCUiSDskSZwvB+R+fCk2J8CLR1dmge8Qsl1vIZNr
- 5Th39AU0zEiSptmlNkaKIkLMqSwgdJg=
-X-Proofpoint-GUID: 0yTkHfE4TSlF_kQU13zcmomrU4ONjUMe
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAzMiBTYWx0ZWRfX+55uL6Q5ieCF
- Vmi1TwwduOqu5Nix3/n2UPM3h2RZpuszFUDZSVTp8Bj0XlSoYWjPm4yU9Zmdlqkn1IrrkgW1hfl
- vtEW4gQP+V5RtSimVnodLf1ECioBX+wAtQdOaEIfX5LAbhBpkZEe4/yPbRJr6Wc9oosXNinwOKF
- He1/c+cHLzIjfC8JcV0eed911pmWHv2E/p+v/zp4FuowYD5UfBa88PofsXBOyRRWhVldqOtXlXl
- r9GXHLGpPJD5lkSJCyEwgBrO/jwHQD7q1vkQaLoN2uCh5IUaMxNIsXsZUwppc+Pz7LaGfTzqpm1
- leQPlLFoDNGlrPNYOz4+LhJxcrQF+Mg0i6zhyjypWlK5qWooZ9X1culmJolA1lhl8Pps1ody7Pb
- t5I0M787tFhiWdtpMC3ig0Q0iPhG0DF/XOGYUx6AnU01ii6k4RSpQ6DkblnXOnV8DeB/L8JK9QC
- 0nC5AeyiGCb/RCXiWUQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 impostorscore=0 adultscore=0 phishscore=0 clxscore=1015
- lowpriorityscore=0 priorityscore=1501 malwarescore=0 bulkscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612220032
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa29db6a1a403a1kunme6171a6e14108e
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSh0YVk1OTUwdQkIdHR9NSlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9JVU9IWVdZFhoPEhUdFFlBWU9LSFVKS0hKTE
+	1NVUpLS1VKQktLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=hX/Xr5BWSFUes1ZLISEb6ep0jY7lRDcU2Q8UKT5nEDVXQEOHklCKDIfetEabYL2HrQga8H6LOoOBl0gY5zkn7y2cya7PUAckSKdRp8blO8GJCfMKawX1+/OZ2eEhfNy5Pzpo2DFYtl6WqOeYPngA2it1y7Ic4WRq2cthtBM35gM=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=2nwEJcDwENZbUNVei6XciDoExNjlPQ2Do9NDF3a7ll8=;
+	h=date:mime-version:subject:message-id:from;
 
-On 12/20/2026 8:55 PM, Krzysztof Kozlowski wrote:
-> On Fri, Dec 18, 2026 at 04:16:56PM +0200, Atanas Filipov wrote:
->> Add the Titan camera NoC of SC7280. It is an interconnect provider for
->> the camera clients, with one node per camera NoC port and one node for
->> the camera AHB path. Compared to SM8250, the camera NoC registers are at
->> a different address.
->>
->> Signed-off-by: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
->> ---
->>   .../interconnect/qcom,sc7280-camicc.yaml      | 147 ++++++++++++++++++
-> 
-> What is exactly the difference against other file in patch #1?
-> 
-> Best regards,
-> Krzysztof
+max8925_irq_init() creates a legacy IRQ domain backed by chip data, but
+max8925_probe() ignores IRQ initialization and MFD registration errors,
+and max8925_device_exit() never tears the domain down on unbind.
 
-The schema differs only in the second power domain. SC7280 uses CX
-for the camera NoC clock rate, SM8250 uses MMCX. The node IDs in the
-header are also different. SC7280 has IFE_PIXEL_WR and IFE2_PIXEL_WR,
-and it has no IFE_LINEAR_WR and no IFE_RDI_RD.
+Check that a parent IRQ is present before allocating descriptors, return
+IRQ setup errors to max8925_probe(), and unwind through
+max8925_device_exit() on failure. In max8925_device_exit(), dispose of
+the mapped interrupts after removing the MFD children and then remove
+the domain. Start descriptor allocation at IRQ 1 because
+irq_dispose_mapping() ignores IRQ 0.
 
-Best regards,
-Atanas
+Fixes: 4e405ae256b7 ("mfd: max8925: Add irqdomain for dt")
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+---
+Changes in v2:
+- Declare the loop counter in for (int i = 0; ...).
+- Check !irq before allocating descriptors and creating the domain.
+- Keep the blank line before return 0 in max8925_probe() outside the
+  conditional block to avoid a mail-mangled checkpatch indent warning.
+
+ drivers/mfd/max8925-core.c  | 38 +++++++++++++++++++++++++------------
+ drivers/mfd/max8925-i2c.c   | 17 +++++++++++++----
+ include/linux/mfd/max8925.h |  1 +
+ 3 files changed, 40 insertions(+), 16 deletions(-)
+
+diff --git a/drivers/mfd/max8925-core.c b/drivers/mfd/max8925-core.c
+index 25377dcce60e..dfc4793cc4c3 100644
+--- a/drivers/mfd/max8925-core.c
++++ b/drivers/mfd/max8925-core.c
+@@ -673,28 +673,35 @@ static int max8925_irq_init(struct max8925_chip *chip, int irq,
+ 	max8925_reg_write(chip->i2c, MAX8925_ON_OFF_IRQ2_MASK, 0xff);
+ 	max8925_reg_write(chip->rtc, MAX8925_RTC_IRQ_MASK, 0xff);
+ 
++	if (!irq)
++		return -EBUSY;
++
+ 	mutex_init(&chip->irq_lock);
+-	chip->irq_base = irq_alloc_descs(-1, 0, MAX8925_NR_IRQS, 0);
++	chip->irq_base = irq_alloc_descs(-1, 1, MAX8925_NR_IRQS, 0);
+ 	if (chip->irq_base < 0) {
+ 		dev_err(chip->dev, "Failed to allocate interrupts, ret:%d\n",
+ 			chip->irq_base);
+-		return -EBUSY;
++		return chip->irq_base;
+ 	}
+ 
+-	irq_domain_create_legacy(dev_fwnode(chip->dev), MAX8925_NR_IRQS,
+-				 chip->irq_base, 0, &max8925_irq_domain_ops,
+-				 chip);
++	chip->irq_domain = irq_domain_create_legacy(dev_fwnode(chip->dev),
++						    MAX8925_NR_IRQS,
++						    chip->irq_base, 0,
++						    &max8925_irq_domain_ops,
++						    chip);
++	if (!chip->irq_domain) {
++		irq_free_descs(chip->irq_base, MAX8925_NR_IRQS);
++		return -ENOMEM;
++	}
+ 
+ 	/* request irq handler for pmic main irq*/
+ 	chip->core_irq = irq;
+-	if (!chip->core_irq)
+-		return -EBUSY;
+ 	ret = request_threaded_irq(irq, NULL, max8925_irq, flags | IRQF_ONESHOT,
+ 				   "max8925", chip);
+ 	if (ret) {
+ 		dev_err(chip->dev, "Failed to request core IRQ: %d\n", ret);
+ 		chip->core_irq = 0;
+-		return -EBUSY;
++		return ret;
+ 	}
+ 
+ 	/* request irq handler for pmic tsc irq*/
+@@ -828,7 +835,9 @@ int max8925_device_init(struct max8925_chip *chip,
+ {
+ 	int ret;
+ 
+-	max8925_irq_init(chip, chip->i2c->irq, pdata);
++	ret = max8925_irq_init(chip, chip->i2c->irq, pdata);
++	if (ret)
++		goto out_dev;
+ 
+ 	if (pdata && (pdata->power || pdata->touch)) {
+ 		/* enable ADC to control internal reference */
+@@ -851,7 +860,7 @@ int max8925_device_init(struct max8925_chip *chip,
+ 			      NULL, chip->irq_base, NULL);
+ 	if (ret < 0) {
+ 		dev_err(chip->dev, "Failed to add rtc subdev\n");
+-		goto out;
++		goto out_dev;
+ 	}
+ 
+ 	ret = mfd_add_devices(chip->dev, 0, &onkey_devs[0],
+@@ -896,8 +905,7 @@ int max8925_device_init(struct max8925_chip *chip,
+ 
+ 	return 0;
+ out_dev:
+-	mfd_remove_devices(chip->dev);
+-out:
++	max8925_device_exit(chip);
+ 	return ret;
+ }
+ 
+@@ -908,4 +916,10 @@ void max8925_device_exit(struct max8925_chip *chip)
+ 	if (chip->tsc_irq)
+ 		free_irq(chip->tsc_irq, chip);
+ 	mfd_remove_devices(chip->dev);
++
++	if (chip->irq_domain) {
++		for (int i = 0; i < MAX8925_NR_IRQS; i++)
++			irq_dispose_mapping(irq_find_mapping(chip->irq_domain, i));
++		irq_domain_remove(chip->irq_domain);
++	}
+ }
+diff --git a/drivers/mfd/max8925-i2c.c b/drivers/mfd/max8925-i2c.c
+index 00aff8949cad..ed05679e0d96 100644
+--- a/drivers/mfd/max8925-i2c.c
++++ b/drivers/mfd/max8925-i2c.c
+@@ -149,6 +149,7 @@ static int max8925_probe(struct i2c_client *client)
+ 	struct max8925_platform_data *pdata = dev_get_platdata(&client->dev);
+ 	struct max8925_chip *chip;
+ 	struct device_node *node = client->dev.of_node;
++	int ret;
+ 
+ 	if (node && !pdata) {
+ 		/* parse DT to get platform data */
+@@ -182,16 +183,24 @@ static int max8925_probe(struct i2c_client *client)
+ 	chip->adc = i2c_new_dummy_device(chip->i2c->adapter, ADC_I2C_ADDR);
+ 	if (IS_ERR(chip->adc)) {
+ 		dev_err(chip->dev, "Failed to allocate I2C device for ADC\n");
+-		i2c_unregister_device(chip->rtc);
+-		return PTR_ERR(chip->adc);
++		ret = PTR_ERR(chip->adc);
++		goto err_rtc;
+ 	}
+ 	i2c_set_clientdata(chip->adc, chip);
+ 
+-	device_init_wakeup(&client->dev, 1);
++	ret = max8925_device_init(chip, pdata);
++	if (ret)
++		goto err_adc;
+ 
+-	max8925_device_init(chip, pdata);
++	device_init_wakeup(&client->dev, 1);
+ 
+ 	return 0;
++
++err_adc:
++	i2c_unregister_device(chip->adc);
++err_rtc:
++	i2c_unregister_device(chip->rtc);
++	return ret;
+ }
+ 
+ static void max8925_remove(struct i2c_client *client)
+diff --git a/include/linux/mfd/max8925.h b/include/linux/mfd/max8925.h
+index 07f9af579fb9..e57695d5415e 100644
+--- a/include/linux/mfd/max8925.h
++++ b/include/linux/mfd/max8925.h
+@@ -197,6 +197,7 @@ struct max8925_chip {
+ 	struct mutex		io_lock;
+ 	struct mutex		irq_lock;
+ 
++	struct irq_domain	*irq_domain;
+ 	int			irq_base;
+ 	int			core_irq;
+ 	int			tsc_irq;
+-- 
+2.43.0
+
