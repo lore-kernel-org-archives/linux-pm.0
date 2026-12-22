@@ -1,45 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797951695;
-	b=RiN5EeHo29IIvJzsGhbAilMQC8KuyVBYgBAu6h9Ot7zgvhj5w8uwwvfJcuFy7QiR136Y
-	 FxvH2RdjRp3CaY1XYNcncUF9esAcDFiIAtM0JGyKfSNyn01dMC/BnzTuhetBmsO3YvY6k
-	 Lqem2YV59aoMZNFpP5MPxR9wrXCMiA+6JhkdGBps1JoEkIKIHMyEYIM52zZ+1QGPEl+PP
-	 fydCJ6E7MG87NZtYBRgzBd+y+PB64Rv1+zUGGVdD+F7MX0E1cVPs3EN2EtSPupsFR6KCK
-	 Qp75OlQIwoNOMlbycvfIqTxUMjl5pA2IUClEEqMkOm1rgZFwV4RwjorHw/feu9QAskg==
+	t=1797951771;
+	b=gJfZDat6rFUUXMm0giQJVzHi2H8x9cAourz7kejFX0IrmMMEQnUbx9kroMa9gSBkPFSH
+	 qmKy6inFQw6tbNbXoLTT9UukVh7RRNXhtruwRcW8/WFJYadUtMuagGYS2/mLN6z/wm6r4
+	 6hJ+nuuHdcxphTRTWdTZ3mahnT7JuLNT3vkblcWSI8B6n/jfcHxon8rEIAFWO6UwQTI3o
+	 XAOHqhA5qaSnREQ0evFQSzM3XJwHY/cD/l7DNU8Pd4TdwHSk1BT0Ig7Sra/devOR4S10E
+	 2TE3XfCgTzxI1sjMSiw7zwi9aIh7vA4vkKhFpHif0AcBYQcPZAKnep+54catvSEdrcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797951695;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
-	 In-Reply-To;
-	bh=2+ltXq6A2C/4pd/na/MM9ANbScEm+AgcGmZ2UEyGH4s=;
-	b=GIDrDxmvNMHe9gTzVww1uKLqXZtU7pWhsjiuZrOmt0+fwwmeTV9/4PXeFohGqDWpOasz
-	 s5L8489d+6kXK5B8FZbP3QcXYR5VQaDifozaUkrG4Ikplke3LMY/qO0Kbfe1KnvtZkpor
-	 ewg0OL2YsgEXI2dsJGHUsMd+T5GtIaCg5rKeyJ/aV9OqiP7PR3+rfdxawq9d/tkS1GJ89
-	 exgjYOhW8K8ohsB6j5G0MC2zmoE3Yir2alaQhlhUHDo2U3m6jGF20Z0Xo/LJoeih4GVco
-	 9A/gNpFORiegXO1Z2IxR57R2gSO9ZOYGWBPdmkorTtBfMCWJueeDVvCTu+AbiXeATUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797951771;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=ZIIfJOXiNfcBtAPVWU6o6nCkoq3AJwKtea/2C7F71E8=;
+	b=xUMY1mCEFs3bqOD4qIVLyoDzT2hJuuzeP83RtDqvPlnrjew63wyXuwRzuYZjP9+cD3Cf
+	 dNoqK1ne6hn6GEXmel5tfUWpfdTNpWpSwRepRbVojZCLsmssGsFuzojZe9dah8nF6Mz9n
+	 CjePxcvcEtsPaV5JVaEiKmh0t4V1XmL5utUe86FYMvahwdmYWRyYn5Fa0xt8UGGele0zL
+	 4T6TFgD8KpcP8X3B2hbbCv9B/xeGmZ4hIzmFbf4bCrmdJsEGGajXc7tsqkSkd5S9RiTCf
+	 NaHMVTQ3lOj2hHo0olNrh5VIl3ED9+p++WQbGihlAJSDXzC263EfVCkmdLrK3y/Lxmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+iCwXgh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G+Gl2lWh;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB599606A31A;
-	Tue, 22 Dec 2026 15:01:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F502606A31A;
+	Tue, 22 Dec 2026 15:02:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F502606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+iCwXgh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD5D71F000D9;
-	Tue, 22 Dec 2026 15:01:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797951694;
-	bh=2+ltXq6A2C/4pd/na/MM9ANbScEm+AgcGmZ2UEyGH4s=;
-	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=G+iCwXghMTufGRfs0S8wtuPUt3RHvzWn5G+s45WHpcAW33dUd/UM6R2bjqv5P44D3
-	 L2klP8oKJ8C26r03XCUliSD05wB0kkXp0BObs8ao1CLAZ+OIX6UWSWArk/UKKx4bVL
-	 ktpiPx9sqzyA6D4xb1SzVmN8oP97DHHDsFViZJuE/7UwU7pBloZfqHro30Xa4Hk/cx
-	 vDemSAg3G23s+9CHEuQGXvqVCRDqOz2Iq2d/eOUdiSemvjaMle1KH2z+ost31WSUJX
-	 MaxYeAnIyXkN9814ntRLTBrgOkhlmr1c1BfrTTNX2Zpli98retSuS7+YqYxbvwvBWU
-	 chH1sQmorCdwA==
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G+Gl2lWh
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=ZIIfJOXiNfcBtAPVWU6o6nCkoq3AJwKtea/2C7F71E8=; b=G+Gl2lWhqa4ZGMhcCi1724YacW
+	HbOH0+o2G4cnfgMXug9Z/XXlFSWpUgYiCekfq1YyStf9vp/1YbVM0T3b1GLapbIKRc5K9EiDY/n0o
+	C46Cf+bNiHq8o9wRLyEbFWyNZgMlrStktUmyvC0VQIm51KuGn9nHheyT6olzsYASFbosNPHlCFy+B
+	/IDO0uY3VHMuyR3bkVgcfqsiySCq6GXMuNMIqC16o2UDJb4OJp2/4oQ7TqiqWgP3qY/70QNdBVvA2
+	S03oTudKpNB2yM01VWdD4ehIb+iCAkNEGnEDqiDExURrCLYnm6lyPONoDK4iK+oUqjnqZ9gB96iSx
+	vFCgl+jw==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xg1Nz-0000000AtbQ-2qXS;
+	Tue, 22 Dec 2026 15:02:43 +0000
+Date: Tue, 22 Dec 2026 07:02:43 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Jianyue Wu <wujianyue000@gmail.com>
+Cc: Jens Axboe <axboe@kernel.dk>, Minchan Kim <minchan@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>,
+	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Youngjun Park <youngjun.park@lge.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Pavel Machek <pavel@kernel.org>, linux-block@vger.kernel.org,
+	linux-mm@kvack.org, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 0/2] block, mm/swap: skip non-persistent block
+ devices for hibernation
+Message-ID: <ayqRE0ku6lXhipsu@infradead.org>
+References: <20261222121146.209419-1-wujianyue000@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -48,43 +72,15 @@ List-Subscribe: <mailto:linux-pm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 16:01:27 +0100
-Message-Id: <DNRCOINO3PEC.3J7Y36N0X3RIQ@kernel.org>
-Subject: Re: [PATCH v4 2/9] pmdomain: core: export genpd_sync_state()
-Cc: "Ulf Hansson" <ulfh@kernel.org>, "Rafael J. Wysocki"
- <rafael@kernel.org>, "Georgi Djakov" <djakov@kernel.org>, "Stephen Boyd"
- <sboyd@kernel.org>, "Jerome Brunet" <jbrunet+clk@baylibre.com>, "Russell
- King" <linux@armlinux.org.uk>, "Greg Kroah-Hartman"
- <gregkh@linuxfoundation.org>, "Johan Hovold" <johan@kernel.org>, "Bjorn
- Andersson" <andersson@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>,
- "Frank Li" <Frank.Li@nxp.com>, "Sascha Hauer" <s.hauer@pengutronix.de>,
- "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam"
- <festevam@gmail.com>, "Matthias Brugger" <matthias.bgg@gmail.com>,
- "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
- "Sylwester Nawrocki" <s.nawrocki@samsung.com>,
- =?utf-8?q?Artur_=C5=9Awigo=C5=84?= <a.swigon@samsung.com>, "Krzysztof
- Kozlowski" <krzk@kernel.org>, "Peter Griffin" <peter.griffin@linaro.org>,
- "Alim Akhtar" <alim.akhtar@samsung.com>, "Hans de Goede"
- <johannes.goede@oss.qualcomm.com>, "Maxime Ripard" <mripard@kernel.org>,
- "Saravana Kannan" <saravanak@kernel.org>, <linux-pm@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
- <driver-core@lists.linux.dev>, <linux-arm-msm@vger.kernel.org>,
- <imx@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
- <linux-mediatek@lists.infradead.org>, <linux-samsung-soc@vger.kernel.org>
-To: "Brian Masney" <bmasney@redhat.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com>
- <20261206-clk-sync-state-v4-2-5990a685ecc6@redhat.com>
-In-Reply-To: <20261206-clk-sync-state-v4-2-5990a685ecc6@redhat.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222121146.209419-1-wujianyue000@gmail.com>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Mon Dec 7, 2026 at 2:49 AM CET, Brian Masney wrote:
-> +void genpd_sync_state(struct device *dev)
->  {
->  	return of_genpd_sync_state(dev->of_node);
->  }
-> +EXPORT_SYMBOL_GPL(genpd_sync_state);
+I don't think this has any business in the block layer.  Fix the
+hibernation support to allow specifying a specific device instead of
+picking a random one, and warn when none is specified.  After a very
+long grace period we might than be able to phase out the current buggy
+auto selection.
 
-Same here, do we really need to export it?
