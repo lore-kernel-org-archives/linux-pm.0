@@ -1,78 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797930493;
-	b=Bp7WWTvHI3oZAQoRxkYKLt2UD/N44TRJ+3dPjqQd7HREPiJ8Aur8ThNvWUPiov6OFKP4
-	 vcNLrIrqbXEx+cYcHgH/OSSCIgTZXKT4MFdjxJJgI0Y4gp3Pdhq/3p8dZ+vwOmgiBnZRm
-	 QyrvnspkZ1CHWK8Jp7rABBjaSX2/zKr41i6pIGX2ZqW9YRlfIk1WGchGqUDbaDdsG2ULB
-	 WZpcAzWzfjifdBl6ipUg1CsWaMFrotPEEzO8mJ3Ra/DDCT+iRnllRyfjIO54MfzyakStt
-	 08ACIyGW0Jk+d66dMkEoy7znrHutlnOMMLTtMAFGqpimiYGng5KeJxQ6yLz5iVt9Gww==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797930493;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3EO366gd5uQ8Dz15bUHcWAr49kWnWXORBFNmlEHC92A=;
-	b=vNdsfBmCIt3JaUza4tKU21jOtfp9trmcqQehX4BLpntKLlZQyPC4SQfXhnAgh0Pf5Wfv
-	 YJIAI/1nQ1BitlaAx2b0z3IHsHz6JeZFyHRzM8dLYtjvuIDCzAKBoRJiSr2b/eXMxafPg
-	 aOdeilX8bCVrxwlFNAhgOJjHd8idmggrYYB49yY1Mv8KPTY1bhESnOX87llH2RK1SQaGM
-	 9Z4tW2PO/gu5jyYaY0fw6w9bG4yE6B54t6TB3ZM4fP/ZJkEHgxQjdyXrYTCVpmWQjRGQQ
-	 MaZ7Mv1E2DHdYAbhwuwrdZujiBfcfLzY/8glSqkqdaBTBpo6nU5hadNNpcss9OeaMiQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3pIDmvc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64C3A606A33E;
-	Tue, 22 Dec 2026 09:08:13 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3pIDmvc
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797930493;
-	b=kQ9JZuuvvoNoaZt63v1U4W1LZRNxBaXJ4WAFqEK30q6nnzBFoAWpcem5O/U31TXMJCZs
-	 sYUX8VR7uGRV8W7aiOTFcbYi2BDrVRuneIuPPbKxFZTC9RNoyzf/mHJBI51wFMqK6g2fn
-	 WXQCb58hRvsQu/fATeCCyK7XFRPWpwRR2U3NQ40nm6DKMdfy5v3egSoz3wfo+X35+J5bR
-	 rgDp4hxdGFv0Lg3McjGlA48nSoqayNECBvDnjRc/CxfGfEyxx+TcEWFWDgOaHiR0ngLjP
-	 MGTAZHAbbFqdLGDSOctxFK2jqKlkkXOmFZ+1qI+v+o8YX0glIBYaYbUhIT2OBf3nloA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797930493;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3EO366gd5uQ8Dz15bUHcWAr49kWnWXORBFNmlEHC92A=;
-	b=oHiTFEx1zrFkPD+TkptrgW6S31djEuGxWzXtQ/ixVyzOrlByHNO+CmAf26v7TwwseczG
-	 FtxG+oBMqtQOtXMUeRPP4C8eQ6MSftiLPjEaOeVe93abGEnOxHwn+h0AA9+HEwJFyuDAY
-	 B7UR84oxKMzRqNlh08bDA9dvPVtn4dBJCTsCT9Psegyo8nhhP5yM88EEeuW+2uHbK+Vq7
-	 2FzFk8KiNT//xH/qk0QPAGzBodGa5LQ/HCfYx9RqBlhBLjA4TP1ZGUv6qcKR7rty8WvqE
-	 4G3ZEWNIqESvzroq+m2yx0SvtOQw6HYzL9KeY01WkcJtBMeJE9smiYNay7R546QRxTA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797933228;
+	b=VXCt0cuqvN4297IcOi9bWciv6EaLvKS/ek+Yw7jPINeRN0Wzd0Pg2FToYhlssEkMOkeo
+	 81gKKNJFgZK+pwL3TANyg8TsHVegkNxqGdykeNa1z6mwbFBKBIcLX+/bnEKhDSKPw7ypd
+	 Xq52YVblRTEL8DA3w8UUW7CH1A9HIukacykwWDxCAWfcl909wE32J01+JYHWMHksH/+bl
+	 XP5ukjJRC1ew8gb1vLgHxQ5ZEG9vc+iPc+4RdMMy1373T7Pfy02dHSSDOORDIXruuJ0cK
+	 nLbmV/GbQN3NASPiHQgX0ESdTzhYPk0qY8Eel8C/AZs+C/hWGqIw59+PdMvLnJAoXrA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797933228;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=ko64g1tc9fXUod0vVwqfeJEYSGAc4py7GDcgKLEsqKQ=;
+	b=t5zi3xA1hJCf58YZuzTORmAEDhV1nNUGT2WiD3EaPUFZmWIGpuD1ek+K9ELdR/nP5wK+
+	 g5jKud3RJ3WKLG/wAC0aBYRdwG2b8Vsjc3iBvksUBaZbNkGtZjF5NpnNms4Nd5YqcmDqU
+	 k5ONfMydi6cPeHKMscU7sBS3YtHQAQnRfByfk9tb8EreVEPF1vUuCItmJbM4b4C720rVn
+	 CBpCvdiCRmOBnpqK7kzJi35ourLTpg09hFjSdZthCE9Qs4gkbQp8OYj6lBzIgsVS58/V4
+	 Qke2Fps2GflAYJBYAdSHRCq/ngHiuV3wYqv+Q3izRJXDrYrXeIZhHrIroy0EnF4kvpQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AZbmXQU9;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=P1GkGWoA;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 83AC51F000DC;
-	Tue, 22 Dec 2026 09:08:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797930493;
-	bh=3EO366gd5uQ8Dz15bUHcWAr49kWnWXORBFNmlEHC92A=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=f3pIDmvc0eW4/jrxbE199F2zo7yyeUuqxAOKdlNPEhokdVGki7vGcqdqej2Slf1Ob
-	 8YJvLpH3TQ2NisTYc+QrF6ETDdhqhL41pHwmc4nurWF7d9ZqmU9O1CTDCHfjMeJA8u
-	 cIF2LVvd6NbJGVFZX5CSLGGjehuyErJN8DLHr8u2RatpFmfwWTO290Fs3aHjPIRyX9
-	 rGVV5uekgwnTlr+CIYgUB0z9T6c1BITTcMi7JWxXklwVxq7x1RP1GQsNVEIUWwjkuI
-	 6mT+1g1XtMNMl7tyx2FXdFQ9cfYD81Rm9aUgw4gXn8eb7vDTZwpC51Bgc9VcIZnZHW
-	 l+ZqwNWn3ntdg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1185B566F1;
-	Tue, 22 Dec 2026 09:08:12 +0000 (UTC)
-From: Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org>
-Date: Tue, 22 Dec 2026 09:08:10 +0000
-Subject: [PATCH v2 1/2] dt-bindings: power: amlogic,meson-sec-pwrc: Add SC2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA766606A339
+	for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 09:53:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA766606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AZbmXQU9;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=P1GkGWoA
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM9B8w21076250
+	for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 09:53:47 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=ko64g1tc9fXUod0vVwqfeJEYSGAc4py7GDc
+	gKLEsqKQ=; b=AZbmXQU9lil2CDzqSMr/z2t3ma4lchrh7uOCA95dzSSvwADDzV8
+	YfPBeGB9yc2RPjSUsBfsHNEDOfeWb6OVjWtWJ8/qovOCuYlOI8TaV73aCzSR741T
+	xAyO4l8NH75T/Xhb8S7TKpWn21/hQ9Epx20bpProma0KEx+MAWrQ+H01sZ8UKyhF
+	+2nsWDm8KOxSk7O1ByID9fOwmx9SSfMb3rUHzcJlmC7hOri0ol9K41Yp8gaomPar
+	1ChsXMB14D1rk9w16cR8r179HjpdkegoYbPBjKJ80cOGawIrN1l/0y5C6Oy65VS0
+	L9rYuCO4LAvQ5tnC2tBQ6bYJJKIzSZ62Idw==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqa0uar1x-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 09:53:46 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9545d18b186so145050785a.2
+        for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 01:53:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797933226; x=1798538026; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ko64g1tc9fXUod0vVwqfeJEYSGAc4py7GDcgKLEsqKQ=;
+        b=P1GkGWoACFVhU3LtCYSbQiVSp+JroS+215CbQLH03s0pxcrw+C4UCKfJ4twe4iaWbu
+         Mv7p2KidEG43qL7P3eihwvcPQf2d7zNs+bBpuI9OBONHi59No1FvTsz3MgOQyGkqm0hr
+         QIikUKP1xKevJ2E/byOrLQwKuL9VAhhluTghMrL0FAkOwBsPUL8qnfszCpfqK5o3lbh3
+         06dHLyzyfd6cgvjm7OTpv+kefU3NMh1LXPh8hyFhCOvKupg+cr/nKtu9ttXHC5hAVfoN
+         58Ei07GreesUWvYCvlUbbXnGG3Pm+Avq2l+AT1bUfqbOAECSLrsJjOPWeEJrOyEEY4V0
+         lwoQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797933226; x=1798538026;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ko64g1tc9fXUod0vVwqfeJEYSGAc4py7GDcgKLEsqKQ=;
+        b=aTcgx/hbLcWsIX2Yzu0QA4Vhid1jHj2NuWwAWs9V0bJOEZ9JFsmYthVthfIlUnIQ9r
+         NBIwsiwohzHqaQUmXP/szP0jVUBE6NtAtVgP6O7Rb9wLau43yQU8+U0MCAtYq22uA/w6
+         zO8U3jQJOmSlNLavecxAjv14o0Xg5t9rNJI/BUXHzV3fOadAMUndX2sew8Xz+3cgDsxW
+         bzp9he3hZrn+dj9eQD7j7KeoOUwRtT7wlOtQH3MSqKEOZ4rhI/jqwnpSCmHVbbO+8kSG
+         XiGjnaBQqFKoVKwfFVyhMOIfEzVvI+Nz3YVvtZxyVpaMjpJngg7K8qkAGYqf0pIwi+vs
+         spCA==
+X-Forwarded-Encrypted: i=1; AL+hErETk6Wnd0tMmT0WQSWjkhv1NKpjVV2+ATBEB53EdZvKJkYeHqEb3+0yOqaCw89bIlJkyfLQcrmcJA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGpRZIY6mvRccZD1UkTZiSWeEenGeXIlg0us1bkMLECGPSl2rQC
+	vyx6VxRsvCB70j616FUBP2J8hGYb2U0DabGiDTzaC4wD/pTCD+sszpC5tWhBRzA7pDP+aLshZSw
+	UedMNbSfhdhixO0E+WTeGGcNi3is1zXw80MoNP3Jyu65VongFwRyxLILQ85hQhbKlmxyfDg==
+X-Gm-Gg: AZFdTZdt6bUR/AtnaRFDX8BKk0dEkxDXylLX65MtROAqd0ufdJZfQfHb1N6Ga/cbnnG
+	adt3sGiyOd3ppMX7XeqbVrl60Prv2EoM/hAWg0YlZZ2EXgj6NdmFiygCuppslup7bskAzyjWOQS
+	aIuunyKZAIkTdVzX8v6cdn9QeNRACBLmxOj6hu88B+YJ9k8Q81IogLwWLBwiukkcVKkO7WnZYDR
+	nCl81Bs3vLWPjuN0Yie8MO9G/lgG+3o3QxoYdSTiWt+r/rFVL0yLPm59GkIgcxklWBjj1vdrdZ+
+	womvkhZGIsgcqUmi9JKoRCfAxXIvYF3X5LmnjYk3niOtJOp8h7AQjH2vdTTyX2DcVyc+STjNDiw
+	ZP178DjZ1ZHQztUniVoymW65gTKol37prjx+6IYxLJaFHWJYZlu2XjCqbFg46p20+j8pTgAwLeW
+	uyeJUDVMDdEkAKdOo1
+X-Received: by 2002:a05:620a:2408:20b0:956:2cd9:dd89 with SMTP id af79cd13be357-9562cd9df78mr156126985a.5.1797933225764;
+        Tue, 22 Dec 2026 01:53:45 -0800 (PST)
+X-Received: by 2002:a05:620a:2408:20b0:956:2cd9:dd89 with SMTP id af79cd13be357-9562cd9df78mr156125385a.5.1797933225363;
+        Tue, 22 Dec 2026 01:53:45 -0800 (PST)
+Received: from zenbook.box.freepro.com ([2a05:6e02:1041:c10:cee:9b3f:5668:3281])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda84c0980sm130071725e9.1.2026.12.22.01.53.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 01:53:44 -0800 (PST)
+From: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
+To: Georgi Djakov <djakov@kernel.org>, Jonathan Corbet <corbet@lwn.net>
+Cc: Shuah Khan <skhan@linuxfoundation.org>,
+        Randy Dunlap <rdunlap@infradead.org>, linux-pm@vger.kernel.org,
+        linux-doc@vger.kernel.org
+Subject: [PATCH] interconnect: Expose core synchronization status in debugfs
+Date: Tue, 22 Dec 2026 10:53:32 +0100
+Message-ID: <20261222095332.44415-1-daniel.lezcano@oss.qualcomm.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -82,91 +118,204 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-sc2-pmdomain-v2-1-9fd7065c6aec@gmail.com>
-References: <20261222-sc2-pmdomain-v2-0-9fd7065c6aec@gmail.com>
-In-Reply-To: <20261222-sc2-pmdomain-v2-0-9fd7065c6aec@gmail.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Ulf Hansson <ulfh@kernel.org>
-Cc: Kevin Hilman <khilman@baylibre.com>, 
- Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Jianxin Pan <jianxin.pan@amlogic.com>, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
- linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, 
- Xianwei Zhao <xianwei.zhao@amlogic.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797930490; l=1931;
- i=msingh2127@gmail.com; s=20261216; h=from:subject:message-id;
- bh=+ym+gWziEwVqenooa1CKLxaTpk3So5qzU/p0Kd23EQI=;
- b=ayL545XgnP7hA4l9aG8y9JAUiKiZnPdtva7i6UhCEHgg7K9owW6gOdaZ9QfWjh3eyTRHhEUjz
- 7VGBGqaCqXFA5wBQcpEqvuAOfEp4q5kwMJ0t0W7+1oYixbfmzkyUdOm
-X-Developer-Key: i=msingh2127@gmail.com; a=ed25519;
- pk=ovdfAebwOSneWpC4XMCc7d3WfD6+yQ/WxX4HXjHzoWc=
-X-Endpoint-Received: by B4 Relay for msingh2127@gmail.com/20261216 with
- auth_id=1898
-X-Original-From: Mayank Raut <msingh2127@gmail.com>
-Reply-To: msingh2127@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: wFsphWe0BAzdqWHZP3SpWwp7w7yVoSlH
+X-Authority-Analysis: v=2.4 cv=XNil2ghE c=1 sm=1 tr=0 ts=6b2a48ab cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8 a=KlQGjMvzxvt9ev6UGl8A:9
+ a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAyMyBTYWx0ZWRfX612GzsrysKm3
+ JriiVq7yNK17IuwttKENUP60R6WFgZ45ND0mZ9gJvSxjh9BtJJauvHD1oor9vYOLadr50Bu3rdE
+ izKFVjYEWE+aLODHxQHHbM+dHSVmFI4=
+X-Proofpoint-GUID: wFsphWe0BAzdqWHZP3SpWwp7w7yVoSlH
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAyMyBTYWx0ZWRfXx6xsnrMYM/N0
+ 4GSbc5kYqGDp8p1jylJSreQoZjgDogpAJwA7ncXYhW8WHQthWzNJ2JXAlmnOC3RhvVUp9zvomZl
+ QZNzqV2yvROvx7R2egM1U/T9o6wKfSRfpWd8Fypiyt/7Jy45DqpBPwTka/ELfupCt8Y2r2TXelJ
+ yE8iScrPASXMbkXcYjY8XGAa9xdsF97i9wazKnWq3cV/TJaDo4P5Xi8Rp8oIOr3AkSVW/Q/ccDc
+ 0TN69TCkC6xopIKd6GER3SkwbjLE4NNaBxxUO75iSEKQ8tF3dItknXqf9F9GPHKtHOPtvEBrxr8
+ 9gbGUTvOaEXFenH6MxWFc6bWTGtEbY09HAYQhmwWDBBEiRVVuleIdoNBBHhN+nevNTzbCvXbLWO
+ XCnVoVIb2IPD7nYojJqFG7Gs+l0lIEShoXvZNCUMtGqHXG79jr960gptU2kSSgldpVLNP5BGzHp
+ WZx7NF7j7+Gvwoi7LUA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-22_03,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 impostorscore=0 adultscore=0 phishscore=0 clxscore=1015
+ lowpriorityscore=0 priorityscore=1501 malwarescore=0 bulkscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612220023
 
-From: Mayank Raut <msingh2127@gmail.com>
+The interconnect core preserves the initial bandwidth of the nodes until
+all the providers found in the device tree are synchronized. If an
+expected provider never gets synchronized, for example because it or one
+of its consumers has not probed, the initial bandwidth can remain in
+place indefinitely, keeping interconnect clocks or other resources at
+higher settings than the active consumers require and increasing power
+consumption.
 
-Add the compatible and the power domain indices for the secure power
-controller of the Amlogic SC2 (S905X4) SoC. The indices are the domain
-numbers used by the SC2 firmware.
+The existing debugfs summary shows bandwidth requests but does not
+expose whether the core has released the initial bandwidth, nor which
+providers are holding it. Add a read-only interconnect_status file
+reporting whether the initial synchronization is done, followed by the
+providers expected from the device tree. Each one is listed with its
+first compatible string and its node, and two checkboxes telling whether
+it is registered and whether its device got its sync_state() callback,
+so the missing ones can be identified directly.
 
-Adapt the IDs from the dual-licensed sc2-pd.h in Amlogic's Linux 5.4
-tree, retaining the copyright and using the GPL-2.0-only and MIT
-alternatives.
+Factor out the criteria used to count the expected providers at
+initialization in of_is_icc_provider(), so the list matches the count,
+and match the registered providers against the nodes with
+device_match_of_node(), as of_icc_get_from_provider() does.
 
-Signed-off-by: Mayank Raut <msingh2127@gmail.com>
+Walk the list with icc_lock held, which protects the providers list and
+synced_state. Read the state_synced flag of the device without its
+device lock, as icc_sync_state() is called with the device lock held and
+takes icc_lock.
+
+Document the file and how an incomplete synchronization can affect
+power.
+
+The implementation, documentation and commit message were prepared with
+OpenCode (gpt-6.1-sol) assistance, and reworked to list the expected
+providers with OpenCode (claude-opus-5.5) assistance.
+
+Signed-off-by: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
 ---
- .../bindings/power/amlogic,meson-sec-pwrc.yaml      |  1 +
- include/dt-bindings/power/amlogic,sc2-pwrc.h        | 21 +++++++++++++++++++++
- 2 files changed, 22 insertions(+)
+ Documentation/driver-api/interconnect.rst | 29 ++++++++++++
+ drivers/interconnect/core.c               | 58 ++++++++++++++++++++++-
+ 2 files changed, 85 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/power/amlogic,meson-sec-pwrc.yaml b/Documentation/devicetree/bindings/power/amlogic,meson-sec-pwrc.yaml
-index e608a0c75961..493ecc93cf5d 100644
---- a/Documentation/devicetree/bindings/power/amlogic,meson-sec-pwrc.yaml
-+++ b/Documentation/devicetree/bindings/power/amlogic,meson-sec-pwrc.yaml
-@@ -28,6 +28,7 @@ properties:
-       - amlogic,s6-pwrc
-       - amlogic,s7-pwrc
-       - amlogic,s7d-pwrc
-+      - amlogic,sc2-pwrc
+diff --git a/Documentation/driver-api/interconnect.rst b/Documentation/driver-api/interconnect.rst
+index cebb77b49d8d..bc91df5cb636 100644
+--- a/Documentation/driver-api/interconnect.rst
++++ b/Documentation/driver-api/interconnect.rst
+@@ -126,6 +126,35 @@ through dot to generate diagrams in many graphical formats::
+         $ cat /sys/kernel/debug/interconnect/interconnect_graph | \
+                 dot -Tsvg > interconnect_graph.svg
  
-   "#power-domain-cells":
-     const: 1
-diff --git a/include/dt-bindings/power/amlogic,sc2-pwrc.h b/include/dt-bindings/power/amlogic,sc2-pwrc.h
-new file mode 100644
-index 000000000000..ce77e3a4aaeb
---- /dev/null
-+++ b/include/dt-bindings/power/amlogic,sc2-pwrc.h
-@@ -0,0 +1,21 @@
-+/* SPDX-License-Identifier: (GPL-2.0-only OR MIT) */
-+/*
-+ * Copyright (c) 2019 Amlogic, Inc. All rights reserved.
-+ */
++``/sys/kernel/debug/interconnect/interconnect_status``:
 +
-+#ifndef _DT_BINDINGS_AMLOGIC_SC2_POWER_H
-+#define _DT_BINDINGS_AMLOGIC_SC2_POWER_H
++Show the synchronization state of the core and the providers expected from
++the device tree, excluding the core's ignore list, for example::
 +
-+#define PWRC_SC2_DSP_ID		0
-+#define PWRC_SC2_DOS_HCODEC_ID	1
-+#define PWRC_SC2_DOS_HEVC_ID	2
-+#define PWRC_SC2_DOS_VDEC_ID	3
-+#define PWRC_SC2_DOS_WAVE_ID	4
-+#define PWRC_SC2_VPU_HDMI_ID	5
-+#define PWRC_SC2_USB_COMB_ID	6
-+#define PWRC_SC2_PCIE_ID	7
-+#define PWRC_SC2_GE2D_ID	8
-+#define PWRC_SC2_ETH_ID		9
-+#define PWRC_SC2_AUDIO_ID	10
++        synced_state: 0
++        reg sync compatible                       node
++        [x] [x]  qcom,sm8550-cnoc-main            /soc@0/interconnect@1500000
++        [x] [ ]  qcom,sm8550-config-noc           /soc@0/interconnect@1600000
++        [ ] [ ]  qcom,sm8550-aggre1-noc           /soc@0/interconnect@16e0000
++        [x] [x]  qcom,sm8550-aggre2-noc           /soc@0/interconnect@1700000
 +
-+#endif
-
++``synced_state`` is 1 once all the expected providers have been synchronized
++and the core has released the initial bandwidth of the nodes, or 0 otherwise.
++It is not reset when a provider is removed.
++
++Each expected provider is listed with its first compatible string and its
++device tree node. The ``reg`` column is checked if the provider is currently
++registered. The ``sync`` column is checked if the device of the registered
++provider got its ``sync_state()`` callback, as also reported by its
++``state_synced`` sysfs attribute.
++
++As long as ``synced_state`` is 0, the initial bandwidth of the nodes is kept as
++a floor, potentially keeping interconnect clocks or other resources at higher
++settings and increasing the power consumption. A provider which is not
++registered usually means its driver is not enabled or has not probed. A
++provider which is registered but not synced usually means one of its consumers
++has not probed, or its driver does not implement ``sync_state()``.
++
+ The ``test-client`` directory provides interfaces for issuing BW requests to
+ any arbitrary path. Note that for safety reasons, this feature is disabled by
+ default without a Kconfig to enable it. Enabling it requires code changes to
+diff --git a/drivers/interconnect/core.c b/drivers/interconnect/core.c
+index 802f07e806d5..ed08bbf8c99c 100644
+--- a/drivers/interconnect/core.c
++++ b/drivers/interconnect/core.c
+@@ -1232,14 +1232,19 @@ static const struct of_device_id __maybe_unused ignore_list[] = {
+ 	{}
+ };
+ 
++static bool of_is_icc_provider(struct device_node *np)
++{
++	return of_property_present(np, "#interconnect-cells") &&
++	       likely(!of_match_node(ignore_list, np));
++}
++
+ static int of_count_icc_providers(struct device_node *np)
+ {
+ 	struct device_node *child;
+ 	int count = 0;
+ 
+ 	for_each_available_child_of_node(np, child) {
+-		if (of_property_present(child, "#interconnect-cells") &&
+-		    likely(!of_match_node(ignore_list, child)))
++		if (of_is_icc_provider(child))
+ 			count++;
+ 		count += of_count_icc_providers(child);
+ 	}
+@@ -1247,6 +1252,53 @@ static int of_count_icc_providers(struct device_node *np)
+ 	return count;
+ }
+ 
++static struct icc_provider *icc_provider_find(struct device_node *np)
++{
++	struct icc_provider *p;
++
++	list_for_each_entry(p, &icc_providers, provider_list)
++		if (device_match_of_node(p->dev, np))
++			return p;
++
++	return NULL;
++}
++
++static void icc_status_show_providers(struct seq_file *s,
++				      struct device_node *np)
++{
++	struct device_node *child;
++	struct icc_provider *p;
++
++	for_each_available_child_of_node(np, child) {
++		if (of_is_icc_provider(child)) {
++			p = icc_provider_find(child);
++			seq_printf(s, "[%c] [%c]  %-32pOFc %pOF\n",
++				   p ? 'x' : ' ',
++				   p && dev_state_synced(p->dev) ? 'x' : ' ',
++				   child, child);
++		}
++		icc_status_show_providers(s, child);
++	}
++}
++
++static int icc_status_show(struct seq_file *s, void *data)
++{
++	struct device_node *root;
++
++	root = of_find_node_by_path("/");
++
++	mutex_lock(&icc_lock);
++	seq_printf(s, "synced_state: %d\n", synced_state);
++	seq_printf(s, "reg sync %-32s node\n", "compatible");
++	icc_status_show_providers(s, root);
++	mutex_unlock(&icc_lock);
++
++	of_node_put(root);
++
++	return 0;
++}
++DEFINE_SHOW_ATTRIBUTE(icc_status);
++
+ void icc_sync_state(struct device *dev)
+ {
+ 	struct icc_provider *p;
+@@ -1296,6 +1348,8 @@ static int __init icc_init(void)
+ 			    icc_debugfs_dir, NULL, &icc_summary_fops);
+ 	debugfs_create_file("interconnect_graph", 0444,
+ 			    icc_debugfs_dir, NULL, &icc_graph_fops);
++	debugfs_create_file("interconnect_status", 0444,
++			    icc_debugfs_dir, NULL, &icc_status_fops);
+ 
+ 	icc_debugfs_client_init(icc_debugfs_dir);
+ 
 -- 
-2.43.0
-
+2.53.0
 
