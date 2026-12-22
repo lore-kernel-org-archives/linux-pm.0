@@ -1,99 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797971901;
-	b=XfsSwDol1cqzttcu/g/IPohHU4krlMPtKU3T72JvLnsKxdcHmsYmMKrzGd/PjnG+qJCH
-	 w9OHVq5E5xEYdw9VuIt/4Za/Bc77BMkAqs6MbuzjFrbEq/LmbPUTeOjNOQYpyeFUXn+sC
-	 SS6nLe21leEdU61XQA3OfQVM7KGdvAzuii+mnCb5b/hFQvbUdkgJP24BjsXpcurkL6Bhu
-	 VIsSPrOoVEZsFBcn0v/zkVSzHV1AMvVMemC7gXXncsmKHJAoYnSRs+GPVgemCkMz3dLa2
-	 lneJ2YzUQhub0JxE7WdfVENiZe0644koB6hP44FgOmifigEg0dV9HEqeBZZKr5o5hEA==
+	t=1797973587;
+	b=RDaKvYxJaAyR92Tigh55Wi9QZq1Fjbau5VMIrvyoFTW7qAfNDH7v1dz+pAp5b5bJ5o/H
+	 +U8CD6omYL97tIV+pPk3Fnx8Bb81A45yAvyw6YIAbQVEkmTS6Tg0AcyMwiiwjnBxKya/v
+	 hXxaD489/n7gH11hgfn5ugjtZErSFA87qt9kCptXSvoLXso/SBoP1lcIeEdfmrdQjlSTx
+	 sH/5mYcmZHyHThpM4WC5Xf+OmDnJSsS+4xwfAcEKaolX/nxuzykAE/dE8UrE2bqsY7knP
+	 lyS5eVpSniDNQycVE3hTKuMWTjCY+ctzDk+bn0DcBPtr9avlet8n55CyvuYWSHsFZyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797971901;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797973587;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type;
-	bh=OeXPetyfwWU1U0bhdvX9jWqPCSyteARdK8op8WBftY8=;
-	b=FUEXhvjPXBoxXYXtlB/iyMd/W4J7uY1WwMglhvp0vc25jzpNU7iWw8ioyhdX35L5NWLX
-	 GqTDPS4YXrN4cyDn7C/fxSEk2aRVfPktyW/26406jUZIomK2A9IEMOHDfSYRnBq5Sqn65
-	 K+et3dKEPr/dcl4B6kBFzOYfVG8gRidtVORrS8mPVX64pJlOi8YrarpfKiHGjvniZaIMg
-	 g35cpIk3LJdnuYc1t9sBY5hbljlvYskAMRqGuvQgu3Mi0cWtdqwZx6KmBPxkbDnavrhXd
-	 wCkbQdxH6ArP1/PUmk6i79ylci3ZKh4RzmLaXBFVSmYs+5+RNIuIoU8ttTz8S1XPdrA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=nvLN5dcTVTUaAauWmT3WkkmwY/NHDpGMaXgkJDIJhtw=;
+	b=xZa4aEZBPI56T5RGfZHkj0jHsAwPLO0mTmjz87qsiBaem2LYVPAeTnxZ7tPdAn8Keulh
+	 t3bt43RnP6FgCsNUROocmhiP1G4qj/6LfNN3MFktnqUxXX7EW7KWUPEaarfoeYDAYnWwY
+	 Psxp6Kr7wn7HaToAUrb45cQqZHoLxQOTiuHkANd4Q/4qBGYyEeol0+Fu4I2xaWHgn6Ubb
+	 giYuIJmDMp3bBayZ8sk65DNq/xVBxkwCRiOEuBARaLzRJSLNogGYful9H7ReaFAwIrPKV
+	 6Hb1yw1wHCKBFa0MsfVvYd6Zq1MBLzyJuJWwZ3QF2flt4cNbAb6K6qHIYgL+Qznmvlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zZgj3pb5;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0mKx5kkm;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D881606A339
-	for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 20:38:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D881606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 159BD606A33B
+	for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 21:06:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 159BD606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zZgj3pb5
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38d03109f4cso375591eec.0
-        for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 12:38:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0mKx5kkm
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4ef5f92842eso852773f8f.3
+        for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 13:06:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797971900; x=1798576700; darn=vger.kernel.org;
-        h=content-type:mime-version:references:in-reply-to:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OeXPetyfwWU1U0bhdvX9jWqPCSyteARdK8op8WBftY8=;
-        b=zZgj3pb5KuRk/5sbamfY+epBY5OLpYFb6D10BsZmS6JXQgh1OlR/itjMPhDWZN+gT2
-         ZNdphm0Rd66wcOetINSHGBPu2b+Xz3vgJLFjpq9LabmT8E2PSRWoyMrDlb83zSN4OQyu
-         /PeTF3PLRw+MzNc+5XIPDwtvao7WRWj0rcuRyqZn6McH4YtDkV2DwTlkg6hZnQowg55F
-         xteKmieqM1JBcsCfEt7a38NwQLN6A6MA9Tjv50gwDumxBVWaKGaDhjWDsSy31t7kZkyx
-         IGdPY2nxVVPCcaqxAU2wD+Up32ZpEeuCfYwyQWVI3pt8l2y+B23nMsuqOgaCFfY28Qx4
-         1rSw==
+        d=gmail.com; s=20260707; t=1797973585; x=1798578385; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nvLN5dcTVTUaAauWmT3WkkmwY/NHDpGMaXgkJDIJhtw=;
+        b=0mKx5kkmsE9Ndtfkxf2PGJvw28cJClnt9aUVWkBeNbc8wV5e38AEK2WVxUoWYqs+ai
+         oo4ThshjuYarzbnwrF1txL4jtqHGukHmoxlMOyWso8bCziwoscttuEEHRMZ8A3m3SGJZ
+         KAcEmgJR0FF1ZdC1rHHSYCzbUGjkhsxVmVh5j3/Z2Ym9zrX1VYhsPB+1LhzuIIuXjIS8
+         fCryS9hzBDTQPdiKkS36D0dPWlX2H650BJYt4Pg9aH5R8w6ylhzk+8mEh1X9R+qB/p5n
+         L+rNezztiOihrwKGOVZJqYm5IxR0OHZOkAlGjy9xr66MUyc3NHoxLhiMOPc7iUaEat+J
+         x/SQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797971900; x=1798576700;
-        h=content-type:mime-version:references:in-reply-to:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=OeXPetyfwWU1U0bhdvX9jWqPCSyteARdK8op8WBftY8=;
-        b=mk0qSoTJ6xKjCgzFsoM0HRAqw03x9CykyH3N6X1TAsvL3/EtGbI6VR0f4NSLk5CgsW
-         3m77s7kwziEMtPEv/WRAoBaPUrj5R6hMxFJW8XQMMXT/ihgysCalKahnbWHTaElEnsak
-         /z4e4XmkxfohpfVOIngebUXqYZeCcFxlFGD6DA4iVSE0h/cq9GhT4oiYsnAQ1aCnubbt
-         HCXSmYqjxB0rHrVPjjQzlbBBjGDuzNVWw0cbGReNQnsow4K731Ozi6kK0dvZKzzjACvk
-         IMLp+1K1VqTWjfpKi9mBs4ypqGP+U6aUG7Z5fXGgQDtN7xfziCu+5IDM10IuohiqQGZX
-         73Xg==
-X-Forwarded-Encrypted: i=1; AL+hErFG9QLwR6mh4lxmEkEvBIG1Jz8wSf3bY4sZDNcNyR1p5aDBu0pUNh+tq34RTg+lwjhz8eIGulaQIg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH2/sFscE6PF+sSVDGxTv6jksbBIyVVKOc1cAwdThFBTbj21INY
-	x92KLujg0mkWWbUlH29K9ab8jd3sy3gRjh14lPVoPQOr1bMa2qhQIkVh
-X-Gm-Gg: AZFdTZfsCVV9brpueP3G4OlFh0C6hBXhxVXhd7HRzYmdlS/DKbumjF2QSHdQlqhxQ+b
-	yxGIETm4sT5ofIawgN7hwqbBSf8PTxu7x02y3mxNFidDQtb02guQsLkwZcxcpq7SXJK/tRkahoE
-	Ctf4PKVI9QMfSYqjwFCNb6VVGJ3Jkkpx9/WVLAtcBYoANmKIVzfOfSUvdBneX2a/eV7uD/rATTX
-	DDfnYsH32FNwB75bS38wEIjwclDtVMi8/Mpfoym7kx4Enb8r2KRyu27WuXGxMp74B3F1+5PJXPK
-	zF0qOjD3alPUKcGAGLJrri+G3kA2mfLDnMARDRk7MFZTzcOkDKej70Lk1aK3kJqPKA6Jbnny+Sv
-	1Y2GiH8SW925tLyVMogAjok6/HCDQBOud8N0oQy3tHrTkgw3yh16+GcroUivgbqhH5/gTeAOT0C
-	fI3frqUdVOBfIAXj+WxwnpXpFrg8V4f5IAhVIaB3DPN+Ny/r4mDp7sJPCPI4g2E76kDqq10QQPt
-	26BKMQmVu0ns9y9q+OUSXY6gb2AJ39B9d3g6qGwtDLwjBJiNo4ZeLL3xc3o5lEBwgpQLYfiFSP4
-	PiCax2NRGOBUj9foH729xeoK5Ug5RTipOJfKFGoaCcayNRD424RBUvJt1ewI
-X-Received: by 2002:a05:7300:dc05:b0:38a:91d3:1ccd with SMTP id 5a478bee46e88-38b182066a6mr4837207eec.5.1797971900262;
-        Tue, 22 Dec 2026 12:38:20 -0800 (PST)
-Received: from strix.localnet ([197.250.83.30])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d032063cdsm4025860eec.29.2026.12.22.12.38.12
+        d=1e100.net; s=20260707; t=1797973585; x=1798578385;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nvLN5dcTVTUaAauWmT3WkkmwY/NHDpGMaXgkJDIJhtw=;
+        b=TckhnIg39nru0utxRgsL3T+GbyQOdh+gEH1OvJ2izmAuWGXvnQ2skTUkabxoiD1uTk
+         cxs4c1tlgwZI6kzWuP4OjL8wdn9WlkqKdTAqRx2QdxNeojvjzP2uIORhT5p2U/bm7R8j
+         pbiW2opqPwOKO3Mxp9A8XpMKNa0JMjCSSsWGD34381p12LgLMhTefQxmVZBZhT8jj+R2
+         g9rkw0vCX9zbla7+U8bivg7tctnGWKIQg40PuNbT0ZSjrK8eLwtU6Nf4UGkC0YBqAyq+
+         9DMwb1pNxLoLm3GWWY3mhTpHnRfBQLNCd69HuTPrdgE7P2tNxHfgRyY9xzDAfVGvUlCP
+         m+nA==
+X-Forwarded-Encrypted: i=1; AL+hErGC5vfgAXFxZw/on4P9YMeCHlaQuZNFQDrHiiOp0HwTnZExEiO2fvVUPTH/0R4DCAkGJcwZu5GI8A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGDlwTLz4LIG8JgGxcjF8hLJRo/bVqPazNfhnIGUJHGWLMVnJwK
+	ggMjLtJWMl1ahnplmsteGi0GJZ03Ogj89Vc4BL0WN1H5ctTg+XU8mCE=
+X-Gm-Gg: AZFdTZd53uU9nz7zrKx6xUBS0VKoHmE0CQmZLvK8QnQqPdTjwpC5pZzobqqgQK+uTtj
+	N38tZOfwuGYOVTNKzwklhr19jl5nhZxhYgMRxt6bP5LGJNPSiq4M/pM0XaxRVhqdeE66GUB4h2b
+	B6jYHkovXABafu2EUmAgoZwcuXgngUFyNqUDUOQg/3mssGCMbw+QCh5XkQRucgGkUIRuhJGrdjV
+	QmApCHKHTNjuJA+pYBUlTO5GBc6rcCUScV5uYADxtdmoLkQR7BC5YoEKI50RDa06ci9lKUdQHf7
+	mMRYyELQHzjPtL45jkISlmh6hdsVRMYNr8yF5rwR8O6JyzG2eXhogQg4dcbOv6BYAsCv0un3Fc4
+	dynBw8QT7FUYMSn3EQwOGtVJp26lAuoVU5HTHKz22ybrYX/cpJMVv8MnS1NuVfyDs7FNVKHNFte
+	JuktOKSJpevpzdW75a7gIKrg3IcN0GaolX8fIYGu6NaqqddAZFUYPKjnN3LXjEztAXVwbsj/yKX
+	DK9jrRnCs6MY8rHJO3nPf/Fyc8jRikyNJzqLfR+YS5aazGvsIrWJGuZtFpR0nqEQ2seBMVGibLQ
+	Gl+EzQTtlA8YP3Kvgk24ixNzsW+zh0sRGgIpNNHKMsu2meKD6By9z3hKIv2p+GoGRCzEUXjBzXu
+	k+eJkhOR7PUOYhIM5V9hewn/o7IMQTlYLRf48XreuWeTdtbGvW0ztcYCLp90ilzq2BI8AgxA0ej
+	qqt6sbinGuSGr5TWm5DpWL6nlzOPjUYA==
+X-Received: by 2002:a5d:64cf:0:b0:4f1:37a2:cc9 with SMTP id ffacd0b85a97d-4f137a20f24mr4692858f8f.36.1797973585277;
+        Tue, 22 Dec 2026 13:06:25 -0800 (PST)
+Received: from sulf.tail786eaf.ts.net ([2a02:2455:84a1:4000:c7b0:efc6:e7b2:75aa])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efef94c775sm13251171f8f.31.2026.12.22.13.06.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:38:19 -0800 (PST)
-From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
-To: Yixun Lan <dlan@kernel.org>
-Cc: Ulf Hansson <ulfh@kernel.org>, Paul Walmsley <pjw@kernel.org>,
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
- Alexandre Ghiti <alex@ghiti.fr>,
- Troy Mitchell <troy.mitchell@linux.spacemit.com>, spacemit@lists.linux.dev,
- Icenowy Zheng <uwu@icenowy.me>, linux-pm@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org
-Subject:
- Re: [PATCH] pmdomain: core: connect consumer with supplier via device link
-Date: Tue, 22 Dec 2026 23:37:17 +0300
-Message-ID: <KgtHsmsyQfqP7RAnBwXyoQ@gmail.com>
-In-Reply-To: <20261209065644-GKB92780@kernel.org>
-References:
- <20261112-01-pm-device-link-v1-1-8932e0862378@kernel.org>
- <GeX11p9TRk6WFUNHgqnoWg@gmail.com> <20261209065644-GKB92780@kernel.org>
+        Tue, 22 Dec 2026 13:06:24 -0800 (PST)
+From: Daniel Betz <dnlbtz@gmail.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+	linux-pci@vger.kernel.org
+Cc: Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Arend van Spriel <arend.vanspriel@broadcom.com>,
+	linux-pm@vger.kernel.org,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] PCI: Have Apple firmware power off the BCM43602 Wi-Fi in D3
+Date: Tue, 22 Dec 2026 22:03:06 +0100
+Message-ID: <20261222210502.1191624-1-dnlbtz@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -103,127 +107,126 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPartWn3SnbMFQDC1_4AzPs3wKQ";
- micalg="pgp-sha256"; protocol="application/pgp-signature"
+Content-Transfer-Encoding: 8bit
 
---nextPartWn3SnbMFQDC1_4AzPs3wKQ
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
-From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
-To: Yixun Lan <dlan@kernel.org>
-Date: Tue, 22 Dec 2026 23:37:17 +0300
-Message-ID: <KgtHsmsyQfqP7RAnBwXyoQ@gmail.com>
-In-Reply-To: <20261209065644-GKB92780@kernel.org>
-MIME-Version: 1.0
+On Apple machines the _PS3 and _PS0 methods of the Wi-Fi's root port
+take one of two paths, chosen by an ACPI variable that the Wi-Fi
+device's method PDEN sets. Linux never calls PDEN, so the variable
+stays 0: _PS3 then only asserts PERST#, and _PS0 releases it and
+returns after 100 ms without waiting for the link. PERST# alone
+resets the PCIe core of the BCM43602 while the rest of the chip runs
+on, and the chip does not always come back from S3 or s2idle. Either
+its config space reads all ones, or config space answers and every
+memory read ends in a Completer Abort, and brcmfmac's commands time
+out. The PCI core then saves the all-ones config space at the next
+suspend and restores it, so the Wi-Fi stays gone until a restart:
 
-Hi Yixun,
+  brcmfmac 0000:03:00.0: Unable to change power state from D3cold to D0, device inaccessible
+  brcmfmac: brcmf_chip_recognition: MMIO read failed: 0xffffffff
+  brcmfmac: brcmf_pcie_probe: failed 14e4:43ba
 
-My apologies for the late reply. I didn't notice the Email even though I wa=
-s=20
-CC'ed :-( .
+With the variable 1, _PS3 disables the link, waits for it to go down,
+asserts PERST# and cuts the chip's power; _PS0 restores the power and
+waits up to 1 s for the link and the vendor ID, trying five times.
+macOS sets it each time its Wi-Fi driver starts
+(AirPort_BrcmNIC::enableTruePowerOffIfSupported()), and the BCM43602
+is not on that function's list of exceptions.
 
-Am Mittwoch, 9. Dezember 2026, 09:56:44 Ostafrikanische Zeit schrieb Yixun=
-=20
-Lan:
-> Hi Stefan,
->=20
-> On 22:33 Tue 01 Dec     , Stefan D=C3=B6singer wrote:
-> > Hi,
-> >=20
-> > Am Donnerstag, 12. November 2026, 10:45:43 Ostafrikanische Zeit schrieb
-> > Yixun>=20
-> > Lan:
-> > > Connect downstream Power Domain consumer with the supplier through
-> > > the device link API, So when the pmdomain driver is unloaded or
-> > > unbinded,
-> > > the consumer can be automatically notified and purged gracefully.
-> >=20
-> > I ran into the same issue with the zx297520v3 pmdomain driver I submitt=
-ed
-> > [0].
-> No, it's not the same issue..
->=20
-> The problem I'm facing is the pmdomain act as a provider and the other
-> devices, like GPU, Display as consumer. While your case here is
-> parent/child relationship, the pmdomain act as a consumer..
+Call PDEN(1) from a final fixup. The variable is part of the ACPI
+namespace, which the kernel keeps over S3, s2idle and hibernation,
+and only PDEN writes it, so once per enumeration is enough. PDEN only
+chooses what the root port's _PS3 and _PS0 do, and the PCI core calls
+both in s2idle as in S3. So unlike the methods of the Thunderbolt
+quirk, which commit 4694ae373dc2 ("PCI: Leave Apple Thunderbolt
+controllers on for s2idle or standby") limits to suspend via the
+firmware, PDEN(1) needs no check for pm_suspend_via_firmware().
+The fixup runs only on Apple machines, for a device with Apple's
+subsystem vendor ID whose ACPI node has a PDEN method.
 
-That's the same issue here: pmdomain is an MFD child and acts as a provider=
-=20
-for USB. My pmdomain is not a consumer of another pmdomain
+Tested on a MacBookPro14,3 with CachyOS's 7.4.0 and this patch,
+charger in, brcmfmac loaded: the chip came back from 20 of 20 S3
+cycles and 20 of 20 s2idle cycles (amdgpu not loaded for the s2idle
+cycles). In each the root port reported the link going down, and
+brcmfmac loaded the chip's firmware again at the resume. With
+brcmfmac unloaded and runtime PM allowed for the chip, the root port
+went to D3hot at runtime and the link went down, and the chip came
+back with brcmfmac loaded again in 5 of 5 rounds. Without PDEN(1)
+the same machine on 7.3.7 lost the chip in 5 of over 100 S3 cycles
+with brcmfmac loaded, and in 3 of 3 s2idle cycles with brcmfmac
+unloaded.
 
-> Stefan, can you confirm that the patch I submitted here will _NOT_
-> solve your problem, I think it's two different issues.
+Signed-off-by: Daniel Betz <dnlbtz@gmail.com>
+---
+ arch/x86/pci/fixup.c | 45 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
 
-Your patch fixes the issue: With your patch, when I unbind the MFD child fr=
-om=20
-the pm domain driver, the USB consumer gets unbound too. Without your patch=
-,=20
-everything seem normal, but the USB controller has a dangling pointer,=20
-resulting in a kernel panic:
-
-root@OpenWrt:/sys/bus/platform/drivers/zx297520v3-power-domain# echo=20
-zx297520v3-
-socsys-power.4.auto > unbind=20
-root@OpenWrt:/sys/bus/platform/drivers/zx297520v3-power-domain# [  287.4849=
-64]=20
-PM: genpd_remove: unable to remove usb
-
-root@OpenWrt:/sys/bus/platform/drivers/zx297520v3-power-domain# cd ..
-root@OpenWrt:/sys/bus/platform/drivers# cd dwc2/
-root@OpenWrt:/sys/bus/platform/drivers/dwc2# ls
-1500000.usb  bind         module       uevent       unbind
-root@OpenWrt:/sys/bus/platform/drivers/dwc2# echo 1500000.usb > unbind=20
-[  306.997591] 8<--- cut here ---
-[  306.997614] Unable to handle kernel NULL pointer dereference at virtual=
-=20
-address 00000001 when read
-[  306.997626] [00000001] *pgd=3D21ca4835, *pte=3D00000000, *ppte=3D00000000
-[  306.997656] Internal error: Oops: 17 [#1] ARM
-
-With your patch:
-root@OpenWrt:/sys/bus/platform/drivers/zx297520v3-power-domain# echo=20
-zx297520v3-
-socsys-power.4.auto > unbind=20
-[  561.127383] nfs: server 192.168.5.4 not responding, still trying
-[  561.127607] nfs: server 192.168.5.4 not responding, still trying
-[  579.367333] nfs: server 192.168.5.4 not responding, still trying
-
-The device chain gets unwound correctly: USB gets unbound, then the pm doma=
-in=20
-driver, and genpd_remove doesn't complain.
-
-The device de facto crashes because I booted it via nfsroot through the USB=
-=20
-network connection. But the pmdomain provider/consumer relation worked=20
-correctly.
-
-Cheers,
-Stefan
-
---nextPartWn3SnbMFQDC1_4AzPs3wKQ
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part.
-Content-Transfer-Encoding: 7Bit
-
------BEGIN PGP SIGNATURE-----
-
-iQJPBAABCAA5FiEEQxb0tqoFWyeVMl1sPRO8yFRPGiIFAmsq330bFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMiwyAAoJED0TvMhUTxoiMQ0P/A5OwWXl3u8GZg57WQc1
-paiQAzNd9mb7LGSTEIda4IEsAAzw6CoQxMPoaP/3aYOB7aetwQFkh3CNIkja+4k9
-Y+rY0AUq7/onoYYg3ODAeR8j7dqiuYFmnt0O+qc4qfyaztekARPkN66ExMsz+04h
-vbr3Qq2ty/MOWFrGbv/Uu16mudLxD2cWLAzsvqiX03Jh8XLHRJnQq73dTJ/kZakq
-dyyIgWnx58wgA+PBeZOJpa7kR2N7IrumHgYYhbxcM0uiW6JIuG8zu/7yH4lzWxKJ
-rUzctb55Ucbugy8p5bXrmTTlrXmr+yeEuH+Pv491hqS0jWkIPBMGhTOGnaQ2AtuT
-8YRLSozPTPSVOBAk00LSP2z4QRD1OEibgapAmc2R8wEVCYtbVtD7VUq2LERgXWBI
-Qv/vY7cBvnpJTguz3Vv0HUJpmNWAXQYSjJlBNr8Wndir0mMDMLgbq7e3VThG2y/m
-7cCSjM8Tx6/l/5G3LF8omPWuK0UuSDk2mnukWzhZKVeJYq8l4KqqNoE7BedOMo7/
-9YcGr36+zVZ9wshvhchtLXKjGHSZ7b1h48WX61o+CaptmaNjUP+TR2zcG9G1E8Vt
-/gt/VosjxqjsUqH3dxbl5rpeNjrHYZRqDXrP3gKGM5U3zE2jg9PXQLPzsL4ZEIHs
-bTNCb8g+cSywaXhapiwDPwe4
-=61/R
------END PGP SIGNATURE-----
-
---nextPartWn3SnbMFQDC1_4AzPs3wKQ--
-
-
+diff --git a/arch/x86/pci/fixup.c b/arch/x86/pci/fixup.c
+index eb3703e..1a5a582 100644
+--- a/arch/x86/pci/fixup.c
++++ b/arch/x86/pci/fixup.c
+@@ -3,10 +3,12 @@
+  * Exceptions for specific devices. Usually work-arounds for fatal design flaws.
+  */
+ 
++#include <linux/acpi.h>
+ #include <linux/bitfield.h>
+ #include <linux/delay.h>
+ #include <linux/dmi.h>
+ #include <linux/pci.h>
++#include <linux/platform_data/x86/apple.h>
+ #include <linux/suspend.h>
+ #include <linux/vgaarb.h>
+ #include <asm/amd/node.h>
+@@ -678,6 +680,49 @@ static void quirk_apple_mbp_poweroff(struct pci_dev *pdev)
+ }
+ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x8c10, quirk_apple_mbp_poweroff);
+ 
++#ifdef CONFIG_ACPI
++/*
++ * Apple: let the firmware cut the power of the BCM43602 Wi-Fi in D3.
++ *
++ * The _PS3 and _PS0 methods of the Wi-Fi's root port act on an ACPI
++ * variable that the Wi-Fi device's method PDEN sets. With it 0, the
++ * default, _PS3 only asserts PERST#, which resets the PCIe core of the
++ * BCM43602 while the rest of the chip runs on, and _PS0 releases PERST#
++ * without waiting for the link. The chip then does not always come back
++ * from S3 or s2idle. With it 1, _PS3 takes the link down and cuts the
++ * chip's power, and _PS0 restores the power and waits for the link and
++ * the vendor ID. macOS calls PDEN(1) each time its Wi-Fi driver starts.
++ *
++ * The variable lives in the ACPI namespace, which the kernel keeps over
++ * S3, s2idle and hibernation, so setting it once at enumeration is
++ * enough. Only Apple's own BCM43602 has a PDEN method.
++ */
++static void quirk_apple_wifi_power_off(struct pci_dev *dev)
++{
++	acpi_handle handle;
++	acpi_status status;
++
++	if (!x86_apple_machine)
++		return;
++	if (dev->subsystem_vendor != PCI_VENDOR_ID_APPLE)
++		return;
++
++	handle = ACPI_HANDLE(&dev->dev);
++	if (!handle || !acpi_has_method(handle, "PDEN"))
++		return;
++
++	status = acpi_execute_simple_method(handle, "PDEN", 1);
++	if (ACPI_FAILURE(status)) {
++		pci_warn(dev, "PDEN(1) failed: %s\n",
++			 acpi_format_exception(status));
++		return;
++	}
++	pci_info(dev, "quirk: power cut in D3 enabled\n");
++}
++DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_BROADCOM, 0x43ba,	/* BCM43602 */
++			quirk_apple_wifi_power_off);
++#endif
++
+ /*
+  * VMD-enabled root ports will change the source ID for all messages
+  * to the VMD device. Rather than doing device matching with the source
+-- 
+2.43.0
 
