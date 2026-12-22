@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797951579;
-	b=4y4MlVbb8Z2M1s8TII6RX/A4apynwhcaa6bO4KsbFbfcklpYLSFW6TaZLySQ4lCmUezh
-	 uHKDFvmxqCOXsSKG2srgBZXtqhIKKsQo7eTYbVRBEsgSuAnukYGcF/VnDQqVUNRRpupXd
-	 iRh64QJZQMgzqlHiyJeS7PaF3ZWf1DsRcmygLsVAWt1ct/LaFliGN1k718sVNk9orDa9X
-	 7uv22eiFjYUEpUp9pmx+j6l2Rt/cIRz/3WCoGVhhdlpvPjtevs4lvf1v0YIr/Pa5jFWGm
-	 301O+jKUCZhjktzX6vxQ+7QlMOAyai26TeNHyiiTlntCZcByi+a/B7gyhd9nHew8PRA==
+	t=1797951695;
+	b=RiN5EeHo29IIvJzsGhbAilMQC8KuyVBYgBAu6h9Ot7zgvhj5w8uwwvfJcuFy7QiR136Y
+	 FxvH2RdjRp3CaY1XYNcncUF9esAcDFiIAtM0JGyKfSNyn01dMC/BnzTuhetBmsO3YvY6k
+	 Lqem2YV59aoMZNFpP5MPxR9wrXCMiA+6JhkdGBps1JoEkIKIHMyEYIM52zZ+1QGPEl+PP
+	 fydCJ6E7MG87NZtYBRgzBd+y+PB64Rv1+zUGGVdD+F7MX0E1cVPs3EN2EtSPupsFR6KCK
+	 Qp75OlQIwoNOMlbycvfIqTxUMjl5pA2IUClEEqMkOm1rgZFwV4RwjorHw/feu9QAskg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797951579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797951695;
 	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
 	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
 	 In-Reply-To;
-	bh=5dFWMiBeHja29aNWTrZRCzZH4z9fWDK37sidsbYlGt0=;
-	b=pVWVkx802ek4NyhGvKiCvcloPwKhOABLEVndHxqSltRDOOghyJGBvnvx4vcvRAzanYCM
-	 XaEt+LwEbO3uesHtX2RMlQw9IsIuG8poEK45e9QGkfMOzcFjG0kXPMwHLedVNw87WCPGq
-	 jbetCFfXS1M+1OZRz33NlJn2PPRD5WRnPGw6Gytua09eLU9acUyC2T1e4nraezEC/mR1R
-	 7XplZ7Z+81IB4EX2c9Y84k0mCDL6pabTZ4eixEnVvmll/4imdUrti87GyeR+C9qeR1pg5
-	 J0XwbjlyB+TuPsDzDoWN9f5lUyXzEEmIVQkVnWnKr5IWf1eBKW3429HZNdDbGbGo7Rw==
+	bh=2+ltXq6A2C/4pd/na/MM9ANbScEm+AgcGmZ2UEyGH4s=;
+	b=GIDrDxmvNMHe9gTzVww1uKLqXZtU7pWhsjiuZrOmt0+fwwmeTV9/4PXeFohGqDWpOasz
+	 s5L8489d+6kXK5B8FZbP3QcXYR5VQaDifozaUkrG4Ikplke3LMY/qO0Kbfe1KnvtZkpor
+	 ewg0OL2YsgEXI2dsJGHUsMd+T5GtIaCg5rKeyJ/aV9OqiP7PR3+rfdxawq9d/tkS1GJ89
+	 exgjYOhW8K8ohsB6j5G0MC2zmoE3Yir2alaQhlhUHDo2U3m6jGF20Z0Xo/LJoeih4GVco
+	 9A/gNpFORiegXO1Z2IxR57R2gSO9ZOYGWBPdmkorTtBfMCWJueeDVvCTu+AbiXeATUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WwQRwpNt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+iCwXgh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 979F5606A336;
-	Tue, 22 Dec 2026 14:59:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB599606A31A;
+	Tue, 22 Dec 2026 15:01:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WwQRwpNt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 796121F000D9;
-	Tue, 22 Dec 2026 14:59:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+iCwXgh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD5D71F000D9;
+	Tue, 22 Dec 2026 15:01:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797951579;
-	bh=5dFWMiBeHja29aNWTrZRCzZH4z9fWDK37sidsbYlGt0=;
+	s=k20260515; t=1797951694;
+	bh=2+ltXq6A2C/4pd/na/MM9ANbScEm+AgcGmZ2UEyGH4s=;
 	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=WwQRwpNtlPP9tJNjqlTQQlEa6hobAXXcqdGG/+2Ql8K1nmlS2C8UqR1rCs/SwTUtZ
-	 HcL/Y0QyCeM7KpBEYwa5U2NeHdJW7I8t8fuwiYlURkkxqTrixbphubDp1iG9H15yWF
-	 DsaBlrx3LykapcVBCNBj9xnWS3LKkz737CixJZvwz3rHCUxE1E7cKFt7ipG+2ZFJyK
-	 8rOfZw2uKbcrlgFRV81caKUNzUr3buEE62koakFZ+QgvGuhG7Nxq8d0i5W484BE6+Q
-	 nd+eutz13OBAq6iw/ead/XqHwBksDwOY1miMzCdzEWpP7yJolqAj53dUmh4ZWckA7T
-	 PJp+2efCmjK+A==
+	b=G+iCwXghMTufGRfs0S8wtuPUt3RHvzWn5G+s45WHpcAW33dUd/UM6R2bjqv5P44D3
+	 L2klP8oKJ8C26r03XCUliSD05wB0kkXp0BObs8ao1CLAZ+OIX6UWSWArk/UKKx4bVL
+	 ktpiPx9sqzyA6D4xb1SzVmN8oP97DHHDsFViZJuE/7UwU7pBloZfqHro30Xa4Hk/cx
+	 vDemSAg3G23s+9CHEuQGXvqVCRDqOz2Iq2d/eOUdiSemvjaMle1KH2z+ost31WSUJX
+	 MaxYeAnIyXkN9814ntRLTBrgOkhlmr1c1BfrTTNX2Zpli98retSuS7+YqYxbvwvBWU
+	 chH1sQmorCdwA==
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -51,9 +51,9 @@ Precedence: list
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 15:59:30 +0100
-Message-Id: <DNRCN11S77EA.3TPVIOBTSCFFD@kernel.org>
-Subject: Re: [PATCH v4 1/9] clk: implement sync_state support
+Date: Tue, 22 Dec 2026 16:01:27 +0100
+Message-Id: <DNRCOINO3PEC.3J7Y36N0X3RIQ@kernel.org>
+Subject: Re: [PATCH v4 2/9] pmdomain: core: export genpd_sync_state()
 Cc: "Ulf Hansson" <ulfh@kernel.org>, "Rafael J. Wysocki"
  <rafael@kernel.org>, "Georgi Djakov" <djakov@kernel.org>, "Stephen Boyd"
  <sboyd@kernel.org>, "Jerome Brunet" <jbrunet+clk@baylibre.com>, "Russell
@@ -73,21 +73,18 @@ Cc: "Ulf Hansson" <ulfh@kernel.org>, "Rafael J. Wysocki"
  <linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
  <driver-core@lists.linux.dev>, <linux-arm-msm@vger.kernel.org>,
  <imx@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
- <linux-mediatek@lists.infradead.org>, <linux-samsung-soc@vger.kernel.org>,
- "Alexandre Mergnat" <amergnat@baylibre.com>, "Jens Glathe"
- <jens.glathe@oldschoolsolutions.biz>, "Neil Armstrong"
- <neil.armstrong@linaro.org>, "Xuyang Dong" <dongxuyang@eswincomputing.com>
+ <linux-mediatek@lists.infradead.org>, <linux-samsung-soc@vger.kernel.org>
 To: "Brian Masney" <bmasney@redhat.com>
 From: "Danilo Krummrich" <dakr@kernel.org>
 References: <20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com>
- <20261206-clk-sync-state-v4-1-5990a685ecc6@redhat.com>
-In-Reply-To: <20261206-clk-sync-state-v4-1-5990a685ecc6@redhat.com>
+ <20261206-clk-sync-state-v4-2-5990a685ecc6@redhat.com>
+In-Reply-To: <20261206-clk-sync-state-v4-2-5990a685ecc6@redhat.com>
 
 On Mon Dec 7, 2026 at 2:49 AM CET, Brian Masney wrote:
-> +void clk_sync_state(struct device *dev)
-> +{
-> +	__clk_disable_unused(dev);
-> +}
-> +EXPORT_SYMBOL_GPL(clk_sync_state);
+> +void genpd_sync_state(struct device *dev)
+>  {
+>  	return of_genpd_sync_state(dev->of_node);
+>  }
+> +EXPORT_SYMBOL_GPL(genpd_sync_state);
 
-Does this need to be exported? AFAICS it is only used by driver core code.
+Same here, do we really need to export it?
