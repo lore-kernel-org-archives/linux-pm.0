@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797911974;
-	b=FsBUiy5Nt9oWkpOgcPPOa37ytxUqkd+JZKIXM1RIizjwGH2GjiXjJaA7G+6QFb3sNEAT
-	 8cMAYFPOFU/82oKeBy8FRekt1cmkURrexPTxnBLLq9F0HnKdyjb/4T0baj8wnU/M5Hvo5
-	 qBwgzRedOagM6MfFxfsLJDaZJs4oZz/0joEZRdwUMvnJiQodPsd5fKJEaApl0fvIYWJX0
-	 b4FYdmYmA5BAmlLl9a/zGQU7RGLeYanEfkvDbzULL7O2/jPXa+j4dvrrsh1BysZi3RXEo
-	 d+ktDPw47fMgHWKe4CLQgkjSPs3hvgEB6fyP+etlphJZxgXEJMxZ15BUJT7M0+l/vsA==
+	t=1797911975;
+	b=jbpJ4q/+3nSUEmnN0CEkWmYOBgMbMyYaDKTZt9XQCasaZcwU0whlsyPXvTtWGXU3gacj
+	 GocBqE3jZhjUCta2y045f6FZPYNYbXU8+B3FN+BGjtPbsnNzQXgF6djPASY9bS850ChoF
+	 Sv9eDSc8LmPPGEfovDc4lyzp77et1Y6Y+ZDsPsXBZldKDMBoInIseP3uf/a9pTvJKB4Xe
+	 sMQKK9HbZ6OAZ59GybhNYIiM3RAe57dltLS8vY5QEbRCFheW/dQ+wghjQS2r42zcABQbk
+	 gHw4GRkVT7coo+KRqHc9+jAT0Dd5vFwP7Dk0mc4ga2JphOn0Yi+e0wGcjhtYPIFz5Qw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797911974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797911975;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=BH8m5AIAbl8udwnhNhnq8BMv4yIKuc1c/nfGLLNmnlg=;
-	b=ZPQ6kxP1ASlEOCoPfoDRsBp/jz0b+Bq8FkBUtiDX8JYnYPQ8b1q2QwuW/1GUtJbd+SH5
-	 z/+M4TYQu0NvoM1C69gwDS8INVXldb3jBc9cdTUsrkUUJhevmIyx+95IYVG2DAbHM/lbA
-	 msdelTSGLRACh+8P524G68tnlJYkq+sf71EKEu1L1dwx4Us0EsByUEHFT4IOBODGWwTS6
-	 CbKiLveVM1dPW5sGSjqpZz0Y6YMLN/IXXFLaSxd0RujH7z17X5XXFNnLieU6QMADwGX5z
-	 AaqPyznuqdGBxzRFriePWarkcuN7j+MXDC+ZUJHkVYG/Gm48Dt78xtH3W0X8Q3g2WMA==
+	bh=WN8AovBhAYAqR2GOxzyCXPKNEZDhBWgMdOXV/juRcII=;
+	b=SGogOJn8P1JxCykCTvxBLJjud1B+DIXx+M8haPPZLDQMf+FLJ2wfqnoO6stEMbMCiPVT
+	 4Dop76FRdkrBkSRy3mCPbXaKjIgAoePP8AuD7oG6U/AnfS/FG1x5TZla+K5FLu4/vNPIL
+	 P/xL1zLl8DwTr1o33htQVLs9RPgOrM+4OaNqqEZpPPWW5eHcEwCgNwbpa7XW1b0MS4LTy
+	 qGBanhqbVKebGnfoWYXrMO6+k6ypXEqx2kEh14tAOEWOoP0cGzw+BrDB8ZXV6gzI740bP
+	 Ia8b/yhzpCYgfn0QGBVUlDqtUAp+yyub7DNpVjxzYvKNdnQWpUyIW0h2oHzQLXGl1nA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=inferno0230.in;
 	spf=pass smtp.mailfrom=inferno0230.in;
-	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b="LvF/LOLJ";
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=HuLEmqwx;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
 Received: from sender-of-o51.zoho.in (sender-of-o51.zoho.in [103.117.158.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88F94606A336;
-	Tue, 22 Dec 2026 03:59:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88F94606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E21606A33A;
+	Tue, 22 Dec 2026 03:59:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54E21606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=LvF/LOLJ
-ARC-Seal: i=1; a=rsa-sha256; t=1797911901; cv=none; 
+	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=HuLEmqwx
+ARC-Seal: i=1; a=rsa-sha256; t=1797911907; cv=none; 
 	d=zohomail.in; s=zohoarc; 
-	b=GtNq+4yc4/oGB33AIqa/GgaI/s94sETThJo62dzXFZdxRh3vuTawRRNUQx9/gWqb9meobUTTuCoNX9sLL6lmX5KVJv+u+UW6M07xfl7zmTvKtZSp/hthq+HOgPLrKVpe7TZ1pUDGr2YYUI4fW/Yap2+0xlGgmvcc7DoR6Td9xLk=
+	b=WA6NcgyUk1BoKtoNh3nQFk3uQ8PJvaaA3E/wTVKup3B9fxPBj2gZm8m7AVnQRKOrQGOzZe1rvC53+AVbkvli87TrWG7c44FVWgFrnzJ6QcqH8RryT0Bc+6/GDwewwmNWH37ufvy20NMQugBR/0gvXpSnpu1cevFavrk+ynbi5TI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1797911901; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=BH8m5AIAbl8udwnhNhnq8BMv4yIKuc1c/nfGLLNmnlg=; 
-	b=JuGvLWL3j5CLHTJg/AFY4+DF/FxocW6BTxZwSjSZSm6p0HMpEgABc3hGWZarIe9hmPZ8uY30R5gx2NMGD6+Ij0eC61zdi/Mkb/8hCtzuD/toVLOfYUnuY0p7eLJ3qZ0/WHzvECKoHYTAasvjVgItSRr401d7FHsDgxCZluk+F2o=
+	t=1797911907; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=WN8AovBhAYAqR2GOxzyCXPKNEZDhBWgMdOXV/juRcII=; 
+	b=FPspW44EGy3z09kgreZHxsRgth8BzS0weZxdI7buhXZfCLfFTMP/ClGB6mHKu5h4yF3SqviSsasX236I0C0KMYXIYlTuO9oBhrR/UECeskhlfsYY1hSGK1ZGY37XP4Pavi9ScGggGbeQc++vFs/rgi+GxynHuH6DHjmBQWTSuy0=
 ARC-Authentication-Results: i=1; mx.zohomail.in;
 	dkim=pass  header.i=inferno0230.in;
 	spf=pass  smtp.mailfrom=mail@inferno0230.in;
 	dmarc=pass header.from=<mail@inferno0230.in>
-DKIM-Signature: a=rsa-sha256; b=LvF/LOLJ8B7qk75ptUGy7RO/f9FqNIG4lqOAXsNENNWGhXQbdNpd+DdTLjduzt4UtwWy7stHG7Ok3B0xOciV5DJYvMcdoCWt0IFRt2WA4zkyeObHvacgOzZswzrZiVmdQuEKXYjR+w7kd8KqbHjvlFB/lvJyAtMmX5L+QRy7iPU=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=BH8m5AIAbl8udwnhNhnq8BMv4yIKuc1c/nfGLLNmnlg=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1797911900308841.3686799093442;
-	Tue, 22 Dec 2026 09:28:20 +0530 (IST)
+DKIM-Signature: a=rsa-sha256; b=HuLEmqwxJKKDPq76dn+2+9gMYtHTT8h/QR5tol2QpDSv+klxUdtWKrHUdpyDP3QT6mXaf7bEm9FL6/4yKbKugmfjF1jxyKTgViSEsb/trtMrApplSU5v+rSmcMFYlDzOfU6hySGOEYYDFq9GtjbKuU1/b8Z6Hmnv0yXSYL+A1Qw=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=WN8AovBhAYAqR2GOxzyCXPKNEZDhBWgMdOXV/juRcII=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797911905746306.9895378600497;
+	Tue, 22 Dec 2026 09:28:25 +0530 (IST)
 From: Aditya Choudhury <mail@inferno0230.in>
-Date: Tue, 22 Dec 2026 03:58:02 +0000
-Subject: [PATCH v4 02/21] soc: qcom: pd-mapper: Add support for Camano
+Date: Tue, 22 Dec 2026 03:58:05 +0000
+Subject: [PATCH v4 05/21] dt-bindings: qcom,pdc: document the Camano Power
+ Domain Controller
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -61,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-sm7550-soc-id-v1-v4-2-69333fbc3230@inferno0230.in>
+Message-Id: <20261222-sm7550-soc-id-v1-v4-5-69333fbc3230@inferno0230.in>
 References: <20261222-sm7550-soc-id-v1-v4-0-69333fbc3230@inferno0230.in>
 In-Reply-To: <20261222-sm7550-soc-id-v1-v4-0-69333fbc3230@inferno0230.in>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -91,38 +92,32 @@ Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
  linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, 
  linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org, 
  linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
- linux-mmc@vger.kernel.org, Abel Vesa <abel.vesa@oss.qualcomm.com>, 
+ linux-mmc@vger.kernel.org, 
  Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
- Andrei-Lucian Bogza <andreilucianbogza@gmail.com>, 
  Aditya Choudhury <mail@inferno0230.in>
 X-Mailer: b4 0.15.2
 X-ZohoMailClient: External
 
-Add support for the Qualcomm Camano SoC to the protection domain mapper.
+Document the Power Domain Controller on the Camano SoC.
 
-It has the same exact protection domain configuration as SM8550 SoC,
-so reuse that.
-
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
 Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Tested-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com> # Motorola Edge 50 Pro
 Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 ---
- drivers/soc/qcom/qcom_pd_mapper.c | 1 +
+ Documentation/devicetree/bindings/interrupt-controller/qcom,pdc.yaml | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/soc/qcom/qcom_pd_mapper.c b/drivers/soc/qcom/qcom_pd_mapper.c
-index 9e2e7c8cf943..b8027c92ddc1 100644
---- a/drivers/soc/qcom/qcom_pd_mapper.c
-+++ b/drivers/soc/qcom/qcom_pd_mapper.c
-@@ -650,6 +650,7 @@ static const struct of_device_id qcom_pdm_domains[] __maybe_unused = {
- 	{ .compatible = "qcom,apq8084", .data = NULL, },
- 	{ .compatible = "qcom,eliza", .data = sm8550_domains, },
- 	{ .compatible = "qcom,apq8096", .data = msm8996_domains, },
-+	{ .compatible = "qcom,camano", .data = sm8550_domains, },
- 	{ .compatible = "qcom,glymur", .data = glymur_domains, },
- 	{ .compatible = "qcom,hawi", .data = kaanapali_domains, },
- 	{ .compatible = "qcom,kaanapali", .data = kaanapali_domains, },
+diff --git a/Documentation/devicetree/bindings/interrupt-controller/qcom,pdc.yaml b/Documentation/devicetree/bindings/interrupt-controller/qcom,pdc.yaml
+index 8401d3b48e0f..95a01d37962b 100644
+--- a/Documentation/devicetree/bindings/interrupt-controller/qcom,pdc.yaml
++++ b/Documentation/devicetree/bindings/interrupt-controller/qcom,pdc.yaml
+@@ -26,6 +26,7 @@ properties:
+   compatible:
+     items:
+       - enum:
++          - qcom,camano-pdc
+           - qcom,eliza-pdc
+           - qcom,glymur-pdc
+           - qcom,hawi-pdc
 
 -- 
 2.56.1
