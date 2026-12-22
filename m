@@ -1,105 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797980729;
-	b=fGrqnwbjvLlwhnSRVl3u/npSQtYghNAbGJwykMW2jZ97UsOFyFe9BukZouT2DIn4a5mK
-	 nAXESkU59y2ZsbOMauQ6jzYHUqA/Hey6TvQU1MKPcHqKNE5o7j0kcFamg/yLzOMfyxEkS
-	 6h0ar4bzzVqIRNgYFqda+7zE+JBfysranr9XM+lHqsCrrG+izefHBDvXmAu0yZea1ppE5
-	 2LlTp59e+BN2qhepamqUjb2Vpj2xqNu7EkdgFGmglJT25f5SVKL4n5bAMElIxpnUizEjK
-	 dkwvqw0E3IlRIQysvy9wnAeT3G+hY5xi+pUYZK3yXGsb/N8M0z6cgdvqtlysNUo6+zg==
+	t=1797983251;
+	b=5cFHeFpN7ZCW3LNyln/xijPr+LLribrhiyIKoFEcGil+sq8fxeWQXWEkcSQ6fgKCIa1j
+	 F+fOAIS/GsIIAdG5hKqImB+q8zUujOgg0N3/ExaxDDFMlW/g2yBfiuLwhwHRIKU+mMAIR
+	 tny6sl8Fzoh2AWfbu4SXjZfxPetxrjpgcwTcU50gwWPe1M2Dn56nWTbWBpf+WThBaI0cI
+	 AhwBooaToRIGnf65fDNc8D3kdoFYq47MXbQY4gNOENWLT0lH/5v1msmIgxnyE4g76CJPS
+	 bGUIknn9manHDSuivgLP7eA0ATO3e3OKgsNqepIhx3gS+WlhWkjZDEwUODoJDP73tAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797980729;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797983251;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ICzuDNJkMD58Zbnqk40iYJ8yeggPPZc1hUQlZbCK1gU=;
-	b=Ak+D2ph8alqoCCyU80KSfstDRglw+8KvbcROiGeLRAsBYpsnEixAl/qY4EvJXF0YJgnl
-	 S5x73Nitjms9/vtkBl7BjjR7BuFmNWxW4AWdiE0JozKA46cLFUgRDZpcuiBwPEGAFiQ22
-	 pDP5OqrqCJGsrTxeV7S9jfA2EIxMC5QtiBfPL2J31do8WXRhALKlCoItvm+jIjyRjJuPO
-	 rKft1gLJZazIqupFlUnDx30XEsE9/FkBlGpnBUgPBfn9ip7WANgxyOI97kRy8eGhnyhzJ
-	 w+9Mg/xfcvjRD/5j3+BWRNXxdkYsPq93GB1vy89a2yQor26K9fNrzR/bPxo0oZMJNMw==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=h04dwl49W/raH+whBFjHNc5IZhu2Y56RcDelo++7lfI=;
+	b=161/rnKAYsSgJbf6cunrnHhPW8/gAbAoqtXpPk2GzWLaJbPsFmAu0yv4gMvjnxK6bmGw
+	 eFQJmaSU+UpnU+jpmmh2HIuPD56s/FsfsPsSzQz5Oji77yIbUb20Uf9d69Ix1Mj6rAVvo
+	 n5iqyaSW4lcolHG++7gFQ+eezsQRIQdNldVWyNYmYE/YcRxNrpSxbqCw1sISBNB4X8mkl
+	 WYzr7dYw4LoC39w998GbKrBNoiHIsd8Ql/v0XuXRpzQ2xMqwyMhDpg4pzxOy1jAAboGek
+	 cMlvshoTOWrxT63Cx72Atu15tYDJHBkNQh68ui1Sp7vsAwN1vb3u7net6hlvuxQogmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tle.id.au;
-	spf=none smtp.mailfrom=tle.id.au;
-	dkim=pass header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=Cf5EEryP;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZKl9Xu9i;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E799606A336
-	for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 23:05:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E799606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tle.id.au
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=tle.id.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 263FF606A339
+	for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 23:47:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 263FF606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=Cf5EEryP
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f738ca2b60so7054005ad.2
-        for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 15:05:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZKl9Xu9i
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bdd03bf9e9so926385e9.0
+        for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 15:47:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tle.id.au; s=google; t=1797980728; x=1798585528; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ICzuDNJkMD58Zbnqk40iYJ8yeggPPZc1hUQlZbCK1gU=;
-        b=Cf5EEryPZgR3jfFwYX2jGc+hN+uSls9zuqX82Og0MnnS0/vR+dkXEoZVfBg7i3reMl
-         nwu0lefIhd3hnY2h+5CTdUjALiqw4GRwFz44Hg741CAcEdu/oaPcsch01w5UzbW7sJ5C
-         GZ6QZL6fXwF5bjwg0iARyAfyfVeW/7cvRaWqsxHzHY8E+Z3NDYiQy5k/oC5fT1xdkYva
-         43kTIppoXZiKWbpcON/MkU2gJ4wZlos1GsUdxhjmNglOzt6LG+ecsRrChUhUAZlcM/KW
-         yscqHLrdyx2Q6Y92vMgHUUli7AtOTucfb9cCBRcYnptxdbqBj8pGJzuGS/WQJOVrmZOx
-         o9ng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797980728; x=1798585528;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797983249; x=1798588049; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ICzuDNJkMD58Zbnqk40iYJ8yeggPPZc1hUQlZbCK1gU=;
-        b=zMAsvYvb4IumoAOteflyF8t/2mQFrQHAVn6RWtIE0IUyPGWnIh4vByyRk+Bq0WyxPr
-         7JFc/xZ8aoPNn003z7ZNYbbP8CsX+fGw7o4Om3+4qtfh5x6fmiM8SdnI+LGkLPM9jLa+
-         hqEB2pD6chnpRv627FHQMuBFIvu19wInoq6yDSmsndhXvh/OLLxcGkV0Z4Ku5i2GF4JU
-         6S4zv2bXzyAsdoPf/1Hi0UocNzuzV1flAM47RiQH+OBhXWgt5wimEg9CULJso3OxUdYG
-         42ikYqxYBx4dX1Yg+/LiL0WNH2Q4RkU/BLOnkLdqdGprlwVyCWMmab77mShuNF9aRtc7
-         bogg==
-X-Forwarded-Encrypted: i=1; AL+hErGsrE+YHwmO6wViSqyHiptBPgS+O6vU4FhPKUQnnrsnBhalVLTwWVZiq8FLSMYCvr+pGM1nZpJmOQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFAzBQgO0iPQc/xmebxRTkdCjsysH7kdiQ4lHgQOTfMewc3zq/u
-	e6TEgLAPpIgrg2Mggj2YVzkxsI3UyhKNypZtU6Q71ZYMijTFdzkzycGyF8vf5eb6Zf0=
-X-Gm-Gg: AZFdTZc7OCq1EeHWMJUF6lEptM85o70rhCEMDKviNpX7uEULlJUnLVyCR0CJDPXnPKX
-	ozdM6srOKiG1ZBAQmVji9fK7s93SYDxF8LLbxfgYglhMlE+/lPw18SDRLA3kUIbXE//T1dxx3eb
-	fiHqL+VU3qDj9SJ8M6+a3iDR2U+LiwOTq7GX9jsXUdP3ApYYglx5327tZlpDslFGJ0alk7l1DwC
-	sXdmemRsvnXhDclZPy5zYHHAzn/ZOPQZ5XHNMV68IoZNXJKxeF1t7O5GwiLUlXtsWRll1O9OWgo
-	O2I9gywoFcwACI6MOnPBEpc2QEpAWGrfIqcwUAsnQvUpb3ydmYyisIhfnBxY8GOProq4HBNhder
-	KCcU/D/kSbZo5zPHRZTWrdB+ciZKPQOUuNU9Hv73ExG7jal3EUdBYqKg541gx4EWOziIqbuFY4O
-	at9tMvAu/FHXx+kXWmLihKlqA0u6ALee6W7GOHo6D5mNoZmXCEUFTUi7EMlsu+ifddE/9hMFk3s
-	vNEEYkbbWWp2i4/MmaCTnP3HlQK9oCyrWZIcPgKxiefONHrq0NZAdYMeTAyPYw2zC8SL548DfiJ
-	+9dvvOFgY3+EYh3DZfpXbRBNlEPgSHEdGld8ITYl/+9w8oPhLrVFBxHJ6k7K5CXeG5GUgd425Qu
-	zs8yB3HijNmqdN59UIipzmIC4kkrSWPUXPc/01Rg2AU5fdC/K0DpI2OzJFoA4XyT5wNyN5fv5FK
-	/ysZOPP53IlwI7sDE=
-X-Received: by 2002:a17:902:f687:b0:2f1:95c8:a70c with SMTP id d9443c01a7336-2f77237ad7emr26985385ad.17.1797980728138;
-        Tue, 22 Dec 2026 15:05:28 -0800 (PST)
-Received: from MacBookPro.lan (2403-4800-34cf-9200-a4e5-8a22-4475-4a35.sta.dodo.net.au. [2403:4800:34cf:9200:a4e5:8a22:4475:4a35])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212454sm79063215ad.19.2026.12.22.15.05.23
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 15:05:27 -0800 (PST)
-From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
-To: linuxppc-dev@lists.ozlabs.org
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Laurent Dufour <ldufour@linux.ibm.com>,
-	Nathan Lynch <nathanl@linux.ibm.com>,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
-Subject: [PATCH 6/6] powerpc/swsusp: Don't restore the timebase in an LPAR
-Date: Wed, 23 Dec 2026 10:04:45 +1100
-Message-ID: <20261222230445.35663-7-8@tle.id.au>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261222230445.35663-1-8@tle.id.au>
-References: <20261222230445.35663-1-8@tle.id.au>
+        bh=h04dwl49W/raH+whBFjHNc5IZhu2Y56RcDelo++7lfI=;
+        b=ZKl9Xu9i0/HRCoAf3McJCowek0D7us4BYn0DI0kHUbEtnvur+RfdaClnA3KQX3FvsD
+         8aCFUDnWEPntfV5M3le7zVbj/TgZb2QYIgbvBfb7uhbdk1Nvq48wdpuX3IXyJSihKUiS
+         V5/SUj2o4SAN7iakH788575c1m1osIVq8wJ0MqHvkH9kVEgxyHurS/25nDJGpi3R/0j2
+         r2Fdyke9033NfQeyuHEQTzYq/BloNtsFkQnoyiJSTAn9Wsj5oElpnl+0caWYhh5v2v/I
+         bENRrdhzk1qlN6DPdXMWR8tjJOnb51y7W5oBIgb1SJFllgK5jeFoWOqlui4SwTGEuWAB
+         jwFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797983249; x=1798588049;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=h04dwl49W/raH+whBFjHNc5IZhu2Y56RcDelo++7lfI=;
+        b=s/aNZE3bQxpzPBI0duOXp/FDJy6UoCvpVcywJa/QqOgRrfyszzDhFo7egkQbeNW7GP
+         9zzcdrofmREhWWKs71S+m/xy+m3W3We4PS7wXUoXLQQ7SzWrvW841GogdjEyvS/noyMk
+         oaYslOzhWUy4nGFLWXEtgUbiMtRBqAAvt1vfOZDCqIYQBmA7jgpOLN/AOTnnJJchQm0o
+         JVpxo2nAG/v487cXMnJKF5gQbC57PjR3hKDKPoNT1irNk7m4tQr+ltySvRUQNH0xIFuT
+         DNs9hmc/ZWCod0mj5lzgvcfCJ0Q6MKoC6bFo4biPvyMuRuiffsEMoDa46/nAPX57dC42
+         TXDQ==
+X-Forwarded-Encrypted: i=1; AL+hErHRaJKLf++tkNOnROwIhGLy0YxMek1pyKSYPuy00igRgyXaLsgA2LlCP8JqHhwEAOI3t7MyyLurAQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGA8yqgdLggI6ogTQObVZ0B2nZNS/gqFETdnx5VV1uyeZmQ+oD/
+	yBtghSXKqTHPkTzQ9PGJxHElg6eAqxSH0XvuNHmeuepKL9g3WnDfSQhg
+X-Gm-Gg: AZFdTZdny6TpzO7zyPm7sg/2pzTcAXclj53w5J7+kbOAtHFmRneJ3MNgxVE45wL/RAr
+	gQaad93TA/4oJPuDMkiVgL5SjT2klXXPPj+6LuzFyUav2PkcJNAwATCTnHGLxy8Y6KTQIlSicBL
+	n1/fuFrTTVzusjRspRDybxYd7sXlS84C80LzE67ydpqQs/c+vAhIyj0fxoxPyo3nd61Y16I/prg
+	5aB2DowNlS5oP/Wuh/+5v5RkuYNSE87ugb9KXoL+fcb/m580uphVb/OeO0IQIl3s9ZgVYzdeeWG
+	JfRdEDTn59rPVMmNImxaLFHDDDnxnZuvQmNMz6wPNJyJ3uWa9Kyws+gGW2+t/9NzjbaOo83HRR2
+	6ifa+PuqZL4kjqEKWoqwcVKEh9WBRscE1nywmjjAC/lfCR7jH3dCELPyIBMPglGBJoND64t6NVd
+	u0m8fj9pwuEs68RAAeILbi3vpuVMwtFQwIHbKv4FL1IblwL/2huMjF5EunMvqchrFMoRPSzY7ma
+	ZJgV6zjMLj0yaqQ3ru0JugALLcQpegG3RluGOINeDVX8Tcl2MZYQjJQDuhAht7IWq8ZjM6YpyWa
+	klW+GGpDztzNYATB4lMaqTvyeR15TFFhdMkNzeN36+ChV60DEMmPyTYkRMKPbk++TQhEq49zuvG
+	IzfnOiL9Hl4+ug1NXDbo4VpZKfyBMSQfWAo0=
+X-Received: by 2002:a05:600c:215a:b0:4bc:a43:762 with SMTP id 5b1f17b1804b1-4bdcf8934bfmr45476535e9.1.1797983249311;
+        Tue, 22 Dec 2026 15:47:29 -0800 (PST)
+Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f8c51sm327424765e9.6.2026.12.22.15.47.25
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 15:47:28 -0800 (PST)
+Message-ID: <ccbd5541-f262-4da5-8ff5-0907f39978f9@gmail.com>
+Date: Wed, 23 Dec 2026 01:47:24 +0200
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -109,177 +93,56 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 20/21] arm64: dts: qcom: Add initial Camano dtsi
+To: Aditya Choudhury <mail@inferno0230.in>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
+ Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ Jassi Brar <jassisinghbrar@gmail.com>, Srinivas Kandagatla
+ <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>,
+ "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>,
+ Guru Das Srinagesh <linux@gurudas.dev>,
+ Viresh Kumar <viresh.kumar@linaro.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Krzysztof Kozlowski
+ <krzk@kernel.org>, Georgi Djakov <djakov@kernel.org>,
+ Ulf Hansson <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+ linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
+ linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
+ linux-mmc@vger.kernel.org, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+References: <20261222-sm7550-soc-id-v1-v4-0-69333fbc3230@inferno0230.in>
+ <20261222-sm7550-soc-id-v1-v4-20-69333fbc3230@inferno0230.in>
+Content-Language: en-US
+From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+In-Reply-To: <20261222-sm7550-soc-id-v1-v4-20-69333fbc3230@inferno0230.in>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-swsusp_arch_resume() puts the timebase back to its value at the time
-of the image with mttbl/mttbu. That was written for the PowerMac G5.
+Retested on a Motorola Edge 50 Pro (SM7550) with this series and the
+clk v3 series on next-20261221, using a board file for this phone that
+is not posted yet.
 
-In an LPAR the timebase cannot be written, and the resume takes a
-program check at the first mttbl. In a QEMU pseries guest, under TCG
-and under KVM HV alike:
+Boots to the root filesystem on UFS (HS gear 3, 2 lanes), USB2 gadget
+at high speed, cpufreq, 28 thermal zones, ADSP and CDSP start at boot,
+modem and WPSS start and stop, suspend to RAM with RTC wake. No
+deferred probes. Not tested: display, GPU, audio, camera, Wi-Fi, modem
+data, UFS inline crypto.
 
-  Oops: Exception in kernel mode, sig: 4 [#1]
-  NIP [c00000000015395c] nothing_to_copy+0x60/0x104
-  LR [c00000000033d710] resume_target_kernel+0x190/0x230
+Tested-by: Andrei-Lucian Bogza <«redacted:secret-source»lucianbogza@gmail.com> # Motorola Edge 50 Pro
 
-Skip the write in an LPAR. The timebase then differs from what the
-resumed kernel last saw, by any amount and in either direction, so
-make up for it: swsusp_arch_resume() passes the timebase saved with
-the image to do_after_copyback(), which has
-hibernate_resume_timebase() move boot_tb by the difference so that
-sched_clock() stays continuous, and restart CPU time accounting with
-vtime_reset(). timekeeping_resume() already copes with the
-clocksource having jumped and reprograms the clockevent.
-
-Nothing changes outside an LPAR: the timebase is still written, and
-nothing is adjusted. Whether writing it is right under OPAL, where
-only the resuming thread's core gets the new value, is a separate
-question that this patch leaves alone.
-
-boot_tb loses __ro_after_init for this.
-
-running_clock() subtracts boot_tb from the virtual timebase where
-there is one; this patch does not try to keep that continuous.
-
-With this patch a radix guest resumes: all CPUs come back and its
-NVMe, network and USB storage devices work. It is the last of the
-series for that reason: the two patches before it deal with what
-would otherwise damage the memory of a guest that got this far.
-vtime_reset() is empty unless VIRT_CPU_ACCOUNTING_NATIVE is set.
-
-Tested in QEMU pseries guests only. PowerVM and the PS3 are LPARs
-too, and are not tested.
-Signed-off-by: Trung Lê <8@tle.id.au>
----
- arch/powerpc/include/asm/time.h    |  2 ++
- arch/powerpc/kernel/swsusp_64.c    |  7 +++++--
- arch/powerpc/kernel/swsusp_asm64.S |  9 ++++++++-
- arch/powerpc/kernel/time.c         | 23 ++++++++++++++++++++++-
- 4 files changed, 37 insertions(+), 4 deletions(-)
-
-diff --git a/arch/powerpc/include/asm/time.h b/arch/powerpc/include/asm/time.h
-index 7991ab1d4cb8..95047392ad3f 100644
---- a/arch/powerpc/include/asm/time.h
-+++ b/arch/powerpc/include/asm/time.h
-@@ -33,6 +33,8 @@ extern void generic_calibrate_decr(void);
- extern u64 get_boot_tb(void);
- #endif
- 
-+void hibernate_resume_timebase(u64 saved_tb);
-+
- /* Some sane defaults: 125 MHz timebase, 1GHz processor */
- extern unsigned long ppc_proc_freq;
- #define DEFAULT_PROC_FREQ	(DEFAULT_TB_FREQ * 8)
-diff --git a/arch/powerpc/kernel/swsusp_64.c b/arch/powerpc/kernel/swsusp_64.c
-index 562ea7e51f55..7124d8215521 100644
---- a/arch/powerpc/kernel/swsusp_64.c
-+++ b/arch/powerpc/kernel/swsusp_64.c
-@@ -14,10 +14,12 @@
- #include <asm/mmu.h>
- #include <asm/tlbflush.h>
- #include <asm/interrupt.h>
-+#include <asm/time.h>
- 
--void do_after_copyback(void);
-+void do_after_copyback(u64 saved_tb);
- 
--void do_after_copyback(void)
-+/* @saved_tb: the timebase when the image was taken */
-+void do_after_copyback(u64 saved_tb)
- {
- 	/*
- 	 * SRR0/1 are not part of the image: they hold what the kernel that
-@@ -38,6 +40,7 @@ void do_after_copyback(void)
- 		slb_flush_and_restore_bolted();
- 	}
- #endif
-+	hibernate_resume_timebase(saved_tb);
- 	iommu_restore();
- 	touch_nmi_watchdog();
- 	mb();
-diff --git a/arch/powerpc/kernel/swsusp_asm64.S b/arch/powerpc/kernel/swsusp_asm64.S
-index a9d7646799b5..94b5abdafc97 100644
---- a/arch/powerpc/kernel/swsusp_asm64.S
-+++ b/arch/powerpc/kernel/swsusp_asm64.S
-@@ -254,7 +254,12 @@ END_MMU_FTR_SECTION_IFCLR(MMU_FTR_TYPE_RADIX)
- 
- 	RESTORE_SPECIAL(CR)
- 
--	/* restore timebase */
-+	/*
-+	 * Restore the timebase, except in an LPAR, where it cannot be
-+	 * written. hibernate_resume_timebase() makes up for the difference
-+	 * there.
-+	 */
-+BEGIN_FW_FTR_SECTION
- 	/* load saved tb */
- 	ld	r1, SL_TB(r11)
- 	/* get upper 32 bits of it */
-@@ -266,6 +271,7 @@ END_MMU_FTR_SECTION_IFCLR(MMU_FTR_TYPE_RADIX)
- 	mttbu	r2
- 	/* set tb lower */
- 	mttbl	r1
-+END_FW_FTR_SECTION_IFCLR(FW_FEATURE_LPAR)
- 
- 	/* restore registers */
- 	RESTORE_REGISTER(r1)
-@@ -322,6 +328,7 @@ END_FW_FTR_SECTION_IFCLR(FW_FEATURE_LPAR)
- 	sync
- 
- 	addi	r1,r1,-128
-+	ld	r3,SL_TB(r11)
- 	bl	do_after_copyback
- 	addi	r1,r1,128
- 
-diff --git a/arch/powerpc/kernel/time.c b/arch/powerpc/kernel/time.c
-index e00dcda8240b..ff7ff16bdd56 100644
---- a/arch/powerpc/kernel/time.c
-+++ b/arch/powerpc/kernel/time.c
-@@ -56,6 +56,7 @@
- #include <linux/processor.h>
- #include <linux/mc146818rtc.h>
- #include <linux/platform_device.h>
-+#include <linux/vtime.h>
- 
- #include <asm/trace.h>
- #include <asm/interrupt.h>
-@@ -137,7 +138,8 @@ EXPORT_SYMBOL_GPL(rtc_lock);
- 
- static u64 tb_to_ns_scale __read_mostly;
- static unsigned tb_to_ns_shift __read_mostly;
--static u64 boot_tb __ro_after_init;
-+/* Moved by hibernate_resume_timebase() */
-+static u64 boot_tb __read_mostly;
- 
- extern struct timezone sys_tz;
- static long timezone_offset;
-@@ -682,6 +684,25 @@ notrace unsigned long long sched_clock(void)
- 	return mulhdu(get_tb() - boot_tb, tb_to_ns_scale) << tb_to_ns_shift;
- }
- 
-+#ifdef CONFIG_HIBERNATION
-+/*
-+ * Called after a resume from hibernation, on the one CPU that is running,
-+ * with interrupts off. @saved_tb is the timebase at the time of the image.
-+ * In an LPAR the timebase cannot be put back to that, so it has jumped,
-+ * forwards or backwards. Keep sched_clock() continuous across the jump and
-+ * restart CPU time accounting. timekeeping_resume() deals with the
-+ * clocksource and the clockevent.
-+ */
-+void hibernate_resume_timebase(u64 saved_tb)
-+{
-+	if (!firmware_has_feature(FW_FEATURE_LPAR))
-+		return;
-+
-+	boot_tb += get_tb() - saved_tb;
-+	vtime_reset();
-+}
-+#endif
-+
- #ifdef CONFIG_PPC_SPLPAR
- u64 get_boot_tb(void)
- {
--- 
-2.56.1
-
+My earlier tag was meant for the dtsi and the driver patches. I did not
+test the OnePlus Nord CE 4 board file (21/21)
