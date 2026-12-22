@@ -1,97 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797912625;
-	b=ms0nFtQqZoitYqnkgDGwvgSS6uhl1k/pCmwEkorGnIvuqT38W+Z8RZEdWtjATVFbpGhg
-	 BVOc1ANh0yaF9Z6xe0CKhsWP9tOO/chOPVSKWPK2xD0E7HAA7xUn7OXWcZEoXuyf3A5So
-	 HRdmcjuFeIVXZzNq47z/2GsUc8GlMzf12cP8oClIIH1PTDbno50Zfu+waevDYaJhq8sC+
-	 UQAz1XPv9z2S4BrWNVOfrqC81FLXwgOCU6x5SBNQlSqGtVQfK/HRi4fn2C7nlcOAexQOd
-	 Mp4ktctNmrz4JPEJ/WFXixvuKSMKDA2QvxyWw2wxGVpcxcEMJMvOlqYm04gR/hyMi3w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797912625;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797915137;
+	b=QCmBGSuPWSqbVje0PH4F5mCNF1roKOfmc3vJuhQrV/fVkcWkaXKQt6CN2A0Q5D73IiHh
+	 ejNFp3ld3g5TByCaNUoW/SiVayvcAmL+tKRH93gT1tLnA2z/ylyGTN6EcGImVCuxQ2X/3
+	 LTU1uq69FVhR/k/x/20RvugcV422FCMfZJZAvuVOldDgCFyMfbgkkAFa6JLSLxtOyULlk
+	 BKqrB0EY/qHIeWNwJS7vXdHjlzKP8XzuyrHs/cKq4NluwZE8soJI0w6ZXNqjkekfR+UoP
+	 jG7okjMAN19DCyLGPcr1WGNroka18GimFh3JqS5qmGrisGG/R5QX+lmDjNJ4wnkf3tA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797915137;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=qf+g3tYEBfpNPCaCbGdkfJGJ2Oyj1DOt91YJS7CeF7o=;
-	b=ZBlt5nkb1CVWVJ/aFSZvHFqmgINZOKOUnxV1cxLcolOTtC97iK2ZZ9DzV5C9TfQ+03DT
-	 T+s7cqwF3bxXbWZHvYsqWTaxIafEGI/j1aV4Y0lm901NhLh7+KqtdQM/y70jWtRlobQP2
-	 LGcJvyFMC74LRFmzIH8wxCYGT7BHKQH95cqFRYIgbjVeLVhQPNsRnciFShlxFnHLI1AcU
-	 Kq2k5ImJNU+CA5pL+DmABNwmzzeS/x3KWXRFpCY6EoXBnfjMeBmUIL/oWhUeKtpjwceCk
-	 xKcqHd0OlLnrWIHnlcTfWR5P+2A74+hWibntoMyhwk2iOtXVp03ndk1n5zedOCAzY+A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IRuR9rSn;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	 From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=1d0mm+s+yvIi+Mz9KkyXEhLEeLWkrcfjEcq+QLefGng=;
+	b=pXAxXLJrL49SgdnDg1ACI0wdGSWLyh7mW8/AhNsTsFfQ3qhQq7wxrt93pK4Qt91/52OQ
+	 XmXYd4YlErvfRWhPIewoCC2/TBWIZcD02Tf0RgTSIo2q7uPIzIjYR1lbpF3KFP3H15g6Y
+	 QEaxDs1ifto2gdz4c5dC6NtnD8Rq8sYbMSfwEsNo2PEu3Da+5ISfR/QhhRmkewBb2Akuy
+	 jU6vjkqIbFI9CXT/+MJDNwJ+wCKrmj/rcjNvXgVcPbsmD/bja7I5WSMcF1RyM+lUGxNy7
+	 EHHjK7OV8BxY35IVGTpywez4dJzKZuvWPgtAdMmGVD3ROHqcUP6Q8L3YIJG23SELffA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z8an1zqd;
+	arc=fail smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6107606A697
-	for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 04:10:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6107606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD220606A334
+	for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 04:52:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD220606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IRuR9rSn
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38aa699ce1cso763389eec.1
-        for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 20:10:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z8an1zqd
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6d0207e15b8so483903a12.0
+        for <linux-pm@vger.kernel.org>; Mon, 21 Dec 2026 20:52:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797915135; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LXHUXFd8r4rN1NQvrJdAAybCU3aZHxM+dbpa6O880GhJX3jO1YqVXcANamIQ6WHG5O
+         X2FauRZ4K4HL/XakPT9pJGn2EE3hh06YdMkGB13qoWGqLxVH+/dbj5J+hW0Oqen2LDny
+         pOuR+lkjxgYUCNdGMFHXyxDb4G+PMTL7swqsbIvBX6PiSIk8NIp6xO4dmjEQV0HHs4XZ
+         IBRnO23SUOvSIBYoxycqduo8XLkiEb91DCJBtJp6Zh9onMCf9hA/FsB0VlJZ2sWpGjL7
+         B0Big1JuM/T3u1ToDnpDhaFSR6e71ZZYhKYrL903GNNVQG8Py+RP1Mceoxxhk6kjzx+c
+         tW/A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=1d0mm+s+yvIi+Mz9KkyXEhLEeLWkrcfjEcq+QLefGng=;
+        fh=64pEm1ZO7IUgkq6z03ivePDseIJ4/AwJSWeQr9cvYh0=;
+        b=ZSxUE6UIutegGEIAWRAvOrWUu83w1kJ2p1UbeYcBcYyZ9HonWOcYFDzQSJAaAkpbNV
+         mt7IoC5Z3Dr4z+TzKMVMmxprBsnfGYoewjebp6FUaGC3ENo1QIxm9xGhGuOEY5Kov/eC
+         l5Qh7FqNSOUwfrXo2nBLRcexWq+9/oa4vvwtJBmo05Gtu0kjw3iMr9QoIZyXQoKlpXmN
+         8u9clAknsOeq5x0An4GSVsQQmydK3MnnHVy5ZZAXgqQReV0s4XjtWvBj+dKknHEaOm9r
+         3OUY3TzXDMRzDsnApDypNm7t/ODWtrQpT/pWhvRe54FIJnrDsEGtx5wl0yx/9MRw4HXD
+         O93A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797912624; x=1798517424; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qf+g3tYEBfpNPCaCbGdkfJGJ2Oyj1DOt91YJS7CeF7o=;
-        b=IRuR9rSntXt7vhnCiIcs783bbKLzL7NYyM/OutgFqJAtyb6lQtfwpBpJPGRgoi/uJs
-         5czqR/O0PU2x5NTEl73GvH0kMUwWcLv5BNEu7Otta6xbtZcpz3nB/ERgeS3BFcAgt1UD
-         b0s3ew5b4z7zfPTyETtTvLa+TVn9yH9sr6XNcZWLvO/fjtjIHyWIqS4QHGe3d6U0K+Ev
-         qWjJmgHVoA1GdEwoyK96b/Ciz9znmOb9IFn2UEKoPfjjcfF+rhOmFevPuOYh5LR1PZAX
-         80pR8CSqZOVAExVAhEZkrgzXUn2v3vjTS9uNx9AFg4FhryEbHfIEm0FDYfW/aCjnpL5n
-         6n/A==
+        d=gmail.com; s=20260707; t=1797915135; x=1798519935; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1d0mm+s+yvIi+Mz9KkyXEhLEeLWkrcfjEcq+QLefGng=;
+        b=z8an1zqdfuFEPTWxoYk0/I1OMGNOneKVTBo8twoaRkZ3JcWNcAO7uJEYqmrn+w/xhO
+         a9bamtQON9lYpIAMTqs39NlPl1iA8iG4LKI6evHDf3qF8P/Y+ha7bs0VfgUV1/i+610M
+         9Ete+LrnOPsfsR1JYhiL9J04jyoXvFR5Ej8yDa7eny3EZLq90JrHfarOaly6gTjGqdK4
+         zo5jd1LpIWHthixlCHaP9gIl9tFIBn8FyT0GjwKOPH/MQw/0Iwze6cgTXfGng9cBDBoP
+         u+hvU3n+1vPDkbddvxMjfIiN20gMai/oM8JC1wFg5FqOZ6FecVSwlUqfcihe9K4Lx6BE
+         w3YQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797912624; x=1798517424;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qf+g3tYEBfpNPCaCbGdkfJGJ2Oyj1DOt91YJS7CeF7o=;
-        b=BFF4ygr2hDGuRtxO3zuugEvC+z7vSKhosbrhaAq+nfDvSgLOvw2qEwd/NBP8KPmJVK
-         wE19MkJ8YDp2kbrGqwqYEM2oMq1SN+DwsgVcy9RTJhExLfbOA+wu3JMXeHZwN9+sRG3S
-         elnT0k4NI+aqyViD0wl9gKG+uBPsnx7Gem4z6dVGMOO/TPNb1JeSz6O0OvwFF9+Do3Ox
-         95j/PqEbqXDiORIEfE38z6t50p+3s6ZgKvmx12cDRpU/lk26civ5F8dYLbYc5dPMfMFn
-         296j9GNlDTppOdAKHQrR/KGZxP6PKODYv5k+GQYbg5Rw+FpYo9PTq5p98JO/4K9eWzZb
-         xIgw==
-X-Forwarded-Encrypted: i=1; AL+hErEKLVlqQwz2tfR8rSv/nsHz4cq0VvfVbnhEnxMlBlgYhjRhL7gWaKDWKbzFUm9R9yyMtG03ZFPWHQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uED7wZHwGdMeFu2emsnGFPUrp4PGIoZWxZgYcrQKyNjE3Qb3p67
-	FFqcRfS8U8GASQl9Twx4vzAKKlOumV+BxxxDdkvIec2OURCv33xGAGorxPt5usm5Cv8=
-X-Gm-Gg: AZFdTZcvZR3oXiiVYGfpWpWSta9IruOEPvfWNlTIy/YbZMnel0PoLxPr3GTMy16jvmt
-	KGYaqghCmLllCGSQgMeeRhqqgXqijnWy/yfJ1p7ZF/nZQTj3T1IOpuII2hdiK99yIB+eqBbgd7y
-	e40ovRbPrz+yY8hvcXYyK7tD/NyRYslV8NKHyDK8JQZD0GhYIYHO8JX+j525Ixrs78+JKxCUsF/
-	dorLTRggfrs/ibImi9H3IsgOVas+/RVnuW4DWjcbCmaj5pBOsnpUAypvc8yJx6AY/CWWBhtsCQY
-	6x5gReAWxTtKYm7UkjuHYkX1dGDFhTtYzAshSAYNnlPLJqVECdDzo6R+VpMrXYoiBAMSrbcBZ7X
-	rTV4iWH8BffQo2I+5XkzgAiDihGQHiRlExaIhxGAQm3c17ViLi/ovBXE4l1DsUwtqhBS8sxDJT+
-	B35XgDnHMGeZudN87grMnwY1I3ditN9lkGeYYZt5iJWMTMTjjfGnOjVAd4XslcXtrCZyMAzDGfu
-	z65DopvFPWSFNUpHa7PhzWEwa3J0ZuZhjnWZk4137Fpp+8TxGTQWOtcAi38miAQ2yBPPOYvXfk8
-	hlp6ZxuqAte2t5N35piIKLGUgKBab6zLCtL41iLwEGZm/oxJxJ8=
-X-Received: by 2002:a05:7301:3f18:b0:38a:532d:86ac with SMTP id 5a478bee46e88-38b181e6bfdmr1295503eec.1.1797912623450;
-        Mon, 21 Dec 2026 20:10:23 -0800 (PST)
-Received: from localhost ([122.172.87.76])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a337b35sm31927476eec.12.2026.12.21.20.10.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 20:10:22 -0800 (PST)
-Date: Tue, 22 Dec 2026 09:40:19 +0530
-From: Viresh Kumar <viresh.kumar@linaro.org>
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: emcp@enser.io, "Rafael J. Wysocki" <rafael@kernel.org>,
-	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>, linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH] cpufreq: mediatek: disable OPPs above the SoC's Vproc
- limit
-Message-ID: <ayn4K86UWi0lwbuk@vireshk-B250M-D3H>
-References: <20261221-b4-mtk-cpufreq-opp-limit-v1-1-8df5e4db29bf@enser.io>
- <356b7373-61ea-4a96-999d-6b0224f8516f@collabora.com>
+        d=1e100.net; s=20260707; t=1797915135; x=1798519935;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=1d0mm+s+yvIi+Mz9KkyXEhLEeLWkrcfjEcq+QLefGng=;
+        b=Oin+RNiBHk5AfhUN5ph5XM/oyg/P+9bR3MCiUCpm9nlij5du672LgoCrnQ/rBPHfvO
+         tWpberrFZvqfbvQDTyd+gfQfKgCdf/q6yNeLbUMRRPTC6tboVtz7GaB6hV9HmRegDqQe
+         6Y/Z53/ti6uc6MioD75zDUKH9sM8WkgQZQikGrYdmwl3rPZaAMIRmbS++7p/uK5HCOA8
+         xTICHhQZ8i8GUfoQhyoL0GAGpvGRoC9qHT/nSzG6uoiCL3zWKSQehPC/zTooNkngy3aR
+         YMMZHVB1kzjkIyEfEMXwS4/Cy4FJArmA83obqHh0Sip7YNLO+eioQv2dYYTpfg5jQe5E
+         9Yvw==
+X-Forwarded-Encrypted: i=1; AL+hErFRR6KCwk+8Io25UW4heCYEjnoxiUQSsO7e4SyIwTIU0uVPIoU7miCN05FZ6ReCKwPnCjgeRYMq6g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHuS+CHF5bp8c8aDGlJNtrzZBD+9soiLbvUsU+khANm0wx1CXY1
+	TFoSdLqMurtkL7OUWCxUjqGglHDFp6vNCcb+drq6Pm2q8K+FA+ctMrNrK8egnx7sJBqJaUmqYzT
+	1ygoWa5ox3RJPvkQTVclwt0B4gnW+TPUTcwqju2A=
+X-Gm-Gg: AZFdTZezwzfI9GcQtab381a1CqS0rdMmiRTFjW3hV5tg9HUZMsiPTYCR9U/Io3rc8+J
+	ONdfs/1ykLTuP5mGppHSbCSCQQMOw4HvjxsF0Igj+KpWdaxrBquzTLXV9Bwr885o41OsN3L8OxR
+	S7NvXnQNb/TGwlpKx1A8e+R+KbRMagd2taj2yU+C+YQ7XqCDh2QRSli0eETZMrDbEtYHxV/7+Rs
+	oSbyGH/VGP9aNmktR/ODnedgTPTNyF48SyjCMr81sngtuhR/hsl2pGD+Lc/C5oeND3inNM45+Tt
+	5yTv3NFMDHBDxgZ8Vn8Ue/ce2ZW7K9rtU6BjwyFioE+WDueMw9qYGf65DuN33u2zVcT963cVjlh
+	l1S7EG8DqHLteZnU3kG1ipmBjMbhrcrPNDTowOe2jFMyclSWSYaIfEn1XLOvhAhFAo5JtAY7zga
+	xbdLHhUAjZ7ZHRpp2QM3iXhdjHMp9JpSI6JJyQ0kEYvsbxDsvEdVl24xlwC635vpSR4f6kavLFP
+	QHIGc3ZF41Ffo+s+isRcyf9lEcTHe5aWs7UvUGVySZ93JLZCMVHV+cuB+BUeX1yxW1KzzsYY5iI
+	raKupBNPhgopd/eJCj6293Mns38=
+X-Received: by 2002:a05:6402:42d5:b0:6b8:7e86:3eb0 with SMTP id
+ 4fb4d7f45d1cf-6d30083c55amr407575a12.40.1797915134960; Mon, 21 Dec 2026
+ 20:52:14 -0800 (PST)
+Received: from 407408718192 named unknown by gmailapi.google.com with
+ HTTPREST; Mon, 21 Dec 2026 20:52:14 -0800
+From: Coldboot48 <fpestudios48@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -101,19 +107,44 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <356b7373-61ea-4a96-999d-6b0224f8516f@collabora.com>
+Date: Mon, 21 Dec 2026 20:52:14 -0800
+X-Gm-Features: Aa3M54qEARq-S_GsbLB95anEvIJjfaD-KXSdYQnZp1pxWk6FvgmIn743cEcTRUM
+Message-ID: <CAKtGcbnYUDf-4CTXs--XD-bOLEf_Rfszgg1kHAN27LXOYn+tJg@mail.gmail.com>
+Subject: [PATCH 0/2] Add OPLUS OTG VBUS quirk support
+To: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Sebastian Reichel <sre@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-pm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 21-12-26, 11:37, AngeloGioacchino Del Regno wrote:
-> I have some doubts, because you're talking about something that is not upstream,
-> and that needs a wrong devicetree in order to actually crash the system... this
-> looks like being defensive programming and nothing else, and this is really then
-> a nested loop that goers through all OPPs for each CPU...
-> 
-> I'm a bit undecided honestly, but still...
+The charger firmware on OnePlus/OPLUS SM8550 boards requires the AP to
+set vendor USB properties 17 (OTG AP enable) and 24 (VBUS regulator
+enable) before OTG host mode works.
 
-The problem doesn't exist in upstream and we shouldn't be trying to fix it here.
+Property 17 is set when the charger service comes up. Property 24 follows
+the charger firmware's BC_OTG_ENABLE/BC_OTG_DISABLE notifications, and
+its last requested state is replayed after service_up so an early
+notification is not lost.
+
+The requirement was verified on a OnePlus 11 (SM8550, salami): after the
+AP sets properties 17 and 24 and the port is in host mode, a USB mass
+storage device (058f:6387) enumerates; without the VBUS property, UCSI
+reports host/source but no device enumerates.
+
+The sequence is board-specific, so the first patch documents a boolean
+qcom,oplus-otg-properties property on the pmic-glink device and the
+second patch implements the quirk in qcom_battmgr. Boards that do not
+declare the property are unaffected.
+
+Coldboot48 (2):
+  dt-bindings: soc: qcom: pmic-glink: document OPLUS OTG quirk
+  power: supply: qcom_battmgr: add OPLUS OTG VBUS quirk
+
+ .../bindings/soc/qcom/qcom,pmic-glink.yaml    |  6 ++
+ drivers/power/supply/qcom_battmgr.c           | 94 ++++++++++++++++++-
+ 2 files changed, 98 insertions(+), 2 deletions(-)
 
 -- 
-viresh
+2.56.1
