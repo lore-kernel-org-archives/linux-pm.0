@@ -1,79 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797928185;
-	b=VwWH2HmUCXNUWwv9Q8VTG8NsTF5grgia3zdINargYP1mFy/MTQjII/RP755JKoU0KdCa
-	 D6p8B6zQpKo62EIGI40yE7QDqKM2hNytzuzu43kGIKRlCkQqCdDPCTsP+i1GXkQ9eBqAR
-	 mlPPi2gpyyVKz+7IwB+uRTiJfoo+yjQwK06ZtBHS6Z9fL8TuqgeH3ZQbX2VM3XucYUcRw
-	 Isg/r4Ib2IbiI2w4WoVfUySleaE0qtqv/Bq0p8NRqFwhkqzIFp8Ra885Mupa7IrnZ6/mW
-	 16sT9KaOcD+OWQbfKNISRIARx5N7Kgg5z1WtvoyYdWGwyU4W/gRT9Zfu7buSQr6QLxw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797928185;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Lh8ZltjeGoT1gmSZD5661CbafSTdsOon34PqYrAT8xI=;
-	b=pUx/S361t1luKQX4x2Dv11OYqbbpro8Q/0A8C9IrtzFQOttyfAvm77YvYMm2J7uxP0Ne
-	 gkmkrGVDTfLpxvqfaUIaeQ33f3N5QvBBzx9cQVppdk1l8oZ6NFGeDvTVulH/DHsH9dJVa
-	 cCmd9hY4ZIAG/mV0FRSD8aFvlYgrSOSLipfs2+jqGp4iQFo4dZO/N4qlYb1okw1+j/bgQ
-	 ZJsJrM8+B8Sxz6vc3K6OgoF83d46+BUP2LJlU9yKs5BasFt8ceKix0fV3oyAgSD5ptZA9
-	 TVQKwtHkHgzDgpdTmj7yDicam6IjBzKo9taxrIoUUJUPDu0IM0dLSYMuZRAikLR+17g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EZB5UgtC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797928254;
+	b=k7XTVEm5XaZhjUfeJGfWQLFRz2Dd1PmGaOrXRkbewyadyOZTiglZlOVTkiXgb20nKiej
+	 f4sYfkrs/yEcSEBdh4VWSSshTKJV0Z3JEs3FrKygltRLwV5kkk5ro0F/ob4IB2UHokxbI
+	 l1vaBS3czHeiYGprFHyZfTlXmH2PNtPFZj/NN82cCOl5GbDcmQdOscfH5vkdNyi4JRSc7
+	 2MDRXqiC6KamuDa3OFCb9FyRSj993YIGRKX0uKqB4ygUUjfc9ztIxK7DEIwAgNpm2JQav
+	 BiaaRT1n1tKhJJl2sNGrw3x9899t3Bki+0wYUNCOIjj6fK2nft5+YzoXwxp0502Dduw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797928254;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ZTPCHp+ApuN+QAHrkAN8KNUmj2NyqZAhIKPwnH5cdTY=;
+	b=PfvXkYYec0am7YA6kKSutlpNCYkYmfTeyZl/xqZSX4P5qc2nU8NUJqDBy8HK+F15E5Jn
+	 j0vzSXB2ojZA3c+raG3nQeU0McGaJb4/RmKPzC108PbuYMYYrhvxUDI5H4FTBsC/6escF
+	 bxlwjTwjb2kCnzYOxNjK4G2DVHU92tQjEXPO6Nr47BJpdbe3+C68FhqnGQVc3lFGRd6u+
+	 Oyn/KK2Dsaz+pAh5RNiVnBDAA3d/dIP29sDn4K3HC8FLatXGWb8FIpGzFjkGdzXQa8duc
+	 AcjmPuoo42HyOFl+oDcWurPop7gxWayEeKGkFPEQ/cK1xevov0gLLxIvrbye0c6fH+A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZWhu3/ro";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD1A606A333;
-	Tue, 22 Dec 2026 08:29:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 637ED606A31A;
+	Tue, 22 Dec 2026 08:30:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EZB5UgtC
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797928185;
-	b=kqs2qhRRChTho2V7qna2CtOOeStv3P9mm3HabILvx4MLwCyVpJxnuAFOu7vEYAQmKBsp
-	 T8trgsoBylXYW6UmjAZPQpMCPJ71v0DN8hYS7gQEpFU8WTdm3Y6/EJwsckVe63JvNu2w7
-	 fHvPF6JaghDINbn1k3C4pYpZfW101wJM0C6Y9WybhbycKh39SgZSuEI6/1lUS5iFOZ6HC
-	 pNpo00yKOMVZsZwttYMp7/r47qcpgnd6KYEgXHCz8Ikc1LXuUpP8AzQWk4KaTn6Qa0TMn
-	 7p6sISUudtvEm5mjBbc1aEcTXbP4j7AvPHYwpibrxA0BtlpIpnwm55t832/0Jrkv8mw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797928185;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Lh8ZltjeGoT1gmSZD5661CbafSTdsOon34PqYrAT8xI=;
-	b=O5OKykh/W/xtfX7uJwFTYrVotQZKOkLeDrj467iPQnMy8tXxXwBE28z/rjDMoNp1ZPox
-	 yzGZAM+M9ac+kdydZBuACjkjikTdKAK7OWeGQo13d3ke8EEaXZKAV+LzFwdxJMpzoo2Dk
-	 RHbWvhncfCsOJ/4VLFnoROs5KhahQfOw+QBFY9NeNbspdc/zyW0uZb0Hp5bskR0nuvbcq
-	 jaVvQEgoGHrrMvrxK1LMH12IP/nrSwzaD+T8vHRahLF172cs/++gYqdhehFe2krTpZRMS
-	 BKMTT+POqJOLb5KXNZysXlHDPM70PqcFvwWcKM3xcb1K30TDxPcYj8ab9H6C9gRcR1g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DC2F71F000D9;
-	Tue, 22 Dec 2026 08:29:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZWhu3/ro
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68B091F000E4;
+	Tue, 22 Dec 2026 08:30:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797928185;
-	bh=Lh8ZltjeGoT1gmSZD5661CbafSTdsOon34PqYrAT8xI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=EZB5UgtCKLBG2vT85fN7F8VarbvcBF5P2rD1l3V1+Cjc7VzK+O+rhkOzNUXWJzdue
-	 +frOuFMR2MwL+V+LKQ3FQnrPciPkBIgldfo+mfDMORQfj6p3YscLmU1rHwhE2rv3S6
-	 5Mlos0J7dU5VpTEK+LO+u1/tpIEt+2KEnY3fOYjV2i8QkLn13QudAyedGLoV1Rny7C
-	 SX9i1z/KeVhG2rsD88LFm44uOtyBTdO1xtJatpGPtvg/Cp6ioCQKBc4wLy4PL5yg2h
-	 ywV/l2UPq2f08/eU6GEmUbZ/ctoGrktRFyZdZZeSKX0GHZh0dbnYIk1jz/UUnMl7Q5
-	 W9ZAXGSpKhgpg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3ACA45669F;
-	Tue, 22 Dec 2026 08:29:44 +0000 (UTC)
-From: Alexandre Rapaille via B4 Relay <devnull+alexandre.rapaille.org@kernel.org>
-Date: Tue, 22 Dec 2026 09:29:44 +0100
-Subject: [PATCH] cpufreq: qcom-hw: Fix reported frequency when not
- throttled
+	s=k20260515; t=1797928254;
+	bh=ZTPCHp+ApuN+QAHrkAN8KNUmj2NyqZAhIKPwnH5cdTY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZWhu3/rohBbKJBi7mJttsYvu/XjTrphyI5xGU1OU4rFyDEZ3ZgBc8OgSIHugjUURl
+	 bmDn5N7/PpY2CcQlaPBdnu72yKgbZQf+a4IND4e3+aUn+IEYN6bFsKa23PTvugRQEP
+	 1vYPex723FzeS2f3E+J57MC2BuLBhQ7BlM3r5Zqe6ufQy/3Ev6m3+SVmQE2vPc++RU
+	 PbwS9kvyVus16eq6mEhWR0/IuHOEX4ipAmHH+LTVDLJA9MTo6TmD6J0A8gEgYzyl8k
+	 qCczWko7sezQJfuauxOkjc5vx+fG0Y3b6XvxwMkI1SwGFRKPjOVRfeEdBJK2qj30Em
+	 DUs8joxbonWcQ==
+Date: Tue, 22 Dec 2026 09:30:51 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: Ulf Hansson <ulfh@kernel.org>, devicetree@vger.kernel.org, 
+	linux-phy@lists.infradead.org, linux-arm-msm@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Wesley Cheng <quic_wcheng@quicinc.com>, 
+	linux-arm-kernel@lists.infradead.org, Robert Marko <robimarko@gmail.com>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Rob Herring <robh@kernel.org>, Radu Rendec <radu@rendec.net>, 
+	linux-usb@vger.kernel.org, Viresh Kumar <viresh.kumar@linaro.org>, 
+	Zhang Rui <rui.zhang@intel.com>, linux-mmc@vger.kernel.org, Lukasz Luba <lukasz.luba@arm.com>, 
+	linux-crypto@vger.kernel.org, Srinivas Kandagatla <srini@kernel.org>, 
+	Georgi Djakov <djakov@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
+	Abel Vesa <abelvesa@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
+	"Joerg Roedel (AMD)" <joro@8bytes.org>, Robin Murphy <robin.murphy@arm.com>, 
+	linux-kernel@vger.kernel.org, iommu@lists.linux.dev, Guru Das Srinagesh <linux@gurudas.dev>, 
+	Amit Kucheria <amitk@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Thomas Gleixner <tglx@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Manivannan Sadhasivam <mani@kernel.org>, Will Deacon <will@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Thara Gopinath <thara.gopinath@gmail.com>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	linux-pm@vger.kernel.org, Vinod Koul <vkoul@kernel.org>, dmaengine@vger.kernel.org, 
+	Jassi Brar <jassisinghbrar@gmail.com>, Bjorn Andersson <andersson@kernel.org>
+Subject: Re: [PATCH v4 13/21] dt-bindings: usb: qcom,snps-dwc3: Add Camano
+ compatible
+Message-ID: <20261222-cute-lyrical-baboon-e74bb9@quoll>
+References: <20261222-sm7550-soc-id-v1-v4-0-69333fbc3230@inferno0230.in>
+ <20261222-sm7550-soc-id-v1-v4-13-69333fbc3230@inferno0230.in>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,110 +76,30 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-cpufreq-lmh-limit-v1-1-d9702a795417@rapaille.org>
-X-B4-Tracking: v=1; b=H4sIAPc0KmsC/yWMywrCMBBFf6XM2oFmRFF/RVzkMTEjbdomjQil/
- 26iy3O492yQOQlnuHUbJH5LlilWUIcObNDxySiuMlBPZ0VEaOfiEy84jAEHGWVFp0799aiJ/MV
- B/c2JvXx+zfvjz7mYF9u1hdrC6Mxoko42NFXitGBzsO9fV48PJ5EAAAA=
-X-Change-ID: 20261222-cpufreq-lmh-limit-d15093a22f8d
-To: "Rafael J. Wysocki" <rafael@kernel.org>, 
- Viresh Kumar <viresh.kumar@linaro.org>, 
- Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, 
- Manivannan Sadhasivam <mani@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, 
- Alexandre Rapaille <alexandre@rapaille.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797928184; l=2672;
- i=alexandre@rapaille.org; s=20261217; h=from:subject:message-id;
- bh=lSSZ4TbgASq9tGV4s0BozZ1/Vn6Ds3W4v8opVKgVJeY=;
- b=GfO17qRXWPvaYAA7I6w6tG+kILdwQdFj9RxncAcwW6U63rONEkvbnMMlW30cCzAPoK2xpTeMG
- aeEzOcjVJk1DwTVfA6j5owQFmu9WgQkhzqc9hPaCChzh86hT4zjvNU5
-X-Developer-Key: i=alexandre@rapaille.org; a=ed25519;
- pk=SaLC/j5p+yNXMkrUy/JE8hQ/gRhbC7dbu+v3DWxafn8=
-X-Endpoint-Received: by B4 Relay for alexandre@rapaille.org/20261217 with
- auth_id=1906
-X-Original-From: Alexandre Rapaille <alexandre@rapaille.org>
-Reply-To: alexandre@rapaille.org
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261222-sm7550-soc-id-v1-v4-13-69333fbc3230@inferno0230.in>
 
-From: Alexandre Rapaille <alexandre@rapaille.org>
 
-On OSM, qcom_lmh_get_throttle_freq() returns the LMh limit. Without
-throttling that is above the highest OPP: QCM2290 always reports
-2995200 kHz, with a maximum of 2016000.
+On Tue, 22 Dec 2026 03:58:13 +0000, Aditya Choudhury wrote:
+> Document the DWC3 USB controller found on the Qualcomm Camano SoC.
+> 
+> Camano has a single, SuperSpeed capable controller with five
+> interrupts: dwc_usb3, pwr_event, dp_hs_phy_irq, dm_hs_phy_irq and
+> ss_phy_irq, without hs_phy_irq. No existing interrupt constraint
+> matches it exactly, so add a new one.
+> 
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+> ---
+>  .../devicetree/bindings/usb/qcom,snps-dwc3.yaml     | 21 +++++++++++++++++++++
+>  1 file changed, 21 insertions(+)
+> 
 
-Report the lower of the limit and the requested frequency. This reads
-freq_table, so set data->policy, used by the CPU clock, after it.
-
-Fixes: c72cf0cb1d77 ("cpufreq: qcom-hw: Fix the frequency returned by cpufreq_driver->get()")
-Signed-off-by: Alexandre Rapaille <alexandre@rapaille.org>
----
-Tested on Arduino UNO Q (QCM2290): the reported frequency matches all 9
-OPPs. With lowered LMh thresholds and all CPUs busy it still drops, to
-1574400. EPSS is unchanged and untested.
-
-SDM712 reads the same 2995200:
-https://lore.kernel.org/r/20261213223553.616046-1-gabin278@gmail.com
----
- drivers/cpufreq/qcom-cpufreq-hw.c | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/cpufreq/qcom-cpufreq-hw.c b/drivers/cpufreq/qcom-cpufreq-hw.c
-index 2f731ec31774..d2aead3e1a40 100644
---- a/drivers/cpufreq/qcom-cpufreq-hw.c
-+++ b/drivers/cpufreq/qcom-cpufreq-hw.c
-@@ -166,16 +166,23 @@ static unsigned int qcom_cpufreq_get_freq(struct cpufreq_policy *policy)
- static unsigned int __qcom_cpufreq_hw_get(struct cpufreq_policy *policy)
- {
- 	struct qcom_cpufreq_data *data;
-+	unsigned int freq;
- 
- 	if (!policy)
- 		return 0;
- 
- 	data = policy->driver_data;
- 
--	if (data->throttle_irq >= 0)
--		return qcom_lmh_get_throttle_freq(data) / HZ_PER_KHZ;
-+	if (data->throttle_irq < 0)
-+		return qcom_cpufreq_get_freq(policy);
-+
-+	freq = qcom_lmh_get_throttle_freq(data) / HZ_PER_KHZ;
-+
-+	/* The OSM vote is a limit, above the highest OPP when not throttled */
-+	if (qcom_cpufreq.soc_data->reg_current_vote)
-+		freq = min(freq, qcom_cpufreq_get_freq(policy));
- 
--	return qcom_cpufreq_get_freq(policy);
-+	return freq;
- }
- 
- static unsigned int qcom_cpufreq_hw_get(unsigned int cpu)
-@@ -572,7 +579,6 @@ static int qcom_cpufreq_hw_cpu_init(struct cpufreq_policy *policy)
- 
- 	policy->driver_data = data;
- 	policy->dvfs_possible_from_any_cpu = true;
--	data->policy = policy;
- 
- 	ret = qcom_cpufreq_hw_read_lut(cpu_dev, policy);
- 	if (ret) {
-@@ -580,6 +586,9 @@ static int qcom_cpufreq_hw_cpu_init(struct cpufreq_policy *policy)
- 		return ret;
- 	}
- 
-+	/* The CPU clock reads freq_table through this */
-+	data->policy = policy;
-+
- 	ret = dev_pm_opp_get_opp_count(cpu_dev);
- 	if (ret <= 0) {
- 		dev_err(cpu_dev, "Failed to add OPPs\n");
-
----
-base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
-change-id: 20261222-cpufreq-lmh-limit-d15093a22f8d
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
---  
-Alexandre Rapaille <alexandre@rapaille.org>
+Krzysztof
+
+
 
 
