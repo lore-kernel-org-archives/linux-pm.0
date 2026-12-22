@@ -1,104 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.131
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797955794;
-	b=renIstNfloNQu8EGRg05+XW1EI1SfKRiTBQN+znDKaior2mS74UWYRV3gQyRfQP9RJ+d
-	 yBJ8VLcDgFmaZXc+YXQO+MBvVkumThmKjVuDd2kF5kqgIsavpNDddkfLFTzKP7vtIX6DZ
-	 oQARsZC9Fv3dtlNclYnFJb09p7YAmgl+U7u9e3YMxUcLTZBqoo/8rBPVno+E5ocpzKE3X
-	 8gh2TgoWrl4v6140sfBxPoQqOEqRtIiQRZ0rNITC0KBw+++voF+TK92VlG1YG+XzeGQQT
-	 yIpbCYBnBlrQoiqKANc6WE2jwyUwDlDzGU/ypeZc4vdXikK7WeVAXlHQBgPhOg07fhg==
+	t=1797955905;
+	b=FxTsxk55RbRHHCp+AYXWqVY27qsBvu6lHT9RqkbeyrzbrP5psAKfJ+9/6TDvEdafi4ZM
+	 qlVObB8dTx75LHYqbnzL+2I9hoyrH50tpQwJ3/MzJR9z97aOZx/vGFD/R7d2TrCo19f7z
+	 TeDFpeeBdo7TFM+2oC2650P8aD1sJNlbFrB+mx9pF17/SayMgN0GdCbr+p6GbWE8yD6wT
+	 ht0cK07D+rhTAktO8IcGuk2O01axt+4EYvAl9uJLUrD46+4a8fGYAspuFe7y+/5tCdUhH
+	 QRE/hEBN5acsfXiDZzVcfzl22nPANVqSje1ZVV0WF9gN9EHv+Aqjq7mE0zEZ2vU1nwA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797955794;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=5VIbs+yiUXyR9uHfKbvYbmWXDbSo8EZ2lC6A8jEHOWk=;
-	b=dQ0vQAQwTYqkkql2Pd76jsIVHiNtjI1hlbCkE/w9OzYqinkey3NmS5F7K79kKZEHWit4
-	 HDBpWG28Qfv9hjTgpdow9Rokufql1JNJ+tOA6cQ82KYfNByGXrwP7geRzmHtqzL0FrCDK
-	 J5wiBfYfHQaC4DF+swVBYbZmTCG5hDzvy9es5Bl/2Vb/ACyOl+Yw/30T/IzL9WvQr/ScS
-	 u/Yt8KHLFVgzChdDR2LxqZr6x+964RndGYB/w+EsZixdBXmg455EG1/S6IYySRufIo+/J
-	 SCJbh9c3LuYsEBBZxLlimZY6bGOX1LNVGNdjTWLD3zBazivnlDovUIY3F3Fib+pWFCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797955905;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:X-ZohoMailClient;
+	bh=VeJP6mCoFQvGB1xSylkkWtsdb1fzjBSTCl3sisEg5gg=;
+	b=1qE0ciYJgSu813CI152sRMVhROrENZEI9JHVQalK4KxtLGn1zeXE8WDsR2X+1i8Hmual
+	 lJMZ7VPnkcdy+QA5CRvzxYYDCM80TlAUPeqn7d5h1YoslDsPaYDY01R2F9Gl7UA/azDdJ
+	 sgrqXh7pb6gXWgzF2UU3JTzpEVu+u8kDLCsNX+jYYDEuIeweFltZTLn6W5hj0JCPQtJLR
+	 6sJ4c6ogETzcEelNBbwT0K/RU03prnsJyEvd30PIqemsCqTTk+VAYaWd3ny8og7etY8Wo
+	 GZxvadLHYOnPA22QSu9dKh+4uuqQydObhqTP826QwH32GEA1pgvuBGYq1NAHDAwwuSw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jL1favyx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.131
-Received: from mail-oo2-f3.google.com (mail-oo2-f3.google.com [74.125.231.131])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b="J9ho2Jk/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+Received: from sender-of-o51.zoho.in (sender-of-o51.zoho.in [103.117.158.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D129260A3809
-	for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 16:09:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D129260A3809
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7286606A68F;
+	Tue, 22 Dec 2026 16:11:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7286606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jL1favyx
-Received: by mail-oo2-f3.google.com with SMTP id 006d021491bc7-731620c118cso304069eaf.1
-        for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 08:09:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797955793; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OJ9c8TDVkgMP8IL7X/Hj7hJMFof6+gmt44rcuOeh6LOW64JsENzOKSNXvqeORnexLL
-         HUm8Ar9T/eFG1i8dTzypCb//DfG3NYxJyxooK4Yf9cxAFnxwLOzG2llYMehqI5PdOlWt
-         S6d+W2Gz9JlZv9p41xN4rlEcYB1VnKwk27UiWxvhL5EI0KndNT3flf/UxcZB6UWWO7G2
-         EW8FdQhMVfWr+OLX44w+uP43algbsEgvCoZVbQnUWEdLBN0mz7B0xX4mh7FxTTZgUq+h
-         qBKWg7ANljZRB6mW7wSyo7qg/fXemIIVJsx1s10ZpYjiAWBBqI6iHo03CQrTCzDwY8mf
-         MzEw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:references
-         :in-reply-to:dkim-signature;
-        bh=5VIbs+yiUXyR9uHfKbvYbmWXDbSo8EZ2lC6A8jEHOWk=;
-        fh=2TLJavOfEPA2Dto/uGJoZjziqRFpVAXl1unRnm4yvXA=;
-        b=oHiO1oj+XkggA4/B68QPq6EFPYb6hNON/82RDfdEQVFwnF+qE85qQkNeeHI1jfcQoP
-         Qikx9ooJCDMU1bOKCCzGxX6g51B4IUKDGz0qt01YLCRxZOwEDdYIoFecN0vJ7coU4UhT
-         8AAQvoSQoWsjBWycyK9sxOVKF3BAghRJ/tbSEJOCGgHVsQd+kMITv7CgDdMUowCDxQnW
-         XsdXNT5qtGJ7nqwb2PAjdYB4HOlNECKUvvvpbeJ7GoFq2knIp/fOQRlrglWmfq2FyTy/
-         poOnJ7co3Hbr5XTZBquQzyC+D8Ig8B7swjq182oSpeFcDOEpyhUO8Dft0Il5P6SWJ+iR
-         G6ig==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797955793; x=1798560593; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5VIbs+yiUXyR9uHfKbvYbmWXDbSo8EZ2lC6A8jEHOWk=;
-        b=jL1favyxueF4/FNVvK419Uy5Po/nHzg96ipN9Q3sB7YEH4Oscaw8kO3LXd1metwVGW
-         LC5DXBA/gGLjYIM7/OiHcoHf9zWG76YbfDR2Mz4KAgZsVsG3s00Al2EA3vXn3OV0H1mH
-         i/WEfrLLD7vHyVqKEl42jNP7+d7gXwrtjBJ8t5WHDMCfZtTDKuwLEVOBVX7GqXgMMc/+
-         wTk9q+sosDZ8Lyu4fvzc8F3akGnIQiR26uVDb2H1VsTFXYkcScNCpRfmPFOsb1o03bHa
-         WOhP7AghWjfFSiQjjje2e6EtpyI5U5xZRZkF5rCqysoQIGmV0Wz5x8AuG3aVTLWE7nn+
-         0Uvw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797955793; x=1798560593;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=5VIbs+yiUXyR9uHfKbvYbmWXDbSo8EZ2lC6A8jEHOWk=;
-        b=AXkIXN5fLmMLzv1Vd6T49QaOtC59fZlkJ17Sl5nuZUJAjyJ73VsUaGHS6oN5vynhZS
-         J0T1O41J/03xD8Ovp+5VS0suiFejq/HmXNVo8oUoaaUNzvXCFFfVu2fYxmowd0xgaUCX
-         Zk4VR01hnxBuDYIvzbM7+6fjGzAveB4ba85C35S/Zpn0uBqpSi3O43wIp8EF/cd6ydqZ
-         5hOU4DEkQRDbu/QfrcVNPxyi3tmDetDd8YfJXfLeLdAABJ7wOBYF3h/EtW+8sU8CMxJR
-         MIvg637uE25W2TG5oG5/qfOGGdC/Z7xEKMlkmAejbzySL6Xk+BqlFWdov40VMgYcZiYm
-         6iNg==
-X-Forwarded-Encrypted: i=1; AL+hErGbttbMzsDd88SUKO7lAfmO54yCsOrV3oE4ucuvogPp7FnlneVmUOdzsQiPAoqbQMT5xQSWKAjK+g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uElIJu9cWy2sjCTyXo5+Dz2xU3vruiLqS36kpBUTYolF15vfv+J
-	Q2bGRH5sx0fv2kI6fEidmY21ZOZy1yNIs6Bu9fblsUWUaKotCr2+d3po3ZDM6c63HiUBJqgOL8t
-	c2Yr7uTjjQSky+m3S8gPTuVGU5fv0Uww=
-X-Gm-Gg: AZFdTZf+/tk2zwtgHfUsfVmAB9sS77KnSufNSVNbFAVlW1ZKs9J9vtg7c8ze+eESPhJ
-	g+ZryE3s7ErGmLUyoPBhLkLjDzgsfDl/DuDYQqNZIGKT2um6kRQvixWTF5J4eDjtpPGYl5tdVeI
-	sVbuNrprd2g4+8svVBZtNU8PhcxFjFN9/0csDdQRYCODHNLSd8vJnK7oUuCnSWBFaygAQDzz+6s
-	HbufH5spRL0RZVjZHKvN/d7iGHKgpfZQ7Qck/Wp6HgTrlGfer2JyC3/zZD6qPZRjRo5TJrOKQ0k
-	pQ95gPVaJH8Km8DpEEmo524eR+8nEah3wN7E9F1GPWN9QYlhH2IcIU+7sI9pHlc3ePovWpxHSyD
-	czlt+2IAYdGCC03BPxM9OWVtR4b4sfkq/boPjSrlE+OkZ8GlJYFcHU3uM
-X-Received: by 2002:a05:6820:2906:b0:71b:f012:5ad3 with SMTP id
- 006d021491bc7-73ac6678cc0mr1931273eaf.54.1797955792878; Tue, 22 Dec 2026
- 08:09:52 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Tue, 22 Dec 2026 08:09:52 -0800
-In-Reply-To: <1202461f-3e8a-456d-8103-5b5528aac203@kernel.org>
-References: <20261220-power-supply-max77843-charger-v2-0-d84ae3806cad@gmail.com>
- <20261220-power-supply-max77843-charger-v2-1-d84ae3806cad@gmail.com> <1202461f-3e8a-456d-8103-5b5528aac203@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=J9ho2Jk/
+ARC-Seal: i=1; a=rsa-sha256; t=1797955889; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=ccfEnZFWWMxWPAg6c6T9+bxE4lC4bR+df43emY5BLtYDBlYvathrC49RrsfTq88IwgGc1LfF+/BanpquRbE+9/Guvm0Q6MbE1LmShtkCP90loE/bjhVBO2N756oTGKRxYligLPsnOFB3CVw+Estn/RE7yEtHqYP41ZeahcXqnrw=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797955889; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=VeJP6mCoFQvGB1xSylkkWtsdb1fzjBSTCl3sisEg5gg=; 
+	b=bgeTXYThE57DIDiZbWC3UYqoHHIqPEGPNCV5aFQHWSqVpNtp/BkpRl4ne18ZYwlKGI9JEGnIwZxRXEzY3m1XAeUkUbs6vgY1aUwAj9mUznC7KCix6RkTZYnoZHuWSSUsO6zpgwe5L4dlBZ/syDldlAn7w4YAlbHLMikzxdV0jIE=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=J9ho2Jk/RPu3gHDPh4ZpAAkUlKJ5kqBANyUA0gLaO0+lcuUstXVz9KbtkRnY8tVNa8IOrKwQo5FSjd8n4R2Vpb58uxqYspjs4bX9CkEf++to7H9toAcbVaHkEWwjcgyC84fcuLduKiWsi1f9KIpgOHDG9eRfa9FIl1Q914heL0E=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=VeJP6mCoFQvGB1xSylkkWtsdb1fzjBSTCl3sisEg5gg=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797955887381766.6949839127517;
+	Tue, 22 Dec 2026 21:41:27 +0530 (IST)
+Date: Tue, 22 Dec 2026 16:11:20 +0000
+From: Aditya Choudhury <mail@inferno0230.in>
+To: Coldboot48 <fpestudios48@gmail.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Sebastian Reichel <sre@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] Add OPLUS OTG VBUS quirk support
+Message-ID: <ayqhKPmZLg8kAG1X@inferno0230.in>
+References: <CAKtGcbnYUDf-4CTXs--XD-bOLEf_Rfszgg1kHAN27LXOYn+tJg@mail.gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -108,38 +70,73 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
-Date: Tue, 22 Dec 2026 08:09:52 -0800
-X-Gm-Features: Aa3M54qBwcvRw-u3JbJOP0GwFgHxWGTCT1PjTcoGZUg2TJDeHW7ouH4S356eOp4
-Message-ID: <CANiBRxddOW7=VQ36Cbmonp5fzyBgCEPhf1VUNRufnHtKN8TXQg@mail.gmail.com>
-Subject: Re: [PATCH v2 1/2] dt-bindings: mfd: maxim,max77843: Describe the
- charger child
-To: krzk@kernel.org
-Cc: cw00.choi@samsung.com, sre@kernel.org, lee@kernel.org, robh@kernel.org, 
-	conor+dt@kernel.org, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org, mfd@lists.linux.dev, 
-	linux-samsung-soc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAKtGcbnYUDf-4CTXs--XD-bOLEf_Rfszgg1kHAN27LXOYn+tJg@mail.gmail.com>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.904.56
+X-ZohoMailClient: External
 
-Hi Krzysztof,
+On Mon, Dec 21, 2026 at 08:52:14PM -0800, Coldboot48 wrote:
+> The charger firmware on OnePlus/OPLUS SM8550 boards requires the AP to
+> set vendor USB properties 17 (OTG AP enable) and 24 (VBUS regulator
+> enable) before OTG host mode works.
+> 
+Hi,
 
-> There are no resources here, so can't it be folded into the parent node?
+Thanks for the patches. The OnePlus Nord CE 4 (Camano/SM7550) needs this
+too, its firmware uses the same two properties and the same OTG
+enable/disable notifications.
 
-Yes. The charger uses the PMIC regmap and has no separate firmware
-resources. I removed the child binding and example in v3. The driver
-uses the parent's firmware node.
+The patches don't apply on linux-next, can you please rebase them?
+qcom_battmgr changed there recently, for example
+BATTMGR_USB_PROPERTY_SET is already handled since be5e7367bceb ("power:
+supply: qcom_battmgr: Allow setting the USB input current limit"). Your
+mail client also wrapped the long lines, so git am won't take them.
 
-In my held local v4 draft I dropped the dangling of_compatible
-strings from both the charger and fuelgauge MFD cells (neither exists
-in any in-tree DT or binding), so mfd_add_device() stops warning and
-matches by platform name. I also fixed the MFD/MUIC teardown
-lifetimes and aligned TO_MODE/HT_MODE status reporting with
-max77693_charger.c. I'm holding v4 until discussion settles.
+I couldn't test your patches as they are, so I adapted them to
+next-20261221 and tested that on the Nord CE 4:
 
-> For the record, the original work from 2015 was apparently never merged.
+  - a USB DAC works in host mode
+  - an unpowered hub with a mouse and the DAC works too
+  - with a PC, VBUS stays off, the phone charges and gadget mode works
 
-Thanks for pointing that out. I shouldn't have treated that proposal
-as an existing binding.
+> Property 17 is set when the charger service comes up. Property 24 follows
+> the charger firmware's BC_OTG_ENABLE/BC_OTG_DISABLE notifications, and
+> its last requested state is replayed after service_up so an early
+> notification is not lost.
+> 
+> The requirement was verified on a OnePlus 11 (SM8550, salami): after the
+> AP sets properties 17 and 24 and the port is in host mode, a USB mass
+> storage device (058f:6387) enumerates; without the VBUS property, UCSI
+> reports host/source but no device enumerates.
+> 
+> The sequence is board-specific, so the first patch documents a boolean
+> qcom,oplus-otg-properties property on the pmic-glink device and the
+> second patch implements the quirk in qcom_battmgr. Boards that do not
+> declare the property are unaffected.
+> 
+Maybe use a device-specific compatible instead of the boolean property?
+Xiaomi taoyao also has its own firmware differences, and qcom_battmgr in
+linux-next picks them with "xiaomi,taoyao-pmic-glink", see 385b733ad1a9
+("power: supply: qcom_battmgr: add Xiaomi taoyao support").
 
-Best regards,
-Jiang Tianyou
+This is what I went with for the Nord CE 4, and qcom_battmgr turns the
+quirk on when it sees the first one:
+
+        compatible = "oneplus,benz-pmic-glink",
+                     "qcom,sm8550-pmic-glink",
+                     "qcom,pmic-glink";
+
+Best Regards,
+Aditya Choudhury
+> Coldboot48 (2):
+>   dt-bindings: soc: qcom: pmic-glink: document OPLUS OTG quirk
+>   power: supply: qcom_battmgr: add OPLUS OTG VBUS quirk
+> 
+>  .../bindings/soc/qcom/qcom,pmic-glink.yaml    |  6 ++
+>  drivers/power/supply/qcom_battmgr.c           | 94 ++++++++++++++++++-
+>  2 files changed, 98 insertions(+), 2 deletions(-)
+> 
+> -- 
+> 2.56.1
