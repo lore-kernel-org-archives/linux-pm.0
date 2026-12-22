@@ -1,87 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797980724;
-	b=z4+aKWBHQMJTT3s0JI6ilILoovrKPthqGDtYlvsbmML5qGCM629C63nScfWX87X8I6S+
-	 aneAUgM4TB57yOPPSlb3rbpz8mV3RB5zYPce3uC0NDHoXD74zwdomseAO/lSZqHh0W6CF
-	 zB8A4vN3jkLF4sy5Oii5ItT/sD5cxfwzXo3JM1qSH/6jzctiW9A4uADzfOBm9LbUWHCgU
-	 J7aP199FccPUAcGh+TwJi4xOrfkhcVQ3mntC33XestrgoIsp1HZGUehC3nhNjC0qO/j/N
-	 7fSDOLkZ5EwOsg55iwntjKouM2pSqxEJ/4YXhZwr9BrP62HYFNyVS0eCKFCbdLIgpoA==
+	t=1797980729;
+	b=fGrqnwbjvLlwhnSRVl3u/npSQtYghNAbGJwykMW2jZ97UsOFyFe9BukZouT2DIn4a5mK
+	 nAXESkU59y2ZsbOMauQ6jzYHUqA/Hey6TvQU1MKPcHqKNE5o7j0kcFamg/yLzOMfyxEkS
+	 6h0ar4bzzVqIRNgYFqda+7zE+JBfysranr9XM+lHqsCrrG+izefHBDvXmAu0yZea1ppE5
+	 2LlTp59e+BN2qhepamqUjb2Vpj2xqNu7EkdgFGmglJT25f5SVKL4n5bAMElIxpnUizEjK
+	 dkwvqw0E3IlRIQysvy9wnAeT3G+hY5xi+pUYZK3yXGsb/N8M0z6cgdvqtlysNUo6+zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797980724;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797980729;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=d3zs0KJi1NNola6zMenvytNThEn8P1yhnYGeIHmBWjw=;
-	b=uf/HEM4RWeBrOyGMYdSPWTwGc/q5XCkSII8zksFcRjnrHskaxZtxIWppRBKHzgd9QilP
-	 weYQuycbS/ae7voAPljdUoVFb76VHWlTzK8FIdOm8F/OU0q/Zhug2pTWZPrQN7k0wxE53
-	 8K/hv3GcRuZ4eVSRW9A0Ttsi8cMn0qyX2MaPksllYh6LBUfakBDsUDa6D7geoTBUiYK2L
-	 3TzUq53IrbWh7irycSefGKSiroDp0H1OOSa91aB4d3E23Dyjh3TWN/mHwdvcTJa+Nb+TR
-	 rUjLu8Jan2LXJqK91D+liqAcmGJMxGLrQ/IDqQPZcqVmBcSuWby2QC42jAVJ6G09HqQ==
+	bh=ICzuDNJkMD58Zbnqk40iYJ8yeggPPZc1hUQlZbCK1gU=;
+	b=Ak+D2ph8alqoCCyU80KSfstDRglw+8KvbcROiGeLRAsBYpsnEixAl/qY4EvJXF0YJgnl
+	 S5x73Nitjms9/vtkBl7BjjR7BuFmNWxW4AWdiE0JozKA46cLFUgRDZpcuiBwPEGAFiQ22
+	 pDP5OqrqCJGsrTxeV7S9jfA2EIxMC5QtiBfPL2J31do8WXRhALKlCoItvm+jIjyRjJuPO
+	 rKft1gLJZazIqupFlUnDx30XEsE9/FkBlGpnBUgPBfn9ip7WANgxyOI97kRy8eGhnyhzJ
+	 w+9Mg/xfcvjRD/5j3+BWRNXxdkYsPq93GB1vy89a2yQor26K9fNrzR/bPxo0oZMJNMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=tle.id.au;
 	spf=none smtp.mailfrom=tle.id.au;
-	dkim=pass header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=ZKXQ0BJV;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	dkim=pass header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=Cf5EEryP;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0C8E606A336
-	for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 23:05:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0C8E606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E799606A336
+	for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 23:05:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E799606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tle.id.au
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=tle.id.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=ZKXQ0BJV
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f715e64388so8963785ad.0
-        for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 15:05:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=Cf5EEryP
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f738ca2b60so7054005ad.2
+        for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 15:05:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tle.id.au; s=google; t=1797980723; x=1798585523; darn=vger.kernel.org;
+        d=tle.id.au; s=google; t=1797980728; x=1798585528; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=d3zs0KJi1NNola6zMenvytNThEn8P1yhnYGeIHmBWjw=;
-        b=ZKXQ0BJV30Dx4A/tIaTJNbAgdz/k4sZkKNEodmoGOmCI/Rsfm94W3gB/O6aNRHJZxF
-         I4fEpRB1um97kvbq1wOjFk0kPnwTrKpWynWu8SkI/1e9hxpFmLPmb9V9QWcVKv6ITmNU
-         CqguBaE7dfk9T6kxYnByOMwu0VFXEXKkNJxrbRsKpqK6phJjUjtmXu+zrSVd+AUFtJY+
-         mwDbj2spji2NEKQKyuqLCF92lJ5lDPGJ+p2eau6W5floy0kc3OcD2gGbAJBnaQLNMgnA
-         5Eavt2nH4+beAAvEVUfVEQWhsQBmAx//FYinqq7jMSQ0jmli2AvVLxJBJchiHh1IMO/m
-         GuIQ==
+        bh=ICzuDNJkMD58Zbnqk40iYJ8yeggPPZc1hUQlZbCK1gU=;
+        b=Cf5EEryPZgR3jfFwYX2jGc+hN+uSls9zuqX82Og0MnnS0/vR+dkXEoZVfBg7i3reMl
+         nwu0lefIhd3hnY2h+5CTdUjALiqw4GRwFz44Hg741CAcEdu/oaPcsch01w5UzbW7sJ5C
+         GZ6QZL6fXwF5bjwg0iARyAfyfVeW/7cvRaWqsxHzHY8E+Z3NDYiQy5k/oC5fT1xdkYva
+         43kTIppoXZiKWbpcON/MkU2gJ4wZlos1GsUdxhjmNglOzt6LG+ecsRrChUhUAZlcM/KW
+         yscqHLrdyx2Q6Y92vMgHUUli7AtOTucfb9cCBRcYnptxdbqBj8pGJzuGS/WQJOVrmZOx
+         o9ng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797980723; x=1798585523;
+        d=1e100.net; s=20260707; t=1797980728; x=1798585528;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=d3zs0KJi1NNola6zMenvytNThEn8P1yhnYGeIHmBWjw=;
-        b=jFNbM9hjX0XhpQdymJq1HMr0aTO79D6T0TG4HwTJnWiiybGuGVVVv+18EFEdm20hQH
-         /i2/xjcfyQ24muDsBUgwgsTmht4KfooHdRTsLGmDZGz7jeeb1q2ZrNfRh4T+waOkv6+e
-         SUTyAh1tC8+yvQP6hfwxJvcp2Uuv9+Tak0SOd61Z0oqbnB/tbNsdWgpLc8aRY2JJlpYv
-         dNmL0ZDytz36TgMHopwJYFJfnJiKoVP+fSQ+PQG5bQh/LVtzQtH4ASZprER5ZW+u85i4
-         zcON3Hz6f8LkJCFxGQr4iXGSHsQDd5MLFtQGaeTotFsPqXYh5uTicGyr/FRbkrCvVNU1
-         iRaQ==
-X-Forwarded-Encrypted: i=1; AL+hErF7/EiAbnuUZS8dkx+pxqmQR8aNHk+2DmoiChPV7f6e8+yVyVnuaxLbFE2v2xZJMGUh4mezfdKhUQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG4ZZEECdw4sOC7K2jcW51KyOCQf+/0yeczUtaGZas9HB3mnY6D
-	CKPI4P3hALIMXzZAI2YhAUt/Hh4HLtM0405IXRBo+h6XiZ+Ieu8F6GCQBR4xU2kN7Gg+8dV898B
-	lBWJQoM1wmw==
-X-Gm-Gg: AZFdTZeydeaHsTyZ2J2CUQHpAIRQCs3TSvQjPF3tZSkoYAkaPSHxMOTeLx7hKQfS4VA
-	sqMBiyiZCA6EqIFW40gYMfS6xuv2tJO17QkxXivymxda6vXZybCEp6MVsOO2YbzvxkuKH6LqWKd
-	/d1ETi9teO5t+y2YsKtr5omon+Ri6upLzAZn6TrPfY4lWJF2Yoz1dwJnZFsvAmsG3NbFQDG/4xe
-	sph3cWqX9sxXEixTDrlmqeQpPSCMnQ46upoSg8YFeIHj4BurUix+s13d5exM4uTKeT8zM5laxSO
-	6ROtKxFoy/xGl+A5DPJL0y97sFxJve00hToRy+wsoEmMiFms6tfi3k7v8Okje0+KmY3fYnhX2wA
-	IOFuO4yHM08HwNhr5FZWT8AZiUwNFGaxjqRP8rCryNLyVbKCy9vHaD8L1Zt/ZG5cgXQXKlJfc9+
-	lGLbj1Tw8w5VNcC+zn3zj9nMQ3Nb+vmhWClm/ria8Mb4PNLnz98tgo5mX7ywjy6nhNgGrWJGk5B
-	YNX36eLnzxducy+ZDmVKWiSF4wnKReYO+PK3407pKq2RbeucQTzQYKkdeZ7uyARiphCZTM/gmpa
-	pPP396wWEs6WJKuNyhWICbX0t6AYIt4cnmfe4nEFLaz5P1X2H0gSSnGN7S7lsAwEZaal0O8fQm+
-	15gg5cRVXhDt4wzuZh/yhi8omt0XmR4P9uhJ8C1cOZ5iXlZpWZShoDWJ66e29u3vh/q54Z0P45o
-	EIPDMqwQ5YARnfTXs=
-X-Received: by 2002:a17:902:f78b:b0:2f7:5a9a:f26c with SMTP id d9443c01a7336-2f7722e98c0mr30303195ad.37.1797980722883;
-        Tue, 22 Dec 2026 15:05:22 -0800 (PST)
+        bh=ICzuDNJkMD58Zbnqk40iYJ8yeggPPZc1hUQlZbCK1gU=;
+        b=zMAsvYvb4IumoAOteflyF8t/2mQFrQHAVn6RWtIE0IUyPGWnIh4vByyRk+Bq0WyxPr
+         7JFc/xZ8aoPNn003z7ZNYbbP8CsX+fGw7o4Om3+4qtfh5x6fmiM8SdnI+LGkLPM9jLa+
+         hqEB2pD6chnpRv627FHQMuBFIvu19wInoq6yDSmsndhXvh/OLLxcGkV0Z4Ku5i2GF4JU
+         6S4zv2bXzyAsdoPf/1Hi0UocNzuzV1flAM47RiQH+OBhXWgt5wimEg9CULJso3OxUdYG
+         42ikYqxYBx4dX1Yg+/LiL0WNH2Q4RkU/BLOnkLdqdGprlwVyCWMmab77mShuNF9aRtc7
+         bogg==
+X-Forwarded-Encrypted: i=1; AL+hErGsrE+YHwmO6wViSqyHiptBPgS+O6vU4FhPKUQnnrsnBhalVLTwWVZiq8FLSMYCvr+pGM1nZpJmOQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFAzBQgO0iPQc/xmebxRTkdCjsysH7kdiQ4lHgQOTfMewc3zq/u
+	e6TEgLAPpIgrg2Mggj2YVzkxsI3UyhKNypZtU6Q71ZYMijTFdzkzycGyF8vf5eb6Zf0=
+X-Gm-Gg: AZFdTZc7OCq1EeHWMJUF6lEptM85o70rhCEMDKviNpX7uEULlJUnLVyCR0CJDPXnPKX
+	ozdM6srOKiG1ZBAQmVji9fK7s93SYDxF8LLbxfgYglhMlE+/lPw18SDRLA3kUIbXE//T1dxx3eb
+	fiHqL+VU3qDj9SJ8M6+a3iDR2U+LiwOTq7GX9jsXUdP3ApYYglx5327tZlpDslFGJ0alk7l1DwC
+	sXdmemRsvnXhDclZPy5zYHHAzn/ZOPQZ5XHNMV68IoZNXJKxeF1t7O5GwiLUlXtsWRll1O9OWgo
+	O2I9gywoFcwACI6MOnPBEpc2QEpAWGrfIqcwUAsnQvUpb3ydmYyisIhfnBxY8GOProq4HBNhder
+	KCcU/D/kSbZo5zPHRZTWrdB+ciZKPQOUuNU9Hv73ExG7jal3EUdBYqKg541gx4EWOziIqbuFY4O
+	at9tMvAu/FHXx+kXWmLihKlqA0u6ALee6W7GOHo6D5mNoZmXCEUFTUi7EMlsu+ifddE/9hMFk3s
+	vNEEYkbbWWp2i4/MmaCTnP3HlQK9oCyrWZIcPgKxiefONHrq0NZAdYMeTAyPYw2zC8SL548DfiJ
+	+9dvvOFgY3+EYh3DZfpXbRBNlEPgSHEdGld8ITYl/+9w8oPhLrVFBxHJ6k7K5CXeG5GUgd425Qu
+	zs8yB3HijNmqdN59UIipzmIC4kkrSWPUXPc/01Rg2AU5fdC/K0DpI2OzJFoA4XyT5wNyN5fv5FK
+	/ysZOPP53IlwI7sDE=
+X-Received: by 2002:a17:902:f687:b0:2f1:95c8:a70c with SMTP id d9443c01a7336-2f77237ad7emr26985385ad.17.1797980728138;
+        Tue, 22 Dec 2026 15:05:28 -0800 (PST)
 Received: from MacBookPro.lan (2403-4800-34cf-9200-a4e5-8a22-4475-4a35.sta.dodo.net.au. [2403:4800:34cf:9200:a4e5:8a22:4475:4a35])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212454sm79063215ad.19.2026.12.22.15.05.18
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212454sm79063215ad.19.2026.12.22.15.05.23
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 15:05:22 -0800 (PST)
+        Tue, 22 Dec 2026 15:05:27 -0800 (PST)
 From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
 To: linuxppc-dev@lists.ozlabs.org
 Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
@@ -95,9 +94,9 @@ Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
 	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	=?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
-Subject: [PATCH 5/6] powerpc/pseries: Unregister the boot CPU's DTL across hibernation
-Date: Wed, 23 Dec 2026 10:04:44 +1100
-Message-ID: <20261222230445.35663-6-8@tle.id.au>
+Subject: [PATCH 6/6] powerpc/swsusp: Don't restore the timebase in an LPAR
+Date: Wed, 23 Dec 2026 10:04:45 +1100
+Message-ID: <20261222230445.35663-7-8@tle.id.au>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261222230445.35663-1-8@tle.id.au>
 References: <20261222230445.35663-1-8@tle.id.au>
@@ -113,127 +112,174 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The hypervisor writes the dispatch trace log by itself, at the address
-it was last given. For a kernel resumed from a hibernation image, that
-is the address the kernel that loaded the image gave it: the image has
-other things there.
+swsusp_arch_resume() puts the timebase back to its value at the time
+of the image with mttbl/mttbu. That was written for the PowerMac G5.
 
-For the CPUs that are offline during the resume, "powerpc/pseries:
-Unregister the DTL before the VPA on CPU offline" takes care of it.
-This patch deals with the CPU that does the resume.
+In an LPAR the timebase cannot be written, and the resume takes a
+program check at the first mttbl. In a QEMU pseries guest, under TCG
+and under KVM HV alike:
 
-Add syscore operations that unregister its DTL before the low-level
-hibernation code runs and register it again afterwards. They run on
-both sides: in the kernel that loads the image, so that nothing is
-written while the image is copied into place, and in the resumed
-kernel, which registers its own buffer. Registering restarts the log,
-so restart the vcpudispatch_stats reader's index for it as well.
+  Oops: Exception in kernel mode, sig: 4 [#1]
+  NIP [c00000000015395c] nothing_to_copy+0x60/0x104
+  LR [c00000000033d710] resume_target_kernel+0x190/0x230
 
-Syscore operations also run for the partition suspend in
-pseries/suspend.c, so the DTL is unregistered and registered again
-around that too.
+Skip the write in an LPAR. The timebase then differs from what the
+resumed kernel last saw, by any amount and in either direction, so
+make up for it: swsusp_arch_resume() passes the timebase saved with
+the image to do_after_copyback(), which has
+hibernate_resume_timebase() move boot_tb by the difference so that
+sched_clock() stays continuous, and restart CPU time accounting with
+vtime_reset(). timekeeping_resume() already copes with the
+clocksource having jumped and reprograms the clockevent.
 
-Only the log that the kernel registers at boot is handled. Without
-VIRT_CPU_ACCOUNTING_NATIVE the debugfs and perf interfaces can register
-a log of their own, with a buffer that this code does not know. After a
-resume such a log is still marked enabled, but the hypervisor no longer
-has it and nothing is written to it. That is not changed here.
+Nothing changes outside an LPAR: the timebase is still written, and
+nothing is adjusted. Whether writing it is right under OPAL, where
+only the resuming thread's core gets the new value, is a separate
+question that this patch leaves alone.
 
-The VPA itself stays registered across the resume, and the hypervisor
-goes on writing to it. That is all right only because the boot CPU's
-lppaca is allocated from memblock early in boot and so sits at the
-same address in both kernels as long as they boot the same way. It is
-the same assumption as in the real-mode copy patch, and as for the
-paca, whose address in SPRG is not restored either. Nothing checks
-where these are.
+boot_tb loses __ro_after_init for this.
 
-The DTL is registered at boot only with VIRT_CPU_ACCOUNTING_NATIVE=y.
-A QEMU guest built that way, 4 CPUs, under KVM HV on a POWER9, with
-the rest of this series applied:
+running_clock() subtracts boot_tb from the virtual timebase where
+there is one; this patch does not try to keep that continuous.
 
-  without the offline patch and this one:  0 of 3 resumes clean
-  with the offline patch alone:            7 of 10
-  with this one alone:                     8 of 10
-  with both:                               26 of 26
+With this patch a radix guest resumes: all CPUs come back and its
+NVMe, network and USB storage devices work. It is the last of the
+series for that reason: the two patches before it deal with what
+would otherwise damage the memory of a guest that got this far.
+vtime_reset() is empty unless VIRT_CPU_ACCOUNTING_NATIVE is set.
 
-The failures are oopses from corrupted memory, in various places.
-Under TCG the same guest resumed without either patch, 2 times of 2;
-QEMU does not write the log there.
+Tested in QEMU pseries guests only. PowerVM and the PS3 are LPARs
+too, and are not tested.
 Signed-off-by: Trung Lê <8@tle.id.au>
 ---
- arch/powerpc/platforms/pseries/lpar.c | 52 +++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
+ arch/powerpc/include/asm/time.h    |  2 ++
+ arch/powerpc/kernel/swsusp_64.c    |  7 +++++--
+ arch/powerpc/kernel/swsusp_asm64.S |  9 ++++++++-
+ arch/powerpc/kernel/time.c         | 23 ++++++++++++++++++++++-
+ 4 files changed, 37 insertions(+), 4 deletions(-)
 
-diff --git a/arch/powerpc/platforms/pseries/lpar.c b/arch/powerpc/platforms/pseries/lpar.c
-index 9965ead1e93c..1669ce5d61d7 100644
---- a/arch/powerpc/platforms/pseries/lpar.c
-+++ b/arch/powerpc/platforms/pseries/lpar.c
-@@ -18,6 +18,7 @@
- #include <linux/delay.h>
- #include <linux/seq_file.h>
- #include <linux/stop_machine.h>
-+#include <linux/syscore_ops.h>
- #include <linux/spinlock.h>
- #include <linux/cpuhotplug.h>
- #include <linux/workqueue.h>
-@@ -677,6 +678,57 @@ u64 pseries_paravirt_steal_clock(int cpu)
+diff --git a/arch/powerpc/include/asm/time.h b/arch/powerpc/include/asm/time.h
+index 7991ab1d4cb8..95047392ad3f 100644
+--- a/arch/powerpc/include/asm/time.h
++++ b/arch/powerpc/include/asm/time.h
+@@ -33,6 +33,8 @@ extern void generic_calibrate_decr(void);
+ extern u64 get_boot_tb(void);
+ #endif
  
- #endif /* CONFIG_PPC_SPLPAR */
++void hibernate_resume_timebase(u64 saved_tb);
++
+ /* Some sane defaults: 125 MHz timebase, 1GHz processor */
+ extern unsigned long ppc_proc_freq;
+ #define DEFAULT_PROC_FREQ	(DEFAULT_TB_FREQ * 8)
+diff --git a/arch/powerpc/kernel/swsusp_64.c b/arch/powerpc/kernel/swsusp_64.c
+index 562ea7e51f55..7124d8215521 100644
+--- a/arch/powerpc/kernel/swsusp_64.c
++++ b/arch/powerpc/kernel/swsusp_64.c
+@@ -14,10 +14,12 @@
+ #include <asm/mmu.h>
+ #include <asm/tlbflush.h>
+ #include <asm/interrupt.h>
++#include <asm/time.h>
+ 
+-void do_after_copyback(void);
++void do_after_copyback(u64 saved_tb);
+ 
+-void do_after_copyback(void)
++/* @saved_tb: the timebase when the image was taken */
++void do_after_copyback(u64 saved_tb)
+ {
+ 	/*
+ 	 * SRR0/1 are not part of the image: they hold what the kernel that
+@@ -38,6 +40,7 @@ void do_after_copyback(void)
+ 		slb_flush_and_restore_bolted();
+ 	}
+ #endif
++	hibernate_resume_timebase(saved_tb);
+ 	iommu_restore();
+ 	touch_nmi_watchdog();
+ 	mb();
+diff --git a/arch/powerpc/kernel/swsusp_asm64.S b/arch/powerpc/kernel/swsusp_asm64.S
+index a9d7646799b5..94b5abdafc97 100644
+--- a/arch/powerpc/kernel/swsusp_asm64.S
++++ b/arch/powerpc/kernel/swsusp_asm64.S
+@@ -254,7 +254,12 @@ END_MMU_FTR_SECTION_IFCLR(MMU_FTR_TYPE_RADIX)
+ 
+ 	RESTORE_SPECIAL(CR)
+ 
+-	/* restore timebase */
++	/*
++	 * Restore the timebase, except in an LPAR, where it cannot be
++	 * written. hibernate_resume_timebase() makes up for the difference
++	 * there.
++	 */
++BEGIN_FW_FTR_SECTION
+ 	/* load saved tb */
+ 	ld	r1, SL_TB(r11)
+ 	/* get upper 32 bits of it */
+@@ -266,6 +271,7 @@ END_MMU_FTR_SECTION_IFCLR(MMU_FTR_TYPE_RADIX)
+ 	mttbu	r2
+ 	/* set tb lower */
+ 	mttbl	r1
++END_FW_FTR_SECTION_IFCLR(FW_FEATURE_LPAR)
+ 
+ 	/* restore registers */
+ 	RESTORE_REGISTER(r1)
+@@ -322,6 +328,7 @@ END_FW_FTR_SECTION_IFCLR(FW_FEATURE_LPAR)
+ 	sync
+ 
+ 	addi	r1,r1,-128
++	ld	r3,SL_TB(r11)
+ 	bl	do_after_copyback
+ 	addi	r1,r1,128
+ 
+diff --git a/arch/powerpc/kernel/time.c b/arch/powerpc/kernel/time.c
+index e00dcda8240b..ff7ff16bdd56 100644
+--- a/arch/powerpc/kernel/time.c
++++ b/arch/powerpc/kernel/time.c
+@@ -56,6 +56,7 @@
+ #include <linux/processor.h>
+ #include <linux/mc146818rtc.h>
+ #include <linux/platform_device.h>
++#include <linux/vtime.h>
+ 
+ #include <asm/trace.h>
+ #include <asm/interrupt.h>
+@@ -137,7 +138,8 @@ EXPORT_SYMBOL_GPL(rtc_lock);
+ 
+ static u64 tb_to_ns_scale __read_mostly;
+ static unsigned tb_to_ns_shift __read_mostly;
+-static u64 boot_tb __ro_after_init;
++/* Moved by hibernate_resume_timebase() */
++static u64 boot_tb __read_mostly;
+ 
+ extern struct timezone sys_tz;
+ static long timezone_offset;
+@@ -682,6 +684,25 @@ notrace unsigned long long sched_clock(void)
+ 	return mulhdu(get_tb() - boot_tb, tb_to_ns_scale) << tb_to_ns_shift;
+ }
  
 +#ifdef CONFIG_HIBERNATION
 +/*
-+ * The hypervisor writes the dispatch trace log by itself, at the address it
-+ * was last given. For a kernel resumed from a hibernation image, that is the
-+ * address the kernel that loaded the image gave it, which is some other page
-+ * of the image. So unregister the log of the one CPU still up before the
-+ * low-level hibernation code runs, and register it again afterwards. The
-+ * other CPUs do the same as they go down and come up.
++ * Called after a resume from hibernation, on the one CPU that is running,
++ * with interrupts off. @saved_tb is the timebase at the time of the image.
++ * In an LPAR the timebase cannot be put back to that, so it has jumped,
++ * forwards or backwards. Keep sched_clock() continuous across the jump and
++ * restart CPU time accounting. timekeeping_resume() deals with the
++ * clocksource and the clockevent.
 + */
-+static int pseries_dtl_suspend(void *data)
++void hibernate_resume_timebase(u64 saved_tb)
 +{
-+	int cpu = smp_processor_id();
++	if (!firmware_has_feature(FW_FEATURE_LPAR))
++		return;
 +
-+	if (paca_ptrs[cpu]->dispatch_log && dtl_mask) {
-+		lppaca_of(cpu).dtl_enable_mask = 0;
-+		unregister_dtl(get_hard_smp_processor_id(cpu));
-+	}
-+
-+	return 0;
++	boot_tb += get_tb() - saved_tb;
++	vtime_reset();
 +}
-+
-+static void pseries_dtl_resume(void *data)
-+{
-+	int cpu = smp_processor_id();
-+
-+	register_dtl_buffer(cpu);
-+#ifdef CONFIG_PPC_SPLPAR
-+	/* The log starts again from its first entry */
-+	per_cpu(dtl_entry_ridx, cpu) = 0;
 +#endif
-+}
 +
-+static const struct syscore_ops pseries_dtl_syscore_ops = {
-+	.suspend = pseries_dtl_suspend,
-+	.resume = pseries_dtl_resume,
-+};
-+
-+static struct syscore pseries_dtl_syscore = {
-+	.ops = &pseries_dtl_syscore_ops,
-+};
-+
-+static int __init pseries_dtl_syscore_init(void)
-+{
-+	if (firmware_has_feature(FW_FEATURE_SPLPAR))
-+		register_syscore(&pseries_dtl_syscore);
-+
-+	return 0;
-+}
-+machine_device_initcall(pseries, pseries_dtl_syscore_init);
-+#endif /* CONFIG_HIBERNATION */
-+
- void vpa_init(int cpu)
+ #ifdef CONFIG_PPC_SPLPAR
+ u64 get_boot_tb(void)
  {
- 	int hwcpu = get_hard_smp_processor_id(cpu);
 -- 
 2.56.1
 
