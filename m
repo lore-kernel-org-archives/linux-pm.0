@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797941517;
-	b=WgX95oF8vEcMGVq7KE7/tZ0n02DoNVdB3Ky+gBWJlPBE58mMqI3es4O2WNqmyp9kYgE6
-	 rA0eRI9vcFdDg3zq+AZF89S5465FCjemYKvc7rW4sA2Tx+dxKa5AqlFoC5BmgTRBJKjcP
-	 FhCmCXA0fGlQJnbfdB7XeMvkiU2m1QRjvcxLOj5JyYpPsIP4usQfv2Ebe8s5vYM9qOB5n
-	 nxF0rzfVAGbhdQpxQRxzktfVbKyO+k5WEbBFQEqONXxVjCLeMyewJcBE/HlK2XFAniQ5/
-	 01rf3fl9Gd6NA4vHcIy+YrVeoajBw8FV/cZ+7bgstEUxXyCuwHXF/fptIqVFczc8CFg==
+	t=1797941521;
+	b=2NW+soKJyhF9zjAPNncmVpJ3hBfq1Jr0E3pZHENqofd0jnOFX6afZzFX/yPgcOP2M5zY
+	 AnNwP6gtW1JEAv3tGOjTSyxRWs6frJsa/9tW6p+zJsOgX0PCmYD3Glnz9Pi1c+X+SRgOS
+	 4XT0FBhUvqSVqtCp4wqgpxUI3Dz6XGQsx7wACqinKXxTdDhR3i6JcHRmPNxfbjz4au4gE
+	 cXynv9/cJkf2MXbmGO0+LCGFY3xQhyBevG6gy8ypb1AS3BhqkAh68U8cVE9vxvmdKe+MD
+	 opZ5qI2hETrqbgUm2RRFwFkM9X9S3Wq2v1Egzpw2XoJY6xLgQSmk6N06cnM+mOF482g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797941517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797941521;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=OF/FizNsdzzD2WOKYdJW4MsDITzwAiJNaL0TpgyPRcI=;
-	b=tlaaF9N5WLNq7xx913r3GGlzc/DcebEAKQpm/MIbyDj89Yg0FHfU12AaNl7dNrNv4nZn
-	 a7x6dJyxD1OK6JXyaK9KwWZ3op0POIFFn3dSUvYncYhoZ1GFAXwN5NwXiLVhp+lAcuq+7
-	 JqqcXNV+WlFopb768M9nwOCvy/aSsHHMIYvB3PVZlMywfVqtu+XiHD/ug24u1MB/5uEqv
-	 llttY6b59Z0Vi2MGZ1ypKt5V4dJ9amPu/nJObuXxfH7l21gB0eH/PZYjUQF3RYzQ5BMSZ
-	 4DHFCCkNQvOTFOKd6OEHyH1ir+d3Z475nSVkuI8EDlmOT1/PyocUyGu1kcPdFc1j5Lw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=rHZSphUQwIYs12halUFruN8klL433q6elfl++AzVVss=;
+	b=LLmW2TTj1zGENUB+8adaH6qqBPoPVBrUzxDzJONSnfPcD3m9dqBNvgCH/WJNp05R4SXA
+	 3r5Be0EusyP6idc8P3m/MIU8WtTBwpeSchEDm4Oe5iJRdxF8fjbm/sCharVu2QmMmfj0y
+	 hsgl3TZKHZPhQRoRcBKG2GZJ6LcN+0GU1jQ/DB2IArM4fRGDArktaEhfPFqkFCf/QBJJn
+	 lFaIuvajyVDOfeYs0f/3usSMVvfY7v0Q6jr58o2FmWdXdjsvJ9pdMuqT5zq3Hcf8J8LSE
+	 fNkqVguqgjPBuO6G9DGvL1oiYlRfQ6pl+rLoGbDaaZ38qEjfcuRR7cojo5oiEzcKRVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o5LakoMn;
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NP6qtj6m;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10474606A334
-	for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 12:11:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10474606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EF34606A339
+	for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 12:12:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EF34606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o5LakoMn
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso493691b3a.0
-        for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 04:11:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NP6qtj6m
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so368166b3a.2
+        for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 04:12:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797941515; x=1798546315; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OF/FizNsdzzD2WOKYdJW4MsDITzwAiJNaL0TpgyPRcI=;
-        b=o5LakoMn+w8eCDcLE0Ldhv0WsMsK9rV7/8EYUwF7ZlT8LmToFz421f3XOzPsK/ZaCR
-         UeFNSHSj7XIUKFfJXrIJH7lmOYbf7SLLoBbr9ZwR/Se4MPBmXBJjGu4lyQENBTcMnG8Y
-         KFiwrjdyuoH+sHYHQr+Gru4a759Zkl3ElXPRRjY55Xj7nPlRiim+mrIzPSnZk/12+aDa
-         c1bHw19VmbkFeB2iFFNwwnIGGjkOOOKThyNqlqjzDvlbEMhw0afDaqPlTsiP7NJl6LT8
-         QqrF65NLxGi78oBv+6ZwvifyKqMkC/pQ7jFVQ/yeoiaEQKHt5MwC40co+xcFY70ImTW5
-         xNcA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797941515; x=1798546315;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797941520; x=1798546320; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OF/FizNsdzzD2WOKYdJW4MsDITzwAiJNaL0TpgyPRcI=;
-        b=MmvHZWzGvT/vySjeDVAMI4Hd6hZpMXVBZU5MwpnpmL+k+q5+MROOflWe2FZIhg6nUc
-         OA9UjNU/0gwUISk2qMd2eH23ssSWkbDbzKsVruN+Sq7hfuyYcR9+nuAeEqctI68rHAN7
-         SMcsNFz0paehG2/U5uPu5xrFredc+5Lhs+13Q1mxsObNdNI4g8PlxLt0q5dg+TZR0LeS
-         E/4PILg/XZOsiJUt5KtrcwkLhJxjykvrhNaqNuvq0KeTEEeVFRsMhosZQHLiPzRU8cZ/
-         BISz5WXDxEYoXiOhZlDsXiopTby8gKotlgN7IV3gdYJyIDs8/CUwhhzDFOgC6F5HkxSE
-         Xe6Q==
-X-Forwarded-Encrypted: i=1; AL+hErHQwjFfoIULDkAUVzrWJ7sLz7BmfpoiCq4Bugv1mwADA2qIKu7tH+bRF9q5B/XuD1YxqH3epTVX5w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHh0clLUp/7dXefyTjt0RkcQbIPAC3OfxpyqByNgOrwDoKoDj07
-	ATwON827hCxBYu4bUBv0RITEiMV3TMuWc1YXNx50tx0MbPA4v40BDXI4
-X-Gm-Gg: AZFdTZf80s3LtzAQZ1VaU7BNuQshFAO9MI5w5Hpl2Sp6mK22hUPAsJI98olrGD1PESp
-	wI0L3B1EyVYWGuxS+Llt0/sjYWM1Y/cYqOjZWMyiqHGJ9mc2rU7+mj9MxJV4MDF6j/eXJx09rPO
-	s+zmfBsZaFg9ObDgsDNzTuBPJy3R8mJUw1/2JfUpzQNgGQUhZhoedsGAFRyACBPwvsHT1ttVyi7
-	tWA6OeVdEGe+AMrzqf7M6sVuaDO5Itd7Iym+7YQbtJ8Nbya56b/adQgJx6ByuthrWNFaKsviABe
-	ntfQhJS5EYUMD8iEkAdv1/FdUhIgROcm27iRNZP5GKCDqKcUIlbWPMQcA40PwtCu+MrRj1dcpI7
-	8t4q0PKdS0owyyj6O0KlRWWUEYA2vjB0BIOEbPQ4zXPfp5gpD6ASXRYpoiD2zwEuBN4x4xg2Rgo
-	0OA1iH03223Pj5BTqsdhjGpbGuxadTF0dBVjmA6sBCPxBaULUgT15eG6TMcDOwMpIqrlzlDpqzx
-	XijHI3/cx5iEE2UgqOZtfyF0pbmyVXOoaLGOdkehEU+p9S+zSlINlOcJL0VSD9xGe1AKQRk78Y5
-	1phbUsDFDj8VK3z+l88Rr5Gb6BXvbXsDgwD2R2RNe+bJQSppcboPtduN7Dx4UVzcX7QxcnyfRDq
-	WPxWfHi01+UydvJr3ayyZ
-X-Received: by 2002:a05:6a00:4f89:b0:8e3:1dbe:2bc0 with SMTP id d2e1a72fcca58-8f274c6bd15mr1662521b3a.19.1797941515170;
-        Tue, 22 Dec 2026 04:11:55 -0800 (PST)
+        bh=rHZSphUQwIYs12halUFruN8klL433q6elfl++AzVVss=;
+        b=NP6qtj6md1f5aOoSfr8NLRT1QKKPwlK8LFaGLU7l8+jA7McTuo4SM/C4FtKyUetMiF
+         MOY0LdvnJlw1zawCa97/PS5GJGUkplTwKMX0/XVYqvmLPNbNw+ThkCVqepdACu4axrG7
+         IIM4ZUBPgqVe7dZpz9wKtPmW1dyECjG7h+Z5RZD8CPqkdui2fbQrh0B7p/T0tCPilCG9
+         wOuEaXOPUAeRuenRucLYauBG28lLTe1g19N8NGsdbxjZ9Cxswb4eLc9TBeYk9LsLSZ5X
+         QurMyHvuh3bNusjuD1EpjRlsAbc0DCSMd6BqBpgsT7pf9GEXX8rPNwpcy2hLjr24slR0
+         Gf1A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797941520; x=1798546320;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rHZSphUQwIYs12halUFruN8klL433q6elfl++AzVVss=;
+        b=PtMAZzQzbl4kN0t+ouADAuR6vfKmMVvQWtMmdxE9hAvASR0oijsl26aT9ISOCOPYAU
+         gcFMuBpPaB6unEcp/AbluCGSGQNtTT19LjIbKCwJuqwyN/sZa7OcKbH3jyYXPnktW2ap
+         zXpXfxKJZrw5tfIJNJZ8NxEi1olNEx4K4e4JH2eDEROaGf8CQsic4zq4B/24zsZO1lFO
+         s+FISXkRYhDu7CSQb+PBnnXHcGVozCFXc/clRt+PEaldXHbqK2fhEVl+Qmb9uk3LgsK2
+         snADhEPW69CIMJqVTSC1rwmWJmxw8OIoNASfBJ6dACXkeYwqP/FKgH3+AYWcr8SHekIo
+         xjQg==
+X-Forwarded-Encrypted: i=1; AL+hErFo3s2JusyD+G+aXR2hpgejClZWuEJNFbxzwyRU2D8QyF3bCK5dOzFhOhary8Z4RxhAUmRSVc2Qow==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEMoZM3H91SVzM0HjA32GH/hKy130gnPHMFWXq+4Ki9UgPGmlZr
+	px5uG1YRS6KiT+wNPOOD6UawQbtwrlpd1UCuuacFTw4NeqZBARs7oAF3
+X-Gm-Gg: AZFdTZc+1lb/XAj884Rsrwr+Zfml0E5vhEqHalKieoFCeGD3502+4gPxRSczsvruOHj
+	AhpZBVp9TM58e/XZQkHMNgEdw763TWW/0HbyrNCAK2O15F0vHPQR1P9AelIc8ZCHvPCugrgtY1F
+	YuDgGCe5sW3WmFHhddCd1dSzb1g+rWwCdcUF6xbGqIvMhY566o/62yV2YrWNVd62D1mYXZsxzv2
+	V5U6jt3zKSSSGWCa5hTpicGn7WCaTt1L/6LgV5gXVJFw38F5SI9PE2fgb9anFmHXMLNuixy4Oq/
+	uQfymXtDty1DK8b1EpdN0ryYc/n0m3ZtLVT+Cverta+qBYo/ILhpAJrYqRJCGasMcdBtPu/UkEn
+	n01yp0nzJAqCdrynD9yAiHD/vIqqi7YIb+iMbO+2K65lndbv75YWgWHKJ8js8WIdbleuWLiVDqe
+	hRUsW4451UOCaYlnJywzvB0AI8w8aeHiY/taOwEqJRbi7JNTC46DwsPi/1eMH2obctTYqaCDlUd
+	EHYBuf53D3gGZ0l+MunLzt2Hfqa0+XtcIyXgx+pZJpTePIa/U6vV+nzKpsgr8tYd6HKr900fGzb
+	dGuSyVIMEdbvjo/5XscAPZagIsrfmtSV1HF84hQj5GFKZQ5V+Zb+irJJfdTzYuEvaNLb0iN/U+X
+	Y1hZenvoGz6OsKvd4mfso
+X-Received: by 2002:a05:6a00:408e:b0:8ef:5962:8c4e with SMTP id d2e1a72fcca58-8f2749f6572mr1474913b3a.0.1797941519828;
+        Tue, 22 Dec 2026 04:11:59 -0800 (PST)
 Received: from NV-J4GCB44.nvidia.com ([203.18.50.8])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246294ab8sm8288943b3a.52.2026.12.22.04.11.50
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246294ab8sm8288943b3a.52.2026.12.22.04.11.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 04:11:54 -0800 (PST)
+        Tue, 22 Dec 2026 04:11:59 -0800 (PST)
 From: Jianyue Wu <wujianyue000@gmail.com>
 To: Jens Axboe <axboe@kernel.dk>,
 	Minchan Kim <minchan@kernel.org>,
@@ -96,10 +97,12 @@ Cc: Jianyue Wu <wujianyue000@gmail.com>,
 	linux-mm@kvack.org,
 	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 0/2] block, mm/swap: skip non-persistent block devices for hibernation
-Date: Tue, 22 Dec 2026 20:11:44 +0800
-Message-ID: <20261222121146.209419-1-wujianyue000@gmail.com>
+Subject: [RFC PATCH 1/2] block: add BLK_FEAT_NON_PERSISTENT feature flag
+Date: Tue, 22 Dec 2026 20:11:45 +0800
+Message-ID: <20261222121146.209419-2-wujianyue000@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261222121146.209419-1-wujianyue000@gmail.com>
+References: <20261222121146.209419-1-wujianyue000@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -111,54 +114,102 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This RFC series prevents hibernation from selecting non-persistent
-block devices such as zram and brd as the hibernation image target. It
-is based on akpm/mm-new (14b95caa9960).
+Block subsystems such as hibernation need to distinguish block devices
+whose backing storage does not survive power loss from persistent
+devices. BLK_FEAT_SYNCHRONOUS cannot be reused for this purpose because
+persistent NVDIMM devices such as pmem and btt also set it.
 
-Currently, find_first_swap() and __find_hibernation_swap_type() accept
-any active swap area with a non-NULL sis->bdev. If a RAM-backed block
-device such as zram is active before a persistent swap device (or is the
-only active swap device), hibernation writes the snapshot image into
-RAM. The write can fail under memory pressure, or finish and lose the
-image after power off.
+Add BLK_FEAT_NON_PERSISTENT to queue_limits.features and a
+bdev_non_persistent() helper to identify block devices whose data is
+lost across power loss. Include it in BLK_FEAT_INHERIT_MASK so stacked
+devices such as dm-crypt on top of a non-persistent device inherit the
+property.
 
-- Patch 1 adds BLK_FEAT_NON_PERSISTENT and bdev_non_persistent() in the
-  block layer, inherits it across stacked devices, and sets it on zram,
-  brd, and null_blk.
-- Patch 2 skips bdev_non_persistent() swap areas in find_first_swap()
-  and __find_hibernation_swap_type(). Active zram swap devices remain
-  usable as normal swap while hibernation targets a persistent swap
-  device.
+Set BLK_FEAT_NON_PERSISTENT on the RAM-backed and virtual drivers zram,
+brd, and null_blk.
 
-Tested in QEMU with zram, brd, and virtio-blk (/dev/vda):
-- zram only: automatic test_resume and SNAPSHOT_SET_SWAP_AREA both fail
-  cleanly with -ENODEV.
-- zram before /dev/vda: automatic test_resume skips zram0 (zram0 mm_stat
-  unchanged) and writes/restores the image on /dev/vda.
-- zram before /dev/vda: SNAPSHOT_SET_SWAP_AREA on /dev/vda succeeds.
-- brd (/dev/ram0) only: automatic test_resume fails cleanly with
-  -ENODEV.
-
-Feedback is especially welcome on:
-1. Whether BLK_FEAT_NON_PERSISTENT is the right block-layer abstraction
-   for devices that lose data across power loss.
-2. Whether explicit resume=/SNAPSHOT_SET_SWAP_AREA selection should also
-   reject non-persistent devices, or only automatic find_first_swap()
-   should skip them (e.g., for test_resume).
-
-Jianyue Wu (2):
-  block: add BLK_FEAT_NON_PERSISTENT feature flag
-  mm/swap: skip non-persistent block devices for hibernation
-
+Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
+---
  drivers/block/brd.c           |  3 ++-
  drivers/block/null_blk/main.c |  1 +
  drivers/block/zram/zram_drv.c |  3 ++-
  include/linux/blkdev.h        | 10 +++++++++-
- mm/swapfile.c                 |  6 ++++--
- 5 files changed, 18 insertions(+), 5 deletions(-)
+ 4 files changed, 14 insertions(+), 3 deletions(-)
 
-
-base-commit: 14b95caa99603d7d1c5554485075c7363a5d50f8
+diff --git a/drivers/block/brd.c b/drivers/block/brd.c
+index 00cc8122068f..92b6b14f3486 100644
+--- a/drivers/block/brd.c
++++ b/drivers/block/brd.c
+@@ -310,7 +310,8 @@ static int brd_alloc(int i)
+ 		.max_discard_segments	= 1,
+ 		.discard_granularity	= PAGE_SIZE,
+ 		.features		= BLK_FEAT_SYNCHRONOUS |
+-					  BLK_FEAT_NOWAIT,
++					  BLK_FEAT_NOWAIT |
++					  BLK_FEAT_NON_PERSISTENT,
+ 	};
+ 
+ 	brd = brd_find_or_alloc_device(i);
+diff --git a/drivers/block/null_blk/main.c b/drivers/block/null_blk/main.c
+index ec0d7ba4d938..725303c84abd 100644
+--- a/drivers/block/null_blk/main.c
++++ b/drivers/block/null_blk/main.c
+@@ -1968,6 +1968,7 @@ static int null_add_dev(struct nullb_device *dev)
+ 		.physical_block_size	= dev->blocksize,
+ 		.max_hw_sectors		= dev->max_sectors,
+ 		.dma_alignment		= 1,
++		.features		= BLK_FEAT_NON_PERSISTENT,
+ 	};
+ 
+ 	struct nullb *nullb;
+diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
+index 6e1d25f51da6..b2c8bf80e445 100644
+--- a/drivers/block/zram/zram_drv.c
++++ b/drivers/block/zram/zram_drv.c
+@@ -3137,7 +3137,8 @@ static int zram_add(void)
+ 		.max_write_zeroes_sectors	= UINT_MAX,
+ #endif
+ 		.features			= BLK_FEAT_STABLE_WRITES |
+-						  BLK_FEAT_SYNCHRONOUS,
++						  BLK_FEAT_SYNCHRONOUS |
++						  BLK_FEAT_NON_PERSISTENT,
+ 	};
+ 	struct zram *zram;
+ 	int ret, device_id, cpu;
+diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
+index 215753171cef..2d9388679e1d 100644
+--- a/include/linux/blkdev.h
++++ b/include/linux/blkdev.h
+@@ -360,13 +360,16 @@ typedef unsigned int __bitwise blk_features_t;
+ #define BLK_FEAT_RAID_PARTIAL_STRIPES_EXPENSIVE \
+ 	((__force blk_features_t)(1u << 15))
+ 
++/* device does not retain data across power loss */
++#define BLK_FEAT_NON_PERSISTENT		((__force blk_features_t)(1u << 16))
++
+ /*
+  * Flags automatically inherited when stacking limits.
+  */
+ #define BLK_FEAT_INHERIT_MASK \
+ 	(BLK_FEAT_WRITE_CACHE | BLK_FEAT_FUA | BLK_FEAT_ROTATIONAL | \
+ 	 BLK_FEAT_STABLE_WRITES | BLK_FEAT_ZONED | \
+-	 BLK_FEAT_RAID_PARTIAL_STRIPES_EXPENSIVE)
++	 BLK_FEAT_RAID_PARTIAL_STRIPES_EXPENSIVE | BLK_FEAT_NON_PERSISTENT)
+ 
+ /* internal flags in queue_limits.flags */
+ typedef unsigned int __bitwise blk_flags_t;
+@@ -1400,6 +1403,11 @@ static inline bool bdev_synchronous(struct block_device *bdev)
+ 	return bdev->bd_disk->queue->limits.features & BLK_FEAT_SYNCHRONOUS;
+ }
+ 
++static inline bool bdev_non_persistent(struct block_device *bdev)
++{
++	return bdev->bd_disk->queue->limits.features & BLK_FEAT_NON_PERSISTENT;
++}
++
+ static inline bool bdev_has_integrity_csum(struct block_device *bdev)
+ {
+ 	struct queue_limits *lim = bdev_limits(bdev);
 -- 
 2.43.0
 
