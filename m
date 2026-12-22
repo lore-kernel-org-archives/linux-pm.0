@@ -1,73 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797928254;
-	b=A78VBY6uyVnut5vEPD5U7tzlncME86zQKLjiRY0Dio69oPakfeOI2I3JAJxzbCbLeT2g
-	 CXvxbJH6McW7iRb1JyvZl76X5O5lcen5Gn33gHp34tvB3f5bsBiCu3CBJJQIDYHaln15Z
-	 x2+NeR5XLTWm1XUYERJf/L7UOxmEW2cYiQ8UK+oeiMlwjJAx6Bwf834diAjMud1knpV7V
-	 CS/++TOHN7WzkDN9XBJCc1D7YXZ48hZbD4fdivLH8ayp9sM+L/7UNUi/WrZtjSkUanft2
-	 De7wUKKTjUIO1Z8aYUNPRH0Ht/qWO0WrvyeQ7vmGYvwPiPqG37CG5bk03b7665dCtWw==
+	t=1797928753;
+	b=g7PU1rT9ORJfNaBtUwADbc64pN2zBVcwwSLn88GTVvj0qo1XkNJyXAZnGBIrfQSNWyGM
+	 VKyrfqKIC4p/ZwaHnc2Pzx4hzvy3QXaBI6vEfX/Wc8pf4oSgr0TzY9e+J3bXs1EJEIn59
+	 RjllTNNwX3TWOssVieC8R/rx/QkoCHw3hbN4/XUlBSzs2C4LS+fvUTeggRCpppKKDXpAc
+	 C71hmw5qme3bV/bO0aXLE4hdtTSMKRFSNcFXm/9EJH5XuNGhCoEzpu8Xbh5O9N3QPloKs
+	 1CQ+u6Vjebnru/cRohw2pTs3MfP/oalFh75j1/uf8q+eYZ4zBBegpYizOdT6Jw7D0gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797928254;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Bty3AlqHk0kafgU9Qf6Znb92xsjIcKcp1kw77EVbQzQ=;
-	b=zrGCVVwL0G0hAxgR7m3oCYne8mwSB2HTGdRRNgaj5KGWppDSXu3b5XoKPPHtWWhLjLGS
-	 xpoi0yu0uZNpixamz0d9ZrfExWT8yzU21lSV7MwmCezHFvj8YRLVI0kl2vHm+d4NLqGDI
-	 avpm9ygvnvpt17QUe6snRV3aLbRMtSSp1FbpDgTMGfmiIXzO+RJ5+RpPA3QdPMITad2mD
-	 uX+LyHzMSu3/foNXSKOCjkJIQrXOk4+9aW2YVV3vKtJQdRksSA89RQzfAa/8+q6jCM68H
-	 TpmG2s4BaqU3gxI/1J03JxnP92p4r6asTafrDFhjcde6XwKlUZPRU0m8vbTPg3e1yUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797928753;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JnoSI9Iv5ZHgM6XNSn/Zi0HLzdJsW46acyjU1GazVzY=;
+	b=GcwBYC4Uikute1/l+e+My6ZNs/+jXiRRYZ4fwDbez1ne6VJ7bJaxOlyY2waWxUf7AWRJ
+	 1NLOLnE/LZDauqH9m+qPF6FoYcnizgkr5+X2sswWlRLVOWA2zb9cWxyQwCPqwmor+LYLG
+	 U/Qgg+bPvjAIXT5s4DxatuGe8L6BPyG1wWkFIVmM8Hm+22xeebLwuIibzjeLTu1Y4oiSq
+	 9HJf8H3CbcQqXAmo3P/PiK1zsr4iQObXBtjpOkDaVQ6CA4rJ4PON+qLtXp/6FII5JY+2B
+	 TVudJArqgSPaE/MKCImBX+LVLjfgHlE62If+QozTz4KBoJK/CynwQeGd4cCrURn09UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FvPUUeI2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=BLQuZZ9p;
+	arc=none smtp.remote-ip=115.124.28.5
+Received: from out28-5.mail.aliyun.com (out28-5.mail.aliyun.com [115.124.28.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9872606A680;
-	Tue, 22 Dec 2026 08:30:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E5A1606A31A;
+	Tue, 22 Dec 2026 08:39:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E5A1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FvPUUeI2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7083B1F000E8;
-	Tue, 22 Dec 2026 08:30:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797928254;
-	bh=Bty3AlqHk0kafgU9Qf6Znb92xsjIcKcp1kw77EVbQzQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FvPUUeI2oLl+aOhCPf4PXuHGlIbSVczejA19/FMQIipbTjNsQAMBdzU5E/8IiGYRt
-	 zEA33bc8d1uPYZbc3Zczkjwem6auPkBD/17V+pEOIexpEPh9wI0F6RFF4z8FyQjpUP
-	 gyJZoeJZ7xp2JuRBueT6suv61LSYb1SHHJgpqOBzlUfNFupgLWkc/YIOZuBauJkwBQ
-	 tO/KQjbzhsO8LJrx22YCDQ+BNLxs89J7VExt1+WoaA5IsbIARrN6DRcojsP1zUPWE1
-	 A7cqvgqq78qb3tVN+2IDb5QHDu7ve4fHuTxZch98Nl8bwQtNrI1nNtepU2EKlUbfV7
-	 yuJupYAp2WeIA==
-Date: Tue, 22 Dec 2026 09:30:51 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Radu Rendec <radu@rendec.net>, Jassi Brar <jassisinghbrar@gmail.com>, 
-	linux-phy@lists.infradead.org, Conor Dooley <conor+dt@kernel.org>, dmaengine@vger.kernel.org, 
-	iommu@lists.linux.dev, Amit Kucheria <amitk@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
-	linux-pm@vger.kernel.org, Will Deacon <will@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Georgi Djakov <djakov@kernel.org>, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-usb@vger.kernel.org, 
-	Manivannan Sadhasivam <mani@kernel.org>, Srinivas Kandagatla <srini@kernel.org>, 
-	Vinod Koul <vkoul@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Robert Marko <robimarko@gmail.com>, 
-	Bartosz Golaszewski <brgl@kernel.org>, Lukasz Luba <lukasz.luba@arm.com>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
-	Herbert Xu <herbert@gondor.apana.org.au>, linux-crypto@vger.kernel.org, 
-	Guru Das Srinagesh <linux@gurudas.dev>, Robin Murphy <robin.murphy@arm.com>, 
-	Wesley Cheng <quic_wcheng@quicinc.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Thara Gopinath <thara.gopinath@gmail.com>, 
-	linux-arm-msm@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, devicetree@vger.kernel.org, 
-	"Joerg Roedel (AMD)" <joro@8bytes.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Viresh Kumar <viresh.kumar@linaro.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	"David S. Miller" <davem@davemloft.net>, linux-mmc@vger.kernel.org
-Subject: Re: [PATCH v4 05/21] dt-bindings: qcom,pdc: document the Camano
- Power Domain Controller
-Message-ID: <20261222-elated-glistening-wren-fc7ac3@quoll>
-References: <20261222-sm7550-soc-id-v1-v4-0-69333fbc3230@inferno0230.in>
- <20261222-sm7550-soc-id-v1-v4-5-69333fbc3230@inferno0230.in>
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=BLQuZZ9p
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797928743; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=JnoSI9Iv5ZHgM6XNSn/Zi0HLzdJsW46acyjU1GazVzY=;
+	b=BLQuZZ9p2HhW7GieEhrORAd/adjb42WtkjtNy+rKAaUUHIha2pNzSlKl88YtljPsARikNrsUZUi0LRP8joh0efk8u+QReGDmzjPAnjz4I9ml0PPI+7YGRO0Ij/3/goiyrXpQAKccOtYe/GU6eCrUjGFshPE2Q77+BwuWKO0NQ4E=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1165467|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00829907-0.00115607-0.990545;FP=13267133623219287904|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024148021;MF=liuwb@xiaopeng.com;NM=1;PH=DS;RN=3;RT=3;SR=0;TI=SMTPD_---.kTV6s7H_1797928742;
+Received: from localhost(mailfrom:liuwb@xiaopeng.com fp:SMTPD_---.kTV6s7H_1797928742 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 22 Dec 2026 16:39:03 +0800
+From: Liu Weibin <liuwb@xiaopeng.com>
+To: Sebastian Reichel <sre@kernel.org>
+Cc: linux-pm@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] power: supply: ds2760: compare rated capacity index as unsigned byte
+Date: Tue, 22 Dec 2026 16:39:02 +0800
+Message-ID: <20261222083902.884772-1-liuwb@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -77,26 +59,42 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261222-sm7550-soc-id-v1-v4-5-69333fbc3230@inferno0230.in>
+Content-Transfer-Encoding: 8bit
 
+The rated capacity index is stored in a char array. On architectures
+with signed char, values above 127 become negative and pass the bounds
+check against rated_capacities[], then sign-extend to a large unsigned
+index and read past the table.
 
-On Tue, 22 Dec 2026 03:58:05 +0000, Aditya Choudhury wrote:
-> Document the Power Domain Controller on the Camano SoC.
-> 
-> Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
-> ---
->  Documentation/devicetree/bindings/interrupt-controller/qcom,pdc.yaml | 1 +
->  1 file changed, 1 insertion(+)
-> 
+Cast the index to u8 before the comparison and lookup.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+No hardware testing was possible; verified with a userspace replica of
+the affected code path in QEMU.
 
-Best regards,
-Krzysztof
+Fixes: fe0e3153acfe ("[BATTERY] 1-Wire ds2760 chip battery driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Liu Weibin <liuwb@xiaopeng.com>
+Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+---
+ drivers/power/supply/ds2760_battery.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-
-
+diff --git a/drivers/power/supply/ds2760_battery.c b/drivers/power/supply/ds2760_battery.c
+index 49184fce26ea..5bd7f172a911 100644
+--- a/drivers/power/supply/ds2760_battery.c
++++ b/drivers/power/supply/ds2760_battery.c
+@@ -306,9 +306,9 @@ static int ds2760_battery_read_status(struct ds2760_device_info *di)
+ 
+ 	/* At least some battery monitors (e.g. HP iPAQ) store the battery's
+ 	 * maximum rated capacity. */
+-	if (di->raw[DS2760_RATED_CAPACITY] < ARRAY_SIZE(rated_capacities))
++	if ((u8)di->raw[DS2760_RATED_CAPACITY] < ARRAY_SIZE(rated_capacities))
+ 		di->rated_capacity = rated_capacities[
+-			(unsigned int)di->raw[DS2760_RATED_CAPACITY]];
++			(u8)di->raw[DS2760_RATED_CAPACITY]];
+ 	else
+ 		di->rated_capacity = di->raw[DS2760_RATED_CAPACITY] * 10;
+ 
+-- 
+2.50.1
 
