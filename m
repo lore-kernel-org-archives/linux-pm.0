@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798026611;
-	b=ZCYM/+HBESevIfXr+ojc6AWnMa8SVGlGPJ0g9dpeeWjOOBt6/4JnPQ38klFIvz+cwEsj
-	 WGSksBT+9uYh9pL2e5xDYQmYdH34hVShYWTdDAhXAcHdqoCwkpmlkZvizpHtyg2QEheL4
-	 eXWOgsTtYJmpRIiqjkMwCxIyyi+4nFKOnrTeYetmnEXufAwxjIKd35fKglmvKAqBWBRi7
-	 vjVHQOyX7wg++aJjFqRvThDPGibGVq21kJCpc8dZ/TsLsx78B5QUkfJ2AbmL8tWTsV6eW
-	 U0oMpgvsagMUWKIMvzh6bWRzwEqwTD9z4COJ4iF3Wn+0vusLJLd7pxR4R4UFlNgPBtQ==
+	t=1798026644;
+	b=BBCsvekTMwBXbPXn1D7BWkj28NXiTJJVVyRMLw0+ocjNmkfDbqahnoj4cvbfFXRb/LKi
+	 gUL7f/cpa8CcSTedkrK8ALFN14pfSrDINLk5gkiNI6EmmEA8rxdcqqSaUf+Ou5EPQSodU
+	 y16fthuR30cH0FoDC60CruEsR4pQZ5iXBqJK8vXqrfErPBNztLLaJJHHjdeuf2aoxeumh
+	 kcyVpRpb8THrGOlFVHUyaC/F3935T9apyiGYh+sIj4GnVBqM+e593PZCn5s0BX2NmvkU9
+	 bUIDSn2Yy9eYmZx6dULzV985dZQ9epc3Ip6BTGbg/30rju46G1zOZLKkAYLKArRtYOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798026611;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798026644;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ezY/2o/6yLV30J7Kvqnosm0nJDDcOCABhzXVKBA6osk=;
-	b=Q+EiNY6GmVtcy8/BThs6xAuhnB60uLABHxHPuWVWTcC/+LQGdQlrB7Re3PwOCITw4Rpc
-	 h0U3/FpfSZyVlzN4mgP9HOZcY1G6N9BtnVc42cd1PD2EWwC+m1dK/neiNqJ9tco2EVVRH
-	 taem3Sp05Kgd9RIWQlpmqJJjnWI3jIhQF2ouWRghQWjp1KzE9ElpIvFFXOTkJn7z0Yuk6
-	 jX2i808v9b2wGyziSXWORv/XXYlhleafSOStGyuh0l/oMLaFRaS0cVhZuF5xjU1g0rdM3
-	 f0FklqGts2nxg8aRGDAFUxZ1n4gwc9txY/3Qgl9iOIJtcsQqHRn8O4svm5KcVM9rZlA==
+	bh=9F9njSnDO94fCgX0N0wlJA+yjipk7vDAEXy2El4pzlg=;
+	b=Mw3YQ/ykOkhPEx5hN4GaYUvjb7CzivOHyl32IigeCz4lVTUzJ6PGp0l3d52LOTK50/Ew
+	 h5MF1zZrBDk2vQNIg/4x/O5yE9pe1+gfq9EyQNPaAri8CdiCabEZ/LZzijfdUF4T0HDol
+	 TAATjzl/N8i3+VXb9e5stMeDR9HVX1HBrqA417bvrfWYpg3e5pjZ/Fdt7bNcVkIwsDFIj
+	 1c3xJ3XgqXJX2AnXWGq0QPEHYMLIb6J5aQgzaw7hPRw7cR8GrOHt/Ty27O/wtc9IDlQ0P
+	 sb58KyTMIRFsKfTpA42snvIT7WvKGnnFvzx6ULhTgoV69PaUKOHeVNrWL9nFKMrXtlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=farTmnvL;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="sbKoDs/7";
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3529E606A333
-	for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 11:50:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3529E606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA1F6606A333
+	for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 11:50:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA1F6606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=farTmnvL
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ef905a69b2so1082163f8f.1
-        for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 03:50:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sbKoDs/7
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so12273235e9.3
+        for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 03:50:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798026609; x=1798631409; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798026642; x=1798631442; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ezY/2o/6yLV30J7Kvqnosm0nJDDcOCABhzXVKBA6osk=;
-        b=farTmnvLRPlC/CSjQW3hkIhpSh3/31cJ08TK/h5XdQOdepL8jzzfQxancy+W1ucK5J
-         PzPM0M/dFGECckJJ8wf4fY7NH3heItwdoFoT1aakCewl3ky46H2JIu6eMvcLJE8VmD2x
-         DOxf8ma3dYUJpy9kRlqZjFChXG5aL53JYirjhg4lxbcWK8vlJLfvf/Aaarxg5OMnTMTm
-         tEOhFtUY2bxUprBhbKGkmVCCMcKJxpt41XssvVjAPLsHeG9kxTDk19h5+pgYrmS5MjRV
-         714MhNkZPJRutzPhuRM+ZH/e2jdmJ94sWUfEHDy0jQuxldt2xuSp2s+RuI6gkzS74jtI
-         jyuA==
+        bh=9F9njSnDO94fCgX0N0wlJA+yjipk7vDAEXy2El4pzlg=;
+        b=sbKoDs/7ZT3fURzg6TamWZfQdXcHzdf31A+TnXe//KI8n+e4dpmFGHwVzvbxLmEJgx
+         sF928kHalDGb/3neIWVXmQYWTU+com0sCofXGv9UA7vjrI/6ENAcaOqFJsPM+8HFqrYB
+         8OrRqbUW3F+Y2o9mDoVBZc3Xa3x5/fK+2AOk7dJS7FDLfRZ5GdViCKut6PbbBVCKOg7m
+         4FDJ2ultCP1e3e68zePkSdojS4l0jzftOwsdasc0fbhtJClDAvxim0/ci+PMNaVDg9ed
+         Oy+V6vfIPa3SsSaD8iM13FhgZdWod5TY7taW2Ih0Vo0Hl2ApS6br0cIjt8hMJeM57pD9
+         C6aA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798026609; x=1798631409;
+        d=1e100.net; s=20260707; t=1798026642; x=1798631442;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ezY/2o/6yLV30J7Kvqnosm0nJDDcOCABhzXVKBA6osk=;
-        b=hjIlzoqXS0yGdm4pHIgFokZHJKUB5Zb4BDZY0dTCbekqalRZb1BRFo9Exxr+2EtjsH
-         lNa2wkNmUhCFUZrUNqqW5MdFEkPcygJxiUnrtUbqv56xOo1okapSvsl9WmwcyMSxLOFm
-         Hjk1DQYa8JckEA+iLuK4+fnh30fpBFeSC2asH89AtiZlHARddzRalPXqktyGbwpKyRY+
-         m48KTbnXzgyV5FCqypSXUTO/Mwh1Jywb9boa+LBxwHLEICJ4HCNuOtJxbyvnRisVEoCc
-         dAZHiVOm+zX27plV9g5UUYqAg/CBYhvsxMcFLAjT9+O+7yk/WW4z1QWhXY+7QhDqvYcE
-         +60w==
-X-Forwarded-Encrypted: i=1; AL+hErHwrf9DkBT1ZWxrXJOCweA4SpHQF++fzkIoR4AbuX2WvMu7cDZY81cs2PL5ufRC7/b0WFOHeK1WoA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGb2lLFjYj4ky/C9105RHIYF9hH/Wa3v7JZPaWwkUkB7SM11aCl
-	8zkP3uKqoyXPmH/fDPQItNseN2xzsSoNoAQHUw+5kl+NdAskk8eSYGj6
-X-Gm-Gg: AZFdTZd3OVG5ZWMCHjoT7BdT+TAXFAWc680VFs1D8+ylXhRN8umFV4PLZDIcdZg6RFw
-	K/lcCbfR4NXQQnKO0i/rLACdUxXR/qNKSCXi9wEcZeSvoYtTjlmEicxWquOHAVyVK1x4PB4Kp3E
-	0v4SKza+vXBKdH3LF/muwssojGLH3Ht58j87w7Mw3fKPQciOLiTS0LHC2IXv2pfxc+/HfmG29X5
-	zWNuGtSTii9gJH8Vlyf559H6Jk1NdesizhVn94OVGCgg8qqon2eoHF1ghvxRpFYR7RrQeo1rXFi
-	Tz1FpxOkdbV1XMPTCkAe00TQMnmPs+5b5pqNNWQIVBxTh3Dv1rkLpPgmQtQsdstNxoBGwdI+iSd
-	JtH+D0hfxhgrjY21Llv4d5Zl3ys42OwuTQ3AHAYBmDOb3B5C0AYf1ptrFy6lLwjPkbba9/kzqB2
-	gNnD0sE855+3FEMsXuj2l/tpI/NfRejFSPDBJf68AxU67R2/fIAAuiW0EY2tO4eUN5Y9I4l0JNU
-	/cxeItqw07WXadkxPQo19mJ8I1ofrZXZN72p/UvuJyJ8hek1Xy/J/2LwHH+XHWvCv5ZOMYal6OQ
-	bX/f8DjUy928ySL3mnolO6v2FqAio92PZZYOF6fNtiHwp42mVUFEOYMlhOnvnyd9b0/0mFnEEFX
-	a876EcbArfkiAKgEBtXS+WrfrQqy85J2RPF3Grlj3
-X-Received: by 2002:a5d:5f88:0:b0:4ea:70cc:fbdb with SMTP id ffacd0b85a97d-4effe8b891emr9772798f8f.52.1798026609162;
-        Wed, 23 Dec 2026 03:50:09 -0800 (PST)
+        bh=9F9njSnDO94fCgX0N0wlJA+yjipk7vDAEXy2El4pzlg=;
+        b=ILGORDN9RM0LZtHRRD3/4zDuK86qY9RsKHgRdnaVidmNcuZa2pqoxvk0gDbxr3Js47
+         17AYog21aJITTrTvuXktSlK9c6BCFTFj4GPedRgGU+vvnZJK/dJXgivp2uxEXoIRV6FJ
+         RNIMZKme7DpgA+J0KD9EpfIqt7QfDoUOHlQBUsP+jzYO4SSPPutTOQRXGElAOaF1ZDes
+         1pgu7TArlGhM03IIvnO6NHhrp/INLuudUPTfNr3VfCdrbBFwhO0XqROypkS7YIxc8WQU
+         yq6Og8bBk+cJ/id+tmGxIV7hJzlkNC7xGlgfHHhB55RCLwR4slZ1PRpR1EJA4gPLTo3S
+         X/7A==
+X-Forwarded-Encrypted: i=1; AL+hErFOxBTLOBsBVZLEqnGB4mY2iSNT+GkqYW3agKH4jOlqds80NVM/9UgMhoLZGd0GLCddDgwg2Wsr5A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGTzrqiqw+JN01UZ5lHCsGfPSMVcw2ziaeDTNuKpWIq7WW/BQH+
+	GE/COWlZ0mH3VI68X4WP3iwM7nQT68zsjVM4my4FABn5fQXk9T065sKJ2gT2pelr
+X-Gm-Gg: AZFdTZcwCl7gdUtGsv0ywg8s6hxaZZp0RIAT0mpdjYBIr/GZGVyCxJuMWvQBMXEaeIw
+	9FGddXPAWd4WDOJNzuqmloPKIXLBbNyvQtA0XEmyS0JIjDxCQYkhdiA5ybcgvsgnSyLsWyqH5JF
+	tdawrSXdH0WeYYwuvS+MwFGsGKJ+sVSIfGCIFuQBjXCE1fh+cJ2Mku1kqgKqAeb9bCrnfKNoPqj
+	YxAVG41skXHm8MqqhqgPe26nM5gUFQTj1UQzEEqke5mFz/FuxnXLPNIuikl3h+iCAA0lnmz1P/P
+	vWl/Tv1eK4vnqls2vWuVk6OUjQNrWbVVlaEaMj4Pvr9YeNgodYDVNWsdLEF9WJXHIiO6rJsBlM9
+	8HHZ11JRitZIcaPUGAa2ck+LAVJ9XXt0NS7cZ+vkpo60NuZByQwxDDqYgm3FUmrAwqssIhEA5rT
+	kapoWLzEjoJUsGGFTKpK+KHGZUp7oUBxGpDCyYWdw6OgC5AzU57XTrOpCjMkdeYn7Ala8xsRrAb
+	TiTgCi4gsgPFeAr46UKtFPIffCYUjNm6Zj8VeOyceHPjVAQHemQG1Q3hLPCz9HFVALHoY0jdWTc
+	lck2JaVK/a363I9KeNXnxePBZxMR2jEoCxH50btljnnIwxWCI4fQWEFEcxDMP1RsR3XATvtqzsx
+	vhY+tHBd8DqJYiqZbKxk+
+X-Received: by 2002:a05:600c:468f:b0:4bb:7987:fbc4 with SMTP id 5b1f17b1804b1-4bdcf8af11dmr107800545e9.19.1798026641938;
+        Wed, 23 Dec 2026 03:50:41 -0800 (PST)
 Received: from andrewsalko.domain.foss.kharkov.ua ([188.190.249.216])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff6109d84sm13500982f8f.48.2026.12.23.03.50.08
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm31308267f8f.9.2026.12.23.03.50.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 03:50:08 -0800 (PST)
+        Wed, 23 Dec 2026 03:50:41 -0800 (PST)
 From: Vladyslav Tymoshchuk <tvlad744@gmail.com>
 To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
@@ -94,9 +94,9 @@ Cc: Mingxuan Guo <gmx472@qq.com>,
 	linux-arm-msm@vger.kernel.org,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] usb: typec: ucsi: Free the canceled partner tasks on unregister
-Date: Wed, 23 Dec 2026 13:49:25 +0200
-Message-ID: <fcab8cb90c8a6213339f1dcd52bb81e2eb134f73.1798025836.git.tvlad744@gmail.com>
+Subject: [PATCH 2/2] usb: typec: ucsi: Do not run connector work during system suspend
+Date: Wed, 23 Dec 2026 13:49:26 +0200
+Message-ID: <5a0e4c2573230ff1a10f40e195d8f957bfc022ee.1798025836.git.tvlad744@gmail.com>
 X-Mailer: git-send-email 2.45.1.windows.1
 In-Reply-To: <cover.1798025836.git.tvlad744@gmail.com>
 References: <cover.1798025836.git.tvlad744@gmail.com>
@@ -111,55 +111,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ucsi_unregister_port() queues the delayed partner tasks again without a
-delay, only for them to find that the partner is gone and free
-themselves before destroy_workqueue() returns.
+The connector work and the delayed partner tasks can program the Type-C
+switches, muxes and retimers. When they are queued right before suspend,
+they can run after the I2C controller of such a device was suspended.
 
-Free the canceled tasks directly. No functional change, but the teardown
-no longer needs the workqueue to make progress, which it will not while
-the system is suspended once the workqueue is freezable.
+Use freezable workqueues for both, so that they finish before the
+devices are suspended or wait until all of them have resumed.
 
-Cc: stable@vger.kernel.org # needed by the next patch
+ucsi_suspend() then does not have to cancel the connector work. That also
+left EVENT_PENDING set if the work was still pending, and the connector
+changes after resume were ignored.
+
+The freezer waits 20 seconds for running work, and a UCSI command times
+out after 10. If the PPM stops responding, several commands in a row can
+now abort suspend, instead of running while the devices are suspended.
+
+Only processes are frozen for a kexec jump and for a restore through the
+snapshot device, so there pending connector work can still run while the
+devices are suspended.
+
+This needs the previous patch, without it ucsi_unregister_port() cannot
+finish while the workqueue is frozen.
+
+Fixes: 7c4a234bd31a ("usb: typec: ucsi: cancel pending work on system suspend")
+Cc: stable@vger.kernel.org
+Suggested-by: Mingxuan Guo <gmx472@qq.com>
+Reported-by: Mingxuan Guo <gmx472@qq.com>
+Closes: https://lore.kernel.org/all/tencent_B9D55405BBBDAB9DDC1B3D15FDCC20881C07@qq.com/
 Signed-off-by: Vladyslav Tymoshchuk <tvlad744@gmail.com>
 ---
-Applies on top of commit a57cb14de70a ("usb: typec: ucsi: Fix deadlock
-between port unregistration and DP altmode work"), which is also tagged
-for stable.
-
- drivers/usb/typec/ucsi/ucsi.c | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ drivers/usb/typec/ucsi/ucsi.c | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
 
 diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-index b76a528b4a45..2164bf854c3b 100644
+index 2164bf854c3b..b6c13e0dc4b9 100644
 --- a/drivers/usb/typec/ucsi/ucsi.c
 +++ b/drivers/usb/typec/ucsi/ucsi.c
-@@ -2037,19 +2037,18 @@ static int ucsi_register_port(struct ucsi *ucsi, struct ucsi_connector *con)
+@@ -1603,7 +1603,7 @@ void ucsi_connector_change(struct ucsi *ucsi, u8 num)
+ 	con = &ucsi->connector[num - 1];
  
- static void ucsi_unregister_port(struct ucsi_connector *con)
+ 	if (!test_and_set_bit(EVENT_PENDING, &ucsi->flags))
+-		schedule_work(&con->work);
++		queue_work(system_freezable_wq, &con->work);
+ }
+ EXPORT_SYMBOL_GPL(ucsi_connector_change);
+ 
+@@ -1865,7 +1865,7 @@ static int ucsi_register_port(struct ucsi *ucsi, struct ucsi_connector *con)
+ 	if (!name)
+ 		return -ENOMEM;
+ 
+-	con->wq = create_singlethread_workqueue(name);
++	con->wq = alloc_ordered_workqueue("%s", WQ_FREEZABLE | WQ_MEM_RECLAIM, name);
+ 	kfree(name);
+ 	if (!con->wq)
+ 		return -ENOMEM;
+@@ -2278,21 +2278,14 @@ static void ucsi_resume_work(struct work_struct *work)
+ 
+ int ucsi_suspend(struct ucsi *ucsi)
  {
--	struct ucsi_work *uwork;
-+	struct ucsi_work *uwork, *tmp;
+-	int i;
+-
+ 	/*
+ 	 * Cancel pending work so it cannot access the firmware after the ACPI
+-	 * EC is stopped for suspend; state is re-read on resume.
++	 * EC is stopped for suspend; state is re-read on resume. The connector
++	 * work is on a freezable workqueue.
+ 	 */
+ 	cancel_delayed_work_sync(&ucsi->work);
+ 	cancel_delayed_work_sync(&ucsi->resume_work);
  
- 	if (con->wq) {
- 		mutex_lock(&con->lock);
- 		clear_bit(UCSI_CONSTAT_CONNECTED.offset, con->status);
- 		ucsi_unregister_partner(con);
--		/*
--		 * queue delayed items immediately so they can execute
--		 * and free themselves before the wq is destroyed
--		 */
--		list_for_each_entry(uwork, &con->partner_tasks, node) {
--			if (cancel_delayed_work(&uwork->work))
--				queue_delayed_work(con->wq, &uwork->work, 0);
-+		/* Tasks that are already running free themselves */
-+		list_for_each_entry_safe(uwork, tmp, &con->partner_tasks, node) {
-+			if (cancel_delayed_work(&uwork->work)) {
-+				list_del(&uwork->node);
-+				kfree(uwork);
-+			}
- 		}
- 		mutex_unlock(&con->lock);
- 
+-	if (!ucsi->connector)
+-		return 0;
+-
+-	for (i = 0; i < ucsi->cap.num_connectors; i++)
+-		cancel_work_sync(&ucsi->connector[i].work);
+-
+ 	return 0;
+ }
+ EXPORT_SYMBOL_GPL(ucsi_suspend);
 -- 
 2.43.0
 
