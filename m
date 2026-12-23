@@ -1,87 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.33.248.79
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798008382;
-	b=EQLT0VMv369UUoXqUgJhoWCN37/W8I2V9CyTYehC0Hg+rfZFTyex7hZoGlgW96pzLYCU
-	 5OhuLMnNlIW1n5yAw29/xtwWERI19mX2zIDMdpoJwF3vm/sIKJ5urqzriEanNPaDSD9KM
-	 36xYxoTrwK+zkWQMcmXXjUMspGGlTtWJ6eXSFmqTva3P9oYj4yFhJhTDVLmjP3Yi1ATtx
-	 RY2A1ATQJ7Lu/TAE0kqpzoILot3Jt5arLxWfTof6CajWxoOJAgJ+LLmVS3a2D4r2UmjUZ
-	 JD/5x1k+8BsvBPNdhKznLLBubvIy9/G9NQUCYAS5hY7VaLqIoxaW87a3wk2pzsSLKTg==
+	t=1798009857;
+	b=Ayx90hjDgprDdcUfGetHkysuvn7UrWl9e4asrJVGHPHL8SRE4hdJXcWSR7zCCpE507l3
+	 9L3eK223Q0u1DHyQTtRlHpaw8tX9L3f0sFJP/Kv7O4Pkal9/KVMJRSlItmfmoOvPpbSkH
+	 arsDHuSscmkK3eoRteY0dW0GPK9I8BHrJOBic67b8K7rIRiI6tIsPYnfeDjhWNBqnCZA3
+	 yeAzfCnb3jtSTat6vLUB+Q9ns06G1C6J+qXKxpYdNTqgydddKobBPIg5h6Oayy/i8+wK2
+	 b67qlKi4ZFDIzLTpvxwA+VdwV4hPSxV2ZxWLfP+v7KPdfNQJEkW5Fiy/M70XwE9OXyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798008382;
-	h=DMARC-Filter:Received:Received:Received:Received:X-OVh-ClientIp:From:
-	 To:CC:Subject:Thread-Topic:Thread-Index:
-	 X-MS-Exchange-MessageSentRepresentingType:Date:Message-ID:References:
-	 In-Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
-	 X-MS-Exchange-Organization-SCL:X-MS-TNEF-Correlator:
-	 X-MS-Exchange-Organization-RecordReviewCfmType:msip_labels:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:x-ovh-tracer-id:
-	 X-VR-SPAMSTATE:X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=rBE+mWXYUc9DOro4irwn/MDJCSOnPeV8Ok5cd8K1fnQ=;
-	b=Zf0ixADsSniP0qD3Xn4Q86aNoX/zlHq6q8OZ4FXtaJi9APA70s0GtyKcQPoTIBL4kjkm
-	 GFyGyXYxvzrHfHMbLIYRN7iTJ+kxUUAgzG0NJLR0n5KvAIX1Ieed0h+DfgkdOchcYi8Yq
-	 snnC6/j4q2OOlpx77Aq45SQP6n7NMrzKNZpThXcvuAxkjW/hW/PYQFy6Di8QccBHz4Hy0
-	 4s3BXymzGoVSytLqTJ5PdCOj2BuEVwN4o/4EejhLcah57viDtgqrwT9DEwUDxtlAoqD7w
-	 Uzw1tn/MN5+j1E0Ojl1kTyE6WmdnSgvjfOmQba2VDkmVr6tGRr62fLvQTIEuh/TroSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798009857;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=rMAMjSexYsaHM4dIY1GjPUe3nJXN42N2+4M5BJ+jbdI=;
+	b=zYxr8cfldW8a1a2QmApGmUODjmcCfzfh+L2U5I403xXs9bcXLCLkv/+SRdGU8W6AUEV7
+	 3GvsoF8ddrAkj8WcPaVVkujwrNPzYCZEwGOH7ZI5yNR+1sYxVQLeYflCT/Kc39AEB4Z3z
+	 BXZIjtK5En7g35/hrUi3g8Kkdsb9+WOXNiMtn7VCkhpqgV0ZSZ8uY3PrYXnCVVOaZ3esr
+	 2Hbb6NpP8FdfSwz7oXBogcU2Qp+3jygDCWBNgE7wOgMkAluU6crh1L993wVo7eJHkHCMF
+	 PNy7HCXeOYvkIqgZ2raVJx4S2hV/Z5mAUnNtrCAYjsD2jIB4tvGSQYo3v3VGQYcjxWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=rapaille.org;
-	spf=pass smtp.mailfrom=rapaille.org;
-	dkim=pass header.d=rapaille.org header.i=@rapaille.org header.a=rsa-sha256 header.s=ovhmo349621-selector1 header.b=YffeDAqZ;
-	arc=none smtp.remote-ip=178.33.248.79
-Received: from 12.mo533.mail-out.ovh.net (12.mo533.mail-out.ovh.net [178.33.248.79])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BcdBxh8H;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7385606A31A
-	for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 06:46:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7385606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rapaille.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rapaille.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BFC0606A31A
+	for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 07:10:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BFC0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rapaille.org header.i=@rapaille.org header.a=rsa-sha256 header.s=ovhmo349621-selector1 header.b=YffeDAqZ
-Received: from director2.derp.mail-out.ovh.net (director2.derp.mail-out.ovh.net [79.137.60.36])
-	by mo533.mail-out.ovh.net (Postfix) with ESMTPS id 4jvMw51Y88z60KN;
-	Wed, 23 Dec 2026 06:46:13 +0000 (UTC)
-Received: from director2.derp.mail-out.ovh.net (director2.derp.mail-out.ovh.net. [127.0.0.1])
-        by director2.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
-        for <mani@kernel.org>; Wed, 23 Dec 2026 06:46:13 +0000 (UTC)
-Received: from mta11.priv.ovhmail-u5.ea.mail.ovh.net (unknown [10.110.37.33])
-	by director2.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jvMw50rSGz2HLH;
-	Wed, 23 Dec 2026 06:46:13 +0000 (UTC)
-Received: from rapaille.org (unknown [10.1.6.5])
-	(Authenticated sender: alexandre@rapaille.org)
-	by mta11.priv.ovhmail-u5.ea.mail.ovh.net (Postfix) with ESMTPSA id A76812643317;
-	Wed, 23 Dec 2026 06:46:12 +0000 (UTC)
-Authentication-Results:garm.ovh; auth=pass (GARM-111S00596dd0dda-f953-4690-b0b9-3b2589eaa806,
-                    82BB309BF8BC57A3F30C8689C060817D1C15B998) smtp.auth=alexandre@rapaille.org
-X-OVh-ClientIp:40.104.30.141
-From: "alexandre@rapaille.org" <alexandre@rapaille.org>
-To: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, "Rafael J. Wysocki"
-	<rafael@kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>, Manivannan
- Sadhasivam <mani@kernel.org>
-CC: "linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
-	"linux-pm@vger.kernel.org" <linux-pm@vger.kernel.org>, Dmitry Baryshkov
-	<dmitry.baryshkov@oss.qualcomm.com>
-Subject: RE: [PATCH] cpufreq: qcom-hw: Fix reported frequency when not
- throttled
-Thread-Topic: [PATCH] cpufreq: qcom-hw: Fix reported frequency when not
- throttled
-Thread-Index: ATcwdmh1YLHQNmY0b9VDJiOR3Iec8zNiODRjyylTmWk=
-X-MS-Exchange-MessageSentRepresentingType: 1
-Date: Wed, 23 Dec 2026 06:46:11 +0000
-Message-ID:
-	<LO0P123MB7954D38502861CD7A6F46553FA27A@LO0P123MB7954.GBRP123.PROD.OUTLOOK.COM>
-References: <20261222-cpufreq-lmh-limit-v1-1-d9702a795417@rapaille.org>
- <7d740b6c-702e-4bac-ab8c-d18cb8b56bb3@oss.qualcomm.com>
-In-Reply-To: <7d740b6c-702e-4bac-ab8c-d18cb8b56bb3@oss.qualcomm.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-Exchange-Organization-SCL: -1
-X-MS-TNEF-Correlator:
-X-MS-Exchange-Organization-RecordReviewCfmType: 0
-msip_labels:
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BcdBxh8H
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b957ad05caso162568a91.0
+        for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 23:10:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798009856; x=1798614656; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rMAMjSexYsaHM4dIY1GjPUe3nJXN42N2+4M5BJ+jbdI=;
+        b=BcdBxh8H2b37vK83UEh1MYyx24ut3oUrZ/yl7yYK1P5exnJw7h1+SHMj5J87i/6/D6
+         qFGOv0d+d004LpFQ5RZKQIcqngDNGc2JJPHMpmobWjhQgV2hC8l6wRnACB5yXwpBt9pm
+         S6D3V6z8z0ZiVOrfSwF3ZOptCkmICZU/xBtziJSQizfNXxNNo5ddyPMghzqeLrIdUA8g
+         8j5QGP2VdQgalTgwM/yJKB+H2atXtLwKU9H21BpS43cMKF+GpqUvVvtLIckOqOz9nskK
+         2ne2ylTWY8P2dNcrsj++w756ou5AKHLsZQ00u8olrmB1IaBr1ghWUPJ1S8cdrKlXHCzf
+         r+Sw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798009856; x=1798614656;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rMAMjSexYsaHM4dIY1GjPUe3nJXN42N2+4M5BJ+jbdI=;
+        b=ZS4vEn5K6D9rBHm7NReQL2LMSoy3HlrA+o1FKeF9kHlQt126ogP0BLYHnRPE95NExx
+         VAro/SKaSbYpNuRaPJkaGofUFEOW114jA73pjYmhsMkzTfpTVu6YHy0hcfjfJIp1pQg4
+         HQCuYumXI/A6r7f+TA7Ws+tdP2twhYKGcqDerjYFMKIiV8ahEIz7DcLvnlonOxUz2wL/
+         OZLDdlhJ5fwCiVM5oJSmojBswneSIKiUbjvf6V/23bqh31oX5UQ8HoIDoX2tfbyp/Snj
+         JUn4VWEczSFlUyLZCnfBLu7Yt8OjwWOQcxmvP3KH88ucPbXaadU1OCJJ8Gv5E80DBySD
+         WQmQ==
+X-Forwarded-Encrypted: i=1; AL+hErGVAsO0olihMZL4JFgSgYrqEn5B75Kpndvmbazu0T16yMvNoaFf0BgHFajsC4xcv6FPlcBXUwko3A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEePrAuHPxX2R4tZcoetSVwV7zBTWfxyYZQ41OdtGSGN9vGgJ0k
+	/BVqOpjnXqj8KcVIw9WXJfQKH2Qe17LSTS/n1VThT5P9MdXwzr/PtehV
+X-Gm-Gg: AZFdTZdZhc9je1SpBLxQoisyolwKs2cQhH4Z4BE06kbvdFPrkALRdkSNhKSCv12zcb7
+	2p+HeKVq2l7aPncDNRfPm9nwOLuQ4mNfbMIiuXoHPIdfddQDxkmdu4xw8q2/euOeVRVTr2E6fn0
+	9CZ6mjGy4AqU59p/i3rUvp/1bJNufWqyGhhUUmJlg4qwbewurDKhOnWBBXkoTjiRe8DoFGDDKpB
+	E5IPYPNY7spnM9ohhqImrsoYkalr1qkBJLG4m9bK7wHMTCziQYKU78wx9+qWVVYSbjuOGYATvUO
+	dbyiK/3eVPn68GzgNXOxRnygx315G1UEpbMw5ynT0OjNQcuKlMRhc5Zkg+h7kxylWOeNpE0Y6OF
+	FCr16PkCzavX9zK3wmw4d8k4ca2dYNwiI8oOEmi9qkSJRSjQDuRZ9vjQq62lGLo8o2NRgq0Y+R8
+	u/Q8fDmx31VePkRP1mKlPT12V44j+goxMrrkhEXE+kI3LMujinjQ/iG8nkxPRZWcbanUkMp5r4l
+	8H4bgkHPlUv09NdQeBYd6igWfpYTcmx3sIF2wrfG8eiQ3eGzViaMoiKmoP95pUUh0qMb3iNLO1K
+	CwailxWboCQFe5eb7iO6Zbz+FESWjC2VS/yJGK3PmSpsqRxlWOv8COtCWhLIiJ3AdzTDUdMmk4N
+	zRKOWtaj2CFODsIR5M77NjHz5VNl6WwFkA8Rtv+5HqWXyY3nA8U1ZEOEWqrF7VsHkU3OenQdvCW
+	lZtBuQl8goXVoXnH9FWwM+pxmnizDzwzCbwrYBaIr2izxoLR8a5xn72b3P9gx4wGDTw5tv1Ejxj
+	DloTZJvO+JmUYUohxLUSZG3iQ==
+X-Received: by 2002:a17:90b:3b8e:b0:3b0:9a3e:bf8b with SMTP id 98e67ed59e1d1-3bbbc0e1267mr6270323a91.6.1798009856492;
+        Tue, 22 Dec 2026 23:10:56 -0800 (PST)
+Received: from cachyos-aura ([2401:4900:6877:cbbe:2edf:91c8:19fc:29d3])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3ba0f1dd4a6sm18588763a91.10.2026.12.22.23.10.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 23:10:56 -0800 (PST)
+From: Navon John Lukose <navonjohnlukose@gmail.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Mika Westerberg <mika.westerberg@linux.intel.com>,
+	Mario Limonciello <Mario.Limonciello@amd.com>,
+	linux-pci@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] PCI/PM: Skip the suspend_noirq config save if runtime-suspended
+Date: Wed, 23 Dec 2026 12:40:46 +0530
+Message-ID: <20261223071046.7311-1-navonjohnlukose@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CAJZ5v0jDYcCR=w3yoFtcwsHZAy4umHJ1-8gYW_Fifg+o8aeFWw@mail.gmail.com>
+References: <20260923022511.24932-1-navonjohnlukose@gmail.com> <CAJZ5v0jDYcCR=w3yoFtcwsHZAy4umHJ1-8gYW_Fifg+o8aeFWw@mail.gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -91,56 +106,21 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-x-ovh-tracer-id: 7941253518878245228
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTEIHaj3rjAED3SpODokA1MSYz3oKp7xLn75Szkbz8zONiwqOqqNphUG16iX4gCNlEZSe3Q1Ono7nMHT148kAtWr5V7xW8Svj5+OR1ov+JdCFJms8VaH9nfXwqvz6FeZoAKh0rqry4y4FrpHtI3A99D6pTsCQilCTLmY8+GwvsddjWUGYYyq/pvjjYOTelWScufDTYHzFe7Kt/AulKxPz1lOl6TgOr9dDNUJlXSDczyw8eXAFe+LJNrzH94fn4eKB6gSxsIJFJK+kxZbwNly6CcE0G5bs0mWqcO3qc1GI5cf3c7CVGIWhlZAvop4mzC45l+FhioZml3gG8Eg6MAyr6QQQHg5g0hn1RYnKQabSA/7N/5U5d16+NxAKr3dtUdTEb3jAgONvYpMnLYvStGw+9eqHde6A4fJ6tXvh/tVslc+CvMplJkNnZfAr/Ns6ufxANTgBzX+vLk+KXCwYF02317ngl/YfSTj681w9g5jiPAzDFSfpQmFoBQA+Nt7XfxjXSmOcqo7P0pnzvTjNKA9a/sH4fRpls1rWYfPl9CYmO827g1I61GVF/PJRohVDVrk0KnurMTOpx+PgNhcFJO+Xna3jXaXn2uSH0UNidw/HydoWPx7L7g+FEUsO5h3c06eTy7HDSHkYadY6CxXqkkSjQqPqWcS8TNzY0asjde6DaalNw
-DKIM-Signature: a=rsa-sha256; bh=rBE+mWXYUc9DOro4irwn/MDJCSOnPeV8Ok5cd8K1fnQ=;
- c=relaxed/relaxed; d=rapaille.org; h=From; s=ovhmo349621-selector1;
- t=1798008373; v=1;
- b=YffeDAqZHlQYic2/jq4GYGLnRBQGpY9hrskfBrfwLSi5eT4m/NGVJPlhGR1ixuk9TpByvvcW
- Fv2d19OniTBZ9Yb+CpJCwjrF6a2OH3fDh+/lrUnVsvCKP98y/RsCvYCqD7hF5oQeMHH3mnePbGg
- QmDR2VUmQ4/1uNy0gb2wZqTvuwGqVbiN/5UAlcMU2DDnt3k9DlqXRI0Y3EtrJsvH6opceCI6wsO
- E43lmKEOjIXxYvcUPE4MOgK8pzOW60yC4binCcXByVrbqTPWC0PcjZXiLDlLqig9QE9qjiU/Gb/
- nyvzBi7pW3cLIw7DsBeLTkOH8fsl38JtHPyn8WuX+HOJA==
+Content-Transfer-Encoding: 8bit
 
-Hi Zhongqiu,=0A=
-=0A=
-Thanks for the review.=0A=
-=0A=
-On 12/23/2026 5:15 AM, Zhongqiu Han wrote:=0A=
-> Could you please check whether your patch conflicts with the following=0A=
-> tree?=0A=
-=0A=
-It applies for me on cpufreq/arm/linux-next at 79ae9560bd25. I get the=0A=
-same error on top of Dmitry's series, posted after my patch:=0A=
-=0A=
-https://lore.kernel.org/r/20261223-qcom-cpufreq-hw-fixes-v1-0-5ac11efbcc23@=
-oss.qualcomm.com=0A=
-=0A=
-Patch 2 there fixes the same bug by reading the applied frequency from=0A=
-the hardware. That is better than my min(), so please drop my patch.=0A=
-=0A=
-> would min_not_zero() be worth using here, or is a valid index always=0A=
-> guaranteed at handoff?=0A=
-=0A=
-I can't guarantee it, so min_not_zero() would have been needed. Dmitry's=0A=
-patch doesn't use freq_table on this path.=0A=
-=0A=
-> Is the data->policy move to avoid a NULL freq_table dereference from a=0A=
-> concurrent clk_get_rate() during ->init()?=0A=
-=0A=
-Yes, the changelog should have said so.=0A=
-=0A=
-> Sashiko reported a memory ordering issue. Could you please check whether=
-=0A=
-> this patch increases the risk of hitting it?=0A=
-=0A=
-It does: my patch makes the CPU clock read freq_table on OSM with an LMh=0A=
-interrupt, which it did not do before.=0A=
-=0A=
-I will test Dmitry's cpufreq patches on the Arduino UNO Q (QCM2290) and=0A=
-report in that thread.=0A=
-=0A=
-Thanks,=0A=
-Alexandre=
+On Wed, Dec 2, 2026 at 4:32 PM Rafael J. Wysocki wrote:
+> But if they are now allowed to runtime-suspend at least sometimes, it
+> is better to simply runtime-resume them upfront during system suspend
+
+Tested on 7.4.0 without my patch, and it works. Over three s2idle cycles
+and one full hibernate, the config space of the driverless SD reader was
+the same before and after, and the reader and its root port
+runtime-suspended again.
+
+The port still reaches D3hot in s2idle, and S0ix residency is the same as
+with my patch (28.0-28.5 s of a 30 s sleep, three cycles each).
+
+Tested-by: Navon John Lukose <navonjohnlukose@gmail.com>
+
+Thanks,
+Navon
