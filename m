@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798035517;
-	b=jiElLUTIhHkkeGmbDGZcmcWiFkjzQdoyQjn07EjWI/P8DbiHgn/AeOaV9/GDw15x3gcB
-	 V8ONIPjFb0nBq7Zrs1cfWNlcHqWcceSuo8PtwlnQb9Usg3yOQVGaI4A/1GoP6JZqoskag
-	 NRfoodi+w+/JgxXuOSL73eC30+fy1h3kKlTP1oYYhOoYFTc9+HojYk75ibj8xyeJY8ru7
-	 gkcw9/2MjEQyj9qASA6BpijB8oXd5oszGZJHlF4QEXl4R7znID8b0P/kEYVJNPBscvHkB
-	 43W2EBrEN+Wn0Am83XPyzPSffWwqysrNZRYCwep9DMoP439Ev5IYWdjIjn7kSEv+6RA==
+	t=1798035770;
+	b=V8Z1UTdgr3oLabv5ftR2PKPoGhGVBLZM8kLJufNixoyYBPmdw02Ry52+SpanRQgshWvt
+	 4ytSNCclF9csy1NNHPcb8f8ZEWgjyvQP3urzfi0+u37jm43EQYlIgIBXjkcFrMW/vIqO+
+	 hc7D3n8HDPtDFvdwIKn6I9oY05XSgGVspUrkcdfV74hoq3vcL1XLdK2UuTBAXi1iG2AeB
+	 z1OoPAWSXomthQPHKNtqC4X1Hes1n18fC72xgqCP3Az4cYzsXLyqXFfPXhXeeTQuvcPrn
+	 3Fg3KKBqcQNGR+C7/jvgPA7cj0c6wi6363S10j8uvbJUn+cmTUCVcamEyoKlBYqSHRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798035517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798035770;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 MIME-Version:User-Agent:Subject:From:To:Cc:References:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=2j+AA4tq6e52OoE72VRv2Ym1XQySi0iB74NKcUVB51s=;
-	b=DELciklWmgTWcqaAUmYZep7kq0g80H598NicMFJOO6rniXHpfoAH24ERqdB9p43s47Lm
-	 B2HF9I1PamO8sHmAqiA8nUkFZZi9DW+ydujhQLUrUFfl0o1UsRq7WWA5CfrXPa7n3frt0
-	 Jfq2I4A8hKbJp/6eXgsLgulZtQgS8vXMN35CgqZscB8cU2l+GsKI0bHlVt74+n2FbQdzL
-	 /DZXkU8JzJ+7O/SXFlkTpaYd5WeT4fxcMtdClhyKZAJehEnOt8UW5bZoSTlKfx7VB8VZo
-	 XsG1TtsjinzNMbXTGTB7q79msJ8DGXFmnWIcDKH5Esr7jWvouW/iOFw3z9G4vJn3hDg==
+	bh=vhQEI4SNVarbRpNrQvPRHx4YYAgSxFAe0umlxPS+K4A=;
+	b=J0PZrQlyeffppUyIQKyIFe9n4tEfuq/BV+7GbF/dP+FzORzjLSdhh3Tgjt/OdKkP8gTB
+	 iKJtqMWtLbqEuwYDy9u1SITaFHSuBaQPKmmingnnPATUQQ9cXIE4roJL4UiZJcXmcLQZb
+	 eTMDr10ShNOq6ufIy9Bw3+kItSFm1nZHHL2vZg8YWDUUrY4U6k4ecz8giq9RsLNVjsR80
+	 ebqoEmFT7ga+tQyl6xyBviB6Wgp7+kG0f8iFbA/WfnX6ZqwziJBgNiw5dTTBpqfl4KpqZ
+	 2Hgpco/a0jfLURWzVSu+PXM0x4D+ibcmZxO70ZUe8T527DCOhIbBDo0haEW8aUOw0jQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=crZWbH6q;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=iEyByHCf;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BAC76606A31A;
-	Wed, 23 Dec 2026 14:18:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAC76606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 804E8606A31F;
+	Wed, 23 Dec 2026 14:22:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 804E8606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=crZWbH6q
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=iEyByHCf
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CCE911477;
-	Wed, 23 Dec 2026 06:18:32 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2A79D1477;
+	Wed, 23 Dec 2026 06:22:47 -0800 (PST)
 Received: from [10.57.4.8] (unknown [10.57.4.8])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DE0533FA21;
-	Wed, 23 Dec 2026 06:18:31 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6C6013FA21;
+	Wed, 23 Dec 2026 06:22:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798035515; bh=itUBqKrysKeEVw3f65U8qD2JRUSTP9PRxQqZ9rniN+g=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=crZWbH6q58cjYweKgQJyjuYydI5GGHrH7yU4HC1xo84KSXtD2Hkzwp44FZfx+2yDH
-	 duRl7UqRGNslUaHK3oxlVOjtyolbvELgc2pXA1xm95YfBbWbjaq6y0EKHtQgh4AK7X
-	 jv21Hq7YzU4WDl1fJBifTuuslnnTKHbVg/roxFAg=
-Message-ID: <c4f1c778-3f2e-4b03-b53c-92f8c34407e9@arm.com>
-Date: Wed, 23 Dec 2026 14:18:29 +0000
+	t=1798035769; bh=cmF18Ey0zT8mydf1UR2/wDEbqhVQoNvzDQ2UMHTSmqo=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To:From;
+	b=iEyByHCfJlRwzg7HgDaeOLESzkctxl0sgVVjKn4422KhQGvKY/QoFAk2xFQxnqCSY
+	 dNNpgTEGk6k0BHXUNTSq9GHMXmN6QNTK1p9Efetz5uq/gx3wyGoPDp57T5p3q/TpAG
+	 OR2jIZPcWYNDlcVCdgwy/a6CppnTkZhHf9cWfUXk=
+Message-ID: <15405b83-cb61-4e2f-8d61-04774e668b68@arm.com>
+Date: Wed, 23 Dec 2026 14:22:43 +0000
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -56,6 +56,7 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v5 1/3] cpufreq: fix policy max not returning to non-boost
  freq on boost disable
+From: Christian Loehle <christian.loehle@arm.com>
 To: Ananthu C V <ananthu.cv@oss.qualcomm.com>,
  "Rafael J. Wysocki" <rafael@kernel.org>,
  Viresh Kumar <viresh.kumar@linaro.org>,
@@ -71,100 +72,35 @@ Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
  Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
 References: <20261218-schedutil-boost-frequency-handling-v5-0-9724fe992c7d@oss.qualcomm.com>
  <20261218-schedutil-boost-frequency-handling-v5-1-9724fe992c7d@oss.qualcomm.com>
-From: Christian Loehle <christian.loehle@arm.com>
+ <c4f1c778-3f2e-4b03-b53c-92f8c34407e9@arm.com>
 Content-Language: en-US
-In-Reply-To: <20261218-schedutil-boost-frequency-handling-v5-1-9724fe992c7d@oss.qualcomm.com>
+In-Reply-To: <c4f1c778-3f2e-4b03-b53c-92f8c34407e9@arm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/18/26 12:38, Ananthu C V wrote:
-> Commit 538b0188da46 ("cpufreq: ACPI: Set cpuinfo.max_freq directly if
-> max boost is known") introduced a guard for cpuinfo max updates to only
-> increase, to preserve driver-set values above the freq table maximum.
-> Later commit db80ad776cd2 ("cpufreq: Remove driver default policy->min/max
-> init") dropped the 'policy->max = max_freq' assignment from
-> cpufreq_frequency_table_cpuinfo, leaving that one-way-guard to be the only
-> path for cpuinfo max and consequently policy max to be updated, causing
-> both values to be stuck at boost frequency even when boost is disabled.
+On 12/23/26 14:18, Christian Loehle wrote:
+> On 12/18/26 12:38, Ananthu C V wrote:
+>> Commit 538b0188da46 ("cpufreq: ACPI: Set cpuinfo.max_freq directly if
+>> max boost is known") introduced a guard for cpuinfo max updates to only
+>> increase, to preserve driver-set values above the freq table maximum.
+>> Later commit db80ad776cd2 ("cpufreq: Remove driver default policy->min/max
+>> init") dropped the 'policy->max = max_freq' assignment from
+>> cpufreq_frequency_table_cpuinfo, leaving that one-way-guard to be the only
+>> path for cpuinfo max and consequently policy max to be updated, causing
+>> both values to be stuck at boost frequency even when boost is disabled.
+>>
+>> Add a forced update argument to cpufreq_frequency_table_cpuinfo() and
+>> use it when changing the software boost state. This allows
+>> cpuinfo.max_freq to decrease to the highest non-boost table frequency
+>> when boost is disabled. Keep the existing guard during frequency table
+>> validation to preserve driver-provided maximum frequencies.
+>>
+>> Fixes: db80ad776cd2 ("cpufreq: Remove driver default policy->min/max init")
 > 
-> Add a forced update argument to cpufreq_frequency_table_cpuinfo() and
-> use it when changing the software boost state. This allows
-> cpuinfo.max_freq to decrease to the highest non-boost table frequency
-> when boost is disabled. Keep the existing guard during frequency table
-> validation to preserve driver-provided maximum frequencies.
+> AFAICS the stale QoS request should already make this
+> Fixes: 6e39ba4e5a82 ("cpufreq: Add boost_freq_req QoS request")
 > 
-> Fixes: db80ad776cd2 ("cpufreq: Remove driver default policy->min/max init")
-
-AFAICS the stale QoS request should already make this
-Fixes: 6e39ba4e5a82 ("cpufreq: Add boost_freq_req QoS request")
-
-(Testing this with boost disabled after enabling it, policy->max
-falls to 3916800 kHz but the request stays at 4185600 kHz.)
-
-> Suggested-by: Viresh Kumar <viresh.kumar@linaro.org>
-> Signed-off-by: Ananthu C V <ananthu.cv@oss.qualcomm.com>
-> ---
->  drivers/cpufreq/cpufreq.c    | 2 +-
->  drivers/cpufreq/freq_table.c | 6 +++---
->  include/linux/cpufreq.h      | 2 +-
->  3 files changed, 5 insertions(+), 5 deletions(-)
+> (Testing this with boost disabled after enabling it, policy->max
+> falls to 3916800 kHz but the request stays at 4185600 kHz.)
 > 
-> diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-> index 48b2ccaa8c0b..994888e16708 100644
-> --- a/drivers/cpufreq/cpufreq.c
-> +++ b/drivers/cpufreq/cpufreq.c
-> @@ -2872,7 +2872,7 @@ int cpufreq_boost_set_sw(struct cpufreq_policy *policy, int state)
->  	if (!policy->freq_table)
->  		return -ENXIO;
->  
-> -	ret = cpufreq_frequency_table_cpuinfo(policy);
-> +	ret = cpufreq_frequency_table_cpuinfo(policy, true);
->  	if (ret)
->  		pr_err("%s: Policy frequency update failed\n", __func__);
->  
-> diff --git a/drivers/cpufreq/freq_table.c b/drivers/cpufreq/freq_table.c
-> index ea994647abc8..2650fa98c263 100644
-> --- a/drivers/cpufreq/freq_table.c
-> +++ b/drivers/cpufreq/freq_table.c
-> @@ -28,7 +28,7 @@ static bool policy_has_boost_freq(struct cpufreq_policy *policy)
->  	return false;
->  }
->  
-> -int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy)
-> +int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy, bool forced)
->  {
->  	struct cpufreq_frequency_table *pos, *table = policy->freq_table;
->  	unsigned int min_freq = ~0;
-> @@ -54,7 +54,7 @@ int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy)
->  	 * If the driver has set its own cpuinfo.max_freq above max_freq, leave
->  	 * it as is.
->  	 */
-> -	if (policy->cpuinfo.max_freq < max_freq)
-> +	if (forced || policy->cpuinfo.max_freq < max_freq)
->  		policy->cpuinfo.max_freq = max_freq;
->  
->  	if (min_freq == ~0)
-> @@ -351,7 +351,7 @@ int cpufreq_table_validate_and_sort(struct cpufreq_policy *policy)
->  		return 0;
->  	}
->  
-> -	ret = cpufreq_frequency_table_cpuinfo(policy);
-> +	ret = cpufreq_frequency_table_cpuinfo(policy, false);
->  	if (ret)
->  		return ret;
->  
-> diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
-> index be1eaa43aeb0..17beab6eac69 100644
-> --- a/include/linux/cpufreq.h
-> +++ b/include/linux/cpufreq.h
-> @@ -795,7 +795,7 @@ struct cpufreq_frequency_table {
->  		else
->  
->  
-> -int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy);
-> +int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy, bool forced);
->  
->  int cpufreq_frequency_table_verify(struct cpufreq_policy_data *policy);
->  
-> 
-
+Oops, just saw Zhongqiu already raised this.
