@@ -1,69 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.10
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798047441;
-	b=pOC7NjKeZD6MEqT0oEZ38m518v4evLF2HRvm8L3kCUzGnlq3hO+Zo3rC5Ppo+Gr7wEra
-	 uHYfWEdRbTBjtGcltKjAT+MxPyfUVLis1NRib+nZpBTHV0KHdbS5111LFo5cnTWEkKtri
-	 zDkhjywsvbuUxk92iYzoVOl8OyA8EJdlXhTXz2ljrzkHoi1KZU49gXiATkzK1IFfWmD4q
-	 glVUrV9+VJcpM3e9Uk0F2WV7+97GcrpuHApXQMoGEtcwxJWADsyL4eNGQms/i46pOgtpl
-	 QmS6qghn3Wm02ivaJyXJEm3e69YjlIZKFmRsv14fTpdU1cTY/YsmrbgE2g0Z8t0ZUIw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798047441;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=SuLUroIWToFhkN7p4NniXHbPXC3m8NSg71utKwqVuQ4=;
-	b=Y8nDeGKZJQ7RzLuPCIXWuQx/Oi+DN2gSUxdSWvcdY5K0ntkt+6C9nJrmqlEdpoaAA02w
-	 34pFHJlP15nAtJSpnikM/J2bOMGGIUQfsxHoxWKKAwkqf9j1Cgg1W7UvZbQfXOdwbrP+k
-	 FoCj3sdF+wj151UFYyyn6fN6naqCGcPR7EsYPBwF9mkRWSoLIzJxT6xLtBGVbxM5ykQ5P
-	 fvTEM0oindZUdfdUtN/r2TVxsYQVUPkYCgKkMabr+/rM/xKuamExJmgNYPfoVO2vg43D3
-	 k1xFhysCEepxA1ijazg4m/D8c89TZXUcch0D3wdwyzF8vZnMN+jdK3yP6YEUdiU1ZaA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b="YoG4/y+o";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.10
-Received: from sender6-op-o10.zoho.com (sender6-op-o10.zoho.com [165.173.180.10])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798048912;
+	b=vi3DNLqDEEksmqDf37Bpb6jlZ3ppGBfJOl7u1m0MbrSbGu/KlW3ocDBJ4Vb2o5hh8LfQ
+	 niKIT1nXu0KTNv7VLHaf+J5SRefyQMh3lpwIJCjGU9EWOTcw58kMcJEmcGaMrsPP1kH9H
+	 Ij0nx4n7RW6lWZmM5xBjRTD6lnjc/2wTljh4EMvyYy0MHDHO8Q5l6xDfEg39IKCEy8por
+	 P/cCzEmyvDbN1bOgUV+8Aj56BwiBl7DTmbs/5QddSGlDWYMArdQX0QF9JCWCk0GHw3by8
+	 DXExamm0zM+Del1LDgo/avUSeXpaM5q6dqKqeCvnDGIycOD/B2VAlf6KKBJUcP7tBkg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798048912;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:DKIM-Signature;
+	bh=GFihHSnDdQH1BwdErvYL3Ma/DvkNs9kXWthp1sPXi74=;
+	b=BuHwoeuBQ0q6O8Xn9fXgV4R2TrPQNxb7bdLyn3Swrj/894d+Qr4NnyWd6uBK3+GD4R/R
+	 64oRXeo/AYe2/ye4lAulAOmHFq/eYTXCN4x6yCX5iVvwSR+TxGgkmhOMxfCAecp8zUV/X
+	 pdqFbtKUZEoNiUvf4sbzgUad/Z7vR86DJp1xzEYqP/Ef7jtMKcgBLgxswURGCma4TUJno
+	 EDX95BUzfBCMEOcemYJmvKYNy6AU0+jTCUIvHXRwTgv0WVhVPhpTFdjquDLfbEX+iK858
+	 uWO2Lh2hbzJFoT3TFNO1cJ3pSQSpZR0tyTXniWHgsA3QXGRTJvdh7fH+UKJpFEpudNA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=molgen.mpg.de;
+	spf=pass smtp.mailfrom=molgen.mpg.de;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=beT2iVT0;
+	arc=none smtp.remote-ip=141.14.17.11
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 844D0606A31A;
-	Wed, 23 Dec 2026 17:37:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 844D0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1216F606A31A;
+	Wed, 23 Dec 2026 18:01:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1216F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=YoG4/y+o
-ARC-Seal: i=1; a=rsa-sha256; t=1798047428; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=KNFvIKCicWAdrJaF0rnNokunyf0LW+2b5zUeiOG81kNk4UvwUplTqqPKd9zX6ynW8f+H+YCCRlRuBthPsa//DyJgBInvtg39hS95Jz7RE1g7nyZINHDWx89ebnovIFX6xmSaeLtAAt+FuIb4NpZ+CjSuceSyWcGj5FtWaHahdLg=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798047428; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=SuLUroIWToFhkN7p4NniXHbPXC3m8NSg71utKwqVuQ4=; 
-	b=AZ9uV2f4wSNX4y9ZqL4nZJpXveXA8n5h3n3899mztI28giW8VQACg8r+Ypetvh/nJOJg1vqFdxOtg0z4W5ZVhSjjNQ9kv0aYOVjonEgxrs9RfUFoVEBqtT8e3D3l+QKO5/E6mf0t9hi6xexbGf6NuxDEwW4Y2SdpyZUXd2n3RaY=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
-	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=YoG4/y+oqd3D8xWzYwc0wDIB/qZrmT7xQBzZ6tBBvqnRIfcOlw9JmrsPW2SnRhCX/PhBeyfoTfw7LHckrkXb9Ea57Tp1dE0IxIeZv3DU5K2lAvuvcgsCKDiIwEbSbmJF+TzNuvKeKjqvitQiBzB9ufIwCc0RnXqX8kba2eQLxbA=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=SuLUroIWToFhkN7p4NniXHbPXC3m8NSg71utKwqVuQ4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798047426595486.6138748701187;
-	Wed, 23 Dec 2026 09:37:06 -0800 (PST)
-From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Cc: Chia-I Wu <olvaffe@gmail.com>, Ulf Hansson <ulfh@kernel.org>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- phone-devel@vger.kernel.org
-Subject:
- Re: [PATCH] pmdomain: mediatek: mtk-mfg: Fix the size of the nvmem device
-Date: Wed, 23 Dec 2026 18:37:02 +0100
-Message-ID: <gYbDwo1gSG2OJYJqWsYcWA@collabora.com>
-In-Reply-To: <20261222050216.24322-1-venkat.yadlapati@yahoo.com>
-References:
- <20261213-aries-mfg-nvmem-v1-1-9d0f6072312f@yahoo.com>
- <xXEs2_9tQVCNntLLbwd9Og@collabora.com>
- <20261222050216.24322-1-venkat.yadlapati@yahoo.com>
+	dkim=pass (2048-bit key, unprotected) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=beT2iVT0
+Received: from [141.14.220.44] (g44.guest.molgen.mpg.de [141.14.220.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 772114C034DE01;
+	Wed, 23 Dec 2026 19:01:01 +0100 (CET)
+Message-ID: <152a850e-33cd-460d-afef-8b2550ce7b28@molgen.mpg.de>
+Date: Wed, 23 Dec 2026 19:00:58 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -73,38 +51,92 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] usb: typec: ucsi: Do not run connector work during
+ system suspend
+To: Vladyslav Tymoshchuk <tvlad744@gmail.com>
+Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Mingxuan Guo
+ <gmx472@qq.com>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>,
+ Abel Vesa <abelvesa@kernel.org>, Andrei Kuchynski <akuchynski@chromium.org>,
+ Chia-Lin Kao <acelan.kao@canonical.com>, linux-pm@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <cover.1798025836.git.tvlad744@gmail.com>
+Content-Language: en-US
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+In-Reply-To: <cover.1798025836.git.tvlad744@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1798048862; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=GFihHSnDdQH1BwdErvYL3Ma/DvkNs9kXWthp1sPXi74=; 
+	b=beT2iVT0NpSn0i3BufzRR9++LW/3XxDVWR7D+gKSeMlyvxResi1a04bdVND/DAQd7QX+EgVoXp4L
+	Btalfh5HYGqsziEVtImFz5l5SoelOWR2vzpD4ZgIUODA6p0bAfNezxp088KRM8GkiQrSP5PcULc1AY
+	0v6x3Z0SGCdOd+GyF8q0UGkseAMVWfJI/8sld/4RjhA5tjqrAOc+8mhBmoDBHB8if4svnYucJdve3J
+	PQIJldXUXC89XN1IMJ9Hcs00hnl+eSgvXCUgaSMvk9c3VB0qGRTOEx4epCEX6XrnqQpcxeiRULzSCe
+	NSDgHcnSF5T8FZyvvYnmMvTXHDzMduKQ==
 
-On Tuesday, 22 December 2026 06:02:14 Central European Standard Time Venkat Yadlapati wrote:
-> Hi Nicolas,
-> 
-> On Mon, 14 Dec 2026 13:25:54 +0100, Nicolas Frattaroli wrote:
-> > Plus, I don't see how you can get -ERANGE from a read from the
-> > nvmem cell.
-> 
-> It's new in v7.4, from the commit Chia-I found: ae35ac13e1a5 ("nvmem:
-> core: reject reads and writes beyond the device size"). The driver
-> registers a 4 byte device with the cell at offset 0xd8, so every read of
-> it is now rejected. It isn't related to the DT. Sorry, I should have
-> named that commit in the patch.
-> 
-> It's also queued for 7.3-stable, which has the same code here.
-> 
-> For v2 I'd keep the size at 4, put the cell at offset 0 and read
-> GF_REG_SHADER_PRESENT in the callback, so that the rest of the shared
-> memory isn't exposed. Is that OK for you, or do you prefer this version?
-
-I'd prefer if we figured out why the meaning of the device size was
-changed first. While we are the ones registering the nvmem cell here
-and can play games with addresses, I'd prefer if someone from the nvmem
-side can chime in on why size must now be the size of the address space.
-
-> 
-> Best regards,
-> Venkat
-> 
+Dear Vladyslav,
 
 
+Thank you for the series, and for fixing my commit 7c4a234bd31a.
+
+Am 23.12.26 um 12:49 schrieb Vladyslav Tymoshchuk:
+
+[…]
+
+> ucsi_glink does not call ucsi_suspend(), so that part only ran from the
+> debug hook and not on a system that uses ucsi_acpi.
+
+I can add results for that part, although from QEMU and not from real 
+hardware. I use a mock PPM driver with one connector, whose suspend and 
+resume callbacks are wired like those of ucsi_acpi. The guest suspends 
+with pm_test=devices, so the freezer and the device callbacks run for 
+real. On next-20261221, without and with your series, three runs each:
+
+                                                without   with
+     connector work pending at ucsi_suspend()   FAIL      PASS
+     connector change after ucsi_suspend()      FAIL      PASS
+     partner task due while suspended           FAIL      PASS
+     ucsi_unregister() during suspend           PASS      PASS
+     ucsi_init() fails during suspend           PASS      PASS
+     suspend while ucsi_init_work() retries     FAIL      FAIL
+
+In the first case, EVENT_PENDING stays set without your series, and the 
+hub plugged in after resume is never registered. In the next two, the 
+PPM is accessed while suspended.
+
+I had prepared the same change as your patch 2, but without your patch 
+1. With only that, ucsi_unregister() is stuck, and if ucsi_init() fails 
+after registering the ports, the suspend never returns. So patch 1 is 
+really needed. With both, ucsi_unregister() takes 4 to 9 ms.
+
+The mock has only one connector, so this says nothing about changes on 
+several connectors at once.
+
+The last case is also a regression from my commit and not a problem of 
+your series: ucsi_suspend() cancels the init work, and ucsi_resume() 
+does not queue it again, as ucsi->connector is still NULL. The ports are 
+then missing until ucsi_acpi is reloaded. It also happens on a Dell XPS 
+13 9310, but only with injected GET_CAPABILITY failures. This can be 
+fixed separately and should not hold up your series.
+
+The mock driver and the test scripts are at [1]. To repeat the tests:
+
+     ./build.sh ~/src/linux next-20261221 <commit with your series>
+     ./run.sh out/fix.tar.zst
 
 
+Kind regards,
+
+Paul
+
+
+PS: An LLM (Claude Opus in Claude Code) wrote most of the mock and the 
+scripts, ran the tests, and drafted this message.
+
+
+[1]: https://github.com/paulmenzel/ucsi-mock-ppm-qemu
