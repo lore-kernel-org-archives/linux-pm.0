@@ -1,105 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798026644;
-	b=BBCsvekTMwBXbPXn1D7BWkj28NXiTJJVVyRMLw0+ocjNmkfDbqahnoj4cvbfFXRb/LKi
-	 gUL7f/cpa8CcSTedkrK8ALFN14pfSrDINLk5gkiNI6EmmEA8rxdcqqSaUf+Ou5EPQSodU
-	 y16fthuR30cH0FoDC60CruEsR4pQZ5iXBqJK8vXqrfErPBNztLLaJJHHjdeuf2aoxeumh
-	 kcyVpRpb8THrGOlFVHUyaC/F3935T9apyiGYh+sIj4GnVBqM+e593PZCn5s0BX2NmvkU9
-	 bUIDSn2Yy9eYmZx6dULzV985dZQ9epc3Ip6BTGbg/30rju46G1zOZLKkAYLKArRtYOQ==
+	t=1798028103;
+	b=moDVUDXWh7bhtmUFSrhI+t315GmwD8tPyeN7fxOa4ewww/6aXjGyKMFYexvgvzXJmIq1
+	 fQQX9O0UlmyzF5Qm9wFks2AQykivE/xQWLXh9+FlUafst4ZAdjHbfwuDh5ePK8ijikI3+
+	 Xn5GC2vT3rdpC3yJcWcN+KiHXBQnsvdvSkc2i/a9/2lUdP9Qbe6k1+IPP8Sc8fRnjegim
+	 iXyQ3Ajmfep0ULM5t8fiYzXAt7vStbXeIMJXmmjcP+ZfQ4AuiJc1isygQbGAdQQVrMywd
+	 uQfWN3JZBZlx/TIQJqehx79P0jUCVYeIo5AtVYBN2DCXKRNrrYdmVYR+RypHL6kGdcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798026644;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=9F9njSnDO94fCgX0N0wlJA+yjipk7vDAEXy2El4pzlg=;
-	b=Mw3YQ/ykOkhPEx5hN4GaYUvjb7CzivOHyl32IigeCz4lVTUzJ6PGp0l3d52LOTK50/Ew
-	 h5MF1zZrBDk2vQNIg/4x/O5yE9pe1+gfq9EyQNPaAri8CdiCabEZ/LZzijfdUF4T0HDol
-	 TAATjzl/N8i3+VXb9e5stMeDR9HVX1HBrqA417bvrfWYpg3e5pjZ/Fdt7bNcVkIwsDFIj
-	 1c3xJ3XgqXJX2AnXWGq0QPEHYMLIb6J5aQgzaw7hPRw7cR8GrOHt/Ty27O/wtc9IDlQ0P
-	 sb58KyTMIRFsKfTpA42snvIT7WvKGnnFvzx6ULhTgoV69PaUKOHeVNrWL9nFKMrXtlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798028103;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=PUonY1/buSp4ikkpKZZpu0P7oc5hhj9czRlsIn1wWJU=;
+	b=0/zfI3cLBkLJRHCRmhIPjDbNc7vka68sEhSaig2Le5pb0Smkdbu8HI7hmSdjyTBUCVpK
+	 L3TCmNaJUcSAKbgP/0GT8rtR2lxVLjQ7DteSM4D7pbNiDL7/aH78y35mQprRO6KEWui2P
+	 rwsVVUKTKQiTgL7w/qBjOVE6nQ9mlQvzXjj6jeD/MtIDXFhHci6y1Oy+wvBAUv7uRaHQW
+	 1weBakRWj+xMJn+dBwySpYZIqi5WzX5mbu/UeXIuNtVLv5vd3nrJAdg4grcxBMXYfAoj7
+	 mEwubxP42pBZuWZLxbfeQts5ncN754GRPgv9KQVcs6F/rQ6F+xUQ3ExjPCM4OJc+HaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="sbKoDs/7";
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHZ3hbtS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA1F6606A333
-	for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 11:50:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA1F6606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E434B606A338;
+	Wed, 23 Dec 2026 12:15:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sbKoDs/7
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so12273235e9.3
-        for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 03:50:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798026642; x=1798631442; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9F9njSnDO94fCgX0N0wlJA+yjipk7vDAEXy2El4pzlg=;
-        b=sbKoDs/7ZT3fURzg6TamWZfQdXcHzdf31A+TnXe//KI8n+e4dpmFGHwVzvbxLmEJgx
-         sF928kHalDGb/3neIWVXmQYWTU+com0sCofXGv9UA7vjrI/6ENAcaOqFJsPM+8HFqrYB
-         8OrRqbUW3F+Y2o9mDoVBZc3Xa3x5/fK+2AOk7dJS7FDLfRZ5GdViCKut6PbbBVCKOg7m
-         4FDJ2ultCP1e3e68zePkSdojS4l0jzftOwsdasc0fbhtJClDAvxim0/ci+PMNaVDg9ed
-         Oy+V6vfIPa3SsSaD8iM13FhgZdWod5TY7taW2Ih0Vo0Hl2ApS6br0cIjt8hMJeM57pD9
-         C6aA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798026642; x=1798631442;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9F9njSnDO94fCgX0N0wlJA+yjipk7vDAEXy2El4pzlg=;
-        b=ILGORDN9RM0LZtHRRD3/4zDuK86qY9RsKHgRdnaVidmNcuZa2pqoxvk0gDbxr3Js47
-         17AYog21aJITTrTvuXktSlK9c6BCFTFj4GPedRgGU+vvnZJK/dJXgivp2uxEXoIRV6FJ
-         RNIMZKme7DpgA+J0KD9EpfIqt7QfDoUOHlQBUsP+jzYO4SSPPutTOQRXGElAOaF1ZDes
-         1pgu7TArlGhM03IIvnO6NHhrp/INLuudUPTfNr3VfCdrbBFwhO0XqROypkS7YIxc8WQU
-         yq6Og8bBk+cJ/id+tmGxIV7hJzlkNC7xGlgfHHhB55RCLwR4slZ1PRpR1EJA4gPLTo3S
-         X/7A==
-X-Forwarded-Encrypted: i=1; AL+hErFOxBTLOBsBVZLEqnGB4mY2iSNT+GkqYW3agKH4jOlqds80NVM/9UgMhoLZGd0GLCddDgwg2Wsr5A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGTzrqiqw+JN01UZ5lHCsGfPSMVcw2ziaeDTNuKpWIq7WW/BQH+
-	GE/COWlZ0mH3VI68X4WP3iwM7nQT68zsjVM4my4FABn5fQXk9T065sKJ2gT2pelr
-X-Gm-Gg: AZFdTZcwCl7gdUtGsv0ywg8s6hxaZZp0RIAT0mpdjYBIr/GZGVyCxJuMWvQBMXEaeIw
-	9FGddXPAWd4WDOJNzuqmloPKIXLBbNyvQtA0XEmyS0JIjDxCQYkhdiA5ybcgvsgnSyLsWyqH5JF
-	tdawrSXdH0WeYYwuvS+MwFGsGKJ+sVSIfGCIFuQBjXCE1fh+cJ2Mku1kqgKqAeb9bCrnfKNoPqj
-	YxAVG41skXHm8MqqhqgPe26nM5gUFQTj1UQzEEqke5mFz/FuxnXLPNIuikl3h+iCAA0lnmz1P/P
-	vWl/Tv1eK4vnqls2vWuVk6OUjQNrWbVVlaEaMj4Pvr9YeNgodYDVNWsdLEF9WJXHIiO6rJsBlM9
-	8HHZ11JRitZIcaPUGAa2ck+LAVJ9XXt0NS7cZ+vkpo60NuZByQwxDDqYgm3FUmrAwqssIhEA5rT
-	kapoWLzEjoJUsGGFTKpK+KHGZUp7oUBxGpDCyYWdw6OgC5AzU57XTrOpCjMkdeYn7Ala8xsRrAb
-	TiTgCi4gsgPFeAr46UKtFPIffCYUjNm6Zj8VeOyceHPjVAQHemQG1Q3hLPCz9HFVALHoY0jdWTc
-	lck2JaVK/a363I9KeNXnxePBZxMR2jEoCxH50btljnnIwxWCI4fQWEFEcxDMP1RsR3XATvtqzsx
-	vhY+tHBd8DqJYiqZbKxk+
-X-Received: by 2002:a05:600c:468f:b0:4bb:7987:fbc4 with SMTP id 5b1f17b1804b1-4bdcf8af11dmr107800545e9.19.1798026641938;
-        Wed, 23 Dec 2026 03:50:41 -0800 (PST)
-Received: from andrewsalko.domain.foss.kharkov.ua ([188.190.249.216])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm31308267f8f.9.2026.12.23.03.50.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 03:50:41 -0800 (PST)
-From: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Mingxuan Guo <gmx472@qq.com>,
-	Paul Menzel <pmenzel@molgen.mpg.de>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Andrei Kuchynski <akuchynski@chromium.org>,
-	Chia-Lin Kao <acelan.kao@canonical.com>,
-	linux-pm@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] usb: typec: ucsi: Do not run connector work during system suspend
-Date: Wed, 23 Dec 2026 13:49:26 +0200
-Message-ID: <5a0e4c2573230ff1a10f40e195d8f957bfc022ee.1798025836.git.tvlad744@gmail.com>
-X-Mailer: git-send-email 2.45.1.windows.1
-In-Reply-To: <cover.1798025836.git.tvlad744@gmail.com>
-References: <cover.1798025836.git.tvlad744@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHZ3hbtS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 816FE1F000DD;
+	Wed, 23 Dec 2026 12:15:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798028102;
+	bh=PUonY1/buSp4ikkpKZZpu0P7oc5hhj9czRlsIn1wWJU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lHZ3hbtSDXpy9I/s8GzPuEqCfEQXdh4isS+KABfIwZwnqlANMa0gUuhdFDAeYx4Sh
+	 r026SJrTMkpn75iZavEHVYAyuoq2CfgKOCCoBXrMUMGGZcyaJJdk++KT4ytNBXmsQY
+	 YUEpgZdcYQphS1bYurjWdaPAd/GEcTS/ToPegUkenWSyeNtZWuhrl13sIEMC72aCol
+	 OVVbCqNcMB5vcEdKjjpwiNpirqHHCgZArfk8peag34Cqgjf31FcBG2wCeNL3qYWdd3
+	 h973ooK+CTmqZd0yw6+aNkEdA4uZJVULEvMiaEJ+BXoI1iKhBR92ljfxbsJdZO2EFg
+	 rIkY3Rk1Cp9Vw==
+Date: Wed, 23 Dec 2026 13:14:57 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Lorena Tanase <tanaselorena3@gmail.com>
+Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+	conor+dt@kernel.org, sre@kernel.org, linux-kernel@vger.kernel.org, krzk+dt@kernel.org, 
+	daniel.baluta@nxp.com, robh@kernel.org
+Subject: Re: [PATCH] dt-bindings: power: reset: Convert Axxia reset to DT
+ schema
+Message-ID: <20261223-stork-of-famous-weather-fdaaaa@quoll>
+References: <20261222155756.17593-1-tanaselorena3@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -109,86 +58,29 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261222155756.17593-1-tanaselorena3@gmail.com>
 
-The connector work and the delayed partner tasks can program the Type-C
-switches, muxes and retimers. When they are queued right before suspend,
-they can run after the I2C controller of such a device was suspended.
 
-Use freezable workqueues for both, so that they finish before the
-devices are suspended or wait until all of them have resumed.
+On Tue, 22 Dec 2026 17:57:56 +0200, Lorena Tanase wrote:
+> Convert the LSI Axxia AXM55xx reset binding from txt to
+> DT schema.
+> 
+> Signed-off-by: Lorena Tanase <tanaselorena3@gmail.com>
+> ---
+>  .../bindings/power/reset/axxia-reset.txt      | 20 -----------
+>  .../power/reset/lsi,axm55xx-reset.yaml        | 33 +++++++++++++++++++
+>  2 files changed, 33 insertions(+), 20 deletions(-)
+>  delete mode 100644 Documentation/devicetree/bindings/power/reset/axxia-reset.txt
+>  create mode 100644 Documentation/devicetree/bindings/power/reset/lsi,axm55xx-reset.yaml
+> 
 
-ucsi_suspend() then does not have to cancel the connector work. That also
-left EVENT_PENDING set if the work was still pending, and the connector
-changes after resume were ignored.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-The freezer waits 20 seconds for running work, and a UCSI command times
-out after 10. If the PPM stops responding, several commands in a row can
-now abort suspend, instead of running while the devices are suspended.
+Best regards,
+Krzysztof
 
-Only processes are frozen for a kexec jump and for a restore through the
-snapshot device, so there pending connector work can still run while the
-devices are suspended.
 
-This needs the previous patch, without it ucsi_unregister_port() cannot
-finish while the workqueue is frozen.
 
-Fixes: 7c4a234bd31a ("usb: typec: ucsi: cancel pending work on system suspend")
-Cc: stable@vger.kernel.org
-Suggested-by: Mingxuan Guo <gmx472@qq.com>
-Reported-by: Mingxuan Guo <gmx472@qq.com>
-Closes: https://lore.kernel.org/all/tencent_B9D55405BBBDAB9DDC1B3D15FDCC20881C07@qq.com/
-Signed-off-by: Vladyslav Tymoshchuk <tvlad744@gmail.com>
----
- drivers/usb/typec/ucsi/ucsi.c | 15 ++++-----------
- 1 file changed, 4 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-index 2164bf854c3b..b6c13e0dc4b9 100644
---- a/drivers/usb/typec/ucsi/ucsi.c
-+++ b/drivers/usb/typec/ucsi/ucsi.c
-@@ -1603,7 +1603,7 @@ void ucsi_connector_change(struct ucsi *ucsi, u8 num)
- 	con = &ucsi->connector[num - 1];
- 
- 	if (!test_and_set_bit(EVENT_PENDING, &ucsi->flags))
--		schedule_work(&con->work);
-+		queue_work(system_freezable_wq, &con->work);
- }
- EXPORT_SYMBOL_GPL(ucsi_connector_change);
- 
-@@ -1865,7 +1865,7 @@ static int ucsi_register_port(struct ucsi *ucsi, struct ucsi_connector *con)
- 	if (!name)
- 		return -ENOMEM;
- 
--	con->wq = create_singlethread_workqueue(name);
-+	con->wq = alloc_ordered_workqueue("%s", WQ_FREEZABLE | WQ_MEM_RECLAIM, name);
- 	kfree(name);
- 	if (!con->wq)
- 		return -ENOMEM;
-@@ -2278,21 +2278,14 @@ static void ucsi_resume_work(struct work_struct *work)
- 
- int ucsi_suspend(struct ucsi *ucsi)
- {
--	int i;
--
- 	/*
- 	 * Cancel pending work so it cannot access the firmware after the ACPI
--	 * EC is stopped for suspend; state is re-read on resume.
-+	 * EC is stopped for suspend; state is re-read on resume. The connector
-+	 * work is on a freezable workqueue.
- 	 */
- 	cancel_delayed_work_sync(&ucsi->work);
- 	cancel_delayed_work_sync(&ucsi->resume_work);
- 
--	if (!ucsi->connector)
--		return 0;
--
--	for (i = 0; i < ucsi->cap.num_connectors; i++)
--		cancel_work_sync(&ucsi->connector[i].work);
--
- 	return 0;
- }
- EXPORT_SYMBOL_GPL(ucsi_suspend);
--- 
-2.43.0
 
