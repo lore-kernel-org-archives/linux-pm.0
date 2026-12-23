@@ -1,90 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798018313;
-	b=Kr0p6oxqirGZoSbjA2wzE2nc+hHpc60bMv9eKVWbYbNADf7kL/brek6RuXbHNCz1vJHe
-	 RQXx6EJakwRGlY6hJh2OPz/jKd2Tcq9/OxHtYF80iuG5b0PrqN76jmpOAoHstY7/ucxKH
-	 aLQS6ihZNZghnWPfBF8WiHOQOrvfrzGQSKVKAKpBauw3V+s0E3sdNjaqj0B8BTfXYdxrm
-	 ZqDd+00b166A4/P91LvIE2tB36447IDcBEmBQbQTkIvtkjOQqGoidFDv1DHk0NDuNP9qa
-	 SF42qvmI9TtngjmvXm3cXJmaFFa39/wbgRpu+kxvKPtnL9pM88wSLivVFL2j9QYgLOA==
+	t=1798021463;
+	b=ZkAlayaGqv9OvtWJeHv3blFMJNjxk0cSEEPctSUChU764xahYzSu034Us14zjtII+so7
+	 vPwVbPfaFD90m9gzpB89y0iJMmxQrExQB9kJrODCm1+8QhwcJRA5+mIXjjeE28MEOIAcp
+	 JwnNOuuzIzQSgqQ3ZFFVg1KEK5hdVT+Rn6lg4AV2uoYRD3Qqba0orfN76rYMGx3bYmFZy
+	 tXnWrVEwIFhzZZisG+0L7yNx9yqjDk0zJwWoMWw/l+z9IAENtCyraRkfhmCBkNYWBvtTW
+	 upkQX2uSS5pjE7yVWbT+Yx+vuuZdXltkhDOkdE9NFJtEjolIWlWwMlK2pma2MxM4aHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798018313;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Encoding:Message-ID:Date:MIME-Version:User-Agent:From:To:Cc:Subject:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding;
-	bh=z6z8b09vpq30JRKITUgPunw4KaYl57fS7Anb/HtO5+A=;
-	b=pSpaTe2xsZNCBDegHrg7P5WgnCHLnsaRSnCkEXt8B+ZzcYstq0644ubJzTU+LveC0kPw
-	 YVtKa/ai+aXcgv20nKSRpdFEYSKMpnEJHXh0e8Mo/Fpky9x8sm/bCztU0ORhN/aT+il0E
-	 qVNI7+N4KZLNpYMtKLNW0IItVD5WRJCLg4VU7DcoNj0kAjUmhFt10KmqLUxewvkUOkV8J
-	 shupRZQ4u4183+kg4fiyFXTtqfy19rBT/6obtzG11ri4YguIRcsRs18HGgqFEnM4muFPc
-	 5SGRI8V6vyde3OzeSE/jbeq4eIyS+D3Yc5DS4wjx9nUiffQOsfnJ+uWjD3sXJZue3cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798021463;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
+	 X-QCInternal:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=kCXDwinjY+pMw8BqQcactYeQIKhPCqpOsUKcDlWQEew=;
+	b=Xj1HHFLNXy/4NK2FYWe1XQgFbsuL44PYcjr6GQIYtZX7KRHWXZOS7RzS1wYhf8HcHTm/
+	 VWjXF43t+PHAVFt7+YDyulSpASAnCmVrOK8Q4l+ZDf64+loEvF4wSNU9j4dBidbaj6k3o
+	 A6Zsw2uWj0l+Ruk/rRnYFjYabtouXXUejwNA+To9t6/xTAL8mamubyFnMn3bFnUliO63W
+	 g5nW9HiJH3p+QneZOymfW2w8/sbZGK0RTHEJ4qFw34Z1IdTG6EczunZCMBimZGCEDEpIa
+	 aDoInK+54QxKHUH9RZLEj789jf+rTstpN3LVjMnOObjhMKkVX3MnBLrFXPwB5N3UXOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=If0thVIe;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=qti.qualcomm.com;
+	spf=pass smtp.mailfrom=qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XSuDb9E3;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D6E6606A683
-	for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 09:31:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D6E6606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79B72606A31A
+	for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 10:24:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79B72606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=qti.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=If0thVIe
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so11327935e9.3
-        for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 01:31:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798018311; x=1798623111; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:references:in-reply-to
-         :subject:cc:to:from:user-agent:mime-version:date:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=z6z8b09vpq30JRKITUgPunw4KaYl57fS7Anb/HtO5+A=;
-        b=If0thVIe/xHGlZSe0c3KdA9QABRmKDjN82qP2ylcZGAzZ608JRMP4fvkANWpStyyC/
-         qkBkXJTvpzz0GTz0ZqG1oLz91hdtaf31nOyAOFpfcVFHrocyVLDbd46C1KvLUf7tdofT
-         ptG1Cfa3QbNOEKAQ+IaZNoDfpNOtwPKGy9fGdG5PS4JwPsvkXQ7GcC/yO6TqePDUicD9
-         H2akMjVI8WGU5piCFV+UAARXP0rnPRmoplcD+oTkA4tt74Yat+hJZaMO3x1jm+BN7CuF
-         ApT2yDOCe6dlT7QJxUQVOTN6GVb3NZ6hWEbKPKFgfzUbMM3J/sPNojDBRP0f0h/2vcJH
-         6JuQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798018311; x=1798623111;
-        h=content-transfer-encoding:content-type:references:in-reply-to
-         :subject:cc:to:from:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=z6z8b09vpq30JRKITUgPunw4KaYl57fS7Anb/HtO5+A=;
-        b=bCEuuRQCnV3VmxoB4trlacVtjmxsqsdLjGUFDIVz7JfetrcfCqfDUFZKfNgv3ecqVf
-         78WLvPQrGq/Vo3T1ZFelWl04Yem95d8FHOnkqioJkubrVnZvJKH5aPW9zp99Tq8VhVnX
-         b67sfuQL9ljr2ND5unkH1UH0zqR1sYCOMHTZ8KprYg3HYamWX8uWfqA+0ete99wO+JTx
-         2IcibZdUAmo6+Pqpr1e3oi506EObe+GadfmC8f4Y6Lspr7zFwINpEhUnUMiR2DBWxyg7
-         9ADCYuETEnHWz4djvBtNDgsLJ3euVCPnk996Fbz1BM+KIW+3MYNNAjN54jAxIvGysAKF
-         Xecg==
-X-Forwarded-Encrypted: i=1; AL+hErFqdHEKc9jcgpZYPQjKLdGr3QwRh166DoQ1mgFDdKHrCqss7tBHbHAd0VJ2Zss//2Nfa9cy1JufZw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4Vx2wcJxunejlzKvmO6wI+yhmNogHnzyl2wezXxRIllJ8OlkN
-	59VxFOTdihI5nXFLQJj0ydL9j736Fv57flq9zEYf+qvYC6CFFj6u75eY
-X-Gm-Gg: AZFdTZfezslh0/EpV3Murcw9YfzKAA1G/HLz3NArGvPsQ9lBoED9wtd0NAyizkW04yq
-	MHqQBAnp5P0YdU/N06Sx+uTL2OlV28uj/8TnyzFO+yp5d26CNWl45YF9AYheKxHaRMR2g2wsOyG
-	jEkz+C4XxnE1GF8bl32cQ7JEUSKFxmtVNkAT2jBUBvVPg5BxJ+/RyAim6urM3dIav1IOo2Dl++M
-	SVytNM0sGF3HWXXDB/+Kat/ZWG2qapmuhNJle189F8+xlBG0yfOGRfgXKKgvmJiQOFCc9TnpUdW
-	/wHpwRU7Gty5lyUXmQ1be++FemJ8AGNcmWfu05H0Zv0wnbmgzOV6VdYV9QNOt9XBvbSyqBLFwV0
-	byELXWC5poi6UczScO95gT+B9SF0HwkJ3pE6ICUESX+0gQ3lBne9isp7/nd9haXY9xvFeuTBgiZ
-	Ne8alogYPTsytX0nxZ/mA1yruGEuUTQ5BqBakTOKE12IXUPcTy79QZOgQHCkGUhOfvSCBtpTxYK
-	PCDwvRFQDwqq3TMNnL4tJqp+nxCx/R8QZ6bfBkyS4OFT2elXpmR5zQp4PqG9+0GzxBV846HZ6pv
-	2oVM1OInWMFUgUjT4sT/cwIQnTjynFj+fbtGRoe/il1iIRNjLLRAOr88PBCXA5OX/EV4I7nusJj
-	d7PRYfg2Dp7+mUahjsTZmx4rM58QRuHNxZMfn3tR9wbZk0VaM1Se8sfI9NL9LazZagsDSO4Rew4
-	3KqHcCx9PL5haRoTKyGk4MAnO2XZTGUN4pwoADL+8q/fMd0RUlQEnR96MKICB4N0/9UKwufR53x
-	5lqU6zOm3MuR9ZAp5YP
-X-Received: by 2002:a05:600c:8b74:b0:4bc:2528:e971 with SMTP id 5b1f17b1804b1-4bdcf89135amr80846425e9.11.1798018311385;
-        Wed, 23 Dec 2026 01:31:51 -0800 (PST)
-Received: from ?IPV6:2a0c:5a82:c806:b800:c90e:9aeb:21de:585b? ([2a0c:5a82:c806:b800:c90e:9aeb:21de:585b])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm349330115e9.5.2026.12.23.01.31.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 01:31:51 -0800 (PST)
-X-Encoding: 8bit
-Message-ID: <179801817593.382350.4520028262865133606@gmail.com>
-Date: Wed, 23 Dec 2026 10:29:35 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XSuDb9E3
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN7pQZd1864520;
+	Wed, 23 Dec 2026 10:24:15 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=kCXDwinjY+pMw8BqQcactYeQIKhPCqpOsUK
+	cDlWQEew=; b=XSuDb9E3Vy2SElFJnmC0EoxnyuXyrtui3z3jewNR+7fZyZbFAZc
+	NUdwxEs5CDHeA32blDx5iPAyXmUYeWh3tByO/DZIoAHEEvP2vyJCi6AuwisPsyf3
+	ZJuz8Gi+YAXsz5idwazBpEgmsqnZ2UFECiZ44n4C7ww/t4SIuNcwJCJohU4CJXKW
+	5nNxRm8ztaESvTY7oY3MJxPDFR8Y9+rJqwdS9AiLvRSZXANteUQ36vKpnhoTu3zD
+	Ju2epSjJSKSrUOQnEEz/1xEUb3Lq2YId10UB3HZoFkVd9Rev7mnZ7SvWgTQvLk0w
+	XZrasW5MB94gpjrhVlY1fxkRqjxfleP2Sxg==
+Received: from nalasppmta02.qualcomm.com (Global_NAT1.qualcomm.com [129.46.96.20])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr0bgahu1-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 10:24:15 +0000 (GMT)
+Received: from pps.filterd (nalasppmta02.qualcomm.com [127.0.0.1])
+	by NALASPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNAL4bW3380520;
+	Wed, 23 Dec 2026 10:24:14 GMT
+Received: from hu-devc-lv-u22-c.qualcomm.com (hu-jipihuan-lv.qualcomm.com [10.81.95.164])
+	by NALASPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BNAODO13385193
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 10:24:13 +0000 (GMT)
+Received: by hu-devc-lv-u22-c.qualcomm.com (Postfix, from userid 4741875)
+	id AEC26B0D; Wed, 23 Dec 2026 02:24:13 -0800 (PST)
+From: jipinghuang <jipihuan@qti.qualcomm.com>
+To: rafael@kernel.org, daniel.lezcano@kernel.org
+Cc: rui.zhang@intel.com, lukasz.luba@arm.com, linux-pm@vger.kernel.org,
+        pxiao@qti.qualcomm.com, manaf@qualcomm.com, m@qti.qualcomm.com,
+        jipinghuang <jipihuan@qti.qualcomm.com>
+Subject: [PATCH] thermal: step_wise: Honor trip hysteresis when releasing mitigation
+Date: Wed, 23 Dec 2026 02:24:12 -0800
+Message-Id: <20261223102412.3404975-1-jipihuan@qti.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -94,37 +80,115 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Coldboot48 <fpestudios48@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Sebastian Reichel <sre@kernel.org>
-Cc: Aditya Choudhury <mail@inferno0230.in>, Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v5 1/2] dt-bindings: soc: qcom: pmic-glink: add OnePlus salami compatible
-In-Reply-To: <179801817593.382350.17491054554636592651@gmail.com>
-References: <179801817593.382350.17491054554636592651@gmail.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Proofpoint-ORIG-GUID: xVtHhe0q1tWmjlAQKQ2GLz9VrgR-Y3GP
+X-Authority-Analysis: v=2.4 cv=c/0+0h9l c=1 sm=1 tr=0 ts=6b2ba14f cx=c_pps
+ a=ouPCqIW2jiPt+lZRy3xVPw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8 a=MoJxnbi9Pq2aCNO6riEA:9
+X-Proofpoint-GUID: xVtHhe0q1tWmjlAQKQ2GLz9VrgR-Y3GP
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAzOSBTYWx0ZWRfX1rgnxnhIDpZw
+ VUUQl07HGis6Oz/vuK7A6j2xMFERlq9ohwtcUsYjPyAqWTIsSJXUaYrHkofScLXNrH0TczxGRtl
+ 8OiDic2szbbmXZo8jFZBQ6AimkKj+s8=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAzOSBTYWx0ZWRfXzWSQaBqLnFZs
+ m7NXckXjXtu3qsX6Y4+5CfRc3krtcWXgIVoYb1nMtLcc25yxxGk/u1VWq12ubvLRypfUNadtyOF
+ ul1fqVHV9i7PnOiL9EaRQzBbTzMcC37uAwO69FNGPl8vHEJnNMkj057+bo1opWWGEdsb+v45g8H
+ DoSjG+jlEzQvJ3pW7fPd+kYzTUSGVWUZ5xmQkfIRoVE8oY/uQ5XLLXnpVMLjJrVx2fB401RGywU
+ HmZs/cBHvU8Fwo7BbiYEPtaKmHKpoh46ypMpgKHEm+F92faGKrnMDjSDGTk7xl/+tLiw5UahxTc
+ RIXALA0P4lzfEH+UPHbSybmOL7v/btyQrb2aqcv0MzNYfm3RF+Z49KZYkr6Mr2QFBeLy00wUd6R
+ gzhbuufZlS07Lxby9GqmTNCrUELjJPrxHU5xEWp892yiUQmf3FfPkpeQtN5J6KhsZ+bF7pn+cN7
+ 7WnOP00FP8Z1TlmoHDQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_03,2026-12-22_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 malwarescore=0 suspectscore=0 clxscore=1011 lowpriorityscore=0
+ impostorscore=0 spamscore=0 bulkscore=0 adultscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230039
 
-Document the board-specific PMIC GLINK compatible for the OnePlus 11
-(SM8550, salami). It selects the OPLUS OTG VBUS quirk in qcom_battmgr.
+When a thermal trip is configured with a non-zero hysteresis
+value, mitigation should be activated when the thermal zone
+temperature reaches the trip threshold and remain active until
+the temperature drops below the threshold minus hysteresis.
 
-Signed-off-by: Coldboot48 <fpestudios48@gmail.com>
+However, the current step_wise governor clears mitigation as
+soon as the temperature drops below the trip threshold, ignoring
+the configured hysteresis.
+
+For example, consider a thermal zone with a trip temperature of
+80000 mC and a hysteresis of 10000 mC, associated with a CPU
+hotplug cooling device whose upper cooling state is 1.
+
+When the temperature reaches 80000 mC, the cooling device
+offlines some CPU cores, causing the temperature to drop
+rapidly below 80000 mC. During the next thermal update,
+thermal_zone_trip_update() evaluates the temperature against
+the trip threshold and determines that throttling is no longer
+required. Since the temperature is falling, the instance target
+is set to THERMAL_NO_TARGET, prematurely releasing the
+mitigation.
+
+This may cause the offlined CPU cores to be brought back online
+before the temperature reaches the intended release threshold
+of 70000 mC, potentially resulting in repeated CPU hotplug
+operations and thermal oscillations.
+
+Fix the mitigation release logic to respect the configured
+hysteresis, keeping mitigation active until the temperature
+drops below the trip threshold minus hysteresis.
+
+Signed-off-by: jipinghuang <jipihuan@qti.qualcomm.com>
 ---
- Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/thermal/gov_step_wise.c | 5 ++++-
+ drivers/thermal/thermal_core.h  | 1 +
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml b/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
-index 8ca057c..6e17c48 100644
---- a/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
-+++ b/Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml
-@@ -46,6 +46,7 @@ properties:
-           - const: qcom,pmic-glink
-       - items:
-           - enum:
-+              - oneplus,salami-pmic-glink
-               - qcom,eliza-pmic-glink
-               - qcom,milos-pmic-glink
-               - qcom,sm8650-pmic-glink
+diff --git a/drivers/thermal/gov_step_wise.c b/drivers/thermal/gov_step_wise.c
+index 8723a2724188..88c33316b547 100644
+--- a/drivers/thermal/gov_step_wise.c
++++ b/drivers/thermal/gov_step_wise.c
+@@ -34,6 +34,8 @@ static unsigned long get_target_state(struct thermal_instance *instance,
+ {
+ 	struct thermal_cooling_device *cdev = instance->cdev;
+ 	unsigned long cur_state;
++	int clr_thrsh;
++	int temp = instance->tz->temperature;
+ 
+ 	/*
+ 	 * We keep this instance the way it is by default.
+@@ -50,6 +52,7 @@ static unsigned long get_target_state(struct thermal_instance *instance,
+ 		return THERMAL_NO_TARGET;
+ 	}
+ 
++	clr_thrsh = instance->trip->temperature - instance->trip->hysteresis;
+ 	if (throttle) {
+ 		if (trend == THERMAL_TREND_RAISING)
+ 			return clamp(cur_state + 1, instance->lower, instance->upper);
+@@ -68,7 +71,7 @@ static unsigned long get_target_state(struct thermal_instance *instance,
+ 				     min(instance->lower + 1, instance->upper),
+ 				     instance->upper);
+ 		}
+-	} else if (trend == THERMAL_TREND_DROPPING) {
++	} else if (trend == THERMAL_TREND_DROPPING && temp < clr_thrsh) {
+ 		/*
+ 		 * If 'throttle' is false, no mitigation is necessary and
+ 		 * passive polling is already deactivated, so clear this
+diff --git a/drivers/thermal/thermal_core.h b/drivers/thermal/thermal_core.h
+index 7ef7c6cab437..f284e677af7f 100644
+--- a/drivers/thermal/thermal_core.h
++++ b/drivers/thermal/thermal_core.h
+@@ -236,6 +236,7 @@ int get_tz_trend(struct thermal_zone_device *tz, const struct thermal_trip *trip
+ struct thermal_instance {
+ 	int id;
+ 	char name[THERMAL_NAME_LENGTH];
++	struct thermal_zone_device *tz;
+ 	struct thermal_cooling_device *cdev;
+ 	const struct thermal_trip *trip;
+ 	bool initialized;
 -- 
-2.56.1
-
+2.34.1
 
