@@ -1,47 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798048945;
-	b=le16/mlx6MmaydxHytpweViu7VURJGiaiZOJjlxOI0kWW6IHfWD4osX/h7lKRloZNuL/
-	 sU94kaLZQBgyQ8fRw3Q2XOgLnAYr1eOf1uYWeotefSMm9EellU1MRpSA8ldn4YilNrNAy
-	 foAuo0+VSkGyRnX2TTofA4Shk+iDE+NFV9Xk3t8QaOI+/UFwbPktJfX8f6F674C/1m7or
-	 7dFnizRzX8vrThv4c57TEsWQUQ0QIIhvFYlBaTixfl6zPQr18DXPE0CiF6V9igXhokReM
-	 k3Hrf5U3oyFaWJzJbFc+UZfsqUkrx6uEuKbUEE/PzYZtkNgoT65QQ8LFaMDUDV151TA==
+	t=1798057890;
+	b=alQ9HS5M2SEccUtFstVogc8qXqpVVT7a+yxmgzmJsbHUSuCn+JjP4zH/ZO1jSvN4/qEN
+	 78hEcHxMypSkNp1OzcOUkSjN+glIVwOVakfiH5DBl0fXhZWJAPEdeD3bw8KeX808V+Zss
+	 ygFuq+D4t1hwEz8tdmZBp8vhaFsb7O9Db1ePqoucY4UOCcBmGQ+y18tNO/c2U/5WKlthW
+	 azgcMteaiWAiJsvcmsJfOuv/xhfiUeZghOvbqL1q+QjAi+83h7OGMkVNZXkwPNjeJjN3a
+	 /L77aVle1KPlWOz4do86a3+DAJbqJD1FV02TY2brcwvKxuJVDDL+Gg6zAoXhYkT8pLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798048945;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:DKIM-Signature;
-	bh=GFihHSnDdQH1BwdErvYL3Ma/DvkNs9kXWthp1sPXi74=;
-	b=NIBogVfnQAfqEst9fOruYDsVu9bAGNnlL7qhxx98PHinTuF2hFm5lSqyTLVyp7CDaFG9
-	 5ptRr4Q9ADZQ/7tx4pLpBZMVrtO5NzBjKKr8DyZB9WTrsmm1X+TCC0ivLVZB+InZh+TnB
-	 vOOX7Cx/yPXfpD3GOK+iCF0NPj4PTSmVCyR7M6bUhqrj0qO74f8leJU4oNG4Kot2sA2+Y
-	 tQTzzLfU8CWtxcukHkmZsAJOUwiJoDqtNpriGDTvgkoa881iydCvuiVaA8jMUhpDJhYCf
-	 AWdN4meicwIek9SjZY6Bgtt7Gl9A+SfxalekjqjNIOdE7tD6YRe1Ap9RHTzHPdOQhTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798057890;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=TintZifC7+q3ZQIV8w70XMP7Ft1ftpZ+v/CTW0RD+WM=;
+	b=NMOfdvvAsmPi+U14RE9/AAwtJO/gWe9QdUOj4z+aGHbaKqY/kzAVdnTOFCQywO79zJJb
+	 CZXCuPk3yIoRmOSkcCt/5c2mkEsKK4TuzFt3s8TQxj9XVq9Pc6AFY2O416rud2TA51IFX
+	 c1GkYdDEwwC4vi/aw+o4u9jppyjzoiNr46G1C0fzaGqfit6XG0QHHvzUbS6aKOYL3cEDC
+	 yqNLUTsSaxXo3UxgBYeAqC1lszuTaaLCnvM0IyUXRLkO8e/4+KQgKFTEY+py3ro/H/7N1
+	 iayXj6Xst/ibLBvmDQPAresiD7BSJjZ4/jzYA3317aCb4QjeSfNRpwQtWWihatW76cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=YkPzI80q;
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="U/eH+L4u";
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00E1D606A31F;
-	Wed, 23 Dec 2026 18:02:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00E1D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5974F606A68B
+	for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 20:31:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5974F606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=YkPzI80q
-Received: from [141.14.220.44] (g44.guest.molgen.mpg.de [141.14.220.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 4CA464C034DD30;
-	Wed, 23 Dec 2026 19:01:15 +0100 (CET)
-Message-ID: <0713c277-0b80-4873-8149-dabde0cffb52@molgen.mpg.de>
-Date: Wed, 23 Dec 2026 19:01:11 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U/eH+L4u
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4f13ac1b76bso897960f8f.1
+        for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 12:31:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798057888; x=1798662688; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TintZifC7+q3ZQIV8w70XMP7Ft1ftpZ+v/CTW0RD+WM=;
+        b=U/eH+L4uJfOw7eJmdnPZhP7jwWrOZ1soo5mEzRfV4Zu3FUHvsC6oGo5iyaQUDQARDY
+         kkkCCk3R7LQe5sGSQsEjIhM4ffSPk/D6hoe3vTw1jtXxe0IN6dxtRzMX3aoH/rEhBvJB
+         tcwRVyTBwp3C2XbohFN2MycZgsnDYMOTTaZVvNtgivzPFG2xFgoAf10UKmKbl94CmzTu
+         HJqpHq1ac6qKKNmM3UrYcAOPui/VwDC58fnN2yWnYJFlm9sFUldR5rTGIhVlxf20vG40
+         go8Y129I7jB7XWQWpzMyITCbrAp6fqxxtTpvCwOZGx91hI4bQQkbapuM29dCeqdISIVd
+         YZ8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798057888; x=1798662688;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TintZifC7+q3ZQIV8w70XMP7Ft1ftpZ+v/CTW0RD+WM=;
+        b=UMTyFUTc97jjGXOqKZt1DKsbCMz3GNS96L2jpQguG5tLhL4exWEpRJolx9BKpOvGwO
+         TwmrFFkeUOeZdnJ21hBk0fa6UT6r8bYyaRp8rWkPG2gZ654JpcdnSrTKcyMxcxBm7y2m
+         aDs6FVmdYHlV/A5pOB3qXED5AV7YlVVbtHu6lN9FwokNFLQxD29pn4/fJjlwPDwWQSM2
+         DE2mEcLm2PV1yt1IHusQjJhwA4s69tNSZkAcAeuGpFteaCBzEwa2uMiCJcWwE9C8VaPk
+         +ZEv7RxutzPfd2XzaJtn8sm3Vcq78UU/Ie6jNmjDIaZ40gE01e1UiLECpzxlBUz4KILd
+         JMGw==
+X-Forwarded-Encrypted: i=1; AL+hErFfP65tPEnABzd82A0n6dWqBNEP71a4BPpxGeIVLzyKFm1lTS4V7oW0N3IsyfxHNNyV5A1KsY2Ryw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH9ZsOaA3HVfF+UqYf0N6YGDCV/heGaleiPPuzGvFha2SWXWHxN
+	NVonok7v6pFFdkg66G41I3O8wCb8RiznadwMMTz77C3gR/wCymZypUEn
+X-Gm-Gg: AZFdTZfWTwVJGjBBd0IsetNp4NoqwbAKSWxXeaU1P+Qz18rCdFFWrgP04earDn3Dc8B
+	hm3FdQbsOiWwV+6U4LZZXvGotvnwJt+D2V4Xh+xdkFvTFmQU+k7Q7qYf/HunpkXzRpP1KToo8Fx
+	0yR5lJ98Umj7qDZjT6hYmqPtNDMNAq9WvKuf0C9ewTG2Y3jSq5duQyX9w4xrpqgVVWghVKcfKCx
+	1OWj6MlfJTVCinLFS0EDn867jL/UtRLFzEJwmV1hLoYqXvTrQw4wLftvfy7Qv43/jAXoPCyzFt3
+	9SuWpt+Xml+uXTSq1R8rEmu4wWq8sDzp9wdQHyiyFHfyqke6TTEgme5virzwHHwR6xNIu8q1vdH
+	C1rKjAx8z9GRkQogobgLjWdKzC9GDE0/7zMGUg2gIRWZsgaKzPpviC6yIvOopaEMGPUUoM8PG1I
+	7ZEE6fYCuBHQ3vJJXBZLPHrdThIoGTNew2r66lSPXOiBJRHbInC4eAQ3U5BGOwtCXwtIWxgel3C
+	tDUCJwHy2SfRyxdmAIo0uhUPP9SEWtyQDwYMwteX1JJBvbBt/uRSWhW5gmwLQX5NC8PfgHYyliK
+	F+4tqRM9dWKItKM2XyO84Dw8/Jt+EuAcaq2KjZ1hS/LZc01Pjgk7FSkjknDtjwqa2MnsQRr/SpG
+	JHlRdmvI54sCIQwJLA2Zezgvf2qmp2oZFPgfevsBe5TixwQ0fPdpbI1G2TCrf7heF6vlMh9fWBX
+	VpDQ1KCD8gfP7xltRfGvPZXOO52EIl89M2lMYkmPP6v7I3O4tYZRflv10=
+X-Received: by 2002:a05:6000:4283:b0:487:b50:101c with SMTP id ffacd0b85a97d-4effb796fa9mr11034903f8f.5.1798057887563;
+        Wed, 23 Dec 2026 12:31:27 -0800 (PST)
+Received: from threadripper-fedora-workstation (cpe-109-60-82-196.zg3.cable.xnet.hr. [109.60.82.196])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1420635cfsm6354836f8f.29.2026.12.23.12.31.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 12:31:26 -0800 (PST)
+From: Robert Marko <robimarko@gmail.com>
+To: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	andersson@kernel.org,
+	konradybcio@kernel.org,
+	abelvesa@kernel.org,
+	ilia.lin@kernel.org,
+	rafael@kernel.org,
+	viresh.kumar@linaro.org,
+	zhongqiu.han@oss.qualcomm.com,
+	ulfh@kernel.org,
+	lgirdwood@gmail.com,
+	broonie@kernel.org,
+	angelogioacchino.delregno@somainline.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org
+Cc: Robert Marko <robimarko@gmail.com>,
+	Julius Bairaktaris <julius@bairaktaris.de>
+Subject: [PATCH v3 1/7] dt-bindings: power: document Qualcomm CPRv4
+Date: Wed, 23 Dec 2026 21:29:52 +0100
+Message-ID: <20261223203117.1652562-2-robimarko@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261223203117.1652562-1-robimarko@gmail.com>
+References: <20261223203117.1652562-1-robimarko@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -51,92 +116,175 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] usb: typec: ucsi: Do not run connector work during
- system suspend
-To: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Mingxuan Guo
- <gmx472@qq.com>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>,
- Abel Vesa <abelvesa@kernel.org>, Andrei Kuchynski <akuchynski@chromium.org>,
- Chia-Lin Kao <acelan.kao@canonical.com>, linux-pm@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <cover.1798025836.git.tvlad744@gmail.com>
-Content-Language: en-US
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-In-Reply-To: <cover.1798025836.git.tvlad744@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1798048877; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=GFihHSnDdQH1BwdErvYL3Ma/DvkNs9kXWthp1sPXi74=; 
-	b=YkPzI80q5ij8lCX1m53Ao0n1MYiSZN5av8qIYA+VdYczROn6IyX2h2h0D05aA1KJdfkwgJwo8Ow7
-	ZZTNMhLgW/BN7fprh9t8qYvk8RFqC87ZFmAH/iKIxZZCHsSp0lEbYcUEmHmJB+2gDrfMQl5He6jlDy
-	U+E5YkEhOxBIcUpQOaq3E8OJeILWr33ZnCfVl/lIezNXRD0tT6tVxEX7pA15YzZJ2KVx/P7WgJB1SJ
-	rOBmDiyryoYHxBR8EgznLMxx1tVFupGDXngab6+3J4ZZ5lfDEKfryRtU1KmNaDAFsW8aWRFPwJHvrA
-	FjkC/6UorrxkOSTE7PmDqumkcuCKhFcA==
 
-Dear Vladyslav,
+Document the Qualcomm CPRv4 voltage controller and APSS power domain.
+Describe the IPQ8074 calibration fuses, including the speed bin and fusing
+revision, and the APCS array power mux control. Describe the optional TCSR
+register that reports the firmware-selected CPR mode.
 
+Co-developed-by: Julius Bairaktaris <julius@bairaktaris.de>
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+Signed-off-by: Robert Marko <robimarko@gmail.com>
+---
+ .../bindings/power/avs/qcom,cpr4.yaml         | 148 ++++++++++++++++++
+ 1 file changed, 148 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/power/avs/qcom,cpr4.yaml
 
-Thank you for the series, and for fixing my commit 7c4a234bd31a.
+diff --git a/Documentation/devicetree/bindings/power/avs/qcom,cpr4.yaml b/Documentation/devicetree/bindings/power/avs/qcom,cpr4.yaml
+new file mode 100644
+index 000000000000..c29fa36755cc
+--- /dev/null
++++ b/Documentation/devicetree/bindings/power/avs/qcom,cpr4.yaml
+@@ -0,0 +1,148 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/power/avs/qcom,cpr4.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm Core Power Reduction v4 (CPRv4) voltage controller
++
++description:
++  Qualcomm CPRv4 controllers measure ring oscillators in a voltage domain
++  and adjust the supply within limits derived from SoC fuses. The IPQ8074
++  APSS controller provides one power domain for CPU performance states.
++
++maintainers:
++  - Robert Marko <robimarko@gmail.com>
++
++properties:
++  compatible:
++    const: qcom,ipq8074-cpr4
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  vdd-supply: true
++
++  '#power-domain-cells':
++    const: 0
++
++  operating-points-v2: true
++
++  nvmem-cells:
++    items:
++      - description: Fuse corner 1 ring oscillator
++      - description: Fuse corner 1 initial voltage
++      - description: Fuse corner 1 target quotient
++      - description: Fuse corner 2 ring oscillator
++      - description: Fuse corner 2 initial voltage
++      - description: Fuse corner 2 target quotient
++      - description: Fuse corner 2 quotient offset
++      - description: Fuse corner 3 ring oscillator
++      - description: Fuse corner 3 initial voltage
++      - description: Fuse corner 3 target quotient
++      - description: Fuse corner 3 quotient offset
++      - description: Fuse corner 4 ring oscillator
++      - description: Fuse corner 4 initial voltage
++      - description: Fuse corner 4 target quotient
++      - description: Fuse corner 4 quotient offset
++      - description: CPU speed bin
++      - description: CPR fusing revision
++
++  nvmem-cell-names:
++    items:
++      - const: cpr0_ring_osc1
++      - const: cpr0_init_voltage1
++      - const: cpr0_quotient1
++      - const: cpr0_ring_osc2
++      - const: cpr0_init_voltage2
++      - const: cpr0_quotient2
++      - const: cpr0_quotient_offset2
++      - const: cpr0_ring_osc3
++      - const: cpr0_init_voltage3
++      - const: cpr0_quotient3
++      - const: cpr0_quotient_offset3
++      - const: cpr0_ring_osc4
++      - const: cpr0_init_voltage4
++      - const: cpr0_quotient4
++      - const: cpr0_quotient_offset4
++      - const: speedbin
++      - const: fusing-revision
++
++  qcom,apm-ctrl:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description: APCS global block containing the APSS array power mux
++
++  qcom,cpr-mode:
++    $ref: /schemas/types.yaml#/definitions/phandle-array
++    items:
++      - items:
++          - description: phandle to the TCSR block
++          - description: offset of the register with the CPR mode
++    description:
++      Register in which the boot firmware leaves the CPR mode of each
++      controller. The APSS mode is stored in bits 9:8. Mode 1
++      disables CPR (reference voltages, open loop), mode 2
++      selects open loop on the fused voltages, 3 closed loop; 0 leaves the
++      choice to the operating system.
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - interrupts
++  - vdd-supply
++  - '#power-domain-cells'
++  - operating-points-v2
++  - nvmem-cells
++  - nvmem-cell-names
++  - qcom,apm-ctrl
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++
++    power-controller@b018000 {
++        compatible = "qcom,ipq8074-cpr4";
++        reg = <0x0b018000 0x4000>;
++        interrupts = <GIC_SPI 15 IRQ_TYPE_EDGE_RISING>;
++        clocks = <&xo>;
++        vdd-supply = <&s3>;
++        #power-domain-cells = <0>;
++        operating-points-v2 = <&cpr_opp_table>;
++        nvmem-cells = <&cpr_efuse_ro_sel0>,
++                      <&cpr_efuse_init_voltage0>,
++                      <&cpr_efuse_quot0>,
++                      <&cpr_efuse_ro_sel1>,
++                      <&cpr_efuse_init_voltage1>,
++                      <&cpr_efuse_quot1>,
++                      <&cpr_efuse_quot1_offset>,
++                      <&cpr_efuse_ro_sel2>,
++                      <&cpr_efuse_init_voltage2>,
++                      <&cpr_efuse_quot2>,
++                      <&cpr_efuse_quot2_offset>,
++                      <&cpr_efuse_ro_sel3>,
++                      <&cpr_efuse_init_voltage3>,
++                      <&cpr_efuse_quot3>,
++                      <&cpr_efuse_quot3_offset>,
++                      <&cpr_efuse_speedbin>,
++                      <&cpr_efuse_revision>;
++        nvmem-cell-names = "cpr0_ring_osc1", "cpr0_init_voltage1",
++                           "cpr0_quotient1", "cpr0_ring_osc2",
++                           "cpr0_init_voltage2", "cpr0_quotient2",
++                           "cpr0_quotient_offset2", "cpr0_ring_osc3",
++                           "cpr0_init_voltage3", "cpr0_quotient3",
++                           "cpr0_quotient_offset3", "cpr0_ring_osc4",
++                           "cpr0_init_voltage4", "cpr0_quotient4",
++                           "cpr0_quotient_offset4", "speedbin",
++                           "fusing-revision";
++        qcom,apm-ctrl = <&apcs_glb>;
++        qcom,cpr-mode = <&tcsr 0x6008>;
++    };
+-- 
+2.56.1
 
-Am 23.12.26 um 12:49 schrieb Vladyslav Tymoshchuk:
-
-[…]
-
-> ucsi_glink does not call ucsi_suspend(), so that part only ran from the
-> debug hook and not on a system that uses ucsi_acpi.
-
-I can add results for that part, although from QEMU and not from real 
-hardware. I use a mock PPM driver with one connector, whose suspend and 
-resume callbacks are wired like those of ucsi_acpi. The guest suspends 
-with pm_test=devices, so the freezer and the device callbacks run for 
-real. On next-20261221, without and with your series, three runs each:
-
-                                                without   with
-     connector work pending at ucsi_suspend()   FAIL      PASS
-     connector change after ucsi_suspend()      FAIL      PASS
-     partner task due while suspended           FAIL      PASS
-     ucsi_unregister() during suspend           PASS      PASS
-     ucsi_init() fails during suspend           PASS      PASS
-     suspend while ucsi_init_work() retries     FAIL      FAIL
-
-In the first case, EVENT_PENDING stays set without your series, and the 
-hub plugged in after resume is never registered. In the next two, the 
-PPM is accessed while suspended.
-
-I had prepared the same change as your patch 2, but without your patch 
-1. With only that, ucsi_unregister() is stuck, and if ucsi_init() fails 
-after registering the ports, the suspend never returns. So patch 1 is 
-really needed. With both, ucsi_unregister() takes 4 to 9 ms.
-
-The mock has only one connector, so this says nothing about changes on 
-several connectors at once.
-
-The last case is also a regression from my commit and not a problem of 
-your series: ucsi_suspend() cancels the init work, and ucsi_resume() 
-does not queue it again, as ucsi->connector is still NULL. The ports are 
-then missing until ucsi_acpi is reloaded. It also happens on a Dell XPS 
-13 9310, but only with injected GET_CAPABILITY failures. This can be 
-fixed separately and should not hold up your series.
-
-The mock driver and the test scripts are at [1]. To repeat the tests:
-
-     ./build.sh ~/src/linux next-20261221 <commit with your series>
-     ./run.sh out/fix.tar.zst
-
-
-Kind regards,
-
-Paul
-
-
-PS: An LLM (Claude Opus in Claude Code) wrote most of the mock and the 
-scripts, ran the tests, and drafted this message.
-
-
-[1]: https://github.com/paulmenzel/ucsi-mock-ppm-qemu
