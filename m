@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797985151;
-	b=2Slt2T+FkbqCwuir6ylXJ6EpQ4x9W4MWLwD9q2gIM+o42kBYpmS8ojZ9zQjyWr1YpvzM
-	 RK153fHz6x2+ilsyCYwylcv8KgTXxjsvs6EXHDyMdijhoK55pE/XKHMvzQMwpBCap9ZmO
-	 U0MgNN9UMYicJB7IAqsbOe7Gky2K2oIthvuZtav1p1NLezDQmJV+GbsHhH0R05zogcHmo
-	 Aw8V9PHTGHQplToSXZ3HZ+bywFMve6JXOHFE6dQmLoXcjxXPbo+0g5f1f5LR/HIF3azJW
-	 mfYlk4H0uKkLGNTFtK6szZGNL1Egssn0VfxzoFA96eiqjLnIzJ3G6bE/IPevfatWrYw==
+	t=1797985152;
+	b=CoC9apIR1/z0uLe5dFo48ryWVQAZfF1PsC5f0A77v/4HbUEDGxiBHhj3ELJ1iT7tEMM4
+	 hW3LG0/SIGC90bcmrRIfG+s4wygEC60Rch1rHmHQVJaiwojTZy0QPgMzLP1QsPAxuDpHi
+	 KwBBiJaHNfN86VaXiGce7GMn0MuaJj6ZX9mKxiTJXJi6yXsVSRtuc0lV1oJL0vZgAGNgT
+	 WVbyTstcqliC/uFiyU7Lovb7Q4m1GxWnJ3UwB2x7PhWMO55jCqbgpiXwlXYFS3BG6+Y5y
+	 iDkoV9LUc3Y7XKLDhL9rtm5wFiLZVgw68u+9XFH9RkKq+GUwBoCh4sE7VMrTgqzeYbg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797985151;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797985152;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/sLQoejQv4Z7O4/xHl589fTeVC4+rlfuCqDYHt38yO0=;
-	b=D57xqkpGRmmuOofWtG+sO4wM7QAHs5/XoJcnQLfeqBkhzgokv9TqligT2uWP4HPqvSIA
-	 T2lnpz+pbYNn58zFMSStUuqZKO8yPrpCphCAdbo85s2JJPlz7VRai/+CffqKGo9nTnCwk
-	 cxR9zNMOEs9L7zPEJO1+N26Sg6dPEXL41z+oJnmFJ4XwYBoipcuuJ5gK7s49St6pYu2SL
-	 RPnlSipfH9BeI+OCLIOvp/CvdZ9xlkNNx4nmAazugAEnex13LuGD4axFsLm9+mSdv5Fo9
-	 R2No0hFhtfM+6POQSBWYDAITNxq7iStIl+ecGZGAGz2kV5lhd+/pke8EQgCrJCuFT0g==
+	bh=d0gRYr/4ySejd0J+XAdamtub1VFdP9dcahE+kRQ05FU=;
+	b=GgNtJJrG9xnWVJUPgi/dJHk9rHstmoonVlKrJRXM58ISU3dsII+mLSBnOtZKXsjw1tXJ
+	 LK8ePP3/7iWx40pZroqVFyoU1eTE2aKGntIHHbcnNISTv0U8lKycvuCBUa8APV+PBR3qn
+	 8L1Oo1qTZ1fjsZK8QfbYRykle0TVn2YgLkbA0BfCeNcA3MH11hSrSb+0xbIoNhtltX7aX
+	 ia7BFInzOF2srV/T4dPFhPNY9Atr+oQjHMgnRKRCpGMAAkhd8EBbZd3zGunDqVwHfmLuz
+	 JQ9NpGwSrt7pJg7HTajLsgLvPuQbtdsxmP6+btAAjQbVQjzLSeSFAHX9agj+i2thtUw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NKKPv4Lv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oR402sKq;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB88D606A6AE;
-	Wed, 23 Dec 2026 00:19:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DE1C60A2613;
+	Wed, 23 Dec 2026 00:19:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NKKPv4Lv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oR402sKq
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797985151;
-	b=pL3gaefYWcFM6zd+YC2jT0pf//oEptnE/yI+Zfi+4H86WwXnE5AgQNyfFUTa7vFFkJgl
-	 p5qUzJA59Alpxkb0lNrBkWKWubE9k2Aj0MfPs5z0FMQK7kHBibo6vcLWtKFQVRzaxKz95
-	 398IDemRSlKpDzotG0fZmj0VAl4JOYfzzaiCBjKBAYxclVE6oAylWEWmwup/abSxYg3oA
-	 CETIZA8cg1EC7L0WSaUWaSPyCaKaBNeiAyYV/XjLDhXZYAR/NdZJlTbDsJjMK+UKD9lRs
-	 J/3X9OgnHRmGy5p+QG0RIKsdUb77fQ9ekUWzYYqkg0g6Sic2X2J7wRCLpMJNfeNn+vw==
+	t=1797985152;
+	b=cjzNX56hwTpFZsAz58IQ4y8U1HE58rzgURzZzFCKZ75F9bRaoPDTCjA2/8wYJRTCCT+g
+	 N5VQ6HVh3oOWvoYZNPTkY3f5msdjLhsjDP3AgaewZ9aXG5eFX55Jv7XQ/hus91VRShPFE
+	 TZTJTqe20BtUpiiM6Eb0uvm37B9C//CBTBvIXsuNoOVszLHDlSxBlSAfP5TBiiuebv9/T
+	 taw7xUGKgbNC0vcHbr6PKU1HMCefS43TCVCL8iRfoojwKYAvSx1ro6KseTL9IgitNAnGr
+	 zhxwrMdTomvUwcB0tGDBv88i7sI65MMd8RG1oh/HDtmdG7Z+E8LUVrsnDjpSX4aDldg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797985151;
+	c=relaxed/relaxed; t=1797985152;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/sLQoejQv4Z7O4/xHl589fTeVC4+rlfuCqDYHt38yO0=;
-	b=BmIgHSb4Bp87G8gwzOLZye/zA67iYXP0IwNvUt0/wQkDddkMWaMUvg+e+7NWz2fhCmFC
-	 irMOFdFNgqZXh9ZoekCsPlPlqRxPO9C8MUdYK2LWzS/aaMFfJOCxBdW6TUCMC6bkUjgJP
-	 Nk6yW6f1yxuJ0JdE4Ep7FO/aVHivpvmSnio7gDeJnQ6ccQbKHj1zKbSyW8e0xewNxw9LH
-	 UteBJ995U8rpHANjpV+n37ElYqINKLmoJ1Xq5DC9PoiHIisgYq/MFSNmZm0QRDk9ltCkp
-	 1hL1Wj0JPhK4WDsfrmMIpcbeOPwq7EUzjhuVvDwKbLZD5eDgsLDAnoPEmS7WX+xAGIA==
+	bh=d0gRYr/4ySejd0J+XAdamtub1VFdP9dcahE+kRQ05FU=;
+	b=tSIQOc3flkaOjMFZKMMnmOptZzDnt91YPnLsRpc2Cgul7gUHZVKAYYlYgoK34lX7TOq1
+	 CeFd035KPMVFtWxbd5qLKqQcDu1CrvNUQ1QuMu3d/hXdYKFaW8ToALVe5ffu1VoPHTCIQ
+	 8VU9TzVesfQfEjzRqlskea6caeoF0J3hvtO78KhANRG6Wa5aUlsToLZIL45Te/wHn5CWr
+	 KGt+HqgdIKvqb2F0OKq3uYe7/ZTvPueARbklcY/4qOdvxYXG4SdDQZAS04GmS4v+0y4tF
+	 nwbjX027/6Xh2/dW1iTdVhGCSGsTabmUEEVpEVwivAWQjqA21yKuy49hfUH7r+iXJzA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 515321F000DB;
-	Wed, 23 Dec 2026 00:19:09 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 68D031F000DD;
+	Wed, 23 Dec 2026 00:19:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797985151;
-	bh=/sLQoejQv4Z7O4/xHl589fTeVC4+rlfuCqDYHt38yO0=;
+	s=k20260515; t=1797985152;
+	bh=d0gRYr/4ySejd0J+XAdamtub1VFdP9dcahE+kRQ05FU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=NKKPv4Lv3Zgi1sA0I5zwVHKdQ6CR7QG54KhQ4saL+hl5B5xbBhfJOdaA2AIHnskEg
-	 sYtOqVxurNvHhWAY1ztvKq9v4R0+DpvGt9E4YOAfNmF8Z5dLrctB+TTFK9tl5ZJdEy
-	 rT9qnZKil9oRbewRTw8pxslfkSkCP/iqZgO+Fizr9MjE7xzIizOaw38B0FGdLszqLd
-	 4NmnG6wb/qIZ/YpbiI6HYBWO/abAY4uHJtalYlEYSmboVN8TzYzn5mnNPNeyG26brR
-	 tE/5qGw+S0xBRx7thHq5IPgTEFXmakxEsaVhN7pLzIzv2/unGsSob/9C2hOz38u4Ub
-	 KtceAAVbRwtbg==
+	b=oR402sKqIbFdOqcHMIq1ude7vImGnWkXsekMJvoxyj7cbzzkx8x+mm9tI4eauJB6I
+	 5aXzFTwd5vw+RhbpM/mZD/8sBVIIzlCDKAepTVKLhP5FPvyZ4J13PriPznzmLuO+rz
+	 rdORZQZ7nA4qxUK6dHN2xsqKQnygo19X+DGrJNLR9ysw4cK8oUfM2+NCdAbfNCslmt
+	 RVi5ozlINqHliXazG3b48CHE9Jk2RpkfTu2fbpzjsXDq3ioV23kbsdriwtF+tcE1Mm
+	 SK05DOSJGyB9zP1K745iV4dXsVLu2xIMuxpcDRK5aBK8RcSm0NNA0Jp7Lx1LwKPPzV
+	 DKJeYDI9Filxw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D2D7756C62;
-	Wed, 23 Dec 2026 00:19:08 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E4EF856C6E;
+	Wed, 23 Dec 2026 00:19:09 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Wed, 23 Dec 2026 02:19:03 +0200
-Subject: [PATCH 09/14] arm64: dts: qcom: sm8150: drop CPU cooling maps
+Date: Wed, 23 Dec 2026 02:19:07 +0200
+Subject: [PATCH 13/14] arm64: dts: qcom: sar2130p: drop CPU cooling maps
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-qcom-cpufreq-hw-fixes-v1-9-5ac11efbcc23@oss.qualcomm.com>
+Message-Id: <20261223-qcom-cpufreq-hw-fixes-v1-13-5ac11efbcc23@oss.qualcomm.com>
 References: <20261223-qcom-cpufreq-hw-fixes-v1-0-5ac11efbcc23@oss.qualcomm.com>
 In-Reply-To: <20261223-qcom-cpufreq-hw-fixes-v1-0-5ac11efbcc23@oss.qualcomm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, 
@@ -97,16 +97,16 @@ To: "Rafael J. Wysocki" <rafael@kernel.org>,
 Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, 
  devicetree@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9490;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3670;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=199cTbvuFjcnbT34jc1a1/UFPxQROKig0jP15LVMIyk=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrKxN1qEbXUi8CGVaUBISPkMA1MnC0l1O7u7Va2
- VhKraA0xbWJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCaysTdQAKCRCLPIo+Aiko
- 1dhSB/9gKAPYbmW4EUoha/disoQnJC13JChrpGme4KUJ2/y5+weNiSWWCJg/wVLKg9AJ5fta6hp
- qGeq5wGZLXYs/0SFWskV9GhAfak4DbD9kmpNsOXyMTBPC+CbXyceRWoAeUiUlQJVwrcUOuMIg74
- 235Uh4qnisPYND8JJZF6XeE6KEg2L0S/pL5bVgFmlLOGR/4uMx0zTqIpFs8/gc4mPyigsJdgLNW
- 8ST2kFEp+rUj2iM9/yxkN3HvOquvSfrh/sUB4uA29R1fe0mUpRqlqedLpSFtcx6rWgSorTZefpP
- kaj7yUOageTeq2Bn4hP8IBEbMwOFDtLQV+cB3JSHB6TvZa3n
+ bh=AobkGY0hT/zz4yL3h5oPO6DZoMNImXmcujS0yBfIAS4=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrKxN4L2CbMTbvAWfPfUXytAy+GnfyHyDyKxYFR
+ uezmEU81fGJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCaysTeAAKCRCLPIo+Aiko
+ 1X+bB/4kaxpvrn03CLi6fbEIGfAs2QvsCPqLrtULMUlENlD4fLcG8/Ma5Qmjna7TxnBdyZ010U5
+ +oODoic9d0SUHyZjjVd7yrvnMea56Nk2r/pp2UJUgodPfBcD4vAx4jLd0WmIjrSN0gydOFQrIQw
+ 3Q4b/TW7symCnJ+Vjztq/u6wp3Q0tPzSq/2kt0AuoxTZvgYWi0g3vp695O18Vi6gf+FtN+f0I1c
+ WlNl6by7FfsN7yiknK3y06FhqxEjsOl6ohqN748b2RvwftX9cuU18FrSoYQlvJ193lwTcxqOxeM
+ 3Rc6GUp0FGu/T/eX4DHxhCut2ZrFNnxuvZdA7cdf2qRto2aE
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -128,14 +128,14 @@ devices for CPU thermal zones").
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/qcom/sm8150.dtsi | 204 -----------------------------------
- 1 file changed, 204 deletions(-)
+ arch/arm64/boot/dts/qcom/sar2130p.dtsi | 72 ----------------------------------
+ 1 file changed, 72 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/sm8150.dtsi b/arch/arm64/boot/dts/qcom/sm8150.dtsi
-index 0b7d3faf2734..8ccded3f605a 100644
---- a/arch/arm64/boot/dts/qcom/sm8150.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm8150.dtsi
-@@ -4679,23 +4679,6 @@ cpu0_crit: cpu-crit {
+diff --git a/arch/arm64/boot/dts/qcom/sar2130p.dtsi b/arch/arm64/boot/dts/qcom/sar2130p.dtsi
+index cc4077005e66..911735b95103 100644
+--- a/arch/arm64/boot/dts/qcom/sar2130p.dtsi
++++ b/arch/arm64/boot/dts/qcom/sar2130p.dtsi
+@@ -3208,24 +3208,6 @@ cpu0-critical {
  					type = "critical";
  				};
  			};
@@ -148,6 +148,7 @@ index 0b7d3faf2734..8ccded3f605a 100644
 -							 <&cpu2 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
 -							 <&cpu3 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
 -				};
+-
 -				map1 {
 -					trip = <&cpu0_alert1>;
 -					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
@@ -159,7 +160,7 @@ index 0b7d3faf2734..8ccded3f605a 100644
  		};
  
  		cpu1-thermal {
-@@ -4722,23 +4705,6 @@ cpu1_crit: cpu-crit {
+@@ -3250,24 +3232,6 @@ cpu1-critical {
  					type = "critical";
  				};
  			};
@@ -172,6 +173,7 @@ index 0b7d3faf2734..8ccded3f605a 100644
 -							 <&cpu2 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
 -							 <&cpu3 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
 -				};
+-
 -				map1 {
 -					trip = <&cpu1_alert1>;
 -					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
@@ -183,7 +185,7 @@ index 0b7d3faf2734..8ccded3f605a 100644
  		};
  
  		cpu2-thermal {
-@@ -4765,23 +4731,6 @@ cpu2_crit: cpu-crit {
+@@ -3292,24 +3256,6 @@ cpu2-critical {
  					type = "critical";
  				};
  			};
@@ -196,6 +198,7 @@ index 0b7d3faf2734..8ccded3f605a 100644
 -							 <&cpu2 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
 -							 <&cpu3 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
 -				};
+-
 -				map1 {
 -					trip = <&cpu2_alert1>;
 -					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
@@ -207,7 +210,7 @@ index 0b7d3faf2734..8ccded3f605a 100644
  		};
  
  		cpu3-thermal {
-@@ -4808,23 +4757,6 @@ cpu3_crit: cpu-crit {
+@@ -3334,24 +3280,6 @@ cpu3-critical {
  					type = "critical";
  				};
  			};
@@ -220,6 +223,7 @@ index 0b7d3faf2734..8ccded3f605a 100644
 -							 <&cpu2 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
 -							 <&cpu3 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
 -				};
+-
 -				map1 {
 -					trip = <&cpu3_alert1>;
 -					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
@@ -230,199 +234,7 @@ index 0b7d3faf2734..8ccded3f605a 100644
 -			};
  		};
  
- 		cpu4-top-thermal {
-@@ -4851,23 +4783,6 @@ cpu4_top_crit: cpu-crit {
- 					type = "critical";
- 				};
- 			};
--
--			cooling-maps {
--				map0 {
--					trip = <&cpu4_top_alert0>;
--					cooling-device = <&cpu4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu6 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu7 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
--				};
--				map1 {
--					trip = <&cpu4_top_alert1>;
--					cooling-device = <&cpu4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu6 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu7 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
--				};
--			};
- 		};
- 
- 		cpu5-top-thermal {
-@@ -4894,23 +4809,6 @@ cpu5_top_crit: cpu-crit {
- 					type = "critical";
- 				};
- 			};
--
--			cooling-maps {
--				map0 {
--					trip = <&cpu5_top_alert0>;
--					cooling-device = <&cpu4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu6 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu7 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
--				};
--				map1 {
--					trip = <&cpu5_top_alert1>;
--					cooling-device = <&cpu4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu6 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu7 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
--				};
--			};
- 		};
- 
- 		cpu6-top-thermal {
-@@ -4937,23 +4835,6 @@ cpu6_top_crit: cpu-crit {
- 					type = "critical";
- 				};
- 			};
--
--			cooling-maps {
--				map0 {
--					trip = <&cpu6_top_alert0>;
--					cooling-device = <&cpu4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu6 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu7 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
--				};
--				map1 {
--					trip = <&cpu6_top_alert1>;
--					cooling-device = <&cpu4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu6 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu7 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
--				};
--			};
- 		};
- 
- 		cpu7-top-thermal {
-@@ -4980,23 +4861,6 @@ cpu7_top_crit: cpu-crit {
- 					type = "critical";
- 				};
- 			};
--
--			cooling-maps {
--				map0 {
--					trip = <&cpu7_top_alert0>;
--					cooling-device = <&cpu4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu6 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu7 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
--				};
--				map1 {
--					trip = <&cpu7_top_alert1>;
--					cooling-device = <&cpu4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu6 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu7 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
--				};
--			};
- 		};
- 
- 		cpu4-bottom-thermal {
-@@ -5023,23 +4887,6 @@ cpu4_bottom_crit: cpu-crit {
- 					type = "critical";
- 				};
- 			};
--
--			cooling-maps {
--				map0 {
--					trip = <&cpu4_bottom_alert0>;
--					cooling-device = <&cpu4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu6 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu7 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
--				};
--				map1 {
--					trip = <&cpu4_bottom_alert1>;
--					cooling-device = <&cpu4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu6 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu7 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
--				};
--			};
- 		};
- 
- 		cpu5-bottom-thermal {
-@@ -5066,23 +4913,6 @@ cpu5_bottom_crit: cpu-crit {
- 					type = "critical";
- 				};
- 			};
--
--			cooling-maps {
--				map0 {
--					trip = <&cpu5_bottom_alert0>;
--					cooling-device = <&cpu4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu6 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu7 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
--				};
--				map1 {
--					trip = <&cpu5_bottom_alert1>;
--					cooling-device = <&cpu4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu6 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu7 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
--				};
--			};
- 		};
- 
- 		cpu6-bottom-thermal {
-@@ -5109,23 +4939,6 @@ cpu6_bottom_crit: cpu-crit {
- 					type = "critical";
- 				};
- 			};
--
--			cooling-maps {
--				map0 {
--					trip = <&cpu6_bottom_alert0>;
--					cooling-device = <&cpu4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu6 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu7 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
--				};
--				map1 {
--					trip = <&cpu6_bottom_alert1>;
--					cooling-device = <&cpu4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu6 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu7 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
--				};
--			};
- 		};
- 
- 		cpu7-bottom-thermal {
-@@ -5152,23 +4965,6 @@ cpu7_bottom_crit: cpu-crit {
- 					type = "critical";
- 				};
- 			};
--
--			cooling-maps {
--				map0 {
--					trip = <&cpu7_bottom_alert0>;
--					cooling-device = <&cpu4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu6 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu7 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
--				};
--				map1 {
--					trip = <&cpu7_bottom_alert1>;
--					cooling-device = <&cpu4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu6 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
--							 <&cpu7 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
--				};
--			};
- 		};
- 
- 		aoss0-thermal {
+ 		gpuss0-thermal {
 
 -- 
 2.47.3
