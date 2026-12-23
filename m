@@ -1,107 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798034451;
-	b=s+CAI2zipoYBL4LYWw7X9spqGdwZtj+sepYhEB4enEJIQhuMfInWR/d9591CrJNDZeTf
-	 fGBMoxy3TsNitUjqfIThmtiv5gvqR4YLsdPcYcis94g99GLg9Bq/uAbaLgrb+tSBwWw9g
-	 5cjD1+DN5V8wlewz/EjHyKcUIDA+0wQQLSmLTVjPQUgoFl204dIELRiPFlxymdWgmy5y/
-	 api0g1Z+89L6yyGBKe5bta/i7ivKidQ8m5JMegAiSZlf/Q0r/0NnC26PgGwF3ATzj9UwG
-	 jyz1ptFsAMp8E44aK4ELFYKG4Wn43Hzu3qMVAuveJzEb03V+ISiKrbAJkRH2aaklzKA==
+	t=1798035517;
+	b=jiElLUTIhHkkeGmbDGZcmcWiFkjzQdoyQjn07EjWI/P8DbiHgn/AeOaV9/GDw15x3gcB
+	 V8ONIPjFb0nBq7Zrs1cfWNlcHqWcceSuo8PtwlnQb9Usg3yOQVGaI4A/1GoP6JZqoskag
+	 NRfoodi+w+/JgxXuOSL73eC30+fy1h3kKlTP1oYYhOoYFTc9+HojYk75ibj8xyeJY8ru7
+	 gkcw9/2MjEQyj9qASA6BpijB8oXd5oszGZJHlF4QEXl4R7znID8b0P/kEYVJNPBscvHkB
+	 43W2EBrEN+Wn0Am83XPyzPSffWwqysrNZRYCwep9DMoP439Ev5IYWdjIjn7kSEv+6RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798034451;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+/59ldjI9t+7DUeS10d1WOsq3pUO0pMaXcXeCMnfznM=;
-	b=D/uzANbRJ5fR7wJSUwpklYZG951D4GGylHJzWVlhJX8VdoFSO4GYCBRD7JqIzBkV3/7z
-	 lkAjoE7GKZnOrssGBNDzpTFe/sKwTk8tIZigYsJp+yFZQhHoCiMRrLAeF5k5aqVTz902b
-	 wTp25RKI5M11kBuJBqFNGhi1ix6fUaV7YFHOKokpWF8mTF65j3XY6G4MI64fcpLJzhqGe
-	 xQQo5lxgZllE6gnZEZvMzfY/OkpYKrDUI0Vp8RQbdIqfA6V+kQdv1APKQoH1emxWkcGf/
-	 v9dbyKalFWKolO4Zmgy9GkhI3T/hLR8vo5wc/2tEhkDP5lUdIz4+91mPZWYT9SMFknQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798035517;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=2j+AA4tq6e52OoE72VRv2Ym1XQySi0iB74NKcUVB51s=;
+	b=DELciklWmgTWcqaAUmYZep7kq0g80H598NicMFJOO6rniXHpfoAH24ERqdB9p43s47Lm
+	 B2HF9I1PamO8sHmAqiA8nUkFZZi9DW+ydujhQLUrUFfl0o1UsRq7WWA5CfrXPa7n3frt0
+	 Jfq2I4A8hKbJp/6eXgsLgulZtQgS8vXMN35CgqZscB8cU2l+GsKI0bHlVt74+n2FbQdzL
+	 /DZXkU8JzJ+7O/SXFlkTpaYd5WeT4fxcMtdClhyKZAJehEnOt8UW5bZoSTlKfx7VB8VZo
+	 XsG1TtsjinzNMbXTGTB7q79msJ8DGXFmnWIcDKH5Esr7jWvouW/iOFw3z9G4vJn3hDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=laPJ2j1p;
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93D63606A336
-	for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 14:00:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93D63606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=crZWbH6q;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BAC76606A31A;
+	Wed, 23 Dec 2026 14:18:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAC76606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=laPJ2j1p
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c56b64846dbso353427466b.1
-        for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 06:00:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1798034449; x=1798639249; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+/59ldjI9t+7DUeS10d1WOsq3pUO0pMaXcXeCMnfznM=;
-        b=laPJ2j1pIyyZLJ3G1OJJ+jeC7WAsWFrdTG4EbLa3w764GkcCF6nqyu9dLeGyReJLVY
-         fB0HTQ60fLTpVQc/90kasGPw7znnrZrXY4nRZPSpgNWBUtuKhtWP60c0XNfJ99e8Tt30
-         vIAKOVjbLGdx/ZSxlPZ4cuZlJcKABR/B/fxYc=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798034449; x=1798639249;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+/59ldjI9t+7DUeS10d1WOsq3pUO0pMaXcXeCMnfznM=;
-        b=SOvKL5R8Bka6nKIFs5eDC11Eey3/EQk/iffdm4iZGvgsMauJULDPrYh9X8OT1pus95
-         Vr0zs/6c+/Imb4wqVY5Xx/FcPfGER/R63MQMOltmYV5WSpIZtlx2ioYhtwC20X37boa6
-         yB0I1Ict9bMgXKro0LfLiVVy077xcpNQ6UmktIPkbNPpOjj+twCiro0cvScnUCAJf7P1
-         /vZOYsYiV0L1T9NANSYpJd9QWs0FdBT1RjmT1GSjvfE7u+YT64c4KRcAlSiXn2A2DKHX
-         +r/+YHuowFMip4r8YnNzU/OGne4WYzoBQoA3q4J3kD9BKtAOs3PvygTvSHjleoh6X7FW
-         qJpQ==
-X-Forwarded-Encrypted: i=1; AL+hErHZFiulA73p84awG+2TPsYpDvAKvmfm/IhUEj3EaNQ8VyOmUXOIHbm+7IR1e7P/hJhJ5TOJoMzU4w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG/2heUCRJSzknQ1M0QK2FH1K1pf0ifQq/BKgl2PuDaqHMrUwZ1
-	p6Hh6Ufi3ibTNZpsD+wnMK9Brdm/pvdQtq2tAwVSpUMir89g1QYwRGQowXlH9FscDQ==
-X-Gm-Gg: AZFdTZdlAUzThg7n4W+07kHo7+peNk+OmHUnT/+ib5NAbXkCxDi3O7Wn/l8fa/emWuP
-	FZR8kpXDxRG08oK0G1UCs9B6SlW97EdQKh7dOjEkmRcs/gY4aEghWAw6ZTsGwIGHOB7R8vEfk6Q
-	ak5m/zfPxfVqWn/L8H7oquJPeWFxdhhnJb00xejbrlO2fD0hLju9GE1wKmGPgz7F4yMGB1h0l89
-	5cvFCG+GegkaHaEN+5XArIyEYHiQWWxZAKGiTWbaR6t2KHBExnkHyFgfViXIqKXCwVUZKbxQ3AF
-	OO9pSOdnBliOQUDW4Y/kNTsc2njec/hTpB1CjuhPydkNC0GG6lNTqECDbqaU6Ncc2/uFlEN63u1
-	s3W5bPnpHJPyIXl9+cIU57OR/3eIIJjglHuQjwQnpIfC576qTh8VZzceLJ5yYEbI4ts3pvEDwey
-	5SkZX7t7V+U3Kwj+GBCRS5u/BLVWhdg9LGGcrTXdOi8hbPXQ+g3fkwgotdYZsfxR5IKZKqYX2Jb
-	dVdWlvPU+bdRnhH9rXFErjf1F1cnrq/e66ApnZ6yfLiY/MNsoQn4fXuyB86Paqv22mzDe1UqfgH
-	jiwd0qoI4XpHuSwODzby1sYBZDTv2tHhiYtu2LSeq2SurrjFgrZlOl2fyPsp6fdPySH669jxBPF
-	EX8e6M3AMqlh7pZ144Q==
-X-Received: by 2002:a17:907:6c17:b0:c55:7331:add1 with SMTP id a640c23a62f3a-c59e139e0f0mr491734166b.28.1798034448831;
-        Wed, 23 Dec 2026 06:00:48 -0800 (PST)
-Received: from localhost (66.122.147.34.bc.googleusercontent.com. [34.147.122.66])
-        by smtp.gmail.com with UTF8SMTPSA id a640c23a62f3a-c599a5cb4bcsm331284966b.25.2026.12.23.06.00.48
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 06:00:48 -0800 (PST)
-From: Andrei Kuchynski <akuchynski@chromium.org>
-To: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>,
-	Joonhoe Kim <26rote@gmail.com>,
-	Zhendong Liu <yzddmr6@gmail.com>,
-	Jameson Thies <jthies@google.com>,
-	Ivan Ezequiel Rodriguez <ivanrwcm25@gmail.com>,
-	Andrei Kuchynski <akuchynski@chromium.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/7] usb: typec: ucsi: Clear the connector state on unregister
-Date: Wed, 23 Dec 2026 14:00:47 +0000
-Message-ID: <20261223140047.1414687-1-akuchynski@chromium.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-In-Reply-To: <20261211161608.1773-2-tvlad744@gmail.com>
-References: <20261211161608.1773-2-tvlad744@gmail.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=crZWbH6q
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CCE911477;
+	Wed, 23 Dec 2026 06:18:32 -0800 (PST)
+Received: from [10.57.4.8] (unknown [10.57.4.8])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DE0533FA21;
+	Wed, 23 Dec 2026 06:18:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798035515; bh=itUBqKrysKeEVw3f65U8qD2JRUSTP9PRxQqZ9rniN+g=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=crZWbH6q58cjYweKgQJyjuYydI5GGHrH7yU4HC1xo84KSXtD2Hkzwp44FZfx+2yDH
+	 duRl7UqRGNslUaHK3oxlVOjtyolbvELgc2pXA1xm95YfBbWbjaq6y0EKHtQgh4AK7X
+	 jv21Hq7YzU4WDl1fJBifTuuslnnTKHbVg/roxFAg=
+Message-ID: <c4f1c778-3f2e-4b03-b53c-92f8c34407e9@arm.com>
+Date: Wed, 23 Dec 2026 14:18:29 +0000
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -111,44 +53,118 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 1/3] cpufreq: fix policy max not returning to non-boost
+ freq on boost disable
+To: Ananthu C V <ananthu.cv@oss.qualcomm.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Viresh Kumar <viresh.kumar@linaro.org>,
+ Vincent Guittot <vincent.guittot@linaro.org>,
+ Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+ Pierre Gondois <pierre.gondois@arm.com>, Jie Zhan <zhanjie9@hisilicon.com>,
+ Sudeep Holla <sudeep.holla@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+ linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ driver-core@lists.linux.dev, Oleg Keri <okerixx@gmail.com>,
+ Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
+References: <20261218-schedutil-boost-frequency-handling-v5-0-9724fe992c7d@oss.qualcomm.com>
+ <20261218-schedutil-boost-frequency-handling-v5-1-9724fe992c7d@oss.qualcomm.com>
+From: Christian Loehle <christian.loehle@arm.com>
+Content-Language: en-US
+In-Reply-To: <20261218-schedutil-boost-frequency-handling-v5-1-9724fe992c7d@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026 at 06:16:02PM +0200, Vladyslav Tymoshchuk wrote:
-> Glue drivers such as ucsi_ccg, ucsi_stm32g0 and ucsi_glink register the
-> same UCSI instance again after unregistering it. ucsi_unregister() leaves
-> ucsi->connector pointing to freed memory, ucsi->ntfy set and
-> EVENT_PENDING possibly set, which leads to use-after-free, double-free
-> on a failed re-init, or dropped connector change events.
->
-> Clear all three on unregister, and serialize ucsi_connector_change() with
-> updates to ucsi->ntfy and ucsi->connector using a spinlock so a
-> concurrent notification cannot schedule work on freed connectors.
+On 12/18/26 12:38, Ananthu C V wrote:
+> Commit 538b0188da46 ("cpufreq: ACPI: Set cpuinfo.max_freq directly if
+> max boost is known") introduced a guard for cpuinfo max updates to only
+> increase, to preserve driver-set values above the freq table maximum.
+> Later commit db80ad776cd2 ("cpufreq: Remove driver default policy->min/max
+> init") dropped the 'policy->max = max_freq' assignment from
+> cpufreq_frequency_table_cpuinfo, leaving that one-way-guard to be the only
+> path for cpuinfo max and consequently policy max to be updated, causing
+> both values to be stuck at boost frequency even when boost is disabled.
+> 
+> Add a forced update argument to cpufreq_frequency_table_cpuinfo() and
+> use it when changing the software boost state. This allows
+> cpuinfo.max_freq to decrease to the highest non-boost table frequency
+> when boost is disabled. Keep the existing guard during frequency table
+> validation to preserve driver-provided maximum frequencies.
+> 
+> Fixes: db80ad776cd2 ("cpufreq: Remove driver default policy->min/max init")
 
-Hi Vladyslav,
+AFAICS the stale QoS request should already make this
+Fixes: 6e39ba4e5a82 ("cpufreq: Add boost_freq_req QoS request")
 
-We need to protect ucsi->connector only, not ucsi->ntfy. Since only
-ucsi->connector can lead to use-after-free. I would:
-1. Keep the ucsi_connector_change() changes as you propose.
+(Testing this with boost disabled after enabling it, policy->max
+falls to 3916800 kHz but the request stays at 4185600 kHz.)
 
-2. ucsi_init():
-	for (...)
-		ucsi_register_port();
-	ucsi->ntfy = ntfy;
-	scoped_guard()
-		ucsi->connector = connector;
+> Suggested-by: Viresh Kumar <viresh.kumar@linaro.org>
+> Signed-off-by: Ananthu C V <ananthu.cv@oss.qualcomm.com>
+> ---
+>  drivers/cpufreq/cpufreq.c    | 2 +-
+>  drivers/cpufreq/freq_table.c | 6 +++---
+>  include/linux/cpufreq.h      | 2 +-
+>  3 files changed, 5 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
+> index 48b2ccaa8c0b..994888e16708 100644
+> --- a/drivers/cpufreq/cpufreq.c
+> +++ b/drivers/cpufreq/cpufreq.c
+> @@ -2872,7 +2872,7 @@ int cpufreq_boost_set_sw(struct cpufreq_policy *policy, int state)
+>  	if (!policy->freq_table)
+>  		return -ENXIO;
+>  
+> -	ret = cpufreq_frequency_table_cpuinfo(policy);
+> +	ret = cpufreq_frequency_table_cpuinfo(policy, true);
+>  	if (ret)
+>  		pr_err("%s: Policy frequency update failed\n", __func__);
+>  
+> diff --git a/drivers/cpufreq/freq_table.c b/drivers/cpufreq/freq_table.c
+> index ea994647abc8..2650fa98c263 100644
+> --- a/drivers/cpufreq/freq_table.c
+> +++ b/drivers/cpufreq/freq_table.c
+> @@ -28,7 +28,7 @@ static bool policy_has_boost_freq(struct cpufreq_policy *policy)
+>  	return false;
+>  }
+>  
+> -int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy)
+> +int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy, bool forced)
+>  {
+>  	struct cpufreq_frequency_table *pos, *table = policy->freq_table;
+>  	unsigned int min_freq = ~0;
+> @@ -54,7 +54,7 @@ int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy)
+>  	 * If the driver has set its own cpuinfo.max_freq above max_freq, leave
+>  	 * it as is.
+>  	 */
+> -	if (policy->cpuinfo.max_freq < max_freq)
+> +	if (forced || policy->cpuinfo.max_freq < max_freq)
+>  		policy->cpuinfo.max_freq = max_freq;
+>  
+>  	if (min_freq == ~0)
+> @@ -351,7 +351,7 @@ int cpufreq_table_validate_and_sort(struct cpufreq_policy *policy)
+>  		return 0;
+>  	}
+>  
+> -	ret = cpufreq_frequency_table_cpuinfo(policy);
+> +	ret = cpufreq_frequency_table_cpuinfo(policy, false);
+>  	if (ret)
+>  		return ret;
+>  
+> diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
+> index be1eaa43aeb0..17beab6eac69 100644
+> --- a/include/linux/cpufreq.h
+> +++ b/include/linux/cpufreq.h
+> @@ -795,7 +795,7 @@ struct cpufreq_frequency_table {
+>  		else
+>  
+>  
+> -int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy);
+> +int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy, bool forced);
+>  
+>  int cpufreq_frequency_table_verify(struct cpufreq_policy_data *policy);
+>  
+> 
 
-3. ucsi_unregister():
-	scoped_guard()
-		ucsi->connector = NULL;
-	ucsi->ntfy = 0;
-	for (...)
-		ucsi_unregister_port(&connector[i]);
-	kfree(connector);
-
-4. Add at the very beginning of ucsi_unregister_port(), before
-mutex_lock(&con->lock):
-	disable_work_sync(&con->work);
-This will cancel/wait for any work scheduled earlier.
-
-Thanks,
-Andrei
