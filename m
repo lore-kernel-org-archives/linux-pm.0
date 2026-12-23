@@ -1,112 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797999318;
-	b=QmJQ3l6JWoWN0EM+fYhSyTY2xFkl3feNV1tI+EYTqkJWdr6qzMxzl7HKQj2sJHY3B/3c
-	 PoJsuJkjN5F1PHFWZkk/G2xqMArVipCPleYkd7yZRJ5G47iVmNdamP/MwN+TJcC5EZb3T
-	 M8m0baADRIydmYwYgQD1fSwfq2JGujRb5OD1l498uokNz1oyyqAds+W052sq9BNf/PHdS
-	 6NmDKOXuykuRxg1OtLBtigXDyi9Is6BaDR31x34qLEeiVYc+sdvThJXyjaAJDY00Ke5Lx
-	 gfy4ohV3WaIQbqvZEICc9uGkWJwQrzlex1bEnssyQyEIEBRfFLxwlEL6F62CY65OgPg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797999318;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=QKexCJVx4oPJvzDFbi8jTVYDpgEEndOlvk3SjsZdlLA=;
-	b=F57sCw/379JrIWy+byba0t0vabNK9ih32uwXhDwQW9yaJHeiTeoUl75KWskqjZa7BjkJ
-	 +pL4t5AqzWFUXjkf7tKGy7vQCFh9dZvWJU/AVltuIBXWHzcWlKIc9/a+gC/Kztc2uxi7N
-	 G8yp+e2UrobjmH+pAOERopRSgAKrABGg3KHIqQut45ZPKuI0aZgqsIMb+R2G5yfE1lZvx
-	 kUHp1HKbtlEgLofX3xJt5LYIujTGpn3ka+xYHhMhz/Fv1MHfW/EUdUGD3sJcxnqWjID99
-	 vEvfdcohWtx58Nr38M+m3ZImVmTEW/eAyEu47IUUR9J/a5H9GEZw/T37bAtkhB189QA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=E++sT9AF;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MdFNMhgw;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.55
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798005259;
+	b=m4wSntpSIAi4nvynYqNRU3Y/DW/n/El7gGW+KfpEDt7g85QUkwr5LdYNBdYTJdEafTER
+	 rWRUK/Hbs/af30DSTVShvSv4UAPR85F65+2hNJW4VL8VrU4Dn2LGoa96TwJWEyZQglJNb
+	 /xp+2TM+ZtwStkgUa+W5zw0aFJWUwRKfMuh1qWpqZcadyYKLfyBtfF/Du9QxMMSgj8EtL
+	 p7rk5ees/OvwZOKJHnKkLQ0vMj3PFvs1uWgJz23Wb1DYdeqAMivpsNhohLmFaOK22Rey8
+	 YC+XY21SVfjT3wztj8eKJ3lPlGTLGVkVZtM7JLSAW1/bn1ucJ8BiWw6E9vu5ouwFfnA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798005259;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=LV1+BblusBlvRfhNI9eRf5+9XH2hl9mD/Zo0Mx35UuI=;
+	b=xMdJ9Dl+vOjezbZFEtPZ2nSd6dYPBw7QIUvPz5WCwZ7FW+IkCfiXtO2+xIxUOFdSBJsG
+	 gnOB/PGJLK1dEBnhOC5hlFjolqIp0V94roW7Sf97L5VswAJAqw0O3AfdpkjEdHxT4kaxL
+	 UD5Bhmjaf/2Nv7jPokxM5whPVRF57PfJiOG9uI2dxn8L8kEBH7FmcI49wz1QIJCvA9iq0
+	 wGrKiBCs+TnmFzfXfF9DOht15yI6OsVGsuTtc/4NlIGHcvZhS0VOvZxfNms5uDMT++SkA
+	 V05NyLGIgt7gr816yK3xtvyrYgUkT/RZ+xv0vQhA8m1jNrn36tYDWtQJKLwLf6ByUcw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=y2FdIfLz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.55
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012055.outbound.protection.outlook.com [52.101.53.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DE60606A31A
-	for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 04:15:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DE60606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E35F606A31A
+	for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 05:54:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E35F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=E++sT9AF;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MdFNMhgw
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN41M3a355547
-	for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 04:15:17 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	QKexCJVx4oPJvzDFbi8jTVYDpgEEndOlvk3SjsZdlLA=; b=E++sT9AFfuSKZxlY
-	8oA2HUrtLckCIroIgRL0OyqAytB60ICrAXbOo4h1yCyYgUKdRPc6ZtF33h5xJMrC
-	GKLSPNXN0mjsTpYMBQ0RVRGQw4kxga6SxwWurxTskE3jw1vDvm74mYomoyXPQLvr
-	RIlz7zJoZ/VKugMmG0B3QpPrkJifi66BKHVFatWSvC+30df/LMEv2zv0HRGUv698
-	to+9kngBJZF4rJgK6MDk0r54H70ClJj/ryyuZOE0nbyvFmX8AbgVk05SuRWPc8fw
-	gM+JDUiD1DZU1GteAxp6bFBau6YsfMepThmivuLpCrc2U4XgI6090vVJfoyXcluK
-	5ake3w==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqujj2ft1-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 04:15:17 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3bbcb19c339so1213230a91.0
-        for <linux-pm@vger.kernel.org>; Tue, 22 Dec 2026 20:15:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797999316; x=1798604116; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QKexCJVx4oPJvzDFbi8jTVYDpgEEndOlvk3SjsZdlLA=;
-        b=MdFNMhgwRMKZrVhgzs4BH3RPBj6ohsAabaGgpx8j7kB0fZzudKi73tUaa364whrlny
-         nkqgRiI+TMwbd7e8mf5IPhgGod+YrmJNhGncsY/yRkjdjRoDHe2HjphjcwvWa1f2a1ev
-         voc7wR3K8PivSMJSXqtKUyg1iOBIO/pwrQ6lktAr0d7CnKy1WseWLud8HAWHmoPWNUQ7
-         SuztWdmjemBNNIy8E42J8p8ULQm+fFUxChc+WFtNnaF3NWrOKHXHOhwMRXF75AMIziKY
-         uuhBgc3D7hxygTwibces49S45WAqIiYUaX51DA7LjNL8ayA1KZtMxihikkScetTKFiXA
-         cCqA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797999316; x=1798604116;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QKexCJVx4oPJvzDFbi8jTVYDpgEEndOlvk3SjsZdlLA=;
-        b=Aq7naSFJvpm0MPwfQFD0Se3qLKggHy8KDNsiA3rPab11HKnw86+HdF9Mu2EqPzHM8q
-         0pZwcKstPdTEhLxBNTroUtqVf1SZd2UGlZNIXar9h+ahCmyRBi7Sk7sQBVBMjnod+Bd3
-         LLRokfAIn/0X2uPHsL+lIu3Wac+YxSYSX5sisURfxiGZGyi+dZ5YfUK3LECFZ89kJSu9
-         b4u4zMs0u75y6kBQFzl5u46zY/bX+FoPKdmgaHkmpybhDc3UQWdiQ0NUXnH/NQQiEx6G
-         vmYtxcWXynmuzT2sCHr0+cO8svm3kW0GKhprvM2c00bfpb0BUFg8BAA3495wQgVVPMSb
-         t2RA==
-X-Forwarded-Encrypted: i=1; AL+hErGH8a/5bJ4IHTdF2tOPzG7txJcfHWdf0WyUwTH151pno97HbIdftUp5pdvbrbLh9bC/QoicWXKtJQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHIeWvYR/wX8zO0SPslJNAkVc/bJ4vz9RlDIj13iHWncOxAyq+m
-	2arlBM5xXgA53t9BSc4pKLBpBxSeYGqp6Fnbr6Mn7vydkEKCkiyllR5ceRoYg/PVFTrRpr1fuNO
-	y9DCBu9I13la8dyHip8gRhks/OMRCMonAm1+EolcymvWZnR/uT10o9hepVgIYWA==
-X-Gm-Gg: AZFdTZcl0T/+mSbsYYRJGy2N/4F2iUPXvbz753sqvy7/Fw/9zDMPfw9xDjPwA//YoGR
-	rfGbdlh8934j7HYdf8JsZ8iCAA7kXv5KK/kJMUhNqxOe/2I/xivxST2MaTSj+56gK8Q6id5NjMQ
-	ULFE9kJBOYyHIcX16+2GE8+XiD8NVDgupXQdNYTXGPhsXOch57+n6hUuKxcyWXdhJiL/OS4cwO+
-	M8jJR6l4Pf3tWF4aFKg2+opZTFgsFLfs2Od5cV0DsRHbOOzANqZmPaJ4AVNn+5uub1jza38LZC9
-	vs/f4tzyMhSOBIpYYmhVX15yTzR+YgQS+7fwnSj+pzmA9akqfbVpEAJjKFuFMLG0/wsQbX9Moqo
-	jBkXApwiFQIByCUIcZoMsUmFAjW91Z+ojnDIbItoxTrBXVwNYwjvhrn8NBv9wIdmoj20EAOzHOT
-	OaG8XXjfcrMSa247cl+M4AppcwuQs0ryeMlzsPY5SX+LnQVeIw4YzDrw==
-X-Received: by 2002:a17:90b:5906:b0:3bb:a74e:4ada with SMTP id 98e67ed59e1d1-3bbbb48b574mr3252198a91.18.1797999315923;
-        Tue, 22 Dec 2026 20:15:15 -0800 (PST)
-X-Received: by 2002:a17:90b:5906:b0:3bb:a74e:4ada with SMTP id 98e67ed59e1d1-3bbbb48b574mr3252171a91.18.1797999315304;
-        Tue, 22 Dec 2026 20:15:15 -0800 (PST)
-Received: from [10.133.33.197] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd376a0c2sm3767305a91.13.2026.12.22.20.15.12
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 20:15:14 -0800 (PST)
-Message-ID: <7d740b6c-702e-4bac-ab8c-d18cb8b56bb3@oss.qualcomm.com>
-Date: Wed, 23 Dec 2026 12:15:10 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=y2FdIfLz
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=r62O2yNxbjyLsipKwB65X3lpuR9UGiL065r28KL0BbjlJ4+4eedvLWFhuWcU9OzT+ny2ykqtOel+ZhS188C6b8eea6ACxKkeIGOz0ZaLsKBvMNYvh1nqbNuW1A9fupdjKRMdlo04UPf+4VY+qzWAjnqVTFEOx2oSbhAHyUfySB2a8mdcGF9tshznO6DtPeOPc+wXvBVlYs0nJudLe1f4mHmY3EwG40CKgloxSdkIU75pY+MWDsB7OtEnJJmXFwoNVC4wYKue3zvYZrINPw4SUnHbbU5HYqf4F2aHCC8ZWc43VpYXYDh6sYyYwnxRmNbKR4IjUvC7B4RmUaounuiOTg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=LV1+BblusBlvRfhNI9eRf5+9XH2hl9mD/Zo0Mx35UuI=;
+ b=S6v6gi8jfj1RdYTvsc+l6YwTI6A8AigkGQG2wqx3uI2jDPD6+UIkGyZcVkMo09pBLlPlynGDOMbLXBfiWdgCr50t5XfGsAx6OZw9EVbkIFMAX4Guwe0Do6rdRYoFDdiWg9L2CVc7GPJlnphY/v5fc0mfg1G9Y9IgyVwBM2VdfhqX8b5bF7idvTyRURT1joeSaIUs2QmFw5eQ7IMxS9Uo0qjuo3UTdXk6Px4RvJg688JoEp3pdqo3eec+JPXdzxOtyK1+60ng2+49YCX+dLE6n0+G3VP5nLBPZMJgPG+rVjIit9pUrXaj2aBFEllIMrnuzoXk6/5nR2LY7gm68KyX7w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=gmail.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=LV1+BblusBlvRfhNI9eRf5+9XH2hl9mD/Zo0Mx35UuI=;
+ b=y2FdIfLzzayR3LTQvkVs6dSP3oeFcVsy/4HrVenybIwHlI0ispEYMpKO1sNpEhhMPlgFpjbn7qfaa7wqzAznqh4hG2VTZ7qdVc1lrB4h48/ftvBaESBU3R4pq+VtLFVb01GQ6zoPthI07yicruZWYRmHD5mUkeVKDNgNG3r6kXI=
+Received: from CH0PR03CA0440.namprd03.prod.outlook.com (2603:10b6:610:10e::29)
+ by BY5PR12MB4243.namprd12.prod.outlook.com (2603:10b6:a03:20f::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Wed, 23 Dec
+ 2026 05:54:15 +0000
+Received: from CH2PEPF000166BE.namprd04.prod.outlook.com
+ (2603:10b6:610:10e:cafe::7f) by CH0PR03CA0440.outlook.office365.com
+ (2603:10b6:610:10e::29) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Wed,
+ 23 Dec 2026 05:54:14 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ CH2PEPF000166BE.mail.protection.outlook.com (10.167.252.8) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.13 via Frontend Transport; Wed, 23 Dec 2026 05:54:14 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 22 Dec
+ 2026 23:54:14 -0600
+Received: from [10.85.37.185] (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Tue, 22 Dec 2026 23:54:12 -0600
+Message-ID: <05d99a43-6dd7-46ac-a2c3-430138170793@amd.com>
+Date: Wed, 23 Dec 2026 11:24:11 +0530
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -117,162 +102,134 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] cpufreq: qcom-hw: Fix reported frequency when not
- throttled
-To: alexandre@rapaille.org, "Rafael J. Wysocki" <rafael@kernel.org>,
-        Viresh Kumar <viresh.kumar@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
-        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-References: <20261222-cpufreq-lmh-limit-v1-1-d9702a795417@rapaille.org>
+Subject: Re: [RFC] x86/amd, amd-pstate: early per-CCD CPPC ceilings verified
+ on Ryzen 9 9900X
+To: Jose Noya <jnptrazo@gmail.com>, <linux-pm@vger.kernel.org>,
+	<ray.huang@amd.com>, <mario.limonciello@amd.com>, <perry.yuan@amd.com>
+References: <CANKUcVR4BrJt_oc2pE2s1xjx5zUi8SJhPiZLXBY1YpsySE+WbQ@mail.gmail.com>
 Content-Language: en-US
-From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-In-Reply-To: <20261222-cpufreq-lmh-limit-v1-1-d9702a795417@rapaille.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+From: K Prateek Nayak <kprateek.nayak@amd.com>
+In-Reply-To: <CANKUcVR4BrJt_oc2pE2s1xjx5zUi8SJhPiZLXBY1YpsySE+WbQ@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=O5OsLx9W c=1 sm=1 tr=0 ts=6b2b4ad5 cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=c92rfblmAAAA:8 a=MgSI7-dfAAAA:8
- a=i9GH1Hl0U41x7Qz8WR0A:9 a=QEXdDO2ut3YA:10 a=rl5im9kqc5Lf4LNbBjHf:22
- a=GvGzcOZaWPEFPQC_NcjD:22 a=NSBXpYc5yPYJEfE4eNgD:22
-X-Proofpoint-GUID: 3WpIYqio_7DLqY7V-EEEw3jZ-w1JuRHH
-X-Proofpoint-ORIG-GUID: 3WpIYqio_7DLqY7V-EEEw3jZ-w1JuRHH
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAxNCBTYWx0ZWRfX/Empu4fiLyOy
- V12ljLneP8prEHpsBeGFrp7Wh2Jv50osq/miSDJ4GdIupBVDCjObbUMgqE/qWaoXKzQ8NkARt6l
- M0Z81SuoVtAMSojnLRw+BpPylW9Zi4s=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAxNCBTYWx0ZWRfX1A+fQxO2gS9H
- wVvg5gIU5NVdq+sHxS+hjc/9w6HzL76d4ZUjsuoqQRb4zJkaj9AoS65BVNFxGRK6LZiRN82axZu
- nvamV4SlE8mh9Ccblcm3McAD5Ga6yuECXrBjS1UOL9YmWcbLbQuTKAVC+kzf+2i/Msz8Cnjv0Td
- 9XJhXtflhNd5qOGHNni4V3vQs3/ZLucuGE85+pvon1C/FfYYIBrduI2clgDfdWD56eA43FasB2v
- P9oSqP88ySDG04hfPjdahLMHol5ifNzzEDd0ETZnhDFCJS9wZLKIShHjSX4i9RiQc6ve6YOYkiH
- TdJCBrQoq/NNmJN9VsoWkhLcAteNmQn7d6D+YAf1K4L7E146SJlXVuU5UW3iMVjpvPQDHA2oF2r
- EbCxIMch/49vsmy+fUU+RiyiICL2t1bQvS/tDTh/zyN/tA4vJywD60zDKVSBZ7XGYAug/CU8b8V
- VB1q13bfUM1XCWrNfKA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_02,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 adultscore=0 phishscore=0 lowpriorityscore=0 bulkscore=0
- suspectscore=0 spamscore=0 malwarescore=0 priorityscore=1501 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230014
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH2PEPF000166BE:EE_|BY5PR12MB4243:EE_
+X-MS-Office365-Filtering-Correlation-Id: 74dce950-ab5d-41bb-38c7-08df60b92ccb
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|82310400026|23010399003|36860700016|22082099003|18002099003|261026140227099003|10067099003|261021121427099003|261028144727099003|261102123227099003|261021123027099003|261009223027099003|261021135927099003|261026121527099003|261022105027099003|261022075727099003|261022115727099003|261022113327099003|6133799003|5023799004|56012099006|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	yBOJoKmb4cyP/ZC5tRi3nmaX8USt9/HUwvHGbsPuMugr2YNtpodNYvJFef99uJm+xy4pr34empIavXYiUtnFJZXRog5O/34kvqDu0yp8fGVZjNQrDN5seXOOTFroTEs5oMo2e1DLM8cCZuTSNlVzjWPKVIP8a7ZW1vPbPWEvCUPdujfPQyiKJChxMdaAuR5XjLoTwF71r0bcou0koeZH4VzF/DaTxAhbhBgd40Ide6iwn/1Hl9RWZGgiAVqlSWaeC6CrMpNQU8GH+AzBzBD/gtxhUlTUoE+xv6skzFHNfHrq51+vjqmpnOmnhoGYiBpY+nX9o/cFapesKZRRd0dywbXpjBcW98L1xMcZyGkoh7OnftX6ZQYKrPdvoobiuWxwKOUPoDp/abSPTLIVlZsrn+8d8qGHQlEsHxtU1OeZB6lRrb+b2ExmkeysucesgmvOI0MAnEMC5k5dhMZEdI8qSXiem/04ednGAMDGXQWeatwkKZH8TYVpu6Sa9OxQq73w7ohd2Jt+9/3ZjA5Yk1pYQ2DwCdcnO7Rswhp31Ms2YS7SXCh9vue37zqhDFePS1nQOmMvXrETnlvJoAculz/lJdWwlZmPRS9e0SkJo8viQDAujCnRKimv2/s31jraBWfWDESUxlVpYKR435I6mETlydS7TOaWppohB1IETkxaOdNfSzecoV+vcUNhNjVcqzc3AyDByT2LXU3rH+RHKtfE6w==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(1800799024)(82310400026)(23010399003)(36860700016)(22082099003)(18002099003)(261026140227099003)(10067099003)(261021121427099003)(261028144727099003)(261102123227099003)(261021123027099003)(261009223027099003)(261021135927099003)(261026121527099003)(261022105027099003)(261022075727099003)(261022115727099003)(261022113327099003)(6133799003)(5023799004)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	+kSm/mc96RDr+Tr/902wR8JWoAu7wraU3fLkaSfi9SvUnpHxGv7fl9LSep4sEFzOCkeNOBngoLok6mXTlwfJcvchpmO4xbHuM3ydIkKpFJrbpUqfrnQNaHQLbfNorVu3alh3nsK1LpyAbkS0G9ZmEHKIHLRmTq+kgDLlJmQnlYmGGLQfCVCuSr7lwh2/17qxHho38XC431R/Ho0J1WIlEoiihTbpkMYxgStRzS7LroseYhj8HmDHJzqehjqP+LkA5qu4C+ho2/Nw4VHdTdLKZNLpyiP+1mUdIu205lOBia8MwTjePalQ2/WQpN4qU1D+R76BrZcrbd5tdAyjSvCj2eQ2qQcjcSMKdcs6GbxbfkYIDeypO4IE3nAND5aus+raX6EXQAZX1QXk1llwNea0MxpHHTlsLPJpXhvW7yzP+4AND/DBA8Q3oN4bZLpMPUyk
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 05:54:14.6077
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 74dce950-ab5d-41bb-38c7-08df60b92ccb
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CH2PEPF000166BE.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4243
 
-On 12/22/2026 4:29 PM, Alexandre Rapaille via B4 Relay wrote:
-> From: Alexandre Rapaille <alexandre@rapaille.org>
+Hello Jose,
+
+On 12/22/2026 7:00 PM, Jose Noya wrote:
+> Hello AMD P-State and Linux power management maintainers,
 > 
-> On OSM, qcom_lmh_get_throttle_freq() returns the LMh limit. Without
-> throttling that is above the highest OPP: QCM2290 always reports
-> 2995200 kHz, with a maximum of 2016000.
+> Following up on my earlier report about the ASUS Per-Core Boost Clock
+> Limit settings appearing ineffective under Linux, I have a working
+> kernel-side proof of concept to share for review.
 > 
-> Report the lower of the limit and the requested frequency. This reads
-> freq_table, so set data->policy, used by the CPU clock, after it.
+> Hardware: Ryzen 9 9900X (Granite Ridge, two six-core CCDs), ASUS ROG
+> STRIX X870-F GAMING WIFI, BIOS 2503, AGESA 1.3.0.1d. The firmware
+> limits were configured as 5350 MHz on CCD0 and 5300 MHz on CCD1. A
+> global FMAX works on this same CPU under Linux at elevated
+> asynchronous eCLK, but the per-CCD/per-core BIOS limits are the
+> problematic case. My earlier Ryzen 5 9600X on the same board also
+> worked with a global boost override.
 > 
-> Fixes: c72cf0cb1d77 ("cpufreq: qcom-hw: Fix the frequency returned by cpufreq_driver->get()")
-> Signed-off-by: Alexandre Rapaille <alexandre@rapaille.org>
-> ---
-> Tested on Arduino UNO Q (QCM2290): the reported frequency matches all 9
-> OPPs. With lowered LMh thresholds and all CPUs busy it still drops, to
-> 1574400. EPSS is unchanged and untested.
+> The attached experimental patch was developed with AI assistance
+> against Debian's linux-source-7.3 version 7.3.9-1. It adds the opt-in
+> early parameter:
 > 
-> SDM712 reads the same 2995200:
-> https://lore.kernel.org/r/20261213223553.616046-1-gabin278@gmail.com
-> ---
->   drivers/cpufreq/qcom-cpufreq-hw.c | 17 +++++++++++++----
->   1 file changed, 13 insertions(+), 4 deletions(-)
-
-
-Could you please check whether your patch conflicts with the following
-tree?
-
-https://git.kernel.org/pub/scm/linux/kernel/git/vireshk/pm.git/log/?h=cpufreq/arm/linux-next:
-
-error: patch failed: drivers/cpufreq/qcom-cpufreq-hw.c:166
-error: drivers/cpufreq/qcom-cpufreq-hw.c: patch does not apply
-
-
-
+>     amd_pstate=active amd_cppc_boot_caps=156,155 initramfs_async=0
 > 
-> diff --git a/drivers/cpufreq/qcom-cpufreq-hw.c b/drivers/cpufreq/qcom-cpufreq-hw.c
-> index 2f731ec31774..d2aead3e1a40 100644
-> --- a/drivers/cpufreq/qcom-cpufreq-hw.c
-> +++ b/drivers/cpufreq/qcom-cpufreq-hw.c
-> @@ -166,16 +166,23 @@ static unsigned int qcom_cpufreq_get_freq(struct cpufreq_policy *policy)
->   static unsigned int __qcom_cpufreq_hw_get(struct cpufreq_policy *policy)
->   {
->   	struct qcom_cpufreq_data *data;
-> +	unsigned int freq;
->   
->   	if (!policy)
->   		return 0;
->   
->   	data = policy->driver_data;
->   
-> -	if (data->throttle_irq >= 0)
-> -		return qcom_lmh_get_throttle_freq(data) / HZ_PER_KHZ;
-> +	if (data->throttle_irq < 0)
-> +		return qcom_cpufreq_get_freq(policy);
-> +
-> +	freq = qcom_lmh_get_throttle_freq(data) / HZ_PER_KHZ;
-> +
-> +	/* The OSM vote is a limit, above the highest OPP when not throttled */
-> +	if (qcom_cpufreq.soc_data->reg_current_vote)
-> +		freq = min(freq, qcom_cpufreq_get_freq(policy));
-
-qcom_cpufreq_get_freq() only clamps the index to lut_max_entries - 1, so
-if firmware leaves perf_state past CPUFREQ_TABLE_END the first ->get()
-would return min(limit, 0) = 0 and cpufreq_online() would fail; would
-min_not_zero() be worth using here, or is a valid index always
-guaranteed at handoff?
-
->   
-> -	return qcom_cpufreq_get_freq(policy);
-> +	return freq;
->   }
->   
->   static unsigned int qcom_cpufreq_hw_get(unsigned int cpu)
-> @@ -572,7 +579,6 @@ static int qcom_cpufreq_hw_cpu_init(struct cpufreq_policy *policy)
->   
->   	policy->driver_data = data;
->   	policy->dvfs_possible_from_any_cpu = true;
-> -	data->policy = policy;
->   
->   	ret = qcom_cpufreq_hw_read_lut(cpu_dev, policy);
->   	if (ret) {
-> @@ -580,6 +586,9 @@ static int qcom_cpufreq_hw_cpu_init(struct cpufreq_policy *policy)
->   		return ret;
->   	}
->   
-> +	/* The CPU clock reads freq_table through this */
-> +	data->policy = policy;
-
-Is the data->policy move to avoid a NULL freq_table dereference from a
-concurrent clk_get_rate() during ->init()? If so, could you add those
-details to the changelog?
-
-> +
->   	ret = dev_pm_opp_get_opp_count(cpu_dev);
->   	if (ret <= 0) {
->   		dev_err(cpu_dev, "Failed to add OPPs\n");
+> The BSP applies its CPPC ceiling during early parameter parsing, the
+> APs apply theirs during CPU identification, and the MSR-based
+> amd-pstate driver retains those limits in its CPUFreq policies and
+> performance requests. The patch preserves preferred-core rankings and
+> does not change Curve Optimizer or SMU tuning settings. The values are
+> relative CPPC performance levels (not MHz), corresponding to nominal
+> CPUFreq maxima of 5320930 and 5286821 kHz on this machine.
 > 
+> I have now booted the patched kernel repeatedly at 104.1 MHz
+> asynchronous eCLK via GRUB, with no custom EFI CPPC programming or
+> initramfs wrapper, and am using it normally. The complete kernel and
+> 4224 modules built successfully, and checkpatch reported no errors or
+> warnings.
 
-Sashiko reported a memory ordering issue. Could you please check whether
-this patch increases the risk of hitting it?
+So overclocking + undervolting crashes but if you set a specific CPPC
+setting early in the boot, it runs fine - did I understand that right?
 
-https://sashiko.dev/#/patchset/20261222-cpufreq-lmh-limit-v1-1-d9702a795417%40rapaille.org
-
-> ---
-> base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
-> change-id: 20261222-cpufreq-lmh-limit-d15093a22f8d
+> Measured results:
+> - The kernel log records all 24 CPPC requests before the line 'Trying
+> to unpack rootfs image as initramfs...'.
+> - CPU MSR readback confirms CCD0: 12 threads at max_perf=156; CCD1: 12
+> threads at max_perf=155. CPPC is enabled on all threads and amd-pstate
+> remains active.
+> - Refined TSC calibration: 4580.365 MHz (104.1 MHz eCLK).
+> - stress-ng --cpu 24 --cpu-method matrixprod --timeout 15s
+> --metrics-brief --verify: 24 passing workers, 0 failures.
+> - CCD0 mean frequency 5527.1 MHz, maximum 5540.0 MHz, maximum
+> temperature 55.625 C.
+> - CCD1 mean frequency 5472.0 MHz, maximum 5483.7 MHz, maximum
+> temperature 50.125 C.
 > 
-> Best regards,
-> --
-> Alexandre Rapaille <alexandre@rapaille.org>
+> These are short functional measurements on a single system, rather
+> than a general stability certification. Synchronous initramfs
+> unpacking is still enabled for comparability with the prior EFI
+> experiment.
 > 
+> The attached RFC is a hardware-specific diagnostic prototype, not a
+> proposal to merge the exact implementation unchanged. The early
+> topology mapping and panic-on-verification-failure are deliberately
+> scoped to the tested platform, and the patch does not recover the
+> proprietary BIOS FMAX values. It has not yet been tested on vanilla
+> mainline or other processor models. I hope the result can help
+> identify an appropriate supported implementation, ideally honoring a
+> documented firmware-provided limit or otherwise providing an opt-in
+> early ceiling.
 > 
+> Would you be willing to review the approach and advise whether this
+> could be generalized upstream, or whether AMD's firmware exposes a
+> suitable interface for reading the BIOS per-core frequency ceilings? I
+> can provide the raw UEFI captures, CPPC MSR dumps and kernel logs if
+> helpful.
 
+So I'm reading that patch and it just looks like you are limiting the
+max_perf on CCD1 which means although you've booted with an overclock,
+you are requesting the firmware to not go pedal to the metal on the
+second CCD?
+
+I'm having a hard time understanding what is the end goal here? Is it
+you want to boot with a specific BIOS setting which otherwise crashes
+since the power budget is breached + bad things happen and you are
+trying to work around that by only letting a subset of CPUs go to the
+overclock limits and keeping others at a slightly lower frequency?
+
+That situation is insanely hard to codify generally in the driver and
+I'm pretty sure x86 folks would not like to fiddle around the CPPC
+settings like that so early into the boot.
 
 -- 
-Thx and BRs,
-Zhongqiu Han
+Thanks and Regards,
+Prateek
+
