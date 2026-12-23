@@ -1,56 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797997300;
-	b=skOfNNhYe8w+hBiBFmgHBB3+w6MaAI/lftraQqtalcXOfgvXdNg3DW4DSB/OA48xv6+p
-	 PhFGNX0pl3NSYf5See+FdvaHFfZqmv6WZYUlB1oGe+36Ia/laFjKvSz4/GPQvfgdH2m6s
-	 QLTeVmT9Pn0HggGMuXh3cidLnTxVuqZhlIcbjtQCtjf/2Oab9hzWWcQRsXBYv38drWijO
-	 NMM2wbwWjV5mNdZySpdeOSNowKEujQZPxYKGsVn45k/dwppVvhnnu/oqL2hWEkF8NwZW8
-	 KytDrVyZ3N7ZQtbHsJGfAfu5GrWHwWmsl0mozQkQzkGqiW3sYwn9j8WrWLpBCTmjPhA==
+	t=1797997316;
+	b=HfYAYRQIIBMvTmtkhegIEAUxnZVd/tJCYfKmBTx3wjlYhB6z7wE65xkopoiSD61xYsLy
+	 nu+vwd0MTyKEl8iVXiUrFSvBJEXYUBOCXENx2y7MaWQTKBFt731tihsXzUp8LM3+TwWnM
+	 OThqPcaRMTsZWFzmpDJVnuIIiDYLqDkIWW/ZgFiDXq99+6iCHjpcUkXf4H27J47FKZH7A
+	 ghDe5K0id0VfV5Ugvrk9RlWa/CuHL6Zf+m0QGtqcjOjinwKa5ygYtkCGZLl/v1fvV68Uv
+	 AOp9Qb/IMxQJ784g87r//jpfUoXSfO+yN1N18HKy91SjFjMfRF5CZSa/cDE1Npu9Qfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797997300;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797997316;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Dp8KxLKmlYsOb2yRju9X6AaaYxWW62SFcnEMNkVhNdY=;
-	b=ho8C7BJc89GObI6JYsCyLLEJrDu3vpb+UW5Erbx3s3tU3c0Y8oa2GF/1d/5Pcj3HYA7y
-	 U5s5H/ZUR5g6FUWjmk+kqezq1vD/pyJm8VzeGZ4IxAZsLPT26nxM41Y5sNEIY+nWXBXJt
-	 XyqaJZAlLG6GGi8m2e8/XMXGZ/6ZRb2019lM0/2VtovUnmLtYgRYVKS1jWt1yWmIm+uPN
-	 KcOMgkvahGOvscOtqvOgVTA5PxOksEbBliT3tMJqtq6O19ETEp9XPlFT27ntYx179LtW1
-	 /MWkV+aUe6jJHNnrksPrLBd2BCoH5Xx1bdTPifzKRAQiVWrfCAlPsH9p4WPG+8cG0SQ==
+	bh=a+aV1klxgfA9mkWMUw/tA74w+XyeQkGxCyjcKIhAqas=;
+	b=ObjYEliWqx6NcPVE4h7NeWW33O2QOxOtso7wZzAMqsSDO4xgm/VUfs5iqB6EGiqDxNuv
+	 FNSJ0alQofksZ6/VruxigjecLiVpVy+UtNaGmHrTbDrmZ21xeyXqgqXlxywfYTwgCp+Uw
+	 qjr+6+gUbb7Jtsrs15paJn9eimJlSxDBX0nRLUhzxGwBwA+bVKzcBBnnUNslFK2rbckC5
+	 s1bHnOztpQiybLTLA8F/O5pJc2CZBCdkEk6W8LJqytuRt9pqy//3yTSSRdz7Ot3zfrRRy
+	 jMMXj1Tu5OefZvjjEWvVqBKc3w7bQabP1Pi52Jm2WDz9YHxNd3ycdN2voI6IkU28Mww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jWazkgwl;
-	arc=none smtp.remote-ip=115.124.30.124
-Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=P5arSv2S;
+	arc=none smtp.remote-ip=115.124.30.100
+Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D3B8606A338
-	for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 03:41:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D3B8606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1FA5606A68B
+	for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 03:41:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1FA5606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jWazkgwl
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=P5arSv2S
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797997295; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=Dp8KxLKmlYsOb2yRju9X6AaaYxWW62SFcnEMNkVhNdY=;
-	b=jWazkgwl34adRYVWt3FLHd4KcEPKyrDMSsxOUW3D830xztH9GSczsCIUWDogzO+Q94gCp9w2V+ikiUMWxzdQ59sspe2fRslMVTwJN3oLE7Zc5U04ezVjW+Izx4H5NtDC0fTey9abvUQm6y3L6laGaJBWTDKWFNY81FnZeqqlb5A=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R871e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065140142;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=5;SR=0;TI=SMTPD_---0XICTXQ6_1797997293;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XICTXQ6_1797997293 cluster:ay36)
+	t=1797997307; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=a+aV1klxgfA9mkWMUw/tA74w+XyeQkGxCyjcKIhAqas=;
+	b=P5arSv2Sa2+JGMvRVHySlsqiKVsVsKnSDj0+KfZoZ9QEqZm4BKuBLSDBo5hNRWHd9qkuSYcHGRpGSfMLeqzpH7GJBD/CpkdgqjN4Fj8IT34F9DqOERD/vvz4fnLgHbwXQKskkRvgVjpb4KGYIlsP2O2NWFcXQsCFvm8HF2a5oRQ=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R161e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068157011;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XICkW49_1797997306;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XICkW49_1797997306 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 11:41:34 +0800
+          Wed, 23 Dec 2026 11:41:47 +0800
 From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 To: rafael@kernel.org,
 	viresh.kumar@linaro.org
-Cc: linux-pm@vger.kernel.org,
-	ananthu.cv@oss.qualcomm.com,
+Cc: zhanjie9@hisilicon.com,
+	zhenglifeng1@huawei.com,
+	christian.loehle@arm.com,
+	sumitg@nvidia.com,
+	linux-pm@vger.kernel.org,
 	jiangtianfeng@linux.alibaba.com
-Subject: [RFC PATCH] cpufreq: Handle tables with only boost frequencies
-Date: Wed, 23 Dec 2026 11:41:30 +0800
-Message-ID: <20261223034130.256811-1-jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH] cpufreq: CPPC: Harden autonomous mode rollback
+Date: Wed, 23 Dec 2026 11:41:44 +0800
+Message-ID: <20261223034144.256953-1-jiangtianfeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
@@ -63,98 +66,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-cpufreq_frequency_table_cpuinfo() skips boost entries when boost is
-disabled.  If every valid entry is a boost frequency, min_freq remains ~0,
-max_freq remains 0 and the helper returns -EINVAL.
+Restoring the previous autonomous mode can itself fail after a bounds
+update error. The existing rollback ignores that reverse callback failure
+and always caches the old mode, which can diverge from the actual hardware
+state.
 
-A fresh policy starts with its local boost flag clear and validates the
-table before the final boost synchronization.  Normal fresh online of an
-all-boost table therefore fails before QoS initialization even when global
-boost is enabled.
+Check the reverse callback, warn when it fails and read the actual mode
+back. If the readback also fails, retain the requested mode as the
+best-effort cached state. Preserve the original bounds error and the
+previous min/max limits. This does not claim transactional recovery of the
+hardware state.
 
-If an enabled all-boost policy is nevertheless constructed, a dynamic
-disable also exposes inconsistent rollback: policy_set_boost() restores
-policy->boost_enabled after the error, but the cpuinfo range written by the
-failed helper is not restored.  The policy can therefore remain
-boost-enabled with cpuinfo.min_freq set to ~0.  This dynamic state issue
-currently has synthetic-state evidence; normal fresh online fails earlier.
+Qoder, an AI coding assistant, helped analyze the rollback and develop the
+fault-injection coverage.
 
-Track the minimum and maximum across all valid entries and use them only if
-boost filtering removed every valid entry.  Empty and all-invalid tables
-still fail, and mixed tables do not use the fallback.
-
-This is an RFC because the disable semantics for an all-boost table need
-confirmation.  Keeping the full range makes disable succeed, but does not
-impose a lower non-boost QoS ceiling when no such entry exists.  If such a
-table should instead be rejected, the error path must preserve the previous
-cpuinfo/policy/QoS state rather than adopting this fallback.
-
-The pending boost series linked below independently uses the full-table
-maximum for its all-boost QoS fallback.  That fallback is after set_boost
-and therefore does not itself avoid the earlier generic SW helper error.
-This patch does not implement the series' separate max_base_freq handling
-for mixed tables.
-
-The OPP DT binding does not require a non-turbo entry, and SCMI marks OPPs
-above the reported sustained frequency as turbo, so this input is
-constructible through production code.  No specific real platform with an
-all-boost table has been confirmed.
-
-A real fake-driver A/B confirmed that base fresh online fails for both
-global boost settings, while this patch lets it succeed.  Local/global
-disable and re-enable also succeeded, but disable left the QoS ceiling and
-an actual 4000000 kHz target unchanged.  The original fresh-online failure
-left no active policy or QoS request behind.
-
-The v3-only arm still returned -ENODEV for fresh all-boost online, while
-the combined arm passed all 39 checks.  Both v3-containing arms lowered
-mixed-table QoS/policy/target from 3000000 to 2000000 kHz on disable and
-restored them directly on re-enable; cpuinfo.max_freq remained 3000000 kHz.
-No real hardware frequency, power or headroom effect is claimed.
-
-Link: https://lore.kernel.org/all/20260929-schedutil-boost-frequency-handling-v3-2-68de169498c7@oss.qualcomm.com/
 Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 ---
- drivers/cpufreq/freq_table.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+Validation:
+- Direct-production store_auto_select() A/B harness: the base reproduced
+  stale cached mode in two reverse-failure cases; the patched function
+  passed all six scenarios, including reverse restore failure, readback
+  failure, actual disabled state, restore success and initial errors.
+- ARM64 W=1 drivers/cpufreq/cppc_cpufreq.o build passed.
+- No real hardware autonomous-mode transition or power effect was tested.
 
-diff --git a/drivers/cpufreq/freq_table.c b/drivers/cpufreq/freq_table.c
-index ea994647abc8..33d8f596852c 100644
---- a/drivers/cpufreq/freq_table.c
-+++ b/drivers/cpufreq/freq_table.c
-@@ -32,12 +32,19 @@ int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy)
- {
- 	struct cpufreq_frequency_table *pos, *table = policy->freq_table;
- 	unsigned int min_freq = ~0;
-+	unsigned int min_table_freq = ~0;
-+	unsigned int max_table_freq = 0;
- 	unsigned int max_freq = 0;
- 	unsigned int freq, i;
+ drivers/cpufreq/cppc_cpufreq.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/cpufreq/cppc_cpufreq.c b/drivers/cpufreq/cppc_cpufreq.c
+index b2af24ae5008..fc8ae6728e64 100644
+--- a/drivers/cpufreq/cppc_cpufreq.c
++++ b/drivers/cpufreq/cppc_cpufreq.c
+@@ -933,10 +933,22 @@ static ssize_t store_auto_select(struct cpufreq_policy *policy,
  
- 	cpufreq_for_each_valid_entry_idx(pos, table, i) {
- 		freq = pos->frequency;
- 
-+		if (freq < min_table_freq)
-+			min_table_freq = freq;
-+		if (freq > max_table_freq)
-+			max_table_freq = freq;
+ 		ret = cppc_set_perf(policy->cpu, &cpu_data->perf_ctrls);
+ 		if (ret) {
++			bool actual_auto_sel;
++			int restore_ret;
 +
- 		if ((!cpufreq_boost_enabled() || !policy->boost_enabled)
- 		    && (pos->flags & CPUFREQ_BOOST_FREQ))
- 			continue;
-@@ -49,6 +56,12 @@ int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy)
- 			max_freq = freq;
+ 			cpu_data->perf_ctrls.min_perf = old_min_perf;
+ 			cpu_data->perf_ctrls.max_perf = old_max_perf;
+-			cppc_set_auto_sel(policy->cpu, old_auto_sel);
+-			cpu_data->perf_ctrls.auto_sel = old_auto_sel;
++			restore_ret = cppc_set_auto_sel(policy->cpu, old_auto_sel);
++			if (restore_ret) {
++				pr_warn_ratelimited("Failed to restore autonomous selection on CPU%u: %d\n",
++						    policy->cpu, restore_ret);
++				if (!cppc_get_auto_sel(policy->cpu, &actual_auto_sel))
++					cpu_data->perf_ctrls.auto_sel = actual_auto_sel;
++				else
++					cpu_data->perf_ctrls.auto_sel = val;
++			} else {
++				cpu_data->perf_ctrls.auto_sel = old_auto_sel;
++			}
+ 			return ret;
+ 		}
  	}
- 
-+	/* A disabled all-boost table still needs a valid frequency range. */
-+	if (min_freq == ~0) {
-+		min_freq = min_table_freq;
-+		max_freq = max_table_freq;
-+	}
-+
- 	policy->cpuinfo.min_freq = min_freq;
- 	/*
- 	 * If the driver has set its own cpuinfo.max_freq above max_freq, leave
 -- 
 2.47.3
 
