@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797985148;
-	b=rKcaW3EN2zgrCro/Vfz8nTm+E4M76DV82eBNWIIJ1xavJLubkLSFZm4Afd2Lf4dvmsBB
-	 XXXGLmMHZrJqzSZOvdFYXRXGO0N/chac4RjOhhcD8qY/yXTOKPFN+ie7cvmDZ/brLcYtl
-	 lMO7jKewwvrnUbce+gEEhiC+z3gLBEVsx0X646G+OADWA7Rb0XCH51UVJrwRwjb5xp8Ju
-	 bIS+ysK1CJTpGmKZuQ+BHqWLRVQWFGR8qL3ao4DnZX4XsAb2Gr4MGbI/k+eDQteg+5+ef
-	 i/cuNrwLwOPLWbv37PNZtd/Vnz3q2d6bw5giNyX91A2dRNGoDlGG2IqORIltOPu5MIg==
+	b=m0n5zeKqLNOcsN2VjeXvVu0oHwfvcdVGkMlze11uF3F3MrbkgRElmQcn7Hp3NPeWTKgI
+	 J28HQEEhTvYQXy+fkQyFY29ALMlJEDpy0NedOKQbCByLXIHtYT14NEOmN2dkLcZe4v3hT
+	 Lr8kC05qMZygDUUAnoWZq5SXcWCRq1sKACaMVY37SX/59/x45k2gKjiLFatn4eba37oxn
+	 hTQeTjAJw4Cmq9+8t1WaDbMZifpGBlCE8LVS+s+fy0NpcKFGE6yeEtcEHd8sklw6LD1OE
+	 mKeXfUg6d5Pus+D2GLXRonUgyvcd61xRfRshLej8K2z6boaRmK40diGX/N9JINYEfMA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797985148;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+fMKcOJHWCPC/2cFNooYs7Jo1A3CxJFNYxXi6xjG5cg=;
-	b=fQbb7U5HT3SmhOKajvCAoTYiKAGjz0WGxNnfKEfbLLJuHseLnFIHiRVV1b3mcL/qh2Vf
-	 fMPax1zWx4VZffkC946oPPTrrxmc+dB8qfr+U3tQJ3hP4j6x+lneCtfAUFVKckDQOPGyS
-	 KHNP7DPabxyiZfQy6BzmBTLCwycNZXhBeAOdPDkpgWIlyw0k1mWRjyESm1A8EFMOAwKBp
-	 DdtS5WCJjl/lycLDYFO5c753NUT9Tf2UaeH8t1iJy8tYDAgRMbMbDeRdeaJdGiO/Ppqhm
-	 e6GJuPOtQey3xKb8h/Fk+NKnKR7QdC6UCoEJtgAoN5w1rk+/SG8jhxIib6MRLLuYXUw==
+	bh=WAseWU0zcF4UY3g6Xj3zbjo1TQTz6IKgiBl7mUgxQZQ=;
+	b=DJhjPCbgffFCykBy/aTnklcqvjoWuFG3yVqiqJKVDVnh9lynmpsV3h/SZiGkzz7hapzV
+	 rnXvgWPnyquVEUAXS00BElZYgzbeJ3AgkkSpy8ELTBu/AGCdn+K3BXQU0lbgytz0GnmIW
+	 OZZDG9AObU5PASr3YXJCCOF5A6fRf8pFhWDoxq/JSiehDO1EVYk4roxpS2e06c1QLy28k
+	 tKqs8QM/mpeqSMWdb5aBFJ2Ezm/cXKvCps4eWYFetdf4GXjiTuJuHaZXOzsI/xw10dp6u
+	 NPWpXuqYHT1j/zHhRSeoQY2/XK7t44gg4kUdhZJjcHWZ/Tt2gaAABjFgCBKeCEKfXNw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQ443F7V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EY3QYgmG;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CB2E606A333;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4605606A334;
 	Wed, 23 Dec 2026 00:19:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQ443F7V
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EY3QYgmG
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797985148;
-	b=JG+k6XY2D7lNqF3DcxzEgpkH3huT/1gcmWIoUrCRKJipvyQ6w5Iid9RZha9UpE3UMQde
-	 0EhRuON+jsi2QAkEXEETfMQNGNVA29s0u/cSg+3UPqxgw0IXpnaIC5kmj0+QOGcBH1pkT
-	 VzD/JxIBipfm5RwdusMkHgS8VumUCbOHo0srPL2vS6kh4bxSrylFntcrhl2YTE+Vr61ps
-	 54Xi+bigiZCgF3eXGNfsc6qBTpvtObknZbpeOEbC1mK3FIitBmNT0v30cLklNKeQ+bKzU
-	 IeZcl9vwkbEwXHX9WcK7gy9SzdB9/gI5Gi1SQMOMKpN7awHwTdReJQ5gZi7Y6eC16/g==
+	b=SrW5IsVTWiAXS9bNnA2GR0J5PDhH7LfRdRgBm0xQN+USUEgtwfPtRT5Y/a+qMDgKGfPB
+	 /0IOqAACqnr7RRJQn/L7XltAe4UdNDw3e8M8MRyLxMtJZkj/jfQqgoJLMPthabmhrSyKW
+	 E2qBXuuseHNkn+TpalsCk5ewB62KXLtFr5ebANMDqoWhKFgnpNEkexFzWgspm70JTOuH9
+	 pfl/HEexD7Nl4mbmS5X+Lm2sUMYPknmR4U+zvRl5wvOqSlu8jD7476XEb2IuOYcdRI0Rf
+	 G731S+bdKnqmI5WaJF+vHtJyoYpgeYN0kQnM3MbYRCCz510iG8bTJiaED0xB4Sgi/tA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797985148;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+fMKcOJHWCPC/2cFNooYs7Jo1A3CxJFNYxXi6xjG5cg=;
-	b=L6fV20Odgeouyk5R6kBeE3bf+ki9pz9aJZomXVsAXn27XTHvPJN/7iQor0v6PO86UYf+
-	 ru7n+/kxciZHE2EUkftWiXKy+NTU4dIf+BDfT8lwPREYWYh3SVMprtzVrGw4c9MIxYiSE
-	 4l+Ud48ssJkCljSfPvofqu1U4aPcYX1v7muSy27Z1v+Nx4XaVM74OmlGj8PGEnoJk4uSY
-	 gSd1D3VxbCfg4iocFw0sTwoHr6GUQvUzyjatQTvISM4GgXFI3uRPRjb5K0QfivbkzefsD
-	 BW9NlRAUDz6z4pkwdVnq29KIhtqgg17E+TZj3vyuPA9gt8u2jiUmcmdBLKEylagXIlw==
+	bh=WAseWU0zcF4UY3g6Xj3zbjo1TQTz6IKgiBl7mUgxQZQ=;
+	b=vDoTW5qNQKPkOfmSsZaybsDpdvX8bPB2kucRZegoU+sxwuwzKj8NDLjdN0Sqeh5sp2xr
+	 GETa5R3ukvr0afEbxt+/Q1/fX+nBzE/WyaZQPs1MfyxOUod1PtmLAX+7RrNtpZoKulOKk
+	 tYvuBbpKbzIILWZGgzMm8ClbvTCNjxfKYb8tAqiAOzqy46LVf2POOpaib7uokav9Crkv4
+	 3pEVRn1VFXbRZpXeQRAjO6Ka58CBQbmBRk3ewc8gJRd/kWFO6eFWE027RxBzr+/shsYDG
+	 s6dAaf8BFhnCsSvykdrx+xZGYPWEf3MYL2LeGqo7DT6vvFxwWBsZqkUbwuzP3/NTndA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8BE0E1F000D9;
+	by smtp.kernel.org (Postfix) with ESMTPS id CCD251F000DB;
 	Wed, 23 Dec 2026 00:19:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797985148;
-	bh=+fMKcOJHWCPC/2cFNooYs7Jo1A3CxJFNYxXi6xjG5cg=;
+	bh=WAseWU0zcF4UY3g6Xj3zbjo1TQTz6IKgiBl7mUgxQZQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CQ443F7VA2uX8HFXOvQIjqX367V6cz7aCy9P50eBpNuOcVqrXoc73A3Vtmyp1qKXC
-	 IA/QDqyn2Uy88sLlRjdWLbvuipdAEkp5MXOXgH+Up5O7gF5puJSOV+4ZDyHQF/gR80
-	 YkSMSKi8A7fa/5u7qUcRW3vCC3wDZDxkW+DfB5F6BM8ToCAHmmRAJGmcq990zGjYny
-	 uenA1nhgsK/Apvb7z52/BsqBcoOZoM4UaViKFVejSDohEMgkjXBS/GN6m3sCdh+mnl
-	 xrmR2gZu+BMY+DlzJhuOsoKBN1q5scBWK51be4sKxFP3y9CX0WvExBW6UrTdguiYyk
-	 JfaSI03ULy6gg==
+	b=EY3QYgmGLKT0Hsy2w58c2WaPjmresgIZ1Pigzj0vDl4Hr+bHxKVncMXLmR8hhsBkM
+	 TN+blqaYKKDuqVpHgxJ3i9Dgnl29GDWOALbcGxV8oKLDqxq1qxm1Qsoh0FJ68CHrzF
+	 Cr/3piYMEuiQ3nnbCMZWoY3IWm5wgTD6x1UY4c8In7DS7s7boxS1wyalSDJBg/nh7P
+	 pLZ5SySrEKoT9j3JCerAKgvjqlvgqCpAoE247TfXmuNIVb2r5rEy6vqdB4nUsyM1+2
+	 lQSr3b5vu1D4RU88+Bm3qHZNPWwbE+ZsGs9T4tYY49yeFK26X7otbuS4Z/LcgeKT2h
+	 aDRl/OmL7k3YQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1620B56C48;
+	by lkml.kernel.org (Postfix) with ESMTP id 5749E56C4C;
 	Wed, 23 Dec 2026 00:19:07 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Wed, 23 Dec 2026 02:18:56 +0200
-Subject: [PATCH 02/14] cpufreq: qcom-cpufreq-hw: report the applied
- frequency on OSM platforms
+Date: Wed, 23 Dec 2026 02:18:57 +0200
+Subject: [PATCH 03/14] cpufreq: qcom-cpufreq-hw: report the GPLL0 row at
+ its real frequency
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-qcom-cpufreq-hw-fixes-v1-2-5ac11efbcc23@oss.qualcomm.com>
+Message-Id: <20261223-qcom-cpufreq-hw-fixes-v1-3-5ac11efbcc23@oss.qualcomm.com>
 References: <20261223-qcom-cpufreq-hw-fixes-v1-0-5ac11efbcc23@oss.qualcomm.com>
 In-Reply-To: <20261223-qcom-cpufreq-hw-fixes-v1-0-5ac11efbcc23@oss.qualcomm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, 
@@ -98,16 +98,16 @@ To: "Rafael J. Wysocki" <rafael@kernel.org>,
 Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, 
  devicetree@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3915;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1992;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=im/H0zhUhd17mHRyB1c2JJFiWrtmmgFe4+PSueHtzXo=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrKxNxnM2arZN2HXUY5wrR5h+Ex5DzjTKC9ZA1T
- UX2KVRoaNqJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCaysTcQAKCRCLPIo+Aiko
- 1U4CB/0TaFBhWsXuEQj+vv7y/zqYiYpGCLhE5nvMY4cNmE62MJO5X7Gmaxd2WoVFsAZ+Pui/UKk
- P6BJYqqCt1LUycm7rzb+mGfrD2PIjb6Wh+JZWxEvg83UzAVPqsEAgKAj2GIG5SbblKzYAch+BJ8
- C7hzByATCmlKyZwlzlYbLdBYSPTlYykvSF8rx91Ag4/dXw7hZtw5THgZHlRPUQhmPwtQ+06e5f6
- 1exJlEpuu9YDnS8NnBV/TFiocVxWafIzKnf1ZBj1AJkMmRmygMJ7bGDlzHvuZQhXBtf8pnKNR2W
- 6w4X7jY3pjOcX61kqytMbVEBOzycUkHeOTzYI9ASOoTZbvX9
+ bh=x/tzkbwuK7mzBLJcWBH/PIrb3N7/hOPKYsrLt0J4jyo=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrKxNy12884epwTZN5mJGxlSZb20nfOGwZtuYZ3
+ HvpTznpOi+JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCaysTcgAKCRCLPIo+Aiko
+ 1c4xCACygCdIiMNCNal8NQXQkfFJUPgceKGavqQXVFhpKLSvDF0E3ClnTIn6OSwc7nmFbRrHIbk
+ p+8hBOkgvTjhTzO/IfglDNyD53p2WWr0LISeBODAKO0zL/eI0sSb3PQWVCxcBNfxz31J+2dLtzD
+ ziYrsybLl5aSR9f6PuD9Dk6mhthS8J76M6SBfGF5vGTMr4TETdg9SXBml7Nf63hHwiDdXuyutfP
+ xQ8DFp9suep7Fez8yENv13jcHyWoR+SlNHEHmUiBjlP7fLP/dNK1Qo0fU8N/JyJLsp0cETaFTiA
+ E3YeecY02IbP3Z9u+5tlksJX4nwTZGzNYbQSjwD/PWEKjrT1
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -118,110 +118,60 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-On OSM platforms with an LMh interrupt, such as Qualcomm SDM845 and
-QCM2290, cpufreq_driver->get() returns the frequency from register
-0x704. That register holds the LMh frequency limit rather than the
-frequency the cluster runs at: it reads 2995.2 MHz whenever the cluster
-is not throttled, whatever cpufreq has requested, so cpuinfo_cur_freq
-reports a frequency the CPU never runs at.
+The lowest LUT row of some clusters is sourced from GPLL0 rather than
+the cluster PLL; the driver lists it at the GPLL0 rate, 300 MHz. The
+hardware reports the row's L value (15) in the domain state register,
+which the driver converts to 288 MHz. With the cluster at 300 MHz,
+cpuinfo_cur_freq reads 288000 on Qualcomm SM8250, SM8350 and SC7280, a
+frequency missing from the table, and cpufreq considers itself out of
+sync.
 
-Bits 23:16 of register 0x700 hold the L value OSM applies: the request,
-capped by the active limits. On SDM845, QCM2290 and SM8150 it follows
-the requested frequency and the LMh throttling. Report it instead. Keep
-using the limit for the HW pressure, as it describes the capacity
-available regardless of the current request.
+Remember the L value of the GPLL0 row while parsing the LUT and report
+the GPLL0 rate when the hardware reports that L value.
 
 Fixes: c72cf0cb1d77 ("cpufreq: qcom-hw: Fix the frequency returned by cpufreq_driver->get()")
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/cpufreq/qcom-cpufreq-hw.c | 26 +++++++++++++++++++++-----
- 1 file changed, 21 insertions(+), 5 deletions(-)
+ drivers/cpufreq/qcom-cpufreq-hw.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/cpufreq/qcom-cpufreq-hw.c b/drivers/cpufreq/qcom-cpufreq-hw.c
-index 8c9e5017278d..a93277b89836 100644
+index a93277b89836..8c060c5e8f88 100644
 --- a/drivers/cpufreq/qcom-cpufreq-hw.c
 +++ b/drivers/cpufreq/qcom-cpufreq-hw.c
-@@ -43,6 +43,7 @@ struct qcom_cpufreq_soc_data {
- 	u32 reg_perf_state;
- 	u32 lut_max_entries;
- 	u8 lut_row_size;
-+	u8 domain_state_lval_shift;
+@@ -62,6 +62,7 @@ struct qcom_cpufreq_data {
+ 	struct clk_hw cpu_clk;
+ 
+ 	bool per_core_dcvs;
++	u8 alt_lval;
  };
  
- struct qcom_cpufreq_data {
-@@ -132,16 +133,27 @@ static int qcom_cpufreq_hw_target_index(struct cpufreq_policy *policy,
- 	return 0;
+ static struct {
+@@ -141,6 +142,9 @@ static unsigned long qcom_cpufreq_get_domain_state_freq(struct qcom_cpufreq_data
+ 	lval = readl_relaxed(data->base + soc_data->reg_domain_state);
+ 	lval = (lval >> soc_data->domain_state_lval_shift) & LUT_L_VAL;
+ 
++	if (data->alt_lval && lval == data->alt_lval)
++		return cpu_hw_rate;
++
+ 	return lval * xo_rate;
  }
  
-+static unsigned long qcom_cpufreq_get_domain_state_freq(struct qcom_cpufreq_data *data)
-+{
-+	const struct qcom_cpufreq_soc_data *soc_data = qcom_cpufreq.soc_data;
-+	unsigned int lval;
-+
-+	lval = readl_relaxed(data->base + soc_data->reg_domain_state);
-+	lval = (lval >> soc_data->domain_state_lval_shift) & LUT_L_VAL;
-+
-+	return lval * xo_rate;
-+}
-+
- static unsigned long qcom_lmh_get_throttle_freq(struct qcom_cpufreq_data *data)
- {
- 	unsigned int lval;
+@@ -261,10 +265,12 @@ static int qcom_cpufreq_hw_read_lut(struct device *cpu_dev,
+ 				      i * soc_data->lut_row_size);
+ 		volt = FIELD_GET(LUT_VOLT, data) * 1000;
  
--	if (qcom_cpufreq.soc_data->reg_current_vote)
-+	if (qcom_cpufreq.soc_data->reg_current_vote) {
- 		lval = readl_relaxed(data->base + qcom_cpufreq.soc_data->reg_current_vote) & 0x3ff;
--	else
--		lval = readl_relaxed(data->base + qcom_cpufreq.soc_data->reg_domain_state) & 0xff;
-+		return lval * xo_rate;
-+	}
+-		if (src)
++		if (src) {
+ 			freq = xo_rate * lval / 1000;
+-		else
++		} else {
+ 			freq = cpu_hw_rate / 1000;
++			drv_data->alt_lval = lval;
++		}
  
--	return lval * xo_rate;
-+	return qcom_cpufreq_get_domain_state_freq(data);
- }
- 
- /* Get the frequency requested by the cpufreq core for the CPU */
-@@ -173,7 +185,7 @@ static unsigned int __qcom_cpufreq_hw_get(struct cpufreq_policy *policy)
- 	data = policy->driver_data;
- 
- 	if (data->throttle_irq >= 0)
--		return qcom_lmh_get_throttle_freq(data) / HZ_PER_KHZ;
-+		return qcom_cpufreq_get_domain_state_freq(data) / HZ_PER_KHZ;
- 
- 	return qcom_cpufreq_get_freq(policy);
- }
-@@ -405,6 +417,7 @@ static irqreturn_t qcom_lmh_dcvs_handle_irq(int irq, void *data)
- 
- static const struct qcom_cpufreq_soc_data qcom_soc_data = {
- 	.reg_enable = 0x0,
-+	.reg_domain_state = 0x700,
- 	.reg_dcvs_ctrl = 0xbc,
- 	.reg_freq_lut = 0x110,
- 	.reg_volt_lut = 0x114,
-@@ -412,6 +425,7 @@ static const struct qcom_cpufreq_soc_data qcom_soc_data = {
- 	.reg_perf_state = 0x920,
- 	.lut_row_size = 32,
- 	.lut_max_entries = LUT_MAX_ENTRIES,
-+	.domain_state_lval_shift = 16,
- };
- 
- static const struct qcom_cpufreq_soc_data epss_soc_data = {
-@@ -424,6 +438,7 @@ static const struct qcom_cpufreq_soc_data epss_soc_data = {
- 	.reg_perf_state = 0x320,
- 	.lut_row_size = 4,
- 	.lut_max_entries = LUT_MAX_ENTRIES,
-+	.domain_state_lval_shift = 0,
- };
- 
- static const struct qcom_cpufreq_soc_data shikra_epss_soc_data = {
-@@ -436,6 +451,7 @@ static const struct qcom_cpufreq_soc_data shikra_epss_soc_data = {
- 	.reg_perf_state = 0x320,
- 	.lut_row_size = 4,
- 	.lut_max_entries = 12,
-+	.domain_state_lval_shift = 0,
- };
- 
- static const struct of_device_id qcom_cpufreq_hw_match[] = {
+ 		if (freq != prev_freq && core_count != LUT_TURBO_IND) {
+ 			if (!qcom_cpufreq_update_opp(cpu_dev, freq, volt)) {
 
 -- 
 2.47.3
