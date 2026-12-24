@@ -1,69 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=87.98.182.191
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798119069;
-	b=vOqbMAmEJBJb/rpAdFZBtuFFXEWWWPeh8j/C5Jm7WqRFPwspku04XzxORZH3XPxj7x6w
-	 yQtzfd2kMQJ1BEja74VfmiJS1IJcwPZSdjAXJq/LPe/sSS2dpTDHQixdReMuqy3duOjt0
-	 Eeu7U/qqwk3+D/1JhhEiCvW3Ipt+LbpA5MLagif/UOD2s3BxZ1uHObAPLGOJL7D7be8k+
-	 DEwGm9fuwhKqRsr+pxWyaNCnPNhtXF3E/TNbjYyGE8t/G8eelRwlLehwT8I/f2+vY3sFY
-	 QP7AeDJ3ZH6U3JWLrFew71pXq77h3dtYE4uY6X377qVFwTjaIkK83Kqv13woQ0VEbcg==
+	t=1798128503;
+	b=JtL32rAGFN2PIyQGbUm9rf18mE4k41AHRPpYdeySyFJW9GwpWEZwZ0T1K7jTTFx1day1
+	 Ghn4KFgCQoJgrIdJLCiwlpaFXOn08Vc+iphkGYmzcxrZLvzOTvE0e25baFeb0xmI5XPu6
+	 SdXYEcpS2WFcVXUSXYf9XtgOc0tsM5bgtMurvOqh3aNhsJeEvdDKxT3SfeNUheUcGqGXH
+	 svPhQVPKKfSLbrLzdh1Q2tr4fovMEBo5Yt9/78VNwPZhJ6rPiBmUcuQtaMI4QXzBkujks
+	 Sq91ORsyZb1aOkdIb8JU8B14jNYBWnjvkkf/lRgVfzEYoOI0tu2Tz2O0gvGCVOLTr2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798119069;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=R/hmkKMFm0VvhPOabQECdokDI2soXMPV8R5PV4amng0=;
-	b=sWudx/cVdgrfFi753a4e8OS8wJhHRgEdRzJ8HMa3jptfRyNQl8iuOuDvNNjYB7MEsrNb
-	 EBkdskIb/7C7kbiIlWtSiz51cywQnz3yc6GBDq9Zl9yGC/9wsGDxf0YBg9R+jN5LeGQvy
-	 bRSX9ZSextw+u6Cn0TIkippvXcQUZed7klGfD9D8nnhMxg/jRsIbe0kV5fnRtyv/9tf8Q
-	 AMLtgQ+3w/X6af0k6aAG5vvPuwuupumU+yPDMVfQ/sQTTmETu8/95GQH2g39czWtgTHYj
-	 togHFNLCwUnzPrU+FcDlO576vV6GTVVDiYagDqmWnZGdmvxbSVwLHRA9u3Rq+cbcuKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798128503;
+	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:Message-ID:
+	 Date:MIME-Version:User-Agent:Content-Language:To:From:Subject:Cc:
+	 Content-Type:Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
+	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
+	bh=pXmcFNRshcwVI/kYw9MB2tAvfZ6n3hF14rGYWdciJqw=;
+	b=bKVm7BH2am+jgPJ4rjCNTxwrNg1gTP+f274esuNoYhDvVHlsYQ2Xlp/XHeWt9GCmX7bC
+	 XgpqOBHDrGtmZ/v8yxHvEyZaxwiKqLC0zMMDb3SAHHO1f25voBT7er+OuDN7Q7lqJDKbT
+	 IXMuODdLP0zdUIBPESPS2plcFoez5UkHaxEc64zZGfDfckiRXiPFo2CX8zHG8XKLku9Nf
+	 oyiGFlwtRvc+lgbL4rC7ufivhNiNoB4Y6u+mHHD97aEvnB9iY0tU4CTIOgkK2YoE9QKem
+	 fdcgKBej7C6m1b4l05s7Rp8cP62aoNRz5fdTK4JD79IxvZOzgv7WMGEKes9lHjHQiMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZahTwxZi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=jcenatus.net;
+	spf=pass smtp.mailfrom=jcenatus.net;
+	dkim=pass header.d=jcenatus.net header.i=@jcenatus.net header.a=rsa-sha256 header.s=ovhmo3202708-selector1 header.b=r7QUa+Zn;
+	arc=none smtp.remote-ip=87.98.182.191
+Received: from 13.mo583.mail-out.ovh.net (13.mo583.mail-out.ovh.net [87.98.182.191])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF480606A31A;
-	Thu, 24 Dec 2026 13:31:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B3E606A31F
+	for <linux-pm@vger.kernel.org>; Thu, 24 Dec 2026 16:08:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2B3E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jcenatus.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jcenatus.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZahTwxZi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5449D1F000D9;
-	Thu, 24 Dec 2026 13:31:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798119069;
-	bh=R/hmkKMFm0VvhPOabQECdokDI2soXMPV8R5PV4amng0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ZahTwxZiOL766bboyijjPdX+7LhV/Mokd9K4sMoDgP16BZcr9XCM6DcZ3d3scGRyf
-	 wsynmUBrTHqhx17ZJdRVRtYuONPfjDjmRF3/d0yPrwPffNaimKZo67DWdHKZ5E5wt2
-	 yFQtaZIADboMBW4E9SPZCpKiiSn/OFrDzU9mH82277T4lQcn851Vh/Ik7ivjH3XM+f
-	 wXvzweyhqO53wmmRl3Y3JrHUeboEntdPpfiG5epdpHSamL+R3kx6kbVJEYh34FHY/C
-	 hdephK7CYuFDDAaaK50dBXXhbAk+2QEbPlPbilxCuupbzS57AVMdWUmXG3ARAy641t
-	 1x3bfT/bE8JaA==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xgiuR-0000000FCVW-1y0f;
-	Thu, 24 Dec 2026 13:31:07 +0000
-Date: Thu, 24 Dec 2026 13:33:02 +0000
-Message-ID: <87qzf6n6r5.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Zhu Ling <zhuling2709@phytium.com.cn>
-Cc: Thomas Gleixner <tglx@kernel.org>,
-	Radu Rendec <radu@rendec.net>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/1] irqchip/gic-v3: Preserve SPI state across hibernation
-In-Reply-To: <20261224112233.10625-1-zhuling2709@phytium.com.cn>
-References: <20261024144720.113165-1-zhuling2709@phytium.com.cn>
-	<20261224112233.10625-1-zhuling2709@phytium.com.cn>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (2048-bit key, unprotected) header.d=jcenatus.net header.i=@jcenatus.net header.a=rsa-sha256 header.s=ovhmo3202708-selector1 header.b=r7QUa+Zn
+Received: from director4.ghost.mail-out.ovh.net (unknown [10.109.249.19])
+	by mo583.mail-out.ovh.net (Postfix) with ESMTP id 4jwDL53TV1z604x
+	for <linux-pm@vger.kernel.org>; Thu, 24 Dec 2026 16:08:13 +0000 (UTC)
+Received: from ghost-submission-7d56dd4568-kdsz9 (unknown [10.110.54.131])
+	by director4.ghost.mail-out.ovh.net (Postfix) with ESMTPS id A18EFC22B4;
+	Thu, 24 Dec 2026 16:08:11 +0000 (UTC)
+Received: from jcenatus.net ([37.59.142.111])
+	by ghost-submission-7d56dd4568-kdsz9 with ESMTPSA
+	id VWEDH2tDLWuO1gMAArzfgw
+	(envelope-from <contact@jcenatus.net>); Thu, 24 Dec 2026 16:08:11 +0000
+Authentication-Results:garm.ovh; auth=pass (GARM-111S005d1dd019b-b8c6-4858-882d-5e9dbc5e20cc,
+                    5EFE53F7A17260083C68D60E20EBCCFC64A050B2) smtp.auth=contact@jcenatus.net
+X-OVh-ClientIp:80.215.83.61
+Message-ID: <12b6193a-c0a8-40f7-a7f3-b6f5fea9a8e9@jcenatus.net>
+Date: Thu, 24 Dec 2026 17:08:10 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -72,55 +57,114 @@ List-Subscribe: <mailto:linux-pm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: zhuling2709@phytium.com.cn, tglx@kernel.org, radu@rendec.net, rafael@kernel.org, linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+User-Agent: Betterbird (Linux)
+Content-Language: en-MW
+To: rafael@kernel.org, daniel.lezcano@kernel.org, linux-pm@vger.kernel.org
+From: Jean-Luc Cenatus <contact@jcenatus.net>
+Subject: [BUG] thermal: intel: SoC Power Slider masks OEM quiet platform
+ profile on Panther Lake
+Cc: rui.zhang@intel.com, lukasz.luba@arm.com, josh@joshuagrisham.com,
+ hansg@kernel.org, ilpo.jarvinen@linux.intel.com,
+ platform-driver-x86@vger.kernel.org, rafael.j.wysocki@intel.com
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+x-ovh-tracer-id: 4858539577070313669
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: 0
+X-VR-SPAMCAUSE: dmFkZTE+vx1zB1CLLJX+ygYOUluJtQjVIRvF5X1KgKlRDHxlcRIeuEFpnFwh9t7cbgLHmnfgjdJGiswzYkC4kiq0JNfLTlY9dy4MPFO7JGLeWdFwRslaSQIOBKrNQcYJzLuS87xmCNZ0B/9zYvFBUk0maf+cOwU7jSIUQtLPESDOL4JOEMqtcOetuiHRLLY6KCQb0oj8Trk8jwGXgyEP2RvS7D++sLUEHpY7huF5F8CJyYN/BIpRUVYlJjbkZbh/F8LDJFWf8KNyA/x5hJIg6bUuR/7oIICKyNBg7/2qlIZx5iT7Ayjx4Fx0k/yGe53SdHSqYTQyevXSiBplvfZUiqXFFdPDVc0EDhH+VsGSN1G4psWAyL5Okwv8h+VkGDMdAZsaRo31YE4iGxyjZy95CVEj8wUKB0VW8PDtv9RBSM6eIrT2q6ZGMs11YOEC+D9TVnD5EodaUkRHsMrlGopiZn+82hB1xo18GHJfjgJuxCRFOpWBOgncqsBa2+Zh2Vz9RyrZREmbGZiT+P9Q1/XkRfIQiu8SzLof1nkkldOEpCE0gacDrxOBJUT3Xd6B+uZCCI0ch1tQgZ+N4XkakwjymlJR5uwcXLCc1B9AGYpL4QVDZ8b8/lo2jOBP+aEdc/wji1byE4v8Z7G84y1cdZZ6+gEAkvhBUX8TBrvMnTB8BCzGhOp5JA
+DKIM-Signature: a=rsa-sha256; bh=pXmcFNRshcwVI/kYw9MB2tAvfZ6n3hF14rGYWdciJqw=;
+ c=relaxed/relaxed; d=jcenatus.net; h=From; s=ovhmo3202708-selector1;
+ t=1798128493; v=1;
+ b=r7QUa+ZnVDKCQwhIUjIiAXzV1j3FvMDX/QjnzkB6erlL+ENGTKT9TFGDtsmdlGTrP1eSrsot
+ M6ZGtkQHiDes0P5ol5Npi5VhlZr9evgDXDSGa5FmpwlrNPYzdT+0B7b7h8JS+AOxyTc5ahV9PoA
+ AyyUfwExaUD05RUmhfbQldfPBuGvWhFNagB2wd7DmDjUNrAJHjtLt2l0byhXv45oFH5Lk2Aqr7h
+ NIwrN3ZtlqHJRtW98+263Ho5gl864MZBMvHuMQk2r317VS4kYD/2n2goEq14a0Rxygxykz/FD4S
+ jSChGi1RwAwj2NvqBWSgJ0fpIEYhif8h1t7r12V45dVpw==
 
-On Thu, 24 Dec 2026 11:22:33 +0000,
-Zhu Ling <zhuling2709@phytium.com.cn> wrote:
-> 
-> Hi Marc,
-> 
-> I wanted to follow up on the v2 hibernation patch. So far I've only
-> observed this failure on chained SPI 189 on the Phytium E2000Q.
-> 
-> Could PPIs, SGIs or LPIs run into a similar problem after restoring a
-> hibernation image? If they can, would you prefer this series to cover
-> them as well, or should any fixes for those go in separately?
+Hi,
 
-In general, hibernation doesn't work for GICv3.
+I would like to report an interoperability issue between the Intel SoC 
+Power Slider and the samsung-galaxybook platform profile driver on a 
+Panther Lake-based laptop.
 
-You can sort of pretend that it is workable as long as you don't have
-LPIs, but once you do, you're effectively dead (there is no way to
-synchronise reliably synchronise the state when going down, so even if
-you play a lot of save/restore tricks, you never know whether you've
-captured the full state). Yes, it is that broken.
+I have also reported this issue to the samsung-galaxybook driver maintainer:
 
-As for this patch, I completely disagree with it. I've glanced over
-the LLM-generated commit message (which mostly contains irrelevant
-platitudes), but looking at the code, this makes no sense either.
+https://github.com/joshuagrisham/samsung-galaxybook-extras/issues/95
 
-The core code is already correctly dealing with all the direct
-interrupts. Why isn't the job of whatever code that is doing the
-chained interrupt demultiplexing to maintain the state of that
-interrupt? Why should the GIC driver duplicate the work that is
-already be done, wasting memory, time, not to mention changing the
-configuration under the kernel's feet while ignoring the possible
-hierarchy that needs to observe state changes? Not happening.
+System information:
 
-By using a chained interrupt, the irqchip gets to manage its state,
-together with whatever state it needs to save/restore. There are
-in-kernel APIs for that. If you don't want to do that, you can turn
-the chained interrupt into a normal requested interrupt, and benefit
-from the core kernel save/restore. But stuffing this blind state copy
-in the GIC driver is not happening.
+- Device: Samsung Galaxy Book6 Ultra
+- CPU: Intel Core Ultra X7 358H (Panther Lake)
+- ACPI HID: SAM0430
+- Distribution: Fedora 45
+- Kernel: 7.3.9-300.fc45.x86_64
+- Power management: TuneD / tuned-ppd 2.29.0 (KDE Plasma)
 
-Thanks,
+Both drivers register a platform profile handler, but expose different 
+sets of supported profiles:
 
-	M.
+```
+$ grep -H . /sys/class/platform-profile/*/{name,choices}
+/sys/class/platform-profile/platform-profile-0/name:samsung-galaxybook
+/sys/class/platform-profile/platform-profile-1/name:SoC Power Slider
+/sys/class/platform-profile/platform-profile-0/choices:low-power quiet 
+balanced performance
+/sys/class/platform-profile/platform-profile-1/choices:low-power 
+balanced performance
+```
 
--- 
-Jazz isn't dead. It just smells funny.
+As a result, the global platform profile interface exposes only:
+
+```
+$ cat /sys/firmware/acpi/platform_profile_choices
+low-power balanced performance
+```
+
+While this is consistent with the platform profile framework's 
+intersection semantics, it prevents userspace power management services 
+from selecting the OEM-specific quiet profile through the global interface.
+
+This issue appears to be related to the following commit enabling the 
+SoC Power Slider on Panther Lake:
+
+https://github.com/torvalds/linux/commit/018d046a1a
+
+I have not performed a kernel bisect to confirm this.
+
+The Intel handler is registered by proc_thermal_pci:
+
+```
+$ readlink -f /sys/class/platform-profile/platform-profile-1/device/driver
+/sys/bus/pci/drivers/proc_thermal_pci
+```
+
+The processor_thermal_soc_slider module is a dependency of 
+processor_thermal_device and does not appear to expose a parameter for 
+selectively disabling its platform profile handler:
+
+```
+$ modinfo -p processor_thermal_soc_slider
+slider_balance:Set slider default value for balance
+slider_offset:Set slider offset
+```
+
+A possible userspace workaround is to configure TuneD to bypass the 
+global platform profile interface and target the Samsung handler 
+directly. However, this requires system-specific configuration and does 
+not address the underlying interoperability issue.
+
+Would it be appropriate to:
+
+- Provide a mechanism to selectively disable the Intel SoC Power Slider 
+platform profile handler while preserving the remaining Intel thermal 
+management functionality?
+- Allow OEM platform profile handlers to take precedence where appropriate?
+- Address this through another mechanism in the platform profile framework?
+
+I would appreciate your guidance on the intended coexistence of these 
+handlers and the preferred upstream solution.
+
+I am happy to provide additional diagnostic information or test patches.
+
+Thanks!
