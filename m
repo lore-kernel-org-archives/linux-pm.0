@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798092515;
-	b=KF/8csf5164JUXogRGakF8a7MB4h+jJBuKTFDQXp1/gmPTdezaAAggZFQowDmee+nzw5
-	 ThbyZkZrXJljmw8eGYGZ1qSq0IhPyYS4HYZv+amJzcCCdje3EdDAmhPtqJb1XJIbzOJYv
-	 jLIqAGbmjc8vHCcHpxeAIJYGMCWgEQjiz9HloJ60ghouiD/aOHOdIrSSQUpk5ZRqJit77
-	 LfqRisPbxsCRC1AWkpiaXEUcJEFljLAAgO0z1gUXZo0wJl+LS56XWvliABywujxVfxvtu
-	 ji0Vcc+lZ0G5dDNQdkQ3Sr+YOlUq0XUw5zkhC1kl6yzkL1iZ4IHiUTyB3DseFxL4glQ==
+	t=1798094421;
+	b=4aoveqWV6h8gyMYpsn+5oxBuW1RwwL03sJ/L9GPwaKgvtG4EVEd6cyblGWkW6Xk+BjV9
+	 ysKt84lNUI0yyLTKZRbTEO3vtdT8jpbSCZsyB9s42smQelJxkwyE8psA7GBR/vsGFp5Q1
+	 BFuX3rIZvXK9Bs6W1kdVws417JFKJAXdYofJPeUVVx8DRaktZl/fkjdxx4/jo40Pk6whJ
+	 MnpA8+OL33lOkPrN4YXNVK8u97Qb1QsLX0WO0eofbnZU1ABpXhwjcvgWEWuxautwD2wx6
+	 mZj2OaMdSbG0JkfvaDSkIwbr7yaVsyoP3LCHa6nbRh6CVB4GSqtyZwlWcIrkezBHLfw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798092515;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=zZHZ/RO+t8GVa9MYFzZkeaNKFCSzdhc4NPtrtC7C9mQ=;
-	b=HEr9xtcghCkkaS7d0O5hDyhax51UgxC/zQT6qPVe4jvyB0T6/pfxGpx7DkS+TCtLiBYR
-	 l0Z0F1FyAxlHB2XzMr9w67KHTXjbCk6+NqzzcZQcZyOjrw/34jqe1az4XBonWkJZ1TeuR
-	 N51bCCtm2dy6bYn50si4cMnU4YH/1EDXm03qxXVY4tl2CYiJVtHFt7ueeQnjKQ+9LKN+k
-	 p/qBU7sJ1aluC49NZPzplS0/O4QBpQ4y67+Rj44+h+nf/SZ2DKqqBdmmSccMqvmmpHY8M
-	 IgGdZ8nm1gs5P+NEObBX7b0l8Nh4yJ9i56cE3RBwCz9VLga2cIiftyVPVN/kL4NOHIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798094421;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=UYZ7DWG22uSvUZD4soQau+tkHy5WI2TDITSnCiI+jCo=;
+	b=k9zDt2OmsY7EByE3DZAxbrCjT236Hqi7IAwh73K3hRXGij9bAP85zWb0WNBKta3NceXm
+	 CArRRqBvz8zXUQxwN6gOkb0WUB4t703q6CjWosaBLtnBmpoU6Vs35PlswXARJjS0xDSIc
+	 UpICdj0Ujn0KijPdHalmZB2WhlSPH6zQRnK6EsbdPjaZ/A1gNXPe3Lqzx24LX59OEuWFm
+	 osXDPe7/2MwEeAph+khBvlUsgmIB6tVTeGH+G/BVHNW/OYq2AJ4JoYFZyzdnJsOD2VE21
+	 8ljeItebloaPOxH369w+/y/OToOP5KTWKtogJMgpKLcR/Edz6fjyhcGKFtyZvtTYFIw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ij2BzHbH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.53
-Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FbuuhbFp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0765C606A31A;
+	Thu, 24 Dec 2026 06:40:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FbuuhbFp
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798094420;
+	b=KOlpXVZ113fL7y24A6Ts1virUOAonrhmgiXVbADUspPp9hDkLNnOxqc61SNmQgAbGzuc
+	 TcqyCKmXYXcLh5nKVbBMXluZFk357bS9NX5CXtFCJ0DTOqs2rQIMbSwoVNjkVkThmgnj/
+	 FyUnXRqJ6+uqKa6tLHjq76OqZ1n2Y0xeVjdci1Rm3DsFHDSQczGSBut9fztUZm82svQwf
+	 cI1u1w0fnNl12XGntC2zqt9SMXwB+xNtUCZXAw/Q1FW+PCsf4c88MDNrmHFpPIdB1DqyM
+	 0IjLQbDw8/pBjEJeSYmIjRZxEzgd16+4R+BxwaUG4PavfWqW5TU6y0C1ajMAlwuq18w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798094420;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=UYZ7DWG22uSvUZD4soQau+tkHy5WI2TDITSnCiI+jCo=;
+	b=N//88R0Bg4Qbp9KuDCJqbusdseox8XgI4EMZyrCX58ZpN3nTxIgZ02vJjx2zZdtcuSFd
+	 aq8Ut9CiEclQQTCvy2/K83CFDDQ++2y/rUEa7iMJSUwFvUhaLZedlxapoYvUpjc+E151j
+	 lFO3kHIVCcD5RHZV1PNyLUA73Dn6k1qcPPHEWbGi2SaW30MLgnwVM27GCQHBtMAdPGjmo
+	 BKA+eKusI84fPPFrC2PGrzZR/IyXoOR2Y2wcm6rzzXAM0SXblhjb9ZSTj5m5RPUqegCyu
+	 9SohR5PVBfFx0skVzP4vbwP0nRJBJEYIci6GtNsrXA7WdgXL6VV55T8RZSraUFoE8gQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E9A9606A31A
-	for <linux-pm@vger.kernel.org>; Thu, 24 Dec 2026 06:08:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E9A9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ij2BzHbH
-Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-8665b03d4b5so2045542a34.0
-        for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 22:08:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798092514; cv=none;
-        d=google.com; s=arc-20260327;
-        b=itDVODBZ6LQFgNW5guP1WrtVtKdTRf4Zenl6Oam7z0Wg+IrqivIieo/EnECo2fwa9j
-         oUfOA+WPfwQZ5th90aZCt1Q7pgOn4gDC0IjrKwwJRz2T4k9SS0zpIQ+oY/NoWIwZy+Wq
-         W2h7JgI4YInVCYepy7eJVPOtIFw5l1zfEjczsIze1Ou+H7IROr6guMgeZCUF5AZcC3J2
-         RNtv0RPici5oajhZW0labHqQiMaY1rThwcSpZa5kTD9cDzgJZBTEplaMy2oksQy+E1xX
-         8yC+ZtqINt5k6E5S2bNPKEuzH7SyETJ+uSCBZCUmnARVdLpfa+r+LQIbnfF0p5jEXyB2
-         ov2Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=zZHZ/RO+t8GVa9MYFzZkeaNKFCSzdhc4NPtrtC7C9mQ=;
-        fh=5Flli4/yvZSQ5H/H05WGmU8/TVHwyhXC94ieNl2m988=;
-        b=s6/GLaMeOytPPQ08Cdfn9EAvpakGBEDfeJa2NU0bhcYNeYSjmOpbZA1iCtvA6YcRFT
-         umNTqIrkm6nHzmE8ERlukW9b0GkXtGHyhNcVbtNp4vjLrzAHo8HP5K+FsMfuhT5aiBkH
-         RU19dtq4JzvZBZLdFyAhzSTIgW0lMIhLwB70zSVT224KFnI1AiciiAS7Vy7X9HwqSHyn
-         RI8TY6w+ymWqnqUSRdwIpRmChWE3aqpisoSMa18wN3PZ3F3wrgAujNb9DObZMvHpGeR6
-         QkvUK5lYxyNp4rhzLV9JrSYYDUP+UbtyWNY6e0Rgc2sNavMJKGIpoKSpHYJTFEVN35gy
-         +0HQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798092514; x=1798697314; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zZHZ/RO+t8GVa9MYFzZkeaNKFCSzdhc4NPtrtC7C9mQ=;
-        b=Ij2BzHbHQ/39sd2j8nU+lp1IilJMzE7ZhF8hVNctmU6Xn3R1XdB++Ju4JpbPn7RqeP
-         BUoNqQBd8In2vHXWRD6bI0+6Pw8kmZE4Ziiz4Y5qjMkALmdbrFY8lRhRohJii4CnKo/G
-         a1o+a3h+BtO2vETpFENCBpVx/tAebJr3eghA1957ksamRDPgSvfu7LMfmbZVHNXtPNpV
-         coCisGdEfS0OJUEP7Y7ZzMktFT1KddYazYi9saMDBQePWvs1J3stImGNYECl9HUXHCU+
-         SGpXYxRvbf/UUEF+JiPFEyUC9Adnykh4odQciejRE7dqf0Bbx+g+FD0T1hfreY1IGR67
-         IvKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798092514; x=1798697314;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=zZHZ/RO+t8GVa9MYFzZkeaNKFCSzdhc4NPtrtC7C9mQ=;
-        b=N/qXjE5x5JHU5KRarXw362O0UeF+ndv+TJtVg2QBTfH0qMUENtsZnhafv9mefeK5Fu
-         9fPna/i3G6kO9PxrOhNrynPo9Jt8XEnkywkZ496lorEgV/wh1INXX/BJAdMijDhff4NP
-         aiXwIa4KiBUN2nO11Zx3V/EelCT9ePjCdrRB00FcnQXWVujVf3sTYJ0FOxIqaNJO+Qrv
-         gCDI8U82mmObWKbdztTRx2FeQK4aC25A4/GmduWI6xbjvDXOpQWUjcl/6imtqA1VPpN/
-         7Q5lZUUzso04wfF0FBFpTsDUAENeH8X556/DX45qjnb8HlUVOjhxNRb9IZRBoNNBRsXO
-         8lVg==
-X-Forwarded-Encrypted: i=1; AL+hErH27PE7lC4emCbhhjBhAcATUaJEllOy6r0Lx85ylpv6TS4SqI7fwfm7NN1CiU1A+KmUq+8desBOng==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGxREPefCwz+VvdpG0Z+3gonICCy+TghoXLR5bAx6o9X2kCpd3b
-	AonQyEqHpnaei8fRsMnrgWksdYlsQ5gyRnWECazhZkx/9cLOOagQwcb79PpxDpJRlxjY/elAZ5S
-	XMsT+s32xFWSTWEuYD2nZTXgvdAHgi8k=
-X-Gm-Gg: AZFdTZfXKfu4Oe0vbVYORXj3JvhniWojJXkGMaiEarALodTR7vWMXi7tJonHhi210xv
-	SKsdBuaA9pdUBW6ThjHY7njkLNN/WBtrsFwVuoqjHsEwQ/M2/vqGSK6gmWbPnGbbDO3YUFEwd9a
-	fQnWwccius0VwN1talgnpuHGstPUfUj+8MiD3/HqASk2195dZ55pqhLKuPEd9oe0Psa1VBBAlbO
-	awrjyPs0DIxF6hAhdtsO5j+XvvbN+IiZU1Nz3zvTxBFbvJw2D1yGV7DiZQvodHNO6VlSPF4M8LX
-	tEJnUI9ca1+3iKe5gh/EUuPbb8/ZuxzKsgUjdSZRHb/x1gOKtgtPoh1rlAEmS66IZ3AdmPcCaat
-	1pyg/WrxRxcuLOMyNBRIQkDcdOL2Xcsnbs+VOprOpa/lyRhGZ0GrzEtF1zy9QTmjjRZMppwFxAJ
-	aZrT8ivkeTzCY9+lLBP4/pncrpmphKbXNdXBhgG5VI9qkKHDfK5c6j
-X-Received: by 2002:a05:6820:f026:b0:71a:ee96:b2e6 with SMTP id
- 006d021491bc7-7395af6b37emr5819433eaf.0.1798092514405; Wed, 23 Dec 2026
- 22:08:34 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 334CB1F000DA;
+	Thu, 24 Dec 2026 06:40:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798094420;
+	bh=UYZ7DWG22uSvUZD4soQau+tkHy5WI2TDITSnCiI+jCo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=FbuuhbFp3eGD04Ysn424R8F7Se996njS7nwuPT7SxgNeX0WtvQycejgC+b6BgnQgh
+	 ceoJ61UvFBdedV58jW8mTiOBQkIkv4flwFaNo7qn/AnwSH4ycISZR5boGpKBG99m9g
+	 RNdJiV/O+vvakuV4oL+3+si2W0ngZwmUJHgYeHZRpQC0DfyWG4nR4rUwVBuBIg+mWi
+	 xzV/yiMoX51RBBEuYh33G6ssAj5RvVM3GY4FsAC3p0bPcvM92gbo4r167U6otJ/zbn
+	 LwHf25CtuBEPThr5INT7iJL0vvtKwuhy04RohQb/Yn+EQ42drcaTU05dVoSVJDNgU+
+	 5SIHZMLPRPL0g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B77FB57384;
+	Thu, 24 Dec 2026 06:40:19 +0000 (UTC)
+From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
+Date: Thu, 24 Dec 2026 06:40:05 +0000
+Subject: [PATCH v8 1/2] dt-bindings: thermal: amlogic: Add A9 thermal
+ controller
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -104,90 +83,69 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213113411.2139181-1-wafgo01@gmail.com> <20261213165920.492db17b@fedora>
- <20261214072724.2754410-1-wafgo01@gmail.com> <20261214091328.22ab859c@DELL-MOBILE03.ad.smart.it>
- <20261214104148.2958113-1-wafgo01@gmail.com>
-In-Reply-To: <20261214104148.2958113-1-wafgo01@gmail.com>
-From: Jie Feng <hjf3108@gmail.com>
-Date: Thu, 24 Dec 2026 14:07:58 +0800
-X-Gm-Features: Aa3M54qt0-_7QZx3lJsuVKQ8t69c64D5uHBhzQp4H1iX7zE-gnH0eyyrRIrUUMU
-Message-ID: <CABOQOSWQR3zWzkQp6xrx4=jVuVA4zY8rf=KnC37P=B6xxRC=oQ@mail.gmail.com>
-Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622
- 802.11ax MAC
-To: Wadim Mueller <wafgo01@gmail.com>
-Cc: Alessio Ferri <alessio.ferri@mythread.it>, anand.gore@broadcom.com, 
-	arend.vanspriel@broadcom.com, bcm-kernel-feedback-list@broadcom.com, 
-	brcm80211-dev-list.pdl@broadcom.com, brcm80211@lists.linux.dev, 
-	conor+dt@kernel.org, devicetree@vger.kernel.org, 
-	florian.fainelli@broadcom.com, johannes@sipsolutions.net, krzk+dt@kernel.org, 
-	kursad.oney@broadcom.com, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, 
-	linux-wireless@vger.kernel.org, robh@kernel.org, ulfh@kernel.org, 
-	william.zhang@broadcom.com, zajec5@gmail.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261224-a9-thermal-v8-1-a29f54d8c6b9@amlogic.com>
+References: <20261224-a9-thermal-v8-0-a29f54d8c6b9@amlogic.com>
+In-Reply-To: <20261224-a9-thermal-v8-0-a29f54d8c6b9@amlogic.com>
+To: Guillaume La Roque <glaroque@baylibre.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-pm@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xianwei Zhao <xianwei.zhao@amlogic.com>, 
+ Conor Dooley <conor.dooley@microchip.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798094415; l=1125;
+ i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
+ bh=GjrKob31FA8QVoReKyvXs6DrTJSlzRoquIYpPrA3DFs=;
+ b=Rrj5WwVlE4C4GuO9I19uPAzjeu2rVcR4RUp+5ufle5/Dd+rcxSCfxjFZj6nmg3XaGB8Mk6fHX
+ La8J3IuCRf+DXYqBiFyJH46oLyjRobh+hYOXrabcAm9Ie2FUm/FYiFg
+X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
+ pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
+X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
+ auth_id=578
+X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+Reply-To: xianwei.zhao@amlogic.com
+Content-Transfer-Encoding: 7bit
 
-On Mon, 14 Dec 2026 at 18:41, Wadim Mueller <wafgo01@gmail.com> wrote:
->
-> Hi Alessio,
->
-> (Cc Jie, see the b67 question at the end.)
->
-> On Mon, 14 Dec 2026 09:13:28 +0100, Alessio Ferri wrote:
-> > From insmod wl to wl up with bss out, some rounds of perical, and wl
-> > down.
->
-> Ok.
->
-> > https://github.com/aleferri/b43-next-trace-tools/tree/main/device/wl-mmio-trap
-> >
-> > Probably need some adapting for kernel 4.1, because I did it for kernel
-> > 4.4, but I can help you.
->
-> Thanks, I will try the ARM build. What I see in the vendor 4.1 config
-> for this SoC: no LPAE, KALLSYMS=y but no KALLSYMS_ALL, no MODVERSIONS,
-> no module signing, and STRICT_DEVMEM=y. So I can not read do_DataAbort
-> through /dev/mem, but the module can read it from the kernel itself
-> and find fsr_info and init_mm there. The CPU is a Cortex-A7, so the
-> A32 emulator should fit. The d11 cores are not behind PCI, both slices
-> sit on an embedded backplane, so I will use win_phys= with the two
-> slice windows. I will report back when the self-test passes.
->
-> > Not enough, I need to recreate a virtual chip that wl can drive.
->
-> Understood. Your QEMU boards are all PCI(e) today. Here wl drives the
-> cores directly on the SoC (BCM6755, kernel 4.1, wl with core rev 130
-> ucode). Would you model the SoC like your bcm4708 machine, or put the
-> cores behind a fake PCI device? And does the PSM interpreter already
-> handle the rev 130 ucode?
->
-> > Which kind of secrets your nvram contains? I plant all values on the
-> > fake router board for wl to read them.
->
-> MAC addresses, the WPS PIN, the admin password and the old SSIDs with
-> passphrases. I will replace these with dummy values and send you the
-> rest as it is, off-list.
->
-> > Fixed LP, N rev16, HT, added LCN, LCN40, AC rev1. Jie Feng added
-> > initial AX support, using some of the tools I described.
->
-> I saw b67-next in your b43-next repo, added by Jie on Dec 13. It is for
-> the same chip (BCM63178/BCM6755, d11 rev 130, radio 20704) and has
-> much more than mine (OFDMA, VASIP, radar). Jie, is this the "something
-> similar" you wrote about? On which board did you test it, and how does
-> it work today?
-Yes this is the driver I mentioned. It works quite well, you can use
-the b67-next from the b43-next repo. Throughput is quite good too.
-It is the same chip, but I tested it on a RT-AX55, which looks like a
-stripped down version of RT-AX56U without USB and smaller flash/RAM.
+From: Xianwei Zhao <xianwei.zhao@amlogic.com>
 
-> Upstream will not take two drivers for the same core, and I do not
-> want to compete with you. I would prefer to work on one driver
-> together. I can test b67 on my RT-AX56U and compare with brcmax, if
-> you tell me where the b67-bcma tree is. Then we can see what to keep
-> from each.
-The b67-bcma stuff should already be merged into the bcma-next in
-b43-next, so you can either take it from there, or use your own set of
-patches, which should work too.
+Document the thermal controller compatibles for the Amlogic A9 SoC.
 
-> Thanks,
-> Wadim
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
+---
+ Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
+index d125e92742a0..5d443e5ce6dd 100644
+--- a/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
++++ b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
+@@ -27,6 +27,7 @@ properties:
+           - const: amlogic,t7-thermal
+       - enum:
+           - amlogic,a1-cpu-thermal
++          - amlogic,a9-thermal
+           - amlogic,t7-thermal
+ 
+   reg:
+@@ -88,7 +89,9 @@ allOf:
+       properties:
+         compatible:
+           contains:
+-            const: amlogic,t7-thermal
++            enum:
++              - amlogic,a9-thermal
++              - amlogic,t7-thermal
+     then:
+       properties:
+         clocks:
+
+-- 
+2.52.0
+
+
