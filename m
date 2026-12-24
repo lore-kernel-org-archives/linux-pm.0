@@ -1,49 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798115000;
-	b=UvsZAJSrJ5wEUfzfZhluc5ZwuDZw2xMrYESPxxMy4nU2Bwuj0Wwlqbwhgk20o2kufnVA
-	 DzqgTwheukcqZxH/WfS6uHf3AmYH5h9WAtNOGXWbrWRAEtR/LD3291Bk7zFp1VbnL0t7L
-	 yfxXK9x9y8gEA0uW4C9lZ+/WdPRNXpeqAvGo1WZnLPZDLoBvRdZ0FIyO9U4+yvi3tBNMJ
-	 7RZ2r6s70TD7w1De2Nw6qbcUuuuitV6CPo5PY73/GpQTzakGVKLwIthavMt1hevJsOI3U
-	 r7yW2W/S9VJ4QRtkCE3+iG3cK16k+tJIZ4BY+ZsUJZiv7LVFVzKOCECLpvb9X1ocbxQ==
+	t=1798119069;
+	b=vOqbMAmEJBJb/rpAdFZBtuFFXEWWWPeh8j/C5Jm7WqRFPwspku04XzxORZH3XPxj7x6w
+	 yQtzfd2kMQJ1BEja74VfmiJS1IJcwPZSdjAXJq/LPe/sSS2dpTDHQixdReMuqy3duOjt0
+	 Eeu7U/qqwk3+D/1JhhEiCvW3Ipt+LbpA5MLagif/UOD2s3BxZ1uHObAPLGOJL7D7be8k+
+	 DEwGm9fuwhKqRsr+pxWyaNCnPNhtXF3E/TNbjYyGE8t/G8eelRwlLehwT8I/f2+vY3sFY
+	 QP7AeDJ3ZH6U3JWLrFew71pXq77h3dtYE4uY6X377qVFwTjaIkK83Kqv13woQ0VEbcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798115000;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=cU+FJcZ5aXfrq47XDW7pGPHf4235lytGZ/dx7u8/UsQ=;
-	b=avk8tYClYy6I8UofuJsWkysyGrjMeBEQch7/BDBfn2CFL8eSuyeML52Bp7G451bwowpK
-	 fAD6KhgwCEJxhAuGR7iRZmdr3kVR+SWhLhteOnqpKaBecxcYQd1i07sDXrsfcYb/yXq+5
-	 lzua2iyIcSHcP2WUBsw0MmAFUQXTsQ0oYraAcdaSGRTF8U+L/+LJlOXkzg5O06im2WsvD
-	 nrsQ83LMnh+XUINRamtnVy2zTyDEZIY/qHsM14x6f3VIkuhZTPR2pillIdfa4b3cxTTEP
-	 MyS5f4UQOztBtY9e+vY1oZ2X8X2dox0c4VkAkPwR1KjDj30upvOgamIecILoSRqHTLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119069;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=R/hmkKMFm0VvhPOabQECdokDI2soXMPV8R5PV4amng0=;
+	b=sWudx/cVdgrfFi753a4e8OS8wJhHRgEdRzJ8HMa3jptfRyNQl8iuOuDvNNjYB7MEsrNb
+	 EBkdskIb/7C7kbiIlWtSiz51cywQnz3yc6GBDq9Zl9yGC/9wsGDxf0YBg9R+jN5LeGQvy
+	 bRSX9ZSextw+u6Cn0TIkippvXcQUZed7klGfD9D8nnhMxg/jRsIbe0kV5fnRtyv/9tf8Q
+	 AMLtgQ+3w/X6af0k6aAG5vvPuwuupumU+yPDMVfQ/sQTTmETu8/95GQH2g39czWtgTHYj
+	 togHFNLCwUnzPrU+FcDlO576vV6GTVVDiYagDqmWnZGdmvxbSVwLHRA9u3Rq+cbcuKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qORx+aqf;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B242C606A320;
-	Thu, 24 Dec 2026 12:23:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B242C606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZahTwxZi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF480606A31A;
+	Thu, 24 Dec 2026 13:31:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qORx+aqf
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 581321476;
-	Thu, 24 Dec 2026 04:23:16 -0800 (PST)
-Received: from [10.57.1.142] (unknown [10.57.1.142])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0C2663F85F;
-	Thu, 24 Dec 2026 04:23:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798114999; bh=wb1IjclrcKIadhXwlaMpiZnE+pXGxTVI3cbbFfbO5iQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=qORx+aqfRxvr8cd8Aux3oEu9Z+/wHp0e1HlVLE25B+evroNARVd+jkJRViq8Qt6DR
-	 wqQvjv4XVMaUCfDp6UHpq+EU34uyAiFxFj6+hjNBuBsNogAYGDorh90mF5/ouw1B6G
-	 jL4Xvd2WWVK8wgOVAjKcdMzmt6pp2govyGfqsAqg=
-Message-ID: <691adfc7-8ef2-43a3-bdd5-faae826f6aa6@arm.com>
-Date: Thu, 24 Dec 2026 12:23:12 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZahTwxZi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5449D1F000D9;
+	Thu, 24 Dec 2026 13:31:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798119069;
+	bh=R/hmkKMFm0VvhPOabQECdokDI2soXMPV8R5PV4amng0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ZahTwxZiOL766bboyijjPdX+7LhV/Mokd9K4sMoDgP16BZcr9XCM6DcZ3d3scGRyf
+	 wsynmUBrTHqhx17ZJdRVRtYuONPfjDjmRF3/d0yPrwPffNaimKZo67DWdHKZ5E5wt2
+	 yFQtaZIADboMBW4E9SPZCpKiiSn/OFrDzU9mH82277T4lQcn851Vh/Ik7ivjH3XM+f
+	 wXvzweyhqO53wmmRl3Y3JrHUeboEntdPpfiG5epdpHSamL+R3kx6kbVJEYh34FHY/C
+	 hdephK7CYuFDDAaaK50dBXXhbAk+2QEbPlPbilxCuupbzS57AVMdWUmXG3ARAy641t
+	 1x3bfT/bE8JaA==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xgiuR-0000000FCVW-1y0f;
+	Thu, 24 Dec 2026 13:31:07 +0000
+Date: Thu, 24 Dec 2026 13:33:02 +0000
+Message-ID: <87qzf6n6r5.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Zhu Ling <zhuling2709@phytium.com.cn>
+Cc: Thomas Gleixner <tglx@kernel.org>,
+	Radu Rendec <radu@rendec.net>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/1] irqchip/gic-v3: Preserve SPI state across hibernation
+In-Reply-To: <20261224112233.10625-1-zhuling2709@phytium.com.cn>
+References: <20261024144720.113165-1-zhuling2709@phytium.com.cn>
+	<20261224112233.10625-1-zhuling2709@phytium.com.cn>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -52,126 +72,55 @@ List-Subscribe: <mailto:linux-pm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 3/3] cpufreq: Refresh pressure after CPU capacity
- normalization
-To: Ananthu C V <ananthu.cv@oss.qualcomm.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Viresh Kumar <viresh.kumar@linaro.org>,
- Vincent Guittot <vincent.guittot@linaro.org>,
- Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
- Pierre Gondois <pierre.gondois@arm.com>, Jie Zhan <zhanjie9@hisilicon.com>,
- Sudeep Holla <sudeep.holla@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
- Lifeng Zheng <zhenglifeng1@huawei.com>
-Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
- linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
- driver-core@lists.linux.dev, Oleg Keri <okerixx@gmail.com>,
- Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
-References: <20261224-schedutil-boost-frequency-handling-v6-0-25e79e59ffb1@oss.qualcomm.com>
- <20261224-schedutil-boost-frequency-handling-v6-3-25e79e59ffb1@oss.qualcomm.com>
-From: Christian Loehle <christian.loehle@arm.com>
-Content-Language: en-US
-In-Reply-To: <20261224-schedutil-boost-frequency-handling-v6-3-25e79e59ffb1@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: zhuling2709@phytium.com.cn, tglx@kernel.org, radu@rendec.net, rafael@kernel.org, linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On 12/24/26 09:03, Ananthu C V wrote:
-> On DT systems, CPU capacities are normalized again once all cpufreq
-> policies have supplied their frequency references. Policies initialized
-> before this final normalization have already computed their cpufreq
-> pressure using the previous CPU capacities. Normalizing the capacities
-> does not refresh that pressure, so the scheduler can continue to see a
-> capacity reduction calculated with stale values until policy limits are
-> updated.
+On Thu, 24 Dec 2026 11:22:33 +0000,
+Zhu Ling <zhuling2709@phytium.com.cn> wrote:
 > 
-> This matters when a policy's maximum frequency is below its frequency
-> reference, for example when the reference includes boost frequencies but
-> boost is disabled. The resulting nonzero pressure depends on the CPU
-> capacity and must be recomputed after normalization.
+> Hi Marc,
 > 
-> Update cpufreq pressure for all active CPUs after CPU capacity
-> normalization so that it reflects the final normalized capacities.
+> I wanted to follow up on the v2 hibernation patch. So far I've only
+> observed this failure on chained SPI 189 on the Phytium E2000Q.
 > 
-> Suggested-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-> Signed-off-by: Ananthu C V <ananthu.cv@oss.qualcomm.com>
-> ---
->  drivers/base/arch_topology.c |  7 +++++++
->  drivers/cpufreq/cpufreq.c    | 24 ++++++++++++++++++++++++
->  include/linux/cpufreq.h      |  1 +
->  3 files changed, 32 insertions(+)
-> 
-> diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
-> index dd5bd1b73c43..d88f00943ebd 100644
-> --- a/drivers/base/arch_topology.c
-> +++ b/drivers/base/arch_topology.c
-> @@ -456,6 +456,13 @@ static void parsing_done_workfn(struct work_struct *work)
->  	cpufreq_unregister_notifier(&init_cpu_capacity_notifier,
->  					 CPUFREQ_POLICY_NOTIFIER);
->  	free_cpumask_var(cpus_to_visit);
-> +
-> +	/*
-> +	 * The cpufreq pressure of all policies but the last one has been
-> +	 * computed before topology_normalize_cpu_scale(), so update it now
-> +	 * that cpu_scale is final.
-> +	 */
-> +	cpufreq_refresh_pressure_all();
->  }
->  
->  #else
-> diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-> index 994888e16708..fd565b7b8fef 100644
-> --- a/drivers/cpufreq/cpufreq.c
-> +++ b/drivers/cpufreq/cpufreq.c
-> @@ -2673,6 +2673,30 @@ static void cpufreq_update_pressure(struct cpufreq_policy *policy)
->  		WRITE_ONCE(per_cpu(cpufreq_pressure, cpu), pressure);
->  }
->  
-> +/**
-> + * cpufreq_refresh_pressure_all() - Recompute cpufreq pressure for all active policies.
-> + *
-> + * To be called when arch_scale_cpu_capacity() has changed while the limits of
-> + * the policies have not.
-> + */
-> +void cpufreq_refresh_pressure_all(void)
-> +{
-> +	unsigned int cpu;
-> +
-> +	for_each_possible_cpu(cpu) {
-> +		struct cpufreq_policy *policy __free(put_cpufreq_policy) =
-> +			cpufreq_cpu_get(cpu);
-> +
-> +		if (!policy)
-> +			continue;
-> +
-> +		guard(cpufreq_policy_write)(policy);
-> +
-> +		if (!policy_is_inactive(policy))
-> +			cpufreq_update_pressure(policy);
+> Could PPIs, SGIs or LPIs run into a similar problem after restoring a
+> hibernation image? If they can, would you prefer this series to cover
+> them as well, or should any fixes for those go in separately?
 
-Nit:
-Doing this more than once for the same policy is redundant, right?
+In general, hibernation doesn't work for GICv3.
 
-> +	}
-> +}
-> +
->  /**
->   * cpufreq_set_policy - Modify cpufreq policy parameters.
->   * @policy: Policy object to modify.
-> diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
-> index 67629bcab646..62b446daaa3d 100644
-> --- a/include/linux/cpufreq.h
-> +++ b/include/linux/cpufreq.h
-> @@ -254,6 +254,7 @@ u64 get_cpu_idle_time(unsigned int cpu, u64 *wall, int io_busy);
->  void refresh_frequency_limits(struct cpufreq_policy *policy);
->  void cpufreq_update_policy(unsigned int cpu);
->  void cpufreq_update_limits(unsigned int cpu);
-> +void cpufreq_refresh_pressure_all(void);
->  bool have_governor_per_policy(void);
->  bool cpufreq_supports_freq_invariance(void);
->  struct kobject *get_governor_parent_kobj(struct cpufreq_policy *policy);
-> 
+You can sort of pretend that it is workable as long as you don't have
+LPIs, but once you do, you're effectively dead (there is no way to
+synchronise reliably synchronise the state when going down, so even if
+you play a lot of save/restore tricks, you never know whether you've
+captured the full state). Yes, it is that broken.
 
-Reviewed-by: Christian Loehle <christian.loehle@arm.com>
+As for this patch, I completely disagree with it. I've glanced over
+the LLM-generated commit message (which mostly contains irrelevant
+platitudes), but looking at the code, this makes no sense either.
+
+The core code is already correctly dealing with all the direct
+interrupts. Why isn't the job of whatever code that is doing the
+chained interrupt demultiplexing to maintain the state of that
+interrupt? Why should the GIC driver duplicate the work that is
+already be done, wasting memory, time, not to mention changing the
+configuration under the kernel's feet while ignoring the possible
+hierarchy that needs to observe state changes? Not happening.
+
+By using a chained interrupt, the irqchip gets to manage its state,
+together with whatever state it needs to save/restore. There are
+in-kernel APIs for that. If you don't want to do that, you can turn
+the chained interrupt into a normal requested interrupt, and benefit
+from the core kernel save/restore. But stuffing this blind state copy
+in the GIC driver is not happening.
+
+Thanks,
+
+	M.
+
+-- 
+Jazz isn't dead. It just smells funny.
