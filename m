@@ -1,96 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.79.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798132182;
-	b=IlcDlwsbocdOw/ue+ixXXvZ4izgT23rakel3fKdckW3S57qvzhJjEbPQY4hmqXxYdaRV
-	 CG6dKd7riJ1dPMfGt+MptvfGBfxDsDEJNYU3CZrlbplsih1kEV98qtTReMXNw0FJq9QR6
-	 MhR3aIxoWivFy8bw0jFLQr90lm1Cy/nRYKiej4QgQumeRkvDhqIYOjlbGB2C1zQqQXkAJ
-	 QK0pSGd/rsYvLkQC8kvH0Y9yvtmeHds1PBOsQFhBiIazWdxFKUiaRBN9GwBijewsmONpn
-	 5QWaQVbAcDev76OGDQXoSehf6qVCIsAYTWGcxS4Un9nnndI3GQL9n7FsmTWxvI/i+6Q==
+	t=1798136884;
+	b=BUT9+Wg4Vycc29WR8X4eZkLnFjNufGup4GQVWOocYKpTTDnWvfT7SIka0aIl1MdYvbTQ
+	 3XrBhbG45rXN7GSf4ox72nfJ94j6op4WETYLcQyxxnN/to01kNc6ALU6rLO1tp6Itjuj7
+	 w0TSfXZ3nX+k1aKoBPqtOHjQ2TQ7HV0rnrYdBzw7F7kNdvwkqjsGGA4sVWnzOXeyV8q/S
+	 TtdmvbaphDZaNjsaa2k0SUP2k4z8lv6xP0Q3iK2YVk7dkZn4jF60LXp7o8rVPvPswtkLv
+	 Qujm+qLzUERcEtnCu1jOCBdHZar5GjtrmGURRCx66fNdlXh2PNxSh+5zqd6piM8Hm9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798132182;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+R7PoU8DxS94KMMEKH9mhAw4k0o1dPzXYWu7ZiAnjBg=;
-	b=TWfE4N0ZulaQsvbpNcemRLHKHszo7TAuwfv3qQuKQ2aMmsLMj+xyECAHJYoHvoo6n031
-	 fLeIqavOAw0kpYFWniSX5NJYAbJh9j0wOx6h8+fRfZ/A5C+i7agWGHKGMgF3B8gKkAeBW
-	 PuFTigVRcTDRg9NHYgaAuudMI2SkUgCMAb6Q9r4W1ZEwbQpYIfw4lH0E9NZzAanWThYAL
-	 hRXbZBJoQekPfTqVK+zLMClWdCBR53s5vfPMJWEAMJ1/573yKGMHL4GiZNVJmnaa/wk5D
-	 5ehQzwnIsn85ewiwtJS4D6TpaCHYukQnhPAcavWPqHg4aXCr07u76c3nu88pUG5/Ftw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798136884;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Info-Out:
+	 X-Proofpoint-ORIG-GUID:X-JNJ;
+	bh=rVIgLC0nhtO4B1I1jYdfBbeMAfMfFV/+ZPst1nInKXk=;
+	b=okyaTMSL1GMP+jjyTvc/oIolvu+Qe/vBYX9HxnVAMMnsDmDmKRtDwKuIZvdjmOWZ9/td
+	 QNnUfg10SV5EfrS413F5yqRbtfgjfG9Aj3auiyZoFNqu6o5pl59ewS9TAvGCgTob5J+NY
+	 FlbFcjtbGvoZNWw0ZWZEvv8zxrf/o1y4EWD5Gny6Qf2jqEio+Z1wJJoVFbv6zCER+2u5p
+	 OdDy6sDfsYAxYdvS8xTm9Eh1vJpp2WO8ZmtZDdqJkRJ9LHFSbFtlrm3a7MH+aj9/f/hr+
+	 o6iqR0IRYmtieLRNmoyu6nPlgxB4ZzFsGc9sa15umm4HygMVyeMUCwQyILaKPQlPJ0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L93EyAr6;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=dxdmail.cc;
+	spf=pass smtp.mailfrom=dxdmail.cc;
+	dkim=pass header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=ULZQbaVB;
+	arc=none smtp.remote-ip=57.103.79.49
+Received: from outbound.st.icloud.com (st-2005c-snip4-6.eps.apple.com [57.103.79.49])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43D55606A31A
-	for <linux-pm@vger.kernel.org>; Thu, 24 Dec 2026 17:09:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43D55606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF809606A31A
+	for <linux-pm@vger.kernel.org>; Thu, 24 Dec 2026 18:28:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF809606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dxdmail.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dxdmail.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L93EyAr6
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38af265f23cso5983922eec.1
-        for <linux-pm@vger.kernel.org>; Thu, 24 Dec 2026 09:09:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798132181; x=1798736981; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+R7PoU8DxS94KMMEKH9mhAw4k0o1dPzXYWu7ZiAnjBg=;
-        b=L93EyAr6hkswb2cm7rdCE4gRCt5qEsWLz0ioN2t0TxAx9ySgngwlN+elem338T+zMJ
-         zCIF37aXKVoTDIsNYn4RYWAiLPH8MYKVGwEPA/FIdbZAE52AF/+YaxS0p5IfgJmZs8A1
-         xFd+8biwWRsigwAcjckcddZq1y5kI79D0DRl0DCdfnYKxQt5u2EcL02ndB5UEigJWaTS
-         cIaeqIWSmL73+nyNozvmCOZCy10QFjx/LlwW/e9/2O4WIIRtEMYEc3NvEHiRdTPYQpdZ
-         9etEk5QIluTpU9oQI+CrNK88QT9S3zrvqRTJ1IysOQLgFUujW5E08DGd85Bzqsl6dHe4
-         l29Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798132181; x=1798736981;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+R7PoU8DxS94KMMEKH9mhAw4k0o1dPzXYWu7ZiAnjBg=;
-        b=2ZAxjqZcx6xUslE0ktz4IPnxnnBWqbRAQ2/9im9/j2JCX9V4N8fKgc0lrN9z/0j+ZI
-         Gxbdz4uUGnydXroqm9fjdlfI+ONk+Rg+XetVKozKvSyAr9BlnC1koS9cezPOKfhid5Sb
-         +3/nvTy0PQVqWMTSm82Z3tqSsoxx7yft79mWKLlHneuAZ8PnS6gQJD643ks4y+mDDU75
-         p2yDhbBpezaQh/xlkqHHM3QFSDx2E7rr/KAxpeAZ4BHUQQaX2V8B9zT8s8WZpGqbbInN
-         URUFgyrevyGW6Z02XVcESIiklNPN7NiXs3cPsYx0RmUM/zBjTEH5vQyhSWT12PKbJqBh
-         eXoA==
-X-Forwarded-Encrypted: i=1; AL+hErHLhUSp9v7AzHn6QPYL6OxjDZ6OYO8vbJncypMq2YtDOtsKxjdeYlH90u/SloS3CWSRdSULnA5hFg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE9+3Ad8WojUSnuL0OmuAveBKFqvTDZFwzLBfdRS3qioSx8erk/
-	vYJECxqnpt4a7JgZ3jUWusr3ywvAfJozUzfCO60D0ilB8vQyLWJfhVxA
-X-Gm-Gg: AZFdTZdDX0dPCAfPiLg+UTjN7bFLK43l8F2FDhwg3Fi9awfz59RNuAY3MsR5pXXD4y5
-	/Nxgg5t4SFQ/f+SGX0/qF+1gHimEOn2ASewQEe8/zcSHU9smf5Cw0WB9X/6AEaQi16V85QlfI5e
-	aRq3uQKgPBx71nkEPQYve8JOMepaxibed830KNkcj34XKXohH4+d+xyUzvGuopTvqCmFobpr+6h
-	tV0gSp8abz01VyBqUBgRj05remsyNA38IaRaBrFVW4/3SUjyAol+gtIXPbnc53gwlhULaHCahA+
-	6gVJnjTTxR2vhsranW8tZIs2vno0tv3mL/drD3zklBDQIJgDBtzCZpAAMgbdP7OB9/3A1iwSimn
-	xB3ViF4IEKtLwWWtmA9J/RFU3A7yYWVWYrOwOhbrtU80SnG6Vz4QWvHdwo6pGZqJp29tdEpniFd
-	qNx0Swic340vaUeNSHCQqGgqsmhQxVVpCfdJ33qQS0vjfBUNcbnDN+0MWG5ljDjox1kHbhCVUf1
-	0P5uzodXZP/F3M6LrCo6YIZFf42RM3JDq+MQs9FEFlBnSI6O6iy4MMa8E91VTuWf4742ijnueHy
-	e6t990a1MD2feNozfbGk5tOo7/LWBuqzs9CvSd4uvv0VGw==
-X-Received: by 2002:a05:7301:e81:b0:38a:7078:1c21 with SMTP id 5a478bee46e88-38b277ea270mr13984812eec.20.1798132181262;
-        Thu, 24 Dec 2026 09:09:41 -0800 (PST)
-Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a337c55sm52872410eec.10.2026.12.24.09.09.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 09:09:40 -0800 (PST)
-From: Cong Nguyen <congnt264@gmail.com>
-To: "Rafael J . Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>
-Cc: Zhang Rui <rui.zhang@intel.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Peng Fan <peng.fan@nxp.com>,
-	linux-pm@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] thermal/drivers/imx91: resume device before devm clock teardown
-Date: Fri, 25 Dec 2026 00:09:34 +0700
-Message-Id: <20261224170934.1874273-1-congnt264@gmail.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key, unprotected) header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=ULZQbaVB
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-60-percent-8 (Postfix) with ESMTPS id 75E2C18001F7;
+	Thu, 24 Dec 2026 18:28:01 +0000 (UTC)
+X-ICL-RepId: 01a2a94f-6124-772e-b52e-ae87c56cbc54
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dxdmail.cc; s=sig1; t=1798136882; x=1829672882; bh=rVIgLC0nhtO4B1I1jYdfBbeMAfMfFV/+ZPst1nInKXk=; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type:x-icloud-hme; b=ULZQbaVBQ73WlJsQnjo63IadJzGV/kObW36jAa1MhJnFG4lbpgwhW1t1T49LzZhILPRAmg42v/4+IBo8zXqPEmM8JZjK3GVSK4iYFI8S0GGIpodZdM8jzTcVQoCX+jwot3eDexsxvvTUtAbRXwIf16go7FmxMUVA87q+LruKB6zrs5NTxGplDaIXnmbJ/r/HT+waxyrBS91GQuNMIL2S7mWy6J0O6Ew9SN+YLGXZGIpktMe6gNEkIVHXjpEPRxMrhFVQf0B12lzJXfx9DyQN8BwJzH/JalK8lPrFHlZKHAybnj+ck1bgxxg29377nqMZcgqB/Vng/xB3jR6h5+u6jA==
+mail-alias-created-date: 1790174225171
+Received: from [192.168.178.181] (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-60-percent-8 (Postfix) with ESMTPSA id DF2F21800189;
+	Thu, 24 Dec 2026 18:27:59 +0000 (UTC)
+Message-ID: <0704b88a-c805-4277-94e6-f3428c548f89@dxdmail.cc>
+Date: Thu, 24 Dec 2026 19:27:58 +0100
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -100,57 +56,68 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] power: supply: Add Silicon Mitus SM5714 fuel gauge
+To: Asdlerto Korry <korryasdlerto@gmail.com>
+Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261108-b4-sm5714-fuel-gauge-v1-0-c659b6c0884a@dxdmail.cc>
+ <20261114194800.503418-1-korryasdlerto@gmail.com>
+Content-Language: en-US
+From: Nizat Mikayilli <nacht@dxdmail.cc>
+In-Reply-To: <20261114194800.503418-1-korryasdlerto@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA3MyBTYWx0ZWRfX+ZXYigO5molT
+ D5xYWqC+HhGPUd7sHTPel4mLY8AMShtug1nmP6gYYfHzWytdldA5QCT9zMADuh298abZ0SvFnEn
+ ovqttb4bLR8T4+USdcfIv0QXSnzR5uf/IjUC268PbnDhRrOgyyi4nKQcf1eaIbQQU6rZzRVzj/v
+ MhVC+HN65nO32ZJ8ekqfTdSKGgPZ2GZaFosMvCozHnqXzLnI8VKUwb1tCJX7y2ekJoFiTJO3W6Z
+ b21aamMT8wysQQ0/tRln+qdxNk+dIGMprnrYZExc/888UpdFy3Qfv/xyKluuAv6WX6mftBoTsq7
+ tLDs8Kr0J9UsQBRwR+Gjh1LCwnQVif6d9yyzfgvDvSzPl6arkuX09zgGN9ZNho=
+X-Proofpoint-GUID: CM2TFVcnwSdFCYqy7g2U2wVA8sbuaKHM
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA3MyBTYWx0ZWRfX/6bFtDcVu71i
+ I3K9kz89QqZ/lrA772RQW5cUMvAopHc9UlglsBX6SDRfuDF8MFNGuSG6a5pd8wWYFT79kb+3h4M
+ HYiqV9dt1Cne2JR/ULFPH31hN+0BasU=
+X-Authority-Info-Out: v=2.4 cv=LIDz05W9 c=1 sm=1 tr=0 ts=6b2d6431
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10
+ a=1oJP67jkp3AA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=FseGFa0Ubrda8wqeEFuV:22 a=BcP2M7hESJe1IMZp_foK:22 a=UX8lIbd76sIwmhvrRi8A:9
+ a=QEXdDO2ut3YA:10 a=QYH75iMubAgA:10
+X-Proofpoint-ORIG-GUID: CM2TFVcnwSdFCYqy7g2U2wVA8sbuaKHM
+X-JNJ: AAAAAAABL0Dus3AzgJACmRVCEvRnCkZW9OyimwHOZWfsOwnxWdgmH/SmzMDNzyjq0R6LFA
+ 3SbsmxtoCIwR18XoO8wnBAFiR1xL2eUYZTh82nzBadi5JRxsDgNhlDe8TrQJk0+3FAp1gS
+ geien01ojUyWG3zkD14xeqatUxONbGLiCuJfrWSZbYrhzMQrB5V0kWCdrdgb/sJeFh/8rn
+ 6smvch+PcB2T8IHy+WApd7DkZJZovHSTe7NhgA8fmFbw8/aecrOxI1jihZyQE7QJjcADRc
+ oudAaruWyM2VJfhzQPfk2MM2Ru1+o9Atb8kpms52LLECJl+g2B7mPdrIhB79TVwpabIizc
+ b06hSXIvYBYvpcgnwGHq/90clPIKnCcGltkaeS8M6Ngyi/FE72TDWLwuUfPAebSQqDRgGX
+ izhgyiRyv4nS9KQ6rCrg4QYnlastGojWHhWKGeouVN9tD9Y1fdacZRUkHIY3Hr360dGdmn
+ dCvN6txESBblMQYw8Neg2yc9r/W/G4/A1lIne9/2E6MirqjOraU7EjTUakQXoromQBuRNn
+ /tvKbvhhFLqRVWHVmTy4/UaIH2Y83AL+/YpJcVq0qvmqXE1lraD9jDWJ5WuG0fVeXeejA3
+ DmkRZfHztrj7iC+7H/XCWcvNJvcJJqm53IQCt2ZbdmySNSVKuCJIMSADRBKzV5IvF6tB0c
+ 3mRiOxJCdhxrfiGez+YdekrGzNZQXuuI6VtCBEpXMp4nLV3taVF+G2GnXT6nWRjbE+4YI3
+ PIt4mwXmjzHna+Y8PIsqzrHzDuPBeIgUwIrJKE+YwujulT+cnPL0b07IRur7t8DWjz6pI0
+ Tbu1pLOQ/5Ud7LvD6L+IXr9R/zlfdZQcOskjSeLoaLpe9TFromBg/5RaBjWUCz5BT8/yF2
+ I5aOPVx0GJo57yyx17audGTXOQc0iFeJePreCurzJqHVTrbI1WwjumdD0D55QZqi5phTlB
+ Mb7rtZw66COdJaebnSyvKDyax95hMwxxgmFkt5W362mrjW4lj/WD8yx5EA3AuNxLMTvWyA
+ uPXXLplafbnmWQHaMyNZQyNHGn0LgoU+l9RDdFQ8BbizBbPnEEeUOHGnHpzoCXogf2zbLy
+ QPzu59Yd6icX5XdtVxx5Tc82VQEzmFpel17/VRZCu/a8gVfKv4cTTF9XWoOrjtyEEy/awo
+ 6Rb4hGha0spU6t4VCyqhgp0p7HREQdE0Asvj+gocbIH175VM5ajlurz6DXWACa/fpn+wGR
+ d03IwV/JMukgIlDmuQr9oxOwdq5O5KSITO9Gz2ez9PRBVGU=
 
-imx91_tmu_probe() enables tmu->clk with devm_clk_get_enabled(), while
-imx91_tmu_runtime_suspend() disables and unprepares it. On unbind, the
-device is runtime suspended before imx91_tmu_action_remove() and the
-devm clock cleanup run, writing TMU registers with the clock off and
-disabling an already-disabled clock.
+Hi Asdlerto,
 
-Add a devm action right after devm_pm_runtime_enable() to resume the
-device before runtime PM is disabled and the clock is cleaned up.
+> If you're interested, I could send a follow-up on top of your series
+> that adds TEMP through io-channels, and VOLTAGE_OCV from the gauge,
+> once this is merged.
 
-Fixes: c411d8bf0699 ("thermal/drivers/imx91: Add support for i.MX91 thermal monitoring unit")
-Signed-off-by: Cong Nguyen <congnt264@gmail.com>
----
- drivers/thermal/imx91_thermal.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+Thanks for testing, and sorry for the late reply. Yes, please send it. The
+driver is in Linus's tree now. The Tab S9 has its battery thermistor on an
+ADC channel too, so I can test it.
 
-diff --git a/drivers/thermal/imx91_thermal.c b/drivers/thermal/imx91_thermal.c
-index 081e9f812886..4f14c1b9685d 100644
---- a/drivers/thermal/imx91_thermal.c
-+++ b/drivers/thermal/imx91_thermal.c
-@@ -172,6 +172,18 @@ static void imx91_tmu_action_remove(void *data)
- 	imx91_tmu_enable(tmu, false);
- }
- 
-+static void imx91_tmu_pm_runtime_resume(void *data)
-+{
-+	struct device *dev = data;
-+	int ret;
-+
-+	ret = pm_runtime_get_sync(dev);
-+	if (ret < 0)
-+		dev_err(dev, "Failed to resume device (%pe)\n", ERR_PTR(ret));
-+
-+	pm_runtime_put_noidle(dev);
-+}
-+
- static irqreturn_t imx91_tmu_alarm_irq(int irq, void *data)
- {
- 	struct imx91_tmu *tmu = data;
-@@ -315,6 +327,10 @@ static int imx91_tmu_probe(struct platform_device *pdev)
- 	if (ret)
- 		return ret;
- 
-+	ret = devm_add_action_or_reset(dev, imx91_tmu_pm_runtime_resume, dev);
-+	if (ret)
-+		return ret;
-+
- 	tmu->tzd = devm_thermal_of_zone_register(dev, 0, tmu, &tmu_tz_ops);
- 	if (IS_ERR(tmu->tzd))
- 		return dev_err_probe(dev, PTR_ERR(tmu->tzd),
--- 
-2.25.1
+Have you started on the charger and Type-C parts? I can test those as well.
 
+Best regards,
+Nizat
