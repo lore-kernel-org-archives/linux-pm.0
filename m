@@ -1,79 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798082934;
-	b=0kPfZondglzl16ZMzCx9ER6etY0nR9loSv6YbBMcecE181SmL8xJ1XnzDlh/GPomYtMX
-	 w5l3V0ucewU6UTh8gbGCyYm2c+8Rcm+q7T7RKeq8Cq3sm4YC+CECFqseQ1aQP72jCmHwo
-	 Xexgo98yXM0v5CvD4Sshhkng60sBUZ0zTnH+nrbr3XQqm5K+aInGHuuIb6aCOzo0murL9
-	 QHyR6EZ2Y4VKkM6AsoiHOTVQwfH+dg7SIp4aVMy95wT5033lVmLGjPn2lEoJ3+2yrDZ6t
-	 W5/7UQzUwtrDRULYoDu2ua9a4VHc9dDnimR02MmWY0ViL+SsxNhHMwydvNtV/iLQRlA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798082934;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KeGRAEDgjMJgR0Bz1uxycBZsAYDk28hSlSulW3BlVm0=;
-	b=tjmUQrCNKQC1xrcr5phYei8Jg399YYZcKc3BmhgPSSEdN8QmWOfvzcrBzlKwMKvsrJkJ
-	 O6eHMVot/MBnoa6bM2t/di4gFRM43voKzLt+zVEuX+V2kXnAvt0P/xz5zbvjUrxiAIevY
-	 zPHr9LJu6iITncn8L39ZO2pwxJIbLPlJZvcn2ZekLSZk68OlknN3fp9XlHuvUbFAIdQ6t
-	 qQLr2TEsdwDJWom878ZwaYH76AQCH+44+mC3LzcWVN+jaunDXuMSF9w+BO8qZqbmko6mL
-	 5rT9EegL8DvykkcrlsQUnCjwuI/TPGUR9mbipw2r/czTkkR5ksjontAHaBgYapfOJTw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZvAh2V/h";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D61606A6A7;
-	Thu, 24 Dec 2026 03:28:54 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZvAh2V/h
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798082934;
-	b=mkrtOFXVxdKoVQraDHmCKfZcPbYuhXMlYCqLYEy0sYqecPNdXRN4o8+Ibjd0rDmkCLrW
-	 d2NWJ1HqocIScLNYkj/69lvg1A0bqA47EoHEKQhDAzD+2aEAxkupgQ/rJ0vX4yKTjd4+w
-	 +CAirT3M4wUOfBOdpJkI45ER8FnSBWAW/kB23n/hR4obv4RIKPMOBvfjYTK0TysCXmhrV
-	 kclpObCjvX7xMAXbAGrYQxKU6gr883jJHP2VWx3gvtutA67Uf+RpO3HxC0eR3ccZghEWg
-	 Zzwxc1iZbtG8OSMM0sw8DgYkVvWn9ejJ4aV7cOgNusP8HMLLYR61LispO8RZtxvKq7A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798082934;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KeGRAEDgjMJgR0Bz1uxycBZsAYDk28hSlSulW3BlVm0=;
-	b=FDm55D7w5Tq4Pkcsei5x0cuBblsPGd1cfs/FJvQeXO7+A7jBVprLW2smJP5K4qiaocj8
-	 aUm+7/5wnRoibbnHD+SiVPIxQS95xyGDD9ubL4JU0GPOJ12QsmuhSU0AUFvktD3JkbB+N
-	 ruAUQGrAke2cN0zR3b9wuC5i7vEchVkDDZitigaMyZyXcFDuGX6NuVzTrbwmOt6vx0P+q
-	 EbM93rs4JeuA+92QoRZy0z04odtTPnG9SiqylOEFl/qryIrLeRYKuV6K27jSgUsREQeh3
-	 3Fs+8+/AhKXQONBbxW5rrhgKUK4jcpziBfeiNwtpy+JNotRQ1pkceKYc01BKa9MEQvg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798086847;
+	b=KP9znR59dj2Hq8fY9sLEN8uCNgRJCOEUzvm5tz17HwyPyVRrXsXV8gMHeu+Yab4IDU3n
+	 TKheSRN0VAteJaFEbUMkwOinfMHmCIC0Fk1p/DeX7Fce3EIjmA69QwF5ttTNlnXzf4QIa
+	 R0kGS5k35fsyDZnL72inpB9Mwwh1Lvvu7FhnZg3EBtoF8DttcgYB8ZHqQyA3OTe2ZlO/M
+	 Y4jGLER3kFDvTA4aLDbHLa7DmdQ3e8F9IpZMGm0GImdJl9ZWSaeH81/15QjBaJ0KLk9yP
+	 2Trtm2sq1pPvd304MSymL69fn0ghqwZ2Afi5UPh0haoII9ppI6rT3NnyJkYOvp581PA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798086847;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=i27iQAr0bhMweMGNHJ2KDonoDj8b1EVb9vN/FDVHyPM=;
+	b=sV9nNw89XxAPNtTJk5kLLtwULd0fD1NVLRFJ0+eM4HyYCChfxzRPKys7wZPPPsjqDIBh
+	 Bcl/xr2XF5Ev3DFjLSC6JQu+i6DQSP4YLALiArY/NEm0ctAU6XNcHMriVh0IyrKhbo1Jp
+	 5nvDm7GNtq2J0Qo+OYSHDMormv8hXZZCEI+llitcidZEr8ipE+9tuT7ejpc2GYsn6pKVo
+	 P6N0jGTTUAZ6G6zlSv7kSPpb9aIHt2QXfnL5acNQIclB92bFs/6t0p28m4u2RBRQyVqzZ
+	 +x9EtUpjvYsRoOY1T6HhYcZMcwFinZCgwaZlSviDiAYfuB7S4vUG89a7znOz3fReUYA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nFqpzabo;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3FB6D1F00AC4;
-	Thu, 24 Dec 2026 03:28:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798082934;
-	bh=KeGRAEDgjMJgR0Bz1uxycBZsAYDk28hSlSulW3BlVm0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZvAh2V/hkQVew22nWPpgWl16ml8AdHyps18VQD7piAbcagLVptqILQF9WWjwAW+0e
-	 eO5Yuz8sWYQzzuO/9GNfbyTknLE4d6BEt2f4kLLMrUrTSmuo3GPyhI0KGoGaHOv4vU
-	 fIGOmR1WwR+z5TkLdNKXcN49ly/YZRctQMiwcM8GjlL9tkE3SYfXYe1b9fSOr1l/pu
-	 nn+A6U78vnBHpgdjfuL/2BVzXvaq2AuSYcXMyb77KWRv18LgZfZt9xH9SfL8Jaj38v
-	 OZv8Df2ZYsdjy7aWoVisqoXxKt1iFbKzbVKQnw7svNWWcpoxcyDKuiCWk3gg5/hWbg
-	 Ke/bK+c/zY38g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C0F8C57313;
-	Thu, 24 Dec 2026 03:28:52 +0000 (UTC)
-From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Thu, 24 Dec 2026 03:28:54 +0000
-Subject: [PATCH v2 6/6] power: supply: max17042_battery: Write the
- io-channel temperature to the gauge
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF0F7606A31F
+	for <linux-pm@vger.kernel.org>; Thu, 24 Dec 2026 04:34:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF0F7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nFqpzabo
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38abd922fc3so3929324eec.0
+        for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 20:34:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798086846; x=1798691646; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=i27iQAr0bhMweMGNHJ2KDonoDj8b1EVb9vN/FDVHyPM=;
+        b=nFqpzaboHEw/vvvuQtFoRHFseCHsIw4KSjWmTF/BLbe7A6jEnR6XwenPBaBpl3RD3u
+         dWu7UN38RW0GZhs5mWzQR/0YvL23dcAfABOnvAvq8o3PSpPL8ITw9H+s5a2nZU6tsEBg
+         Ms3McXfE1wbSNV6qHI4LvgvJjBzwYFfsc42o2EBQfCQM+5S0VHnPHaopOl5GWwOiUf9E
+         FqzZdBk4n4T4qjpBjW9rpmP+2PnZ9Naqw92F7+x3t8cLXURIVkebq4PcXJ3G5VWUcxVL
+         lQQ5/D3hIAAEl8KlRVDgr19yvdUiso2jE7qjXegU9E8Be2pkDgYC9ArVWfn6eBN/Py/V
+         QHNg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798086846; x=1798691646;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=i27iQAr0bhMweMGNHJ2KDonoDj8b1EVb9vN/FDVHyPM=;
+        b=AXzIeZJuE20PJwIpQN2oSgrWAK/PCtFvvEho93phFd9XubfaDNdelq0wiKq3W5hbNy
+         imYj7/RKXmqkJR+vZqNnKMjedCV6TXfgFrHMo7zanpMtu8RQmAsj9MoKBRs8rv7i7ONM
+         WvGG/KjynaJ6aFmx3yn0ocJ9tzbcLUDWd/5JI9zakC7dltoHuZ1fEvS9hlZTmKYD8pGc
+         tJoryv2rr4Sxk7kD1GGxbuQ6097E7ePr97U3QKlb9Y6SRjaAZwT+LrNorNSuWly0OzGc
+         k9WNOYIMuMUp6/ZengdX5EoE/+vZoWzJC0YsYVQkOs7Um07HRv8FsR4a/GLRkyhPgLdF
+         VIIg==
+X-Forwarded-Encrypted: i=1; AL+hErFdi6ylUFJoByJnc+QbX3C0h3Q0aPj3MpUmxapkMkQR4v8sIeXysKAowHRA7C798mwlG0A/CH0oqA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEt9lJpEjKOLc1KPLq1mUzTv56ENUTsOp5MNT7hbIq+z2Qujer5
+	JkONLHVINyZo3STEGMYKbCb1yTW49cH3c11CZOi9HRuhK3coxrReVl82
+X-Gm-Gg: AZFdTZfWrH8pT50rsC2PSfJVOnzNONf6E3uDCp12ShFUqj/9YbugClwI1kha75upIBN
+	RSlxT7VcgcK7sjf+jDkwLz4a2ezFtISIKXDBeoQy9l5KYJiNaASc9m9IOzIZgehvi2xLSS1JtYV
+	sDfq+rV2Qn9NMRB9XYx+iDIbHtswF1QT4w7XU71z/rjRUpp6Zrwt5Y6dqORnmrybbdm34q76vY2
+	4GVII+/dNJV+6nLE4ukJ/JPMMIsMmVwc+I/qPQAFaKQFVDNHk4KGORA6MrvIx2FxQCUES4RCvF4
+	uNpx/8jKi3m26alGuOins3TC8ogbvHtPbFGGs6V/kFBWMOQuhXOAp5gBm7ol3mIs9IYoG7r2ttY
+	iYlZlQlzM5yEa2fgVysi44/aNxJ8paFTzmhrczzSqApCOnfNUR1Asqpc5U+lUWeQHew54DogWm+
+	2eJx6OJU3yG3Y9N/4cmt6yLcEizXzVrWYpmHwPBZ5mVoiUzgkl3SQXKXWpWuCv7sK82qEGYoHvM
+	LHZxmARsrIVyVQPYBW9tESw8jgghGK8NsZHRF6fpISn+CO+7q6Y+aTYj8BPxizrFm2Nw1Zou/Rf
+	0Xkkgwei9rusjhtKidYHMLWM4krnmNhqqcn6yp/v3BA=
+X-Received: by 2002:a05:7300:5b83:b0:38a:43f3:f05a with SMTP id 5a478bee46e88-38b278826acmr10676190eec.13.1798086845796;
+        Wed, 23 Dec 2026 20:34:05 -0800 (PST)
+Received: from jm-X870 ([2001:e60:112c:7e44:b0fd:d9d2:629:7d9e])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d075e9350sm12649890eec.23.2026.12.23.20.34.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 20:34:05 -0800 (PST)
+From: Jaemyung Lee <ldc.jml@gmail.com>
+X-Google-Original-From: Jaemyung Lee <jaemyung.lee@samsung.com>
+To: Eric Chan <ericchancf@google.com>
+Cc: Jaemyung Lee <jaemyung.lee@samsung.com>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Len Brown <len.brown@intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Pin-yen Lin <treapking@chromium.org>,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] PM: sleep: core: Skip inactive links when clearing direct_complete
+Date: Thu, 24 Dec 2026 13:34:00 +0900
+Message-ID: <20261224043400.437432-1-jaemyung.lee@samsung.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261211152825.652122-1-ericchancf@google.com>
+References: <20261211152825.652122-1-ericchancf@google.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,147 +105,32 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-b4-max17042-v2-6-56e1d576995b@enser.io>
-References: <20261224-b4-max17042-v2-0-56e1d576995b@enser.io>
-In-Reply-To: <20261224-b4-max17042-v2-0-56e1d576995b@enser.io>
-To: Sebastian Reichel <sre@kernel.org>
-Cc: Hans de Goede <hansg@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
- Marek Szyprowski <m.szyprowski@samsung.com>, 
- Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>, 
- Purism Kernel Team <kernel@puri.sm>, Rob Herring <robh@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082930; l=4167;
- i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=7TlHNLcHH4+b8LC0NDcof/HyMsr7zCAKACwnrLiHQac=;
- b=u6VvuYADXXgY6uejfLet46JukK5F/k+3b/skUvcPt6aYc9L0W1zOgOs2HHlXtzRdAdU7DwzFx
- bXtMu21/eiUB5HX/j5UZg61vV3A9+kSfW1hXdKMfH10O8moc38kdC+9
-X-Developer-Key: i=emcp@enser.io; a=ed25519;
- pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
-X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
-X-Original-From: Erik Peterson <emcp@enser.io>
-Reply-To: emcp@enser.io
 Content-Transfer-Encoding: 8bit
 
-From: Erik Peterson <emcp@enser.io>
+I reproduced this on a Samsung Galaxy Book4 Edge (X1E80100) with a
+v7.3-based kernel. Three unbound CoreSight devices were affected:
+10048000.tmc, 1004f000.tmc and 10b06000.replicator.
 
-When CONFIG.TEX is set, the gauge does not measure temperature. It uses
-whatever the host wrote to its Temp register for the TALRT_Th alerts,
-which temp_alert_min and temp_alert_max program, and for ModelGauge's
-temperature compensation. With the previous patch the driver reports
-the battery temperature from an io-channel, but nothing writes it to
-the gauge, so the alerts and the compensation still work from a stale
-value.
+Before the patch, I traced 10001000.ctcu and dummy-sink clearing
+direct_complete after the suppliers had already disabled runtime PM.
+The links were both dormant and marked SYNC_STATE_ONLY. Even with
+pm_test=devices, disable_depth increased by one per cycle.
 
-When the temperature comes from an io-channel and TEX is set, write
-each reading to Temp: on every temperature read, at probe, on resume,
-and every 20 s from a deferrable work item in between. TEX is checked
-on each write, as a power-on reset of the gauge restores CONFIG's
-default.
+With this patch, I ran eight consecutive pm_test cycles (devices,
+platform and processors). On all three devices, direct_complete
+stayed set and disable_depth went from 1 to 2 and back to 1 every
+time. The unbalanced pm_runtime_enable warnings are gone.
 
-Suggested-by: André Draszik <andre.draszik@linaro.org>
-Signed-off-by: Erik Peterson <emcp@enser.io>
----
- drivers/power/supply/max17042_battery.c | 45 +++++++++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
+With pm_test=platform, I used kprobes to sample disable_depth at
+function entry. All three devices showed the same values:
 
-diff --git a/drivers/power/supply/max17042_battery.c b/drivers/power/supply/max17042_battery.c
-index 339f2b32f3cf..5fb313c36293 100644
---- a/drivers/power/supply/max17042_battery.c
-+++ b/drivers/power/supply/max17042_battery.c
-@@ -73,6 +73,10 @@
- #define MAX17055_DNR_POLL_US		10000
- #define MAX17055_DNR_TIMEOUT_US		2000000
- #define MAX17055_INIT_RETRY_DELAY_MS	10000
-+/* CONFIG.TEX: the gauge takes its temperature from the host */
-+#define MAX17042_CONFIG_TEX		BIT(8)
-+/* How often the io-channel temperature is written to the gauge */
-+#define MAX17042_TEMP_WRITE_MS		20000
- #define MAX17055_REFRESH_POLL_US		10000
- #define MAX17055_REFRESH_TIMEOUT_US	1000000
- 
-@@ -97,6 +101,7 @@ struct max17042_chip {
- 	int    temp_min;	/* in tenths of degree Celsius */
- 	int    temp_max;	/* in tenths of degree Celsius */
- 	struct iio_channel *temp_chan;	/* battery thermistor on an external ADC */
-+	struct delayed_work temp_work;	/* writes temp_chan's reading to the gauge */
- };
- 
- static enum power_supply_property max17042_battery_props[] = {
-@@ -144,6 +149,15 @@ static int max17042_get_temperature(struct max17042_chip *chip, int *temp)
- 
- 		/* millidegree Celsius to tenths of a degree */
- 		*temp /= 100;
-+
-+		/*
-+		 * With CONFIG.TEX set, the gauge uses its Temp register, which
-+		 * only the host writes, for the TALRT_Th alerts and for its
-+		 * temperature compensation. 1/256 degree Celsius per LSB.
-+		 */
-+		if (regmap_test_bits(map, MAX17042_CONFIG, MAX17042_CONFIG_TEX) > 0)
-+			regmap_write(map, MAX17042_TEMP,
-+				     (u16)DIV_ROUND_CLOSEST(*temp * 256, 10));
- 		return 0;
- 	}
- 
-@@ -157,6 +171,25 @@ static int max17042_get_temperature(struct max17042_chip *chip, int *temp)
- 	return 0;
- }
- 
-+static void max17042_temp_worker(struct work_struct *work)
-+{
-+	struct max17042_chip *chip = container_of(to_delayed_work(work),
-+						  struct max17042_chip, temp_work);
-+	int temp;
-+
-+	/* The read writes the temperature to the gauge */
-+	max17042_get_temperature(chip, &temp);
-+	queue_delayed_work(system_freezable_wq, &chip->temp_work,
-+			   msecs_to_jiffies(MAX17042_TEMP_WRITE_MS));
-+}
-+
-+static void max17042_cancel_temp_work(void *data)
-+{
-+	struct max17042_chip *chip = data;
-+
-+	cancel_delayed_work_sync(&chip->temp_work);
-+}
-+
- static int max17042_get_status(struct max17042_chip *chip, int *status)
- {
- 	int ret, charge_full, charge_now;
-@@ -1591,6 +1624,15 @@ static int max17042_probe(struct i2c_client *client, struct device *dev, int irq
- 
- 	chip->irq = irq;
- 
-+	if (chip->temp_chan) {
-+		INIT_DEFERRABLE_WORK(&chip->temp_work, max17042_temp_worker);
-+		ret = devm_add_action_or_reset(dev, max17042_cancel_temp_work,
-+					       chip);
-+		if (ret)
-+			return ret;
-+		queue_delayed_work(system_freezable_wq, &chip->temp_work, 0);
-+	}
-+
- 	ret = regmap_read(chip->regmap, MAX17042_STATUS, &val);
- 	if (ret)
- 		return dev_err_probe(dev, ret, "failed to read status\n");
-@@ -1679,6 +1721,9 @@ static int max17042_resume(struct device *dev)
- 		max17042_enable_soc_alerts(chip);
- 	}
- 
-+	if (chip->temp_chan)
-+		mod_delayed_work(system_freezable_wq, &chip->temp_work, 0);
-+
- 	return 0;
- }
- 
+                         Before    After
+  device_suspend            1        1
+  device_suspend_late       2        2
+  device_resume_early       3        2
+  device_resume             2        2
+  pm_runtime_unblock        2        1
 
--- 
-2.56.1
+These were suspend tests, not full suspend-to-RAM cycles.
 
-
+Tested-by: Jaemyung Lee <jaemyung.lee@samsung.com>
