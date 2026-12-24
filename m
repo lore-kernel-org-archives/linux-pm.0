@@ -1,49 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798114058;
-	b=c6j+CxlE6a2Hl+x+F8j0n9UlCQF5spkjP/vgmE5vaQRrw6kcm6gBVm5j5Wi5QgT3ccVa
-	 sRTRC6bqMq/2l5n2k/rfj71NydwE+aUphJaiY3PY7/OXiS/0ruAMzmfMR9MCDWrwGAaWU
-	 fzVvW/gTu69oaDmLbE/QQoWWStMegyXug3QJWKcfhfdy5DGTCvlpOX69FC7HI/PWLVLOj
-	 uduNYljNA+k7Ioc6jLrFvUkyAOkzzaGi7LEjqDnOoiO5Tn7Nbqihdh7Sxako+iSg6Fkmf
-	 PwDjG1h4Hp9aStuR8OQ29Dc1e61FCaKBapm8cYw6om2NBl6clYkb5VGdwoyktfU2PSw==
+	t=1798114258;
+	b=dHj4FnEy8DHKtnJRFxtufsnfSp+bUDSHl46pFTwP+3aAOuI2n6azwk4B06yC1SE5scIr
+	 GpruncP1AtbivXEs19HNf5c5ipg90jvtY/1b5gykiGV4WryswwEqcG53q8hBZUhU6V3O6
+	 R1A48eN6jQE30at+u3M7hWg54RH9C/YAVIHCWcGmcEy4mYUtUn7IeEYjweVceQ7vDPP1f
+	 nqsTX0L/kN3NUS9NWMyTBiGsYQe/CsBIfUvygoWExNwPc7PYKh2MHSNR+mKgRIPp1R42J
+	 BTFTNIPNdRk7jCZNGAO2OQ5bWxWzkOwGGt0a4NnzOZ13NRr0rqnjmHtg32Y4ltejTkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798114058;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=FkZA93fMtEjIw1xK+FLFLPk10ifm4fuDYFDPRQiheFk=;
-	b=TQY8UDa1V2LKnemL2DhcDCwt0mpJurlyePbzNbU9iMS9tXN6j9AjxmwSRtwl1wNCD/nf
-	 4uaZINOOFlXPeemOR+IyKY0C8R+iV3Bmyk4el/c79oqblOreScWpVIF+ETvLiCMe54W1Y
-	 +Nf9oWfoZSBErf0WxABLe96mwc5dStodLaPhBrNShervoWtl1s7g1YvHRJypDHHGwiGMt
-	 Qyog02S0rxbfNWu8fbE3N10etIYOmgNazRrK/FQI2KG7SnBidL4GhthFbZydwxPmLJZYq
-	 tM/IhlFB2lFywEVWQhoZyC6htlkxWvZevU4aBpNf8pWk95uh+KajLRyv/yrZJn3/l1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798114258;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Content-Type:
+	 Date:Message-Id:To:Subject:Cc:From:Mime-Version:
+	 Content-Transfer-Encoding:X-Mailer:References:In-Reply-To:
+	 X-Last-TLS-Session-Version;
+	bh=B3YqMgFIjnBFZmRItPqepDOisIf57nSLhPtT7IKUl0o=;
+	b=0bzsUBzRuwDsCLJuzJ+5snOz5pb3/039W+wZw+/5nOEMxtGsg8dl4YBONfyJ8aazGsL4
+	 nCvIsrSXTURjxznx+wvSqVt34Z4MaN9BOarsxKAihJqbOuVkMXfgSMLccfRgRdXGcKJ61
+	 h5qzWiiFjWynTKiSRKU22RmsnPJFin+8chm8X8Nu5ApwAR1ATB/Y8lgNPC0i8SvmnoLG8
+	 Z7YmjhaRKVYe88x4qe+bQtgrp87Zo2S8l+11yXFJjXXE4zSV4yB5Mur+WJRKt59IeA91i
+	 /MGW4WttG08Ay3RDwecnRQjGMpRrq5Xd2gI8vLP48ptL/laDfIAWHm5SLgU5kgsvyZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=jFAzOkzm;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5B378606A31A;
-	Thu, 24 Dec 2026 12:07:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B378606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fHsvtAFs;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED378606A31A
+	for <linux-pm@vger.kernel.org>; Thu, 24 Dec 2026 12:10:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED378606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=jFAzOkzm
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F2F241476;
-	Thu, 24 Dec 2026 04:07:34 -0800 (PST)
-Received: from [10.57.1.142] (unknown [10.57.1.142])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id CB2A03F85F;
-	Thu, 24 Dec 2026 04:07:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798114057; bh=xaA0iDeNWd4N5f8CHiXE5L2X8vIVw5xzwV+hMwbmUz0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=jFAzOkzmshHu7P+ExLiY2OyFjLfzR6H+WCbJ1DQe+9fW6ABKvAP+k3frdHKQKS/XT
-	 AtvgfjqnuzBYSLk+4QCQ4mNBevQnz6vRwgI0lNHGPEZT9quxV186ypM2TPoins5gR/
-	 rBPTFnOnZVHAL4UpxEnqm7rNkH0+hJBtZzIhI+zk=
-Message-ID: <2fd8a924-7e32-4fde-98b4-d5486ada86e8@arm.com>
-Date: Thu, 24 Dec 2026 12:07:30 +0000
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fHsvtAFs
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id C5C70C0D61A;
+	Thu, 24 Dec 2026 12:10:54 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8847B604ED;
+	Thu, 24 Dec 2026 12:10:55 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 65F6D103C13C8;
+	Thu, 24 Dec 2026 13:10:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798114254; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=B3YqMgFIjnBFZmRItPqepDOisIf57nSLhPtT7IKUl0o=;
+	b=fHsvtAFsg66XWJdnNSV1Ndp4W7TUy7mprqIEDv5c4weqLuPSant/OU7HJubVVPS79DecOO
+	dK9qULnQl/w9tPzMqubq2o4xHAh/1aoNop5/xC0Xy1C9JN/FJWJsI42vGWmQ+gIHvGKAp8
+	gMiH7VuEmJXabvZax+SqjVrNYlvycGHi8W6RmzqgTBhAiHEw31NZvguux0F1YIaaUMEai6
+	4gOVWoZnQ7c2XY93Nja+I00pNpQEY67SA0x9Sl/8tgBi2RcqBAOLmk1WK/H9A2nLAyqoJQ
+	8l+Zydi2tgiCkAwWbxOzue8mPkLn3QjDebsldWvTLCWh8rP7z4Bxb5rNJw7WzQ==
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 24 Dec 2026 13:10:47 +0100
+Message-Id: <DNSYAXUFVX3H.3VID7KTMYRQDV@bootlin.com>
+To: "Vant0m" <vantom@protonmail.ch>, "Daniel Bozeman" <daniel@orb.net>
+Subject: Re: [PATCH 1/2] pmdomain/rockchip: skip QoS operations for
+ idle-only domains
+Cc: "Jonas Karlman" <jonas@kwiboo.se>, "Shawn Lin"
+ <shawn.lin@rock-chips.com>, "finley.xiao@rock-chips.com"
+ <finley.xiao@rock-chips.com>, "Ulf Hansson" <ulfh@kernel.org>, "Heiko
+ Stuebner" <heiko@sntech.de>, =?utf-8?q?Alexis_Lothor=C3=A9?=
+ <alexis.lothore@bootlin.com>, "linux-pm@vger.kernel.org"
+ <linux-pm@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org"
+ <linux-arm-kernel@lists.infradead.org>,
+ "linux-rockchip@lists.infradead.org" <linux-rockchip@lists.infradead.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+From: =?utf-8?q?Alexis_Lothor=C3=A9?= <alexis.lothore@bootlin.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -52,123 +75,66 @@ List-Subscribe: <mailto:linux-pm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 1/3] cpufreq: fix policy max not returning to non-boost
- freq on boost disable
-To: Ananthu C V <ananthu.cv@oss.qualcomm.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Viresh Kumar <viresh.kumar@linaro.org>,
- Vincent Guittot <vincent.guittot@linaro.org>,
- Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
- Pierre Gondois <pierre.gondois@arm.com>, Jie Zhan <zhanjie9@hisilicon.com>,
- Sudeep Holla <sudeep.holla@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
- Lifeng Zheng <zhenglifeng1@huawei.com>
-Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
- linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
- driver-core@lists.linux.dev, Oleg Keri <okerixx@gmail.com>,
- Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
-References: <20261224-schedutil-boost-frequency-handling-v6-0-25e79e59ffb1@oss.qualcomm.com>
- <20261224-schedutil-boost-frequency-handling-v6-1-25e79e59ffb1@oss.qualcomm.com>
-From: Christian Loehle <christian.loehle@arm.com>
-Content-Language: en-US
-In-Reply-To: <20261224-schedutil-boost-frequency-handling-v6-1-25e79e59ffb1@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <G8-TLDaldDaTO-Pj_cGftoKbL9bUhh-e__rNgwAlmWy84F9ns8v3MogyunVsnY5_wiv1O-9SuMzX8dUjJbZM6fuvhrNhClKBcxgygxM0w9o=@protonmail.ch>
+In-Reply-To: <G8-TLDaldDaTO-Pj_cGftoKbL9bUhh-e__rNgwAlmWy84F9ns8v3MogyunVsnY5_wiv1O-9SuMzX8dUjJbZM6fuvhrNhClKBcxgygxM0w9o=@protonmail.ch>
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/24/26 09:03, Ananthu C V wrote:
-> Commit 538b0188da46 ("cpufreq: ACPI: Set cpuinfo.max_freq directly if
-> max boost is known") made the frequency table scan only raise
-> cpuinfo.max_freq to preserve driver-provided max above the table
-> maximum. Commit 6e39ba4e5a82 ("cpufreq: Add boost_freq_req QoS request")
-> then switched software boost toggles to use cpuinfo.max_freq instead
-> of policy->max for the QoS limit. As a result, disabling boost after
-> enabling it leaves the QoS limit at the boost frequency.
-> 
-> The table scan still lowered policy->max directly, so an immediate
-> read of scaling_max_freq could show the non-boost maximum. A
-> subsequent policy update could overwrite that value because the boost
-> QoS request still allowed the boost frequency. Commit db80ad776cd2
-> ("cpufreq: Remove driver default policy->min/max init") removed that
-> direct assignment, making the stale limit visible immediately.
-> 
-> Add a forced update argument to cpufreq_frequency_table_cpuinfo()
-> and use it when toggling software boost so cpuinfo.max_freq and the
-> boost QoS limit can fall to the highest non-boost table frequency.
-> Keep the existing guard during table validation to preserve
-> driver-provided maximum frequencies.
-> 
-> Suggested-by: Viresh Kumar <viresh.kumar@linaro.org>
-> Fixes: 6e39ba4e5a82 ("cpufreq: Add boost_freq_req QoS request")
-> Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
-> Signed-off-by: Ananthu C V <ananthu.cv@oss.qualcomm.com>
+Hi all,
 
-Reviewed-by: Christian Loehle <christian.loehle@arm.com>
+On Tue Dec 8, 2026 at 6:11 PM CET, Vant0m wrote:
+> Hi Daniel, all,
+>
+> On Tue, 28 Apr 2026 01:32:17 +0000, Daniel Bozeman wrote:
 
-> ---
->  drivers/cpufreq/cpufreq.c    | 2 +-
->  drivers/cpufreq/freq_table.c | 6 +++---
->  include/linux/cpufreq.h      | 2 +-
->  3 files changed, 5 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-> index 48b2ccaa8c0b..994888e16708 100644
-> --- a/drivers/cpufreq/cpufreq.c
-> +++ b/drivers/cpufreq/cpufreq.c
-> @@ -2872,7 +2872,7 @@ int cpufreq_boost_set_sw(struct cpufreq_policy *policy, int state)
->  	if (!policy->freq_table)
->  		return -ENXIO;
->  
-> -	ret = cpufreq_frequency_table_cpuinfo(policy);
-> +	ret = cpufreq_frequency_table_cpuinfo(policy, true);
->  	if (ret)
->  		pr_err("%s: Policy frequency update failed\n", __func__);
->  
-> diff --git a/drivers/cpufreq/freq_table.c b/drivers/cpufreq/freq_table.c
-> index ea994647abc8..2650fa98c263 100644
-> --- a/drivers/cpufreq/freq_table.c
-> +++ b/drivers/cpufreq/freq_table.c
-> @@ -28,7 +28,7 @@ static bool policy_has_boost_freq(struct cpufreq_policy *policy)
->  	return false;
->  }
->  
-> -int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy)
-> +int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy, bool forced)
->  {
->  	struct cpufreq_frequency_table *pos, *table = policy->freq_table;
->  	unsigned int min_freq = ~0;
-> @@ -54,7 +54,7 @@ int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy)
->  	 * If the driver has set its own cpuinfo.max_freq above max_freq, leave
->  	 * it as is.
->  	 */
-> -	if (policy->cpuinfo.max_freq < max_freq)
-> +	if (forced || policy->cpuinfo.max_freq < max_freq)
->  		policy->cpuinfo.max_freq = max_freq;
->  
->  	if (min_freq == ~0)
-> @@ -351,7 +351,7 @@ int cpufreq_table_validate_and_sort(struct cpufreq_policy *policy)
->  		return 0;
->  	}
->  
-> -	ret = cpufreq_frequency_table_cpuinfo(policy);
-> +	ret = cpufreq_frequency_table_cpuinfo(policy, false);
->  	if (ret)
->  		return ret;
->  
-> diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
-> index be1eaa43aeb0..17beab6eac69 100644
-> --- a/include/linux/cpufreq.h
-> +++ b/include/linux/cpufreq.h
-> @@ -795,7 +795,7 @@ struct cpufreq_frequency_table {
->  		else
->  
->  
-> -int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy);
-> +int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy, bool forced);
->  
->  int cpufreq_frequency_table_verify(struct cpufreq_policy_data *policy);
->  
-> 
+[...]
+
+> Alexis Lothor=C3=A9 (Cc'ed) reported the same fault on v7.3.5 in November=
+:
+> https://lore.kernel.org/linux-rockchip/DN1SU0VCVFX6.IMNIIA3I6N4E@bootlin.=
+com/
+
+Thanks Sylvain for including me in this thread, I definitely missed it
+when investigating this issue.
+
+[...]
+
+> I don't know which of patch 1 and Jonas's change is the better fix;
+> that is for you to judge. I mostly wanted to say that a Zero2 with
+> the mainline DT now needs one of them, and that both work here. If a
+> new version comes, I'll gladly test it on both boards: after the last
+> few weeks, they are used to it.
+
+Same as Sylvain, this issue has been bothering me for many months, so
+I'd be very glad to see a fix merged for this issue, as it currently
+completely prevents my platform from booting.
+
+I just pulled linux-7.4.y and tested both:
+- the two original patches from this thread
+- the small GENPD_FLAG_NO_STAY_ON tuning from Jonas (+ the additional
+  continue on EPROBE_DEFER from Daniel, otherwise I get the same crash)
+
+And both versions allow me to:
+- boot my nanopi-zero2 successfully
+- make a USB wireless adapter probe and connect to my home router
+
+So for either one solution or the other, on top of Linux 7.4.0:
+
+Tested-by: Alexis Lothor=C3=A9 <alexis.lothore@bootlin.com>
+
+Thanks, and merry end of year,
+Alexis
+
+> For both patches, as rebased on v7.3.7:
+> Tested-by: Sylvain LE FLOCH <vantom@protonmail.ch>
+>
+> Thanks,
+> Sylvain
+
+--=20
+Alexis Lothor=C3=A9, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
