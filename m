@@ -1,105 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798076827;
-	b=iz1akMEIhqd/x+CetfwBZ3oDGapY4teWSL8L4ir+Akz55BAn/LQESFIiV/zry4Ohs1ZE
-	 BmIH/QPsZtBMomrv2WxygMWvJZdXp5212QjrdLf6GRmMq0q/7Htua1sw/+YIlCpb/Topx
-	 5lkjKJx928HnoUzlzyeV36mj9mSRVgAF9g+qMjzB+hLj4DxH9X9TplzhJKlvQgzeghQAE
-	 EfYnTyFjLNPcZIagmVe4QK/Uge0r7tNOOwkvidVUg3ZDxCQmOV60ynC+P2l5aq9UAelU4
-	 3N8qZJhGEG73W3Fqppd383Yb2B75gjLu+lGCcVSJoeHF2bEFFwV0zFqWhmdr5TmISyA==
+	t=1798076839;
+	b=HEArQOTN6d7LtvGMOfyFIKxDOb83RDgMbHG13kyGXNLtTXf1KiuWZf/oVS3B7+RCqf9z
+	 3espVlvvfkv7YcE4xb7A94vxeYjvuDfy1+7hGBdsoUlsuSPHK++jYRUoAowPmOTATUwpf
+	 qTT8UN/7RAVWea5wFTnh8/8iSnSy4qAENHOV1rXusR3c3tADadtwXNs0kyUY876gwsghZ
+	 EAgn+DTqzbdreJMKdgrRvQo+TAve/26FQc52nry4SwxJsdEJ4+QeZBbYsHcdgoBMojjVS
+	 plUqzcuQIpu3xY8+njCtpXFnbACum/E4YS4IbR6+GoQ/I9vh34cObvWeMBNiPxKOLeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798076827;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798076839;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=glg8dSCcZxtc9YnosCBTS7ZfSmw0ZLLo5XaYzcQg1mI=;
-	b=b6li8kluWa69xOHif0RJwN4Z4wUoG6h08ilDi+uVEkpveo4F9IBdrdElReFyxU67Y6oz
-	 DyGyeanf9NhxTRbz2HMbg9wXQ0KW6z/UrO4z9GM8ESn1U66bZhvuBXo2p+/U/vsP220jm
-	 qRWaXIP124sj0sWfbGBIPaQa1T+aH6SxIRb3ldN5OFIJI9EOwul3dFe9l9PbgGqnPNXb/
-	 cQXuLdVVzfKmjELgGQPSltWa23eE9MYCqRI22ZmX1jxqz6Fv/m/autSHoGVxGKMGpDgkn
-	 xaLSnK4jtJ56Q3m6mgbvBMyZdoXYw/ir5emuWsU59B8GQ3YasnITz06DKpQ4GXP1RfQ==
+	bh=/vj+hqyRnEwNpylttVi2pdLGXAhoEAtm4+hypKdUeOI=;
+	b=qVYtDhFHIUXkFXbJjWlumBcZtYtlUhAcMq5TSWuqt8DmiW/kX1vNjhtqRff5/xuytW7X
+	 MMG7ItR3IdsKniNZQVwdT7eG3T2g/7jhU8QItdn7Ibhw7ZNOg4oxf31zD/sWq1ZAz/0w1
+	 4bicJQbqmMLCLLmpvHKa35pNoUqFSF8+9oYfYOp4H7JPQIOC4jZGsR8v8M85+kzr4uhHi
+	 4a5VLdrtWwaTqPuE7yBYhMDKbXYB/NI0J/97N9zf0VWhfddXsI1Dzh6ysDESoiVHXHrcU
+	 dR0NUItHXYBNGpNu/533q2vFOwF0RkN+79q/h/JVDx+ouIYOhfrjRcOKOuX4y3xy8Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GNBd1uxi;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kalf2WyG;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C69E606A31A
-	for <linux-pm@vger.kernel.org>; Thu, 24 Dec 2026 01:47:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C69E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5EB7606A336
+	for <linux-pm@vger.kernel.org>; Thu, 24 Dec 2026 01:47:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5EB7606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GNBd1uxi
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so22247635e9.1
-        for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 17:47:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kalf2WyG
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ef905a69b2so1482098f8f.1
+        for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 17:47:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798076825; x=1798681625; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798076837; x=1798681637; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=glg8dSCcZxtc9YnosCBTS7ZfSmw0ZLLo5XaYzcQg1mI=;
-        b=GNBd1uxijjmWfTRk+DKAhLPM7JBGnn4V1SU9i5iOQX5sokW7r/fwy6CNRr7vRA7yX3
-         vEbVLFYJDnMRsTQWywe/c1qmw+Iv93O2WOvbdtI/IOhIzT8VqbNx8SIS/cnqvXGNjAd8
-         oCp1zH9uxo1aXheJ523tSi/vALddNE9T20KODEp5CHkJwEvExNLSj46ONi9MbgtlkVV8
-         oljDDkiO0iNUfFz9PCF9KK63FJqTQ25TgB9oOki7704X5nQc2ikhzURTTtSupFfMlTIh
-         QyXsBozAGwqDXbMB5yQPCyKpaYlDCXZjTkOVBhWJYoBQF9YnHxk+yBQYe1BLzhTqaTo7
-         bMKQ==
+        bh=/vj+hqyRnEwNpylttVi2pdLGXAhoEAtm4+hypKdUeOI=;
+        b=kalf2WyGZ/AhC62HUbC0qt2rSkNFqgv81Za6ZxgtxoxAEvff+zog2C7IPk4pMV6b7q
+         vo+0RTb6Xv/WYa/r4nG8mgVShi2wFfPjtenqlCmPs27HgEoYRqTYn4QG3VaOHwRtWbot
+         /Bp7gPJzWHmcp45cUYKX2KgGg31+SVqquykcVnssjEEqAhDKYraeF86n1soVWcJnxTYm
+         6AYVuzty/A0R6szkXLIbHGy507Tw5wufxYueoA+ubrnsPBFYFzhPYeMHq2T5q3if1+/D
+         JDV7TTYpgd5QLab6rFG9PRFsB6X3gaxr4ZUoDC4I+agRbgrc1kcaunehd97cl2VX3MNa
+         u9+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798076825; x=1798681625;
+        d=1e100.net; s=20260707; t=1798076837; x=1798681637;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=glg8dSCcZxtc9YnosCBTS7ZfSmw0ZLLo5XaYzcQg1mI=;
-        b=T6m0kBvIIgAihJ0cSNqhpdDgopPkKexN0/Qq2faZuCcsa5D3LW5dn51DFnrAMPBGUN
-         7KQlR4fPK5Wkp4M1oHY+eVfPQ/OWy76nco4/YrCihF5YhhW1TyaPivxHUKOAiDdE3k/I
-         VelG5tP01TVnmdvLLyzReNCZM4D+CAA4UvhspvCFJ2iJcB46L/n1+9886PZrSTQVG+o1
-         J+/vvaLGnTCRpbD2AdLnOgi/YzwRyHgJoX48tnzpUSzku0sJghiIeKuFlyyWk03oB48K
-         3ClYwU/XM1IZk4/9Cb4MCqUY2Bqoad4tCM3EWs4wtm/a+ZE4qF1MrvxE+CSqFk9s7gPt
-         Kh6w==
-X-Forwarded-Encrypted: i=1; AL+hErFkUKfLbNwQcD2uGG6NZdcsK1ri2H98P+CFHX8RN9KB2QG5KaZ3a8CJBaL/sm+xqLasfwMCfdAdvg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF3hfSJ+WMtKi1RknY9HZ0e/l1+VbTfIdjutkh+7iXG15Nk2iQm
-	4x09yJvf1H02gfqTui8Sw7+zMTUT8wowHBhuILEkbgfJZU3IHuFn2Dt/
-X-Gm-Gg: AZFdTZeJc7bGOaWL7LAvqOLH9Ut5wsq2z5cRQWj9KS28lCu7wTsTWmoUicaZ44uEE3g
-	VYQXLXhtqswFomfAVxVqH2obFg3pzmUrejoTgphVNsVzWRpyM8tFnjwB+OgLFt69aGf8MQNLAta
-	0Ii6mtvzxqHWGBPqfSvHskFGsLlpZvnxHMy4SD+rlg8jkvxaeX/2C+ZUrOJUDgmUyM/v9WcJcfl
-	Tv1dQbWMYjc2OMiQDhclexDUBO6BE8d6olE3hSvmocT8HNo0MId0aPkDRKvLTvgk/mG1+GRqnXM
-	3yC/EJWW54mFNlohMt1i54JnpqUJj7ILdDDDz28hKyulSD4K8/5Z4e2CTjhCK25QqEPx3Gv8NFc
-	AhkdTTr2zuh5r8tFBEh6fNFjmDaB8m8LgfAT84VpTXAStPJD6CFGqqEW+yLLIxTGxk2D/0x0cKi
-	1jRTGowdnCt6Vwb9f6N6spKb9LKCD9/J/vLWy2wBctVA2xLoJlpMvtoTL1EKkj7axGNWl8NuXmW
-	9AsE6rz0izTOnFzAdM4JwMWt+CvYeI0yv8/IRCbj8z9zmK+aVkjgoTnnDz3EQ0okY1+TrHaGnhX
-	CUBRzn6mdYbGotqY7cNjFs12ANbcZoHVjy6//O8Qiuiq2cpNY27sf8wVmvQu4tDIN0N1qWQdqYH
-	sHIwA5J1yMW4BrP7bFqU=
-X-Received: by 2002:a05:600c:8b84:b0:4bc:245f:67ab with SMTP id 5b1f17b1804b1-4bdcf8c0617mr108936325e9.35.1798076825292;
-        Wed, 23 Dec 2026 17:47:05 -0800 (PST)
+        bh=/vj+hqyRnEwNpylttVi2pdLGXAhoEAtm4+hypKdUeOI=;
+        b=R3bAx+x0OoV4WVFdXjnSaw/Z1FXpyNOGcz8fzQHoPqlnjft0rkQHz8iJqF6K2yB30Y
+         gkvrRDhvWGe4VjxQkhnH6NegypOZFA4y2aJnPtQ7VuXnqZmWw1IEVQxButtT7wUa+hY8
+         X7+RBwwx2RhL0JvQYJWkVxxxIKArUyl/NIF+paDm9roKDDdoWCDd5XTkPt9Pxoylro/I
+         Y2xxChpsDJXyfHw4tZYSHfv5DpkjQI6NW/iH+nbtYm0oKPmo7aobiybYsf4h5KeNDGG6
+         7coj/YCsdD5rH7/CTHUfIbl5uIsfaTjkN1f2MwU4hEtzU+M3UYNiyL9Uc8h5v7wbQB5O
+         FFmA==
+X-Forwarded-Encrypted: i=1; AL+hErHwwfzYfz1s3ixdn5c9Z9u8R3+VVACSUBm3X6VmUblvaemEW2T2EWLXCo3w3mpaJh9d61akk6mC8g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgQ7cg29lXiAh0WCVMRUc5YtcTq6MQol8Ds5qd8tYQNAfLax1h
+	NVnrWEZZIYhA+DsjGSF9dt3fTC9kDxSKaK0lQ2A2N4zhBk0Q8exXj24J
+X-Gm-Gg: AZFdTZdVdQM83pHhICqkjh3+LW9P7Q6eig/ijRz9WegYkamk3yqwZaOfeQlq/C9BNJQ
+	YMH+j/npCCRjBP/0kUayeBbHoV6DhRZQJAWXAkELrQLu/cQdlK5Eadlr2Dsnypsz8abQeYsRmOE
+	RZYcd1GnBCGPBISU6scemX2jYv2l+0TYJvanFqqfu3alAPDM0bl94CuGAjgA0w8qL7Ji3w3DGdH
+	219iHNHrn7/kq23pO0TaTS8d1m7wQEnV/JnCr2hV6u86OuA/Kiww7h+MFYVYKu1VDxTm54VDZbA
+	SwbSy/n1r7XCwebJ5YuMg8oi7Xv2m5K3nqfyeqessVs1AmYfzbGKVJ3Nr0zW+uHMc5fX4xM8vn+
+	NXWeOZvwCsoBuvownOKfbnRHUdy1te8YURYJNAwheeRAfxUXpb9K6/EOVhLojZpSS2bFKepLzhh
+	oghZYW9H3Ooug235GPXUgnYeRd4jkZkbD3iUsXvY/Psc+cNibuZt4e2LmLouODMv0NnucnHV+38
+	M3qLBJ2xqotGL3hbRIca+2/Cqd00xT8epXHTUw7o9aUGS0b5G48ncCHTZ7oqnWHIx6Hti0l5vOA
+	3io3JVl37GpgLtCSed+TRFS8dnrtolQe30PHzi31/Uy17KKt27ZKcdIjgdAIvKcgdySX7mCTHCS
+	gLCgaWIyKv9Ego3JOfsk=
+X-Received: by 2002:a05:6000:1889:b0:4ef:b21f:b240 with SMTP id ffacd0b85a97d-4effe7bd1fbmr12101936f8f.40.1798076836885;
+        Wed, 23 Dec 2026 17:47:16 -0800 (PST)
 Received: from andrewsalko.domain.foss.kharkov.ua ([188.190.249.216])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc96c7b69sm89217725e9.3.2026.12.23.17.47.04
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a588sm2852527f8f.5.2026.12.23.17.47.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 17:47:04 -0800 (PST)
+        Wed, 23 Dec 2026 17:47:16 -0800 (PST)
 From: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-To: Paul Menzel <pmenzel@molgen.mpg.de>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Mingxuan Guo <gmx472@qq.com>,
-	Bjorn Andersson <andersson@kernel.org>,
+To: Andrei Kuchynski <akuchynski@chromium.org>
+Cc: Bjorn Andersson <andersson@kernel.org>,
 	Konrad Dybcio <konradybcio@kernel.org>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Andrei Kuchynski <akuchynski@chromium.org>,
-	Chia-Lin Kao <acelan.kao@canonical.com>,
-	linux-pm@vger.kernel.org,
+	Sebastian Reichel <sre@kernel.org>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>,
+	Joonhoe Kim <26rote@gmail.com>,
+	Zhendong Liu <yzddmr6@gmail.com>,
+	Jameson Thies <jthies@google.com>,
+	Ivan Ezequiel Rodriguez <ivanrwcm25@gmail.com>,
 	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] usb: typec: ucsi: Do not run connector work during system suspend
-Date: Thu, 24 Dec 2026 03:46:54 +0200
-Message-ID: <20261224014654.14247-1-tvlad744@gmail.com>
+Subject: Re: [PATCH v3 1/7] usb: typec: ucsi: Clear the connector state on unregister
+Date: Thu, 24 Dec 2026 03:47:06 +0200
+Message-ID: <20261224014707.14265-1-tvlad744@gmail.com>
 X-Mailer: git-send-email 2.45.1.windows.1
-In-Reply-To: <152a850e-33cd-460d-afef-8b2550ce7b28@molgen.mpg.de>
-References: <cover.1798025836.git.tvlad744@gmail.com> <152a850e-33cd-460d-afef-8b2550ce7b28@molgen.mpg.de>
+In-Reply-To: <20261223140047.1414687-1-akuchynski@chromium.org>
+References: <20261211161608.1773-2-tvlad744@gmail.com> <20261223140047.1414687-1-akuchynski@chromium.org>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -111,34 +115,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Paul,
+Hi Andrei,
 
-Thanks a lot for testing the series and sharing the QEMU mock setup. On
-my tablet I could only run ucsi_suspend() from a debug hook, so it is
-good to have confirmation that patch 1 is needed with a ucsi_acpi-like
-suspend setup too.
+Thanks for the review. I sent v4 [1] shortly before your mail, so this
+refers to its code.
 
-I plan two small changes to patch 2 for v2 (after waiting a bit for any
-other comments):
+Canceling con->work in ucsi_unregister_port() is cleaner than doing it
+in both callers; I will do that in v5.
 
-- Keep the cancel_work_sync(&ucsi->connector[i].work) loop in
-  ucsi_suspend() and clear EVENT_PENDING when cancel_work_sync() returns
-  true. That preserves your commit on kexec jump and /dev/snapshot
-  restore (where workqueues are not frozen). It also avoids leaving a
-  stale EVENT_PENDING across suspend while ucsi_resume_work() re-enables
-  notifications before thaw. I reproduced that with a two-connector
-  mock: a change on the second connector got dropped and was cleared by
-  the first connector's ACK.
+I would like to keep the rest of the locking as in v4, for these reasons:
 
-- Drop WQ_MEM_RECLAIM from con->wq (leaving only WQ_FREEZABLE) to avoid
-  check_flush_dependency() warnings if partner work flushes a regular
-  workqueue.
+- ucsi_ccg_sync_control() indexes ucsi->connector for SET_NEW_CAM, which
+  can run until the ports and altmodes are unregistered. So
+  ucsi->connector has to stay valid until the port loop finishes. v4
+  still clears it too early in the error path of ucsi_init(), I will fix
+  that in v5.
 
-Your results are for v1, so could you run the tests again on v2? If they
-pass, may I add your Tested-by?
+- Because ucsi->connector is still non-NULL during that loop, v4 checks
+  ucsi->ntfy under ntfy_lock in ucsi_resume(). Otherwise a concurrent
+  ucsi_resume() (for example from cros_ucsi_write_timeout() or
+  cros_ucsi_event() on PD_EVENT_INIT) can queue resume_work again after
+  ucsi_unregister() cancels it, and ucsi_resume_work() then walks
+  ucsi->connector while it is being freed.
 
-I agree the canceled ucsi_init_work() case is best handled separately.
-Do you want to send that fix?
+- Since ucsi_resume() checks ucsi->ntfy and ucsi_resume_work() walks
+  ucsi->connector, ucsi->connector has to be published before ucsi->ntfy
+  in ucsi_init(); otherwise a concurrent ucsi_resume() in between could
+  dereference NULL.
+
+- With ucsi->ntfy cleared under ntfy_lock, no new connector work can be
+  queued, so cancel_work_sync() in ucsi_unregister_port() is enough.
+  disable_work_sync() was added in v6.10 and the patch is tagged for
+  stable.
+
+- EVENT_PENDING still has to be cleared after canceling con->work,
+  otherwise all later connector changes are dropped after re-registration.
+
+Does that look reasonable to you?
+
+[1] https://lore.kernel.org/all/a4d060a57849c9830981217edbd5e6ec203a349e.1798025833.git.tvlad744@gmail.com/
 
 Thanks,
 Vladyslav
