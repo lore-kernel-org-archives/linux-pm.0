@@ -1,109 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798076839;
-	b=HEArQOTN6d7LtvGMOfyFIKxDOb83RDgMbHG13kyGXNLtTXf1KiuWZf/oVS3B7+RCqf9z
-	 3espVlvvfkv7YcE4xb7A94vxeYjvuDfy1+7hGBdsoUlsuSPHK++jYRUoAowPmOTATUwpf
-	 qTT8UN/7RAVWea5wFTnh8/8iSnSy4qAENHOV1rXusR3c3tADadtwXNs0kyUY876gwsghZ
-	 EAgn+DTqzbdreJMKdgrRvQo+TAve/26FQc52nry4SwxJsdEJ4+QeZBbYsHcdgoBMojjVS
-	 plUqzcuQIpu3xY8+njCtpXFnbACum/E4YS4IbR6+GoQ/I9vh34cObvWeMBNiPxKOLeg==
+	t=1798079429;
+	b=A63mhwgcATlswKfe+VDhAB2qr+DfdusmRem5t5Hw8uFBm3bKe1O6mrAig33kciv0bgx5
+	 GszEMk25MmSEQKBFlyR9DBjdrYGTRQfzyt4LqlHbH7le1qOabF3rBREhEw3Rgs+3bx3jg
+	 UF9x3AmyWFf5Dve/3wosEfWS1N8LgPQb++wzIo2b7z6HbPKUIyZNWxIUaTpWOM8fXpy9b
+	 0aIltbTvsV6Gg/62irD1HCOwjR0mtJVkProg+VllCGdiQyO8WscaLC2qRvc4IeKgWLVa8
+	 70oZj78Mh4OQzRz8mPs41NG1LGBEyuaavxMLm1WrJEoYbZ8kmxo1SrZwtdH7cfjra6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798076839;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=/vj+hqyRnEwNpylttVi2pdLGXAhoEAtm4+hypKdUeOI=;
-	b=qVYtDhFHIUXkFXbJjWlumBcZtYtlUhAcMq5TSWuqt8DmiW/kX1vNjhtqRff5/xuytW7X
-	 MMG7ItR3IdsKniNZQVwdT7eG3T2g/7jhU8QItdn7Ibhw7ZNOg4oxf31zD/sWq1ZAz/0w1
-	 4bicJQbqmMLCLLmpvHKa35pNoUqFSF8+9oYfYOp4H7JPQIOC4jZGsR8v8M85+kzr4uhHi
-	 4a5VLdrtWwaTqPuE7yBYhMDKbXYB/NI0J/97N9zf0VWhfddXsI1Dzh6ysDESoiVHXHrcU
-	 dR0NUItHXYBNGpNu/533q2vFOwF0RkN+79q/h/JVDx+ouIYOhfrjRcOKOuX4y3xy8Mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798079429;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BvAOmW47gCaVhJ9Ssb9ZuLCHn2NpH09U1H/mvfQ1Quo=;
+	b=PRP87NX0EXHCfoOFO+prA2jx/mFR0vAVdH7R5OT+iohLhvJh6JcYWMUn0D/x43Qm7+43
+	 PaK9GABzA1DrXTYNT3iaVgynnDKJCspen7UlqpDMLBOsRZ9s6AEFOVuOGyCkAup0BKXcS
+	 pEVPihsJZaD1OV1VMdIAmM+Z4izOfxIKN/7SdN1INbB2VeHkFmV/wfO1rQwjT2QKj0Md/
+	 4cqOkZkUn6ZgXoZGHAM69N2QpBBo14lccoCkBXmKsOxTKuQt36RSjxCcs5Qkg2fcWXP8Q
+	 yHxN7C4jkrRWpQAKR/G1it+nxmWhjwRE/KME4WHh3k81nxuOFVRGMErWviWXXJj1XMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kalf2WyG;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=wCqdUJHO;
+	arc=none smtp.remote-ip=115.124.30.113
+Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5EB7606A336
-	for <linux-pm@vger.kernel.org>; Thu, 24 Dec 2026 01:47:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5EB7606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B02CF606A31A
+	for <linux-pm@vger.kernel.org>; Thu, 24 Dec 2026 02:30:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B02CF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kalf2WyG
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ef905a69b2so1482098f8f.1
-        for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 17:47:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798076837; x=1798681637; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/vj+hqyRnEwNpylttVi2pdLGXAhoEAtm4+hypKdUeOI=;
-        b=kalf2WyGZ/AhC62HUbC0qt2rSkNFqgv81Za6ZxgtxoxAEvff+zog2C7IPk4pMV6b7q
-         vo+0RTb6Xv/WYa/r4nG8mgVShi2wFfPjtenqlCmPs27HgEoYRqTYn4QG3VaOHwRtWbot
-         /Bp7gPJzWHmcp45cUYKX2KgGg31+SVqquykcVnssjEEqAhDKYraeF86n1soVWcJnxTYm
-         6AYVuzty/A0R6szkXLIbHGy507Tw5wufxYueoA+ubrnsPBFYFzhPYeMHq2T5q3if1+/D
-         JDV7TTYpgd5QLab6rFG9PRFsB6X3gaxr4ZUoDC4I+agRbgrc1kcaunehd97cl2VX3MNa
-         u9+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798076837; x=1798681637;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/vj+hqyRnEwNpylttVi2pdLGXAhoEAtm4+hypKdUeOI=;
-        b=R3bAx+x0OoV4WVFdXjnSaw/Z1FXpyNOGcz8fzQHoPqlnjft0rkQHz8iJqF6K2yB30Y
-         gkvrRDhvWGe4VjxQkhnH6NegypOZFA4y2aJnPtQ7VuXnqZmWw1IEVQxButtT7wUa+hY8
-         X7+RBwwx2RhL0JvQYJWkVxxxIKArUyl/NIF+paDm9roKDDdoWCDd5XTkPt9Pxoylro/I
-         Y2xxChpsDJXyfHw4tZYSHfv5DpkjQI6NW/iH+nbtYm0oKPmo7aobiybYsf4h5KeNDGG6
-         7coj/YCsdD5rH7/CTHUfIbl5uIsfaTjkN1f2MwU4hEtzU+M3UYNiyL9Uc8h5v7wbQB5O
-         FFmA==
-X-Forwarded-Encrypted: i=1; AL+hErHwwfzYfz1s3ixdn5c9Z9u8R3+VVACSUBm3X6VmUblvaemEW2T2EWLXCo3w3mpaJh9d61akk6mC8g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgQ7cg29lXiAh0WCVMRUc5YtcTq6MQol8Ds5qd8tYQNAfLax1h
-	NVnrWEZZIYhA+DsjGSF9dt3fTC9kDxSKaK0lQ2A2N4zhBk0Q8exXj24J
-X-Gm-Gg: AZFdTZdVdQM83pHhICqkjh3+LW9P7Q6eig/ijRz9WegYkamk3yqwZaOfeQlq/C9BNJQ
-	YMH+j/npCCRjBP/0kUayeBbHoV6DhRZQJAWXAkELrQLu/cQdlK5Eadlr2Dsnypsz8abQeYsRmOE
-	RZYcd1GnBCGPBISU6scemX2jYv2l+0TYJvanFqqfu3alAPDM0bl94CuGAjgA0w8qL7Ji3w3DGdH
-	219iHNHrn7/kq23pO0TaTS8d1m7wQEnV/JnCr2hV6u86OuA/Kiww7h+MFYVYKu1VDxTm54VDZbA
-	SwbSy/n1r7XCwebJ5YuMg8oi7Xv2m5K3nqfyeqessVs1AmYfzbGKVJ3Nr0zW+uHMc5fX4xM8vn+
-	NXWeOZvwCsoBuvownOKfbnRHUdy1te8YURYJNAwheeRAfxUXpb9K6/EOVhLojZpSS2bFKepLzhh
-	oghZYW9H3Ooug235GPXUgnYeRd4jkZkbD3iUsXvY/Psc+cNibuZt4e2LmLouODMv0NnucnHV+38
-	M3qLBJ2xqotGL3hbRIca+2/Cqd00xT8epXHTUw7o9aUGS0b5G48ncCHTZ7oqnWHIx6Hti0l5vOA
-	3io3JVl37GpgLtCSed+TRFS8dnrtolQe30PHzi31/Uy17KKt27ZKcdIjgdAIvKcgdySX7mCTHCS
-	gLCgaWIyKv9Ego3JOfsk=
-X-Received: by 2002:a05:6000:1889:b0:4ef:b21f:b240 with SMTP id ffacd0b85a97d-4effe7bd1fbmr12101936f8f.40.1798076836885;
-        Wed, 23 Dec 2026 17:47:16 -0800 (PST)
-Received: from andrewsalko.domain.foss.kharkov.ua ([188.190.249.216])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a588sm2852527f8f.5.2026.12.23.17.47.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 17:47:16 -0800 (PST)
-From: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-To: Andrei Kuchynski <akuchynski@chromium.org>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>,
-	Joonhoe Kim <26rote@gmail.com>,
-	Zhendong Liu <yzddmr6@gmail.com>,
-	Jameson Thies <jthies@google.com>,
-	Ivan Ezequiel Rodriguez <ivanrwcm25@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/7] usb: typec: ucsi: Clear the connector state on unregister
-Date: Thu, 24 Dec 2026 03:47:06 +0200
-Message-ID: <20261224014707.14265-1-tvlad744@gmail.com>
-X-Mailer: git-send-email 2.45.1.windows.1
-In-Reply-To: <20261223140047.1414687-1-akuchynski@chromium.org>
-References: <20261211161608.1773-2-tvlad744@gmail.com> <20261223140047.1414687-1-akuchynski@chromium.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=wCqdUJHO
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1798079425; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=BvAOmW47gCaVhJ9Ssb9ZuLCHn2NpH09U1H/mvfQ1Quo=;
+	b=wCqdUJHOEUjIF9ipuHHZbo7goIMsem1UdTh8MpJ0T/PHmKZoIyAQwTZIhKsfUCMXoR34cbR50lkDRP8IMdMg4Tc0FTweMZTgvGHFpiNLRb6EMZ1CPVRtN80OyQdHycmXW7XRsrEm0B79aUs+o3O4oOn/IIrcoWZ2yCWeDP4Ypys=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R151e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XIMu4vH_1798079418;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIMu4vH_1798079418 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 24 Dec 2026 10:30:25 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: rafael@kernel.org,
+	viresh.kumar@linaro.org
+Cc: linux-pm@vger.kernel.org,
+	zhongqiu.han@oss.qualcomm.com,
+	jiangtianfeng@linux.alibaba.com,
+	Christian Loehle <christian.loehle@arm.com>
+Subject: [PATCH v6] cpufreq: Harden boost state rollback
+Date: Thu, 24 Dec 2026 10:30:15 +0800
+Message-ID: <20261224023015.780099-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -115,45 +64,114 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Andrei,
+A ->set_boost() callback can refresh policy->cpuinfo through
+cpufreq_boost_set_sw() before reporting an error. Save the complete cpuinfo
+before invoking the callback and restore it together with the local boost
+flag if the callback fails. Also restore cpuinfo if updating boost_freq_req
+fails after a successful callback, and report a failed reverse callback
+without replacing the original QoS error.
 
-Thanks for the review. I sent v4 [1] shortly before your mail, so this
-refers to its code.
+No current in-tree driver has been identified that leaves cpuinfo modified
+when ->set_boost() fails, and normal live policies do not provide a known
+reachable boost_freq_req update failure. Treat both paths as defensive
+state-consistency hardening for the callback contract, not as fixes for a
+demonstrated driver or platform failure.
 
-Canceling con->work in ucsi_unregister_port() is cleaner than doing it
-in both callers; I will do that in v5.
+Qoder, an AI coding assistant, helped analyze the state transition and
+prepare this hardening.
 
-I would like to keep the rest of the locking as in v4, for these reasons:
+Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+Reviewed-by: Christian Loehle <christian.loehle@arm.com>
+Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+---
+Changes since v5:
+- Remove the blank line between Reviewed-by and the backporter's SoB.
+- Add Christian Loehle's Reviewed-by.
+- No code changes.
 
-- ucsi_ccg_sync_control() indexes ucsi->connector for SET_NEW_CAM, which
-  can run until the ports and altmodes are unregistered. So
-  ucsi->connector has to stay valid until the port loop finishes. v4
-  still clears it too early in the error path of ucsi_init(), I will fix
-  that in v5.
+Changes in v5:
+- Drop the previous-version Link from the commit trailers.
+- Add Zhongqiu Han's Reviewed-by.
+- No code changes.
 
-- Because ucsi->connector is still non-NULL during that loop, v4 checks
-  ucsi->ntfy under ntfy_lock in ucsi_resume(). Otherwise a concurrent
-  ucsi_resume() (for example from cros_ucsi_write_timeout() or
-  cros_ucsi_event() on PD_EVENT_INIT) can queue resume_work again after
-  ucsi_unregister() cancels it, and ucsi_resume_work() then walks
-  ucsi->connector while it is being freed.
+Changes in v4:
+- Use %u for policy->cpu in the reverse-callback error log.
+- Move Validation and the complete version history into patch notes.
 
-- Since ucsi_resume() checks ucsi->ntfy and ucsi_resume_work() walks
-  ucsi->connector, ucsi->connector has to be published before ucsi->ntfy
-  in ucsi_init(); otherwise a concurrent ucsi_resume() in between could
-  dereference NULL.
+Changes in v3:
+- Reframe both paths as defensive hardening with no identified in-tree trigger.
+- Explain the synthetic fake-driver fault injection and drop the Fixes tag.
+- Rename the subject and update only the commit message; code is unchanged.
+Link: https://lore.kernel.org/linux-pm/20261221150115.3387424-1-jiangtianfeng@linux.alibaba.com/
 
-- With ucsi->ntfy cleared under ntfy_lock, no new connector work can be
-  queued, so cancel_work_sync() in ucsi_unregister_port() is enough.
-  disable_work_sync() was added in v6.10 and the patch is tagged for
-  stable.
+Changes in v2:
+- Initialize saved_cpuinfo at its declaration without changing either rollback path.
+- Retain Viresh's Acked-by and link to v1.
+Link: https://lore.kernel.org/linux-pm/20261221063353.2460905-1-jiangtianfeng@linux.alibaba.com/
 
-- EVENT_PENDING still has to be cleared after canceling con->work,
-  otherwise all later connector changes are dropped after re-registration.
+Changes in v1:
+- Save and restore complete cpuinfo on set_boost and QoS failures.
+- Report a failed reverse callback without replacing the original QoS error.
+Link: https://lore.kernel.org/linux-pm/20261218144808.2655706-1-jiangtianfeng@linux.alibaba.com/
 
-Does that look reasonable to you?
+Validation:
+- v1 ARM64 W=1 object and complete Image builds passed.
+- The v1 isolated KVM fake-driver A/B exercised the unfixed and fixed core.
+  The fake callback invoked the real cpufreq_boost_set_sw() and then returned
+  an injected error after the frequency-table refresh. This synthetic fault
+  injection reproduced stale cpuinfo.max on the unfixed base and verified
+  restoration of the local flag and cpuinfo min/max with the fix. Successful
+  policies and global state from the partial-enable series were preserved.
+  It does not demonstrate a current in-tree driver or platform hitting the path.
+- v2 only initialized saved_cpuinfo at its declaration and did not repeat A/B.
+- v3 changed only the commit message and did not repeat A/B.
+- v4 changed only the format specifier and patch presentation, and did not
+  repeat A/B.
+- v5 changed only the commit trailers and did not repeat A/B.
+- v6 changes only the Reviewed-by formatting and does not repeat A/B.
+- QoS-failure injection, reverse-callback failure, concurrency and real
+  hardware validation were not run.
+ drivers/cpufreq/cpufreq.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-[1] https://lore.kernel.org/all/a4d060a57849c9830981217edbd5e6ec203a349e.1798025833.git.tvlad744@gmail.com/
+diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
+index 48b2ccaa8c0b..f5b1d6a84132 100644
+--- a/drivers/cpufreq/cpufreq.c
++++ b/drivers/cpufreq/cpufreq.c
+@@ -581,6 +581,7 @@ static ssize_t show_local_boost(struct cpufreq_policy *policy, char *buf)
+ 
+ static int policy_set_boost(struct cpufreq_policy *policy, bool enable)
+ {
++	struct cpufreq_cpuinfo saved_cpuinfo = policy->cpuinfo;
+ 	int ret;
+ 
+ 	lockdep_assert_held_write(&policy->rwsem);
+@@ -593,13 +594,21 @@ static int policy_set_boost(struct cpufreq_policy *policy, bool enable)
+ 	ret = cpufreq_driver->set_boost(policy, enable);
+ 	if (ret) {
+ 		policy->boost_enabled = !policy->boost_enabled;
++		policy->cpuinfo = saved_cpuinfo;
+ 		return ret;
+ 	}
+ 
+ 	ret = freq_qos_update_request(&policy->boost_freq_req, policy->cpuinfo.max_freq);
+ 	if (ret < 0) {
++		int restore_ret;
++
+ 		policy->boost_enabled = !policy->boost_enabled;
+-		cpufreq_driver->set_boost(policy, policy->boost_enabled);
++		restore_ret = cpufreq_driver->set_boost(policy,
++						       policy->boost_enabled);
++		if (restore_ret)
++			pr_err("%s: Failed to restore BOOST for CPU%u after QoS error: %d\n",
++			       __func__, policy->cpu, restore_ret);
++		policy->cpuinfo = saved_cpuinfo;
+ 		return ret;
+ 	}
+ 
 
-Thanks,
-Vladyslav
+base-commit: daf3a6de9acc6b1a219992d432a93eb5a74e0053
+-- 
+2.47.3
+
