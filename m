@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798107106;
-	b=li6RtUPeHkco2+cQ/8rJzUxU/q6XL1u0ZJJDmWY3YydFHeupckRqN1UF8krURgedqumT
-	 WEicIguG1jcGz+5+RQAM18C10UQFbDSsu4AMeMSBMWW5K9A0eb8eJz6AgjJVRAn/JgwB1
-	 04IDfx3qsv5bkuZwMFDvYbh++6FUzLKs0S1qy3bz6W49BHH82n43IBdJrGlWT1wPR8QWr
-	 zMu2i4nXWedSwsDuaRRhcCM45HBfWElD0J6TH4nmFEyevfyuTvqVY68rVUx2sNkIi5T4O
-	 UCmZ7KMhEg0koeVlZexYNihwYtfCZnUJIklhHVNjEvEsz34Ya+P7suvM1uBbbpUEerA==
+	t=1798111372;
+	b=enTnxoFY/wDzABhBje1Q5D2jVCcgMFuySZfa58vjzzoC9MXAXW5Tp+7xZQMzzHSpO/RM
+	 BDS+ao3KHfhGqtiiKdpt+7mImjZt8RH2WEZh8UWFfp7tMUIJnArgAEkGJITMz3JjblD7f
+	 boxOer16f9nAC8aWXrcYUR9UQePDQoW1yz0UweR/FuANZl7V/asjpZ+rGW905ej0TE/3v
+	 Al4gifO/JMFBcw/S8gD6cgj7r96n6W7/UEhKyZ3CIMgf9wkdIt3SJrpZpbtiYIYRO51b3
+	 2vEsf5vqdgjWxtsawQydjUffT4dK7EYnr+QK/tyDGIe7u/ExQ3byrvgVJNce3F89ccA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798107106;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=BKOU8DkggawbawKBIG7GfYwzC2YEI5ZtSJqPbLk02M0=;
-	b=nl/jfDVWhPaPafSgjoZFJNjnSzrb5/b7+bOOTPHCQLw/KyxcsD9JN6dU4J3V+VPiwNyq
-	 4cVRPA9LjFf0rUrq2yQd0xZiJLMtR1suzCcFjkeR/3AdyPySkUDP6dK1OMV9Wjd5CC5bS
-	 /liSg/lJ3jZXq+ToH3/RfsHvLikGHSKwE35rE8Eov3LllOQ683x5lhqKrNyHOgYRehUBP
-	 4leNmk6NtGOuWoBNuV+tqafsm4OdG/DlIq0RB2vV/BqMP6EplwKaPfACGSDi5flhMf2S2
-	 BbloMv7p7m2xpSmndu1quf8RlPlYPcHghwwTRCMhexWAy4izwr2II9CwWRCzQ0q973A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798111372;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=Sc1h4z7AivLc/eFjm5xKjrXqB7MzGxkU4NO3nqP6h/U=;
+	b=IB7UdSKHuLp1yf0HAdULIb6atBnQ1L2ghIvFg9wYJprsKL3EphXplI9tmLvePqKy89f+
+	 YEASNh+k6uOln7QDYsA0+IZ8+S4igYlEcVY0UpdRV9XnjQib0Jd4+2lg5oq5jaZzavQ4i
+	 WJgm3Tlwv2vaMu6PTyc4qXMsbyvhUJb+8u7svCCp7iLgaBhJwO/Q13xGu4sskDebq4Bd8
+	 B9nmr7OznEMR13BJayTgFeXJ0tibcZI7BQVwA4hVPxW0cH53/UODJF09fu6E2cGyipjQr
+	 SnTHG8axQn0whh/E93s/FFhpFcXFIKtR85AdqxzOjlgv/i6T+MDZHIGzyBxVc62pt+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lf9pXBSd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C827D606A31A;
-	Thu, 24 Dec 2026 10:11:46 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lf9pXBSd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B72E1F000D9;
-	Thu, 24 Dec 2026 10:11:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798107106;
-	bh=BKOU8DkggawbawKBIG7GfYwzC2YEI5ZtSJqPbLk02M0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Lf9pXBSdmLAwhPd2lvKk58dCLRMzORvYPgiXziTXBugJIWhxBwD3uELdfaIXw21Sa
-	 Sdmjv4RL78A2/htmg8Ju1RPCVskeb3G4R7NFpVVe6Nb2N1fDwW4meIBA8kbFi1G6z4
-	 h8oZN6jzqX5N/ZxmImLT1/rsRnjhBkXHqQK6Vu5nbLhsphewawDWbIcGRbEpfXA0rM
-	 FeRSzHB+lVQ/H62NHm/izSXTHBdhDT3OqqNXr/Z1tZNzqR4v9/oscV9/50JKKc4SWs
-	 sS8E6cNoLtkUeng/g+Z0G04VjQqaTDXlS83/eRfXSNoVqAq2uUV/Pw4gukfdc4rJAs
-	 a5DWW2Vsvu6nQ==
-Date: Thu, 24 Dec 2026 11:11:43 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Lorena Tanase <tanaselorena3@gmail.com>
-Cc: rafael@kernel.org, daniel.lezcano@kernel.org, rui.zhang@intel.com, 
-	lukasz.luba@arm.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	daniel.baluta@nxp.com
-Subject: Re: [PATCH] dt-bindings: thermal: marvell,kirkwood-thermal: Convert
- to DT schema
-Message-ID: <20261224-dexterous-romantic-baboon-25e9bb@quoll>
-References: <20261221163640.15639-1-tanaselorena3@gmail.com>
+	dmarc=none header.from=phytium.com.cn;
+	spf=pass smtp.mailfrom=phytium.com.cn;
+	arc=none smtp.remote-ip=52.187.6.220
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8DE13606A31A;
+	Thu, 24 Dec 2026 11:22:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DE13606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phytium.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phytium.com.cn
+Received: from prodtpl.icoremail.net (unknown [10.12.1.20])
+	by hzbj-icmmx-6 (Coremail) with UTF8SMTP id AQAAfwAXH8eEAC1rLCkXAA--.248S2;
+	Thu, 24 Dec 2026 19:22:44 +0800 (CST)
+Received: from WIN-B62RPRBL2BM.localdomain (unknown [218.76.62.144])
+	by mail (Coremail) with SMTP id AQAAf8DwFXWBAC1rObINAQ--.65283S3;
+	Thu, 24 Dec 2026 19:22:41 +0800 (CST)
+From: Zhu Ling <zhuling2709@phytium.com.cn>
+To: maz@kernel.org
+Cc: Zhu Ling <zhuling2709@phytium.com.cn>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Radu Rendec <radu@rendec.net>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/1] irqchip/gic-v3: Preserve SPI state across hibernation
+Date: Thu, 24 Dec 2026 19:22:33 +0800
+Message-ID: <20261224112233.10625-1-zhuling2709@phytium.com.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261024144720.113165-1-zhuling2709@phytium.com.cn>
+References: <20261024144720.113165-1-zhuling2709@phytium.com.cn>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,21 +58,24 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261221163640.15639-1-tanaselorena3@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:AQAAf8DwFXWBAC1rObINAQ--.65283S3
+X-CM-SenderInfo: x2kxzxlqjsliuz6sx5pwlxzhxfrphubq/1tbiAQASAWsqz80D+wABso
+Authentication-Results: hzbj-icmmx-6; spf=neutral smtp.mail=zhuling270
+	9@phytium.com.cn;
+X-Coremail-Antispam: 1Uk129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7
+	ZEXasCq-sGcSsGvfJ3UbIjqfuFe4nvWSU8nxnvy29KBjDU0xBIdaVrnUUvcSsGvfC2Kfnx
+	nUUI43ZEXa7xR_UUUUUUUUU==
 
-On Mon, Dec 21, 2026 at 06:36:40PM +0200, Lorena Tanase wrote:
-> Convert the Marvell Kirkwood thermal sensor binding from txt to
-> DT schema. Also fix the SoC's name typo (88F8262 -> 88F6282).
-> 
-> Signed-off-by: Lorena Tanase <tanaselorena3@gmail.com>
-> ---
->  .../bindings/thermal/kirkwood-thermal.txt     | 15 ---------
->  .../thermal/marvell,kirkwood-thermal.yaml     | 33 +++++++++++++++++++
+Hi Marc,
 
-This duplicates existing work.
+I wanted to follow up on the v2 hibernation patch. So far I've only
+observed this failure on chained SPI 189 on the Phytium E2000Q.
 
-Best regards,
-Krzysztof
+Could PPIs, SGIs or LPIs run into a similar problem after restoring a
+hibernation image? If they can, would you prefer this series to cover
+them as well, or should any fixes for those go in separately?
+
+Thanks,
+Zhu Ling
 
