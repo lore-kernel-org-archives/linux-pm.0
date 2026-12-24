@@ -1,49 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798068739;
-	b=ZpWN0vl2+9E68pdDMjrWDUT2n7Bp6UzqMb8J7HGbFafOxcFmQCiJBUSV1nKseJQWbmxw
-	 KthEQ0VdW0KrM56oWp4Sqw++qzmNts6oOowG1/Gu002N2oOqOGyKMs8EzEx2r2QokgQi3
-	 q5aG7h2sjsDtMBYo8qrL/xMoo/5WHWx5ybQLT5yJmLvGpdOrvP/Fl2VsoIspZX20WHpgZ
-	 po8kEGxBPap1M5+OaQXbPGruG3npqVng0GnUsv5dW1msyHkgZze1p0xfOMPb3bYnzZvIs
-	 w1Ccr8MQNA1pBvSBIeK/ioU+7Jf2OGQpH4pHMNLxIuYrV3mPJ/5tzP4lX4Act2ZnavA==
+	t=1798074221;
+	b=Wrv+K0Is7sSD/KkUAZp96hklZ7VOaWDA2ijIYaZbnUBxmfuxMLJA3CEmUzFVxzjc+7r6
+	 3VftoQM1s4DXChXwtyyUc+Qw7pMOaDUB8YXJa7AoaykVBBjwiNW5gvO9uzVZ/0BtKQeKL
+	 tc3EsBg8zMW33oJcm0sDpXeSItGgLMGmfie+qVpmkH1BtJ9HRgzQDPQy/5kZ9lz8XP1tu
+	 bBkgiWt7ws9dkgsJmKk7aZZLI21jQTdTFzcBueb/g3oDW0LXz90w3tJx/6mh7fK4HchTy
+	 5I/eiwL2r4nwPatB6lYqiSt+Z5OaMCnUKEx+hqpSCQ5AW+frjXFWW+YmmMJ2XJaXCnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798068739;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=0F/gkDa1bUAdY2mSFisvGE1DmHVBD7ySTev9ufuZois=;
-	b=Q2q2bHKmU596mBy7KJ6zd8bEkFH5cr2lVVsashtcCqEkzviFhJQaHziJm0Lq9jO4TQ6l
-	 p+NkoC6HwjbsdclR1tn3mgiuTKEU1r3l6D86FxyJDOYRslMUmy6cnRfswyrE3mF+M8umL
-	 9Vshf8oM1/rlcRnypXXKCUZnHH3VqYtqwiBWFQ0r8fz8LUNP+nscERWCTZEb5FiLIZMh/
-	 Bupd62gcnw0e6ssy+giUxSbBmSmvtb69te7M/8qHha/d/XfpSD6EaP6XmRaRR1R1GG0dV
-	 OX7HD3jb9Je0DNCN77DJe60Xo6wnxHRltYM5YNnrlLBAbwJMATIclHbjXMR4+c7A0NQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798074221;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Vi3gS9CqEY7tJVnNa0ceZbPUAzVL0gXW0HcjqT/m3Ds=;
+	b=2xIgks4XRNDHzw4YBZcL+yP5WMuQTzKpFTl7ghkOSRPVGi9hAOPLRp0RN1woPxOBttKi
+	 4JqYfW25OhF7GAIA+8eBg5/nQipx0V/sOQ14o/OQl4ifKYbOfjAjXW2oBfw7IBX2FcHyj
+	 PJcGqnzngLX5jQw3RPlZRUhAPSnIY4i/S3J2oVKsMtX+iNxLbMZFzZC6Zq+mX2FN7h+ZN
+	 H4Am8S894olig3mQ2FiQ1denOtLevgr7ApGcerUr7twaxRJvedzYulQzjF9lECjNNeA3y
+	 b4W8g19xpzRpSl5AOBoKCIfMtKyPygJ3n3FfOKU90wzEDxhij/IMaQlWGbxQNRNWQfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Zx9wK3Cc;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 45BEC606A31A
-	for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 23:32:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45BEC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z5keFI5t;
+	arc=none smtp.remote-ip=209.85.161.53
+Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5D7F606A31A
+	for <linux-pm@vger.kernel.org>; Thu, 24 Dec 2026 01:03:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5D7F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Zx9wK3Cc
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6C0FE1477;
-	Wed, 23 Dec 2026 15:32:14 -0800 (PST)
-Received: from [10.57.1.177] (unknown [10.57.1.177])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5908B3F85F;
-	Wed, 23 Dec 2026 15:32:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798068737; bh=zYskhtUmnSI5pyeTZfYxlk1mGDVyrqAsk6igpk5n3YM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Zx9wK3CcnS+Aq0WLaxyRj6VpNlhYN52LGCYkwjJwHM4bMiZKHEp5cQ74Ejxq3dtTn
-	 EeM9TTaat9jgTpgnIRDvDSXEVcDEERdChIc6d8HiezlL1qWHTxhQCPjZH1/byFyWuv
-	 v72lr9IdxEPZA8dk/Y0M5bDvp5iimFeaXfR4i3yA=
-Message-ID: <4091608e-d010-43e1-9674-6f4b047468cc@arm.com>
-Date: Wed, 23 Dec 2026 23:32:12 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z5keFI5t
+Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-73d0b393271so1082389eaf.1
+        for <linux-pm@vger.kernel.org>; Wed, 23 Dec 2026 17:03:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798074220; x=1798679020; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Vi3gS9CqEY7tJVnNa0ceZbPUAzVL0gXW0HcjqT/m3Ds=;
+        b=Z5keFI5tfIAOvtuiR6Nfo2LF61RTrt3Cp+7R7BZi0HgbQ2BvNifkEqxwwM6J/aety8
+         wuPhjFXfetass7DoTx+GbY3qNKzanGe06pcY0Z9JIyyk2ojD03xjuHuM9/QWxwqxfxof
+         QBA4q9Yc8uB2TI7ZUvNBc6bKgnu5tPNkFeE/u6W2VaDgxVFmTMWU16NcMznZAQw55dIe
+         AKPnLp+8fWOcHeR90bivkEpTAYaOLY/5B3GZuGIQ9UMCiIBqrEjdVABqeA0W0EhdO6Tc
+         4pa3m8gwSt1vA0vv+mbuktPd6E9H/mQ8LQ4FlcX7w41BM7sacmyGKpSAMJ6ElVF6ThQE
+         idkw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798074220; x=1798679020;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Vi3gS9CqEY7tJVnNa0ceZbPUAzVL0gXW0HcjqT/m3Ds=;
+        b=gV60qJmy3SfGfLp8cd27TfU3JNnd5ekU6F6dIafZAONnheFTw5JZ9uOzozANZ3OTF3
+         aanYNglMQvl+oYZxVt6lEBGuRZdB4x7yhKHGGobjfLOhqp4Cg5iGg+1d0y7U3RsLBvcF
+         bGc2q/Y08Mbk46BDtekDKTTrfO42IgsNn/CTY66WfQmJD9iyFnTH+BTT07qiCVyovQMS
+         JQmAO0CBB2DlGS+nVGXsM7h2MhAdHLTJslid0BM1c0TyfpHLyl698VVcJ1s5Xd+peQlF
+         nPh5Lh4h0a4PNlKQ38cZa0Sc3enBPRzDMDSMCiTf7aI18R1vzqt47BXIj3UYY/rt+E0z
+         79Ww==
+X-Forwarded-Encrypted: i=1; AL+hErH0CzJXpCrZyzLcMnHQy32ZT//UszI4STHLmTTvv38wOO6bvQn47Cb2UdZHfkpYz+N1nrwCrA6QBA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFezejSvJcuJmrRU8OJdRYIgDAkH0j15a0pcsMga7CrV5Q5Bk3z
+	vL/VBH9lMkwpyCwboLgd8d14j2+2ZRV9YpG+FHkv/P1VAsDpXB70Cexu
+X-Gm-Gg: AZFdTZfr0J164Q4ZYgXxFEKFC+wLqblBfqMBtRvLBMZgRNZvtsYoG6icx431mP5Y3lw
+	HPrNbhmsudtFn4BDFjuuMq3CkJqyaS1bPI+SI8Y3bp0tGAqTzSkZj5VeULFcmEMDidt80IbwBqB
+	aO4Jg8vSxfeDpfh6RQVnVLTIeq97UBXiOXbdtgmWPMJfZKw4J9X+4pssaUrY4jaTl5j/mKHJcWk
+	56EKVnNy/JG+nYU2okvjUSAHjkbqvVz4VQIcoXP6hPIK4bQmmyk2B8hNovd2ee/wtW95I81P15A
+	iYFwMb2wpLPuZ28aKxc8X8liWusCQYOHrJ/vB+EH5ebwKxnhHNLDu+45iKB1ZTZXM48LEXwxqhe
+	L24P7ctN10xAyl3TWYQVtRsJcnwX9Ol7K63LO8OSwHvd55Kd0VG4dBf6/jNQLksYAr7XUnlTZTw
+	/G9N8haj7NC0yJpRJcLz+JdSFyl85zKW3BsFig+5TC4hMvPILeGRse2n7zqmbkcDzP8gFx7KToA
+	/aJbzhMmrlag37lKxuo7c3gkvstwJoBTM2KhZ3wKvTIbljUdlEsX5EXOq95HzASRQVARqe87gxi
+	gk9EDRzkNj22X0VttKGL7qjJmvRdEStni6UUHtLDYcruim91ZcVlvRzMwubTuAs9gRvA/9na7B9
+	TNmCFihtBbr5SX3Z6/HTkZWauaXEIhv4=
+X-Received: by 2002:a05:6820:c2c6:20b0:728:b3fe:18e8 with SMTP id 006d021491bc7-73ac74ec183mr4236638eaf.69.1798074219615;
+        Wed, 23 Dec 2026 17:03:39 -0800 (PST)
+Received: from rain.luddy.indiana.edu (rain.luddy.indiana.edu. [129.79.247.43])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6b8164fcsm11275724eaf.13.2026.12.23.17.03.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 17:03:39 -0800 (PST)
+From: Gengda She <sgd1818520@gmail.com>
+To: Sebastian Reichel <sre@kernel.org>,
+	Steffen Dirkwinkel <s.dirkwinkel@beckhoff.com>
+Cc: Luyao Bai <bailuyao1997@gmail.com>,
+	linux-pm@vger.kernel.org,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] power: supply: core: register LED triggers outside extensions_sem
+Date: Wed, 23 Dec 2026 20:03:27 -0500
+Message-Id: <20261224010327.3592841-1-sgd1818520@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -53,81 +99,132 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] cpufreq: CPPC: Harden autonomous mode rollback
-To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>, rafael@kernel.org,
- viresh.kumar@linaro.org
-Cc: zhanjie9@hisilicon.com, zhenglifeng1@huawei.com, sumitg@nvidia.com,
- linux-pm@vger.kernel.org
-References: <20261223034144.256953-1-jiangtianfeng@linux.alibaba.com>
-From: Christian Loehle <christian.loehle@arm.com>
-Content-Language: en-US
-In-Reply-To: <20261223034144.256953-1-jiangtianfeng@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/23/26 03:41, Jiangtian Feng wrote:
-> Restoring the previous autonomous mode can itself fail after a bounds
-> update error. The existing rollback ignores that reverse callback failure
-> and always caches the old mode, which can diverge from the actual hardware
-> state.
-> 
-> Check the reverse callback, warn when it fails and read the actual mode
-> back. If the readback also fails, retain the requested mode as the
-> best-effort cached state. Preserve the original bounds error and the
-> previous min/max limits. This does not claim transactional recovery of the
-> hardware state.
-> 
-> Qoder, an AI coding assistant, helped analyze the rollback and develop the
-> fault-injection coverage.
-> 
-> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-> ---
-> Validation:
-> - Direct-production store_auto_select() A/B harness: the base reproduced
->   stale cached mode in two reverse-failure cases; the patched function
->   passed all six scenarios, including reverse restore failure, readback
->   failure, actual disabled state, restore success and initial errors.
-> - ARM64 W=1 drivers/cpufreq/cppc_cpufreq.o build passed.
-> - No real hardware autonomous-mode transition or power effect was tested.
-> 
->  drivers/cpufreq/cppc_cpufreq.c | 16 ++++++++++++++--
->  1 file changed, 14 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/cpufreq/cppc_cpufreq.c b/drivers/cpufreq/cppc_cpufreq.c
-> index b2af24ae5008..fc8ae6728e64 100644
-> --- a/drivers/cpufreq/cppc_cpufreq.c
-> +++ b/drivers/cpufreq/cppc_cpufreq.c
-> @@ -933,10 +933,22 @@ static ssize_t store_auto_select(struct cpufreq_policy *policy,
->  
->  		ret = cppc_set_perf(policy->cpu, &cpu_data->perf_ctrls);
->  		if (ret) {
-> +			bool actual_auto_sel;
-> +			int restore_ret;
-> +
->  			cpu_data->perf_ctrls.min_perf = old_min_perf;
->  			cpu_data->perf_ctrls.max_perf = old_max_perf;
-> -			cppc_set_auto_sel(policy->cpu, old_auto_sel);
-> -			cpu_data->perf_ctrls.auto_sel = old_auto_sel;
-> +			restore_ret = cppc_set_auto_sel(policy->cpu, old_auto_sel);
-> +			if (restore_ret) {
-> +				pr_warn_ratelimited("Failed to restore autonomous selection on CPU%u: %d\n",
-> +						    policy->cpu, restore_ret);
-> +				if (!cppc_get_auto_sel(policy->cpu, &actual_auto_sel))
-> +					cpu_data->perf_ctrls.auto_sel = actual_auto_sel;
-> +				else
-> +					cpu_data->perf_ctrls.auto_sel = val;
-> +			} else {
-> +				cpu_data->perf_ctrls.auto_sel = old_auto_sel;
-> +			}
->  			return ret;
->  		}
->  	}
+Since commit 25453aaffac0 ("power: supply: hold extensions_sem when
+creating LED triggers") __power_supply_register() calls
+power_supply_create_triggers() with extensions_sem held, and that
+function calls led_trigger_register(), which takes LED subsystem locks.
+In the other direction, activating a power supply trigger on an LED
+reads a property of the supply with LED locks held, and the property
+read takes extensions_sem. Commit 64dd6edfc421 ("power: supply: core:
+Fix extension related lockdep warning") had removed this lock order. It
+is back, and lockdep reports a possible circular locking dependency
+when a power supply trigger is selected for an LED.
 
+Only the two power_supply_has_property() calls need extensions_sem.
+Make them under the lock in power_supply_create_triggers(), register
+the triggers after it is dropped, and call
+power_supply_create_triggers() outside the extensions_sem section of
+__power_supply_register() again.
 
-I looked at this previously but dropped it because relying on a
-successful readback after two failed writes didn't seem like much of
-an improvement.
+A static analysis script flagged the lock ordering. An AI assistant
+helped review the finding and draft the fix, test steps and commit
+message.
 
-If the rollback takes effect despite reporting an error and the
-readback fails, we now cache the wrong val here and 'restore' it later on.
+In QEMU with test_power and CONFIG_PROVE_LOCKING=y, writing
+"test_ac-online" to the trigger file of an LED produced a lockdep
+report before the fix. Repeating the test with the fix produced none.
+
+Fixes: 25453aaffac0 ("power: supply: hold extensions_sem when creating LED triggers")
+Signed-off-by: Gengda She <sgd1818520@gmail.com>
+---
+ drivers/power/supply/power_supply_core.c |  8 +++---
+ drivers/power/supply/power_supply_leds.c | 33 +++++++++++++++---------
+ 2 files changed, 25 insertions(+), 16 deletions(-)
+
+The test checked lockdep and did not reproduce an actual deadlock.
+test_power registers its battery extension after the supply itself,
+so the test did not cover a supply that already had an extension
+when the triggers were created.
+
+An extension that is registered after the two properties were looked up
+still gets no triggers because power_supply_register_extension()
+does not create them.
+
+diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/power_supply_core.c
+index 8196d23af534..c2b64ef650df 100644
+--- a/drivers/power/supply/power_supply_core.c
++++ b/drivers/power/supply/power_supply_core.c
+@@ -1838,11 +1838,11 @@ __power_supply_register(struct device *parent,
+ 	if (rc)
+ 		goto register_thermal_failed;
+ 
+-	scoped_guard(rwsem_read, &psy->extensions_sem) {
+-		rc = power_supply_create_triggers(psy);
+-		if (rc)
+-			goto create_triggers_failed;
++	rc = power_supply_create_triggers(psy);
++	if (rc)
++		goto create_triggers_failed;
+ 
++	scoped_guard(rwsem_read, &psy->extensions_sem) {
+ 		rc = power_supply_add_hwmon_sysfs(psy);
+ 		if (rc)
+ 			goto add_hwmon_sysfs_failed;
+diff --git a/drivers/power/supply/power_supply_leds.c b/drivers/power/supply/power_supply_leds.c
+index 538cc0440e53..7a33b1f36dcf 100644
+--- a/drivers/power/supply/power_supply_leds.c
++++ b/drivers/power/supply/power_supply_leds.c
+@@ -137,9 +137,6 @@ static int power_supply_create_status_triggers(struct power_supply *psy)
+ {
+ 	int err = 0;
+ 
+-	if (!power_supply_has_property(psy, POWER_SUPPLY_PROP_STATUS))
+-		return 0;
+-
+ 	power_supply_register_led_trigger(psy, "%s-charging-or-full",
+ 					  &psy->charging_or_full_trig, &err);
+ 	power_supply_register_led_trigger(psy, "%s-charging",
+@@ -170,9 +167,6 @@ static int power_supply_create_online_trigger(struct power_supply *psy)
+ {
+ 	int err = 0;
+ 
+-	if (!power_supply_has_property(psy, POWER_SUPPLY_PROP_ONLINE))
+-		return 0;
+-
+ 	power_supply_register_led_trigger(psy, "%s-online", &psy->online_trig,
+ 					  &err);
+ 
+@@ -187,15 +181,30 @@ void power_supply_update_leds(struct power_supply *psy)
+ 
+ int power_supply_create_triggers(struct power_supply *psy)
+ {
++	bool has_online, has_status;
+ 	int err;
+ 
+-	err = power_supply_create_online_trigger(psy);
+-	if (err)
+-		goto err_remove;
++	/*
++	 * Check the properties under extensions_sem, but register the
++	 * triggers without it: led_trigger_register() takes LED subsystem
++	 * locks, and activating a trigger takes extensions_sem under them.
++	 */
++	scoped_guard(rwsem_read, &psy->extensions_sem) {
++		has_online = power_supply_has_property(psy, POWER_SUPPLY_PROP_ONLINE);
++		has_status = power_supply_has_property(psy, POWER_SUPPLY_PROP_STATUS);
++	}
+ 
+-	err = power_supply_create_status_triggers(psy);
+-	if (err)
+-		goto err_remove;
++	if (has_online) {
++		err = power_supply_create_online_trigger(psy);
++		if (err)
++			goto err_remove;
++	}
++
++	if (has_status) {
++		err = power_supply_create_status_triggers(psy);
++		if (err)
++			goto err_remove;
++	}
+ 
+ 	return 0;
+ 
+
+base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
+-- 
+2.43.0
+
