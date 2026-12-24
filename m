@@ -1,114 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798103031;
-	b=PMAsWf0EZF4ODVzX9iye8e3pLSGlxLCmS8srE+RhE+WffkNgcGDG5e/ZiaATcSZN03Lm
-	 fCk2Ccr1WbVOQoOdjl3XjPFhDiplO56K/S8cgRKZR1gwdnbUDWwhku4HrqX56xsi/spc8
-	 UupP/S++sD7LGeBTMgXBGQ1qzw9AvOtVgSgGhDixsB/Vrmx7sBL5XRq12vr3S1qjD3sNY
-	 jVF8SlDtW2nNlGottAQmmefQ9aqmuwYq+maLm7gjiORqd/f4sgc3Cm9Tm5OqsjZqAy6Uf
-	 JC3tmi3q6YIu4vzPMvrCR6COQs079RwQYFX4T7nBIMhAKqO7J7eEUXLUSHucJVfxfHA==
+	t=1798103501;
+	b=OhRVcJ7gEJkVxDkvEXYVZwtSbc62GQXGoUncW6yFuGnvWRYrmqtBWF5jncdIPqYO8y3q
+	 OolELaoyk77WdxIlHal0lQRtsyJtoYHBvb8/PtYDwYpWZvkP2w3x3whMP5qXohqKHVHua
+	 jFtxJnM25TXdxoWlUtF7bmLZ2k47l8bv3CKJ6b1BDYMaAxdJ6blM3Aql3tNOO24Y30yVV
+	 u3whvf+MJ7yjgGUvQ4bWg/5COanp9fNxstbRkRjRPtjVH3LKQKSpwoQ4OD89myK+qRqdU
+	 BdtfesiHZtUp27W3gESlsbURpYh069R6nmklBO2FxOxf84V9Skv50BBSvwItq6BUdFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798103031;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=HIt8OyqzV4U28YyZ6H85xnAGxwMrtY3JAnpx5M5aQwc=;
-	b=tkScZcaKEMPMzCHZ/4Y/V9OP9nEg+k20JHGnCfPTCOziID5W4dWRe2B1o8HCe7NAb37X
-	 6HciBMb+lEPso+vfEy5tVa/W2GJZnwK78ATOh57svsQ7tlcZ4Qnx+dOKFN5wxgSMaz/mY
-	 BnyNcYk176ucgqkpE5BFhQzC0zgxSwhjJXrY0cUoRurc1oc1OdUB+a9pG/ZYQFYZIkqBi
-	 Dd0OrxzrbN7zgcKro5s1l+rlQjeyTntTsGfVFeNsyBWW7IX5yaIeQKp10BHQ0/KcURT2k
-	 UBOYI1JKlmnP2JwS2ZBUWpICuYZ6SXH2WlXbg5NI0IQPBPPQZW3hW111uNq0ED5Lj3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798103501;
+	h=Received:Received:From:To:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Gy88mvK4WYoKTxsNFQGvNXgVRcGVCyVIbvjALrerIu8=;
+	b=J4+0vskSmfUcGLGDNE74AM9YFQzXf0jSee2ugJUD64DpF+QQ4opQ2mXTJX9BPRbMVzxG
+	 sH/P3A7nEPWws/HTxnwFmQRXEgEm8Ps5/U9yJ4+W5Nh8RDIENLOadrPHw0CLxDq0+MDPR
+	 ptJuP4/qLGZ74uhVxPwg6f1OnMEQt+qWVluaNOIBAattj9uTiAVZxb4SYJmxmnYg0b4kV
+	 VapO0DKx50gG1sk+4hTmGG6yOwfIp+oMcPvBEZPvLQL71ow/fCBOB0d623fCQJ4TVQJVb
+	 VIY9siATAMpHBtxo8PKst8leL7fY/Hk4SQBRK/cZnJ9HfW3Xq7c5biLatUtmW5A/gGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VlcjdsiQ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Tu1rqMxu;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA432606A31A
-	for <linux-pm@vger.kernel.org>; Thu, 24 Dec 2026 09:03:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA432606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VlcjdsiQ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Tu1rqMxu
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO93Tbu1950883
-	for <linux-pm@vger.kernel.org>; Thu, 24 Dec 2026 09:03:50 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	HIt8OyqzV4U28YyZ6H85xnAGxwMrtY3JAnpx5M5aQwc=; b=VlcjdsiQvYZi65am
-	YnU3Jge+xfbSSuxvdlWATOaGL0DGX0p6WX7Y00YJgW4WJups01xX6/dm94afnKPc
-	KpCkCS1arMSDGpxWdLP0vUn8WQ5ZZIdGbtpJihNPUfCHVp5N354bxj6QMvnQ92fU
-	cb0o6sHH7FFmambKYQxtWX+OZDE1qUryzhxDRow4h1164FkpAzw9b088lKK4HS2t
-	u8iDzqo00SLI433HueufTj9uK78B3T4RsWJrahLSP7x58X+9ZbKl1375y27QZX/p
-	j7GJP5RUGxVaDXwD2eZZNo7HTzlHc0TzLawmYmsGpbGcQSt015XpYRU21vv8qj8R
-	Nv6pOg==
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrrpd9ew2-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Thu, 24 Dec 2026 09:03:49 +0000 (GMT)
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d5f0e191so1718741c88.0
-        for <linux-pm@vger.kernel.org>; Thu, 24 Dec 2026 01:03:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798103029; x=1798707829; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HIt8OyqzV4U28YyZ6H85xnAGxwMrtY3JAnpx5M5aQwc=;
-        b=Tu1rqMxuRDzQ5JDvVWjd2eEvTs0i/btkiflGJlW/sGeCBNldgHTNfxsp8iGA4EbGvP
-         1wXiUORlRg+/CgDvMEJs+xcid/1HOOQrsU/lnTOI5ffKNscJ5heQwG/CfaucEJAMkiOj
-         Q8rhW1t5i0eXkXdieqrN6PIVykSxWDv4PvpjrSp4PVed1lJJsHd/GmFwF6SyCCEM4TM0
-         5/yQVdT5E04jhsUW8Vr0tNfz1dFqbdKBxCrBj/pXXjDF/w4vFEO0ly/GT8jWFnfxVUQn
-         Q5X+PMAOONsWUFUnhoJHCNZjJJkoGeQlHFmxl9gfr7PFv+ExqQ4QIuk8qJ64ScjhRmMP
-         Ll+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798103029; x=1798707829;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HIt8OyqzV4U28YyZ6H85xnAGxwMrtY3JAnpx5M5aQwc=;
-        b=VBqcTkD0+MqL84Fj3wJFI2QQaUpAKm9BliVnFHiBwpLIeAVcl/IyaiV7K+PSWP98uM
-         uHGs6lc33xtbBpHVqMXhcnxF5eSqvmnMvRDtXCXEs0/yBjnaA+BQSrpLsRW4dTV5oUnG
-         prlv6apCORZDvwqRmNpG/rR+ZVLZ6bgb3mEu85G0BpExjYXoVORQzChOQPqQt93/IOJP
-         RDPtxCKTdwHjbSQn4LBKh8hESadAxLNtjTFDUTMyvxSjz3D7NM4WVvked8N7q6ojogVv
-         b1jZFYtqHc97/XvygCi4PlrfsmWoi/rJgnzBhAumwJUBZhNTiQcV3WKTlIgvuYfQ6nvX
-         H3ow==
-X-Forwarded-Encrypted: i=1; AL+hErE2SZ3fsZGS4XIuJo/ZsKIq2E4NJikR4em2FDS9nbeuYtX4MOiutJ0crNY3AaNMSpPOIegfmGHb4A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGxg2s2SqnH2EOaqS5FLl1fBSz3g6oqb1q0YONjgbxhovZITav2
-	TVbPwj92+p9ixPqrVb+8ASlTV5rGLFKCPP+DtbXiUwRbK1fYWUTpKBoh3Npzj4bj7UvLG1cwgcu
-	ERawvN7pImFbILUBF+x22AROSzEJlIMgmbX8xTatRblrejdpi6WnBej2EOvNfJQ==
-X-Gm-Gg: AZFdTZfxSKCCMzgiuTQjiJLlCzny1jzRmuM+iBydyx59Lfig9DdRAPp5Nq2qweRnKTt
-	XnoeFHgheypFF0qaytM+d/EAO6PWAcIu0oz+8G64ghbtdyY1GW7xgeDdnUAp8vDnNhSQnbs6D1J
-	7m8ImVYdJeVIgBQpZNZCkJq/1dDnQuMiejuN/AZiVdbyxMG2+b5qLQ+Eap8sScRx3RXXXbPnVc2
-	8OXRNtee/2W4UyOXXDG8Q80z0j6Akaw5TxM2dY5yYm6uUNNaea7zuGRmQzHIOD6/CK27oUX+igG
-	F08RqGScw4ZYxESyEa+clKZFTWiJD07VxmJMxeGcNhBlBeAnt+e0PRX8FBghBVIFU7ziqYDWhMR
-	ELY9u7uhiIJ1jywbFJrWZrIL/NCHI4D4XGFQSTaxomRDWejtjtrC7BuUY2ZLGp+CytzbZaUW99+
-	xTdd2sbLXjJ+zA2QLb2XOIGoK8MZbbyqYgZavh0gmTF1oqJf7ehAs5Wfb1y/Nx/j/yv/Lnd8ur9
-	vM=
-X-Received: by 2002:a05:701a:cc5c:10b0:1b5:8f22:9803 with SMTP id a92af1059eb24-1c9b3734a21mr7025190c88.1.1798103029091;
-        Thu, 24 Dec 2026 01:03:49 -0800 (PST)
-X-Received: by 2002:a05:701a:cc5c:10b0:1b5:8f22:9803 with SMTP id a92af1059eb24-1c9b3734a21mr7025164c88.1.1798103028544;
-        Thu, 24 Dec 2026 01:03:48 -0800 (PST)
-Received: from hu-anancv-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm46607037c88.9.2026.12.24.01.03.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 01:03:48 -0800 (PST)
-From: Ananthu C V <ananthu.cv@oss.qualcomm.com>
-Date: Thu, 24 Dec 2026 14:33:08 +0530
-Subject: [PATCH v6 3/3] cpufreq: Refresh pressure after CPU capacity
- normalization
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91731606A31A
+	for <linux-pm@vger.kernel.org>; Thu, 24 Dec 2026 09:11:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5605C1F000DD;
+	Thu, 24 Dec 2026 09:11:41 +0000 (UTC)
+Received: by mai.box.freepro.com (Postfix, from userid 1000)
+	id 1C668601F8; Thu, 24 Dec 2026 10:11:39 +0100 (CET)
+From: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
+To: daniel.lezcano@oss.qualcomm.com,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	linux-pm@vger.kernel.org
+Subject: [PATCH v1 00/13] thermal: Hold a reference on thermal zones looked up by name
+Date: Thu, 24 Dec 2026 10:11:26 +0100
+Message-ID: <20261224091139.193182-1-daniel.lezcano@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -118,153 +45,121 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-schedutil-boost-frequency-handling-v6-3-25e79e59ffb1@oss.qualcomm.com>
-References: <20261224-schedutil-boost-frequency-handling-v6-0-25e79e59ffb1@oss.qualcomm.com>
-In-Reply-To: <20261224-schedutil-boost-frequency-handling-v6-0-25e79e59ffb1@oss.qualcomm.com>
-To: "Rafael J. Wysocki" <rafael@kernel.org>,
-        Viresh Kumar <viresh.kumar@linaro.org>,
-        Vincent Guittot <vincent.guittot@linaro.org>,
-        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
-        Pierre Gondois <pierre.gondois@arm.com>,
-        Jie Zhan <zhanjie9@hisilicon.com>,
-        Sudeep Holla <sudeep.holla@kernel.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-        Lifeng Zheng <zhenglifeng1@huawei.com>
-Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, linux-pm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-        Oleg Keri <okerixx@gmail.com>,
-        Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>,
-        Christian Loehle <christian.loehle@arm.com>,
-        Ananthu C V <ananthu.cv@oss.qualcomm.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798103002; l=3428;
- i=ananthu.cv@oss.qualcomm.com; s=20260903; h=from:subject:message-id;
- bh=0zCz3E2Q1WXoZNNUGjUt5loUyJ9TwKPCZlT4c3Nzo8Q=;
- b=FaExqI1SFM62x0r2CJyIL6t/YRhVl59tdnmrRxR+v9Ml7ddGoK55G82Tsa7SSd7ilUrgsXdRO
- /fykLZmntuGD/ytTQdsbiqnTBCXvrdSwk62gZ3B8NkTBUG1Oof8m+/1
-X-Developer-Key: i=ananthu.cv@oss.qualcomm.com; a=ed25519;
- pk=gutNfLSMVTRkB+MxVviMFq9I07C5qPe9xHY2J5XCMpo=
-X-Proofpoint-ORIG-GUID: qYm-ynX9CLH5cp3OXbsT9W3zHLfGklgg
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAzNSBTYWx0ZWRfXzZRsk2Ui7pFX
- ct/G2LzpSwuu/9yaEIj1lxLkP4SsZWvMG/DLhqXxMSAdFxdDjzwwrBQU319YfNzDkNB/B0w1fmY
- RR+SrcKEHZbuh9KiW/feCt1SeyXYPsCVmU7qEHmxSe4zGPQbtt/zOBT0c1IIUZGv9LvtW4iz6fq
- iKORoWUu4szaXDS+SWAvwByZo6xABB5pE6QpFEuxrlkzSF/rpV+gGCxjIt09RRvgZCauP0KVs1T
- qhLunPX7oDD8Ub61WNnaOqFgGARrooRDGKnz4Ks+nXY++RqkI2mWw1HkdNkF7p6vOM9qZOdxyuZ
- alin149Rjr6yDksiwtXXhyVtPRSQbdWCipGGoNOFNEnCy13Fnb2/GPm0sBpyikuoqmn+BpSG56E
- qh/AIl/l4ncfCURUiBEJijrIWGXTmJHKDmW5iBMKnv6zm9j/G18qpjKx0MbxGZkX2xcHUdDfgSY
- re4YGmhRFJSa+48vLaQ==
-X-Authority-Analysis: v=2.4 cv=ALtcAUhV c=1 sm=1 tr=0 ts=6b2cdff5 cx=c_pps
- a=SvEPeNj+VMjHSW//kvnxuw==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=qFLU298fBmxsBV3Lb-0A:9 a=QEXdDO2ut3YA:10
- a=Kq8ClHjjuc5pcCNDwlU0:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAzNSBTYWx0ZWRfX/WwJtbDyU9ak
- XgasOkcKKF7Z5RwMw8iQPLLMGWyh1cqiEY7DclfwD0ZWU/Mfxoou5dCMPOwAoTEzA89Mzt+OVS7
- lvhPmvBvzCYTlVmfQb8AAMc81KqJvUY=
-X-Proofpoint-GUID: qYm-ynX9CLH5cp3OXbsT9W3zHLfGklgg
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_03,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 priorityscore=1501 suspectscore=0 phishscore=0
- malwarescore=0 clxscore=1015 impostorscore=0 lowpriorityscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240035
+Content-Transfer-Encoding: 8bit
 
-On DT systems, CPU capacities are normalized again once all cpufreq
-policies have supplied their frequency references. Policies initialized
-before this final normalization have already computed their cpufreq
-pressure using the previous CPU capacities. Normalizing the capacities
-does not refresh that pressure, so the scheduler can continue to see a
-capacity reduction calculated with stale values until policy limits are
-updated.
+thermal_zone_get_zone_by_name() returns a pointer to a thermal zone
+without taking a reference on it. Its users are drivers which do not own
+the zone they look up: the zone owner can be unbound or unloaded at any
+time, thermal_zone_device_unregister() then frees the zone and the user
+is left with a dangling pointer.
 
-This matters when a policy's maximum frequency is below its frequency
-reference, for example when the reference includes boost frequencies but
-boost is disabled. The resulting nonzero pressure depends on the CPU
-capacity and must be recomputed after normalization.
+Five of the eight users store the pointer at probe time and read the
+temperature later from a worker, an interrupt thread, a power supply
+callback or debugfs, so unbinding the driver owning the zone is enough
+to make them use freed memory. A sixth one, ti-soc-thermal, does the
+same for a zone that no in-tree platform registers. The two others look
+the zone up before each use and have a narrower race between the lookup
+and the use.
 
-Update cpufreq pressure for all active CPUs after CPU capacity
-normalization so that it reflects the final normalized capacities.
+This series makes the by-name lookup return a reference and converts
+all the users.
 
-Suggested-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Signed-off-by: Ananthu C V <ananthu.cv@oss.qualcomm.com>
----
- drivers/base/arch_topology.c |  7 +++++++
- drivers/cpufreq/cpufreq.c    | 24 ++++++++++++++++++++++++
- include/linux/cpufreq.h      |  1 +
- 3 files changed, 32 insertions(+)
+thermal_zone_device_unregister() waits for all the references to be
+dropped before freeing the zone, so a reference held for the lifetime of
+the user would block the zone owner unbind or module removal until the
+user goes away. The references are therefore short-lived: the users
+keep the zone name, look the zone up when they need it and drop the
+reference right after. When the probe used to fail or defer because the
+zone is missing, the probe-time lookup is kept and its reference is
+released immediately, so the probe behavior does not change.
 
-diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
-index dd5bd1b73c43..d88f00943ebd 100644
---- a/drivers/base/arch_topology.c
-+++ b/drivers/base/arch_topology.c
-@@ -456,6 +456,13 @@ static void parsing_done_workfn(struct work_struct *work)
- 	cpufreq_unregister_notifier(&init_cpu_capacity_notifier,
- 					 CPUFREQ_POLICY_NOTIFIER);
- 	free_cpumask_var(cpus_to_visit);
-+
-+	/*
-+	 * The cpufreq pressure of all policies but the last one has been
-+	 * computed before topology_normalize_cpu_scale(), so update it now
-+	 * that cpu_scale is final.
-+	 */
-+	cpufreq_refresh_pressure_all();
- }
- 
- #else
-diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-index 994888e16708..fd565b7b8fef 100644
---- a/drivers/cpufreq/cpufreq.c
-+++ b/drivers/cpufreq/cpufreq.c
-@@ -2673,6 +2673,30 @@ static void cpufreq_update_pressure(struct cpufreq_policy *policy)
- 		WRITE_ONCE(per_cpu(cpufreq_pressure, cpu), pressure);
- }
- 
-+/**
-+ * cpufreq_refresh_pressure_all() - Recompute cpufreq pressure for all active policies.
-+ *
-+ * To be called when arch_scale_cpu_capacity() has changed while the limits of
-+ * the policies have not.
-+ */
-+void cpufreq_refresh_pressure_all(void)
-+{
-+	unsigned int cpu;
-+
-+	for_each_possible_cpu(cpu) {
-+		struct cpufreq_policy *policy __free(put_cpufreq_policy) =
-+			cpufreq_cpu_get(cpu);
-+
-+		if (!policy)
-+			continue;
-+
-+		guard(cpufreq_policy_write)(policy);
-+
-+		if (!policy_is_inactive(policy))
-+			cpufreq_update_pressure(policy);
-+	}
-+}
-+
- /**
-  * cpufreq_set_policy - Modify cpufreq policy parameters.
-  * @policy: Policy object to modify.
-diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
-index 67629bcab646..62b446daaa3d 100644
---- a/include/linux/cpufreq.h
-+++ b/include/linux/cpufreq.h
-@@ -254,6 +254,7 @@ u64 get_cpu_idle_time(unsigned int cpu, u64 *wall, int io_busy);
- void refresh_frequency_limits(struct cpufreq_policy *policy);
- void cpufreq_update_policy(unsigned int cpu);
- void cpufreq_update_limits(unsigned int cpu);
-+void cpufreq_refresh_pressure_all(void);
- bool have_governor_per_policy(void);
- bool cpufreq_supports_freq_invariance(void);
- struct kobject *get_governor_parent_kobj(struct cpufreq_policy *policy);
+A reference keeps the zone object alive, not operational: the zone may
+be in the middle of its unregistration when the reference is used.
+Patch 2 makes thermal_zone_get_temp() return -ENODEV for a zone being
+unregistered, so that a user holding a reference does not call into the
+owner .get_temp() callback while the zone is torn down. Readers keep
+being allowed while the zone is suspended, as some users read the
+temperature from their system PM callbacks.
 
+Series layout:
+
+ - Patches 1-4 are thermal core changes: internal reference helpers,
+   rejection of temperature reads on exiting zones, export of
+   thermal_zone_device_put() and the new thermal_zone_get_by_name(),
+   which returns a reference.
+
+ - Patches 5-11 convert the users, one patch per driver.
+
+ - Patch 12 removes the "pcb" thermal zone support from ti-soc-thermal.
+   No in-tree thermal zone can be named "pcb", and the zone cannot be
+   looked up from the .get_temp() callback, which runs with the zone
+   lock held and, at registration time, with thermal_list_lock held.
+
+ - Patch 13 removes thermal_zone_get_zone_by_name().
+
+The driver patches depend on patches 3 and 4, and patch 13 depends on
+all the others. The simplest is to merge the series through the thermal
+tree with acks from the maintainers of the other subsystems.
+Alternatively, patches 1-4 can be merged first, the driver patches
+through their respective trees and patch 13 one cycle later.
+
+Other thermal zone life cycle issues found while working on this series
+are not addressed here and will be handled separately, for instance the
+user thresholds being flushed without the zone lock on unregistration,
+or zone callbacks other than .get_temp() reachable while the zone is
+being unregistered.
+
+Testing: build tested only, no runtime testing. Each patch was built
+with W=1 on x86_64 (COMPILE_TEST, all the converted drivers enabled) and
+on arm (multi_v7_defconfig with AB8500_BM), and the converted drivers
+which do not depend on CONFIG_THERMAL were also built with it disabled.
+checkpatch.pl --strict is clean on all the patches.
+
+Tool usage: this series was prepared with the help of an AI coding
+assistant (OpenCode with the claude-opus-5.5 model). Patch 1 is mine,
+reworked after a review by the assistant. Patches 2 to 13 and their
+changelogs were written by the assistant from the following requests:
+review patch 1, find the drivers impacted by the thermal zone life cycle
+and how they use the zones, check whether the TZ_STATE_READY check
+should move from __thermal_zone_device_update() to the temperature read
+path, then make the by-name lookup return a reference, export
+thermal_zone_device_put() and convert the users. The builds and the
+checkpatch runs listed above were also done by the assistant.
+
+Daniel Lezcano (13):
+  thermal: core: Add thermal zone device reference helpers
+  thermal: core: Reject temperature reads on exiting thermal zones
+  thermal: core: Export thermal_zone_device_put()
+  thermal: core: Add thermal_zone_get_by_name()
+  mmc: sdhci-omap: Hold a reference on the thermal zone used for tuning
+  drm/repaper: Do not keep a pointer to the thermal zone
+  soc: mediatek: mtk-svs: Do not keep a pointer to the thermal zone
+  power: supply: charger-manager: Do not keep a pointer to the thermal
+    zone
+  power: supply: ab8500_btemp: Do not keep a pointer to the thermal zone
+  platform/x86: gpd pocket fan: Do not keep pointers to the thermal
+    zones
+  thermal: intel: bxt_pmic: Hold a reference on the zone being updated
+  thermal/drivers/ti-soc-thermal: Remove the PCB thermal zone support
+  thermal: core: Remove thermal_zone_get_zone_by_name()
+
+ drivers/gpu/drm/tiny/repaper.c                | 26 +++++++---
+ drivers/mmc/host/sdhci-omap.c                 |  3 +-
+ drivers/platform/x86/gpd-pocket-fan.c         | 50 ++++++++++++++----
+ drivers/power/supply/ab8500_btemp.c           | 38 +++++++++++---
+ drivers/power/supply/charger-manager.c        | 34 +++++++++---
+ drivers/soc/mediatek/mtk-svs.c                | 45 +++++++++++-----
+ .../thermal/intel/intel_bxt_pmic_thermal.c    |  6 ++-
+ drivers/thermal/thermal_core.c                | 52 +++++++++++++------
+ drivers/thermal/thermal_core.h                | 26 +++++++++-
+ drivers/thermal/thermal_helpers.c             |  6 ++-
+ .../ti-soc-thermal/ti-thermal-common.c        | 29 +----------
+ include/linux/power/charger-manager.h         |  4 +-
+ include/linux/thermal.h                       |  9 ++--
+ 13 files changed, 234 insertions(+), 94 deletions(-)
+
+
+base-commit: d07087a96e3c6b823f7257ab162401fba4537682
 -- 
 2.43.0
 
