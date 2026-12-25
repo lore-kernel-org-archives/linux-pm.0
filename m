@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798226940;
-	b=WGqVx+7bzaIWdZG8xTpScfwi+GrXVehk92Ds2SXXK9+esjHyAI8e89FMM+5Zl7V8CM+Z
-	 8SU3KT34hc2qqiN/rj7PDIkAwzR3CdkIh3qOrZHPpNdRgjzxC2U1DN1TeSwY3XztwPmjC
-	 DRq+2nfL1J1RMRP8QMo4LLMIJTXFYfivJPiOcwccseUJlpOCxgeiu3d2Lk8aJhOyvW7Tq
-	 yvVVpNGK83C8EJpoMNS2qbhae7W2Hb9fgPDUZYdQCZb0Ie42JERu+tEjm2/fB8EelPFzS
-	 2fFwf21Sz5zjK2cLcfBP3K98F6zICeV9BbtHqE1Ay9ZDp+KgGmuLZNhUt5kHXZvEIDg==
+	b=O6CrjUCxi/BTlBbH5Ni4BAD5iLbk9peSDRz1pIpZRhbgrxTE+B7o6VfNLmlSrH1eAmLa
+	 eKuA0QjZvvjqu7wxR+3yikqxmggO0VQMS6LXT9znx/ciX6mWy7HCJi/OIH6mTXu9TPMXP
+	 ynrmT28dBDKpBjknl+Cd+/uhLaw+8bsKkkVX2SoJoKzWs97y1fisI+YH+PrzLUV3WiCwn
+	 M47KIzArMiLteBrPw8RAqHJFvET6HIO+1Sjw4HSbb9+HXn/M6vUmTClHGfGy7iQdAS+q/
+	 5u4XNBKoPnM203GsOsze4vFl6kY0XGK9am9LMI61TF9l5HksfwcbCbiHPWs8foBsuzw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798226940;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hVuul372TMxEbuij0uCzmq8UQJAIB8HmmHx1tAn2mkE=;
-	b=pG6kUemDuZuREp3JZo7amtr/fNhqT15Cz4qXjVxLaolhCvehXy07Wmo2SXzy70xW8Y2G
-	 3eS1W3j4HzBmyOYelpq+mnkK9zXHplkAI6eWnzSe97z3hKiiF5v1aQWLxmsOzGUOXPTb7
-	 PVt+RAzSOp7m/hCChO0G2fFaBJeEEoYXG+6XqVPRRMsnj7/JqjF+U12E4tahkVdKsJ4yI
-	 hqASNyJ/srAA08wpyTlqti0lRoVjr8wNIH1+WQRmGQ/xrWov2KRgJaas1mF7H2sG966qH
-	 8bNQAszNaAZ/mBtWHtAWoL4IwyJwhR+HeSdDARXMUjXMtlu59Q83Lq0E0XTxaZqQy+g==
+	bh=HmrV7YKaY3rShHIAChLEqGxu0jqxLDbU7IAZ8yy0KwU=;
+	b=y/YrMTHOeTSb6aEu1djt9jefHP/LwhhAW7p76Sp8QqO/WcUN5FQO/sCDa00e+f/QG8kl
+	 KTDBqj7EOCOi4aWvwm+o9oJWJoRdNGHUg1VX78ggLmnwJW3yAUIQMuaKEa0cfcWNb30xL
+	 9FKzJQPZxOoWZKzxAosKpIsVU5xlYIYEQ+Uvc5pjJzNcou29CWV+hmr9NVqlAMp2qzwDr
+	 pwRy67EZ8HG2tKspchNyzuPDZMGgnDFiI5+C9Kv15b8x7/7CKVHkbeL8oFATHb5ksKRwm
+	 GqP8eXnY37ohYTP7kewxpsYRVVS4iYuWpKe8RJ/+xmqCUuBLcqVL1pF19miC9SFo+YQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JoSxmlzQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ir19mbGe;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D62AE606A68D;
-	Fri, 25 Dec 2026 19:29:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15DB7606A31F;
+	Fri, 25 Dec 2026 19:28:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JoSxmlzQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ir19mbGe
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798226940;
-	b=LSAAVgLWmVZgX1W6M/lK/UwXN5X9hVOGgUmil4tRq/0TapV5WAVsNMVQJV8Z39edSgCr
-	 hXGnVukA+5G0fSldB2nX6LwxngJcNtygl1ERDiE15JiWNFtXhF9Vss+jAxAnIY8VV14qA
-	 P2iwGviZf/5DL9FcbONIQvmXFmSoXkjXcAwt9OtI1h22ZRdlWDrSK1um3XbBFPOXHtiAb
-	 G3MpOJ7vWYIPGnL2bWfH4nQLzELNGFtQEHGdSA47W9pvj+L1aNhlQO+EKxl+UdfTXMhVn
-	 nWRNyHwC31ntHbjZqH2MrwaYFVoJ1dLBB4ASFbq/TTwhpcDpvloYBO6oK/YJ1mzLPYQ==
+	t=1798226939;
+	b=ojw2stZDNkwxndlW6jdbgV1o3pQDC/UIxW8KdfuKCy6VHUeijNhhAW3tt6KPHOy3mDza
+	 I6/HOv7MWr4WzvJaj9+kqws2195BPxvqs5g2YcFspZ2z7ydqGNEZFjqqFZDwfFg1kczM1
+	 4AHyfvOvJV6sEBCNfErzDeQXiLc25L5EctsBuGA50zjdTn1Xh8OlBwqsmPFVtOfBX8n5J
+	 l3+PPtugSKBHFSmJOzDO7uj1YC0ddQDV4PLlK0NHWszVo4vdQDXhwxejs3H4DMNbR9QVO
+	 jAsU1ZdtMmZQi+TQN08MTvrjpMxo0Dg0EmETHASHvOE2wGnCPIrmYw4hwBcwkiXaJSQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798226940;
+	c=relaxed/relaxed; t=1798226939;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hVuul372TMxEbuij0uCzmq8UQJAIB8HmmHx1tAn2mkE=;
-	b=04LEpAXKv66rnhv/vYZ7w/Jaw5UBSKzJs8yKX4B/UUih+Sda+Yu7TNrQhaGGheRdzEJ0
-	 Vmenn80yhk6rcAXJk3UE1ab9CFumUarhdY/WFxlgcqKmdr46tJr0xEqHCmk3rjWB27rC1
-	 DfLA4BY3B+UxoG/MRkGbYSovNaKMtsh7rvME9UuvA87hrmaqx73ZkBxMP99syBMxCBB+G
-	 dN1lYvMCo9N3/ue1LX7M5xjAXqkpxX7WafofYb0LPRwimssDknJ9kE3l/th/Ip5AwUlR8
-	 kt3+llJgQml8eAoRfUOR2/63WtKgw4J5aAJ7trebske1M175/rmgIS7HYEoUH4HaVmg==
+	bh=HmrV7YKaY3rShHIAChLEqGxu0jqxLDbU7IAZ8yy0KwU=;
+	b=AN5uCpJZW8gmOlXlBGrC7e0cNp2l7uwfj3nSA14w2tNUQj51A4+M/+TYlaHSClG/UUDD
+	 JbANrCu2hurGzHOa+tQyz3oaXWTEaCsGOVL+iH9s3Y+A1HtxQ/iprITz4eHBwagLL4ZRQ
+	 l/6ILdu/IRCTQHV01k+8rZJc6ROz5O+AZL7dMKcd5RM51dY/qvzGU0E4s/tGxjbd6Glsa
+	 tzQqaz7xTVx5ugMxLeq4RtMIi68d4knZdM5luMdGV1tZhtJnhgCGzhWneDksR8mC3Gnxx
+	 aFkeGUWQ2y+Vzb5bVmupNmmne66qlW8sGqqLucWuKyUJFiFc1nNAQ5kD0UjCv4Qmq3w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1ED511F000DC;
-	Fri, 25 Dec 2026 19:28:59 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id CB1BE1F000DB;
+	Fri, 25 Dec 2026 19:28:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798226940;
-	bh=hVuul372TMxEbuij0uCzmq8UQJAIB8HmmHx1tAn2mkE=;
+	s=k20260515; t=1798226939;
+	bh=HmrV7YKaY3rShHIAChLEqGxu0jqxLDbU7IAZ8yy0KwU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=JoSxmlzQVJHemfupgynPsph5+kcuFFPrhZJFNRelkE1OF4g/2pVYxJDoac7QekSh5
-	 36JX4vn/zCu94TjS+ATjNpbGRCHXY0kTlINDJoVjPEvgX2tG00Q7VW63ZPzMH89WBp
-	 WzNkuyzeoZpuN8gKFLFDM2KdwvxbIZvG9tkYQJ1nfj2n2fJErfv6AXTZl1xAU/jhfG
-	 k3k7vuwwmkbiGBRBYno8k8f6LjVTxaxSPSgjaQxSVThhN+ZvDmHoA10kobN7+6z/GU
-	 s/2t12uWV+D6HEYCSpSpaNgo+1NmulguzQNQ2XdT6QOduR9gQJoP4EbWRkCUbsWkwY
-	 cNyw/NAjSBpyA==
+	b=Ir19mbGeBq2r5cMpWDim/91j20keh0YYQqdmBT/da2uAxYToeVImUOiAX/lygpjUx
+	 HzSeb5KBEJ3krEiiUMMfmfaKPWQSEPhawNzvyV0KNdIiJHIAFW36EqnVnaMbFZMnC4
+	 Q6Xb6ywKtLPrrKw7C+mhFt1NE82BgGrF+kX6O0yNEE8RBt1y5o2THSDeg9jjnJpm52
+	 LguSt5dU66TSp8qPJToQOXuPu+9rN3vaOX06AeXoRP4UmXAc1xm4Mp9t2Ft1M8bQer
+	 uape0kQL0/Q9tAFM0WyydVeg+osX0KSjpQLY3EBgDctP23F3URdlS0Hdzf/kOvcQR1
+	 N71b8gRFMkxtA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9BF9F57A4C;
+	by lkml.kernel.org (Postfix) with ESMTP id 5671957A48;
 	Fri, 25 Dec 2026 19:28:58 +0000 (UTC)
 From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Date: Fri, 25 Dec 2026 20:28:55 +0100
-Subject: [PATCH v2 3/4] power: supply: qcom_smbx: Configure the DCIN input
+Date: Fri, 25 Dec 2026 20:28:54 +0100
+Subject: [PATCH v2 2/4] power: supply: qcom_smbx: Factor out
+ smb_init_regs() helper
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-smbx-dcin-v2-3-fc07f2c9d1ab@ixit.cz>
+Message-Id: <20261225-smbx-dcin-v2-2-fc07f2c9d1ab@ixit.cz>
 References: <20261225-smbx-dcin-v2-0-fc07f2c9d1ab@ixit.cz>
 In-Reply-To: <20261225-smbx-dcin-v2-0-fc07f2c9d1ab@ixit.cz>
 To: Casey Connolly <casey.connolly@linaro.org>, 
@@ -95,21 +96,21 @@ Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
  devicetree@vger.kernel.org, phone-devel@vger.kernel.org, 
  David Heidelberg <david@ixit.cz>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=16131; i=david@ixit.cz;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2315; i=david@ixit.cz;
  h=from:subject:message-id;
- bh=qYdy7UeqNESLp3PdEfFb0uFJLw8P+7UEQGCte8Wb2lg=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrLsP4e1gMbxYsui0JNQbz+NBfMu4SvgebIjYta
- 8/n8YqsF8WJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCay7D+AAKCRBgAj/E00kg
- cuRvD/oDdSX49lCjWN9WAr7cJ+OSCP+m6YmKvxCKoJ0vPN+/ISK0/qeoBQptDfuPnFKC1VvwOlo
- r2EwNreXQltQZ2dIKRi6E9LWEDXtgcSp1wYVyhR9KbHC6p2YvsAVsqVDZi/vILZ3lrSm5MzL8h/
- /XDdnPMB1+LncYDCg9OGpmqUoAi63mpWG0RZivCMgB+My52lTtRZiLSvCb8pVHzg9tfsX1cCEki
- LwLDkxWtg92cZC7UOhNRdIbLX+aTYER+nuQO+/bFahX95Rhyd5EKcrcudVuICqbg12+1aeu92Rj
- puEex9UY7nWs/1fUPtDgYJRXm3n+lSZrTjvenI1Zl1doHTDFzFEA3gSeTfE45/QM6XK8nHrkOBz
- 0kERrFrcU77nU1Sha8xuR3ZXlBdOLwq2WOZJdSXDAfkGXnLdYb4sqMOqx/8Ax6oCr3sYp3S9AKh
- J0G4nANtTyoUQiNCyPbYtdELAvQnCCdf0PvbpyM71Uw+I0iiGNOSVzGxLo72etN8a0Nptvu+YeT
- IqKq7/Xns/2+zd1motAd+AhkLm+gVj4Qw3AQyGPzR05CePR2/O3TNoV6wB9HEE7dXGyFkPdW4vw
- 4ksqs867hfQMdXJgWrNd37zOXgVR4VBkZ3wMn962MmSnXDSAjayRwgaQBCmAaYjxynDTIVco6md
- h1axfVb/ESLKKTQ==
+ bh=dJTIRtnmSOh+L8K0RfgHLpk17ZzJ1FvnK1D0cIshr18=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrLsP3ywek38DxWw2QHcS5lUTX/4Zh1+8a7rULn
+ t2i2aMAeAGJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCay7D9wAKCRBgAj/E00kg
+ cu5XD/4yCp5AjJjKd4Ci0Mpy9lOdNJnBLlr2uZBaN7N+a+yt7JUSBpG6pCzRqOfSeN29n0i1BI0
+ xlegqGgCMIsFsXIObgW9bhhf9GVCOaGo61mZHKIFJBMfuuFZLzKNMrnfCtIRDBs17gzhp+mKpRO
+ dga8tvoS8KnAE1DlX37LeeO2rwy7s/QPdyU9zyqSZGJ+93JGUB6OAz2BpNR8SpJG18SapH/+nYm
+ Vhdf+RWlPmEWLZpo4K3JiNkKfvMGAeGp/mlLvUbnDWMuyakxf8bKn6/t6OJ5PQV43cLBGadFJ3o
+ 7WnSZQd74A0/Fifmk8a9+n1sDWdUKYgVWyFOXPeuXlJUnRHCwcr4pgaxizYsp9XPUhlLT5Tp3AF
+ Jw2CDq9msp44AmVtb2v3Zem5IwWRqQR95rOXhD4N4N3A+oXOHInlAce5lx+Exgq5gpDfPnFV7G0
+ mwei9xaMAjmq31pNOaXOvut2HsoTgGcN6dsbE3Vdob91YA+BWU2BVsIVF08jb+bPfl2kQdbYads
+ TDpHTOLy2A+cNRDy9a8KYQDdQ7rLLFqHn97jaKiqVasPlX8Z/jKjX5lu3l5KWDewKAJc8k6jZRK
+ 1K1DQkQ/X6PuEjppc9bTZaSKL44grr+vP1jOiyUkaCnNBE+JK2wYb+EQ/BDXXaIB2NMIQ5iIr5Y
+ SkRiw8DcIRKCxwQ==
 X-Developer-Key: i=david@ixit.cz; a=openpgp;
  fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
 X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
@@ -119,400 +120,21 @@ Content-Transfer-Encoding: 7bit
 
 From: David Heidelberg <david@ixit.cz>
 
-The Google Pixel 3 feeds the output of its wireless power receiver
-into the DCIN input of the PMI8998, which the driver so far ignored.
-
-When the optional dcin-plugin interrupt is present, follow the vendor
-driver and configure DCIN for a plain DC supply rather than the WiPower
-protocol, limit the input current to 700mA (what a 5V baseline power
-profile transmitter can deliver), and notify userspace on plug/unplug.
-
-The charging status and online state were derived from USB being the
-active input, so charging from DCIN was reported as offline/discharging
-and fuel gauges monitoring the charger saw no supplier. Base both on
-any valid input instead, while keeping USB-only paths (APSD and USBIN
-IIO ADC reads) gated on USB being online. Also handle DCIN in the
-STATUS (input suspend) and CURRENT_MAX setters.
+Extract the register-sequence loop from smb_init_hw() into a generic
+smb_init_regs() helper so subsequent changes can conditionally apply
+additional register sequences (such as DCIN configuration) without
+duplicating the write loop.
 
 Signed-off-by: David Heidelberg <david@ixit.cz>
 ---
- drivers/power/supply/qcom_smbx.c | 195 +++++++++++++++++++++++++++++++++++----
- 1 file changed, 177 insertions(+), 18 deletions(-)
+ drivers/power/supply/qcom_smbx.c | 31 +++++++++++++++++++++----------
+ 1 file changed, 21 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/power/supply/qcom_smbx.c b/drivers/power/supply/qcom_smbx.c
-index fb6370cff1398..08fb66de794ae 100644
+index a4f5ffd3cd6e5..fb6370cff1398 100644
 --- a/drivers/power/supply/qcom_smbx.c
 +++ b/drivers/power/supply/qcom_smbx.c
-@@ -273,16 +273,28 @@
- 
- #define USBIN_CONT_AICL_THRESHOLD_CFG			0x384
- #define USBIN_CONT_AICL_THRESHOLD_CFG_MASK		GENMASK(5, 0)
- 
- #define DC_ENG_SSUPPLY_CFG2				0x4C1
- #define ENG_SSUPPLY_IVREF_OTG_SS_MASK			GENMASK(2, 0)
- #define OTG_SS_SLOW					0x3
- 
-+#define DCIN_INT_RT_STS					0x410
-+#define DCIN_PLUGIN_RT_STS_BIT				BIT(4)
-+
-+#define DCIN_CMD_IL					0x440
-+#define DCIN_SUSPEND_BIT				BIT(0)
-+
-+#define DCIN_CURRENT_LIMIT_CFG				0x470
-+#define DCIN_CURRENT_LIMIT_MASK				GENMASK(7, 0)
-+
-+#define DCIN_AICL_OPTIONS_CFG				0x480
-+#define DCIN_AICL_ADC_EN_BIT				BIT(3)
-+
- #define DCIN_AICL_REF_SEL_CFG				0x481
- #define DCIN_CONT_AICL_THRESHOLD_CFG_MASK		GENMASK(5, 0)
- 
- #define WI_PWR_OPTIONS					0x495
- #define CHG_OK_BIT					BIT(7)
- #define WIPWR_UVLO_IRQ_OPT_BIT				BIT(6)
- #define BUCK_HOLDOFF_ENABLE_BIT				BIT(5)
- #define CHG_OK_HW_SW_SELECT_BIT				BIT(4)
-@@ -332,16 +344,18 @@
- #define STAT_PARALLEL_CFG_BIT				BIT(2)
- #define STAT_FUNCTION_CFG_BIT				BIT(1)
- #define STAT_IRQ_PULSING_EN_BIT				BIT(0)
- 
- #define SDP_CURRENT_UA					500000
- #define CDP_CURRENT_UA					1500000
- #define DCP_CURRENT_UA					1500000
- #define CURRENT_MAX_UA					DCP_CURRENT_UA
-+#define USBIN_CURRENT_LIMIT_MAX_UA			4800000
-+#define DCIN_CURRENT_LIMIT_MAX_UA			3000000
- 
- /* pmi8998 registers represent current in increments of 1/40th of an amp */
- #define CURRENT_SCALE_FACTOR				25000
- #define SMB2_FLOAT_VOLTAGE_MIN_UV			3487500
- #define SMB2_FLOAT_VOLTAGE_MAX_UV			4920000
- #define SMB2_FLOAT_VOLTAGE_STEP_UV			7500
- /* clang-format on */
- 
-@@ -367,31 +381,33 @@ struct smb_init_register {
-  * @dev:		Device reference for power_supply
-  * @name:		The platform device name
-  * @base:		Base address for smb registers
-  * @regmap:		Register map
-  * @batt_info:		Battery data from DT
-  * @initial_charge_enable: Charging enable state before hardware setup
-  * @status_change_work: Worker to handle plug/unplug events
-  * @cable_irq:		USB plugin IRQ
-+ * @has_dcin:		Whether the board describes a DCIN input
-  * @wakeup_enabled:	If the cable IRQ will cause a wakeup
-  * @usb_in_i_chan:	USB_IN current measurement channel
-  * @usb_in_v_chan:	USB_IN voltage measurement channel
-  * @chg_psy:		Charger power supply instance
-  */
- struct smb_chip {
- 	struct device *dev;
- 	const char *name;
- 	unsigned int base;
- 	struct regmap *regmap;
- 	struct power_supply_battery_info *batt_info;
- 	u8 initial_charge_enable;
- 
- 	struct delayed_work status_change_work;
- 	int cable_irq;
-+	bool has_dcin;
- 	bool wakeup_enabled;
- 
- 	struct iio_channel *usb_in_i_chan;
- 	struct iio_channel *usb_in_v_chan;
- 
- 	struct power_supply *chg_psy;
- };
- 
-@@ -402,32 +418,69 @@ static enum power_supply_property smb_properties[] = {
- 	POWER_SUPPLY_PROP_CURRENT_NOW,
- 	POWER_SUPPLY_PROP_VOLTAGE_NOW,
- 	POWER_SUPPLY_PROP_STATUS,
- 	POWER_SUPPLY_PROP_HEALTH,
- 	POWER_SUPPLY_PROP_ONLINE,
- 	POWER_SUPPLY_PROP_USB_TYPE,
- };
- 
-+static int smb_get_power_path_status(struct smb_chip *chip, unsigned int *stat)
-+{
-+	int rc;
-+
-+	rc = regmap_read(chip->regmap, chip->base + POWER_PATH_STATUS, stat);
-+	if (rc < 0)
-+		dev_err(chip->dev, "Couldn't read power path status: %d\n", rc);
-+
-+	return rc;
-+}
-+
- static int smb_get_prop_usb_online(struct smb_chip *chip, int *val)
- {
- 	unsigned int stat;
- 	int rc;
- 
--	rc = regmap_read(chip->regmap, chip->base + POWER_PATH_STATUS, &stat);
--	if (rc < 0) {
--		dev_err(chip->dev, "Couldn't read power path status: %d\n", rc);
-+	rc = smb_get_power_path_status(chip, &stat);
-+	if (rc < 0)
- 		return rc;
--	}
- 
- 	*val = (stat & P_PATH_USE_USBIN_BIT) &&
- 	       (stat & P_PATH_VALID_INPUT_POWER_SOURCE_STS_BIT);
- 	return 0;
- }
- 
-+static int smb_get_prop_dcin_online(struct smb_chip *chip, int *val)
-+{
-+	unsigned int stat;
-+	int rc;
-+
-+	rc = smb_get_power_path_status(chip, &stat);
-+	if (rc < 0)
-+		return rc;
-+
-+	*val = (stat & P_PATH_USE_DCIN_BIT) &&
-+	       (stat & P_PATH_VALID_INPUT_POWER_SOURCE_STS_BIT);
-+	return 0;
-+}
-+
-+/* Any valid input, USBIN or DCIN */
-+static int smb_get_prop_input_present(struct smb_chip *chip, int *val)
-+{
-+	unsigned int stat;
-+	int rc;
-+
-+	rc = smb_get_power_path_status(chip, &stat);
-+	if (rc < 0)
-+		return rc;
-+
-+	*val = !!(stat & P_PATH_VALID_INPUT_POWER_SOURCE_STS_BIT);
-+	return 0;
-+}
-+
- /*
-  * Qualcomm "automatic power source detection" aka APSD
-  * tells us what type of charger we're connected to.
-  */
- static int smb_apsd_get_charger_type(struct smb_chip *chip, int *val)
- {
- 	unsigned int apsd_stat, stat;
- 	int usb_online = 0;
-@@ -465,21 +518,21 @@ static int smb_apsd_get_charger_type(struct smb_chip *chip, int *val)
- 		*val = POWER_SUPPLY_USB_TYPE_SDP;
- 
- 	return 0;
- }
- 
- static int smb_get_prop_status(struct smb_chip *chip, int *val)
- {
- 	unsigned char stat[2];
--	int usb_online = 0;
-+	int input_present = 0;
- 	int rc;
- 
--	rc = smb_get_prop_usb_online(chip, &usb_online);
--	if (!usb_online) {
-+	rc = smb_get_prop_input_present(chip, &input_present);
-+	if (!input_present) {
- 		*val = POWER_SUPPLY_STATUS_DISCHARGING;
- 		return rc;
- 	}
- 
- 	rc = regmap_bulk_read(chip->regmap,
- 			      chip->base + BATTERY_CHARGER_STATUS_1, &stat, 2);
- 	if (rc < 0) {
- 		dev_err(chip->dev, "Failed to read charging status ret=%d\n",
-@@ -520,29 +573,49 @@ static inline int smb_get_current_limit(struct smb_chip *chip,
- {
- 	int rc = regmap_read(chip->regmap, chip->base + ICL_STATUS, val);
- 
- 	if (rc >= 0)
- 		*val *= CURRENT_SCALE_FACTOR;
- 	return rc;
- }
- 
--static int smb_set_current_limit(struct smb_chip *chip, unsigned int val)
-+static int smb_set_input_current_limit(struct smb_chip *chip, u16 reg,
-+				       unsigned int max_ua, unsigned int val)
- {
- 	unsigned char val_raw;
- 
--	if (val > 4800000) {
-+	if (val > max_ua) {
- 		dev_err(chip->dev,
--			"Can't set current limit higher than 4800000uA");
-+			"Can't set current limit higher than %uuA\n", max_ua);
- 		return -EINVAL;
- 	}
- 	val_raw = val / CURRENT_SCALE_FACTOR;
- 
--	return regmap_write(chip->regmap, chip->base + USBIN_CURRENT_LIMIT_CFG,
--			    val_raw);
-+	return regmap_write(chip->regmap, chip->base + reg, val_raw);
-+}
-+
-+static int smb_set_current_limit(struct smb_chip *chip, unsigned int val)
-+{
-+	int dcin_online = 0;
-+	int rc;
-+
-+	if (chip->has_dcin) {
-+		rc = smb_get_prop_dcin_online(chip, &dcin_online);
-+		if (rc < 0)
-+			return rc;
-+		if (dcin_online)
-+			return smb_set_input_current_limit(chip,
-+							   DCIN_CURRENT_LIMIT_CFG,
-+							   DCIN_CURRENT_LIMIT_MAX_UA,
-+							   val);
-+	}
-+
-+	return smb_set_input_current_limit(chip, USBIN_CURRENT_LIMIT_CFG,
-+					   USBIN_CURRENT_LIMIT_MAX_UA, val);
- }
- 
- static void smb_status_change_work(struct work_struct *work)
- {
- 	unsigned int charger_type, current_ua;
- 	int usb_online = 0;
- 	int count, rc;
- 	struct smb_chip *chip;
-@@ -583,24 +656,32 @@ static void smb_status_change_work(struct work_struct *work)
- 		current_ua = DCP_CURRENT_UA;
- 		break;
- 	case POWER_SUPPLY_USB_TYPE_SDP:
- 	default:
- 		current_ua = SDP_CURRENT_UA;
- 		break;
- 	}
- 
--	smb_set_current_limit(chip, current_ua);
-+	smb_set_input_current_limit(chip, USBIN_CURRENT_LIMIT_CFG,
-+				    USBIN_CURRENT_LIMIT_MAX_UA, current_ua);
- 	power_supply_changed(chip->chg_psy);
- }
- 
- static int smb_get_iio_chan(struct smb_chip *chip, struct iio_channel *chan,
- 			     int *val)
- {
--	int rc, status;
-+	int rc, status, usb_online = 0;
-+
-+	/* The IIO channels measure USBIN only */
-+	rc = smb_get_prop_usb_online(chip, &usb_online);
-+	if (rc < 0 || !usb_online) {
-+		*val = 0;
-+		return 0;
-+	}
- 
- 	rc = smb_get_prop_status(chip, &status);
- 	if (rc < 0 || status != POWER_SUPPLY_STATUS_CHARGING) {
- 		*val = 0;
- 		return 0;
- 	}
- 
- 	if (IS_ERR(chan)) {
-@@ -656,39 +737,59 @@ static int smb_get_property(struct power_supply *psy,
- 		return smb_get_current_limit(chip, &val->intval);
- 	case POWER_SUPPLY_PROP_CURRENT_NOW:
- 		return smb_get_iio_chan(chip, chip->usb_in_i_chan,
- 					 &val->intval);
- 	case POWER_SUPPLY_PROP_VOLTAGE_NOW:
- 		return smb_get_iio_chan(chip, chip->usb_in_v_chan,
- 					 &val->intval);
- 	case POWER_SUPPLY_PROP_ONLINE:
--		return smb_get_prop_usb_online(chip, &val->intval);
-+		return smb_get_prop_input_present(chip, &val->intval);
- 	case POWER_SUPPLY_PROP_STATUS:
- 		return smb_get_prop_status(chip, &val->intval);
- 	case POWER_SUPPLY_PROP_HEALTH:
- 		return smb_get_prop_health(chip, &val->intval);
- 	case POWER_SUPPLY_PROP_USB_TYPE:
- 		return smb_apsd_get_charger_type(chip, &val->intval);
- 	default:
- 		dev_err(chip->dev, "invalid property: %d\n", psp);
- 		return -EINVAL;
- 	}
- }
- 
-+static int smb_set_input_suspend(struct smb_chip *chip, bool suspend)
-+{
-+	int rc;
-+
-+	rc = regmap_update_bits(chip->regmap, chip->base + USBIN_CMD_IL,
-+				USBIN_SUSPEND_BIT,
-+				suspend ? USBIN_SUSPEND_BIT : 0);
-+	if (rc < 0)
-+		return rc;
-+
-+	if (chip->has_dcin) {
-+		rc = regmap_update_bits(chip->regmap, chip->base + DCIN_CMD_IL,
-+					DCIN_SUSPEND_BIT,
-+					suspend ? DCIN_SUSPEND_BIT : 0);
-+		if (rc < 0)
-+			return rc;
-+	}
-+
-+	return 0;
-+}
-+
- static int smb_set_property(struct power_supply *psy,
- 			     enum power_supply_property psp,
- 			     const union power_supply_propval *val)
- {
- 	struct smb_chip *chip = power_supply_get_drvdata(psy);
- 
- 	switch (psp) {
- 	case POWER_SUPPLY_PROP_STATUS:
--		return regmap_update_bits(chip->regmap, chip->base + USBIN_CMD_IL,
--					  USBIN_SUSPEND_BIT, !val->intval);
-+		return smb_set_input_suspend(chip, !val->intval);
- 	case POWER_SUPPLY_PROP_CURRENT_MAX:
- 		return smb_set_current_limit(chip, val->intval);
- 	default:
- 		dev_err(chip->dev, "No setter for property: %d\n", psp);
- 		return -EINVAL;
- 	}
- }
- 
-@@ -734,16 +835,34 @@ static irqreturn_t smb_handle_usb_plugin(int irq, void *data)
- 	power_supply_changed(chip->chg_psy);
- 
- 	schedule_delayed_work(&chip->status_change_work,
- 			      msecs_to_jiffies(1500));
- 
- 	return IRQ_HANDLED;
- }
- 
-+static irqreturn_t smb_handle_dcin_plugin(int irq, void *data)
-+{
-+	struct smb_chip *chip = data;
-+	unsigned int stat;
-+	int rc;
-+
-+	rc = regmap_read(chip->regmap, chip->base + DCIN_INT_RT_STS, &stat);
-+	if (rc < 0)
-+		dev_err(chip->dev, "Couldn't read DCIN status: %d\n", rc);
-+	else
-+		dev_dbg(chip->dev, "DCIN %s\n",
-+			stat & DCIN_PLUGIN_RT_STS_BIT ? "plugged" : "unplugged");
-+
-+	power_supply_changed(chip->chg_psy);
-+
-+	return IRQ_HANDLED;
-+}
-+
- static irqreturn_t smb_handle_usb_icl_change(int irq, void *data)
- {
- 	struct smb_chip *chip = data;
- 
- 	power_supply_changed(chip->chg_psy);
- 
- 	return IRQ_HANDLED;
- }
-@@ -885,16 +1004,32 @@ static const struct smb_init_register smb_init_seq[] = {
+@@ -885,36 +885,47 @@ static const struct smb_init_register smb_init_seq[] = {
  	 * and prevents the device from pulling more than ~1A. This is done
  	 * to minimise potential fire hazard risks.
  	 */
@@ -521,124 +143,55 @@ index fb6370cff1398..08fb66de794ae 100644
  	  .val = 1000000 / CURRENT_SCALE_FACTOR },
  };
  
-+/*
-+ * DCIN is fed by a wireless power receiver on some boards. Don't use
-+ * the WiPower protocol and limit the input current to what a 5V
-+ * baseline power profile transmitter can deliver.
-+ */
-+static const struct smb_init_register smb_dcin_init_seq[] = {
-+	{ .addr = WI_PWR_OPTIONS, .mask = 0xff, .val = 0 },
-+	{ .addr = DCIN_AICL_REF_SEL_CFG,
-+	  .mask = DCIN_CONT_AICL_THRESHOLD_CFG_MASK,
-+	  .val = 0x02 },
-+	{ .addr = DCIN_AICL_OPTIONS_CFG, .mask = DCIN_AICL_ADC_EN_BIT, .val = 0 },
-+	{ .addr = DCIN_CURRENT_LIMIT_CFG,
-+	  .mask = DCIN_CURRENT_LIMIT_MASK,
-+	  .val = 700000 / CURRENT_SCALE_FACTOR },
-+};
-+
- static int smb_init_regs(struct smb_chip *chip,
- 			 const struct smb_init_register *regs, size_t count)
+-static int smb_init_hw(struct smb_chip *chip)
++static int smb_init_regs(struct smb_chip *chip,
++			 const struct smb_init_register *regs, size_t count)
  {
- 	int rc;
+-	int rc, i;
++	int rc;
  
- 	for (size_t i = 0; i < count; i++) {
- 		dev_dbg(chip->dev, "%zu: Writing 0x%02x to 0x%02x\n", i,
- 			regs[i].val, regs[i].addr);
-@@ -913,16 +1048,23 @@ static int smb_init_regs(struct smb_chip *chip,
- static int smb_init_hw(struct smb_chip *chip)
- {
- 	int rc;
+-	for (i = 0; i < ARRAY_SIZE(smb_init_seq); i++) {
+-		dev_dbg(chip->dev, "%d: Writing 0x%02x to 0x%02x\n", i,
+-			smb_init_seq[i].val, smb_init_seq[i].addr);
++	for (size_t i = 0; i < count; i++) {
++		dev_dbg(chip->dev, "%zu: Writing 0x%02x to 0x%02x\n", i,
++			regs[i].val, regs[i].addr);
+ 		rc = regmap_update_bits(chip->regmap,
+-					chip->base + smb_init_seq[i].addr,
+-					smb_init_seq[i].mask,
+-					smb_init_seq[i].val);
++					chip->base + regs[i].addr,
++					regs[i].mask, regs[i].val);
+ 		if (rc < 0)
+ 			return dev_err_probe(chip->dev, rc,
+-					     "%s: init command %d failed\n",
+-					     __func__, i);
++					     "init command %zu (0x%03x) failed\n",
++					     i, regs[i].addr);
+ 	}
  
- 	rc = smb_init_regs(chip, smb_init_seq, ARRAY_SIZE(smb_init_seq));
- 	if (rc < 0)
- 		return rc;
- 
-+	if (chip->has_dcin) {
-+		rc = smb_init_regs(chip, smb_dcin_init_seq,
-+				   ARRAY_SIZE(smb_dcin_init_seq));
-+		if (rc < 0)
-+			return rc;
-+	}
-+
  	return 0;
  }
  
++static int smb_init_hw(struct smb_chip *chip)
++{
++	int rc;
++
++	rc = smb_init_regs(chip, smb_init_seq, ARRAY_SIZE(smb_init_seq));
++	if (rc < 0)
++		return rc;
++
++	return 0;
++}
++
  static void smb_restore_charge_enable(void *data)
  {
  	struct smb_chip *chip = data;
  	int rc;
  
-@@ -958,17 +1100,17 @@ static int smb_init_irq(struct smb_chip *chip, int *irq, const char *name,
- static int smb_probe(struct platform_device *pdev)
- {
- 	struct power_supply_config supply_config = {};
- 	struct power_supply_desc *desc;
- 	struct smb_chip *chip;
- 	unsigned int charge_enable;
- 	unsigned int float_voltage_sel;
- 	int float_voltage_uv;
--	int rc, irq;
-+	int rc, irq, dcin_irq;
- 
- 	chip = devm_kzalloc_obj(&pdev->dev, *chip);
- 	if (!chip)
- 		return -ENOMEM;
- 
- 	chip->dev = &pdev->dev;
- 	chip->name = pdev->name;
- 
-@@ -988,16 +1130,22 @@ static int smb_probe(struct platform_device *pdev)
- 				     "Couldn't get usbin_v IIO channel\n");
- 
- 	chip->usb_in_i_chan = devm_iio_channel_get(chip->dev, "usbin_i");
- 	if (IS_ERR(chip->usb_in_i_chan)) {
- 		return dev_err_probe(chip->dev, PTR_ERR(chip->usb_in_i_chan),
- 				     "Couldn't get usbin_i IIO channel\n");
- 	}
- 
-+	dcin_irq = platform_get_irq_byname_optional(pdev, "dcin-plugin");
-+	if (dcin_irq < 0 && dcin_irq != -ENXIO)
-+		return dev_err_probe(chip->dev, dcin_irq,
-+				     "Couldn't get irq dcin-plugin\n");
-+	chip->has_dcin = dcin_irq > 0;
-+
- 	rc = regmap_read(chip->regmap, chip->base + CHARGING_ENABLE_CMD,
- 			 &charge_enable);
- 	if (rc < 0)
- 		return dev_err_probe(chip->dev, rc,
- 				     "Couldn't read charging state\n");
- 
- 	chip->initial_charge_enable = charge_enable & CHARGING_ENABLE_CMD_BIT;
- 	rc = devm_add_action_or_reset(chip->dev, smb_restore_charge_enable, chip);
-@@ -1095,16 +1243,27 @@ static int smb_probe(struct platform_device *pdev)
- 		if (rc < 0)
- 			return dev_err_probe(chip->dev, rc,
- 					     "Couldn't request irq chg-state-change\n");
- 	} else if (irq != -ENXIO) {
- 		return dev_err_probe(chip->dev, irq,
- 				     "Couldn't get irq chg-state-change\n");
- 	}
- 
-+	/* Optional: not every device tree lists it */
-+	if (chip->has_dcin) {
-+		rc = devm_request_threaded_irq(chip->dev, dcin_irq, NULL,
-+					       smb_handle_dcin_plugin,
-+					       IRQF_ONESHOT, "dcin-plugin",
-+					       chip);
-+		if (rc < 0)
-+			return dev_err_probe(chip->dev, rc,
-+					     "Couldn't request irq dcin-plugin\n");
-+	}
-+
- 	devm_device_init_wakeup(chip->dev);
- 
- 	rc = devm_pm_set_wake_irq(chip->dev, chip->cable_irq);
- 	if (rc < 0)
- 		return dev_err_probe(chip->dev, rc, "Couldn't set wake irq\n");
- 
- 	devm_remove_action(chip->dev, smb_restore_charge_enable, chip);
- 
+ 	rc = regmap_update_bits(chip->regmap,
+ 				chip->base + CHARGING_ENABLE_CMD,
+ 				CHARGING_ENABLE_CMD_BIT,
 
 -- 
 2.55.0
