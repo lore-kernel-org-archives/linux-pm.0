@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798226939;
-	b=I6GG1ZdB98onSWHLUAcvBvaD+4MGYWcFGPLpz3UUvMg/m4Ekth9EMEb2/RlhntrRsYyS
-	 5rJVYHHZRZjCpae0YbJFFEdVoHq2LyLIc3Td/yFrMqbYMo7uusqfOdCsxt6kdOwb8NdQB
-	 VksDlvD2/kFCYBb2xJdjN5lPMu0B0Osqdj6GMQhSr3HPDkACUHHgpcdGuoqD4ziR1LMJk
-	 mshBJcdlnh5hNP+oqdkr2dz29vTv9zQAo13ItCxrlq6wCZcTK87WW6M/9HylR1dWiTzPs
-	 TRljHHOrhsTeNPVysyzpNV+8vXrUU5cOHZkkF4gCKx+i3s6fHUwKnUaPWlFByvgoLaQ==
+	b=vd85vIqndqlzzUk3vsmjKmk1vLluSR4F0viVRQ0DK432WS5ff8oeMzFIZgZVZidQMzIN
+	 fHTkaTaiicwNdBE34LfP4iRLf26WJ6l2vbHg2LkuKeuM7bFnQf76b2PkpvwsJ6CInwW3a
+	 YrpQINDSyvoZMY6BL7D9Ng6KmzHOcOSGGwDgkbokmwGGzGl3lEYyFHE2N6ZGAuHa7ASTu
+	 KJg3zsZ87S0GuYy+Cz4Db0OcTPVyeYreQ/2qKECC5xYuxuT/dmZdnZWVi3mFuAZ3Wi4du
+	 4Cur4w9o9dzGgjL3LvvDFaSJrSPjPq+MyQucU0hMcRgCOQhoGVfpNu0JLeTT8IJDm3Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798226939;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=W51zd3OtQo7kmzhjQM9jjacw9W5LwouBN+tnXLjIbIA=;
-	b=i7Wzos8/AHTOqGAtR2Y3u2D7RA3Oid+bKGzGzubu2Jybh4LKSTR1/2zcGQbPN2eCDEjS
-	 QLepykL+bMGPIwIi609XKTJo6CynmBAGxVdca7XO4ezXNsN8idp3XN4SqeWvqPC7UkvoG
-	 0YYmLDnjAjOwiYa9DhY6eg85giYkNSb0eGVqRzJ8Ro6ZHRd4fFUiqCzHLSZvj6pC5mWQD
-	 ibKHVHuV3DprIq8o8Y1rV2A89d0R8C0F3QiE6H2xl5/4jlk6I0GsNetU6I25UKjfYtLUN
-	 QsNmVGST9TitffJOuhFCmOwdXUwW/rTvYipOOHms8ABp4OsH4hSoSaM7yMMSY0PR7JA==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=gYJw3w1UVfUrGQZflmHa6CeSLPxHLJe11/7AkEjkn04=;
+	b=oSIxOEiphq02ZlqCUljI7qP1HJggPagD/uOwX36jycJPi5MCMoSQxacnzD07j8ro7rnh
+	 elRIp3r50dcKUrHhz9iV6WxRqstymoJxabVH44GYNIiSPTPB4+U17SZvB2oQNNDz1jHJ6
+	 SHkJ08K6DOlKuNFYZtGDFt3RejOK/YegDDOWR7kFJpa6+qIu0QGo398jqnltgNdtkxghF
+	 +B5sMrZtiS8uo/0l0hVwGhj+BQ6YCmMx0BVvYRViVOdCRibS1qIr/0XsW19pPgx4k9ti6
+	 EQuv9G1MNKel3gKLp7M7cPhVBQP00Sh6EFmYBlJs3g93hOgjOD4H6+sZjCfK3knCuRA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i7HLvA/i";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZtcuoCT6;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5908E606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AC9F606A31F;
 	Fri, 25 Dec 2026 19:28:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i7HLvA/i
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZtcuoCT6
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798226939;
-	b=xX/roi1AxpBg3Ia7p2BgXhfybWnJG/42TAA5pEdO4SJU/L5nEQj2UW3Ev8pfztFWb8UU
-	 MUXD9JpREBuLZDcnCtGs4tCaM/GQ/Zd0ebfmm8dOBI5Xwai2oa+UgBjARucGQ4n7RgGdb
-	 6YPpqjnNsT67eDA01grh/HN/SotoBiUyzbSSc2O+POXO1T6Vr22btnuec1jF1+uaSGTOz
-	 CSdmzXvcBGxwiVhGaMjhiWmyyB6ynV0aNXP54WNQfElR1p70tKT2mhSVsjKFqCZEVZZNE
-	 2lBkgMAbdby6xln39hdygFOSa/ti7cLPMdi0H2pwGgB8tU2/293DX27z0RI67yszRJQ==
+	b=orbBDXNhDbK1dEgdi8Ecq8A2xhbzn7YNO+U8F4RFtNNaNWEo7sKpktz7DYFY0FEiPDIY
+	 6gjSE09ySR4inOzYVZDgWg0LkAPl3mdsq2q9bs9wgjjSDzORjW4bNiIxxQnwIG+x0TLEf
+	 vk8Ecl4ocqUa1mm9usF2OWcicMLg+GLfKoITYADE0mZfFoTnTnKFpBRnbpatfE4MQ7Yih
+	 2I2iN5DWQEjvophguX1I5k8BHUXWNaATGxHOf1M9BXkzlIuYarW+pwV6x9eIM2UGL/brd
+	 JwC+8Nt/GwITjjjZMRDB5g2YIYHXFaiOvjS9Pps2ldAL+wIrHqLBzAfqbL1BJwT2KEA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798226939;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=W51zd3OtQo7kmzhjQM9jjacw9W5LwouBN+tnXLjIbIA=;
-	b=gzzhYOjhftayl/MDd5LoOBlYe6hpIvgLKaP/qjI4HuOk5BgBM0zV0aG8FwPfOG2hA1y+
-	 c0/WJamayKzGpv/mjQemsPq98dE8vOZf2Mub5Gsa+mzV7hrS0orljFoRts3pktKkVzmC9
-	 yeRuyCmZQkw/Ipus4g5tNAsgdiTCpSLLI3DhEp07zS9S3MyAk2HcEyMpV+mIi3d/6Eifb
-	 p9+JlkAJBaz6cBNi2NlKRt1WnFqjGOXFoo/NIWQlu+deRS8/JcsMlOjfFVWbwhvAHX1mv
-	 NhzQjO4kadBx2hZjhCdKcW+/uJQYjHoCOgIyWzJfi1TyGl+QcSzpLtpdqj/ZEOiUpmQ==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=gYJw3w1UVfUrGQZflmHa6CeSLPxHLJe11/7AkEjkn04=;
+	b=mGMSEgwuBt+b+Ps/aIlMzcZb9NBAKLcTlBhON5q2QF0on9xpmi6GEVkcdSFn0AcmkpAa
+	 ac3hbPUdiK0tIQsqk0GC1AOhxZ8spyfq2lV35OaV1BCt51I18s+lXqrRXdZLqTPzs5yD/
+	 L+YFDCY6oP4GF1upi3CklyanprO2fA3IGWdQ0++8mCEsfSCU5qSr2wWV1GL3k9zwlHGGK
+	 E94LA4IgbQNx3mssFb+722o0G5nLXSbsVhyCOAJsKdGa6QrJdnDrHAF1zG4ZFyIbzRjNg
+	 fJaNZixrZ+ylhQtX9Hgjz4PMy/xpAKLcTHdi7pG3NH3PzmfscPBdAp+RZBQOTJxidZg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 65C8F1F000D9;
+	by smtp.kernel.org (Postfix) with ESMTPS id 88A291F000DA;
 	Fri, 25 Dec 2026 19:28:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798226939;
-	bh=W51zd3OtQo7kmzhjQM9jjacw9W5LwouBN+tnXLjIbIA=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=i7HLvA/iy3b6/gQlcIIycdDolIxqzFatw59FUQfC0sDC/vXbv7GYPEoaUsU6SiM0B
-	 luZPExhwPaa0fxuBA5mywC2lKAl3pk5ZLEfSQ/aFW+y8GlNbKViNr5gFdnj6paS3NH
-	 rg4EC79dFaq0paXXoZq2YPDJzA6+TF9mCr9jO4dqfcBvMKRXS7Cp6woJ0/uMFUi8s7
-	 Ru8EolSwqf5Cvn39NMHW1+WfSRhhp9jXeUaYSn3pEn6xPz73KECqCTky2qHcONQ3+o
-	 D5QGzscOf7egKiP+JTDGAb1B++4+C9DPln2ebDPaES7gJXLZMmc8kx7233/GmGC/0F
-	 m3G8BrLCejCRw==
+	bh=gYJw3w1UVfUrGQZflmHa6CeSLPxHLJe11/7AkEjkn04=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ZtcuoCT6uApWb06sZGcG+O5bgbb7j9ManUUBe6SyxS35NZLHprDORWkfOsgkhioWB
+	 HG9q+6egFWeMG0pHcfeRedThn1NdEWSXG1gr5B/XlPG0USf0wYAzAD+6+z6p38vsKB
+	 H5PTTiicV6iVjzYEsL8UDQemZ8HXgsuGwaG7aSnKtHlOz0Qaq5iVcH4qxKvpJTu39O
+	 ClBktgFezN5/eTe56c+G6j2BlgaGB9H2dDk40wdTDNWXuRNwMpLYN6DMJfRwg2yhhH
+	 +AkQVw0y3C7THlUpJVZlilswweGfhijbAqp+A61Esco+iNrufVsbw2cG+uQQm5xY7a
+	 XgkK7+eh8nxew==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B9AA557A44;
-	Fri, 25 Dec 2026 19:28:57 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 13EC457A31;
+	Fri, 25 Dec 2026 19:28:58 +0000 (UTC)
 From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Subject: [PATCH v2 0/4] power: supply: qcom_smbx: Add DCIN input
-Date: Fri, 25 Dec 2026 20:28:52 +0100
-Message-Id: <20261225-smbx-dcin-v2-0-fc07f2c9d1ab@ixit.cz>
+Date: Fri, 25 Dec 2026 20:28:53 +0100
+Subject: [PATCH v2 1/4] dt-bindings: power: supply: qcom,pmi8998-charger:
+ Add DCIN plugin interrupt
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,11 +84,9 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ6CMBAAv0L27Jp2DUY8+Q/CwW4XWROLaZGgh
- L9L8epxksnMDEmiSoJzMUOUUZP2YQXaFcDdNdwE1a8MZOhoiUpMDzehZw0o3BJ7snyqKlj9Z5R
- Wp61VNz9OL3cXHnIgG52moY/vbTba7P3rjhYNMhnHhqk8sL/opMOeP9Asy/IFwrMT8bIAAAA=
-X-Change-ID: 20261225-smbx-dcin-ecf2cd21c899
+Message-Id: <20261225-smbx-dcin-v2-1-fc07f2c9d1ab@ixit.cz>
+References: <20261225-smbx-dcin-v2-0-fc07f2c9d1ab@ixit.cz>
+In-Reply-To: <20261225-smbx-dcin-v2-0-fc07f2c9d1ab@ixit.cz>
 To: Casey Connolly <casey.connolly@linaro.org>, 
  Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -99,65 +97,75 @@ Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
  David Heidelberg <david@ixit.cz>, 
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1875; i=david@ixit.cz;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1391; i=david@ixit.cz;
  h=from:subject:message-id;
- bh=1R8+ycaSXrfrci18ljdMcLIN7Xny3hoHBNZOvouwnRk=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrLsP3HLtdK6+KCvelLUe1UImwaA0jeq8NS3LUP
- CcGEAy7JHSJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCay7D9wAKCRBgAj/E00kg
- ctTKEADSJaVnMJ+FYUlqYfEkUj3pVar0AdZSItPqy+7+sKDxna4JconNa+Fz2lqjFWVCYCszlhD
- c9z/unxLCJZ70E1XhkICYBH61zMQKk792ujaJd61C55VkJDYvla5fsMhnqen9r7lqpJiXpRtTER
- raPqGqxkZ/FiBWsBugl1XdcSWVnbk+mqA/DkTk2t+WyqRPhjvBfaf1eFV2L1DT+wOjswwMnKJ5W
- cVYXIFmJ+fYSRjcIhACni+owZgo4hHfbQhW4/FeKMAruX+2a4xc8hzvXMZgn+pWuqVk3NBM9xlt
- EFjpD2cT6V+kBeM5T+n4orpGMueC60f825yTvKNYH4c51sP7EsBX+1K+6CKgfzO+VYzdEtf1cIf
- PrAPifyhBqjUExipGm9xmr+3drPm4Kg1fWo4hinb/ATwJ5u8OvD1oRlPTNULoianouDJ3C7ZAKf
- DgrDJAqahkJh7cQfSRZeP3czsVXAJtdRvPsXgT/JOdlKhukSAUJB9OM7Y1P8rrArp+nhlwDKZBO
- iP8IvmthzigcBDEkjyPjfO8xAtvRZ4XwqQZM6Ugczctiqpqc2TX7bPeSS5K4Y7NXqiBj5REZHKj
- 0v5lAo9K5cpHFOOiTZkwtpxl+bCzU1FoRriYbMU0XkwFL90qnyiWcCi1rt1FC/4rNSHcnc8KezZ
- rGbJLicJJP+LQoQ==
+ bh=FEqewDOaNvZJbbR4j/1cfI9axsDj/53PqpWIcf59rUs=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrLsP375jhZObnpgk8vdIUqv6n+YJRtPx8eHH4C
+ od089ZY8HiJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCay7D9wAKCRBgAj/E00kg
+ cjLXD/4lyuy4PGrWeidUqIKkEm/5xepEvBnKGIBOrfBkTAUjKesD/fLf5Bo/Ce2mXozXS8YrPG3
+ svuxqNG5dcoJMU5UpI9XQqZXMDm7489t63MEb+NGIQ0+tEvVz+QwBtujH96SRo85BtRRsP7/Pd/
+ OXuJbhz5UA6lWP8gajDCQOaZ+byYR0ZYDxHrZuUNL4JJglY/3FLUMG3T0jmBYXA78vI5crM3VTR
+ pmLnv2vVrz/u+Pu74js1eY2oBOO61eP0u0iD0FNOBEkUZHbL26DKQHg+xfu/kv9UgbouWDqLzYK
+ FhcuflICWIWvKBD8oGQCTM7ostdrOzLk7O7Uo55dN4K4UZV75aZbXJsMpeH4ub7yhp3obKdLEOV
+ o9TFKsVuzAqBzBdJuktaVy2Ao/vxXSuuvafYaPkRjgMiCnuKKnq1DiKvARc/D9enLN8fOGAwGob
+ FeUjSJptMGVdoeQX3vcC5wYAKZ7g1rgkdTM+fCIqzBKc9BAGe7XQhuHoc+FXD/2C2IF+k/eD2z7
+ rOaENafijJ0z6Yk1eP3heVknfT9IhRMTuYya9JRRMg6hGpu3uEKeQH6yoOn3ERD+ggWr4ki02rE
+ 0mPW+T/e5SNvYyT/d+KB2dmpXEO3nPANrQ2aCUBkQK1vI9ZrGjnzCXNLUUMa79Kdq+KA11rZFKU
+ M5mM81XSVP+PZbg==
 X-Developer-Key: i=david@ixit.cz; a=openpgp;
  fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
 X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
 X-Original-From: David Heidelberg <david@ixit.cz>
 Reply-To: david@ixit.cz
+Content-Transfer-Encoding: 7bit
 
-Teach the Qualcomm SMB2 charger driver about the secondary DCIN input.
-Will get useful for Pixel 3 / 3 XL wireless charging, but now mostly
-a prerequisite for POWER_SUPPLY_PROP_CHARGE_BEHAVIOUR which is essential.
+From: David Heidelberg <david@ixit.cz>
 
+The SMB2 charger has a second DCIN input, which boards with a wireless
+power receiver use. Allow describing its plug-in interrupt so the
+driver can react to it.
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: David Heidelberg <david@ixit.cz>
 ---
-Changes in v2:
-- Picked up R-b from Krzysztof.
-- Factor out smb_init_regs() into a separate preparatory patch so DCIN
-  register initialization can be run conditionally.
-- Report POWER_SUPPLY_PROP_ONLINE for any valid input (USBIN or DCIN) so
-  power_supply_am_i_supplied() and fuel gauges reflect DCIN charging.
-- Gate USBIN IIO ADC reads in smb_get_iio_chan() on USB being online to
-  avoid RRADC timeouts and dropped uevents during DCIN-only charging.
-- Move DCIN hardware init writes into a separate sequence run only when
-  dcin-plugin is described in DT, and mask DCIN_AICL_REF_SEL_CFG with
-  DCIN_CONT_AICL_THRESHOLD_CFG_MASK.
-- Wire up DCIN suspend and input current limit in smb_set_property() for
-  POWER_SUPPLY_PROP_STATUS and POWER_SUPPLY_PROP_CURRENT_MAX.
-- Link to v1: https://patch.msgid.link/20261225-smbx-dcin-v1-0-c20bc0c253cd@ixit.cz
+ .../devicetree/bindings/power/supply/qcom,pmi8998-charger.yaml         | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-David Heidelberg (4):
-      dt-bindings: power: supply: qcom,pmi8998-charger: Add DCIN plugin interrupt
-      power: supply: qcom_smbx: Factor out smb_init_regs() helper
-      power: supply: qcom_smbx: Configure the DCIN input
-      arm64: dts: qcom: pmi8998: Add DCIN plugin interrupt to the charger
+diff --git a/Documentation/devicetree/bindings/power/supply/qcom,pmi8998-charger.yaml b/Documentation/devicetree/bindings/power/supply/qcom,pmi8998-charger.yaml
+index 7dfb0823ccbb3..8823117dc2ec4 100644
+--- a/Documentation/devicetree/bindings/power/supply/qcom,pmi8998-charger.yaml
++++ b/Documentation/devicetree/bindings/power/supply/qcom,pmi8998-charger.yaml
+@@ -15,26 +15,27 @@ properties:
+       - qcom,pmi8998-charger
+       - qcom,pm660-charger
+ 
+   reg:
+     maxItems: 1
+ 
+   interrupts:
+     minItems: 4
+-    maxItems: 5
++    maxItems: 6
+ 
+   interrupt-names:
+     minItems: 4
+     items:
+       - const: usb-plugin
+       - const: bat-ov
+       - const: wdog-bark
+       - const: usbin-icl-change
+       - const: chg-state-change
++      - const: dcin-plugin
+ 
+   io-channels:
+     items:
+       - description: USB in current in uA
+       - description: USB in voltage in uV
+ 
+   io-channel-names:
+     items:
 
- .../power/supply/qcom,pmi8998-charger.yaml         |   3 +-
- arch/arm64/boot/dts/qcom/pmi8998.dtsi              |   6 +-
- drivers/power/supply/qcom_smbx.c                   | 226 ++++++++++++++++++---
- 3 files changed, 204 insertions(+), 31 deletions(-)
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261225-smbx-dcin-ecf2cd21c899
-
-Best regards,
---  
-David Heidelberg <david@ixit.cz>
+-- 
+2.55.0
 
 
