@@ -1,101 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798175036;
-	b=vXlAJTZmJUJ2l4Bbaf7cSLP0om0Sfw1FsJoYGHqpEyLIsD04zz4Al3j5q5bScDjf01vl
-	 FKXjO3dNYqP7uT4XinJfugBS3U6mXJE5qGKOt06Kau30l3aSCJMyRpn9ftmqc90PuPt9d
-	 gDFmAeZLYzdlmivEewZ6HJLP4QZtO9D34GzSTXxm+KAme70ACPdUxCs3heFMzQM7nRXhx
-	 CYrn3md58quox44aQeZvaSkP+GFnaihQBFOv879KG9+9FrJ7xvoF1flYntomGmbufS5cX
-	 SyFWoRJloWm3XWWhORl3E9To4VIMhjJtZeAFSqXGVavCPAQ3Ht+IrF5UQGiMqsqhcGA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798175036;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=doLula33ZWqM4fWQRabtCTUxx6BqOuHL5Wcj2fNQSF8=;
-	b=Ufot5thCJkzIreWZHMlgxTzrM0SsicOouAWuaNktHxZ7GApV+PqGgFKoJM+MZDcO4Gvz
-	 rbS97/+FHYJiGmYJEb5gK4+ZwdGWs0DODW4bJMC9+taqXdbuaGa4d8/UduzXEz0zhyY52
-	 NGT2fOJXlWg5Sb4eQqyNmN2nT6LvvCxyl1zPd5Og1mMOFFwzjxvqKxd8sqaiH2ipU2qAo
-	 jedFxhMKiA9Ob9S3U/gj/2ko8tUnnH1Rbt7ZiHBf9fERIEE4tBMFa4Xsoak/TfFo11q5/
-	 XDSXdBG46OaEQszDYuubN6wgM3swZ1mv57KGZPBOE7N65cInkGUZOc7D1AyEym8jBgA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sfpOgpTV;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1798175233;
+	b=yb4C/fRmR3syT4jxglfvDYrm43DjS7q9fbErXDReUIDntIN8Rs96TdkQosaDFZ8nCET2
+	 FqvqIxpNv6olUDIL2zCvNuGdGtVBWG8NrUhdvnKVZFPWRv54sD8cnSQX3wNWss7Kuu22e
+	 U4snRrptaSTHhn/32/i29eCRVjA4K111FUrJe66TtQYv2gOM6XJWvCUjkHxDojHBL/LEd
+	 eNvGv7z8AKnNGvulH/sWwlatjP0rZqHlMNembIjgnGtyRiy27CTLIVskE/TZC/dJTA1bP
+	 l0RcLasHB/hlHDDD4N4hQ2zHU7IPxZcQuGCYd2W0xhrvOMxy+ait8mmuqkHvh6Yy8/A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798175233;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=9zDsohpnCxJtgIEXf8SWBl9hmQ9W+EiAGm+JD0vUeS8=;
+	b=DufT+ZYHMepCsBHUTddWN8UKM6H/OWXbXWSSCq5uoWnu8KcxfVxJunHEi+j0uKx3bnYS
+	 NSbJbcF5Vc6yRIZu8G8+OHUOc5j8JLQvTLPN3B7Bmli6Oav9VL6WYVclQN9CGx7rO4ajJ
+	 2J5pdFtAJk6kKGQhvbRR1uWx+po2axIG5A8dLbsRwrFy/Vj8zdIqCUe9QrHwYGDhnuB9P
+	 rpaLIfhNKme8U4dmOWlazB5OflKl/QwCl9vdc5hkhZ23JW1EAWvkN0fwX3Rq3rUvzztfO
+	 KW2lcu28s02BbINZf7lEA2SU9aqCRbDavzfACKms82xlGb4wK6VkNZ1+7AtWtDGFl/w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Hooal1/T";
+	arc=fail smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D9B0606A31A;
+	Fri, 25 Dec 2026 05:07:13 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hooal1/T
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798175232;
+	b=Se9upwIygasFRUNqYxw1WJ4mcrO405hBRl6yj1LMEtybNTjwZ15O2huWcekTgTiyj0NO
+	 WpkiNaFTpuquBODkSPW7b4iRb/v+8+0q0/cdy1lXM7R5+zwkFRTNYZhDWnFzArMpAdlYz
+	 qHsV+WKC+SIO0Ii5WdFk6wv3wANnqlPjOsrtwpjqZixBmui3KuJb/uTqWOw9My+5Ywyh2
+	 BknizZ27XmmxdJz0OfPmYofeoc+7+8p1C53PBKEPucvc7wbyg4T/aRVmCrq+uytkV7jV+
+	 17BGuST2url0OgOxZsrZCfaI+ETe09I7tv+fBTeKb0NcYqJNZgTQxjdzEaf0L3cWazw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798175232;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=9zDsohpnCxJtgIEXf8SWBl9hmQ9W+EiAGm+JD0vUeS8=;
+	b=gXAC1y+Zg9bPZ+aB4h3mIQdhEqkb4/cnSZf2KeZPH1Uc9PLmiHkIIa2gqhyWUOVtiXN4
+	 EyyvaVdzwBwcy29tTD7TfeEkDHlikGbmXsg9gu1deZgRsbA4/423AG0TltcTilMVHfLFp
+	 0x6cZRHnuop8dRHqJoEuRji24bLG8hacVfufbpEC3zqMczPPNhR4J/9QOHIiVcFnIcSAI
+	 92LpviB24hCSXls8xpiF26vdj/i1WhWI/E0jcp/2DsgQPG3sAg822sZT5PN7MhfzDBtJd
+	 W2y1ANybX6mj8uyzzMI6IgpoVDA209fBTSLNZbAlDS/DiI0BI/Ac3CBdTf0VyLNccpw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CFD2606A31F
-	for <linux-pm@vger.kernel.org>; Fri, 25 Dec 2026 05:03:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CFD2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sfpOgpTV
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-386bd881d39so4116331eec.1
-        for <linux-pm@vger.kernel.org>; Thu, 24 Dec 2026 21:03:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798175035; x=1798779835; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=doLula33ZWqM4fWQRabtCTUxx6BqOuHL5Wcj2fNQSF8=;
-        b=sfpOgpTV640acXZkia/74j41LUki94QpjCtPEu/aAdW+2bQXrFrkg/kbeMXgvfIR7+
-         kGow0ekxdi1GHNMGFTE+p0/p6eK1bbLvtEttYbPz0oY6lal7RlK/zz+Q7jTToO2ACnX+
-         2SO3k9e8kAHvarDFwB2ZDu1inpdklrtAM3Qh7ZEzFnzzdRwK0Zn34Hj9IRgTAkaTFozI
-         xZfu3Q+StrI/ZOCOr61YYxCbEEFleEO/12Cg5E3JeiF3LmUwLPqAJhxkbAP/K4iWpCog
-         2lOkq1a9E3VSqENIuaR3fG0zRQOa3UM9WJ+nrBlr4JfVNMKvh+zyZv9mznzzTZoDYCFj
-         b24Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798175035; x=1798779835;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=doLula33ZWqM4fWQRabtCTUxx6BqOuHL5Wcj2fNQSF8=;
-        b=NWQ6VaxyKwK76gImnyhI2G3AEVugnq4k95HHHkTvfmkonVejSt2AOgEPEaB7g5aGEA
-         jOrsJuv7qimTzCN9fkTOxrPb0v2027vqZl4KNpGa+Be8ID9wwoFQy6F6iVGItoQEuAm6
-         +H467+W5bPnVExN2sIWRoF51sAdv3m5JGz0haFssn1UmTK5u6hX5QdTqcCOlT6+wZZ2l
-         QjFsTHQX56Ol1KdJskPO/OV59LUtNYsnt5Xc0Otau+SkyFrXz4yJwA1pwhOMBmZp7tan
-         7qqe9EdfrI8Tci8FN6FfkiD/PcWv4EIzPTuv88jQ52u3h6TLiAdV6WNDarc+RfJgztuj
-         3JXw==
-X-Forwarded-Encrypted: i=1; AL+hErFkw/zhWeZxZxtyv/J8rbu3GnVeGe9r1MFyrDoIG8n0+0dylpnU8d6h5ksWApbW0JEYZGF7F4m7IA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpPhT2BahaJYQZEVSJTuwcVXdLRUqda/cF02/Gnz3146kD/vXv
-	RRXL5BcQPlSDdR/5ZAvM6C/xZHPz1LlkhFkkFfxQOWh69aHX1sZT5RPv
-X-Gm-Gg: AZFdTZclimhyBs9PmHLljRcII8VbhJ6yoewKz52+ZegUYAAxnuSqTFrrPtTM29q/KQG
-	O2mjFSsMTHqf9IhEOZbQZBuO8M7A6mKtbsx2XaacSbwyKutfsDyRWtXqOtF9Eipqa55yxvuYxT3
-	CPvfztML3mbNM1m1rl8/DgvAxNmUt/OuEc0B+ZanpWKLCkmR/ZSMrgGHg+MDoBfPedkbhFE9ViQ
-	bQkp7iCg1Zhw1euL8WBvNtbT6NQLYZhUexXUUnIG/V9vRGFSdBBLKGEHVLkpY0LJhu7vFRELvF4
-	Dpvu0b2STtezLvxgLSYT4bYXMz+mySYXVSPQL+bxwTBwkVd8KhtFiQyHainuUHiMD1z9qTkBBaF
-	d2GPPOZTxkntTJZJ0Zd3sFI3K2dIQJRmFXOon/eb1uEqKxhHuggCOal4uCrrsCZSibvRTIMLKgF
-	lX32FA/yfoMjMvksnAH9DmwcsNmxDqGvpQIm16LSv/0183I3cWN++QQDQNN7/GaaKoj11TGlJY/
-	EiYf9/McKivyisouh03mpBX2+dQPPYbnllsu7G4shvI/r7ik3YBqG3qOTNidrgDW+cF8rsdiVDK
-	OHU/vqcO77x/xCeAEywVxtvI7dOkBgWFOJWatZxRTP2gmBVd9CEjpcVZRLEA6c1SPnSf
-X-Received: by 2002:a05:7300:2d07:b0:38d:1765:c190 with SMTP id 5a478bee46e88-38d1765c3c2mr7559432eec.28.1798175035123;
-        Thu, 24 Dec 2026 21:03:55 -0800 (PST)
-Received: from duge-G3-3500 ([138.199.21.229])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm53721991eec.4.2026.12.24.21.03.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 21:03:54 -0800 (PST)
-Date: Fri, 25 Dec 2026 13:03:29 +0800
-From: Jiayu Du <duge1256@gmail.com>
-To: Iker Pedrosa <ipedrosa@redhat.com>
-Cc: daniel.lezcano@kernel.org, rafael@kernel.org, rui.zhang@intel.com, 
-	lukasz.luba@arm.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	dlan@kernel.org, troy.mitchell@linux.spacemit.com, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, p.zabel@pengutronix.de, 
-	me@ziyao.cc, linux.amoon@gmail.com, shuwei.wu@mailbox.org, 
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org, aurelien@aurel32.net, 
-	srini@kernel.org
-Subject: Re: [RFC PATCH 2/3] thermal/drivers/spacemit/k3: Add temperature
- sensor support
-Message-ID: <pfpe3625k2auikn6yvm2cyvtisslmo4d6urx64hxktdtivh3ub@w5btukyo4yay>
-References: <20261204142313.137015-1-duge1256@gmail.com>
- <20261204142313.137015-3-duge1256@gmail.com>
- <197f7871-8021-41dd-92c2-24840455e52c@redhat.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 4AE0F1F000DA;
+	Fri, 25 Dec 2026 05:07:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798175232;
+	bh=9zDsohpnCxJtgIEXf8SWBl9hmQ9W+EiAGm+JD0vUeS8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Hooal1/TWkvP2m10IUiVMUe6kpsZxu50qtEw36supFlK3cF1NFgtDdblavX3l17/e
+	 peErLote6FGXdCSixMq3+V2ax3S1JplSEifJrAc60NkYw1FIyC17M28UXBboWdc6yF
+	 ph7mv/ZCKft1jXq8iDXBNiBB9kWz9bublnwI/jL7QZjTCbWoAuLb2gXd13h2FI0cwK
+	 dec4t3wEcLEn+cNRl6vfqkN5BMrT4OpyOg3hpuDAo8f6AvsM0YvGKQG8+89JxBPwci
+	 tQ5FFtxi77BFwijpDuFcXmCsqGQ/ZqgGloxLbCxfbFot6tc88YYUN+M52sM9WneX44
+	 uGB7qY4XU/X2A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9480C57842;
+	Fri, 25 Dec 2026 05:07:11 +0000 (UTC)
+From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
+Subject: [PATCH 0/3] power: supply: qcom_smbx: Add DCIN input
+Date: Fri, 25 Dec 2026 06:07:07 +0100
+Message-Id: <20261225-smbx-dcin-v1-0-c20bc0c253cd@ixit.cz>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -105,38 +83,63 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <197f7871-8021-41dd-92c2-24840455e52c@redhat.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyNT3eLcpArdlOTMPN3U5DSj5BQjw2QLS0sloPqCotS0zAqwWdGxEH5
+ xaVJWanIJyACl2loA4d9jj20AAAA=
+X-Change-ID: 20261225-smbx-dcin-ecf2cd21c899
+To: Casey Connolly <casey.connolly@linaro.org>, 
+ Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, 
+ devicetree@vger.kernel.org, phone-devel@vger.kernel.org, 
+ David Heidelberg <david@ixit.cz>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=927; i=david@ixit.cz;
+ h=from:subject:message-id;
+ bh=DwLWvcwcGKduH8qH2OoBoEJQ63Nv1L7Xs4+oAyHreWY=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrLfn+SbFLAXmWSOj3ZaNRPGAD/e7bMl21vbHGY
+ BtLN/FYKaaJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCay35/gAKCRBgAj/E00kg
+ cm79D/9B1gXu8s1waUlWVxIlG/iG39lHBl6WC5advk3gEwl4+uultxDonm78ClJurmsay0LmNnG
+ 32uqRzcKaULOP7fldqJ/K0McvzlzoXhiWInO0bHj+28mbj5oqt6Ry8xEPAk2sRaXfc9tD4ZiN8k
+ U4rEnKeGfZbnPWZjlJqr1jsTBDuprcqIvmAuSFeaDrkDhcueeAS9Qh3iv+3jt2abwowoMcvyoic
+ wxQK2ztKIEHNmE8zBB+Im1F8li5a776KXFtjjmScEPrsSDCm1/bGiGHCDEseBH3Utbbxe24jnju
+ daKguCLyuWGiyZvNF+iFuRtpiIBmHfurcDUVnhm7zMjxJ5AOmzj1QMw2oTi8shG2YOgMmU2irum
+ AsIic6h10gVeMTeCAWfNNxSro+UpTFcjj3AgGHiyYwjgIU/465C5EKaTcHoDxa6W6kDzwwXccra
+ vrH5vEHCgdIf63KgeyUG5QPkddvLvg8QEDry6dKaSXNQriBVtGjPvme3Ww2+ZO3/5t81SQKge/p
+ Mou4Dd5TMvBOZFDOrDTrX6ZiVmxmHS82MOIBClZhEy/l4en0hDxfeWHaMzX+HrEh7aiU5sbVW+L
+ MVhc2/nW0YY3bZG9B0SLH/LA47WlbQHug1RcN94PMMij3Pgdbn577x3q9aHIVCgn+OTXcYFMOVI
+ qqIJuGezeKfKzgg==
+X-Developer-Key: i=david@ixit.cz; a=openpgp;
+ fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
+X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
+X-Original-From: David Heidelberg <david@ixit.cz>
+Reply-To: david@ixit.cz
 
-Hi Iker,
+Teach the Qualcomm SMB2 charger driver about the secondary DCIN input.
+Will get useful for Pixel 3 / 3 XL wireless charging, but now mostly
+prequisite for POWER_SUPPLY_PROP_CHARGE_BEHAVIOUR which is essential.
 
-On Sun, Dec 13, 2026 at 06:55:45PM +0100, Iker Pedrosa wrote:
-> On 4/12/26 15:23, Jiayu Du wrote:
-> > +static void k3_tsensor_init(struct k3_tsensor *ts, u8 trim)
-> > +{
-> > +	u32 val;
-> > +
-> > +	writel(K3_TSENSOR_INT_MASK_ALL, ts->base + K3_TSENSOR_INT_EN_REG);
-> > +	writel(K3_TSENSOR_INT_MASK_ALL, ts->base + K3_TSENSOR_INT_CLR_REG);
-> 
-> Writing all-ones to K3_TSENSOR_INT_EN_REG looks a bit ambiguous at first
-> glance, as it reads like enabling all 32 interrupt sources rather than
-> masking them.
-> 
-> Could you clarify the intended behaviour of this register, or perhaps
-> add a brief comment explaining its polarity? If the hardware behaviour
-> is not fully confirmed yet, it might also be worth checking alongside
-> CFG bits 25/26 with SpacemiT.
+Signed-off-by: David Heidelberg <david@ixit.cz>
+---
+David Heidelberg (3):
+      dt-bindings: power: supply: qcom,pmi8998-charger: Add DCIN plugin interrupt
+      power: supply: qcom_smbx: Configure the DCIN input
+      arm64: dts: qcom: pmi8998: Add DCIN plugin interrupt to the charger
 
-SpacemiT confirmed that writing 1 to an INT_ENB bit masks the
-corresponding interrupt. There is no separate global interrupt
-enable bit.
-
-INT_CLR is write-one-to-clear.
-
-I'll add comments explaining the semantics of both registers in v1.
+ .../power/supply/qcom,pmi8998-charger.yaml         |  3 +-
+ arch/arm64/boot/dts/qcom/pmi8998.dtsi              |  6 +-
+ drivers/power/supply/qcom_smbx.c                   | 99 ++++++++++++++++++++--
+ 3 files changed, 97 insertions(+), 11 deletions(-)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261225-smbx-dcin-ecf2cd21c899
 
 Best regards,
-Jiayu Du
+--  
+David Heidelberg <david@ixit.cz>
+
 
