@@ -1,61 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798180037;
-	b=5Ug1lCVi2xCElRmyb3OhXlCgTTcVQk7PkdIxQDPLJJNEqQWODy6HoJ/zNvduKc8wCKeO
-	 w4LZMEA/U4LjS8NuX6GaNwuL000H247CvgGvIWHE0ybb5YffxBauzukhpusunrYFm25y7
-	 IBha02q1Z1CFz0nUJv7oj+DIlTo18lGAxQo7ojOJxSLfrdxkROkrIAaz6Zp9rQcmHyo26
-	 fNFuUOSMsqJ/GlGf3mAUP2e02mKXF/G56P/6h3bhRsJg7qjkd38y7zTFeUGS1QKDATsxY
-	 ua+AZwajur5FC+lQV4c1ZxHp1dRLZ79zLBQpPuvg/DPGIArli+NqpuUThPB1PcaO15Q==
+	t=1798180976;
+	b=0cGcSdqHhVIPUBEXv8YVE9XXH7PyD/Dp+5LFQEiLwIdA/ijcZwyD9u4yxABjE/0BwehO
+	 7ApcnJ9qXyN9GgWFFLQbUsUvBEk9Q9sAAAt90W/BDnNmjAR8B5MaH9uacPlDoiyX3EDoj
+	 BPpslZEar3WkH4mIiLPhDd/SkyTcDtTnusi8Z+CBGbt89N13x5jpaFh8sTtYlZCdjmIh0
+	 E5UCokOjR2/OyYuKjo+YMfY5neJ0yBZO+T5FoTGGCwigpFdsjKEr8TqZA/R1n0+ux/Ip2
+	 iDaP3pJap1mouwoVtnw1rT3GIcQ/7sP829rCCpUpuxbUhdK4+ewyfb1PdqbsqvFsRQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798180037;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798180976;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=e/5Kgxv0Xiuy+PDZbQbs25huzv6xEJFWjJBQ88Grng0=;
-	b=vDZofRAsMULX69jq2ni/g+/f7E/47AGV7+ymu7KVcaLVd4oisvoU+exAvuXSEX7/IwyX
-	 qPWx2r7MVKsg3kfxoJaPkNkGWCxUnmsjehovaxXXjwvERgLWXX9p08m2ff6Q4Fy1tafJ7
-	 Bzi8ue2/7jVwZcMHfEliiCm7s9+IGx9zt6xigCg75ZBS6+Qq9NdEBxJ2wYiYwxGSDEmPa
-	 6/K5qy2jUAnWr+/VNJp06GdC0yqmrNLpGr+izRcSq5gKGwREzfFT9Gf+WHDM5wU6/l4Li
-	 rF7nmipFCTtG2DUY/qyBoO95azEYDTFGde2XRGG2eLJle/LBe/2M3vCGWZ15ZKdprBw==
+	bh=jJ1SRfArGmwYTHmHA0hzVDvqxPRyP8kIAjX4KGbu9/8=;
+	b=ZktGxt25Oegga8f9xBRiyUm2s1HLsFn54UYlq+hbMcMgBLQHL3oglX/8+SM4mWItwqRQ
+	 urfqiC79cnzmenOG0MEXR/J8QX+Xtmz5XoCAKvsDp/LV7XXyjjM1I551CJ2ILXWgKdM5w
+	 O7OQgeOsNtP0Wfce7f51tijQcD4bpnH/eUMnuz7ubRq8okf2SkPC151gjJ9/5HXmjVYnF
+	 +USWuiP94WXhtXf94nwVqdSssdDOWSOQUfaj+Dipzf1EwKi4ery+4jyWbNfjmSLuAtKsP
+	 mE28BM4rV8phs2kFg2T4sbqvdEv9CnDGBSkPiAmUGbOOxIZcB++ekdebCQKgHS+yK9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="EbPbQkb/";
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XskLYMEO;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9982E606A31A;
-	Fri, 25 Dec 2026 06:27:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9982E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6F77606A31F
+	for <linux-pm@vger.kernel.org>; Fri, 25 Dec 2026 06:42:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6F77606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=EbPbQkb/
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798180031; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=e/5Kgxv0Xiuy+PDZbQbs25huzv6xEJFWjJBQ88Grng0=;
-	b=EbPbQkb/zohTR8S8GxgVWo3dMur6HqNbB0N4/dar5DYCwccVtlpIlY8CiyBLaCOL3yC8qF0/+zQdBV2DUtkJ7hVD4DgKriU4FFfd+gY/ZW3fmVYyTNfZOPf4mC5GOmVv42LsvXjtUmwid4GkUNAV91wFBPoW1UK7bCiXsu5PwSg=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XIapOOY_1798180020;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIapOOY_1798180020 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Fri, 25 Dec 2026 14:27:11 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: rafael@kernel.org,
-	viresh.kumar@linaro.org
-Cc: linux-pm@vger.kernel.org,
-	zhongqiu.han@oss.qualcomm.com,
-	christian.loehle@arm.com,
-	pierre.gondois@arm.com,
-	ananthu.cv@oss.qualcomm.com,
-	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] cpufreq: Fix boost_freq_req not dropping to non-boost max on disable
-Date: Fri, 25 Dec 2026 14:26:58 +0800
-Message-ID: <20261225062658.117675-1-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XskLYMEO
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-386bd881d39so4215375eec.1
+        for <linux-pm@vger.kernel.org>; Thu, 24 Dec 2026 22:42:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798180975; x=1798785775; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jJ1SRfArGmwYTHmHA0hzVDvqxPRyP8kIAjX4KGbu9/8=;
+        b=XskLYMEORwY0UgQIJKxG7pI3Z4GEHEX8xKUH2N9OdWUXZN1muF/p5yhFCThwkNaUdN
+         BtCvTKVYhmKbAKfQ5idN8uyc+DRln8i8V9cw6jZnppkrGER4NVxusFrWs0fuzrIND80Q
+         onBcyOi+rQesB0Rh0TjDgwJswbV/Hzu6EfSW6O2s8OFpU5yOFkjbDI6QoxqBCLs0CmTR
+         T64KCDdDJf81sny6ycrLoHcx7tonKtMSo//zn9Ofzvctaqzpwk53o2ly5wDHHgi+/23Z
+         VHObBJ7ykOncFJT/i6izmmWseG7FmljW5YzX+B7PNxid80hDFIiobbdFtVxnMkaEQK+D
+         ImtA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798180975; x=1798785775;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jJ1SRfArGmwYTHmHA0hzVDvqxPRyP8kIAjX4KGbu9/8=;
+        b=mW1jVrP2keStXPHpQc/Sa2AlycAoK8igVwRefExiEyM6fs/hMWPdt9rFtlyzAEdJDL
+         /7BDOhmckd40dstTCNfIwHP6xvPIxqcH77SgbTPaUn57omGlupulFDSwamSafhsGfrx4
+         AM0ht5oSE5zIXzx1qYYpMDxMAwUXX82Z/ckZorsTLQ5VwqYxXjzPbd1j8yDRR5gNRV4q
+         coB7j5PijvVIIvuINx98A2bvCX/YMLLvVDEPXOvZHP1ziWBtJ8DVuanQQr0eMTSMmr7P
+         VRXLlE9yfx895zZgbwgcDbm6G7WLzUqNRxUlgAY8MkKa6pK4uhvuEdp7NN2rlAtnzVud
+         I0MQ==
+X-Forwarded-Encrypted: i=1; AL+hErF6NqedAFh+rVFGO3W5EC3NZIHMJ0JEBZX/+OtPzl/4yqXcO7MoKRTMlIMzjbKAfEEkpi1OhrC0Dw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGI0h9krqTyF4nCfvFukAiIOOjQSF/svgeDUQlXQ+EGYgE7VeuI
+	FQ5ba+xEXQoIHkaNMzsy9z+/47yFRFOtdc9sDGtN5dy8yVlaIVs1wlVu
+X-Gm-Gg: AZFdTZfPE58uO1lWWcPRk8SGExojCHCiWD+QB7A+nQ5YOvMpxcitYzrAQGkvvoPBKhi
+	XqUOgkEZKrLjjqhp2gx9AdZzxd/6l55qPtvLS4BWJHJcyKVJzuRSy+gS8UTP/7XO1svnuiuKguh
+	3G6OE/2r6jXI6EyykQMb/o75DRUOsczzbabhpgOGLqqj9geYPUg/EnKS8dETe3ZJX2bVJRr9jAC
+	kZ1zYwFMvqwa2oEg5+sthPQEBODXOjgaSBcjcp+gDwp7QqCVXQjz9tVl/zBwhN6Dj+MqKAq8P27
+	l7cHmivPg41hYigMHQDfRnuho4a1v9+JHMDAU9XXg+Nhwn88uVdTHIWoHF7Lw52uUCZFRiHI1pu
+	qT5Hlzkeo/q60fJ8fL5CngnhRugN9jG/w7JMizR8W9dOvtLJ7pNBIlEDs1KhrMfKPPODAsclkXR
+	48Sbfgruv5+IgaXBBisYRvBV/Y5AOtUFiSc3QvXbgzEk6GdFiPAHtPRbPtdgrCtjnfI09E5Yaa0
+	L4mEg761OT4eDaRdbfRq/VsSfvEc/Pkz1XgzryKQA2IAkbZiIp0g6D1lALt3QNa1/2iJW+0XMiH
+	AEDg4t5MbjALJIu2k8xpw8GWAxtulZsQb6xgM25o9zMVFRM=
+X-Received: by 2002:a05:7300:8c2c:b0:38a:44df:5d21 with SMTP id 5a478bee46e88-38b27905219mr15134119eec.25.1798180974751;
+        Thu, 24 Dec 2026 22:42:54 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d065532a6sm23124141eec.25.2026.12.24.22.42.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 22:42:54 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: "Rafael J . Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>
+Cc: Zhang Rui <rui.zhang@intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Peng Fan <peng.fan@nxp.com>,
+	linux-pm@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] thermal/drivers/imx91: resume device before devm clock teardown
+Date: Fri, 25 Dec 2026 13:42:46 +0700
+Message-Id: <20261225064246.147738-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -67,107 +102,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-policy_set_boost() updates boost_freq_req from policy->cpuinfo.max_freq
-after invoking the driver's set_boost() callback.  For drivers using
-cpufreq_boost_set_sw(), that callback calls
-cpufreq_frequency_table_cpuinfo(), which only raises cpuinfo.max_freq
-(to preserve driver-set values above the table maximum, as introduced
-by 538b0188da46).  After boost is disabled, cpuinfo.max_freq therefore
-still holds the previous boost ceiling, so boost_freq_req is updated
-to the stale boost value instead of the non-boost maximum.
+imx91_tmu_probe() enables tmu->clk with devm_clk_get_enabled(), while
+imx91_tmu_runtime_suspend() disables and unprepares it. On unbind, the
+device is runtime suspended before imx91_tmu_action_remove() and the
+devm clock cleanup run, writing TMU registers with the clock off and
+disabling an already-disabled clock.
 
-On a subsequent limit refresh, cpufreq_set_policy() reads the aggregated
-QoS maximum (which includes boost_freq_req) and can restore policy->max
-to the boost ceiling even though boost is now disabled.
+Replace devm_pm_runtime_enable() with pm_runtime_enable() and a single
+devm action that resumes the device, disables runtime PM, and then drops
+the usage count with pm_runtime_put_noidle(), so the clock stays enabled
+for the remaining devm teardown.
 
-For cpufreq_boost_set_sw() users, compute the boost ceiling directly
-from the frequency table when boost entries are present, instead of
-trusting the one-way-guarded cpuinfo.max_freq.  On enable, use the
-highest table frequency (including boost entries); on disable, use the
-highest non-boost frequency.  When no non-boost entries exist (all-boost
-table), fall back to the full table maximum.  Policies with a private
-set_boost() callback, without a frequency table, or without boost
-entries keep using cpuinfo.max_freq, preserving the behavior of CPPC,
-amd-pstate and acpi-cpufreq (MSR).
-
-This is an alternative implementation of the fix proposed by Ananthu C V
-in the schedutil boost-frequency series, without adding a max_base_freq
-field to struct cpufreq_cpuinfo.
-
-Link: https://lore.kernel.org/all/20260929-schedutil-boost-frequency-handling-v3-2-68de169498c7@oss.qualcomm.com/
-Fixes: 6e39ba4e5a82 ("cpufreq: Add boost_freq_req QoS request")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Fixes: c411d8bf0699 ("thermal/drivers/imx91: Add support for i.MX91 thermal monitoring unit")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 ---
-Validation:
-- Build: W=1 drivers/cpufreq/cpufreq.o on ARM64, no warnings.
-- Direct production-function A/B harness (56 checks):
-  - Base arm: boost_freq_req stays at 3000000 and policy.max resurrects
-    to 3000000 after mixed-table boost disable (2 failures).
-  - Fixed arm: 28/28 PASS, covering mixed-table enable/disable/refresh,
-    user-cap interaction, no-boost-table, CPPC-like no-table,
-    private-callback preservation and all-boost disable failure paths.
-- Independent adversarial review: no Critical/High findings.
+Changes in v2:
+- Hold the runtime PM reference across pm_runtime_disable() in a single
+  devm action (replacing devm_pm_runtime_enable()) so teardown cannot
+  re-suspend the device before clock cleanup (Sashiko review of v1).
+- Link to v1: https://lore.kernel.org/r/20261224170934.1874273-1-congnt264@gmail.com
 
- drivers/cpufreq/cpufreq.c | 38 +++++++++++++++++++++++++++++++++++++-
- 1 file changed, 37 insertions(+), 1 deletion(-)
+ drivers/thermal/imx91_thermal.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-index 48b2ccaa8c0b..f20d00fd325b 100644
---- a/drivers/cpufreq/cpufreq.c
-+++ b/drivers/cpufreq/cpufreq.c
-@@ -581,6 +581,7 @@ static ssize_t show_local_boost(struct cpufreq_policy *policy, char *buf)
+diff --git a/drivers/thermal/imx91_thermal.c b/drivers/thermal/imx91_thermal.c
+index 081e9f812886..834f4cc739e7 100644
+--- a/drivers/thermal/imx91_thermal.c
++++ b/drivers/thermal/imx91_thermal.c
+@@ -172,6 +172,19 @@ static void imx91_tmu_action_remove(void *data)
+ 	imx91_tmu_enable(tmu, false);
+ }
  
- static int policy_set_boost(struct cpufreq_policy *policy, bool enable)
++static void imx91_tmu_pm_runtime_disable(void *data)
++{
++	struct device *dev = data;
++	int ret;
++
++	ret = pm_runtime_get_sync(dev);
++	if (ret < 0)
++		dev_err(dev, "Failed to resume device (%pe)\n", ERR_PTR(ret));
++
++	pm_runtime_disable(dev);
++	pm_runtime_put_noidle(dev);
++}
++
+ static irqreturn_t imx91_tmu_alarm_irq(int irq, void *data)
  {
-+	unsigned int max_freq;
- 	int ret;
+ 	struct imx91_tmu *tmu = data;
+@@ -311,7 +324,8 @@ static int imx91_tmu_probe(struct platform_device *pdev)
  
- 	lockdep_assert_held_write(&policy->rwsem);
-@@ -596,7 +597,42 @@ static int policy_set_boost(struct cpufreq_policy *policy, bool enable)
+ 	pm_runtime_set_active(dev);
+ 	pm_runtime_get_noresume(dev);
+-	ret = devm_pm_runtime_enable(dev);
++	pm_runtime_enable(dev);
++	ret = devm_add_action_or_reset(dev, imx91_tmu_pm_runtime_disable, dev);
+ 	if (ret)
  		return ret;
- 	}
  
--	ret = freq_qos_update_request(&policy->boost_freq_req, policy->cpuinfo.max_freq);
-+	if (cpufreq_driver->set_boost == cpufreq_boost_set_sw &&
-+	    policy->freq_table) {
-+		struct cpufreq_frequency_table *pos;
-+		unsigned int max_base = 0, max_all = 0;
-+		bool has_boost = false;
-+
-+		/*
-+		 * cpufreq_boost_set_sw() updates cpuinfo.max_freq via
-+		 * cpufreq_frequency_table_cpuinfo(), which only raises
-+		 * the field to preserve driver-set values above the
-+		 * table maximum.  After boost disable the field may
-+		 * therefore still hold the previous boost ceiling.
-+		 * Compute the correct ceiling from the table instead.
-+		 */
-+		cpufreq_for_each_valid_entry(pos, policy->freq_table) {
-+			if (pos->flags & CPUFREQ_BOOST_FREQ)
-+				has_boost = true;
-+			if (pos->frequency > max_all)
-+				max_all = pos->frequency;
-+			if (!(pos->flags & CPUFREQ_BOOST_FREQ) &&
-+			    pos->frequency > max_base)
-+				max_base = pos->frequency;
-+		}
-+
-+		if (has_boost) {
-+			max_freq = enable ? max_all : max_base;
-+			if (!max_freq)
-+				max_freq = max_all;
-+		} else {
-+			max_freq = policy->cpuinfo.max_freq;
-+		}
-+	} else {
-+		max_freq = policy->cpuinfo.max_freq;
-+	}
-+
-+	ret = freq_qos_update_request(&policy->boost_freq_req, max_freq);
- 	if (ret < 0) {
- 		policy->boost_enabled = !policy->boost_enabled;
- 		cpufreq_driver->set_boost(policy, policy->boost_enabled);
 -- 
-2.47.3
+2.25.1
 
