@@ -1,60 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798234133;
-	b=mIP0Ef83XXQt/6fQcavkGXtQaIsIQh4U3k76gMgqz/Q6vD3/TSDpxGZnI+3n99xL9/+g
-	 thNjGfM5xE7pqBoZhptLCEiOZEJFyme/Hrb7CUVadJ8y/iFZ8Lg0kAMopu/zgViXQbirn
-	 m7/llV8Dqu4ShcbC4Ph3pJNkzwc0byBcjth/OiZ4SEjlFtXG2+uTp+E0reU5DPZcHXaHZ
-	 EYbBSLO2sa0KLX6B1TpkyX6Tt5bE469/JQR7f21QdXBuUyMhSLXA8QF1sXEdvRbDl79Hh
-	 n9VAUNa3tKWXQh9vfTgvxql/q9gIFcba+Y4MGwuiXFE7ZKKSzib4K/TZk9UpHGDHWNQ==
+	t=1798241124;
+	b=dBZoehCcoeIKI+O/xLAdsPzjEuEmcBk53IbbY6Fefa1QmxjEGoLtCggAUsuA0PQCCPQv
+	 bEYQUpFX+zB7G/GYZYR/E8YNP0+NA/Mh7Rb84rUxpJeHsM8xe04gTFMRXOPUiogJYABUB
+	 4pGVnYJxFFkTvZGgEEzXinMP4R34nwOpnnjH4U4oQkF3LF+mT24IeLjeuc/fexX6eMKui
+	 XL6ccpRfjP8/Fvx5MJV8GzVHKOKqhgw20VrAHmhFUKSsJAdcuCnPYaZK13V8LHaUKVxDQ
+	 Ymy3TElkWciTuFXpV4oYJ7S+FiTQrvp2R/Ld1oPebOTb0QsgpM9nZ2hKjxM19ok4A7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798234133;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=vBFdf6PX1EGcCQ5k68pI5xk6QY5CKbuRSybXMY4Fl8A=;
-	b=AMY5o1PWQvuRV6xivXKf0QX+ObMpOy5zUAUK07iQUuyseCutV90HYnRu2qtOfkolDi2T
-	 tv3nVU/ClOBcMe0ut8EnZV9n7gQ34I2iFb8a7xtqoODqnI0oG/ubr+vLXwv+6lUAbFR7t
-	 MCYjUFNQa5M2rI+HmPwTObQJnflaZ229BXetDV3ZLNObHGKzt1M1Nir+x1hfYqa/vUNwN
-	 IjXMuI0erN148hw50nUoqWOP/FeUzNzOUNl8/YRdWeFgSENtQrP1BlAWbrzCU0P3gB0Hu
-	 r7NmQGX9cbr8vjcSzhOAzdgo7wwLzN+luyJzqysglqDIbXxqueZaSLiT2JY9FahDRfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798241124;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=SBmcP1TPzFzFVCqXXLj9GXf906Z3vn1b2fGkq54VYGY=;
+	b=VEvv72NPly6UPIRqXa5YnxLK+mV/5HZ31zccUtECju6LjQfwpBjT7MxxyiCyunIG9JTi
+	 qrC3/W2f0emtL8aJjbDU3I2vfy/8jNY8HizHadGKX+lglWTDWSA3I98cZlQSKsuP1uLE9
+	 kk6ZEl1R7xwOn99pEZHgnoyml6HUrji0rjGYlTPscylCCwcJB6nCHqiLaVzFhnpr422T2
+	 YLwM5WjakFYUJtGv3qvP65BmOD+NVDkJWEqc7bDZnQXovnKMcCYt3yJaa3oepwa+VXc2y
+	 zj8SYR27NGNqHSse/ta4kPd89/HkmLQXaumuBIE/U/wqUcX4jdLYGY+tjz+rKsUjBHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrD6FkZj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZPJowtgr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32FE6606A31A;
-	Fri, 25 Dec 2026 21:28:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDB09606A333
+	for <linux-pm@vger.kernel.org>; Fri, 25 Dec 2026 23:25:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrD6FkZj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEEA51F000D9;
-	Fri, 25 Dec 2026 21:28:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZPJowtgr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 739931F008B5
+	for <linux-pm@vger.kernel.org>; Fri, 25 Dec 2026 23:25:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798234132;
-	bh=vBFdf6PX1EGcCQ5k68pI5xk6QY5CKbuRSybXMY4Fl8A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RrD6FkZjDVhhlLBjphzDTJ5Uxohyf1KnA4Bvd8k3fkaVmYmPgf4Fk/Uv7g87JxOtN
-	 BlsYXKssgZNp82u/TR+Gf0ESmC3YZp2gBz3J9aMu3yEuhh2AnZtJ+HGTThGSttrLM3
-	 uE8TEl5E6k5cFMPt6RvT6/SKSWCEDl4fqMU/5fsQOeMI8rHbQMxRXBUOZ7IaJprM1q
-	 a3zH9wMtsb8DIQ5DuoN/x5u1e5gJLX3ABybH2MZMASWRhp1yjUbrdxHne4R7nGx+rc
-	 EBgVH6nSGhXw6DoHju6+YARzeRSEl3vkr2MBxklRRFBam2kwYusAsuk0i4UAv1JC+p
-	 Hyh4Z7fOi6Ktg==
-Date: Fri, 25 Dec 2026 22:28:49 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Praveen Talari <praveen.talari@oss.qualcomm.com>
-Cc: konrad.dybcio@oss.qualcomm.com, Sudeep Holla <sudeep.holla@kernel.org>, 
-	Cristian Marussi <cristian.marussi@arm.com>, Ulf Hansson <ulfh@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
-	Mark Brown <broonie@kernel.org>, Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>, 
-	mukesh.savaliya@oss.qualcomm.com, chandana.chiluveru@oss.qualcomm.com, arm-scmi@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-serial@vger.kernel.org, linux-spi@vger.kernel.org, 
-	linux-i2c@vger.kernel.org
-Subject: Re: [PATCH v4 0/8] soc: qcom: geni: Derive SE clock configuration
- from OPP table on SA8255P
-Message-ID: <ay7f0hUqiaMyL-hX@zenone.zhora.eu>
-References: <20261211-derive_clk_perf_tbl_from_perf_domain_opp_table-v4-0-7b44d4c13aec@oss.qualcomm.com>
+	s=k20260515; t=1798241124;
+	bh=SBmcP1TPzFzFVCqXXLj9GXf906Z3vn1b2fGkq54VYGY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=ZPJowtgrO9e8FwBBhe/GmNHPqXOtF5YcreA/e/8DXSfycPJq4ptWMe5yhRMlUPnII
+	 FR0l5g78gtRevXvu+3VVLPyzrXbRtPdV0VxJEnm5jUeM75XptIOvVDbXeIQ1OsJBTb
+	 sUNabFuRa3Hrr/n+PgpyupEuhXuMqcOKpwlHSt0CB2FpS1kjPz16cOUcZKAK80HmgR
+	 fbD8oiH//0gsJqJGlnxzFjYcbeHmJhgLBuXKUAI6D4zDAuSeovZ8yNVM5l18DTVhE4
+	 D7z7b/lM7OLgLttxUpnYT2lz7vE28cAp9vhdkCYVgI3csoofIkXZuYOUbC6PiC7QDv
+	 TKW82KbByvkLQ==
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c5c5ed6aeaso2087676e87.2
+        for <linux-pm@vger.kernel.org>; Fri, 25 Dec 2026 15:25:24 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE2EokfuUQJNyA3oGaoeprdeny/4y/E0ASJ5cFYbXJQtA+PMTbZu/7F6lcJOxhO0RUevvXBb/dihA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJI7dn4TTS3NnNO9B00UFN3BlUiokeAP8vTgDNazlwFYtxyX0k
+	zZ0bNQ06wEzCtY3+ARWnMxd+dQ4J2YLXdbx4iE7y74WhD66W2EUVzJ6NBb/dEgrvzbkYDp8V8GD
+	I5mhdPC9NWX5gDSOlZUeTyZaXvxMtFFA=
+X-Received: by 2002:a05:6512:2527:b0:5c3:9ce8:2269 with SMTP id
+ 2adb3069b0e04-5c5a3d2c5b5mr2848979e87.50.1798241123213; Fri, 25 Dec 2026
+ 15:25:23 -0800 (PST)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -64,24 +59,63 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211-derive_clk_perf_tbl_from_perf_domain_opp_table-v4-0-7b44d4c13aec@oss.qualcomm.com>
+References: <20261219092207.2037575-1-liuc63@xiaopeng.com>
+In-Reply-To: <20261219092207.2037575-1-liuc63@xiaopeng.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Sat, 26 Dec 2026 00:25:11 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=xCNo8Wm+wUGFKvFkCWWTaMU2t=wEd528nDd1VqFnrkw@mail.gmail.com>
+X-Gm-Features: Aa3M54rxIiH3zTMWshArsh4vgS338QVwELioIJmayP1z9V2AT7ncL5jUMVdMlcQ
+Message-ID: <CAD++jL=xCNo8Wm+wUGFKvFkCWWTaMU2t=wEd528nDd1VqFnrkw@mail.gmail.com>
+Subject: Re: [PATCH] power: supply: ab8500_charger: read the notifier payload
+ after checking it
+To: Liu Chao <liuc63@xiaopeng.com>
+Cc: Sebastian Reichel <sre@kernel.org>, Lin Qiaojie <linqj@xiaopeng.com>, 
+	Arun Murthy <arun.murthy@stericsson.com>, Anton Vorontsov <anton.vorontsov@linaro.org>, 
+	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Praveen,
+Hi Liu,
 
-> Praveen Talari (8):
->       soc: qcom: geni-se: Populate clk_perf_tbl with SE source clock frequencies from perf OPP table
->       soc: qcom: geni-se: Add helper to set SE clock rate via OPP
->       soc: qcom: geni-se: Remove OPP rate reset from resource deactivation
->       serial: qcom-geni: Use geni_se_set_rate() for source clock configuration
->       spi: qcom-geni: Use geni_se_set_rate() for setting source clock frequency
->       i2c: qcom-geni: Vote for SE clock rate using OPP
->       i2c: qcom-geni: Use common GENI resource initialization helper
->       i2c: qcom-geni: Use geni_se_set_rate() for setting source clock frequency
+thanks for your patch!
 
-on the three i2c patches above, Sashiko's reviews make sense, can
-you please check them?
+On Sat, Dec 19, 2026 at 10:22=E2=80=AFAM Liu Chao <liuc63@xiaopeng.com> wro=
+te:
 
-Thanks,
-Andi
+> ab8500_charger_usb_notifier_call() takes the current of the USB link from
+> the payload of the notification before it knows which notification it is
+> handling:
+>
+>         unsigned mA =3D *((unsigned *)power);
+>
+>         if (event !=3D USB_EVENT_VBUS) {
+>                 dev_dbg(di->dev, "not a standard host, returning\n");
+>                 return NOTIFY_DONE;
+>         }
+>
+> Only the VBUS notification is supposed to carry a pointer to that value.
+> The paired ab8500 PHY passes &ab->vbus_draw, a valid unsigned pointer,
+> for every event, so the dereference is safe on the standard ux500 setup.
+> However, each PHY has its own private notifier chain, and the charger
+> binds to whichever PHY usb_get_phy(USB_PHY_TYPE_USB2) returns. If that is
+> a different PHY, the payload is not guaranteed: phy-generic, for example,
+> passes otg->gadget, which may be NULL or may not point to an unsigned int
+> at all. Reading the payload before checking the event violates the
+> notifier contract and is a latent hazard in that case.
+>
+> Read the value after the event has been checked, and ignore a
+> notification that carries no payload.
+>
+> Fixes: 84edbeeab67c ("ab8500-charger: AB8500 charger driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
+> Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+
+This is a real good and important patch, and should indeed
+go to stable.
+
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+
+Yours,
+Linus Walleij
