@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798288747;
-	b=ld8QWfRs8aeUPK/6sTSRfpBbjTeVAQPfYU1XtHLithY8tInLDrIMvKceOX495u4rE7Us
-	 xwQAcf+cflMvnrTzbxhWwthSOcZzd2JfMJYPPpWNqa4/XV+C/0WBRlEEiGOJwNcU2p8gZ
-	 DPoNsWncMRKO0k0/GW0n9K2k4+vI4MhtQbLc8P/ZbLcmhd0cu569Hc/6bcg1fAKBR46bj
-	 mwTzU3Jm4ly67UwTCA9B+EUfo6p8EHpwF7BGNsmqXdu9uhAuNsAqiPoUd0ZMyXDKufiW0
-	 tNKIbI8GhtZYLJ7bvQBsy3bVhL5TMuhqYLuiv0Fnr0efR6b618tqlD1Fiz4Py0/9BKg==
+	t=1798288753;
+	b=35HF6TkgURVw3vFPA4aTrdOMejyIyDwE/eSXFiS/4UdgkieMUxVtE6GTweIKZKLhwbdC
+	 7fEVtt0VJ7JGSt2DA6wKPhB5wQhuqT7nfESpUxPixoMjH8toUnAXR4kHdwsnrv+46IM9k
+	 4+0UPtdKboNVQ7tDhD7ZkJRBfE7wRCDZAzQs7wXhjMk0y0XJWW2xqgVRdtxr2vTDPJKcd
+	 VsrosXoVrMjBjwuRBYEy7TiBFNcOVxfNI0AVNCOFoYGIvxAbAvp87G0fxYZ4guckmNjb6
+	 6VINAiFWd6bUE2FweIGKq09U+mFcXolbt7splpj8IV380sZJsHal52eKoI4a6PVKefg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798288747;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798288753;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=p7BySNGK/kvQYZlfEoHRO1Tmt9NzIpATdtbuaQXJngY=;
-	b=nUaFwn83rR4h77nW+kZdu1MVzmmwhFlMTqIlLZXBhbnJ2Ztk8s1N5b5Juau03gC60O6h
-	 tPXVm0dJDTJB3sWpgonoqWQ/23pdLku2HDXV7wL8inZ9Q6UDcjWzNuig1W2XHRusMHw9e
-	 Xftz4twoic0yqlOcEIjoJJsiO2jx6bbJJjRNhTQTB23Ly4TEaWr2c71AMVQy+KmAiOGXZ
-	 3/Q3S4zebyekv/vUytFB9sxDP9UYi5R9VVZCN3Dl6eCgQWWHE5xjxZekLUf1MCEiOxhBa
-	 aokjRrAf/O3msXFV83yszK8PC1nEsjmUbEgAlgOfmcbpxdiC3+cWD8yPVVW8bKApmjA==
+	bh=YxWa3VVWDJX32USOOg2C2P9CbRZDMI8kb7rFWcFKbjE=;
+	b=0m9b63qD/c3qFnJBqpy3LW1KRbijj20RLOK0xsb84tmxKf+eTJPzxEaxQUUjIxpy9Qmw
+	 QmFRI2xdfZChFPaNOiLrITJPyIp4VHTPtAeg8OGzp/xXmO4uDpEqhFZg8EQBLtf7hxzsV
+	 CbLvdvZhJKBdAQ3AQ8InH3/fe/PhcSjtnLqzsQILEGPPmuEQlRl0G0zKatWermZ+Vw6CM
+	 3V/6kpDbkit+dwNW3TpANlyzkmiD3vhyg2tCao6buyatovZjIESht8SdIOoVGGnKPYGbX
+	 q4uwfA2SWxwzkG2wV13RLfa1ti/zif/HPAkhhyX7+lzJEzFLPK2KgUMyaATGJjWL94A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h32gifU5;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tYB1+8HI;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 555F4606A321
-	for <linux-pm@vger.kernel.org>; Sat, 26 Dec 2026 12:39:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 555F4606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5DB8606A322
+	for <linux-pm@vger.kernel.org>; Sat, 26 Dec 2026 12:39:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5DB8606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h32gifU5
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1d1abd4ecfdso2236453c88.1
-        for <linux-pm@vger.kernel.org>; Sat, 26 Dec 2026 04:39:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tYB1+8HI
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1aefd1bf74aso3850587c88.1
+        for <linux-pm@vger.kernel.org>; Sat, 26 Dec 2026 04:39:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798288745; x=1798893545; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798288751; x=1798893551; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=p7BySNGK/kvQYZlfEoHRO1Tmt9NzIpATdtbuaQXJngY=;
-        b=h32gifU5n9M6j1AyQQqLZq6c+u9XFzwuvxEjV93MUYb/Ge0SmZ6v/QGfVAq7Eaq1st
-         2e0kMsyKgqpzlkWsfAibiDXNEEXaEYInHxMVCfyBmVUEXqr+ViTPTAtGd5y2R4lI1iG3
-         +wpW15PLhVysO+HfZzVpfj54SW5/rkOm/LLGHztPU3SXYl90GAFiyw9QPLBdGOYOlhVd
-         kOq/gQ0zOLUiXUEmEXBeFw6Kf97bLNoPOr17bRHAsJ8oXiG5VnrcbTMcYbGyooPpqSQR
-         +hpmDDRW8pDdxOPADcp7oq/FTR0ltsn6snlym7gGG5DItjQcU1CBp0857wnrSdnWUpWX
-         /JDg==
+        bh=YxWa3VVWDJX32USOOg2C2P9CbRZDMI8kb7rFWcFKbjE=;
+        b=tYB1+8HILDg9KISRG5hMoTCjBgEYPw1WorxiypA0Wib8ttitxDR+OBZPSka+vIJi4F
+         nS/1gzWQgwh+3IuTesHw710bvt8IK8p1Subsbou9qsmqMCXOGM8/91Sd/1il73vDYv8j
+         81qn/wIDcCDeBMMSUXW396dzs9YWAjrp9ZcsCHRe/oMnS0vf8cN8sUIaOWrmNGcSuOnf
+         8mHHzzr+nsew0M8ESTA/8JnS7+VwDltrJDAzObS1RryfSgztjgz+YPIFgmEoL8BVyeg1
+         cpSOvCUYlo+es3Su9tI2hLUcL7b17vt4RUqBNPS0gtlOd86RpG9HRymzchA3xfReCC37
+         uK9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798288745; x=1798893545;
+        d=1e100.net; s=20260707; t=1798288751; x=1798893551;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=p7BySNGK/kvQYZlfEoHRO1Tmt9NzIpATdtbuaQXJngY=;
-        b=wCWm0fcevHXUAVJC+cL2wm/pGijUpC+3sLN1Wcq9/dDdKGijr6GGBbOzI8PVSIzO18
-         FEACWg+XzbevTyRVstBvgZRVFnbA99ftgCVb51mUpIZ+yc6Q/ueEUbyWMm4yO/Qy6r1D
-         xyItgBgLw/vi5BIejgPDmDZ+D4dFzOUpcI4CXNlmmWs72jzURGwClFd7fsVfoBSyUIMU
-         zyvcI1ieCcyH0EOqWIMw6kvDpSrHEIH44DgUGIOiWCLqfdx8gsANfb4JmqPVcHcySLKu
-         WturLsMA6LM5DeLSCdMS+UKYB/5MKQOvewwDm1q14tqaCnZl7XFQFXg8ybmzrJQs2IuZ
-         +6SQ==
-X-Gm-Message-State: AB4q+uGsjAXtAJGP4c3sDDiEVeKozUZ1uoo2Hvwom39nIVkcvyN7DW6H
-	Ibx9JKP5XwSZ+LDL+JdhnbOGqMgN2gtmgjoJIkVB/9lRNsdioUnI++X4
-X-Gm-Gg: AZFdTZdxjrhKfQd9bSrtehgTycHBr9qLkm3GSRnzC0gw1YICza4rjjdkxqjPwQ+X/nn
-	twygms6D6SlloSjklOdXXkabDzs1rXXpswT26chgpEimDF8k2j5sAk1+89dLzIHg+hzkYJqhSOq
-	dIqcWdn0IiZktO9JQSHLMRmPliaVHD/LAjFyzir1+c0taa8qp4YL+J9JxSSjlLk6xL+1XEEyfNR
-	08qZdWZfZP57MvRPSOYP37cQOYC7vb+LFgZSHf8X//SbgqVhiZ4mvBPQgYKBxTkG9E6tH9vk595
-	cY6ptvH7JtQsZZLYL+mCOVnkO0HTkT/I2tjbWrDAvsNaEDKGgYCe9ApRR7GCjoyMfVWdHSxV/CP
-	yvScEXxOWsY/isQr8SuyRrPpR0DM1/cWQ4EaW5m3mPor1mAyImW4y31KC58DVXaMn+HVSH8uk+y
-	9xfVz9pab4HATQ1dbAwSAPaHy6YD1OZAEanxy7Awo9Si9v7bo5pqaKvVQ2ZH1lMjP9fGeYXmldN
-	/+hwQoR1Rx1E261933aM58P++PEGE21hnfXVAhhOw580MQJFcrDkid2l1iyi+V7B0AZvntW7hHL
-	Fp4RB+q32HleLKc0DQNtpP03VfAvAls283O88XsDhlSzrPRlg9FfndaOgMGSHI746ugyNuf76ya
-	PPQMNsp30/OAieEp92xRJQczqdT+kQE5xiy93cEM5q59givU24gVGcyY4LoR17TbqWxyD6n37ix
-	9fa9fiG2Dt8aWBXDL9a5WGImI=
-X-Received: by 2002:a05:7023:c9e2:10b0:189:d6bf:7eaa with SMTP id a92af1059eb24-1c9b6b6c44dmr11895013c88.16.1798288745106;
-        Sat, 26 Dec 2026 04:39:05 -0800 (PST)
+        bh=YxWa3VVWDJX32USOOg2C2P9CbRZDMI8kb7rFWcFKbjE=;
+        b=zi/XI3zJ8j40c/mzjW74R1oHk9LdhO7DdlX+8aMgNPeq32dsbrfSbC7/RMRLdw5xGl
+         L5TwqS+cVBSbFbtodjqK5NKKh+ww9PQFCmwBy9MPvwTlWV2aVc2CCsTdSKlebE6LoefL
+         IYyLV55AmPoyGVeQx1PZhVB+JO/++wpBiBTo25AD/jHJ/NbrFeK0ShzYKS0fdiaF53LL
+         HX+ReeTGKdboMngM0DVfYA+D5PvETJTCRmrStJy/zE+K+NAmUifOJLhqcBtyvu7Q3kDD
+         mKj8Bf7RByvB5OsuZa5wiO21pMFDrvCQsSObatMmqesK4+RbdZGEcYKpLBqHFf9EdCbE
+         Q4vw==
+X-Gm-Message-State: AB4q+uFpfS+ZjtTkRom/p6QP/omJH/4UNJL1/UJLbvdEpx0B6oog01+d
+	aHUPy0edKWvVt9I9qxVYRZ/QfLsXavw0kIQeWU7/wNmf/ausU25Mr40j
+X-Gm-Gg: AZFdTZeIxZPrQl2FHyVSeU+BCr9/RBgtBcOQ436khvtZ6jO0j8RlAix7pRkVVVlBqUH
+	6jzx2kqe3yB5jz11POUEuKQ9JhR0L2CNkmDgA1ytEQWS7IhZs6SJp+RKX61mdiz98EIQMJKVqfG
+	dakgbMj1F9bLrkX0EbADrnbgkgcFAlGO7FhXkxHv5hE5gjKwHb0k+ARJ32wTAHleE46F/iLTY7S
+	3n8xXQtgdxxV0HJDXR7E6HnvPKmi+wvrZUsTS7JESbN8F5dnwAmCvcmLsKTnGKK4VesR7DPAkwY
+	Ggzv+T2OfKxKLh3thyPI5C0Sy68k335CqVTJ9NJW5jOmyvjI6wwvkN4JUaPFrMEfjPS5gVsEBQB
+	JtH+0OxUN/ADPQoU2rlpxCU3tcKMpSV1ywFj3/js7zyaQgiXHT0Ks2YvibeSICXo8ASVlTn9e5U
+	9E0thk0TVbes9PkusZd04/pfh/DhI7RnN8oquTlWq9UXcVNR0jC6/Ku0/rN3+aBecw0XHSJUaQU
+	1hi9eYBz7a1X7mf4qWfV7n5tOkxsMVS3hEIPaMdWWkDSq/kdybnQnCSnSkZquEp00Mp+UJcBEzX
+	fjPZP4+TV8sLxdR7rGYmZq0kZdYIqDfEeR8oQ1v7H+NZFYePhayAjD/UTjNg5L0v1hXbuXeINeR
+	BQWNkTz0eLTtjpe/P9Bvp8ms0xKwMIL+A7SmkPPjdTWPIoBDnPSPrNtZQKLm7vSLO03v1kMBJc5
+	95ZvnRH9LIVRYvjzx062PY8Gk=
+X-Received: by 2002:a05:701a:6999:20b0:159:f192:5290 with SMTP id a92af1059eb24-1c8b752562dmr15099927c88.13.1798288750946;
+        Sat, 26 Dec 2026 04:39:10 -0800 (PST)
 Received: from localhost.localdomain ([118.69.116.162])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm76772181c88.11.2026.12.26.04.39.01
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm76772181c88.11.2026.12.26.04.39.07
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 26 Dec 2026 04:39:04 -0800 (PST)
+        Sat, 26 Dec 2026 04:39:10 -0800 (PST)
 From: Adrian Nguyen <thenguyen1024@gmail.com>
 To: Sebastian Reichel <sre@kernel.org>,
 	Rob Herring <robh@kernel.org>,
@@ -89,11 +89,10 @@ Cc: linux-pm@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Casey Connolly <casey.connolly@linaro.org>,
-	Adrian Nguyen <thenguyen1024@gmail.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [PATCH v4 1/2] dt-bindings: power: supply: Add Qualcomm SMB1351 charger
-Date: Sat, 26 Dec 2026 19:38:25 +0700
-Message-ID: <20261226123826.63923-2-thenguyen1024@gmail.com>
+	Adrian Nguyen <thenguyen1024@gmail.com>
+Subject: [PATCH v4 2/2] power: supply: Add Qualcomm SMB1351 charger driver
+Date: Sat, 26 Dec 2026 19:38:26 +0700
+Message-ID: <20261226123826.63923-3-thenguyen1024@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261226123826.63923-1-thenguyen1024@gmail.com>
 References: <20261226123826.63923-1-thenguyen1024@gmail.com>
@@ -108,115 +107,578 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Qualcomm SMB1351 is a switch-mode battery charger with an I2C
-interface. Some phones use it as a parallel charger next to the charger
-in their PMIC: both take power from the same USB input and charge the
-same battery. On the Vsmart Active 1 (SDM660, PM660) the SMB1351 is
-powered from that input alone, so it does not respond on I2C while the
-input is absent.
+The Qualcomm SMB1351 is a battery charger that some phones use in
+parallel with the charger in their PMIC.
 
-The SMB1350 has the same programming interface, and the two can be told
-apart by their version register, so the SMB1350 gets its own compatible
-with qcom,smb1351 as the fallback. The version register of the chip on
-the Vsmart Active 1 identifies it as an SMB1350.
+On the Vsmart Active 1 (SDM660, PM660) it has power only while VBUS is
+present, and it restarts from its OTP defaults each time VBUS returns.
+Those defaults enable charging, with a 4.5 V float voltage on a 4.4 V
+battery. So when qcom_smbx suspends the PM660 USB input to stop
+charging, the SMB1351 keeps charging the battery on its own.
 
-Document the chip with the battery it charges and its STAT output,
-which it can drive as an interrupt line. On a parallel charger,
-power-supplies refers to the PMIC charger whose USB input also powers
-the SMB1351. The SMB1351 can also be the only charger of a board, with
-no PMIC charger to refer to, so that property is optional.
+Add a driver that keeps the chip from charging. Each time the PMIC
+charger reports a change, it moves the charge enable control to I2C with
+charging disabled and sets the float voltage from the monitored battery.
+The chip can also reset without such a change, so reading the status or
+the charge type checks the enable control and configures the chip again
+if needed. If the chip does not answer for about two seconds, it is
+reported as offline.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Parallel charging needs the PMIC charger to split the current, so it is
+left for later.
+
+smb347-charger does not fit: the command and status registers differ,
+and it configures charging only once, in probe, which fails while the
+chip has no VBUS.
+
+The chip on this board identifies as an SMB1350 (version 0xb2), which
+shares the registers used here. The register definitions come from the
+downstream driver:
+https://github.com/LineageOS/android_kernel_xiaomi_sdm660/blob/49688d8750f2fca28271f936cfcfec5d97c0d7a4/drivers/power/supply/qcom/smb1351-charger.c
+
+The cause was found with an LLM coding assistant, which compared the
+chip's registers with the stock devicetree and the downstream driver.
+
 Signed-off-by: Adrian Nguyen <thenguyen1024@gmail.com>
 ---
 
 Notes:
     Changes in v4:
-    - None.
+    - Fix races between status reads, the retry work and probe (Sashiko).
+    - Read the battery info in a power_supply_desc.init callback and keep
+      the work enabled during probe (Sebastian).
+    - Use guard(), scoped_guard() and devm_kzalloc_obj() (Sebastian, Markus).
+    - Include <linux/mod_devicetable.h>.
 
     Changes in v3:
-    - Drop the Assisted-by tag: since commit 1e035297ffda ("docs: remove
-      Assisted-by references") the cover letter carries that information.
+    - Set the retry deadline and queue the work under a spinlock (Sashiko).
+    - Drop the Assisted-by tag.
 
- .../bindings/power/supply/qcom,smb1351.yaml   | 69 +++++++++++++++++++
- 1 file changed, 69 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/power/supply/qcom,smb1351.yaml
+ drivers/power/supply/Kconfig        |  14 +
+ drivers/power/supply/Makefile       |   1 +
+ drivers/power/supply/qcom_smb1351.c | 476 ++++++++++++++++++++++++++++
+ 3 files changed, 491 insertions(+)
+ create mode 100644 drivers/power/supply/qcom_smb1351.c
 
-diff --git a/Documentation/devicetree/bindings/power/supply/qcom,smb1351.yaml b/Documentation/devicetree/bindings/power/supply/qcom,smb1351.yaml
+diff --git a/drivers/power/supply/Kconfig b/drivers/power/supply/Kconfig
+index 4e2e862f8a49..bc4614fa69ec 100644
+--- a/drivers/power/supply/Kconfig
++++ b/drivers/power/supply/Kconfig
+@@ -1237,6 +1237,20 @@ config CHARGER_QCOM_SMB2
+ 	  adds support for the SMB2 switch mode battery charger found
+ 	  in PMI8998 and related PMICs.
+ 
++config CHARGER_QCOM_SMB1351
++	tristate "Qualcomm SMB1351 parallel charger driver"
++	depends on I2C
++	select REGMAP_I2C
++	help
++	  Say Y here to enable the driver for the Qualcomm SMB1351 charger
++	  and the register-compatible SMB1350, which some phones use in
++	  parallel with the charger in their PMIC. The driver keeps the
++	  charger from charging the battery on its own and reports whether
++	  it has input power.
++
++	  This driver can also be built as a module. If so, the module will
++	  be called qcom_smb1351.
++
+ config FUEL_GAUGE_MM8013
+ 	tristate "Mitsumi MM8013 fuel gauge driver"
+ 	depends on I2C
+diff --git a/drivers/power/supply/Makefile b/drivers/power/supply/Makefile
+index a28b3ffe5b4c..6b9f5ec4877c 100644
+--- a/drivers/power/supply/Makefile
++++ b/drivers/power/supply/Makefile
+@@ -138,6 +138,7 @@ obj-$(CONFIG_CHARGER_SURFACE)	+= surface_charger.o
+ obj-$(CONFIG_BATTERY_CHARGER_SURFACE_RT) += surface-rt-ec.o
+ obj-$(CONFIG_BATTERY_UG3105)	+= ug3105_battery.o
+ obj-$(CONFIG_CHARGER_QCOM_SMB2)	+= qcom_smbx.o
++obj-$(CONFIG_CHARGER_QCOM_SMB1351)	+= qcom_smb1351.o
+ obj-$(CONFIG_FUEL_GAUGE_MM8013)	+= mm8013.o
+ obj-$(CONFIG_MACSMC_POWER)	+= macsmc-power.o
+ obj-$(CONFIG_CHARGER_MAX77759)	+= max77759_charger.o
+diff --git a/drivers/power/supply/qcom_smb1351.c b/drivers/power/supply/qcom_smb1351.c
 new file mode 100644
-index 000000000000..468899c15fa2
+index 000000000000..abd4ea56917e
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/power/supply/qcom,smb1351.yaml
-@@ -0,0 +1,69 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/power/supply/qcom,smb1351.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
++++ b/drivers/power/supply/qcom_smb1351.c
+@@ -0,0 +1,476 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Qualcomm SMB1351 charger driver
++ *
++ * The SMB1351 is a switch-mode battery charger that some phones use in
++ * parallel with the charger in their PMIC. On some of them, such as the
++ * Vsmart Active 1, it is powered from VBUS only: without VBUS it does not
++ * answer on I2C, and when VBUS returns it starts over from its OTP
++ * configuration. This driver supports only that wiring and treats a chip
++ * that answers as having VBUS. It keeps charging disabled, and reapplies
++ * its configuration whenever the PMIC charger reports a change or a status
++ * read finds the chip reset. Parallel charging, interrupts and OTG are not
++ * supported yet.
++ *
++ * Copyright (c) 2016-2020, The Linux Foundation. All rights reserved.
++ * Copyright (c) 2026 Adrian Nguyen <thenguyen1024@gmail.com>
++ */
 +
-+title: Qualcomm SMB1351 battery charger
++#include <linux/bitfield.h>
++#include <linux/bits.h>
++#include <linux/cleanup.h>
++#include <linux/device.h>
++#include <linux/err.h>
++#include <linux/i2c.h>
++#include <linux/jiffies.h>
++#include <linux/mod_devicetable.h>
++#include <linux/module.h>
++#include <linux/power_supply.h>
++#include <linux/property.h>
++#include <linux/regmap.h>
++#include <linux/spinlock.h>
++#include <linux/workqueue.h>
 +
-+maintainers:
-+  - Adrian Nguyen <thenguyen1024@gmail.com>
++#define SMB1351_VFLOAT_REG		0x03
++#define SMB1351_VFLOAT_MASK		GENMASK(5, 0)
 +
-+description:
-+  The Qualcomm SMB1351 is a switch-mode single-cell battery charger with an
-+  I2C interface. Some boards use it as a parallel charger next to the
-+  charger in a PMIC, taking power from the same USB input and charging the
-+  same battery. On some of them it is powered from that input only, so it
-+  does not respond on I2C and loses its configuration while the input is
-+  absent. The SMB1350 has the same programming interface, and the two can be
-+  told apart by their version register.
++#define SMB1351_CHG_PIN_EN_CTRL_REG	0x06
++#define SMB1351_EN_PIN_CTRL_MASK	GENMASK(6, 5)
++#define SMB1351_EN_BY_I2C_0_DISABLE	0x00
 +
-+allOf:
-+  - $ref: power-supply.yaml#
++#define SMB1351_VERSION_REG		0x2e
++#define SMB1351_VERSION_SMB1350		BIT(1)
 +
-+properties:
-+  compatible:
-+    oneOf:
-+      - const: qcom,smb1351
-+      - items:
-+          - const: qcom,smb1350
-+          - const: qcom,smb1351
++#define SMB1351_CMD_I2C_REG		0x30
++#define SMB1351_CMD_BQ_CFG_ACCESS	BIT(6)
 +
-+  reg:
-+    maxItems: 1
++#define SMB1351_CMD_CHG_REG		0x32
++#define SMB1351_CMD_CHG_EN		BIT(1)
 +
-+  interrupts:
-+    description:
-+      The STAT output, which the chip can drive as an interrupt line.
-+    maxItems: 1
++#define SMB1351_STATUS_4_REG		0x3a
++#define SMB1351_STATUS_HOLD_OFF		BIT(3)
++#define SMB1351_STATUS_CHG_MASK		GENMASK(2, 1)
++#define SMB1351_STATUS_CHG_NONE		0
++#define SMB1351_STATUS_CHG_PRE		1
++#define SMB1351_STATUS_CHG_FAST		2
++#define SMB1351_STATUS_CHG_TAPER	3
 +
-+  power-supplies:
-+    description:
-+      The PMIC charger whose USB input (VBUS) also powers this charger, on
-+      boards that use it as a parallel charger.
-+    maxItems: 1
++#define SMB1351_CHG_REVISION_REG	0x3f
 +
-+required:
-+  - compatible
-+  - reg
-+  - monitored-battery
++#define SMB1351_VFLOAT_MIN_UV		3500000
++#define SMB1351_VFLOAT_MAX_UV		4500000
++#define SMB1351_VFLOAT_STEP_UV		20000
 +
-+unevaluatedProperties: false
++/* Let VBUS settle after the PMIC charger reports a change */
++#define SMB1351_SETTLE_MS		300
++/* Right after VBUS appears the chip may not answer yet */
++#define SMB1351_RETRY_MS		200
++#define SMB1351_RETRY_TIMEOUT_MS	2000
 +
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/irq.h>
++struct smb1351 {
++	struct device *dev;
++	struct regmap *regmap;
++	struct power_supply *psy;
++	struct delayed_work work;
++	spinlock_t lock;		/* protects busy, recheck, retry_until */
++	bool busy;			/* work queued or running */
++	bool recheck;			/* a status read failed while busy */
++	unsigned long retry_until;	/* jiffies, when to stop retrying */
++	unsigned int vfloat_code;	/* set before the work can run */
++	bool online;			/* written by the work, under lock */
++	bool identified;		/* only used by the work */
++};
 +
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
++static const enum power_supply_property smb1351_properties[] = {
++	POWER_SUPPLY_PROP_STATUS,
++	POWER_SUPPLY_PROP_CHARGE_TYPE,
++	POWER_SUPPLY_PROP_ONLINE,
++	POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE,
++};
 +
-+        charger@1d {
-+            compatible = "qcom,smb1350", "qcom,smb1351";
-+            reg = <0x1d>;
-+            interrupts = <61 IRQ_TYPE_LEVEL_LOW>;
++static int smb1351_status(unsigned int stat)
++{
++	if (stat & SMB1351_STATUS_HOLD_OFF)
++		return POWER_SUPPLY_STATUS_NOT_CHARGING;
 +
-+            monitored-battery = <&battery>;
-+            power-supplies = <&pm660_charger>;
-+        };
-+    };
++	if (FIELD_GET(SMB1351_STATUS_CHG_MASK, stat) != SMB1351_STATUS_CHG_NONE)
++		return POWER_SUPPLY_STATUS_CHARGING;
++
++	return POWER_SUPPLY_STATUS_NOT_CHARGING;
++}
++
++static int smb1351_charge_type(unsigned int stat)
++{
++	switch (FIELD_GET(SMB1351_STATUS_CHG_MASK, stat)) {
++	case SMB1351_STATUS_CHG_PRE:
++		return POWER_SUPPLY_CHARGE_TYPE_TRICKLE;
++	case SMB1351_STATUS_CHG_FAST:
++	case SMB1351_STATUS_CHG_TAPER:	/* constant voltage phase */
++		return POWER_SUPPLY_CHARGE_TYPE_FAST;
++	default:
++		return POWER_SUPPLY_CHARGE_TYPE_NONE;
++	}
++}
++
++/*
++ * Read the charger status, provided the chip is still configured. The driver
++ * only ever selects the I2C enable control, so any other setting means that
++ * the chip has been reset and is no longer kept from charging.
++ */
++static int smb1351_read_status(struct smb1351 *chip, unsigned int *stat)
++{
++	unsigned int en;
++	int ret;
++
++	ret = regmap_read(chip->regmap, SMB1351_CHG_PIN_EN_CTRL_REG, &en);
++	if (ret)
++		return ret;
++
++	if ((en & SMB1351_EN_PIN_CTRL_MASK) != SMB1351_EN_BY_I2C_0_DISABLE)
++		return -EIO;
++
++	return regmap_read(chip->regmap, SMB1351_STATUS_4_REG, stat);
++}
++
++static int smb1351_get_property(struct power_supply *psy,
++				enum power_supply_property psp,
++				union power_supply_propval *val)
++{
++	struct smb1351 *chip = power_supply_get_drvdata(psy);
++	bool online = READ_ONCE(chip->online);
++	unsigned int stat, vfloat;
++	int ret;
++
++	switch (psp) {
++	case POWER_SUPPLY_PROP_ONLINE:
++		val->intval = online;
++		return 0;
++	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE:
++		/* -ENODATA leaves the property out of a uevent */
++		if (!online)
++			return -ENODATA;
++		ret = regmap_read(chip->regmap, SMB1351_VFLOAT_REG, &vfloat);
++		if (ret)
++			return -ENODATA;
++		val->intval = SMB1351_VFLOAT_MIN_UV +
++			      FIELD_GET(SMB1351_VFLOAT_MASK, vfloat) *
++			      SMB1351_VFLOAT_STEP_UV;
++		return 0;
++	case POWER_SUPPLY_PROP_STATUS:
++		if (!online) {
++			val->intval = POWER_SUPPLY_STATUS_DISCHARGING;
++			return 0;
++		}
++		break;
++	case POWER_SUPPLY_PROP_CHARGE_TYPE:
++		if (!online) {
++			val->intval = POWER_SUPPLY_CHARGE_TYPE_NONE;
++			return 0;
++		}
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	/*
++	 * The chip can lose VBUS, and with it its configuration, without the
++	 * PMIC charger reporting a change. If it has been reset or does not
++	 * answer, run the work again, or have the queued or running work check
++	 * the chip once more before it stops, unless it has found the chip gone
++	 * in the meantime. Report "Unknown" rather than an error, which would
++	 * drop the whole uevent.
++	 */
++	ret = smb1351_read_status(chip, &stat);
++	if (ret) {
++		guard(spinlock)(&chip->lock);
++
++		if (chip->online && chip->busy) {
++			chip->recheck = true;
++		} else if (chip->online) {
++			chip->busy = true;
++			chip->retry_until = jiffies +
++				msecs_to_jiffies(SMB1351_RETRY_TIMEOUT_MS);
++			queue_delayed_work(system_freezable_wq, &chip->work, 0);
++		}
++	}
++
++	if (psp == POWER_SUPPLY_PROP_STATUS)
++		val->intval = ret ? POWER_SUPPLY_STATUS_UNKNOWN :
++				    smb1351_status(stat);
++	else
++		val->intval = ret ? POWER_SUPPLY_CHARGE_TYPE_UNKNOWN :
++				    smb1351_charge_type(stat);
++
++	return 0;
++}
++
++static int smb1351_configure(struct smb1351 *chip)
++{
++	struct regmap *map = chip->regmap;
++	unsigned int cmd, en, vfloat;
++	int ret;
++
++	/* The configuration registers can only be written with this bit set */
++	ret = regmap_set_bits(map, SMB1351_CMD_I2C_REG,
++			      SMB1351_CMD_BQ_CFG_ACCESS);
++	if (ret)
++		return ret;
++
++	/* Clear the command first, so that I2C control starts out disabled */
++	ret = regmap_clear_bits(map, SMB1351_CMD_CHG_REG, SMB1351_CMD_CHG_EN);
++	if (ret)
++		return ret;
++
++	ret = regmap_update_bits(map, SMB1351_CHG_PIN_EN_CTRL_REG,
++				 SMB1351_EN_PIN_CTRL_MASK,
++				 SMB1351_EN_BY_I2C_0_DISABLE);
++	if (ret)
++		return ret;
++
++	ret = regmap_update_bits(map, SMB1351_VFLOAT_REG, SMB1351_VFLOAT_MASK,
++				 FIELD_PREP(SMB1351_VFLOAT_MASK,
++					    chip->vfloat_code));
++	if (ret)
++		return ret;
++
++	ret = regmap_read(map, SMB1351_CMD_CHG_REG, &cmd);
++	if (ret)
++		return ret;
++	ret = regmap_read(map, SMB1351_CHG_PIN_EN_CTRL_REG, &en);
++	if (ret)
++		return ret;
++	ret = regmap_read(map, SMB1351_VFLOAT_REG, &vfloat);
++	if (ret)
++		return ret;
++
++	if ((cmd & SMB1351_CMD_CHG_EN) ||
++	    (en & SMB1351_EN_PIN_CTRL_MASK) != SMB1351_EN_BY_I2C_0_DISABLE ||
++	    FIELD_GET(SMB1351_VFLOAT_MASK, vfloat) != chip->vfloat_code)
++		return -EIO;
++
++	return 0;
++}
++
++static void smb1351_work(struct work_struct *work)
++{
++	struct smb1351 *chip = container_of(to_delayed_work(work),
++					    struct smb1351, work);
++	unsigned int version;
++	bool online, changed;
++	int ret;
++
++	/* This run answers the status reads that failed before it */
++	scoped_guard(spinlock, &chip->lock)
++		chip->recheck = false;
++
++	/* The chip only answers while it has VBUS */
++	ret = regmap_read(chip->regmap, SMB1351_VERSION_REG, &version);
++	online = !ret;
++
++	if (online && !chip->identified) {
++		bool smb1350 = version & SMB1351_VERSION_SMB1350;
++
++		dev_info(chip->dev, "found %s (version %#04x)\n",
++			 smb1350 ? "SMB1350" : "SMB1351", version);
++		chip->identified = true;
++	}
++
++	if (online)
++		ret = smb1351_configure(chip);
++
++	scoped_guard(spinlock, &chip->lock) {
++		if (ret && time_before(jiffies, chip->retry_until)) {
++			queue_delayed_work(system_freezable_wq, &chip->work,
++					   msecs_to_jiffies(SMB1351_RETRY_MS));
++			return;
++		}
++
++		changed = online != chip->online;
++		WRITE_ONCE(chip->online, online);
++
++		if (online && chip->recheck &&
++		    !delayed_work_pending(&chip->work)) {
++			/* A status read failed in the meantime, check again */
++			chip->retry_until = jiffies +
++				msecs_to_jiffies(SMB1351_RETRY_TIMEOUT_MS);
++			queue_delayed_work(system_freezable_wq, &chip->work,
++					   msecs_to_jiffies(SMB1351_RETRY_MS));
++		} else {
++			/* Stay busy if the work was queued again while it ran */
++			chip->busy = delayed_work_pending(&chip->work);
++		}
++	}
++
++	if (!online) {
++		/* Without VBUS the chip does not acknowledge its address */
++		if (ret != -ENXIO)
++			dev_warn_ratelimited(chip->dev,
++					     "failed to read version: %pe\n",
++					     ERR_PTR(ret));
++	} else if (ret) {
++		dev_err_ratelimited(chip->dev,
++				    "failed to disable charging: %pe\n",
++				    ERR_PTR(ret));
++	}
++
++	if (changed) {
++		dev_dbg(chip->dev, "VBUS %s\n", online ? "present" : "absent");
++		power_supply_changed(chip->psy);
++	}
++}
++
++static void smb1351_external_power_changed(struct power_supply *psy)
++{
++	struct smb1351 *chip = power_supply_get_drvdata(psy);
++
++	guard(spinlock)(&chip->lock);
++
++	chip->busy = true;
++	chip->retry_until = jiffies + msecs_to_jiffies(SMB1351_SETTLE_MS +
++						       SMB1351_RETRY_TIMEOUT_MS);
++	mod_delayed_work(system_freezable_wq, &chip->work,
++			 msecs_to_jiffies(SMB1351_SETTLE_MS));
++}
++
++/* Runs during registration, before the device is added */
++static int smb1351_psy_init(struct power_supply *psy)
++{
++	struct smb1351 *chip = power_supply_get_drvdata(psy);
++	struct power_supply_battery_info *info;
++	int vfloat_uv;
++	int ret;
++
++	ret = power_supply_get_battery_info(psy, &info);
++	if (ret)
++		return dev_err_probe(chip->dev, ret,
++				     "failed to get battery info\n");
++
++	if (power_supply_battery_info_has_prop(info,
++					       POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX))
++		vfloat_uv = info->constant_charge_voltage_max_uv;
++	else if (power_supply_battery_info_has_prop(info,
++						    POWER_SUPPLY_PROP_VOLTAGE_MAX_DESIGN))
++		vfloat_uv = info->voltage_max_design_uv;
++	else
++		vfloat_uv = 0;
++
++	power_supply_put_battery_info(psy, info);
++
++	if (!vfloat_uv)
++		return dev_err_probe(chip->dev, -EINVAL,
++				     "battery has no maximum voltage\n");
++
++	if (vfloat_uv < SMB1351_VFLOAT_MIN_UV ||
++	    vfloat_uv > SMB1351_VFLOAT_MAX_UV)
++		return dev_err_probe(chip->dev, -EINVAL,
++				     "unsupported float voltage %d uV\n",
++				     vfloat_uv);
++
++	chip->vfloat_code = (vfloat_uv - SMB1351_VFLOAT_MIN_UV) /
++			    SMB1351_VFLOAT_STEP_UV;
++
++	/*
++	 * The work uses chip->psy, and external_power_changed() can queue it
++	 * as soon as the power supply is registered, before
++	 * devm_power_supply_register() returns.
++	 */
++	chip->psy = psy;
++
++	return 0;
++}
++
++static const struct power_supply_desc smb1351_psy_desc = {
++	.name = "smb1351-charger",
++	.type = POWER_SUPPLY_TYPE_USB,
++	.properties = smb1351_properties,
++	.num_properties = ARRAY_SIZE(smb1351_properties),
++	.get_property = smb1351_get_property,
++	.external_power_changed = smb1351_external_power_changed,
++	.init = smb1351_psy_init,
++};
++
++static const struct regmap_config smb1351_regmap_config = {
++	.reg_bits = 8,
++	.val_bits = 8,
++	/* 0x40-0x47 are interrupt status registers that clear on read */
++	.max_register = SMB1351_CHG_REVISION_REG,
++	/* The chip forgets its configuration whenever it loses VBUS */
++	.cache_type = REGCACHE_NONE,
++};
++
++static void smb1351_disable_work(void *data)
++{
++	struct smb1351 *chip = data;
++
++	disable_delayed_work_sync(&chip->work);
++}
++
++static int smb1351_probe(struct i2c_client *client)
++{
++	struct device *dev = &client->dev;
++	struct power_supply_config psy_cfg = {};
++	struct power_supply *psy;
++	struct smb1351 *chip;
++	int ret;
++
++	chip = devm_kzalloc_obj(dev, *chip);
++	if (!chip)
++		return -ENOMEM;
++
++	chip->dev = dev;
++	spin_lock_init(&chip->lock);
++	INIT_DELAYED_WORK(&chip->work, smb1351_work);
++
++	chip->regmap = devm_regmap_init_i2c(client, &smb1351_regmap_config);
++	if (IS_ERR(chip->regmap))
++		return dev_err_probe(dev, PTR_ERR(chip->regmap),
++				     "failed to initialize regmap\n");
++
++	psy_cfg.drv_data = chip;
++	psy_cfg.fwnode = dev_fwnode(dev);
++
++	psy = devm_power_supply_register(dev, &smb1351_psy_desc, &psy_cfg);
++	if (IS_ERR(psy))
++		return dev_err_probe(dev, PTR_ERR(psy),
++				     "failed to register power supply\n");
++
++	/*
++	 * Added after the power supply, so this runs before the power supply
++	 * is unregistered. Unlike devm_delayed_work_autocancel(), disabling
++	 * the work also turns later requeues into no-ops.
++	 */
++	ret = devm_add_action_or_reset(dev, smb1351_disable_work, chip);
++	if (ret)
++		return ret;
++
++	/* Leave the chip to the work, it does not answer without VBUS */
++	smb1351_external_power_changed(psy);
++
++	return 0;
++}
++
++static const struct of_device_id smb1351_of_match[] = {
++	{ .compatible = "qcom,smb1351" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, smb1351_of_match);
++
++static const struct i2c_device_id smb1351_i2c_id[] = {
++	{ .name = "smb1351" },
++	{ }
++};
++MODULE_DEVICE_TABLE(i2c, smb1351_i2c_id);
++
++static struct i2c_driver smb1351_driver = {
++	.driver = {
++		.name = "qcom-smb1351",
++		.of_match_table = smb1351_of_match,
++	},
++	.probe = smb1351_probe,
++	.id_table = smb1351_i2c_id,
++};
++module_i2c_driver(smb1351_driver);
++
++MODULE_AUTHOR("Adrian Nguyen <thenguyen1024@gmail.com>");
++MODULE_DESCRIPTION("Qualcomm SMB1351 charger driver");
++MODULE_LICENSE("GPL");
 -- 
 2.43.0
 
