@@ -1,93 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.59
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798305717;
-	b=jlU7Iscg62BHhPIabccOKX0kfUdhtGRzt8Lcnm13AeKuKh5F+CafkSGaoMc5nTLapETo
-	 ETiawq+yCt0eo0SyuzP5S/c0SAkm3T2E18ZdA/7jUUJsvB4mpVh66FriMAz8s451VEfXi
-	 C41A3a6i/WUfr42efUR4C2hGX6y9iYHqjgBtIUAevPyYNavNvZo2r3eRF9DbAVocsGOLa
-	 mijYFr/rx03KWry5hFpVz40ftt0QbIoueoiDxxeyl3zf7J3lOe+Tfa/cCqMmrihf8rQK5
-	 vO9T5twtu+3bnnN83KXR9lH/hGhTJctVMB7V2/7Mpb8FKSlWFu4eJRi9Qh5KCX3VSLw==
+	t=1798307189;
+	b=1lnXVrs19IHH02EC4V7jHGipmx3BKjkpbrp4yUezoTJ8iOTghTwtFClnxKe/ZB9OBs0O
+	 xUPMI1WAtbNXmIfOtPd8ejPUhdusL/C/uabYGrGRQtgKrFyGO1ujMtcgcx5RMm1JnVbpc
+	 WfoZc+g2bGeDmYtVwYWJlBVCfTwtdA08D9Lm2pDcRDmXlv1atYQViNbmNXRHqheSa0oc6
+	 1QCJ7oaha5isXIRvIXhzMXPCxY90lf9LBcT6eDlpiUSX4k7quZ0EJAkun+QMx53Oo4Ivn
+	 wIl/uLGaJSl5df+7isunN0A58XBBoyCwcxv6bvimQF95JUSxObf4kIYsRd0/t5ACBYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798305717;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=0i37mgEjf7olJF56xD62RdzhShsi5+uJrIGWTZ0QEe0=;
-	b=YQ7HAd+2AmMtHL2VVUlcFWAaYhLmdTpebGonwmjoF7GM2nzS+St4n2FrIx44snijesxE
-	 gQPpCRKa3EfZBim5Sot7SaIDBg66QqrphyX/TrlP2cSU2cTWPM1I31e2o/tm+c2wgaLNU
-	 Lr7fky8BMQ1BTPbGsme8HkqogWekVS2uxm7AMHV1DUiIsQ5e2oBo+K1yXHKryUveLVBpi
-	 uB2FOdYQd7Ac62dwzt7AzrEH12NSxCA/KeCOTxUC1vSpinCMvHxTlhwkoQhDSA0ZWVYoj
-	 AzclT9iPgUiGUQ6Lw/KndcFv37s+6Zomah70SkndIfuwpndk0ckbFFkEY/2sGOL6a9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798307189;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:
+	 Feedback-ID:X-SES-Outgoing;
+	bh=am1vXtZI1E5PmV3O6QI9jTTzJiIQB9M4Yi/la9/j/HA=;
+	b=Z36d1y8GLFhJoq8ZgdIpw/s/2R8pEp6U+YoTpVwyQ2HXO0R+DBk94deUP6ENv2ynuzBj
+	 +fcQuPGe8J9kovlLf+ByMArnfnGsPeZncJOFeHla8F6K0G2REGG+56Dmy9UVoWTn0mWbY
+	 kSIHJQdWsLAE30V4q6l9Uv9BuDH/n0+dGkTvoOx9IJdR65R4TpOUVFWT5DchDnPjiasJo
+	 dfVgxcIFK7VzdkJuSFJtznKlkqvJprP4++CL8WU2ewQnDlroDrhd7MC8tbyrbAyOmauW2
+	 EqKox5UTi1meb0HcQWytxeT5PVigwlSAJ97sKQXYzLTz+9dEDSKEheE2SqPk0EhHm6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sNJv6eNh;
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	dmarc=pass header.from=lunation.studio;
+	spf=pass smtp.mailfrom=send.lunation.studio;
+	dkim=pass header.d=lunation.studio header.i=@lunation.studio header.a=rsa-sha256 header.s=resend header.b=AuJ1zB8l;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=JIgiAW82;
+	arc=none smtp.remote-ip=23.251.234.59
+Received: from e234-59.smtp-out.ap-northeast-1.amazonses.com (e234-59.smtp-out.ap-northeast-1.amazonses.com [23.251.234.59])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37747606A31A
-	for <linux-pm@vger.kernel.org>; Sat, 26 Dec 2026 17:21:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37747606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C904606A31A;
+	Sat, 26 Dec 2026 17:46:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C904606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=lunation.studio
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.lunation.studio
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sNJv6eNh
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b9c1371301so1870865a91.3
-        for <linux-pm@vger.kernel.org>; Sat, 26 Dec 2026 09:21:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798305716; x=1798910516; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0i37mgEjf7olJF56xD62RdzhShsi5+uJrIGWTZ0QEe0=;
-        b=sNJv6eNh+IYEEzascLOaGqZUfc6JDbo9tpxBstqcGdcb90oZMMtnLXgiWt6lLxaTMI
-         jR4ZF7FGoILyxrpuWi4+oxNbUhrcbSqg1OMBY62VjIabXA5Z5TAynbWuIMKxK9ly5JaT
-         6rW69o9sQhpHpFNTNqbyCBDAXoy9q+nAiMXfWGiKAMKZGBPULj++eiQveXHpGpimz3E4
-         GemPPcMflt3sCfF3F4lM4yIm2XC3o1IMLjBQiIkGo/6jRonnbCDYi7jSTWux85Ui/6Ed
-         rt79kUuLoy50ERx3Utj8kARRa36+DMSsUs/24F1nKYfP1wPU55JoXgJ3RGbcQo1QQE0o
-         6tZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798305716; x=1798910516;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0i37mgEjf7olJF56xD62RdzhShsi5+uJrIGWTZ0QEe0=;
-        b=wNSFnLtnkObj/6LKHrr/MNjGMEKDjKUcfszILA4BiIYtXEtjHIsSsuQTERc45z4SQX
-         5O6dRGNdZk7IPxuVzl3t5CMZd8WSw+W2Zz3/kaJKbR4WxoOXExfbIKkG9o4GBVdkK0JB
-         EvfuQKWGdvgglUFgbOU5boWkZNv5z16QBqRiCugkZPZ7VfKLkluzxb429BscxpocaEGb
-         +azG2Wz08Nos2cRHyiTNZiHaZLJDOXLiPawFMWbmZ3Gb8IeSNJqH7CB7k1b3etM6tc/G
-         hOM/IPupXWq1kQ424KK3zq17gFNgB9GppP6s6IQubJdWLS+FsT7aid+vOegVYETSMzEi
-         bA+g==
-X-Gm-Message-State: AB4q+uG+gGTEhNKa4rfNhc2xEmuNEqJ0IXaDPypNfUKOTYaLU5drn4sD
-	W3cckhvmv58xO2meA5jK4+5CBbnoKlY23W0m4Cvi90BJSaZxVRnbcbPRkhYCkPnI
-X-Gm-Gg: AZFdTZfb3hjbvRk1P+LJKBfLKjsw+nKtvi/cqjDnXmpSOwzsblkSWHGi4a+raOq6zC+
-	Q7uu0ERAM6Vl1ybmjGGsCZh7NldDXF3pokma533mCAGJVw0xf8MKbcBWIUWpIslBNrydko79ZOx
-	Td+oY9tqNUsFqV712wQisBO7kh6Ilmf+e0M5h9C0b1X9faawsR5CxpHO6db6/8KAjbCF3PfO/HT
-	Q3MgL9szaOIpmD9ec7JUQASjBtic5H+KsvGvZT8HsiRWoXu4d0z1knHrvZ3z1YgsmH7wu2F2vN0
-	k0LXC+NHZRZ8iFIKSRi4HU5YfmF3Yfba3V83z0VXKo/FGneFkboArl5ELXKcKwR4+uokeWo93M8
-	KEvHb6Nv9IJvk70zWBVXQ/M1RbKqhZCv8to+azUXbPRQD+SF6Q/9xqEydvfDPMWk4OOmdweYcGq
-	jCHqGAQ1YLK7MhplTDQCXPyhfxHIx1OgVq8UO98W6ufh/y3wE8R6npCUMThe0St2Bue6LBC7dLr
-	rjaMWzQGW2FTyPab8aJMHMLU/BCXc5uoqzDARKfaJP4iNfDcXSPytYmzxwODhl1WuKuRA+8NSiu
-	iQ7hUWxfrId5dtFpUVjtjEKqUsOYGV5VQBfsqb6C8fHOibQjCWlfF/rvV80+4Y3+P1cTiFimtV3
-	UtMgDjGfufyCr6kJ2ws/A4pR5jDsZcQHKzLr8INscHJtLYCxClrpOnvHIRsscTLUZ3bBseg==
-X-Received: by 2002:a17:90b:5101:b0:3ac:ffb8:1809 with SMTP id 98e67ed59e1d1-3bbbb7d3e49mr11184977a91.39.1798305716473;
-        Sat, 26 Dec 2026 09:21:56 -0800 (PST)
-Received: from localhost.localdomain ([2405:201:301c:f8cd:550c:e6fd:8f14:e269])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce44d36f221sm8699389a12.15.2026.12.26.09.21.53
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 26 Dec 2026 09:21:56 -0800 (PST)
-From: Aryan Sinha <sinha.aryan03@gmail.com>
-To: linux-pm@vger.kernel.org
-Cc: Aryan Sinha <sinha.aryan03@gmail.com>,
-	Nishanth Menon <nm@ti.com>,
-	Tero Kristo <kristo@kernel.org>,
-	Santosh Shilimkar <ssantosh@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v2] pmdomain: ti: fix device node leak in probe
-Date: Sat, 26 Dec 2026 22:51:33 +0530
-Message-ID: <20261226172147.4575-1-sinha.aryan03@gmail.com>
-X-Mailer: git-send-email 2.46.0
+	dkim=pass (1024-bit key, unprotected) header.d=lunation.studio header.i=@lunation.studio header.a=rsa-sha256 header.s=resend header.b=AuJ1zB8l;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=JIgiAW82
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=lunation.studio; t=1798307187;
+	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=gNl8pf0X6BXG9ujCE4rxo5okRSVCkcB1BcY3YrEtcwk=;
+	b=AuJ1zB8lg8qk+NRhWgj1yKF/jCMr8JbsNKwVNDrY5LGUQVGN1BFSOtsWgFgSVpNr
+	G1Lb6DFhQiIs7ggwLM7IANjdAarTvb6+Kn2AL8+3Zra/0i8MN+jDIkThy4aoNxyGwFS
+	kpfoFURxGw8BtUL7gc/zpbiydm2PVWjjJ78sgtww=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1798307187;
+	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=gNl8pf0X6BXG9ujCE4rxo5okRSVCkcB1BcY3YrEtcwk=;
+	b=JIgiAW82T9lV0Wv7xCpTdU++oBspsBIAl/tn0/0/4koLcTR+D2cW/P+WPZiAlUuH
+	l3i7hCIjFfrRAYyAj/z8JjVKpbeKOYuRFvu9549sCNN2rQYm5xW5Pc+csesI3/TKpFH
+	DRROHKc2Os/Lo2mak5dn5MoD6L2UvDhUu/4rN8CM=
+From: Hakana Shiomi <hakana@lunation.studio>
+To: rafael@kernel.org, daniel.lezcano@kernel.org
+Cc: stable@vger.kernel.org, rui.zhang@intel.com, lukasz.luba@arm.com, 
+	linux-pm@vger.kernel.org
+Subject: [PATCH] thermal: core: Free user thresholds after the last zone
+ reference is gone
+Message-ID: <010601a2b37609b7-634fbba5-4f44-486f-a0b1-f07633a97e9d-000000@ap-northeast-1.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 26 Dec 2026 17:46:27 +0000
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -97,52 +67,147 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.ap-northeast-1.5s3LUivQcKxw39YuGWUhLwgUYmgp2ZgpsuqlW0EYDcrAa3wJLWvT6iHvgUkgap+x+0eF/sqKYiGHPSbmn0SvSATEUcZKTWHjBWrQehRvrhN1ZG631LF7l1PLGbbgIo9/p7cmZrKFGmyLPXqWhFEH8fgBflTfHjHsGs03dc7+r2tyLbOrqW43u8joCiNMZQIZ:1.ap-northeast-1.DTXDV/V9GPBWozcllKo8innbNB2qs2O/3F8XZSzd9ZM=:AmazonSES
+X-SES-Outgoing: 2026.12.26-23.251.234.59
 
-for_each_node_with_property() takes a reference on np each iteration
-and drops it on the next one. The two allocation failure paths return
-from inside the loop, so np is leaked.
+thermal_zone_device_unregister() frees the user thresholds before it waits
+for the remaining references to the thermal zone to go away.
 
-Put np before returning fixes it.
+The netlink threshold commands look the zone up, which takes a reference,
+and then lock it to use tz->user_thresholds. A command that looked the zone
+up before it was removed from the list can still run while the zone is
+being unregistered, for example when a thermal driver is unbound.
 
-Fixes: efa5c01cd7ee ("soc: ti: ti_sci_pm_domains: switch to use multiple genpds instead of one")
-Signed-off-by: Aryan Sinha <sinha.aryan03@gmail.com>
+If it runs while thermal_thresholds_exit() frees the thresholds, which
+happens without the zone lock, the list gets corrupted and freed memory can
+be used. If it runs after that, a threshold that it adds is never freed.
+
+With a stress test, CONFIG_DEBUG_LIST and KASAN report on v7.4 (trimmed):
+
+  list_del corruption, fff0000005174980->prev is NULL
+  BUG: KASAN: slab-use-after-free in __list_del_entry_valid_or_report+0x88/=
+0x1d8
+  Read of size 8 at addr fff0000005174980 by task init/1
+  Call trace:
+   __list_del_entry_valid_or_report+0x88/0x1d8
+   thermal_thresholds_exit+0x90/0x13c
+   thermal_zone_device_unregister+0x1=
+8c/0x248
+  Allocated by task 64:
+   thermal_thresholds_add+0x13c/0x328
+   thermal_genl_cmd_threshold_add+0x108/0x1b8
+   thermal_genl_cmd_doit+0x11=
+8/0x30c
+  Freed by task 1:
+   thermal_thresholds_exit+0x64/0x13c
+   thermal_zone_device_unregister+0x18c/0x248
+
+The first line shows the =
+race: the list changed while it was being freed.
+list_del() then left the =
+damaged entry on the list, which led to the
+use-after-free in the same task=
+.
+
+Free the thresholds after wait_for_completion() instead. At that point =
+no
+reference is left, and no new one can be taken because the zone is not =
+in
+the list any more, so nothing else can access the thresholds. The zone =
+lock
+is not needed there, and thermal_zone_device_release() has already
+destroyed it.
+
+An AI coding assistant found the race and wrote this fix.
+
+Fixes: 1773572863c4 ("thermal: netlink: Add the commands and the events for=
+ the thresholds")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hakana Shiomi =
+<hakana@lunation.studio>
 ---
+Daniel, your cover letter from 24 December [1]=
+ mentions this problem as one
+to handle separately. I saw that you asked to=
+ ignore that mail. If you
+already have a fix, please ignore this patch. I =
+can run the same test on
+yours.
 
-Notes:
-    v2:
-      - v1 was not applying anymore after the devm_kzalloc_obj() conversion,
-        so rebased it on next-20261221. Fix is same as before.
-    v1: https://lore.kernel.org/all/20261001162755.50666-1-sinha.aryan03@gmail.com/
+Testing: v7.4 on arm64 in QEMU (emulated, =
+4 CPUs) with KASAN, DEBUG_LIST,
+PROVE_LOCKING and kmemleak. Test code built=
+ into the kernel registered and
+unregistered a zone in a loop while other =
+tasks added thresholds. All 16
+runs in this table used the same settings:
 
- drivers/pmdomain/ti/ti_sci_pm_domains.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+  v7.4:             5 of 8 runs failed (3 with list corruption,
+                    2 with leaked thresholds only)
+  v7.4 + this fix:  0 of=
+ 8 runs failed, no lockdep reports
 
-diff --git a/drivers/pmdomain/ti/ti_sci_pm_domains.c b/drivers/pmdomain/ti/ti_sci_pm_domains.c
-index efff66bf6..101636b8e 100644
---- a/drivers/pmdomain/ti/ti_sci_pm_domains.c
-+++ b/drivers/pmdomain/ti/ti_sci_pm_domains.c
-@@ -272,14 +272,18 @@ static int ti_sci_pm_domain_probe(struct platform_device *pdev)
- 				}
- 
- 				pd = devm_kzalloc_obj(dev, *pd);
--				if (!pd)
-+				if (!pd) {
-+					of_node_put(np);
- 					return -ENOMEM;
-+				}
- 
- 				pd->pd.name = devm_kasprintf(dev, GFP_KERNEL,
- 							     "pd:%d",
- 							     args.args[0]);
--				if (!pd->pd.name)
-+				if (!pd->pd.name) {
-+					of_node_put(np);
- 					return -ENOMEM;
-+				}
- 
- 				pd->pd.power_off = ti_sci_pd_power_off;
- 				pd->pd.power_on = ti_sci_pd_power_on;
--- 
-2.46.0
+Three more runs without the fix, with =
+other settings, did not fail. With
+test-only delays after the zone lookup =
+in the netlink code and in the loop
+that frees the thresholds, 2 of 2 runs =
+failed without the fix and 0 of 3
+with it.
+
+Not tested on real hardware or =
+on other architectures. The fix also applies
+to 7.3.11 and 6.18.71, but I =
+did not run it there. 6.12 and older do not
+have this code. I can send the =
+test code to the maintainers in private.
+
+Tool usage: Claude Code with the =
+Claude Opus 5.6 model found the race while
+it was checking a 6.18-based =
+tree for missing thermal fixes. It also wrote
+the fix, the changelog and =
+the test code, and ran the tests. The requests
+were to look for missing =
+fixes, and then to reproduce this race on
+mainline, fix it and test the fix=
+.
+
+[1] https://lore.kernel.org/linux-pm/20261224091139.193182-1-daniel.=
+lezcano@oss.qualcomm.com/
+
+ drivers/thermal/thermal_core.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git =
+a/drivers/thermal/thermal_core.c b/drivers/thermal/thermal_core.c
+index e8d4da0ae..5ee81cd7a 100644
+--- a/drivers/thermal/thermal_core.c
++++ b/drivers/thermal/thermal_core.c
+@@ -1641,7 +1641,6 @@ void =
+thermal_zone_device_unregister(struct thermal_zone_device *tz)
+=20
+ 	cancel_delayed_work_sync(&tz->poll_queue);
+=20
+-	thermal_thresholds_exit(=
+tz);
+ 	thermal_remove_hwmon_sysfs(tz);
+=20
+ 	device_del(&tz->device);
+@@ -1651,6 +1650,9 @@ void thermal_zone_device_unregister(struct =
+thermal_zone_device *tz)
+=20
+ 	wait_for_completion(&tz->removal);
+=20
++	/* The last reference is gone, so nothing else can use the list now. */
++	thermal_thresholds_exit(tz);
++
+ 	ida_free(&thermal_tz_ida, tz->id);
+=20
+ 	kfree(tz->tzp);
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+--=20
+2.43.0
 
