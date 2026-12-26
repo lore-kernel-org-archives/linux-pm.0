@@ -1,79 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798285772;
-	b=wBUU4UAPXpUHll8+564cEtAZOCCrqle4POidVNS/Oa1McYPX6q9Iu/stXnDyaVur2tRK
-	 TwppXR/vzOLymgFKD+CX3AVyixYw2pClhp9C7aQdbL0KQ8XY6pZUPpzU/ff00QYQQ4Jy+
-	 CoLuNKSPW2k3tsjz4PCvw5sdGS5JaHalbdFc8AR0NIh9/sS2ghczOP+y0OSd5L8zFxPx8
-	 m19RXeV9rNATns4z0dD0aqY/8BF0sjMw7yhoOb3CyaMWBRbN1g9aLpamujNP7gZBFZPR4
-	 2bAoz7b7jdSQbZ1Qt5eou4x1fe/Lg/T/md41MX2R7vOkBMSWTyXTgISfScCFMWhDHLg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798285772;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Fzac0YSy97bhpkiVODk9knt+8nVnxQVnwrvuquhviv0=;
-	b=Ebui/vnz1MKTxc7xWnRdWshA1sXEgPZxSsDWjxVmqa+8qST4be5ZGMgRDZfOQiT9h52T
-	 9OxXqWct8+ZiikUFJuGXlGyqT500yObfJk126B6vHTTUwBw8y4NHg93njp2v6ylWyVIyw
-	 upfddgL4XLcnKnCT7xgr5YTmU99PudBiZlPp7+vbVgROBm7RKPK4BjBeKiNRIqZvhzFgo
-	 iGkm2E4aeh8xU3VKlqWPnD/SRj2vlGTlDJUI3XJF/1LlBOH+g9BPF4GaLi080nvhQnmsa
-	 xrnCYST/nHBx9JqQPXzaQ8s1i6LnDNofN2Lw7TgcsZvAmRlOxnz+YAq3MTt7k44rZNw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAo9C3YW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A39A2606A696;
-	Sat, 26 Dec 2026 11:49:32 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAo9C3YW
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798285772;
-	b=GBkwVvZCkVp/37Uj4BWUDFxwnWtf0Qo8TWfyJNl+tj/1WcKRflrUL/Xdch2xSwyea4Aa
-	 KQTLtEjZmXK9OYn7PfrX4GSNSIJx6mIB96FFEb5+QhEqw6AsAqb84C9cu2Rv63ejjGgy1
-	 zqhgywgP5mWu75bdEWKQbAuDVAcko5bY/Z/ZXuLjfOJY9PjoOjasVwBy287UFC0/nwT7a
-	 wH9OUaVQeqPzhfKuiReX+PTEMwRniA/A8ArfvhXcXDbnap1SH/Uh8N0hoIoNqRHW8+ENg
-	 XKht7RiCNzx1lM8K4EspJygp49m0Oz8KpbS+Dn+T9w919P4eZzQEyPGq7p7nX0HBkzg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798285772;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Fzac0YSy97bhpkiVODk9knt+8nVnxQVnwrvuquhviv0=;
-	b=YsN9pw1gyGW6C64U3uIREEb+QdCexlHnqtskDPEBU+SD4hTc5rySEYBMTRDSwIJaNOgT
-	 WrYxWBWnaPHqzgrGbTEPE7blFgMLvxv38DvN+kUX13CMPvdQYYdefMdu5shcefTqumtiJ
-	 Y2JG36IgkF6AouttyBSWmSfAJ3gXw8aLQpgxKOXTeNZcjC8+IC7BM9ISItsUl4v/iD44m
-	 L9VzxQR4Xqf57c5j5V4yhQEdDH2lyoWVmRTLhqotwv1NyyU1fhTNMIu/s+nRfVZQbBlhf
-	 7kmjpdkw6KeKMSRRx5ANeORhjS1M4pT0Puvd1+oEhid80qBkOvg8wGXYnr+fgnUyBTQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798288726;
+	b=UHLf3BXMPIiBjpnJbSsf3Kzo3Q2ccrJni8rNoG4UHv5J/fcwlslP2LHIb2MIYm9YulmK
+	 NeBKrb8tG4pGUAAk/qg2ofl8xGIO91KNeRJcXZjs6FJgVqV0ToOKF096xRkxjUWdcwzPr
+	 OMLdU1qu6T+GioT7QniTofHxQgA7OwkoXf7YdLKykTlBDDfBsjbWiWNXUAuq9U/ZpKWay
+	 xn1Wom85vHhBU9hVIE7gM5K4+6WsdFkErJ2mS40VDIyIRXcXjq3n3flUhcwK17QW3ZHuS
+	 1LEcV5mj9M6yqLs4CyaCnAAvelExoqe2a/m2DTfsk9GwdQ7PdzdbC++EEPfZeFFfnqA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798288726;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=xiSshnxgdP/gjyvku8bMyZ5x9VRhZ06jl+qAgUplGC4=;
+	b=mxBC8Yn3Kk8xQhzHS9QQTXMXEpVaTnjlS4+vi3s4sfoLpabsRKDaRmoL2EF1KCI/Aljx
+	 2syf7cJXbqT00/9Wk+RoolOeItkMNQoiwLAco4xr7UayYZy6DdcVTunTtmyNDa7hxoDw1
+	 Mq+OW/B5G/FsGx+Jg792F6Kz5pjBrXe9prw9Jigo5m05NfCZmd1cIFze1lFPMUntvac3C
+	 mJkvRFRM/feWmrVEAIz/1hr8SUeSIyOvo6pOnwMG2uJEGPqT9+OmH2AYbq2iYxhvvOUE0
+	 DA66EsiaeVpemwjW4OAfnqS1BevLIJK2jORYu0ZnpUQBWeDm5X11aCNW3tAAvpYBUoQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rkDcV+gz;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CB01F1F000DC;
-	Sat, 26 Dec 2026 11:49:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798285772;
-	bh=Fzac0YSy97bhpkiVODk9knt+8nVnxQVnwrvuquhviv0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SAo9C3YWb0RTEwEM8BBaolH97Xd0F6QcM4ftht/r9wvfGFMrmSttH9s2emW9AMYLG
-	 tXR0brd7UOY4UbVaVmeMOBL8YtuJKaGbtM73Nm3QU1rcSakYGlITf5l6+daZdtUfxe
-	 kP9qWnUOi0tvqNSSFo0xt1wHsES+zcDXSb0yL4QMc4oA39PVXdCGueeqXXzc/1MEBI
-	 n4DgDN+BGh6cx5sFUry+g30oaYQKBbtHBb6knXh3Ly0x9Vnf4Psm+lBIr6ZFaUN85j
-	 MplXBBeNWyMDWUiU9XkMRe7RB+wTzekhB++g9rgnojPQlrYSpZQ7S+AljTX/S1/9Sp
-	 VNEE7R1cfuL5A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 587EF57C6D;
-	Sat, 26 Dec 2026 11:49:30 +0000 (UTC)
-From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 11:49:29 +0000
-Subject: [PATCH v4 1/5] extcon: max77843: Drain MUIC work before releasing
- the IRQ domain
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81D37606A321
+	for <linux-pm@vger.kernel.org>; Sat, 26 Dec 2026 12:38:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81D37606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rkDcV+gz
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38a456f1491so2400502eec.1
+        for <linux-pm@vger.kernel.org>; Sat, 26 Dec 2026 04:38:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798288726; x=1798893526; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xiSshnxgdP/gjyvku8bMyZ5x9VRhZ06jl+qAgUplGC4=;
+        b=rkDcV+gzIr6GQtJ3A12mvc1azUUQTrmmATIQtyQE/jZn1k3q0LZ6O37kqhAorrJ4bz
+         Ugyk4BXwC51pPUDpnNSc0Uhtd1npf9KB6Or7Dr/hogz5x9xERijWa8/Dy78GSpbn2mPa
+         YN3LnMrKtCcqTOzN4AYCicgGF0k8SzXw+0EPKlzgTXvH+qTr2dxewld7jgNAs7/FVpsx
+         sOyDr1oLe07I8W9boVCFul372cZ7jPbEYBtYIhJJgLRoK4Za8PT3g9lEOLvrzbgFrp9R
+         1o6asl8KmwkIHTidmc2Y6QloNAaowQE8Y76jTXb7Q77k1Wl9F4SFOU1QNmZJ389+v/GV
+         EsAw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798288726; x=1798893526;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xiSshnxgdP/gjyvku8bMyZ5x9VRhZ06jl+qAgUplGC4=;
+        b=BsL/QS3Y5sGrhw0kQgt9JAkRjUfbSwMv/QWClvqVmvAUBy9bZsYk2lnn/BrgZGUeXG
+         dUkHaFKioxZ4WVqx+K7dlXeoMuFXzkUNtQlSv5UVPw+DuMy0motbqhmiSM+dVF2RTYSo
+         HMxWez/T5GX5mXDwlFjaeqOhOy+k7hSqEZQkBnTfNoUhnerX0q1rrfxJ2ld9IA+M32CU
+         cNfY/jyo+zv4+HJ0bRrU0RSIqo/S25NIqniHlSLTgs90rSlWnjx0efK540f0nwbp12Yb
+         G1+z4DmqYda0Dn+/C6cdB9rsvN3kWW5w4sytj05udxYO5SJPj0sgf1mZDvSFuw7QFqoa
+         COig==
+X-Gm-Message-State: AB4q+uF4Qhe/NrsAxdRjzn5OCz2mkyMnS0FvS1pIq/0GpuG9j932U6s9
+	Wbv+SvHOBmm76VDuI1GYLT881uNlC5E8yTyYzydaiB+Y9uOwuz+ZIGty
+X-Gm-Gg: AZFdTZfpiTHu+0K08C77DcaNCE/XX1/CA0kgp4wVyr+im9ZAqgURtdSEVPpEQrpA4cM
+	8QzavzqBSRC0O6Cyw9rD7fMBR3uGXGbm2zXgSQqWTJyPOiFRI80hf7elg/agvWstPj3MIZuVNlg
+	mM3/37H+HuoMeQlpCnelTxoGB2Uq2QcYY0mLRFBUYoYREYsmpgqClbgr4/moMiJDnb2Xx4NSpoE
+	LhaWF0WA95uKQoW1V6+MNQbdIOOGnx6MWMm8TsYD9MnM5Zvc2nFlnOoeEtrCguuGIEuUnDyiQJh
+	Gg7QDZ3JPWZdj+y7rXXkRTcfr/n24T7Mj2KxE1gSVOV6f5x3vPO1+BGr+XNu6Tu/iyZPRxJb1Ru
+	A4y46nQZa9cfvHm/ZwblSctG+M4lA2BZwgWSLs3Xa7lgEui5L+kNVqTPizP8FknK3w/DQx3EjYe
+	BmPEtpFjfCmsrUTbB/yKC8RV/l52AaDmBmJLpajsscNORmf40E3fIaoO4QFf8G70Clm6CtVJOxz
+	31YKBSC9cheP/4PkXXpppZ4AvizfT7OmKunmopp3f+X5KNfXRboZGucrujwU5jyTp5MC6lDceZr
+	QQzSSC5aBeSLeO32++J+W51fa7Zbf+MKMQeIdIxTO5VjyS3BTsSw8L2nfq/osbWUdDNQO5GQmue
+	xhbT4xezWSNvTiIDqxTJuMImrhenWXAsTumMUn84rJtpsR9T1E61TiTtQiyQHkC5ssHQsmwyLN0
+	rvP0R+nW+6hvGMMbyPnK0IZw==
+X-Received: by 2002:a05:693c:2202:20b0:38c:ff4f:45a7 with SMTP id 5a478bee46e88-38cff4f46f4mr14860183eec.1.1798288725462;
+        Sat, 26 Dec 2026 04:38:45 -0800 (PST)
+Received: from localhost.localdomain ([118.69.116.162])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm76772181c88.11.2026.12.26.04.38.41
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 26 Dec 2026 04:38:44 -0800 (PST)
+From: Adrian Nguyen <thenguyen1024@gmail.com>
+To: Sebastian Reichel <sre@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Casey Connolly <casey.connolly@linaro.org>,
+	Adrian Nguyen <thenguyen1024@gmail.com>
+Subject: [PATCH v4 0/2] power: supply: Add Qualcomm SMB1351 charger driver
+Date: Sat, 26 Dec 2026 19:38:24 +0700
+Message-ID: <20261226123826.63923-1-thenguyen1024@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,411 +101,62 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-power-supply-max77843-charger-v4-1-3ed918e7fe64@gmail.com>
-References: <20261226-power-supply-max77843-charger-v4-0-3ed918e7fe64@gmail.com>
-In-Reply-To: <20261226-power-supply-max77843-charger-v4-0-3ed918e7fe64@gmail.com>
-To: lee@kernel.org, sre@kernel.org, krzk@kernel.org, cw00.choi@samsung.com
-Cc: linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-pm@vger.kernel.org, mfd@lists.linux.dev
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285768; l=12887;
- i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=rRBZPzcwzYjcDhOoWNb7tkEYDaop4eVPLm7CmUL8TWY=;
- b=V+MB6U5Ls3WOj+PoP7lwY1ZrE1Cd4UzttJFrbEn6mT/lPWWymui1k9mmFjV0mQjti13Ai5U2w
- TrQK+wL51qsDAC0MN00NTrDtJjItGiTThCuXxf3YiIbgR05XZiV1UK9
-X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
- pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
-X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
- auth_id=1914
-X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
-Reply-To: jiangtianyou189@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+The Vsmart Active 1 (SDM660, PM660) has a second charger, a Qualcomm
+SMB1351, next to the one in its PMIC. Nothing controls it in mainline:
+when qcom_smbx stops charging, the SMB1351 keeps charging the battery.
 
-The initial cable detection can run 15 seconds after probe. Removal
-does not cancel it and a nested interrupt can queue IRQ work again
-after cancel_work_sync(). A partial failure requesting the nested
-IRQs can also release their domain before the IRQs are freed.
+Patch 1 adds the binding. Patch 2 adds a driver that keeps the SMB1351
+from charging. Parallel charging is left for later.
 
-Tie the dummy client, IRQ domain and both work items to the MUIC
-device. Register the work before requesting the nested interrupts
-so they are freed first on both teardown paths. Get the IRQ index
-from its domain instead of retaining virtual IRQ numbers across
-devices, checking for a missing irq_data pointer. Use a dedicated
-irq_lock spinlock to serialize pending IRQ flag updates with the
-worker without stalling the shared threaded IRQ behind worker I2C
-and extcon notifier transactions. Check setup errors before arming
-the interrupts.
+Tested on the phone with a 7.2 sdm660-mainline kernel [1], plus
+backports of the power_supply_desc.init callback and devm_kzalloc_obj():
+- With the PM660 input suspended, the battery now discharges. Without
+  the driver it charged at about 390 mA.
+- After an unplug the charger goes offline in about 2.4 s. After a
+  replug it is configured again within about 0.4 s.
+- Unbind/bind, module reloads and probing without VBUS work, with no
+  kernel warnings.
 
-Fixes: 27a28d32b4f2 ("extcon: max77843: Add max77843 MUIC driver")
-Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
----
- drivers/extcon/extcon-max77843.c | 170 ++++++++++++++++++++-------------------
- 1 file changed, 89 insertions(+), 81 deletions(-)
+I used an LLM coding assistant for this series. It found the cause,
+wrote the code and the texts, and ran the checks. I chose the design,
+did the cable tests and reviewed the result.
 
-diff --git a/drivers/extcon/extcon-max77843.c b/drivers/extcon/extcon-max77843.c
-index c16606b..301538e 100644
---- a/drivers/extcon/extcon-max77843.c
-+++ b/drivers/extcon/extcon-max77843.c
-@@ -6,14 +6,18 @@
- // Copyright (C) 2015 Samsung Electronics
- // Author: Jaewon Kim <jaewon02.kim@samsung.com>
- 
-+#include <linux/cleanup.h>
-+#include <linux/devm-helpers.h>
- #include <linux/extcon-provider.h>
- #include <linux/i2c.h>
- #include <linux/interrupt.h>
-+#include <linux/irq.h>
- #include <linux/kernel.h>
- #include <linux/mfd/max77693-common.h>
- #include <linux/mfd/max77843-private.h>
- #include <linux/module.h>
- #include <linux/platform_device.h>
-+#include <linux/spinlock.h>
- #include <linux/workqueue.h>
- 
- #define DELAY_MS_DEFAULT		15000	/* unit: millisecond */
-@@ -32,6 +36,8 @@ struct max77843_muic_info {
- 	struct extcon_dev *edev;
- 
- 	struct mutex mutex;
-+	/* Protects irq_adc and irq_chg between IRQ handler and worker. */
-+	spinlock_t irq_lock;
- 	struct work_struct irq_work;
- 	struct delayed_work wq_detcable;
- 
-@@ -134,10 +140,9 @@ static const unsigned int max77843_extcon_cable[] = {
- struct max77843_muic_irq {
- 	unsigned int irq;
- 	const char *name;
--	unsigned int virq;
- };
- 
--static struct max77843_muic_irq max77843_muic_irqs[] = {
-+static const struct max77843_muic_irq max77843_muic_irqs[] = {
- 	{ MAX77843_MUIC_IRQ_INT1_ADC,		"MUIC-ADC" },
- 	{ MAX77843_MUIC_IRQ_INT1_ADCERROR,	"MUIC-ADC_ERROR" },
- 	{ MAX77843_MUIC_IRQ_INT1_ADC1K,		"MUIC-ADC1K" },
-@@ -628,31 +633,45 @@ static void max77843_muic_irq_work(struct work_struct *work)
- 	struct max77843_muic_info *info = container_of(work,
- 			struct max77843_muic_info, irq_work);
- 	struct max77693_dev *max77843 = info->max77843;
-+	bool irq_adc, irq_chg;
- 	int ret = 0;
- 
- 	mutex_lock(&info->mutex);
- 
-+	scoped_guard(spinlock_irqsave, &info->irq_lock) {
-+		irq_adc = info->irq_adc;
-+		irq_chg = info->irq_chg;
-+		info->irq_adc = false;
-+		info->irq_chg = false;
-+	}
-+
- 	ret = regmap_bulk_read(max77843->regmap_muic,
- 			MAX77843_MUIC_REG_STATUS1, info->status,
- 			MAX77843_MUIC_STATUS_NUM);
- 	if (ret) {
-+		/*
-+		 * Restore pending flags without requeueing to avoid a spin
-+		 * loop on persistent I2C errors; they run on the next IRQ.
-+		 */
-+		scoped_guard(spinlock_irqsave, &info->irq_lock) {
-+			info->irq_adc |= irq_adc;
-+			info->irq_chg |= irq_chg;
-+		}
- 		dev_err(info->dev, "Cannot read STATUS registers\n");
- 		mutex_unlock(&info->mutex);
- 		return;
- 	}
- 
--	if (info->irq_adc) {
-+	if (irq_adc) {
- 		ret = max77843_muic_adc_handler(info);
- 		if (ret)
- 			dev_err(info->dev, "Unknown cable type\n");
--		info->irq_adc = false;
- 	}
- 
--	if (info->irq_chg) {
-+	if (irq_chg) {
- 		ret = max77843_muic_chg_handler(info);
- 		if (ret)
- 			dev_err(info->dev, "Unknown charger type\n");
--		info->irq_chg = false;
- 	}
- 
- 	mutex_unlock(&info->mutex);
-@@ -661,24 +680,27 @@ static void max77843_muic_irq_work(struct work_struct *work)
- static irqreturn_t max77843_muic_irq_handler(int irq, void *data)
- {
- 	struct max77843_muic_info *info = data;
--	int i, irq_type = -1;
-+	struct irq_data *irq_data = irq_get_irq_data(irq);
-+	irq_hw_number_t irq_type;
- 
--	for (i = 0; i < ARRAY_SIZE(max77843_muic_irqs); i++)
--		if (irq == max77843_muic_irqs[i].virq)
--			irq_type = max77843_muic_irqs[i].irq;
-+	if (!irq_data)
-+		return IRQ_NONE;
- 
-+	irq_type = irqd_to_hwirq(irq_data);
- 	switch (irq_type) {
- 	case MAX77843_MUIC_IRQ_INT1_ADC:
- 	case MAX77843_MUIC_IRQ_INT1_ADCERROR:
- 	case MAX77843_MUIC_IRQ_INT1_ADC1K:
--		info->irq_adc = true;
-+		scoped_guard(spinlock_irqsave, &info->irq_lock)
-+			info->irq_adc = true;
- 		break;
- 	case MAX77843_MUIC_IRQ_INT2_CHGTYP:
- 	case MAX77843_MUIC_IRQ_INT2_CHGDETRUN:
- 	case MAX77843_MUIC_IRQ_INT2_DCDTMR:
- 	case MAX77843_MUIC_IRQ_INT2_DXOVP:
- 	case MAX77843_MUIC_IRQ_INT2_VBVOLT:
--		info->irq_chg = true;
-+		scoped_guard(spinlock_irqsave, &info->irq_lock)
-+			info->irq_chg = true;
- 		break;
- 	case MAX77843_MUIC_IRQ_INT3_VBADC:
- 	case MAX77843_MUIC_IRQ_INT3_VDNMON:
-@@ -690,7 +712,7 @@ static irqreturn_t max77843_muic_irq_handler(int irq, void *data)
- 	case MAX77843_MUIC_IRQ_INT3_MRXRDY:
- 		break;
- 	default:
--		dev_err(info->dev, "Cannot recognize IRQ(%d)\n", irq_type);
-+		dev_err(info->dev, "Cannot recognize IRQ(%lu)\n", irq_type);
- 		break;
- 	}
- 
-@@ -769,41 +791,35 @@ static int max77843_muic_set_debounce_time(struct max77843_muic_info *info,
- 	return 0;
- }
- 
--static int max77843_init_muic_regmap(struct max77693_dev *max77843)
-+static int max77843_init_muic_regmap(struct max77843_muic_info *info)
- {
-+	struct max77693_dev *max77843 = info->max77843;
-+	struct device *dev = info->dev;
- 	int ret;
- 
--	max77843->i2c_muic = i2c_new_dummy_device(max77843->i2c->adapter,
--			I2C_ADDR_MUIC);
--	if (IS_ERR(max77843->i2c_muic)) {
--		dev_err(&max77843->i2c->dev,
--				"Cannot allocate I2C device for MUIC\n");
--		return PTR_ERR(max77843->i2c_muic);
--	}
-+	max77843->i2c_muic = devm_i2c_new_dummy_device(dev, max77843->i2c->adapter,
-+						       I2C_ADDR_MUIC);
-+	if (IS_ERR(max77843->i2c_muic))
-+		return dev_err_probe(dev, PTR_ERR(max77843->i2c_muic),
-+				     "Cannot allocate I2C device for MUIC\n");
- 
- 	i2c_set_clientdata(max77843->i2c_muic, max77843);
--
- 	max77843->regmap_muic = devm_regmap_init_i2c(max77843->i2c_muic,
--			&max77843_muic_regmap_config);
--	if (IS_ERR(max77843->regmap_muic)) {
--		ret = PTR_ERR(max77843->regmap_muic);
--		goto err_muic_i2c;
--	}
--
--	ret = regmap_add_irq_chip(max77843->regmap_muic, max77843->irq,
--			IRQF_TRIGGER_LOW | IRQF_ONESHOT | IRQF_SHARED,
--			0, &max77843_muic_irq_chip, &max77843->irq_data_muic);
--	if (ret < 0) {
--		dev_err(&max77843->i2c->dev, "Cannot add MUIC IRQ chip\n");
--		goto err_muic_i2c;
--	}
-+						     &max77843_muic_regmap_config);
-+	if (IS_ERR(max77843->regmap_muic))
-+		return dev_err_probe(dev, PTR_ERR(max77843->regmap_muic),
-+				     "Failed to init MUIC regmap\n");
-+
-+	ret = devm_regmap_add_irq_chip(dev, max77843->regmap_muic,
-+				       max77843->irq,
-+				       IRQF_TRIGGER_LOW | IRQF_ONESHOT |
-+				       IRQF_SHARED, 0,
-+				       &max77843_muic_irq_chip,
-+				       &max77843->irq_data_muic);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Cannot add MUIC IRQ chip\n");
- 
- 	return 0;
--
--err_muic_i2c:
--	i2c_unregister_device(max77843->i2c_muic);
--
--	return ret;
- }
- 
- static int max77843_muic_probe(struct platform_device *pdev)
-@@ -824,13 +840,12 @@ static int max77843_muic_probe(struct platform_device *pdev)
- 
- 	platform_set_drvdata(pdev, info);
- 	mutex_init(&info->mutex);
-+	spin_lock_init(&info->irq_lock);
- 
- 	/* Initialize i2c and regmap */
--	ret = max77843_init_muic_regmap(max77843);
--	if (ret) {
--		dev_err(&pdev->dev, "Failed to init MUIC regmap\n");
-+	ret = max77843_init_muic_regmap(info);
-+	if (ret)
- 		return ret;
--	}
- 
- 	/* Turn off auto detection configuration */
- 	ret = regmap_update_bits(max77843->regmap_muic,
-@@ -838,6 +853,8 @@ static int max77843_muic_probe(struct platform_device *pdev)
- 			MAX77843_MUIC_CONTROL4_USBAUTO_MASK |
- 			MAX77843_MUIC_CONTROL4_FCTAUTO_MASK,
- 			CONTROL4_AUTO_DISABLE);
-+	if (ret)
-+		return ret;
- 
- 	/* Initialize extcon device */
- 	info->edev = devm_extcon_dev_allocate(&pdev->dev,
-@@ -845,17 +862,19 @@ static int max77843_muic_probe(struct platform_device *pdev)
- 	if (IS_ERR(info->edev)) {
- 		dev_err(&pdev->dev, "Failed to allocate memory for extcon\n");
- 		ret = PTR_ERR(info->edev);
--		goto err_muic_irq;
-+		return ret;
- 	}
- 
- 	ret = devm_extcon_dev_register(&pdev->dev, info->edev);
- 	if (ret) {
- 		dev_err(&pdev->dev, "Failed to register extcon device\n");
--		goto err_muic_irq;
-+		return ret;
- 	}
- 
- 	/* Set ADC debounce time */
--	max77843_muic_set_debounce_time(info, MAX77843_DEBOUNCE_TIME_25MS);
-+	ret = max77843_muic_set_debounce_time(info, MAX77843_DEBOUNCE_TIME_25MS);
-+	if (ret)
-+		return ret;
- 
- 	/* Set initial path for UART when JIG is connected to get serial logs */
- 	ret = regmap_bulk_read(max77843->regmap_muic,
-@@ -863,24 +882,34 @@ static int max77843_muic_probe(struct platform_device *pdev)
- 			MAX77843_MUIC_STATUS_NUM);
- 	if (ret) {
- 		dev_err(info->dev, "Cannot read STATUS registers\n");
--		goto err_muic_irq;
-+		return ret;
- 	}
- 	cable_type = max77843_muic_get_cable_type(info, MAX77843_CABLE_GROUP_ADC,
- 					 &attached);
--	if (attached && cable_type == MAX77843_MUIC_ADC_FACTORY_MODE_UART_OFF)
--		max77843_muic_set_path(info, MAX77843_MUIC_CONTROL1_SW_UART,
--				       true, false);
-+	if (attached && cable_type == MAX77843_MUIC_ADC_FACTORY_MODE_UART_OFF) {
-+		ret = max77843_muic_set_path(info, MAX77843_MUIC_CONTROL1_SW_UART,
-+					     true, false);
-+		if (ret)
-+			return ret;
-+	}
- 
- 	/* Check revision number of MUIC device */
- 	ret = regmap_read(max77843->regmap_muic, MAX77843_MUIC_REG_ID, &id);
- 	if (ret < 0) {
- 		dev_err(&pdev->dev, "Failed to read revision number\n");
--		goto err_muic_irq;
-+		return ret;
- 	}
- 	dev_info(info->dev, "MUIC device ID : 0x%x\n", id);
- 
--	/* Support virtual irq domain for max77843 MUIC device */
--	INIT_WORK(&info->irq_work, max77843_muic_irq_work);
-+	/* Free the nested IRQs before draining work and releasing the domain. */
-+	ret = devm_work_autocancel(info->dev, &info->irq_work, max77843_muic_irq_work);
-+	if (ret)
-+		return ret;
-+
-+	ret = devm_delayed_work_autocancel(info->dev, &info->wq_detcable,
-+					   max77843_muic_detect_cable_wq);
-+	if (ret)
-+		return ret;
- 
- 	/* Clear IRQ bits before request IRQs */
- 	ret = regmap_bulk_read(max77843->regmap_muic,
-@@ -888,20 +917,17 @@ static int max77843_muic_probe(struct platform_device *pdev)
- 			MAX77843_MUIC_STATUS_NUM);
- 	if (ret) {
- 		dev_err(&pdev->dev, "Failed to Clear IRQ bits\n");
--		goto err_muic_irq;
-+		return ret;
- 	}
- 
- 	for (i = 0; i < ARRAY_SIZE(max77843_muic_irqs); i++) {
--		struct max77843_muic_irq *muic_irq = &max77843_muic_irqs[i];
--		int virq = 0;
-+		const struct max77843_muic_irq *muic_irq = &max77843_muic_irqs[i];
-+		int virq;
- 
- 		virq = regmap_irq_get_virq(max77843->irq_data_muic,
- 				muic_irq->irq);
--		if (virq <= 0) {
--			ret = -EINVAL;
--			goto err_muic_irq;
--		}
--		muic_irq->virq = virq;
-+		if (virq <= 0)
-+			return virq ?: -EINVAL;
- 
- 		ret = devm_request_threaded_irq(&pdev->dev, virq, NULL,
- 				max77843_muic_irq_handler, IRQF_NO_SUSPEND,
-@@ -910,32 +936,15 @@ static int max77843_muic_probe(struct platform_device *pdev)
- 			dev_err(&pdev->dev,
- 				"Failed to request irq (IRQ: %d, error: %d)\n",
- 				muic_irq->irq, ret);
--			goto err_muic_irq;
-+			return ret;
- 		}
- 	}
- 
- 	/* Detect accessory after completing the initialization of platform */
--	INIT_DELAYED_WORK(&info->wq_detcable, max77843_muic_detect_cable_wq);
- 	queue_delayed_work(system_power_efficient_wq,
- 			&info->wq_detcable, msecs_to_jiffies(DELAY_MS_DEFAULT));
- 
- 	return 0;
--
--err_muic_irq:
--	regmap_del_irq_chip(max77843->irq, max77843->irq_data_muic);
--	i2c_unregister_device(max77843->i2c_muic);
--
--	return ret;
--}
--
--static void max77843_muic_remove(struct platform_device *pdev)
--{
--	struct max77843_muic_info *info = platform_get_drvdata(pdev);
--	struct max77693_dev *max77843 = info->max77843;
--
--	cancel_work_sync(&info->irq_work);
--	regmap_del_irq_chip(max77843->irq, max77843->irq_data_muic);
--	i2c_unregister_device(max77843->i2c_muic);
- }
- 
- static const struct platform_device_id max77843_muic_id[] = {
-@@ -956,7 +965,6 @@ static struct platform_driver max77843_muic_driver = {
- 		.of_match_table = of_max77843_muic_dt_match,
- 	},
- 	.probe		= max77843_muic_probe,
--	.remove		= max77843_muic_remove,
- 	.id_table	= max77843_muic_id,
- };
- 
+[1] https://github.com/sdm660-mainline/linux
 
+Changes in v4:
+- Patch 2: fix races between status reads, the retry work and probe
+  (Sashiko); read the battery info in an init callback (Sebastian); use
+  guard() and devm_kzalloc_obj() (Sebastian, Markus).
+- Rebase onto sre/for-next.
+- Link to v3: https://lore.kernel.org/r/20261114112155.85068-1-thenguyen1024@gmail.com
+
+Changes in v3:
+- Patch 2: set the retry deadline and queue the work under a spinlock
+  (Sashiko).
+- Drop the Assisted-by tags; the tool use is described above.
+- Link to v2: https://lore.kernel.org/r/20261021082841.79147-1-thenguyen1024@gmail.com
+
+Changes in v2:
+- Patch 1: drop monitored-battery from properties (Krzysztof) and add
+  his Reviewed-by.
+- Link to v1: https://lore.kernel.org/r/20261011072135.12757-1-thenguyen1024@gmail.com
+
+Adrian Nguyen (2):
+  dt-bindings: power: supply: Add Qualcomm SMB1351 charger
+  power: supply: Add Qualcomm SMB1351 charger driver
+
+ .../bindings/power/supply/qcom,smb1351.yaml   |  69 +++
+ drivers/power/supply/Kconfig                  |  14 +
+ drivers/power/supply/Makefile                 |   1 +
+ drivers/power/supply/qcom_smb1351.c           | 476 ++++++++++++++++++
+ 4 files changed, 560 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/power/supply/qcom,smb1351.yaml
+ create mode 100644 drivers/power/supply/qcom_smb1351.c
+
+
+base-commit: 0573359ca7a313cfe272982d817e128af914aac5
 -- 
-2.98.0
-
+2.43.0
 
