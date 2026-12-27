@@ -1,91 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798409463;
-	b=z7KxfESOE0IVGVLCGob8rmWP28MZHwWRdTSpSvQ0IszzofHBO9/SEVSUhTNfKxY8yu9D
-	 nHjQ8SYanY5IxwrciTHCswZ2xiBT+EuCmogR9U5yYiPHLF0eYI6DpgN9nThOwxqADCwDr
-	 yTH9qCo+kIhzxd0RwGsoHYXdumRU90Io0IynvfyEuxvoSPyQlZgJ+SP7xgoH8/jiWEydr
-	 EJB4qoYctSRtOLh0kVBqYYR0y5N6CbaeZrlgQdyZbdjNweaQgc11zqiQIn0pnbI6QnI7P
-	 7rPPwrWbpSlzb6Mf0gs9yKns+vxBYLHUKbaVdVhjqmgKrM4iC49mW6Y/rVl+okkWOoA==
+	t=1798412732;
+	b=IWHvg0Uj0t66ph0TuEU7eyIYGZSawlTWDQDW6KDT5G2O6bb2xx1PFg+3aNUNvRGZ16Ys
+	 ulgcl4jKvwY2vbHdWBb5lXPNA9HLQDqN7etW8EKAq/fLfnF+nWbzZ1feNi3hDu4ahCRyj
+	 4oOqv6QXT4MssGLNI7Azy25Pj38exxtndoj3LHKXnTNHDIlghySNU0CVHKdBLZ2zzohVJ
+	 cSxAJ9K49M5EsKaacAapJ18HqkA6jAaWMkxEmS1EJSrU/NnMNLkTl+1nBBCueVNpzv8rw
+	 hBaNQqtAOXon1B4zk3DufREjU/BEM//ma1c1nIsDbV5tNqjm08xoUj1NJeAt60LOcjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798409463;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=obeo2jr7x+PY6HSMSNW8GvfR2VRFwAtIv0ww0LFN9AU=;
-	b=FOaFvx+WqYqgVSyZlTZ6bbAymeoZniNiangFFdtIxKqznjCFnvSTqVK/xiy4eDyqkxSd
-	 +9zwkz/020W9acl4BtjX9A37ZHSLZeFYW7eHCDSUcyD/capFAYlNRSmAI2tGpiyJ1BeLA
-	 o4/f0xhpr37qxBM6O6gjEsSVs9mZjLdMObfz2q5PW6G/njY8RI7JFcBQ6hxSOHa8GY1Eq
-	 ZAPKfppkIAviG9g9+xcgLuylH9FB+ukqx3jj8nYP3iQardEdRMD2Ps9+aJdN6/0YzrBY5
-	 wk4V+5P99I8TJQKiUTPsW26iYYaMKYuM7N8QwQvrFSW5i0wj0yt9JZmUsf+y92/fbIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798412732;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=UNwpFAINjsJJKH3iBQ/nFx0vWX7NL8MgXmhycjJaGsU=;
+	b=1eUojIdoeFfZCq4vOCzmU3VFzTuca7w9Bw5c/2oIC4cZdlsfr7YSztfbApW7DiAj5GVi
+	 kLrKbEjQynmt7s0SeU699rjT67tjuz/adtvkh0YbX3pH2xP6OM5FmgZUo0ZDtAM9LpLXS
+	 EwLVztDim4oe+iywzFp12Dh3Ai8bQqhvOVqKIJ6QWKYJdEgb8Iu91vEKcmEtRfzqzFOD4
+	 72MNhhkOmMsJEFd289HOYJzNrKibKgl3brjUa1G/YKkrO4khsmCZJHg41duPEVJDM2ieT
+	 5CG1kY+jTutfL2eA8Wk+kDTRz0SSQ7oQ30sk/9ccrOTzC95l0vSY+wKEiJMHhT7IZ9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VUEFjHBD;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EhcVM+fD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDE0D606A31F
-	for <linux-pm@vger.kernel.org>; Sun, 27 Dec 2026 22:11:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDE0D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 845C3606A31F;
+	Sun, 27 Dec 2026 23:05:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VUEFjHBD
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38adbe81e8dso5878614eec.1
-        for <linux-pm@vger.kernel.org>; Sun, 27 Dec 2026 14:11:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798409462; x=1799014262; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=obeo2jr7x+PY6HSMSNW8GvfR2VRFwAtIv0ww0LFN9AU=;
-        b=VUEFjHBDqyZ/CPJLSid+iN9fRDAGJal9V/wW7Ge/3m5FzwIRANcX4RPEuaXjl6J9ot
-         Qmmm1FqCTO0IDNFlblL04bRPNisf5Nr/CbgoMbHWqxEqwMKVqm0FuMlc4Rza9UY/amAr
-         mlauojFPMtWb4LBzJRBC5HsUZ08oS4ZBBf4hivpDheKhDD92aC6RTUIBrynwwlzjaahd
-         SDH8bE4l6eeOJdPQEij7nMyl8sUqLFpw5Wt0pr9ekSc2Lv0ZOY9QBDP7t12/XqvatdLw
-         Y0kdB9ktyI5t7NnIF35bSmsbWp//fK1BRdhBfUvO1J7jy/u/EG4VML/exs8jmF4E9yPW
-         v8rA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798409462; x=1799014262;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=obeo2jr7x+PY6HSMSNW8GvfR2VRFwAtIv0ww0LFN9AU=;
-        b=BehLGgVFP869MIDU2AaDG4NL2eyjR8L68B8OHfnHxtTtU35zvvM9Hmy55y7UGPTKqu
-         ii35cEMy7mPgmQVqMj4J5xy454lzjf8xrPZMUVBpAx7th0Hz11wRSe5ozX5JsXOWCbn0
-         wuKZc9W+L5rH6s0wpFaw0Q2DUUjVr4zA6fJYUFTmc+osYGUOeaGP7G1mILfF43U1ZUpB
-         YeaC87932aJmj/kzVHf0du2mLE2isPccjHa5YeRy2Q+3wEmGkuhIrlXxqqlqxgJ5jeJx
-         Wg9/gMlvwjrcMEtvFsgwGPLkBgpdkB3wssJOoDCy8byQu8XGok72KIeS11+W5Mz/isOC
-         0i/w==
-X-Gm-Message-State: AB4q+uFeC6bhUN87CXsF3rTgTXYYRDTkvuiErpD78C0vGI1aet0an4zb
-	5qk0r/wgNZfwNjB1NsQ0JjSjDU8STplep2tn3iKqapb2q+QIJQNzTe05
-X-Gm-Gg: AZFdTZf/BXABX6z/WCW7daJ9tRWLnk/b2BXqTM20ukDE38lfT3O3OZ4V8shouU9TD/Y
-	vIbJVm3bNMryjpBXOshsljE1qP/k6PY1bNXb4dCip7l4/Z4p4lJ3BHZes40DqnqNaNmt+CzsbxJ
-	DhtrqtKBZc3J1cXAa+oKIfYebIuPNG0lzw546tAV3HeKOvey7d0o4V5AZyTyH0q9sIbSkWboOKh
-	LM8tsBix0RhK5bWsPI49GjFA6CEOzF1ih4L8lI0jmZQNXtJL+92vfwivNJgAVXSzgEZv6FVcJlo
-	Q+sXtnZr33BHCCfr8zQvNdDZKxqFW1q5bRA+KcoXzBCap0mmiNSZzA9kFMDPxWhFefWt6j+rm2T
-	ohnaqnW61vyIr+y8x11J7HeGtfUEXyRc39qiYvooMl8PwZsyqMbphg4iZBMQxFXPIWM1l+IujRt
-	JP1iijMnDh1fbdZ7jNtgqFmrITlMkgv8Yw53R85DNFyiRgt5BElJy/xcfLfCOWhhcrOES1kKA0Z
-	q9sL+rtQ8A5cR5gCMC62ID/O/2D5jNI4HtfNYuciJcY8c/UPKujnVXN1jr9Wv9IK+BcW/R9VIW2
-	BLMTQIP48LbCxDv6kYr5VKFQG7C1xDf3UF1/A2dm/y7HYi0oz4VidFbLXcJu62TgRZ6duM6AkT1
-	TJQKbdQdVaIoitcrLb18V1vcq0Ouowg==
-X-Received: by 2002:a05:7300:fe0b:b0:387:47d9:aa0e with SMTP id 5a478bee46e88-38b27880f0dmr25442504eec.31.1798409461682;
-        Sun, 27 Dec 2026 14:11:01 -0800 (PST)
-Received: from tofu.. ([2407:8700:0:53ab:228a:43c4:3cad:b7aa])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24cecsm20925581eec.10.2026.12.27.14.10.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 14:11:01 -0800 (PST)
-From: Alan Almeida <alan241093@gmail.com>
-To: Sebastian Reichel <sre@kernel.org>,
-	Matti Vaittinen <mazziesaccount@gmail.com>,
-	Andreas Kemnade <andreas@kemnade.info>
-Cc: linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] power: supply: bd71815: Report temperature in tenths of a degree
-Date: Mon, 28 Dec 2026 03:40:39 +0530
-Message-ID: <20261227221039.860975-1-alan241093@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EhcVM+fD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45F111F000DA;
+	Sun, 27 Dec 2026 23:05:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798412732;
+	bh=UNwpFAINjsJJKH3iBQ/nFx0vWX7NL8MgXmhycjJaGsU=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=EhcVM+fDIpK0o9HKPalJuPTz9Z5spCdngSwlwPBVW7WRp7q5w98a/dCxfuMme24QN
+	 FeP8equB1FBqZSNYGOwyvZchivOLLgmRQjI4iqAdtW6Oeg+Dq96FHECZIHvJLkGxGL
+	 ndyOvSEPIQopmHpOPYVHRBfDjHJc07vR8aoyqseyQhQiqCMUsicfRy1ahlGKYqkAkR
+	 1AwbkkTxykJtEmUnpu6iJvDotrJygts+FTNwyYNefYZejfU/E8W/iIAUmnjhB1Oqc6
+	 u1VfnIHpX18eQcajBTWhAAR4NirIfG1QhUHFfkn/qH+HEWwdt7hgUCJRH0pr0M90+w
+	 ax4K48uMFZHNA==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 1D0864172D7A;
+	Sun, 27 Dec 2026 23:05:30 +0000 (GMT)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -95,49 +52,72 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH RFC 29/48] ASoC: codecs: msm8916-wcd-analog: Support
+ devices created by the PMIC driver
+From: Mark Brown <broonie@kernel.org>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Bjorn Andersson <andersson@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>, 
+ Konrad Dybcio <konradybcio@kernel.org>, 
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
+ Thara Gopinath <thara.gopinath@gmail.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, 
+ Linus Walleij <linusw@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Sebastian Reichel <sre@kernel.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Wim Van Sebroeck <wim@linux-watchdog.org>, 
+ Guenter Roeck <linux@roeck-us.net>, Nam Tran <trannamatk@gmail.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org, 
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org, 
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, 
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
+ linux-sound@vger.kernel.org
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-29-b3488aad9392@oss.qualcomm.com>
+References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
+ <20261227-b4-spmi-pmic-flat-v1-29-b3488aad9392@oss.qualcomm.com>
+Date: Sun, 27 Dec 2026 23:05:17 +0000
+Message-Id: <179841271702.962067.18028455594280198806.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=549; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=4XrK1qElzPO17pXBb4DISALGgiufHv/6zDcSxH1VbR8=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLINZ+7MTnx8h03h2P3U+1U7XkyqLt80+f3xufwL9kk8V
+ BG5kWDf11HKwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJNAcz/PdM7QhUmcR5Yn78
+ 9FOZb45/W/NKoMMsoZXljZ64xnej6COMDL860su4XKV8/sx5lW912fXPtoqFy+Z0Ki6Z1WF7cL+
+ qJDcA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-The power supply class expects temperatures in tenths of a degree
-Celsius. bd71815_get_temp() returns whole degrees, so a battery at 29 C
-is reported to user space as 2.9 C. bd71828_get_temp() already uses the
-right unit.
+On Sun, 27 Dec 2026 05:55:33 +0200, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com> wrote:
+> The driver gets the initial register values from the OF match data. This
+> prevents it from being used if the codec is instantiated by the PMIC
+> driver, as such a device has no compatible property.
+> 
+> Use the helper which supports both cases and add a platform device ID
+> table, so that the driver can be matched and loaded for such devices.
+> 
+> [...]
 
-On a Kindle (8th generation) with a BD71815, running the vendor 3.10
-kernel, BD71815_REG_VM_BTMP reads 0xab. 200 - 0xab is 29, which matches
-the 29 to 30 C that kernel reports.
+Acked-by: Mark Brown <broonie@kernel.org>
 
-Until commit c15f0eabec5a ("power: supply: bd71815: Fix temperature
-reading") the value never reached the caller, so the unit did not matter.
-
-The wrong unit is also described in the notes of a BD71815 mainline port
-(see Link). The fix and this changelog were written with Claude Code (an
-AI coding assistant). Compile tested only; the register value above was
-read from hardware.
-
-Link: https://github.com/AndreiVladescu/Kindle8-Linux-Kernel-7-porting-DIY-SBC/blob/HEAD/docs/battery.md
-Fixes: 5bff79dad20a ("power: supply: Add bd718(15/28/78) charger driver")
-Fixes: c15f0eabec5a ("power: supply: bd71815: Fix temperature reading")
-Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
-Signed-off-by: Alan Almeida <alan241093@gmail.com>
----
- drivers/power/supply/bd71828-power.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/power/supply/bd71828-power.c b/drivers/power/supply/bd71828-power.c
-index cb8e3f5a7..c0ac3609b 100644
---- a/drivers/power/supply/bd71828-power.c
-+++ b/drivers/power/supply/bd71828-power.c
-@@ -230,7 +230,7 @@ static int bd71815_get_temp(struct bd71828_power *pwr, int *temp)
- 		return -ENODATA;
- 	}
- 
--	*temp = 200 - t;
-+	*temp = (200 - t) * 10;
- 
- 	return 0;
- }
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
-2.43.0
-
+Mark Brown <broonie@kernel.org>
