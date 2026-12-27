@@ -1,53 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798380062;
-	b=lzhIS7uCE+RqpLXbjDBHr6HUOtpAUM4Om/oiJL91mozT797HxVOl7BkTGqC5+5k/QZ7c
-	 L6zlpgM95yv99TyzlpRkCnHT7JOR7mP4EW1lXmoUwlDxxKN+HASGQd626qa2+vleU6tt7
-	 OaUZx7tHYsj14DWLWrrda4kZEMKUvRpLV42FImCBhjGdF2GpCJVbuIBITZ1cyBZymJRji
-	 ozIOJLTlSmLsDdA0j5/diUbYfHicZ0OoyXtB7ZUIROkEQyqXDw4E1TTpHV7NdY5IQII+H
-	 5ugAVH5ZRKm+yeWOdAMyb8SetvoKT3b19389qKi837MKLgu67d9D0xK9GJfzV5p48qg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798380062;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Bi4nOyxZ2JYgQdbw/VRZNXQ74AM9nig1QgGQsml2Sv4=;
-	b=N5guy+aVUY/2QlNRh2MmqkZIiAf5wF4ADgv6OzQ6Uz7KK3RPMCycJbWp3/KvNonqHsVP
-	 TFdU+1slPWuzDeykyxdB3XA8+iQZTYHB4053UfFvjkpy6m8MWdm1nYDiqHI1SxLW5X4om
-	 UU2IzsRYn8RrU3861hlbqW4LSjpAGzA47LnBrmFp1siHAjAfcqhkPrIoBy/QoNf7DlsXs
-	 sgXpJ98F7m9mvlic38RDVi4ehCb67Z4E9r4KdD/Ijm6jiiibZiR+vip//DHNL0P7IJYZY
-	 5KnORfhO1OLv7MLwCKGnaD3uvxNt+SyLne/WDweN5NfIjSgzFpGs26rb9OP9p5MD7SA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DidoIJl6;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798383396;
+	b=bjt12JxDtgxIuXT1M7qgdPscrQY6Y3AMwJAJmAKWGm7K2wgGcnK8VdH5sw+aKLGrkRVS
+	 tQx7Ze3yYHXvRR5I8oYXPP91xpGnhbRTjY3uls+1NYDj9VECDUMv24E+soVGOUDTqkN6b
+	 QGR3rFwwDPdJdlHS6zk34HOHCbTLHQHt2ZzNNjxWhWkt1nU5b0593hKQZK3YhC3yc5DMw
+	 M6hE73aJysLEPiWEPfHZNHkJ08Mu/+5804Ju09kQqS8mDBJmOI+0hMv3q1qL7dG5Ls4x6
+	 1VoNAETLo2L0KHCzaPtjfYhVyogEOockBaB666v/bFHR3ZfNl1shdJQYX41pqHGEzgw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798383396;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=I++U3sxX+YkfNcNKJZLOirlEYQQEumlSDzufYbb8bjA=;
+	b=bstlhTjv44/8aHXhnHpNN+zEwSH0ujAEOXV8JLGnY40gmLPCU2/l6GMuJKfFe+1qlMxI
+	 OF54jqyHcbLqjpKRr2pVze47X6qnxgBP+e5hAi2HpiKm/DQZc5IGPdNHbQFWRhVIfcyX3
+	 Sfk2zMusfQjo4PjpSBaNRt2igyrL0U3cWOXyGGFKObgPCfW4WMnDXjw/yqPe6IYr/C94X
+	 0DxQuuhIHnQ4/0qEoABPe0UoYkRYTF0RYtB3981srR1S5wvBHhPzZZwH5VwXOCklNNxh+
+	 pMPUuBWGb+/vGOYA+YfpAuQsT29y3C2FcbqnbkSebdlRgQPAltAz+3mGu/xFIttMuug==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kUEhg5fS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2975E606A326;
-	Sun, 27 Dec 2026 14:01:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 699EC606A31A
+	for <linux-pm@vger.kernel.org>; Sun, 27 Dec 2026 14:56:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DidoIJl6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 877D11F000D9;
-	Sun, 27 Dec 2026 14:01:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kUEhg5fS
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798383396;
+	b=ZrgqN7i11pm37+oBG6eTSAOgiyiy8jjC6uZNs6cSXyDTZV6aPyyfVQySdSgdTtdM3O0G
+	 E2v5bAEdTuPiSsUq32ZjRHX2D8Q+D99pQBtCgTbfKyMlPzoOKY2R9x+iJI+zx/sBgj94N
+	 zduuNmmlhE/bOAYNQ6PL344IalusesrXB1w8kN7jo+znovwFYwJfHtYVav3JdycYr90Jt
+	 nJzdoB2fL8O0HfgwADv31Obbv7ijv9y156x+x/GzAYuFHG3liq6YxDUWX2de5E9Vbkt9W
+	 Z2l4NvLpjL45UuruEzw31KYSXYbqfNtknzKCQv4094hCcnTJ8QG36x+1emcLaR4vc8Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798383396;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=I++U3sxX+YkfNcNKJZLOirlEYQQEumlSDzufYbb8bjA=;
+	b=SC1X2YM4xOvtgJodGsYB/hE/Ux8rRM3e2LdI+gLRF2mnsPPqVzO4BD4wyNqY4feK7OF5
+	 QcC+gJ1UqwRj/nvHmWK4XI6ktnPxhr6dbXOjdgOB6y4+G5+Uzi8GuT/xQ+Ch2q0OArOZw
+	 Dgr8g1YBChoptKCYe4aQYZWmEJk5SA6w1Reaxw+ATvbN6Ob2KcIrr3gjHrjOhfhpkHamr
+	 7COJ+t0H0vE3wvIGg7SEKffWR3bN15tKI99GZ9QI9kfbFW7akQDnomnhuUTTaaZbFJiCX
+	 LtMMgDM5l2Ai5o93R+RzX4tdJGe1pCxdhq4aLm+IS7qinMtksLIQF8uELUJgGReFycQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7CB821F000DA;
+	Sun, 27 Dec 2026 14:56:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798380062;
-	bh=Bi4nOyxZ2JYgQdbw/VRZNXQ74AM9nig1QgGQsml2Sv4=;
-	h=From:To:Cc:Subject:Date;
-	b=DidoIJl6DNZ486c5uO8hatY3rI3ZXaDL/1SEi1xlQqISmH1bBN45nHnzLMHuNC6cR
-	 edMewUGp0fE62wGQsdyxNLidGqTwKxPZUYsNBMmn63nGc9LARoWi7zX+1IzSWbC7og
-	 PmtK0YU+VkbalDj2AK4Xn8FqUb7xkEuT8PDQtArQ/ZG6uZvl9mloF/oMi+eZNbDSiv
-	 TYnhrwvBrzrLCVucvG/U5Wmj/ZhTY27kyVLxWKDg8nJCKAEJjvem89C9B5Yak+2R8h
-	 qAEIpGrkIYFmFsluKPQU63jvvytkJ0hxzsl9Kjl8pHBFj+VGXCPfpXjXmVxMJ++E+q
-	 kgVmw6+Ln7fiw==
-From: Sasha Levin <sashal@kernel.org>
-To: Sebastian Reichel <sre@kernel.org>
-Cc: linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Daniel Mack <daniel@zonque.org>
-Subject: [PATCH] power: supply: ds2760: keep the supply name in the device info
-Date: Sun, 27 Dec 2026 09:01:00 -0500
-Message-ID: <20261227140100.3384906-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	s=k20260515; t=1798383396;
+	bh=I++U3sxX+YkfNcNKJZLOirlEYQQEumlSDzufYbb8bjA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=kUEhg5fSwgvVG4sUTenGF4iMh/p0DyWmwr//di8TNHlX1Pl9EV2+Fx9HifCPc4DFZ
+	 5tfSyG/JM0tHc7+3e65nJaVII4+GEqO28WtMSHSPvJxeutVb25cgZyVPlATpNWBYYb
+	 IoUKcwZzcM5MhhLaRMcHvpNLS2w4l/eDKj8rJT9gWhNuIdcfhBIOg57cxEddsh97M0
+	 uRFccIRk9adWUQ72TgbuQEayzkF6mwvItbMEUI+MgyyXCmW73s5rzKaod95IhD5Mzo
+	 2LJBa7LzUNmdtZp92NflXtGLo5gR+Qay6v2LHcenJW/6yxXHNX0NlNqCiBXYflZP/q
+	 1M3ulA4arcMcw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 07AD1580ED;
+	Sun, 27 Dec 2026 14:56:35 +0000 (UTC)
+From: Peter Favrholdt via B4 Relay <devnull+linux.how.dk@kernel.org>
+Date: Sun, 27 Dec 2026 15:56:35 +0100
+Subject: [PATCH] arm64: hibernate: clean and invalidate pages to PoC across
+ snapshot and restore
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -57,90 +83,163 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261227-arm64-hibernate-poc-v1-1-244055d0b6b0@how.dk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrDtgJm2kvUpxkaSjjmCUiS2Ce
+ HfTdvkW/++QWYUzPKodlD+SZU4F5lJBHHzqGeVVDFSTM0QNep3cFQcJrMmvjMscsaE6OOusvd0
+ NlHJR7mT7XZ/t3/kdRo7rdwXHcQIpJ5JAdwAAAA==
+X-Change-ID: 20261227-arm64-hibernate-poc-720b63633591
+To: Catalin Marinas <catalin.marinas@arm.com>, 
+ Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Len Brown <lenb@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org, 
+ linux-pm@vger.kernel.org, James Morse <james.morse@arm.com>, 
+ Peter Favrholdt <linux@how.dk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798383394; l=4981;
+ i=linux@how.dk; s=20261224; h=from:subject:message-id;
+ bh=xqfWxk5mndqKYhNlQL8yQFkgRtFENJ7nzL5CE6DcdQ4=;
+ b=gp9HHrucZhyOJp1yJhKsqa7xPgJJz66xahdUEDs5PEBEAyDpCxUXz6igDZb61hA70AMuOpwP0
+ m+OzDkq7Cb3DFKt3hco3QVLEffjubE1TdrhgVWYoqzes/XM20dLZV/h
+X-Developer-Key: i=linux@how.dk; a=ed25519;
+ pk=cbkfs6tFdODedO7bUx/BY9J8nSjRKU9ajNzIcwblsC8=
+X-Endpoint-Received: by B4 Relay for linux@how.dk/20261224 with
+ auth_id=1987
+X-Original-From: Peter Favrholdt <linux@how.dk>
+Reply-To: linux@how.dk
+Content-Transfer-Encoding: 7bit
 
-The battery of a ds2760 reports garbage or an empty string as
-POWER_SUPPLY_NAME in its uevents and in its uevent file, and building
-such a uevent can crash the kernel:
+From: Peter Favrholdt <linux@how.dk>
 
-  BUG: KASAN: vmalloc-out-of-bounds in string+0x22d/0x290
-  Read of size 1 at addr ffa000000119fc70 by task kworker/1:1/86
-  Workqueue: events power_supply_changed_work
-  Call Trace:
-   string+0x22d/0x290
-   vsnprintf+0x73d/0xc70
-   add_uevent_var+0x10a/0x2d0
-   power_supply_uevent+0x81/0x340
-   dev_uevent+0x338/0x400
-   kobject_uevent_env+0x354/0x450
-   power_supply_changed_work+0x10b/0x280
-  BUG: unable to handle page fault for address: ffa000000119fc70
+On arm64, pages allocated by drivers and mapped as Normal Non-Cacheable
+(MT_NORMAL_NC / pgprot_writecombine) or accessed by non-coherent DMA
+remain mapped as Normal Cacheable (MT_NORMAL) in the kernel linear map.
 
-w1_ds2760_add_slave() formats the name into an array on its stack and
-stores the address in the power supply description. The power supply
-core keeps the description and reads the name through it for every
-uevent and every lookup by name, long after the function has returned.
-The crash needs a slave that was attached by a process which has exited
-since, such as a write to w1_master_add or the modprobe of this driver:
-its stack can be unmapped by then.
+This causes two cache-aliasing hazards across hibernation:
 
-Move the array into struct ds2760_device_info, which is freed only after
-the power supply is unregistered.
+1. During snapshot creation, safe_copy_page() reads pages through the
+   MT_NORMAL linear map, which can hit stale speculative cache lines
+   instead of recent non-cacheable or device writes in DRAM.
+2. During image restore, swsusp_arch_suspend_exit() copies pages through
+   the linear map and only cleans them to the Point of Unification (dc
+   cvau), leaving restored data above the Point of Coherence (PoC) and
+   leaving valid cacheable lines allocated in D-cache over MT_NORMAL_NC
+   buffers.
 
-Found while analysing a report from slockdep, a static lock-order checker.
+Add a flush_dcache_hibernate_page() hook implemented on arm64 via
+dcache_clean_inval_poc() before safe_copy_page() reads each page, and
+use dc civac + dsb sy in swsusp_arch_suspend_exit() so every restored
+page is cleaned and invalidated to PoC.
 
-Fixes: bf4973553737 ("power: supply: ds2760_battery: merge ds2760 supply driver with its w1 slave companion")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Peter Favrholdt <linux@how.dk>
 ---
+ arch/arm64/include/asm/cacheflush.h |  8 ++++++++
+ arch/arm64/kernel/hibernate-asm.S   | 17 +++++++++++------
+ include/linux/cacheflush.h          |  6 ++++++
+ kernel/power/snapshot.c             |  1 +
+ 4 files changed, 26 insertions(+), 6 deletions(-)
 
- drivers/power/supply/ds2760_battery.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+diff --git a/arch/arm64/include/asm/cacheflush.h b/arch/arm64/include/asm/cacheflush.h
+index 382b4ac373..6132309a3a 100644
+--- a/arch/arm64/include/asm/cacheflush.h
++++ b/arch/arm64/include/asm/cacheflush.h
+@@ -141,6 +141,14 @@ static __always_inline void icache_inval_all_pou(void)
+ 	dsb(ish);
+ }
+ 
++static inline void flush_dcache_hibernate_page(void *addr)
++{
++	dcache_clean_inval_poc((unsigned long)addr,
++			       (unsigned long)addr + PAGE_SIZE);
++}
++
++#define flush_dcache_hibernate_page flush_dcache_hibernate_page
++
+ #include <asm-generic/cacheflush.h>
+ 
+ #endif /* __ASM_CACHEFLUSH_H */
+diff --git a/arch/arm64/kernel/hibernate-asm.S b/arch/arm64/kernel/hibernate-asm.S
+index ef8c0b926d..00e13bf18e 100644
+--- a/arch/arm64/kernel/hibernate-asm.S
++++ b/arch/arm64/kernel/hibernate-asm.S
+@@ -37,8 +37,9 @@
+  * All of memory gets written to, including code. We need to clean the kernel
+  * text to the Point of Coherence (PoC) before secondary cores can be booted.
+  * Because the kernel modules and executable pages mapped to user space are
+- * also written as data, we clean all pages we touch to the Point of
+- * Unification (PoU).
++ * also written as data, and non-cacheable DMA/driver allocations remain mapped
++ * as Normal Cacheable in the linear map, we clean and invalidate all pages we
++ * touch to the Point of Coherence (PoC).
+  *
+  * x0: physical address of temporary page tables
+  * x1: physical address of swapper page tables
+@@ -70,19 +71,23 @@ SYM_TYPED_FUNC_START(swsusp_arch_suspend_exit)
+ 	copy_page	x0, x1, x2, x3, x4, x5, x6, x7, x8, x9
+ 
+ 	add	x1, x10, #PAGE_SIZE
+-	/* Clean the copied page to PoU - based on caches_clean_inval_pou() */
++	/*
++	 * Clean and invalidate the copied page to PoC so non-cacheable DMA and
++	 * driver mappings (MT_NORMAL_NC) see restored data in DRAM without
++	 * stale or dirty linear-map cache aliases.
++	 */
+ 	raw_dcache_line_size x2, x3
+ 	sub	x3, x2, #1
+ 	bic	x4, x10, x3
+-2:	/* clean D line / unified line */
+-alternative_insn "dc cvau, x4",  "dc civac, x4",  ARM64_WORKAROUND_CLEAN_CACHE
++2:	/* clean & invalidate D line / unified line to PoC */
++	dc	civac, x4
+ 	add	x4, x4, x2
+ 	cmp	x4, x1
+ 	b.lo	2b
+ 
+ 	ldr	x19, [x19, #HIBERN_PBE_NEXT]
+ 	cbnz	x19, 1b
+-	dsb	ish		/* wait for PoU cleaning to finish */
++	dsb	sy		/* wait for PoC cleaning to finish */
+ 
+ 	/* switch to the restored kernels page tables */
+ 	break_before_make_ttbr_switch	x25, x21, x6, x8
+diff --git a/include/linux/cacheflush.h b/include/linux/cacheflush.h
+index 55f297b2c2..2c5c511631 100644
+--- a/include/linux/cacheflush.h
++++ b/include/linux/cacheflush.h
+@@ -26,4 +26,10 @@ static inline void flush_icache_pages(struct vm_area_struct *vma,
+ 
+ #define flush_icache_page(vma, page)	flush_icache_pages(vma, page, 1)
+ 
++#ifndef flush_dcache_hibernate_page
++static inline void flush_dcache_hibernate_page(void *addr)
++{
++}
++#endif
++
+ #endif /* _LINUX_CACHEFLUSH_H */
+diff --git a/kernel/power/snapshot.c b/kernel/power/snapshot.c
+index 69e526319f..66bd534e6d 100644
+--- a/kernel/power/snapshot.c
++++ b/kernel/power/snapshot.c
+@@ -1445,6 +1445,7 @@ static int safe_copy_page(void *dst, struct page *s_page, bool *zeros_only)
+ 	err = hibernate_map_page(s_page);
+ 	if (err)
+ 		return err;
++	flush_dcache_hibernate_page(page_address(s_page));
+ 	*zeros_only = do_copy_page(dst, page_address(s_page));
+ 	return hibernate_unmap_page(s_page);
+ }
 
-diff --git a/drivers/power/supply/ds2760_battery.c b/drivers/power/supply/ds2760_battery.c
-index 142c7492c3c22..ec824baa0e194 100644
---- a/drivers/power/supply/ds2760_battery.c
-+++ b/drivers/power/supply/ds2760_battery.c
-@@ -110,6 +110,7 @@ struct ds2760_device_info {
- 	int full_counter;
- 	struct power_supply *bat;
- 	struct power_supply_desc bat_desc;
-+	char name[32];
- 	struct workqueue_struct *monitor_wqueue;
- 	struct delayed_work monitor_work;
- 	struct notifier_block pm_notifier;
-@@ -627,7 +628,6 @@ static int w1_ds2760_add_slave(struct w1_slave *sl)
- 	struct ds2760_device_info *di;
- 	struct device *dev = &sl->dev;
- 	int retval = 0;
--	char name[32];
- 	char status;
- 
- 	di = devm_kzalloc(dev, sizeof(*di), GFP_KERNEL);
-@@ -636,10 +636,10 @@ static int w1_ds2760_add_slave(struct w1_slave *sl)
- 		goto di_alloc_failed;
- 	}
- 
--	snprintf(name, sizeof(name), "ds2760-battery.%d", dev->id);
-+	snprintf(di->name, sizeof(di->name), "ds2760-battery.%d", dev->id);
- 
- 	di->dev				= dev;
--	di->bat_desc.name		= name;
-+	di->bat_desc.name		= di->name;
- 	di->bat_desc.type		= POWER_SUPPLY_TYPE_BATTERY;
- 	di->bat_desc.properties		= ds2760_battery_props;
- 	di->bat_desc.num_properties	= ARRAY_SIZE(ds2760_battery_props);
-@@ -700,7 +700,7 @@ static int w1_ds2760_add_slave(struct w1_slave *sl)
- 	}
- 
- 	INIT_DELAYED_WORK(&di->monitor_work, ds2760_battery_work);
--	di->monitor_wqueue = alloc_ordered_workqueue(name, WQ_MEM_RECLAIM);
-+	di->monitor_wqueue = alloc_ordered_workqueue(di->name, WQ_MEM_RECLAIM);
- 	if (!di->monitor_wqueue) {
- 		retval = -ESRCH;
- 		goto workqueue_failed;
+---
+base-commit: 47c288728a64eb14e1a8f739bcb6309dcb0173e7
+change-id: 20261227-arm64-hibernate-poc-720b63633591
 
-base-commit: ae66bd41b86fd8f69950054d5de8c721550161da
--- 
-2.53.0
+Best regards,
+--  
+Peter Favrholdt <linux@how.dk>
+
 
