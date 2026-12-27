@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798343795;
-	b=rzm6ZSggW1HBD0MF2K5dhwhFAiP805hPRvcTkMUu9WgR/uYMZLfg6QOUalaepZr26jpt
-	 Ppq+xOJqb1oSuS+My4dzLeQT0dbyYvVPSzwTZQLfsHTBNaw76xuUQlZq8nF69vBTh6LZT
-	 X+sY7i7baNOxBmgSPgFMzFidrBxUqghIowk/0bIAPh43Qc/s4l4unyphK0zGXhbJDF+6w
-	 giCZEGlZRNe1nNA5a5xUyHGQbG25VmInQSkek5cBwhFOUv39ZyPb2igr0Xmuf5s80rJlt
-	 Vl4Rumn4iN+Ee150Iv8hpmAGZ0+6/0IwUUVQAlZiopERgJ1iMtHyepO3ffuTu8QMpVg==
+	t=1798343800;
+	b=PF3fRKZn3ruySpwT2SBIe4GLRdC1DRdW/G2eL7zOWOsFnD9ppg/4jxGBgv0rSOW0TQAi
+	 CvB6tIauSPXBRgKgWJrsVLfmHXpUZd5mpEDli9Ph4oxsHPNLCAvVmDGmaq6/G7nZgFyz1
+	 OesVpxpGpWayq6hXa7zeSwsDHgdbxkEDNQMMelT2tLAawFrY9jzKmA/ATEbnGyMcjM9lw
+	 ipmIs3uVABLczPbrPLfMMDKmNRGJVlVGrWdLoSVoXh67QTqnuMMrjY2yXDnlJduInbeuu
+	 cbfxUddfK8CYkPDwjbXDcS1GlRX1qWbygInUb58+ykTi+p/oyH5vme3S8M9/TIo0ANw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798343795;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798343800;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=g9CfshZoLHhOoSkvJpiFMNCpzaLIyXHtg4joapj6e4E=;
-	b=qkssbdFQ5Mf5BVxBh2nSHi1khz7oJtcfcHbOuIm9r7gnlp4oSGbqcKO27zl7eHH8bCYE
-	 MhetWAfBYwAbGnqMbrANcNBFoKLuuYEfCYIei5uq6Pyx6ctb/ud/6tBdZt1d2zMs2fcSY
-	 LMlaSDBAjWpBq9Q+zLKEpFtXTNSQ9RUmutvaNvONBSjgpgxu9jZBerCDLEsegVk+VNDpB
-	 LP7vE6qGViIm1DgENklBb3UkMpQNBHxAT8ceERY1BUkkIg/GGWvhOZrDycktuDaa9J7q1
-	 SANs7ELxbDO0ht8IFtGbc+FBO9Xc+dUui01jHaxGUjTUMCtgJNlSqic2/dRabH9jPCA==
+	bh=EeB7xOERNJMc8DdrzfeOmIQC6Hp+I8bzxSOYi8ffmqE=;
+	b=LCzBHPmMi7vw2hJxAfjZZbTPq79UEaVomg2YqEuuhde4KFlsvTPJDAnZLrd4k9QJd65c
+	 KDAIk3lwXgG6Tx/cgxBws1LXdh7vfL/DUNE0NAO6YneXNtVIy7EK04jiPgayIB/Yx4NrI
+	 BVmvcXWAeqnBCIX2A9a+mGhJ6oD2GYJ1HIWUgwqOnDwcwJMEyYOvzV2yQNWYHWrxUUeq4
+	 PJjByDJa5ZGm9ecDh1Ik/WiBHw7DqELe79X/NxYqvEqTiM546JYT2tb+RFeFG8G71t9xg
+	 gupzuuDW42Oqe3bXoIGF6JYXyxL2NcIMQ7qSnhDdanh3VS70dClmOJ39t2xqlSFr6EQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SYteIplw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FjrpG4cv;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FDD0606B1BD;
-	Sun, 27 Dec 2026 03:56:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 537AF6079F40;
+	Sun, 27 Dec 2026 03:56:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SYteIplw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FjrpG4cv
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798343795;
-	b=CNJeE414u771MGHdSMbvahd5/7mHlidP9O7iwFhOVHAqQouzNYNf/R59VLmOnEMT1HEG
-	 P8CUMU6qrpBoyUAWzUEYL20Kt54u4cQWRqMlPTMv9Up+etkt2AZKIri8yiPG0v6taiUcG
-	 nEYiAsj8g0j4Wer7oSgZicNu/Gw+WEH6pSKWGOuC+j4qtpKEBbq2IGRlvwbAeJupFT7M9
-	 tvJtkdLYXQ8MMbA1uv0U4HW4x/VSfhFtId/oGMw9iA9sPbQ1hRMNeAH6ayq8vMotzrkWs
-	 M1OSODn4DYyftvJipiLJCg4Fv7CitQr54KdUzKrPnYWMkM2PJoTOEC631ZGxWLA1usA==
+	t=1798343800;
+	b=jKRxLzSw5jdQDLSFAovYHCf2PMkwMqh6zmPTtWa4gNTJjzUY73MagEFE/Y/gIoWq6//w
+	 a/1AnRujWCOpgMtM1BENwyz4C6268jbkFQrMX3D7ArxP//eNxjFUYoOzhpo44rAxgjkAr
+	 FvUpST21HEaznP6AkSZ/mdhgcJEfkeAtGK9zedyG5oVivUxkEPZQKihthQzLPlbgV5Zzn
+	 lSriOqcWjerxieqQBsmjlIgnULefEo8wSv9EFqbcMS4rO8L3gN7G7QiAniV5/QthDxT76
+	 iWuKx5lOKYh/Ru61vhh5aZ4KWuz+qI21a/NZXQ1B8K6diEkP1xCBZaHjazazHydyXoQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798343795;
+	c=relaxed/relaxed; t=1798343800;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=g9CfshZoLHhOoSkvJpiFMNCpzaLIyXHtg4joapj6e4E=;
-	b=oPhPnS6igkS3pTjv0TCcO52B1O+n0wOJZBVEjDV3iWQUh7FSCT4WXaMDPve3ASDOiAtv
-	 Oc9cd+HGQNkcclrnTLMlrOUeoANdA2upu4Zray9GA6I6rs7EuVK5pWBfYqqnLYyY+etER
-	 YRx6RwksyyYZMK6hOF+IsSZmw+8HTj+QpGFNGb1olJUd7nYC1ETw7zz3tx35JUdhcWyRI
-	 QP8qs9c95dZaom+P/lBNI6XeLAr5aTwjuq7z2pNIwylipERQK4DFT42GRIxFZrs6GAgIa
-	 GogUMdbiVrW9ifKamx2EZx7Vy8qn4tJnddplu3tlEXaTXkcuz7fvmuDe0Z+t4vZ8Xeg==
+	bh=EeB7xOERNJMc8DdrzfeOmIQC6Hp+I8bzxSOYi8ffmqE=;
+	b=ef9Qs2GRYiDgQqSBEJaBMx4jNMefxJdcA169onuCrabxohvWkf30r3ap8nmvDh8ZHw+8
+	 TZCtL9jXd+CosojkAYYNm+gKc7pi9zRiFqUROkhafvF3fpeLJE2Xb009o1jGr4LOhp9C8
+	 RBn2Bo1zK5elSmfBsukBiF3JMlhli17sc50x3BXV7VuSTlEkVWShSbpRVp6P1K4wgTm9E
+	 bByfyjZg8B8H6emx+2Zzd8/eehKPfJW83mO3qAJ46koe1RP5OgO3vCBszwwMaTDo5oDcf
+	 ZsPqE4aLz7j5VZ+wGDaIpRtxuiVdXxfpNxqSN6KnJkIHI4U7OTpAJoEZQ9mfVsOd1dw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C0D381F01821;
-	Sun, 27 Dec 2026 03:56:18 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4D2151F0154D;
+	Sun, 27 Dec 2026 03:56:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798343795;
-	bh=g9CfshZoLHhOoSkvJpiFMNCpzaLIyXHtg4joapj6e4E=;
+	s=k20260515; t=1798343800;
+	bh=EeB7xOERNJMc8DdrzfeOmIQC6Hp+I8bzxSOYi8ffmqE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SYteIplwD+nZI9936nDa4hP0VCk2c2VBgiGnzHpRuowfRE3IVTRm+On585XVoMvF7
-	 AdbFPO/efX3GNWjOp2U0dx6jZcEyxU7MhacQA9uXfY92Iux3R0YChRi12UiU3ZgrkN
-	 4zUrymxbYwo6vqhHTK7VJVlCPso/7+Obxd7OTBlUO3kWl2QU05iBT9HqS0552HyOeg
-	 YfBj++oLXNHwf+EIMQSJg7/4Tmp1YWx+wGDM4CqWrqgLKXaEziVUvhTJyvUW3Wd7+K
-	 v9qBJPxV3qM3Ej6LU4Jtuogk/osWAZMP2Zg4/EftfhcNYVCKeoDBNGTFXYSNinVpUq
-	 8IGe+nCLWIyAw==
+	b=FjrpG4cvnjcNHbofSyp25gsXN6HBEMg8FetOg0aueWO5+K7p2jL4j2qRid46Uo7mM
+	 mrxyeKGIxRXfzDdUNriErnNJLVgCC0riSbshAxr8rSrHmgJox29wu9KOvTljw4JIJ2
+	 tzRSxaq75yOwMm+uh18AnzuQwqtVFgGdep5TAmqgQqVExiBFYXmdanyjndMhZ0V5mp
+	 hF2MC86yNwCiaeCAgfrQBS+8+SL0HhGpRJmnpWa68akHaNdspq9wM33JfzrQJ0za0c
+	 Zjy8RJfB5pQJBucQBm9q++bAx+nPaLHczIgoAhHph5bYPVzkkJg/e6zDLrhAfk+7VO
+	 emrontQ0OlWxQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6596E57F5E;
-	Sun, 27 Dec 2026 03:56:05 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 19B0457FAF;
+	Sun, 27 Dec 2026 03:56:11 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sun, 27 Dec 2026 05:55:29 +0200
-Subject: [PATCH RFC 25/48] leds: rgb: leds-qcom-lpg: Wrap the writes to
- SDAM
+Date: Sun, 27 Dec 2026 05:55:50 +0200
+Subject: [PATCH RFC 46/48] arm64: dts: qcom: msm8916: Split
+ msm8916-pm8916.dtsi
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-b4-spmi-pmic-flat-v1-25-b3488aad9392@oss.qualcomm.com>
+Message-Id: <20261227-b4-spmi-pmic-flat-v1-46-b3488aad9392@oss.qualcomm.com>
 References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
 In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -122,16 +122,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10624;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=14875;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=rIddyMUMAMzPUf32JWxrMgW2wItIIHT9/wJNT8kxmdg=;
- b=kA0DAAoBizyKPgIpKNUByyZiAGswjDSgi3x8fbX49N7OBy2i91OExlenolRTeOQThLROwR3vt
- 4kBMwQAAQoAHRYhBExwhJVcsmNW8LiVf4s8ij4CKSjVBQJrMIw0AAoJEIs8ij4CKSjVfzcH/jWx
- ypaMz5EKuVDFG4tDeyryuoSvdz04kniTZeONgqo2hrsIPztyEQAs4J1w7pL1f1LrDSIsatiSWgx
- XoMRPgRCr1lnTcbBkLboIcl+s0uRtxobmTXGNcKSaY9Yg/LABrAkIVB9hc066+rPb9/ElfC6STH
- 5n2VT0mDMX5B1Nog3usCZSsMU/KOt4MgrhBLAMEkV+GqenN/s2bxno/26E+ffvSIaHu0pI5AE3S
- lMvhGq9C05p3US4Yzi63MUW5KNNVWlghIWKJaxu9Xo0Tp/RZKVjRLNsGfaV539Soy5kBcMrPBnz
- C4U77h28UmBJ9TDEt9SLmF1vR/RAmjpdKbgRa5Y=
+ bh=oJ/w7+2uJrXPsgmhT5r2cWywfkavUxTm8TB/98QCjJ4=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMIxJ3dnPqBE92Otu5/0aq+FJ7japEh8UmXIjW
+ /wQeF92cAKJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazCMSQAKCRCLPIo+Aiko
+ 1Xr3CACZccZ9KqE251E50mtx/c8H1B+Yo6DWGNUwZYxe1w/VfESoQnwGy1b/5DWS/4ZlAuANSwU
+ nQXYHp3+iqJtL7n+nq/PcVRTnWXvLBH6rlsRiVuzYI4Di5nmvGVl+EJBi/iS0p/G7zvrZdsNqyp
+ 1ppDwBxEzj1agMN0JoLA5C8uU+/rhKTzcIdeGzrzs7ITNGACj95OcJwi54hTiRk9hC5/t9nGpfM
+ EvLE9dB3pZ4MUfLY81lBxR4K07oGz7WXiD5EIjILEAJsBSRxX8ypV1aBPw66sEjQTVToO2IIbGg
+ 9kPKdivl1GXZkvosUcM47GUjIojrP9w2nXYNEoXW9Uy5GFaC
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -142,278 +142,385 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The driver writes to the SDAM modules by passing the register offsets
-directly to nvmem_device_write(). This relies on the module being an NVMEM
-device of its own and on the offsets in this device being the register
-offsets, making it impossible to support any other way of describing the
-SDAM.
+The msm8916-pm8916.dtsi file includes both the PM8916 device nodes, which
+use the deprecated bindings, and the regulator configuration, common to
+most of the MSM8916 devices. The devices can not be switched to the new
+PM8916 bindings one by one, as they can't use just the latter part.
 
-Add a structure describing the SDAM module and a function for writing to
-it. No functional changes.
+Move the regulators and their consumers in the SoC to
+msm8916-pm8916-regulators.dtsi and the rest to
+msm8916-pm8916-legacy.dtsi. Make all devices use the latter, freeing the
+original name for the PMIC described using the new bindings. There is no
+functional change.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/leds/rgb/leds-qcom-lpg.c | 100 +++++++++++++++++++++++----------------
- 1 file changed, 58 insertions(+), 42 deletions(-)
+ arch/arm64/boot/dts/qcom/apq8016-sbc.dts                 |  2 +-
+ arch/arm64/boot/dts/qcom/apq8016-schneider-hmibsc.dts    |  2 +-
+ arch/arm64/boot/dts/qcom/msm8916-acer-a1-724.dts         |  2 +-
+ arch/arm64/boot/dts/qcom/msm8916-alcatel-idol347.dts     |  2 +-
+ arch/arm64/boot/dts/qcom/msm8916-asus-z00l.dts           |  2 +-
+ arch/arm64/boot/dts/qcom/msm8916-gplus-fl8005a.dts       |  2 +-
+ arch/arm64/boot/dts/qcom/msm8916-huawei-g7.dts           |  2 +-
+ arch/arm64/boot/dts/qcom/msm8916-lg-c50.dts              |  2 +-
+ arch/arm64/boot/dts/qcom/msm8916-lg-m216.dts             |  2 +-
+ arch/arm64/boot/dts/qcom/msm8916-longcheer-l8150.dts     |  2 +-
+ arch/arm64/boot/dts/qcom/msm8916-longcheer-l8910.dts     |  2 +-
+ arch/arm64/boot/dts/qcom/msm8916-motorola-common.dtsi    |  2 +-
+ arch/arm64/boot/dts/qcom/msm8916-mtp.dts                 |  2 +-
+ arch/arm64/boot/dts/qcom/msm8916-pm8916-legacy.dtsi      | 16 ++++++++++++++++
+ ...sm8916-pm8916.dtsi => msm8916-pm8916-regulators.dtsi} | 11 +----------
+ .../boot/dts/qcom/msm8916-samsung-a2015-common.dtsi      |  2 +-
+ .../boot/dts/qcom/msm8916-samsung-fortuna-common.dtsi    |  2 +-
+ arch/arm64/boot/dts/qcom/msm8916-samsung-gt5-common.dtsi |  2 +-
+ arch/arm64/boot/dts/qcom/msm8916-samsung-j5-common.dtsi  |  2 +-
+ arch/arm64/boot/dts/qcom/msm8916-samsung-serranove.dts   |  2 +-
+ arch/arm64/boot/dts/qcom/msm8916-ufi.dtsi                |  2 +-
+ arch/arm64/boot/dts/qcom/msm8916-wiko-chuppito.dts       |  2 +-
+ arch/arm64/boot/dts/qcom/msm8916-wingtech-wt865x8.dtsi   |  2 +-
+ arch/arm64/boot/dts/qcom/msm8916-wingtech-wt88047.dts    |  2 +-
+ 24 files changed, 39 insertions(+), 32 deletions(-)
 
-diff --git a/drivers/leds/rgb/leds-qcom-lpg.c b/drivers/leds/rgb/leds-qcom-lpg.c
-index ee49418f97c3..2d85a8d33a4c 100644
---- a/drivers/leds/rgb/leds-qcom-lpg.c
-+++ b/drivers/leds/rgb/leds-qcom-lpg.c
-@@ -167,6 +167,14 @@ struct lpg_led {
- 	struct lpg_channel *channels[] __counted_by(num_channels);
+diff --git a/arch/arm64/boot/dts/qcom/apq8016-sbc.dts b/arch/arm64/boot/dts/qcom/apq8016-sbc.dts
+index 2b6eb7b6db55..d3520696168f 100644
+--- a/arch/arm64/boot/dts/qcom/apq8016-sbc.dts
++++ b/arch/arm64/boot/dts/qcom/apq8016-sbc.dts
+@@ -5,7 +5,7 @@
+ 
+ /dts-v1/;
+ 
+-#include "msm8916-pm8916.dtsi"
++#include "msm8916-pm8916-legacy.dtsi"
+ #include <dt-bindings/gpio/gpio.h>
+ #include <dt-bindings/input/input.h>
+ #include <dt-bindings/leds/common.h>
+diff --git a/arch/arm64/boot/dts/qcom/apq8016-schneider-hmibsc.dts b/arch/arm64/boot/dts/qcom/apq8016-schneider-hmibsc.dts
+index c5ced9b06a2b..8ee65940cca3 100644
+--- a/arch/arm64/boot/dts/qcom/apq8016-schneider-hmibsc.dts
++++ b/arch/arm64/boot/dts/qcom/apq8016-schneider-hmibsc.dts
+@@ -6,7 +6,7 @@
+ 
+ /dts-v1/;
+ 
+-#include "msm8916-pm8916.dtsi"
++#include "msm8916-pm8916-legacy.dtsi"
+ #include <dt-bindings/gpio/gpio.h>
+ #include <dt-bindings/input/input.h>
+ #include <dt-bindings/leds/common.h>
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-acer-a1-724.dts b/arch/arm64/boot/dts/qcom/msm8916-acer-a1-724.dts
+index 3a6eba904641..709a47cf0ba9 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-acer-a1-724.dts
++++ b/arch/arm64/boot/dts/qcom/msm8916-acer-a1-724.dts
+@@ -2,7 +2,7 @@
+ 
+ /dts-v1/;
+ 
+-#include "msm8916-pm8916.dtsi"
++#include "msm8916-pm8916-legacy.dtsi"
+ #include "msm8916-modem-qdsp6.dtsi"
+ 
+ #include <dt-bindings/gpio/gpio.h>
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-alcatel-idol347.dts b/arch/arm64/boot/dts/qcom/msm8916-alcatel-idol347.dts
+index 2de8b6f9531b..d1fa72f10574 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-alcatel-idol347.dts
++++ b/arch/arm64/boot/dts/qcom/msm8916-alcatel-idol347.dts
+@@ -2,7 +2,7 @@
+ 
+ /dts-v1/;
+ 
+-#include "msm8916-pm8916.dtsi"
++#include "msm8916-pm8916-legacy.dtsi"
+ #include "msm8916-modem-qdsp6.dtsi"
+ 
+ #include <dt-bindings/gpio/gpio.h>
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-asus-z00l.dts b/arch/arm64/boot/dts/qcom/msm8916-asus-z00l.dts
+index 29d61f8d5dc9..88fda2da2982 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-asus-z00l.dts
++++ b/arch/arm64/boot/dts/qcom/msm8916-asus-z00l.dts
+@@ -2,7 +2,7 @@
+ 
+ /dts-v1/;
+ 
+-#include "msm8916-pm8916.dtsi"
++#include "msm8916-pm8916-legacy.dtsi"
+ #include "msm8916-modem-qdsp6.dtsi"
+ 
+ #include <dt-bindings/gpio/gpio.h>
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-gplus-fl8005a.dts b/arch/arm64/boot/dts/qcom/msm8916-gplus-fl8005a.dts
+index 742a325245c5..c06785e499db 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-gplus-fl8005a.dts
++++ b/arch/arm64/boot/dts/qcom/msm8916-gplus-fl8005a.dts
+@@ -2,7 +2,7 @@
+ 
+ /dts-v1/;
+ 
+-#include "msm8916-pm8916.dtsi"
++#include "msm8916-pm8916-legacy.dtsi"
+ #include "msm8916-modem-qdsp6.dtsi"
+ 
+ #include <dt-bindings/gpio/gpio.h>
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-huawei-g7.dts b/arch/arm64/boot/dts/qcom/msm8916-huawei-g7.dts
+index aa414b5d7ee4..8c6e11ce441e 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-huawei-g7.dts
++++ b/arch/arm64/boot/dts/qcom/msm8916-huawei-g7.dts
+@@ -5,7 +5,7 @@
+ 
+ /dts-v1/;
+ 
+-#include "msm8916-pm8916.dtsi"
++#include "msm8916-pm8916-legacy.dtsi"
+ #include <dt-bindings/gpio/gpio.h>
+ #include <dt-bindings/input/input.h>
+ #include <dt-bindings/interrupt-controller/irq.h>
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-lg-c50.dts b/arch/arm64/boot/dts/qcom/msm8916-lg-c50.dts
+index 22bc73b94344..aa1ff13b5187 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-lg-c50.dts
++++ b/arch/arm64/boot/dts/qcom/msm8916-lg-c50.dts
+@@ -2,7 +2,7 @@
+ 
+ /dts-v1/;
+ 
+-#include "msm8916-pm8916.dtsi"
++#include "msm8916-pm8916-legacy.dtsi"
+ 
+ #include <dt-bindings/gpio/gpio.h>
+ 
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-lg-m216.dts b/arch/arm64/boot/dts/qcom/msm8916-lg-m216.dts
+index c50374979939..9597033b99cf 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-lg-m216.dts
++++ b/arch/arm64/boot/dts/qcom/msm8916-lg-m216.dts
+@@ -2,7 +2,7 @@
+ 
+ /dts-v1/;
+ 
+-#include "msm8916-pm8916.dtsi"
++#include "msm8916-pm8916-legacy.dtsi"
+ #include "msm8916-modem-qdsp6.dtsi"
+ 
+ #include <dt-bindings/gpio/gpio.h>
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-longcheer-l8150.dts b/arch/arm64/boot/dts/qcom/msm8916-longcheer-l8150.dts
+index eb449112a226..7ef0fab2a9c5 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-longcheer-l8150.dts
++++ b/arch/arm64/boot/dts/qcom/msm8916-longcheer-l8150.dts
+@@ -2,7 +2,7 @@
+ 
+ /dts-v1/;
+ 
+-#include "msm8916-pm8916.dtsi"
++#include "msm8916-pm8916-legacy.dtsi"
+ #include "msm8916-modem-qdsp6.dtsi"
+ 
+ #include <dt-bindings/gpio/gpio.h>
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-longcheer-l8910.dts b/arch/arm64/boot/dts/qcom/msm8916-longcheer-l8910.dts
+index 93d5ea279cff..5e603fc3d56e 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-longcheer-l8910.dts
++++ b/arch/arm64/boot/dts/qcom/msm8916-longcheer-l8910.dts
+@@ -2,7 +2,7 @@
+ 
+ /dts-v1/;
+ 
+-#include "msm8916-pm8916.dtsi"
++#include "msm8916-pm8916-legacy.dtsi"
+ #include "msm8916-modem-qdsp6.dtsi"
+ 
+ #include <dt-bindings/gpio/gpio.h>
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-motorola-common.dtsi b/arch/arm64/boot/dts/qcom/msm8916-motorola-common.dtsi
+index 4e202e7ed7db..d6871a596db6 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-motorola-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/msm8916-motorola-common.dtsi
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ 
+-#include "msm8916-pm8916.dtsi"
++#include "msm8916-pm8916-legacy.dtsi"
+ #include "msm8916-modem-qdsp6.dtsi"
+ 
+ #include <dt-bindings/gpio/gpio.h>
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-mtp.dts b/arch/arm64/boot/dts/qcom/msm8916-mtp.dts
+index 36e79b3888e0..c939cbf74da7 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-mtp.dts
++++ b/arch/arm64/boot/dts/qcom/msm8916-mtp.dts
+@@ -5,7 +5,7 @@
+ 
+ /dts-v1/;
+ 
+-#include "msm8916-pm8916.dtsi"
++#include "msm8916-pm8916-legacy.dtsi"
+ 
+ / {
+ 	model = "Qualcomm Technologies, Inc. MSM 8916 MTP";
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-pm8916-legacy.dtsi b/arch/arm64/boot/dts/qcom/msm8916-pm8916-legacy.dtsi
+new file mode 100644
+index 000000000000..0f15bebbe281
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/msm8916-pm8916-legacy.dtsi
+@@ -0,0 +1,16 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * PM8916 described using the deprecated bindings, for the devices which use
++ * the functions not supported by the new ones (charger, BMS, USB detection,
++ * vibrator) or which are not converted yet.
++ */
++
++#include "msm8916.dtsi"
++#include "pm8916.dtsi"
++#include "msm8916-pm8916-regulators.dtsi"
++
++&pm8916_codec {
++	vdd-cdc-io-supply = <&pm8916_l5>;
++	vdd-cdc-tx-rx-cx-supply = <&pm8916_l5>;
++	vdd-micbias-supply = <&pm8916_l13>;
++};
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-pm8916.dtsi b/arch/arm64/boot/dts/qcom/msm8916-pm8916-regulators.dtsi
+similarity index 92%
+rename from arch/arm64/boot/dts/qcom/msm8916-pm8916.dtsi
+rename to arch/arm64/boot/dts/qcom/msm8916-pm8916-regulators.dtsi
+index b1a7eafbee31..145655fa5e31 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-pm8916.dtsi
++++ b/arch/arm64/boot/dts/qcom/msm8916-pm8916-regulators.dtsi
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ /*
+- * msm8916-pm8916.dtsi describes common properties (e.g. regulator connections)
++ * msm8916-pm8916-regulators.dtsi describes common properties (e.g. regulator connections)
+  * that apply to most devices that make use of the MSM8916 SoC and PM8916 PMIC.
+  * Many regulators have a fixed purpose in the original reference design and
+  * were rarely re-used for different purposes. Devices that deviate from the
+@@ -8,9 +8,6 @@
+  * the necessary properties in the board-specific device tree.
+  */
+ 
+-#include "msm8916.dtsi"
+-#include "pm8916.dtsi"
+-
+ &camss {
+ 	vdda-supply = <&pm8916_l2>;
+ };
+@@ -28,12 +25,6 @@ &mpss {
+ 	pll-supply = <&pm8916_l7>;
  };
  
-+/**
-+ * struct lpg_sdam - SDAM module used by the LPG
-+ * @nvmem:	NVMEM device providing the module
-+ */
-+struct lpg_sdam {
-+	struct nvmem_device *nvmem;
-+};
-+
- /**
-  * struct lpg - LPG device context
-  * @dev:	pointer to LPG device
-@@ -178,8 +186,8 @@ struct lpg_led {
-  * @lut_size:	number of entries in the LUT block
-  * @lut_bitmap:	allocation bitmap for LUT entries
-  * @pbs_dev:	PBS device
-- * @lpg_chan_sdam:	LPG SDAM peripheral device
-- * @lut_sdam:	LUT SDAM peripheral device
-+ * @chan_sdam:	SDAM with the per-channel data (optional)
-+ * @lut_sdam:	SDAM with the LUT (optional)
-  * @pbs_en_bitmap:	bitmap for tracking PBS triggers
-  * @triled_base: base address of the TRILED block (optional)
-  * @triled_src:	power-source for the TRILED
-@@ -203,8 +211,8 @@ struct lpg {
- 	unsigned long *lut_bitmap;
+-&pm8916_codec {
+-	vdd-cdc-io-supply = <&pm8916_l5>;
+-	vdd-cdc-tx-rx-cx-supply = <&pm8916_l5>;
+-	vdd-micbias-supply = <&pm8916_l13>;
+-};
+-
+ &sdhc_1 {
+ 	vmmc-supply = <&pm8916_l8>;
+ 	vqmmc-supply = <&pm8916_l5>;
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-samsung-a2015-common.dtsi b/arch/arm64/boot/dts/qcom/msm8916-samsung-a2015-common.dtsi
+index 6f75707b6f9b..5b236c8fce3c 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-samsung-a2015-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/msm8916-samsung-a2015-common.dtsi
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0-only
  
- 	struct pbs_dev *pbs_dev;
--	struct nvmem_device *lpg_chan_sdam;
--	struct nvmem_device *lut_sdam;
-+	struct lpg_sdam chan_sdam;
-+	struct lpg_sdam lut_sdam;
- 	unsigned long pbs_en_bitmap;
+-#include "msm8916-pm8916.dtsi"
++#include "msm8916-pm8916-legacy.dtsi"
+ #include "msm8916-modem-qdsp6.dtsi"
  
- 	u32 triled_base;
-@@ -250,23 +258,28 @@ struct lpg_data {
+ #include <dt-bindings/gpio/gpio.h>
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-samsung-fortuna-common.dtsi b/arch/arm64/boot/dts/qcom/msm8916-samsung-fortuna-common.dtsi
+index fd62e82075c4..baa3e8d83851 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-samsung-fortuna-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/msm8916-samsung-fortuna-common.dtsi
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0-only
  
- #define PBS_SW_TRIG_BIT		BIT(0)
+-#include "msm8916-pm8916.dtsi"
++#include "msm8916-pm8916-legacy.dtsi"
+ #include "msm8916-modem-qdsp6.dtsi"
  
-+static int lpg_sdam_write(struct lpg_sdam *sdam, unsigned int reg, u8 val)
-+{
-+	return nvmem_device_write(sdam->nvmem, reg, 1, &val);
-+}
-+
- static int lpg_clear_pbs_trigger(struct lpg *lpg, unsigned int lut_mask)
- {
- 	u8 val = 0;
- 	int rc;
+ #include <dt-bindings/gpio/gpio.h>
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-samsung-gt5-common.dtsi b/arch/arm64/boot/dts/qcom/msm8916-samsung-gt5-common.dtsi
+index ff9679d3f664..d8d338ecfc81 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-samsung-gt5-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/msm8916-samsung-gt5-common.dtsi
+@@ -2,7 +2,7 @@
  
--	if (!lpg->lpg_chan_sdam)
-+	if (!lpg->chan_sdam.nvmem)
- 		return 0;
+ /dts-v1/;
  
- 	lpg->pbs_en_bitmap &= (~lut_mask);
- 	if (!lpg->pbs_en_bitmap) {
--		rc = nvmem_device_write(lpg->lpg_chan_sdam, SDAM_REG_PBS_SEQ_EN, 1, &val);
-+		rc = lpg_sdam_write(&lpg->chan_sdam, SDAM_REG_PBS_SEQ_EN, val);
- 		if (rc < 0)
- 			return rc;
+-#include "msm8916-pm8916.dtsi"
++#include "msm8916-pm8916-legacy.dtsi"
+ #include "msm8916-modem-qdsp6.dtsi"
  
--		if (lpg->lut_sdam) {
-+		if (lpg->lut_sdam.nvmem) {
- 			val = PBS_SW_TRIG_BIT;
--			rc = nvmem_device_write(lpg->lpg_chan_sdam, SDAM_PBS_TRIG_CLR, 1, &val);
-+			rc = lpg_sdam_write(&lpg->chan_sdam, SDAM_PBS_TRIG_CLR, val);
- 			if (rc < 0)
- 				return rc;
- 		}
-@@ -280,16 +293,16 @@ static int lpg_set_pbs_trigger(struct lpg *lpg, unsigned int lut_mask)
- 	u8 val = PBS_SW_TRIG_BIT;
- 	int rc;
+ #include <dt-bindings/gpio/gpio.h>
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-samsung-j5-common.dtsi b/arch/arm64/boot/dts/qcom/msm8916-samsung-j5-common.dtsi
+index 697f25d51d9d..452881d52bbb 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-samsung-j5-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/msm8916-samsung-j5-common.dtsi
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0-only
  
--	if (!lpg->lpg_chan_sdam)
-+	if (!lpg->chan_sdam.nvmem)
- 		return 0;
+-#include "msm8916-pm8916.dtsi"
++#include "msm8916-pm8916-legacy.dtsi"
+ #include "msm8916-modem-qdsp6.dtsi"
  
- 	if (!lpg->pbs_en_bitmap) {
--		rc = nvmem_device_write(lpg->lpg_chan_sdam, SDAM_REG_PBS_SEQ_EN, 1, &val);
-+		rc = lpg_sdam_write(&lpg->chan_sdam, SDAM_REG_PBS_SEQ_EN, val);
- 		if (rc < 0)
- 			return rc;
+ #include <dt-bindings/gpio/gpio.h>
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-samsung-serranove.dts b/arch/arm64/boot/dts/qcom/msm8916-samsung-serranove.dts
+index 65de798201eb..982aea8ce716 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-samsung-serranove.dts
++++ b/arch/arm64/boot/dts/qcom/msm8916-samsung-serranove.dts
+@@ -5,7 +5,7 @@
  
--		if (lpg->lut_sdam) {
--			rc = nvmem_device_write(lpg->lpg_chan_sdam, SDAM_PBS_TRIG_SET, 1, &val);
-+		if (lpg->lut_sdam.nvmem) {
-+			rc = lpg_sdam_write(&lpg->chan_sdam, SDAM_PBS_TRIG_SET, val);
- 			if (rc < 0)
- 				return rc;
- 		} else {
-@@ -307,10 +320,10 @@ static int lpg_sdam_configure_triggers(struct lpg_channel *chan, u8 set_trig)
- {
- 	u32 addr = SDAM_LUT_EN_OFFSET + chan->sdam_offset;
+ /dts-v1/;
  
--	if (!chan->lpg->lpg_chan_sdam)
-+	if (!chan->lpg->chan_sdam.nvmem)
- 		return 0;
+-#include "msm8916-pm8916.dtsi"
++#include "msm8916-pm8916-legacy.dtsi"
+ #include "msm8916-modem-qdsp6.dtsi"
  
--	return nvmem_device_write(chan->lpg->lpg_chan_sdam, addr, 1, &set_trig);
-+	return lpg_sdam_write(&chan->lpg->chan_sdam, addr, set_trig);
- }
+ #include <dt-bindings/gpio/gpio.h>
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-ufi.dtsi b/arch/arm64/boot/dts/qcom/msm8916-ufi.dtsi
+index 5719933fa8e0..83525e192d77 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-ufi.dtsi
++++ b/arch/arm64/boot/dts/qcom/msm8916-ufi.dtsi
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0-only
  
- static int triled_set(struct lpg *lpg, unsigned int mask, unsigned int enable)
-@@ -344,12 +357,12 @@ static int lpg_lut_store_sdam(struct lpg *lpg, struct led_pattern *pattern,
- 	for (i = 0; i < len; i++) {
- 		brightness = pattern[i].brightness;
+-#include "msm8916-pm8916.dtsi"
++#include "msm8916-pm8916-legacy.dtsi"
  
--		if (lpg->lut_sdam) {
-+		if (lpg->lut_sdam.nvmem) {
- 			addr = SDAM_LUT_SDAM_LUT_PATTERN_OFFSET + i + idx;
--			rc = nvmem_device_write(lpg->lut_sdam, addr, 1, &brightness);
-+			rc = lpg_sdam_write(&lpg->lut_sdam, addr, brightness);
- 		} else {
- 			addr = SDAM_LPG_SDAM_LUT_PATTERN_OFFSET + i + idx;
--			rc = nvmem_device_write(lpg->lpg_chan_sdam, addr, 1, &brightness);
-+			rc = lpg_sdam_write(&lpg->chan_sdam, addr, brightness);
- 		}
+ #include <dt-bindings/gpio/gpio.h>
+ #include <dt-bindings/leds/common.h>
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-wiko-chuppito.dts b/arch/arm64/boot/dts/qcom/msm8916-wiko-chuppito.dts
+index 262d9a959e6a..52515832f5d6 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-wiko-chuppito.dts
++++ b/arch/arm64/boot/dts/qcom/msm8916-wiko-chuppito.dts
+@@ -2,7 +2,7 @@
  
- 		if (rc < 0)
-@@ -617,7 +630,6 @@ static void lpg_apply_pwm_value(struct lpg_channel *chan)
+ /dts-v1/;
  
- static void lpg_sdam_apply_lut_control(struct lpg_channel *chan)
- {
--	struct nvmem_device *lpg_chan_sdam = chan->lpg->lpg_chan_sdam;
- 	unsigned int lo_idx = chan->pattern_lo_idx;
- 	unsigned int hi_idx = chan->pattern_hi_idx;
- 	u8 val = 0, conf = 0, lut_offset = 0;
-@@ -632,28 +644,31 @@ static void lpg_sdam_apply_lut_control(struct lpg_channel *chan)
+-#include "msm8916-pm8916.dtsi"
++#include "msm8916-pm8916-legacy.dtsi"
+ #include "msm8916-modem-qdsp6.dtsi"
  
- 	if (!chan->ramp_oneshot)
- 		conf |= LPG_PATTERN_CONFIG_REPEAT;
--	if (chan->ramp_hi_pause_ms && lpg->lut_sdam)
-+	if (chan->ramp_hi_pause_ms && lpg->lut_sdam.nvmem)
- 		conf |= LPG_PATTERN_CONFIG_PAUSE_HI;
--	if (chan->ramp_lo_pause_ms && lpg->lut_sdam)
-+	if (chan->ramp_lo_pause_ms && lpg->lut_sdam.nvmem)
- 		conf |= LPG_PATTERN_CONFIG_PAUSE_LO;
+ #include <dt-bindings/gpio/gpio.h>
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-wingtech-wt865x8.dtsi b/arch/arm64/boot/dts/qcom/msm8916-wingtech-wt865x8.dtsi
+index ebe85cd85ddf..9c2433c6b4e5 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-wingtech-wt865x8.dtsi
++++ b/arch/arm64/boot/dts/qcom/msm8916-wingtech-wt865x8.dtsi
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0-only
  
--	if (lpg->lut_sdam) {
-+	if (lpg->lut_sdam.nvmem) {
- 		lut_offset = SDAM_LUT_SDAM_LUT_PATTERN_OFFSET - SDAM_START_BASE;
- 		hi_idx += lut_offset;
- 		lo_idx += lut_offset;
- 	}
+-#include "msm8916-pm8916.dtsi"
++#include "msm8916-pm8916-legacy.dtsi"
+ #include "msm8916-modem-qdsp6.dtsi"
  
--	nvmem_device_write(lpg_chan_sdam, SDAM_PBS_SCRATCH_LUT_COUNTER_OFFSET + chan->sdam_offset, 1, &val);
--	nvmem_device_write(lpg_chan_sdam, SDAM_PATTERN_CONFIG_OFFSET + chan->sdam_offset, 1, &conf);
--	nvmem_device_write(lpg_chan_sdam, SDAM_END_INDEX_OFFSET + chan->sdam_offset, 1, &hi_idx);
--	nvmem_device_write(lpg_chan_sdam, SDAM_START_INDEX_OFFSET + chan->sdam_offset, 1, &lo_idx);
-+	lpg_sdam_write(&lpg->chan_sdam,
-+		       SDAM_PBS_SCRATCH_LUT_COUNTER_OFFSET + chan->sdam_offset, val);
-+	lpg_sdam_write(&lpg->chan_sdam, SDAM_PATTERN_CONFIG_OFFSET + chan->sdam_offset, conf);
-+	lpg_sdam_write(&lpg->chan_sdam, SDAM_END_INDEX_OFFSET + chan->sdam_offset, hi_idx);
-+	lpg_sdam_write(&lpg->chan_sdam, SDAM_START_INDEX_OFFSET + chan->sdam_offset, lo_idx);
+ #include <dt-bindings/gpio/gpio.h>
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-wingtech-wt88047.dts b/arch/arm64/boot/dts/qcom/msm8916-wingtech-wt88047.dts
+index 68c8856d4c2e..3bddfe4ad4b6 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-wingtech-wt88047.dts
++++ b/arch/arm64/boot/dts/qcom/msm8916-wingtech-wt88047.dts
+@@ -5,7 +5,7 @@
  
- 	val = RAMP_STEP_DURATION(chan->ramp_tick_ms);
--	nvmem_device_write(lpg_chan_sdam, SDAM_REG_RAMP_STEP_DURATION, 1, &val);
-+	lpg_sdam_write(&lpg->chan_sdam, SDAM_REG_RAMP_STEP_DURATION, val);
+ /dts-v1/;
  
--	if (lpg->lut_sdam) {
--		nvmem_device_write(lpg_chan_sdam, SDAM_PAUSE_HI_MULTIPLIER_OFFSET + chan->sdam_offset, 1, &hi_pause);
--		nvmem_device_write(lpg_chan_sdam, SDAM_PAUSE_LO_MULTIPLIER_OFFSET + chan->sdam_offset, 1, &lo_pause);
-+	if (lpg->lut_sdam.nvmem) {
-+		lpg_sdam_write(&lpg->chan_sdam,
-+			       SDAM_PAUSE_HI_MULTIPLIER_OFFSET + chan->sdam_offset, hi_pause);
-+		lpg_sdam_write(&lpg->chan_sdam,
-+			       SDAM_PAUSE_LO_MULTIPLIER_OFFSET + chan->sdam_offset, lo_pause);
- 	}
+-#include "msm8916-pm8916.dtsi"
++#include "msm8916-pm8916-legacy.dtsi"
+ #include "msm8916-modem-qdsp6.dtsi"
  
- }
-@@ -792,7 +807,7 @@ static void lpg_apply(struct lpg_channel *chan)
- 	lpg_apply_pwm_value(chan);
- 	lpg_apply_control(chan);
- 	lpg_apply_sync(chan);
--	if (chan->lpg->lpg_chan_sdam)
-+	if (chan->lpg->chan_sdam.nvmem)
- 		lpg_sdam_apply_lut_control(chan);
- 	else
- 		lpg_apply_lut_control(chan);
-@@ -1087,7 +1102,7 @@ static int lpg_pattern_set(struct lpg_led *led, struct led_pattern *led_pattern,
- 	 * SDAM-based devices without dedicated LUT SDAM require equal
- 	 * duration of all steps.
- 	 */
--	if (lpg->lut_base || lpg->lut_sdam) {
-+	if (lpg->lut_base || lpg->lut_sdam.nvmem) {
- 		lo_pause = pattern[0].delta_t;
- 		hi_pause = pattern[actual_len - 1].delta_t;
- 	} else {
-@@ -1424,7 +1439,7 @@ static int lpg_add_led(struct lpg *lpg, struct fwnode_handle *fw)
- 		cdev->blink_set = lpg_blink_mc_set;
- 
- 		/* Register pattern accessors if we have a LUT block or when using PPG */
--		if (lpg->lut_base || lpg->lpg_chan_sdam) {
-+		if (lpg->lut_base || lpg->chan_sdam.nvmem) {
- 			cdev->pattern_set = lpg_pattern_mc_set;
- 			cdev->pattern_clear = lpg_pattern_mc_clear;
- 		}
-@@ -1438,7 +1453,7 @@ static int lpg_add_led(struct lpg *lpg, struct fwnode_handle *fw)
- 		cdev->blink_set = lpg_blink_single_set;
- 
- 		/* Register pattern accessors if we have a LUT block or when using PPG */
--		if (lpg->lut_base || lpg->lpg_chan_sdam) {
-+		if (lpg->lut_base || lpg->chan_sdam.nvmem) {
- 			cdev->pattern_set = lpg_pattern_single_set;
- 			cdev->pattern_clear = lpg_pattern_single_clear;
- 		}
-@@ -1447,7 +1462,7 @@ static int lpg_add_led(struct lpg *lpg, struct fwnode_handle *fw)
- 	if (!fwnode_property_read_string(fw, "linux,default-trigger", &trigger))
- 		cdev->default_trigger = trigger;
- 
--	if (lpg->lpg_chan_sdam)
-+	if (lpg->chan_sdam.nvmem)
- 		cdev->max_brightness = PPG_MAX_LED_BRIGHTNESS;
- 	else
- 		cdev->max_brightness = LPG_RESOLUTION_9BIT - 1;
-@@ -1557,9 +1572,9 @@ static int lpg_init_sdam(struct lpg *lpg)
- 		return -EINVAL;
- 
- 	/* Get the 1st SDAM device for LPG/LUT config */
--	lpg->lpg_chan_sdam = devm_nvmem_device_get(lpg->dev, "lpg_chan_sdam");
--	if (IS_ERR(lpg->lpg_chan_sdam))
--		return dev_err_probe(lpg->dev, PTR_ERR(lpg->lpg_chan_sdam),
-+	lpg->chan_sdam.nvmem = devm_nvmem_device_get(lpg->dev, "lpg_chan_sdam");
-+	if (IS_ERR(lpg->chan_sdam.nvmem))
-+		return dev_err_probe(lpg->dev, PTR_ERR(lpg->chan_sdam.nvmem),
- 				"Failed to get LPG chan SDAM device\n");
- 
- 	if (sdam_count == 1) {
-@@ -1570,9 +1585,9 @@ static int lpg_init_sdam(struct lpg *lpg)
- 					"Failed to get PBS client device\n");
- 	} else if (sdam_count == 2) {
- 		/* Get the 2nd SDAM device for LUT pattern */
--		lpg->lut_sdam = devm_nvmem_device_get(lpg->dev, "lut_sdam");
--		if (IS_ERR(lpg->lut_sdam))
--			return dev_err_probe(lpg->dev, PTR_ERR(lpg->lut_sdam),
-+		lpg->lut_sdam.nvmem = devm_nvmem_device_get(lpg->dev, "lut_sdam");
-+		if (IS_ERR(lpg->lut_sdam.nvmem))
-+			return dev_err_probe(lpg->dev, PTR_ERR(lpg->lut_sdam.nvmem),
- 					"Failed to get LPG LUT SDAM device\n");
- 	}
- 
-@@ -1580,8 +1595,9 @@ static int lpg_init_sdam(struct lpg *lpg)
- 		struct lpg_channel *chan = &lpg->channels[i];
- 
- 		if (chan->sdam_offset) {
--			rc = nvmem_device_write(lpg->lpg_chan_sdam,
--				SDAM_PBS_SCRATCH_LUT_COUNTER_OFFSET + chan->sdam_offset, 1, &val);
-+			rc = lpg_sdam_write(&lpg->chan_sdam,
-+					    SDAM_PBS_SCRATCH_LUT_COUNTER_OFFSET + chan->sdam_offset,
-+					    val);
- 			if (rc < 0)
- 				return rc;
- 
+ #include <dt-bindings/gpio/gpio.h>
 
 -- 
 2.47.3
