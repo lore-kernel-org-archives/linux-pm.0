@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798343761;
-	b=ZtYalClzLLLwn690PYqR0rk7M/cLP9QxymWSCRRy9HZkuhEmHQb1XvWNkztStk9VqgN6
-	 BKZITNcjINVRGtAWdZbvDE2AtNtwoRgZ0PP7ooiJOnt7sxD43PYhc0lQuPvW7y5Bp15rQ
-	 JvH36DRd/U3deThfCsOZiMWMmSsDYBWAOHwrgkR20FUj9HsEELRDXtw3tr0rbUDcDKeOb
-	 +H7aUBCyi9QeogbVsBY/hB3mQXYnLO3+HeGFyUPKGiSCsnaGPH4gk/NYkOE6a/XS1V9fE
-	 ubb+fJ+oFbfNVoJLZVE78N3a/vCTPxqTtaRXrquGfQqnO2X0f609TflGwmHqR2QjzOg==
+	t=1798343762;
+	b=z7GCvdpJuBiisKSe/ew44/DBzfWRS5BhxD84gqYMSKgqdDQyg5nPgoovp3UVukp7JbnP
+	 flbXrn7H9O/2RxZ2BdyrhkJ2Q8qaWYfB0ihDPzIB1HTkCf53pWhd5Y7b7WM5C3tyY5sFs
+	 F6uwSx1Uf+Rv2Qckw+l6mxtvzI92BLDNDDQue5Y0tSFK8EY7wLF1PoT0fXAMV0ajoaauh
+	 068J/6Fm8R3+vB76OSmbpkgZftB0VI+ia+8DUdfaPrJOBdgtn+6R/hdqM/Jdozbeop/O9
+	 j4xvfTbY4+J/WG016ozrDCWy5N75dxHuDVj6zYqq2xdsOnppyQiRhQEPnyvh+dtryJQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798343761;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=Nkkm7dDD3J5fw0xj/PkQV3DI8OpDGOCNLLeTiDRHpd8=;
-	b=m3IATi6AR5WeXTIhmAWH3nSm3TDH3iSt1HQS1DAg9T6xUYOtThsb92K9lKXDqPjnk1ac
-	 V276wYSe1jJCmD/VT/Rjkp5VRY+8erUa2/1ZfvfqBSW7GZNWqe8uwMeCGDkyZMikA5Ugy
-	 W0T+Jij1VFsB1wZ2J6ouzUe81QwZ5qXYiR+AFQgwSrYIzgdq7b3+mIstGi0TYLDh7ztUt
-	 phK2vQavqP+oWEVtsP53g+j1IybgD6Z8HLPizTS0WieaIAs/lU65oSi1Ay3ngj/YLhXAD
-	 fSfDSU0YlDivdjBIESUW+GVrz5A2ida09+8AH9DyVmH/w3XLsdsL9SyXvt8wLyOznXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798343762;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vKFvMCI+FH/FMW54RQifBiQTiHSDJXF8EG08Ww9TYGM=;
+	b=ddImx6fm++nQC50iFpe16/404m1tOJWONVoL+ycUNZ401aadSKbyZ/mjAoh1jRyWmHBC
+	 xv3CWuskNymeR7fJMmZhn3MeWa4x6roxiY8a6Zrv9T+eeoz8T0wIF259OLHf/fj8leRCN
+	 OyoNXuw0k4Euid5VKW8Ssdvvyj8AsziZj1BydeWVjBLEiIRhvB8z6imimFVGK854jkMrv
+	 mGzkhZxAjHOEhHD+9gcUsj1y5SXivr6mnhO3XmAqYgSsNoMHgrw5WNeGV25QP1IoTg3Oz
+	 1x1YvV3j8scAL1PYwazROLdXz0oystORr8eo1I/QrofL+kseoCv4iRfm7ShWoCS+Ibw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8TeXYJb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYhA61kG;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D13606A336;
-	Sun, 27 Dec 2026 03:56:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BFF1606A6A1;
+	Sun, 27 Dec 2026 03:56:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8TeXYJb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYhA61kG
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798343761;
-	b=2YSOLvSCzkQy1IgutgOPLaMlWY7moEmPJMxWGMpg5NjuwInZr85D0T8OpvgmR2o4JW29
-	 0pjtK+ShBfJ6IKAvmgC7MRGFb21LRpgAP2E4caNQqO5bQp/VZN/0cGJMy4ikuKaVRAAus
-	 nuKIeIkhApDHxeLph3jqXiV7+kbpCJxqKcdT7rBw9hpal7zAfLmhEZiU5uRkC+nNvcdAd
-	 BFasjJP8oHODs+r9VbWfUI6axQqz2iBse8ToHEoTYNgdDzmGNMXrLiWUUqPnIPBR0E7VQ
-	 3D0vw0PM+SndUEuWxsnbDzLEomVi3ilfOFLUfY5sbWPn3qGF5KoKRbZmYe8ShSQ5HEA==
+	t=1798343762;
+	b=LdY/Nlng7/XFpICcIg6dxw2O3ntNJ/Sd5gLCWU8xwRiKNgcwreH3NEfOIIrfgH1cswsR
+	 yAZxC+hrrrVQhhU4iCg+TFb8QadatvU9SZSET5YWY3a37qDw/jSTAmv9wUPzGRP5oTE56
+	 fo6/1XmBshocqxZNkUN4r7VLBA7a3FEVldhKe0OGMeimExeAitSlDNtQfurB1NHDsVRcQ
+	 YnIj3RAFvsnoUIFsLbwJX00e3n5wW2IK4/DXTrr9FO5zD7aK8dCQVk3olejw0lX2n/Bxt
+	 8Nip7DxsFQA3cFPCBoXSM8jhvbPRuLz8CLHjOY6bty9YwlixukMp2aC987eKgbB77Uw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798343761;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=Nkkm7dDD3J5fw0xj/PkQV3DI8OpDGOCNLLeTiDRHpd8=;
-	b=RF93rvVOeDSgIshxRwzcW3wojNXJKdr56FQrsPWTKRDqKAmILb28Wlg9Ji2Ty8cg0jl0
-	 E/mYZ8zz5M8gBb2qFrhjzOvp8Ndo8KVlOpzfNH2REmmISBRajNlBEX5uPe1AcbQedR4S4
-	 NBl/qn1NZV6tCLSHWM0VpIzYIvf4l/+1S+sM/WofNefrKBBT924piADQKITN6jj6rrejd
-	 7qHr+jv+jxCvjkI8VIyR/bXy64Nwm+/Q6ZVGusO7A24XgAKBnrv6IcM3XgfIf4ljeSWNj
-	 zWdMPA6Yv/yhJ6t39e91PpvbNBfOVVrjshbAWwUH5akHsgkmWTGAvFwqN8LtaBQ772g==
+	c=relaxed/relaxed; t=1798343762;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vKFvMCI+FH/FMW54RQifBiQTiHSDJXF8EG08Ww9TYGM=;
+	b=ClvIr6Jvh3nvBX48sTpX6rrzdBneHGGprtQwVTjxy0y0rEh5DdWoJpqwruwRKb2g+OFY
+	 LTWJffSBqowBe6bSvH4UoX/f1/vDuJSX5UZV2B62xIzj8wRSNmLCbEZSIcA6TUd7wcI33
+	 qn76uqGKR01NauJikW3+01wJe/vTLtoXCqtzj2s5ZQXipdotri2v64ZbNhNULHGUqDo42
+	 nXftFaJFs0dFrzb25UUIhClPqTub/hGN3AqadPRC6vROPy0/HERwyJDeG1y4NHDicsGRZ
+	 gfS5yLk+LqbAq+yMHmIiFgTP/0mKv+iFd1+ZZQspIH+0+T9kI96GH7mWqWmZRYuhaVw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4B6BF1F000DB;
-	Sun, 27 Dec 2026 03:55:59 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3F9701F000D9;
+	Sun, 27 Dec 2026 03:56:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798343761;
-	bh=Nkkm7dDD3J5fw0xj/PkQV3DI8OpDGOCNLLeTiDRHpd8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=a8TeXYJbe+OSoG3wTteUWPtW39VxDTwPB9tmzww1Yoe+lNNv1OmdR5GxhW9xtxQqT
-	 z8wDV1ieRwtZB9DTtWDWEHVAHN8UpewuMYz+IB5G75clkBhwKEvhTUTecV2Lqh8yhQ
-	 4z0oP1J95XoBIzj2RXUIOuEeIZCPFlba5+20iPTvc7Z4ZNvS2rvArv7fPs1JlK9N8s
-	 LMgnprNt+mNtGWQUb3CjhS+1z7yQauAqGzdpQMMD6jbiOeyeBouSZnJgud9O5vjyWG
-	 r/Bo6P7Oi8HjQjex9v3jYT+GMY0VJ9wnkIabdYYNl1A4fr+xY24ep/sKh0+Q4V1nLi
-	 xheVnDTLHPS2g==
+	s=k20260515; t=1798343762;
+	bh=vKFvMCI+FH/FMW54RQifBiQTiHSDJXF8EG08Ww9TYGM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=eYhA61kGef+Qyl892ftZEP8T37MBNeoXI55HGsqXLOpdLLZyDALXE6T3oI4Sh6maA
+	 MyIixbufJi4ScsQKX7xUWILwCV1q2Pu4QC9fsoEGoXXyRWsQDlssjLcnRpIwe2h4xZ
+	 BeoWNxP8KGYviST9V5PVwzXR3XyZU1QIfE7En8SmSEgWaXqYUkQhxnAzclAFQxd0O2
+	 jLseNjpp5ZouM9VtvoxShe0ctwNslGN4+uZJPgrq9P2OWM2MRI27AtxeWOSazsxFl9
+	 f4JWRAOdkc6be4kQB1yuTH9YhYG/pQ52FrTul4sXeGSiSmKSOmJpCn3JtEKtom0Q41
+	 R15+RciuxuVEQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9E30457F02;
-	Sun, 27 Dec 2026 03:55:58 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3321957F06;
+	Sun, 27 Dec 2026 03:55:59 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Subject: [PATCH RFC 00/48] mfd: qcom-spmi-pmic: Describe SPMI PMICs with a
- single DT node
-Date: Sun, 27 Dec 2026 05:55:04 +0200
-Message-Id: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
+Date: Sun, 27 Dec 2026 05:55:06 +0200
+Subject: [PATCH RFC 02/48] dt-bindings: leds: leds-qcom-lpg: Allow using
+ NVMEM cells for SDAM
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -85,12 +84,9 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIABmMMGsC/z2NSw7CMAxEr1J5jSWSuKR0i8QB2CIWieNAEOXTt
- BUS4u6Ej1h4MdabeQ/I0ifJ0FYP6GVKOV3OJahZBXxw571gCiWDnuuF0prQE+Zrl7AcYzy5AYn
- ICi+X0VCA0rv2EtP9s7mFzXoFu+8zj/4oPLzXflgvt7EYhx/7F7bVV6cM3vjSYQ6uQ1+zMY0tF
- mvaSb0nvMuCBejS0FaWtOfaR8VKB2LXLIKYQHUsNbK2UcboEGqC3fP5Ap/E6Fr3AAAA
-X-Change-ID: 20261224-b4-spmi-pmic-flat-4447ec99f34d
+Message-Id: <20261227-b4-spmi-pmic-flat-v1-2-b3488aad9392@oss.qualcomm.com>
+References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
@@ -126,321 +122,128 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=17875;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2832;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=7DrgJWP4zRYTlcaNjNCigR8AQJlXV44Ogw9lM7vjI4s=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMIwc+C52eyoRgiSPU1nOsILZ/Szk+DodkmCKL
- hVKPoVH5b2JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazCMHAAKCRCLPIo+Aiko
- 1Z74B/4tX1USLIJF5qY6CLPFf6HGdxV7e6GxUE+U2OLqvLZYaa5t8/UamWli67CpRK3DvW5FU4k
- C7hBQH8+tqXzqlhWY6aeq8StJAcRky4ogHBiYQl7EDCqW/2dY0soSdPsUo6HpzjZCHvqKDLkQJk
- T4FmDuPlhofPv9+wQ3YJMXL6/ajddFpq/4BQf+RmobXxIg5apU0WL2XtZQtqwMj8P3/K8j6+NxB
- bihFQuOsrI1d9Fu9F7cgFBe9K0eqImXN3ymFgSyDJAJosxt63stk31X4sxvcuc1/rGCVfFxIEMV
- +8AblVJtjTF6mUe7ns2Z/hHMCvpcSdRvBElYYp2s0gTBjeK1
+ bh=I/u15OLiBATCQosvxaOss6w2kmgCUPtte82dxqdy+Zw=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMIwe0UhrFD00BV0uB/JS7La8I/c8hwdVPZxab
+ a8HfGFZAymJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazCMHgAKCRCLPIo+Aiko
+ 1WQoCACVYprXMdFbrd/6oyrsEB8nmiKvRxnfmh+Ne5OBLJ2fwsyF/SbOsiXGzQ9wRG7BBa/ieGg
+ TQ9T+sIU2qSTqCCJ2Ff4C2IyhqM8XK/IRtpDixNhgTMn7Y3sbRgBsnjag19LepDk6Qbzntzlor6
+ QQBTsTQ7CX/1IXCb8LnuweKqu8uKXswqXLI3AHnc/GdyKal68/a7Fw1unPIw38Oi2O7LrFP4Bpx
+ oze4GQK1FWC/ME5EdW43rGgIL157QK30B6rtbjRz/gJlC3tt1oEORnXCE5auIObY237XJdtFC1E
+ XAxyW7vlC3mFE/9ZqbRFg3JZZxLkaHPI5v3y01VCnLpkUiQp
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
  dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
 X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Reply-To: dmitry.baryshkov@oss.qualcomm.com
+Content-Transfer-Encoding: 7bit
 
-Each Qualcomm SPMI PMIC is described by several device nodes, one per SPMI
-user ID, and by a subnode for each of its functions. The subnodes repeat
-the data fixed by the PMIC type: register offsets and interrupts, with the
-user ID being a part of each interrupt specifier. As a result the PMIC
-can't be described in the board file in a sensible way. We have to carry
-DTSI files per PMIC, or per set of PMICs if the same PMIC is used at
-different user IDs, and have the boards override parts of them.
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-This rework has been pending since 2024. Johan Hovold described the issues
-of the SPMI PMIC bindings in the cover letter of the PM8008 series [1]:
-internal register offsets and interrupts being a part of DT, the user ID
-being repeated in every interrupt specifier, a set of DTSI files being
-required to work around that and PMICs with two user IDs being modelled as
-two separate devices. That series moved PM8008, which is an I2C PMIC, to a
-single node with only the board-specific data and suggested doing the same
-for the SPMI PMICs, but the SPMI part was never followed up.
+The LPG uses the nvmem property to refer to the SDAM modules with the
+channel data and the LUT, which requires each module to be an NVMEM device.
+This is not the case for the PMICs described by a single node: they have
+one NVMEM device for all SDAM modules and the nvmem property has no way to
+select one of them.
 
-Do that now, using RB5 (PM8150, PM8150B and PM8150L), SC8180X Primus (two
-PMC8180 and PMC8180C, compatible with PM8150 and PM8150C), RB3 Gen 2
-(PMK8350, PM7325, PM8350C and PM7250B), RB2 (PM6125 and PMI632) and DB410c
-(PM8916) as examples. The PMIC node lists all its user IDs in the reg
-property, the register offsets and interrupts are known by the driver. The
-PMICs of RB5, Primus, RB3 Gen 2 and RB2 are described in the board files.
-PM8916 is described in the file with the regulators common to the MSM8916
-boards.
-
-PM8916 was added to cover an older PMIC with different functions: it has a
-different ADC, MPPs next to the GPIOs, an audio codec on the second user ID
-and a watchdog. The GPIOs are provided by the PMIC node, MPPs have a
-subnode. The charger, BMS, USB detection and vibrator are not converted, so
-boards using them can not be switched yet. For this reason
-msm8916-pm8916.dtsi, which now uses the new bindings, is accompanied by a
-legacy version, used by all MSM8916 boards except DB410c. Boards which are
-added in the meantime have to include the latter.
-
-RB3 Gen 2 was added to cover the PMICs using just one user ID and the LPG
-which keeps its data in SDAM. The flash LED controller of PM8350C is not
-converted, the board doesn't use it. RB2 was added to cover the LPG which
-uses just one SDAM module and PBS. The charger and the vibrator of PMI632
-are not converted, so boards using the latter can not be switched yet.
-
-SMB2351 and PMK8002 on Primus keep using the existing bindings for now.
-
-The regulators controlled via SPMI are not covered either, none of the
-converted boards use them. They will follow the PM8008 model: a regulators
-subnode without a compatible, with the supplies being specified in the PMIC
-node.
-
-The older SSBI PMICs (PM8018, PM8058, PM8821 and PM8921) can follow the
-same model later. They are not a part of this series. The main difference
-is that the SSBI PMIC is an interrupt controller on its own, so its
-internal interrupts will need a separate IRQ domain, like it is done for
-PM8008.
-
-Functions are platform devices created by the PMIC driver. They use the
-subnode with their configuration, if there is any, or share the PMIC node
-otherwise. Functions which do not need any board data (RTC and watchdog)
-are registered unless they are disabled in DT, the PBS of PMI632 is always
-registered, all others require a property or a subnode. The series also
-fixes the temperature alarm of PM8008, which had no driver.
-
-This affects the device links created by fw_devlink. Consumers of a
-function having a subnode, e.g. of a regulator or an ADC, are linked to the
-device of that function, as before. Consumers of a function sharing the
-PMIC node, e.g. of a GPIO, are linked to the PMIC, like it is done for
-PM8008. They still do not probe before the PMIC, but unbinding just the
-GPIO driver no longer unbinds them. The temperature alarm also shares the
-PMIC node, so there is no link between it and the ADC providing the die
-temperature. If the ADC is not available yet, the driver defers its probe.
-For the same reason functions which use resources provided by other devices
-should have a subnode, otherwise the whole PMIC has to wait for those
-devices. The temperature alarm of PM7325 is an exception: it uses the ADC
-of PMK8350, so PM7325 and the users of its GPIOs probe after that ADC.
-
-A PMIC can have several SDAM modules, each having 128 bytes of memory in
-its own register block. The existing bindings use a device per module and
-the register offsets for the cells. The PMIC node has a single nvram
-subnode instead, providing the memory of all modules as a contiguous space
-of 128-byte pages. The LPG of some PMICs keeps its data and the LUT in SDAM
-and has to start the PBS sequence using the registers next to the memory.
-It gets the modules from the NVMEM cells covering the corresponding pages
-and uses a function provided by the SDAM driver to control the trigger.
-PMI632 uses PBS instead. It has nothing specific to the board, so it is not
-described in the DT and the LPG uses the PBS of the same PMIC. The cells
-have different offsets now, so on RB3 Gen 2 the name of the reboot reason
-cell in sysfs changes. The LPG code for the existing DTs still accesses
-these registers via NVMEM, so the series depends on the fix for the size of
-the SDAM device [2].
-
-Existing DTs continue to work. PMIC compatibles do not change, except for
-PMC8180 and PMC8180C gaining fallbacks. The driver recognises the new
-bindings by the PMIC node having no #address-cells and listing all user IDs
-in the reg property. The existing nodes for the second user ID of PM6125,
-PMC8180C, PMP8074 and PMS405 have no #address-cells either, but they have
-just one reg entry. For the PMICs with one user ID the lack of
-
-PMICs of that kind have this property.
-
-The series starts with the bindings, followed by the driver core, OF and
-MFD core changes and the helper, the function drivers, the PMIC drivers and
-finally the DTs.
-
-Merge order: the function drivers depend on the platform_get_match_data()
-and "soc: qcom: spmi-pmic" patches. The last LPG patch depends on the NVMEM
-ones. The PM8008 patch has to be merged after the driver core, MFD core and
-temp-alarm ones: the temperature alarm shares the device node of PM8008,
-but has to get its own interrupt rather than the one of the PMIC. The RB5,
-Primus, RB3 Gen 2, RB2 and DB410c conversions should land only after the
-driver changes are in. A kernel without them creates none of the PMIC
-functions if it is booted with a converted DT. The "of: device" patch is
-only required for loading the function drivers automatically if they are
-built as modules.
-
-Open questions:
-
-- of: device: a subnode without a compatible breaks autoloading of the
-  module for the device using it. Should it be handled in the OF code, as
-  done here?
-
-- SDAM: is it fine to use a single NVMEM device for all SDAM modules of the
-  PMIC, and should the NVMEM core provide a way to get the device and the
-  offset of a cell? The latter is required to write a part of the cell.
-
-- Several other PMIC DTSI files use the compatible of a different PMIC.
-  They have to be fixed before converting the PMICs in question.
-
-Testing: boot-tested in QEMU with a register-backed mock SPMI controller,
-using the PMIC nodes from the old and the new RB5 DT. Both result in the
-same interrupts, registers being accessed, ADC channel programming, IIO
-channels, thermal zones, input devices, LEDs, regulators and GPIO lines.
-The same is true for the old DT with #address-cells dropped from the nodes
-for the second user IDs. The PMIC nodes of Primus were compared in the same
-way. The only difference is that the revision registers of the second user
-IDs are no longer read.
-
-The device links were checked in QEMU by adding a consumer of both the
-PM8150B VBUS regulator and a PM8150B GPIO to the old and the new RB5 DT.
-
-SDAM was tested on RB5 with the nvram nodes added to PM8150 and PM8150B:
-the contents match the registers and the read-only registers can not be
-written.
-
-RB3 Gen 2 was booted with the old and the new DT, providing the same set of
-PMIC interrupts, IIO channels, thermal zones, input devices, RTC, Type-C
-port and GPIO configuration. The LED brightness and the hardware patterns,
-which use SDAM, are programmed in the same way. The PCIe switch, using the
-GPIOs of PM8350C, and the devices behind it are enumerated with both DTs.
-The USB controller behind the switch is not stable on my board, with either
-of them. Rebooting to the bootloader ends up in fastboot. Rebooting to
-recovery writes the same value to the same register, but entering recovery
-was not checked.
-
-RB2 was booted with the old and the new DT, providing the same set of PMIC
-interrupts, IIO channels, thermal zones, input devices, RTC, VBUS
-regulator, Type-C port and GPIO configuration. The LPG of PMI632 was tested
-by enabling it in the DT, using both the existing and the new bindings. The
-registers are programmed in the same way as before the series.
-
-RB5 was also booted with the old and the new DT, providing the same set of
-PMIC interrupts, IIO channels, thermal zones, LEDs, regulators, Type-C port
-and GPIO controllers. Primus was booted into a small ramdisk with the old
-and the new DT, providing the same set of PMIC interrupts, IIO channels,
-thermal zones, input devices, RTC and backlight. DB410c was booted with the
-old and the new DT too, with the same interrupts, IIO channels, thermal
-zone, keys, LEDs, RTC, sound card, GPIOs and MPPs. An LED connected to an
-MPP can be controlled and an MPP can be used as an interrupt source. Audio
-playback, the PWM of PM8916 and the watchdog reset were not tested. The
-PM8008 temperature alarm was tested on RB1 with the PMIC enabled and a
-thermal zone added to the DT: the zone is registered and the alarm uses its
-own interrupt.
-
-[1] https://lore.kernel.org/all/20240608155526.12996-1-johan+linaro@kernel.org/
-[2] https://lore.kernel.org/all/20261213-qcom-sdam-v1-1-9ccdd9237454@oss.qualcomm.com/
+Allow describing the modules with the NVMEM cells instead.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
-Dmitry Baryshkov (48):
-      dt-bindings: spmi: Allow several user IDs per device
-      dt-bindings: leds: leds-qcom-lpg: Allow using NVMEM cells for SDAM
-      dt-bindings: mfd: qcom,spmi-pmic: Describe PMICs as single devices
-      driver core: platform: Prefer IRQ resources if the OF node is reused
-      driver core: platform: Add platform_get_match_data()
-      of: device: Do not report a modalias for nodes without a compatible
-      mfd: core: Allow cells to share the OF node of the parent
-      soc: qcom: spmi-pmic: Add a helper to get the base of a function
-      nvmem: core: Add a way to get the device and the offset of a cell
-      nvmem: qcom-spmi-sdam: Support devices created by the PMIC driver
-      nvmem: qcom-spmi-sdam: Add a function to control the PBS trigger
-      soc: qcom: pbs: Support devices created by the PMIC driver
-      soc: qcom: pbs: Find the PBS of the same PMIC
-      thermal: qcom: temp-alarm: Support devices created by the PMIC driver
-      thermal: qcom: adc-tm5: Support devices created by the PMIC driver
-      pinctrl: qcom: spmi-gpio: Support devices created by the PMIC driver
-      pinctrl: qcom: spmi-mpp: Support devices created by the PMIC driver
-      iio: adc: qcom-spmi-adc5: Support devices created by the PMIC driver
-      iio: adc: qcom-spmi-vadc: Support devices created by the PMIC driver
-      rtc: pm8xxx: Support devices created by the PMIC driver
-      power: reset: qcom-pon: Support devices created by the PMIC driver
-      Input: pm8941-pwrkey - support devices created by the PMIC driver
-      watchdog: pm8916_wdt: Support devices created by the PMIC driver
-      leds: rgb: leds-qcom-lpg: Support devices created by the PMIC driver
-      leds: rgb: leds-qcom-lpg: Wrap the writes to SDAM
-      leds: rgb: leds-qcom-lpg: Support SDAM described by the NVMEM cells
-      regulator: qcom_usb_vbus: Support devices created by the PMIC driver
-      usb: typec: qcom-pmic-typec: Support devices created by the PMIC driver
-      ASoC: codecs: msm8916-wcd-analog: Support devices created by the PMIC driver
-      mfd: qcom-pm8008: Fix temperature alarm
-      mfd: qcom-spmi-pmic: Support PMICs described by a single device node
-      mfd: qcom-spmi-pmic: Describe PM8150B functions
-      mfd: qcom-spmi-pmic: Describe PM8150C functions
-      mfd: qcom-spmi-pmic: Describe PM8150L functions
-      mfd: qcom-spmi-pmic: Describe PM8916 functions
-      mfd: qcom-spmi-pmic: Describe PM7250B functions
-      mfd: qcom-spmi-pmic: Describe PM7325 functions
-      mfd: qcom-spmi-pmic: Describe PM8350C functions
-      mfd: qcom-spmi-pmic: Describe PMK8350 functions
-      mfd: qcom-spmi-pmic: Describe PM6125 functions
-      mfd: qcom-spmi-pmic: Describe PMI632 functions
-      arm64: dts: qcom: qrb5165-rb5: Describe PMICs in the board file
-      arm64: dts: qcom: sc8180x-primus: Describe PMICs in the board file
-      arm64: dts: qcom: qcs6490-rb3gen2: Describe PMICs in the board file
-      arm64: dts: qcom: qrb4210-rb2: Describe PMICs in the board file
-      arm64: dts: qcom: msm8916: Split msm8916-pm8916.dtsi
-      arm64: dts: qcom: msm8916: Describe PM8916 with a single node
-      arm64: dts: qcom: apq8016-sbc: Switch to the new PM8916 bindings
+ .../devicetree/bindings/leds/leds-qcom-lpg.yaml    | 51 ++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
 
- .../devicetree/bindings/leds/leds-qcom-lpg.yaml    |   51 +
- .../devicetree/bindings/mfd/qcom,pm8150.yaml       | 1141 ++++++++++++++++++++
- .../devicetree/bindings/mfd/qcom,spmi-pmic.yaml    |  211 ++--
- Documentation/devicetree/bindings/spmi/spmi.yaml   |   18 +-
- arch/arm64/boot/dts/qcom/apq8016-sbc.dts           |   22 +-
- .../boot/dts/qcom/apq8016-schneider-hmibsc.dts     |    2 +-
- arch/arm64/boot/dts/qcom/msm8916-acer-a1-724.dts   |    2 +-
- .../boot/dts/qcom/msm8916-alcatel-idol347.dts      |    2 +-
- arch/arm64/boot/dts/qcom/msm8916-asus-z00l.dts     |    2 +-
- arch/arm64/boot/dts/qcom/msm8916-gplus-fl8005a.dts |    2 +-
- arch/arm64/boot/dts/qcom/msm8916-huawei-g7.dts     |    2 +-
- arch/arm64/boot/dts/qcom/msm8916-lg-c50.dts        |    2 +-
- arch/arm64/boot/dts/qcom/msm8916-lg-m216.dts       |    2 +-
- .../boot/dts/qcom/msm8916-longcheer-l8150.dts      |    2 +-
- .../boot/dts/qcom/msm8916-longcheer-l8910.dts      |    2 +-
- .../boot/dts/qcom/msm8916-motorola-common.dtsi     |    2 +-
- arch/arm64/boot/dts/qcom/msm8916-mtp.dts           |    2 +-
- .../arm64/boot/dts/qcom/msm8916-pm8916-legacy.dtsi |   16 +
- ...-pm8916.dtsi => msm8916-pm8916-regulators.dtsi} |   11 +-
- arch/arm64/boot/dts/qcom/msm8916-pm8916.dtsi       |  223 ++--
- .../dts/qcom/msm8916-samsung-a2015-common.dtsi     |    2 +-
- .../dts/qcom/msm8916-samsung-fortuna-common.dtsi   |    2 +-
- .../boot/dts/qcom/msm8916-samsung-gt5-common.dtsi  |    2 +-
- .../boot/dts/qcom/msm8916-samsung-j5-common.dtsi   |    2 +-
- .../boot/dts/qcom/msm8916-samsung-serranove.dts    |    2 +-
- arch/arm64/boot/dts/qcom/msm8916-ufi.dtsi          |    2 +-
- arch/arm64/boot/dts/qcom/msm8916-wiko-chuppito.dts |    2 +-
- .../boot/dts/qcom/msm8916-wingtech-wt865x8.dtsi    |    2 +-
- .../boot/dts/qcom/msm8916-wingtech-wt88047.dts     |    2 +-
- arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts       |  670 ++++++++----
- arch/arm64/boot/dts/qcom/qrb4210-rb2.dts           |  324 ++++--
- arch/arm64/boot/dts/qcom/qrb5165-rb5.dts           |  703 +++++++-----
- arch/arm64/boot/dts/qcom/sc8180x-primus.dts        |  295 ++++-
- drivers/base/platform.c                            |   30 +-
- drivers/iio/adc/qcom-spmi-adc5.c                   |   15 +-
- drivers/iio/adc/qcom-spmi-vadc.c                   |   12 +-
- drivers/input/misc/pm8941-pwrkey.c                 |   44 +-
- drivers/leds/rgb/Kconfig                           |    1 +
- drivers/leds/rgb/leds-qcom-lpg.c                   |  153 ++-
- drivers/mfd/mfd-core.c                             |    3 +
- drivers/mfd/qcom-pm8008.c                          |    8 +-
- drivers/mfd/qcom-spmi-pmic.c                       |  565 +++++++++-
- drivers/nvmem/core.c                               |   19 +
- drivers/nvmem/qcom-spmi-sdam.c                     |  144 ++-
- drivers/of/device.c                                |   10 +-
- drivers/pinctrl/qcom/pinctrl-spmi-gpio.c           |   24 +-
- drivers/pinctrl/qcom/pinctrl-spmi-mpp.c            |   17 +-
- drivers/power/reset/qcom-pon.c                     |   16 +-
- drivers/regulator/qcom_usb_vbus-regulator.c        |   13 +-
- drivers/rtc/rtc-pm8xxx.c                           |   16 +-
- drivers/soc/qcom/qcom-pbs.c                        |   48 +-
- drivers/thermal/qcom/qcom-spmi-adc-tm5.c           |   17 +-
- drivers/thermal/qcom/qcom-spmi-temp-alarm.c        |   35 +-
- drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c      |   17 +-
- drivers/watchdog/pm8916_wdt.c                      |   21 +-
- include/dt-bindings/nvmem/qcom,pmic-sdam.h         |   15 +
- include/linux/mfd/core.h                           |   14 +
- include/linux/nvmem-consumer.h                     |    7 +
- include/linux/platform_device.h                    |    2 +
- include/linux/soc/qcom/qcom-spmi-sdam.h            |   23 +
- include/soc/qcom/qcom-spmi-pmic.h                  |   29 +
- sound/soc/codecs/msm8916-wcd-analog.c              |    9 +-
- 62 files changed, 4092 insertions(+), 962 deletions(-)
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261224-b4-spmi-pmic-flat-4447ec99f34d
-prerequisite-change-id: 20261213-qcom-sdam-b5c3387f3473:v1
-prerequisite-patch-id: 2ab1b88e5920800429002f7d4d8c2f79c58c5fa0
+diff --git a/Documentation/devicetree/bindings/leds/leds-qcom-lpg.yaml b/Documentation/devicetree/bindings/leds/leds-qcom-lpg.yaml
+index 3da0fe532e74..893081907ce5 100644
+--- a/Documentation/devicetree/bindings/leds/leds-qcom-lpg.yaml
++++ b/Documentation/devicetree/bindings/leds/leds-qcom-lpg.yaml
+@@ -94,6 +94,20 @@ properties:
+       - const: lpg_chan_sdam
+       - const: lut_sdam
+ 
++  nvmem-cells:
++    description:
++      The same SDAM modules as in the nvmem property, described by the cells
++      covering the whole memory of the module (128 bytes). It has to be used if
++      the PMIC provides a single NVMEM device for all of its SDAM modules.
++    minItems: 1
++    maxItems: 2
++
++  nvmem-cell-names:
++    minItems: 1
++    items:
++      - const: lpg_chan_sdam
++      - const: lut_sdam
++
+   qcom,pbs:
+     $ref: /schemas/types.yaml#/definitions/phandle
+     description: >
+@@ -165,6 +179,8 @@ allOf:
+       properties:
+         nvmem: false
+         nvmem-names: false
++        nvmem-cells: false
++        nvmem-cell-names: false
+ 
+   - if:
+       properties:
+@@ -177,6 +193,10 @@ allOf:
+           maxItems: 1
+         nvmem-names:
+           maxItems: 1
++        nvmem-cells:
++          maxItems: 1
++        nvmem-cell-names:
++          maxItems: 1
+ 
+   - if:
+       properties:
+@@ -190,6 +210,18 @@ allOf:
+           minItems: 2
+         nvmem-names:
+           minItems: 2
++        nvmem-cells:
++          minItems: 2
++        nvmem-cell-names:
++          minItems: 2
++
++  - if:
++      required:
++        - nvmem
++    then:
++      properties:
++        nvmem-cells: false
++        nvmem-cell-names: false
+ 
+ examples:
+   - |
+@@ -306,3 +338,22 @@ examples:
+         label = "blue";
+       };
+     };
++  - |
++    #include <dt-bindings/leds/common.h>
++
++    led-controller {
++      compatible = "qcom,pm8350c-pwm";
++
++      #address-cells = <1>;
++      #size-cells = <0>;
++      #pwm-cells = <2>;
++
++      nvmem-cells = <&lpg_chan_sdam>, <&lut_sdam>;
++      nvmem-cell-names = "lpg_chan_sdam", "lut_sdam";
++
++      led@1 {
++        reg = <1>;
++        color = <LED_COLOR_ID_GREEN>;
++        function = LED_FUNCTION_INDICATOR;
++      };
++    };
 
-Best regards,
---  
-With best wishes
-Dmitry
+-- 
+2.47.3
 
 
