@@ -1,89 +1,148 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798346138;
-	b=2DlrlOL1bRyk5oc0OO1rGfoi8bP/g5+fAB9pX6Ow0pCmudUCoDMqHjZPpMIdwO+55waj
-	 6MbHpa1QxiCSqMnC0TB24dysswDE0Qd9GY0JsLoSt+vSIljToBgTgvg4Wijn9BnCNp7g8
-	 Nvl7+NXmvPR44SZaIMs2LKm/r87DhcfJV5DNBhM5yQXXnifJXZuJIqLUhkrcKPVGVBbKl
-	 NwUZQGXlsaLcascrUqXUfICCnk1SReYeY7XYP1kh+r4vFNtePmH+Bw9rdhfg70r92eNQT
-	 SOqfzugXW201WRxI1MNwpMFP1soAXuCupax/ec+jLrC8h/JiMCUhQ9TDews3gmaNR9w==
+	t=1798351219;
+	b=AN/PSnWJspl0xDyWPC2a1odQcAeSTXIP9GCgEKVPU+pZ1/oMRSp3DwRyg/kZmUDLr5GE
+	 viVU6c+hJMhEXnLGjEpnXoPqmBO7sNtuGk3z0TW0rMxVplyKPJEUFgudCaTa+3v8oCtO1
+	 QwGsroqt9JaTX8MKejmuh/oAA+nS+tfzU9fRW8v47fPf8nNbJBxUCNPM8qgd4MKMe05W3
+	 wBf48R+zc2ojzsLB3HMmVDEIgUoQq1GqXUsQcA9kzU7EfJLoLG0N3u5u6SyDaD4roJKXd
+	 dUQ8tT9kN78aSdDMmCPFupvnae6fwABh4nfTo28mpgIeKBCa1zzX7Xw38QDwPnR6c/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798346138;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Sender:Date:X-OQ-MSGID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=0cbBp+6LkebpHjj8FLg95NZ3XLl7+ak0Z9Yt5HgEMoU=;
-	b=JUpkguildXhC3L0kro4y2Tza26lXqUCZfd2ORkYDfuQCzUc0gB02iDAlAYZq2gvoqn8v
-	 KMGTaADAkTxpyJhYqOV+ghAADrkP0Y8ajOsxkuuJ8IgfkOcgkXqa0eiLnMtqZF08We/jV
-	 /9FPahb7v8Eg47IR7RrUlG14WIK3eNQsEFDH6LC5fMEaAxm9OtkeoBjBU1lFakJrJhsyB
-	 2yNqGXfBRIECFyiThxo8dDLSxbiVavuMczK8L/imAEvpwwxV9lLDic2aG7SHsvtlehvjg
-	 NBp+CqxhX1ypt2LuqV6XiXcEaeVDuhDiEas2v5Ydfc3Dn775kc/KnaevLoUb9fygrrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798351219;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Content-Disposition;
+	bh=3+7o+vgA53fVdNkqKgUGwwNq07WioeWfBW3tMZdltHA=;
+	b=vacn8zHz2615RsO1ylx916djYv2WOIckSfMeNUJlX3q/Q8Zp2/9RHKyOS8L4OD4ph8h1
+	 orGhWfAzOXd1b1EkW0BNiUbKatc29QjF3GdQSCo3z1Q7M9jD5ER9yWmbHf3ga6cPviYoC
+	 YbcfRjf+ksV1fEephWI6sa9ImM1eEn54rkT60MmVqq4vi5sQbnB8pMcgzl3BO6TGfXha5
+	 SSiq81e8g9nX6ZuxtX/CgYNvaAi2u805uCW2sYNAvcKPZu/Wz7MaAbBQM+A0U+Zqgzm8R
+	 ne8thKIPSI+BaJHhfXyNUGVyCqDUIfboYSbBJrlMvRp6DR7F8hZWljdNkjNJB1+CaPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vip.qq.com;
-	spf=pass smtp.mailfrom=vip.qq.com;
-	dkim=pass header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=bFlfHuVo;
-	arc=none smtp.remote-ip=162.62.58.216
-Received: from out162-62-58-216.mail.qq.com (out162-62-58-216.mail.qq.com [162.62.58.216])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HqsSRINX;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEDEA606A31F
-	for <linux-pm@vger.kernel.org>; Sun, 27 Dec 2026 04:35:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEDEA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vip.qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vip.qq.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id F0C0F606A326
+	for <linux-pm@vger.kernel.org>; Sun, 27 Dec 2026 06:00:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0C0F606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=bFlfHuVo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
-	s=s201512; t=1798346132;
-	bh=0cbBp+6LkebpHjj8FLg95NZ3XLl7+ak0Z9Yt5HgEMoU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=bFlfHuVojf0u5wpVXQu7TNMZ+cDlkVs3mtV4pGXEbEJ0BvJ8zIKw2EjrCDry36dMC
-	 eKNFLd+mb26C57mAN7Yxxto0StgpNydxmljv8WMHRyBf9VUvE8/70gBawJLu6IbpVZ
-	 Ho6E+ISyMy6SXHPPrcP4JvWDM0u5/CSc8yQ2emMU=
-Received: from localhost ([122.4.102.198])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id 8DEBCC0C; Sun, 27 Dec 2026 12:35:30 +0800
-X-QQ-mid: xmsmtpt1798346130tak4yiv9m
-Message-ID: <tencent_8E9C9D57F37E2EC95900626D47F8C276B008@qq.com>
-X-QQ-XMAILINFO: NxF5De9alh3H2A3dDQFqyNnJvNycVCUz4dGIHS9hTEF9MaLOLzdc3zNM50iAGk
-	 Qo6Nq0SICNr6hkLnPgv9XPA03NvFuu223wecKA78dY79ouTEzFyZvJIhuaC/hdkmhQZj+Pa7k5nU
-	 hC0iTPPgOXvyb99XnaSoTHfO1ymOyw2aJTqbEx0odhU47/edGoK8yYAT/Zq3SPL/3tvyXpdC4yLO
-	 pzyqrJ5rLQyMYo8kwLkFMJMIW/7tqZL9cdTp80941iG6bZkZD2byRWmDCBsuYgNhuqMdJfJUqQUw
-	 L4U9woWbsEuIBLsAqBw5vTDiWwLgk7REjo200m3xaK1onTYDx3xPan+V4GDEYXbmfR8QZIYfkiYw
-	 115N/xE/9/w+Vzz0DDbMKw37e0VTN2CyoFmxbF4gPGdbLGyeyikl+kEKwxbhn6zgNopzsgEiGCX9
-	 +9k+1JvPCTWrLFilf0y16KUfUwlD7QTwwe2M6O+Ee64C6Tn3g96ADHIJ71bOiEtAgELC2kjAk8eL
-	 suoFzvuvxER6Bxdl45XPf5gvHyMy9gr/44ErcPGBomJ5tXUKbtruaMjpTdPyma8pd/7nDvlLhoaR
-	 92/vTzQq1n4LpMBw5y+n8yO0ZQTMECcGUaU5Zqdr8Ha7iIdEfovKlHPof+M+Yilzkv4Ny7+8yS99
-	 NfeSaJaUk0XK8dXoZwooKWW55DsDXlhTuZwln2R9M4DPL7z1yjjxWQcAS6mq0+DIZNWRoCxUd4QE
-	 U9xYN2+BzpXROIJKsfb7+NmNCKzOLDRK1f+wJkc/F+PxfqOv/G7NNRHCLgJ0gu8SbSaOKfLRDNZB
-	 aBQrhdeYUstDWzhZbZmr87tJAzkz7wk/dh1OFvkP6YaOGCJA9OGLYp4XYAGJy+ctXLXYOEyW0MuZ
-	 l15XDV3fQgMYAl9lZyhsFcttx2HTKVbCorwj3enaK90Fw4DqemgGaWjuqJ/VZN+YavJA3Fcar/zt
-	 rcnd6CGKQziP1jgShA6XojKD6JeYV2TBsG1LigA20fZHhmKgmjWPHa4CVa6zDMRwy7HetVzE+5G2
-	 0XjmgQSfUCkJ3vCuglxMWHwDxpso/cTLcucjAp99P8YLVvDTAKTAJhcisR5V6PugqLPrW3XPL6c1
-	 Z3rNametBE59VUXBSFl0UDK2YWnQ==
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-Sender: pnut@vip.qq.com
-Date: Sun, 27 Dec 2026 12:35:30 +0800
-X-OQ-MSGID: <b5628b5c1681c1868aef26d3b3216dff@vip.qq.com>
-From: Ruiqi Liu <Pnut@vip.qq.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
- Chen-Yu Tsai <wenst@chromium.org>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- Ulf Hansson <ulfh@kernel.org>,
- Sebastian Reichel <sebastian.reichel@collabora.com>,
- Heiko Stuebner <heiko@sntech.de>,
- linux-mediatek@lists.infradead.org,
- linux-pm@vger.kernel.org,
- linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] regulator: of: Use node parameter in of_get_regulator()
- fallback
-In-Reply-To: <179833162495.962067.7538941819890139930.b4-review@b4>
-References: <20261225-b4-regulator-of-get-node-v1-1-60bbd92f572d@vip.qq.com>
- <179833162495.962067.7538941819890139930.b4-review@b4>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HqsSRINX
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1d6231bbce7so1792803c88.0
+        for <linux-pm@vger.kernel.org>; Sat, 26 Dec 2026 22:00:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798351218; x=1798956018; darn=vger.kernel.org;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3+7o+vgA53fVdNkqKgUGwwNq07WioeWfBW3tMZdltHA=;
+        b=HqsSRINXxXc/iRPCA+mvZK49nTuStnaF4vD0Jeh51ApP9D6rbyDO7HdVNNIFhjL4wj
+         RW4ijztTIHt1Izu+kQNu9+D1DH4ljkKPR14OzuPwZBKYgQcgir4oGBwQAfyVs5k6bPkf
+         4PPg9MqAomNT5ZQufQomtoN9AIvd9+FBLKMSfEOOe+Tyu8xqqi35ZcmcsfSpD29/16Zi
+         vAT0Y2n+JB/INzCET0GrIksbm+KSuzcL1+/y7qm3cn9+1SMYGAFlLpKNw1H14easenEO
+         AYMpiC2kzGASBL1mS6/57vf6T9M7dCk98kquudRcbwP0L35klRb7s+KCio0TYEMemDM/
+         aeAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798351218; x=1798956018;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=3+7o+vgA53fVdNkqKgUGwwNq07WioeWfBW3tMZdltHA=;
+        b=KVdyFISwkNvtdgM70DV4SU7wSsqfWvD7pzoOIBaifTVqFHetv7fOrtvVc2pyirFGq3
+         btvXQnG8FWULOzcvANOO8BPrv3n2JrkRjCZxHUfKCiVM/VeUF4gZizIRyYS8AVgg/qrX
+         ZwioOnIaJF+dTFENPExOaubRpZuTroLPiqw8hBqgdUOhIylPeueU4Lk7pm/HR6CsS5DN
+         bG3HZdLtmg9O26VneZtwKCDIIpEO8GLHPlJfnD1LeMJ4LJPIjb0CBSeHQGNqQml1D6mH
+         Pyfi5kLqsRHcT2yDK06JkAJR4ZPl3ntFswU26muZsq+TS8xH9jtQ9emC9d2jLGdZkS2k
+         lzfA==
+X-Forwarded-Encrypted: i=1; AL+hErGnq5ZJ4OLSagqXudVhW/3xgSYCNMLDrX7XoIu1KdAsXRQHpBy3dKXfMoOfH2XmniIGecbnePfxoA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHVM4+ckavb6iwzZJn+g2nf2ZVPRPDL56eH/xdpXgIBP+9PmCdo
+	91Wq02xAgKMH+6XRMmmdC1RJ3bgnWfDwuTZbUjSjCCGYKXQa2aQMum3G
+X-Gm-Gg: AZFdTZf+ysJY2bMbgKWwTgR2cJTdzohoJwPnh2dAvDm5ZzKADVPv8gsHyyH2h7+29Qd
+	DCrck52ttgCYg7PGnclIv/aoR0qukD0xaJH3q4GHeMiKL0lMX1C2hY7gV/O5tHK7P1yRfgtXHBY
+	H0Zto/s2EN5r9oudlYuJ/R7njNo+i7OQMC7PbjfSJsRf11TVxixQBdVjjzLbEPW2mV3YnzMcPU0
+	d6FR9NqOyC2unfmo0YT95e5nsHH/bLo2xEC43M+mvL5nsOqqiAfzdtandxjqxlgTTAizIyjITP6
+	TuR4hu9zOfxG7vMXXXZ+daUXD6dTi/5vSxOzi8zBbAAYCmkKFx1OOY5cyor+b34s8fdw/uJybKE
+	XuwDCREvclZIuVJBp4X+qt5W2dNRcWJDAW/hfsm7bhwCXvAmS83RGWwBh/jqtQfe5CHYgNy/yiq
+	qES0yuM/KYrtaYJuy9tiY+/jqdRmb4D/pnfQI0fO5CfU/NsJlM9arEtXSEuDEQ/6bMASEzN+hoB
+	dnqfzKIlJIsjNkvWDDOs9fByxxX/iHmfULtCVSU8THpslAG+y7a/kQISkW71ocrtX0PMr69DM5S
+	X1Wxj+o2WiDlKWc+XZx2SnuC4I/vImF+SlO5mJkuNiJGGX8G97JL000yRKOmnTTOrtAwXEGo6qd
+	oT6fRZ5vqjTGWRpw=
+X-Received: by 2002:a05:701a:cb86:10b0:16d:1e24:5cc3 with SMTP id a92af1059eb24-1c9b893e7demr15812470c88.19.1798351217908;
+        Sat, 26 Dec 2026 22:00:17 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:761a:7f50:ebf3:f0fd])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18dd03sm74160311c88.5.2026.12.26.22.00.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 22:00:16 -0800 (PST)
+Date: Sat, 26 Dec 2026 22:00:16 -0800
+Message-ID: <f8c0b248c4b5740043911e91e8430d64@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: dmitry.baryshkov@oss.qualcomm.com
+Cc: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno Sá <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Nam Tran <trannamatk@gmail.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	mfd@lists.linux.dev,
+	driver-core@lists.linux.dev,
+	linux-pm@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	linux-sound@vger.kernel.org
+Subject: Re: [PATCH RFC 22/48] Input: pm8941-pwrkey - support devices created by the PMIC driver
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-22-b3488aad9392@oss.qualcomm.com>
+References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com> <20261227-b4-spmi-pmic-flat-v1-22-b3488aad9392@oss.qualcomm.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -95,72 +154,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-On Sun, Dec 27, 2026 at 12:33:44AM +0000, Mark Brown wrote:
-> Sashiko reports I think accurately that there are some MediaTek boards
-> relying on this bug so we need some fixes there to go along with this:
+Hi Dmitry,
 
-I get the same result from the DTBs and driver. Please leave v1
-unapplied. I'll drop the stable Cc and won't request a backport until
-the compatibility fixes are in place. I'd use stable+noautosel if
-needed.
+On Sun, Dec 27, 2026 at 05:55:26AM +0200, Dmitry Baryshkov via B4 Relay wrote:
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+>
+> The driver depends on the device node of the function for the register
+> base and the match data. This prevents it from being used if the
+> function is instantiated by the PMIC driver, as such a function has no
+> reg or compatible properties.
+>
+> Use the helpers which support both cases and add a platform device ID
+> table, so that the driver can be matched and loaded for such devices.
+>
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+...
+> @@ -290,18 +292,28 @@ static int pm8941_pwrkey_probe(struct platform_device *pdev)
+>  		}
+>  	}
+>  
+> -	addr = of_get_address(regmap_node, 0, NULL, NULL);
+> -	if (!addr) {
+> -		dev_err(&pdev->dev, "reg property missing\n");
+> -		return -EINVAL;
+> -	}
+> -	pwrkey->baseaddr = be32_to_cpup(addr);
+> +	if (platform_get_resource(pdev, IORESOURCE_REG, 0)) {
+> +		error = qcom_pmic_get_base(pdev, 0, &pwrkey->baseaddr);
+> +		if (error)
+> +			return error;
+>  
+> -	if (pwrkey->data->has_pon_pbs) {
+>  		/* PON_PBS base address is optional */
+> -		addr = of_get_address(regmap_node, 1, NULL, NULL);
+> -		if (addr)
+> -			pwrkey->pon_pbs_baseaddr = be32_to_cpup(addr);
+> +		if (pwrkey->data->has_pon_pbs)
+> +			qcom_pmic_get_base(pdev, 1, &pwrkey->pon_pbs_baseaddr);
+> +	} else {
+> +		addr = of_get_address(regmap_node, 0, NULL, NULL);
+> +		if (!addr) {
+> +			dev_err(&pdev->dev, "reg property missing\n");
+> +			return -EINVAL;
+> +		}
+> +		pwrkey->baseaddr = be32_to_cpup(addr);
+> +
+> +		if (pwrkey->data->has_pon_pbs) {
+> +			/* PON_PBS base address is optional */
+> +			addr = of_get_address(regmap_node, 1, NULL, NULL);
+> +			if (addr)
+> +				pwrkey->pon_pbs_baseaddr = be32_to_cpup(addr);
+> +		}
+>  	}
 
-At f0457033b I checked 14 MediaTek SoC headers and 173 board/domain
-pairs requiring a supply. Only MT8188_POWER_DOMAIN_CAM_VCORE (29) loses
-a match, on these six boards grouped by shared include:
+Why go through qcom_pmic_get_base() if you are already calling
+platform_get_resource() here? Saving the resource pointer and using
+res->start directly avoids the duplicate lookup and lets us drop the
+dependency on soc/qcom/qcom-spmi-pmic.h. Something like this:
 
-  mt8390-genio-common.dtsi
-    mt8370-genio-510-evk, mt8390-genio-700-evk
-  mt8390-grinn-genio-som.dtsi
-    mt8370-grinn-genio-510-sbc, mt8390-grinn-genio-700-sbc
-  mt8390-tungsten-smarc.dtsi
-    mt8370-tungsten-smarc, mt8390-tungsten-smarc
+	res = platform_get_resource(pdev, IORESOURCE_REG, 0);
+	if (res) {
+		pwrkey->baseaddr = res->start;
 
-The current fallback searches all of spm and picks up MFG0's
-mt6359_vproc2_buck_reg in a different branch. With OF and REGULATOR
-enabled, v1 searches only the CAM_VCORE subtree on fallback. If probe
-reaches this domain, the optional get returns -ENODEV and scpsys_probe()
-exits before registering the provider. The Geralt boards specify VPROC1
-directly.
+		if (pwrkey->data->has_pon_pbs) {
+			/* PON_PBS base address is optional */
+			res = platform_get_resource(pdev, IORESOURCE_REG, 1);
+			if (res)
+				pwrkey->pon_pbs_baseaddr = res->start;
+		}
+	} else {
+		...
+	}
 
-Chen-Yu Tsai flagged missing supplies on the MT8390 EVK in v9 3/3 on
-2024-09-30 and mentioned getting the supply on first use:
-https://lore.kernel.org/r/20240930044525.2043884-4-wenst@chromium.org
+Otherwise this looks good to me.
 
-Angelo, Matthias, Ulf and Chen-Yu, could you help confirm which rail
-actually feeds CAM_VCORE on each group, and how best to handle deployed
-DTBs? Updating those DTSIs alone won't help older DTBs. I don't have
-evidence to assume either VPROC1 or VPROC2.
+Thanks.
 
-KEEP_DEFAULT_OFF skips initial power-on but still requires the lookup at
-probe. In mtk-pm-domains.c a NULL supply would let power-on proceed to
-remove isolation. For a missing property, could we register the other
-domains and fail requests for this subtree before touching hardware, or
-acquire the supply on first use? We'd need to preserve explicit
-supplies, real errors and -EPROBE_DEFER.
-
-This was static analysis of nine external call sites and compiled DTBs,
-with no MediaTek runtime testing. I built 836 board DTBs (122 MediaTek,
-273 Rockchip, 430 Qualcomm, eight Renesas and three Freescale) and 14
-MediaTek overlays separately. This doesn't cover arbitrary overlay
-combinations.
-
-Of four optional calls, I found no comparable new provider failure in
-the i2c-core-of-prober, hd3ss3220 or qcom_pmic_typec_port cases checked.
-The two bulk users, pci/pwrctrl/generic and pwrseq-pcie-m2, ultimately
-use regulator_get() on the same device. Of three normal calls, AC200 and
-AC300 have no matching PHY package in the in-tree DTs.
-
-The third is Rockchip. Across 49 RK3588/RK3588S/RK3582 DTBs, 72 of 74
-potential lookup changes lose a phandle. On demand, NORMAL_GET can then
-use a dummy with full constraints if it is ready, or return
--EPROBE_DEFER while waiting for it.
-
-Heiko and Sebastian, could you check actual power transitions,
-especially on rk3588-evb1-v10 and rk3588s-evb1-v10? On both, VCODEC (13)
-goes from the GPU (12) supply to vdd_vdenc_s0 on VCODEC's first child
-RKVDEC0 (14). Each also has one NPU lookup in the 72 above.
-
-Thanks,
-Ruiqi
-
+-- 
+Dmitry
