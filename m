@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798343800;
-	b=QZFpojadVt2G2nRocd4yAfhzwKByykhaPRE+2YFi7etKaTZyAZrwRKztjtxTSMmv+8gA
-	 ahgfhIeQXqDjEQFsL5RVeX4RS/PJTfUgbtQmrlDMTUmVK8SkTsGjM4JZb8OwxqgXf+lcH
-	 omqQEgf8DSTPnj86MqPesNGVEnfw5L3R9FYCFGtBlk4RDG5+0mzf/UGXcMR0UxX33Amcm
-	 M7vrfsfyBqLIfu2IDLI827+n1icyAidvrNcC7QlK95ExardeHciGdnw+btez4Xb/0JaUu
-	 5nMj4fHFwRvkjr2rikzlBulsunEqUm4DYyWM88UzvvV3lI8yPS6DujC8Y+kgyj7pyWQ==
+	t=1798343795;
+	b=rzm6ZSggW1HBD0MF2K5dhwhFAiP805hPRvcTkMUu9WgR/uYMZLfg6QOUalaepZr26jpt
+	 Ppq+xOJqb1oSuS+My4dzLeQT0dbyYvVPSzwTZQLfsHTBNaw76xuUQlZq8nF69vBTh6LZT
+	 X+sY7i7baNOxBmgSPgFMzFidrBxUqghIowk/0bIAPh43Qc/s4l4unyphK0zGXhbJDF+6w
+	 giCZEGlZRNe1nNA5a5xUyHGQbG25VmInQSkek5cBwhFOUv39ZyPb2igr0Xmuf5s80rJlt
+	 Vl4Rumn4iN+Ee150Iv8hpmAGZ0+6/0IwUUVQAlZiopERgJ1iMtHyepO3ffuTu8QMpVg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798343800;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798343795;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8yuBWdFY+N4CxqvBVg/+Yc+TsaWa4bNKTkAUkKCEvLU=;
-	b=mk95GEryxLUaGvU7g5jd6Pabn7TmJeEAZ3jGyXDgQs8eRR1LfJP/A+icQnMdDdq/x5vx
-	 G7hFf8mmW+9LdVaXkKcZui+I4wnEM1R7RldcvQn2jfzFCrHjuzImnAI3yV5BcH9hDHluL
-	 giBaY4jfDAllRWvHx7lhIA6BQWQjtXGrqGkc8ciSk7prOolH+M11jd9QL/j97ftxxCUl+
-	 YaJAWNbp5jhK8teFMRZETgyRDbAbT4vo/AJrhwJseLsnuz9qA0s2dRyUwX588PtDW7kfj
-	 eluCkEiJ7ksbP+so1eenq8DCkF3ud3Bp0HoiCtMmpzysGBTVssmxMyFUOD1zXXS5fFw==
+	bh=g9CfshZoLHhOoSkvJpiFMNCpzaLIyXHtg4joapj6e4E=;
+	b=qkssbdFQ5Mf5BVxBh2nSHi1khz7oJtcfcHbOuIm9r7gnlp4oSGbqcKO27zl7eHH8bCYE
+	 MhetWAfBYwAbGnqMbrANcNBFoKLuuYEfCYIei5uq6Pyx6ctb/ud/6tBdZt1d2zMs2fcSY
+	 LMlaSDBAjWpBq9Q+zLKEpFtXTNSQ9RUmutvaNvONBSjgpgxu9jZBerCDLEsegVk+VNDpB
+	 LP7vE6qGViIm1DgENklBb3UkMpQNBHxAT8ceERY1BUkkIg/GGWvhOZrDycktuDaa9J7q1
+	 SANs7ELxbDO0ht8IFtGbc+FBO9Xc+dUui01jHaxGUjTUMCtgJNlSqic2/dRabH9jPCA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S6gDG10O;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SYteIplw;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A76C606D6E8;
-	Sun, 27 Dec 2026 03:56:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FDD0606B1BD;
+	Sun, 27 Dec 2026 03:56:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S6gDG10O
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SYteIplw
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798343800;
-	b=MsVgxN38ai74swO6UEyuYRiHWfjHvApLX5tXqAY8myqtQJ1GLaR3q9SbbX+ut/FwAIcf
-	 9HDHAO42Gxk0L1FMxhFLlNsP+TWkGeymZsT22SpvzkJ8+F6yxg8q1RsHjKs9agbwNGvfH
-	 owE0Q6r6Q4PEECYmUZk7085wpm2eFSPvrO8CebiiYpmk4b36FoQ0TUujIbonJyJLIYKId
-	 P/lYf/V71Nv4muxp2QLsX08HQxilEXgIcmtDSUyOx0jTiKIZqglEefA36IRqRoqrDbxSi
-	 JTNkoVRRTnxEKmYE7iSqbrL8VG31k9bAjZo9uzQ5CSlyAvzhVHYLpZF08mOztjnwypg==
+	t=1798343795;
+	b=CNJeE414u771MGHdSMbvahd5/7mHlidP9O7iwFhOVHAqQouzNYNf/R59VLmOnEMT1HEG
+	 P8CUMU6qrpBoyUAWzUEYL20Kt54u4cQWRqMlPTMv9Up+etkt2AZKIri8yiPG0v6taiUcG
+	 nEYiAsj8g0j4Wer7oSgZicNu/Gw+WEH6pSKWGOuC+j4qtpKEBbq2IGRlvwbAeJupFT7M9
+	 tvJtkdLYXQ8MMbA1uv0U4HW4x/VSfhFtId/oGMw9iA9sPbQ1hRMNeAH6ayq8vMotzrkWs
+	 M1OSODn4DYyftvJipiLJCg4Fv7CitQr54KdUzKrPnYWMkM2PJoTOEC631ZGxWLA1usA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798343800;
+	c=relaxed/relaxed; t=1798343795;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8yuBWdFY+N4CxqvBVg/+Yc+TsaWa4bNKTkAUkKCEvLU=;
-	b=GWoqHlkdjSTpwcmxFRGqwCxoIw+u+zSzxZGT3uS4DTSGFNaVL0SHCMgZ/b5U8E8bVNxU
-	 yj7Otwl49A8xlp9EQ6FSWmYxoDNk1laURQ1+0vVoWrhyIUZypsYxcBTBtl0Gbb95r6PRM
-	 n0i50LqPp796U+sjV30lRLGaYyfYrbhAgAZVWQSJclSUvJBx7MqPDFQVXHCNYDMBhQKnX
-	 57XNaGSRQTsmzDvN3RvP9H0bVGD/nuipihXNnw1HR/Dza1U/BVXIOdC+UDBtBlpLri8Jo
-	 KBtH1JuY8jsejBB3GBXwPCe7Cf4JHIJD1hrewZlYENYA7mWfUT5XF4U4VIEblwx4t8A==
+	bh=g9CfshZoLHhOoSkvJpiFMNCpzaLIyXHtg4joapj6e4E=;
+	b=oPhPnS6igkS3pTjv0TCcO52B1O+n0wOJZBVEjDV3iWQUh7FSCT4WXaMDPve3ASDOiAtv
+	 Oc9cd+HGQNkcclrnTLMlrOUeoANdA2upu4Zray9GA6I6rs7EuVK5pWBfYqqnLYyY+etER
+	 YRx6RwksyyYZMK6hOF+IsSZmw+8HTj+QpGFNGb1olJUd7nYC1ETw7zz3tx35JUdhcWyRI
+	 QP8qs9c95dZaom+P/lBNI6XeLAr5aTwjuq7z2pNIwylipERQK4DFT42GRIxFZrs6GAgIa
+	 GogUMdbiVrW9ifKamx2EZx7Vy8qn4tJnddplu3tlEXaTXkcuz7fvmuDe0Z+t4vZ8Xeg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 36EC91F00AF3;
-	Sun, 27 Dec 2026 03:56:31 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id C0D381F01821;
+	Sun, 27 Dec 2026 03:56:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798343800;
-	bh=8yuBWdFY+N4CxqvBVg/+Yc+TsaWa4bNKTkAUkKCEvLU=;
+	s=k20260515; t=1798343795;
+	bh=g9CfshZoLHhOoSkvJpiFMNCpzaLIyXHtg4joapj6e4E=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=S6gDG10O7Uq55kRmrndDkY89RWry50Ggv5DTz6/JMs5P2JKykWCGSkOKR70SKALR3
-	 iFNuLYWvHn8hTRqrITExmOsmrYSVpU/+q/fKoChNT4v7vMfHVzBDPwRGFxaj6WE5PR
-	 tWcBH0kfrqjwsDyTQJvWq98zxSdrg0LD0WbWSk/KkRN4IgMB6wP1RyMH0tnZwSAwhw
-	 XdnLAZ+XrZ45QSQpzGE6klcb2aMh+Xldkx+MrLCt6E9EQcqbdVjIrQV3jU/SRSxtnA
-	 mhf4tQihqnDosiR/4ZQ3mJCSeLW6qs49VAP9CyyTp1OBsrfe9fga9QARsexUarOAlV
-	 EbpVLB2nX80fg==
+	b=SYteIplwD+nZI9936nDa4hP0VCk2c2VBgiGnzHpRuowfRE3IVTRm+On585XVoMvF7
+	 AdbFPO/efX3GNWjOp2U0dx6jZcEyxU7MhacQA9uXfY92Iux3R0YChRi12UiU3ZgrkN
+	 4zUrymxbYwo6vqhHTK7VJVlCPso/7+Obxd7OTBlUO3kWl2QU05iBT9HqS0552HyOeg
+	 YfBj++oLXNHwf+EIMQSJg7/4Tmp1YWx+wGDM4CqWrqgLKXaEziVUvhTJyvUW3Wd7+K
+	 v9qBJPxV3qM3Ej6LU4Jtuogk/osWAZMP2Zg4/EftfhcNYVCKeoDBNGTFXYSNinVpUq
+	 8IGe+nCLWIyAw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4A78357FA3;
-	Sun, 27 Dec 2026 03:56:10 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6596E57F5E;
+	Sun, 27 Dec 2026 03:56:05 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sun, 27 Dec 2026 05:55:47 +0200
-Subject: [PATCH RFC 43/48] arm64: dts: qcom: sc8180x-primus: Describe PMICs
- in the board file
+Date: Sun, 27 Dec 2026 05:55:29 +0200
+Subject: [PATCH RFC 25/48] leds: rgb: leds-qcom-lpg: Wrap the writes to
+ SDAM
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-b4-spmi-pmic-flat-v1-43-b3488aad9392@oss.qualcomm.com>
+Message-Id: <20261227-b4-spmi-pmic-flat-v1-25-b3488aad9392@oss.qualcomm.com>
 References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
 In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -122,16 +122,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8836;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10624;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=KGODEv1POLnHpVW7YzJt0PPm+dddlSh8qmRQ3VA/7II=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMIxFBAHKfiT/rvO2Yg8kjKO/UeYLAZU6XY+9f
- GUg9w4oPByJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazCMRQAKCRCLPIo+Aiko
- 1dhrB/4+jDd3ox7RnE1EN/HKUoEVWrNjGg+nA8W2yLvB2WzXMBQB4xkICCjOSR9j+gtk5/3DpmM
- CQNzsIxPgpMloezaIRGMXeAmD/5wDNRRI7hzMMPq2yvykJ32D25UasR2U9Sq2sDSKot5Vi3yK6d
- KalObZtHtoTlaT7Ax8LP7JhtsieZXA/Bq3+77YRxPMI3ifp5ZX7HvsPtFoh57ks+7bPuSGcvbWc
- hj1sVygyBGjAoLDHk0w+aEKTHTO/7BJ9nkvrr9DgXa85iSrLhoGdeRWr1VAGH1qVmWcDHzj4pq7
- oYEMV/UPeG4PBf2yDgJ2Qac652qISQWikgYzjbFeJn4voJwO
+ bh=rIddyMUMAMzPUf32JWxrMgW2wItIIHT9/wJNT8kxmdg=;
+ b=kA0DAAoBizyKPgIpKNUByyZiAGswjDSgi3x8fbX49N7OBy2i91OExlenolRTeOQThLROwR3vt
+ 4kBMwQAAQoAHRYhBExwhJVcsmNW8LiVf4s8ij4CKSjVBQJrMIw0AAoJEIs8ij4CKSjVfzcH/jWx
+ ypaMz5EKuVDFG4tDeyryuoSvdz04kniTZeONgqo2hrsIPztyEQAs4J1w7pL1f1LrDSIsatiSWgx
+ XoMRPgRCr1lnTcbBkLboIcl+s0uRtxobmTXGNcKSaY9Yg/LABrAkIVB9hc066+rPb9/ElfC6STH
+ 5n2VT0mDMX5B1Nog3usCZSsMU/KOt4MgrhBLAMEkV+GqenN/s2bxno/26E+ffvSIaHu0pI5AE3S
+ lMvhGq9C05p3US4Yzi63MUW5KNNVWlghIWKJaxu9Xo0Tp/RZKVjRLNsGfaV539Soy5kBcMrPBnz
+ C4U77h28UmBJ9TDEt9SLmF1vR/RAmjpdKbgRa5Y=
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -142,394 +142,277 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-SC8180X has two PMC8180 PMICs, which need two copies of the same nodes
-in the DTSI file, with a different user ID in the interrupts. On top of
-that, two user IDs of the same PMIC are described as different PMICs:
-PM8150 and PMC8180, PM8150C and PMC8180C.
+The driver writes to the SDAM modules by passing the register offsets
+directly to nvmem_device_write(). This relies on the module being an NVMEM
+device of its own and on the offsets in this device being the register
+offsets, making it impossible to support any other way of describing the
+SDAM.
 
-Describe the PMICs in the board file. Use the new bindings for both
-PMC8180 and for PMC8180C, using PM8150 and PM8150C as fallbacks. The
-second PMC8180 is only used for its GPIOs, so disable its RTC. SMB2351
-and PMK8002 keep using the existing bindings. The PMIC at the user ID 6
-is PMK8002 (subtype 0x21), while the DTSI file has PM8150C there.
-
-The DTSI file is left as is, it is now used only by Lenovo Flex 5G.
+Add a structure describing the SDAM module and a function for writing to
+it. No functional changes.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/qcom/sc8180x-primus.dts | 295 ++++++++++++++++++++++++----
- 1 file changed, 260 insertions(+), 35 deletions(-)
+ drivers/leds/rgb/leds-qcom-lpg.c | 100 +++++++++++++++++++++++----------------
+ 1 file changed, 58 insertions(+), 42 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/sc8180x-primus.dts b/arch/arm64/boot/dts/qcom/sc8180x-primus.dts
-index 2311c5fb44e4..b0f59ddce92b 100644
---- a/arch/arm64/boot/dts/qcom/sc8180x-primus.dts
-+++ b/arch/arm64/boot/dts/qcom/sc8180x-primus.dts
-@@ -8,11 +8,13 @@
- 
- #include <dt-bindings/firmware/qcom,scm.h>
- #include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/iio/qcom,spmi-vadc.h>
- #include <dt-bindings/input/gpio-keys.h>
- #include <dt-bindings/input/input.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
- #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
-+#include <dt-bindings/spmi/spmi.h>
- #include "sc8180x.dtsi"
--#include "sc8180x-pmics.dtsi"
- 
- /delete-node/ &gpu_mem;
- 
-@@ -28,7 +30,7 @@ aliases {
- 	backlight: backlight {
- 		compatible = "pwm-backlight";
- 		pwms = <&pmc8180c_lpg 4 1000000>;
--		enable-gpios = <&pmc8180c_gpios 8 GPIO_ACTIVE_HIGH>;
-+		enable-gpios = <&pmc8180c 8 GPIO_ACTIVE_HIGH>;
- 		power-supply = <&vled_bl_pw>;
- 
- 		pinctrl-0 = <&bl_pwm_default>;
-@@ -175,7 +177,7 @@ vled_bl_pw: regulator-vled-bl-pw {
- 		regulator-min-microvolt = <3300000>;
- 		regulator-max-microvolt = <3300000>;
- 
--		gpio = <&pmc8180_2_gpios 1 GPIO_ACTIVE_HIGH>;
-+		gpio = <&pmc8180_2 1 GPIO_ACTIVE_HIGH>;
- 		enable-active-high;
- 
- 		pinctrl-0 = <&bl_pwr_en>;
-@@ -217,7 +219,7 @@ vreg_nvme_3p3: regulator-nvme-3p3 {
- 		regulator-min-microvolt = <3300000>;
- 		regulator-max-microvolt = <3300000>;
- 
--		gpio = <&pmc8180c_gpios 11 0>;
-+		gpio = <&pmc8180c 11 0>;
- 		enable-active-high;
- 
- 		regulator-always-on;
-@@ -265,7 +267,7 @@ vreg_usb2_host_en: regulator-usb2-host-en {
- 		regulator-min-microvolt = <5000000>;
- 		regulator-max-microvolt = <5000000>;
- 
--		gpio = <&pmc8180_1_gpios 9 GPIO_ACTIVE_HIGH>;
-+		gpio = <&pmc8180_1 9 GPIO_ACTIVE_HIGH>;
- 		enable-active-high;
- 
- 		regulator-always-on;
-@@ -278,12 +280,66 @@ vreg_usb3_host_en: regulator-usb3-host-en {
- 		regulator-min-microvolt = <5000000>;
- 		regulator-max-microvolt = <5000000>;
- 
--		gpio = <&pmc8180_2_gpios 9 GPIO_ACTIVE_HIGH>;
-+		gpio = <&pmc8180_2 9 GPIO_ACTIVE_HIGH>;
- 		enable-active-high;
- 
- 		regulator-always-on;
- 	};
- 
-+	thermal-zones {
-+		pmc8180-thermal {
-+			polling-delay-passive = <100>;
-+
-+			thermal-sensors = <&pmc8180_1>;
-+
-+			trips {
-+				trip0 {
-+					temperature = <95000>;
-+					hysteresis = <0>;
-+					type = "passive";
-+				};
-+
-+				trip1 {
-+					temperature = <115000>;
-+					hysteresis = <0>;
-+					type = "hot";
-+				};
-+
-+				trip2 {
-+					temperature = <145000>;
-+					hysteresis = <0>;
-+					type = "critical";
-+				};
-+			};
-+		};
-+
-+		pmc8180c-thermal {
-+			polling-delay-passive = <100>;
-+
-+			thermal-sensors = <&pmc8180c>;
-+
-+			trips {
-+				trip0 {
-+					temperature = <95000>;
-+					hysteresis = <0>;
-+					type = "passive";
-+				};
-+
-+				trip1 {
-+					temperature = <115000>;
-+					hysteresis = <0>;
-+					type = "hot";
-+				};
-+
-+				trip2 {
-+					temperature = <145000>;
-+					hysteresis = <0>;
-+					type = "critical";
-+				};
-+			};
-+		};
-+	};
-+
- 	usbprim-sbu-mux {
- 		compatible = "pericom,pi3usb102", "gpio-sbu-mux";
- 
-@@ -610,14 +666,6 @@ &pcie1_port0 {
- 	wake-gpios = <&tlmm 177 GPIO_ACTIVE_LOW>;
+diff --git a/drivers/leds/rgb/leds-qcom-lpg.c b/drivers/leds/rgb/leds-qcom-lpg.c
+index ee49418f97c3..2d85a8d33a4c 100644
+--- a/drivers/leds/rgb/leds-qcom-lpg.c
++++ b/drivers/leds/rgb/leds-qcom-lpg.c
+@@ -167,6 +167,14 @@ struct lpg_led {
+ 	struct lpg_channel *channels[] __counted_by(num_channels);
  };
  
--&pmc8180_pwrkey {
--	status = "okay";
--};
--
--&pmc8180c_lpg {
--	status = "okay";
--};
--
- &qupv3_id_0 {
- 	status = "okay";
- };
-@@ -644,6 +692,204 @@ &remoteproc_mpss {
- 	status = "okay";
- };
- 
-+&spmi_bus {
-+	pmc8180_1: pmic@0 {
-+		compatible = "qcom,pmc8180", "qcom,pm8150", "qcom,spmi-pmic";
-+		reg = <0x0 SPMI_USID>, <0x1 SPMI_USID>;
-+
-+		gpio-controller;
-+		#gpio-cells = <2>;
-+		gpio-ranges = <&pmc8180_1 0 0 10>;
-+
-+		interrupt-controller;
-+		#interrupt-cells = <2>;
-+
-+		#thermal-sensor-cells = <0>;
-+		io-channels = <&pmc8180_1_adc ADC5_DIE_TEMP>;
-+		io-channel-names = "thermal";
-+
-+		pmc8180_1_adc: adc {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			#io-channel-cells = <1>;
-+
-+			channel@0 {
-+				reg = <ADC5_REF_GND>;
-+				label = "ref_gnd";
-+			};
-+
-+			channel@1 {
-+				reg = <ADC5_1P25VREF>;
-+				label = "vref_1p25";
-+			};
-+
-+			channel@6 {
-+				reg = <ADC5_DIE_TEMP>;
-+				label = "die_temp";
-+			};
-+		};
-+
-+		pwrkey {
-+			debounce = <15625>;
-+			bias-pull-up;
-+			linux,code = <KEY_POWER>;
-+		};
-+	};
-+
-+	pmic@2 {
-+		compatible = "qcom,smb2351", "qcom,spmi-pmic";
-+		reg = <0x2 SPMI_USID>;
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		adc@3100 {
-+			compatible = "qcom,spmi-adc-rev2";
-+			reg = <0x3100>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			#io-channel-cells = <1>;
-+			interrupts = <0x2 0x31 0x0 IRQ_TYPE_EDGE_RISING>;
-+
-+			channel@0 {
-+				reg = <ADC5_REF_GND>;
-+				qcom,pre-scaling = <1 1>;
-+				label = "ref_gnd";
-+			};
-+
-+			channel@1 {
-+				reg = <ADC5_1P25VREF>;
-+				qcom,pre-scaling = <1 1>;
-+				label = "vref_1p25";
-+			};
-+
-+			channel@85 {
-+				reg = <0x85>;
-+				qcom,pre-scaling = <1 1>;
-+				label = "vcoin2";
-+			};
-+		};
-+	};
-+
-+	pmc8180c: pmic@4 {
-+		compatible = "qcom,pmc8180c", "qcom,pm8150c", "qcom,spmi-pmic";
-+		reg = <0x4 SPMI_USID>, <0x5 SPMI_USID>;
-+
-+		gpio-controller;
-+		#gpio-cells = <2>;
-+		gpio-ranges = <&pmc8180c 0 0 12>;
-+
-+		interrupt-controller;
-+		#interrupt-cells = <2>;
-+
-+		#thermal-sensor-cells = <0>;
-+		io-channels = <&pmc8180c_adc ADC5_DIE_TEMP>;
-+		io-channel-names = "thermal";
-+
-+		pmc8180c_adc: adc {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			#io-channel-cells = <1>;
-+
-+			channel@0 {
-+				reg = <ADC5_REF_GND>;
-+				label = "ref_gnd";
-+			};
-+
-+			channel@1 {
-+				reg = <ADC5_1P25VREF>;
-+				label = "vref_1p25";
-+			};
-+
-+			channel@6 {
-+				reg = <ADC5_DIE_TEMP>;
-+				label = "die_temp";
-+			};
-+		};
-+
-+		pinctrl {
-+			bl_pwm_default: bl-pwm-default-state {
-+				en-pins {
-+					pins = "gpio8";
-+					function = "normal";
-+				};
-+
-+				pwm-pins {
-+					pins = "gpio10";
-+					function = "func1";
-+				};
-+			};
-+		};
-+
-+		pmc8180c_lpg: pwm {
-+			#pwm-cells = <2>;
-+		};
-+	};
-+
-+	pmic@6 {
-+		compatible = "qcom,pmk8002", "qcom,spmi-pmic";
-+		reg = <0x6 SPMI_USID>;
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+	};
-+
-+	pmc8180_2: pmic@8 {
-+		compatible = "qcom,pmc8180", "qcom,pm8150", "qcom,spmi-pmic";
-+		reg = <0x8 SPMI_USID>, <0x9 SPMI_USID>;
-+
-+		gpio-controller;
-+		#gpio-cells = <2>;
-+		gpio-ranges = <&pmc8180_2 0 0 10>;
-+
-+		interrupt-controller;
-+		#interrupt-cells = <2>;
-+
-+		pinctrl {
-+			bl_pwr_en: bl-pwr-en-state {
-+				pins = "gpio1";
-+				function = "normal";
-+			};
-+		};
-+
-+		rtc {
-+			status = "disabled";
-+		};
-+	};
-+
-+	pmic@a {
-+		compatible = "qcom,smb2351", "qcom,spmi-pmic";
-+		reg = <0xa SPMI_USID>;
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		adc@3100 {
-+			compatible = "qcom,spmi-adc-rev2";
-+			reg = <0x3100>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			#io-channel-cells = <1>;
-+			interrupts = <0xa 0x31 0x0 IRQ_TYPE_EDGE_RISING>;
-+
-+			channel@0 {
-+				reg = <ADC5_REF_GND>;
-+				qcom,pre-scaling = <1 1>;
-+				label = "ref_gnd";
-+			};
-+
-+			channel@1 {
-+				reg = <ADC5_1P25VREF>;
-+				qcom,pre-scaling = <1 1>;
-+				label = "vref_1p25";
-+			};
-+
-+			channel@85 {
-+				reg = <0x85>;
-+				qcom,pre-scaling = <1 1>;
-+				label = "vcoin";
-+			};
-+		};
-+	};
++/**
++ * struct lpg_sdam - SDAM module used by the LPG
++ * @nvmem:	NVMEM device providing the module
++ */
++struct lpg_sdam {
++	struct nvmem_device *nvmem;
 +};
 +
- &uart12 {
- 	compatible = "qcom,geni-debug-uart";
- 	status = "okay";
-@@ -806,27 +1052,6 @@ &wifi {
- };
+ /**
+  * struct lpg - LPG device context
+  * @dev:	pointer to LPG device
+@@ -178,8 +186,8 @@ struct lpg_led {
+  * @lut_size:	number of entries in the LUT block
+  * @lut_bitmap:	allocation bitmap for LUT entries
+  * @pbs_dev:	PBS device
+- * @lpg_chan_sdam:	LPG SDAM peripheral device
+- * @lut_sdam:	LUT SDAM peripheral device
++ * @chan_sdam:	SDAM with the per-channel data (optional)
++ * @lut_sdam:	SDAM with the LUT (optional)
+  * @pbs_en_bitmap:	bitmap for tracking PBS triggers
+  * @triled_base: base address of the TRILED block (optional)
+  * @triled_src:	power-source for the TRILED
+@@ -203,8 +211,8 @@ struct lpg {
+ 	unsigned long *lut_bitmap;
  
- /* PINCTRL */
--&pmc8180_2_gpios {
--	bl_pwr_en: bl-pwr-en-state {
--		pins = "gpio1";
--		function = "normal";
--	};
--};
--
--&pmc8180c_gpios {
--	bl_pwm_default: bl-pwm-default-state {
--		en-pins {
--			pins = "gpio8";
--			function = "normal";
--		};
--
--		pwm-pins {
--			pins = "gpio10";
--			function = "func1";
--		};
--	};
--};
--
- &tlmm {
- 	gpio-reserved-ranges = <0 4>, <47 4>, <126 4>;
+ 	struct pbs_dev *pbs_dev;
+-	struct nvmem_device *lpg_chan_sdam;
+-	struct nvmem_device *lut_sdam;
++	struct lpg_sdam chan_sdam;
++	struct lpg_sdam lut_sdam;
+ 	unsigned long pbs_en_bitmap;
+ 
+ 	u32 triled_base;
+@@ -250,23 +258,28 @@ struct lpg_data {
+ 
+ #define PBS_SW_TRIG_BIT		BIT(0)
+ 
++static int lpg_sdam_write(struct lpg_sdam *sdam, unsigned int reg, u8 val)
++{
++	return nvmem_device_write(sdam->nvmem, reg, 1, &val);
++}
++
+ static int lpg_clear_pbs_trigger(struct lpg *lpg, unsigned int lut_mask)
+ {
+ 	u8 val = 0;
+ 	int rc;
+ 
+-	if (!lpg->lpg_chan_sdam)
++	if (!lpg->chan_sdam.nvmem)
+ 		return 0;
+ 
+ 	lpg->pbs_en_bitmap &= (~lut_mask);
+ 	if (!lpg->pbs_en_bitmap) {
+-		rc = nvmem_device_write(lpg->lpg_chan_sdam, SDAM_REG_PBS_SEQ_EN, 1, &val);
++		rc = lpg_sdam_write(&lpg->chan_sdam, SDAM_REG_PBS_SEQ_EN, val);
+ 		if (rc < 0)
+ 			return rc;
+ 
+-		if (lpg->lut_sdam) {
++		if (lpg->lut_sdam.nvmem) {
+ 			val = PBS_SW_TRIG_BIT;
+-			rc = nvmem_device_write(lpg->lpg_chan_sdam, SDAM_PBS_TRIG_CLR, 1, &val);
++			rc = lpg_sdam_write(&lpg->chan_sdam, SDAM_PBS_TRIG_CLR, val);
+ 			if (rc < 0)
+ 				return rc;
+ 		}
+@@ -280,16 +293,16 @@ static int lpg_set_pbs_trigger(struct lpg *lpg, unsigned int lut_mask)
+ 	u8 val = PBS_SW_TRIG_BIT;
+ 	int rc;
+ 
+-	if (!lpg->lpg_chan_sdam)
++	if (!lpg->chan_sdam.nvmem)
+ 		return 0;
+ 
+ 	if (!lpg->pbs_en_bitmap) {
+-		rc = nvmem_device_write(lpg->lpg_chan_sdam, SDAM_REG_PBS_SEQ_EN, 1, &val);
++		rc = lpg_sdam_write(&lpg->chan_sdam, SDAM_REG_PBS_SEQ_EN, val);
+ 		if (rc < 0)
+ 			return rc;
+ 
+-		if (lpg->lut_sdam) {
+-			rc = nvmem_device_write(lpg->lpg_chan_sdam, SDAM_PBS_TRIG_SET, 1, &val);
++		if (lpg->lut_sdam.nvmem) {
++			rc = lpg_sdam_write(&lpg->chan_sdam, SDAM_PBS_TRIG_SET, val);
+ 			if (rc < 0)
+ 				return rc;
+ 		} else {
+@@ -307,10 +320,10 @@ static int lpg_sdam_configure_triggers(struct lpg_channel *chan, u8 set_trig)
+ {
+ 	u32 addr = SDAM_LUT_EN_OFFSET + chan->sdam_offset;
+ 
+-	if (!chan->lpg->lpg_chan_sdam)
++	if (!chan->lpg->chan_sdam.nvmem)
+ 		return 0;
+ 
+-	return nvmem_device_write(chan->lpg->lpg_chan_sdam, addr, 1, &set_trig);
++	return lpg_sdam_write(&chan->lpg->chan_sdam, addr, set_trig);
+ }
+ 
+ static int triled_set(struct lpg *lpg, unsigned int mask, unsigned int enable)
+@@ -344,12 +357,12 @@ static int lpg_lut_store_sdam(struct lpg *lpg, struct led_pattern *pattern,
+ 	for (i = 0; i < len; i++) {
+ 		brightness = pattern[i].brightness;
+ 
+-		if (lpg->lut_sdam) {
++		if (lpg->lut_sdam.nvmem) {
+ 			addr = SDAM_LUT_SDAM_LUT_PATTERN_OFFSET + i + idx;
+-			rc = nvmem_device_write(lpg->lut_sdam, addr, 1, &brightness);
++			rc = lpg_sdam_write(&lpg->lut_sdam, addr, brightness);
+ 		} else {
+ 			addr = SDAM_LPG_SDAM_LUT_PATTERN_OFFSET + i + idx;
+-			rc = nvmem_device_write(lpg->lpg_chan_sdam, addr, 1, &brightness);
++			rc = lpg_sdam_write(&lpg->chan_sdam, addr, brightness);
+ 		}
+ 
+ 		if (rc < 0)
+@@ -617,7 +630,6 @@ static void lpg_apply_pwm_value(struct lpg_channel *chan)
+ 
+ static void lpg_sdam_apply_lut_control(struct lpg_channel *chan)
+ {
+-	struct nvmem_device *lpg_chan_sdam = chan->lpg->lpg_chan_sdam;
+ 	unsigned int lo_idx = chan->pattern_lo_idx;
+ 	unsigned int hi_idx = chan->pattern_hi_idx;
+ 	u8 val = 0, conf = 0, lut_offset = 0;
+@@ -632,28 +644,31 @@ static void lpg_sdam_apply_lut_control(struct lpg_channel *chan)
+ 
+ 	if (!chan->ramp_oneshot)
+ 		conf |= LPG_PATTERN_CONFIG_REPEAT;
+-	if (chan->ramp_hi_pause_ms && lpg->lut_sdam)
++	if (chan->ramp_hi_pause_ms && lpg->lut_sdam.nvmem)
+ 		conf |= LPG_PATTERN_CONFIG_PAUSE_HI;
+-	if (chan->ramp_lo_pause_ms && lpg->lut_sdam)
++	if (chan->ramp_lo_pause_ms && lpg->lut_sdam.nvmem)
+ 		conf |= LPG_PATTERN_CONFIG_PAUSE_LO;
+ 
+-	if (lpg->lut_sdam) {
++	if (lpg->lut_sdam.nvmem) {
+ 		lut_offset = SDAM_LUT_SDAM_LUT_PATTERN_OFFSET - SDAM_START_BASE;
+ 		hi_idx += lut_offset;
+ 		lo_idx += lut_offset;
+ 	}
+ 
+-	nvmem_device_write(lpg_chan_sdam, SDAM_PBS_SCRATCH_LUT_COUNTER_OFFSET + chan->sdam_offset, 1, &val);
+-	nvmem_device_write(lpg_chan_sdam, SDAM_PATTERN_CONFIG_OFFSET + chan->sdam_offset, 1, &conf);
+-	nvmem_device_write(lpg_chan_sdam, SDAM_END_INDEX_OFFSET + chan->sdam_offset, 1, &hi_idx);
+-	nvmem_device_write(lpg_chan_sdam, SDAM_START_INDEX_OFFSET + chan->sdam_offset, 1, &lo_idx);
++	lpg_sdam_write(&lpg->chan_sdam,
++		       SDAM_PBS_SCRATCH_LUT_COUNTER_OFFSET + chan->sdam_offset, val);
++	lpg_sdam_write(&lpg->chan_sdam, SDAM_PATTERN_CONFIG_OFFSET + chan->sdam_offset, conf);
++	lpg_sdam_write(&lpg->chan_sdam, SDAM_END_INDEX_OFFSET + chan->sdam_offset, hi_idx);
++	lpg_sdam_write(&lpg->chan_sdam, SDAM_START_INDEX_OFFSET + chan->sdam_offset, lo_idx);
+ 
+ 	val = RAMP_STEP_DURATION(chan->ramp_tick_ms);
+-	nvmem_device_write(lpg_chan_sdam, SDAM_REG_RAMP_STEP_DURATION, 1, &val);
++	lpg_sdam_write(&lpg->chan_sdam, SDAM_REG_RAMP_STEP_DURATION, val);
+ 
+-	if (lpg->lut_sdam) {
+-		nvmem_device_write(lpg_chan_sdam, SDAM_PAUSE_HI_MULTIPLIER_OFFSET + chan->sdam_offset, 1, &hi_pause);
+-		nvmem_device_write(lpg_chan_sdam, SDAM_PAUSE_LO_MULTIPLIER_OFFSET + chan->sdam_offset, 1, &lo_pause);
++	if (lpg->lut_sdam.nvmem) {
++		lpg_sdam_write(&lpg->chan_sdam,
++			       SDAM_PAUSE_HI_MULTIPLIER_OFFSET + chan->sdam_offset, hi_pause);
++		lpg_sdam_write(&lpg->chan_sdam,
++			       SDAM_PAUSE_LO_MULTIPLIER_OFFSET + chan->sdam_offset, lo_pause);
+ 	}
+ 
+ }
+@@ -792,7 +807,7 @@ static void lpg_apply(struct lpg_channel *chan)
+ 	lpg_apply_pwm_value(chan);
+ 	lpg_apply_control(chan);
+ 	lpg_apply_sync(chan);
+-	if (chan->lpg->lpg_chan_sdam)
++	if (chan->lpg->chan_sdam.nvmem)
+ 		lpg_sdam_apply_lut_control(chan);
+ 	else
+ 		lpg_apply_lut_control(chan);
+@@ -1087,7 +1102,7 @@ static int lpg_pattern_set(struct lpg_led *led, struct led_pattern *led_pattern,
+ 	 * SDAM-based devices without dedicated LUT SDAM require equal
+ 	 * duration of all steps.
+ 	 */
+-	if (lpg->lut_base || lpg->lut_sdam) {
++	if (lpg->lut_base || lpg->lut_sdam.nvmem) {
+ 		lo_pause = pattern[0].delta_t;
+ 		hi_pause = pattern[actual_len - 1].delta_t;
+ 	} else {
+@@ -1424,7 +1439,7 @@ static int lpg_add_led(struct lpg *lpg, struct fwnode_handle *fw)
+ 		cdev->blink_set = lpg_blink_mc_set;
+ 
+ 		/* Register pattern accessors if we have a LUT block or when using PPG */
+-		if (lpg->lut_base || lpg->lpg_chan_sdam) {
++		if (lpg->lut_base || lpg->chan_sdam.nvmem) {
+ 			cdev->pattern_set = lpg_pattern_mc_set;
+ 			cdev->pattern_clear = lpg_pattern_mc_clear;
+ 		}
+@@ -1438,7 +1453,7 @@ static int lpg_add_led(struct lpg *lpg, struct fwnode_handle *fw)
+ 		cdev->blink_set = lpg_blink_single_set;
+ 
+ 		/* Register pattern accessors if we have a LUT block or when using PPG */
+-		if (lpg->lut_base || lpg->lpg_chan_sdam) {
++		if (lpg->lut_base || lpg->chan_sdam.nvmem) {
+ 			cdev->pattern_set = lpg_pattern_single_set;
+ 			cdev->pattern_clear = lpg_pattern_single_clear;
+ 		}
+@@ -1447,7 +1462,7 @@ static int lpg_add_led(struct lpg *lpg, struct fwnode_handle *fw)
+ 	if (!fwnode_property_read_string(fw, "linux,default-trigger", &trigger))
+ 		cdev->default_trigger = trigger;
+ 
+-	if (lpg->lpg_chan_sdam)
++	if (lpg->chan_sdam.nvmem)
+ 		cdev->max_brightness = PPG_MAX_LED_BRIGHTNESS;
+ 	else
+ 		cdev->max_brightness = LPG_RESOLUTION_9BIT - 1;
+@@ -1557,9 +1572,9 @@ static int lpg_init_sdam(struct lpg *lpg)
+ 		return -EINVAL;
+ 
+ 	/* Get the 1st SDAM device for LPG/LUT config */
+-	lpg->lpg_chan_sdam = devm_nvmem_device_get(lpg->dev, "lpg_chan_sdam");
+-	if (IS_ERR(lpg->lpg_chan_sdam))
+-		return dev_err_probe(lpg->dev, PTR_ERR(lpg->lpg_chan_sdam),
++	lpg->chan_sdam.nvmem = devm_nvmem_device_get(lpg->dev, "lpg_chan_sdam");
++	if (IS_ERR(lpg->chan_sdam.nvmem))
++		return dev_err_probe(lpg->dev, PTR_ERR(lpg->chan_sdam.nvmem),
+ 				"Failed to get LPG chan SDAM device\n");
+ 
+ 	if (sdam_count == 1) {
+@@ -1570,9 +1585,9 @@ static int lpg_init_sdam(struct lpg *lpg)
+ 					"Failed to get PBS client device\n");
+ 	} else if (sdam_count == 2) {
+ 		/* Get the 2nd SDAM device for LUT pattern */
+-		lpg->lut_sdam = devm_nvmem_device_get(lpg->dev, "lut_sdam");
+-		if (IS_ERR(lpg->lut_sdam))
+-			return dev_err_probe(lpg->dev, PTR_ERR(lpg->lut_sdam),
++		lpg->lut_sdam.nvmem = devm_nvmem_device_get(lpg->dev, "lut_sdam");
++		if (IS_ERR(lpg->lut_sdam.nvmem))
++			return dev_err_probe(lpg->dev, PTR_ERR(lpg->lut_sdam.nvmem),
+ 					"Failed to get LPG LUT SDAM device\n");
+ 	}
+ 
+@@ -1580,8 +1595,9 @@ static int lpg_init_sdam(struct lpg *lpg)
+ 		struct lpg_channel *chan = &lpg->channels[i];
+ 
+ 		if (chan->sdam_offset) {
+-			rc = nvmem_device_write(lpg->lpg_chan_sdam,
+-				SDAM_PBS_SCRATCH_LUT_COUNTER_OFFSET + chan->sdam_offset, 1, &val);
++			rc = lpg_sdam_write(&lpg->chan_sdam,
++					    SDAM_PBS_SCRATCH_LUT_COUNTER_OFFSET + chan->sdam_offset,
++					    val);
+ 			if (rc < 0)
+ 				return rc;
  
 
 -- 
