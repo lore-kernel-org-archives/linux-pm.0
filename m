@@ -1,74 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798468120;
-	b=av5TSSrQWtyPwysh7jFi/ZxL6rT/6VcGHsAHhKysRxOFaAXrInmc/vrTIYDmlSMV1Z+g
-	 IpyDEhXSwY7sHSv/42nolxOIzUPpJY4oDM2xmrqrz56KgR7oxiObjLQtjGmcjv7nGR6NI
-	 r07D/+jdc6EwexMlKj90qbMYyjnEXyOr4LKToRmd/c5wKcgc4ZHQaErAps1PgR8F0/uWE
-	 SVP+yFhvVtEKWt+64WoaaDYsLMud6Z1gm0u5dfIxDQNyGOvy8K2tidZqorwAQ28FgztqU
-	 uorBq5TzUwvFSEsasFPwNEdeWjIxZB/OTVeHLnIwJLBFbvqqA02cOwcBGEMM/95ewFw==
+	t=1798469691;
+	b=Dqo2cFvf6v2AISOKSczxMiyhPsad70EviTtM7SKjMmEhx6v40aVgaMnU+/fIEoEnWrPt
+	 szCuPG20KArpexS5283uhEKUcQe5fEUQ57s+HcmAwowIM+nxYoTsN5sjcpm/a6+E1s2UW
+	 WXP6FoVoYtTLZd+sSDABQ9pb5sRNtX/55amAhdo6XNC3/trwnwOPg1G5R7GeWBjfTT3SN
+	 KSPxUBsWv0eu1GBHrQ1Se5HQQJuOASPBs6WMIY1am7FK628q9eqTJMsVHU1bXJJg3fGNE
+	 jFD0WQSwP/FkPW0gvg8KVCjyhFBWqBfkvS7xE5mn11kh2DH1je6kPdBCDBCQqSLOmDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798468120;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
-	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Priority:Importance:X-Mailer:
-	 X-Originating-Client:X-Rspamd-Queue-Id;
-	bh=3R0X6OXTvLai3RpeivkVvuSE7CDDSs6TEXzbB9Sk8bI=;
-	b=uwrwqPHlMIc9m2zxacMLIuZhvKLaVrLJLLpKm4BQe5miCwZgqp+n00vlrLcJ6kRV+cuU
-	 FGqN3WoWSpTCAPsRIZ+UeQCdp+yb6O0l9KCANtEsc96woCPUZ/iKB+nuzrtkfuJtGNzI/
-	 TqEz3+TLRgY4hlkpLFBlpoRfiDYDD3aIgNVkP24QQHcdCBKTtDX+Zzh5LKXf0HRLCghVV
-	 OTpDPl0yFVs5lyQekE2RXA/nURZKcbc7RcSS0EQKETKZV8b3pdfIiCIL+7iPIBJaCr0tY
-	 ILNuL1d1G+yAJfPAs5IiH2lxT30yFdH1wyqXG+FA+eNEe4EC/ec5F2sEchNzVA2IyWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469691;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=P8E/v+GVc9evwaIn94OH17j1arV4vMVr1mnCiX5RsQ4=;
+	b=vt++bGftS1WUhQZzFdMfsgjCRvS0TlQ+zOKw2tvOgcvAGLd7UrR1oanumvs+7k1psqe2
+	 8QWYL6En6NvKQ8A1ZXJQojlqBSfr0TQ8K1c+U2VdC6jW1YghdWnYyc24XI0TNhzLdRXAs
+	 d6rHu8yeWqYbmzsrtSvGldO1FsINSBpj9vyh1EWoi3BYFjk+7OcY4fyFfOeeK61j28gjJ
+	 NRgUPCVtEaMdddiF5aEUFtMVKY4yJcf+hrfqyb+w6EtkTnns2vZCC3BF1gF0UGFkPwdKo
+	 MjzYurFEu4ovulUUyLnY9pXEA6CmdmCY9uAV6uCNMgUDGbQHeLeqAE7fQqQCI14384g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hsal.es;
-	spf=pass smtp.mailfrom=hsal.es;
-	dkim=pass header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=j45pL50e;
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mbiU2fYp;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E26E606A698;
-	Mon, 28 Dec 2026 14:28:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E26E606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hsal.es
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hsal.es
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69BA2606A685
+	for <linux-pm@vger.kernel.org>; Mon, 28 Dec 2026 14:54:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69BA2606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=j45pL50e
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jydxH3ngRz8vMq;
-	Mon, 28 Dec 2026 15:28:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hsal.es; s=MBO0001;
-	t=1798468115;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3R0X6OXTvLai3RpeivkVvuSE7CDDSs6TEXzbB9Sk8bI=;
-	b=j45pL50e1jt2lt91xf7lPYrilTiwSBhskHbKbbxeNzu9GgfDMENp7gXI/FWAWNZkQ3Ak+F
-	sumnvNdfGcbxxNi0fERvQBEafIfUWPiO97uEfcdN10DOIrqacsebtRt3ij+RODAStN7KS4
-	RV+HS2/7bmrG2KV7h4pE2eDXTI8ChvrjOHiT4BqQp3iUdcu+NQHNQQP4I3SbnhwwfVmOgV
-	Z2DoSrdEKgLY8x26SZucrRtaZOTDQWLA+tRbTUl2+i8mZY5bNGmS+HQm2Qq/2SrwTlMp3s
-	f71PyWKarcha4iYe0Et6ht0rxUi9bds6HH6aRNfd5u6BlANYbSp6Vbwwg5kNEg==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of hugo@hsal.es designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=hugo@hsal.es
-Date: Mon, 28 Dec 2026 14:28:31 +0000 (WET)
-From: Hugo Sales <hugo@hsal.es>
-To: Oleksii Voronov <alex0plays007@gmail.com>, rafael@kernel.org
-Cc: lenb@kernel.org, pavel@kernel.org, gregkh@linuxfoundation.org,
-	dakr@kernel.org, johan@kernel.org, xujiakai24@mails.ucas.ac.cn,
-	sashal@kernel.org, mdawid@gmail.com, flo@geekplace.eu,
-	matthew.leach@collabora.com, linux-pm@vger.kernel.org,
-	driver-core@lists.linux.dev, regressions@lists.linux.dev,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Message-ID: <2096760396.105968.1798468111162@app.mailbox.org>
-In-Reply-To: <179789462207.15228.13611865095687990943@gmail.com>
-References: <179789462207.15228.13611865095687990943@gmail.com>
-Subject: Re: [PATCH] PM: sleep: Fix deadlock on devices added after
- dpm_prepare()
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mbiU2fYp
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3bbada0ffb8so1824936a91.2
+        for <linux-pm@vger.kernel.org>; Mon, 28 Dec 2026 06:54:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798469691; x=1799074491; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=P8E/v+GVc9evwaIn94OH17j1arV4vMVr1mnCiX5RsQ4=;
+        b=mbiU2fYpS6EQZUvfbN8pCch4QEM3FFxF1qUMSAALyas9pGO8BxcC5IdqsE78BpiTy3
+         4HOhx8iRggNQqTn6GVkwykNcmdKyPITYMVMPiKeIfG9XQlDN30Kzul56uPe/BGf0MwGK
+         kbO0SgZAWayBeHArFN29Jys4sJJdheIzsBW+OvrjTCrNqz2/+j5LOWxjOxCT5BmYGLKy
+         z2emAXHE7HV7ocVqbDCKKlNq/f/2ITPApWNL0BU7FFrCT8bQw/EQJ1UjfiFRn9NsX/YS
+         2AbbgwJzVIhZiLxB6Fbz2Oa/glvi2SRCL+ARPC/308rsGekTBQIwzEREctJ1JlvQT/S7
+         lpiQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798469691; x=1799074491;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=P8E/v+GVc9evwaIn94OH17j1arV4vMVr1mnCiX5RsQ4=;
+        b=Q8UeOXtd7dUdT4ssVCEa09eO9jDkxO9AXVaXtL3fcm9v9iJGLc73sAMI427kLshAqk
+         iRoNhMC5NJd5LC9HDWozlPhtVHkQOJiqJC9/AHRVQGtbg0JXsnJU2laT3iQACe6QcNcX
+         Iovkt1N8s2NDhwuuioskefR3ZehbUDxY1Zp1SLGRNCjwpYWFWQF5DAlT53jHsbFFXC6r
+         N/vUBRp4vtGTyCoym2Ggy1maSQrfxg7v3kslE5W/ZlokWMqYzWXk2bqYrq/SfFjOJfGi
+         jYUmyYyfgEW78UckKrTes/fYFCDhqqo/w0HAZUx82uZXBhhM3mGw6VgNIF0lX1la4OZe
+         Pvtw==
+X-Forwarded-Encrypted: i=1; AL+hErFwAAsXZqbcHLJujigo672STGZCoaML5CjUdsgLGvKxW+xIn4BxoQ37hjquidQ154koP2ldbokbfQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHdUkZ1pEjUcVoeblpAoKAmQjpIpO/bFRh7G6JmKWhS1cW+obkp
+	WR4wr3suYj49joFaBBlL+bK9iQvxJu2I3fNiectraNwRyYAD+e/uvVsE
+X-Gm-Gg: AZFdTZfGbpCAJnSnEm6AdG83QULfqdLWBs1AyFs0QEx75Yg68d4oV46/h56iHlOMuLr
+	W7BYT98aQb56oGMPX9z71JWHDY37+s00lfwP/8KIJkJ+7BLS3pbNvYFfa8c7oLpOZmfi+Bsbk+x
+	xAO1EhLq2b5dIv1vPjhl5zDovh50foEzuPlSNxszRB/dnYGiYJJubvjrS0KTLOiZxSsLCNW3KWb
+	arM17fl6nwy3zyZqoE9c9JtXHlviOAldc1MP1ETlse7iLAJjIIHkXhHmqMy0H8HuLN62+q7S1TD
+	JPpmzptbd8vwGbe/ObZUmPtCNWIBPLxJ4DDZPlWrAuy1HzmBcNNq2DTswdNdf0hkFZK8yZhy/92
+	M6CKKr914p9P2WlxKmdmBe5Udwhx1u/jA6dBtVCmfzCoF9qiGDJPR1m19oP3b9486+iTQjFwWT8
+	H5p3TXXzx+C8ljPhE94GfVZYsM7udHVM95x/LgOpMjDKfNZNm4QubrjV/auc/cIsfjuxJk9EE4f
+	v5NvSubGKCyQvQ5111GS2jgcHz9bvKouHaorJ6IMXV6kBYNuAGNFHOGcbP0lwLg5uG6zabWbuFz
+	eLotb6uH6w7Z5g3L64eXe+23coX9UTmryBr0tfX8uy+A27SqIfLwYtW7yJ+VwXkwHU1Pjxg=
+X-Received: by 2002:a17:90b:3b87:b0:3bb:cdfa:169d with SMTP id 98e67ed59e1d1-3bbcdfa16d1mr15003933a91.43.1798469690575;
+        Mon, 28 Dec 2026 06:54:50 -0800 (PST)
+Received: from duge-G3-3500.taila331c7.ts.net ([138.199.21.229])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcad1da1bfsm259912a91.3.2026.12.28.06.54.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 06:54:50 -0800 (PST)
+From: Jiayu Du <duge1256@gmail.com>
+To: daniel.lezcano@kernel.org,
+	rafael@kernel.org
+Cc: rui.zhang@intel.com,
+	lukasz.luba@arm.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	dlan@kernel.org,
+	troy.mitchell@linux.spacemit.com,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	p.zabel@pengutronix.de,
+	me@ziyao.cc,
+	linux.amoon@gmail.com,
+	shuwei.wu@mailbox.org,
+	ipedrosa@redhat.com,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	spacemit@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Jiayu Du <duge1256@gmail.com>
+Subject: [PATCH 0/3] Add polling temperature monitoring for SpacemiT K3
+Date: Mon, 28 Dec 2026 22:54:31 +0800
+Message-ID: <20261228145434.47765-1-duge1256@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -78,56 +115,54 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Priority: 3
-Importance: Normal
-X-Mailer: Open-Xchange Mailer v8.54.538
-X-Originating-Client: open-xchange-appsuite
-X-Rspamd-Queue-Id: 4jydxH3ngRz8vMq
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 22, 2026 at 01:10:22AM +0200, Oleksii Voronov wrote:
-> I could not get a stack trace of the blocked task, so the place where it
-> blocks is derived from the code and from the effect of the patch.
+This series adds polling temperature monitoring for the SpacemiT K3 SoC.
+The thermal and hwmon interfaces report temperatures for the SoC, VPU,
+GPU and four CPU clusters.
 
-I hit the same deadlock on 7.4 with s2idle, on a laptop whose PCIe
-hotplug slot changed while it was suspending. This is the task that
-suspends the hotplug port, waiting for the new device, with line numbers
-from v7.4:
+The series depends on the K3 eFuse v4 series [1] for the primary and
+backup voltage reference calibration cells.
 
-  wait_for_completion (kernel/sched/completion.c:153)
-  dpm_wait_fn (drivers/base/power/main.c:269)
-  device_for_each_child (drivers/base/core.c:4107)
-  dpm_wait_for_subordinate (drivers/base/power/main.c:360)
-  device_suspend_noirq (drivers/base/power/main.c:1528)
-  dpm_noirq_suspend_devices (drivers/base/power/main.c:1642)
-  dpm_suspend_noirq (drivers/base/power/main.c:1686)
-  suspend_devices_and_enter (kernel/power/suspend.c:537)
+I tested this series on a K3 COM260 Kit with the SoC information
+patches applied. Both trim cells read as zero, so the driver used the
+default calibration. All seven channels reported temperatures through
+thermal and hwmon. Temperatures rose under CPU load and fell after
+the load stopped.
 
-It blocks in the noirq phase instead of the late one, because the device
-was added while its parent was already in dpm_suspend()
+Changes since the RFC [2]:
+- Enable auto-zero and select temperature output before enabling TSEN.
+- Explain the interrupt mask polarity, how to clear pending interrupts
+  and why the driver waits after switching channels.
+- Specify the interrupt trigger type in the binding example.
+- Match the binding property order to k3.dtsi.
+- Inherit the interrupt parent from the SoC node in k3.dtsi.
+- Carry over the RFC Tested-by tags for the DTS patch only, as the
+  driver initialization sequence has changed.
 
-I tested your patch with pm_test set to "platform" and a test module that
-adds a child device from its parent's suspend callback, like pciehp did on
-my laptop. The child had async suspend enabled, as PCI devices do,
-because otherwise the parent wouldn't wait for it. 7.4 hangs on the first
-suspend. With the patch, both suspends I tried finish
+[1] https://lore.kernel.org/all/20261129144250.3212056-1-duge1256@gmail.com/
+[2] https://lore.kernel.org/all/20261204142313.137015-1-duge1256@gmail.com/
 
-Separately, what do you think of also adding a WARN_ONCE() on the waiting
-side, and not blocking there, when suspend is about to wait for a child or
-consumer that isn't prepared and isn't completed? Nothing reports this
-hang today
+Jiayu Du (3):
+  dt-bindings: thermal: Add SpacemiT K3 temperature sensor
+  thermal/drivers/spacemit/k3: Add temperature sensor support
+  riscv: dts: spacemit: Describe K3 temperature monitoring
 
-It would also catch a case that I think this patch doesn't cover. libata 
-links the scsi_device to its port in ata_scsi_sdev_init(), before the device 
-is added. If the scan overlaps a suspend and then fails, device_pm_add()
-never runs for that scsi_device, and nothing completes it. With your patch
-applied, I got dpm_suspend_late() to hang that way, but only by holding
-the INQUIRY for 12 seconds from a test module. I haven't seen it happen
-without that
+ .../bindings/thermal/spacemit,k3-tsensor.yaml |  83 +++++++
+ MAINTAINERS                                   |   6 +
+ arch/riscv/boot/dts/spacemit/k3.dtsi          |  50 ++++
+ drivers/thermal/spacemit/Kconfig              |  11 +
+ drivers/thermal/spacemit/Makefile             |   1 +
+ drivers/thermal/spacemit/k3_tsensor.c         | 234 ++++++++++++++++++
+ 6 files changed, 385 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/thermal/spacemit,k3-tsensor.yaml
+ create mode 100644 drivers/thermal/spacemit/k3_tsensor.c
 
-That shouldn't hold up this fix. I have the warning as a separate patch on
-top of yours and can send it, and the test modules, if you want them
 
-Reviewed-by: Hugo Sales <hugo@hsal.es>
-Tested-by: Hugo Sales <hugo@hsal.es>
+base-commit: d6bcfc94eb4da6e089c5473970cd96727292fd97
+prerequisite-patch-id: 46efc135593cf02c0fe0e4ecee64414c6a0bf4ae
+prerequisite-patch-id: 90781adce6b9f5e27c5460e3e49b0fa28455fcd9
+prerequisite-patch-id: 54588ceef7a5671170d430e464d41ea2cb1cca01
+-- 
+2.43.0
+
