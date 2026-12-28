@@ -1,47 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798473639;
-	b=jjCugJFi1ZxH00Aso67LrjRl3vKeLlS0EtTDtVUdBz6cLBWYGhd+DPAMBa0Mfg10yg9d
-	 rCkGGUJHsmz79mBuxjKg8VLRpn1Gd/hQr4tmTJPIIMwqLEeEA3gckCvb5vT7xlJSg8q5r
-	 mx2fFZz/rIPu8nQLfHb9qFWf368aHFoJ9Ejc3uA15Y6GhHh1blvPsd38cdDygjLh6bOvY
-	 nC0pXCI975G/DoVh2BBJKFmNHeI2UlkVXK9F93Xhm9uifBI0/Tso95kDsLKBfPxwEWw+m
-	 +0udMBlLrglG0F6GnqQ+sUyz80DzAXbjd1FSIrJo7y3lGoiUglZbAeodw4ecs1mm8Qg==
+	t=1798473768;
+	b=EpvIZnmCoJe0PtM59JK/k+TmsGS9K+Ysq8DEohZrArqKwuA/oLADEFeXbxvdp2gKJea5
+	 uv6TldM2s1nGabc6n85Q2XxISKU1Qid1fQlO2pNFUT6eOxnZVt3ieks+QKweLLuA5lCey
+	 xcqPUZBCTM6jgkiScpkPrvWSS+sRJv+x4M0mwaCzCdGc4AoavVHMKfVioUbdhmsZGgyyu
+	 jO1HvlffrYWGsoCnB5Yle5r5pdxIFmIZ+oSYXYG2RasmNyvNgLV6Wbo1NaXO2J0xYPw2N
+	 VaQlGAUJ+dN7OZm+2w6vVVRF+fhtjQGxQajcaN1Yvkuxdi5FLPo4YXHSS3uH9rnHQeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798473639;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=4DTYzC6f7bD06VTsUVkKGgkQI4rDDsc3QBWVGNMTUjY=;
-	b=X6spm2/o571gw36wjAQ+Orkb3QwOwJVNd8YhtXO8e/ut8uYmsS59WCW0a40/JnNR1TaO
-	 gEr8DW6PaxWrPAbNbNHU+dfBwL7hVE2O92a43ZA4hq3lF7MSKLhoqRjy3chitEUhCYdwJ
-	 KeacNdZuhA9JgEORBRemWEMERt6ixH7p3FIsIJC6mqcKId71wryrGk0ceH4JAlBXm0F68
-	 pjvB3TeA1eCtNT0epndOro2D1FRsQSVqV86HGg+PUlCTC6MCnkwWDMsW/4T6EB6Uzd6ao
-	 vmjg2CvbsjZzPSnlz43dKhihW7fB/3M6xj5C97a3zSTeO9oB/Mi0kTC8hqA09fTptPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798473768;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=FwrcfG+uNgF5NtztZ60hL28t5/+1gSXkf9C62Q/3Va4=;
+	b=zfpzp8HuuQVqDcCJdTmrylV0jh6cCiuaCL8s5dGVdwKAE0zTNcNNNKqVIuLmrOIHA9si
+	 zhrHhAJlaLY6mKO4Shbfc3a5zzm/e+uwvExtpIRRdTPC9PGIGhOCDs4oMTxpFHgbIr5gz
+	 EHlT5FGot1pq5ywp7+F0gHlAiTl0947kqlQx/JBiucEbmFIQxdccY/YHboizm2X7QN3oo
+	 yxCV9ASuA/9zx5ZxMjldIByxRKMHotlT5KFDof1lUBUJ93iIMuw3nhmGDlzZYB2FJDGS9
+	 slYctU9HwnDJVNgPrCL+1Tmj4ZYmB354UEblSBOvzmCF7bBVSSpGFqeJRmlINB7pA/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V1ngG5qe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TvYtqbw1;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82E1B606A31F;
-	Mon, 28 Dec 2026 16:00:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFB29606A31F
+	for <linux-pm@vger.kernel.org>; Mon, 28 Dec 2026 16:02:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFB29606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V1ngG5qe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A5851F000D9;
-	Mon, 28 Dec 2026 16:00:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798473639;
-	bh=4DTYzC6f7bD06VTsUVkKGgkQI4rDDsc3QBWVGNMTUjY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=V1ngG5qewJFWFVya5ptZhqwi6WoG9c4M6zyN2+LKuJtBJpsjZIiHzMINJsD9+llBE
-	 kgHi6IT6TNOMm6WA+0cYsTuYxFZ3QynxTf1b3vvXrl+ZHkdk8EK4hG+SNBn9Ge9Wmt
-	 KbBYGbu50Vwwifh4P+eX4YuvMR75AfhXWt3KFCvMiW2xoa/XUFpfj8aDt6CkpEheFm
-	 otoX+m7KF0WN+aIo1WqMIHLWPoLRzo6TnGqEMw8B+DxQvULQnVf9PNeE5EvYqYx0Dk
-	 TVRAN/RpsdFEyNATJsuDJSABCmQyvZxbZrn9xtLqd6CMWsDl+Q3DZ+FkTRmy1FRjuB
-	 n1b6R8+n6Srfw==
-Message-ID: <c90761a8-cdf4-468f-9bef-c3a0e5716df5@kernel.org>
-Date: Mon, 28 Dec 2026 10:00:37 -0600
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TvYtqbw1
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso48963835e9.3
+        for <linux-pm@vger.kernel.org>; Mon, 28 Dec 2026 08:02:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798473766; x=1799078566; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FwrcfG+uNgF5NtztZ60hL28t5/+1gSXkf9C62Q/3Va4=;
+        b=TvYtqbw1lO4QS4ARMfs9thagtgNceAPmdmHzBAY04Zin1d1G8er3hrRDvOE3JEGIaU
+         hG2xRNLW8ByA4SgBCNDK1C5fZsLCCiGpnt+otyehJJkYYCFwz8FuL6lg53KW9UZd45aP
+         sHqukhfTTrEY9IlGoEwl8vKGghBJ+uBCmYk7bibk20UR2joxf4ICKhWtliCOFC7X1jtr
+         y5k6rfUX5QG/yY2e1jvBzWUayu2gYXdYceUZ4GUT4LHR1tdCg1/z07EyUlw9/LBN2pCr
+         bsMi9GCPaDNFLhd5kijaRCJ6cTVTLxScGrI5ggNCrH0y5cVai72qSB4Ps8B4on4uK4U3
+         3fUg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798473766; x=1799078566;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FwrcfG+uNgF5NtztZ60hL28t5/+1gSXkf9C62Q/3Va4=;
+        b=hNvGLPASTmJ21M82TkIvvq1pxBqEXBZny+h2SOOJB+pdRWXb/tI5AurkyTCmuKj3dm
+         pPFYK0Vm5zzASNUSiqU8pdyZECSo6nROMJpvcAsAi855stqBGPSCqUQYOKfjeTqsrvKD
+         SlZacaJ8HtUx+gut24AaAGsZIGqdgk+U6F0YkW/IokOm2XMezQ8BeYEb8n0GLqgvlrR8
+         4tDo+5QdVUJ0gK57EoX8hktkpk3/RavUsVgiv0FmRijj+phvO1D0WtYw7hRaWyKQhO/m
+         zfdOOs0apgbDz3xPylbR29GlXTs44q0dkkAjyDCXUvCLSkxEe1ptk3QhmaYEfUIs+YZx
+         A7pA==
+X-Forwarded-Encrypted: i=1; AL+hErE46565DqcepeCZjrBRmYZrEe60Wn5WKlP/GL2IqTEP9408QYiwl837Vh1LMVd0ysCgSGCA0JDtUw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0aOE6IZ1Is8cl7P19KSCsaP6/UdIde9HQ8KZpDCTuUz1ZxKG2
+	eNX3EUrhOMg4a8VyXFahi1hF6YkuZcbc/HiJSZN0regNLm7tfzV3D0qjXwQ8mXb9
+X-Gm-Gg: AZFdTZcCLMwdDZEwQDj/zPB3JVXtF8ttq5nKuT5oFe75+1iOO5VDPMSvvNYmfZ7V0N/
+	h3AKefe4te2fpvvDY/LnjKcUBRnl8v+zhCIjfhTs0fL3BEb2Kb3wmbMrXZt5K0Ifx54W1cR9/p/
+	EhPrwl4J0ckGMMqcluu1I4eCypx9JZHiPdXAGJI6d3bZ5wNz2bWVcaYcX+hcqjI8jF9q2b1hW9h
+	2aTsvHUpZIqwPQg/NwLgRO+TtUirm2Ypk0LDxVsWYdPGinEiuoYd2zAxry/2QHze2rDO5dv4kXn
+	qBtmTj83GaH6zP6De+Sf0pSg65lswL40eNxxZJjoQotl1Icpjy+3Q+vavg5buTmH7lZkrrvAOcs
+	qxG8xmTMyCRAyX6ilt9lqVXmH+dmytMSNP1BmjYxU4/rWGI1CRs58TKN2Zz0t673aI/Zi9YN5PO
+	T0tIgdIontPafE3AcNK7c+zBe0p9/L0VhYgf7MAOGK0kPpnULPtzQbX84sidQ80f8Ge4nsZNjFU
+	agHPHc3Qf5NGT1KfG/IuTFWApeEgVzGW3zkfZPP0ZFFsrSNmNasndMWrqefYYKA4Sm/Tw2uoo6Q
+	f7dKK6ocMfPAT7TRZcUcqLYOpE9zuxtJLKCriC3pt2x08/0K2g0G1gVib9WuFo6rv+gFCRmte1r
+	nSCNATWfC5VQtp+YKOLaA1UGgwpIW0zCi/dzJF3H2p8uZDsM+cmT420FGPJAV
+X-Received: by 2002:a05:600c:34cd:b0:4bb:e5d9:d50 with SMTP id 5b1f17b1804b1-4bdcf8e348amr349866355e9.27.1798473765970;
+        Mon, 28 Dec 2026 08:02:45 -0800 (PST)
+Received: from al.lan ([2a00:23c8:73de:301:2ab9:5e8d:4e5c:c88a])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc8598d1fsm344274735e9.4.2026.12.28.08.02.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 08:02:45 -0800 (PST)
+From: Aaron Lloyd <aaron.ilift@gmail.com>
+To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Cc: rafael@kernel.org,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	linux-pm@vger.kernel.org
+Subject: Re: [PATCH] thermal: intel: int340x: Fix memory leak when parsing PSVT
+Date: Mon, 28 Dec 2026 16:02:41 +0000
+Message-ID: <20261228160241.368290-1-aaron.ilift@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <f3097f6e337c2ccf3812af4fd978a4229f88e767.camel@linux.intel.com>
+References: <f3097f6e337c2ccf3812af4fd978a4229f88e767.camel@linux.intel.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -51,192 +101,32 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [BUG] AMD Strix Point USB4 (1022:150a): mid-s2idle pciehp hot-add
- causes D3cold->D0 failure and hard hang
-To: Joe Curzone <jcurzone@gmail.com>, 'Marco Sousa' <marcomsousa@gmail.com>
-Cc: Alexander.Kovacs@amd.com, lukas@wunner.de, westeri@kernel.org,
- mika.westerberg@linux.intel.com, bhelgaas@google.com, rafael@kernel.org,
- Shyam-sundar.S-k@amd.com, linux-usb@vger.kernel.org,
- linux-pci@vger.kernel.org, linux-pm@vger.kernel.org
-References: <!&!AAAAAAAAAAAuAAAAAAAAAId96PUQs1hJnXF6ORZSDyIBAMO2jhD3dRHOtM0AqgC7tuYAAAAAAA4AABAAAACGgAs7uHMuQoPHVVNZl55KAQAAAAA=@gmail.com>
- <CAHRsBfaCZtrPNnDrofBX2gHLiY0q2_f++_cwji5ZCTCja-7Y3w@mail.gmail.com>
- <!&!AAAAAAAAAAAuAAAAAAAAAId96PUQs1hJnXF6ORZSDyIBAMO2jhD3dRHOtM0AqgC7tuYAAAAAAA4AABAAAABlhsIB2+iFT6fIP+LruJG+AQAAAAA=@gmail.com>
-Content-Language: en-US
-From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <!&!AAAAAAAAAAAuAAAAAAAAAId96PUQs1hJnXF6ORZSDyIBAMO2jhD3dRHOtM0AqgC7tuYAAAAAAA4AABAAAABlhsIB2+iFT6fIP+LruJG+AQAAAAA=@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Did you guys see my proposed patch for PME handling changes?  It quirks 
-the root ports for tunneling in AMD systems to not do PME when in D3, 
-but instead has the ACPI path.
-
-I would like to know if that helps your issue.
-
-You can find the series here:
-
-https://lore.kernel.org/linux-pci/20261223-amd-usb4-rp-no-msi-v1-0-edf94f443358@kernel.org/
-
-On 12/24/26 3:24 AM, Joe Curzone wrote:
-> Thanks for the suggested checks. With D3cold disabled on Strix Halo,
-> GPE 0x1A and the root port's wake count each increased by one. The
-> port stayed in D3hot with no PCI child for 60 s after I first saw
-> the router authorized. The shared PME/pciehp IRQ count did not move.
-> 
-> ASUS ProArt PX13, Ryzen AI Max+ 395, BIOS HN7306EAC.314
-> Debian 13.8, kernel 7.3.4+deb13-amd64, system fully awake throughout
-> 0000:00:01.1 [1022:150a] rev 02, standalone WAVLINK 10 GbE adapter
-> This run covered one port. I did not apply the proposed patches.
-> 
-> FADT bit 14 (PCI_EXP_WAK) is 0 (checksum verified).
-> /proc/acpi/wakeup showed
->    GPP0  S4  *enabled  pci:0000:00:01.1
->    NHI0  S0  *enabled  pci:0000:c6:00.5
-> 
-> A static check of SSDT20 (checksum verified) shows GPP0._PRW
-> ending in Return (Package () { 0x1A, 0x04 }), consistent with
-> GPE 0x1A and S4. I did not invoke the method.
-> 
-> I set d3cold_allowed=0 with power/control=auto and unplugged the
-> adapter. The baseline was 35 s after removal. Time zero is when I
-> first observed the same router authorized after reconnecting.
-> 
->    Sample          State   wakeup_active_count  IRQ 31  gpe1A  gpe0A
->    Detached        D3hot            7              3       7   6623
->     +0.001 s       D3hot            8              3       8   6629
->    +10.047 s       D3hot            8              3       8   6633
->    +30.028 s       D3hot            8              3       8   6633
->    +60.085 s       D3hot            8              3       8   6633
-> 
-> All samples showed runtime suspended. GPE 0x1A was enabled and
-> unmasked. The last detached counter sample at -30.783 s matched the
-> baseline. I cannot tell which device triggered 0x1A or whether PME
-> polling was active.
-> 
-> My D3cold wake helper skipped its config read at +15.303 s. I took
-> the requested 10 s sample and waited until 60 s before reading
-> config space to allow for a late resume. At +60.106 to +60.115 s
-> I ran
-> 
->    lspci -A linux-sysfs -D -vvnn -s 0000:00:01.1
-> 
->    Power Management version 3
->    Flags: PMEClk- DSI- D1- D2- AuxCurrent=0mA PME(D0+,D1-,D2-,D3hot+,D3cold+)
->    Status: D3 NoSoftRst- PME-Enable+ DSel=0 DScale=0 PME+
->    RootCap: CRSVisible+
->    RootCtl: ErrCorrectable- ErrNon-Fatal- ErrFatal- PMEIntEna+ CRSVisible+
->    RootSta: PME ReqID 0009, PMEStatus+ PMEPending-
->    MSI: Enable+ Count=1/1 Maskable- 64bit+
->    Address: 00000000fee00000 Data: 0000
-> 
-> At +65.174 s the port was still suspended in D3hot with no child.
-> The d3cold_allowed=1 write ran from +65.174513 to +65.618577 s.
-> The first sample after the write showed D0/active with no child.
-> At +65.821 s both the PCI bridge and the Marvell NIC [1d6a:04c0]
-> were present. Wired connectivity recovered. IRQ 31 stayed at 3.
-> 
-> I am excluding recovery after the write from the native hotplug
-> result because d3cold_allowed_store() calls pm_runtime_resume().
-> In my earlier D3cold test, enumeration followed a four-byte config
-> read. Here the port remained in D3hot for 5 s after lspci.
-> 
-> --
-> JC
-> 
-> -----Original Message-----
-> From: Marco Sousa <marcomsousa@gmail.com>
-> Sent: December 22, 2026 6:32 AM
-> To: jcurzone@gmail.com
-> Cc: superm1@kernel.org; Alexander.Kovacs@amd.com; lukas@wunner.de; westeri@kernel.org; mika.westerberg@linux.intel.com; bhelgaas@google.com; rafael@kernel.org; Shyam-sundar.S-k@amd.com; linux-usb@vger.kernel.org; linux-pci@vger.kernel.org; linux-pm@vger.kernel.org
-> Subject: Re: [BUG] AMD Strix Point USB4 (1022:150a): mid-s2idle pciehp hot-add causes D3cold->D0 failure and hard hang
-> 
-> Hi Joe,
-> 
-> On Fri, Dec 18, 2026 at 02:13:55AM -0500, Joe Curzone wrote:
->> I can reproduce a similar USB4 hotplug failure on Strix Halo with a
->> standalone Ethernet adapter. The laptop remained awake throughout. I
->> have not tested the s2idle hang.
->>
->> Hardware and software
->>
->> ASUS ProArt PX13, Ryzen AI Max+ 395
->> BIOS HN7306EAC.314
->> Debian 13.8, kernel 7.3.4+deb13-amd64
->> AMD USB4 PCIe root port 0000:00:01.1 [1022:150a] rev 02 Wavlink USB4
->> 10G Ethernet Adapter (0x25f, 0x342) Marvell 0000:03:00.0 [1d6a:04c0],
->> atlantic
+On Mon, 2026-12-28 at 07:14 -0800, Srinivas Pandruvada wrote:
+> What happens to after cleanup?
+>
+> static int fill_psvt(char __user *ubuf)
+> {
 > ...
->> Could you please include Strix Halo in the investigation and consider
->> the awake hotplug failure independently of the suspend issue?
->>
->> Is there a proposed patch to test or a specific diagnostic trace that
->> would help establish where the wake is lost?
->>
->> Please keep me on Cc, as I am not subscribed to the lists.
-> 
-> Thank you for this very clean reproduction on Strix Halo. This is a great data point: it confirms that the stuck-in-D3cold root port issue affects both Strix Point and Strix Halo ([1022:150a]), with standalone
-> USB4 PCIe endpoints (not just Thunderbolt docks), and breaks normal awake hotplug independently of s2idle (the mid-s2idle pciehp hard hang I hit is a downstream consequence of the same missed wake).
-> 
-> Quick recap of where the investigation stands (also tracked at
-> https://bugzilla.kernel.org/show_bug.cgi?id=222327):
-> 
-> - On my Strix Point system (ASUS UM5606WA, BIOS 321), FADT bit 14
->    (PCIEXP_WAK) is 0 (Mario confirmed his Zen 5 machine also omits it),
->    and testing Mario's PCIEXP_WAKE_STS patch (even with the FADT bit-14
->    gate bypassed) showed PM1_STS[PCIEXP_WAKE_STS] never fired.
-> - In a D3hot vs D3cold test (setting d3cold_allowed=0 on 0000:00:01.1),
->    the port DID wake automatically after USB4 PCIe tunnel activation and
->    enumerated the downstream devices, BUT:
->    - Its native PCIe PME MSI IRQ count stayed 0,
->    - ACPI GPE 0x1A stayed 0,
->    - wakeup_active_count incremented (woken only by Linux's 1000 ms
->      pci_pme_list_scan() software poller reading PMCSR.PME_Status),
->    - lspci -vvnn -s 00:01.1 immediately afterward showed:
->        RootCtl: ... PMEIntEna+ ...
->        RootSta: PME ReqID 0009, PMEStatus+ PMEPending+
->    So hardware IS asserting PME internally on 0000:00:01.1, but no wake
->    interrupt (MSI, GPE 0x1A, or PCIEXP_WAKE_STS) ever fires while the
->    root port is in D3; in default D3cold, pci_pme_list_scan() skips
->    PCI_D3cold, leaving it stuck forever until something touches config
->    space (like your 4-byte config read or lspci).
-> 
-> In the meantime, as a temporary workaround for unattended systems, a small udev rule triggered on SUBSYSTEM=="thunderbolt", ACTION=="add|change" that wakes 0000:00:01.1 (e.g. toggling power/control on->auto or reading config once the USB4 router is
-> authorized) reliably brings up the PCIe endpoint on hotplug and also avoids the s2idle hang.
-> 
-> Two quick diagnostics on your Strix Halo (BIOS HN7306EAC.314) would be very helpful to confirm it behaves identically to Strix Point:
-> 
-> 1. Check whether FADT PCIEXP_WAK (bit 14) is also 0 on Strix Halo, and
->     which GPE/wakeup entry GPP0 uses:
-> 
->       sudo cp /sys/firmware/acpi/tables/FACP /tmp/facp.dat
->       iasl -d /tmp/facp.dat
->       grep -iE 'Flags|PCIEXP' /tmp/facp.dsl
->       grep -E 'Device|GPP0|NHI0' /proc/acpi/wakeup
-> 
-> 2. Run the same D3hot hotplug check (no reboot needed; avoid running
->     lspci until the final step):
-> 
->       echo 0 | sudo tee /sys/bus/pci/devices/0000:00:01.1/d3cold_allowed
->       # Unplug the USB4 Ethernet adapter, wait ~30-40 s, then capture:
->       cat /sys/bus/pci/devices/0000:00:01.1/power_state   # expect D3hot
->       cat /sys/bus/pci/devices/0000:00:01.1/power/wakeup_active_count
->       grep '0000:00:01.1' /proc/interrupts
->       grep -v '^ *0 ' /sys/firmware/acpi/interrupts/gpe*
->       cat /sys/firmware/acpi/interrupts/gpe1A
->       # Replug the adapter, wait ~10 s, re-read the 5 lines above, THEN:
->       LC_ALL=C sudo lspci -vvnn -s 00:01.1 | grep -A3 -E 'Power
-> Management|RootCtl|MSI:'
->       # Restore default:
->       echo 1 | sudo tee /sys/bus/pci/devices/0000:00:01.1/d3cold_allowed
-> 
->     (Note: if gpe1A already fired earlier in the boot for an unrelated
->     device like XHC3, pci_acpi_wake_dev() may have already cleared
->     0000:00:01.1->pme_poll = false, so reporting the gpe1A count before
->     and after is very useful.)
-> 
-> Mario, Alexander, Lukas, Mika: gentle ping now that we have an independent confirmation on Strix Halo (1022:150a rev 02) breaking awake USB4 hotplug as well. Any update from AMD's side on 1022:150a D3 PME wake routing (or Alexander's test)? If there is a v2 patch or a PCI quirk to test (e.g., preventing D3/D3cold on 1022:150a when FADT PCIEXP_WAK is clear, plus guarding pciehp_runtime_resume() during pci_pm_suspend()), both Strix Point and Strix Halo hardware are ready to test it.
-> 
-> Thanks,
-> Marco
+> 		get_single_name(psvts[i].source, psvt_user[i].source_device);
+> 		get_single_name(psvts[i].target, psvt_user[i].target_device);
 
+Everything fill_psvt() reads is still valid at that point.
+
+psvts is a separate allocation, which fill_psvt() frees at the end.
+source and target are ACPI handles. They point to namespace nodes, which
+the buffer does not own. A string limit does live in the buffer, and
+acpi_parse_psvt() copies it into psvts with strscpy().
+
+fill_trt() works the same way. It calls get_single_name() after
+acpi_parse_trt() has freed its buffer.
+
+I ran the three PSVT ioctls in QEMU with KASAN enabled, on a mock table
+with one integer limit and one string limit. ACPI_THERMAL_GET_PSVT
+returned the right device names and limits, and KASAN reported nothing.
+
+I can add this to the commit message in a v2 if you would like.
+
+Thanks,
+Aaron
