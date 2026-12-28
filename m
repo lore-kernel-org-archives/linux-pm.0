@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462538;
-	b=2vaHU1JIGHI2fvlXkCuQ4XWZ9erWDLrP2W8JimPe1LeEDP3sEucK44zznZJW0SaGp7+p
-	 8Xy9ByNAbRwKUWp5PFf2Nb98M1qbWkefasVZVkhsOMipI2+aBaSKp1ETDndW5OQ66VEOy
-	 w58OH8McLPsmfUPSTl7XQ3HPofMj/h1xGMqN7ZtgG50kT7jEZtJ+tcy2Y2tRo5GOIILkh
-	 3zcfOSRfNzXt1bAOGG4yaegT9juFMlVI26f81euHrtEf3z3Pk8saCa7jspgt1v+aviLVA
-	 yOKTDRvS1lE1S4GefzlpQgRmYS3f+h9bJ16laCq82IyCxVtKUj5Szs+MVLWavmQxKqA==
+	t=1798462539;
+	b=VZtJ3j47ifE1ydAW+8KEc/DLavQhyiN/Q9e+rfVdWKSG6vkEV+T5uZD+sslPEetV4h/j
+	 sAoh29YfyXWOzBC9i2Nx4clX+xUJ1+Gab8/crP/NOsFdOFxlauNW4UsVsUBLgbk457/dJ
+	 SF1t/54QMD8G9mY1lbYY6kD0Bp8ovJjNv2YjJE1q8L6XrqCsA6mdL5Ybggo5QL6rUtrjX
+	 B2Oz3I6VnK/lxcSM6AAFSqNEYDQO9r3UqyA3U3YtOM6l1x2yKimZQ+sXcUKuOa8vo7rKR
+	 DPKYvLbGAeWOs2rRBqvHtRKtBNG75cF3DiTgP0zMapnDR5bTzrEPYaGEEz2Kq//qGvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462538;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462539;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=AR/V96Z4KGSct5MAelcOD8lLd8NEj6utkMSlgs6Gj14=;
-	b=u9V/yweri9kFCsumB4dpCEUm79S7HZmv53QsTTKpPi8Xkt8tnGacHbyTRqu4UQXYdwZF
-	 olrYPE/OZX6npYCFUrrkCtB463SShceXQXq8tNzJjwNLr0xVLUByWapqXM215m4gerWdG
-	 pLRjNF/ty9JmvTo9rOB9AVKi8/EMIeLK+1GQhlFd86b9WRUAB4uz6xEaekFSHJkHjEULE
-	 zTTZ+UIbfsSStIpf1WjGTJpmBi7gNrHwGOvh1GZdso41XIZYE7oVHLF52Ep9VQBlv7hbv
-	 X6Zzo9nzsMMFJY60/MNbDFWybX5TIpr1+va8lVPZH4cDpKcA+J7ihzs3EcTaxfJLspg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=CtPUWDlOC5yF6Wbk8ecCAIt3xrImbZJiFbF8M3udRP0=;
+	b=Zul0GbDIlEoMUN2zYmyix6LnoAcHWux91cIf/iLUdGqh0136EIcfD3f7uP7tDCRZ2ABV
+	 8HNYNC1Ylf/mHw9WwSndFhN0yklKOWVD0ONM2avgXVuiUwwBa1lmFf9VOSF2EF5rUg1wG
+	 f4uvo9mGkRCy9nx0eiThX6M02cQ09hnM1lJNinZpwIhMi1MH+KSEwmWrzqoUrBnFuQPqg
+	 nNLvUg8K8ARgCbR0wh4fHnSwz5XpzKG5Yc2F+51FYOHOD81lKfanTF6idEfqRplLVFk/Z
+	 R05XVsSJs1mBVnSnQi5ejc5nAwSnmmiyXyjYhAIr+55XtiGaZUhF5lkXxQ/sVvUVayw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xUIw5LDi;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AFPzTZ5v;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FAA2606A683
-	for <linux-pm@vger.kernel.org>; Mon, 28 Dec 2026 12:55:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FAA2606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC84F606A692
+	for <linux-pm@vger.kernel.org>; Mon, 28 Dec 2026 12:55:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC84F606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xUIw5LDi
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so41262145e9.1
-        for <linux-pm@vger.kernel.org>; Mon, 28 Dec 2026 04:55:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AFPzTZ5v
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bdd1aca7c7so32401405e9.2
+        for <linux-pm@vger.kernel.org>; Mon, 28 Dec 2026 04:55:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798462536; x=1799067336; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AR/V96Z4KGSct5MAelcOD8lLd8NEj6utkMSlgs6Gj14=;
-        b=xUIw5LDiDNOh3ZN0oawerA/T24df7J7rO5tw1XPup0FSiVgQuEPr6lfEJ4geB4qFI6
-         +meVwYGKizOju49ubIERbCuMWgG6jL7tQz63L0YsAeK5G+bFl1OXsoMo24kzPQ1617Px
-         0XFDqkDOSDt+fwFNKqNIxG1J7jUx+NvvLy9B+7x0GpiLHi1o9CcS8BmUM+hMTgEYYAbM
-         C6znYjkwYmTze6LYb41OcHkhrPLgBavlzHgWf0Q+5lWSWvnPiBIS+sP5zst7klv6fj0H
-         fuDf4Rf4gqAomI22sBjyxRQOvXBjfZEaHkjDqI44eRj6ADxA95NVFL5vjraqJOlZMJBX
-         CYtA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798462536; x=1799067336;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798462537; x=1799067337; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AR/V96Z4KGSct5MAelcOD8lLd8NEj6utkMSlgs6Gj14=;
-        b=23O47gVrEdGgTH7tZYFAQU533MQm2aog75zx+S6yAFhbH9x2kIlsRSS/NmBER+AnVR
-         R2TfVU9IcnG+ZmQOcmT4bA4J73dvX29MW1gzTCFVBiTyANrz+6vOqf4WEO7+fldAIAJo
-         SKvQOZeT/of+rvZKvChDoV673B1WSa8GSMJtbUCBK84wVcs9ZLFe+oVmpcaPsG3wzpef
-         2CRLRosgjRXERAOCYlp9IvLg/cz67bPMq3cnvPa+W7mdr+Aq7FklS/SnnfA320wirKPU
-         PZ71+kDQqoeHb//QMo8zSxNO+JUwWAwPjIlOvGrr4mDx5WljtAxJRux5vmDLBlhS0l5V
-         7MdQ==
-X-Forwarded-Encrypted: i=1; AL+hErHMC2AmjfHNgf1kmQPgFRY09p4xGT6vqV6P9egNfsyv1XuRUbk1p/jKGzL8utwYWnKCoBzbxf/kiA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFKmdVMp2vokAiOnMs9CdjWC8hluOvbzEGY/dTSySSeGWEgY5Ct
-	QjHByx6xo0bb+FYWrTphxF0l9rIzyJBUMfPdxquHp80RGI/aUCakgUJF
-X-Gm-Gg: AZFdTZf/pEYDhoScm1LMNe6oGwo2eX9awKBAztv/14F8gDpa7wysXK0y6p760JeBHMx
-	vyYrLfDw+hswzdzshZzrAkACe1Wj2WXZN19UlJZ2CLm2TrfSZi3z1LvpKVJ7mhjcyN3MDZA/PPH
-	7iVySRy9erEoqc9YV7ksV21Kq6t+LXE+CtDKN3iHMWu64ZLwqJ7SR3IfdrcHvyZ5RIwd+wCmoYr
-	uIRUYMGUIV107oKFzejBXY0ZophbHw3v0g/wqpUNV6XeHMpNrkcB/dx8XmS8gu5tfL57A4nYOch
-	q/8RpeHMxGNDTKOBNRWAs/01ucOiqz8YkkfezRq0b3hFIHltbzi0BLforFRBwGC1PJ7ecUY1tcb
-	v+seqKVNw0VEBCUfv7qsjb3hJf5SLkJd6XT4tEwmhauWTCKCAA6Jb5FJqiED1KJb+UbJYSgCYs1
-	4ZkULgKx5JpMvavvCfvC6DQFqgA3+0O+Dso+hhsmzfV12ldIsntzbOKQPWLiP8L8CGTLmBQyl1A
-	48C1MXakqqK+d00FuQXK1H2hjR7TYXkIMTbePW6sw7yfHRv2B6+IH6z3zCh+kmy1ixZVBZncyi5
-	d0nscLXb9gal0XnFyAb2MTgFiC4asAeUmzMkWSFRrjmDoohFZIZpmlSZRXHNR+3kkIfinaHJHSC
-	kUiNco51HriF6ulO/G/zepyrjG5IOifbPSFDi3i5XH9ohVzuQUlAiG4yqPe6Jp0hq1Xav91bXY6
-	maghSjLRb1f23G4vOaKTzFDn+w3RVdZJutCQXwvyIceGolMyNcyKmDGC0=
-X-Received: by 2002:a05:600c:a00f:b0:4bd:c852:6e34 with SMTP id 5b1f17b1804b1-4bdcf8c1cf5mr327204845e9.17.1798462535739;
-        Mon, 28 Dec 2026 04:55:35 -0800 (PST)
+        bh=CtPUWDlOC5yF6Wbk8ecCAIt3xrImbZJiFbF8M3udRP0=;
+        b=AFPzTZ5vec22VMJry3Sd45ctJAxUtnCgSSeh/70zeDVOfoiNra5srhAWiEZbZfY3f1
+         FOw2F0KbKD9vOYlVGn5MpdUVcoe+XREEig3w3dC5on/p96E9nY1DxK50Bw57jTgxFBGp
+         EA+P/X9KEVu6OARdrbDMBaH1zd9FxlfwZhnWmPUoPHcD8HAkk0POVu/MrQLoS5DhfoFy
+         ERS6gQ0tmcbp6Q8C0yxsAFiKRO5ril8iiZVW9GfTuUru8MxCrVwft7bIDTOmvSB/YpAF
+         A/Iu+Re2qcLVyev3jcuRuvOQbRjOqmCd5CrutPv6gv9m6LRbsMESzRQgiL+nYIYUWKEb
+         G/0A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798462537; x=1799067337;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CtPUWDlOC5yF6Wbk8ecCAIt3xrImbZJiFbF8M3udRP0=;
+        b=Nl6fCXvHvBdETdZczD+yBQTIs8K/Gr293w4g3risjSGtzd8Vogdl/eGh9ynDOqFqrk
+         mRWXBZwRbt438DbO99TNiYL/mm1fEOvbo/ROEzZhly0pPLst8sMoxQ+Lx7y07J+4T8If
+         wMXl7ZufI3VDq9oakhadL5yaEVdCdoKhjohsvQHZonAWhdISgaFdkKkEHIY+zuu8fnJc
+         Y6TrBkeCoCBsuxDBXNTqO5LY12FyJLpoyCx5AhcpO3Sw90P6xGDIXvNq5UHBwg/nWKxz
+         J+swIdJB+ufn3Qo0PiwQdtkaghxlejBZxMe8j7qdYoKGwiDIEjLCZVIsMfKwyisXikaB
+         e5ug==
+X-Forwarded-Encrypted: i=1; AL+hErEc5HTemyfI00h9EXBQAGOg6ohLux5QuN1Q3Aa3hba2XRDgsS5D4nn0UdkrhKSkPcaRM9Czk2GcXA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEqJdwhMQebZC+H/B7WCH43b8lU48fo/bkehexjH6qMWM5DQZlq
+	eQh/2lBQFUWwGJIoMSABUnDhTbIPRiacVNwdjTy4hxak64nqoIakF+k8
+X-Gm-Gg: AZFdTZdX9WZmfE0CtXudhfvXRJwPAf0AthPmZaX3kVaN2BNZT/JNyMHi+MWiByBwii6
+	vz1I1ufHfo64B2k+OcVSlfxTN4Q7W5idq+NwhUfcuHe3VSDTDidIrs07M7Mztq6rXNEOZ4fAliX
+	xXzhKuccpih+pZnOWVT82TBHImTGTybdY+GzA+fL87hQCx25D4VL+gCONFkqG9LbuqXNlWTkttF
+	OUBOxonaI0WP2ktQLd8W1PorYqbIsfpLztjMPKQ7Yf8x+k56JKwJwwSq4ljjAJy38Tjwqr5Re0t
+	4EECHlH+m9LLMhjfvWA1ejUEd1/g/0O5ycskJkatYzpHmC38e/grLQTuDPqFL95s6Qn98rXUuun
+	+JH4TzfOwwuxwYuRNfLSYTQClSy0pUgO48Ulvsh2KYJb0TbSDst1OPQXjK/5ccYJjeP6oVFjFuv
+	CsStt3BxOTlxXvbNdsfLCDNEbSvNnD1bSkU3Rm+5w5VJ50oYv38bYDPpoPXcZL3OFA64l365eo0
+	p4+raW7NOawDaGpyvYLJXgBGsJSfNgGXixGnm6AlyjC07wdpINP3qkuJOAyNuxM/trmqSKeCgCY
+	VdVi6qWueIPp7ZV2cPQ3NhdR5CBI+xGpuJOpajMwnWIWCw9YJZDnWTeqxVwqm06Ied2eZtLk5R0
+	8ZkFY1Yln4mpXKtJBTataNcsgGVk3m9es8VgpcRvOWUYU2NWIIfQsUhecTk2RbAi+R7RonwGPcY
+	NHqVBEvIduxpAePeBrKCeDO4QOLRbDyZPxQhZOl71pqGXIkP6EvII05PI=
+X-Received: by 2002:a05:600c:4e02:b0:4bc:3399:c9a6 with SMTP id 5b1f17b1804b1-4bdcf8bfbb0mr340878645e9.16.1798462537052;
+        Mon, 28 Dec 2026 04:55:37 -0800 (PST)
 Received: from threadripper-fedora-workstation (cpe-109-60-82-144.zg3.cable.xnet.hr. [109.60.82.144])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc3a3fc58sm503337965e9.13.2026.12.28.04.55.34
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc3a3fc58sm503337965e9.13.2026.12.28.04.55.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 04:55:35 -0800 (PST)
+        Mon, 28 Dec 2026 04:55:36 -0800 (PST)
 From: Robert Marko <robimarko@gmail.com>
 To: robh@kernel.org,
 	krzk+dt@kernel.org,
@@ -97,11 +98,15 @@ To: robh@kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-pm@vger.kernel.org
-Cc: Robert Marko <robimarko@gmail.com>
-Subject: [PATCH v5 0/7] Add APSS CPRv4 support for IPQ8074
-Date: Mon, 28 Dec 2026 13:53:51 +0100
-Message-ID: <20261228125528.482525-1-robimarko@gmail.com>
+Cc: Robert Marko <robimarko@gmail.com>,
+	Julius Bairaktaris <julius@bairaktaris.de>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: [PATCH v5 1/7] dt-bindings: power: document Qualcomm CPRv4
+Date: Mon, 28 Dec 2026 13:53:52 +0100
+Message-ID: <20261228125528.482525-2-robimarko@gmail.com>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261228125528.482525-1-robimarko@gmail.com>
+References: <20261228125528.482525-1-robimarko@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -113,109 +118,193 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series enables CPU frequency scaling on IPQ8074. The four
-Cortex-A53 CPUs share a clock and a single APSS Core Power Reduction
-v4 (CPRv4) power domain. Each CPU OPP requests a voltage corner.
-The SoC ID selects the Acorn or Hawkeye OPPs, with maximum frequencies
-of 1.3824 GHz and 2.208 GHz respectively.
+Document the Qualcomm CPRv4 voltage controller and APSS power domain.
+Describe the IPQ8074 calibration fuses, including the speed bin and fusing
+revision, and the APCS array power mux control. Describe the optional TCSR
+register that reports the firmware-selected CPR mode.
 
-The driver derives voltage limits and ring oscillator targets from
-the calibration fuses. In closed-loop mode it uses the oscillator
-measurements to adjust the CPU supply within those limits.
-
-Dmitry Baryshkov's parallel CPR series[1], provides also CPRv3, CPRh as
-well as GPU support, those are not provided by this series.
-
-Tested on a QNAP 301W (IPQ8072A) with linux-next, and in OpenWrt with
-multiple boards using Hawkeye or Acorn SoC models.
-
+Co-developed-by: Julius Bairaktaris <julius@bairaktaris.de>
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Robert Marko <robimarko@gmail.com>
+---
 Changes in v5
-
-- Leave CPR disabled in the SoC DTSI. Connect PMP8074 S3 and enable
-  the controller on HK01 and both HK10 variants in the last patch.
-- Fail CPUFreq probe when CPRv4 is missing from the kernel or the
-  provider is disabled in DT. Use the driver core's deferred probe
-  timeout when the provider has yet to bind.
-- Explain the supplier state checks in CPR and CPUFreq and remove
-  a redundant count_repeat range check that triggered a Clang warning.
+- Add Krzysztof Kozlowski's Reviewed-by. The binding is unchanged.
 
 Changes in v4
-
-- Mask interrupts and stop the loop before clearing IRQ status.
-  Clear stale results again before unmasking at the new corner.
-- Limit voltage interpolation to the fuse frequency range and use
-  a 64-bit divisor on 32-bit builds.
-- Track regulator votes separately from thread state. Restore the
-  IRQ mask and loop state if power-off fails.
-- Look up the APCS regmap before adding the device link, keeping
-  the supplier locked across both operations.
-- Return -EOPNOTSUPP when CPR is required but CONFIG_PM is disabled
-  to avoid deferring the CPUFreq probe indefinitely.
-- List clocks before interrupts in the binding example and DTS.
+- List clocks before interrupts in the example.
 
 Changes in v3
-
-- Use a zero-cell specifier for the single APSS power domain.
-- Order CPR and CPUFreq removal using device links. Keep the CPUFreq
-  domain attachment separate and retain Viresh Kumar's Acked-by.
-- Restore supply and mux state on failed transitions and track
-  closed-loop voltage changes only after successful regulator votes.
-- Validate fuse data and register fields, widen timer and quotient
-  calculations and report the loop state in debugfs.
-- Distinguish QFPROM cells sharing a byte and correct the size of
-  the third oscillator selector.
+- Set #power-domain-cells to zero for the single APSS domain.
+- List clocks before interrupts in the schema and group the
+  Qualcomm-specific properties at the end.
 
 Changes in v2
+- Document the speed bin and fusing revision cells and the optional
+  qcom,cpr-mode register in TCSR.
 
-- Include IPQ8074 support in the initial driver patch.
-- Move the fuse corner mapping into the driver and use a standard
-  OPP table for CPR performance levels.
-- Apply fuse revision adjustments, interpolate corner voltages and
-  honor the CPR mode selected by firmware.
-- Handle dropped performance votes and release resources on detach
-  and probe failure. Register the shared IRQ after controller setup.
-- Include the PMP8074 PMIC on HK10 before referencing its S3 supply.
+v4 https://lore.kernel.org/r/20261224164554.970498-2-robimarko@gmail.com
+v3 https://lore.kernel.org/r/20261223203117.1652562-2-robimarko@gmail.com
+v2 https://lore.kernel.org/r/20261222191825.1086039-2-robimarko@gmail.com
 
-Previous versions
-
-v4 https://lore.kernel.org/r/20261224164554.970498-1-robimarko@gmail.com
-v3 https://lore.kernel.org/r/20261223203117.1652562-1-robimarko@gmail.com
-v2 https://lore.kernel.org/r/20261222191825.1086039-1-robimarko@gmail.com
-v1 https://lore.kernel.org/r/20261201213534.343361-1-robimarko@gmail.com
-
-[1] https://lore.kernel.org/r/20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com
-
-Sashiko flagged issues in v2 through v4. I used Codex to help review
-the reports, implement fixes, test failure paths with mocks, build
-the drivers and DTBs, and prepare the patches and changelogs.
-
-Signed-off-by: Robert Marko <robimarko@gmail.com>
-
-AngeloGioacchino Del Regno (1):
-  pmdomain: qcom: add CPRv4 power domain driver for IPQ8074
-
-Robert Marko (6):
-  dt-bindings: power: document Qualcomm CPRv4
-  cpufreq: qcom: attach IPQ8074 CPUs to CPRv4 domain
-  cpufreq: qcom: detach IPQ CPUs before CPRv4 removal
-  arm64: dts: qcom: ipq8074: describe APSS CPRv4 fuses
-  arm64: dts: qcom: ipq8074: add APSS CPRv4 and OPPs
-  arm64: dts: qcom: ipq8074: enable APSS CPRv4 on HK01 and HK10
-
- .../bindings/power/avs/qcom,cpr4.yaml         |  148 +
- arch/arm64/boot/dts/qcom/ipq8074-hk01.dts     |    6 +
- arch/arm64/boot/dts/qcom/ipq8074-hk10.dtsi    |    7 +
- arch/arm64/boot/dts/qcom/ipq8074.dtsi         |  222 ++
- drivers/cpufreq/qcom-cpufreq-nvmem.c          |   60 +
- drivers/pmdomain/qcom/Kconfig                 |   20 +
- drivers/pmdomain/qcom/Makefile                |    1 +
- drivers/pmdomain/qcom/cpr4.c                  | 2395 +++++++++++++++++
- 8 files changed, 2859 insertions(+)
+ .../bindings/power/avs/qcom,cpr4.yaml         | 148 ++++++++++++++++++
+ 1 file changed, 148 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/power/avs/qcom,cpr4.yaml
- create mode 100644 drivers/pmdomain/qcom/cpr4.c
 
-
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+diff --git a/Documentation/devicetree/bindings/power/avs/qcom,cpr4.yaml b/Documentation/devicetree/bindings/power/avs/qcom,cpr4.yaml
+new file mode 100644
+index 000000000000..25bc1102c330
+--- /dev/null
++++ b/Documentation/devicetree/bindings/power/avs/qcom,cpr4.yaml
+@@ -0,0 +1,148 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/power/avs/qcom,cpr4.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm Core Power Reduction v4 (CPRv4) voltage controller
++
++description:
++  Qualcomm CPRv4 controllers measure ring oscillators in a voltage domain
++  and adjust the supply within limits derived from SoC fuses. The IPQ8074
++  APSS controller provides one power domain for CPU performance states.
++
++maintainers:
++  - Robert Marko <robimarko@gmail.com>
++
++properties:
++  compatible:
++    const: qcom,ipq8074-cpr4
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  vdd-supply: true
++
++  '#power-domain-cells':
++    const: 0
++
++  operating-points-v2: true
++
++  nvmem-cells:
++    items:
++      - description: Fuse corner 1 ring oscillator
++      - description: Fuse corner 1 initial voltage
++      - description: Fuse corner 1 target quotient
++      - description: Fuse corner 2 ring oscillator
++      - description: Fuse corner 2 initial voltage
++      - description: Fuse corner 2 target quotient
++      - description: Fuse corner 2 quotient offset
++      - description: Fuse corner 3 ring oscillator
++      - description: Fuse corner 3 initial voltage
++      - description: Fuse corner 3 target quotient
++      - description: Fuse corner 3 quotient offset
++      - description: Fuse corner 4 ring oscillator
++      - description: Fuse corner 4 initial voltage
++      - description: Fuse corner 4 target quotient
++      - description: Fuse corner 4 quotient offset
++      - description: CPU speed bin
++      - description: CPR fusing revision
++
++  nvmem-cell-names:
++    items:
++      - const: cpr0_ring_osc1
++      - const: cpr0_init_voltage1
++      - const: cpr0_quotient1
++      - const: cpr0_ring_osc2
++      - const: cpr0_init_voltage2
++      - const: cpr0_quotient2
++      - const: cpr0_quotient_offset2
++      - const: cpr0_ring_osc3
++      - const: cpr0_init_voltage3
++      - const: cpr0_quotient3
++      - const: cpr0_quotient_offset3
++      - const: cpr0_ring_osc4
++      - const: cpr0_init_voltage4
++      - const: cpr0_quotient4
++      - const: cpr0_quotient_offset4
++      - const: speedbin
++      - const: fusing-revision
++
++  qcom,apm-ctrl:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description: APCS global block containing the APSS array power mux
++
++  qcom,cpr-mode:
++    $ref: /schemas/types.yaml#/definitions/phandle-array
++    items:
++      - items:
++          - description: phandle to the TCSR block
++          - description: offset of the register with the CPR mode
++    description:
++      Register in which the boot firmware leaves the CPR mode of each
++      controller. The APSS mode is stored in bits 9:8. Mode 1
++      disables CPR (reference voltages, open loop), mode 2
++      selects open loop on the fused voltages, 3 closed loop; 0 leaves the
++      choice to the operating system.
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - interrupts
++  - vdd-supply
++  - '#power-domain-cells'
++  - operating-points-v2
++  - nvmem-cells
++  - nvmem-cell-names
++  - qcom,apm-ctrl
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++
++    power-controller@b018000 {
++        compatible = "qcom,ipq8074-cpr4";
++        reg = <0x0b018000 0x4000>;
++        clocks = <&xo>;
++        interrupts = <GIC_SPI 15 IRQ_TYPE_EDGE_RISING>;
++        vdd-supply = <&s3>;
++        #power-domain-cells = <0>;
++        operating-points-v2 = <&cpr_opp_table>;
++        nvmem-cells = <&cpr_efuse_ro_sel0>,
++                      <&cpr_efuse_init_voltage0>,
++                      <&cpr_efuse_quot0>,
++                      <&cpr_efuse_ro_sel1>,
++                      <&cpr_efuse_init_voltage1>,
++                      <&cpr_efuse_quot1>,
++                      <&cpr_efuse_quot1_offset>,
++                      <&cpr_efuse_ro_sel2>,
++                      <&cpr_efuse_init_voltage2>,
++                      <&cpr_efuse_quot2>,
++                      <&cpr_efuse_quot2_offset>,
++                      <&cpr_efuse_ro_sel3>,
++                      <&cpr_efuse_init_voltage3>,
++                      <&cpr_efuse_quot3>,
++                      <&cpr_efuse_quot3_offset>,
++                      <&cpr_efuse_speedbin>,
++                      <&cpr_efuse_revision>;
++        nvmem-cell-names = "cpr0_ring_osc1", "cpr0_init_voltage1",
++                           "cpr0_quotient1", "cpr0_ring_osc2",
++                           "cpr0_init_voltage2", "cpr0_quotient2",
++                           "cpr0_quotient_offset2", "cpr0_ring_osc3",
++                           "cpr0_init_voltage3", "cpr0_quotient3",
++                           "cpr0_quotient_offset3", "cpr0_ring_osc4",
++                           "cpr0_init_voltage4", "cpr0_quotient4",
++                           "cpr0_quotient_offset4", "speedbin",
++                           "fusing-revision";
++        qcom,apm-ctrl = <&apcs_glb>;
++        qcom,cpr-mode = <&tcsr 0x6008>;
++    };
 -- 
 2.98.0
 
