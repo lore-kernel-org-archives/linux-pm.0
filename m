@@ -1,106 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798466057;
-	b=oVBC1X/0MTFi8tgq0L2L5eNAhiDXlaC4b3MqDXgKhENbbaMgRbNCWIqPfJEqmeUNGaun
-	 2Kt0k7M8u5LK/T0sYiMC+8ZjtWLYBTZ+EpGQcBx3uX/4X+WzgdnlHTPELrbYdULReVFAi
-	 hNgW5jF/Zu9QQoPYUtgpvREzCGt1/a9vyirs8gnrjzopo4fWjiISqSvI6GeHE704ZS1Uq
-	 aWL19Y18/L5fJCffCPj6cmQNVKr6KV0tUotJDsKMClwLmGccQvGjEEH9Qld6C33tldt7e
-	 pT89C6/isA/U5PsGgHrGfUO/iiSRnKej6Jf7kBfagYIyPbPHwBtxxenQqtDoAK0rEiQ==
+	t=1798468120;
+	b=av5TSSrQWtyPwysh7jFi/ZxL6rT/6VcGHsAHhKysRxOFaAXrInmc/vrTIYDmlSMV1Z+g
+	 IpyDEhXSwY7sHSv/42nolxOIzUPpJY4oDM2xmrqrz56KgR7oxiObjLQtjGmcjv7nGR6NI
+	 r07D/+jdc6EwexMlKj90qbMYyjnEXyOr4LKToRmd/c5wKcgc4ZHQaErAps1PgR8F0/uWE
+	 SVP+yFhvVtEKWt+64WoaaDYsLMud6Z1gm0u5dfIxDQNyGOvy8K2tidZqorwAQ28FgztqU
+	 uorBq5TzUwvFSEsasFPwNEdeWjIxZB/OTVeHLnIwJLBFbvqqA02cOwcBGEMM/95ewFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798466057;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=zpHFbDx7jMWuwyfaVRYCAeovAdmDdO5qrU1rjFJCfcQ=;
-	b=pyc5API2iUpIG9QWUj1dFzEzgVhRKabGDvmVp38vd9cuwkPh0smqSPHRQSrrb78se8Jx
-	 R3zObnftJP4LAmHlW6/KpvhZm5CnhvfUMBUNUWG+ck+781b7EHT0G4WXiBut4lE2irhNP
-	 zGIWlGZrJiatk8Ly31rG2AphzLytAiffQD5X6N6TJzGLfAPtCWQ3/4d3wGNPNSD0SuQmU
-	 f6oiZ0sWUeT2k85xT3PXjwPuHBJ0O9VW7INlVSUINLaE6Ryxqx+0OY7VWqRJiLOdBoa/N
-	 XeV8xqnbC8eJHNq/muxpEgJPr1GS9f8MzmZplLE+gEwYmNMpx4VJdCzr4zi44W62oug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798468120;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
+	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Priority:Importance:X-Mailer:
+	 X-Originating-Client:X-Rspamd-Queue-Id;
+	bh=3R0X6OXTvLai3RpeivkVvuSE7CDDSs6TEXzbB9Sk8bI=;
+	b=uwrwqPHlMIc9m2zxacMLIuZhvKLaVrLJLLpKm4BQe5miCwZgqp+n00vlrLcJ6kRV+cuU
+	 FGqN3WoWSpTCAPsRIZ+UeQCdp+yb6O0l9KCANtEsc96woCPUZ/iKB+nuzrtkfuJtGNzI/
+	 TqEz3+TLRgY4hlkpLFBlpoRfiDYDD3aIgNVkP24QQHcdCBKTtDX+Zzh5LKXf0HRLCghVV
+	 OTpDPl0yFVs5lyQekE2RXA/nURZKcbc7RcSS0EQKETKZV8b3pdfIiCIL+7iPIBJaCr0tY
+	 ILNuL1d1G+yAJfPAs5IiH2lxT30yFdH1wyqXG+FA+eNEe4EC/ec5F2sEchNzVA2IyWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=T4qWPf2F;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=hsal.es;
+	spf=pass smtp.mailfrom=hsal.es;
+	dkim=pass header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=j45pL50e;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16181606A69C
-	for <linux-pm@vger.kernel.org>; Mon, 28 Dec 2026 13:54:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16181606A69C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E26E606A698;
+	Mon, 28 Dec 2026 14:28:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E26E606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hsal.es
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hsal.es
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=T4qWPf2F
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4efc3dab70bso2921809f8f.3
-        for <linux-pm@vger.kernel.org>; Mon, 28 Dec 2026 05:54:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798466055; x=1799070855; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=zpHFbDx7jMWuwyfaVRYCAeovAdmDdO5qrU1rjFJCfcQ=;
-        b=T4qWPf2F7qoJkZnBgtkq8dYQj4izvZT9cYBpOfFNYIRNVq3ERUx/c31uSWRXASYiw9
-         6vtT7ZQB93DkMDjj//duHZZg81r2E34PsUjgVfOi0VjuJlkIv4D0xVQhb5ulaeVCeQtC
-         T/tYAsP3tsKTdNBlAga0pL9rvFH1m03WX4q+lOLYb6ujMn6lSi0UFVDMxexjGca0G86Q
-         F4zVdyyVDD6grp/9/enpcG7wmr4d8eXqcf+pC0/1P7biH8Us7YjoJoO9E1y6nem0BGV2
-         T9sd+2/0jIYmNPHqajEVqEuTnky4w5sZ4aEZdjXrYLsfbznVLCbSVBIiWePzwNuGRml5
-         Cbbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798466055; x=1799070855;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zpHFbDx7jMWuwyfaVRYCAeovAdmDdO5qrU1rjFJCfcQ=;
-        b=ppuXqCEDFG4nsMEqVXpxHZC5LwZAgRofDVN+/BJEjfBiAFkcv4wvMOv2AH8Cq1pzGj
-         B/1+pBWH4aKemu3ywyxMkIYmKQ12CZp7TXlzZsK6eiVTqlT7FTbsxXI5V8G8bcTAGm4D
-         czMsYCb+q9kmgQ9aue+uCAUsuHsTJTrSgIo3rNTuR5/XX42ddFyBOBSJ+oGSEHuF53xD
-         Fus8N2SUA5wcM0FO/Te8KlqIQ4nrPTQERiCFoglTm5RS/CyXOWXO48RgPvPxShydMSb3
-         t6pvszVCHCaR1IIC7oUDXVIBMg6pdIjZqYC2Rcle0UJCBRcxRhOsAfNIlYVZUDkNpWvk
-         4rqg==
-X-Forwarded-Encrypted: i=1; AL+hErH3UhhmCiuSaiPaUDHXaRrzeuQh5boT5dFUwfbsCWMyh/BA9EYQ7FVtgfb9K4P4x4QqLZRNXghsBA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFokv94oETzVh393gETFM+Y0c43QCzLPvGyDTkfnnrRvdY5QdRT
-	JpIJp9dcoZpamqTqauwCGoNgwUiDr8T2rCyiUW7y4F27flzT92idSytHRxG8N+Jcn2I=
-X-Gm-Gg: AZFdTZcDZcB0l8He/SPwlg1OhZD0KOq0uaWSbOYCDaddTkfxHbNVniw/mG3Zii+pzB+
-	/wciXF7V55IR+T68O9GKdvWWq2ndymp+tPP6C4nVZdr8on8mcI5LFaZ+sH4I9eRwFFL5Xu20qaE
-	IvsVdgZTsaSYbhJKK07EJsZUxKKdE2DmN4otyI6Q4zBv8HRh/gwzZuPFV+fOR/h4T+60ixd+8c0
-	9FlqTUz7Mb8pQtu8caYGH4VBA/iGzCG0zmTYuhd5nA8aC/y1M3EQUNHlckc7OhRF8ob5OyJ0kme
-	fuyl9HUDHozNIL+1kj7lci4X/9Xn73IVXEcmdOVEQg4ZaiIYNyuJ1L/HCXtAAzM4TS4icuzWfMc
-	247OvfZIs/45BT7/AaozSEg6ucV8qdiE4Wdi9qo88XTz5h1ZqviRaJvO67GoBMIrvGa5XwmM7G6
-	fDVmxs5F2W3pobLHHM4tSAjHJaQPeFpUZ8i8Mpz6WQCVTg7yG2nzzo234zMFb7Tht+ii6sxtSi2
-	7IvBRqqjHVvO2U5Ja5z37G5J143RwnAjFXc1VyzovbQ5p1cJkd4I9r+t3PfoOIZVHS2fuNasSeY
-	9x6qA+ZvS7hYnq97X9dqQFpenyvIR8vJB1+hZ0sw1inQNhYeMlSUeBc=
-X-Received: by 2002:a05:6000:2f86:b0:4eb:b9bb:6c48 with SMTP id ffacd0b85a97d-4effe8b8679mr30751330f8f.33.1798466055328;
-        Mon, 28 Dec 2026 05:54:15 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f16cdb738dsm5295185f8f.22.2026.12.28.05.54.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 05:54:14 -0800 (PST)
-Message-ID: <c01a73f9d3cc4600983ac14620982d3f0b541b7c.camel@linaro.org>
-Subject: Re: [PATCH v9 5/9] pmdomain: samsung: use dev_err() instead of
- pr_err()
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Ulf Hansson <ulfh@kernel.org>, Alim Akhtar <alim.akhtar@samsung.com>, 
- Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,  Liam Girdwood
- <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Marek Szyprowski	
- <m.szyprowski@samsung.com>, Peter Griffin <peter.griffin@linaro.org>, Tudor
- Ambarus <tudor.ambarus@linaro.org>, Alexey Klimov
- <alexey.klimov@linaro.org>, 	linux-arm-kernel@lists.infradead.org,
- linux-samsung-soc@vger.kernel.org, 	devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, 	linux-pm@vger.kernel.org
-Date: Mon, 28 Dec 2026 13:55:05 +0000
-In-Reply-To: <20261228-radical-important-badger-830dc6@quoll>
-References: <20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org>
-	 <20261226-gs101-pd-v9-5-82aed26e3e52@linaro.org>
-	 <20261228-radical-important-badger-830dc6@quoll>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1-4 
+	dkim=pass (2048-bit key, unprotected) header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=j45pL50e
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jydxH3ngRz8vMq;
+	Mon, 28 Dec 2026 15:28:35 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hsal.es; s=MBO0001;
+	t=1798468115;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3R0X6OXTvLai3RpeivkVvuSE7CDDSs6TEXzbB9Sk8bI=;
+	b=j45pL50e1jt2lt91xf7lPYrilTiwSBhskHbKbbxeNzu9GgfDMENp7gXI/FWAWNZkQ3Ak+F
+	sumnvNdfGcbxxNi0fERvQBEafIfUWPiO97uEfcdN10DOIrqacsebtRt3ij+RODAStN7KS4
+	RV+HS2/7bmrG2KV7h4pE2eDXTI8ChvrjOHiT4BqQp3iUdcu+NQHNQQP4I3SbnhwwfVmOgV
+	Z2DoSrdEKgLY8x26SZucrRtaZOTDQWLA+tRbTUl2+i8mZY5bNGmS+HQm2Qq/2SrwTlMp3s
+	f71PyWKarcha4iYe0Et6ht0rxUi9bds6HH6aRNfd5u6BlANYbSp6Vbwwg5kNEg==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of hugo@hsal.es designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=hugo@hsal.es
+Date: Mon, 28 Dec 2026 14:28:31 +0000 (WET)
+From: Hugo Sales <hugo@hsal.es>
+To: Oleksii Voronov <alex0plays007@gmail.com>, rafael@kernel.org
+Cc: lenb@kernel.org, pavel@kernel.org, gregkh@linuxfoundation.org,
+	dakr@kernel.org, johan@kernel.org, xujiakai24@mails.ucas.ac.cn,
+	sashal@kernel.org, mdawid@gmail.com, flo@geekplace.eu,
+	matthew.leach@collabora.com, linux-pm@vger.kernel.org,
+	driver-core@lists.linux.dev, regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Message-ID: <2096760396.105968.1798468111162@app.mailbox.org>
+In-Reply-To: <179789462207.15228.13611865095687990943@gmail.com>
+References: <179789462207.15228.13611865095687990943@gmail.com>
+Subject: Re: [PATCH] PM: sleep: Fix deadlock on devices added after
+ dpm_prepare()
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -110,30 +78,56 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+Importance: Normal
+X-Mailer: Open-Xchange Mailer v8.54.538
+X-Originating-Client: open-xchange-appsuite
+X-Rspamd-Queue-Id: 4jydxH3ngRz8vMq
 
-Hi Krzysztof,
+On Tue, Dec 22, 2026 at 01:10:22AM +0200, Oleksii Voronov wrote:
+> I could not get a stack trace of the blocked task, so the place where it
+> blocks is derived from the code and from the effect of the patch.
 
-Thanks for your review!
+I hit the same deadlock on 7.4 with s2idle, on a laptop whose PCIe
+hotplug slot changed while it was suspending. This is the task that
+suspends the hotplug port, waiting for the new device, with line numbers
+from v7.4:
 
-On Mon, 2026-12-28 at 11:35 +0100, Krzysztof Kozlowski wrote:
-> > @@ -50,8 +51,9 @@ static int exynos_pd_power(struct generic_pm_domain *=
-domain, bool power_on)
-> > =C2=A0=09pwr =3D power_on ? pd->local_pwr_cfg : 0;
-> > =C2=A0=09err =3D regmap_write(pd->regmap, pd->configuration_reg, pwr);
-> > =C2=A0=09if (err) {
-> > -=09=09pr_err("Regmap write for power domain %s %sable failed: %d\n",
-> > -=09=09=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 domain->name, power_on ? "e=
-n" : "dis", err);
-> > +=09=09dev_err(pd->dev,
-> > +=09=09=09"Regmap write for power domain %s %sable failed: %d\n",
-> > +=09=09=09domain->name, power_on ? "en" : "dis", err);
->=20
-> Your patch #2 seems to change it, so that should be squashed there. I
-> wonder why I did not suggest it earlier, maybe the patchset had
-> different layout?
+  wait_for_completion (kernel/sched/completion.c:153)
+  dpm_wait_fn (drivers/base/power/main.c:269)
+  device_for_each_child (drivers/base/core.c:4107)
+  dpm_wait_for_subordinate (drivers/base/power/main.c:360)
+  device_suspend_noirq (drivers/base/power/main.c:1528)
+  dpm_noirq_suspend_devices (drivers/base/power/main.c:1642)
+  dpm_suspend_noirq (drivers/base/power/main.c:1686)
+  suspend_devices_and_enter (kernel/power/suspend.c:537)
 
-Patch 2 essentially just moved the existing pr_err message. I'll move
-this patch here to earlier to avoid touching this line twice.
+It blocks in the noirq phase instead of the late one, because the device
+was added while its parent was already in dpm_suspend()
 
-Cheers,
-A.
+I tested your patch with pm_test set to "platform" and a test module that
+adds a child device from its parent's suspend callback, like pciehp did on
+my laptop. The child had async suspend enabled, as PCI devices do,
+because otherwise the parent wouldn't wait for it. 7.4 hangs on the first
+suspend. With the patch, both suspends I tried finish
+
+Separately, what do you think of also adding a WARN_ONCE() on the waiting
+side, and not blocking there, when suspend is about to wait for a child or
+consumer that isn't prepared and isn't completed? Nothing reports this
+hang today
+
+It would also catch a case that I think this patch doesn't cover. libata 
+links the scsi_device to its port in ata_scsi_sdev_init(), before the device 
+is added. If the scan overlaps a suspend and then fails, device_pm_add()
+never runs for that scsi_device, and nothing completes it. With your patch
+applied, I got dpm_suspend_late() to hang that way, but only by holding
+the INQUIRY for 12 seconds from a test module. I haven't seen it happen
+without that
+
+That shouldn't hold up this fix. I have the warning as a separate patch on
+top of yours and can send it, and the test modules, if you want them
+
+Reviewed-by: Hugo Sales <hugo@hsal.es>
+Tested-by: Hugo Sales <hugo@hsal.es>
