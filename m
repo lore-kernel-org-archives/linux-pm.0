@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798454200;
-	b=nS8eQzAkbf/erQTpebh5aylICK44oaRlQA521ZYllse0tfQ1vOs5eKqFc62XH74+iOiZ
-	 azer0E8x13brBeHYMoEY7xy1F0/cEx21Y7U70oA4kRzNEvxCE9H3NO4Wx8Q3XcUldXf2o
-	 DoGS5w8ZZPK/mybriUr+vEQHqvXz0PPGVAK64scucmgrgJb30TNmr83zCiTATuBubatO/
-	 IjylJR0M8vMnt7AwOoZXPiXz1WQ55V1mnplvJ3/KOqdRkNAhHQkfGyyaRAaEa91Yb9hYc
-	 pBbWVLf5ErruAdtuqX9WzSBtZSpxfNvnimzpoxsSVJqQzi8ic/dpAYLWtTZ76cNYbfQ==
+	b=zkQ96rHzWZPhDFNjTXJFex4/kmbkxsWjBf+y0HEHIh84pKkW3O9OmvT1ejiPtEyV4oi9
+	 g+DKVqWratbIwXYDcD97QyG1fxKJIyncNy4OHxFR7srDfDWJ0Xu0bdsRNGd9roy5dVC2L
+	 DdzaH3idmkrBmwVVZX/O1JEul3l39whcPITHbhNSUGMt73Ht65X0oWjdQbrp3vHkDi0XQ
+	 4Bl/NMzoTOZQNPhahmhjbqR37w+p0QqbvQjqu3gkEC+AwoBYWLgrwE4RrfZUcMzPW0kGY
+	 8MVGA+hCUOLR+3X+zP+t+lcC8ytFrfXr0bx/BFZ7pd/0yQKR4JBX37EFqks4BUAnWKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798454200;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=ULQBO28IArLBfL3VEBX1c8DUTOLK3A58xz7Zms32WOk=;
-	b=qmpNbFp+kUUqvP3jbN53azXVblnocOyvHEwT8Hq0SrgBDCJnPgbQgHGKCI86jZ8Zd/um
-	 xQAI/1GAzz2yDPJN7px4S2iVTfoHHf0+yo9A6Y7izF/ZpSvlIlLTO9TmJzTJ2CaIOwK3Y
-	 kCH52D2UcwxIYAoB3X7BAwgIfy1j2cD3S/z2A/UtxpuFXiXs8brfA9R+tEcdGYz4NNt0c
-	 3n5LxcHofdmnBSntJO3i3KhjDxX8DTwr4lRevNFmzGWJlN81O0Iu7GLFB423azkK4SYqX
-	 9A+0NVND2DyaamNyTUh/aGEtVgVQentAqOcroe15T1CtVkNiS7nPdHg7Q+w8Nku07pQ==
+	bh=+JVaJWYmqtoWspNMjiE2qCOWnehMUrRuETy8ew3GRYE=;
+	b=vVV9Mz9CUlEt4PG3P74XsJA9aIAeU4vOVlJ5w0T1szPF7T5o7SRKBZriOXgpVpySQgsc
+	 Hc5WDZJTstcTmUfgZkD5egkmU2Covzt6HqrXRUBAYz9voGwU0eS4bDmXUh+jZlWVFOU0e
+	 ymaCefcHyWmjIXodE+Goi2iXDUdXSJBZ8EbccUJyQUQ3kJxF75ph8U7ed4sMN/UMhZF7p
+	 MIdTuyK9HRhJxi/2xxe0tGAKtc/otHy2Ei4cOUJklo7v4FmU0+VI8DP9EgeuIPTIW2B8a
+	 QhFT7kcISSCUEwMq/RpFQqi+X+FTscjVe1rgQvpCbRDyl2CBiFp3+4RHl3CVsGSnesg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lynu/bHL";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9Bfve1V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2171C606A684;
-	Mon, 28 Dec 2026 10:36:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 399AE606A685;
+	Mon, 28 Dec 2026 10:36:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lynu/bHL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86D451F000DA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9Bfve1V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB66D1F000D9;
 	Mon, 28 Dec 2026 10:36:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798454199;
-	bh=ULQBO28IArLBfL3VEBX1c8DUTOLK3A58xz7Zms32WOk=;
+	s=k20260515; t=1798454200;
+	bh=+JVaJWYmqtoWspNMjiE2qCOWnehMUrRuETy8ew3GRYE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lynu/bHL89hGtpGp3Jl5r8Dr4q0158PpFo5uSlHdM8Tp4wVh4dDsFbDRG2VxymSky
-	 4u9CaJXaFxzaNk5e30ql9HNCiabEOvO4sUYOmw5HyWV6QHkG9aIFbqaQ1+UjG3R+HJ
-	 kaAspB6Ckri8WNhITi+Sfm2muSBQWrrHn6+ufiTMf2jY57njdABZQf3Xv6SsZc4FMw
-	 NRrxAbZ+oaR5avR9OErm123vCs+92Klh+1UT4DViV0F5yv2mtTLzAuxTlemci0wjvJ
-	 sfOEpTC0CBLpf0dFbSoSDTNlGWZrd3SDkBqC34ZpitvH1RQgz9vNnuHsBPgmeBKvrF
-	 WZXAZerTsF9wA==
-Date: Mon, 28 Dec 2026 11:36:35 +0100
+	b=a9Bfve1V/095TM9Lm9LjGDFCFygEUAVuvdM8JfPlU3avxykWVpHolidAxDgtXsLNa
+	 pLYNi0TJbzh6dSR/N7lcNX8mhI4NV6YDtb4pI2I0GrDloTTvzAzQNoZH8XPnD33Ojj
+	 7YYvZVU9TSAtpFn/636KqigMbx8Btodgo1zWBez2LLBWQc7V2++SuETwYEcj1Tm8Iq
+	 UjgXLv1aL0FXGTx+K2pwUgPa1HCYjx/fyGbrm5/HGySPANkAkhph8wwDRs9u+bhJXm
+	 s6BRmj1JuLIlqdV/g2yxTNB7r3ooZ/VVdnxVUZ2+lk5kdBw4+DuIeTrs3OwlLM4m07
+	 W75Ii/MQ2k5NA==
+Date: Mon, 28 Dec 2026 11:36:36 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: =?utf-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>
-Cc: Rob Herring <robh@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
-	Peter Griffin <peter.griffin@linaro.org>, devicetree@vger.kernel.org, linux-pm@vger.kernel.org, 
-	linux-samsung-soc@vger.kernel.org, Liam Girdwood <lgirdwood@gmail.com>, 
-	Marek Szyprowski <m.szyprowski@samsung.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	linux-kernel@vger.kernel.org, Mark Brown <broonie@kernel.org>, 
-	Alexey Klimov <alexey.klimov@linaro.org>, Conor Dooley <conor+dt@kernel.org>, 
-	linux-arm-kernel@lists.infradead.org, Alim Akhtar <alim.akhtar@samsung.com>, 
-	Tudor Ambarus <tudor.ambarus@linaro.org>
-Subject: Re: [PATCH v9 1/9] dt-bindings: power: samsung: add google,gs101-pd
-Message-ID: <20261228-vagabond-masked-slug-c4e255@quoll>
+Cc: Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Alexey Klimov <alexey.klimov@linaro.org>, 
+	Liam Girdwood <lgirdwood@gmail.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Peter Griffin <peter.griffin@linaro.org>, linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org, 
+	Rob Herring <robh@kernel.org>, Mark Brown <broonie@kernel.org>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
+	Marek Szyprowski <m.szyprowski@samsung.com>, linux-samsung-soc@vger.kernel.org, Ulf Hansson <ulfh@kernel.org>
+Subject: Re: [PATCH v9 4/9] pmdomain: samsung: implement remove callback
+Message-ID: <20261228-tiny-copperhead-of-brotherhood-c7fadf@quoll>
 References: <20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org>
- <20261226-gs101-pd-v9-1-82aed26e3e52@linaro.org>
+ <20261226-gs101-pd-v9-4-82aed26e3e52@linaro.org>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -67,30 +66,33 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261226-gs101-pd-v9-1-82aed26e3e52@linaro.org>
+In-Reply-To: <20261226-gs101-pd-v9-4-82aed26e3e52@linaro.org>
 
 
-On Sat, 26 Dec 2026 08:28:54 +0000, Andr=C3=A9 Draszik wrote:
-> Add support for the Google GS101 version of the Exynos power domains. A
-> new compatible is needed because register fields have changed and
-> because power domain operations involve interfacing with the TrustZone
-> protection control on newer Exynos SoCs.
+On Sat, 26 Dec 2026 08:28:57 +0000, Andr=C3=A9 Draszik wrote:
+> Exynos power-domain devices have no platform driver remove callback.
+> Existing samsung,exynos4210-pd and samsung,exynos5433-pd nodes sit
+> directly under soc, so they are never removed through a parent driver.
+> In preparation for Google GS101, where power-domain nodes are populated
+> as children of the exynos-pmu device via devm_of_platform_populate(),
+> unbinding that parent device removes its children and releases
+> devm-managed struct exynos_pm_domain while its generic_pm_domain, OF
+> provider, and subdomain link stay registered, causing a use-after-free.
 >=20
-> Power domains can also have a power supply linked to them, so add
-> optional support for that as well. It is believed that all (existing)
-> platforms could benefit from this, so it is not limited to
-> google,gs101-pd.
+> Although exynos-pd sets suppress_bind_attrs, that only blocks direct
+> sysfs unbind of the power-domain device and does not prevent removal
+> when a parent device is unbound.
 >=20
-> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-> Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
-> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
-> ---
->  .../devicetree/bindings/power/pd-samsung.yaml      | 37 ++++++++++++++++=
-++++--
->  1 file changed, 34 insertions(+), 3 deletions(-)
->=20
+> Implement a platform driver remove callback that disables runtime PM,
+> removes any registered subdomain link and releases the parent node
+> reference, deletes the OF genpd provider, and removes the genpd. Keep
+> devm_kzalloc_obj() for struct exynos_pm_domain and log an error if
+> pm_genpd_remove() fails, matching the standard pmdomain teardown
+> pattern. With the default enforcing fw_devlink, consumers are unbound
+> first so pm_genpd_remove() succeeds (this does not hold under
+> [...]
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
