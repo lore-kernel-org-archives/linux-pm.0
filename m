@@ -1,99 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798453795;
-	b=N1xyTwvnTCRU1uqNgddwJZVRtIeLOs54+gtm4+Ndm75xkKZ4Q4qAWasbuYfdnzht5TcD
-	 9hF1HKSFVDYOmM9ryp5SAVhzuy37A6hcZMXdO+xci/YZHHZW9T4SoDbolFh0hkM5a5YLZ
-	 AB3bGAyHIO86Db4C6svZ64wrXFgfJuMKxYlzKdpkid/SCKLQi/6JKA8S0ZFZBhrQqUrd6
-	 8tzAPrKSoBIPYgWCrp9PADCYZ5XpBggR6yaqnxnl5loKVUo6++vc6D0LhAJA4GGan+Ivi
-	 M8o6yL4akAPpBUpvkYyMCgLJMXKMEQRXEZihbJ7mi9D/v6E0Z+d6iegXDNJCiFlgp0g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798453795;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=gQfeZ70BxNAULSY1kscKGz1b6VJ2EtE0fg69akZtVbk=;
-	b=2QK2CfoJEDH1odrqphBUQ9RpY3kuBj9UWjrHPJbDThMJdw8eBGCi1E01SNQb0BqWDOr9
-	 Epn1xbVbGPrxmm5gnLGYXn1BLnAsXMaLEB39Hz1xJc+p/VgNEU32S6JwAYXOaeLYF0U8k
-	 /OMufMPtydQgiAMCUsJyioHijIXqgjbDZw1MF13r1+RmgWdufM5IzW7lieoYbJaO5Ajzt
-	 w4eBRkQbj8yJwrMXCwXTxf108smnZwVf9Lh0QJQFlM/Qh/+mm/eWLmrlhl1s0e6jvaAkH
-	 iHME86T1jrDxNTF1QiPuS8RR3lvUdF1N4kH8v7K/XCSlArcwb0DtGGCc3vFjUEHIrow==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v3Luz3o1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.45
-Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798454163;
+	b=RRpSIMNWEZWsOXMK9oxvqWU4l2YXGv2qIoXZ0i9o/ZeT4L45nShEvaANow9X9V48ZPWj
+	 Vf870fimUuCLjF4aqUO50EaZXMEuMgQb6O5gb2z8anW+Lb7dtAfpq786zMVnIQjdvC+wR
+	 +EWgr8yCY+JoD7CLKGvdZjQ/naFw9+VUMkUTLcijixypyzpCHd70ovDnZGn97XhR+Xo/U
+	 X2/fFtcqzV4rZp/nno+s/l+oeEWclsgFq5TjKVSDJkT5PHv2KuSfPkuUkPdEvvIncOyMg
+	 oZpn5RQipXBFbah8e0uQMsGfCmP6e4e+JL199/iIaDmouoXIkJscdfrk6Ie03ZKo+tg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798454163;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=7veupnFPqyhs9wJmYWO+cMiPbWrEGiWcjZgXa8j75kI=;
+	b=UANkW/JSHS/CEoHPDELr+/3KRoc6UU5GWzF6yDqpLBJyX104qNqpzQ20ltXl4YD1k766
+	 jVPZoxAs1UicCeTvt7JFpojyw+t+R7Mqv5iwIQqC9nt8RDn6DB8o/DozA7EMSetdNwLlt
+	 qxdaYkLfffcp2+1Xwxm/TRoqiJpPY4Y0n7X9ZBFkwVj6cBAly+DIzlCR+lkyQbJnW/jq7
+	 s24oB9Uwqna5dCG4K5/Y53b4zifKzAqxk5aQD4gGLIZqmLZs/WreUQ0hifKw7R8atp5A0
+	 v3JWXFpBNK599x1UIzIctMoGn+chfD6Ak/qlIEWwVEw+lp8tHKBRC3x28xRfIharlmA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQOPvC5x;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F04A7606A31F
-	for <linux-pm@vger.kernel.org>; Mon, 28 Dec 2026 10:29:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F04A7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BA6A606A31F;
+	Mon, 28 Dec 2026 10:36:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v3Luz3o1
-Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-9266a65edb5so22740506d6.2
-        for <linux-pm@vger.kernel.org>; Mon, 28 Dec 2026 02:29:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798453794; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gF14W1SzZ1Y+MsXmS4ihhT8tlLWzn87S3FrH2kXiQRgZB5ZCIQY2GuHcLJhMgWWuGN
-         3wjBoeCUDn2LvW9A+RvjHHQXAxvs4Omk61LUi2aDLJ8bzZA4P+sYeR7TqegtsXsYXfqb
-         TQCZ1ezToArDSDj+dNodaK3S8erSWwiWUcnUOiQTHTzRbqTR6fAO6ZxVVl49/dCFMtUR
-         DLmFqPM55S/dHcCeA7m5E5HtaWzDSZ6adqMPEXNT8UY9U4Gkk/lAB1NrGZ1vzFLRhHVY
-         f2YvAgC4/WtGMQre9GBEx0kvIOaTx+NUocD+0UkTDLCZdH/NjSjnWLmev/3cXigSflxG
-         iSUw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=gQfeZ70BxNAULSY1kscKGz1b6VJ2EtE0fg69akZtVbk=;
-        fh=21T62FR5kukeKOKIS9/Eh/bif/YMJ5Yv6Amk3iAy8bg=;
-        b=ReeI9JSQg7nB+k1nSCCaTyeeAsVUt2MT/Ex8Gvq7+NkI1vHVDX9va2K+PoUVPvzlqn
-         uul7tINdgf+0gFq3h/nhrhpC5s+GsLW/j6io4tK3W9uKhuE6bnpzeTZlObmLQv2+3KoH
-         1sjjRHwemUHP2qPXbGJcnQi+2QNKTYO7Luu8J9Xw11iwYb956hnHMr8+r2l1a3qJmpVc
-         TiTEOgooc7chx3gxnUGHTIOiyoP7RSQVNVSjdeD4Dp8U2TItVyXe+R+um5K1oP3dBsD8
-         02D3wOMsxaLTA+dJZ9dZSo9Xz18BFtUtc1aTgYe7JcZ7XWEsz/eJgx1kQL8lzN7cNnpa
-         yuGg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798453794; x=1799058594; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gQfeZ70BxNAULSY1kscKGz1b6VJ2EtE0fg69akZtVbk=;
-        b=v3Luz3o1keDC0+A2xoCHft9nT8fMnPpqcgSOiwLQnC4qMvBENwlH3u+ChS4R2cj7BV
-         WR3JWWVG4RWMjF6emNpPnzYQwXyzgAiYmOjU4kmeDT1wvR7YmsCHTHAY+YX1zxqZ7e9Y
-         x0O6GkLhD5P+RY/li+oCdqvoGJ/zYALirahcFciXi5Y38AIrFOB52dXo5PfbJ5U8vRA+
-         4Wa3lYE9DLQYLZ/W6/YYzj3ZqUl7ae0FZQWHuOmwj9TowXKUXmFM0wS4CFQ3g4P1tsV8
-         xsTCFQJ/ztF57HmAVbF8T8mqT/5+JJmMwbFX5yHci99W532dnqETa5e6cJObiRccV4a3
-         QXvQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798453794; x=1799058594;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=gQfeZ70BxNAULSY1kscKGz1b6VJ2EtE0fg69akZtVbk=;
-        b=0IOKdP+R0Mkl58osq5MP8UMmqXu3Erh4JjNhTqTUDwzJ0RvSfW/yQYK4dtiQwc+pGE
-         UjA2kCp5fWyvoS3b9R1RBXVyGipVNqREZgz8fnx/C32qglo49w88dv2C00xI+xEPGgQ9
-         Pw6+OqByL/B1+XDJxyoFPgMBGbV12IICXcH/P8V4aQdPuDVLBbt6LxV8lTU43qoTYUIy
-         i3mHsuJP8lmK7EIxw+Il8b2GUazittDYf5CShIv2UUNE8ldJeAMaZ9iTASK39Uv0PhNT
-         7tT8PPJOyTXoijLgxOm6CQhcDEXm3Sr/8ZbS9IcZ6WAHCp5ELwGiVBOj0oOrDTF5WtzR
-         laiQ==
-X-Forwarded-Encrypted: i=1; AL+hErG9N5ZaeBQ8lafF37uUUBxL20WX4LZ5b1k11wZEXFVXfeU4OOi2Nn+iI4TOGOGpaOkq9lJUa21wQQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFxZiiU5MnqgqfzjZRD8XJB/5FJJiZzOp6eMIj25psHvM3yQy8P
-	7FSSyBlx8cU3dfCp35bxrUlngGaBdPzfY5r9RGADDJa9MsR8Fqmh0j5JnL+l/XDwVz2Gg8HLW7S
-	Jwogg7+q5LWqgZQMptFfusXg0hdiHbbE=
-X-Gm-Gg: AZFdTZftKyfgOnNA48GG/apfB540xRJPC+6y4kNlfSE7frCWYhWvXZWysmxXpsqxeAG
-	S0VjONmG/VpM6kU4Hw14wjb2zIhO7V3u0K+NFLgyPAyqLUZ/7+toPpDSGKIL3B6hJj6VKrO1tZO
-	E1H9KCv6rx9PnOWVSvXRW82/FePXjwHrVReBxPQgkjbf/lUrsAkzgN1cc2i7LJ08q2sqTVxBoJZ
-	QixzZmmp3EPdVJ6Bti+9MDG6HaBIoFJVRei5KoVQ1lfs5P8Mnknke5xUQIBd23ygWpCEfrdggBn
-	AmAkLNC1fFflfbXGtODSp8kbaQmyjXfX6VVxSYbBK4jjwzYzSwS7Op4D5yPcYQY0J3vKnr8x7q6
-	8Zra4TohckAMUuA2I/4h+DVDHOz0pOUyKnvWhDQaZ4R+D89aEQlRc93k5H8A=
-X-Received: by 2002:ad4:5ce7:0:b0:924:9696:fffb with SMTP id
- 6a1803df08f44-9249fd8ffa4mr388966016d6.44.1798453793937; Mon, 28 Dec 2026
- 02:29:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQOPvC5x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8CB81F000D9;
+	Mon, 28 Dec 2026 10:36:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798454162;
+	bh=7veupnFPqyhs9wJmYWO+cMiPbWrEGiWcjZgXa8j75kI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oQOPvC5x+5DNEmWrPUUcRlBsunrXa8R3excFGHUsNmQh+YCB0lcU+RXg82L1OHQre
+	 VK+T7zjrTn1d5inWaE9zhre3QLfr7PYYxKW85h4V09IFjBSTlZEJfEQ8GFJGwuxJuL
+	 rSdlJcq8NvAmjnD7fq7DLD3iLWi/2SCS4JbtAwG6tTpSxuMOR7q6e36zdz6Qs04+5w
+	 2CXXIsVTX1Pdj4xfM9eo8fEvKj0USNEWFA3swKknCGnwQFAPlyAQmItQn9yU4Lw+eV
+	 ludC55IuP/NCnozn5ngzc/pwZJl0gAajQjMTHzRLt9Zptuj7cHWFHMdG2mVu5uEj5v
+	 F3OnpO1yq31eQ==
+Date: Mon, 28 Dec 2026 11:35:58 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: =?utf-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>
+Cc: Ulf Hansson <ulfh@kernel.org>, Alim Akhtar <alim.akhtar@samsung.com>, 
+	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Mark Brown <broonie@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	Peter Griffin <peter.griffin@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
+	Alexey Klimov <alexey.klimov@linaro.org>, linux-arm-kernel@lists.infradead.org, 
+	linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-pm@vger.kernel.org
+Subject: Re: [PATCH v9 5/9] pmdomain: samsung: use dev_err() instead of
+ pr_err()
+Message-ID: <20261228-radical-important-badger-830dc6@quoll>
+References: <20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org>
+ <20261226-gs101-pd-v9-5-82aed26e3e52@linaro.org>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -103,23 +65,51 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261228101136.44877-1-qapkyy3@gmail.com>
-In-Reply-To: <20261228101136.44877-1-qapkyy3@gmail.com>
-From: Qy Qapky <qapkyy3@gmail.com>
-Date: Mon, 28 Dec 2026 17:29:41 +0700
-X-Gm-Features: Aa3M54pftXfsFeeFMLzDt6CiGL62jBu9f8M1VsPKZllIomfF1wR3AJOjmIZ1_-4
-Message-ID: <CAA3hxsM=3SuBQ40FF3iiZW6PBcv1a31Kj9x=U4vJ-q-AcTnpJg@mail.gmail.com>
-Subject: Re: [PATCH v2] platform/x86: acer-wmi-battery: Add battery
- calibration and ANV16-71 support
-To: Hans de Goede <hansg@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	Sebastian Reichel <sre@kernel.org>
-Cc: Armin Wolf <W_Armin@gmx.de>, Jelle van der Waa <jelle@vdwaa.nl>, platform-driver-x86@vger.kernel.org, 
-	linux-pm@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261226-gs101-pd-v9-5-82aed26e3e52@linaro.org>
 
-On Mon, 28 Dec 2026, 17:29Mulky Fauzan <qapkyy3@gmail.com> wrote:
-> Expose POWER_SUPPLY_PROP_CALIBRATE on health mode devices whose firmware
-> reports calibration support, and document it in sysfs-class-power.
+On Sat, Dec 26, 2026 at 08:28:58AM +0000, Andr=C3=A9 Draszik wrote:
+> dev_err() gives us more consistent error messages, which include the
+> device. Switch to using dev_err().
+>=20
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@linaro.org>
+> Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
+> Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
+> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+> ---
+>  drivers/pmdomain/samsung/exynos-pm-domains.c | 12 ++++++++----
+>  1 file changed, 8 insertions(+), 4 deletions(-)
+>=20
+> diff --git a/drivers/pmdomain/samsung/exynos-pm-domains.c b/drivers/pmdom=
+ain/samsung/exynos-pm-domains.c
+> index 3005364fc8f5..7c0237aae31c 100644
+> --- a/drivers/pmdomain/samsung/exynos-pm-domains.c
+> +++ b/drivers/pmdomain/samsung/exynos-pm-domains.c
+> @@ -32,6 +32,7 @@ struct exynos_pm_domain_config {
+>   */
+>  struct exynos_pm_domain {
+>  	struct regmap *regmap;
+> +	struct device *dev;
+>  	struct generic_pm_domain pd;
+>  	struct of_phandle_args parent;
+>  	u32 local_pwr_cfg;
+> @@ -50,8 +51,9 @@ static int exynos_pd_power(struct generic_pm_domain *do=
+main, bool power_on)
+>  	pwr =3D power_on ? pd->local_pwr_cfg : 0;
+>  	err =3D regmap_write(pd->regmap, pd->configuration_reg, pwr);
+>  	if (err) {
+> -		pr_err("Regmap write for power domain %s %sable failed: %d\n",
+> -		       domain->name, power_on ? "en" : "dis", err);
+> +		dev_err(pd->dev,
+> +			"Regmap write for power domain %s %sable failed: %d\n",
+> +			domain->name, power_on ? "en" : "dis", err);
 
-Please disregard v2. It only contains the changes on top of v1 and does
-not apply. I will send a v3 with both squashed into one patch.
+Your patch #2 seems to change it, so that should be squashed there. I
+wonder why I did not suggest it earlier, maybe the patchset had
+different layout?
+
+Best regards,
+Krzysztof
+
