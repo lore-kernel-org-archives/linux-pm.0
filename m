@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798457236;
-	b=mrrCFFVLxD1f8/a6Lb9n4gvHKcLshDZC1eti8NZJJ7QyEYladQQjMOaLTMlRFd74PDgK
-	 Ie2VJJ7iCM6ZvwCtgimDzVietoyP6BIFKI2SXrmcDKYyfCiaU0jAFITLg2oojZvo8VqtC
-	 +eSs4tfDd1L1eqNC1gCRcdvOjYRLWFYRLjWoRxmXCyLAfw3tLieuGzrngWXRpz6O6HJui
-	 QDObso23WqApiWmQo/W9jsKo62nokdyxfI1t0Fo6ujXhdYCrq0dmJpCQTTTwk359+mVkI
-	 j5BxlSBrOG+pISdpF0fZl6f7V2Jiy9ueDfqwUpVjWYw6d22aIOfOI57wkRW08Gfqf9Q==
+	t=1798457624;
+	b=jY9Oo3YeiQWq+mB+5ZuZ0RoFS9m/3rqK7CbR66APiVuLJIy/YHi2t8aOto6naPi03OR9
+	 pH1ZUsCjjS80Keg3cv9ogxzoIA5jV94xgPqSMicX60yMymFvE+qRR/Vq+l4hZxw6mGIUU
+	 WgtsdbNwoWlqPvmW2wSf/ZPrdmgdg6zMzLTg8/4h6UbjIKcN0iWa9AsDhAqdRLEvxgQ0Z
+	 VytUygZD3rnHhM058pox5yCbpWrNn7gA7bgAQfvv6iL11HpYcmvJJcBfpbipM/BeMQSCf
+	 AsxlXDJYoAJWxwDwSCLQN9dtmhG2mWEL1trB9rc/7E7Bd5du/Spw6EWMcEnU9nJhVmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798457236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798457624;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=jnRDiN2AU4pKd2B6d84W7lTDbhUH/JFuIMrPVfIzYsw=;
-	b=c1ZltksYhdklW03I4ix+oPZ3aTGfXfOhHbZPfBz+ak/r1SQemJh0Wi60iV50/MN1PXEz
-	 Fydh5OVOB+H5zzGCPWZSM0iOAyQ5Eb+pMCmRIBjeo+oaI1eTNXZTXyJW9d85Onrukcyzj
-	 tMoja4KZrdrC97wGNxxIm3WEaGP71IRmcItsi3zEiOpxNVA/RRzkamvIyIo4CHCwHSEsx
-	 0LkeuTGy5MLeEBlsLjTUH8QTZ4ItUSqa8OmamjTsZgjHR+tlt0ZPhGYyPB5386nsTSmVk
-	 Ks+/WVH9P/m4BJRJRXFsqatGIn40Af0WdSRePTpgyF+x/YFbm77ihGDsyT1fK5/fX0g==
+	bh=ZrAI0VWxOMsYF+s3H1L5YvQpO0kHvzzuQlICb0T1muw=;
+	b=Ff929Kir/LVy/MnrvFyCvSEBdZTn+xfMLPJu6294j0bwwsM7W/W3oHATZF8MhX7F5iiZ
+	 G1y/9OGh4H1ZuNbHPHPuCSQLg2pyCcYkq831cxQZU+2ecfeNtr90BU1JcKTJzjUpiPsfn
+	 K6xcmgVNlz0U1x2GbP6yM+DzjDA4D/MIDgZPKKRdAXCei0+tI568NyPRQL5Eiam9/G4Yh
+	 A3UXyo0TXda2UnSrZjqOAYyyB3wRIKTi84G8Q6J+/p6ZL9eTxUCLdNW9Uxh7dWFjJtDFY
+	 E7zGbNnCvvXh0h1GCVT+DPXF/FD0Rd4RL0wk60xjHI7R0ZlFR1EEs5s7DqFvi6tXt7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EeeLocWD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YmKqUd//";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88B9E606A31F;
-	Mon, 28 Dec 2026 11:27:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7839606A690;
+	Mon, 28 Dec 2026 11:33:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EeeLocWD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 635CC1F000D9;
-	Mon, 28 Dec 2026 11:26:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YmKqUd//
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30E3B1F000D9;
+	Mon, 28 Dec 2026 11:33:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798457236;
-	bh=jnRDiN2AU4pKd2B6d84W7lTDbhUH/JFuIMrPVfIzYsw=;
+	s=k20260515; t=1798457624;
+	bh=ZrAI0VWxOMsYF+s3H1L5YvQpO0kHvzzuQlICb0T1muw=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=EeeLocWDoaM/zRvksrmu5+TLd5F6oHRbXH/G9pdxNVFis1aAb9pc058yKwJ+8fhxd
-	 hJzc2bsOb5KrprRUjZbi4/RHzqIwvpEEutKFfJgzJN3WJ3+u01WK/lXfK4ouIQ1gDM
-	 WK1hPq1y/HCw7S8x2m+AXzSFn4vN02ySlkKgMkkdcn6KTWbopoccfwfoGHKxadE86t
-	 ZoD6W+N2nyzCD8ZFYNdhVD+j/y5rDNNXtTaM8XH9R5gPwIOwnutyxVHsoqHjMNvI2F
-	 AuSGtYmcW5E5sD296KQKYixoEnSR/jZcsdK8pwAcxhRlQCgyXCNKJQGd7e4ptDq2qd
-	 +gGxddWf7cBLg==
-Date: Mon, 28 Dec 2026 11:26:52 +0000
+	b=YmKqUd//uwkao9ZEeqN0F3rGfACqOKJ8ZBqv9bpRuF91bAOSn9uKVi1P84AceJAHi
+	 XkNKiwnr3fhN9X3jRGZridLP/HrOc6qQv5EO2aPpptPluD6vpwYlHLPOvYhhrhNV/V
+	 s8GoCZl1ErWADQ/qzC27UVgjj0i6hfCpwzJVVsHyysmqx9t2diCDinZYj8G4i4xonr
+	 6dZqf1ZE5i7j4TtPrdLzWGxHdnrsHmHY/7ukob3/DFRPoEwdNPKE0nLY9CGpwSJSkD
+	 FPNU6xnKhDlYCwGiqkf3Brz+cbBFAPXIMBH3N3FTc8LaxwStq3Ut5LLQlhpd/4N/NM
+	 WozsHekiLXq4w==
+Date: Mon, 28 Dec 2026 11:33:20 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Dmitry Baryshkov via B4 Relay
  <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
@@ -74,12 +74,12 @@ Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
  linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
  linux-sound@vger.kernel.org
-Subject: Re: [PATCH RFC 04/48] driver core: platform: Prefer IRQ resources
- if the OF node is reused
-Message-ID: <20261228112652.21317503@jic23-hlaptop>
-In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-4-b3488aad9392@oss.qualcomm.com>
+Subject: Re: [PATCH RFC 05/48] driver core: platform: Add
+ platform_get_match_data()
+Message-ID: <20261228113320.30109780@jic23-hlaptop>
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-5-b3488aad9392@oss.qualcomm.com>
 References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
-	<20261227-b4-spmi-pmic-flat-v1-4-b3488aad9392@oss.qualcomm.com>
+	<20261227-b4-spmi-pmic-flat-v1-5-b3488aad9392@oss.qualcomm.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
@@ -93,52 +93,87 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sun, 27 Dec 2026 05:55:08 +0200
+On Sun, 27 Dec 2026 05:55:09 +0200
 Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
 
 > From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 > 
-> A platform device can share the OF node with its parent. If the node
-> describes interrupts, platform_get_irq() returns the interrupt of the
-> parent, even if the device has an interrupt resource of its own. For
-> example, functions of an MFD chip get the interrupt line of the chip
-> rather than the interrupt provided by its IRQ controller.
+> A platform device can be matched either by the firmware node or by the
+> platform device ID table. device_get_match_data() handles only the former
+> case, so the drivers which support both have to look at the ID table entry
+> on their own.
 > 
-> The drivers have to work around that by assigning the node only after
-> getting the interrupt. This is fragile: max77620_thermal does that, but
-> the node stays assigned after unbinding the driver, so binding it again
-> returns the interrupt of the parent.
-> 
-> Use the interrupt resource, if there is one, for the devices which reuse
-> the OF node of another device. The devices which rely on the interrupts
-> of their parent have no such resource and are not affected.
+> Add a helper which checks both, similar to i2c_get_match_data() and
+> spi_get_device_match_data().
 > 
 > Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Good.  I've asked a few folk to do this as part of various driver submissions
+over the years, but it never quite happened and I never got to it myself.
 
-Should work, but overall it feels to me like we need some docs to explain
-the priority in this function between potential places to get an interrupt
-number from.  The code is getting a tiny bit too complex for that
-to be obvious any more!
+There are some sashiko comments on possible use after free, but I think
+they apply to paths that don't matter for the ways this will typically
+be used.  Maybe it could be hardened though so take a look and
+make your own choice.
+
+For me this is good enough!
+
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
 
 > ---
->  drivers/base/platform.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
+>  drivers/base/platform.c         | 26 ++++++++++++++++++++++++++
+>  include/linux/platform_device.h |  2 ++
+>  2 files changed, 28 insertions(+)
 > 
 > diff --git a/drivers/base/platform.c b/drivers/base/platform.c
-> index 9317bb2ece2a..7e3d874c9208 100644
+> index 7e3d874c9208..766c77d661f0 100644
 > --- a/drivers/base/platform.c
 > +++ b/drivers/base/platform.c
-> @@ -193,7 +193,9 @@ int platform_get_irq_affinity(struct platform_device *dev, unsigned int num,
->  	struct fwnode_handle *fwnode = dev_fwnode(&dev->dev);
->  	struct resource *r;
+> @@ -1232,6 +1232,32 @@ platform_match_id(const struct platform_device_id *id, struct platform_device *p
+>  	return NULL;
+>  }
 >  
-> -	if (is_of_node(fwnode)) {
-> +	if (is_of_node(fwnode) &&
-> +	    !(dev_of_node_reused(&dev->dev) &&
-> +	      platform_get_resource(dev, IORESOURCE_IRQ, num))) {
->  		ret = of_irq_get(to_of_node(fwnode), num);
->  		if (ret > 0 || ret == -EPROBE_DEFER)
->  			goto out;
+> +/**
+> + * platform_get_match_data - get match data of a platform device
+> + * @pdev: platform device
+> + *
+> + * Get the data from the firmware match table of the driver and, if there is
+> + * none, from its platform device ID table.
+> + *
+> + * Return: match data or NULL if there is none.
+> + */
+> +const void *platform_get_match_data(const struct platform_device *pdev)
+> +{
+> +	const struct platform_device_id *id;
+> +	const void *data;
+> +
+> +	data = device_get_match_data(&pdev->dev);
+> +	if (data)
+> +		return data;
+> +
+> +	id = platform_get_device_id(pdev);
+> +	if (!id)
+> +		return NULL;
+> +
+> +	return (const void *)id->driver_data;
+> +}
+> +EXPORT_SYMBOL_GPL(platform_get_match_data);
+> +
+>  #ifdef CONFIG_PM_SLEEP
+>  
+>  static int platform_legacy_suspend(struct device *dev, pm_message_t mesg)
+> diff --git a/include/linux/platform_device.h b/include/linux/platform_device.h
+> index 3bd0f1f0d870..60ffe95fe794 100644
+> --- a/include/linux/platform_device.h
+> +++ b/include/linux/platform_device.h
+> @@ -43,6 +43,8 @@ struct platform_device {
+>  
+>  #define platform_get_device_id(pdev)	((pdev)->id_entry)
+>  
+> +const void *platform_get_match_data(const struct platform_device *pdev);
+> +
+>  #define dev_is_platform(dev) ((dev)->bus == &platform_bus_type)
+>  #define to_platform_device(x) container_of((x), struct platform_device, dev)
+>  
 > 
 
