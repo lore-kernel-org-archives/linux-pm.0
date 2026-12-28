@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798474636;
-	b=Cm0Pm6IsgRimMkFUtV/EQCRmPsMzcRbVof64gwv8IcjzDS1eO862NuUO+DjVvOCek+UL
-	 WK65DI1Gss71Q4IkR+P0OxoZdfrMCabte/0GC63pnrf+gsP3kHU/mzrmE6lbkFb0XM2sh
-	 g6Tg+6hDHiEvAV6zTIuurwIyOUofqYAnJ2SEQwJpw+7mC29pI1NO0UCX5Q/DxEaCWYFcc
-	 9uC3jdxF1ra8X4xG9O0q9Ed6YFlUzbmfKXrcTTHzsoriHYWgC9tHHQJLkfX/yNT+FtVij
-	 FkdPu/YIMUTpdEOreA0LcR5SbrJZE4sO2rjC7yNXNxw+GR6HfB3QqQmMEhyb7jlmuYw==
+	t=1798474671;
+	b=4eR4DQ6Iu8fBai2fUh0hGgzf+x87TsCje8u6HjXKqPjrfb5ZYyMjoV4SB26V/YMUHWgB
+	 Z5qF9v6e/nK0CaNst/hIeD6NoNVETc3Zw254UN4RCvJQFLM6iYv1ZePLCPZeQcAfAVxa4
+	 zAIAa5C9a2jYD2Q8OgskZQz0fLVPirtE7wx0BH1jSYZaDMHdn5L7UYCGUbOCdnVyxKAto
+	 YpwhTgUGx6HeEbUiGAL+aAyg1/w72HBkdzutIC1IkxQqqWDA584zzb4Ger1JifxXaspSq
+	 HydfTgY2ZcvjuhfEll0UNfFbTP2MKPQdAr1kZ2EFUNXIRVsZbN66AO95yo7+gpADLCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798474636;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798474671;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=XBvHyd6AWjDAZvD7OGWCHOJZuXqHY+7crMHYNiRxntw=;
-	b=4oczm+6okMHLrwqRWnlv9GA9hdD2SQRv6JyjQ/9MJl+2FwNnMNyEz3U1QWLwLAgLudNa
-	 sTofDSAQDFLMw+m+cGVBNRNoeeBh4mBILFanNjgwr2jpx38A+A9goAMwrZaSSEDb80s1T
-	 KhnbcJw/gfR2WdVGfijONtJ3QD8KJG6WtkvguEuZNg9pesPfonn1OrFdmFGZOFqziJpUs
-	 y3/gtxHa0yrXz9fm0A8kcITUImkZPQnTNEOqhixkjM4DoxEhW7XhH7vjcJgpyv8FQUWuA
-	 5OXk0GyJXFWV0STxSExWemrFr0lDiGOybh6c6OXpgsXZW7MvCag+vUtnkgUSR/6VGwQ==
+	bh=05aiqH+YeK0vIt8m2bMTlWp2PwxpP6pf+mh1Fj/FPOE=;
+	b=qndX7QIj5MiiyrbTgXgXN9MZMcAy1W1gti9hfqBa5F2iyGeCp7KNNJWQAF4GD8txQ/W1
+	 quLDrFukXuRQ3e2eV1cfURKF2vHxZhpQN/XuFeHW4Ks8dwbsc1CYi0y7JmVKbHCzSIlHT
+	 z4e65r9IlbxuUWhKLA6q+Uloo5ZMmyYA7CXJSLs+rr9IPU4dY3NXEwVxj2JwGdhbQ/0Zx
+	 bSZgQX9vTOyq6FvxWUeerEuiXvO99yeHza3YvBM+R1m4HCR01QZwQN/uMKG8a25QZO77i
+	 O4y95eae6udEgXfuXHfzQL8pjVUr/Ci+1cahh/+S0ntGb59m8xMGY6Y5gRLSAuGOAfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EfULHykO;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ey93XneS;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA127606A31F;
-	Mon, 28 Dec 2026 16:17:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA127606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D02B606A31F;
+	Mon, 28 Dec 2026 16:17:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D02B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EfULHykO
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ey93XneS
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=XB
-	vHyd6AWjDAZvD7OGWCHOJZuXqHY+7crMHYNiRxntw=; b=EfULHykOaAnMP2Vt3X
-	PsSKo7ojGWUvS6DR8wre/9eZSH2vMS3ZErBRE1yUFJEysDgMgZRrO/1v1KPZxknl
-	AaGr4jBuz4TMESM88vsRP3Gg2OFvDtuDjP0C0Zna5iTNfq/9P7grTDBCbq3THn9M
-	SnJxh57CF4SopC+BehkmPVpn0=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=05
+	aiqH+YeK0vIt8m2bMTlWp2PwxpP6pf+mh1Fj/FPOE=; b=ey93XneSpEctOVymc5
+	ze+RyO1gZg1dYgxnN1GGN1GST8gih4aoxXH9ETVc0kA9TtkUbrzlWma5ckQrgF1u
+	Ka4EGKuP/HM1EqM/WLxjvNtKhgzQvU4f57jFROaCfhYOlntEuehaOYr79J8kggnR
+	43V8NbhQMpJyKttjHdDh70EBU=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wAnFzl9izJrM1fkSA--.62124S2;
-	Tue, 29 Dec 2026 00:17:01 +0800 (CST)
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3n0ibizJrmHSKTA--.540S2;
+	Tue, 29 Dec 2026 00:17:32 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: sre@kernel.org
 Cc: pali@kernel.org,
@@ -51,9 +51,9 @@ Cc: pali@kernel.org,
 	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 1/2] power: supply: bq27xxx: expose the gauge charge voltage
-Date: Tue, 29 Dec 2026 00:17:00 +0800
-Message-ID: <20261228161700.6363-1-riverzhou2000@163.com>
+Subject: [PATCH v2 2/2] power: supply: add the missing GAUGE_VOLTAGE sysfs attribute
+Date: Tue, 29 Dec 2026 00:17:31 +0800
+Message-ID: <20261228161731.6377-1-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <river-v2-05-power-cover-20261228@163.com>
 References: <river-v2-05-power-cover-20261228@163.com>
@@ -67,98 +67,35 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wAnFzl9izJrM1fkSA--.62124S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJFy5Ar1xXFykur1rtr1UWrg_yoW5ur4rpF
-	Z8CrnrCw40vFyUAFyDKF4293y2g3yqgrW0k34xG342y3W7Jryvgas0qrykKry8Jr4ruF4I
-	ga43t39rCF17Gr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jIQ6LUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6x1pbWsyi3009wAA3e
+X-CM-TRANSID:_____wD3n0ibizJrmHSKTA--.540S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7XrW3Kw4xWrWxtF15tr1DWrg_yoWfKwb_C3
+	48X34rtrsYgF1jvw1qkFn5Cry0kw10qr9rJa1vqrWayF12g3W8Zr4kWrZ5XF4DG3yfCFZx
+	Xa4DtF45GFyxGjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU8wFxUUUUUU==
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BxxdWsyi5xolAAA3G
 
-bq27z561 reports its charge voltage in register 0x30.  Add
-BQ27XXX_REG_CHGVOLT to the bq27z561 register map, cache the value and
-expose it as POWER_SUPPLY_PROP_GAUGE_VOLTAGE.
+The power_supply core has a GAUGE_VOLTAGE property but the sysfs
+attribute table lacked the matching entry, so reading it returned
+EINVAL. Add the attribute.
 
-The Y700 charger policy uses it to select the Lenovo EXFG
-battery-maintenance FV/recharge step.
 Signed-off-by: River Zhou <riverzhou2000@163.com>
 
 ---
- drivers/power/supply/bq27xxx_battery.c | 8 ++++++++
- include/linux/power/bq27xxx_battery.h  | 1 +
- include/linux/power_supply.h           | 1 +
- 3 files changed, 10 insertions(+)
+ drivers/power/supply/power_supply_sysfs.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/power/supply/bq27xxx_battery.c b/drivers/power/supply/bq27xxx_battery.c
-index 3f5e21246..0e9ee328b 100644
---- a/drivers/power/supply/bq27xxx_battery.c
-+++ b/drivers/power/supply/bq27xxx_battery.c
-@@ -126,6 +126,7 @@ enum bq27xxx_reg_index {
- 	BQ27XXX_DM_CKSUM,	/* Block Data Checksum */
- 	BQ27XXX_REG_SEDVF,	/* End-of-discharge Voltage */
- 	BQ27XXX_REG_PKCFG,	/* Pack Configuration */
-+	BQ27XXX_REG_CHGVOLT,	/* Charge Voltage */
- 	BQ27XXX_REG_MAX,	/* sentinel */
- };
- 
-@@ -500,6 +501,7 @@ static u8
- 		[BQ27XXX_REG_SOC] = 0x2c,
- 		[BQ27XXX_REG_DCAP] = 0x3c,
- 		[BQ27XXX_REG_AP] = 0x22,
-+		[BQ27XXX_REG_CHGVOLT] = 0x30,
- 		BQ27XXX_DM_REG_ROWS,
- 	},
- 	bq28z610_regs[BQ27XXX_REG_MAX] = {
-@@ -835,6 +837,7 @@ static enum power_supply_property bq27z561_props[] = {
- 	POWER_SUPPLY_PROP_POWER_AVG,
- 	POWER_SUPPLY_PROP_HEALTH,
- 	POWER_SUPPLY_PROP_MANUFACTURER,
-+	POWER_SUPPLY_PROP_GAUGE_VOLTAGE,
- };
- 
- static enum power_supply_property bq28z610_props[] = {
-@@ -1925,6 +1928,8 @@ static void bq27xxx_battery_update_unlocked(struct bq27xxx_device_info *di)
- 		cache.flags = -ENODEV; /* bq27000 hdq read error */
- 	if (cache.flags >= 0) {
- 		cache.capacity = bq27xxx_battery_read_soc(di);
-+		if (di->regs[BQ27XXX_REG_CHGVOLT] != INVALID_REG_ADDR)
-+			cache.charge_voltage = bq27xxx_read(di, BQ27XXX_REG_CHGVOLT, false);
- 
- 		/*
- 		 * On gauges with signed current reporting the current must be
-@@ -2211,6 +2216,9 @@ static int bq27xxx_battery_get_property(struct power_supply *psy,
- 	case POWER_SUPPLY_PROP_MANUFACTURER:
- 		val->strval = BQ27XXX_MANUFACTURER;
- 		break;
-+	case POWER_SUPPLY_PROP_GAUGE_VOLTAGE:
-+		val->intval = di->cache.charge_voltage;
-+		break;
- 	default:
- 		return -EINVAL;
- 	}
-diff --git a/include/linux/power/bq27xxx_battery.h b/include/linux/power/bq27xxx_battery.h
-index d56e1276a..235e762ad 100644
---- a/include/linux/power/bq27xxx_battery.h
-+++ b/include/linux/power/bq27xxx_battery.h
-@@ -49,6 +49,7 @@ struct bq27xxx_access_methods {
- struct bq27xxx_reg_cache {
- 	int capacity;
- 	int flags;
-+	int charge_voltage;
- };
- 
- struct bq27xxx_device_info {
-diff --git a/include/linux/power_supply.h b/include/linux/power_supply.h
-index 623360c1b..0da5946f6 100644
---- a/include/linux/power_supply.h
-+++ b/include/linux/power_supply.h
-@@ -182,6 +182,7 @@ enum power_supply_property {
- 	POWER_SUPPLY_PROP_MANUFACTURE_DAY,
- 	POWER_SUPPLY_PROP_INTERNAL_RESISTANCE,
- 	POWER_SUPPLY_PROP_STATE_OF_HEALTH,
-+	POWER_SUPPLY_PROP_GAUGE_VOLTAGE, /* bq27xxx: gauge Charge Voltage (mV) */
+diff --git a/drivers/power/supply/power_supply_sysfs.c b/drivers/power/supply/power_supply_sysfs.c
+index 9d6b24856..ed8802a44 100644
+--- a/drivers/power/supply/power_supply_sysfs.c
++++ b/drivers/power/supply/power_supply_sysfs.c
+@@ -231,6 +231,7 @@ static struct power_supply_attr power_supply_attrs[] __ro_after_init = {
+ 	POWER_SUPPLY_ATTR(MANUFACTURE_DAY),
+ 	POWER_SUPPLY_ATTR(INTERNAL_RESISTANCE),
+ 	POWER_SUPPLY_ATTR(STATE_OF_HEALTH),
++	POWER_SUPPLY_ATTR(GAUGE_VOLTAGE),
  	/* Properties of type `const char *' */
- 	POWER_SUPPLY_PROP_MODEL_NAME,
- 	POWER_SUPPLY_PROP_MANUFACTURER,
+ 	POWER_SUPPLY_ATTR(MODEL_NAME),
+ 	POWER_SUPPLY_ATTR(MANUFACTURER),
 -- 
 2.43.0
 
