@@ -1,103 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798455622;
-	b=omGSu0c+uA8W3zHmLXu+/fPM7vNx9zj7t9MUgEcDMTJV31Qhoz6JGu+K/gY4i66pzBo4
-	 cvFUxk2ru/N4Uw5b2nXfZ49JZJ+WE1weaWQTd20WxIql3cseDeSukTr1w9wTRcwrNMctC
-	 QxiWVWk9mSmsuiWU5U4N6A1SrAA23v3OBA/ZdyyTLENwGihGXqw9QIB7fkJTdBfJvwnTY
-	 SxYP3VvPt4H3/1eU1Zk1NFmLlIV56Os3j/yzmaOpU1obIOdunUj30go66JYfeycmyk+/Y
-	 kWW/PTWDhYngggqHteE69iC/t/UbVM0fUxgOQoWLNymin7D9nT9Jkd7vCepfCXb0ZOw==
+	t=1798456414;
+	b=ui3qXKasu84fHiysaNK0zvu4vh327TAIKh/LAsO2hVJquQTNSmYyVMbyiwFHRYRUlODZ
+	 p57FsGaBrqjEyOCA+py1ZS48qRxMYSY3k7C8ojt4DdYCouzo2Iv3Kepq5aq4y71RsKPeK
+	 QDAWUsnS61Tuuw/PwWdSVjx/MueUhqB6rnFXoSsvJMtGY2GMCD2tHoVQ5ePolpiM+sPDZ
+	 6b9EKGoh0qN9Lamyq0kz7PPQC4CeNAP2No6+CqvwxsG3rdOGJazd/iFYU80xobw337KYR
+	 joJuoN85lAzYOPYF4ilBGvtHj3yq+UQr94Vj9EUHZ/sn0ZZE+KpmL0qee5oVx7p3blQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798455622;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=B3RAMJZoV5gUnvGDAd5Xg4REmDE+75AEcLHEowqCdbc=;
-	b=j3XrLLn6LrclNsVKwm9nSCT8CC+FbWaSw+IABltr6UMtWbufLIApkXDPLTT63r/G43DK
-	 LQCkLMR3t6vGuLNXmvXVA6De9Ug5R1Fom0xMPb9ceVigRFcf0YoO9x9KmphJ3rE9OIFwa
-	 HBJnlOLJAhmkR5jO4Kd/GcpaNLv2xxPe9Xf5b7K4y4nEJ2HPkC7mymXXTxVqWe3elfNi2
-	 cHynIcNECElgSOrCb8MBdVep4JYDrmTnxIxrDbouHppdyQ32VinxEoLwzGdWfKy89DRIN
-	 5nB2tfW35T3FidOxK/j665zfht4K2Ar7YqVKLDYziQ+9lbNGXwWvYBU3Og/hhI8z3zw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798456414;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=94lUN8bDDtuBa6EcsSilS3ae5elzj4LtuiDLL0V47D0=;
+	b=ipx/FJKZAigx4FtFa5zlQPSLdKUwpUx1Az3hIuN+39rrRTxfAW8e5l1O2lwOPuLZpG4F
+	 s7I5B9MR9Nake9dSuZ2yTtLMegVxSW8tTgR2yQPrcewQkCkxsjFoeIc3y12g2PC80z4n4
+	 TVIGq88hPq7945VitmlN/CtUNWWCTzFWcIZdkaRvp3zD9tlu8JieN7ZRE1wMLCkcEuqAB
+	 ZZAYgLWDDiFMyBUxGIUd1Afl2MbQzSXLx3VIJbp5IEtlXLK9GWSnLSa/DOpx581CxtPOl
+	 q9KfosvKaVQfgllW+tQ2Hr8OOkJxSphoWud7i+//5OPWN26aCh6psASSUaTjSaxvZHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="s6e+/A/W";
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yul2m1vx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0200606A683
-	for <linux-pm@vger.kernel.org>; Mon, 28 Dec 2026 11:00:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0200606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC851606A31F;
+	Mon, 28 Dec 2026 11:13:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s6e+/A/W
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bf3936422aso3510675e9.0
-        for <linux-pm@vger.kernel.org>; Mon, 28 Dec 2026 03:00:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798455620; x=1799060420; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=B3RAMJZoV5gUnvGDAd5Xg4REmDE+75AEcLHEowqCdbc=;
-        b=s6e+/A/We4hWr24ZqQve/BOLTJYx5ySgaxrxS7lAUCaLz4IyTz+IhZWIfyepYv3Mlf
-         dDxoZplLYzRwIstugM8Ki/QB2RWd1YbIi4VF5rDCKkGH00XvIUofYFbYsxNdPzCch6vX
-         jLQrdxroziaHxf0jtx5DTR3YuqI/RBVKYBw1kuhQx5MLOXxZ/eVkYZkmOVp9SnOQNvQn
-         //w0++OomFploRhlKieOyZucC2N5JzG3Dk9shABioGWUa5eAmSDfwcAADHrP9azAamo2
-         QJi34tdxVBgXGBAgmQ6apwS3/HuyAB5CaJ7NTSjrovu2Dq0IdxpgfFZ+nB0vaj+wVvKc
-         cCHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798455620; x=1799060420;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=B3RAMJZoV5gUnvGDAd5Xg4REmDE+75AEcLHEowqCdbc=;
-        b=hmNnscZxbsFaoKCZnW4moZq5tz5Iao9c0WzZ8HowwkEEB3De0ERsE0ojSkNWmvbMVY
-         PjfQ7MJGN+DiIKS5F+n8+GF0MOSE53FQu+OhvH2ykJvAmVS+sTJGvWwu2rFWnoal40Nm
-         OFNTARlGhiONfCY8i0gzIrSloiUtt6F4Vwt4U58lhm21AUXoM5w/HAd5VuDbwLmrUlqI
-         w3rZP0kXQjzw16FRFJ9hzpvwyKI+RFUZAGwcLBG+RDWW7niKA5cvFZv119rtC3eWdNjU
-         XyyHQztur9GGk5LdlZWEoVr94ESXkUuL81IS2lxyE3yPp6vUAVTS4qRg0GwWNRqmNqid
-         O4aQ==
-X-Forwarded-Encrypted: i=1; AL+hErGr/M2tIRSDn2FTD0kkG+lJnRP963CzqxDa5FY6ApA/fzZXH7AAQvR1dw2i1GAbj2kgQTxhL6bTeA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGpap8ioeaPyonjgpnab3pNsRNMZNjxoz+bHFOn4VmkZ0zKbhAx
-	8qYFcJP+rDU2loMYjZvep7+YXdPzgafEI3RhUWFmAupCrn3veriT3HZ4LC8Q4imf
-X-Gm-Gg: AZFdTZcgf5ML1u79rRGZko/iWi339cpN16dh0vwi4PlIc+nkkkgFml2j1BFnSpaLC1+
-	NnKBKXrW07CUqKjLC81BtdryXzOFzCP3GR/vH95LJIhJ6Fmio9O9SmMzOF5RZPZqWcZBwVhynGd
-	fCJSEdt5Vm1XNkUgOAMaZgTwl5kQO+MQ9yxY1ZXxIEqpZmXOMsYYKyUMJ1fbm2ohROU7N+zPxig
-	xt8oVVgKWf7dFXsB1+JbhczaR3yFYhy21uDBHZA/53MBREJe1Nx19ale3dsZOgCKbzDpvaCNWRI
-	Gw9z/HRhyBRqnC+iKeS6E4VxnVPkOeWCwYqJdeho0lVE5O2bE7NGy89XSkVSSw1Hflk97D1Zxbc
-	7yYwdJQwisTWH2bZvXzqAuXzJw5ypgU/IYI4kX1XW1sqMp0WCLVgb1HayDM6CKQRZ/I0GXtvPhu
-	NkDYrQLNQ9+atA9ZRvrlkZ+m4hmmsS1kSfiQtNU36yHR4lhU88PFaWwOIKfT+JwM6k7x48R6M4v
-	Egd7Lj6oiL32DJOXyyN+fPfi1rttOpj3tsoOKPoVH09iquMWQBNVOJRbXCBYBEq1pZn6rOn4y32
-	vRgjfrcsiHj+Zrw1GHuN1DiL1l6QwL8CRFNwrv+cV84H9kc+H98uQCzbvfTxrNKqSEL0PGV9vIF
-	1SAlThGmoisTUbIzFe8cgr7iyR/ypUoD3
-X-Received: by 2002:a05:600c:37c3:b0:4bc:1bc8:d17b with SMTP id 5b1f17b1804b1-4bdcf8e856emr343137675e9.29.1798455618527;
-        Mon, 28 Dec 2026 03:00:18 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102afe0sm590609115e9.6.2026.12.28.03.00.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 03:00:18 -0800 (PST)
-Date: Mon, 28 Dec 2026 11:00:12 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Vincent Guittot <vincent.guittot@linaro.org>
-Cc: mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com,
- dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
- mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
- linux-kernel@vger.kernel.org, lukasz.luba@arm.com, rafael@kernel.org,
- linux-pm@vger.kernel.org, tj@kernel.org, void@manifault.com,
- arighi@nvidia.com, changwoo@igalia.com, sched-ext@lists.linux.dev,
- qyousef@layalina.io, christian.loehle@arm.com, pierre.gondois@arm.com,
- sshegde@linux.ibm.com, kayracizmeci@gmail.com, tim.c.chen@linux.intel.com,
- elif.topuz@arm.com, qiliang.yuan@linux.dev
-Subject: Re: [PATCH 11/20 v4] sched/fair: Add push task mechanism for fair
-Message-ID: <20261228110012.7959bf81@pumpkin>
-In-Reply-To: <20261211141119.1442608-12-vincent.guittot@linaro.org>
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
-	<20261211141119.1442608-12-vincent.guittot@linaro.org>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yul2m1vx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 418FE1F000D9;
+	Mon, 28 Dec 2026 11:13:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798456414;
+	bh=94lUN8bDDtuBa6EcsSilS3ae5elzj4LtuiDLL0V47D0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Yul2m1vxz8jDLPUjDztvw0CGlSeg6aHn4yl/C8zEBSsuro2CHHYs1f6n4amA7FJPf
+	 4VvE6M3m8ODn9DWVDDm20xoLtDYNGK6Vihxv4R9Iob+QfsN3aRK9cPiWb/sFL9cOm3
+	 TjE/+zERgBMsXmD1FWqMaWmBJmvjW4Tqp3zNT7AmJVZf8aLP2aUIs92KZPuMPiyoJh
+	 ohUVK2U6j/uoZouc8KKeElKkzR0+6iImO96ytkaySDcK6Rke7opMx0W/IIqMD2iqMn
+	 QFaVypwuJlxU5pcti6/vAfQyEvJYTa9WbzSUG7vhiv7HxaTsQ/krup8bZhXWUOOTh1
+	 A23Yjlk8XeQ2Q==
+Date: Mon, 28 Dec 2026 12:13:30 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Patrick DELAUNAY <patrick.delaunay@foss.st.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, 
+	Alexandre TORGUE <alexandre.torgue@foss.st.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Linux STM32 <linux-stm32@st-md-mailman.stormreply.com>, 
+	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/7] dt-bindings: power: st: add STM32MP PM domain
+Message-ID: <20261228-ubiquitous-clay-swift-e5dec8@quoll>
+References: <20261203171721.1525015-1-patrick.delaunay@foss.st.com>
+ <20261203181556.v3.1.If3d55e03486413ca40ac73f9bf07046e76a00f0a@changeid>
+ <20261209-transparent-imported-husky-53b2bf@quoll>
+ <de073fa0-f188-4a81-aefd-70f7dd0327bd@foss.st.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -107,73 +64,121 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <de073fa0-f188-4a81-aefd-70f7dd0327bd@foss.st.com>
 
-On Fri, 11 Dec 2026 15:11:09 +0100
-Vincent Guittot <vincent.guittot@linaro.org> wrote:
+On Fri, Dec 11, 2026 at 07:43:22PM +0100, Patrick DELAUNAY wrote:
+> > Same comments as before, as previous explanation was unreadable. Please
+> > respond using "normal" email clients, so text is properly wrapped.
+> >=20
+> > I understand zero from this:
+> > https://lore.kernel.org/lkml/7493faea-092a-412b-8332-8fd68d20057e@foss.=
+st.com/
+> > because it is just one big flow of text.
+> >=20
+> > This device does nothing, your drivers do nothing. Express the
+> > dependency of devices on final power domains without intermediaries.
+> >=20
+>=20
+>=20
+> I understand your concern. Let me clarify what the D1 domain represents
+> and why I added it.
+>=20
+> D1 is a real hardware power domain in PWR, powered by VDDCPU, and it
+> includes the Cortex-A35 cluster. The corresponding power switch is
+> managed by OP-TEE, not by the Linux genpd node.
 
-> Add a push task mechanism that enables fair scheduler to push runnable
-> tasks on a better CPU instead of waiting for a CPU to periodically check
-> the system load balance and pull some tasks. Because the Push mechanism
-> applies to the task instead of the CPU, it allows us to account for task
-> specificities.
-> 
-> Also EAS relies on wakeup events to efficiently place tasks on the system,
-> but there are cases where a task no longer has wakeup events or at too
-> low a pace. In such situations, we can take advantage of the task being
-> put back in the enqueued list to check if it should be pushed to another
-> CPU.
-> 
-> EAS will be one user but other features like short slice task migration or
-> filling idle CPUs can also take advantage of it.
-...
-> +#define SCHED_NR_PUSH_BREAK 8
-> +
-> +static void fair_push_tasks(struct rq *rq)
-> +{
-> +	struct list_head *tasks = &rq->cfs_tasks;
-> +	struct sched_entity *se;
-> +	struct task_struct *p;
+Then please point me to driver code which talks with Optee when this
+domain has to be turned on/off.
 
-I'm sure you can think of a better variable name than 'p'.
+>=20
+> STM32MP SoCs have a functional dependency: for devices assigned to
+> CPU1 (the Cortex-A35 cluster), RCC provides the required clocks only
+> while the cluster is active. These devices are otherwise powered by
+> VDDCORE and belong to the PWR D2 domain, which is not represented in
+> the Linux device tree.
+>=20
+> The wake-up path is separate from this clock dependency. For example,
+> a USART wake-up interrupt is routed through EXTI1, which belongs to
+> ret_pd. During S2Idle, ret_pd must remain active for wake-up, while
+> cluster_pd should be allowed to power down so that the system can enter
+> Stop1.
+>=20
+> With the current PSCI/genpd behavior, attaching the USART directly to
+> cluster_pd also propagates its active wake-up requirement to
+> cluster_pd. As a result, cluster_pd remains on and Stop1 cannot be
+> entered.
+>=20
+> The proposed d1_pd represents only the clock dependency: the device
+> depends on d1_pd, which is a child of cluster_pd. The device's wake-up
+> path goes separately through EXTI1 to ret_pd. This allows ret_pd to
+> remain active for wake-up without keeping cluster_pd active.
+>=20
+> The expected S2Idle states with the added D1 domain are:
+>=20
+> - When device wake-up is disabled:
+>    - Device PM state: suspended
+>    - d1_pd and cluster_pd: OFF
+>    - EXTI wake-up: disabled
+>    - ret_pd: OFF
+>    - PSCI idle mode: LPLV-Stop1
+>=20
+> - When device wake-up is enabled:
+>    - Device PM state: suspended
+>    - d1_pd and cluster_pd: OFF
+>    - EXTI wake-up: enabled
+>    - ret_pd: ON
+>    - PSCI idle mode: Stop1 or LP-Stop1
+>=20
+> The CPUIdle states with the added D1 domain are:
+>=20
+> - When the device is active:
+>    - Device runtime-PM state: active
+>    - Device interrupt: any
+>    - d1_pd, cluster_pd and ret_pd : ON
+>    - PSCI idle mode: N/A (Run)
+>=20
+> - When the device is suspended and its interrupt is disabled:
+>    - d1_pd and cluster_pd: OFF
+>    - EXTI runtime-PM state: suspended
+>    - ret_pd: OFF
+>    - PSCI idle mode: LPLV-Stop1
+>=20
+> - When the device is suspended and its interrupt is enabled:
+>    - d1_pd and cluster_pd: OFF
+>    - EXTI runtime-PM state: enabled
+>    - ret_pd: ON
+>    - PSCI idle mode: Stop1 or LP-Stop1
+>=20
+> In CPUIdle, the expected behavior is unchanged. In S2Idle, this
+> separation allows Stop1 to remain available when the device's wake-up
+> source is enabled.
+>=20
+> I agree that the Linux genpd node may look like an unnecessary
+> intermediary. Is there a way to represent these separate clock and
+> wake-up dependencies without it, using the current genpd/PSCI model?
 
-> +	int max_loop = min_t(unsigned int, rq->cfs.h_nr_queued, SCHED_NR_PUSH_BREAK);
+That's long text, readable, but unfortunately way past my allocated time
+for one email. So I fed it to Claude and it agrees - this does not
+represent hardware and it is instead a driver workaround.
 
-Why min_t()? a plain min() should be fine.
-But I'm not even sure h_nr_queued is even a relevant bound.
-It seems to be related to the number of items in the rb tree from code like:
-		cfs_rq->h_nr_queued--;
-		if (!curr)
-			__dequeue_entity(cfs_rq, se);
-which seems unrelated to the cfs_tasks list the code is processing.
+Below is Claude's slop-reply, maybe useful, maybe not:
 
-I guess the intent is to avoid processing a task twice.
+ - In hardware, these peripherals live in D2 (VDDCORE), not D1.
+   Describing them as D1 consumers is wrong for that reason alone.
+ - The "clock only while the cluster is active" dependency belongs to
+   RCC, or the clock provider. It isn't a power domain property of the
+   peripheral.
+ - If attaching wakeup devices to a PSCI cluster domain wrongly keeps it
+   on, fix it in genpd or PSCI: the wakeup flag handling, or a way to
+   say the wakeup path is EXTI =E2=86=92 ret_pd (for example, the EXTI or
+   irqchip side holding ret_pd). Don't add a fake domain to DT to dodge
+   the flag.
+ - DT has to describe hardware. A node that only exists to steer Linux
+   suspend policy fails that test.
 
+Best regards,
+Krzysztof
 
-> +
-> +	while (!list_empty(tasks)) {
-
-This entire function seems to rely on the list being locked.
-Since no one else can change the list isn't it enough to only do
-this check once outside the loop?
-
-David
-
-> +		if (--max_loop <= 0)
-> +			return;
-> +
-> +		p = list_first_entry(tasks, struct task_struct, se.group_node);
-> +
-> +		se = &p->se;
-> +		list_move_tail(&se->group_node, tasks);
-> +
-> +		if (!__check_pushable_fair_task(rq, p))
-> +			continue;
-> +
-> +		if (!fair_check_pushable_task(rq, p))
-> +			continue;
-> +
-> +		fair_push_task(rq, p);
-> +	}
-> +}
