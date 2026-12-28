@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798454163;
-	b=RRpSIMNWEZWsOXMK9oxvqWU4l2YXGv2qIoXZ0i9o/ZeT4L45nShEvaANow9X9V48ZPWj
-	 Vf870fimUuCLjF4aqUO50EaZXMEuMgQb6O5gb2z8anW+Lb7dtAfpq786zMVnIQjdvC+wR
-	 +EWgr8yCY+JoD7CLKGvdZjQ/naFw9+VUMkUTLcijixypyzpCHd70ovDnZGn97XhR+Xo/U
-	 X2/fFtcqzV4rZp/nno+s/l+oeEWclsgFq5TjKVSDJkT5PHv2KuSfPkuUkPdEvvIncOyMg
-	 oZpn5RQipXBFbah8e0uQMsGfCmP6e4e+JL199/iIaDmouoXIkJscdfrk6Ie03ZKo+tg==
+	t=1798454200;
+	b=hZxBJ+ThS4MXgj0JVFJ6Jk6LzydNApNp70v7lWPV+ozqtl8CLdfLaO8E2xZRcOIV6qPv
+	 iNHWeSniBKWU5VfrGwLcbY1wHIZvJGGBJXaurF1AcKn9YegKZiNbAZljvKIaxcFIY+sE1
+	 D0AssD1WUB/3zOySIksOIncfdGf2WROkNyvqRhAOsuBBC0PykTfilM5bOWfRcXsWxoDyE
+	 rKV9i2okkWQGVNS+22KSQuh0S8xpUhBYcUux9JCTEFHkWFXqtE3QADiGyF0PNcXr3j2gD
+	 tBxKphS7AGRUkV1KJI0FeX53s8JXQ1AT5hszIKrKgKOGn0SkQpT7fdHrSPGwrMsWVXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798454163;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798454200;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=7veupnFPqyhs9wJmYWO+cMiPbWrEGiWcjZgXa8j75kI=;
-	b=UANkW/JSHS/CEoHPDELr+/3KRoc6UU5GWzF6yDqpLBJyX104qNqpzQ20ltXl4YD1k766
-	 jVPZoxAs1UicCeTvt7JFpojyw+t+R7Mqv5iwIQqC9nt8RDn6DB8o/DozA7EMSetdNwLlt
-	 qxdaYkLfffcp2+1Xwxm/TRoqiJpPY4Y0n7X9ZBFkwVj6cBAly+DIzlCR+lkyQbJnW/jq7
-	 s24oB9Uwqna5dCG4K5/Y53b4zifKzAqxk5aQD4gGLIZqmLZs/WreUQ0hifKw7R8atp5A0
-	 v3JWXFpBNK599x1UIzIctMoGn+chfD6Ak/qlIEWwVEw+lp8tHKBRC3x28xRfIharlmA==
+	bh=z7khsrK9lhpJ+1wU0LBMsKNO8TIN9u3jhRYaUtODyKI=;
+	b=xRPrItwMbzJt5cjVhK3Po8omD1DP2oww9NcIvVaX2FeaTeQcqb5kSkZjmF9ZeJqfA3ai
+	 nYypL1ejkStLKCq1un3SaiygI3Unj56GcMPEuWNd9XuMyeVJUFnuIAfn3/Aj3WDfUoZHL
+	 Irl0ZBQahflSWR1sOEBgB5/2DK5mf5ZjZaY9J69ZuZ99vhZ7qH6X/FSeLyCJKAmh+8nl2
+	 25UZZlEzIui5PA9JlVjJ660P5VLIhIdGOkfL9kh9uIOHhlqT0esuQqdXeVY7GhIAIel53
+	 FMLPHfhRJUnn738hqzj6pkiXQ8QVEAuPiBXeDdQLle5vBsr8YiOkV8zOqd2b+jzrc5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQOPvC5x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kY93Us0f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BA6A606A31F;
-	Mon, 28 Dec 2026 10:36:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2080A606A683;
+	Mon, 28 Dec 2026 10:36:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQOPvC5x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8CB81F000D9;
-	Mon, 28 Dec 2026 10:36:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kY93Us0f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88FF41F000DB;
+	Mon, 28 Dec 2026 10:36:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798454162;
-	bh=7veupnFPqyhs9wJmYWO+cMiPbWrEGiWcjZgXa8j75kI=;
+	s=k20260515; t=1798454199;
+	bh=z7khsrK9lhpJ+1wU0LBMsKNO8TIN9u3jhRYaUtODyKI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oQOPvC5x+5DNEmWrPUUcRlBsunrXa8R3excFGHUsNmQh+YCB0lcU+RXg82L1OHQre
-	 VK+T7zjrTn1d5inWaE9zhre3QLfr7PYYxKW85h4V09IFjBSTlZEJfEQ8GFJGwuxJuL
-	 rSdlJcq8NvAmjnD7fq7DLD3iLWi/2SCS4JbtAwG6tTpSxuMOR7q6e36zdz6Qs04+5w
-	 2CXXIsVTX1Pdj4xfM9eo8fEvKj0USNEWFA3swKknCGnwQFAPlyAQmItQn9yU4Lw+eV
-	 ludC55IuP/NCnozn5ngzc/pwZJl0gAajQjMTHzRLt9Zptuj7cHWFHMdG2mVu5uEj5v
-	 F3OnpO1yq31eQ==
-Date: Mon, 28 Dec 2026 11:35:58 +0100
+	b=kY93Us0fNsTIfzWT5lJiUxeNIA8BswuwoaW/5Ea+LTyZBO4hezdSLxp85dV7KuZ62
+	 1+wgvDJj6rozvQJ4rj0ogziyLzp6fDm5AIIJTLqyVCS99INuMphcUVWPrVLYXFg0bG
+	 dNYe0nURxa3zzr9+lPBwA3YEsk+dYtwj9CAPRo040Nr6HNoM0tqEJRZTdmIGl0919V
+	 dhvhFzMAZWVZriCXvWU0ZM0pxGA09x9Sck9sRWBU6uCKXCJprwQTB6YvQgG+znuadR
+	 CZVpBvPUybUOnL5JJBsUUM4Gd8DzkclA3NylXMYrnGFVxi9F8c8lilBSPnmVqmpzpg
+	 iq5fR7iWOCqag==
+Date: Mon, 28 Dec 2026 11:36:35 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: =?utf-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>
-Cc: Ulf Hansson <ulfh@kernel.org>, Alim Akhtar <alim.akhtar@samsung.com>, 
-	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Mark Brown <broonie@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+Cc: linux-pm@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
 	Peter Griffin <peter.griffin@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
-	Alexey Klimov <alexey.klimov@linaro.org>, linux-arm-kernel@lists.infradead.org, 
-	linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-pm@vger.kernel.org
-Subject: Re: [PATCH v9 5/9] pmdomain: samsung: use dev_err() instead of
- pr_err()
-Message-ID: <20261228-radical-important-badger-830dc6@quoll>
+	Marek Szyprowski <m.szyprowski@samsung.com>, Alexey Klimov <alexey.klimov@linaro.org>, 
+	linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org, Mark Brown <broonie@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, Ulf Hansson <ulfh@kernel.org>, 
+	Alim Akhtar <alim.akhtar@samsung.com>
+Subject: Re: [PATCH v9 2/9] pmdomain: samsung: convert to using regmap
+Message-ID: <20261228-tuscan-wapiti-of-tenacity-54ada1@quoll>
 References: <20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org>
- <20261226-gs101-pd-v9-5-82aed26e3e52@linaro.org>
+ <20261226-gs101-pd-v9-2-82aed26e3e52@linaro.org>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -68,48 +67,31 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261226-gs101-pd-v9-5-82aed26e3e52@linaro.org>
+In-Reply-To: <20261226-gs101-pd-v9-2-82aed26e3e52@linaro.org>
 
-On Sat, Dec 26, 2026 at 08:28:58AM +0000, Andr=C3=A9 Draszik wrote:
-> dev_err() gives us more consistent error messages, which include the
-> device. Switch to using dev_err().
+
+On Sat, 26 Dec 2026 08:28:55 +0000, Andr=C3=A9 Draszik wrote:
+> On platforms such as Google GS101, direct MMIO register access to the
+> PMU registers does not necessarily work (writes require Arm SMCCC calls)
+> and access must happen via a regmap created by the PMU driver instead.
 >=20
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@linaro.org>
-> Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
-> Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
+> Convert the existing MMIO accesses to a regmap wrapper so a follow-up
+> commit can acquire the PMU-created regmap without changing the rest of
+> the driver.
+>=20
 > Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
 > ---
->  drivers/pmdomain/samsung/exynos-pm-domains.c | 12 ++++++++----
->  1 file changed, 8 insertions(+), 4 deletions(-)
+>  drivers/pmdomain/samsung/Kconfig             |   1 +
+>  drivers/pmdomain/samsung/exynos-pm-domains.c | 113 +++++++++++++++++++++=
+------
+>  2 files changed, 88 insertions(+), 26 deletions(-)
 >=20
-> diff --git a/drivers/pmdomain/samsung/exynos-pm-domains.c b/drivers/pmdom=
-ain/samsung/exynos-pm-domains.c
-> index 3005364fc8f5..7c0237aae31c 100644
-> --- a/drivers/pmdomain/samsung/exynos-pm-domains.c
-> +++ b/drivers/pmdomain/samsung/exynos-pm-domains.c
-> @@ -32,6 +32,7 @@ struct exynos_pm_domain_config {
->   */
->  struct exynos_pm_domain {
->  	struct regmap *regmap;
-> +	struct device *dev;
->  	struct generic_pm_domain pd;
->  	struct of_phandle_args parent;
->  	u32 local_pwr_cfg;
-> @@ -50,8 +51,9 @@ static int exynos_pd_power(struct generic_pm_domain *do=
-main, bool power_on)
->  	pwr =3D power_on ? pd->local_pwr_cfg : 0;
->  	err =3D regmap_write(pd->regmap, pd->configuration_reg, pwr);
->  	if (err) {
-> -		pr_err("Regmap write for power domain %s %sable failed: %d\n",
-> -		       domain->name, power_on ? "en" : "dis", err);
-> +		dev_err(pd->dev,
-> +			"Regmap write for power domain %s %sable failed: %d\n",
-> +			domain->name, power_on ? "en" : "dis", err);
 
-Your patch #2 seems to change it, so that should be squashed there. I
-wonder why I did not suggest it earlier, maybe the patchset had
-different layout?
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
