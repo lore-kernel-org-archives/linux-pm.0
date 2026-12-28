@@ -1,130 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798489923;
-	b=gR52wZ8N1zkuI82Vqwc5DojKWPajQKotF6OKjw6lUV+XnXi+smA9nYxOqRH49G0fOnES
-	 pWV+igHq6v9FUitFVHF39OdSpxWmynBJUcLFAP9XJ8pNI5OH1i3bFHPiloilDiTiF2Ef7
-	 +TH6dQT0zY8cIxehkC0FcEGA8nu4K4/Rh6tlXD3J3vTgTs3jUw4zu9qPQKaDQN0M3vXex
-	 Pc+PmOzFlB1DAZhirOtTaOpUvS/bNuFr0TZQVS4vaimqiy2RLvNhZ1E3MEBxeKy46IG44
-	 KQZed+a7dv0LR1O4CvtNC+5CF1P27+IcIqA5pH0bHkOk9E2ZTZhnuJult+bupkf2JiQ==
+	t=1798490519;
+	b=auWrG5uGLP9g7qYnGgw8vheMCMUK3X9fypByY7jGD9yYSVwlhQkAh9GB1rPqTxAxFdvl
+	 kurOsZPvLSEgbNFP2+sndj+hjcj0o1lhFQQGBqKoc0JtZeXWVC6Jd/mJIYHJgpT3my+jQ
+	 nxWDJC9FZBjYeLwerdEzFBEylPNOGNnfVFHYSFDLPm4dX0GnCCU4LXOANDPsDOHv8J3PW
+	 NQf9t6zT/yHc4NyigDUa2HU8O3umHeg9DKvs9Od9z2kDi9Ww5vPMxXh6RdWXuQzVtEcHU
+	 zHvs53yyEzDNnIgiOuKTpSDamHVG4dx4apnAkJsCqX2iiZHeW3X7G1bvPTO858JoXmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798489923;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=p8e1lZ2FA3l+2QoPVV14F26OqLTpNfoAZrSZ+7AFkDQ=;
-	b=SxwELwNM+Np7iEPXKU0RFuldRbC5hGx8d2ehE8YgMauSwglkUgwFLSB38k9n9jm6fQps
-	 Ln6gwaTbeDm/29S/uCg2OWT88IpCQLmZfr9RlUxYygeDrRb0SQiSBnoCAmehJto4lFj5Q
-	 d0Xfab5zDtM91SoVHwz65nH4GiBgeGWKBLnI6d1OqpoBNuwi8/QUJXK9A1T/GInfkzMjM
-	 gx8VNcc080pr2m6JVpNTPMBRuYWVg2g1KMLH2kpVmC+Rlv5QmrgKq4I0nX6/gsKTUY2f2
-	 POWsdaZSbnOlhhy8N+lF1ecrbYLysygUvJ83i4JqmBmem52Oau8IHDz8hvsFJs+918Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798490519;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
+	bh=4BPlI2jIZ0hIcQnPCBa+uCS4U/UQrWFF0bv735blmNw=;
+	b=zX1p2jyWWUBgXC4hr9/R4uZKL39mHCzDPdd4SfpThhe+ggo4QLUk/0LtLAApbpfrxIbB
+	 LGFgW3N0yLx2e40ZVB5qUj1xp3vJ/a8LtfP3EeWJ16OlpICo1IBUbn06rPkuQC+GRbc/V
+	 mzo7nw8FG06f1Vq1qdExggSS4I7AmnyRvwRoeVEi3e2Pw6aHzvqvFLKodEaqFbQADPA0W
+	 s6dCuj5lWyxV8IV52+tOx4HNuKJfAheKW3bwpuU88aMTXYZkbmNZQRC4DX+IASMNXe0/z
+	 RyIDzcEgoXlbAHE3ghp65Mvc8BwbGmpnepHa3PBKrSqSBDBpWtKrmS+iCCuJgYD3VwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LJtH7OaM;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QkJcz0QZ;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=molgen.mpg.de;
+	spf=pass smtp.mailfrom=molgen.mpg.de;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=KFbdqEZi;
+	arc=none smtp.remote-ip=141.14.17.11
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A998C606A684
-	for <linux-pm@vger.kernel.org>; Mon, 28 Dec 2026 20:32:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A998C606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 388BE606A31F;
+	Mon, 28 Dec 2026 20:41:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 388BE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LJtH7OaM;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QkJcz0QZ
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BSJpWo14193840
-	for <linux-pm@vger.kernel.org>; Mon, 28 Dec 2026 20:32:02 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	p8e1lZ2FA3l+2QoPVV14F26OqLTpNfoAZrSZ+7AFkDQ=; b=LJtH7OaMHSVcvwWK
-	sN9Dyj5lc00c9sLgGcR4tC0mQfT2D/ewaN1ymanijUiOcK6BRkYicMCNQgQzy3H3
-	gIrYnu06PSOiRDUA2jaYFlRqTTWsFyt/Z438ovjLBKye35H2ztUK/bvv073/vXRL
-	REGzSjLVm+Rd8Fz/JFoC1WR4DIr1HWMcRFGYiFB/E+FA0mOnlV5q9JbWoFTS5J7C
-	PoGL9l98+4e1GbX17r+NQuEeZ9Ro81XEl+imWe14FTV1rpak4aw4KBaLqQAw61mw
-	Jtx+ALqskIWc2iYAOxLx33ajNHrIR9adgWWlNgdh80pEsTSYMua7Quzlxo/rrHPJ
-	elGBPg==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juuyd0g8w-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Mon, 28 Dec 2026 20:32:01 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-9547fb7cacbso1132523785a.0
-        for <linux-pm@vger.kernel.org>; Mon, 28 Dec 2026 12:32:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798489921; x=1799094721; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=p8e1lZ2FA3l+2QoPVV14F26OqLTpNfoAZrSZ+7AFkDQ=;
-        b=QkJcz0QZ91Bpe/+FvgGeLDpO0xCgn6IVBDk2YJZYXPnYOF+5nL5vWP9dclFfrZ39+2
-         SRpIlR/xecwtNrS3/yQb3tsfXZ9u5p7BeFzs7DM0CKooBx7aMouT1Ew3wOWhN243rh4D
-         8/iFsK1CdGR96UOT2BNLzG7PMtMtdwCHtrtd1a9gti13ZjSKV+7GqND8YfRYsqh1hN3U
-         4DITv0xiXBH/NBKxbqVY326+lesOnsZLg9sBRNMwq5NPRgFV8cL0m9/eoWkQvSOraqWC
-         9T+kF4IdQo8piQ5xG8RV2E/Nm4Jo71tRnu6BGj0HGbXeiUEp+c+m/xX6w1nhIGIoOHPL
-         uHdw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798489921; x=1799094721;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=p8e1lZ2FA3l+2QoPVV14F26OqLTpNfoAZrSZ+7AFkDQ=;
-        b=fXMymPdZ68KuP20F66PrR9TCK6/Uvd5cv8cuTW8f8rluo9N2HWsctFPq5X9xaTM9cL
-         LRxiaas0P4XHEcuOSz/+1kYagKtBm9JgjhHRtVTUyqgtUOyvy/kIPUWyGlUltGVIrF0R
-         H8504WtctVjCZ9VByL2cCxCaRasZ2O3+SXC9mKpq7dEMdShLFGPWJNxMkKdkveQC9BU+
-         VElMA+xpq+izJ5+giNF/oAMxJm0Q3YZceWeNLQfhkQIXY/1Kkh8DpB5Rk8ifMiAUsrjs
-         RWq9i9iZeYZw85kWU7mDPicKVVexjODxKh7SmKaMSIsR8uC4zmQOE4AcjBKRkq6gpVau
-         /nJA==
-X-Forwarded-Encrypted: i=1; AL+hErHgPreN/VvUU7pqpKZqr9mjp2Zme0ocYlJT6VEmnHoaRcf389dgmfTUp+BsPlnbwgCGs6dJDcAPDA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFpqruAntxoqhn96THgtgIPYHXXtpq6ls0GKxhGSXv2yvEXRuLe
-	FIyUKPgbtxJVb8/AX4rp8nbttIJF/gPTOCLusy9aoPjZd8yQB7NDnhigdyWX3ooL2+DZhIFzMH9
-	jq/P2Q9tZK4LHcX/OZGbSaT92Z8qaRRRQ+4ETOjwHAN4XHXHqTm4f2LuSy/kOUw==
-X-Gm-Gg: AZFdTZdwaUchXG34D2ZxrHyS4yOAypPfxIcNkXQAtF7kQYvR7s3uIOOxMY0ZiB1V6m6
-	l+g4BQc+FdiDf6Ha7AKjUvRYaNmUPw8Qe8duqPUm4ZkHWa4i1EAy+DoDMKr05sc0YFED3JGdx/b
-	B3xqi0KhXCddWOUvoZ4FkerawNKi/dqZrtDJKc4ZE017XyW1zruLhbRDg5vVV28KA5tyToXqhn0
-	758F8bt4YyOwIvqOhWe9TPbIIxNJ5yBoUHGwLcZtNmzx9NirD1EZoOBvNS0kzLpEBtJBVJRDd1n
-	QH7DEArWYhcaWLokFfjKpyROhouR+au1aHjIlGm8YGn7NQs6qvqwmxaZBnSf4J+HOKDLC04zFz5
-	HIII803uj2v0JrS25ItGM6T+zcLHRQG+fU9GkxYy2voyFPxv6UMRjs585e9qLIE0qfQ91La2ZMi
-	DEOObKL7jOjxVE2NpXBd2O/cJB5uG/h6oKHO5RLWstFTr3qIL7WtiitoxWA5XRONUzeOnHpG8SG
-	jWtYY0=
-X-Received: by 2002:a05:620a:7114:b0:957:249d:5ea7 with SMTP id af79cd13be357-957249d5fefmr3472652585a.42.1798489920798;
-        Mon, 28 Dec 2026 12:32:00 -0800 (PST)
-X-Received: by 2002:a05:620a:7114:b0:957:249d:5ea7 with SMTP id af79cd13be357-957249d5fefmr3472647185a.42.1798489920246;
-        Mon, 28 Dec 2026 12:32:00 -0800 (PST)
-Received: from tern (2a01cb0807de0d00b3e43f06996e032e.ipv6.abo.wanadoo.fr. [2a01:cb08:7de:d00:b3e4:3f06:996e:32e])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d53sm64748637f8f.56.2026.12.28.12.31.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 12:31:59 -0800 (PST)
-Date: Mon, 28 Dec 2026 21:31:57 +0100
-From: =?utf-8?B?TG/Dr2M=?= Minier <loic.minier@oss.qualcomm.com>
-To: Wei Deng <wei.deng@oss.qualcomm.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>,
-        Marcel Holtmann <marcel@holtmann.org>,
-        Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-        Manivannan Sadhasivam <mani@kernel.org>, linux-arm-msm@vger.kernel.org,
-        linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-pci@vger.kernel.org, linux-pm@vger.kernel.org,
-        quic_chezhou@quicinc.com, cheng.jiang@oss.qualcomm.com,
-        shuai.zhang@oss.qualcomm.com, jinwang.li@oss.qualcomm.com,
-        xiuzhuo.shang@oss.qualcomm.com, mengshi.wu@oss.qualcomm.com,
-        Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
-        Rahul Samana <rahul.samana@oss.qualcomm.com>,
-        Yepuri Siddu <yepuri.siddu@oss.qualcomm.com>,
-        Vivek Sahu <vivek.sahu@oss.qualcomm.com>
-Subject: Re: [PATCH v2 2/3] power: sequencing: pcie-m2: Add QCC2072 BT PCI
- device ID
-Message-ID: <azLHPUTReJ4E0tVj@tern>
-References: <20261223-b4-qcc2072-aux-v2-0-477c63dbf9fc@oss.qualcomm.com>
- <20261223-b4-qcc2072-aux-v2-2-477c63dbf9fc@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=KFbdqEZi
+Received: from abreu (ip-095-090-242-213.vkd79.pools.vodafone-ip.de [95.90.242.213])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 081C04C2C90B5E;
+	Mon, 28 Dec 2026 21:41:22 +0100 (CET)
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+To: Ulf Hansson <ulfh@kernel.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Tinghan Shen <tinghan.shen@mediatek.com>
+Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
+	linux-pm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] pmdomain: mediatek: scpsys: Remove MT8173 support
+Date: Mon, 28 Dec 2026 21:41:14 +0100
+Message-ID: <20261228204116.444691-1-pmenzel@molgen.mpg.de>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -134,67 +62,245 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261223-b4-qcc2072-aux-v2-2-477c63dbf9fc@oss.qualcomm.com>
-X-Proofpoint-ORIG-GUID: 4u8kWql7cOj85IyJ5qROMQEZyzulUE_W
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA4MCBTYWx0ZWRfX9rEHbMDWXa50
- l0M3J5rHCOZAFnqDVs8nPeeu2iyKSbdqTo7T9KerCKnFIPRwfNh/8+kOFONPspofMBmrr5h2EuZ
- DTlRD0cSjErSMzf/zix0mArcG0p+oYk=
-X-Proofpoint-GUID: 4u8kWql7cOj85IyJ5qROMQEZyzulUE_W
-X-Authority-Analysis: v=2.4 cv=Ue7E26SN c=1 sm=1 tr=0 ts=6b32c741 cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=oUbFLKuASIDPmWaIcZQA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA4MCBTYWx0ZWRfX69p+3EGJ4lE4
- r8q5miYFqEXomPpPc8DlQkzAhMDKio6NvfAPmTImKGgd0ouyGJZqTcJCuCZ4NvKYOFkGXeJO/E5
- HPCwBxnPGNm26YfLSvBJW3eJX6RKMQUwX0bDcVLWwERaDZ3VFK98HmDcj3/JEyzlqhRAD2z/QJH
- srm1pFW9NzXx3mXSrZDBy3cUzHAWXlElqPNZqyxccvxH04QaPeS0JhQJb2w/EGdE7JoIfOI/Hye
- RsnM7EfuaFuHUeWluEfNj2yOprmmIpTaKAa1LlVPnyCX+Padp3q0Y6KyQYXZ/6QFfw2F9HNu1i8
- IC5TtBZWwjljW23WIen1oCTN1cI3OV2ellb0VmJ7ivonEn5HpeYx56JWDTpb5QFjkNDoLyHewwP
- OUjEEVzamv+RaX5y69ZQZ0JPAJO+bOVzPTgUJRvNdEDGcQGs4cDGVJldGNp5LOnaPbMrtb5A8P9
- R63QsbmsuPmLBxLM6wg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_06,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 phishscore=0 impostorscore=0 spamscore=0
- lowpriorityscore=0 bulkscore=0 priorityscore=1501 malwarescore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280080
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1798490482; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=4BPlI2jIZ0hIcQnPCBa+uCS4U/UQrWFF0bv735blmNw=; 
+	b=KFbdqEZiuJZT7X1LT+CUqlpXWl2SOqar0K1OBQLoNRfxuzo5Kgyj6khTq9ItYij1noNLgQqlcQqR
+	teVfp9SJQ6ryOFloDoD8x0eTL9X+xp3vX2xs1GeHtOrN/V7b72ur3+cEY5KysVIQ2CpMs5rc2ER+lR
+	Z2uFuE/ZMuyd8t8QfCwcjWT1gsPP/eQea+w7OkllU0IO0jv4C7zp0qoG104vwcxbJIyRVJGUdX9xEr
+	AM4IVQmh/2X5NPYWnKpkbaubfAMRbHOseaMY1e16oKeeERWwe/6GeJQj//95oKw1jmHMQ1m1YG0+j5
+	A3KcUme1vAskthMSMCCFRYspSRA2G1wQ==
 
-Hi
+On MT8173 devices, for example the Acer Chromebook R13 (elm), Linux logs
+the error below on each boot:
 
-On Wed, Dec 23, 2026 at 02:11:57PM +0530, Wei Deng wrote:
-> +	{ PCI_DEVICE(PCI_VENDOR_ID_QCOM, 0x1112),
-> +	  .driver_data = (kernel_ulong_t)"qcc2072-bt" },
+    mtk-scpsys 10006000.syscon: Cannot find infracfg controller: -19
 
-Could this match on the subsystem ID, like the other Qualcomm entries?
+Since commit 8b6562644df9 ("arm64: dts: mediatek: Add mt8173 power domain
+controller") in Linux 5.11, the power domains are described by the child
+node `mediatek,mt8173-power-controller`, which mtk-pm-domains drives.
+Commit d3dfd4688574 ("arm64: dts: mediatek: Update mt81xx scpsys node to
+align with dt-bindings") added the compatible `mediatek,mt8173-scpsys`
+to the parent node again, but the node does not have the properties of
+the legacy binding. So, the legacy driver binds to it, and its probe
+always fails. The power domains work, and only the message is wrong.
 
-QCC2072 also exists with Bluetooth over USB (0cf3:ea00 in btusb). With
-the bare device ID, such a card in a slot with the UART wired up would
-get a serdev and a qcc2072-bt auxiliary device too. That is what
-a39ac4651e3b ("power: sequencing: pcie-m2: Match WCN6855 and WCN7851
-UART BT variants by subdevice ID") fixed for WCN6855 and WCN7851.
-Sashiko raised the same point on this patch.
+The legacy binding does not list MT8173 anymore either. Remove the
+support from the legacy driver, as suggested by AngeloGioacchino.
 
-One ID I can confirm as UART is Foxconn 105b:e14f, from an ASUS Zenbook
-A14 (UX3407NA):
+Boot-tested on the Acer Chromebook R13 (elm) as backport on Linux 6.12.123:
+the messages are gone, and all power domains are still registered.
 
-        { PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x1112, PCI_VENDOR_ID_FOXCONN, 0xe14f),
-          .driver_data = (kernel_ulong_t)"qcc2072-bt" },
+Suggested-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Link: https://lore.kernel.org/all/ae8f3014-0260-4e22-91e1-77d61e2c2d09@collabora.com/
+Fixes: d3dfd4688574 ("arm64: dts: mediatek: Update mt81xx scpsys node to align with dt-bindings")
+Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+---
 
-Bluetooth setup over UART completes there with the earlier serdev-based
-patches. I have not tested this series yet, and I don't have a USB card
-to test the other case.
+Notes:
+    Assisted by Claude Code, claude-opus-5-6.
+    
+ drivers/pmdomain/mediatek/mtk-scpsys.c | 129 +------------------------
+ 1 file changed, 3 insertions(+), 126 deletions(-)
 
-Which subsystem ID does your lemans-evk card have? And do you know which
-other QCC2072 subsystem IDs are UART variants? The ASUS Ascent QN10 also
-describes a UART on its M.2 Key E slot, but I don't know which card it
-ships with.
+diff --git a/drivers/pmdomain/mediatek/mtk-scpsys.c b/drivers/pmdomain/mediatek/mtk-scpsys.c
+index 51723d3b07751..8e47655c0a59c 100644
+--- a/drivers/pmdomain/mediatek/mtk-scpsys.c
++++ b/drivers/pmdomain/mediatek/mtk-scpsys.c
+@@ -18,7 +18,6 @@
+ #include <dt-bindings/power/mt6797-power.h>
+ #include <dt-bindings/power/mt7622-power.h>
+ #include <dt-bindings/power/mt7623a-power.h>
+-#include <dt-bindings/power/mt8173-power.h>
+ 
+ #define MTK_POLL_DELAY_US   10
+ #define MTK_POLL_TIMEOUT    USEC_PER_SEC
+@@ -33,14 +32,11 @@
+ #define SPM_ISP_PWR_CON			0x0238
+ #define SPM_DIS_PWR_CON			0x023c
+ #define SPM_CONN_PWR_CON		0x0280
+-#define SPM_VEN2_PWR_CON		0x0298
+-#define SPM_AUDIO_PWR_CON		0x029c	/* MT8173, MT2712 */
++#define SPM_AUDIO_PWR_CON		0x029c	/* MT2712 */
+ #define SPM_BDP_PWR_CON			0x029c	/* MT2701 */
+ #define SPM_ETH_PWR_CON			0x02a0
+ #define SPM_HIF_PWR_CON			0x02a4
+ #define SPM_IFR_MSC_PWR_CON		0x02a8
+-#define SPM_MFG_2D_PWR_CON		0x02c0
+-#define SPM_MFG_ASYNC_PWR_CON		0x02c4
+ #define SPM_USB_PWR_CON			0x02cc
+ #define SPM_USB2_PWR_CON		0x02d4	/* MT2712 */
+ #define SPM_ETHSYS_PWR_CON		0x02e0	/* MT7622 */
+@@ -67,12 +63,9 @@
+ #define PWR_STATUS_HIF			BIT(16)
+ #define PWR_STATUS_IFR_MSC		BIT(17)
+ #define PWR_STATUS_USB2			BIT(19)	/* MT2712 */
+-#define PWR_STATUS_VENC_LT		BIT(20)
+ #define PWR_STATUS_VENC			BIT(21)
+-#define PWR_STATUS_MFG_2D		BIT(22)	/* MT8173 */
+-#define PWR_STATUS_MFG_ASYNC		BIT(23)	/* MT8173 */
+-#define PWR_STATUS_AUDIO		BIT(24)	/* MT8173, MT2712 */
+-#define PWR_STATUS_USB			BIT(25)	/* MT8173, MT2712 */
++#define PWR_STATUS_AUDIO		BIT(24)	/* MT2712, MT7622 */
++#define PWR_STATUS_USB			BIT(25)	/* MT2712 */
+ #define PWR_STATUS_ETHSYS		BIT(24)	/* MT7622 */
+ #define PWR_STATUS_HIF0			BIT(25)	/* MT7622 */
+ #define PWR_STATUS_HIF1			BIT(26)	/* MT7622 */
+@@ -83,7 +76,6 @@ enum clk_id {
+ 	CLK_MM,
+ 	CLK_MFG,
+ 	CLK_VENC,
+-	CLK_VENC_LT,
+ 	CLK_ETHIF,
+ 	CLK_VDEC,
+ 	CLK_HIFSEL,
+@@ -97,7 +89,6 @@ static const char * const clk_names[] = {
+ 	"mm",
+ 	"mfg",
+ 	"venc",
+-	"venc_lt",
+ 	"ethif",
+ 	"vdec",
+ 	"hif_sel",
+@@ -918,105 +909,6 @@ static const struct scp_domain_data scp_domain_data_mt7623a[] = {
+ 	},
+ };
+ 
+-/*
+- * MT8173 power domain support
+- */
+-
+-static const struct scp_domain_data scp_domain_data_mt8173[] = {
+-	[MT8173_POWER_DOMAIN_VDEC] = {
+-		.name = "vdec",
+-		.sta_mask = PWR_STATUS_VDEC,
+-		.ctl_offs = SPM_VDE_PWR_CON,
+-		.sram_pdn_bits = GENMASK(11, 8),
+-		.sram_pdn_ack_bits = GENMASK(12, 12),
+-		.clk_id = {CLK_MM},
+-	},
+-	[MT8173_POWER_DOMAIN_VENC] = {
+-		.name = "venc",
+-		.sta_mask = PWR_STATUS_VENC,
+-		.ctl_offs = SPM_VEN_PWR_CON,
+-		.sram_pdn_bits = GENMASK(11, 8),
+-		.sram_pdn_ack_bits = GENMASK(15, 12),
+-		.clk_id = {CLK_MM, CLK_VENC},
+-	},
+-	[MT8173_POWER_DOMAIN_ISP] = {
+-		.name = "isp",
+-		.sta_mask = PWR_STATUS_ISP,
+-		.ctl_offs = SPM_ISP_PWR_CON,
+-		.sram_pdn_bits = GENMASK(11, 8),
+-		.sram_pdn_ack_bits = GENMASK(13, 12),
+-		.clk_id = {CLK_MM},
+-	},
+-	[MT8173_POWER_DOMAIN_MM] = {
+-		.name = "mm",
+-		.sta_mask = PWR_STATUS_DISP,
+-		.ctl_offs = SPM_DIS_PWR_CON,
+-		.sram_pdn_bits = GENMASK(11, 8),
+-		.sram_pdn_ack_bits = GENMASK(12, 12),
+-		.clk_id = {CLK_MM},
+-		.bus_prot_mask = MT8173_TOP_AXI_PROT_EN_MM_M0 |
+-			MT8173_TOP_AXI_PROT_EN_MM_M1,
+-	},
+-	[MT8173_POWER_DOMAIN_VENC_LT] = {
+-		.name = "venc_lt",
+-		.sta_mask = PWR_STATUS_VENC_LT,
+-		.ctl_offs = SPM_VEN2_PWR_CON,
+-		.sram_pdn_bits = GENMASK(11, 8),
+-		.sram_pdn_ack_bits = GENMASK(15, 12),
+-		.clk_id = {CLK_MM, CLK_VENC_LT},
+-	},
+-	[MT8173_POWER_DOMAIN_AUDIO] = {
+-		.name = "audio",
+-		.sta_mask = PWR_STATUS_AUDIO,
+-		.ctl_offs = SPM_AUDIO_PWR_CON,
+-		.sram_pdn_bits = GENMASK(11, 8),
+-		.sram_pdn_ack_bits = GENMASK(15, 12),
+-		.clk_id = {CLK_NONE},
+-	},
+-	[MT8173_POWER_DOMAIN_USB] = {
+-		.name = "usb",
+-		.sta_mask = PWR_STATUS_USB,
+-		.ctl_offs = SPM_USB_PWR_CON,
+-		.sram_pdn_bits = GENMASK(11, 8),
+-		.sram_pdn_ack_bits = GENMASK(15, 12),
+-		.clk_id = {CLK_NONE},
+-		.caps = MTK_SCPD_ACTIVE_WAKEUP,
+-	},
+-	[MT8173_POWER_DOMAIN_MFG_ASYNC] = {
+-		.name = "mfg_async",
+-		.sta_mask = PWR_STATUS_MFG_ASYNC,
+-		.ctl_offs = SPM_MFG_ASYNC_PWR_CON,
+-		.sram_pdn_bits = GENMASK(11, 8),
+-		.sram_pdn_ack_bits = 0,
+-		.clk_id = {CLK_MFG},
+-	},
+-	[MT8173_POWER_DOMAIN_MFG_2D] = {
+-		.name = "mfg_2d",
+-		.sta_mask = PWR_STATUS_MFG_2D,
+-		.ctl_offs = SPM_MFG_2D_PWR_CON,
+-		.sram_pdn_bits = GENMASK(11, 8),
+-		.sram_pdn_ack_bits = GENMASK(13, 12),
+-		.clk_id = {CLK_NONE},
+-	},
+-	[MT8173_POWER_DOMAIN_MFG] = {
+-		.name = "mfg",
+-		.sta_mask = PWR_STATUS_MFG,
+-		.ctl_offs = SPM_MFG_PWR_CON,
+-		.sram_pdn_bits = GENMASK(13, 8),
+-		.sram_pdn_ack_bits = GENMASK(21, 16),
+-		.clk_id = {CLK_NONE},
+-		.bus_prot_mask = MT8173_TOP_AXI_PROT_EN_MFG_S |
+-			MT8173_TOP_AXI_PROT_EN_MFG_M0 |
+-			MT8173_TOP_AXI_PROT_EN_MFG_M1 |
+-			MT8173_TOP_AXI_PROT_EN_MFG_SNOOP_OUT,
+-	},
+-};
+-
+-static const struct scp_subdomain scp_subdomain_mt8173[] = {
+-	{MT8173_POWER_DOMAIN_MFG_ASYNC, MT8173_POWER_DOMAIN_MFG_2D},
+-	{MT8173_POWER_DOMAIN_MFG_2D, MT8173_POWER_DOMAIN_MFG},
+-};
+-
+ static const struct scp_soc_data mt2701_data = {
+ 	.domains = scp_domain_data_mt2701,
+ 	.num_domains = ARRAY_SIZE(scp_domain_data_mt2701),
+@@ -1082,18 +974,6 @@ static const struct scp_soc_data mt7629_data = {
+ 	.bus_prot_reg_update = true,
+ };
+ 
+-static const struct scp_soc_data mt8173_data = {
+-	.domains = scp_domain_data_mt8173,
+-	.num_domains = ARRAY_SIZE(scp_domain_data_mt8173),
+-	.subdomains = scp_subdomain_mt8173,
+-	.num_subdomains = ARRAY_SIZE(scp_subdomain_mt8173),
+-	.regs = {
+-		.pwr_sta_offs = SPM_PWR_STATUS,
+-		.pwr_sta2nd_offs = SPM_PWR_STATUS_2ND
+-	},
+-	.bus_prot_reg_update = true,
+-};
+-
+ /*
+  * scpsys driver init
+  */
+@@ -1117,9 +997,6 @@ static const struct of_device_id of_scpsys_match_tbl[] = {
+ 	}, {
+ 		.compatible = "mediatek,mt7629-scpsys",
+ 		.data = &mt7629_data,
+-	}, {
+-		.compatible = "mediatek,mt8173-scpsys",
+-		.data = &mt8173_data,
+ 	}, {
+ 		/* sentinel */
+ 	}
 
-Best
-- Loïc
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.56.1
+
