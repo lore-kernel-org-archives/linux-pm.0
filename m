@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798507861;
-	b=n5wil28mD3xsgvWSAHCsj+GWlD3JC6yIqxmXkLRCPNmnBiAyGvuIozfeIPCjrh87UCBZ
-	 LuKyEFY7MhqU9Obsch4fUj7nAQd91H6FOvK1nD6x+UQqNNjcTEd1t6gfqg1LsJ1G94KW1
-	 f1ZG8jU7uPn+kN3R3Yj/J2qsSKLEMbw0m1VTf0174HmXFWncT9iXAtKAQjwJAbgUVc1ov
-	 UlaamD3vYUNFXsKwSqcGaxN72q24AdJ99Taff3XQqSZToG8qpl9xbEN3UDq0ZwwAqNQSY
-	 k8CGTxRJSjZEnNyd5ODUp1E9wB3aoeN+vzsY2b+bag0tFO2VMniNDFGabRfmoD0BIdA==
+	t=1798507857;
+	b=1rkO4vQKODtB8CTeLfFBY67lNw3rdNWXocDoI4MrNGu128Pyqs59wvoJEsCpkfh01O6L
+	 uwAtmwCFAOcGYn/3Bcv6lXLseX8Wq5EWl6eOE1kv3eLi9c2BgkOfRilOP18DkGqiIOcK2
+	 yhhhoKpUoPw4FIx9j0ItBBtCoD7twSfVI8f8pRnZg4zGFL34NaPN4PY9C0AxfcUkQEfst
+	 yWrvRDmscZB7ICbYYxGaR5BKqQCo3CbX9VEtYWuvZ8dFyRGcIvF8L8M8Jo+dG+vH4/m47
+	 SLDCmoSPWZj57TCtPLg9Qlj5zn93Sd8IaZbk3WVBYTJnxw/X8mEXdB5B33DOPn2ocdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798507861;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798507857;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=YfK3aCHqPMzAFMNFkTiF3+0Cz/mn144PgsKCvGTWgvI=;
-	b=b8AB24zm/wnQfo8EjrKSW9oC+Wz8cgq9qpP6WhTfkxGSEdtbThYlxMMhJfs+V+qDss8S
-	 zEl7PzwomcZKdGM8lqrzuDD2MROdl8xuxAsv3JVvVC195UqE0jXAgWIBOnndN316SqnZN
-	 +aaxmJiMP/nMvJuTwx2U72itz3dzMYcqdy7xq6HAMEkqAYV66N4kggHkPsIAWL+nhtSzg
-	 DitCwNX1q6N4ltvKMEW6OMlGCp2HjJkP56YX+yc1F3xF/agQ3c1SZGu63nANDCOt5+z7N
-	 oIL7Beu3Zb17Jsh//2+w3BzrRhwnVIsEwobTIfqFWWH3iUJKMLGlC2lr6hWn6VTUBwQ==
+	bh=dz4Vo0Dpr1mAVGfv1ScH1CP6s3CRH4Ol3eEGdQedwAg=;
+	b=VX5M/gsgdUX1svwxFjpuIcbsQ+I58MmiI7bZjZoT52fGShft8RV+qNzKrenKMvx9BEX5
+	 JrGPs5ntvF6HjsKZsHhVIiErL2ELVhKoM33fBbd8oFw9vpH18cDZQ3POF/63ghyRPROhO
+	 JR6b7XesIIPylf0i/dj//1X5M/5g+AR/FjNR+acWPxAPv/yJYKRih1BjBR4uw1FlBYRJ8
+	 9IZ3NyhGgRdIhJeRSfnQdJCbg6PGa/PEXJ7ElEqsrnqDv6LxjPPrpnJDbAdeSt4CooFce
+	 0Pdf86UWU4X7BaOknTt/CWcNNgf9kwBJl7/o0c6tmF9xbgJ7LTjkaaI5ly7AVVaT0FQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGFT9Oc8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZZhwR6cA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 259F0606A6A8;
-	Tue, 29 Dec 2026 01:31:01 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGFT9Oc8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBD641F008B4;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5A11606A68B;
 	Tue, 29 Dec 2026 01:30:57 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZZhwR6cA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95C331F00AEE;
+	Tue, 29 Dec 2026 01:30:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798507861;
-	bh=YfK3aCHqPMzAFMNFkTiF3+0Cz/mn144PgsKCvGTWgvI=;
+	s=k20260515; t=1798507857;
+	bh=dz4Vo0Dpr1mAVGfv1ScH1CP6s3CRH4Ol3eEGdQedwAg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SGFT9Oc8cUl9dA/21giJEfe5ifrKu3I+gvxgQvyp883FCeSuA6cxuxPhpLdez849x
-	 6Rox3QsULUDIRwj8elYZixD6R3JaXnJYLF+6G1814ZJ4URQak5S/MEOAYzUZU0clZ6
-	 cNTCNWWk3R1AW7oDMCEdIN3lDkASTdYLRqTaAJww0p36RzJy4kdmXZqG2iInOTFCJx
-	 EXN1lCEtaBXy702XKpGb8wlSkT86p8i0c5P7+YO2HLiGDsSpSSi3+T5Q9V+SeYLcSL
-	 2uEPztPnbMurFiaqDJYTwxgSwf/Xp2ctgKt2FWsi4BBIoVp2P41braobwtrf75mRYM
-	 k0aKvg3YDW8IQ==
+	b=ZZhwR6cAE4gQ86fKJfgK9xwCSclrBtaHVURRJAm/QhkJ/Ou/b4bnFNpPQ/A5NX+NS
+	 q/Vu4cGl/G4l2PwlIsEKUbX+Ywf+Hhl6OuiFsjKrXkTmlN3rT9eomdfOk6Ic8cOw3E
+	 cHKTXtabQKG0LPns4jo5m4vm3qaDSzUpEiZRVC8W6lvsSaPL4YvlxeesUwD6Wru76V
+	 W5XBmV+EBVFAurZ5r5RfDlx5B3ZFHPnRzS55GUEnvqIvtqlP7eE9FiVbSH7KOcdAX6
+	 vXKNffO3duNjNgkYWHc9+MaZoGB669J891VokcLR5UZ3Up6B1abGHgGgaFQlSYHCmb
+	 /fvHM/AKZUqlw==
 From: Pasha Tatashin <tatashin@kernel.org>
 To: akpm@linux-foundation.org,
 	artem.bityutskiy@linux.intel.com,
@@ -86,9 +86,9 @@ Cc: bsegall@google.com,
 	sheng@linux.intel.com,
 	vbabka@kernel.org,
 	vschneid@redhat.com
-Subject: [PATCH v3 11/19] KVM: x86: Inhibit deferred mwait_play_dead() WBINVD without WBINVD exit
-Date: Mon, 28 Dec 2026 20:30:11 -0500
-Message-ID: <20261229013019.4014719-12-tatashin@kernel.org>
+Subject: [PATCH v3 10/19] KVM: x86: Flush wbinvd_dirty_mask with preemption enabled
+Date: Mon, 28 Dec 2026 20:30:10 -0500
+Message-ID: <20261229013019.4014719-11-tatashin@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261229013019.4014719-1-tatashin@kernel.org>
 References: <20261229013019.4014719-1-tatashin@kernel.org>
@@ -103,57 +103,97 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Without WBINVD exiting, KVM must flush the previous physical CPU when
-a vCPU with non-coherent DMA migrates. This runs with preemption
-disabled, so wbinvd_on_cpu() uses smp_call_function_single() and cannot
-reach a CPU parked in MWAIT. With WBINVD exiting, KVM can instead flush
-dirty offline CPUs on demand during preemptible WBINVD emulation.
+When WBINVD exiting is available, KVM tracks which physical CPUs a vCPU
+has run on in wbinvd_dirty_mask and flushes them on an emulated WBINVD
+while holding preemption disabled around wbinvd_on_cpus_mask(). Although
+the underlying online IPI helper still disables preemption while waiting
+for online CPUs, holding preemption off across the outer call prevents
+it from sleeping around the IPI to synchronize with and wait for
+deferred offline WBINVD.
 
-On CPUs without WBINVD exiting, inhibit deferral while a VM has
-non-coherent DMA registered. This flushes any already-dirty offline CPUs
-and ensures that a CPU going offline flushes its caches instead of
-leaving them dirty in MWAIT.
+Both callers of WBINVD emulation (the VM-exit handler and the
+instruction emulator) run in preemptible context under vcpu->mutex.
+Preemption only needs to stay disabled long enough to guard the per-vCPU
+dirty mask against a concurrent preempt-notifier migration in
+kvm_arch_vcpu_load().
 
-When the VM loses its last non-coherent device, wait for an RCU grace
-period if deferral is active so in-flight vCPU loads finish before
-deferral resumes. Keep the wait per VM so re-enabling stays lockless
-without risking a global 1-to-0 ABA race.
+Add a per-vCPU wbinvd_flush_mask scratch cpumask allocated alongside
+wbinvd_dirty_mask at vCPU creation (with GFP_KERNEL_ACCOUNT), avoiding
+per-exit allocation under vcpu->mutex and kvm->srcu as well as any
+all-CPU fallback. Snapshot wbinvd_dirty_mask into it before resetting
+the dirty mask to the current CPU and releasing preemption, then run
+the flush with preemption enabled.
 
 Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
 ---
- arch/x86/kvm/x86.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ arch/x86/include/asm/kvm_host.h |  2 ++
+ arch/x86/kvm/x86.c              | 14 ++++++++++++--
+ 2 files changed, 14 insertions(+), 2 deletions(-)
 
+diff --git a/arch/x86/include/asm/kvm_host.h b/arch/x86/include/asm/kvm_host.h
+index db6dac384ae3..313d49547750 100644
+--- a/arch/x86/include/asm/kvm_host.h
++++ b/arch/x86/include/asm/kvm_host.h
+@@ -935,6 +935,8 @@ struct kvm_vcpu_arch {
+ 	struct kvm_vcpu_xen xen;
+ #endif
+ 	cpumask_var_t wbinvd_dirty_mask;
++	/* Scratch snapshot of wbinvd_dirty_mask; serialized by vcpu->mutex. */
++	cpumask_var_t wbinvd_flush_mask;
+ 
+ 	unsigned long last_retry_eip;
+ 	unsigned long last_retry_addr;
 diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index 8b07d582e7dc..411fb9c34183 100644
+index 3102d248c871..8b07d582e7dc 100644
 --- a/arch/x86/kvm/x86.c
 +++ b/arch/x86/kvm/x86.c
-@@ -10731,14 +10731,24 @@ static void kvm_noncoherent_dma_assignment_start_or_stop(struct kvm *kvm)
+@@ -5503,10 +5503,13 @@ static int kvm_emulate_wbinvd_noskip(struct kvm_vcpu *vcpu)
+ 	if (kvm_x86_call(has_wbinvd_exit)()) {
+ 		int cpu = get_cpu();
  
- void kvm_arch_register_noncoherent_dma(struct kvm *kvm)
- {
-+	if (!kvm_x86_call(has_wbinvd_exit)())
-+		smp_mwait_wbinvd_disable();
- 	if (atomic_inc_return(&kvm->arch.noncoherent_dma_count) == 1)
- 		kvm_noncoherent_dma_assignment_start_or_stop(kvm);
- }
++		lockdep_assert_held(&vcpu->mutex);
+ 		cpumask_set_cpu(cpu, vcpu->arch.wbinvd_dirty_mask);
+-		wbinvd_on_cpus_mask(vcpu->arch.wbinvd_dirty_mask);
++		cpumask_copy(vcpu->arch.wbinvd_flush_mask,
++			     vcpu->arch.wbinvd_dirty_mask);
+ 		cpumask_copy(vcpu->arch.wbinvd_dirty_mask, cpumask_of(cpu));
+ 		put_cpu();
++		wbinvd_on_cpus_mask(vcpu->arch.wbinvd_flush_mask);
+ 	} else
+ 		wbinvd();
+ 	return X86EMUL_CONTINUE;
+@@ -9476,9 +9479,13 @@ int kvm_arch_vcpu_create(struct kvm_vcpu *vcpu)
+ 				GFP_KERNEL_ACCOUNT))
+ 		goto fail_free_mce_banks;
  
- void kvm_arch_unregister_noncoherent_dma(struct kvm *kvm)
- {
--	if (!atomic_dec_return(&kvm->arch.noncoherent_dma_count))
-+	bool inhibit = !kvm_x86_call(has_wbinvd_exit)();
+-	if (!alloc_emulate_ctxt(vcpu))
++	if (!alloc_cpumask_var(&vcpu->arch.wbinvd_flush_mask,
++			       GFP_KERNEL_ACCOUNT))
+ 		goto free_wbinvd_dirty_mask;
+ 
++	if (!alloc_emulate_ctxt(vcpu))
++		goto free_wbinvd_flush_mask;
 +
-+	if (!atomic_dec_return(&kvm->arch.noncoherent_dma_count)) {
- 		kvm_noncoherent_dma_assignment_start_or_stop(kvm);
-+		/* Drain per-VM; lockless global 1->0 grace periods race ABA. */
-+		if (inhibit && smp_mwait_wbinvd_active())
-+			synchronize_rcu();
-+	}
-+	if (inhibit)
-+		smp_mwait_wbinvd_enable();
- }
+ 	if (!fpu_alloc_guest_fpstate(&vcpu->arch.guest_fpu)) {
+ 		pr_err("failed to allocate vcpu's fpu\n");
+ 		goto free_emulate_ctxt;
+@@ -9517,6 +9524,8 @@ int kvm_arch_vcpu_create(struct kvm_vcpu *vcpu)
+ 	fpu_free_guest_fpstate(&vcpu->arch.guest_fpu);
+ free_emulate_ctxt:
+ 	kmem_cache_free(x86_emulator_cache, vcpu->arch.emulate_ctxt);
++free_wbinvd_flush_mask:
++	free_cpumask_var(vcpu->arch.wbinvd_flush_mask);
+ free_wbinvd_dirty_mask:
+ 	free_cpumask_var(vcpu->arch.wbinvd_dirty_mask);
+ fail_free_mce_banks:
+@@ -9561,6 +9570,7 @@ void kvm_arch_vcpu_destroy(struct kvm_vcpu *vcpu)
+ 	kvm_x86_call(vcpu_free)(vcpu);
  
- bool kvm_arch_has_noncoherent_dma(struct kvm *kvm)
+ 	kmem_cache_free(x86_emulator_cache, vcpu->arch.emulate_ctxt);
++	free_cpumask_var(vcpu->arch.wbinvd_flush_mask);
+ 	free_cpumask_var(vcpu->arch.wbinvd_dirty_mask);
+ 	fpu_free_guest_fpstate(&vcpu->arch.guest_fpu);
+ 
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
