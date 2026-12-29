@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798507832;
-	b=LLbPe9XRDpB6bevR6Q6OPPaIWMq+OQhJxtL8oKaz4f4V1pR7cPpnbSv4WLHkMB9nNLth
-	 49LgJYCQ6ZfUNFOWE+BOZa8/n1CpNsv3unyeNMUTRo7Mm4HEMlhTKUQQmPuaJWsSgKYY3
-	 FSou6E5aEmPzXlidWGfx/JvxFM71n9MzQUoVqULg1GlMdjye8b+CV+2P6r881GXXhBpVm
-	 V8a5r2EXohg6SGAj+A0LIuGag3q4dLYqY4zdM+yKpHqlbH7N23XpU5rAg8vFl+qy0obsy
-	 kNqaFHnB4DozEtITGR7tLKXihEiJ9QQtZ14KZuWjouMmTR6th7lEW70yyBtMhRpHGng==
+	t=1798507838;
+	b=NbhWStJseRBNa5hrHvK5LjhAZnOXwzeq12uDEaTcZyMCJwIZirmi2ztE3WWMmERI3os8
+	 0hM+FTJBxMcYVnq1Yf+ISQAuPVmIQIATPt7X7VMR3KsI8bYEYBxu7APf5A+mJeOV1dNYV
+	 AP6JSGjPeIlPBwl8z9/8A98oeiPrD3OrfFqGIFcEY79rFZDhJ3j7Sh0eQx91Y9joWhDYd
+	 nhhG635FO0Zs9PR0EadHO7S7cXQ9tKn8F7D3ei3++BRTlXde6S8mb2STd++KD1rqrW4D6
+	 6+hPDJ/35QcnqV1Mgmli5QAagtfdpsUnZfeg0zXeFkyakzUTl70pLM0/VneUFuPJhJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798507832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798507838;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=M/ulK3ow0/dFH9jD21Ip8qg9q+lV3lx0rPaCeLwWte8=;
-	b=El9TE7kfnUC2bbETQsc5jskaJ6ZdNUAJEfQHiNI/S7u/cSrn/pEDVBBc1W5+qhucLqn/
-	 5fMyNWruZ8owqvMsAGz7z7Y/sclzFfV0CWzU22U08hhNw0cBZS2otNIeOh8yYpiYj6m4U
-	 979+DNcyoRSoX8t2+la2FGOwZNjgQtfVot/qxFkBAmfHHYPMWemvmj7U+CUjNCivw3JO1
-	 5OCqt2CXLMcE+neulyBXD6Qlz0Xzlsk+dDXyCmd+nFXfzOMLn6q8s7ljS0oTPAhZDLMTX
-	 2KXVwZQtCaFAn78mg6IzUdhoYaq8C+5t+FGHZEcOeEgZpJ22SOZAL7TcFfeYpQ8aTwg==
+	bh=kMhwz0AxcG4FRby4Y85y08bOnHZrRHhV2X5Z+suIjbE=;
+	b=L2QONrI2eEPWODOSRVEncFAl5bBtM+q2GBn0iKvy7kbpIwUvrw43gSnnhrAiiV+BwyhO
+	 0pQGrQVoZczqb2q/vTiW9N7e/DN1NWF8nMAQMf+2Qtgq4hFSZfIHkIw2VJHxePSI+jyr1
+	 y06Nt/LCtF3e7yj31Nz87qPz6tEiLfer2dZ3vktd25zUo9hPx+0xYfMSDIe5zWEVJqFaT
+	 YwYagpoRYZ6JJbVignOpMPIBOb2TjnZ7ah9jYHrf7nA8F/n2HRGmGZDW1VFLuVGbYeu+T
+	 67IFO2TvHGnS9MCt1j5bbBhKOIC71WO9fN2xNibRtsgpOJjx2n3dKjEdrsKIGW5DFZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrHoIZID;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qb1NZO1E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 124A7606A31F;
-	Tue, 29 Dec 2026 01:30:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 869BB606A682;
+	Tue, 29 Dec 2026 01:30:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrHoIZID
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 881F61F000E4;
-	Tue, 29 Dec 2026 01:30:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qb1NZO1E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E2741F008B5;
+	Tue, 29 Dec 2026 01:30:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798507831;
-	bh=M/ulK3ow0/dFH9jD21Ip8qg9q+lV3lx0rPaCeLwWte8=;
+	s=k20260515; t=1798507838;
+	bh=kMhwz0AxcG4FRby4Y85y08bOnHZrRHhV2X5Z+suIjbE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RrHoIZIDxOIBukA3gn+1HsNPLUvflVQLXGJXGSS2eT/Yzm9ABIiofmpxw6Y6vTAFu
-	 uuzhISdeYHy2V221os4ekU+EBBaAnDbWXLCMoLjg3CLl3RRVFWRvlh6cWZBVFBNbaS
-	 RBFHvLUrGCiEOVXNhhDnr6BfyxXUoenDH5dopTGgORlWxY5njdZU41Xw39D5B9tEnr
-	 ZFDnkP+JdaFVMymBKN+DlLmVidu5Qtz8E2scB2M9dmaXnk3BC+gckrypBQ6YayZZyC
-	 HnwFMeC3bUSZIv8Xf/Xgf1J2G3iSo5NoxS1GAzhLf0DBcJ2cJnShsekVvbzTKIf9ev
-	 lynt4xI3zngAw==
+	b=Qb1NZO1EDMG0iskw4r6opMs41bfVSqOLaYYikvOQBMKvJsBz9P/CsjLobVU6hr3S6
+	 rmxkDWG8j1wv+8m2XOmEZFh+1d0uWfrWDA+5JMA7lm2q2zGeQBr0YVt7/qN6fRmfYn
+	 JUAtGUoSt0Dx+JmEs9oNqwh/KUG/I3CGK78yOvA30zDabs114L8GsOOCErOtrRnV9x
+	 ortxd34j5bglg/7KVkoeTzEeCA4dwMMqwnGDZqwVkJS3BcyoqcDCANH68iVzZZjwLb
+	 GlVb+WQmuaEdQwpnFqUpcgzefwfTUrpko4rQHVKmZ9KiGaCSjq8T+cudWny5tN/O82
+	 Als+DYnm3F2Iw==
 From: Pasha Tatashin <tatashin@kernel.org>
 To: akpm@linux-foundation.org,
 	artem.bityutskiy@linux.intel.com,
@@ -86,9 +86,9 @@ Cc: bsegall@google.com,
 	sheng@linux.intel.com,
 	vbabka@kernel.org,
 	vschneid@redhat.com
-Subject: [PATCH v3 02/19] x86/smp: Support on-demand WBINVD in mwait_cpu_dead
-Date: Mon, 28 Dec 2026 20:30:02 -0500
-Message-ID: <20261229013019.4014719-3-tatashin@kernel.org>
+Subject: [PATCH v3 04/19] x86/smp: Serialize deferred WBINVD against CPU hotplug
+Date: Mon, 28 Dec 2026 20:30:04 -0500
+Message-ID: <20261229013019.4014719-5-tatashin@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261229013019.4014719-1-tatashin@kernel.org>
 References: <20261229013019.4014719-1-tatashin@kernel.org>
@@ -103,440 +103,134 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a CPU goes offline into MWAIT, it runs WBINVD up front so a later
-global cache flush cannot miss dirty lines sitting in its private
-caches. On processors with large shared last-level caches, each WBINVD
-takes tens of milliseconds and stalls the physical core along with any
-online SMT sibling, yet almost every offline CPU comes back online
-without a global cache flush ever happening in between.
+With on-demand WBINVD in the MWAIT mailbox, a global cache flush can
+race with a CPU leaving or joining the online mask before it parks in
+MWAIT or after it wakes for bringup. Rather than building a lockless
+state machine across INIT/SIPI startup, serialize those narrow windows
+with the same mwait_dead_rwsem that global flushers take for read.
 
-The MWAIT dead loop already monitors a dedicated per-CPU cache line so
-kexec can wake parked CPUs into HLT. Extend that mailbox with a deferred
-state so an offline CPU can skip the upfront WBINVD, mark its caches
-dirty, and flush only when woken for a request. After running WBINVD on
-demand, the CPU updates only its status field and loops back to flush
-the mailbox line so no unrelated cache lines remain dirty. When deferral
-is not armed, the loop keeps publishing its waiting state before WBINVD
-to preserve existing behavior.
-
-Route x86's global WBINVD/WBNOINVD helpers and cache-flushing PAT
-flushes through a new helper that wakes dirty offline CPUs before
-sending online IPIs and waits afterward under a shared timeout so both
-flushes overlap. On timeout, the dirty flag stays set so a CPU stalled
-behind a long SMI still flushes and still halts on kexec, while a
-separate per-CPU flag keeps later flushes from stalling on it again
-(and still returning -ETIMEDOUT while it remains dirty). The wait loop
-continues checking the remaining CPUs in the mask before returning.
-Single-CPU flushes stay on direct IPIs because callers such as KVM can
-invoke them from non-preemptible paths where sleeping is forbidden and
-the task's IPI wait mask must not be reused.
-
-Add smp_mwait_wbinvd_init() to enable deferral on eligible 64-bit
-bare-metal CPUs behind a static key. Nothing arms deferral or enables
-the static key yet; the following patches add hotplug serialization,
-lifecycle handling, and the enablement call.
+Implement the hotplug lock and unlock hooks on x86 using the write side
+of mwait_dead_rwsem. During offline, arm deferral when allowed and wait
+for the dying CPU to report its mailbox state before dropping the lock,
+clearing the request if teardown fails or revoking it safely on timeout.
+On bringup, skip the lock entirely when the CPU is not dirty, and leave
+DEFER and mwait_dead_stuck untouched on a failed boot so an AP still
+parked in MWAIT completes the next flush before it returns, while a hung
+AP is marked stuck once a flush times out instead of stalling subsequent
+flushes. Because only the MWAIT dead loop reports dirty, other halt
+paths leave no stale state behind.
 
 Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
 ---
- arch/x86/include/asm/smp.h   |  14 ++
- arch/x86/kernel/smpboot.c    | 247 +++++++++++++++++++++++++++++++++--
- arch/x86/lib/cache-smp.c     |  12 +-
- arch/x86/mm/pat/set_memory.c |   5 +-
- 4 files changed, 265 insertions(+), 13 deletions(-)
+ arch/x86/kernel/smpboot.c | 88 ++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 87 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/include/asm/smp.h b/arch/x86/include/asm/smp.h
-index 05d1d479b4cf..316224db2348 100644
---- a/arch/x86/include/asm/smp.h
-+++ b/arch/x86/include/asm/smp.h
-@@ -178,6 +178,20 @@ static inline struct cpumask *cpu_llc_shared_mask(int cpu)
- static inline void __noreturn mwait_play_dead(unsigned int eax_hint) { BUG(); }
- #endif /* CONFIG_SMP */
- 
-+#ifdef CONFIG_HOTPLUG_CPU
-+void smp_mwait_wbinvd_init(void);
-+void smp_call_with_mwait_wbinvd(const struct cpumask *mask,
-+				void (*func)(void *), void *info);
-+#else
-+static inline void smp_mwait_wbinvd_init(void) { }
-+#define smp_call_with_mwait_wbinvd(mask, func, info) do {	\
-+	const struct cpumask *__m = (mask);			\
-+								\
-+	on_each_cpu_mask(__m ? __m : cpu_online_mask,		\
-+			 (func), (info), 1);			\
-+} while (0)
-+#endif
-+
- #ifdef CONFIG_DEBUG_NMI_SELFTEST
- extern void nmi_selftest(void);
- #else
 diff --git a/arch/x86/kernel/smpboot.c b/arch/x86/kernel/smpboot.c
-index e42319a1a5e1..e07d2e31a970 100644
+index e07d2e31a970..41f8b79ad150 100644
 --- a/arch/x86/kernel/smpboot.c
 +++ b/arch/x86/kernel/smpboot.c
-@@ -59,8 +59,13 @@
- #include <linux/overflow.h>
- #include <linux/stackprotector.h>
- #include <linux/cpuhotplug.h>
-+#include <linux/atomic.h>
-+#include <linux/delay.h>
-+#include <linux/ktime.h>
-+#include <linux/jump_label.h>
- #include <linux/mc146818rtc.h>
- #include <linux/acpi.h>
-+#include <linux/rwsem.h>
- 
- #include <asm/acpi.h>
- #include <asm/cacheinfo.h>
-@@ -113,6 +118,8 @@ struct mwait_cpu_dead {
- 
- #define CPUDEAD_MWAIT_WAIT	0xDEADBEEF
- #define CPUDEAD_MWAIT_KEXEC_HLT	0x4A17DEAD
-+#define CPUDEAD_MWAIT_DEFER	0xDEFEDEAD
-+#define CPUDEAD_MWAIT_WBINVD	0x5B1DDEAD
- 
- /*
-  * Cache line aligned data for mwait_play_dead(). Separate on purpose so
-@@ -120,6 +127,24 @@ struct mwait_cpu_dead {
+@@ -134,7 +134,9 @@ static DEFINE_PER_CPU_ALIGNED(struct mwait_cpu_dead, mwait_cpu_dead);
+  * serializing WBINVD on a big shared LLC plus SMI latency, without hanging
+  * forever if a CPU is stuck or gone.
   */
- static DEFINE_PER_CPU_ALIGNED(struct mwait_cpu_dead, mwait_cpu_dead);
+-#define MWAIT_DEAD_TIMEOUT_US	(30 * USEC_PER_SEC)
++#define MWAIT_DEAD_TIMEOUT_US		(30 * USEC_PER_SEC)
++/* Coarse post-timeout poll; avoids hrtimer churn if an AP stays wedged. */
++#define MWAIT_DEAD_STUCK_POLL_MS	20
  
-+#ifdef CONFIG_HOTPLUG_CPU
-+/*
-+ * Shared wait cap across all offline CPUs waiting on WBINVD (and for a single
-+ * AP reaching play_dead()). Large enough to cover hundreds of offline CPUs
-+ * serializing WBINVD on a big shared LLC plus SMI latency, without hanging
-+ * forever if a CPU is stuck or gone.
-+ */
-+#define MWAIT_DEAD_TIMEOUT_US	(30 * USEC_PER_SEC)
-+
-+static DEFINE_STATIC_KEY_FALSE(mwait_wbinvd_supported);
-+/*
-+ * Outside mwait_cpu_dead so writes do not wake MWAIT. Cleared under
-+ * mwait_dead_rwsem write before arming DEFER; readers only set true.
-+ */
-+static DEFINE_PER_CPU(bool, mwait_dead_stuck);
-+static DECLARE_RWSEM(mwait_dead_rwsem);
-+#endif
-+
- /* Maximum number of SMT threads on any online core */
- int __read_mostly __max_smt_threads = 1;
- 
-@@ -1412,19 +1437,190 @@ void play_dead_common(void)
- 	local_irq_disable();
+ static DEFINE_STATIC_KEY_FALSE(mwait_wbinvd_supported);
+ /*
+@@ -1546,6 +1548,90 @@ void smp_call_with_mwait_wbinvd(const struct cpumask *mask,
+ 		up_read(&mwait_dead_rwsem);
  }
  
-+static void mwait_dead_request_wbinvd(struct mwait_cpu_dead *md)
++bool arch_cpuhp_offline_lock(unsigned int cpu)
 +{
-+	unsigned int ctrl = CPUDEAD_MWAIT_WAIT;
++	struct mwait_cpu_dead *md = per_cpu_ptr(&mwait_cpu_dead, cpu);
 +
-+	/* Never overwrite CPUDEAD_MWAIT_KEXEC_HLT; avoid repeated RMWs. */
-+	if (READ_ONCE(md->control) == ctrl)
-+		try_cmpxchg(&md->control, &ctrl, CPUDEAD_MWAIT_WBINVD);
++	if (!static_branch_unlikely(&mwait_wbinvd_supported))
++		return false;
++	down_write(&mwait_dead_rwsem);
++	if (cpuhp_tasks_frozen ||
++	    READ_ONCE(per_cpu(cache_state_incoherent, cpu))) {
++		up_write(&mwait_dead_rwsem);
++		return false;
++	}
++	WRITE_ONCE(md->status, 0);
++	WRITE_ONCE(per_cpu(mwait_dead_stuck, cpu), false);
++	/* Clear status/stuck before DEFER so it cannot wipe the AP's reply. */
++	smp_store_release(&md->control, CPUDEAD_MWAIT_DEFER);
++	return true;
 +}
 +
-+static void mwait_dead_wait_step(ktime_t *start, unsigned int *waited_us)
++void arch_cpuhp_offline_unlock(unsigned int cpu, bool dead)
 +{
-+	if (preemptible()) {
-+		if (!*start)
-+			*start = ktime_sub_us(ktime_get(), *waited_us);
-+		if (*waited_us < USEC_PER_MSEC)
-+			usleep_range(50, 100);
-+		else
-+			usleep_range(USEC_PER_MSEC, 2 * USEC_PER_MSEC);
-+		*waited_us = clamp_t(s64, ktime_us_delta(ktime_get(), *start),
-+				     *waited_us, MWAIT_DEAD_TIMEOUT_US);
++	struct mwait_cpu_dead *md = per_cpu_ptr(&mwait_cpu_dead, cpu);
++	unsigned int waited_us = 0;
++	ktime_t start = 0;
++
++	if (!dead) {
++		WRITE_ONCE(md->control, 0);
++		up_write(&mwait_dead_rwsem);
 +		return;
 +	}
-+	udelay(10);
-+	*waited_us += 10;
-+	if (!(*waited_us % USEC_PER_MSEC))
-+		touch_nmi_watchdog();
-+}
++	/* Pairs with mwait_play_dead_enter() / hlt_play_dead() status store. */
++	while (!smp_load_acquire(&md->status)) {
++		if (waited_us >= MWAIT_DEAD_TIMEOUT_US) {
++			unsigned int ctrl = CPUDEAD_MWAIT_DEFER;
 +
-+static bool mwait_dead_kick_wbinvd(const struct cpumask *mask)
-+{
-+	bool dirty = false;
-+	unsigned int cpu;
-+
-+	for_each_cpu_and(cpu, mask, cpu_present_mask) {
-+		struct mwait_cpu_dead *md = per_cpu_ptr(&mwait_cpu_dead, cpu);
-+
-+		if (cpu_online(cpu))
-+			continue;
-+		/* Pairs with smp_store_release() in mwait_play_dead(). */
-+		if (smp_load_acquire(&md->status) == CPUDEAD_MWAIT_DEFER) {
-+			mwait_dead_request_wbinvd(md);
-+			dirty = true;
++			pr_err_once("CPU%u failed to reach play_dead()\n", cpu);
++			if (try_cmpxchg(&md->control, &ctrl, 0))
++				break;
++			/*
++			 * AP already updated control with IRQs off and is one
++			 * store away from writing status; keep waiting because
++			 * dropping the rwsem early could let a flusher miss a
++			 * DEFER reply if the AP is only delayed by an SMI.
++			 */
++			while (!smp_load_acquire(&md->status))
++				msleep(MWAIT_DEAD_STUCK_POLL_MS);
++			break;
 +		}
-+	}
-+	return dirty;
-+}
-+
-+static int mwait_dead_wait_wbinvd(const struct cpumask *mask)
-+{
-+	unsigned int cpu, waited_us = 0;
-+	ktime_t start = 0;
-+	int ret = 0;
-+
-+	for_each_cpu_and(cpu, mask, cpu_present_mask) {
-+		struct mwait_cpu_dead *md = per_cpu_ptr(&mwait_cpu_dead, cpu);
-+
-+		if (cpu_online(cpu))
-+			continue;
-+		/* Pairs with smp_store_release() in mwait_play_dead(). */
-+		while (smp_load_acquire(&md->status) == CPUDEAD_MWAIT_DEFER) {
-+			if (READ_ONCE(per_cpu(mwait_dead_stuck, cpu))) {
-+				ret = -ETIMEDOUT;
-+				break;
-+			}
-+			if (waited_us >= MWAIT_DEAD_TIMEOUT_US) {
-+				/*
-+				 * Leave DEFER so a late-resuming CPU still
-+				 * flushes and kexec still halts it, but skip
-+				 * re-waiting on later flushes.
-+				 */
-+				WRITE_ONCE(per_cpu(mwait_dead_stuck, cpu), true);
-+				pr_err_once("CPU%u stuck in mwait_play_dead()\n",
-+					    cpu);
-+				ret = -ETIMEDOUT;
-+				break;
-+			}
++		if (waited_us < USEC_PER_MSEC) {
++			/* AP is already in play_dead_common(); avoid sleep. */
++			udelay(1);
++			waited_us++;
++		} else {
 +			mwait_dead_wait_step(&start, &waited_us);
 +		}
 +	}
-+	return ret;
++	up_write(&mwait_dead_rwsem);
 +}
 +
-+void smp_call_with_mwait_wbinvd(const struct cpumask *mask,
-+				void (*func)(void *), void *info)
++bool arch_cpuhp_online_lock(unsigned int cpu)
++{
++	struct mwait_cpu_dead *md = per_cpu_ptr(&mwait_cpu_dead, cpu);
++
++	if (!static_branch_unlikely(&mwait_wbinvd_supported) ||
++	    READ_ONCE(md->status) != CPUDEAD_MWAIT_DEFER)
++		return false;
++	down_write(&mwait_dead_rwsem);
++	if (READ_ONCE(md->status) != CPUDEAD_MWAIT_DEFER) {
++		up_write(&mwait_dead_rwsem);
++		return false;
++	}
++	return true;
++}
++
++void arch_cpuhp_online_unlock(unsigned int cpu)
 +{
 +	/*
-+	 * Callers must be able to sleep. Atomic and reclaim callers must
-+	 * inhibit deferral with smp_mwait_wbinvd_disable() and use
-+	 * smp_call_function_single() or on_each_cpu() directly instead.
++	 * On a failed boot before ap_starting(), leave DEFER and
++	 * mwait_dead_stuck intact so an AP still parked in MWAIT completes the
++	 * next flush, while a hung AP is marked stuck once a flush times out.
 +	 */
-+	bool lock = static_branch_unlikely(&mwait_wbinvd_supported);
-+	const struct cpumask *offline_mask = mask ? mask : cpu_present_mask;
-+	bool wait = false;
-+
-+	if (lock) {
-+		down_read(&mwait_dead_rwsem);
-+		wait = mwait_dead_kick_wbinvd(offline_mask);
-+	}
-+	if (mask)
-+		on_each_cpu_mask(mask, func, info, 1);
-+	else
-+		on_each_cpu(func, info, 1);
-+	/* Callers are void like on_each_cpu(); -ETIMEDOUT is already logged. */
-+	if (wait)
-+		mwait_dead_wait_wbinvd(offline_mask);
-+	if (lock)
-+		up_read(&mwait_dead_rwsem);
++	up_write(&mwait_dead_rwsem);
 +}
 +
-+/* Called only once intel_idle registers (Intel-only, always mwait_play_dead). */
-+void __init smp_mwait_wbinvd_init(void)
-+{
-+	if (!IS_ENABLED(CONFIG_X86_64) ||
-+	    IS_ENABLED(CONFIG_CPU_HOTPLUG_STATE_CONTROL) ||
-+	    smp_ops.play_dead != native_play_dead ||
-+	    smp_ops.kick_ap_alive != native_kick_ap || tboot_enabled() ||
-+	    cpu_feature_enabled(X86_FEATURE_HYPERVISOR) ||
-+	    boot_cpu_has_bug(X86_BUG_MONITOR) ||
-+	    !cpu_feature_enabled(X86_FEATURE_CLFLUSH) ||
-+	    !cpu_feature_enabled(X86_FEATURE_SELFSNOOP))
-+		return;
-+
-+	static_branch_enable(&mwait_wbinvd_supported);
-+}
-+
-+static __always_inline void mwait_play_dead_enter(struct mwait_cpu_dead *md)
-+{
-+	unsigned int ctrl = CPUDEAD_MWAIT_DEFER;
-+
-+	/*
-+	 * 1. Deferral was not armed (feature disabled, inhibited, or already
-+	 *    excluded during offline setup). Nothing is waiting on md->status,
-+	 *    so publish WAIT before WBINVD so kexec can observe this CPU while
-+	 *    WBINVD runs. Pairs with smp_store_release() in
-+	 *    arch_cpuhp_offline_lock().
-+	 */
-+	if (smp_load_acquire(&md->control) != CPUDEAD_MWAIT_DEFER) {
-+		WRITE_ONCE(md->control, CPUDEAD_MWAIT_WAIT);
-+		/* Avoid clobbering KEXEC_HLT once kexec observes WAIT. */
-+		smp_store_release(&md->status, CPUDEAD_MWAIT_WAIT);
-+		wbinvd();
-+		return;
-+	}
-+
-+	/*
-+	 * 2. Deferral was armed, but suspend or local cache incoherence (such
-+	 *    as a TDX SEAMCALL) took effect before we got here, or
-+	 *    arch_cpuhp_offline_unlock() already timed out and cleared DEFER
-+	 *    back to 0. Flush before publishing WAIT so a waiting offline path
-+	 *    knows our caches are clean before releasing mwait_dead_rwsem.
-+	 */
-+	if (cpuhp_tasks_frozen || raw_cpu_read(cache_state_incoherent) ||
-+	    !raw_try_cmpxchg(&md->control, &ctrl, CPUDEAD_MWAIT_WAIT)) {
-+		wbinvd();
-+		WRITE_ONCE(md->control, CPUDEAD_MWAIT_WAIT);
-+		/* Finish WBINVD before unlock; avoid clobbering KEXEC_HLT. */
-+		smp_store_release(&md->status, CPUDEAD_MWAIT_WAIT);
-+		return;
-+	}
-+
-+	/*
-+	 * 3. Claimed DEFER -> WAIT atomically, preventing the timeout path
-+	 *    from resetting md->control to 0 underneath us. Skip WBINVD and
-+	 *    publish DEFER so a later global flush knows to wake us.
-+	 */
-+	smp_store_release(&md->status, CPUDEAD_MWAIT_DEFER);
-+}
-+
- /*
-  * We need to flush the caches before going to sleep, lest we have
-- * dirty data in our caches when we come back up.
-+ * dirty data in our caches when we come back up (or during a global
-+ * cache flush, suspend, or kexec). When deferral is armed via
-+ * CPUDEAD_MWAIT_DEFER, skip the upfront WBINVD and publish
-+ * CPUDEAD_MWAIT_DEFER instead; the loop below runs WBINVD on demand
-+ * when woken with CPUDEAD_MWAIT_WBINVD, then transitions to
-+ * CPUDEAD_MWAIT_WAIT and flushes the mailbox cache line on the next
-+ * iteration.
-  */
- noinstr void __noreturn mwait_play_dead(unsigned int eax_hint)
+ /* Called only once intel_idle registers (Intel-only, always mwait_play_dead). */
+ void __init smp_mwait_wbinvd_init(void)
  {
- 	struct mwait_cpu_dead *md = raw_cpu_ptr(&mwait_cpu_dead);
-+	unsigned int ctrl;
- 
--	/* Set up state for the kexec() hack below */
--	md->status = CPUDEAD_MWAIT_WAIT;
--	md->control = CPUDEAD_MWAIT_WAIT;
--
--	wbinvd();
-+	mwait_play_dead_enter(md);
- 
- 	while (1) {
- 		/*
-@@ -1439,9 +1635,23 @@ noinstr void __noreturn mwait_play_dead(unsigned int eax_hint)
- 		mb();
- 		__monitor(md, 0, 0);
- 		mb();
--		__mwait(eax_hint, 0);
- 
--		if (READ_ONCE(md->control) == CPUDEAD_MWAIT_KEXEC_HLT) {
-+		/* Pairs with try_cmpxchg()/WRITE_ONCE() on md->control. */
-+		ctrl = smp_load_acquire(&md->control);
-+		if (ctrl != CPUDEAD_MWAIT_KEXEC_HLT &&
-+		    !(ctrl == CPUDEAD_MWAIT_WBINVD &&
-+		      READ_ONCE(md->status) == CPUDEAD_MWAIT_DEFER)) {
-+			__mwait(eax_hint, 0);
-+			/* Reload after MWAIT wake; pairs with try_cmpxchg(). */
-+			ctrl = smp_load_acquire(&md->control);
-+		}
-+
-+		if (ctrl == CPUDEAD_MWAIT_WBINVD &&
-+		    READ_ONCE(md->status) == CPUDEAD_MWAIT_DEFER) {
-+			wbinvd();
-+			/* Order WBINVD before WAIT; next loop runs clflush(md). */
-+			smp_store_release(&md->status, CPUDEAD_MWAIT_WAIT);
-+		} else if (ctrl == CPUDEAD_MWAIT_KEXEC_HLT) {
- 			/*
- 			 * Kexec is about to happen. Don't go back into mwait() as
- 			 * the kexec kernel might overwrite text and data including
-@@ -1492,9 +1702,30 @@ void smp_kick_mwait_play_dead(void)
- 
- noinstr void __noreturn hlt_play_dead(void)
- {
-+	struct mwait_cpu_dead *md = raw_cpu_ptr(&mwait_cpu_dead);
-+	unsigned int ctrl = CPUDEAD_MWAIT_DEFER;
-+
- 	if (raw_cpu_read(cpu_info.x86) >= 4)
- 		wbinvd();
- 
-+	if (READ_ONCE(md->control) == CPUDEAD_MWAIT_DEFER) {
-+		if (raw_try_cmpxchg(&md->control, &ctrl, 0)) {
-+			/*
-+			 * Report HLT only after WBINVD so offline unlock cannot
-+			 * drop mwait_dead_rwsem while our caches are still
-+			 * dirty, and so kexec skips this already-halting CPU.
-+			 */
-+			smp_store_release(&md->status, CPUDEAD_MWAIT_KEXEC_HLT);
-+		}
-+		/*
-+		 * Storing status -- or a failed LOCK CMPXCHG write cycle -- can
-+		 * leave md dirty after WBINVD, and the HLT loop never flushes
-+		 * it again; evict it so no dirty line stays trapped.
-+		 */
-+		clflush(md);
-+		mb(); /* Drain weakly ordered clflush before HLT parks the CPU. */
-+	}
-+
- 	while (1)
- 		native_halt();
- }
-diff --git a/arch/x86/lib/cache-smp.c b/arch/x86/lib/cache-smp.c
-index 7d3edd6deb6b..1ad1142659ee 100644
---- a/arch/x86/lib/cache-smp.c
-+++ b/arch/x86/lib/cache-smp.c
-@@ -8,6 +8,10 @@ static void __wbinvd(void *dummy)
- 	wbinvd();
- }
- 
-+/*
-+ * May run from a sched-in notifier, so it must not sleep or reuse the task's
-+ * IPI wait mask. Does not flush offline CPUs with deferred WBINVD.
-+ */
- void wbinvd_on_cpu(int cpu)
- {
- 	smp_call_function_single(cpu, __wbinvd, NULL, 1);
-@@ -16,13 +20,13 @@ EXPORT_SYMBOL_FOR_KVM(wbinvd_on_cpu);
- 
- void wbinvd_on_all_cpus(void)
- {
--	on_each_cpu(__wbinvd, NULL, 1);
-+	smp_call_with_mwait_wbinvd(NULL, __wbinvd, NULL);
- }
- EXPORT_SYMBOL(wbinvd_on_all_cpus);
- 
- void wbinvd_on_cpus_mask(struct cpumask *cpus)
- {
--	on_each_cpu_mask(cpus, __wbinvd, NULL, 1);
-+	smp_call_with_mwait_wbinvd(cpus, __wbinvd, NULL);
- }
- EXPORT_SYMBOL_FOR_KVM(wbinvd_on_cpus_mask);
- 
-@@ -33,12 +37,12 @@ static void __wbnoinvd(void *dummy)
- 
- void wbnoinvd_on_all_cpus(void)
- {
--	on_each_cpu(__wbnoinvd, NULL, 1);
-+	smp_call_with_mwait_wbinvd(NULL, __wbnoinvd, NULL);
- }
- EXPORT_SYMBOL_FOR_KVM(wbnoinvd_on_all_cpus);
- 
- void wbnoinvd_on_cpus_mask(struct cpumask *cpus)
- {
--	on_each_cpu_mask(cpus, __wbnoinvd, NULL, 1);
-+	smp_call_with_mwait_wbinvd(cpus, __wbnoinvd, NULL);
- }
- EXPORT_SYMBOL_FOR_KVM(wbnoinvd_on_cpus_mask);
-diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
-index b14988566056..23d9053dc3a8 100644
---- a/arch/x86/mm/pat/set_memory.c
-+++ b/arch/x86/mm/pat/set_memory.c
-@@ -397,7 +397,10 @@ static void cpa_flush_all(unsigned long cache)
- {
- 	BUG_ON(irqs_disabled() && !early_boot_irqs_disabled);
- 
--	on_each_cpu(__cpa_flush_all, (void *) cache, 1);
-+	if (cache && boot_cpu_data.x86 >= 4)
-+		smp_call_with_mwait_wbinvd(NULL, __cpa_flush_all, (void *)cache);
-+	else
-+		on_each_cpu(__cpa_flush_all, (void *)cache, 1);
- }
- 
- static void __cpa_flush_tlb(void *data)
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
