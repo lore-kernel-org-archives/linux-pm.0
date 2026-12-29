@@ -1,66 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.78.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798571231;
-	b=LHRHGBbfyryiSo8Kwyl6XDZCv+UbCyl44FVH7BFpC2dHcKuojQ1RoXvmGqZNMc4BXK6Y
-	 gwzQibu5O3Oh8gbsTSXnd5viBlXBJFdEj04Eri0WnlnwfU9Lc+26QLmVIv7Z6gG86tN+t
-	 PXUoEmhGl27oA1fYHSf71i/bmUBw1TWoiC9PAeEJzuP0CmIctyK6pojJkkeCs1Znm7alN
-	 o1B3CVOLuOFRF4TvowydI7ZNoF4WLxWj0Z7gOf22VrthndAlQwpNcS/6K7vYan30LqFnP
-	 SfLSuzl4jCCp/UMdOYljRf0LJEFI3MJbRHthv7nIC3dE+MjRD2TBAvTnozYJzZQz9aA==
+	t=1798577104;
+	b=dq7JBAGuetJvjqLeM/RW5J8tWO3QAbMgor1DIVBUzEtUhTy7dsL7o7X+k7BC0SU5zBB3
+	 cdLnCFd3FyWUnsUZNZvzKI4sm7ppz8nxcWnnnP+aiydQLTk8DMkcoBbrrANYKQLaRSEtf
+	 1ost54aWOk3BdB6VJCmt2lfRRSNjCs5f23e4a8iphhv1wzKTX2BQ/zyMSq7wc7S8BJHYX
+	 bKVXkNCITniFyj8thwU9GL1afJ/2PMglbBZ36lQ2swkMUFW7G+wwc/h5p0v4/Z+COiRgP
+	 bxtJ+ZH+wgzWHY7E7AkBQNbBoA6tOXyQGm+BbH4ryggxt39P7mHyJQJj00dZxfpGhCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798571231;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798577104;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=CUWc2BF6v0RLLNcX6upb+mL4MAdR9iaYhy520YEdx8A=;
-	b=RUn7xCw+cA4wfBTRuzRFbCdPUlmWHlwz4ZWWMFqK6rx8Dx0NaCdmnwRNSoy2rjpglzdM
-	 UVAz/SC1xsN/RKk78Am6jkNfuu3HadbugM27UsN5DsnqHdXcTBQTwja3V/1XE2RxAAikc
-	 10USuetFmMRRI7IdpMtWNKMOq3qeHUU1aqndfKmmxguc7pbBOfZdaoTcKETKoLHi67oxG
-	 B15W16dGqwtSLZIqSB9yrmPdqyc/WIP4RS8v+ISCuHGTIIlxAX8eqCFeRPGKYonb2NShs
-	 0Nxom+BAc7fiw9kN5TSoD/+CVH4nDPuzz1SLaaiqCZOPyk9922odea9g2NK3ooMWXBw==
+	bh=I4C3qovei06j5Nw00bLaM5I0my2LNfcE1b91eLFb5fs=;
+	b=esZr2bPBt6TU3lw7rFT5pYxai+v+M0C/Pcb3dzZoKOrjAO5PQc9AUE6O8JSw28OFs2Ss
+	 va6gHhQwJRjS7ZUYG9lW556d4khei4w8SOqFAElrH9S2VFOLpRWKti0f1WkQ3cHKzMMt+
+	 Drt83cElGWdSBCf/nWGFNTHosVgfFllwrEKlfYG/Vz87ye1v1RvVBXDz80shNLVaYXBE4
+	 Po1uQ81hN0Mo0jh34asmFYPwEMdRweDmpk7ifewODz3PTBpvytNed2tEPOQQfKGIgqAuF
+	 3noJMiCnpQO2/AprNOarFpLB+T3pGLqNqudk016CRe8lpfpT4b92ekshms79iy83A7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=seznam.cz;
-	spf=pass smtp.mailfrom=seznam.cz;
-	dkim=fail reason="signature verification failed" header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=jxP4jg74;
-	arc=none smtp.remote-ip=77.75.78.210
-Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.78.210])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=asU1ksDN;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6D04606A31F
-	for <linux-pm@vger.kernel.org>; Tue, 29 Dec 2026 19:07:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6D04606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seznam.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seznam.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA8CC606A682
+	for <linux-pm@vger.kernel.org>; Tue, 29 Dec 2026 20:45:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA8CC606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=jxP4jg74
-Received: from email.seznam.cz
-	by smtpc-mxd-6bbcf5698-nhqn5
-	(smtpc-mxd-6bbcf5698-nhqn5 [2a02:598:64:8a00::1000:a12])
-	id 62670498b231ff0e6ebbfa1a;
-	Tue, 29 Dec 2026 20:06:52 +0100 (CET)
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=seznam.cz; s=szn1;
-	t=1798571212; bh=ai6EDQAUzV+cmY0Puo/bqcwdcJLHA7dpiC4P3uxCs3o=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	b=jxP4jg74SZqzBJyLdooGarDMvweSlVh45CqZtw45NXjOOGleeNSUVxxRg2TXLuK86
-	 08O0sA1zNuC/zXAhTI11TUrH7ffa63WVGdKRXBgHt3MQbSRz7dzCZaFst26VAfpI3j
-	 hgc9OpfoADbvq/QCtnjog4bZUHjhnwg4OAON5TQZCZa0hauYHnQXvzSnvfcFcyYZP0
-	 FnfrpJr17JNoxQZsdxMvYwvRHTPUxAsRR8uyXvXu/qe7cht9UP6CKRQOHEU0rFQrnE
-	 sJja1kY/Tys0sGQl/eetqXL0P1pbWctMvTxbMju/iwpU1YSPT4hSYhgRoFMKmK/Shw
-	 OXdbB/LrvN4TA==
-Received: from [127.0.1.1] (nat-118b.starnet.cz [109.164.49.118])
-	by smtpd-relay-5dfd47847-5hm4h (szn-email-smtpd/2.1.9) with ESMTPSA
-	id 282d479e-a70f-43c0-aec2-8f32a5370cb5;
-	Tue, 29 Dec 2026 20:06:38 +0100
-From: =?UTF-8?q?Miroslav=20Mr=C3=A1z?= <mraz.miro@seznam.cz>
-To: Ulf Hansson <ulfh@kernel.org>
-Cc: =?UTF-8?q?Miroslav=20Mr=C3=A1z?= <mraz.miro@seznam.cz>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	linux-pm@vger.kernel.org
-Subject: [PATCH] pmdomain: governor: Do not truncate the cached idle state index
-Date: Tue, 29 Dec 2026 20:06:37 +0100
-Message-ID: <20261229190637.4183287-1-mraz.miro@seznam.cz>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=asU1ksDN
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso54628565e9.0
+        for <linux-pm@vger.kernel.org>; Tue, 29 Dec 2026 12:45:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798577102; x=1799181902; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=I4C3qovei06j5Nw00bLaM5I0my2LNfcE1b91eLFb5fs=;
+        b=asU1ksDNkv3e+NTDDhKYEtpEK4hEiBVBqMu6teNxVcfwabdMFgVDI8RP5QiIWBk6yk
+         ufP40GvAWpu85fbw/eE1bQJ04NafmoL+kVv/mQLQZhzrZxrEy23jjA8IgZEGMiGb0eFT
+         0tl4UHcGMkz8CsrwVP/SKah4ccVe8yU6sqCOMWOYtO6VIjJVe++DsAF4nxQKKn4c3drE
+         eWUzEwkkMeKhU2gZKrZzuzjDna8xiuCx+f+psFKORsBweoDqKtBl7kepB2XU7G8Br+Ew
+         Szz4YTTS0+5SLFXZ+RSS9tcZ0dR2SGsZqmYLXLQyBld7kES8+qeoPWPI43+TSm8/gwjQ
+         7sLw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798577102; x=1799181902;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=I4C3qovei06j5Nw00bLaM5I0my2LNfcE1b91eLFb5fs=;
+        b=WK84INEQOvhF9MeKfKKGb6gUC5/Gt31BaGAesezxb3wjjkHk280zWhg7pTGII4Lfqa
+         r0SlwoJG4c53zK6BpXJI7UjEVHilGFNHLqSON4+gT6W6+Rmz3zx1aO16YZO6nCacS/XA
+         Y1nHEtBzMh9Uwkml4ShzYGwEd+lCAKDY2arJFrSV+CfVzNg4f+vlrbhO/AMidGux9a9O
+         oX2z42kKGxsoZLanA6INQlaBXkjCrsQ9EjTl1CJWz0ru+kvXrDRzIDT6r5i5Xrq6TbTU
+         y1HqYduve2m0c3f0gL+oEwRW7XgdoVudEq2CgH0A3tlYlp/XuUtQVOeJKXIS+67DaPqf
+         Jbyw==
+X-Forwarded-Encrypted: i=1; AL+hErHzRiOYFYpPPHakI/Jkj0e5i8wohuOaJLAVFAT5U02k+rDJGD6cEfoHssdyvmPF3ojV6QrI0IB5Ug==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGMR8MlFXk/oEiTEIKD8tzqehuO/lEQY9NY/fXPwChKb+l+FSUp
+	bW8tTJYR7cEoFm0IHyl2dQWVjKtVyIUT/fjzGzdWlahfdnGIvaynLncj
+X-Gm-Gg: AZFdTZdMTvEtdaKkoqcCekjT2cA9v2fFvfU4mTQMbUsL4PcwyBjfSh4425b0/W3Bg6i
+	sKn1LLdgRL2P6B+90YbGmstaom3XNKoC3A4avD7MrZgKTzpXL1uKHzjbKdegCiYXP+9ZGo0klQ6
+	VA5B/C3c6vUncDimFaKE2KsGjzUBHXBGbYlSMbuTnH5Y3dGMSMAq6pkDgsLDxh17GdW5NOHI+CH
+	dVUFmoLRVYUV33tq6aACuQ4fXgEzj6XHh6cnSdE3tEO0s2GA7P4fZBBGu2/4CfVN0M1vkvifbcJ
+	EkplhGsodzIgYL7qKCyVoyExa9OkaFTN0L01RtesUl53egR3t/DHxar3KrXEl9ijQbBxCfyNjHi
+	TDwkGBLbtCYCwazKf8X268mT4zq8/vGnLw3jNrumnQK/7JXBquFQ9bx4a+PFHAYqm+QOgmBZZgi
+	8wOW+xP9VvwIqLi75b7TkiBW7Mb1z2EK7D4FH1V7J/5hqyEonpxA1QrXnRw74X8UedmcAk6Epl7
+	wWzHKtUa0V+LSauLjJnNWQ5EINLtDJM7S55UgQOfUxgORtZv6in5VUCUKzBzV1vxwQoaXu8mIi+
+	RRF402JgqhBG3r7LuBUJZ/KW6z/Mga5kMbzZmvu5jyHjMOU2OfDvGskqjRTLznlDg23BVLGAfeu
+	+ERs/DR55Aahs1y4CGnKOItk0c5aIpvk+ZnU94V/TYEkIB/3G7CNNg8OveA6Tb6BOBJi3e1a8HZ
+	SR1PxEqwlXHQSUV3rh
+X-Received: by 2002:a05:600c:6995:b0:4bd:a1a5:4503 with SMTP id 5b1f17b1804b1-4bdcf80943bmr378090855e9.0.1798577102223;
+        Tue, 29 Dec 2026 12:45:02 -0800 (PST)
+Received: from rumirand-microsoft-surfacepro.lan (136.red-80-29-143.dynamicip.rima-tde.net. [80.29.143.136])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3a8ccb2sm549705375e9.1.2026.12.29.12.45.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 12:45:01 -0800 (PST)
+From: =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
+To: ulfh@kernel.org
+Cc: rafael@kernel.org,
+	shawnguo@kernel.org,
+	linux-pm@vger.kernel.org,
+	=?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
+Subject: [PATCH] pmdomain: core: Call the noirq callback passed to genpd_finish_resume()
+Date: Tue, 29 Dec 2026 21:44:54 +0100
+Message-ID: <20261229204454.122030-1-ramonjesusmiranda@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -73,52 +102,49 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-_default_power_down_ok() caches the index of the state it selected and
-restores genpd->state_idx from the cache as long as the constraints do
-not change. The cache is a bool, so every index above 1 comes back
-as 1.
+genpd_finish_resume() receives the noirq callback to run, but only uses it
+on the early return for wakeup devices. In all other cases it calls
+pm_generic_resume_noirq(), so after hibernation the .restore_noirq and
+.thaw_noirq callbacks of a driver whose device is in a genpd never run, and
+its .resume_noirq runs instead.
 
-cpu_power_down_ok() only searches downwards from genpd->state_idx. In a
-CPU domain with three or more idle states, the states above index 1 are
-therefore skipped whenever the cached result is used.
+Before the two commits below, genpd_restore_noirq() called
+pm_generic_restore_noirq() and genpd_thaw_noirq() called
+pm_generic_thaw_noirq(). Call the callback that was passed in.
 
-This was noticed on a Samsung Galaxy A52 (SM7125), whose cluster domain
-has three idle states. With v7.3-rc5 the deepest one was never entered at
-runtime within 5.5 hours, only in s2idle. A v7.4 based kernel with this
-fix, and other changes for this phone, does enter it at runtime.
+Found on a Surface Pro 11 (X1E80100), where a .restore_noirq callback added
+to the rpmh-rsc driver (out of tree) was never called, because its device
+is in the system power domain. Without this change 0 of 2 hibernation
+images were restored. With it, 18 of 18 were.
 
-Store the index as an unsigned int, the type of genpd->state_idx.
+Found and fixed with the help of an AI coding assistant (Claude).
 
-Fixes: e94999688e3a ("PM / Domains: Add genpd governor for CPUs")
-Signed-off-by: Miroslav Mráz <mraz.miro@seznam.cz>
+Fixes: d9cc34fe0aae ("PM: domains: Consolidate genpd_restore_noirq() and genpd_resume_noirq()")
+Fixes: ebb486bed2c3 ("PM: domains: Power off[on] domain in hibernate .freeze[thaw]_noirq hook")
+Signed-off-by: Ramón Jesús Miranda <ramonjesusmiranda@gmail.com>
 ---
-AI assistants helped to find the bug, write the fix and draft the
-description. This version was prepared with GPT-6.3 Astra and
-Claude Opus 5.6.
+Drivers that only set .resume_noirq get it called on thaw and restore today,
+although their .suspend_noirq is not called on freeze and poweroff. With
+this change neither is called. I have not tested such a driver.
 
-Tested: the objects that use the field build without warnings (W=1,
-arm64). The phone runs a v7.4 based kernel with the same change. There was
-no A/B test of this change alone.
+Run-tested on 7.4 with other local patches. Only compile-tested on master
+(a79543c10b20, arm64).
 
- include/linux/pm_domain.h | 2 +-
+ drivers/pmdomain/core.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/include/linux/pm_domain.h b/include/linux/pm_domain.h
-index a58550490..04289a0e1 100644
---- a/include/linux/pm_domain.h
-+++ b/include/linux/pm_domain.h
-@@ -180,7 +180,7 @@ struct genpd_governor_data {
- 	ktime_t last_enter;
- 	bool reflect_residency;
- 	bool cached_power_down_ok;
--	bool cached_power_down_state_idx;
-+	unsigned int cached_power_down_state_idx;
- };
+diff --git a/drivers/pmdomain/core.c b/drivers/pmdomain/core.c
+index f91f2e06b..db1320911 100644
+--- a/drivers/pmdomain/core.c
++++ b/drivers/pmdomain/core.c
+@@ -1739,7 +1739,7 @@ static int genpd_finish_resume(struct device *dev,
+ 			return ret;
+ 	}
  
- struct genpd_power_state {
-
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+-	return pm_generic_resume_noirq(dev);
++	return resume_noirq(dev);
+ }
+ 
+ /**
 -- 
-2.53.0
-
-
+2.43.0
