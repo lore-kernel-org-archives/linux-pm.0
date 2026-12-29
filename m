@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798507857;
-	b=1rkO4vQKODtB8CTeLfFBY67lNw3rdNWXocDoI4MrNGu128Pyqs59wvoJEsCpkfh01O6L
-	 uwAtmwCFAOcGYn/3Bcv6lXLseX8Wq5EWl6eOE1kv3eLi9c2BgkOfRilOP18DkGqiIOcK2
-	 yhhhoKpUoPw4FIx9j0ItBBtCoD7twSfVI8f8pRnZg4zGFL34NaPN4PY9C0AxfcUkQEfst
-	 yWrvRDmscZB7ICbYYxGaR5BKqQCo3CbX9VEtYWuvZ8dFyRGcIvF8L8M8Jo+dG+vH4/m47
-	 SLDCmoSPWZj57TCtPLg9Qlj5zn93Sd8IaZbk3WVBYTJnxw/X8mEXdB5B33DOPn2ocdQ==
+	t=1798507864;
+	b=k7+Pge0J+/MTWkL0+WcY78DUUhHBZctYttlpvXuBOX5N8/3Uo9eLiNENQYvHAKCyDCAr
+	 RnhvZV8LHI9M0KmeRt98FTeV9mjdOFMq1bym1ZB88v9rVuwQ6K5UC3CBW55XcVMOL1BCb
+	 2WJaXMcz6wmraGNZQRJzZZj8Mhy0XDQltCF1EqF4ZfKH1YlQmNxskhqILphaxtbLTGp5W
+	 r8DAXBFnC4hkVU5RNRgnl1cW9WBP6mdaAr6D2NCoZWjvx3wpaCSFK8isnVmf0PQUDSB1N
+	 lYtLIYK7AW9WfrR8/M/bGXMBaCyfqJTD7y9PtARK1o9JseUEHqR3CBJ6n83iqmxNYDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798507857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798507864;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=dz4Vo0Dpr1mAVGfv1ScH1CP6s3CRH4Ol3eEGdQedwAg=;
-	b=VX5M/gsgdUX1svwxFjpuIcbsQ+I58MmiI7bZjZoT52fGShft8RV+qNzKrenKMvx9BEX5
-	 JrGPs5ntvF6HjsKZsHhVIiErL2ELVhKoM33fBbd8oFw9vpH18cDZQ3POF/63ghyRPROhO
-	 JR6b7XesIIPylf0i/dj//1X5M/5g+AR/FjNR+acWPxAPv/yJYKRih1BjBR4uw1FlBYRJ8
-	 9IZ3NyhGgRdIhJeRSfnQdJCbg6PGa/PEXJ7ElEqsrnqDv6LxjPPrpnJDbAdeSt4CooFce
-	 0Pdf86UWU4X7BaOknTt/CWcNNgf9kwBJl7/o0c6tmF9xbgJ7LTjkaaI5ly7AVVaT0FQ==
+	bh=q2rrj9ZGWqOnfUTKmHgcuCQ0wtdKOwVRb5P4m4qxVUo=;
+	b=2RCykKgDWRLd6+01JS1jAu+J2xCIxlk6P0K0sD4e5YfMsi4sJycseIzR49rFNpUuZmGQ
+	 u278i3Sp+uKhytyr0CG2G9Wjj/4kMaSkK9aOyOiHHvPF9ux6yByQx+cPmBqmXhMOwDdk1
+	 DbfMG4t/nXDqLBLFXq5AMoCttVHGdtxehx7j2GVXYRRuGRYQAKJ6dhGwRoTWz8tO2cE+M
+	 MPUencVj1EmG//8/ZfwnYx9WJjTFaMPEly8B+uzmhRFiK6WtRrhAvcaUSVilLJaHzwCRz
+	 6oyFwycnulWxRVE4XGdppcnk8xljCxgK1G3T6VqQYJeMusPgd+lba6nJV9buKb0Ss3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZZhwR6cA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kbq4dZDm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5A11606A68B;
-	Tue, 29 Dec 2026 01:30:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4FAC606A687;
+	Tue, 29 Dec 2026 01:31:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZZhwR6cA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95C331F00AEE;
-	Tue, 29 Dec 2026 01:30:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kbq4dZDm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39D421F000DD;
+	Tue, 29 Dec 2026 01:31:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798507857;
-	bh=dz4Vo0Dpr1mAVGfv1ScH1CP6s3CRH4Ol3eEGdQedwAg=;
+	s=k20260515; t=1798507864;
+	bh=q2rrj9ZGWqOnfUTKmHgcuCQ0wtdKOwVRb5P4m4qxVUo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZZhwR6cAE4gQ86fKJfgK9xwCSclrBtaHVURRJAm/QhkJ/Ou/b4bnFNpPQ/A5NX+NS
-	 q/Vu4cGl/G4l2PwlIsEKUbX+Ywf+Hhl6OuiFsjKrXkTmlN3rT9eomdfOk6Ic8cOw3E
-	 cHKTXtabQKG0LPns4jo5m4vm3qaDSzUpEiZRVC8W6lvsSaPL4YvlxeesUwD6Wru76V
-	 W5XBmV+EBVFAurZ5r5RfDlx5B3ZFHPnRzS55GUEnvqIvtqlP7eE9FiVbSH7KOcdAX6
-	 vXKNffO3duNjNgkYWHc9+MaZoGB669J891VokcLR5UZ3Up6B1abGHgGgaFQlSYHCmb
-	 /fvHM/AKZUqlw==
+	b=Kbq4dZDmbSyo2fcBLPClzPC+HEIqNqISibOcYmcYtYL58QsnI/ujbk3wMhpJKPls2
+	 a+OUmIRoVf29Dh2L04stTxOYTXI0qXbXk19OGDaWZFBAXXHPDlW2nFdt7sInfuQ2MS
+	 GtqTR6I3/tdRW4MCk8U7oGAbyOz/ow3mCf1WTp21jlheX3WmyIuKnKESQjY6bKZFGV
+	 nxattk6QZT5LHEb2r45GqGs6uIgKZZp4m5r4P/2qzMLrc5aSwK+8fBf/K1NCH5F144
+	 v3k6HdJNn7YRfth4tR9A1lHuANn7HM2B8MTVNJ32KRqeIC2ejvsWEg5SqankbzLSxU
+	 WDIX1GK2iq/1w==
 From: Pasha Tatashin <tatashin@kernel.org>
 To: akpm@linux-foundation.org,
 	artem.bityutskiy@linux.intel.com,
@@ -86,9 +86,9 @@ Cc: bsegall@google.com,
 	sheng@linux.intel.com,
 	vbabka@kernel.org,
 	vschneid@redhat.com
-Subject: [PATCH v3 10/19] KVM: x86: Flush wbinvd_dirty_mask with preemption enabled
-Date: Mon, 28 Dec 2026 20:30:10 -0500
-Message-ID: <20261229013019.4014719-11-tatashin@kernel.org>
+Subject: [PATCH v3 12/19] intel_idle, x86/smp: Defer WBINVD in mwait_play_dead() until requested
+Date: Mon, 28 Dec 2026 20:30:12 -0500
+Message-ID: <20261229013019.4014719-13-tatashin@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261229013019.4014719-1-tatashin@kernel.org>
 References: <20261229013019.4014719-1-tatashin@kernel.org>
@@ -103,97 +103,120 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When WBINVD exiting is available, KVM tracks which physical CPUs a vCPU
-has run on in wbinvd_dirty_mask and flushes them on an emulated WBINVD
-while holding preemption disabled around wbinvd_on_cpus_mask(). Although
-the underlying online IPI helper still disables preemption while waiting
-for online CPUs, holding preemption off across the outer call prevents
-it from sleeping around the IPI to synchronize with and wait for
-deferred offline WBINVD.
+When a logical CPU goes offline via mwait_play_dead(), it executes
+WBINVD before entering the MWAIT loop. On processors with large shared
+last-level caches (such as Intel Xeon 6985P-C with 504 MB L3 per
+socket), each WBINVD flushes and invalidates the entire socket's shared
+caches and stalls the physical core (including any online SMT sibling
+on that core) for tens of milliseconds.
 
-Both callers of WBINVD emulation (the VM-exit handler and the
-instruction emulator) run in preemptible context under vcpu->mutex.
-Preemption only needs to stay disabled long enough to guard the per-vCPU
-dirty mask against a concurrent preempt-notifier migration in
-kvm_arch_vcpu_load().
+Simply skipping WBINVD based on the MWAIT C-state hint does not
+guarantee that an offline core flushed its private caches. MWAIT only
+takes a model-specific hint, not a required target state: hardware can
+auto-demote the request to C1 (observed on Xeon 6985P-C with default C1
+auto-demotion enabled), and the offline path can also pick states
+disabled by ACPI or module-scoped states that are not entered alone.
 
-Add a per-vCPU wbinvd_flush_mask scratch cpumask allocated alongside
-wbinvd_dirty_mask at vCPU creation (with GFP_KERNEL_ACCOUNT), avoiding
-per-exit allocation under vcpu->mutex and kvm->srcu as well as any
-all-CPU fallback. Snapshot wbinvd_dirty_mask into it before resetting
-the dirty mask to the current CPU and releasing preemption, then run
-the flush with preemption enabled.
+While a C1-parked core remains coherent for normal CPU accesses, any
+unflushed dirty lines can break callers that rely on WBINVD to reach
+DRAM or drop aliases (such as non-coherent DMA, KeyID transitions, or
+memory-type changes). On CPUs where CPUID.04H:EDX[0] is set, a WBINVD on
+another core sharing the LLC is not guaranteed to flush another core's
+private caches. Even when a core does reach C6 or shares an LLC that
+propagates WBINVD, its dirty lines only drain to the local LLC, so a
+targeted cross-socket flush (such as KVM's WBINVD emulation) can still
+miss them, as can physical unplug or suspend.
+
+Now that the MWAIT mailbox can flush offline CPUs on demand and KVM's
+non-coherent DMA paths are handled, enable deferral once intel_idle
+finishes registering on known Sandy Bridge / Silvermont and newer CPUs
+in intel_idle_ids[] (skipping the generic intel_mwait_ids[] fallback and
+opting out the four pre-Sandy-Bridge idle_cpu tables: nehalem, nhx,
+atom, and lincroft). Combined with the CONFIG_X86_64 check in
+smp_mwait_wbinvd_init(), this keeps deferral off legacy AGP and
+intel-gtt chipsets (which end at Ironlake and Pineview) as well as VMs,
+AMD, acpi_idle, and 32-bit x86, without touching drivers/char/agp/ or
+string-matching driver names in SMP code. Do this right before
+rescanning dead SMT siblings so nosmt boots also avoid flushing every
+re-offlined sibling.
+
+2-socket, 480-CPU Intel Xeon 6985P-C (N=479, mean of 10 runs):
+  Offline:  39.73 s -> 10.62 s (-73.3%)
+  Online:   66.06 s -> 66.16 s
+  Total:   105.78 s -> 76.78 s (-27.4%)
 
 Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
 ---
- arch/x86/include/asm/kvm_host.h |  2 ++
- arch/x86/kvm/x86.c              | 14 ++++++++++++--
- 2 files changed, 14 insertions(+), 2 deletions(-)
+ drivers/idle/intel_idle.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/arch/x86/include/asm/kvm_host.h b/arch/x86/include/asm/kvm_host.h
-index db6dac384ae3..313d49547750 100644
---- a/arch/x86/include/asm/kvm_host.h
-+++ b/arch/x86/include/asm/kvm_host.h
-@@ -935,6 +935,8 @@ struct kvm_vcpu_arch {
- 	struct kvm_vcpu_xen xen;
- #endif
- 	cpumask_var_t wbinvd_dirty_mask;
-+	/* Scratch snapshot of wbinvd_dirty_mask; serialized by vcpu->mutex. */
-+	cpumask_var_t wbinvd_flush_mask;
+diff --git a/drivers/idle/intel_idle.c b/drivers/idle/intel_idle.c
+index c23706f0a02e..e72bfe69583c 100644
+--- a/drivers/idle/intel_idle.c
++++ b/drivers/idle/intel_idle.c
+@@ -110,6 +110,8 @@ struct idle_cpu {
+ 	bool disable_promotion_to_c1e;
+ 	bool c1_demotion_supported;
+ 	bool use_acpi;
++	/* Keep pre-SNB/SLM flushing eagerly for legacy AGP/intel-gtt. */
++	bool no_defer_mwait_wbinvd;
+ };
  
- 	unsigned long last_retry_eip;
- 	unsigned long last_retry_addr;
-diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index 3102d248c871..8b07d582e7dc 100644
---- a/arch/x86/kvm/x86.c
-+++ b/arch/x86/kvm/x86.c
-@@ -5503,10 +5503,13 @@ static int kvm_emulate_wbinvd_noskip(struct kvm_vcpu *vcpu)
- 	if (kvm_x86_call(has_wbinvd_exit)()) {
- 		int cpu = get_cpu();
+ static bool c1_demotion_supported;
+@@ -1499,6 +1501,7 @@ static const struct idle_cpu idle_cpu_nehalem __initconst = {
+ 	.state_table = nehalem_cstates,
+ 	.auto_demotion_disable_flags = NHM_C1_AUTO_DEMOTE | NHM_C3_AUTO_DEMOTE,
+ 	.disable_promotion_to_c1e = true,
++	.no_defer_mwait_wbinvd = true,
+ };
  
-+		lockdep_assert_held(&vcpu->mutex);
- 		cpumask_set_cpu(cpu, vcpu->arch.wbinvd_dirty_mask);
--		wbinvd_on_cpus_mask(vcpu->arch.wbinvd_dirty_mask);
-+		cpumask_copy(vcpu->arch.wbinvd_flush_mask,
-+			     vcpu->arch.wbinvd_dirty_mask);
- 		cpumask_copy(vcpu->arch.wbinvd_dirty_mask, cpumask_of(cpu));
- 		put_cpu();
-+		wbinvd_on_cpus_mask(vcpu->arch.wbinvd_flush_mask);
- 	} else
- 		wbinvd();
- 	return X86EMUL_CONTINUE;
-@@ -9476,9 +9479,13 @@ int kvm_arch_vcpu_create(struct kvm_vcpu *vcpu)
- 				GFP_KERNEL_ACCOUNT))
- 		goto fail_free_mce_banks;
+ static const struct idle_cpu idle_cpu_nhx __initconst = {
+@@ -1506,10 +1509,12 @@ static const struct idle_cpu idle_cpu_nhx __initconst = {
+ 	.auto_demotion_disable_flags = NHM_C1_AUTO_DEMOTE | NHM_C3_AUTO_DEMOTE,
+ 	.disable_promotion_to_c1e = true,
+ 	.use_acpi = true,
++	.no_defer_mwait_wbinvd = true,
+ };
  
--	if (!alloc_emulate_ctxt(vcpu))
-+	if (!alloc_cpumask_var(&vcpu->arch.wbinvd_flush_mask,
-+			       GFP_KERNEL_ACCOUNT))
- 		goto free_wbinvd_dirty_mask;
+ static const struct idle_cpu idle_cpu_atom __initconst = {
+ 	.state_table = atom_cstates,
++	.no_defer_mwait_wbinvd = true,
+ };
  
-+	if (!alloc_emulate_ctxt(vcpu))
-+		goto free_wbinvd_flush_mask;
-+
- 	if (!fpu_alloc_guest_fpstate(&vcpu->arch.guest_fpu)) {
- 		pr_err("failed to allocate vcpu's fpu\n");
- 		goto free_emulate_ctxt;
-@@ -9517,6 +9524,8 @@ int kvm_arch_vcpu_create(struct kvm_vcpu *vcpu)
- 	fpu_free_guest_fpstate(&vcpu->arch.guest_fpu);
- free_emulate_ctxt:
- 	kmem_cache_free(x86_emulator_cache, vcpu->arch.emulate_ctxt);
-+free_wbinvd_flush_mask:
-+	free_cpumask_var(vcpu->arch.wbinvd_flush_mask);
- free_wbinvd_dirty_mask:
- 	free_cpumask_var(vcpu->arch.wbinvd_dirty_mask);
- fail_free_mce_banks:
-@@ -9561,6 +9570,7 @@ void kvm_arch_vcpu_destroy(struct kvm_vcpu *vcpu)
- 	kvm_x86_call(vcpu_free)(vcpu);
+ static const struct idle_cpu idle_cpu_tangier __initconst = {
+@@ -1519,6 +1524,7 @@ static const struct idle_cpu idle_cpu_tangier __initconst = {
+ static const struct idle_cpu idle_cpu_lincroft __initconst = {
+ 	.state_table = atom_cstates,
+ 	.auto_demotion_disable_flags = ATM_LNC_C6_AUTO_DEMOTE,
++	.no_defer_mwait_wbinvd = true,
+ };
  
- 	kmem_cache_free(x86_emulator_cache, vcpu->arch.emulate_ctxt);
-+	free_cpumask_var(vcpu->arch.wbinvd_flush_mask);
- 	free_cpumask_var(vcpu->arch.wbinvd_dirty_mask);
- 	fpu_free_guest_fpstate(&vcpu->arch.guest_fpu);
+ static const struct idle_cpu idle_cpu_snb __initconst = {
+@@ -2837,6 +2843,7 @@ static int __init intel_idle_init(void)
+ {
+ 	const struct x86_cpu_id *id;
+ 	unsigned int eax, ebx, ecx;
++	bool defer_wbinvd;
+ 	int retval;
  
+ 	/* Do not load intel_idle at all for now if idle= is passed */
+@@ -2870,6 +2877,7 @@ static int __init intel_idle_init(void)
+ 	pr_debug("MWAIT substates: 0x%x\n", mwait_substates);
+ 
+ 	icpu = (const struct idle_cpu *)id->driver_data;
++	defer_wbinvd = icpu && !icpu->no_defer_mwait_wbinvd;
+ 	if (icpu && ignore_native()) {
+ 		pr_debug("ignoring native CPU idle states\n");
+ 		icpu = NULL;
+@@ -2925,6 +2933,8 @@ static int __init intel_idle_init(void)
+ 	pr_debug("Local APIC timer is reliable in %s\n",
+ 		 boot_cpu_has(X86_FEATURE_ARAT) ? "all C-states" : "C1");
+ 
++	if (defer_wbinvd)
++		smp_mwait_wbinvd_init();
+ 	arch_cpu_rescan_dead_smt_siblings();
+ 
+ 	return 0;
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
