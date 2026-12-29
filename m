@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798561168;
-	b=UDaJlKR4tIVFb1gmYR7jU+tfInWMKE7bjZd4ybaLz72hVBoTlezQmfOy/eONqbqpNYED
-	 oovFnUDaSlAbOHoaY8csAtT/ZxMYTJHCyPE2Mhh9E8TZANo3LFKin4w5J2fjImZr11Aal
-	 PkqDwBgDko+DFz6fcRpdPuLBMKGcvQdGJjAe0p9qcpbbnbd7bDrc2ujM3GmUrrgocNd2p
-	 chDD2o6nTJFVHJAxt7UV0pT9w/XCpTqFxgWAHhEVhdmXj+wTV1OJeQdVZoCENMl1uoNjc
-	 kU56js89GY+pTW0xO8GSEvzGK6fv6igdCM4rfPn3DN5ptRfjDF8P7vF8VTgY7EDsazQ==
+	t=1798561169;
+	b=E9P5og04zGAVmRwg5we89yEWD9/XoBdpRzQ4Ht0SeRK1llXBm0oJht/WuKQhsl36rJ2n
+	 q4KSe54ftYH2yPmpB1ZRpCg2iuovkp/1D7FxDw63xITiXrlRQkFOErKt0cRrW52vtT52l
+	 U6f5txDmIUViCLx8Rtjg6vNqZHltut/nksSFnxFdxnUAuKqpOiupxOPg8iTWnwCLLO18U
+	 gtkd6Btn5ZIPhRNJPU/YjeJiT0LQMx/onf8LCXUt3PO6pr/X8X1QGmUJUuNe4+HapzgAh
+	 58QghMdxJVAvZAFwB7FWY3ysxikky6jlhhgC8dIM6g+2VjMLXr0zkDZZ7mqB9CruT+g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561168;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561169;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kjxpf+rOXmacyPbBbhSAHLbB6CaPq8kIkKOqBtTrTEo=;
-	b=I/+VYrk3RLXT84xqGyXsJt172SEZxH4NMMdSsZpW29Rm6l0p+8a8UmaJjHkSTCmapIgP
-	 9FwG7NJw4GftDLWhWxvvxzcqx2BWbFXzscTLa2soYIpVF7WjkVPmtrHh+4vy8nE8SlGSW
-	 b2Ir5fdhwqZN5QJPYaQYLE83Kh5f6FTCZVF2aXoQ85D0MTwrgV6Wc2bkt3Do3aAd8FzMP
-	 2fOOrLK5xx2emYN1B2kCM4Jtay7M5ZHDYV+jDmTyTujHmoMQK1IQH+2RAhvO9c3LffKQ2
-	 A3sumJQO9tuyV+J9pW7nJWpO7xy/DdNZEnVWLstzVbnrwGwydF/v/savkpX14+zNCGg==
+	bh=8QWufRMkmrYz7FE6yRISM7gblhfMxkGri4zrzDQXksc=;
+	b=qFQKxQ0/AVmH7RCR7AfaUQ1a7KYod7Qy2Eto8xUl67dZhNRynkMAKfeQua47clJUgR6a
+	 Dp7+fd9lashKIb6lepGo4lni1GxqcQU++rsDt8BhfV1mzF0lQhyGjJHyiHmpJWFT3u7w5
+	 JCkCRj8l8r5mWIxRsDK5zn4bM3eB7QZ8q6MhyAqNMkitcmSf/PzIfajXMnGOKcyOWVwj9
+	 lpSPFKQ5yJWGGPTptnIJ0KA6ikUEf12vn/yVhbBKSLxvrlF866icSFfc3cKOddwevg7mX
+	 3u5Z/Tdof+54hESkwlGIwtH++EAfK01U5CqNSpG6bPl2GBodrjrQXuEfcGykCN0Edjw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LnAwr6rH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSRWr2tz;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C775B60707C6;
-	Tue, 29 Dec 2026 16:19:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5FE160707D8;
+	Tue, 29 Dec 2026 16:19:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LnAwr6rH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSRWr2tz
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798561168;
-	b=Cs6CD/+IvNkk6vPTtojltI0Virb01DMwnf/0Yoji8gk00UeELrug2W8B3ZGprOY73FuU
-	 eZr1CBBKzAw/oQPlzZziKEMObczI4EkhByeNZOqFfMVzNrQU0BcAOCasdwFK9JOmfLmWf
-	 sYtG8cYJ8Nmhc/DWC5ctLYag9PPirD1vego2ctWuhsjJVzwB0Oe1AFHBIvj8rI3Iyms2M
-	 /IaH46bemK5h5U4fskZf+Pog9jxzly0Tz4RbNXMAfFu/u6iz7Ovwp+Xbi6QfG8O15FUYa
-	 4AECo2wsox97LgqQg48/lvLzwiteWmV1Y/PJu3KruWHSZaFCzv8lyLw0i7XsE6dUwSQ==
+	t=1798561169;
+	b=iu9WqudTDE/nzl8MtMsJ8MeWGgrMANp1cwhGEuZofH3vH/UTCOWDwc/Fj2r59J/qcjvg
+	 OBsKP59z7B4VvhHP66ttk66/E+rCWPGw1eQnkrcM3G+RIaNOZS1eflGpRfdtK9OrbYnBb
+	 X+McOXw4y4q7S7+Le3y6SR0pmwsHHy4CQgQm+E8AelUgn+rIBNWv7U6JoteeVUbB7RfCs
+	 7h6YzeClVdfgNbkvF9r/QLsNSAR9/nve3kPJxFoYjMhKiBPt/X6e89Pe/VpGM8CUD3TIH
+	 4VT5ahwdwleFSxRQiVAlpoYQOLf2sEOptNfaP3lgkTSfENsHtO3OlOSM9TEHfYJULrQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798561168;
+	c=relaxed/relaxed; t=1798561169;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kjxpf+rOXmacyPbBbhSAHLbB6CaPq8kIkKOqBtTrTEo=;
-	b=A93VAgtIBoX6DUNiT24eX0gNda9yM0V1xVIVRWOkNKj9whG7TmuXf9P0kmp+Xqki5clG
-	 VBrWxyr7r7Fez+xV85l525tpuCKBclq2Zxal1UAeWULqVsArHzc7tvJYsJkaXjML/gzXr
-	 O53LisY1pvBXvrJNarB0zad8YlbeEzWWU+JTuOIjF+vLaeShp76NL12trlMzm86X3Ogb7
-	 ok+cWlxBP52gMQ/ck2aEymEallVZinPlnJFG6Id/jGSQSQC0PNyR+NpOrokB8qG2ywj78
-	 n709oVZMT52o92YD2rJWpic54HP2MztaxWiaQ5MFZrYdT9cyhHSFYRaYoJwhpkULKMw==
+	bh=8QWufRMkmrYz7FE6yRISM7gblhfMxkGri4zrzDQXksc=;
+	b=EfGhwj53HdwjBnOeUpB4AyVF45LExtJOHkqz6/3JR/nFv+DaEOCIvJ7BUmoAsj/SQXD1
+	 sv/ylq6+C90KD5Ne5TtqM9etIh76ViL1P+JdCUcOxrOdB3wzEs7xpi2nMAub6IFefqbTr
+	 Wbj4f+jnjvc+1TWXUw3pU5uYcMAX32+cSvA9T95i4/toGoeDZYIk0fJof3tSxpghKqb8t
+	 C5QKcxzY5k8BoOYAYN2WZUp/9t736JeNpqp0jPKeAGm0xDM49DGNDYSqLdrMR8ojd8n4Q
+	 3lmitjN1yMtqMfOVGxyCCGuYMCJQ4BHI89LpXTn95kOltMNae/qUzkn2B+FuGOJSL4A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 58DF91F00AEF;
+	by smtp.kernel.org (Postfix) with ESMTPS id EE65A1F00AF6;
 	Tue, 29 Dec 2026 16:19:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798561168;
-	bh=kjxpf+rOXmacyPbBbhSAHLbB6CaPq8kIkKOqBtTrTEo=;
+	s=k20260515; t=1798561169;
+	bh=8QWufRMkmrYz7FE6yRISM7gblhfMxkGri4zrzDQXksc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=LnAwr6rHDOukqpSH6Xfz+zWuWLlWKhW9V6ROUXRo6IvLukc8WcQOdZR6ZhAqm1Wat
-	 8uzyHhevGIyMF6Ykcm4xCLbCZ45c9d9HnWa0VJGu7eooQROJh8hVRqORKQ69JaM93y
-	 sdYj7w28eLdvwgyPh4pRttk1xtY65Nf5YVbVSiYOgRiHotTzbZdBN+l7eKXAxkiEM6
-	 8LlI80OavkN5kAFXl9q/4zI4r1akL+wHSEhr8gNPKYB/gU3slW5m114PIkyPftcfYH
-	 A0mfvTohphlGIQBE9vIHwByNFMLzsqAH2Yzyoe97DwpzUclHFzxEOz7iTFyAWN7s+H
-	 OaLapNOHch/eA==
+	b=bSRWr2tzCMb9RqJoq/wWiz5nIwJfZRqf/cZIZX6qAGsfBAKie8U1arYTXr1PrlzMl
+	 ZethF2oJQNSfmPTMzLldND7a3kQcr6aWVR6JItB9ZJvB8F9METOa1SgUbHShOeePSo
+	 qkbaiMTmtlXn5UMHGmTlCmRSshB77fa9G4lm1I0UQl4rDsxw+XfI/ZGL6RfHzv748c
+	 BQUXChbvcogF4A/4QH5f1FqUZ9zT9dyv5GFraxVUwiXyMMEK8YxVSCUJwKvgbANPMS
+	 kITPP4O/7p+z758ybM03DVjZT+pvI02kNbu21Tvi/AwBaUQC9MZUWvi/iLRNZT4RQU
+	 R8CBfjKKTNNDQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6975C5877D;
-	Tue, 29 Dec 2026 16:19:15 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4FFFA58788;
+	Tue, 29 Dec 2026 16:19:16 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Tue, 29 Dec 2026 18:17:07 +0200
-Subject: [PATCH RFC v2 11/55] driver core: platform: Do not report an OF
- modalias for configuration nodes
+Date: Tue, 29 Dec 2026 18:17:10 +0200
+Subject: [PATCH RFC v2 14/55] nvmem: core: Add a way to get the device and
+ the offset of a cell
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-b4-spmi-pmic-flat-v2-11-93df25316059@oss.qualcomm.com>
+Message-Id: <20261229-b4-spmi-pmic-flat-v2-14-93df25316059@oss.qualcomm.com>
 References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -122,16 +122,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3515;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3447;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=lGWd+K0kNftLbaPte85672/9/bQAnPmARQ2NqEOZ2gw=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM90t4FHmqBPb+49k+tbnsDN4oUf7v3PJZLq/A
- WeywdXxP4mJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdLQAKCRCLPIo+Aiko
- 1Rk1B/9izN5IJX9eyflRFQniNYzkkQFScsvKEumJgNZTOS71oZRKc/+3K/0Q0jMgvqVTcuz18mS
- dDXbdOtz+gSNPI/b/M4hMbrCFN3IKyDMvqXr9YSTNmQMZVIV1NQaGjeAII9JmwV6yHyu+daBVAe
- xwHOw9/1u1KcEJZ+1qDmZbQCyRB+8+3RySM2xx5nDl4t1TFLfEzx8lQ33e6T1DnjBULUmKQ7UI+
- ssUoq+Vzvmx6WieWfroU0ID460q46bAPuLkxL6EmIuasAJ4hVvkSWC/fq9+uXzHW+DlgiuMtWM4
- AdrmZ3kncpO0w70kxmOjOI0Yerf5+Ua5fUAT93L9OCfXPPAK
+ bh=ZmZGeY6y23ffNbvFvPC5HiHk4U8NqDlnETGom1qoB8k=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM90yZePxwVCSweHtBG8aI1m0/EOJdkSKfsBVB
+ rv2jNm3pO+JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdMgAKCRCLPIo+Aiko
+ 1QXmB/oDmrzLYAuhdOAI8L4RAMrEWUyBqof8DI1cgW3r0Xosz/7al9B6nr020uzuPfs8bHUCuwB
+ SegVeVfUuQWMK6X5nz34tsg1TT93EeiPhZ+yrEnSfdMhV88Gb3dVHA2O9nGMWAAiPQazKnw5+R8
+ PG+t07aumzencnOLwGcwB3XTRI7Ju47onVlhZbb7eZm+LSyPNOcrRFYeKckCZQAH4mSfc3GJWoH
+ 12AGTAP3rP1RhgG5lkl2g+gCMsKpsJlJDXvaoKAWnJEpvAXz4iOB9Ue49l6sd3s08y6lsLbMY5G
+ FabbqZ2lgqUJlqimdLoDCaWJ+LAaNKbjTsS74Trt6LvPQcn4
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -142,91 +142,94 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-Modules are not loaded automatically for platform devices which are
-created by the parent driver, but use a device tree subnode without a
-compatible for their configuration. For example, the Qualcomm SPMI PMIC
-driver is going to create the ADC, RTC, PWM and Type-C devices in this
-way. If their drivers are built as modules, udev never loads them and the
-devices stay unbound.
+A cell can only be written as a whole. This doesn't work for the cells
+which are shared with the hardware or the firmware: updating a single byte
+requires rewriting all other bytes, overwriting the changes made by the
+other side in the meantime. For example, the Qualcomm LPG driver uses a
+block of the PMIC memory, which also contains the counters updated by the
+PMIC.
 
-Such devices are matched by the platform device ID, so they need the
-"platform:<name>" modalias. However, platform_uevent() and modalias_show()
-report it only if the OF code returns -ENODEV, which it doesn't do for a
-device with its own of_node. Without a compatible the resulting modalias
-consists only of the node name and an empty type, "of:NadcT(null)", which
-no module can match.
+The functions reading and writing a part of the NVMEM device already exist,
+but the consumer of a cell has no way to use them, since it knows neither
+the device nor the location of the cell.
 
-Skip the OF modalias for the devices registered by
-platform_device_register_full() with a node which has neither compatible
-nor device_type. The check can't be done in the OF code for all devices:
-the devices created by the OF code itself from such nodes, like the AMBA
-devices on SPARC LEON, are matched by the node name, and other buses
-return the OF modalias without a fallback.
+Add a function returning both of them.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/base/platform.c         | 19 +++++++++++++------
- include/linux/platform_device.h |  3 +++
- 2 files changed, 16 insertions(+), 6 deletions(-)
+ drivers/nvmem/core.c           | 31 +++++++++++++++++++++++++++++++
+ include/linux/nvmem-consumer.h |  9 +++++++++
+ 2 files changed, 40 insertions(+)
 
-diff --git a/drivers/base/platform.c b/drivers/base/platform.c
-index 8096b1e6cf29..7e78defd94f4 100644
---- a/drivers/base/platform.c
-+++ b/drivers/base/platform.c
-@@ -961,6 +961,9 @@ struct platform_device *platform_device_register_full(const struct platform_devi
- 	pdev->dev.parent = pdevinfo->parent;
- 	device_set_node(&pdev->dev, fwnode_handle_get(pdevinfo->fwnode));
- 	dev_assign_of_node_reused(&pdev->dev, pdevinfo->of_node_reused);
-+	pdev->of_node_config = is_of_node(pdevinfo->fwnode) &&
-+			       !of_property_present(to_of_node(pdevinfo->fwnode), "compatible") &&
-+			       !of_node_get_device_type(to_of_node(pdevinfo->fwnode));
+diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
+index 0da4c509ad40..373fbb0078b9 100644
+--- a/drivers/nvmem/core.c
++++ b/drivers/nvmem/core.c
+@@ -2283,6 +2283,37 @@ size_t nvmem_dev_size(struct nvmem_device *nvmem)
+ }
+ EXPORT_SYMBOL_GPL(nvmem_dev_size);
  
- 	if (pdevinfo->dma_mask) {
- 		pdev->platform_dma_mask = pdevinfo->dma_mask;
-@@ -1425,9 +1428,11 @@ static ssize_t modalias_show(struct device *dev,
- 	struct platform_device *pdev = to_platform_device(dev);
- 	int len;
- 
--	len = of_device_modalias(dev, buf, PAGE_SIZE);
--	if (len != -ENODEV)
--		return len;
-+	if (!pdev->of_node_config) {
-+		len = of_device_modalias(dev, buf, PAGE_SIZE);
-+		if (len != -ENODEV)
-+			return len;
-+	}
- 
- 	len = acpi_device_modalias(dev, buf, PAGE_SIZE - 1);
- 	if (len != -ENODEV)
-@@ -1513,9 +1518,11 @@ static int platform_uevent(const struct device *dev, struct kobj_uevent_env *env
- 	int rc;
- 
- 	/* Some devices have extra OF data and an OF-style MODALIAS */
--	rc = of_device_uevent_modalias(dev, env);
--	if (rc != -ENODEV)
--		return rc;
-+	if (!pdev->of_node_config) {
-+		rc = of_device_uevent_modalias(dev, env);
-+		if (rc != -ENODEV)
-+			return rc;
-+	}
- 
- 	rc = acpi_device_uevent_modalias(dev, env);
- 	if (rc != -ENODEV)
-diff --git a/include/linux/platform_device.h b/include/linux/platform_device.h
-index 426148768b38..36854c42b9ce 100644
---- a/include/linux/platform_device.h
-+++ b/include/linux/platform_device.h
-@@ -34,6 +34,9 @@ struct platform_device {
- 
- 	const struct platform_device_id	*id_entry;
- 
-+	/* The OF node only configures the device and can't be used to match it */
-+	bool		of_node_config;
++/**
++ * nvmem_cell_device() - Get the nvmem device and the location of a given cell.
++ *
++ * @cell: nvmem cell.
++ * @offset: returned offset of the cell in the nvmem device.
++ * @bytes: returned size of the cell.
++ *
++ * The device can be used with nvmem_device_read() and nvmem_device_write() to
++ * access a part of the cell. The caller has to keep these accesses within the
++ * cell. The device is valid until the cell is put.
++ *
++ * Only cells consisting of whole bytes and not processed by the provider can
++ * be accessed in this way.
++ *
++ * Return: nvmem device containing the cell or an ERR_PTR() on error.
++ */
++struct nvmem_device *nvmem_cell_device(struct nvmem_cell *cell, unsigned int *offset,
++				       size_t *bytes)
++{
++	struct nvmem_cell_entry *entry = cell->entry;
 +
- 	/* MFD cell pointer */
- 	struct mfd_cell *mfd_cell;
++	if (entry->bit_offset || entry->nbits || entry->read_post_process)
++		return ERR_PTR(-EINVAL);
++
++	*offset = entry->offset;
++	*bytes = entry->bytes;
++
++	return entry->nvmem;
++}
++EXPORT_SYMBOL_GPL(nvmem_cell_device);
++
+ static int __init nvmem_init(void)
+ {
+ 	int ret;
+diff --git a/include/linux/nvmem-consumer.h b/include/linux/nvmem-consumer.h
+index 5315bd862f5f..1bfbe602e33f 100644
+--- a/include/linux/nvmem-consumer.h
++++ b/include/linux/nvmem-consumer.h
+@@ -57,6 +57,8 @@ void nvmem_cell_put(struct nvmem_cell *cell);
+ void devm_nvmem_cell_put(struct device *dev, struct nvmem_cell *cell);
+ void *nvmem_cell_read(struct nvmem_cell *cell, size_t *len);
+ int nvmem_cell_write(struct nvmem_cell *cell, void *buf, size_t len);
++struct nvmem_device *nvmem_cell_device(struct nvmem_cell *cell, unsigned int *offset,
++				       size_t *bytes);
+ int nvmem_cell_read_u8(struct device *dev, const char *cell_id, u8 *val);
+ int nvmem_cell_read_u16(struct device *dev, const char *cell_id, u16 *val);
+ int nvmem_cell_read_u32(struct device *dev, const char *cell_id, u32 *val);
+@@ -129,6 +131,13 @@ static inline int nvmem_cell_write(struct nvmem_cell *cell,
+ 	return -EOPNOTSUPP;
+ }
  
++static inline struct nvmem_device *nvmem_cell_device(struct nvmem_cell *cell,
++						     unsigned int *offset,
++						     size_t *bytes)
++{
++	return ERR_PTR(-EOPNOTSUPP);
++}
++
+ static inline int nvmem_cell_read_u8(struct device *dev,
+ 				     const char *cell_id, u8 *val)
+ {
 
 -- 
 2.47.3
