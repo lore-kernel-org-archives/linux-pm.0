@@ -1,112 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798539742;
-	b=ChyMK951B0Qh8CbvtRXGNQ8mdePA6VuufjYNhAygznpihtMGnGbJSSLjjZ9ecvBjdjZQ
-	 GV0UHIKdL02PLM7L1iAbPF2yV3sEiDzGflKu164Q4NJMndB0BQDDvmflhCn9OWs43cFQ8
-	 YVuCsqM0QBI8ueXbRtPG0imx1obeoCr7L+F8v1QUNCgSPO+4pPbpLVIzZx7RO4+tIVMl5
-	 VWZP8caOktwi757Q9AiGQuRYCGClbNL5tUHcM7EOT+PF2g5RsSjIM4EhOLeArfAUnJAdE
-	 gGGCO5rN8BNuPRX0EdIuh1DA+CpqXaOrEZGRKuy1cqy3P6QKVvksCGD56X4k3dUTWkA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798539742;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=96g+ZihEPEvQcrT1RBZq4bFBYfk7D/8MpO5iS2mW4wY=;
-	b=3rNOHQULxIY0ZCoVZKZRS1AQyyqaweoOh197+cs0HR+U8Z3tHfHvEGd+Ftv/HLn61RW9
-	 10+I1xrXepVhrvNbkM58xCPjGck9y/hW1qw9qyM0hL9bhtBeZ3iAI7vHtUhSZP5eHp8O4
-	 hiUhslQ9kxcUUUx7p7FHjQFWwtv/Crj5xO5hrAZjVt3+5LFtaogbV0fnx8ERRlS6eqE35
-	 tMcQ+ov86cgLa0w2VnoaHs0QPu3tZ4ROJ1pKSNXnAKrpvICJU1y6sjuiCwXJOLnuzF+CV
-	 w3MAapoD65ExNsc6N8lE8zG3R1J9sNguYBTZNZT4dvYqLIbk/JXV9mdsbn4kdfDnPaQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dMvgWPW7;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HQUgZGKA;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798541691;
+	b=b/oYanm2aqPkUIU6bf3ouZU+9wawRpkZRI8/IVpkgjjlpqiyupVfGg2BjJhNRhgasiNo
+	 785ePCPq4wXv9WAN+YoS/pkvM9AF0KlFn1FyI/xhMo2bbwYiiH/isqkKknVxtSCZFG1xS
+	 R1r7xfijCWPCUcMMoNwlxccDh6Wk2F7wRtajaiOyqgbmnhee0Le6HJk6u8jwUzsZH2VaW
+	 8BTFlDoxM574C6S07vXGew/sN6EuuFR8o2J1CQm1J8LaSr4JCj2lr+dFpUNw50EBJej1L
+	 CDFBzR3n8VwjTipJ0B3Kf3VvGEkkarUlOVydOHnqP9rGJVItLyRGtR+2Vko8CMtMKJg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798541691;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=CnCVq+OwTGqeGNTqQCgIcGoUCNTTjaNcUEr55NqzF3Y=;
+	b=4A7NjkIpCGrw8nQ47URIbDsO2/gMItHbUzStJk2TB9i51CZ8jmtqiiOclGZu51tnUrNM
+	 qUx7D4Z+UBsBt0afaMfuHV2teJRREK2OYuYybnQyWmnpXXfliIVnjABaTyPVDvndouhwh
+	 yJNZn8oc0pQC8CgmVbf5vFg7+6DJ7a/cnMAw5YZMwLoxUw/YL/i9MpRoMviD+BsHWqwnI
+	 xow3FaI78fUl7E2VMjCAdPwY9kMdo57y8SZh6BpGZExlFbY+4SMEwWeS6lkkfKMMlB58M
+	 9j19mMs9uTHIqDLtf8vugMIaMCrPb/to4uOCtuytHpXI1zo07zs4sUyiv9XNI2ZX1qg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsklCQ2g;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B52D1606A31F;
+	Tue, 29 Dec 2026 10:54:51 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsklCQ2g
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798541691;
+	b=jInSEkTXDEVFL8Pry5D5TEOrucnrWiOEQRfMk24GLe/eSfEV74fvOE8FdlmYJmutJwGX
+	 OnK/lj5j+lfk+VR7IaAznXpE7oYHeSzlQliS7Idb1ZnjP4nRYjIa4BYb4cNEJf0goqi/1
+	 QMWZT5yim4VoMSDNjWuWIYv1PDd4/jBu4Vl0EMYzl9RBR0ZQnSMUczZJ5jOGjK7UvCGAA
+	 ZbAUbDMt42wSggDY8xhP2x4dCwAp3TI0H3F79YEjFGsVR9jv5e66GIq3zGdYgw/T2P5N+
+	 x2U9ksU5oQ0WvIkbEy8k3WC+D1nZ09pDmdeCa7jvjrq4+RuowGwba7xRwCe7AwyFrOA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798541691;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=CnCVq+OwTGqeGNTqQCgIcGoUCNTTjaNcUEr55NqzF3Y=;
+	b=DdU2sYdERUFHBJ5gDqn3KUuc6A+3cwxbszp/4mx1WWvbKPfK1HtKRMZp8jaBoIcDLuab
+	 BN0xqrxKQUDCQWIu9bnZ1oj/XJS3uXkaKqa80PRlAiRqB7hgRkSeDZZ/IvyBIC/0ZfnBj
+	 BxOlbBpuFllid79XYa2+5iTX6MqHnd2AORtNNAPawJdT1xEub0AR1RA1oy/McQVdSN/Re
+	 zw1uINVpCw41zTCTSVPlCJSINE1CzeNdaxkPWpXUrLhJ8gF4o2WmsCxX8NDCTy2/tPwbW
+	 uJhnw1/23yJGh4EdAG0rFP9ukKLEnUcKHK0faQMLx8O7nCU5gsTFsCzYigpcJ9gwHsw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF111606A31F
-	for <linux-pm@vger.kernel.org>; Tue, 29 Dec 2026 10:22:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF111606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dMvgWPW7;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HQUgZGKA
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BT7lGOA2406288
-	for <linux-pm@vger.kernel.org>; Tue, 29 Dec 2026 10:22:21 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	96g+ZihEPEvQcrT1RBZq4bFBYfk7D/8MpO5iS2mW4wY=; b=dMvgWPW7jtXhug6n
-	hINneKD4uiQSNm2Q2Tx0OWuqQtAkUDNqIw5xHTVA/CuunaUq3hrZalzAqFCn5Gnx
-	cPBo6BcwxgksXyZecR+dRoskr7/MkIVOv53nscZ/E1A0s3bdgPNicuHvkoArn/Xc
-	6joxFXM+f97otUUBeRsVrBgwPBXCU+tqTBZKi6XyGwLjfS81UVsbMa1AGfJhrCSQ
-	u6UtL6YvqfugHFgb+dlIf+hg7VMwkvbELsUN+st5b77HVZmpz0SufXx/HonPLnF+
-	jIVgmOVlPW/Jf+7q3NkDc1mOFELNWEzK93oXOrhEBa5G8yxqfKTjwClBoOziR1uS
-	N3KijA==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juy4qj07a-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Tue, 29 Dec 2026 10:22:20 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f1426c0ee8so89002755ad.2
-        for <linux-pm@vger.kernel.org>; Tue, 29 Dec 2026 02:22:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798539740; x=1799144540; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=96g+ZihEPEvQcrT1RBZq4bFBYfk7D/8MpO5iS2mW4wY=;
-        b=HQUgZGKAqBt+62xKU0ajVhJlcq+Isqe7aMp9l5mTPZ9du/nPre0p9eOdz1xfW3Yjvj
-         rHFjlwreuCQAfuM8/PS2fbULnMzOS3thdJZ3Gb4OR1S/UfdYbPttm1uxlOK2iH2DCfZM
-         2d/oRz6sQsDBTSaUhZyoCNEPpHRhVTMLzYnCDXppb5Z3Tw3HC1VhxrPPALLoR518PPLG
-         YQVXSGTFqh/FN1bu68JhWRs4kT0M399URqvFye1qX4xZJvU6+UhQbUlvIlmv22dCf+I8
-         bZUmY79PH2g0yKn3Xa1Y6PUkb5zNUTvXf3rZga/IE2NdtXqAbw4G43aJCjo3YAeY6ltB
-         IlKQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798539740; x=1799144540;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=96g+ZihEPEvQcrT1RBZq4bFBYfk7D/8MpO5iS2mW4wY=;
-        b=2uvR1K+7ajtbboKEeBlpdHtKs52CTx3Xfwpi5CqOFBBFAzSeKLhoJSMctK9aCPMV2M
-         sjydgbUS4lTGKGAk1R8OSb1rVvhfRB02mtpGCSnplLxypoVRm8tcs4rwcTAcxqAbfx7n
-         /2izO9Di6NVFXPHSa7U52pSdQWk101G1TkS4sA7FnOAC5E0Qes3NduBkHRoDeiIlmcUE
-         HKOlkqT+yHQtviJKzMdMgt5c3FJLar08r6ZGltaik4M1lnnX4BL9Ovi7BjOmsebA6Pzq
-         O38aBRPsijIJEZQghvVDk/a5zTZd3kW/AoHYh0ENqogP9LwOHFmmqzSc8NXW11aMvEvY
-         WI0g==
-X-Forwarded-Encrypted: i=1; AL+hErG4sTImKdEsaqG1yaTrZ4/HljHRLLW6xk3ce4+Z6iprcZz3UV5kurRsx67s1Wfurpy2RBcKd7BOww==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGrA9lRnvBp0589s/RygTDiL8mABGsO1pv+hjyM5MQ+uGebNzv7
-	Y98pO6xpBxX1kkBpBoM9xgmrd7NUskacutlwTwHjGrzFMUKVTJDbdVo8T9ZFG7bQHdBfsNcILvK
-	lyN7wp+ZlK7Kbq1ffKTw2SJZBGkUdADadXMQRA4TYjRLLA0fmG5PFsNsgyYIr1g==
-X-Gm-Gg: AZFdTZdPznNP4yWQFa6Mzs9ed3Dfumnr9M2Wgj2EULY7I079Mk3l5zc2AdN+kB3L4wk
-	GHgeYcvwRFZ70ERFYurUjE3wFEnUjdEIGt7IjrOhhWdy40/aVuFN5Oz65t0gS7+lUn4mns/QQFW
-	kCqFbUxM+Wog8SUGwqY6WIKvE/akMm2QuCm0ObmPd9YRu68HYYJEMVnWwx/RVZeXI8a6MIphPTN
-	8v8OsPcZJOJuaQxI/ULWCet9N2mkFiEjzhmeejePjs/N4xiuH7fLXJo1ng57hUIRfwxIRNJBry5
-	Qi8LLSMRdRq+YNomRl+P8H8QlwMTNQwwEJBMZUO3VCaD6p/JvOEwPxJl4+E6HsDYuDVOnHDDrE7
-	nodEKIjssUF/IQDqhzgdweowjEtXKQKGHDzWNoefjRaEtQea3tRCpq6eA25TCZJPL4nvPFor4pE
-	mgZwOoPo6xHywQBw==
-X-Received: by 2002:a17:902:cf04:b0:2f7:23a1:d68b with SMTP id d9443c01a7336-2f7721473a7mr186518985ad.36.1798539740271;
-        Tue, 29 Dec 2026 02:22:20 -0800 (PST)
-X-Received: by 2002:a17:902:cf04:b0:2f7:23a1:d68b with SMTP id d9443c01a7336-2f7721473a7mr186518665ad.36.1798539739741;
-        Tue, 29 Dec 2026 02:22:19 -0800 (PST)
-Received: from [10.239.133.197] ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7457db1b6sm172633015ad.74.2026.12.29.02.22.15
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 02:22:19 -0800 (PST)
-Message-ID: <da9360b5-94d7-45e8-9188-64a76db09dbf@oss.qualcomm.com>
-Date: Tue, 29 Dec 2026 18:22:13 +0800
+	by smtp.kernel.org (Postfix) with ESMTPS id BBBE41F000DC;
+	Tue, 29 Dec 2026 10:54:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798541691;
+	bh=CnCVq+OwTGqeGNTqQCgIcGoUCNTTjaNcUEr55NqzF3Y=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=QsklCQ2g3JdeC/KFla+jS6zFTkRaRPYqG9sLe2tfmD9eNkBcRVo6N4hv7xGGy0kGm
+	 MUm7EgekdncK6+yacVDNtUK8n7lDJbnKYOzqrmVv2UsaZfvCP4lkXrHtycBg4m7mrA
+	 kHWzhAMwpPZ0hQdiCCgJeKzE1i3duUGgm7YQ74bv2AAmqwFTi1JmROZBRjLAlyexYB
+	 UeM9HdXlsmZwdgWu0SG1nsDRZR2MmbTVPiIaGazlEQL4Unv8kaooWNTWYPut4EpRFW
+	 JXvop1d1PsMdEiGa8O8fwbA+8mPMpzYDmzLwtJyffUWtIaeK54Ch6F1egjQAEPFkWX
+	 MrbVoQ9dgNQHA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 174F658604;
+	Tue, 29 Dec 2026 10:54:50 +0000 (UTC)
+From: Alexandre Rapaille via B4 Relay <devnull+arapaille.atlr-engineering.com@kernel.org>
+Date: Tue, 29 Dec 2026 11:54:53 +0100
+Subject: [PATCH] interconnect: qcom: msm8974: Don't send RPM votes that are
+ refused
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -116,128 +83,208 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 03/14] cpufreq: qcom-cpufreq-hw: report the GPLL0 row at
- its real frequency
-To: dmitry.baryshkov@oss.qualcomm.com,
-        "Rafael J. Wysocki"
- <rafael@kernel.org>,
-        Viresh Kumar <viresh.kumar@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
-        devicetree@vger.kernel.org,
-        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-References: <20261223-qcom-cpufreq-hw-fixes-v1-0-5ac11efbcc23@oss.qualcomm.com>
- <20261223-qcom-cpufreq-hw-fixes-v1-3-5ac11efbcc23@oss.qualcomm.com>
-Content-Language: en-US
-From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-In-Reply-To: <20261223-qcom-cpufreq-hw-fixes-v1-3-5ac11efbcc23@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-msm8974-icc-ap-owned-v1-1-d28ed9935973@atlr-engineering.com>
+X-B4-Tracking: v=1; b=H4sIAHyRM2sC/y2N2w6CMBBEf4Xss5vQqlz8FeNDu11lTSiki0pC+
+ Hcp+ngmM2cWUE7CCpdigcRvURniBuZQAHUuPhglbAy2tJWxtsFe+6atTyhE6EYcPpED+rKuzJn
+ aEI4OtumY+C7zrr3efqwv/2Sasis3vFNGn1ykLkc7Rp4n/B8ZWNcvtoWK650AAAA=
+X-Change-ID: 20261228-msm8974-icc-ap-owned-b07615c9dd3a
+To: Georgi Djakov <djakov@kernel.org>
+Cc: Brian Masney <bmasney@redhat.com>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ linux-pm@vger.kernel.org, 
+ Alexandre Rapaille <arapaille@atlr-engineering.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798541692; l=5840;
+ i=arapaille@atlr-engineering.com; s=20261118; h=from:subject:message-id;
+ bh=auTSQu2r0yVhPB8vr3t2IESnrxatd87feG1uh0wdIRg=;
+ b=z2mQkj+m7aNDDHkpRF+GLckiBk6Nfs5JLZUpM0pO8RYzJdo0T60OEmpSOXTxSz9ihvaX/bgD7
+ W1Qo+tzdXKqCGM7a1mXyM8IRMYcLsyQshAMdU7TCpMZPKLvqiNqI019
+X-Developer-Key: i=arapaille@atlr-engineering.com; a=ed25519;
+ pk=xskH/sIiNU/aZCeGeBB1TK/AuiG3MXlX0m2wMlbMl08=
+X-Endpoint-Received: by B4 Relay for
+ arapaille@atlr-engineering.com/20261118 with auth_id=1560
+X-Original-From: Alexandre Rapaille <arapaille@atlr-engineering.com>
+Reply-To: arapaille@atlr-engineering.com
 Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=Sq8Fe/O0 c=1 sm=1 tr=0 ts=6b3389dd cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=s7t3qvDkPU8MqVS-dnIA:9 a=QEXdDO2ut3YA:10
- a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-ORIG-GUID: cpE_zK0lLBWQIzh-cpmCF7QV-Kkqpa_L
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA0MSBTYWx0ZWRfX9kPIEnYe3WkV
- KJkts80/93NSRYTKeyJH1t9n32RRQhcm5P87TgIxl8zWzj8RQ9gvlLsIeIJXFd/FtI9c51nSv9c
- rjKnUIxTC31jUBN+zwton+OGIBSZhzleH/W6n2C/tLQtSRKmtzXqw/vM+h7VdjRJ2ILpHVgRNZ1
- 5uBFIDH1QVz+XFtMiHbbXlExs0QehzdrxnB1kQI/cW4J3wIp1pvH55qPinxRoq1UFPrTX8jSYnA
- xqIWPoHWd4EHHz/kpMio6iQ8eNb3CgAG/uEZnSLX4E+pSY7NdHPzBDaaXGFk2ZJt31CUci/Utwz
- IijjZ7gQMoD7PSuSA7mN8VWmZAJ5YDkPqRWKI6dh3B9Nukd69iGwlz3DF+x6ajnKCxoMmOAhkaH
- hgrX3OaTPhu4dY94v0MayhzhdgsQA7ZW8EjVT1D6/MYpW9QGvuLAVYLeyDQ8bEto3atFWGVtRCF
- cLFsOWobFDqZDb3Ha5A==
-X-Proofpoint-GUID: cpE_zK0lLBWQIzh-cpmCF7QV-Kkqpa_L
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA0MSBTYWx0ZWRfX3QeCZd/5sNSZ
- 3koLzhCyAAJBhStXPPWdee/ouUU81Y7xlv55ExLyzcL4DCdWERayAkzvXO9qXSIURn0bsTQlNm8
- LyfO9gN9OL+mxhoTs9Qf8GZIdirWdBw=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-29_02,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 priorityscore=1501 bulkscore=0 suspectscore=0
- adultscore=0 clxscore=1015 phishscore=0 lowpriorityscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290041
 
-On 12/23/2026 8:18 AM, Dmitry Baryshkov via B4 Relay wrote:
-> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> 
-> The lowest LUT row of some clusters is sourced from GPLL0 rather than
-> the cluster PLL; the driver lists it at the GPLL0 rate, 300 MHz. The
-> hardware reports the row's L value (15) in the domain state register,
-> which the driver converts to 288 MHz. With the cluster at 300 MHz,
-> cpuinfo_cur_freq reads 288000 on Qualcomm SM8250, SM8350 and SC7280, a
-> frequency missing from the table, and cpufreq considers itself out of
-> sync.
-> 
-> Remember the L value of the GPLL0 row while parsing the LUT and report
-> the GPLL0 rate when the hardware reports that L value.
-> 
-> Fixes: c72cf0cb1d77 ("cpufreq: qcom-hw: Fix the frequency returned by cpufreq_driver->get()")
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+From: Alexandre Rapaille <arapaille@atlr-engineering.com>
+
+The RPM of the Fairphone 2 refuses the bandwidth votes of some nodes.
+Each one logs an error, 20 lines with the GPU enabled:
+
+  qcom_icc_rpm_smd_send mas 6 error -6
+
+Most of them are programmed by the CPU downstream. Mark them as AP owned,
+so no vote is sent. The others are on the OCMEM path, drop their refused
+IDs.
+
+QoS is still not programmed.
+
+Signed-off-by: Alexandre Rapaille <arapaille@atlr-engineering.com>
+---
+Tested on two Fairphone 2 with next-20261218 and the GPU enabled locally,
+voting on every node that has a route. The errors are gone, the other
+votes and the bus clocks are the same, and the GPU still works.
+
+Nodes without a route are not tested, so I kept ignore_enxio. Other
+msm8974 phones are not tested either.
+
+The kernel also had [1], [2], [3], Dmitry's IOMMU series [4] and some
+debug code.
+
+Assisted by Claude to find the bug and write the fix.
+
+[1] https://lore.kernel.org/r/20261218-smem-msgram-device-v1-1-7866eb6a692d@atlr-engineering.com
+[2] https://lore.kernel.org/r/20261221-mmssnoc-s0-axi-v1-1-60d7b7c6b508@atlr-engineering.com
+[3] https://lore.kernel.org/r/20261221-msm8974-icc-pnoc-ddr-v1-1-d5e66e8d5c1c@atlr-engineering.com
+[4] https://lore.kernel.org/r/20261219-msm8974-iommu-upstream-v2-0-12882002dc07@oss.qualcomm.com
+---
+ drivers/interconnect/qcom/msm8974.c | 32 ++++++++++++++++++++++++++------
+ 1 file changed, 26 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/interconnect/qcom/msm8974.c b/drivers/interconnect/qcom/msm8974.c
+index c020c61126ca..6d576e58d93c 100644
+--- a/drivers/interconnect/qcom/msm8974.c
++++ b/drivers/interconnect/qcom/msm8974.c
+@@ -187,6 +187,8 @@ static struct qcom_icc_node mas_ampss_m0 = {
+ 	.buswidth = 8,
+ 	.mas_rpm_id = 0,
+ 	.slv_rpm_id = -1,
++	.qos.ap_owned = true,
++	.qos.qos_mode = NOC_QOS_MODE_INVALID,
+ };
+ 
+ static struct qcom_icc_node mas_ampss_m1 = {
+@@ -195,6 +197,8 @@ static struct qcom_icc_node mas_ampss_m1 = {
+ 	.buswidth = 8,
+ 	.mas_rpm_id = 0,
+ 	.slv_rpm_id = -1,
++	.qos.ap_owned = true,
++	.qos.qos_mode = NOC_QOS_MODE_INVALID,
+ };
+ 
+ static struct qcom_icc_node mas_mss_proc = {
+@@ -215,6 +219,8 @@ static struct qcom_icc_node bimc_to_mnoc = {
+ 	.buswidth = 8,
+ 	.mas_rpm_id = 2,
+ 	.slv_rpm_id = -1,
++	.qos.ap_owned = true,
++	.qos.qos_mode = NOC_QOS_MODE_INVALID,
+ 	.num_links = ARRAY_SIZE(bimc_to_mnoc_links),
+ 	.links = bimc_to_mnoc_links,
+ };
+@@ -623,6 +629,8 @@ static struct qcom_icc_node mas_graphics_3d = {
+ 	.buswidth = 16,
+ 	.mas_rpm_id = 6,
+ 	.slv_rpm_id = -1,
++	.qos.ap_owned = true,
++	.qos.qos_mode = NOC_QOS_MODE_INVALID,
+ 	.num_links = ARRAY_SIZE(mas_graphics_3d_links),
+ 	.links = mas_graphics_3d_links,
+ };
+@@ -637,6 +645,8 @@ static struct qcom_icc_node mas_jpeg = {
+ 	.buswidth = 16,
+ 	.mas_rpm_id = 7,
+ 	.slv_rpm_id = -1,
++	.qos.ap_owned = true,
++	.qos.qos_mode = NOC_QOS_MODE_INVALID,
+ 	.num_links = ARRAY_SIZE(mas_jpeg_links),
+ 	.links = mas_jpeg_links,
+ };
+@@ -651,6 +661,8 @@ static struct qcom_icc_node mas_mdp_port0 = {
+ 	.buswidth = 16,
+ 	.mas_rpm_id = 8,
+ 	.slv_rpm_id = -1,
++	.qos.ap_owned = true,
++	.qos.qos_mode = NOC_QOS_MODE_INVALID,
+ 	.num_links = ARRAY_SIZE(mas_mdp_port0_links),
+ 	.links = mas_mdp_port0_links,
+ };
+@@ -681,6 +693,8 @@ static struct qcom_icc_node mas_vfe = {
+ 	.buswidth = 16,
+ 	.mas_rpm_id = 11,
+ 	.slv_rpm_id = -1,
++	.qos.ap_owned = true,
++	.qos.qos_mode = NOC_QOS_MODE_INVALID,
+ 	.num_links = ARRAY_SIZE(mas_vfe_links),
+ 	.links = mas_vfe_links,
+ };
+@@ -703,6 +717,8 @@ static struct qcom_icc_node mnoc_to_bimc = {
+ 	.buswidth = 16,
+ 	.mas_rpm_id = -1,
+ 	.slv_rpm_id = 16,
++	.qos.ap_owned = true,
++	.qos.qos_mode = NOC_QOS_MODE_INVALID,
+ 	.num_links = ARRAY_SIZE(mnoc_to_bimc_links),
+ 	.links = mnoc_to_bimc_links,
+ };
+@@ -860,7 +876,7 @@ static struct qcom_icc_node ocmem_noc_to_ocmem_vnoc = {
+ 	.id = MSM8974_OCMEM_NOC_TO_OCMEM_VNOC,
+ 	.buswidth = 16,
+ 	.mas_rpm_id = 54,
+-	.slv_rpm_id = 78,
++	.slv_rpm_id = -1,
+ 	.num_links = ARRAY_SIZE(ocmem_noc_to_ocmem_vnoc_links),
+ 	.links = ocmem_noc_to_ocmem_vnoc_links,
+ };
+@@ -938,8 +954,8 @@ static struct qcom_icc_node ocmem_vnoc_to_onoc = {
+ 	.name = "ocmem_vnoc_to_onoc",
+ 	.id = MSM8974_OCMEM_VNOC_TO_OCMEM_NOC,
+ 	.buswidth = 16,
+-	.mas_rpm_id = 56,
+-	.slv_rpm_id = 79,
++	.mas_rpm_id = -1,
++	.slv_rpm_id = -1,
+ 	.num_links = ARRAY_SIZE(ocmem_vnoc_to_onoc_links),
+ 	.links = ocmem_vnoc_to_onoc_links,
+ };
+@@ -960,7 +976,7 @@ static struct qcom_icc_node mas_v_ocmem_gfx3d = {
+ 	.name = "mas_v_ocmem_gfx3d",
+ 	.id = MSM8974_OCMEM_VNOC_MAS_GFX3D,
+ 	.buswidth = 8,
+-	.mas_rpm_id = 55,
++	.mas_rpm_id = -1,
+ 	.slv_rpm_id = -1,
+ 	.num_links = ARRAY_SIZE(mas_v_ocmem_gfx3d_links),
+ 	.links = mas_v_ocmem_gfx3d_links,
+@@ -1380,8 +1396,8 @@ static struct qcom_icc_node snoc_to_ocmem_vnoc = {
+ 	.name = "snoc_to_ocmem_vnoc",
+ 	.id = MSM8974_SNOC_TO_OCMEM_VNOC,
+ 	.buswidth = 8,
+-	.mas_rpm_id = 53,
+-	.slv_rpm_id = 77,
++	.mas_rpm_id = -1,
++	.slv_rpm_id = -1,
+ 	.num_links = ARRAY_SIZE(snoc_to_ocmem_vnoc_links),
+ 	.links = snoc_to_ocmem_vnoc_links,
+ };
+@@ -1396,6 +1412,8 @@ static struct qcom_icc_node mas_crypto_core0 = {
+ 	.buswidth = 8,
+ 	.mas_rpm_id = 23,
+ 	.slv_rpm_id = -1,
++	.qos.ap_owned = true,
++	.qos.qos_mode = NOC_QOS_MODE_INVALID,
+ 	.num_links = ARRAY_SIZE(mas_crypto_core0_links),
+ 	.links = mas_crypto_core0_links,
+ };
+@@ -1472,6 +1490,8 @@ static struct qcom_icc_node mas_usb3 = {
+ 	.buswidth = 8,
+ 	.mas_rpm_id = 32,
+ 	.slv_rpm_id = -1,
++	.qos.ap_owned = true,
++	.qos.qos_mode = NOC_QOS_MODE_INVALID,
+ 	.num_links = ARRAY_SIZE(mas_usb3_links),
+ 	.links = mas_usb3_links,
+ };
+
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261228-msm8974-icc-ap-owned-b07615c9dd3a
+
+Best regards,
+--  
+Alexandre Rapaille <arapaille@atlr-engineering.com>
 
 
-Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-
-Nit: Agree with Sashiko[1] here: 0 is a valid L value, so a separate
-flag would be cleaner. Not a blocker if the GPLL0 row's L can never be
-0.
-
-[1]https://lore.kernel.org/all/sashiko-outbox-285196@kernel.org/#t
-
-
-> ---
->   drivers/cpufreq/qcom-cpufreq-hw.c | 10 ++++++++--
->   1 file changed, 8 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/cpufreq/qcom-cpufreq-hw.c b/drivers/cpufreq/qcom-cpufreq-hw.c
-> index a93277b89836..8c060c5e8f88 100644
-> --- a/drivers/cpufreq/qcom-cpufreq-hw.c
-> +++ b/drivers/cpufreq/qcom-cpufreq-hw.c
-> @@ -62,6 +62,7 @@ struct qcom_cpufreq_data {
->   	struct clk_hw cpu_clk;
->   
->   	bool per_core_dcvs;
-> +	u8 alt_lval;
->   };
->   
->   static struct {
-> @@ -141,6 +142,9 @@ static unsigned long qcom_cpufreq_get_domain_state_freq(struct qcom_cpufreq_data
->   	lval = readl_relaxed(data->base + soc_data->reg_domain_state);
->   	lval = (lval >> soc_data->domain_state_lval_shift) & LUT_L_VAL;
->   
-> +	if (data->alt_lval && lval == data->alt_lval)
-> +		return cpu_hw_rate;
-> +
->   	return lval * xo_rate;
->   }
->   
-> @@ -261,10 +265,12 @@ static int qcom_cpufreq_hw_read_lut(struct device *cpu_dev,
->   				      i * soc_data->lut_row_size);
->   		volt = FIELD_GET(LUT_VOLT, data) * 1000;
->   
-> -		if (src)
-> +		if (src) {
->   			freq = xo_rate * lval / 1000;
-> -		else
-> +		} else {
->   			freq = cpu_hw_rate / 1000;
-> +			drv_data->alt_lval = lval;
-> +		}
->   
->   		if (freq != prev_freq && core_count != LUT_TURBO_IND) {
->   			if (!qcom_cpufreq_update_opp(cpu_dev, freq, volt)) {
-> 
-
-
--- 
-Thx and BRs,
-Zhongqiu Han
