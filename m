@@ -1,107 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798565563;
-	b=yF7gMH90/y81rLIRoOalUR1fk2ev1bPUlHuKXnWHmROWvz1YqAA6nWDHGYwq+UZ+i3Ab
-	 jR8wWetVYiim2E8TnHBJe678y1M7QT2qrm3CpMuFdm/uYzIvQermQ1m//BJYTQDq+U/iZ
-	 J3uCE4udBxHQC/vRbPTSFMIQXtF06CdwJvN6r3nrAaZ0aAswA9XVY5e2vGgupmRltQczf
-	 GLScG6xCkfOQXQwU9RulXJAd2Fx0oeNWAd+k8hu5X1K9wzhUS3aBJMEAVRcQiX0OlgUww
-	 n9q+4mXCkPK5yDv3M/ql49LPMIUcxFWGSSiGMwKkvBqOJrEngVNZO3OHf6cSMKwK0Eg==
+	t=1798566008;
+	b=zeY71mhAnB/dogxEIkuvkDZ1yuC70HJ977haktxcT/qytq0pRN2Ua2ndsDwD9Vh4/1t1
+	 49/qHyXYgVLe1HAc7/hLx75gfLIWFeXGwspxc8oWuij+c0cOlV1ohFRgYlqxrjZnI82N3
+	 qP55TRvCTVmBKKooS6ObVcYbYAnF4whPHwv1kVk3cev0kPQgz1Hont18SMI/EfNdPWBmP
+	 gq2F7DVkDm3SWscePo4RQQjFPovj8IM9h7NAUFWuIUHHuXB6MJaj74jkXPNF0AQusLDfX
+	 fDW8EFQAFwMp/bnITZ/I/SI0QtrMCvI0W8GLX+1tXve1ys+OaHGcvM1jyHs6Ru90wBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798565563;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0BCgsu9hBJSDlNnqJp1EWOH7tJTCwLS6jqGG543hjQo=;
-	b=frdMTn8uBN57JmtWyOEI+TYw8sdvULnKbZC4KHqFxKPvpB/JsHauwjt23PxVJvJMDjHU
-	 lFKoN/cfvtohK0c9RZ8M41uoRbJ1yFHFcn7sTKtks7WoR60qSM+N/6Cmcj1EaXOg4aqtG
-	 ESZVEJQL8QRScV7hYHdUBD7vzJVZDLTl8nJt9D3XIBDZ/HRONdxqcZNFcvdPRUNkZGxQF
-	 blO+gVZlEcE4Ltj9JZ9AWEKD0jN7PvEBUZKqhs8fUXbLBRy9an4gZgBf0FPHJhlzHBfpC
-	 dRmtW+pBpaZR8LuAoRKiQbbcrUbxGGZnX/6vxLuBMe4+My8Uh+Vs2anoK9Gx7vWVhWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798566008;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=bh/CiNyetigxYCh7qjs4NuqXAOCO/XpUPpK21fxtxXU=;
+	b=L/D8l4sqt0VYsx1Y8Rx1HgzTvTHd7+TIXQx8wtY0ROX/waeDGY3q4p313LH/CvQaZdYE
+	 sDo+CYWlqlDyMgp3KpELCNszW05GWvv+JQd1qx4ZNKZ5fWE2P429YnJOD9Avoinnzr7tt
+	 0V534+u6vunIxFoG/H/gq0C9h1qbKVEGkD3NeqFhePEvCkoAImLfDd3fIl+uYJQaqZKIr
+	 tSKh3CiIDoQrk7u5yyHukpFbh4MO1qpqg58SnecLuaNtvnZqo4OgRCNYOVyRd1w61EvOE
+	 fzFZWphGwzzO+DOkAODYv3We7Fbh4lHX/2zBvLaeWfalK+uoQ5Uj9LLetrJDYK3hG3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amarulasolutions.com;
-	spf=pass smtp.mailfrom=amarulasolutions.com;
-	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b="XFT/bwiV";
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iskInpT6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5146C606A31F
-	for <linux-pm@vger.kernel.org>; Tue, 29 Dec 2026 17:32:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5146C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BA66606A686;
+	Tue, 29 Dec 2026 17:40:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=XFT/bwiV
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4efce28383aso3906594f8f.1
-        for <linux-pm@vger.kernel.org>; Tue, 29 Dec 2026 09:32:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1798565562; x=1799170362; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0BCgsu9hBJSDlNnqJp1EWOH7tJTCwLS6jqGG543hjQo=;
-        b=XFT/bwiVY9oWwtDLQu/8ktQvFaHgtmphQ+dotRqzDa2+35kUl3W2bC9MNhsYKpgHPA
-         9FRavU32sIRVeZ7PcB4/Y0BQ53/qGIYqi7K/ikMX+P43R0zB6EOKnbgl4Z3YA96IzbHY
-         hrJypretFUbb6Xy+SZG5764MFkvEzphn4g1fA=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798565562; x=1799170362;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0BCgsu9hBJSDlNnqJp1EWOH7tJTCwLS6jqGG543hjQo=;
-        b=OMs4MRy2kQ5XGiNmxeNC9AuZriOKSXnW79U1pXlclPgFMUBnH4gwhhpQ9o+P38Ncck
-         ONZplLos7YhhwfeoJUdddzsKRuqBfpDLkpt84sHcuPwpDQQQJxTx2/GqB2H0+T17mIyq
-         4B1ev7T2lH2pxHhpODgigJ+pyxb397WpCI0svPh+AVSKXrBopMPXAgXB7K4BW/PPG7hn
-         xquawHuHzNda9BDoRvhB8ZJHMIAMTWn+LiYj+KRyiSC149Ie2QlppOzmjJZxrcXBfRho
-         xChMXYHEWMUPOo8TbfzN8k7hKWzqIS/9J/+py+fojTpzhWPa4geYBZQyUpPXMqOWTMAQ
-         5yoA==
-X-Forwarded-Encrypted: i=1; AL+hErEpQGAkfgUCA5lpRhsISXPnyKTcdClE7nsCO0EVRxmhriX2E+8kejt1wfrlpR8ZDUqy7ShkfUdp2g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE5GC1i/Dli+Pn8bb/C/ppjv9RiCcqe3mKEJqiU5Qqrs07Sat1X
-	6WgfhU4PTvW1PHDrpQ9YOBZR5mCPivlYamMeISKz3O01ZmN82Mo1ULgWXLwoyse33/U=
-X-Gm-Gg: AZFdTZfcmUm4MlPFg7w5xmv+1chwlFBqcZ9auN5rlZKznCa7Kez7q6E3lmmbvz98Gdn
-	Dxe4d/OiMgaoOO4j/MTlu3hUcbe5ruzfiBNvybexxzoG69kXGIcRGA2/bDMozHb86CCIk3TRJqR
-	P0KitXZr/eEmlm5W+N6XhClCzU3wLfIGxNDuFes06GjrmeUiDSpc63NMLZ154OpO8IdQfS9lblh
-	aCiswGt0tmT1b81uCydFfMx3a7N9jCF+Ql8xT54OvzwObe2oo60IPhlcRrn1cwmwU6Zeyy8zewW
-	4y7wh6eZDZegwT5YOwBy9heEzCahzeloO21bUStZ2ktMYrPD5x/2snhC52hhuPZq/Hy8LeBDHek
-	VB4lAnQCrPxqaNPrX7B8Nzv7AYdWZhxFlm0SlKC745Pbhx6iKDA0bZgTrckPl1kH2Jw3+aspsfo
-	mFjXayB6Ws3jsnu187P87ZlgGG8zc2NzOSdA9RSfqb7vaj8iTsykD856Hkzo5c46XvlLMtrbzoW
-	LIXo2PypC9sX3t5QmjSnsouJyJYzfVe5/U49xg9e6Sg1KSuHtmaEJHPWnRe0ru83Tv59bXHDxpA
-	4h1EkGUMWtVsrG/YlFdKi070wsW9ACHPiE/UJfhkBtl+fHxB0Z+9sciQ6D6VQrYjBRoXW0k6YDQ
-	4SSAQ1A28QuUEp8Dep3pZFfv6aGQStUyuf1IH6U2mZtWCO1q9FMHjRbMRWvgETxoJ9wCCaiu31k
-	HLidyXB7MCXjjAQRYHm4ADZQMgM5odDL3gDPjNLN2yMJ3Z
-X-Received: by 2002:a05:6000:2886:b0:4f1:68df:c7f6 with SMTP id ffacd0b85a97d-4f168dfc962mr12330511f8f.57.1798565561699;
-        Tue, 29 Dec 2026 09:32:41 -0800 (PST)
-Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-79-20-99-72.retail.telecomitalia.it. [79.20.99.72])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm66924770f8f.9.2026.12.29.09.32.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 09:32:41 -0800 (PST)
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-To: Ulf Hansson <ulfh@kernel.org>
-Cc: Lucas Stach <l.stach@pengutronix.de>,
-	michael@amarulasolutions.com,
-	linux-amarula@amarulasolutions.com,
-	Peng Fan <peng.fan@nxp.com>,
-	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	Fabio Estevam <festevam@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Ming Qian <ming.qian@oss.nxp.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Vitor Soares <vitor.soares@toradex.com>,
-	Yiwei Lin <s921975628@gmail.com>,
-	bui duc phuc <phucduc.bui@gmail.com>,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-pm@vger.kernel.org
-Subject: [PATCH v2 2/2] pmdomain: imx8m-blk-ctrl: detect boot-on domains on i.MX8MP MEDIA
-Date: Tue, 29 Dec 2026 18:32:32 +0100
-Message-ID: <20261229173236.457952-2-dario.binacchi@amarulasolutions.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261229173236.457952-1-dario.binacchi@amarulasolutions.com>
-References: <20261229173236.457952-1-dario.binacchi@amarulasolutions.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iskInpT6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA71D1F000DA;
+	Tue, 29 Dec 2026 17:39:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798566008;
+	bh=bh/CiNyetigxYCh7qjs4NuqXAOCO/XpUPpK21fxtxXU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=iskInpT6YD1yg9VdNPmnF0uk8tgDfNftfjU+dlUcJLU8apv65eg1gto/3kX0IH1It
+	 menYxqO6zTjXfVbjb4mexgKHsBiQXwvmL0PzqqYVqG+F9h0iPC1neEMavl0JdO5Mj8
+	 trD72ZCQFSq90qQYMvZDTYbsga24pzccup06zqmKxk0j1N1NNF5Pia6+UGwBqXUR5Y
+	 rC3NG//e3ULpPvl7EyfzRTT9V9Gtjcj4rrAhW8QE/K9XRlThqCqI9DjfbV3f/YL/7e
+	 gGMjBh9a+GuqwRK9ELVxWlLg9zgYrPA7mc9VdA94WenGOpy1L6a+4z8Eg3O15FOjzG
+	 tBlBrdf6YPl1Q==
+Date: Tue, 29 Dec 2026 17:39:43 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Dmitry Baryshkov via B4 Relay
+ <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
+ Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
+ Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+ Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
+ <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
+ <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
+ <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
+ Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
+ Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
+ Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-sound@vger.kernel.org
+Subject: Re: [PATCH RFC v2 20/55] iio: inkern: Add a way to get a channel
+ from its specifier
+Message-ID: <20261229173943.22561bce@jic23-hlaptop>
+In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-20-93df25316059@oss.qualcomm.com>
+References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
+	<20261229-b4-spmi-pmic-flat-v2-20-93df25316059@oss.qualcomm.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -111,53 +90,75 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-The domains left on by the bootloader are detected only on the i.MX8MN
-DISP blk-ctrl. Enable the detection on the i.MX8MP MEDIA blk-ctrl too,
-so that the display pipeline set up by U-Boot to show a splash screen
-is no longer reset.
+On Tue, 29 Dec 2026 18:17:16 +0200
+Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
 
-SFT_RSTN does not reset to 0 on this blk-ctrl, but CLK_EN does, so a
-domain left on can still be told from one that is off. Reword the
-comment of the flag, which only covered the i.MX8MN.
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> 
+> Consumers can get a channel only from their io-channels property. Some of
+> them refer to the channels in another way: a thermal monitor of a PMIC
+> ADC can be described by the node of the ADC, with each monitored channel
+> being one of its channel subnodes. Such a consumer has the node of the
+> provider and the channel number, but no io-channels property to look
+> them up in.
 
-Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+I think I follow what is going on here. Given folk who look at this
+may not be looking at the rest of the series, perhaps an illustrative snippet
+of dt in this description. e.g.
 
----
-Tested on the Engicam i.Core MX8M Plus FE C.TOUCH 2.0, with the LVDS
-display left on by U-Boot and with a U-Boot that does not use it.
+            pm8150_adc: adc {
+                #address-cells = <1>;
+                #size-cells = <0>;
+                #io-channel-cells = <1>;
+                #thermal-sensor-cells = <1>;
 
-(no changes since v1)
 
- drivers/pmdomain/imx/imx8m-blk-ctrl.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+                channel@4f {
+                    reg = <ADC5_AMUX_THM3_100K_PU>;
+                    qcom,ratiometric;
+                    qcom,hw-settle-time = <200>;
+                    qcom,adc-tm; /* This kicks off creation of consumer platform device */
+                    label = "board_therm";
+                };
+            };
 
-diff --git a/drivers/pmdomain/imx/imx8m-blk-ctrl.c b/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-index e1990adb05a1..2b8ec35e3264 100644
---- a/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-+++ b/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-@@ -89,7 +89,7 @@ struct imx8m_blk_ctrl_domain {
- 
- struct imx8m_blk_ctrl_data {
- 	int max_reg;
--	/* SFT_RSTN and CLK_EN reset to 0, so a domain left on can be detected */
-+	/* SFT_RSTN and CLK_EN tell if a domain was left on by the bootloader */
- 	bool boot_state_readable;
- 	notifier_fn_t power_notifier_fn;
- 	const struct imx8m_blk_ctrl_domain_data *domains;
-@@ -1012,6 +1012,7 @@ static const struct imx8m_blk_ctrl_domain_data imx8mp_media_blk_ctl_domain_data[
- 
- static const struct imx8m_blk_ctrl_data imx8mp_media_blk_ctl_dev_data = {
- 	.max_reg = 0x138,
-+	.boot_state_readable = true,
- 	.power_notifier_fn = imx8mp_media_power_notifier,
- 	.domains = imx8mp_media_blk_ctl_domain_data,
- 	.num_domains = ARRAY_SIZE(imx8mp_media_blk_ctl_domain_data),
----
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-branch: imx8mp-media-boot-on
+> 
+> Split the lookup of the provider and the translation of the specifier out
+> of __fwnode_iio_channel_get() and export it, along with a resource managed
+> variant, to get the channel described by a specifier.
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
--- 
-2.43.0
+One trivial thing below.  Otherwise looks fine to me.
+Given this code isn't exactly a low churn area, I'd probably want this one patch
+on an immutable branch (either that I create or someone else does).
+
+> +
+> +struct iio_channel *fwnode_iio_channel_get_by_args(const struct fwnode_reference_args *iiospec)
+> +{
+> +	int err;
+> +
+> +	struct iio_channel *channel __free(kfree) =
+> +		kzalloc_obj(*channel);
+
+	struct iio_channel *channel __free(kfree) = kzalloc_obj(*channel);
+
+It's under 80 chars on one line. I wouldn't have minded if it was a bit over
+for that matter.
+
+> +	if (!channel)
+> +		return ERR_PTR(-ENOMEM);
+> +
+> +	err = __fwnode_iio_channel_get_by_args(channel, iiospec);
+> +	if (err)
+> +		return ERR_PTR(err);
+> +
+> +	return_ptr(channel);
+> +}
+> +EXPORT_SYMBOL_NS_GPL(fwnode_iio_channel_get_by_args, "IIO_CONSUMER");
+
+> 
 
