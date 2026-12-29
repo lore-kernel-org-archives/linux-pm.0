@@ -1,81 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798565562;
-	b=LH5h2EsG1kRmFU4f5bVN4nrWfjX9M0yq99HPma+8vaXfFho2YiMKB2Yr4V88ycVYJACT
-	 5KL+bwl3y8qsbdA1B1mnJXtDAzPmv757MDet36dcF0+56YRpJcbq3XCi9fU/5wuaLzEfk
-	 Ufp6IBlIkAoOFj3CCY5okD5BaRzI1ip8YIcaaqVGCF3CtJ/eRuHppOu88HpGSYWQFpajX
-	 S5W4DZEL0Yn34q1ysEWo/JrKsQic6MyO53iAorilxGrcbMvZk2TceUQD+qlx9vNB0VDsx
-	 YW5O8p7qxv8aLWeybgTvQMA9nqMljkN/4eM+5bqRRlCLpnpFPLG/5MtfKXbqjB/s19g==
+	t=1798565563;
+	b=yF7gMH90/y81rLIRoOalUR1fk2ev1bPUlHuKXnWHmROWvz1YqAA6nWDHGYwq+UZ+i3Ab
+	 jR8wWetVYiim2E8TnHBJe678y1M7QT2qrm3CpMuFdm/uYzIvQermQ1m//BJYTQDq+U/iZ
+	 J3uCE4udBxHQC/vRbPTSFMIQXtF06CdwJvN6r3nrAaZ0aAswA9XVY5e2vGgupmRltQczf
+	 GLScG6xCkfOQXQwU9RulXJAd2Fx0oeNWAd+k8hu5X1K9wzhUS3aBJMEAVRcQiX0OlgUww
+	 n9q+4mXCkPK5yDv3M/ql49LPMIUcxFWGSSiGMwKkvBqOJrEngVNZO3OHf6cSMKwK0Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798565562;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798565563;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=JlKubFFsS13VDvPKgIo//LOGRSTk1DvA8G5TKL8BSvg=;
-	b=I6Xrohox7QGC5mUhwppBW6MZhhCKKTXyCnHRDbu+jhVQTMFSNt5nDr0KHtsia4Sp2dYo
-	 A0VEtezFSFOZ5i0bBi/CCx2Xb5cAUTEuGgZ2PbppqUUHo3KvseHS3eTiU+lo7LlT+6EW0
-	 Pd9jRTF2X766M31IqIGC6XZJUlpa6m+WmQ5zsDEVMQ8rGiAh2iW1NIwMBes7cXvolw9qk
-	 frruzA0kjSgpVhzdHs0z4KOVzt4yJjyc5GBulCNN/N/Md8yrvhubB37eEartdvzISRRiI
-	 veWF3SigsoOcRPNQA77/O3JB3qneE/fPhIFsytuNYBFYEimTQVeBgGLy65A93qBEu9Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=0BCgsu9hBJSDlNnqJp1EWOH7tJTCwLS6jqGG543hjQo=;
+	b=frdMTn8uBN57JmtWyOEI+TYw8sdvULnKbZC4KHqFxKPvpB/JsHauwjt23PxVJvJMDjHU
+	 lFKoN/cfvtohK0c9RZ8M41uoRbJ1yFHFcn7sTKtks7WoR60qSM+N/6Cmcj1EaXOg4aqtG
+	 ESZVEJQL8QRScV7hYHdUBD7vzJVZDLTl8nJt9D3XIBDZ/HRONdxqcZNFcvdPRUNkZGxQF
+	 blO+gVZlEcE4Ltj9JZ9AWEKD0jN7PvEBUZKqhs8fUXbLBRy9an4gZgBf0FPHJhlzHBfpC
+	 dRmtW+pBpaZR8LuAoRKiQbbcrUbxGGZnX/6vxLuBMe4+My8Uh+Vs2anoK9Gx7vWVhWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amarulasolutions.com;
 	spf=pass smtp.mailfrom=amarulasolutions.com;
-	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=cih2CMVL;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b="XFT/bwiV";
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1919606A31F
-	for <linux-pm@vger.kernel.org>; Tue, 29 Dec 2026 17:32:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1919606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5146C606A31F
+	for <linux-pm@vger.kernel.org>; Tue, 29 Dec 2026 17:32:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5146C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=cih2CMVL
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4eff3b8cf92so3651527f8f.0
-        for <linux-pm@vger.kernel.org>; Tue, 29 Dec 2026 09:32:41 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=XFT/bwiV
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4efce28383aso3906594f8f.1
+        for <linux-pm@vger.kernel.org>; Tue, 29 Dec 2026 09:32:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1798565560; x=1799170360; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JlKubFFsS13VDvPKgIo//LOGRSTk1DvA8G5TKL8BSvg=;
-        b=cih2CMVLPM/c9TcuQ0WuWaSFbfvUCSSblRn0/TFrK3Feafo9PIJg3mg0tLKnquqf3Z
-         +0QBi+zUq3Z7HT0Q+qVnZd5ZFbLRWbOA4BVhA8PjoOxr95SCyBKXXu9RBvLay566AZsg
-         DWcTyHt004z4uG3z7ekGPl8BmdMi3f0AWmfFs=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798565560; x=1799170360;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=amarulasolutions.com; s=google; t=1798565562; x=1799170362; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JlKubFFsS13VDvPKgIo//LOGRSTk1DvA8G5TKL8BSvg=;
-        b=vNdch3zjOVZSeRsJEmMayCwa/0WxRMy1BHlmD9eame1uoAPmE8dEBdeHyiSu3PSkhj
-         Ol6j5sSmg8ydP1f3g3xgZY6y94oepa4LM1rfT/qv3PDekUCdPJ/5BbYsHtQShF7+Rmu3
-         Qpfb4iK1dvGhOU8E6tiUXzw47mc4BEdAVtBObhddGbkzhfknZs40nKLa+HsdjmQ1LOVz
-         wriZYEln6iXHttePdtbqRfMIpG1j7IO9DH87mXGYVx1PgU/J43d6ACo5h2hiBoZEbl/b
-         5F3SC3lQOAzDboz8BdHQFHuoqHqxW4Ygdn/ZgPpEfN6izZ/3nttMBjDM7YOjVCEPRna7
-         fEqg==
-X-Forwarded-Encrypted: i=1; AL+hErHYdqHMwDYB42XT3RGrgM45g9OiocxdBprlhOH8bpwAh1EnJf+c8ipDRSdI9NweKK29+vSXAmV6ZA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEMF5F52nl8Y4nvNteUOQy/aw0aLDYwoViYCVa5OaSQAKaMGaC4
-	OgB1+dp1Qjvxz9v9JtjJGRPITmW5zGPmj2nV5GhD/JTs9QBFhzZ4c+TpL6C5KctWjLs=
-X-Gm-Gg: AZFdTZfcFocOun9ttlSD5uS9Hw8W8+Ls0QMoy3EJ5lD588O3yNeTu5kxx8T5+nOcary
-	ZuCDyF9eyuoeGv4ZIUNqDqm6Wpi+GxX5gOqL+5rb5IZd9Oa0opUTq1BuQGV/TX3xI/tDpqjBMcu
-	xRjaTSwisl7mdOvrqsMg9njxVFLHhzfAFVj5Sq2aMUcT7+NHw2QaCMd+R5FSohh7SitTrdIRebI
-	xA6P8XJF8ADYfVDQ27Btz9fuBJa8F4q4zobjca77/qPUbqUkBBIMoFWVieLf7787kYCzYbPfOzQ
-	oeoaKQrH2xAuOK09vwzmtT30JS2LdTS7E7mQwGAf+5U/LjDiDAvG9JPRQHcygQOp6I8gBf/RR1Z
-	jgZfaAYSAcXVnvbkx2/rxrBvdh+Cbj1kO2484l4AbusGgfr92wpNX7qJFVv/SBYNonoSLfd/boT
-	0m6Ys1FhdSRuYlM5hrPtloJolZyo17IoUa/aGZK3SY3WXbe5XaqLkCwnN+AAYxJd8b+VadEznfJ
-	zwP2iuMVgvqKN9xYYC/0SPccVE4NyUoRKqtZmib2N3KFprOsAjvx++YFjf0j19ShlHeGQ/AKHcI
-	vN2O/Bc5ReSbFRzK4RmuAOgT9KfnpSH77HWuETGLQp26FPPs7dK1aHjBpQPhj275vCp/f+hI7T2
-	QoCu+XOxwAty5a6Uf7hmtvBXjqylvHDCZJh8YCUP5WqVB8As7gBCdMfuftoCc9rq6IgllHWGRHI
-	PSlm1PjmgGX3eBAgCJN1vE79J3LkHdgcealx4rQPzUDnZqdP6b7tnxAcRsl6ZCc+0IZQ==
-X-Received: by 2002:a05:600c:6287:b0:4bc:19d3:778a with SMTP id 5b1f17b1804b1-4bdcf80af8bmr387243335e9.0.1798565560108;
-        Tue, 29 Dec 2026 09:32:40 -0800 (PST)
+        bh=0BCgsu9hBJSDlNnqJp1EWOH7tJTCwLS6jqGG543hjQo=;
+        b=XFT/bwiVY9oWwtDLQu/8ktQvFaHgtmphQ+dotRqzDa2+35kUl3W2bC9MNhsYKpgHPA
+         9FRavU32sIRVeZ7PcB4/Y0BQ53/qGIYqi7K/ikMX+P43R0zB6EOKnbgl4Z3YA96IzbHY
+         hrJypretFUbb6Xy+SZG5764MFkvEzphn4g1fA=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798565562; x=1799170362;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0BCgsu9hBJSDlNnqJp1EWOH7tJTCwLS6jqGG543hjQo=;
+        b=OMs4MRy2kQ5XGiNmxeNC9AuZriOKSXnW79U1pXlclPgFMUBnH4gwhhpQ9o+P38Ncck
+         ONZplLos7YhhwfeoJUdddzsKRuqBfpDLkpt84sHcuPwpDQQQJxTx2/GqB2H0+T17mIyq
+         4B1ev7T2lH2pxHhpODgigJ+pyxb397WpCI0svPh+AVSKXrBopMPXAgXB7K4BW/PPG7hn
+         xquawHuHzNda9BDoRvhB8ZJHMIAMTWn+LiYj+KRyiSC149Ie2QlppOzmjJZxrcXBfRho
+         xChMXYHEWMUPOo8TbfzN8k7hKWzqIS/9J/+py+fojTpzhWPa4geYBZQyUpPXMqOWTMAQ
+         5yoA==
+X-Forwarded-Encrypted: i=1; AL+hErEpQGAkfgUCA5lpRhsISXPnyKTcdClE7nsCO0EVRxmhriX2E+8kejt1wfrlpR8ZDUqy7ShkfUdp2g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE5GC1i/Dli+Pn8bb/C/ppjv9RiCcqe3mKEJqiU5Qqrs07Sat1X
+	6WgfhU4PTvW1PHDrpQ9YOBZR5mCPivlYamMeISKz3O01ZmN82Mo1ULgWXLwoyse33/U=
+X-Gm-Gg: AZFdTZfcmUm4MlPFg7w5xmv+1chwlFBqcZ9auN5rlZKznCa7Kez7q6E3lmmbvz98Gdn
+	Dxe4d/OiMgaoOO4j/MTlu3hUcbe5ruzfiBNvybexxzoG69kXGIcRGA2/bDMozHb86CCIk3TRJqR
+	P0KitXZr/eEmlm5W+N6XhClCzU3wLfIGxNDuFes06GjrmeUiDSpc63NMLZ154OpO8IdQfS9lblh
+	aCiswGt0tmT1b81uCydFfMx3a7N9jCF+Ql8xT54OvzwObe2oo60IPhlcRrn1cwmwU6Zeyy8zewW
+	4y7wh6eZDZegwT5YOwBy9heEzCahzeloO21bUStZ2ktMYrPD5x/2snhC52hhuPZq/Hy8LeBDHek
+	VB4lAnQCrPxqaNPrX7B8Nzv7AYdWZhxFlm0SlKC745Pbhx6iKDA0bZgTrckPl1kH2Jw3+aspsfo
+	mFjXayB6Ws3jsnu187P87ZlgGG8zc2NzOSdA9RSfqb7vaj8iTsykD856Hkzo5c46XvlLMtrbzoW
+	LIXo2PypC9sX3t5QmjSnsouJyJYzfVe5/U49xg9e6Sg1KSuHtmaEJHPWnRe0ru83Tv59bXHDxpA
+	4h1EkGUMWtVsrG/YlFdKi070wsW9ACHPiE/UJfhkBtl+fHxB0Z+9sciQ6D6VQrYjBRoXW0k6YDQ
+	4SSAQ1A28QuUEp8Dep3pZFfv6aGQStUyuf1IH6U2mZtWCO1q9FMHjRbMRWvgETxoJ9wCCaiu31k
+	HLidyXB7MCXjjAQRYHm4ADZQMgM5odDL3gDPjNLN2yMJ3Z
+X-Received: by 2002:a05:6000:2886:b0:4f1:68df:c7f6 with SMTP id ffacd0b85a97d-4f168dfc962mr12330511f8f.57.1798565561699;
+        Tue, 29 Dec 2026 09:32:41 -0800 (PST)
 Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-79-20-99-72.retail.telecomitalia.it. [79.20.99.72])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm66924770f8f.9.2026.12.29.09.32.38
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm66924770f8f.9.2026.12.29.09.32.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 09:32:39 -0800 (PST)
+        Tue, 29 Dec 2026 09:32:41 -0800 (PST)
 From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 To: Ulf Hansson <ulfh@kernel.org>
 Cc: Lucas Stach <l.stach@pengutronix.de>,
@@ -90,14 +91,17 @@ Cc: Lucas Stach <l.stach@pengutronix.de>,
 	Pengutronix Kernel Team <kernel@pengutronix.de>,
 	Sascha Hauer <s.hauer@pengutronix.de>,
 	Vitor Soares <vitor.soares@toradex.com>,
+	Yiwei Lin <s921975628@gmail.com>,
 	bui duc phuc <phucduc.bui@gmail.com>,
 	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
 	linux-pm@vger.kernel.org
-Subject: [PATCH v2 1/2] pmdomain: imx8m-blk-ctrl: Run the power notifier for boot-on domains
-Date: Tue, 29 Dec 2026 18:32:31 +0100
-Message-ID: <20261229173236.457952-1-dario.binacchi@amarulasolutions.com>
+Subject: [PATCH v2 2/2] pmdomain: imx8m-blk-ctrl: detect boot-on domains on i.MX8MP MEDIA
+Date: Tue, 29 Dec 2026 18:32:32 +0100
+Message-ID: <20261229173236.457952-2-dario.binacchi@amarulasolutions.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261229173236.457952-1-dario.binacchi@amarulasolutions.com>
+References: <20261229173236.457952-1-dario.binacchi@amarulasolutions.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -109,39 +113,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The power notifier of the blk-ctrl runs when the bus domain is powered
-up. A bus domain left on by the bootloader is not powered up at probe,
-so what the notifier sets up is missing until the domain goes through
-a power cycle.
+The domains left on by the bootloader are detected only on the i.MX8MN
+DISP blk-ctrl. Enable the detection on the i.MX8MP MEDIA blk-ctrl too,
+so that the display pipeline set up by U-Boot to show a splash screen
+is no longer reset.
 
-Run the notifier at probe when a domain is found on.
+SFT_RSTN does not reset to 0 on this blk-ctrl, but CLK_EN does, so a
+domain left on can still be told from one that is off. Reword the
+comment of the flag, which only covered the i.MX8MN.
 
 Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 
 ---
+Tested on the Engicam i.Core MX8M Plus FE C.TOUCH 2.0, with the LVDS
+display left on by U-Boot and with a U-Boot that does not use it.
 
-Changes in v2:
-- New patch. Without it the panic hurry levels of LCDIF and ISI are not
-  set on the i.MX8MP when the display is left on by the bootloader
+(no changes since v1)
 
- drivers/pmdomain/imx/imx8m-blk-ctrl.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/pmdomain/imx/imx8m-blk-ctrl.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/pmdomain/imx/imx8m-blk-ctrl.c b/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-index 4f961dd74c09..e1990adb05a1 100644
+index e1990adb05a1..2b8ec35e3264 100644
 --- a/drivers/pmdomain/imx/imx8m-blk-ctrl.c
 +++ b/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-@@ -470,6 +470,10 @@ static int imx8m_blk_ctrl_probe(struct platform_device *pdev)
- 			goto cleanup_pds;
- 	}
+@@ -89,7 +89,7 @@ struct imx8m_blk_ctrl_domain {
  
-+	/* The bus domain was already on, so the power notifier did not run */
-+	if (boot_on)
-+		bc_data->power_notifier_fn(&bc->power_nb, GENPD_NOTIFY_ON, NULL);
-+
- 	ret = of_genpd_add_provider_onecell(dev->of_node, &bc->onecell_data);
- 	if (ret) {
- 		dev_err_probe(dev, ret, "failed to add power domain provider\n");
+ struct imx8m_blk_ctrl_data {
+ 	int max_reg;
+-	/* SFT_RSTN and CLK_EN reset to 0, so a domain left on can be detected */
++	/* SFT_RSTN and CLK_EN tell if a domain was left on by the bootloader */
+ 	bool boot_state_readable;
+ 	notifier_fn_t power_notifier_fn;
+ 	const struct imx8m_blk_ctrl_domain_data *domains;
+@@ -1012,6 +1012,7 @@ static const struct imx8m_blk_ctrl_domain_data imx8mp_media_blk_ctl_domain_data[
+ 
+ static const struct imx8m_blk_ctrl_data imx8mp_media_blk_ctl_dev_data = {
+ 	.max_reg = 0x138,
++	.boot_state_readable = true,
+ 	.power_notifier_fn = imx8mp_media_power_notifier,
+ 	.domains = imx8mp_media_blk_ctl_domain_data,
+ 	.num_domains = ARRAY_SIZE(imx8mp_media_blk_ctl_domain_data),
 ---
 base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 branch: imx8mp-media-boot-on
