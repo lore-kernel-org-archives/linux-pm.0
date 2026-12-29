@@ -1,86 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.45.100.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798566973;
-	b=PRBlyqpQlF7viHtyWHJfYk20z2LZjj2JNJzOObRQDsOLBb2cW5RIAUfKwXesm4GzV/Zd
-	 PL/fnQamyqlSaddCn9vwTPm5/Pcqr9DdYWNL/G/MTlUSwmkMpXHhGVX8Lq+zLdNBlQ21p
-	 TIhH6/GeQ9a1uHwyuyVlKwEtyMrns4IwwdryTKovevsPsn91AvrMz7EJ4scFp0H02dEl3
-	 UA05lxeDDvrDtdLqIWUXHN2Zfoq9U8t66elkLz2SmxKJznSel6MAQCGPHBB+oaG1eOgTy
-	 lt165GIbu4JDHWY0MZ61Nh63AT/4gIBDioN0AGOMYDzmioyjZgg3TtCNvhzEwzdfMgQ==
+	t=1798567924;
+	b=Pp93iszJA0p3mr73iaHeP/G7TwB6S2ry8DaX4ACBahs4fAwJfPdkDOjgizSjXY0sotmH
+	 QtuNzkdoWpjZP9XROjOrBL71YoAb6VgsBBzjJiw05WFaw/fEG5+J8BoZSJYblvlygvFlM
+	 WEc6AxK3TidZgOfHsPVtCsPPGoieW0DAmIIfrY+HzlpTm6xyfpYFZhWijKNVuHY7SrrbQ
+	 4mhwxsphHfv5SAbKObmpvjlR94m3+/a8ggA/n/3ndvBDu7hPIC1/RYbEQVHcZCI/fAziI
+	 phsGt6/OGfu/tQCKzyroLv0I5IRV5AVroPvSheSNsBvmfC7ItiPvmhPLb1Y0QNpG1nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798566973;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798567924;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:In-Reply-To:
+	 References:Content-Type:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=zDV1qNIBVW7iy1vTT8kuhTl5/QVIblBOgnrFntyclGI=;
-	b=x/Vc2WqbB4cJ77gj3Dka/vwC0IbTdIK8l4A+I4IkmHULFm/jRpkMFdfnwv/4LHpBysoh
-	 ssU329iSlSVyXPGZZfCci1EfzZg9/DC/dPWKYwRdcOlfozZB80IQ4uwdUd1Y0va3WB+NB
-	 565QkknBPff4RUMVrMLe2rHQ8UvMEe0g4RJwonyqGJWwAVQCkhcQFE/rFStPAQVF7/KFG
-	 1FVLYBOApkW4pn6GpnH3Anj0Um57DqndX0LNMnQzyko0f5eFJ/1gPdqLvdaC0RJ4Jm+Jo
-	 lnS3wK91hp3cLXM9uGHx0SB0dU3m/P2EpOf5c6nVBuM2om6sEnbQPH7XyKvZfKtcobQ==
+	bh=o+e41aC2seYbinI2FixhjvMt0tUQ3Jh7UwvZRx8P+zo=;
+	b=FkkWKHuBdP5g/zZrwnwe3r3LqhK3/vBsyZ+XBVAgtmk5lU9jLJpxwlwBzWeUDXLFcCHH
+	 htTWE7ebN8uy8EUHl6YMaBrh82xri0/tp2Et6ecXvbZvKDVHVhn8BZzTgKQE2EantSiRV
+	 l4XhyCMOk2J5vLVK5e322uGOuf8k3/dnn9HDqHG2iNVZakOlN+BtHB+1Qmxeq2FTQ8bse
+	 PJneNQgiC2hO7YebrYoMmfxIDT4XDc9ZPwGWJQWXYFD6l9xE/jwLtc4SduSjdIav2J/z4
+	 e2Y+rkCFaITQd5OSYaZiztQ7iyAYLswTfJegc+7P8Ux7YO7RdSl7I6tU0vES5aP8rCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KEDNfhP9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=geekplace.eu;
+	spf=pass smtp.mailfrom=geekplace.eu;
+	dkim=pass header.d=geekplace.eu header.i=@geekplace.eu header.a=rsa-sha256 header.s=202612 header.b=Bbortmmq;
+	arc=none smtp.remote-ip=5.45.100.158
+Received: from zulu.geekplace.eu (zulu.geekplace.eu [5.45.100.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C2F606A31F;
-	Tue, 29 Dec 2026 17:56:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00E85606A31F;
+	Tue, 29 Dec 2026 18:11:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00E85606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=geekplace.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=geekplace.eu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KEDNfhP9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5037B1F000D9;
-	Tue, 29 Dec 2026 17:55:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798566973;
-	bh=zDV1qNIBVW7iy1vTT8kuhTl5/QVIblBOgnrFntyclGI=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=KEDNfhP9D1cGQe+fqQyfp0SqiKu0QveIrYX7BIbtjW2eOhPGpQ9sbcVaZbVYxR75M
-	 numL4m5vcfdOvII9Q69+YqUEnIN2trHFrk6XKdBLft2iiXX5FNR+tsqXjzyF88qtLA
-	 KX8sHOQrmDyrdCY6dE2WH5l5dk53SVbIYermZmIqI2aMux2hXLxAJGYcf+zmcgDpMe
-	 S2A41teNB7HwjXEsMy3wjd4NVYwiePaHezlk3BbuIjVxk1NA8OYxYQeDu5iISM140S
-	 tVoe/o95Q5QfsMwyL6Pl0MkaVHJabKoyPHjBI9aGlGfTYYmiKX7RAVE2EntEyP7B9X
-	 OC7ReyOkKgkgw==
-Date: Tue, 29 Dec 2026 17:55:49 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Dmitry Baryshkov via B4 Relay
- <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
- Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
- Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
- Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
- <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
- Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
- <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
- <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
- <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
- <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
- Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
- Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
- Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
- <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
- linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
- linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-sound@vger.kernel.org
-Subject: Re: [PATCH RFC v2 25/55] iio: adc: qcom-spmi-adc5: Support devices
- created by the PMIC driver
-Message-ID: <20261229175549.13dcb8aa@jic23-hlaptop>
-In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-25-93df25316059@oss.qualcomm.com>
-References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
-	<20261229-b4-spmi-pmic-flat-v2-25-93df25316059@oss.qualcomm.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=geekplace.eu header.i=@geekplace.eu header.a=rsa-sha256 header.s=202612 header.b=Bbortmmq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=geekplace.eu;
+	s=202612; t=1798567915;
+	bh=o+e41aC2seYbinI2FixhjvMt0tUQ3Jh7UwvZRx8P+zo=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=BbortmmqakN9CHOSTjWEpwY2L/M5P+ITPkaw7+9I7oQEXhMws6C+cItHaId+pKvB6
+	 FR2B/CsEm0vCNxl5GBhQd52GB/cUi6dHOrCDRDvqMyieYFKHUmj/24icabLu+WaLC0
+	 kfK+Qqc2hh+K8hZHAXnVErOUXt2AZYNTDtxlO7jnJuMgPJiuqtKcKAf+a48pMdYtVc
+	 ebUIMiqa5QqkCMf+NQLqZW5pNiTT7dPlujqG0ipT/6yxPmRJt/oYXI3HFneWKOc80v
+	 Hv++0iHujRUNE36WIEltgyzArehtPcOzbqA9caDO1dPRPPJEkaGOnw/XDARiPfejIV
+	 +9ApsNx88nfJA==
+Received: from localhost (unknown [IPv6:2001:4091:a245:800e:34fb:50ff:feac:591b])
+	by zulu.geekplace.eu (Postfix) with ESMTPSA id 300D24A059B;
+	Tue, 29 Dec 2026 19:11:55 +0100 (CET)
+From: Florian Schmaus <flo@geekplace.eu>
+To: Oleksii Voronov <alex0plays007@gmail.com>, rafael@kernel.org
+Cc: lenb@kernel.org, pavel@kernel.org, gregkh@linuxfoundation.org,
+ dakr@kernel.org, johan@kernel.org, xujiakai24@mails.ucas.ac.cn,
+ sashal@kernel.org, mdawid@gmail.com, matthew.leach@collabora.com,
+ Hugo Sales <hugo@hsal.es>, Arun Iyengar <aiyengar1990@gmail.com>,
+ linux-pm@vger.kernel.org, driver-core@lists.linux.dev,
+ regressions@lists.linux.dev, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH] PM: sleep: Fix deadlock on devices added after
+ dpm_prepare()
+In-Reply-To: <179789462207.15228.13611865095687990943@gmail.com>
+References: <179789462207.15228.13611865095687990943@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 29 Dec 2026 19:11:42 +0100
+Message-ID: <179856790261.2757898.15253633021806116856@geekplace.eu>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -90,21 +71,72 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Tue, 29 Dec 2026 18:17:21 +0200
-Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
+On 22/12/2026 00.10, Oleksii Voronov wrote:
+> I could not get a stack trace of the blocked task, so the place where it
+> blocks is derived from the code and from the effect of the patch.
 
-> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> 
-> The driver depends on the device node of the function for the register
-> base and the match data. This prevents it from being used if the
-> function is instantiated by the PMIC driver, as such a function has no
-> reg or compatible properties.
-> 
-> Use the helpers which support both cases and add a platform device ID
-> table, so that the driver can be matched and loaded for such devices.
-> 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Thanks for tracking this down. Your analysis is correct. I can reproduce
+the hang with v7.4 in QEMU by connecting a USB device during
+preallocation (4 of 4 attempts), and it blocks where you expected:
+
+  wait_for_completion
+  dpm_wait_fn
+  device_for_each_child
+  dpm_wait_for_subordinate
+  device_suspend_late
+  async_suspend_late
+
+With your patch, 4 of 4 attempts succeeded. Powering off and resuming
+from the image worked too.
+
+The new device is still not suspended ("usb usb1-port2: device 1-2 not
+suspended yet"), because it was never prepared. That comes from my
+commit, not from your patch. I will send a separate patch that calls
+dpm_prepare() again once kernel threads are frozen. The hang still needs
+to be fixed in the PM core, because devices can also be added after that,
+for example by a threaded interrupt handler.
+
+> Fixes: 3855941f1e40 ("PM: sleep: Use complete() in device_pm_sleep_init()")
+
+My commit exposed this for USB: with only 41112a787f91 reverted, v7.4 did
+not hang (1 attempt), because the hub workqueue was frozen until after
+resume. submitting-patches.rst now asks for a tag for such commits as
+well, so please consider adding:
+
+Fixes: 41112a787f91 ("PM: hibernate: Freeze kernel threads after image preallocation")
+
+> Call complete_all() from device_pm_add(), so that nobody blocks on a
+> device which is not handled by the transition in progress.
+
+This looks correct to me. An alternative would be to restore
+complete_all() in device_pm_sleep_init() and keep the no_pm check in
+dpm_wait(). That also fixed the USB case for me. In addition, it fixed
+the case Hugo described, a linked consumer that is never added, which
+still hangs with your patch. I tested that with s2idle and a test module,
+not with libata.
+
+I do not think that this would bring back a real problem. According to
+its changelog, 3855941f1e40 avoids a lockdep warning when
+device_pm_sleep_init() is called with a raw_spinlock held. But
+lockdep_assert_RT_in_threaded_ctx() only checks for hardirq context, and
+the only trace I found [1] is from the complete_all() in
+device_pm_remove(), which that commit did not change. It was triggered in
+the netns cleanup worker, so it looks like the false positive that Arun's
+patch [2] addresses: the check reads hardirq_context with raw_cpu_read(),
+so a task that migrates at the wrong moment sees the value of another
+CPU. I have not verified that this is what happened there. Jiakai, did
+you also see the warning from device_pm_sleep_init()?
+
+Rafael, which fix do you prefer for the PM core: Oleksii's patch as
+posted, or restoring complete_all() in device_pm_sleep_init()? I am fine
+with either, and would not want this to delay the fix.
+
+The tests and part of the analysis were done with the help of an AI
+assistant (Claude Code).
+
+- Florian
+
+[1] https://lore.kernel.org/all/20260509093125.3442948-1-xujiakai24@mails.ucas.ac.cn/
+[2] https://lore.kernel.org/all/20261128-lockdep-rt-threaded-v1-1-7976173c8c49@gmail.com/
