@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798561158;
-	b=toyaU3vWcUSqRxRvevRDMbN6Y1ndbFGRIcgixQyE8aJI3emCk52Gp8ARejY6d+5iox/6
-	 VflLdDRcOE/zF7giTgU0aRM39eGXBWppei6/gTZMVGpGk2Fs3HcBkIjxCWToBDnH4Edp5
-	 EejtSDoQPkkQn4RJBvGowaXaTZYAOhV58zlmkSegjJDaTMnSRAYRMDCvWwRnsaIR+xXD1
-	 71Go181ENmUIcpQNHp5/wbHECd4bJmOt1F4pDYrDWbAnjfyKClsQEVL0YKajIP5iqI7il
-	 8K0j4H36T581vRppHcxdj7gunw1AWTaUimN0wIFSm3gCqSTIwykkMdl2x/eju2DN8kA==
+	t=1798561159;
+	b=JSEjURyIEZ8/83G5it0IsyUydvpd+qv6Ro5ggJe4H1pv78pKwbGXrc58gZtF2NEwUh29
+	 DoLRbcOYUaDh2ARPFiEWOZNW/Nxv/fe0wI2M9pvI527Ho/DysFcpA+zVTuKa8iMuUD9GO
+	 Rs8KIaMueLmT52qjhZKN4rrtkQwgaUewnuq/a/zTxZ37uMTS3oiaMs4+cv9LZQnfxcSa2
+	 wJew6qYKuGg2YNsGG8HamUxYMHd4cJsavfG4+XPkoC7CZBktGjtjjJP2aVCpXTezSzAuY
+	 AHEARl2yJVDjY1wRlhZ8CdBHKMdwGUlsQyIkHBon9D+SY0ZoehDMr0n8fFkAgmAYQcw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561159;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Qv2ThsQiD1b4pJAeCe+S1u6lDKgdGdy/h3RbUAEbcUU=;
-	b=0lnXs7VPTTi7pUQ9vcCo/ZMDKQSoQEuYa0QPh3FXzr9rCHOuhzyd8JX3cqADnlC4GKUx
-	 x94NHIH3wXncXCo2YqplgWy+2+IDFQPfUatoAH3Cdq8DRIuVh7wb/ljoRbujeAPOP9QCx
-	 L3xzT4RvGniPRZYJILJgOGy6MW4NnpfSGonob+VTRS4GzMGwbapYvepkoqU6yv+agTm/U
-	 gMbrE2q11vrZApS8d99EyD4cPqpt/BDbjRAbrZ9beFKe0x612fRxdMai60arVy/idInqa
-	 DtW559AJkpYQPGZewie+0CDsYrsvNYgN5W3LLc1cEh8UssRBozCgUoto2PiD4YOb5/w==
+	bh=Q1Rfeb7cYUZgZvyw/LX/csc8pqzLWfNbJajG0mqcF38=;
+	b=ODKYby02R7fCNYQ/k6GWDQt1Rz7H8S3Pv0TatC4bM41KZoV3XU62wV4+2IAETn37qZ59
+	 JU5UmYh/b6mBnu0VjethPcZGoQl2W57Co78MQv5XI0G0EzwjbJktzxFsvXK2vgDiY9r9A
+	 NJAbedJ0u0p62g/rggtsFXLRSMjzmTcEyJGZZaTrbwhec4/eoevti0CPrbRBJpnZJTgu1
+	 yj6HPJCMBwATsq7ikynDdiWMNecKHvOxBxfkMoqJG/cKDcOi04USr1brhM3Gd0dLCUz21
+	 nT34gB2vGdx/T0fhn3O3Pt/pZzEZrPBRt7z8r8/hasqei2AaHv4HMWr/f43RbwIxgzg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICGDONXm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSAZT76V;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1BEC606A6A6;
-	Tue, 29 Dec 2026 16:19:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56DD460A262F;
+	Tue, 29 Dec 2026 16:19:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICGDONXm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSAZT76V
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798561158;
-	b=YR6d0yybsNPajghH7Wg/Lzztr2VY3zzt/I94FOGCyPbsCBN/EhPjhCBkgQtJIWfB9EOg
-	 GfwNogkCkU5mCSjg7ShnKKtHzqQMyGShWSAJBbN418Ho0WdnylKFBYtdEgHnA/h6KcaAk
-	 efUDHuNyHxvcFe2yeiGYWgUZEAHoKIFYTA68AdgpX/NriOtPHhLe2fRc3AFxts4fZr+7n
-	 JA3sRHXgkkCYXu4ofJtEAL0kZXu1Fdkx+tRhXvISVAhPlhPxSGkLQdR268fjqARgqbrEB
-	 t23MaaT8KfHsD09IHwdDAJ/4QjH1g+DlFHiOJBbT4J4i6NaBAkTzjv4v7CjklkaLXtQ==
+	t=1798561159;
+	b=MIvuXaN3knlSQWEn7cRb/ltK2XiEwHNkm+RHy21g1obPtDdSqO5IvRa0Apnv5Xcm6rk7
+	 rrdn6pe8Gh1AS/TCeKOqISp9c20rXUHf3GbRCUrDGVaOu8ycC9G3OSGey/EGaon9RyoA7
+	 6tOVwbzAQKYN+/7HkOiUQxOrIXqOVSac20pR+37Dv/baQEay2S/rt3xqqJqjp4zzrj1o9
+	 AiN1HLGMDmQSNRpoiAqMtlpRE6Fbm69fl8X1pwNFi/6mexFh6nwqd02oRNNEGjBwaacTO
+	 joOIzUtpY4aiXtL2qAv7XJ4x2yBKd9U7Scuh3td9TfPqjlYlxjnJKDx8J8VPkwYxEMQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798561158;
+	c=relaxed/relaxed; t=1798561159;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Qv2ThsQiD1b4pJAeCe+S1u6lDKgdGdy/h3RbUAEbcUU=;
-	b=tiBPVEM1dxRVDFo9BR+vyJmVLik9QrfunVeVfo2A7NO8BxoKmb/5FL51K5Rin1angQ+r
-	 jAWXjcdjDF5p423d1WWsLjVeTQIA0/WVbYkWoKiE6Fu1eJy2sfIkiQkFEylm3IgV/z31x
-	 bNFG7PvvWGOjkEyEL3/v25EX4yd2L0jRF7aszKDCSKUYo8f5Sm0nGOfKtvg0gwZdjj/Su
-	 d0m1T5wwD/i2vFZWL0s96n4YuwP/cbASzSGKI2uS6g8mZBNNccXeE1ylHM7yPYWc+OGaP
-	 5fko7nIJV+4B6jrR3nECzpfgQBdlWD3+1ZQzXo6o7xl3eLJwxQ4kPkddEjtaot7w+xQ==
+	bh=Q1Rfeb7cYUZgZvyw/LX/csc8pqzLWfNbJajG0mqcF38=;
+	b=d96TqikSAJAZo7rYvSmLYHpA8uOY1gy2WHxqPjxpT1c8mz5xsmuA42RzRlbr3moyIZxk
+	 5Rprbc641Y0+xMdM1KclGrk1m8K0Yci/3eeUxs0iYsYGcXrlGU0fbCKgXHanY40Ck1ZIe
+	 /HyEAaEnwI3IxMZ34IACePyK1Wkpl2JLVFQRJxZLeWqnLXMO3fCAh9HI/AJdqSCYUyH2/
+	 m7v0MkoKfZrfNnJStZgjcKku1P9E061nV+V6tdcdmlDDBWb4hL7hdnwAXyYrjnCtc9mpn
+	 Ebb9I0Gplymf9ZM8y/opHg5D9aIi/3Adn6YxuS+njePRNJVESrqYyNOVZJ7kCEStGgA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6B21D1F000E4;
+	by smtp.kernel.org (Postfix) with ESMTPS id 633331F00ACA;
 	Tue, 29 Dec 2026 16:19:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798561158;
-	bh=Qv2ThsQiD1b4pJAeCe+S1u6lDKgdGdy/h3RbUAEbcUU=;
+	s=k20260515; t=1798561159;
+	bh=Q1Rfeb7cYUZgZvyw/LX/csc8pqzLWfNbJajG0mqcF38=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ICGDONXm4dCKyGLLFYvFimyKG7MkVn5Wgx5bxOL8+6UxHZvKqY3hc0cL06Wv3Qq18
-	 ZR/QKZWsCq5GmR8oW7wCUQY/CCkS610skrBoAey6w3o2gGrnglCztFjPvDtaBl4DfF
-	 UEGMVjCeeUS4HRDRw3YXvkR2LewP2lJ50/zbelWQdiJHsiVhk3Bhal5wA/1e6wHfeh
-	 hNDMkC2S0TsNx1XbYBpvCDuD9jI6ch4ugMR0bQd7BoDN65ZyGCigUYBevJ8bHmgxYY
-	 472OaUiC8J87r9KWp+pu9yj3ouByVnSLrw2GPhN6gxYI2jNZnJbQhawP1H5rUE07JM
-	 U7JMBY1qo3UWw==
+	b=SSAZT76VWWA4qHI/9CTDtp63tLCVO4aQb2ZK6vc3nkWe7aX3anX5dXpnADzx6iY89
+	 2bdsdrQOtHhgbdHuo9pAIuu56ejeqtwVdATUEpmdmTB7zP9WtO42DNLZbU3FLuKejV
+	 HTzUubvkfW9ikIYeAi5QhYxDFWjUMUynS3ffrPPGvjO5FnzII4RpCbap/6KY2OXEfX
+	 4uCSuHU2+Dqoshk4wA2uuxYBQhWf7kRYW1+GCgtnk5vp65Hf542+tebpUGw7FNqpWh
+	 gu8esyzq2T8CpCHf0ktg2MzoqylyFYebxSrjpeLBYt5Ib+Nnzg8hfrugEokoTbQOdT
+	 40lKW7thJJ0TQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A7D9258768;
+	by lkml.kernel.org (Postfix) with ESMTP id 6428D58764;
 	Tue, 29 Dec 2026 16:19:13 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Tue, 29 Dec 2026 18:17:01 +0200
-Subject: [PATCH RFC v2 05/55] pinctrl: qcom: spmi-mpp: Make direction
- changes exclusive
+Date: Tue, 29 Dec 2026 18:17:00 +0200
+Subject: [PATCH RFC v2 04/55] pinctrl: qcom: spmi-mpp: Don't report the
+ level of a disabled MPP
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-b4-spmi-pmic-flat-v2-5-93df25316059@oss.qualcomm.com>
+Message-Id: <20261229-b4-spmi-pmic-flat-v2-4-93df25316059@oss.qualcomm.com>
 References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -122,16 +122,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3313;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1143;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=Ne5IFyjewvuW3ce5EO7sf0538Pvfgou04fPHiDb5f2E=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM90lKlf2CZ3/C2xEwZJ3aT8a2f9Ghf4fYh0u9
- 4yp67a0H1mJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdJQAKCRCLPIo+Aiko
- 1XsPB/40dgElgkGhbvORk5eYoRCsgGkzRXwnK++EoCttskPqGsn381hvsGoydQ06GEABBmPdQbe
- NTl4d/8ThyzGJ/jN0/UJNs2N7F3wVTWf8hVleJbgPejYr1vnNne6/u8Qs/Ulk/2r89xPobhyK6P
- fxH/AqMrrDZBUqQFxrHTLz+FQITJUh+YCPLw4C5R0Vt/QUJu7RX5paHgVYgFypzo13M/4Cxr/fM
- urf/bz6mU8qgPHDOfTEnfqww65YwA8RCDbagGx4ewCC1CqVuPHHmLScSp8KtkgFlqkVklfOS7A8
- 0jhIADtz1UEIhw1EaBLFijswx3usyFp4TUVkmdqiRHlYaksQ
+ bh=vQsTyLioUkWQW+j2oi3x3P9PGWffmoojPgVves/8aQ4=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM90jl/rg2w1pCNoNVYAHMotviysFflroyTEMo
+ qt6HgvlyNuJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdIwAKCRCLPIo+Aiko
+ 1YMMCACG8+p6HxsJKcWtbCxTH0YD4YkaxOsu3+1blKSDeVwKzuBaDOhW7Rhvgfym+hszv1kJiN9
+ eaSfu45SBY6yEVfNAJrTjFLjsS2xQ9rBnFN0i5SRaUjPa5hG1cWzoMQoO3QOxEjnc4jQnkKK986
+ CBEogH8/Eh3JqwegaWBhyUfqgcqEwN/F+wQ9OpVySM2uZwpJ9s8WLxAfy5iADBTgwxp6UeyLRo0
+ Vgoz7bLQqOzoJ5JiZHkyPj+6S9v9YlBhuWpi9O4zCGaXnMa2fl9avxzpD4EGflehMuAcWxH88qG
+ tZBB5Dtn+CScRTOfem5MII396ifdPDyv78gBSv189DKo6PgV
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -142,84 +142,34 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-Neither direction callback clears the opposite buffer: .direction_input()
-only enables the input and .direction_output() only sets the level. As
-pmic_mpp_populate() seeds input_enabled and output_enabled from
-MODE_CTL, an MPP left as an output (or bidirectional) by the bootloader
-or by an earlier .direction_output() ends up in the bidirectional mode
-when it is switched to input, still driving the line, and an MPP left as
-an input becomes bidirectional instead of an output.
+Reading a disabled MPP returns a level, either the value last written or
+whatever the real time status register reports. A disabled MPP is in
+the high impedance state with its input buffer off, so neither of them
+is the level of the line, yet the caller has no way to tell.
 
-Disable the output when switching to input and the input when switching
-to output, so that the digital mode becomes DIGITAL_INPUT or
-DIGITAL_OUTPUT, never both, and support PIN_CONFIG_OUTPUT_ENABLE for it,
-like the GPIO driver does since commit 19fc4240358b ("pinctrl: qcom:
-spmi-gpio: make direction changes exclusive"). Bidirectional MPPs can
-still be described through pinconf.
+Return -EINVAL for a disabled MPP, like the GPIO driver has done since
+it was added.
 
 Fixes: cfb24f6ebd38 ("pinctrl: Qualcomm SPMI PMIC MPP pin controller driver")
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/pinctrl/qcom/pinctrl-spmi-mpp.c | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ drivers/pinctrl/qcom/pinctrl-spmi-mpp.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c b/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
-index d7a0c041c169..eec1183596c0 100644
+index e27f107839ba..d7a0c041c169 100644
 --- a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
 +++ b/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
-@@ -372,6 +372,9 @@ static int pmic_mpp_config_get(struct pinctrl_dev *pctldev,
- 			return -EINVAL;
- 		arg = 1;
- 		break;
-+	case PIN_CONFIG_OUTPUT_ENABLE:
-+		arg = pad->output_enabled;
-+		break;
- 	case PIN_CONFIG_LEVEL:
- 		arg = pad->out_value;
- 		break;
-@@ -449,6 +452,9 @@ static int pmic_mpp_config_set(struct pinctrl_dev *pctldev, unsigned int pin,
- 		case PIN_CONFIG_INPUT_ENABLE:
- 			pad->input_enabled = arg ? true : false;
- 			break;
-+		case PIN_CONFIG_OUTPUT_ENABLE:
-+			pad->output_enabled = arg ? true : false;
-+			break;
- 		case PIN_CONFIG_LEVEL:
- 			pad->output_enabled = true;
- 			pad->out_value = arg;
-@@ -565,22 +571,26 @@ static const struct pinconf_ops pmic_mpp_pinconf_ops = {
- static int pmic_mpp_direction_input(struct gpio_chip *chip, unsigned pin)
- {
- 	struct pmic_mpp_state *state = gpiochip_get_data(chip);
--	unsigned long config;
-+	unsigned long configs[2];
+@@ -591,6 +591,9 @@ static int pmic_mpp_get(struct gpio_chip *chip, unsigned pin)
  
--	config = pinconf_to_config_packed(PIN_CONFIG_INPUT_ENABLE, 1);
-+	configs[0] = pinconf_to_config_packed(PIN_CONFIG_OUTPUT_ENABLE, 0);
-+	configs[1] = pinconf_to_config_packed(PIN_CONFIG_INPUT_ENABLE, 1);
+ 	pad = state->ctrl->desc->pins[pin].drv_data;
  
--	return pmic_mpp_config_set(state->ctrl, pin, &config, 1);
-+	return pmic_mpp_config_set(state->ctrl, pin, configs,
-+				   ARRAY_SIZE(configs));
- }
- 
- static int pmic_mpp_direction_output(struct gpio_chip *chip,
- 				     unsigned pin, int val)
- {
- 	struct pmic_mpp_state *state = gpiochip_get_data(chip);
--	unsigned long config;
-+	unsigned long configs[2];
- 
--	config = pinconf_to_config_packed(PIN_CONFIG_LEVEL, val);
-+	configs[0] = pinconf_to_config_packed(PIN_CONFIG_INPUT_ENABLE, 0);
-+	configs[1] = pinconf_to_config_packed(PIN_CONFIG_LEVEL, val);
- 
--	return pmic_mpp_config_set(state->ctrl, pin, &config, 1);
-+	return pmic_mpp_config_set(state->ctrl, pin, configs,
-+				   ARRAY_SIZE(configs));
- }
- 
- static int pmic_mpp_get(struct gpio_chip *chip, unsigned pin)
++	if (!pad->is_enabled)
++		return -EINVAL;
++
+ 	if (pad->input_enabled) {
+ 		ret = pmic_mpp_read(state, pad, PMIC_MPP_REG_RT_STS);
+ 		if (ret < 0)
 
 -- 
 2.47.3
