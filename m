@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798561179;
-	b=0XNmxx/xHQyPcrKxm23/uU8ZzrR+GOX9RUppqVDhX0wCpsuqETtAMy5uVObVxQzFq2Wh
-	 1tIc9rEyRh8LSKYPTP1Firzw5cTFqC91LpgxhJL7fM5ih8AlGtsotu7wgK3JaZU0lC4X4
-	 Kba4cz4tYNbg0WSdZsZfwNyJ//dRzMr9BIu0TQ2i+4q53rHzeW0sVAEK1ntMYp2Bp2QnU
-	 Pd+EgB0ocFxlRD2ltbxEgXaPe0jPrZDeGnTC3jzPUUL1V0CErJ5r8Ay7CV5ycI6rUBwOc
-	 5Z7aBGR6hgdAX1H94Em5DAFvhwks/dplGtm2ma3jyHiNqzBmQgIxbimhfT08bvMCBMA==
+	t=1798561176;
+	b=mPRGy+xlzLb4PvfQH++tMfuKhTM2/JIhLE4JgwvdiVmTJXfs1fABOWO36OMVEi8RVVE6
+	 z/VNJ33GW34fBv72nFEQma+tA3MEBtQxZc9eo5wEdWpBUJfFabLfDAWE9TOzwEnVNlE5l
+	 7iP9baLFFlbzsyB+L73GTJi3/4PWP9XaNjXHpDSfK8giN+s3gXpsS50fhVw5mGIM8Ylhn
+	 v5hnATYDrXePmrxpgwgLX3iSd0FZ8OmmjHBJuiNGDaeZcGTu4P2ZxHAiAOqO4YiCOHMlx
+	 hDEaWGpK2fXU7P9dwu3jngt5PnzhBNGLEhPRiBDD88+QmhNGj2s6sVqu5DrORD0L16g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561179;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561176;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SPNnkOe4qKD4W96eZL2Ko+OYfPuxFMEN7+eb/kfSCFo=;
-	b=ETKHGuJtkmR31zGf2izGX0Z0/k6xlcJKtNxWO/q4hFOpBJIu2W10+ge4j/Ge/uLoXaXj
-	 slm71ZyOGMPX7r13gRfDqQlDpREaRDiTcJrn9GSUiLYAGF7hgE8ANCi6KxsqETkNTjgYT
-	 MZ6b8YJjTxx21rZ08BD130wuxLlIqpLLELfuKyVYepoxP+Cxv7dx3h0Jcr1lqTUS0a20F
-	 zV0846g7xbMQmT375/PtDok3NlwQidSQ3OxQlIBo2q5vYy83jrwV1omwco1T0ZsM5vtCk
-	 9K5Q3SIcnS54H8seVMdQLJEkrDPsn1fmHRRk4qPetQt/GAzo+/R85G7GKaplG/40yAA==
+	bh=hE0vghX7Nc430wJuZxOEEU//ZZKNbXY9aXZ0U4fDkos=;
+	b=P5PGQfF1XWYi+etJYhNwbIo1x12KDGJboSp7gNgHKOqp7a4YW7jSeu9z+nbspVp4JKOC
+	 DhVZydHAfxs3lGvVFuKM1UXpY36vC1osl2LCEl0jupmN2zj2RgZs6CohC6BMRSDxuzKuN
+	 RQaAFpsC4AXLBk4paJbSf0zDGphn/r6zbbLcbEgVQGouWEGBkAe1lojxJ69fn4OGZzeJ0
+	 p40bvXVItYiYfZLybCjMXYn+9HGaOnNsq83+DYAohtVt4Zi0YkENDMqIchyl0Qik82CjB
+	 FFGGuhMxnJEYlP0gMSVna+PsDAJs/KCyVfqCBZkrDA8bltz9JbFUM6tNxAH7/m8kxQg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HgWi+M3y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RdrBQrxy;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6E8E606B03B;
-	Tue, 29 Dec 2026 16:19:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E37DD606AEA2;
+	Tue, 29 Dec 2026 16:19:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HgWi+M3y
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RdrBQrxy
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798561179;
-	b=DpONOhX2iq7SuOLNKiT07c983YRuO2I2S87EbVjv12a5H2zY8JjOm8h1J1gx15Yz4Jff
-	 QPWYf1t1vi+hYFHlQpILUGJYBBVLptr7oUp4Z+0hmlQjl9kl+FsR0BBkdj4SMP1KYFmiv
-	 gThs7X3nsaUoMclTF3g39tNDidBGjlj3z6lxn141JmukOBLpIn0cYcA1sQuK9nCU8aGyi
-	 jgTkiupRzmYSt/AexlXBaJGY426ddhpfTlEEk9vqTVhYG+7ZVk8kRhyS8u6DOKc0v/YoX
-	 KOkLAn1netNEPSKBYU9D3X1CuUL1ZdDaJwYhZdR8NSGUDsIheAL+xlZ4oUWqM0weMIg==
+	t=1798561175;
+	b=Yy3VOS7vEh1KBdjyT/nxOiuhRpg/skM6TO5M32OwDhTSZhhxCz179CKuzmZkLSXd/ry+
+	 PcfD86rm5cZyacGPZFIlkQVVcZ534LKMVpX9/EWIREUs1/OfHSDrJ6QKnx1du7tlOAVqB
+	 O+PNk4xmwz69y+pBBSXzNwlhQg59Lg3KFxfu5fA2get5QQd2sPraRF1CFo/s0dyd5CqbO
+	 2/+AwZYNnLy9ePN+L+o2ow0zYMD6JaE5EMH7GhaEavz1y7Mt5+hisBlK0p7eb0j8fiOu1
+	 RjikteWvSruRgfcr6fKLMMB5KIYvuG9SAQhIYs4aBMutqq8TNMdafznCWECHvIwbOhg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798561179;
+	c=relaxed/relaxed; t=1798561175;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SPNnkOe4qKD4W96eZL2Ko+OYfPuxFMEN7+eb/kfSCFo=;
-	b=tlitnfDg/jw4u+etHUXCX9gUMvRpQGyYTzdDpsnwgJ3Pf7D6ou0vkNs9n77pr9ddW97M
-	 xSwlZMSmt4EEX3h+jeknD5MvIDxI8kGEcr8R7AU16MdqyijcAOHNrDJ4LsJcAJAr0Zy+X
-	 SeznxVNxR6IyspXqiURMT5KQbhsAYdl0/pbpVD9ERdMxJ7p94Wxn3v16NnCUomVp09RiR
-	 Ia4mH8IBKLxgJWS9Wj8FhtvgFJz4ouC9v3Y8CoM9VyVGH8lWGoTinfihz0Iuf9U9w5UbU
-	 eNUPvv6AoXl/QRPncC9528j2E0DLJiQwMq14NOVgIaE/qW+JCwLAAiOVzt/ROvl9xTQ==
+	bh=hE0vghX7Nc430wJuZxOEEU//ZZKNbXY9aXZ0U4fDkos=;
+	b=1Rz1YGzml8BlJHzzGBzqhBDhAzBye37H/k35A55kTpw9dFXtHM6zC4cNPcokK0CnR1rI
+	 HT4THdNLyKGq0/6murEBMbNUzFnJMeFiM+5X9s+L8A9DHoypI9bUyfPj4kwVpSRwKMKYy
+	 VbN7V+YW5gir7s047fOhAP8FyJuH3U7Qfen43ap2LRPNZkzI3vAeNxltlfJ08o71kdr+d
+	 OwVavz/5a5/QFmHrzNQlrWh5+AAavIMJIgwLk88cvM/kQlVf4q897MpA+QaaL3vpmxGy3
+	 A5WDKRLM3pMwaVAEQGdCNJcCc02j+WGy4NTTqWv7gGsit4mYeSXYdkY1MphYMkSdzpQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 17CF21F000E8;
-	Tue, 29 Dec 2026 16:19:32 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4C2951F000E4;
+	Tue, 29 Dec 2026 16:19:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798561179;
-	bh=SPNnkOe4qKD4W96eZL2Ko+OYfPuxFMEN7+eb/kfSCFo=;
+	s=k20260515; t=1798561175;
+	bh=hE0vghX7Nc430wJuZxOEEU//ZZKNbXY9aXZ0U4fDkos=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HgWi+M3yChwfhVn5zP9kdeA1X8OtZ6QPzSP3QikyIVvvSkVUlQVZGLdb8I3owjomk
-	 GOscxKoWf3BFg4ZF+etSb+CXJJoyypPPiTPogkBH2m9bvmS1dvpo02dAoW/oLuy4Ip
-	 M9iTYIDNTUh8HJENHBlGcEVpLsMz4TSqN7Z3lWbZx3svgd3FtkcXMzPtnfb+RnbstO
-	 z0EbYnP/E5gaFL9Rs8GdufTL1hm6dhfBxWHCIqUES+pkfJ4yDeJu7ODO1+zkX55U7Y
-	 TFqBWfuaSDLtDIbFIr6i7sVaFJ++TyYcTVEoLQ9NH14M0pmi18fv4maideWXnC+mpI
-	 wzLKbSrAXBZpg==
+	b=RdrBQrxyq48gzfap0XlaXPmjNmx/YV7y1IQuqTHeLsKbX5K5nlhihabmDsBCf39Oc
+	 vJYjL8feYXaQois5m9d2gM3OL9OwPLj3E0h6qoMuhDDEqCEB9XRJYTkEFAg+EhYoqk
+	 cywiIbsK8kmWPg6B5QjXFB12GqjAI8MPkOi/tHo7QhbYnzaTgWW/q+ZuMRnmJ06MEW
+	 IromoFQuEjtEzirL+xohx43UNnzihNrSh6JvGlsL2VqAIQfTLXpPdvNHjVp9xqGUTN
+	 WTuL78aXYfhJyZ6VYwNzgo7L9A+8kdF7yTBao5fXAMdyXGMEIZwwj2Yn+LFTHEOPMB
+	 M2qN1JfaQ51gg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1460C587AF;
-	Tue, 29 Dec 2026 16:19:19 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3DC76587A3;
+	Tue, 29 Dec 2026 16:19:18 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Tue, 29 Dec 2026 18:17:20 +0200
-Subject: [PATCH RFC v2 24/55] pinctrl: qcom: spmi: Support devices with
- both GPIOs and MPPs
+Date: Tue, 29 Dec 2026 18:17:17 +0200
+Subject: [PATCH RFC v2 21/55] thermal: qcom: adc-tm5: Support devices
+ created by the PMIC driver
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-b4-spmi-pmic-flat-v2-24-93df25316059@oss.qualcomm.com>
+Message-Id: <20261229-b4-spmi-pmic-flat-v2-21-93df25316059@oss.qualcomm.com>
 References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -122,16 +122,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5418;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=15741;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=tBSYgDD2E8dVlIHX2Z4UpuHvdxjw5onmO5YxB8+xfWE=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM91ARZRmOio6W39ksnZws8WBNRAolYLVaJa1m
- 4pGdC3Pi5uJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdQAAKCRCLPIo+Aiko
- 1e50B/4qwr5gP3vHKrSPI8qp0i8FJ18xMaz5HGOUEfVUM7yJidzCy55gdSbDL9V7TPsak0VLZFq
- mjkSrDdHYuFrtz/O8Xoy8X7WyH3xHMFCHkj6q6oXg1li8w1b2KNC0z+kPZ3pg2ekkiujYmRnfql
- AK8hUNr94lliio5eGcZaIOmaDAJa+ooBs97SgFEOU6NikwGcJ2RGOGfyKB0KOWBnHvMoEJMwneg
- gGhdh4uoBqRXA4bZS4ynpk5I7V5nFEzYizuD5zcmqfiJkXaeoDuOeadhauUETiMuDRuhGWsVJws
- SlAZQL2J9zoljvEGLe2GBPYk/E4bZ2tsb2LK7joDd4g4s9Da
+ bh=yd39KIeAi0AA62LrTZV/5j2nTHH6IGKjE6i9n1onMHg=;
+ b=kA0DAAoBizyKPgIpKNUByyZiAGsz3TyhCYquPJTklfU4F3hT8gJ/NHw4NUWh2Fzam1neHFQS1
+ IkBMwQAAQoAHRYhBExwhJVcsmNW8LiVf4s8ij4CKSjVBQJrM908AAoJEIs8ij4CKSjVL68H/0A5
+ HtGmvcNmLHXrxs81zGcqolf6dizHsiWGAv2fuy2XzzZ1M1JNLFcT3cRbQCSC5X1cCYFfCaySNgx
+ cUgi/bd9/z2s1d91If98u/vggrFkQlyJ0Qrn+Hqzc5H5/OpNbhAoCohpOWdPiHQfcEFISdOpiEy
+ FXIN2kxWaJHsbx8OBNRP9n+gcqTLMQ7g+zEL4XGRmgfW1A9dJHjIyhhNHxjkc8ROLKtocRUGnWy
+ fEPGEwOufYiISH7UHvcHEq11DC4MeGS3Y7+C9lL00T8jP8suzCiVXPUJNvWHyIR5Gey+9OF5V8I
+ Mq5vq1VXK+64/KKD+r6ygm2eJXlF7QKoayGnyRM=
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -142,142 +142,458 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-PMICs described by a single device node provide all their pins through
-one pin controller and one GPIO controller, the PMIC node itself. On
-PMICs having both GPIOs and MPPs, like PM8916, these must cover both
-kinds of pins. Two pin controllers sharing a node would not work: the
-pinctrl core resolves a pin state to the controller of the node it is
-found under, so the states of one of them would always be looked up
-with the other one.
+The driver depends on the device node of the function for the register
+base and the match data. This prevents it from being used if the
+function is instantiated by the PMIC driver, as such a function has no
+reg or compatible properties.
 
-Support devices with both GPIOs and MPPs, starting with PM8916. The pins
-are the GPIOs, followed by the MPPs, so on PM8916 GPIO n is line n - 1
-of the GPIO chip and MPP n is line 4 + n - 1. The DT line and interrupt
-numbers are one-based as before, so MPP n is described as 4 + n. The
-first register range of such a device is the base of the GPIO block, the
-second one the base of the MPP block. As the pins of the two types share
-the pin controller, its custom parameters are the union of the GPIO and
-MPP ones, with the MPP ones renumbered to follow the GPIO ones.
+Moreover, the channel nodes of the ADC_TM function repeat the settings
+of the ADC channels they monitor and refer to them by io-channels. The
+reg property of these nodes is the index of the monitoring slot, which
+the thermal zones have to use as the sensor ID, although it has no
+meaning outside of the driver.
+
+Use the helpers which support both cases and add a platform device ID
+table, so that the driver can be matched and loaded for such devices.
+
+The PMIC driver creates the function with the node of the ADC, as it
+does for ADC5 Gen3. Monitor the channels marked with qcom,adc-tm, taking
+the settings from the ADC channel and assigning the slots in the order
+of the channels. Use the ADC channel number as the sensor ID and fail if
+more channels are marked than there are slots.
+
+Gen1 ADC_TM applies one decimation and number of samples to all
+channels, while the ADC applies them per channel. Keep describing them
+per channel rather than adding ADC_TM-wide properties to the ADC node:
+take them from the monitored channels and fail if they differ. The
+hardware settling time is read in the units used by the ADC, the delays
+which only the older ADC5 versions support are rejected. Channels
+without qcom,pre-scaling are monitored with 1:1 pre-scaling, the default
+of the thermistor channels.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/pinctrl/qcom/pinctrl-spmi-gpio.c | 79 ++++++++++++++++++++++++--------
- 1 file changed, 60 insertions(+), 19 deletions(-)
+ drivers/thermal/qcom/qcom-spmi-adc-tm5.c | 267 +++++++++++++++++++++++--------
+ 1 file changed, 202 insertions(+), 65 deletions(-)
 
-diff --git a/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c b/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
-index efac4ded3375..0859fe854928 100644
---- a/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
-+++ b/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
-@@ -230,11 +230,11 @@ enum pmic_gpio_func_index {
+diff --git a/drivers/thermal/qcom/qcom-spmi-adc-tm5.c b/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
+index 12d30affcc5d..d2c04054cfb6 100644
+--- a/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
++++ b/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
+@@ -15,11 +15,14 @@
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
++#include <linux/property.h>
+ #include <linux/regmap.h>
+ #include <linux/thermal.h>
  
- #define PMIC_MPP_PHYSICAL_OFFSET		1
+ #include <linux/unaligned.h>
  
--/* Qualcomm specific MPP pin configurations */
--#define PMIC_MPP_CONF_AMUX_ROUTE		(PIN_CONFIG_END + 1)
--#define PMIC_MPP_CONF_ANALOG_LEVEL		(PIN_CONFIG_END + 2)
--#define PMIC_MPP_CONF_DTEST_SELECTOR		(PIN_CONFIG_END + 3)
--#define PMIC_MPP_CONF_PAIRED			(PIN_CONFIG_END + 4)
-+/* Qualcomm specific MPP pin configurations, distinct from the GPIO ones */
-+#define PMIC_MPP_CONF_AMUX_ROUTE		(PIN_CONFIG_END + 6)
-+#define PMIC_MPP_CONF_ANALOG_LEVEL		(PIN_CONFIG_END + 7)
-+#define PMIC_MPP_CONF_DTEST_SELECTOR		(PIN_CONFIG_END + 8)
-+#define PMIC_MPP_CONF_PAIRED			(PIN_CONFIG_END + 9)
++#include <soc/qcom/qcom-spmi-pmic.h>
++
+ #include "../thermal_hwmon.h"
  
- /**
-  * struct pmic_gpio_pad - keep current GPIO or MPP settings
-@@ -1791,6 +1791,38 @@ static const struct irq_chip spmi_mpp_irq_chip = {
- 	GPIOCHIP_IRQ_RESOURCE_HELPERS,
- };
+ /*
+@@ -166,6 +169,7 @@ struct adc_tm5_data {
+ 	const u32 full_scale_code_volt;
+ 	unsigned int *decimation;
+ 	unsigned int *hw_settle;
++	unsigned int *adc_hw_settle;
+ 	int (*disable_channel)(struct adc_tm5_channel *channel);
+ 	int (*configure)(struct adc_tm5_channel *channel, int low, int high);
+ 	irqreturn_t (*isr)(int irq, void *data);
+@@ -178,6 +182,7 @@ struct adc_tm5_data {
+  * struct adc_tm5_channel - ADC Thermal Monitoring channel data.
+  * @channel: channel number.
+  * @adc_channel: corresponding ADC channel number.
++ * @sensor_id: thermal sensor ID of the channel.
+  * @cal_method: calibration method.
+  * @prescale: channel scaling performed on the input signal.
+  * @hw_settle_time: the time between AMUX being configured and the
+@@ -195,6 +200,7 @@ struct adc_tm5_data {
+ struct adc_tm5_channel {
+ 	unsigned int		channel;
+ 	unsigned int		adc_channel;
++	unsigned int		sensor_id;
+ 	enum adc_tm5_cal_method	cal_method;
+ 	unsigned int		prescale;
+ 	unsigned int		hw_settle_time;
+@@ -670,18 +676,18 @@ static int adc_tm5_register_tzd(struct adc_tm5_chip *adc_tm)
+ 	for (i = 0; i < adc_tm->nchannels; i++) {
+ 		adc_tm->channels[i].chip = adc_tm;
+ 		tzd = devm_thermal_of_zone_register(adc_tm->dev,
+-						    adc_tm->channels[i].channel,
++						    adc_tm->channels[i].sensor_id,
+ 						    &adc_tm->channels[i],
+ 						    &adc_tm5_thermal_ops);
+ 		if (IS_ERR(tzd)) {
+ 			if (PTR_ERR(tzd) == -ENODEV) {
+ 				dev_dbg(adc_tm->dev, "thermal sensor on channel %d is not used\n",
+-					 adc_tm->channels[i].channel);
++					 adc_tm->channels[i].sensor_id);
+ 				continue;
+ 			}
  
-+static int pmic_pin_set_custom_params(struct pmic_gpio_state *state,
-+				      struct pinctrl_desc *pctrldesc)
+ 			dev_err(adc_tm->dev, "Error registering TZ zone for channel %d: %pe\n",
+-				adc_tm->channels[i].channel, tzd);
++				adc_tm->channels[i].sensor_id, tzd);
+ 			return PTR_ERR(tzd);
+ 		}
+ 		adc_tm->channels[i].tzd = tzd;
+@@ -729,7 +735,8 @@ static int adc_tm5_init(struct adc_tm5_chip *chip)
+ 
+ 	for (i = 0; i < chip->nchannels; i++) {
+ 		if (chip->channels[i].channel >= channels_available) {
+-			dev_err(chip->dev, "Invalid channel %d\n", chip->channels[i].channel);
++			dev_err(chip->dev, "Invalid channel %d, %u channels available\n",
++				chip->channels[i].channel, channels_available);
+ 			return -EINVAL;
+ 		}
+ 	}
+@@ -764,7 +771,8 @@ static int adc_tm5_gen2_init(struct adc_tm5_chip *chip)
+ 
+ 	for (i = 0; i < chip->nchannels; i++) {
+ 		if (chip->channels[i].channel >= channels_available) {
+-			dev_err(chip->dev, "Invalid channel %d\n", chip->channels[i].channel);
++			dev_err(chip->dev, "Invalid channel %d, %u channels available\n",
++				chip->channels[i].channel, channels_available);
+ 			return -EINVAL;
+ 		}
+ 	}
+@@ -774,12 +782,83 @@ static int adc_tm5_gen2_init(struct adc_tm5_chip *chip)
+ 	return ret;
+ }
+ 
++static int adc_tm5_get_dt_channel_config(struct adc_tm5_chip *adc_tm,
++					 struct adc_tm5_channel *channel,
++					 struct device_node *node,
++					 const char *hw_settle_prop,
++					 const unsigned int *hw_settle)
 +{
-+	struct pinconf_generic_params *params;
-+	struct pin_config_item __maybe_unused *items;
-+	unsigned int ngpio = state->ngpios ? ARRAY_SIZE(pmic_gpio_bindings) : 0;
-+	unsigned int nmpp = state->nmpps ? ARRAY_SIZE(pmic_mpp_bindings) : 0;
++	const char *name = node->name;
++	struct device *dev = adc_tm->dev;
++	u32 value, varr[2];
++	int ret;
 +
-+	params = devm_kzalloc_objs(state->dev, *params, ngpio + nmpp);
-+	if (!params)
-+		return -ENOMEM;
++	ret = of_property_read_u32_array(node, "qcom,pre-scaling", varr, 2);
++	if (!ret) {
++		ret = qcom_adc5_prescaling_from_dt(varr[0], varr[1]);
++		if (ret < 0) {
++			dev_err(dev, "%s: invalid pre-scaling <%d %d>\n",
++				name, varr[0], varr[1]);
++			return ret;
++		}
++		channel->prescale = ret;
++	} else {
++		/* 1:1 prescale is index 0 */
++		channel->prescale = 0;
++	}
 +
-+	memcpy(params, pmic_gpio_bindings, ngpio * sizeof(*params));
-+	memcpy(params + ngpio, pmic_mpp_bindings, nmpp * sizeof(*params));
++	ret = of_property_read_u32(node, hw_settle_prop, &value);
++	if (!ret) {
++		ret = qcom_adc5_hw_settle_time_from_dt(value, hw_settle);
++		if (ret < 0) {
++			dev_err(dev, "%s invalid %s %d\n", name, hw_settle_prop, value);
++			return ret;
++		}
++		channel->hw_settle_time = ret;
++	} else {
++		channel->hw_settle_time = VADC_DEF_HW_SETTLE_TIME;
++	}
 +
-+	pctrldesc->num_custom_params = ngpio + nmpp;
-+	pctrldesc->custom_params = params;
++	if (of_property_read_bool(node, "qcom,ratiometric"))
++		channel->cal_method = ADC_TM5_RATIOMETRIC_CAL;
++	else
++		channel->cal_method = ADC_TM5_ABSOLUTE_CAL;
 +
-+#ifdef CONFIG_DEBUG_FS
-+	items = devm_kzalloc_objs(state->dev, *items, ngpio + nmpp);
-+	if (!items)
-+		return -ENOMEM;
++	if (adc_tm->data->gen == ADC_TM5_GEN2 || dev_of_node_reused(dev)) {
++		ret = of_property_read_u32(node, "qcom,decimation", &value);
++		if (!ret) {
++			ret = qcom_adc5_decimation_from_dt(value, adc_tm->data->decimation);
++			if (ret < 0) {
++				dev_err(dev, "invalid decimation %d\n", value);
++				return ret;
++			}
++			channel->decimation = ret;
++		} else {
++			channel->decimation = ADC5_DECIMATION_DEFAULT;
++		}
 +
-+	memcpy(items, pmic_conf_items, ngpio * sizeof(*items));
-+	memcpy(items + ngpio, pmic_mpp_conf_items, nmpp * sizeof(*items));
-+
-+	pctrldesc->custom_conf_items = items;
-+#endif
++		ret = of_property_read_u32(node, "qcom,avg-samples", &value);
++		if (!ret) {
++			ret = qcom_adc5_avg_samples_from_dt(value);
++			if (ret < 0) {
++				dev_err(dev, "invalid avg-samples %d\n", value);
++				return ret;
++			}
++			channel->avg_samples = ret;
++		} else {
++			channel->avg_samples = VADC_DEF_AVG_SAMPLES;
++		}
++	}
 +
 +	return 0;
 +}
 +
- static int pmic_gpio_probe(struct platform_device *pdev)
+ static int adc_tm5_get_dt_channel_data(struct adc_tm5_chip *adc_tm,
+ 				       struct adc_tm5_channel *channel,
+ 				       struct device_node *node)
  {
- 	struct irq_domain *parent_domain;
-@@ -1850,23 +1882,31 @@ static int pmic_gpio_probe(struct platform_device *pdev)
- 	pctrldesc->name = dev_name(dev);
- 	pctrldesc->pins = pindesc;
- 	pctrldesc->npins = npins;
-+	ret = pmic_pin_set_custom_params(state, pctrldesc);
-+	if (ret)
-+		return ret;
-+
- 	if (state->ngpios) {
--		pctrldesc->num_custom_params = ARRAY_SIZE(pmic_gpio_bindings);
--		pctrldesc->custom_params = pmic_gpio_bindings;
--#ifdef CONFIG_DEBUG_FS
--		pctrldesc->custom_conf_items = pmic_conf_items;
--#endif
- 		ret = pmic_gpio_add_pins(state, reg, pindesc, pads);
+ 	const char *name = node->name;
+-	u32 chan, value, adc_channel, varr[2];
++	u32 chan, adc_channel;
+ 	int ret;
+ 	struct device *dev = adc_tm->dev;
+ 	struct of_phandle_args args;
+@@ -796,6 +875,7 @@ static int adc_tm5_get_dt_channel_data(struct adc_tm5_chip *adc_tm,
+ 	}
+ 
+ 	channel->channel = chan;
++	channel->sensor_id = chan;
+ 
+ 	/*
+ 	 * We are tied to PMIC's ADC controller, which always use single
+@@ -830,65 +910,43 @@ static int adc_tm5_get_dt_channel_data(struct adc_tm5_chip *adc_tm,
+ 		return dev_err_probe(dev, PTR_ERR(channel->iio), "%s: error getting channel\n",
+ 				     name);
+ 
+-	ret = of_property_read_u32_array(node, "qcom,pre-scaling", varr, 2);
+-	if (!ret) {
+-		ret = qcom_adc5_prescaling_from_dt(varr[0], varr[1]);
+-		if (ret < 0) {
+-			dev_err(dev, "%s: invalid pre-scaling <%d %d>\n",
+-				name, varr[0], varr[1]);
+-			return ret;
+-		}
+-		channel->prescale = ret;
 -	} else {
--		pctrldesc->num_custom_params = ARRAY_SIZE(pmic_mpp_bindings);
--		pctrldesc->custom_params = pmic_mpp_bindings;
--#ifdef CONFIG_DEBUG_FS
--		pctrldesc->custom_conf_items = pmic_mpp_conf_items;
--#endif
--		ret = pmic_mpp_add_pins(state, reg, pindesc, pads);
-+		if (ret < 0)
+-		/* 1:1 prescale is index 0 */
+-		channel->prescale = 0;
+-	}
++	return adc_tm5_get_dt_channel_config(adc_tm, channel, node, "qcom,hw-settle-time-us",
++					     adc_tm->data->hw_settle);
++}
+ 
+-	ret = of_property_read_u32(node, "qcom,hw-settle-time-us", &value);
+-	if (!ret) {
+-		ret = qcom_adc5_hw_settle_time_from_dt(value, adc_tm->data->hw_settle);
+-		if (ret < 0) {
+-			dev_err(dev, "%s invalid hw-settle-time-us %d us\n",
+-				name, value);
+-			return ret;
+-		}
+-		channel->hw_settle_time = ret;
+-	} else {
+-		channel->hw_settle_time = VADC_DEF_HW_SETTLE_TIME;
+-	}
++static int adc_tm5_get_dt_adc_channel_data(struct adc_tm5_chip *adc_tm,
++					   struct adc_tm5_channel *channel,
++					   unsigned int slot,
++					   struct device_node *node)
++{
++	struct fwnode_reference_args iiospec = {
++		.fwnode = dev_fwnode(adc_tm->dev),
++		.nargs = 1,
++	};
++	struct device *dev = adc_tm->dev;
++	u32 adc_channel;
++	int ret;
+ 
+-	if (of_property_read_bool(node, "qcom,ratiometric"))
+-		channel->cal_method = ADC_TM5_RATIOMETRIC_CAL;
+-	else
+-		channel->cal_method = ADC_TM5_ABSOLUTE_CAL;
++	ret = of_property_read_u32(node, "reg", &adc_channel);
++	if (ret)
++		return dev_err_probe(dev, ret, "%pOFn: invalid ADC channel\n", node);
+ 
+-	if (adc_tm->data->gen == ADC_TM5_GEN2) {
+-		ret = of_property_read_u32(node, "qcom,decimation", &value);
+-		if (!ret) {
+-			ret = qcom_adc5_decimation_from_dt(value, adc_tm->data->decimation);
+-			if (ret < 0) {
+-				dev_err(dev, "invalid decimation %d\n", value);
+-				return ret;
+-			}
+-			channel->decimation = ret;
+-		} else {
+-			channel->decimation = ADC5_DECIMATION_DEFAULT;
+-		}
++	if ((adc_tm->data->gen == ADC_TM5_GEN2 ? adc_channel & 0xff : adc_channel) >=
++	    ADC5_MAX_CHANNEL)
++		return dev_err_probe(dev, -EINVAL, "%pOFn: invalid ADC channel\n", node);
+ 
+-		ret = of_property_read_u32(node, "qcom,avg-samples", &value);
+-		if (!ret) {
+-			ret = qcom_adc5_avg_samples_from_dt(value);
+-			if (ret < 0) {
+-				dev_err(dev, "invalid avg-samples %d\n", value);
+-				return ret;
+-			}
+-			channel->avg_samples = ret;
+-		} else {
+-			channel->avg_samples = VADC_DEF_AVG_SAMPLES;
+-		}
+-	}
++	channel->channel = slot;
++	channel->adc_channel = adc_channel;
++	channel->sensor_id = adc_channel;
+ 
+-	return 0;
++	iiospec.args[0] = adc_channel;
++	channel->iio = devm_fwnode_iio_channel_get_by_args(dev, &iiospec);
++	if (IS_ERR(channel->iio))
++		return dev_err_probe(dev, PTR_ERR(channel->iio), "%pOFn: error getting channel\n",
++				     node);
++
++	return adc_tm5_get_dt_channel_config(adc_tm, channel, node, "qcom,hw-settle-time",
++					     adc_tm->data->adc_hw_settle);
+ }
+ 
+ static const struct adc_tm5_data adc_tm5_data_pmic = {
+@@ -897,6 +955,9 @@ static const struct adc_tm5_data adc_tm5_data_pmic = {
+ 	.hw_settle = (unsigned int []) { 15, 100, 200, 300, 400, 500, 600, 700,
+ 					 1000, 2000, 4000, 8000, 16000, 32000,
+ 					 64000, 128000 },
++	/* The ADC lists the delays from 1 ms in milliseconds */
++	.adc_hw_settle = (unsigned int []) { 15, 100, 200, 300, 400, 500, 600,
++					     700, 1, 2, 4, 8, 16, 32, 64, 128 },
+ 	.disable_channel = adc_tm5_disable_channel,
+ 	.configure = adc_tm5_configure,
+ 	.isr = adc_tm5_isr,
+@@ -924,6 +985,9 @@ static const struct adc_tm5_data adc_tm5_gen2_data_pmic = {
+ 	.hw_settle = (unsigned int []) { 15, 100, 200, 300, 400, 500, 600, 700,
+ 					 1000, 2000, 4000, 8000, 16000, 32000,
+ 					 64000, 128000 },
++	.adc_hw_settle = (unsigned int []) { 15, 100, 200, 300, 400, 500, 600,
++					     700, 1000, 2000, 4000, 8000, 16000,
++					     32000, 64000, 128000 },
+ 	.disable_channel = adc_tm5_gen2_disable_channel,
+ 	.configure = adc_tm5_gen2_configure,
+ 	.isr = adc_tm5_gen2_isr,
+@@ -932,16 +996,72 @@ static const struct adc_tm5_data adc_tm5_gen2_data_pmic = {
+ 	.gen = ADC_TM5_GEN2,
+ };
+ 
++static unsigned int adc_tm5_count_adc_channels(struct device_node *node)
++{
++	unsigned int count = 0;
++
++	for_each_available_child_of_node_scoped(node, child)
++		if (of_property_read_bool(child, "qcom,adc-tm"))
++			count++;
++
++	return count;
++}
++
++static int adc_tm5_get_dt_adc_channels(struct adc_tm5_chip *adc_tm, struct device_node *node)
++{
++	unsigned int slot = 0;
++	int ret;
++
++	for_each_available_child_of_node_scoped(node, child) {
++		if (!of_property_read_bool(child, "qcom,adc-tm"))
++			continue;
++
++		ret = adc_tm5_get_dt_adc_channel_data(adc_tm, &adc_tm->channels[slot],
++						      slot, child);
++		if (ret)
 +			return ret;
++
++		slot++;
 +	}
 +
-+	if (state->nmpps) {
-+		/* The MPP block is the second register range of a mixed device */
-+		if (state->ngpios) {
-+			ret = qcom_pmic_get_base(pdev, 1, &reg);
-+			if (ret < 0) {
-+				dev_err(dev, "missing MPP base address");
-+				return ret;
-+			}
-+		}
++	if (adc_tm->data->gen == ADC_TM5_GEN2)
++		return 0;
 +
-+		ret = pmic_mpp_add_pins(state, reg, pindesc + state->ngpios,
-+					pads + state->ngpios);
-+		if (ret < 0)
-+			return ret;
- 	}
--	if (ret < 0)
--		return ret;
++	adc_tm->decimation = adc_tm->channels[0].decimation;
++	adc_tm->avg_samples = adc_tm->channels[0].avg_samples;
++
++	for (slot = 1; slot < adc_tm->nchannels; slot++)
++		if (adc_tm->channels[slot].decimation != adc_tm->decimation ||
++		    adc_tm->channels[slot].avg_samples != adc_tm->avg_samples)
++			return dev_err_probe(adc_tm->dev, -EINVAL,
++					     "ADC channel %#x: decimation or averaging differs from other monitored channels\n",
++					     adc_tm->channels[slot].adc_channel);
++
++	return 0;
++}
++
+ static int adc_tm5_get_dt_data(struct adc_tm5_chip *adc_tm, struct device_node *node)
+ {
+ 	struct adc_tm5_channel *channels;
++	bool adc_node = dev_of_node_reused(adc_tm->dev);
+ 	u32 value;
+ 	int ret;
+ 	struct device *dev = adc_tm->dev;
  
- 	state->chip = pmic_gpio_gpio_template;
- 	state->chip.parent = dev;
-@@ -2042,6 +2082,7 @@ static const struct platform_device_id pmic_gpio_id_table[] = {
- 	{ .name = "pm8150c-gpio", .driver_data = (kernel_ulong_t)PMIC_GPIOS(12) },
- 	{ .name = "pm8150l-gpio", .driver_data = (kernel_ulong_t)PMIC_GPIOS(12) },
- 	{ .name = "pm8350c-gpio", .driver_data = (kernel_ulong_t)PMIC_GPIOS(9) },
-+	{ .name = "pm8916-gpio-mpp", .driver_data = (kernel_ulong_t)PMIC_GPIOS_MPPS(4, 4) },
- 	{ .name = "pmi632-gpio", .driver_data = (kernel_ulong_t)PMIC_GPIOS(8) },
- 	{ .name = "pmk8350-gpio", .driver_data = (kernel_ulong_t)PMIC_GPIOS(4) },
- 	{ }
+-	adc_tm->nchannels = of_get_available_child_count(node);
+-	if (!adc_tm->nchannels)
+-		return -EINVAL;
++	if (adc_node) {
++		adc_tm->nchannels = adc_tm5_count_adc_channels(node);
++		if (!adc_tm->nchannels)
++			return -ENODEV;
++
++		if (adc_tm->nchannels > ADC_TM5_NUM_CHANNELS)
++			return dev_err_probe(dev, -EINVAL,
++					     "%u ADC channels are monitored, at most %u are supported\n",
++					     adc_tm->nchannels, ADC_TM5_NUM_CHANNELS);
++	} else {
++		adc_tm->nchannels = of_get_available_child_count(node);
++		if (!adc_tm->nchannels)
++			return -EINVAL;
++	}
+ 
+ 	adc_tm->channels = devm_kzalloc_objs(dev, *adc_tm->channels,
+ 					     adc_tm->nchannels);
+@@ -950,10 +1070,13 @@ static int adc_tm5_get_dt_data(struct adc_tm5_chip *adc_tm, struct device_node *
+ 
+ 	channels = adc_tm->channels;
+ 
+-	adc_tm->data = of_device_get_match_data(dev);
++	adc_tm->data = platform_get_match_data(to_platform_device(dev));
+ 	if (!adc_tm->data)
+ 		adc_tm->data = &adc_tm5_data_pmic;
+ 
++	if (adc_node)
++		return adc_tm5_get_dt_adc_channels(adc_tm, node);
++
+ 	ret = of_property_read_u32(node, "qcom,decimation", &value);
+ 	if (!ret) {
+ 		ret = qcom_adc5_decimation_from_dt(value, adc_tm->data->decimation);
+@@ -1002,7 +1125,7 @@ static int adc_tm5_probe(struct platform_device *pdev)
+ 	if (!regmap)
+ 		return -ENODEV;
+ 
+-	ret = of_property_read_u32(node, "reg", &reg);
++	ret = qcom_pmic_get_base(pdev, 0, &reg);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -1055,7 +1178,21 @@ static const struct of_device_id adc_tm5_match_table[] = {
+ };
+ MODULE_DEVICE_TABLE(of, adc_tm5_match_table);
+ 
++static const struct platform_device_id adc_tm5_id_table[] = {
++	{
++		.name = "qcom-spmi-adc-tm5",
++		.driver_data = (kernel_ulong_t)&adc_tm5_data_pmic,
++	},
++	{
++		.name = "qcom-spmi-adc-tm5-gen2",
++		.driver_data = (kernel_ulong_t)&adc_tm5_gen2_data_pmic,
++	},
++	{ }
++};
++MODULE_DEVICE_TABLE(platform, adc_tm5_id_table);
++
+ static struct platform_driver adc_tm5_driver = {
++	.id_table = adc_tm5_id_table,
+ 	.driver = {
+ 		.name = "qcom-spmi-adc-tm5",
+ 		.of_match_table = adc_tm5_match_table,
 
 -- 
 2.47.3
