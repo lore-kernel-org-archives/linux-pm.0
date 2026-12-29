@@ -1,55 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.172.139.236
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798523852;
-	b=ZFqoib7/Fykn0q9E+tgbB7n6is3/Yo22+q5IPrDqxslxTZNBe2BQZU1DdK9V/y8REQ+/
-	 VicZmQTpFGwS9dpeFgR43vFIiNN6WJ4G8L6JDKQzCoagJabp2coTKhIF3Ljugw8XdCE1F
-	 DY/fXvI23rRNXGMSlVJBLK1nVbgkZc0hkyVbe8Oc+TBUvPEKUAilUoip/fl1gLb+eRvV6
-	 iPLmncdCyYQgNL2Prxnd9YiC6XiFVQ+WU21CBTqLt5eG0AByuuZKyvbUDH/10kZ5548ZN
-	 4n+PceVRJoV0AHlbE66rQ6pguMc4JbSKkc19nIMHdWwQjn29Jo4yGSFPXXiiqSVpN0Q==
+	t=1798525879;
+	b=gJwGt49FcPzVIMd3ntqWEB6U5Ru01mmktDZ/X8QtETtsiE1f/U6lY/zo1kcnRQV/3RQB
+	 fdu4XfYVwD0+5KQUcjvdOCugrAzXVhVleWgCLICS8knwB5t1dC5S+/fF0OrfxZ+ZMFHMy
+	 XnkMARu21MknsGXzgsQo3w+NtvWZTX+ObJVHVQejEDWzwG0ODW8b6rvOkzhh+CtNMNJGm
+	 VaieUz53vAWPUpd/efiSa1cn8TqNHUCCqKguvf/qDEcyhV3lxfYFkRJ3MwSmvLM/nmu0h
+	 nEb1LYw3LT1RjGTN77I+O+MjXSgIdW7UdaIKPV7ia4We7of8YrUdCOq17iyCDk6CUiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798523852;
-	h=DMARC-Filter:Received:X-Originating-IP:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Language:Content-Type:Content-Transfer-Encoding;
-	bh=TGk84+ZeGbFiZ31dY94QlWOVBadHbwghcLtrXbZeA3I=;
-	b=Y8wOaFCsBP0++YRE5n0wT6NEX7D6ivl8vjlzMQmbuMCpcRtIXBDTru4SFrw9tw8woYjv
-	 E670FiggKVlu2pGA5ISNCjW9nxlvVPUAJYaS42yqHysW+B/5pqJyblB5iyPak4rpnePRQ
-	 u+FxJYd4AUqhBkGJNDvv7zJsvj9iCfxjjSdVS5DYD+dQ3DSrUHJrOoZlUqCqzdkc1eYWi
-	 2FLcjSHIKohtGbzyQ+KK7UMHxZI1i2+cW6AyDP99jukKbHDtifnsDPuMcOSeTVTcaP+QO
-	 HyXI5CvmEIaYYng3zcR6QdSF5aCzmSdTu5AopkDCpxQxL2xwD1Agi3aVCeVzCcNUxDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798525879;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Th5yIdzww7GRLymwQALb95AYm0p8VxMeSiusBKZ2rho=;
+	b=adS3RoKaigY0IR3WXdZr0/nnxMmw719tjAGouR/Sdx/6mLl++xGu0fJEFGTqb8jF714D
+	 /fqqh4CtQlC9SB36mMLIQM4Ye4yOOdHPWAlwY9Y4azOFpI6eSSpavt99bBZGCEy9Hweaf
+	 TA7KhZHPmUSwZarpNZ9OmJemhKuomztbGPmGOBbB23Y2t84SqC2o9HoXEjxK/3OFb8roz
+	 nD4p2op1RX2GdGGUFkgle7tKf3RY+7VeB6IV51ViG+6bLTvICjMxXceelI2LXQ7sF0uy5
+	 uVFz54oP5onPnkBRMkzJtvJWQEeVgapZnqmnqvFW5Fuf9Yls24hkufWK7a+/hXAO33g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hana.im;
-	spf=pass smtp.mailfrom=hana.im;
-	dkim=pass header.d=hana.im header.i=@hana.im header.a=rsa-sha256 header.s=fb8DECAB367D45E8C header.b=K700mTts;
-	arc=none smtp.remote-ip=23.172.139.236
-Received: from mail-139-mta236.mxyeet.net (mail-139-mta236.mxyeet.net [23.172.139.236])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=s0tywOeF;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B88C606A335
-	for <linux-pm@vger.kernel.org>; Tue, 29 Dec 2026 05:57:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B88C606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hana.im
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hana.im
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C92A606A335
+	for <linux-pm@vger.kernel.org>; Tue, 29 Dec 2026 06:31:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C92A606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hana.im header.i=@hana.im header.a=rsa-sha256 header.s=fb8DECAB367D45E8C header.b=K700mTts
-Received: from eu1.workspace.org ([193.108.130.81] eu1.workspace.org)
- (Authenticated sender: smartermail.eu1@mxyeet.net)
- by mail-139-mta236.mxyeet.net (MailFilter Outbound) with ESMTPSA id 1a2c05fd4d1000dd64.019
- for <linux-pm@vger.kernel.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Tue, 29 Dec 2026 05:57:20 +0000
-DKIM-Signature: v=1; a=rsa-sha256; d=hana.im; s=fb8DECAB367D45E8C;
-	c=relaxed/relaxed; t=1798523835;
-	h=from:to:subject:mime-version:date:message-id;
-	bh=TGk84+ZeGbFiZ31dY94QlWOVBadHbwghcLtrXbZeA3I=;
-	b=K700mTts7OcxhhM6cEj7cxeSwOSlMIlV/yBjfHyMfn8tWYjrC9Nz6gKkEuFX3+QKe42cyMkYfUj
-	ieoOJDpRFvUkSL8hGQZGphF8sFBPdTWggv/ul5fptl5C6BXSjEwMqEz8tftZIIhfNpOAoZJ+4F2Ak
-	Xx0TXWeYFAsY6A/8M7hFhre194OaygH9db4r6RvBg0LHu/wsMcogNpJBqYlg4tbNs+MqDHt4aGglu
-	RzzC+HJV4DJXbtXLvOUAIJ50Opbi7lBMtmO3nsYBN6RLJS21kd1xdZBxhYdjec6/EM0vRJqoBFc9l
-	w746QPZxTn5aEzOKZ3To08zRpUCzRzlH9blw==
-Message-ID: <17b71cd0-a553-4e66-bd55-fe4d2a4b31be@hana.im>
-Date: Tue, 29 Dec 2026 13:54:33 +0800
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=s0tywOeF
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1aefd1bf74aso5752309c88.1
+        for <linux-pm@vger.kernel.org>; Mon, 28 Dec 2026 22:31:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1798525877; x=1799130677; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Th5yIdzww7GRLymwQALb95AYm0p8VxMeSiusBKZ2rho=;
+        b=s0tywOeFgM4Y0tgM18FRH91P/AAzaPj3yD+WJMLfLvCcCWGvj9gn26O5+3rdkWJXg/
+         7c1MMW2q+lY46SwOOPoNEWdH0l6RcJjTQ2UGhNw+FRtePKBB7WeWq54E4JDp+zNITPNv
+         46ALP0KBmEC/Yn38TiNoEO/WFY+WAX9XzpMBDoflXBpPVuOYR/8MM3T+OmCv7t00m189
+         Q/qbldCSDSgNGmfhHs1sjsJY4kY0gHlW6NT5Gb9LlzCZfdyGdNRdR7w5mh0y31uFklin
+         /1to5NfphKbqfiMuIqi5mA1FgwwQvVKpic1ysxcwacIiaPvyhOvvXQ6ckMvgV6tQgo93
+         pmRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798525877; x=1799130677;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Th5yIdzww7GRLymwQALb95AYm0p8VxMeSiusBKZ2rho=;
+        b=Yoj6VdEcBQevk0rCWhTB8TsLwRGzjDBpMS27hUl39AMug4Rp7UIQ5ITBaLrj6kGFKS
+         6NtfIYyyLdZwV7XY8UwFq+An+EU+vimdtUE+QYQ8/HsqHjr6Cu6X7H1X5tMJ/8PYzVbs
+         BChpQUnkktBT+yF5mpncZxEdPvBu51kPzi8TIyeKs9PR/otBav4sb1rQ/sZn9I6X98NV
+         AzqYFlwH32D1y56hh/FirRsr9tURR+hG16CJshkRtwrDiwW1Yy+SFnhkogWtKQ2AeGvY
+         KALe7hqBqgRHtDbqlNNdgIUe2ufuM/YwGSyvxiISBhd1ubNrX3Xl0O5SzwNAVyO+0Ri3
+         MscQ==
+X-Forwarded-Encrypted: i=1; AL+hErFhG6Z+TKooooVX/PNhFgLbyk2rFoTkogPCRL4wI/sZ7ekcWm0NbkTc/vwL7I5awjAXhuMvGcu5Iw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFaKDQggz0Qghegbu+vhWrWRk663l8nJU3TIo2d42kG4xXovTV1
+	+4W7SiVpSG+8gvZ28GXUrv5rYTsJeIlQsjlpe2dqRaNulcV1iiD5olbyqqnco/9UlRY=
+X-Gm-Gg: AZFdTZcwVqSJXMrK1ACa4nkNcDO7Hlh3VZwdcghSIYpClqWq0ieZoebygX8UrJMlOHs
+	nqRkgxnXjw2/kHPYoOHJWDDrkciweYbzofEsEXeY3iPyI0ENqEd5JxQkCWLnhKVzpdD1J1o+xgt
+	O3qu2BG/Ww0vN2wqzfnc4BWodJJWDSpq5s1qhEDAshKHU9Lp/kJv7EJaFlgwHXk3+r3Go6Dt6jv
+	Y/RXGlnG3ZYwtlPPWzdc3NVClNMpCEoGIsA4p5Ww4Nxaalht1+badfD7Ddu98wZXtm6ILdrhQpY
+	nawXlAdygD8T52fhRSHTJqQe48wnlIuy5QiyHGKXI6X6fD5TRD8fzEFa1RJ/n1um6FvOXbC5EXW
+	me6dqDgI72Ontw9hlNK+f3WQguuK1+CybfYb0Eq3FT61ADPPZTX6aRVyUxXlH6yb9ZQ0LdI6F+B
+	Xb8zNVieQo68m8dSKmZzOmdJDEFCPiQ9hReqELg0USazfwaSJukH/f9qPxzCmlPLdHD1ZYlf7jI
+	YlZNtxeVjdnfF/BCgWNHiOrP/aEdp247xrIzyXlp23gTuAWqar3NnSZFpIOrX3tHFNJO0PYvgHm
+	MFeWD/jSm7Z3+x9no65mZUPRQjgjivhCxK6OJBJfFwXh3x/plLM=
+X-Received: by 2002:a05:7022:296:10b0:1b7:ab79:3321 with SMTP id a92af1059eb24-1c8b6996b99mr23436761c88.9.1798525877098;
+        Mon, 28 Dec 2026 22:31:17 -0800 (PST)
+Received: from localhost ([122.172.87.76])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm86193535c88.9.2026.12.28.22.31.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 22:31:16 -0800 (PST)
+Date: Tue, 29 Dec 2026 12:01:13 +0530
+From: Viresh Kumar <viresh.kumar@linaro.org>
+To: dmitry.baryshkov@oss.qualcomm.com
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 02/14] cpufreq: qcom-cpufreq-hw: report the applied
+ frequency on OSM platforms
+Message-ID: <azNTsR9OIGzzdR7I@vireshk-B250M-D3H>
+References: <20261223-qcom-cpufreq-hw-fixes-v1-0-5ac11efbcc23@oss.qualcomm.com>
+ <20261223-qcom-cpufreq-hw-fixes-v1-2-5ac11efbcc23@oss.qualcomm.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -59,122 +105,33 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: bitland-mifs-wmi: battery charge limit (command 0x10) on Xiaomi
- models
-To: Anton Karasev <uselessfire@gmail.com>, qby140326@gmail.com,
- ilpo.jarvinen@linux.intel.com, hansg@kernel.org
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-pm@vger.kernel.org, sre@kernel.org, W_Armin@gmx.de, chris@miget.com,
- matias.civadda2342001@gmail.com, kento@kekto.ru, ilya.gladyshev@linux.dev,
- ericted8810@gmail.com, btx342@gmail.com, wleizc7319@gmail.com,
- wolf109909@outlook.com, vlku.milos.fun@gmail.com, i@rsplwe.com,
- bozhenpeng93@gmail.com, martiya.ar@gmail.com, aleksejirlik@gmail.com,
- zsanya322@gmail.com, nika@nikableh.moe, atomicus.xyz@gmail.com,
- 1836949523@qq.com, jaojame6@gmail.com
-References: <20261008-xiaomi-charge-limit-0x10-uselessfire@gmail.com>
-From: LTSlw <ltslw@hana.im>
-In-Reply-To: <20261008-xiaomi-charge-limit-0x10-uselessfire@gmail.com>
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223-qcom-cpufreq-hw-fixes-v1-2-5ac11efbcc23@oss.qualcomm.com>
 
-Hi Anton,
+On 23-12-26, 02:18, Dmitry Baryshkov via B4 Relay wrote:
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> 
+> On OSM platforms with an LMh interrupt, such as Qualcomm SDM845 and
+> QCM2290, cpufreq_driver->get() returns the frequency from register
+> 0x704. That register holds the LMh frequency limit rather than the
+> frequency the cluster runs at: it reads 2995.2 MHz whenever the cluster
+> is not throttled, whatever cpufreq has requested, so cpuinfo_cur_freq
+> reports a frequency the CPU never runs at.
+> 
+> Bits 23:16 of register 0x700 hold the L value OSM applies: the request,
+> capped by the active limits. On SDM845, QCM2290 and SM8150 it follows
+> the requested frequency and the LMh throttling. Report it instead. Keep
+> using the limit for the HW pressure, as it describes the capacity
+> available regardless of the current request.
+> 
+> Fixes: c72cf0cb1d77 ("cpufreq: qcom-hw: Fix the frequency returned by cpufreq_driver->get()")
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
+>  drivers/cpufreq/qcom-cpufreq-hw.c | 26 +++++++++++++++++++++-----
+>  1 file changed, 21 insertions(+), 5 deletions(-)
 
-On Thu, Oct 08, 2026, Anton Karasev wrote:
+Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
 
- > From anyone else, the part of WMAA that handles 0x10, or just
- > the model and BIOS version, would help [...]
-
-On my REDMI Book Pro 16 2026 (TM2425), command 0x10/2 supports
-charge thresholds from 40% to 90% in 10% increments. Code 4 writes
-0x5A (90%) to EC offset 0xA7.
-
-     DMI:     XIAOMI / REDMI Book Pro 16 2026
-     Board:   TM2425 (V24D1)
-     BIOS:    RMAPT6B0P0909 (05/22/2026)
-     CPU:     Intel Core Ultra X7 358H
-     Kernel:  7.3.11-zen1-2-zen
-
-ACPI implementation
--------------------
-
-The relevant method is \_SB.PC00.WMID.WMAA in SSDT25. The EC fields
-are defined in the DSDT under \_SB.PC00.LPCB.Q_EC:
-
-     OperationRegion (ERAM, SystemMemory, 0xFE0B0300, 0x0100)
-
-SET 0x10/2 sets bit 0 of LONL (0xA4) and writes the threshold in
-percent to HBDA (0xA7). Code 0 clears bit 0 and writes 100 to HBDA.
-
-GET 0x10/2 returns 0 if bit 0 of LONL is clear. Otherwise, it maps
-HBDA back to the corresponding level code.
-
-     Code    Limit       HBDA
-     0       disabled    0x64 (100)
-     1       80%         0x50
-     4       90%         0x5A
-     5       70%         0x46
-     6       60%         0x3C
-     7       50%         0x32
-     8       40%         0x28
-
-According to the AML, unsupported codes leave both fields unchanged
-and return an all-zero buffer. I did not test these on the hardware.
-
-Hardware testing
-----------------
-
-I used acpi_call to invoke WMAA and read the EC fields directly.
-With AC connected and the battery at 80%, I successfully set and
-read back all seven settings in the following order:
-
-     80% -> 90% -> 70% -> 60% -> 50% -> 40% -> disabled -> 80%
-
-As on your TM2309, every SET reply contained only the return code
-(00 80), with the remaining 30 bytes zero.
-
-HBDA and the GET reply reflected the new setting immediately after
-SET returned. On every transition, AFBC (0xA5) still held the
-previous value at the first sample and matched HBDA by the next
-sample, about 250 ms later.
-
-I found no explicit writes to AFBC in the ACPI tables.
-
-WMAA only modifies bit 0 of LONL, but bits 4 and 5 appear to be
-updated asynchronously by the EC:
-
-     Transition       Before    After SET    ~250 ms later
-     80% -> 90%        0x31        0x31          0x21
-     90% -> 70%        0x21        0x21          0x31
-     40% -> disabled   0x31        0x30          0x00
-     disabled -> 80%   0x00        0x01          0x31
-
-LONL remained at 0x31 when lowering the threshold from 70% to 40%.
-
-Raising the limit to 90% resumed charging, and lowering it to 70%
-stopped charging. In both cases, BAT0/status changed between the
-500 ms and 1 s samples.
-
-The charge limit did not survive a reboot on my machine. I suspect
-Xiaomi's PC Manager may reapply the setting on Windows, but I have
-not verified this.
-
-Other GET subcommands
----------------------
-
-     0x10/1  returns SOH1
-     0x10/3  returns 1 if ADPW < 100, otherwise 0
-     0x10/4  reads SCOB
-     0x10/5  maps OFBI values 0, 1, 2 to 2, 0, 1 respectively
-     0x10/6  returns ADPW directly
-
-I used ChatGPT to help analyze the ACPI tables, write the test
-script and prepare this report. I ran all hardware tests myself.
-
-I can provide the full ACPI dump and test logs off-list if useful.
-I'd also be happy to test patches for this model.
-
-Best regards,
-LTSlw
-
+-- 
+viresh
