@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798561171;
-	b=oJbiZ+wBiq8VTIoOFeSwFIMryuEtKpG7R4kH4Lv9MCGz9FOO99x9h4+all1UCkJ+mhKi
-	 bYeFMXj8d9+i0bkMRTM8RRpVX2Cp58TaSdNkx0jRYKwwqiyPE/pHzjGwjwuohqhlSVqiv
-	 MzLCMcZOHItcK8AaEk1YyKTVqDbPXw54tNo51uQEN/nn3qcjZHwksZ4MzUWZEUWnI+Uzp
-	 CrgmOwSxLEmZqBEuNEbSH8c0jOg3gMfRjU4zbiHLqPsQ9gczcDbFy3ZPVcpkjfllLCY3F
-	 PueNt35MHsOjD8VAqgIRS/uqTSwfJ1M7zgnqCty2bmxICLIwH9/PyMMYWitZ2OTH3Og==
+	t=1798561166;
+	b=18TEMg3kQbnU5yfqIGkZAKZTKuXHvXZdtYX8tTU13p5ewZEwkBxN7cJhM5AZQZY3pMdN
+	 7x/AP5tk98yGeUGwCoC3/RLDsR1Crtl/crKbCRhfst2L9dXlq0NpWQxNR8TQ0fcYa1FCH
+	 OQP7Ueu/vhO7cv+l44FN6SBx3XqLIz6p+lV+/ZEgDi+CGxJotvLHtzh6rUm9u1A4SF92a
+	 xHOb8l9I3hTg6yjHGbQEXov7hpri8exM4X9VN9JJP811snm90JLjPUH4c5JGM4lzmYK0L
+	 DpiUtTnoG9GWgTn9Cdl5SvI+1SiYsXrQWGN6hnLWKvROBL3XXMrc27rL70ULwmpbooA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561171;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561166;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Rzm/wewZxGzkflpSpfPpbJm5Bo4TKad0WblitaQXIVc=;
-	b=tSvfmqx7NGoa3o9DAD6rz3BV0TakxPmtBVKNAfT7BkGDc1IoEuheoAlS/aCIamh57xK/
-	 7LO54h2C5kzm3VtPp/wWVyPJFF7JoLDHbl0/SP1yXOHdBeTMNalkK2+dP/u69KMDwOReS
-	 irRYMIyEKsFiO4re6eXB1wqE6H5JVXVnAfgW/8OBSd0KVYTW28vrlzLdMnqg9nmwR1QR/
-	 SGqVuIh1Ny3YRzkZiTb66k0LT2ozhATUsYTVEeDe7ZlO8Yxij0H7U5Nfb7DGvv9hNFYIf
-	 GR+2ggkjGCMRGv+OA/H+HU/1C8rpN0UXQ2u3tRTsCC4MjR92/OaJ2FOifnf83iw790g==
+	bh=VJUc8/Paa4xGwcZ0WNtBuEY83kVetfYr6aOeQSqFSQs=;
+	b=uowE6orSmLF/352cL2dN7e/49kNsEFbAInChGS/RdRgEr+y9h3WlHPhSamrvXtuTwAZb
+	 +pvuSUv/Od94jsnx9LxVFGKBRzoxYU8JLlu4Uar3ZRDcVme3slpanhtpRRWKaCQ6BSOKC
+	 lvMmPG7NfagZAcDpL9wu4BXFazWZT4WDA2LIO4Xfme28XyeHmussE+UiLsmXjiFxnQQhW
+	 DMYjzNrz2tLGGRVRhur5ShSOmxoL0Bu22S2t6159qpjFWSL3C+TK4hMzKc0BgDABjxD42
+	 +UGyUE63ZcMR8j4AgrFxlZmEwYh5irZrGZbQsU6MXKogAt58pJ8gfHv/7+rhQ5vOwuQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1e7Zlx2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h5IIDZPw;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1425606B207;
-	Tue, 29 Dec 2026 16:19:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8DB960A3808;
+	Tue, 29 Dec 2026 16:19:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1e7Zlx2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h5IIDZPw
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798561171;
-	b=bAo/Lhxjaq3vusime/4DoFHif1O3fM+pJ5KSdspx47p0l1Li4BSKHsQyJMCfTfvXj+QZ
-	 2Si0ZHXsZRgZRiAo0ELChydj2dE4IjEgUMFTbHse5hvW9LsAWuleImfBk6EYiPBUaM2TX
-	 kl4Pf/GJSuxZ24IQJKosDOreMK38mg39VWXqt9jspiejth84oHzuFdeo8sf8eHwSauhqG
-	 hqgNWDht4lBwr0r8eSUhXmZof9cwSM6Snw6JN3oPjNrvhK6sIsepqtEXai62AcdZDO2XK
-	 5PuZlkK39opovjfk96D/ktYc6BQ52ImCjap0yzSMtNgyN7xiZuho77qoJ3u18K5OB5A==
+	t=1798561166;
+	b=J+Kgwz/+FYJLzLysZqKNJsHEq8D8x190MU4Kdsl8Wng1WGJHT3a/C2LhPktR+EloXr40
+	 zmIgsR4lrGbeoiegZtwhzksVycT4wfDYueyrv5neK6PEXc82rfPdgKXZq5OZu5F4BhSeG
+	 VJUHdXMQUYO1f5/Y+YdcWnMUeFNZxFT9EOhiUQRKRyWM4Z/v+CERJZheHZM5qKArJoRgq
+	 OV/wtTZw6mLXet2/LFa4RyQmfHc98voV8AQXn0wZyXks6+XnKLk6vR63H7M3y/B/SztbG
+	 P0EdEybKxJDRKHoxQGJLTvnFxTMehEh1jXjE1Wczl0hmQkHAjt5vKIHQMMl83QtQNCg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798561171;
+	c=relaxed/relaxed; t=1798561166;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Rzm/wewZxGzkflpSpfPpbJm5Bo4TKad0WblitaQXIVc=;
-	b=3izAmbZ3gmLcUZc9PN10p53tHDhXzSl3qTdrMPQ8XiAYO3E3J77Zfz/0D4lB2ItXnWTQ
-	 nT3pDfey8UmLwRDSk8hEAJp85sxsOmrEz+R1AH7HqDa5X07AjFM6dyZ55IiRBE/+hBo0d
-	 X7TczoEP9NLFvoeTUyxF7XtqcofZnCAdlexgpFv4MuGEulnQW9F9tZvmjbYLcdF4UzqLV
-	 46ELhNNOMCzz/Am4urVhD3ljX3QZ1BSbByifRte3FjTLF96m6bM/T+3JxgKTTpZP5LMqe
-	 QcungQxLdiikRkb1d9ZmfhxGcu+UaYIC0CsTkD8oih1TpQNtOaerUil1b3aQksVu0WA==
+	bh=VJUc8/Paa4xGwcZ0WNtBuEY83kVetfYr6aOeQSqFSQs=;
+	b=Kl0F7S0jaqJjTaD7hezagwISY42IGoLNE3ymOCqeWazqO1Y+/6GIKLDwpfu8WJA2cV0R
+	 DdwhBB52F3OOXtf0hvS1v1OyzBOqg3JVKE+AMvjci6aXT+QcwdvVVdQIJB698BZz/NL9g
+	 foK+tJ5hvvTxZkUhX2h+RgJ6/4jf11s4VtRRN+cVU2OVohFcFV4BNgJ7Uzt8s5+XpL1A2
+	 P8WfctUk75XrPVrNDZ5vEYaqBR8ZBCu1e8NH/6ZaFOx8wssIjphLeCnou0VnWN5KRJXhx
+	 xQMIHuxX3FXokHKy/zEBR6mYqYvZLlmZODrgcIy5RMZ2InBjgQH17RVYMnKcbILUb6g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 837201F000DD;
-	Tue, 29 Dec 2026 16:19:20 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 221F81F000E7;
+	Tue, 29 Dec 2026 16:19:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798561171;
-	bh=Rzm/wewZxGzkflpSpfPpbJm5Bo4TKad0WblitaQXIVc=;
+	s=k20260515; t=1798561166;
+	bh=VJUc8/Paa4xGwcZ0WNtBuEY83kVetfYr6aOeQSqFSQs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=R1e7Zlx2N6m+CJZTsAdH9wk5MbCstbm+Hluysr936feLWzU2uN4owftssm+x6MBf2
-	 KH2Ge7VAWUrgWVwjVSxnm8nZJnodpmNDEnKr4x/cpZ0jz7sTJEWGLSV7Nk5jXEcohE
-	 /NmkqPhc9FtBBNQnUzPIpCAohAtPrB4Aw5JUQBqCTcyk+5vWdddcpHsuJfQNcUXIfV
-	 zMTCm6TtU/Tq0hJj4Pj/XsF5299mKC7omOuTBV3X4aKjkYoqRxt7oIEPH53RMP2Wz1
-	 qCDE8Zgo4RSqWAxSTxZMMTlgDKDSVWC0XsyfPxINsXEhK8QtZRkZJqBNPWaXih0D0k
-	 6LupkMpQCZeeQ==
+	b=h5IIDZPwi5xCJ6c7bRlyEJqosaQchs+YyzsGnwGuaSC74LzZJC8tSOoHwGUOHL0EP
+	 9KYeFWqQf6MHJ8fYNRUsPz7PZ/nJnQTqgcr/YfpZU1mBksY3ayo6C4+ElhpbMecuJD
+	 PEMf3wsHkFMWbakhQYxpEeRUfWLvrx6pVDZj+1ego0YBpZA3UEJuxQREMr5Bj1RK+v
+	 w3PwKAs1eJnfYS88lRQYxV1O5nWqy0oEtPwF5Yavr9fQvI7LDFBTT1e+vJdhdNJ86j
+	 WwUJmk3RtwqnB3OPH9crOnzVWipVQyCJhgzEi0eRLgG2v81jj573B5h5g4q1TWCQpW
+	 /sKJDu2kTNADw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 96D9F5878C;
-	Tue, 29 Dec 2026 16:19:16 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1E0FB5877A;
+	Tue, 29 Dec 2026 16:19:15 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Tue, 29 Dec 2026 18:17:11 +0200
-Subject: [PATCH RFC v2 15/55] nvmem: qcom-spmi-sdam: Support devices
- created by the PMIC driver
+Date: Tue, 29 Dec 2026 18:17:06 +0200
+Subject: [PATCH RFC v2 10/55] driver core: platform: Prefer IRQ resources
+ if the OF node is reused
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-b4-spmi-pmic-flat-v2-15-93df25316059@oss.qualcomm.com>
+Message-Id: <20261229-b4-spmi-pmic-flat-v2-10-93df25316059@oss.qualcomm.com>
 References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -122,16 +122,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6517;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3301;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=C0HN/EGAOPnnJw2dN5wQS3wZRU+7ZwMMWomB0H/q9Tc=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM90zigODF0eRJwsNL0Rl6huDSgXhx5JuTc4hK
- soA8JqMSpiJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdMwAKCRCLPIo+Aiko
- 1WJZB/wNvIWHkugBij6lgMKML6lQXPR9C4/6L9Nju8grh+z6VRGmhhcVnzyj8+R2Ku2clWkzWre
- /3mE8Gis0O/AFF0rnONfpcqzv7nS8UtpjWRo5LoR0Ktu4o2Qe+tGYN0ggTXnw+6kINEvN4sWl70
- vbzsDez+nY45yXkQvQ7ZdjwoLgljd7DYw1vktT1cDA9x8kFfFX9cfqoX/rqSa01JyQdxnPCt5WY
- xUPv/QHTmntusUjZFtXnkYtAlEME+Eve9GFWrwcMHfMmUdFxDWJC6+nPyLZpnFTnFq+ZtZNFj9h
- 6bUFD3KYc+RVVu9P747scVwIMh7zjcefl9o1M8slXW4AHYUr
+ bh=NofdT/9xyAeeOOcM+vPpAH0ENggJZRsqTUE5bQg7xHA=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM90sQnHdWUmU7ifVKf9A1w+MJcRkyyqY3UeBc
+ 8kulj0tflWJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdLAAKCRCLPIo+Aiko
+ 1bbfB/4roWxN1vzXdcS3LM9MaaTU8wj5I/NzcvNjN4xb/7MTk5rEZ5ONchhvgrQgTieRe5vR78t
+ 0zDsbtC1F3e+mnWNtAvQ0ml+yzmar4SWuJETjyJ1RfBo2vgxuzbUbc5up3onGvJT8na7OWxAeDs
+ gjwe8TubK4sdlYdzOEVEkicGhNscP7QMBi79KG4igiqIPEi4HxQC3/H8FEmY7BVoRFOjIf2FCuA
+ q/7lJLi3Bu143Sw6hLxSCLXZ/P6qyW0dV8/UVz0GESHYoT8IqSngBzd/Xk/Sm3KwPI2dLfNw8vx
+ 1sJ6x/H3m5OMvEuJzOqK+pgXEQMV8gMwwFS7r1Pt0yjCuleE
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -142,204 +142,75 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The SDAM driver requires a device node with the register offset of the SDAM
-module. This makes it impossible to use it if the PMIC is described by a
-single node without the register offsets.
+A platform device can share the OF node with its parent. If the node
+describes interrupts, platform_get_irq() returns the interrupt of the
+parent, even if the device has an interrupt resource of its own. For
+example, functions of an MFD chip get the interrupt line of the chip
+rather than the interrupt provided by its IRQ controller.
 
-A PMIC can have several SDAM modules. They are identical and use
-consecutive register blocks, but only 128 bytes in each of the blocks are
-the memory. The existing bindings use a device per module and the register
-offsets, starting from 0x40, to describe the cells.
+The drivers have to work around that by assigning the node only after
+getting the interrupt. This is fragile: max77620_thermal does that, but
+the node stays assigned after unbinding the driver, so binding it again
+returns the interrupt of the parent.
 
-Provide a single NVMEM device for all SDAM modules of the PMIC, combining
-their memories into a contiguous space of 128-byte pages. The registers
-outside of the memory are not accessible through this device. The number of
-modules depends on the PMIC, so get it from the platform device ID.
-
-The devices using the existing bindings are not changed.
+Use only the interrupt resources, if there are any, for the devices which
+reuse the OF node of another device, and do not look up the affinity of
+their interrupts in that node either. The devices which rely on the
+interrupts of their parent have no such resources and are not affected.
+Document the order in which the interrupts are looked up.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/nvmem/qcom-spmi-sdam.c | 100 +++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 96 insertions(+), 4 deletions(-)
+ drivers/base/platform.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/nvmem/qcom-spmi-sdam.c b/drivers/nvmem/qcom-spmi-sdam.c
-index 1b89e944ca86..43ae17a7ce97 100644
---- a/drivers/nvmem/qcom-spmi-sdam.c
-+++ b/drivers/nvmem/qcom-spmi-sdam.c
-@@ -4,19 +4,33 @@
-  */
+diff --git a/drivers/base/platform.c b/drivers/base/platform.c
+index 01941af9e36e..8096b1e6cf29 100644
+--- a/drivers/base/platform.c
++++ b/drivers/base/platform.c
+@@ -150,6 +150,12 @@ devm_platform_ioremap_resource_byname(struct platform_device *pdev,
+ EXPORT_SYMBOL_GPL(devm_platform_ioremap_resource_byname);
+ #endif /* CONFIG_HAS_IOMEM */
  
- #include <linux/device.h>
-+#include <linux/minmax.h>
- #include <linux/module.h>
- #include <linux/of.h>
-+#include <linux/nvmem-consumer.h>
- #include <linux/nvmem-provider.h>
- #include <linux/platform_device.h>
- #include <linux/regmap.h>
- #include <linux/spmi.h>
- 
-+#include <soc/qcom/qcom-spmi-pmic.h>
-+
- #define SDAM_MEM_START			0x40
- #define REGISTER_MAP_ID			0x40
- #define REGISTER_MAP_VERSION		0x41
- #define SDAM_SIZE			0x44
- #define SDAM_PBS_TRIG_SET		0xE5
- #define SDAM_PBS_TRIG_CLR		0xE6
-+#define SDAM_PERIPH_SIZE		0x100
-+#define SDAM_PAGE_SIZE			0x80
-+
-+/**
-+ * struct sdam_data - SDAM modules of a PMIC
-+ * @num_pages:	number of the modules, each of them is a single page
-+ */
-+struct sdam_data {
-+	unsigned int num_pages;
-+};
- 
- struct sdam_chip {
- 	struct regmap			*regmap;
-@@ -108,12 +122,50 @@ static int sdam_write(void *priv, unsigned int offset, void *val,
- 	return rc;
- }
- 
-+static unsigned int sdam_page_to_reg(unsigned int offset)
++static bool platform_has_own_irqs(struct platform_device *dev)
 +{
-+	return offset / SDAM_PAGE_SIZE * SDAM_PERIPH_SIZE + SDAM_MEM_START +
-+	       offset % SDAM_PAGE_SIZE;
++	return dev_of_node_reused(&dev->dev) &&
++	       platform_get_resource(dev, IORESOURCE_IRQ, 0);
 +}
 +
-+static int sdam_paged_read(void *priv, unsigned int offset, void *val, size_t bytes)
-+{
-+	struct sdam_chip *sdam = priv;
-+	size_t len;
-+	int rc;
-+
-+	for (; bytes; bytes -= len, offset += len, val += len) {
-+		len = min_t(size_t, bytes, SDAM_PAGE_SIZE - offset % SDAM_PAGE_SIZE);
-+
-+		rc = regmap_bulk_read(sdam->regmap, sdam_page_to_reg(offset), val, len);
-+		if (rc)
-+			return rc;
-+	}
-+
-+	return 0;
-+}
-+
-+static int sdam_paged_write(void *priv, unsigned int offset, void *val, size_t bytes)
-+{
-+	unsigned int page_offset = offset % SDAM_PAGE_SIZE;
-+	struct sdam_chip *sdam = priv;
-+
-+	/* Each page starts with the read-only registers */
-+	if (page_offset + bytes > SDAM_PAGE_SIZE ||
-+	    sdam_is_ro(SDAM_MEM_START + page_offset, bytes))
-+		return -EINVAL;
-+
-+	return regmap_bulk_write(sdam->regmap, sdam_page_to_reg(offset), val, bytes);
-+}
-+
- static int sdam_probe(struct platform_device *pdev)
+ static const struct cpumask *get_irq_affinity(struct platform_device *dev,
+ 					      unsigned int num)
  {
-+	const struct sdam_data *data = platform_get_match_data(pdev);
-+	unsigned int num_pages = data ? data->num_pages : 1;
- 	struct regmap_config sdam_regmap_config = {
- 		.reg_bits = 16,
- 		.val_bits = 8,
--		.max_register = 0xff,
-+		.max_register = num_pages * SDAM_PERIPH_SIZE - 1,
- 		.fast_io = true,
- 	};
- 	struct sdam_chip *sdam;
-@@ -136,7 +188,7 @@ static int sdam_probe(struct platform_device *pdev)
- 	if (IS_ERR(sub_sdev))
- 		return PTR_ERR(sub_sdev);
+@@ -157,7 +163,7 @@ static const struct cpumask *get_irq_affinity(struct platform_device *dev,
+ #ifndef CONFIG_SPARC
+ 	struct fwnode_handle *fwnode = dev_fwnode(&dev->dev);
  
--	rc = device_property_read_u32(dev, "reg", &sdam_regmap_config.reg_base);
-+	rc = qcom_pmic_get_base(pdev, 0, &sdam_regmap_config.reg_base);
- 	if (rc < 0) {
- 		dev_err(dev, "Failed to get SDAM base, rc=%d\n", rc);
- 		return -EINVAL;
-@@ -153,6 +205,8 @@ static int sdam_probe(struct platform_device *pdev)
- 		return -EINVAL;
- 	}
- 	sdam->size = val * 32;
-+	if (data && sdam->size != SDAM_PAGE_SIZE)
-+		return dev_err_probe(dev, -EINVAL, "Unexpected SDAM size %u\n", sdam->size);
+-	if (is_of_node(fwnode))
++	if (is_of_node(fwnode) && !platform_has_own_irqs(dev))
+ 		mask = of_irq_get_affinity(to_of_node(fwnode), num);
+ 	else if (is_acpi_device_node(fwnode))
+ 		mask = acpi_irq_get_affinity(ACPI_HANDLE_FWNODE(fwnode), num);
+@@ -177,6 +183,11 @@ static const struct cpumask *get_irq_affinity(struct platform_device *dev,
+  * the request_irq() APIs. Optional affinity information is provided in the
+  * affinity pointer if available, and NULL otherwise.
+  *
++ * The interrupt is looked up in the device tree node of the device first and
++ * then in its IORESOURCE_IRQ resources. A device sharing the node with another
++ * device, like a function of an MFD chip, uses only its resources if it has
++ * any, as the interrupts of the node belong to the other device.
++ *
+  * Return: non-zero interrupt number on success, negative error number on failure.
+  */
+ int platform_get_irq_affinity(struct platform_device *dev, unsigned int num,
+@@ -193,7 +204,7 @@ int platform_get_irq_affinity(struct platform_device *dev, unsigned int num,
+ 	struct fwnode_handle *fwnode = dev_fwnode(&dev->dev);
+ 	struct resource *r;
  
- 	sdam->sdam_config.dev = &pdev->dev;
- 	sdam->sdam_config.name = "spmi_sdam";
-@@ -166,6 +220,13 @@ static int sdam_probe(struct platform_device *pdev)
- 	sdam->sdam_config.reg_write = sdam_write;
- 	sdam->sdam_config.priv = sdam;
- 
-+	if (data) {
-+		sdam->sdam_config.add_legacy_fixed_of_cells = false;
-+		sdam->sdam_config.size = num_pages * SDAM_PAGE_SIZE;
-+		sdam->sdam_config.reg_read = sdam_paged_read;
-+		sdam->sdam_config.reg_write = sdam_paged_write;
-+	}
-+
- 	nvmem = devm_nvmem_register(&pdev->dev, &sdam->sdam_config);
- 	if (IS_ERR(nvmem)) {
- 		dev_err(&pdev->dev,
-@@ -174,8 +235,8 @@ static int sdam_probe(struct platform_device *pdev)
- 		return -ENXIO;
- 	}
- 	dev_dbg(&pdev->dev,
--		"SDAM base=%#x size=%u registered successfully\n",
--		sdam_regmap_config.reg_base, sdam->size);
-+		"SDAM base=%#x size=%zu registered successfully\n",
-+		sdam_regmap_config.reg_base, nvmem_dev_size(nvmem));
- 
- 	return 0;
- }
-@@ -186,12 +247,43 @@ static const struct of_device_id sdam_match_table[] = {
- };
- MODULE_DEVICE_TABLE(of, sdam_match_table);
- 
-+static const struct sdam_data pm6125_sdam_data = {
-+	.num_pages = 5,
-+};
-+
-+static const struct sdam_data pm8150_sdam_data = {
-+	.num_pages = 8,
-+};
-+
-+static const struct sdam_data pm8150b_sdam_data = {
-+	.num_pages = 1,
-+};
-+
-+static const struct sdam_data pmi632_sdam_data = {
-+	.num_pages = 8,
-+};
-+
-+static const struct sdam_data pmk8350_sdam_data = {
-+	.num_pages = 48,
-+};
-+
-+static const struct platform_device_id sdam_id_table[] = {
-+	{ .name = "pm6125-sdam", .driver_data = (kernel_ulong_t)&pm6125_sdam_data },
-+	{ .name = "pm8150-sdam", .driver_data = (kernel_ulong_t)&pm8150_sdam_data },
-+	{ .name = "pm8150b-sdam", .driver_data = (kernel_ulong_t)&pm8150b_sdam_data },
-+	{ .name = "pmi632-sdam", .driver_data = (kernel_ulong_t)&pmi632_sdam_data },
-+	{ .name = "pmk8350-sdam", .driver_data = (kernel_ulong_t)&pmk8350_sdam_data },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(platform, sdam_id_table);
-+
- static struct platform_driver sdam_driver = {
- 	.driver = {
- 		.name = "qcom,spmi-sdam",
- 		.of_match_table = sdam_match_table,
- 	},
- 	.probe		= sdam_probe,
-+	.id_table	= sdam_id_table,
- };
- module_platform_driver(sdam_driver);
- 
+-	if (is_of_node(fwnode)) {
++	if (is_of_node(fwnode) && !platform_has_own_irqs(dev)) {
+ 		ret = of_irq_get(to_of_node(fwnode), num);
+ 		if (ret > 0 || ret == -EPROBE_DEFER)
+ 			goto out;
 
 -- 
 2.47.3
