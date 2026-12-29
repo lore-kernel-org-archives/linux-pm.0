@@ -1,109 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798536526;
-	b=HgO6CqhY7y5VhtY71RzJhz9791Z314JUkGJgoB1jkWAYQkEyIExw4jAL/DuGgiGdsB5r
-	 dZM9KcW82qRuV5C41I8Zmv05FupjtOBW+og/uPKCWOWXRfT+tlBMmEIBmRzi7WL/wUrWi
-	 Ih98o5OybgYCWzvo4Mc7ZRWt1omg8bI2XEoRc9zo7qZwn5aYnKwgE1qPyZivnl9ygUwE6
-	 bjVyLpWH0iyVEPKrhpUSoEb03jN5ziaTh/u0LvVEOc7rpfe5ZqugjYua7DAMd8wkbEfw5
-	 vcF2JS2YXBY8KTLnr5vxm+0VaX6SEN/31dMydB74wsLTI328DfSFO1gKKypUTBoQLVw==
+	t=1798539742;
+	b=ChyMK951B0Qh8CbvtRXGNQ8mdePA6VuufjYNhAygznpihtMGnGbJSSLjjZ9ecvBjdjZQ
+	 GV0UHIKdL02PLM7L1iAbPF2yV3sEiDzGflKu164Q4NJMndB0BQDDvmflhCn9OWs43cFQ8
+	 YVuCsqM0QBI8ueXbRtPG0imx1obeoCr7L+F8v1QUNCgSPO+4pPbpLVIzZx7RO4+tIVMl5
+	 VWZP8caOktwi757Q9AiGQuRYCGClbNL5tUHcM7EOT+PF2g5RsSjIM4EhOLeArfAUnJAdE
+	 gGGCO5rN8BNuPRX0EdIuh1DA+CpqXaOrEZGRKuy1cqy3P6QKVvksCGD56X4k3dUTWkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798536526;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=u59OIhBeDepl1gRm31j3fAB/JULXd/4hkmWFheu0yHM=;
-	b=HMJ7iH6V4XebjaiC+ESUZ3xRDHufk8xYVgseuVeAYoNjdz+6rtkVQbqc69czfaLBx5Qb
-	 HOLrTGzmaNA2gmcerbl1CxLEbgiVbQ/T17uZWvS7IkMilaZApnkX31Zg3lT/Gcr77yCIs
-	 x6R3xRuVTW5xpYmI7M8w1S0ro1hnoHf2u1/6XdDi3xC4AwOVvhkux5+kLRDLEfmSKSj30
-	 Uh/4ulGYYEPbo9QChFbG2wfUsODSzJesj5eEm490mple5fOA52ZU6LeYDtYlN4XP7lUMS
-	 tn+mtED4lEdX29IIeZZR9VcRBAfDcl/q2vfZK8K4JCxOl90DJpKN1qLCmiJAzX2G6+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798539742;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=96g+ZihEPEvQcrT1RBZq4bFBYfk7D/8MpO5iS2mW4wY=;
+	b=3rNOHQULxIY0ZCoVZKZRS1AQyyqaweoOh197+cs0HR+U8Z3tHfHvEGd+Ftv/HLn61RW9
+	 10+I1xrXepVhrvNbkM58xCPjGck9y/hW1qw9qyM0hL9bhtBeZ3iAI7vHtUhSZP5eHp8O4
+	 hiUhslQ9kxcUUUx7p7FHjQFWwtv/Crj5xO5hrAZjVt3+5LFtaogbV0fnx8ERRlS6eqE35
+	 tMcQ+ov86cgLa0w2VnoaHs0QPu3tZ4ROJ1pKSNXnAKrpvICJU1y6sjuiCwXJOLnuzF+CV
+	 w3MAapoD65ExNsc6N8lE8zG3R1J9sNguYBTZNZT4dvYqLIbk/JXV9mdsbn4kdfDnPaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JEePttTe;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=QjU8XUuD;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dMvgWPW7;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HQUgZGKA;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 812E3606A31F
-	for <linux-pm@vger.kernel.org>; Tue, 29 Dec 2026 09:28:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 812E3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF111606A31F
+	for <linux-pm@vger.kernel.org>; Tue, 29 Dec 2026 10:22:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF111606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JEePttTe;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=QjU8XUuD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798536524;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=u59OIhBeDepl1gRm31j3fAB/JULXd/4hkmWFheu0yHM=;
-	b=JEePttTezK9F6P8CDzRfrJMTQ860E8da3eS7CWmhQYySiijW2q9YH6TqIttD9Kh7jRpHZa
-	Z0om+CQJEohwlfcxutUqXVFmTeolkOCPTo6bo9nTfZQtZAK6MS3AU9p0S7oOPjqMGQ1eX1
-	f/K+jgS+8zeEa0zV9x47HoND2V059gE=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-569-tNtw-smRP4Gsp_GzXuNzSQ-1; Tue, 29 Dec 2026 09:28:36 +0000
-X-MC-Unique: tNtw-smRP4Gsp_GzXuNzSQ-1
-X-Mimecast-MFC-AGG-ID: tNtw-smRP4Gsp_GzXuNzSQ_1798536515
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4f15400888eso2177675f8f.3
-        for <linux-pm@vger.kernel.org>; Tue, 29 Dec 2026 01:28:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dMvgWPW7;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HQUgZGKA
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BT7lGOA2406288
+	for <linux-pm@vger.kernel.org>; Tue, 29 Dec 2026 10:22:21 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	96g+ZihEPEvQcrT1RBZq4bFBYfk7D/8MpO5iS2mW4wY=; b=dMvgWPW7jtXhug6n
+	hINneKD4uiQSNm2Q2Tx0OWuqQtAkUDNqIw5xHTVA/CuunaUq3hrZalzAqFCn5Gnx
+	cPBo6BcwxgksXyZecR+dRoskr7/MkIVOv53nscZ/E1A0s3bdgPNicuHvkoArn/Xc
+	6joxFXM+f97otUUBeRsVrBgwPBXCU+tqTBZKi6XyGwLjfS81UVsbMa1AGfJhrCSQ
+	u6UtL6YvqfugHFgb+dlIf+hg7VMwkvbELsUN+st5b77HVZmpz0SufXx/HonPLnF+
+	jIVgmOVlPW/Jf+7q3NkDc1mOFELNWEzK93oXOrhEBa5G8yxqfKTjwClBoOziR1uS
+	N3KijA==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juy4qj07a-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-pm@vger.kernel.org>; Tue, 29 Dec 2026 10:22:20 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f1426c0ee8so89002755ad.2
+        for <linux-pm@vger.kernel.org>; Tue, 29 Dec 2026 02:22:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798536515; x=1799141315; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798539740; x=1799144540; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=u59OIhBeDepl1gRm31j3fAB/JULXd/4hkmWFheu0yHM=;
-        b=QjU8XUuDfFV5oqY7Yr8CdJ+r00iGq2QbyIR8myE8kWuK8vJ+i69ZPTRJyLF/iILEh4
-         fTaeLl+rCdk7a+iKh8EgxSWwyZ4mDbLorUO6y4v7MUBpf5am5bynjGhhk1AxF2961/6C
-         KuUe3Ps9MAWaTG/VIikzZsacp3eeX4DjK06gqHf9NlOONvc8g5KMQjv1lxrgfhPdWQCE
-         ebwZELCPfcfY890IyptJPQ3I6KqSAEPx371fEk6T41S8H46I8j/O50lB7BOenrZwGLzk
-         LEYgb/TQPOB/TCNN8kq8Ig2RO1ZAeKtHgkp6yKku8BezNh5fy8nW5V74QeUudv8QuVTb
-         nUSA==
+        bh=96g+ZihEPEvQcrT1RBZq4bFBYfk7D/8MpO5iS2mW4wY=;
+        b=HQUgZGKAqBt+62xKU0ajVhJlcq+Isqe7aMp9l5mTPZ9du/nPre0p9eOdz1xfW3Yjvj
+         rHFjlwreuCQAfuM8/PS2fbULnMzOS3thdJZ3Gb4OR1S/UfdYbPttm1uxlOK2iH2DCfZM
+         2d/oRz6sQsDBTSaUhZyoCNEPpHRhVTMLzYnCDXppb5Z3Tw3HC1VhxrPPALLoR518PPLG
+         YQVXSGTFqh/FN1bu68JhWRs4kT0M399URqvFye1qX4xZJvU6+UhQbUlvIlmv22dCf+I8
+         bZUmY79PH2g0yKn3Xa1Y6PUkb5zNUTvXf3rZga/IE2NdtXqAbw4G43aJCjo3YAeY6ltB
+         IlKQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798536515; x=1799141315;
+        d=1e100.net; s=20260707; t=1798539740; x=1799144540;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=u59OIhBeDepl1gRm31j3fAB/JULXd/4hkmWFheu0yHM=;
-        b=bPqDdMOIHKpmquU1Io8lgi85Ngcp6xKMmn1vvxGPA+2VX4klaDoRE7SINcfGfJn0I9
-         DcfTPu6RcGkuXqkj6GtTWEZJiWHEovFkT7ptrhpDPiBjtr1RVNqGX8SH5o19fOu+jL4b
-         acsSbi8NNBfsbTQYTzVE4EsOzrDqYYKz8/I1e1D5xC5j6o8HgEMcLvI1OaCymATKMHEs
-         k0AlWH5tZ9d3sgOe4TY/ajA1dlCCOm1dZJrz09EjSIUSbiyHn9QBEqB0HSJ/Bzevpzqz
-         Chf3MSQT9DRm61zHq9OcqwPcfIWDw+2AL7mh1TytvJSxGislkdyrFw6Y4kvU1NtZAhGX
-         6+rw==
-X-Forwarded-Encrypted: i=1; AL+hErG7NlGdc842PBepl6sCkcGViAVdGoW6RQANxCozQQCh9kWNtyiFy0Dvu4TkyT7jkoOPXK+HeuDP1w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGhDwHzjIfxOPZ3NIpHOVps6Yjodztb223xTns8bf98O/PhI2Dt
-	D4Gh31PAqxC7m3wDbM7dr05x6Yguxt/ijpR3LPUL3w1+PS9JQVNZi4pcZ4H3oHelzyBL/62hm7C
-	ohdhNp/J6cmNxPC8p2lmzLWksTsx9q9BSvSJmcxmWgAbXB4+3iD0DJ29F3ToM
-X-Gm-Gg: AZFdTZfCQnA1pG8dzxjObL/ujfncLBrB4ZeZUlvRxTAe6q+dJH8ULbYA9+EYZm2I15e
-	KJs25nTqQYbsf2eDU58lrSrAMsplxkCIH8qlXFPk9QkRwj/MEXuiulZpRQwcst8HIeHH63Vz4HM
-	rUWhN9enVZ7s4plDU8mwr8Sx83JjXm1CsoST4uFFFEyILWGQ9X3jdnWAb++EvNM0l35ZMr8xNV6
-	APrv7UBYMcusM3qLhkAXaurXhwA5/r5/fxoynMFj3EwH3AGMMVQhxj6SZu9aMxuqDejq/D3nVvM
-	NDPnQLZbRG5+g3rfHduXcWIBtcK1P79CBBKDPqsizhit1+5PjJM9sBh7nii70Ytucr4EcmcIAKT
-	oHMtaj12Xj2xlcD9dkG3vDzQPi+imNQbi856Agblo1Bjf9iqrYxcWhoDv0n01w+J8jWl89AIk7z
-	llN83ryCC3xCNGij0WECjLIuODge3gLFzJHI1846dn+rgfrDzfBSkLKP2AwJp7IaoDqzWDLi8Kq
-	umRy0o0avrN8YZzh1bycL23AQlLJGm9kicPIyXWhAC6x7M96Oxnu41mtB87sdmDuz8=
-X-Received: by 2002:a05:6000:2409:b0:4f1:5f15:6fe5 with SMTP id ffacd0b85a97d-4f15f157272mr15690631f8f.54.1798536515346;
-        Tue, 29 Dec 2026 01:28:35 -0800 (PST)
-X-Received: by 2002:a05:6000:2409:b0:4f1:5f15:6fe5 with SMTP id ffacd0b85a97d-4f15f157272mr15690606f8f.54.1798536514997;
-        Tue, 29 Dec 2026 01:28:34 -0800 (PST)
-Received: from [192.168.1.99] ([67.218.234.114])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff6109d84sm47907612f8f.48.2026.12.29.01.28.33
+        bh=96g+ZihEPEvQcrT1RBZq4bFBYfk7D/8MpO5iS2mW4wY=;
+        b=2uvR1K+7ajtbboKEeBlpdHtKs52CTx3Xfwpi5CqOFBBFAzSeKLhoJSMctK9aCPMV2M
+         sjydgbUS4lTGKGAk1R8OSb1rVvhfRB02mtpGCSnplLxypoVRm8tcs4rwcTAcxqAbfx7n
+         /2izO9Di6NVFXPHSa7U52pSdQWk101G1TkS4sA7FnOAC5E0Qes3NduBkHRoDeiIlmcUE
+         HKOlkqT+yHQtviJKzMdMgt5c3FJLar08r6ZGltaik4M1lnnX4BL9Ovi7BjOmsebA6Pzq
+         O38aBRPsijIJEZQghvVDk/a5zTZd3kW/AoHYh0ENqogP9LwOHFmmqzSc8NXW11aMvEvY
+         WI0g==
+X-Forwarded-Encrypted: i=1; AL+hErG4sTImKdEsaqG1yaTrZ4/HljHRLLW6xk3ce4+Z6iprcZz3UV5kurRsx67s1Wfurpy2RBcKd7BOww==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGrA9lRnvBp0589s/RygTDiL8mABGsO1pv+hjyM5MQ+uGebNzv7
+	Y98pO6xpBxX1kkBpBoM9xgmrd7NUskacutlwTwHjGrzFMUKVTJDbdVo8T9ZFG7bQHdBfsNcILvK
+	lyN7wp+ZlK7Kbq1ffKTw2SJZBGkUdADadXMQRA4TYjRLLA0fmG5PFsNsgyYIr1g==
+X-Gm-Gg: AZFdTZdPznNP4yWQFa6Mzs9ed3Dfumnr9M2Wgj2EULY7I079Mk3l5zc2AdN+kB3L4wk
+	GHgeYcvwRFZ70ERFYurUjE3wFEnUjdEIGt7IjrOhhWdy40/aVuFN5Oz65t0gS7+lUn4mns/QQFW
+	kCqFbUxM+Wog8SUGwqY6WIKvE/akMm2QuCm0ObmPd9YRu68HYYJEMVnWwx/RVZeXI8a6MIphPTN
+	8v8OsPcZJOJuaQxI/ULWCet9N2mkFiEjzhmeejePjs/N4xiuH7fLXJo1ng57hUIRfwxIRNJBry5
+	Qi8LLSMRdRq+YNomRl+P8H8QlwMTNQwwEJBMZUO3VCaD6p/JvOEwPxJl4+E6HsDYuDVOnHDDrE7
+	nodEKIjssUF/IQDqhzgdweowjEtXKQKGHDzWNoefjRaEtQea3tRCpq6eA25TCZJPL4nvPFor4pE
+	mgZwOoPo6xHywQBw==
+X-Received: by 2002:a17:902:cf04:b0:2f7:23a1:d68b with SMTP id d9443c01a7336-2f7721473a7mr186518985ad.36.1798539740271;
+        Tue, 29 Dec 2026 02:22:20 -0800 (PST)
+X-Received: by 2002:a17:902:cf04:b0:2f7:23a1:d68b with SMTP id d9443c01a7336-2f7721473a7mr186518665ad.36.1798539739741;
+        Tue, 29 Dec 2026 02:22:19 -0800 (PST)
+Received: from [10.239.133.197] ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7457db1b6sm172633015ad.74.2026.12.29.02.22.15
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 01:28:34 -0800 (PST)
-Message-ID: <410ba1c1-221b-4cf7-a6bf-b4878dc6b05e@redhat.com>
-Date: Tue, 29 Dec 2026 10:28:32 +0100
+        Tue, 29 Dec 2026 02:22:19 -0800 (PST)
+Message-ID: <da9360b5-94d7-45e8-9188-64a76db09dbf@oss.qualcomm.com>
+Date: Tue, 29 Dec 2026 18:22:13 +0800
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -114,51 +117,127 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] Add polling temperature monitoring for SpacemiT K3
-To: Jiayu Du <duge1256@gmail.com>, daniel.lezcano@kernel.org,
- rafael@kernel.org
-Cc: rui.zhang@intel.com, lukasz.luba@arm.com, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, dlan@kernel.org,
- troy.mitchell@linux.spacemit.com, pjw@kernel.org, palmer@dabbelt.com,
- aou@eecs.berkeley.edu, alex@ghiti.fr, p.zabel@pengutronix.de, me@ziyao.cc,
- linux.amoon@gmail.com, shuwei.wu@mailbox.org, linux-pm@vger.kernel.org,
- devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
- spacemit@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261228145434.47765-1-duge1256@gmail.com>
-Content-Language: en-GB
-From: Iker Pedrosa <ipedrosa@redhat.com>
-In-Reply-To: <20261228145434.47765-1-duge1256@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH 03/14] cpufreq: qcom-cpufreq-hw: report the GPLL0 row at
+ its real frequency
+To: dmitry.baryshkov@oss.qualcomm.com,
+        "Rafael J. Wysocki"
+ <rafael@kernel.org>,
+        Viresh Kumar <viresh.kumar@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
+        devicetree@vger.kernel.org,
+        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+References: <20261223-qcom-cpufreq-hw-fixes-v1-0-5ac11efbcc23@oss.qualcomm.com>
+ <20261223-qcom-cpufreq-hw-fixes-v1-3-5ac11efbcc23@oss.qualcomm.com>
+Content-Language: en-US
+From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+In-Reply-To: <20261223-qcom-cpufreq-hw-fixes-v1-3-5ac11efbcc23@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=Sq8Fe/O0 c=1 sm=1 tr=0 ts=6b3389dd cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=s7t3qvDkPU8MqVS-dnIA:9 a=QEXdDO2ut3YA:10
+ a=GvdueXVYPmCkWapjIL-Q:22
+X-Proofpoint-ORIG-GUID: cpE_zK0lLBWQIzh-cpmCF7QV-Kkqpa_L
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA0MSBTYWx0ZWRfX9kPIEnYe3WkV
+ KJkts80/93NSRYTKeyJH1t9n32RRQhcm5P87TgIxl8zWzj8RQ9gvlLsIeIJXFd/FtI9c51nSv9c
+ rjKnUIxTC31jUBN+zwton+OGIBSZhzleH/W6n2C/tLQtSRKmtzXqw/vM+h7VdjRJ2ILpHVgRNZ1
+ 5uBFIDH1QVz+XFtMiHbbXlExs0QehzdrxnB1kQI/cW4J3wIp1pvH55qPinxRoq1UFPrTX8jSYnA
+ xqIWPoHWd4EHHz/kpMio6iQ8eNb3CgAG/uEZnSLX4E+pSY7NdHPzBDaaXGFk2ZJt31CUci/Utwz
+ IijjZ7gQMoD7PSuSA7mN8VWmZAJ5YDkPqRWKI6dh3B9Nukd69iGwlz3DF+x6ajnKCxoMmOAhkaH
+ hgrX3OaTPhu4dY94v0MayhzhdgsQA7ZW8EjVT1D6/MYpW9QGvuLAVYLeyDQ8bEto3atFWGVtRCF
+ cLFsOWobFDqZDb3Ha5A==
+X-Proofpoint-GUID: cpE_zK0lLBWQIzh-cpmCF7QV-Kkqpa_L
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA0MSBTYWx0ZWRfX3QeCZd/5sNSZ
+ 3koLzhCyAAJBhStXPPWdee/ouUU81Y7xlv55ExLyzcL4DCdWERayAkzvXO9qXSIURn0bsTQlNm8
+ LyfO9gN9OL+mxhoTs9Qf8GZIdirWdBw=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-29_02,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 priorityscore=1501 bulkscore=0 suspectscore=0
+ adultscore=0 clxscore=1015 phishscore=0 lowpriorityscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290041
 
-Hi Jiayu,
-
-On 28/12/26 15:54, Jiayu Du wrote:
-> This series adds polling temperature monitoring for the SpacemiT K3 SoC.
-> The thermal and hwmon interfaces report temperatures for the SoC, VPU,
-> GPU and four CPU clusters.
+On 12/23/2026 8:18 AM, Dmitry Baryshkov via B4 Relay wrote:
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 > 
-> The series depends on the K3 eFuse v4 series [1] for the primary and
-> backup voltage reference calibration cells.
+> The lowest LUT row of some clusters is sourced from GPLL0 rather than
+> the cluster PLL; the driver lists it at the GPLL0 rate, 300 MHz. The
+> hardware reports the row's L value (15) in the domain state register,
+> which the driver converts to 288 MHz. With the cluster at 300 MHz,
+> cpuinfo_cur_freq reads 288000 on Qualcomm SM8250, SM8350 and SC7280, a
+> frequency missing from the table, and cpufreq considers itself out of
+> sync.
 > 
-> I tested this series on a K3 COM260 Kit with the SoC information
-> patches applied. Both trim cells read as zero, so the driver used the
-> default calibration. All seven channels reported temperatures through
-> thermal and hwmon. Temperatures rose under CPU load and fell after
-> the load stopped.
+> Remember the L value of the GPLL0 row while parsing the LUT and report
+> the GPLL0 rate when the hardware reports that L value.
+> 
+> Fixes: c72cf0cb1d77 ("cpufreq: qcom-hw: Fix the frequency returned by cpufreq_driver->get()")
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
 
-Re-ran the load test on the Pico-ITX with this version. All seven zones
-work through thermal and hwmon, the first reads after boot are stable
-(so 1 ms settle is enough), all zones climb steadily under 8-CPU stress
-and decay afterwards, and no tsen interrupts appear in /proc/interrupts.
-The unfused unit still falls back to the default calibration.
+Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
 
-No new issues found. Feel free to add both tags to the whole series:
+Nit: Agree with Sashiko[1] here: 0 is a valid L value, so a separate
+flag would be cleaner. Not a blocker if the GPLL0 row's L can never be
+0.
 
-Reviewed-by: Iker Pedrosa <ipedrosa@redhat.com>
-Tested-by: Iker Pedrosa <ipedrosa@redhat.com>
+[1]https://lore.kernel.org/all/sashiko-outbox-285196@kernel.org/#t
+
+
+> ---
+>   drivers/cpufreq/qcom-cpufreq-hw.c | 10 ++++++++--
+>   1 file changed, 8 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/cpufreq/qcom-cpufreq-hw.c b/drivers/cpufreq/qcom-cpufreq-hw.c
+> index a93277b89836..8c060c5e8f88 100644
+> --- a/drivers/cpufreq/qcom-cpufreq-hw.c
+> +++ b/drivers/cpufreq/qcom-cpufreq-hw.c
+> @@ -62,6 +62,7 @@ struct qcom_cpufreq_data {
+>   	struct clk_hw cpu_clk;
+>   
+>   	bool per_core_dcvs;
+> +	u8 alt_lval;
+>   };
+>   
+>   static struct {
+> @@ -141,6 +142,9 @@ static unsigned long qcom_cpufreq_get_domain_state_freq(struct qcom_cpufreq_data
+>   	lval = readl_relaxed(data->base + soc_data->reg_domain_state);
+>   	lval = (lval >> soc_data->domain_state_lval_shift) & LUT_L_VAL;
+>   
+> +	if (data->alt_lval && lval == data->alt_lval)
+> +		return cpu_hw_rate;
+> +
+>   	return lval * xo_rate;
+>   }
+>   
+> @@ -261,10 +265,12 @@ static int qcom_cpufreq_hw_read_lut(struct device *cpu_dev,
+>   				      i * soc_data->lut_row_size);
+>   		volt = FIELD_GET(LUT_VOLT, data) * 1000;
+>   
+> -		if (src)
+> +		if (src) {
+>   			freq = xo_rate * lval / 1000;
+> -		else
+> +		} else {
+>   			freq = cpu_hw_rate / 1000;
+> +			drv_data->alt_lval = lval;
+> +		}
+>   
+>   		if (freq != prev_freq && core_count != LUT_TURBO_IND) {
+>   			if (!qcom_cpufreq_update_opp(cpu_dev, freq, volt)) {
+> 
+
 
 -- 
-Best regards,
-Iker Pedrosa
+Thx and BRs,
+Zhongqiu Han
