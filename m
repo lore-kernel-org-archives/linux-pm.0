@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798561201;
-	b=GOX47PIv6b10YKLoh1+PTQ5sAaoupDRltzhJYtzJJqMUU4U3rUDXugd7ZJT1C5sCfrTq
-	 wXARp0koBA6DlYsF8RB9jywlEaqaK835xfgmK0JegWtzayoWO+5YWoXyWDIaq5Bckv+b3
-	 uL50Ewe5DMES8FXshwreU3iO4mPC3eUpsqPb081BW+oJ8siwzXtI+FT4IRGphkKKN9CdS
-	 UgMjglpyIs3x1LLhjpvflDCtb1kHiPdjC+VGtv1ClBGhA6Gl225UNZY7TfFJbclE29Ts1
-	 wd2RsR3FK8yETW3Zm02Fw9xCFh/4L6RSDo5AUAdIqwiat3IgDqpUzW4KtiknG49lfFA==
+	t=1798561198;
+	b=mp7K3WmCaZzPOeoHq/tu/Jj9g7xG9LmwQ7kXLBzKEOpHcSu1Mj1WuIwCVFK6NM8+bkyo
+	 J4uebbfbUqFsIYy5JP0LoV7Rn+sWHLUg1AWzpt3bLhO5DeY57pRP215xBemKoUK+Pv/B3
+	 UjnBGpz80Y9bAMxfOmj2qEA2VQVbM8tcTH52fUWuT2QlPedeBc8gnUh64/J4vV49JJp9c
+	 D5q3Fe6MKQ1JanNjZSxmRWNhdsU2RiJFjIQjzGX51uwTi4FI8EhQ5G8XsVCcRO39eSMQF
+	 SbY2Zo5cZVQk/lWMlgtBxFw6NrYxP7JaVjt6NXIfjODjdUT1wjspAyHBigsfbc4myRQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561201;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561198;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EeB7xOERNJMc8DdrzfeOmIQC6Hp+I8bzxSOYi8ffmqE=;
-	b=vVqlObw2e6T2VC1amOtUVj6XKDmcwAl+K9ua29abzxMUQfhFnIcTcjxmwRmcBZMpWNH8
-	 +bY2ITsp/2fQPZuKZpqBR+Gc5zH4FcFJEfhPzUsV/vgiGJ3jQWuIrx21nyas6EHgm7Fhw
-	 yERM1HDq/tQ3lr8NO93TPp9HL5u0OHmBsslxCkuhbZqMYf4j4hR1WuIAJplw7BhXduEqn
-	 BF/fsTEYdFALE1allKxIrZvx9IwQf3fYaxkeLdvSNzNoxIhbkF3AEA596tFUth9nGtBZj
-	 XJRss04ddBSWrVRjuAtPPPdzkZOs2+kB+KaINlkw8gowX53F+cjQilg9u8ljWbhiZqQ==
+	bh=u/NT46ygIApMgSqv604L9uX3zVhbzxhDkToXWvtowW0=;
+	b=1aBI2++lCMCYQM6Fg7c8GNwsO+u7bs8b1H8Lk5lyP37RnkpQeDZAivL6CMD1OGZoYyg+
+	 PnjEjboHQzSykaLVrj5AI5j0x4uV/+ol74KXPwuc4wfc6bc2g99PmaXI8lt8NbhRYnOQB
+	 SGVqEZevg+ytkCWXzEFyKBLyrEACuW6LUw1Vp/Hv8NnCDSFQTBKrSULqW6CFZ/7+DY1B+
+	 sPSldH0xHKYHqllMXQZ+i8Pfa2hvZjy8u+1c2fYAX4MYi5kCYoaGEvKJw1GgWalnisM4V
+	 FK+NPxJzNTNYAQiFpF49I34wqwN0CrsDaFXG8EI8K0MzYsXclSO0w8GUbnpba38DiKQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="C/koLVkY";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bjEH2P4R;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A889607C3D3;
-	Tue, 29 Dec 2026 16:20:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D01B60A380F;
+	Tue, 29 Dec 2026 16:19:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C/koLVkY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bjEH2P4R
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798561201;
-	b=t2vlFAXUrmTAUoP0IRDzgdzL9euSqACAA1w3bB22TzkKVlHxTKTI3Mp/gvYpckh+Ioup
-	 0jBlMhXeGy/uwCs11Krmfj/OIRTrw+ArAWiGwbcvfsYyUbmkQ7xcoCB9KrhJOLl5MxE7L
-	 2iJVEjSvFYpuEvUZTWb+hDJ8luzlMdvwdtldpvvuIKPMCPewAs9zWwjdGyUzkP1SelJGZ
-	 utX1Q2rJLmZwhKLy/Xdyxqk2VD30s1f8zoakYIfsl25GJZtu/NwQiP934fOv44aitRNBE
-	 cNmk9y4fyKrVjlxjDQvjqz60GplpDeYDjmrG+a+rdaJd6JsKI0lNs308WFfTSq2n+Ag==
+	t=1798561198;
+	b=VQiZO+xeGAhvLSLoNv37rBwTlNT9zSp/mGXLQTnCRsynXgBLGzPpaprDA8Zok2mEeJUY
+	 ULJqdDw/3vKXFPAcocipBYdSWMEkDY1AErlZDzuS5lkIS8fU+BobB89xIYu+t0LJ3VyqC
+	 EiClymKuDcrvgte+Ug7Rd59noMvAsujAR9iKNVoKz8nJTuk55vYADgHDKd9qky+FkGadL
+	 +0kfCVbW15385w1z5rywcZhRWDvt+L+jKGqcJyF8b3QmIvCd1shT/i3X3WH+HJCPZKA/l
+	 u2+nqK+Zb1K/soidq66H/eUpbW1DfWphi9Kj5QJVUt9QFVjS2yuwRL68D8fwcb6Tz5g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798561201;
+	c=relaxed/relaxed; t=1798561198;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EeB7xOERNJMc8DdrzfeOmIQC6Hp+I8bzxSOYi8ffmqE=;
-	b=PgFjAmJL6p2tjeRWa6/sPNWcRsNNwwE/3PXqCbxQcdXZGjDMudsvN4fgPMQr7/DtIjM5
-	 PwbGH7HEXMBIRvJ12ke1liKyfehdWYq1LH+SuoprjywFfx3lHs7TVnfmhxWHAZZda/HLR
-	 ZoeZR+LSfd99/L6nCN+iIyTtj56+a/MWO49iuEVUyxDbk6LxlK69YclQT3z23eLaENfAq
-	 GCZx5no3SvDtHj9psf+8+NdEdrc4LvcoSK8697uG5fCDkbfBi/+J/3X/e1HrESuScKUAV
-	 r8vYft6fV5wU0b2zlDflNVxfa86VIjIEwRm90Klxrthxy9QotNXBLyeo2GK474UKw1Q==
+	bh=u/NT46ygIApMgSqv604L9uX3zVhbzxhDkToXWvtowW0=;
+	b=C8pdp2JmxaGx9mcK4cVaM1UkJgOU2eUkRi9LDJ2DE5YPgXFmVCo20UVlYZ18w0iucCgB
+	 gbsBH4rpbQ+P+nZoiEsamFh0ddDyTuSYUssRb52Obsq9uXZIt3XMYdbeeanYaT5YXIcao
+	 F8v51MXt1PnroHLCZbjdbRfIkxBmBJObMmU8c3DjaQE0RD69K72Uvus6bBvg/ayJRNIgl
+	 xeQxqWEv/YN4S8vfNV/zSBc7iNicirzKbdYJOpOHYReMsrEJrHtsfzt8WJLtPcsgv4sp3
+	 P2SiwwCHVtqvy3KOSjWjpNLxWcxdGyvdReHASrsmXnvfbBlxyU26OTWnxt7Mtjxln+Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CE4121F00AFF;
-	Tue, 29 Dec 2026 16:19:55 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1807C1F0181A;
+	Tue, 29 Dec 2026 16:19:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798561201;
-	bh=EeB7xOERNJMc8DdrzfeOmIQC6Hp+I8bzxSOYi8ffmqE=;
+	s=k20260515; t=1798561198;
+	bh=u/NT46ygIApMgSqv604L9uX3zVhbzxhDkToXWvtowW0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=C/koLVkYGPaeiqWit0c3Rsu0jt+0566FCorplNJcpVB2hd5k4BLzfK4LSmgpONz3a
-	 d8QHG3xKpfTQliZPq21mP0DnXBh7o/MlFiIxJeCxbqczfJeo1niQlKZXDu2WZW1Fpn
-	 Z3oCdkBpXnraYa9cKuDgRMmOl+oqtl74xUvsBOBpS9UB0c1K25vkePGWP/aE1b+pPe
-	 z5/xx5PmUvmjav7y7aBSwsKvkyTnyChKUsY1FsaEsdGj181AWx/zGAIN+L4VMe9MQA
-	 jzqsrbQEFY3VHSNV075Q4nEbcu4hWgOKVokOe+kYI1kepNtkjyCt29uoSIlr293RHP
-	 HYl5qKwRPaZUg==
+	b=bjEH2P4Rp2Zb9tc5TYIcDdFUnEA/KU/egsUvnZaEn6W0ir2egOyIR1GBIz3ogI8gj
+	 ao5Bj7bA53R1PKLcT8K+nEbbLleNqwEGPiStKrK32EIOrMg72xR2HNGlNkPvxqOwnU
+	 GqFg3WMkB343Sn9whFOUdgSp7RhfrUQUNMdSFeqBmyu4PncrdPBHV1hOE9ewPFOO2+
+	 Ps191nNFICvfTl3PcMYYZDLM4C0wDqIDDpS4cfk0kMvFoNx+aFfcyHFKYYvCNKPa45
+	 GP2sbF/pU72zTgLBqfbv29cnCzN5eF2Rg0DTHYMMVS+YH58eNqDqRn0HV+lXwitlcf
+	 1VGNraMA6bGMQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 092895881E;
-	Tue, 29 Dec 2026 16:19:27 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id C907D587FF;
+	Tue, 29 Dec 2026 16:19:24 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Tue, 29 Dec 2026 18:17:49 +0200
-Subject: [PATCH RFC v2 53/55] arm64: dts: qcom: msm8916: Split
- msm8916-pm8916.dtsi
+Date: Tue, 29 Dec 2026 18:17:41 +0200
+Subject: [PATCH RFC v2 45/55] mfd: qcom-spmi-pmic: Describe PM8350C
+ functions
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-b4-spmi-pmic-flat-v2-53-93df25316059@oss.qualcomm.com>
+Message-Id: <20261229-b4-spmi-pmic-flat-v2-45-93df25316059@oss.qualcomm.com>
 References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -122,16 +122,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=14875;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1518;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=oJ/w7+2uJrXPsgmhT5r2cWywfkavUxTm8TB/98QCjJ4=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM914xF4yFzVpDe0Q5RQdfjLo6Ak4fULWurj1Y
- Mk0BPTjyp2JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdeAAKCRCLPIo+Aiko
- 1c88CACbTx5MIqE+1pvqxqmXmiUCGa3YN8t+/zitFgacetTkEuZIiwVfqqWSbzZVfskcA6C6YfK
- 35+ue++129cpJgBlIJRNALschNz6R0El7PhrpCmFr2hQ163eZQacS40B7ebKxIxj87t2a0wkq60
- So1moOiyrcCSWGQJIUKAbhGo9wMAv6pxQGq6SKWQtQcd/jFjtmxvbPGnH5gff81cBPxp6JPjfwI
- aMFlcWoSxREUrTPz9NvKHMDuDZG9LNbEHrjb2CorLuH/mzLEbQVJTFAG5EmxVHER3uIp0+loS4a
- i2Yb+t9p6gTbnCb3irCsedD5Q3TnQeTucOj1sVxrRB/1NIRx
+ bh=xfRZ+dHx/ICTpmGHm/UshisYxtS6kTde8T1yvYls74Y=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM91m1sDSS4dZ+DRAAhcLh4GHHd1OjWi+RNXWo
+ 342jsOo32iJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdZgAKCRCLPIo+Aiko
+ 1aIBB/oDqwHbu97pGxEr8upLNTsghoOcsh/rxN1PCJNi4iKwljgJJMMguFn88W3/IzCCsb9YtEa
+ yTQII8OdFvwCnogra2Jtgq+38wcHR71fIAMlRyxU/l/sxSLIqe7AFodTMwYAMmqFeIGGwyOiJ9c
+ EG+5wnZ6txwrOqiVl1m5geJ86I9+U6sntLjF9vE0Zh8sqYLRJ3VTCkilMKvZUpWNlZ5DWyjeqce
+ BByDb7acWuUqo29H00VptZF26Dhvsjfd+xBg628FV2QbpXCWcAcRW7tNFWqIwEcAXr9ycoVKYbi
+ B1GXuXkMYZG2DDJgiSI9TOAJJ3CneKiXKB7gmVyMwpamchp1
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -142,385 +142,45 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The msm8916-pm8916.dtsi file includes both the PM8916 device nodes, which
-use the deprecated bindings, and the regulator configuration, common to
-most of the MSM8916 devices. The devices can not be switched to the new
-PM8916 bindings one by one, as they can't use just the latter part.
+RB3 Gen 2 can't use the new bindings for PM8350C, since the driver has no
+description of its functions.
 
-Move the regulators and their consumers in the SoC to
-msm8916-pm8916-regulators.dtsi and the rest to
-msm8916-pm8916-legacy.dtsi. Make all devices use the latter, freeing the
-original name for the PMIC described using the new bindings. There is no
-functional change.
+Add one, covering the GPIOs, the temperature alarm and the LPG. The flash
+LED controller is not covered yet.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/qcom/apq8016-sbc.dts                 |  2 +-
- arch/arm64/boot/dts/qcom/apq8016-schneider-hmibsc.dts    |  2 +-
- arch/arm64/boot/dts/qcom/msm8916-acer-a1-724.dts         |  2 +-
- arch/arm64/boot/dts/qcom/msm8916-alcatel-idol347.dts     |  2 +-
- arch/arm64/boot/dts/qcom/msm8916-asus-z00l.dts           |  2 +-
- arch/arm64/boot/dts/qcom/msm8916-gplus-fl8005a.dts       |  2 +-
- arch/arm64/boot/dts/qcom/msm8916-huawei-g7.dts           |  2 +-
- arch/arm64/boot/dts/qcom/msm8916-lg-c50.dts              |  2 +-
- arch/arm64/boot/dts/qcom/msm8916-lg-m216.dts             |  2 +-
- arch/arm64/boot/dts/qcom/msm8916-longcheer-l8150.dts     |  2 +-
- arch/arm64/boot/dts/qcom/msm8916-longcheer-l8910.dts     |  2 +-
- arch/arm64/boot/dts/qcom/msm8916-motorola-common.dtsi    |  2 +-
- arch/arm64/boot/dts/qcom/msm8916-mtp.dts                 |  2 +-
- arch/arm64/boot/dts/qcom/msm8916-pm8916-legacy.dtsi      | 16 ++++++++++++++++
- ...sm8916-pm8916.dtsi => msm8916-pm8916-regulators.dtsi} | 11 +----------
- .../boot/dts/qcom/msm8916-samsung-a2015-common.dtsi      |  2 +-
- .../boot/dts/qcom/msm8916-samsung-fortuna-common.dtsi    |  2 +-
- arch/arm64/boot/dts/qcom/msm8916-samsung-gt5-common.dtsi |  2 +-
- arch/arm64/boot/dts/qcom/msm8916-samsung-j5-common.dtsi  |  2 +-
- arch/arm64/boot/dts/qcom/msm8916-samsung-serranove.dts   |  2 +-
- arch/arm64/boot/dts/qcom/msm8916-ufi.dtsi                |  2 +-
- arch/arm64/boot/dts/qcom/msm8916-wiko-chuppito.dts       |  2 +-
- arch/arm64/boot/dts/qcom/msm8916-wingtech-wt865x8.dtsi   |  2 +-
- arch/arm64/boot/dts/qcom/msm8916-wingtech-wt88047.dts    |  2 +-
- 24 files changed, 39 insertions(+), 32 deletions(-)
+ drivers/mfd/qcom-spmi-pmic.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/apq8016-sbc.dts b/arch/arm64/boot/dts/qcom/apq8016-sbc.dts
-index 2b6eb7b6db55..d3520696168f 100644
---- a/arch/arm64/boot/dts/qcom/apq8016-sbc.dts
-+++ b/arch/arm64/boot/dts/qcom/apq8016-sbc.dts
-@@ -5,7 +5,7 @@
+diff --git a/drivers/mfd/qcom-spmi-pmic.c b/drivers/mfd/qcom-spmi-pmic.c
+index ead1801c92e4..d1bc061b73a7 100644
+--- a/drivers/mfd/qcom-spmi-pmic.c
++++ b/drivers/mfd/qcom-spmi-pmic.c
+@@ -282,6 +282,15 @@ static const struct pmic_spmi_cell pm8150l_cells[] = {
+ 	PMIC_CELL_LPG("pm8150l-lpg"),
+ };
  
- /dts-v1/;
- 
--#include "msm8916-pm8916.dtsi"
-+#include "msm8916-pm8916-legacy.dtsi"
- #include <dt-bindings/gpio/gpio.h>
- #include <dt-bindings/input/input.h>
- #include <dt-bindings/leds/common.h>
-diff --git a/arch/arm64/boot/dts/qcom/apq8016-schneider-hmibsc.dts b/arch/arm64/boot/dts/qcom/apq8016-schneider-hmibsc.dts
-index c5ced9b06a2b..8ee65940cca3 100644
---- a/arch/arm64/boot/dts/qcom/apq8016-schneider-hmibsc.dts
-+++ b/arch/arm64/boot/dts/qcom/apq8016-schneider-hmibsc.dts
-@@ -6,7 +6,7 @@
- 
- /dts-v1/;
- 
--#include "msm8916-pm8916.dtsi"
-+#include "msm8916-pm8916-legacy.dtsi"
- #include <dt-bindings/gpio/gpio.h>
- #include <dt-bindings/input/input.h>
- #include <dt-bindings/leds/common.h>
-diff --git a/arch/arm64/boot/dts/qcom/msm8916-acer-a1-724.dts b/arch/arm64/boot/dts/qcom/msm8916-acer-a1-724.dts
-index 3a6eba904641..709a47cf0ba9 100644
---- a/arch/arm64/boot/dts/qcom/msm8916-acer-a1-724.dts
-+++ b/arch/arm64/boot/dts/qcom/msm8916-acer-a1-724.dts
-@@ -2,7 +2,7 @@
- 
- /dts-v1/;
- 
--#include "msm8916-pm8916.dtsi"
-+#include "msm8916-pm8916-legacy.dtsi"
- #include "msm8916-modem-qdsp6.dtsi"
- 
- #include <dt-bindings/gpio/gpio.h>
-diff --git a/arch/arm64/boot/dts/qcom/msm8916-alcatel-idol347.dts b/arch/arm64/boot/dts/qcom/msm8916-alcatel-idol347.dts
-index 2de8b6f9531b..d1fa72f10574 100644
---- a/arch/arm64/boot/dts/qcom/msm8916-alcatel-idol347.dts
-+++ b/arch/arm64/boot/dts/qcom/msm8916-alcatel-idol347.dts
-@@ -2,7 +2,7 @@
- 
- /dts-v1/;
- 
--#include "msm8916-pm8916.dtsi"
-+#include "msm8916-pm8916-legacy.dtsi"
- #include "msm8916-modem-qdsp6.dtsi"
- 
- #include <dt-bindings/gpio/gpio.h>
-diff --git a/arch/arm64/boot/dts/qcom/msm8916-asus-z00l.dts b/arch/arm64/boot/dts/qcom/msm8916-asus-z00l.dts
-index 29d61f8d5dc9..88fda2da2982 100644
---- a/arch/arm64/boot/dts/qcom/msm8916-asus-z00l.dts
-+++ b/arch/arm64/boot/dts/qcom/msm8916-asus-z00l.dts
-@@ -2,7 +2,7 @@
- 
- /dts-v1/;
- 
--#include "msm8916-pm8916.dtsi"
-+#include "msm8916-pm8916-legacy.dtsi"
- #include "msm8916-modem-qdsp6.dtsi"
- 
- #include <dt-bindings/gpio/gpio.h>
-diff --git a/arch/arm64/boot/dts/qcom/msm8916-gplus-fl8005a.dts b/arch/arm64/boot/dts/qcom/msm8916-gplus-fl8005a.dts
-index 742a325245c5..c06785e499db 100644
---- a/arch/arm64/boot/dts/qcom/msm8916-gplus-fl8005a.dts
-+++ b/arch/arm64/boot/dts/qcom/msm8916-gplus-fl8005a.dts
-@@ -2,7 +2,7 @@
- 
- /dts-v1/;
- 
--#include "msm8916-pm8916.dtsi"
-+#include "msm8916-pm8916-legacy.dtsi"
- #include "msm8916-modem-qdsp6.dtsi"
- 
- #include <dt-bindings/gpio/gpio.h>
-diff --git a/arch/arm64/boot/dts/qcom/msm8916-huawei-g7.dts b/arch/arm64/boot/dts/qcom/msm8916-huawei-g7.dts
-index aa414b5d7ee4..8c6e11ce441e 100644
---- a/arch/arm64/boot/dts/qcom/msm8916-huawei-g7.dts
-+++ b/arch/arm64/boot/dts/qcom/msm8916-huawei-g7.dts
-@@ -5,7 +5,7 @@
- 
- /dts-v1/;
- 
--#include "msm8916-pm8916.dtsi"
-+#include "msm8916-pm8916-legacy.dtsi"
- #include <dt-bindings/gpio/gpio.h>
- #include <dt-bindings/input/input.h>
- #include <dt-bindings/interrupt-controller/irq.h>
-diff --git a/arch/arm64/boot/dts/qcom/msm8916-lg-c50.dts b/arch/arm64/boot/dts/qcom/msm8916-lg-c50.dts
-index 22bc73b94344..aa1ff13b5187 100644
---- a/arch/arm64/boot/dts/qcom/msm8916-lg-c50.dts
-+++ b/arch/arm64/boot/dts/qcom/msm8916-lg-c50.dts
-@@ -2,7 +2,7 @@
- 
- /dts-v1/;
- 
--#include "msm8916-pm8916.dtsi"
-+#include "msm8916-pm8916-legacy.dtsi"
- 
- #include <dt-bindings/gpio/gpio.h>
- 
-diff --git a/arch/arm64/boot/dts/qcom/msm8916-lg-m216.dts b/arch/arm64/boot/dts/qcom/msm8916-lg-m216.dts
-index c50374979939..9597033b99cf 100644
---- a/arch/arm64/boot/dts/qcom/msm8916-lg-m216.dts
-+++ b/arch/arm64/boot/dts/qcom/msm8916-lg-m216.dts
-@@ -2,7 +2,7 @@
- 
- /dts-v1/;
- 
--#include "msm8916-pm8916.dtsi"
-+#include "msm8916-pm8916-legacy.dtsi"
- #include "msm8916-modem-qdsp6.dtsi"
- 
- #include <dt-bindings/gpio/gpio.h>
-diff --git a/arch/arm64/boot/dts/qcom/msm8916-longcheer-l8150.dts b/arch/arm64/boot/dts/qcom/msm8916-longcheer-l8150.dts
-index eb449112a226..7ef0fab2a9c5 100644
---- a/arch/arm64/boot/dts/qcom/msm8916-longcheer-l8150.dts
-+++ b/arch/arm64/boot/dts/qcom/msm8916-longcheer-l8150.dts
-@@ -2,7 +2,7 @@
- 
- /dts-v1/;
- 
--#include "msm8916-pm8916.dtsi"
-+#include "msm8916-pm8916-legacy.dtsi"
- #include "msm8916-modem-qdsp6.dtsi"
- 
- #include <dt-bindings/gpio/gpio.h>
-diff --git a/arch/arm64/boot/dts/qcom/msm8916-longcheer-l8910.dts b/arch/arm64/boot/dts/qcom/msm8916-longcheer-l8910.dts
-index 93d5ea279cff..5e603fc3d56e 100644
---- a/arch/arm64/boot/dts/qcom/msm8916-longcheer-l8910.dts
-+++ b/arch/arm64/boot/dts/qcom/msm8916-longcheer-l8910.dts
-@@ -2,7 +2,7 @@
- 
- /dts-v1/;
- 
--#include "msm8916-pm8916.dtsi"
-+#include "msm8916-pm8916-legacy.dtsi"
- #include "msm8916-modem-qdsp6.dtsi"
- 
- #include <dt-bindings/gpio/gpio.h>
-diff --git a/arch/arm64/boot/dts/qcom/msm8916-motorola-common.dtsi b/arch/arm64/boot/dts/qcom/msm8916-motorola-common.dtsi
-index 4e202e7ed7db..d6871a596db6 100644
---- a/arch/arm64/boot/dts/qcom/msm8916-motorola-common.dtsi
-+++ b/arch/arm64/boot/dts/qcom/msm8916-motorola-common.dtsi
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0-only
- 
--#include "msm8916-pm8916.dtsi"
-+#include "msm8916-pm8916-legacy.dtsi"
- #include "msm8916-modem-qdsp6.dtsi"
- 
- #include <dt-bindings/gpio/gpio.h>
-diff --git a/arch/arm64/boot/dts/qcom/msm8916-mtp.dts b/arch/arm64/boot/dts/qcom/msm8916-mtp.dts
-index 36e79b3888e0..c939cbf74da7 100644
---- a/arch/arm64/boot/dts/qcom/msm8916-mtp.dts
-+++ b/arch/arm64/boot/dts/qcom/msm8916-mtp.dts
-@@ -5,7 +5,7 @@
- 
- /dts-v1/;
- 
--#include "msm8916-pm8916.dtsi"
-+#include "msm8916-pm8916-legacy.dtsi"
- 
- / {
- 	model = "Qualcomm Technologies, Inc. MSM 8916 MTP";
-diff --git a/arch/arm64/boot/dts/qcom/msm8916-pm8916-legacy.dtsi b/arch/arm64/boot/dts/qcom/msm8916-pm8916-legacy.dtsi
-new file mode 100644
-index 000000000000..0f15bebbe281
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/msm8916-pm8916-legacy.dtsi
-@@ -0,0 +1,16 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * PM8916 described using the deprecated bindings, for the devices which use
-+ * the functions not supported by the new ones (charger, BMS, USB detection,
-+ * vibrator) or which are not converted yet.
-+ */
-+
-+#include "msm8916.dtsi"
-+#include "pm8916.dtsi"
-+#include "msm8916-pm8916-regulators.dtsi"
-+
-+&pm8916_codec {
-+	vdd-cdc-io-supply = <&pm8916_l5>;
-+	vdd-cdc-tx-rx-cx-supply = <&pm8916_l5>;
-+	vdd-micbias-supply = <&pm8916_l13>;
++static const struct pmic_spmi_cell pm8350c_cells[] = {
++	PMIC_CELL_GPIO_BASE("pm8350c-gpio", 0x8800),
++	PMIC_CELL_TEMP_ALARM_A00,
++	{
++		.name = "pm8350c-pwm",
++		.node = "pwm",
++	},
 +};
-diff --git a/arch/arm64/boot/dts/qcom/msm8916-pm8916.dtsi b/arch/arm64/boot/dts/qcom/msm8916-pm8916-regulators.dtsi
-similarity index 92%
-rename from arch/arm64/boot/dts/qcom/msm8916-pm8916.dtsi
-rename to arch/arm64/boot/dts/qcom/msm8916-pm8916-regulators.dtsi
-index b1a7eafbee31..145655fa5e31 100644
---- a/arch/arm64/boot/dts/qcom/msm8916-pm8916.dtsi
-+++ b/arch/arm64/boot/dts/qcom/msm8916-pm8916-regulators.dtsi
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0-only
- /*
-- * msm8916-pm8916.dtsi describes common properties (e.g. regulator connections)
-+ * msm8916-pm8916-regulators.dtsi describes common properties (e.g. regulator connections)
-  * that apply to most devices that make use of the MSM8916 SoC and PM8916 PMIC.
-  * Many regulators have a fixed purpose in the original reference design and
-  * were rarely re-used for different purposes. Devices that deviate from the
-@@ -8,9 +8,6 @@
-  * the necessary properties in the board-specific device tree.
-  */
- 
--#include "msm8916.dtsi"
--#include "pm8916.dtsi"
--
- &camss {
- 	vdda-supply = <&pm8916_l2>;
- };
-@@ -28,12 +25,6 @@ &mpss {
- 	pll-supply = <&pm8916_l7>;
- };
- 
--&pm8916_codec {
--	vdd-cdc-io-supply = <&pm8916_l5>;
--	vdd-cdc-tx-rx-cx-supply = <&pm8916_l5>;
--	vdd-micbias-supply = <&pm8916_l13>;
--};
--
- &sdhc_1 {
- 	vmmc-supply = <&pm8916_l8>;
- 	vqmmc-supply = <&pm8916_l5>;
-diff --git a/arch/arm64/boot/dts/qcom/msm8916-samsung-a2015-common.dtsi b/arch/arm64/boot/dts/qcom/msm8916-samsung-a2015-common.dtsi
-index 6f75707b6f9b..5b236c8fce3c 100644
---- a/arch/arm64/boot/dts/qcom/msm8916-samsung-a2015-common.dtsi
-+++ b/arch/arm64/boot/dts/qcom/msm8916-samsung-a2015-common.dtsi
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0-only
- 
--#include "msm8916-pm8916.dtsi"
-+#include "msm8916-pm8916-legacy.dtsi"
- #include "msm8916-modem-qdsp6.dtsi"
- 
- #include <dt-bindings/gpio/gpio.h>
-diff --git a/arch/arm64/boot/dts/qcom/msm8916-samsung-fortuna-common.dtsi b/arch/arm64/boot/dts/qcom/msm8916-samsung-fortuna-common.dtsi
-index fd62e82075c4..baa3e8d83851 100644
---- a/arch/arm64/boot/dts/qcom/msm8916-samsung-fortuna-common.dtsi
-+++ b/arch/arm64/boot/dts/qcom/msm8916-samsung-fortuna-common.dtsi
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0-only
- 
--#include "msm8916-pm8916.dtsi"
-+#include "msm8916-pm8916-legacy.dtsi"
- #include "msm8916-modem-qdsp6.dtsi"
- 
- #include <dt-bindings/gpio/gpio.h>
-diff --git a/arch/arm64/boot/dts/qcom/msm8916-samsung-gt5-common.dtsi b/arch/arm64/boot/dts/qcom/msm8916-samsung-gt5-common.dtsi
-index ff9679d3f664..d8d338ecfc81 100644
---- a/arch/arm64/boot/dts/qcom/msm8916-samsung-gt5-common.dtsi
-+++ b/arch/arm64/boot/dts/qcom/msm8916-samsung-gt5-common.dtsi
-@@ -2,7 +2,7 @@
- 
- /dts-v1/;
- 
--#include "msm8916-pm8916.dtsi"
-+#include "msm8916-pm8916-legacy.dtsi"
- #include "msm8916-modem-qdsp6.dtsi"
- 
- #include <dt-bindings/gpio/gpio.h>
-diff --git a/arch/arm64/boot/dts/qcom/msm8916-samsung-j5-common.dtsi b/arch/arm64/boot/dts/qcom/msm8916-samsung-j5-common.dtsi
-index 697f25d51d9d..452881d52bbb 100644
---- a/arch/arm64/boot/dts/qcom/msm8916-samsung-j5-common.dtsi
-+++ b/arch/arm64/boot/dts/qcom/msm8916-samsung-j5-common.dtsi
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0-only
- 
--#include "msm8916-pm8916.dtsi"
-+#include "msm8916-pm8916-legacy.dtsi"
- #include "msm8916-modem-qdsp6.dtsi"
- 
- #include <dt-bindings/gpio/gpio.h>
-diff --git a/arch/arm64/boot/dts/qcom/msm8916-samsung-serranove.dts b/arch/arm64/boot/dts/qcom/msm8916-samsung-serranove.dts
-index 65de798201eb..982aea8ce716 100644
---- a/arch/arm64/boot/dts/qcom/msm8916-samsung-serranove.dts
-+++ b/arch/arm64/boot/dts/qcom/msm8916-samsung-serranove.dts
-@@ -5,7 +5,7 @@
- 
- /dts-v1/;
- 
--#include "msm8916-pm8916.dtsi"
-+#include "msm8916-pm8916-legacy.dtsi"
- #include "msm8916-modem-qdsp6.dtsi"
- 
- #include <dt-bindings/gpio/gpio.h>
-diff --git a/arch/arm64/boot/dts/qcom/msm8916-ufi.dtsi b/arch/arm64/boot/dts/qcom/msm8916-ufi.dtsi
-index 5719933fa8e0..83525e192d77 100644
---- a/arch/arm64/boot/dts/qcom/msm8916-ufi.dtsi
-+++ b/arch/arm64/boot/dts/qcom/msm8916-ufi.dtsi
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0-only
- 
--#include "msm8916-pm8916.dtsi"
-+#include "msm8916-pm8916-legacy.dtsi"
- 
- #include <dt-bindings/gpio/gpio.h>
- #include <dt-bindings/leds/common.h>
-diff --git a/arch/arm64/boot/dts/qcom/msm8916-wiko-chuppito.dts b/arch/arm64/boot/dts/qcom/msm8916-wiko-chuppito.dts
-index 262d9a959e6a..52515832f5d6 100644
---- a/arch/arm64/boot/dts/qcom/msm8916-wiko-chuppito.dts
-+++ b/arch/arm64/boot/dts/qcom/msm8916-wiko-chuppito.dts
-@@ -2,7 +2,7 @@
- 
- /dts-v1/;
- 
--#include "msm8916-pm8916.dtsi"
-+#include "msm8916-pm8916-legacy.dtsi"
- #include "msm8916-modem-qdsp6.dtsi"
- 
- #include <dt-bindings/gpio/gpio.h>
-diff --git a/arch/arm64/boot/dts/qcom/msm8916-wingtech-wt865x8.dtsi b/arch/arm64/boot/dts/qcom/msm8916-wingtech-wt865x8.dtsi
-index ebe85cd85ddf..9c2433c6b4e5 100644
---- a/arch/arm64/boot/dts/qcom/msm8916-wingtech-wt865x8.dtsi
-+++ b/arch/arm64/boot/dts/qcom/msm8916-wingtech-wt865x8.dtsi
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0-only
- 
--#include "msm8916-pm8916.dtsi"
-+#include "msm8916-pm8916-legacy.dtsi"
- #include "msm8916-modem-qdsp6.dtsi"
- 
- #include <dt-bindings/gpio/gpio.h>
-diff --git a/arch/arm64/boot/dts/qcom/msm8916-wingtech-wt88047.dts b/arch/arm64/boot/dts/qcom/msm8916-wingtech-wt88047.dts
-index 68c8856d4c2e..3bddfe4ad4b6 100644
---- a/arch/arm64/boot/dts/qcom/msm8916-wingtech-wt88047.dts
-+++ b/arch/arm64/boot/dts/qcom/msm8916-wingtech-wt88047.dts
-@@ -5,7 +5,7 @@
- 
- /dts-v1/;
- 
--#include "msm8916-pm8916.dtsi"
-+#include "msm8916-pm8916-legacy.dtsi"
- #include "msm8916-modem-qdsp6.dtsi"
- 
- #include <dt-bindings/gpio/gpio.h>
++
+ static const struct pmic_spmi_cell pm8916_cells[] = {
+ 	{
+ 		.name = "pm8916-gpio-mpp",
+@@ -344,6 +353,7 @@ static const struct of_device_id pmic_spmi_id_table[] = {
+ 	{ .compatible = "qcom,pm8150c", .data = PMIC_CELLS(2, pm8150c_cells) },
+ 	{ .compatible = "qcom,pm8150l", .data = PMIC_CELLS(2, pm8150l_cells) },
+ 	{ .compatible = "qcom,pm8226", .data = N_USIDS(2) },
++	{ .compatible = "qcom,pm8350c", .data = PMIC_CELLS(1, pm8350c_cells) },
+ 	{ .compatible = "qcom,pm8841", .data = N_USIDS(2) },
+ 	{ .compatible = "qcom,pm8901", .data = N_USIDS(2) },
+ 	{ .compatible = "qcom,pm8909", .data = N_USIDS(2) },
 
 -- 
 2.47.3
