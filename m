@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798592329;
-	b=qkr3nfwKxtLIzXGEQpG9OXlqYjSFv9MvYnd9X4ndgCrih5xA9tUGgNRUv1ReLhL3dVKi
-	 80i/Yfdcunff75Oy6l3jlk9x6gmrk5GIJJewJdp2QT8ZglWi5YoCPBE1a36mZIDyXD/sS
-	 Lt/m0vNfSjwGXM6/idmNaQ8n1N43glwvH4qHvoL7ddc+wn4OuyGRzMYDKj3DroMplnloZ
-	 kf8EwX4iMJSpE83eebkGy4twS//Tr1ueGJMYAIomiPG6zJ+fSnKcsL5UMbTzZLMVyGiKk
-	 ST8ZC1cbZ1TKQcip1GrTIYW5InvO6i0eQPYOy94gicyqCczeK/YxebEB0glaIQJqpqw==
+	t=1798592668;
+	b=d/fKAvcdYaXAX51HHc5yYDOLn7rCbhxI3jJAEOUP4kfVR57uU64lAcQQbRKWvfmF2LC5
+	 jvsMPWAJr52GxV0irdyzUT2GcQngTsA5nukosiesKYmNCyQV8MSeVhqMP0rbiaa1CTBZv
+	 VTHbLFlmh7jhgL4R9U4fEip9GayPc991LaBI5hxE83Tqg/AH4vi2gl2yqB5Jv97fHAIJz
+	 CUTmH/p+4ALnHkUfOgl8XgZ83Cr353+OGdK/qo+RDeZe4P2kL/brBGDkR2cMIeeOElpFm
+	 c+tPp46oQ7EHdw0aqzoZZ2ukXvZy93t/uXRB1tDzQtQ6vyLmIU8pQakHslJ5u0ltmJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798592329;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798592668;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=nHFR1tWUqh4Dmcstty2lgpWyLikq/ExO8UXEvKMdfq4=;
-	b=2bXbWv4KWl+2cQ+l8mKJbcvL6wDwkyp2Dc6dl+u5Mhj3Wq/+pLkPn1QPQLHGiKM60tx+
-	 l2jxSB6/fbfGVDrMiCGHHyknPNL4SZl3T8KDblEof2w8MH2l7utr418fqYVdCYgLY/87v
-	 +kEJvfzbTNEEaDBYupmsUw32D6WJPJTH6gXpgok6PUfMFhOEv6hS1AKxFpjgCDgZQfwbY
-	 tsPjwDGBawie8DZEvZPs+6zWcCXPpcIOh+V4bYbFWcr8Du7+D9DOfF0HYJH89CVbkSlj1
-	 TdDB4Jk1U0ZB8jQ6aUgiFTPeDyt098h2IRtCBCccaFdAiq9TRWecvaKn23GJ5ln7SYQ==
+	bh=LIIBpVVxiUDw3KBEVym+1atXZb+QB9HFIc6ImTIKYvY=;
+	b=zTvlSKWZZnyfzdz8h5ic1gWF69mxNwhQTTjiQ7mTj3FRzkPKEHEvgLLe44WiXiq1jk19
+	 Pu8zuyFUy5sramVFXvY6Nev8nnU+JkHI2T+/Zg5eM9VlBciAANLFTNQR60x0kfAnpFUo0
+	 IVJ8lh/euZYAB2xciZnN0YH8crmMhke8BUdpmmejnNyWbVwVx95wG/ROnKdc0s5cwF8Kz
+	 Jyiqcf24zVEITtiS5LDlLEZKmQdzArZO4OLqEvl5+zmkIkVC9CHiaN0fX0RBIzlXD7S79
+	 mCX+0pT0u/v4lfv78sdsWh0Yrgg3nLdaTf3hV85uNUm4Q3g1BWVPzxkVpDnYH6oc78Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DRta6uMQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dshBTEJc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEC8B606A31F
-	for <linux-pm@vger.kernel.org>; Wed, 30 Dec 2026 00:58:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8C26606A31F
+	for <linux-pm@vger.kernel.org>; Wed, 30 Dec 2026 01:04:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DRta6uMQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DCC71F000DA;
-	Wed, 30 Dec 2026 00:58:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dshBTEJc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 376B21F000D9;
+	Wed, 30 Dec 2026 01:04:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798592329;
-	bh=nHFR1tWUqh4Dmcstty2lgpWyLikq/ExO8UXEvKMdfq4=;
+	s=k20260515; t=1798592668;
+	bh=LIIBpVVxiUDw3KBEVym+1atXZb+QB9HFIc6ImTIKYvY=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=DRta6uMQMlOuqSbVkBPSDueXw8cbrrIJ/e4+Y5iAm0wpo2698Wn/Z/uXWwiRRDtYS
-	 MOGut1W0SnND8OOpEyzbyNlYwu080xqLzhlnoL8Lredd1dI3JDZoTseDwyL7h0L89Z
-	 j82EwGbv2E9E2/eTSPj3lpiu25/Gc9y5ihzBU2VpQVv0iILBfujClEBgm1mbObtCSd
-	 GqEvwuABRVRtNv8TcY/D6sphNtwQYNzbGtvHNsY/ni4qIqDWrPywLVyWBxNZnyB95r
-	 gnzhdnEO51DwkfuFaLzAkHG6Lx/bo6AbzF5aLY/9htF6C2Obj9NSds44xCnNb0AqmE
-	 fGOxdCYmlcX4w==
-Message-ID: <3c68d39c-f154-42ca-8604-6ced5c6ab29a@kernel.org>
-Date: Tue, 29 Dec 2026 18:58:47 -0600
+	b=dshBTEJcx87dsSsGN/ci3A6yHiIUzQA5ezL/zBy3ZSqq5ttuEBvcf1edKLtkrL+4m
+	 /uLZuG6bKVSc29fprq/Gxmis+7k/JcYIXq4Bn4V5KccLIDTH4J9jxt9mizdSkjzu0X
+	 sHhVxNkJOn9E59wEMKI5TaudpqnNRQNksoyDLP32axNCywYAFgrYYbAhCPffGcTNhw
+	 OX0zmJKvtn9fmhfIoM6miIHxSbX29v86vZUd8pjwb+6Onl787E3PzkEmXf/lr0YGrn
+	 wjTv4lPFKeI+0TEA8rUpY9HW2oHwbHK4s1i1OZN6W6h8TodK0/wvAGUTjQa4QLkR+d
+	 yNUU8gkdG/vzg==
+Message-ID: <bfd4e1b6-a79d-4e3a-8e92-5c8ae60e82bc@kernel.org>
+Date: Tue, 29 Dec 2026 19:04:26 -0600
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -52,244 +52,86 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] cpufreq/amd-pstate: Synchronize CPB disable bit across
- CPUs
+Subject: Re: [BUG] cpufreq: amd-pstate: Ryzen 7 5800U stuck at 1.9 GHz until
+ s2idle
 Content-Language: en-US
-To: K Prateek Nayak <kprateek.nayak@amd.com>
-Cc: linux-pm@vger.kernel.org, Sergei Serdyuk <sergei@redleafsoft.com>
-References: <20261229-superm1-amd-pstate-5800-stuck-v1-1-1f6cd87f42a6@kernel.org>
+To: Sergei Serdyuk <sergei@redleafsoft.com>
+Cc: linux-pm@vger.kernel.org
+References: <CABb-vWECfpvExH0DWazcAfdSm4nac5UjNR1P+AcagOMSY4asMw@mail.gmail.com>
+ <db9a0545-adb0-4f8f-a250-2368a6eaca3a@kernel.org>
+ <CABb-vWHpOpHbsCYhag2rXSqo8-PPSk9wfhJLh-RNVf1sPCt6xg@mail.gmail.com>
 From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <20261229-superm1-amd-pstate-5800-stuck-v1-1-1f6cd87f42a6@kernel.org>
+In-Reply-To: <CABb-vWHpOpHbsCYhag2rXSqo8-PPSk9wfhJLh-RNVf1sPCt6xg@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/29/26 16:18, Mario Limonciello wrote:
-> Some systems boot with an inconsistent MSR_K7_HWCR_CPB_DIS state across
-> logical CPUs. For example, on an HP Pavilion Aero 13-be0xxx (AMD Ryzen 7
-> 5800U / Cezanne, AMI BIOS F.12 and F.18), CPU 0 boots with CPB_DIS=0
-> while CPUs 1-15 boot with CPB_DIS=1.
+On 12/29/26 18:26, Sergei Serdyuk wrote:
+> Hi,
 > 
-> Currently, amd_pstate_register_driver() unconditionally initializes
-> current_pstate_driver->boost_enabled from X86_FEATURE_CPB, and
-> amd_pstate_init_boost_support() interprets MSR_K7_HWCR_CPB_DIS per CPU
-> as a lack of boost support without ever clearing it. On systems with an
-> inconsistent boot-time CPB_DIS state, this causes:
+> I tested the Ubuntu mainline v7.4 build you suggested:
 > 
-> - CPUs 1-15 to be marked boost_supported=false (with per-CPU sysfs
->    boost=0 rejecting writes with -EINVAL, global boost toggles skipping
->    those policies, and passive/guided mode capping max_perf to
->    nominal_perf).
-> - Hardware boost to remain blocked across the entire processor (even on
->    CPU 0, whose SMT sibling and peer cores still have CPB_DIS=1).
-> - Global /sys/devices/system/cpu/cpufreq/boost to report 1 even when
->    firmware disabled CPB on all CPUs.
+> https://kernel.ubuntu.com/mainline/v7.4/
 > 
-> By contrast, acpi-cpufreq derives the initial boost state from CPU 0
-> and synchronizes MSR_K7_HWCR_CPB_DIS across all CPUs, so boost works
-> immediately on the same hardware.
+> The issue does NOT reproduce in this test.
 > 
-> Initialize the driver's CPB state from the first online CPU's
-> MSR_K7_HWCR_CPB_DIS bit (matching acpi-cpufreq and respecting firmware
-> when CPB is disabled on the boot CPU). When CPB is enabled on the boot
-> CPU, clear any unexpected MSR_K7_HWCR_CPB_DIS bits atomically on the
-> target CPU during init, CPU online, and resume, verifying the bit
-> cleared before marking the CPU as boost-capable.
+> I booted a separate minimal Ubuntu userspace from USB on the same
+> physical laptop, with amd_pstate=active.
 > 
-> Reported-by: Sergei Serdyuk <sergei@redleafsoft.com>
-> Closes: https://lore.kernel.org/linux-pm/CABb-vWECfpvExH0DWazcAfdSm4nac5UjNR1P+AcagOMSY4asMw@mail.gmail.com/
-> Fixes: c8c68c38b56f ("cpufreq: amd-pstate: initialize core precision boost state")
-> Signed-off-by: Mario Limonciello <superm1@kernel.org>
-> ---
->   drivers/cpufreq/amd-pstate.c | 114 +++++++++++++++++++++++++++++++++++++------
->   1 file changed, 98 insertions(+), 16 deletions(-)
+> Kernel: 7.4.0-070400-generic
+> BIOS: F.18
+> Microcode: 0x0a500014
+> Driver: amd-pstate-epp
+> Governor: powersave
+> Power source: AC
+> Secure Boot: disabled for this test
 > 
-> diff --git a/drivers/cpufreq/amd-pstate.c b/drivers/cpufreq/amd-pstate.c
-> index 693c30d0a3e55..04c17e81acd25 100644
-> --- a/drivers/cpufreq/amd-pstate.c
-> +++ b/drivers/cpufreq/amd-pstate.c
-> @@ -86,6 +86,7 @@ static struct cpufreq_driver amd_pstate_driver;
->   static struct cpufreq_driver amd_pstate_epp_driver;
->   static int cppc_state = AMD_PSTATE_UNDEFINED;
->   static bool amd_pstate_prefcore = true;
-> +static bool amd_pstate_cpb_enabled;
->   static struct quirk_entry *quirks;
->   
->   /*
-> @@ -928,36 +929,104 @@ static int amd_pstate_set_boost(struct cpufreq_policy *policy, int state)
->   	return amd_pstate_cpu_boost_update(policy, state);
->   }
->   
-> +static bool amd_pstate_cpu_cpb_enabled(unsigned int cpu)
-> +{
-> +	u64 boost_val;
-> +
-> +	if (!cpu_feature_enabled(X86_FEATURE_CPB))
-> +		return false;
-> +
-> +	if (rdmsrq_safe_on_cpu(cpu, MSR_K7_HWCR, &boost_val))
-> +		return false;
-> +
-> +	return !(boost_val & MSR_K7_HWCR_CPB_DIS);
-> +}
-> +
-> +static void amd_pstate_clear_cpb_dis_on_cpu(void *info)
-> +{
-> +	int *ret = info;
-> +	u64 boost_val;
-> +
-> +	*ret = rdmsrq_safe(MSR_K7_HWCR, &boost_val);
-> +	if (*ret)
-> +		return;
-> +
-> +	if (!(boost_val & MSR_K7_HWCR_CPB_DIS))
-> +		return;
-> +
-> +	*ret = wrmsrq_safe(MSR_K7_HWCR, boost_val & ~MSR_K7_HWCR_CPB_DIS);
-> +	if (*ret)
-> +		return;
-> +
-> +	*ret = rdmsrq_safe(MSR_K7_HWCR, &boost_val);
-> +	if (*ret)
-> +		return;
-> +
-> +	if (boost_val & MSR_K7_HWCR_CPB_DIS)
-> +		*ret = -EIO;
-> +	else
-> +		*ret = 1;
-> +}
-> +
-> +static int amd_pstate_clear_cpb_dis(unsigned int cpu)
-> +{
-> +	int ret = 0, err;
-> +
-> +	err = smp_call_function_single(cpu, amd_pstate_clear_cpb_dis_on_cpu,
-> +				       &ret, 1);
-> +	if (err)
-> +		return err;
-> +
-> +	if (ret > 0) {
-> +		pr_warn_once(FW_WARN "Unexpected CPB disable bit set on CPU %u, clearing\n",
-> +			     cpu);
-> +		return 0;
-> +	}
-> +
-> +	if (ret < 0)
-> +		pr_warn_once("Failed to clear CPB disable bit on CPU %u (%d)\n",
-> +			     cpu, ret);
-> +
-> +	return ret;
-> +}
-> +
->   static int amd_pstate_init_boost_support(struct amd_cpudata *cpudata)
->   {
->   	u64 boost_val;
-> -	int ret = -1;
-> +	int ret;
->   
->   	/*
-> -	 * If platform has no CPB support or disable it, initialize current driver
-> -	 * boost_enabled state to be false, it is not an error for cpufreq core to handle.
-> +	 * If the processor does not support CPB or firmware disabled it on the
-> +	 * boot CPU, leave boost_supported as false; this is not an error for
-> +	 * the cpufreq core to handle.
->   	 */
->   	if (!cpu_feature_enabled(X86_FEATURE_CPB)) {
->   		pr_debug_once("Boost CPB capabilities not present in the processor\n");
-> -		ret = 0;
-> -		goto exit_err;
-> +		cpudata->boost_supported = false;
-> +		return 0;
->   	}
->   
-> -	ret = rdmsrq_on_cpu(cpudata->cpu, MSR_K7_HWCR, &boost_val);
-> +	ret = rdmsrq_safe_on_cpu(cpudata->cpu, MSR_K7_HWCR, &boost_val);
->   	if (ret) {
->   		pr_err_once("failed to read initial CPU boost state!\n");
-> -		ret = -EIO;
-> -		goto exit_err;
-> +		cpudata->boost_supported = false;
-> +		return -EIO;
->   	}
->   
-> -	if (!(boost_val & MSR_K7_HWCR_CPB_DIS))
-> -		cpudata->boost_supported = true;
-> +	if (!amd_pstate_cpb_enabled) {
-> +		cpudata->boost_supported = false;
-> +		return 0;
-> +	}
->   
-> -	return 0;
-> +	if (boost_val & MSR_K7_HWCR_CPB_DIS) {
-> +		if (amd_pstate_clear_cpb_dis(cpudata->cpu)) {
-> +			cpudata->boost_supported = false;
-> +			return 0;
-> +		}
-> +	}
->   
-> -exit_err:
-> -	cpudata->boost_supported = false;
-> -	return ret;
-> +	cpudata->boost_supported = true;
-> +	return 0;
->   }
->   
->   static void amd_perf_ctl_reset(unsigned int cpu)
-> @@ -1781,8 +1850,12 @@ static int amd_pstate_register_driver(int mode)
->   
->   	current_pstate_driver->attr = attr;
->   
-> -	/* at least one CPU supports CPB */
-> -	current_pstate_driver->boost_enabled = cpu_feature_enabled(X86_FEATURE_CPB);
-> +	scoped_guard(cpus_read_lock) {
-> +		amd_pstate_cpb_enabled =
-> +			amd_pstate_cpu_cpb_enabled(cpumask_first(cpu_online_mask));
-> +	}
-> +
-> +	current_pstate_driver->boost_enabled = amd_pstate_cpb_enabled;
->   
->   	ret = cpufreq_register_driver(current_pstate_driver);
->   	if (ret) {
-> @@ -2171,6 +2244,9 @@ static int amd_pstate_cpu_online(struct cpufreq_policy *policy)
->   	u8 cached_floor_perf;
->   	int ret;
->   
-> +	if (cpudata->boost_supported)
-> +		amd_pstate_clear_cpb_dis(policy->cpu);
-> +
->   	ret = amd_pstate_cppc_enable(policy);
->   	if (ret)
->   		return ret;
-> @@ -2238,6 +2314,9 @@ static int amd_pstate_resume(struct cpufreq_policy *policy)
->   	u8 cached_floor_perf;
->   	int ret;
->   
-> +	if (cpudata->boost_supported)
-> +		amd_pstate_clear_cpb_dis(policy->cpu);
-> +
->   	/* Set CPPC_REQ to last sane value until the governor updates it */
->   	cur_perf = clamp(cur_perf, perf.min_limit_perf, perf.max_limit_perf);
->   	ret = amd_pstate_update_perf(policy, perf.min_limit_perf, cur_perf, perf.max_limit_perf,
-> @@ -2255,6 +2334,9 @@ static int amd_pstate_epp_resume(struct cpufreq_policy *policy)
->   	union perf_cached perf = READ_ONCE(cpudata->perf);
->   	u8 cached_floor_perf;
->   
-> +	if (cpudata->boost_supported)
-> +		amd_pstate_clear_cpb_dis(policy->cpu);
-> +
->   	if (cpudata->suspended) {
->   		int ret;
->   
+> Before suspend:
 > 
-> ---
-> base-commit: ba1330c0ae5ab70baf73584b039f2a67e941a668
-> change-id: 20261229-superm1-amd-pstate-5800-stuck-b778b223dedc
+>    scaling_max_freq: 4508086
+>    boost: 1
 > 
-> Best regards,
-> --
-> Mario Limonciello <superm1@kernel.org>
+>    CPU   Busy%   Bzy_MHz   PkgWatt
+>    2     99.95   4430      22.44
+> 
+> After suspend/resume:
+> 
+>    CPU   Busy%   Bzy_MHz   PkgWatt
+>    2     100.00  4433      21.13
+> 
+> Most interestingly, reading HWCR bit 25 immediately after boot:
+> 
+>    rdmsr -a -f 25:25 0xc0010015 | sort | uniq -c
+> 
+> returns:
+> 
+>    16 0
+> 
+> All 16 logical CPUs have the CPB disable bit cleared, both before
+> and after suspend.
+> 
+> On Ubuntu's 7.0.0-56-generic kernel with amd-pstate active, CPU 0
+> had this bit cleared while CPUs 1-15 had it set, and effective
+> frequency was limited to approximately 1.9 GHz until suspend/resume.
+> 
+> The original ACPI BIOS errors are still present on 7.4, despite
+> boost working correctly.
+> 
+> Since this test used a separate minimal userspace, I cannot yet
+> conclusively attribute the improvement to a kernel change alone.
+> 
+> Are you aware of any changes between 7.0 and 7.4 that might explain
+> the different CPB initialization behavior?
+> 
+> I can test intermediate mainline versions or run additional
+> diagnostics if that would help identify the relevant change
+> and potentially facilitate a stable kernel backport.
+> 
+> Thanks,
+> Sergei
+> 
+> 
+Well happy to hear it's solved with a mainline kernel.  I don't know of 
+a commit off hand that will change this.
 
-
-This can be discarded.  The reporter confirmed it's fixed when testing a 
-modern kernel.
-
-Thanks,
+It could be distro patches that cause the problem.  You can check with 
+your distro.
