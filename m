@@ -1,103 +1,145 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.94
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798615794;
-	b=EUIEcPd4v43xyFHd8jr8WPLWQ6Z4z1XbCG5wOdGfkuWjeoJrArDMhTgWXck/LEfc1W6V
-	 ew9pK8CjDJMG6CxOLmdXp46qbXEUicDh7cxrfPlYiIpPo5U/8RjdXihpEYy60UGNaFEEP
-	 uk6+gZmuACAW9Ix0f6K4T4K5dOCehopdDb2qMYzEKRoJN0iUUih/0gQal1qpBlJPQs8fu
-	 jfvYqhtBjTYKwH39wVOTthnCpqpFGm0ScGRJjNGmOkMSZvr1RwDJKpF7zYkNqZEv5kVEE
-	 w+8SoiKCWYH1IlmIlj9+yGMB4Kv9YtnVMnPupN1dm6ccPB0QDXT5MGnjboyCW+mA9Zg==
+	t=1798616900;
+	b=qz9ocsMUyDNeUYNJ3uYV8y8OGAldky5ijYnFmSZQjSI67S3+Y5Uvnb524RTKUDDJsP3L
+	 Mltq/ZeXruF6O6ofwkChDf5N1o+hfFxZN2vYJV44rtwb+1flmtiCb5M1srNw1AuJ9I6bV
+	 ystq68ge3Dnk+mK0ehyodAPGX9lHI7fbCdva0hYHyFJHtA4Ef3GM3gbu5Eh+FuyLaSHH7
+	 orsC/RJBpXZOnijF8VLP/sN80dzzSy1WtAWztrG8cThZQn8DomAdqfLbC+vv5Z8zPVdvD
+	 OGX6L0AWe1LnaLVM+0pfzZfomdaLM2Fb7cAt49FpRgK3/e50iQez19oil2216IGzH5Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798615794;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:MIME-Version:In-Reply-To:References:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=IO4edcHOQDZL1uzT3nZPuFjGlDRrx7N2t4FYigd3THk=;
-	b=xQjiigCXS0HNcFih20QIJMVmEH4VCj/agmsm8/TMfkdLXYlEEjGgYMC1JXtI59uN9hKr
-	 MXukxBaU+RcQmfvYmUgsTDoMcSq6Pjm5XhaGZXOlgA+H0EvAc6/6NEiFrevOchTIwM0Kg
-	 JP/vuVRnJZX0NgJT7knxODlatbfyEOCmgeMAl9HKW6T/Rf94vwRcg1QiEHtJZvI/EDCt4
-	 mA3czq6+HObw20G73sg59fgRCLzzh0c3gUlCbl2kJ5Jz8sWqtjcBwAgknGxzOQdgvQFb5
-	 VubdmC/0+jno+/ejjsU24L9LOl1J49WGOyCC5/3IsiCc/THOkncPZxtxaUbBH3eNM3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798616900;
+	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:
+	 x-ms-exchange-antispam-messagedata-1:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=7YyP4LHEBCv7+uHxE23Mg58rP88e3PBGOBs9y36JuZM=;
+	b=aKD6F6j2vqTwUG3wjG6b10T98l4m4L7y6avfUxNm6hYEIBVD4WvA2dJ1EaUROnDSAmFj
+	 LTMxRRdyRtwPFBtBt3uZHYDrNgyEE1k6OYSYKBg5AcK21IfDv0J13scaA8RHZ+UCInvHj
+	 o9GpFxDKYuV30qF91hfYF7p1od7qRQir6JYKKhlXeDhB7k6cyW9wffSCiefeN6IOQ13nS
+	 YbqREXxoysHNyIAuRU3s9+RBau0+HSKoKhm/w+F1lMSb7tUWgeh0rsAAJpbaxMQNmHgfb
+	 3SmFczVDDYqLyhEYl+5Gupz41iw0yh+g07RRf4VTgQ3WF3tCV2kCDpHAKh+eKjW+eTA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="amav/PlU";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=atlr-engineering.com;
+	spf=pass smtp.mailfrom=atlr-engineering.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.94
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11023094.outbound.protection.outlook.com [52.101.72.94])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58898606A68E
-	for <linux-pm@vger.kernel.org>; Wed, 30 Dec 2026 07:29:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58898606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=amav/PlU
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5678b92ac1so821680166b.0
-        for <linux-pm@vger.kernel.org>; Tue, 29 Dec 2026 23:29:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798615793; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BMIE7SS0je3KkDe10sY8iwJ7EK/co3NmyozSGg8AGTH6K6rrAy2p+r9crgKjFSaoxv
-         Z7vvL3UZoFPnR/K6GguSKU6sOpYpYN+ZpxJ2fiR6j68lPvrlqXhCqogcDTmJG4ruC/nf
-         zPnxrRfMAv0LfhCAYncJY+2/31lCrnYtSU3zn2vwWS7HIinI8calWzX3wul4Bh+83623
-         JCsFMSyubjdAztTdefJDAGLN3b4CTHkuFOzJVVuc64G+aIvsP8TpdsiTyHpBvc5nPgRn
-         fBebcZ61Pd3q5zylOIf7LvljlpKVpNpmZHg2r/Kbgl/VR5uWstXd4iZAVch55CGFMa33
-         +jHA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:references:in-reply-to:mime-version
-         :from:dkim-signature;
-        bh=IO4edcHOQDZL1uzT3nZPuFjGlDRrx7N2t4FYigd3THk=;
-        fh=9rVqiwmLmQHn7wq7Klh6slWHMomSE0OYhXTviySlVwY=;
-        b=jGWsd6vX/Jg1qXTUS/epzFWLTsLpzXhwTzsTvratHe7bB5yKHbX1Wevw1fqgfS8QwE
-         GSTn6rpTYvAr7/ECFvlzybeHR45pHa5zVOWVEWNHsr+a6oEnEmkzLOPKirjqsWM0viMW
-         dsLUnkG2zsIV7KzlHqruB+xOwjjFnQ9QF/CwtQDTYkuPvmZCC4laC9RmT3rPBeeLeUR+
-         hvLNe51B1k++0XQoISO2yHR3oTNF/IcLnmmQ2RGT4XYRnYy6CC2NC2JwzhnMVR5St5bK
-         hvNVTjrm8HkojLf33bX89xPK5ayWLCsyEH2D2C8UU9AB90a9kLVmO+P4uD0eW34PsKYw
-         THgw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798615793; x=1799220593; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :mime-version:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IO4edcHOQDZL1uzT3nZPuFjGlDRrx7N2t4FYigd3THk=;
-        b=amav/PlUsfFpY939u6NdNu0O2RJ0C2pMskKC6PL3QXbKpJsHoA3llZloIuOj987xNY
-         K07+J38y6uEbKsIVym99HkT1xXHyM64M2SIWEBr2NnDPFiCVFsEf2ATib4Pgn/+gGhgC
-         H+jooKgQswOe0IYabnQsZYb9+tmrsVRVQ3m6Y4eDoeffAofC9VzHvlfEX1dJ0oeDrbPa
-         LXjmxCE2nbqMUK3WUlPdzzRiD9vpm9Cq1uhK35peu7HrxKq91WrujvrAIx5Jc2e2bFah
-         eRBkhs7bcaMbbUjC6AcsoZsAlVuzaqz0iiZ876ekdBFcqPNrIXqoGbQHWPc1CuKsC1HV
-         0snw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798615793; x=1799220593;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :mime-version:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=IO4edcHOQDZL1uzT3nZPuFjGlDRrx7N2t4FYigd3THk=;
-        b=B2ZgWLGHRNeSZrEyyo3YiJOCJREP7vo/qmq7txSChVr9u+q2ZBfXfzCSYzZUnzmSV1
-         lo9lWlwBJCH0mVZTWsL83A0YZaR9IELhVe5H/dYs5Xr1UKBOT0A/Fn8JlwekSVhs4Mqs
-         woIRGxX2y3m3ZoBv3yZBZe4IdFs9Fn7ZO2MpuenOANfosGF8YoRY4s5KY+uy2ACjDbgx
-         NM40ahgvkMX5vRQQ2SlR9Xgk7dMBKX8bpjFNlbs8yQuShSMycbmCF50+DqulZLf6/fgF
-         Ur4ACAD/6C8tZMxd7TpkXMNmrp3HwrvvB5INbxSuJohwE1XLkkjDnq0uuwVapTidbIUC
-         6hKA==
-X-Forwarded-Encrypted: i=1; AL+hErFukSqGqU4/BE8eiVA+oM1xYOs2s48d8adIDUfgU7rbfcQFFuQIB7lNGK+5E8Vh43J9I09bWBm8pg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHf9NQbbkIm04ux5AIe+UgLRyHu4hBULAYozi2cl8TuYbJBzduG
-	arjRvn8mrEvUsyGQs8PZ6KQJ97PxxhzG312xWjXD/8ehlBcmKFBA9Xg2yt4N+VmJBRShM7M16fT
-	kdtCUfDPPoOt7uaObdvbXVCsjy5k1Nh4=
-X-Gm-Gg: AZFdTZfKMgsskUg0DbOCEKcU8uUe5SDDfes+A46cVdd/K4h511mdESgSAr1fSxGKQAt
-	HzJv6P1Iq8Xq2f71cxWzzYxHBFt7g1VSO+V1Mq+yX2pZEmoINpNUTMSz1GJo0YrwEEAnCpzPHW/
-	/0+6n+K5RgGtX6iX+hKfOCvZGWi9KlvrzNLzvM2izvGY+W8yoPXAHQ3AUTO6ChHHD+iRtJ6E3at
-	SzithsuHwbfaOjJXLytQOB7HgNEBwz9gTYTh07DLCQa7bY/tna4asSwWHzFuMrUhrLkykIxCq+b
-	qzDVKOr1NhdNQXhrm4e+0ID5m4bZxwYvpGLx1BAhi9Qf22QuFEkKjTSVhvxgMSaqkvn8BjJOMIA
-	7Phqr/3el7NMqxfipHND6WiT6HOuI4+St5c7Ahp2tu8vixFMsH2w6HVeXysh5M3iy4akmng46W6
-	Ni1d1ulQ8FpwtliQ==
-X-Received: by 2002:a17:907:3f8d:b0:c51:e6ed:9e0c with SMTP id
- a640c23a62f3a-c59ea8013a7mr1594108866b.12.1798615792368; Tue, 29 Dec 2026
- 23:29:52 -0800 (PST)
-Received: from 844359873254 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 30 Dec 2026 01:29:51 -0600
-From: Marco Sousa <marcomsousa@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED29B606A695;
+	Wed, 30 Dec 2026 07:48:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED29B606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=atlr-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atlr-engineering.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=TP3SATeogHcJc4hUl8XNa52E4sPhUE9ldWqiA6yHxyZcUUCtMQL9epRGzzqN7VdrELbltTn7HcmjhIUs1uN4C7hJhRmN6cPX0ya20JEGItfTZJdBh2ZH2PyXTp6WfHGDUpjG3LVtMvtQ95XJ5RbIXJMhVdWQ0Ejgc/5DZ6pkFTPP9UCWVi/XQh3BmR3VcpOwe+McRkObl+vybeoc8t1RH4xaCHwca4OF7Tx34yScveAX1bZBPImhBNi4ZQSzSj9AgJyfVkYWzS/Fh36K297Onc2KQ6+1B/olu8yATHd5D/yum1QWZny6nmkFccD7W1hAoliTCklF8Y9rsbe8jxTajA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=7YyP4LHEBCv7+uHxE23Mg58rP88e3PBGOBs9y36JuZM=;
+ b=tPNcSXKQEp4SSN+xYSR4lHHMTyawktLjAXHVsxggeEynCghpu55KuK4v12ay2Jv8fqaYOoYeemnJc4agSxnB9CY/G1rCwmWOkQ4d3Z6sE5UAN2zxAEIRtEmTqKBGxKlO0+aNjs9x/8IFprG0//mMb8J7K+5iM1RvP0gppYGq++NODKm0JJDkV+yTJzq3cUdsQyf+HVwa/A4fhtc2Ag9E+t/vn5fq9sXsUI26PqmU/QQxtFDwzzgKr/uPaNwfrD6zWy4gBvdGEZL3g77ZS7GzdcRdUNn5NXxa5qTCHSLOLiarZy0MhNH6voedYUTNRtZlFwO9ULhjvd1tOOyZ5q5ISw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=atlr-engineering.com; dmarc=pass action=none
+ header.from=atlr-engineering.com; dkim=pass header.d=atlr-engineering.com;
+ arc=none
+Received: from VE1PR06MB7086.eurprd06.prod.outlook.com (2603:10a6:800:1b1::24)
+ by AS5PR06MB8985.eurprd06.prod.outlook.com with HTTP via P2P; Wed, 30 Dec
+ 2026 07:48:14 +0000
+Received: from VE1PR06MB7086.eurprd06.prod.outlook.com
+ ([fe80::a84:ce4c:fbd1:4704]) by VE1PR06MB7086.eurprd06.prod.outlook.com
+ ([fe80::a84:ce4c:fbd1:4704%5]) with mapi id 15.21.0755.013; Wed, 30 Dec 2026
+ 07:48:14 +0000
+From: Alexandre Rapaille <arapaille@atlr-engineering.com>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+CC: Georgi Djakov <djakov@kernel.org>, Brian Masney <bmasney@redhat.com>,
+	Konrad Dybcio <konradybcio@kernel.org>, "linux-arm-msm@vger.kernel.org"
+	<linux-arm-msm@vger.kernel.org>, "linux-pm@vger.kernel.org"
+	<linux-pm@vger.kernel.org>
+Subject: RE: [PATCH] interconnect: qcom: msm8974: Don't send RPM votes that
+ are refused
+Thread-Topic: [PATCH] interconnect: qcom: msm8974: Don't send RPM votes that
+ are refused
+Thread-Index: AQHdl4MJPId/s8I23EOTX5UZwMpS2bd0XcmAgADWnR8=
+Date: Wed, 30 Dec 2026 07:48:14 +0000
+Message-ID:
+ <VE1PR06MB7086CF3C0FF2CF671C4F620A8520A@VE1PR06MB7086.eurprd06.prod.outlook.com>
+References:
+ <20261229-msm8974-icc-ap-owned-v1-1-d28ed9935973@atlr-engineering.com>
+ <xnm4gcmd4lzutslfpabkf34ah2owzbs722r4fponjmzutsnj6n@lz5xkhvtsicn>
+In-Reply-To: <xnm4gcmd4lzutslfpabkf34ah2owzbs722r4fponjmzutsnj6n@lz5xkhvtsicn>
+Accept-Language: fr-FR, en-US
+Content-Language: fr-FR
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=atlr-engineering.com;
+x-ms-traffictypediagnostic: VE1PR06MB7086:EE_|AS5PR06MB8985:EE_
+x-ms-publictraffictype: Email
+client-request-id: b0556987-eedd-4dce-bbef-faf46faad534
+request-id: 0adb1eba-d273-4c43-f618-08df6649427d
+x-ms-office365-filtering-correlation-id: 0adb1eba-d273-4c43-f618-08df6649427d
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|261223233116899003|10070799003|56012099006|4143699003|38070700021|22082099003|18002099003|261028144727099003|261022105027099003|261026140227099003|10067099003;
+x-microsoft-antispam-message-info:
+ SIamHstCFHzxgVCN6GDl5gcz37uQ8tWSLyy0iQLbXq3BEHerAugG5jkL4pRHlSkAE02TXabxjtpa2h7zarHEDHAYFE9/R1YdtoppeWVoSthTTfx57AoNzsLUYGtHm9kqJVekcVl1NWfBF55lHYJ1tJVc5ohQdIBAZ0kkfdC0IEYTHYnOzEXEV6z33OD6bS+7yXlV4UD9klH47+POYjj0mbYRaYIo3k/ihW+QRjklk3Fa25+OaSaVZR/sr6UBnt89P3Pgok130PLELV5c/dVXtwi6vCP6WZZ8OzuqOXG2SBFDgsAfAJAx66OsNqRDCxuhXrm3uxQu2fUqmEq3f/1sGL64Ma2C0gP0q0TEHfPBss0revyjJOS7eUFbzI+CWSh3gOBmKLxhf3PPfS9Dw0zLlkKw4JMS5KfHNmaXTmA2xwUsq/LJFrcdG6IGGGCnr6iPfen9ckue/MzciYfisCfAKZgCGXTENHTUy1EXHOezGxCXjLOpr4fx0UMHDSUU0doSToG8nvpsvzj5tHWM94BkSui3J83o9HpMvjIlg7BF75XIV1x1DSwjl/PiAoNC2KkucHX37u0QahN7eXnkd0YEZXT4ajKQzHyVG85aVsPqZj/NtH2vvHmdM3zOmpfhOqWpj+LZS3LyYoJO9a8nc89m/uFYp6o8kC4DoMBQHaZHQSx2VsNFVdJPshvhK69pUQnJwtxiv3EGEjxci0zStmUbnly+ywwCLE97FSh3tqrao0U=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(261223233116899003)(10070799003)(56012099006)(4143699003)(38070700021)(22082099003)(18002099003)(261028144727099003)(261022105027099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 2
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?Gbn85pAvR5TJQ0O2qJ7evJ1YAGp9DDvvzIgihGeVJK4HFZm5FJJ0N6SSSH?=
+ =?iso-8859-1?Q?OOB6CWFoJyyxYZ4kxfl21DM5eP3kvBO0QFUInU76TqHsV+c7nehfOTqr3P?=
+ =?iso-8859-1?Q?ywzq2s7FMNKjJB+kgtjMPCwCu8loc68vvwVxPT9Ip3iyxYA6RCcwHNcGn0?=
+ =?iso-8859-1?Q?Ha+vU6fL7/0+XVjjXYKWuEcertjkzdnW8up12jsZ6Zp2Kv5P3srsZNdj9u?=
+ =?iso-8859-1?Q?dCQDlBzR0rHOho3jBRifdQfqwWfAoR72xWzTDbUuRjQrD83aMkDq/FT24X?=
+ =?iso-8859-1?Q?2rNvlQH9rN62BVwOb2u1oMv2w2n6f85akDx12t8ucc70c1fmVpAUBBYUeH?=
+ =?iso-8859-1?Q?VKIn5wr6NY542s8vW+0iMrpIyJOLuiDv3ZHVhmaLxlWXdPDuFvlVbV1GNX?=
+ =?iso-8859-1?Q?Y9EEvuH41Wpzplxs38CiupLu1nmTlB3+kAB4ynpXA4WEfpMIhyqe3ltzSK?=
+ =?iso-8859-1?Q?6HJKE0hJ5HDC4eXfWTIGrDoX8wD1ohn6kJEcWF4NG6pbKm/GPzkFYkpmPU?=
+ =?iso-8859-1?Q?LV1eweNtiG+CIKqe9l1bCOOKRE6cwx3hISml68Jzc/43E865uLSyzvTmcp?=
+ =?iso-8859-1?Q?deX1gBfCh1mnhmChb+VCrHkbRfXppOl1VzzP5idSzn/c8gr5NglBVIDat2?=
+ =?iso-8859-1?Q?R8pxtRvAW4C8SbscPjA1Eyn9mmK99pFnrJ6dTlpzTProLjy1pvOzcX4R23?=
+ =?iso-8859-1?Q?U4wXKw1FshvIzNReT7aOyciByuX9gJDq2J2UTHt98IovhcmmFF+MTLwzSV?=
+ =?iso-8859-1?Q?mDBgbY9NOV9dCoLkklj5XX18X7KYkREya2fN8NlxEKIki3j8CPlLOnCioH?=
+ =?iso-8859-1?Q?R0KKG5rOw9pJFi4EfvxngYnTWRn3yqoxqksc2a3ZdwCdXlJNC6iqgV9yOy?=
+ =?iso-8859-1?Q?xMVWDn6WUfsRbiykSjzGzuT+Oz40iySspBl6vVj2PAW60m8NQivLdS8hud?=
+ =?iso-8859-1?Q?9lHrAtxKVnUA5aKgXDwJtj2TUMUIZ0OYcxW3Ylw+ik1+W5nr93eXi52Ssa?=
+ =?iso-8859-1?Q?EA4Im+MeY6TQxYUuA+vFSNv8UjfS/lTvNaQ3ulnKKIJ6QgLe3Mv0JCBiB8?=
+ =?iso-8859-1?Q?ZZzq43+c4TCIQ2L30K5ltuXUmNGrSj3J1pw98crxZxBdaqv7u8PF8WLt3J?=
+ =?iso-8859-1?Q?45j+Vms+efwW16Mci42sCD+JfxcznE9pO4FATK+zTI/3BAsCQI6019oTGz?=
+ =?iso-8859-1?Q?hBDen4g7JYAjIjayEYjguh5urQSRmIKWA1IyPDkHAb5CPFub5umfaCtNOu?=
+ =?iso-8859-1?Q?44TPjfNE+4NNB+rllxY2Ww4rrLtdAE7jh4Ekns08AdGo+cWp7IjXpCPKMt?=
+ =?iso-8859-1?Q?jMpno75wc3eFfk+Rpo3NNU/UYq+/OLb0pE36WSGXlKRV9gUSw6gNXWCaZs?=
+ =?iso-8859-1?Q?AGeo5ryo92iRgbUleavHVUlMAGhZEP+8pVpG9Xu82CmnXChHDfKaXX15r+?=
+ =?iso-8859-1?Q?sU2ILbL2qkoxceiFMK9i64K/dS/RA+L48zmZbxfWqEra8oSEw1195El6or?=
+ =?iso-8859-1?Q?/VzeqTz2q0H28KSpRnEbVzaoq6w3uKLCQMbenv/HL/Etq67WDuUrite/wV?=
+ =?iso-8859-1?Q?sFPTROjsvsbaMUJ7370GPtJm0qA60LyBD7BDZRDUTqPkPdad5qdhb5lF4M?=
+ =?iso-8859-1?Q?ma1GqX5YbSsCLkEnHKiwoKFUxI2iDxICAApZN1om0YpLiXnQ6L+3v7sB8W?=
+ =?iso-8859-1?Q?gXoXZgWzUu9LEr28M16MFloUaV2bJEoOMIeBJrVLesK/EUGc33X+gW0JRG?=
+ =?iso-8859-1?Q?XtoJ72lkA/iSD+qYZYmiE5KDTeEc8ceztRJqbjhZrjyldQeS1Qn6LesigN?=
+ =?iso-8859-1?Q?Rr0kWNlg07vDkrCvfw0PSwDCpkmT8orHVgCCBprEmfgPuR8CzgfvF4Kcgr?=
+ =?iso-8859-1?Q?YK?=
+x-ms-exchange-antispam-messagedata-1:
+ DDcmUrvEeGtDGL1/vllsNg0BGPO6RfjyLN+HRhUe3cBb983lny25VtPp
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -107,269 +149,21 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <CAHRsBfatWhVnznVyZAh3e9JkJ+P2d1R-TPUB3w9BCVd+5T_U0A@mail.gmail.com>
-References: <20261228-amd-usb4-rp-no-msi-v3-0-d97ed5239f2a@kernel.org> <CAHRsBfatWhVnznVyZAh3e9JkJ+P2d1R-TPUB3w9BCVd+5T_U0A@mail.gmail.com>
-Date: Wed, 30 Dec 2026 01:29:51 -0600
-X-Gm-Features: Aa3M54quFIdIg4iFuASJgMbjFQ1kIRM-7Kq-9sAooeBhR7C9CQ399BfTn_fEi48
-Message-ID: <CAHRsBfb6MPfK8kYPnf3f+m4HvHdir33W5TPHb_StxkdEF2sWZg@mail.gmail.com>
-Subject: Re: [PATCH v3 0/3] PCI: Disable PME IRQ in D3 on AMD USB4 tunneled
- Root Ports
-To: superm1@kernel.org
-Cc: westeri@kernel.org, lukas@wunner.de, bhelgaas@google.com, 
-	jcurzone@gmail.com, linux-pci@vger.kernel.org, linux-pm@vger.kernel.org, 
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, tglx@kernel.org, 
-	mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com, 
-	x86@kernel.org, SHD-ISAC@outlook.com, igotmysoul@gmail.com
-Content-Type: text/plain; charset="UTF-8"
+X-OriginatorOrg: atlr-engineering.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: VE1PR06MB7086.eurprd06.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0adb1eba-d273-4c43-f618-08df6649427d
+X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Dec 2026 07:48:14.3968
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: ba695f87-644d-4185-a9a0-94d2dfd2f6c9
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: A9gk2PILUguxGBClcwZa0VCX61ba6qxQjwYqwFIn+tb/M3W7VTVEaa4qPhas9x+taX85UOYAEU70K30ozjFk/nQ/VgJPojREPSVxXO23eVg=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS5PR06MB8985
 
-Hi Mario, Mika, Lukas, Joe, all,
-
-Following up on my [PATCH v3 0/3] test report, I prototyped and tested
-two approaches on v7.3.6-arch1 (local usb4-dock-pre-enum workaround
-disabled, gpe1A=0 throughout) on my ASUS Zenbook S 16 (UM5606WA, Strix
-Point, BIOS UM5606WA.321, 0000:00:01.1/0000:00:01.2 [1022:150a], FADT
-PCIEXP_WAK=0) with an HP Thunderbolt Dock G4 (8086:0b26 + igc
-8086:5502):
-
-  - Option 1: drivers/thunderbolt -- asynchronously resume linked PCIe
-    ports via pm_request_resume() on host PCIe tunnel changes.
-  - Option 2: drivers/pci/pci-acpi.c -- return false from
-    acpi_pci_bridge_d3() for AMD USB4 Root Ports when FADT
-    PCIEXP_WAK=0.
-
-Short result: Option 1 passed cold boot, awake hotplug, and real
-s2idle with zero idle power regression and zero kernel warnings.
-Option 2 worked on cold boot and awake hotplug, but kept both Root
-Ports and both NHIs stuck in D0 during runtime and s2idle, and hit
-three kernel WARNINGs on s2idle resume.
-
-Side-by-side comparison
------------------------
-
-Option 1 (drivers/thunderbolt -- tb_acpi_resume_pcie_ports()):
-- Cold boot (0000:00:01.1): PASS. 0000:00:01.1 resumed D3cold -> D0 in
-  0.05 ms after PCIe tunnel activation (10.648 s); pciehp reported
-  Link Up at 10.657 s (8.9 ms); 0000:01:00.0 + igc/enp96s0 came up at
-  1000 Mbps. Unused 0000:00:01.2 and NHI1 (0000:c6:00.6) stayed in
-  D3cold.
-- Awake hotplug (after unplug -> full D3cold on 00:01.1, XHC3, NHI0):
-  PASS. Replug resumed 00:01.1 and brought Link Up in 9.5 ms
-  (enp96s0 UP), gpe1A=0.
-- Real s2idle (rtcwake 15 s, no workaround): PASS.
-  Last S0i3 Status: Success, Time in S0i3: 14274566 us,
-  pm_wakeup_irq: 9. Both 00:01.1 and 00:01.2 entered D3cold cleanly,
-  0 kernel warnings, enp96s0 stayed UP, and dock DP stayed on DP-9.
-- Note on the inline diff below: the tested binary hooked
-  tb_tunnel_pci() and tb_disconnect_pci(). For the RFC below I routed
-  teardown through tb_deactivate_and_free_tunnel() (case
-  TB_TUNNEL_PCI:) and called it from tb_disconnect_pci() so surprise
-  unplug from D3cold is also covered. That revision is compile-tested
-  (acpi.o, tb.o) and checkpatch-clean (0 errors, 0 warnings).
-
-Option 2 (drivers/pci/pci-acpi.c -- acpi_pci_bridge_d3() = false):
-- Cold boot (0000:00:01.1): PASS in 0.3 ms via native IRQ 33.
-- Awake hotplug (replugged onto 0000:00:01.2 / NHI1): PASS in 0.26 ms
-  via native IRQ 34.
-- Regression 1 (runtime idle power): 0000:00:01.1, 0000:00:01.2,
-  0000:c6:00.5 (NHI0), and 0000:c6:00.6 (NHI1) all stayed in D0
-  (runtime_suspended_time = 0 ms) throughout awake uptime, even when
-  undocked, because the consumer->supplier device_link from 00:01.x
-  prevents NHI0/NHI1 runtime suspend.
-- Regression 2 (s2idle): Because pci_bridge_d3_possible() also governs
-  system suspend, neither 00:01.1 nor 00:01.2 entered D3cold in
-  s2idle. S0i3 still completed (13526947 us), but on resume
-  irq/34-pciehp fired "Slot(0-1): Card not present" mid
-  pci_pm_resume_noirq and triggered three kernel WARNINGs:
-    1) free_irq(): "Trying to free already-free IRQ 148" via igc_remove
-    2) pci_disable_device() WARNING
-    3) amdgpu link_set_dpms_on_post_enable_link() WARNING (the DP
-       tunnel also shifted DP-9 -> DP-10 across resume)
-
-Summary table
--------------
-
-  Metric             Option 1 (thunderbolt)  Option 2 (pci-acpi)
-  Cold boot          PASS (8.9 ms)           PASS (0.3 ms)
-  Awake hotplug      PASS (9.5 ms)           PASS (0.26 ms)
-  Idle D3cold        Yes (00:01.2/NHI1)      No (all 4 stuck in D0)
-  s2idle / S0i3      PASS (14.27 s)          PASS (13.53 s)
-  D3cold in s2idle   Yes (00:01.1 & 00:01.2) No (neither)
-  dmesg WARNINGs     0                       3 on resume
-
-Does the drivers/thunderbolt pm_request_resume() approach (Option 1)
-look like the right direction upstream, complementary to Mario's
-[PATCH v3 0/3] D3 PME IRQ cleanup?
-
-Joe, if you have a chance, I would be interested to know whether the
-patch below also resolves awake hotplug on your Strix Halo ProArt
-PX13 (BIOS HN7306EAC.314).
-
-Thanks,
-Marco
-
--- >8 --
-From: Marco Sousa <marcomsousa@gmail.com>
-Date: Wed, 30 Dec 2026 08:28:00 +0100
-Subject: [PATCH RFC] thunderbolt: Resume linked PCIe ports on host
-PCIe tunnel changes
-
-On AMD Strix Point and Strix Halo platforms (1022:150a, FADT
-PCIEXP_WAK=0), tunneled USB4 PCIe Root Ports advertise
-HotPlugSupportInD3=1 and latch PMCSR.PME_Status internally on PCIe
-tunnel transitions, yet no wake interrupt (native PME MSI, ACPI GPE
-0x1A, or PM1_STS[PCIEXP_WAKE_STS]) is delivered while the Root Port
-is in D3cold.
-
-When the software connection manager activates or deactivates a host
-PCIe tunnel, the linked Root Port remains stranded in D3cold: on
-awake hotplug downstream PCIe devices never enumerate until config
-space is touched, and on s2idle the mid-suspend runtime resume of the
-Root Port triggers a pciehp hot-add race and hard hang.
-
-Add tb_acpi_resume_pcie_ports() to asynchronously request a runtime
-resume (pm_request_resume()) of PCIe Root/Downstream Ports whose ACPI
-"usb4-host-interface" property references the NHI. Call it from
-tb_tunnel_pci() on host-router PCIe tunnel bring-up and from
-tb_deactivate_and_free_tunnel() for TB_TUNNEL_PCI teardown (and route
-tb_disconnect_pci() through tb_deactivate_and_free_tunnel() so both
-explicit disconnect and surprise unplug are covered).
-
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=222327
-Signed-off-by: Marco Sousa <marcomsousa@gmail.com>
----
- drivers/thunderbolt/acpi.c | 56 ++++++++++++++++++++++++++++++++++++++++++++++
- drivers/thunderbolt/tb.c   | 14 ++++++++----
- drivers/thunderbolt/tb.h   |  2 ++
- 3 files changed, 68 insertions(+), 4 deletions(-)
----
-diff --git a/drivers/thunderbolt/acpi.c b/drivers/thunderbolt/acpi.c
-index 53546bc47..6dbe76f3e 100644
---- a/drivers/thunderbolt/acpi.c
-+++ b/drivers/thunderbolt/acpi.c
-@@ -110,6 +110,62 @@ bool tb_acpi_add_links(struct tb_nhi *nhi)
- 	return ret;
- }
-
-+static acpi_status tb_acpi_resume_pcie_port(acpi_handle handle, u32 level,
-+					    void *data, void **ret)
-+{
-+	struct acpi_device *adev = acpi_fetch_acpi_dev(handle);
-+	struct fwnode_handle *fwnode;
-+	struct tb_nhi *nhi = data;
-+	struct pci_dev *pdev;
-+	struct device *dev;
-+
-+	if (!adev)
-+		return AE_OK;
-+
-+	fwnode = fwnode_find_reference(acpi_fwnode_handle(adev),
-+				       "usb4-host-interface", 0);
-+	if (IS_ERR(fwnode))
-+		return AE_OK;
-+
-+	if (dev_fwnode(nhi->dev) != fwnode)
-+		goto out_put;
-+
-+	dev = acpi_get_first_physical_node(adev);
-+	if (!dev || !dev_is_pci(dev))
-+		goto out_put;
-+
-+	pdev = to_pci_dev(dev);
-+	if (pci_is_pcie(pdev) &&
-+	    (pci_pcie_type(pdev) == PCI_EXP_TYPE_ROOT_PORT ||
-+	     pci_pcie_type(pdev) == PCI_EXP_TYPE_DOWNSTREAM)) {
-+		dev_dbg(nhi->dev, "resuming tunneled PCIe port %s\n",
-+			dev_name(&pdev->dev));
-+		pm_request_resume(&pdev->dev);
-+	}
-+
-+out_put:
-+	fwnode_handle_put(fwnode);
-+	return AE_OK;
-+}
-+
-+/**
-+ * tb_acpi_resume_pcie_ports() - Resume PCIe ports linked to @nhi
-+ * @nhi: Pointer to NHI
-+ *
-+ * Asynchronously runtime-resumes PCIe Root/Downstream Ports whose ACPI
-+ * "usb4-host-interface" property references @nhi. This ensures tunneled
-+ * PCIe ports do not stay stranded in D3cold on platforms where PCIe
-+ * tunnel bring-up or teardown does not deliver a PME/GPE wake event.
-+ */
-+void tb_acpi_resume_pcie_ports(struct tb_nhi *nhi)
-+{
-+	if (!has_acpi_companion(nhi->dev))
-+		return;
-+
-+	acpi_walk_namespace(ACPI_TYPE_DEVICE, ACPI_ROOT_OBJECT, 32,
-+			    tb_acpi_resume_pcie_port, NULL, nhi, NULL);
-+}
-+
- /**
-  * tb_acpi_is_native() - Did the platform grant native TBT/USB4 control
-  *
-diff --git a/drivers/thunderbolt/tb.c b/drivers/thunderbolt/tb.c
-index 4e5d0578f..cebc3c1f4 100644
---- a/drivers/thunderbolt/tb.c
-+++ b/drivers/thunderbolt/tb.c
-@@ -1760,9 +1760,14 @@ static void
-tb_deactivate_and_free_tunnel(struct tb_tunnel *tunnel)
- 		tb_reclaim_usb3_bandwidth(tb, src_port, dst_port);
- 		break;
-
-+	case TB_TUNNEL_PCI:
-+		if (!tb_route(src_port->sw))
-+			tb_acpi_resume_pcie_ports(tb->nhi);
-+		break;
-+
- 	default:
- 		/*
--		 * PCIe and DMA tunnels do not consume guaranteed
-+		 * DMA tunnels do not consume guaranteed
- 		 * bandwidth.
- 		 */
- 		break;
-@@ -2276,9 +2281,7 @@ static int tb_disconnect_pci(struct tb *tb,
-struct tb_switch *sw)
-
- 	tb_switch_xhci_disconnect(sw);
-
--	tb_tunnel_deactivate(tunnel);
--	list_del(&tunnel->list);
--	tb_tunnel_put(tunnel);
-+	tb_deactivate_and_free_tunnel(tunnel);
- 	return 0;
- }
-
-@@ -2322,6 +2325,9 @@ static int tb_tunnel_pci(struct tb *tb, struct
-tb_switch *sw)
- 	if (tb_switch_xhci_connect(sw))
- 		tb_sw_warn(sw, "failed to connect xHCI\n");
-
-+	if (!tb_route(down->sw))
-+		tb_acpi_resume_pcie_ports(tb->nhi);
-+
- 	list_add_tail(&tunnel->list, &tcm->tunnel_list);
- 	return 0;
- }
-diff --git a/drivers/thunderbolt/tb.h b/drivers/thunderbolt/tb.h
-index 4373336d9..5eb823b6f 100644
---- a/drivers/thunderbolt/tb.h
-+++ b/drivers/thunderbolt/tb.h
-@@ -1510,6 +1510,7 @@ void tb_check_quirks(struct tb_switch *sw);
-
- #ifdef CONFIG_ACPI
- bool tb_acpi_add_links(struct tb_nhi *nhi);
-+void tb_acpi_resume_pcie_ports(struct tb_nhi *nhi);
-
- bool tb_acpi_is_native(void);
- bool tb_acpi_may_tunnel_usb3(void);
-@@ -1523,6 +1524,7 @@ int tb_acpi_power_on_retimers(struct tb_port *port);
- int tb_acpi_power_off_retimers(struct tb_port *port);
- #else
- static inline bool tb_acpi_add_links(struct tb_nhi *nhi) { return false; }
-+static inline void tb_acpi_resume_pcie_ports(struct tb_nhi *nhi) { }
-
- static inline bool tb_acpi_is_native(void) { return true; }
- static inline bool tb_acpi_may_tunnel_usb3(void) { return true; }
+> I'll send QoS later on.=0A=
+=0A=
+Thanks for the review. If it helps, Cc me on the QoS patches and I'll=0A=
+test them on the Fairphone 2.=0A=
+=0A=
+Alexandre=
