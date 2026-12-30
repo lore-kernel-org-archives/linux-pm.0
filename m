@@ -1,126 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798607279;
-	b=no4OdQ40NwZsSpRKexlCsQaglaV8xru/28Q4FJx6WBZgREOXnESoHpZvwaObILSoGlu9
-	 6LMMkF9U/A71P9hVah3RlN1NDSO0qeb+om7v26axghVQGTS/OLADZfOvAO/I84qW3Kcmz
-	 XLjWyQs2HUoee6a5OH+rttsMpYviOTxDdEcusUgEJ5znxSEZ1v4uEufGj+Tq5RjU2VXRV
-	 FsnQ4sGcMtBUmlBEGFGh0uOedkHJU45ctVLLKrD6SazZl4zoGlrDA/au5I8imsQX6AZ7Y
-	 NHDJJC3Uy3uhKUXU/Eg14LwtQDTUPu2erkPmc7e5KXIacbkQd1RuE/tu/BHkqgl/vAg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798607279;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=lkj2NFcI+gKJ0gOyU2HJ5/g1yOojTtIIwJIVovPcyu8=;
-	b=dDGHDCB+uOVW5JcUCpggccmhMBIW3qDGwhV/CCZDJ3/mXyV4Z+9JOBoJ96tJ1FgtEOZj
-	 d4R82V+OcVoGwHZs19J/p/+g+ULdou5HFeANxO11ZKeWlczRSwzKeSdh7ifg3PVJZcCsP
-	 96Oiv1CtJZbaX3IsJMezfP6h+u4X8QC7sjCwOn+3AhJX1uXz6wVthmtlRAaGvBz5hoBzs
-	 EmF7nZxtPUFBvseIrHxOKsjm7TnVYBDrNnoWH2Ab+8+WTOg/h2MFY7lWLfLpH4i1rq5vm
-	 cZ2UMZNPEb/kNSTpl2hGDdofkTXOLIWxC4hwEQ0esQ/vqXS3bDXDoWcJRmPQ/lr10zg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=h3sjaI1N;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PFo6w6qB;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798615794;
+	b=EUIEcPd4v43xyFHd8jr8WPLWQ6Z4z1XbCG5wOdGfkuWjeoJrArDMhTgWXck/LEfc1W6V
+	 ew9pK8CjDJMG6CxOLmdXp46qbXEUicDh7cxrfPlYiIpPo5U/8RjdXihpEYy60UGNaFEEP
+	 uk6+gZmuACAW9Ix0f6K4T4K5dOCehopdDb2qMYzEKRoJN0iUUih/0gQal1qpBlJPQs8fu
+	 jfvYqhtBjTYKwH39wVOTthnCpqpFGm0ScGRJjNGmOkMSZvr1RwDJKpF7zYkNqZEv5kVEE
+	 w+8SoiKCWYH1IlmIlj9+yGMB4Kv9YtnVMnPupN1dm6ccPB0QDXT5MGnjboyCW+mA9Zg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798615794;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:MIME-Version:In-Reply-To:References:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=IO4edcHOQDZL1uzT3nZPuFjGlDRrx7N2t4FYigd3THk=;
+	b=xQjiigCXS0HNcFih20QIJMVmEH4VCj/agmsm8/TMfkdLXYlEEjGgYMC1JXtI59uN9hKr
+	 MXukxBaU+RcQmfvYmUgsTDoMcSq6Pjm5XhaGZXOlgA+H0EvAc6/6NEiFrevOchTIwM0Kg
+	 JP/vuVRnJZX0NgJT7knxODlatbfyEOCmgeMAl9HKW6T/Rf94vwRcg1QiEHtJZvI/EDCt4
+	 mA3czq6+HObw20G73sg59fgRCLzzh0c3gUlCbl2kJ5Jz8sWqtjcBwAgknGxzOQdgvQFb5
+	 VubdmC/0+jno+/ejjsU24L9LOl1J49WGOyCC5/3IsiCc/THOkncPZxtxaUbBH3eNM3Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="amav/PlU";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C08A606A31F
-	for <linux-pm@vger.kernel.org>; Wed, 30 Dec 2026 05:07:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C08A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58898606A68E
+	for <linux-pm@vger.kernel.org>; Wed, 30 Dec 2026 07:29:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58898606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=h3sjaI1N;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PFo6w6qB
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU4rNTU736531
-	for <linux-pm@vger.kernel.org>; Wed, 30 Dec 2026 05:07:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=lkj2NFcI+gKJ0gOyU2HJ5/g1
-	yOojTtIIwJIVovPcyu8=; b=h3sjaI1Nw2gOGmc2rME5E40g/ioFpLZnNvIf8WFH
-	pN+GMAGL/z7nQKgGPobQl7VxJ0lSWOTv1RWksxjm4rs2y0fYInhyZR1M8icVQOgw
-	HqiymPhiMtnnPnMNhCq/EPH90Efnfs1T3S3g6+MDt2Bl7bzh+t+b6GmxkQGbVEbk
-	KXVQrpu/5gDqtk3bMyQpPkXejBSxdMxujrY1aqp0R1SuFv1Cy2c7Y44hzzvsJEAe
-	SdULVN1TPGw8E/2Npu1+DgWZkFj77A4tIHVEr4np/vXLVQjQIFeQurnyjwYUIpxK
-	UPNzkPmAKuTdoM/+0RL9uMvVjuw1IuWHPoumXGcIXAVLpg==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvuayr1jj-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-pm@vger.kernel.org>; Wed, 30 Dec 2026 05:07:58 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3bb93a6b92eso8452377a91.0
-        for <linux-pm@vger.kernel.org>; Tue, 29 Dec 2026 21:07:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=amav/PlU
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5678b92ac1so821680166b.0
+        for <linux-pm@vger.kernel.org>; Tue, 29 Dec 2026 23:29:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798615793; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BMIE7SS0je3KkDe10sY8iwJ7EK/co3NmyozSGg8AGTH6K6rrAy2p+r9crgKjFSaoxv
+         Z7vvL3UZoFPnR/K6GguSKU6sOpYpYN+ZpxJ2fiR6j68lPvrlqXhCqogcDTmJG4ruC/nf
+         zPnxrRfMAv0LfhCAYncJY+2/31lCrnYtSU3zn2vwWS7HIinI8calWzX3wul4Bh+83623
+         JCsFMSyubjdAztTdefJDAGLN3b4CTHkuFOzJVVuc64G+aIvsP8TpdsiTyHpBvc5nPgRn
+         fBebcZ61Pd3q5zylOIf7LvljlpKVpNpmZHg2r/Kbgl/VR5uWstXd4iZAVch55CGFMa33
+         +jHA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:references:in-reply-to:mime-version
+         :from:dkim-signature;
+        bh=IO4edcHOQDZL1uzT3nZPuFjGlDRrx7N2t4FYigd3THk=;
+        fh=9rVqiwmLmQHn7wq7Klh6slWHMomSE0OYhXTviySlVwY=;
+        b=jGWsd6vX/Jg1qXTUS/epzFWLTsLpzXhwTzsTvratHe7bB5yKHbX1Wevw1fqgfS8QwE
+         GSTn6rpTYvAr7/ECFvlzybeHR45pHa5zVOWVEWNHsr+a6oEnEmkzLOPKirjqsWM0viMW
+         dsLUnkG2zsIV7KzlHqruB+xOwjjFnQ9QF/CwtQDTYkuPvmZCC4laC9RmT3rPBeeLeUR+
+         hvLNe51B1k++0XQoISO2yHR3oTNF/IcLnmmQ2RGT4XYRnYy6CC2NC2JwzhnMVR5St5bK
+         hvNVTjrm8HkojLf33bX89xPK5ayWLCsyEH2D2C8UU9AB90a9kLVmO+P4uD0eW34PsKYw
+         THgw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798607278; x=1799212078; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lkj2NFcI+gKJ0gOyU2HJ5/g1yOojTtIIwJIVovPcyu8=;
-        b=PFo6w6qB6mIkAkWt2nutZub7k1co92Xhk256YiqV8WAGjQhQFRZ8uKEl12KBSO3ZWb
-         D30T/V9b0fUcEIM2IRvGnfUW9B5vvw19GoVenX3dhfqbWODEvNNi6N2UZbbo79dkHONq
-         dLuoz48RPp7Xbw0n2wDLGg9LZFsyJo4MUCEViT8qLryl+BYQHBet5SM0haq4qSGbiXma
-         fkHNlA4pdgBQf7SRStJSxAGAPlRUp7iMxQB2dGVrzOCqPRruS1+OFJ1OwK0zaneuolXt
-         rvArNg+Gql0ngOtIqILqtbsLt57okd4/SjhVluKaxBCKF0wP3RWEokimOhGldsq4p123
-         pqSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798607278; x=1799212078;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798615793; x=1799220593; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :mime-version:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=lkj2NFcI+gKJ0gOyU2HJ5/g1yOojTtIIwJIVovPcyu8=;
-        b=g8PBwWVytmuR4dbJkds7z6GE+P0MdtJv3Dpb9ezVRByGUiOnQffdvWC42y8sm4VEgL
-         lfaBPqpfGNvQQ297ZnE/Bvm89LI6TNpPWgH0AOpQ3lJRyRmoVL7LxW/8CSxXEJ+P300a
-         R+ldtIszlAySbxP6NfCR0fDRssHzBN6E73LlGYyIQyYYcUaiJbZMu301tRlbg4UkIRUk
-         zktDjLtJQRyLY1073pZLWFKuQoPYkd0PkCBOJRBOWxYxnrMCGhf+YI9z/jHEStHuu+nz
-         17N09wRSpdzUCnu0ECa2iNPYhphOcnsuEJG8BzOe7z2+8SrCtCyrwSKDmILLSOSriY01
-         06yw==
-X-Forwarded-Encrypted: i=1; AL+hErHIZm+IF3od5A/eDf50ZjOQABi5dsWS6eWQj5b1gTi9/9wRsUeG/q7EhPIEHLe7Cb6jtYUdGiCSig==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHoV1/Z68G4AhJv9kTiao+FKt4TtuZQ4BcSNgTgsfaTY//l3k+C
-	fVQ6N70yCmA5sn5c80nnYA5H+Zbvt+EBUCUrQiCEeDZcTECIAk/89kqzpjdVHgUDd4G+pCx//xT
-	IYh4ZA8jx9lIpJHIHCuaA3Sn7Wnelnmj2UrrHxXIo2aBOpe9t6c563BTJemC/XA==
-X-Gm-Gg: AZFdTZdj5ED4JU5kbTqp1JTEHXpBuf33+v8Cqkhtn6gPJGfw+bvYd2KNRYIKPpB8MSM
-	PMYYEQP+IK57Cdez86ftxMflfWyyKDSTr6CNoQgB/auNdyvo3QRHMYQApiao5vbfhTnLw6TzMq/
-	TD3xX5GNnDR2b6ePwQFSpUrRUgIqNb8gFjdDXmxj90QYQTp0b+GM/zVVZ4jZYujTmqqBbWScV/H
-	qzwqKux2PZfv9JiUFGlnD8Nu70FEHtIuoVxPP8tfGpsqN7NlK+yMaHmO/M6vTnso8ewGq/bSrDs
-	7mQw4CSzCctQpMrXvTZDP5+F0XRXE3J21euzZEfggrKLRQsrLoNrzORAzGjm5xQhnZRRLS8Etcu
-	VnRD5UYWokHYk7DcX1SRY52JVDEqf7d249LZiKTxrEv99IjF19Swroq1/Ggf8JS77zh81HWb9Lj
-	STIU24i0ZUIA==
-X-Received: by 2002:a17:90b:35c3:b0:3b9:53f5:da24 with SMTP id 98e67ed59e1d1-3bbbb7d8dabmr21854249a91.45.1798607277893;
-        Tue, 29 Dec 2026 21:07:57 -0800 (PST)
-X-Received: by 2002:a17:90b:35c3:b0:3b9:53f5:da24 with SMTP id 98e67ed59e1d1-3bbbb7d8dabmr21854227a91.45.1798607277404;
-        Tue, 29 Dec 2026 21:07:57 -0800 (PST)
-Received: from hu-raryan-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb830e7970sm50336573a91.15.2026.12.29.21.07.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 21:07:56 -0800 (PST)
-Date: Wed, 30 Dec 2026 10:37:49 +0530
-From: Raj Aryan <raj.aryan@oss.qualcomm.com>
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Casey Connolly <casey.connolly@linaro.org>,
-        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-        Lee Jones <lee@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        mfd@lists.linux.dev, Rakesh Kota <rakesh.kota@oss.qualcomm.com>,
-        Raj Aryan <raj.aryan@oss.qualcomm.com>
-Subject: Re: [PATCH v2 2/2] power: supply: qcom_smbx: Add PM4125 SMBLite
- charger support
-Message-ID: <azSRpe+DbEttSjn3@hu-raryan-hyd.qualcomm.com>
-References: <20261126-smblite-charger-for-pm4125-v2-0-20656509518b@oss.qualcomm.com>
- <20261126-smblite-charger-for-pm4125-v2-2-20656509518b@oss.qualcomm.com>
- <ae7229d7-4ba3-4bf9-a0cd-cede853ececa@oss.qualcomm.com>
+        bh=IO4edcHOQDZL1uzT3nZPuFjGlDRrx7N2t4FYigd3THk=;
+        b=amav/PlUsfFpY939u6NdNu0O2RJ0C2pMskKC6PL3QXbKpJsHoA3llZloIuOj987xNY
+         K07+J38y6uEbKsIVym99HkT1xXHyM64M2SIWEBr2NnDPFiCVFsEf2ATib4Pgn/+gGhgC
+         H+jooKgQswOe0IYabnQsZYb9+tmrsVRVQ3m6Y4eDoeffAofC9VzHvlfEX1dJ0oeDrbPa
+         LXjmxCE2nbqMUK3WUlPdzzRiD9vpm9Cq1uhK35peu7HrxKq91WrujvrAIx5Jc2e2bFah
+         eRBkhs7bcaMbbUjC6AcsoZsAlVuzaqz0iiZ876ekdBFcqPNrIXqoGbQHWPc1CuKsC1HV
+         0snw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798615793; x=1799220593;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :mime-version:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IO4edcHOQDZL1uzT3nZPuFjGlDRrx7N2t4FYigd3THk=;
+        b=B2ZgWLGHRNeSZrEyyo3YiJOCJREP7vo/qmq7txSChVr9u+q2ZBfXfzCSYzZUnzmSV1
+         lo9lWlwBJCH0mVZTWsL83A0YZaR9IELhVe5H/dYs5Xr1UKBOT0A/Fn8JlwekSVhs4Mqs
+         woIRGxX2y3m3ZoBv3yZBZe4IdFs9Fn7ZO2MpuenOANfosGF8YoRY4s5KY+uy2ACjDbgx
+         NM40ahgvkMX5vRQQ2SlR9Xgk7dMBKX8bpjFNlbs8yQuShSMycbmCF50+DqulZLf6/fgF
+         Ur4ACAD/6C8tZMxd7TpkXMNmrp3HwrvvB5INbxSuJohwE1XLkkjDnq0uuwVapTidbIUC
+         6hKA==
+X-Forwarded-Encrypted: i=1; AL+hErFukSqGqU4/BE8eiVA+oM1xYOs2s48d8adIDUfgU7rbfcQFFuQIB7lNGK+5E8Vh43J9I09bWBm8pg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHf9NQbbkIm04ux5AIe+UgLRyHu4hBULAYozi2cl8TuYbJBzduG
+	arjRvn8mrEvUsyGQs8PZ6KQJ97PxxhzG312xWjXD/8ehlBcmKFBA9Xg2yt4N+VmJBRShM7M16fT
+	kdtCUfDPPoOt7uaObdvbXVCsjy5k1Nh4=
+X-Gm-Gg: AZFdTZfKMgsskUg0DbOCEKcU8uUe5SDDfes+A46cVdd/K4h511mdESgSAr1fSxGKQAt
+	HzJv6P1Iq8Xq2f71cxWzzYxHBFt7g1VSO+V1Mq+yX2pZEmoINpNUTMSz1GJo0YrwEEAnCpzPHW/
+	/0+6n+K5RgGtX6iX+hKfOCvZGWi9KlvrzNLzvM2izvGY+W8yoPXAHQ3AUTO6ChHHD+iRtJ6E3at
+	SzithsuHwbfaOjJXLytQOB7HgNEBwz9gTYTh07DLCQa7bY/tna4asSwWHzFuMrUhrLkykIxCq+b
+	qzDVKOr1NhdNQXhrm4e+0ID5m4bZxwYvpGLx1BAhi9Qf22QuFEkKjTSVhvxgMSaqkvn8BjJOMIA
+	7Phqr/3el7NMqxfipHND6WiT6HOuI4+St5c7Ahp2tu8vixFMsH2w6HVeXysh5M3iy4akmng46W6
+	Ni1d1ulQ8FpwtliQ==
+X-Received: by 2002:a17:907:3f8d:b0:c51:e6ed:9e0c with SMTP id
+ a640c23a62f3a-c59ea8013a7mr1594108866b.12.1798615792368; Tue, 29 Dec 2026
+ 23:29:52 -0800 (PST)
+Received: from 844359873254 named unknown by gmailapi.google.com with
+ HTTPREST; Wed, 30 Dec 2026 01:29:51 -0600
+From: Marco Sousa <marcomsousa@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -130,150 +107,269 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ae7229d7-4ba3-4bf9-a0cd-cede853ececa@oss.qualcomm.com>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyMCBTYWx0ZWRfX6pSdEw4T3Iki
- k7ryUevKVLoIQkzr5sJMSuAFwCJd+GlPvDtoBmxJB9TDJAVkPMxwDTi9I7B4BNh8giEI8ish2Vb
- aAI9p/ky7tU1BDcyLK/6mCoFt4JNusg=
-X-Authority-Analysis: v=2.4 cv=cMx1IVeN c=1 sm=1 tr=0 ts=6b3491ae cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=EUspDBNiAAAA:8 a=vWTuYemc84Dh6Lj4M_AA:9 a=CjuIK1q_8ugA:10
- a=uKXjsCUrEbL0IQVhDsJ9:22
-X-Proofpoint-GUID: 0D8oKYV7e_U-Td7XykTNvBdzWL8UCTYL
-X-Proofpoint-ORIG-GUID: 0D8oKYV7e_U-Td7XykTNvBdzWL8UCTYL
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyMCBTYWx0ZWRfXzqqTq+D4p0f/
- S3le2U3r/UvPB0+f8wKU8MsQpxWT/rITa5jE5r+ZHcmggB8KgsRa41qI2JoZPZ95RGJFNYI+pBt
- qi+aOWHaaFuHuCb2JBlb4rndT1d3foLeDsQSh90EeOXkjct6zEE8cWSAkUgLS6/2CyQ/ENa70eT
- P7sfx/8+MV6y11C4EzFp7zM3DumkM+Yiape6Wl6ubiLgeHW7LdqdbKQ2bnQ/A3g6ZIO8yLcAtUy
- r2smPhoUYnSkSNMN9ktdCukX2DQnQSp6l05QC7XmuY4IcW+8wHD4PX4kN21MoYAZ9ioDVVkZbIx
- 0pH9+Tfsiv6mCcGiegbFtKxaQ/o8RUEfIfLkLqBw7BkVcY9iQBzrGg9ja1dtx+1+sCWm4NroUA5
- GMLcH+D/jNuWxwum+SvlbTG9isW8QSOFichiBUZ2nrctjOwSirha+ySpBBmi5TU3c2JZo3XCY2b
- bagjgx6ntr5Xh0IeC5g==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-29_06,2026-12-29_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 priorityscore=1501 clxscore=1015 adultscore=0
- malwarescore=0 phishscore=0 lowpriorityscore=0 suspectscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300020
+In-Reply-To: <CAHRsBfatWhVnznVyZAh3e9JkJ+P2d1R-TPUB3w9BCVd+5T_U0A@mail.gmail.com>
+References: <20261228-amd-usb4-rp-no-msi-v3-0-d97ed5239f2a@kernel.org> <CAHRsBfatWhVnznVyZAh3e9JkJ+P2d1R-TPUB3w9BCVd+5T_U0A@mail.gmail.com>
+Date: Wed, 30 Dec 2026 01:29:51 -0600
+X-Gm-Features: Aa3M54quFIdIg4iFuASJgMbjFQ1kIRM-7Kq-9sAooeBhR7C9CQ399BfTn_fEi48
+Message-ID: <CAHRsBfb6MPfK8kYPnf3f+m4HvHdir33W5TPHb_StxkdEF2sWZg@mail.gmail.com>
+Subject: Re: [PATCH v3 0/3] PCI: Disable PME IRQ in D3 on AMD USB4 tunneled
+ Root Ports
+To: superm1@kernel.org
+Cc: westeri@kernel.org, lukas@wunner.de, bhelgaas@google.com, 
+	jcurzone@gmail.com, linux-pci@vger.kernel.org, linux-pm@vger.kernel.org, 
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, tglx@kernel.org, 
+	mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com, 
+	x86@kernel.org, SHD-ISAC@outlook.com, igotmysoul@gmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, Dec 09, 2026 at 05:30:02PM +0100, Konrad Dybcio wrote:
-> On 11/26/26 12:00 PM, Raj Aryan wrote:
-> > PM4125 uses the SMBLite charger IP, a reduced-feature variant of SMB2.
-> > While both use the same SPMI bus and driver model, they differ in register
-> > layout, status reporting, recharge mode and JEITA configuration. Extend
-> > qcom_smbx to handle these differences so PM4125 can use the existing
-> > charger driver. Select register bases and handling based on chip->type,
-> > allowing SMB2 and SMBLite to share one driver and power-supply class
-> > device.
-> > 
-> > Signed-off-by: Raj Aryan <raj.aryan@oss.qualcomm.com>
-> > Signed-off-by: Rakesh Kota <rakesh.kota@oss.qualcomm.com>
-> 
-> This tag chain is invalid - are you missing a co-developed-by
-> (signifying pair programming)?
-> 
-> Your (sender's) s-o-b should additionally be last in the chain
->
+Hi Mario, Mika, Lukas, Joe, all,
 
-ACK. I will add co-developed-by and correct s-o-b order in v3.
+Following up on my [PATCH v3 0/3] test report, I prototyped and tested
+two approaches on v7.3.6-arch1 (local usb4-dock-pre-enum workaround
+disabled, gpe1A=0 throughout) on my ASUS Zenbook S 16 (UM5606WA, Strix
+Point, BIOS UM5606WA.321, 0000:00:01.1/0000:00:01.2 [1022:150a], FADT
+PCIEXP_WAK=0) with an HP Thunderbolt Dock G4 (8086:0b26 + igc
+8086:5502):
 
-> [...]
-> 
-> 
-> > +/* PMIC IP types */
-> > +enum smb_type {
-> > +	SMB2,		/* PMI8998, PM660 - SMB2 IP */
-> > +	SMBLITE,	/* PM4125 - SMBLite IP */
-> 
-> Avoid tabs other than for indentation, please
-> 
+  - Option 1: drivers/thunderbolt -- asynchronously resume linked PCIe
+    ports via pm_request_resume() on host PCIe tunnel changes.
+  - Option 2: drivers/pci/pci-acpi.c -- return false from
+    acpi_pci_bridge_d3() for AMD USB4 Root Ports when FADT
+    PCIEXP_WAK=0.
 
-ACK.
+Short result: Option 1 passed cold boot, awake hotplug, and real
+s2idle with zero idle power regression and zero kernel warnings.
+Option 2 worked on cold boot and awake hotplug, but kept both Root
+Ports and both NHIs stuck in D0 during runtime and s2idle, and hit
+three kernel WARNINGs on s2idle resume.
 
-> [...]
-> 
-> > +/* ================================================================
-> > + * SMBLite specific registers and base addresses
-> > + * Source: downstream smblite-reg.h (qpnp-smblite driver)
-> > + * ================================================================
-> > + */
-> 
-> Please follow the kernel coding style.
->
+Side-by-side comparison
+-----------------------
 
-ACK.
+Option 1 (drivers/thunderbolt -- tb_acpi_resume_pcie_ports()):
+- Cold boot (0000:00:01.1): PASS. 0000:00:01.1 resumed D3cold -> D0 in
+  0.05 ms after PCIe tunnel activation (10.648 s); pciehp reported
+  Link Up at 10.657 s (8.9 ms); 0000:01:00.0 + igc/enp96s0 came up at
+  1000 Mbps. Unused 0000:00:01.2 and NHI1 (0000:c6:00.6) stayed in
+  D3cold.
+- Awake hotplug (after unplug -> full D3cold on 00:01.1, XHC3, NHI0):
+  PASS. Replug resumed 00:01.1 and brought Link Up in 9.5 ms
+  (enp96s0 UP), gpe1A=0.
+- Real s2idle (rtcwake 15 s, no workaround): PASS.
+  Last S0i3 Status: Success, Time in S0i3: 14274566 us,
+  pm_wakeup_irq: 9. Both 00:01.1 and 00:01.2 entered D3cold cleanly,
+  0 kernel warnings, enp96s0 stayed UP, and dock DP stayed on DP-9.
+- Note on the inline diff below: the tested binary hooked
+  tb_tunnel_pci() and tb_disconnect_pci(). For the RFC below I routed
+  teardown through tb_deactivate_and_free_tunnel() (case
+  TB_TUNNEL_PCI:) and called it from tb_disconnect_pci() so surprise
+  unplug from D3cold is also covered. That revision is compile-tested
+  (acpi.o, tb.o) and checkpatch-clean (0 errors, 0 warnings).
 
-> > +/* SMBLite peripheral base addresses (PM4125) */
-> 
-> 
-> 
-> > +#define SMBLITE_CHGR_BASE			0x1000
-> > +#define SMBLITE_DCDC_BASE			0x1100
-> > +#define SMBLITE_BATIF_BASE			0x1200
-> > +#define SMBLITE_USBIN_BASE			0x1300
-> > +/* 0x1500 (typec) belongs to the qcom,pm4125-typec peripheral, not this driver */
-> > +#define SMBLITE_MISC_BASE			0x1600
-> 
-> Do not hardcode silicon-specific bases into the driver
->
+Option 2 (drivers/pci/pci-acpi.c -- acpi_pci_bridge_d3() = false):
+- Cold boot (0000:00:01.1): PASS in 0.3 ms via native IRQ 33.
+- Awake hotplug (replugged onto 0000:00:01.2 / NHI1): PASS in 0.26 ms
+  via native IRQ 34.
+- Regression 1 (runtime idle power): 0000:00:01.1, 0000:00:01.2,
+  0000:c6:00.5 (NHI0), and 0000:c6:00.6 (NHI1) all stayed in D0
+  (runtime_suspended_time = 0 ms) throughout awake uptime, even when
+  undocked, because the consumer->supplier device_link from 00:01.x
+  prevents NHI0/NHI1 runtime suspend.
+- Regression 2 (s2idle): Because pci_bridge_d3_possible() also governs
+  system suspend, neither 00:01.1 nor 00:01.2 entered D3cold in
+  s2idle. S0i3 still completed (13526947 us), but on resume
+  irq/34-pciehp fired "Slot(0-1): Card not present" mid
+  pci_pm_resume_noirq and triggered three kernel WARNINGs:
+    1) free_irq(): "Trying to free already-free IRQ 148" via igc_remove
+    2) pci_disable_device() WARNING
+    3) amdgpu link_set_dpms_on_post_enable_link() WARNING (the DP
+       tunnel also shifted DP-9 -> DP-10 across resume)
 
-ACK.
+Summary table
+-------------
 
-> [...]
-> 
-> > +/*
-> > + * chg_base + 0x60 = CHGR_TERM_CFG_REG (termination current config).
-> > + * SMBLite has NO pre-charge current register at this offset.
-> > + * Do NOT write pre-charge current to 0x60.
-> 
-> The last line is at best unnecessary
-> 
+  Metric             Option 1 (thunderbolt)  Option 2 (pci-acpi)
+  Cold boot          PASS (8.9 ms)           PASS (0.3 ms)
+  Awake hotplug      PASS (9.5 ms)           PASS (0.26 ms)
+  Idle D3cold        Yes (00:01.2/NHI1)      No (all 4 stuck in D0)
+  s2idle / S0i3      PASS (14.27 s)          PASS (13.53 s)
+  D3cold in s2idle   Yes (00:01.1 & 00:01.2) No (neither)
+  dmesg WARNINGs     0                       3 on resume
 
-ACK.
+Does the drivers/thunderbolt pm_request_resume() approach (Option 1)
+look like the right direction upstream, complementary to Mario's
+[PATCH v3 0/3] D3 PME IRQ cleanup?
 
-> [...]
-> > +	/*
-> > +	 * SMBLite vendor bring-up register writes.
-> > +	 * These are undocumented initialisation values derived from the
-> > +	 * downstream qpnp-smblite driver.  They are SMBLITE-only.
-> > +	 *
-> > +	 * Float voltage is NOT written here: smb_probe() programs it from
-> > +	 * the battery-info (or leaves the hardware default untouched if no
-> > +	 * battery info is available), so an unconditional write here would
-> > +	 * clobber that "preserve hardware setting" fallback.
-> > +	 *
-> > +	 * Charging is NOT enabled here either: smb_probe() enables it only
-> > +	 * after the float voltage step above has run, matching the
-> > +	 * downstream qpnp-smblite ordering (fv_votable before clearing
-> > +	 * chg_disable_votable).
-> > +	 *
-> > +	 * IBAT_STATUS/VFLT_STATUS (chg_base + 0x0A/0x0B) are read-only
-> > +	 * hardware status registers downstream -- there is nothing to
-> > +	 * configure there, so they are not written.
-> > +	 */
-> 
-> Use AI responsibly, no one is going to review this mess
->
+Joe, if you have a chance, I would be interested to know whether the
+patch below also resolves awake hotplug on your Strix Halo ProArt
+PX13 (BIOS HN7306EAC.314).
 
-I am sorry for the mess. It will be fixed in v3.
+Thanks,
+Marco
 
-> [...]
-> > +	if (strcmp(pmic_name, "pm4125") == 0) {
-> 
-> Huge "no", use match data
-> 
-> Please analyze whether keeping smblite in a separate driver would
-> be better, there's a huge amount of diffs here
-> 
-> Konrad
+-- >8 --
+From: Marco Sousa <marcomsousa@gmail.com>
+Date: Wed, 30 Dec 2026 08:28:00 +0100
+Subject: [PATCH RFC] thunderbolt: Resume linked PCIe ports on host
+PCIe tunnel changes
 
-After discussion on your comments, in v3 I will be adding separate driver
-for SMBLite. Thank you for your guidance.
+On AMD Strix Point and Strix Halo platforms (1022:150a, FADT
+PCIEXP_WAK=0), tunneled USB4 PCIe Root Ports advertise
+HotPlugSupportInD3=1 and latch PMCSR.PME_Status internally on PCIe
+tunnel transitions, yet no wake interrupt (native PME MSI, ACPI GPE
+0x1A, or PM1_STS[PCIEXP_WAKE_STS]) is delivered while the Root Port
+is in D3cold.
 
-Thanks & Regards
-Raj Aryan
+When the software connection manager activates or deactivates a host
+PCIe tunnel, the linked Root Port remains stranded in D3cold: on
+awake hotplug downstream PCIe devices never enumerate until config
+space is touched, and on s2idle the mid-suspend runtime resume of the
+Root Port triggers a pciehp hot-add race and hard hang.
+
+Add tb_acpi_resume_pcie_ports() to asynchronously request a runtime
+resume (pm_request_resume()) of PCIe Root/Downstream Ports whose ACPI
+"usb4-host-interface" property references the NHI. Call it from
+tb_tunnel_pci() on host-router PCIe tunnel bring-up and from
+tb_deactivate_and_free_tunnel() for TB_TUNNEL_PCI teardown (and route
+tb_disconnect_pci() through tb_deactivate_and_free_tunnel() so both
+explicit disconnect and surprise unplug are covered).
+
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=222327
+Signed-off-by: Marco Sousa <marcomsousa@gmail.com>
+---
+ drivers/thunderbolt/acpi.c | 56 ++++++++++++++++++++++++++++++++++++++++++++++
+ drivers/thunderbolt/tb.c   | 14 ++++++++----
+ drivers/thunderbolt/tb.h   |  2 ++
+ 3 files changed, 68 insertions(+), 4 deletions(-)
+---
+diff --git a/drivers/thunderbolt/acpi.c b/drivers/thunderbolt/acpi.c
+index 53546bc47..6dbe76f3e 100644
+--- a/drivers/thunderbolt/acpi.c
++++ b/drivers/thunderbolt/acpi.c
+@@ -110,6 +110,62 @@ bool tb_acpi_add_links(struct tb_nhi *nhi)
+ 	return ret;
+ }
+
++static acpi_status tb_acpi_resume_pcie_port(acpi_handle handle, u32 level,
++					    void *data, void **ret)
++{
++	struct acpi_device *adev = acpi_fetch_acpi_dev(handle);
++	struct fwnode_handle *fwnode;
++	struct tb_nhi *nhi = data;
++	struct pci_dev *pdev;
++	struct device *dev;
++
++	if (!adev)
++		return AE_OK;
++
++	fwnode = fwnode_find_reference(acpi_fwnode_handle(adev),
++				       "usb4-host-interface", 0);
++	if (IS_ERR(fwnode))
++		return AE_OK;
++
++	if (dev_fwnode(nhi->dev) != fwnode)
++		goto out_put;
++
++	dev = acpi_get_first_physical_node(adev);
++	if (!dev || !dev_is_pci(dev))
++		goto out_put;
++
++	pdev = to_pci_dev(dev);
++	if (pci_is_pcie(pdev) &&
++	    (pci_pcie_type(pdev) == PCI_EXP_TYPE_ROOT_PORT ||
++	     pci_pcie_type(pdev) == PCI_EXP_TYPE_DOWNSTREAM)) {
++		dev_dbg(nhi->dev, "resuming tunneled PCIe port %s\n",
++			dev_name(&pdev->dev));
++		pm_request_resume(&pdev->dev);
++	}
++
++out_put:
++	fwnode_handle_put(fwnode);
++	return AE_OK;
++}
++
++/**
++ * tb_acpi_resume_pcie_ports() - Resume PCIe ports linked to @nhi
++ * @nhi: Pointer to NHI
++ *
++ * Asynchronously runtime-resumes PCIe Root/Downstream Ports whose ACPI
++ * "usb4-host-interface" property references @nhi. This ensures tunneled
++ * PCIe ports do not stay stranded in D3cold on platforms where PCIe
++ * tunnel bring-up or teardown does not deliver a PME/GPE wake event.
++ */
++void tb_acpi_resume_pcie_ports(struct tb_nhi *nhi)
++{
++	if (!has_acpi_companion(nhi->dev))
++		return;
++
++	acpi_walk_namespace(ACPI_TYPE_DEVICE, ACPI_ROOT_OBJECT, 32,
++			    tb_acpi_resume_pcie_port, NULL, nhi, NULL);
++}
++
+ /**
+  * tb_acpi_is_native() - Did the platform grant native TBT/USB4 control
+  *
+diff --git a/drivers/thunderbolt/tb.c b/drivers/thunderbolt/tb.c
+index 4e5d0578f..cebc3c1f4 100644
+--- a/drivers/thunderbolt/tb.c
++++ b/drivers/thunderbolt/tb.c
+@@ -1760,9 +1760,14 @@ static void
+tb_deactivate_and_free_tunnel(struct tb_tunnel *tunnel)
+ 		tb_reclaim_usb3_bandwidth(tb, src_port, dst_port);
+ 		break;
+
++	case TB_TUNNEL_PCI:
++		if (!tb_route(src_port->sw))
++			tb_acpi_resume_pcie_ports(tb->nhi);
++		break;
++
+ 	default:
+ 		/*
+-		 * PCIe and DMA tunnels do not consume guaranteed
++		 * DMA tunnels do not consume guaranteed
+ 		 * bandwidth.
+ 		 */
+ 		break;
+@@ -2276,9 +2281,7 @@ static int tb_disconnect_pci(struct tb *tb,
+struct tb_switch *sw)
+
+ 	tb_switch_xhci_disconnect(sw);
+
+-	tb_tunnel_deactivate(tunnel);
+-	list_del(&tunnel->list);
+-	tb_tunnel_put(tunnel);
++	tb_deactivate_and_free_tunnel(tunnel);
+ 	return 0;
+ }
+
+@@ -2322,6 +2325,9 @@ static int tb_tunnel_pci(struct tb *tb, struct
+tb_switch *sw)
+ 	if (tb_switch_xhci_connect(sw))
+ 		tb_sw_warn(sw, "failed to connect xHCI\n");
+
++	if (!tb_route(down->sw))
++		tb_acpi_resume_pcie_ports(tb->nhi);
++
+ 	list_add_tail(&tunnel->list, &tcm->tunnel_list);
+ 	return 0;
+ }
+diff --git a/drivers/thunderbolt/tb.h b/drivers/thunderbolt/tb.h
+index 4373336d9..5eb823b6f 100644
+--- a/drivers/thunderbolt/tb.h
++++ b/drivers/thunderbolt/tb.h
+@@ -1510,6 +1510,7 @@ void tb_check_quirks(struct tb_switch *sw);
+
+ #ifdef CONFIG_ACPI
+ bool tb_acpi_add_links(struct tb_nhi *nhi);
++void tb_acpi_resume_pcie_ports(struct tb_nhi *nhi);
+
+ bool tb_acpi_is_native(void);
+ bool tb_acpi_may_tunnel_usb3(void);
+@@ -1523,6 +1524,7 @@ int tb_acpi_power_on_retimers(struct tb_port *port);
+ int tb_acpi_power_off_retimers(struct tb_port *port);
+ #else
+ static inline bool tb_acpi_add_links(struct tb_nhi *nhi) { return false; }
++static inline void tb_acpi_resume_pcie_ports(struct tb_nhi *nhi) { }
+
+ static inline bool tb_acpi_is_native(void) { return true; }
+ static inline bool tb_acpi_may_tunnel_usb3(void) { return true; }
