@@ -1,90 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798645563;
-	b=ZdCz6gJmI156zwUiJnI3+5GgtrInWU7UULXg+LfGDv+pS7aCk/SLl0M0fZzBobsrhE1I
-	 tU6Hp3fBIdc2D6q3VZYScmPjJbbM36ljb5PyLt3ePOIbzHj36C7Ox1gjOwGc7/GNqB5w9
-	 MwgUi1KTAbwTeuGbn/iirgZH8MRlYkC0jP3vqNvon2FSD5sGKT6KFiNWT01UYbCX9NDlI
-	 Nb2QGOhg/HNNU1iA4UJhHvwDyeetG5ELE+f2Td9/oVt44gn6nmmzpMWb34wBZ96ib7RpR
-	 nai9G7elA5iL79KycUHVtQUyPPwSt97U/LV9z3D80tRJbMlBnoTa1ce1pmQesV6hg1w==
+	t=1798667674;
+	b=Bi/OEumLJrT6sMFjzEYtBp8j2UTZACJauwxzZGrmg8QHYLCRjUlc/mIbFwuWTWb4aof5
+	 tupobZNJqOoBAooYssZKp++Tsp1SAFnGGP8/Nh4QOeS9IbhieYIPsicG/MMrpZMNe2mFK
+	 QTXEwLA/mFXj7qMWqb2JtKzKPn97Foldpq2lyaMJRNNmRCC9Ky5Bf7ufyFG98kK4LKiIx
+	 jNXNYOIaKw34L1Y2EQ5Edvhs9mdg86nzEdpFxb0Le6LwRoM29fC37e5kMVoSxHKxYY2p4
+	 /vIMOVpIS/bUKqBQ8BQMr++wO0bxla9MTgLakTaSfaYKIsjnDxcPV5ZVPoW/+xwZlNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798645563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798667674;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=9QVvzhO26u8WC5nVl5DmfKpC3HMI5KMhwWvTXGr0ssA=;
-	b=G1Fkm3kHoWGxs5eHvrQvVV0/KvtxIQcii7xmwCevoDnsNmJv6HqUZ8DWip4uhV8zm0P3
-	 eWX/xTfrJLnCi26HnTLgVVoIOLw+SK7gKseRt2FEVXrd8QSsYAAUxag2DfelHhgi9qjef
-	 yh0/yY3zy4kmDaa+2FtJGOy1WUTnG9cCSn8keaSA1/YJarAY9u3SXc1/L0DPH8sMTCNZv
-	 z1yQkkOK36Gdb63vn/sp6LyBg7oHcfZSUUocW4w7XxTDCEwIe9HjwfUHmwp+yNefuDVMx
-	 bpoIWwMhl6Od3daR4wfNx+QyWadembfgJ2Zw9wHSfCKfFesoiX3P4DP/M3JPVSIsJgg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=0HSQAWQmg++b6WErT3K6MTg1qWMhrmYTSEw633/uIng=;
+	b=CdSnRGZ8Ss0SB+mT03IakcfrIE5lKGPgbPEHOnHLHmDUImllU+pW3O0yxqZymbTHToqO
+	 AtnsSTP8RxUmz/QMryu87TzEjepAhvPsflUt6qtxaA3KzMqj18NV5AQVsROpiVsHq+KmW
+	 Xa7FVWZ5TbyT0dD5KG1geU920utUlNqyys6DvLboOudEaGvhpXBqUJ4xh1FZJjoUAeT+F
+	 eL7sHyIvi4TiZjRZSOB9AZvK7LYdJTBe0JZudwT3qNDv6iyoHTqwiSblQajmX1kegsXQ9
+	 x1cAQ4PHxQEZnYQe1DtnYlnFbSXlTMyu5f/XSxWsRelE4P6/k7cwyREIjZZbCFV7e9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="l2Z/T6fk";
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--wfelipe.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gK9l+fuO;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8236606A31F
-	for <linux-pm@vger.kernel.org>; Wed, 30 Dec 2026 15:46:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8236606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C008606A685
+	for <linux-pm@vger.kernel.org>; Wed, 30 Dec 2026 21:54:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C008606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--wfelipe.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l2Z/T6fk
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8e9fb9ca464so3266269b3a.3
-        for <linux-pm@vger.kernel.org>; Wed, 30 Dec 2026 07:46:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gK9l+fuO
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4e778acdbc6so7775538b6e.3
+        for <linux-pm@vger.kernel.org>; Wed, 30 Dec 2026 13:54:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798645562; x=1799250362; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9QVvzhO26u8WC5nVl5DmfKpC3HMI5KMhwWvTXGr0ssA=;
-        b=l2Z/T6fkrSfdBCKOi86POX9fgDpYM+lH8M1SV3L9GvPnKRooZzClLpWBpXX+BMGFl6
-         2Z/zATXW3FvodvP+ukxg+QzRdzW8aP9YkXFU29QZ0skPvDSO2Pv+uWoKFwNkZEme6Fwg
-         5E4QoYQVro2ozbosk7BaTGvdW9qpI0AP4lFtHyD1GWNRPzfkpm85/NTO4XrcscAlFJDq
-         9OwkTBpboSm07kr7VFJ9jxYvq0QEzbFRsiJvRWZzHTV/m8VUeYWip25DfB5EQgxc1U3I
-         7L0S3yqy97kRqwD27OOEkLy8i+psx6xJ+njzlvkiQKDDwC5fuUOoQrfCPoNw6DV790fp
-         J1rA==
+        d=google.com; s=20260707; t=1798667673; x=1799272473; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0HSQAWQmg++b6WErT3K6MTg1qWMhrmYTSEw633/uIng=;
+        b=gK9l+fuO1JfeJK6cbFvSUxyMc89ZWil08XcsCvVKrxDoqXL5oGlvORT6q5vS+osgBF
+         8DfTDoRAKhiCxricConAYorunb2pYjC2n866ijQtk/yxG1a1pN4eptwt+kkgigO/W+Xq
+         Wub4Ox9JELiz9CTEU5vCwIHs+2XM2J06gEBKyJaQlnhgKjWXAE5OVMOiZxrHJJuKWf0j
+         GjES3sGjeLUsF0rC+KOkJZNmpzVp0aP91m+bAuqWMS2wSNMaeBkA9V1BpPyOOyy9iS9Y
+         EvNFsj+zkae5WZPwjKUWCiwcwK/nvGiyjY0a/rVPfnKfPaGjwZEFXpCAl81r9ZBfjQzd
+         O+Gg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798645562; x=1799250362;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798667673; x=1799272473;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9QVvzhO26u8WC5nVl5DmfKpC3HMI5KMhwWvTXGr0ssA=;
-        b=X2Vc6rUMMKWCPtEyNjiX02et+XksZFYbfJfr42SgbE0qm3pvw5V1idQCd9qRLRmrcz
-         LGd3uegSp3n9rTxAKVBjVuAIeCBO5gWqDavunKLF7XE9M2LqeeL0y/+QfnLRQZV+pKDZ
-         wOVX8FvKAY1BS1S3aDNzqBwxEtDcPzbPVgafXoNoB1mfqp5Oad54eoS/uaNaMhT26wCv
-         zxCxVyLVTLYGDM/0cqmI26Ly0OPqSJULOtze7IhsUCb6NPVRSvOexlQjRp61wUCG0zSZ
-         YiXMkuhdRvYd+tU3KhOnjIIVfP8SYu0W7cCN1p0knLIGr8ynZevWF8adJRWWS1z1djLJ
-         56aA==
-X-Gm-Message-State: AB4q+uHolHdPa46VdgNtq15KWif6VVhcYiShE4j/0sZ+4YbA+ut/dww+
-	IB+WPmyyhOEP+XdOwpYPcX3LWoDPCKb+s6tOcUmFU1HtjDjZPZRFGFZjjbqj
-X-Gm-Gg: AZFdTZffcz+6QupOJx2rBN/qEKPa8ZWuEUZQe+l1COJIMDLrpEHXi3CxFKp6r6wCrJp
-	xts64nKnWxuGxH3+hdwUBq279u9AyYktMv6tQ2ggKO6gJYjNFQc4CUzx+20dxm9JENsrHDi7eJb
-	V3NssgZcjzVmW1pS93gvZhnF0vOldQA4VSdwL2mCNTO7MJCGy+9d30h/t+dgtUbuVO+UV6yZMsj
-	AyDDmvP24fxoogVkZFKyRXUbxe9SRF+psG6zy4FxQ3JCI10gUyMbj0Iroj0X7uD2wEgJkScUpcy
-	zexbEvfdKFwTYKm5l0aSdzT5QfftHAcpQG0SSBsGTK1tYbD2ekSiXQcVEbntn+3iwTKQJCY4Qin
-	kKhODxymDhrh+q6w4AxLW11ykfbJDv10YEmkzEI6qQRgIcyvBALA4hnfk3pDcsJ+bflwOplxo4M
-	P/UO6tuYSIqOegTqBl973/27v+jk7JSVW1qPbszL8+GN2Dp8FFYwpzFlaUkEKqhdAVl9Y+BVgIq
-	gLNJeBE4WgD/VUOzW7rkrlRqMDa+Kng6gZjHPjjgiqndhAFOvMeWKn5HR15icAd1f0p9X9g4h+t
-	WxNDJ71PFa50BdcmGyTdPXCLy0OFGVUHdbNzXXuq2oSKgophRcG/s+DbuelZq1q4L9yzhR1856w
-	C+mPU2eL2dGzGIg==
-X-Received: by 2002:a05:6a00:3c8e:b0:8f2:3a73:7ccd with SMTP id d2e1a72fcca58-8f274dc63f9mr19337144b3a.44.1798645561843;
-        Wed, 30 Dec 2026 07:46:01 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:c4bf:c632:cc61:87a3])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628e3edsm25454301b3a.45.2026.12.30.07.45.59
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 30 Dec 2026 07:46:01 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: brgl@kernel.org
-Cc: linux-pm@vger.kernel.org,
-	krzk@kernel.org,
-	xuanzheyu6@gmail.com
-Subject: [PATCH] power: sequencing: keep the enable reference if rollback fails
-Date: Wed, 30 Dec 2026 23:45:55 +0800
-Message-ID: <20261230154555.39543-1-yigejiang86@gmail.com>
-X-Mailer: git-send-email 2.50.1
+        bh=0HSQAWQmg++b6WErT3K6MTg1qWMhrmYTSEw633/uIng=;
+        b=sCW/15yxZLXZlmwxd8YPmRfC2dk3jzdQxIMdZ0SOh3utvSsFw6xI9apzs9HD+67YX3
+         ToPUUQtjA7xbJg2zA7epUZLcw/bTYfFfmvYH6rox9lL4XJZAHJc5NV37HkVldyASmulL
+         +IdDwFnhcxx/dLc0GZ6byjZex3aTp8F7rhsRNQlXIlJS59dqbxgnYCcqDeN54RqKHMN5
+         gp85r2d3teC18dOMmKKJgz84bvA+KmxMajRVUwp7QejzvVKGnsy+VsXFvU2TyDIqSpRu
+         7veX5pVKQb/xQDQiLSqTW0IQuTk8Z3X/BLxvO3SOaGazPdrIJlwr3Pk4yUgCxheEDRZM
+         B/zA==
+X-Forwarded-Encrypted: i=1; AL+hErGakNWT00HoFTCp/DSp5U0Z7qJNn24McU+pg1thbK8Ic+lbXZLThN8+jrWPDa4CJgzhW+k7EDK6vg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEaOQg0FEGPknEZryh3/k9nGhq+lQtQMTauejSnwgZfz8ISrdp+
+	fCJjzuXgq6pPcqZSGNsqsGF7NloCkaj5M7rkMWaareNcFX8VCbW4IqfqruYzfuO/Qjmzo+0kgOS
+	bc7mnaxikQg==
+X-Received: from jabay1.prod.google.com ([2002:a05:6638:4101:b0:624:d051:f90c])
+ (user=wfelipe job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:c233:b0:582:4a0d:8cd3
+ with SMTP id 5614622812f47-589a4a6914cmr22052505b6e.44.1798667672809; Wed, 30
+ Dec 2026 13:54:32 -0800 (PST)
+Date: Wed, 30 Dec 2026 21:53:58 +0000
+In-Reply-To: <20250610045321.4030262-2-senozhatsky@chromium.org>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -93,188 +78,169 @@ List-Subscribe: <mailto:linux-pm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20250610045321.4030262-1-senozhatsky@chromium.org> <20250610045321.4030262-2-senozhatsky@chromium.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261230215400.1072169-1-wfelipe@google.com>
+Subject: Re: [PATCHv2 2/2] fuse: use freezable wait in fuse_get_req()
+From: Wilson Felipe Pereira <wfelipe@google.com>
+To: Sergey Senozhatsky <senozhatsky@chromium.org>, Miklos Szeredi <miklos@szeredi.hu>
+Cc: Wilson Felipe Pereira <wfelipe@google.com>, Peter Zijlstra <peterz@infradead.org>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, fuse-devel@lists.linux.dev, 
+	linux-fsdevel@vger.kernel.org, linux-pm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Xuanzhe Yu <xuanzheyu6@gmail.com>
+Hi Sergey, Miklos,
 
-When a target's post-enable callback fails, pwrseq_enable() rolls back
-the unit enable and clears the descriptor's powered_on flag. If the
-rollback also fails, the unit keeps its enable count, but the descriptor
-no longer records its reference. As a result, pwrseq_put() skips cleanup
-and a repeated pwrseq_enable() can take another reference.
+While investigating syzbot warnings, I found one linked to this patch.
 
-The in-tree production providers currently return success from their
-post-enable callbacks. The KUnit test models the double failure.
+Commit 14cbb72d7595 ("fuse: use freezable wait in fuse_get_req()")
+switched fuse_get_req() to wait with TASK_KILLABLE | TASK_FREEZABLE.
+With CONFIG_LOCKDEP=y, freezing a task blocked in fuse_get_req() while
+it holds VFS or FUSE locks (such as sb_writers, directory/inode i_rwsem,
+fuse_inode->mutex, or folio locks) triggers the locks-held warning in
+__set_task_frozen() at kernel/freezer.c:139:
 
-Keep the descriptor's enable reference and save the post-enable error
-when rollback fails. Return that error on a repeated enable request
-until a successful disable releases the reference. Explicit disable and
-descriptor release can then retry cleanup.
+  WARNING: kernel/freezer.c:139 at __set_task_frozen+0x75/0xb0, CPU#1: repro_fuse_free/80
+  CPU: 1 UID: 0 PID: 80 Comm: repro_fuse_free Not tainted 7.4.0-22496-gf69035c81d74 #47 PREEMPT(lazy)
+  RIP: 0010:__set_task_frozen+0x75/0xb0
+  Call Trace:
+   <TASK>
+   task_call_func+0x7d/0x100
+   freeze_task+0x8c/0xf0
+   try_to_freeze_tasks+0xe6/0x2c0
+   freeze_processes+0x4a/0xc0
+   pm_suspend.cold+0x1e1/0x356
+   state_store+0x6c/0xd0
+   kernfs_fop_write_iter+0x160/0x230
+   vfs_write+0x25a/0x590
+   ksys_write+0x79/0xf0
+   do_syscall_64+0x108/0x600
+   </TASK>
 
-Extend the post-enable KUnit case to cover a failed rollback, a
-repeated enable request, and cleanup through disable and put.
+This happens both before FUSE_INIT completes and after initialization
+when fuse_block_alloc() returns true (for_background && fch->blocked, or
+while io_uring queues are not yet ready).
 
-Fixes: 249ebf3f65f8 ("power: sequencing: implement the pwrseq core")
-Signed-off-by: Xuanzhe Yu <xuanzheyu6@gmail.com>
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+Syzbot has already been hitting this upstream, though the reports were
+routed to linux-serial rather than FUSE because on kernels without nbcon
+8250 (commit d3539347022a), printing the WARN_ON_ONCE from inside
+task_call_func() while holding &p->pi_lock triggers a secondary serial
+console lockdep cycle:
+
+- https://syzkaller.appspot.com/bug?extid=622acb507894a48b2ce9
+  Syzbot bisected this report directly to commit 14cbb72d7595 and
+  generated a moderation-only RFC proposing TASK_FREEZABLE_UNSAFE in
+  fuse_get_req() that was never sent to fuse-devel:
+  https://lore.kernel.org/r/53fcf56a-db74-43f3-81be-bd5bac1c0d4f@mail.kernel.org
+- [syzbot] [serial?] possible deadlock in task_call_func
+  https://lore.kernel.org/r/6a77c53d.01d0871a.3a0d52.0079.GAE@google.com
+  (Later auto-obsoleted once nbcon 8250 stopped the secondary serial
+  lockdep splat.)
+
+I was able to create a small reproducer using AI that works reliably.
+
+Would you prefer reverting 14cbb72d7595 or switching to
+TASK_FREEZABLE_UNSAFE? Happy to send a patch.
+
+Thanks,
+wfelipe
+
 ---
+Minimal reproducer (reproduces reliably on mainline with CONFIG_LOCKDEP=y,
+CONFIG_FUSE_FS=y, and CONFIG_PM_DEBUG=y for pm_test):
 
-Testing: Built the affected UML objects with W=1 and ran sparse.
-The post-enable regression test fails with the original code and
-passes with the fix. All 17 power sequencing KUnit tests passed.
+#define _GNU_SOURCE
+#include <fcntl.h>
+#include <signal.h>
+#include <stdio.h>
+#include <string.h>
+#include <sys/mount.h>
+#include <sys/stat.h>
+#include <sys/wait.h>
+#include <unistd.h>
 
-On arm64 under QEMU, all 17 power sequencing KUnit tests also passed
-on mainline f69035c81d74. This patch applies to mainline and
-linux-next. The current pwrseq/for-next branch lacks a comment used
-as context in the first hunk of core.c.
+static void write_file(const char *path, const char *val)
+{
+	int fd = open(path, O_WRONLY);
 
-The static analysis candidates were inconclusive. The diagnosis is
-based on the callback contract and the error handling in the core.
-Codex assisted with review, testing and the additional text.
+	if (fd >= 0) {
+		if (write(fd, val, strlen(val)) < 0)
+			perror(path);
+		close(fd);
+	}
+}
 
- drivers/power/sequencing/core.c         | 23 +++++++++++++++++------
- drivers/power/sequencing/pwrseq-kunit.c | 33 +++++++++++++++++++++++++++++++--
- 2 files changed, 48 insertions(+), 8 deletions(-)
+static void wait_for_wchan(pid_t pid, const char *want)
+{
+	char path[64], buf[128];
 
-diff --git a/drivers/power/sequencing/core.c b/drivers/power/sequencing/core.c
-index a400215..14e34e9 100644
---- a/drivers/power/sequencing/core.c
-+++ b/drivers/power/sequencing/core.c
-@@ -268,8 +268,9 @@ static void pwrseq_device_put(struct pwrseq_device *pwrseq)
-  *                      user cannot break the reference counting for others.
-  * @pwrseq: Reference to the power sequencing device.
-  * @target: Reference to the target this descriptor allows to control.
-- * @powered_on: Power state set by the holder of the descriptor (not necessarily
-- * corresponding to the actual power state of the device).
-+ * @powered_on: Whether this descriptor holds an enable reference.
-+ * @post_enable_error: Error from a failed post-enable callback whose
-+ * rollback also failed.
-  *
-  * Note: The user that requested the descriptor from the provider is
-  * responsible for the serialization of access to it. Concurrent threads must
-@@ -280,6 +281,7 @@ struct pwrseq_desc {
- 	struct pwrseq_device *pwrseq;
- 	struct pwrseq_target *target;
- 	bool powered_on;
-+	int post_enable_error;
- };
- 
- static const struct bus_type pwrseq_bus = {
-@@ -894,6 +896,9 @@ static int pwrseq_unit_disable(struct pwrseq_device *pwrseq,
-  * progress, the function will block until it's done and return 0. If this is
-  * the first request, the device will be powered up.
-  *
-+ * If post-enable and its rollback both fail, a subsequent enable request
-+ * returns the same error until pwrseq_disable() releases the reference.
-+ *
-  * Returns:
-  * 0 on success, negative error number on failure.
-  */
-@@ -906,8 +911,10 @@ int pwrseq_enable(struct pwrseq_desc *desc)
- 
- 	might_sleep();
- 
--	if (!desc || desc->powered_on)
-+	if (!desc)
- 		return 0;
-+	if (desc->powered_on)
-+		return desc->post_enable_error;
- 
- 	pwrseq = desc->pwrseq;
- 	target = desc->target;
-@@ -929,8 +936,10 @@ int pwrseq_enable(struct pwrseq_desc *desc)
- 		ret = target->post_enable(pwrseq);
- 		if (ret) {
- 			scoped_guard(mutex, &pwrseq->state_lock) {
--				pwrseq_unit_disable(pwrseq, unit);
--				desc->powered_on = false;
-+				if (pwrseq_unit_disable(pwrseq, unit))
-+					desc->post_enable_error = ret;
-+				else
-+					desc->powered_on = false;
- 			}
- 		}
- 	}
-@@ -973,8 +982,10 @@ int pwrseq_disable(struct pwrseq_desc *desc)
- 	guard(mutex)(&pwrseq->state_lock);
- 
- 	ret = pwrseq_unit_disable(pwrseq, unit);
--	if (!ret)
-+	if (!ret) {
- 		desc->powered_on = false;
-+		desc->post_enable_error = 0;
-+	}
- 
- 	return ret;
- }
-diff --git a/drivers/power/sequencing/pwrseq-kunit.c b/drivers/power/sequencing/pwrseq-kunit.c
-index c2899f3..14f6bdd 100644
---- a/drivers/power/sequencing/pwrseq-kunit.c
-+++ b/drivers/power/sequencing/pwrseq-kunit.c
-@@ -81,6 +81,7 @@ struct pwrseq_test_ctx {
- 	int post_enable_calls;
- 	bool enable_error_a;
- 	bool enable_error_b;
-+	bool disable_error_a;
- 	bool post_enable_error;
- };
- 
-@@ -123,6 +124,9 @@ static int pwrseq_test_disable_a(struct pwrseq_device *pwrseq)
- {
- 	struct pwrseq_test_ctx *ctx = pwrseq_device_get_drvdata(pwrseq);
- 
-+	if (ctx->disable_error_a)
-+		return -EBUSY;
-+
- 	ctx->disable_count_a++;
- 
- 	return 0;
-@@ -841,8 +845,8 @@ static void pwrseq_enable_rollback_on_top_failure(struct kunit *test)
- /*
-  * Test target->post_enable() on both the success and failure paths: it must
-  * run exactly once per pwrseq_enable() call that actually powers the target
-- * unit on, and a failing post_enable() must roll the unit back and clear
-- * powered_on so a subsequent pwrseq_enable() is called again.
-+ * unit on. Verify that a failed post_enable() either rolls back the unit
-+ * or retains the enable reference for cleanup.
-  */
- static void pwrseq_enable_post_enable(struct kunit *test)
- {
-@@ -918,6 +922,31 @@ static void pwrseq_enable_post_enable(struct kunit *test)
- 	ret = pwrseq_enable(desc);
- 	KUNIT_EXPECT_EQ(test, ret, -EIO);
- 	KUNIT_EXPECT_EQ(test, ctx->enable_count_a, 3);
-+
-+	/* A failed rollback leaves the enable reference with the descriptor. */
-+	ctx->disable_error_a = true;
-+	KUNIT_EXPECT_EQ(test, pwrseq_enable(desc), -EIO);
-+
-+	/* Enable must preserve the failure until the reference is released. */
-+	ctx->post_enable_error = false;
-+	KUNIT_EXPECT_EQ(test, pwrseq_enable(desc), -EIO);
-+	KUNIT_EXPECT_EQ(test, ctx->enable_count_a, 4);
-+	KUNIT_EXPECT_EQ(test, ctx->post_enable_calls, 4);
-+	KUNIT_EXPECT_EQ(test, pwrseq_disable(desc), -EBUSY);
-+
-+	ctx->disable_error_a = false;
-+	KUNIT_ASSERT_EQ(test, pwrseq_disable(desc), 0);
-+	KUNIT_ASSERT_EQ(test, pwrseq_enable(desc), 0);
-+	KUNIT_EXPECT_EQ(test, ctx->post_enable_calls, 5);
-+	KUNIT_ASSERT_EQ(test, pwrseq_disable(desc), 0);
-+
-+	/* Releasing the descriptor also retries a failed rollback. */
-+	ctx->post_enable_error = true;
-+	ctx->disable_error_a = true;
-+	KUNIT_EXPECT_EQ(test, pwrseq_enable(desc), -EIO);
-+	ctx->disable_error_a = false;
-+	kunit_release_action(test, pwrseq_put_wrapper, desc);
-+	KUNIT_EXPECT_EQ(test, ctx->disable_count_a, 6);
- }
- 
- /*
+	snprintf(path, sizeof(path), "/proc/%d/wchan", pid);
+	for (int i = 0; i < 100; i++) {
+		int fd = open(path, O_RDONLY);
 
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
--- 
-2.54.0
+		if (fd >= 0) {
+			ssize_t n = read(fd, buf, sizeof(buf) - 1);
 
+			close(fd);
+			if (n > 0) {
+				buf[n] = '\0';
+				if (strstr(buf, want))
+					return;
+			}
+		}
+		usleep(50000);
+	}
+}
+
+int main(void)
+{
+	const char *mnt = "/tmp/fuse_mnt";
+	char opts[128];
+	int fuse_fd;
+	pid_t pid;
+
+	mkdir("/tmp", 0755);
+	mkdir(mnt, 0755);
+	fuse_fd = open("/dev/fuse", O_RDWR);
+	if (fuse_fd < 0) {
+		perror("open /dev/fuse");
+		return 1;
+	}
+
+	snprintf(opts, sizeof(opts),
+		 "fd=%d,rootmode=040000,user_id=0,group_id=0", fuse_fd);
+	if (mount("fuse", mnt, "fuse", 0, opts) < 0) {
+		perror("mount fuse");
+		close(fuse_fd);
+		return 1;
+	}
+
+	pid = fork();
+	if (pid < 0) {
+		perror("fork");
+		close(fuse_fd);
+		umount2(mnt, MNT_DETACH);
+		return 1;
+	}
+	if (pid == 0) {
+		/* Blocks in fuse_get_req() holding sb_writers and i_rwsem */
+		int fd = open("/tmp/fuse_mnt/file0", O_RDWR | O_CREAT, 0600);
+
+		if (fd >= 0)
+			close(fd);
+		_exit(0);
+	}
+
+	wait_for_wchan(pid, "fuse_get_req");
+	write_file("/sys/power/pm_freeze_timeout", "2000\n");
+	write_file("/sys/power/pm_test", "freezer\n");
+	write_file("/sys/power/state", "freeze\n");
+
+	kill(pid, SIGKILL);
+	waitpid(pid, NULL, 0);
+	close(fuse_fd);
+	umount2(mnt, MNT_DETACH);
+	return 0;
+}
