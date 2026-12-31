@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798683357;
-	b=UxkbHFyzj1kOBKUWCbywq8lHKO2FYvX6a05Vc+KqtMqRRR7GcJYHp3KPD0omW1qodYDj
-	 cdKTM3ctWXQm0uRY88buNuZ4ir5h11TroDyIJy2bfsWDFTs1Q2H/98CZ0QO55aHN3vKOg
-	 oWpl9SPYTWjA/lWpZxaTW+lBNb1toUAIVK/iJSoLLE2YIyngAvKfNahQFiCHiAsr4Vzl7
-	 nlGmI0iRGvlStOONginCUvwTvV8mjo2pOVwWPxFQWiwP17125YeJ4k4NVzAs1dhezwHCW
-	 QiwgQ+vNJrrsJtFQ4469c+jV70qeexAxDlhp7Qmms+THB6sgJFmR5c0Iwufs/Gx2ucw==
+	t=1798683359;
+	b=Zaxb5PuoL80xtR+D2k0gBAeRpu6kqycGya60tBE+M4yO1G+2Tpqtc8+wi6EuJTdAYzne
+	 MT96s12/2ROgT4JFOO269SSvqRoka7N/hzvIlNc7EdUQYU46YSBa4MNOD/s9l2WqHx+8T
+	 Zv83nUQRU6Y2FzsOwYpEvmQzoyIJVSl2vThaVoQ4TMGkf6A7lH9wryF+cwXvTwaW+CKth
+	 krjgfpGbHUc0qGcXQGSNa8nDo+NfiUqguBfYhBakPYJdk0eekJ/Nv9Oi8fQBiMWWLWz1V
+	 nUlUNwgfnnAVzARb6TDTHb82/F1WTaAfsyn7u61Uisu489P2vfxSfpfzokzAebAlyZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798683357;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798683359;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=FyzsXXb8CnsJW9DxVdlQ1qIjMiTzA4+af7RgT420+iY=;
-	b=39ub3P1T5q5sK47TK1j5ZgdPZycIO3PMnEpXlHXsVAa6ATB5Jfaviee6dHvFwBU718F/
-	 aan3DALwDBnJ737ifV8KqfOADUs3YD+A6BsQW8V6adVScnRLPNgDIPpj94jqlawj0kwzc
-	 YP4nZRvZLGrQW2DjkNnlJyviZjLLvOLDcotxBOZVuXGoYSuRHgdc02cM2Unqo5KcXzznD
-	 YLFdJ0VzPQL3g9CCUDdL+SozKDmrgH2Y5MhmjV3WSPK1+CiXZV18zhj4xe58mqYJneKqR
-	 WrtMuIewJmxhjKov7u3ehj0ByJEMzhZjWpepVfzmWA9q1+kX3DdSzelfsxegv/LpjIQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=o6fC23j9nu3jYiz/uQiY8a6Mqa6PC0hPozQLdOiRcxk=;
+	b=S6J/xVdtI6+WTBdFMGAcdebli1wP3yXEBp1lUoQLXQJEEJwTnHroxXcQ0SknXFAksCXJ
+	 AAyc8IkVfI00sX5JalLKZLSVHTp//ZmZ0UTFPdv9QlwYCmH3ICz0a+Ec9aRCZ6VABNbQa
+	 WgvIC4wMem1+VXdt152FNU37lB4/StkAxqLZpY6k5WFDXyLOj498KDauCj85aS6gqejwn
+	 i5Tm7mKvJhzowry1PdtJrrNosyyndK79Aqvox1p3QmuL+wozcHM3/x4w9J6IEK0lHzNcU
+	 QfcqoF/fNkyBK+AhgYsvO5x43FCBgrr5wkojYEu70qrwqO5PCwxLnwRa9C3HAlx0VZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O7T03W6b;
-	arc=none smtp.remote-ip=209.85.160.174
-Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="SOXsOI/L";
+	arc=none smtp.remote-ip=209.85.160.171
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F5B6606A31F
-	for <linux-pm@vger.kernel.org>; Thu, 31 Dec 2026 02:15:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F5B6606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DEE8606A686
+	for <linux-pm@vger.kernel.org>; Thu, 31 Dec 2026 02:15:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DEE8606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O7T03W6b
-Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-56078cd1033so115845091cf.3
-        for <linux-pm@vger.kernel.org>; Wed, 30 Dec 2026 18:15:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SOXsOI/L
+Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-5608ce4f308so81112131cf.3
+        for <linux-pm@vger.kernel.org>; Wed, 30 Dec 2026 18:15:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798683356; x=1799288156; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FyzsXXb8CnsJW9DxVdlQ1qIjMiTzA4+af7RgT420+iY=;
-        b=O7T03W6bU8DRZ3ZrJhyv+cQdObwgskj/JEUKWiTZvFUMnYG09jd/yXAnieJwTl+7sp
-         KqLhuRuzj/0UFKVEZJ32WlZfNiLUpe8wrdByvt4XI+z6BEhXH9u+HZqVClifQwKrT5eA
-         t8c9UnwV7H3Xphw2iRlAjb4Asa90bc8tgjom37JsR+tp2/TwEr4Cx6MSgWKHC4sZwVWb
-         4jWtcD4gPxTXep2c967iaAR+4l1U8mqJUuMDBAotaevutvPRke/UtRAWbOWhln56HQYT
-         TWJlwc4n23lxLbJMl8dbw9hCuJB7MApaCUwpAv3CDW2Mi6tue9I3AMk4cJg+dGa6deFU
-         NGIg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798683356; x=1799288156;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798683358; x=1799288158; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FyzsXXb8CnsJW9DxVdlQ1qIjMiTzA4+af7RgT420+iY=;
-        b=2z4DSXDoqcLsN6QE3/fAfpR5wGctUhYlBKMrKATjLxE03zd9pGD8K4pPCKWglQ5zoO
-         0TvINncyDSovqL/EQWKUm+nTCgCYVjCntyvsAymhPQ3SNv9VAj3BWiT/5hxh8l3BVAnp
-         bO+e5eS1Q3CLg/ZZCQZabw12qFzqihjbLhtGRLQN+srATNQowdtpfMhtP8uhymFELijG
-         fEvnmmLsNw0aucDUUc8eXaQzwILD1ahg/CI5jrBhrUU0mLHBRtbHW2iA2+HdqNAnL7D0
-         Z8gkTz+zFuYYygZ1FWSB1p6psCT2ER1tGqQ7uvimnKFtKlGz42tILJh77k2i+YkkGC6T
-         rDmA==
-X-Forwarded-Encrypted: i=1; AL+hErFERMxRrCFXgvPfC6iX/ldFnCpKUndPeiOFNetTHVgci3niRD62xYE2l+ivt3IwTcnelP215MXmmA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGGAD2dupMnbNXE+X0NxttkajPMXvzxabQyRUQqaIlwnRheUuse
-	SMc+U6PxgT/wOLc/wNDA4k37oIwCCY2Fn1QOkn7HbShnWpgmy4e36Z+j
-X-Gm-Gg: AZFdTZeEXUYt1/34ImxDAZe5a5NK60sYK3IM8txVHlEnk6ly1YkAN2hgI9qwlmq6N+I
-	BSGiVmd5zxG51JlWLYq0uE6yNKofx8WLGAobVGcfCcmzf1f5lZ3pfqX4EaltBUUkW80zQCSpJHD
-	RTRrzjvfmvTymMqTbNHvoPN1FEabZ/97/U4PPSMH3HDGNRAunwczBQ1D6iuEUDD3Mw2CmER+4qo
-	Eaj+kYNoGoxsH3rb8+lZLqXLdN7JIARWOP1SUb1vxxWDeI9Rvcruddike+2eUyyP3ywYFL4NB8l
-	Abi5vmJCVmI0OvYUrCpYzSfJW75Boo5/AFbUCGXyGQaUgPDLfJFWE5urGAx7fZGBMBC06oU6DWj
-	XgSAAGQzqGBI4Z6fUfDSF9dmkYG/hO6brBfB6L/2Ygyxjnshgfd5AT8+WlLGVPxVuUROexn0198
-	7Tvxu9zppyCDAR78ns3/oBvSva27MyyJcaPxEfjBZ1mYOgd6tk9N2JWQW1uGUzgQUUPobootGBu
-	a7juiilj8/kkKA3chZbS86uqqD9s8XpF6cUppHH5AuclvwJ1vGe1GAOjFZAQPjruhjflbwh33Lj
-	cUQuT5UBaCImEZJO5sCbFMsdGgZrl810UaOSdy/AvuxZFw5t8wHP5keHWMWnaRxjeKItItB2h7l
-	JYPEmBPgbgxdhESLMcrNjAiqAoZvRZiiCqXKm4v5y7WuRf0TREhRqUXHdw34w
-X-Received: by 2002:a05:622a:14d0:b0:535:266e:f121 with SMTP id d75a77b69052e-5608f3bce3fmr512128451cf.1.1798683356583;
-        Wed, 30 Dec 2026 18:15:56 -0800 (PST)
+        bh=o6fC23j9nu3jYiz/uQiY8a6Mqa6PC0hPozQLdOiRcxk=;
+        b=SOXsOI/Ly4TODDQ4YZRaBaAWd3qi7uYFn3uNimGtU0ZE8cfW/Hm9Lsty2tgsoX/7WR
+         azKsUpqs2sRsNmCrjteaV8i601ccfKXrrXyxfJF8+sm7TtAZ8qn14Hc1wAIFsr7uVIg3
+         RMZPgOCj9V8WtnYo/PRdvaKWb8ayUOPc2+5qvgnOsZGW5hDo3cCGggGbzzmFNxCPIpYJ
+         Rc+iosxKqm4uLEIz/BIz/MlZq+eD3kuCMlgKJe6Q+jADaJjq/MaHrs97N8qDneV/KkYY
+         Ja8wdHV5lz+0Se28pdPuczzojVZ99pPjEbgCXbvYndLzaUQgjaUlzZ9t3ceqKpgmbtkZ
+         RNJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798683358; x=1799288158;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=o6fC23j9nu3jYiz/uQiY8a6Mqa6PC0hPozQLdOiRcxk=;
+        b=ZG8yclId4zMaDQt59HaNMl1rjnGS1dvZGDhc34RS3u18VSieLO2U3Sj71TG3xJF2nE
+         THYjhJYQ0ZyFVaNIaWedV10C4On2CqNqT6lkyLS7ISk7/9uKRNJT1CoE2pkSFGQ7eCtn
+         aEA4bFofchW8wt7STYFpjnmKXXVFucFQn4SgSfgeuaI7YQJ/VyZYNWwr+6Ak8yaXc7wq
+         dQdhwuPt6RbVcyb3h3hWJkjvyOL2yxmymWj/qmv/hLKzvK4wqrxRKjz4BFrRUZJpsK4W
+         3VTs96clF8QO+6mzDu0uQc/2nzAV2moEouO6toOP34U7ux1sXSZcgyAir0PAfAlhCTZX
+         oxpw==
+X-Forwarded-Encrypted: i=1; AL+hErESkW/gBCG4sV/GaHfqd8OBnl8ujjN3NZwGfCl+7kx1PM692eGUAy3kDQWERQkbXYIC1I57/6LA1Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGYPu40Dm2qUqjDHSbaKD0vD01r6K1mxu5N4BdvCVtXfxXogGE4
+	OfWakZ6I4wizBqNWHJM3wPvhXPYYxhR3NAfQQzF3VPkbq2h87RadEyJ7
+X-Gm-Gg: AZFdTZetjZO4CF35WFRn4VObBbfBdUBPSsMiXEKl07W0R0RfxqogbLcDGcZ3WJx/wbL
+	8JzDpvO5MbHsqd3yGsFE5fa5nnLY69LWmbZa8RNxmw+ihKsNDwGtkGNjfZQIoyHnC68etUIqTOb
+	Yhvuxad8hwDLhMJVbkgJYwHXgKXaZFUtWPM3QZj0zL4MdT8nzoQZ0G41dnZlcpkGCJlVnIR8044
+	o0p4Uhkm8Y0uPYeQtnjuyMEO8YdNWX2xUFr6FhP8oHAVmI+BBgKqN5vDt+nPc4X/OPD8LU1jlAZ
+	OpuwnPq5oIVuX/fKDk2pfsK9utw8iDwl46KBViTYKajpjWwFtYPY5dfbDWAH1vZmiGFa/lmJNID
+	IE8uFsIfQWEbsj9RPCZZnkrC0hcigTkzR5o1zX2hrQJ2DYMSfA2UYzoguSco7LffWyYanzTksSn
+	702RX3Xqb1/sDVnmkrR2QYuDecjrqOzDRRfPKhaU16KPobFvyMnEwSAS6u/G4v/zScQRqgFmEUM
+	99/d9aJ4sOVknNCgLeQRDjWbCXoKTReQ1XFsBSGVdHPpwvLx8srSEaGd1DL+H/ZV0i1+kzD4A0o
+	j8/V9wXYJQtu+oxzMBho4XSd7F3FBjJacIqVV7PEEL3zPGqYpjCOoHUtjCdJ47x6tkpoW6MAsdH
+	U/b/P9gUyc9FJHfDLaFURltwuWed8L0G3LLBm1mML6KOJsJS3egaLYE1YsEKj
+X-Received: by 2002:ac8:5d09:0:b0:560:7d48:a58b with SMTP id d75a77b69052e-5608f3d4bd3mr508545851cf.4.1798683358191;
+        Wed, 30 Dec 2026 18:15:58 -0800 (PST)
 Received: from cachyos-mpg-x870e ([142.188.21.115])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5609110ba1esm208872751cf.26.2026.12.30.18.15.55
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5609110ba1esm208872751cf.26.2026.12.30.18.15.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 18:15:56 -0800 (PST)
+        Wed, 30 Dec 2026 18:15:57 -0800 (PST)
 From: Trijal Saha <trijalsaha2012@gmail.com>
 To: brgl@kernel.org
 Cc: krzk@kernel.org,
@@ -97,10 +98,12 @@ Cc: krzk@kernel.org,
 	linux-clk@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/4] power: sequencing: Add the Samsung Exynos Modems 5300 and 5400
-Date: Wed, 30 Dec 2026 21:15:46 -0500
-Message-ID: <20261231021553.365721-1-trijalsaha2012@gmail.com>
+Subject: [PATCH 1/4] dt-bindings: clock: Describe the Samsung S5910 clock buffer
+Date: Wed, 30 Dec 2026 21:15:47 -0500
+Message-ID: <20261231021553.365721-2-trijalsaha2012@gmail.com>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261231021553.365721-1-trijalsaha2012@gmail.com>
+References: <20261231021553.365721-1-trijalsaha2012@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -112,38 +115,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds a power sequencing driver for the Samsung Exynos Modems
-5300 and 5400, which are PCIe devices in phones with Google Tensor SoCs.
-It turns the modem on before the PCIe link is trained and provides its
-two resets.
+The S5910 buffers the reference clock of the Exynos modem, and draws
+power from the battery even when the modem is off. Describe it, so that
+the host can put it into low power mode at shutdown and take it out of
+this mode before the modem starts.
 
-It builds on its own. The clock buffer of the modem is on the SPMI bus
-from [1].
-
-Testing: Pixel 8 with a Modem 5300 and Pixel 9 Pro XL with a Modem 5400,
-on Linux 7.4.
-
-[1] https://lore.kernel.org/all/20261231021325.365078-1-trijalsaha2012@gmail.com/
-
-Trijal Saha (4):
-  dt-bindings: clock: Describe the Samsung S5910 clock buffer
-  dt-bindings: power: Describe the Exynos modem PMU
-  power: sequencing: Add support for the Exynos Modems 5300 and 5400
-  MAINTAINERS: Add an entry for the Exynos modem power sequencing driver
-
- .../bindings/clock/samsung,s5910.yaml         |  45 ++
- .../bindings/power/samsung,s5300-pmu.yaml     | 119 ++++
- MAINTAINERS                                   |  10 +
- drivers/power/sequencing/Kconfig              |  19 +
- drivers/power/sequencing/Makefile             |   1 +
- .../power/sequencing/pwrseq-samsung-s5300.c   | 523 ++++++++++++++++++
- 6 files changed, 717 insertions(+)
+Co-developed-by: Luka Gejak <luka.gejak@linux.dev>
+Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
+Signed-off-by: Trijal Saha <trijalsaha2012@gmail.com>
+---
+ .../bindings/clock/samsung,s5910.yaml         | 45 +++++++++++++++++++
+ 1 file changed, 45 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/clock/samsung,s5910.yaml
- create mode 100644 Documentation/devicetree/bindings/power/samsung,s5300-pmu.yaml
- create mode 100644 drivers/power/sequencing/pwrseq-samsung-s5300.c
 
-
-base-commit: 82b2a2eebcde98efd5791b269cb9b037b57da4f9
+diff --git a/Documentation/devicetree/bindings/clock/samsung,s5910.yaml b/Documentation/devicetree/bindings/clock/samsung,s5910.yaml
+new file mode 100644
+index 000000000000..48ecea5c54eb
+--- /dev/null
++++ b/Documentation/devicetree/bindings/clock/samsung,s5910.yaml
+@@ -0,0 +1,45 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/clock/samsung,s5910.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Samsung S5910 clock buffer
++
++maintainers:
++  - Luka Gejak <luka.gejak@linux.dev>
++  - Trijal Saha <trijalsaha2012@gmail.com>
++
++description:
++  The S5910 is an SPMI device that buffers the reference clock of a Samsung
++  Exynos modem. The host configures the buffer while the modem is in reset. It
++  puts the buffer of a modem 5300 or 5400 into a low power mode at shutdown, and
++  that of a modem 5400 has to leave this mode before the resets of the modem
++  are released.
++
++properties:
++  compatible:
++    const: samsung,s5910
++
++  reg:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/spmi/spmi.h>
++
++    spmi {
++        #address-cells = <2>;
++        #size-cells = <0>;
++
++        clock-buffer@5 {
++            compatible = "samsung,s5910";
++            reg = <5 SPMI_USID>;
++        };
++    };
 -- 
 2.98.0
 
