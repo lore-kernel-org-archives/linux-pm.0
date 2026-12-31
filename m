@@ -1,79 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798751933;
-	b=u4XdNMN3D4b9yl/OOhYFfvfIiJOvcNG+mqU9QKTY+bIZSO3k8zEcQJEZNChEyv8YTDwO
-	 kcckflmXg0QQkcbFmLR2wOeo6KEgKsszo/9pQlD5Cz90TDlYh64v/44dMSjT3MFuEFEee
-	 eVLdL3ECLjH/4M+AtTDAvl44dA31JqjZFNHqZsmjlEKhmeliA0NKVqoxI3nYnksYkJUhc
-	 kRQPAs6UYfkfXy/4u+ty4Z2BoHkfYq9s8M/duJXAD5mmGwuXxKtaH2CnDDFJ2XZceZ0mL
-	 CNKhZyNUYu9UUhruC0omtuQFPJ48+nXAbs9QV5kuMNk8SodwpDHty6bbpbQQ3LhWdkg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798751933;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+bqrpi11WbLQmjezNP7Bs6UJi41bMggAx3/24gEsBxI=;
-	b=pEx0Zd34Z8sz03vMUlNd1Zn0A8y4KRqNMqipsM8zSeQghqJr/x2JCu/slkcTL8jD6Ibo
-	 C3v/+VnPY48P7dahiO/PJM0Op94nBsfAq3jEDlsAx4f99lHYELg4d16yKyvq6cYR5WmF6
-	 dj7HqDNgxBo90Wzt/ZRzOXr4NdgDeIfSXBygjvQIfZctqacreU6RZJgeNpYAzwGORYAqb
-	 Otf460gXeMv+8GqN+DHwkL5y2UoPpkM6O2YbqkbIhx5JjtxhtWG+9RMINIVKkKiAz60Bl
-	 3pn43jLP3TmnbwobYjHoAtNq7q64F42Y+cSSnjWQhwUO0/L1C+/2jAsq3+hIlCmDLKQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VNoXbbi2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC4B606A31F;
-	Thu, 31 Dec 2026 21:18:53 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VNoXbbi2
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798751933;
-	b=2X2Tqc6+He5QTRwVvAekOSmtCK++Phrtk14BWbpXvwBqg2AZoEKab+HSTIZdjqIW062M
-	 rCkS/T2XXq8h/mGigoIES0YpQ1qcKKUqAYmaEWDJGzQ/foJoFI4geBi1WIGGCefciJem0
-	 GmnhDLr6bdEU1pMCxQ2mGRK7DseITQb4IfakOpAQQ4LYTQZvoSNbfUS9hkbv80In0WmK5
-	 U40IN4Uiw4F2Su25DayfbPYb/6VxqPt8p1r3GekvZu65nUtd4Fc5MZIgOnQEFnvRItkBq
-	 809HnHwg43JLlo2SY2yekTgARERGaIzV3VOEJTsR3KeqFdTf6gErH1lYkyF5Yzxrlxw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798751933;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+bqrpi11WbLQmjezNP7Bs6UJi41bMggAx3/24gEsBxI=;
-	b=w5ieqrD0Tisv2q2gEmfm0Yw7qSImhtkGUVTThMb8Nv7I5Y8LxiROnrJCUjPGdwlLYD0H
-	 iqD56b2LByxhu93kk0QG5H1All9evh6PrHrL+ng+AVFc4KsPWwdb3vnzVlrjCuIkDFEYk
-	 /nnmxb7PAvEIwEQnVca64holLfB9Y4JcMHGYn6Q4rkw/CSASFwyrv++OJ0sOvJgXM2yKf
-	 F/sdI4wj/AdKDdPd31/Qmr6AwVkY2rAbPbn3vCRbNOVxpZTGuxkkeg/J6QVQidrS5fnpY
-	 MpFIqy8kp42tCwCdLZYh7QJSaK+s3IERezKtSgyBjtKRFy5LbEZ6Ov9D7aKbL7sZRuw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798752796;
+	b=5LIvcbj/BbpjH+cSmheKPKBWUjhiFKwfw814Wje+ltL4tOMXkWMKyIOj78RXSNAJjdrM
+	 Pi5b1RuRNbi/0Lg5JL1i8RiHb+2A0qEUoIkwnXHJyKEO5LfBG1ZsOdcKdTVKJe+72S2f8
+	 BfiFp7DDzo4xgw1FbYWpZ9MGW8Th3oHJvNE5U3HvnKOgVkpIIAar5Xjfbac5RFIzOvb5P
+	 4SdqdlH2aBdxQECXqCEWiHy3DI05HnfUCpJOxiJ8n3ZovpCXT2w3wNrJ2SJmFJ3XYVTQK
+	 9q7XU6iIGwX67GGZxMuCl0a5WBJKAS/n+ryQg3hHfUxvo9y9Gr5Sw8LQlb7qnCq2HvA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798752796;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=t6SSpUjhg9YnZtf1+w46blRW/0VC0HRfBMW6/3hlxgw=;
+	b=CU6+ehuZuekXoev21RU3Xr+nyATdsYQE++XmHdYXtt1qeTSacc5kv5n0KB2QAmN6tntN
+	 dkY2sNvKlAb9+vJEpjLcANH+sy3PTKu23Cgw5C64bEXzVU51x22y7sphkgdOh9D/HLKeD
+	 v0zE4CYiqVazigaQqANhj12a+s2Aj1DclZYcCucOowCLHyHwZbrPJHs1nxzEzXuwx0ouH
+	 uvY4rrjHbpNOsiUOncxgYWPuwm5HwcHFTgOeSchkkjMlTDjexSYxFsuNNBOhy/WVSjMef
+	 JG5oiASqTSLaj+dhiWsgmkhYR4muKDNcmtliDd9aZmj2AH9xTf7NRwxOnjdjrQc749g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TF55w0pP;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 562881F000CA;
-	Thu, 31 Dec 2026 21:18:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798751933;
-	bh=+bqrpi11WbLQmjezNP7Bs6UJi41bMggAx3/24gEsBxI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=VNoXbbi23XXp7MY3p6YHcAIWyBbXUbcX+qV8yJK0RHPiwyVWcayPyeCDLvIESpxPO
-	 AkwkX8IvUrYm5i19qPJ8unI+Rx3HYHrFtqCdtxUGXgTtX7kZLcsdwpOtmF1auQKp5X
-	 1RYSL8tESRWKcS92BkdDbcbQIzqrl7v2PT6by0ezfZvRX0+A1ya6HoxbSmBY7is8wR
-	 H2LA/lhE3V0h2Z+CzbhM093+XwVNE+f9GjpMV8fQ5sUoGNX81PwlQJdb7T75Z/naaw
-	 GW9z/EBRPmVhtdFuANry/tqU2vwcSS4V7a1XTgmE+prVFLZg+rSiUUd4tvXDZieZZu
-	 FpSkTRVG4oH0A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 89A5654EEA;
-	Thu, 31 Dec 2026 21:18:51 +0000 (UTC)
-From: Hugo Sales via B4 Relay <devnull+hugo.hsal.es@kernel.org>
-Date: Thu, 31 Dec 2026 21:18:51 +0000
-Subject: [PATCH] PCI: pciehp: Don't add devices while the port is being
- suspended
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54D05606A684
+	for <linux-pm@vger.kernel.org>; Thu, 31 Dec 2026 21:33:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54D05606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TF55w0pP
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd8156d20cso9990115e9.1
+        for <linux-pm@vger.kernel.org>; Thu, 31 Dec 2026 13:33:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798752795; x=1799357595; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=t6SSpUjhg9YnZtf1+w46blRW/0VC0HRfBMW6/3hlxgw=;
+        b=TF55w0pPS5/vUafTbzSwlQNcjojUvvjhXUWsvCSmf38deHRjl2hZ0WZSdEMaWLjnXd
+         rH47e9AlPqvEIA+DqP+WAOofHnxgdwOKXxiUjE3XMz4Vw4xnl8ewZMk6oEIH+fCNw+Lg
+         BcNEBh1dxQH1IQpFE0xk8DgAEdnhS1mcfQ9/zA5/hjgATBYfbF3+r8ci+EKoq63aPJ0f
+         8uCLOQSmDh58hqIKbDH9wVnDWUKTDY4QGQOw13PryXBPkqIpqPXX1l4+KIO5RhbaE2Ct
+         eSWexRehqqha9r4jvX2AgEmK4kSi2wGIcJJI25SYF+abS5JfBYGRS+VfOQZszIEnOJbY
+         katg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798752795; x=1799357595;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=t6SSpUjhg9YnZtf1+w46blRW/0VC0HRfBMW6/3hlxgw=;
+        b=FPzfq7sk08btknhcGjm7ZLYXrxBq2aBh8I0/hIWn45L/x2CN1X4RalVL4UBxKdFVEF
+         ICpsP9cQ+0zSH6CmW+oJotFpoIn3VNrZPWqBhS336jKbWbeGrnxD4/1LO5FSBGxRa1IU
+         1Ekkd41xUQxN/I9jkLmpOEjNE2PuPZr3qRucuPYeHhYl3L9B5HcIEJM3h4yGiLCwytjC
+         FOxoRykFkxttVVPV38xxRVFp9TzIOrpNl1+R2zGmMlhoS4wymy0zE4gzhmpTpK0Ku9Bd
+         t/VIbb2cQx2WEJzW9gRVHh+XSn4o9R8M3573QxJTPRL128nHGBBYEWwFFDme3btl9jcl
+         junA==
+X-Forwarded-Encrypted: i=1; AL+hErGFnBWnIDTP0OODsjTA9DuEkeqAysPkrZWX7sksFG7qjin2qzI3wxzhrQRmwjCcbBbWxM//N4UgDg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH/KtPJdK5C2crGhzxib8vKxz3Z9k2pHNj7XQX+j1spsqD9MRmQ
+	qFlvIFP2mqn3sS6nyfFQhr2UEt8q6ZuTowuR2fqErafsQm7m8vq+CHvA
+X-Gm-Gg: AZFdTZe3LF05dQSeOyqNMnL+Y656o7AEulvf4yfgRFAh0FzVP1S9uLeh20AwCEn1qHB
+	RC2YPLmktp17hNl7pEs6ENZLqbBAi0y2HOvCPOQVdALj8X+PWRUUEfEO0eV6q7uuOqhppo8tCf+
+	5ao4wPKsYtQyT+VGkSzOCUe1vB477B+IpXUk70MVzj0/274MK7VfVKP5+ZuIiBICOAqe7FVqP0l
+	59gOfqeOqazbH0fnGysZGCZQ8EWePeyc+rHGtL7DBp4GESQ/+/3NsLxj8WIdhixBVT72PpNProM
+	MLbqmjSbmhn5SdQeA2GntKTtFrnjhB3tr7inXCi13whPKQImvBDNKAKQq8lOHNFTlu2BvBtFjmU
+	5GG/SBKyaVzmckHbglZxyyQWg+3rxg3cFCon11XYa3Evdn+foaMscrJCBqLRP4YYckhtEk5BDPX
+	giUypPVeDIQ2KR2RUo+Qo7WFuvoJrhp0c+HoZ6Xn2WFT1nFBFolW+Kx2wvKk/GlOkPH4whj5Wrj
+	vKD007j5DUQKmYM7rQLuDyCwdtNVOndTFEN1LstTnuh3RFONrvOxuBV4y7d66TpYXiPQBxoJvqy
+	56sKirJPPedvsNcyhv6OI5xRx700qYMkVsiHnugZ1FijbFqeTzrBCoo76FsDzG4V5BSnO0alWuA
+	=
+X-Received: by 2002:a05:600c:8b74:b0:4bc:3a46:f6f2 with SMTP id 5b1f17b1804b1-4bdcf88f4ccmr476441855e9.1.1798752794483;
+        Thu, 31 Dec 2026 13:33:14 -0800 (PST)
+Received: from scheduler.schedules ([85.100.64.81])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2a5171sm1187939585e9.2.2026.12.31.13.33.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 13:33:14 -0800 (PST)
+Date: Fri, 1 Jan 2027 00:33:09 +0300
+From: Kayra Cizmeci <kayracizmeci@gmail.com>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Vincent Guittot <vincent.guittot@linaro.org>, mingo@redhat.com, 
+	peterz@infradead.org, juri.lelli@redhat.com, dietmar.eggemann@arm.com, 
+	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, 
+	kprateek.nayak@amd.com, linux-kernel@vger.kernel.org, lukasz.luba@arm.com, 
+	rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org, void@manifault.com, 
+	arighi@nvidia.com, changwoo@igalia.com, sched-ext@lists.linux.dev, 
+	qyousef@layalina.io, christian.loehle@arm.com, pierre.gondois@arm.com, 
+	sshegde@linux.ibm.com, tim.c.chen@linux.intel.com, elif.topuz@arm.com, 
+	qiliang.yuan@linux.dev
+Subject: Re: [PATCH 11/20 v4] sched/fair: Add push task mechanism for fair
+Message-ID: <azayLaKWcRtLXs_N@scheduler.schedules>
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
+ <20261211141119.1442608-12-vincent.guittot@linaro.org>
+ <20261228110012.7959bf81@pumpkin>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -83,350 +106,91 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-pciehp-no-hotadd-in-suspend-v1-1-f177211a5855@hsal.es>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQrCMAwA0F8ZORuwVTrwV8RD16Q2HtrSbEMY+
- /d1enyXt4FyE1Z4DBs0XkWl5A5zGSAkn9+MQt1gr9YZezNYg3CqmAumMnsilIy6aOVMOLopjtZ
- 58vEOfaiNo3x/+/P1ty7Th8N8lrDvB3LDG+9/AAAA
-X-Change-ID: 20261231-pciehp-no-hotadd-in-suspend-76bf726adaf4
-To: Bjorn Helgaas <bhelgaas@google.com>, Lukas Wunner <lukas@wunner.de>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, 
- Mika Westerberg <westeri@kernel.org>, 
- Mario Limonciello <superm1@kernel.org>, Marco Sousa <marcomsousa@gmail.com>, 
- linux-pci@vger.kernel.org, linux-pm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Hugo Sales <hugo@hsal.es>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=11300; i=hugo@hsal.es;
- h=from:subject:message-id;
- bh=yil0fAqMdQQxdNvfjElDUDpsPKNYASQuXbQDWKI7VKA=;
- b=owJ4nJvAy8zAJVbLU7f+5A3TBYyn1ZIYss2O7Uqdue5hTF2G9N1pz96JCP1YZsg+e9FZJTPDN
- 9fk5hWUuFR0lLIwiHExyIopsuje8GRgmTh5Zk7R8yUwc1iZQIYwcHEKwEQ0tjEy7Hy7flnLpLk3
- 7ZLVbjH/0Uld7GQdJsb7eel5TTsz3o1J5owMTYfPilw7v/8W17VA+YdV2a9nvrmz76vyE74CifQ
- fk17HMQAAhsBLsA==
-X-Developer-Key: i=hugo@hsal.es; a=openpgp;
- fpr=193D095149CF7E8737B39064D912B0DB205A91C1
-X-Endpoint-Received: by B4 Relay for hugo@hsal.es/default with auth_id=1417
-X-Original-From: Hugo Sales <hugo@hsal.es>
-Reply-To: hugo@hsal.es
-Content-Transfer-Encoding: 7bit
-
-From: Hugo Sales <hugo@hsal.es>
-
-If a card shows up while the system is going to sleep, pciehp can add it
-below a port that is already being suspended. Nothing saves the new
-device's config space, so if the port goes to D3cold, its BARs are zero
-after resume and its driver fails to probe
-
-This happens on an ASUS ROG Flow X13, where the internal GPU and an
-external one share a slot. When the external one is unplugged, the
-firmware connects the internal one again:
-
-  pcieport 0000:00:01.1: pciehp: Slot(0): Card present
-  pcieport 0000:00:01.1: pciehp: Slot(0): Link Up
-  pci 0000:01:00.0: PM: parent 0000:00:01.1 should not be sleeping
-
-Add ->prepare() and ->complete() callbacks for port services. In
-->prepare(), pciehp stops adding devices and waits for one that is
-already being added. It adds an ignored card on resume, or in
-->complete() if the transition was aborted before the port suspended
-
-The PM core holds the port's device_lock during ->prepare(). Error
-recovery can wait for that lock while it blocks the device from being
-added, so return -EAGAIN after 5 seconds to have the PM core drop the
-lock and try again. Abort the transition after 20 seconds
-
-Signed-off-by: Hugo Sales <hugo@hsal.es>
----
-Documentation/driver-api/pm/devices.rst makes drivers responsible for not
-adding children after ->prepare(), so I did this in pciehp and not in the
-PM core
-
-Marco Sousa reported the same "should not be sleeping" message on an ASUS
-Zenbook S 16 with a Thunderbolt dock, where s2idle then hangs. I don't
-have one, so I don't know if this fixes it:
-https://lore.kernel.org/all/CAHRsBfbYF3wocif+a0FRyBBkhcL+FtKF2qm=ne0jgLCzL8cH9w@mail.gmail.com/
-
-Tested in a VM with pm_test, on suspend, aborted suspend and hibernation.
-Without the patch, the card is added mid-transition. With it, the card is
-added afterwards
-
-On the Flow X13, I ran an earlier, unposted version on 7.4 through 6
-unplugs around sleep and 10 while awake. There was no hang, and the
-internal GPU came back and worked after all 16
----
- drivers/pci/hotplug/pciehp.h      |  8 ++++
- drivers/pci/hotplug/pciehp_core.c | 84 ++++++++++++++++++++++++++++++++++++++-
- drivers/pci/hotplug/pciehp_ctrl.c | 20 ++++++++++
- drivers/pci/pcie/portdrv.c        | 24 +++++++++++
- drivers/pci/pcie/portdrv.h        |  2 +
- 5 files changed, 136 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/pci/hotplug/pciehp.h b/drivers/pci/hotplug/pciehp.h
-index debc79b0adfb2..e4410d0d1c65d 100644
---- a/drivers/pci/hotplug/pciehp.h
-+++ b/drivers/pci/hotplug/pciehp.h
-@@ -72,6 +72,11 @@ extern int pciehp_poll_time;
-  * @state: current state machine position
-  * @state_lock: protects reads and writes of @state;
-  *	protects scheduling, execution and cancellation of @button_work
-+ * @no_hotadd: whether to ignore new cards until the system has resumed;
-+ *	protected by @state_lock
-+ * @missed_hotadd: whether a card was ignored because of @no_hotadd;
-+ *	protected by @state_lock
-+ * @prepare_tries: how many times in a row pciehp_prepare() timed out
-  * @button_work: work item to turn the slot on or off after 5 seconds
-  *	in response to an Attention Button press
-  * @hotplug_slot: structure registered with the PCI hotplug core
-@@ -108,6 +113,9 @@ struct controller {
- 
- 	u8 state;				/* state machine */
- 	struct mutex state_lock;
-+	bool no_hotadd;
-+	bool missed_hotadd;
-+	unsigned int prepare_tries;
- 	struct delayed_work button_work;
- 
- 	struct hotplug_slot hotplug_slot;	/* hotplug core interface */
-diff --git a/drivers/pci/hotplug/pciehp_core.c b/drivers/pci/hotplug/pciehp_core.c
-index a25fbd9954247..3eb3794b749c0 100644
---- a/drivers/pci/hotplug/pciehp_core.c
-+++ b/drivers/pci/hotplug/pciehp_core.c
-@@ -315,7 +315,7 @@ static int pciehp_resume_noirq(struct pcie_device *dev)
- }
- #endif
- 
--static int pciehp_resume(struct pcie_device *dev)
-+static void pciehp_enable_and_check(struct pcie_device *dev)
- {
- 	struct controller *ctrl = get_service_data(dev);
- 
-@@ -323,10 +323,86 @@ static int pciehp_resume(struct pcie_device *dev)
- 		pcie_enable_interrupt(ctrl);
- 
- 	pciehp_check_presence(ctrl);
-+}
-+
-+#ifdef CONFIG_PM_SLEEP
-+static int pciehp_resume(struct pcie_device *dev)
-+{
-+	struct controller *ctrl = get_service_data(dev);
-+
-+	/* Not in pciehp_runtime_resume(), which can run after ->prepare() */
-+	mutex_lock(&ctrl->state_lock);
-+	ctrl->no_hotadd = false;
-+	ctrl->missed_hotadd = false;
-+	mutex_unlock(&ctrl->state_lock);
-+
-+	pciehp_enable_and_check(dev);
-+
-+	return 0;
-+}
-+
-+/*
-+ * pciehp_resume() doesn't run if the transition was aborted before the port
-+ * suspended, so check for an ignored card here
-+ */
-+static int pciehp_complete(struct pcie_device *dev)
-+{
-+	struct controller *ctrl = get_service_data(dev);
-+	bool missed;
-+
-+	mutex_lock(&ctrl->state_lock);
-+	missed = ctrl->missed_hotadd;
-+	ctrl->no_hotadd = false;
-+	ctrl->missed_hotadd = false;
-+	mutex_unlock(&ctrl->state_lock);
-+
-+	if (missed)
-+		pciehp_check_presence(ctrl);
- 
- 	return 0;
- }
- 
-+/*
-+ * Nothing may be added below the port after ->prepare(). Wait for a card that
-+ * is already being added, so that the PM core suspends it too
-+ */
-+static int pciehp_prepare(struct pcie_device *dev)
-+{
-+	struct controller *ctrl = get_service_data(dev);
-+
-+	mutex_lock(&ctrl->state_lock);
-+	ctrl->no_hotadd = true;
-+	mutex_unlock(&ctrl->state_lock);
-+
-+	if (wait_event_timeout(ctrl->requester,
-+			       READ_ONCE(ctrl->state) != POWERON_STATE,
-+			       5 * HZ)) {
-+		ctrl->prepare_tries = 0;
-+		return 0;
-+	}
-+
-+	/*
-+	 * Undo the above, the PM core only calls ->complete() if ->prepare()
-+	 * succeeds
-+	 */
-+	pciehp_complete(dev);
-+
-+	/*
-+	 * Error recovery can block adding the card with pci_bus_sem while it waits
-+	 * for the port's device_lock, which the PM core holds here. On -EAGAIN,
-+	 * the PM core drops the lock and tries again. Give up after 20 seconds,
-+	 * because the card's driver may be waiting for frozen user space
-+	 */
-+	if (++ctrl->prepare_tries < 4)
-+		return -EAGAIN;
-+
-+	ctrl->prepare_tries = 0;
-+	ctrl_warn(ctrl, "Slot(%s): Card is still being added, aborting suspend\n",
-+		  slot_name(ctrl));
-+	return -EBUSY;
-+}
-+#endif
-+
- static int pciehp_runtime_suspend(struct pcie_device *dev)
- {
- 	pciehp_disable_interrupt(dev);
-@@ -346,7 +422,9 @@ static int pciehp_runtime_resume(struct pcie_device *dev)
- 	     pme_is_native(dev))
- 		pcie_clear_hotplug_events(ctrl);
- 
--	return pciehp_resume(dev);
-+	pciehp_enable_and_check(dev);
-+
-+	return 0;
- }
- #endif /* PM */
- 
-@@ -360,9 +438,11 @@ static struct pcie_port_service_driver hpdriver_portdrv = {
- 
- #ifdef	CONFIG_PM
- #ifdef	CONFIG_PM_SLEEP
-+	.prepare	= pciehp_prepare,
- 	.suspend	= pciehp_suspend,
- 	.resume_noirq	= pciehp_resume_noirq,
- 	.resume		= pciehp_resume,
-+	.complete	= pciehp_complete,
- #endif
- 	.runtime_suspend = pciehp_runtime_suspend,
- 	.runtime_resume	= pciehp_runtime_resume,
-diff --git a/drivers/pci/hotplug/pciehp_ctrl.c b/drivers/pci/hotplug/pciehp_ctrl.c
-index 7805f697a02ce..5b35bd4fe5d7b 100644
---- a/drivers/pci/hotplug/pciehp_ctrl.c
-+++ b/drivers/pci/hotplug/pciehp_ctrl.c
-@@ -200,6 +200,7 @@ void pciehp_handle_button_press(struct controller *ctrl)
- 				  slot_name(ctrl));
- 		} else {
- 			ctrl->state = OFF_STATE;
-+			ctrl->missed_hotadd = false;
- 			pciehp_set_indicators(ctrl, PCI_EXP_SLTCTL_PWR_IND_OFF,
- 					      PCI_EXP_SLTCTL_ATTN_IND_OFF);
- 			ctrl_info(ctrl, "Slot(%s): Button press: canceling request to power on\n",
-@@ -286,6 +287,25 @@ void pciehp_handle_presence_or_link_change(struct controller *ctrl, u32 events)
- 		return;
- 	}
- 
-+	/*
-+	 * The port may already be suspending. A card added now wouldn't suspend
-+	 * with it and would lose its config space in D3cold. pciehp_resume() or
-+	 * pciehp_complete() checks the slot again
-+	 */
-+	if (ctrl->no_hotadd) {
-+		ctrl_dbg(ctrl, "Slot(%s): Ignoring card until resume\n",
-+			 slot_name(ctrl));
-+		if (ctrl->state == BLINKINGON_STATE) {
-+			ctrl->state = OFF_STATE;
-+			cancel_delayed_work(&ctrl->button_work);
-+			pciehp_set_indicators(ctrl, PCI_EXP_SLTCTL_PWR_IND_OFF,
-+					      INDICATOR_NOOP);
-+		}
-+		ctrl->missed_hotadd = true;
-+		mutex_unlock(&ctrl->state_lock);
-+		return;
-+	}
-+
- 	switch (ctrl->state) {
- 	case BLINKINGON_STATE:
- 		cancel_delayed_work(&ctrl->button_work);
-diff --git a/drivers/pci/pcie/portdrv.c b/drivers/pci/pcie/portdrv.c
-index f1beb440a3dce..5c82615fc44ee 100644
---- a/drivers/pci/pcie/portdrv.c
-+++ b/drivers/pci/pcie/portdrv.c
-@@ -393,6 +393,17 @@ static int pcie_port_device_iter(struct device *dev, void *data)
- }
- 
- #ifdef CONFIG_PM
-+/**
-+ * pcie_port_device_prepare - prepare port services for a system PM transition
-+ * @dev: PCI Express port to handle
-+ */
-+static int pcie_port_device_prepare(struct device *dev)
-+{
-+	size_t off = offsetof(struct pcie_port_service_driver, prepare);
-+
-+	return device_for_each_child(dev, &off, pcie_port_device_iter);
-+}
-+
- /**
-  * pcie_port_device_suspend - suspend port services associated with a PCIe port
-  * @dev: PCI Express port to handle
-@@ -419,6 +430,17 @@ static int pcie_port_device_resume(struct device *dev)
- 	return device_for_each_child(dev, &off, pcie_port_device_iter);
- }
- 
-+/**
-+ * pcie_port_device_complete - end a system PM transition for port services
-+ * @dev: PCI Express port to handle
-+ */
-+static void pcie_port_device_complete(struct device *dev)
-+{
-+	size_t off = offsetof(struct pcie_port_service_driver, complete);
-+
-+	device_for_each_child(dev, &off, pcie_port_device_iter);
-+}
-+
- /**
-  * pcie_port_device_runtime_suspend - runtime suspend port services
-  * @dev: PCI Express port to handle
-@@ -649,6 +671,7 @@ static int pcie_port_runtime_idle(struct device *dev)
- }
- 
- static const struct dev_pm_ops pcie_portdrv_pm_ops = {
-+	.prepare	= pcie_port_device_prepare,
- 	.suspend	= pcie_port_device_suspend,
- 	.resume_noirq	= pcie_port_device_resume_noirq,
- 	.resume		= pcie_port_device_resume,
-@@ -657,6 +680,7 @@ static const struct dev_pm_ops pcie_portdrv_pm_ops = {
- 	.poweroff	= pcie_port_device_suspend,
- 	.restore_noirq	= pcie_port_device_resume_noirq,
- 	.restore	= pcie_port_device_resume,
-+	.complete	= pcie_port_device_complete,
- 	.runtime_suspend = pcie_port_runtime_suspend,
- 	.runtime_resume	= pcie_port_device_runtime_resume,
- 	.runtime_idle	= pcie_port_runtime_idle,
-diff --git a/drivers/pci/pcie/portdrv.h b/drivers/pci/pcie/portdrv.h
-index e1b6a8af6f712..47e657dbab8ae 100644
---- a/drivers/pci/pcie/portdrv.h
-+++ b/drivers/pci/pcie/portdrv.h
-@@ -77,9 +77,11 @@ struct pcie_port_service_driver {
- 	const char *name;
- 	int (*probe)(struct pcie_device *dev);
- 	void (*remove)(struct pcie_device *dev);
-+	int (*prepare)(struct pcie_device *dev);
- 	int (*suspend)(struct pcie_device *dev);
- 	int (*resume_noirq)(struct pcie_device *dev);
- 	int (*resume)(struct pcie_device *dev);
-+	int (*complete)(struct pcie_device *dev);
- 	int (*runtime_suspend)(struct pcie_device *dev);
- 	int (*runtime_resume)(struct pcie_device *dev);
- 
-
----
-base-commit: 82b2a2eebcde98efd5791b269cb9b037b57da4f9
-change-id: 20261231-pciehp-no-hotadd-in-suspend-76bf726adaf4
-
-Best regards,
---  
-Hugo Sales <hugo@hsal.es>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261228110012.7959bf81@pumpkin>
 
 
+Hello David,
+
+On Mon, Dec 28, 2026 at 11:00:12AM +0000, David Laight wrote:
+> On Fri, 11 Dec 2026 15:11:09 +0100
+> Vincent Guittot <vincent.guittot@linaro.org> wrote:
+> 
+> > Add a push task mechanism that enables fair scheduler to push runnable
+> > tasks on a better CPU instead of waiting for a CPU to periodically check
+> > the system load balance and pull some tasks. Because the Push mechanism
+> > applies to the task instead of the CPU, it allows us to account for task
+> > specificities.
+> > 
+> > Also EAS relies on wakeup events to efficiently place tasks on the system,
+> > but there are cases where a task no longer has wakeup events or at too
+> > low a pace. In such situations, we can take advantage of the task being
+> > put back in the enqueued list to check if it should be pushed to another
+> > CPU.
+> > 
+> > EAS will be one user but other features like short slice task migration or
+> > filling idle CPUs can also take advantage of it.
+> ...
+> > +#define SCHED_NR_PUSH_BREAK 8
+> > +
+> > +static void fair_push_tasks(struct rq *rq)
+> > +{
+> > +	struct list_head *tasks = &rq->cfs_tasks;
+> > +	struct sched_entity *se;
+> > +	struct task_struct *p;
+> 
+> I'm sure you can think of a better variable name than 'p'.
+
+Nah, I'd say 'p' is alright :-).
+
+> 
+> > +	int max_loop = min_t(unsigned int, rq->cfs.h_nr_queued, SCHED_NR_PUSH_BREAK);
+> 
+> Why min_t()? a plain min() should be fine.
+> But I'm not even sure h_nr_queued is even a relevant bound.
+> It seems to be related to the number of items in the rb tree from code like:
+> 		cfs_rq->h_nr_queued--;
+> 		if (!curr)
+> 			__dequeue_entity(cfs_rq, se);
+> which seems unrelated to the cfs_tasks list the code is processing.
+
+Right, cfs_tasks is the list of the tasks in the cfs_rq and
+h_nr_queued is the number of tasks in the cfs_rq. So they *are*
+related. This is all correct if my brain didn't melt while not reading
+code for 1.5 weeks tho...
+
+> 
+> I guess the intent is to avoid processing a task twice.
+> 
+> 
+> > +
+> > +	while (!list_empty(tasks)) {
+> 
+> This entire function seems to rely on the list being locked.
+> Since no one else can change the list isn't it enough to only do
+> this check once outside the loop?
+
+Hmm. Well look here, fair_push_task():
+
+	deactivate_task(rq, next_task, 0);
+	set_task_cpu(next_task, new_cpu);
+	raw_spin_rq_unlock(rq);
+
+
+We unlock the lock first before taking the other rq's lock below.
+So in that period another CPU could get the rq's lock that we just
+unlocked and could remove another task from the list. It can't remove
+the task we are looking at tho.
+
+So AFAICT someone else could change the list, no?
+
+[snip..]
+
+Happy new year everyone. I entered the new year while reviewing
+so it's an honour.
+
+
+Cheers,
+
+Kayra
