@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798717046;
-	b=2scGypvLmYj5M11r/7ax2K5iyoRwHS5DFAKvCYF9JVc4trUVfIT10NlgC6ZgN8elQ0bp
-	 wsYqQXeBqpwG+I2JjEgO0plIrL/E2wUjL99ZsSmXZP8BtPWZGmHgcKXBs+W7TiD8ro8+G
-	 rI//VPzgxKcnhyy1D8RMKJs857j1f6x3Sx4TPgkuBImo0soQei1Vk+qeQFUrE9+2rg5S3
-	 hBpvYIj+HZT0u7+PB6Jc4Ndcuum3hLTx7kBZM9/FMepeW2y/pnDiH6EC53HlDBKBhzTSV
-	 9f6wjYJIV3dEYJ5bf9mTjdUdvNvuTPBbKJd7juGPA08yCZ1LOuMHXybR9DkZtAjrHsg==
+	t=1798717301;
+	b=loKaNdtOJ6AZ7zXSuzpNamn8X53wmDI8Do5R1NozGb3NaHn9GSoOAagmN4Yu5LMxAm/j
+	 gxY908JHJVmhNpHUegB8jbfC5cg7pxt3AXotb/2M5tG6osEtiH0/RHNowQMuZLhTXhFqU
+	 C91hqSN2M9gtzxTtQ/qP06F+mAc7HwG60tc87MH1AESoI4oj6f9N3HV2jZ38nx0hH6pMV
+	 AshEMcdWUVozTsdGBzp05byWqeHLDezs46mbqBiHVl8XWUuUUD0I0JIjo/p4TXv90cA0t
+	 hU/aWMfrmEmHY979FbLiTr/7fq1CsigjOB3OdnnAclilTXC6xAvtT1wuABg7zzFF3HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798717046;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798717301;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=wJb/WVCDeMcuSVIcyAUORsxo5Z2r4izuVD6zdn0fBo0=;
-	b=Sp35hCq0be7lDRuJ3f3Yej5tBGnP2rez4zQfxlPqsrLW4S2bKLJU9rNL/yLDaF+PEWJc
-	 +ihKjQt+83YQ77dQvhSqSKyM6zoPhBF3ywKLWCdtTA78NtGoVyeKMHj8rR+uBAZaAuibD
-	 3JbPF3SaWSUzHZWIYG6WRAkrph+eBdCUZdPD+j9eQgRi+ScBPax0vb0jUSACuq8M/bwPC
-	 dgy72amCnprByadfuC3dsFiIsLnedHCsQzzJem3kl1WRr0kEXvX0wGHfmB39XuQM9AkUf
-	 4RChPoQXbZ4A6EQrfsaPsIBLZQdYPiuPiEO8w1G+pkHa8i9xKxqVttNN/ibykZ2kOqQ==
+	bh=HsljzYmmjGaEj7ZQD5yt5tHhQxmx3y1ywd+PYVGojaU=;
+	b=Nqa/34rn9kdeiQkYDZocpQ2NmIG/gTAFma8JkBPwGlWYZXmnb4ENBaCQSTw4uaiKZaKt
+	 Y4rjRZ5r8lPzL0dH/gXlkIkVTohgr14URRNcWR5bnSbA+Z3IJSLKOZ0KxFmLM457QFb35
+	 JDqGmdmieDQYFJ6g/Lg1GujS1zbG8XNoGa9n/TsXVtm8AJf0FraUp2WquA8byE2asDigs
+	 TTcN1GaKEA41J5MMst4YbFQZ+ANK2gQc4989olmqPfSv/eNEhwdleof3pQ5MNVwODXinQ
+	 Pq1CJTPvmDrgQlJWYP3fx7v9TDw+ZxcDXJRFx2TEuzINF5fUl++DVZAmHOq9PfyKSTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DVojq/hR";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DdeBl/c5";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EF4A606A31F;
-	Thu, 31 Dec 2026 11:37:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F35A606A31F;
+	Thu, 31 Dec 2026 11:41:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DVojq/hR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED69A1F000DA;
-	Thu, 31 Dec 2026 11:37:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DdeBl/c5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE80A1F000DB;
+	Thu, 31 Dec 2026 11:41:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798717046;
-	bh=wJb/WVCDeMcuSVIcyAUORsxo5Z2r4izuVD6zdn0fBo0=;
+	s=k20260515; t=1798717301;
+	bh=HsljzYmmjGaEj7ZQD5yt5tHhQxmx3y1ywd+PYVGojaU=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=DVojq/hRASGmCZeC+cWIFVaOWjTS4AVt9GcJ2kVt6nAJeILVYRJEwqepppu0bZ26G
-	 p93g44ZvKGvRu79X2aMLGbdqy/TqvmK3CPhiAovpKtFz4qrH7IooKON2Nd1jGvScot
-	 Fem14KRCSuZESSg+TJ2myXCp1dVGo6bZcqXGyzCvUM2+UBw8HEmcvamGaf31jldBPt
-	 A88Z22Vb6gRsmHujysPrHnbwzRMaw1yuFQeG29R9qD6EIBeYrW0KtnJV9HeohffSV1
-	 o5VuUgPWauyOYKYNE7NY8Qv4RtSRGhFsnXpRlVZMYpaq4U1BXjHcg+BDFfv42xzbZ+
-	 LzGgM2ZcZFUtw==
-Date: Thu, 31 Dec 2026 11:37:13 +0000
+	b=DdeBl/c5wyXrVZDdh8boQPaZJ5yzIICLNVa9LS2vXEi+XKpiAAjaZEBVOYGFyzG0D
+	 4BO9n5VF2uCmwss1o6cXUI0bvAo097B9c076YQs7RftQpJ59PYY19/e5vaFOHTwlYA
+	 zphjgjsiDa3AE+bRlhTP5FC3hCJO3GIaHbv+r3M1fyn67l78zi/evw1/OoKYsVJWiX
+	 MPaaieTtdIkF0ZKShM9Vqpcw/fN6KqFn0AWR6Z0SlfQ1eEaidiiyk07TJjn67T0DxC
+	 NFY/A/ryPKncCKsSq+mmQ/WNNcxZxF2oEdmp6E41/qlPh+LOR+SC8iP2z2NbSoRqJt
+	 +dKZWaqZU/AdQ==
+Date: Thu, 31 Dec 2026 11:41:28 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
 Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
@@ -55,14 +55,13 @@ Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
  <kamal.wadhwa@oss.qualcomm.com>, Anjelique Melendez
  <anjelique.melendez@oss.qualcomm.com>, Manaf Meethalavalappu Pallikunhi
  <manaf.pallikunhi@oss.qualcomm.com>, Priyansh Jain
- <priyansh.jain@oss.qualcomm.com>, Andy Shevchenko
- <andriy.shevchenko@intel.com>
-Subject: Re: [PATCH v3 02/10] iio: adc: qcom-adc5-gen3: Explicitly assign
- enum values used in hardware
-Message-ID: <20261231113637.076802a9@jic23-hlaptop>
-In-Reply-To: <20261231-pmic5_gen4_adc-v3-2-e0a9dd66e52a@oss.qualcomm.com>
+ <priyansh.jain@oss.qualcomm.com>
+Subject: Re: [PATCH v3 04/10] iio: adc: qcom-vadc-common: add a parameter to
+ qcom_adc_tm5_gen2_temp_res_scale()
+Message-ID: <20261231114128.2d086238@jic23-hlaptop>
+In-Reply-To: <20261231-pmic5_gen4_adc-v3-4-e0a9dd66e52a@oss.qualcomm.com>
 References: <20261231-pmic5_gen4_adc-v3-0-e0a9dd66e52a@oss.qualcomm.com>
-	<20261231-pmic5_gen4_adc-v3-2-e0a9dd66e52a@oss.qualcomm.com>
+	<20261231-pmic5_gen4_adc-v3-4-e0a9dd66e52a@oss.qualcomm.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
@@ -76,51 +75,113 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 31 Dec 2026 15:07:32 +0530
+On Thu, 31 Dec 2026 15:07:34 +0530
 Jishnu Prakash <jishnu.prakash@oss.qualcomm.com> wrote:
 
-> Give explicit assignments for enum values meant to be written into hardware
-> registers to avoid errors due to later additions in the middle of the
-> enums.
+> qcom_adc_tm5_gen2_temp_res_scale() hardcodes RATIO_MAX_ADC7 as the
+> full-scale code used to convert a temperature threshold into an ADC
+> raw code. This value is specific to ADC5 Gen2 and Gen3 and does not
+> apply for later ADC generations.
 > 
-> Suggested-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> Add a scal_code parameter so that the caller can supply the right
+> full-scale code for its ADC generation. Update the only existing
+> call of this function in qcom-spmi-adc-tm5.c to pass RATIO_MAX_ADC7
+> explicitly. With this patch, there is no behavior change.
+Unlike me sashiko always reads patch descriptions.  This now updates
+a bunch of locations. Rather than list them all (which was pointless
+anyway given the code is right here) I just removed the second to last
+sentence and applied
+
+Thanks,
+
+Jonathan
+
+> 
 > Signed-off-by: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-This stands on its own and I'm keen to reduce the sheer volume of patches
-under review, so applied to the testing branch of iio.git.
-
-Other parts of the set will need to wait a little longer for dt-review
-etc.  You might speed that up by replying to the sashiko review feedback
-
 > ---
->  include/linux/iio/adc/qcom-adc5-gen3-common.h | 12 ++++++------
->  1 file changed, 6 insertions(+), 6 deletions(-)
+>  drivers/iio/adc/qcom-vadc-common.c            | 4 ++--
+>  drivers/thermal/qcom/qcom-spmi-adc-tm5-gen3.c | 4 ++--
+>  drivers/thermal/qcom/qcom-spmi-adc-tm5.c      | 4 ++--
+>  include/linux/iio/adc/qcom-vadc-common.h      | 2 +-
+>  4 files changed, 7 insertions(+), 7 deletions(-)
 > 
-> diff --git a/include/linux/iio/adc/qcom-adc5-gen3-common.h b/include/linux/iio/adc/qcom-adc5-gen3-common.h
-> index b3e2c2f50e8f..ec7238e93396 100644
-> --- a/include/linux/iio/adc/qcom-adc5-gen3-common.h
-> +++ b/include/linux/iio/adc/qcom-adc5-gen3-common.h
-> @@ -104,16 +104,16 @@
+> diff --git a/drivers/iio/adc/qcom-vadc-common.c b/drivers/iio/adc/qcom-vadc-common.c
+> index 14843b41d64c..65f5343ebca1 100644
+> --- a/drivers/iio/adc/qcom-vadc-common.c
+> +++ b/drivers/iio/adc/qcom-vadc-common.c
+> @@ -686,14 +686,14 @@ u16 qcom_adc_tm5_temp_volt_scale(unsigned int prescale_ratio,
+>  }
+>  EXPORT_SYMBOL(qcom_adc_tm5_temp_volt_scale);
 >  
->  enum adc5_cal_method {
->  	ADC5_NO_CAL = 0,
-> -	ADC5_RATIOMETRIC_CAL,
-> -	ADC5_ABSOLUTE_CAL,
-> +	ADC5_RATIOMETRIC_CAL = 1,
-> +	ADC5_ABSOLUTE_CAL = 2,
->  };
+> -u16 qcom_adc_tm5_gen2_temp_res_scale(int temp)
+> +u16 qcom_adc_tm5_gen2_temp_res_scale(int temp, const u32 scal_code)
+>  {
+>  	int64_t resistance;
 >  
->  enum adc5_time_select {
->  	MEAS_INT_DISABLE = 0,
-> -	MEAS_INT_IMMEDIATE,
-> -	MEAS_INT_50MS,
-> -	MEAS_INT_100MS,
-> -	MEAS_INT_1S,
-> +	MEAS_INT_IMMEDIATE = 1,
-> +	MEAS_INT_50MS = 2,
-> +	MEAS_INT_100MS = 3,
-> +	MEAS_INT_1S = 4,
->  	MEAS_INT_NONE,
->  };
+>  	resistance = qcom_vadc_map_temp_voltage(adcmap7_100k,
+>  		ARRAY_SIZE(adcmap7_100k), temp);
+>  
+> -	return div64_s64(resistance * RATIO_MAX_ADC7, resistance + R_PU_100K);
+> +	return div64_s64(resistance * scal_code, resistance + R_PU_100K);
+>  }
+>  EXPORT_SYMBOL(qcom_adc_tm5_gen2_temp_res_scale);
+>  
+> diff --git a/drivers/thermal/qcom/qcom-spmi-adc-tm5-gen3.c b/drivers/thermal/qcom/qcom-spmi-adc-tm5-gen3.c
+> index 910b241fa94d..6ff116541ff3 100644
+> --- a/drivers/thermal/qcom/qcom-spmi-adc-tm5-gen3.c
+> +++ b/drivers/thermal/qcom/qcom-spmi-adc-tm5-gen3.c
+> @@ -252,7 +252,7 @@ static int adc_tm5_gen3_configure(struct adc_tm5_gen3_channel_props *prop,
+>  	/* High temperature corresponds to low voltage threshold */
+>  	prop->low_thr_en = (high_temp != INT_MAX);
+>  	if (prop->low_thr_en) {
+> -		adc_code = qcom_adc_tm5_gen2_temp_res_scale(high_temp);
+> +		adc_code = qcom_adc_tm5_gen2_temp_res_scale(high_temp, RATIO_MAX_ADC7);
+>  		put_unaligned_le16(adc_code, &buf[8]);
+>  		buf[7] |= ADC5_GEN3_LOW_THR_INT_EN;
+>  	}
+> @@ -260,7 +260,7 @@ static int adc_tm5_gen3_configure(struct adc_tm5_gen3_channel_props *prop,
+>  	/* Low temperature corresponds to high voltage threshold */
+>  	prop->high_thr_en = (low_temp != -INT_MAX);
+>  	if (prop->high_thr_en) {
+> -		adc_code = qcom_adc_tm5_gen2_temp_res_scale(low_temp);
+> +		adc_code = qcom_adc_tm5_gen2_temp_res_scale(low_temp, RATIO_MAX_ADC7);
+>  		put_unaligned_le16(adc_code, &buf[10]);
+>  		buf[7] |= ADC5_GEN3_HIGH_THR_INT_EN;
+>  	}
+> diff --git a/drivers/thermal/qcom/qcom-spmi-adc-tm5.c b/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
+> index 12d30affcc5d..d26b8a8aa408 100644
+> --- a/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
+> +++ b/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
+> @@ -600,7 +600,7 @@ static int adc_tm5_gen2_configure(struct adc_tm5_channel *channel, int low, int
+>  	/* High temperature corresponds to low voltage threshold */
+>  	if (high != INT_MAX) {
+>  		channel->low_thr_en = true;
+> -		adc_code = qcom_adc_tm5_gen2_temp_res_scale(high);
+> +		adc_code = qcom_adc_tm5_gen2_temp_res_scale(high, RATIO_MAX_ADC7);
+>  		put_unaligned_le16(adc_code, &buf[9]);
+>  	} else {
+>  		channel->low_thr_en = false;
+> @@ -609,7 +609,7 @@ static int adc_tm5_gen2_configure(struct adc_tm5_channel *channel, int low, int
+>  	/* Low temperature corresponds to high voltage threshold */
+>  	if (low != -INT_MAX) {
+>  		channel->high_thr_en = true;
+> -		adc_code = qcom_adc_tm5_gen2_temp_res_scale(low);
+> +		adc_code = qcom_adc_tm5_gen2_temp_res_scale(low, RATIO_MAX_ADC7);
+>  		put_unaligned_le16(adc_code, &buf[11]);
+>  	} else {
+>  		channel->high_thr_en = false;
+> diff --git a/include/linux/iio/adc/qcom-vadc-common.h b/include/linux/iio/adc/qcom-vadc-common.h
+> index 81e2f77ad6d8..908a18db437f 100644
+> --- a/include/linux/iio/adc/qcom-vadc-common.h
+> +++ b/include/linux/iio/adc/qcom-vadc-common.h
+> @@ -155,7 +155,7 @@ int qcom_adc5_hw_scale(enum vadc_scale_fn_type scaletype,
+>  u16 qcom_adc_tm5_temp_volt_scale(unsigned int prescale_ratio,
+>  				 u32 full_scale_code_volt, int temp);
+>  
+> -u16 qcom_adc_tm5_gen2_temp_res_scale(int temp);
+> +u16 qcom_adc_tm5_gen2_temp_res_scale(int temp, const u32 scal_code);
+>  
+>  int qcom_adc5_prescaling_from_dt(u32 num, u32 den);
 >  
 > 
 
