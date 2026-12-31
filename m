@@ -1,68 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798718279;
-	b=HSbIWLocHOqzgqMWYgfcslzBGR+cE+wZwEGpWE0EDgYp4TdMEzWQ4TdxyDVw7idcpqvu
-	 kLARUrQmk10PY4AdS0SwqmLBBytJYfYrTgYrqHrdqPBg9Phy2TbGJ7LvNDStDlA0+ESGp
-	 vew7ZUsEYY2Os/gJ8gOYb9t3LrmUOibCXk11K8RH9WXZj/ZEhIwj4pCsRiA+g37qQXPJg
-	 ixLX1w6hrmfiLhjo3jyc5JqwJLNAMkNqPofjPnqsvlVr7PMFjaelQKKPI4XuV+HbmaxwK
-	 mOj5triZAy42xo9ZI1wlEwVyJKcqGQ4YSZbUy3z/wQCcoC+TKMUx5byO5TuiShpAjrg==
+	t=1798726854;
+	b=0TZgNCUbe3PoUJeCO0vq/MeOxi4lEEn/SZgvlRq5myQ0XyyVie1iPzh+qlLkai2ne+A2
+	 J/lnM4lL7ysaxqVSYyPkdQTWoUbF3xzk+ssyzrd+AaKsP3bXfE+ki2PoAXZ6HgAF1biVA
+	 v6IZDU6tlc44CNVQe3KTUU93nbgcXctaWXyi7PdXChcrPWkGzYu3GGBeAx1VvyjCV3Yp4
+	 LjgVXAJ/GVqx24b6uf/9kUfn+Ouf56ivJleO28kR5jFHJ2hbeUmcLq02r+8MyWzfhsxkl
+	 LFW3opUx1p+CnptA/xPHOpZe1N3CNhpxc4zslo5amdXlfj4MA9QzyW5J0fz1fUaODMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798718279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798726854;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qdrIt1EIvKZUk4naxzz1wkgZp6ZU0LwphmTuUeX6OA4=;
-	b=OVFn+9Etag+qNaVQptPEbO3pzfOZ/eGzt+ePdTqEn9NlzULoxuJujAWU5d1213DqzN97
-	 UJj6rjgXcDQFfR+Gzs8qKGSr2LNEzJ/16qo1v4vakqP3aWo6a/z4KJc56heRW1ATqJ5j6
-	 rvcAglJk7w8+Af/HJ4l69FBi492srwe8i3wyZ2Jxx/NfcHsWnDVTOCsULd94ALbR0+GRu
-	 XvggTHecHLscKwdTQgMMuRgTrO1YoU1lKqSpqo3c040fDmJmMXYmq6PP4avuL+eEU/PvP
-	 KxBnqesBxD2dwvGRavkusqXLNA7a4NY7N9qC+nMxcHeYkgLSoCX5WdRrp+oVbwvYU+g==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=MT3waekjPk70XQdnt6qhPVNmNorsC9Tj06P0y3IzFbM=;
+	b=flQUUP8h5e1HjT8rZvs+tDXbhUcm6b2QuA3l3V8HoDTA5kfznARClSWtJnGigQ2W21ci
+	 bzXGeEkmvVNuyGdC4cNxvc9LxbH6ciWEEr7XNEqIsc/lq7Ssd0jHZaXh4UvFFt3mI2K4P
+	 dEO4lSE3WwrbSCgnEcNrDEzz9237mWI4Yyox7HMzmsYl12lKknIXsa1M4lP8IdYNEL1mN
+	 n9w7EOu9vmvWHBJukxPygIAWoNyKbXTgYZYh3dgAaZQF2vIF2Dyj0HPIAm1LGHj3RRe8A
+	 vVTyo7T0vfwVDihUKZRr/tCnmRnccTPgbqVKr/CR7aN5/xwtRP9U/NAzlJmBuXjwFKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lp5GOhae;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DP3WAZAZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D203606A31F;
-	Thu, 31 Dec 2026 11:57:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECBE3606A683;
+	Thu, 31 Dec 2026 14:20:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lp5GOhae
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4747F1F000DA;
-	Thu, 31 Dec 2026 11:57:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DP3WAZAZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC2CE1F000DA;
+	Thu, 31 Dec 2026 14:20:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798718279;
-	bh=qdrIt1EIvKZUk4naxzz1wkgZp6ZU0LwphmTuUeX6OA4=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=lp5GOhaejX9i7IxaIrK3dAgzToR814ev2nAA+cCKeDfBw6iYYQN3ybKiD0gUjIkOO
-	 5HAUawvjpo7ID82cX9qAcUvP4CeeaLULPnVCg4d6kLeU/XG4rFz+WmV9xhc3quK0X3
-	 42a/jyNZ2A3trHTFPZuFnZ9iV/bERsV1sEsDsq8hEmbUqlSxVTdLA0NE7Jf4hocP+s
-	 RsUr1UcH5ITZ1ECXYQKBeBSzhdkh33PUzHwBZV+bhCjIrJzPdtifuXvToOyAv3R3lf
-	 bk4BVzVudB/8WSwlpPddRlkUwQHzVa7m+jeLp7bX3USLMrhrkp0FKaYOh9QCdoKSp2
-	 EvuRa8n0fvwlQ==
-Date: Thu, 31 Dec 2026 11:57:47 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Amit Kucheria <amitk@kernel.org>, Thara Gopinath
- <thara.gopinath@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, Daniel
- Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, Kamal Wadhwa
- <kamal.wadhwa@oss.qualcomm.com>, Anjelique Melendez
- <anjelique.melendez@oss.qualcomm.com>, Manaf Meethalavalappu Pallikunhi
- <manaf.pallikunhi@oss.qualcomm.com>, Priyansh Jain
- <priyansh.jain@oss.qualcomm.com>
-Subject: Re: [PATCH v3 10/10] iio: adc: qcom-spmi-adc5-gen3: Add support for
- Gen4 ADC master PMICs
-Message-ID: <20261231115747.587e8533@jic23-hlaptop>
-In-Reply-To: <20261231-pmic5_gen4_adc-v3-10-e0a9dd66e52a@oss.qualcomm.com>
-References: <20261231-pmic5_gen4_adc-v3-0-e0a9dd66e52a@oss.qualcomm.com>
-	<20261231-pmic5_gen4_adc-v3-10-e0a9dd66e52a@oss.qualcomm.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798726853;
+	bh=MT3waekjPk70XQdnt6qhPVNmNorsC9Tj06P0y3IzFbM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DP3WAZAZjzgdrG4+9fHA52gDqXG9imCfnh2ICjs4zZQf2SEjDK6e8zkj3hnJaB0wj
+	 xJMBA+2N8i44u+iwXnGGf9P+QatdQ0B0frpmU79Zx0pY2LlfOQ7U32sZOcoAcD5DEI
+	 MvDrIWk177C9l+jl10sVu+bUckcz1zVw7Ay95RHjA4KgU+oQnVYEgtKQsESoXw64vi
+	 lD1vIa2duRCi0uNbbiIJwrz5nW+nQ/E4/SAU0+PLuupWvkBCmZltgOFKBOi/8Vli82
+	 514FRkK2uUtM/ZDojd7HpF8dGvYcl60+u0FKiVdF8mYL5DOVesaVQ6WSZxqLJ+NukX
+	 3BrEezLHi4ITw==
+Date: Thu, 31 Dec 2026 08:20:47 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Trijal Saha <trijalsaha2012@gmail.com>
+Cc: luka.gejak@linux.dev, alim.akhtar@samsung.com, sboyd@kernel.org,
+	devicetree@vger.kernel.org, krzk@kernel.org, conor+dt@kernel.org,
+	linux-pm@vger.kernel.org, linux-clk@vger.kernel.org,
+	peter.griffin@linaro.org, bmasney+clk@redhat.com,
+	s.nawrocki@samsung.com, p.zabel@pengutronix.de,
+	linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	cw00.choi@samsung.com, jbrunet+clk@baylibre.com, brgl@kernel.org
+Subject: Re: [PATCH 1/4] dt-bindings: clock: Describe the Samsung S5910 clock
+ buffer
+Message-ID: <179872684718.387282.12679149073681991011.robh@kernel.org>
+References: <20261231021553.365721-1-trijalsaha2012@gmail.com>
+ <20261231021553.365721-2-trijalsaha2012@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -72,65 +63,25 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261231021553.365721-2-trijalsaha2012@gmail.com>
 
-On Thu, 31 Dec 2026 15:07:40 +0530
-Jishnu Prakash <jishnu.prakash@oss.qualcomm.com> wrote:
 
-> At present, support is present for Gen4 ADC channels under a master PMIC
-> with Gen3 ADC, through the ADC channel property "qcom,adc5-gen4". Add a
-> compatible string "qcom,spmi-adc5-gen4" to support a master PMIC with Gen4
-> ADC.
+On Wed, 30 Dec 2026 21:15:47 -0500, Trijal Saha wrote:
+> The S5910 buffers the reference clock of the Exynos modem, and draws
+> power from the battery even when the modem is off. Describe it, so that
+> the host can put it into low power mode at shutdown and take it out of
+> this mode before the modem starts.
 > 
-> For Gen4 master PMIC, add a new DT property "qcom,adc5-gen3" to distinguish
-> Gen3 channels under a Gen4 master, similar to the channel property
-> "qcom,adc5-gen4". A channel without either of these properties is
-> considered to be of the same type indicated by the top-level compatible
-> string.
-> 
-> Signed-off-by: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-Another thing sashiko picked up on that I missed entirely is that
-the name indio_dev->name is suppose to reflect the part number.
-To do that you'd have to add the name string to the adc5_genX_data_pmic.
-
-If there is a strong reason to keep the device identifying as gen3 then
-add a note on it here.
-
-Thanks,
-
-Jonathan
-
+> Co-developed-by: Luka Gejak <luka.gejak@linux.dev>
+> Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
+> Signed-off-by: Trijal Saha <trijalsaha2012@gmail.com>
 > ---
->  drivers/iio/adc/qcom-spmi-adc5-gen3.c | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
+>  .../bindings/clock/samsung,s5910.yaml         | 45 +++++++++++++++++++
+>  1 file changed, 45 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/clock/samsung,s5910.yaml
 > 
-> diff --git a/drivers/iio/adc/qcom-spmi-adc5-gen3.c b/drivers/iio/adc/qcom-spmi-adc5-gen3.c
-> index 24937648776a..a2dcb7cdf77e 100644
-> --- a/drivers/iio/adc/qcom-spmi-adc5-gen3.c
-> +++ b/drivers/iio/adc/qcom-spmi-adc5-gen3.c
-> @@ -527,8 +527,10 @@ static int adc5_gen3_get_fw_channel_data(struct adc5_chip *adc,
->  
->  	if (fwnode_property_read_bool(fwnode, "qcom,adc5-gen4"))
->  		data = &adc5_gen4_data_pmic;
-> -	else
-> +	else if (fwnode_property_read_bool(fwnode, "qcom,adc5-gen3"))
->  		data = &adc5_gen3_data_pmic;
-> +	else
-> +		data = adc->data;
->  	prop->common_props.data = data;
->  
->  	if (!data->adc_chans[chan].info_mask)
-> @@ -597,6 +599,10 @@ static const struct of_device_id adc5_match_table[] = {
->  		.compatible = "qcom,spmi-adc5-gen3",
->  		.data = &adc5_gen3_data_pmic,
->  	},
-> +	{
-> +		.compatible = "qcom,spmi-adc5-gen4",
-> +		.data = &adc5_gen4_data_pmic,
-> +	},
->  	{ }
->  };
->  MODULE_DEVICE_TABLE(of, adc5_match_table);
-> 
+
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
