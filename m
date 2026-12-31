@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.36.144.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798758792;
-	b=P53gbL36NqctmfX9DHkmR7SIF1Kbhq+AcLELlVKP5nLuf+b3f7ngH5QRZXw4Vk2ehCVv
-	 RWKi81p8vV5vEzXbkZjeucL7BKfrrzWMkOZ0tJ9UYhvEkKgftoOD8kom8j+arA+nc5S1l
-	 KrToBVceEgFhGupb83NSUYO9yr7PU/CsG7HpiIAwOSjwebqi+czDQyW/WjK3lIL6wdgyv
-	 IUXJrOwHV42XXwCe8YZsN0PfPbvWb/O0MNzWs8UNfNsk1dBPc8bgSoeIr8qksL2JAXBee
-	 1/kdBXYwfHzSnmeSXDrMxqndQiLsMnPu6eV8twHIDLJj91AxYZ3eKuy9pHrdy8D8RAw==
+	t=1798761355;
+	b=00eiXqvfZ3uw0UlzIMK+E4BCOh/aR7P6imzSncfHRW2R71WyWXTm12pT2QWnTIQQMfqG
+	 44ydL1tuc74H/e2oWtp+kq88vGJsKUmEE3R7KNSceJ8lHV2fUIKNFIv4SFmlszIuVH2tc
+	 Q0Ozu4DOpEzAB7vsE8x4p2lbPZx7eoTDGOedc5Rij1dABQ3t+MmzPFa3hU0Ue6KZ8E977
+	 giGLJ0JXwCht+w8qFARtkkP4yu1bsQBuenyrgDUm4IoTKHECW4yPxIcwpzNE6C/Jr1tM/
+	 fzXmSB2Z/jKkeHdoN0+ZGuG8JzQH1LwX2WF1T0WKxJblTnYUPHpDDLKvmMJYD+4Reog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798758792;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=Mh+ssy9ZGndcNzFY2hr/7EqkbbDPnXpsflnFLYzTXyk=;
-	b=Ut3wtj8vR5tWEXsmQ/WMwHVSbY+n14DlO+T3NYDay1KCz65PXTudfLwsHCYUfspzaNFr
-	 +hSVGcqmgnBgG1TMLiDaYnlK7+EV1ccpIYVZ/a3SYKEYguPh1QI7kH1MejJDPtDTpLFZv
-	 zF25dR4buYEO17Y2KypguornRmFTgw/wfp5kTL2m+g8XXGoOqZR+OKEtl1hMOQpkWO0xw
-	 9PV6Dp1LxepDtfx3li9JwSwGtVio67Tk0rFfs78wJH3btiW8TarRHnrmhQssLr5Ktizvf
-	 TeZl114W73JsptJHBf4iPNt30r98ng087nt5zX3CgKYbC1ntsjISVLpYbQxRRXxP7ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798761355;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=tkT/F+JvnD3dGFi6HMadz7TeeR/NYXgLc8RbPQdRtAM=;
+	b=LhJNTQIHSzAVDCkVeIVC5wNKWawN/eReFxD/UHVj/CsrhqcJIY5JSdkHg+9H6tk9fhQe
+	 +iXgdZfYc8V7Do298o+J75qhTeoKjvvPJo+UD+mdbpR4e3evXBevHLfLkEZzMg6NuK6S0
+	 rBzzVRZsB1OJtiDwNAil3l72dodsNswxMeSj6BIO/mj2dcFKYzssdIs/MZeixQ+unnH5K
+	 IGzcQODaHWl+qilIa994RvxSF+NHEIKp+sLoFrraO29rTNGo+MWulUtnXC/c/Z48IZkA8
+	 G1FrH+y2N4i21giKAvQAyvdAVc8FDtghS7Ffis135fwgHu8XvrVEwrdrRHQW47+e/rA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yoxcu.de;
-	spf=pass smtp.mailfrom=yoxcu.de;
-	dkim=pass header.d=yoxcu.de header.i=@yoxcu.de header.a=rsa-sha256 header.s=dkim header.b=yMUsn+bc;
-	arc=none smtp.remote-ip=194.36.144.171
-Received: from morty.yoxcu.de (morty.yoxcu.de [194.36.144.171])
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=LAAivWHH;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3884606A31F;
-	Thu, 31 Dec 2026 23:13:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3884606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=yoxcu.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yoxcu.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF253606A6BF
+	for <linux-pm@vger.kernel.org>; Thu, 31 Dec 2026 23:55:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF253606A6BF
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yoxcu.de header.i=@yoxcu.de header.a=rsa-sha256 header.s=dkim header.b=yMUsn+bc
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 983C41D82731;
-	Fri, 01 Jan 2027 00:13:08 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yoxcu.de; s=dkim;
-	t=1798758789; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=Mh+ssy9ZGndcNzFY2hr/7EqkbbDPnXpsflnFLYzTXyk=;
-	b=yMUsn+bcREo2urWXEB7CRNH9uIX6vFdcakPUrxx7CkFaD4L/s27rR0h+VpItn9R832cBrs
-	wudBYRH8p/DjyVyxBvglYZfvIaGDmgnKo9E0Istpaqz+ZPffY3jUJXEzpfWOFQgGTr4Z1C
-	pdVItpJd4yyiuIo9byv4V+VbiSdKV+46nc7PmpLadQE4yzOlTpumGBXsRfaj2Zz+wDHsY2
-	ynWIJhZDftemdtz/g8OQRrgfhx55bRb5uONhs54NQ1Expg56FFYdvArRjKCCS+bvdo8sza
-	Ehvi4BtmaVpjHb9T6fwFm95D+4x5dW05XMmSnKeUY7mau3n+vcvvATwaKYqKcw==
-From: Michael Auer <mick@yoxcu.de>
-To: Sebastian Reichel <sre@kernel.org>
-Cc: =?UTF-8?q?Pali=20Roh=C3=A1r?= <pali@kernel.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=LAAivWHH
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:
+	Subject:Cc:To:From:Reply-To:Content-Type:In-Reply-To:References;
+	bh=tkT/F+JvnD3dGFi6HMadz7TeeR/NYXgLc8RbPQdRtAM=; b=LAAivWHHLwS0fPzwzJTcccoYag
+	zOZNZReXgZ/Zskd5kG1TIZiCpXrIORZ8vwkD0NleVvJ1Bf9mm16m9NK5+XogxYsXNltuhf8ZTEWtt
+	GUQ33gKhwcufwAHXy1ZliN8dePwwIHD/JlWeNRJU9Jd4IVlotg+rgUwq+PvlQM/GuvhLsiIZSTPZZ
+	plD8XABkxxFniBmQhjwj++gKX8zPX9TM2oiYa5YAaw1WCLD+k5elSNL4Bes7cYPQStScE3WbwBQFj
+	vT/lsapIWQ8nMwPeWGzQiOVSHQyXqWVCFGPk3tXI4iuB1OJiiYH6KMXbbwPRDrGmTbW6O3YqUj0Hk
+	jth6F1FQ==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: ulfh@kernel.org
+Cc: heiko@sntech.de,
 	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] power: supply: bq27xxx: wait for the gauge to answer after resume
-Date: Fri,  1 Jan 2027 00:12:53 +0100
-Message-ID: <20261231231259.2475111-1-mick@yoxcu.de>
-X-Mailer: git-send-email 2.56.1
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Subject: [PATCH] pmdomain: rockchip:  drop build-dependency on HAVE_ARM_SMCCC_DISCOVERY
+Date: Fri,  1 Jan 2027 00:55:24 +0100
+Message-ID: <20261231235525.927531-1-heiko@sntech.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -61,73 +60,36 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-A bq27541 on a OnePlus 6 sometimes NAKs the first I2C read after system
-resume (twice in 2621 traced resumes, the next try 11 ms later worked).
-The driver caches the error, so for the next 5 s the battery is reported
-as missing, and the desktop starts its critical battery action.
+Old 32bit Rockchip SoCs also have power-domains and while generic kernel
+configs will enable PSCI support for other 32bit SoCs, there might be
+special configurations that do not, which in turn will prevent the
+power-domains from being build.
 
-Read the flags in the resume hook until the gauge answers, for up to
-50 ms, and only then queue the update. Normally this is one extra read.
-If the gauge does not answer, the update reports the error as before.
+Yet power-domains are helpful for less power-consumption.
 
-Suggested-by: Pali Rohár <pali@kernel.org>
-Signed-off-by: Michael Auer <mick@yoxcu.de>
+Since the recent commit 6cc03818814a ("firmware: smccc: Provide stubs
+for HAVE_ARM_SMCCC_DISCOVERY=n"), we now have those stubs for when
+the option is disabled, so now can drop that dependency altogether.
+
+Signed-off-by: Heiko Stuebner <heiko@sntech.de>
 ---
-Changes in v2:
-- Read the flags in the resume hook instead of a retry in
-  bq27xxx_read() (Pali)
-- Sent alone, it does not depend on the other two patches of v1
-- v1: https://lore.kernel.org/linux-pm/20261121204137.848173-3-mick@yoxcu.de/
+ drivers/pmdomain/rockchip/Kconfig | 1 -
+ 1 file changed, 1 deletion(-)
 
-Tested on a second OnePlus 6 with a bq27411 (7.1-rc1 based kernel,
-s2idle), not on the bq27541 that showed the NAK:
-- 34 normal resumes: one read in the hook, 2.1 ms (median)
-- first 1 or 2 reads failed by injection: the battery stays present,
-  without the patch it was reported as missing every time
-- all reads failed: the hook ends after at most 59 ms, resume goes on
-
-On for-next only build tested.
-
-The analysis, code and commit message were written with an LLM coding
-assistant (Claude Code). I reviewed all of it.
-
- drivers/power/supply/bq27xxx_battery.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/drivers/power/supply/bq27xxx_battery.c b/drivers/power/supply/bq27xxx_battery.c
-index 26349f00ebd9..e303b84f6f04 100644
---- a/drivers/power/supply/bq27xxx_battery.c
-+++ b/drivers/power/supply/bq27xxx_battery.c
-@@ -46,6 +46,7 @@
- 
- #include <linux/device.h>
- #include <linux/devm-helpers.h>
-+#include <linux/iopoll.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
- #include <linux/param.h>
-@@ -2373,6 +2374,15 @@ static int bq27xxx_battery_suspend(struct device *dev)
- static int bq27xxx_battery_resume(struct device *dev)
- {
- 	struct bq27xxx_device_info *di = dev_get_drvdata(dev);
-+	bool single_flags = di->opts & BQ27XXX_O_ZERO;
-+	int flags;
-+
-+	/*
-+	 * The gauge can NAK the first read after resume. Wait until it answers,
-+	 * otherwise the update below reports the battery as missing.
-+	 */
-+	read_poll_timeout(bq27xxx_read, flags, flags >= 0, 10000, 50000, false,
-+			  di, BQ27XXX_REG_FLAGS, single_flags);
- 
- 	schedule_delayed_work(&di->work, 0);
- 	return 0;
-
-base-commit: 0573359ca7a313cfe272982d817e128af914aac5
+diff --git a/drivers/pmdomain/rockchip/Kconfig b/drivers/pmdomain/rockchip/Kconfig
+index 17f2e6fe86b6..b04365e70f06 100644
+--- a/drivers/pmdomain/rockchip/Kconfig
++++ b/drivers/pmdomain/rockchip/Kconfig
+@@ -5,7 +5,6 @@ config ROCKCHIP_PM_DOMAINS
+ 	bool "Rockchip generic power domain"
+ 	default ARCH_ROCKCHIP
+ 	depends on PM
+-	depends on HAVE_ARM_SMCCC_DISCOVERY
+ 	depends on REGULATOR
+ 	select PM_GENERIC_DOMAINS
+ 	help
 -- 
-2.43.0
+2.53.0
 
