@@ -1,93 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798698599;
-	b=c9NrCtUr+Dph4rk2GuiQF4jLILZeAUXsIXTzU51WzLo3gTdthY8Us1b/N2J0hGkHhB1I
-	 iFcBkys+yiDhegxvwfIDYkjd61uBzJeObKVBLn7NLorhLWICLEywfJ88nrur98SFyZ1le
-	 y42GhXOkBCxppTav3R3DmzgDmtlWLgt2rFeHjMk9K6gW5LpMz35iH1AL3eNDwX1GhR+ZS
-	 qNqcjCJ4nqYZlP6lQegJ4qvu+2X1L+kDxARVJnfC1dY9JXy1IL5jSVVh7mJWHqvYpR/40
-	 ypVZ+abK9Z0yaXE/2s1f0KTWxBkDP1HYEnvJELrWJZe5vRE0KrDY+s8wIvJt4wTr5kQ==
+	t=1798698605;
+	b=Gf50t3Q4Jaz7AZKk5TwxBHoJ6wEhPkME/E/rarXeY9oIM9tqyldVh9QXSZifMPtL55++
+	 ejfTpzMOHEVBrCpB3QKDynWvGB0zC7y8RR5FVWy6u9ZejoYTLpO1Apv6aCn6RLihZEwo8
+	 SN8rT+aG6lfqbRzyUvzgC29t984kXsRVDvvxfGakAcpqYz52pjciyWqk5yR9jyYZKbcdD
+	 dKsXlx8wOcMJ1MHRtndL6Fy5I1wz388E8sydPXTmvb1vBGOdAqSnzK69GlT4i3Kd3XvJe
+	 TMleTNfZxnL6ku93tEyp5M/F8RNKCVQ1XlMM95LN2LjRifFm/DWZgj8YzUv/FjH7hlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798698599;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798698605;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=KjaHQfDQ/GSAJ71Y8NMq0zw76YVPvX+tIK4pRaE8ICw=;
-	b=D0rAA3mFF8WaOaOo4qGnuprc1oGEC5U70iTLppwbwqIyIQowniGI8IaP/d9+RCtMpgOF
-	 16dpex/h5RrEksrfFItzbeQlxey1fCdAt+uQUNeyHDG6OJ21VCoqL1uIDwu3N4urBKr4e
-	 XsQ/ZA4HbnGoKkVz1+h1GNmiWbRAOZj9i1bn9A3Mf2AEfg146WFxpv++lM9sAbo1ntEQs
-	 k1Y/oYTFqF0BiCLhYtytQZfRhS260kkYxQZi70E30lcDh4kohLAGRf55kKHblFQUUXoqb
-	 Ok5quSBYI0rIPWDF3JV2LuIAm88yYK4rfTC6HVkeP/ng5AVjPNkcv/Ebc9k+lgLPBPQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=leW2Qgw1AOdOfj8g2FIc/HmxHT2saIGDqm3kS5ZjtaE=;
+	b=D4SEQNBtmlF3VWy2s6xfWxJO/1RW6Yrz/9URm88e7wHC2NXrLC2bzwXTq79NMirPAGvq
+	 Q9CG+NbxfGEED1nseggZ38fqnt86MDDHK0XwOI2/3anJKc8AJeuCYUNYyfR/yZgswIqxy
+	 e56nlxCAPFqKeKDrl7hAWeIRZZyEFzvvaQ+4llqWXb29dB5Y8Hzyf9PLXw7G8eqCenkMO
+	 LDEBSkbPNR4+buULswtKs7RVKXtqr0Xg3DVHL5F8DzmAYaNlrfpq14Ue/EmpRZzmOi1sG
+	 vBrJAM6jTnhf8EQpDSaNsrppQnF4FDHu4CCBb5wKJN0xYVAxnpNe99HGuL8VdILGQGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="KV/ncTzu";
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xMAcOxAA;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05A43606A31F
-	for <linux-pm@vger.kernel.org>; Thu, 31 Dec 2026 06:29:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05A43606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CF30606A31F
+	for <linux-pm@vger.kernel.org>; Thu, 31 Dec 2026 06:30:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CF30606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KV/ncTzu
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f47a86637fso39533315ad.1
-        for <linux-pm@vger.kernel.org>; Wed, 30 Dec 2026 22:29:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xMAcOxAA
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f715e64388so46838505ad.0
+        for <linux-pm@vger.kernel.org>; Wed, 30 Dec 2026 22:30:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798698598; x=1799303398; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KjaHQfDQ/GSAJ71Y8NMq0zw76YVPvX+tIK4pRaE8ICw=;
-        b=KV/ncTzug9PQVbALcHRC9iDXl5C33DxOl/nm/o/85OUDImVp0S9Bi/hYS0gFQuiQPk
-         xcKajgS+yp3FWdheoacN2FPrCxEdVKoLFgBOrpyol9SzX6TOmKPra+gWOpKwAxjWYetB
-         7EZ2O3x1cz/3K5T78AKcnaven6SWeJsXr/LjwL+vshEnw3oeH3Vjw3TSQ6eONsVSTIFD
-         JWYXit/b8AnjCNz/BYVEMC7QsaVhmCgExhXh0hUTRnr6stZhvLF114OTJs7RtAhjD5jd
-         mLDNenpPJkTXb1uW8caf4kSjyt0HHgGFbYZ/WmM5AAE0WqAfL0Ny+HM/ckO+2Xd5+egB
-         fthQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798698598; x=1799303398;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798698605; x=1799303405; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KjaHQfDQ/GSAJ71Y8NMq0zw76YVPvX+tIK4pRaE8ICw=;
-        b=GhpyC10pxiSR7ccuPZ7QoLNh33/ofc5eXvAC/IdBT0P6+Ba7WUK3UqWuB0EuRyPjDp
-         ulrjQw3GcBrPVjS9hoyxw2j5dA+skLT5FqNkueeaKd+ibw4qu3s43RuRXyb/4y9LBfvH
-         ajg+fd8XVxIcjVHq8NfBANJATR5JhZMeTYHZ4Z0P+lxzZ6gpillGUVBO4i/9ymHHRohz
-         yQ08aQfiwQGlq54C4TOqlkl0UfsSns5aLihYJdOfN/UmYBGI63x4zuoipuVwE3yPORCz
-         kQLm6Gcq1NI/aV5AbrNicF/4zJszlnTV0Q0beO7YuPsE94ww75uR9aMH4K5EvYe8dugO
-         aUsg==
-X-Forwarded-Encrypted: i=1; AL+hErGHWzJO/dZ6gfqY3AcdApy5uedB1/9oIW8wxfFwVhOoiKbmQcW1f/K9j1UpPm3u9BmLs3CTJgrBPg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFhvpKcyiEIH2djLgFW47MZqTxgBJSNpiHErzSRvGrlj/PmPoPF
-	eDQUL25TqAaKG0NcN76qQ8EpfHr/gRLCnvw0DA2cNRhp7GEEo7zTSu21
-X-Gm-Gg: AZFdTZdvPic0dI0JwPZXWZ2DPQSfA6leU9eAVWWDDLi4IJXeEyEN5BODythWVNaN4Yn
-	iPwT7KToOXmqSDBx0yJbWLflzqVlVanEP52z4Gg5fbfnDFJQIgOmQuepJajWJ5J0jkytJMMexDh
-	fmgS4d1aCIAlLLb/l0KpH6eCZiPj0LFqj2F8UMIVx3IbwaKRknRDdasfVtpSVMc1XqQ+vB18irI
-	LpSOnrSLydU6fyhSt5c2jE/FT4pxqUDBop8Fu+BnUEuAcd/YVHI5U88hED2VYzYn78v/vEs2+pI
-	EJra/tIaNG/e+Fiocv+nuJiLR/1NS4IG1yV9VirCjssOWIDjrZvvr+E5Fiq+QsJAmdaetvIa/qE
-	To5lmPjTdUfctachHDTLJaCQlLdrqyhg+TMN8mYGh1rBqpMcRn3VG5fkzmjzi6MzyDvznbnlfcg
-	RR4VEHFUo8+pXxeww5dk3sgF9LcUl/IZrQj1Zkj9BJsjZT9HPZwaQqfq9pgp239x0GKTPVjSL1O
-	1sFTLI1GxjRf0MaBEmyk4tI6HiPqgI96JZrkvQFe7Os6zUiJP/x8BaOQLV88VFu2i4P1FpsrZ0y
-	ip9PJozjy3oJaGJf1Fmv5lzbVbTW3Hjc9TBQFArxTodFZxw/mM1wGJbYt0MHqyZWz4dGyfqVL5G
-	XhO1ZCOqI7hdhBe1C3cMLxVHu+rqPJ8Mxfg2ryMqkvztzXWEspGKBvcDgqqFAReHc+qQTh//6tt
-	wi15ZYM4Hucb0QcshDhZ3o+g==
-X-Received: by 2002:a17:903:b0e:b0:2f7:349f:a746 with SMTP id d9443c01a7336-2f7722fd226mr262456595ad.16.1798698598349;
-        Wed, 30 Dec 2026 22:29:58 -0800 (PST)
+        bh=leW2Qgw1AOdOfj8g2FIc/HmxHT2saIGDqm3kS5ZjtaE=;
+        b=xMAcOxAAGqfTDDrZq2ghR8xGs+Ab17F9uSJt5fS3ka2PWJ3+DNNTI2pwfpfJ49VYSV
+         UsYzw+GqJQk91YS8oL8mT4MIYlEUMBRccnjDwJWUXm4QGKpbmXzaQQIi8yj/ADv2WuI/
+         SWoALV6XWOF98VuadtqX1x+VBSiNbq6CL4bPhpng8kncCULSmwnuqw4YZ9qufME+rrrr
+         hM863fibDgDxC8v87C7Kk5vs4yWsr00y2krblo6QER/ztrPL6uxoj0CoxvuuQ0J9gK4W
+         jIJYwwvaSyQUS0adTu+PDEkriRZ+UDiCUy6tFO+/gtArEjGBYYe4tBzGvJXWKj9PnN9Z
+         yM3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798698605; x=1799303405;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=leW2Qgw1AOdOfj8g2FIc/HmxHT2saIGDqm3kS5ZjtaE=;
+        b=gCYP81BVDFSiLh7y73l83NbR4RAtdf5BdRyeNDEkMFvE9RydA9fwgcAfl0A40OOVh/
+         YCwUh1DVUEM9ci3oGZYWQtDLSbUgn2LrcyGlLePKPGsLlo3+4psHtc6akeirM+5lTR8a
+         mE59SDXDiy8OfHKGakY62pmlgO2O9sBDiZCksiEl41UBlyiuzsrCECnLr9LDFqVkydFn
+         AWUVeNH8Nk94rTO6wD9nOnSeZaYxQWu0Xs0t+JmKYsiim/PGEv7uDk/p3Op+uBTREYpG
+         kvHsn+Pe6jybhQBkdsoxwUNX6F2sjWwPV6+nCpYQ86AKfiuz+tFHt9Eim8UTcC1FhdvC
+         /rGg==
+X-Forwarded-Encrypted: i=1; AL+hErGFaG/2uLOu+GlSYhuYPx34ba1XNLsZsGN5+4G5OnJktmuUuNpOzbc8WLtqY1OYU92haLqbgkiOYQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFlEVcm3f3iVKTDCGnDrBnAXLtkflUtwDHi94TXBxTTxhJ7MvdG
+	co167QRuUQ4v7y0+XeVliGrzYA0s0XRrrLA/QQFXrLLTEkHfm8UcvyiucGDcsRRLP1ylmUux
+X-Gm-Gg: AZFdTZeRXD5VVYNcD3HluihuPwRQPO7XE9iWG8Jf2XSJ7+8OGROBb/K/vj8PeNvCxwx
+	XuMTCHcm+1BRLSDYRsokBA6zvZsZ8wwDEXS5favqFfxXDpItkgYXAr1kTrBf/bwD9tWdnd1Y2Ph
+	pv8v3CYAMzAq9YMComN084aUQNqp7OosDrCEy03RCcl6A84XaM1BXtnqTVI1CaD31dmfUoYkMqg
+	3uKgVE/DiLfMVVy4Fe/998/G+b8OjwJdbaTrJ30hYIEn/+JszvRrvWVIyM3UTbevp/UThgOScU5
+	tjZpXT/10UmQvVaDs/gVLVLq9IR4XF3eAGUUJUWsWPDrCmsjqZfNy8m4727CijSmY0HwVD6ftFm
+	BTwoG6zFyhf9iXS7JTQMhQvhCP4e6msolsXen50LDAYnWilV7sCq2elB2wnlROFpKKGq2Zrqv5/
+	oJO/azm+6srOVvZVRgkcvlqvZVMzlGWqwSuWOUTk8CwDkbDq/QazPFsv/rHCgFFx374NC5+tHaq
+	cJXyHD/RVdEyIn7t0y/urk5J95MW0oi1az/IORIdEWqXNB+2TRdIC5WisCDcPc21bfG0btiZvUW
+	Z1dj4xtRb5R4Y2LGapDLdXJLR7lkVUTjLYHuXwuxfooLOKQB6GE4t5agmYsKa5m6hDuipFEBVK2
+	Neknd34oMvSCOv1+X0e1n+1Cy/QuqXU7sGgZpr5E9+AHnA108KwUnyY2j5cfrIVvB+PQujuL5Uf
+	q0ZM84hNgLtDifuN+XLNNa
+X-Received: by 2002:a17:903:298f:b0:2f7:23a1:d67e with SMTP id d9443c01a7336-2f7722fdd4amr214799565ad.47.1798698604726;
+        Wed, 30 Dec 2026 22:30:04 -0800 (PST)
 Received: from LAPTOP-OTIGOKOF ([103.172.183.78])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a1a0120sm243924195ad.2.2026.12.30.22.29.56
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a1a0120sm243924195ad.2.2026.12.30.22.30.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 22:29:58 -0800 (PST)
+        Wed, 30 Dec 2026 22:30:04 -0800 (PST)
 From: Carson White <carsonwhite060@gmail.com>
 To: sre@kernel.org
 Cc: wens@kernel.org,
 	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] power: supply: Fix AXP717 voltage and battery temperature limits
-Date: Thu, 31 Dec 2026 15:29:48 +0900
-Message-ID: <20261231062950.815-1-carsonwhite060@gmail.com>
+Subject: [PATCH 1/2] power: supply: axp20x_battery: Position the AXP717 power-off field
+Date: Thu, 31 Dec 2026 15:29:49 +0900
+Message-ID: <20261231062950.815-2-carsonwhite060@gmail.com>
 X-Mailer: git-send-email 2.54.0.windows.1
+In-Reply-To: <20261231062950.815-1-carsonwhite060@gmail.com>
+References: <20261231062950.815-1-carsonwhite060@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -99,25 +102,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-These two independent fixes address power supply properties whose
-reported values do not match the underlying settings.
+Register 0x24 holds the AXP717 power-off voltage selector in bits
+6:4. Using the masked byte as a selector multiplies the step by 16.
+For example, selector 4 encodes 3.0 V but reads as 9.0 V. Passing
+the unshifted selector to regmap_update_bits() also clears the field
+for every legal setting.
 
-Patch 1 corrects how the AXP717 driver reads and writes the power-off
-voltage selector. Patch 2 converts temperature limits from degrees to
-tenths of a degree when the core exposes battery info as properties.
-They can be applied separately.
+Check the voltage against the supported range before subtracting
+the minimum, then use FIELD_GET() and FIELD_PREP() to convert
+between the selector and its register representation.
 
-I tested both fixes with local KUnit tests in QEMU on x86_64 and i386.
-The AXP717 tests used an in-memory regmap. A software node matching
-the Chagall operating range reproduced the temp_max error through
-the sysfs formatter. Both drivers were also cross-compiled for the
-relevant ARM or ARM64 configurations. I have no hardware results.
+Fixes: 6625767049c2 ("power: supply: axp20x_battery: add support for AXP717")
+Signed-off-by: Carson White <carsonwhite060@gmail.com>
+---
+Tested the read and write paths against an in-memory regmap for
+all eight encodings, including preservation of unrelated bits.
+The Anbernic RG35XX 2024 DT uses this driver. The 3.0 V example
+is a test input, not a board default.
 
-Coevon helped trace the property paths and flagged the AXP717 field
-handling. Codex assisted with the fixes, tests and descriptions.
+Found by code inspection with Coevon. Codex assisted with the fix,
+regression tests and write-up. Tested in QEMU on x86_64 and i386
+with local KUnit tests. No hardware test.
 
-Carson White (2):
-  power: supply: axp20x_battery: Position the AXP717 power-off field
-  power: supply: core: Report battery temperature limits in tenths of a degree
+ drivers/power/supply/axp20x_battery.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+diff --git a/drivers/power/supply/axp20x_battery.c b/drivers/power/supply/axp20x_battery.c
+index 4af1a209c..6961e7da4 100644
+--- a/drivers/power/supply/axp20x_battery.c
++++ b/drivers/power/supply/axp20x_battery.c
+@@ -564,7 +564,7 @@ static int axp717_battery_get_prop(struct power_supply *psy,
+ 			return ret;
+ 
+ 		val->intval = AXP717_BAT_VMIN_MIN_UV + AXP717_BAT_VMIN_STEP *
+-			(reg & AXP717_V_OFF_MASK);
++			FIELD_GET(AXP717_V_OFF_MASK, reg);
+ 		return 0;
+ 
+ 	case POWER_SUPPLY_PROP_VOLTAGE_NOW:
+@@ -756,14 +756,17 @@ static int axp20x_set_voltage_min_design(struct axp20x_batt_ps *axp_batt,
+ static int axp717_set_voltage_min_design(struct axp20x_batt_ps *axp_batt,
+ 					 int min_voltage)
+ {
+-	int val1 = (min_voltage - AXP717_BAT_VMIN_MIN_UV) / AXP717_BAT_VMIN_STEP;
++	unsigned int selector;
+ 
+-	if (val1 < 0 || val1 > AXP717_V_OFF_MASK)
++	if (min_voltage < AXP717_BAT_VMIN_MIN_UV ||
++	    min_voltage > AXP717_BAT_VMIN_MAX_UV)
+ 		return -EINVAL;
+ 
++	selector = (min_voltage - AXP717_BAT_VMIN_MIN_UV) / AXP717_BAT_VMIN_STEP;
++
+ 	return regmap_update_bits(axp_batt->regmap,
+ 				  AXP717_VSYS_V_POWEROFF,
+-				  AXP717_V_OFF_MASK, val1);
++				  AXP717_V_OFF_MASK, FIELD_PREP(AXP717_V_OFF_MASK, selector));
+ }
+ 
+ static int axp20x_battery_set_prop(struct power_supply *psy,
