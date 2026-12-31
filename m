@@ -1,123 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798728146;
-	b=oKy3ot2I8tF5/Fg1rU2EehdBGJuNROPnQ6QVAN1dpE9ACk4kUMmdrxUhcpaExQGC/Ery
-	 h/VcEWNyRstgtkZdQpDIrvBmj9DeBen3bI1FuNc4BffGWMlfXgsfBOQowUFmr+S8KtJm8
-	 Rb/uXnk25J16lIojh7OiOyWWR39fEkM4pZ9WmyXs0GLAKNL/z4UpgOXPANb4pH6CO03tz
-	 2kS4jOR2+2haVdfsnkBqCWWfW1cJ392/xrGLIRlY6UP94wKwhTIl1jQOhJIJ6i0Zj6ARV
-	 oq9LiXgkhq20qnlcfZBPtwwdWdg68A0bcaRWD0cTKdiZ5syuU1BFLL5QCPdXJMrsqQQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798728146;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VkNdArEz2WRH0VqG5QNAP2HY11qPYcLPZSt8sW1jY8Q=;
-	b=xsCUSJqnjn9mqbFWiKXPivXyzowbCowdf4QVdQWTWe+PCq67X95iwD6wS43IRR2B5jff
-	 CyA0qgrfXWdKj3nQzh/nWRa+ETzWxyTLSH28DTS5fkohOOmM1k7GIA2M04dcrepqfPImf
-	 QsJSMjCWbniAZW1+U/HuZi99QjT7KPHRkC+T6NAem9ickSJI0luAoh73AHz9puN3GvLFQ
-	 kz0c9johuUHbIa5Sb1f9nM/zYRIJUgmQ/s5hvfFImlXmM5bKh5xedxNl60Ho0MHdHqEic
-	 zidd4p4UQKC61AVYcwITZ04YYWDPE0NpjxWh3tz1yUN8LaytHGmDR2q5nmFPe8btH0Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=astier.eu;
-	spf=pass smtp.mailfrom=astier.eu;
-	dkim=pass header.d=astier.eu header.i=@astier.eu header.a=rsa-sha256 header.s=fm1 header.b=nANld5Ug;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=sFMJgS2z;
-	arc=none smtp.remote-ip=202.12.124.155
-Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798730543;
+	b=cmLkDmdznDDsGGtOUGJqN2hhZ8XwY7Kr2vqNhJ85GyfU7tKOStcvDO6V1h/PBfb/8CUK
+	 xF2bOShbw3Isv1NXWjQixQXngfR6c7GLS8H4Wyadsw8dU04MMKiWppgz1tV8upLIiyx68
+	 pBVvLus2gvkMiLnyXAZa1FpEzkEOXiH42RTb7mzptRPyLwjzPK8y6UOnh0GfOp8Wsr9S8
+	 Tq+2G2DFO0mk1SU9J61fPOy84+HK+NLzayqc0bZ5C4KIGxhGGvl0RCSB2B1vy6tA8ksZI
+	 SPVNRC0XcBAxsiqrCCE3zwKZpM/DtXzTBsZz4GxjWYMwHH/mUNDfP4r+/dKBQiIe5Ug==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798730543;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=klIV9pUqMM0EpcJ2fRIjKHN2pZojgMZt8YluIDan4nw=;
+	b=esn7C8sylTowSmSMmFRHierZ+p24sMbj4Sp1f/amu3wM0O6YZhC9bPTrOrJrWlXy4eCE
+	 IXOJkNa5AkzgU6DN5ylJCYTFmofkrnfcVdkg+FBTxjdGD0EqsH66S389YtEy3mqPEjzWA
+	 DJQWF1SW3pnKXCYsv3rYHSzCTI4tEG8uSNSYQzs/1GEfh+OKmn2nvEpXQWbU3MznLi2Kf
+	 T38A6YD31rg1NDHTbJ4OEVLkW2DwCrwAt9FjOZrzS5SBTeuTLJ/P2K6izr9RYnqsSsnwG
+	 qZkKzEa8c1Re/qn6plShQL+Ny0d+IqWn75CR4LhkAJslr+IoiM+FZB26CCnp+xuYVvQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lDTcbwd+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B4EA606A31F
+	for <linux-pm@vger.kernel.org>; Thu, 31 Dec 2026 15:22:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lDTcbwd+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798730542;
+	b=CubHTWcVi2bCdhnNj2atFX62+IXQkPDZ98v6evTwnTJViJV6AYYgI5In/k0lUHAQMhui
+	 NM+0eivsPdDKNMfNlkehWi6hg1bLhxprMERvFT4IxsEasAs3LM30yyHc0e91R6hDCLsjM
+	 xIT9YloMqnB94iNPA9ztALLvCVBo+BgIWdntqJDlBPQZyz9CE2D1nDIeVt9dAIkf5Ul3q
+	 wnYGSEXi9JRiImNg6Lj02ofzqxk74GR+4v2V7kfAGLDoK4ALdIghOfdElkJkPTSJJ1rix
+	 ApZrFXiVTdWGQB1NNNh7mg98UQXBz9wPi8ID9BJiGQUZgNxnn2h8NhRwkKS9kXVtuFA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798730542;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=klIV9pUqMM0EpcJ2fRIjKHN2pZojgMZt8YluIDan4nw=;
+	b=UrA6LcBOJa4kVvyZlvWlIRna1GvO/KMBJ9VlrhfcG8S3C6VnteBOsTPukq6OS2z2H8TU
+	 Ev02q+maXbBbuGLPFJd6ePAy6ZsxHhN8J9JsxrLgxo9coMcvxkJk5LTC2645HLlQeaMGz
+	 hhQ49wBUEKi4KdeYzjovz7uNt85F+s6ckT60YjfUYSVfdoqvCRQCe/B4WzA9M6MqPOJ2p
+	 eMBEnCjGclNGbxX3qpiC5CLGDhM0OrkocQL2fAQ/B4+6LLP5CAdMTlUqjI/yua0WYqY0P
+	 cAVRJ3aHFzEGQG6Zdie6nnsQbyQM99wpKQ5kFiP9rwo6EfPTyRJPISSc+slXofn2yaA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68091606A31F
-	for <linux-pm@vger.kernel.org>; Thu, 31 Dec 2026 14:42:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68091606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=astier.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=astier.eu
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=astier.eu header.i=@astier.eu header.a=rsa-sha256 header.s=fm1 header.b=nANld5Ug;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=sFMJgS2z
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id D0A167A00E9
-	for <linux-pm@vger.kernel.org>; Thu, 31 Dec 2026 09:42:25 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-10.internal (MEProxy); Thu, 31 Dec 2026 09:42:25 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=astier.eu; h=cc
-	:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm1; t=1798728143; x=1798814543; bh=VkNdArEz2WRH0VqG5QNAP
-	2HY11qPYcLPZSt8sW1jY8Q=; b=nANld5Ug1sHMUpYGJp/cmPSZfuONLFokoVwfZ
-	W+VKUJZgK2S7uaSX1plHGkW/LPGqQVV+Xi40V/gPeJS8CABiJQzhI89yTYlvTexB
-	IGFenjJTKMkH5qRbQWOZ/gs7VShCr5CxugWmsVmcbS0whojSnnjGTjPjfJJ7vatY
-	wPE4f4Q2rKKuWbRx505aHesefOFxYI0zXnOMyLK5AjnFEO0fTQ9y1f23J0Mpdct7
-	r18Ohp+cEw2LHbZDWW4PpD9pIlXW83M1hvAKN0WfDJ0b90Q8H0teWyrNEaCY8Lfw
-	4skqzL+R2zAaogDWP6dwpKknAYMzauu4iuZwEWZMe/LQobVgA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798728143; x=1798814543; bh=VkNdArEz2WRH0VqG5QNAP2HY11qPYcLPZSt
-	8sW1jY8Q=; b=sFMJgS2ztKo4RxlsI1HauW/UcPMKyfpxSWiYdObqORBi72is3X9
-	3VKoAg5s1g2MwIFEEliBtSjs6yZZas3EPHBAL3OoIZSLFBJ+yvzzbHKUdL5py8xy
-	Sz+lGJ+liT1eTRpK1fZ9ABH4Z2qu6QHx1vTIQsQk91rB3OkER0ArDr9mNrcx0XMa
-	B7KO07eCvVh8+AaXHUrW9EF+mTEY+7AtC6KAwoCgai3DLca6lk6vmZo71V1RnNlf
-	y0dL0tAOSXlomMTsWqODIoLvbYwHP7c9lQvjGVkYMX/t7QKd2gl26WbMYeW5jJ+n
-	Nm1PKq+oW7TEbAWX/usqq0/bCTqCDL2mzog==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=astier.eu a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798728143; d=astier.eu;
-	mf=PGFuaXNzZUBhc3RpZXIuZXU+;
-	rt=PGxpbnV4LXBtQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm1:rsa-sha256:KnYszhTBMWrk/+4jNhI3RJpgv5ikxzr55iy1uDQpAzFFiD/
-	SEpPs63gEPFymczklH9KpTf4hoJRyuFvwNtP6cGqg80ABupi1jpscZw1ac9pflBs
-	rhShskAXLAYMy44VSun+02O9rqh/GmJuuFDA5FrMy3dleXHFgkc4QTE+MEUfPspP
-	CF5GZrGYbNy7VMLcH7MoOrV3uEILNInAUbPtvF4ROu38POdzo9vvlcPx7LKXNe34
-	bPfD5GwnEIhNQ5L0u3SKkCfG1H2yFssHxtXe7cyq7J4cq4iL3fgbQvlF/yXym60U
-	cqDJEwuD8DLOScQe1h+SGGYE965e89sFCzCxLag==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:s8uNRmlGb7QLPXFwO3oQySfuSdsy4Jqxz56/lqinPts=:vCVMv6rxcI3hee86Bfg2MOkGpZCL26xQMtZA5rbblx0=;
-X-ME-Sender: <xms:z2k2awVC2zLV6WD9G2oexn_ZEH4IVcpQ6ZUpy0RPGbBj7_TUQ-TGWw>
-    <xme:z2k2a1BQ6eh5vE7c98HQOXTMGAsnNXwI3NvAwtdnfQReB4-7Zl47bv5AVJIyEeLxN
-    aRJ-ue5kEhqR-L1C56vqUZIhfpF7o5Ubd-HhdETMAClpIoB8SGKBiV->
-X-ME-Received: <xmr:z2k2a1EORvx4fGJig2KHLIgXceyAOi3r35n8BaH-Nv4RSkWGd1inRLmdzX6i74VGrQEylu9FKzh8ZIOlxH9oXQ>
-X-ME-Proxy-Cause: dmFkZTEIHjqADzXMR6yIEWo+HTSJ1BnLsmABzzvN3FVkyAndq68M4uKNeyRORP644GTojK
-    GtHPKiyATLJhRrll5bWddjVU0SMiGCTPHg7eqIWh8jB3GygIBXgRggH4ZrPJS6JymdOge5
-    0PMTxzU/VrwzHOuW6TOwgb9iC9aY1sWVIAKAqkFvYMUV8YrNN9K7ONY3Nl3GtmRjFgb7e9
-    QpjeWQc/GvWj0cZinSq6JKTTYYdT5DG3pREtpPLE4VumQbDPHyg9Tpg3JVlLq06Wq0Xk6v
-    VOiaS7phwnjvHjfi5w+x8SMfE6KuDSPz1/k+YgV3r9ijrgqzHTAgFFbMoGvFRssTwTXAYT
-    IQtgKtM5/+qHsV+4D04pFR3bc+fE+yxdj0oRsblW4vanwL14dPicEmeErwMpBVZtkAJtPe
-    KBbLmomQupFFmn+kiB1GT16HxmK3sqtme5DbnPXg1wQ96WNjtr6qDeEiyAMwbBg8LZcxj+
-    U+xR4ocr9mF9Krqwo9k9k5UH5z9E5dWduPJnk53KQG3IBQSoMW+RIsQwwLTgStr1FMZFQJ
-    ADVZU/syfWvhFyzsD2MvTTio58cwUsMGMYZ/sCtLygp22w0+kltKXSkevjCxzWoeeO5Fwi
-    aGURK5ZDwpRoKwNh4clzUNMeDcrpRTyKWKgTxhStBZW9MsUJCWk7Z7JS2Nqw
-X-ME-Proxy: <xmx:z2k2a27FKEMK2vcLdlz3DnbM6OlT0Mapn83OVYvdMpqfSH5p4nkZlA>
-    <xmx:z2k2a7kcyxJ6s0_xIDYUaAJ_t4WeOLZFIYfDDaxEJE8eqrtHk4rxLw>
-    <xmx:z2k2ax5ySpVc3qI1e6xrZmS9lnP_mArQKwuwRYQQ3h0mpbgKHf4DMw>
-    <xmx:z2k2a8Ri_wYl5aJpUw760cEcPP_9TPYihKDy-pXFPA2AoDucj_jBvQ>
-    <xmx:z2k2axDLYvUBwaWWBEMa7L4ihq4fg5pqxL3tVlFFRi5RFnTp8Z0FS43m>
-Feedback-ID: iccec46d4:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 31 Dec 2026 09:42:22 -0500 (EST)
-From: Anisse Astier <anisse@astier.eu>
-To: Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>,
-	Neal Gompa <neal@gompa.dev>,
-	Sebastian Reichel <sre@kernel.org>
-Cc: Satya Benson <satya@benson.earth>,
-	Anisse Astier <anisse@astier.eu>,
-	asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-pm@vger.kernel.org
-Subject: [PATCH] power: supply: macsmc-power: fix unit of charge counter
-Date: Thu, 31 Dec 2026 15:42:16 +0100
-Message-ID: <20261231144217.67479-1-anisse@astier.eu>
-X-Mailer: git-send-email 2.98.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 302991F000C4;
+	Thu, 31 Dec 2026 15:22:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798730542;
+	bh=klIV9pUqMM0EpcJ2fRIjKHN2pZojgMZt8YluIDan4nw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=lDTcbwd+I4h90H24IE5gfMdBzFLVu5UuajaSjrScP5AJdGSwR1G4P7r/l9iqfY4vC
+	 XDU0LIc+jDDZpEXJB1cQTKMVdbfiXtmmmhVvq6qN9Zpj+Wc7/Q0L/YaZmvfSkCQKYh
+	 gn2dNa3h0M4LfHH/2gYTJTjmepkEws5Vbn369i7XOR3jK441B1Ndrv5f53aMIx+3S2
+	 3QOHtR40nKulUsEVBeOJsemrGCAwgFzay8e/Abgi5y8SsIcqMHFqPpIrZhLKMN/01D
+	 zrNegl7guOSfK84LYBgO8EcgpIWQghNmDOF2lNbU0FkoO38Z2QX/F8CB7lZzuWT8nf
+	 C63iMILzO0zQA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B07E758F0A;
+	Thu, 31 Dec 2026 15:22:21 +0000 (UTC)
+From: Chanwoo Park via B4 Relay <devnull+pcw1658.gmail.com@kernel.org>
+Date: Fri, 01 Jan 2027 00:22:22 +0900
+Subject: [PATCH] intel_idle: add Wildcat Lake support
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -127,54 +82,68 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-intel-idle-wildcatlake-v1-1-074c8b5ca52c@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMUQrCMBCE4auUfTaQrGLRq4gPaTppV0OUJLWF0
+ rsb7eM3MP9KGUmQ6dqslPCRLK9YYQ4NudHGAUr6amLNrTbaKIkFoY4BapbQO1uCfUJ5y8eLYT5
+ 1/kz1/E7wsvzDt/vuPHUPuPKr0bZ9AduB3oJ6AAAA
+X-Change-ID: 20270101-intel-idle-wildcatlake-fa2391224bf6
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Artem Bityutskiy <artem.bityutskiy@linux.intel.com>, 
+ Len Brown <lenb@kernel.org>
+Cc: linux-pm@vger.kernel.org, Chanwoo Park <pcw1658@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798730541; l=1476;
+ i=pcw1658@gmail.com; s=20261231; h=from:subject:message-id;
+ bh=/lAG+YWHWuCRaK24SGRah6/1Yo3dSCFhJxMx+7mSI60=;
+ b=SOK0zslrHyKDJfOVsQLBSF4+d65zmHTmCFHe1TWRbzCLFyYN4+BQmL3Qj/2qWY53rxBDGILDm
+ ANIcUctGZc9BZVuWFREOBKyyIggD8A6nn1PZRK687ZJZm5dpq5wuNaS
+X-Developer-Key: i=pcw1658@gmail.com; a=ed25519;
+ pk=nhPk1g8Olo1Anc9sKGQp99ThZKX06Z4+sUzzZslmvmU=
+X-Endpoint-Received: by B4 Relay for pcw1658@gmail.com/20261231 with
+ auth_id=2066
+X-Original-From: Chanwoo Park <pcw1658@gmail.com>
+Reply-To: pcw1658@gmail.com
+Content-Transfer-Encoding: 7bit
 
-This unit seems to be in mA/s and not uAh, as it should be in kernel
-uapi.
+From: Chanwoo Park <pcw1658@gmail.com>
 
-This can be seen easily with a simple test:
+Wildcat Lake (INTEL_WILDCATLAKE_L) shares the Panther Lake C-state table
+(idle_cpu_ptl), but is currently missing from intel_idle_ids[]. Without
+this entry, intel_idle falls back to ACPI _CST, losing C1E, omitting
+CPUIDLE_FLAG_TLB_FLUSHED on C6S, and using uncalibrated C10 exit latency /
+target residency values.
 
-    cat /sys/class/power_supply/macsmc-battery{capacity,charge_counter}
+Add INTEL_WILDCATLAKE_L mapped to &idle_cpu_ptl.
 
-With 70 minutes of discharge (sleeping, mostly), I lose about 2% of
-battery capacity, and charge_counter reduces by "333170"; if it were
-mAh, it would mean I have a ~16Ah battery, while the current charge_full
-of my battery is 4.2Ah. As mA/s, I get an estimated battery size of
-4.6Ah instead (FYI: design size 5.1 Ah according to charge_full_design).
+Tested on an HP OmniBook 5 (Intel Core 5 320 / Wildcat Lake): C1E is
+restored, C10/PC10 residency and S0i2.2 sleep work cleanly with reduced
+idle power draw.
 
-On a charge cycle of 10 minutes, I see capacity increasing by 10% and
-"charge_counter" by "1591643"; and I get the same result: ~15.9Ah
-battery as uAh, and ~4.4Ah as mA/s.
-
-After this patch, the reported unit is now coherent with document kernel
-uapi.
-
-Signed-off-by: Anisse Astier <anisse@astier.eu>
+Signed-off-by: Chanwoo Park <pcw1658@gmail.com>
 ---
-Before I sent this I did a bit of research and found that other people
-had independently discovered this previously, but did not submit it:
+ drivers/idle/intel_idle.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-https://github.com/aurora-silicon/linux/commit/583391ef8579446787a391a22fbbbcc994ea7e4d
-
-Adding the author in Cc: as a courtesy.
+diff --git a/drivers/idle/intel_idle.c b/drivers/idle/intel_idle.c
+index c23706f0a..993dbb66d 100644
+--- a/drivers/idle/intel_idle.c
++++ b/drivers/idle/intel_idle.c
+@@ -1717,6 +1717,7 @@ static const struct x86_cpu_id intel_idle_ids[] __initconst = {
+ 	X86_MATCH_VFM(INTEL_ALDERLAKE_L,	&idle_cpu_adl_l),
+ 	X86_MATCH_VFM(INTEL_METEORLAKE_L,	&idle_cpu_mtl_l),
+ 	X86_MATCH_VFM(INTEL_PANTHERLAKE_L,	&idle_cpu_ptl),
++	X86_MATCH_VFM(INTEL_WILDCATLAKE_L,	&idle_cpu_ptl),
+ 	X86_MATCH_VFM(INTEL_ATOM_GRACEMONT,	&idle_cpu_gmt),
+ 	X86_MATCH_VFM(INTEL_SAPPHIRERAPIDS_X,	&idle_cpu_spr),
+ 	X86_MATCH_VFM(INTEL_EMERALDRAPIDS_X,	&idle_cpu_spr),
 
 ---
- drivers/power/supply/macsmc-power.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+change-id: 20270101-intel-idle-wildcatlake-fa2391224bf6
 
-diff --git a/drivers/power/supply/macsmc-power.c b/drivers/power/supply/macsmc-power.c
-index ad2c4dea0334..142ce173af65 100644
---- a/drivers/power/supply/macsmc-power.c
-+++ b/drivers/power/supply/macsmc-power.c
-@@ -442,7 +442,7 @@ static int macsmc_battery_get_property(struct power_supply *psy,
- 		break;
- 	case POWER_SUPPLY_PROP_CHARGE_COUNTER:
- 		ret = apple_smc_read_s64(power->smc, SMC_KEY(BAAC), &vs64);
--		val->intval = vs64;
-+		val->intval = vs64 * 5 / 18; /* mA/s to uAh */
- 		break;
- 	case POWER_SUPPLY_PROP_CYCLE_COUNT:
- 		ret = apple_smc_read_u16(power->smc, SMC_KEY(B0CT), &vu16);
--- 
-2.98.0
+Best regards,
+--  
+Chanwoo Park <pcw1658@gmail.com>
+
 
