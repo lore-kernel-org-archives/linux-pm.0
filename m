@@ -1,56 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798815015;
-	b=2c6sN4ImGqkoBqYTI+4yC7USCPu27hOTd6PgQxP4iaeoitYX8J+xbUrOvy/j0sf2DL1Y
-	 P/yo5QGkjnns+2Q9GIVoxJmVaLs22b71/C/dtvn4bOzg2U8Up6DecU+ZKVMKWiWrfBj9u
-	 VcAuC/CeBYHvomeqywpI3f9quPhLf1myrnTooC31JGyOznr0KCYrCSFHinDvk4CZ3fYi4
-	 eRq4nET/ydPhyPtC82Nk0atTL1OaaYIS7Nc+Duw0yHwKZ4sPSQQrCZi9bQPCRU2zOwH8F
-	 3UrT/PkEvpHP0Um282cNpjDtsRKmTOJVXUfx3Bx9inwTkIWyMMGPhD46R7p5dHKMc7A==
+	t=1798816214;
+	b=OXTd4qJ2AnKRRUOoJUjUkVy1vVPNk5vyoIc7VCRzRVlxU84XI68ZOU7DBfhL+OWIVbC5
+	 LbFOtrhiJx7OhngXjyR5ECczUulA2U+RbXT+SiwP1bqmzCkqWjTzi2ccHwWyCHNLcqskq
+	 Zqp3yZqeQxIg4S4Eb8wediTynYmM3LKB2pIpUj9J7XToE0aKq+z8ehbZvD14m2AZockxz
+	 +ewwW2loolmZeIzJWWXmGBnSCfJsb4WWLQo7RRKK4EL5HELB0WBMswY1Zj/Bdqwheaxpv
+	 uwej4gvncJ6HZaY5DdTlmqn2jqG2k6TwmbBNpmRuj40RBOulUnnKaj4k9I5emJ1R+1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798815015;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=dLf0q7OqhVT/zgadlFHWc664ddO8/p5udqpDw43xYrA=;
-	b=vzGEcnkcEAmEhsuXNKYuerFvO+j2dtnk3tLSMcyjmJ/Mbspb6KCdehd6YcCpYsJfHrLl
-	 bFO/9+kMVPNDT9AQzXCZw/mPWTPQE4ByYoOgTPw4VUVy7WV/J3ol9GuG04quiyjJzLMEn
-	 qRobVEd9YsdfeBDiKNyDkVXQmErSZejxQ0Kne7Ufh8uwJ6pWqYnqtkMMwUGPqaCMkcJn8
-	 LyGs8NCwf6y1xbljqt/y0/IU1Xv5l4twqNDUSjV0GUNjaPC6htOoP6Fcl+9la6WuBDxPv
-	 fjvZNAC9HIeTKcrUiyI36RAmVFkje8bZPDUhXo0hpv7tzllxdU4Rpbgyb1oURLLFpTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798816214;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=RJeg8RcRq216oObka+j0NLi7HGnu4R1r+JwUayLkaXw=;
+	b=RzED2sSNSFGucv3r5TN37S2KBlCYA/Db2pyIWgYvF4IISn6ZpZQyaAm253K4oqcQELwh
+	 d15FRioykzj1876j0ZCB0WCeXwqVVGApL4QCvBxDTOOYOiFNIV2tqmN2bUfa9GaU0+QBE
+	 mOgVjIYhbU2cLgoZvM7Ne2bW3+H5v1SBAOxgg8J0aaDpDRrD49wctkPU3xyYltYmMHuAP
+	 ULVE7GzKEmF1I2Me12WhspwQM1qwgJ2IcdpdetrfM/NDb7m+yyOawqh++tNZZRizLNA+W
+	 KlHZJ58iWhHv+Du74f62JCjlbqv0+0+vUp5lfW1p5LG+QsmzBGSxEoqCcc+shByaOMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=YxTo4HG7;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tIZo4+KB;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEAF7606A687;
-	Fri,  1 Jan 2027 14:50:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEAF7606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A430606A683
+	for <linux-pm@vger.kernel.org>; Fri,  1 Jan 2027 15:10:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A430606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=YxTo4HG7
-Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 4118C53407E5;
-	Fri, 01 Jan 2027 15:50:12 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1798815012;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=dLf0q7OqhVT/zgadlFHWc664ddO8/p5udqpDw43xYrA=;
-	b=YxTo4HG7Zz6OQ0gycADTAeyCcTsXD5HA5z23hUQ1WnIE+P0C64A5VB/XFNdFtAIFxATbS/
-	XnK4QqkRBw81dv6yQuJY5/bgqwDO7spxFXyvDcPTgWr5cccy0pUqXTv71VHh6utuD+VZxB
-	LfaZdt29mKN2uE7rfXn1SAe+mJzSp20=
-Message-ID: <53318ccd-a8ce-4281-82aa-be54de156f71@ixit.cz>
-Date: Fri, 1 Jan 2027 15:50:11 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tIZo4+KB
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bdc09f8e68so75362325e9.1
+        for <linux-pm@vger.kernel.org>; Fri, 01 Jan 2027 07:10:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798816213; x=1799421013; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RJeg8RcRq216oObka+j0NLi7HGnu4R1r+JwUayLkaXw=;
+        b=tIZo4+KBL0JMr16gI31GqOarN5nmMLm2priH3O7DdunOrRj2Cx85W/ObHUUizzkzDe
+         rJCuOnM9ceGsSLYwZDPAZ0yFpaEbGZsh8Lyn4Ai0Q7ZwgL6MZqs8D94ouSIzLhddVXAw
+         ADr8U3w3bIQP/3YkdJkcJyJo3rPYFRZ2H3yvSUI0eC+rAInmEzCX16vEvQQjarDY4KT0
+         PosaxZBKzCuq61DxQJXXm8i72Gvv/zx7VAcERYV/Se/804Z9CIzwN2L3kT0KC8lr7vXO
+         P0efy3jja/gAgX0PAyb7HK2INFkScJTGLW6qG8Izc/Jx3UlPaP02PI8/qYe6d+4AkKmM
+         /atQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798816213; x=1799421013;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RJeg8RcRq216oObka+j0NLi7HGnu4R1r+JwUayLkaXw=;
+        b=eKvq1KcAwall1Sncwa5BDjflH2Pn3GN+JLfb9MERjQreReZeRdk5nSPPhjlPtlDeD5
+         EllP0OIRtp7viRExjPsNBbiuPWS3kh4xFWSNHlo2WIMvdKx5mxluMmO6bqjFJlgWleUO
+         EcPuAyit+RUaLt2+xzEJCIpUulF6v4X1cb3h0kaVI6hE/XfQE30MD2E2oOawSgd6i433
+         qzZOYGqqVdyf8BhFEufdDWu8Gzc0akn/o2AZIDcMTcvQd/wiIXx4hbt/fiHn5kCFaf6e
+         dgF4vxCaJXPKn9/1mk0VszYbmSHk3BXnZaTDq1Y3DU6O1KAeA0L/e6QOQjgXD9qbh7zX
+         sSQA==
+X-Forwarded-Encrypted: i=1; AL+hErEzwJRMSq7R6oPx6rMGXEU5jlsYJ4kMfrQdwMyKPCqBNkVB9dd3XRazaj8h9DN2P/Zp6XXlFEdiBA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE7BgEoMEWe+khsQ2u7gbl3LueUMZ1DZOVBRdequocKKsIUVyFR
+	C5X86YP1pJVScRSnvu8DcBlwUshWle1aONo3SLOr42FZFeTV9oIiqvYz
+X-Gm-Gg: AZFdTZfFWRbcFdVYe6NKsRtxc3+yCZft8Jz56KfA1mwzzYf1YgwIAX0201/X2/s+tPi
+	/mz05Ce5SxhVxGgQOl21e6bDSfKIf3htktgbYQMOcN9odoee3KAnpgY/XlDp4OzKW0AxgejQR/x
+	jw/dF4vBa3qAZrnP/zZsnep7Cy5PE6llBEJ88cNVjdW3ZgLVHg2m1mYFER32XoI41k34pCpg6ok
+	x7y8Dff+o9jtM8PYqqRmgKVVAymX4qYutxE5kKXcK5KhphvpVv/ugu+YSqbdHzGahJGijoBw8or
+	kPyAMA0pwJitEtoEaxfWkx6vFF+6pIBEdE37d3pjI6pvYf9upUNCgBHTyp8rt4OK/Lv65/hSEAY
+	YcWXZhRh8FcwLlRodDsyZL7hTwFEhWdA/5jw8S/ttf1iG++EElAyrCDE+a3JSwVlEgp2Mu/KqUq
+	idIzq+sWj2z4JthAknjVXnvLrQRx+VDJiIeL7bw5KZNa4XGYuaiRCPFexdcwP1AjFtEFkwP6JXq
+	SpZurwcd8JM1NoZjj+p8/Zr5jV52UDjAcNbtT+qC/ClrOuU6msEMbabtZb0blPGjkgcLIImvVjT
+	WsFrG/sHe7dZKk9st9lMbGFUZagFYyWdAd/a+tWjHPTd/K1jbpdCrP1uUgqxgPhHiQYS9co=
+X-Received: by 2002:a05:600c:698e:b0:4bd:c0ee:2045 with SMTP id 5b1f17b1804b1-4bdcf8c7015mr572601245e9.34.1798816212691;
+        Fri, 01 Jan 2027 07:10:12 -0800 (PST)
+Received: from user-MacBookAir.. ([79.117.177.92])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46c0163sm684243945e9.3.2027.01.01.07.10.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 07:10:12 -0800 (PST)
+From: Constantino Saviani <brainlessvibecoding@gmail.com>
+To: Sebastian Reichel <sre@kernel.org>,
+	Orson Zhai <orsonzhai@gmail.com>,
+	Baolin Wang <baolin.wang7@gmail.com>,
+	Chunyan Zhang <zhang.lyra@gmail.com>
+Cc: Chen Yongzhi <yongzhi.chen@unisoc.com>,
+	linux-pm@vger.kernel.org,
+	Constantino Saviani <brainlessvibecoding@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] power: supply: sc27xx: Fix the sign of CURRENT_NOW
+Date: Fri,  1 Jan 2027 16:10:10 +0100
+Message-ID: <20270101151010.1029631-1-brainlessvibecoding@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -60,69 +99,44 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 0/3] rust: power_supply class abstraction and SMB347
- charger driver
-To: Bruce Robertson <brucer42@gmail.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>
-Cc: rust-for-linux@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org, ojeda@kernel.org,
- igor.korotin@linux.dev, gary@garyguo.net, tamird@kernel.org,
- aliceryhl@google.com, boqun@kernel.org
-References: <amQPYhBkj9rIdSZ_@venus>
- <20260726023327.51519-1-brucer42@gmail.com>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <20260726023327.51519-1-brucer42@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Bruce,
+sc27xx_fgu_get_cur_now() reads the current into a u32. For a discharging
+battery the value is below SC27XX_FGU_CUR_BASIC_ADC and the subtraction
+wraps around. Since sc27xx_fgu_adc_to_current() takes an s64, that is no
+longer truncated to a negative value, and CURRENT_NOW is garbage: 2076 A
+for a battery discharging with 170 mA, for example.
 
-What's the current status? Are you still planning to pursue Rust for power supplies?
+Read the current into an int, as sc27xx_fgu_get_current() does.
 
-Thanks and happy new year
-David
+Fixes: ac31585fca31 ("power: supply: sc27xx: prevent adc * 1000 from overflow")
+Cc: stable@vger.kernel.org
+Signed-off-by: Constantino Saviani <brainlessvibecoding@gmail.com>
+---
+Tested in QEMU (2076389360 before, -170000 after) and on a Nokia C01
+Plus (SC2721, 7.2.9, out-of-tree 32-bit port). Not tested on an SC2731.
+
+Found, fixed and described with an AI coding assistant.
+
+v2: Use my full name, no code changes.
+v1: https://lore.kernel.org/linux-pm/20270101143945.975770-1-brainlessvibecoding@gmail.com/
+
+ drivers/power/supply/sc27xx_fuel_gauge.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/drivers/power/supply/sc27xx_fuel_gauge.c b/drivers/power/supply/sc27xx_fuel_gauge.c
+index 0999fc5bc662..213b7fbb0bcf 100644
+--- a/drivers/power/supply/sc27xx_fuel_gauge.c
++++ b/drivers/power/supply/sc27xx_fuel_gauge.c
+@@ -403,8 +403,7 @@ static int sc27xx_fgu_get_vol_now(struct sc27xx_fgu_data *data, int *val)
+ 
+ static int sc27xx_fgu_get_cur_now(struct sc27xx_fgu_data *data, int *val)
+ {
+-	int ret;
+-	u32 cur;
++	int ret, cur;
+ 
+ 	ret = regmap_read(data->regmap, data->base + SC27XX_FGU_CURRENT_BUF,
+ 			  &cur);
+
+base-commit: 0573359ca7a313cfe272982d817e128af914aac5
