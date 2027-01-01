@@ -1,62 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798818511;
-	b=42EOVc6jFpiaDrgnmwez1q3dnBS2vMB/9PxhwSHcD6UYXyFazRfwOmrJxRfLku6RknzK
-	 tI24NAuhRwzpo0/SRG3+jvUtQsq1IqHY3c6XcI5u8JO14oLrDW1EKozg/sMx92Yb/VioS
-	 N1Q3EtMvBYFL5wbdMX//HEBxPc6TN83d7LodUDhBkPEk4Xh1xYtL6T3PqBhEI0LT7SCsh
-	 cCyuzhxkHrSKy6hrJ+7yfFC337vl9RuP6VIQx+7LFeeRcMoHoD1bgoJ6aA4S+ZB/JgXpI
-	 M1tmEbT0j5xsenPP18JKnadah6i06oiZlIWgMbEWl709q8IQINNRcYVmFZ1yDT2180w==
+	t=1798818529;
+	b=awQYniifrCjsRL4T469VLyLYj2nU6w3zHw8BZMUwTdd31baQr6raT2NfhdyLoHMuWdC1
+	 oPDhK6LJgHUX7qfYPfuplJXBmved64cTuDEX1w3lNT56B7D/IVdoPapOyiGpizqL3wnf5
+	 FfQbPfQzOzmrkUXlwuQN654FzP6r0jmk50H7/rQqoTAOG9OFxNwyrefG5XKgAqofGCpAE
+	 KwdmJUJuCLN+/VP+ld/3qBDRHPhuwIKC5eCwd/840bFk/TdvVG3kUfhMFzGWQT1fYfTUP
+	 Qbb3L+DXple1moFSXvArtxZRiytrJ3j/dtGFk80mbtd5XUBYRSnz3U4adasHZBWDdOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798818511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798818529;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=lHfvcVpaRo8PaQMtG9mmhe2uhxE1hJpPl4XyzEP++oY=;
-	b=tqF/YQfrq8IACR24XA1+Ol4M8zapJzTXij1bI+cd8pwBsc/oCpLi/9ccsHWBTjUTGknM
-	 ddF5DvyYCKJ0dsn0NEx+tNbwhU8x24jHMgDyH1yBpzqHbRBoA1Fdm/XmHq6Ra6MsSDVgr
-	 7/ZviA8WjFlQupf6MdWvWmSqQ5zyWZtaYDqBRmMrnr22oMXGH9l5OKLtV4Kl2ZJP2mhiy
-	 M9ajWSepXlpa+OO5YQGxBJZwSurcxJS0PnEYs7SA+xPVOnW16Xjx+wyiy9XNJw1Dor0Z+
-	 ekM4bUeTIpJcgBcfWC0VFAx1i/QHoTxNIMBE29OjuyEEsics0cbQDXNdv9STRV6gGoQ==
+	bh=HFDAxjh4pUfURXBRFRoSBrIrTQP+VbOfAdP3+eQO/5g=;
+	b=J8soRXBWpvMPE7/BT9zsnGl/8Y3YUGB6cs13MrXleNq+5aiMB0BrrYDf4Nafse3DcN9R
+	 bwThqzDEW/Y7SfqMxNYdzGZbyh9I0cMpj0Nlkqj9oML/HXwCY4NqWeX2A5STaSev3LBE6
+	 nuI/+boiqyTQe3dDBz6/TVU7jlFIKL2QtHsOV/NPDjHnykTFQykx2+diw6cvIaarWI33t
+	 y3aW/CgffROezVmPMCzNPyFDhuPtTMiP4pzIRWOBuHGXCgLnX6rG2kSigzKxowkRc0yxh
+	 VXdo+BemSDCD3O+HSPnnrnHn5HTyxgP/Wm6RL34vnG1UnS97fjaSWwy95k+JoMqzqBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mails.tsinghua.edu.cn;
 	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=KTwK5adr;
-	arc=none smtp.remote-ip=162.243.161.220
-Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8F0C8606A685;
-	Fri,  1 Jan 2027 15:48:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F0C8606A685
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=mUxDsCS8;
+	arc=none smtp.remote-ip=46.101.248.176
+Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 158FD606A31F;
+	Fri,  1 Jan 2027 15:48:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 158FD606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=KTwK5adr
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=mUxDsCS8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	Content-Transfer-Encoding; bh=lHfvcVpaRo8PaQMtG9mmhe2uhxE1hJpPl4
-	XyzEP++oY=; b=KTwK5adrUQ3HWTUrH+UAKFPyo1G1C6VwkS1C8UBP2XhQzYb6fp
-	h1i3SoZaXn12dKKnxzxORSvR5yTpk4j8CINE2hmeHO7jjsWSCYYYhOSvoogwqV34
-	Kdw/IJvIFRqttCalksezFpvtgGoH63E59lvq8QaclHMEkDEFJPPAw1/C4=
+	Date:Message-ID:MIME-Version:Content-Type:
+	Content-Transfer-Encoding; bh=HFDAxjh4pUfURXBRFRoSBrIrTQP+VbOfAd
+	P3+eQO/5g=; b=mUxDsCS82AooVjbUTDfvK5GEbSzDXwx6uhQiPtBlDtlOa4+iKb
+	UdrYzUo37kZHzHOSJV5d+/QOaJBD5rHOVSprWODXyQo2fAeNiZRk387lk8wmnu4A
+	i9NA2yz/fgQj27U5PrNgSDLoUHq7BwssSA+t41xO+Yk/H/bNfXrko0EFE=
 Received: from localhost.localdomain (unknown [59.66.217.214])
-	by web2 (Coremail) with UTF8SMTPA id yQQGZQBnxbrKyjdrCj41AA--.14636S2;
-	Fri, 01 Jan 2027 23:48:26 +0800 (CST)
+	by web1 (Coremail) with UTF8SMTPA id yAQGZQD3fLjXyjdrpW1kAA--.62889S2;
+	Fri, 01 Jan 2027 23:48:39 +0800 (CST)
 From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
-To: Sasha Levin <sashal@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>
-Cc: Dmitry Baryshkov <lumag@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+To: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>
+Cc: Zhang Rui <rui.zhang@intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	Guenter Roeck <linux@roeck-us.net>,
 	linux-pm@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/4] power: supply: lenovo_yoga_c630_battery: fix deadlock on unit change
-Date: Fri,  1 Jan 2027 23:48:26 +0800
-Message-ID: <20270101154826.6112-1-wang-p23@mails.tsinghua.edu.cn>
+Subject: [BUG] thermal: int340x: processor_thermal: tz->lock deadlock in sys_set_trip_temp()
+Date: Fri,  1 Jan 2027 23:48:37 +0800
+Message-ID: <20270101154837.6181-1-wang-p23@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261231211241.900903-2-sashal@kernel.org>
-References: <20261231211241.900903-1-sashal@kernel.org> <20261231211241.900903-2-sashal@kernel.org>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -68,70 +65,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yQQGZQBnxbrKyjdrCj41AA--.14636S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7Kw45Jw4UKFWUJr43Kry7GFg_yoW8Kw1fpa
-	90grs8tw1kJFs3X3yDu3WxZryj93Z3JFyakry7Gry3Z3yag3W7KF47tayrZFyDArs3Ar42
-	k3Z5K393uFWakrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9Sb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+X-CM-TRANSID:yAQGZQD3fLjXyjdrpW1kAA--.62889S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxAFy8ur4DJry8Gr1rCw45KFg_yoW5XF48pa
+	y3Wr9IyrW8XF4rX348ZF48XFWktw1ktrWUZrs7Gr95Gr45Ary3tFyrtF1rAFW8CrZxJa43
+	AF1qqrW0yF1DZFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
 	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
 	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I
-	8E87Iv6xkF7I0E14v26rxl6s0DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMc
-	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	c7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6ryrMxAIw28IcxkI7VAKI48JMxC20s026x
-	CaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_
-	JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r
-	1I6r4UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG
-	6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr
-	1UYxBIdaVFxhVjvjDU0xZFpf9x07bruciUUUUU=
-X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAgITCWs21LB0lwAGsG
+	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
+	C2z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x0
+	82IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUAVWUtw
+	Av7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48J
+	MxkF7I0En4kS14v26r126r1DMxkIecxEwVAFwVW5WwCF04k20xvY0x0EwIxGrwCFx2IqxV
+	CFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r10
+	6r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxV
+	WUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0
+	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
+	4UJbIYCTnIWIevJa73UjIFyTuYvjxUyg10UUUUU
+X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAgMTCWs21LCAZwAAsF
 
-On Thu, Dec 31, 2026 at 04:12:37PM -0500, Sasha Levin wrote:
-> When the EC reports the capacity of the battery in another unit, the
-> driver unregisters the battery supply and registers it again with
-> ecbat->lock held. power_supply_unregister() waits for the tasks that
-> are reading a property of the supply, and they wait for ecbat->lock in
-> yoga_c630_psy_bat_get_property().
+Hi maintainers,
 
-Hi Sasha, Sebastian, and all,
+A static concurrency/deadlock analysis tool flagged a remaining AB-BA
+deadlock in
+drivers/thermal/intel/int340x_thermal/processor_thermal_device_pci.c
+(inspected on mainline commit ec4bfec84a86), which we confirmed by
+manual code inspection and reproduced in QEMU.
 
-A static concurrency/deadlock analysis tool independently flagged this
-same ecbat->lock vs psy->epc_sem (power_supply_unregister()) lock
-inversion in drivers/power/supply/lenovo_yoga_c630_battery.c (inspected
-on mainline commit ec4bfec84a86).
+Root Cause & Locking Cycle
+--------------------------
+Since commit 05eeee2b51b4 ("thermal/core: Protect sysfs accesses to
+thermal operations with thermal zone mutex"), trip_point_temp_store()
+holds tz->lock via guard(thermal_zone)(tz) across tz->ops.set_trip_temp()
+-> sys_set_trip_temp().
 
-These observations are from the unpatched kernel at ec4bfec84a86.
-We have not tested patch 1/4 and do not have a physical Yoga C630.
+Commits 52f04f10b900 ("thermal: intel: int340x: processor_thermal: Fix
+deadlock") and a57cc2dbb373 ("thermal: intel: int340x: processor_thermal:
+Fix additional deadlock") removed thermal_zone_device_enable() and
+thermal_zone_device_disable() from sys_set_trip_temp(), but left
+cancel_delayed_work_sync(&pci_info->work) in the temp <= 0 branch while
+tz->lock is held. Concurrently, proc_thermal_threshold_work_fn() calls
+thermal_zone_device_update(), which acquires tz->lock:
 
-Using an out-of-tree simulated I2C/SMBus EC at 0-0070 and userspace
-sysfs reads in a 5-vCPU x86_64 SMP QEMU VM (CONFIG_PROVE_LOCKING=y,
-zero kprobe delays), we tested three register sequences against
-unmodified yoga-c630-ec and lenovo_yoga_c630_battery:
+  trip_point_temp_store() [holds tz->lock]
+    -> sys_set_trip_temp(temp <= 0)
+      -> cancel_delayed_work_sync(&pci_info->work) [waits for work]
 
-- Control run (battery present at boot, 0xda=1, fixed mA unit
-  0xc0=0x02 throughout): during probe, power_supply_changed_work()
-  emitted a lockdep circular locking warning against the
-  ecbat->lock -> psy->epc_sem order established in
-  yoga_c630_psy_probe(); subsequent 200 userspace sysfs property reads
-  and 12 EC notifications completed without entering
-  power_supply_unregister() or blocking, with unit_mA unchanged
-  throughout.
-- Simulated battery arrival with fixed mA unit (0xda=0 at boot so
-  bat_psy initially registers with the default mWh descriptor, then
-  0xda transitions 0 -> 1 with constant 0xc0=0x02 and EC IRQ 0x25
-  fires concurrently with userspace sysfs reads): irq/*-yoga_c63
-  blocked in power_supply_unregister() -> down_write(&psy->epc_sem)
-  while the userspace reader blocked in
-  yoga_c630_psy_bat_get_property() -> mutex_lock(&ecbat->lock),
-  triggering kernel hung-task warnings.
-- Simulated transient 0xff SMBus read on 0xc0 during
-  LENOVO_EC_EVENT_BAT_INFO on an already-present mWh battery: likewise
-  entered power_supply_unregister() under ecbat->lock and blocked
-  against concurrent sysfs reads.
+  proc_thermal_threshold_work_fn()
+    -> thermal_zone_device_update(tzone, THERMAL_TRIP_VIOLATED)
+      -> guard(thermal_zone)(tz) [blocks on tz->lock]
 
-(Because no physical Yoga C630 laptop was tested, we cannot confirm
-which of these EC sequences occur on real firmware.)
+Controlled QEMU Observation
+---------------------------
+In a 5-vCPU x86_64 SMP QEMU VM (CONFIG_PROVE_LOCKING=y) on ec4bfec84a86,
+an out-of-tree module raced trip_point_temp_store() (temp <= 0) against
+proc_thermal_threshold_work_fn(). Lockdep reported a circular locking
+dependency between tz->lock and (work_completion)(&pci_info->work), and
+both tasks blocked across our 4.5s watchdog window. No physical Intel
+processor thermal PCI hardware was tested.
+
+Design Questions
+----------------
+Simply switching to non-blocking cancel_delayed_work() raises hardware
+and concurrency semantics we cannot validate without real silicon:
+1. If proc_thermal_threshold_work_fn() has already started when a trip
+   is disabled (temp <= 0), how should its in-flight
+   thermal_zone_device_update() and subsequent INT_ENABLE_0 re-enable
+   interact with trip disabling and re-enabling?
+2. Because PROC_THERMAL_MMIO_THRES_0 and PROC_THERMAL_MMIO_INT_ENABLE_0
+   share the same MMIO register (also written in
+   proc_thermal_pci_resume()), what synchronization and shared-IRQ
+   status clearing behavior is expected across firmware pre-enabled
+   boot thresholds, 1-second debouncing, and system resume?
 
 Best regards,
 Pei Wang
