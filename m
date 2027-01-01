@@ -1,60 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798812411;
-	b=0W3R087Wq5lW+nxJcSVVfcwSbxXwjxvL9mWfLM0fguHW5fSW+KeC7rHWYksqTWMm6e5l
-	 5UMlwCv+aUDincbVacCDpw8uzhe214lJrYr3wPuq89YbbWa4kHpVLOwrZuaBS4fnviB4Z
-	 yGfZiRUGeIpBT5sD9S+F6o8o9+q0WffRZonX/G2I8JxK5ZMNJmyb/iznd9MGzU0kzg/zS
-	 gpeQfIf4/k6juBaLsdnF8y7HeDSCJjnIhrWlWIP2Qg7DFPmaGRGi4ik7/Nki90/fzsthG
-	 1MvQwd9k1Z2vdIKM0Lr3XreGswyyyzjM2udf0NjXI0KpDj2/i35fLp4AHy7ak/Ja02w==
+	t=1798814390;
+	b=PVv0KGSKLO4YSjbS8Rj38TlUalHjghbGNtb2kj9U+70LNPVBkMM45u5dtRJl1EfGA0w6
+	 7IjwiM7X06sderkjyhaS6Yb0UOGAhOG1xo/G6eYxlnGMc3lpA6H9Py17XvCESTO8PeNcc
+	 jfreRnRZ+K5Udt9kYbZxOUdMQuTs3bTM/Ubz4SwkiWmYRQZJTMUH7v6st0X5sqB8FvrcG
+	 gmcOkNcp/LZb2ZQyKzgKW6YQqVi/V/jW8V31i/C865hqaBCVJp6ssOJv6JFHFaDkMuy/v
+	 dZ07Hx9dlNUn5Ng6KNeeMLgDZXazNY6ZcWcrRr8O9vXoC7SIMWSotOGpeiOnyPEUIlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798812411;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=ykYkyphBvuBxn1vnqZKCGV4ZVhsRbHixNz7PWvnpq3g=;
-	b=0m3zTclUJIyIsHuHApkaa1zEKayALfyE30DzE4GQazLCQX44ennQaYes5v91nb6blJGc
-	 IWxMEJKNYQytCkg/TJ+jyvj8G+oODRCFlDI8wBRJ9gm+S7lXg2AeD1qYlNQZxFcfK95yE
-	 jjGo/JxEXni4wlotjnL2L/Q5TVsNLPTgXKKeGCJw+0yslhdOlnZCAlRdzzYVjL/sPbR1C
-	 LuQ08cVIezsQpAeUWp4tBlj0xgx9bRDxx/mhPvSHaI2en3gSimlMiTs1xqKJI+AnFGYYi
-	 dccNVAXo9RGXtfXrCdQZX2wqZ76XcyqSj6xtMeqYJmCEsp/6fFx5mpafqQhTZDN9FvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798814390;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=gf5kya0zENOzX42zNKjIzhP1SXC8zcx9LqhfFT2HXBk=;
+	b=yoVRELxYSvNcbNIKqTTn36ePPfLWMd6eP/edSeYsgAlOdM/keXeKbm+yf3O/bJC1eZgb
+	 XMiu6vBaW2/VnXJUV2krCELoNigmbnK7AFBCcg2Lcuc3KTkw58DJCUPCTMRKhJBpu2fS7
+	 Rr6uSIPwjz9uDEMLvc8s4UkKdgtLHsyJo7bYYAaJvGagYO/6pVECUOTTQOBTb4mXYeGCx
+	 /DTS07Cx8LObrO0quCGmi2bRsC7aIzMGBjKCIt8ug9wzjyd1yFYFiqhQTjy+OizjPr/pV
+	 uuJlg4EOuPq0Q8zRzQSe0vKe/bfyKX0o6YePYaPwWqOemAKfk+z59KjjuhfZ+1vZ2bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="TwSy1/du";
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uulrUkbG;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C477606A31F;
-	Fri,  1 Jan 2027 14:06:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C477606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9761606A683
+	for <linux-pm@vger.kernel.org>; Fri,  1 Jan 2027 14:39:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9761606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TwSy1/du
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=yk
-	YkyphBvuBxn1vnqZKCGV4ZVhsRbHixNz7PWvnpq3g=; b=TwSy1/dunVEa83Bmzo
-	p2aGJfs1cVe9jhY9tBXbmmVxr9a/s8quCH6/jLE7swjpnUPrvWRgTujF2YuAw3Ly
-	DQ0vkxLNVw8Aj4/gdS+p9gea1hkw/YSiOo8Xvtl7H9swimgpoeCweM+/xFrJ7ifF
-	7A1EMaTSmhwoYagrTn8TJVtVg=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wCHZhLMsjdrkpNISw--.25615S2;
-	Fri, 01 Jan 2027 22:06:05 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: rafael@kernel.org,
-	daniel.lezcano@kernel.org
-Cc: rui.zhang@intel.com,
-	lukasz.luba@arm.com,
-	sumeet.r.pawnikar@intel.com,
-	srinivas.pandruvada@linux.intel.com,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uulrUkbG
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bf4883872eso7818425e9.1
+        for <linux-pm@vger.kernel.org>; Fri, 01 Jan 2027 06:39:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798814388; x=1799419188; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gf5kya0zENOzX42zNKjIzhP1SXC8zcx9LqhfFT2HXBk=;
+        b=uulrUkbGBgRGF2+PrqShrszGRKbuNB1vhVHtDZUOy+Js4ODd1D/j5cAZje+wJvGeq4
+         q+NrAMc4igK8wlwpm01kJD/3yviSaqGInEsDb2QuaDTc/Nt5t6Sj1ReKbc2UON9ATAMY
+         MqFLB62Vjh+tkWNd6vIczFLy+H6cCBJ7eFYzRMAM0iw0N3CoO9oUMuhztnCFgRtH7dWN
+         Qt1YhpW8yEQPW9r3T6h7FsZr/AF2POwvtYG3xv7PGQO+1mIH6YP0JWhWuNYViEwvQPbJ
+         naENJoJS5zBl0oIoWgERC7nFMxwFNpnhG11AY/6YR72wce/OdcyA36N5mI1BawO31sY0
+         g6OA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798814388; x=1799419188;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gf5kya0zENOzX42zNKjIzhP1SXC8zcx9LqhfFT2HXBk=;
+        b=fZSujR+H+Q2RQ6W2eFLy4EIjLXW2UJhr8cu5qZQqY/H/a/SLO0dNSNKTAZSxn2TwHD
+         Aq5z3MZDIui2oI4P4zKgT1wmDqiXVgkeckdGSypcG4S1Qxi2Oqocs7BwvB0JcaPSB7Cg
+         Vl2O2fTqbMYpmVYKNA73wbgf7R0FsIeC32P4D0XXEnB6mf2vO1pbSilLbe08JbE9UU4A
+         eEm6BVyl5occk2X3zCBARIXryu0HkvMubh6m+t1i/o5PsYDu+lhOgqCku6Af3/cXcfwM
+         /uHU7woP0ZPwKozNesti29j41Z2DPJXhe+a5hDktcPJ0SE3HJnGkFFy+BHfhdCB2fgPv
+         yMJA==
+X-Forwarded-Encrypted: i=1; AL+hErF0GrbA1cRyLRGq65B+d2nRyteiRPa62KpppdoYIn8uHfEXAr7Vd2NWXQTaeicLK4Lq/ULm8URVBQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGhVqJplP20g20iFDEoa9zyCYE7JEoieRc764JXDjdabREVBMbs
+	uiqNDEjBQUvIG2Q/B9lZJesT5M8qnYRwtIxC20oob/vC4hg00PU9ibob
+X-Gm-Gg: AZFdTZeo37Me0UlaHWCTE5T3kSNDdTzf76qm5Eurtnn4aER04vIwYFY4k38IqbXkI2v
+	ljp40PEdTJu/8CVSIeYlirMQRSEIAC3QG3dZAat8of3u385cTnOX7RY4L1kDejPrK4NL9oDoDa7
+	80LZddBZKGj+77jTYjXGHlO7QOrjw9EINg9OHJFNKev2TVMA840B1ekJnn1Xuez9f41iN94Fe6Z
+	yDNXTm+i26SZQsqLLGdMVrcreqd72wUiSt0S0+bMDvnCDXptMkJ9gG4EUGVdOKfsIz5uQC2Ci31
+	tYjHHxdWvIoHVOFbXxBXxEvqtRLb3ozYCk3xD8hb5n/NFM9EnDJspi4+c2xMEaATNI7g7YccN2M
+	ONDcDekzfH/YSG1QMgWn901aLHJcqtcrAG68wIEhddtww7Rhk3rn+WIig+heyboGBSglmfMCOpr
+	irqakXeTJLWogPzfpQ+6X6PDZdxiYmeYGgaDLaelwU6U8smvV5aWhAw7jfU8cwdDQLNZ3trXMVW
+	mbQO0clSvBGMJJV0j7reu5/U0RiAsZ9kHNI+PBs4Vb/I1l2XOtUblwXaK5aSOAaYD3a/ApiooPj
+	06/QK+Vjq6LxT9JwH25croxE4TbQFu+Yg6hQUZE+PWrooTOLf8HrL4+OwkaqTLQ1+QI1fcds
+X-Received: by 2002:a05:600c:8b6c:b0:4bc:2f60:29e4 with SMTP id 5b1f17b1804b1-4bdcf8e8545mr496611265e9.34.1798814387913;
+        Fri, 01 Jan 2027 06:39:47 -0800 (PST)
+Received: from user-MacBookAir.. ([79.117.177.92])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb95c42e5sm779299555e9.10.2027.01.01.06.39.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 06:39:47 -0800 (PST)
+From: Constantino <brainlessvibecoding@gmail.com>
+To: Sebastian Reichel <sre@kernel.org>,
+	Orson Zhai <orsonzhai@gmail.com>,
+	Baolin Wang <baolin.wang7@gmail.com>,
+	Chunyan Zhang <zhang.lyra@gmail.com>
+Cc: Chen Yongzhi <yongzhi.chen@unisoc.com>,
 	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	Constantino <brainlessvibecoding@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] thermal: int340x: fix probe error-path UAF and data_vault leak
-Date: Fri,  1 Jan 2027 22:06:04 +0800
-Message-ID: <20270101140604.3171663-1-junlin_0118@163.com>
+Subject: [PATCH] power: supply: sc27xx: Fix the sign of CURRENT_NOW
+Date: Fri,  1 Jan 2027 15:39:45 +0100
+Message-ID: <20270101143945.975770-1-brainlessvibecoding@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
@@ -66,87 +100,40 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wCHZhLMsjdrkpNISw--.25615S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGF47tFWUJrWfJF4rWF1UGFg_yoW5ZFWfpa
-	y8GryUGr95WF40vayDA3W8XFWUKw48K345WFy093yYy3W3ZrWftry0yFy8AFy0kFZ7KF4Y
-	y34qyrW8ZrZrCrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jSNtxUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC+A2IHGs3ss174gAA3b
 
-In int3400_thermal_probe(), failing to create imok_attribute_group jumps
-to free_imok, which skips removing uuid_attribute_group and then frees
-priv. Because the platform device remains registered on probe failure,
-reading uuids/available_uuids or uuids/current_uuid dereferences the
-freed priv (or stale drvdata) and triggers a use-after-free. It also
-calls sysfs_remove_group() on imok_attribute_group even though creation
-failed.
+sc27xx_fgu_get_cur_now() reads the current into a u32. For a discharging
+battery the value is below SC27XX_FGU_CUR_BASIC_ADC and the subtraction
+wraps around. Since sc27xx_fgu_adc_to_current() takes an s64, that is no
+longer truncated to a negative value, and CURRENT_NOW is garbage: 2076 A
+for a battery discharging with 170 mA, for example.
 
-In addition, priv->data_vault allocated by int3400_setup_gddv() is only
-freed under free_sysfs, so failures from
-thermal_tripless_zone_device_register(), sysfs_create_group(), or
-device_create_bin_file() leak priv->data_vault.
+Read the current into an int, as sc27xx_fgu_get_current() does.
 
-Order free_imok before free_uuid, jump to free_uuid when creating
-imok_attribute_group fails (and free_imok when creating
-bin_attr_data_vault fails), and move kfree(priv->data_vault) to
-free_art_trt to match int3400_thermal_remove().
-
-Found by LLM-assisted static analysis.
-Compile-tested only on x86_64; not tested on real hardware.
-
-Fixes: f1b07a14694b ("thermal/drivers/int340x: Use IMOK independently")
+Fixes: ac31585fca31 ("power: supply: sc27xx: prevent adc * 1000 from overflow")
 Cc: stable@vger.kernel.org
-Signed-off-by: Junlin Li <junlin_0118@163.com>
+Signed-off-by: Constantino <brainlessvibecoding@gmail.com>
 ---
- drivers/thermal/intel/int340x_thermal/int3400_thermal.c |   13 ++++------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+Tested in QEMU (2076389360 before, -170000 after) and on a Nokia C01
+Plus (SC2721, 7.2.9, out-of-tree 32-bit port). Not tested on an SC2731.
 
-diff --git a/drivers/thermal/intel/int340x_thermal/int3400_thermal.c b/drivers/thermal/intel/int340x_thermal/int3400_thermal.c
-index 5d70301d4a3d..f03acd2b352e 100644
---- a/drivers/thermal/intel/int340x_thermal/int3400_thermal.c
-+++ b/drivers/thermal/intel/int340x_thermal/int3400_thermal.c
-@@ -612,13 +612,13 @@ static int int3400_thermal_probe(struct platform_device *pdev)
- 	if (acpi_has_method(priv->adev->handle, "IMOK")) {
- 		result = sysfs_create_group(&pdev->dev.kobj, &imok_attribute_group);
- 		if (result)
--			goto free_imok;
-+			goto free_uuid;
- 	}
- 
- 	if (!ZERO_OR_NULL_PTR(priv->data_vault)) {
- 		result = device_create_bin_file(&pdev->dev, &bin_attr_data_vault);
- 		if (result)
--			goto free_uuid;
-+			goto free_imok;
- 	}
- 
- 	result = acpi_install_notify_handler(
-@@ -637,20 +637,19 @@ static int int3400_thermal_probe(struct platform_device *pdev)
- 	acpi_remove_notify_handler(priv->adev->handle, ACPI_DEVICE_NOTIFY,
- 				   int3400_notify);
- free_sysfs:
--	if (!ZERO_OR_NULL_PTR(priv->data_vault)) {
-+	if (!ZERO_OR_NULL_PTR(priv->data_vault))
- 		device_remove_bin_file(&pdev->dev, &bin_attr_data_vault);
--		kfree(priv->data_vault);
--	}
--free_uuid:
--	sysfs_remove_group(&pdev->dev.kobj, &uuid_attribute_group);
- free_imok:
- 	sysfs_remove_group(&pdev->dev.kobj, &imok_attribute_group);
-+free_uuid:
-+	sysfs_remove_group(&pdev->dev.kobj, &uuid_attribute_group);
- free_rel_misc:
- 	if (!priv->rel_misc_dev_res)
- 		acpi_thermal_rel_misc_device_remove(priv->adev->handle);
- 	thermal_zone_device_unregister(priv->thermal);
- free_art_trt:
- 	cleanup_odvp(priv);
-+	kfree(priv->data_vault);
- 	kfree(priv->trts);
- 	kfree(priv->arts);
- free_priv:
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
--- 
-2.54.0 (Apple Git-157)
+Found, fixed and described with an AI coding assistant.
 
+ drivers/power/supply/sc27xx_fuel_gauge.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/drivers/power/supply/sc27xx_fuel_gauge.c b/drivers/power/supply/sc27xx_fuel_gauge.c
+index 0999fc5bc662..213b7fbb0bcf 100644
+--- a/drivers/power/supply/sc27xx_fuel_gauge.c
++++ b/drivers/power/supply/sc27xx_fuel_gauge.c
+@@ -403,8 +403,7 @@ static int sc27xx_fgu_get_vol_now(struct sc27xx_fgu_data *data, int *val)
+ 
+ static int sc27xx_fgu_get_cur_now(struct sc27xx_fgu_data *data, int *val)
+ {
+-	int ret;
+-	u32 cur;
++	int ret, cur;
+ 
+ 	ret = regmap_read(data->regmap, data->base + SC27XX_FGU_CURRENT_BUF,
+ 			  &cur);
+
+base-commit: 0573359ca7a313cfe272982d817e128af914aac5
