@@ -1,47 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798811058;
-	b=ATgp4KEb4CVR7Hax76XOMGI+fOIn4QTLQ65RBLjFOYUxhr1RL4CozsTD9SHdhoXqCH2e
-	 LZnXwOErQAhV32LZlIi3jJZZjJ+5OVl83EU/tKENGvgidKT/hPM+rwZAGbJOegrA9PsNd
-	 sOPSB7SyN5LAg2uNFd78HU1E86Y8OA4g4ysHO4xBhVTgCeEpK/LniIm8NdZui9q3HHy+A
-	 H2jA9l303LMn7sbHTtyOuBkGgCAyLIZYnqq/kO4WVfSgMvcjrv9Ooq4AvbB/t+3SGRxvo
-	 E2PHoLf4QnrH7yg6L8ghuxpZN6acH6Y+bpn0m8etc9VmuoUzx3SgB7OmhxpGdP/lAdA==
+	t=1798812411;
+	b=0W3R087Wq5lW+nxJcSVVfcwSbxXwjxvL9mWfLM0fguHW5fSW+KeC7rHWYksqTWMm6e5l
+	 5UMlwCv+aUDincbVacCDpw8uzhe214lJrYr3wPuq89YbbWa4kHpVLOwrZuaBS4fnviB4Z
+	 yGfZiRUGeIpBT5sD9S+F6o8o9+q0WffRZonX/G2I8JxK5ZMNJmyb/iznd9MGzU0kzg/zS
+	 gpeQfIf4/k6juBaLsdnF8y7HeDSCJjnIhrWlWIP2Qg7DFPmaGRGi4ik7/Nki90/fzsthG
+	 1MvQwd9k1Z2vdIKM0Lr3XreGswyyyzjM2udf0NjXI0KpDj2/i35fLp4AHy7ak/Ja02w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798811058;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=wHMjX9ruMnh5UHl+lB8lErWg5TxlxCnOb1Gu47U7Gn4=;
-	b=MONRb3gFL9U60E1j/qS0A+kPC9/cr0AUpwgEZn3MeZw1doPQqw8reLagGq/8qzlo4rq3
-	 SNdnPPBfyllkXbZhOWI2fqvbeIQUffue9NP0OMImrecnZtWelZiKobIxk9t3LbyJfesAb
-	 GIeP8OrZeQCoeGMZ1HWMIuzKdFEBu7V0b3L8ZaVrKYCA6g5a3jPvjGzcsfgow9vxy2poQ
-	 d+7iu/K+QVU0WX6zYp8/0OoGUxoERE7x02ARGwY0RU8C5Y8QjEPdGFMYXlebRGbRsayRo
-	 /0AtVQa0ysXJSvQxv92X8auqtCX8Q6Bg86E4giXQzhEP+iYvetVG7kLZSwyTIct911g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798812411;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=ykYkyphBvuBxn1vnqZKCGV4ZVhsRbHixNz7PWvnpq3g=;
+	b=0m3zTclUJIyIsHuHApkaa1zEKayALfyE30DzE4GQazLCQX44ennQaYes5v91nb6blJGc
+	 IWxMEJKNYQytCkg/TJ+jyvj8G+oODRCFlDI8wBRJ9gm+S7lXg2AeD1qYlNQZxFcfK95yE
+	 jjGo/JxEXni4wlotjnL2L/Q5TVsNLPTgXKKeGCJw+0yslhdOlnZCAlRdzzYVjL/sPbR1C
+	 LuQ08cVIezsQpAeUWp4tBlj0xgx9bRDxx/mhPvSHaI2en3gSimlMiTs1xqKJI+AnFGYYi
+	 dccNVAXo9RGXtfXrCdQZX2wqZ76XcyqSj6xtMeqYJmCEsp/6fFx5mpafqQhTZDN9FvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ijbwhvL3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="TwSy1/du";
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53C46606A31F;
-	Fri,  1 Jan 2027 13:44:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C477606A31F;
+	Fri,  1 Jan 2027 14:06:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C477606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ijbwhvL3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30E0B1F000C4;
-	Fri,  1 Jan 2027 13:44:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798811057;
-	bh=wHMjX9ruMnh5UHl+lB8lErWg5TxlxCnOb1Gu47U7Gn4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ijbwhvL3HSWesxLEkfh50wg+jSSFkmOu2f5+TtYGEvnYPkzTU2PgY0TGic1cLrYRE
-	 rcWUaqea5xKRuAz4zTz/H1TtP7zpGLrygDE18CsVLi8gsAG3JLTIDs2/oHRJMsD+tW
-	 nf5/8V4yOCIg1EgCiv1Q1gfo+p/TC2k1AWn3skDX4aRGn3NJl4bb6IB1w63UQT7EfK
-	 fvdCdwIrXOQ9n5m2ZwXGtOfmCwKJKSyWTR5rcRgofNdbJopb2AyVV2a9jyiSodpB+Z
-	 o56KOXGjjUvIOwY0+6HOciW3X6xjiztaCRacnTJVVlXMjUg0j+vsFvaPaSLCyw84ff
-	 GjEjpa94hC9fA==
-Message-ID: <87c2d395-0bc5-4ef9-9845-3b49af159fef@kernel.org>
-Date: Fri, 1 Jan 2027 14:44:14 +0100
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TwSy1/du
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=yk
+	YkyphBvuBxn1vnqZKCGV4ZVhsRbHixNz7PWvnpq3g=; b=TwSy1/dunVEa83Bmzo
+	p2aGJfs1cVe9jhY9tBXbmmVxr9a/s8quCH6/jLE7swjpnUPrvWRgTujF2YuAw3Ly
+	DQ0vkxLNVw8Aj4/gdS+p9gea1hkw/YSiOo8Xvtl7H9swimgpoeCweM+/xFrJ7ifF
+	7A1EMaTSmhwoYagrTn8TJVtVg=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wCHZhLMsjdrkpNISw--.25615S2;
+	Fri, 01 Jan 2027 22:06:05 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: rafael@kernel.org,
+	daniel.lezcano@kernel.org
+Cc: rui.zhang@intel.com,
+	lukasz.luba@arm.com,
+	sumeet.r.pawnikar@intel.com,
+	srinivas.pandruvada@linux.intel.com,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] thermal: int340x: fix probe error-path UAF and data_vault leak
+Date: Fri,  1 Jan 2027 22:06:04 +0800
+Message-ID: <20270101140604.3171663-1-junlin_0118@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -51,53 +65,88 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] power: supply: macsmc-power: fix unit of charge
- counter
-To: Anisse Astier <anisse@astier.eu>, Janne Grunau <j@jannau.net>,
- Neal Gompa <neal@gompa.dev>, Sebastian Reichel <sre@kernel.org>
-Cc: Satya Benson <satya@benson.earth>, asahi@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org
-References: <20261231144217.67479-1-anisse@astier.eu>
- <20261231171324.9615-1-anisse@astier.eu>
-Content-Language: en-US
-From: Sven Peter <sven@kernel.org>
-In-Reply-To: <20261231171324.9615-1-anisse@astier.eu>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wCHZhLMsjdrkpNISw--.25615S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGF47tFWUJrWfJF4rWF1UGFg_yoW5ZFWfpa
+	y8GryUGr95WF40vayDA3W8XFWUKw48K345WFy093yYy3W3ZrWftry0yFy8AFy0kFZ7KF4Y
+	y34qyrW8ZrZrCrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jSNtxUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC+A2IHGs3ss174gAA3b
 
+In int3400_thermal_probe(), failing to create imok_attribute_group jumps
+to free_imok, which skips removing uuid_attribute_group and then frees
+priv. Because the platform device remains registered on probe failure,
+reading uuids/available_uuids or uuids/current_uuid dereferences the
+freed priv (or stale drvdata) and triggers a use-after-free. It also
+calls sysfs_remove_group() on imok_attribute_group even though creation
+failed.
 
+In addition, priv->data_vault allocated by int3400_setup_gddv() is only
+freed under free_sysfs, so failures from
+thermal_tripless_zone_device_register(), sysfs_create_group(), or
+device_create_bin_file() leak priv->data_vault.
 
-On 31.12.26 18:13, Anisse Astier wrote:
-> This unit seems to be in mA*s and not uAh, as it should be in kernel
-> uapi.
-> 
-> This can be seen easily with a simple test:
-> 
->      cat /sys/class/power_supply/macsmc-battery/{capacity,charge_counter}
-> 
-> With 70 minutes of discharge (sleeping, mostly), I lose about 2% of
-> battery capacity, and charge_counter reduces by "333170"; if it were
-> uAh, it would mean I have a ~16Ah battery, while the current charge_full
-> of my battery is 4.2Ah. As mA*s, I get an estimated battery size of
-> 4.6Ah instead (FYI: design size 5.1 Ah according to charge_full_design).
-> 
-> On a charge cycle of 10 minutes, I see capacity increasing by 10% and
-> "charge_counter" by "1591643"; and I get the same result: ~15.9Ah
-> battery as uAh, and ~4.4Ah as mA*s.
-> 
-> After this patch, the reported unit is now coherent with document kernel
-> uapi.
-> 
-> Signed-off-by: Anisse Astier <anisse@astier.eu>
-> ---
+Order free_imok before free_uuid, jump to free_uuid when creating
+imok_attribute_group fails (and free_imok when creating
+bin_attr_data_vault fails), and move kfree(priv->data_vault) to
+free_art_trt to match int3400_thermal_remove().
 
-I'd add a Fixes tag here + CC stable.
-Otherwise,
+Found by LLM-assisted static analysis.
+Compile-tested only on x86_64; not tested on real hardware.
 
-Reviewed-by: Sven Peter <sven@kernel.org>
+Fixes: f1b07a14694b ("thermal/drivers/int340x: Use IMOK independently")
+Cc: stable@vger.kernel.org
+Signed-off-by: Junlin Li <junlin_0118@163.com>
+---
+ drivers/thermal/intel/int340x_thermal/int3400_thermal.c |   13 ++++------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-
-Sven
-
+diff --git a/drivers/thermal/intel/int340x_thermal/int3400_thermal.c b/drivers/thermal/intel/int340x_thermal/int3400_thermal.c
+index 5d70301d4a3d..f03acd2b352e 100644
+--- a/drivers/thermal/intel/int340x_thermal/int3400_thermal.c
++++ b/drivers/thermal/intel/int340x_thermal/int3400_thermal.c
+@@ -612,13 +612,13 @@ static int int3400_thermal_probe(struct platform_device *pdev)
+ 	if (acpi_has_method(priv->adev->handle, "IMOK")) {
+ 		result = sysfs_create_group(&pdev->dev.kobj, &imok_attribute_group);
+ 		if (result)
+-			goto free_imok;
++			goto free_uuid;
+ 	}
+ 
+ 	if (!ZERO_OR_NULL_PTR(priv->data_vault)) {
+ 		result = device_create_bin_file(&pdev->dev, &bin_attr_data_vault);
+ 		if (result)
+-			goto free_uuid;
++			goto free_imok;
+ 	}
+ 
+ 	result = acpi_install_notify_handler(
+@@ -637,20 +637,19 @@ static int int3400_thermal_probe(struct platform_device *pdev)
+ 	acpi_remove_notify_handler(priv->adev->handle, ACPI_DEVICE_NOTIFY,
+ 				   int3400_notify);
+ free_sysfs:
+-	if (!ZERO_OR_NULL_PTR(priv->data_vault)) {
++	if (!ZERO_OR_NULL_PTR(priv->data_vault))
+ 		device_remove_bin_file(&pdev->dev, &bin_attr_data_vault);
+-		kfree(priv->data_vault);
+-	}
+-free_uuid:
+-	sysfs_remove_group(&pdev->dev.kobj, &uuid_attribute_group);
+ free_imok:
+ 	sysfs_remove_group(&pdev->dev.kobj, &imok_attribute_group);
++free_uuid:
++	sysfs_remove_group(&pdev->dev.kobj, &uuid_attribute_group);
+ free_rel_misc:
+ 	if (!priv->rel_misc_dev_res)
+ 		acpi_thermal_rel_misc_device_remove(priv->adev->handle);
+ 	thermal_zone_device_unregister(priv->thermal);
+ free_art_trt:
+ 	cleanup_odvp(priv);
++	kfree(priv->data_vault);
+ 	kfree(priv->trts);
+ 	kfree(priv->arts);
+ free_priv:
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+-- 
+2.54.0 (Apple Git-157)
 
