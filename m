@@ -1,93 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798790303;
-	b=lF46XmpbMKCY6H7wzozKBSWFGg59y9XSgkG99kmxtOHNudi1TwkB9IuWojQkkmATyRNd
-	 ub4B1qcLZqUAbXP4y6JXB/KkHYv4v6HgPYnGTPH5pwEippGSOgJVrSXTbWhtyXTQe8fl8
-	 NdSALnVScsAWFbU7cy2naoG1C8AmX9dvSA1JNlQqSNTvH8Ue79OS0/egJfgrb8GkOcnJS
-	 WiIgGx3zkjo6vX9zu4ehmpMDGZ0OwFlNtXJYWT8tXbSRzpmK+3CylaaZD1edH2Q1P38ER
-	 CbV46qiGCF4A0QqQPZ/6HbPHcEAGPOHon3xRvrjvYHmCNR51kLv4438xTJNk5KMA1bw==
+	t=1798790340;
+	b=bxNvStDFh3d+QViKfAgyhuXeyDLcJScdBL+UIJekL65eNxPvfG/wZqBDlCPoNdW9vUWn
+	 +7cbR32AHIGjTTN2VzU8ObZzl9DFV33uBliQNUZKgl4UMhfivCDpR4jHeLE4X99ui4vFd
+	 G+MIa8HpOlIkHm9z+xA+6k30aQHakwL/xSkxvRUuqbozg7AvMcZFIWeU8Ys69k8/DdwIp
+	 Zynqfo0+L94tbNfn/X46vIqbEfEET0eaCQmldsE062OCiqohYsmjYj40K6nRxdCzeGJwT
+	 apXCmwBz8DtNZ9Jkh1EiM3xlOvAvk/h8F21nl5VnRJO6L09rMQOV7fk4IpuHgUahCLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798790303;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798790340;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=DXicSdA6Jee0weQnAYRsDj3XQ2IvbxyxVYdDHb5PNrM=;
-	b=VhvnpNnwNAUrQeYsmecjcoAx4w8YO/DJgA01Al5fZgwvmsfSGHpp4GBU4TFEoaeIJgn7
-	 Oli09jKNC7PNzw6PP/nzFQ4Y96TvSVVjr3uZwqmjx29cuAunFg6PfbyCbNzszeT4c20AF
-	 rtCvRANtUtR2FeVevWBw/NjfnBPabSU5fXPGdxoylvZSonHMxhRwEch6Y8teG3ddgdHao
-	 OFlrB7flZF8PWJUtHWXmvUwj1JuYJQm516NqyZ9Dw0hY0DE7+ReZ/fxORzfdcNjJxO7RK
-	 Cj06JUzfFujd0z6aRSSkkfWcy8WjINOo1sg4jO8vYeNWW+a/TpE8HUtTRxlkI4w73/A==
+	bh=c+1q3fvXeYjxRBxSOOUJ7qxeKo7AhX6IWBXWcW/pKz0=;
+	b=MRrQaAIm3u4WcklzqX1SyAFniPqqXtkIQn0JJ2qKu2y0jsfFLU3y6cQYoawMoqBSI5Dx
+	 a3C8WnWovc9eN39g5qkDlYHFn3l0WSO2OzNY11kEVa5FlGt+A/dpssQjSYK06GM4faWmm
+	 r2zPU9onO2h30EtoeIRRGjsdAM+mQhrU37DorPfWQxeGsXdGM1iAKnTeuqPW88xr+ljRs
+	 uFSWD3NXZhdiatMHjJo+pzlsyjypcuq3SJw/Gpsp8nZggoSga2X3irrpydxHPULh5nfx1
+	 mIoZETcGUaFNYU12nJsWQnyvwFp6djgdlVnTdOAhSoGByRAQvy2KbL3kwpcLrsyf9Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Iu6ACGn4;
-	arc=none smtp.remote-ip=209.85.208.172
-Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XeaHZmbB;
+	arc=none smtp.remote-ip=209.85.208.181
+Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F9FF606A31F
-	for <linux-pm@vger.kernel.org>; Fri,  1 Jan 2027 07:58:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F9FF606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7550606A31F
+	for <linux-pm@vger.kernel.org>; Fri,  1 Jan 2027 07:58:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7550606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Iu6ACGn4
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3cf7885586aso861481fa.2
-        for <linux-pm@vger.kernel.org>; Thu, 31 Dec 2026 23:58:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XeaHZmbB
+Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3c3a4fd233bso68455491fa.3
+        for <linux-pm@vger.kernel.org>; Thu, 31 Dec 2026 23:58:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798790302; x=1799395102; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798790338; x=1799395138; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DXicSdA6Jee0weQnAYRsDj3XQ2IvbxyxVYdDHb5PNrM=;
-        b=Iu6ACGn4Cj+sI2wr5KbLsZVrvSdzmvsCdXRrs5mSYqmFHHcariigbU+NrgUFdCHSxy
-         tol+PR1S8Pgm5flY69SfYI0r0noFVgu0pBvF7ZvYWOnh4m3duVG730Of0XAif7seWe4p
-         27feVUwOnsbqcOG3TigDKMwXBE9xubv8ueb/y5rDvFaHMTVQqNofL+asO2tXO/JGuRa0
-         NsYocg1G/X8qLZPKpyd6ezqhIqY/x0/gWX6eyfy67+K6IbdV/ki2Eaii725Q7SeKM25+
-         /D2MO1hBKFAtD+NKbNzS42RNapeJcx+LfEm9RNe2ZjDM6lpLul2gVwsxEpROdJil70mv
-         SlOQ==
+        bh=c+1q3fvXeYjxRBxSOOUJ7qxeKo7AhX6IWBXWcW/pKz0=;
+        b=XeaHZmbBP2F/hg6gLm8lIAgPGJbLwkXXsEPtSzvF+Egxl/puiR0khUMw/wYI4dewX5
+         r2JySGAb45j69yyRW6yYpSGo7i9ZkdpAZvdoJcP+D8R8VpWPRtbJr0dsVWc8xSu4BsaZ
+         SBdN3X7DUzT5ePPzc9WbAZJnDikxL1afpvHMlv86SoQa9DU/HE37KQS7hKuOhefW3yls
+         cCmMyqux8ZR9gvgm8VZBUiDeDXj7ro2xoi2/duEHGGEf8uz5CHkoaX3X82+jLbOsOPOj
+         Z0Xu0OeTJwimIpLWhx2a9vNbFyWrwrqPO54PleitKcjG7EKumqZL1/MazLvXCq+Y3mM7
+         pxmA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798790302; x=1799395102;
+        d=1e100.net; s=20260707; t=1798790338; x=1799395138;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=DXicSdA6Jee0weQnAYRsDj3XQ2IvbxyxVYdDHb5PNrM=;
-        b=osndnx2iwCqSgfFVwy/mYfokcAbPdfmQUQFSc/TX/gkiUWclvD064w5qMO6enpjwZO
-         D7ufS7/bAWszPk93yyw9+Ik2FjxuBDavPFzllorYNCTfwv1tA8TcB1+gQqE+LopDdhme
-         LJOsh0hFvB2g6BwbFdTDtS32SjC6Tj+ym0qOz1Z3Tux6bDLfAlrHD+zJ27WlYTVDzWDl
-         vVpnzLE8ALH32Y+ul3xF1Kx7pEKRjwmD10iHVHGXfMwY23CPkz0M4xqHGPEwx48SUHj2
-         OIaV5Ws8FaAAz5K3+vxySXr0/V7NeOGEB42oAYyc9zSnmZPQ03qCBopweIJNvwVp4GRM
-         U6xA==
-X-Forwarded-Encrypted: i=1; AL+hErGw3KHEUEkUF4sDRLnrOiJbMJGrC3HpDJ4cfhJIjHXRzgAI79VH+LYwfbnP2RIDFg4cXFoRKYTEFg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGniYVuts/+UredDQSTTzl3dBDTwxFY6yjWZ5w0GZBimD9JMv9s
-	wlObGg4POe6JOSVzG785rjrF4rppQz4HuU01CH6sFiNZVapKlQmY1hRv
-X-Gm-Gg: AZFdTZcBtrxaYJOc1gNBtPE2pIlaoTJlePA+Xh6ggg89UbAdENRd22JgIt2QfxCUfVc
-	7S63PWZuB6/TOrHyrDWfbdXyC1ZKqalZEzpQXCcpj0pbCz/LbQq1jWoptHhgZ5vAk+OSFhlKqJi
-	mqfKSZH5Z5jAW6JJ/3zmrK6/+3WQ8spFEdagV8nD1wQVofJtcszqDpcvbmOpBmCsR0uegr62n5q
-	lnzejigNDq/5dJqpaUolsQb/KIwGOdZVxIDhhIN93IW+E7f8F7sV5ii9SibA7iD1fsltFIE4MzT
-	6k4w3dx/AqRIWy6lxwytlWq4hT8JbxSb86OWT8mDKZiyFzrHZP8bpy/fDqYz+qKhVLfDlcjIrI8
-	BhsNVrAmvBoxr2ZCtoi1UnCE2io3SRehRq0TGjTwbiJ7KLwxlBaZEj3mu8Z9CE6+N/spxZSIGNT
-	3pXoc51EMQNGP/9+5OUtFI1H4NPD6jxlP1SSvylSKSuvTPndQ5+ABEMOokLNB333PCWW5lY/PYX
-	3WqjU77BrjCsGMG3/DGBSSy2Qu7sTnsOr9u/vy5Ak9c2GbWL4BwJy44REjrBbkaCxcDmsXRB1B4
-	PvPKx2JGFZO2XuZQhK7H1nDO0Xvw3TARZhzcMFcaikrkkseYmemDQkECI9nIYstM6VxAKjce
-X-Received: by 2002:a05:651c:a0c2:20b0:3b0:3707:1035 with SMTP id 38308e7fff4ca-3c254233829mr43244751fa.19.1798790301606;
-        Thu, 31 Dec 2026 23:58:21 -0800 (PST)
+        bh=c+1q3fvXeYjxRBxSOOUJ7qxeKo7AhX6IWBXWcW/pKz0=;
+        b=XRc+9+S6FSLvM27q9W1auVAuj0a+A/UQOWVWzjrowot7tJ7zEpMF1jvj22ExkdobMt
+         8JHmnhN+ANGjVjGJROD0qQB7vcQ8zD00mgMAf9N2cLtPK/NV/0A30iKHUFGt+TEHUDpm
+         4WsWVMfmoeNc2Z56tbMVlYZTnmsor176H4TcZ0yAev+P5Q8zesYu8PGSlIM1ByAwDcbR
+         YIX25oUuMaavxhFYFo+9PZBdGgl9ULWEEy+RtIGAIXXh0FjNUTjhKXUbSzOEy2w3LzEs
+         4zHZAOpJ8JGBDFsWhjeeZhylsrknmOlCLcJnVNbSH3k99O5I0WY3JkQDD8AI0dmqTqKw
+         fBEw==
+X-Forwarded-Encrypted: i=1; AL+hErEp5/m5A3/xyLJHrj9WcufsuosMb/+q+3/ST9rEGgo+1JRHHM31pgjM+JS8zDuXSUo/q/Rng0EK2Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmE9p1nUorXTmBlNaqF4z7SBPNCAfHEs7RusVwd8DHJGyOsMhi
+	w6sm+SXVBvopBm6RmL/Zjp/0woWfflzdvMlTysTB7g1aPY7qVQSHgo+Z
+X-Gm-Gg: AZFdTZfmXHoRSEZ/T8ve0grlkt3iEujoyRraXP4zZ+PqrVu7dNadccDGPTdF3RX1utQ
+	N2kDI2PlblIEFd8Jl4HDzh4OnjEfe9sjdl6MdpVUC+H6BYXJd0Qj9N0dcxGqfs9ztmPs4eInt3J
+	CMzOQ7ybLC67xrmFVS3/iMq/wLS+Pqq+zesseSe0Yp4HROIZwQ1r112SvDX7ARO937o9U6lFGvy
+	6nnJmSwOuVOFyDSPqikqWhp8WyfPTrPHvQlWXg/1kfzJdUitCvoSc34uajcsRq7zAfEzn1sx5oK
+	YPT7nOq2vI7WW1ngLuFGMarOGinlbcRzyb7QGVmnkHxoL9WPTQLuvYdhTlBxn3gtCFrB7NTgEcb
+	xAGuOmWjFsLy0LNHg2tFrVgCmUXI1Dzyt7q1hD/q78Bti05K6euRZpE02MOpu+P260bA5esIm6M
+	Ar5MZ/QMy/hREd9noKkBAQwhR2z8/F0AJ0nLn6K5wV9D5HHj3462CWID6LXfJcqXx2PnXFkA4Z4
+	27smsMMUk6IoEnfJG+P2MxU9o9GnggLkZG8Kz8oUH9Suzhh04ihxHrZieGUQJ1cYwP5ri0TFXTs
+	6L3AUha96a7wx2RbOk6+umI3ZofG22w/br2d1zApNKyiZtTAQZQ=
+X-Received: by 2002:a05:651c:a1ae:b0:3c0:d19e:a127 with SMTP id 38308e7fff4ca-3c254b1f68bmr67780911fa.27.1798790337755;
+        Thu, 31 Dec 2026 23:58:57 -0800 (PST)
 Received: from [127.0.1.1] ([5.195.0.145])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.58.19
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.58.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 23:58:21 -0800 (PST)
+        Thu, 31 Dec 2026 23:58:56 -0800 (PST)
 From: Jiawen Liu <liu1298662399@gmail.com>
-To: Daniel Lezcano <daniel.lezcano@kernel.org>
-Cc: "Rafael J . Wysocki" <rafael@kernel.org>,
-	Eduardo Valentin <edubezval@gmail.com>,
-	Keerthy <j-keerthy@ti.com>,
+To: "Rafael J . Wysocki" <rafael@kernel.org>,
+	Viresh Kumar <viresh.kumar@linaro.org>
+Cc: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
 	linux-pm@vger.kernel.org,
-	linux-omap@vger.kernel.org
-Subject: [PATCH] thermal: ti-soc-thermal: Fail probe when TSHUT IRQ setup fails
+	linux-arm-msm@vger.kernel.org
+Subject: [PATCH] cpufreq: qcom-hw: Mark LMh IRQ unavailable if request fails
 Date: Fri,  1 Jan 2027 11:45:56 +0400
-Message-Id: <20270101074556.226-1-liu1298662399@gmail.com>
+Message-Id: <20270101074556.268-1-liu1298662399@gmail.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
@@ -101,50 +100,35 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ti_bandgap_tshut_init() logs a failed TSHUT IRQ request but returns
-success, leaving an OMAP4460 bandgap sensor without its shutdown
-interrupt. A failed GPIO-to-IRQ mapping is also passed to request_irq()
-instead of being returned to probe.
+LMh IRQ setup is optional, but a failed request leaves throttle_irq
+holding an unowned IRQ number. Later cpufreq callbacks can enable,
+modify or free that IRQ, and the frequency read takes the LMh branch
+instead of the LUT branch. This case was noted in the linked review.
 
-Return either error through the existing probe failure path. The
-OMAP4460 PandaBoard-ES supplies the TSHUT GPIO and enables this path.
+Mark the IRQ unavailable on request failure. Cpufreq can continue
+without treating the failed LMh interrupt as installed.
 
-AI helped review and draft the changes. QEMU/KUnit exercised the helper
-with an IRQ-core collision and a synthetic mapping error.
+AI helped review and draft the changes. QEMU/KUnit used an already owned
+test virq to make the real IRQ core return -EBUSY, then exercised those
+callbacks. No SDM845 board was tested.
 
-Fixes: 8feaf0ce1a04 ("staging: OMAP4+: thermal: introduce bandgap temperature sensor")
+Fixes: 275157b367f4 ("cpufreq: qcom-cpufreq-hw: Add dcvs interrupt support")
+Link: https://lore.kernel.org/r/ff263bb6-1e0b-4cd8-a1c3-82ee162427bf@oss.qualcomm.com
 Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 ---
-Validation: ARM32 omap2plus_defconfig object and PandaBoard-ES DTB;
-QEMU/KUnit IRQ-core collision and synthetic GPIO mapping. No OMAP4 board
-test.
+Validation: ARM64 object and SDM845 MTP DTB; QEMU/KUnit IRQ-core
+conflict and callback checks. No SDM845 board test.
 
-diff --git a/drivers/thermal/ti-soc-thermal/ti-bandgap.c b/drivers/thermal/ti-soc-thermal/ti-bandgap.c
-index 13b00bcc7472..3872d8c54e6b 100644
---- a/drivers/thermal/ti-soc-thermal/ti-bandgap.c
-+++ b/drivers/thermal/ti-soc-thermal/ti-bandgap.c
-@@ -759,15 +759,20 @@ int ti_bandgap_get_trend(struct ti_bandgap *bgp, int id, int *trend)
- static int ti_bandgap_tshut_init(struct ti_bandgap *bgp,
- 				 struct platform_device *pdev)
- {
--	int status;
-+	int irq, status;
+diff --git a/drivers/cpufreq/qcom-cpufreq-hw.c b/drivers/cpufreq/qcom-cpufreq-hw.c
+index 2f731ec31774..9d690b9011e2 100644
+--- a/drivers/cpufreq/qcom-cpufreq-hw.c
++++ b/drivers/cpufreq/qcom-cpufreq-hw.c
+@@ -470,6 +470,7 @@ static int qcom_cpufreq_hw_lmh_init(struct cpufreq_policy *policy, int index)
+ 				   IRQF_ONESHOT | IRQF_NO_AUTOEN, data->irq_name, data);
+ 	if (ret) {
+ 		dev_err(&pdev->dev, "Error registering %s: %d\n", data->irq_name, ret);
++		data->throttle_irq = -ENXIO;
+ 		return 0;
+ 	}
  
--	status = request_irq(gpiod_to_irq(bgp->tshut_gpiod),
-+	irq = gpiod_to_irq(bgp->tshut_gpiod);
-+	if (irq < 0)
-+		return dev_err_probe(bgp->dev, irq,
-+				     "failed to map TSHUT GPIO to IRQ\n");
-+
-+	status = request_irq(irq,
- 			     ti_bandgap_tshut_irq_handler,
- 			     IRQF_TRIGGER_RISING, "tshut", NULL);
- 	if (status)
- 		dev_err(bgp->dev, "request irq failed for TSHUT");
- 
--	return 0;
-+	return status;
- }
- 
- /**
 
