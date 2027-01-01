@@ -1,66 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.6.4.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798818552;
-	b=0h35gXfGtl4XVYZaehvIUgH2ZJsRtBkBUBCf+Mxv/uE9X9VIPAft9npr9+YtCSjv154g
-	 VyjrLKty9+tAoyjCJeZ4QjRGcU7riWVvSx3Qoi54NTnjcdRD0P7JM51RhIdEoTdYJnqn1
-	 Per1cuOmyJbWLnZSraSe3X+GR7oAjCK/lWss+1PxkX72zXuW0aS7LEGFmhfSPsvzR6tow
-	 vqGY6sxFZK+P3usjM2sEk39bGF6RoMAT9lT2rG2AfsoF2TVh53ZXKomX6DfdKy+bo4tAt
-	 HJsQXdx2bXVWKrys19MpWaL0Wy32rCrc9Uq4cM0wqAuJwF24tJ2c42hyni1sw6UVTPA==
+	t=1798820210;
+	b=gXMcBMaMFfidCuR8b1VEsSZCvW32ZsaALryVzRzjM6dFo2CEehb+9iJ23BTY5Uqcu1VH
+	 yDU4JvGfqWdgOppoyC3FikN5tbKa+efxc1SdInb+3v3KoFXYm+Yj6EvESrHVQNXLAbkUC
+	 6KdB0BLLVR8nEDIwSQrmBZA6LaYJpBsXCRUCcDAphgdHyVx3POuQ3oN+6u0HZ8/ciGHgH
+	 OCvpJRVzwH6DFmRVlE7lOMh3ixGbAxTzeQLqDXcv3Zj8n9yDFv4GvIJagx1BxmV3Qx+Yq
+	 M4YKBfRKtHW+eCx1VbUVWFBpcoB+nBM+4gsujZLidNj9B9rFv32jfnoXvEPxz9omCfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798818552;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=6kuYMIxyVG4cBAaH+rD08Eh7IVDKD2jXLSfifJwlMX0=;
-	b=kPt8IF6dBprqpWOD9+eLxSvuhwT1b0dnGolhUXQ3VoBIgplV/1K1DfjBVibJwVlTI633
-	 7drrImkzYHwalvVH8YbTGeYxUeKw/jH48KauBeHiB9dVS7tt842FwJQln1/UsPYpz1HTw
-	 +Q5QsR/IH9sVs1iTrhxS6n0ExC29XxgjvG0M5t5NcIdYCYTAB2+T+DnPviG+42Bi1cziD
-	 uBvlh3GgQuLcwify5f3zibjyVBb8Y7VHfMVRQatmxMyLnmZpyILJXkHjNpLqecinOXaDv
-	 OmJXzorQAZzstI/M3NybkF1pTvPz7PytyfSKqnwwn55y853dpEYGhtnPN1XNPtZjfrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798820210;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:User-Agent;
+	bh=r38sRCb0MHDxnQ5+hNY8qvSMKY0LYpcHssekNu5t9uE=;
+	b=p1XVm7qjpwXgKiaeKkZuABSTKWi3gn1yki/XIGNUPU8DFBqWxnzSnVGsuayrTQ9xl9Se
+	 J+3MSS+ccOQbotnpLnHLnJStjRt1NPSCMT4zE6y5daEgVlP0BSyRrx+nalNDGHaR9BsEu
+	 E9S6BwiY7buKHP1OcaoQ7mrirk2n15NM6hzPYlKL25l/zXiGDZw+8/3ZnoN5WIv+/lk/l
+	 hmh+lZnr1sGcBnXH+My42s2YaQ88w8L9mtqLfy5HJ29Xhus+U8l2+B4Q4rZVm/5be1QCZ
+	 QYrvZfrQAVWUfHXfddrY5kfP6A2wBg50ygJW2IvCrU/b1Sm5S5HHB7e6uSLafW11pMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=i5S0lcGU;
-	arc=none smtp.remote-ip=101.6.4.70
-Received: from tsinghua.edu.cn (smtp46.tsinghua.edu.cn [101.6.4.70])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0EDB2606A698;
-	Fri,  1 Jan 2027 15:49:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EDB2606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VFK+08u1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AD73606A685;
+	Fri,  1 Jan 2027 16:16:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=i5S0lcGU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:MIME-Version:Content-Type:
-	Content-Transfer-Encoding; bh=6kuYMIxyVG4cBAaH+rD08Eh7IVDKD2jXLS
-	fifJwlMX0=; b=i5S0lcGUNO8TJb++f2jmLq0PpHcNa8p/vwl0IM39YiKb6oroTo
-	zTRuxWa8WVgQWiR1ggDP7Un3IASW1q/L3qzqzanTcAVFjm8MKP1hBAAo/GlfSc2Q
-	jRLrCvRMqLmeylDawXWSfgl615heLQaH6hpjlBsuNkFmAWdlNjMMwPk5M=
-Received: from localhost.localdomain (unknown [59.66.217.214])
-	by web1 (Coremail) with UTF8SMTPA id yAQGZQAHjbjiyjdrvW1kAA--.62709S2;
-	Fri, 01 Jan 2027 23:48:50 +0800 (CST)
-From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
-To: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>
-Cc: Zhang Rui <rui.zhang@intel.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Frank Li <Frank.Li@oss.nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>,
-	Amit Kucheria <amitk@kernel.org>,
-	Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>,
-	linux-pm@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VFK+08u1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C9561F000C4;
+	Fri,  1 Jan 2027 16:16:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798820209;
+	bh=r38sRCb0MHDxnQ5+hNY8qvSMKY0LYpcHssekNu5t9uE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VFK+08u1CMIYC36/vb8GebGCgOx2nGInA6eX1udcThtt9os+v3mSHv9DXoIVp+HBI
+	 tk9NlV5/WufjdNLl4JfQrqFrqS3NmEAdXS9blbsiJzeRPhRR482rCHdHLU3Lgk51B/
+	 WdmrUHpaS2H/R2NnZZ6mBW6kC188D8Kf6EVFUvae3pfth8eshECVLocGWbxA/vMIpu
+	 mfeuJSoTkMvgeXbk8irPW1Vvv1szfCjm74oB3dn4O2Qt+7mXCsnyHZHGxfkVW2Z2NY
+	 OlOsYIYBgJ33s/GB72EGStW3rV4GknKvU3dodOwkgF5y0xT49qz9p/5V/ijRKtrDUW
+	 DpinXAt56DJ0Q==
+Received: by pali.im (Postfix)
+	id 354A389D; Fri,  1 Jan 2027 17:16:46 +0100 (CET)
+Date: Fri, 1 Jan 2027 17:16:46 +0100
+From: Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>
+To: Michael Auer <mick@yoxcu.de>
+Cc: Sebastian Reichel <sre@kernel.org>, linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [BUG] thermal/drivers/imx: tz->lock deadlock when disabling alarm IRQ in imx_change_mode()
-Date: Fri,  1 Jan 2027 23:48:49 +0800
-Message-ID: <20270101154849.6278-1-wang-p23@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.54.0
+Subject: Re: [PATCH v2] power: supply: bq27xxx: wait for the gauge to answer
+ after resume
+Message-ID: <20270101161646.d7f4gngticittu74@pali>
+References: <20261231231259.2475111-1-mick@yoxcu.de>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -70,76 +60,84 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yAQGZQAHjbjiyjdrvW1kAA--.62709S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7Kw4fCFW3Wr1fuF1rtF1DKFg_yoW8tw1Dp3
-	y3W3sayrWkXFsru3W8Cr48GFWqqr4jkay8Xr18Gw1fWw4Yk34fXFyFyF48tFy0kry3Ja12
-	yFy5tr9YyF1DAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBEb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
-	C2z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x0
-	82IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUtVWrXw
-	Av7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48J
-	M4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43MxkIecxEwVAFwVW5Ww
-	CF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j
-	6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64
-	vIr41lIxAIcVC0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr1j
-	6F4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIx
-	AIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07b7sjbUUUUU
-	=
-X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAQETCWs204CAZQACsz
+In-Reply-To: <20261231231259.2475111-1-mick@yoxcu.de>
+User-Agent: NeoMutt/20180716
 
-Hi maintainers,
+On Friday 01 January 2027 00:12:53 Michael Auer wrote:
+> A bq27541 on a OnePlus 6 sometimes NAKs the first I2C read after system
+> resume (twice in 2621 traced resumes, the next try 11 ms later worked).
+> The driver caches the error, so for the next 5 s the battery is reported
+> as missing, and the desktop starts its critical battery action.
+> 
+> Read the flags in the resume hook until the gauge answers, for up to
+> 50 ms, and only then queue the update. Normally this is one extra read.
+> If the gauge does not answer, the update reports the error as before.
+> 
+> Suggested-by: Pali Rohár <pali@kernel.org>
+> Signed-off-by: Michael Auer <mick@yoxcu.de>
 
-A static concurrency/deadlock analysis tool flagged a potential deadlock
-in drivers/thermal/imx_thermal.c (inspected on mainline commit
-ec4bfec84a86), which we confirmed by manual inspection and reproduced in
-QEMU. Because coordinating alarm IRQ synchronization touches hardirq,
-threaded IRQ, mode changes, runtime PM, system suspend, and driver
-removal without physical i.MX hardware available for testing, we are
-reporting the issue first for your guidance.
+Looks good for me.
 
-Root Cause & Locking Cycle
---------------------------
-Since commit 7f4957be0d5b ("thermal: Use mode helpers in drivers"),
-thermal_zone_device_set_mode() holds tz->lock across the driver's
-.change_mode callback (reachable via sysfs mode_store() and
-imx_thermal_suspend() -> thermal_zone_device_disable()).
+Acked-by: Pali Rohár <pali@kernel.org>
 
-When switching to THERMAL_DEVICE_DISABLED, imx_change_mode() calls
-disable_irq(data->irq), which waits in synchronize_irq(data->irq) for
-any active threaded handler to complete. Concurrently,
-imx_thermal_alarm_irq_thread() calls thermal_zone_device_update(),
-which acquires tz->lock:
+Ideally somebody else should look at this change if we are not going to
+break something other which is not obvious from the first look.
 
-  thermal_zone_device_set_mode() [holds tz->lock]
-    -> imx_change_mode(THERMAL_DEVICE_DISABLED)
-      -> disable_irq(data->irq)
-        -> synchronize_irq(data->irq) [waits for IRQ thread]
-
-  imx_thermal_alarm_irq_thread() [threaded IRQ]
-    -> thermal_zone_device_update(data->tz, ...)
-      -> guard(thermal_zone)(tz) [blocks on tz->lock]
-
-Controlled QEMU Observation
----------------------------
-In a 5-vCPU x86_64 SMP QEMU VM (CONFIG_PROVE_LOCKING=y) on ec4bfec84a86,
-an out-of-tree module raced thermal_zone_device_disable() against
-imx_thermal_alarm_irq_thread(). Both tasks blocked in mutual wait across
-our 4.5s watchdog window and produced blocked-task stack traces. No
-physical NXP i.MX hardware was tested.
-
-Design Question
----------------
-Would the maintainers prefer switching imx_change_mode() to
-disable_irq_nosync() with a lock serializing data->irq_enabled against
-the primary hardirq handler imx_thermal_alarm_irq() (plus explicit
-synchronize_irq() / disable_irq() outside tz->lock in suspend and
-remove), or a different IRQ/PM lifecycle split?
-
-Best regards,
-Pei Wang
-
+> ---
+> Changes in v2:
+> - Read the flags in the resume hook instead of a retry in
+>   bq27xxx_read() (Pali)
+> - Sent alone, it does not depend on the other two patches of v1
+> - v1: https://lore.kernel.org/linux-pm/20261121204137.848173-3-mick@yoxcu.de/
+> 
+> Tested on a second OnePlus 6 with a bq27411 (7.1-rc1 based kernel,
+> s2idle), not on the bq27541 that showed the NAK:
+> - 34 normal resumes: one read in the hook, 2.1 ms (median)
+> - first 1 or 2 reads failed by injection: the battery stays present,
+>   without the patch it was reported as missing every time
+> - all reads failed: the hook ends after at most 59 ms, resume goes on
+> 
+> On for-next only build tested.
+> 
+> The analysis, code and commit message were written with an LLM coding
+> assistant (Claude Code). I reviewed all of it.
+> 
+>  drivers/power/supply/bq27xxx_battery.c | 10 ++++++++++
+>  1 file changed, 10 insertions(+)
+> 
+> diff --git a/drivers/power/supply/bq27xxx_battery.c b/drivers/power/supply/bq27xxx_battery.c
+> index 26349f00ebd9..e303b84f6f04 100644
+> --- a/drivers/power/supply/bq27xxx_battery.c
+> +++ b/drivers/power/supply/bq27xxx_battery.c
+> @@ -46,6 +46,7 @@
+>  
+>  #include <linux/device.h>
+>  #include <linux/devm-helpers.h>
+> +#include <linux/iopoll.h>
+>  #include <linux/module.h>
+>  #include <linux/mutex.h>
+>  #include <linux/param.h>
+> @@ -2373,6 +2374,15 @@ static int bq27xxx_battery_suspend(struct device *dev)
+>  static int bq27xxx_battery_resume(struct device *dev)
+>  {
+>  	struct bq27xxx_device_info *di = dev_get_drvdata(dev);
+> +	bool single_flags = di->opts & BQ27XXX_O_ZERO;
+> +	int flags;
+> +
+> +	/*
+> +	 * The gauge can NAK the first read after resume. Wait until it answers,
+> +	 * otherwise the update below reports the battery as missing.
+> +	 */
+> +	read_poll_timeout(bq27xxx_read, flags, flags >= 0, 10000, 50000, false,
+> +			  di, BQ27XXX_REG_FLAGS, single_flags);
+>  
+>  	schedule_delayed_work(&di->work, 0);
+>  	return 0;
+> 
+> base-commit: 0573359ca7a313cfe272982d817e128af914aac5
+> -- 
+> 2.43.0
+> 
