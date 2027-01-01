@@ -1,52 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798842728;
-	b=yBX9CRs+yqH8u7j2dFRKCD4y07wLTCTjzl2LfH17jB4Vum6VDV4RV+m6qPcn9y1wCEg7
-	 mMHA29JL9NmUVkF4eeSeAtu6BK2CNvD2gH206mtRus51YsaXCsgx07f9lkY1jvOT/MCxs
-	 t75tVn3tD+otPyFPwfX9B+KAROeFl2xaLveRbYvITmLZpZNLGGryHlPYt5sqAa0nC1/l5
-	 q2uJ2JP/d6n9Mog4zS6iz9cQf5VeAQE4In+Mlxs1zT0eaNg+GtMw14XUDTf5X1KcSeb5j
-	 KDgpXup427oMFdedeoSLGPIT+o/zzCGZyrweooRpl0yAF9ZJbLOMjxJrObc/9J6Riaw==
+	t=1798846387;
+	b=rr0cCWQEtJ1k+DmniM5ebAzwQwww52QcOHORyJ/2/QMj9tc3RbvDZdW0OhVACtPG1sLL
+	 bfSmLOW2Kgu65cZvPqAU6XMW7LITPlCrJwgcNV5QuVg5AIpgjHR560oXnh5qhM1GsE6YA
+	 /LBsQOO9xak0OquKtK8ls0Abupwg2i3nxCC7YL+IZFqr4Y4H9nfYAg9YkuP30q3qEa3vw
+	 U6pVnZRl+jGN0dIQIc1tHynUWbYFZ4dUH5PpwZVhHt2FNCiNEIa8OnHgvtVNDivIxWNbJ
+	 eLSlSmWTzr9BfYWxsbtMEgKYlr/h9H1oOs3COcHk8J0qzuSb4qnrTbwSjii5uMLhJrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798842728;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
-	bh=JxrBy8SF6f1R01Shj4KnLodQAirOBuYq0kyGzOI2XhQ=;
-	b=hfFgUPdjBmEpiAN8oLEZVRT489ScIU7N6F7qJwRoIJSmEHP7IfY+T/bXhKD7ORERqC6T
-	 /2R87pSEQL7ODmwDaWJRlfgUbWX+git0J8WN8smmM0LOJBAUpPj8DbHO9XulofmoRQr4q
-	 GgXOfwMAfb3OlJpdWjLcOz8X+9KK9iSXC8z9gz17kW7Vm/6WHwCXIYWC09zZPNVDnx11g
-	 pPEJl6/WBywgYoaw99/WudB0eOFsE6axeF9qnaekXqwZVtCOUVXgqoLXO706H8wJAvTXw
-	 0QR4DWL+7hN9fuBl3oi2u4XaV1RfynoDVDBuTsPzG/Nx8HWmyLjfVPNStzE4pUXsQ+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798846387;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=a19QCigOX3NDQdKRwoS4/PD8dr5xcoNVP0TSbiFOtz4=;
+	b=Ut57RWtAH6wAVd2CCZ2VlGfxKMBhPuFk8yWDD7Qd+MdkrzJcG5QSG+rMyvj3ON/YNa6X
+	 29qj1sEGhyAf40Gg9z83JTVDAE3jWa504oCNLcJCnvN1crenrApFhdTR1gsFufHTJiQ0H
+	 jH0IOiunIknbd8IU0B9+cMtYMGqWLPFJqMtdjobJnd+6WiBzVIvgKIUJRzpCYZ3lTocQT
+	 zPJKggs5QkK39hMV7UpIKWlDL0MXgPjK8l2gad4ppimFMn8OFZ4lphrMnCUzjXGOoOs3/
+	 wljOfdzpaXAh1H3pY18SFPPMUTVvTrpiNVmLuFrirsqEMv5AjZMI0QCMFChVJD3Iwxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=bYIUdDbO;
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=DqMiy1hQ;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4810606A684
-	for <linux-pm@vger.kernel.org>; Fri,  1 Jan 2027 22:32:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4810606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FDCC606A686
+	for <linux-pm@vger.kernel.org>; Fri,  1 Jan 2027 23:33:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FDCC606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=bYIUdDbO
-Received: from abreu.speedport.ip (p57bd9057.dip0.t-ipconnect.de [87.189.144.87])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 816024C442F958;
-	Fri, 01 Jan 2027 23:32:01 +0100 (CET)
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-To: Sebastian Reichel <sre@kernel.org>
-Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
-	linux-pm@vger.kernel.org
-Subject: [PATCH] power: supply: sbs-battery: Warn about missing PEC only if it is used
-Date: Fri,  1 Jan 2027 23:31:54 +0100
-Message-ID: <20270101223155.160707-1-pmenzel@molgen.mpg.de>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=DqMiy1hQ
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 51A1F1A03D6;
+	Fri,  1 Jan 2027 23:33:05 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 1324A608D0;
+	Fri,  1 Jan 2027 23:33:05 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8D4C511550051;
+	Sat, 02 Jan 2027 00:32:57 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798846384; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=a19QCigOX3NDQdKRwoS4/PD8dr5xcoNVP0TSbiFOtz4=;
+	b=DqMiy1hQmpMu/A9GLe+E9rdtPtkOQGn0tdGDPzmtI9ar1qI5xOuNj/Djnc4IDbxSVyr6NV
+	hCTI78YgfVipSjJO8t0iVHdD1GyyzyrY+qVcGruQlE6rnxTHmadTg14hEHpWC3ixDvt5CW
+	06SBaynOLKe4xWuDTRd+79wYLjcldyqofk40Ki7tzrJpuQI/QjZg6t1Ljp6F3EIFuzLeO5
+	VVcBo2FfK+l7LIV848wRBj0mmsJIlajenVAbI6mM2fB76KFD+B4+fKZnxTxJM+BaS3AEQl
+	TdsAC9oEisJKqk0yNJ/NwgJGdlf6f1NZ2xQsGFitMea37vh3Lu952T5fuNdv3w==
+Date: Sat, 2 Jan 2027 00:32:57 +0100
+From: Alexandre Belloni <alexandre.belloni@bootlin.com>
+To: Sen Chu <sen.chu@mediatek.com>, Sean Wang <sean.wang@mediatek.com>,
+	Macpaul Lin <macpaul.lin@mediatek.com>, Lee Jones <lee@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Eddie Huang <eddie.huang@mediatek.com>,
+	Ryan Brue <ryanbrue.dev@gmail.com>
+Cc: linux-pm@vger.kernel.org, mfd@lists.linux.dev,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-rtc@vger.kernel.org
+Subject: Re: [PATCH v3 0/2] rtc: mt6397: provide the RTC's 32 kHz output as a
+ clock
+Message-ID: <179884633926.3057784.12992585962652156792.b4-ty@b4>
+References: <20261116-rbrue-suez-upstreaming-mt6397-rtc-32k-v3-0-179145eb7e89@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -56,77 +77,36 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1798842721; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=JxrBy8SF6f1R01Shj4KnLodQAirOBuYq0kyGzOI2XhQ=; 
-	b=bYIUdDbO25LDpELQwmReRgGlHHG8/Zj4cs6ttyiUnajzNPdBCsJg2tTrhH9yLU0RBP6+fZxkymbD
-	k+6huKxRa3tKF/vo98CtmAbAD/2tmQtxPDJkz0MuDRSyRhZ2nTMaqOiZGAeD4/TmXBsbDBmVEsT/he
-	7U78bixTJmjrMlnq3nAL2NkSJ6ueL2Gawkb+eIe0oOhxjY64v6ELfbE/9G0wLmCSGGJNe3faLHxXwc
-	iB07pbxcqvN2OuL6XDx71Nj9a5gXPk95szMVGeTH7Ni3xPWNEza3HRsQfgULQYfwm/nZcyx30mo+tP
-	wlAbdU2ZyXy43L+JQXQwRpqLe6PReQCw==
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261116-rbrue-suez-upstreaming-mt6397-rtc-32k-v3-0-179145eb7e89@gmail.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
-On the Acer Chromebook R13 (mt8173-elm), where the battery is behind the
-I2C tunnel of the ChromeOS EC, the driver warns:
+On Mon, 16 Nov 2026 12:46:32 -0600, Ryan Brue wrote:
+> The MT6397 RTC drives a 32 kHz clock out of the PMIC, which boards use as
+> the sleep clock of a Wi-Fi/Bluetooth combo chip. RTC_CON.F32KOB gates it,
+> and mainline never touches that bit, so the chip only works if the
+> bootloader happened to turn the output on.
+> 
+> On the Amazon Fire HD 10 (2017), which can boot through U-Boot instead of
+> the vendor's LK, nothing sets it in the former - LK sets the bit at every
+> boot, and the MT6630 combo chip's Wi-Fi and Bluetooth never come up.
+> Letting the RTC provide the output as a clock lets the chip's
+> mmc-pwrseq-simple enable it. With the clock wired up both came up on that
+> board in two boots out of two, and in none of three without it.
+> 
+> [...]
 
-    sbs-battery 6-000b: I2C adapter does not support I2C_FUNC_SMBUS_READ_BLOCK_DATA.
-                        Fallback method does not support PEC.
+Applied, thanks!
 
-The fallback reads the length first and then the block, and returns the
-same string. The only loss is the packet error checking (PEC). That does
-not matter if PEC is not used for the battery, because the battery does not
-support it, or because the driver disables it, as it always does behind the
-ChromeOS EC tunnel. The tunnel cannot support such reads either, as the
-length of each message is part of the request to the EC.
+[1/2] rtc: mt6397: rename the write trigger register offset
+      https://git.kernel.org/abelloni/c/d7da201cdfdd
+[2/2] rtc: mt6397: provide the 32 kHz output as a clock
+      https://git.kernel.org/abelloni/c/bdb6c876064c
 
-Print the warning only if PEC is enabled and is dropped for the read, and
-put it on one line.
+Best regards,
 
-    I2C adapter does not support SMBus block reads, reading strings without PEC
-
-Tested on the Acer Chromebook R13: The warning is gone, and `manufacturer`
-and `model_name` in sysfs are still correct (`PANASONIC`, `AP15O5L`).
-
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
----
-
-Notes:
-    Code and commit message were written by an LLM (Claude Opus 5.6 in Claude
-    Code), which also ran the tests. The tested kernel was commit 4282ca8931bb8
-    with this patch, further fixes, and an out-of-tree GPU driver.
-
- drivers/power/supply/sbs-battery.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/power/supply/sbs-battery.c b/drivers/power/supply/sbs-battery.c
-index 853448ab28111..80048ff577339 100644
---- a/drivers/power/supply/sbs-battery.c
-+++ b/drivers/power/supply/sbs-battery.c
-@@ -366,9 +366,6 @@ static int sbs_read_string_data_fallback(struct i2c_client *client, u8 address,
- 	retries_length = chip->i2c_retry_count;
- 	retries_block = chip->i2c_retry_count;
- 
--	dev_warn_once(&client->dev, "I2C adapter does not support I2C_FUNC_SMBUS_READ_BLOCK_DATA.\n"
--				    "Fallback method does not support PEC.\n");
--
- 	/* Adapter needs to support these two functions */
- 	if (!i2c_check_functionality(client->adapter,
- 				     I2C_FUNC_SMBUS_BYTE_DATA |
-@@ -433,6 +430,11 @@ static int sbs_read_string_data(struct i2c_client *client, u8 address,
- 
- 	if (!i2c_check_functionality(client->adapter, I2C_FUNC_SMBUS_READ_BLOCK_DATA)) {
- 		bool pec = client->flags & I2C_CLIENT_PEC;
-+
-+		if (pec)
-+			dev_warn_once(&client->dev,
-+				      "I2C adapter does not support SMBus block reads, reading strings without PEC\n");
-+
- 		client->flags &= ~I2C_CLIENT_PEC;
- 		ret = sbs_read_string_data_fallback(client, address, values);
- 		if (pec)
-
-base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
 -- 
-2.56.1
-
+Alexandre Belloni, co-owner and COO, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
