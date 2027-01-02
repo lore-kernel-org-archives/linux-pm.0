@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798864450;
-	b=IJ0Vcm+eXep+zN09Z0WrcDfesPxbrUaMzeGbX6MOmff/n6xfIbNA0nrU1VUh/pYPDd+m
-	 D4ty/y5BO30VnXqFZ0A/6K/+L+B1XcTaC5JtZIgMe/ameaXdERQrBayarq8dl29PgKa8U
-	 /o8liut7RPfb/3IYLUV3eMMnerSTwQKo22X1McTDcyHdFDCIKz3nyOrTX4yJ6nxa+33Jr
-	 WHSITv3q55h3TVUTbqYGG83G55q+E9BQy3VNxsWUqbnE6VxJcqOblroJnDZxDMtqt/wbj
-	 Of2LDM8ehPDhW5onWiuHb3pSp+WQIIj7OlbRJAeBh05Fy+0ztH9jpb24D2TQyc6/BLg==
+	b=zav4+FmTc60ZI0uH2ohhtox+r8k7Bo7skyYpg10XoaaBTmtSM12HOGcG6w5lmoVbmNaw
+	 OGmyWfywNIdKWkKCiynBYeGFt7u7EWG6rKcyt35063mvzcwtkdOCSGAhx3xFJE7KnNkgy
+	 x552j8igeRONgaxr2bzGp6/zShPi2suKY5gE4og+hsLZ+IL6vvLxWqQR0NceNTCpK1l5U
+	 NjvNW2K9ctb7er8MR5hkfuPoBZrpin/k8fY67JfjL4lVmSF1FpE2g7Li4vYDV7BiYvj94
+	 AQCddV7CMC5WHv9tJQPgv4MyfaQau5Y6phD3lL3NDZBs2As7FQq5V/k7Ybpa/6ttxMA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798864450;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nRDLHSk9vhIKCmj5hpaBr3oZki0C5cA4TkJC+CFD8sQ=;
-	b=knrETIKlIn8id+Vc4jAUMZyhfImwhdc8MW4yxfS4omwlPGlMpXowuIaG3GbwGR92B9KJ
-	 gKZIivjHIJJQ0KJmYhK1E5l94zuVEPbeXNsTILa/7cTUX3Bhac6mODoW5tfJBb+1fuUh8
-	 j3cXdDu18TweGf11Ng/K5JITL2N8Fs+UUEy3F0qizUfhldI+TuTY8cSLfnMpyCMMZhdLM
-	 MMFUpQ8A7MvIzVAjtIHY3b8TJZa0rIkOur6pN3NGozcS4SUiJ5pkqDw341/aKzpTPqA1f
-	 G0r0Sad9LsU9wsw8hA2b+ELrRHMcC0+oa8rMKdsAeutrNPLW2xce/9G/5XH38A0rLkQ==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=oE6WxhcZ4D06+DaBNVTIee8xrNija/M99ESzRpYoy+Q=;
+	b=2J++Uub9hAqpIimE6rNwAOTCYR1o4WNMlkXb6bp2yIglhjWOvwxSY9OOI7ioPTJcsEPO
+	 dQn/ZRW4v867pZIgngmpqQMkVUHWU76kvoZ0IJF/0ylrigoNjPlnMYG4w2rlnxRb9SBNb
+	 Ocby+lJvmGlHnW1OAWoVrolQ4Kgxyx/YVuqFz4gNAUCOlrXsy+wVdt8K+eqB0p+c5A0To
+	 l8X4SAMJpP6+NfQWiKXFGt+fF5Y4dSBMCtzl5XkKPNAJJTu/sySIHk5YZ2ZxcMsXB7krZ
+	 XaGuH0gjFd7vtc1ljyG88RR+DbtxJJgm0c3LPxEOUP+N3EdktPXPsHyn1Qi6mPD2fsw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0Arp2Pu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XLC2s3LR;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B72E6606A683;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A358B606A31F;
 	Sat,  2 Jan 2027 04:34:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0Arp2Pu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XLC2s3LR
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798864450;
-	b=wzKj4W1OQmnEp19znWrt1NFiPUUtZ3n3WI9JCetc+WE9h4cKXECd/a/f2vJxlyBugM8G
-	 yXMxRhZspC+v4/r3O6IbDRdTY5D3QW1gaV1bTNuedMXYKRgEi08J0k6swlh7gKGenuvRE
-	 it3ndN5D8MEE5sQcaIJ6hTowhAu7g6EqE4W86/JC2GIknX/sgvuMF86XqTdtxy6pmY5VS
-	 gHrxPIiBMXGYriO6fQAV97wAdQxLQTMr5SZuPjfwD50E6xzabxN8tzz2L/dxCe7Lf/zes
-	 TQC8oHtXwgpS2xR1DkRT/k4Db9UUwgFaKV7qJpDFkkeIOWgK4taZ/g0LyVKdH1ajyyg==
+	b=Ub/wP/0DoD+E3a9al43aq3sas/nmZDsrxRsFy0qaGIZO0/dYSuVMctbDBmGD3KR1KyVf
+	 wcXZ1TirJBT3CdtNC6Z/Ez5gJrqZ7fg9d0zUcdWaKLi0rypLT1D39bPjlBHeIJ8kJc2tW
+	 mrAy9vz8BwNLxG5aREHbyT1M/vlmioHDwShxBJCIwrvQtJcQT8OKSxBdHpBkuuBi/a3Or
+	 0LbYCGJGXn6qOHqgGjb3wUyP7VIuhuc94Lx5TGDUWb8rUQ1baDNf5DehZaWKXf+4KA1Tj
+	 IcZSEw2zFBfu8iHQLJcYXlwv1ItbFJ+ghfMy3RAZKcHkVnR3tEvEIwq5tPfF0D4dIgg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798864450;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nRDLHSk9vhIKCmj5hpaBr3oZki0C5cA4TkJC+CFD8sQ=;
-	b=FTccPiafY4j7YLsVwKOVSn6ZkcW3yTA53781j4O7yWufzmw2AIrKNoGWFB5X7/HRvMtd
-	 DufB1874u45QJtTZxK0WYMRVLFfpjiKD5Ze7TgrxURe10phKShvS0vRH9fbYwQB7LFT8v
-	 eWQ3vtugO9+7am/jDBkV3FNnemN2jRbSfDjtwHBnSCwzV4tCq3htr+QH2o7K5YIqacAR1
-	 9UUdVmo/4Lik3ZS/tObATlALgEMsHHIc+FGhGF3edy7qjrxJypC6RVNVEZvBT70r+vcBK
-	 cFaAPnP0fp66dHkyf74tVn57+vCZZlLttaZMDPsxwtXqvRdMvwJbX48vO8A6DEKwbvA==
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=oE6WxhcZ4D06+DaBNVTIee8xrNija/M99ESzRpYoy+Q=;
+	b=w8kSYJrrvM+8LyMwCoZutYozMPvrgftvZRuc8Axv2DGqmWRtAcIOhN42EctXjBfk1x7B
+	 /b5z7sm6wZqcSY5cJJNwaiX1bSCnMxPKpPiox/9UL5NZN2eK0WQU//+Hw4B4YZs9i3uxn
+	 7t6Rirj6UaLEX6/p1D9e5+SusIz/0wEZNXiTBNfLCn7Ne+sL0o+bFPzwbNPDXR7hYcxSk
+	 8Xyu64RdoHxEZNh+XRK73Hqo4ianlt4E2jnOWpKbuYYGKv9sZ5YPT/HwKbaX7feJTisrU
+	 rcmSXmoiSRqIiORcYJ7KEDa7Qw1MkyUY3Bw8nZT08kktttvyjxVVLYqZsbARo67+o0Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 16F721F000D0;
-	Sat,  2 Jan 2027 04:34:10 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id CA6F71F000C4;
+	Sat,  2 Jan 2027 04:34:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798864450;
-	bh=nRDLHSk9vhIKCmj5hpaBr3oZki0C5cA4TkJC+CFD8sQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=g0Arp2Pu8vlzrAq7OZOuslifR2vzKDYLvWZtbvKvnnXSlzlOPAYDN68JEZB36Ji/4
-	 HNUsWezIad9j2hZVVaR88GUVbnGo0/7x+wuEILaXS7CZKnvH5FxsxaVD5Fsc0d1hei
-	 PA31j3YysDYy/Kuyq7Lv4h3H0mZ+CvJk4qKk6YDUFNFRhfKtDSi1MC1sWy0yMnwEst
-	 W8fWpTG65Buxr2Q1XwZuJWCbHub0n7QefzPkQJzJySu0d3VZUHT/Ig9+PGdnFQzjMh
-	 JXuKVAMeYBAlVJ/KnwamSXMJk6kCqIu2RCZFO/QuUPOrYFp3LBZd1jb19lYG7LsAOE
-	 mW31F3MFU0ZVw==
+	bh=oE6WxhcZ4D06+DaBNVTIee8xrNija/M99ESzRpYoy+Q=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=XLC2s3LRrTV3mEW0pM5cvwjzbImB+Ni7BqMbsIw/OdHUb/xhfHuQzC0BFc+W7sZMN
+	 XkwLYALpBJ2H7dVldAVOrfySvO5q2sI4HGd3Rt62lldnbJYOKfYX/lxD3vM78X9V/x
+	 4o2XqwmSt//rkW54tpI9H4qqCHY2LbON9NeohNS6/5X4tZZmkei+Jz9CsLqswHztdx
+	 ev4YvR/hbtLXNl5mvdjOY67H3859DlcPK03y9t3c+Yk0osJ65mtBLEmv3O152OuTCC
+	 B4znTCK7xYFvSa+VeI6po7csl1ougOwaczjvfu1Js/IYDYvSHTMA0Xyj7/KEKmgWcZ
+	 Vj95mpZFmMF/Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9490A59444;
+	by lkml.kernel.org (Postfix) with ESMTP id 4480159432;
 	Sat,  2 Jan 2027 04:34:09 +0000 (UTC)
 From: Mikhail Nezhinsky via B4 Relay <devnull+mikhail.nezhinsky.gmail.com@kernel.org>
-Date: Sat, 02 Jan 2027 05:34:08 +0100
-Subject: [PATCH v2 1/2] fixp-arith: Fix overflow in
- fixp_linear_interpolate()
+Subject: [PATCH v2 0/2] Fix an interpolation overflow and the ncpXXwm474
+ table
+Date: Sat, 02 Jan 2027 05:34:07 +0100
+Message-Id: <20270102-ntc-wm474-v2-0-cafc57b2c2c5@gmail.com>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -84,9 +85,12 @@ List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-ntc-wm474-v2-1-cafc57b2c2c5@gmail.com>
-References: <20270102-ntc-wm474-v2-0-cafc57b2c2c5@gmail.com>
-In-Reply-To: <20270102-ntc-wm474-v2-0-cafc57b2c2c5@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/02Nyw6CMBAAf4Xs2Zpu5aUn/8NwKHWBNVJMi6gh/
+ XdbvHicZDKzgifH5OGUreBoYc+TjaB2GZhB254EXyODkqpEdZDCzka8xrzKxbEs60LVigqNEP2
+ Ho47fW+vS/Ng/2xuZOQWSMbCfJ/fZZgsmL3UriRL/ugsKKToilKZuUROe+1HzfW+mEZoQwhcIb
+ yuCtAAAAA==
+X-Change-ID: 20261230-ntc-wm474-96685282e5a1
 To: Guenter Roeck <linux@roeck-us.net>, 
  Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
  Sebastian Reichel <sre@kernel.org>
@@ -97,76 +101,51 @@ Cc: Linus Walleij <linusw@kernel.org>,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
  Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798864448; l=2385;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798864448; l=1320;
  i=mikhail.nezhinsky@gmail.com; s=20261230; h=from:subject:message-id;
- bh=HCnZoJnogddiJO2o0JwpekvrPLFNDZG5rJTma1RNsE4=;
- b=WV15x/kD2Koi2/A/Y25LA0Eu9AX6GSGUwM/npFwLuZcCFiqr7n0Z9vQRxccI1hGWth3BHc+Td
- 36GbUB6dLPlBKaFzhY/vJnrmo7OI+wCPqoyJr3S9MuGXjIGHH1R44HP
+ bh=/N0z4HEVmMoTSwJCcEuRiyWena8m32jN1Ds8eBcuSoQ=;
+ b=b/gJg965z8wBeIkrX6BzMekO4xPFWOEmgMzQD7QiN5PdZp1mbYVkypAsyjgtlEqmoN66qTPHR
+ oZpG6mxHC5LClOcrjHX4VdQ4dePR9nRU9eL7V/xexQAyp6VIpQflNdW
 X-Developer-Key: i=mikhail.nezhinsky@gmail.com; a=ed25519;
  pk=GPXxywd0/I6QsnzylsA6w4lYLXfW18h5IFahcmpO55w=
 X-Endpoint-Received: by B4 Relay for mikhail.nezhinsky@gmail.com/20261230
  with auth_id=2051
 X-Original-From: Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
 Reply-To: mikhail.nezhinsky@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
+fixp_linear_interpolate() overflows with tables of ntc_thermistor and of
+the Samsung batteries. Patch 1 fixes the helper. Patch 2 corrects the
+NCP18WM474 table, whose new values need patch 1.
 
-fixp_linear_interpolate() multiplies the two differences in 32 bits.
-Two callers have tables with larger products, so they get a wrong value
-between some neighbouring entries:
+The series crosses trees: fixp-arith.h has no MAINTAINERS entry of its
+own, and its last changes went through Dmitry Torokhov. Guenter, could
+you take both through hwmon, if Dmitry and Sebastian agree? Otherwise
+patch 1 has to go in first.
 
-- ntc_thermistor multiplies millidegrees by ohms. With entries 5 degrees
-  apart this overflows when they differ by more than 429 kOhm. That
-  happens with ncpXXwb473, ncpXXwl333, ncpXXwf104 and ncpXXwm474 in
-  parts of the range below -4 degrees C, depending on the sensor. The
-  temperature is then wrong by up to 10 degrees. For example, an
-  NCP03WF104 at -29 degrees C is reported as -21.9.
+AI agents found the problems and prepared the patches and this text.
+Compile-tested only, not run on hardware.
 
-- power_supply_vbat2ri() multiplies microvolts by microohms. All
-  voltage-to-resistance tables in samsung-sdi-battery.c overflow in a
-  part of their voltage range. For example, eb585157lu at 3.43 V while
-  discharging gives 388 mOhm instead of 203. ab8500_fg uses this
-  resistance to estimate the charge.
-
-Do the multiplication in 64 bits. Values that did not overflow stay the
-same.
-
-In ntc_thermistor the same product was open-coded before it moved to
-this helper in commit bd56c1e9603a ("hwmon: (ntc_thermistor) Use
-library interpolation").
-
-Fixes: 8d502ef682fd ("fixp-arith: add a linear interpolation function")
-Fixes: c8aee3f41cb8 ("power: supply: Static data for Samsung batteries")
-Cc: stable@vger.kernel.org
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Signed-off-by: Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
 ---
-AI agents found the problem and prepared the change and this text.
-I have read both changes and take responsibility for them.
-The old and the new function were run outside the kernel with the tables
-of both drivers. ntc_thermistor and power_supply_core were compiled for
-x86_64 and 32-bit arm. Not tested on hardware.
+Changes in v2:
+- Move the notes on AI use and testing below "---" in both patches (Dmitry)
+- No change to the code
+- Patch 1: add Linus Walleij's Reviewed-by
+- Link to v1: https://patch.msgid.link/20270101-ntc-wm474-v1-0-fee10c8b1ae1@gmail.com
+
 ---
- include/linux/fixp-arith.h | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Mikhail Nezhinsky (2):
+      fixp-arith: Fix overflow in fixp_linear_interpolate()
+      hwmon: (ntc_thermistor) Fix the ncpXXwm474 sensor table
 
-diff --git a/include/linux/fixp-arith.h b/include/linux/fixp-arith.h
-index b9fb53f..b652a00 100644
---- a/include/linux/fixp-arith.h
-+++ b/include/linux/fixp-arith.h
-@@ -162,7 +162,8 @@ static inline int fixp_linear_interpolate(int x0, int y0, int x1, int y1, int x)
- 	if (x1 == x0 || x == x1)
- 		return y1;
- 
--	return y0 + ((y1 - y0) * (x - x0) / (x1 - x0));
-+	/* The product of the two differences may not fit in 32 bits */
-+	return y0 + (int)div_s64((s64)(y1 - y0) * (x - x0), x1 - x0);
- }
- 
- #endif
+ drivers/hwmon/ntc_thermistor.c | 66 +++++++++++++++++++++---------------------
+ include/linux/fixp-arith.h     |  3 +-
+ 2 files changed, 35 insertions(+), 34 deletions(-)
+---
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+change-id: 20261230-ntc-wm474-96685282e5a1
 
--- 
-2.56.0
+Best regards,
+--  
+Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
 
 
