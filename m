@@ -1,100 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798899105;
-	b=NttEUw184w/9IEIMyDn9SZJyekleGg8yh5NcUcWO4v5SBSWzYZ7uN19DA8mgHQLi729L
-	 f4jUVnV0kh+8e8BU3hdjj5jREvds0zZr9xOXM8SCVcHsaTzwJQ6cVpZazxwYHc47CeN9f
-	 JpkCaY9E1xQ+YZ314tBfe53ojwdi3buaVzK9R26af8qjs5XA+L5poacN2Su/a4RzSGim5
-	 +dBg1J+B89gFdiBXKCZ1u/puTY88CB1Pc1TmqKLcsxFHGGZnUhWbg7kIppcFsiOZCARtW
-	 LkmHuP9qSmh/I66umXfo5pjPV4I2u9Ue9KRz9wSjg5uI1JdpZsAo9q/H4g8ju82dpSw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798899105;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798900288;
+	b=JDQ6IBDETpqHJn7fDR9DhARiPbZzTvFYvgBXSMGamkYoutWhKLfpmv933pdhrmaSeODd
+	 gR7Iej2Qn7G78ZZKU/xF+RQuw8j3dUnicfoAoFwhTw0n+kiFsKDH3WYpK9j97rzkccUH5
+	 WW/p6C4boVhaQie0P1Zxd5MJaJ9fkqL+8XYsIQ1UogutQqNTz5oH48NEnpBSNOhUEYiqh
+	 KFiSuKC73waUuHNkvs0UoSFlq8vvVRZPaPjss43BUNE0m3gaPp+BeRi0GKgQbiFklg9ep
+	 hrQnhqYN0F4FZO2y1VkCnOVxtdz1v0UDmM+QRnD6fuvKFezuDvjxj5JXXW9vGq9D5lA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798900288;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=GAzzYBBo8DkQCzrNakTSOEd7Gw2UUpY9S91bUnaY3n0=;
-	b=tDT54G/IC6t7mpxrnNCeK72mWBjeR5TUGf58zgvDwOTaMXmxfAApoPrT9Wu6vkWqoFJz
-	 +3GjrIpu20zlgeE5itzWiqt9hNsPUpmQd8t206P8bgSF3sJm7YHOs8AKsZ1ikhtswY8As
-	 fNpXrqSC60PFHrEZO+YcmqwNIFyZVMhi5a67cUtLXJ5uR/4Sr/CH614V05pIkscpB3xay
-	 tm7SJcbkv8rzB2tLqul8sY6PZD8/mo3cIJaUqrPAjeVVCl00xxOxHVrHZu19UdNbGJfLS
-	 j1k1fssy7ihakCJqLJYaRQmNttrzyubCdFG+N3thvRT7A1m/PxAw/DP2oDWvKMg1xFA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=N7WJBlJCMlxO0NORLq1YM95CZR+58SFzg6FpjgzGJpw=;
+	b=rm2Y8q0e2Sqbjvp9Vi7Zj2+mml1K3aJhgBcCEN+Xv2algAO9bym9erT1LSrPHux56fmj
+	 jtb9DymxwScnRX0CPfma65ZCpVDwwPEGLQ//mew6ayOmYd1Tusxv0b3kr322pBJqPbDwl
+	 m11mjv2Mlj0h7w41/AW4wgq0A//SyxbCMYS6nfy9SYsP82uzsIfk8OK4ckElXgN3DDskR
+	 vIXC8uTKubcLIg6SBvUfwP85b5b4NL5M+RAYweQLQXz+M+LPKTLsxUvwy1L3e9iAtwVuX
+	 4o6EUti5avETY6pS+BwZBcr0owHQgVsQ5Mue2b5wWQbXLkiIvWOwt29TWvxabYSXSYw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ceuhcuPb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.42
-Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i0Rhx8sV;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A1A6606A68C
-	for <linux-pm@vger.kernel.org>; Sat,  2 Jan 2027 14:11:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A1A6606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BEFA606A31F
+	for <linux-pm@vger.kernel.org>; Sat,  2 Jan 2027 14:31:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BEFA606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ceuhcuPb
-Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-71e0105c82aso4872815eaf.0
-        for <linux-pm@vger.kernel.org>; Sat, 02 Jan 2027 06:11:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798899104; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YorDwrgrILHu7ZJeEL1wngQ+WHFjtCBKQIk9ENPErqiNW+O6kD0TE26FmNiUwgVOFc
-         6Fj4aqSGCsLGxUyRFA8Hzo7AJt8VbQi4J7GiNiptT5GmnFcVWR6vvXaQmzPSjNOVcu5u
-         FgaPuCAJFAR6XEXnL1UL4+FHdN8ENV1yyJeCoMJD4qzyE2LjR3ejC8q1TJO/eIHMfALV
-         hxPLDu7yN3wUl05eZv1xyPx3+4QyM57Z7RZ3ZYe0F0YfHP+GcaN8XZbgrQy+w5RTFatX
-         bkpaWCAHvBTM+EB7qTZyTsvIAC9BvMDjnEX04rsMsUfPiMPdtqkYaE1OVxdrMIt9uWel
-         2Wtw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=GAzzYBBo8DkQCzrNakTSOEd7Gw2UUpY9S91bUnaY3n0=;
-        fh=9ZiIH8pB/471yBArO8ADPrDB/jNY5bSb3NzcrCgb1NY=;
-        b=BIR4IJw+wqdDncoS8R9D+xb9uE8sHlhEOF9hDRPDs7sQ9JQgzxl5EQKVQxri8awPjc
-         NpifbvOl3PZnqSQqy+u9Ok9mZd7MmDU9+kyxc5CVUjtyewcJjUOzsbaZ5e5hJ0aMbzG8
-         iVVwwNfj2NM8NKHU3ae/Nda+fv7+2cEnlQw7bRE7DrlH1qUO4U3mDZcQRk9/yZIAtHoI
-         bIclctGd7yQTMGBW1VAR1lqXD1cTlOgrwFR+hAPsLcknTf2fsJSGuMhKOc2lqV+8toYi
-         d+CcrNbwsRVLh7OTggx3HNvCzor/oD+UrPUGooEGWR69by8PU8Luc8r0+GpzCtlvXA/U
-         NvDg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i0Rhx8sV
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so63023635e9.0
+        for <linux-pm@vger.kernel.org>; Sat, 02 Jan 2027 06:31:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798899104; x=1799503904; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GAzzYBBo8DkQCzrNakTSOEd7Gw2UUpY9S91bUnaY3n0=;
-        b=ceuhcuPbFfZ2SCjCBo3JpIKsgwKK1Bp/DUT32cjoTkOK3nc0AohHBG1zAIcD6fcfsX
-         gjJuvFHw0jpTdGan1wN8cFOlhhuPE2BwWoAmadQh/5lhoOn6vX7+EASZWYr1G6o1EDdM
-         QuLivlBcNUGzK1dvMyU7r1K1rkYdJAAUey6AdQMR8NWk02XX1H5BYFlJHIATZGkDS4GQ
-         w3W9YEJTD00tm4+ZC0yUbdkzzQeW/VbOd26f+mp+88v5wE5GSuDfHlVgn90CoIX8Ng2N
-         EMYZNXb/QDTcet3F8C4TPRzgb+ltWr5gHvxXFh0TlKmksAVt6kQ18AkCOBn8OFxSxChx
-         PmDg==
+        d=gmail.com; s=20260707; t=1798900287; x=1799505087; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=N7WJBlJCMlxO0NORLq1YM95CZR+58SFzg6FpjgzGJpw=;
+        b=i0Rhx8sVqUh2/UlYy1yqcfVc/xXWyJ5J4OTyymc+zPpRfEsunjjU52ywJ2b9z/Ywpf
+         JNr7vWV8wS4UwjNCFDXXwfSlIDuj6ifqtngdmCkIxKgGI2r14cfZPoyUrFo3St1z5pII
+         cooqHgd2+M6mLsmok2wVt6+X5wE5nkYh7hk7KpGD2JnI90IF1rQvtx4VpUouz2x+Nl2d
+         0ytW8k2wKbAB1KVWwaXRmP+kGIplmmNGu6ucR/WWUq8oUe+Q8MxMcLl98hXciyXE8IND
+         A+7hQXMr4oDz9XhkZCj7r6WSiwpzQVIyEyCb9tfMQkv8Xe6dw4ouDg2amznegfJS+ziL
+         iRsw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798899104; x=1799503904;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=GAzzYBBo8DkQCzrNakTSOEd7Gw2UUpY9S91bUnaY3n0=;
-        b=E2yaJKwSnlXvO3R8Kj+4qypUUhSF1lSt0AVXw8FizhTNic5Ck3CxQ/E4nj+YEJ/N6j
-         FrSQptbQ/Qi+IR1ZCJmlm8gklv49AdKUIQF79MpylFvFqlBpGt6QbH9hx3Em8CtOxErF
-         /NlWQ8L14OtqAc23pbQmcR/cnXDqVIZ5NYrrLmz5HsBwPtxjFd67khJPc+lwvMSNuw5c
-         FsIqkWwHC/EeKXRcL2uxGT1RjPUFFdIolnt8/rxTUBivwBFV8JFJmaHmrhH4oIylDN5o
-         PiwFr7X/DiPAg6FeFsrapBqF1uVC9QuGx1Pnmf5KojaEugIwBtRMyM786wPvu0u52E/L
-         txqQ==
-X-Forwarded-Encrypted: i=1; AL+hErGlCpuc7lv+ExJivAIozWzcvU+85eDAnaJl9HnU71YnTQTgYkmbhSiPCcO4sqWAbpC9l3zC/m6TFw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFoZblwqzkBE5YmbYbsH4/P7Ji7ADiCmBuD0TwhqZ9vnWF+aMst
-	ogRDWxkBT/j7wP+/vd1WCBnNT0lQ6/wyjUl0EkG7Jyi/9z76InvWIyn3a7cKrtojc7A8TYzBP/H
-	cnZUnSGjlEaO6iQVuXneK5H99rDqsRKo=
-X-Gm-Gg: AZFdTZc5z6UbudlIWGI3CKFdMsF609yGdOwMUk+7RzIPdlX8Ra1NmYanoHLHd1tPSKI
-	hLDh6GnEdqrY8/N1/mEwiuhOkWgJx8FpAXgiGacj6fMl4/YL0SOTlj0H988N7MAt+Am7R9HGKXH
-	4gWLvh/minFPKiKrPKHVS8t90vI5aphkdvfGaS2CkwcZQpJN98iQjwW+Ayuyaqpz3eI1KfcegTb
-	ydCkREOPyEQe0ljbB3wWKGbsVuquZj/LLYOdsElZb7JmTVQBfRunK2cOKe6HobQmzfAUsYNOMyK
-	Aqt81UhXsPpRPvxtH1VHGtzVJd6KTIQY7pxomnmRtcIyVceoXx9uXjjehkT5WkUkjzizln14zGO
-	TdBYdCREpFndnNsBWOP6hdJ3TkUx88F5Xut9W9a4byB08670GFkd61z1sYNmysqlRIt9NhyX2Xt
-	/MgefG45qt/s39KsmHSsy8XLRq1F11Ag7Gn76KHSS2zOfpG+BSrQMi
-X-Received: by 2002:a05:6820:3385:20b0:71c:2198:c597 with SMTP id
- 006d021491bc7-73abd9df875mr20276342eaf.8.1798899104315; Sat, 02 Jan 2027
- 06:11:44 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798900287; x=1799505087;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=N7WJBlJCMlxO0NORLq1YM95CZR+58SFzg6FpjgzGJpw=;
+        b=W6BqnWf/Vqh9w53Hdhz7U9XeJtKFJmmYHBXSArNGVGoCR4TETjENQXFdkOO00pE68q
+         7LoDDtoYYJ8v7lFWPAtrtcpDK48MyT2C4jm8lL68VyU0HIZVHitu+swi0KldY+wyDnMi
+         GflRU0vYBJgf5kV48dwM7BrQz44rbSJ4k9+ZA3rvWzUo8e535nyFGDGzL5fFufAfB7b7
+         Tfnh5oQGa5563+l0LUUnl/+vhJegTNurx2Yhoxhs+5udw43djAHF4kL18hrkVfsFSYu0
+         KcRsMLaHhQa5XlxI+RC7/KrxSWxdKHOPqe5Js6iQAIJDLKTKhvrO+GoD1TrFIYztTDpu
+         41qw==
+X-Forwarded-Encrypted: i=1; AL+hErFK3v/d/RXdA9z0g6lD/NRTq1UcjOuyG3RWXl1jMRnjWE5g11sfiTeU707ACU5BxngXu4bm+TLdkA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEYUt9TCIHc+gZn+J3ek4WZbGSTpJZm4iXvaGN5hbaU2Uf+C61F
+	hkOJtlWUJBgx+OYk0/r74VofeQ9+sPvaiY8fEn/jT6sVHOVv79P7oMRCA7rgsi/Qjfc=
+X-Gm-Gg: AZFdTZfLoonPJ1s50IwaJgeKU6nyXz9wOayKlbUnSmYzL2xDIE7FgcQhY/sBMqNn4wA
+	ZJTO+v9mkyStejCj7ycBn74lT3es1/df+38WK6r4Gym+//qx30IONKJx/Srn899nneYZdkkZUdo
+	Gayy44Bc/OF8jTXoxVmXXGtYjcdsaWEYl6DIJv3vlC7BUmG2DNMzMyNxRtdhuITLyFXnLONvCrM
+	789trge365a2VziwLB2KywPw7I8T9E2CvYOyAahEeQhrXDwuEpIsZ6fB5+2mokrCWzfHI4Xb2LL
+	ovFk7BYUrzyrOYmthK6ZMPjTzd4dUeXFzYBagji9neJvp50QL4zAtgXVmAMK1Mxdx1SIeeXWbAP
+	HQXSHPyRY3aEh+7umfnGWp1i20pgqRD0bFEvJZKp1qox5Qp6oSwCIWI2T2C06NKCChS4vw6ypu3
+	xOTu1ILwREDFwAMimUd1d1PdFSsQwSVEyRcIIhc3w44AFqrJJBIYSB3+6ZSDdUdlnwmBRvES0PD
+	xuzC8odj5GOQCPJ4eeFwUTv9MvRLXYiBNclMDgrEB/qHG9sFf/80dwrGpQjekGgsetOk3LmIank
+	lKrZcgzis7EPqHEEBSSogPTu3W0FELl1HrWydYwqWLukzUa0jsmbjWXS+5xyGCpAaDvFISyHiLS
+	lOs+8FdQ5h3OaIkPmZmFF+GdyYEBd2RSiaD2LYBtoMUwtRYCJwHfupaPlesQ7gyG0TfO12Mmq
+X-Received: by 2002:a05:600c:e546:b0:4bd:8494:a60a with SMTP id 5b1f17b1804b1-4bdcf8b1a80mr386694555e9.23.1798900286588;
+        Sat, 02 Jan 2027 06:31:26 -0800 (PST)
+Received: from localhost.localdomain ([109.236.46.125])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bddfe1fc2fsm523365495e9.0.2027.01.02.06.31.25
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 02 Jan 2027 06:31:26 -0800 (PST)
+From: Stiven Gjekaj <stivenagostingjekaj@gmail.com>
+To: "Rafael J . Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>
+Cc: Zhang Rui <rui.zhang@intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	linux-pm@vger.kernel.org,
+	Stiven Gjekaj <stivenagostingjekaj@gmail.com>
+Subject: [PATCH] tools/thermal/tmon: Use the latest sample in the PID controller
+Date: Sat,  2 Jan 2027 15:31:16 +0100
+Message-ID: <20270102143116.87026-1-stivenagostingjekaj@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -104,49 +98,55 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261224073316.285601-1-hjf3108@gmail.com> <20261224073316.285601-8-hjf3108@gmail.com>
- <852ba3c3-29cd-42d9-a321-bfca47e19426@broadcom.com>
-In-Reply-To: <852ba3c3-29cd-42d9-a321-bfca47e19426@broadcom.com>
-From: Jie Feng <hjf3108@gmail.com>
-Date: Sat, 2 Jan 2027 22:11:08 +0800
-X-Gm-Features: Aa3M54p2U8INH3hYYLnAdpAQcoqk5VSDPN4WwSFpdwsU6ypWnVQBeYA_l7aQ9t8
-Message-ID: <CABOQOSVMYsEnfz6p_T9_46Mit==6x70o1HWvHJw8fFqmp3jWgg@mail.gmail.com>
-Subject: Re: [PATCH 7/7] ARM: dts: broadcom: bcm47622: Add PMC
-To: Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: Lee Jones <lee@kernel.org>, Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	William Zhang <william.zhang@broadcom.com>, Anand Gore <anand.gore@broadcom.com>, 
-	Kursad Oney <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Guenter Roeck <linux@roeck-us.net>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Ulf Hansson <ulfh@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, mfd@lists.linux.dev, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-clk@vger.kernel.org, 
-	linux-pm@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Wed, 30 Dec 2026 at 01:28, Florian Fainelli
-<florian.fainelli@broadcom.com> wrote:
->
->
->
-> On 12/23/2026 11:32 PM, Ho Jie Feng wrote:
-> > The BCM47622 has a PMC3 complex with the Power Management Bus.
-> >
-> > Add it with its own specific data.
-> >
-> > Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
->
-> OK, this one will have to go through the same tree as the binding, I
-> could take patches #1 and #7, or provide a tag for this one, which ever
-> way works best.
-Thanks for the review. I think the tag works best, since the binding
-it extends is only in Lee's MFD tree so far.
-> Acked-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
-I take this as an Acked-by: in v2.
-> --
-> Florian
->
+update_thermal_data() stores each temperature sample in the next slot of
+trec[], a ring of three records, and points cur_thermal_record at it. The
+main loop ignores that index and always passes trec[0] to the PID
+controller. With -c, the controller therefore gets a new temperature only
+every third interval, and the cooling device can react to a change up to
+two intervals late.
+
+Use the current record instead, as show_data_w() already does.
+
+Tested in QEMU (arm64) with a CONFIG_THERMAL_CORE_TESTING zone warming up
+by 1 degree per second and a dummy cooling device:
+
+  sampled temperature:       41 42 43 44 45 46 47 48 49
+  controller input, before:   0 42 42 42 45 45 45 48 48
+  controller input, after:   41 42 43 44 45 46 47 48 49
+
+The leading 0 is slot 0 before its first update.
+
+Not tested on real hardware.
+
+Claude Code found this bug by reading the source. It also wrote the fix,
+the test and this changelog, and ran the tests. I read the change and
+verified it.
+
+Fixes: 94f69966faf8 ("tools/thermal: Introduce tmon, a tool for thermal subsystem")
+Signed-off-by: Stiven Gjekaj <stivenagostingjekaj@gmail.com>
+---
+ tools/thermal/tmon/tmon.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/tools/thermal/tmon/tmon.c b/tools/thermal/tmon/tmon.c
+index 701163b4a..db8f95ae2 100644
+--- a/tools/thermal/tmon/tmon.c
++++ b/tools/thermal/tmon/tmon.c
+@@ -334,8 +334,8 @@ int main(int argc, char **argv)
+ 			show_cooling_device();
+ 		}
+ 		time_elapsed += ticktime;
+-		controller_handler(trec[0].temp[target_tz_index] / 1000, &yk);
+-		trec[0].pid_out_pct = yk;
++		controller_handler(trec[cur_thermal_record].temp[target_tz_index] / 1000, &yk);
++		trec[cur_thermal_record].pid_out_pct = yk;
+ 		if (!dialogue_on)
+ 			show_control_w();
+ 		if (tmon_exit)
+
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+-- 
+2.54.0 (Apple Git-157)
+
