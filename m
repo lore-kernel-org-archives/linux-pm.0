@@ -1,63 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798881388;
-	b=b0dJfnSz+tbOH8KZcW56qntvjYPp//FN1UPXozNtY+bJxGvx2wZM+IiptaGrPenpSVkX
-	 bOeGQk5olVjzNboRcgR71U2gdLT2Ir0TjZN/OVv0tUVZemZWzy27MadsVWUVKSR03lCIN
-	 EMR9yRoZA8nF2ZKog6buQZ9q1uiwGtWHZlw3iXuf6uFSNy3vm+ZOsa+jU0QGsjOAjkn3/
-	 HgyJlFztvWn0qPxDZpvGJA20jPVG1y6oQjCeApQ6nu5k8euXVDtsD+gBItPC5YRTyGqgT
-	 YVzSIQf9b+X5+QdwKl21QCU6ftjQHk6M8bddF5CtPbMMZqG0QgLttAT0VY/47PZCeEw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798881388;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=opQDRTwY+70t3T1yDM34O4Sl9nh7M6wlqbiZPWguTFk=;
-	b=0OVCFPdAvfyWwU8+8r93dFuia2LBnDi8Z/xjjNZl8HEcu3gsrXUN2xya6GXPB1GNKZRf
-	 EiJk8OtX3IQH72uLe8RPhOas3MzXbDWihKEKP7QSzBjwLlhDgXXDEfuB8n9ORjIWBvdhI
-	 Z6rxUJD2mtp23KXBFG+pdWZFSVFnZGEuGXP0KUX+aZa76KLZ+riXTAAfBlfy4xOsnLifO
-	 rZLnQ0PPuCxtlpQfdoZfH8J0nbJsLHINYCh+UXk3dzcAZA6UiipBe8tiA1XDuerW3cZWQ
-	 WDXklW/k9GJB91SNHy8pBFZ4vnTKKKWz+iTNOQ6kA8m5WXh3D8/q14PBP+lCvY2a6/w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUvE9+XM;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798883257;
+	b=fIMtl7yGr4qsWZY+Ar5OEM5z3RpDqk9J4+h2cogbNABwKxjglvL3D95TnCvFpfECLHKg
+	 +QxZt9nb/X5ZHm68p4NlM5/YSOVH3dshIAqkKAXIN5gorw5bkPdu27uilALI0zfLB8gTZ
+	 0posCDvGOoWminisRTC8jkBWfnNGkqix8ACfwC4zYe13c10j2qbI2J/+VUn2IdExn3Bks
+	 RtA9nK1BnXkMunuozFjlW47S7OLaMHAYkawcWppGc+X7ubFH4w35kahjHaEkHTV2nCZbQ
+	 M2lXQ4TgLTTainmBX3iQ9qtqM3XdiDxzpmb7j/OitAIPmFhBKX5ZYQvGlubkkqiBkEw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798883257;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=gIAtF6qmdWaPpw/S7JdqOqyDrUuJuGVoYR0YGeEVX8I=;
+	b=aMX/lweEa5MEsQqW2O58PTY0j1OGdaD8zYjSc7bciTqeE/NCIZbqJVMbTg17Dq2C0H9m
+	 XUYVo5vLotYrugocYcymd1yg9zR+L4I2f7t1vbYYWoBgND1fdv5ElgOd1gDd65IDgM5TR
+	 MMaPWMX0/qpoDRl7e9h5rSjgl6C0qs4XMDy5yzUxw6oVKyn/3KmqxKx9+h7bsCO56D1X9
+	 hvNW3mTHBqYCuNqu7e/m3v2lV3oWet8dq6QPsArGuWdvFdkUoWu1yYTxOV/1oPmiXV9kh
+	 yBXbLmE/zBe7pSc/u60wnUQ9PvsIqH/dM5DvAiswRHmPruEsFBvCGWiEvhbyNLVOjqg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jb010wwP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE007606A31F;
-	Sat,  2 Jan 2027 09:16:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E4F3606A31F;
+	Sat,  2 Jan 2027 09:47:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUvE9+XM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71F7C1F000C4;
-	Sat,  2 Jan 2027 09:16:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jb010wwP
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798883256;
+	b=XFiMm0rrsMUVtdy8JHbO+qt7CTvMjfAEjYclf7s28opBPwcD+PDqChCzArByQbgK56x7
+	 u9nMzE0xFh1AveuhkM8ZTWKV0t6LqnIVciSQvt/ya3MCJevbYMRllSiwSkNRFVfbL7Qns
+	 Q43DfEE4DJQ7JdZOLKoh/ReECTJtvxK8ePAscxTq1SkTXurqVbsk/XzxqPy9wF4h55NDn
+	 fKrWhb/tBNwbu7G7o7rTYP3kr/T54MWVlqRuWOjueJ7S8g3eYYAb3jP2Hq8ax103CXGmK
+	 lWpSDbRKMiw9yMbrNf1dtODhkljOmAnJ8WYX/sYFn4FRpdvl54IGyPYa+npLjZfKbkQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798883256;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=gIAtF6qmdWaPpw/S7JdqOqyDrUuJuGVoYR0YGeEVX8I=;
+	b=HpN+Fcm1/7dAMT1YoJwVOzSiaQHOM3RFlcLQBGp+Q9VoBZVySQou4rGzJ0Y8+4kTGlrv
+	 Cuf2MgsyPhGEfj9aAEz6fI+0lWqe5RTCxIzKwF/kzDnmWFLRqirG6aDF6EHC67Z9zHocX
+	 RnLPbvD2zOjeq4ENCBtijALT9wl+c8f1Dt+6G7URmZb70YOox9gRVjwRTdpQyUS0M8oyU
+	 9vcIVRVi8BL4yB0mCdZBUJhMh6UADTy8E+FPGF+Mo3pZXSdykBrUC/HlpkmGMozbje7bE
+	 I1Jj/gqZ8Y8b/0F5ciMvnf9Tlkegv1SWsmtkS1dkCcDiG52WzcclzDTLZ0hN2K+Q0iQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 17B961F000C4;
+	Sat,  2 Jan 2027 09:47:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798881388;
-	bh=opQDRTwY+70t3T1yDM34O4Sl9nh7M6wlqbiZPWguTFk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aUvE9+XMgVUsSJJ3vvgZsmJ1rtweN089QxTJR+ETR26PxSXqPdehIjdDMFBaQWBPk
-	 8SFPmzVDJf4jiSzbyCCCkCmeCFRi18jRa0PKEQzoVj1x/QEKPSyfPH173a8l8k+AH2
-	 X6eMMiUUq605mHYQA4bXDOI6x2aTy+9AjlfrikQ5jK9t66jNq8ZsUZc93PcstfaLSp
-	 hAamaI8yUoLiCfaQhpRaej114zc2HUOKbMw+wsJrxnxiSUoWAiwsHOkIxYCKPw3QRR
-	 OJTphv54qlVy4DybF3NznQbfiz33T2bV7wNPPxbylv5aCYpQ8B7fadNSomQBER5/5H
-	 /SCNlFcfrbtcg==
-Date: Sat, 2 Jan 2027 10:16:24 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, 
-	David Lechner <dlechner@baylibre.com>, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Amit Kucheria <amitk@kernel.org>, Thara Gopinath <thara.gopinath@gmail.com>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, linux-iio@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	linux-pm@vger.kernel.org, Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>, 
-	Anjelique Melendez <anjelique.melendez@oss.qualcomm.com>, 
-	Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>, Priyansh Jain <priyansh.jain@oss.qualcomm.com>
-Subject: Re: [PATCH v3 09/10] dt-bindings: iio: adc: Add support for QCOM
- PMIC5 Gen4 ADC
-Message-ID: <20270102-fortunate-piculet-of-defiance-fb127a@quoll>
-References: <20261231-pmic5_gen4_adc-v3-0-e0a9dd66e52a@oss.qualcomm.com>
- <20261231-pmic5_gen4_adc-v3-9-e0a9dd66e52a@oss.qualcomm.com>
+	s=k20260515; t=1798883256;
+	bh=gIAtF6qmdWaPpw/S7JdqOqyDrUuJuGVoYR0YGeEVX8I=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Jb010wwPETJAgweyGw41hG8m7CTGpio5zjwEc3sNVq5hlVNoq25ELtPiA6k3AxORE
+	 UCQcNVeO/TQmuj8WpeGVMB0pA+KbieAlQD9Ja6whNpp4rPi+UDJPsQUDovWbl3Qg4c
+	 +Vi/RBQ3sh1Z2CmAQnjiVPrMhyTVr7G4E4HuM0ocvK71sNaUQR+ehblsbNA7UrAoQG
+	 MMm3Xw8gauOfCJqt9H9husz6218K/bbodMlN787McD9TA2h5YHfoXf/Qz59+ls3XLZ
+	 dssGhwDS1xoE6iHCaH+fsQNaMcYx+CA1XWgenBiacmYM+jg8ttJyIxudm0iYGMc1RP
+	 hiaYNVBUtc1+w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9F7A059505;
+	Sat,  2 Jan 2027 09:47:35 +0000 (UTC)
+From: Liangchuan Mi via B4 Relay <devnull+dev.miliangchuan.cn@kernel.org>
+Date: Sat, 02 Jan 2027 17:47:32 +0800
+Subject: [PATCH] thermal/drivers/mediatek/lvts: Fix golden temp bit offset
+ for MT7987
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -67,66 +83,113 @@ List-Unsubscribe: <mailto:linux-pm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-pm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261231-pmic5_gen4_adc-v3-9-e0a9dd66e52a@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270102-mt7987-golden-temp-v1-1-3ccb35602a3b@miliangchuan.cn>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/y2Oy27DIBBFf8Vi3YlgwHaxoqr/UWUxwDilCnZic
+ BMpyr+HPFajI9175l5F5iVyFkNzFQv/xxznqYL6aIT/pWnPEENlgRJ7qSRCKr397GE/HwJPUDg
+ dAVtGaRi71ihRi8eFx3h5Sn92L86r+2NfHqZ3YuHTWr+VV0w4ygx+TimWoQk0auoCW/K+c4pQW
+ WsxGI1kNbuWesNStvqhSpwzPWcOzbau7KRWWK/ReqOttAgKDnFaL9/jGc7sNoG/xO52uwPbXdT
+ G+gAAAA==
+X-Change-ID: 20270102-mt7987-golden-temp-25e204e26541
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Frank Wunderlich <frank-w@public-files.de>, 
+ Daniel Golle <daniel@makrotopia.org>, Laura Nao <laura.nao@collabora.com>, 
+ Liangchuan Mi <dev@miliangchuan.cn>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798883254; l=3602;
+ i=dev@miliangchuan.cn; s=20270101; h=from:subject:message-id;
+ bh=1Z1pOcOxryIuBp1wiYU19z+rW1aR8aTPqzy5xdZQPac=;
+ b=pXi38WaeKFwwxnE+0GCLAPp63oSptcgvpCTL5wTD1BklJr2OnbCJC3G158uKgd2l3HYMzsGa8
+ mQhrmoYYBmAAKchfNvSCosmzjlE7L3259V3V8HicNK/hKlvoJqHU0Y3
+X-Developer-Key: i=dev@miliangchuan.cn; a=ed25519;
+ pk=+9Yjm0wuDRgNIPif15kZBhzWU2hx206ikhmnzqqKqYI=
+X-Endpoint-Received: by B4 Relay for dev@miliangchuan.cn/20270101 with
+ auth_id=2073
+X-Original-From: Liangchuan Mi <dev@miliangchuan.cn>
+Reply-To: dev@miliangchuan.cn
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 31, 2026 at 03:07:39PM +0530, Jishnu Prakash wrote:
-> At present, support is present for Gen4 ADC channels under a master PMIC
-> with Gen3 ADC. Add a compatible string "qcom,spmi-adc5-gen4" to support a
-> master PMIC with Gen4 ADC. ADC channels under such a device can be
-> considered to be of type Gen4 ADC by default.
-> 
-> To support any exceptions (Gen3 ADC channels under a Gen4 master), add the
-> "qcom,adc5-gen3" ADC channel property, analogous to "qcom,adc5-gen4", to
-> indicate that a channel is of type Gen3 ADC.
-> 
-> Add constraints to ensure that "qcom,adc5-gen4" and "qcom,adc5-gen3"
-> channel properties are only valid if the top-level compatible string is
-> of the opposite type. A channel without either of these properties can be
-> assumed to be of the same type indicated by the master PMIC's compatible
-> string.
-> 
-> Signed-off-by: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-> ---
->  .../bindings/iio/adc/qcom,spmi-adc5-gen3.yaml      | 39 +++++++++++++++++++++-
->  1 file changed, 38 insertions(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/iio/adc/qcom,spmi-adc5-gen3.yaml b/Documentation/devicetree/bindings/iio/adc/qcom,spmi-adc5-gen3.yaml
-> index baa1e5d76e1f..cb161a234a54 100644
-> --- a/Documentation/devicetree/bindings/iio/adc/qcom,spmi-adc5-gen3.yaml
-> +++ b/Documentation/devicetree/bindings/iio/adc/qcom,spmi-adc5-gen3.yaml
-> @@ -21,9 +21,14 @@ description: |
->    All boards using a particular (SOC + master PMIC) combination will have the
->    same number of ADC SDAMs supported on that PMIC.
->  
-> +  PMIC5 Gen4 ADC is similar to Gen3 ADC, with some differences such as
-> +  improved ratiometric conversion resolution.
-> +
->  properties:
->    compatible:
-> -    const: qcom,spmi-adc5-gen3
-> +    enum:
-> +      - qcom,spmi-adc5-gen3
-> +      - qcom,spmi-adc5-gen4
+From: Liangchuan Mi <dev@miliangchuan.cn>
 
-You added "gen4" in the first patch, so I don't understand why you
-duplicate this.
+The driver takes the golden temperature from the first 32-bit word of
+the factory calibration data. For MT7987 the bit offset is set to 32,
+which is past the end of that word, as it only has bits 0 to 31. C does
+not define what happens when a 32-bit value is shifted by 32 bits. I
+tested this on my MT7987B and got 0. The driver takes 0 to mean that the
+chip has no calibration data, so it uses the default values instead.
 
->  
->    reg:
->      items:
-> @@ -92,6 +97,38 @@ patternProperties:
->            handled correctly.
->          type: boolean
->  
-> +      qcom,adc5-gen3:
+I searched online and found that MediaTek's own 5.4 driver reads the
+golden temperature from bits 24 to 31. See the link below for the code.
+Set the offset to 24, the same as for MT7988.
 
-So we get also gen3 now? There is compatible, gen3 property and gen4
-property. This goes nowhere.
+On this MT7987B router the first word is 0x3c000000, so the golden
+temperature value is 60. With an offset of 32, the driver prints "fake
+golden temp=50", which means that it uses the default value. In my tests
+at idle, the CPU reads about 4 degrees Celsius lower with 32 than with
+24, and the 2.5G PHY reads about 3 degrees lower.
 
-NAK
+I tested the latest driver from the thermal tree together with Frank
+Wunderlich's patch for the missing MT7987 fields. It was built as a
+module and loaded on a 6.12 system. It was not tested on a full new
+kernel.
+
+An AI coding assistant found the bug, drafted the fix and ran the tests.
+I reviewed the fix line by line. I wrote this commit message in Chinese.
+An AI assistant translated it into English, and I checked every line of
+the translation.
+
+Fixes: 78c24e67d6f8 ("thermal/drivers/mediatek/lvts_thermal: Add mt7987 support")
+Link: https://github.com/mediatek/mtk-openwrt-feeds/blob/01ca3d000fcf588d1ffd22778c64794080cfd26b/21.02/files/target/linux/mediatek/files-5.4/drivers/thermal/mediatek/soc_temp_lvts.c#L1673
+Signed-off-by: Liangchuan Mi <dev@miliangchuan.cn>
+---
+This patch applies on top of Frank Wunderlich's v2:
+https://lore.kernel.org/r/20260312202433.39092-1-linux@fw-web.de
+
+His patch adds the missing conversion callbacks and the number of
+calibration bytes. I tested his patch on my MT7987B router, and the
+driver does not crash. Without it, this change has no benefit on its
+own, and reading the temperature still crashes the kernel.
+
+MediaTek's own 5.4 driver and the OpenWrt patch that adds MT7987 support
+to my 6.12 kernel both read the golden temperature starting from bit 24.
+Mainline has 32, so I believe that it should be 24.
+
+The code that reads the golden temperature is shared by all chips that
+this driver supports. It has not changed in mainline since 6.12, and my
+test already used the latest driver. So I do not expect a different
+result on a newer kernel.
+---
+ drivers/thermal/mediatek/lvts_thermal.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/thermal/mediatek/lvts_thermal.c b/drivers/thermal/mediatek/lvts_thermal.c
+index 5c5c63e65..75c9060a8 100644
+--- a/drivers/thermal/mediatek/lvts_thermal.c
++++ b/drivers/thermal/mediatek/lvts_thermal.c
+@@ -2101,7 +2101,7 @@ static const struct lvts_data mt7987_lvts_ap_data = {
+ 	.num_init_cmd	= ARRAY_SIZE(mt7987_init_cmds),
+ 	.temp_factor	= LVTS_COEFF_A_MT7987,
+ 	.temp_offset	= LVTS_COEFF_B_MT7987,
+-	.gt_calib_bit_offset = 32,
++	.gt_calib_bit_offset = 24,
+ 	.def_calibration = 19380,
+ 	.num_cal_offsets = LVTS_NUM_CAL_OFFSETS_MT7988,
+ 	.ops = &lvts_platform_ops_mt7988,
+
+---
+base-commit: daf3a6de9acc6b1a219992d432a93eb5a74e0053
+change-id: 20270102-mt7987-golden-temp-25e204e26541
+prerequisite-message-id: <20260312202433.39092-1-linux@fw-web.de>
+prerequisite-patch-id: a32a28633d7ed7de4361993b7cf75d3e4f533a0a
 
 Best regards,
-Krzysztof
+--  
+Liangchuan Mi <dev@miliangchuan.cn>
+
 
