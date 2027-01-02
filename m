@@ -1,92 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798897156;
-	b=sx3w4d/31eE8ek7Gz5D/Mg6Dd6P/v1Fnx9FooQ6uFT6sye2wplnhSgvRV2Nwjys31AsN
-	 tIstJBy4ffOiV8fN8PYd0s73YVw9GVtJtmxj4IKT7+HOkHksOvsZxN8SDbNqllkpgQP/R
-	 jqOK2wBsTp57+3YpeX9T/Scc61rJXmAf1QIzn4dApviVyeN/RPgh+UVvYyRw8OheV0Gr3
-	 GWLjnFyL7hVXpx8Jrs9uh6N9595NbmF0pD8dfXlGptaIEZAMpHTuyHlw030O1KESZKmSa
-	 Yb13IG8Z0aKx0Ewt1v1fmZBzK592FrxmlsXO2QfujrJkAyo/psR238VnYsBEUTZOipA==
+	t=1798897159;
+	b=5evxriwHlrKq5KOvv1p0R0t1Mi83KLTQIEgyWFNR8BUinROEshsfbxPnVqbf9RjX4wnO
+	 IKH74fRRY6GqGhoO0PPDckHWIfbYcQC8l0nYi+JjiRAtVL4hlVdckW+WI097NlsQQW4Ka
+	 Gm3QsVsvpSGQMy1FQ3cMjwwP5s17GPU7LfhUb/qFyBR6HSowRam+kwcCuqSAVI7z+joBd
+	 uv3OaXXfEMxx8aCQm7b2oyzMWFa2jD7vTjcqvLDVsETqOsjN0rD3wxiiYxBJ0jzHCoJqD
+	 uugQNvfe4RXCaYcB7YK4L9RzsKwbkGU7emILbBXxHDjLb192XZbykYEap4xVxyi9K1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798897156;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798897159;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=yWrr9zhPeTz5ycmaulS4Tnz1J3dwIuLmcBKE69IEvMU=;
-	b=jFMqZnWebSDzF+PeAPFVOeUdoT/Igz0y+v5TeF7DRdgrfVRLamDK5eEFGThPfMB3sNqO
-	 d0UzJcvee5xzQVpYWOvl9KsMGO3/a4to4aH8j1DU6fb3qQO5JFdy3jQJ7pxcWrB3vL+Ac
-	 of9ypiMYzrXkBy5HKVjYzp/X3x3GWxMJQ0UvX28/vzwZwNFDw9kKX51jAmP8Z2DdzWYkY
-	 bShvGbqrl5WVa/olhprKzqip2e/7QbWZ75Gmzh2pecg2du1Kkfe+PUBH8HdAHeq1N557s
-	 DlaCkU1Wct9/Go8L+zaXf+nBW2jzcaWFxA6wsK1rZQLn1Ah7gFBk+yKNYag0Hbs6fHg==
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=aTMjDdQz1b8n0mPdhagK+6Ic8SYIoT+2bhN3nNpjnDE=;
+	b=Yv1Pozduwf1EuGDsLv392z6ZK/zBFJmDcfPXEn4WAvb/esW8BRGxSqap4TdBSELOWgeg
+	 8NlxcFSqJ2bUCTRbuM2r3gY6lr9PtEAhgApw7OwZF4vtGGYAn0AyZ4q49s7xkc0yqoGU1
+	 a23k+RB7U1+kx3X23BJJJ+fUjfIJGRWFZRum/zbXjUttYoVUA0/QlcaXqDh/rbWeXaq6n
+	 67J1MILbVlVFM9FT54A5M4usLbpbkyeChjeUnxLP/VzHmEkeG1GWOHgVfz3823dog6lrj
+	 V32Nrwv5YwGQYmDlhcCnXJaZL3TR5tOn15K5gG1HHvLyT93P32j/S9wRwds10NSSGmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R+bV3lQD;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F8Yqs80v;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70DEC606A31F
-	for <linux-pm@vger.kernel.org>; Sat,  2 Jan 2027 13:39:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70DEC606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C1F8606A698
+	for <linux-pm@vger.kernel.org>; Sat,  2 Jan 2027 13:39:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C1F8606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R+bV3lQD
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38ab8092b33so14100144eec.1
-        for <linux-pm@vger.kernel.org>; Sat, 02 Jan 2027 05:39:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F8Yqs80v
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38a2a394335so12514310eec.1
+        for <linux-pm@vger.kernel.org>; Sat, 02 Jan 2027 05:39:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798897155; x=1799501955; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yWrr9zhPeTz5ycmaulS4Tnz1J3dwIuLmcBKE69IEvMU=;
-        b=R+bV3lQDg86xj2TcvYQCb+8TM8WKEUxgquRy9BKVddOuEc7hd7hMKwiRLvYbOHUtTG
-         BWhlQYDK3GPtkpVUY5cLi0njkX6llPsZeGzQhzY66U+WT0uprgJroYxSacu4Gw/9b6h8
-         b8B/k5VZ0Z/YLJVKRfddJldr/CFBDKT05ktnF93bkeVFDzjbxeJR2ZG6/kpTVGUHu50S
-         kcHtlnQujEfdjLP95svFyrczuDFgjTqob068Zb/NT0kEQYAbRRVx39+ikKwta3R4XqaJ
-         rWHK3g5SIamGn463tfXYcqwQM9zXLU5cYo/NILAE86vddu1IaCCW38k9iwXd5v+qqAg1
-         a1cQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798897155; x=1799501955;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798897158; x=1799501958; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yWrr9zhPeTz5ycmaulS4Tnz1J3dwIuLmcBKE69IEvMU=;
-        b=YCfUd8yo2VI/jO7CtZVAzT2Hf7WL6waNhMPpKd7i8J4FuHbkKaAukkN3mv9kB8FLEj
-         6YZDJMIOzJ3PBcB4myaInpY3Jsl8VcK1bWu4gG3OWrLhvnSZn5Uopb5wnzS6p3XXrP45
-         kmAl54lM38UEcWJZRCY1sa5F03TlDEii3pEwzSwSwQxST970+gl3mH3xJKsAJ26YAR8v
-         NJHvyweABmNSPhK1RsmJGZRECcqRFzdo6pAlwP31YtStOCyVOU6HI9097Pa/OgQXoTNX
-         kwBENwqxrALrCIRf++FWXcVF5ICrBChV+mh3HbNKo+GojD7oudhYovJKxl6xrD/dUo1o
-         qWcA==
-X-Forwarded-Encrypted: i=1; AL+hErEm9nemTwj5ddq5XNm9CF1bkHZkFyLEuS4B9ytzDnzAw3QR7+wKryWN7oPGk/3VUDzMiQKndazfwA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEK+62yGd23HddFiBtU/w7y112NbG1yWK3I5/VmSZJx6rSIV/WI
-	k/pAEgNcq6FtwYgnV53hpk2MdwJjxRchT7M0rNLRBbec/usO8Usqgtm0
-X-Gm-Gg: AZFdTZfnY0tAKYz2LtriP33qihWxyVSUSXkwA/kRFDKBboTXICmEnBALJcjlpLho/pD
-	I/k3MaAWYfbU2LasoHz7uKiDYoBdflCQBCh0jScK0HOi1kdcmXZ2TUXHw7kpC8HgtKr+bD3AKRE
-	IXYjV51eW4FgXUYc9MNh9dwIKluH0p4Tip5TP76ecpqGKoyuudCcjE1b8tDwYA67TdnLo7iRmEv
-	E1rj6Ose0QuSXFE36wL+1qB/KipGfi4gUBVsRbUQy9bn+/ARt7m3/Ml/hBa0Kx1Tedw7Y0U5Fr1
-	FqHlg7CsXbaDHOwOqNEqHFSoIWB2pM4cv41pwJp9y45Hi8X9mIgTF9xm0qdPReWQ5wyAgiahk7w
-	gLfhYZXAR2wSfSJufkvCdSNtLuaaxupGYj2Le8iWFmkW3sSBv9WHWfmta30djSiJBaqub6jdy8o
-	bAfOBnyjvsmZplAUUruB3jqFS62/spLsh1hqx8NUylZeONGtNKaJVqFJSE1ouQef6QnOW7WHbAb
-	Q/mzKAl329nJaQx0rMdFABjw58n91rgKkx7PnEMGqWMgzerPf8oI59RNEHpmvI5btBnhDExcCps
-	JtZfZoIF9Y4g9j3onEqZgOnf3/lW5LbOG03lMW/4Wq0Lajfd4MLDIbRBy/opxE/Bc052pP3LrMZ
-	sFfvmt3a9hkbkqnPv
-X-Received: by 2002:a05:693c:8942:20b0:38d:176f:7bae with SMTP id 5a478bee46e88-38d176f7bcemr29664858eec.7.1798897155526;
-        Sat, 02 Jan 2027 05:39:15 -0800 (PST)
+        bh=aTMjDdQz1b8n0mPdhagK+6Ic8SYIoT+2bhN3nNpjnDE=;
+        b=F8Yqs80v8JcchUGchkh1sSadppT6Jum53eq5Ru/ztYcQG2Rv90c+I1ynEow/eSMrl7
+         U7AZcDNGs/rNzFz6gTdx8TYj/d/puwjUvARefsD6jDRUCygfHk8owGEl44WjBx5uo8lj
+         EnGFHt3B4wJl8cfDuhLeQQhn5iGuu6Vv+zPagWqWguVZifk7hrwPMz09VYYbEkVhr1qJ
+         eVY47Vfmkzovwmu3qLIj0NgdTLZ2Pi9jdBEnb2DVJlkS3CYP5kWqRnpS3dKBQs7VKqtK
+         iRQRC6utkMyVNN5oYqlSHR9KKRtlxgVEEhHu6EDuQOS7pf+Pvzz+JMC81NuzZhyZr1dD
+         OPQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798897158; x=1799501958;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aTMjDdQz1b8n0mPdhagK+6Ic8SYIoT+2bhN3nNpjnDE=;
+        b=OJxUVzTW+PSVFON3U/gPqyzx1liF4MblFdJGZZNih9ngrMzvWRwdKIgR7Y5Iy63qyV
+         JdT1TTQZzEjACi4/BGnEpyWcfRTeJ4qM6tgv4rv1Nz64fhsh/EtHLMcs6Wy4rAX7D8VQ
+         ApuJ4fgB8oVxfVToG5nVM74Aj+cNZDVlfHDvDKWFQsAO9dZpx32BF6iXhhUDabSPR71b
+         CqYgoWFpwIB4Pm4CWDRXQo4aMRwtUvMRqOdbL17qKEfPXbymp3g381mMGqU6z7RJuMi7
+         THvG8E021I+AmjuAoXSHidkmjWqV0PdQRnC7ALNqDZCvoQerrFmwIAUwNYXIqoHJOQRR
+         SAHw==
+X-Forwarded-Encrypted: i=1; AL+hErFHTYemQeZLRRl7at8fYiCpX1lwpb2xO8JlcrwTtrhhN/KiAAUUjZbPR3V2McdkKXzacnxYI6WvCA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGB8/bHHepDQj4i28cJUpRJSGRDvz2yp+1qGv3QC8X2qXYJOjt5
+	P/j67zY1P0piuuI1ZUdto4utD63sU7RHgJoLomZmufiPxFCSVboJuS9g
+X-Gm-Gg: AZFdTZcd8Irg5fCf7lOCNYk2ZNQn15j5C2yGy2ka8ZjJ0vDG/2qhZRLW9plpHyETcn7
+	yx0HaZaS/wxNdhezPXsXorSYhMuzrSj78IhkMJpzTrmDlrI+REsYYOJwfxkHeNJdQnuPbYekEU6
+	BLQ1rS+raiXYB9pE2f4qj8d6WqRgblPGC6AE1j4Dh427z/+JnuNTjSCzNLppM5oEMtR3kDfa8gS
+	V1I22lVQJ/hRVOIWOhBseaA5pBLMzzUo/d04zQddeOfR0d8yPxZVgkyQmsgPi0UCMhGzgpiciEj
+	3A7Nymm880O/CG8DoZOSckCmobTaE1uAjLDuIBTIUlMS0NPGrK1AchI7MnA7fvNaIurnkAVou76
+	57hRV1aDxxOJAXBOdG6sWPMSCf5c1vrqn0oS3KumUhBC2Le6Tpea2e43n72lyVth3pWVFMNwBMk
+	GGZUGCgEZK89CrcmSj1LCWzjERa3FPWEqe1hO6DSPZPbKmzR2oTg5zsxfNBwHAAQTjt0Rfj75Mq
+	Cb6nntziKtGcT8hBTvGJdR43C4v/yHTT4O59FEz48WL5S0hQ4CMT6CN0IwwY+LPiQSxnsCShyz9
+	7cRUOCshZnl3yR24ZSnfI0mT4/raAdMng12XLs2VTvyvbQF+8JqCrsHBCyCoF5obeDUmVtp/UiM
+	2i09VLVP/V9HYb/jM6nrZGcKiVuU5iVsEKy0RMQ==
+X-Received: by 2002:a05:7300:372c:b0:38d:74:dbb6 with SMTP id 5a478bee46e88-38d0074de74mr53321967eec.20.1798897158308;
+        Sat, 02 Jan 2027 05:39:18 -0800 (PST)
 Received: from distiller-vi0m.tail560161.ts.net ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d032063cdsm96149586eec.29.2027.01.02.05.39.12
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d032063cdsm96149586eec.29.2027.01.02.05.39.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 05:39:15 -0800 (PST)
+        Sat, 02 Jan 2027 05:39:17 -0800 (PST)
 From: Utsav Balar <utsavbalar1231@gmail.com>
 To: Sebastian Reichel <sre@kernel.org>
 Cc: Marek Vasut <marex@nabladev.com>,
 	Hans de Goede <johannes.goede@oss.qualcomm.com>,
 	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH RFT 0/2] power: supply: bq25890: uevent loop and negative limits
-Date: Sat,  2 Jan 2027 19:09:07 +0530
-Message-ID: <20270102133900.8bd1fe793b8e3b48@lapis-mainline>
+Subject: [PATCH RFT 1/2] power: supply: bq25890: Reject negative charge limits
+Date: Sat,  2 Jan 2027 19:09:08 +0530
+Message-ID: <20270102133900.a517b36fb33ea958@lapis-mainline>
+In-Reply-To: <20270102133900.8bd1fe793b8e3b48@lapis-mainline>
+References: <20270102133900.8bd1fe793b8e3b48@lapis-mainline>
 X-Mailing-List: linux-pm@vger.kernel.org
 List-Id: <linux-pm.vger.kernel.org>
 List-Post: <mailto:linux-pm@vger.kernel.org>
@@ -98,35 +101,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Two fixes for the bq25890 driver. They do not depend on each other.
+Commit b63e60ebb3fb ("power: supply: bq25890: Add support for setting
+user charge current and voltage limit") caps both limits at the values of
+the firmware, so that user space cannot damage the battery. A negative
+value gets past that: min() keeps it, and bq25890_find_idx() takes it as a
+large u32 and selects the highest setting of the chip.
 
-I only have a Silergy SY6975, which has the register map of the BQ25890,
-so a test on a BQ25890, BQ25892, BQ25895 or BQ25896 would help. Patch 2
-needs a battery that the chip calls warm or cool, and the input off:
+With the driver bound to simulated registers (i2c-stub), root writing -1
+changed the charge current from 1.728 A to 5.056 A and the charge voltage
+from 4.192 V to 4.608 V. Both writes fail with -EINVAL now.
 
-  echo 0 > /sys/class/power_supply/bq25890-charger-0/online
+Fixes: b63e60ebb3fb ("power: supply: bq25890: Add support for setting user charge current and voltage limit")
+Signed-off-by: Utsav Balar <utsavbalar1231@gmail.com>
+---
+ drivers/power/supply/bq25890_charger.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Without the patch, the count of bq25890_irq in /proc/interrupts then goes
-up by about 25 a second, and "udevadm monitor -k" shows about four events
-of the charger a second.
-
-Patch 1 was tested with simulated registers (i2c-stub). Patch 2 was tested
-on a PamirAI Lapis One (RK3576) with next-20261229 in high impedance mode,
-with the input plugged in. I have not tested it with the input unplugged,
-where the driver does the same.
-
-The SY6975 itself needs the series that I sent today:
-https://lore.kernel.org/all/20270102131748.ced79cbb9093a02e@lapis-mainline/
-
-Utsav Balar (2):
-  power: supply: bq25890: Reject negative charge limits
-  power: supply: bq25890: Do not send a uevent for each NTC reading
-
- drivers/power/supply/bq25890_charger.c | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
-
-
-base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+diff --git a/drivers/power/supply/bq25890_charger.c b/drivers/power/supply/bq25890_charger.c
+index 6af1811909e4..54736fa4425e 100644
+--- a/drivers/power/supply/bq25890_charger.c
++++ b/drivers/power/supply/bq25890_charger.c
+@@ -693,10 +693,14 @@ static int bq25890_power_supply_set_property(struct power_supply *psy,
+ 
+ 	switch (psp) {
+ 	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT:
++		if (val->intval < 0)
++			return -EINVAL;
+ 		maxval = bq25890_find_val(bq->init_data.ichg, TBL_ICHG);
+ 		lval = bq25890_find_idx(min(val->intval, maxval), TBL_ICHG);
+ 		return bq25890_field_write(bq, F_ICHG, lval);
+ 	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE:
++		if (val->intval < 0)
++			return -EINVAL;
+ 		maxval = bq25890_find_val(bq->init_data.vreg, TBL_VREG);
+ 		lval = bq25890_find_idx(min(val->intval, maxval), TBL_VREG);
+ 		return bq25890_field_write(bq, F_VREG, lval);
 -- 
 2.98.0
 
