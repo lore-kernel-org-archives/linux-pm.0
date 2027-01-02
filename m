@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798898721;
-	b=x14VZWmyYbzQTi9CQveFr6ZITjng2Ghmpt0ksG5dev5TjQIIgJIcjgyfWr79QBMpNET2
-	 eSsPSWWeiC+LBnTDjuIbTNFxnA4FRO0B0DVXja4kP8Ho6RyiwWcBSZZapX4zqS2jWyH8N
-	 4eyZ3X6fJiGIj0RUhKIZUU5CEsq+UbgDJlRYw3Cl2CMRCPZQUkGCVTz9OU8oTvxHZxmGT
-	 Vfm8oKHJFPkZz8pMobel7YQqKJ14JK81dXsNh0ICNX1Y6QNM1xQV2d7Zo5fVFNShOGac8
-	 jJ2ocAXT6qjf+cIu00mCue9J7zEuUkrvd5Ox6Mp3CYaUH48F9cPbTdeP8zS2uhg87uw==
+	t=1798898730;
+	b=Aah6EhUf55FVTGMTLDlmIOLi1Zq5F0Q9vSl9AhYsAXVKsA1wQvRQSbK7M8t/DyAH8B2U
+	 Rqq/w1vo4BwdXIIDGDYHknaguFRFcnsYbBxgBciVDgfvQRoGCNojFn99pv/qMCqIwBv+O
+	 XcYE0w0wp43NZxSteksz2mFvfmVcRU2e4zh9DHh6pFHSoEwByWWeE1OmFQnu1lQ6ViGHV
+	 Juw4nBlV2VagxcckAGTGI/TCZb0WkSnkb31n8lMouqatbxVrxbAGyBIWPY9h2Q0yt4+09
+	 ZpMxBkqP4EICVRxZ4uU+fZXSMSPkVVn/FW0nlnV4ZWSoxaZobi+5FKlrep5VLBu41hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798898721;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798898730;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=U9G1h+t1NNyp0CdRuv/f3ejGaTsQOVqt7rDka0EcL2I=;
-	b=Fx4pZJDkXoBrFFuiS5fsOHP9Tg28h7ooFK/vfdglu6WxsNritscxfmyj6yF9RwHoeC/J
-	 DHsYHqgmJUiNe1QNoUfbXwKoD+1A1T1PKO9GVnRme4fi/iQz+uSIXUuHRYCIXx0XuFTHT
-	 MRc2toMODAcnWD9s1on5YeJbmKjZkZDG5LiLZeUmYxKvS0Kp9epwFby5Fsh5j3sXMJxXz
-	 Vh19OUaVX+Cst620j0pj38RHtW4ug9boU/vBhtdBIk3pxEISklUQyXgKOdmL+hUBtnjpd
-	 U9mgG3mtyKzgguNLJ54CcvUAwZxB5tF3h3jIxBKg0PC+MYlDcSum5CttwyVrsJbdCcQ==
+	bh=JKgMad+DV/p/NRhTQv38Jq4oQq3elaEVZd6ntMgEzKY=;
+	b=2hAv+AlkuoZHcK3JITJV7bnpXZIIXhLHLc0mR/8SjEVxA/KWShEh7TUDKcPYaCDcdjQv
+	 iXtjHyyHgj5DmJ4CNnA25XwmbuRMguKbtZy6eJ9EiLRlHoc7x0LTEYjfC7UKOWLlZVG1c
+	 iEvSXuEMLfELRay+Keo4o0WUv7JJpmWgn6qcXewzIvk3lJQTQuzND6LoNB9J0fEpm+9EN
+	 5EJl27dnWokIRNJSJoGddOgqaf6L1zcFvCCWToLFIaIBLar9FKBoDpnEP9PGTLNk2KeMr
+	 ZZlIkqFR/kgmkta+oV2VCHvgI9Lwm4QvQPE4qerU/bZs8Sk0gqwYUYpsPEX0dB5ApZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vac9r8yt;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tgestAP1;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61C8A606A688
-	for <linux-pm@vger.kernel.org>; Sat,  2 Jan 2027 14:05:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61C8A606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED713606A687
+	for <linux-pm@vger.kernel.org>; Sat,  2 Jan 2027 14:05:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED713606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vac9r8yt
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f7726a6457so42399525ad.2
-        for <linux-pm@vger.kernel.org>; Sat, 02 Jan 2027 06:05:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tgestAP1
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f59c999af7so63438725ad.2
+        for <linux-pm@vger.kernel.org>; Sat, 02 Jan 2027 06:05:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798898720; x=1799503520; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798898728; x=1799503528; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=U9G1h+t1NNyp0CdRuv/f3ejGaTsQOVqt7rDka0EcL2I=;
-        b=vac9r8ytBIjerwC7/l1NxACNePv0pU7T8Og2tJxhRt/rPInonVgt7ufxz6Zq99E35G
-         c0g8o+OqmrdYwCsEwQiu9gOe3D+zUXc6OqdaG3q2oZUv4xD8xHSEeu+QYmryvWMxn9Mq
-         lWDu192EWMoQolFBT/gpfkZoTiCiUfvHdIPdRICB+xWMS0MNB/vgG3abg/lO4GFNtV98
-         ByJMHC4tAn5pDuz7lGG7QHtG5zt9onfG2GCJok70BnhTS88ttCiwNbnc3tO6/w0dBkQ9
-         AVuYYxdMyQoORRla6bsTs//u/krWujMAo6s2tK2HbdYmbd301/SqzfUoJkgFzUh9meQi
-         a/jw==
+        bh=JKgMad+DV/p/NRhTQv38Jq4oQq3elaEVZd6ntMgEzKY=;
+        b=tgestAP1zGawpBCiweu60KOP689vjcak8Awv/2hfEKHAWW3rO7aG4Aghg375ZDM3bD
+         gZdnAiFkqgcD6S7UiglYWyNKb6oCYZ6/UkeTWSrt9O8851UFrYQOZ0F45G+temIGGpU6
+         oKI2uxsT5H+Oq+LHKZr+sbdWcS65WwqGeKNryeIU1XVuie2O6L6ZD2sreO7HlhJddKGL
+         SsM+rRgSf7a+YMHw4yIx+69+7KonZznaLfqGiY8jZabRFI4Kg8CUHAmQhoD6aL56yoPD
+         1tMhP1XBZofn4BQE4G0NjTPRT0XRAAb2bxjMnkz8JabvzYpvKv2u1BvVa3ytNKVMEv2z
+         XD/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798898720; x=1799503520;
+        d=1e100.net; s=20260707; t=1798898728; x=1799503528;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=U9G1h+t1NNyp0CdRuv/f3ejGaTsQOVqt7rDka0EcL2I=;
-        b=zSJ7k5rDZhy04OCYs/vq3eMBxnjIvoEdfJmSNA1iR0s38pONFrcO8uQhHNz+FWfiJx
-         CSQSxkNXZTX90bDtJQXKQB6UE9thjP5o416iTig2nzPDs5omFVkqeqJLp3etrDeNDJIC
-         boETEpjKekN/eIJj4QTy+TSiW86pbkqV9wxqXINm6PxQdTXInc9DEHhd8BWZ3b6AxYiG
-         h/mGxvJaWZVpEtFtSkYDnAUdPODR8eWVa3GmvlQLFDssmibtKoeDgtJpFlwa7rqVis60
-         hAC1DqzuNKBOrC/tW9qL8DpDfQij2ajDfiX0Sg6XzXd1oGUyqYaJK0jFwULGglixh/zs
-         2nLg==
-X-Forwarded-Encrypted: i=1; AL+hErGJNv9NBcW/FNvageHxQOELDp1lUmcP6+parduaZQIZ9a1Zxvb9wj3m4+2oB6nmake7lLvN3HSbKA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFZLdVhQNhGSv6x3LCwOgD2p1qRJvDSjDgW2YlPXmy2h/qSvY2A
-	JjGcy58sEkaWRBuST60/LzZEZd0Wdc7/t6sVLYpi0FQhrl7uX2TkTh4e
-X-Gm-Gg: AZFdTZdHDJJkKaxZXHZQY421jM+2qsMYxwaqxL4HcGCrT3y2q43j04a/1DH6gG2iAbw
-	oJtJYYY+EZDLaTJv1+QH/rrupPLncAvZCJchBHhgBmDG9pyaoH0vpFfXN15v649JCQRHOwlrAVJ
-	umaThKR+aVXlpIQ+XfoFdbG4meIxzmkHKEATNPkmi9U0GkgAc226d/EtRKfQZIGOxpd+cHTL7kr
-	v7OCNhzPNUVVlvX+e/b+gYRrqvvCejFk2lrnK8J3zL56loSzOvN2O3U4l3z85syU/2PC0ferRFz
-	QrRwOkjl+imwnsjzzP/TiGDDGKXdc6PtzgmzTa7ePxg57HJjzCnG566GkU4jlpQm9KKXoTMX66m
-	IqzlVwXNyuCW9FtjPqm9nsk5rWeJiWFCltg61t/lAkNYCeK9lsWW4WJdwGx1FqpJ6h/SEtNSmnq
-	4+Z4PJg04eqQj3cVZhjCBLYXzIeOV9e9GTuFZ69Ag4FZ1D/SMMVp4nc3j+13gGEnlo3aWuNZbO9
-	AN4Z/vs3Z91XQS7gODrSyHp9QhabH7AGXT5REvETZtX8ji8KXg/CWrVpklCcJM2tElSjZn2tUMr
-	jek9wBZp+nTbBu2M14xJCtuuVRAxyGJs4qg1BiFrJiiZUznrjP4CtndRgUWE2D7MY/CmxZ98R3I
-	QRDboQVLCHWW9UfJ+kFYbH6NKAi1sRlIaW7OveedV3ngUH9KhdA==
-X-Received: by 2002:a17:902:e84b:b0:2e9:5714:608b with SMTP id d9443c01a7336-2f7722c9b9dmr288973445ad.34.1798898719467;
-        Sat, 02 Jan 2027 06:05:19 -0800 (PST)
+        bh=JKgMad+DV/p/NRhTQv38Jq4oQq3elaEVZd6ntMgEzKY=;
+        b=AG0z5LFyBql7BGdmOf9cY9+Eks93RC56qpTVV3rfcVHnuuxijLAoGsr3UOeDkkQR0o
+         XQnS4uRB6mcLBDDu2Fo7y08kzfklwAhFkrZOGjR1+aPGiEcaxtn5xG3tsEnAoYQCZkBN
+         M7OzwNg3G1SHqdFiKng/PEKrXeN/wwZPYIzsX8WRcOcpdLJ1CaAvqxdEkLR30Q+xe6ga
+         gTJ4Y3belVvW6NkOn1dfimEPjdXPPZn2t4TgeY0ex2DCPZp14YsWLHaC0PoS9nQ/jlCZ
+         gV3eD1E6mMNQNleTVUaMh/achfzGYsL3mnfAgQsMegVYUCJ4w19bf0pzS2ppkfIJUKb8
+         gNrA==
+X-Forwarded-Encrypted: i=1; AL+hErEn9Z/2qKiz4VKIflfvr3ky5wT3rU1P76uMtAoZHZovUlrzIqWbN0Z542oMef9XxQ0e0aN9e807vA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFGS7BF3O3zDqzcdaQqMgVb304MdWyOVlQJR5fjXmLJ5GKRJ6in
+	PYG7NUabmoZ2wAQHEA4kRHGixd9yU6pl1CU9Qr+z9qUelypfRmg8frMd
+X-Gm-Gg: AZFdTZeshXtee3xshPoc4tNbAFr+j6k8eFrwYW1LAgsnpDW42ZNyF98RNxtdI9RxdrB
+	boOwiPKcuOok0+WYXpNiQRs+prc41/vXJmu+/an8DSpw3HvOT96pleWVyksilS820VhM+y2koFa
+	4PaoMs56DV5rkC3spZ3dnOEMJyITFpDfo9r/d1tAm6FweD81FTS2hgzofbAa8OCA/IBwz99swWk
+	9D/3UM76kazx3ex1MDKzzNuLtkB+FPFzYB0LbzUmkuSkjv4oQHfU8478wKi7ymHp15CD3NGLovE
+	Py7KHtCchvLCk/T2YGAohKxdJWowJGX41rvjmlLh9gUCZxvdoQq08qT6G5645xqd14fUllwnc4s
+	VFCiJF2k3ry3UCHmqtq2RIOt2OgsXiA7nf69HkY8XzYoVGcyosN/kv7eap5QVD+ZsQlEkUkqBlL
+	CVqot/dxCOcDK1sAHLqkt2tNejxhGbth+gvjSM5sPJqp03tS9AQgYetPoag0OI1YgsDtMYEooC5
+	FDd6iItkHL0dvJkZaGR2rzYB5CtlACiVvprr+5PAodDH9CbmlUN8gCQvtEQ2wUOJ32OOjOXcGJu
+	esore6sPYhmic/CLclSsydDvkt2BKyPYnYsAVjoMiBR81tUUufa/DoOn5JRtFZkR4JyWg/kMLKc
+	ZSTMc+N4F/mmiyabjH+GWSmskGcIv+2TcAIwnhIIFIIVMYf6W
+X-Received: by 2002:a17:902:e891:b0:2f7:20be:acc8 with SMTP id d9443c01a7336-2f7722ff46cmr273049835ad.34.1798898728189;
+        Sat, 02 Jan 2027 06:05:28 -0800 (PST)
 Received: from acemagic-m1.lan ([2401:7400:c804:b668:6336:cbd8:5c5c:5bf9])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212454sm289341205ad.19.2027.01.02.06.05.13
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212454sm289341205ad.19.2027.01.02.06.05.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 06:05:19 -0800 (PST)
+        Sat, 02 Jan 2027 06:05:27 -0800 (PST)
 From: Ho Jie Feng <hjf3108@gmail.com>
 To: Lee Jones <lee@kernel.org>,
 	Linus Walleij <linusw@kernel.org>
 Cc: Ho Jie Feng <hjf3108@gmail.com>,
-	"Rob Herring (Arm)" <robh@kernel.org>,
 	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
 	William Zhang <william.zhang@broadcom.com>,
@@ -109,9 +109,9 @@ Cc: Ho Jie Feng <hjf3108@gmail.com>,
 	linux-doc@vger.kernel.org,
 	linux-clk@vger.kernel.org,
 	linux-pm@vger.kernel.org
-Subject: [PATCH v2 1/7] dt-bindings: mfd: brcm,bcm6846-pmc: Add BCM47622
-Date: Sat,  2 Jan 2027 22:03:56 +0800
-Message-ID: <20270102140417.1204477-2-hjf3108@gmail.com>
+Subject: [PATCH v2 2/7] mfd: bcmbca-pmb: Add BCM47622 support
+Date: Sat,  2 Jan 2027 22:03:57 +0800
+Message-ID: <20270102140417.1204477-3-hjf3108@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20270102140417.1204477-1-hjf3108@gmail.com>
 References: <20270102140417.1204477-1-hjf3108@gmail.com>
@@ -126,181 +126,114 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The BCM47622 has the same PMC3 Power Management Bus as the BCM6846.
+The BCM47622 has the same PMC3 keyhole interface to the Power Management
+Bus as the BCM6846.
 
-Add its compatibles, and BCM47622 specific data.
+Move the cells to match data and add BCM47622 specific data.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
 Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
 ---
- .../bindings/mfd/brcm,bcm6846-pmc.yaml        | 35 ++++++++++++++-----
- MAINTAINERS                                   |  3 ++
- include/dt-bindings/clock/brcm,bcm47622-pmb.h |  8 +++++
- include/dt-bindings/power/brcm,bcm47622-pmb.h |  8 +++++
- include/dt-bindings/reset/brcm,bcm47622-pmb.h |  8 +++++
- 5 files changed, 53 insertions(+), 9 deletions(-)
- create mode 100644 include/dt-bindings/clock/brcm,bcm47622-pmb.h
- create mode 100644 include/dt-bindings/power/brcm,bcm47622-pmb.h
- create mode 100644 include/dt-bindings/reset/brcm,bcm47622-pmb.h
+ drivers/mfd/Kconfig           |  3 ++-
+ drivers/mfd/bcmbca_pmc3_pmb.c | 38 ++++++++++++++++++++++++++++++++---
+ 2 files changed, 37 insertions(+), 4 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/mfd/brcm,bcm6846-pmc.yaml b/Documentation/devicetree/bindings/mfd/brcm,bcm6846-pmc.yaml
-index eb01797f8262..fbeea0a01e17 100644
---- a/Documentation/devicetree/bindings/mfd/brcm,bcm6846-pmc.yaml
-+++ b/Documentation/devicetree/bindings/mfd/brcm,bcm6846-pmc.yaml
-@@ -4,7 +4,7 @@
- $id: http://devicetree.org/schemas/mfd/brcm,bcm6846-pmc.yaml#
- $schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+index b2cee8a493d9..e72ee103fca2 100644
+--- a/drivers/mfd/Kconfig
++++ b/drivers/mfd/Kconfig
+@@ -209,7 +209,8 @@ config MFD_BCMBCA_PMB
+ 	select REGMAP
+ 	help
+ 	  Provide shared Power Management Bus (PMB) access through the third
+-	  generation Power Management Controller (PMC3) on BCM6846.
++	  generation Power Management Controller (PMC3) on BCM6846 and
++	  BCM47622.
+ 	  This driver provides a shared register map for the power-domain,
+ 	  clock, reset and hardware monitoring drivers.
  
--title: Broadcom BCM6846 Power Management Controller
-+title: Broadcom BCM6846 and BCM47622 Power Management Controller
+diff --git a/drivers/mfd/bcmbca_pmc3_pmb.c b/drivers/mfd/bcmbca_pmc3_pmb.c
+index c49bf3de8d48..f25b6b8bfc2d 100644
+--- a/drivers/mfd/bcmbca_pmc3_pmb.c
++++ b/drivers/mfd/bcmbca_pmc3_pmb.c
+@@ -18,6 +18,7 @@
+ #include <linux/module.h>
+ #include <linux/mutex.h>
+ #include <linux/platform_device.h>
++#include <linux/property.h>
+ #include <linux/regmap.h>
+ #include <linux/workqueue.h>
  
- maintainers:
-   - Linus Walleij <linusw@kernel.org>
-@@ -18,7 +18,9 @@ description:
- properties:
-   compatible:
-     items:
--      - const: brcm,bcm6846-pmc
-+      - enum:
-+          - brcm,bcm47622-pmc
-+          - brcm,bcm6846-pmc
-       - const: simple-mfd
+@@ -49,6 +50,32 @@ static const struct mfd_cell bcm6846_pmb_cells[] = {
+ 		    "brcm,bcm6846-pmb-pvtmon"),
+ };
  
-   ranges:
-@@ -46,7 +48,9 @@ patternProperties:
- 
-     properties:
-       compatible:
--        const: brcm,bcm6846-pmb
-+        enum:
-+          - brcm,bcm47622-pmb
-+          - brcm,bcm6846-pmb
- 
-       reg:
-         maxItems: 1
-@@ -74,13 +78,18 @@ patternProperties:
-           resources required for system operation. CPU and PLL blocks use different
-           register layouts and are outside the scope of this provider.
- 
-+          BCM47622 domain IDs are in dt-bindings/power/brcm,bcm47622-pmb.h:
-+            BCM47622_PD_CRYPTO: SPU crypto engine (bus 0, device 1, one zone)
++static const struct mfd_cell bcm47622_pmb_cells[] = {
++	MFD_CELL_OF("bcm47622-pmb-power", NULL, NULL, 0, 0,
++		    "brcm,bcm47622-pmb-power"),
++	MFD_CELL_OF("bcm47622-pmb-clock", NULL, NULL, 0, 0,
++		    "brcm,bcm47622-pmb-clock"),
++	MFD_CELL_OF("bcm47622-pmb-reset", NULL, NULL, 0, 0,
++		    "brcm,bcm47622-pmb-reset"),
++	MFD_CELL_OF("bcm47622-pmb-pvtmon", NULL, NULL, 0, 0,
++		    "brcm,bcm47622-pmb-pvtmon"),
++};
 +
-         properties:
-           compatible:
--            const: brcm,bcm6846-pmb-power
-+            enum:
-+              - brcm,bcm47622-pmb-power
-+              - brcm,bcm6846-pmb-power
- 
-           '#power-domain-cells':
-             const: 1
--            description: Power domain ID from dt-bindings/power/brcm,bcm6846-pmb.h
-+            description: Power domain ID from dt-bindings/power/brcm,<soc>-pmb.h
- 
-         required:
-           - compatible
-@@ -97,10 +106,14 @@ patternProperties:
-           are defined in dt-bindings/clock/brcm,bcm6846-pmb.h.
-           The PLLs and crystal output use a 50 MHz reference clock.
-           Zone clocks require their associated blocks to be powered.
-+          On BCM47622, only the PVTMON acquisition clock is provided, with
-+          its index defined in dt-bindings/clock/brcm,bcm47622-pmb.h.
- 
-         properties:
-           compatible:
--            const: brcm,bcm6846-pmb-clock
-+            enum:
-+              - brcm,bcm47622-pmb-clock
-+              - brcm,bcm6846-pmb-clock
- 
-           clocks:
-             maxItems: 1
-@@ -130,11 +143,13 @@ patternProperties:
- 
-         properties:
-           compatible:
--            const: brcm,bcm6846-pmb-reset
-+            enum:
-+              - brcm,bcm47622-pmb-reset
-+              - brcm,bcm6846-pmb-reset
- 
-           '#reset-cells':
-             const: 1
--            description: Reset group ID from dt-bindings/reset/brcm,bcm6846-pmb.h
-+            description: Reset group ID from dt-bindings/reset/brcm,<soc>-pmb.h
- 
-         required:
-           - compatible
-@@ -155,7 +170,9 @@ patternProperties:
- 
-         properties:
-           compatible:
--            const: brcm,bcm6846-pmb-pvtmon
-+            enum:
-+              - brcm,bcm47622-pmb-pvtmon
-+              - brcm,bcm6846-pmb-pvtmon
- 
-           clocks:
-             maxItems: 1
-diff --git a/MAINTAINERS b/MAINTAINERS
-index acaf7ac989b7..5c61a65f0645 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -5465,8 +5465,11 @@ F:	drivers/hwmon/bcm_pmb_pvtmon.c
- F:	drivers/mfd/bcmbca_pmc3_pmb.c
- F:	drivers/pmdomain/bcm/bcmbca-pmb.c
- F:	drivers/reset/reset-bcmbca-pmb.c
-+F:	include/dt-bindings/clock/brcm,bcm47622-pmb.h
- F:	include/dt-bindings/clock/brcm,bcm6846-pmb.h
-+F:	include/dt-bindings/power/brcm,bcm47622-pmb.h
- F:	include/dt-bindings/power/brcm,bcm6846-pmb.h
-+F:	include/dt-bindings/reset/brcm,bcm47622-pmb.h
- F:	include/dt-bindings/reset/brcm,bcm6846-pmb.h
- F:	include/linux/mfd/bcmbca-pmb.h
- 
-diff --git a/include/dt-bindings/clock/brcm,bcm47622-pmb.h b/include/dt-bindings/clock/brcm,bcm47622-pmb.h
-new file mode 100644
-index 000000000000..53eece780500
---- /dev/null
-+++ b/include/dt-bindings/clock/brcm,bcm47622-pmb.h
-@@ -0,0 +1,8 @@
-+/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
-+#ifndef _DT_BINDINGS_CLOCK_BRCM_BCM47622_PMB_H
-+#define _DT_BINDINGS_CLOCK_BRCM_BCM47622_PMB_H
++struct bcmbca_pmb_data {
++	const struct mfd_cell *cells;
++	unsigned int num_cells;
++};
 +
-+/* PVTMON acquisition clock */
-+#define BCM47622_CLK_PVTMON	0
++static const struct bcmbca_pmb_data bcm6846_pmb_data = {
++	.cells = bcm6846_pmb_cells,
++	.num_cells = ARRAY_SIZE(bcm6846_pmb_cells),
++};
 +
-+#endif
-diff --git a/include/dt-bindings/power/brcm,bcm47622-pmb.h b/include/dt-bindings/power/brcm,bcm47622-pmb.h
-new file mode 100644
-index 000000000000..62ca88f27b37
---- /dev/null
-+++ b/include/dt-bindings/power/brcm,bcm47622-pmb.h
-@@ -0,0 +1,8 @@
-+/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
-+#ifndef _DT_BINDINGS_POWER_BRCM_BCM47622_PMB_H
-+#define _DT_BINDINGS_POWER_BRCM_BCM47622_PMB_H
++static const struct bcmbca_pmb_data bcm47622_pmb_data = {
++	.cells = bcm47622_pmb_cells,
++	.num_cells = ARRAY_SIZE(bcm47622_pmb_cells),
++};
 +
-+/* SPU crypto accelerator (bus 0, device 1, one zone) */
-+#define BCM47622_PD_CRYPTO	0
-+
-+#endif
-diff --git a/include/dt-bindings/reset/brcm,bcm47622-pmb.h b/include/dt-bindings/reset/brcm,bcm47622-pmb.h
-new file mode 100644
-index 000000000000..4d53f16b564c
---- /dev/null
-+++ b/include/dt-bindings/reset/brcm,bcm47622-pmb.h
-@@ -0,0 +1,8 @@
-+/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
-+#ifndef _DT_BINDINGS_RESET_BRCM_BCM47622_PMB_H
-+#define _DT_BINDINGS_RESET_BRCM_BCM47622_PMB_H
-+
-+/* Process, voltage and temperature monitor analog acquisition reset. */
-+#define BCM47622_RESET_PVTMON	0
-+
-+#endif
+ struct bcmbca_pmb {
+ 	struct device *dev;
+ 	void __iomem *base;
+@@ -228,11 +255,15 @@ static void bcmbca_pmb_stop(void *data)
+ static int bcmbca_pmb_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
++	const struct bcmbca_pmb_data *data;
+ 	struct bcmbca_pmb *pmb;
+ 	struct regmap *regmap;
+ 	struct resource *res;
+ 	int ret;
+ 
++	data = device_get_match_data(dev);
++	if (!data)
++		return -ENODEV;
+ 	pmb = devm_kzalloc(dev, sizeof(*pmb), GFP_KERNEL);
+ 	if (!pmb)
+ 		return -ENOMEM;
+@@ -263,8 +294,8 @@ static int bcmbca_pmb_probe(struct platform_device *pdev)
+ 	if (IS_ERR(regmap))
+ 		return dev_err_probe(dev, PTR_ERR(regmap), "failed to register PMB regmap\n");
+ 
+-	ret = devm_mfd_add_devices(dev, PLATFORM_DEVID_AUTO, bcm6846_pmb_cells,
+-				   ARRAY_SIZE(bcm6846_pmb_cells), NULL, 0, NULL);
++	ret = devm_mfd_add_devices(dev, PLATFORM_DEVID_AUTO, data->cells,
++				   data->num_cells, NULL, 0, NULL);
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "failed to register PMB functions\n");
+ 
+@@ -272,7 +303,8 @@ static int bcmbca_pmb_probe(struct platform_device *pdev)
+ }
+ 
+ static const struct of_device_id bcmbca_pmb_match[] = {
+-	{ .compatible = "brcm,bcm6846-pmb" },
++	{ .compatible = "brcm,bcm47622-pmb", .data = &bcm47622_pmb_data },
++	{ .compatible = "brcm,bcm6846-pmb", .data = &bcm6846_pmb_data },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(of, bcmbca_pmb_match);
 -- 
 2.98.0
 
